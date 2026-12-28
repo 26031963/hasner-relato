@@ -1,7 +1,71 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 10:30** · publicado em **28/12/2026 10:31** (UTC-3)
+> Ultima resposta processada: **28/12/2026 10:36** · publicado em **28/12/2026 10:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 10:36 · sessao d0dc3a99afe0 · CHAMADOS-NAO-LIDO-FORA-DA-TELA · verificador · origem=Code
+
+RESUMO: verde | bloqueia 0 | fila 0 | commit ad6a151855f90ec1ae8046f56224591614b336df | proximo: comboio após suíte verde | onde: CLAUDE.md:175-176
+
+1. **C8: correto.** A origem `sistema` reproduz a declaração da produção (app/chamados/views_cobrar.py:123-126) e satisfaz a guarda (app/chamados/services/nota.py:90-91). A prova de duplicidade e concorrência permanece íntegra (app/chamados/tests/test_resolver_cobrar_massa.py:333-361).
+2. **E16: correto.** O token satisfaz o requisito da cobrança em massa (app/chamados/views_cobrar.py:215-227). Permanecem as verificações de envio, origem, autoria e chamada do push (app/chamados/tests/test_origem_mensagem_dp.py:65-68,234-241).
+3. O patch fornecido contém somente os dois ajustes, ambos confirmados na cópia (app/chamados/tests/test_resolver_cobrar_massa.py:71-73; app/chamados/tests/test_origem_mensagem_dp.py:236-237). Diff integral entre commits [nao verificado], pois a cópia não contém `.git`.
+
+Prova anexada: os dois testes reprovavam antes, os 40 passaram depois e os 3.375 testes adicionais passaram (x_3_prova.txt:2-5). Contagem dos 247 módulos e suíte integral [nao verificado]. [nao verificado]
+Aval expresso para os dois ajustes (x_4_aval.txt:1).
+
+## 28/12 10:32 · sessao ba0b61b7c693 · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
+
+RESUMO: verde | produto 56, teste 165 | proximo: Code certificar RED, mutantes e suite | onde: app/relatorios/cartao_pela_celula.py:262
+
+## Implementação
+
+- Esgotadas voltam à comparação financeira por `fechamento_lido`, reutilizando o mapeamento de rubricas. `app/relatorios/cartao_pela_celula.py:262`
+- Apuração indisponível segue pelo caminho existente de erro da medida. `app/folha/porta_export.py:727`
+- Recuperáveis são contadas pelo cadastro vigente, inclusive sem mensal ou DiaPago. `app/folha/porta_export.py:538`
+- A competência inteira recebe contador próprio, abrangendo as empresas ativas. `app/relatorios/management/commands/cartao_x_txt_divergentes.py:57`
+- Os dois números chegam ao carimbo, à apresentação da tentativa vigente e ao somador. `app/folha/porta_export.py:838,1472`; `app/templates/folha/_estado_da_porta.html:1`; `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:149`
+- Espelho e PDF compartilham mapa e instante da medida. `app/folha/porta_export.py:559,568`; `app/relatorios/pdf_espelho.py:325`
+- O PDF qualifica explicitamente o resumo e o saldo mensal com a marca. `app/relatorios/pdf_espelho.py:453,528`
+
+## RED e mutantes a plantar
+
+| RED esperado | Antes → depois do defeito |
+|---|---|
+| Esgotada com 3h apuradas e 2h gravadas. Uma pessoa divergente, cartão marcado com 2h. `app/folha/tests/test_porta_conta_pendente.py:61` | Remover integralmente o ramo `if estado_conta == ESGOTADA:` de `divergencia`. |
+| Recuperável excluída e comparação normal após baixa. `app/folha/tests/test_porta_conta_pendente.py:97` | `if estado_conta == RECUPERAVEL:` → `if estado_conta == ESGOTADA:`. |
+| Apuração indisponível acusa erro. `app/folha/tests/test_porta_conta_pendente.py:114` | `raise ValueError('sem apuracao atual para col%s' % colab.pk)` → `return {}`. |
+| Empresa com duas recuperáveis, uma sem dado financeiro. Competência inteira com três. `app/folha/tests/test_porta_conta_pendente.py:130` | Restabelecer `excluidos = set()`, `excluidos.add(it['colaborador_id'])`, `excluidos.update(_com_dado & recuperaveis)` e publicar `len(excluidos)`. |
+| Pedidos duplicados contam uma pessoa. `app/folha/tests/test_porta_conta_pendente.py:139` | `Colaborador.objects.filter(pk__in=recuperaveis, empresa=empresa).count()` → `pedidos_financeiros_sem_baixa().filter(colaborador_id__in=Colaborador.objects.filter(pk__in=recuperaveis, empresa=empresa).values('pk')).count()`, importando a função existente. |
+| Carimbo preserva 2 e 3, vinculados à tentativa vigente. `app/folha/tests/test_porta_conta_pendente.py:167` | Omitir `'contas_chegando_competencia'` de `lavrar`, ou trocar `r.get('contas_chegando_competencia')` por `r.get('contas_chegando')`. |
+| Somador publica três recuperáveis globais e conserva o selo verde. `app/relatorios/tests/test_selo_leitores_no_mesmo_numero.py:204` | Retirar `'contas_chegando_competencia'` de `DA_COMPETENCIA`. |
+| Uma e 300 pessoas recebem o mesmo mapa e instante. `app/folha/tests/test_porta_conta_pendente.py:143` | Remover `contas=pendencias` individualmente de cada uma das três chamadas. Separadamente, remover `contas=contas` do coletor mensal. |
+| PDF apresenta resumo e saldo gravados com marca. `app/relatorios/tests/test_o48_passo3_cartao_le_online.py:136` | Restabelecer `Paragraph(r['conta_chegando'], style_small)` ou retirar `{marca_saldo}` da linha do banco de horas mensal. |
+
+## Testes existentes alterados [nao verificado]
+
+- A prova estrutural anterior conserva suas asserções em `test_exclusao_estrutural_preserva_coleta_he`. A prova financeira chama a medida real, com três jornadas de 9h líquidas sobre jornada prevista de 8h. `app/folha/tests/test_porta_conta_pendente.py:53,61`
+- Testes do comando e do carimbo exigem os dois alcances, inclusive carimbo antigo e tentativa substituída. `app/folha/tests/test_porta_conta_pendente.py:121,167`; `app/folha/tests/test_porta_do_export.py:589`
+- Dublês atualizados conforme o novo retorno do comando, preservando as asserções existentes. `app/folha/tests/test_he_retem_so_o_colab.py:114,227`; `app/ponto/tests/test_ramo2b_porta_7a_testemunha.py:23`
+- O48 passa a conferir a apresentação gravada e marcada nos dois estados de pendência. `app/relatorios/tests/test_o48_passo3_cartao_le_online.py:122`
+
+## Consultas adicionais estimadas
+
+| Leitura | 1 pessoa | 300 pessoas |
+|---|---:|---:|
+| Abertura do carimbo | 0 | 0 |
+| Contadores dos dois alcances | Até +2 | Até +2 |
+| Perguntas repetidas ao juiz na medida | Eliminadas | Eliminadas |
+| Apuração das esgotadas | Até 1 chamada | Até 300 chamadas |
+
+Estimativa estática. `app/folha/porta_export.py:538,559,568,1472`; `app/relatorios/management/commands/cartao_x_txt_divergentes.py:57,75`; `app/relatorios/cartao_pela_celula.py:266`.
+
+## Conferência e pendências
+
+- Diff entregue na cópia, dentro dos tetos de 75 linhas de produto e 180 de teste. AST dos módulos alterados e `git diff --check` conferidos. Sem commit. [nao verificado]
+- Resultado efetivo das 3h pela autoridade, execução dos RED, morte dos mutantes, suite, consultas reais e caso de produção col707 [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/relatorios/cartao_pela_celula.py::divergencia, testemunha=fechamento_lido e conta_pendente, RED=tabela acima, quem-mais-le=porta do TXT, carimbo e somador, juizes novos=0, padrao=Single Source of Truth.
 
 ## 28/12 10:30 · sessao f1707576c1ff · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
 
@@ -832,117 +896,4 @@ A regressão B3 e a igualdade obrigatória B4 impedem o pouso. A redução por i
 
 Código conferido nas duas cópias. Hash Git independente e execução dos testes [nao verificado]. [nao verificado]
 
-## 28/12 09:25 · sessao 981ed7d1135b · CHAMADOS-NAO-LIDO-FORA-DA-TELA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | observacoes 9 | proximo: explicitar o APROVA-DIFF nos itens exigidos | onde: app/docs/CORTES.md:2860
-ITENS: 1 verde | 2 vermelho | 3 vermelho | 4 verde | 5 vermelho | 6 verde | 7 verde | 8 verde | 9 verde | 10 verde [nao verificado]
-
-**DIVERGENCIA**
-
-- **2, 3 e 5:** o rito apresentado explicita APROVA-DIFF somente no item 4. Os contratos anteriores exigem expressamente esse aval final nos três itens. A autorização de hoje não dispensa essa exigência. Correção mínima: acrescentar «leitura final com APROVA-DIFF conforme o contrato de cada obra». app/docs/CORTES.md:2860,2943,2883.
-
-**OBSERVACAO**
-
-- **1:** cura menor autorizada. O reconhecimento integral deve incluir os três motivos cadastrados e a expressão `sem motivo informado`. O contraexemplo de x_3 fica excluído. app/chamados/services/declaracao_texto.py:160-161,452-454.
-- **2:** os dois bloqueios foram expressamente aceitos. A perda de trilha merece registro, pois o aceite de folga também alcança a regeneração de células. Dinheiro errado ou alteração de competência exportada causada especificamente pelo bloqueio [nao verificado]. x_2_as_dez_paradas.txt:7; app/escala/services/cadastro_tipo.py:425-472.
-- **3:** a cobrança duplicada tem efeito irreversível sobre o aviso já enviado, expressamente aceito no aval. Os dois defeitos dos botões continuam sujeitos à cura. Nenhum erro de dinheiro demonstrado. x_2_as_dez_paradas.txt:1; app/chamados/views_cobrar.py:137-146.
-- **4:** a linha de inventário pode acompanhar a migration, pois o selo exige cobertura no próprio commit. A nova leitura final deve liberar o B3 com `ERRO-BOBO` para a árvore aprovada. bin/tests/test_inventario_pessoal_no_commit.sh:2-14; .claude/skills/paradas-e-avais/SKILL.md:24-28.
-- **5 e 6:** voltas e tetos autorizados. Continua obrigatório manter zero contas com o perfil Supervisor de Posto até ambos os pousos e repetir a contagem. x_2_as_dez_paradas.txt:3-4; app/docs/CORTES.md:3009.
-- **7 e 8:** voltas autorizadas, com prova dos casos delimitados e pouso condicionado à entrega da 12/2026. x_2_as_dez_paradas.txt:6,8; app/docs/BACKLOG.md:3062.
-- **9:** ordem correta, leitura cega primeiro, construção depois, motor excluído. A amostra serve à investigação, conforme a lei de certificação. x_1_aval.txt:10; CLAUDE.md:37-46.
-- **10:** a volta excepcional da bancada está expressamente autorizada, em cópia, pelos sete itens e no fim da fila. x_1_aval.txt:11; x_2_as_dez_paradas.txt:9.
-- **Construtor e rito:** Codex pode escrever `bin/sombra_regras_pessoais.py` e arquivos comuns de app/ e testes. Permanecem reservados ao opus `app/config/crons.py`, pacotes `models/` e os caminhos residuais do wrapper. Preservar também a conferência de import tardio, o `cmp` antes do commit e a sonda do caso de origem. bin/codex_pergunta.sh:317-359; app/docs/CORTES.md:2374-2375; .claude/skills/raias-e-pouso/SKILL.md:41-45; CLAUDE.md:46-49.
-
-**NAO VERIFICADO**
-
-- Os avais de 28/12 anteriores citados nos anexos, a lista física dos sete itens da bancada e a identidade dos commits candidatos [nao verificado]. [nao verificado]
-- A lista completa dos arquivos das próximas voltas dos itens 5 a 9 [nao verificado].
-- A execução das provas, a situação do link da F5 e os efeitos efetivos em produção [nao verificado].
-
-## 28/12 09:19 · sessao 07a326298846 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
-
-RESUMO: achado | bloqueia 8 | fila 1 | commit 51016562c2e700e45ce14148d263787c2f95f4f8 | proximo: corrigir e reconferir | onde: app/ponto/services/conta_pendente.py:33
-
-## BLOQUEIOS
-
-**1. CLASSE — regressão com a chave desligada.**
-
-- **Contra-exemplo:** alterar a vigência de um vínculo com cobrança existente. A regeneração emite um pedido financeiro antigo, independentemente da chave. O novo juiz considera esse pedido pendente e o botão passa a recusar a aprovação da pessoa. [app/escala/signals.py:73](/home/ronald/codex_ws/51016562c2e700e45ce14148d263787c2f95f4f8/app/escala/signals.py:73), app/ponto/portas/celula.py:303,437,1793, app/chamados/reconciliador.py:1603, app/ponto/services/fechamento.py:1681.
-- O teste novo cristaliza essa mudança usando um pedido de regeneração. O aval fornecido não autoriza expressamente esse novo impedimento. app/folha/tests/test_porta_folha.py:43.
-- **Cura menor:** delimitar no juiz o alcance autorizado do pedido financeiro, preservando as obrigações de batidas anteriormente enfileiradas.
-
-**2. CLASSE — medida financeira falsamente verde depois da quinta falha.** [nao verificado]
-
-- **Contra-exemplo:** mensal gravado com 2h de HE, apuração atual com 3h e pedido esgotado. O contador volta a incluir a pessoa, mas o cartão passa a ler as mesmas 2h gravadas que o comparador usa como referência. A diferença de 1h desaparece da comparação. app/relatorios/management/commands/cartao_x_txt_divergentes.py:63, app/relatorios/cartao_pela_celula.py:70-83,255-278.
-- O teste da quinta falha substitui o comparador por uma resposta artificial. Por isso, não detecta o defeito. app/folha/tests/test_porta_conta_pendente.py:35-54.
-- **Cura menor:** manter a apresentação marcada e devolver à medição das esgotadas a comparação entre as duas fontes existentes.
-
-**3. CLASSE — medida incompleta das pessoas que aguardam conta.**
-
-- **Contra-exemplo:** empresa com mensais existentes e uma nova pessoa com batida enfileirada, ainda sem mensal e sem `DiaPago`. A pessoa fica fora do universo medido e também do contador de exclusões. app/folha/porta_export.py:542-550,699-709,744.
-- O contador cartão × TXT abrange todas as empresas ativas. A quantidade publicada de excluídos abrange somente a empresa medida. Uma pendência em outra empresa pode, portanto, reduzir a cobertura do contador sem aparecer no aviso. app/folha/porta_export.py:719-724,780,809, app/relatorios/management/commands/cartao_x_txt_divergentes.py:58-66.
-- **Cura menor:** contabilizar as exclusões pelo mesmo universo de cada medida e publicar seu alcance.
-
-**4. CLASSE — aprovação em lote omite pessoa pendente sem mensal.**
-
-- **Contra-exemplo:** A aguarda sua primeira conta, B tem turno aberto e C pode ser aprovado. O lote aprova C e informa B. A não aparece na mensagem porque o universo inicial contém somente mensais abertos e a presença de B dispensa a conferência final da tranca. app/ponto/views.py:1312-1338,1361-1387,1411-1434.
-- **Cura menor:** no lote da competência inteira, incluir na mensagem as pessoas pendentes sem mensal consultando o mesmo juiz.
-
-**5. CLASSE — leitores de produção sem a marca obrigatória.**
-
-| Porta | Contra-exemplo |
-|---|---|
-| Validação do TXT em PDF | Uma pessoa pendente tem rubrica gravada diferente da apuração atual. O PDF monta o TXT pelo gravado e apresenta seus valores sem a marca. app/folha/urls.py:35, app/folha/validacao_pdf.py:65-66,110-115, app/folha/export.py:832-836. |
-| Retidos em PDF | Uma pessoa retida por furo e com conta pendente continua aparecendo com o número de dias retidos. app/folha/retidos_pdf.py:94-105. |
-| Relatório de pendências do espelho | Uma pessoa pendente com furos existentes continua aparecendo com a quantidade de dias, sem marca. app/relatorios/views_pend.py:14-33,88-96, app/templates/relatorios/pendencias_espelho.html:50. |
-| Espelho individual | A marca acompanha o total de trabalhadas. Os totais de noturnas e extras continuam em cartões próprios sem a marca. app/templates/ponto/espelho.html:40,60,64. |
-
-- **Cura menor:** transportar a resposta do juiz até esses leitores e aplicar a apresentação prevista para cada um.
-
-**6. CLASSE — gestão de HE incompleta.**
-
-- **Contra-exemplo:** uma pessoa tem conta pendente, mas ainda não consta do retrato de HE. A tela e o PDF sequer perguntam por ela. Com retrato vazio, o serviço retorna antes de consultar o juiz. app/ponto/services/gestao_he.py:259-273, app/ponto/views.py:815,958-986.
-- Quando a pessoa consta do retrato, a marca aparece, mas a linha ainda publica quantidades de dias e decisões. app/templates/ponto/gestao_he.html:123-130, app/ponto/views.py:861-864.
-- **Cura menor:** completar o universo da apresentação com as pessoas pendentes e ocultar seus números nas linhas, preservando as portas de decisão.
-
-**7. CLASSE — custo cresce com as obrigações excepcionais e com os leitores da medida.**
-
-- **Contra-exemplo:** várias batidas sem pedido materializado após falha dupla. O juiz chama o julgador individualmente para cada batida, e cada julgamento carrega históricos, células e vínculos. app/ponto/services/conta_pendente.py:65-69, app/chamados/reconciliador.py:1812, app/ponto/turnos.py:3268,3154-3235.
-- Na medida da porta, mesmo com o mapa já carregado, o espelho de cada pessoa volta a consultar o juiz. app/folha/porta_export.py:538,560,568, app/ponto/services/espelho.py:1369-1370.
-- **Cura menor:** compartilhar o mapa carregado entre as testemunhas e alimentar em lote o julgamento das obrigações excepcionais pela autoridade existente.
-
-**8. CLASSE — prova insuficiente para encerrar a fatia.**
-
-- O teste dos dois TXT contempla igualdade de conteúdo, mudança de veredito, HE nova, isolamento entre cliques e conservação do carimbo. app/folha/tests/test_txt_conta_pendente.py:116-182.
-- Os resultados da pista, os mutantes e as declarações dos construtores, anexos x_5 e x_6, não constam do dado recebido. A cópia também não contém metadados Git para confirmar o hash. [nao verificado].
-- **Cura menor:** fornecer essas evidências para conferir a execução dos testes, as regressões plantadas e a identidade da cópia. [nao verificado]
-
-## FILA
-
-**1. Código sem leitor de produção encontrado.** `_dias_compactos` ainda possui testes, mas a busca encontrou somente sua definição e referências de teste. É código preexistente, sem porta de produção encontrada, por isso fica em fila. app/relatorios/services.py:146, app/relatorios/tests/test_pdf_realizado_do_dia.py:132-136, app/relatorios/tests/test_resumo_espelho_morto.py:38-48.
-
-## RESPOSTAS ÀS DEZ PERGUNTAS
-
-1. **Uma pergunta só — parcial.** Os leitores implementados centralizam a pendência em `conta_pendente`. O esgotado entra e o recuperável prevalece. Há leitores que ignoram a resposta ou sequer consultam o juiz, conforme B5 e B6. app/ponto/services/conta_pendente.py:48-73, app/chamados/reconciliador.py:1543,1603-1604.
-
-2. **Chave desligada — regressão.** Pedidos antigos de regeneração passam a impedir aprovação, conforme B1. app/ponto/portas/celula.py:1793-1807, app/ponto/services/fechamento.py:1681-1688.
-
-3. **Aprovar — parcial.** Individual e lote consultam novamente sob trava e pulam as pendentes com mensal. O lote pode omitir a pendente sem mensal, conforme B4. app/ponto/services/fechamento.py:1668-1716, app/ponto/views.py:1411-1434.
-
-4. **TXT — caminho principal coerente, prova integral pendente.** O gerador recalcula em leitura, monta o arquivo pelos mesmos objetos e usa a pendência como trava do carimbo. A exceção da empresa sem mensal está implementada. Não encontrei alteração direta na decisão de entrada provocada pela nova trava. app/folha/views.py:248-315,345, app/folha/export.py:958-974. Igualdade executada na pista [nao verificado].
-
-5. **Medida — falha.** Recuperáveis são retiradas do denominador principal, mas há perda da capacidade de detectar divergência nas esgotadas e lacunas na contagem das exclusões. app/folha/porta_export.py:538-566,709,744, app/relatorios/cartao_pela_celula.py:70-83,255-278.
-
-6. **Telas, PDF e cartão — incompleto.** Calendário, espelho, cartão e retrato receberam a marca. Permanecem as portas de B5 e B6. A retirada da marca após baixa decorre do filtro `recalculado_em__isnull=True` e está contemplada no teste do retrato. app/chamados/reconciliador.py:1603, app/folha/tests/test_retrato_conta_pendente.py:31-42.
-
-7. **Competência guardada/exportada — leitura financeira preservada no gerador.** A autoridade de leitura continua usando o gravado da guardada. As projeções de tela podem ocultar números enquanto houver pendência. A relavra da entregue fica sob a decisão L-113 fornecida. app/ponto/services/fechamento.py:663,804-806,2326-2334, app/ponto/services/fechamento_lista.py:122-131. Integridade efetiva dos arquivos anteriores na pista [nao verificado].
-
-8. **Custo — parcial.** Três consultas sem obrigações, quatro com pedidos materializados comuns. O caminho excepcional cresce por batida e a medida volta a perguntar por pessoa, conforme B7. app/ponto/tests/test_conta_pendente.py:81-111, app/ponto/services/conta_pendente.py:33-69.
-
-9. **Proibido — sem infração demonstrada no diff fornecido quanto a motor, migration, nova função mensal, aplicativo ou acionamento automático da chave.** A nova apuração auxiliar do calendário reutiliza a autoridade existente. app/ponto/services/espelho.py:191-197, app/ponto/registro_batida.py:171-189. Conferência independente do diff completo [nao verificado].
-
-10. **Testes e juiz — parcial.** O teto 58 é o já autorizado. O teste da medida esgotada não protege contra o comparador tautológico. O novo juiz cadastrado é `conta_pendente`, e seus auxiliares têm consumidores identificados. app/core/tests/test_selo_performance.py:260-264, app/folha/tests/test_porta_conta_pendente.py:35-54, app/core/juizes.py:330, app/chamados/reconciliador.py:1837,1870.
-
-**Dependência da fatia 1:** a igualdade do TXT depende de a decisão de HE e o veredito já estarem efetivos enquanto o mensal aguarda a fila. A fatia 2 lê essas respostas existentes. app/folha/export.py:1118-1134, app/folha/tests/test_txt_conta_pendente.py:137-182. Resultado após a correção da fatia 1 [nao verificado].
-
-_7937 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7939 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
