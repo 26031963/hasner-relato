@@ -1,7 +1,57 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 08:04** · publicado em **28/12/2026 08:08** (UTC-3)
+> Ultima resposta processada: **28/12/2026 08:45** · publicado em **28/12/2026 08:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 08:45 · sessao 69b33a727a96 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
+
+RESUMO: confirmada | conta espera: minuto 0–15 s (ideal), lote [nao verificado], conta [nao verificado] | presos 620 de 16 pessoas (contagem do log) | conserto: ~25–40 linhas em app/chamados/reconciliador.py:1749 | destino: volta 2
+
+### 1. De onde vêm os 30 s e os 72,6 s
+
+- **Confirmada.** A prioridade é aplicada no SELECT de até 500 eventos. O consumidor monta os trabalhos financeiros, recuperações e grupos ordinários, executa todos e somente depois verifica o prazo e consulta novamente a fila. Uma conta recém-chegada espera o lote corrente. (`app/chamados/reconciliador.py:1722-1749,1798`)
+- A medida B registra fila p50 **27,2–27,9 s** e pior **71,0 s**. A conta efetivamente visível tem p50 **30,0–31,2 s** e pior **72,622 s**. (`x_1_medida_f1.txt:3,5,7`)
+- Há uma particularidade importante: `recalculado_em` recebe o instante de abertura do lote. Portanto, a medida da fila representa aproximadamente a espera até a seleção. O restante inclui execução, travas e observação após commit. A diferença entre as medianas é de 2,3–3,3 s, mas a duração isolada da conta é [nao verificado]. (`app/chamados/reconciliador.py:1721,1766,1833`; `app/ponto/portas/celula.py:1747`)
+- **Virada do minuto:** pelo perfil das 27 batidas, considerando somente disparos a cada 60 s, a espera teórica seria p50 42 s e máximo 58 s. Com consulta contínua nos primeiros 45 s, 19 das 27 chegam durante a janela ativa e oito fora dela, com espera teórica p50 0 s e máximo 12 s. (`x_1_medida_f1.txt:3`; `app/chamados/reconciliador.py:1545,1726-1733`)
+- O roteiro reproduz a cadência de 60 s, a trava exclusiva, o prazo de 45 s e o salto de disparos atrasados. Nas seis rodadas houve três disparos e um salto por rodada. A produção também registra execuções concorrentes recusadas. (`x_2_roteiro.py:executar_cron`; `x_1_medida_f1.txt:2-7`; `app/config/crons.py:446`; `app/chamados/management/commands/consumir_eventos_celula.py:18-31`)
+- A sombra limita o runner a uma CPU e exclui sessões externas. Sua equivalência de capacidade com produção e a decomposição exata dos 72,6 s entre virada, lote e cálculo são [nao verificado].
+
+### 2. Por que os eventos ficam presos
+
+Existem **dois caminhos de adiamento**, reunidos no mesmo contador. (`app/chamados/reconciliador.py:1895`)
+
+- **Órfãs:** `veredito_orfa` devolve `TETO` quando o dia é atual/futuro ou o relógio ainda impede seu encerramento. Sem previsto ou turno sem expiração, devolve `None`, permitindo baixar o evento. (`app/chamados/reconciliador.py:1403-1422,1471-1473`)
+- **CSF (cobrança sem furo):** qualquer impedimento devolvido por `pode_executar_csf` provoca `adiar=True`. Isso inclui conversa preservada, falta de código reconhecido, regeneração e outros impedimentos que podem persistir indefinidamente. (`app/chamados/reconciliador.py:1933-1939`; `app/ponto/supra_juiz.py:678-715`)
+- Um único adiamento mantém pendentes **todos os eventos daquele grupo do colaborador**, sem gastar tentativa. Só recebem `processado_em` quando não há adiamento nem falha. (`app/chamados/reconciliador.py:1744,1785-1793`)
+- O defeito independe da chave. Na sombra havia 615 eventos que permaneceram em 615 após nova passada, com 11 grupos adiados. Em produção, a sonda encontrou 625 eventos de 18 pessoas, 591 com mais de um dia, 589 com zero tentativas e nenhum pedido financeiro. (`x_1_medida_f1.txt:1`; sonda:3-5; `app/ponto/registro_batida.py:171-187`)
+- O log termina com 620 pendentes, 16 grupos adiados e o mais velho com 1.820.727 s, aproximadamente 21,1 dias. O impedimento específico e a identidade distinta dos 16 grupos são [nao verificado]. (`x_5_log_da_tarefa.txt:trecho final`; `app/chamados/reconciliador.py:1790-1797`)
+- **Custo atual:** entre lotes, das 06h às 08h, p50 62 s, p95 300 s e pior 481 s, em 223 intervalos. Os demais eventos esperam p50 45 s e p95 121 s no pico, em 3.320 eventos. A parcela exclusivamente atribuível aos presos é [nao verificado]. (sonda:6-9)
+- Já houve encerramentos de órfãs apesar do estoque preso. O consumidor executa perguntas, retratações e demais efeitos mesmo quando adia a baixa. Alguém efetivamente privado de conta, pergunta ou retirada de chamado por esse defeito é [nao verificado]. (`app/chamados/reconciliador.py:1769-1793,1869-1902`; `x_5_log_da_tarefa.txt`, advertências às 06:39 e 07:07)
+
+### 3. Menor conserto da prioridade
+
+- Inserir a reconsulta financeira **entre grupos ordinários**, antes de iniciar o próximo, reaproveitando o despacho existente. Buscar pedidos novos de batida e respectivas recuperações, executá-los e retomar os grupos restantes. Estimativa de 25–40 linhas de produção. (`app/chamados/reconciliador.py:1722-1749`)
+- Preservar `lidos` e `recuperacoes_lidas`, contabilizar cada evento uma vez, manter juntas as duas etapas da regeneração e suas falhas. Verificar o prazo entre unidades completas, mantendo a semântica dos chamadores sem prazo explícito. (`app/chamados/reconciliador.py:1714-1718,1734-1753,1782-1800`)
+- A ordem permanece Empresa → Colaborador → pedido, com releitura do dono sob trava. Interromper apenas após a unidade transacional terminar. (`app/ponto/services/fechamento.py:2475-2495`; `app/chamados/reconciliador.py:1812-1833`)
+- O chamador operacional direto é o comando do cron. Há referências em 26 arquivos de teste, inclusive testes de prioridade, prazo, transferência e falha entre lavra e baixa. O vigia apenas consulta a saúde da fila. (`app/chamados/management/commands/consumir_eventos_celula.py:31`; `app/chamados/management/commands/reconciliar_chamados.py:131-132`; `app/ponto/tests/test_batida_recalculo_fila_concorrencia.py:90-135`)
+- **RED necessário:** ampliar `test_prioridade_global_e_ordinarios_avancam` para inserir uma conta durante o primeiro de três grupos ordinários, com barreira e commit independente. Exigir que sua quitação ocorra antes do segundo grupo e todos terminem. Os testes existentes cobrem chegada antes do lote ou durante o vazio. (`app/ponto/tests/test_batida_recalculo_fila_igualdade.py:40-51`; `app/ponto/tests/test_batida_recalculo_fila_concorrencia.py:107-119`)
+- **Estimativa nova:** supondo grupo corrente de até 5 s e conta mais visibilidade de até 3 s, mediana de até 8 s e pior perto de 23 s numa janela regular de 45/60 s. Essas duas durações são hipóteses [nao verificado]. (`app/chamados/reconciliador.py:1545,1726-1733`)
+
+### 4. O estoque preso e a ENTRADA-DE-OBRA
+
+É um defeito preexistente no caminho da fatia. A cura pertence à mesma volta, com RED próprio. O sítio provável é `adiar=True` indiscriminado no CSF. Deve-se aproveitar o motivo de relógio existente, provar quais impedimentos exigem nova passada e conferir as portas de reativação antes de baixar os eventos. (`app/chamados/reconciliador.py:1937`; `app/ponto/supra_juiz.py:674-715`; `CLAUDE.md:24-25,167-169`)
+
+1. **Já faz ou é produção?** Produção apresenta a retenção repetida. A baixa indiscriminadamente adiada é reproduzível pelo código; a distribuição por impedimento dos 620 é [nao verificado]. (`app/chamados/reconciliador.py:1937-1939`)
+2. **Quanto afeta?** 625 eventos, 18 pessoas na sonda, 620 pendentes e 16 grupos adiados no log. Dias distintos, minutos por competência e estratificação por impedimento são [nao verificado]. (`CLAUDE.md:263-270`; sonda:3-5)
+3. **Cabe em saída existente?** A decisão humana já tem porta própria. O desperdício de processamento exige corrigir o consumidor. As mudanças de perguntas já emitem eventos pela porta existente. (`app/chamados/signals.py:279-291`; `app/chamados/models.py:4050-4071`)
+4. **Depende de juiz em obra?** A correção usa os vereditos existentes. O brief da própria fatia registra que os juízes de dia e competência seguem como estão. (`app/docs/RELATO.md:24554`; `CLAUDE.md:274-276`)
+5. **Apetite:** cabe na segunda volta da fatia 1. O contrato prevê duas voltas por fatia e retorno ao responsável se a segunda bloquear. (`x_3_contrato.md:49-52`; `CLAUDE.md:278-282`)
+
+### 5. Destino da fatia 1
+
+**Volta 2.** O número de 20 s era uma estimativa, mas a prioridade da conta é compromisso expresso do contrato. A medida mostrou que esse comportamento está incompleto. A entrega obrigatória não cumprida e o bug provado no caminho bloqueiam o pouso. (`x_3_contrato.md:37-38`; `CLAUDE.md:167-169`) [nao verificado]
+
+Cabe corrigir e repetir a mesma medida A/B, mantendo as 27 batidas, a igualdade dos resultados e a conferência das baixas. (`x_1_medida_f1.txt:2-7`; `CLAUDE.md:22-23,28-29`)
 
 ## 28/12 08:04 · sessao 9245962a05c6 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -759,78 +809,4 @@ A porta de IA indicada no brief encaminha declarações de dias por outro escrit
 
 LEI-AKITA: origem=app/chamados/services/declaracao_texto.py:641,747, testemunha=resposta vigente da pergunta, RED=H1 a H5, quem-mais-le=app/chamados/services/fio.py:696,959,1103, juizes novos=0, padrao=Single Writer Principle.
 
-## 28/12 07:18 · sessao 8c176d555f7b · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | produto 40 de 70, teste 170 de 170 | proximo: Code conferir REDs, mutantes e suíte, depois opus verificador | onde: app/chamados/views_cobrar.py:35
-
-Diff entregue nos seis arquivos autorizados, sem commit. Análise sintática Python e `git diff --check` concluídos. Node indisponível nesta cópia. Execução dos testes e certificação [nao verificado]. [nao verificado]
-
-### Cinco curas
-
-1. **Não envio comprovado:** credencial, montagem e recusa HTTP 4xx liberam nova tentativa. Resultado incerto conserva a reserva. `app/chamados/fcm_utils.py:59-105`, `app/chamados/views_cobrar.py:110-117`.
-2. **Nota durável:** nota e aviso confirmam juntos antes do desfecho estrito. `app/chamados/views_cobrar.py:118-134`.
-3. **Meia-noite:** a nota do dia prevalece, eliminando a consulta que descontava notas de reservas anteriores. `app/chamados/views_cobrar.py:35-52`.
-4. **Interrupção:** a trilha conta o estado efetivamente encontrado pelo leitor diário. `app/chamados/views_cobrar.py:208-225`.
-5. **Compatibilidade:** o botão aceita as duas respostas de prévia, conserva os filtros e apresenta zero nas contagens ausentes. `app/templates/chamados/painel_gestao.html:58-83`.
-
-### RED-CERTO
-
-Motivos esperados das quedas abaixo. Execução dos REDs e dos mutantes [nao verificado].
-
-| RED | Teste | Mutante literal e queda esperada | [nao verificado]
-|---|---|---|
-| V2-1 | `test_V2_nao_envio_comprovado_libera`, `app/chamados/tests/test_resolver_cobrar_massa.py:427` | `estado, msg = 'falhas', 'Falha no envio: ' + motivo` → `estado, msg = 'incertos', 'Falha no envio: ' + motivo`. Credencial e 400 deixam de liberar a pessoa. |
-| V2-1 | `test_V2_envio_incerto_conserva_reserva`, mesmo arquivo:447 | `recusado = resposta is not None and 400 <= resposta.status_code < 500` → `recusado = True`. Timeout e 503 passam indevidamente a falhas. |
-| V2-1 | `test_V2_montagem_e_falhas_durante_envio`, `app/chamados/tests/test_push_fcm.py:234` | `tentado = False` → `tentado = True` antes da montagem. O não envio comprovado deixa de ser reconhecido. |
-| V2-2 | `test_C6_desfecho_perdido`, `app/chamados/tests/test_resolver_cobrar_massa.py:326` | Recolocar `evento('cobranca_desfecho', 'Colaborador', ch.colaborador_id, depois=resultado,` dentro do `with transaction.atomic(durable=True):` da nota. O desfecho perdido desfaz a nota. |
-| V2-3 | `test_C9_meia_noite_conserva_dia_da_tentativa`, mesmo arquivo:481 | Restaurar `notas` como dicionário de PK para pessoa e substituir `estados.update(dict.fromkeys(notas, 'ja_cobrados'))` por `estados.update({pessoa: 'ja_cobrados' for pk, pessoa in notas.items() if pk not in notas_novas})`, com a consulta anterior de `notas_novas`. A segunda cobrança envia novamente. |
-| V2-4 | `test_V2_interrupcao_antes_da_segunda_reserva`, mesmo arquivo:361 | Acrescentar `'incertos': contagens['incertos'] + 1` incondicionalmente ao sumário. Produz um incerto sem reserva. |
-| V2-4 | `test_C6_interrupcao_massa`, mesmo arquivo:338 | `contagens['enviados'] += 1` → `contagens['incertos'] += 1` no ramo `ja_cobrados`. Produz trilha de 1 enviado e 1 incerto, em vez de 2 enviados. |
-| V2-4 | `test_V2_interrupcao_no_segundo_push`, mesmo arquivo:379 | `contagens['incertos'] += 1` → `pass` no ramo `incertos`. Omite a tentativa interrompida. |
-| V2-5 | `test_C8_nota_legada`, mesmo arquivo:397 | Substituir `estados.update(dict.fromkeys(notas, 'ja_cobrados'))` por `pass`, ou `'[COBRANCA] Push de cobranca'` por `'[COBRANCA_V2] Push de cobranca'`. Rompe uma das direções da convivência. | [nao verificado]
-| V2-6 | `test_V2_previa_dos_dois_servidores`, `app/chamados/tests/test_e5b_cobrar_massa.py:93` | `if (!p.ok)` → `if (!p.ok \|\| !p.envelope_cobranca)`. A prévia antiga deixa de chegar à confirmação. |
-
-A corrida existente entre processos antigo e novo está explicitada no C8, mediante o envio antigo durante a tentativa nova, enquanto ainda inexiste nota. `app/chamados/tests/test_resolver_cobrar_massa.py:78,416-425`.
-
-O POST legado filtrado também ganhou conferência da identidade do destinatário. `app/chamados/tests/test_e5b_cobrar_massa.py:70-77`.
-
-### Censo dos consumidores de FCM
-
-A chave `nao_envio_comprovado` é aditiva. Os contratos anteriores de `ok`, `motivo`, `token_invalido` e `message_id` permanecem disponíveis. `app/chamados/fcm_utils.py:49-113`.
-
-| Consumidor | Campos utilizados |
-|---|---|
-| `app/chamados/services/cobranca.py:107-118` | `ok`, `motivo` |
-| `app/ponto/services/cobertura.py:176-185` | `ok`, `motivo` |
-| `app/holerite/views.py:1767-1778` | `ok` |
-| `app/holerite/servicos.py:38-48,109-132` | `ok`, `motivo` |
-| `app/api/views.py:1925-1928` | `ok` |
-| `app/api/views_mensageria.py:508-533` | `ok`, `motivo`, `token_invalido` |
-
-Os demais chamadores descartam o retorno.
-
-- Chamados — `app/chamados/views_regularizacao.py:182`, `app/chamados/views.py:1633`, `app/chamados/services/fio.py:1304`, `app/chamados/services/acoes_disputa.py:163,387`, `app/chamados/services/disputa_emissao.py:2027,2084`, `app/chamados/services/acoes_chamado.py:369`, `app/chamados/services/validacao.py:1114`.
-- Ponto e férias — `app/ponto/views.py:1870,2842,2924`, `app/ponto/services/justificativa.py:488,712`, `app/ponto/management/commands/processar_alertas_turno.py:267`, `app/ferias/views.py:970`.
-
-Placar, fio e atos de gestão conservam suas testemunhas. `app/chamados/services/verbos.py:300`, `app/chamados/services/painel.py:355-362`, `app/core/atos_de_gestao.py:350-353`.
-
-### Recorte do primeiro pouso sobre x_5 [nao verificado]
-
-| Arquivo e linhas finais | Trecho necessário |
-|---|---|
-| `app/chamados/views_cobrar.py:4-21,29` | Imports da cobrança |
-| `app/chamados/views_cobrar.py:32` | `SALT_COBRANCA` |
-| `app/chamados/views_cobrar.py:35-52` | `_estado_diario` |
-| `app/chamados/views_cobrar.py:55-64` | `_ids_no_recorte` |
-| `app/chamados/views_cobrar.py:66-134` | `_cobrar_pessoa` |
-| `app/chamados/views_cobrar.py:137-149` | Porta `cobrar_chamado` |
-| `app/chamados/views_cobrar.py:152-237` | Porta `cobrar_massa` |
-| `app/chamados/services/validacao.py:1257-1265` | Adaptador `com_trilha_parcial`, que propaga a exceção original |
-| `app/core/atos_de_gestao.py:350-351` | Leitor do ato individual |
-| `app/core/atos_de_gestao.py:352-353` | Leitor do ato coletivo |
-
-Completam o pouso `app/chamados/fcm_utils.py:49-113` e `app/templates/chamados/painel_gestao.html:58-88`. A composição contra o servidor publicado e a drenagem dos processos permanecem [nao verificado].
-
-**LEI-AKITA:** origem=app/chamados/views_cobrar.py:35, testemunha=a nota do dia e a reserva, RED=V2-1 a V2-6, quem-mais-le=placar, fio e atos de gestão, juizes novos=0, padrao=Transactional Outbox (`app/docs/GLOSSARIO.md:17`).
-
-_7909 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7910 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
