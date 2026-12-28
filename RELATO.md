@@ -19786,6 +19786,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**28/12 02:54:29 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ae5efd780e (655 car., na trilha privada)
+
+**28/12 02:53:10 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:b8ee8696f2 (6862 car., na trilha privada)
+
 **28/12 02:13:18 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:dd48656ae5 (1377 car., na trilha privada)
 
 **28/12 01:55:35 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6a477cb56d (308 car., na trilha privada)
@@ -26572,3 +26576,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:40 ACHADO MEU na chave, regressão da obra que a leitura não viu: tornar alguém superusuário grava, mas a tela diz "Falha na acao." e desmarca a caixa (usuarios_ad.html:190 trata o redirecionamento do sucesso como recusa). Entra na mesma volta
 - 02:40 PARADA 5 (contestável) ESCOPO-POR-BASE: tornar alguém superusuário passa a trocar a senha da pessoa, e quem promoveu vê a provisória uma vez; sem isso, quem hoje cuida de senha comum poderia conhecer a senha de quem vira superusuário. 1 promoção em 180 dias. O comando do desligamento agendado não ganha captura de erro nova: a origem curada já não recusa
 - 02:40 DESPACHO ESCOPO-POR-BASE: volta única da chave -> Codex construtor (construtor_chave4), na frente da volta 1 da CENTRAL-DE-ACAO-LISTA-F5
+- 02:52 colhido CENTRAL-DE-ACAO-LISTA-F4 construtor_c2/r.rc (02:45 rc=0): os 2 consertos da última volta prontos em 3d4e1834f (58 linhas de produto entram, 68 saem), ruff limpo. Um aviso que falha manda a lista ler ao vivo para qualquer conta; no impasse, o Aceitar folga não grava nada e diz isso
+- 02:52 colhido ESCOPO-POR-BASE construtor_quatro1/r.rc (02:42 rc=0): os quatro pontos do supervisor de posto prontos em 685339327 (149 linhas de produto). Acertei um nome solto num teste. O JavaScript do plano de folgas abre com e sem edição
+- 02:52 CENTRAL-DE-ACAO-LISTA-F5, r_v7b ainda andando: 2 quedas no código certo, as duas de selo que lê o código (a tela de encerrar disputa passou a decidir, e a porta do lote parou de devolver o próprio update). Nada muda para quem usa; o conserto não gasta volta, porque ainda não houve leitura
+- 02:52 DESPACHO CENTRAL-DE-ACAO-LISTA-F4: 68 defeitos na pista (r_c3) -> releitura -> Codex (verif_c3); comparação da tela pronta com a viva em produção, só leitura, com o banco recusando escrita (compara_prod), na árvore da junção 134f6b6b9
+- 02:52 DESPACHO ESCOPO-POR-BASE: 32 defeitos dos quatro pontos na pista, atrás da F4 (r_quatro1)
+- 02:52 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: as 2 quedas de selo -> Codex construtor (construtor_s1), em cópia própria, sem arquivo em comum com a volta 1

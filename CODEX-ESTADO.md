@@ -1,7 +1,140 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 02:45** · publicado em **28/12/2026 02:48** (UTC-3)
+> Ultima resposta processada: **28/12/2026 02:53** · publicado em **28/12/2026 02:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 02:53 · sessao 651831805d79 · ESCOPO-POR-BASE · construtor · origem=Code
+
+RESUMO: verde | produto 58 de 60, teste 120 de 120 | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/core/credenciais.py:253
+
+## Entrega
+
+- **P1:** promoção troca a senha na mesma transação, apresenta a provisória ao promotor e invalida tokens WebView pendentes. Rebaixamento conserva a senha. `app/core/views_usuarios.py:99`, `app/core/admin.py:170`, `app/core/credenciais.py:253`
+- **P2:** sucesso devolve JSON e o clique apresenta a senha ou recarrega a ficha. `app/core/views_usuarios.py:105`, `app/templates/core/config/usuarios_ad.html:190`
+- **P3:** cron consuma a intenção gravada pelo escritor compartilhado de acesso. `app/colaboradores/services/desligamento.py:186`, `app/core/credenciais.py:156`
+- **P4:** as quatro portas do Admin travam Colaborador antes de User. `app/core/admin.py:137,154,163,177,185`
+- **P5:** CPF relido sob trava, com exceção da alteração expressa pelo cadastro. `app/colaboradores/services/colaborador.py:164`, `app/colaboradores/views.py:1603`
+- **P6:** retirado pelo teto de testes, conforme a ordem do brief. `app/templates/colaboradores/partials/painel_colaborador.html:163`
+
+## REDs e mutantes para plantar
+
+Todos os resultados de execução abaixo estão **[nao verificado]**.
+
+| Prova | Trecho da cura | Defeito a plantar |
+|---|---|---|
+| P1 · Promoção web, teste linha 160 | `senha_temp = credenciais.senha_de_promocao(user, request) if user.is_superuser else None` | `senha_temp = None` | [nao verificado]
+| P1 · Promoção Admin, teste linha 160 | `if change and obj.is_superuser and 'is_superuser' in form.changed_data:` | `if False and change and obj.is_superuser and 'is_superuser' in form.changed_data:` | [nao verificado]
+| P1 · WebView, teste linha 160 | `atual.tokens_webview.filter(usado_em__isnull=True).update(usado_em=timezone.now())` | Retirar essa linha | [nao verificado]
+| P1 · Sigilo, teste linha 160 | `depois={'mecanismo': 'temporaria_gerada'}` | `depois={'mecanismo': 'temporaria_gerada', 'senha': senha_temp}` | [nao verificado]
+| P1 · Rebaixamento, teste linha 151 | `senha_temp = credenciais.senha_de_promocao(user, request) if user.is_superuser else None` | `senha_temp = credenciais.senha_de_promocao(user, request)` | [nao verificado]
+| P2 · Navegador, teste linha 191 | `return JsonResponse({'ok': True, 'username': user.username, 'senha_temp': senha_temp})` | `return resposta_acao(request, ok=True, msg='Nivel de ' + user.username + ' atualizado.', redirect_url=reverse('core:editar_usuario_admin', args=[uid]))` | [nao verificado]
+| P3 · Cron, teste linha 323 | Escolha de `conta` em `desligamento.py:186-187` | `conta = credenciais._travar_alvo(dono.usuario_id, ator)` | [nao verificado]
+| P4 · Individual, teste linha 481 | `credenciais._travar_colaboradores_das_contas([obj.pk])` | Retirar a chamada e seu `if obj is not None:` | [nao verificado]
+| P4 · Lote, teste linha 481 | Aquisição em `admin.py:186-188` | Substituir as três linhas por `contas = list(queryset.select_for_update().order_by('pk'))` | [nao verificado]
+| P5 · CPF antigo, teste linha 546 | `reservados.add('cpf')` | Substituir por `pass` | [nao verificado]
+| P5 · CPF intencional, teste linha 677 | `salvar_inteiro(colaborador, 'cadastro', cpf_trocou=_cpf_trocou)` | `salvar_inteiro(colaborador, 'cadastro')` | [nao verificado]
+
+Referências dos testes na tabela relativas a `app/core/tests/test_chave_contas.py`.
+
+## Testes vizinhos [nao verificado]
+
+- RED10 exige agora HTTP 200 no sucesso e conserva 302 na recusa. `app/core/tests/test_chave_contas.py:151`
+- RED22 foi ampliado para executar o comando duas vezes na data agendada. `app/core/tests/test_chave_contas.py:323`
+- As contraprovas de credenciais comuns, CPF intencional e desligamento/reativação permanecem disponíveis ao Code. `app/core/tests/test_chave_contas.py:650,677,687`
+
+## Conferência
+
+- HEAD conferido na BASE `8af092ee400f28c9513ca0571c6d62b5d15af4d4`. Diff na cópia, sem commit.
+- Sintaxe Python conferida por AST. `git diff --check` sem ocorrências.
+- Censo de escritas de privilégio com contagens iguais às da base. `app/core/portas.py:548-565`
+- Suíte, REDs efetivos, mutantes, Chromium, concorrência de emissão/consumo WebView e troca obrigatória no login nativo do Django Admin **[nao verificado]**. [nao verificado]
+
+Certificação pendente do Code e do opus final.
+
+## 28/12 02:50 · sessao 550825264943 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: bloqueia 7 | fila 3 | commit 395aee579de17dde6832c2e0eb0bd3c759fc866d | proximo: segunda volta do construtor | onde: bin/runner_bancada/teste.py:186
+
+## 1. Os 12 casos
+
+| Caso | Laudo de origem | Veredito da leitura |
+|---|---|---|
+| 01 | x_5 §1, `acorda.py:547-559` | **Falha.** O fechamento ocorre antes da primeira leitura da recuperação. A corrida da fotografia antiga fica descoberta. `teste.py:192-200` | [nao verificado]
+| 02 | x_5 §2, `acorda.py:582-589` | Passa. Fechamento anterior à confirmação do lançamento. `teste.py:203-211` | [nao verificado]
+| 03 | x_5 §3, `rc_sem_colher.py:997-1026` | Passa. Registro inválido, vermelho independente e despacho de terceira obra. `teste.py:214-219` | [nao verificado]
+| 04 | x_5 §4, `rc_sem_colher.py:460-485` | **Falha.** Publica verde inicial sem reserva histórica, justamente a condição que provocava a recusa antiga. `teste.py:222-228` | [nao verificado]
+| 05 | x_5 §5, `acorda.py:433-449` | Passa. Pausa posterior à criação do processo, anterior à abertura, com recusa 71. `teste.py:231-250` | [nao verificado]
+| 06 | x_5 §6, `acorda.py:529-545` | Passa. Falha efetiva do Popen, destino e aviso. `orquestrador.py:255-265`, `teste.py:253-256` | [nao verificado]
+| 07 | x_5 §7, `tentativa.py:154-168` | **Falha.** Mata o pai depois da saída da execução, solta imediatamente o fechamento e não sustenta a disputa pela vaga. `trabalho.py:88-90`, `teste.py:259-272` | [nao verificado]
+| 08 | x_6 A, `acorda.py:434-442,558-591` | Passa. Filho sem resposta sobrevive à morte do pai, vence e tenta abrir tarde. `teste.py:275-285` | [nao verificado]
+| 09 | x_6 B, `acorda.py:444-451` | **Falha.** Inválido e contraditório percorrem a mesma finalização atômica. Inconclusivo simplesmente termina. A recuperação diante de condição persistentemente inconclusiva fica descoberta. `trabalho.py:38-40,74-83`, `teste.py:288-294` | [nao verificado]
+| 10 | x_6 C, `rc_sem_colher.py:482-491` | Passa pelo equivalente contratado. Consumo, estrago posterior, reconhecimento e tentativa de reutilização. `teste.py:297-308` | [nao verificado]
+| 11 | x_6 D, `acorda.py:536-542` | Passa. Nova autorização sobre o mesmo verde após recusa. `teste.py:311-316` | [nao verificado]
+| 12 | x_6 E, `rc_sem_colher.py:276-278,628-638` | Passa. Resultado posterior reconhecido e evidência vermelha anterior preservada. `teste.py:319-333` | [nao verificado]
+
+**Bloqueio 1.** Os casos 01, 04, 07 e 09 admitem implementações com os defeitos equivalentes antigos. A conta de 12 casos demonstrados é indevida. `teste.py:186-200,222-228,259-272,288-294,578-582` [nao verificado]
+
+## 2. Quedas e contagem
+
+**Bloqueio 2.** A descoberta omite as fronteiras particulares de publicação posterior, reconhecimento do estrago, reutilização do verde, retomada após pausa, nova autorização após recusa e concorrência entre dois orquestradores. Exclui expressamente as gravações do ator teste. `teste.py:455-493,601-605` [nao verificado]
+
+**Bloqueio 3.** A máquina pode contabilizar uma queda fora do ponto e aprovar um destino incorreto.
+
+- Se o pai original já terminou, `pulsa` cria outro e o mata sem esperar sua chegada à barreira. Registra o ponto como atingido. `teste.py:95-105` [nao verificado]
+- A procura aceita eventos históricos. Uma ocorrência anterior pode satisfazer a próxima queda, e a deduplicação ignora o caminho de recuperação. `teste.py:95,585-589` [nao verificado]
+- Uma queda anterior ao commit da reserva pode terminar indevidamente em `ABERTURA_INCERTA` e passar. A mesma tolerância alcança uma autorização independente do cenário misto. `teste.py:478-485` [nao verificado]
+- A conferência após quedas encadeadas ocorre somente ao final da cadeia. O aviso de `SEM_FIM` após abertura também escapa à conferência genérica. `teste.py:146-163,477-493` [nao verificado]
+- Entre o Popen efetivo e a gravação do rastro existe uma janela sem observação independente da criação. `orquestrador.py:259-266`
+
+Os 173 pontos e zero falhas são a saída fornecida. Quantos correspondem efetivamente à fronteira anunciada [nao verificado]. `x_4_rodada.txt:1`
+
+## 3. Sete regras e banco
+
+**Bloqueio 4 — prazo na abertura.** Suspender o filho em `abrir/antes_commit`, matar o pai, religar, manter a transação suspensa até vencer a reserva e liberar o filho. Ele confirma abertura e consumo vencidos, depois sai sem executar. A recuperação pode ter saído 81 enquanto aguardava a transação. `trabalho.py:21-27,64-68`, `orquestrador.py:131-145,216-220,299-305`
+
+**Bloqueio 5 — erro do banco perdido pelo pai.** Suspender o pai após Popen e o filho no nascimento. Ocupar o banco, liberar o filho e aguardar sua saída 81. Liberar banco e pai. O pai confirma o lançamento, descarta o código de saída do filho, encerra posteriormente a reserva e pode sair zero. A mesma perda de diagnóstico alcança erros 82 e 83 do filho. `trabalho.py:56-59,103-104`, `orquestrador.py:267-293,299-305`
+
+| Regra | Conferência |
+|---|---|
+| Uma abertura por autorização | Transações e chaves protegem a disputa entre duas cópias. Duplicação pelo caminho normal [nao verificado]. `orquestrador.py:29-37,241-252`, `trabalho.py:12-27` |
+| Reserva termina com destino | Bloqueios 4 e 6. `orquestrador.py:206-220` |
+| Vermelho sempre avisa | Aviso individual e fechamento atômico. Violação adicional [nao verificado]. `orquestrador.py:194-202`, `trabalho.py:36-44` |
+| Verde consumido não volta | Histórico protegido e exclusão da lista. Violação adicional [nao verificado]. `orquestrador.py:117-125,189-191` | [nao verificado]
+| Estrago individual não cala outras | O exame continua após registro inválido. Violação adicional [nao verificado]. `orquestrador.py:194-203` |
+| Nova autorização após recusa | A exclusividade abrange estados ativos. Violação adicional [nao verificado]. `orquestrador.py:29-31,223-237` |
+| Pausado nada abre | Pausa e abertura disputam a mesma escrita transacional. Violação adicional [nao verificado]. `orquestrador.py:177-182`, `trabalho.py:12-27` |
+
+## 4. Prazo após reinicialização
+
+**Bloqueio 6.** Reservar após longa duração da máquina e reiniciá-la antes do fechamento. O prazo monotônico persistido pertence à inicialização anterior. Com o relógio reiniciado, a reserva pode bloquear a vaga por dias, excedendo os três segundos contratados. `orquestrador.py:15,211-220,236-237`, `trabalho.py:58,65`
+
+## 5. ABERTURA_INCERTA
+
+Aceita pelo contrato, seção C, linhas da tabela «Depois do intento, antes do lançamento» e «Limite inevitável». Exige aviso, vencimento e ausência de relançamento. Implementada em `orquestrador.py:218-220,246-252`. O contrato interpreta o corte, cujo item (2) delega essa decisão.
+
+## 6. Mutantes
+
+- M01–M06, M08–M10 têm provas direcionadas às regras contratadas. `teste.py:342-395,507-527` [nao verificado]
+- **Fila 1.** M07 combina duas alterações. O RED comprova a falha conjunta, e o M03 usa também um vermelho avulso adicional. A rodada divulga somente o prefixo da falha. A asserção efetivamente atingida [nao verificado]. `teste.py:319-333,520-522,547-549` [nao verificado]
+
+## 7. Proibido
+
+**Bloqueio 7.** `fecha` chama `killpg` mesmo sobre processos anteriormente recolhidos. Se o grupo original desapareceu e seu identificador foi reaproveitado, pode matar processos alheios à bancada. `teste.py:77-80,121-127,165-172` [nao verificado]
+
+Os arquivos operacionais ficam na raiz temporária no percurso nominal. A leitura dos três fontes da cópia é prevista. Um `eventos` preexistente como link simbólico permite escrita externa quando fornecida uma raiz marcada artificialmente. Ocorrência na rodada [nao verificado]. `orquestrador.py:61-81`, `teste.py:177-183,536-544` [nao verificado]
+
+## 8. Tamanho
+
+- **Fila 2.** Sobram a lista `atingidas`, o contador `numero` do rastro e a acumulação de `casos_falha` posteriormente sobrescrita. `teste.py:41,103,581,613`, `orquestrador.py:75-80` [nao verificado]
+- **Fila 3.** O teto global depende de chamadas a `pulsa` e da conferência posterior ao lote. O encerramento efetivo aos 600 segundos permanece sem demonstração. `teste.py:107,545-546,552-555,614-617` [nao verificado]
+
+## 9. Conta para Ronald
+
+**Rodada informada:** 12 passaram, 0 falharam, 0 adiados, 173 pontos, 78,832 segundos. `x_4_rodada.txt:1`
+
+**Verificação:** 8 casos aceitos, 4 reprovados, 0 para etapa 3. Código com 424 linhas e teste com 625. `orquestrador.py:320`, `trabalho.py:104`, `teste.py:625` [nao verificado]
+
+Nenhum teste reexecutado. Identidade Git da cópia e comportamento efetivo das sequências apontadas [nao verificado]. [nao verificado]
 
 ## 28/12 02:45 · sessao 3da9e40fd305 · CENTRAL-DE-ACAO-LISTA-F4 · construtor · origem=Code
 
@@ -1107,74 +1240,4 @@ A Central calcula a prévia sobre todos os vivos, mas assina somente os chamados
 
 Os testes existentes cobrem as corridas, a reserva perdida e a confirmação comum. Os REDs dos seis bloqueios acima são extensões ainda [nao verificado]. Teclado, celular, duração real, certificação C01–C17 e identidade Git da cópia [nao verificado]. [nao verificado]
 
-## 28/12 02:13 · sessao 8a3aa38a396f · CENTRAL-DE-ACAO-LISTA-F4 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 1 | commit c053de445c96e85bc260507e6a56b3994ee161ad | proximo: segunda volta de conserto | onde: app/chamados/services/resolver_lavrado.py:135
-
-## Bloqueios
-
-**B1 — A classe permanece aberta.** Mesmo bloqueio de x_3, pela perda da proteção contra o reaparecimento de decisões. `CLAUDE.md:169–172`.
-
-- S1 decide, falham aviso, invalidação e auditoria de emergência. S2 decide em outra aba da mesma sessão. A última gravação da sessão pode eliminar a marca de S1. Uma integral intermediária permite que o caso decidido reapareça. `app/core/observ.py:109–154`, `app/chamados/services/lista_resolver_lavrada.py:323–340`, `app/chamados/services/resolver_lavrado.py:35–61`.
-- Mesmo com auditoria bem-sucedida, S1 decide e S2 entra por novo login da mesma conta. O marcador pertence à sessão anterior. A ocorrência continua pendente, mas o GET da nova sessão não a encontra. A lista antiga reaparece antes da próxima integral. `app/core/signals.py:47–53`, `app/core/views.py:29–42`, `app/chamados/services/resolver_lavrado.py:131–137`.
-- RED faltante: ampliar `app/chamados/tests/test_resolver_lavrado.py:440` com falha da auditoria de emergência e, independentemente, novo login antes da integral. A ausência do caso decidido falharia.
-
-**B4 — A classe permanece aberta.** Mesma classe de inversão de travas de x_3. `CLAUDE.md:169–172`.
-
-- S1 fotografa empresas A/B. S2 transfere um vinculado para C, confirma e edita outro template que percorre C antes de A. S1 adquire A/B, encontra C na propagação e espera. S2 espera A. O universo das empresas pode mudar entre a consulta e a propagação. `app/colaboradores/views.py:1555–1585`, `app/chamados/services/limbo_folgas.py:96–115`, `app/escala/services/cadastro_tipo.py:455–469`.
-- Há também ciclo pela vinculação. S2 vincula outra pessoa ao mesmo template e adquire Empresa durante a regeneração de cobrança viva. S1 toma `FOR UPDATE` do tipo e espera Empresa. S2, ao confirmar, espera a trava da FK do tipo. `app/colaboradores/views.py:535`, `app/colaboradores/services/vinculo.py:205–206,324–336,365–367`, `app/ponto/portas/celula.py:290–301`, `app/escala/tests/test_cadastro_tipo_service.py:172–182`.
-- REDs faltantes: ampliar `app/chamados/tests/test_resolver_decide.py:1634` com transferência concorrente e vinculação ao mesmo tipo. Falharia a exigência de conclusão íntegra ou recusa antes da escrita.
-
-## Conferência dos quatro consertos
-
-**B1**
-
-- A ocorrência acompanha o rollback do ato, pelo savepoint da auditoria dentro do atomic exterior. `app/core/observ.py:138–153`, `app/chamados/views_resolver.py:430–437`.
-- A integral confirma exclusivamente as ocorrências vistas em REPEATABLE READ, por UUID e usuário. Falha da baixa estrita desfaz a publicação. `app/chamados/services/lista_resolver_lavrada.py:440–478`.
-- Com sessão preservada e auditoria indisponível, a pessoa recebe sucesso do ato e leitura viva. As duas sequências bloqueantes acima comprometem essa proteção. `app/chamados/services/lista_resolver_lavrada.py:329–340`.
-- O login novo perde a proteção anterior. A ocorrência antiga pode ser baixada normalmente pela integral. Prisão permanente no ao vivo por essa troca não identificada no fluxo de baixa e reconciliação. `app/chamados/services/lista_resolver_lavrada.py:452–478`, `app/chamados/services/resolver_lavrado.py:35–63`.
-- A auditoria ganha dois registros por ocorrência confirmada. A limpeza desta entrega abrange somente `AvisoResolver`. Retenção externa e crescimento real [nao verificado]. `app/chamados/services/lista_resolver_lavrada.py:329–332,409–414,475–478`.
-
-**B2 — Fechou na classe.**
-
-- Cada GET descarta HE antiga e recompõe os casos pela mesma autoridade viva, dentro da mesma fotografia. Ordem, recorte, contagem e paginação convergem pelas funções compartilhadas. `app/chamados/services/resolver_lavrado.py:66–75,142–150`, `app/chamados/services/resolver.py:64–83,147–190`, `app/chamados/views_resolver.py:243–310`.
-- Retrato ausente conserva «não medida» ou «parcial». Conta sem permissão fica sem HE antes dos contadores. `app/chamados/views_resolver.py:140–172,202–224`, `app/chamados/tests/test_resolver_lavrado.py:293–329`.
-- Custo: resumo de todas as empresas, releitura e enriquecimento de cada recorte com pendentes, crescendo com pessoas, dias e decisões dos retratos. Acrescenta apresentação de todos os casos HE antes da página. `app/ponto/services/gestao_he.py:234–278,424–433,471–495`, `app/chamados/services/resolver_lavrado.py:66–75`. Tempo efetivo [nao verificado].
-- Retrato novo, relavra individual e entrada de competência na virada continuam cobertos pela releitura atual. `app/ponto/services/he_pendente_lavrado.py:286–342`, `app/chamados/tests/test_resolver_lavrado.py:331,751`.
-
-**B3 — Fechou na classe.**
-
-- Publicação de outra conexão deixa de interferir na fotografia. INSERT, UPDATE ou DELETE de aviso pelo próprio ato continua proibido, inclusive para terceiros. A recusa depende do DML capturado na conexão do ato e da diferença contra as tabelas permitidas. `app/chamados/services/foto_e4b.py:18–27,97–123`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:493–565`.
-- O E4B não percorre a porta de emissão reservada aos POSTs da Resolver. `app/chamados/services/lista_resolver_lavrada.py:305–320`.
-
-**B4 — Alcance efetivo.**
-
-- Sem empresa ou com uma empresa, não há aquisição antecipada de Empresa. Com várias, a primeira espera e as demais usam NOWAIT em ordem crescente. A trava forte do tipo também prende a confirmação de vínculos novos pela FK. `app/chamados/services/limbo_folgas.py:96–115`, `app/escala/models.py:1130`.
-- O editor do mesmo tipo serializa pelo tipo. A edição humana da célula adquire Empresa antes de Colaborador. A entrega TXT adquire Empresa. Ciclo direto adicional nessas duas últimas portas [nao verificado]. `app/escala/services/cadastro_tipo.py:395–396`, `app/ponto/portas/celula.py:759–784`, `app/folha/views.py:215–216`.
-
-## Testes e saldo [nao verificado]
-
-- B1, B2 e B3 exercitam os defeitos anteriores pelos motivos esperados. B4 acusa a ordem invertida e a ausência de recusa concorrente. As barreiras são explícitas, com relógio congelado e limites de espera de oito segundos. `app/chamados/tests/test_resolver_lavrado.py:331–362,440–497`, `app/chamados/tests/test_e4b_c4_orm.py:712–755`, `app/chamados/tests/test_resolver_decide.py:1634–1710`. Execução e morte dos 59 mutantes [nao verificado].
-- **t04 equivalente:** a restrição exige instante nulo para controle incompleto. `_carimbo_valido` também o recusa. `app/chamados/models.py:5777–5782`, `app/chamados/services/lista_resolver_lavrada.py:187–188`, `app/chamados/services/resolver_lavrado.py:20–27`.
-- **Fila 1 — ESMERIL, ESTRUTURA:** linha secundária faltante com controle completo. A reprodução disponível adultera diretamente a tabela. Produtor pelas portas de produção [nao verificado]. `app/chamados/tests/test_resolver_lavrado.py:660–670`, `app/chamados/services/resolver_lavrado.py:125–130`.
-
-Identidade independente do HEAD, ocorrência em produção e desempenho [nao verificado].
-
-## 28/12 02:11 · sessao 74cf757f9466 · TXT-RESCISAO-DOMINIO · construtor · origem=Code
-
-RESUMO: verde | produto 11 de 15, teste 32 de 40 | proximo: Code executar RED e mutantes | onde: app/folha/tests/test_rescisao_gaveta_he.py:103
-
-- C-1. Removido `hx-indicator` dos três formulários, preservado `hx-disabled-elt` por id. `app/templates/folha/_rescisao_previa.html:41,55,68`
-- C-2. Estilo único dos rótulos acompanha a prévia, inclusive na resposta avulsa da posição. `app/templates/folha/_rescisao_previa.html:3-8`, `app/folha/views_rescisao.py:166`
-- C-3. Sonda confere rótulo, desabilitação, clique e retorno após 204 nos três formulários, nas duas cascas e três larguras. `app/folha/tests/test_rescisao_gaveta_he.py:191-231`
-
-**Mutantes para o RED**
-
-- `hx-disabled-elt="#rescisao-gerar-txt"` → `hx-disabled-elt="#rescisao-gerar-txt" hx-indicator="#rescisao-gerar-txt"`. `test_autoriza_relavra_e_corrige_na_porta` deve falhar após 204. `app/templates/folha/_rescisao_previa.html:68`
-- `hx-disabled-elt="#rescisao-he-{{ forloop.counter }}"` → `hx-disabled-elt="#rescisao-he-{{ forloop.counter }}" hx-indicator="#rescisao-he-{{ forloop.counter }}"`. `test_autoriza_relavra_e_corrige_na_porta` deve falhar após 204 da HE. `app/templates/folha/_rescisao_previa.html:41`
-- `:is(#rescisao-painel, [aria-label="TXT de rescisão"]) .rot-correndo { display: none; }` → vazio. `test_autoriza_relavra_e_corrige_na_porta` deve falhar pelos dois rótulos visíveis. `app/templates/folha/_rescisao_previa.html:4`
-- `hx-target="#rescisao-conteudo" hx-disabled-elt="#rescisao-gerar-txt"` → `hx-target="#rescisao-conteudo"`. `test_autoriza_relavra_e_corrige_na_porta` deve falhar pelo botão habilitado durante o pedido. `app/templates/folha/_rescisao_previa.html:68`
-
-`git diff --check` e análise sintática Python concluídos. Navegador, suíte, RED e mutantes [nao verificado]. [nao verificado]
-
-_7815 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_7817 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
