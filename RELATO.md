@@ -19783,6 +19783,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**27/12 23:52:50 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:9ecec178bb (41 car., na trilha privada)
+
 **27/12 23:46:47 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:afe8ac7170 (527 car., na trilha privada)
 
 **27/12 23:34:22 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7899f93f89 (199 car., na trilha privada)
@@ -26371,3 +26373,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:44 colhido CENTRAL-DE-ACAO-LISTA-F4 r_final2/r.rc (23:42 rc=1): 79 dos 82 defeitos no teste apontado; t02 caiu em outros três testes, t04 não muda nada porque o banco recusa o controle incompleto, e o teste do n10 foi acertado em 9f55db863, só teste. Chamados inteiro verde (7.028). Os vizinhos não deram placar: a gaveta estourou o prazo de 3 s no navegador em 3 casos. Causa [nao verificado]: r_gaveta roda esse teste 2 vezes na base e 2 na obra; r_curta refaz os vizinhos, o n10 e o t02. Com ela verde, r_ensaio67 e verif_1 abrem sozinhos
 - 23:46 colhido CENTRAL-DE-ACAO-LISTA-F5 r_v3/r.rc (23:42 rc=1): 20 de 20 defeitos pegos e Chamados inteiro verde (7.067); os vizinhos caíram sem placar. Causa no teste: a cobrança confirma a reserva em transação própria antes do envio, e a cena do navegador a embrulhava numa transação comum. Acerto só de teste em f3b6fb37b (refs/rescaldo/lista-f5-v3). r_v3b refaz os 49 vizinhos em três partes; verde abre verif_v2 e verif_v3
 - 23:47 TXT-RESCISAO-DOMINIO: verif_v1 armada, abre sozinha com a r_v1b verde (antes seria largada à mão)
+- 23:52 TXT-RESCISAO-DOMINIO, r_v1b ainda andando: 7 defeitos caíram até agora, mas o código certo tem 6 quedas além das duas herdadas. (1) criar empresa pelo admin do Django grava fora da porta única (app/colaboradores/admin.py:27); (2) cinco casos de férias e do fio único, em que o dublê não alcança a consulta que passou para o topo de folha/export.py; o produto ali está certo. Nada disso está no ar
+- 23:52 DESPACHO TXT-RESCISAO-DOMINIO v1c: os dois consertos, até 12 linhas de produto e 40 de teste, ainda na volta 1 -> Codex construtor, atrás da bateria | prova só do que mudou (colaboradores, folha, contratos e os defeitos novos) -> pista | leitura verif_v1 -> Codex, com ela verde
+- 23:52 CENTRAL-DE-ACAO-LISTA-F4, parcial: a gaveta passou sozinha no código da obra; n10 e t02 caíram no teste apontado; test_resolver_decide verde (95). Faltam os vizinhos e a gaveta na base
+- 23:55 colhido ESCOPO-POR-BASE c12/host2/r.rc (23:52 rc=0): 146 selos verdes na árvore de cima
+- 23:55 colhido ESCOPO-POR-BASE c12/pouso2/r.rc (23:53 rc=0): MARCO, quinto comboio de 27/12 no ar. GESTAO-DE-CAMPO-PAGINA-UNICA-F2 em 19d7dd9ed (a gaveta do supervisor mostra os postos dele e dá ou tira posto ali) e ESCOPO-POR-BASE fatia 1 em b8e0c002f (o supervisor de posto só vê a escala, e só a dos postos dele). Suíte 22.721 com 0 vermelhos (CERTIFICA rc=0), dois laudos finais aprovados, /health/ 200 e 0 erros 500 em 5 min
+- 23:55 colhido ESCOPO-POR-BASE sonda_pos_c12/r.rc (23:53 rc=0): 0 contas com o perfil Supervisor de Posto e 0 no cadastro; o combinado segue, ninguém recebe o perfil até a chave e a fatia dos quatro pontos subirem
+- 23:55 colhido ESCOPO-POR-BASE construtor_chave2/r.rc (23:52 rc=2): o Codex não foi chamado, faltava a conferência do REGISTRA-TRES-2712-2340, que cita a obra. Conferência no Codex; construtor_chave2b abre sozinho com o recibo verde
+- 23:55 MEDIDA DO MARCO: 16 pousos em 24 h; as três paradas respondidas 22:49 esperaram o Ronald 52 min (gaveta e escala) e 10 min (rescisão)
+- 23:56 colhido COBERTURA-BASE-2712-2310 r.rc (23:55 rc=0): conferência verde, 0 divergências e 10 observações, recibo gravado. O dossiê da GESTAO-DE-CAMPO-CELULAR-F1 abriu sozinho no Codex; as observações entram no contrato (o endereço do push de hoje não tem rota, a porta usa csrf_exempt, e o detector é dividido com a DIA-DA-BATIDA-JUIZ-UNICO)
