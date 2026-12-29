@@ -1,7 +1,227 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 20:28** · publicado em **29/12/2026 20:31** (UTC-3)
+> Ultima resposta processada: **29/12/2026 20:37** · publicado em **29/12/2026 20:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 20:37 · sessao 5d339ef9bbc6 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 4 | proximo: bateria de selos, leitura final APROVA-DIFF e install --seco | onde: app/config/crons.py:415
+
+## 1. Minutos do aval
+
+Todas as posições expressamente determinadas conferem.
+
+- Badge → posição 1. `app/config/crons.py:436`
+- Detectar ausências e escalonar supervisão → posição 2. `app/config/crons.py:420,425`
+- Pautas e perguntas stale → posição 3. `app/config/crons.py:442,450`
+- Placar situacional → posição 4. `app/config/crons.py:430`
+- Vigia de hora → 8, 18, 28, 38, 48, 58. `app/config/crons.py:423`
+
+As sete escolhas da sessão conferem, item por item.
+
+- Reconciliar fantasmas → 3,18,33,48. `app/config/crons.py:452`
+- Reconciliar chamados → 7,22,37,52. `app/config/crons.py:455`
+- Alertas avançados → 13,43. `app/config/crons.py:419`
+- Reavaliar ausências → 12,42. `app/config/crons.py:456`
+- Fechar chamados de ausência → 19,49. `app/config/crons.py:457`
+- Alertar SLA → 9. `app/config/crons.py:458`
+- Fechar cobrança com lastro → 39. `app/config/crons.py:807`
+
+Pelos pesos de x_2 e x_5, a distribuição segue a posição menos carregada dentre as permitidas. As três leves têm p95 estimado em 20, 44 e 36 segundos. `app/config/crons_duracao.json:4,30,31` e `bin/crons_duracao.py:101`
+
+Badge isolada das demais rotinas periódicas, reconciliadores separados e nenhuma das pesadas na posição 4, conforme os números fornecidos. `app/config/crons.py:418-458`
+
+## 2. Frequência
+
+- As 17 rotinas contínuas permanecem presentes, com frequência e passo preservados. As duas por empresa conservam passo zero. `app/config/crons.py:418-458,807`
+- Pelo diff fornecido, nenhuma diária, encadeada ou rotina do host sofreu alteração. Comparação independente com a base indisponível, pois a cópia veio sem `.git`. [nao verificado]
+- Teto respeitado pelo patch fornecido, com 17 linhas adicionadas de produto e 49 de teste, além da documentação. [nao verificado] [nao verificado]
+
+## 3. O minuto muda o resultado?
+
+- **Lembrete de fim de turno preservado.** Continua no `*/5`, com a mesma tolerância de 240 segundos. `app/config/crons.py:418` e `app/ponto/turnos.py:3585-3593`
+- Detector de ausências julga pelo instante e grava prazo de cobrança a partir da emissão. Uma emissão deslocada dois minutos pode deslocar seu SLA igualmente. `app/ponto/management/commands/detectar_ausencias.py:475,605,716` e `app/chamados/catalogo/motor.py:48-51`
+- Escalonamento usa idade, prazo, janela comercial e marcas de envio anteriores. `app/ponto/management/commands/escalonar_chamados_supervisao.py:24,88-110,169-190`
+- Alertas avançados examinam ontem e os limites de turno aberto. Vigia de hora examina marcos vencidos de hoje e ontem. `app/ponto/management/commands/processar_alertas_avancados.py:20-22,63-90` e `app/ponto/services/vigia_de_hora.py:144-183`
+- Placar situacional e badge fotografam o estado corrente. Pautas e perguntas stale passam a perceber a virada do dia no minuto 3. `app/core/management/commands/lavrar_placar_situacional.py:48-55`, `app/core/management/commands/lavrar_badge_navbar.py:40,93`, `app/pautas/services.py:407-413`, `app/chamados/services/raiox.py:39-45`
+- Os dois reconciliadores examinam premissas e fatos correntes. `app/ponto/management/commands/reconciliar_fantasmas.py:174-240` e `app/chamados/management/commands/reconciliar_chamados.py:78-101`
+- Reavaliar ausências, fechar ausências e fechar lastro conservam seus predicados e o modo alarme. `app/ponto/management/commands/reavaliar_ausencias_lancadas.py:23-48`, `app/ponto/management/commands/fechar_chamados_ausencia.py:24-39`, `app/ponto/management/commands/fechar_cobranca_com_lastro.py:49-83`
+- Alerta SLA conserva o vencimento e desloca a conferência para o minuto 9. `app/chamados/management/commands/alertar_chamados_sla.py:25-39`
+
+As diferenças de instante acima decorrem do espalhamento autorizado. Impacto efetivo sobre colaboradores [nao verificado].
+
+## 4. Quem lê a agenda
+
+- Placar e vigia de atraso reconhecem listas de minutos e mantêm a tolerância de 30 minutos. `app/core/management/commands/pipeline_placar.py:16-53,124-130`
+- Medidor continua aceitando horários recorrentes como livres. `app/config/crons.py:1645-1652,2504-2510`
+- Render conserva as listas literalmente. As entradas por empresa têm passo zero. `app/config/crons.py:1655-1659,2050-2059`
+- MAPA e desenho tratam horários fixos diários. As contínuas continuam fora desse bloco. `app/core/management/commands/gerar_diagrama.py:164-194,882`
+- Telas mostram a idade real da lavra. Alarmes mantêm o teto de 15 minutos. `app/core/context_processors.py:130-133` e `app/chamados/management/commands/auditar_invariantes_chamados.py:1239,1280`
+
+## 5. O selo
+
+- O contrato protege o minuto cheio, as frequências atuais, o lembrete e a separação da badge e dos reconciliadores. `app/chamados/tests/test_contract_crons.py:630-651`
+- **Fila 1:** qualquer rotina nova, mesmo bem posicionada, exige atualizar a tabela fechada. O selo também examina somente uma data e ignora os deslocamentos por empresa. `app/chamados/tests/test_contract_crons.py:609-627,641`
+- Os anexos informam 40 testes verdes, oito mutantes rejeitados e suíte inteira verde com 23.385 testes. Execução independente [nao verificado]. [nao verificado]
+
+## 6. A virada
+
+- **Fila 2:** troca entre o disparo antigo e o novo pode juntar duas rodadas. Badge às 10:00 e 10:01, por exemplo, pode sobrepor execuções. O envelope executa sem trava de exclusão. `bin/cron_run.sh:7-13`
+- Também pode haver intervalo ampliado. Alertas avançados até 43 minutos, SLA até 69 e lastro até 119 se a troca ocorrer entre :39 e :40. `app/config/crons.py:419,458,807`
+- A troca após :59 e antes de :00 evita as duplicações curtas previstas pela grade. Instante efetivo da troca [nao verificado].
+- **Fila 3:** x_3 afirma que a medição das passadas da badge está em x_4. O anexo recebido contém somente os resultados dos testes. A medição, a amostra de espera do banco e a conferência de 24 horas estão [nao verificado]. [nao verificado]
+
+## 7. Documentação
+
+- Os 14 horários alterados conferem com o código. `app/docs/CRONS.md:21-36`
+- **Fila 4:** falta documentar `consumir_eventos_celula`, omissão anterior à fatia. O teste da documentação também ignora as novas listas de minutos. `app/config/crons.py:454`, `app/docs/CRONS.md:21-38` e `app/core/tests/test_crons_na_documentacao.py:64-85`
+
+Bateria, leitura final, render efetivo, instalação e check posterior seguem pendentes. [nao verificado]
+
+## 29/12 20:37 · sessao 7d66d1d49e98 · - · - · origem=Ronald (tmux)
+
+**Produção:** O consumidor roda a cada minuto em `saas_core`, por `docker exec ... tenant_command`, sem prioridade reduzida declarada. A batida usa o mesmo contêiner, com Gunicorn de dois processos e quatro threads cada. PostgreSQL e demais serviços de produção compartilham as vCPUs 0–3, equivalentes a dois núcleos físicos. `app/config/crons.py:21,450–451,1627–1630,2039–2056`, `app/gunicorn.core.conf.py:1–6,23–29`, `bin/recursos.sh:4–11,29–44`.
+
+O ensaio concentra o consumidor e 29 threads de batida em um processo Python, com cota agregada de uma CPU, e inicia o cron junto da rajada. O banco também compartilha as vCPUs 4–7. A medida pode exagerar concorrência pelo GIL e pela cota, mas omite a concorrência com outros serviços e requisições de produção. `x_3_roteiro_da_medida.py`, funções `worker` e `host`. Prioridades efetivas e tamanho da regressão em produção [nao verificado].
+
+**Custo de adiar:** A chave só poderia ser ligada depois da entrega do TXT da competência 12 e por decisão do dono. Adiar a obra adia a resposta antecipada, o recálculo pela fila e os leitores de conta pendente. `app/docs/CORTES.md:2286`.
+
+A cobertura de postos da GESTAO-DE-CAMPO-CELULAR-F1 espera esta obra pela mesma porta de batida, mas uma obra parada no dono ou encerrada não segura sua vez. `app/docs/CORTES.md:3074`. A correção de foto ausente também espera a cura da batida lenta. `app/docs/BACKLOG.md:947`.
+
+Já estão registrados como no ar a página de Gestão de Campo, Folha etapa 2 A, tabela da Resolver F2 e F4 e a baixa de eventos presos por conversa respondida. `app/docs/BACKLOG.md:827,3070,3072,3078,3084,3098`.
+
+## 29/12 20:36 · sessao ebaa4f66ed80 · UI-RESCISAO-V2 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 7 | proximo: corrigir os bloqueios, bateria de selos e leitura final | onde: app/templates/colaboradores/_desligar_form.html:1
+
+## 1. Aval, item por item
+
+- **1. Cumprido.** Estado elegível, data vazia e obrigatória, inclusive no servidor. `app/folha/views_rescisao.py:176`, `:211`
+- **2. Cumprido no fluxo ordinário.** Executor compartilhado, recusa de conta protegida e retorno à gaveta. `app/colaboradores/services/desligamento.py:210`, `app/folha/views_rescisao.py:221`
+- **3. Bloqueado.** Confirmação dispensável sem JavaScript e data do aviso sujeita a envelhecer. `app/templates/colaboradores/_desligar_form.html:1`
+- **4. Cumprido.** Posição relida, motivos existentes e link condicionado à permissão. `app/folha/views_rescisao.py:218`, `app/templates/folha/_rescisao_previa.html:30`
+- **5. Cumprido na gaveta.** Permissões independentes e recorte de visibilidade. `app/folha/views_rescisao.py:184`, `:210`, `:297`
+- **6. Cumprido.** Sem TXT calculado em lote pela saída vigente. `app/folha/services/rescisao.py:49`
+- **7. Preservado.** Nenhuma construção adicional desses três assuntos no diff fornecido. [nao verificado]
+
+## 2. O mesmo ato
+
+- Ambas as telas chamam o mesmo executor, que conserva cadastro, acesso, vínculos, chamados, histórico e trilha. `app/colaboradores/services/desligamento.py:210`, `:265`, `:288`, `:301`
+- Com o mesmo usuário e permissões estáveis, a autoria coincide. A gaveta relê o ator e atualiza também `request.user`. `app/folha/views_rescisao.py:200`, `app/colaboradores/services/desligamento.py:166`
+- A conta de gestão conserva suas proteções e recebe o ator relido na trilha. O aviso ao DP permanece agendado após o commit. `app/core/credenciais.py:422`, `app/colaboradores/services/desligamento.py:307`
+- **Fila 1.** O decorador antigo abrangia toda a view. A captura atual abrange o executor. Uma recusa externa a ele perdeu essa cobertura. Ocorrência concreta fora do executor [nao verificado]. `app/colaboradores/views.py:1501`, `:1742`, `app/colaboradores/services/desligamento.py:210`
+
+## 3. Sem confirmar
+
+- **Bloqueio 1.** Com JavaScript desativado, ambos os formulários permitem submissão nativa. O servidor aceita o ato sem comprovação da confirmação. Isso contraria diretamente o item 3. `app/templates/colaboradores/_desligar_form.html:2`, `:6`, `app/colaboradores/services/desligamento.py:212`
+- Com JavaScript atual, clique e Enter passam pelo formulário. Função ausente impede o envio. Caixa removida resulta em cancelamento. `app/templates/colaboradores/_desligar_form.html:6`, `app/templates/core/_dialogo.html:184`, `:272`
+- Uma gaveta nova dentro de página com script antigo fica impedida de enviar até a recarga. `app/templates/colaboradores/_desligar_form.html:6`
+- **Fila 2.** Os campos continuam editáveis após a montagem do aviso e a caixa não contém trava de foco por Tab. Conferir alteração dos valores durante a confirmação. `app/templates/core/_dialogo.html:149`, `:190`, `:251`, `:276`
+
+## 4. Duplo clique e concorrência
+
+- Efetivação repetida encontra o estado desligado sob a trava e recebe recusa. `app/colaboradores/services/desligamento.py:63`, `:163`, `:176`
+- Agendamento idêntico responde sucesso sem nova gravação. Data ou motivo diferente podem alterar a intenção e registrar novo histórico, conforme o comportamento anterior. `app/colaboradores/services/desligamento.py:227`, `:236`
+- **Fila 3.** R5 testa pedidos sequenciais. Dois usuários concorrentes e revogação de visibilidade ou de `ver_folha` durante o ato ainda precisam de prova específica. `app/folha/tests/test_rescisao_ato_unico.py:167`, `:195`
+
+## 5. Quem pode
+
+- Na gaveta, as três verificações ocorrem antes do executor e novamente sob a trava, com usuário relido. `app/folha/views_rescisao.py:184`, `:199`, `:207`
+- As frases de permissão aparecem e o TXT continua exigindo `editar_folha`. `app/templates/folha/_rescisao_posicao.html:105`, `app/templates/folha/_rescisao_previa.html:55`, `app/folha/views_rescisao.py:297`
+- **Fila 4.** O cadastro conserva a busca por PK sem recorte de visibilidade, comportamento anterior à obra. A gaveta aplica o recorte exigido pelo aval. `app/colaboradores/views.py:1747`, `app/folha/views_rescisao.py:187`
+
+## 6. Caixa de confirmação da casa
+
+- As alterações específicas do desligamento dependem de `data-desligamento`. Os demais chamadores conservam suas chamadas. `app/templates/core/_dialogo.html:248`, `:271`
+- Caixa desconectada passa a cancelar ações comuns. Bater ponto mantém a exceção `naoBloquear:true` e o tratamento de falha. `app/templates/core/_dialogo.html:184`, `app/templates/ponto/bater_ponto_v2.html:359`
+
+## 7. Aviso
+
+- As frases correspondem ao aval, com acentuação, data brasileira, motivo, tratamento de posto ausente e botões previstos. A interpolação por atributos e `textContent` protege apóstrofos e sinais de menor. `app/templates/colaboradores/_desligar_form.html:3`, `app/templates/core/_dialogo.html:130`, `:190`, `:228`
+- **Bloqueio 2.** O dia mostrado fica congelado na abertura do formulário. Depois da meia-noite, o cadastro com data vazia pode gravar o dia seguinte ao anunciado. A gaveta pode anunciar agendamento quando o servidor já efetiva. `app/templates/colaboradores/_desligar_form.html:1`, `app/templates/core/_dialogo.html:229`, `app/colaboradores/views.py:1749`, `app/folha/views_rescisao.py:214`
+- O fuso configurado é America/Sao_Paulo. `app/config/settings/base.py:95`
+
+## 8. Lista e veredito
+
+- Sem TXT exige estado desligado, início configurado, saída a partir do início e ausência de participante vigente da mesma saída. Empresa carregada junto e participantes consultados em lote. `app/folha/services/rescisao.py:55`, `:58`, `:80`
+- O predicado novo do veredito equivale ao anterior. Preserva a seleção por data, a alternativa por competência e o tratamento da repetição. `app/folha/services/rescisao_veredito.py:112`, `:144`, `:156`
+- **Fila 5.** A correção de HE mantém o critério anterior, mas participantes de competências diferentes podem disputar a mesma chave pessoa/dia sem ordenação explícita. Resultado concreto divergente [nao verificado]. `app/folha/services/rescisao.py:64`, `app/folha/models.py:285`
+
+## 9. Entre merge e recarga
+
+- Templates novos com código velho têm proteção por rota opcional, variáveis ausentes e formulário condicionado. O cadastro conserva sua rota existente e usa o aviso do template novo. `app/templates/folha/_rescisao_posicao.html:102`, `app/templates/folha/_rescisao_lista.html:12`, `app/templates/colaboradores/editar.html:274`
+- A combinação completa em execução [nao verificado].
+
+## 10. Testes [nao verificado]
+
+- R1–R8 cobrem os principais contratos. O c4 possui também testes próprios da conta protegida no cadastro. `app/folha/tests/test_rescisao_ato_unico.py:86`, `app/core/tests/test_chave_contas.py:453`
+- **Fila 6.** R2 compara as gravações nas três datas. R6 testa as duas larguras e as duas telas, mas intercepta os envios. Falta provar o percurso real no navegador até o banco e a emissão do TXT, além dos dois bloqueios identificados. `app/folha/tests/test_rescisao_ato_unico.py:126`, `:144`, `:224`, `:262`
+- **Fila 7.** X_4 apresenta 35 identificadores distintos de defeitos, embora anuncie 34. As saídas indicam os testes atingidos, mas os defeitos plantados integrais e seus motivos exatos estão [nao verificado]. X_9 informa suíte verde em outro hash, cuja correspondência está [nao verificado]. [nao verificado]
+
+## 11. Volta atrás
+
+- Pelo diff fornecido, a reversão restaura a implementação anterior sem migration. Desligamentos já efetuados permanecem gravados pelo executor. `app/colaboradores/services/desligamento.py:265`
+- A cópia não permitiu confirmar o hash pelo Git. Reversão isolada, bateria e leitura final [nao verificado].
+- Conferência feita somente em leitura. Duas janelas auxiliares excederam o limite solicitado. [nao verificado]
+
+## 29/12 20:35 · sessao 25e298bf7924 · FOLHA-GESTAO-ETAPA-3 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 2 | proximo: bateria de selos, smoke nas duas cascas e leitura final | onde: app/core/tests/test_smoke_chromium.py:278
+
+## 1. Aval, item por item
+
+- **1 — Cumprido.** Miolo do ícone idêntico ao aval, letra por letra, inclusive as cores. `app/templates/base.html:143`
+- **2 — Cumprido.** Menu antigo retirado, Mais conserva os três atalhos autorizados e o Painel encaminha à Folha nova. `app/templates/base.html:236`, `app/folha/views_gestao.py:278`, `app/colaboradores/views.py:2893`
+- **3 — Cumprido.** As três voltas apontam para a Folha nova, respeitando a decisão sobre Rubricas. `app/templates/folha/rubricas_quadro.html:4`, `app/templates/folha/integracoes_lista.html:4`, `app/folha/views.py:660`
+- **4 — Cumprido.** Manual com o acesso novo e sem o pré-requisito anterior. `app/templates/core/manual.html:186`
+- **5 — Atendido pelo diff apresentado.** Reversão isolada do commit [nao verificado]. [nao verificado]
+- **Complemento dos textos — Cumprido.** DP e Ausências. `app/templates/base.html:239`, `app/templates/base.html:242`
+- **Complemento da permissão — Cumprido.** Folha e Holerites usam `tem_acao` com `ver_folha`. `app/core/context_processors.py:42`, `app/templates/base.html:137`, `app/templates/base.html:247`
+
+## 2. Sobras do menu antigo
+
+- Nenhum consumidor dos blocos removidos foi encontrado. O script permanece necessário para Exportar e Raio-X no Fechamento. `app/templates/base.html:336`, `app/templates/ponto/fechamento.html:86-87`
+- O quadro Mais continua funcional e seu botão desaparece quando vazio. `app/folha/views_gestao.py:287`, `app/templates/folha/_gestao_barra.html:17`
+- O atalho antigo dentro do Retrato pertence à tela preservada. `app/templates/folha/_retrato_barra.html:95`
+
+## 3. Quem pode
+
+- Supervisão pura fica sem os atalhos. DP e superusuário continuam vendo. `app/colaboradores/mixins.py:348`, `app/colaboradores/mixins.py:395`, `app/folha/tests/test_gestao_atalhos.py:114`
+- Folha e Holerites consultam a mesma permissão exigida pelas respectivas telas. `app/folha/views_gestao.py:31`, `app/holerite/views.py:52`
+- Quem somente edita consegue abrir Rubricas, mas não recebe o Voltar para a Folha. `app/folha/views.py:38`, `app/templates/folha/rubricas_quadro.html:4`
+- As 26 contas editoras também possuem direito de leitura, conforme o dado fornecido. `x_3_decidido_pela_lei.md:3`
+
+## 4. Toda página
+
+- A consulta é preguiçosa. O colaborador comum fica fora do ramo do menu e os parciais HTMX não precisam avaliar essa variável. `app/core/context_processors.py:46`, `app/templates/base.html:125`, `app/templates/folha/_gestao_parcial.html:1`
+- A casca do aplicativo já dispensa esse menu. `app/templates/base_app.html:85`
+- **Fila 1.** Sem o processador, a condição ausente oculta os itens. Um caminho real de erro ou e-mail que prejudique usuário autorizado [nao verificado].
+
+## 5. Becos sem saída
+
+- As três telas antigas seguem acessíveis pelos endereços e pelas permissões anteriores. `app/folha/urls.py:7`, `app/folha/urls.py:29`, `app/ponto/urls.py:29`, `app/folha/views.py:122`, `app/ponto/views.py:1123`
+- Exportar volta para Rubricas, com o mesmo direito de edição. Integrações e Histórico exigem leitura e voltam para a Folha. `app/templates/folha/exportar.html:6`, `app/folha/views.py:38`, `app/folha/views.py:595`, `app/folha/views.py:654`
+- O retorno do Painel foi coberto pelo teste de navegação. `app/folha/tests/test_gestao_atalhos.py:148`
+
+## 6. Texto
+
+- As duas alterações de texto no menu correspondem ao complemento autorizado. O manual reproduz a orientação pedida. `app/templates/base.html:239-242`, `app/templates/core/manual.html:186`
+
+## 7. Testes [nao verificado]
+
+- Fechamento conserva as provas de recorte, competência, troca de empresa e retorno. `app/folha/tests/test_fechamento_para_folha.py:219-311`
+- Os atalhos restantes, as trocas HTMX e as travas do TXT continuam cobertos. `app/folha/tests/test_gestao_atalhos.py:41-102`, `app/folha/tests/test_gestao_folha.py:247`
+- A volta da tela anterior e a caracterização da barra continuam provadas. `app/folha/tests/test_gestao_volta1.py:271`, `app/colaboradores/tests/test_o122_etapa0_barra_e_a_mesma.py:242-262`
+- Defeitos f1 a f5 atingem os testes de remoção e retorno. `x_4_prova.txt:10-14` [nao verificado]
+- f6 e f7 atingem o teste do ícone. f8 a f11 atingem permissões e avaliação preguiçosa. `x_4_prova.txt:3-4`, `x_4_prova.txt:15-18` [nao verificado]
+- f12 a f16 atingem Mais e o atalho do Painel. `x_4_prova.txt:5-9`
+- A segunda prova registra 68 testes verdes e f3 vermelho pelo motivo esperado. A suíte fornecida registra 23.385 testes com resultado OK. `x_4_prova.txt:21-22`, `x_9_suite.txt:3` [nao verificado]
+- A abertura das cinco funções de janeiro de 2027 está coberta. A fotografia e a conferência visual nas duas resoluções [nao verificado]. `app/folha/tests/test_gestao_atalhos.py:172`
+
+## 8. Volta atrás
+
+- O diff apresentado concentra as alterações de navegação, apresentação e testes, sem alteração identificada de conta, cálculo ou TXT. `app/folha/views_gestao.py:255-292`
+- **Fila 2.** A cópia não possui metadados Git acessíveis. Identidade exata da revisão, teto de linhas e reversão isolada [nao verificado].
 
 ## 29/12 20:28 · sessao 853f8fd9c37f · FOLHA-GESTAO-ETAPA-4 · leitura · origem=Code
 
@@ -1327,128 +1547,4 @@ Suite inteira, mutantes executados, igualdade na sombra, bateria, verificador e 
 
 As medianas anteriores à presente fatia são 0,79–0,87 s para HE e 0,78–0,85 s para Batida (`x_3_medida.txt:10-17`). A melhoria efetiva e o cumprimento do alvo de 0,5 s permanecem **[nao verificado]**.
 
-## 29/12 20:03 · sessao cdbebc234008 · O280 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 3 | proximo: resolver a regra 51 no papel | onde: CLAUDE.md:197 [nao verificado]
-
-**DIVERGENCIA** — Nenhuma identificada.
-
-**Reconferencia das correcoes**
-
-00. Sim. O construtor inteiro aguarda a resposta da regra 51. (LEIS.md:138)
-0a. Sim. A lacuna de lei sera tratada antes do codigo. (CLAUDE.md:197-205)
-0b. Sim. A vez condiciona todos os passos. (x_1_aval.txt:1)
-0c. Sim. O defeito plantado em memoria preserva a zona inviolavel. (CLAUDE.md:123,177)
-0d. Sim. Censo previo e leitura final foram incluidos. (CLAUDE.md:177)
-
-**OBSERVACAO**
-
-1. Conforme. Casos escritos pela regra antes do codigo. (app/docs/LEIS.md:138)
-2. Conforme. Uma volta, 180 linhas de teste, zero produto. Pino e gemeo medido preservados. (x_1_aval.txt:1; app/ponto/tests/test_o280_bateria_da_lei.py:54-62)
-3. Conforme. A precedencia literal do aval foi respeitada no plano. (x_1_aval.txt:1)
-4. Conforme. Mao unica, mutante, volta do meio, certificacao e opus final. (CLAUDE.md:150-177; app/docs/LEIS.md:133-135)
-5. Conforme. Nenhuma fatia seguinte foi liberada. (x_1_aval.txt:1)
-
-Escopo — O plano cabe integralmente no aval. (x_1_aval.txt:1)
-O1. Usar arquivo de teste novo, conforme o registro da bateria. (app/docs/BACKLOG.md:1785-1786)
-O2. A exclusao da dobra aparece no codigo. A autoridade da regra ainda precisa ser localizada. (app/ponto/motor_calculo_v2.py:3099; CLAUDE.md:38)
-O3. Registrar a conferencia verde pelo escritor oficial antes do construtor. (bin/disjuntor.py:3395-3396)
-
-**NAO VERIFICADO** — Registro dos documentos de 29/12, cobertura das 15 regras, estimativa de linhas, pousos anteriores, horarios e disponibilidade de vaga. [nao verificado]
-
-**O que segura o pouso** [nao verificado]
-- Lacuna da regra 51, casos incompletos ou teto excedido. (LEIS.md:138; CLAUDE.md:31)
-- Precedencias ou vaga pendentes. (x_1_aval.txt:1)
-- Censo, prova do mutante, volta do meio ou verificacao pendentes. (CLAUDE.md:150-177)
-- Suite inteira sem certificacao, arvore divergente, B3 ativo ou opus final sem aprovacao. (CLAUDE.md:176; .claude/skills/cura-e-selos/SKILL.md:50-57; .claude/skills/paradas-e-avais/SKILL.md:21-28)
-- Pouso fora da porta oficial ou comboio misturado com instrumento. (app/docs/LEIS.md:133-135)
-
-## 29/12 20:00 · sessao 8751c05fffa9 · O280 · leitura · origem=Code
-
-RESUMO: achado | nenhuma lei escrita responde | proximo: perguntar as duas opções | onde: app/docs/LEIS.md:119-120,138
-
-**Candidatas examinadas**
-
-- `app/docs/LEIS.md:119` — L-085: “A JORNADA PERTENCE AO DIA DE INICIO”. **NÃO RESPONDE PORQUE** determina a semana à qual pertence a jornada.
-- `app/docs/LEIS.md:120` — L-086: “domingo ou feriado so pagam dobra em dia NAO previsto”. Emenda: “feriado previsto DOBRA conforme feriado_em_dobra do ciclo”. **NÃO RESPONDE PORQUE** determina quando há dobra.
-- `app/docs/LEIS.md:122` — L-088: “falta e dia previsto sem trabalho e sem justificativa”. **NÃO RESPONDE PORQUE** define a falta.
-- `app/docs/LEIS.md:117` — L-097: “feriado trabalhado e lei, paga direto pelo ciclo, nao entra no filtro de autorizar HE”. **NÃO RESPONDE PORQUE** dispensa a autorização da HE.
-- `app/templates/core/manual.html:367` — “Horas extras refletem no DSR (Súmula 172 TST).” **NÃO RESPONDE PORQUE** não especifica a inclusão da dobra.
-- `app/ponto/tests/test_feriado_sumula146.py:1` — “feriado trabalhado paga TODAS as horas em dobro”. **NÃO RESPONDE PORQUE** descreve o pagamento do feriado.
-- `app/ponto/tests/test_feriado_12x36_art59a.py:5-10` — Art. 59-A: “serao considerados compensados os feriados”. **NÃO RESPONDE PORQUE** trata da compensação no 12x36.
-- `app/docs/CORTES.md:967` — “A dobra de feriado devida pelo ciclo [...] fica fora da conta do PRONTO de frota”. **NÃO RESPONDE PORQUE** trata do critério de aprovação da obra.
-- `app/docs/BACKLOG.md:2485` — “HE e reflexo no DSR saem menores que a regra (L-085)”. **NÃO RESPONDE PORQUE** trata do previsto descontado repetidamente.
-- `app/docs/BACKLOG.md:1781` — “SDF/intermitente em feriado NAO recebe dobra”. **NÃO RESPONDE PORQUE** delimita quem recebe a dobra.
-- `app/docs/RELATO-ARQUIVO.md:20348-20349` — “a folga trabalhada paga 100% tambem e extra; o cartao soma o que o TXT emite”. **NÃO RESPONDE PORQUE** trata do total de extras apresentado no cartão.
-- `app/docs/LEIS.md:889` — CCT PR000251/2026, cl. 25: “folgas semanais compensando domingos e feriados sem dobra ou HE a 100%”. **NÃO RESPONDE PORQUE** trata especificamente do regime SDF.
-- `app/docs/LEIS.md:928,982` — CCTs PR000573/2026 e PR000687/2026: “piso [...] com DSR incluído”. **NÃO RESPONDEM PORQUE** tratam de comissionados.
-- `app/core/regua_cct.py:138-140` — CCT cl. 38-d: “considerada normal de 60 (sessenta) minutos”. **NÃO RESPONDE PORQUE** trata da duração da hora noturna.
-
-**Limite documental:** `app/docs/cct/` não consta na cópia. O inteiro teor da Lei 605/49, das Súmulas 146 e 172 e das convenções permanece [nao verificado]. A skill de validação exige a resposta pela regra (`.claude/skills/validacao-do-calculo/SKILL.md:15-16`).
-
-**Pergunta ao Ronald**
-
-As horas trabalhadas em dia pago em dobro também devem aumentar o reflexo das horas extras no repouso?
-
-Exemplo hipotético, mantendo cinco dias trabalhados, dois repousos, 2h30 extras comuns e 5h trabalhadas em feriado pago em dobro. Fórmula de referência em `app/ponto/tests/test_dsr_reflexo_sumula172.py:4-5`.
-
-- **A — Excluir a dobra:** 150 ÷ 5 × 2 = **60 minutos (1h)** de reflexo.
-- **B — Incluir a dobra:** (150 + 300) ÷ 5 × 2 = **180 minutos (3h)** de reflexo.
-
-A opção B acrescentaria 2h de reflexo à apuração. Ambas preservam o pagamento da dobra. A diferença monetária efetiva no holerite está [nao verificado].
-
-**Regra 51 permanece sem resposta normativa localizada.**
-
-## 29/12 19:59 · sessao dbdf2f5b06f5 · O280 · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | observacoes 4 | proximo: corrigir item 1 | onde: bin/disjuntor.py:3228
-
-**0. Divergências anteriores**
-
-- Sim. Lacuna de lei registrada antes do código. app/docs/LEIS.md:138.
-- Sim. Vez respeitada em todos os passos. x_1_aval.txt:1.
-- Sim. Defeito plantado em memória preserva a zona inviolável. CLAUDE.md:123.
-- Sim. Censo anterior e leitura final previstos. CLAUDE.md:177.
-
-**DIVERGÊNCIA**
-
-- Item 1. O aval limita a abertura à fatia 1. A frase “a regra 25 segue sem esperar” contraria o dossiê, que exige perguntas resolvidas para abrir construtor. A linha `lei:` estaciona a obra inteira. .claude/skills/fila-e-dossie/SKILL.md:34, bin/hook_stop_fila1.py:1732-1784.
-- Correção mínima: “Se a lacuna da regra 51 persistir, a regra 25 fica preparada no papel e o construtor aguarda a resposta.” bin/disjuntor.py:3227-3228.
-
-**OBSERVAÇÃO**
-
-- Item 2. Conforme. Somente testes, 180 linhas, uma volta, com pino e gêmeo medido. x_1_aval.txt:1, app/ponto/tests/test_o280_bateria_da_lei.py:54-61.
-- Item 3. Conforme. Todos os passos sujeitos à vez e à vaga sobrante. x_1_aval.txt:1.
-- Item 4. Conforme. Mutante em memória permitido, com falha pelo motivo certo. .claude/skills/codex-e-agentes/SKILL.md:22-23.
-- Item 5. Conforme. Nenhuma ampliação do escopo autorizado. x_1_aval.txt:1, CLAUDE.md:31.
-
-**NÃO VERIFICADO**
-
-- Cobertura das 15 regras, estimativa de 50 linhas, ausência de lei para a regra 51 e horários dos dois pousos. [nao verificado]
-
-**2. Escopo:** respeitado, ressalvada a divergência do item 1. x_1_aval.txt:1.
-
-**3. Portões do pouso** [nao verificado]
-
-- Lei respondida, dossiê fechado, reconferência válida e vez cumprida. CLAUDE.md:239-241, bin/disjuntor.py:3227-3228, x_1_aval.txt:1.
-- Teto respeitado, prova do defeito e volta do meio verdes. x_1_aval.txt:1, CLAUDE.md:150-154.
-- Verificador aprovado, inteira certificada e opus final aprovado. .claude/skills/cura-e-selos/SKILL.md:38-54.
-- Árvore certificada intacta e deploy pelo rito obrigatório. .claude/skills/raias-e-pouso/SKILL.md:41-49.
-
-## 29/12 19:57 · sessao 5859ae733ddb · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 4 | proximo: seguir a fila | onde: CLAUDE.md:248 [nao verificado]
-
-DIVERGENCIA: nenhuma demonstrada pelas regras e pelo dado fornecido.
-
-OBSERVACAO 1 — Cabe ao titular aceitar o risco transitório descrito. A L-107 exige merge e recarga no mesmo ato, e o B3 admite liberação pelo titular. (app/docs/LEIS.md:135; bin/disjuntor.py:2809)
-
-OBSERVACAO 2 — A opção (b) autoriza expressamente a subida como estava. O rearme manual dispensa nova aprovação para liberar o B3. (x_1_aval.txt:1; bin/disjuntor.py:2286-2293)
-
-OBSERVACAO 3 — O escopo relatado respeita o aval literal. A construção da outra obra depende do aval próprio. (CLAUDE.md:196; x_1_aval.txt:1)
-
-OBSERVACAO 4 — Nenhum ato adicional exigido pelo aval literal foi identificado. Seguir a fila e parar em lei ou `!` está de acordo com CLAUDE.md:248.
-
-NAO VERIFICADO — Suíte verde, demais portões do pouso, duração efetiva da janela, trilhas dos rearmes e documentos de 28 e 29/12. [nao verificado] [nao verificado]
-
-_8517 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8521 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

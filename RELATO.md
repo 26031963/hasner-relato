@@ -20054,6 +20054,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 20:36:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:12645c40c2 (931 car., na trilha privada)
+
 **29/12 20:24:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3bed66e36e (5556 car., na trilha privada)
 
 **29/12 19:55:53 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:7e637252b8 (50 car., na trilha privada)
@@ -29253,3 +29255,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 20:31 colhido ESCOPO-POR-BASE r_arq2f/r.rc (20:31 rc=9): largada com o sha errado, porque o commit foi recusado pela linha LEI-AKITA; parada, job cancelado e refeita no commit certo
 - 20:31 ESCOPO-POR-BASE, arquivos, fatia 2: correção do caderno gravada em cópia (a06c8659a, refs/rescaldo/arquivos-2f), 2 linhas de produto e 13 de teste; a fatia fica em 32 de 60 e 175 de 180
 - 20:31 DESPACHO ESCOPO-POR-BASE: código certo, vermelho e 3 defeitos -> pista 2 (r_arq2f) | suíte das três fatias -> pista 3, fim da fila (volta_arq2f) | leitura -> Codex verificador (verif_arq2f)
+- 20:33 colhido FOLHA-GESTAO-ETAPA-3 volta_fr/r.rc (20:32 rc=0): suíte inteira do comboio c50 verde em 529216005, 23.385 testes
+- 20:33 DESPACHO c50 (FOLHA-GESTAO-ETAPA-3, UI-RESCISAO-V2, GESTAO-DE-CAMPO-CELULAR, PILHA-DA-BATIDA-RECALCULO-INLINE): leitura do verificador -> Codex (verif_icone, verif_ato, verif_rotinas) | leitura final com APROVA-DIFF -> opus verificador, quatro
+- 20:35 colhido PILHA-DA-BATIDA-RECALCULO-INLINE mede_iso5/r.rc (20:33 rc=0): não empatou. Batida com a chave desligada contra hoje, 58 de cada: acima de 4 s, 11 contra 3; pior, 7,9 contra 5,8 s; mediana, 2,0 contra 1,8. A espera causada pela rotina foi de 21 s para 0; sobram 31 s fora de trava, nas primeiras da rajada. Pela condição do aval BATIDA-A-UMA-VOLTA-2912-1846, não sobe
+- 20:35 PRE-APROVADO-AMPLIA (a): suíte da peça da batida cancelada na pista 3 (volta_trava, job 1229203253_89406199, da própria sessão), porque a peça não sobe assim; a vaga foi para a Resolver
+- 20:35 colhido PILHA-DA-BATIDA-RECALCULO-INLINE volta_trava/r.rc (20:34 rc=9): superado, cancelada pela sessão
+- 20:35 colhido PILHA-DA-BATIDA-RECALCULO-INLINE verif_trava/r.rc (20:35 rc=2): superado, não saiu porque a suíte foi cancelada
+- 20:35 DESPACHO PILHA-DA-BATIDA-RECALCULO-INLINE: por que as primeiras da rajada seguem lentas sem a trava, e o que empataria -> Codex leitura (causa_iso5); depois, volta ao Ronald com os números
+- 20:35 colhido FOLHA-GESTAO-ETAPA-4 mede_10/r.rc (20:34 rc=0): item (10) do aval FOLHA-FOCO-NO-TXT-2912-1935: das 186 pessoas do Admin na foto das 08:08, 15 abririam a gaveta da Resolver com zero caso, lida às 20:33: Cadastro 5 de 5, Escala 5 de 48, Batida 3 de 8, Ausência 1 de 58, Sem causa 1 de 6, HE 0 de 61. A soma por motivo confere com Falta resolver nas 4 empresas. A foto é da manhã e os casos são da hora
+- 20:35 colhido FOLHA-GESTAO-ETAPA-3 verif_icone/r.rc (20:35 rc=0): Folha como caminho único do menu, 0 bloqueio e 2 de fila, os dois só do que a cópia da leitura não alcança (reversão e revisão do Git); falta a leitura final do opus
