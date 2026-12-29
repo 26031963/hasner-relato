@@ -19838,6 +19838,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**28/12 22:42:28 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:616790fe8d (505 car., na trilha privada)
+
+**28/12 22:39:18 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3b7861dd4d (652 car., na trilha privada)
+
 **28/12 22:17:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a9f92c5047 (700 car., na trilha privada)
 
 **28/12 22:07:35 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:120b5b3986 (538 car., na trilha privada)
@@ -27783,3 +27787,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 22:27 colhido DATA-DIGITADA r_a1/r.rc (22:26 rc=9): parada por mim, o defeito de Atividades tinha o nome de arquivo errado e não chegou a ser aplicado; volta_a1 e verif_a1 paradas junto. O produto estava em 61 linhas, uma acima do teto: dois ouvintes iguais viraram um laço, e fica em 60 de 60 e 120 de 120. Commit eaa77654f; prova r_a2 com 13 defeitos, volta_a2 e verif_a2 em sequência
 - 22:27 superado DATA-DIGITADA volta_a1/r.rc (22:26 rc=9)
 - 22:27 superado DATA-DIGITADA verif_a1/r.rc (22:26 rc=9)
+- 22:33 colhido ESCOPO-POR-BASE construtor_t1b/r.rc (22:28 rc=0): a tela Contas e setores passa a gravar pelos escritores do miolo; 566 de 585 linhas de produto e 420 de 420 de teste. Ruff e transação limpos; o import tardio acusa os dois nomes do miolo, que sobe antes. Sai app/core/regra_contas_setores.py, que se declarava provisória até este ponto. Commit 71922a622 (refs/rescaldo/uac-t1b), com a cura da senha por baixo. Prova r_t1b, 30 defeitos em r_t1bm; construtor_t2a na fila
+- 22:33 colhido CENTRAL-DE-ACAO-LISTA-F3 r_b2ab/r.rc (22:28 rc=1): 32 testes novos e 1.595 vizinhos verdes; caiu 1 contrato, porque a função que acha as pessoas do aviso não estava no inventário dos dias civis. Registrada, só teste; r_b2ac, volta_b2ac e verif_b2ac em sequência
+- 22:33 colhido CENTRAL-DE-ACAO-LISTA-F3 volta_b2ab/r.rc (22:28 rc=75): não rodou; superada pela volta_b2ac
+- 22:33 colhido CENTRAL-DE-ACAO-LISTA-F3 verif_b2ab/r.rc (22:28 rc=75): não rodou; superado pelo verif_b2ac
+- 22:34 colhido ESCOPO-POR-BASE r_t1a2/r.rc (22:34 rc=0): lote 1 da T1 verde em dois jobs sobre 2eb5d254e; as 9 quedas da r_t1a eram pista carregada. Os 23 defeitos correm em r_t1am2
+- 22:36 colhido ESCOPO-POR-BASE r_m2b/r.rc (22:35 rc=0): miolo, 337 testes verdes e 20 de 20 defeitos pegos; r_m3b corre atrás
+- 22:36 colhido DIA-DA-BATIDA-JUIZ-UNICO cirurgia/medida/p2e/r.rc (22:34 rc=0): parte (2), segunda e última volta, contra a parte (1): mudam 768 dias; na ficha, 33 dias acertam e 5 pioram (col219 13/11, col382 20/12, col923 19/12 e 24/12, col841 19/11 nas marcas), mais 3 de cadastro (col899 26/09, col923 17/12 e 18/12). O caso de origem não fecha: col922 em 20/12, a lei manda 525 min, hoje saem 465 e sairiam 389. Passam a ficar em aberto 25 jornadas na 10, 34 na 11 e 32 na 12. Pelos itens (6) e (7) do DIA-PARTE-DOIS-2812-1845, não sobe, encerra e volta ao Ronald
+- 22:36 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: causa de cada um dos nove dias e a recomendação única para o Ronald (p2/laco_fim) -> Codex leitura; o AVISO sai quando ela voltar. A parte (1) segue o caminho dela
+- 22:38 superado DIA-DA-BATIDA-JUIZ-UNICO p2/cegas/r.rc (22:37 rc=9): leitura às cegas da parte (2) parada por mim antes de começar; a parte (2) encerrou na medida
