@@ -28229,3 +28229,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:07 colhido GESTAO-DE-CAMPO-CELULAR medida_3/r.rc (06:07 rc=0): medida da tela Meu dia pelos três caminhos, com traço; números na linha seguinte
 - 06:08 colhido ESCALA-BOTAO-ADMIN construtor_2/r.rc (06:06 rc=0): conserto do botão entregue; sessão confere e junta
 - 06:08 GESTAO-DE-CAMPO-CELULAR, tela Meu dia, 104 pessoas e 11 postos na sombra: 2,4 s com a Resolver já lavrada, 5,9 s quando a conta é feita na hora, página idêntica nos dois caminhos; passa dos 2 s, a fatia espera. O peso é a leitura de 13 mil perguntas para listar os casos vivos (1,5 s só no dono de cada pergunta). Vai para a volta dela, junto com o que a leitura do Codex achar
+- 06:11 colhido FOLGA-NO-RESOLVER-DIA construtor_3/r.rc (06:07 rc=0): o import volta para dentro da função, 2 linhas; junto na peça 5, eed3ae6bf
+- 06:11 COMBOIO de seis peças refeito com os dois consertos: peça 5 eed3ae6bf, peça 6 77eaeb360 (árvore d73b5b26c); suíte inteira volta_c36b na pista 3 e os 21 vermelhos à parte em BOTAO/r_3
