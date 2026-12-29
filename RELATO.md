@@ -20054,6 +20054,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 20:24:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3bed66e36e (5556 car., na trilha privada)
+
 **29/12 19:55:53 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:7e637252b8 (50 car., na trilha privada)
 
 **29/12 19:55:20 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:7e637252b8 (50 car., na trilha privada)
@@ -29236,3 +29238,13 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 20:17 colhido ESCOPO-POR-BASE verif_arq2e/r.rc (20:16 rc=0): leitura válida, 49 comandos; 1 bloqueio, a ordem da recusa no caderno em lote (app/relatorios/views.py:1374), contra o D-5; 3 de fila; volta ao Ronald pelo item (2) do aval, pergunta no topo
 - 20:17 colhido ESCOPO-POR-BASE verif_arq3e/r.rc (20:16 rc=0): leitura válida, 63 comandos; 1 bloqueio, o registro antigo que dois clientes possam ter gravado (app/core/media_protegida.py:119); 4 de fila; laco_arq3 conta em produção e decide pela lei. Gastos das três fatias: 237 de 500 linhas de produto e 553 de 600 de teste
 - 20:17 DESPACHO ESCOPO-POR-BASE arquivos fatia 3: contagem em produção e decisão -> Codex leitura com sonda (laco_arq3)
+- 20:22 colhido ESCOPO-POR-BASE laco_arq3/r.rc (20:19 rc=0): não segura o pouso. DECIDIDO PELA LEI PRINCIPIO: a fatia 3 segue como está | contestável. Em produção, 1 cliente, 422 registros antigos, nenhum nomeado por dois; vai à lista como ESCOPO-POR-BASE-ISOLAMENTO-REGISTROS-LEGADOS
+- 20:22 colhido FOLHA-GESTAO-ETAPA-4 construtor_1/r.rc (20:17 rc=0): fatia 1 pronta, 198 linhas de produto e 349 de teste com três testes antigos acertados pela sessão; ruff e mypy verdes; commit cfae2776f, e 210d5b3a5 em cima do topo do c50 (wt-folha4-f1-2912)
+- 20:22 DESPACHO FOLHA-GESTAO-ETAPA-4: código certo, vermelho e 14 defeitos -> pista 2 (r_f1) | volta do meio -> pista 3 (volta_f1) | leitura -> Codex verificador, depois da volta
+- 20:22 colhido CENTRAL-DE-ACAO-LISTA-F4 r_fl1/r.rc (20:18 rc=0): 410 testes verdes, o vermelho e os dez defeitos pegos
+- 20:22 DESPACHO CENTRAL-DE-ACAO-LISTA-F4: igualdade da tela, página por página -> sombra (igual_fl1, depois da mede_iso5) | volta do meio -> pista 3 (volta_fl1) | leitura -> Codex verificador (verif_fl1)
+- 20:22 colhido O280 roteiro_51/r.rc (20:19 rc=0): roteiro da regra 51 pronto e lido; o reflexo aparece no mensal e na tela, e o TXT não leva esse campo (app/folha/export.py:507); roda na sombra depois da igualdade da Resolver (mede_51)
+- 20:23 UNIFORMES: pedido do construtor escrito do dossiê (logs/UNIFORMES/construtor_1/brief.modelo, tetos 700 e 600, uma volta) e lançador armado; a cópia nasce sozinha da main quando o c50 estiver no ar
+- 20:23 DECISÃO TÉCNICA UNIFORMES: pedido de posto que ficou inativo, ou sem posto, aparece pela pessoa que a conta atende, para não sumir da central
+- 20:24 ESCOPO-POR-BASE: os dois casos que os laços mandaram para a lista estão no BACKLOG (HOLERITE-EMPRESA-HISTORICA-SEM-CADASTRO e ESCOPO-POR-BASE-ISOLAMENTO-REGISTROS-LEGADOS), registrados sem construir
+- 20:25 DESPACHO FOLHA-GESTAO-ETAPA-4 (10): roteiro da medida, quantas pessoas do Admin teriam zero caso na gaveta da Resolver -> Codex leitura (roteiro_10) | ler e rodar em produção, só leitura -> sessão
