@@ -19943,6 +19943,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 14:08:29 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:4874f82957 (715 car., na trilha privada)
+
 **29/12 14:00:46 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d6fe8e2d42 (6210 car., na trilha privada)
 
 **29/12 13:35:51 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:45a1488b49 (496 car., na trilha privada)
@@ -28771,3 +28773,15 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 14:05 RESOLVER-PISCA, item (1): a cura pronta (8620680ef e 70023ff68) entrou sem conflito sobre o topo do quinto comboio, dce06dabb, mesmo conteúdo da original; prova refeita em logs/CENTRAL-DE-ACAO-LISTA/he3 (recorte na sobra da pista3, volta atrás da do quinto comboio, verificador depois).
 - 14:05 RESOLVER-PISCA, itens (2) e (6): medida por pedaço em logs/CENTRAL-DE-ACAO-LISTA-F4/medida_pedacos, em produção, só leitura, depois do pouso do terceiro comboio; prova de igualdade em logs/CENTRAL-DE-ACAO-LISTA/he3/igual, na cópia do banco, depois da medida.
 - 14:06 colhido ESCOPO-POR-BASE volta_c46/r.rc (14:05 rc=0): suíte inteira do terceiro comboio refeito verde, 23.355 testes; falta a bateria de selos para o pouso
+- 14:07 RESOLVER-PISCA, item (1): no recorte da cura, 1 de 620 caiu, test_dia_avulso_e_lote_guardam_os_commits_por_dia, do arquivo test_avisos_resolver que a sessão acrescentou; ele usa um tipo de ausência semeado por migration e apaga o banco entre casos. O mesmo grupo roda na base sem a cura, e o arquivo sozinho em três árvores (he3/grupo_base e he3/avulso); a volta e o verificador esperam o veredito combinado em he3/r2.
+- 14:08 colhido CENTRAL-DE-ACAO-LISTA he3/avulso/r.rc (14:08 rc=0): test_avisos_resolver sozinho verde nas três árvores (main que sobe, topo do quinto comboio e com a cura), 17 testes em cada; falta o mesmo grupo na base para fechar a causa da queda no recorte
+- 14:09 colhido ESCOPO-POR-BASE volta_tp1/r.rc (14:08 rc=1): trilha do painel, volta do meio vermelha, 14 de 23.354; causa em leitura
+- 14:09 colhido ESCOPO-POR-BASE verif_tp1/r.rc (14:08 rc=2): leitura não saiu, porque a volta não ficou verde
+- 14:09 colhido CENTRAL-DE-ACAO-LISTA he3/r1/r.rc (14:08 rc=1): os dez defeitos plantados pegos pelo teste certo e os contratos verdes; o vermelho é só o test_dia_avulso, em apuração no grupo da base; veredito combinado em he3/r2
+- 14:10 ESCOPO-POR-BASE, trilha do painel: as 14 quedas têm três causas. Doze são da peça: a função da trilha pede a conexão do banco logo na entrada e os testes que usam dublê não a têm; uma é documento da main, a hora de um ensaio citada no texto literal de um corte (CORTES.json:4843), que o selo dos horários não isenta; uma é o download do navegador cortado na pista 2 cheia, vermelho falso conhecido.
+- 14:10 DESPACHO ESCOPO-POR-BASE construtor_ob3: volta 1, a única da trilha do painel, e uma linha no selo dos horários, em commit à parte -> Codex construtor, larga quando a bateria soltar a máquina
+- 14:11 colhido CENTRAL-DE-ACAO-LISTA he3/grupo_base/r.rc (14:10 rc=1): o mesmo grupo, na base sem a cura, cai no mesmo test_dia_avulso; a queda não é da cura, é o teste que perde o cadastro de ausência semeado por migration quando outro teste apaga o banco antes dele
+- 14:11 colhido ESCOPO-POR-BASE volta_arq1/r.rc (14:09 rc=1): arquivos, fatia 1, 4 de 23.526. Duas são da fatia: a trava da conta fora da função da casa e a hora solta no teste novo. Duas não são: o js da tela Contas ainda não publicado e o navegador na mesma tela
+- 14:11 colhido ESCOPO-POR-BASE verif_arq1/r.rc (14:09 rc=2): leitura não saiu, porque a volta não ficou verde
+- 14:11 DESPACHO ESCOPO-POR-BASE construtor_arq1b: volta 1, a única da fatia 1 dos arquivos, sobre a fatia rejuntada no topo do quinto comboio (0fd289e13, mesmo conteúdo) -> Codex construtor, larga quando a bateria soltar a máquina
+- 14:11 colhido CENTRAL-DE-ACAO-LISTA he3/r2/r.rc (14:10 rc=0): cura da hora extra da gaveta, recorte verde sobre o topo do quinto comboio: o grupo com os testes de porta que o aval lista, sem mudar nenhum, os contratos e os dez defeitos pegos; a volta do meio espera a do quinto comboio
