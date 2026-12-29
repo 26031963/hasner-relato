@@ -28544,3 +28544,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:36 suíte inteira do quinto comboio (volta_c42) armada: espera a dos instrumentos, a prova e a leitura da conta de campo
 - 10:42 RETOMA-VAGA: vaga vazia pela bateria do segundo comboio (máquina sozinha até perto de 11:14), não por fila; quatro construtores armados para o fim dela
 - 10:42 junção do quinto comboio (144b95700): import tardio 0 acusados e inventário de dado pessoal 0 colunas de fora, contra o topo dos instrumentos
+- 10:46 ESCOPO-POR-BASE, quadro dos setores: leitura final REPROVOU por um ponto: entre o merge e a recarga as abas Contas e Setores caem, porque a página nova pede arquivo e rota que o código velho não tem; só superusuário vê, por segundos, mas o corte lista página que cai entre o que segura. Conferido no código. Voltas da peça já usadas
+- 10:46 DESPACHO ESCOPO-POR-BASE: se a guarda cabe no teto e como prová-la -> Codex leitura (laco_t2c), quando a bateria soltar a máquina; a suíte do quinto comboio (volta_c42) foi retirada antes de começar, porque a árvore vai mudar
+- 10:48 colhido ESCOPO-POR-BASE c39f/host/r.rc (10:48 rc=1): bateria do segundo comboio VERMELHA num selo só, test_esmeril_batida_censo: a função obrigacoes_sem_pedido_recalculo, de ponto/registro_batida.py, está sem quem a chame. Nada subiu, 0 de 8
+- 10:48 colhido ESCOPO-POR-BASE construtor_ob1/r.rc (10:48 rc=75): o conserto do autor na trilha não abriu, porque as contas não subiram; volta a esperar o pouso
+- 10:48 colhido PILHA-DA-BATIDA-RECALCULO-INLINE mede_c40b/r.rc (10:48 rc=1): a medida não começou, o roteiro recusou o commit de uma das cópias
