@@ -1,7 +1,128 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 18:38** · publicado em **29/12/2026 18:38** (UTC-3)
+> Ultima resposta processada: **29/12/2026 19:38** · publicado em **29/12/2026 19:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 19:38 · sessao 865366f8c1d6 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 4 | proximo: devolver os achados ao responsável pelo corte | onde: bin/sombra_regras_pessoais.py:48,59
+
+**1. Os bloqueios anteriores**
+
+- Os logins e o motivo de correção passaram a ser mascarados integralmente. `bin/sombra_regras_pessoais.py:38-39,184-188`
+- Em cada uma das três colunas textuais, `palavraficticia`, `QZX`, `123`, `ação` e `linha\noutra` viram códigos. Vazio e nulo permanecem. `bin/sombra_regras_pessoais.py:38-39`
+- No recibo, esses mesmos textos viram códigos sob a chave `motivo`. Número curto fora dessa chave permanece. Vazio e nulo permanecem. `bin/sombra_regras_pessoais.py:41-52`
+- **Bloqueio 1.** O recibo pode conservar a matrícula pessoal quando ela contém até seis dígitos. O escritor guarda esse identificador como texto em `foto.codigo_dominio`. A exceção destinada a números acaba preservando também identificadores pessoais. `app/folha/services/rescisao_veredito.py:79,93,125; bin/sombra_regras_pessoais.py:21,48`
+- **Fila 1.** Uma chave JSON contendo nome continuaria legível e o selo aceitaria. D-3 manda preservar chaves. Ocorrência real desse caso [nao verificado]. `bin/sombra_regras_pessoais.py:43; bin/sombra_selo_pessoal.py:53`
+
+**2. Chave única**
+
+- Código de 34 caracteres, dentro dos limites de 450 e 150. SHA256 truncado em 128 bits reduz a possibilidade de colisão. A segunda aplicação conserva o código. `app/colaboradores/models.py:768-769; bin/sombra_regras_pessoais.py:24,38-39`
+- **Fila 2.** A unicidade prática atende D-2. Existe colisão determinística caso uma reserva original já seja exatamente o código produzido para outra reserva. Existência desse par [nao verificado]. `bin/sombra_regras_pessoais.py:39`
+
+**3. TXT da rescisão**
+
+- A montagem normal produz registros 10 de 43 caracteres e registros 11 de 11 caracteres. A máscara conserva posições, valores e quebras de linha nesses formatos ASCII. `app/folha/export.py:38-49,269-275; bin/sombra_regras_pessoais.py:55-65`
+- **Bloqueio 2.** O escritor aceita código de integração com dígitos Unicode. Por exemplo, `１` passa pelo preenchimento e pela validação com `isdigit()`, mas escapa de `[0-9]` na máscara. A linha inteira vira código de 34 caracteres, perdendo o formato. Ocorrência em produção [nao verificado]. `app/folha/views.py:611-618; app/folha/export.py:37-49,331-333; bin/sombra_regras_pessoais.py:59-63`
+- **Fila 3.** Uma matrícula original começando por `99` permanece crua e passa no selo. É consequência expressa de D-4. A mesma matrícula gera o mesmo código entre arquivos, mas uma pessoa que trocar de matrícula poderá receber outro código. `bin/sombra_regras_pessoais.py:60-61; bin/sombra_selo_pessoal.py:53`
+
+**4. Selo e primeira cópia**
+
+- O selo recusa valores que ainda seriam alterados nas três colunas textuais, no recibo e no TXT. As exceções apontadas acima também passam pelo selo. `bin/sombra_selo_pessoal.py:49-55,95-98`
+- O resultado no banco de ontem está [nao verificado]. Códigos curtos antigos serão recusados pelo selo novo. `bin/sombra_regras_pessoais.py:24,39`
+- A sessão precisa refazer a cópia completa antes do ensaio. Remascarar o TXT antigo não recupera as linhas perdidas. O refazer executa máscara e selo em sequência. `bin/sombra.sh:391-402; app/folha/views_rescisao.py:165-168`
+
+**5. Outros leitores**
+
+- O acervo abre para os arquivos de formato preservado. A tradução recebe diretamente a pessoa, independentemente da matrícula mascarada. `app/folha/views_rescisao.py:165-168; app/folha/pdf_export.py:145-147`
+- **Fila 4.** Comparação e repetição da emissão podem deixar de reconhecer o recibo anterior. A tela mostra códigos nos motivos, e a consulta de nomes reservados procura o valor original. `app/folha/services/rescisao_emissao.py:27-31,91; app/folha/services/rescisao_veredito.py:153-155; app/colaboradores/services/contas_setores.py:60,161-162; app/templates/folha/_rescisao_previa.html:20`
+- O comparador mensal monta novas linhas. Os juízes de correção e transferência consultam outras colunas. Impacto efetivo no ensaio [nao verificado]. `app/folha/management/commands/simular_folha.py:134-155; app/folha/services/rescisao.py:52-63; app/colaboradores/services/estrutura.py:55-58`
+
+**6. Inventário e teto**
+
+- Pelo diff fornecido, as mesmas cinco colunas foram redistribuídas entre três regras novas. Nenhuma alteração de cobertura adicional identificada. O TXT mensal conserva sua regra. `bin/sombra_regras_pessoais.py:129,184-189`
+- Contagem do x_1: 39 linhas acrescentadas nos três instrumentos, mais uma no inventário, e 60 no teste. Dentro do teto geral. `git diff --numstat` independente [nao verificado]. [nao verificado]
+
+**7. Prova dos defeitos**
+
+- R1 acusa regra permissiva. R2 acusa recibo permissivo e motivo numérico cru. R3 acusa TXT destruído e matrícula intacta. R4 acusa hash curto e falta de idempotência. `bin/tests/test_sombra_texto_todo.sh:18-57`
+- Os sete resultados de mutação fornecidos são coerentes com essas verificações. `x_4_prova.txt:1-9`
+- Faltam casos de matrícula original `99`, dígitos Unicode, identificador numérico no recibo e execução do selo propriamente dito. Os testes atuais não detectam os dois bloqueios desta leitura. `bin/tests/test_sombra_texto_todo.sh:18-57`
+
+## 29/12 19:36 · sessao 0b7cacd33d42 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 7 | proximo: registrar conferencia e abrir construtor | onde: CLAUDE.md:31 [nao verificado]
+
+**DIVERGENCIA**
+
+Nenhuma identificada. A volta adicional está expressamente autorizada em x_1_aval.txt:1, emendando app/docs/CORTES.md:3699.
+
+**OBSERVACAO**
+
+1. **Construção:** compatível com o aval. A cópia disponível já mostra as duas etapas comuns travando somente a pessoa. app/chamados/reconciliador.py:1703-1718.
+2. **Rito:** correto. Os mutantes pertencem à única cadeia candidata à leitura final. Preservar o RED pelo motivo certo e o censo obrigatório de concorrência. CLAUDE.md:150-153,177-178 e app/docs/CORTES.md:955.
+3. **Medida:** os limites de empate são definição técnica permitida. Devem ser fixados antes da execução. .claude/skills/paradas-e-avais/SKILL.md:40-41.
+4. **Pouso:** compatível. A junção deve anteceder a certificação da árvore que sobe. A bateria pertence à árvore do comboio. app/docs/CORTES.md:3158.
+5. **Fracasso:** encerrar sem pouso nem segunda volta, apresentando os números. CLAUDE.md:31 e x_1_aval.txt:1. [nao verificado]
+6. **Fila:** manter as demais obras andando e respeitar o limite de espera de 30 minutos do comboio. CLAUDE.md:191 e .claude/skills/raias-e-pouso/SKILL.md:41-45.
+7. **Limites:** compatíveis com as zonas protegidas e com a chave desligada. O consumidor roda a cada minuto. CLAUDE.md:122-125,193-196, app/docs/CORTES.md:3703 e app/config/crons.py:451.
+
+**ALCANCE DO AVAL**
+
+O plano respeita a autorização de uma volta, os tetos, a mesma medida e a condição de pouso. As duas etapas comuns são o alvo autorizado. x_1_aval.txt:1. [nao verificado]
+
+**NAO VERIFICADO**
+
+- Base 2a8a74a69, teste de concorrência citado, roteiro mede_iso4 e ordem atual dos comboios. A cópia disponível apresenta código anterior ao brief. app/chamados/reconciliador.py:1703-1718.
+- Ordem Empresa → pessoa → pedido na base candidata e resultados anteriores das provas [nao verificado].
+
+**O QUE SEGURA O POUSO** [nao verificado]
+
+- Excesso de teto, alteração fora do escopo ou chave ligada. x_1_aval.txt:1 e app/docs/CORTES.md:3703.
+- RED, mutantes, volta intermediária ou verificação com bloqueio. CLAUDE.md:22-23,150-153,166-178.
+- Qualquer falha de batida, impasse ou limite de empate ultrapassado. x_1_aval.txt:1 e x_2_parada.md:3.
+- Dinheiro errado, gravado de competência entregue alterado ou batida perdida. app/docs/CORTES.md:3699.
+- Suite inteira sem certificação da árvore que pousa, leitura final reprovada ou B3 ainda armado. .claude/skills/suite-e-pistas/SKILL.md:46 e .claude/skills/paradas-e-avais/SKILL.md:20-31.
+- Selos obrigatórios vermelhos ou merge sem deploy no mesmo ato. .claude/skills/suite-e-pistas/SKILL.md:23 e app/docs/LEIS.md:135.
+
+## 29/12 19:35 · sessao 05e03f826a9f · PILHA-DA-BATIDA-RECALCULO-INLINE · sonda · origem=Code
+
+RESUMO: achado | proximo: completar o anexo de processos e obter os pares de bloqueio | onde: x_4_processos.txt.txt:623
+
+**1. A amostra vale?**
+
+- A coleta terminou com rc=0, 1.199 de 1.200 leituras previstas (99,92%). Início às 18:50, fim às 19:10:03. (x_2_r.rc.txt:1)
+- O anexo 3 tem 1.199 registros. Falta o segundo 18:55:17. (x_3_portas.txt.txt:317-318)
+- O anexo 4 fornecido tem 622 linhas completas e uma cortada. Faltam 577 segundos no texto recebido. (x_4_processos.txt.txt:136-137,622-623)
+- A coleta vale como amostra parcial para esta análise.
+
+**2. Quantos segundos tiveram espera?**
+
+- 41 segundos com o estado `espera`, somando 55 registros individuais de espera no trecho completo. (x_4_processos.txt.txt:1-622)
+- Maior sequência observável: seis leituras consecutivas da `vigia_de_hora`. Duração total da espera [nao verificado]. (x_4_processos.txt.txt:617-622)
+
+**3. Quem esperava, do maior para o menor?**
+
+| Rotina ou atendimento | Registros de espera | Evidência |
+|---|---:|---|
+| vigia_de_hora | 29 | Anexo 4:8-58,610-622 |
+| atende | 25 | Anexo 4:12-49,312-320,492-494,612-622 |
+| processar_alertas_turno | 1 | Anexo 4:58 |
+
+- Quem segurava cada processo e qual tela estava sendo atendida [nao verificado]. Os anexos 3 e 4 apresentam identificação e estado dos processos, sem os pares de bloqueio.
+
+**4. Minutos terminados em 0 ou 5**
+
+- 39 segundos com espera em 143 leituras completas (27,3%).
+- Outros minutos: dois segundos com espera em 479 leituras completas (0,4%).
+- Ambos os números são parciais. (x_4_processos.txt.txt:1-622)
+
+**5. O que fica provado?**
+
+- O empilhamento existe. Às 19:00:03 estavam presentes 19 processos de 15 rotinas. (x_3_portas.txt.txt:603)
+- As esperas observadas concentram-se nos minutos de largada conjunta, reforçando o motivo para espalhar as rotinas. (x_4_processos.txt.txt:1-622)
+- A causa específica dos bloqueios e o ganho efetivo para quem bate ponto permanecem [nao verificado].
+- A comprovação do benefício continua sendo a conferência após 24 horas prevista no aval. (x_1_aval.txt:8)
 
 ## 29/12 18:38 · sessao 019c58436371 · CENTRAL-DE-ACAO-LISTA · verificador · origem=Code
 
@@ -1125,172 +1246,4 @@ Números fornecidos pela sonda, sem conferência independente [nao verificado].
 
 **5. Contas:** das 751 ativas, 26 editam a folha e **zero editam sem poder ver**, conforme o dado fornecido. O juiz de permissão foi conferido. (app/colaboradores/mixins.py:334, app/folha/views_rescisao.py:246)
 
-## 29/12 17:06 · sessao b4a22e4d0f7c · UI-RESCISAO-V2 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 16 | proximo: conferir a base e completar a prova da medida antes do RED | onde: CLAUDE.md:255-289 [nao verificado]
-
-**DIVERGENCIA**
-
-Nenhuma contradição literal com lei viva encontrada. As quatro emendas autorizam expressamente o novo escopo. `app/docs/BACKLOG.md:1545,3001,3077`.
-
-**OBSERVACAO**
-
-1. **Aval (1) — conforme.** Afastados e pessoas em férias podem receber o formulário. O cadastro pergunta ao juiz `esta_desligado`, sujeito à proteção da conta. A data obrigatória na gaveta está expressamente autorizada. `app/templates/colaboradores/editar.html:213,228,274`; `app/colaboradores/services/desligamento.py:29-65`.
-2. **Aval (2) — conforme.** A porta única já grava situação, data, motivo, bloqueio de acesso, encerramento dos vínculos e trilha. `app/colaboradores/services/desligamento.py:237-280`; `app/docs/LEIS.md:67`.
-3. **Aval (3) — conforme.** Usar a confirmação da casa. O aviso atual interpola o nome diretamente em JavaScript. Atenção: `hxConfirmSubmit` chama `form.submit()`, enquanto a confirmação HTMX usa `issueRequest`. `app/templates/colaboradores/editar.html:275`; `app/templates/core/_dialogo.html:228-261`; `app/docs/LEIS-UI.md:87`.
-4. **Aval (4) — conforme.** Reaproveitar o veredito e os motivos existentes. O botão de TXT continua condicionado à possibilidade real de gerar. O link da empresa exige `editar_cadastro`. `app/folha/views_rescisao.py:75-98,143-178`; `app/colaboradores/views.py:605-608`.
-5. **Aval (5) — conforme.** Conferir cada permissão separadamente, inclusive no POST. `tem_acao` com várias ações aceita qualquer uma delas. `app/colaboradores/mixins.py:334-347`; `app/docs/LEIS-UI.md:39-46`.
-6. **Aval (6) — conforme.** Há leitura paginada de 20 pessoas, empresa carregada junto e consulta dos participantes do TXT em lote. O rótulo cabe nesse caminho. `app/folha/services/rescisao.py:37-73`.
-7. **Aval (7) — conforme.** Aviso trabalhado ou indenizado, prazo e mensagem no cadastro permanecem registrados. Preservar também os demais itens congelados. `app/docs/BACKLOG.md:1545,3001,3077`.
-8. **Passo 1 — conforme.** Construtor em cópia própria, RED primeiro e adversarial depois. `CLAUDE.md:22-28`; `.claude/skills/codex-e-agentes/SKILL.md:43`.
-9. **Passo 2 — conforme.** Serializar as duas obras onde houver arquivo em comum. Certificar a árvore que efetivamente pousará. `.claude/skills/raias-e-pouso/SKILL.md:36-45`.
-10. **Passo 3 — conforme.** Acrescentar ao rito o censo obrigatório de leitores e escritores. Se houver mudança em JS estático ou componente da base, incide também o smoke das duas cascas. `CLAUDE.md:150-178`; `.claude/skills/front-ui/SKILL.md:15-16`.
-11. **Passo 4 — conforme.** Respeitar a vez autorizada e o pouso das raias prontas. `.claude/skills/raias-e-pouso/SKILL.md:46-50`.
-12. **Passo 5 — conforme.** Atualizar as linhas do BACKLOG no marco correspondente. `.claude/skills/raias-e-pouso/SKILL.md:51-54`.
-
-13. **Porta de hoje (perguntas 2 e 4).**
-    - Cadastro exige login, POST e `editar_cadastro`. Busca pelo PK sem recorte de visibilidade. A disputa é expressamente isenta de bloqueio. `app/colaboradores/views.py:1738-1752`; `app/colaboradores/mixins.py:285-306`.
-    - Gaveta já recorta busca, lista e posição por `get_colaboradores_visiveis`. Aplicar a mesma função no ato de desligar, inclusive mantendo a autorização válida sob a trava. `app/folha/views_rescisao.py:41-71`; exemplo em `app/folha/services/rescisao_emissao.py:45-58`.
-    - A proteção efetiva mora em `_travar_alvo`. A recusa `ContaProtegida` hoje é traduzida pela view. Compartilhar esse tratamento e a composição das mensagens, adaptando o destino à gaveta. `app/core/credenciais.py:91-95`; `app/colaboradores/views.py:1501-1509,1753-1761`.
-    - Data vazia significa hoje no cadastro. A gaveta deve recusá-la antes do executor. Data inválida, motivo vazio e futuro acima de 90 dias já são recusados pelo juiz. `app/colaboradores/services/desligamento.py:59-103`.
-    - Conta de gestão: o executor chama a função que bloqueia a conta comum ou mantém a protegida, integral ou pessoal. A mensagem correspondente já sai na resposta e no histórico. `app/core/credenciais.py:412-425`; `app/colaboradores/services/desligamento.py:245,272-278`.
-    - A posição da gaveta pode abrir qualquer pessoa visível encontrada. Hoje, o espelho depende de existir data de demissão, e a lista exige data registrada. `app/folha/views_rescisao.py:68-71,170-178`; `app/folha/services/rescisao.py:67-73`.
-
-14. **Duplo clique (pergunta 3).** A porta trava, relê e julga novamente. Na efetivação, o segundo pedido recebe “já está desligado”. Agendamento idêntico retorna sucesso sem nova gravação. Agendamentos com datas ou motivos diferentes ainda podem regravar a intenção. Provar os três casos. `app/colaboradores/services/desligamento.py:63-64,156-177,205-219`; `app/chamados/models.py:3315`.
-
-15. **Sem TXT (pergunta 5).** `esta_desligado` responde pelo estado efetivado, e `com_estado_do_desligamento` já o usa na lista. `app/colaboradores/services/desligamento.py:29-56,106-115`.
-    - `ler_data_inicio_rescisao` e `veredito_rescisao` respondem pelo início e pelo arquivo vigente, usados na prévia e emissão. O veredito distingue outra saída na mesma competência. Compartilhar o predicado pertinente em lote, evitando chamar o veredito completo por pessoa. `app/folha/services/rescisao_veredito.py:56-57,121-150,199-206`; `app/folha/views_rescisao.py:120`; `app/folha/services/rescisao_emissao.py:56-58`.
-
-16. **Teto (pergunta 6).** Parece caber em 140 linhas com reaproveitamento. Os maiores riscos são os itens (2), (3) e (5), pela resposta compartilhada, confirmação nas duas telas e autorização sob concorrência. Contagem efetiva [nao verificado]. `app/colaboradores/views.py:1743-1761`; `app/templates/core/_dialogo.html:228-261`.
-
-**ENTRADA-DE-OBRA (pergunta 8)**
-
-- (1) O sistema já desliga corretamente pela porta existente. Falta realizar o ato dentro da gaveta, uma entrega de produto. `app/templates/folha/_rescisao_posicao.html:101`.
-- (2) A ausência de medida foi suprida: 357 desligados nas oito competências, 577 candidatos ao formulário e zero minutos de mudança de cálculo, segundo x_4. Cada saída registrada corresponde a um dia-colaborador. A validação integral do filtro ainda carece de prova. `x_4_entrada_da_obra.md:5-18`; `CLAUDE.md:263-269`.
-- (3) A porta existente resolve a escrita. A integração da tela entrega o ato único solicitado. `app/colaboradores/services/desligamento.py:139`; `CLAUDE.md:270-272`.
-- (4) Os juízes necessários existem. Dependência de unificação ainda em obra no topo do comboio [nao verificado]. `CLAUDE.md:273-276`.
-- (5) Apetite escrito: uma fatia, 140 linhas de produto, 320 de teste e uma volta. Atende `CLAUDE.md:277-281`. [nao verificado]
-
-**NAO VERIFICADO**
-
-- Identidade exata da base: x_3 cita 45a9f5c15, o pedido cita b7f40bb14 e a cópia não possui metadados Git. Estado da fila e pousos [nao verificado].
-- X_4 não demonstra falsos positivos e negativos zerados, nem a cobertura integral da primeira competência, cujo corte pode começar em abril. `CLAUDE.md:265-268`; `app/ponto/janelas.py:66-75`.
-
-**SEGURAM O POUSO (pergunta 7)** [nao verificado]
-
-- Desligamento sem confirmação ou após cancelar. `app/docs/LEIS-UI.md:87-93`.
-- Resultado diferente entre as duas telas. `app/docs/LEIS-UI.md:23-29`.
-- Duplo clique gravando duas vezes. `app/colaboradores/services/desligamento.py:63-64,212-219`.
-- Desligamento sem permissão ou fora da visibilidade. `app/folha/views_rescisao.py:65-71`.
-- Regressão, mudança de regra, teto excedido ou caso de origem incompleto. `CLAUDE.md:166-178,277-281`.
-- Rito obrigatório incompleto ou leitura final reprovada. `CLAUDE.md:150-154,175-178`.
-
-## 29/12 17:06 · sessao 49e0bd10a7e0 · FOLHA-GESTAO-ETAPA-3 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 10 | proximo: construir em copia com RED | onde: CLAUDE.md:20 [nao verificado]
-
-**DIVERGENCIA**
-
-Nenhuma encontrada. As duas divergências anteriores foram resolvidas pelo x_6. `app/docs/LEIS-UI.md:39`, `app/docs/LEIS.md:101`.
-
-**Conferência item por item**
-
-- Aval (1) — Ícone conforme L10, com exceção expressa para as duas cores. `app/docs/LEIS-UI.md:120`.
-- Aval (2) — Saída dos caminhos expressamente autorizada. Telas preservadas pelo endereço. `app/docs/CORTES.md:3006`, `app/docs/CORTES.md:3363`.
-- Aval (3) — Resolvido pelo x_6, condicionando o Voltar de Rubricas. `app/docs/LEIS-UI.md:39`.
-- Aval (4) — Correção do manual coerente com a regra exibida. `app/templates/folha/index.html:81`.
-- Aval (5) — Reversão por commit próprio compatível com a lei. `CLAUDE.md:177`. [nao verificado]
-- x_2 — Dois textos expressamente autorizados. `app/templates/base.html:247`, `app/templates/base.html:250`.
-- x_3 — Mesmo juiz de permissão das duas telas. `app/colaboradores/mixins.py:348`, `app/holerite/views.py:52`.
-- Passo 1 — Cópia própria, construtor e RED conforme a lei. `CLAUDE.md:20`, `CLAUDE.md:329`.
-- Passo 2 — Alteração dos selos coerente com as emendas. `app/docs/CORTES.md:3008`.
-- Passo 3 — Rito de mão única correto, incluindo volta intermediária. `CLAUDE.md:151`, `CLAUDE.md:163`.
-- Passo 4 — Ordem compatível com a disciplina de comboios. `.claude/skills/raias-e-pouso/SKILL.md:41`.
-- Passo 5 — Segunda divergência fechada. Deploy pelo caminho oficial e push condicionado ao smoke das duas cascas. `app/docs/LEIS.md:101`, `.claude/skills/raias-e-pouso/SKILL.md:79`.
-
-**OBSERVACAO**
-
-1. O script compartilhado precisa permanecer pelos dois links do Fechamento. `app/templates/base.html:343`, `app/templates/ponto/fechamento.html:88`.
-2. Selo adicional do Painel usa as mesmas sentinelas e exige quatro atalhos. A alteração prevista nas sentinelas o atende. `app/escala/tests/test_o122_etapa1_barra_em_tipos.py:137`, `app/escala/tests/test_o122_etapa1_barra_em_tipos.py:158`.
-3. Outros selos preservam o atalho do Retrato e o item Folha. `app/folha/tests/test_o48_passo6_menu_abre_o_retrato.py:113`, `app/folha/tests/test_volta_do_fechamento.py:150`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:377`.
-4. A resposta preguiçosa de `ver_folha` deve existir também fora do ramo staff, pelo Voltar de Rubricas. Há selo de zero consultas sem acesso. `app/core/context_processors.py:42`, `app/core/tests/test_selo_navbar_preguicosa.py:55`.
-5. Ambos os itens antigos do menu eram visíveis ao staff. As portas Folha e Fechamento exigem `ver_folha`. Exportar e Rubricas exigem `editar_folha`. `app/templates/base.html:126`, `app/folha/views_gestao.py:33`, `app/ponto/views.py:1123`, `app/folha/views.py:38`, `app/folha/views.py:122`.
-6. Quem vê e edita mantém Rubricas em Mais, Integrações através de Rubricas, Histórico e Gerar TXT com empresa escolhida. `app/folha/views_gestao.py:260`, `app/folha/views_gestao.py:291`, `app/templates/folha/rubricas_quadro.html:11`.
-7. Quem só vê perde os caminhos expressamente aceitos no aval, mantendo o Histórico. Quem edita sem ver já era recusado no destino antigo do Voltar. Integrações e Histórico exigem o mesmo direito da Folha nova. `app/folha/views.py:580`, `app/folha/views.py:595`, `app/folha/views.py:654`.
-8. O copiloto mantém a indicação antiga, como registrado no aval. O manual também conserva uma orientação sobre aprovação na seção 8. `app/api/views_mensageria.py:66`, `app/templates/core/manual.html:164`.
-9. Nas buscas realizadas, nenhuma dependência adicional de teclado ou busca do sistema foi encontrada. `app/templates/base.html:393`, `app/static/js/hasner-ui.js:36`, `app/core/busca.py:207`.
-10. As referências do aval aos arquivos de produto conferem. A referência antiga ao BACKLOG:3066 deslocou-se para `app/docs/BACKLOG.md:3077`. A linha da obra está em `app/docs/BACKLOG.md:3101`.
-
-**NAO VERIFICADO**
-
-- O x_6 informa 26 contas que editam e zero sem direito de ver. Contagem independente e distribuição por staff [nao verificado].
-- Os zero cliques, a situação dos comboios e a identidade Git do hash [nao verificado].
-
-**6. O que segura o pouso** [nao verificado]
-
-- RED pelo motivo certo, defeitos plantados e teto de 60/180 linhas, uma volta. `CLAUDE.md:20`, x_1.
-- Volta intermediária verde e verificador Codex sem bloqueios. `CLAUDE.md:151`. [nao verificado]
-- Caso de origem nas duas resoluções, cinco destinos, foto e testes de permissões, sem gerar TXT. x_1, x_3. [nao verificado]
-- Suite inteira, bateria do comboio e selos das duas cascas verdes. `app/docs/LEIS.md:100`, `app/docs/LEIS.md:101`.
-- Opus final com APROVA-DIFF da árvore certificada. `.claude/skills/cura-e-selos/SKILL.md:49`.
-- Commit reversível, vez autorizada, deploy oficial e aviso com frase de reversão. `app/docs/LEIS.md:135`, x_1.
-- O smoke de clique nas duas cascas segura o **push**, conforme x_6 e `app/docs/LEIS.md:101`.
-
-## 29/12 17:03 · sessao d29fe1bb91bb · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 5 | proximo: corrigir alcance coletivo, empresa histórica e índice | onde: app/core/media_protegida.py:81,49; app/ponto/migrations/0084_indice_das_selfies.py:7
-
-**1. Acesso do próprio colaborador**
-
-- Selfies das duas pastas e foto cadastral própria continuam acessíveis. `app/core/media_protegida.py:31-34,124-125`
-- Ausências, cartas, holerites, chamados e cadernos continuam recusados ao colaborador comum pela mídia direta. `app/core/media_protegida.py:122-130`
-- Holerite próprio, link temporário e anexo autorizado do chamado continuam disponíveis pelas portas específicas. `app/holerite/views.py:1237-1251,1416-1437`, `app/relatorios/views.py:1078-1105`
-- **Fila 1:** conferir na virada o colaborador cujo login pessoal ainda seja staff. Ele pode perder acesso à própria foto se ficar sem o direito correspondente. `app/core/credenciais.py:222-228`, `app/core/media_protegida.py:122-125`
-
-**2. Direitos e cobertura das pastas**
-
-- A tabela cobre os dez campos `upload_to` encontrados no código e relacionados em x_5. `app/core/media_protegida.py:53-65`
-- Os direitos são cumulativos e a guarda confere todos os titulares encontrados. `app/core/media_protegida.py:71-90`
-- A precedência do lote de holerites sobre a pasta individual está correta. `app/core/media_protegida.py:62-63,108`
-
-**3. Coletivos e empresa histórica**
-
-- **Bloqueio 1:** alcance integral é inferido pela visibilidade dos colaboradores atuais. Isso não comprova autoridade integral sobre documentos coletivos de composição histórica desconhecida. `app/core/media_protegida.py:81-90`, `app/relatorios/models.py:98-123`
-- **Bloqueio 2:** a consulta descarta empresas históricas nulas. O motor admite holerite cujo CNPJ impresso não corresponde a uma empresa cadastrada. Nesse caso, falta a conferência histórica exigida pelo contrato. `app/core/media_protegida.py:47-49`, `app/holerite/motor.py:501-506`
-- **Fila 2:** o maço ainda confere somente `ver_folha`. Sua proteção pertence à fatia 2. `app/holerite/views.py:917-948`
-
-**4. Recusa e trilha**
-
-- Recusas documentais normais devolvem o mesmo 403. Caminho inválido recebe 404 e ausência de sessão segue o `login_required`. `app/core/media_protegida.py:100-105,129-130`
-- A trilha deduplica por conta, caminho e ação, dentro da transação. Recusa apenas por direito ou alcance não gera esse evento. `app/core/media_protegida.py:93-97,119-127`, `app/core/observ.py:142-152`
-- **Fila 3:** comprovação da origem dos arquivos operacionais, resposta do Caddy e quadro neutro ficam para a fatia 3. `app/core/media_protegida.py:52,66-67,116-117`, `app/templates/core/_d2_feed.html:6`
-
-**5. Índices**
-
-- **Bloqueio 3:** a migration cria dois índices comuns na mesma transação. Escritas de batidas podem esperar até o término dela. `app/ponto/migrations/0084_indice_das_selfies.py:4-10`, `app/ponto/registro_batida.py:230,470`
-- O anexo x_3 informa 151.664 arquivos em `batidas/` e 152.567 em `fotos_batidas/`. Quantidade de linhas das tabelas e duração da trava [nao verificado].
-- Molde existente com `CONCURRENTLY` não localizado. [nao verificado]
-- Menor troca proposta: `atomic = False` e `AddIndexConcurrently` nas duas operações. `app/ponto/migrations/0084_indice_das_selfies.py:4-10`
-
-**6. Consultas**
-
-- Superusuário ativo: duas consultas adicionais por documento com titular, uma pelas referências e outra pelo alcance. `app/core/media_protegida.py:31-34,80-90`
-- Staff comum: essas duas, mais resolução do perfil, eventual leitura do colaborador e permissões. Supervisor de posto acrescenta resolução dos donos. `app/colaboradores/mixins.py:150-175,203-234,243-270,348-366`
-- Para 60 fotos, são pelo menos 120 consultas adicionais de autorização do superusuário. Para 30, são 60. `app/colaboradores/views.py:1188`, `app/core/views.py:1181`
-- **Fila 4:** medir o total por perfil e a latência real. [nao verificado]
-
-**7. Qualidade da prova**
-
-- Os nomes dos testes que falharam em x_4 são coerentes com os defeitos descritos. Motivo exato de cada falha, sem traceback [nao verificado]. [nao verificado]
-- Os dois selos da volta anterior foram atendidos no código. `app/core/media_protegida.py:96`, `app/core/tests/test_media_protegida.py:64-67`
-- **Fila 5:** faltam testes de isolamento entre clientes, alcance integral apenas aparente, empresa histórica desconhecida, ausência de trilha por simples falta de direito e concorrência na deduplicação. `app/core/tests/test_media_protegida.py:130-220`
-
-**8. Trava e importação**
-
-- Sim. `FOR NO KEY UPDATE` continua incompatível com outra trava do mesmo tipo sobre a mesma conta. A segunda gravação espera a primeira. `app/core/credenciais.py:78-88`, `app/core/media_protegida.py:93-97`
-- O teste existente confirma a emissão dessa trava. `app/core/tests/test_chave_contas.py:961-969`
-- Nenhum ciclo identificado pela leitura dos imports de UI, core e CI. `app/config/urls.py:21-22`, `app/config/urls_core.py:2`, `app/config/urls_ci.py:3`, `app/core/credenciais.py:40-71`
-
-Suíte informada em x_9: 23.368 testes, verde. Execução independente [nao verificado]. [nao verificado]
-
-_8488 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8491 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
