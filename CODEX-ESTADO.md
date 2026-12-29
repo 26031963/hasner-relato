@@ -1,7 +1,46 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 04:17** · publicado em **29/12/2026 04:17** (UTC-3)
+> Ultima resposta processada: **29/12/2026 04:22** · publicado em **29/12/2026 04:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 04:22 · sessao 73de1d2194e0 · - · - · origem=Ronald (tmux)
+
+### Achados do lote
+
+| Gravidade | Arquivo:linha | Achado | Ganho | Dona |
+|---|---|---|---|---|
+| Alta | `app/chamados/migrations/0051_decisao_pergunta.py:41` | Renomeia tabela e campos enquanto o deploy ainda mantém processos antigos. O selo `bin/tests/test_deploy_portoes_antes_do_migrate.sh:9–13` documenta a incompatibilidade. | Duas subidas compatíveis, primeiro expandindo e depois contraindo o schema. | `FIO-E0-V4-E1-ENTRADAS`, BACKLOG:2604, fechada. |
+| Alta | `app/colaboradores/migrations/0012_matricula_hasner.py:13` | Elimina matrícula antiga obrigatória e única (`0001_initial.py:69`) sem copiar seu conteúdo às novas colunas. Volume perdido [nao verificado]. | Preservar identificação histórica. | sem dona |
+| Alta | `app/chamados/migrations/0060_perguntadisputa_origem_marco.py:10` | Adiciona coluna obrigatória sem `db_default`, incompatível com inserções dos processos antigos durante a janela do deploy (`bin/deploy.sh:295,304–307`). | Compatibilidade transitória entre versões. | `ATELA-PERGUNTA-PROPRIA-SEM-PAR`, BACKLOG:2320, pousada. |
+| Média | `app/chamados/migrations/0024_rebaixar_urgencia_resolvidos_regressao.py:14` | A reversa desfaz rebaixamentos realizados também pela migration 0023. | Reverter somente as linhas efetivamente modificadas. | sem dona |
+| Média | `app/colaboradores/migrations/0037_acoes_folha_ferias_comunicados.py:29` | A reversa mantém concessões de permissões preexistentes adicionadas pela migration. Problema equivalente em `0035_catalogo_acoes_rbac_2.py:33–41`. | Restabelecer corretamente as permissões anteriores. | sem dona |
+| Baixa | `app/colaboradores/migrations/0025_onboarding_db_defaults.py:11` | SQL reversível altera defaults persistentes que não constam no estado das migrations nem no modelo (`models.py:369–371`). | Alinhar estado declarado e schema efetivo. | sem dona |
+
+Busca de proteções efetuada nos testes, cron, LEIS e BACKLOG. Os testes de urgência em `app/chamados/tests/test_s123_urgencia.py:21–61` cobrem transições. O selo de criação de setores em `app/colaboradores/tests/test_setor_semeia_acoes.py:16–36` cobre semeadura e preservação da personalização. Os respectivos testes de reversão específicos não foram encontrados [nao verificado].
+
+### NÃO LIDO
+
+- 123 migrations numeradas abertas. Retornos parcialmente truncados em chamados 0050 e colaboradores 0010, 0011 e 0032 [nao verificado].
+- Modelos de chamados parcialmente lidos. Métodos extensos e helpers restantes de colaboradores não alcançados.
+- Tamanho das tabelas e duração das operações em produção [nao verificado].
+
+## 29/12 04:21 · sessao 2cc51f90187a · - · - · origem=Ronald (tmux)
+
+Leitura concluída dos 43 arquivos numerados de migrations, sete `__init__.py` e sete `models.py` dos apps atribuídos.
+
+Achados prioritários enviados ao agente principal, incluindo reversões destrutivas de rubricas, unicidade insuficiente de rubricas globais, incompatibilidade de schema durante o deploy e bloqueios de rollback de holerites, PDFs e scores. [nao verificado]
+
+**PARA ADR:** preservação deliberada da tabela de competências pagas durante rollback (`app/folha/migrations/0014_competenciapagaforadosistema.py:45`) e reversa vazia do backfill de uma coluna recém-criada (`app/holerite/migrations/0005_loteholerite_concluido_em_loteholerite_erro_and_more.py:14`).
+
+**NÃO LIDO:** censo semântico exaustivo de leitores e escritores de todos os campos. Volume das tabelas, duração de bloqueios e ocorrência efetiva dos riscos em produção [nao verificado].
+
+Nenhum arquivo alterado.
+
+## 29/12 04:21 · sessao 251d0b162671 · - · - · origem=Ronald (tmux)
+
+Leitura de 127 migrations numeradas de `ponto` e `escala`, com achados e referências encaminhados para consolidação. Os models receberam leitura das declarações de schema e das classes críticas. Algumas janelas foram truncadas pela ferramenta, conforme informado ao agente principal.
+
+Nenhuma alteração realizada. Impacto em produção, duração de bloqueios e divergências efetivas no banco [nao verificado].
 
 ## 29/12 04:17 · sessao 91a44f7ff012 · ESMERIL-V2 · leitura · origem=Code
 
@@ -856,134 +895,4 @@ RESUMO: bloqueia 1 | fila 6 | commit 74c53ed265b4fa98f51348907295a22cf7d80bc6 | 
 
 Pista verde conforme relato fornecido, com o último mutante ainda em execução. Resultado independente, suíte inteira e produção [nao verificado]. [nao verificado]
 
-## 29/12 04:05 · sessao df128a13bcad · - · - · origem=Ronald (tmux)
-
-A Resolver já abre a gaveta sem caso, pela rota `chamados:resolver_pessoa` e pelo teste correspondente. `app/chamados/urls.py:32`, `app/chamados/views_resolver.py:328-394`, `app/chamados/tests/test_resolver.py:569`.
-
-O endereço novo pode usar `?pessoa=<pk>` na Resolver, com abertura direta pelo drawer genérico. Revalidar o colaborador visível na página e no fragmento, devolvendo 404. O lookup atual da gaveta consulta o PK sem recorte por ator. `app/chamados/views_resolver.py:255,335`, `app/colaboradores/mixins.py:238`, `app/templates/core/_drawer_generico.html:13`.
-
-O quadro deve ser independente dos casos, antes da lista da gaveta. `app/templates/chamados/partials/_resolver_pessoa.html:18-19`, `app/chamados/services/resolver.py:288-322,389`.
-
-- Aplicar usa o predicado existente, gestor, ausência de recorte por posto e empresa visível. `app/escala/views.py:830-846`, `app/escala/services/cadastro_realidade.py:991-1013`.
-- Vincular exige `editar_cadastro` e `editar_escalas`. `app/colaboradores/views.py:38-41,490-503`, `app/escala/services/cadastro_realidade.py:13,1165`.
-- Folgas usa `folga_trabalhada_no_6x1`, Plano de Folgas e `ver_escalas`. `app/escala/services/cadastro_realidade.py:867-872,970-977`, `app/escala/views_plano_folgas.py:28-40`.
-
-O BACKLOG já contém a exceção da escala trocada. `app/docs/BACKLOG.md:2953`.
-
-Nenhum arquivo gravado, nenhuma suíte executada. [nao verificado]
-
-## 29/12 04:05 · sessao b63041798d5a · ESMERIL-V2 · leitura · origem=Code
-
-RESUMO: achado | altas 14, médias 11, baixas 0, fora do teto 1 | proximo: eixo 3, dependências | onde: mensageria/nucleo/views.py:83
-
-## 1. Contagem das rotas
-
-Aval conferido em `app/docs/CORTES.md:3662` e `app/docs/BACKLOG.md:1966`.
-
-| Aplicação | Total | Com guarda localizada | Sem guarda | Fonte |
-|---|---:|---:|---:|---|
-| Colaboradores | 66 | 64 | 2 | `app/colaboradores/urls.py:9` |
-| Chamados | 53 | 53 | 0 | `app/chamados/urls.py:11` |
-| Core, incluindo WebView | 82 | 77 | 5 | `app/core/urls.py:19` |
-| Holerite | 27 | 27 | 0 | `app/holerite/urls.py:7` |
-| Comunicados | 9 | 9 | 0 | `app/comunicados/urls.py:8` |
-| Pautas | 7 | 6 | 1 | `app/pautas/urls.py:8` |
-| Ponto | 74 | 70 | 4 | `app/ponto/urls.py:9` |
-| Escala | 27 | 23 | 4 | `app/escala/urls.py:7` |
-| Folha | 32 | 32 | 0 | `app/folha/urls.py:6` |
-| Férias | 20 | 20 | 0 | `app/ferias/urls.py:6` |
-| Relatórios | 26 | 21 | 5 | `app/relatorios/urls.py:8` |
-| Inteligência | 6 | 6 | 0 | `app/inteligencia/urls.py:6` |
-| API UI | 85 | 83 | 2 | `app/api/urls.py:9` |
-| API Core | 12 | 12 | 0 | `app/api/urls_core.py:8` |
-| Mensageria | 6 | 2 | 4 | `mensageria/config/urls.py:11` |
-| Rotas diretas adicionais | 8 | 3 | 5 | `app/config/urls.py:25`, `app/config/urls_core.py:5`, `app/config/urls_public.py:8` |
-| **Subtotal Django** | **540** | **508** | **32** | |
-| SSE independente | 1 | 0 | 1 | `app/sse_server.py:60` |
-| Arquivos servidos pelo proxy | 1 | 0 | 1 | `Caddyfile:34` |
-| **Total estático identificado** | **542** | **508** | **34** | |
-
-Das 32 rotas Django sem guarda localizada, 17 são públicas, redirecionamentos ou portas desativadas. As outras 15 incluem operações com guarda de ação ausente ou insuficiente. O subtotal deriva dos arquivos de rotas acima.
-
-A categoria com guarda inclui autenticação, titularidade, assinatura, permissão por ação e credencial de serviço. A suficiência de todas essas guardas, considerando cada objeto acessado, permanece parcialmente medida [nao verificado].
-
-Há três montagens adicionais de `/admin/`. A quantidade de rotas geradas internamente pelo Django Admin é [nao verificado]. Foram examinadas suas guardas customizadas em `app/core/admin.py:59-218` e os registros de modelos.
-
-**Busca de guardas externas realizada** nos includes de `app/config/urls.py:23-39`, middleware de `app/config/settings/base.py:54-68`, `app/config/settings/saas.py:67-77`, `app/core/middleware.py:240-289`, `app/core/service_class.py:65-81` e permissões de `app/colaboradores/mixins.py:198-350`.
-
-## 2. Achados
-
-| Nº | Gravidade | Arquivo:linha | O que é e por qual caminho acontece | O que se ganha | Dona |
-|---:|---|---|---|---|---|
-| 1 | Alta | `mensageria/nucleo/views.py:26-59`, `:83-108` | Console e chat acessam informações de clientes sem autenticação. A porta de tratamento também altera alertas por ID sem login. A exposição externa do serviço é [nao verificado]. | Impedir leitura, consultas e alterações anônimas entre clientes. | sem dona |
-| 2 | Alta | `app/core/media_protegida.py:14-17`, `Caddyfile:11-16` | Qualquer usuário staff recebe autorização para arquivos cujo caminho conheça, sem conferir ação, titular ou área. A raiz de mídia também é comum na configuração SaaS (`app/config/settings/base.py:103`, `saas.py:109`). | Proteger documentos médicos, fotos e PDFs, inclusive entre clientes. | sem dona |
-| 3 | Alta | `app/holerite/link_temporario.py:32-52`, `app/holerite/views.py:1415-1436` | Link assinado contém IDs do holerite e titular sem identificar o schema. A chave é compartilhada pela configuração herdada (`base.py:7`, `saas.py:10`). Se os IDs coincidirem entre clientes, o link pode abrir outro documento. Coincidências reais [nao verificado]. | Vincular cada autorização ao cliente emissor. | sem dona |
-| 4 | Alta | `app/sse_server.py:31-45`, `:69-94`, `app/ponto/realtime.py:33-43` | SSE aceita uma sessão existente e não expirada, sem verificar usuário autenticado, papel ou bloqueio, e transmite eventos de batida de todo o cliente. Ativação do serviço [nao verificado]. | Restringir localização temporal dos registros aos usuários autorizados. | sem dona |
-| 5 | Alta | `app/colaboradores/views.py:574-584`, `:1149-1173`, `:1954-1962`, `app/core/views.py:976-1044`, `app/ponto/views.py:122-129`, `:3482-3488` | Detalhes cadastrais, históricos bancários, espelhos, horários e coordenadas são consultados por ID sem aplicar sistematicamente o recorte de empresa ou posto definido em `app/colaboradores/mixins.py:238-265`. | Restringir dados pessoais e de jornada à área autorizada. | `ESCOPO-POR-BASE` — `BACKLOG.md:2956`, cobertura parcial |
-| 6 | Alta | `app/relatorios/views.py:1577`, `:1666`, `app/relatorios/views_pend.py:76`, `:89`, `app/relatorios/views.py:77-105`, `:1087-1105`, `:1374-1380` | Quatro relatórios exigem apenas staff. Outros exigem `ver_relatorios`, mas aceitam filtros e IDs sem recorte, inclusive para emissão de espelhos individuais e em lote. | Aplicar autorização de leitura e escopo na geração de relatórios. | sem dona |
-| 7 | Alta | `app/pautas/views.py:109-114`, `app/pautas/services.py:176-213`, `:233-242` | A resposta a uma pauta valida o remetente, mas não confere sua participação na pauta-pai obtida por ID. | Impedir intervenções em conversas privadas de terceiros. | sem dona |
-| 8 | Alta | `app/colaboradores/views.py:2456-2470`, `:2498-2509`, `app/colaboradores/services/beneficios.py:36-59` | Operações POST de transporte e configuração de vale-alimentação gravam dados mediante permissões de leitura. Os serviços chamados também não conferem autorização de escrita. | Impedir alteração de benefícios por usuários somente leitores. | sem dona |
-| 9 | Alta | `app/ponto/views.py:2133-2151`, `:2159-2176`, `app/ponto/services/ausencia.py:1214-1237` | Documento médico é consultado ou substituído por ID sem conferir se o colaborador pertence ao universo autorizado do operador. | Preservar sigilo e integridade de atestados. | sem dona |
-| 10 | Alta | `app/ponto/views.py:3263-3279`, `app/ponto/services/cobertura.py:73-114` | A criação de cobertura aceita IDs de titular, substituto, posto e chamado sem aplicar o recorte administrativo sobre esses objetos. | Impedir designações fora da área do operador. | sem dona |
-| 11 | Alta | `app/ferias/views.py:109-122`, `:290-320`, `:853-862`, `:885-899` | Permissão funcional de férias permite consultar e editar períodos de colaboradores obtidos por ID sem recorte. Os serviços de gravação não acrescentam essa guarda (`app/ferias/services.py:563-602`, `:846-880`). | Preservar informações e direitos de férias de outras áreas. | sem dona |
-| 12 | Alta | `app/chamados/views.py:260-290`, `:313-340` | Gestor genérico pode consultar ou modificar chamado GLPI por ID sem exigir associação com chamado local autorizado. O cliente GLPI usa credencial de serviço. Abrangência da integração externa [nao verificado]. | Conter o acesso administrativo aos chamados autorizados. | sem dona |
-| 13 | Alta | `app/escala/views.py:781-848`, `app/colaboradores/services/vinculo.py:1175-1187` | Três portas de correção de escala aceitam gestor genérico sem exigir a ação específica, chegando à gravação do vínculo por ID. | Impedir alterações de escala por operadores sem a permissão correspondente. | `ESCOPO-POR-BASE` — `BACKLOG.md:2956`, cobertura parcial |
-| 14 | Alta | `app/inteligencia/views.py:419-441`, `app/inteligencia/models.py:60-68` | A autorização de leitura do painel permite alterar alertas de colaboradores, inclusive marcá-los globalmente como lidos. | Impedir supressão de alertas de outras áreas. | sem dona |
-| 15 | Média | `app/api/credencial.py:124-153`, `:186-199` | JWT legado sem carimbo suficiente pode ser aceito em condições permissivas. A credencial também não carrega identificação explícita do tenant. Aceitação cruzada depende de estado legado e coincidência de usuários [nao verificado]. | Fechar a barreira de identidade entre schemas. | `O4` — `BACKLOG.md:1455`, migração de legado já encerrada |
-| 16 | Média | `app/api/views_mensageria.py:33-38`, `:490-512`, `mensageria/nucleo/views.py:111-127`, `:161-170` | Credenciais globais autorizam operações de integração sem delimitação individual de cliente, ação ou prazo no mecanismo examinado. | Reduzir o alcance do comprometimento de uma credencial de serviço. | sem dona |
-| 17 | Média | `app/api/views.py:2443-2454`, `app/config/settings/base.py:48-52`, `app/core/views.py:1258-1268`, `app/core/credenciais.py:273` | Logout remove o registro FCM sem revogar o JWT. O refresh dura 30 dias e não há blacklist declarada. O token WebView previamente emitido também não é condicionado à versão atual da senha no consumo. | Encerrar efetivamente credenciais após saída ou alteração de acesso. | sem dona |
-| 18 | Média | `app/api/login_helpers.py:130-173`, `app/core/views.py:47-81`, `app/api/views.py:215-233`, `app/api/views_core.py:195-213` | Login web e API não apresentam limite de tentativas no caminho examinado. Limitação anterior à aplicação [nao verificado]. | Reduzir tentativas automatizadas contra contas. | `SENHA-ERRADA-MEDE-O-LIMITE` — `BACKLOG.md:2957` |
-| 19 | Média | `app/core/credenciais.py:97-119`, `app/colaboradores/views.py:1420-1423`, `app/api/views_core.py:226-228` | Admissão e reset utilizam identificador pessoal como senha inicial. A API emite credencial e informa a necessidade de troca ao aplicativo. Contas atualmente nessa condição [nao verificado]. | Eliminar senhas iniciais previsíveis. | sem dona |
-| 20 | Média | `app/ponto/views.py:1982-2006`, `app/ponto/webpush.py:50-55`, `app/chamados/push_utils.py:40-46` | O endereço de inscrição push fornecido pelo usuário chega ao emissor sem validação de destino. A atualização de inscrição existente pode ainda substituir seu titular. Alcance de rede interna [nao verificado]. | Evitar SSRF e preservar a titularidade das inscrições. | sem dona |
-| 21 | Média | `app/ponto/views.py:1947-1979`, `:3263-3279`, `app/escala/views.py:471-514`, `app/relatorios/views.py:1029-1074`, `app/core/views.py:84-89` | Há escritas por sessão explicitamente isentas de CSRF e operações de alteração acessíveis por GET, incluindo escala, anexação de espelho e logout. | Exigir intenção verificável do usuário nas operações de estado. | sem dona |
-| 22 | Média | `app/ponto/registro_batida.py:460-476`, `app/ponto/services/ausencia.py:890-922`, `app/holerite/views.py:1159-1197`, `:1718-1737` | Uploads de selfie, documentos de ausência e holerites chegam ao armazenamento sem validação suficiente de conteúdo e tamanho no caminho examinado. Limites efetivos de infraestrutura [nao verificado]. | Conter arquivos indevidos e consumo de recursos. | sem dona |
-| 23 | Média | `app/config/settings/base.py:7`, `app/config/settings/prod.py:14`, `mensageria/config/settings.py:3-5` | Chaves e senha de configuração possuem valores literais de fallback. Mensageria também admite hosts indiscriminadamente. Valores efetivamente utilizados em produção [nao verificado]. | Evitar execução com credenciais conhecidas e ampliar a proteção da configuração. | sem dona |
-| 24 | Média | `app/api/views.py:2657`, `:2437`, `:2452`, `app/core/views.py:44`, `app/core/observ.py:69-80`, `app/gunicorn.conf.py:48-49`, `app/holerite/urls.py:53` | Caminhos de log registram identificador pessoal integral, fragmentos de token, chave de sessão em exceção e URL que pode conter credencial de holerite. Ocorrências reais e acesso aos logs [nao verificado]. | Diminuir a exposição de dados e credenciais em registros operacionais. | sem dona |
-| 25 | Média | `app/pautas/context_processors.py:23-33`, `app/core/context_processors_ia.py:12-29` | Cache de pautas usa apenas PK do usuário e cache do estado de IA usa chave global. Nenhuma das chaves identifica o schema. | Evitar reaproveitamento de resultados entre clientes atendidos pelo mesmo processo. | sem dona |
-
-### Fora do teto
-
-**1 achado médio** de proteção do transporte da integração GLPI. A configuração admite HTTP e desabilita, por padrão, a verificação do certificado TLS (`app/config/settings/base.py:118-119`, `app/chamados/glpi_client.py:32-35`, `:58-66`). Configuração efetiva [nao verificado]. Sem dona.
-
-A obra `RBAC-ESCRITA-POR-PAPEL` foi localizada e está encerrada como morta, sem dona, conforme `app/docs/BACKLOG.md:2006`.
-
-### CSRF — cobertura conferida
-
-- Chat da mensageria e as duas escritas de ponto permanecem nos achados 1 e 21.
-- Integração de mensageria e endpoint de perguntas utilizam guarda por token (`app/api/views_mensageria.py:489-494`, `mensageria/nucleo/views.py:121-127`).
-- Contas e setores exige GET e superusuário ativo (`app/core/views_contas_setores.py:29-41`).
-- Batida offline responde HTTP 410 (`app/ponto/views.py:430-442`).
-
-## 3. PARA ADR
-
-- **Gestor com visibilidade global de chamados.** A política declarada precisa ser conciliada com os novos perfis recortados por posto (`app/chamados/utils.py:76-79`, `app/colaboradores/mixins.py:238-265`).
-- **Portas públicas declaradas.** Registrar os motivos e critérios de exposição de health, versão do aplicativo, documentos assinados e service worker (`app/core/rotas_publicas.py:20-69`).
-- **Gate por plataforma.** Registrar a finalidade da restrição por User-Agent e as isenções deliberadas (`app/core/middleware.py:240-289`).
-- **Credencial temporária de compartilhamento de holerite.** Registrar a necessidade funcional da abertura no navegador externo e seus limites de autorização (`app/holerite/link_temporario.py:1-29`).
-- **HTTPS no proxy.** A aplicação delega o redirecionamento HTTPS ao proxy, uma decisão de topologia que merece registro (`app/config/settings/saas.py:100-107`, `Caddyfile:20-39`).
-
-## 4. NÃO LIDO
-
-| Escopo | Motivo |
-|---|---|
-| Total de folhas internas do Django Admin | Rotas geradas pela biblioteca. Montagens identificadas em `app/config/urls.py:24`, `app/config/urls_public.py:7`, `mensageria/config/urls.py:17`. Quantidade [nao verificado]. |
-| Autorização completa das 542 rotas | Censo estático de guardas realizado. A leitura integral de todos os serviços transitivos e todas as combinações de perfil e objeto permanece [nao verificado]. |
-| SQL textual, XSS, desserialização e SSRF em toda a árvore | Busca dirigida realizada. Os caminhos transitivos e formatos de entrada não foram esgotados [nao verificado]. |
-| `bin/` | Busca dirigida por comandos, credenciais e operações sensíveis. Leitura integral de todos os scripts [nao verificado]. |
-| Arquivos servidos diretamente em `/plano/` | Porta identificada em `Caddyfile:34-36`. Conteúdo e sensibilidade dos arquivos [nao verificado]. |
-| Isolamento físico de arquivos e tarefas | Volumes, containers, workers e schemas efetivamente ativos [nao verificado]. |
-| Configuração efetiva de produção | A cópia declara DEBUG desativado, cookies seguros e HSTS nos perfis principais (`app/config/settings/prod.py:4-29`, `app/config/settings/saas.py:14`, `:100-108`). Valores efetivos, HttpOnly, SameSite, CORS, firewall e cabeçalhos finais [nao verificado]. |
-| Webhooks e assinaturas em serviços externos | Inventário integral das integrações implantadas [nao verificado]. |
-| Incidentes, exploração e quantidade de pessoas afetadas | O dado fornecido não contém medições de segurança. Acesso a banco e logs indisponível [nao verificado]. |
-
-**Total registrado: 25 achados.** Nenhum arquivo criado, editado ou apagado. A entrega é exclusivamente esta lista de leitura.
-
-## 29/12 04:05 · sessao 6e06cbd696ba · - · - · origem=Ronald (tmux)
-
-Conta e teto mapeados. A função única em `app/escala/services/escala_descreve.py` deve reproduzir x_3 com `CargaDaJanela`, excluindo dias sem célula trabalhada, sem marcos ou feriados, e contar por `data_turno`. A estimativa é de até oito SELECTs na conta completa, com zero acrescentados à abertura do Espelho pelo carregamento tardio. `app/ponto/turnos.py:3154-3243,3318-3387`, `app/escala/alimentacao.py:54-81,146-161`, `app/core/feriados.py:135-166`.
-
-O registro novo está autorizado literalmente em `app/docs/CORTES.md:3643`. Acrescentar a pergunta na família `escala` em `app/core/juizes.py:1344`, atualizar `app/docs/MAPA-JUIZES.md:65-72,188-202`.
-
-O BACKLOG registra a parte (1) no ar antes da medida e já contempla a ressalva de troca da col592. `app/docs/BACKLOG.md:1950,2953`. O pouso efetivo e as consultas executadas permanecem [nao verificado].
-
-_8284 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8287 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
