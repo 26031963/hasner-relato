@@ -28427,3 +28427,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 09:14 DESPACHO ESCOPO-POR-BASE conta de campo volta 2: construtor_tc11 -> Codex | leitura final da folga e da tranca -> opus
 - 09:16 ESCOPO-POR-BASE construtor_tc11 (volta 2 da conta de campo) largou por engano às 09:15 e foi parado em segundos, antes de escrever; a cópia 091538 fica, sem uso; relançado atrás da bateria do primeiro comboio
 - 09:18 FOLGA-NO-RESOLVER-DIA tranca no Desfazer: leitura final nova APROVADA na árvore 0c33946e2, um erro bobo curado (selo sem o leitor declarado); fila sem vez: tranca no mesmo segundo do Desfazer e teste próprio para dia 21 e transferência
+- 09:19 colhido ESCOPO-POR-BASE r_c39d/r.rc (09:18 rc=0): as provas do segundo comboio fecharam, 31 de 31; as cinco leituras finais que faltavam abertas
+- 09:19 DESPACHO comboio c39d: leituras finais do TXT da rescisão, senha, miolo, tela e data digitada -> opus
