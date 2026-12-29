@@ -1,7 +1,59 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 07:32** · publicado em **29/12/2026 07:33** (UTC-3)
+> Ultima resposta processada: **29/12/2026 07:40** · publicado em **29/12/2026 07:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 07:40 · sessao 8f886c73253b · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 1 | commit 721130a1c33ee0468558c08bc3370cf5c4444935 | proximo: corrigir import e rever primeiro passo | onde: app/ponto/services/conta_pendente.py:18
+
+**Bloqueio 1 — incompatibilidade na janela do pouso.** [nao verificado]
+
+1. Worker antigo recebe POST em `/ponto/offline-pendentes/` e carrega `registro_batida` antigo. (app/ponto/views.py:464)
+2. O primeiro passo chega ao disco enquanto o worker conserva o módulo antigo em memória. (bin/deploy.sh:4)
+3. O mesmo worker abre o espelho pela primeira vez, carregando `espelho.py` novo, que importa `conta_pendente.py`. (app/ponto/views.py:163, app/ponto/services/espelho.py:12)
+4. O import de `obrigacoes_excepcionais` encontra o módulo antigo sem esse nome e levanta `ImportError`. (app/ponto/services/conta_pendente.py:18)
+5. O checador não alcança essa cadeia porque examina imports dentro de funções. (bin/import_tardio_contra_o_ar.py:64)
+
+**Demais conferências**
+
+- Só soma pelo x_2 fornecido. Imports sem ciclo aparente ou carregamento antecipado de modelos. A declaração do juiz altera intencionalmente o catálogo e o diagrama. (app/ponto/registro_batida.py:1, app/core/juizes.py:330, app/core/management/commands/gerar_diagrama.py:344)
+- Nenhum chamador de produção encontrado para executar as funções novas. (app/chamados/reconciliador.py:1585, app/ponto/registro_batida.py:171, app/ponto/services/espelho.py:144, app/relatorios/cartao_pela_celula.py:212)
+- Os quatro corpos conferem com x_3, ressalvada a mudança dos imports. (app/ponto/services/conta_pendente.py:24-81)
+- Juiz declarado conforme o corte e com função existente. (app/docs/CORTES.md:2286, app/core/juizes.py:330, app/ponto/services/conta_pendente.py:84)
+- Proibido preservado no diff fornecido. A chave tem somente leitor novo e nenhuma exposição encontrada na tela de parâmetros. (app/ponto/registro_batida.py:171, app/core/views_config.py:581)
+
+**Fila 1 — dono: construtor da obra.** Completar o cabeçalho `@chama` com `escala/models.py` e `ponto/turnos.py`, dependências efetivas omitidas. (app/ponto/services/conta_pendente.py:10-14,27,69)
+
+Hash e pai sem confirmação independente, pois a cópia não contém metadados Git. Ocorrência em produção, suíte e bateria [nao verificado]. [nao verificado]
+
+## 29/12 07:40 · sessao 20dab1458486 · ESMERIL-V2 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 4 | commit 83469407d562525a45501422c44497f5c06cae18 | proximo: corrigir as duas aceitações indevidas | onde: scripts/backup_all.sh:11
+
+**BLOQUEIOS**
+
+1. A falha intermediária do `tr` pode terminar verde. Reprodução estática: consulta retorna dois schemas; primeiro `tr` entrega apenas o primeiro e é interrompido; segundo `tr` termina com rc 0; somente o primeiro cliente é copiado e o script retorna 0. `scripts/backup_all.sh:11-27`.
+2. A divisão da lista pode omitir um schema. Com a lista contendo `a`, `a b` e `b`, o laço copia `a` e `b` repetidamente e pode terminar verde. A admissibilidade desses nomes na base é [nao verificado]. `scripts/backup_all.sh:11-18`.
+
+**CONFERÊNCIA**
+
+- Consulta falha, inclusive depois de emitir resultados, e lista vazia retornam rc 1. `scripts/backup_all.sh:7-15`.
+- Falhas detectadas de `pg_dump`, `mv` e `pg_restore -l` acumulam o schema faltante, permitem copiar os demais e retornam rc 1. `scripts/backup_tenant.sh:2-16`, `scripts/backup_all.sh:17-27`.
+- O aviso identifica o schema faltante, sem consultar dados pessoais. `scripts/backup_all.sh:7,21-25`.
+- Nenhum limite de tamanho foi introduzido. A retenção continua em 14 dias e falhas anteriores à validação impedem sua execução para aquele cliente. `scripts/backup_tenant.sh:4-17`.
+- Sintaxe compatível com dash por inspeção. No caso bom, permanece um caminho de arquivo por cliente no `backup.log`. `scripts/backup_all.sh:18-19`, `scripts/backup_tenant.sh:18`, `app/config/crons.py:327`.
+- O teste cobre as três recusas com Docker simulado e HOME temporário. `bin/tests/test_backup_recusa_lista_vazia.sh:12-59`.
+- O diff fornecido respeita o PROIBIDO e o teto: 23 linhas alteradas de produto e 67 de teste. `scripts/backup_all.sh:1-27`, `bin/tests/test_backup_recusa_lista_vazia.sh:1-67`.
+
+**FILA**
+
+1. TI: abertura efetiva da pauta depende do envelope sobreviver e do Docker responder. Inclui interrupção geral, disco cheio e rc 2 ignorado. `bin/cron_run.sh:11-38`.
+2. TI: a pauta usa por padrão `logs/backup_all.sh.log`, enquanto o cron grava `backup.log`. `app/core/services/crons_quebrados.py:69-70`, `app/config/crons.py:327`.
+3. Construtor: ampliar teste para retorno 0 sem arquivo, falha de `mv` e preservação de cópia preexistente do cliente que falha. `bin/tests/test_backup_recusa_lista_vazia.sh:29-64`.
+4. TI: risco preexistente de colisão entre duas cópias do mesmo schema no mesmo segundo. `scripts/backup_tenant.sh:9-15`.
+
+Hash independente, execução em dash do host, RED, mutantes e aviso efetivo em produção [nao verificado].
 
 ## 29/12 07:32 · sessao d972ae6948d6 · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
 
@@ -728,20 +780,4 @@ Mão única, RED antes da construção, mutantes, verificação, inteira e opus 
 
 Nenhuma construção autorizada por este contrato. (x_1)
 
-## 29/12 07:02 · sessao 176f00992c28 · - · - · origem=Ronald (tmux)
-
-- Meio da jornada: `batidas_do_dia_turno` fornece o universo apurável do dia da jornada (`app/ponto/turnos.py:3442-3471`), e `turnos_do_colab` admite ensaio com histórico em memória (`:1864-1884`). O pareador já consome `is_intervalo` como marca interna (`:1177-1191`, `:1333-1386`). A autoridade sobre a intenção da saída é a confirmação do admin. O relógio sozinho não distingue pausa de ressunção de outro serviço. O ensaio deve preservar vínculo, dias vizinhos e identidade das marcas, reconhecendo o par pela autoridade `intervalos_do_turno` (`:485-530`).
-- Última E: os quatro dias do col468 são candidatos segundo x_2. A L-115 (`app/docs/LEIS.md:158`) pode fechar a saída pela posição depois de reconhecer a pausa, mas o juiz exige DNA, candidata unitária aberta, proximidade da saída e abstenção da ata (`app/ponto/turnos.py:928-1011`, `:1049-1086`). Se permanecer aberto, conserva a pendência e a porta de inversão, sem inventar saída. Efeito específico não verificado.
-- Dois serviços suspeitos: comp11 col922 em 01/11, jornada aparente de 24h10 para 480 min previstos; comp12 nenhum caso inequívoco entre os candidatos até 120 min. São inferências das marcas x_2, não confirmação de postos.
-- Entrada: PAR encerrada (`app/docs/BACKLOG.md:2202`), INTERVALO-PRE-ASSINALADO fechada (`:2973`), MOTOR-LE-O-TURNO encerrada (`:2586`), DIA congelada (`app/docs/CORTES.md:3612`, `app/docs/BACKLOG.md:1950`). Não reabrir juiz. INTERVALO-DECLARADO pertence à RESOLVER-F1 (`:1722`, `:2598`) e trata da saída ausente; o botão trata de duas batidas existentes. Compartilham ensaio e recálculo. Alteração de autoridade ainda em unificação deve ser fatia da dona (`CLAUDE.md:273-276`). A ação humana ainda não existe, apesar de o cálculo reconhecer as marcas conforme x_3.
-- Casos de limite: 109 min para devida 60 entra; 109 para devida 120 fica pago; 110 para devida 120 entra; 121 segue para DP (x_1/x_4). Piso de descanso reconhecido de 15 min (`app/ponto/turnos.py:525-530`) exige verificar o resultado do juiz em pausas devidas curtas.
-
-## 29/12 07:02 · sessao 825fc76a3b87 · - · - · origem=Ronald (tmux)
-
-O recálculo já possui a cadeia necessária de sinais, cartório, fechamento e DiaPago. A alteração da marca exige acrescentar `is_intervalo` à porta `anotar` e ao gatilho de atualização da Resolver, além de assegurar a relavra final do par. (`app/ponto/registro_batida.py:301-395`, `app/ponto/signals.py:167-171,245-258`, `app/chamados/signals.py:458-473`).
-
-A Resolver reutiliza o calendário do Espelho, permitindo oferecer o mesmo botão sem outra interface. O caso sai quando sua premissa é refutada pelo cartório, permanecendo os demais casos vivos. (`app/chamados/views_resolver.py:367-378`, `app/chamados/services/resolver.py:288-315`).
-
-A Pauta DP já oferece a saída manual ancorada no dia, usando `/pautas/contexto-dia/` e `/pautas/escrever/`. (`app/templates/core/_copiloto.html:535-543,629-650`, `app/pautas/urls.py:9-10`).
-
-_8344 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8346 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
