@@ -19923,6 +19923,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 12:34:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:bd92ff18c1 (6438 car., na trilha privada)
+
+**29/12 12:33:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3d10f39537 (6530 car., na trilha privada)
+
 **29/12 12:31:13 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:9ecec178bb (41 car., na trilha privada)
 
 **29/12 12:29:27 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:dc13580f0e (563 car., na trilha privada)
@@ -28651,3 +28655,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 12:29 DESPACHO ESCOPO-POR-BASE: conferência do aval -> Codex verificador | pouso das sete peças -> máquina, destacado | cura da máscara (item 3) -> Codex construtor, no próximo comboio de instrumentos
 - 12:29 superado PILHA-DA-BATIDA-RECALCULO-INLINE mede_iso/r.rc (12:26 rc=1): a segunda tentativa também recusou começar (o roteiro confere o commit das árvores); fica para depois do comboio
 - 12:30 colhido ESCOPO-POR-BASE volta_quadro_g/r.rc (12:28 rc=1): 23.538 testes, 3 vermelhos: (1) relógio solto no teste novo do quadro, nosso; (2) teste já na main (test_falta_coberta_por_abono) deixa "folga abona" na memória do processo e contamina o vizinho; (3) contas-setores.js é arquivo novo e a pista usa os estáticos do ar, onde ele ainda não existe. O segundo comboio não tem nenhum dos três
+- 12:31 colhido COMBOIO-2-SOBE-2912-1230 r.rc (12:30 rc=1): conferência vermelha, 2 divergências, as duas no meu ajuste do portão (aceitaria outro laudo; recibo lido só pela existência). Corrigidas pela lei escrita, reconferência em curso; verde, o pouso sai sozinho
+- 12:31 DESPACHO ESCOPO-POR-BASE: conserto dos dois testes que derrubaram a volta do quadro -> Codex construtor (construtor_tr1)
+- 12:32 colhido GESTAO-DE-CAMPO-CELULAR r_11/r.rc (12:32 rc=0): Meu dia em 4de562361, código certo verde e todos os defeitos plantados pegos; a volta única de Pessoa e Meu dia espera só o fim da prova da Pessoa (r_6d)
