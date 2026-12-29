@@ -1,7 +1,78 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 07:10** · publicado em **29/12/2026 07:10** (UTC-3)
+> Ultima resposta processada: **29/12/2026 07:13** · publicado em **29/12/2026 07:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 07:13 · sessao 1cc64d6674cc · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: achado | bloqueia 1 | fila 4 | commit b76617d9137cc888309b148427c7736ea510ffc3 | proximo: fechar acesso por sessão anterior à migration | onde: app/core/middleware.py:13
+
+**1. Miolo — encaixe correto.** As diferenças de x_2 preservam o comportamento do produto. Mudam importações, numeração, dependências e referências dos testes. O mapa conserva os dois lados. `app/colaboradores/services/estrutura.py:11-23`, `app/core/tests/test_medida_turno_do_par.py:362-365`.
+
+**2. Migrations — ordem compatível.**
+
+- Colaboradores segue 0059 → 0060 → 0061 → 0062 → 0063, sem bifurcação nova. `app/colaboradores/migrations/0060_empresa_data_inicio_rescisao.py:5`, `0061_contas_e_setores.py:171`, `0062_nome_reservado_conta.py:8`, `0063_conta_praca.py:6`.
+- Core 0019 e folha 0015 dependem dos respectivos antecessores e de colaboradores 0059. Ponto 0083 depende de 0082. `app/core/migrations/0019_troca_obrigatoria_da_conta.py:42-45`, `app/folha/migrations/0015_rescisao_e_quem_saiu_no_mensal.py:74-78`, `app/ponto/migrations/0083_tipo_ausencia_botao_no_resolver_dia.py:5`.
+- As dependências permitem a ordem proposta. Aplicação isolada de cada peça em banco [nao verificado].
+
+**3. Cruzamentos — os dois lados estão presentes.**
+
+- `app/colaboradores/views.py:29-30,637-655,1625-1627,2307-2311` — reserva de nomes, configuração da rescisão e botão ADMIN.
+- `app/colaboradores/services/estrutura.py:30-104,611-615` — guarda do corte da empresa, trilha da rescisão e encerramento da cobertura.
+- `app/colaboradores/models.py:47,752-790` — data da rescisão e cadastro das contas.
+- `app/core/urls.py:46-57` — endereços das contas e da gestão de campo.
+- `app/core/juizes.py:767-768` e `app/docs/MAPA.md:244-245` — juiz do Resolver dia e juiz da oferta do abono.
+- `app/core/portas.py:474-481,536-537` — escritores das contas, senha e rescisão.
+- `app/core/configuracao_efeito.py:132,218-219` e `app/core/tests/test_contract_configuracao_nao_mente.py:253-259` — ambos os campos declarados, contagens correspondentes.
+- `app/templates/chamados/resolver.html:40-41` e `app/templates/colaboradores/calendario_partial.html:53` — datas digitadas e carregamento do botão ADMIN.
+
+**4. Direitos — preservados antes da virada.** `tem_acao` continua lendo permissões antigas. O abono exige `regularizar_batida`, ADMIN exige `ver_saude_sistema`, e a rescisão exige `ver_folha`, `editar_folha` ou `autorizar_he`, conforme o ato. `app/colaboradores/mixins.py:316-353`, `app/ponto/views.py:3600-3605`, `app/folha/views_rescisao.py:197-216,245-253`.
+
+**5. BLOQUEIO — sessão anterior à migration.**
+
+- Caminho concreto: conta de gestão com direito à folha, senha temporária e sessão vigente anterior ao deploy. A migration 0019 semeia a obrigação de troca sem invalidar essa sessão. `app/core/migrations/0019_troca_obrigatoria_da_conta.py:15-38`.
+- O carimbo é preenchido no login. A sessão anterior pode chegar sem ele, passando pelo middleware diretamente à nova tela `/folha/rescisao/`, que aceita a permissão antiga. `app/core/signals.py:75-88`, `app/core/middleware.py:13-15`, `app/folha/urls.py:13`, `app/folha/views_rescisao.py:41-46`.
+- RED proposto: autenticar antes da semeadura, semear a marca e exigir recusa nesse endereço. Os testes atuais marcam antes de autenticar. `app/core/tests/test_senha_da_conta_de_gestao.py:85-106`.
+- Sessões efetivamente atingidas em produção e inventário completo das novas APIs [nao verificado].
+
+**6. Desligamento — sem conflito demonstrado.** Data de saída e bloqueio da conta elegível ficam no mesmo `atomic`. A rescisão rele o colaborador sob trava e distingue desligamento agendado do efetivado. `app/colaboradores/services/desligamento.py:157-199,243-246`, `app/core/credenciais.py:412-441`, `app/folha/services/rescisao_veredito.py:42-54,230-250`.
+
+**7. Data digitada.** O campo novo `data_inicio_rescisao` usa formulário com Salvar explícito e validação no servidor. Pode permanecer assim. Os filtros De e Até da Resolver usam a peça compartilhada. `app/templates/colaboradores/empresa_form.html:58-64`, `app/colaboradores/views.py:637-644`, `app/templates/chamados/resolver.html:40-41`.
+
+**Fila — 4**
+
+- Autoria da criação de cliente, dispensada pelo aval x_1. `app/core/observ.py:119`.
+- Concentração de apresentação na tela das contas. `app/core/views_contas_setores.py:262`.
+- Enter seguido imediatamente da seta do mês, conforme x_1. `app/templates/core/_data_digitada.html:1-7`.
+- Data do dia a dia da gestão de campo. `app/templates/core/partials/_painel_campo_dia.html:8-9`.
+
+Identidade Git independente, suíte inteira e ocorrência em produção [nao verificado]. [nao verificado]
+
+## 29/12 07:13 · sessao f2570377066e · - · - · origem=Ronald (tmux)
+
+- **PDF:** pypdf 7.4.2 em rebuild próprio. pdfplumber 0.11.11, pdfminer.six 20260107, Pillow 13.0.0 e pypdfium2 5.15.2 juntos, pelas dependências exatas e correções posteriores às propostas iniciais (x_2–x_4).
+- **Urgência:** PDF externo entregue pelo DP chega efetivamente aos parsers e à clonagem de páginas (`app/holerite/views.py:1719-1736`, `app/holerite/motor.py:47-53`, `94-98`, `139-143`). Exploração efetiva [nao verificado].
+- **Pillow:** uploads guardam os bytes (`app/core/views.py:1060-1074`, `app/ponto/registro_batida.py:460-476`). O QR gerado localmente chega ao ReportLab (`app/holerite/comprovante.py:82-95`, `app/core/relatorio_pdf.py:102-112`). Os caminhos até decodificadores vulneráveis de imagens externas permanecem [nao verificado].
+- **Provas:** testes reais do parser, bancada opcional, publicação simulada, maço, comunicação anexada e QR (`app/holerite/tests/test_selo_c1_parser_vivo.py:70-108`, `test_selo_carona_comunicado.py:69-86`, `test_selo_verbos.py:154-173`, `201-211`, `test_selo_comprovante.py:96-105`). Comparar na sombra os resultados do parser e o placar sem publicar (`app/holerite/motor.py:312-329`, `390-395`).
+
+## 29/12 07:13 · sessao bbe6d1860743 · - · - · origem=Ronald (tmux)
+
+- Django core 5.2.14 → 5.2.20 e mensageria 5.1.15 → 5.2.20. Corrigem as falhas registradas na série 5.2, sem antecipar Django 6.1.4, cujas notas de incompatibilidade faltam (x_2, x_3, x_4).
+- DRF 3.17.1 → 3.18.3. A .2 corrige as falhas de segurança, a .3 restaura a compatibilidade de `order_by_precedence`. Login público expõe parsing JSON e negociação `Accept` (`app/api/views.py:215-225`, `app/api/views_core.py:195-205`, `app/api/login_helpers.py:108-118`). Nenhum uso direto de `ListSerializer`, `TokenProxy` ou serializers próprios localizado. O limite agora aplicado ao JSON pode recusar cargas antes aceitas. Testes `app/api/tests/test_login_campos.py:34-58`, `test_corpo_chegou_inteiro.py:69-86`, `test_o19_ausencia_diz_por_que_falhou.py:92-100`.
+- PyJWT 2.14.0 → 2.15.1. Corrige recursão e aceita padding válido. Bearer externo chega aos dois decodes sem assinatura, já protegidos por `except Exception` (`app/api/credencial.py:228-240`, `app/core/middleware.py:187-199`). Indisponibilidade efetiva [nao verificado]. Testes `app/api/tests/test_401_diz_qual.py:39-86`, `app/core/tests/test_401_com_dono.py:46-99`, `app/api/tests/test_api_login.py:221-255`.
+- CVE-2026-132092 exige `%` em alias ou key transform, associado a `range` com cardinalidade incorreta ou `in` bilateral (x_3). O `%` fornecido à busca é valor de `contains`, com alias fixo e `pk__in` (`app/core/busca.py:139-146`). Nenhum caminho de injeção localizado. CVEs GIS 15307/124827 não encontram GeoDjango nos apps configurados (`app/config/settings/base.py:9-31`, `app/config/settings/saas.py:22-54`, `mensageria/config/settings.py:6-10`).
+- Amarras SimpleJWT atendidas pelas versões propostas (x_2). Compatibilidade declarada da versão instalada de django-tenants com versões posteriores [nao verificado]. Teste de isolamento de schemas `app/tenants/test_isolamento.py:28-63`.
+- Mensageria exige rebuild próprio. O core envia `application/json` fixo e o serviço verifica token antes do JSON (`app/core/views_ia.py:37-46`, `mensageria/nucleo/views.py:113-136`). Acesso externo direto [nao verificado]. Teste `mensageria/nucleo/tests/test_api_perguntar.py:39-91`.
+- Risco de regressão silenciosa de parser Django/DRF: o juiz de integridade do upload lê atributos internos (`app/api/corpo_recebido.py:45-77`). O teste exige respostas booleanas para corpo íntegro/truncado (`app/api/tests/test_corpo_chegou_inteiro.py:69-86`). Completar com JSON acima do teto, Accept excessivo, charset não textual e Bearer profundamente aninhado.
+
+## 29/12 07:12 · sessao 93f156379030 · - · - · origem=Ronald (tmux)
+
+- **urllib3 2.7.0 → 2.8.1.** A versão 2.8.1 acrescenta três correções altas à 2.8.0, sem remoção de API usada identificada. O cliente GLPI usa `requests` e lê respostas JSON/texto, podendo alcançar as falhas de chunk/gzip por um servidor externo. Os requisitos das falhas de proxy HTTPS e redirecionamento de baixo nível, assim como o transporte transitivo do Web Push, permanecem [nao verificado]. (x_2, x_3, x_4; `app/chamados/glpi_client.py:61-114`; `app/ponto/views.py:1982-2006`; `app/chamados/push_utils.py:40-47`).
+- **certifi 2026.7.22 → 2026.11.20 nos dois contêineres.** Correção mínima 2026.10.18, CVE-2026-144304 crítica. Saídas HTTPS para Meta, IA e FCM existem, cadeia comprometida efetivamente usada [nao verificado]. Notas da versão ausentes de x_3, quebra [nao verificado]. (`mensageria/nucleo/whatsapp.py:18,55-61`; `mensageria/nucleo/ia.py:17,79-91`; `app/chamados/fcm_utils.py:88`; x_2, x_4).
+- **Testes existentes:** GLPI offline simula `requests` (`app/chamados/tests/test_glpi_offline.py:46-129`), Web Push e FCM usam dublês (`app/chamados/tests/test_push_fcm.py:108-165,214-217`), WhatsApp simula HTTP (`mensageria/nucleo/tests/test_whatsapp_driver.py:31-38`), IA substitui a chamada externa (`mensageria/nucleo/tests/test_ia.py:33`). A suite de mensageria bloqueia transporte real (`mensageria/nucleo/runner.py:37-54`). Prova de TLS e decodificação de respostas exige integração específica.
+- **cryptography:** CVE-2026-69247 afeta PKCS#7 EnvelopedData decrypt. Uso confirmado restringe-se a Fernet/HKDF e verificação de assinaturas EC/RSA por PEM. Uso transitivo vulnerável [nao verificado]. (`app/core/crypto_fields.py:5-27`; `app/api/views.py:180-182`; `app/api/views_core.py:94-96`; x_4).
+- **aiohttp, msgpack, pyasn1 e sqlparse:** nenhum caminho direto de entrada externa aos decodificadores afetados identificado. A sonda sequer detalha CVEs do aiohttp. Alcance transitivo [nao verificado] (x_4).
+- **Amarras:** firebase-admin 7.8.0 exigiria PyJWT ≥2.15.1, cryptography ≥50.0.2, httpx ==0.28.1 e atualização de bibliotecas Google. Manter 7.4.0 limita o alcance da troca, seus requisitos completos [nao verificado] (x_2).
 
 ## 29/12 07:10 · sessao 6e7a49623c2a · FOLGA-NO-RESOLVER-DIA · verificador · origem=Code
 
@@ -556,135 +627,4 @@ O RED esperado é a ausência dos postos na busca com nulo. `app/core/tests/test
 
 [resposta retida: senha_atribuida -- nao se publica credencial nem caminho de segredo]
 
-## 29/12 06:48 · sessao f098c8e731b2 · TXT-RESCISAO-DOMINIO · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 6 | commit 070748332f2af3c4f79d83904a161f6d9d4f0848 | proximo: seguir o aval e medir os 172 desligados após a entrega de 12/2026 | onde: x_1_aval.txt:1
-
-**1. Migrations**
-
-- A 0060 é a folha única de colaboradores. Depende da 0059 existente e acrescenta um campo anulável. `app/colaboradores/migrations/0060_empresa_data_inicio_rescisao.py:5-13`
-- A 0015 depende da 0014, da 0059 e do usuário configurado. As referências existem na cópia. `app/folha/migrations/0015_rescisao_e_quem_saiu_no_mensal.py:74-77`
-- Nenhuma dependência remanescente das futuras migrations das contas encontrada. Cobertura de setor e nome reservado também não aparecem nas dependências da obra. Aplicação efetiva das migrations [nao verificado].
-
-**2. Falta com abono**
-
-- Mensal: `datas_falta` chama `datas_falta_janela`. `app/folha/export.py:232-238,922-928`
-- Rescisão: chama essa mesma autoridade e entrega as datas recortadas à montagem compartilhada. `app/folha/services/rescisao_txt.py:145,200-207`
-- A posição da gaveta também usa essa autoridade. `app/folha/services/rescisao.py:150`
-- A falta aprovada coberta por abono integral fica fora do desconto a partir do horizonte estabelecido, respeitada a guarda. `app/folha/export.py:130-164`
-- O desligado na janela continua excluído do mensal. Quando elegível à rescisão, a prévia e o TXT usam as mesmas linhas. `app/folha/export.py:1053-1058` · `app/folha/services/rescisao_emissao.py:78-85,95-100`
-
-**3. Folha nova**
-
-- O atalho abre a gaveta correta. Seu alvo `#rescisao-conteudo` existe e recebe a posição, a preparação e a emissão. `app/folha/views_gestao.py:257-261` · `app/templates/folha/_rescisao_drawer.html:24-25` · `app/templates/folha/_rescisao_previa.html:55,68`
-- O download devolve o conteúdo guardado. `app/folha/views_rescisao.py:329-336`
-- Há testes da abertura pela Folha nova e da emissão com download. Execução [nao verificado]. `app/folha/tests/test_smoke_gestao_folha.py:244-245` · `app/folha/tests/test_rescisao_gaveta_txt.py:63-86`
-
-**4. Junção**
-
-- A regra da falta coberta e a passagem explícita da empresa na posição foram preservadas. `app/folha/export.py:143-164` · `app/folha/services/rescisao.py:150`
-- FOLGA, botão ADMIN e os respectivos contratos permanecem presentes. `app/colaboradores/views.py:2298-2302` · `app/core/configuracao_efeito.py:132` · `app/core/tests/test_contract_configuracao_nao_mente.py:253-258`
-
-**5. Pouso com todas as datas de início nulas** [nao verificado]
-
-- A emissão de rescisão fica desabilitada. O mensal conserva sua porta de classificação e montagem. `app/folha/services/rescisao_veredito.py:127-135,169-171` · `app/folha/views.py:269-270,312`
-- Há mudanças visíveis independentes da data. Campo no cadastro, novo atalho, informativo de saída sem célula e tratamento de matrícula ambígua no PDF de validação. `app/templates/colaboradores/empresa_form.html:58-59` · `app/folha/views_gestao.py:260` · `app/folha/export.py:1545-1549` · `app/folha/validacao_pdf.py:106-118`
-- A igualdade dos arquivos mensais em produção [nao verificado].
-
-**Fila**
-
-- 1–4. Mantidos os quatro achados de x₂, sem reabertura. Dono: obra TXT-RESCISAO-DOMINIO. `app/folha/tests/test_rescisao_txt.py:403-419,547-594`
-- 5. Dono Folha. Completar a prova integrada de falta coberta, desligamento, prévia e TXT emitido. Os testes existentes cobrem essas partes separadamente. `app/folha/tests/test_falta_coberta_por_abono.py:164-200` · `app/folha/tests/test_rescisao_txt.py:240-258`
-- 6. Dono Folha/DP. Medir o efeito do novo informativo de saída sem célula sobre o retrato com início nulo. Incidência nos 172 desligados [nao verificado]. `app/folha/retrato_folha.py:1518-1520`
-
-Nenhum bloqueio demonstrado pelo material fornecido. Identidade Git da cópia, execução dos testes e resultados em produção [nao verificado]. [nao verificado]
-
-## 29/12 06:27 · sessao e4ea9603100d · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
-
-Acerto aplicado na cópia. [nao verificado]
-
-- Consulta reduzida aos campos de D-1, preservando a comparação de pessoa. `app/core/views_gestao_campo.py:92-93`
-- R1 substitui o `print` pela conferência de que, com `fresco`, no máximo uma consulta seleciona o texto da pergunta. `app/core/tests/test_gestao_campo.py:607`
-
-**Contagem do diff**
-
-| Escopo | Adições | Remoções |
-|---|---:|---:|
-| Produto do acerto | 1 | 1 |
-| Teste do acerto | 1 | 1 | [nao verificado]
-| Produto acumulado | 230 | 57 |
-| Testes acumulados | 210 | 21 | [nao verificado]
-
-Limites preservados, conforme `git diff --numstat`.
-
-**Mutantes a executar**
-
-1. `app/core/views_gestao_campo.py:92` — remover literalmente
-   ```python
-   .select_related(None).select_related('disputa').only('chamado_destino_id', 'colaborador_id', 'disputa__chamado_id')
-   ```
-2. `app/core/views_gestao_campo.py:92` — remover literalmente
-   ```python
-   .select_related(None)
-   ```
-3. `app/core/views_gestao_campo.py:93` — remover literalmente
-   ```python
-    and p.colaborador_id == chamados[chamado_que_lista(p)].colaborador_id
-   ```
-
-`git diff --check` passou. Suíte, RED, morte dos mutantes e desempenho após o acerto [nao verificado], conforme D-5. [nao verificado]
-
-## 29/12 06:24 · sessao 4ac5e527b8be · AUSENCIA-UMA-VIGENTE · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 2 | commit bcd52519e772382af9b1b486cac5d39639d016c1 | proximo: suíte inteira e bateria | onde: app/docs/CORTES.md:3303
-
-1. **Erro de x_2 fechado.** Histórico e lote recuperam o total do lançamento para descontos e preservam a regra anterior dos abonos. As três faltas do anexo voltam a dizer 22h, 16h e 27h. `app/ponto/services/dia_decidido.py:544-558,662`, `app/ponto/services/atestados_lote.py:57,128`.
-
-2. **Leitores diários conferidos.** Calendário, drawer e espelho passam a data efetiva. O portal, o app e o PDF recebem a montagem do espelho. O resumo do Histórico conta lançamentos. `app/colaboradores/services/calendario.py:931`, `app/colaboradores/services/drawer.py:142`, `app/ponto/services/espelho.py:329`, `app/ponto/views.py:164,2063`, `app/api/views.py:1410`, `app/relatorios/pdf_espelho.py:641`.
-
-3. **Vigência correta.** A competência é calculada pelo dia lido, respeitando o corte da empresa, o horizonte individual e a guarda. O denominador continua sendo o registro inteiro. `app/folha/export.py:110-136`, `app/ponto/janelas.py:72-75`.
-
-4. **Condensação preservou as conferências.** F2 mantém a pendência, F4 mantém os oito pares e F3 acrescenta Histórico e virada de competência. Comparação de x_4 com `app/folha/tests/test_falta_coberta_por_abono.py:89-133,175-192`.
-
-5. **Conta financeira correta pelo corte.** Somente a falta aprovada coberta pelo abono integral vencedor sai da soma e das datas do TXT. Os demais descontos e a multiplicidade são preservados. `app/folha/export.py:150-161,198-201,228-234`, `app/ponto/turnos.py:2817-2834`.
-
-**Fila**
-
-- **Ponto/Folha:** divergência preexistente na multiplicidade. Na montagem de F6, o último dia mostra a falta vencedora de 440 min, enquanto a folha soma 920 min. A decisão de x_3 mantém essa dívida na lista. `app/folha/tests/test_falta_coberta_por_abono.py:171-175`, `app/ponto/services/dia_decidido.py:486`, `app/folha/export.py:200`.
-- **ESMERIL:** custo de consultas por falta alcançada no absenteísmo. `app/relatorios/views.py:214`, `app/folha/export.py:159,167`.
-
-**[nao verificado]** Entregas efetivas da competência 12 por empresa, sonda final, resultado da pista e identidade Git independente da cópia. Nenhuma suíte executada nesta leitura. [nao verificado]
-
-## 29/12 06:22 · sessao b9c5ac317b09 · ESCALA-BOTAO-ADMIN · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 3 | commit 77eaeb360911794e5ac588441af2e17735bc7982 | proximo: suíte inteira e bateria | onde: app/chamados/tests/test_escala_botao_admin.py:28
-
-**Conferência do corte**
-
-1. **Botão — cumprido.** ADMIN roxo, carregado separadamente e condicionado à trava compartilhada da Resolver. app/chamados/views_resolver.py:70-78; app/colaboradores/mixins.py:338-341.
-2. **Quando acende — cumprido.** Pessoa ativa, escala não intermitente, janela inclusiva de ontem até 56 dias atrás, limitada pelo início da escala vigente. Mínimo de oito dias, desvio estritamente superior a 60 minutos e proporção estritamente superior a 20%. app/escala/services/escala_descreve.py:20-58.
-3. **Dias elegíveis — cumprido.** Agrupa pelo `data_turno` do juiz, conta cada dia uma vez e consulta os marcos da célula. Exclui folga, feriado, turno incompleto e ausência de horário previsto. app/escala/services/escala_descreve.py:33-57.
-4. **Clique — cumprido.** Abre a gaveta mesmo sem caso, com horários predominantes e quantidade de dias divergentes. O quadro não contém número de chamado. app/chamados/views_resolver.py:384-385; app/templates/chamados/partials/_resolver_pessoa.html:19-30.
-5. **Medida — passou.** Col592 acesa, 40/40; col219 apagada, 1/26; 94 acesos entre 559 examinados, zero erros. Abaixo do teto de 130. x_6_producao.txt:4-7. Medição anterior registrada em app/docs/RELATO.md:28071.
-
-**Portas e guardas**
-
-- O fragmento ADMIN, a página direta e a gaveta com `escala_admin=1` validam pessoa, posto e empresa pelo recorte compartilhado. app/chamados/views_resolver.py:48-56,71-72,316,398-403.
-- Aplicar reutiliza o juiz da proposta e replica as condições da porta. Vincular exige ambas as permissões. Folgas reutiliza o predicado do 6x1 e o recorte de vínculos. app/chamados/views_resolver.py:91-102; app/escala/views.py:830-839; app/escala/views_plano_folgas.py:28-60.
-- Lista, pílulas, totais, paginação e próximo caso continuam calculados pelas funções existentes. Há teste comparativo na mesma fotografia. app/chamados/views_resolver.py:324-385,450-456; app/chamados/tests/test_escala_botao_admin.py:71-87.
-- As releituras da mesma pessoa conservam `escala_admin=1`, mantendo a navegação anterior. app/templates/chamados/partials/_resolver_pessoa.html:4; app/templates/chamados/partials/_js_resolver.html:467-495.
-- Falha do juiz retorna fragmento vazio ou gaveta sem quadro. app/chamados/views_resolver.py:59-74,88-90.
-- Custo coberto por testes de até uma consulta adicional na abertura, oito no juiz e vinte no fragmento. Valores efetivamente medidos nesta leitura [nao verificado]. app/chamados/tests/test_escala_botao_admin.py:28-52.
-- HTMX neutraliza `hx-include`, `hx-select` e `hx-sync` ancestrais. Na gaveta Resolver, o carregador é suprimido. app/templates/colaboradores/calendario_partial.html:53-54; app/colaboradores/views.py:2281-2284.
-- Espelho próprio, PDF e aplicativo conservam suas portas. app/ponto/views.py:213-214; app/relatorios/pdf_espelho.py:812-830; app/api/views.py:1346-1378.
-- As portas novas são de leitura. Aplicar exige POST e clique explícito. app/chamados/views_resolver.py:67-78,389-403; app/escala/views.py:830-846.
-
-**Fila**
-
-1. **Dono Resolver.** A porta legada da gaveta, sem `escala_admin=1`, conserva busca sem recorte pessoal e pode renderizar identidade e posto. Comportamento anterior à obra, conforme diff fornecido. app/chamados/views_resolver.py:399-401; app/templates/chamados/partials/_resolver_pessoa.html:4,14.
-2. **Dono Chamados.** O logger registra PK, mas também inclui a mensagem integral da exceção. Ausência de nome em qualquer mensagem de erro [nao verificado]. app/chamados/views_resolver.py:59-64.
-3. **Dono Testes da Resolver.** Faltam controles específicos para recusa do fragmento fora do recorte e falha do juiz durante abertura direta da gaveta. app/chamados/tests/test_escala_botao_admin.py:43-52,89-115.
-
-**Limite da conferência:** a cópia não disponibiliza metadados Git. Identidade do commit e inventário integral do diff contra a base [nao verificado]. Nenhuma violação nova do Proibido demonstrada pelo código e pelos anexos fornecidos. Pouso [nao verificado]. [nao verificado]
-
-_8333 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8337 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

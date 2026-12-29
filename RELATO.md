@@ -28300,3 +28300,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 07:09 DESPACHO GESTAO-DE-CAMPO-CELULAR: acerto do teste da Pessoa (construtor_2d) -> Codex construtor
 - 07:11 colhido ESMERIL-V2 contrato_3/r.rc (07:10 rc=0): contrato dos arquivos verde, AVISO posto; o das bibliotecas entrou no Codex
 - 07:11 colhido GESTAO-DE-CAMPO-CELULAR construtor_2d/r.rc (07:10 rc=0): acerto do teste da Pessoa em 1ae27bc38 (duas linhas trocadas de lugar); prova curta r_6b e leitura verif_2 armadas; Meu dia rejuntado por cima em 465a23793, só o teste da Pessoa muda
+- 07:13 colhido FOLGA-NO-RESOLVER-DIA verif_4/r.rc (07:10 rc=0): bloqueia 2, o desfazer em mês trancado com a conta da pessoa aberta e a corrida com a aprovação; o anterior também bloqueou
+- 07:13 DISPARO DO LACO FOLGA-NO-RESOLVER-DIA: mesmo arquivo (ausencia.py) e contagem de 1 para 2 -> Codex leitura decide (laco_1); medido em produção antes
