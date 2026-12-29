@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 01:17** · publicado em **29/12/2026 01:17** (UTC-3)
+> Ultima resposta processada: **29/12/2026 01:25** · publicado em **29/12/2026 01:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 01:25 · sessao 28fac44fc9df · AUSENCIA-UMA-VIGENTE · construtor · origem=Code
+
+RESUMO: achado | produto 12 linhas de 12, teste 274 de 320 no arquivo | proximo: resolver saldo de B1 e certificar REDs | onde: app/relatorios/cartao_pela_celula.py:439
+
+### Bloqueios
+
+| Bloqueio | Entrega |
+|---|---|
+| B1 | Cartão livre corrigido quando as datas de falta estão alcançadas pela vigência. Resta o recorte misto sem abono retirado. `app/relatorios/cartao_pela_celula.py:439` |
+| B2 | Palavra do dia descontado usa o rateio da folha. `app/ponto/services/dia_decidido.py:555` |
+| B3 | Mapa vazio de vigência por CNPJ, consultado na função existente. `app/folha/export.py:127` |
+
+### Mutantes para o Code
+
+- **B1, F6:** substituir `livre_alcancado or any(not desconta for _, _, _, desconta in parcelas)` por `any(not desconta for _, _, _, desconta in parcelas)`. RED esperado na contagem de dezembro. `app/folha/tests/test_falta_coberta_por_abono.py:172`
+- **B2, F3:** substituir `minutos = _rateio_por_dia(ausencia, ausencia.data, ausencia.data).get(ausencia.data, 0)` por `minutos = ausencia.minutos`. RED esperado nas 8h das pontas. `app/folha/tests/test_falta_coberta_por_abono.py:118`
+- **B3, F5:** substituir a atribuição de `horizonte` por `horizonte = HORIZONTE_FALTA_COBERTA`. RED esperado na empresa com vigência excepcional. `app/folha/tests/test_falta_coberta_por_abono.py:162`
+
+### Saldo
+
+O cartão recebe as horas de falta agregadas do motor. Para corrigir exclusivamente os dias alcançados em um recorte misto, preservando as horas históricas e evitando novas consultas, falta transportar os minutos por dia pelo vizinho `app/ponto/services/espelho.py:1354`. Esse arquivo está fora da lista autorizada.
+
+### Conferência
+
+- Quatro arquivos alterados, com 42 linhas de teste entrando e 42 saindo. [nao verificado]
+- Sintaxe Python e `git diff --check` conferidos.
+- REDs executados, mutantes mortos, suíte e medida de produção [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/folha/export.py:95,127, testemunha=minutos_de_falta_por_dia e datas_falta_janela, RED=app/folha/tests/test_falta_coberta_por_abono.py:110,139,168, quem-mais-le=cartão, espelho, rescisão, férias e TXT, juizes novos=0, padrao=Single Source of Truth.
 
 ## 29/12 01:17 · sessao b3bb236cfefa · - · - · origem=Ronald (tmux)
 
@@ -1014,35 +1044,4 @@ GUARDA:
 
 [truncado em 20000 de 25450 caracteres]
 
-## 29/12 00:42 · sessao 6bd10fe00d8c · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 6 | proximo: abrir Postos quando houver vaga | onde: app/docs/CORTES.md:3517
-
-**DIVERGENCIA**
-
-- Nenhuma encontrada. O plano respeita o novo aval, seus tetos e suas emendas. app/docs/CORTES.md:3517-3532, app/docs/LEIS.md:852.
-
-**OBSERVACAO**
-
-1. Preservar o carimbo do aplicativo e a recusa 404 pelo navegador comum. app/core/views_gestao_campo.py:9, app/docs/CORTES.md:1442.
-2. Aplicar o recorte também aos contadores de chamados e às marcas do calendário. app/core/services/painel_op.py:94, app/colaboradores/services/calendario.py:643.
-3. Retirar o tipo da ausência e o texto livre também dos assuntos e eventos históricos. app/chamados/services/resolver_lavrado.py:145, app/chamados/services/historico.py:80-116.
-4. Posto sem ninguém permanece classificado como sem escala. app/ponto/selecao_periodo.py:237.
-5. O primeiro pouso precisa atualizar os testes que exigem o arquivo de exemplo. app/core/tests/test_gestao_campo.py:179,194,219.
-6. Registrar os minutos da bateria e se o pouso foi junto ou sozinho. app/docs/CORTES.md:3154.
-
-**NAO VERIFICADO** — Hash Git, disponibilidade efetiva da vaga, permissões reais, tempos na sombra e execução dos testes. [nao verificado] [nao verificado]
-
-**3. Os três pontos anteriores**
-
-- Sigilo do titular: respondido pelo corte e pelo item 4 do plano. app/docs/CORTES.md:3523.
-- Restrição de métodos: respondida pelo item 5, com GET e HEAD. app/docs/CORTES.md:3524.
-- Caminho de teste nos três avisos: respondido pelo item 9. app/docs/CORTES.md:3522,3531.
-
-**4. Gravações dos leitores**
-
-- Há também atualização dos contadores de falhas em memória e do cache local do catálogo de ausências. app/core/observ.py:73, app/ponto/catalogo/ausencias.py:269-287, app/ponto/models.py:855.
-- Nenhuma gravação funcional adicional no banco foi encontrada. Os testes existentes da Resolver verificam ausência de INSERT, UPDATE e DELETE. app/chamados/tests/test_lista_resolver_lavrada.py:332, app/chamados/tests/test_resolver.py:583.
-- Ausência de gravação indireta por todas as novas rotas ainda [nao verificado].
-
-_8186 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8187 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

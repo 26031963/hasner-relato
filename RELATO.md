@@ -19846,6 +19846,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 01:24:15 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8dc9c08132 (917 car., na trilha privada)
+
 **29/12 01:03:28 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:14d720fe55 (49 car., na trilha privada)
 
 **29/12 01:01:48 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:9ecec178bb (41 car., na trilha privada)
@@ -27930,3 +27932,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:22 DESPACHO ESCOPO-POR-BASE: acerto dos cinco contratos -> Codex construtor (construtor_c30c), primeiro da fila | junção nas peças, prova e suíte -> sessão
 - 01:22 colhido DIA-DA-BATIDA-JUIZ-UNICO r_h4/r.rc (01:20 rc=0): cobrança da virada com a cerca, 253 testes verdes e os 5 defeitos pegos em 869794e56
 - 01:22 Comboio refeito (COMBOIO-PELA-REGRA-2812-1016): senha, miolo, tela, releitura, cobrança da virada, Folha e campo de data numa árvore só, uma suíte e uma bateria; monta assim que o construtor_c30c entregar
+- 01:24 colhido DATA-DIGITADA r_a2/r.rc (01:23 rc=0): campo de data provado em eaa77654f, 580 testes verdes e os 13 defeitos pegos; entra na árvore única com as contas, a cobrança e a Folha
+- 01:27 colhido AUSENCIA-UMA-VIGENTE construtor_2/r.rc (01:25 rc=0): B2 e B3 fechados, B1 fechado para o período livre inteiro na 12 em diante; resta o período que junta dias de antes e de depois; complemento da mesma volta em construtor_2b
