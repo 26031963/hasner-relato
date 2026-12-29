@@ -1,7 +1,143 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 06:51** · publicado em **29/12/2026 06:51** (UTC-3)
+> Ultima resposta processada: **29/12/2026 06:56** · publicado em **29/12/2026 06:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 06:56 · sessao d1c9f678ff23 · ESMERIL-V2 · leitura · origem=Code
+
+[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
+
+## 29/12 06:55 · sessao 48750c038b87 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
+
+RESUMO: mesma classe sim | recomenda a | linhas 22 | proximo: pedir novo aval | onde: app/docs/CORTES.md:3244
+
+**1. Mesma classe?**
+
+- B1 — **Sim.** Leitura anterior: «o placar de produção descarta o contador». Hoje: «o placar continua descartando». `bin/placar_code.sh:330-332`.
+- B2 — **Não.** Anteriormente, «tranca perdida após selecionar todos». Hoje, tranca indevida durante reabertura simultânea. `app/ponto/views.py:1450-1453`.
+- A volta autorizada terminou. Outra exige decisão expressa. `app/docs/CORTES.md:3244`.
+
+**2. Placar**
+
+- O placar fazia parte do plano de correção do ponto 1, com pouso separado por ser instrumento. `app/docs/RELATO.md:27534-27537`.
+- O comando `cartao_x_txt_divergentes` publica o número. A porta de exportação exclui entregues, acusa falha e exibe a quantidade na prévia da folha. `app/relatorios/management/commands/cartao_x_txt_divergentes.py:94`, `app/folha/porta_export.py:540-543,1456`, `app/templates/folha/_estado_da_porta.html:8-11`.
+- Falta a publicação no painel interno. Nenhuma alteração incorreta de valores da folha decorre dessa omissão. `bin/placar_code.sh:330-332`. Disponibilidade efetiva desses leitores em produção [nao verificado].
+
+**3. Concorrência**
+
+- A janela já existe no ar. O código anterior aprova e depois tranca. A obra diminui a janela ao reconferir os abertos, mas ainda deixa essa consulta fora da trava e acrescenta outro caminho de fechamento. `x_4_no_ar_hoje.txt:59-66`, `app/ponto/views.py:1450-1453`.
+- Pode nascer uma tranca com mensal aberto, retirando chamados e perguntas da fila. `app/ponto/services/fechamento.py:1731-1737,1844-1864`.
+- Desfaz-se pela reabertura do período, com motivo, devolução à fila e reabertura de todos os mensais aprovados. `app/ponto/views.py:1643-1666`, `app/ponto/services/fechamento.py:1866-1887`.
+
+**4. Competência entregue**
+
+- **Alcança.** O caminho novo pode criar ou reativar a tranca e disparar o encerramento de chamados sem consultar `competencia_entregue`. `app/ponto/views.py:1396-1399`, `app/ponto/services/fechamento.py:1834-1864`.
+- Das 39 combinações empresa/competência fornecidas, **zero** satisfazem as condições. As três sem tranca que possuem aprovados somam 201 aprovados e 403 abertos, todas em 09/2026. `x_5_producao.txt:1-39`. Ocorrências de concorrência e minutos afetados [nao verificado].
+
+**5. Conserto mínimo — estimativa**
+
+- B1: 2 linhas de instrumento, extraindo e publicando o contador da saída existente. Até 12 de teste, incluindo o selo de raspagem do placar. `bin/placar_code.sh:332`, `bin/tests/test_placar_conta_o_retido_do_lastro.sh:503,624-656`.
+- B2: até 12 de produto, conferindo os mensais sob trava da Empresa e das próprias linhas antes de trancar, com retorno de recusa à tela. Até 30 de teste, intercalando os dois POSTs. `app/ponto/services/fechamento.py:1834`, `app/ponto/views.py:1452`, `app/ponto/tests/test_recalculo_apaga_aprovacao.py:236`.
+- Entregue: até 8 de produto, usando `competencia_entregue` no botão, no POST e sob trava no escritor para o caminho novo. Até 25 de teste. `app/folha/export.py:724`, `app/ponto/views.py:1217,1396`, `app/ponto/services/fechamento.py:1834`.
+- **Total: 20 de produto + 2 de instrumento + 67 de teste = 89 linhas estimadas, zero juízes novos.** Contagem após implementação [nao verificado]. [nao verificado]
+
+**6. Decisão**
+
+- **(a) Recomendo:** autorizar última volta com teto de 20 linhas de produto, 2 de instrumento em pouso próprio e 67 de teste. Preserva o botão de fechamento e impede as duas trancas indevidas. `app/docs/LEIS.md:133`, `app/ponto/views.py:1396-1453`.
+- (b) Reduzir: retirar somente o fechamento sem seleção. Perde-se a possibilidade de trancar mês inteiramente aprovado sem tranca, hoje com zero casos no recorte. A concorrência anterior permanece. `app/ponto/views.py:1217-1224,1396-1399`, `x_5_producao.txt:1-39`.
+- (c) Subir como está: conserva o botão novo, a omissão do placar e o risco de trancar competência entregue. Exige novo aval. `app/docs/CORTES.md:3244`, `app/ponto/views.py:1450-1453`.
+
+## 29/12 06:52 · sessao 88965d49557a · CRON-NAO-CABE-SOMBRA-155-MIN · leitura · origem=Code
+
+RESUMO: verde | ganho 1.810 s projetados | sobra depois 37,6 min | teto 2 voltas | proximo: aval do portao por comando | onde: app/docs/BACKLOG.md:924
+RECOMENDACAO: tirar o selo dos leitores e a auditoria de chamados do ensaio obrigatório de toda madrugada, mantendo a execução diária em produção e exigindo ensaio na sombra antes de pousos que os afetem. Perde-se a prova antecipada diária desses dois comandos. (x_2; app/docs/CORTES.md:761)
+
+### 1. A saída
+
+Aplicar o corte de 28/10, que já prevê o portão de deploy pelos comandos afetados pela fatia. (app/docs/BACKLOG.md:924)
+
+| Comando retirado da corrida obrigatória | Economia em 29/12 |
+|---|---:|
+| `selo_leitores_no_mesmo_numero --rollout --origem cron`, inteiro | 1.302 s |
+| `auditar_invariantes_chamados --html` | 508 s |
+| **Total (x_2)** | **1.810 s** |
+
+- Corrida projetada: 9.306 − 1.810 = **7.496 s**, deixando 41,7 min de sobra na base de 29/12. Com duas noites de crescimento, sobram **37,6 min**. Ganho efetivo após a mudança [nao verificado]. (x_1, x_2)
+- O selo continua na VM saas-hasner-sp, em produção, no encadeamento de aproximadamente 07:37. A auditoria continua às 07:56. Ambos conservam seus argumentos, universos e escritores. (app/config/crons.py:1956,605; x_3; .claude/skills/infra-operacional/SKILL.md:13)
+- Quando uma fatia afetar esses comandos ou seus insumos, exigir ensaio completo na mesma sombra, na primeira janela disponível após as 04:45, antes do pouso. Impacto desconhecido também exige ensaio completo. Disponibilidade dessa janela [nao verificado]. (app/docs/BACKLOG.md:924; bin/trava.sh:23-52)
+- A escolha evita uma alteração nas contas de HE, CXR e folha. A auditoria retirada é somente leitura dos dados, com publicação de HTML. (x_8; app/chamados/management/commands/auditar_invariantes_chamados.py:1-3)
+
+### 2. O que se perde
+
+Hoje o carimbo comprova restauração, máscaras, completude, correspondência de schema e execução ordenada do bloco sem erro técnico. Aceita retorno 2 como alarme de negócio. (bin/sombra.sh:327-431,508-568)
+
+O carimbo reduzido precisa declarar expressamente os dois comandos pendentes. O selo também pode relavrar HE, portanto o estado observado pelos comandos seguintes pode mudar. (app/config/crons.py:2073-2117; x_5)
+
+| Leitor | Comportamento exigido |
+|---|---|
+| Deploy e trava de dinheiro | Aceitar cobertura suficiente para a fatia. Recusar cobertura desconhecida ou insuficiente. Hoje consultam o verde geral. (bin/deploy.sh:144-147; bin/trava.sh:52) |
+| Aviso da esteira | Exibir o alcance do ensaio e os dois resultados pendentes. Hoje o placar lê `sombra_nao_verde_hoje`. (bin/placar_code.sh:151-161) |
+| Cron das 08:40 | Continua conferindo as execuções de produção. Sua lista de esperados não inclui diretamente os encadeados, como o selo. (app/core/management/commands/pipeline_placar.py:35-50,113-150) |
+
+A porta do TXT continua lendo o carimbo próprio dos leitores por empresa e competência. O comando registra a recusa crítica quando a medição falha ou diverge. (app/folha/porta_export.py:1267-1292,1377-1410)
+
+O envelope já encaminha falha técnica à Pauta de TI. Para alarmes de negócio, exigir que o responsável Code leia a saída dos dois comandos, inclusive o HTML da auditoria. Aviso automático específico desses alarmes [nao verificado]. (bin/cron_run.sh:19-38; app/chamados/management/commands/auditar_invariantes_chamados.py:1891-1897)
+
+Um defeito detectado às 02:16 pelo selo ou às 02:30 pela auditoria passaria, em condições comparáveis, a ser detectado aproximadamente seis horas depois. Defeitos exclusivos da sombra poderiam esperar o ensaio sob demanda. (x_3; app/config/crons.py:605,1956)
+
+### 3. Por quanto tempo
+
+Projeção mantendo integralmente o crescimento de 123 s/noite. (x_1; ritmo informado)
+
+| Data | Sobra medida projetada |
+|---|---:|
+| 29/12, base corrigida | 41,7 min |
+| 31/12, pouso hipotético | 37,6 min | [nao verificado]
+| 03/01 | 31,5 min |
+| 04/01 | **29,4 min** |
+| 18/01 | 0,7 min |
+| 19/01 | **Corredor excedido** |
+
+A saída também retira duas varreduras cujo custo combinado cresceu 727 s entre 15 e 29/12. Parte desse aumento foi o degrau do selo. A redução futura do ritmo permanece [nao verificado]. (x_2)
+
+**Atenção à medida da grade:** o p95 conserva as corridas antigas durante sete dias. Com pouso em 31/12 e crescimento integral de 123 s/noite, a folga de 30 min na grade renderizada não está assegurada, mesmo recuperando essa folga na corrida diária. (bin/crons_duracao.py:69-101)
+
+### 4. Cortes vivos
+
+- Outubro recusou cortar cobertura calado e empurrar o vizinho. Autorizou a solução por cobertura declarada e portão por comando. (app/docs/CORTES.md:761; app/docs/BACKLOG.md:924)
+- Duas sombras independentes perderiam os efeitos acumulados dos escritores. A ordem do bloco integra a prova. (x_5; app/config/crons.py:2100-2117)
+- O corredor de 250 min, a folga de 1,5 e a tolerância de 2 min estão preservados pelo corte de 26/12. (app/docs/CORTES.md:2461-2475)
+- O aval de 26/12 proibiu mexer em HE, CXR e no selo. O de 28/12 retirou a espera pelo TXT da 12. O de 29/12 autorizou somente este contrato. A implementação do portão ainda exige palavra expressa. (x_8; app/docs/CORTES.md:3311-3329; x_0)
+
+### 5. As outras
+
+| Saída | Ganho e motivo para perder |
+|---|---|
+| Retirar somente o selo inteiro | 1.302 s. Sobra 32,6 min hoje e apenas 28,5 min após duas noites. (x_2) |
+| Retirar somente a competência 12 | 709 s medidos isoladamente. A 01/2027 levou 834 s e encontrou divergência. As duas somaram 1.543 s isoladas contra 1.302 s no bloco, impossibilitando atribuir diretamente a economia. (x_7) |
+| Recuperar o custo antigo do selo | 673 s projetados. Insuficiente sozinho. (x_2) |
+| HE e CXR com recorte protegido | 924 s projetados anteriormente. Sobra 26,97 min mesmo sem crescimento. A guarda teria de conservar a janela antiga quando houver vínculos sobrepostos, evitando 480 min no lugar de 240. Ganho após a guarda [nao verificado]. (x_4) |
+| Paralelizar máscaras e selo pessoal | Teto ideal de 219 s. Ganho real [nao verificado]. (x_1, x_3) |
+| Paralelizar cartórios | Teto ideal de 201 s, com alteração da ordem das escritas. (x_2, x_5) |
+| Dividir internamente os seis maiores com mais CPU | Teto ideal de 2.922 s. Ganho real e contenção [nao verificado]. (x_2, x_5) |
+| Duas sombras | Economia ideal de milhares de segundos, com perda de estado acumulado. (x_5) |
+
+### 6. Teto proposto
+
+- **2 voltas.** Uma para provar cobertura e dependências, outra para construir e verificar. Primeira noite possível de efeito em 31/12 [nao verificado].
+- **0 linhas de produto em app/**. Instrumentação em `bin/sombra.sh`, `bin/deploy.sh`, `bin/trava.sh`, `bin/placar_code.sh` e respectivos selos. Teto proposto: 180 linhas de instrumento e 120 de teste. Suficiência [nao verificado].
+- Dispensa mudança em `app/config/crons.py`. O instrumento de deploy exige construtor Opus, pela lista fechada. (bin/codex_pergunta.sh:317-340)
+
+### 7. Casos obrigatórios
+
+1. **Cobertura:** plantar comando afetado fora do ensaio. Deploy deve recusar. (app/docs/BACKLOG.md:924)
+2. **Carimbo:** plantar resultado pendente apresentado como verde integral. O aviso deve denunciar a cobertura incompleta. (bin/placar_code.sh:151-161)
+3. **Leitores:** plantar divergência da competência 01/2027. A porta do TXT permanece fechada. (x_7; app/folha/porta_export.py:1377-1410)
+4. **Ordem:** plantar relavra de HE cuja ausência altera um leitor posterior. Exigir ensaio completo da fatia. (x_5; app/config/crons.py:2100-2117)
+5. **Falha:** plantar retorno técnico diferente de 0 e 2, ou resultado ausente. Deve haver recusa e aviso. (bin/cron_run.sh:19-38)
+6. **Economia:** plantar execução inadvertida dos dois comandos na corrida reduzida. O histórico deve demonstrar duração inferior a 8.200 s. (bin/sombra.sh:521-524; x_0, x_2)
+
+**Conclusão:** há uma saída projetada acima dos 30 minutos de sobra na corrida medida. Sua abertura depende da aprovação expressa da cobertura reduzida e da prova do novo portão. (x_0; app/docs/BACKLOG.md:924)
 
 ## 29/12 06:51 · sessao a9ed53a3db11 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
 
@@ -473,100 +609,4 @@ RESUMO: bloqueia 3 | fila 1 | commit 714c55036b2face5a5adce8cc41c17b7a62dbdd8 | 
 
 Execução real dos blocos e reprodução das corridas [nao verificado].
 
-## 29/12 05:24 · sessao 92545957c825 · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
-
-Diff entregue na cópia, somente com adições.
-
-- **Produto (+2 linhas)** — remove o caractere nulo em `qs_colaborador`, antes de interpretar o termo, preservando `None`. `app/core/busca.py:129-130`
-- **Testes (+15 linhas)** — R1 cobre `%00` com posto próprio. R2 cobre igualdade das listas e busca sem correspondência. `app/core/tests/test_gestao_campo.py:217-230`
-
-**Mutante para R1 e R2**
-
-Apagar literalmente estas duas linhas de `app/core/busca.py:129-130`:
-
-```python
-    if q is not None:
-        q = q.replace('\x00', '')
-```
-
-RED esperado em ambos os testes por `ValueError` ou `DataError` no filtro de matrícula. `app/core/busca.py:145` [nao verificado].
-
-**Total:** 17 adições, zero remoções. `git diff --check` sem apontamentos.
-
-Suíte e mutante reservados à sessão certificadora [nao verificado]. [nao verificado]
-
-## 29/12 05:24 · sessao ccd4b2dd9f56 · PROVA-NA-MEMORIA · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 2 | commit 714c55036b2face5a5adce8cc41c17b7a62dbdd8 | proximo: corrigir os blocos x_4 | onde: x_4_instala_pista2.txt:21
-
-**Bloqueios**
-
-- B1 — Máquina errada. Os quatro blocos executam `cat > ~/pista/...` antes da guarda de hostname. Colar o bloco da pista 2 na pista3 sobrescreve o script auxiliar antes da recusa. Teste exigido: hostname divergente e nenhum arquivo alterado. `x_4_instala_pista2.txt:1,13` e `x_4_volta_pista2.txt:1,13`. [nao verificado]
-- B2 — Perda da cópia anterior. Duas instalações simultâneas podem passar pelo MD5 antigo. Pause B antes da cópia, deixe A instalar, retome B: `cp -p` sobrescreve `roda.sh.antes_memoria` com a versão nova. A conferência recusa depois da perda. Teste exigido: duas instalações concorrentes preservam o MD5 anterior. `x_4_instala_pista2.txt:16,21,26`. O bloco da pista3 tem o mesmo defeito. [nao verificado]
-
-**Respostas**
-
-1. O diff fornecido acrescenta uma linha exclusivamente ao contêiner de `suite()`. A limpeza permanece intacta. O certificador e `recursos.sh` consultam outros atributos. `bin/pista_roda.sh:67,83-90`; `bin/pista_certifica.sh:50-111`; `bin/recursos.sh:159-192`. Medidor [nao verificado].
-2. As opções são exatamente `rw,exec,size=256m,mode=1777`, com `--memory 6g`. `bin/pista_roda.sh:84-85`. O Chromium usa perfil temporário e `--disable-dev-shm-usage`. `app/core/tests/test_smoke_chromium.py:169`; `app/core/tests/smoke_feriado_chromium.js:23-26`. A mídia de CI também usa temporários. `app/config/settings/ci.py:26-32`. O PostgreSQL é separado e staticfiles tem montagem própria. `app/config/settings/ci.py:6-18`; `bin/pista_roda.sh:54,89`. Contabilização efetiva no cgroup, conteúdo ocultado pela montagem e comportamento sob saturação [nao verificado].
-3. Quando a falta de espaço produz retorno não zero, o executor conserva esse retorno, confere o estado Docker e o entrega ao `espera`. `bin/pista_roda.sh:95-117,134-139`; `bin/pista.sh:217-235`. O certificador recusa rc diferente de zero. `bin/pista_certifica.sh:76-77`. Saturação real com eventual verde [nao verificado].
-4. Sim. O caso25 verifica os argumentos efetivamente enviados ao Docker simulado, quantidade de montagens, opções exatas, memória e ausência de tmpfs na limpeza. As quatro mutações perguntadas quebram suas asserções. `bin/tests/test_pista_admissao.sh:83-105,1110-1129`. Execução dos sete mutantes [nao verificado].
-5. Os MD5 do `pista.sh` e do novo `roda.sh` conferem com a cópia local. Em execução isolada, a instalação guarda o anterior e a volta restaura seus bytes mediante conferência. `x_4_instala_pista2.txt:15-21`; `x_4_volta_pista2.txt:14-19`. O fechamento impede novos pedidos e permite os já admitidos avançarem. `bin/pista.sh:146-148,178-186,281-286`. MD5 instalado nas máquinas [nao verificado].
-6. Sim, a divergência é possível. O selo copia o executor do repositório, enquanto a pista chama o instalado. `bin/tests/test_pista_admissao.sh:176-178`; `bin/pista.sh:167`. O certificador aceita pelas provas existentes, sem conferir o MD5 do executor. `bin/pista_certifica.sh:50-114` . O pre-push usa seu próprio contêiner. `bin/pre-push.sh:143`.
-
-**Fila — dono INFRA**
-
-- F1 — Falta diagnóstico específico de pasta cheia. O selo simula rc=1, sem provocar ENOSPC. `bin/pista_roda.sh:109-117`; `bin/tests/test_pista_admissao.sh:1116-1129`.
-- F2 — A drenagem pode interpretar falha de `docker ps` sem saída como pista vazia. Exigir leitura bem-sucedida antes de declarar vazio. `x_4_instala_pista2.txt:11-12`.
-
-**Medida:** os 94 MB e 5,3 GB informados cabem nos limites do aval atualizado. Comparação antes/depois, logs originais e identidade Git da cópia [nao verificado].
-
-## 29/12 05:23 · sessao 081e6eecc804 · AUSENCIA-UMA-VIGENTE · leitura · origem=Code
-
-RESUMO: decisao R1 | proximo: reduzir o rateio ao leitor do dia e conferir o RED | onde: app/ponto/services/dia_decidido.py:544
-
-**1. A reprovação procede.**
-
-- A porta `ponto:painel_ausencia` entra pela URL, chama `_historico_do_colab`, que chama `linha_do_tempo`. O molde imprime o período, a quantidade de dias e `h.rotulo`. `app/ponto/urls.py:77`, `app/ponto/views.py:2045,2116,2141`, `app/templates/ponto/partials/painel_ausencia.html:195-198`.
-- O censo completo dos chamadores diretos de produção é:
-
-| Função | Leitor | Unidade |
-|---|---|---|
-| `rotulo_de` | `do_dia` (`dia_decidido.py:486`) | Dia |
-| `rotulo_de` | `cartao_do_dia` (`dia_decidido.py:582`) | Ambas |
-| `cartao_do_dia` | `decididos_do_periodo` (`dia_decidido.py:624`) | Dia |
-| `cartao_do_dia` | `linha_do_tempo` (`dia_decidido.py:662`) | Lançamento |
-| `decididos_do_periodo` | `app/ponto/services/espelho.py:668` | Dia |
-| `decididos_do_periodo` | `app/colaboradores/services/calendario.py:768` | Dia |
-| `linha_do_tempo` | `app/ponto/views.py:2045` | Lançamento |
-| `linha_do_tempo` | `app/ponto/services/atestados_lote.py:57` | Lançamento |
-
-- O PDF e o app também recebem a palavra diária pelo espelho. `app/relatorios/pdf_espelho.py:180,641`, `app/api/views.py:1341,1410`.
-- Histórico e lote passam indevidamente a mostrar 7h20, 8h e 9h pelos lançamentos de 22h, 16h e 27h. O CSV ainda carrega os minutos totais. `app/ponto/services/dia_decidido.py:556-558,640-662`, `app/ponto/services/atestados_lote.py:128`, `x_7_conta_em_producao.txt:25-34`.
-
-**2. R2 deixa dívida anterior.** O corte determina retirar a falta quando vence abono integral e preservar a divisão financeira. x_3 explicitamente destinou os oito dias à lista, e x_4 aplicou o mesmo entendimento à multiplicidade preexistente. O portão continua vedando divergências introduzidas pela obra. `app/docs/CORTES.md:3294-3296,3303`, `x_3_decisao_v5.md`, item B2; `x_4_decisao_v7.md`, item 3.
-
-**3. R1 fecha todos os caminhos de produção identificados.** Os dois chamadores de `do_dia` têm a data efetiva disponível. O Histórico e o lote continuarão recebendo o total. Na virada, consulta-se `_falta_alcancada` pela data efetiva, respeitando competência, empresa e guarda, com denominador do registro inteiro. `app/ponto/services/espelho.py:329`, `app/colaboradores/services/calendario.py:931`, `app/folha/export.py:110-136`.
-
-**4. DECIDIDO PELA LEI ENTRADA-DE-OBRA (5): R1, redução de escopo | contestável.** `CLAUDE.md:277-281`.
-
-Trocas propostas em `app/ponto/services/dia_decidido.py`:
-
-- 445: acrescentar `dia=None` à assinatura de `do_dia`; 486: `rotulo_de(cobertura, dia=dia)`.
-- 544 e 575: acrescentar `*, dia=None`; ajustar as respectivas docstrings e o comentário da linha 550.
-- 556-558: condicionar o rateio a `dia is not None`, `DESCONTADO`, falta aprovada com `data_fim`; usar `_falta_alcancada(dia, ausencia.colaborador.empresa)` e `_rateio_por_dia(ausencia, dia, dia).get(dia, 0)`.
-- 582: `rotulo_de(ausencia, dia=dia)`; 624: `cartao_do_dia(a, dia=d)`.
-- Passar `dia=_d['data']` em `app/ponto/services/espelho.py:329` e `dia=data` em `app/colaboradores/services/calendario.py:931`. Conservar `dia_decidido.py:662`.
-
-**RED e teto dos testes**, em `app/folha/tests/test_falta_coberta_por_abono.py`:
-
-- 20,111-117: importar também `dia_decidido`, guardar o registro criado e conferir sua linha de Histórico com `(dias, minutos, rotulo) == (3, 1440, 'Falta (desconta 24h)')`. Manter a palavra diária de 8h na 12. Acrescentar ao laço um intervalo de 19 a 21/11, esperando 24h no primeiro dia e 8h no último; ajustar as expectativas financeiras de 118 e 120 incluindo `INI: 480`.
-- 103-108 e 238-244: incorporar a folga pendente como quarto dia de F2, preservando sua expectativa de desconto. Economia de 5 linhas.
-- 124-135: condensar em sete linhas, formando uma lista de pares `(desconto, cobertura, minutos_da_cobertura)`, um mapa de expectativas e um único laço de lançamentos. Economia de 5 linhas.
-- 91-92: conferir diretamente a palavra retornada por `next`; 178-179: retirar o `subTest` isolado, mantendo sua asserção. Economia de 2 linhas.
-- Saldo estimado pelos números fornecidos: produto 154/160, teste 330 + 2 − 12 = **320/320**, incluindo os dublês. Diff final, RED executado e suíte [nao verificado]. [nao verificado]
-
-**5. Mensagem do merge.** Além das duas pessoas e dos 1.100 minutos retirados, declarar a mudança exclusivamente textual em oito dias de três outras pessoas da 12, correspondentes a 3.900 minutos já descontáveis. Histórico conserva os totais dos lançamentos. A medida anterior antecedeu essa alteração textual. `x_7_conta_em_producao.txt:25-34`, `x_2_leitura_final_que_reprovou.md`.
-
-Pouso condicionado à prova final exigida pelo corte. Hash Git e medida final [nao verificado]. `app/docs/CORTES.md:3302-3305`.
-
-_8320 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8323 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
