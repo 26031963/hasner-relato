@@ -28549,3 +28549,17 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:48 colhido ESCOPO-POR-BASE c39f/host/r.rc (10:48 rc=1): bateria do segundo comboio VERMELHA num selo só, test_esmeril_batida_censo: a função obrigacoes_sem_pedido_recalculo, de ponto/registro_batida.py, está sem quem a chame. Nada subiu, 0 de 8
 - 10:48 colhido ESCOPO-POR-BASE construtor_ob1/r.rc (10:48 rc=75): o conserto do autor na trilha não abriu, porque as contas não subiram; volta a esperar o pouso
 - 10:48 colhido PILHA-DA-BATIDA-RECALCULO-INLINE mede_c40b/r.rc (10:48 rc=1): a medida não começou, o roteiro recusou o commit de uma das cópias
+- 10:52 ESCOPO-POR-BASE, comboios: o primeiro passo da fila da batida saiu do segundo comboio e foi para o terceiro, na frente do segundo passo, porque a função que o selo acusou só tem quem a chame lá; conteúdo das outras 7 peças igual byte a byte ao lido (c39h, topo 74251c3a6). O topo do terceiro não mudou, então a suíte volta_c40f segue valendo. Regra: vermelho separa (COMBOIO-PELA-REGRA-2812-1016)
+- 10:52 DESPACHO ESCOPO-POR-BASE: suíte inteira do segundo comboio refeito (volta_c39i, pista 3) e bateria de selos (c39h/host, na VM, depois dos cinco passos do Codex que esperavam) -> máquina
+- 10:52 DESPACHO PILHA-DA-BATIDA-RECALCULO-INLINE: a medida da fila com o commit certo (mede_c40c), depois da bateria do segundo comboio -> máquina; mede_c40b superada: apontava um commit antigo
+- 10:52 superado PILHA-DA-BATIDA-RECALCULO-INLINE mede_c40b/r.rc (10:47 rc=1): refeita em mede_c40c
+- 10:52 colhido ESCOPO-POR-BASE verif_tc11/r.rc (10:52 rc=0): conta de campo lida no Codex, nenhum bloqueio, 4 itens para a lista
+- 10:52 colhido ESCOPO-POR-BASE laco_t2c/r.rc (10:52 rc=0): LACO do quadro dos setores: outra classe, segura o pouso, as duas voltas do corte já foram usadas; pede palavra do Ronald
+- 10:52 colhido GESTAO-DE-CAMPO-CELULAR construtor_2w/r.rc (10:52 rc=0): o número do chamado saiu do calendário da Pessoa; falta a guarda da rota nova, que entrou no pedido 13 s depois de ele abrir
+- 10:52 colhido TXT-RESCISAO-DOMINIO construtor_rem1/r.rc (10:52 rc=0): cinco linhas e o nome da regra nas listas do selo, dois defeitos pegos
+- 10:55 colhido GESTAO-DE-CAMPO-CELULAR construtor_2w/r.rc (10:49 rc=0): redução commitada na tela Pessoa, 9028a2ffe
+- 10:55 colhido TXT-RESCISAO-DOMINIO construtor_rem1/r.rc (10:50 rc=0): remissão com as listas do selo, commit 0ec53f986, segunda leitura final correndo
+- 10:55 colhido ESCOPO-POR-BASE verif_tc11/r.rc (10:50 rc=0): sem bloqueio
+- 10:55 colhido ESCOPO-POR-BASE laco_t2c/r.rc (10:51 rc=0): quadro dos setores pede volta além do teto
+- 10:55 DESPACHO GESTAO-DE-CAMPO-CELULAR: guarda da rota nova na tela Pessoa -> Codex construtor (construtor_2x)
+- 10:55 DESPACHO ESCOPO-POR-BASE: a janela entre o merge e a recarga, código velho com as telas novas, em cinco peças (r_janela) -> pista

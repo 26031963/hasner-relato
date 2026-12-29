@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 10:50** · publicado em **29/12/2026 10:49** (UTC-3)
+> Ultima resposta processada: **29/12/2026 10:51** · publicado em **29/12/2026 10:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 10:51 · sessao 301aabb521e5 · ESCOPO-POR-BASE · leitura · origem=Code
+
+RESUMO: mesma classe nao | decisao: encerrar | bloqueia 1 | fila 5 | onde: app/templates/core/config/contas_setores.html:56
+
+1. **Mesma classe? Não.** O laço anterior era «perda silenciosa de um ato confirmado» (x_2_decisao_anterior.md:5-7). O atual é «a página cai com erro 500» (x_1_leitura_final.md:6).
+
+2. **Segura o pouso.** Página que cai é bloqueio expresso, mantido para T2. Segundos de indisponibilidade, acesso exclusivo de superusuário e ausência de gravação não dispensam o critério (app/docs/CORTES.md:3236,3459; CLAUDE.md:166-171). Quantidade de usuários efetivamente afetados [nao verificado].
+
+3. **Teto esgotado.** O corte original fixa duas voltas e o seguinte conserva os tetos (app/docs/CORTES.md:2922,3459). As duas foram consumidas (x_6_fatos.txt:2). O limite de 580/540 consta da medição de x_6; sua origem literal no trecho fornecido de x_5 [nao verificado].
+
+   A escolha da guarda é decisão técnica da sessão (.claude/skills/paradas-e-avais/SKILL.md:40-46). Executá-la após a segunda reprovação exige outra volta. A guarda corrige a entrega integral. Portanto, mesmo cabendo em linhas, não constitui redução de escopo. Cabe encerrar pelo teto (CLAUDE.md:231-235,277-281).
+
+4. **Cura menor.** A guarda da linha 47 serve de modelo. Resolve o manifesto antigo e os dois laços incompatíveis (app/templates/core/config/contas_setores.html:47,56; app/templates/core/config/_contas_setores_setores.html:35-43).
+
+   Falta proteger também a chamada de `configurarQuadro` na linha 66 e conservar os cartões somente para leitura enquanto a rota estiver ausente. Atividades já evita esses caminhos (app/templates/core/config/contas_setores.html:42-66).
+
+   Dois merges contrariam o corte de um merge por peça e podem inverter a incompatibilidade entre código e template (app/docs/CORTES.md:3458). Compatibilidade nessa ordem [nao verificado].
+
+5. **RED.** Aproveitaria `test_R8_html_setores_somente_leitura`, simulando a ausência da rota, as tuplas antigas e conferindo HTTP 200 e ausência do script nas duas abas (app/core/tests/test_contas_setores_sombra.py:241-262).
+
+   Para liberar linhas sem eliminar conferências, agruparia as asserções repetidas de `test_contas_setores_tela.py:253-265,289-294,301-305,410-412,429-438,440-443,462-464` em laços e comparações de tuplas. Saldo final dentro de 540 [nao verificado].
+
+6. **Praças.** O laudo registra que o descarte silencioso já existia na T1 (x_1_leitura_final.md:9). A condição atual confirma o problema (app/static/js/contas-setores.js:3; app/templates/core/config/_contas_setores_conta.html:25-27). Histórico anterior independente [nao verificado]. Fica na fila.
+
+**Fila:** praças, cobertura de conta bloqueada, rolagem sobre cartão, frase de Atividades e filtro dos destinos (x_1_leitura_final.md:9,13-14,18).
 
 ## 29/12 10:50 · sessao 75e3c91641dd · ESCOPO-POR-BASE · verificador · origem=Code
 
@@ -524,52 +550,4 @@ Correção aplicada nos dois arquivos da cópia. [nao verificado]
 
 Suíte, compilação e mutantes reservados à sessão. Resultados [não verificado]. [nao verificado]
 
-## 29/12 08:43 · sessao 7f673003afc3 · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 5 | commit 2a247dcdb894cc473192e2bbe30bbca860b3c5d9 | proximo: corrigir a guarda de sessão existente | onde: app/core/middleware.py:11
-
-**BLOQUEIO 1 — Conta Campo com sessão anterior consegue entrar no site.**
-
-- Sequência reproduzível pelas portas de produção: criar CAMPO01 vaga, reverter para 0062 e recarregar o código anterior. Pelo `/admin/` anterior, marcar staff, definir senha e entrar pelo site. Reaplicar 0063 e recarregar conservando a sessão. A migration preserva o usuário e sua credencial. `app/colaboradores/migrations/0063_conta_campo.py:94`, `app/core/admin.py:155,211`, conforme as alterações de x_4.
-- A sessão existente passa pelo middleware de autenticação. `GET /hora/` exige somente usuário autenticado e devolve JSON. Não há guarda de espécie nesse percurso. `app/config/settings/base.py:57-67`, `app/core/middleware.py:11`, `app/core/views.py:19-30`.
-- RED que falharia: acrescentar à fixture com sessão Campo já aberta um GET em `/hora/`, exigindo recusa. O teste existente verifica apenas a troca de senha dessa sessão. `app/core/tests/test_chave_contas.py:911-922`. Execução e existência de sessão Campo em produção [nao verificado].
-
-**Conferência dos seis itens do corte**
-
-1. **Cumprido.** Unicidade por pessoa e espécie, titular único por conta, recusa de externo em Campo e identidade imutável protegida pelo banco. `app/colaboradores/models.py:688-703`, `app/colaboradores/migrations/0063_conta_campo.py:6-51`, `app/colaboradores/migrations/0060_contas_e_setores.py:101-119`.
-2. **Parcial.** CAMPO nasce ativa, sem senha utilizável, sem staff e sem concessão de acesso integral. Atos próprios e desligamento das duas contas fecham. Ressalva do bloqueio acima. `app/colaboradores/services/contas_setores.py:315-330`, `app/core/credenciais.py:345-365,422-502`, `app/colaboradores/services/desligamento.py:187-197,244-245`.
-3. **Cumprido.** O juiz deriva `gestao_campo` da ligação Campo viva e ativa pelo login pessoal. Direito direto, grupo e permissões legadas tornam-se inertes para essa ação. Superusuário ativo permanece autorizado. `app/colaboradores/mixins.py:349-365`.
-4. **Cumprido.** Quadro, destinos, gaveta, Soltar e Desfazer seguem a espécie Campo. A liberação de conta interna independe dos postos. `app/core/views_supervisao_campo.py:48-72,91-101,153-169`, `app/colaboradores/services/estrutura.py:231-244,495-523`.
-5. **Cumprido na configuração atual.** Campo fica com Minha equipe. SUP e GER perdem essa concessão na sombra. As demais permissões efetivas continuam pela fonte legada. `app/colaboradores/migrations/0063_conta_campo.py:74-81`, `app/core/views_contas_setores.py:281-295,318-328`, `app/colaboradores/queries.py:114-117`.
-6. **Cumprido na dependência de acesso.** Ícone e página consultam `tem_acao`. A implementação das três novas telas e seu recorte ainda são [nao verificado]. `app/api/painel_do_app.py:58`, `app/core/views_gestao_campo.py:9-16`.
-
-**Caso de origem e independência**
-
-- As duas ordens de bloqueio fecham pela leitura do código e pelas asserções dos testes. A espécie interna conserva credenciais, direitos e ligação, enquanto a Campo determina acesso móvel e elegibilidade para postos. DP isolada não entra no universo Campo. `app/colaboradores/tests/test_contas_setores_escritor.py:457-489`, `app/core/tests/test_gestao_campo.py:82-107`.
-- Criar, atribuir, trocar, liberar, praças, bloquear e reativar operam sobre a conta indicada. As consultas de titular distinguem espécies. As travas transacionais alcançam ambas as ligações quando necessário para serializar atos. `app/colaboradores/services/contas_setores.py:269-290,334-429`, `app/colaboradores/services/estrutura.py:428-493`.
-- Desligamento bloqueia ambas na mesma transação. Readmissão restaura somente o login pessoal. `app/colaboradores/services/desligamento.py:187-197,244-245,333-350`.
-- Histórico reúne os períodos por pessoa e identifica o código de cada conta no detalhe. `app/core/atos_de_gestao.py:678-722`.
-
-**Portas e direitos**
-
-- Site, login API nos dois kernels, JWT antigo e renovação, emissão e consumo de token webview possuem recusa explícita. `/admin/` recusa login, edição, senha e exclusão individual ou em lote. `app/api/login_helpers.py:156`, `app/api/views.py:121,227,3043`, `app/api/views_core.py:170,206`, `app/api/credencial.py:114`, `app/core/views.py:1269`, `app/core/admin.py:140-154,211-258,283`.
-- `is_admin_user` exclui Campo individualmente e em lote. `contas_de_gestao` herda a exclusão. Os destinatários de avisos examinados selecionam grupos administrativos ou staff, que Campo nasce sem possuir. `app/api/login_helpers.py:95-106`, `app/colaboradores/services/estrutura.py:327-333`, `app/chamados/push_utils.py:81-110`.
-- Demais direitos de `tem_acao` preservados, inclusive equivalências e recorte de escalas. `app/colaboradores/mixins.py:349-365`, `app/core/tests/test_chave_contas.py:935-955`.
-
-**Postos, migration e concorrência**
-
-- A 0063 conserva postos e usuários. A troca de restrição é atômica, e a alteração do padrão de fábrica desativa e restaura o gatilho sob trava exclusiva. O teste cobre ida, volta e recusa de reversão com duas ligações vivas. `app/colaboradores/migrations/0063_conta_campo.py:65-113`, `app/colaboradores/tests/test_contas_setores_catalogo.py:437-458`.
-- Duas atribuições da mesma espécie são barradas pelo banco. Atribuição e bloqueio, desligamento e reativação passam pelas travas dos respectivos escritores. `app/colaboradores/tests/test_ligacao_conta.py:410-415`, `app/colaboradores/services/estrutura.py:221-238,371-395`, `app/colaboradores/services/contas_setores.py:269-290`. Prova concorrente específica destes últimos casos [nao verificado].
-- A sonda fornecida registra 216 postos ativos, cinco com dono, um dono distinto, uma ligação, um direito direto pessoal e dez superusuários ativos. `x_3_producao_hoje.txt:3-9`. Identidade comum entre esses conjuntos [nao verificado].
-
-**Fila — cinco registros**
-
-1. **Construtor — compatibilidade durante a recarga.** A 0063 acrescenta campo obrigatório com `default` de modelo, sem `db_default` persistente. O escritor antigo insere sem espécie. A inserção pode falhar nesse intervalo. RED com modelo histórico 0062 após migrate. `app/colaboradores/migrations/0063_conta_campo.py:96-97`, `app/colaboradores/services/estrutura.py:446-447`, x_4.
-2. **Construtor — testes retirados.** Repor prova de Soltar concorrendo com chegada de outro posto e de Soltar cruzado nas duas ordens. A proteção permanece relevante. O teste sequencial de tela vencida cobre apenas parte desse universo. `app/core/views_supervisao_campo.py:159-169`, `app/core/tests/test_supervisao_campo.py:602-625`, x_5.
-3. **Construtor — acabamento.** A mensagem de classificação ainda diz que Campo não recebe contas. A gaveta oferece Soltar mesmo com zero postos. `app/colaboradores/services/contas_setores.py:86-91`, `app/templates/core/partials/_supervisor_gaveta.html:34-42`.
-4. **Coordenação — numeração.** A cópia contém 0063 dependente de 0062. Colisão com migration de outra obra viva [nao verificado]. `app/colaboradores/migrations/0063_conta_campo.py:91-92`.
-5. **Coordenação — registros.** Formalizar a escolha do juiz derivado no RELATO e o teclado alfanumérico no BACKLOG. Registro final desses dois pontos [nao verificado].
-
-Leitura exclusivamente estática. Confirmação independente do hash Git, resultados de r_tc8m e r_tc9, suíte, bateria e sonda de pouso [nao verificado]. [nao verificado]
-
-_8387 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8388 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
