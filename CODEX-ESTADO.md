@@ -1,7 +1,50 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 02:03** · publicado em **29/12/2026 02:06** (UTC-3)
+> Ultima resposta processada: **29/12/2026 02:09** · publicado em **29/12/2026 02:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 02:09 · sessao de360c3596ce · FOLHA-GESTAO-ETAPA-3 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 3 | proximo: construtor corrigir os seletores | onde: app/core/tests/test_selo_js_por_posicao.py:21
+DIVERGENCIA: nenhuma. O aval consta em app/docs/CORTES.md:3424 e app/docs/LEIS.md:846.
+OBSERVACAO 1: a exceção cobre somente o aviso “Sem retrato”. Os demais campos dessas pessoas continuam na comparação, preservadas as três exceções anteriores. app/docs/CORTES.md:3351-3354.
+OBSERVACAO 2: a troca do menu sem nova pergunta está autorizada após a comparação em produção, em pouso próprio e com todos os portões cumpridos. app/docs/CORTES.md:3353-3360.
+OBSERVACAO 3: corrigir seletores por atributo e separar a Folha do comboio vermelho são decisões técnicas autorizadas. app/core/tests/test_selo_js_por_posicao.py:21; .claude/skills/raias-e-pouso/SKILL.md:45.
+NAO VERIFICADO: as duas ocorrências posicionais nas linhas indicadas estão ausentes desta cópia. app/templates/folha/gestao.html:68 e :76.
+NAO VERIFICADO: execução das provas, resultado da suíte e comparação em produção. [nao verificado] [nao verificado]
+
+## 29/12 02:07 · sessao 5a1732a7774b · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 4 | proximo: marcar as paradas respondidas e montar a lista | onde: CLAUDE.md:191 [nao verificado]
+
+**DIVERGENCIA:** nenhuma encontrada contra a lei viva. CLAUDE.md:162-179,261-272.
+
+**OBSERVACAO**
+1. O plano respeita o corte: lista ao DP, nenhuma obra nova, instalação pelo responsável e pouso próprio do instrumento. CLAUDE.md:261-272, app/docs/CORTES.md:3410-3417.
+2. A comparação precisa preservar duas provas antes da instalação e duas depois, repetição se variarem mais de 15%, conferência da memória da pista3 e aviso final. app/docs/CORTES.md:3412-3418.
+3. O rito inclui volta do meio, inteira, bateria e APROVA-DIFF. A prova anterior do RED permanece por conferir. CLAUDE.md:22,150-154, app/docs/LEIS.md:149.
+4. Pasta cheia exige resultado vermelho e identificação da causa. O retorno do processo já é preservado, mas o selo apresentado simula falha genérica. app/docs/CORTES.md:3413, bin/pista_roda.sh:98-116.
+
+**NAO VERIFICADO**
+- Os três avais de 29/12, as duas paradas atualizadas e a fila ampliada da F5 só constam dos anexos. [nao verificado]
+- A mudança x_8 ainda não aparece na cópia disponível. bin/pista_roda.sh:83-90, bin/tests/test_pista_admissao.sh:1110.
+- Datas, competências, estado atual e desconto efetivo dos dez casos. [nao verificado]
+
+**3. Destino dos defeitos**
+- **17:** a cura dos cliques duplicados e a trilha já pertencem à F5. A conferência da fila viva no Cobrar individual fica como defeito adicional. app/docs/CORTES.md:2973-2976, app/chamados/views_cobrar.py:70-105.
+- **1–3, 9–13, 21, 23–25, 32 e 33:** fila da F5, sem vez, conforme x_1 e x_6. [nao verificado na árvore viva]
+- **26–31:** ficam registrados na fila, sem alteração dos botões, conforme x_1.
+- **18–20:** janela anteriormente aceita e registrada para depois. app/docs/CORTES.md:2491-2493.
+
+**4. Caso de origem**
+- **28 e 31:** permitem lançar saída antecipada mesmo com entrada e saída existentes. **27 e 30:** permitem lançar falta, sujeita às guardas existentes. app/ponto/services/veredito_celula.py:622-647.
+- **26 e 29:** podem gravar veredito de trabalhou mesmo com o dia completo. app/ponto/services/veredito_celula.py:546-551,244-247.
+- Todos passam pela mesma porta, que conserva a tranca, a permissão e as demais recusas. app/ponto/views.py:3580-3585,3633-3641, app/ponto/services/veredito_celula.py:522-545.
+- A oferta na tela depende de dia passado e status elegível. app/colaboradores/services/calendario.py:96-104.
+
+**5. Cancelamento:** a porta aceita ausência aprovada com permissão de editar ausências. Competência entregue não veta o cancelamento; a guardada preserva o fechamento gravado. app/ponto/views.py:2938-2957, app/ponto/services/ausencia.py:1279-1291, app/ponto/services/fechamento.py:2170-2178.
+
+**6. Pasta de 256 MB:** nenhum teste encontrado exige explicitamente mais que isso. O consumo do Chromium é variável, incluindo memória compartilhada em `/tmp`. O pico de uma execução futura continua [nao verificado]. app/core/tests/test_smoke_chromium.py:169-180, app/core/tests/smoke_feriado_chromium.js:23-26.
 
 ## 29/12 02:03 · sessao cdaac8d62d8b · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -962,59 +1005,4 @@ A ocorrência desses cenários em produção está [não verificada].
 
 Os cenários e os menores consertos foram encaminhados ao agente principal com referências. A execução efetiva em produção permanece [não verificado].
 
-## 29/12 01:36 · sessao 9fbdf7956e08 · - · - · origem=Ronald (tmux)
-
-**4 botões atuais — 1 Cobrar e 3 HE, todos em parte pela falta de confirmação integral da pendência viva.** Rótulos em `app/chamados/services/resolver_caso.py:361-366` e `app/chamados/services/resolver_he.py:79-87`.
-
-| Botão | View | Escritor | Conferência/trava |
-|---|---|---|---|
-| Cobrar | `app/chamados/views_cobrar.py:135` | `app/chamados/views_cobrar.py:106-131` | Em parte. Trava colaborador, relê chamado, confere área, folha e cobrança diária, mas só revalida fila se massa (`:70-105`). |
-| Autorizar Xh | `app/chamados/views_resolver.py:452` | `app/ponto/portas/he.py:44-94,178-251` | Em parte. Estado vivo travado, minutos da fotografia anterior à trava (`app/chamados/services/resolver_he.py:149-168`). |
-| Dar ciência neste dia | Mesma view | Mesmo escritor | Em parte, mesma proteção `app/chamados/services/resolver_he.py:149-168`. |
-| Dar ciência nos N dias | Mesma view | `app/ponto/portas/he.py:254-294` | Em parte. Trava e confere decisão por dia, minutos vêm da fotografia (`app/chamados/services/resolver_he.py:102-139`). |
-
-**B — Cobrar.** A abre gaveta, colaborador responde, A clica antes de atualizar. Com folha mutável, token válido e sem cobrança anterior no dia, podem sair push, reserva, registro de desfecho e ocorrência `[COBRANCA]`. Correção em `_cobrar_pessoa` antes da reserva, conferindo sob trava a condição atual da oferta da gaveta. `app/chamados/views_cobrar.py:70-131`.
-
-**A — três botões HE.** A abre gaveta com HE não decidida; B corrige ou exclui a batida que produziu a ponta, deixando o dia sem HE; antes da próxima fotografia, A autoriza ou dá ciência, inclusive em lote. A decisão é gravada com minutos antigos. A exclusão agenda a lavra mensal (`app/ponto/registro_batida.py:429-456`), enquanto a HE lê a fotografia (`app/ponto/services/he_pendente_lavrado.py:313-319`, `app/config/crons.py:1719-1721`) e a view a lê antes da trava (`app/chamados/views_resolver.py:465-466`). Correção comum aos três, conferir os minutos vivos pela conta existente em `app/ponto/services/he_pendente_lavrado.py:90-95`, dentro da trava de `app/chamados/services/resolver_he.py:119-166`. Ocorrência em produção [não verificado].
-
-Se outro admin já tomou a decisão HE, os três protegem a decisão: avulso devolve informação ou recusa, lote pula e avisa (`app/chamados/services/resolver_he.py:119-139,153-165`).
-
-**Cobrar TODOS** existe na tela antiga (`app/templates/chamados/painel_gestao.html:58-105`), e está pedido para a F5 (`app/docs/CORTES.md:2968`). Os quadros atuais da Resolver são filtros e links (`app/chamados/views_resolver.py:196-237`, `app/templates/core/_barra_gestao.html:68`). O reenvio é confirmação do mesmo submit (`app/templates/chamados/partials/_js_resolver.html:611-619`).
-
-## 29/12 01:34 · sessao 1f75d05edbe1 · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
-
-RESUMO: achado | produto 30 linhas de 30, teste 90 de 90 | proximo: Code certificar REDs e conferir guardas | onde: app/folha/services/gestao_fechamento.py:28
-
-### Decisões implementadas
-
-- **D-1 e D-2.** Reaproveitamento da marca do recorte, preservação dos aprovados e correção das contagens. `app/folha/services/gestao_fechamento.py:36,102,122`
-- **D-3.** Marca e supressão dos valores antigos nas colunas e no detalhe. `app/templates/folha/_gestao_colunas.html:24,44`, `app/templates/folha/_gestao_pessoa.html:1,33`
-- **D-4.** Contas pendentes ficam depois dos valores numéricos nas duas direções. `app/folha/services/gestao_fechamento.py:188`
-- **D-5.** Aprovar condicionado à ausência de conta chegando. Reabrir preservado. `app/folha/services/gestao_fechamento.py:139`
-- **D-6.** Controle de consultas e igualdade do HTML da linha antes da pendência e após a baixa. `app/folha/tests/test_gestao_conta_pendente.py:41`
-
-### Mutantes para os REDs
-
-| RED | Troca literal que deve derrubá-lo |
-|---|---|
-| Colunas e controle, linha 41 | Retirar `{% if not r.conta_chegando %}` e o `{% endif %}` da célula Trabalhadas. |
-| Ordenação, linha 60 | Trocar `numerica = ordem in (...)` por `numerica = False`. |
-| Detalhe e releitura, linha 67 | Trocar `elif not linha.get('conta_chegando'):` por `else:`. |
-| Contagens, linha 82 | Trocar a atribuição de `conta` na linha 102 por `conta = r.get('conta_chegando')`. |
-
-REDs e mutantes aguardam certificação pelo Code. [nao verificado]
-
-### Achados anteriores ao diff
-
-- `app/folha/tests/test_gestao_situacao.py:59` contém um dublê que não aceita o argumento `contas_pendentes`, já fornecido em `app/ponto/services/fechamento_lista.py:95`.
-- `app/folha/tests/test_retrato_conta_pendente.py:73` exige a chave `mensal`, ausente na projeção de `app/folha/views_gestao.py:37-46`.
-
-Esses dois vizinhos precisam de conferência pelo Code e estão fora da lista autorizada.
-
-### Conferência
-
-AST dos três arquivos Python e balanceamento dos blocos dos dois templates conferidos. O diff está na cópia, restrito aos cinco arquivos autorizados.
-
-A suíte, a compilação dos templates pelo Django e a igualdade integral da tela com a BASE seguem [nao verificado]. [nao verificado]
-
-_8212 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8214 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
