@@ -28167,3 +28167,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:35 colhido ESCOPO-POR-BASE c33/host/r.rc (04:32 rc=2): só repetia a suíte; relançado
 - 04:35 colhido FOLHA-GESTAO-ETAPA-3 volta_menu/r.rc (04:32 rc=75): esperava a suíte do comboio; a troca do menu foi rejuntada por cima do selo (c8016f2b0, mesmo diff) e espera de novo
 - 04:38 colhido CRON-NAO-CABE-SOMBRA-155-MIN selo_documentos/verif/r.rc (04:36 rc=0): o Codex não achou horário velho que escape com a regra nova; bloqueia 0, fila 1. O pouso espera só a suíte e a bateria
+- 04:50 colhido FOLHA-GESTAO-ETAPA-3 r_menu/r.rc (04:38 rc=0): troca do menu, 120 testes verdes e os 8 defeitos pegos; o Codex abriu a leitura e a suíte espera a do comboio
+- 04:50 colhido AUSENCIA-UMA-VIGENTE r_9/r.rc (04:44 rc=0): falta com abono, 4.252 testes verdes e os 17 defeitos pegos; a releitura curta abriu sozinha
+- 04:50 colhido ESCALA-BOTAO-ADMIN construtor_1/r.rc (04:40 rc=0): botão construído, 170 de 200 linhas de produto e 220 de 220 de teste; a trava da Resolver ficou num lugar só (714822777); prova com defeitos a caminho
+- 04:50 colhido ESCOPO-POR-BASE r_tc7/r.rc (04:43 rc=1): conta de campo, 1.447 testes e 1 vermelho, do próprio teste (faltava a conta de campo na pessoa do caso); acertado em a1664c2f9, sem mexer em produto, e relançado em r_tc8
+- 04:50 colhido ESCOPO-POR-BASE r_tc7m/r.rc (04:43 rc=75): esperava a prova acima; relançado em r_tc8m com os 58 defeitos
+- 04:50 colhido ESMERIL-V2 eixo_8_infra/r.rc (04:39 rc=0): lido; falta só juntar tudo na lista única
+- 04:50 colhido GESTAO-DE-CAMPO-CELULAR construtor_3/r.rc (04:50 rc=0): tela Meu dia entregue na cópia, em conferência
+- 04:54 colhido GESTAO-DE-CAMPO-CELULAR r_2/r.rc (04:45 rc=0): tela Postos, 121 testes verdes e os 21 defeitos pegos; a leitura do Codex abriu sozinha. Postos e Pessoa rejuntadas sobre a conta de campo nova (6cbccad82 e 93448a59f, mesmos diffs), e a Meu dia gravada por cima (ed4335ff1, 230 de 230 linhas de produto), com 23 defeitos na fila
+- 04:54 colhido ESCOPO-POR-BASE r_tc8/r.rc (04:47 rc=0): o arquivo de teste acertado passa, 28 testes; os 58 defeitos da conta de campo estão correndo

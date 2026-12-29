@@ -1,7 +1,122 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 04:40** · publicado em **29/12/2026 04:44** (UTC-3)
+> Ultima resposta processada: **29/12/2026 04:50** · publicado em **29/12/2026 04:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 04:50 · sessao fa96d7dbc20c · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
+
+RESUMO: achado | produto 230 de 230, teste 210 de 210 | proximo: Code executar RED, mutantes e bateria | onde: app/core/tests/test_gestao_campo.py:513
+
+## Construção entregue
+
+A fatia 3/3 está implementada na cópia indicada.
+
+- **Meu dia** na entrada original de Gestão e **Postos** no novo endereço `/webview/gestao-campo/postos/`. `app/core/urls.py:31-32`
+- Cobertura operacional, últimas batidas, busca, problemas de presença e casos da Resolver consumidos pelo recorte autorizado. `app/core/views_gestao_campo.py:54-112`
+- Projeção dos casos com motivo público, responsável e instante da resposta. `app/core/views_gestao_campo.py:81-112`
+- Retornos por destinos nomeados, preservando a origem durante a navegação pela Pessoa. `app/core/views_gestao_campo.py:233-260`
+- Leitura funcional dentro da transação somente leitura. `app/core/views_gestao_campo.py:114-127`
+
+## Diff
+
+| Arquivo | Adições |
+|---|---:|
+| `app/core/views_gestao_campo.py` | 90 |
+| `app/core/services/painel_op.py` | 32 |
+| `app/chamados/services/resolver_lavrado.py` | 23 |
+| `app/chamados/services/resolver.py` | 16 |
+| `app/core/cell.py` | 13 |
+| `app/core/busca.py` | 3 |
+| `app/core/urls.py` | 1 |
+| `app/templates/core/gestao_campo.html` | 13 |
+| `app/templates/core/_gestao_campo_meu_dia.html` | 32 |
+| `app/templates/core/_gestao_campo_pessoa.html` | 7 |
+| **Produto** | **230/230** |
+| `app/core/tests/test_gestao_campo.py` | **210/210** |
+
+Diff disponível na cópia de trabalho, sobre o hash `85bef8f2b1df94789b4520f2223a47bc3df86662`.
+
+## RED e guarda
+
+O comando de RED foi tentado antes da implementação e interrompido por `ModuleNotFoundError: No module named 'django.core'`. A execução parou em `app/manage.py:11`, antes da porta HTTP.
+
+Verificações realizadas:
+
+- Análise sintática dos oito arquivos Python alterados.
+- Conferência estrutural dos pares de tags nos três templates.
+- `git diff --check` sem ocorrências.
+
+**RED HTTP, GREEN, mordida dos mutantes e navegador permanecem [nao verificado].**
+
+### Mutantes a executar
+
+| RED | Defeito literal | Sítio |
+|---|---|---|
+| R1 | Mapear `parcial` para `descoberto` | `app/core/services/painel_op.py:262` |
+| R2 | Trocar `sem_escala` por `critico` | `app/ponto/selecao_periodo.py:241` |
+| R3 | Renderizar posições sem cobertura pela equipe cadastrada | `app/templates/core/_gestao_campo_meu_dia.html:12` |
+| R4 | Renderizar cobertura vencida como em andamento | `app/templates/core/_gestao_campo_meu_dia.html:12` |
+| R5 | Substituir o responsável administrativo por `Você` | `app/core/views_gestao_campo.py:103` |
+| R6 | Chamar a Resolver lavrada global | `app/core/views_gestao_campo.py:86` |
+| R7 | Remover os filtros territoriais do painel | `app/core/services/painel_op.py:77` |
+| R8 | Retirar `colaborador_id__in` da atividade | `app/core/cell.py:13` |
+| R9 | Aplicar o teto da busca antes do recorte | `app/core/busca.py:172` |
+| R10 | Limitar as batidas globais a 30 antes do recorte | `app/core/cell.py:15` |
+| R11 | Retirar a condição de conta CAMPO ativa | `app/colaboradores/mixins.py:365` |
+| R12 | Ler os chamados do titular pelo queryset irrestrito | `app/core/views_gestao_campo.py:84` |
+| R13 | Contar casos anteriores à exclusão dos internos | `app/templates/core/_gestao_campo_meu_dia.html:24-26` |
+| R14 | Retirar a guarda GET/HEAD | `app/core/views_gestao_campo.py:124` |
+| R15 | Inserir `LogAuditoria.objects.create` durante o GET | `app/core/views_gestao_campo.py:126` |
+| R16 | Usar assunto ou título como motivo público | `app/core/views_gestao_campo.py:106` |
+| R17 | Projetar e renderizar `resposta_lista` | `app/core/views_gestao_campo.py:107` |
+| R18 | Converter falha de leitor em lista vazia | `app/core/views_gestao_campo.py:63-69` |
+| R19 | Substituir a leitura em lote por uma consulta por pessoa | `app/core/services/painel_op.py:85` |
+| R20 | Contar todos os postos no número de descobertos | `app/templates/core/_gestao_campo_meu_dia.html:12` |
+| R21 | Fazer Pessoa retornar incondicionalmente ao posto | `app/core/views_gestao_campo.py:237` |
+| R22 | Impor `min-width:400px` ao cartão | `app/templates/core/_gestao_campo_meu_dia.html:12` |
+
+Os testes correspondentes estão em `app/core/tests/test_gestao_campo.py:513-675`. **Mutantes derrubados em execução: nenhum confirmado.** [nao verificado]
+
+## Consultas e saldo
+
+| Recorte | Lavrada | Viva | HTTP completo |
+|---|---:|---:|---:|
+| 1 pessoa | ≤45 | ≤95 | ≤120 |
+| 50 pessoas | ≤45 | ≤95 | ≤120 |
+| 100 pessoas | ≤45 | ≤95 | ≤120 |
+
+São os tetos inscritos no teste, com comparação entre os caminhos fresco e vivo. Valores efetivos [nao verificado]. `app/core/tests/test_gestao_campo.py:576-649`
+
+Pendências para fechar a fatia:
+
+- Execução dos RED e dos 22 mutantes.
+- Confirmação das duas cascas a 375 px.
+- Medição das consultas e das dez aberturas na sombra.
+- Provas adicionais específicas de competência paga, HE avulsa e aviso pendente nos recortes de 50 e 100 pessoas. [nao verificado]
+
+## Leitores e escritores
+
+- Recorte territorial e autorização — `app/colaboradores/services/estrutura.py:349-357`, `app/colaboradores/mixins.py:347-365`.
+- Cobertura e presença — `app/core/services/painel_op.py:38`, `app/ponto/selecao_periodo.py:237-249`.
+- Chamados, sigilo e exigibilidade — `app/chamados/services/resolver_lavrado.py:109`, `app/chamados/services/resolver.py:151`, `app/chamados/services/janela_colab.py:49`, `app/chamados/services/tarefa_do_dia.py:504`.
+- Atividade e busca — `app/core/cell.py:11`, `app/core/busca.py:172`.
+
+O caminho construído realiza leituras e composição em memória. A prova de ausência de gravação funcional está preparada em `app/core/tests/test_gestao_campo.py:576-605`, com execução pendente.
+
+A ENTRADA-DE-OBRA já consta em `app/docs/RELATO.md:27843`.
+
+## AVISO AO RONALD
+
+A terceira tela está construída em cópia. Tempo mediano na sombra [nao verificado].
+
+Para testar após o pouso: [nao verificado]
+
+1. Criar a conta CAMPO em Contas e setores e atribuí-la à pessoa. `app/core/urls.py:52-57`
+2. Dar os postos em `/gestao-de-campo/`. `app/core/urls.py:58-59`
+3. Entrar no aplicativo com o login pessoal comum e tocar **Gestão**. O superusuário possui exceção no portão. `app/colaboradores/mixins.py:347-365`
+4. Em Meu dia, tocar no número para consultar os postos descobertos, escolher 2, 4 ou 8 horas de atividade, buscar pessoas ou postos e abrir seus detalhes. `app/templates/core/_gestao_campo_meu_dia.html:5-29`
+
+**Pouso pendente da certificação do Code, verificador, suíte, medida na sombra e opus final com APROVA-DIFF.** `CLAUDE.md:22-34` [nao verificado]
 
 ## 29/12 04:40 · sessao 1077ae95d69c · ESCALA-BOTAO-ADMIN · construtor · origem=Code
 
@@ -659,67 +774,4 @@ Sintaxe Python e `git diff --check` conferidos. Diff entregue na cópia, sem com
 
 Execução do RED, mutante e suíte: [nao verificado]. [nao verificado]
 
-## 29/12 04:11 · sessao 77c78e2c8224 · DATA-DIGITADA · leitura · origem=Code
-
-RESUMO: mesma classe sim | decisao b | proximo: encerrar sem pouso e emitir aviso de uso do calendário | onde: CLAUDE.md:272-284 [nao verificado]
-
-**1. Mesma classe**
-
-- x_2 — “A projeção anterior pode apagar a última data digitada.” Uma resposta atrasada restaura a data anterior. `app/templates/colaboradores/partials/_fase_12x36.html:63-78`
-- x_3 — “Ainda é possível gravar a data anterior à digitada.” Um pedido posterior à digitação transporta a data antiga e passa pela guarda. `app/templates/colaboradores/partials/_fase_12x36.html:23-24,63-78`
-- Ambos perdem a última intenção da pessoa e permitem gravar a data anterior. Dispara o laço por arquivo e por classe. `CLAUDE.md:214-228`
-
-**2. Impacto e origem**
-
-- O alcance potencial é quem abre o painel de vínculo cíclico. O corte informa 0 colaboradores, 0 minutos e nenhuma competência afetada. Quantidade real de usuários afetados e gravações incorretas em produção [nao verificado].
-- A origem da brecha antecede a obra. Pelo diff x_4, as setas já carregavam a data embutida, enquanto a obra acrescentou `hx-sync="this:replace"`. `app/templates/colaboradores/partials/_fase_12x36.html:3,23-24`
-- Se a resposta da seta substituir o bloco, a pessoa verá **a data antiga no campo antes de Salvar**, inclusive como início e âncora quando selecionada a opção declarada. `app/colaboradores/views_fase.py:86-99`; `app/templates/colaboradores/partials/_fase_12x36.html:20,47,57`
-- Na base, `change` já disparava a projeção durante a escrita, conforme x_4. A corrida específica com cancelamento pelo `hx-sync` nasceu na obra. Inspeção independente do hash base e ordem efetiva das respostas em produção [nao verificado].
-
-**3. R1 — transportar os valores atuais**
-
-- `hx-include` sozinho exige alterar os seletores dos filhos, inclusive o calendário compartilhado. O HTMX acrescenta os parâmetros à URL existente. `app/templates/colaboradores/partials/_fase_12x36.html:5,23-49`; `app/templates/colaboradores/partials/_calendario_fase.html:8-9`; `app/core/tests/vendor/htmx-1.9.10.min.js:1`
-- Parâmetros repetidos são perigosos. O `GET.get()` do Django usa o último valor, enquanto `URLSearchParams.get()` da guarda usa o primeiro. A implementação instalada do Django [nao verificado]. `app/colaboradores/views_fase.py:86-87`; `app/templates/colaboradores/partials/_fase_12x36.html:66-69`
-- `htmx:configRequest` é a alternativa mais centralizada. Permite retirar os parâmetros antigos de `detail.path` e preencher `detail.parameters` com os atuais. `app/core/tests/vendor/htmx-1.9.10.min.js:1`
-- Retirar a comparação antes da troca reabre exatamente x_2. A pessoa ainda pode digitar outra data depois da saída do pedido. `app/templates/colaboradores/partials/_fase_12x36.html:69-78`
-
-Nas sequências abaixo, N é a nova data válida, A é a anterior. Considero inicialmente selecionada a opção declarada e Salvar autorizado pela porta.
-
-| Sequência | Resultado previsto após a resposta com R1 |
-|---|---|
-| Enter e seta | Campo N, declarada, início N, âncora N, grava N. `app/colaboradores/views_fase.py:86-99` |
-| Seta sem Enter | Mesmo resultado, se o pedido efetivamente transportar N. `app/templates/colaboradores/partials/_fase_12x36.html:23-24` |
-| Outra opção de início | Campo N, opção escolhida, início e âncora derivados dela. Grava os derivados. `app/colaboradores/views_fase.py:93-99` |
-| Dia do calendário | Campo N, declarada, início e âncora N. O dia clicado deixa de determinar a âncora selecionada. `app/colaboradores/views_fase.py:62-70,93-99` |
-| Troca de escala | Cíclica: campo N, declarada, grava N/N. Não cíclica: campo e opções desaparecem, início permanece no formulário, âncora volta à atual. `app/colaboradores/views_fase.py:53-58,93-99`; `app/templates/colaboradores/partials/_fase_12x36.html:101-102` |
-| Data pela metade e seta | O servidor substitui a data inválida pela sugerida, podendo torná-la gravável. Exige bloquear o pedido antes da saída. `app/colaboradores/views_fase.py:30-34,86-99` |
-| Resposta que falha | Campo N, início e âncora anteriores. Na opção declarada, Salvar solicita nova projeção. `app/templates/colaboradores/partials/_fase_12x36.html:72-97` |
-
-**R2 — impedir temporariamente setas e dias**
-
-| Sequência | Resultado previsto com R2 |
-|---|---|
-| Enter e seta | Primeiro clique bloqueado. Projeção concluída: N, declarada, início e âncora N. Segundo clique navega e Salvar grava N. `app/templates/colaboradores/partials/_fase_12x36.html:23-24,93-94` |
-| Seta sem Enter | A saída do campo solicita projeção. Clique bloqueado até concluir. Depois, mesmo resultado anterior. `app/templates/core/_data_digitada.html:6-7` |
-| Outra opção de início | Continua podendo enviar A, marcar a outra opção, devolver seus derivados e gravá-los. `app/templates/colaboradores/partials/_fase_12x36.html:34-44,91` |
-| Dia do calendário | Primeiro clique bloqueado. Segundo clique envia apenas dia, mês e ano. Retorna opção mudança, data sugerida e início/âncora derivados, que serão gravados. `app/templates/colaboradores/partials/_calendario_fase.html:7-9`; `app/colaboradores/views_fase.py:86-99` |
-| Troca de escala | Continua enviando sem data declarada nem modo. Na cíclica, retorna mudança e derivados. Na não cíclica, desaparece o campo declarado. `app/templates/colaboradores/partials/_fase_12x36.html:4-5,101-102`; `app/colaboradores/views_fase.py:53-58,86-99` |
-| Data pela metade e seta | Clique bloqueado, campo incompleto preservado, início e âncora anteriores. Salvar bloqueado com mensagem. `app/templates/colaboradores/partials/_fase_12x36.html:90-92` |
-| Resposta que falha | Campo N preservado, projeção anterior visível, navegação bloqueada enquanto N estiver pendente. Enter pode repetir a consulta. `app/templates/colaboradores/partials/_fase_12x36.html:72-81`; `app/templates/core/_data_digitada.html:6-7` |
-
-**4. Corte.** Nenhuma das duas reduções, como formulada, fecha a classe inteira. R1 altera o comportamento da marcação de fase pelo calendário e reabre x_2. R2 deixa abertas outras portas. Enter continua impedindo submissão e o cálculo permanece na função existente. `app/templates/core/_data_digitada.html:1`; `app/colaboradores/views_fase.py:93-110`
-
-**5. Teto e prova.** Contagem pelo diff fornecido, x_4 e x_5.
-
-- Produto atual: 60 inserções, 8 exclusões. Encerrando sem pouso: 0/60 inserções e 0 exclusões entregues. [nao verificado]
-- Teste atual: 120 inserções. Encerrando sem pouso: 0/120 entregues. [nao verificado]
-- Para uma eventual redução comprovada, seria necessário ampliar `atrasada`, `calendario`, `incompleta` e testar rádio e troca de escala nas duas cascas. Defeitos a plantar: URL velha, descarte da guarda, substituição de data incompleta e projeção anterior autorizando POST. `app/colaboradores/tests/test_smoke_data_digitada.py:56-83,92-119`
-- Terceira redução que feche todos esses casos dentro do teto [nao verificado].
-
-**6. DECIDIDO PELA LEI ENTRADA-DE-OBRA (2), (3) e (5): encerrar | contestável.** O impacto informado está abaixo do limite, existe saída operacional e nenhuma redução integral dentro do teto foi demonstrada. `CLAUDE.md:250-252,268-289`
-
-**Aviso operacional:** selecionar a escala e a opção de início declarado, escolher a data pelo calendário nativo do campo, aguardar a projeção, conferir a data exibida e o início do turno, então Salvar. A porta existente grava início e âncora projetados. `app/templates/colaboradores/partials/_fase_12x36.html:43-49,57`; `app/colaboradores/services/vinculo.py:98-102,328-330`. Confirmação em produção [nao verificado].
-
-**7.** Dispensado pela decisão b. `CLAUDE.md:272-284`
-
-_8296 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8297 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
