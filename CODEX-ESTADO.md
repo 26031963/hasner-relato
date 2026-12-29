@@ -1,7 +1,35 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 15:39** · publicado em **29/12/2026 15:39** (UTC-3)
+> Ultima resposta processada: **29/12/2026 15:41** · publicado em **29/12/2026 15:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 15:41 · sessao 167c0fa98edf · ESCOPO-POR-BASE · leitura · origem=Code
+
+RESUMO: mesma classe sim | decisao: encerrar | bloqueia 1 | fila 1 | onde: app/templates/core/config/contas_setores.html:66
+
+**1. Mesma classe.** Incompatibilidade entre versões durante a publicação. Antes: «a página cai com erro 500» (x_2_laudo_anterior.md:6). Agora: «o clique na conta não abre a gaveta» (x_1_leitura.md:5).
+
+**2. Fato confirmado pela leitura.**
+- Contas: a guarda da linha 66 impede registrar o clique da linha 200. A página permanece sem gaveta até ser recarregada (contas_setores.html:66-212).
+- Setores: mostra o aviso de atualização, sem quadro (contas_setores.html:43-46).
+- Atividades: segue pelo caminho independente da guarda, com funcionamento no intervalo [nao verificado] (contas_setores.html:47-48).
+
+**3. Segura o pouso.** [nao verificado]
+- No ar: a gaveta tem clique registrado (x_6_tela.patch, versão anterior de contas_setores.html:154).
+- Antes da volta: erro 500. Depois: lista visível, gaveta indisponível. Houve melhora durante o intervalo (x_7_fatos.txt:5).
+- A referência para regressão criada pela volta é a peça imediatamente anterior. Por esse critério, não houve piora funcional demonstrada (CLAUDE.md:167-168).
+- Contudo, permanece indisponível uma entrega obrigatória, a gaveta. O PRINCÍPIO também bloqueia por esse motivo (app/docs/CORTES.md:3236; CLAUDE.md:168).
+- A reprodução por porta de produção ou dado real exigida para provar o bug está [nao verificado]. A ausência de produtor também. «Duvida bloqueia» (CLAUDE.md:169-171).
+- Impacto: duas contas fizeram 65 aberturas, intervalo de 14–17 segundos, nenhuma gravação errada. Quantas seriam atingidas [nao verificado] (x_7_fatos.txt:3-5).
+
+**4. Teto esgotado.** A volta adicional foi consumida. Cabe reduzir ao que efetivamente possa pousar sem bloqueio ou encerrar esta peça (x_7_fatos.txt:2,7; CLAUDE.md:231-235,277-281).
+Nenhuma redução suficiente foi demonstrada. Avisar antes do pouso não garante a eliminação do defeito. O merge seguido imediatamente do deploy já é a regra vigente (app/docs/LEIS.md:135).
+
+**5. Fila 1 desta leitura.** Dono: verificação das trocas parciais com o código antigo (app/core/views_contas_setores.py:423). O bloqueio permanece registrado.
+
+**6. Cura mínima.** Duas linhas de produto substituídas: permitir a inicialização de Contas na linha 66 e emitir `configurarQuadro` somente para Setores na linha 69. Suficiência por execução [nao verificado] (contas_setores.html:66-69).
+
+**DECIDIDO PELA LEI 7b: encerrar | contestável** (CLAUDE.md:234-235,277-281).
 
 ## 29/12 15:39 · sessao d5f70c2e7cf1 · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
 
@@ -1173,248 +1201,4 @@ Nenhuma. D1 fechada, sem nova divergência. O limiar de 0,3 s agora abrange `_he
 - Hashes, junção, patch-id, dez defeitos plantados, resultados dos testes, estado dos comboios e medidas de produção. [nao verificado] [nao verificado]
 - Registro local do novo aval e recibo da reconferência. [nao verificado]
 
-## 29/12 14:31 · sessao 58914ea32103 · CENTRAL-DE-ACAO-LISTA-F4 · censo · origem=Code
-
-RESUMO: verde | perguntas de lei 0 | proximo: conferir a medida do item (2) | onde: app/ponto/services/gestao_he.py:432
-
-A leitura curta cabe no aval e pode conservar uma única conta de HE. O caminho escolhido é a adesão explícita da lista da Resolver à leitura curta, preservando inclusive os selos da leitura individual. (app/ponto/services/gestao_he.py:397-435; app/ponto/tests/test_selo_gestao_he_leitura_individual.py:95-136,191-205)
-
-A mediana específica de `itens_sem_decisao` pedida pelo item (2) ainda não consta do dado fornecido. A autorização para iniciar a construção depende desse número. [nao verificado]
-
-## 1. Censo dos chamadores
-
-| Chamador de produção | O que passa | O que consome |
-|---|---|---|
-| `resolver.casos_de_he` | Pessoa opcional, sem busca, `so_acima=True` | Cada ocorrência de `colab:data:minutos`, convertida em caso, com empresa e competência do recorte. app/chamados/services/resolver.py:73-91 |
-| `views.recusar_he_em_lote` | Busca, pessoa opcional, `so_acima=False` | Itens na ordem recebida, para montar as tuplas entregues à porta. app/ponto/views.py:580-635 |
-| `views._pedido_de_periodo` | Busca, pessoa obrigatória, `so_acima=True` | Dias e minutos na ordem recebida, para prévia e confirmação. app/ponto/views.py:655-679,709-730,751-765 |
-| `gestao_he.itens_sem_decisao` | Retrato eventualmente recortado por pessoa, busca | De `enriquecer`, lê somente `colabs`, seus dias, estado e marca `acima`. app/ponto/services/gestao_he.py:427-435 |
-| `resolver_he.calendarios` | Retrato de uma pessoa, `dono='admin'` | Primeira linha, semanas, dias, pontas, estados e minutos. app/chamados/services/resolver_he.py:25-36,44-87 |
-| `views.gestao_he_pdf` | Busca, praça, posto, estado e dono | Linhas ordenadas, cadastro, minutos, lavratura e totais. app/ponto/views.py:817-823,849-891 |
-| `views.gestao_he` | Busca, praça, posto, estado, dono e pessoa | Catálogos, linhas, totais, calendário e expansão. app/ponto/views.py:957-988 |
-
-### Quem chama `casos_de_he`
-
-- `resolver_lavrado._he_atual`: recompõe a HE viva da lista, substituindo as linhas anteriores de HE. Chama sem pessoa. (app/chamados/services/resolver_lavrado.py:48-56,125-130)
-- `resolver.montar_casos`: chama sem pessoa na leitura geral, inclusive na fonte utilizada pela reconstrução da tabela. (app/chamados/services/resolver.py:151-177; app/chamados/services/lista_resolver_lavrada.py:138-146)
-- `resolver.da_pessoa`: chama com a pessoa aberta e pode chamar sem pessoa para conferir opções de localização. Depois organiza os casos da gaveta. (app/chamados/services/resolver.py:301-334)
-
-A ordem da saída da HE também chega aos leitores que reordenam posteriormente. A tabela da Resolver possui sua própria ordem de antiguidade e nome do cadastro. (app/chamados/services/resolver.py:198-214; app/chamados/views_resolver.py:314-343)
-
-### Chamadores nos testes [nao verificado]
-
-- `itens_sem_decisao`: app/ponto/tests/test_selo_gestao_he_leitura_individual.py:89-91; app/ponto/tests/test_o214_item4_dia_do_admin.py:209-217; app/ponto/tests/test_atos_he_exigem_acao_na_entrada.py:33-44; app/core/tests/test_volta_ao_contexto.py:137; app/chamados/tests/test_lista_resolver_lavrada.py:74; app/chamados/tests/test_resolver_lavrado.py:379.
-- `casos_de_he`: app/chamados/tests/test_resolver_decide.py:468; app/chamados/tests/test_resolver_lavrado.py:814.
-- `enriquecer`: app/ponto/tests/test_selo_gestao_he_leitura_individual.py:146,158,194,238,282; app/ponto/tests/test_feriado_um_juiz_porta.py:828,863,887,920; app/ponto/tests/test_o214_item4_dia_do_admin.py:158-159; app/ponto/tests/test_o214_ponta_pequena.py:416-420.
-
-## 2. O que cada parte de `enriquecer` alimenta
-
-| Parte | Finalidade | Necessária à leitura curta |
-|---|---|---|
-| `_cadastro` | CPF, posto, praça e opções de filtro | Somente quando há busca ou apresentação. app/ponto/services/gestao_he.py:61-66,285-315,341-353 |
-| `_decisoes` | Minutos e quantidades autorizados e recusados | Não. app/ponto/services/gestao_he.py:110-129,335-339 |
-| `estado_por_dia` | Mapa das decisões vigentes | Sim. app/ponto/services/gestao_he.py:69-107,272,302 |
-| `acima_do_limite` | Dia pertencente ao universo do administrador | Sim. app/ponto/services/gestao_he.py:302-304; app/ponto/portas/he.py:306-322 |
-| `soma_do_periodo` e `he_lavrada_do_colab` | HE lavrada, cobertura e rótulos | Não. app/ponto/services/gestao_he.py:273-279,321-322 |
-| `_tira` | Pontas, alturas e eixo de dias | Não. app/ponto/services/gestao_he.py:132-177 |
-| `_calendario` | Grade semanal | Não. app/ponto/services/gestao_he.py:180-202 |
-| `_padrao_em_palavras` | Frase sobre frequência e intensidade | Não. app/ponto/services/gestao_he.py:205-231 |
-| Contadores e filtros de apresentação | Totais, opções e recorte da Gestão de HE | Não. app/ponto/services/gestao_he.py:305-310,341-394 |
-| Maior espiga e ordenação | Ordem das pessoas antes de extrair os itens | **Sim.** app/ponto/services/gestao_he.py:326,379,433-435 |
-
-**A maior espiga considera todos os dias da linha, inclusive os já decididos.** O recorte dos itens pendentes ocorre depois da ordenação. Calcular a espiga somente sobre os dias que serão devolvidos mudaria a ordem. (app/ponto/services/gestao_he.py:302-326,379,433-435)
-
-O nome usado nessa ordenação vem do **retrato**. `linha = dict(c)` conserva `nome`, e o cadastro acrescenta CPF, praça e posto. O lavrador registra `colaborador.nome` na fotografia. (app/ponto/services/he_pendente_lavrado.py:98-117; app/ponto/services/gestao_he.py:294,311-315,379)
-
-Devem permanecer a estabilidade nos empates de maior espiga e nome, a sequência original dos dias e todas as ocorrências repetidas. A extração atual percorre listas, inclusive quando falta cadastro. (app/ponto/services/gestao_he.py:285-304,379,433-435; app/ponto/tests/test_selo_gestao_he_leitura_individual.py:166-189)
-
-## 3. Desenho mínimo
-
-Extrair três pequenas funções compartilhadas em `gestao_he.py`.
-
-| Função proposta | Responsabilidade |
-|---|---|
-| `_dias_julgados(c, vivo, *, limite)` | A compreensão existente que copia cada dia e acrescenta `estado` e `acima`. |
-| `_maior_espiga(dias)` | O cálculo existente de `maior`. |
-| `_ordem_espiga(linha)` | A chave existente `(-linha['maior'], linha['nome'])`. |
-
-Essas extrações correspondem às expressões atuais, preservando os dois juízes. (app/ponto/services/gestao_he.py:302-304,326,373,379)
-
-`enriquecer` passa a usar essas funções. `itens_sem_decisao` ganha um parâmetro opcional `leitura_curta=False`. No caminho curto, lê o mesmo retrato, consulta `estado_por_dia`, julga os dias, calcula a espiga e ordena. Ambos os caminhos chegam à compreensão final existente que produz as strings. (Desenho proposto sobre app/ponto/services/gestao_he.py:234-435)
-
-**Escolha técnica: caminho curto somente para a lista.** `casos_de_he` solicita-o quando `colab_id is None`. Busca preenchida conserva o enriquecimento completo.
-
-Isso atende ao item (3) e preserva o contrato de consultas da cura individual do item (1), cujo selo exige explicitamente duas consultas a `DiaPago`, uma a `FechamentoMensal` e a chamada de `enriquecer` com o retrato recortado. (app/ponto/tests/test_selo_gestao_he_leitura_individual.py:95-136,191-205)
-
-Consequências por leitor:
-
-- Lista pronta, lista viva, reconstrução e catálogo geral da Resolver usam o caminho curto. (app/chamados/services/resolver_lavrado.py:48-56; app/chamados/services/resolver.py:162,311; app/chamados/services/lista_resolver_lavrada.py:138-146)
-- Gaveta individual conserva o recorte e a leitura atual. (app/chamados/services/resolver.py:309; app/ponto/services/gestao_he.py:427-432)
-- Gestão de HE, PDF, calendário da gaveta, ciência e autorização por período conservam seus contratos. (app/ponto/views.py:600-603,671-679,817-823,966-988; app/chamados/services/resolver_he.py:25-36)
-
-## 4. Consultas e tempo
-
-Contagem deduzida do código, para um retrato preenchido, com cadastros encontrados.
-
-| Consultas dentro de `itens_sem_decisao` | Hoje | Leitura curta |
-|---|---:|---:|
-| Retrato | 1 | 1 |
-| Cadastro com posto e praça | 1 | 0 |
-| Agregação das decisões | 1 | 0 |
-| Decisões vigentes | 1 | 1 |
-| Soma `DiaPago` | 1 | 0 |
-| Cobertura `DiaPago` | 1 por empresa | 0 |
-| `FechamentoMensal` | 1 por empresa | 0 |
-| Cadastro do corte da empresa | 1 por janela percorrida com PK de empresa | 0 |
-
-Fontes da contagem: app/ponto/services/he_pendente_lavrado.py:261-266,313-319; app/ponto/services/gestao_he.py:61-129,268-279; app/ponto/services/dia_pago.py:786-805,869-897; app/ponto/janelas.py:50-74.
-
-No caso habitual de uma empresa e uma janela, são **8 → 2 consultas**, seis eliminadas. Retrato vazio dispensa a consulta de decisões. A execução SQL efetiva ainda deve ser conferida pelo selo. (app/ponto/services/gestao_he.py:258-279; app/ponto/tests/test_selo_gestao_he_leitura_individual.py:116-122; [nao verificado])
-
-Continuam crescendo com a quantidade de pessoas e dias o JSON lido, os IDs das decisões vigentes, o julgamento dos dias, a ordenação e a montagem dos casos. Sai o trabalho de construir calendário para todas as pessoas e de agregar suas lavraturas. (app/ponto/services/gestao_he.py:92-95,167-177,267-279,302-339,379-435)
-
-Fora dessa função, permanecem as leituras de empresas e colaboradores feitas por `casos_de_he` e a conta da pendência da Central. (app/chamados/services/resolver.py:79-91; app/ponto/services/gestao_he.py:460-528)
-
-Ganho efetivo em segundos e cumprimento do gatilho de 0,3 s em produção. [nao verificado]
-
-## 5. Testes existentes [nao verificado]
-
-### Selo da leitura individual
-
-Todos permanecem intactos.
-
-- R1 cobra a quantidade exata de consultas e os IDs do recorte individual.
-- R2 cobra a avaliação preguiçosa dos nomes reserva.
-- R3 cobra universo literal, ordem, repetições, busca e os dois gestos.
-- R4 cobra metadados, imutabilidade da foto e campos completos de `enriquecer`.
-
-(app/ponto/tests/test_selo_gestao_he_leitura_individual.py:95-205,237-290)
-
-### Oito testes de porta do GAVETA-E-RESCISAO [nao verificado]
-
-Todos passam sem alteração, conforme app/docs/CORTES.md:2601.
-
-| Arquivo | Contrato |
-|---|---|
-| app/ponto/tests/test_o214_item2_autorizar_periodo.py:579-642 | Prévia, cinco itens, confirmação e adulteração recusada |
-| app/ponto/tests/test_o214_item4_dia_do_admin.py:164-217 | Dono, contadores e universo de ambos os gestos |
-| app/ponto/tests/test_o214_ponta_pequena.py:393-421 | Ponta pequena recusada e retirada das pendências |
-| app/ponto/tests/test_atos_he_exigem_acao_na_entrada.py:26-104 | Permissão antes da leitura e do ato |
-| app/ponto/tests/test_tela_gestao_he_filtros.py:146-209 | Catálogos, filtros, estado e lavratura |
-| app/ponto/tests/test_tela_gestao_he_calendario.py:602-641 | Estados e calendário |
-| app/ponto/tests/test_feriado_um_juiz_porta.py:828-924 | Pontas, minutos, decisão vigente e revogada |
-| app/core/tests/test_volta_ao_contexto.py:125-150 | Preservação dos itens e retorno ao contexto |
-
-### Resolver e desempenho
-
-- Custo constante com 3 e 12 pessoas de HE, gaveta constante com 1 e 9 casos e teto de 75 consultas. app/chamados/tests/test_resolver.py:615-655.
-- Ordem de abertura e calendário de HE. app/chamados/tests/test_resolver.py:441-483.
-- Uma chamada de cada leitor na gaveta, custo constante e teto de 75. app/chamados/tests/test_resolver_decide.py:456-476.
-- Reconstrução individual conserva HE, leitura da tela ocorre uma vez, decisões desaparecem e consultas permanecem constantes. app/chamados/tests/test_resolver_lavrado.py:800-858.
-- Retrato ausente, retrato novo, permissões e fotografia concorrente. app/chamados/tests/test_resolver_lavrado.py:302-370.
-- Ordem, pílulas e página seguinte. app/chamados/tests/test_resolver_lavrado.py:698-744.
-- Todos os tetos existentes de `test_selo_performance.py` permanecem. O arquivo não estabelece um teto específico para `itens_sem_decisao`. app/core/tests/test_selo_performance.py:104,364-447,497-575.
-
-Execução desses testes nesta cópia. [nao verificado] [nao verificado]
-
-## 6. Perguntas de lei
-
-**Zero.**
-
-| Candidata lida | Resolução |
-|---|---|
-| L-097 | Determina o significado da pendência e da decisão. O mecanismo de leitura fica a cargo da implementação. app/docs/LEIS.md:117 |
-| L-081 e contrato O214 | Determinam os universos dos atos e a necessidade da prévia. Não determinam quais campos de apresentação devem ser construídos para obter os itens. app/docs/LEIS.md:110; app/docs/DOSSIES.md:233-251 |
-| Juiz da decisão vigente | Já determina a exclusão das decisões revogadas. app/docs/CORTES.md:839; app/ponto/models.py:1306-1325 |
-| GAVETA-E-RESCISAO | Protege a leitura individual e os oito testes. O novo caminho explícito permite conservar integralmente essa cura. app/docs/CORTES.md:2597-2607 |
-| CENTRAL-DE-ACAO-LISTA-5000 e QUATRO-RESPOSTAS | Restringiam a alteração de `ponto/`. A emenda específica consta do aval fornecido. app/docs/CORTES.md:2207-2230,2245 |
-| RESOLVER-NUMA-PISCADA | Protege autoridades e leitura viva. app/docs/CORTES.md:2541-2554 |
-| RESOLVER-LE-A-TABELA-JA | Protege a recomposição, a gaveta e a igualdade da lista. app/docs/CORTES.md:2889-2910 |
-| RESOLVER-RELE-SO-A-PESSOA | Protege a reconstrução que grava HE e registrava esta leitura para fatia seguinte. app/docs/CORTES.md:3392-3408 |
-| LEI-AKITA e autonomia técnica | A extração compartilhada realiza fonte única. A escolha do parâmetro e do caminho é decisão técnica. CLAUDE.md:11-46,185-213; .claude/skills/paradas-e-avais/SKILL.md:40-46 |
-
-O aval RESOLVER-PISCA-2912-1345 foi fornecido no anexo x_1. Seu registro na cópia de `CORTES.md` não foi localizado. [nao verificado]
-
----
-
-# PEDIDO DO CONSTRUTOR
-
-**PAPEL:** construir.
-
-**OBRA:** CENTRAL-DE-ACAO-LISTA-F4, aval RESOLVER-PISCA-2912-1345, item (3), a hora extra da lista.
-
-**APETITE:** uma fatia, 50 linhas de produto, 150 de teste, uma volta depois da primeira leitura do verificador. Mão única. (CLAUDE.md:161-179; teto conforme x_1 fornecido.) [nao verificado]
-
-**CONDIÇÃO DE ABERTURA:** construir exclusivamente se a medida do item (2), em produção, com a cura do item (1) aplicada, demonstrar mediana de pelo menos 0,3 s dentro de `itens_sem_decisao`. A medida ainda está pendente de comprovação. [nao verificado] [nao verificado]
-
-**BASE:** @H@, por cima do item (1). Referência deste censo `dce06dabbea8b974330fd590a8460e49c8037922`.
-
-**COPIA:** @W@, com HEAD igual à BASE, a conferir pelo despachante. [nao verificado]
-
-**CASO-DE-ORIGEM:** em 29/12/2026, comp 01/2027, a lista da Resolver pede os casos de HE sem decisão. Devolve os mesmos colaboradores, dias, minutos, ocorrências e ordem, lendo somente o necessário à formação dos casos. A decisão gravada ou revogada aparece no clique seguinte. (app/chamados/services/resolver.py:73-91; app/chamados/services/resolver_lavrado.py:48-56)
-
-**ARQUIVOS:**
-
-- `app/ponto/services/gestao_he.py`
-- `app/chamados/services/resolver.py`
-- `app/chamados/tests/test_resolver_he_leitura_lista.py` (novo)
-
-## Decisões
-
-**A-1.** Extrair `_dias_julgados(c, vivo, *, limite)` da compreensão atual de `enriquecer`, conservando literalmente o uso de `estado_do_dia` e `acima_do_limite`. Os minutos continuam vindos de cada dia do retrato. (app/ponto/services/gestao_he.py:302-304)
-
-**A-2.** Extrair `_maior_espiga(dias)` e `_ordem_espiga(linha)` das expressões existentes. `enriquecer` usa a primeira também ao recompor a linha filtrada. Ordens e empates conservam o comportamento do `sort` estável e o nome do retrato. (app/ponto/services/gestao_he.py:294,326,373,379)
-
-**A-3.** Acrescentar `leitura_curta=False` à assinatura de `itens_sem_decisao`, conservando `limite` e `so_acima` obrigatórios. `casos_de_he` passa `leitura_curta=colab_id is None`. A opção só entra em efeito sem busca normalizada. (app/ponto/services/gestao_he.py:397,427-435; app/chamados/services/resolver.py:84-85)
-
-**A-4.** Depois do recorte individual existente, usar a seguinte estrutura no leitor de itens:
-
-- Normalizar a busca como hoje.
-- Quando `leitura_curta and not _busca`, obter as linhas do retrato e devolver `[]` se vazias.
-- Consultar `estado_por_dia` uma vez, com os IDs das linhas, `data_ini` e `data_ref` da própria foto.
-- Formar as linhas com `_dias_julgados`, calcular `maior` sobre todos os dias e ordenar por `_ordem_espiga`.
-- No outro caminho, obter as linhas do `enriquecer` completo.
-- Manter uma única compreensão final de `colab:data:minutos`, com a seleção existente por estado e `so_acima`.
-
-(app/ponto/services/gestao_he.py:258-272,302-304,326,379,427-435)
-
-**A-5.** Conservar a normalização textual de `colab`, o recorte raso do retrato, as datas e metadados, os dias exclusivos de cada pessoa, as linhas sem cadastro e todas as repetições. A leitura curta copia os dados necessários sem modificar o retrato. (app/ponto/services/gestao_he.py:427-435; app/ponto/tests/test_selo_gestao_he_leitura_individual.py:166-205)
-
-**A-6.** Conservar a busca da ciência em lote, inclusive CPF parcial ou pontuado, a composição com pessoa e a diferença entre os dois gestos. Ciência mantém `so_acima=False`. Período e Resolver mantêm `so_acima=True`. (app/ponto/services/gestao_he.py:341-353,415-424; app/ponto/views.py:600-603,671-679)
-
-**A-7.** Consultar a decisão vigente em toda leitura curta. Preservar a porta `vigentes()` e a interpretação de ausência de decisão por `estado_do_dia`. Nenhum cache de resultado ou novo estado. (app/ponto/models.py:1320-1325; app/ponto/services/gestao_he.py:69-107)
-
-**A-8.** Atualizar a descrição de `itens_sem_decisao` para declarar as funções comuns de julgamento. A Gestao de HE conserva a montagem completa, inclusive opções de filtros e cobertura de competência. (app/ponto/services/gestao_he.py:234-394,397-405)
-
-Tamanho previsto do desenho dentro dos tetos. Contagem efetiva será apresentada pelo construtor. [nao verificado]
-
-## Leitores
-
-- `resolver.casos_de_he`: lista de strings, posteriormente convertidas em casos com empresa, competência, pessoa, dia e minutos. app/chamados/services/resolver.py:73-91.
-- `_he_atual`, `montar_casos` e `da_pessoa`: lista pronta, leitura viva, reconstrução, gaveta e catálogo geral. app/chamados/services/resolver_lavrado.py:48-56; app/chamados/services/resolver.py:151-177,301-334; app/chamados/services/lista_resolver_lavrada.py:138-146.
-- `recusar_he_em_lote`: busca e pessoa opcionais, ambos os donos, ordem e ocorrências. app/ponto/views.py:580-635.
-- `_pedido_de_periodo`: busca, pessoa obrigatória, dias acima do limite; prévia e confirmação. app/ponto/views.py:655-679,709-730,751-765.
-- `resolver_he.calendarios`: semanas, dias, pontas, decisões e formulários da gaveta. app/chamados/services/resolver_he.py:25-87.
-- `gestao_he_pdf` e `gestao_he`: linhas completas, filtros e totais. app/ponto/views.py:817-891,966-988.
-- Templates da Gestão e da prévia: contadores, calendário e itens dos atos. app/templates/ponto/gestao_he.html:57-130,224-311; app/templates/ponto/gestao_he_periodo_previa.html:79-94.
-
-## Escritores
-
-- Retrato: formação da linha com nome, dias e minutos, gravação integral e relavra individual. app/ponto/services/he_pendente_lavrado.py:98-117,238-258,287-310.
-- Decisão humana: `_gravar` e `decidir_he`. app/ponto/portas/he.py:46-109,187-260.
-- Ciência e autorização em lote: portas existentes. app/ponto/portas/he.py:263-294,563-642.
-- Recusa automática e revogação: portas existentes, incluindo `_marcar_revogada`. app/ponto/portas/he.py:326-422,424-559.
-- Prévia e confirmação de período: ensaio e gravação pelas autoridades existentes. app/ponto/services/autorizacao_he_periodo.py:249-277,306-357.
-- Limite cadastrado na empresa. app/colaboradores/models.py:80-91; app/colaboradores/admin.py:9-23.
-
-A fatia atua exclusivamente na leitura dos itens e seu chamador da Resolver. (app/ponto/services/gestao_he.py:397-435; app/chamados/services/resolver.py:73-91)
-
-## REDs e contraprovas
-
-Usar retrato efetivamente gravado, consultas reais e expectativas literais. A infraestrutura de teste de `Cena` já permite gravar retratos e abrir a lista. (app/chamados/tests/test_resolver.py:35-105)
-
-**A-R1 — `test_lis
-
-[truncado em 20000 de 28596 caracteres]
-
-_8443 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8444 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
