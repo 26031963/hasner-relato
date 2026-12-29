@@ -19831,6 +19831,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**28/12 21:00:30 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:8d063ecdf3 (2168 car., na trilha privada)
+
+**28/12 20:59:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:18a97e0bf8 (5764 car., na trilha privada)
+
 **28/12 20:53:07 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:2bb8818204 (1849 car., na trilha privada)
 
 **28/12 20:43:25 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fb2ea941dc (418 car., na trilha privada)
@@ -27670,3 +27674,14 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 20:46 EVENTO-PRESO-PELA-CONVERSA, passo 2: junção 6ae1e2d84 sobre a main de agora (refs/rescaldo/evento-p2-junta), sem conflito; ruff e selo do import tardio limpos; dos 65 testes rodados sem banco, 63 verdes e 2 que pedem banco
 - 20:47 DESPACHO EVENTO-PRESO-PELA-CONVERSA: leitura final do passo 2 (final/q_c28.md) -> opus verificador
 - 20:47 CENTRAL-DE-ACAO-LISTA-F4: a volta das 20:44 do relógio fechou certa às 20:44:53 (50,8 s, 7.777 casos). Tempo de servidor em produção, só leitura, 5 vezes cada clique, todos lendo a tabela (mediana e pior): abrir 2,44 e 2,98 s; trocar de lado 2,37 e 2,41; motivo Batida 2,03 e 2,43; página 2 1,94 e 2,10; empresa 1,76 e 1,80; ver todos 1,90 e 1,95
+- 20:47 commit bf40a23ac, só documentos: o marco do comboio c27
+- 20:47 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_m1g/r.rc (20:47 rc=0): fatia 1 do motor em 13a08ffc1; 16 testes sem banco certos e 12 de 12 defeitos plantados pegos na VM; prova r_m1g, volta e verificador armados, e a medida p1m1 na sombra
+- 20:48 soltas as duas provas que a sessão anterior tinha pausado (ESCOPO r_m2b e F5 r_j3)
+- 20:51 DIA-DA-BATIDA-JUIZ-UNICO: três obras provadas numa árvore só, o comboio c28 (EVENTO passo 2, parte (1) e cobrança na virada); uma suíte inteira em c28/volta serve às três. Superadas antes de rodar: volta_p7b e volta_h3
+- 20:52 leitura final do EVENTO-PRESO-PELA-CONVERSA, passo 2: APROVADO (final/laudo_c28.md), 0 bloqueio e 4 itens de fila; a mensagem da junção dizia o contrário do código e foi corrigida, com a mesma árvore (96ea5a0c5)
+- 20:53 CENTRAL-DE-ACAO-LISTA-F4, em produção: a tela lida da tabela é igual à leitura ao vivo, 0 diferença em 9.718 casos (depois_c27/saida.txt)
+- 20:53 colhido CENTRAL-DE-ACAO-LISTA-F4 medida_rele3/r.rc (20:53 rc=0): decidir um chamado custa o mesmo antes e depois, mediana 0,11 s em 8 séries; 0 lote diferente em 9.613 casos
+- 20:56 DIA-DA-BATIDA-JUIZ-UNICO: a medida p1m1 caiu às 20:53 sem medir nada, porque a cópia não tinha a pasta staticfiles; criada a pasta e relançada
+- 20:58 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: leituras finais da parte (1) e da cobrança na virada (final/q_c28_p1.md e q_c28_h.md) -> opus verificador, em paralelo com o Codex, como manda o aval 1755
+- 21:00 colhido PILHA-DA-BATIDA-RECALCULO-INLINE construtor_f2v3d/r.rc (20:51 rc=0): os sete testes acertados em 2db083938, zero linha de comportamento; a declaração nova moveu duas contagens fixas (46 para 47 e 73 para 74), acertadas junto; prova, volta e verificador armados atrás da DIA
+- 21:00 DIA-DA-BATIDA-JUIZ-UNICO: bateria e pouso do c28 armados; só andam com suíte, verificadores e leituras finais verdes

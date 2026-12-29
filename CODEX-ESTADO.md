@@ -1,7 +1,45 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 20:51** · publicado em **28/12/2026 20:55** (UTC-3)
+> Ultima resposta processada: **28/12/2026 21:01** · publicado em **28/12/2026 21:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 21:01 · sessao 147129254d1f · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: achado | casos 0 de 24 | produto 120 de 120, teste 240 de 240, contra 46dcf80d3 | proximo: resolver o bloqueio R9 no FD6 | onde: app/ponto/motor_calculo_v2.py:3301
+
+## Bloqueio confirmado por leitura
+
+O teste FD6 exige 100 minutos de dobra no feriado. Restaurar a geometria correta conserva 120 minutos pelo motor vigente. `app/ponto/tests/test_o280_bateria_da_lei.py:6238-6263`
+
+| Par | Trabalhado | Suprimido | Dobra vigente |
+|---|---:|---:|---:|
+| 07:00–13:40 | 400 | 420 | 0 |
+| 17:00–19:00 | 120 | 0 | 120 |
+| **Total** | **520** | **420** | **120** |
+
+A lei exige 520 − 420 = **100 minutos**. O vão de 200 minutos excede o separador da classe de 180 minutos. `app/ponto/motor_calculo_v2.py:787-828,839`
+
+A origem literal do defeito é esta chamada do motor:
+
+```python
+_dobra = self._escrever_dobra_do_dia([periodo])
+```
+
+`app/ponto/motor_calculo_v2.py:3301`
+
+O próprio teste de lei já está marcado como `expectedFailure`, com destino registrado em `FERIADO-12X36-PASSADA-POR-DIA`. `app/ponto/tests/test_o280_bateria_da_lei.py:6236-6238`
+
+**Mutante da futura cura:** substituir a chamada com os períodos do dia pela chamada individual acima. A diferença que o RED deve detectar é 100 → 120 minutos. Execução [nao verificado].
+
+## Entrega
+
+Apliquei a parada literal de R9. Retirei o rascunho incompleto e conferi que a cópia permanece limpa no hash `c95cc7274577bfc9e1bf40eadb79c8ff32f2ec96`.
+
+Os 120/240 correspondem à primeira volta. Nenhuma alteração desta segunda volta permaneceu na cópia.
+
+A ordem de posse, as 16 causas, os testes de regressão e os dias reais de x_8 permanecem [nao verificado]. A suíte e os mutantes não foram executados. [nao verificado]
+
+**Recomendação única:** devolver o FD6 à fatia própria do motor. O escopo autorizado impede concluir integralmente R9 nesta volta.
 
 ## 28/12 20:51 · sessao 25d2cce2344a · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
 
@@ -774,12 +812,4 @@ RESUMO: decidido 35 | em aberto 27 | sem lei 0 | cadastro 24 | mudaram 37 | prox
 
 [truncado em 20000 de 25040 caracteres]
 
-## 28/12 19:33 · sessao d947c7c244d3 · - · - · origem=Ronald (tmux)
-
-- **REGRESSÃO geométrica, 3 métodos/4 quedas:** `test_RED_alerta_de_folga_semanal_nomeia_o_dia_herdado`, `test_RED_comercial_e_partido_leem_o_dia_herdado_sem_virada_de_vinculo`, `test_RED_base_reflete_as_extras_e_os_dias_de_trabalho_da_jornada` (dois subtestes). E20h/S00h/E01h/S05h, 12x36, marcos 00–04, sem pausa, dois períodos de 240 min. A nova entrada casa com hi e a saída seguinte com hf. Cura em `app/ponto/turnos.py:1315`: preservar a borda comprovada quando inexiste confirmação de pausa. Estimativa 3–5 linhas. L-085, `app/docs/LEIS.md:119`, `app/docs/CORTES.md:3058,3074`, x_3 §2. Fixtures `app/ponto/tests/test_ramo2_heranca_vao.py:366-375,466-501`.
-
-- **Herança monetária fora de feriado:** esses testes cobram, respectivamente, alerta Sexta D20, donos D20/D20, e HE120 (240−120) mais 2h de reflexo DSR. Sem herança os donos são D20/D21, alerta pelo próprio dia, HE0/reflexo0 na janela do primeiro. A RAMO2-LEI-A é expressamente do feriado (`app/docs/CORTES.md:895`); HERANCA-PELO-CINCO também envolve D+1 feriado (`app/docs/PROMPTS.md:3579`); QUATRO-C e QUATRO-B preservam o predicado sem decidir novos casos (`app/docs/PROMPTS.md:3497-3498`). x_2(3) reserva a questão ao contrato da fatia 3, com a exceção expressa para turno partido sem cauda nova.
-
-- **SEM LEI sobre duas reivindicações da órfã, 2 métodos:** `test_rf4_1_dupla_reivindicacao_preserva_os_turnos` (S24/10 07h, vínculo anterior 19–07 até 23, novo 08–17), cobra duas tuplas dias 23/24. `test_rf4b_c_sonda_le_as_duas_janelas_conjuntas` repete S21/10 07h na troca 19–07→08–17, cobra 1 PK múltiplo na janela 10+11 e outro na 11+12, este preservado. Fixtures `app/ponto/tests/test_juiz_unico_eventos.py:288-309,673-691`. L-088 e x_2(A) mandam pergunta em aberto, 0 min; L-132 trata de **par** após troca, não da representação da órfã (`app/docs/LEIS.md:122,155`). Opções são 2 reivindicações/1 PK múltiplo ou 1 órfã/0 PK múltiplo preservando a disputa da véspera. Nenhuma lei encontrada fixa cardinalidade. A queda nasce de `app/ponto/turnos.py:1228-1229`; restringir a guarda à existência de entrada preservaria os dois candidatos e a cobertura de eventos de `:3247-3265`, sem creditar minutos.
-
-_8130 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8131 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
