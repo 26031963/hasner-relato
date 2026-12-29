@@ -1,7 +1,76 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 13:15** · publicado em **29/12/2026 13:18** (UTC-3)
+> Ultima resposta processada: **29/12/2026 13:36** · publicado em **29/12/2026 13:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 13:36 · sessao 9a9b01b7dbcb · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | observacoes 6 | proximo: corrigir D-7 e seguir a vez | onde: CLAUDE.md:151
+
+**DIVERGENCIA**
+
+- Item 4, pedido x_4 D-7. Diz «Nao rodar suite nem compilar», mas x_1(2) exige suite inteira e a casa exige compilação antes de gravar o patch. Correção mínima: «A sessão compila e executa as provas do item 4». (CLAUDE.md:151-154, .claude/skills/raias-e-pouso/SKILL.md:24)
+
+**CONFERÊNCIA ITEM A ITEM**
+
+1. Segue. A vez respeita x_1. A prontidão da tela que grava e da conta de campo continua exigida. (app/docs/BACKLOG.md:2957)
+2. Segue. A construção pela sessão está expressamente dispensada nesta fatia. (CLAUDE.md:325-337, app/docs/LEIS.md:149)
+3. Segue. Os tetos de 60/180 e uma volta correspondem a x_1(2). (CLAUDE.md:32-35)
+4. Corrigir a divergência acima. A sequência das provas está correta. (CLAUDE.md:22,151-154)
+5. Segue. A substituição excepcional do verificador está expressamente autorizada em x_1(3). (.claude/skills/cura-e-selos/SKILL.md:38-54)
+6. Segue. Mão única, inteira verde antes da leitura final e aprovação independente. (CLAUDE.md:163-164, .claude/skills/cura-e-selos/SKILL.md:50-57)
+7. Segue. A espera pela virada está autorizada e a prova deve corresponder à árvore do pouso. (app/docs/CORTES.md:3710)
+8. Segue. A dispensa termina nesta fatia, conforme x_1(4). (CLAUDE.md:329-337)
+
+**OBSERVACAO**
+
+- Item 2. O pedido declara «escritores: nenhum», mas o holerite possui gravação de entrega existente. Completar o censo sem ampliar a cura. (app/holerite/views.py:1281-1304)
+- Item 2. Nenhum arquivo listado é expressamente vedado. A guarda compartilhada do holerite também atende ao visualizador, ao registro de erro e à geração de link. Conferir os limites no diff. (app/holerite/views.py:1343,1373,1451,1463)
+- Item 3. Acrescentar ao pedido x_4 o teto explícito de uma volta nesta fatia. (CLAUDE.md:32-33)
+- Item 4. Usar a porta canônica `bin/volta_intermediaria.sh`. Explicitar no RED o caso do próprio colaborador nas quatro telas, preservando o acesso existente. (CLAUDE.md:151-154, app/docs/CORTES.md:3710)
+- Item 5. Continua obrigatória a triagem dos achados pela sessão. (.claude/skills/cura-e-selos/SKILL.md:42-49)
+- Item 7. Explicitar a medida das perdas por número e setor, com os nomes guardados na VM, conforme x_2(2). (app/docs/CORTES.md:3710)
+
+**NAO VERIFICADO**
+
+- Estado dos comboios, commit da fatia 1, dossiê completo e medida de produção. [nao verificado] [nao verificado]
+- O aval x_1 não foi localizado nos documentos da cópia. A conferência dele usa o anexo fornecido. [nao verificado]
+
+## 29/12 13:36 · sessao 8cd9d3caba2b · O280 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 4 | proximo: primeira leitura na vez autorizada | onde: CLAUDE.md:208-215 [nao verificado]
+
+**DIVERGENCIA:** nenhuma encontrada.
+
+**Conferência item por item**
+
+1. VEZ — segue. A prioridade respeita o corte e a ordem das vagas. CLAUDE.md:214-215.
+2. PRIMEIRA LEITURA — segue. O inventário de regras é compatível com a L-110. CLAUDE.md:39-57.
+3. SEGUNDA LEITURA — segue. Desenho e planejamento técnico autorizados. .claude/skills/paradas-e-avais/SKILL.md:44-48.
+4. PAPEL — segue. Documentação no próximo marco, conforme L-106. app/docs/LEIS.md:134.
+5. FIM — segue. Teto e entrega parcial correspondem ao aval. x_1_aval.txt:12-16.
+6. O QUE NÃO MUDA — segue. Preserva a troca condicionada, a DIA congelada e o placar 19/20. app/docs/BACKLOG.md:1795,1950.
+
+**OBSERVACAO**
+
+- Item 1: registrar DESPACHO e usar o wrapper nas duas leituras. CLAUDE.md:326-329, .claude/skills/codex-e-agentes/SKILL.md:17-20.
+- Item 2: incluir todas as fontes do item (1) do aval e as quatro classificações previstas. x_1_aval.txt:5-8.
+- Item 3: prever impacto por rubrica uma única vez, na troca, com cada divergência classificada pela L-099. CLAUDE.md:50-57.
+- Item 6: explicitar também a publicação do esmeril entre as condições da troca. app/docs/BACKLOG.md:1795.
+
+**Escopo e caminhos**
+
+- Os seis passos respeitam o aval literal. x_1_aval.txt:5-16.
+- Os 17 lugares conferem: 14 no motor (dez linhas, cinco ocorrências na linha 304) e três no fechamento. app/ponto/tests/test_contract_no_batida_date.py:298-309,334-339.
+- Os seis restantes completam os 23 e permanecem sem vez. app/docs/CORTES.md:3664.
+- Fontes documentais presentes: app/docs/RELATO-ARQUIVO.md:372, BACKLOG.md:1784, PROMPTS.md:1242-1245 e GRADE-MESTRA.md:1851.
+- Código presente: app/ponto/motor_calculo_v2.py:1, services/dia_decidido.py:1, services/dia_pago.py:2, services/fechamento.py:1554, calculador/periodo.py:2, app/core/juizes.py:1 e app/folha/export.py:1.
+- Bateria e testes V3 presentes. app/ponto/tests/test_o280_bateria_da_lei.py:2, test_v3_pausa_l084.py:1.
+
+**NAO VERIFICADO**
+
+- Existência atual da cópia bb3a588d6, embora registrada em app/docs/GRADE-MESTRA.md:1851. [nao verificado]
+- Pastas de logs, arquivo de destino do mapa e registro integral do novo aval no repositório original. [nao verificado]
 
 ## 29/12 13:15 · sessao c3164a340476 · ESMERIL-DA-FABRICA · construtor · origem=Code
 
@@ -415,29 +484,4 @@ A origem dos arquivos operacionais está reservada à fatia 3, conforme D5. (`ap
 
 Diff entregue para certificação pelo Code e leitura final do opus. Suíte, compilação e migration não executadas. [nao verificado]
 
-## 29/12 12:02 · sessao 1929efb8853f · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
-
-Cura entregue  
-em `app/core/views_gestao_campo.py:88`. Uma única leitura de `proprios` alimenta o juiz e o conjunto de IDs visíveis.
-
-**Teto conferido pelo `git diff --numstat`**
-
-| Arquivo | Entram | Saem | Saldo |
-|---|---:|---:|---:|
-| Produto (`views_gestao_campo.py:88`) | 1 | 1 | 0 |
-| Teste (`test_gestao_campo.py:617`) | 1 | 1 | 0 | [nao verificado]
-
-**RED e mutantes**
-
-- R1 — Restaurar as duas consultas. Resultado esperado de 49 contra 48 (`test_gestao_campo.py:617`, anexo x_1). [nao verificado]
-- R2 — Remover `ids_visiveis` da chamada. Resultado esperado de falha no teste de sigilo (`test_gestao_campo.py:551`). [nao verificado] [nao verificado]
-
-LEI-AKITA: origem=app/core/views_gestao_campo.py:88, testemunha=app/chamados/juizes.py:197, RED=R1 e R2, quem-mais-le=0, juizes novos=0, padrao=Single Source of Truth
-
-Suíte, compilação e mutantes reservados à sessão conforme D-3. [nao verificado]
-
-## 29/12 12:02 · sessao a8014590e631 · ESCOPO-POR-BASE · construtor · origem=Code
-
-Não entreguei a implementação nesta volta. O diff, a contagem de linhas e os REDs estão [nao verificado].
-
-_8416 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8418 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
