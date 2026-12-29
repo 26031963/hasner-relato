@@ -1,6 +1,6 @@
 RESPONDIDA por construtor_2 (03:41 29/12, censo fechado): PAREI: censo-GESTAO-DE-CAMPO-CELULAR | espera Codex
 
-AVISO: CLEAR devido desde 04:21
+AVISO: CLEAR devido desde 05:39
 
 PAREI: ! ESMERIL-V2 quais itens da lista viram fatia | espera Ronald, só esta obra; o resto da fila segue -- (05:10 29/12) a lista única está em logs/ESMERIL-V2/LISTA.md. (A) recomendado: os itens 1, 2 e 3, nesta ordem, cada um com contrato próprio e na vaga que sobrar; (B) outros números da lista; (C) nenhum agora.
 
@@ -19880,6 +19880,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 05:55:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ee66e12085 (439 car., na trilha privada)
+
 **29/12 05:21:24 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7b458d796f (2471 car., na trilha privada)
 
 **29/12 05:17:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a2e104d307 (944 car., na trilha privada)
@@ -28216,3 +28218,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 05:44 LIMPEZA-3-ORIGEM: 38 cópias antigas destas obras removidas, todas limpas, com referência guardada e sem processo; lista com o commit de cada uma em logs/LIMPEZA-3-ORIGEM-1212-2010/copias_2912_0545.txt; disco de 202 para 199 GB
 - 05:48 colhido GESTAO-DE-CAMPO-CELULAR construtor_3a/r.rc (05:46 rc=0): os contratos voltaram a enxergar as duas consultas, sem mexer em teste (9285f7ed8, 230 linhas de produto do teto de 230); 19 testes dos contratos verdes, tipos limpos; prova r_7 e leitura verif_3 armadas atrás do comboio
 - 05:52 colhido GESTAO-DE-CAMPO-CELULAR r_5/r.rc (05:52 rc=0): a volta da tela Postos verde, 2 defeitos plantados pegos; releitura curta em verif_1v
+- 05:56 colhido GESTAO-DE-CAMPO-CELULAR verif_1v/r.rc (05:55 rc=0): releitura da volta da tela Postos sem bloqueio; os 2 itens da lista seguem na lista (cookie posto à mão; Voltar escondido com ?app=1)
