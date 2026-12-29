@@ -1,6 +1,6 @@
-PAREI: ! CLEAR | espera Ronald -- (16:31 29/12) PRONTO PARA CLEAR: retomada em logs/ESCOPO-POR-BASE/RETOMADA-2912-1345.md, a começar pela última seção (16:30), no fim do arquivo. Nenhum agente vivo; tudo roda destacado e grava r.rc. PRIMEIRO na retomada: religar a espera única e colher; com a suíte da Resolver verde, abrir as três leituras finais dela.
+ESPERANDO: suíte inteira da Resolver (c47), que larga sozinha com as leituras da lista e da próxima pessoa sem bloqueio | pid=1886794 | arquivo=logs/CENTRAL-DE-ACAO-LISTA/volta_c47/r.rc
 
-ESPERANDO: suíte inteira da Resolver (c47), que larga sozinha com as leituras da lista e da próxima pessoa sem bloqueio | pid=1122694 | arquivo=logs/CENTRAL-DE-ACAO-LISTA/volta_c47/r.rc
+PAREI: ! FOLHA-GESTAO-ETAPA-3 falta o texto do FOLHA-UM-CAMINHO-V2-2912-1632 | espera Ronald, só esta obra -- (16:36 29/12) chegaram o aval das 16:25 e o complemento do V2; o V2 em si não chegou. Conferência e construtor parados antes de largar, sem perder nada; o complemento já está no pedido. Com o V2 colado, os dois largam.
 
 RESPONDIDA por clear_auto (16:23 29/12): PAREI: ! CLEAR | espera Ronald -- (16:21 29/12) PRONTO PARA CLEAR: retomada em logs/ESCOPO-POR-BASE/RETOMADA-2912-1345.md, a começar pela última seção (16:13), no fim do arquivo. Depois dela: volta_arq1c verde às 16:14 (falta a leitura verif_arq1d); r_arq3, volta_arq3 e verif_arq3 religados às 16:15 atrás da prova r_px1 da Resolver; volta_hl1 andando na pista 2, sem falha até 16:21. Nenhum agente vivo; tudo roda destacado e grava r.rc. PRIMEIRO na retomada: religar a espera única; com a suíte da Resolver verde, abrir as três leituras finais.
 
@@ -28937,3 +28937,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 16:30 aval FOLHA-UM-CAMINHO-2912-1625 recebido. DESPACHO FOLHA-GESTAO-ETAPA-3: conferência -> Codex verificador | construção -> Codex construtor (construtor_icone), atrás da conferência e das vagas da frente
 - 16:30 aval RESCISAO-ATO-UNICO-2912-1630 recebido. DESPACHO UI-RESCISAO-V2: conferência -> Codex verificador | construção -> Codex construtor, depois das obras já mandadas hoje
 - 16:33 Ronald: Recalcular e Reavaliar vazios sem uso não devem fazer falta. Conferido no código do quinto comboio: os dois continuam alcançáveis por Mais, Tela anterior (app/folha/views_gestao.py:293), e a peça FOLHA-UM-CAMINHO não mexe nesse atalho; nada a construir
+- 16:40 colhido CENTRAL-DE-ACAO-LISTA-F4 volta_hl1/r.rc (16:39 rc=1): 6 falhas em 23.360 testes, todas de navegador e de prazo (navegador que não fechou, download não terminado), com a pista 2 cheia; nenhuma toca a lista. Os 5 arquivos rodam de novo no mesmo commit (r_hl1b); só com eles verdes a leitura larga
+- 16:40 colhido CENTRAL-DE-ACAO-LISTA-F4 verif_hl1/r.rc (16:39 rc=2): caiu por espera, não por leitura; religado atrás do r_hl1b
+- 16:40 colhido CENTRAL-DE-ACAO-LISTA volta_c47/r.rc (16:39 rc=2): caiu por espera; religado, e o c47/pouso também. A suíte inteira da Resolver segue tendo de sair toda verde
+- 16:41 colhido ESCOPO-POR-BASE volta_quadro_i/r.rc (16:41 rc=0): o quadro com as 2 linhas da gaveta passou a suíte inteira na pista3, 23.371 testes, sem falha; a leitura do Codex (verif_quadro_i) larga quando a bateria de selos soltar a máquina
+- 16:41 clear nao dado, seguiu (o PAREI ! CLEAR das 16:31 expirou sem /clear); de volta à fila
