@@ -1,7 +1,52 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 03:16** · publicado em **29/12/2026 03:20** (UTC-3)
+> Ultima resposta processada: **29/12/2026 03:23** · publicado em **29/12/2026 03:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 03:23 · sessao 8d5709c1b5f6 · ESCALA-BOTAO-ADMIN · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 6 | proximo: fechar mapa, censo e prova da medida antes da tela | onde: CLAUDE.md:263 [nao verificado]
+
+**DIVERGENCIA:** nenhuma comprovada contra a lei viva. As emendas da Central são suficientes. app/docs/LEIS.md:749-750; x_1_aval.txt:11.
+
+**OBSERVACAO**
+
+1. O juiz novo está expressamente autorizado. Manter a frase literal no CORTES e o contrato de entrada da conta. CLAUDE.md:74-76; .claude/skills/cura-e-selos/SKILL.md:15.
+2. O BACKLOG fornecido ainda omite a exceção da col592 cuja escala tenha sido trocada. app/docs/BACKLOG.md:2953 (x_5).
+3. Preservar as exclusões do botão, as permissões individuais das ações e o quadro fora dos casos e contadores. x_1_aval.txt:5-7; app/chamados/services/resolver.py:288-322.
+4. A gaveta já admite pessoa sem caso. Aplicar e Folgas têm predicados existentes que devem ser reutilizados. app/chamados/views_resolver.py:328-394; app/escala/services/cadastro_realidade.py:970-1013.
+5. A mediana de 1,8 ms esconde um máximo de 2.939,8 ms. Medir a abertura do espelho antes de decidir pelo carregamento separado. x_7_medida_em_producao.txt:12; x_1_aval.txt:8.
+6. Smoke nas duas cascas também para JS próprio, service worker ou template base. Feedback acima de um segundo e leitura final conforme a classificação da obra. .claude/skills/front-ui/SKILL.md:15-17; app/docs/LEIS-UI.md:56; .claude/skills/cura-e-selos/SKILL.md:55-57.
+
+**NAO VERIFICADO:** registro dos quatro documentos novos, pouso efetivo da parte (1), código da sonda e sua identidade com a futura função. [nao verificado] [nao verificado]
+
+**0.** Resolvida quanto ao limite de entrada. São 94 códigos distintos, acima de 10 e abaixo de 130, com col592 acesa e col219 apagada. x_7_medida_em_producao.txt:2-14; CLAUDE.md:268.
+As observações anteriores entraram em sua maior parte. Restam os complementos acima e a comprovação dos dias afetados e da competência anterior exigida pela ENTRADA-DE-OBRA. CLAUDE.md:263-268. [nao verificado]
+
+**3.** A saída confirma o mínimo de 8 dias, o limiar superior a 20% e os dois controles nominais. x_7_medida_em_producao.txt:2-7.
+As fontes indicadas são compatíveis com o aval. app/ponto/turnos.py:3351-3387; app/core/feriados.py:135; app/escala/regua_defesa.py:393.
+A janela exata de 56 dias, o reinício pela vigência, o desvio superior a uma hora em qualquer ponta e todas as exclusões não podem ser certificados pela saída agregada. Os sete excluídos aparecem agrupados como “intermitente ou sem tipo”. x_7_medida_em_producao.txt:2-4. [nao verificado]
+
+## 29/12 03:22 · sessao f11ece87438f · ESCOPO-POR-BASE · construtor · origem=Code
+
+RESUMO: verde | produto 8, teste 25 | proximo: Code provar RED-CERTO | onde: app/core/views_contas_setores.py:128
+
+**Cura**
+
+- `_equipe` inclui superusuários sem marca de equipe. `app/core/views_contas_setores.py:128`
+- Um único ouvinte impede a segunda confirmação durante a gravação e exibe o aviso solicitado. `app/static/js/contas-setores.js:1`
+- O ouvinte atende também à gaveta das contas. `app/templates/core/config/contas_setores.html:56`
+
+**Mutantes para o RED**
+
+- R1. Remover `| Q(is_superuser=True)` em `app/core/views_contas_setores.py:128`. Deve falhar a asserção de autoria em `app/core/tests/test_contas_setores_atividades.py:232`.
+- R2. Apagar o ouvinte das linhas 1–6 de `app/static/js/contas-setores.js`. Deve falhar a asserção de confirmação bloqueada em `app/core/tests/test_smoke_contas_setores.py:387`.
+
+O controle da resposta aposentada foi preservado. `app/core/tests/test_smoke_contas_setores.py:399`
+
+**Conferência pendente**
+
+Sintaxe Python e `git diff --check` conferidos. Suíte, navegador, RED e mutantes [nao verificado]. Diff entregue na cópia, sem commit. [nao verificado]
 
 ## 29/12 03:16 · sessao 5aeba24f3c59 · ESCOPO-POR-BASE · construtor · origem=Code
 
@@ -782,64 +827,4 @@ Pendentes da sessão:
 
 **Perguntas de lei: 0.**
 
-## 29/12 02:24 · sessao e29539d18b32 · FOLHA-GESTAO-ETAPA-3 · construtor · origem=Code
-
-RESUMO: entregue | produto 3 linhas | testes 6 linhas | proximo: Code roda | onde: app/templates/folha/gestao.html:68
-
-**Decisões**
-
-- D-1. Os dois seletores usam o número da pessoa. `app/templates/folha/gestao.html:68,76`.
-- D-2. Preservados o recolhimento, o endereço e as setas. `app/templates/folha/gestao.html:69-89`.
-- D-3. R15 ampliado para conferir a troca de A por B e o recolhimento de B nas colunas. `app/folha/tests/test_smoke_gestao_folha.py:586-589,1091-1092`.
-- D-4. Somente os dois arquivos autorizados foram alterados.
-
-**Defeitos a plantar**
-
-- Linha 68: voltar a `link.closest('tr').nextElementSibling`. Selo da posição, `app/core/tests/test_selo_js_por_posicao.py:21`, e R15, linha 588.
-- Linha 68: acrescentar `+ '0'` ao número procurado. R15, linha 588, deve acusar o detalhe A restante.
-- Linha 76: trocar o seletor por `#gestao-colunas tr[data-pessoa] [data-gestao-pessoa]`. R15, linha 588, deve acusar a pessoa aberta errada.
-- Linha 76: voltar a `previousElementSibling`. Selo da posição, `app/core/tests/test_selo_js_por_posicao.py:21`.
-
-**Verificação:** sintaxe Python e JavaScript conferida em memória. Suite, RED e mutantes aguardam certificação do Code [nao verificado]. [nao verificado]
-
-**Fora:** comparação em produção e troca do menu [nao verificado].
-
-LEI-AKITA: origem=app/templates/folha/_gestao_colunas.html:10,52, testemunha=app/templates/folha/gestao.html:68,76, RED=R15:588 e JS-CINTURAO:21, quem-mais-le=recolhimento:88, juizes novos=0, padrao=Single Source of Truth.
-
-## 29/12 02:21 · sessao 5351e900c1b4 · DATA-DIGITADA · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 6 | commit eaa77654f71910fc47f7c798637e2579dec42b1e | proximo: proteger a edição contra resposta atrasada | onde: app/templates/colaboradores/partials/_fase_12x36.html:49
-
-**BLOQUEIO 1 — A projeção anterior pode apagar a última data digitada.**
-
-- Reprodução pela porta real, na fixture existente, com resposta retida. Digitar 15/12/2026, apertar Enter, digitar 16/12/2026 enquanto a projeção está pendente, liberar a resposta e clicar em Salvar. `app/colaboradores/tests/test_smoke_data_digitada.py:71-77,103-104`
-- A segunda digitação não dispara consulta. A resposta da primeira substitui o campo inteiro e restaura 15/12. A guarda de Salvar encontra a data antiga já projetada e autoriza o POST. `app/templates/core/_data_digitada.html:1-7`, `app/templates/colaboradores/partials/_fase_12x36.html:49,63,86-95`
-- A porta grava 15/12, embora a última data escrita tenha sido 16/12. `app/colaboradores/services/vinculo.py:98-102,328-330`
-- Teste que falharia: acrescentar esse cenário ao `DataDigitadaTest`, exigindo 16/12 no campo, POST, vigência, âncora e histórico. `app/colaboradores/tests/test_smoke_data_digitada.py:88,112-119`. Reprodução executada [nao verificado].
-
-**Conferência das seis perguntas**
-
-1. **Origem:** teclado, Tab, Enter e clique direto estão cobertos nas duas cascas, inclusive POST e trilha. `app/colaboradores/tests/test_smoke_data_digitada.py:70-79,90-119`
-
-2. **Data incompleta e apagada:** há guarda, mensagem e teste de ausência de POST. `app/templates/colaboradores/partials/_fase_12x36.html:88-91`, `app/colaboradores/tests/test_smoke_data_digitada.py:66-68`. Data inválida, ano curto e colagem no navegador [nao verificado].
-
-3. **Projeção:** continua usando a data declarada como vigência e âncora, pela função existente de cálculo. `app/colaboradores/views_fase.py:86-110`, `app/escala/services/fase_na_tela.py:188-238`. O teste de calendário simula `change` e exige zero POST. A escolha nativa seguida de gravação [nao verificado]. `app/colaboradores/tests/test_smoke_data_digitada.py:62-65`
-
-4. **Pedidos:** Histórico exige a sequência exata de três datas. Resolver tem guarda contra navegação concorrente e validação do formulário. `app/colaboradores/tests/test_smoke_data_digitada.py:110`, `app/templates/chamados/partials/_js_resolver.html:122-139,230-240`
-
-5. **Atividades:** o teste exige exatamente a abertura, a sonda intermediária e uma busca com 15/12/2026, nas duas cascas. `app/colaboradores/tests/test_smoke_data_digitada.py:40-43,90-109`. A cópia contém ainda os outros 12 modos e suas conferências. Comparação integral com a versão anterior do teste [nao verificado].
-
-6. **Parte 2:** Dia a dia continua com `onchange` imediato, que substitui a seção ou a gaveta. A pendência indicada no relato procede. `app/templates/core/partials/_painel_campo_dia.html:8-9`, `app/templates/core/partials/_supervisores_script.html:735-756`
-
-**FILA — 6 itens, sem bloquear**
-
-- F1 — Construtor da parte 2. Corrigir Dia a dia e cobrir teclado real. `app/core/tests/test_smoke_supervisao_campo.py:1058`
-- F2 — Construtor. Cobrir calendário nativo seguido de Salvar nas duas cascas. `app/colaboradores/tests/test_smoke_data_digitada.py:62-65`
-- F3 — Construtor. Cobrir 31/02, ano de dois dígitos e colagem. `app/templates/core/_data_digitada.html:1-7`
-- F4 — Construtor. Conferir possível dupla busca em Atividades ao digitar e clicar diretamente em Buscar. Há submissão pelo blur e pelo botão. `app/templates/core/config/_contas_setores_atividades.html:10-12`. Duplicação efetiva [nao verificado].
-- F5 — Construtor. Após falha da projeção, repetir Enter com a mesma data pode ser suprimido por `ultimaData`, que a rotina de falha não limpa. `app/templates/core/_data_digitada.html:7`, `app/templates/colaboradores/partials/_fase_12x36.html:73-77`
-- F6 — Responsável pela obra. Pedir o print da tela relatada com início e fim, cuja identidade permanece [nao verificado].
-
-Resultado da pista aceito conforme dado fornecido. Execução independente, suíte inteira e produção [nao verificado]. [nao verificado]
-
-_8236 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8238 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

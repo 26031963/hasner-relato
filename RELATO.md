@@ -19853,6 +19853,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 03:23:28 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:b74d1501f6 (2781 car., na trilha privada)
+
 **29/12 03:07:45 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:544384af55 (600 car., na trilha privada)
 
 **29/12 03:03:31 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:8cadc477c6 (742 car., na trilha privada)
@@ -28055,3 +28057,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:16 colhido ESCOPO-POR-BASE volta_c32_sete/r.rc (03:14 rc=9): suíte da árvore de sete peças parada por mim, porque o quadro voltou da leitura com 2 pontos; o comboio c32 segue com seis
 - 03:19 DESPACHO ESCOPO-POR-BASE (03:19): volta do quadro das Contas, só os 2 pontos da leitura -> Codex construtor (construtor_t2v); o comboio c32 segue com seis peças
 - 03:20 ESCALA-BOTAO-ADMIN medida em produção, só leitura (logs/ESCALA-BOTAO-ADMIN/medida_1/saida.txt): 446 pessoas medidas, 94 acendem (limite 130); col592 acesa, 40 de 40 dias; col219 apagada, 1 de 26. A obra segue; conferência do corte refeita com o número
+- 03:23 colhido ESCOPO-POR-BASE construtor_tc5b/r.rc (03:16 rc=0): lote 5 da conta de campo entregue; junta limpo com o 4; a obra inteira dá 418 linhas de produto (teto 450) e 664 de teste (teto 550): os testes se enxugam depois de o código certo passar na pista (r_tc45)
+- 03:23 colhido ESCOPO-POR-BASE construtor_t2v/r.rc (03:22 rc=0): os 2 pontos da leitura do quadro curados, 8 linhas de produto; prova na pista (r_t2v)
+- 03:24 colhido ESCALA-BOTAO-ADMIN-2912-0305 r.rc (03:23 rc=0): conferência verde
+- 03:26 DESPACHO GESTAO-DE-CAMPO-CELULAR (03:27): tela Postos junta sobre a conta de campo (a4afe733e), pela sessão; pedido da tela Pessoa -> Codex leitura (pedido_2)
