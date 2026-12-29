@@ -1,3 +1,5 @@
+RESPONDIDA por clear_auto (08:21 29/12; o /clear chegou no meio do turno e não limpou, a sessão segue com o mesmo contexto): PAREI: ! CLEAR | espera Ronald
+
 RESPONDIDA por construtor_2 (03:41 29/12, censo fechado): PAREI: censo-GESTAO-DE-CAMPO-CELULAR | espera Codex
 
 AVISO: CLEAR devido desde 06:16
@@ -28364,3 +28366,13 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:14 DESPACHO PILHA-DA-BATIDA-RECALCULO-INLINE passo 2: roteiro da medida na sombra (pico das 07:00, TXT com conta pendente, número final) -> Codex leitura (roteiro_c39p); rodar -> sessão
 - 08:16 colhido ESMERIL-V2 construtor_img2/r.rc (08:15 rc=0): 5 linhas de produto e 68 de teste, commit f57017247
 - 08:16 ESMERIL-V2 imagem 2 (08:16): arquivo misto, junção, arquivo torto e código de conferência verdes na imagem nova; na anterior só cai o teste de versões; os 2 defeitos plantados foram pegos (prova_img2)
+- 08:18 colhido FOLGA-NO-RESOLVER-DIA construtor_5/r.rc (08:16 rc=0): o Desfazer recusa mês trancado, 6 linhas de produto e 20 de teste, commit 4efd90532; prova r_8 na VM
+- 08:18 colhido ESMERIL-V2 ensaio_partida/r.rc (08:17 rc=0): tempo parado na troca de imagem, no banco da sombra, 3 vezes cada: batida e login voltam em 1,4 a 1,5 s e as telas em 3,8 a 4,9 s, igual à imagem do ar
+- 08:18 ESMERIL-V2 prova_cruzada (08:18): token, sessão do site, senha guardada e cookie feitos na versão do ar valem na nova, e o contrário também, então a volta não derruba ninguém
+- 08:19 colhido FOLGA-NO-RESOLVER-DIA r_8/r.rc (08:18 rc=0): o Desfazer recusa mês trancado; 96 testes verdes e o defeito plantado foi pego; suíte e leitura final depois que o segundo comboio estiver no ar
+- 08:20 DESPACHO ESCOPO-POR-BASE conta de campo: 3 defeitos que os testes não pegam e o teste da ida e volta que depende da ordem -> Codex construtor (construtor_tc9), só teste, sem linha a mais
+- 08:21 RETOMA-VAGA (08:21): construtor vivo desde 08:20 (conta de campo, construtor_tc9); largadas mais duas leituras do Codex
+- 08:21 DESPACHO FOLGA-NO-RESOLVER-DIA fatia da tranca: leitura -> Codex (verif_8)
+- 08:21 DESPACHO ESMERIL-V2 bibliotecas: leitura das três imagens e dos comandos de troca -> Codex (verif_libs)
+- 08:22 colhido ESCOPO-POR-BASE r_tc8m/r.rc (08:21 rc=1): 58 defeitos da conta de campo, 1 passou verde (gravar com o direito só de ver) e o do superusuário só parecia pego; os dois e o da troca de espécie estão no construtor_tc9
+- 08:22 colhido ESCOPO-POR-BASE verif_campo/r.rc (08:22 rc=75): a leitura não abriu porque a prova fechou vermelha, como esperado; abre de novo no commit do acerto
