@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 04:39** · publicado em **29/12/2026 04:38** (UTC-3)
+> Ultima resposta processada: **29/12/2026 04:40** · publicado em **29/12/2026 04:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 04:40 · sessao 1077ae95d69c · ESCALA-BOTAO-ADMIN · construtor · origem=Code
+
+**ESCALA-BOTAO-ADMIN construída na cópia, sem commit. Certificação integral pendente.** [nao verificado]
+
+O botão ADMIN, a abertura direta da Resolver e o quadro da escala estão implementados. [Juiz da escala](escala/services/escala_descreve.py:13) · [Portas da Resolver](chamados/views_resolver.py:42).
+
+**Saldo real:** 175/200 linhas de produto e 220/220 de teste. [Inventário](/tmp/tmp.pG1uQr5LEG/inventario.txt:2). [nao verificado]
+
+### RED executado
+
+| Mutante | Troca literal plantada | Resultado |
+|---|---|---|
+| R1 | `n >= 8` → `n >= 1` | RED |
+| R2 | `> .20` → `>= .20` | RED |
+| R3 | `> 60` → `>= 60`, nas duas pontas | RED |
+| R4 | Retirar `or not cel.trabalha` | RED |
+| R5 | Retirar `or d in feriados` | RED |
+| R6 | `ini = max(ini0, e.data_inicio)` → `ini = ini0` | RED |
+| R7 | `in (None, 'intermitente')` → `in (None,)` | RED |
+
+Todos restaurados. Os quatro testes unitários passaram no ensaio isolado, e quatro mutantes adicionais de janela, pontas e moda também produziram RED. [Evidências](/tmp/tmp.pG1uQr5LEG/mutantes_conta.txt:1). [nao verificado]
+
+R8, R11, R12 e R13 produziram RED em sondas parciais. [Evidências](/tmp/tmp.pG1uQr5LEG/sondas_portas_sem_django.txt:1).
+
+**Pendências:** Django, Chromium e Node estão indisponíveis neste ambiente. R9, R10, o mutante HTMX, as consultas reais, a suíte e o portão de produção permanecem [nao verificado]. [Inventário](/tmp/tmp.pG1uQr5LEG/inventario.txt:37). [nao verificado]
+
+O relatório completo registra os mutantes, os sítios, os controles e as pendências para certificação pelo Code.
+
+**[Abrir r.md](/tmp/tmp.pG1uQr5LEG/r.md)**
 
 ## 29/12 04:39 · sessao a80f84c42999 · ESMERIL-V2 · leitura · origem=Code
 
@@ -692,129 +722,4 @@ Nas sequências abaixo, N é a nova data válida, A é a anterior. Considero ini
 
 **7.** Dispensado pela decisão b. `CLAUDE.md:272-284`
 
-## 29/12 04:11 · sessao be4a115d6768 · ESMERIL-V2 · leitura · origem=Code
-
-RESUMO: achado | altas 5, médias 7, baixas 10, fora do teto 0 | proximo: eixo 4, front e JS | onde: app/api/login_helpers.py:108
-
-**ESMERIL-V2 — Eixo 3 de 8 — Dependências**
-
-Leitura autorizada pelo item (2) do corte em `app/docs/CORTES.md:3662`. As versões instaladas e respectivas correções abaixo vêm exclusivamente do anexo x_3.
-
-## Achados
-
-| Nº | Gravidade | Arquivo:linha | O que é | O que se ganha | Dona |
-|---:|---|---|---|---|---|
-| 1 | Alta | `app/api/login_helpers.py:108-118` | **DRF 3.17.1 → 3.18.2.** O login público recebe `request.data`, expondo a leitura de JSON, os cabeçalhos de tipo de conteúdo e a negociação do Accept. O percurso interno de exploração [nao verificado]. | Corrigir consumo excessivo de CPU, escolha indevida de codec e contorno do limite de memória descritos em x_3. | sem dona |
-| 2 | Alta | `app/api/credencial.py:228-240`, `app/core/middleware.py:187-199` | **PyJWT 2.14.0 → 2.15.0.** Dois caminhos decodificam tokens externos com `verify_signature=False`. Há captura de exceções, portanto o efeito efetivo de indisponibilidade [nao verificado]. | Corrigir a leitura vulnerável anterior à verificação da assinatura. | sem dona |
-| 3 | Alta | `app/api/views.py:215-225`, `app/core/busca.py:139-196` | **Django core 5.2.14 → 5.2.20.** O login recebe cabeçalhos externos e as buscas administrativas recebem texto usado em `contains`/`icontains`, incluindo potencialmente `%`, relevante ao CVE-2026-132092. Injeção efetiva no PostgreSQL [nao verificado]. | Proteger o processamento de pedidos e corrigir as falhas do ORM. | sem dona |
-| 4 | Alta | `app/ponto/views.py:1984-2006`, `app/chamados/push_utils.py:40-47`, `app/chamados/glpi_client.py:61-114` | **urllib3 2.7.0 → 2.8.0.** GLPI consome respostas HTTP externas e o colaborador pode fornecer o endpoint de Web Push. O transporte transitivo do Web Push pela urllib3 [nao verificado]. | Corrigir consumo descontrolado de memória, travamento de respostas comprimidas e configuração TLS de proxy. | sem dona |
-| 5 | Alta | `mensageria/nucleo/whatsapp.py:55`, `mensageria/nucleo/ia.py:81`, `app/chamados/fcm_utils.py:88` | **certifi 2026.7.22 → 2026.10.18**, nos dois contêineres. As chamadas HTTPS externas ficam potencialmente expostas à cadeia certificadora comprometida indicada em x_3. Uso efetivo dessa cadeia [nao verificado]. | Retirar a confiança nos certificados afetados. | sem dona |
-| 6 | Média | `app/holerite/motor.py:87-98,126-143` | **pdfminer-six 20250506 → 20251230.** O PDF fornecido pelo DP chega à extração de texto via pdfplumber, expondo o parser ao arquivo externo. A implementação transitiva instalada [nao verificado]. | Corrigir execução de código por PDF malformado e desserialização insegura de CMap. | sem dona |
-| 7 | Média | `app/holerite/motor.py:48-53,87-98`, `app/holerite/views.py:1719-1736` | **pypdf 6.14.2 → 7.2.0.** O PDF fornecido pelo DP é aberto, tem páginas percorridas e objetos clonados, sem limite explícito de arquivo ou validação de tipo anterior ao parser nesse caminho. | Reduzir travamentos e consumo excessivo de memória e CPU. | sem dona |
-| 8 | Média | `mensageria/requirements.txt:1`, `mensageria/nucleo/views.py:83-96,121-136` | **Django mensageria 5.1.15 → 5.2.19.** Há processamento de pedidos HTTP, mas o core encaminha Content-Type fixo (`app/core/views_ia.py:37-46`). Acesso direto externo [nao verificado]. | Corrigir as falhas de processamento de cabeçalhos e demais componentes listadas em x_3. | sem dona |
-| 9 | Média | `mensageria/requirements.txt:1-5` | Cinco dependências sem versão exata. Django, psycopg e Gunicorn usam curingas; httpx e anthropic estão inteiramente soltos. | Evitar mudanças silenciosas de comportamento numa reconstrução. | sem dona |
-| 10 | Média | `app/requirements.txt:12-50`, `app/core/views_ia.py:17,42-47` | Dependências transitivas sem congelamento completo, inclusive **httpx**, importado diretamente pelo core sem declaração própria. | Tornar a reconstrução previsível e garantir a presença do cliente HTTP. | sem dona |
-| 11 | Média | `app/Dockerfile:1,30-38`, `mensageria/Dockerfile:1-4` | Imagens-base `python:3.13-slim` e `python:3.12-slim` sem digest fixo. O core também instala pacotes apt sem versões exatas. | Reproduzir a imagem e identificar quais componentes mudaram em cada rebuild. | sem dona |
-| 12 | Média | `app/templates/colaboradores/posto_form.html:5` | Google Maps carregado pelo canal `weekly`, sujeito a mudanças de versão independentes do código da casa. | Preservar a compatibilidade do cadastro de postos entre atualizações. | sem dona |
-| 13 | Baixa | `app/requirements.txt:20,27`, `app/holerite/comprovante.py:93-96,127` | **Pillow 11.0.0 → 13.0.0.** O uso encontrado gera PNG de QR e mantém campos de imagem. A abertura de fotos externas pelo Pillow [nao verificado]. O CVE-2026-137940 permanece sem correção em x_3. | Reduzir a superfície de decodificadores vulneráveis e preservar a geração de QR. | sem dona |
-| 14 | Baixa | `app/core/crypto_fields.py:5-24`, `app/api/views.py:180-193` | **cryptography 49.0.0 → 50.0.0.** A casa usa Fernet, HKDF e verificação de assinaturas. A operação vulnerável de descriptografia PKCS#7 [nao verificado]. | Retirar a falha indicada em x_3 preservando a criptografia e validação existentes. | sem dona |
-| 15 | Baixa | `app/requirements.txt:12-50`, `app/core/views_ia.py:37-47` | **aiohttp 3.14.3 → 3.14.4.** Os clientes HTTP encontrados são síncronos. Uso transitivo das partes vulneráveis [nao verificado]. | Reduzir exposição a falhas de cookies, parsers, multipart, WebSocket e alocação. | sem dona |
-| 16 | Baixa | `app/requirements.txt:12-50` | **msgpack 1.2.2 → 1.2.3.** Uso de decodificação com `strict_map_key` [nao verificado]. | Corrigir vazamento de memória da extensão instalada. | sem dona |
-| 17 | Baixa | `app/requirements.txt:12-50` | **multidict 6.8.0 → 6.9.1.** Uso das operações vulneráveis de união e subtração [nao verificado]. | Corrigir vazamento de referências. | sem dona |
-| 18 | Baixa | `app/requirements.txt:30`, `app/config/settings/saas.py:117` | **opentelemetry-api 1.44.0 → 1.45.2.** Sentry está desativado e o uso direto de `traceparent`/`tracestate` [nao verificado]. | Corrigir o processamento de cabeçalhos de rastreamento. | sem dona |
-| 19 | Baixa | `app/chamados/fcm_utils.py:11-16`, `app/api/views.py:180-193` | **pyasn1 0.6.4 → 0.6.5.** A credencial Firebase é interna e as assinaturas externas usam cryptography. Decodificação vulnerável pelo pyasn1 [nao verificado]. | Corrigir consumo quadrático de CPU. | sem dona |
-| 20 | Baixa | `app/requirements.txt:13`, `mensageria/requirements.txt:1` | **sqlparse 0.6.0 core e 0.5.5 mensageria → 0.6.1.** Importação direta e formatação de SQL externo para Python ou PHP [nao verificado]. | Corrigir os parsers e geradores vulneráveis das duas imagens. | sem dona |
-| 21 | Baixa | `app/requirements.txt:30`, `mensageria/requirements.txt:5`, `mensageria/nucleo/ia.py:79-99` | **sentry-sdk** e **anthropic** são solicitados pelos requisitos sem importação localizada. Sentry está desativado deliberadamente e a API Anthropic é chamada pelo httpx. | Reduzir dependências desnecessárias e sua superfície transitiva. | sem dona |
-| 22 | Baixa | `app/config/crons.py:326,843`, `app/requirements.txt:1-11` | Existe cuidado documentado com versões exatas, mas a busca por verificação recorrente de CVEs em crons, vigias, selos e leis não encontrou instrumento específico. Controle externo [nao verificado]. | Detectar automaticamente novas falhas entre reconstruções. | sem dona |
-
-A classificação baixa dos pacotes transitivos é provisória quanto ao uso de suas implementações instaladas, que não vieram na cópia [nao verificado].
-
-### Verificação dos caminhos de maior interesse
-
-| Entrada | Caminho efetivamente encontrado |
-|---|---|
-| Foto de batida | Os bytes recebidos são gravados diretamente em `app/ponto/registro_batida.py:460-476`, `app/api/views.py:843-853` e `app/api/views_core.py:818-828`. |
-| Foto de onboarding | Limite de 1.000 a 5.000.000 bytes depois da decodificação base64. A extensão deriva do cabeçalho declarado em `app/core/views.py:1063-1073`. |
-| Atestado e documento | Verificação dos primeiros 12 bytes para normalização do nome. Tipos desconhecidos são preservados em `app/ponto/services/ausencia.py:885-924`. Entrega por `FileResponse` ou ZIP dos originais em `app/ponto/views.py:2142-2151` e `app/ponto/services/atestados_lote.py:157-158`. |
-| PDF de holerites | Permissão `editar_folha`, recebimento do arquivo e encaminhamento ao processamento em `app/holerite/views.py:1678-1681,1719-1736`. Leitura integral no job em `app/holerite/management/commands/processar_lote_holerite.py:88-94`. |
-| Busca Django | A busca central administrativa recebe `q` em `app/core/views.py:92-108` e monta consultas em `app/core/busca.py:139-196`. Filtros de período transformam os parâmetros em inteiros e datas em `app/core/sanitiza.py:14-35` e `app/ponto/janelas.py:66-69`. |
-| DRF e tamanho | O código registra o limite Django de 2.621.440 bytes, referente aos campos que não são arquivos, em `app/api/views.py:1704-1735`. Proteção efetiva contra o contorno descrito em x_3 [nao verificado]. |
-
-### Selos e vigias existentes, considerados antes dos achados
-
-| Área | Cuidado localizado |
-|---|---|
-| Autenticação | Selos de token inválido, semântica do 401 e integridade do corpo em `app/api/tests/test_401_diz_qual.py:51`, `app/core/tests/test_401_com_dono.py:89` e `app/api/tests/test_corpo_chegou_inteiro.py:39-81`. |
-| Busca | Selos funcionais em `app/core/tests/test_contract_busca.py:66-86,119-122`. Proteção específica contra o CVE-2026-132092 [nao verificado]. |
-| PDF | Selo de dependência e parser real em `app/holerite/tests/test_selo_c1_parser_vivo.py:52-83`. Vigia do processo de lote em `app/holerite/views.py:1603-1621`. Prazo máximo de execução do parser [nao verificado]. |
-| Imagem | Admin de leitura coberto em `app/core/tests/test_admin_so_leitura.py:108-109,127-129`. Conteúdo dos anexos coberto em `app/ponto/tests/test_tipo_real_documento.py:7-19`. |
-| Rede | Selos funcionais de GLPI e push em `app/chamados/tests/test_glpi_offline.py:82-95` e `app/chamados/tests/test_push_fcm.py:159-207`. Bloqueio de rede nos testes da mensageria em `mensageria/nucleo/tests/test_sem_rede.py:17-45`. |
-| Reconstrução | Histórico do BUG 129 em `app/requirements.txt:1-11`, selo do tblib em `app/core/tests/test_contract_tblib_no_paralelo.py:35-42` e selo do pdfplumber em `app/holerite/tests/test_selo_c1_parser_vivo.py:60-83`. |
-
-### Diferenças entre solicitado e instalado
-
-- As versões declaradas de Django, DRF, Pillow, pypdf, cryptography e urllib3 no core coincidem com x_3 (`app/requirements.txt:13-33`).
-- Na mensageria, Django 5.1.15 satisfaz o curinga declarado. A correção 5.2.19 exige alterar a série solicitada (`mensageria/requirements.txt:1`).
-- Os demais pacotes vulneráveis de x_3 são dependências sem declaração direta nos dois requisitos lidos (`app/requirements.txt:12-50`, `mensageria/requirements.txt:1-5`).
-
-### Riscos de atualização
-
-| Dependência | Acoplamento encontrado |
-|---|---|
-| Django, DRF e PyJWT | `JWTComCredencial` herda de `JWTAuthentication` e modifica a semântica dos erros. O refresh herda de `TokenRefreshView`. `app/api/credencial.py:177-256`, `app/api/views.py:79-141`. |
-| Django e DRF | O código acessa atributos internos do pedido, como `_stream`, `_request` e `_read_started`. `app/api/corpo_recebido.py:45-77`. |
-| Django | Herança de `TenantMixin`, configuração de backend e middleware multi-tenant. `app/tenants/models.py:14`, `app/config/settings/saas.py:68-93`. |
-| pypdf e pdfminer | Leitura, fatiamento, escrita de páginas e extração pelo pdfplumber fixado em 0.11.7. `app/holerite/motor.py:48-53,87-98`, `app/requirements.txt:22`. |
-| Pillow | Geração de QR em PNG e campos de imagem. `app/holerite/comprovante.py:93-96,127`, `app/colaboradores/models.py:355`. |
-| cryptography | Campos criptografados próprios e verificação de assinaturas. `app/core/crypto_fields.py:32-68`, `app/api/views.py:180-193`. |
-| httpx | O runner remenda os métodos dos transportes síncrono e assíncrono. `mensageria/nucleo/runner.py:49-55`. |
-| urllib3 e certifi | Preservar comportamento de indisponibilidade do GLPI e tratamento das respostas de Web Push. `app/chamados/tests/test_glpi_offline.py:82-95`, `app/chamados/tests/test_push_fcm.py:152-175`. |
-
-A compatibilidade das novas versões com o grafo completo de dependências [nao verificado].
-
-### Bibliotecas de tela
-
-| Biblioteca | Versão | Quem carrega | Falhas conhecidas |
-|---|---|---|---|
-| Leaflet local | 1.9.4 | `app/templates/ponto/bater_ponto_v2.html:6,136` | [nao verificado] |
-| Leaflet CDN | 1.9.4 | `app/templates/chamados/fio_colaborador.html:303-304` | [nao verificado] |
-| PDF.js e worker locais | 3.11.174 | `app/templates/holerite/ver.html:62,115,176` | [nao verificado] |
-| HTMX CDN | 1.9.10 | `app/templates/base.html:19`, `app/templates/base_app.html:19` | [nao verificado] |
-| HTMX guardado para testes | 1.9.10 | `app/core/tests/test_smoke_chromium.py:59,105-107` | [nao verificado] |
-| Chart.js CDN | 4.4.0 | `app/templates/inteligencia/index.html:252` | [nao verificado] |
-| Google Maps | Canal semanal; versão exata [nao verificado] | `app/templates/colaboradores/posto_form.html:5` | [nao verificado] |
-
-As versões locais foram identificadas em `app/static/leaflet/leaflet.js:2`, `app/static/pdfjs/pdf.min.js:22`, `app/static/pdfjs/pdf.worker.min.js:22` e `app/core/tests/vendor/htmx-1.9.10.min.js:1`.
-
-O visualizador possui selo que exige o worker local (`app/holerite/tests/test_selo_ver_visualizador.py:116-122`). O anexo x_3 não contém levantamento de falhas das bibliotecas JavaScript.
-
-### Obras relacionadas consultadas
-
-| Obra | Escopo encontrado |
-|---|---|
-| `O152` — `app/docs/BACKLOG.md:1624` | Unificação da busca. |
-| `BUG-APP-SESSAO-401` — `app/docs/BACKLOG.md:1320` | Semântica da autenticação e do 401. |
-| `O19` — `app/docs/BACKLOG.md:1496` | Envio de ausência e comunicação dos erros. |
-| `UI-ANEXO-AUSENCIA` — `app/docs/BACKLOG.md:1321` | Exibição do anexo conforme conteúdo. |
-| `HJ-058` — `app/docs/BACKLOG.md:3511` | Tratamento de HEIC. |
-
-Atribuição específica da atualização das dependências vulneráveis a essas obras [nao verificado]. Por isso constam como `sem dona`.
-
-## PARA ADR
-
-- **Imagem compartilhada por execução e testes.** Coverage, Hypothesis, Ruff, Vulture, mypy, django-stubs, freezegun e tblib integram os requisitos; Chromium e Node integram a imagem que inicia Gunicorn. A decisão tem motivação documentada de manter os instrumentos de verificação disponíveis (`app/requirements.txt:12-50`, `app/Dockerfile:10-44`).
-- **Distribuição local ou CDN.** PDF.js e parte do Leaflet são locais, enquanto HTMX e Chart.js dependem de CDN. Os smokes substituem o HTMX externo por cópia local para executar sem rede (`app/core/tests/test_smoke_chromium.py:28-37,105-107`).
-- **Desativação do Sentry.** A decisão de manter captura própria de erros está explicitamente registrada em `app/config/settings/saas.py:117` e `app/config/settings/prod.py:52`.
-
-## NÃO LIDO
-
-- `docker-compose.yml` — ausente da cópia disponibilizada.
-- Implementações e metadados dos pacotes instalados — indisponíveis na cópia e no anexo x_3.
-- Limites efetivos de upload impostos pela infraestrutura de produção — indisponíveis no dado fornecido.
-- Corpo integral dos arquivos JavaScript minificados, source map e recursos binários — leitura limitada aos identificadores de versão e consumidores.
-- Histórico de CVEs das bibliotecas JavaScript e pacotes apt — ausente do x_3.
-- Compatibilidade efetiva das versões corrigidas e reprodução das vulnerabilidades — nenhuma execução ou instalação autorizada neste eixo.
-
-Nenhum arquivo criado, editado ou apagado.
-
-_8295 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8296 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
