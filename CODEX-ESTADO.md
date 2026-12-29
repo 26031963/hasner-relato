@@ -1,7 +1,73 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 15:06** · publicado em **29/12/2026 15:09** (UTC-3)
+> Ultima resposta processada: **29/12/2026 15:16** · publicado em **29/12/2026 15:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 15:16 · sessao 6079dd5f9371 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: bloqueia 6 | fila 4 | commit 982f7d24e9ff2e7f099b59fc237bd92029208671 | proximo: encerrar e voltar ao Ronald | onde: bin/runner_bancada/teste.py:950
+
+### Os sete itens de x_7 e as decisões do pedido
+
+1. **FECHADO — casos / D3.** O caso 07 disputa a vaga antes da saída do trabalho. M13 caiu em A07. `teste.py:345-366`, `defeitos_1.log:12-13`. [nao verificado]
+2. **ABERTO — descoberta / D4.** Entraram preparo, escritas externas, pausa tardia e fases distintas. Ainda há caminhos de recuperação excluídos. Bloqueio 1. `teste.py:608-715,950`. [nao verificado]
+3. **ABERTO — contagem e conferência / D5.** Melhoraram as conferências intermediárias e o destino ABERTURA_INCERTA. Restam problemas na identidade da morte e na abrangência das conferências finais. Bloqueios 1 e 2. `teste.py:171-199,225-239,942-950`. [nao verificado]
+4. **FECHADO — abertura vencida / D1.** A transação exclusiva fecha a sequência do leitor SQLite. M17 e M24 caíram pelas asserções previstas. `trabalho.py:15-44`, `teste.py:477-505`, `defeitos_1.log:16-17`, `defeitos_2.log:23-24`. [nao verificado]
+5. **FECHADO — erro do filho / D2.** O pai recolhe antes da recuperação e antes da reserva. A prova exige B ainda NOVA e sem lançamento. `orquestrador.py:300-333`, `teste.py:507-538`; M18 RED em `defeitos_2.log:17-18`. [nao verificado]
+6. **FECHADO — reinicialização normal.** O identificador da inicialização continua determinando o vencimento. Reinicialização física [nao verificado]. `orquestrador.py:71-76,244-246`.
+7. **FECHADO — grupo já recolhido.** Permanece a consulta a `poll()` antes da sinalização. M20 caiu em D7. `teste.py:200-208,553-558`, `defeitos_2.log:19-20`. [nao verificado]
+
+- **D6 ABERTO.** M01 falhou no controle verde. Bloqueio 3. `teste.py:844-848`, `defeitos_1.log:1`. [nao verificado]
+- **D7 ABERTO.** A prova do órfão passou, mas a limpeza alcança processos pela identidade ambiental herdada. Bloqueio 5. `teste.py:241-262,764-778`. [nao verificado]
+- **D8 ABERTO.** O limite de 300 saiu. Os grupos foram separados, mas a descoberta e o encerramento ainda têm lacunas. Bloqueios 1 e 6. `teste.py:895-986`. [nao verificado]
+
+### Os seis bloqueios
+
+**1. Descoberta incompleta.** Em `misto`, derrubar A após o commit da abertura. A termina SEM_FIM e B prossegue. Os pontos de B já presentes na descoberta inicial são descartados, mesmo com o estado anterior diferente. As conferências finais genéricas também deixam F5–F7 para verificações específicas de alguns cenários. `teste.py:604-606,650-655,683-715,950`. [nao verificado]
+
+**2. Contagem pode aceitar morte errada.** Uma saída antiga por SIGKILL, seguida de reutilização do PID de um filho do mesmo orquestrador, satisfaz `morte_confirmada` sem conferir o início daquele processo. O contador passa a aceitar a morte anterior. `teste.py:114-127,225-237`. Ocorrência efetiva [nao verificado]. [nao verificado]
+
+**3. M01 sem controle verde.** A prova cria deliberadamente um segundo processo de trabalho. A conferência genérica rejeita seus dois nascimentos, inclusive com uma única abertura correta. O defeito anunciado fica sem RED válido. `teste.py:174-178,432-438,844-848`, `defeitos_1.log:1`. [nao verificado]
+
+**4. Concorrência sem prova de sobreposição.** Se o primeiro orquestrador concluir enquanto o segundo aguarda execução, o grupo ainda passa. A asserção exige destinos e entradas únicas, sem testemunhar a disputa simultânea. `teste.py:468-475`. [nao verificado]
+
+**5. Limpeza pode atingir outra rodada.** `BANCADA_GRUPO` aceita valor herdado. Duas chamadas com essa mesma identidade podem ter os processos de uma atingidos pelo encerramento da outra. A limpeza consulta todos os ambientes acessíveis em `/proc`. `teste.py:25-26,241-262,981`. [nao verificado]
+
+**6. Teto incompleto.** Uma limpeza que demora além da margem de três segundos continua fora da vigilância do prazo. O laço não tem limite próprio e a conferência dos 600 segundos acontece depois dele. As duas partes também terminaram com milhares de provas pendentes. `teste.py:217-223,241-262,919,977-986`, `x_4_rodada.txt:2-3`. [nao verificado]
+
+### Os 12 casos
+
+- 01, 02, 03 e 04 passaram. `quedas_1.log:1-4`, `teste.py:274-317`. [nao verificado]
+- 05, 06, 07 e 08 passaram. `quedas_1.log:5-8`, `teste.py:319-380`. [nao verificado]
+- 09, 10, 11 e 12 passaram. `quedas_1.log:9-12`, `teste.py:382-425`. [nao verificado]
+- O defeito antigo de liberação imediata da vaga agora cai no caso 07. Os demais defeitos antigos sem mutante correspondente [nao verificado]. `teste.py:816-817`, `defeitos_1.log:12-13`. [nao verificado]
+
+### Contagem e grupos
+
+- **Descoberta inicial:** 356 pontos anunciados em cada parte. A divisão depende da lista descoberta novamente em cada chamada. Igualdade das listas completas [nao verificado]. `quedas_1.log:13-30`, `quedas_2.log:1-18`, `teste.py:925-932`. [nao verificado]
+- **FALTARAM:** 759 + 924 = **1.683 conhecidos faltantes**, com 1.684 ramos informados como não explorados. Os pontos excluídos pelo filtro do bloqueio 1 ficam fora dessa conta. `x_4_rodada.txt:2-3`, `teste.py:950-952,982-985`. [nao verificado]
+- **Dois:** OK informado, prova insuficiente pelo bloqueio 4. `teste.py:468-475`, `dois_1.log:1`. [nao verificado]
+- **Sem espaço:** OK, limite SQLite, erro 82, restauração e consumo histórico conferidos. `orquestrador.py:122-124`, `teste.py:560-596`, `sem_espaco_1.log:1`. [nao verificado]
+- **Ocupado:** OK, disputa de escrita e erro 81 conferidos. Prazo estrito de um segundo ainda sem prova. `teste.py:568-577`, `ocupado_1.log:1`. [nao verificado]
+- **Estragado:** OK nos dois modos, truncamento e alteração estrutural, erro 83 e restauração. `teste.py:581-596`, `estragado_1.log:1-2`. [nao verificado]
+
+### Defeitos, regressões e proibido
+
+- **27/28 defeitos pegos.** M02–M28 apresentaram o RED anunciado após controle verde. M01 falhou antes da mutação. `teste.py:842-875`, `defeitos_1.log:1-27`, `defeitos_2.log:1-28`. [nao verificado]
+- A prova de F4 no cenário de reuso perdeu a exigência explícita de ausência de abertura de B. O destino RECUSADA sozinho não a substitui. `teste.py:692-696`, `x_8_esta_volta.patch` [nao verificado quanto à execução desse defeito]. [nao verificado]
+- Violação operacional nova das sete regras, além das lacunas de prova descritas, [nao verificado].
+- Os bancos e fontes mutantes ficam em pastas temporárias. Há leitura dos fontes da cópia e de `/proc` fora delas. Acesso efetivo à árvore viva ou sinalização de processo alheio [nao verificado]. `teste.py:241-267,849-871`, `orquestrador.py:62-87`. [nao verificado]
+
+### Fila 4
+
+- M03 pode cair pelo vermelho antigo de B sem chegar à conferência específica de A. `teste.py:412-425`. [nao verificado]
+- M08 admite margem superior ao segundo contratado. `teste.py:573-574`. [nao verificado]
+- Um hard link preexistente numa raiz artificialmente preparada permanece sem guarda. `orquestrador.py:62-68,96-98`.
+- Ruff informou 12 ocorrências pendentes. `x_4_rodada.txt` [nao verificado independentemente].
+
+**AVISO AO RONALD —** 651 pontos contabilizados, 650 OK, duas tentativas de ponto falhas e dois estouros de teto. 12 casos passaram, 0 falharam, 0 adiados. Cinco das oito chamadas verdes. 27/28 defeitos pegos. Código 489 linhas, teste 1.000, total 1.489. **Encerrar.** `x_4_rodada.txt:1-9`, `orquestrador.py:367`, `trabalho.py:122`, `teste.py:1000`. [nao verificado]
+
+Identidade Git da cópia [nao verificado]. Nenhum teste executado nesta leitura. [nao verificado]
 
 ## 29/12 15:06 · sessao 6d581683043f · ESCOPO-POR-BASE · censo · origem=Code
 
@@ -1289,26 +1355,4 @@ RESUMO: vermelho | divergencias 1 | observacoes 4 | proximo: completar o item 4;
 - Segundo comboio efetivamente no ar, disponibilidade da vaga, bateria parada e ausência de produto apto a largar [nao verificado].
 - Existência e conteúdo do contrato e brief atualizados, da referência a2aa39ebb e dos três arquivos da bancada [nao verificado].
 
-## 29/12 12:46 · sessao fc4873313c64 · ESCOPO-POR-BASE · construtor · origem=Code
-
-Cura entregue na cópia. `evento` preserva o IP e registra `sistema:painel` com usuário vazio quando os esquemas divergem. O autor explícito continua prevalecendo. (app/core/observ.py:116-126)
-
-**Teto conferido pelo `git diff --numstat`:**
-
-| Arquivo | Adições | Remoções | Total |
-|---|---:|---:|---:|
-| app/core/observ.py | 10 | 5 | **15/16** |
-| app/tenants/test_control_plane.py | 9 | 1 | 10 |
-| app/core/tests/test_trilha_com_contexto.py | 9 | 1 | 10 |
-| **Testes** | **18** | **2** | **20/20** | [nao verificado]
-
-**RED e mutantes:**
-
-- R1: remover a comparação entre esquemas restaura a autoria indevida. (app/tenants/test_control_plane.py:40-53)
-- R2: rejeitar também o autor do próprio esquema ou sobrepor o autor explícito deve derrubar as respectivas asserções. (app/core/tests/test_trilha_com_contexto.py:63-81)
-
-Execução do RED, mutantes e suíte reservada ao Code. Resultados [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/core/observ.py::evento, testemunha=app/core/observ.py::evento, RED=R1 e R2, quem-mais-le=0, juizes novos=0, padrao=Single Source of Truth.
-
-_8431 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8432 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
