@@ -19840,6 +19840,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 00:47:12 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b2c5fb580c (5571 car., na trilha privada)
+
 **29/12 00:25:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:678702f78b (326 car., na trilha privada)
 
 **29/12 00:02:03 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:45643cd99a (1920 car., na trilha privada)
@@ -27878,3 +27880,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:33 ESCOPO-POR-BASE: a volta das contas abria uma segunda bateria na VM (o diff leva app/docs/MAPA.md) e nunca chegaria à pista; trocada às 00:33 pela suíte inteira na pista 3, com a próxima vaga; os selos dela seguem em c30/host
 - 00:33 DIA-PAPEL-UNICO-2912-0040: conferência no Codex; armados atrás dela o rastreio dos quatro dias nas duas contas, a relavra desfeita da col922, os fatos dos 91 dias, a leitura deles por competência, a sonda dos 15 dias e as duas linhas de ensaio
 - 00:39 colhido DIA-DA-BATIDA-JUIZ-UNICO c29/host/r.rc (00:38 rc=0): bateria do pouso verde, 146 selos e 168 defeitos pegos em 25daa1d40; o pouso espera o ensaio de 29/12
+- 00:42 colhido DIA-PAPEL-UNICO-2912-0040 r.rc (00:41 rc=0): conferência verde, zero divergência; das observações entraram no plano a trava dos avisos na relavra desfeita, os eventos da célula na contagem de antes e depois e, para o contrato, zero piora em cada degrau e as quatro invariantes do motor
+- 00:42 colhido DIA-DA-BATIDA-JUIZ-UNICO unico/quinze/r.rc (00:41 rc=0): dos 15 dias em que falta a entrada, 12 têm chamado aberto e 3 não têm chamado nem pergunta viva
+- 00:42 LISTA AO DP (DIA-PAPEL-UNICO item 5), dia sem a entrada e sem nada aberto: col174 em 23/09/2026 (pergunta encerrada em 28/12 como fantasma, chamado resolvido; tem 02:32, 03:24 e 05:00); col174 em 24/10/2026 (chamado resolvido, nenhuma pergunta; tem 02:32, 03:31 e 04:57); col200 em 02/11/2026 (a pessoa respondeu 22:00, a resposta foi recusada por batida vizinha, chamado resolvido; tem 02:00, 03:02 e 06:00). Falta decidir a entrada de cada um
+- 00:43 colhido CAMPO-TRES-TELAS-V2-2812-2355 r.rc (00:42 rc=0): conferência verde, zero divergência; seis observações vão ao pedido da tela Postos (recusa 404 pelo navegador comum, recorte também nos contadores e no calendário, texto livre fora do histórico, posto sem ninguém segue sem escala, testes do arquivo de exemplo, minutos da bateria)
+- 00:46 colhido ESCOPO-POR-BASE volta_c30/vez/r.rc (00:45 rc=1): o prazo de quem segurava a fila acabou sem a suíte das contas entrar; ela mesma segura agora a próxima vaga da pista 3
+- 00:47 FOLGA-NO-RESOLVER-DIA: com o código certo, 195 testes novos verdes e 4 contratos da casa vermelhos (uma consulta a mais no calendário, uma leitura escrita como gravação e dois registros de teste); acertos pedidos ao Codex em construtor_2, a prova dos 25 defeitos recomeça sobre eles
+- 00:47 DESPACHO FOLGA-NO-RESOLVER-DIA: acertos dos contratos (construtor_2) -> Codex | prova e suíte -> pistas
+- 00:48 colhido GESTAO-DE-CAMPO-CELULAR pedido_1b/r.rc (00:48 rc=0): pedido da tela Postos escrito, 187 linhas de produto e 218 de teste previstas, zero pergunta de lei
