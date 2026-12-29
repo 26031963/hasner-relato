@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 07:59** · publicado em **29/12/2026 07:59** (UTC-3)
+> Ultima resposta processada: **29/12/2026 08:01** · publicado em **29/12/2026 08:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 08:01 · sessao 71369598e0ba · FOLGA-NO-RESOLVER-DIA · verificador · origem=Code
+
+RESUMO: verde | fila 9 | commit 92f6d489e3ab31acdbaca9a5d740c943906c21c2 | proximo: acertar a classificação da fila da batida e seguir as provas | onde: app/ponto/services/espelho.py:189
+
+**1. Encaixe e contratos**
+
+- O x_3 registra somente o ajuste das contagens da Folga e nenhuma diferença no MENU. Comparação independente dos commits [nao verificado]. [nao verificado]
+- Configuração conferida: 47 consumidos e 74 declarações, contados na árvore. `app/core/configuracao_efeito.py:39-248`, `app/core/tests/test_contract_configuracao_nao_mente.py:255-258`.
+- **Censo estático executado:** A2−A1 bate em 9/9. B2−B1 declara 132 e encontra 133. Falta classificar `apuracao_sem_lavratura`, da fila da batida. `app/core/tests/test_medida_turno_do_par.py:633-635`, `app/ponto/services/espelho.py:189`.
+- Calendário tem teto 56, com consulta dos tipos fora do laço. Medição na árvore juntada [nao verificado]. Os dois juízes novos constam do mapa. `app/core/tests/test_selo_performance.py:260-262`, `app/colaboradores/services/calendario.py:1044-1053`, `app/docs/MAPA.md:218,246`.
+
+**2. Migrations**
+
+- Cadeias compatíveis: colaboradores 0059→0060→0061→0062→0063; ponto 0082→0083. `app/colaboradores/migrations/0060_empresa_data_inicio_rescisao.py:5`, `0061_contas_e_setores.py:170-173`, `0062_nome_reservado_conta.py:7-10`, `0063_conta_praca.py:6`, `app/ponto/migrations/0083_tipo_ausencia_botao_no_resolver_dia.py:5-8`.
+- Core 0019 e folha 0015 dependem de colaboradores 0059. A ordem proposta satisfaz as dependências declaradas. Aplicação efetiva isolada [nao verificado]. `app/core/migrations/0019_troca_obrigatoria_da_conta.py:42-46`, `app/folha/migrations/0015_rescisao_e_quem_saiu_no_mensal.py:74-78`.
+
+**3. Contas e permissões**
+
+- A classificação da conta conserva a autorização vigente. Justificado e Folga compartilham `regularizar_batida`. `app/colaboradores/mixins.py:334-348`, `app/colaboradores/tests/test_contas_setores_catalogo.py:78-87`, `app/ponto/views.py:3600-3605,3641-3663`.
+- Desfazer exige também `editar_ausencias`, e a abertura da lista exige `ver_ausencias`. Conta com troca obrigatória tem os POSTs recusados enquanto a sessão estiver marcada. `app/ponto/views.py:2095-2099,2217,2485,2963`, `app/core/middleware.py:13-26`. Direitos das contas reais [nao verificado].
+
+**4. TXT da rescisão**
+
+- Sim. Consome as faltas efetivamente descontáveis e as parcelas lavradas, independentemente do botão que originou o abono. A falta coberta no horizonte vigente deixa de descontar. `app/ponto/services/veredito_celula.py:649-663`, `app/folha/export.py:134-166`, `app/folha/services/rescisao_txt.py:145-206`.
+
+**5. MENU**
+
+- Aponta para `gestao_folha`, exige `ver_folha` e conserva Tela anterior em Mais. `app/templates/base.html:150-154`, `app/folha/urls.py:8`, `app/folha/views_gestao.py:31-34,271-294`.
+- A rota já prevista no primeiro pouso permite a troca sem endereço novo. Na janela de publicação, leitor exclusivo pode encontrar a guarda antiga se receber o menu novo antes da recarga. Ocorrência efetiva e comparação em produção [nao verificado]. `app/docs/CORTES.md:3357-3362`, `app/folha/views_gestao.py:31-34`, `bin/deploy.sh:297-306`.
+
+**6. Fila da batida**
+
+- O primeiro passo disponibiliza funções financeiras ainda sem consumidores nos caminhos da Folga ou do MENU. A interferência encontrada é a classificação do leitor em B2−B1. `app/ponto/registro_batida.py:171-174`, `app/ponto/services/espelho.py:152-196`.
+
+**Fila (9), com donos**
+
+1. Construtor da fila — classificar `apuracao_sem_lavratura`. `app/ponto/services/espelho.py:189`.
+2. Construtor da Folga — tranca sem TXT, na fatia seguinte autorizada pelo x_1. `app/ponto/services/ausencia.py:1314-1320`.
+3. Obra Folga — corrida da aprovação, dispensada pelo x_1. `app/ponto/services/ausencia.py:1316-1320`.
+4. Construtor da Folga — cancelamento pelo painel do Desfazer. `app/templates/ponto/ausencias.html:116-151`.
+5. Construtor da Folga — conferir acesso à lista para conta com edição sem leitura. `app/ponto/views.py:2095-2099,2217`.
+6. Construtor MENU — teste do envelope adulterado. `app/folha/views.py:150-163`.
+7. Construtor MENU — item visível ao staff sem `ver_folha`. `app/templates/base.html:126-154`, `app/folha/views_gestao.py:33-34`.
+8. Sessão — histórico, reversão isolada e comparação dos pares em produção [nao verificado].
+9. Sessão de pouso — conferir janela da guarda antiga do MENU e dos imports da Folga durante a recarga. `app/ponto/services/dia_decidido.py:26`, `bin/deploy.sh:297-306`. Ocorrência [nao verificado].
 
 ## 29/12 07:59 · sessao b44639738919 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
 
@@ -633,58 +679,4 @@ Conferência do aval verde para leitura. O anexo x_1 complementa o corte registr
 - O HEIC pendente também depende de janela de rebuild, mas pertence à O30. (`app/docs/BACKLOG.md:3511`)
 - O comboio já montado conserva sua vez. Primeiro a cópia externa, depois a permissão dos arquivos, então estas fatias com novo aval. (x_1)
 
-## 29/12 07:15 · sessao 1ed7f3af60c2 · FOLGA-NO-RESOLVER-DIA · leitura · origem=Code
-
-RESUMO: decisao (c) | mesma classe: sim | segura: pontos 1 e 2 | proximo: retirar do comboio e devolver ao autor do corte | onde: app/ponto/services/ausencia.py:1316
-
-**1. Mesma classe: sim.**
-
-- x_2: “Desfazer grava veredito em competência trancada”.
-- x_3, ponto 1: “O Desfazer pode passar com mensal aberto e tranca vigente”.
-- x_3, ponto 2: “Pode intercalar sua gravação entre o retorno favorável do juiz e `_decidir_no_ato`”.
-
-Os três achados pertencem à classe de escrita em competência protegida.
-
-**2. Ponto 1 — Trancada, sem TXT, mensal aberto**
-
-- O juiz já responde favoravelmente nessa situação, salvo holerite publicado. Sem TXT, a F6 examina o mensal individual. `app/ponto/services/fechamento.py:2079-2111`, `app/ponto/janelas.py:105-114`.
-- O defeito do juiz antecede a peça (x_4). Entretanto, o Resolver dia possui também uma consulta à tranca. Portanto, a autorização efetiva de todos os atos humanos não é necessariamente igual. `app/ponto/services/veredito_celula.py:534-539`.
-- A volta melhora a proteção do cancelamento onde o juiz veta. Na situação específica examinada, permanece o cancelamento anteriormente permitido e acrescenta-se uma escrita: o veredito `faltou` na célula, quando existe falta aprovada por baixo. `app/ponto/services/ausencia.py:1308-1326`, x_6.
-- A peça, portanto, herda a deficiência do juiz e amplia sua consequência sobre a célula.
-- Produção possui a condição de competência trancada com mensal aberto sem TXT em nove pares empresa/competência. A coincidência com os abonos candidatos não aparece na sonda. x_5.
-
-**3. Ponto 2 — Corrida**
-
-- A aprovação em lote executa `qs.update()` sem adquirir as mesmas travas do cancelamento. `app/ponto/services/fechamento.py:1647-1656`, `app/ponto/services/ausencia.py:118-145`.
-- O problema de sincronização antecede a peça nos cancelamentos e nos atos que consultam a guarda antes de escrever. Sua ocorrência em absolutamente todos os atos [nao verificado]. x_4.
-- A volta melhora a proteção antes da consulta favorável, mas permanece a janela concorrente para o cancelamento e a nova lavratura da célula. `app/ponto/services/ausencia.py:1314-1326`.
-- A classe já estava registrada no saldo da O121-GERAR-TXT-F2, atualmente encerrada. `app/docs/BACKLOG.md:1419`. Reprodução concorrente executada [nao verificado].
-
-**4. O que segura**
-
-- **Ponto 1: segura.** O corte exige impedir “gravar em competencia que nao aceita ato” (x_1). A nova lavratura fica exposta à deficiência preexistente da guarda.
-- **Ponto 2: segura.** A janela concorrente deixa sem garantia a mesma exigência do corte. Aplica-se expressamente “Duvida bloqueia”. `CLAUDE.md:171`.
-- Nenhum dos dois constitui regressão introduzida pela volta corretiva em si. Ambos são insuficiências da proteção acrescentada pela volta. x_2, x_3, x_6.
-- Dinheiro efetivamente gravado errado ou alteração de competência exportada por esses dois pontos [nao verificado]. O PRINCÍPIO também protege o cumprimento obrigatório do corte. `CLAUDE.md:166-171`.
-
-**5. Decisão (c)**
-
-O teto de uma volta acabou (x_1, x_3). Retirar a relavratura eliminaria parte obrigatória do Desfazer, prevista no item (6) do corte. Redução que preserve o Pronto e resolva os dois bloqueios dentro do teto [nao verificado].
-
-Subir como está conta como **continuar**. A lei não permite continuar dessa forma sem nova palavra do autor do corte. Estourado o teto, permite somente reduzir ou encerrar, sujeitos ao PRINCÍPIO. `CLAUDE.md:277-281`.
-
-**6. Quanto afeta hoje**
-
-- Escrita nova efetivamente alcançada: **0 pessoas, 0 dias, 0 minutos**, pois a marca ainda inexiste em produção. x_5.
-- Ponto 1: nove pares empresa/competência, somando 1.895 registros mensais abertos, entre 04 e 08/2026. x_5.
-- Exposição potencial após ativação: 192 abonos aprovados, 22 com célula justificada pelo admin, dos quais três com falta aprovada por baixo. Distribuição dos 22: setembro 4, outubro 12, novembro 6. x_5.
-- Os candidatos apresentados não coincidem com as competências trancadas apresentadas. x_5.
-- Pessoas distintas, dias e minutos do passivo preexistente e impacto efetivo da corrida [nao verificado]. A pergunta (2) permanece parcialmente respondida. `CLAUDE.md:263-269`.
-
-**7. Achado próprio da aprovação selecionada**
-
-Sim. A seleção restringe o conjunto aprovado, mas `_pulados` considera somente impedimentos dentro desse conjunto. Se nenhum selecionado for impedido, a empresa inteira pode ser trancada. `app/ponto/views.py:1302-1304`, `:1347-1358`, `:1390-1395`, x_4.
-
-A dona técnica é a porta de aprovação do Fechamento Mensal, em `app/ponto/views.py:1394`. Obra específica já registrada para esse defeito [nao verificado].
-
-_8357 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8358 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
