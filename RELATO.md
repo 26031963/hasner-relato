@@ -29114,3 +29114,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:14 MEUDIA-B: limite da medida fixado antes dela: mediana até 2 s com 66 pessoas da mesma equipe avisadas ao mesmo tempo, o pior da casa inteira; 1, 5, 12 e a equipe toda saem no relatório
 - 18:16 MEUDIA-B-UMA-VOLTA-2912-1809: a conferência das 18:15 deu vermelha por dois pontos, o filtro que pegava também pedido comum do supervisor e a ordem da volta do meio; os dois corrigidos no pedido e reconferência largada
 - 18:18 colhido MEUDIA-B-UMA-VOLTA-2912-1809 r.rc (18:18 rc=0) conferência verde sem divergência; construtor do Meu dia (b) aberto às 18:18
+- 18:27 colhido GESTAO-DE-CAMPO-CELULAR construtor_mdb/r.rc (18:25 rc=0) Meu dia (b) construído: 22 linhas de produto e 100 de teste, commit b54543be0 (refs/rescaldo/meudia-b); ruff e mypy verdes; prova com 10 defeitos na pista 3 e medida com avisos pendentes na sombra largadas às 18:27

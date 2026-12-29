@@ -1,7 +1,70 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 18:18** · publicado em **29/12/2026 18:22** (UTC-3)
+> Ultima resposta processada: **29/12/2026 18:25** · publicado em **29/12/2026 18:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 18:25 · sessao ea26cb7bea56 · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar R1 a R7 e mutantes | onde: app/chamados/services/resolver_lavrado.py:132
+
+Cura aplicada na cópia. O Meu dia reutiliza a reconciliação da Resolver e relê somente as pessoas atingidas no recorte autorizado. `app/chamados/services/resolver_lavrado.py:32-52,132-138`
+
+### Teto conferido
+
+| Arquivo | Entradas | Saídas |
+|---|---:|---:|
+| `resolver_lavrado.py` | 19 | 6 |
+| `lista_resolver_lavrada.py` | 3 | 3 |
+| `test_gestao_campo.py` | 100 | 1 |
+| **Produto** | **22/60** | |
+| **Teste** | **100/100** | | [nao verificado]
+
+Contagem medida pelo `git diff --numstat` solicitado. `git diff --check` passou. [nao verificado]
+
+### Asserção trocada
+
+- Antes, `self.assertEqual(medir(False)[0], vivos)`.
+- Depois, igualdade dos casos, nenhuma chamada à fila viva, uma chamada à fonte com a pessoa avisada, igualdade da fotografia e ausência de escritas. `app/core/tests/test_gestao_campo.py:647-656`
+
+### REDs preparados
+
+| RED | Motivo previsto da falha na base | Local |
+|---|---|---|
+| R1 | Aviso dispara leitura viva mesmo sendo interno do titular. | `test_gestao_campo.py:734` |
+| R2 | A página inteira é relida. | `test_gestao_campo.py:739` |
+| R3 | Aviso externo dispara leitura viva. | `test_gestao_campo.py:745` |
+| R4 | Vínculo cruzado não é reconciliado pelo alcance. | `test_gestao_campo.py:751` |
+| R5 | Após retirar o aviso impeditivo, o aviso pendente restante ainda dispara leitura viva. | `test_gestao_campo.py:764-769` |
+| R6 | A fonte seletiva não é utilizada. Com a cura, compara-se o custo de 1 e 20 pessoas. | `test_gestao_campo.py:682-694` |
+| R7 | A releitura seletiva com resposta restrita não ocorre. | `test_gestao_campo.py:756` |
+
+### Oito mutantes para o Code plantar
+
+Trechos literais conferidos nos respectivos arquivos. Mortes previstas [nao verificado].
+
+| Mutante | Trecho literal | Troca | RED |
+|---|---|---|---|
+| M1 — D-2 | `avisos = avisos.exclude(Q(chamado_id__in=internos.values('pk')) \| Q(pergunta_id__in=perguntas.values('pk')))` | `avisos = avisos.all()` | R1 |
+| M2 — D-3 | `alcance.intersection_update(pessoas)` | `alcance.intersection_update(alcance)` | R3 |
+| M3 — D-4 | `lidas=lidas, reler_alcance=reler_alcance, universo=universo)` | `lidas=lidas, reler_alcance=reler_alcance, universo=None)` | R2 |
+| M4 — restrição da resposta | `casos = resolver.com_resposta(casos, agora=agora, lidas=lidas, restrito=universo is not None)` | `casos = resolver.com_resposta(casos, agora=agora, lidas=lidas, restrito=False)` | R7 |
+| M5 — leitura viva restaurada | `linhas = _reconciliar(linhas, list(avisos), agora, universo=universo, pessoas=equipe)` | `linhas = _reconciliar(linhas, list(avisos), agora) if universo is None else (None if avisos.exists() else linhas)` | R2 |
+| M6 — alcance vinculado perdido | `alcance = set().union(*alcances.values())` | `alcance = avisadas` | R4 |
+| M7 — falha ignorada | `a.aviso_estado == 'falha' or a.colaborador_id is None` | `a.colaborador_id is None` | R5 |
+| M8 — consulta por pessoa | `universo = universo.filter(colaborador_id__in=alcance)` | Inserir as duas linhas abaixo antes do trecho. | R6 |
+
+Localização dos mutantes em `app/chamados/services/resolver_lavrado.py:33,44,46,49,136,138` e `app/chamados/services/lista_resolver_lavrada.py:146,153`.
+
+M8:
+
+```python
+for pk in alcance:
+    Colaborador.objects.filter(pk=pk).exists()
+```
+
+**LEI-AKITA:** origem=app/chamados/services/resolver_lavrado.py:32, testemunha=chamados.services.lista_resolver_lavrada:93, RED=R1 a R7, quem-mais-le=Resolver, juizes novos=0, padrao=Single Source of Truth
+
+Certificação da suíte, dos REDs, dos mutantes e do tempo de resposta [nao verificado]. [nao verificado]
 
 ## 29/12 18:18 · sessao 7f568a2440d5 · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
 
@@ -1221,71 +1284,4 @@ RESUMO: consumidor novo aumenta a disputa pela trava de Empresa mesmo com a chav
 - Risco: reintroduzir inversão de travas, adiamento do cartório e veto do mensal em operações disparadas pela reconciliação. Segurança dessa reversão [nao verificado]. `app/ponto/services/cartorio.py:2448-2477`, `app/ponto/services/fechamento.py:1133-1150`.
 - Se subir como está, a chave desligada mantém o financeiro da batida inline, mas o consumidor continua com as novas travas. A sombra já mostrou mediana de resposta de 2,47 para 3,81 s, sem falhas nas batidas. Impacto em produção [nao verificado]. `app/ponto/registro_batida.py:293-310`, `app/chamados/reconciliador.py:1745-1754`, `x_2_medida_2.txt:7`.
 
-## 29/12 17:02 · sessao 8daf7077534a · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | observacoes 8 | proximo: despachar amostra e estudo pelo Codex | onde: CLAUDE.md:325-338
-
-## DIVERGENCIA
-
-**D1 — Item (5), passo 2.** O aval diz «a sessão mede quanto pesa cada passada». A regra determina que a sessão principal não faz sonda nem contagem inline. A emenda cobre quem constrói. Correção mínima: «a sessão despacha a medição pelo Codex». Aplicar também aos passos 1 e 6. (x_1_aval.txt:9; CLAUDE.md:328-338)
-
-## OBSERVACAO
-
-- **O1 — Item (1), passo 1.** Amostra permitida pelo envelope único, em papel sonda, com saída raspada. A construção pode seguir independentemente dela. (.claude/skills/codex-e-agentes/SKILL.md:19; x_1_aval.txt:5)
-- **O2 — Item (2).** Grade possível. Preservar frequência, argumentos, empresas e passos. A exceção do lembrete tem fundamento no juiz de prazo. (app/config/crons.py:415-455; app/ponto/turnos.py:3587)
-- **O3 — Item (3).** O selo alcança exatamente as rotinas pretendidas, descontadas as duas exceções expressas. (app/config/crons.py:415-455,804)
-- **O4 — Item (4), passo 6.** A conferência posterior está expressamente dispensada como condição de pouso. Registrar os dois números e respeitar a tentativa única. (x_1_aval.txt:4,8) [nao verificado]
-- **O5 — Item (5).** Existe modo sem gravação. `montar_contexto_painel` e `na_fila` chamam `particionar_verbos` separadamente. `toques` e `bloqueios_para_fechar` já compartilham a partição. (app/core/management/commands/lavrar_badge_navbar.py:63-91; app/chamados/services/painel.py:230; app/chamados/services/na_fila.py:19)
-- **O6 — Passo 3.** Opus autorizado para `crons.py`, RED primeiro, cópia e documentação no mesmo commit. Teto da terceira fatia expressamente emendado. (CLAUDE.md:23-37,331; app/docs/LEIS.md:134; x_1_aval.txt:10-12)
-- **O7 — Passo 4.** Rito compatível. Acrescentar a checagem de import tardio antes da reserva da VM e respeitar o limite de 30 minutos do comboio. (app/docs/CORTES.md:2419; CLAUDE.md:150-154; .claude/skills/raias-e-pouso/SKILL.md:41-45)
-- **O8 — Passo 5.** Instalação depois do deploy, no mesmo ato do pouso. O seco deve mostrar o diff integral, que precisa conter exclusivamente as alterações autorizadas. Há precedente expresso. (app/docs/CORTES.md:2470; bin/crons.sh:18-40)
-
-## GRADE RECOMENDADA — 60 minutos
-
-Cada linha indica todos os minutos de disparo dentro de cada hora. Os dois primeiros grupos são exceções expressas. (x_1_aval.txt:6; app/config/crons.py:415-455)
-
-| Minutos | Rotinas |
-|---|---|
-| 00–59 | consumir_eventos_celula |
-| 00,05,10,15,20,25,30,35,40,45,50,55 | processar_alertas_turno |
-| 01,06,11,16,21,26,31,36,41,46,51,56 | lavrar_badge_navbar |
-| 02,07,12,17,22,27,32,37,42,47,52,57 | detectar_ausencias, escalonar_chamados_supervisao |
-| 03,08,13,18,23,28,33,38,43,48,53,58 | lavrar_perguntas_stale, lavrar_pautas |
-| 04,09,14,19,24,29,34,39,44,49,54,59 | lavrar_placar_situacional |
-| 04,14,24,34,44,54 | reconstruir_lista_resolver |
-| 08,18,28,38,48,58 | vigia_de_hora (3 processos) |
-| 12,27,42,57 | reconciliar_fantasmas |
-| 07,22,37,52 | reconciliar_chamados |
-| 03,33 | processar_alertas_avancados |
-| 02,32 | reavaliar_ausencias_lancadas (3 processos) |
-| 13,43 | fechar_chamados_ausencia |
-| 17 | alertar_chamados_sla |
-| 47 | fechar_cobranca_com_lastro |
-
-Grade conservadora: os três últimos ficam nas posições 2 e 3 porque suas durações atuais não foram fornecidas. Existem posições 4 disponíveis caso a medida autorize. (app/config/crons_duracao.json:4,30-31; bin/crons_duracao.py:9-13)
-Host preservado: acorda_code.sh a cada 5 minutos, acorda.py a cada minuto, vigia_logins.sh a cada 10, vigia_arvore.sh aos 05, lavrar_abriu_nao_bateu.sh aos 07 e fabrica_estado.py aos 25. (app/config/crons.py:335-365)
-A separação é de largada. Com 207 s, o badge iniciado no minuto 1 termina aproximadamente em 4:27 e convive com as passadas seguintes. (x_1_aval.txt:5-6)
-
-## SELO E DEPENDENCIAS
-
-- A grade enumera os 17 comandos contínuos. Todos hoje largam em 0 ou 5, exceto reconstruir_lista_resolver. Os dois horários preservados são exceções do selo. Os horários de hora em hora estão incluídos. Nenhum contínuo diário encontrado. (app/config/crons.py:415-455,804-805)
-- `CRONS.md` já omite vigia_de_hora, lavrar_pautas, consumir_eventos_celula, alertar_chamados_sla e fechar_cobranca_com_lastro. Completar a tabela no mesmo commit. (app/docs/CRONS.md:21-34)
-- A corrente mantém a espera por arquivo de fim. As rotinas alteradas declaram dependências vazias. (app/config/crons.py:415-455,804; bin/cron_run.sh:15-25)
-- O B6 compara horários diários fixos. O bloco da sombra e a ordem diária excluem o estágio contínuo. (app/config/orcamento_cron.py:67-81,98-112; app/chamados/tests/test_contract_crons.py:90,577)
-- O medidor usa a agenda instalada e trata horários recorrentes como livres. O placar deriva horários, contagens e atraso da configuração. Preferir listas explícitas de minutos. (bin/crons_duracao.py:43-64; app/config/crons.py:2501-2513; app/core/management/commands/pipeline_placar.py:19-52,124)
-
-## NAO VERIFICADO
-
-- Durações atuais dos três comandos sem medida no aval, posição de menor carga real, resultado da amostra, render, suíte, agenda instalada e resultado após 24 h. [nao verificado] [nao verificado]
-- Identidade Git da cópia e situação atual dos comboios. [nao verificado]
-
-## O QUE SEGURA O POUSO [nao verificado]
-
-- Rotina perdida, duplicada, frequência alterada ou horário fora da lista modificado. (x_1_aval.txt:13)
-- Mudança na hora do lembrete de fim de turno. (x_1_aval.txt:13)
-- Violação do selo, escopo ou teto de construção. (x_1_aval.txt:7,12-14)
-- RED sem mordida, defeito plantado sobrevivente, volta do meio, suíte ou bateria vermelha, bloqueio do verificador ou falta de APROVA-DIFF. (CLAUDE.md:150-154,175-177; x_1_aval.txt:12) [nao verificado]
-- Precedência da Resolver e do quinto comboio. (x_1_aval.txt:11)
-- Render recusado, diff seco estranho ao aval ou instalação sem check verde. (x_1_aval.txt:12; bin/crons.sh:18-40)
-
-_8486 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8487 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
