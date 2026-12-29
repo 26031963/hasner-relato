@@ -1,7 +1,55 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 02:43** · publicado em **29/12/2026 02:42** (UTC-3)
+> Ultima resposta processada: **29/12/2026 02:47** · publicado em **29/12/2026 02:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 02:47 · sessao 0b98b5559015 · FOLHA-GESTAO-ETAPA-3 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 4 | commit 11e67b18a08febf8b4e43acfec607e7572389420 | proximo: suíte inteira, bateria e leitura final | onde: app/docs/CORTES.md:2974
+
+**A1 — Testes pedidos** [nao verificado]
+
+- W3 cobre as seis situações restantes, verificando a conservação e a mudança do filtro. Preservar exclusivamente Sem escala derrubaria o teste. `app/folha/tests/test_gestao_volta1.py:137-202`
+- O desaparecimento da pessoa também está selado, inclusive lista restante, detalhe fechado e endereço canônico. `app/folha/tests/test_gestao_volta1.py:204-221`
+- W5 acrescenta 0% vermelho e ausência de cálculo, conferindo célula, detalhe e tela anterior. Alterar essas apresentações derrubaria as respectivas asserções. `app/folha/tests/test_gestao_volta1.py:231-258`
+- Execução dos defeitos plantados especificamente nesses testes [nao verificado]. [nao verificado]
+
+**B1 — Troca e reversibilidade**
+
+- Retrato e tela anterior conservam suas rotas e templates. `app/folha/urls.py:36`, `app/ponto/urls.py:29`, `app/folha/views_retrato.py:371`, `app/ponto/views.py:1207`
+- Histórico dos commits, isolamento da troca em um commit e reversão independente [nao verificado]. A cópia não contém metadados Git. [nao verificado]
+
+**B2 — Permissões**
+
+- A leitura exige `ver_folha`, inclusive fragmentos e histórico, conforme o item (7). `app/docs/CORTES.md:2974`, `app/folha/views_gestao.py:31-34,297-298,371-407`
+- Aprovar e reabrir continuam exigindo `editar_folha` e POST no servidor. Exportar pela Folha exige leitura e edição. `app/ponto/views.py:1487,1512`, `app/folha/views.py:127-133,169-175,410-424`
+- O teste com leitor exclusivo verifica ausência dos atos, recusa das portas e preservação do estado gravado. `app/folha/tests/test_gestao_folha.py:247-279`
+
+**B3 — Navegação**
+
+- O menu administrativo abre Folha com o rótulo acessível correto. A casca do colaborador permanece sem esse item. `app/templates/base.html:126-156`, `app/folha/tests/test_o48_passo6_menu_abre_o_retrato.py:179-185`
+- Mais conserva os atalhos e suas guardas. Tela anterior conserva empresa, competência e retorno. `app/folha/views_gestao.py:256-294`, `app/folha/tests/test_gestao_atalhos.py:61-87`
+- Há teste de clique no menu com leitor exclusivo e teste dos atalhos a 500 pixels nas duas cascas. `app/folha/tests/test_smoke_gestao_folha.py:613-639,941-970`
+
+**B4 — Testes vizinhos** [nao verificado]
+
+- O selo do menu conserva unicidade, rótulo, destinos proibidos e controle do próprio leitor. `app/folha/tests/test_o48_passo6_menu_abre_o_retrato.py:113-159`
+- As mudanças de expectativa de acesso correspondem ao aval. As recusas de edição e de pertencimento continuam exigidas. `app/folha/tests/test_gestao_folha.py:97-118,247-279,665-690`
+- Os testes do TXT conservam as guardas das portas antigas e a igualdade dos bytes entre as duas origens. `app/folha/tests/test_gestao_txt.py:206-254,338-380`
+
+**C1 — Identidade da pessoa**
+
+- Os seletores usam a mesma identidade publicada nas linhas. O recolhimento remove somente seu detalhe e aceita detalhe ausente. A abertura recolhe as demais pessoas. `app/templates/folha/gestao.html:67-90`, `app/templates/folha/_gestao_colunas.html:10,52`
+- R15 desloca deliberadamente o detalhe e verifica abrir B, recolher A e depois recolher B. Os seletores por posição também são proibidos pelo selo estrutural. `app/folha/tests/test_smoke_gestao_folha.py:586-589`, `app/core/tests/test_selo_js_por_posicao.py:14-23`
+
+**Fila — 4**
+
+1. **Sessão:** comprovar isolamento e reversão do commit do menu no histórico Git. [nao verificado] [nao verificado]
+2. **Construtor:** conferir destaque ativo do menu e oferta para staff sem `ver_folha`. Essa conta já recebia recusa pelo endereço anterior. `app/templates/base.html:126-156`, `app/folha/views_retrato.py:303-304`, `app/folha/views_gestao.py:33-34`
+3. **Documentação:** o manual ainda instrui procurar o ícone Fechamento. O índice da folha também conserva um link explícito para a tela anterior, cuja nomenclatura deve ser conferida. `app/templates/core/manual.html:162`, `app/templates/folha/index.html:20-24`
+4. **Construtor, testes:** ampliar R15 nas colunas para detalhe ausente, paginação e volta do navegador. O trecho acrescentado cobre a troca e o recolhimento em recorte filtrado e ordenado. `app/folha/tests/test_smoke_gestao_folha.py:586-589`
+
+**Limites:** comparação dos números em produção, execução da pista, suíte e navegador [nao verificado]. A leitura foi somente de arquivos e anexos. Não há comprovação independente da igualdade exigida para a troca em produção. [nao verificado]
 
 ## 29/12 02:43 · sessao e4eda4404fec · ESCOPO-POR-BASE · leitura · origem=Code
 
@@ -890,136 +938,4 @@ RED, escrever antes da construção e plantar literalmente os defeitos:
 
 [truncado em 20000 de 27091 caracteres]
 
-## 29/12 01:47 · sessao 3ec8ccedb328 · ESCOPO-POR-BASE · leitura · origem=Code
-
-RESUMO: achado | l1 produto 120, teste 75 | perguntas de lei: 0 | onde: app/core/tests/test_smoke_contas_setores.py:101
-
-=== PEDIDO 1
-
-PAPEL: construir  
-OBRA: ESCOPO-POR-BASE — CAMPO-CONTA-PROPRIA-2912-0030 — lote 1 de 5.  
-BASE: @H@. COPIA: @W@ (HEAD = BASE, limpa).
-
-CASO-DE-ORIGEM: em dados de teste, 29/12/2026, comp nenhuma. A pessoa A tem SUP04 e recebe CAMPO01. O banco aceita as duas ligações vivas. Recusa uma segunda interna ou uma segunda de campo. Encerrar qualquer delas conserva a outra. Os postos permanecem com seus donos. As duas ordens de bloqueio e a prova pelo login pessoal completam o caso nos lotes seguintes. `x_1_corte.txt:4-5`, `app/colaboradores/models.py:670-700`.
-
-APETITE: até **120 linhas de produto e 75 de teste**, contando exclusivamente as linhas que entram. Teto da fatia inteira de 450 e 550, respectivamente, e duas voltas depois da primeira leitura do verificador. Este lote abre primeiro. Os lotes 2 e 3 abrem juntos sobre ele. [nao verificado]
-
-ARQUIVOS:
-
-- `app/colaboradores/models.py`
-- `app/colaboradores/migrations/0063_conta_campo.py`
-- `app/colaboradores/tests/test_contas_setores_migration.py`
-- `app/colaboradores/tests/test_contas_setores_catalogo.py`
-
-leitores:
-
-- `app/colaboradores/services/estrutura.py:327-349` — contas de gestão, ligações vivas e elegibilidade para postos.
-- `app/colaboradores/services/estrutura.py:429-497` — disponibilidade, ocupação e impedimento por postos.
-- `app/colaboradores/services/desligamento.py:187-197` — ligação da pessoa durante o desligamento.
-- `app/core/views_supervisao_campo.py:69` — composição do quadro de supervisores.
-- `app/core/views_contas_setores.py:303-350` — níveis persistidos, revisão e fotografia da T2.
-- `app/colaboradores/queries.py:107-136` — projeção das concessões.
-- `app/colaboradores/mixins.py:334-348` — autoridade dos direitos vigentes.
-- `app/colaboradores/services/estrutura.py:150-164` — autoridade dos donos dos postos.
-
-escritores:
-
-- `app/colaboradores/services/estrutura.py:434-475,500-538` — abertura e encerramento dos períodos.
-- `app/colaboradores/services/contas_setores.py:265-301` — identidade e criação de conta.
-- `app/colaboradores/services/contas_setores.py:161-177,453-515` — revisão, concessões, restauração e Desfazer.
-- `app/colaboradores/migrations/0060_contas_e_setores.py:29-43,61-119` — origem do catálogo e gatilhos vigentes.
-- `app/core/portas.py:467-478` — registro dos escritores. Conservar os mesmos donos.
-
-decisoes:
-
-- D-1. Espécie. Acrescentar a `LigacaoConta` a coluna obrigatória `especie`, com valores literais `interna` e `campo`. Manter `interna` como default do modelo para os consumidores legados de ligações internas. O escritor canônico informará a espécie expressamente. A coluna não admite nulo, vazio ou terceiro valor. `app/colaboradores/models.py:670-700`, `app/colaboradores/services/estrutura.py:446,469`.
-
-- D-2. Titular por conta. Conservar integralmente `ligacao_conta_uma_pessoa_por_vez`, inclusive para contas bloqueadas. `app/colaboradores/models.py:688-689`.
-
-- D-3. Conta por pessoa. Substituir os campos da restrição `ligacao_conta_uma_conta_por_vez` por `['colaborador', 'especie']`, conservando `condition=Q(fim__isnull=True)` e o nome da restrição. Uma ligação bloqueada continua viva e ocupa a vaga da espécie. `app/colaboradores/models.py:690-691`.
-
-- D-4. Pessoa de fora. Acrescentar CHECK que admite interna com o titular permitido hoje e campo exclusivamente com `colaborador_id` preenchido. Conservar `ligacao_conta_um_titular` e a validade dos intervalos. Identificar o CHECK novo por `ligacao_conta_especie_valida`. `app/colaboradores/models.py:692-699`.
-
-- D-5. Correspondência da espécie. O gatilho de INSERT e UPDATE de `LigacaoConta` verifica a identidade em `ContaEquipe`: setor CAMPO implica `campo`; DP, SUP, GER, TI ou ausência de classificação implicam `interna`. Divergência produz `IntegrityError`, SQLSTATE `23514`, com a mensagem **“Espécie da ligação incompatível com o setor da conta.”** `app/colaboradores/models.py:751-764`, `app/colaboradores/migrations/0060_contas_e_setores.py:49-87`.
-
-- D-6. Correspondência no sentido inverso. INSERT e DELETE de `ContaEquipe` verificam todas as ligações do usuário, inclusive as encerradas. Recusar identidade CAMPO sobre períodos internos e retirada de identidade CAMPO que tenha períodos de campo. Usar a mensagem da D-5. Conservar o gatilho `conta_fixa`, inclusive **“identidade da conta fixa”** e **“conta com cobertura histórica”**. `app/colaboradores/migrations/0060_contas_e_setores.py:101-119`.
-
-- D-7. Serialização. Os dois sentidos da conferência usam a mesma linha de `auth_user`, com `FOR NO KEY UPDATE`, antes de consultar a identidade ou as ligações. Se um UPDATE envolver dois usuários, travá-los por PK crescente. Os gatilhos fazem a conferência depois da aquisição da trava, sem adquirir travas adicionais de ligações depois de travar usuários. A restrição parcial do banco decide a concorrência entre contas distintas da mesma espécie. `app/colaboradores/services/estrutura.py:379-414,434-455,500-515`.
-
-- D-8. Migration de ida. Criar exclusivamente a 0063, dependente de `0062_conta_praca`. Adicionar a coluna, preencher os períodos existentes como internos, trocar a restrição e instalar as conferências. Preservar IDs, titulares, nomes externos, datas e períodos. Para uma reida posterior à reversão, recuperar a espécie das identidades CAMPO eventualmente já existentes pelo setor persistido. Nenhuma identidade será criada pela migration. `app/colaboradores/migrations/0062_conta_praca.py:5-6`, `app/colaboradores/services/contas_setores.py:69-74,265-301`.
-
-- D-9. Padrão de fábrica. Fixar Minha equipe em `nada` para SUP e GER. Fixar todos os módulos de CAMPO, exceto `minha_equipe`, em `nada`. Minha equipe conserva `faz` no Campo. Conservar as 70 células, os 14 módulos, seus donos e sua condição de empréstimo. `app/colaboradores/migrations/0060_contas_e_setores.py:10-25,33-43`.
-
-- D-10. Configuração atual. Aplicar `nada` também aos níveis atuais das células afetadas pela D-9, incluindo concessões indevidas eventualmente existentes para Campo. Conservar as demais células e os empréstimos internos permitidos. `app/colaboradores/models.py:734-747`, `app/colaboradores/services/contas_setores.py:453-493`.
-
-- D-11. Fotografia e trava do catálogo. Guardar os dois níveis anteriores de cada célula afetada em fotografia persistente, exclusiva da migration e disponível para a volta em outro processo. Sob a linha de `RevisaoContas` e a trava da tabela de concessões, desativar exclusivamente `concessao_fixa`, atualizar a fábrica e o atual, e reativá-lo na mesma transação. `app/colaboradores/migrations/0060_contas_e_setores.py:61-87`, `app/colaboradores/services/contas_setores.py:31-36,161-177`.
-
-- D-12. Revisão. Incrementar `RevisaoContas.revisao` na ida. Uma fotografia auditada de antes da 0063 deve cair na recusa existente **“O quadro mudou desde este ato. Por favor, atualize a tela.”** A volta também incrementa a revisão para impedir que uma fotografia aposentada volte a valer. `app/colaboradores/services/contas_setores.py:496-515`.
-
-- D-13. Migration de volta. Reverter atomicamente os níveis pela fotografia, os gatilhos novos, a coluna e a restrição alterada. Restaurar a unicidade anterior por colaborador. Se houver duas ligações vivas da mesma pessoa, a volta recusa por `ligacao_conta_uma_conta_por_vez`, deixando íntegra a 0063. Nenhuma ligação pode ser encerrada automaticamente para permitir a reversão. `app/colaboradores/models.py:688-700`.
-
-- D-14. Postos. Nenhuma operação da 0063 grava `Posto` ou `PostoSupervisor`. Comparar os pares ordenados de posto e dono, incluindo postos soltos, pela função vigente antes e depois da ida e da volta. `app/colaboradores/services/estrutura.py:150-164`.
-
-- D-15. Direitos. Preservar os usuários, grupos, permissões, respectivas associações e respostas dos direitos internos, ressalvado exclusivamente `gestao_campo`, cuja resposta será alterada no lote 3. `app/colaboradores/mixins.py:334-348`, `app/colaboradores/tests/test_contas_setores_catalogo.py:70-146`.
-
-- D-16. Selos existentes. Atualizar as cinco entradas do catálogo de fábrica e a revisão inicial no R4. O caso R1 conserva a prova dos direitos de uma conta interna, usando classificação SUP. O R6 continua provando as travas anteriores. `app/colaboradores/tests/test_contas_setores_catalogo.py:37-51,70-96,153-233`.
-
-- D-17. Testes de migration. Conservar os percursos antigos e corrigir o cleanup do R13 para a folha final 0063. Usar os modelos históricos no trecho executado contra o schema 0062. `app/colaboradores/tests/test_contas_setores_migration.py:13-28`, `app/colaboradores/tests/test_contas_setores_catalogo.py:381-431`.
-
-- D-18. Encaixe com o lote 5. Retirar do catálogo de portas somente o caso referente à função `views_supervisao_campo.busca`, quando sua retirada contratada entrar na junção. Conservar as demais provas de direitos. `app/colaboradores/tests/test_contas_setores_catalogo.py:251-279`.
-
-RED:
-
-| RED nomeado | Caso e defeito literal a plantar |
-|---|---|
-| R1 — `test_especies_no_banco` — independência | A mesma pessoa recebe interna e campo, encerra uma e conserva a outra; recusa duas internas e duas de campo. Mutante 1: `fields=['colaborador', 'especie']` → `fields=['colaborador']`. Mutante 2: `fields=['colaborador', 'especie']` → `fields=['colaborador', 'especie', 'usuario']`. |
-| R2 — `test_duas_atribuicoes_concorrentes` | Duas conexões, mesma pessoa, mesma espécie, usuários diferentes. Enquanto a primeira transação está aberta, a segunda tenta inserir. Uma única gravação deve vencer. Mutante: retirar a `UniqueConstraint` e deixar exclusivamente a conferência por `exists()` antes do INSERT. |
-| R3 — `test_especies_no_banco` — integridade | Recusar espécie incompatível, terceiro valor, nulo, campo com titular externo e identidade CAMPO sobre ligação interna histórica. Mutante: `NEW.especie <> especie_conta` → `FALSE`. No sentido inverso, retirar a conferência das ligações no gatilho de `ContaEquipe`. |
-| R4 — `test_0063_ida_volta_ida` — postos | Criar posto com dono e posto solto antes da 0063. Comparar todos os pares posto/dono. Mutante: inserir `PostoSupervisor.objects.filter(ativo=True).update(ativo=False)` na migration de teste. | [nao verificado]
-| R5 — `test_0063_ida_volta_ida` — fábrica e revisão | Níveis anteriores diferentes da fábrica, inclusive empréstimo interno permitido. Conferir a fábrica nova, o atual novo, a fotografia restaurada e a revisão incrementada. Mutantes: restaurar `nivel_atual = nivel_fabrica` na volta; retirar o incremento da revisão na ida; omitir a reativação de `concessao_fixa`. |
-| R6 — `test_0063_ida_volta_ida` — reversão recusada | Após criar duas ligações vivas de espécies distintas, tentar voltar à 0062. Conferir a recusa e a integridade do schema e dos dados. Mutante: omitir a recriação da unicidade antiga na volta. |
-| R7 — `test_0063_ida_volta_ida` — guarda dos direitos internos | Fotografar usuários, grupos, permissões, associações e respostas legadas cabíveis. Mutante: acrescentar à migration `Group.permissions.through.objects.all().delete()`. |
-
-Os REDs aproveitam `app/colaboradores/tests/test_contas_setores_catalogo.py:70-96,153-233,381-431` e `app/colaboradores/tests/test_contas_setores_migration.py:13-48`. A prova concorrente precisa de conexões distintas e espera observável no banco, seguindo o padrão de `app/colaboradores/tests/test_ligacao_conta.py:401-442`. Agrupar as verificações para respeitar as 75 linhas.
-
-GUARDA:
-
-- Os RED R1/R2 seguram a independência das espécies e a concorrência. R4 segura os donos dos postos no pouso. R7 segura os direitos internos. `x_1_corte.txt:13-14`. [nao verificado]
-- O lote 2 recebe `LigacaoConta.especie` e conserva `ligacoes_vivas(linhas=None)`, `travar_ligacoes(pessoas_ids)` e `motivos_para_receber_postos(pessoas, *, ligacoes=None, restaurando=False)`. Espera-se dele `pessoas_livres_para_conta(especie)`, `ligar_conta(usuario_id, colaborador_id, *, ator, agora, aceitar_preparacao=False)` e `ligar_externo(usuario_id, nome, *, ator, agora, aceitar_preparacao=False)`. `app/colaboradores/services/estrutura.py:336-475`.
-- O lote 2 entrega ainda `motivo_para_desligar_conta(ligacao)`, `atos_da_conta(ator, usuario)`, `criar_conta(setor_codigo, pracas_ids, *, ator, revisao)`, `atos_da_concessao(concessao)` e `desfazer_quadro(ato_id, *, ator, fotografia=None, revisao)`. Impede recriar os níveis proibidos e cobra a validade da fotografia. Campo bloqueada conserva os postos. Liberar ou trocar seu titular com postos recebe recusa. Interna fica livre desse impedimento. `app/colaboradores/services/estrutura.py:492-515`, `app/colaboradores/services/contas_setores.py:180,285,428,496`.
-- O desligamento do lote 2 relê as duas ligações, trava os usuários por PK e bloqueia ambas dentro da transação existente. Falha da segunda trilha desfaz o ato inteiro. Conservar a ordem vigente: revisão quando cabível, colaboradores, postos quando houver, ligações por PK e usuários por PK, respeitando os caminhos existentes de cada escritor. `app/colaboradores/services/desligamento.py:187-197,245`, `app/colaboradores/services/contas_setores.py:243-263`, `app/colaboradores/services/estrutura.py:212-235`.
-- O lote 3 entrega `tem_acao(user, *acoes)` com a resposta de `gestao_campo` pela ligação viva de espécie campo e conta ativa. Superusuário conserva a resposta vigente. Nenhuma permissão será gravada ou apagada. `app/colaboradores/mixins.py:334-348`.
-- O lote 4 consome `_fotografia(*, comparar=False)`, `_colunas(linhas, setores, quadro)` e `_contexto_modulo(request, alvo, foto)` com o catálogo corrigido. Marca obrigatória **“Só no celular”**. Campo fica fora da comparação e da tabela da virada. `app/core/views_contas_setores.py:303-357`, `x_1_corte.txt:9`.
-- O lote 5 consome `supervisores(linhas, *, com_equipe=False)`, `por_postos_supervisor(vistos, supervisor_id, *, ator, tambem_travar=())` e `desfazer_supervisao(ato, *, ator)`. Os avisos são **“Sem acesso de campo”**, **“Acesso bloqueado”** e **“O acesso de campo se dá em Contas e setores.”** O ato chama-se **“Soltar”**. Desfazer relê a conta de campo ativa. Histórico por pessoa conserva o código de cada conta. `app/core/views_supervisao_campo.py:69,203-249`, `app/colaboradores/services/estrutura.py:168-244`, `x_1_corte.txt:8`.
-- A sessão registra a ENTRADA-DE-OBRA no RELATO, impacto autorizado 0 colabs, 0 min, comp nenhuma. Registra no BACKLOG a futura entrada pelo código CAMPO no aplicativo. Conserva os pousos separados e a ordem das três telas do celular. `CLAUDE.md:255-280`, `x_1_corte.txt:3,7,10,15`.
-- A sonda fornecida informa uma ligação, 216 postos ativos, cinco postos com dono, um dono distinto, um login pessoal com direito direto e dez superusuários ativos. Conferir os mesmos pares de posto e dono na sonda de pouso. Se o teste pessoal passar por superusuário, o AVISO explicitará que ele não prova a conta de campo. `x_6_producao.txt:3-8`, `x_1_corte.txt:7,17`. [nao verificado]
-
-PROIBIDO: mudar o que qualquer conta interna pode, fora `gestao_campo`; apagar ligação ou posto; converter espécies; atribuir Campo a pessoa de fora; dar conta de campo a alguém pela sessão; redefinir, exigir, promover, cobrir ou emprestar Campo; ativar a virada; build nova do aplicativo; juiz novo; motor, batida ou folha. Proibido tocar arquivo fora da lista fechada, alterar migrations anteriores, enfraquecer gatilhos, criar escrita paralela, rodar suíte, migrate, contêiner, pista, sombra ou produção pelo construtor. Import novo dentro de função somente se o nome já existir no módulo vigente. Nome novo entra no topo. `x_1_corte.txt:5-6,16`, `CLAUDE.md:26-34`, `.claude/skills/codex-e-agentes/SKILL.md:22-32`.
-
-ENTREGA:
-
-Primeira linha do retorno:
-
-`RESUMO: verde|achado | produto N de 120, teste N de 75 | proximo: <passo> | onde: arquivo:linha` [nao verificado]
-
-Depois, cada decisão com seu arquivo:linha, os RED com defeito literal e resultado esperado, os testes antigos ajustados, a contagem das linhas acrescentadas e os vizinhos que precisam de alteração. [nao verificado]
-
-A sessão executa RED-CERTO, mutantes, ida/volta/ida, suíte inteira, bateria, verificador e opus final com APROVA-DIFF. Há um único pouso da fatia inteira. `CLAUDE.md:21-22,176-188`, `x_1_corte.txt:13-17`. [nao verificado]
-
-LEI-AKITA: origem=app/colaboradores/models.py:670-700 e app/colaboradores/migrations/0060_contas_e_setores.py:29-119, testemunha=integridade do banco e catálogo persistido, RED=R1-R7, quem-mais-le=estrutura, desligamento, tem_acao, Contas e setores e Gestão de campo, juizes novos=0, padrao=Single Source of Truth
-
-perguntas de lei: 0
-
-=== FIM
-
-- Lote 2: ajustar também a expectativa antiga de Minha equipe em `app/colaboradores/tests/test_contas_setores_quadro.py:251`.
-- Lote 3: a mudança de fonte permanece exclusivamente em `app/colaboradores/mixins.py:334`.
-- Lote 4: atualizar os selos do catálogo anterior em `app/core/tests/test_contas_setores_sombra.py:231-237,296-305`.
-- Lote 5: combinar a retirada de `busca` com o ajuste D-18, `app/core/views_supervisao_campo.py:150`.
-- **Fora dos cinco lotes:** o smoke antigo cobra cinco módulos em Vê e Minha equipe em SUP. Precisa de dono e orçamento pela sessão. `app/core/tests/test_smoke_contas_setores.py:101-110`.
-- **Fora dos cinco lotes:** o teste histórico externo consulta a lista de contas cujo leitor será retirado pelo lote 5. `app/core/tests/test_painel_campo_externo.py:45`.
-- A árvore desmente a ressalva de x_2, seção 7: a T2 já apresenta Desfazer e o despacha ao escritor. `app/templates/core/config/_contas_setores_setores.html:11-17`, `app/core/views_contas_setores.py:538`, `app/colaboradores/services/contas_setores.py:496-515`.
-- A referência de x_5 a `app/docs/CORTES.md:3517-3526` está ausente nesta cópia, que termina na linha 3185.
-- Cabimento efetivo, execução dos RED, duração das travas, níveis atuais em produção e hash Git do arquivo exportado [nao verificado]. Os números do cabeçalho são os tetos autorizados.
-
-_8225 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8226 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
