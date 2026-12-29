@@ -2,7 +2,7 @@ RESPONDIDA por clear_auto (08:21 29/12; o /clear chegou no meio do turno e não 
 
 RESPONDIDA por construtor_2 (03:41 29/12, censo fechado): PAREI: censo-GESTAO-DE-CAMPO-CELULAR | espera Codex
 
-AVISO: CLEAR devido desde 06:16
+AVISO: CLEAR devido desde 09:12
 
 RESPONDIDA por ESMERIL-NA-RUA-2912-0745 (07:42 29/12, corte Ronald, opção (A), sobe como está): PAREI: ! FOLGA-NO-RESOLVER-DIA o Desfazer do botão de folga | espera Ronald, só esta obra; o comboio das 09:20 segue com as outras cinco peças -- (07:24 29/12) o botão está pronto e provado, mas a única volta já foi usada e a releitura achou dois buracos no Desfazer. (1) Mês que o admin trancou sem TXT gerado e com a conta da pessoa ainda aberta: o Desfazer passa e grava a falta de volta. Hoje isso existe em 9 meses de empresa, todos de 04 a 08/2026; de setembro em diante, nenhum. Dos 22 dias com abono dado à mão, nenhum cai num desses meses. (2) Alguém aprova o mês no mesmo segundo em que outro desfaz: hoje todo cancelamento de ausência já tem essa mesma brecha.
    (A) recomendo: sobe como está no comboio seguinte e os dois pontos vão para a lista, porque o botão não piora o que já existe no ar e nenhum caso existe hoje. (B) mais uma volta, só para o Desfazer recusar mês trancado: até 10 linhas de produto e 20 de teste. (C) sobe sem o Desfazer, que volta depois. Prova: logs/FOLGA-NO-RESOLVER-DIA/laco_1/r.md e x_5_medida_em_producao.txt
@@ -28416,3 +28416,14 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 09:04 colhido PILHA-DA-BATIDA-RECALCULO-INLINE mede_c40/r.rc (09:04 rc=1): a medida caiu por instrumento: o jeito do segundo comboio com RuntimeError sem causa impressa e o da chave ligada no prazo de 400 s; o código novo com a chave desligada fechou limpo duas vezes; nada sobrou no banco; mede_c40b com prazo maior e a causa impressa
 - 09:07 A prova da folga (r_7) rodava a suíte inteira por engano desde 08:03: a lista de vizinhos era uma linha só e o filtro a esvaziou; trabalho cancelado e a parte que faltava refeita com 41 vizinhos, 4 de navegador e os 4 defeitos
 - 09:09 colhido FOLGA-NO-RESOLVER-DIA verif_9/r.rc (09:07 rc=0): releitura da volta da tranca verde, sem selo vizinho caindo; a leitura final nova abre com o resultado da suíte do terceiro comboio
+- 09:09 colhido ESCOPO-POR-BASE verif_tc10/r.rc (09:08 rc=0): conta de campo, segunda leitura: bloqueia 1, fila 3, o mesmo ponto da sessão por outro caminho (token pedido com a migration desfeita)
+- 09:09 LACO ESCOPO-POR-BASE conta de campo: mesmo arquivo e contagem que não caiu; laco_campo_1 no Codex decide antes de construtor novo
+- 09:09 colhido PILHA-DA-BATIDA-RECALCULO-INLINE mede_diag/r.rc (09:08 rc=1): o jeito do segundo comboio morre sem erro do Python; investigar memória do contêiner de ensaio
+- 09:10 colhido PILHA-DA-BATIDA-RECALCULO-INLINE mede_diag/r.rc (09:09 rc=75): a segunda rodada de diagnóstico não cabe antes da bateria das 09:20; roda depois dela
+- 09:13 Limpeza pela LIMPEZA-3-ORIGEM: onze cópias antigas dos comboios c34 a c39 removidas, todas limpas, com ref guardada, sem processo e sem lançador que as cite
+- 09:13 DESPACHO ESCOPO-POR-BASE arquivos: censo de leitores, escritores e testes no Codex (arq_censo), abre depois do primeiro comboio no ar
+- 09:14 colhido FOLGA-NO-RESOLVER-DIA r_7/r.rc (09:14 rc=0): folga na árvore do segundo comboio provada, vizinhos, contratos, navegador e os 4 defeitos do Desfazer; leitura final aberta
+- 09:14 colhido ESCOPO-POR-BASE laco_campo_1/r.rc (09:14 rc=0): DECIDIDO PELA LEI CLAUDE.md PRINCIPIO (dúvida bloqueia): volta 2, a última do teto | a recusa vai para a recuperação do usuário da sessão | contestável
+- 09:14 DESPACHO ESCOPO-POR-BASE conta de campo volta 2: construtor_tc11 -> Codex | leitura final da folga e da tranca -> opus
+- 09:16 ESCOPO-POR-BASE construtor_tc11 (volta 2 da conta de campo) largou por engano às 09:15 e foi parado em segundos, antes de escrever; a cópia 091538 fica, sem uso; relançado atrás da bateria do primeiro comboio
+- 09:18 FOLGA-NO-RESOLVER-DIA tranca no Desfazer: leitura final nova APROVADA na árvore 0c33946e2, um erro bobo curado (selo sem o leitor declarado); fila sem vez: tranca no mesmo segundo do Desfazer e teste próprio para dia 21 e transferência

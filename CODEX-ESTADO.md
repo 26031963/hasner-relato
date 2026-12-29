@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 09:08** · publicado em **29/12/2026 09:08** (UTC-3)
+> Ultima resposta processada: **29/12/2026 09:14** · publicado em **29/12/2026 09:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 09:14 · sessao 4e2fe6300d7f · ESCOPO-POR-BASE · leitura · origem=Code
+
+RESUMO: mesma classe sim | decisao: volta | bloqueia 1 | fila 3 | onde: app/core/middleware.py:11
+
+1. **Mesma classe.** x_2 diz “Conta Campo com sessão anterior consegue entrar no site”. x_3 diz “A sessão pode renascer entre a migration e a recarga”. Ambos tratam da aceitação de sessão de conta Campo.
+
+2. **Impacto.** Hoje, 0 contas e 0 colaboradores. No instante do pouso, também 0, pois nenhuma conta Campo nasce automaticamente. Após criações manuais, quantidade [nao verificado]. Zero minutos de folha e nenhuma competência afetada (x_5_fatos.txt:1,6; x_1_corte.txt:3,8; CLAUDE.md:250-269). [nao verificado]
+
+3. **Produtor.** A sequência literal de x_3 exige:
+   - Criar Campo, ato permitido após o pouso (app/colaboradores/services/contas_setores.py:315-330).
+   - Desfazer a migration manualmente, sem porta de tela ou cron (x_5_fatos.txt:4-5).
+   - Voltar o código, habilitar a conta, dar senha, entrar e emitir token, usando as portas antigas (x_4; app/core/admin.py:163-229).
+   - Reaplicar a migration e consumir o token antes da recarga, em 120 segundos (bin/deploy.sh:294-305; app/core/models.py:398).
+   - Há, porém, outra possibilidade: a volta normal conserva a migration aplicada. O código anterior pode habilitar uma Campo já criada, e a volta ao código novo pode conservar sua sessão sem repetir o UPDATE. Reprodução [nao verificado] (x_5_fatos.txt:4; x_4; app/colaboradores/migrations/0064_conta_campo.py:98-105).
+
+4. **DECIDIDO PELA LEI CLAUDE.md:169-171: volta | contestável.** A reversão manual isoladamente iria para a fila. A possibilidade pela volta normal impede demonstrar ausência de produtor. Cabe no teto, com 27 linhas de produto disponíveis e uma volta (x_5_fatos.txt:3).
+   - Cura proposta em até 10 linhas: na recuperação do usuário da sessão pelo backend Django, aplicar `exclude(conta_de_campo(filtro=True))` à consulta já existente e encaminhar as sessões do backend antigo ao mesmo leitor. Preserva uma única consulta e recusa qualquer sessão Campo (app/colaboradores/mixins.py:340-345; app/config/settings/base.py:60-61). Implementação e prova [nao verificado].
+   - A guarda atual lê a marca de troca obrigatória e libera `/hora/`. A marca é gravada na entrada pelo signal. Acrescentar apenas outra marca deixaria descobertas sessões nascidas pelo código anterior (app/core/middleware.py:11-15; app/core/signals.py:75-88).
+
+5. **Segundo item da fila.** Mesma dúvida sobre a reversão normal. O UPDATE conserva os privilégios apontados, e o desligamento preserva superusuários. Mantenho o saneamento na fila, conforme os bloqueios expressos no corte. (app/colaboradores/migrations/0064_conta_campo.py:100-104; app/core/credenciais.py:422-435; x_1_corte.txt:14).
 
 ## 29/12 09:08 · sessao ebb9612f12f7 · ESCOPO-POR-BASE · verificador · origem=Code
 
@@ -1116,13 +1137,4 @@ Preparar chave reversível para desativar a nova casca offline, servir versão c
 
 **Motivo da recomendação:** 43 pessoas dependem do site, sem alternativa de uso demonstrada no período. Há falhas concretas de perda silenciosa e um 500 observado. Dado raspado, linhas 12–67; app/static/pwa.js:166–179.
 
-## 29/12 07:56 · sessao b354a685171f · - · - · origem=Ronald (tmux)
-
-- O maior posto teve 10 pessoas identificadas em 28/12. Sete origens diferentes tiveram mais de uma pessoa no mesmo dia, somando 18 pares origem-dia. Sucessos do aplicativo sem carimbo ficam fora da contagem. Fonte: x_3.
-- Oito pares origem-dia tiveram sucesso em hora posterior à recusa. Outros 17 coincidiram na mesma hora, sem ordem demonstrável. Identidade da conta recusada [nao medido]. Fonte: x_3.
-- A origem com 29 recusas em 28/12 teve sete entradas de quatro pessoas após as 13h. Um limite diário de 20 prenderia essas quatro pessoas e possivelmente uma quinta. Fonte: x_3.
-- Site apresenta mensagem e dica, HTTP 200. app/core/views.py:77-81; app/templates/login.html:122-126.
-- Aplicativo deve receber 401 com `erro_codigo`, `erro_msg`, `erro_dica` e `erro`, conforme app/api/views_core.py:197-211 e app/api/views.py:217-231. O tratamento efetivo pelo aplicativo atual [nao verificado]. O precedente Android com 403 mostrava credenciais inválidas. app/api/tests/test_api_login.py:98-102.
-- A trilha atual de sucesso registra o identificador de login na descrição. Substituir por identificação interna e descrição neutra no futuro contrato. app/core/views.py:73-74.
-
-_8372 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8373 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
