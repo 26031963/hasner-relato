@@ -19911,6 +19911,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 10:33:18 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2600e25f93 (270 car., na trilha privada)
+
 **29/12 10:09:05 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:724bc3515a (2496 car., na trilha privada)
 
 **29/12 09:58:23 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fc1e5fc9bc (1246 car., na trilha privada)
@@ -28527,3 +28529,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:27 colhido CENTRAL-DE-ACAO-LISTA-F4 tempo_no_ar/r.rc (10:26 rc=0): produção, clique sem decisão nova 1,79 s de mediana e 2,38 s no pior; nenhuma decisão real em 4 minutos e meio, o tempo depois da decisão segue por medir
 - 10:28 DESPACHO ESMERIL-V2 leitura final da cópia do banco -> opus; a prova foi refeita em arquivo: 14 conferências e 13 defeitos pegos (ESMERIL-V2/prova_copia)
 - 10:28 colhido ESCOPO-POR-BASE volta_c39f/r.rc (10:27 rc=0): suíte inteira do segundo comboio VERDE na árvore das oito peças, 23354 testes em 1521.217 s; a bateria larga quando a máquina ficar livre, e a suíte do terceiro comboio já corre
+- 10:30 DESPACHO GESTAO-DE-CAMPO-CELULAR (10:30), volta única do Meu dia -> Codex construtor (construtor_md4), quando a bateria soltar a máquina: a leitura deixou na lista que a data de um caso do próprio supervisor podia vir de pergunta interna; conferi no código e é a mesma classe que segurou a Pessoa, então vira cura e não lista. Saldo zero de linhas, o Meu dia está no teto (230 e 210)
+- 10:30 ERRO MEU, sem efeito em código: gravei por cima de três arquivos da pasta fechada GESTAO-DE-CAMPO-CELULAR/construtor_3c; refeitos e anotados em LEIA.txt, o resultado dela não foi tocado
+- 10:30 LISTAS em dia: três itens das telas do celular e dois do inventário da sombra gravados nas listas de pendências das duas obras
+- 10:31 DESPACHO ESMERIL-V2, PROVA-NA-MEMORIA e TXT-RESCISAO-DOMINIO: um comboio só de instrumento (c41) atrás do terceiro, com uma suíte e uma bateria e um merge por peça: a cópia do banco 5d3fed24e, a prova na memória 6d48f26cb e a remissão da rescisão 538cd5413; as leituras finais -> opus, a suíte volta_c41 armada no lugar da volta_copia. PRE-APROVADO (a): volta_copia retirada antes de começar
+- 10:32 ESMERIL-V2, cópia do banco: leitura final APROVADA na árvore 945560e1 (final/laudo_copia.md); três observações, uma já corrigida na mensagem e duas na lista. Quarto comboio (c41) armado: bateria e pouso esperam o terceiro no ar, a suíte e as outras duas leituras finais
+- 10:34 colhido PILHA-DA-BATIDA-RECALCULO-INLINE mede_diag3/r.rc (10:33 rc=1): a chamada errada do roteiro sumiu; a rodada curta caiu por ter pulado a baixa do estoque, e o consumidor ficou preso em um lote só. Na medida inteira o estoque baixa antes; ela agora para na primeira rodada que cair, para não gastar uma hora à toa (mede_c40b, depois da bateria)
