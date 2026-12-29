@@ -1,7 +1,120 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 04:33** · publicado em **29/12/2026 04:33** (UTC-3)
+> Ultima resposta processada: **29/12/2026 04:39** · publicado em **29/12/2026 04:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 04:39 · sessao a80f84c42999 · ESMERIL-V2 · leitura · origem=Code
+
+RESUMO: achado | altas 8, médias 13, baixas 3, fora do teto 0 | proximo: montar a lista única para o Ronald | onde: app/docs/INFRA.md:4-49
+
+## ACHADOS — EIXO 8/8: INFRA E STAGING
+
+| Nº | Gravidade | Arquivo:linha | O que é | O que se ganha | Dona |
+|---:|---|---|---|---|---|
+| 1 | Alta | `app/docs/INFRA.md:4-49` | Uma VM concentra banco, proxy e aplicação. A queda do host interrompe o serviço inteiro. Há diagnóstico de saúde em `app/config/crons.py:466`, mas o tempo de recuperação é [nao verificado]. | Continuidade do atendimento diante da perda do host. | sem dona |
+| 2 | Alta | `scripts/backup_all.sh:5-8` e `scripts/backup_tenant.sh:7-17` | O backup diário copia schemas de tenants para disco local, com retenção de 14 dias e validação do índice do dump. O fluxo não inclui schema público, mídia (`app/config/settings/base.py:102-103`) ou banco da mensageria (`mensageria/config/settings.py:32`). Envio externo e cifragem efetivos [nao verificado]. | Recuperação integral do serviço, inclusive após perda da máquina. | sem dona |
+| 3 | Alta | `scripts/backup_all.sh:1-8` | Uma falha na consulta dos schemas pode ser mascarada pelo `tr` do pipeline, terminar sem backup e retornar sucesso. O vigia de `bin/cron_run.sh:12-38` depende desse código de retorno. | Detectar imediatamente a ausência da cópia diária. | sem dona |
+| 4 | Alta | `scripts/restore_tenant.sh:3-9` | A restauração usa `--clean` sem transação única nem interrupção no primeiro erro, permitindo restauração parcial. A lei restringe seu uso na sombra (`CLAUDE.md:159`). | Preservar a integridade do banco diante de uma restauração interrompida. | sem dona |
+| 5 | Alta | `bin/sombra.sh:183-191` | O ensaio de código de uma raia recebe o ambiente da casa e entra na rede que alcança o banco de produção. A separação lógica em `app/config/settings/sombra.py:47-51`, L-077 e o selo `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:83-90` protegem o caminho normal. Acesso efetivo indevido [nao verificado]. | Isolamento efetivo entre código experimental e dados do cliente. | sem dona |
+| 6 | Alta | `bin/sombra.sh:183-191` | O contêiner do ensaio tem limite de CPU e nenhum teto explícito de memória. O selo `bin/tests/test_recursos_sourced.sh:94-103` protege o teto do banco da sombra. Há registro de sonda consumindo 8,6 GB em `app/docs/BACKLOG.md:2903`. | Evitar pressão de memória e indisponibilidade da produção. | SOMBRA-COM-TETO (`app/docs/BACKLOG.md:2903`) |
+| 7 | Alta | `bin/deploy.sh:294-397` | A migration antecede a recarga e a prova das rotas. Uma falha posterior encerra o deploy sem compensar a migration. O selo `bin/tests/test_deploy_portoes_antes_do_migrate.sh:90-119` protege os portões anteriores à migração. | Evitar incompatibilidade entre código ativo e schema atualizado. | sem dona |
+| 8 | Alta | `app/core/esteira_vigia.py:1331-1358` | A reversão automática ignora o retorno do deploy da versão restaurada. O selo `app/core/tests/test_auto_revert.py:22-54` cobre a seleção da reversão e seu teto. | Confirmar que a versão recuperada realmente entrou no ar. | sem dona |
+| 9 | Média | `app/gunicorn.conf.py:23-37` | Um worker que morre pode renascer importando código já presente no volume antes do deploy autorizado. L-012 e L-107 (`app/docs/LEIS.md:70,135`) disciplinam a publicação. | Preservar a fronteira de publicação mesmo quando um worker cai. | DEPLOY-RESPAWN-SEM-PORTAO (`app/docs/BACKLOG.md:2607`) |
+| 10 | Média | `scripts/drill_restore.sh:22-92` | O ensaio de restauração usa tenant sintético, comparação manual de contagens e remoção da amostra ao terminar. A prova datada de recuperação integral é [nao verificado]. | Obter veredito automático, evidência auditável e tempo medido de recuperação. | sem dona |
+| 11 | Média | `bin/sombra.sh:471-509` e `bin/pista_roda.sh:82-90` | A sombra ensaia comandos Django selecionados, a pista executa a suite e a prova das rotas reais ocorre depois da publicação (`bin/deploy.sh:390-396`). L-083 exige smoke pós-deploy (`app/docs/LEIS.md:112`). | Descobrir falhas de migration, inicialização das cascas, proxy, TLS, assets e crons antes de atender o cliente. | sem dona |
+| 12 | Média | `bin/sombra.sh:545-629` | Operações incrementais e sondas podem alterar a sombra mantendo o carimbo do bloco anterior. Os selos `app/core/tests/test_sombra_incremental.py:17-40` e `bin/tests/test_sombra_bloco_falhou_rc.sh:75-87` cobrem partes do fluxo. | Garantir que o carimbo verde corresponde ao estado realmente ensaiado. | SOMBRA-CARIMBO-MENTE (`app/docs/BACKLOG.md:2826`) |
+| 13 | Média | `bin/sombra.sh:620-629` | O `echo` final do caminho `--rodar` pode mascarar o retorno de falha do contêiner. O selo `bin/tests/test_sombra_guarda_num_sitio.sh:15-33` protege a fronteira de chamada. | Evitar sonda apresentada como concluída quando a execução falhou. | sem dona |
+| 14 | Média | `app/config/crons.py:243-249` | O ensaio cresce até ameaçar o corredor disponível. A ampliação de 25 minutos está registrada e sua margem atual é [nao verificado]. Há guarda de horário e teste em `app/core/tests/test_crons_na_documentacao.py:78`. | Preservar a janela do backup e a disponibilidade do portão de deploy. | CRON-NAO-CABE-SOMBRA-155-MIN (`app/docs/BACKLOG.md:894`) |
+| 15 | Média | `app/core/integrador_lote.py:713-753` | O integrador pode prosseguir para push e deploy após falha de commit de código já copiado. O selo `app/core/tests/test_selo_pronta_nao_e_residuo.py:211-237` verifica o resultado do deploy. A obra registra a condição como dormente. | Assegurar correspondência entre código publicado e commit recuperável. | INTEGRADOR-COMMIT-RECUSADO-SEGUE-AO-DEPLOY (`app/docs/BACKLOG.md:808`) |
+| 16 | Média | `bin/deploy.sh:182-210` | Migrations simultaneamente pendentes no core e na mensageria podem bloquear tanto o deploy normal quanto o restart. Existem portões cobertos por `bin/tests/test_deploy_portoes_antes_do_migrate.sh:90-119`. | Publicação coordenada quando os dois serviços precisam migrar. | DEPLOY-PORTAO-RESTOS-V6 (`app/docs/BACKLOG.md:2615`) |
+| 17 | Média | `bin/deploy.sh:290-321` | O restart verifica a existência de cron em execução, sem exclusão mútua que impeça um cron de nascer entre a verificação e o restart. | Evitar interrupção de trabalho em andamento. | DEPLOY-EXCLUSAO-ENVELOPE (`app/docs/BACKLOG.md:2616`) |
+| 18 | Média | `.gitignore:41` | O compose principal está explicitamente excluído da versão. A conferência de CPU em `bin/recursos.sh:196-197` cobre parte da configuração operacional. Uma receita integral alternativa na cópia é [nao verificado]. | Reduzir o tempo de reconstrução do ambiente. | sem dona |
+| 19 | Média | `docker-compose.mensageria.yml:1-26` | A mensageria declara reinício automático e espera pelo banco saudável, sem limite explícito de memória ou healthcheck próprio. A conferência de recursos verifica o cpuset (`bin/recursos.sh:179-197`). | Limitar o impacto sobre os demais serviços e detectar falha interna. | sem dona |
+| 20 | Média | `Caddyfile:7-20` | O proxy não declara limite de corpo total nem de ritmo. Há vigia de login (`bin/vigia_logins.sh:18-24`) e validações específicas de tamanho (`app/api/tests/test_o19_ausencia_diz_por_que_falhou.py:93-97`). | Reduzir saturação por requisições grandes ou repetidas. | sem dona |
+| 21 | Média | `bin/recursos.sh:69-81` | O isolamento dos testes limita CPU e memória, mas não declara limite de I/O. Há vigia de ocupação e retenção em `bin/disco_estado.py:19-34`, com selo `bin/tests/test_disco_estado.sh`. A contenção efetiva no disco é [nao verificado]. | Reduzir a interferência de testes e ensaios sobre as operações de produção. | sem dona |
+| 22 | Baixa | `app/Dockerfile:1-44` e `mensageria/Dockerfile:1-4` | Os Dockerfiles não declaram usuário de execução sem privilégios. O compose da mensageria também omite `user` (`docker-compose.mensageria.yml:1-26`). Usuário efetivo em produção e selo específico [nao verificado]. | Reduzir os privilégios disponíveis dentro dos contêineres. | sem dona |
+| 23 | Baixa | `app/Dockerfile:1,29-35` e `mensageria/Dockerfile:1` | As imagens-base usam tags mutáveis e os pacotes do sistema não têm versões fixadas. `bin/recursos.sh:145-174` confere as camadas da imagem existente para a pista. | Reproduzir a imagem após rebuild ou recuperação. | sem dona |
+| 24 | Baixa | `docker-compose.mensageria.yml:10` | A mensageria recebe o arquivo de ambiente inteiro. L-076 (`app/docs/LEIS.md:105`) e `bin/tests/test_segredo_fora_do_argv.sh:2` protegem a passagem de senhas pelo comando de teste. O escopo efetivo das credenciais da mensageria é [nao verificado]. | Restringir a exposição dos segredos aos serviços que necessitam deles. | sem dona |
+
+## PARA ADR
+
+- **Separação core/UI/mensageria.** Preserva a responsividade das rotas de autenticação e batida diante do trabalho das demais telas (`app/docs/INFRA.md:35-49`).
+- **Código montado por volume e recarga graciosa.** Desenho explícito, sustentado pelas L-012 e L-107, com assimetria conhecida entre a publicação de templates e código Python (`app/docs/INFRA.md:73-97`; `app/docs/LEIS.md:70,135`).
+- **Produção e ensaio no mesmo host.** A divisão de núcleos, os limites dos contêineres de teste e as cercas de recursos reduzem a disputa (`app/docs/INFRA.md:7-32`). A execução efetiva das cercas é [nao verificado].
+- **Sombra para ensaio com dados mascarados e pistas para testes automatizados.** A divisão atende duas formas de validação complementares (`bin/sombra.sh:327-352`; `bin/pista_roda.sh:82-90`).
+- **Certificação da pista por árvore, camadas da imagem e resultado da suite.** O contrato define expressamente seu alcance (`bin/pista_certifica.sh:6-25`).
+- **TLS gerenciado pelo Caddy.** Renovação por ACME e emissão sob demanda condicionada à consulta ao aplicativo (`Caddyfile:1-5,25-38`).
+
+## NÃO LIDO
+
+| Objeto | Limite da leitura |
+|---|---|
+| Compose principal | Ausente da cópia por `.gitignore:41`. Portas publicadas, volumes, usuário, limites de memória e políticas efetivas de reinício do banco, proxy, core e UI [nao verificado]. | [nao verificado]
+| Tempo de recuperação | A mensageria declara `restart: unless-stopped` (`docker-compose.mensageria.yml:9`) e o controlador da esteira declara reinício após 10 segundos (`bin/hasner-slots.service:20-21`). RTO do serviço ao cliente [nao verificado]. |
+| Backup real | Frequência escrita diária às 04:25 (`app/config/crons.py:327`), com RPO nominal de aproximadamente 24 horas se cada execução suceder. Última cópia íntegra, armazenamento externo, cifragem e RPO real [nao verificado]. |
+| Última prova de restauração | O registro localizado de 06/12 aponta sombra verde (`app/docs/RELATO.md:9438`). Em 07/12 há registro de restauração com falha de coluna (`app/docs/RELATO.md:7292`). Prova de recuperação integral em máquina nova [nao verificado]. |
+| Volta com migration nova | A volta registrada por `bin/vigia_logins.sh:87` usa revert e deploy sem migrate. Existe o padrão expand-contract, L-127 (`app/docs/LEIS.md:150`). Compatibilidade efetiva das migrations com versões anteriores [nao verificado]. |
+| Rede e TLS efetivos | Há configuração de cookies seguros, HSTS e tratamento do proxy (`app/config/settings/saas.py:100-107`; `app/config/settings/base.py:54-66,140`). Cabeçalhos recebidos pelo cliente, firewall, exposição sem proxy e validade atual dos certificados [nao verificado]. |
+| Acesso ao servidor | A porta de sonda registra chamador, banco, hash e resultado (`bin/sonda_leitura.sh:245-252`). Contas SSH, chaves compartilhadas, permissões administrativas e trilha de acesso ao host [nao verificado]. |
+| Scripts de sombra e pista | Leitura parcial dos auxiliares `sombra_db.sh`, `sombra_trava.sh`, `sombra_incremental.sh`, `pista.sh`, `pista_roda.sh` e `pista_certifica.sh`. Partes fora das janelas examinadas e scripts Python auxiliares de mascaramento [nao verificado]. |
+| Settings | `base.py`, `prod.py` e `saas.py` lidos. Settings de desenvolvimento, CI, teste do motor e sombra examinados por trechos. Configuração efetivamente carregada no servidor [nao verificado]. | [nao verificado]
+| Voltas específicas de dados | Leitura parcial de `bin/restore_o263_comp10.py:2-6`, `bin/restore_relavratura_10_2026.py:2-7` e `bin/ensaio_reversao_o263_sombra.sh:140-170`. Execução e resultados [nao verificado]. |
+| Medidas operacionais | CPU, RAM, latência, I/O, ocupação do disco, serviços e timers efetivamente ativos, execução dos selos e incidência dos riscos em produção [nao verificado]. |
+
+
+
+## 29/12 04:37 · sessao 6b0bdc4e9d4a · - · - · origem=Ronald (tmux)
+
+| Gravidade | Arquivo:linha | Achado e ganho | Dona |
+|---|---|---|---|
+| Alta | scripts/backup_all.sh:5-8; scripts/backup_tenant.sh:7-17 | Backup por schema de tenant, local, sem cifragem ou envio externo no fluxo. Não inclui `public`, arquivos de mídia (app/config/settings/base.py:102-103) ou banco da mensageria (mensageria/config/settings.py:32). Recuperar o serviço inteiro e sobreviver à perda da máquina. | sem dona |
+| Alta | scripts/backup_all.sh:1-8 | Falha na consulta de schemas pode ser mascarada pelo `tr` do pipeline, terminar sem dump e com rc zero. Fazer o vigia perceber a ausência de backup, pois bin/cron_run.sh:12-38 julga pelo rc. | sem dona |
+| Alta | scripts/restore_tenant.sh:3-9 | Restore usa `--clean --if-exists` na base configurada sem transação única ou interrupção no primeiro erro. Evitar restauração parcial e indisponibilidade prolongada. | sem dona |
+| Alta | bin/deploy.sh:294-397,408-414 | Migração antecede HUP e prova de rotas; falha posterior apenas encerra, sem compensação, e o carimbo do novo deploy só é escrito no sucesso. Recuperar coerência entre banco e código. | sem dona |
+| Alta | app/core/esteira_vigia.py:1331-1358 | Auto-revert confere a suite, mas ignora o rc de publicação da reversão e da eventual reversão da reversão. Confirmar que o código restaurado realmente entrou no ar. | sem dona |
+| Alta potencial | app/core/integrador_lote.py:466-481,638,713-753 | Commit recusado não impede push/deploy do lote com código já copiado. A condição está registrada como dormente enquanto a esteira permanece pausada. Garantir correspondência código publicado–commit. | INTEGRADOR-COMMIT-RECUSADO-SEGUE-AO-DEPLOY — app/docs/BACKLOG.md:808 |
+| Média | scripts/drill_restore.sh:22-79,82-92 | Ensaio sintético exige comparação manual de contagens e apaga a amostra no final. Obter veredito automático, prova datada e tempo de recuperação. | sem dona |
+| Média | bin/deploy.sh:182-210 | Core e mensageria simultaneamente com migrations pendentes bloqueiam tanto o deploy normal quanto o restart. Destravar publicação coordenada. | DEPLOY-PORTAO-RESTOS-V6 — app/docs/BACKLOG.md:2615 |
+| Média | bin/deploy.sh:290-293,317-321 | Restart manual testa presença de cron sem exclusão mútua, permitindo que um cron nasça imediatamente antes do restart. Preservar a execução do cron. | DEPLOY-EXCLUSAO-ENVELOPE — app/docs/BACKLOG.md:2616 |
+
+**Proteções conferidas**
+
+- Agendamento diário às 04:25, retenção de 14 dias, arquivo `.part` e validação de índice do dump. `app/config/crons.py:327`, `scripts/backup_tenant.sh:4-17`. O RPO nominal é de aproximadamente 24 horas quando todas as execuções sucedem. RPO real, armazenamento externo, cifragem do disco e RTO [nao verificado].
+- Selos `app/core/tests/test_crons_na_documentacao.py:78`, `app/chamados/tests/test_cron_longo_sai_da_medida.py:151-165`, lei `app/docs/LEIS.md:779` conferem agenda, sem provar recuperabilidade integral.
+- Deploy tem portões antes da migração, seal `bin/tests/test_deploy_portoes_antes_do_migrate.sh:90-119,213-215`, recarga graciosa `bin/tests/test_deploy_reload_gracioso.sh:116-159` e L-083/L-107/L-127 `app/docs/LEIS.md:112,135,159`.
+- Volta automática por commit é guardada por `app/core/tests/test_auto_revert.py:22-54`. `bin/vigia_logins.sh:87` possui outra volta via revert e deploy sem migrate, protegida contra sobreposição por `bin/tests/test_vigia_logins_sem_sobreposicao.sh:71-79`. Nenhuma dessas voltas aplica migration reversa.
+- O integrador verifica rc do deploy antes de marcar conclusão, `app/core/tests/test_selo_pronta_nao_e_residuo.py:211-237`. Seu selo exige push mesmo se nenhuma fatia subiu, `app/core/tests/test_integrador_lote.py:47-52`. A falha de commit permanece no código.
+- Última prova encontrada com data explícita de sombra verde é `app/docs/RELATO.md:9438` (06/12, status OK). Em 07/12 houve restore de dump antigo com falha de coluna, `app/docs/RELATO.md:7292`. A prova de drill completo, restauração em máquina nova e tempo de recuperação [nao verificado].
+
+**NÃO LIDO**
+
+- Scripts específicos de dados `bin/restore_o263_comp10.py`, `bin/snapshot_o263_comp10.py`, `bin/restore_relavratura_10_2026.py`, `bin/snapshot_relavratura_10_2026.py`, `bin/ensaio_reversao_o263_sombra.sh` foram localizados e lidos por trechos de funções e comentários, sem análise integral. São voltas de dados de competências, distintas da recuperação de infraestrutura (respectivamente `:2-6`, `:2-7`, `:2-7`, `:2-13` e `:140-170`).
+- `bin/volta_intermediaria.sh:2-13` foi localizado, com cabeçalho lido. É instrumento de certificação de obra, sem relação direta com rollback de deploy.
+- Provas operacionais e logs de backup, restore e execução dos vigias [nao verificado], conforme restrição de acesso.
+
+## 29/12 04:37 · sessao a835ec938169 · - · - · origem=Ronald (tmux)
+
+Enviei ao agente principal a relação dos arquivos lidos integralmente, parcialmente e das janelas não lidas.
+
+## 29/12 04:37 · sessao a835ec938169 · - · - · origem=Ronald (tmux)
+
+Entreguei ao agente principal seis achados candidatos, com gravidade, evidências, proteção existente, donos e limitações. Destaques: falta de teto de memória da sombra (`bin/sombra.sh:183-191`) e compartilhamento de rede e credenciais de produção (`bin/sombra.sh:183-191`, `app/config/settings/saas.py:83-89`). Estado efetivo dos servidores [nao verificado].
+
+## 29/12 04:36 · sessao ba02c7fdf5a7 · CRON-NAO-CABE-SOMBRA-155-MIN · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 1 | commit d9c855ac8ad26250a087008ea79afbc02bc8f6dd | proximo: seguir para o selo | onde: app/core/tests/test_crons_na_documentacao.py:21
+
+1. **Nenhuma regressão encontrada nos textos existentes.** As duas ocorrências antes capturadas descrevem a tela publicada às 15:21. app/docs/CORTES.md:3222, app/docs/CORTES.json:4627.
+2. Os quatro formatos pedidos continuam capturados. Horários divergentes do render continuam reprovando o selo. app/core/tests/test_crons_na_documentacao.py:21-25,113-122.
+3. Nenhum outro teste ou script referencia `HORARIO_DA_SOMBRA`. app/core/tests/test_crons_na_documentacao.py:20,113.
+
+**Fila 1:** a exclusão também alcança `em ensaio` e `em sombra.sh`. Uma futura frase que documente o cron nesses formatos poderá escapar. app/core/tests/test_crons_na_documentacao.py:15-21.
+
+Identidade do commit por Git [nao verificado]. Suíte [nao verificado]. [nao verificado]
+
+## 29/12 04:36 · sessao 5f74e7a538f2 · - · - · origem=Ronald (tmux)
+
+Consolidação encaminhada ao agente principal. Compose principal, configuração efetiva do host, credenciais SSH, exposição externa e RTO permanecem [nao verificado]. O compose principal é explicitamente ignorado em `.gitignore:40-42`. A mensageria declara `restart: unless-stopped` e dependência do banco saudável, mas não declara healthcheck próprio (`docker-compose.mensageria.yml:1-26`).
 
 ## 29/12 04:33 · sessao 3681c5168fa9 · ESMERIL-V2 · leitura · origem=Code
 
@@ -704,270 +817,4 @@ Atribuição específica da atualização das dependências vulneráveis a essas
 
 Nenhum arquivo criado, editado ou apagado.
 
-## 29/12 04:10 · sessao f452e7f790b7 · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 1 | commit 28c6384d670120cdd92695badbd01a23172be647 | proximo: suíte e leitura final | onde: app/static/js/contas-setores.js:2-3
-
-1. **Bloqueio de x_1 fechado.** Qualquer POST em curso no formulário presente na página ou gaveta impede outra confirmação e exibe o aviso. `app/static/js/contas-setores.js:1-6`
-
-2. Todos os formulários de gravação estão contemplados, inclusive o de arraste. `app/templates/core/config/_contas_setores_conta.html:25-27`, `_contas_setores_modulo.html:14-16`, `_contas_setores_setores.html:4-22`
-
-3. **Fila 1 — dono: Tela/T2.** Confirmar Cobrir, manter sua resposta pendente e enviar Praças ainda descarta silenciosamente o segundo pedido. Essa lacuna já existia em x_1 e também alcança Trocar pessoa. O pedido descartado não chega ao escritor. `app/static/js/contas-setores.js:2-3`, `app/colaboradores/services/contas_setores.py:235-246`, `app/templates/core/config/_contas_setores_conta.html:25-27`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`
-
-4. Busca de pessoa e filtro permanecem livres, pois são GET e escapam ao seletor de gravação. `app/templates/core/config/_contas_setores_conta.html:24`, `app/templates/core/config/contas_setores.html:48-52,95-99`
-
-5. **Teste correto.** No código antigo, Cobrir abriria o modal durante a gravação de Praças e falharia na asserção da linha 333. As conferências anteriores foram preservadas e a sequência esperada ganhou o POST de Praças. `app/core/tests/test_smoke_contas_setores.py:331-339,459-473`
-
-6. Placar das três mutações indisponível na cópia. Resultado da prova executada [nao verificado].
-
-## 29/12 04:10 · sessao 9218289148d0 · ESCALA-BOTAO-ADMIN · leitura · origem=Code
-
-RESUMO: pronto | produto 190 de 200, teste 210 de 220 | perguntas de lei: 0 | onde: app/docs/CORTES.md:3638-3651
-
-- O corte está registrado, com autorização literal do juiz novo. A ressalva da escala trocada já consta no BACKLOG. app/docs/CORTES.md:3643; app/docs/BACKLOG.md:2953.
-- A medida fornecida passou pelo portão: 94 acesos, col592 com 40/40 dias divergentes, col219 com 1/26. app/docs/BACKLOG.md:2953; x_4_saida_da_medida.txt:3-6.
-- A ficha tem serviço compartilhado com outros leitores. A conta nova deve ficar fora dele. app/colaboradores/services/ficha.py:99,267-283.
-- O calendário administrativo já tem uma carga de turnos, navegação mensal e identificação da gaveta. app/colaboradores/services/calendario.py:365,429; app/colaboradores/views.py:2280; app/templates/colaboradores/calendario_partial.html:45.
-- O espelho do colaborador, o PDF e o aplicativo têm portas próprias. app/ponto/views.py:213; app/relatorios/pdf_espelho.py:812; app/api/views.py:1346.
-- Turnos, células, feriados e distância circular dos horários já têm leitores disponíveis. app/ponto/turnos.py:3351-3387; app/core/feriados.py:135; app/escala/regua_defesa.py:393.
-- A Resolver já abre uma gaveta sem caso. Falta o endereço que abre a página com essa gaveta automaticamente. app/chamados/tests/test_resolver.py:569; app/chamados/views_resolver.py:355.
-- A gaveta atual busca a pessoa pelo PK. O recorte dos casos é aplicado depois. Falta proteger o endereço novo pelo recorte da pessoa. app/chamados/views_resolver.py:335; app/chamados/services/resolver.py:288-322.
-- Aplicar, Vincular e Folgas têm portas existentes. app/escala/views.py:817; app/colaboradores/views.py:490; app/escala/services/cadastro_realidade.py:970-1013.
-- Cabe em uma chamada, reaproveitando essas portas. A distribuição de linhas é estimativa de construção. [nao verificado]
-
-=== PEDIDO
-
-PAPEL: construir
-
-OBRA: ESCALA-BOTAO-ADMIN. Botão roxo ADMIN no Espelho e quadro da escala na gaveta da Resolver. app/docs/CORTES.md:3638-3651.
-
-APETITE: 32 minutos. Teto de 200 linhas acrescentadas de produto e 220 de teste. Planejamento: 190 de produto (65 conta e registro, 40 botão, 30 endereço, 55 quadro) e 210 de teste (90 conta, 85 portas, 35 navegador). Duas voltas depois da primeira leitura do verificador. app/docs/CORTES.md:3646. Estimativa de linhas [nao verificado].
-
-BASE: @H@. COPIA: @W@ (HEAD = BASE, limpa).
-
-x_1 manda. Cumpra as observações de x_2. A função reproduz a regra de x_3, medida em x_4. app/docs/CORTES.md:3642-3645.
-
-CASO-DE-ORIGEM: col592, comp 12, cadastro 14:40–23:00, marcas próximas de 08:00–16:20, botão aceso. Escala nova reinicia a contagem. Controle col219 apagado. app/docs/CORTES.md:3641-3645.
-
-ARQUIVOS:
-
-- `app/escala/services/escala_descreve.py`
-- `app/core/juizes.py`
-- `app/docs/MAPA-JUIZES.md`
-- `app/colaboradores/views.py`
-- `app/templates/colaboradores/calendario_partial.html`
-- `app/chamados/urls.py`
-- `app/chamados/views_resolver.py`
-- `app/templates/chamados/resolver.html`
-- `app/templates/chamados/partials/_resolver_pessoa.html`
-- `app/escala/tests/test_escala_descreve.py`
-- `app/chamados/tests/test_escala_botao_admin.py`
-- `app/core/tests/test_smoke_escala_botao_admin.py`
-
-leitores:
-
-- Turnos, células e vínculos da janela. app/ponto/turnos.py:3318-3387.
-- Feriados da pessoa e distância dos marcos. app/core/feriados.py:135; app/escala/regua_defesa.py:393.
-- Calendário administrativo, inclusive ficha, detalhe e gaveta. app/colaboradores/views.py:2244-2300; app/templates/colaboradores/partials/painel_colaborador.html:186; app/templates/colaboradores/detalhe.html:215; app/templates/chamados/partials/_resolver_pessoa.html:160.
-- Lavra das sugestões e das assinaturas do Cadastro x Realidade. app/ponto/services/esmeril_espelho.py:405; app/escala/services/cadastro_realidade.py:970-1013.
-- Permissões e recorte do usuário autenticado. app/chamados/views_resolver.py:40; app/colaboradores/mixins.py:238,322.
-- Lista, contadores e próximo caso da Resolver. app/chamados/services/resolver.py:288-322,389.
-
-escritores:
-
-- A obra acrescenta somente leituras e apresentação. app/docs/CORTES.md:3638,3650.
-- As alterações de escala continuam pela porta existente, `executar_vinculo`. app/colaboradores/services/vinculo.py:206; app/escala/regua_defesa.py:283.
-- Aplicar continua pelo POST existente. Folgas continua pelas portas do Plano de Folgas. app/escala/views.py:817-846; app/escala/views_plano_folgas.py:28-40.
-
-decisoes:
-
-- D-1. Criar uma única função `escala_descreve_a_pessoa(colab, hoje)` em `escala/services/escala_descreve.py`. Devolver denominador `n`, numerador `ruim`, início da janela, `aceso` e os horários do quadro. Seus dois leitores de produto serão o fragmento do botão e o quadro da gaveta. app/docs/CORTES.md:3643; app/ponto/turnos.py:3351-3387.
-- D-2. Pessoa ativa com escala `ativa=True`. Havendo várias, escolher a de maior PK, inclusive quando as datas de início diferirem, conforme x_3. Excluir escala sem tipo e tipo intermitente. A célula continua determinando o previsto de cada dia. app/docs/CORTES.md:3643; app/escala/alimentacao.py:107.
-- D-3. `ini0 = hoje - timedelta(days=56)`, `fim = hoje - timedelta(days=1)`, `ini = max(ini0, e.data_inicio)`. Janela inclusiva. Se `ini > fim`, zero dias elegíveis. O mês exibido no Espelho não altera a janela. app/docs/CORTES.md:3643; app/ponto/turnos.py:3351.
-- D-4. Carregar `CargaDaJanela([colab], ini0, fim)` conforme x_3. Agrupar turnos completos por `data_turno`. Um dia com dois turnos conta uma vez, pela menor entrada e maior saída em timestamp. Turno noturno pertence ao `data_turno` fornecido pelo juiz, mesmo quando a saída cai amanhã. app/ponto/turnos.py:3318-3387.
-- D-5. Perguntar pelos feriados com `celulas=cels, vinculos=carga.vinculos_de(colab.pk)`. Excluir dia sem célula, `not cel.trabalha`, sem `dna.marcos.hi/hf` ou feriado. Dia de folga trabalhada fica fora mesmo com marcas completas. app/core/feriados.py:135-166; app/docs/CORTES.md:3643.
-- D-6. Converter os marcos previstos em horas e as marcas reais para hora local. `ruim` cresce uma vez se `distancia_do_marco(...) > 60` em qualquer ponta. Preservar segundos na comparação. `aceso = n >= 8 and ruim / n > .20`. app/escala/regua_defesa.py:393-436; app/docs/CORTES.md:3643.
-- D-7. O quadro mostra o par previsto mais frequente nas células elegíveis, rotulado **Cadastro (horário previsto mais frequente)**. Mostra também o par observado mais frequente de primeira entrada e última saída, em HH:MM. Contar pares inteiros entre todos os dias elegíveis. Em empate, escolher o menor par lexicográfico. Exibir `ruim` de `n` dias. Decisão de apresentação baseada em app/ponto/turnos.py:3351-3387 e app/docs/CORTES.md:3644.
-- D-8. Registrar o juiz na família `escala`, antes do fechamento do dicionário em app/core/juizes.py:1344. Pergunta `o horario da escala vigente descreve os dias da pessoa?`, resposta `escala/services/escala_descreve.py::escala_descreve_a_pessoa`. Atualizar o mapa e seus totais. A autorização está escrita em app/docs/CORTES.md:3643; app/docs/MAPA-JUIZES.md:65-72,193-202; bin/tests/test_mapa_juizes.sh:2.
-- D-9. Extrair da `_exige_acesso` o predicado compartilhado `pode_abrir_resolver(user)`, preservando `_is_gestor(user) and tem_acao(user, 'ver_saude_sistema')`. A própria `_exige_acesso` passa a usá-lo. app/chamados/views_resolver.py:40-43; app/chamados/views.py:47-50; app/colaboradores/mixins.py:322-334.
-- D-10. Em `calendario_ponto`, oferecer o carregador somente para `not ctx['na_gaveta'] and pode_abrir_resolver(request.user)`. O fragmento repete a autorização e verifica a pessoa no recorte. O template recebe a URL somente quando permitido. app/colaboradores/views.py:2244-2300.
-- D-11. Colocar o carregador vazio na linha das setas. Sua resposta contém uma âncora pequena, roxa, com o texto literal `ADMIN` exclusivamente quando `aceso`. Sem resultado, resposta vazia. app/templates/colaboradores/calendario_partial.html:45-67.
-- D-12. Manter a conta fora da abertura inicial. Criar GET `chamados:resolver_escala_admin`, em `resolver/<int:colaborador_id>/escala-admin/`, com `login_required`, `require_GET` e `never_cache`. A mediana de 1,8 ms e o máximo de 2.939,8 ms fornecidos justificam essa escolha. app/chamados/urls.py:31-32; app/chamados/views_resolver.py:328; app/docs/CORTES.md:3645. Tempo reproduzido nesta cópia [nao verificado].
-- D-13. Orçamento de consultas: zero consultas da janela nova na abertura do Espelho, até uma consulta fixa adicional da trava, até oito SELECTs da função isolada e teto de 20 para o GET completo do fragmento com autenticação e recorte. Manter o teto existente de 55 do calendário. Testar 8 e 56 dias sem crescimento do número de consultas da conta. app/ponto/turnos.py:3318-3387; app/core/feriados.py:135; app/core/tests/test_selo_performance.py:260,439-443. Quantidades novas são tetos propostos [nao verificado].
-- D-14. Carregador HTMX com `hx-trigger="load"`, `hx-target="this"`, `hx-swap="outerHTML"`, `hx-include="unset"`, `hx-select="unset"` e `hx-sync="unset"`. A pessoa está no path. A âncora retornada tem `href` normal e `hx-boost="false"`. O pedido deve sobreviver a um formulário ancestral com `hx-include` apontando para elemento inexistente. app/templates/colaboradores/calendario_partial.html:46-64; app/templates/core/_drawer_generico.html:40.
-- D-15. O espelho próprio do colaborador, PDF e aplicativo seguem por suas portas atuais, sem contexto do botão. Na gaveta da Resolver, o `na_gaveta=1` exclui inclusive o carregador. app/ponto/views.py:213; app/relatorios/pdf_espelho.py:812; app/api/views.py:1346; app/chamados/views_resolver.py:377.
-- D-16. Falha de leitura da conta resulta em ausência de botão, registrada pelo logger da aplicação. O calendário já entregue continua utilizável. Testar exceção proveniente de `CargaDaJanela`. app/docs/CORTES.md:3645; app/ponto/turnos.py:3318.
-- D-17. O endereço do botão será `/chamados/resolver/?pessoa=<pk>`. Depois de `_exige_acesso`, validar o PK e consultar `get_object_or_404(get_colaboradores_visiveis(request.user).filter(empresa__in=empresas_visiveis()), pk=pk)`. PK inexistente, malformado ou fora do recorte recebe 404. app/chamados/views_resolver.py:255,335; app/colaboradores/mixins.py:238-263; app/colaboradores/queries.py:78.
-- D-18. A página passa a URL autorizada para o template. Em `DOMContentLoaded`, abrir diretamente `abrirDrawer` com a rota `resolver_pessoa`, acrescentando `escala_admin=1`. O GET parcial revalida o mesmo recorte antes da conta. A abertura independe de existir uma linha na fila. app/templates/chamados/resolver.html:114; app/templates/core/_drawer_generico.html:13-44; app/templates/chamados/partials/_js_resolver.html:311-326.
-- D-19. Calcular o quadro no GET da gaveta sinalizado por esse endereço. Preservar o sinal nas releituras dessa gaveta em seus próprios endereços, fora do token `busca`. Se a conta apagou entre clique e abertura, entregar a gaveta normal, sem quadro. app/chamados/views_resolver.py:328-394; app/templates/chamados/partials/_resolver_pessoa.html:4-5.
-- D-20. Inserir o quadro no alto da gaveta, antes da lista interna. Texto: «A escala cadastrada não descreve os horários observados em X de Y dias». Sem identidade de caso ou número de chamado no quadro. app/templates/chamados/partials/_resolver_pessoa.html:18-19; app/docs/CORTES.md:3644.
-- D-21. Ler `ler_lavra`, `_vinculos([pk], hoje)`, `proposta`, `por_colab` e `ciclos_dos_destinos` da mesma forma que `aplicar_proposta_da_lista`. O quadro consome esses predicados sem executar propositor ou recalcular termômetro. app/escala/views.py:834-839; app/escala/services/cadastro_realidade.py:914,980-1013.
-- D-22. **Aplicar** sai somente quando `botao_da_proposta(...) == 'aplicar' and _is_gestor(user) and not recortado_por_posto(user)`, dentro da empresa autorizada. Form POST com CSRF para `escala:aplicar_proposta_da_lista`, sem destino fornecido pelo cliente. Preservar o redirecionamento atual. A porta atual usa essas permissões. app/escala/views.py:830-846; app/escala/urls.py:19.
-- D-23. **Vincular** sai quando o predicado da proposta difere de `'aplicar'` e há tanto `editar_cadastro` quanto `editar_escalas`. Usa `TELA_VINCULO` com a busca existente da pessoa. app/escala/services/cadastro_realidade.py:13,921,1165; app/colaboradores/views.py:38-41,490-503.
-- D-24. **Folgas** sai adicionalmente quando `folga_trabalhada_no_6x1(v, sig)` e `tem_acao(user, 'ver_escalas')`, com o vínculo acessível pelas regras do Plano de Folgas. Usar `acao` para a URL de A2/A8. As alterações continuam exigindo `editar_escalas` na porta. app/escala/services/cadastro_realidade.py:867-872,970-977; app/escala/views_plano_folgas.py:28-60.
-- D-25. O quadro fica em chave própria do contexto. Casos, linhas, pílulas, total de pessoas, contados, próximo e paginação continuam saindo das funções atuais. Nenhuma linha artificial na fila. app/chamados/views_resolver.py:269-322,380-386; app/chamados/services/resolver.py:389.
-- D-26. Não guardar o resultado em cache. A próxima abertura ou releitura após troca de escala consulta novamente a vigência, conta desde o novo início e apaga enquanto não satisfizer os limiares. app/docs/CORTES.md:3643.
-
-RED:
-
-Os mutantes abaixo apontam o sítio exato da árvore que dá origem à linha nova e a troca literal a plantar. As numerações das linhas acrescentadas serão registradas no r.md após o diff. [nao verificado]
-
-| Caso | Resposta exigida pela regra | Defeito literal a plantar |
-|---|---|---|
-| R1 | 7 dias, todos ruins: apagado | `n >= 8` → `n >= 1`. app/docs/CORTES.md:3643 |
-| R2 | 2/10 ruins: apagado. 3/10: aceso | `ruim / n > .20` → `ruim / n >= .20`. app/docs/CORTES.md:3643 |
-| R3 | Desvio de 60 min: fora de `ruim`. Desvio de 61 min: dentro | `> 60` → `>= 60`, nas duas pontas. app/escala/regua_defesa.py:393 |
-| R4 | 8 dias bons e 3 folgas trabalhadas divergentes: 8/0, apagado | Retirar `or not cel.trabalha` do filtro. app/ponto/turnos.py:3351 |
-| R5 | 8 dias bons e 3 feriados divergentes: 8/0, apagado | Retirar `or d in feriados` do filtro. app/core/feriados.py:135 |
-| R6 | Escala anterior acesa, nova iniciada ontem: apagado; 8 novos dias ruins: aceso | `ini = max(ini0, e.data_inicio)` → `ini = ini0`. app/docs/CORTES.md:3643 |
-| R7 | Intermitente com marcas divergentes: apagado | `in (None, 'intermitente')` → `in (None,)`. app/docs/CORTES.md:3643 |
-| R8 | Usuário que abre calendário, mas não Resolver: ausência do carregador e do botão no HTML | Retirar `and pode_abrir_resolver(request.user)` da oferta do carregador. app/colaboradores/views.py:2280 |
-| R9 | Colaborador autenticado vendo o próprio Espelho: ausência de ADMIN | Plantar inclusão incondicional do link ADMIN no template desse leitor. app/ponto/views.py:213 |
-| R10 | Quadro sem número de chamado, com caso e sem caso | Acrescentar `<span>Chamado #{{ caso.chamado.pk\|default:"123" }}</span>` ao quadro. app/templates/chamados/partials/_resolver_pessoa.html:19 |
-| R11 | Mesma fotografia, mesmos totais com e sem endereço direto | `'pessoas': len(linhas)` → `'pessoas': len(linhas) + int(bool(pessoa_admin))`. app/chamados/views_resolver.py:312 |
-| R12 | Supervisor de posto, autorizado a abrir Resolver e a ver a pessoa, sem direito de Aplicar: botão ausente | Retirar `and not recortado_por_posto(user)` da oferta de Aplicar. app/escala/views.py:830 |
-| R13 | Pessoa de outro posto ou empresa fora do recorte: 404 na página e no GET direto da gaveta | Trocar `get_colaboradores_visiveis(request.user).filter(empresa__in=empresas_visiveis())` por `Colaborador.objects.all()` no lookup novo de cada entrada. app/chamados/views_resolver.py:255,335 |
-
-Controles RED adicionais:
-
-- Duas escalas ativas com PK e início em ordens diferentes, dois turnos no mesmo dia, turno 23:00–07:00, dia de hoje excluído, dia 57 excluído, ausência de marcos, empate de moda e horário previsto variável. app/ponto/turnos.py:3351-3387.
-- Proposta aplicável, cíclica, já aplicada, inexistente, 6x1 com A2/A8 e permissões individuais. app/escala/services/cadastro_realidade.py:970-1013.
-- A conta real com fixture persistida respeita o teto de consultas. O calendário inicial continua abrindo quando a conta lança exceção. app/core/tests/test_selo_performance.py:439-443.
-- Chromium nas duas cascas, abrindo Espelho na ficha, recebendo ADMIN por HTMX e clicando até abrir a gaveta sem caso. Repetir com `hx-include="#inexistente"` no formulário ancestral. O mutante `hx-include="unset"` → retirada do atributo deve matar o pedido e o teste deve cair. app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:581; .claude/skills/front-ui/SKILL.md:15-17.
-
-GUARDA:
-
-- Na mesma fotografia, comparar IDs e ordem da lista, pílulas, totais, paginação, casos e `proximo`, com e sem quadro. app/chamados/views_resolver.py:269-322,380-386.
-- GET do botão e da gaveta sem novas gravações de chamado, escala, aviso ou conta. app/docs/CORTES.md:3638,3650.
-- Espelho do colaborador, PDF, aplicativo e calendário interno da Resolver não chamam o juiz novo. app/ponto/views.py:213; app/relatorios/pdf_espelho.py:812; app/api/views.py:1346; app/chamados/views_resolver.py:377.
-- Feedback de espera da gaveta pelo componente já existente. Smoke nas duas cascas com pedido e clique efetivos. app/templates/core/_drawer_generico.html:24; app/docs/LEIS-UI.md:56.
-
-PROIBIDO: motor, ponto/ e folha/; migration; chamado, push ou aviso ao colaborador; trocar escala de alguem sem clique do admin; mexer no termometro e na tela Cadastro x Realidade. [nao verificado]
-
-ENTREGA: diff na cópia, sem commit. RED, mutantes e testes focados, incluindo navegador. Entregar saldo real de linhas acrescentadas, linha e troca literal efetivamente plantada de cada mutante, consultas da conta isolada e das portas, e resultado dos controles no r.md. O portão posterior de produção deve chamar a função real e repetir os controles col592 e col219, conforme app/docs/CORTES.md:3645,3651 e .claude/skills/cura-e-selos/SKILL.md:18,55-57.
-
-LEI-AKITA: origem=app/docs/CORTES.md:3642-3644, testemunha=app/ponto/turnos.py:3351-3387 e app/core/feriados.py:135 e app/escala/regua_defesa.py:393, RED=app/escala/tests/test_escala_descreve.py e app/chamados/tests/test_escala_botao_admin.py e app/core/tests/test_smoke_escala_botao_admin.py, quem-mais-le=fragmento ADMIN e quadro da gaveta, juizes novos=escala_descreve_a_pessoa autorizado em app/docs/CORTES.md:3643, padrao=Single Source of Truth
-
-perguntas de lei: 0
-
-=== FIM
-
-**4. O que o corte pede e ainda falta na árvore**
-
-- A conta específica, o botão e o quadro precisam nascer. app/docs/CORTES.md:3642-3644.
-- Falta abrir diretamente a Resolver com a pessoa e conferir o recorte da pessoa nessa entrada. app/chamados/views_resolver.py:255,335.
-- O caminho solicitado `app/core/escopo.py` não foi encontrado. A implementação de `tem_acao` está em app/colaboradores/mixins.py:322.
-
-**Não conferido**
-
-- Identidade da função futura com a medida fornecida, pessoa a pessoa. [nao verificado]
-- Dias afetados por competência e conferência da competência anterior exigida em CLAUDE.md:263-268. [nao verificado]
-- Pouso efetivo da parte (1) em produção, embora registrado em app/docs/BACKLOG.md:1950. [nao verificado]
-- Tempo da abertura do Espelho e consultas reais da implementação futura. [nao verificado]
-- Existência de formulário ancestral com `hx-include` no percurso atual da ficha. [nao verificado]
-- Saldo efetivo do diff e resultados dos testes e mutantes. [nao verificado] [nao verificado]
-
-## 29/12 04:09 · sessao 11c9d655f5bc · - · - · origem=Ronald (tmux)
-
-- **Alta — DRF 3.17.1 → 3.18.2.** Login público recebe corpo JSON/form via `request.data`; negociação de Accept e charset usam configuração padrão. CVEs de consumo de CPU, codec e limite do corpo alcançam essa entrada. `app/api/urls.py:60`, `app/api/views.py:215`, `app/api/login_helpers.py:108`, `app/config/settings/base.py:33`. Teto padrão de 2.621.440 bytes documentado em `app/api/views.py:1714`, com selo `app/api/tests/test_o19_ausencia_diz_por_que_falhou.py:92`. TokenProxy/AdminRenderer não localizados [nao verificado]. Dona sem dona.
-- **Alta — Django core 5.2.14 → 5.2.20.** Cabeçalhos externos chegam ao login público; caminho interno de `parse_header_parameters` [nao verificado]. A CVE crítica de SQL injection merece atenção porque buscas administrativas recebem texto diretamente em `contains/icontains`, inclusive `%` em alguns campos, `app/core/views.py:92`, `app/core/busca.py:144`, `app/colaboradores/views.py:52`. `range` recebe datas derivadas de mês/ano já validados, `app/ponto/views.py:1008`, `app/core/sanitiza.py:30`, `app/ponto/views.py:1026`. Exploração SQL [nao verificado]. Admin com subclasses e buscas, `app/core/admin.py:114`, `app/colaboradores/admin.py:8`. Selo funcional da busca `app/core/tests/test_contract_busca.py:119`. Risco de subir pela dependência em internos do request Django e DRF, `app/api/corpo_recebido.py:45`, selo `app/api/tests/test_corpo_chegou_inteiro.py:39`. O152 (`app/docs/BACKLOG.md:1624`) trata unificação da busca; CVEs sem dona.
-- **Alta — PyJWT 2.14.0 → 2.15.0.** Dois decodes sem verificar assinatura sobre Bearer vindo de fora, `app/api/credencial.py:236`, `app/core/middleware.py:192`. Ambos capturam exceções, logo efeito anunciado de RecursionError/DoS [nao verificado]. JWTComCredencial herda JWTAuthentication, altera detalhes da exceção, e refresh herda TokenRefreshView, `app/api/credencial.py:186`, `app/api/credencial.py:251`, `app/api/views.py:79`. Selos `app/api/tests/test_401_diz_qual.py:39`, `app/api/tests/test_r15_token_por_credencial.py:162`, `app/core/tests/test_401_com_dono.py:89`. BUG-APP-SESSAO-401 (`app/docs/BACKLOG.md:1320`) cuida da semântica 401; CVEs sem dona.
-- **Média — Django mensageria 5.1.15 → 5.2.19.** Há POST/form/JSON em `mensageria/nucleo/views.py:83`, `mensageria/nucleo/views.py:121`. Exposição direta externa [nao verificado]. Serviço tem `expose` interno, proxy autenticado gera Content-Type fixo, `docker-compose.mensageria.yml:15`, `app/core/views_ia.py:37`, `app/core/views_ia.py:879`. Cache de dados por aplicação, `mensageria/nucleo/ferramentas.py:251`, sem middleware de cache na lista `mensageria/config/settings.py:11`. GIS, formsets, locale controlado pelo solicitante sem uso localizado [nao verificado]. Subclasses ModelAdmin `mensageria/nucleo/admin.py:5`. Dona sem dona.
-- **Baixa — cryptography 49.0.0 → 50.0.0.** Uso de PEM/verify RSA/EC e Fernet/HKDF, `app/api/views.py:180`, `app/core/crypto_fields.py:5`, sem uso direto encontrado de PKCS#7 EnvelopedData. Selos `app/api/tests/test_assinatura_ec_p256.py:76`, `app/api/tests/test_assinatura_ec_p256.py:90`, `app/colaboradores/tests/test_porta_cadastro.py:112`. Dona sem dona.
-- **Baixa — sqlparse core 0.6.0 e mens 0.5.5 → 0.6.1.** Sem import direto identificado [nao verificado]; SQL interno literal em migração `app/chamados/migrations/0058_decisao_entrada_do_ato_historico.py:31`. Uso transitivo de parsing/formatação pelo Django [nao verificado]. Dona sem dona.
-
-Buscas por CVE, OSV, pacote, pip-audit, segurança de parser, selos, vigia e cron em `app/*/tests`, `bin/tests`, `app/docs/LEIS.md`, `app/config/crons.py` e BACKLOG não localizaram rotina específica de atualização de vulnerabilidades [nao verificado]. Os selos funcionais identificados estão nas respectivas linhas acima. Nenhum teste executado, nenhuma reprodução de falha, nenhum arquivo alterado.
-
-## 29/12 04:08 · sessao 8e03986a5eea · - · - · origem=Ronald (tmux)
-
-| Gravidade | Referência | Achado | Ganho | Dona |
-|---|---|---|---|---|
-| Média | `app/holerite/motor.py:48-53,87-98,126-143` | **pypdf 6.14.2 → 7.2.0 (x_3).** Recebe PDF externo enviado pelo DP, lê árvores de páginas e clona objetos. O envio exige `editar_folha`, mas não apresenta limite explícito de arquivo nem validação de tipo anterior ao parser (`app/holerite/views.py:1678-1681,1719-1736`). O maço também processa arquivos avulsos armazenados (`app/holerite/views.py:917-941`). | Corrigir os riscos de consumo excessivo de CPU/memória e travamentos apontados em x_3. Verificar compatibilidade das operações de leitura, fatiamento e escrita. | sem dona |
-| Média | `app/holerite/motor.py:87-98,126-143` | **pdfminer-six 20250506 → 20251230 (x_3).** A extração de texto via `pdfplumber.open` e `extract_text` ocorre sobre PDF externo do DP. O risco de execução de código por PDF forjado consta em x_3; a entrada pelo CMap local e a implementação transitiva exata [nao verificado]. | Corrigir as duas falhas de x_3, verificando compatibilidade com `pdfplumber==0.11.7` (`app/requirements.txt:22`). | sem dona |
-| Baixa | `app/requirements.txt:20,27`; `app/holerite/comprovante.py:93-96,127` | **Pillow 11.0.0 → 13.0.0 (x_3)** cobre as falhas com correção publicada; CVE-2026-137940 permanece sem versão de cura em x_3. Os usos encontrados são campos de imagem e geração de PNG de QR. Não foi encontrada abertura de fotos externas pelo Pillow (`app/ponto/registro_batida.py:460-476`; `app/core/views.py:1063-1073`). | Reduzir exposição futura e preservar QR, ReportLab e campos de imagem durante a mudança de versão. | sem dona |
-
-**Cuidados existentes**
-
-- O parser de holerites tem selo de importação, declaração e leitura real (`app/holerite/tests/test_selo_c1_parser_vivo.py:52-83`). O job roda em processo próprio e tem vigia de morte, coberto por testes (`app/holerite/views.py:1603-1621,1643-1668`; `app/holerite/tests/test_selo_job_lote.py:71-92,142-161`). O vigia detecta processo desaparecido, sem prazo máximo explícito (`app/holerite/models.py:68-90`).
-- O admin Django de fotos está protegido pelo mixin de leitura (`app/colaboradores/admin.py:47-72`; `app/ponto/admin.py:11-16`; `app/core/admin.py:63-80`). Há testes dessa proteção (`app/core/tests/test_admin_so_leitura.py:108-109,127-129`).
-- Fotos do onboarding têm limite explícito entre 1.000 e 5.000.000 bytes após base64 e extensão derivada do cabeçalho declarado (`app/core/views.py:1063-1073`). Fotos nas outras portas são gravadas diretamente (`app/api/views.py:843-853`; `app/api/views_core.py:818-828`; `app/ponto/services/triagem_batida.py:767-770`; `app/colaboradores/views.py:1599-1607`).
-- Atestado e documento passam por identificação de 12 bytes e normalização do nome, preservando arquivos de tipo desconhecido (`app/ponto/services/ausencia.py:885-924`). A entrega usa `FileResponse` ou ZIP de originais (`app/ponto/views.py:2142-2151`; `app/ponto/services/atestados_lote.py:157-158`). O limite Django de 2,5 MB registrado no código diz respeito aos campos que não são arquivos (`app/api/views.py:1714-1718`). Os testes conferem identificação do conteúdo e visualização (`app/ponto/tests/test_tipo_real_documento.py:7-19`; `app/ponto/tests/test_anexo_pelo_conteudo.py:112-128`).
-- A busca por selos, crons, leis e dona não encontrou controle específico das CVEs. `UI-ANEXO-AUSENCIA` (`app/docs/BACKLOG.md:1321`) e `HJ-058` (`app/docs/BACKLOG.md:3511`) tratam HEIC. Os registros de holerite das linhas `2599-2600` tratam identificação e publicação. [nao verificado] controle externo à cópia.
-
-**NÃO LIDO:** fontes dos pacotes instalados e metadados da dependência transitiva `pdfplumber`/`pdfminer-six`, limites externos à cópia e comportamento dos CVEs sob execução real. [nao verificado]
-
-## 29/12 04:08 · sessao 3d41c91d72d5 · - · - · origem=Ronald (tmux)
-
-| Gravidade | Arquivo:linha | Achado e ganho | Dona |
-|---|---|---|---|
-| Alta, alcance indireto [nao verificado] | app/ponto/views.py:1984-2006; app/chamados/push_utils.py:40-47; app/chamados/glpi_client.py:61-114 | **urllib3 2.7.0 → 2.8.0** (x_3). GLPI usa requests para respostas externas; colaborador fornece endpoint Web Push, usado inclusive pelo cron app/config/crons.py:415-416. As falhas chunk-size/deflate podem comprometer disponibilidade se o transporte Web Push instalado usar urllib3. Proxy TLS e transporte transitivo [nao verificado]. Ganho: robustez das respostas. | sem dona |
-| Alta, alcance indireto [nao verificado] | mensageria/nucleo/whatsapp.py:18,55; mensageria/nucleo/ia.py:17,81; app/chamados/fcm_utils.py:88 | **certifi 2026.7.22 → 2026.10.18**, ambos contêineres (x_3). Clientes externos HTTPS expostos à cadeia CA comprometida se usarem o certificado do pacote; implementação instalada [nao verificado]. Ganho: remover confiança comprometida. | sem dona |
-| Baixa | app/requirements.txt:12-49; app/ponto/webpush.py:39-55; app/core/views_ia.py:37-47 | **aiohttp 3.14.3 → 3.14.4** (x_3). Nenhum import/chamada própria encontrado; os clientes lidos são síncronos. Uso transitivo de servidor, cookies, parser, multipart e WebSocket [nao verificado]. Ganho: reduzir superfície instalada. | sem dona |
-| Baixa | app/requirements.txt:12-49 | **multidict 6.8.0 → 6.9.1** (x_3). Nenhum import ou operação de união/subtração de views encontrado; uso transitivo [nao verificado]. | sem dona |
-| Baixa | app/requirements.txt:12-49 | **msgpack 1.2.2 → 1.2.3** (x_3). Nenhuma decodificação `strict_map_key` encontrada; uso transitivo [nao verificado]. | sem dona |
-| Baixa | app/requirements.txt:30; app/config/settings/saas.py:117; app/config/settings/prod.py:52 | **opentelemetry-api 1.44.0 → 1.45.2** (x_3). Sentry desabilitado; nenhuma propagação traceparent/tracestate encontrada. Uso transitivo [nao verificado]. | sem dona |
-| Baixa | app/chamados/fcm_utils.py:11-16; app/api/views.py:154,180-193 | **pyasn1 0.6.4 → 0.6.5** (x_3). Credencial Firebase interna; PEM e assinatura externa passam por cryptography. Nenhum decoder pyasn1 encontrado; uso transitivo [nao verificado]. | sem dona |
-
-**Cuidados encontrados:** app/chamados/tests/test_glpi_offline.py:43,55,82,95; app/chamados/tests/test_push_fcm.py:106,159,207; app/chamados/tests/test_push_subscription_ativa.py:54,90; mensageria/nucleo/tests/test_sem_rede.py:17,25,32,45. São selos funcionais com dublos e bloqueio de rede em testes; busca de CVEs, pacotes, OSV e pip-audit em testes, `bin/`, crons e LEIS não encontrou selo específico. Busca em BACKLOG não encontrou dona específica.
-
-**Dependências declaradas sem import:** `anthropic` em mensageria/requirements.txt:5, com acesso direto via httpx em mensageria/nucleo/ia.py:79-99; `sentry-sdk[django]` em app/requirements.txt:30, explicitamente desativado em app/config/settings/saas.py:117.
-
-**Risco de reconstrução:** httpx é usado no core sem declaração direta, app/core/views_ia.py:17 e app/requirements.txt:12-49. Na mensageria, está sem pin, mensageria/requirements.txt:4. O runner remenda `HTTPTransport.handle_request` e `AsyncHTTPTransport.handle_async_request`, mensageria/nucleo/runner.py:49-55. Preservar esse contrato ao subir.
-
-**Não lido:** implementação instalada dos pacotes, grafo transitivo, configuração TLS/proxy efetiva e exploração real, indisponíveis na cópia e no dado x_3.
-
-## 29/12 04:08 · sessao c1e20f2849e5 · AUSENCIA-UMA-VIGENTE · construtor · origem=Code
-
-RESUMO: verde | produto saldo -18, teste saldo +10 | proximo: Code conferir RED-CERTO e mutantes | onde: app/relatorios/cartao_pela_celula.py:439
-
-**D-2 — nenhum caminho encontrado.**
-
-A folha retira a falta quando a cobertura vencedora abona o dia inteiro. Essa mesma cobertura inclui o dia em `justificadas`, conjunto que o motor exclui de `datas_falta`. As oito linhas são dispensáveis. `app/folha/export.py:151-160`, `app/ponto/services/efeito_ausencia.py:53-65`, `app/ponto/motor_calculo_v2.py:3024-3047`.
-
-**Entrega**
-
-- Removidas 18 linhas de produto, sem adições. `app/relatorios/cartao_pela_celula.py:439`, `app/ponto/services/espelho.py:1396`.
-- `_decididas` permanece porque alimenta a classificação dos dias em aberto. `app/relatorios/cartao_pela_celula.py:428,482`.
-- F6 ficou com 285 linhas no arquivo de teste, preservando as guardas e a rescisão. `app/folha/tests/test_falta_coberta_por_abono.py:167-202`.
-
-**Mutantes a plantar isoladamente**
-
-- **R1 — palavra histórica.** Antes de `app/relatorios/cartao_pela_celula.py:439`, inserir:
-
-```python
-    if _comp is None and any(not desconta for _, _, _, desconta in parcelas):
-        resumo['datas_falta_com_abono'] = sorted({
-            d for a, d, _, desconta in parcelas
-            if a.tipo == 'falta' and desconta and d in (dias_inteiros or ())
-        })
-```
-
-Após `app/ponto/services/espelho.py:1396`, inserir:
-
-```python
-    for dia in dias:
-        if dia['data'] in resumo.get('datas_falta_com_abono', []):
-            dia['palavra_dia'] += ' · Falta (desconta)'
-```
-
-Mordida esperada em `app/folha/tests/test_falta_coberta_por_abono.py:193`.
-
-- **R2 — retirada indevida da falta sem abono.** Antes de `app/relatorios/cartao_pela_celula.py:439`, inserir:
-
-```python
-    if _comp is None and any(not desconta for _, _, _, desconta in parcelas):
-        resumo['datas_falta'] = [
-            d for d in resumo.get('datas_falta') or ()
-            if d not in datas_falta
-        ]
-```
-
-Mordida esperada em `app/folha/tests/test_falta_coberta_por_abono.py:194-195`.
-
-**Conferência pendente**
-
-Sintaxe dos três arquivos e `git diff --check` conferidos. RED, GREEN, execução dos mutantes, suíte e efeitos em produção [nao verificado]. [nao verificado]
-
-Diff entregue na cópia, sem commit. [nao verificado]
-
-_8289 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8295 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
