@@ -2,7 +2,7 @@ RESPONDIDA por clear_auto (08:21 29/12; o /clear chegou no meio do turno e não 
 
 RESPONDIDA por construtor_2 (03:41 29/12, censo fechado): PAREI: censo-GESTAO-DE-CAMPO-CELULAR | espera Codex
 
-AVISO: CLEAR devido desde 09:12
+AVISO: CLEAR devido desde 09:23
 
 RESPONDIDA por ESMERIL-NA-RUA-2912-0745 (07:42 29/12, corte Ronald, opção (A), sobe como está): PAREI: ! FOLGA-NO-RESOLVER-DIA o Desfazer do botão de folga | espera Ronald, só esta obra; o comboio das 09:20 segue com as outras cinco peças -- (07:24 29/12) o botão está pronto e provado, mas a única volta já foi usada e a releitura achou dois buracos no Desfazer. (1) Mês que o admin trancou sem TXT gerado e com a conta da pessoa ainda aberta: o Desfazer passa e grava a falta de volta. Hoje isso existe em 9 meses de empresa, todos de 04 a 08/2026; de setembro em diante, nenhum. Dos 22 dias com abono dado à mão, nenhum cai num desses meses. (2) Alguém aprova o mês no mesmo segundo em que outro desfaz: hoje todo cancelamento de ausência já tem essa mesma brecha.
    (A) recomendo: sobe como está no comboio seguinte e os dois pontos vão para a lista, porque o botão não piora o que já existe no ar e nenhum caso existe hoje. (B) mais uma volta, só para o Desfazer recusar mês trancado: até 10 linhas de produto e 20 de teste. (C) sobe sem o Desfazer, que volta depois. Prova: logs/FOLGA-NO-RESOLVER-DIA/laco_1/r.md e x_5_medida_em_producao.txt
@@ -28429,3 +28429,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 09:18 FOLGA-NO-RESOLVER-DIA tranca no Desfazer: leitura final nova APROVADA na árvore 0c33946e2, um erro bobo curado (selo sem o leitor declarado); fila sem vez: tranca no mesmo segundo do Desfazer e teste próprio para dia 21 e transferência
 - 09:19 colhido ESCOPO-POR-BASE r_c39d/r.rc (09:18 rc=0): as provas do segundo comboio fecharam, 31 de 31; as cinco leituras finais que faltavam abertas
 - 09:19 DESPACHO comboio c39d: leituras finais do TXT da rescisão, senha, miolo, tela e data digitada -> opus
+- 09:21 FOLGA-NO-RESOLVER-DIA folga no Resolver dia: leitura final APROVADA na árvore 009df852c, com APROVA-DIFF; a mensagem do merge passa a dizer que a volta pede a migration 0083 desfeita antes; dois itens foram à lista
+- 09:24 DATA-DIGITADA: leitura final APROVADA na árvore 9c8ce5cb9; dois pontos à lista (marcar a opção antes de digitar; data futura com Enter não avisa)
+- 09:24 DESPACHO ESCOPO-POR-BASE autor na trilha (MANHA-SEIS-RESPOSTAS, item 1): construtor_ob1 -> Codex, armado para depois das contas no ar
+- 09:25 TXT-RESCISAO-DOMINIO: leitura final APROVADA na árvore 95245e99d, com APROVA-DIFF; mensagem do merge corrigida; à lista: reativado depois de um arquivo de rescisão (antes da primeira data) e a remissão do corte 1350 na skill de dinheiro
+- 09:25 DESPACHO TXT-RESCISAO-DOMINIO remissão do corte 1350 na skill de dinheiro: construtor_remissao -> Codex (pétrea, mão única), atrás da bateria
