@@ -1,7 +1,106 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 15:41** · publicado em **29/12/2026 15:41** (UTC-3)
+> Ultima resposta processada: **29/12/2026 15:43** · publicado em **29/12/2026 15:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 15:43 · sessao 8d92866593b7 · GESTAO-DE-CAMPO-CELULAR · leitura · origem=Code
+
+RESUMO: mesma classe sim | decisao: perguntar | bloqueia 1 | fila 5 | onde: app/chamados/services/resolver.py:173
+
+**1. Mesma classe — sim.**
+
+- x_2: “O calendário ainda revela a data da pergunta interna pelo número do chamado comum.” `x_2_leitura_da_pessoa.md:3`.
+- x_1: “Meu dia ainda revela informação pela contagem de casos.” `x_1_leitura.md:3`.
+- x_3 já havia colocado a dependência dessa data na fila. O laço por classe vale mesmo com arquivos diferentes. `CLAUDE.md:222-226`.
+
+**2. O fato se confirma por leitura do código.**
+
+- Viva: o universo exclui internos próprios, mas `_com_dia` calcula datas sem recorte de visibilidade. O juiz da folha paga classifica os casos antes de separar os vivos. `app/core/views_gestao_campo.py:79-84`, `app/chamados/services/resolver.py:95-102,170-195`.
+- O juiz considera perguntas pelo chamado que contém a disputa, independentemente do destino. A competência do fato mais recente determina o pagamento. `app/chamados/juizes.py:2812-2837`.
+- Lavrada: a fotografia nasce do mesmo `montar_casos`, grava `folha_paga` e reutiliza essa classificação na separação dos vivos. `app/chamados/services/lista_resolver_lavrada.py:138-170`, `app/chamados/services/resolver_lavrado.py:77,129-136`.
+- A data autorizada é corrigida depois da exclusão. Portanto, atravessar o corte entre competências com pagamentos diferentes pode fazer o caso comum desaparecer ou voltar, alterando a contagem. `app/core/views_gestao_campo.py:86-111`, `app/ponto/janelas.py:36-45`, `app/templates/core/_gestao_campo_meu_dia.html:23-29`.
+- Reprodução executada [nao verificado].
+
+**3. Segura o pouso — sim.** [nao verificado]
+
+- Dos seis bloqueios do corte, o pertinente é o sigilo do titular: informação interna determina o conteúdo exibido, contrariando o item (3). Os números seguem a classificação da casa. Os outros bloqueios não foram demonstrados neste ponto. `app/docs/CORTES.md:3530-3533`.
+- O PRINCIPIO exige reprodução pela porta de produção ou dado real. A dispensa exige demonstrar ausência de produtor nas portas pertinentes. Essa ausência [nao verificado]. Vale “Duvida bloqueia”. `CLAUDE.md:166-172`.
+- Hoje são zero supervisores atingidos, zero minutos alterados, com 71 chamados dessa estrutura em 67 pessoas. `x_5_medida.txt:3-5`, `app/docs/CORTES.md:3526`.
+- O limite de 10 pessoas reduz o escopo, respeitados os bloqueios vigentes. A medida não libera o sigilo. `CLAUDE.md:250-253`.
+
+**4. Teto esgotado.**
+
+- Redução possível: substituir as linhas 79-81 pelo universo da equipe excluindo o usuário titular. Retirar 87-88 e simplificar 105 para `dia = c['dia_do_fato'] or c['dia']`. `app/core/views_gestao_campo.py:79-105`.
+- Os casos próprios sairiam das duas listas e dos totais, permanecendo na Pessoa. Ajustar as expectativas dos testes correspondentes. `app/core/views_gestao_campo.py:111,176-185,224`, `app/core/tests/test_gestao_campo.py:550-573`.
+- Essa redução exige decisão do autor do corte: a exceção expressa nos números abrange somente os internos do titular. Alternativa prevista pela lei é encerrar a fatia sem pouso, usando a Pessoa existente. `app/docs/CORTES.md:3530-3533`, `CLAUDE.md:270-281`.
+
+**5. Comboio:** sim, as peças 1 a 4 podem seguir sem alteração, conforme a independência informada em `x_7_fatos.txt:6`. A árvore separada precisa cumprir os portões de pouso. `.claude/skills/raias-e-pouso/SKILL.md:42-46`.
+
+**6.** Não se aplica enquanto o bloqueio permanecer. `CLAUDE.md:171-172`.
+
+## 29/12 15:42 · sessao 95a7de567cdf · ESCOPO-POR-BASE · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suite; opus verificar | onde: app/core/media_protegida.py:107
+
+Construção entregue na cópia, em uma volta. Certificação dos testes [nao verificado]. [nao verificado]
+
+**Teto conferido pelo diff**, incluindo os dois arquivos novos, contados separadamente.
+
+| Categoria | Postas | Tiradas | Total | Teto |
+|---|---:|---:|---:|---:|
+| Produto | 80 | 30 | 110 | 120 |
+| Testes | 132 | 8 | 140 | 140 | [nao verificado]
+
+Arquivos novos incluídos na contagem (`app/templates/core/_quadro_neutro.html:1`, `app/core/tests/test_smoke_quadro_neutro.py:1`). Nenhuma pendência de construção identificada.
+
+### Decisões
+
+- **A-1** — Origem consultada pelo modelo, ação e caminho completo na trilha. `app/core/media_protegida.py:117`
+- **A-2** — Direito Sistema e anotação de órfãos pela guarda existente. `app/core/media_protegida.py:78`, `:100`, `:121`
+- **A-3** — Cinco escritores usam schema, preservam nome e acréscimo e registram o caminho completo. `app/holerite/views.py:662`, `:1657`, `app/relatorios/lote_espelho.py:125`, `app/folha/porta_export.py:1495`, `app/chamados/services/competencia_trancada.py:318`
+- **A-4** — Legados sujeitos à mesma consulta. `app/core/media_protegida.py:120`
+- **A-5** — Separação entre logs e PDFs de cartões. `app/core/media_protegida.py:65`, `:110`
+- **A-6** — Plano e raiz sem origem comprovável. `app/core/media_protegida.py:74`
+- **A-7** — Quadro SVG embutido, com captura de erro nas duas cascas. `app/templates/core/_quadro_neutro.html:1`, `app/templates/base.html:89`, `app/templates/base_app.html:81`
+- **A-8** — Preservação do `onerror` próprio e recuperação do texto alternativo ao trocar a imagem. `app/templates/core/_quadro_neutro.html:9`, `:18`
+- **A-9** — Parcial embutido e contrato HTTP preservado. `app/templates/core/_quadro_neutro.html:1`, `app/core/media_protegida.py:138`
+- **A-10** — Diff restrito aos 15 arquivos autorizados no brief.
+
+### RED e mutantes a plantar
+
+**R1 — Escritores.** Em cada linha, retirar `_schema, ` do trecho indicado. Em outro mutante, trocar `log media/%s` por `log/%s` na descrição daquele escritor.
+
+| Trecho antes → depois | Teste que deve derrubar | [nao verificado]
+|---|---|
+| `LOG_ENVIO, _schema,` → `LOG_ENVIO,` | `test_log_do_envio` — `app/holerite/tests/test_selo_job_envio.py:81` |
+| `LOG_JOB, _schema,` → `LOG_JOB,` | `test_log_do_lote` — `app/holerite/tests/test_selo_job_lote.py:74` |
+| `LOG_LOTE, _schema,` → `LOG_LOTE,` | `test_log_do_caderno` — `app/relatorios/tests/test_selo_job_lote_espelho.py:168` |
+| `LOG_DA_MEDICAO, _schema,` → `LOG_DA_MEDICAO,` | `test_log_da_medicao` — `app/folha/tests/test_porta_sem_beco.py:73` |
+| `LOG_DIR, _schema,` → `LOG_DIR,` | `test_MORDE_competencia_grande_vai_para_processo_proprio` — `app/chamados/tests/test_competencia_trancada.py:79` |
+
+Mutante adicional de direito: `autorizado = _direitos(u, direitos)` → `autorizado = True`. Os cinco testes devem falhar pela conta sem direito. `app/core/tests/test_media_protegida.py:20`
+
+**R2 a R5 — Origem e classificação.**
+
+| RED | Trecho antes → depois | Teste | [nao verificado]
+|---|---|---|
+| R2, origem alheia | `descricao__regex=r'log media/' + re.escape(path) + r'($\|\s\|\))'` → `descricao__contains='log media/'` | `test_pastas_de_sistema` — `app/core/tests/test_media_protegida.py:206` |
+| R3, caminho incompleto | `r'($\|\s\|\))'` → `r''` | `test_legado_caminho_inteiro_e_par_da_trilha` — `app/core/tests/test_media_protegida.py:190` |
+| R3, par incorreto | Retirar `modelo=consulta[0],` ou `acao=consulta[1],`, separadamente | Mesmo teste — `app/core/tests/test_media_protegida.py:190` |
+| R4, plano e raiz | `if consulta and path.endswith('.log') and` → `if consulta is None or path.endswith('.log') and` | `test_pastas_de_sistema` — `app/core/tests/test_media_protegida.py:206` |
+| R4, anotação | `_anotar_orfao(u, path)` → `pass`, no ramo de sistema | Mesmo teste — `app/core/tests/test_media_protegida.py:240` |
+| R5, pasta inteira | `if pasta == 'cartoes_lote/' and path.endswith('.log'):` → `if pasta == 'cartoes_lote/':` | `test_cartoes_lote` — `app/core/tests/test_media_protegida.py:169` |
+
+**R6 — Navegador.** Todos os mutantes abaixo devem derrubar `test_duas_cascas`, em `app/core/tests/test_smoke_quadro_neutro.py:26`.
+
+- `{% include 'core/_quadro_neutro.html' %}` → linha vazia, em cada casca separadamente. `app/templates/base.html:89`, `app/templates/base_app.html:81`
+- `}, true);` → `}, false);` para retirar a captura. `app/templates/core/_quadro_neutro.html:17`
+- Retirar o bloco `if (url.origin !== location.origin || ... ) return;` para eliminar o filtro de endereço. `app/templates/core/_quadro_neutro.html:12`
+- `else img.alt = alt;` → `else img.alt = texto;` para perder a recuperação do texto alternativo. `app/templates/core/_quadro_neutro.html:24`
+
+Suite, execução do RED e morte dos mutantes reservadas à sessão. Resultados [nao verificado]. [nao verificado]
+
+Perguntas de lei: 0.
 
 ## 29/12 15:41 · sessao 167c0fa98edf · ESCOPO-POR-BASE · leitura · origem=Code
 
@@ -1166,39 +1265,4 @@ Perguntas de lei: 0.
 
 LEI-AKITA: origem=abertura da Resolver, testemunha=GET pessoa e contados da linha, RED=A-R1 a A-R8, quem-mais-le=componente comum e ouvintes da Resolver, juizes novos=0, padrao=Single Source of Truth
 
-## 29/12 14:36 · sessao a0919690686e · ESCOPO-POR-BASE · construtor · origem=Code
-
-RESUMO: verde | proximo: Code rodar R1, R2 e conferir mutante | onde: app/core/tests/test_media_protegida.py:64
-
-- **Cura:** hora fixa UTC acrescida de `timedelta(minutes=Batida.objects.count())`. Sem relógio real ou estado novo. `app/core/tests/test_media_protegida.py:67`.
-- **Teto:** 220 inserções, 0 exclusões de teste desde `ac1a481a`. Delta desta volta: +3/-2. Zero linhas de produto.
-- **Mutante:** retirar o acréscimo de `timedelta` na linha 67. R1 deve voltar a falhar por duplicidade, conforme a restrição em `app/ponto/models.py:111` e as chamadas repetidas nas linhas 88 e 98 do teste.
-
-`git diff --check` passou. R1, R2 e mutante aguardam certificação pelo Code [nao verificado]. [nao verificado]
-
-## 29/12 14:35 · sessao df3e51639b5f · CENTRAL-DE-ACAO-LISTA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 9 | proximo: passos 1, 2 e 4 | onde: app/chamados/services/resolver_lavrado.py:48
-
-**DIVERGENCIA**
-
-Nenhuma. D1 fechada, sem nova divergência. O limiar de 0,3 s agora abrange `_he_atual` inteiro, inclusive o trabalho posterior a `casos_de_he`. A conta da Central é medida separadamente. Leitura fiel ao aval. `x_1_aval.txt:6`, `CLAUDE.md:31`, `app/chamados/services/resolver_lavrado.py:48-56`, `app/chamados/views_resolver.py:322`.
-
-**OBSERVACAO**
-
-- O1 — Passo 1. Conforme às letras a) e d). O diff fornecido respeita o local do corte. Manter os oito testes intactos, duas voltas, sem LACO e medida antes do pouso. A espera pela competência 12 caiu. `app/docs/CORTES.md:2604-2607`, `:3317`, `CLAUDE.md:150-153`.
-- O2 — Passo 2. Envelope e alternância autorizados. Aplicar o limiar de ≥ 0,3 s na mediana com a cura aplicada. Na gaveta, cumprir distribuição 4/3/3, três filtros, três voltas, excluir respostas vazias e conferir mediana e 90% abaixo de 1 s, com a pergunta do miolo se errar o alvo. `bin/sonda_leitura.sh:225-238`, `app/docs/CORTES.md:2606`, `x_1_aval.txt:6`.
-- O3 — Passo 3. Condição, dependência, teto 50/150 e uma volta corretos. Preservar os dois juízes, a busca por CPF e a ordem dos atos em lote. `x_1_aval.txt:7`, `:13`, `app/ponto/services/gestao_he.py:302-303`.
-- O4 — Passo 4. Pode abrir sem esperar a medida. Teto 70/180, uma volta, validade de 60 s, três buscas no máximo, todas as invalidações e provas de navegador. Aplicar os selos de front pertinentes. `x_1_aval.txt:8`, `:10`, `:13`, `.claude/skills/front-ui/SKILL.md:15`.
-- O5 — Passo 5. Condição e teto 80/200 corretos. Preservar respostas no recorte inteiro, contagens, paginação e retorno à leitura viva. `x_1_aval.txt:9`, `:13`, `app/chamados/services/resolver_lavrado.py:123-130`.
-- O6 — Passo 6. Igualdade integral, na mesma fotografia, com ordem, minutos, filtros, pílulas e páginas, zero diferença. `x_1_aval.txt:10`, `app/docs/CORTES.md:2903`.
-- O7 — Passo 7. Ordem autorizada. Mantém-se a regra de comboio de até 30 minutos, ressalvada a vez expressa do item (1). `.claude/skills/raias-e-pouso/SKILL.md:41-45`.
-- O8 — Passo 8. Registro correto. Retirar o item (8) somente quando abrir o item (3). Aviso final com mediana e pior tempo das quatro ações. `app/docs/BACKLOG.md:3070`, `app/docs/LEIS.md:134`, `:140`, `x_1_aval.txt:15`.
-- O9 — ENTRADA-DE-OBRA. Cabem nas duas obras existentes, com tetos escritos. Cumprir dossiê, perguntas aplicáveis, recibo da reconferência e rito comum de prova. `app/docs/BACKLOG.md:3069-3073`, `CLAUDE.md:239-241`, `:255-289`, `.claude/skills/fila-e-dossie/SKILL.md:32-34`.
-
-**NAO VERIFICADO**
-
-- Hashes, junção, patch-id, dez defeitos plantados, resultados dos testes, estado dos comboios e medidas de produção. [nao verificado] [nao verificado]
-- Registro local do novo aval e recibo da reconferência. [nao verificado]
-
-_8444 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8446 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
