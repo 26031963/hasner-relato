@@ -1,7 +1,54 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 21:54** · publicado em **28/12/2026 21:53** (UTC-3)
+> Ultima resposta processada: **28/12/2026 21:58** · publicado em **28/12/2026 21:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 21:58 · sessao 84951fa1e9e5 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: verde | produto 2 de 10, teste 60 de 60 | proximo: Code conferir RED, mutantes, suite e sombra | onde: app/ponto/motor_calculo_v2.py:746
+
+### Decisões
+
+- **D-1.** Exclusão do par cru com entrada e saída idênticas às da ata. Preservado o filtro pelo dia do juiz. `app/ponto/motor_calculo_v2.py:748`
+- **D-2.** Dicionário `intervalos` intacto. `app/ponto/motor_calculo_v2.py:749`
+- **D-3.** Comentário curto explicando a abertura gravada como saída. `app/ponto/motor_calculo_v2.py:746`
+- **D-4.** Três testes pela fábrica e pelo `calcular_mes` reais, com células em memória. Ambos os cadastros selecionam `Motor12x36ComEscala`. `app/ponto/motor_calculo_v2.py:4182`, `app/ponto/tests/test_par_repetido_pelo_marco.py:38`
+- **D-5.** Datas e batidas fixas nos três casos. `app/ponto/tests/test_par_repetido_pelo_marco.py:43`
+
+### Conta à mão
+
+| Caso | Antes, estimado | Depois, estimado |
+|---|---:|---:|
+| col992, 18/12 | 299,738 × 2 + 323,521 = 923,00 min | **623,26 min** |
+| col200, 30/10 | 2 pares | **1 par** |
+
+O par da col200 tem duração bruta de 239,60 minutos. O teste exige sua unicidade em toda a lista de períodos. A pausa de 118,02 minutos da col992 permanece para a fatia autorizada posteriormente. `app/ponto/motor_calculo_v2.py:748`, `app/ponto/motor_calculo_v2.py:3244`
+
+### RED-CERTO
+
+| Defeito | Linha atual | Linha mutante | Teste que deve cair | [nao verificado]
+|---|---|---|---|
+| (a) Restaurar a duplicação | `if _dmap.get(localizar(e), localizar(e).date()) != dia and (e, x) != (ent, sai)]` | `if _dmap.get(localizar(e), localizar(e).date()) != dia]` | Casos 1 e 2, duas cópias |
+| (b) Comparar só entrada | Mesma linha 748 | `if _dmap.get(localizar(e), localizar(e).date()) != dia and e != ent]` | Caso 3, desaparece o par com saída diferente |
+| (c) Comparar só saída | Mesma linha 748 | `if _dmap.get(localizar(e), localizar(e).date()) != dia and x != sai]` | Caso 3, desaparece o par com entrada diferente |
+| (d) Suprimir o par da ata | `periodos.append((ent, sai))` | `pass` | Casos 1 e 2, nenhuma cópia. Caso 3, falta o par da ata |
+
+A expectativa na BASE é RED nos casos 1 e 2 e passagem no caso 3. A execução permanece [nao verificado]. `app/ponto/tests/test_par_repetido_pelo_marco.py:43`
+
+### Guardas e entrega
+
+- Dois arquivos alterados, dentro do teto, com sintaxe verificada por AST.
+- Zero juiz novo e regra de pausa preservada. `app/ponto/motor_calculo_v2.py:745`
+- O teste existente B-P4b injeta deliberadamente uma cópia para conferir a releitura. Permanece intacto. `app/ponto/tests/test_o280_bateria_da_lei.py:5370`
+- Os leitores incluem fechamento, espelho, cartão, calendário e exportação. `app/ponto/services/fechamento.py:419`, `app/ponto/services/espelho.py:1249`, `app/relatorios/pdf_espelho.py:180`, `app/colaboradores/services/calendario.py:782`, `app/folha/export.py:4`
+
+### Pendências
+
+A configuração empresarial da janela de HE não consta do dado fornecido. O teste utiliza a janela desativada e cadastro em memória para isolar a duplicação, com `SimpleTestCase`. `app/ponto/tests/test_par_repetido_pelo_marco.py:29`
+
+RED, mutantes, suíte, impacto nas quatro competências e eventual efeito da herança de seis horas aguardam conferência pelo Code e pelo opus verificador. [nao verificado] [nao verificado]
+
+Diff entregue na cópia, sem commit. [nao verificado]
 
 ## 28/12 21:54 · sessao 70eb5b7e0885 · ESCOPO-POR-BASE · construtor · origem=Code
 
@@ -1034,69 +1081,4 @@ O item 2 procede pela leitura disponível. A raiz não contém `.git`, então o 
 - A menor intervenção no caminho apontado consiste em quatro linhas antes da emissão em `perguntar_entradas_pendentes`, usando `janela_atual` e a mesma `competencia_ja_paga`. A regra de pagamento já existe (`app/ponto/janelas.py:72-75`, `app/folha/services/competencia_paga.py:23-63`). Deve preservar cobranças ordinárias autorizadas pela L-113 (`app/docs/LEIS.md:160`).
 - RED proposto pela API real: órfã recente mais entrada antiga aberta no próprio dia de turno cruzado fechado, competência antiga entregue ou paga externamente, sem pergunta preexistente. A competência aberta é o controle positivo. A ausência da pergunta antiga deve falhar hoje [nao verificado].
 
-## 28/12 21:12 · sessao 79f705cf190b · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: conserto na origem em 4 linhas (proposta) | dias que mudam: col992 18/12, col200 30/10 (estrutura), demais [nao verificado] | col992 18/12: hoje 323,52, parte (1) 923,00, com o conserto ≈623,27, a lei 505,25 min | onde: app/ponto/motor_calculo_v2.py:741-745
-
-**Limite da leitura:** a cópia disponível está sem `.git`, já contém o filtro pelo mapa do juiz e não contém `_recuperar_entrada`. A identidade com 2f408d493 está [nao verificado]. Os valores da parte (1) vêm dos anexos.
-
-### 1. Origem
-
-- `_periodos_pelo_marco` conserva o par da geometria quando ele pertence a outro dia e depois acrescenta o mesmo par vindo da ata. Nasce a duplicação. `app/ponto/motor_calculo_v2.py:741-745`.
-- Para reproduzir col992, a célula de 17/12 precisa reivindicar pelas lâmpadas o par da madrugada de 18/12. A célula de 18/12 precisa deixar de substituí-lo, por ausência, recusa, abertura ou desalinhamento. O estado concreto das células está [nao verificado]. `app/ponto/motor_calculo_v2.py:668-732`.
-- Essa combinação exige divergência entre ata e geometria, além da passagem pelas guardas de aceitação. O censo fornecido encontrou somente col992 e col200 nas cinco competências. A exclusividade causal está [nao verificado].
-
-### 2. Conserto na origem
-
-Em `_periodos_pelo_marco`, conservar o filtro pelo dia do juiz e acrescentar à substituição duas condições. `app/ponto/motor_calculo_v2.py:741-745`.
-
-- Remover também o par cru exatamente igual a `(ent, sai)`.
-- Remover também a chave de intervalo correspondente à mesma entrada antes de instalar a pausa julgada.
-
-A publicação continua atribuindo o dia pelo juiz. `app/ponto/motor_calculo_v2.py:2795-2826`.
-
-Isso preserva a cauda diferente da véspera e o turno legítimo começado após meia-noite. O partido já sai dessa função. O plantão compartilha a origem, portanto precisa de caso de guarda. `app/ponto/motor_calculo_v2.py:616-627,3977-3984`.
-
-Há uma dívida adicional possível. O mapa do dia indexa marcas de tipo gravado E. Uma entrada reconhecida pelo juiz com tipo invertido pode escapar e cair na data civil. `app/ponto/motor_calculo_v2.py:993-1004,2798`. O impacto dessa dívida está [nao verificado].
-
-### 3. Col992
-
-O juiz apresentado em T deixa 17/12 aberto e reconhece **dois turnos de 18/12**. A madrugada pertence ao dia 18 pela L-085. A abertura de 17 permanece uma pendência. `app/docs/LEIS.md:119`, `app/ponto/juiz_batida.py:351-360`.
-
-| Dia | Hoje | Parte (1) | Com conserto* | Lei |
-|---|---:|---:|---:|---:|
-| 17/12 trabalhado/noturno | 0/0 | 0/0 | 0/0 | 0/0 |
-| 18/12 trabalhado | 323,52 | 923,00 | 623,27 | 505,25 |
-| 18/12 noturno legal | 205,83 | 620,41 | 413,12 | 413,12 |
-
-Fonte dos medidos: `hoje3/s_202612.txt:11911`, `p1j/s_202612.txt:11911` e anexos x_1/x_3. *Conserto estimado pela retirada de uma cópia, sem execução.
-
-- Madrugada: 299,73 − 118,02 de pausa = 181,72 min. Turno da tarde: 323,53 min. Total devido: **505,25 min**. L-032, `app/docs/LEIS.md:82`.
-- Noturno: 207,30 + 205,83 = 413,12 min legais, considerando a redução e a ausência de prorrogação inferidas da medida. `app/ponto/motor_calculo_v2.py:82-148`. Cadastro efetivo [nao verificado].
-- Após retirar a dobra, **ainda sobram 118,02 min trabalhados**, exatamente a pausa. O noturno já a desconta. O restante é dívida estrutural da recuperação da entrada e do gatilho de desconto da pausa. `app/ponto/motor_calculo_v2.py:3190-3224,3651-3679`.
-
-### 4. Col200
-
-- 30/10 tem duas cópias de 02:00:31–06:00:07, ambas zeradas hoje e na parte (1). O juiz T atribui esse turno a **29/10**. Pela L-085, 30/10 deve valer 0 trabalhado e 0 noturno. `app/docs/LEIS.md:119`.
-- Aplicando estritamente T, sem pausa válida, são 239,60 trabalhados e aproximadamente 205,12 noturnos legais em 29/10. O relato registra entrada faltante, portanto a interpretação definitiva das três marcas depende do cadastro e dos papéis gravados [nao verificado]. `app/docs/RELATO.md:16382,1974`.
-- O valor de 29/10 após o conserto está [nao verificado]. Retirar a duplicação não resolve sozinho a divergência entre D e T. `app/ponto/motor_calculo_v2.py:993-1004,2798`.
-
-### 5. Alternativa
-
-Sim, seria remendo pela LEI-AKITA 1. Deixar de recuperar a segunda cópia conservaria o par duplicado na origem, permitiria outras rubricas duplicadas e deixaria a atribuição de dia e a pausa incorretas. `CLAUDE.md:11-14`, `app/docs/LEIS.md:59`, `app/ponto/calculador/periodo.py:721-755`.
-
-### 6. Teste vermelho [nao verificado]
-
-- **Col992:** reproduzir as marcas e a pausa de T, montar as células pela porta normal e exigir exatamente dois pares fechados em 18/12, madrugada única, pausa descontada e total de 505,25/413,12. Pega o defeito que restaura a duplicação e o que recupera a pausa como trabalhado. L-032, L-085 e L-110 (`app/docs/LEIS.md:82,119,138`).
-- **Col200:** marcas 02:00:31, 03:00:50 e 06:00:07. Exigir um único par cru, atribuído ao dia 29 pelo juiz. Pega o defeito que duplica ou apaga o par, mesmo quando a soma financeira permanece zero. L-085 e L-110 (`app/docs/LEIS.md:119,138`).
-- O B-P4b existente injeta a duplicação no resultado para testar a releitura. Falta testar seu nascimento no motor. `app/ponto/tests/test_o280_bateria_da_lei.py:5383-5479`. Os testes acima são propostas [nao verificado].
-
-### 7. Outros zeros
-
-- Par invertido **pelo corte da entrada efetiva** pode voltar a contar. Par cru invertido ou aberto exige corrigir sua própria origem. `app/ponto/motor_calculo_v2.py:3180-3195`.
-- Sem marco, a janela devolve `None` e não há entrada cortada a recuperar. `app/ponto/motor_calculo_v2.py:1790-1803,1943-1967`.
-- Col1105, 18/12, passa de 0 a 239,3 min conforme x_1. As marcas e o mecanismo específico estão [nao verificado].
-
-**Recomendação:** autorizar a substituição do par cru na origem, com os dois testes vermelhos, e exigir o acerto dos 118,02 min da pausa antes do pouso pela L-110. `app/docs/LEIS.md:138`.
-
-_8157 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8158 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

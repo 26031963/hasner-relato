@@ -27745,3 +27745,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 21:52 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_p2c/r.rc (21:44 rc=124): a segunda volta da parte (2) parou por tempo com o código quase inteiro na cópia, 12 quedas no arquivo da obra e 122 e 244 linhas contra o teto de 120 e 240; guardado em cf5296f0e (refs/rescaldo/dia-p2-wip)
 - 21:52 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: fechar as 12 quedas e voltar ao teto, a mesma segunda volta -> Codex construtor (construtor_p2d); não é terceira volta
 - 21:52 ESCOPO-POR-BASE, senha: a prova achou uma função pública que derruba sessões sem trilha; virou interna e o selo aprendeu a trilha estrita, 4 defeitos pegos; commit 6fc959d5e (refs/rescaldo/senha-s3), prova, suíte e leitura religadas nele
+- 21:57 colhido ESCOPO-POR-BASE construtor_t1a/r.rc (21:54 rc=0): o lote 1 da T1, os atos da conta, em 379 e 401 linhas; junto à base consertada em 77b95bff6, com dois acertos (a transação da trava do alvo e a matriz antiga que usava a própria conta); prova r_t1a na pista
+- 21:57 DESPACHO ESCOPO-POR-BASE: a tela que grava, lote 2 da T1 -> Codex construtor (construtor_t1b, 21:57)
