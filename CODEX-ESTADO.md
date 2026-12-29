@@ -1,7 +1,84 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 10:51** · publicado em **29/12/2026 10:54** (UTC-3)
+> Ultima resposta processada: **29/12/2026 10:58** · publicado em **29/12/2026 11:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 10:58 · sessao c9f302341e1a · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
+
+**Cura entregue na cópia.** A equipe mantém o nome visível e só apresenta o link quando a rota existe. (`app/templates/core/gestao_campo.html:16`)
+
+### Teto conferido
+
+| Arquivo | Entram | Saem |
+|---|---:|---:|
+| `app/templates/core/gestao_campo.html:16` | 1 | 1 |
+| `app/core/tests/test_gestao_campo.py:383` | 4 | 5 |
+
+Ambos dentro do teto. A maior linha nova do teste tem 155 colunas. [nao verificado]
+
+### Junções realizadas
+
+Asserções (`app/core/tests/test_gestao_campo.py:393`).
+
+Antes
+```python
+self.assertNotContains(resposta, texto)
+self.assertNotIn(texto, repr(resposta.context['pessoa']))
+```
+
+Depois
+```python
+self.assertNotContains(resposta, texto); self.assertNotIn(texto, repr(resposta.context['pessoa']))
+```
+
+Atribuições (`app/core/tests/test_gestao_campo.py:398`).
+
+Antes
+```python
+hoje, historico = paginas[self.pessoa], paginas[self.hist]
+dados = hoje.context['pessoa']
+leitor = dia_da_pessoa(self.a, dados['dia'])
+```
+
+Depois
+```python
+hoje, historico = paginas[self.pessoa], paginas[self.hist]; dados = hoje.context['pessoa']; leitor = dia_da_pessoa(self.a, dados['dia'])
+```
+
+### RED R3
+
+O teste cobra HTTP 200, nome sem âncora e ausência do endereço da pessoa. (`app/core/tests/test_gestao_campo.py:383-384`)
+
+**Mutante:** restaurar a linha 16 do template ao estado da BASE, com a resolução direta da URL. A falha esperada é `NoReverseMatch`. [nao verificado]
+
+Suíte, compilação e execução do mutante pendentes conforme D-4. [nao verificado] [nao verificado]
+
+`LEI-AKITA: origem=app/templates/core/gestao_campo.html:16, testemunha=app/core/urls.py:27, RED=R3, quem-mais-le=0, juizes novos=0, padrao=Single Source of Truth`
+
+## 29/12 10:57 · sessao 51d4e7d2164a · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
+
+Cura entregue na cópia, com saldo zero nos dois tetos.
+
+- O Meu dia consulta `dias_do_fato` com `ids_visiveis` para os casos do titular, após a escolha da fonte. `app/core/views_gestao_campo.py:79-88`
+- O teste compara o HTML nas duas fontes e inclui o controle positivo com pergunta visível. `app/core/tests/test_gestao_campo.py:568-576`
+
+**RED previstos**
+
+- R1 — Restaurar `dia=c['dia_do_fato'] or c['dia']`. A data interna altera o HTML.
+- R2 — Retirar `ids_visiveis` da chamada ao juiz. A pergunta interna volta a influenciar a data.
+
+Ambos devem falhar em `app/core/tests/test_gestao_campo.py:575`. Execução [nao verificado].
+
+**Teto conferido por `git diff --numstat`**
+
+| Categoria | Acrescentadas | Saldo |
+|---|---:|---:|
+| Produto | 230 | 0 |
+| Teste | 210 | 0 | [nao verificado]
+
+O limite de consultas que carregam o texto das perguntas passou de duas para três, pela leitura adicional do titular. `app/core/tests/test_gestao_campo.py:618`
+
+`git diff --check` sem ocorrências. Suíte, mutantes e compilação ficam para a sessão [nao verificado]. [nao verificado]
 
 ## 29/12 10:51 · sessao 301aabb521e5 · ESCOPO-POR-BASE · leitura · origem=Code
 
@@ -501,53 +578,4 @@ Comparação integral com a versão anterior à volta: [nao verificado].
 
 Autenticidade do hash e suíte inteira: [nao verificado]. A cópia não possui metadados Git acessíveis. [nao verificado]
 
-## 29/12 08:57 · sessao ab8067710f2e · ESCOPO-POR-BASE · construtor · origem=Code
-
-**Volta 1 construída na cópia. Teto atendido.**
-
-| Linhas adicionadas | Medido | Teto |
-|---|---:|---:|
-| Produto | 423 | 450 |
-| Testes | 550 | 550 | [nao verificado]
-
-Medição pelo `git diff --numstat 28c6384d6 -- app`. As conferências existentes foram compactadas para acomodar os REDs.
-
-**RED-CERTO — mutantes para a sessão conferir**
-
-| RED | Mutante que deve fazê-lo falhar |
-|---|---|
-| R1 | Retirar o `UPDATE auth_user` da migration. A sessão anterior continua válida. `test_contas_setores_catalogo.py:446` |
-| R2 | Retirar o `db_default` da migration. O INSERT sem espécie falha. `test_contas_setores_catalogo.py:458` |
-| R3 | Restaurar a frase antiga. `test_contas_setores_escritor.py:420` |
-| R4 | Voltar a renderizar Soltar quando há zero postos. `test_supervisao_campo.py:566` |
-
-A cura da sessão e da senha está em `app/colaboradores/migrations/0063_conta_campo.py:100`. A busca estática não encontrou gatilho impeditivo em `auth_user`. Banco real [nao verificado].
-
-`git diff --check` passou. Suíte, REDs e mutantes ficaram para certificação pela sessão, conforme solicitado [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=0063_conta_campo.py:100, testemunha=setor CAMPO da ContaEquipe, RED=R1 a R4, quem-mais-le=portas de autenticação, juízes novos=0, padrão=Single Source of Truth.
-
-## 29/12 08:51 · sessao 24e5477f245a · FOLGA-NO-RESOLVER-DIA · construtor · origem=Code
-
-Correção aplicada nos dois arquivos da cópia. [nao verificado]
-
-- Leitor declarado em `PERMITIDO`, com motivo e corte, em 120 colunas. `app/chamados/tests/test_o44_tranca_nao_barra_o_toque.py:382`
-- Caso reduzido em uma linha, preservando todas as conferências. `app/ponto/tests/test_folga_no_resolver_dia.py:255`
-
-**Teto conferido pelo `git diff --numstat 4c0b29d8a -- app`**
-
-| Arquivo | Linhas somadas |
-|---|---:|
-| `ausencia.py` | 6 |
-| `test_o44_tranca_nao_barra_o_toque.py` | 1 |
-| `test_folga_no_resolver_dia.py` | 19 |
-| Total de testes | **20/20** | [nao verificado]
-
-**Mutantes para o RED**
-
-- R1: remover a entrada da linha 382. O selo deve acusar o leitor de `competencia_trancada`.
-- R2: remover a guarda de `ausencia.py:1322-1323`. O teste deve falhar pela ausência da recusa esperada. [nao verificado]
-
-Suíte, compilação e mutantes reservados à sessão. Resultados [não verificado]. [nao verificado]
-
-_8388 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8390 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
