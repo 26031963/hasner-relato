@@ -1,7 +1,81 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 12:35** · publicado em **29/12/2026 12:36** (UTC-3)
+> Ultima resposta processada: **29/12/2026 12:40** · publicado em **29/12/2026 12:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 12:40 · sessao 3a000749e85e · ESCOPO-POR-BASE · leitura · origem=Code
+
+RESUMO: há lacuna na lei viva | proximo: abrir pergunta de lei | onde: CLAUDE.md:203-215
+
+**1.** O Codex é o construtor do `app/` comum e dos testes. Não há substituto autorizado para a recusa de conteúdo descrita (CLAUDE.md:329-337). [nao verificado]
+
+**2. Candidatas**
+
+- CODEX item 2: não responde porque a substituição por Sonnet abrange somente leitura, censo e sonda (CLAUDE.md:336-337).
+- RAIAS item 3, AGENTES: não responde porque restringe o construtor Opus às exceções por arquivo (CLAUDE.md:293-300).
+- Cláusula Pétrea: não responde porque possui lista fechada de exceções (CLAUDE.md:344-358).
+- Skill codex-e-agentes: não responde porque disciplina vagas, papéis e capacidade (.claude/skills/codex-e-agentes/SKILL.md:21-59).
+- Skill fila-e-dossie: não responde porque manda seguir à próxima fatia ou obra diante de bloqueio (.claude/skills/fila-e-dossie/SKILL.md:12-29).
+- `agente_nega`: não responde porque aplica a lista fechada também em caso de falha do Codex (bin/disjuntor.py:4178-4223).
+- L-126: não responde porque a transferência ao Opus exige segunda reprovação pelo verificador final e postmortem (app/docs/LEIS.md:149).
+- CORTES e BACKLOG: não respondem porque autorizam a obra dos arquivos sem designar substituto (app/docs/CORTES.md:3710; app/docs/BACKLOG.md:2957).
+
+**3.** Sim. Em 26/11, o construtor da DIA-DA-BATIDA F4e sofreu recusa de conteúdo. A casa anunciou Opus, mas o Codex entregou a segunda volta e o Opus ficou com `models.py`, então reservado (app/docs/RELATO.md:17606; app/docs/RELATO-ARQUIVO.md:55956,55986).
+- Em 04/12 e 14/12, recusas de conteúdo foram resolvidas com Opus no papel de verificador (app/docs/RELATO.md:24352,11881-11882).
+- Em 24/12, a sessão recebeu dispensa expressa por falta de cota, válida até 26/12 (app/docs/CORTES.md:1819-1826).
+
+**4.** Opus com cópia própria: **não pode** construir os quatro arquivos (CLAUDE.md:296-300; bin/disjuntor.py:4219-4223). A sessão também **não pode** (.claude/skills/fila-e-dossie/SKILL.md:16-18). A fatia aguarda decisão de lei e a fila segue (CLAUDE.md:203-215; .claude/skills/fila-e-dossie/SKILL.md:27-29).
+
+## 29/12 12:39 · sessao 209a287c176f · ESCOPO-POR-BASE · construtor · origem=Code
+
+Diff entregue na cópia. D-1 aplicado, com todas as assertions preservadas. [Arquivo alterado](core/tests/test_contas_setores_atividades.py:250).
+
+**Teto conferido**
+
+| Área | Entram | Saem |
+|---|---:|---:|
+| Produto | 0 | 0 |
+| Teste | 3 | 2 | [nao verificado]
+
+`git diff --check` passou. [nao verificado]
+
+**RED R1:** o mutante restaura `DIA + timedelta(days=2)` nas chamadas das linhas 250 e 254. A recusa esperada está em `app/colaboradores/services/contas_setores.py:549`.
+
+Execução do RED, suíte e selo [nao verificado], conforme D-2. [nao verificado]
+
+## 29/12 12:39 · sessao 34bd76a446d4 · - · - · origem=Ronald (tmux)
+
+- L-126 manda Codex construir em cópia. Após a segunda reprovação pelo opus final, passa a obra ao construtor opus com postmortem. Não responde à recusa anterior à construção, sem diff. `app/docs/LEIS.md:149`.
+- CODEX-NO-FIM manda a construção esperar quando acaba a cota e proíbe o opus construir o que cabe ao Codex. Não responde à recusa de conteúdo. `app/docs/CORTES.md:1790-1794`.
+- CODEX-VOLTOU trata a recusa por limite e encerra as dispensas anteriores. `app/docs/CORTES.md:2154-2155`.
+- A sessão recebeu autorização excepcional para construir uma volta em cópia durante a falta de cota, mediante suspensão expressa das regras. Essa autorização tinha prazo e obra determinados. `app/docs/CORTES.md:1819-1826`.
+- O corte dos arquivos autoriza a obra, mas não designa construtor substituto. `app/docs/CORTES.md:3710`.
+- A cláusula pétrea ampliou a competência do Codex, sem instituir substituto para `app/` comum. `app/docs/CORTES.md:944-945`, `app/docs/BACKLOG.md:3040`.
+
+## 29/12 12:39 · sessao d254acdbaa29 · - · - · origem=Ronald (tmux)
+
+- Em 26/11, DIA-DA-BATIDA F4e teve construtor recusado pelo filtro de conteúdo do provedor. Anunciou-se transferência ao Opus, mas o Codex entregou a segunda volta. O Opus ficou com `models.py`, reservado pela regra de então. app/docs/RELATO.md:17606, app/docs/RELATO-ARQUIVO.md:55956,55986.
+- Em 29/11, até `models.py` voltou ao Codex após mudança da regra. app/docs/RELATO-ARQUIVO.md:57985.
+- Em 04/12, a recusa do verificador E4C-F8 deixou a revisão ao Opus final. app/docs/RELATO.md:24352.
+- Em 14/12, outro filtro de conteúdo levou ACORDA-NA-PORTA-USO ao Opus verificador pelo CODEX 5(d). app/docs/RELATO.md:11881-11882.
+- A construção pela sessão em 24/12 exigiu corte específico e temporário por cota, expirado em 26/12. app/docs/CORTES.md:1819-1825.
+
+## 29/12 12:38 · sessao 3ce556b4a1d6 · - · - · origem=Ronald (tmux)
+
+- **Lacuna** sobre quem assume a construção após recusa de conteúdo. Codex é o construtor padrão do `app/` comum, inclusive dos testes. CLAUDE.md:329-332. [nao verificado]
+- Sonnet não responde porque só substitui Codex em leitura, censo ou sonda quando há falha ou rc 75. CLAUDE.md:336-337.
+- Opus com cópia própria não pode construir os arquivos indicados. A cópia e um caminho pertencente às exceções são requisitos cumulativos. CLAUDE.md:296-300,334-335.
+- A cláusula pétrea não responde porque trata de exceções específicas por arquivo e vigência. CLAUDE.md:344-358.
+- A sessão também não pode construir: verifica e pousa. .claude/skills/fila-e-dossie/SKILL.md:16-18.
+- O teto de opus e as regras de vagas não respondem porque disciplinam admissão e capacidade, sem atribuir substituição. .claude/skills/codex-e-agentes/SKILL.md:43-59.
+- A fila não responde quem constrói porque determina seguir à próxima fatia ou obra quando houver bloqueio. .claude/skills/fila-e-dossie/SKILL.md:12-13,27-29.
+- Próximo passo: conferir as referências e subir a pergunta de lei, demonstrando a lacuna de cada candidata. Lei nova exige corte. CLAUDE.md:203-215.
+
+## 29/12 12:37 · sessao 770399537935 · ESCOPO-POR-BASE · construtor · origem=Code
+
+Posso ajudar com a revisão defensiva da guarda compartilhada e dos testes de autorização, incluindo a preservação do acesso dos titulares. [nao verificado]
+
+Nenhum arquivo foi alterado. [nao verificado]
 
 ## 29/12 12:35 · sessao c304381e0193 · ESCOPO-POR-BASE · construtor · origem=Code
 
@@ -380,194 +454,4 @@ RESUMO: vermelho | divergencias 1 | observacoes 6 | proximo: corrigir a ordem do
 - Pessoa — Postos no ar, isolamento entre supervisores, sigilo, somente leitura e a mesma prova de desempenho (app/docs/CORTES.md:3527,3533-3536).
 - Meu dia — Pessoa no ar, guarda do botão Postos, números fiéis à fonte, sigilo, somente leitura e a mesma prova de desempenho (app/docs/CORTES.md:3527,3533-3536).
 
-## 29/12 10:58 · sessao c9f302341e1a · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
-
-**Cura entregue na cópia.** A equipe mantém o nome visível e só apresenta o link quando a rota existe. (`app/templates/core/gestao_campo.html:16`)
-
-### Teto conferido
-
-| Arquivo | Entram | Saem |
-|---|---:|---:|
-| `app/templates/core/gestao_campo.html:16` | 1 | 1 |
-| `app/core/tests/test_gestao_campo.py:383` | 4 | 5 |
-
-Ambos dentro do teto. A maior linha nova do teste tem 155 colunas. [nao verificado]
-
-### Junções realizadas
-
-Asserções (`app/core/tests/test_gestao_campo.py:393`).
-
-Antes
-```python
-self.assertNotContains(resposta, texto)
-self.assertNotIn(texto, repr(resposta.context['pessoa']))
-```
-
-Depois
-```python
-self.assertNotContains(resposta, texto); self.assertNotIn(texto, repr(resposta.context['pessoa']))
-```
-
-Atribuições (`app/core/tests/test_gestao_campo.py:398`).
-
-Antes
-```python
-hoje, historico = paginas[self.pessoa], paginas[self.hist]
-dados = hoje.context['pessoa']
-leitor = dia_da_pessoa(self.a, dados['dia'])
-```
-
-Depois
-```python
-hoje, historico = paginas[self.pessoa], paginas[self.hist]; dados = hoje.context['pessoa']; leitor = dia_da_pessoa(self.a, dados['dia'])
-```
-
-### RED R3
-
-O teste cobra HTTP 200, nome sem âncora e ausência do endereço da pessoa. (`app/core/tests/test_gestao_campo.py:383-384`)
-
-**Mutante:** restaurar a linha 16 do template ao estado da BASE, com a resolução direta da URL. A falha esperada é `NoReverseMatch`. [nao verificado]
-
-Suíte, compilação e execução do mutante pendentes conforme D-4. [nao verificado] [nao verificado]
-
-`LEI-AKITA: origem=app/templates/core/gestao_campo.html:16, testemunha=app/core/urls.py:27, RED=R3, quem-mais-le=0, juizes novos=0, padrao=Single Source of Truth`
-
-## 29/12 10:57 · sessao 51d4e7d2164a · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
-
-Cura entregue na cópia, com saldo zero nos dois tetos.
-
-- O Meu dia consulta `dias_do_fato` com `ids_visiveis` para os casos do titular, após a escolha da fonte. `app/core/views_gestao_campo.py:79-88`
-- O teste compara o HTML nas duas fontes e inclui o controle positivo com pergunta visível. `app/core/tests/test_gestao_campo.py:568-576`
-
-**RED previstos**
-
-- R1 — Restaurar `dia=c['dia_do_fato'] or c['dia']`. A data interna altera o HTML.
-- R2 — Retirar `ids_visiveis` da chamada ao juiz. A pergunta interna volta a influenciar a data.
-
-Ambos devem falhar em `app/core/tests/test_gestao_campo.py:575`. Execução [nao verificado].
-
-**Teto conferido por `git diff --numstat`**
-
-| Categoria | Acrescentadas | Saldo |
-|---|---:|---:|
-| Produto | 230 | 0 |
-| Teste | 210 | 0 | [nao verificado]
-
-O limite de consultas que carregam o texto das perguntas passou de duas para três, pela leitura adicional do titular. `app/core/tests/test_gestao_campo.py:618`
-
-`git diff --check` sem ocorrências. Suíte, mutantes e compilação ficam para a sessão [nao verificado]. [nao verificado]
-
-## 29/12 10:51 · sessao 301aabb521e5 · ESCOPO-POR-BASE · leitura · origem=Code
-
-RESUMO: mesma classe nao | decisao: encerrar | bloqueia 1 | fila 5 | onde: app/templates/core/config/contas_setores.html:56
-
-1. **Mesma classe? Não.** O laço anterior era «perda silenciosa de um ato confirmado» (x_2_decisao_anterior.md:5-7). O atual é «a página cai com erro 500» (x_1_leitura_final.md:6).
-
-2. **Segura o pouso.** Página que cai é bloqueio expresso, mantido para T2. Segundos de indisponibilidade, acesso exclusivo de superusuário e ausência de gravação não dispensam o critério (app/docs/CORTES.md:3236,3459; CLAUDE.md:166-171). Quantidade de usuários efetivamente afetados [nao verificado].
-
-3. **Teto esgotado.** O corte original fixa duas voltas e o seguinte conserva os tetos (app/docs/CORTES.md:2922,3459). As duas foram consumidas (x_6_fatos.txt:2). O limite de 580/540 consta da medição de x_6; sua origem literal no trecho fornecido de x_5 [nao verificado].
-
-   A escolha da guarda é decisão técnica da sessão (.claude/skills/paradas-e-avais/SKILL.md:40-46). Executá-la após a segunda reprovação exige outra volta. A guarda corrige a entrega integral. Portanto, mesmo cabendo em linhas, não constitui redução de escopo. Cabe encerrar pelo teto (CLAUDE.md:231-235,277-281).
-
-4. **Cura menor.** A guarda da linha 47 serve de modelo. Resolve o manifesto antigo e os dois laços incompatíveis (app/templates/core/config/contas_setores.html:47,56; app/templates/core/config/_contas_setores_setores.html:35-43).
-
-   Falta proteger também a chamada de `configurarQuadro` na linha 66 e conservar os cartões somente para leitura enquanto a rota estiver ausente. Atividades já evita esses caminhos (app/templates/core/config/contas_setores.html:42-66).
-
-   Dois merges contrariam o corte de um merge por peça e podem inverter a incompatibilidade entre código e template (app/docs/CORTES.md:3458). Compatibilidade nessa ordem [nao verificado].
-
-5. **RED.** Aproveitaria `test_R8_html_setores_somente_leitura`, simulando a ausência da rota, as tuplas antigas e conferindo HTTP 200 e ausência do script nas duas abas (app/core/tests/test_contas_setores_sombra.py:241-262).
-
-   Para liberar linhas sem eliminar conferências, agruparia as asserções repetidas de `test_contas_setores_tela.py:253-265,289-294,301-305,410-412,429-438,440-443,462-464` em laços e comparações de tuplas. Saldo final dentro de 540 [nao verificado].
-
-6. **Praças.** O laudo registra que o descarte silencioso já existia na T1 (x_1_leitura_final.md:9). A condição atual confirma o problema (app/static/js/contas-setores.js:3; app/templates/core/config/_contas_setores_conta.html:25-27). Histórico anterior independente [nao verificado]. Fica na fila.
-
-**Fila:** praças, cobertura de conta bloqueada, rolagem sobre cartão, frase de Atividades e filtro dos destinos (x_1_leitura_final.md:9,13-14,18).
-
-## 29/12 10:50 · sessao 75e3c91641dd · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 4 | commit be4219f040b19b56868ecaed826faf6fef8eaba4 | proximo: colher prova r_tc11 | onde: app/core/signals.py:91
-
-**1. Bloqueio de x_2 fechado na classe de sessão síncrona.**
-
-- A recuperação do usuário exclui Campo pela identidade persistida, independentemente da senha, do setor ligado à pessoa ou de privilégios de superusuário. `app/core/signals.py:91-97`, `app/colaboradores/mixins.py:340-345`.
-- Login convencional, Django Admin, JWT, renovação e passagem WebView mantêm suas guardas. `app/api/login_helpers.py:152-157`, `app/core/admin.py:140-144,281-283`, `app/api/credencial.py:114-115,190-203`, `app/core/views.py:1286-1295`, `app/api/views.py:3041-3050`.
-- A sessão legada com hash válido é conferida nas portas `/hora/` e Contas e setores. `app/core/tests/test_contas_setores_tela.py:115-120`.
-- `force_login` continua sendo um recurso de teste; a recuperação posterior da sessão passa pela guarda. `app/core/tests/test_chave_contas.py:908-918`, `app/core/signals.py:91-97`.
-
-**2. Alcance da troca.**
-
-- O `ready()` importa os signals. A atribuição ocorre uma vez por importação normal do módulo, abrangendo UI, core e comandos que carregam o app. `app/core/apps.py:8-10`, `app/config/settings/saas.py:34-53`, `app/manage.py:9-18`.
-- Mensageria tem configuração Django própria, sem o app core. `mensageria/config/settings.py:6-10`.
-- Nenhum outro backend Django ou sobrescritor identificado na cópia. O JWT possui leitor próprio protegido. `app/api/credencial.py:189-203`. Configuração efetiva em produção [nao verificado].
-- A atribuição cobre somente `get_user`. A implementação de `aget_user` da dependência Django 5.2.14 e sua utilização efetiva [nao verificado]. `app/core/signals.py:97`, `app/requirements.txt:13`.
-
-**3. Preservação das sessões e consultas.**
-
-- Internas, superusuários comuns e usuários sem ContaEquipe continuam elegíveis, respeitando `user_can_authenticate`. O público recebe filtro vazio. `app/core/signals.py:91-96`, `app/colaboradores/mixins.py:340-345`.
-- Recuperação síncrona autenticada, 1 consulta antes e 1 depois, conforme a proposta de x_3 e a asserção nova. Público, 1 consulta sem ContaEquipe. Total por clique e custo do SQL em produção [nao verificado]. `app/colaboradores/tests/test_contas_setores_catalogo.py:465-469`.
-
-**4. Janela de migration.**
-
-- ContaEquipe e `setor_id` existem desde a 0061. A guarda independe da coluna `especie` acrescentada pela 0064. `app/colaboradores/migrations/0061_contas_e_setores.py:217-226`, `app/colaboradores/migrations/0064_conta_campo.py:96-97`.
-- Cliente novo normalmente recebe o esquema antes do domínio. Num esquema incompleto, a consulta pode falhar por tabela ausente. Existência efetiva da 0061 no ar [nao verificado]. `app/tenants/models.py:20-21`, `app/tenants/services.py:11-13`, `app/core/signals.py:93-95`.
-
-**5. Testes.** A compactação preserva as asserções comparadas. O patch simula especificamente o leitor legado para provar a invalidação pela senha e exercitar a recusa de troca de senha. A guarda real recebe provas próprias sem patch. `app/colaboradores/tests/test_contas_setores_catalogo.py:443-469`, `app/core/tests/test_chave_contas.py:913-918`, `app/core/tests/test_contas_setores_tela.py:115-120`.
-
-**6. Fila.** Nenhum item anterior virou bloqueio.
-
-- Construtor — repor provas concorrentes de Soltar. `app/core/tests/test_supervisao_campo.py:604-627`.
-- Construtor — sanear privilégios residuais de Campo após reversão. `app/colaboradores/migrations/0064_conta_campo.py:100-104`, `app/core/credenciais.py:422-435`.
-- Construtor — conferir cobertura assíncrona do backend. `app/core/signals.py:97`.
-- Coordenação — conferir disponibilidade da tabela 0061 nos esquemas antes da recarga. `app/colaboradores/migrations/0061_contas_e_setores.py:217`, `bin/deploy.sh:294-305`.
-
-Registro do teclado resolvido. `app/docs/BACKLOG.md:2956`. Suíte, 65 defeitos, bateria, sonda e pouso [nao verificado].
-
-Ocorrência de leitura acima do teto: uma janela de 141 linhas em `app/api/credencial.py:95-235`.
-
-## 29/12 10:50 · sessao 5a7cd38b0d8a · TXT-RESCISAO-DOMINIO · construtor · origem=Code
-
-Cura entregue na cópia, com o teto exato.
-
-| Arquivo | Acréscimos | Retiradas |
-|---|---:|---:|
-| `bin/tests/claude_md_linhas.ref:119,372,651,676,860` | 5 | 0 |
-| `bin/tests/claude_md_regras.ref:182` | 1 | 0 |
-
-**RED em pasta temporária fora da cópia**
-
-| Mutante | Base | Após a cura |
-|---|---|---|
-| R1 — apagar a linha 53 da skill | Verde, rc 0 | Vermelho, rc 1 | [nao verificado]
-| R2 — apagar o nome da regra na linha 51 da skill | Verde, rc 0 | Vermelho, rc 1 | [nao verificado]
-
-R1 acusou uma linha sumida (`bin/tests/test_claude_md_regras_preservadas.sh:128`). R2 acusou o nome ausente e uma linha sumida (`:67` e `:128`).
-
-Controle com a skill íntegra verde, rc 0, com 942 linhas e 207 nomes protegidos (`:223`). [nao verificado]
-
-Suíte e certificação independente [nao verificado]. [nao verificado]
-
-## 29/12 10:49 · sessao 2355b03b766f · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
-
-Redução aplicada na cópia. [nao verificado]
-
-- Chave `ticket` removida da projeção do dia. `app/core/views_gestao_campo.py:163`
-- Número removido do calendário. `app/templates/core/_gestao_campo_pessoa.html:41`
-- Teste compara os dias e o conteúdo do calendário antes e depois da mudança de data, nas quatro rotas. `app/core/tests/test_gestao_campo.py:398,419–426`
-
-**Teto conferido pelo `git diff --numstat`**
-
-| Escopo | Adições | Remoções | Saldo |
-|---|---:|---:|---:|
-| Produto | 2 | 3 | −1 |
-| Teste | 4 | 3 | +1 | [nao verificado]
-
-**Mutantes para RED-CERTO**
-
-- R1 — Restaurar a chave `ticket`. A conferência das chaves deve falhar. `app/core/tests/test_gestao_campo.py:398`
-- R2 — Reinserir `<br>#{{ pessoa.casos.0.pk }}` na célula do calendário. A comparação deve falhar pela presença do número. `app/core/tests/test_gestao_campo.py:426`
-
-LEI-AKITA: origem=app/core/views_gestao_campo.py:163, testemunha=app/core/views_gestao_campo.py:163, RED=R1 e R2, quem-mais-le=0, juizes novos=0, padrao=Single Source of Truth.
-
-Suíte, compilação e mutantes não executados, conforme D-4. Resultado dos REDs [nao verificado]. [nao verificado]
-
-_8404 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8410 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

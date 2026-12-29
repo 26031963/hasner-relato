@@ -1,3 +1,7 @@
+AVISO AO RONALD (12:41 29/12): o segundo comboio está inteiro no ar desde as 12:40, sete peças. Para o botão da folga aparecer no Resolver dia, falta você marcar o tipo: Configurações, "Tipos de Ausência" (/ponto/tipos-ausencia/), clicar no tipo, marcar "Botão no Resolver dia" e salvar. Só vira botão o tipo ativo, com abono e sem documento exigido.
+
+RESPONDIDA por BANCADA-VAGA-LIVRE-2912-1240 (12:39 29/12, aval novo; o contexto não limpou): PAREI: ! CLEAR | espera Ronald -- (12:39 29/12) PRONTO PARA CLEAR: retomada em logs/ESCOPO-POR-BASE/RETOMADA-2912-1240.md. Segundo comboio com 6 de 7 no ar; a 7ª (Folha no menu) espera a comparação em produção e sobe sozinha com zero diferença, veredito em logs/ESCOPO-POR-BASE/c39h/pouso/r.rc. Nenhum agente vivo; o resto roda destacado e grava r.rc. PRIMEIRO na retomada: colher o pouso, escrever a linha dele e o AVISO da folga, e religar a espera única.
+
 RESPONDIDA por clear_auto (11:38 29/12, contexto limpo): PAREI: ! CLEAR | espera Ronald
 
 RESPONDIDA por REARMA B3 TXT-RESCISAO-DOMINIO (29/12 12:23:39 por ronald, trilha logs/sessao/disjuntor.log): antes: PAREI: ! TXT-RESCISAO-DOMINIO B3 | espera Ronald, só esta obra -- (11:34 29/12) o TXT da rescisão é a peça 1 do segundo comboio e segura as outras seis. Ele está aprovado na leitura final, sem ponto aberto. Às 10:35 outra leitura reprovou a remissão, que é só texto de regra e selo e sobe no quarto comboio; foi curada e aprovada às 10:57, mas essa liberação vale só para a árvore da remissão. O disjuntor recusaria o TXT. No terminal, o mesmo comando do rearme das 11:33, para TXT-RESCISAO-DOMINIO. O pouso espera sozinho e continua assim que o rearme chegar.
@@ -19923,6 +19927,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 12:40:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:231487fd74 (1828 car., na trilha privada)
+
 **29/12 12:34:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:bd92ff18c1 (6438 car., na trilha privada)
 
 **29/12 12:33:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3d10f39537 (6530 car., na trilha privada)
@@ -28658,3 +28664,17 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 12:31 colhido COMBOIO-2-SOBE-2912-1230 r.rc (12:30 rc=1): conferência vermelha, 2 divergências, as duas no meu ajuste do portão (aceitaria outro laudo; recibo lido só pela existência). Corrigidas pela lei escrita, reconferência em curso; verde, o pouso sai sozinho
 - 12:31 DESPACHO ESCOPO-POR-BASE: conserto dos dois testes que derrubaram a volta do quadro -> Codex construtor (construtor_tr1)
 - 12:32 colhido GESTAO-DE-CAMPO-CELULAR r_11/r.rc (12:32 rc=0): Meu dia em 4de562361, código certo verde e todos os defeitos plantados pegos; a volta única de Pessoa e Meu dia espera só o fim da prova da Pessoa (r_6d)
+- 12:37 colhido COMBOIO-2-SOBE-2912-1230 r.rc (12:33 rc=0): reconferência verde, 0 divergências; o pouso largou no mesmo segundo
+- 12:37 POUSO do segundo comboio em curso: 6 de 7 no ar entre 12:33 e 12:36 (TXT da rescisão, senha das contas, miolo das Contas, tela Contas e setores, data digitada, folga no Resolver dia); a 7ª, Folha no menu, refaz a comparação em produção antes do merge
+- 12:37 colhido ESCOPO-POR-BASE r_arq1/r.rc (12:33 rc=0): arquivos, fatia 1, código certo verde (90 testes) e os 18 defeitos plantados pegos
+- 12:37 colhido ESCOPO-POR-BASE construtor_tr1/r.rc (12:34 rc=0): os dois testes consertados em 4e7aaa34a, só teste, 4 linhas entram e 3 saem; prova na pista (r_tr1)
+- 12:37 superado ESCOPO-POR-BASE construtor_arq2/r.rc (12:36 rc=0): duas recusas do Codex pelo texto do pedido (leu como exploração de falha); pedido reescrito pelo comportamento certo e relançado
+- 12:37 DESPACHO ESCOPO-POR-BASE: cura da máscara da sombra (COMBOIO-2-SOBE-2912-1230, item 3) -> Codex construtor (construtor_msk1)
+- 12:40 RECEBIDO BANCADA-VAGA-LIVRE-2912-1240 (corte Ronald, ESMERIL-DA-FABRICA): a bancada pega a primeira vaga de construtor parada depois do segundo comboio no ar. Chegou o primeiro parágrafo; o item (3), que soma ao teste, ainda não
+- 12:40 colhido ESCOPO-POR-BASE construtor_tr2/r.rc (12:39 rc=0): a data final da cobertura sai do horário do ato; commit e prova na pista a seguir
+- 12:41 POUSO COMBOIO-2-SOBE-2912-1230: 7 de 7 no ar, 12:33 a 12:40, main em dbcf96070, um deploy por peça (TXT da rescisão, senha das contas de gestão, miolo das Contas, tela Contas e setores, data digitada, folga no Resolver dia, Folha no menu). Comparação da Folha em produção: 0 diferenças. Depois do pouso: login 200 e zero erro 500 em saas_ui e saas_core nos 9 min anteriores a 12:41
+- 12:41 colhido ESCOPO-POR-BASE c39h/pouso/r.rc (12:40 rc=0): segundo comboio no ar
+- 12:41 colhido ESCOPO-POR-BASE lei_quem_constroi/r.rc (12:40 rc=0): lacuna; nenhuma lei escrita diz quem constrói quando o Codex recusa pelo conteúdo, e opus e sessão não podem nesses quatro arquivos
+- 12:41 colhido ESCOPO-POR-BASE r_tr1/r.rc (12:37 rc=1): a base reproduz os 2 vermelhos; o conserto derrubou o teste das atividades; refeito em c7a0dcff0 (refs/rescaldo/quadro-i), prova r_tr2 na pista
+- 12:41 colhido ESCOPO-POR-BASE construtor_arq2/r.rc (12:37 rc=0): terceira recusa do Codex na fatia 2 dos arquivos; não se reformula de novo
+- 12:41 removida da raiz da árvore viva a pasta vazia ruff.toml (dona root, 25/12 22:03, fora do git, sem leitor em bin/ nem contêiner)
