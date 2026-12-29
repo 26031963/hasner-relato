@@ -1,7 +1,119 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 17:06** · publicado em **29/12/2026 17:06** (UTC-3)
+> Ultima resposta processada: **29/12/2026 17:11** · publicado em **29/12/2026 17:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 17:11 · sessao 55a2d12df9d3 · ESCOPO-POR-BASE · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutantes e suíte, seguido do opus final | onde: app/core/media_protegida.py:75
+
+Diff gravado na cópia.
+
+**Contagem de linhas adicionadas**
+
+| Arquivo | Linhas |
+|---|---:|
+| `app/colaboradores/mixins.py:243` | 8 |
+| `app/core/media_protegida.py:75` | 7 |
+| `app/ponto/migrations/0084_indice_das_selfies.py:1` | 6 |
+| `app/core/tests/test_media_protegida.py:180` | 45 |
+| **Produto** | **21/30** |
+| **Teste** | **45/45** | [nao verificado]
+
+**Defeitos a plantar**
+
+| RED | Trecho literal do mutante | Teste | [nao verificado]
+|---|---|---|
+| R1 | `return not Colaborador.objects.exclude(pk__in=get_colaboradores_visiveis(user).values('pk')).exists()` | `test_coletivos_exigem_alcance_integral` — teste:180, guarda:81 | [nao verificado]
+| R2 | `integral = all(visivel for _, _, visivel in linhas)` | `test_holerite_empresa_historica_exige_alcance` — teste:192, guarda:87 | [nao verificado]
+| R2 | `return {pk for pk, _ in linhas}, {empresa for _, empresa in linhas if empresa is not None}` | Mesmo teste — consulta:49 | [nao verificado]
+| R3 | `atomic = True` | `test_indices_selfies_concorrentes` — teste:204, migration:6 | [nao verificado]
+| R3 | Trocar cada `AddIndexConcurrently(` por `migrations.AddIndex(`, individualmente. | Mesmo teste — migration:9,11 | [nao verificado]
+
+A lista de perfis permanece única, consumida pelos dois leitores (`app/colaboradores/mixins.py:243,260`; `app/core/media_protegida.py:81,87`).
+
+`git diff --check` sem erros. RED, mutantes, suíte e execução da migration [nao verificado], conforme o rito solicitado. [nao verificado]
+
+## 29/12 17:08 · sessao 1070b40db747 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 7 | proximo: construção em cópia na vez prevista | onde: CLAUDE.md:325-340 [nao verificado]
+
+**DIVERGÊNCIA**
+
+Nenhuma pendente no rito corrigido por x_6. As duas emendas expressas são compatíveis com a construção pelo opus. CLAUDE.md:330-335, app/docs/CORTES.md:1756-1757,2289.
+
+**OBSERVAÇÃO — conferência item por item**
+
+- O1 — (1), passo 1. Coleta destacada pelo envelope e conclusão pelo Codex atendem ao despacho e à raspagem obrigatória. A amostra não condiciona a construção. CLAUDE.md:326-338, bin/codex_pergunta.sh:940-954.
+- O2 — (2), passo 3. A mudança exclusiva dos minutos cabe no aval. A definição técnica do horário pertence à sessão. .claude/skills/paradas-e-avais/SKILL.md:40.
+- O3 — (3), passo 3. Selo com RED anterior, construção em cópia e documentação no mesmo commit atendem ao rito. CLAUDE.md:176, app/docs/LEIS.md:134.
+- O4 — (4), passo 6. Conferência pelo Codex após 24 h, conforme a dispensa expressa dessa medida como portão de pouso. CLAUDE.md:326-329. [nao verificado]
+- O5 — (5), passo 2 e pergunta 7. A divergência anterior fechou para os próximos despachos. A medição já realizada permanece registrada como desvio histórico, sem repetição, conforme x_6. CLAUDE.md:326-338.
+- O6 — Passo 4. Volta do meio, import tardio, verificador, inteira, bateria e opus final são compatíveis. Limite de espera do comboio de 30 minutos preservado. CLAUDE.md:150-153, app/docs/CORTES.md:2419-2421, .claude/skills/raias-e-pouso/SKILL.md:42-45.
+- O7 — Passo 5. Instalação pela porta prevista, depois do deploy, no mesmo ato. O `--seco` mostra o diff, mas a aceitação pelo crontab depende do install efetivo. bin/crons.sh:18-40, app/docs/LEIS.md:135.
+
+**GRADE RECOMENDADA — perguntas 2 e 3**
+
+Minutos de cada hora. As fases livres foram distribuídas para evitar novas largadas simultâneas entre as sete rotinas de horário livre do item (2).
+
+| Minutos | Rotinas | Fonte |
+|---|---|---|
+| 00 a 59 | consumir_eventos_celula — exceção | app/config/crons.py:451 |
+| 00,05,10,15,20,25,30,35,40,45,50,55 | processar_alertas_turno — exceção | app/config/crons.py:415 |
+| 01,06,11,16,21,26,31,36,41,46,51,56 | lavrar_badge_navbar | app/config/crons.py:433 |
+| 02,07,12,17,22,27,32,37,42,47,52,57 | detectar_ausencias, escalonar_chamados_supervisao | app/config/crons.py:417,422 |
+| 03,08,13,18,23,28,33,38,43,48,53,58 | lavrar_perguntas_stale, lavrar_pautas | app/config/crons.py:439-448 |
+| 04,09,14,19,24,29,34,39,44,49,54,59 | lavrar_placar_situacional | app/config/crons.py:427 |
+| 08,18,28,38,48,58 | vigia_de_hora — três empresas | app/config/crons.py:420-421 |
+| 02,17,32,47 | reconciliar_chamados | app/config/crons.py:452 |
+| 07,22,37,52 | reconciliar_fantasmas | app/config/crons.py:449 |
+| 03,33 | processar_alertas_avancados | app/config/crons.py:416 |
+| 12,42 | reavaliar_ausencias_lancadas — três empresas | app/config/crons.py:453 |
+| 23,53 | fechar_chamados_ausencia | app/config/crons.py:454 |
+| 13 | alertar_chamados_sla | app/config/crons.py:455 |
+| 43 | fechar_cobranca_com_lastro | app/config/crons.py:804 |
+| 04,14,24,34,44,54 | reconstruir_lista_resolver — preservada | app/config/crons.py:431 |
+
+- **A grade é possível.** Preserva todos os intervalos e as posições obrigatórias. Todas as rotinas de fase livre ficam nas posições 2 ou 3. O menor peso efetivo por minuto permanece [nao verificado].
+- A separação é de largadas. A duração informada da badge permite sobreposição durante a execução. app/config/crons_duracao.json:37.
+- O selo alcança exatamente 16 rotinas hoje nos minutos proibidos, incluindo as duas exceções. São 14 mudanças, duas exceções e nenhuma diária de estágio contínuo. app/config/crons.py:415-455,804-805.
+- Rotinas do host e demais estágios ficam nos horários vigentes. app/config/crons.py:327-378,457-833.
+- Usar listas explícitas de minutos, entendidas pelo matcher atual. app/core/management/commands/pipeline_placar.py:19-38.
+
+**DEPENDÊNCIAS — pergunta 4**
+
+- Corrente e arquivo de fim: as rotinas alteradas declaram `depende=()` e ficam fora do bloco diário. app/config/crons.py:415-455,804-805,2077-2093.
+- B6 compara somente horários fixos com hora numérica. Os selos de ordem diária excluem o estágio contínuo. app/config/orcamento_cron.py:67-82, app/chamados/tests/test_contract_crons.py:88-100,355-372.
+- O placar deriva frequência, último disparo e atraso da agenda. Há tolerância de 30 minutos. app/core/management/commands/pipeline_placar.py:16-54,124-129.
+- A medição de duração usa a agenda instalada. Horários recorrentes com hora livre contam sempre. bin/crons_duracao.py:48-65, app/config/crons.py:2501-2507.
+- O lembrete depende da janela de 240 segundos. Correto preservar seu minuto. app/ponto/turnos.py:3582-3595, app/ponto/management/commands/processar_alertas_turno.py:116-118.
+- A tabela da Resolver tem limite de 25 minutos e o badge alarma após 15 minutos sem atualização. app/chamados/services/resolver_lavrado.py:25, app/chamados/management/commands/auditar_invariantes_chamados.py:1279-1283.
+- Nenhum selo de minuto literal das rotinas móveis foi encontrado. Os selos de papel continuam aplicáveis. app/ponto/tests/test_lastro_parte2_fecho_no_evento.py:275-282, app/chamados/tests/test_jv3_reconciliar_vira_vigia.py:242-247.
+
+**MEDIDA — pergunta 6**
+
+- Sim. A partição consumiu 153 dos 169,2 segundos das passadas, aproximadamente 90%, com 41.606 das 41.654 consultas. x_4_peso_medido.txt:3-8.
+- A cura 1 ataca as consultas individuais de disputa, usando o juiz em lote existente. A cura 4 também ataca a partição. app/chamados/services/fio.py:135,165-193, app/chamados/juizes.py:105.
+- A menor cura identificada é a 2, reaproveitar `p['dias']` em `toques`, eliminando a segunda leitura. app/chamados/services/fila_por_causa.py:211,319,364-367.
+- Essa cura atua na passada de 14,5 segundos. Ganho real, igualdade sob concorrência, distribuição interna dos 153 segundos e consumidores externos permanecem [nao verificado].
+
+**NAO VERIFICADO**
+
+- Aval novo registrado no commit, execução da amostra, estado real dos comboios, agenda instalada, identificação da espera no banco e resultado após 24 h [nao verificado]. [nao verificado]
+
+**O QUE SEGURA O POUSO — pergunta 5** [nao verificado]
+
+- Rotina perdida, repetida, frequência alterada ou mudança fora do item (2). app/docs/LEIS.md:62.
+- Mudança no horário do lembrete. app/ponto/turnos.py:3587-3595.
+- Excesso do teto, RED sem mordida, mutantes, volta do meio, import tardio ou verificação reprovados. CLAUDE.md:150-153,176-177, app/docs/CORTES.md:2419-2421.
+- Suite, bateria, leitura final, APROVA-DIFF ou linha LEI-AKITA faltantes. CLAUDE.md:63-64, .claude/skills/cura-e-selos/SKILL.md:50-58.
+- Ordem do comboio, documentação ou instalação sem check verde. .claude/skills/raias-e-pouso/SKILL.md:42-54, bin/crons.sh:30-40.
+
+## 29/12 17:07 · sessao ec4188f5a8e0 · ESCOPO-POR-BASE · construtor · origem=Code
+
+RESUMO: achado | proximo: revisão autorizada da guarda e dos testes | onde: app/core/media_protegida.py:47,81
+
+Diff não produzido. A construção permanece pendente. [nao verificado]
 
 ## 29/12 17:06 · sessao 128f96149b14 · UI-RESCISAO-V2 · sonda · origem=Code
 
@@ -708,152 +820,4 @@ A fotografia foi adaptada para medir chamados reais da equipe, mantendo os limit
 
 Suíte, contagem efetiva de consultas e morte dos três mutantes [nao verificado], conforme o rito solicitado. [nao verificado]
 
-## 29/12 16:02 · sessao 8bd1a8de8ef8 · O280 · leitura · origem=Code
-
-RESUMO: achado | casos 1 | fora 15 | sem resposta 1 | linhas 50 [nao verificado] | proximo: escrever caso 25 | onde: app/ponto/tests/test_o280_bateria_da_lei.py:4350
-
-**Referências abreviadas:** B = `app/ponto/tests/test_o280_bateria_da_lei.py`, M = `app/ponto/motor_calculo_v2.py`, LEIS e CORTES = respectivos arquivos em `app/docs/`.
-
-### Regra por regra
-
-**5 — FORA. 0 linhas.**
-
-- Já cobra 369 minutos trabalhados e noturnos, com base de HE de 360, na escala 23h–05h com batidas 22h52–05h01. `app/ponto/tests/test_entrada_antes_do_marco.py:41-65`.
-- Lei L-097, emendada em 28/12. `LEIS.md:117`.
-- Hoje sim, pela leitura do motor. `M:2055-2066`.
-
-**25 — CASO NOVO. 50 linhas estimadas [nao verificado].**
-
-- O teste existente cruza as 05h dentro do trecho extraordinário. Falta a HE inteiramente depois das 05h. `app/ponto/tests/test_v3_parei_p5_parte_menor_que_todo.py:52-74`.
-- Lei L-035 e L-036, prorrogação e duração da hora noturna conforme CCT. `LEIS.md:85-86`.
-- Cadastro N12, 12x36, 19h–07h, pausa 01h–02h, ativo desde 01/08/2026. CCT vigente concedendo prorrogação e hora noturna de 60 minutos. Janela de HE desligada. `B:1171-1174,1257-1268,2591-2593`.
-- Batidas propostas: 02/09/2026 E19h, 03/09 S01h, E02h, S08h. Confirmar dia previsto com `dia_de`. `B:1271-1277`.
-- Resposta pela lei: trabalho 780 − 60 = **720 minutos**. Previsto 660. HE50 = 720 − 660 = **60**. Noturno = 600 − 60 = **540**. HE50 noturna das 07h às 08h = **60 minutos**. `LEIS.md:85-86`.
-- Onde: `V3Familia4Test`, reaproveitando `test_v3_F4b_a_prorrogacao_vem_do_CADASTRO_e_NAO_de_default` e `_BaseBateria.rodar`. Para o cadastro real da CCT, reaproveitar `app/ponto/tests/test_prorrogacao_pos5h_por_cadastro.py:195-210`. `B:1279-1287,4350-4438`.
-- Portas: `julgar_o_dia` → `get_motor` → `calcular_mes`, e `rubricas_por_dia` para o calculador novo, conforme a montagem de `B:129-161,3170-3181`.
-- Hoje **não**. O recorte isolado 07h–08h perde a informação de que houve trabalho antes das 05h. Ambos usam a mesma função. `M:107-116,473-480`, `app/ponto/calculador/regras.py:957-968`.
-- Pino exige 60 minutos de HE50 noturna. Gêmeo deve medir o zero indicado pela leitura atual. Medição executada [nao verificado]. `B:50-65`.
-
-**32 — FORA. 0 linhas.**
-
-- Já cobra o teto de pontualidade de 10 minutos pela conta 540 − 60 − 470, nas três portas do cálculo. `app/ponto/tests/test_teto_pausa_batida.py:153-217`.
-- Lei do corte de 22/12. `CORTES.md:1164-1169`.
-- Hoje sim, pela leitura. `M:1164-1218,1395-1433`.
-
-**37 — FORA. 0 linhas.**
-
-- Já cobra falta zero, ausência do evento 8792 e vigência do abono. `app/folha/tests/test_falta_coberta_por_abono.py:71-89,135-147`.
-- Lei do corte de 28/12. `LEIS.md:839`.
-- Hoje sim. `app/folha/export.py:134-161`.
-
-**41 — FORA. 0 linhas.**
-
-- Já cobra 30 − 30 = 0 minutos de atraso na folha e no cartão, inclusive a separação dos dias. `app/ponto/tests/test_credito_no_proprio_dia.py:76-92`.
-- Lastro L-093 e cobertura parcial. `LEIS.md:113`, `CORTES.md:736`. Corte original de 17/09 [nao verificado].
-- Hoje o dia pago aplica o abatimento. O calculador novo pode sobrescrevê-lo [nao verificado]. `app/ponto/services/dia_pago.py:280-287,341-350`.
-
-**44 — FORA. 0 linhas.**
-
-- Já cobra 240 minutos na folga-feriado liberada e zero diante da recusa vigente. `app/ponto/tests/test_feriado_l097_c11.py:117-119,166-215`.
-- Lei L-097. `LEIS.md:117`.
-- Hoje sim. `M:1729-1748`.
-
-**50 — FORA. 0 linhas.**
-
-- Já cobra uma semana de DSR perdida por falta vigente e zero quando prevalece o atestado. `app/ponto/tests/test_fechamento_ausencia_pela_autoridade.py:41-74`.
-- Lei L-085 e L-088. `LEIS.md:119,122`.
-- Hoje sim, pelo cálculo semanal do motor. `M:3061-3070,3119-3120`.
-
-**51 — SEM RESPOSTA na parte restante. 0 linhas.**
-
-- A fórmula já tem teste. Três horas extras ÷ três dias trabalhados × quatro repousos = 240 minutos de reflexo. `app/ponto/tests/test_dsr_reflexo_sumula172.py:51-72`.
-- Falta provar especificamente a exclusão da dobra. A L-085 define a pertença semanal e a L-086 define a dobra. `LEIS.md:119-120`.
-- Falta localizar a norma escrita que determina a exclusão na base do reflexo [nao verificado].
-- Hoje o motor faz essa exclusão. Isso apenas registra o comportamento atual. `M:3096-3105,3974-3978`.
-
-**52 — FORA. 0 linhas.**
-
-- Já cobra 41h trabalhadas − 1h de HE paga − 44h previstas = −240 minutos. Também há teste de semana proporcional. `app/ponto/tests/test_banco_horas_art59.py:61-85`, `app/ponto/tests/test_banco_horas_pergunta_ao_vinculo.py:38-60`.
-- Art. 59 §2 indicado no mapa. Formulação específica nos três documentos exigidos [nao verificado].
-- Hoje sim. `M:3910-3942`.
-
-**53 — FORA. 0 linhas.**
-
-- Já exige zero eventos para isento com fechamento contendo horas extras e atraso. `app/folha/tests/test_isento_cargo_export.py:58-68`.
-- Art. 62 indicado no mapa. Mandato de isenção em `CORTES.md:766`. Regra específica do TXT no corte vigente [nao verificado].
-- Hoje sim. `app/folha/export.py:484-490`.
-
-**54 — FORA. 0 linhas.**
-
-- Já cobra 30 + 90 = 120 minutos no evento 8069. `app/folha/tests/test_export_8069_antecipada.py:22-27`.
-- A ausência de duplicação das extras noturnas também está coberta. `app/folha/tests/test_export_59a.py:13-38`.
-- Lei L-093, L-095 e corte da antecipada. `LEIS.md:113,115`, `CORTES.md:623`.
-- Hoje sim. `app/folha/export.py:470,491-520`.
-
-**55 — FORA. 0 linhas.**
-
-- Já exige retenção por férias com batida e zero linhas no TXT pela classificação real. `app/folha/tests/test_ferias_com_batida.py:79-105`, `app/folha/tests/test_inventario_competencia.py:593-616`, `app/folha/tests/_celulas.py:44-73`.
-- Lastro geral L-095. `LEIS.md:115`. Corte específico de férias com batida [nao verificado].
-- Hoje sim. `app/folha/export.py:1069-1080`.
-
-**56 — FORA. 0 linhas.**
-
-- Já exige zero retenções para desligado com três dias pendentes, preservando os três como informação. `app/folha/tests/test_lei_desligado_nao_trava.py:67-104`.
-- Lei do desligado. `CORTES.md:795`.
-- Hoje sim. `app/folha/export.py:1453-1470`.
-
-**57 — FORA. 0 linhas.**
-
-- Já cobra 90 minutos de HE50 no evento 0150 da rescisão. Outro caso exige evento 8792 de um dia na rescisão e dois dias no mensal. `app/folha/tests/test_rescisao_txt.py:115-133,240-254`.
-- Lei L-095 e corte da rescisão. `LEIS.md:115`, `CORTES.md:2753`.
-- Hoje sim, pela porta `montar_rescisao_txt`. `app/folha/services/rescisao_txt.py:145-206`.
-
-**59 — FORA. 0 linhas.**
-
-- Já cobra 16 minutos diante do limite de 15, retenção individual e TXT das outras duas pessoas. `app/folha/tests/test_he_retem_so_o_colab.py:68-89,160-188`.
-- Lei L-097 e emenda de 17/12. `LEIS.md:117,685`.
-- Hoje sim. `app/folha/export.py:1194-1222`.
-
-**60 — FORA. 0 linhas.**
-
-- Já cobra 600 minutos normais + 210 de folga + 135 de folga-feriado = **945 minutos pagos**. `app/relatorios/tests/test_pdf_linha_do_dia_e_o_pago.py:207-223`.
-- Lei L-095. `LEIS.md:115`. Fórmula específica do corte O156 [nao verificado].
-- Hoje sim para a versão motor. Integração com a nova versão [nao verificado]. `app/ponto/services/dia_pago.py:951-991`.
-
-**63 — FORA, inclusive a parte de um minuto. 0 linhas.**
-
-- Já cobra zero pares fechados, um aberto e uma saída órfã nos casos de zero e um minuto. `app/ponto/tests/test_o316_par_de_um_minuto_nao_e_par.py:61-80`.
-- A própria bateria também cobra zero trabalho, atraso e HE no caso de um minuto. `B:4193-4220`.
-- Corte O316 B13/B14 identificado no teste. Registro específico nos três documentos exigidos [nao verificado]. [nao verificado]
-- Hoje sim, pela porta `parear_turnos`. `app/ponto/turnos.py:137-138,1488-1503`.
-
-### Fecho da fatia
-
-- **50 de 180 linhas**, com margem estimada de 130. Inclui cadastro, montagem, catálogo, pino e gêmeo da regra 25 [nao verificado].
-- O caso 25 entra na própria bateria. O selo exige correspondência entre `MATRIZ`, `CASOS` e os testes exercidos. `B:1110-1138`. Limite fixo de tamanho do arquivo [nao verificado]. [nao verificado]
-- Nenhum caso precisa ser adiado por orçamento. A parte restante da regra 51 aguarda resposta escrita.
-- Aprovação dos testes, números efetivamente medidos e impacto financeiro em produção [nao verificado]. [nao verificado]
-
-## 29/12 16:00 · sessao 1ae140faa5c2 · - · - · origem=Ronald (tmux)
-
-- **50 — FORA.** Falta vigente derruba exatamente uma semana de DSR. `app/ponto/tests/test_fechamento_ausencia_pela_autoridade.py:57-65`. Lei L-088 e L-085, `app/docs/LEIS.md:119,122`.
-- **51 — FORA quanto à fórmula.** Reflexo de 240 min explicitamente cobrado em `app/ponto/tests/test_dsr_reflexo_sumula172.py:51-72`. A exclusão da dobra permanece sem teste específico localizado e sem norma escrita localizada nos documentos exigidos [nao verificado].
-- **52 — FORA.** Exclusão da HE paga e proporção semanal cobradas em `app/ponto/tests/test_banco_horas_art59.py:61-85` e `app/ponto/tests/test_banco_horas_pergunta_ao_vinculo.py:38-60`.
-- **53 — FORA.** Zero eventos para isento com fechamento contendo horas extras e atraso. `app/folha/tests/test_isento_cargo_export.py:58-68`.
-- **54 — FORA.** Soma do desconto em `app/folha/tests/test_export_8069_antecipada.py:22-27`. Exclusão das duplicatas de HE noturna em `app/folha/tests/test_export_59a.py:13-38`. Lei L-095 e corte da antecipada, `app/docs/LEIS.md:115`, `app/docs/CORTES.md:623`.
-- **55 — FORA.** Retenção em férias com batida e zero linhas no TXT cobrados em `app/folha/tests/test_ferias_com_batida.py:79-105` e `app/folha/tests/_celulas.py:44-73`, pela chamada `app/folha/tests/test_inventario_competencia.py:593-616`.
-
-Total proposto de novas linhas nestas seis regras: **0**. A exclusão da dobra da regra 51 depende da confirmação da norma escrita. [nao verificado]
-
-## 29/12 16:00 · sessao bee997f1b630 · - · - · origem=Ronald (tmux)
-
-- **5 FORA.** `app/ponto/tests/test_entrada_antes_do_marco.py:41-65` cobra 369 minutos trabalhados e noturnos, com base HE de 360, no turno 23h–05h com batidas 22h52–05h01. Lei `app/docs/LEIS.md:117`.
-- **25 CASO, 30 linhas estimadas [nao verificado].** L-035 e L-036 autorizam a prorrogação e a hora de 60 minutos por cadastro (`app/docs/LEIS.md:85-86`). Reusar N12, ativo desde 01/08, CCT com ambos os parâmetros ligados, janela desligada. Dia 02/09/2026 E19h, dia 03/09 S01h, E02h, S08h. Trabalho 780−60=720, previsto 660, HE50=60, HE50 noturna=60, noturno=600−60=540. Cadastro `app/ponto/tests/test_o280_bateria_da_lei.py:1171-1174,1257-1268`. Hoje não, o recorte 07h–08h perde a prorrogação e resulta em zero pela leitura de `app/ponto/motor_calculo_v2.py:107-116,475-480`. Pino 60 e gêmeo zero, a medição executada fica [nao verificado]. Usar `_BaseBateria.rodar` e `V3Familia4Test` (`app/ponto/tests/test_o280_bateria_da_lei.py:1279-1287,4350-4390`), chamando também `rubricas_por_dia` pelo molde da linha 3170. O teste P5 existente cruza 05h, como mostra `app/ponto/tests/test_v3_parei_p5_parte_menor_que_todo.py:52-74`.
-- **32 FORA.** `app/ponto/tests/test_teto_pausa_batida.py:153-212,215-217` cobra nas três portas 540−60−470=10 minutos. Lei `app/docs/CORTES.md:1164-1169`.
-- **37 FORA.** `app/folha/tests/test_falta_coberta_por_abono.py:71-89,135-147` cobra falta zero, ausência do evento 8792 e vigência do corte. Lei `app/docs/LEIS.md:839`, implementação `app/folha/export.py:134-161`.
-- **41 FORA.** `app/ponto/tests/test_credito_no_proprio_dia.py:76-92` cobra 30−30=0 na folha e no cartão, inclusive limites entre dias. Lei `app/docs/LEIS.md:113` e `app/docs/CORTES.md:736`. O corte original de 17/09 não foi localizado nesses documentos [nao verificado]. A lavratura pode sobrescrever o atraso líquido (`app/ponto/services/dia_pago.py:280-287,341-350`).
-- **44 FORA.** `app/ponto/tests/test_feriado_l097_c11.py:117-119,166-215` cobra folga-feriado com 240 minutos liberados ou zero diante de recusa. Lei `app/docs/LEIS.md:117`, decisão atual `app/ponto/motor_calculo_v2.py:1729-1748`.
-
-Total desta parte: cinco fora, um caso, 30 linhas estimadas [nao verificado]. Aprovação dos testes [nao verificado]. [nao verificado]
-
-_8472 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8475 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
