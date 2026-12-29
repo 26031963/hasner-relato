@@ -1,7 +1,410 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 19:44** · publicado em **29/12/2026 19:48** (UTC-3)
+> Ultima resposta processada: **29/12/2026 19:57** · publicado em **29/12/2026 19:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 19:57 · sessao 5859ae733ddb · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 4 | proximo: seguir a fila | onde: CLAUDE.md:248 [nao verificado]
+
+DIVERGENCIA: nenhuma demonstrada pelas regras e pelo dado fornecido.
+
+OBSERVACAO 1 — Cabe ao titular aceitar o risco transitório descrito. A L-107 exige merge e recarga no mesmo ato, e o B3 admite liberação pelo titular. (app/docs/LEIS.md:135; bin/disjuntor.py:2809)
+
+OBSERVACAO 2 — A opção (b) autoriza expressamente a subida como estava. O rearme manual dispensa nova aprovação para liberar o B3. (x_1_aval.txt:1; bin/disjuntor.py:2286-2293)
+
+OBSERVACAO 3 — O escopo relatado respeita o aval literal. A construção da outra obra depende do aval próprio. (CLAUDE.md:196; x_1_aval.txt:1)
+
+OBSERVACAO 4 — Nenhum ato adicional exigido pelo aval literal foi identificado. Seguir a fila e parar em lei ou `!` está de acordo com CLAUDE.md:248.
+
+NAO VERIFICADO — Suíte verde, demais portões do pouso, duração efetiva da janela, trilhas dos rearmes e documentos de 28 e 29/12. [nao verificado] [nao verificado]
+
+## 29/12 19:54 · sessao bfdd443f0633 · FOLHA-GESTAO-ETAPA-4 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 10 | proximo: abrir construtor da fatia 1 | onde: CLAUDE.md:255 [nao verificado]
+
+**DIVERGENCIA**
+
+Nenhuma encontrada nas regras conferidas, consideradas as emendas literais do aval.
+
+**0. Divergências anteriores**
+
+- ENTRADA-DE-OBRA (2): sim. A dispensa expressa fecha a divergência. CLAUDE.md:263.
+- Hora da foto: sim. A resposta emenda o corte anterior exclusivamente na Folha. app/templates/folha/_gestao_barra.html:6.
+
+**1. ENTRADA-DE-OBRA**
+
+- (a) Pedido de produto. A composição atual da tela ainda contém os elementos que devem sair. app/folha/views_gestao.py:239-293.
+- (b) Impacto declarado de 0 colabs e 0 minutos. Os itens preservam as autoridades do cálculo e do TXT. app/folha/retrato_folha.py:1068; app/folha/export.py:590.
+- (c) A implementação cabe nas rotinas, componentes e portas existentes. app/folha/views_gestao.py:79; app/folha/services/exportacoes.py:6.
+- (d) Nenhuma dependência impeditiva identificada na fatia 1. A fatia 2 espera expressamente a Resolver. CLAUDE.md:274-277; app/chamados/views_resolver.py:392.
+- (e) Tetos escritos em x_1, respectivamente 220/350 e 200/300 linhas, uma volta cada. Conforme CLAUDE.md:278.
+
+**OBSERVACAO — 2. Itens do aval**
+
+1. Hora: conservar o juiz, o aviso integral no title e o carimbo mais antigo em Todas as empresas. app/folha/retrato_folha.py:1677; app/folha/views_retrato.py:213.
+2. Retiradas: autorizadas pelas emendas. Preservar as rotas e o filtro antigo de Dias. app/folha/views_gestao.py:256-293; app/folha/urls.py:8-12.
+3. Blocos: usar `quadros_da_gestao` e `recortar`. Zero deve ser informação sem botão. `aberto` já é estado de apresentação. app/folha/retrato_folha.py:1080-1098; app/folha/views_gestao.py:69; app/docs/LEIS-UI.md:39.
+4. Colunas: conservar as situações existentes e o filtro cumulativo. app/folha/views_gestao.py:147-156; app/docs/LEIS-UI.md:68.
+5. PDF: transmitir o recorte do bloco aberto, inclusive nas atualizações parciais. app/folha/views_gestao.py:361; app/docs/LEIS-UI.md:12.
+6. PDF geral: confirmados 26 templates consumidores. A emenda permite cor e peso. Permanecem partial único, SVG, rótulo e title. app/templates/core/_btn_pdf.html:34-46; app/docs/LEIS-UI.md:95-118.
+7. Histórico: a emenda resolve O100 e DINHEIRO (3). Preservar `anotar_vigencia`/`so_vigentes`, cópia fiel e acesso por `ver_folha`. Garantir consulta das tentativas mesmo em competência sem vigente. app/docs/BACKLOG.md:1449; .claude/skills/dinheiro-e-exportacao/SKILL.md:46; app/folha/models.py:294-305; app/folha/views.py:649-683.
+8. Rubricas: Configurações exige `ver_configuracoes`, Rubricas exige `editar_folha`. Conservar ambas as travas e as demais portas. app/core/views_config.py:33-37; app/folha/views.py:35-39.
+9. Resolver: reutilizar a gaveta e preservar `pode_abrir_resolver`, as permissões dos atos e a leitura do espelho. app/chamados/views_resolver.py:392-459; app/colaboradores/mixins.py:368.
+10. Medida anterior à fatia 2: chamar a leitura real dos casos. O resultado não segura a fatia, conforme x_1. app/chamados/views_resolver.py:407.
+
+**3. Plano da sessão**
+
+- (1) Conforme. Entrada respondida e dispensa expressa. CLAUDE.md:255-283.
+- (2) Conforme. A cláusula pétrea entrega `.claude/` ao construtor nesta obra nova. CLAUDE.md:344-355.
+- (3) Conforme. A volta intermediária inclui também selos de host por tocar `.claude/`. CLAUDE.md:151-154; .claude/skills/codex-e-agentes/SKILL.md:28-34.
+- (4) Conforme quanto à separação da fatia 2. CLAUDE.md:274-277.
+- (5) Conforme. Medir separadamente as duas permissões pela função real. app/colaboradores/mixins.py:348.
+- (6) Conforme à ordem literal do aval. Estado atual dos comboios [nao verificado].
+- (7) Conforme. Os três registros ficam fora da construção. app/docs/BACKLOG.md:2844; demais registros [nao verificado].
+- (8) Conforme. O escopo é de apresentação e leitura. CLAUDE.md:10-31; CLAUDE.md:195.
+
+**4. Proibido**
+
+Os pontos de atenção são o contador e PDF (3–5), a vigência e preservação do TXT (7), as permissões (8–9) e a reutilização da gaveta (9). Todos têm caminho compatível com o aval. app/folha/retrato_folha.py:1080; app/folha/models.py:294; app/colaboradores/mixins.py:348-372.
+
+**NAO VERIFICADO**
+
+- Hash independente da cópia, cortes de 28–29/12 ausentes, censo informado, dados de produção e situação dos comboios [nao verificado].
+- Quantidade de contas do item (8), medida do item (10) e o caso de origem em produção [nao verificado].
+
+**5. O que segura o pouso da fatia 1** [nao verificado]
+
+- RED pelo motivo certo, defeitos plantados, teto e uma volta. CLAUDE.md:19-20; teto em x_1.
+- Volta intermediária verde, incluindo selos de host, seguida de verificador independente. CLAUDE.md:151-154. [nao verificado]
+- Caso de origem nas duas cascas, a 1920 e 1366, soma dos seis blocos por empresa e três fotos exigidas no Pronto de x_1. CLAUDE.md:38-41.
+- Preservação das contas, filtros, arquivos, portas e permissões nos testes. CLAUDE.md:164-177. [nao verificado]
+- Suite inteira certificada e bateria de host na árvore que pousa. .claude/skills/suite-e-pistas/SKILL.md:18-23.
+- Leitura final independente com `APROVA-DIFF`. CLAUDE.md:352-355.
+- Comboio autorizado, merge e deploy no mesmo ato, seguido da linha de aviso exigida em x_1. .claude/skills/raias-e-pouso/SKILL.md:19-20.
+
+## 29/12 19:51 · sessao b1e0c74a03cb · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED, mutantes e suíte | onde: app/chamados/reconciliador.py:1748
+
+### Entrega
+
+Diff aplicado na cópia, dentro do teto. [nao verificado]
+
+| Arquivo | Entram | Saem |
+|---|---:|---:|
+| `app/chamados/reconciliador.py` | 5 | 3 |
+| `app/ponto/services/fechamento.py` | 5 | 4 |
+| `app/ponto/tests/test_batida_recalculo_fila_concorrencia.py` | 80 | 3 |
+
+As duas etapas comuns passam a adquirir exclusivamente a trava do colaborador, com releitura dentro do atomic. O parâmetro `tomar_empresa` mantém o padrão anterior para os demais chamadores. `app/ponto/services/fechamento.py:2522-2545`
+
+A seleção da função comum preserva a assinatura de um argumento dos dublês existentes. `app/chamados/reconciliador.py:1679`
+
+### Asserções
+
+| RED | Antes | Depois |
+|---|---|---|
+| R1 | Ausente | Evento baixado sem falhas enquanto Empresa está travada. `test_…concorrencia.py:66` |
+| R2 | Ausente | Batida persistida e mensal gravado durante cada etapa comum. `test_…concorrencia.py:73` |
+| R3 | Ausente | Baixa e igualdade da conta mensal com a execução serial, nas duas ordens. `test_…concorrencia.py:90` |
+| R4 | Empresa antes do pedido | Asserção existente preservada. `test_…concorrencia.py:38` |
+
+### Quatro defeitos a plantar
+
+**M1 — Empresa de volta na reconciliação.** `app/chamados/reconciliador.py:1748`
+
+Trecho literal:
+
+```python
+with _colaborador_do_evento_travado(colab_id) as colab:
+    adiar = _processar_eventos_do_colaborador(colab, lote, instante, efeitos, falhas)
+```
+
+Trocar a função do `with` por `fechamento._colaborador_do_evento_travado`. Derruba R1 e R2 na reconciliação pelo bloqueio de Empresa. [nao verificado]
+
+**M2 — Empresa de volta na fábrica.** `app/chamados/reconciliador.py:1753`
+
+```python
+with _colaborador_do_evento_travado(colab_id) as colab:
+    perguntar_por_eventos(colab, lote, instante)
+```
+
+Fazer a mesma troca nessa ocorrência. Derruba R1 e R2 na fábrica pelo bloqueio de Empresa. [nao verificado]
+
+**M3 — Etapa comum sem trava.** `app/ponto/services/fechamento.py:2536`
+
+Trocar:
+
+```python
+PerguntaDisputa.trava_na_ordem(colaborador_id)
+```
+
+por:
+
+```python
+if tomar_empresa: PerguntaDisputa.trava_na_ordem(colaborador_id)
+```
+
+Derruba R2 na asserção `self.assertIn(col.pk, colaboradores_travados())`. [nao verificado]
+
+**M4 — Pedido financeiro só com trava da pessoa.** `app/chamados/reconciliador.py:1793`
+
+Trocar:
+
+```python
+with _colaborador_do_evento_travado(dono.colaborador_id) as colab:
+```
+
+por:
+
+```python
+with _colaborador_do_evento_travado(dono.colaborador_id, tomar_empresa=False) as colab:
+```
+
+Derruba `test_empresa_antes_do_pedido`, pois o consumidor deixa de alcançar a barreira de Empresa antes do pedido. [nao verificado]
+
+### Travas dentro das etapas
+
+- O cartório detecta a ordem inversa e adia a lavra que exige Empresa para depois do commit. `app/ponto/services/cartorio.py:2453-2477,2533`
+- A porta de HE condiciona a aquisição de Empresa à ausência de colaboradores previamente travados. `app/ponto/portas/he.py:160-176`
+- A recusa de HE conserva sua trava SHARE da tabela de exportações. `app/ponto/portas/he.py:395-406`
+- O fechamento protegido barra a escrita com `ordem_travas` quando falta a precedência de Empresa. `app/ponto/services/fechamento.py:1133-1150`
+
+`git diff --check` passou. Suíte, RED e mutantes ficaram para a sessão, conforme solicitado. A ausência de deadlock eventualmente absorvido pela batida ainda está [nao verificado]. [nao verificado]
+
+## 29/12 19:51 · sessao 485661fc2c52 · CENTRAL-DE-ACAO-LISTA-F4 · censo · origem=Code
+
+RESUMO: verde | perguntas de lei 0 | proximo: construir item (5) | onde: app/chamados/services/resolver_lavrado.py:59
+
+## 1. O caminho de hoje
+
+O ponto de economia é a montagem em `_adaptar`. Ela acontece antes de qualquer filtro e instancia os objetos de cadastro e de chamado de todas as pessoas da fotografia corrigida. A apresentação propriamente dita já está limitada à página. (app/chamados/services/resolver_lavrado.py:59-81; app/chamados/views_resolver.py:330-355)
+
+| Ordem | Passo | Trabalho realizado |
+|---|---|---|
+| 1 | Clique no motivo | A pílula leva os filtros no endereço. O navegador pede a nova lista por GET. (app/chamados/views_resolver.py:259-274; app/templates/core/_barra_gestao.html:68; app/templates/chamados/partials/_js_resolver.html:797-805,150-157) |
+| 2 | Porta | `pagina` abre uma fotografia de leitura `REPEATABLE READ`. `_pagina` confere acesso, empresas, filtros e período. (app/chamados/urls.py:31; app/chamados/views_resolver.py:303-322) |
+| 3 | Conta da Central | `_pendencia_de_he` consulta os atalhos da HE das empresas visíveis, conforme a permissão. (app/chamados/views.py:868-881) |
+| 4 | Tabela | `_controle` verifica geração, versão e validade de 25 minutos. `fila` lê todas as linhas lavradas e confere seus metadados e sinais de falha. (app/chamados/services/resolver_lavrado.py:20-28,104-118) |
+| 5 | Avisos | `_reconciliar` fecha o alcance das pessoas avisadas, relê seus casos e substitui as linhas antigas pelas atuais em memória. (app/chamados/services/resolver_lavrado.py:31-45) |
+| 6 | HE viva | `_he_atual` retira as linhas de HE lavradas e insere as produzidas pela leitura atual. O item (3) já usa `leitura_curta`. (app/chamados/services/resolver_lavrado.py:48-56; app/chamados/services/resolver.py:67-86) |
+| 7 | Objetos | `_adaptar` consulta colaboradores, postos, praças e chamados em lote. Monta o dicionário completo de cada caso e verifica se todas as referências existem. (app/chamados/services/resolver_lavrado.py:59-81) |
+| 8 | Catálogo e recorte | Obtém as opções de posto e praça, resolve seleções inválidas e aplica empresa, local, período e busca. (app/chamados/services/resolver_lavrado.py:127-128; app/chamados/services/resolver.py:99-104,111-142) |
+| 9 | Respostas | `_respostas` consulta perguntas e decisões, confere o estado histórico de cada resposta dos casos vivos do recorte e preenche os textos. Uma divergência invalida a fotografia inteira para aquele pedido. (app/chamados/services/resolver_lavrado.py:84-101,129-130) |
+| 10 | Separação | Os casos pagos viram contadores por lado. Os demais formam `dados['vivos']`. (app/chamados/services/resolver.py:185-189) |
+| 11 | Quadro e ordem | Aplica lado e motivo, agrupa por pessoa, escolhe o principal, conta os outros casos e ordena as pessoas. (app/chamados/views_resolver.py:330; app/chamados/services/resolver.py:192-208) |
+| 12 | Página | Confere o marcador assinado, retira pessoas anteriormente vistas, corta 50 e calcula avanço e recuo. (app/chamados/views_resolver.py:331-347) |
+| 13 | Apresentação | Completa somente os principais da página. (app/chamados/views_resolver.py:348-355; app/chamados/services/resolver_lavrado.py:134-154) |
+| 14 | Contadores e desenho | Forma os tokens `contados` das pessoas abertas na página usando todos os seus casos vivos do recorte. Calcula as pílulas sobre `dados['vivos']` e renderiza a tela. (app/chamados/views_resolver.py:364-386) |
+
+A volta para a leitura viva acontece entre os passos 9 e 11, quando o leitor da tabela devolve `(None, None)`. A partir daí, `resolver.fila` fornece os dados e os mesmos filtros e paginação são aplicados. (app/chamados/views_resolver.py:324-352)
+
+## 2. Quem usa cada resultado
+
+| Função | Leitores |
+|---|---|
+| `_adaptar` | Atualmente, `resolver_lavrado.fila`. (app/chamados/services/resolver_lavrado.py:124) |
+| `_respostas` | Exclusivamente a conferência do recorte lavrado em `fila`. (app/chamados/services/resolver_lavrado.py:129) |
+| `resolver_lavrado.fila` | `_pagina`, inclusive recarregamentos e trocas de filtro. A prova de sombra intercepta essa função para forçar a leitura viva. (app/chamados/views_resolver.py:324; app/chamados/tests/test_resolver_lavrado.py:65-73) |
+| `resolver_lavrado.apresentar` | Os principais da página e a prova de sombra, que deliberadamente apresenta todos os casos. (app/chamados/views_resolver.py:349; app/chamados/tests/test_resolver_lavrado.py:53-62) |
+| `catalogo_de_casos` e `no_recorte` | Lista lavrada, fonte viva e escritor da tabela. `no_recorte` também atende gaveta, consulta de HE decidida e cobrança em lote. (app/chamados/services/resolver.py:132-173,292-315; app/chamados/services/resolver_lavrado.py:127-128; app/chamados/views_resolver.py:420; app/chamados/views_cobrar.py:55-63) |
+| `do_quadro`, `_antiguidade`, `por_pessoa`, `chave_contada` | Página, gaveta, escolha do próximo caso, tokens de contagem, cobrança e prova de igualdade. (app/chamados/services/resolver.py:106-108,192-208,228-232,307-326,393-397; app/chamados/views_resolver.py:330,367; app/chamados/views_cobrar.py:62-63; app/chamados/tests/test_resolver_lavrado.py:60-79) |
+
+### Gaveta, próxima pessoa e atos
+
+- A gaveta chama `resolver.da_pessoa`, que lê os casos vivos da pessoa. Recebe o endereço do filtro, a chave do caso e o token da lista. (app/chamados/views_resolver.py:392-425,451-461)
+- A próxima pessoa é escolhida nas linhas da página. A busca adiantada usa o endereço e o token `contados` da linha correspondente. (app/templates/chamados/partials/_js_resolver.html:306-341,386-397)
+- As decisões de chamado e de HE passam pelas portas existentes. (app/chamados/views_resolver.py:485-539)
+- A cobrança em lote reaplica o recorte sobre chamados vivos. A validação em lote tem classificação, prévia e gravação próprias. (app/chamados/views_cobrar.py:55-63,150-190,458-511)
+
+A mudança pode ficar inteiramente em `resolver_lavrado.py`. Os leitores comuns continuam usando o mesmo contrato de campos necessário a cada operação. (app/chamados/services/resolver_lavrado.py:59-154; app/chamados/views_resolver.py:324-371)
+
+## 3. Campos necessários antes do corte
+
+| Operação | Campos necessários | Origem atual |
+|---|---|---|
+| Empresa | `empresa_id` | Linha lavrada ou substituída. (app/chamados/services/resolver_lavrado.py:72; app/chamados/services/resolver.py:101-102) |
+| Posto e praça | Identidade do posto e da praça, respectivos nomes para o catálogo | IDs da linha e cadastro. (app/chamados/services/resolver_lavrado.py:61-62,70; app/chamados/services/resolver.py:111-142) |
+| Período | `dia`, inclusive ausência de dia | Dia já julgado na linha. (app/chamados/services/resolver_lavrado.py:73; app/chamados/services/resolver.py:89-104) |
+| Busca | Nome e CPF atuais | Cadastro do colaborador. Busca normalizada em maiúsculas, por trecho do nome ou do CPF. (app/chamados/services/resolver_lavrado.py:60; app/core/filtro.py:74-108,153-154,213-217) |
+| Lado | `lado` | Linha corrigida. (app/chamados/services/resolver.py:106-108) |
+| Motivo | `motivo` | Linha corrigida. (app/chamados/services/resolver.py:106-108) |
+| Folha entregue | `folha_paga`, `lado` | Linha corrigida. (app/chamados/services/resolver.py:185-189) |
+| Principal da pessoa | `dia` ou `abertura`, presença de chamado, PK do chamado, PK da pessoa | Linha corrigida. (app/chamados/services/resolver.py:192-208) |
+| Ordem das pessoas | Dia efetivo do principal, nome atual, PK da pessoa | Linha e cadastro. (app/chamados/services/resolver.py:197-200) |
+| Outros casos | PK da pessoa e todas as ocorrências no quadro escolhido | Casos vivos após lado e motivo. (app/chamados/services/resolver.py:202-208) |
+| Pílulas | `lado`, `motivo`, `folha_paga` | Todo o recorte corrigido, antes da seleção de lado e motivo. (app/chamados/views_resolver.py:234-300) |
+| Token `contados` | PK da pessoa, chave, lado, motivo, empresa e competência da HE | Todos os casos vivos do recorte pertencentes à pessoa da página. (app/chamados/services/resolver.py:228-232; app/chamados/views_resolver.py:364-370) |
+| Conferência das respostas | `resposta_pergunta_id`, `resposta_em`, `lista_lavrada_em`, `folha_paga` | Linha corrigida, pergunta e decisões consultadas. (app/chamados/services/resolver_lavrado.py:84-101,129) |
+
+Há ainda uma conferência de integridade anterior ao recorte. A ausência de colaborador, chamado, posto ou praça referenciado provoca a leitura viva, mesmo quando a linha ficaria fora da página. Essa propriedade precisa sobreviver à leitura leve. (app/chamados/services/resolver_lavrado.py:66-69,124-126)
+
+### Campos exigidos somente na apresentação
+
+- Assunto, título, contexto, módulo, data de criação e demais campos do chamado carregados atualmente. (app/chamados/services/resolver_lavrado.py:63-65,143-149)
+- Dia do fato, verbo, minutos, competência completa, referências e origem da frase. (app/chamados/services/resolver_lavrado.py:72-81,134-154)
+- Texto da resposta, supervisor, idade da espera, folha formatada e situação no aparelho. (app/chamados/services/resolver.py:221-226,260-289)
+
+## 4. Desenho mínimo
+
+**Manter o caminho atual até a paginação, alimentando-o com uma representação leve dos casos.**
+
+Proponho mudar somente `app/chamados/services/resolver_lavrado.py`, nos três pontos seguintes.
+
+### A. `_adaptar(linhas, *, leve=False)`
+
+Extrair uma montagem comum dos campos necessários para selecionar e contar. No modo leve:
+
+- Ler `pk`, `nome`, `cpf` por `values_list` de todos os colaboradores referenciados.
+- Ler somente os PKs dos chamados para conferir existência e fornecer a identidade usada na ordenação e nos tokens.
+- Conservar os objetos de posto e praça necessários ao catálogo.
+- Produzir dicionários leves, com referências simples contendo os atributos que os leitores atuais consultam.
+- Acrescentar os demais campos e carregar os objetos ORM completos somente no modo de apresentação.
+
+A identidade, seleção e ordem continuam pertencendo aos leitores de `resolver.py`. A adaptação copia campos da fonte já julgada. (app/chamados/services/resolver_lavrado.py:59-81; app/chamados/services/resolver.py:99-142,185-208,228-232)
+
+`fila` chama `_adaptar(linhas, leve=True)`. (app/chamados/services/resolver_lavrado.py:124)
+
+### B. `_respostas(casos)`
+
+Conservar a extensão da conferência e a assinatura.
+
+A função precisa da linha original e da pergunta com suas decisões. Atualmente exige um dicionário completo porque termina chamando `preencher_resposta`, que pode acessar o assunto e o título do chamado.
+
+É possível guardar no dicionário leve o par `(pergunta, leitura_composta)` já conferido e deixar a formação do texto para a apresentação. O instante da composição, seu predicado e o retorno `False` permanecem exatamente os atuais. (app/chamados/services/resolver_lavrado.py:84-101; app/chamados/services/resolver.py:260-269; app/chamados/models.py:5161-5173)
+
+### C. `apresentar(casos, *, agora)`
+
+No início, montar os casos completos das linhas recebidas com `_adaptar`. Transferir a resposta anteriormente conferida, usando `texto_resposta` e `preencher_resposta`. Prosseguir com a apresentação existente.
+
+O chamador de produção já passa somente os principais da página. O chamador da prova de sombra continua podendo passar todos os casos, inclusive os secundários, para comparação. (app/chamados/views_resolver.py:347-355; app/chamados/tests/test_resolver_lavrado.py:53-62)
+
+Essa escolha também preserva os objetos completos no resultado entregue ao template.
+
+**Limite importante:** a produção das linhas substitutas por aviso e HE viva já exige casos da fonte viva. Essa preparação antecede `_adaptar` e permanece como hoje. O corte proposto elimina a montagem completa posterior de toda a fotografia, que é o pedaço identificado como “objetos” no dado fornecido. (app/chamados/services/resolver_lavrado.py:31-56,119-124; app/chamados/services/lista_resolver_lavrada.py:138-173; x_3_medida.txt:19)
+
+Estimativa de implementação dentro de 80 linhas de produto. A contagem efetiva depende do diff. [nao verificado]
+
+## 5. Tempo
+
+A condição de abertura fechou. As medianas posteriores à subida são de 0,79 a 0,87 s para HE e de 0,78 a 0,85 s para Batida. (x_3_medida.txt:10-17)
+
+A decomposição disponível foi medida antes da subida do item (3).
+
+| Pedaço | Medido | Efeito esperado do item (5) |
+|---|---:|---|
+| Objetos | 0,23 s | Economia principal, descontada a leitura leve e a montagem da página. |
+| Respostas | 0,19 s | Pode economizar a formação de textos fora da página. Conserva a conferência inteira. |
+| Tabela | 0,13 s | Continua integral. |
+| Conta da Central | 0,09 s | Conservada. |
+| Página | 0,03 s | Conservada. |
+| Desenho | 0,02 s | Conservado. |
+| HE | 0,52 s | Medida anterior à cura do item (3). |
+
+Fonte dos tempos e da condição de medição: x_3_medida.txt:19. Atribuição dos trabalhos: app/chamados/services/resolver_lavrado.py:48-131; app/chamados/views_resolver.py:322-386.
+
+A conta para alcançar 0,5 s é:
+
+- Partida aproximada: **0,80 s**.
+- Economia necessária: **0,30 s**.
+- Mesmo eliminando hipoteticamente os 0,23 s inteiros de objetos, sobrariam **0,57 s**.
+- Faltariam pelo menos 0,07 s, além do custo da leitura leve e dos objetos da página.
+
+(x_3_medida.txt:10-19; cálculo sobre os números fornecidos.)
+
+Portanto, **o ganho medido atribuível aos objetos, sozinho, é insuficiente**. O próximo pedaço que poderia contribuir é o das respostas, mas a fonte não discrimina o custo do julgamento e o da formatação. A economia efetiva e a decomposição posterior ao item (3) estão [nao verificado].
+
+O item deve ser entregue se passar na igualdade e melhorar o tempo, conforme o caso de origem do aval. (x_1_aval.txt:4,9-10)
+
+## 6. Testes [nao verificado]
+
+### Testes existentes que passam sem alteração [nao verificado]
+
+| Arquivo | Propriedade |
+|---|---|
+| app/chamados/tests/test_resolver.py:168-205 | Contadores, motivo, lado e folha entregue. |
+| app/chamados/tests/test_resolver.py:318-365 | Período, empresa, posto, praça, nome, CPF, ordem e páginas. |
+| app/chamados/tests/test_resolver.py:369-382 | Resposta e rótulo de escolha. |
+| app/chamados/tests/test_resolver.py:608-655 | Número de consultas constante, inclusive HE e gaveta. |
+| app/chamados/tests/test_resolver_lavrado.py:163-239 | Leitura lavrada, ausência de escrita, filtros, páginas e invalidação. |
+| app/chamados/tests/test_resolver_lavrado.py:271-339 | Avisos e HE viva. |
+| app/chamados/tests/test_resolver_lavrado.py:372-403 | Identidades da HE, supervisor e espera. |
+| app/chamados/tests/test_resolver_lavrado.py:587-671 | Resposta concorrente, empate e deslocamento entre páginas. |
+| app/chamados/tests/test_resolver_lavrado.py:673-744 | Igualdade, cobertura, secundários, ordem e custo. |
+| app/chamados/tests/test_resolver_lavrado.py:800-858 | HE lida uma vez, decisões e consultas constantes. |
+| app/chamados/tests/test_resolver_decide.py:361-476 | Contadores da gaveta, mudanças de lado e custo. |
+
+Em particular, `_fotografia_tela` precisa continuar funcionando sem mudança. Ela passa todos os casos a `apresentar`, compara seus campos e percorre todas as páginas. Alterar essa testemunha para medir somente os principais esconderia divergências dos casos secundários. (app/chamados/tests/test_resolver_lavrado.py:35-115)
+
+### Testes novos [nao verificado]
+
+- **R1:** montagem completa dos objetos ORM somente dos principais da página, com 52 pessoas e casos secundários.
+- **R2:** busca por nome e CPF de pessoa que estava na segunda página.
+- **R3:** pílulas e tokens conservados com aviso, HE viva, caso entregue e motivo filtrado.
+- **R4:** recusa de resposta empatada com a lavratura, pertencente a pessoa fora da página. A leitura deve voltar à fonte viva e corrigir ambos os lados.
+- **R5:** referência de cadastro ausente fora da página continua invalidando a leitura lavrada.
+
+R1 é o RED de custo. R2 a R5 caracterizam propriedades já existentes e devem derrubar os respectivos defeitos plantados. (app/chamados/services/resolver_lavrado.py:59-131; app/chamados/views_resolver.py:330-371; app/chamados/tests/test_resolver_lavrado.py:587-744)
+
+## 7. Perguntas de lei
+
+**Zero.**
+
+As candidatas aplicáveis foram conferidas.
+
+| Candidata | Resposta |
+|---|---|
+| CENTRAL-DE-ACAO-LISTA-5000 | Determina campos, período, ordem e leitura em lote da página. (app/docs/CORTES.md:2210-2234) |
+| QUATRO-RESPOSTAS | Determina que a soma das páginas corresponda à pílula do quadro escolhido. (app/docs/CORTES.md:2241-2248) |
+| RESOLVER-NUMA-PISCADA | Estabelece a tabela como testemunha reconstruível, com fonte e escritor únicos. (app/docs/CORTES.md:2544-2563) |
+| GAVETA-E-RESCISAO | A cura individual e os contratos da HE permanecem aplicáveis. (app/docs/CORTES.md:2600-2607) |
+| RESOLVER-LE-A-TABELA-JA | Determina a origem da lista, dos filtros e dos contadores, a leitura viva e a igualdade. (app/docs/CORTES.md:2892-2908) |
+| RESOLVER-RELE-SO-A-PESSOA | Define a substituição do alcance avisado e a HE viva. (app/docs/CORTES.md:3395-3408) |
+| LISTA-VOLTA-CURTA | Protege coerência de lado e resposta e o avanço da pessoa. (app/docs/CORTES.md:2735-2749) |
+| RESOLVER-NADA-FALTA | Conserva as autoridades dos atos em lote. (app/docs/CORTES.md:2976-2993) |
+| L-130 | A conferência continua pertencendo ao juiz da resposta. (app/docs/LEIS.md:153) |
+
+O aval fornecido resolve expressamente a seleção anterior à montagem. A escolha da representação leve é definição técnica, abrangida pela PARADA 5. (x_1_aval.txt:9-10; CLAUDE.md:198-207; .claude/skills/paradas-e-avais/SKILL.md:40-46)
+
+O hash é o informado no pedido. `git grep` não pôde ser executado porque a cópia disponível não contém metadados Git acessíveis. O censo de referências foi realizado com `rg`. HEAD e estado de limpeza [nao verificado].
+
+# PEDIDO DO CONSTRUTOR
+
+PAPEL: construir
+
+## Resolver, item (5) — filtrar antes de montar
+
+OBRA: CENTRAL-DE-ACAO-LISTA-F4
+
+AVAL: RESOLVER-PISCA-2912-1345, x_1, itens (5) e (6).
+
+APETITE: uma fatia, 80 linhas de produto, 200 de teste e uma volta depois da primeira leitura do verificador. Rito de mão única conforme o aval. (x_1_aval.txt:9-10,13; CLAUDE.md:161-179) [nao verificado]
+
+CONDICAO DE ABERTURA: cumprida. Com os itens (1), (3) e (4) no ar, as medianas de troca de motivo permanecem acima de 0,5 s. (x_3_medida.txt:10-17)
+
+BASE: @H@ (`cec2fe93bfa50605bf34a9743be70f2205d2c724`, conforme o despacho; conferir HEAD).
+
+COPIA: @W@ (HEAD = BASE, limpa; conferir).
+
+CASO-DE-ORIGEM: em 29/12/2026, competência 01/2027, trocar o motivo da lista Resolver monta os objetos de apresentação somente para as pessoas da página solicitada. A busca encontra qualquer pessoa do recorte. Os casos, campos, ordem, pílulas, páginas e tokens permanecem iguais. Alvo de 0,5 s. (x_1_aval.txt:4,9-10; app/chamados/views_resolver.py:324-371)
+
+ARQUIVOS:
+
+- `app/chamados/services/resolver_lavrado.py`
+- `app/chamados/tests/test_resolver_lavrado_leitura_pagina.py` (novo)
+
+## decisoes
+
+**A-1.** Preservar a leitura do controle, a conferência dos metadados, os sinais de falha, a reconciliação dos avisos e `_he_atual`, na ordem atual. A fatia começa na adaptação da fotografia corrigida. (app/chamados/services/resolver_lavrado.py:20-56,104-124)
+
+**A-2.** Acrescentar `leve=False`, somente por palavra-chave, a `_adaptar(linhas, *, leve=False)`. Manter uma montagem comum das chaves `colab`, `posto`, `praca`, `chamado`, `chave`, `lado`, `motivo`, `empresa_id`, `dia`, `abertura`, `folha_paga`, `competencia_he` e `lavrada`. (app/chamados/services/resolver_lavrado.py:59-81)
+
+**A-3.** No modo leve, consultar todos os colaboradores referenciados com `values_list('pk', 'nome', 'cpf')`, formando referências simples com esses atributos. Consultar os PKs dos chamados com `values_list('pk', flat=True)`, formando referências simples com `pk`. Conservar os objetos de posto e praça para o catálogo. Manter integralmente a conferência da existência das quatro referências, inclusive fora dos filtros e da página. (app/chamados/services/resolver_lavrado.py:59-70; app/chamados/services/resolver.py:111-142; app/core/filtro.py:153-157)
+
+**A-
+
+[truncado em 20000 de 35022 caracteres]
 
 ## 29/12 19:44 · sessao a83fa761d34a · FOLHA-GESTAO-ETAPA-4 · censo · origem=Code
 
@@ -800,592 +1203,4 @@ RED, mutantes e suíte aguardam execução pela sessão [nao verificado]. [nao v
 
 LEI-AKITA: origem=app/templates/chamados/partials/_js_resolver.html::concluir, testemunha=app/chamados/views_resolver.py:392, RED=R1 e R2, quem-mais-le=2, juizes novos=0, padrao=Single Source of Truth.
 
-## 29/12 17:20 · sessao fc597377c512 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
-
-RESUMO: achado | proximo: medir quatro rajadas ADAD | onde: app/folha/export.py:668
-
-**A demora já observada foi de 1,344 s na mediana.** A parcela devida à trava de Empresa permanece [nao verificado]. (x_2_medida_iso2.txt:7)
-
-- Duas rodadas por variante, alternadas em `ADAD`, permitem verificar se a contribuição da trava se repete nos dois pares. É o mínimo para este diagnóstico. [nao verificado]
-- A preparação anterior levou 525,5 s. Para respeitar o teto, proponho limitar o dreno inicial, fazer as quatro cópias em paralelo e limitar os disparos da rajada aos primeiros 40 s, preservando sua ordem e proporções. Isso altera as condições temporais do ensaio anterior. A duração resultante precisa ser medida. (x_2_medida_iso2.txt:2) [nao verificado]
-- A sonda estima os segundos de espera por amostras a cada 50 ms, seguindo a fila de travas até o detentor. O veredito calcula a diferença das medianas e quanto dessa diferença desaparece ao descontar a espera atribuída a Empresa–consumidor de cada batida. [nao verificado]
-- A fotografia reduzida de `furo_apurado` permite publicar eventuais divergências entre as rodadas curtas. A existência de duas datas distintas na divergência anterior permanece [nao verificado]. (app/ponto/models.py:374)
-
-**Diff proposto.** Conferi a sintaxe das novas funções em memória. A aplicação do patch e a execução no banco de ensaio permanecem [nao verificado].
-
-```diff
---- a/roteiro.py
-+++ b/roteiro.py
-@@ -17,7 +17,7 @@
- TETO = int(os.environ.get("PILHA_TETO", "2400"))
--PRAZO_PREPARO = 900
--JANELA_CANARIO = 166
--PRAZO_PARADA_CRON = 150
--JANELA = int(os.environ.get("PILHA_JANELA", "240"))
--RODADAS = "ADDA"
-+PRAZO_PREPARO = 140
-+JANELA_CANARIO = 166
-+PRAZO_PARADA_CRON = 8
-+JANELA = int(os.environ.get("PILHA_JANELA", "60"))
-+RODADAS = "ADAD"
- REDE = "pilha_ensaio"
-@@ -50,3 +50,101 @@
-+def travas_agora(db, pids):
-+    t0 = time.monotonic()
-+    with db.cursor() as c:
-+        c.execute(r"""
-+            WITH l AS MATERIALIZED (
-+                SELECT *, ROW(locktype, database, relation, page, tuple,
-+                    virtualxid, transactionid, classid, objid, objsubid)::text AS tag
-+                FROM pg_locks
-+            )
-+            SELECT a.pid, w.locktype, w.tag,
-+                   CASE
-+                     WHEN w.relation IS NOT NULL THEN coalesce(b.relname, r.relname)
-+                     WHEN w.locktype = 'transactionid'
-+                       AND a.query ~* '\mFOR\s+(NO\s+KEY\s+UPDATE|UPDATE|SHARE|KEY\s+SHARE)\M'
-+                       AND a.query !~* '\m(JOIN|UNION|INTERSECT|EXCEPT)\M'
-+                     THEN substring(lower(a.query) FROM '\mfrom\s+"?([a-z_][a-z0-9_]*)')
-+                     WHEN w.locktype = 'transactionid'
-+                       AND a.query ~* '^\s*(UPDATE|DELETE\s+FROM)\s+"?escala_eventocelula\M'
-+                     THEN 'escala_eventocelula'
-+                   END,
-+                   pg_blocking_pids(a.pid),
-+                   ARRAY(SELECT g.pid FROM l g
-+                         WHERE g.granted AND g.tag = w.tag)
-+              FROM pg_stat_activity a
-+              LEFT JOIN l w ON w.pid = a.pid AND NOT w.granted
-+              LEFT JOIN pg_class r ON r.oid = w.relation
-+              LEFT JOIN pg_index i ON i.indexrelid = r.oid
-+              LEFT JOIN pg_class b ON b.oid = i.indrelid
-+             WHERE a.datname = current_database() AND a.wait_event_type = 'Lock'
-+        """)
-+        linhas = c.fetchall()
-+    instante = (t0 + time.monotonic()) / 2
-+    espera = {pid: (tipo, tag, rel, donos, set(titulares))
-+              for pid, tipo, tag, rel, donos, titulares in linhas}
-+
-+    def raizes(pid, vistos):
-+        if pid in vistos or pid not in espera:
-+            return {None}
-+        tipo, tag, rel, donos, titulares = espera[pid]
-+        if not donos or tag is None:
-+            return {None}
-+        saida = set()
-+        for dono in donos:
-+            outra = espera.get(dono)
-+            if dono in titulares:
-+                # A fila de tuple locks pode estar atras de quem espera o XID
-+                # do verdadeiro dono da linha. Nao seguir a espera do dono de XID.
-+                if tipo == "tuple" and outra and outra[0] == "transactionid":
-+                    saida.update(raizes(dono, vistos | {pid}))
-+                else:
-+                    saida.add(dono)
-+            elif outra and outra[1] == tag:
-+                saida.update(raizes(dono, vistos | {pid}))
-+            else:
-+                saida.add(None)
-+        return saida
-+
-+    tabelas = {"colaboradores_empresa": "empresa",
-+               "colaboradores_colaborador": "colaborador",
-+               "escala_eventocelula": "evento"}
-+    estados = {}
-+    for pid, (_, _, rel, _, _) in espera.items():
-+        if pids.get(pid) != "batida":
-+            continue
-+        donos = raizes(pid, set())
-+        papeis = {pids.get(dono) for dono in donos}
-+        incerto = rel is None or None in papeis or len(papeis) != 1
-+        papel = next(iter(papeis)) if len(papeis) == 1 else None
-+        quem = {"cron": "consumidor", "batida": "outra_batida"}.get(papel, "outro")
-+        estados[pid] = (quem, tabelas.get(rel, "outra"), incerto)
-+    return instante, estados
-+
-+
-+def tempo_travas(r, amostras):
-+    duracoes = Counter()
-+    cobertura = incerto = 0.0
-+    for i in range(1, len(amostras) - 1):
-+        t, estados = amostras[i]
-+        if not r["inicio"] <= t <= r["fim"]:
-+            continue
-+        a = (amostras[i - 1][0] + t) / 2
-+        b = (t + amostras[i + 1][0]) / 2
-+        dt = max(0, min(b, r["fim"]) - max(a, r["inicio"]))
-+        cobertura += dt
-+        estado = estados.get(r["pid"])
-+        if estado:
-+            quem, tabela, duvida = estado
-+            duracoes[quem, tabela] += dt
-+            incerto += dt * duvida
-+    return {
-+        "total_s": r["segundos"], "trava_s": sum(duracoes.values()),
-+        "empresa_consumidor_s": duracoes["consumidor", "empresa"],
-+        "incerto_s": incerto, "cobertura_s": cobertura,
-+        "travas": [{"quem": q, "tabela": t, "s": s}
-+                   for (q, t), s in sorted(duracoes.items())],
-+    }
-+
-+
- def worker(jeito, banco, oid, cluster, dia, endereco):
-     # app/config/settings/sombra.py:29,47-65
-     import logging
-@@ -153,3 +251,4 @@
-         with mutex:
-             pids[pid] = papel
-+        local.pid = pid
-         return db
-@@ -227,4 +326,4 @@
--            # O consumidor adia alguns eventos e eles ficam na fila, como na producao: passa ate parar de baixar.
--            while len(passadas) < 8:
--                n = reconciliador.eventos_pendentes().count()
--                r = reconciliador.consumir_eventos_celula(limite=max(100, n))
-+            # Uma passada curta: o estoque restante e comum aos quatro clones.
-+            while len(passadas) < 1:
-+                n = reconciliador.eventos_pendentes().count()
-+                r = reconciliador.consumir_eventos_celula(limite=20, prazo_s=10)
-@@ -263,2 +362,4 @@
-     n = len(lote)
--    exigir(n > 0, "fotografia sem rajada elegivel")
-+    exigir(n == 29, "rajada diferente de 29")
-+    extensao = (lote[-1].criado_em - ini).total_seconds()
-+    escala_tempo = min(1.0, 40 / max(extensao, 1))
-@@ -495,2 +596,3 @@
-                             segundos=fim_porta - inicio,
-+                            inicio=inicio, fim=fim_porta, pid=local.pid,
-                             consultas=local.consultas,
-@@ -790,3 +892,4 @@
-+    amostras_trava = []
-     try:
-         for t in threads:
-             t.start()
-@@ -807,2 +910,3 @@
-         proxima_sonda = inicio_monotono
-         proximo_evento = inicio_monotono
-+        proxima_trava = time.monotonic()
-@@ -818,3 +922,3 @@
--                    + (b.criado_em - ini).total_seconds()
-+                    + (b.criado_em - ini).total_seconds() * escala_tempo
-                 )
-                 if agora < previsto:
-@@ -831,3 +935,7 @@
--            if agora >= proximo_evento:
-+            if jeito in ("A", "D") and agora >= proxima_trava:
-+                amostras_trava.append(travas_agora(db, pids))
-+                proxima_trava = agora + .05
-+
-+            if jeito == "B" and agora >= proximo_evento:
-                 observar_eventos()
-                 proximo_evento = agora + 1
-@@ -849,5 +957,4 @@
--                if fila_viva() == 0:
--                    if jeito != "B":
--                        break
--
-+                if jeito in ("A", "D") and not threads[-1].is_alive():
-+                    break
-+                if jeito == "B" and fila_viva() == 0:
-                     novas_ids = [r["pk"] for r in respostas if "pk" in r]
-@@ -867,3 +974,6 @@
--        observar_eventos()
-+        if jeito == "B":
-+            observar_eventos()
-+        else:
-+            amostras_trava.append(travas_agora(db, pids))
-     except Exception:
-         errar("instrumento")
-@@ -876,2 +986,2 @@
--        ate_batidas = time.monotonic() + 60
-+        ate_batidas = time.monotonic() + PRAZO_PARADA_CRON
-         for t in threads[:-1]:
-@@ -898,3 +1008,53 @@
-     exigir(not vivas, "threads residuais batidas=%d cron=%d" % (vivas_batidas, vivas - vivas_batidas))
-+    if jeito in ("A", "D"):
-+        verificar_sessoes(db)
-+        por_original = {r["original"]: r for r in respostas}
-+        amostras = []
-+        for ordem, batida in enumerate(lote, 1):
-+            r = por_original.get(batida.pk, {})
-+            item = {"batida": ordem, "erro": r.get("erro")}
-+            if "inicio" in r:
-+                item.update(tempo_travas(r, amostras_trava))
-+                if r["fim"] > limite or r["segundos"] - item["cobertura_s"] > .25:
-+                    errar("coleta_incompleta")
-+            else:
-+                item.update(total_s=None, trava_s=None, travas=[])
-+            if "pk" not in r:
-+                errar("batida_faltante")
-+            elif r["atraso_disparo"] > 1:
-+                errar("perfil_atrasado")
-+            item["resposta"] = r.get("resposta")
-+            amostras.append(item)
-+
-+        lacuna = max((b[0] - a[0] for a, b in zip(amostras_trava, amostras_trava[1:])),
-+                     default=JANELA)
-+        if lacuna > .25:
-+            errar("lacuna_sonda")
-+        if cron["disparos"] != 1 or cron["falhas"]:
-+            errar("cron_incompleto")
-+
-+        # A mesma fotografia, restrita ao campo solicitado; aliases estaveis.
-+        pessoas = {cid: f"col{i:02d}" for i, cid in
-+                   enumerate(sorted({b.colaborador_id for b in lote}), 1)}
-+        furo = {}
-+        for cid, mes, ano, data, tipo, versao, valor in DiaPago.objects.filter(
-+            colaborador_id__in=pessoas
-+        ).values_list("colaborador_id", "mes", "ano", "data", "tipo", "versao", "furo_apurado"):
-+            chave = json.dumps([pessoas[cid], mes, ano, data, tipo, versao], default=str)
-+            exigir(chave not in furo, "dia duplicado")
-+            furo[chave] = valor
-+
-+        dado = {
-+            "jeito": jeito, "universo": n, "identidade": identidade,
-+            "amostras": amostras, "furo": furo, "escala_tempo": escala_tempo,
-+            "lacuna_s": lacuna, "pendentes_iniciais": pendentes_iniciais,
-+            "resposta_s": estatistica([a["total_s"] for a in amostras
-+                                      if a["total_s"] is not None]),
-+            "erros": sum(erros.values()), "tipos_erro": dict(erros),
-+        }
-+        db.close()
-+        print("RESULTADO " + json.dumps(dado), flush=True)
-+        return
-+
-     observar_eventos()
-     verificar_sessoes(db)
-@@ -1340,4 +1500,72 @@
--def host(raiz_viva, copia, dia):
--    import fcntl
-+def resumir_pilha(rodadas):
-+    referencia = rodadas[0] if rodadas and rodadas[0]["jeito"] == "A" else None
-+    for r in rodadas:
-+        print("SONDA " + json.dumps({
-+            k: r[k] for k in ("rodada", "jeito", "lacuna_s",
-+                              "escala_tempo", "pendentes_iniciais")
-+        }), flush=True)
-+        for a in r["amostras"]:
-+            print("BATIDA " + json.dumps({
-+                "rodada": r["rodada"], "jeito": r["jeito"],
-+                **{k: v for k, v in a.items() if k != "resposta"},
-+            }), flush=True)
-+        if referencia and r["identidade"] == referencia["identidade"]:
-+            antes, depois = referencia["furo"], r["furo"]
-+            for chave in sorted(antes.keys() | depois.keys()):
-+                v0, v1 = antes.get(chave, "ausente"), depois.get(chave, "ausente")
-+                if v0 != v1:
-+                    pessoa, mes, ano, data, tipo, versao = json.loads(chave)
-+                    print("FURO " + json.dumps({
-+                        "pessoa": pessoa, "mes": mes, "ano": ano, "data": data,
-+                        "tipo": tipo, "versao": versao, "rodada_ref": referencia["rodada"],
-+                        "rodada": r["rodada"], "antes": v0, "depois": v1,
-+                    }), flush=True)
-+
-+    if ("".join(r["jeito"] for r in rodadas) != RODADAS
-+        or len({r["identidade"] for r in rodadas}) != 1
-+        or len({r["pendentes_iniciais"] for r in rodadas}) != 1
-+        or any(r["erros"] or len(r["amostras"]) != 29 for r in rodadas)
-+        or any([a["resposta"] for a in r["amostras"]] !=
-+               [a["resposta"] for a in referencia["amostras"]] for r in rodadas)):
-+        return 1, {"situacao": "inconclusivo", "delta_s": None, "explicada_s": None}
-+
-+    def medida(aa, dd):
-+        a = [b for r in aa for b in r["amostras"]]
-+        d = [b for r in dd for b in r["amostras"]]
-+        def medianas(bs):
-+            return tuple(statistics.median(v) for v in (
-+                [b["total_s"] for b in bs],
-+                [b["empresa_consumidor_s"] for b in bs],
-+                [b["total_s"] - b["empresa_consumidor_s"] for b in bs],
-+                [b["total_s"] - b["empresa_consumidor_s"] - b["incerto_s"] for b in bs],
-+            ))
-+        ta, wa, sa, ia = medianas(a)
-+        td, wd, sd, id_ = medianas(d)
-+        delta = td - ta
-+        explicada = delta - (sd - sa)
-+        return {"delta_s": round(delta, 3), "explicada_s": round(explicada, 3),
-+                "delta_p50_trava_s": round(wd - wa, 3),
-+                "percentual": round(100 * explicada / delta, 1) if delta > 0 else None,
-+                "faixa_incerta_s": [round(delta - (sd - ia), 3),
-+                                   round(delta - (id_ - sa), 3)]}
-+
-+    pares = [medida([a], [d]) for a, d in zip(rodadas[::2], rodadas[1::2])]
-+    total = medida(rodadas[::2], rodadas[1::2])
-+    if all(p["delta_s"] > 0 and p["faixa_incerta_s"][0] > 0 for p in pares):
-+        situacao = "contribui"
-+    elif all(p["delta_s"] > 0 and p["faixa_incerta_s"][1] <= 0 for p in pares):
-+        situacao = "sem_contribuicao"
-+    elif all(p["delta_s"] <= 0 for p in pares):
-+        situacao = "sem_aumento"
-+    else:
-+        situacao = "inconclusivo"
-+    return int(situacao == "inconclusivo"), {
-+        **total, "situacao": situacao, "pares": pares,
-+    }
-+
-+
-+def host(raiz_viva, copia, dia):
-+    import fcntl
-+    from concurrent.futures import ThreadPoolExecutor
- 
-     inicio = time.monotonic()
-@@ -1360,3 +1588,4 @@
-     bancos = set()
-     runners = set()
-     rodadas = []
-+    clones = {}
-@@ -1370,3 +1599,3 @@
-     def prazo(maximo, limpeza=False):
--        reserva = 0 if limpeza else 60
-+        reserva = 0 if limpeza else 120
-         restante = fim - time.monotonic() - reserva
-@@ -1470,3 +1699,4 @@
-         exigir(arvore_a != arvore_b, "arvores iguais")
--        exigir(RODADAS == "ADDA" and LIMITE == 0, "medida incompleta")  # diagnostico: nunca certifica, sai rc=1 por faltar B
-+        exigir(RODADAS == "ADAD" and LIMITE == 0 and JANELA == 60 and TETO <= 600,
-+               "medida incompleta")
-         for arvore, hash_esperado in (
-@@ -1525,2 +1755,2 @@
-         livre = int(df.splitlines()[-1].split()[3]) * 1024
--        exigir(livre >= 3 * tamanho, "espaco insuficiente para ensaio")
-+        exigir(livre >= (1 + len(RODADAS)) * tamanho, "espaco insuficiente para ensaio")
-@@ -1555,3 +1785,3 @@
-                 if not preparo:
--                    rodada["criacao_s"] = criar(banco, base)
-+                    rodada["criacao_s"] = clones[banco]
-                 banco_oid = oid(banco)
-@@ -1594,3 +1824,3 @@
--                    timeout=prazo(PRAZO_PREPARO if preparo else 900),
-+                    timeout=prazo(PRAZO_PREPARO if preparo else JANELA + 22),
-                 )
-                 linhas = [
-@@ -1605,2 +1835,2 @@
-                     ult = (p.stderr.strip().splitlines() or [""])[-1]
--                    rodada["onde"].append(ult[:120] if ult.startswith("RuntimeError") else ult.split(":")[0][:60])
-+                    rodada["onde"].append(ult.split(":")[0][:60])
-@@ -1616,2 +1846,3 @@
--                    exigir(dado["universo"] == universo, "universo mudou")
-+                    exigir(dado["universo"] == universo == 29, "universo mudou")
-+                    dado["rodada"] = numero
-                     rodadas.append(dado)
-@@ -1642,2 +1873,4 @@
-                     "medida_cpu": rodada.get("medida_cpu"), "resposta_s": rodada.get("resposta_s"),
-+                    "pendentes_iniciais": rodada.get("pendentes_iniciais"),
-+                    "parou_de_baixar": rodada.get("parou_de_baixar"),
-                     "falha": rodada.get("falha"), "motivo": rodada.get("motivo"), "onde": rodada.get("onde"),
-@@ -1650,11 +1883,18 @@
-             exigir(not runners, "runner residual")
--            exigir(bancos == {base}, "lateral residual")
--            exigir(not canario or not erros, "canario com erro")
--            exigir(preparo or "falha" not in rodada, "rodada caiu, as seguintes nao rodam")
--            if preparo:
--                exigir(rodada.get("erros") == 0
--                       and rodada.get("parou_de_baixar") is True
--                       and "falha" not in rodada and "limpeza_falhou" not in rodada,
--                       "preparo falhou")
--                exigir(sessoes(base) == 0, "base ocupada")
--                pg(f'ALTER DATABASE "{base}" ALLOW_CONNECTIONS false')
-+            futuros = {f"{PREFIXO}{token}_r{i:02d}"
-+                       for i in range(numero + 1, len(RODADAS) + 1)} if not preparo else set()
-+            exigir(bancos == {base} | futuros, "lateral residual")
-+            exigir(not canario or not erros, "canario com erro")
-+            exigir(preparo or "falha" not in rodada, "rodada caiu, as seguintes nao rodam")
-+            if preparo:
-+                exigir(rodada.get("erros") == 0
-+                       and bool(rodada.get("passadas"))
-+                       and not any(p[3] for p in rodada["passadas"])
-+                       and "falha" not in rodada and "limpeza_falhou" not in rodada,
-+                       "preparo falhou")
-+                exigir(sessoes(base) == 0, "base ocupada")
-+                pg(f'ALTER DATABASE "{base}" ALLOW_CONNECTIONS false')
-+                nomes = [f"{PREFIXO}{token}_r{i:02d}" for i in range(1, len(RODADAS) + 1)]
-+                with ThreadPoolExecutor(max_workers=4) as pool:
-+                    clones = dict(zip(nomes, pool.map(lambda nome: criar(nome, base), nomes)))
-+                print("CLONES_S " + json.dumps(list(clones.values())), flush=True)
-@@ -1713,3 +1953,4 @@
--        erros += resumir_medida(rodadas)
-+        erro_medida, veredito = resumir_pilha(rodadas)
-+        erros += erro_medida
- 
-         try:
-@@ -1741,2 +1982,3 @@
-             f"CONCLUIU universo={universo} rodadas={len(rodadas)} "
--            f"residuo={residuo} erros={erros}", flush=True
-+            f"residuo={residuo} erros={erros} VEREDITO "
-+            + json.dumps(veredito), flush=True
-```
-
-**Comando em x_3**
-
-`PILHA_TETO=600 PILHA_JANELA=60 PILHA_ARVORE_A=/home/ronald/wt-c39g-2912 PILHA_ARVORE_B=/home/ronald/wt-c40e-2912 python3 -B "$P/roteiro.py" "$PWD" /home/ronald/wt-c40e-2912 $(cat "$P/dia.txt") > "$P/saida.txt" 2>&1 </dev/null; r=$?`
-
-O objetivo é obter 116 linhas `BATIDA`, as divergências `FURO` que reaparecerem e uma linha final `VER
-
-[truncado em 20000 de 20147 caracteres]
-
-## 29/12 17:18 · sessao 72b8bb3bdea4 · CENTRAL-DE-ACAO-LISTA · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 3 | commit 82b3adecf5857141d7cd0e479eb62c36fa986150 | proximo: volta do construtor, suíte, bateria de selos e leitura final opus | onde: app/templates/chamados/partials/_js_resolver.html:615
-
-## 1. O que o aval pede
-
-- Prazo de 60 s desde o início da busca. Cumpre em condições normais de relógio. `app/templates/chamados/partials/_js_resolver.html:314-333`
-- Próxima pessoa da mesma lista e filtro. Cumpre. `app/templates/chamados/partials/_js_resolver.html:301-316`
-- Fotografia recebida do servidor. Descarta. `app/templates/chamados/partials/_js_resolver.html:179-180`
-- Marca da linha alterada. Rejeita no recebimento e no consumo. `app/templates/chamados/partials/_js_resolver.html:314-336,387`
-- Gravação individual. Descarta ao receber resultado certo ou incerto, com a ressalva do bloqueio abaixo. `app/templates/chamados/partials/_js_resolver.html:615-629`
-- Ato coletivo. Impede consumo durante o POST e descarta na conclusão certa ou incerta. `app/templates/chamados/partials/_js_resolver.html:387,608,629`
-- Fechamento. Descarta e cancela o temporizador. `app/templates/chamados/partials/_js_resolver.html:310-312,346`
-
-## 2. Pessoa certa
-
-- Resposta atrasada: identidade do pedido e da pessoa conferidas antes de guardar. `app/templates/chamados/partials/_js_resolver.html:336-342`
-- Troca de filtro e volta pelo navegador: descarte, aposentadoria e instalação da fotografia vigente. `app/templates/chamados/partials/_js_resolver.html:134,179-186,250-257`
-- Fechar, reabrir e clicar diretamente noutra linha: abertura numerada e descarte na mudança de pessoa. `app/templates/core/_drawer_generico.html:13-53,87-93` e `app/templates/chamados/partials/_js_resolver.html:353-358`
-- Avanços sucessivos: cada instalação procura somente a próxima pessoa. Formulários e calendário entram na instalação efetiva. `app/templates/chamados/partials/_js_resolver.html:387-398,734-741` e `app/templates/core/_drawer_generico.html:33-44`
-
-## 3. Diferença uma vez
-
-- A antecipação guarda HTML em memória. A instalação chama o mesmo atualizador de linha e pilulas da abertura normal, conferindo a marca original. `app/templates/chamados/partials/_js_resolver.html:336-373`
-- Guarda descartada: segue pelo GET normal, com o mesmo atualizador. A retirada local da linha conserva a antecipação válida. `app/templates/chamados/partials/_js_resolver.html:387-398,479-486`
-- A prova cobre contadores até o fim da lista e após ato coletivo. `app/core/tests/test_smoke_resolver_proxima_guardada.py:53-109`
-
-## 4. Gravação
-
-**BLOQUEIO 1 — POST incerto ainda capaz de gravar.**
-
-1. Abrir B, iniciar uma decisão de HE e voltar para A enquanto B aguarda a trava do servidor. `app/chamados/services/resolver_he.py:153-167` e `app/templates/chamados/partials/_js_resolver.html:353-358`
-2. O POST pode vencer o prazo no navegador enquanto a execução no servidor continua. `app/templates/chamados/partials/_js_resolver.html:574-576` e `app/gunicorn.conf.py:19-21`
-3. A conclusão incerta libera B, descarta a guarda anterior, relê e permite nova antecipação de B antes do commit atrasado. `app/templates/chamados/partials/_js_resolver.html:615-641`
-4. Se o commit ocorrer depois dessa antecipação, avançar para B pode consumir o caso anterior à gravação. A conferência da guarda desconhece esse POST ainda capaz de terminar. `app/templates/chamados/partials/_js_resolver.html:314-316,387-398`
-
-A ordem acima é possível pelo código. Sua ocorrência em produção é [nao verificado].
-
-- Gravação ordinária de A conserva B. Recusa certa conserva a guarda. `app/templates/chamados/partials/_js_resolver.html:623-629`
-- A porta continua conferindo pessoa, chamado, permissão, estado e minutos vistos. `app/chamados/views_resolver.py:485-539` e `app/chamados/services/resolver_he.py:150-167`
-
-## 5. Outras telas
-
-O argumento ausente conserva Carregando, GET, sessão expirada, erro HTTP, processamento e aposentadoria. `app/templates/core/_drawer_generico.html:13-53`
-
-Conferidos os pontos de uso:
-
-- `app/templates/base.html:413` e `app/templates/base_app.html:154`
-- `app/templates/folha/_retrato_lista.html:61` e `app/templates/folha/index.html:16,37`
-- `app/templates/colaboradores/partials/painel_colaborador.html:29-43`
-- `app/templates/ponto/ausencias.html:235` e `app/templates/chamados/painel_gestao.html:17,120,444,669`
-
-## 6. A lista nunca se busca sozinha
-
-- Nenhum novo disparo de busca integral. A antecipação usa exclusivamente o endereço da pessoa. `app/templates/chamados/partials/_js_resolver.html:333,632,801-804`
-- Uma leitura habitual adiantada substitui o GET do avanço. Até três GETs adicionais se forem desperdiçados. Aba oculta suspende renovação. `app/templates/chamados/partials/_js_resolver.html:318-345,387`
-- **Fila 1:** relógio atrasado pode prolongar a validade além de 60 s, pois a idade usa `Date.now()`. Ocorrência concreta [nao verificado]. `app/templates/chamados/partials/_js_resolver.html:316,330-332`
-
-## 7. Segurança e registro
-
-- A porta GET conserva autenticação e permissão. Na leitura examinada não encontrei gravação de negócio ou marcação de visto. `app/chamados/views_resolver.py:389-462`
-- Existe registro técnico do GET, inclusive quando ninguém abriu a pessoa. O formato do access log registra método e caminho. `app/gunicorn.conf.py:42-49`
-- Registro efetivo em produção [nao verificado].
-
-## 8. Testes [nao verificado]
-
-Os três ajustes antigos são estritos e conservam as conferências anteriores. `app/core/tests/test_smoke_resolver.py:380-393`, `app/core/tests/test_smoke_resolver_lista.py:350-361`, `app/core/tests/test_smoke_resolver_portas.py:1019-1043`
-
-Correspondência dos defeitos plantados com os testes indicados em x_4: [nao verificado]
-
-- c1, c6, c10: aproveitamento, retirada local e calendário. `app/core/tests/test_smoke_resolver_proxima_guardada.py:53-80`
-- c2: marca literal. `app/core/tests/test_smoke_resolver_proxima_guardada.py:133-152`
-- c3, c9, c11: pedido antigo, fechamento e filtro. `app/core/tests/test_smoke_resolver_proxima_guardada.py:111-131`
-- c5: coletivo. `app/core/tests/test_smoke_resolver_proxima_guardada.py:97-109`
-- c7, c8: prazo e limite de buscas. `app/core/tests/test_smoke_resolver_proxima_guardada.py:154-173`
-- **Fila 2:** c4 corresponde ao teste de gravação, mas este descarta a guarda ao abrir B e impede nova antecipação durante o POST. A queda causada exclusivamente pela retirada da invalidação individual não está demonstrada. `app/core/tests/test_smoke_resolver_proxima_guardada.py:85-94`
-- **Fila 3:** falta prova dedicada de consumo com diferença já não nula no HTML guardado e de invalidação após POST incerto que termina atrasado. `app/core/tests/test_smoke_resolver_proxima_guardada.py:53-109`
-
-Os resultados fornecidos indicam RED, 11 mutantes detectados, 48 testes da cura verdes, 438 dos vizinhos verdes e suíte de 23.357 testes verde. Trechos literais dos mutantes e mensagens exatas das falhas [nao verificado]. [nao verificado]
-
-## 9. Sobras
-
-Nenhuma função, variável ou comentário novo sem uso identificado. `app/templates/chamados/partials/_js_resolver.html:22,310-346,608-629`
-
-Teto pelo diff fornecido: **70 linhas de produto e 180 de teste**. Conferência independente por Git [nao verificado], pois a cópia disponível não contém metadados Git. Uma janela de leitura excedeu o limite solicitado [nao verificado]. [nao verificado]
-
-## 29/12 17:16 · sessao 884e96b4a6ce · FOLHA-GESTAO-ETAPA-3 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/templates/base.html:137
-
-**Diff entregue na cópia.** A conferência estática passou. RED, suíte, navegador e certificação final [nao verificado]. [nao verificado]
-
-### Teto medido
-
-| Categoria | Linhas adicionadas | Teto |
-|---|---:|---:|
-| Produto | 29 | 60 |
-| Testes | 180 | 180 | [nao verificado]
-
-Medido por `git diff --numstat b7f40bb1471d829299ad92d29df6cdaaaf8925e3`.
-
-### Asserções alteradas
-
-| Antes | Depois | Onde |
-|---|---|---|
-| Menu Folha/Exportação presente e atualizado | Ausência nas telas e após trocas HTMX | `app/folha/tests/test_fechamento_para_folha.py:219` |
-| Dois links antigos em Mais | Ambos ausentes e Mais oculto quando vazio | `app/folha/tests/test_gestao_atalhos.py:41`, `:62`, `:83` |
-| Formulário lido pelo menu antigo | Troca de empresa e recorte HTMX preservados | `app/folha/tests/test_gestao_atalhos.py:91` |
-| Histórico volta conforme o perfil | Ambos os perfis voltam à Folha | `app/core/tests/test_setas_voltar_origem.py:242` |
-| Tela anterior acessada pelo link em Mais | Volta comprovada pelo endereço montado | `app/folha/tests/test_gestao_volta1.py:277` |
-| Painel direciona ao Fechamento | Painel direciona à Folha | `app/colaboradores/tests/o122_antes/painel_barra_bloco.html:25` |
-
-### Defeitos a plantar
-
-Cada mutante abaixo deve derrubar o teste indicado. A execução permanece [nao verificado]. [nao verificado]
-
-| RED | Mutação literal | Teste que deve falhar | [nao verificado]
-|---|---|---|
-| R1 | Restaurar `<a href="{% url 'folha:index' %}" id="menu-folha-exportacao">Folha/Exportação</a>` em `app/templates/base.html:249` | `test_menu_tem_apenas_a_folha_nova`, `app/folha/tests/test_fechamento_para_folha.py:219` |
-| R2 | Trocar `'folha:gestao_folha'` por `'folha:index'` em cada Voltar, separadamente, em `app/templates/folha/rubricas_quadro.html:4` e `app/templates/folha/integracoes_lista.html:4` | `test_caso_de_origem_janeiro_2027`, `app/folha/tests/test_gestao_atalhos.py:175` |
-| R2 | Retirar `{% if navbar_pode_ver_folha %}` e seu `{% endif %}` de Rubricas | `test_voltar_rubricas_exige_ver_folha`, `app/folha/tests/test_gestao_atalhos.py:135` |
-| R3 | Restaurar `('folha:exportar', 'Exportar') if tem_acao(request.user, 'editar_folha') else ('folha:index', 'Folha')` em `app/folha/views.py:660` | `test_historico_volta_a_uma_tela_que_o_perfil_pode_abrir`, `app/core/tests/test_setas_voltar_origem.py:242` |
-| R4 | Alterar `M20 12V8` para `M20 13V8`, ou deslocar `stroke="#A7F3D0"` para o primeiro traço, em `app/templates/base.html:143` | `test_icone_folha`, `app/folha/tests/test_gestao_atalhos.py:163` |
-| R5 | Retirar separadamente as condições de Folha e Holerites, ou substituí-las por `{% if user.is_superuser %}`, em `app/templates/base.html:137` e `:247` | `test_menu_folha_e_holerites_por_direito`, `app/folha/tests/test_gestao_atalhos.py:115` |
-| R5 | Substituir `SimpleLazyObject(_pode_ver_folha)` por `_pode_ver_folha()` em `app/core/context_processors.py:46` | Asserção de avaliação preguiçosa, `app/folha/tests/test_gestao_atalhos.py:128` |
-| R6 | Restaurar `mais.append(link('Folha / Exportar', 'folha:exportar', **selecao))` e, separadamente, `mais.append(link('Tela anterior', 'ponto:fechamento', **selecao, contexto_volta=urlencode({'destino': aqui})))` em `app/folha/views_gestao.py:280` | `test_3_2_exportar` e `test_3_5_tela_anterior`, `app/folha/tests/test_gestao_atalhos.py:41` e `:62` |
-| R6 | Substituir `if mais:` por `if True:` em `app/folha/views_gestao.py:287` | `test_mais_respeita_as_portas`, `app/folha/tests/test_gestao_atalhos.py:83` |
-| R7 | Restaurar `reverse('ponto:fechamento') + '?next=/'` ou retirar `if ver_folha else []` em `app/colaboradores/views.py:2893` | `test_painel_ver_fechamento_por_direito`, `app/folha/tests/test_gestao_atalhos.py:150` |
-
-**Referências remanescentes:** registro histórico dos links em `app/docs/CORTES.md:3006` e indicação da tela Exportar pelo copiloto em `app/api/views_mensageria.py:66`.
-
-LEI-AKITA: origem=app/templates/base.html:137, testemunha=folha:gestao_folha, RED=R1 a R7, quem-mais-le=0, juizes novos=0, padrao=Single Source of Truth.
-
-Perguntas de lei: 0.
-
-## 29/12 17:11 · sessao 55a2d12df9d3 · ESCOPO-POR-BASE · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED, mutantes e suíte, seguido do opus final | onde: app/core/media_protegida.py:75
-
-Diff gravado na cópia.
-
-**Contagem de linhas adicionadas**
-
-| Arquivo | Linhas |
-|---|---:|
-| `app/colaboradores/mixins.py:243` | 8 |
-| `app/core/media_protegida.py:75` | 7 |
-| `app/ponto/migrations/0084_indice_das_selfies.py:1` | 6 |
-| `app/core/tests/test_media_protegida.py:180` | 45 |
-| **Produto** | **21/30** |
-| **Teste** | **45/45** | [nao verificado]
-
-**Defeitos a plantar**
-
-| RED | Trecho literal do mutante | Teste | [nao verificado]
-|---|---|---|
-| R1 | `return not Colaborador.objects.exclude(pk__in=get_colaboradores_visiveis(user).values('pk')).exists()` | `test_coletivos_exigem_alcance_integral` — teste:180, guarda:81 | [nao verificado]
-| R2 | `integral = all(visivel for _, _, visivel in linhas)` | `test_holerite_empresa_historica_exige_alcance` — teste:192, guarda:87 | [nao verificado]
-| R2 | `return {pk for pk, _ in linhas}, {empresa for _, empresa in linhas if empresa is not None}` | Mesmo teste — consulta:49 | [nao verificado]
-| R3 | `atomic = True` | `test_indices_selfies_concorrentes` — teste:204, migration:6 | [nao verificado]
-| R3 | Trocar cada `AddIndexConcurrently(` por `migrations.AddIndex(`, individualmente. | Mesmo teste — migration:9,11 | [nao verificado]
-
-A lista de perfis permanece única, consumida pelos dois leitores (`app/colaboradores/mixins.py:243,260`; `app/core/media_protegida.py:81,87`).
-
-`git diff --check` sem erros. RED, mutantes, suíte e execução da migration [nao verificado], conforme o rito solicitado. [nao verificado]
-
-_8494 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8498 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
