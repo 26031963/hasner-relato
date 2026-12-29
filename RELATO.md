@@ -2,6 +2,14 @@ RESPONDIDA por clear_auto (08:21 29/12; o /clear chegou no meio do turno e não 
 
 RESPONDIDA por construtor_2 (03:41 29/12, censo fechado): PAREI: censo-GESTAO-DE-CAMPO-CELULAR | espera Codex
 
+PAREI: ! FOLHA-GESTAO-ETAPA-3 B3 | espera Ronald, só esta obra -- (09:33 29/12) a tela Folha é a 2ª peça do primeiro comboio e segura as três de cima (CRON, falta com abono e botão da escala). A leitura final reprovou às 03:43, foi curada, e outra leitura aprovou às 03:52 a árvore que sobe (c897609a); a troca do menu também foi aprovada, às 08:42 (5645de34). O disjuntor não solta sozinho porque a reprovação chegou a ele sem a classe escrita, e nesse caso só o Ronald rearma. O código não tem ponto aberto.
+PAREI: ! FOLGA-NO-RESOLVER-DIA B3 | espera Ronald, só esta obra -- (09:33 29/12) o botão da folga foi aprovado pela leitura final na árvore do segundo comboio, mas a liberação de 09:18 vale só para a árvore da fatia seguinte (mês trancado), que sobe depois dele. Sem o rearme, o disjuntor recusa o merge do botão.
+PAREI: ! ESCOPO-POR-BASE B3 | espera Ronald, só esta obra -- (09:33 29/12) a senha das contas está aprovada (09:25); o miolo e a tela que grava foram reprovados às 09:25 e 09:26, sem defeito de acesso: faltavam cinco colunas novas no inventário de dado pessoal da sombra, e cinco defeitos plantados da tela não tinham rodado. As duas curas estão em prova, e as duas leituras novas vêm em seguida. A reprovação mais antiga é de outra sessão, então só o Ronald rearma. Rearmar já não pula nada: o pouso continua exigindo as duas leituras aprovadas, a suíte e a bateria.
+   (A) recomendo: rodar no terminal, na raiz do projeto, as três linhas abaixo, de uma vez. (B) rodar só a da Folha agora: o primeiro comboio sobe inteiro e o segundo espera as outras duas.
+   python3 bin/disjuntor.py --rearma-b3 FOLHA-GESTAO-ETAPA-3 "leitura final aprovou as arvores c897609a e 5645de34"
+   python3 bin/disjuntor.py --rearma-b3 FOLGA-NO-RESOLVER-DIA "leitura final aprovou o botao da folga no segundo comboio"
+   python3 bin/disjuntor.py --rearma-b3 ESCOPO-POR-BASE "sobe so com as leituras novas do miolo e da tela aprovadas"
+
 AVISO: CLEAR devido desde 09:23
 
 RESPONDIDA por ESMERIL-NA-RUA-2912-0745 (07:42 29/12, corte Ronald, opção (A), sobe como está): PAREI: ! FOLGA-NO-RESOLVER-DIA o Desfazer do botão de folga | espera Ronald, só esta obra; o comboio das 09:20 segue com as outras cinco peças -- (07:24 29/12) o botão está pronto e provado, mas a única volta já foi usada e a releitura achou dois buracos no Desfazer. (1) Mês que o admin trancou sem TXT gerado e com a conta da pessoa ainda aberta: o Desfazer passa e grava a falta de volta. Hoje isso existe em 9 meses de empresa, todos de 04 a 08/2026; de setembro em diante, nenhum. Dos 22 dias com abono dado à mão, nenhum cai num desses meses. (2) Alguém aprova o mês no mesmo segundo em que outro desfaz: hoje todo cancelamento de ausência já tem essa mesma brecha.
@@ -19897,6 +19905,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 09:33:40 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:516166f18d (510 car., na trilha privada)
+
+**29/12 09:32:51 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:c4d0182258 (1823 car., na trilha privada)
+
 **29/12 08:38:13 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4233163194 (963 car., na trilha privada)
 
 **29/12 08:16:39 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:60253362f9 (565 car., na trilha privada)
@@ -28442,3 +28454,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 09:29 colhido ESCOPO-POR-BASE c39d/host/r.rc (09:25 rc=2): saiu pela reprovação do miolo, sem gastar a VM; superado pelo c39e
 - 09:29 colhido ESCOPO-POR-BASE c39d/pouso/r.rc (09:25 rc=2): nenhum elo no ar; superado pelo c39e
 - 09:29 colhido ESCOPO-POR-BASE construtor_ob1/r.rc (09:25 rc=75): autor na trilha esperava as contas no ar; relança atrás do c39e
+- 09:34 B3 medido elo a elo, com a cópia parada na base de cada peça: no c36d a Folha está parada (a reprovação das 03:44 chegou sem classe no relato de volta, e esse caso só o Ronald solta); no c39e estão paradas a senha e o miolo (ESCOPO-POR-BASE), o botão da folga (solta de 09:18 é da árvore da tranca) e o menu da Folha. F4, CRON, falta com abono, escala, TXT, tela das contas, data e primeiro passo da PILHA passam. Pedido no topo
+- 09:34 c36d/pouso e c39e/pouso: a consulta ao disjuntor antes do merge passa a esperar a liberação, até 14 h, em vez de cair; e mão dupla (bin/mao_unica.py) só se julga com o merge aberto, senão o F4 cairia por engano. Nenhum portão saiu
+- 09:34 leitura das 00:04 corrigida: r_t1cm pegou 25 dos 30 defeitos, não 30; os cinco de navegador morreram por nome de classe errado e rodam de novo em r_t1d
