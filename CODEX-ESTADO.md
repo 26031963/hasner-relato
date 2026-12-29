@@ -1,7 +1,43 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 19:57** · publicado em **29/12/2026 19:57** (UTC-3)
+> Ultima resposta processada: **29/12/2026 19:59** · publicado em **29/12/2026 19:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 19:59 · sessao dbdf2f5b06f5 · O280 · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | observacoes 4 | proximo: corrigir item 1 | onde: bin/disjuntor.py:3228
+
+**0. Divergências anteriores**
+
+- Sim. Lacuna de lei registrada antes do código. app/docs/LEIS.md:138.
+- Sim. Vez respeitada em todos os passos. x_1_aval.txt:1.
+- Sim. Defeito plantado em memória preserva a zona inviolável. CLAUDE.md:123.
+- Sim. Censo anterior e leitura final previstos. CLAUDE.md:177.
+
+**DIVERGÊNCIA**
+
+- Item 1. O aval limita a abertura à fatia 1. A frase “a regra 25 segue sem esperar” contraria o dossiê, que exige perguntas resolvidas para abrir construtor. A linha `lei:` estaciona a obra inteira. .claude/skills/fila-e-dossie/SKILL.md:34, bin/hook_stop_fila1.py:1732-1784.
+- Correção mínima: “Se a lacuna da regra 51 persistir, a regra 25 fica preparada no papel e o construtor aguarda a resposta.” bin/disjuntor.py:3227-3228.
+
+**OBSERVAÇÃO**
+
+- Item 2. Conforme. Somente testes, 180 linhas, uma volta, com pino e gêmeo medido. x_1_aval.txt:1, app/ponto/tests/test_o280_bateria_da_lei.py:54-61.
+- Item 3. Conforme. Todos os passos sujeitos à vez e à vaga sobrante. x_1_aval.txt:1.
+- Item 4. Conforme. Mutante em memória permitido, com falha pelo motivo certo. .claude/skills/codex-e-agentes/SKILL.md:22-23.
+- Item 5. Conforme. Nenhuma ampliação do escopo autorizado. x_1_aval.txt:1, CLAUDE.md:31.
+
+**NÃO VERIFICADO**
+
+- Cobertura das 15 regras, estimativa de 50 linhas, ausência de lei para a regra 51 e horários dos dois pousos. [nao verificado]
+
+**2. Escopo:** respeitado, ressalvada a divergência do item 1. x_1_aval.txt:1.
+
+**3. Portões do pouso** [nao verificado]
+
+- Lei respondida, dossiê fechado, reconferência válida e vez cumprida. CLAUDE.md:239-241, bin/disjuntor.py:3227-3228, x_1_aval.txt:1.
+- Teto respeitado, prova do defeito e volta do meio verdes. x_1_aval.txt:1, CLAUDE.md:150-154.
+- Verificador aprovado, inteira certificada e opus final aprovado. .claude/skills/cura-e-selos/SKILL.md:38-54.
+- Árvore certificada intacta e deploy pelo rito obrigatório. .claude/skills/raias-e-pouso/SKILL.md:41-49.
 
 ## 29/12 19:57 · sessao 5859ae733ddb · ESCOPO-POR-BASE · verificador · origem=Code
 
@@ -1174,33 +1210,4 @@ LEI-AKITA: origem=app/folha/views_rescisao.py:196, testemunha=executar_desligame
 
 **AVISO AO RONALD:** O DP poderá informar a data e o motivo, confirmar o desligamento e acompanhar a prévia e o TXT na própria gaveta (`app/templates/colaboradores/_desligar_form.html:2`, `app/folha/views_rescisao.py:221`).
 
-## 29/12 17:34 · sessao 7513a22de76e · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
-
-RESUMO: verde | proximo: RED, mutantes, suíte e verificação final | onde: app/templates/chamados/partials/_js_resolver.html:617
-
-**Cura gravada na cópia.** O resultado incerto passa a impedir a antecipação até o recarregamento da página.
-
-Teto conferido por `git diff --numstat bc19cb4f2 -- app`.
-
-| Peça | Total | Teto |
-|---|---:|---:|
-| Produto | 70 | 70 |
-| Testes | 180 | 180 | [nao verificado]
-
-### RED e defeitos a plantar
-
-- **R1 — Individual incerto.** Em `:617`, substituir por `impedimentos += (aviso.incerto && coletivo ? 1 : 0) - (coletivo ? 1 : 0);`. Derruba `test_gravacao_retida_da_guardada`, modo `rede`, em `app/core/tests/test_smoke_resolver_proxima_guardada.py:94`.
-- **R2 — Coletivo incerto.** Em `:617`, substituir por `impedimentos += (aviso.incerto && !coletivo ? 1 : 0) - (coletivo ? 1 : 0);`. Derruba `test_coletivo_durante_fotografia_retida`, modo `rede`, em `app/core/tests/test_smoke_resolver_proxima_guardada.py:122`.
-- **Invalidação individual.** Em `:629`, substituir por `if (coletivo) descartarGuardada();`. Derruba `test_gravacao_retida_da_guardada`, modo `invalidacao`, em `app/core/tests/test_smoke_resolver_proxima_guardada.py:97`.
-
-### Conferências reorganizadas
-
-- Filtro, fechamento, fotografia, marca, falhas, prazo e limite de buscas reunidos em subtestes no mesmo percurso (`app/core/tests/test_smoke_resolver_proxima_guardada.py:128`).
-- Conferência dos calendários reunida na verificação de contagens por rota (`app/core/tests/test_smoke_resolver_proxima_guardada.py:40`).
-- Estado final no banco conferido pelo código dos dois percursos (`app/core/tests/test_smoke_resolver_proxima_guardada.py:36`).
-
-RED, mutantes e suíte aguardam execução pela sessão [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/templates/chamados/partials/_js_resolver.html::concluir, testemunha=app/chamados/views_resolver.py:392, RED=R1 e R2, quem-mais-le=2, juizes novos=0, padrao=Single Source of Truth.
-
-_8498 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8499 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
