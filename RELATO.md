@@ -1,4 +1,4 @@
-ESPERANDO: suíte inteira da Resolver (c47), que larga sozinha com as leituras da lista e da próxima pessoa sem bloqueio | pid=1886794 | arquivo=logs/CENTRAL-DE-ACAO-LISTA/volta_c47/r.rc
+ESPERANDO: suíte inteira do Meu dia da equipe, na pista3 | pid=1939101 | arquivo=logs/GESTAO-DE-CAMPO-CELULAR/volta_md7/r.rc
 
 AVISO AO RONALD (17:05 29/12): por que a rotina do selo do painel leva 165 s. Medida uma vez, às 17:00: 153 dos 169 s estão numa passada só, a que separa os chamados por causa, com 41.606 consultas ao banco; as outras quatro somam 16 s. Pelo código, o provável é a disputa ser buscada chamado por chamado (app/chamados/services/fio.py:165); buscar todas de uma vez pede de 20 a 35 linhas e é o maior ganho provável, ainda sem prova em segundos. A menor cura, de 3 a 5 linhas, reaproveita o dia já calculado (app/chamados/services/fila_por_causa.py:319) e tira no máximo 14 s. Nada foi construído.
 AVISO AO RONALD (16:50 29/12), CONTAS-E-SETORES-2712-1925, tabela da virada. Só leitura em produção; nada mudou em conta nenhuma, e a virada espera o seu sim. É a foto da regra de fábrica que está no ar, sem empréstimo. São 32 contas da equipe: 10 com acesso integral, 17 comuns ativas e 5 bloqueadas. Conta sem código aparece pelo número dela no sistema. Não há conta de Campo.
@@ -20034,6 +20034,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 17:34:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:275e3b5822 (3495 car., na trilha privada)
+
+**29/12 17:31:41 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:62b97a1b70 (338 car., na trilha privada)
+
 **29/12 17:29:02 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:125651eae4 (1472 car., na trilha privada)
 
 **29/12 16:45:52 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:bd055bb2d4 (3156 car., na trilha privada)
@@ -29043,3 +29047,13 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 17:14 colhido ESCOPO-POR-BASE construtor_arq1e/r.rc (17:11 rc=0): os três bloqueios dos arquivos corrigidos, 21 linhas de produto e 45 de teste; ruff e mypy verdes; commit 3316bd82d na cópia
 - 17:14 ESCOPO-POR-BASE, arquivos: fatias 2 e 3 juntas em cima da correção (topo aee41945d, refs/rescaldo/arquivos-f3), 237 de 500 linhas de produto e 553 de 600 de teste. Correção do que anotei às 17:09: a queda da fatia 3 não era pasta repetida entre processos; o teste criava uma pasta que já existia. Consertado. Provas largadas; suítes e leituras atrás dos dois comboios
 - 17:14 colhido CENTRAL-DE-ACAO-LISTA volta_px1/r.rc (17:14 rc=0): a próxima pessoa passou na suíte inteira, 23.357 testes; falta a leitura do Codex (verif_px1) para largar a suíte do comboio da Resolver
+- 17:30 COLHE-AUTO das 17:25 atendido: quatro resultados parados lidos e despachados
+- 17:30 RESOLVER: a leitura da próxima pessoa bloqueou 1 ponto. Se o servidor demora a responder uma decisão, ele ainda pode gravar depois, e a página voltaria a adiantar aquela pessoa com o caso velho. DECIDIDO (técnico, dentro do teto): resultado incerto desliga o adiantamento até recarregar a página; avançar busca no servidor. É a primeira leitura deste item, logo a única volta dele; teto cheio em 70 e 180, então a correção troca linha por linha
+- 17:30 colhido CENTRAL-DE-ACAO-LISTA c47/pouso/rc_1718.txt (17:18 rc=2) e colhido CENTRAL-DE-ACAO-LISTA verif_px1/r.rc (17:18 rc=0)
+- 17:30 DESPACHO CENTRAL-DE-ACAO-LISTA: correção da próxima pessoa -> Codex construtor (construtor_px2)
+- 17:30 FOLHA: diff do construtor lido, ruff e mypy verdes, 29 linhas de produto e 180 de teste; commit 67183e437 na cópia, em prova com 16 defeitos e o código de antes; colhido FOLHA-GESTAO-ETAPA-3 construtor_icone/r.rc (17:16 rc=0)
+- 17:30 DESPACHO UI-RESCISAO-V2: fatia 1 da rescisão num ato só -> Codex construtor (construtor_f1), sobre o commit da Folha
+- 17:30 MEU DIA: a medida caiu pelo meu roteiro, que gravava a lista antes de aplicar as migrations na sombra; refeita como medida_8, na árvore que sobe; colhido GESTAO-DE-CAMPO-CELULAR medida_7/r.rc (17:16 rc=1)
+- 17:30 BATIDA: roteiro do Codex lido e montado, com um trecho acertado à mão; quatro rajadas com a espera de cada trava medida, na sombra, logo depois da medida do Meu dia; colhido PILHA-DA-BATIDA-RECALCULO-INLINE roteiro_trava/r.rc (17:20 rc=0)
+- 17:30 ARQUIVOS: prova da fatia 1 com 7 de 7 defeitos pegos; um deles impede até a montagem do banco de teste, que é o motivo certo, lido no log
+- 17:30 QUINTO: desarmei os meus três lançadores dele, que sairiam com erro falso pela suíte recusada da Resolver; religo sobre o novo topo

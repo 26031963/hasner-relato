@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 17:20** · publicado em **29/12/2026 17:22** (UTC-3)
+> Ultima resposta processada: **29/12/2026 17:34** · publicado em **29/12/2026 17:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 17:34 · sessao 7513a22de76e · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
+
+RESUMO: verde | proximo: RED, mutantes, suíte e verificação final | onde: app/templates/chamados/partials/_js_resolver.html:617
+
+**Cura gravada na cópia.** O resultado incerto passa a impedir a antecipação até o recarregamento da página.
+
+Teto conferido por `git diff --numstat bc19cb4f2 -- app`.
+
+| Peça | Total | Teto |
+|---|---:|---:|
+| Produto | 70 | 70 |
+| Testes | 180 | 180 | [nao verificado]
+
+### RED e defeitos a plantar
+
+- **R1 — Individual incerto.** Em `:617`, substituir por `impedimentos += (aviso.incerto && coletivo ? 1 : 0) - (coletivo ? 1 : 0);`. Derruba `test_gravacao_retida_da_guardada`, modo `rede`, em `app/core/tests/test_smoke_resolver_proxima_guardada.py:94`.
+- **R2 — Coletivo incerto.** Em `:617`, substituir por `impedimentos += (aviso.incerto && !coletivo ? 1 : 0) - (coletivo ? 1 : 0);`. Derruba `test_coletivo_durante_fotografia_retida`, modo `rede`, em `app/core/tests/test_smoke_resolver_proxima_guardada.py:122`.
+- **Invalidação individual.** Em `:629`, substituir por `if (coletivo) descartarGuardada();`. Derruba `test_gravacao_retida_da_guardada`, modo `invalidacao`, em `app/core/tests/test_smoke_resolver_proxima_guardada.py:97`.
+
+### Conferências reorganizadas
+
+- Filtro, fechamento, fotografia, marca, falhas, prazo e limite de buscas reunidos em subtestes no mesmo percurso (`app/core/tests/test_smoke_resolver_proxima_guardada.py:128`).
+- Conferência dos calendários reunida na verificação de contagens por rota (`app/core/tests/test_smoke_resolver_proxima_guardada.py:40`).
+- Estado final no banco conferido pelo código dos dois percursos (`app/core/tests/test_smoke_resolver_proxima_guardada.py:36`).
+
+RED, mutantes e suíte aguardam execução pela sessão [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/templates/chamados/partials/_js_resolver.html::concluir, testemunha=app/chamados/views_resolver.py:392, RED=R1 e R2, quem-mais-le=2, juizes novos=0, padrao=Single Source of Truth.
 
 ## 29/12 17:20 · sessao fc597377c512 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
 
@@ -1196,77 +1225,4 @@ RESUMO: [nao verificado] | proximo: concluir leitura da cópia | onde: app/core/
 
 A verificação solicitada permanece pendente. [nao verificado]
 
-## 29/12 17:00 · sessao 40cf1f6d39d6 · CENTRAL-DE-ACAO-LISTA-F4 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 3 | commit 0c9df6f19c15584b492736558879b95df8760c85 | proximo: suite inteira verde, bateria de selos e leitura final opus/APROVA-DIFF | onde: app/ponto/services/gestao_he.py:446
-
-### 1. A lista
-
-- Mesmos itens, minutos, ordem e repetições nos retratos produzidos pelo lavrador. A espiga considera inclusive dias decididos. O desempate usa o nome do retrato e a ordenação é estável. `gestao_he.py:234-247,455-463`
-- Dia decidido sai. Dia revogado volta. Exatamente no limite fica fora. Limite zero ou vazio no cadastro admite minutos positivos. `gestao_he.py:92-107`; `resolver.py:85`; `ponto/portas/he.py:322`
-- Minuto nulo é tratado como zero no julgamento. Linha sem dias não entrega itens. `gestao_he.py:237-243,461-463`
-- Nome vazio conserva a ordenação. Chave de nome ausente provoca erro nos dois caminhos. Datas ausentes ou inválidas também provocam erro nos dois quando há linhas. O produtor fornece nome, dias, minutos inteiros e datas ISO. `gestao_he.py:247,283-284,452-457`; `he_pendente_lavrado.py:105-117,182`
-- **Fila 1.** Pessoa sem cadastro conserva seus itens no leitor, mas a Resolver pode levantar `KeyError` ao montar o caso. Defeito anterior à fatia. Existência desse retrato em produção [nao verificado]. `resolver.py:88-92`; `test_resolver_he_leitura_lista.py:108-113`
-
-### 2. Uma conta só
-
-As três expressões são equivalentes às anteriores do x_1. O enriquecimento usa `_dias_julgados`, `_maior_espiga` inclusive na recomposição filtrada, e `_ordem_espiga`. A extração final é compartilhada. Não encontrei duplicação dessas três expressões. `gestao_he.py:234-247,317,339,385,392,456-463`
-
-### 3. Quem chama
-
-Censo das chamadas de produto:
-
-- `casos_de_he` — quatro chamadas. Lista viva, pessoa individual, catálogo auxiliar da gaveta e lista lavrada. `resolver.py:162,309,311`; `resolver_lavrado.py:52`
-- `itens_sem_decisao` — três chamadas. Resolver, ciência em lote e autorização por período. `resolver.py:84`; `ponto/views.py:600,671`
-- A Resolver consome somente pessoa, data e minutos do leitor. Busca por CPF e atos continuam no enriquecimento completo. `resolver.py:84-92`; `gestao_he.py:446-460`
-- A gaveta individual, seus calendários, a Gestão de HE e o PDF conservam a montagem completa. O catálogo auxiliar da gaveta usa a leitura curta geral. `resolver.py:309-311`; `resolver_he.py:30-36`; `ponto/views.py:817,966`
-
-### 4. Frescor
-
-Cada leitura consulta novamente o retrato e as decisões vigentes, sem cache novo. A lista lavrada também recompõe a HE viva a cada pedido. Decisão confirmada ou revogada aparece no clique seguinte. `he_pendente_lavrado.py:313-319`; `gestao_he.py:441-453`; `ponto/models.py:1320-1324`; `resolver_lavrado.py:48-56,128`
-
-### 5. A foto
-
-A leitura curta cria novas linhas e novos dicionários de dias, além de ordenar uma lista nova. Não altera a fotografia recebida nem a gravada. `gestao_he.py:237-239,444,454-463`
-
-### 6. A tabela pronta
-
-O comando chama `lavrar_lista_resolver`, que passa por `fonte_lista_resolver`, `montar_casos` e `casos_de_he` sem pessoa. Conservados os casos, conservam-se os campos publicados e as chaves. `reconstruir_lista_resolver.py:73`; `lista_resolver_lavrada.py:138-181,248-270,456-472`; `resolver.py:162` [nao verificado]
-
-A execução da reconstrução com gravação após este diff [nao verificado].
-
-### 7. Ganho
-
-- Saem cadastro duplicado, agregação de decisões, soma e cobertura de `DiaPago`, consulta de fechamento, tira, calendário, rótulos e totais. Ficam a consulta da fotografia e a das decisões vigentes. O selo exige exatamente duas consultas no leitor. `gestao_he.py:285-294,330-352,441-463`; `dia_pago.py:869-897`; `test_resolver_he_leitura_lista.py:55-65`
-- Com a cura do item (1), o leitor ainda consumia 0,433 s na troca e 0,426 s após decidir. Permanecem os objetos, as respostas, a tabela, a conta da Central e os avisos. Estes últimos consumiam 0,348 s após decidir. `x_5_medida.txt:7,12`
-- O tempo efetivamente economizado pelo item (3) em produção [nao verificado].
-
-### 8. Testes [nao verificado]
-
-Os dez defeitos relatados têm testemunhas pertinentes no código.
-
-- D1 e D2 — consultas excedentes e montagem de calendário. `test_resolver_he_leitura_lista.py:34-65`
-- D3 e D4 — estado antigo da foto e decisão revogada. `test_resolver_he_leitura_lista.py:67-89`
-- D5 a D8 — igualdade no limite, espiga de dia decidido, desempate e repetição. `test_resolver_he_leitura_lista.py:91-113`
-- D9 — perda da busca por CPF. D10 — perda do contrato da leitura individual. `test_resolver_he_leitura_lista.py:115-131`; `test_selo_gestao_he_leitura_individual.py:106-122,191-204`
-
-O x_4 registra as falhas esperadas. A asserção exata que caiu em cada execução [nao verificado].
-
-**Fila 2.** Faltam testes diretos da leitura curta com limite zero ou vazio, minuto nulo, linha sem dias, nome vazio ou ausente, datas ausentes ou inválidas, e reutilização do mesmo objeto em memória. `test_resolver_he_leitura_lista.py:34-131` [nao verificado]
-
-O x_6 registra 5.688 comparações e zero diferenças. As listas viva e de tabela exercitam a leitura curta pelos caminhos dos itens 3 e 6. Os argumentos das 12 chamadas diretas de `itens_todos` [nao verificado]. `x_6_igualdade.txt:21-25`; `resolver.py:85,162`; `resolver_lavrado.py:52`
-
-### 9. Dinheiro
-
-Não encontrei mudança de minuto, dia, estado ou universo entregue aos atos. Ciência mantém os dois donos. Autorização por período mantém somente os dias acima do limite. `ponto/views.py:600-623,671-679,751-765`; `gestao_he.py:461-463`
-
-### 10. Sobras
-
-- As três funções novas têm chamadores. Nenhum import órfão introduzido pela fatia. `gestao_he.py:234-247,317,339,385,392,447-458`
-- **Fila 3.** A descrição declara os juízes compartilhados, mas falta documentar `leitura_curta` e mencionar a Resolver entre os consumidores de `so_acima=True`. `gestao_he.py:410-438`
-
-**Teto:** 50 linhas de produto, contando adições e remoções, e 131 de teste, conforme x_1. Identidade Git da cópia [nao verificado]. [nao verificado]
-
-**Pouso:** x_9 registra seis falhas na suite inteira e 56 testes verdes na repetição dos arquivos afetados. Ainda falta a suite integral verde na árvore de pouso, a bateria de selos e a leitura final. `x_9_suite.txt:1-9` [nao verificado]
-
-_8478 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8479 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
