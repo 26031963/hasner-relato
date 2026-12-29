@@ -1,7 +1,105 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 22:18** · publicado em **28/12/2026 22:21** (UTC-3)
+> Ultima resposta processada: **28/12/2026 22:27** · publicado em **28/12/2026 22:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 22:27 · sessao e11c5173ec23 · ESCOPO-POR-BASE · construtor · origem=Code
+
+RESUMO: achado | produto 566 de 585, teste 420 de 420 | proximo: sessão executar RED-CERTO, mutantes e provas nas duas cascas | onde: app/core/tests/test_contas_setores_tela.py:57
+
+## Entrega T1 — lote 2
+
+Construção entregue na cópia, dentro dos dois tetos. A tela consulta o Miolo e encaminha as operações aos escritores entregues pelo lote 1. `app/core/views_contas_setores.py:411,480`
+
+### Decisões
+
+| Decisão | Implementação |
+|---|---|
+| D-1 | Guarda por `tem_acao(usuario)` e apresentação pelo mesmo juiz. `app/core/views_contas_setores.py:108`, `app/core/views_config.py:37` |
+| D-2 | Cinco endereços e atalho no hub. `app/core/urls.py:46`, `app/templates/core/config/hub.html:14` |
+| D-3 | POST protegido por CSRF e portas GET de leitura. `app/core/views_contas_setores.py:124,477` |
+| D-4 | Setor persistido e catálogo do Miolo. Removido `regra_contas_setores.py`. `app/core/views_contas_setores.py:142,204,304`, `app/core/tests/test_contas_setores_sombra.py:237` |
+| D-5 | Universo por User, incluindo bloqueadas e contas em preparação. `app/core/views_contas_setores.py:128` |
+| D-24 | Escolha de praças cadastradas por PK, com indicação das referências inativas. `app/core/views_contas_setores.py:269,496,511`, `app/templates/core/config/_contas_setores_conta.html:38` |
+| D-25 | Empresa toda e aviso obrigatório. `app/templates/core/config/_contas_setores_contas.html:1` |
+| D-26 | Praça, setor, busca e estado cumulativos pelo filtro universal. `app/core/filtro.py:165,195,204` |
+| D-27 | Identidade, titular, vacância e histórico pela ligação. `app/core/views_contas_setores.py:265,294,439` |
+| D-28 | Último acesso registrado, incluindo consulta à trilha de login. `app/core/views_contas_setores.py:128,268` |
+| D-29 | Etiquetas independentes de provisória, bloqueada e pessoa desligada. `app/templates/core/config/_contas_setores_contas.html:17` |
+| D-30 | Contagem das pílulas sobre a relação filtrada, excluindo bloqueadas das demais contagens. `app/core/views_contas_setores.py:167,273,281` |
+| D-31 | Coluna Ainda entra pelo antigo, baseada na conversão persistida e na atividade da conta. `app/core/views_contas_setores.py:292` |
+| D-32 | Níveis atuais, origens cumulativas e cobertura vigente pela mesma projeção. `app/colaboradores/queries.py:114,151` |
+| D-35 | Atualização da gaveta, lista e contadores por fragmentos, com proteção de abertura aposentada. `app/templates/core/config/contas_setores.html:75,120,133` |
+| D-36 | Confirmação da casa e provisória exclusivamente na resposta da gravação. `app/templates/core/config/_contas_setores_conta.html:14,27` |
+| D-37 | Formulários determinados por `atos_da_conta`, rótulos de uma palavra e feedback de gravação. `app/core/views_contas_setores.py:427`, `app/templates/core/config/_contas_setores_conta.html:47` |
+| D-38 | Smoke de navegação e gravação em 1440 e 375 px, incluindo Setores. `app/core/tests/test_smoke_contas_setores.py:67,128,258,261` |
+| D-40 | Setores permanece em leitura. `app/core/tests/test_contas_setores_sombra.py:439` |
+
+### RED-CERTO
+
+Testes escritos e mutantes descritos abaixo para execução pela sessão. Resultados efetivos [nao verificado]. [nao verificado]
+
+| RED | Defeito literal a plantar | Resposta esperada |
+|---|---|---|
+| R1 | Omitir `escritor.definir_pessoa(...)` ou a chamada de redefinição. | Caso JSP04 falha na ligação ou na provisória. `app/core/tests/test_contas_setores_tela.py:57` |
+| R2 | `tem_acao(usuario, 'gerir_usuarios')` | Conta comum recebe abertura indevida. `app/core/tests/test_contas_setores_tela.py:96` |
+| R3 | Substituir `@csrf_protect` por `@csrf_exempt` ou retirar `@require_POST`. | POST sem token ou GET da ação derruba o teste. `app/core/tests/test_contas_setores_tela.py:96` |
+| R4 | `_sugestao(conta) or INDEFINIDO` em `_setor`. | Classificação persistida TI perde para o prefixo JSP. `app/core/tests/test_contas_setores_tela.py:122` |
+| R5 | Acrescentar `is_active=True` à seleção da equipe. | Bloqueada desaparece. `app/core/tests/test_contas_setores_tela.py:122` |
+| R28 | Acrescentar `[:1]` ao conjunto de praças do POST. | Uma das duas praças deixa de encontrar a conta. `app/core/tests/test_contas_setores_tela.py:122` |
+| R29 | Unir por OR os resultados de Praça e Setor. | Interseção vazia passa a apresentar contas. `app/core/tests/test_contract_filtro_universal.py:118` |
+| R30 | `base = [l for l in base for _ in l['pracas_ids'] or {None}]` | Duplicação da conta diverge do contador. `app/core/tests/test_contas_setores_tela.py:122` |
+| R31 | Substituir o titular por `conta.username`. | Nome apresentado diverge da ligação. `app/core/tests/test_contas_setores_tela.py:122` |
+| R32 | Remover a frase obrigatória sobre a praça. | Lista e gaveta perdem o aviso. `app/core/tests/test_contas_setores_tela.py:57,122` |
+| R33 | Ler exclusivamente `conta.last_login`. | Último login registrado na trilha desaparece. `app/core/tests/test_contas_setores_tela.py:155` |
+| R34 | Substituir `ultimo <= agora - timedelta(days=60)` por comparação estrita `<`. | Conta no limite de 60 dias desaparece das Paradas. `app/core/tests/test_contas_setores_tela.py:155` |
+| R35 | Retirar o `continue` das pílulas vazias ou substituir `grupos = {'bloqueadas'}` por `grupos.add('bloqueadas')`. | Contagens indevidas. `app/core/tests/test_contas_setores_tela.py:155` |
+| R36 | `provisoria = conta.last_login is None` | Etiqueta diverge da marca persistente. `app/core/tests/test_contas_setores_tela.py:155` |
+| R37 | Substituir `Vigente — Legado` por `Sim — até 27/03/2027`. | Prazo da virada aparece antecipadamente. `app/core/tests/test_contas_setores_tela.py:122` |
+| R38 | `nivel = concessao.nivel_fabrica` ou omitir `dado['origens'].append(origem)`. | Barra, nível ou origens divergem. `app/core/tests/test_contas_setores_tela.py:187` |
+| R40 | Guardar `senha` em `request.session['provisoria']` e devolvê-la no GET da gaveta. | Segredo reaparece na reabertura. `app/core/tests/test_contas_setores_tela.py:57` |
+| R41 | Substituir `data-confirmar` por `hx-confirm`. | Confirmação da casa desaparece. `app/core/tests/test_contas_setores_tela.py:208` |
+| R42 | Omitir `queueMicrotask(atualizarLista)` ou a atualização OOB da barra. | Linha e contadores deixam de acompanhar a gravação. `app/core/tests/test_smoke_contas_setores.py:212` |
+| R43 | Retirar `if (abertura !== numeroAberturaDrawer) e.preventDefault()` do `htmx:beforeOnLoad`. | POST aposentado substitui a gaveta recém-aberta. `app/core/tests/test_smoke_contas_setores.py:235` |
+| R44 | Substituir `Redefinir` por `Redefinir senha` ou retirar a recusa retornada por `atos_da_conta`. | Rótulo ou botão indevido aparece. `app/core/tests/test_contas_setores_tela.py:208` |
+| R45 | Omitir `app_query` dos POST ou retirar o limite de largura da gaveta. | Perda da casca ou rolagem lateral. `app/core/tests/test_smoke_contas_setores.py:128,258,261` |
+
+### Achado para o escritor
+
+`atos_da_conta` fornece admissibilidade pelo estado da conta. A disponibilidade de alguma praça elegível não participa dessa resposta. Se o cadastro estiver sem praças elegíveis, o formulário apresenta a situação e `_pracas` recusa a gravação. A existência desse cenário em produção está [nao verificado]. Eventual ajuste da admissibilidade pertence ao escritor, com custo estimado de uma pequena alteração e seu RED, ainda [nao verificado]. `app/colaboradores/services/contas_setores.py:115,180`, `app/templates/core/config/_contas_setores_conta.html:40`
+
+### Testes antigos ajustados [nao verificado]
+
+- Fixtures da sombra classificadas pelos escritores, preservando a prova da barra e dos 33 direitos. `app/core/tests/test_contas_setores_sombra.py:79,148,275`
+- Selos de guarda e pureza dos GET ampliados, com inclusão das contas bloqueadas. `app/core/tests/test_contas_setores_sombra.py:49,96`
+- Selo de ausência de escrita conservado na aba Setores. `app/core/tests/test_contas_setores_sombra.py:241,439`
+- Filtro universal selado também para pertinência em conjuntos de praças. `app/core/tests/test_contract_filtro_universal.py:118`
+- Smoke antigo ampliado para visitar Setores e smoke de gravação cobrindo classificação composta, titular, redefinição, cancelamento, resposta atrasada e troca de senha. `app/core/tests/test_smoke_contas_setores.py:67,164,258`
+
+### Censo dos leitores e escritores
+
+| Sítio | Responsabilidade |
+|---|---|
+| `app/colaboradores/mixins.py:334` | Juiz vigente dos direitos |
+| `app/colaboradores/services/contas_setores.py:161,180` | Coordenação, revisão e admissibilidade |
+| `app/colaboradores/services/contas_setores.py:277,285,303,340,367` | Escritores chamados pela tela |
+| `app/colaboradores/services/estrutura.py:424,436` | Elegibilidade compartilhada entre busca e ligação |
+| `app/colaboradores/queries.py:103,107,114` | Praças, cobertura e projeção dos módulos |
+| `app/core/credenciais.py:275,385,447,468` | Marca, senha, atividade e acesso integral |
+| `app/core/atos_de_gestao.py:611,651` | Atividades e Gestão de campo |
+| `app/core/filtro.py:171` | Aplicador universal |
+| `app/core/views_contas_setores.py:480` | Porta HTTP para o coordenador |
+
+**LEI-AKITA:** origem=`app/colaboradores/services/contas_setores.py:161,180`; testemunha=`tem_acao` e escritores canônicos; RED=R1–R5, R28–R38, R40–R45; quem-mais-le=Contas e setores, Gestão de campo, Atividades e leitores do filtro universal; juízes novos=0; padrão=Single Source of Truth.
+
+### Conferências e pendências
+
+- AST dos dez arquivos Python alterados ou novos e balanceamento estático das tags dos templates conferidos.
+- `git diff --check` sem ocorrências. HEAD conferido na BASE declarada.
+- Compilação dos templates pelo Django, RED efetivos, mutantes mortos, suíte, bateria, navegador real e APROVA-DIFF [nao verificado]. [nao verificado]
+- As 891 comparações de direitos e 378 equivalências contratuais em produção [nao verificado].
+
+A entrega permanece no diff da cópia, pronta para as provas conduzidas pela sessão.
 
 ## 28/12 22:18 · sessao 75fb87a3aa67 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1163,57 +1261,4 @@ Nenhum juiz novo de virada foi introduzido. Os limiares de HE, pausa e tolerânc
 
 Leitura estática concluída. Hash informado pelo solicitante; confirmação independente do HEAD, execução dos REDs e números de produção [nao verificado].
 
-## 28/12 21:14 · sessao 41887180ec20 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: encerrar a volta H pelo teto consumido | mesma classe: não | conserto: 7 linhas | onde: app/chamados/services/disputa_emissao.py:295
-
-A raiz não contém `.git`. O commit 519cfc4ea foi examinado pelo diff fornecido. Seu conteúdo integral [nao verificado].
-
-**1. MESMA CLASSE? Não.**
-
-- 23/12 — «carimbo mutável usado como identidade do fato». `x_2_leitura_2312.md:27-29`.
-- Hoje — «A cerca da competência entregue ou paga fora cobre só uma das duas portas». `x_3_leitura_final.md:8`.
-- A identidade corrigida passou na releitura. Os bloqueios atuais são proteção de competência, medida contra base incorreta e mensagem do commit. `x_3_leitura_final.md:7-9,20`. [nao verificado]
-
-**2. O ITEM 2 PROCEDE.**
-
-- As duas APIs de batida chegam a `criar_ou_atualizar_disputa` pelo detector de anomalias. `app/api/views.py:760-773`, `app/api/views_core.py:745-758`.
-- Uma órfã recente dispara o detector, que transporta todas as entradas pendentes, inclusive antigas. O teto de 96h condiciona o disparo, sem limitar a lista. `app/ponto/utils_turno_orfao.py:28-64`, `app/ponto/services/triagem_batida.py:18-32`, `app/chamados/detector_anomalias.py:29-53`.
-- `perguntar_entradas_pendentes` resolve o dia pelo juiz do turno e emite quando `classificar_falta` acusa. A alteração construída faz o furo próprio vencer o turno fechado concorrente. `app/chamados/services/disputa_emissao.py:263-307`, `app/escala/servico_jornada.py:258-261` (diff fornecido).
-- `gerar_perguntas_disputa` deduplica e deriva destino, sem consultar competência. `app/chamados/services/disputa_emissao.py:435-479`.
-- `PerguntaDisputa.abrir` possui veto de competência no reuso com rechaveamento. No nascimento, o próprio `save` exclui essa cerca. `app/chamados/models.py:3600-3628,3684-3696,4349-4358`.
-- A tranca pode calar a pergunta posteriormente, por leitura. `app/chamados/juizes.py:1627-1630`. Sua efetividade nos casos fornecidos [nao verificado].
-
-**3. CONSERTO MENOR.**
-
-- Centralizar a consulta em um helper privado de dia em `disputa_emissao.py`, reutilizado por `_causa_da_virada` e por `perguntar_entradas_pendentes` antes da emissão. Usar `janela_atual` e o K10 existente. `app/ponto/janelas.py:72-75`, `app/folha/services/competencia_paga.py:23-63`.
-- Sete linhas adicionadas, três retiradas, quatro líquidas, para compartilhar a cerca. É estimativa de leitura [nao verificado]. A aplicação precisa preservar cobranças ordinárias autorizadas pela L-113 e encaminhar a novidade H retida à lista do DP. `app/docs/LEIS.md:160`, `app/docs/CORTES.md:3366`.
-- **RED proposto:** batida pela API com órfã recente e entrada antiga solta em dia com noturno fechado, sem pergunta anterior para essa entrada. Garantir que ela chegue pelo laço de pendências. Competência entregue e paga externamente devem produzir zero pergunta nova, com competência aberta como controle positivo. `app/api/tests/test_api_bater_ponto.py:532-574`, `app/chamados/tests/test_hx_entradas_pendentes.py:33-49`. Falha esperada, execução [nao verificado].
-
-**4. ALTERNATIVA REDUZIDA.**
-
-- Cura o caso de origem da causa H, a entrada corrigida depois do chamado, pela primeira porta. `x_3_leitura_final.md:20`, `app/chamados/services/disputa_emissao.py:812-816` (diff).
-- Conserva o segundo lugar da dívida e os 93 diagnósticos que hoje calam. Perde a cura conjunta exigida pelo aval. `app/escala/servico_jornada.py:249-260,362-366`, `app/docs/CORTES.md:3366,3374`.
-- Elimina a cobrança adicional decorrente desses 93 diagnósticos, em que 91 chamados de 37 pessoas têm a fábrica aberta. Ainda restam os 14 chamados liberados pela primeira porta. Quantas perguntas efetivamente nasceriam [nao verificado]. `x_3_leitura_final.md:7,24`.
-- Se subir literalmente apenas `disputa_emissao.py`, perde também o nome e o dono administrativo da causa `competencia_paga_na_virada`. `app/chamados/services/pergunta_no_app.py:38-46,238,290`.
-
-**5. TETO.**
-
-H2 consumiu a volta. H3 corrigiu o import. O item 2 exige nova construção. Estourado o teto, cabem redução ou encerramento. `app/docs/CORTES.md:3366`, `CLAUDE.md:231-235,277-281`.
-
-A redução proposta descumpre o pronto dos dois lugares. Há ainda 14 pessoas medidas, 624 chamados novos sem comparação com o ar e alcance por competência [nao verificado]. `app/docs/CORTES.md:3374`, `x_3_leitura_final.md:7`, `CLAUDE.md:264-272`.
-
-`DECIDIDO PELA LEI ENTRADA-DE-OBRA (5) / PARADA 3: encerrar H, registrar o saldo e encaminhar os casos à lista do DP | contestavel`
-
-Fundamento: `CLAUDE.md:197-207,270-281`. A lei escrita responde.
-
-**6. MENSAGEM DO COMMIT — campos corrigidos para a fatia integral.** `CLAUDE.md:62-70`. [nao verificado]
-
-- `origem=app/chamados/services/disputa_emissao.py, app/escala/servico_jornada.py`
-- `RED=app/chamados/tests/test_guard_cross_meianoite.py, app/escala/tests/test_noturno_completo_intervalo.py, app/chamados/tests/test_pergunta_no_app_causas.py` — R1–R7 indicados em `x_3_leitura_final.md:9,27`, RED executado contra a base [nao verificado].
-- `quem-mais-le=` acrescentar `app/chamados/juizes.py:813,1693`, `app/ponto/marcos.py:217`, `app/ponto/management/commands/reconciliar_grade.py:241`, `app/ponto/services/triagem_batida.py:667`, `app/api/views.py:641`, `app/api/views_core.py:626`, `app/chamados/management/commands/retratar_chamados_lei_cala.py:30`, `app/chamados/management/commands/auditar_invariantes_chamados.py:1679,1811`.
-- `juizes novos=0, padrao=Policy Enforcement Point`. `app/docs/GLOSSARIO.md:33`.
-
-A afirmação de proteção completa da competência fica sem comprovação enquanto o item 2 estiver aberto. `x_3_leitura_final.md:8-9`.
-
-_8159 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8160 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
