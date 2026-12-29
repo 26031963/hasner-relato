@@ -28261,3 +28261,13 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:45 recebido MANHA-SEIS-RESPOSTAS-2912-0645 (corte Ronald): responde as quatro paradas; contas e data digitada sobem como estão no primeiro comboio não montado; porta da 10/2026 fica; cinco contratos por leitura, sem construir. Registrado em CORTES.json, PROMPTS e LEIS; conferência no Codex (logs/avais/MANHA-SEIS-RESPOSTAS-2912-0645/r.rc)
 - 06:45 DESPACHO MANHA-SEIS-RESPOSTAS (06:46): conferência -> Codex; junção das contas e da data sobre o comboio seguinte -> sessão; fatia da trilha, só depois das contas no ar -> Codex construtor; ensaio, cópia do banco, intervalo, arquivos e bibliotecas, um por vez -> Codex leitura
 - 06:46 colhido TXT-RESCISAO-DOMINIO r_j4/r.rc (06:45 rc=0): 504 testes verdes e os 10 defeitos pegos em 070748332; a leitura verif_j4 abre sozinha
+- 06:47 colhido GESTAO-DE-CAMPO-CELULAR r_8/r.rc (06:46 rc=1): Meu dia 807ea4e72, 46 de 49 testes de tela verdes, 3 vermelhos; em análise
+- 06:47 colhido GESTAO-DE-CAMPO-CELULAR verif_3/r.rc (06:46 rc=75): a leitura esperava a prova verde e não abriu; volta com a prova refeita
+- 06:48 colhido ESCOPO-POR-BASE volta_c36c/r.rc (06:47 rc=0): suíte inteira do comboio das 09:20, com as seis peças, verde em 395a93249; falta só a prova e a leitura da folga
+- 06:49 DESPACHO GESTAO-DE-CAMPO-CELULAR (06:49), tela Meu dia: busca com o caractere nulo, dois testes no endereço antigo e uma conta de consultas -> Codex construtor (construtor_3c); PRE-APROVADO (a): cancelado o job 1229064639_141124de, prova da volta superada
+- 06:49 colhido MANHA-SEIS-RESPOSTAS-2912-0645 r.rc (06:48 rc=0): conferência verde, 0 divergências; o contrato do ensaio abre agora; os portões das contas e da data que o corte não soltou estão em r.md, item 3
+- 06:49 colhido TXT-RESCISAO-DOMINIO verif_j4/r.rc (06:48 rc=0): bloqueia 0, fila 6; falta a suíte do segundo comboio e a leitura final
+- 06:51 colhido GESTAO-DE-CAMPO-CELULAR construtor_3c/r.rc (06:50 rc=0): Meu dia em 9f483b763, 230 de 230 linhas de produto e 210 de 210 de teste; prova r_9 com 26 defeitos atrás da prova da folga, e a leitura verif_3 atrás dela
+- 06:51 BACKLOG atualizado pelo corte MANHA-SEIS-RESPOSTAS-2912-0645: contas, data, porta da 10/2026, esmeril, ensaio e a linha nova INTERVALO-PELO-ADMIN
+- 06:51 comboio das 09:20 remontado às 06:49 com as seis peças em 395a93249: suíte inteira verde (23.111 testes) e os dois portões de produção ensaiados, só leitura; falta a prova, a leitura e a leitura final da folga
+- 06:52 colhido PILHA-DA-BATIDA-RECALCULO-INLINE verif_c38/r.rc (06:51 rc=0): leitura da fila da batida no segundo comboio colhida

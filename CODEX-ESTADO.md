@@ -1,7 +1,113 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 06:27** · publicado em **29/12/2026 06:29** (UTC-3)
+> Ultima resposta processada: **29/12/2026 06:51** · publicado em **29/12/2026 06:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 06:51 · sessao a9ed53a3db11 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 0 | commit e1bd4063d687133ba62fe1c752b04388494c172a | proximo: devolver a Ronald | onde: bin/placar_code.sh:332
+
+### 1. Ponto 1 — parcialmente corrigido
+
+- A conferência conta uma vez cada pessoa com lavratura do motor e sem mensal. Exclui as recuperáveis. A porta desconsidera a ausência de referência nas empresas entregues, pelo juiz existente. `app/relatorios/cartao_pela_celula.py:225-238`, `app/folha/porta_export.py:540-543`.
+- **Bloqueio 1:** o placar continua descartando `sem_referencia_gravada_competencia`. O comando publica o contador, mas o placar extrai somente as divergências. `app/relatorios/management/commands/cartao_x_txt_divergentes.py:93-95`, `bin/placar_code.sh:330-332`.
+- **Reprodução:** lavrar dia pago sem mensal pela porta `lavrar_dias_pagos`. O comando acusa uma referência ausente e o placar omite esse resultado. `app/ponto/management/commands/lavrar_dias_pagos.py:113-114`.
+- **RED:** ampliar `app/folha/tests/test_porta_conta_pendente.py:189` para conferir também a publicação do contador pelo placar.
+
+### 2. Ponto 2 — corrigido no percurso sequencial
+
+- Marcar todos tranca. Marcar parte mantém aberto enquanto houver mensal aberto. O último aprovado tranca. O botão reaparece para o mês aprovado sem tranca. Mês vazio recebe «Nada aprovado». `app/ponto/views.py:1217-1224,1396-1414,1450-1453`.
+- Dois aprovadores simultâneos passam pelo mesmo escritor de tranca, serializado pela Empresa. A unicidade e o predicado `ato` impedem repetir a trilha. `app/ponto/services/fechamento.py:1834-1864`, `app/ponto/models.py:990`.
+- **Bloqueio 2:** o caminho novo de tranca consulta os mensais abertos antes de adquirir a trava da Empresa. O escritor reconfere somente contas pendentes. `app/ponto/views.py:1450-1453`, `app/ponto/services/fechamento.py:1834-1844`.
+- **Reprodução:** DP A aprova todos e passa pela consulta de abertos. DP B reabre uma dessas contas pelo POST de reabertura individual. DP A prossegue e grava a tranca com uma conta aberta. `app/ponto/urls.py:33-35`, `app/ponto/views.py:1549-1568`, `app/ponto/services/fechamento.py:1731-1737`.
+- **RED:** ampliar `app/ponto/tests/test_recalculo_apaga_aprovacao.py:236` com essa intercalação, exigindo ausência de tranca após a reabertura.
+
+### 3. Encaixe com o comboio
+
+- A falta coberta pelo abono integral conserva o horizonte de 12/2026. O mensal, o cartão e o leitor da conta pendente continuam passando pelo juiz da falta. `app/folha/export.py:130-160,232-238`, `app/relatorios/cartao_pela_celula.py:99-100,370-415`, `app/ponto/services/fechamento.py:1181-1184`.
+- A Folha em colunas apresenta a marca conta chegando, suprime prontidão e números e impede oferecer aprovação da conta pendente. `app/ponto/services/fechamento_lista.py:99-136`, `app/folha/services/gestao_fechamento.py:122-147`, `app/templates/folha/_gestao_colunas.html:28-48`.
+- O calendário conserva a oferta de abono e a marca da conta. O espelho conserva o valor diário lavrado. `app/colaboradores/services/calendario.py:1028-1029,1057-1086`, `app/ponto/services/espelho.py:178-188`. Botão ADMIN e relavra individual da Resolver em funcionamento [nao verificado].
+
+### 4. Encaixe com TXT da rescisão
+
+- Data de início, corte e chave permanecem no mesmo ato transacional, com as respectivas trilhas. Os chamadores antigos conservam compatibilidade por parâmetros opcionais. `app/colaboradores/services/estrutura.py:77-121`, `app/colaboradores/views.py:638-679`, `app/colaboradores/admin.py:35-44`.
+- A rescisão conserva as faltas do período recortado. O TXT mensal conserva a montagem existente e a pendência afeta o carimbo de aprovação. `app/folha/services/rescisao_txt.py:203-207`, `app/folha/export.py:904-934,1028-1034`, `app/folha/views.py:273-316`.
+- O PDF identifica os emissores efetivos e conserva o alerta de código repetido. `app/folha/validacao_pdf.py:70-77,103-128`. Igualdade efetiva dos bytes [nao verificado].
+
+### 5. Proibido e conclusão
+
+- O novo caminho de tranca alcança também competência entregue com mensais aprovados e sem tranca viva. Pode gravar a tranca e disparar o encerramento de chamados naquela competência. `app/ponto/views.py:1396-1399,1450-1453`, `app/ponto/services/fechamento.py:1834-1864`.
+- Ausência de outras alterações proibidas no commit integral e identidade Git independente [nao verificado]. Execução da pista, suíte, sombra e produção [nao verificado]. [nao verificado]
+- Fila de novos achados desta releitura: 0. Os dois bloqueios exigem retorno a Ronald conforme o aval. `app/docs/CORTES.md:3244`.
+
+## 29/12 06:49 · sessao 4dd2a010296e · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
+
+D-1 a D-7 aplicadas na cópia. [nao verificado]
+
+- Busca de postos remove o caractere nulo, conforme a busca de pessoas. `app/core/busca.py:176`
+- Testes de Postos corrigidos para `POSTOS`. `app/core/tests/test_gestao_campo.py:224,231,234`
+- R1 acrescentado para comparar as buscas com e sem nulo. `app/core/tests/test_gestao_campo.py:539`
+- Teto de leituras ajustado para 2. `app/core/tests/test_gestao_campo.py:604`
+
+**Contagem da fatia**, conferida por `git diff --numstat` contra `3c57a416`:
+
+| Escopo | Adições | Limite |
+|---|---:|---:|
+| Produto | 230 | 230 |
+| Testes | 210 | 210 | [nao verificado]
+
+**Mutante R1** em `app/core/busca.py:176`, substituir literalmente `nome__icontains=q.replace('\x00', '')` por `nome__icontains=q`.
+
+O RED esperado é a ausência dos postos na busca com nulo. `app/core/tests/test_gestao_campo.py:539` [nao verificado em execução].
+
+`git diff --check` passou. Suíte, compilação e mutante não executados. [nao verificado]
+
+## 29/12 06:48 · sessao 37b61687277a · ESCOPO-POR-BASE · verificador · origem=Code
+
+[resposta retida: senha_atribuida -- nao se publica credencial nem caminho de segredo]
+
+## 29/12 06:48 · sessao f098c8e731b2 · TXT-RESCISAO-DOMINIO · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 6 | commit 070748332f2af3c4f79d83904a161f6d9d4f0848 | proximo: seguir o aval e medir os 172 desligados após a entrega de 12/2026 | onde: x_1_aval.txt:1
+
+**1. Migrations**
+
+- A 0060 é a folha única de colaboradores. Depende da 0059 existente e acrescenta um campo anulável. `app/colaboradores/migrations/0060_empresa_data_inicio_rescisao.py:5-13`
+- A 0015 depende da 0014, da 0059 e do usuário configurado. As referências existem na cópia. `app/folha/migrations/0015_rescisao_e_quem_saiu_no_mensal.py:74-77`
+- Nenhuma dependência remanescente das futuras migrations das contas encontrada. Cobertura de setor e nome reservado também não aparecem nas dependências da obra. Aplicação efetiva das migrations [nao verificado].
+
+**2. Falta com abono**
+
+- Mensal: `datas_falta` chama `datas_falta_janela`. `app/folha/export.py:232-238,922-928`
+- Rescisão: chama essa mesma autoridade e entrega as datas recortadas à montagem compartilhada. `app/folha/services/rescisao_txt.py:145,200-207`
+- A posição da gaveta também usa essa autoridade. `app/folha/services/rescisao.py:150`
+- A falta aprovada coberta por abono integral fica fora do desconto a partir do horizonte estabelecido, respeitada a guarda. `app/folha/export.py:130-164`
+- O desligado na janela continua excluído do mensal. Quando elegível à rescisão, a prévia e o TXT usam as mesmas linhas. `app/folha/export.py:1053-1058` · `app/folha/services/rescisao_emissao.py:78-85,95-100`
+
+**3. Folha nova**
+
+- O atalho abre a gaveta correta. Seu alvo `#rescisao-conteudo` existe e recebe a posição, a preparação e a emissão. `app/folha/views_gestao.py:257-261` · `app/templates/folha/_rescisao_drawer.html:24-25` · `app/templates/folha/_rescisao_previa.html:55,68`
+- O download devolve o conteúdo guardado. `app/folha/views_rescisao.py:329-336`
+- Há testes da abertura pela Folha nova e da emissão com download. Execução [nao verificado]. `app/folha/tests/test_smoke_gestao_folha.py:244-245` · `app/folha/tests/test_rescisao_gaveta_txt.py:63-86`
+
+**4. Junção**
+
+- A regra da falta coberta e a passagem explícita da empresa na posição foram preservadas. `app/folha/export.py:143-164` · `app/folha/services/rescisao.py:150`
+- FOLGA, botão ADMIN e os respectivos contratos permanecem presentes. `app/colaboradores/views.py:2298-2302` · `app/core/configuracao_efeito.py:132` · `app/core/tests/test_contract_configuracao_nao_mente.py:253-258`
+
+**5. Pouso com todas as datas de início nulas** [nao verificado]
+
+- A emissão de rescisão fica desabilitada. O mensal conserva sua porta de classificação e montagem. `app/folha/services/rescisao_veredito.py:127-135,169-171` · `app/folha/views.py:269-270,312`
+- Há mudanças visíveis independentes da data. Campo no cadastro, novo atalho, informativo de saída sem célula e tratamento de matrícula ambígua no PDF de validação. `app/templates/colaboradores/empresa_form.html:58-59` · `app/folha/views_gestao.py:260` · `app/folha/export.py:1545-1549` · `app/folha/validacao_pdf.py:106-118`
+- A igualdade dos arquivos mensais em produção [nao verificado].
+
+**Fila**
+
+- 1–4. Mantidos os quatro achados de x₂, sem reabertura. Dono: obra TXT-RESCISAO-DOMINIO. `app/folha/tests/test_rescisao_txt.py:403-419,547-594`
+- 5. Dono Folha. Completar a prova integrada de falta coberta, desligamento, prévia e TXT emitido. Os testes existentes cobrem essas partes separadamente. `app/folha/tests/test_falta_coberta_por_abono.py:164-200` · `app/folha/tests/test_rescisao_txt.py:240-258`
+- 6. Dono Folha/DP. Medir o efeito do novo informativo de saída sem célula sobre o retrato com início nulo. Incidência nos 172 desligados [nao verificado]. `app/folha/retrato_folha.py:1518-1520`
+
+Nenhum bloqueio demonstrado pelo material fornecido. Identidade Git da cópia, execução dos testes e resultados em produção [nao verificado]. [nao verificado]
 
 ## 29/12 06:27 · sessao e4ea9603100d · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
 
@@ -463,190 +569,4 @@ Trocas propostas em `app/ponto/services/dia_decidido.py`:
 
 Pouso condicionado à prova final exigida pelo corte. Hash Git e medida final [nao verificado]. `app/docs/CORTES.md:3302-3305`.
 
-## 29/12 04:59 · sessao 04443b015380 · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 3 | commit 742ccf3aa9ecbe441d2df911712b258097e704b1 | proximo: volta do construtor | onde: app/core/views_gestao_campo.py:22
-
-**Conferência dos sete itens**
-
-1. **Recorte:** função única composta por `ligacoes_vivas` e `donos_dos_postos`, conforme x_8. Lista, busca, contador e detalhe ficam restritos aos postos próprios ativos, antes de qualquer limite. O nome do posto alheio da escala também é suprimido. `app/colaboradores/services/estrutura.py:349-357`, `app/core/views_gestao_campo.py:27-51`.
-
-2. **Quem entra:** conta de campo ausente, bloqueada ou desligada da pessoa resulta em 404, inclusive em sessão anterior ao bloqueio. Direito manual, navegador sem carimbo e `app=1` solto são insuficientes. O superusuário conserva a exceção de x_8, com recorte territorial. `app/colaboradores/mixins.py:347-364`, `app/core/tests/test_gestao_campo.py:101-143`.
-
-3. **Só lê:** ambas as portas recusam métodos diferentes de GET e HEAD. Nenhum escritor funcional identificado no caminho específico da tela. Há teste de SQL, callbacks e contagem das tabelas funcionais. `app/core/views_gestao_campo.py:22-52`, `app/core/tests/test_gestao_campo.py:245-257`.
-
-4. **Número:** Todos corresponde à lista filtrada. Equipe e Em turno vêm do mesmo leitor usado no computador. O turno noturno usa a janela de três dias da casa. A lotação cadastral determina a equipe, inclusive quando a escala aponta para outro posto. Posto vazio permanece na lista com zero integrantes e zero em turno. A classificação da casa continua `sem_escala`, sem indicador inventado de descoberto. `app/core/views_supervisao_campo.py:39-49`, `app/core/views_painel_campo.py:110`, `app/ponto/turnos.py:2209-2223`, `app/ponto/selecao_periodo.py:237-249`, `app/templates/core/gestao_campo.html:28-34`.
-
-5. **Sigilo:** o conteúdo específico de Postos apresenta cadastro, equipe, escala e turno. Nenhum campo de ausência, resposta ou chamado interno é renderizado. `app/templates/core/gestao_campo.html:5-34`.
-
-6. **Custo:** leitores em lote, com município carregado junto e blocos da escala pré-carregados. Há teste de estabilidade das consultas com 100 pessoas, limites de 14/15 consultas e navegação a 375 px. Ambas as cascas carregam a folha compartilhada. `app/colaboradores/services/gaveta_posto.py:28-51`, `app/core/tests/test_gestao_campo.py:221-275`, `app/templates/base.html:17`, `app/templates/base_app.html:17`.
-
-7. **Exemplo:** a busca no código da cópia não encontrou consumidores remanescentes do arquivo removido. A entrada utiliza os leitores reais. `app/core/views_gestao_campo.py:4-8,27-35`.
-
-**Fila — 3 itens**
-
-- **F1 — Portão, dono Core:** navegador autenticado pode fornecer manualmente `hasner_app=app`, aceito pelo leitor atual de carimbo. O alcance continua restrito aos próprios postos. `app/core/utils.py:46-65`, `app/core/views_gestao_campo.py:11-12`.
-- **F2 — Navegação, dono Construtor:** abrir o detalhe carimbado com `?app=1` suprime o botão Voltar. A prova a 375 px exercita o aplicativo, enquanto a outra casca recebe apenas renderização controlada. `app/templates/core/_voltar.html:6`, `app/core/tests/test_gestao_campo.py:229-275`.
-- **F3 — Busca, dono Construtor:** conferir `GET /webview/gestao-campo/?q=%00` com acesso válido. O parâmetro chega sem tratamento de caractere nulo ao filtro SQL. Eventual erro da página [nao verificado]. `app/core/views_gestao_campo.py:29-32`, `app/core/busca.py:129-145`.
-
-**Limite da leitura:** confirmação independente do hash, placar dos 21 defeitos, comportamento em produção e medição na sombra [nao verificado]. Nenhuma prova executada nesta leitura.
-
-## 29/12 04:57 · sessao f57b69f345b3 · AUSENCIA-UMA-VIGENTE · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 4 | commit 725e8c8c555fa783dec97f86b17c67c5c9e2326d | proximo: suíte inteira e bateria | onde: app/folha/tests/test_falta_coberta_por_abono.py:167
-
-1. **Bloqueio de x_2 fechado.** No cenário misto, novembro conserva palavra, datas, dias e horas. O cartão livre mantém os totais do motor e a palavra perde o acréscimo histórico. F6 confere os quatro campos. `app/ponto/services/espelho.py:1354-1358,1396`, `app/relatorios/cartao_pela_celula.py:390-438`, `app/folha/tests/test_falta_coberta_por_abono.py:186-197`.
-
-2. **D-2 confirmada estaticamente.** A cobertura que permite retirar uma parcela da folha também inclui o dia em `justificadas`. O motor exclui esse conjunto de `datas_falta`, inclusive na composição por fatias. Nenhum caminho contrário encontrado. `app/folha/export.py:151-160`, `app/ponto/services/efeito_ausencia.py:53-65`, `app/ponto/services/espelho.py:1175`, `app/ponto/motor_calculo_v2.py:3024-3047`, `app/ponto/services/fechamento.py:429-439`.
-
-3. **Competência e lavratura parcial preservadas.** As datas vêm das parcelas filtradas. As horas vêm do fechamento ou do DiaPago, ambos alimentados pelo mesmo mapa de minutos. `app/relatorios/cartao_pela_celula.py:337,365,385,429-438`, `app/ponto/services/fechamento.py:1182-1184,1470-1475`. Relavratura seletiva do item (7) [nao verificado].
-
-4. **Retirada consistente.** `_decididas`, `datas_falta` e `totais_aplicados` continuam tendo consumidores. F6 preserva multiplicidade, guarda e rescisão, além das conferências R1 e R2. `app/relatorios/cartao_pela_celula.py:365,398,428,482`, `app/folha/tests/test_falta_coberta_por_abono.py:167-202`.
-
-5. **Falta sem abono integral continua descontando na folha.** A retirada exige simultaneamente falta aprovada, competência alcançada e cobertura abonadora integral. F4 e F9 conferem as exclusões. `app/folha/export.py:151-160`, `app/ponto/turnos.py:2817-2834`, `app/folha/tests/test_falta_coberta_por_abono.py:122-136,238-243`.
-
-**Fila, sem bloquear**
-
-- ESMERIL/DP: divergências preexistentes de multiplicidade, abono parcial e palavra vencedora. `app/ponto/motor_calculo_v2.py:3038`, `app/ponto/services/dia_decidido.py:485`.
-- Construtor: ampliar provas de atestado integral e exceção por empresa nos leitores. `app/folha/tests/test_falta_coberta_por_abono.py:71,161`.
-- Inteligência: alertas anteriores e desempate do ranking [nao verificado]. `app/inteligencia/management/commands/gerar_alertas.py:22`, `app/inteligencia/views.py:16-27`.
-- DP/Resolver: concordância da gaveta após relavratura [nao verificado]. `app/chamados/services/resolver.py:356`.
-
-**Limite da leitura:** identidade Git da cópia, comparação efetiva com o sistema no ar e impacto final em produção [nao verificado].
-
-## 29/12 04:57 · sessao 3752135a145e · FOLHA-GESTAO-ETAPA-3 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 3 | commit 4e83b3b7b118c68f0e6000d3097e560da9183dcd | proximo: comparação em produção, suíte, bateria e leitura final | onde: app/docs/CORTES.md:3357-3362
-
-1. **Correções de x_3 feitas.** Os quatro campos são conservados na volta do TXT, com asserção específica. `app/folha/views.py:150-152`, `app/folha/tests/test_gestao_txt.py:206-214`
-2. O texto «Em sombra» saiu. Manual e explicação do teste agora distinguem Folha, retrato e Tela anterior corretamente. `app/folha/views_gestao.py:1`, `app/templates/core/manual.html:162-164`, `app/folha/tests/test_retrato_folha_contador.py:217-220`
-3. **Guardas do TXT preservadas.** Endereços externos, fragmentos indevidos e seleção financeira inválida continuam recusados. Os novos campos inválidos são neutralizados ao abrir a tela. `app/core/respostas.py:48-66,114-116`, `app/folha/views.py:147-197`, `app/folha/views_gestao.py:147-156,315`
-4. **Reversibilidade.** Pelo diff fornecido, a reversão isolada restaura o menu e a exigência das duas permissões. As três telas conservam seus endereços. `app/templates/base.html:150-154`, `app/folha/views_gestao.py:31-34`, `app/folha/urls.py:8,36`, `app/ponto/urls.py:29`. Histórico Git e reversão efetiva [nao verificado].
-5. **Permissões corretas.** Ler exige `ver_folha`. Aprovar, reabrir e gerar TXT continuam exigindo `editar_folha`. O teste do leitor exclusivo verifica as recusas e a conservação do estado gravado. `app/folha/views_gestao.py:31-34`, `app/ponto/views.py:1487,1512`, `app/folha/views.py:127-133,169-175`, `app/folha/tests/test_gestao_folha.py:247-279`
-6. O juiz de entrada no TXT permanece o mesmo, com teste de igualdade dos bytes entre as origens. `app/folha/views.py:267-272`, `app/folha/tests/test_gestao_txt.py:348-390`
-7. **Navegação.** Menu Folha e rótulo acessível corretos, com teste de clique pelo leitor exclusivo. `app/templates/base.html:150-154`, `app/folha/tests/test_smoke_gestao_folha.py:613-637`. Nenhuma instrução residual para procurar Fechamento no menu encontrada. A busca consultada trata de objetos do sistema. `app/core/busca.py:203-214`
-
-**Fila (3)**
-
-- **Sessão:** comprovar o commit único e sua reversão no histórico Git. A cópia disponível carece dos metadados Git. [nao verificado] [nao verificado]
-- **Construtor:** os quatro campos novos aceitam valores arbitrários no endereço de retorno, embora a tela os neutralize. Falta testar o envelope adulterado com esses próprios campos. `app/folha/views.py:150-163`, `app/folha/views_gestao.py:147-156`, `app/folha/tests/test_gestao_txt.py:485-500`
-- **Construtor:** staff sem `ver_folha` recebe o item Folha e encontra 404 ao clicar, comportamento já existente no destino anterior. `app/templates/base.html:126-154`, `app/folha/views_gestao.py:33-34`, `app/folha/views_retrato.py:303-304`
-
-Comparação em produção, execução independente da pista, suíte inteira, bateria e pouso [nao verificado]. [nao verificado]
-
-## 29/12 04:50 · sessao fa96d7dbc20c · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
-
-RESUMO: achado | produto 230 de 230, teste 210 de 210 | proximo: Code executar RED, mutantes e bateria | onde: app/core/tests/test_gestao_campo.py:513
-
-## Construção entregue
-
-A fatia 3/3 está implementada na cópia indicada.
-
-- **Meu dia** na entrada original de Gestão e **Postos** no novo endereço `/webview/gestao-campo/postos/`. `app/core/urls.py:31-32`
-- Cobertura operacional, últimas batidas, busca, problemas de presença e casos da Resolver consumidos pelo recorte autorizado. `app/core/views_gestao_campo.py:54-112`
-- Projeção dos casos com motivo público, responsável e instante da resposta. `app/core/views_gestao_campo.py:81-112`
-- Retornos por destinos nomeados, preservando a origem durante a navegação pela Pessoa. `app/core/views_gestao_campo.py:233-260`
-- Leitura funcional dentro da transação somente leitura. `app/core/views_gestao_campo.py:114-127`
-
-## Diff
-
-| Arquivo | Adições |
-|---|---:|
-| `app/core/views_gestao_campo.py` | 90 |
-| `app/core/services/painel_op.py` | 32 |
-| `app/chamados/services/resolver_lavrado.py` | 23 |
-| `app/chamados/services/resolver.py` | 16 |
-| `app/core/cell.py` | 13 |
-| `app/core/busca.py` | 3 |
-| `app/core/urls.py` | 1 |
-| `app/templates/core/gestao_campo.html` | 13 |
-| `app/templates/core/_gestao_campo_meu_dia.html` | 32 |
-| `app/templates/core/_gestao_campo_pessoa.html` | 7 |
-| **Produto** | **230/230** |
-| `app/core/tests/test_gestao_campo.py` | **210/210** |
-
-Diff disponível na cópia de trabalho, sobre o hash `85bef8f2b1df94789b4520f2223a47bc3df86662`.
-
-## RED e guarda
-
-O comando de RED foi tentado antes da implementação e interrompido por `ModuleNotFoundError: No module named 'django.core'`. A execução parou em `app/manage.py:11`, antes da porta HTTP.
-
-Verificações realizadas:
-
-- Análise sintática dos oito arquivos Python alterados.
-- Conferência estrutural dos pares de tags nos três templates.
-- `git diff --check` sem ocorrências.
-
-**RED HTTP, GREEN, mordida dos mutantes e navegador permanecem [nao verificado].**
-
-### Mutantes a executar
-
-| RED | Defeito literal | Sítio |
-|---|---|---|
-| R1 | Mapear `parcial` para `descoberto` | `app/core/services/painel_op.py:262` |
-| R2 | Trocar `sem_escala` por `critico` | `app/ponto/selecao_periodo.py:241` |
-| R3 | Renderizar posições sem cobertura pela equipe cadastrada | `app/templates/core/_gestao_campo_meu_dia.html:12` |
-| R4 | Renderizar cobertura vencida como em andamento | `app/templates/core/_gestao_campo_meu_dia.html:12` |
-| R5 | Substituir o responsável administrativo por `Você` | `app/core/views_gestao_campo.py:103` |
-| R6 | Chamar a Resolver lavrada global | `app/core/views_gestao_campo.py:86` |
-| R7 | Remover os filtros territoriais do painel | `app/core/services/painel_op.py:77` |
-| R8 | Retirar `colaborador_id__in` da atividade | `app/core/cell.py:13` |
-| R9 | Aplicar o teto da busca antes do recorte | `app/core/busca.py:172` |
-| R10 | Limitar as batidas globais a 30 antes do recorte | `app/core/cell.py:15` |
-| R11 | Retirar a condição de conta CAMPO ativa | `app/colaboradores/mixins.py:365` |
-| R12 | Ler os chamados do titular pelo queryset irrestrito | `app/core/views_gestao_campo.py:84` |
-| R13 | Contar casos anteriores à exclusão dos internos | `app/templates/core/_gestao_campo_meu_dia.html:24-26` |
-| R14 | Retirar a guarda GET/HEAD | `app/core/views_gestao_campo.py:124` |
-| R15 | Inserir `LogAuditoria.objects.create` durante o GET | `app/core/views_gestao_campo.py:126` |
-| R16 | Usar assunto ou título como motivo público | `app/core/views_gestao_campo.py:106` |
-| R17 | Projetar e renderizar `resposta_lista` | `app/core/views_gestao_campo.py:107` |
-| R18 | Converter falha de leitor em lista vazia | `app/core/views_gestao_campo.py:63-69` |
-| R19 | Substituir a leitura em lote por uma consulta por pessoa | `app/core/services/painel_op.py:85` |
-| R20 | Contar todos os postos no número de descobertos | `app/templates/core/_gestao_campo_meu_dia.html:12` |
-| R21 | Fazer Pessoa retornar incondicionalmente ao posto | `app/core/views_gestao_campo.py:237` |
-| R22 | Impor `min-width:400px` ao cartão | `app/templates/core/_gestao_campo_meu_dia.html:12` |
-
-Os testes correspondentes estão em `app/core/tests/test_gestao_campo.py:513-675`. **Mutantes derrubados em execução: nenhum confirmado.** [nao verificado]
-
-## Consultas e saldo
-
-| Recorte | Lavrada | Viva | HTTP completo |
-|---|---:|---:|---:|
-| 1 pessoa | ≤45 | ≤95 | ≤120 |
-| 50 pessoas | ≤45 | ≤95 | ≤120 |
-| 100 pessoas | ≤45 | ≤95 | ≤120 |
-
-São os tetos inscritos no teste, com comparação entre os caminhos fresco e vivo. Valores efetivos [nao verificado]. `app/core/tests/test_gestao_campo.py:576-649`
-
-Pendências para fechar a fatia:
-
-- Execução dos RED e dos 22 mutantes.
-- Confirmação das duas cascas a 375 px.
-- Medição das consultas e das dez aberturas na sombra.
-- Provas adicionais específicas de competência paga, HE avulsa e aviso pendente nos recortes de 50 e 100 pessoas. [nao verificado]
-
-## Leitores e escritores
-
-- Recorte territorial e autorização — `app/colaboradores/services/estrutura.py:349-357`, `app/colaboradores/mixins.py:347-365`.
-- Cobertura e presença — `app/core/services/painel_op.py:38`, `app/ponto/selecao_periodo.py:237-249`.
-- Chamados, sigilo e exigibilidade — `app/chamados/services/resolver_lavrado.py:109`, `app/chamados/services/resolver.py:151`, `app/chamados/services/janela_colab.py:49`, `app/chamados/services/tarefa_do_dia.py:504`.
-- Atividade e busca — `app/core/cell.py:11`, `app/core/busca.py:172`.
-
-O caminho construído realiza leituras e composição em memória. A prova de ausência de gravação funcional está preparada em `app/core/tests/test_gestao_campo.py:576-605`, com execução pendente.
-
-A ENTRADA-DE-OBRA já consta em `app/docs/RELATO.md:27843`.
-
-## AVISO AO RONALD
-
-A terceira tela está construída em cópia. Tempo mediano na sombra [nao verificado].
-
-Para testar após o pouso: [nao verificado]
-
-1. Criar a conta CAMPO em Contas e setores e atribuí-la à pessoa. `app/core/urls.py:52-57`
-2. Dar os postos em `/gestao-de-campo/`. `app/core/urls.py:58-59`
-3. Entrar no aplicativo com o login pessoal comum e tocar **Gestão**. O superusuário possui exceção no portão. `app/colaboradores/mixins.py:347-365`
-4. Em Meu dia, tocar no número para consultar os postos descobertos, escolher 2, 4 ou 8 horas de atividade, buscar pessoas ou postos e abrir seus detalhes. `app/templates/core/_gestao_campo_meu_dia.html:5-29`
-
-**Pouso pendente da certificação do Code, verificador, suíte, medida na sombra e opus final com APROVA-DIFF.** `CLAUDE.md:22-34` [nao verificado]
-
-_8316 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8320 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
