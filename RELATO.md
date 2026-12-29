@@ -28411,3 +28411,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:49 DESPACHO FOLGA-NO-RESOLVER-DIA volta única da tranca: declarar o leitor no selo do O44 -> Codex (construtor_6)
 - 08:52 colhido FOLGA-NO-RESOLVER-DIA construtor_6/r.rc (08:51 rc=0): volta única da tranca, 35c06abfc, duas linhas de teste, teto 20 de 20; prova r_9 aberta com o selo do O44 e dois defeitos plantados
 - 08:57 colhido ESCOPO-POR-BASE construtor_tc10/r.rc (08:57 rc=0): conta de campo volta 1 em f3b267429; produto 423 de 450, teste 550 de 550; nenhuma conferência perdida, só juntadas
+- 09:04 colhido FOLGA-NO-RESOLVER-DIA r_9/r.rc (09:03 rc=0): volta da tranca provada, 111 testes verdes com o selo do O44, os dois defeitos pegos; releitura verif_9 aberta
+- 09:04 DESPACHO ESCOPO-POR-BASE conta de campo: junta aos três comboios em bd2e70329 (migration vira 0064, um conflito de import), prova r_tc10 com 62 defeitos na pista e segunda leitura verif_tc10 no Codex
+- 09:04 colhido PILHA-DA-BATIDA-RECALCULO-INLINE mede_c40/r.rc (09:04 rc=1): a medida caiu por instrumento: o jeito do segundo comboio com RuntimeError sem causa impressa e o da chave ligada no prazo de 400 s; o código novo com a chave desligada fechou limpo duas vezes; nada sobrou no banco; mede_c40b com prazo maior e a causa impressa
+- 09:07 A prova da folga (r_7) rodava a suíte inteira por engano desde 08:03: a lista de vizinhos era uma linha só e o filtro a esvaziou; trabalho cancelado e a parte que faltava refeita com 41 vizinhos, 4 de navegador e os 4 defeitos
+- 09:09 colhido FOLGA-NO-RESOLVER-DIA verif_9/r.rc (09:07 rc=0): releitura da volta da tranca verde, sem selo vizinho caindo; a leitura final nova abre com o resultado da suíte do terceiro comboio

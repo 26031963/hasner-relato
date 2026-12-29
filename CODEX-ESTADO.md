@@ -1,7 +1,66 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 08:57** · publicado em **29/12/2026 08:57** (UTC-3)
+> Ultima resposta processada: **29/12/2026 09:08** · publicado em **29/12/2026 09:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 09:08 · sessao ebb9612f12f7 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 3 | commit bd2e70329dfc6b550ba095e60daf7387a58f23d3 | proximo: fechar a guarda de sessão Campo | onde: app/core/middleware.py:11
+
+**BLOQUEIO 1 — A sessão pode renascer entre a migration e a recarga.**
+
+- A 0064 invalida as sessões anteriores pela mudança da senha, mas conserva os tokens WebView ainda não consumidos. `app/colaboradores/migrations/0064_conta_campo.py:100-104`.
+- Sequência reproduzível pelas portas de produção: criar CAMPO01, voltar à 0063 e ao código anterior, habilitar a conta pelo `/admin/`, entrar e concluir a troca obrigatória de senha. Emitir um token por `/api/webview/token/`. Reaplicar a 0064 e, antes da recarga, consumir o token pelo `/webview/entrar/`, dentro dos 120 segundos de validade. O código anterior cria uma sessão com o hash da senha já alterada pela migration. Após a recarga, `GET /hora/` continua autenticado. `app/core/admin.py:162,211`, `app/api/views.py:3022-3056`, `app/core/models.py:398`, `app/core/views.py:1285-1295,19-30`, `app/core/middleware.py:11-24`, x_4.
+- RED que falharia: estender `MigrationTest.test_r7_ida_volta_e_ida_conservam_periodos_e_unicidades` para consumir um token legado entre migrate e recarga e exigir recusa em `/hora/`. O teste atual consulta apenas a sessão anterior à migration. `app/colaboradores/tests/test_contas_setores_catalogo.py:444-466`.
+- Reprodução executada e ocorrência em produção [nao verificado].
+
+**Conferência da volta 1**
+
+1. Sessões anteriores ao UPDATE perdem validade. JWT, renovação, novos logins e consumo WebView pelo código novo recusam Campo. Contas comuns, superusuários internos e titulares externos de contas internas ficam fora do UPDATE. Nenhum gatilho declarado na cópia impede essa atualização. `app/colaboradores/migrations/0064_conta_campo.py:100-104`, `app/colaboradores/migrations/0061_contas_e_setores.py:101-147`, `app/api/credencial.py:114,190`, `app/core/views.py:1287`.
+2. Compatibilidade do escritor interno antigo resolvida. O `db_default='interna'` permanece no banco e coincide com a espécie esperada pelo gatilho. Há teste de inserção sem a coluna. `app/colaboradores/migrations/0064_conta_campo.py:16-20,96-97`, `app/colaboradores/tests/test_contas_setores_catalogo.py:456-458`.
+3. Frase e Soltar ajustados. Nenhuma referência executável obsoleta localizada na busca. A gaveta e a linha ocultam Soltar quando a carga é zero. `app/colaboradores/services/contas_setores.py:91`, `app/templates/core/partials/_supervisor_gaveta.html:34-43`, `app/templates/core/partials/_supervisores_linha.html:9`.
+4. Compactação sem enfraquecimento identificado nas asserções de recusa, tuplas, permissões, desligamento e preparação das corridas. A classificação recusada ganhou conferência do estado do banco. `app/colaboradores/tests/test_contas_setores_escritor.py:416-422`, `app/colaboradores/tests/test_ligacao_conta.py:551-637`, `app/core/tests/test_contas_setores_tela.py:104-117`, `app/colaboradores/tests/test_desligamento_bloqueia_conta.py:39-44`.
+5. As duas famílias de regras de `estrutura.py` coexistem. Os imports, a guarda da entrega da folha e as regras da espécie estão presentes. `app/colaboradores/services/estrutura.py:14-59,443-461,501-618`.
+6. A 0064 depende corretamente da 0063, que cria somente `ContaPraca`. O SQL da 0064 opera sobre tabelas anteriores. `app/colaboradores/migrations/0063_conta_praca.py:6-19`, `app/colaboradores/migrations/0064_conta_campo.py:74-116`.
+7. Nos demais arquivos indicados, nenhuma perda, duplicação ou inversão de regra identificada contra x_4. Equivalências de direitos, escritores, quadro, desligamento e proteções administrativas estão presentes. `app/colaboradores/mixins.py:349-365`, `app/colaboradores/services/contas_setores.py:269-429`, `app/core/views_contas_setores.py:466-520`, `app/colaboradores/services/desligamento.py:187-197,244-245`, `app/core/admin.py:140-258`.
+8. Comparação independente contra o commit-base e os testes do diagrama [nao verificado]. A cópia está sem metadados Git. [nao verificado]
+
+**Fila — três registros**
+
+- **Construtor:** repor as provas concorrentes de Soltar com chegada de posto e Soltar cruzado nas duas ordens. A recusa permanece implementada. `app/core/views_supervisao_campo.py:159-169`, `app/core/tests/test_supervisao_campo.py:604-625`.
+- **Construtor:** ampliar o saneamento e a prova de reaplicação. O UPDATE conserva `is_superuser`, grupos e marca obrigatória eventualmente adquiridos por Campo durante uma reversão. O desligamento ainda preserva contas superusuárias. `app/colaboradores/migrations/0064_conta_campo.py:100-102`, `app/core/credenciais.py:422-435`.
+- **Coordenação:** a escolha do juiz derivado está registrada no RELATO. Registro específico do teclado alfanumérico no BACKLOG [nao verificado]. `app/docs/RELATO.md:27961`.
+
+Da fila anterior, compatibilidade do escritor interno, acabamento e numeração foram resolvidos. Nenhum dos itens 2 a 5 virou bloqueio. `app/colaboradores/migrations/0064_conta_campo.py:92-97`, `app/colaboradores/services/contas_setores.py:91`, `app/templates/core/partials/_supervisor_gaveta.html:34-43`.
+
+Suíte, bateria, 62 defeitos plantados, sonda dos donos dos postos e leitura final [nao verificado]. [nao verificado]
+
+## 29/12 09:07 · sessao ecb4f9740426 · FOLGA-NO-RESOLVER-DIA · verificador · origem=Code
+
+RESUMO: verde | fila 1 | commit 35c06abfcc09bb49998f736d571c0a637ee6dc4b | proximo: suíte inteira e leitura final | onde: app/chamados/tests/test_o44_tranca_nao_barra_o_toque.py:382
+
+**1. Ponto de x_2 fechado.** A licença acrescenta exclusivamente o par `ausencia.py` e `competencia_trancada`. Os demais leitores continuam sujeitos ao O44. O selo trabalha por arquivo e nome do juiz. `app/chamados/tests/test_o44_tranca_nao_barra_o_toque.py:382,445`
+
+A recusa acontece dentro da transação, depois da guarda anterior e antes da escrita, exclusivamente no caminho do Desfazer do abono marcado. `app/ponto/services/ausencia.py:1262,1308-1324`
+
+**2. Teste encurtado.** As duas operações reunidas na linha 255 preservam a preparação e a conferência do sucesso. Permanecem as verificações de mensal aberto, ausência de TXT, recusa exata, preservação do abono e da célula, cancelamento da falta comum e Desfazer após reabertura. `app/ponto/tests/test_folga_no_resolver_dia.py:254-271`
+Comparação integral com a versão anterior à volta: [nao verificado].
+
+**3. Selos vizinhos.** Nenhuma regressão identificada nos contratos localizados.
+
+- Competência pelo fato, sem mês civil: `app/ponto/tests/test_contract_competencia_nao_e_mes_civil.py:92-115`.
+- Leitura da tranca pelo juiz, sem consulta paralela ao ORM: `app/ponto/tests/test_marco_da_competencia.py:128-135`.
+- Autoridade única do fechamento: `app/core/juizes.py:1416-1451`.
+- Composição da competência restrita aos quatro sítios declarados: `app/chamados/tests/test_e4c_f8_competencia_guardada_do_dia.py:62-80`.
+- Recusas: o selo da API fiscaliza as respostas HTTP, e o contrato de texto do admin consta encerrado. `app/api/tests/test_ausencia_4xx_com_motivo.py:172-194`, `app/docs/BACKLOG.md:834`.
+
+**4. Teto cumprido.** Produto: 6 inserções e 1 remoção. Testes: 19 inserções mais 1 no O44, total 20. `x_3_diff.patch`, `app/ponto/services/ausencia.py:1315-1323`, `app/ponto/tests/test_folga_no_resolver_dia.py:254-272`.
+
+**Prova fornecida:** 111 testes verdes e ambos os defeitos plantados detectados pelos testes esperados. `x_4_prova.txt:2-4`. [nao verificado]
+
+**Fila (1):** aprovação no mesmo segundo, já remetida à fila pelo corte. Dono: construtor da obra FOLGA-NO-RESOLVER-DIA. `x_1_aval.txt:5`
+
+Autenticidade do hash e suíte inteira: [nao verificado]. A cópia não possui metadados Git acessíveis. [nao verificado]
 
 ## 29/12 08:57 · sessao ab8067710f2e · ESCOPO-POR-BASE · construtor · origem=Code
 
@@ -1066,31 +1125,4 @@ Preparar chave reversível para desativar a nova casca offline, servir versão c
 - Aplicativo deve receber 401 com `erro_codigo`, `erro_msg`, `erro_dica` e `erro`, conforme app/api/views_core.py:197-211 e app/api/views.py:217-231. O tratamento efetivo pelo aplicativo atual [nao verificado]. O precedente Android com 403 mostrava credenciais inválidas. app/api/tests/test_api_login.py:98-102.
 - A trilha atual de sucesso registra o identificador de login na descrição. Substituir por identificação interna e descrição neutra no futuro contrato. app/core/views.py:73-74.
 
-## 29/12 07:55 · sessao bd6492ed4c6b · - · - · origem=Ronald (tmux)
-
-- Porta já compartilhada pelas duas cascas: `autenticar_colaborador`, em app/api/login_helpers.py:130-147. Consumidores em app/core/views.py:55-58, app/api/views.py:222-232 e app/api/views_core.py:202-212.
-- O `/admin/` tem autenticação própria. O corte manda unificar as três portas na resolução dos dois identificadores da conta. app/docs/CORTES.md:3194.
-- Limite temporal por conta é decisão nova. Proponho corte para um único predicado na autenticação e aproveitamento do escritor de credenciais. app/core/credenciais.py:57-95.
-- Limite compartilhado entre processos exige estado compartilhado. O limitador de PDF existente usa memória por processo. app/chamados/views.py:1285-1313.
-- Troca e redefinição limpam o contador temporal pelo escritor existente. Permissão administrativa existente, `gerir_usuarios`, com trilha obrigatória por `evento(estrito=True)`. app/core/credenciais.py:99-135,252-261,295-321; app/core/views_usuarios.py:30-31; app/core/observ.py:94-110.
-- Registrar PK ou HMAC secreto do identificador desconhecido, hora, resultado e casca. Retenção proposta de 30 dias. Nunca interpolar username na trilha nova, pois pode conter documento. app/core/identifiers.py:81-94; app/core/views.py:73; app/core/credenciais.py:315-318.
-- Caddy apenas encaminha as duas cascas. Caddyfile:7-19. O anexo x_4 confirma ausência de limitador de entrada anterior ao sistema.
-- ESCOPO-POR-BASE primeiro, incluindo conferência sobre a árvore que efetivamente subiu. app/docs/CORTES.md:3250-3254,3261,3455-3459. Pouso efetivo [nao verificado].
-
-## 29/12 07:55 · sessao e9c6e478ae52 · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
-
-Diff entregue em `app/core/tests/test_gestao_campo.py:496`.
-
-**Teto cumprido: 210/210 linhas somadas.** Nesta volta, 37 inserções e 37 remoções, preservando as conferências anteriores.
-
-RED esperado:
-
-- **m1:** incluir `parcial` entre os descobertos faz cair a conferência em `app/core/tests/test_gestao_campo.py:540`.
-- **m6:** retirar o recorte da Resolver faz cair a conferência dos argumentos em `app/core/tests/test_gestao_campo.py:559`.
-- **m7:** retirar os filtros do painel faz cair a conferência das pessoas retornadas em `app/core/tests/test_gestao_campo.py:532`.
-
-**Ressalva do m1:** o painel normaliza `parcial` em `coberto` (`app/core/services/painel_op.py:260`). O teste confere a cobertura real e depois exercita o rótulo devolvido pelo juiz na fronteira da tela.
-
-Suite, compilação e execução dos mutantes [não verificado], conforme D-4. [nao verificado]
-
-_8370 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8372 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
