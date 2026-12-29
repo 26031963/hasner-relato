@@ -1,7 +1,62 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 17:53** · publicado em **29/12/2026 17:55** (UTC-3)
+> Ultima resposta processada: **29/12/2026 18:15** · publicado em **29/12/2026 18:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 18:15 · sessao b2bd31811366 · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 2 | observacoes 5 | proximo: corrigir o pedido e reconferir | onde: CLAUDE.md:150
+
+**DIVERGENCIA**
+
+- Item 1 — O aval diz «aviso de chamado interno sobre o próprio supervisor». A D-2 exclui também avisos de chamados comuns, ampliando o escopo literal. Correção: restringir a exclusão aos avisos de internos do titular. CLAUDE.md:30, app/docs/CORTES.md:3530-3533.
+- Item 2 — O plano chama a suíte inteira de volta do meio. A regra exige `bin/volta_intermediaria.sh` antes do verificador e da inteira. Correção: separar essas três etapas na ordem prescrita. CLAUDE.md:150-154.
+
+**OBSERVACAO**
+
+- Item 1 — O novo teto e a volta única estão autorizados pelo aval fornecido. Reutilizar `_reconciliar` e `_alcances` respeita a fonte única. x_1_aval.txt:1, CLAUDE.md:11-14.
+- Item 3 — Medida compatível. São obrigatórias pelo menos dez aberturas para a mediana, com o resultado no AVISO. app/docs/CORTES.md:3535.
+- Item 4 — O APROVA-DIFF é obrigatório nesta obra por determinação expressa do corte anterior. app/docs/CORTES.md:3539.
+- Item 5 — A saída pela opção (a) está autorizada, mantendo os demais portões de pouso e o registro da demora. x_1_aval.txt:1, CLAUDE.md:166-176. [nao verificado]
+- Itens 6 e 7 — A fila independente segue. Permanecem o sigilo, a conta de campo ativa, o escritor e o relógio de dez minutos. app/docs/CORTES.md:3537,3576,3593.
+
+**NAO VERIFICADO**
+
+- A cópia ainda contém o protótipo da tela e a assinatura anterior do leitor. O código específico de Meu dia descrito no pedido está [nao verificado]. app/core/views_gestao_campo.py:5-16, app/chamados/services/resolver_lavrado.py:104.
+- Resultados das novas medidas, estado dos comboios, commits das peças e recibos de conferência [nao verificado]. [nao verificado]
+
+**O QUE SEGURA O POUSO** [nao verificado]
+
+1. Conferência verde registrada antes do construtor, teto 60/100 e volta única. CLAUDE.md:239-241, x_1_aval.txt:1. [nao verificado]
+2. RED pelo motivo certo, GREEN, defeitos plantados e volta intermediária verde. .claude/skills/codex-e-agentes/SKILL.md:22-23, CLAUDE.md:150-154.
+3. Verificador independente, sem bloqueios. .claude/skills/cura-e-selos/SKILL.md:38-54.
+4. Medida na sombra dentro da condição autorizada. app/docs/CORTES.md:3535, x_1_aval.txt:1.
+5. Sigilo, recorte, ausência de escrita, números corretos e página funcionando nas duas cascas e aplicativo em 375 px. app/docs/CORTES.md:3536-3539.
+6. Conta de campo no ar e junção sobre a Resolver, conforme a dependência. app/docs/CORTES.md:3537,3576.
+7. Inteira certificada, bateria, opus final com APROVA-DIFF, LEI-AKITA no commit e merge seguido imediatamente de deploy. app/docs/CORTES.md:3539, CLAUDE.md:60-63, .claude/skills/raias-e-pouso/SKILL.md:41-48.
+8. AVISO com tempo medido e caminho para testar no aparelho. app/docs/CORTES.md:3541.
+
+## 29/12 18:13 · sessao 54f452d0bdd0 · GESTAO-DE-CAMPO-CELULAR · sonda · origem=Code
+
+RESUMO: achado | maior por equipe [nao verificado] | proximo: corrigir EQUIPE_10MIN vazia | onde: s_carga.py:[nao verificado]
+
+**1. Resultado da sonda**
+
+- Por equipe: máximo, p95 e p99 [nao verificado]. A sonda retornou apenas uma equipe de tamanho 1 e nenhuma janela por equipe.
+- Casa inteira: máximo **66 pessoas**, p95 = 5, p99 = 12, em 310 janelas. Dado raspado.
+- Avisos reais: 18 registros, atingindo uma pessoa numa única janela. Dado raspado.
+- Ficaram 989 atos sem pessoa identificada. Lotes podem esconder várias pessoas, e gravações automáticas podem inflar a estimativa. Dado raspado, impacto [nao verificado].
+- Mudanças de equipe durante os 28 dias: impacto [nao verificado].
+
+**2. Uma decisão pode avisar várias pessoas?**
+
+- Sim. Trocar ou desfazer plantões avisa todos os envolvidos. `app/chamados/signals.py:482`
+- Alterar a folga fixa de uma escala avisa todos os colaboradores vinculados ao modelo. `app/chamados/services/limbo_folgas.py:125`
+
+**3. Carga para medir a tela**
+
+- Usar provisoriamente **66 pessoas com aviso pendente**, limitado ao tamanho da equipe, por ser o maior pico observado na casa inteira. Pico real por equipe [nao verificado].
+- A rotina roda a cada dez minutos e confirma os avisos após reconstrução bem-sucedida. Atrasos podem acumular pendências. `app/config/crons.py:431`, `app/chamados/services/lista_resolver_lavrada.py:472`
 
 ## 29/12 17:53 · sessao 6143b7b7f671 · GESTAO-DE-CAMPO-CELULAR · sonda · origem=Code
 
@@ -1264,23 +1319,4 @@ Ordem provisória por ganho provável, ainda [nao verificado]. Tamanhos estimado
 
 A menor cura demonstrável pelo código é reaproveitar `p['dias']`. A de maior ganho efetivo fica para a medida. `app/chamados/services/fila_por_causa.py:211,319,364`.
 
-## 29/12 17:01 · sessao 2f3f787bd4a9 · - · - · origem=Ronald (tmux)
-
-- `furo_apurado` é um booleano de três estados, separado das horas de falta (`app/ponto/models.py:365-376`). O fechamento obtém os dias sem par pelo motor e filtra os turnos efetivamente encerrados (`app/ponto/motor_calculo_v2.py:3061-3084`, `app/ponto/services/fechamento.py:1158-1163`).
-- A hipótese principal é a última lavra ocorrer antes ou depois do encerramento/expiração do turno. Cada passada usa seu próprio relógio (`app/ponto/services/fechamento.py:859,493-508`, `app/ponto/turnos.py:2066-2096`). O mesmo filtro já existia em A, conforme x_4. A concorrência também permite mudança de fatos entre as leituras (`app/ponto/registro_batida.py:250-258`). A corrida concreta permanece [nao verificado].
-- As duas diferenças podem representar um dia gravado nas versões motor e oráculo, ambas com a mesma lista de furos (`app/ponto/services/fechamento.py:1496,1553`). O comparador de x_3 conta campos por chave incluindo versão, confrontando todas as rodadas com A1, inclusive A4. Datas, versões, rodada divergente e valores não foram publicados [nao verificado].
-- O x_2 não apresenta diferença nas rubricas monetárias. A próxima lavra bem-sucedida recria as linhas e seus booleanos (`app/ponto/services/dia_pago.py:364-382`). A competência entregue pode impedir nova lavra (`app/ponto/services/fechamento.py:1130-1149`). A correção efetiva posterior é [nao verificado].
-
-## 29/12 17:01 · sessao 0e017f97e00a · - · - · origem=Ronald (tmux)
-
-- A mudança principal é a aquisição de uma trava de Empresa durante as duas etapas ordinárias do consumidor. A travava Colaborador. D usa `_colaborador_do_evento_travado`, tomando Empresa antes de Colaborador e conservando ambas durante as operações. Confiança alta no mecanismo, participação efetiva na demora [não verificado]. `app/chamados/reconciliador.py:1745-1754`, `app/ponto/services/fechamento.py:2528-2544`, `app/folha/export.py:655-674`.
-
-- A disputa pela Empresa alcança colaboradores distintos, tanto no fechamento mensal síncrono quanto no julgamento de célula da batida. `app/ponto/services/fechamento.py:2436-2463`, `app/ponto/services/cartorio.py:1063-1099`, `app/ponto/signals.py:100-117`.
-
-- Mesmo desligado, D prioriza obrigações financeiras, consulta pedidos entre grupos ordinários, procura recuperações por lote e atualiza o corte temporal. REGEN também muda para Empresa→Colaborador→Evento. `app/chamados/reconciliador.py:1680-1723,1780-1812`.
-
-- x2 chama o consumidor sem prazo explícito, dispensando polling no vazio. Ainda há concorrência distinta devido às mudanças acima. `app/chamados/management/commands/consumir_eventos_celula.py:31`, `app/chamados/reconciliador.py:1681-1706`.
-
-- Reverter isoladamente as duas transações de `1747` e `1752` permite testar a hipótese. A cura requer preservar Empresa→Colaborador nas operações que dependem da guarda financeira. Sem isso, o cartório pode adiar lavra e o mensal recusar por ordem de travas. `app/ponto/services/cartorio.py:2453-2463`, `app/ponto/services/fechamento.py:1133-1150`, `app/ponto/portas/he.py:160-176`. Segurança da reversão [não verificado].
-
-_8483 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8485 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
