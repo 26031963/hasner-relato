@@ -1,7 +1,60 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 04:25** · publicado em **29/12/2026 04:28** (UTC-3)
+> Ultima resposta processada: **29/12/2026 04:33** · publicado em **29/12/2026 04:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 04:33 · sessao 3681c5168fa9 · ESMERIL-V2 · leitura · origem=Code
+
+RESUMO: achado | altas 8, médias 15, baixas 1, fora do teto 0 | proximo: eixo 8, infra e staging | onde: scripts/backup_all.sh:5
+
+Eixo 7 — LOGS E OBSERVABILIDADE. Leitura autorizada pelo aval registrado em `app/docs/CORTES.md:3662`, conforme o escopo de `CLAUDE.md:31`.
+
+## ACHADOS
+
+| Nº | Gravidade | arquivo:linha | O que é | O que se ganha | Dona |
+|---:|---|---|---|---|---|
+| 1 | Alta | `scripts/backup_all.sh:5` | Falha na consulta dos schemas pode ser mascarada pelo sucesso do `tr`, produzindo backup vazio com exit 0. O vigia aceita esse resultado (`bin/cron_run.sh:22`). | Saber imediatamente quando nenhum backup foi produzido. | sem dona |
+| 2 | Alta | `app/holerite/urls.py:51` | O token que autoriza baixar um holerite sem sessão integra a URL gravada pelo access log (`app/gunicorn.conf.py:48`). O selo confirma a autorização pelo token (`app/holerite/tests/test_selo_link_temporario.py:61`). | Impedir acesso ao documento mediante credencial recuperada do log. | sem dona |
+| 3 | Alta | `app/api/views.py:2657` | A telemetria de câmera registra CPF integral e texto recebido do cliente em WARNING. A rota está registrada em `app/api/urls.py:102`. | Investigar falhas de câmera preservando os dados pessoais. | sem dona |
+| 4 | Alta | `app/ponto/management/commands/processar_alertas_turno.py:243` | Crons gravam nomes associados a batidas, geofence e férias, também em `app/ponto/management/commands/detectar_ausencias.py:451`, `app/ponto/management/commands/reconciliar_geofence.py:37`, `app/ponto/management/commands/detectar_cluster_espurio.py:87` e `app/ferias/management/commands/alertar_ferias_vencendo.py:87`. A persistência está em `app/config/crons.py:2045`. | Reduzir a exposição de dados pessoais nos logs operacionais. | sem dona |
+| 5 | Alta | `app/chamados/push_utils.py:54` | Falhas de WebPush registram o username, que pode ser o CPF cadastrado como login (`app/colaboradores/views.py:1421`). | Diagnosticar falhas de entrega mediante identificador interno. | sem dona |
+| 6 | Alta | `app/chamados/fcm_utils.py:95` | O campo chamado hash contém os primeiros caracteres do token FCM original; o mesmo ocorre em `:44` e `:104`. | Preservar a identificação técnica do dispositivo sem expor parte da credencial. | sem dona |
+| 7 | Alta | `app/core/esteira_vigia.py:755` | Senha do banco de teste passada no argv do Docker, também em `bin/db_teste.sh:55`. Contraria L-076 (`app/docs/LEIS.md:105`), cujo selo possui cobertura parcial (`bin/tests/test_segredo_fora_do_argv.sh:23`). | Eliminar a exposição pela listagem de processos. | SEGREDO-ARGV-VIGIA (`app/docs/BACKLOG.md:2175`); SEGREDO-ARGV-RESIDUO (`:2825`) |
+| 8 | Alta | `app/chamados/services/materializacao.py:602` | A resposta original do colaborador entra no contexto do log de divergência. Existe filtragem específica para a reconstrução da Resolver (`app/chamados/management/commands/reconstruir_lista_resolver.py:16`). | Preservar a privacidade das respostas nos demais caminhos. | PERGUNTA-VIVA-LOGA-PREVISTO-COMO-FALHA (`app/docs/BACKLOG.md:1156`) |
+| 9 | Média | `app/ponto/portas/celula.py:466` | A regeneração de células pode prosseguir quando a auditoria falha, pois `evento_kw` utiliza a modalidade best-effort (`app/core/observ.py:156`). | Garantir a trilha do ato que alterou a escala, conforme L-007. | CELULA-TRILHA-QUE-FALHA-ENGOLIDA (`app/docs/BACKLOG.md:2995`) |
+| 10 | Média | `app/core/views_usuarios.py:231` | Vincular ou desvincular setor registra somente a ação posterior e permite concluir a alteração mesmo se a auditoria falhar (`app/core/auditoria.py:19`). Viola a completude exigida pela L-007 (`app/docs/LEIS.md:65`). | Reconstruir integralmente alterações de permissões. | sem dona |
+| 11 | Média | `app/core/management/commands/health_crawl.py:64` | O crawler contabiliza erros HTTP e exceções, imprime o resumo e termina normalmente, inclusive quando encontrou falhas. O cron está declarado em `app/config/crons.py:466`. | Fazer o vigia reconhecer falhas detectadas pelo próprio crawler. | sem dona |
+| 12 | Média | `app/core/services/crons_quebrados.py:31` | Arquivo do placar ausente ou ilegível resulta em zero crons quebrados, comportamento explicitamente aceito pelo selo `app/core/tests/test_crons_quebrados.py:51`. | Distinguir ausência de falhas de ausência de medição. | sem dona |
+| 13 | Média | `app/core/management/commands/pipeline_placar.py:124` | A ausência de corridas de um cron recorrente só é acusada após seu último horário diário, acrescido da tolerância. O pipeline está agendado às 08:40 (`app/config/crons.py:826`). | Detectar interrupções durante o próprio dia. | sem dona |
+| 14 | Média | `bin/placar_code.sh:37` | Falha na execução de `crons.sh check` sem saída em formato de diff pode resultar em zero divergências, inclusive quando o render falha (`bin/crons.sh:18`). | Evitar resultado verde para uma conferência que não aconteceu. | sem dona |
+| 15 | Média | `bin/vigia_logins.sh:43` | A falha na obtenção dos logs é neutralizada por `\|\| true`, podendo virar zero aparelhos e saída bem-sucedida. O selo cobre a entrada vazia (`bin/tests/test_vigia_logins.sh:38`). | Detectar quando o instrumento de vigilância ficou cego. | sem dona |
+| 16 | Média | `bin/placar_code.sh:442` | A medição de latência da Central devolve p95 zero quando não há amostras, inclusive quando a fonte dos logs falha (`:428`). | Distinguir tela rápida de tela não medida. | sem dona |
+| 17 | Média | `app/config/settings/saas.py:138` | Os arquivos de erros e de ponto usam rotação individual por processo, embora existam múltiplos workers (`app/gunicorn.conf.py:18`, `app/gunicorn.core.conf.py:2`). A rotação dos access logs já evita essa classe de concorrência (`app/core/management/commands/rotacionar_access_log.py:7`). | Preservar a sequência dos registros durante a rotação. | sem dona |
+| 18 | Média | `bin/cron_run.sh:13` | O placar cresce por acréscimo de linhas e seu leitor percorre o arquivo completo (`app/core/management/commands/pipeline_placar.py:67`). A retenção encontrada trata logs de suite (`bin/retencao_disco.py:23`). Corte específico do placar [nao verificado]. | Limitar o crescimento do armazenamento e o custo da consulta. | sem dona |
+| 19 | Média | `mensageria/nucleo/management/commands/enviar_outbox.py:25` | O envio trata tentativas e falhas individuais, mas sua saída final informa somente quantas mensagens foram enviadas. O selo cobre tentativas (`mensageria/nucleo/tests/test_enviar_outbox.py:47`), sem medir a idade da fila parada. | Detectar acúmulo de notificações antes de reclamações. | sem dona |
+| 20 | Média | `app/core/middleware.py:111` | O access log identifica pessoa e cliente, mas não possui identificador único da requisição. A auditoria e a chamada à mensageria também não o propagam (`app/core/observ.py:138`, `mensageria/nucleo/core_client.py:83`). | Seguir um ato entre HTTP, banco e mensageria. | sem dona |
+| 21 | Média | `app/core/views_config.py:605` | A tela de saúde engole a exceção da consulta de migrations e exibe apenas N/A. | Preservar a causa da falha apresentada na própria tela de diagnóstico. | sem dona |
+| 22 | Média | `app/core/esteira_vigia.py:941` | O vigia captura e descarta o resultado do comando que publica a Pauta de alarme. O relato é escrito mesmo quando essa publicação falha (`:1637`). | Confirmar que o aviso chegou ao canal previsto. | sem dona |
+| 23 | Média | `app/core/services/crons_quebrados.py:17` | O RC 2 do vigia de cluster fica fora do contador de quebras, e o pipeline também o exclui da lista de alarmes (`app/core/management/commands/pipeline_placar.py:145`). O selo explicita essa exclusão (`app/chamados/tests/test_contract_crons.py:204`). | Tornar visível a pendência de batidas detectada pelo vigia. | O169-RC2-ENGOLIDO (`app/docs/BACKLOG.md:2800`) |
+| 24 | Baixa | `app/chamados/services/materializacao.py:599` | Uma divergência esperada entre marcos gera exceção sintética em nível ERROR. A reconstrução da Resolver já agrega essas ocorrências, com selo em `app/chamados/tests/test_avisos_resolver.py:425`. | Reduzir ruído e preservar a atenção às exceções reais. | PERGUNTA-VIVA-LOGA-PREVISTO-COMO-FALHA (`app/docs/BACKLOG.md:1156`) |
+
+## PARA ADR
+
+- **Sentry desativado deliberadamente.** Registrar a escolha dos arquivos rotativos e do console como meios de observabilidade (`app/config/settings/saas.py:117`).
+- **Nome da pessoa no PDF do holerite.** Escolha expressa para identificação do documento compartilhado e protegida por selo (`app/holerite/views.py:1305`, `app/holerite/tests/test_selo_ver_compartilhar.py:67`).
+- **Retenção dos access logs por sete dias.** Prazo deliberado com rotação centralizada (`app/core/management/commands/rotacionar_access_log.py:31`).
+- **Healthcheck como smoke do roteamento.** O `/health/` confirma schema e host; convém documentar a extensão dessa garantia (`app/core/views.py:1294`).
+- **Vigia de login por IP.** O instrumento usa endereço de rede como aproximação de aparelho (`bin/vigia_logins_conta.py:20`). Registrar a limitação dessa medida.
+
+## NÃO LIDO
+
+- **Produção:** logs efetivamente gravados, alertas recebidos, última execução válida do backup, frequência do ruído, latências e incidentes reais. O anexo não contém essas medições. [nao verificado]
+- **Capacidade do banco:** existe medição de ocupação do disco do PostgreSQL em `bin/disco_estado.py:87`. Ocupação atual, conexões, crescimento e antecedência dos avisos [nao verificado].
+- **Retenção legal:** prazo aplicável aos registros de auditoria, documentos e backups. O backup possui retenção configurada de 14 dias (`scripts/backup_tenant.sh:4`). Suficiência jurídica e retenção adicional [nao verificado].
+- **Cobertura integral:** demais comandos de cron, escritores de auditoria, arquivos de configuração do host e implementações de vigia fora dos trechos examinados. Fora do alcance desta leitura enxuta. [nao verificado]
+- **Execução dos selos:** conferência estática feita na cópia. Resultado de execução [nao verificado].
+
+Nenhuma correção, instalação ou criação de arquivo foi realizada. O próximo eixo permanece **infra e staging**, conforme o escopo do aval (`app/docs/CORTES.md:3662`).
 
 ## 29/12 04:25 · sessao b497b379e5ab · ESMERIL-V2 · leitura · origem=Code
 
@@ -917,15 +970,4 @@ Sintaxe dos três arquivos e `git diff --check` conferidos. RED, GREEN, execuç�
 
 Diff entregue na cópia, sem commit. [nao verificado]
 
-## 29/12 04:05 · sessao 9c126e4debdb · - · - · origem=Ronald (tmux)
-
-- A conta deve ficar em serviço isolado, com chamada apenas pelo fragmento ADMIN e pelo quadro. A ficha é compartilhada com o copiloto. `app/colaboradores/services/ficha.py:99,267-283`
-- A abertura do calendário já tem permissão, contexto `na_gaveta` e template único. `app/colaboradores/views.py:2244-2260,2280-2300`
-- As setas estão em `app/templates/colaboradores/calendario_partial.html:45-67`. Carregamento posterior com `hx-include="unset"`, alvo próprio e link normal `hx-boost="false"`. A existência de formulário ancestral com `hx-include` neste fluxo está [nao verificado].
-- A trava atual da Resolver é `_exige_acesso`, `app/chamados/views_resolver.py:40-43`. O escopo de pessoa está em `app/colaboradores/mixins.py:238-265`; o endereço atual da gaveta busca pessoa sem esse filtro. `app/chamados/views_resolver.py:334-341`
-- A autorização individual `tem_acao` mora em `app/colaboradores/mixins.py:322-335`. O caminho solicitado `app/core/escopo.py` não foi encontrado.
-- Preserve teto de 55 consultas no calendário e nenhuma consulta adicional dependente dos 56 dias na abertura. `app/core/tests/test_selo_performance.py:260,439-493`
-- Smoke de navegador nas duas cascas, em página e drawer, já tem modelo. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:32,581,723-786`
-- PDF, aplicativo e espelho do colaborador usam portas distintas do calendário administrativo. `app/relatorios/pdf_espelho.py:176-180`, `app/api/views.py:1332-1346`, `app/ponto/views.py:116-128,213-214`.
-
-_8288 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8289 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
