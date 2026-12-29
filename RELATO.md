@@ -27862,3 +27862,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:15 colhido ESCOPO-POR-BASE r_c30b/r.rc (00:14 rc=1): os dois módulos que tinham caído estão verdes e 6 de 7 defeitos foram pegos; escapou o k5, fechar a cobertura sem trilha. O serviço grava a trilha, faltava o teste cobrar: test_q5 ganhou a cobrança nas três saídas, e as peças 2, 3 e 4 viraram 8a088f28d, 9b6bc2f50 e 031922002. Produto igual
 - 00:15 colhido ESCOPO-POR-BASE volta_c30/r.rc (00:14 rc=75): não rodou, rearmada
 - 00:15 colhido ESCOPO-POR-BASE c30/host/r.rc (00:14 rc=2): não rodou, rearmada
+- 00:21 DESPACHO TXT-RESCISAO-DOMINIO: a leitura das decisões revogadas pela porta (construtor_v6) -> Codex | prova, suíte inteira e releitura dos três casos -> pista e Codex | leitura final -> opus
+- 00:21 TXT-RESCISAO-DOMINIO junta ao topo do comboio das contas em 3516cc769; a migration da data de início da rescisão virou 0063, depois das três das contas, sem conflito no grafo
+- 00:21 AUSENCIA-UMA-VIGENTE e FOLHA-GESTAO-ETAPA-3: as provas só pediam a pista 3, armadas quando a pista 2 estava fora; relançadas para as duas. A suíte das contas ganhou a próxima vaga da pista 3, à frente da DATA-DIGITADA e da F3
+- 00:21 colhido ESCOPO-POR-BASE r_c30c/r.rc (00:17 rc=0): o defeito k5 agora cai pelo test_q5; 7 de 7 com a r_c30b
+- 00:21 colhido ESCOPO-POR-BASE depois_c28/r.rc (00:17 rc=0): produção depois do pouso: 27 contas, 8 ganhos e 88 perdas, Atividades iguais em 14 dias, 5xx zero nas três cascas, pendentes de 699 para 122
