@@ -19853,6 +19853,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 03:03:31 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:8cadc477c6 (742 car., na trilha privada)
+
 **29/12 02:39:46 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3d0e3e5bb6 (359 car., na trilha privada)
 
 **29/12 02:07:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:37a4bf321a (1300 car., na trilha privada)
@@ -28034,3 +28036,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:54 colhido ESCOPO-POR-BASE construtor_tc5/r.rc (02:50 rc=0): lote 5 da conta de campo com o produto em 80 de 90; os testes passaram do teto (300 de 150), volta só para encolher os testes em construtor_tc5b
 - 02:55 colhido ESCOPO-POR-BASE construtor_t1f/r.rc (02:55 rc=0): volta da tela, 5 linhas de produto e 55 de teste, gravada em 636221c5f
 - 02:59 colhido AUSENCIA-UMA-VIGENTE verif_5/r.rc (02:58 rc=0): a releitura bloqueia 3, os três da mesma classe dos anteriores; a volta única do corte já foi gasta; vai ao Codex decidir pela lei entre reduzir e encerrar
+- 03:00 DESPACHO AUSENCIA-UMA-VIGENTE: laco_v5 (mesma classe? reduzir ou encerrar) -> Codex leitura; conta em produção pela sessão, só lendo: 0 dias da 12 e da 01/2027 nos três casos da releitura
+- 03:00 LACO disparado em AUSENCIA-UMA-VIGENTE por CLASSE (verif_4 e verif_5): sem construtor até a decisão
+- 03:04 colhido FOLGA-NO-RESOLVER-DIA r_4/r.rc (03:03 rc=1): um motivo só, a junção: a função mudou de nome na folga e a volta da falta com abono ganhou um uso novo com o nome velho; acerto de nome na junção
+- 03:05 colhido AUSENCIA-UMA-VIGENTE laco_v5/r.rc (03:05 rc=0): consulta do laço lida; a decisão entra na linha seguinte

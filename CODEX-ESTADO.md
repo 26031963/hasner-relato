@@ -1,7 +1,50 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 02:58** · publicado em **29/12/2026 02:58** (UTC-3)
+> Ultima resposta processada: **29/12/2026 03:05** · publicado em **29/12/2026 03:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 03:05 · sessao 002b6869f8a1 · AUSENCIA-UMA-VIGENTE · leitura · origem=Code
+
+RESUMO: classe mesma | sobe reduzida | pergunta de lei 0 | onde: CLAUDE.md:230
+
+### 1. Mesma classe?
+
+- **B1 — Sim.** x_2: «Cartão livre ainda tem duas contas». x_3: «Cartão livre perde a multiplicidade». Ambos divergem da fonte financeira no cartão livre. `app/relatorios/cartao_pela_celula.py:439-447`.
+- **B2 — Sim.** x_2: «O rateio financeiro e a palavra do dia divergem». x_3: «A palavra do dia ainda pode omitir desconto». `app/ponto/services/dia_decidido.py:485-558`.
+- **B3 — Sim.** x_2: «Vigência por empresa incompleta». x_3: «A exceção por empresa depende de preenchimento externo». `app/folha/export.py:126-136`.
+
+### 2. Confronto com o código no ar
+
+- **B1:** antes da obra, o motor contava três dias e o TXT quatro parcelas. A volta introduziu o `set`, reproduzindo a divergência anterior. Há regressão da volta quando havia abono e a primeira versão preservava a multiplicidade. Enquadra-se na divergência entre tela e folha. A sonda registra 0 pessoas e 0 minutos no caso de duas faltas em 12 e 01. Outros descontos sobrepostos e furos sem falta aprovada [nao verificado]. `app/ponto/motor_calculo_v2.py:3038`, `app/folha/export.py:265`, `app/relatorios/cartao_pela_celula.py:445`, x_4, x_6:47.
+- **B2:** no ar, a palavra lê exclusivamente a ausência vencedora. Na reprodução, informa 8h quando a folha desconta 16h. Com declaração parcial vencedora, também omite a falta. Ambas são divergências preexistentes, sem regressão nesses casos específicos. Pessoas e minutos em 12 e 01: zero conforme x_6. `app/ponto/services/dia_decidido.py:485-558`, `app/folha/export.py:200`.
+- **B2, efeito adicional comprovado:** a volta corrigiu o rateio da palavra sem condicionar a vigência. Em 12, são 3 pessoas, 8 dias e 3.900 minutos descontáveis. Em 11, são 5 pessoas, 15 dias e 7.340 minutos descontáveis cujas palavras também seriam alteradas. Esta última alteração contraria o item (5) do corte. `app/ponto/services/dia_decidido.py:555-557`, x_6:4-21,25-34.
+- **B3:** no ar, a falta continua descontando independentemente do momento da entrega. A obra introduz o risco de alterar a conta da competência previamente entregue. A volta oferece a exceção necessária, inicialmente vazia. Em 12 e 01, sete empresas consultadas em cada competência, zero entregues. `app/folha/export.py:126-158,720`, x_5, x_6:23-46.
+
+### 3. DECIDIDO PELA LEI — redução de escopo | contestável
+
+«Estourado o teto, decide so entre reduzir ao que cabe no teto ou encerrar» e «Lista ao DP [...] aviso simples [...] cabendo, e isso». Abaixo de dez pessoas, sem dinheiro errado exportado naquela classe, aplica-se a saída simples, respeitando os bloqueios. `CLAUDE.md:232-253,268-281`, `app/docs/CORTES.md:918,1088`.
+
+- **B1 — retirar a alteração dos totais do cartão livre.** Preservar a fonte financeira na competência e na lavratura parcial. Retirar a generalização por `alcancados`, `so_motor`, a deduplicação e o acréscimo da palavra histórica. Redução líquida estimada de **13 linhas de produto e 6 de teste**. A multiplicidade no cartão livre fica na lista. `app/relatorios/cartao_pela_celula.py:439-453`, `app/ponto/services/espelho.py:1397-1400`, `app/folha/tests/test_falta_coberta_por_abono.py:171-185`.
+- **B2 — retirar a correção global da palavra rateada.** São **3 linhas de produto e 2 de teste**. Preserva-se o rateio financeiro. A palavra dos registros de vários dias permanece como dívida anterior, inclusive os oito dias medidos em 12 sem abono vencedor. `app/ponto/services/dia_decidido.py:555-557`, `app/folha/tests/test_falta_coberta_por_abono.py:117-118`, x_6:25-34.
+- **B3 — manter a exceção por empresa.** Zero linhas retiradas. O preenchimento no ato do pouso é cumprimento do item (5) do corte. A guarda e o horizonte já existem no produto. `app/folha/export.py:126-136`, x_1:9.
+- **Saldo da redução:** 16 linhas de produto e 8 de teste retiradas. A prova da versão reduzida [nao verificado]. [nao verificado]
+- **Dinheiro:** permanece a correção financeira dos dois dias da 12, **440 + 660 = 1.100 minutos**, condicionada às provas do corte. Encerrar a obra deixa esses descontos para tratamento humano. O valor em reais [nao verificado]. `app/folha/export.py:148-158,200-203,228-234`, x_6:30-31.
+- Nenhum novo aval necessário para decidir a redução. A lei escrita responde. `CLAUDE.md:198-205,232-236`.
+
+### 4. Portão no pouso e destino da lista [nao verificado]
+
+- Repetir a sonda existente pelas funções reais de cobertura, rateio, palavra e entrega. Conferir multiplicidade, abono parcial, falta de vários dias, os dois dias integrais e todas as empresas. `app/ponto/turnos.py:2817-2834,2872`, `app/folha/export.py:95,200,720`.
+- Empresa que entregou antes do pouso entra em `HORIZONTE_FALTA_COBERTA_POR_EMPRESA` com `2027-01`. O código oferece a exceção. O preenchimento é obrigação da sessão pelo corte, cuja execução está [nao verificado]. `app/folha/export.py:127-136`, x_1:9.
+- **Parar:** pessoa nova na lista da 12, alteração adicional na 12 conforme o corte, divergência introduzida pela obra, retirada de falta sem abono integral ou alteração histórica/entregue. `x_1_corte.txt:11-16`, `CLAUDE.md:166-170`.
+- A sobra estrutural de B1/B2 entra na lista do ESMERIL, com aviso ao DP pelos casos medidos. B3 pertence à sessão de pouso. `CLAUDE.md:172-174,250-253`. [nao verificado]
+
+### 5. Filas dos laudos
+
+- **Fila 5, de ambos — segura o pouso.** Medida na sombra, conferência da sonda, relavratura seletiva, fotografia e reversão são entregas expressas do corte. Realização [nao verificado]. `x_1_corte.txt:11-16`, `CLAUDE.md:167-168`. [nao verificado]
+- **Fila 1 — segura se faltar prova obrigatória.** F1 reproduz falta de 440 minutos seguida de folga, em data diferente da origem. A reprodução literal permanece [nao verificado]. Os demais reforços de prova ficam na lista, respeitado o PRONTO. `app/folha/tests/test_falta_coberta_por_abono.py:22,53-95`, `x_1_corte.txt:16`.
+- **Filas 2, 3 e 4 — lista.** Alertas antigos, desempenho e concordância da gaveta ainda carecem de medida. Violação concreta do corte nesses itens [nao verificado]. `app/inteligencia/management/commands/gerar_alertas.py:22`, `app/relatorios/cartao_pela_celula.py:447`, `app/chamados/services/resolver.py:356`.
+
+A redução segue para leitura final. Se os bloqueios obrigatórios permanecerem, encerra-se pelo teto consumido. `CLAUDE.md:166-170,277-283`.
 
 ## 29/12 02:58 · sessao 1aa5c03ae597 · AUSENCIA-UMA-VIGENTE · verificador · origem=Code
 
@@ -850,72 +893,4 @@ RESUMO: vermelho | divergencias 1 | observacoes 4 | proximo: completar o rito da
 - Não encontrei escrita explícita superior a 256 MB. Há arquivos temporários e perfis de navegador de tamanho variável. O pico acumulado só pelo código está [nao verificado]. app/config/settings/ci.py:25-29; app/core/tests/test_smoke_chromium.py:165-177.
 - O selo simula o Docker e o retorno vermelho. Ele não mede ocupação real da pasta. bin/tests/test_pista_admissao.sh:83-106.
 
-## 29/12 02:00 · sessao 3db4745cd860 · ESCOPO-POR-BASE · construtor · origem=Code
-
-RESUMO: verde | produto 117 de 120, teste 75 de 75 | proximo: sessão executar RED-CERTO e abrir lotes 2 e 3 | onde: app/colaboradores/migrations/0063_conta_campo.py:90
-
-## Decisões
-
-| Decisão | Implementação |
-|---|---|
-| D-1 | Espécie obrigatória, com default interna. `app/colaboradores/models.py:680` |
-| D-2 | Unicidade do titular por conta preservada. `app/colaboradores/models.py:689` |
-| D-3 | Unicidade por colaborador e espécie. `app/colaboradores/models.py:691` |
-| D-4 | CHECK de espécie válida e titular obrigatório para Campo. `app/colaboradores/models.py:693` |
-| D-5 | Gatilho de correspondência da ligação, com mensagem contratada e SQLSTATE 23514. `app/colaboradores/migrations/0063_conta_campo.py:6` |
-| D-6 | Conferência inversa, inclusive dos períodos encerrados. `app/colaboradores/migrations/0063_conta_campo.py:28` |
-| D-7 | Trava compartilhada em `auth_user`, por PK crescente. `app/colaboradores/migrations/0063_conta_campo.py:14,41` |
-| D-8 | Preenchimento inicial e recuperação da espécie na reida. `app/colaboradores/migrations/0063_conta_campo.py:96` |
-| D-9 | Fábrica corrigida nas 15 células afetadas. `app/colaboradores/migrations/0063_conta_campo.py:74` |
-| D-10 | Níveis atuais corrigidos nas mesmas células. `app/colaboradores/migrations/0063_conta_campo.py:79` |
-| D-11 | Fotografia persistente e suspensão exclusiva de `concessao_fixa` sob trava. `app/colaboradores/migrations/0063_conta_campo.py:61-81` |
-| D-12 | Incremento da revisão na ida e na volta. A recusa existente permanece em `app/colaboradores/services/contas_setores.py:524`. |
-| D-13 | Migration atômica e restauração da unicidade anterior na volta. `app/colaboradores/migrations/0063_conta_campo.py:83-113` |
-| D-14 | Prova dos pares posto/dono, incluindo posto solto. `app/colaboradores/tests/test_contas_setores_catalogo.py:427,435` |
-| D-15 | Fotografia dos usuários, grupos, permissões, associações e direitos internos. `app/colaboradores/tests/test_contas_setores_catalogo.py:435` |
-| D-16 | Cinco entradas da fábrica, classificação SUP e revisão inicial ajustadas. `app/colaboradores/tests/test_contas_setores_catalogo.py:39,92,174` |
-| D-17 | Percursos antigos incorporados ao teste da 0063 e cleanup R13 atualizado. `app/colaboradores/tests/test_contas_setores_catalogo.py:411`, `app/colaboradores/tests/test_contas_setores_migration.py:25` |
-| D-18 | Retirada de `busca` reservada à junção do lote 5. `app/colaboradores/tests/test_contas_setores_catalogo.py:299` |
-
-## RED-CERTO
-
-| RED | Defeito literal a plantar | Resultado esperado |
-|---|---|---|
-| R1 | `fields=['colaborador', 'especie']` → `fields=['colaborador']`; depois → `fields=['colaborador', 'especie', 'usuario']` | O primeiro mutante recusa duas espécies distintas. O segundo aceita duas iguais. `test_contas_setores_catalogo.py:72` |
-| R2 | Retirar a `UniqueConstraint` e usar exclusivamente `exists()` antes do INSERT. | Falha da prova concorrente, com duas conexões e espera observável. `test_contas_setores_catalogo.py:402` |
-| R3 | `NEW.especie <> especie_conta` → `FALSE`; separadamente, retirar a conferência inversa. | Aceitação indevida da espécie divergente ou da identidade CAMPO sobre histórico interno. `test_contas_setores_catalogo.py:79,86` |
-| R4 | Inserir `PostoSupervisor.objects.filter(ativo=True).update(ativo=False)` na migration mutante. | Divergência dos pares posto/dono. `test_contas_setores_catalogo.py:435,479` |
-| R5 | Restaurar `nivel_atual = nivel_fabrica`; retirar o incremento da revisão na ida; omitir `ENABLE TRIGGER concessao_fixa`. | Divergência dos níveis, revisão ou aceitação de alteração da fábrica, respectivamente. `test_contas_setores_catalogo.py:473-484` |
-| R6 | Omitir a recriação da unicidade anterior na volta. | Reversão indevidamente aceita com duas ligações vivas. `test_contas_setores_catalogo.py:487-491` |
-| R7 | Acrescentar `Group.permissions.through.objects.all().delete()` à migration mutante. | Divergência da fotografia dos direitos internos. `test_contas_setores_catalogo.py:435,479` |
-
-Execução dos REDs e morte dos mutantes **[nao verificado]**.
-
-## Contagem
-
-| Arquivo | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| `app/colaboradores/models.py` | 4 | — |
-| `app/colaboradores/migrations/0063_conta_campo.py` | 113 | — |
-| `app/colaboradores/tests/test_contas_setores_catalogo.py` | — | 74 |
-| `app/colaboradores/tests/test_contas_setores_migration.py` | — | 1 |
-| **Total** | **117/120** | **75/75** |
-
-Conferidas a sintaxe por AST, a contagem das inclusões e a ausência de apontamentos em `git diff --check`, nos quatro arquivos acima.
-
-## Encaixe dos lotes seguintes
-
-- **Lote 2:** escritores da ligação, disponibilidade por espécie, concessões e desligamento. `app/colaboradores/services/estrutura.py:429`, `app/colaboradores/services/contas_setores.py:303,446,514`, `app/colaboradores/services/desligamento.py:187`.
-- **Lote 3:** direito `gestao_campo` e portas da conta Campo. `app/colaboradores/mixins.py:334`, `app/api/login_helpers.py:88`.
-- **Lote 4:** quadro e comparação da fábrica, inclusive os selos ainda baseados no catálogo anterior. `app/core/views_contas_setores.py:304`, `app/core/tests/test_contas_setores_sombra.py:227,266,294,445`.
-- **Lote 5:** quadro de supervisores, destinos e retirada da busca. `app/core/views_supervisao_campo.py:69,150`, `app/colaboradores/tests/test_contas_setores_catalogo.py:299`.
-
-O antigo R7 foi ampliado e renomeado para `test_0063_ida_volta_ida`, conservando seus percursos anteriores. `app/colaboradores/tests/test_contas_setores_catalogo.py:411-491`
-
-A invalidação do Desfazer é coberta pelo incremento da revisão. A recusa direta de uma fotografia auditada e a prova isolada do DELETE da identidade CAMPO ficam **[nao verificado]**.
-
-Suíte, migration executada, concorrência real, mutantes e sonda de pouso **[nao verificado]**, a cargo da sessão. [nao verificado]
-
-**Perguntas de lei:** 0.
-
-_8230 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8231 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
