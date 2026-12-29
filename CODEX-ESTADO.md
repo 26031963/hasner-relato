@@ -1,7 +1,50 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 02:00** · publicado em **29/12/2026 02:00** (UTC-3)
+> Ultima resposta processada: **29/12/2026 02:03** · publicado em **29/12/2026 02:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 02:03 · sessao cdaac8d62d8b · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | observacoes 4 | proximo: completar o rito da prova e liberar a lista | onde: CLAUDE.md:175-176
+
+**DIVERGENCIA**
+
+1. O plano enumera bateria, verificador, opus e pouso. A lei exige “suite verde antes de todo pouso”, sem dispensa neste aval. Acrescentar “suíte inteira verde antes da leitura final”. CLAUDE.md:175-176; .claude/skills/cura-e-selos/SKILL.md:49-51.
+
+**OBSERVACAO**
+
+- Marcar as duas paradas como RESPONDIDA está liberado. Manter os seis botões e encaminhar os casos ao DP respeita o corte. CLAUDE.md:191; x_1_aval.txt:5-10.
+- A consulta única para completar a lista cabe no pedido de identificar a competência de cada caso. Não autoriza escrita em produção. x_1_aval.txt:5,9.
+- O limite de 256 MB cabe na volta existente. Preservar o RED, o teto de linhas, o limite de 6 GB e o pouso próprio. app/docs/CORTES.md:3409-3417.
+- A comparação exige duas provas antes da instalação e duas depois, repetição se variarem mais de 15%, memória livre da pista 3 se aprovada e AVISO com o resultado. app/docs/CORTES.md:3411-3418.
+
+**NAO VERIFICADO**
+
+- Os cortes de 29/12, as duas paradas recentes e os acréscimos à fila da F5 constam dos anexos. Sua presença na árvore viva está [nao verificado].
+- Dia, pessoa, competência, situação atual e desconto efetivo de cada um dos dez casos [nao verificado].
+
+**3. Destino dos botões**
+
+- **17:** a cura dos dois cliques já pertence à F5. A conferência de fila viva no individual é saldo novo: hoje só acontece na massa. app/docs/CORTES.md:2973; app/chamados/views_cobrar.py:70-105.
+- **Novos na fila:** 1–3, 9–13, 21, 23–25, 32 e 33. x_6_leitura_0140.md:18-50; app/docs/CORTES.md:2972-2978.
+- **18–20:** defeito anteriormente aceito e registrado para depois. Manter sem vez. app/docs/CORTES.md:2491-2493; app/docs/BACKLOG.md:3072.
+- **26–31:** manter sem alteração, registrando a decisão B. x_1_aval.txt:5; x_9_paradas_e_backlog.md:2.
+
+**4. Caso de origem**
+
+- Sim, os seis passam pela mesma porta de gravação, sem conferir novamente a oferta do dia. A saída antecipada propriamente dita entra pelos **28 e 31**. app/ponto/views.py:3633-3641; app/ponto/services/veredito_celula.py:522-647.
+- Os botões 27 e 30 gravam falta. Os 26 e 29 podem registrar o veredito humano mesmo com o dia completo. app/ponto/services/veredito_celula.py:244-247,546-551,621-629.
+- Continuam valendo as guardas de competência trancada, permissão, motivo e sobreposição. A oferta efetiva do botão naquele dia está [nao verificado]. app/ponto/services/veredito_celula.py:529-543; app/colaboradores/services/calendario.py:96-104.
+
+**5. Cancelamento pelo DP**
+
+- Competência entregue, por si só, não impede cancelar a ausência. A competência guardada preserva o fechamento gravado. app/ponto/views.py:2938-2964; app/ponto/services/fechamento.py:2169-2180; app/docs/LEIS.md:160.
+- Exige permissão `editar_ausencias`, estado admissível e ausência que não seja derivada de férias. Os tipos informados nos dez casos admitem essa porta. app/ponto/services/ausencia.py:1260-1299; app/ponto/views.py:2943-2953.
+
+**6. Pasta de 256 MB**
+
+- Não encontrei escrita explícita superior a 256 MB. Há arquivos temporários e perfis de navegador de tamanho variável. O pico acumulado só pelo código está [nao verificado]. app/config/settings/ci.py:25-29; app/core/tests/test_smoke_chromium.py:165-177.
+- O selo simula o Docker e o retorno vermelho. Ele não mede ocupação real da pasta. bin/tests/test_pista_admissao.sh:83-106.
 
 ## 29/12 02:00 · sessao 3db4745cd860 · ESCOPO-POR-BASE · construtor · origem=Code
 
@@ -974,62 +1017,4 @@ AST dos três arquivos Python e balanceamento dos blocos dos dois templates conf
 
 A suíte, a compilação dos templates pelo Django e a igualdade integral da tela com a BASE seguem [nao verificado]. [nao verificado]
 
-## 29/12 01:34 · sessao 6710eea03e3a · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: achado | classe igual sim | decisao b | precisa do Ronald nao | onde: app/chamados/services/disputa_emissao.py:941
-
-**1. Contraexemplo confirmado por leitura.**
-
-- H12 contém o turno noturno fechado e o turno diurno seguinte aberto. A guarda antiga do classificador devolvia `False` diante da escala diurna. Portanto, vencido o horário da saída, o classificador acusava `orfao_14h`. `app/chamados/tests/test_guard_cross_meianoite.py:196-205`, `app/escala/servico_jornada.py:234-241,394-398,476-478`.
-- **Porta das entradas pendentes:** no código anterior, a acusação chegava ao gerador de perguntas. Agora `_classificar_falta` cala o dia porque encontrou o turno fechado da véspera e a competência paga. Aqui está a regressão. `app/chamados/services/disputa_emissao.py:276-305,796-802,941`.
-- **Porta dos chamados órfãos:** a guarda antiga já calava o H12 pela coincidência das datas civis. A candidata troca essa retenção por `competencia_paga_na_virada` quando a competência está paga. Neste caminho, o H12 específico já era calado. `x_5_diff_produto.patch`, hunk de `_orfao_resolvido_cross_meianoite`; `app/chamados/services/disputa_emissao.py:824-851,915-919,1225-1226`.
-- **Retenção:** primeiro consulta `motivo_fora_da_fabrica`. Quando este libera o chamado, ainda existe a cerca adicional da linha 217, capaz de reter indevidamente uma cobrança que passaria pelo classificador anterior. `app/chamados/services/pergunta_no_app.py:197-219`.
-
-**2. Mesma classe? SIM.**
-
-- x_3: “A cerca da competência entregue ou paga fora cobre só uma das duas portas”. `x_3_leitura_que_reprovou.md:8`.
-- x_4: “a cerca cala cobrança que já nascia”. `x_4_leitura_de_agora.md:3`.
-
-Ambos denunciam o alcance incorreto da mesma cerca de competência. O primeiro por insuficiência, o segundo por excesso. O LACO por classe incide. `CLAUDE.md:222-228`.
-
-**3. É produção? Cabe em saída existente?**
-
-É defeito de produção da candidata. A troca de vínculo é legítima e o novo turno continua com saída faltante. `app/chamados/tests/test_guard_cross_meianoite.py:196-205`.
-
-A saída existente é a lista ao DP. A causa já possui dono administrativo e rótulo próprio. O toque administrativo também existe no produto. `app/chamados/services/pergunta_no_app.py:42`, `app/chamados/services/cobrar_dia.py:16-50`.
-
-Aplicam-se ENTRADA-DE-OBRA (1) e (3) e MENOS-E-MAIS. `CLAUDE.md:179-184,260-272`.
-
-**4. Quanto afeta?**
-
-- A medida anterior declarou 16 colaboradores, zero minutos, distribuídos em 6, 7 e 3 pelas competências 11, 12 e 01/2027. `x_1_COBRANCA-MAIS-UMA.txt:3`.
-- Para medir perguntas perdidas, a sessão precisa comparar `_classificar_falta` e `perguntar_entradas_pendentes`, além de `motivo_fora_da_fabrica` e `retencao`, entre produção e candidata na mesma sombra. `app/chamados/services/disputa_emissao.py:263-308,883-941`, `app/chamados/services/pergunta_no_app.py:185-219`.
-- A sonda H4 está ausente da cópia. Se ela compara apenas o classificador canônico ou a retenção dos chamados órfãos, perde o H12 pela porta das entradas pendentes. A cobertura efetiva e o número de pessoas afetadas estão [nao verificado].
-- A medida exigida pela lei ainda precisa distinguir ganhos e perdas de cobrança, por pessoa, dia e competência. `CLAUDE.md:250-269`.
-
-**5. DECIDIDO PELA LEI — opção (b), encerrar esta parte sem pouso e encaminhar os casos à lista do DP.** [nao verificado]
-
-- O teto de voltas está gasto. A lei permite redução comprovadamente dentro do teto ou encerramento pela saída existente. `CLAUDE.md:231-235,270-283`.
-- A redução da cerca teria de reproduzir o alcance da guarda anterior do classificador, incluindo a exigência de escala noturna do próprio dia. Corrigir apenas esse alcance deixaria aberta a emissão direta descrita abaixo. `app/escala/servico_jornada.py:234-241`, `app/api/views.py:645-666,775`.
-- O diff de `7e3b43a6f` contra o pai não está disponível. O consumo exato dos tetos de 15 linhas de produto e 60 de teste está [nao verificado].
-- RED necessário para a regressão: H12 com competência 12 paga ou entregue, após o término da jornada diurna, exigindo uma pergunta por `_pendentes_20`. A candidata devolve zero por leitura. `app/chamados/tests/test_guard_cross_meianoite.py:196-205`, `app/chamados/tests/test_hx_entradas_pendentes.py:16-23`, `app/chamados/services/disputa_emissao.py:941`.
-- A opção (a) exigiria comprovar a cura integral dentro do saldo. A opção (b) já está autorizada pela lei escrita, sem nova palavra para encerrar. `CLAUDE.md:197-207,277-283`.
-
-**6. As quatro linhas da fila de x_4.**
-
-- **Toque legado:** risco de bloqueio pelo aval. Um chamado vivo sem perguntas pode impedir nova emissão pelo cartório e, se retido como competência paga, fica fora do repasse manual. O teste R5 cobre o caminho da ata. O resultado completo para o legado está [nao verificado]. `app/ponto/services/cartorio.py:1985-1988,2079`, `app/chamados/services/cobrar_dia.py:39-46`, `app/chamados/tests/test_guard_cross_meianoite.py:366-371`.
-- **Consultas adicionais:** fila de custo. `app/chamados/services/disputa_emissao.py:799-802,941`.
-- **Cobertura dos sinais:** fila de qualidade dos testes. `app/chamados/tests/test_guard_cross_meianoite.py:37-55`.
-- **Emissão direta pela batida: bloqueio pelo Proibido de x_1.** A rota consulta o classificador canônico sem a cerca. `app/api/urls.py:67`, `app/api/views.py:399-407,645-666`.
-
-Há um contraexemplo pela batida retroativa. Turno 20/11 fechado às 07h de 21/11, nova entrada noturna às 19h de 21/11 e segunda entrada às 19h10, recebida após o término previsto. A API aceita batidas retroativas dentro de 48 horas e conserva o tipo compatível com o marco. `app/api/hora_do_aparelho.py:63,141-148`, `app/api/views.py:604-622,658-666`.
-
-A guarda antiga calava esse dia. A nova acusa o turno aberto concorrente. `app/escala/servico_jornada.py:258-267,476-478`, `x_5_diff_produto.patch`.
-
-A API chama `criar_ou_atualizar_disputa`, que executa `gerar_perguntas_disputa` **antes** da porta cercada das entradas pendentes. O gerador chega a `PerguntaDisputa.abrir`, cujo nascimento grava a pergunta sem consultar o juiz de competência paga. `app/api/views.py:775`, `app/chamados/services/disputa_emissao.py:771-777,473-480`, `app/chamados/models.py:3696-3709,4348-4357`.
-
-Pagamento externo e tranca são estados distintos. A tranca pode calar a pergunta na leitura, enquanto o pagamento externo sozinho não impede esse nascimento. `app/folha/services/competencia_paga.py:94-113`, `app/ponto/services/fechamento.py:1857-1863`, `app/chamados/juizes.py:1629`.
-
-O caminho permite cobrança nova proibida, por leitura. Sua reprodução executada e incidência na frota estão [nao verificado].
-
-_8211 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8212 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

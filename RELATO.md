@@ -19853,6 +19853,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 02:06:49 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:8afbfadc8b (46 car., na trilha privada)
+
+**29/12 02:04:47 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1a33ecb4ca (327 car., na trilha privada)
+
+**29/12 02:02:16 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e4b81bd383 (291 car., na trilha privada)
+
 **29/12 02:00:59 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:dbf3eb015b (238 car., na trilha privada)
 
 **29/12 01:50:31 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:57dcfc1432 (423 car., na trilha privada)
@@ -27974,3 +27980,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:52 colhido CENTRAL-DE-ACAO-LISTA-F5 conta_botoes/r.rc (01:49 rc=0): em 90 dias, 10 de 135 faltas e justificativas criadas pelos botões caíram em dia que já tinha entrada e saída; 3 são falta; a pergunta foi ao topo e o resto à fila da F5
 - 01:52 colhido DIA-FECHA-PELO-CADASTRO-2912-0145 r.rc (01:50 rc=0): conferência verde, 0 divergências, 8 observações, recibo gravado; a conta única entrou na sombra atrás do cron, e a consulta das quatro pessoas foi a produção, só leitura
 - 01:52 colhido PROVA-NA-MEMORIA mede_1/r.rc (01:50 rc=0): suíte inteira de 22.877 testes com o medidor ao lado; a pasta temporária chega a 94 MB e a memória com ela a 5,3 GB
+- 02:01 colhido ESCOPO-POR-BASE construtor_tc1/r.rc (02:00 rc=0): conta de campo, lote 1 de 5 pronto, 117 de 120 no produto e 75 de 75 no teste; em cópia, com os lotes 2 e 3 abertos em cima dele
+- 02:01 colhido DIA-DA-BATIDA-JUIZ-UNICO cadastro/quatro/r.rc (01:53 rc=0): item (5) respondido, as quatro pessoas aparecem no Cadastro x Realidade; vai no AVISO único
+- 02:01 DESPACHO DUAS-RESPOSTAS-2912-0205: conferência -> Codex | os 10 casos na lista do DP e a troca do número da pasta -> sessão, depois da conferência
+- 02:01 T2: os dois testes do quadro paravam por defeito do roteiro, que enviava o formulário antes de o htmx assumir a gaveta nova; acerto só de teste em cópia, prova pedida
+- 02:06 colhido ESCOPO-POR-BASE c30d/host/r.rc (02:02 rc=2): a suíte inteira do comboio de seis teve 1 vermelho em 23.177: a tela Folha acha elemento por posição (app/templates/folha/gestao.html:68 e 76), que a casa proíbe
+- 02:06 vermelho separa (COMBOIO-PELA-REGRA): senha, miolo, tela das contas e releitura da Resolver seguem no c30e, em 73d6cbac1, com suíte própria aberta; a Folha acerta as duas linhas e vai com o campo de data no comboio seguinte
+- 02:06 colhido AUSENCIA-UMA-VIGENTE r_6/r.rc (02:03 rc=1): 27 erros de um motivo só, dublê sem a função nova; acerto só de teste em fbbc2f3fd, prova r_7 pedida
+- 02:06 colhido DUAS-RESPOSTAS-2912-0205 r.rc (02:03 rc=1): a conferência só apontou que o meu resumo do rito da PROVA-NA-MEMORIA não dizia suíte inteira; corrigido e reconferindo; o item (1) está liberado e segue
