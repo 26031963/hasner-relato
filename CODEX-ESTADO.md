@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 08:07** · publicado em **29/12/2026 08:13** (UTC-3)
+> Ultima resposta processada: **29/12/2026 08:16** · publicado em **29/12/2026 08:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 08:16 · sessao 30807421c248 · FOLGA-NO-RESOLVER-DIA · construtor · origem=Code
+
+Cura entregue na cópia, dentro do teto. O Desfazer consulta `competencia_trancada` antes da escrita e recusa com “Competência 01/2027 trancada.”. `app/ponto/services/ausencia.py:1314-1324`.
+
+| Diff contra a BASE | Linhas somadas | Teto |
+|---|---:|---:|
+| Produto | 7 | 10 |
+| Teste | 20 | 20 | [nao verificado]
+
+**Cobertura escrita** em `app/ponto/tests/test_folga_no_resolver_dia.py`:
+
+- R1 — Tranca vigente, sem TXT e mensal aberto, preservando ausência e dia. Linhas 254-264.
+- R2 — Desfazer após reabertura. Linhas 270-272.
+- R3 — Cancelamento de tipo sem marca durante a tranca. Linhas 265-269.
+
+**Mutante RED-CERTO:** remover a consulta e a recusa das linhas 1321-1323 de `ausencia.py`, restaurando o import original. R1 deve falhar na exceção esperada na linha 261 do teste. [nao verificado]
+
+**Pendente de certificação:** RED, mutante, suíte e execução funcional [nao verificado]. Conforme D-5, nenhuma suíte ou compilação foi executada. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/services/ausencia.py:1321, testemunha=app/ponto/services/fechamento.py:1858, RED=R1, quem-mais-le=0, juizes novos=0, padrao=Single Source of Truth.
+
+## 29/12 08:14 · sessao 8df178e5c297 · ESMERIL-V2 · construtor · origem=Code
+
+RESUMO: diff entregue | proximo: RED e suíte nas duas imagens | onde: app/requirements.txt:20
+
+As cinco versões foram fixadas conforme D-1 e incluídas no teste de versões existente (`app/api/tests/test_bibliotecas_da_entrada.py:22`).
+
+**Teto cumprido**
+
+| Arquivo | Linhas somadas | Teto |
+|---|---:|---:|
+| `app/requirements.txt` | 8 | 10 |
+| Testes | 70 | 70 | [nao verificado]
+
+O arquivo novo foi contabilizado por `git diff --no-index`.
+
+**Mutantes para o RED-CERTO**
+
+- R1 — restaurar as versões da imagem 1 (`app/api/tests/test_bibliotecas_da_entrada.py:25`).
+- R2 — `_juntar_pdfs` devolver somente o primeiro pedaço (`app/holerite/motor.py:517`).
+- R3 — `_fatiar_pagina` devolver a página seguinte, circularmente (`app/holerite/motor.py:47`).
+- Arquivo torto — deixar escapar `RecursionError` (`app/holerite/tests/test_bibliotecas_do_pdf.py:51`).
+- Imagem — devolver PNG vazio em qualquer gerador (`app/holerite/tests/test_bibliotecas_do_pdf.py:55`).
+
+**Prova pendente:** resultados dos três PDFs tortos, RED, mutantes e suíte nas duas imagens [nao verificado]. Execução reservada à sessão conforme D-7. [nao verificado]
 
 ## 29/12 08:07 · sessao 0d36dd00dc0a · ESMERIL-V2 · construtor · origem=Code
 
@@ -536,75 +582,4 @@ RESUMO: verde | fila 4 | commit ca14dd811b8803bd3c5b0c36a3c72928df0096c1 | proxi
 
 Identidade Git independente, regeneração integral do mapa, suíte inteira e estado de produção posterior à sonda [nao verificado]. [nao verificado]
 
-## 29/12 07:25 · sessao ca205fef592a · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 4 | commit 1ae27bc38fe723215ebdef84678a367c6d86963e | proximo: corrigir o recorte da data do fato | onde: app/core/views_gestao_campo.py:96
-
-## Bloqueio
-
-**B1 — Informação do chamado interno altera a data e a contagem dos chamados comuns do titular.**
-
-- `dias_do_fato` consulta todas as perguntas da disputa do chamado comum, inclusive aquelas cujo destino é um interno excluído. A filtragem por âncora acontece depois, quando o mês já foi composto. `app/chamados/juizes.py:234-245`, `app/core/views_gestao_campo.py:96-105`.
-- Reprodução pela porta HTTP: na fixture existente, deixar `self.credito` sem data própria e atribuir 03/01/2027 à pergunta destinada a `self.internos[0]`. Entrar como titular e abrir `/webview/gestao-campo/pessoa/<pk>/mes/2026/12/` e depois janeiro. O chamado comum desaparece de dezembro e revela em janeiro a data da pergunta excluída. `app/core/tests/test_gestao_campo.py:318-335`, `app/core/views_gestao_campo.py:99-103`.
-- **Teste que falharia:** ampliar R10 e R16 para exigir que alterar exclusivamente uma pergunta ancorada num interno preserve as datas, listas e contagens dos chamados visíveis ao titular. `app/core/tests/test_gestao_campo.py:386`.
-- Reprodução demonstrada pelo código. Execução HTTP e ocorrência em produção [nao verificado].
-
-## Conferência dos sete pontos
-
-1. **Recorte:** as quatro portas compartilham a autorização, reconsultam a CAMPO ativa e os donos vigentes, e buscam a pessoa dentro da equipe autorizada. Parâmetros de consulta não ampliam esse universo. `app/core/urls.py:27-30`, `app/core/views_gestao_campo.py:131-145`, `app/colaboradores/services/estrutura.py:349-357`.
-2. **Titular:** lista, histórico direto, crédito das perguntas e marca do chamado no calendário têm recorte autorizado. A exceção identificada é B1. `app/core/views_gestao_campo.py:95-108,144-145`, `app/colaboradores/services/calendario.py:647-667`.
-3. **Sigilo:** assunto, descrição, opções e respostas livres ficam fora da projeção. Histórico usa rótulos fixos. A frase de entrega ao aparelho contém somente estados e horários. `app/core/views_gestao_campo.py:85-123,167-170`, `app/chamados/services/pergunta_no_aparelho.py:78-88`.
-4. **Número:** turno noturno, marcos, horários, batidas retratadas e GPS vêm dos leitores da casa. O calendário utiliza o D4. Não identifiquei cálculo próprio de ponto. `app/core/views_gestao_campo.py:156-173`, `app/chamados/services/resolver.py:360-390`, `app/colaboradores/services/calendario.py:824`.
-5. **Só lê:** GET e HEAD são os únicos métodos aceitos. Nenhum escritor funcional identificado no fluxo novo. O telefone utiliza `tel:`, com os dígitos do cadastro. `app/core/views_gestao_campo.py:131-135`, `app/colaboradores/services/ficha.py:230`, `app/templates/core/_gestao_campo_pessoa.html:5`. Escrita indireta em execução [nao verificado].
-6. **Custo:** há crescimento por dia com batida e por entrada, inclusive no mês. `app/colaboradores/services/calendario.py:831,916`, `app/ponto/presenca.py:29-80`.
-7. **Página que cai:** data inválida é recusada, telefone ausente é tratado e dia sem célula recebe uma estrutura vazia do leitor. `app/core/views_gestao_campo.py:138-140`, `app/templates/core/_gestao_campo_pessoa.html:5`, `app/escala/services/leitor_celula.py:520-532`. Os demais extremos em execução [nao verificado].
-
-## Fila
-
-| Achado | Dono |
-|---|---|
-| Consultas por dia e por entrada, inclusive para informação geográfica descartada pela projeção. `app/colaboradores/services/calendario.py:831,916` | Calendário |
-| Rótulo genérico de dia aberto afirma ausência de saída mesmo quando o D4 informa saída registrada. A indicação específica de feriado também se perde. `app/ponto/status_dia.py:294`, `app/colaboradores/services/calendario.py:898,958`, `app/templates/core/_gestao_campo_pessoa.html:40` | Pessoa |
-| Perguntas de conversa são excluídas de Hoje e da alimentação dos verbos, embora o fio administrativo as carregue. `app/chamados/juizes.py:2710`, `app/chamados/services/fio.py:306`, `app/core/views_gestao_campo.py:105-107` | Chamados |
-| Ampliar os testes HTTP para perda do posto nas quatro rotas, ausência de escala e telefone, e dia futuro. `app/core/tests/test_gestao_campo.py:352-385` | Testes |
-
-A prova verde de r_6b foi informada no dado fornecido. Conferência independente dos resultados [nao verificado]. [nao verificado]
-
-## 29/12 07:22 · sessao b9d783a88c37 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | observacoes 4 | proximo: juntar a fila da batida e corrigir o despacho da copia | onde: bin/codex_pergunta.sh:335
-
-**DIVERGENCIA**
-
-1. **Cópia, construtor.** O aval libera construção da fatia 1 (x_1_aval.txt:6-7), mas o plano escolhe Codex para alterar `scripts/backup_all.sh`. O wrapper proíbe expressamente arquivos fora de `app/`, `bin/`, `.claude/` e `CLAUDE.md`, com recusa rc 3. Menor correção: “construtor opus em cópia”, mantendo teto, RED e verificação. (bin/codex_pergunta.sh:335,425; .claude/skills/codex-e-agentes/SKILL.md:38)
-
-**OBSERVACAO**
-
-1. Batida liberada. A tranca retira chamados da fila sem alterar folha, ata ou célula. As perguntas saem por leitura, preservando a L-051. O aceite escrito é compatível com a regra do gravado exportado. (app/ponto/services/fechamento.py:1805-1812,1840-1843; app/chamados/services/competencia_trancada.py:202-205; CLAUDE.md:193)
-2. Cada passo do pouso deve corresponder à árvore certificada, com merge e deploy no mesmo ato. O comboio respeita o limite de espera de 30 minutos. (.claude/skills/raias-e-pouso/SKILL.md:41-49; app/docs/CORTES.md:3151)
-3. Cópia com RED, defeitos plantados, verificador, suíte e leitura final. Aplicar o rito operacional de pouso próprio e primeiro efeito real medido, pois o comando é chamado pelo cron. (.claude/skills/cura-e-selos/SKILL.md:38-41; .claude/skills/raias-e-pouso/SKILL.md:67-72; app/config/crons.py:327)
-4. Registro conforme o aval, incluindo os dois achados sem vez. A unidade da medida fornecida é 39 combinações empresa/competência, com zero casos alcançados. (x_1_aval.txt:5; x_6_a_parada_da_fila.md:24; .claude/skills/paradas-e-avais/SKILL.md:54)
-
-**NAO VERIFICADO**
-
-- Commit 6bf415d0c, árvore juntada, resultados das provas, composição do comboio das 09:20 e instalação efetiva dos crons. [nao verificado]
-- Identificação da pessoa da competência 09/2026 e avais de 29/12 na árvore disponível. [nao verificado]
-
-**3. Condições restantes do BATIDA-RESPONDE-ANTES**
-
-- Caso de origem na sombra, incluindo o pico das 07:00. (app/docs/CORTES.md:2286)
-- TXT com contas pendentes idêntico, linha a linha, ao TXT após as contas chegarem. Nenhuma retenção por pendência. (app/docs/CORTES.md:2286)
-- Número final igual em todas as provas do contrato. (app/docs/CORTES.md:2286)
-- Chave desligada, resposta e consultas iguais às atuais, salvo leitura da chave. (app/docs/CORTES.md:2286)
-- Chave ligada, falha do pedido conserva a batida e executa a conta imediatamente. (app/docs/CORTES.md:2286)
-- Tempo de chegada da conta medido. (app/docs/CORTES.md:2286)
-- Chave somente após fatia 2 no ar, por ato do titular. A espera pelo TXT da 12 caiu, preservando a autorização empresa por empresa. (app/docs/CORTES.md:2286,3314-3316,3321)
-
-**4. Cópia do banco**
-
-- Comando principal e executor por cliente — scripts/backup_all.sh:5-8; scripts/backup_tenant.sh:9-17.
-- Chamador agendado às 04:25 — app/config/crons.py:327,2045.
-- Aviso por Pauta de sistema à TI e contador no placar — bin/cron_run.sh:27-38; app/core/services/crons_quebrados.py:57-75; bin/placar_code.sh:471-473.
-- Fora da JUIZ-FECHADA, porém proibido ao construtor Codex pela restrição de diretórios — bin/codex_pergunta.sh:335,345-355.
-
-_8359 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8361 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

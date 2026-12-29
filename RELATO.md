@@ -19894,6 +19894,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 08:16:39 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:60253362f9 (565 car., na trilha privada)
+
 **29/12 08:12:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9cbe1cfe8f (755 car., na trilha privada)
 
 **29/12 08:08:26 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:f0876fc3b8 (2177 car., na trilha privada)
@@ -28360,3 +28362,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:12 colhido ESMERIL-V2 prova_img3/r.rc (08:11 rc=1): mensageria na imagem 3 dá o MESMO que a do ar em 520 de 522 testes; os 2 que caem já caem hoje na do ar (texto do prompt fora de sincronia e um teste que procura uma linha antiga no código); o teste novo de versões passa na nova e cai na do ar. Imagem 3 provada; os 2 vão para a lista da mensageria
 - 08:13 DESPACHO FOLGA-NO-RESOLVER-DIA: o Desfazer recusa mês trancado -> Codex construtor (construtor_5, até 10 e 20 linhas, 1 volta), sobre o topo do segundo comboio, sem segurar o pouso dele
 - 08:14 DESPACHO PILHA-DA-BATIDA-RECALCULO-INLINE passo 2: roteiro da medida na sombra (pico das 07:00, TXT com conta pendente, número final) -> Codex leitura (roteiro_c39p); rodar -> sessão
+- 08:16 colhido ESMERIL-V2 construtor_img2/r.rc (08:15 rc=0): 5 linhas de produto e 68 de teste, commit f57017247
+- 08:16 ESMERIL-V2 imagem 2 (08:16): arquivo misto, junção, arquivo torto e código de conferência verdes na imagem nova; na anterior só cai o teste de versões; os 2 defeitos plantados foram pegos (prova_img2)
