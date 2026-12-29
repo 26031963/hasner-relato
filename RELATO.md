@@ -19897,6 +19897,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 08:38:13 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4233163194 (963 car., na trilha privada)
+
 **29/12 08:16:39 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:60253362f9 (565 car., na trilha privada)
 
 **29/12 08:12:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9cbe1cfe8f (755 car., na trilha privada)
@@ -28395,3 +28397,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:34 colhido PILHA-DA-BATIDA-RECALCULO-INLINE r_g9/r.rc (08:33 rc=0): código certo verde e o defeito do turno da noite pego pelo teste novo; com isso os 9 defeitos do segundo passo têm teste
 - 08:34 Medida da batida na sombra largada às 08:34 (mede_c40), pico das 07:00 de 28/12, duas rodadas de cada jeito, para antes das 09:14
 - 08:37 colhido PILHA-DA-BATIDA-RECALCULO-INLINE verif_c39p3/r.rc (08:36 rc=0): a leitura do segundo passo não bloqueou; na fila, os dois pontos já aceitos por corte e um antigo, a criação de empresa que grava o dia de corte sem trilha própria
+- 08:38 colhido ESCOPO-POR-BASE volta_c39h/r.rc (08:37 rc=0): suíte inteira do segundo comboio verde, 23.354 testes em 27 minutos; faltam as provas de defeito, oito leituras finais e a bateria, que espera o primeiro comboio
+- 08:38 colhido ESCOPO-POR-BASE r_tc9/r.rc (08:38 rc=0): conta de campo com o código certo verde e os 8 defeitos refeitos pegos; com os 50 de r_tc8m, os 58 têm teste; a primeira leitura abriu
+- 08:38 DESPACHO leituras finais do segundo comboio: nomes da batida e Folha no menu -> opus verificador; as outras seis (TXT, senha, miolo, tela, data, folga) abrem com r_c39d e r_7 fechadas
+- 08:39 Provas do campo (Pessoa e Meu dia) retomadas só na pista 2, que estava com 3 de 16 lugares usados; o comboio segue com a pista 3 inteira
+- 08:42 Leitura final da Folha no menu (peça 8 do segundo comboio): APROVADO na árvore 5645de344; nada segura; mensagem do merge acertada; ler o tempo da tela nova contra a atual na saída da produção
