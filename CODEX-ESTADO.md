@@ -1,7 +1,56 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 17:11** · publicado em **29/12/2026 17:12** (UTC-3)
+> Ultima resposta processada: **29/12/2026 17:16** · publicado em **29/12/2026 17:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 17:16 · sessao 884e96b4a6ce · FOLHA-GESTAO-ETAPA-3 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/templates/base.html:137
+
+**Diff entregue na cópia.** A conferência estática passou. RED, suíte, navegador e certificação final [nao verificado]. [nao verificado]
+
+### Teto medido
+
+| Categoria | Linhas adicionadas | Teto |
+|---|---:|---:|
+| Produto | 29 | 60 |
+| Testes | 180 | 180 | [nao verificado]
+
+Medido por `git diff --numstat b7f40bb1471d829299ad92d29df6cdaaaf8925e3`.
+
+### Asserções alteradas
+
+| Antes | Depois | Onde |
+|---|---|---|
+| Menu Folha/Exportação presente e atualizado | Ausência nas telas e após trocas HTMX | `app/folha/tests/test_fechamento_para_folha.py:219` |
+| Dois links antigos em Mais | Ambos ausentes e Mais oculto quando vazio | `app/folha/tests/test_gestao_atalhos.py:41`, `:62`, `:83` |
+| Formulário lido pelo menu antigo | Troca de empresa e recorte HTMX preservados | `app/folha/tests/test_gestao_atalhos.py:91` |
+| Histórico volta conforme o perfil | Ambos os perfis voltam à Folha | `app/core/tests/test_setas_voltar_origem.py:242` |
+| Tela anterior acessada pelo link em Mais | Volta comprovada pelo endereço montado | `app/folha/tests/test_gestao_volta1.py:277` |
+| Painel direciona ao Fechamento | Painel direciona à Folha | `app/colaboradores/tests/o122_antes/painel_barra_bloco.html:25` |
+
+### Defeitos a plantar
+
+Cada mutante abaixo deve derrubar o teste indicado. A execução permanece [nao verificado]. [nao verificado]
+
+| RED | Mutação literal | Teste que deve falhar | [nao verificado]
+|---|---|---|
+| R1 | Restaurar `<a href="{% url 'folha:index' %}" id="menu-folha-exportacao">Folha/Exportação</a>` em `app/templates/base.html:249` | `test_menu_tem_apenas_a_folha_nova`, `app/folha/tests/test_fechamento_para_folha.py:219` |
+| R2 | Trocar `'folha:gestao_folha'` por `'folha:index'` em cada Voltar, separadamente, em `app/templates/folha/rubricas_quadro.html:4` e `app/templates/folha/integracoes_lista.html:4` | `test_caso_de_origem_janeiro_2027`, `app/folha/tests/test_gestao_atalhos.py:175` |
+| R2 | Retirar `{% if navbar_pode_ver_folha %}` e seu `{% endif %}` de Rubricas | `test_voltar_rubricas_exige_ver_folha`, `app/folha/tests/test_gestao_atalhos.py:135` |
+| R3 | Restaurar `('folha:exportar', 'Exportar') if tem_acao(request.user, 'editar_folha') else ('folha:index', 'Folha')` em `app/folha/views.py:660` | `test_historico_volta_a_uma_tela_que_o_perfil_pode_abrir`, `app/core/tests/test_setas_voltar_origem.py:242` |
+| R4 | Alterar `M20 12V8` para `M20 13V8`, ou deslocar `stroke="#A7F3D0"` para o primeiro traço, em `app/templates/base.html:143` | `test_icone_folha`, `app/folha/tests/test_gestao_atalhos.py:163` |
+| R5 | Retirar separadamente as condições de Folha e Holerites, ou substituí-las por `{% if user.is_superuser %}`, em `app/templates/base.html:137` e `:247` | `test_menu_folha_e_holerites_por_direito`, `app/folha/tests/test_gestao_atalhos.py:115` |
+| R5 | Substituir `SimpleLazyObject(_pode_ver_folha)` por `_pode_ver_folha()` em `app/core/context_processors.py:46` | Asserção de avaliação preguiçosa, `app/folha/tests/test_gestao_atalhos.py:128` |
+| R6 | Restaurar `mais.append(link('Folha / Exportar', 'folha:exportar', **selecao))` e, separadamente, `mais.append(link('Tela anterior', 'ponto:fechamento', **selecao, contexto_volta=urlencode({'destino': aqui})))` em `app/folha/views_gestao.py:280` | `test_3_2_exportar` e `test_3_5_tela_anterior`, `app/folha/tests/test_gestao_atalhos.py:41` e `:62` |
+| R6 | Substituir `if mais:` por `if True:` em `app/folha/views_gestao.py:287` | `test_mais_respeita_as_portas`, `app/folha/tests/test_gestao_atalhos.py:83` |
+| R7 | Restaurar `reverse('ponto:fechamento') + '?next=/'` ou retirar `if ver_folha else []` em `app/colaboradores/views.py:2893` | `test_painel_ver_fechamento_por_direito`, `app/folha/tests/test_gestao_atalhos.py:150` |
+
+**Referências remanescentes:** registro histórico dos links em `app/docs/CORTES.md:3006` e indicação da tela Exportar pelo copiloto em `app/api/views_mensageria.py:66`.
+
+LEI-AKITA: origem=app/templates/base.html:137, testemunha=folha:gestao_folha, RED=R1 a R7, quem-mais-le=0, juizes novos=0, padrao=Single Source of Truth.
+
+Perguntas de lei: 0.
 
 ## 29/12 17:11 · sessao 55a2d12df9d3 · ESCOPO-POR-BASE · construtor · origem=Code
 
@@ -747,77 +796,4 @@ A migration 0084 merece revisão pelo impacto operacional durante a criação do
 
 A comprovação definitiva dos oito pontos depende da leitura da cópia. [nao verificado]
 
-## 29/12 16:04 · sessao 78114ecc9db8 · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
-
-RESUMO: verde | proximo: sessão certificar suíte e mutantes | onde: app/core/views_gestao_campo.py:79
-
-### Entrega
-
-Meu dia passa à `fila` exclusivamente os chamados da equipe, excluindo os do próprio supervisor. A data vem diretamente da Resolver. A tela Pessoa mantém seus leitores. `app/core/views_gestao_campo.py:79,101,174,220`
-
-### Teto conferido
-
-| Arquivo | Entram | Saem | Saldo |
-|---|---:|---:|---:|
-| `views_gestao_campo.py` | 2 | 6 | −4 |
-| `test_gestao_campo.py` | 30 | 15 | +15 |
-
-Dentro do teto pelo `git diff --numstat`. `git diff --check` sem apontamentos.
-
-### Asserções trocadas
-
-| Antes | Depois | Onde |
-|---|---|---|
-| Universo incluía pedidos próprios visíveis. | Universo contém somente chamados da equipe. | `app/core/tests/test_gestao_campo.py:558` |
-| Excluía internos próprios. | Exclui todos os chamados próprios. | `app/core/tests/test_gestao_campo.py:557` |
-| Casos pertenciam ao titular. | Casos pertencem à equipe. | `app/core/tests/test_gestao_campo.py:560` |
-| Mudança de data própria visível alterava a página. | Página inteira permanece idêntica, inclusive ao cruzar folha paga, na viva e na lavrada. | `app/core/tests/test_gestao_campo.py:576-590` |
-
-Dono, motivo, hora da resposta, sigilo e contadores continuam conferidos com chamados da equipe. `app/core/tests/test_gestao_campo.py:559-574`
-
-### Defeitos a plantar
-
-**R1. Reintroduzir os chamados próprios.**
-
-Substituir a linha 79 por:
-
-```python
-titular = next((p for p in pessoas.values() if p.usuario_id == user.pk), None)
-proprios = chamados_do_colab(titular) if titular else ChamadoColaborador.objects.none()
-universo = ChamadoColaborador.objects.filter(colaborador_id__in=pessoas).exclude(colaborador__usuario=user) | proprios
-```
-
-RED esperado em `test_Meu_dia_R5_R6_R12_R13_R16_R17_sigilo`, linha 557.
-
-**R2. Restaurar o comportamento anterior completo.**
-
-Aplicar R1 e recolocar, após a montagem de `chamados`:
-
-```python
-ids_proprios = {ch.pk for ch in chamados.values() if titular and ch.colaborador_id == titular.pk}
-datas = dias_do_fato([ch for ch in visiveis if ch.pk in ids_proprios], ids_visiveis={ch.pk for ch in visiveis}) if ids_proprios and (visiveis := list(proprios.select_related('celula'))) else {}
-```
-
-Restaurar também:
-
-```python
-dia = (datas.get(ch.pk) or (c['abertura'] if motivo == resolver.MOTIVO_PEDIDO else None)) if ch.pk in ids_proprios else c['dia_do_fato'] or c['dia']
-```
-
-RED esperado em `test_Meu_dia_sigilo_data_interna_folha_paga`, linha 590.
-
-**R3. Retirar o `exclude`.**
-
-```python
-universo = ChamadoColaborador.objects.filter(colaborador_id__in=pessoas)
-```
-
-RED esperado em `test_Meu_dia_R5_R6_R12_R13_R16_R17_sigilo`, linhas 557-558.
-
-### Pendência de certificação
-
-A fotografia foi adaptada para medir chamados reais da equipe, mantendo os limites de consultas das linhas 625, 632, 633, 665 e 669 de `app/core/tests/test_gestao_campo.py`.
-
-Suíte, contagem efetiva de consultas e morte dos três mutantes [nao verificado], conforme o rito solicitado. [nao verificado]
-
-_8475 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8476 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
