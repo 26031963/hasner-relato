@@ -1,7 +1,56 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 21:15** · publicado em **28/12/2026 21:16** (UTC-3)
+> Ultima resposta processada: **28/12/2026 21:20** · publicado em **28/12/2026 21:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 21:20 · sessao 65db81c0484f · DATA-DIGITADA · construtor · origem=Code
+
+RESUMO: verde | produto 1 de 1, teste 120 de 120 | proximo: Code executar RED, cura e mutante | onde: app/templates/core/config/_contas_setores_atividades.html:10
+
+- D-1. Campo Dia passou a usar a peça comum, preservando seus atributos. `app/templates/core/config/_contas_setores_atividades.html:10`
+- D-2. Modo `atividades` nas duas cascas, com conta superusuária, digitação real, conferência dos pedidos e data após recarga. `app/colaboradores/tests/test_smoke_data_digitada.py:40`, `:90`, `:105`; `app/colaboradores/tests/test_o207_vinculo_inicio_declarado.py:113`
+- D-3. Preservados os 11 modos anteriores e suas conferências, dentro das 120 linhas. `app/colaboradores/tests/test_smoke_data_digitada.py:45`, `:91`, `:110`
+
+**Defeito literal e mutante**
+
+Antes:
+```html
+onchange="this.form.requestSubmit()"
+```
+
+Depois:
+```django
+{% include "core/_data_digitada.html" with acao="this.form.requestSubmit()" %}
+```
+
+RED esperado ao restaurar o trecho anterior. O pedido prematuro viola a sequência exigida em `app/colaboradores/tests/test_smoke_data_digitada.py:107`.
+
+Sintaxe Python e `git diff --check` conferidos. RED executado, mutante, navegador e suíte [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/templates/core/_data_digitada.html:1, testemunha=pedido recebido em app/core/tests/navegador_com_portas.py:119, RED=app/colaboradores/tests/test_smoke_data_digitada.py:105, quem-mais-le=vínculo/Histórico/Resolver, juizes novos=0, padrao=Single Source of Truth.
+
+## 28/12 21:20 · sessao 104bf51319a0 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 9 | proximo: abrir T1 em copia | onde: bin/disjuntor.py:2574
+
+**DIVERGENCIA:** nenhuma regra viva não dispensada contrariada nos itens conferidos. CLAUDE.md:150-168, x_1_aval.txt:5-14.
+
+**OBSERVACAO**
+
+1. A divisão das duas vagas respeita o teto vigente. bin/codex_vagas.conf:1.
+2. Cherry-pick para montar a base de construção é permitido. O B3 exige APROVA-DIFF no merge de pouso de cada peça. bin/disjuntor.py:2574-2575.
+3. Preservar o comboio montado, a espera máxima de 30 minutos e a bateria compartilhada por árvore certificada. app/docs/CORTES.md:3139-3147.
+4. Explicitar a comparação dos 33 direitos antes e depois de cada pouso, os direitos novos contra gerir_usuarios e os avisos de cada peça. app/docs/CORTES.md:2916, x_1_aval.txt:15.
+5. A tabela vem após T1, incluindo a leitura conta a conta na própria tela. A virada continua dependendo do sim. x_1_aval.txt:8.
+6. Os botões e as travas de senha, bloqueio e acesso integral dos pedidos conferem. Corrigir o Proibido dos dois pedidos para ressalvar a senha expressamente autorizada. app/docs/CORTES.md:3220,3244-3250.
+7. Esclarecer no T2 que 250 linhas de produto e 300 de teste são **acréscimos compartilhados** com T1. Corrigir também a referência do teto do T1 para app/docs/CORTES.md:2910,3252. A linha 2880 trata de outra obra.
+8. Manter a checagem de import tardio antes da reserva da VM, inclusive a regra para obras empilhadas. app/docs/CORTES.md:2404-2405.
+9. O contrato do celular cabe no escopo autorizado, somente leitura, preservando rota e direito existentes. app/core/views_gestao_campo.py:9-16, x_1_aval.txt:9.
+
+**NAO VERIFICADO**
+
+- Contratos completos, tetos originais em linhas, conteúdo das três cópias e estado do c28. [nao verificado]
+- Estado real das contas, provas de produção e ausência de usuários no perfil Supervisor de Posto. [nao verificado]
 
 ## 28/12 21:15 · sessao 768b753510de · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
@@ -615,75 +664,4 @@ Outros leitores de `periodos_do_dia` são `app/ponto/turnos.py:1645`, `app/chama
 
 Commit solicitado [nao verificado]. A cópia não possui `.git`, portanto as referências são aos arquivos disponíveis no diretório entregue. [nao verificado]
 
-## 28/12 20:41 · sessao 37a648d21e6b · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: verde | produto 2 linhas de 2, teste 0 | proximo: certificar RED, mutante e suíte | onde: app/chamados/services/disputa_emissao.py:811
-
-Nenhum outro import de `ponto` no topo de `chamados`, conforme varredura AST e critério de `app/core/tests/test_contract_direcao_a16.py:73`.
-
-Mutante: devolver `from ponto import janelas` ao topo deve reproduzir o RED da linha 116 do contrato.
-
-Diff na cópia, sem commit. Suíte e caso de origem [nao verificado] nesta volta. [nao verificado]
-
-LEI-AKITA: origem=app/chamados/services/disputa_emissao.py:811, testemunha=contrato de direção, RED=app/core/tests/test_contract_direcao_a16.py:112, quem-mais-le=motivo_fora_da_fabrica:910, juizes novos=0, padrao=Single Source of Truth.
-
-## 28/12 19:47 · sessao 660885fc7d62 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: teste que não diz o dia 3 | regressão de produto 1 | linhas de teste 100, de produto 24 | onde: app/ponto/motor_calculo_v2.py:3011
-
-**1. Quedas por causa**
-
-- **E3 — 2 testes.** Sem colaborador ou célula, memo por `date`. Chamam `_intra_minima` diretamente com `datetime`. O novo leitor perde a chave do memo. Cobram 15/60/0 e 60/160/15 minutos. Cura: passar `date` em seis chamadas. **6 linhas.** `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:85,88,90,131,136,142`
-- **Entrada antes do marco — 1 teste.** Memo de previsto e pausa, sem colaborador ou célula, `calcular_periodo` avulso sem dia. Cobra `(391,360,60,60)`. Cura: acrescentar `dia_jornada=DIA`. **1 linha.** `app/ponto/tests/test_entrada_antes_do_marco.py:24-33,173-177`
-- **Esmeril A6 — 2 testes.** Colaborador, vínculo, células e juiz reais. O mensal entrega o dia explicitamente. A cauda pertence ao dia de 360 minutos previstos, embora o teste contasse com os 120 do dia civil. Cobra 60 minutos de HE por par, em três ou quatro pares. `app/ponto/tests/test_esmeril_espelho.py:83-116,129-134,185-204`
-  - Cura: conservar o primeiro par 17:30–00:30, mudar as caudas para 02:00–09:00 e o DNA seguinte para 02:00–08:00. Ambos os pares terão 420−360=60 minutos. Preserva a investigação A6. **6 linhas**, incluindo dois comentários. `app/ponto/tests/test_esmeril_espelho.py:185-192,198-201` Resultado [nao verificado].
-- **Herança — 1 teste, 2 subcasos.** Sem colaborador ou célula, dublê de `_jornada_do_dia` distinguia os pares pelo `datetime`. O mensal agora transmite explicitamente o mesmo dia herdado aos dois. Cura: primeiro par 22:00–00:00 e dublê com `return_value=120`. Preserva HE=120 e reflexo=2. **2 linhas.** `app/ponto/tests/test_ramo2_heranca_vao.py:494,498-500` Resultado [nao verificado].
-- **Intervalo pré-assinalado — 37 testes, 43 subcasos.** Colaborador, vínculo, célula e ata reais. O mensal fornece `dia_jornada`. O observador distinguia provisório e consolidado pela diferença entre `datetime` e `date`. Agora captura ambos: 2 limites quando cobrava 1. As rubricas financeiras são verificadas antes dessa asserção. `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:75-127,151-159`
-  - Cura comum em `apurar_intervalo`: suspender o observador de `_limite_com_suprimido` durante `calcular_periodo` exclusivamente no Comercial, conservando a observação mensal e a do 12x36. Preserva os limites, os valores de HE e inclusive o caso de previsto zero que exige nenhuma captura. **9 linhas.** `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:111-124,609-615`
-- **Escopo estrutural — 1 teste.** Confere o hash do corpo de `MotorTurnoPartido`, alterado legitimamente por J11. Atualizar somente o SHA dessa classe para `3c38a80def9579e6a18696ec7ad2a29eaee33ec749c9cc7b79bf3608ca3ee512`. **1 linha.** `app/ponto/tests/test_ramo2b_c2u_escopo.py:75`
-
-**2. Todos os chamadores de produção**
-
-| Função | Chamador em `app/ponto/motor_calculo_v2.py` | Origem do dia |
-|---|---|---|
-| `calcular_periodo` | :2915-2916 | Dia mensal resolvido, com herança ainda vigente. |
-| | :3011 | Dia aberto, omitindo `_d_a` já conhecido. |
-| | :4029-4030,4042 | Propagação do argumento recebido. |
-| `_intra_minima` | :3255,3726 | `dia_jornada` ou mapa do juiz pela entrada crua. |
-| | :3466 | Dia agrupado no partido. |
-| `_jornada_do_dia` | :1552 | Datas previstas de falta e abono. |
-| | :3326,3593,3866 | Dia do par ou do agrupamento mensal. |
-| `_limite_com_suprimido` | :3331,3765-3766 | Dia do par. |
-| | :3609,3869,3897 | Dia do agrupamento mensal. |
-
-**REGRESSÃO de produto identificada no dia aberto.** O juiz já forneceu `_d_a`, mas o chamador o omite. Se a volta posicional for tipo S, pode faltar a chave no mapa, que indexa somente entradas E. O previsto então responde `None`. `app/ponto/motor_calculo_v2.py:997-1008,2976-3011,1484-1485`
-
-Cura: `self.calcular_periodo(_e_a, _s_a, _itv_a, dia_jornada=_d_a)`. **1 linha**, totalizando 24 das 35 autorizadas. A incidência dessa perda de autoridade na frota e seu efeito monetário estão [nao verificado]. `app/ponto/motor_calculo_v2.py:3011-3016`
-
-**3. Lista fechada dos arquivos de teste a tocar** [nao verificado]
-
-| Arquivo | Linhas adicionadas propostas |
-|---|---:|
-| `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:85` | 6 |
-| `app/ponto/tests/test_entrada_antes_do_marco.py:173` | 1 |
-| `app/ponto/tests/test_esmeril_espelho.py:185` | 6 |
-| `app/ponto/tests/test_ramo2_heranca_vao.py:494` | 2 |
-| `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:111` | 9 |
-| `app/ponto/tests/test_ramo2b_c2u_escopo.py:75` | 1 |
-| **Subtotal das curas** | **25** |
-| `app/ponto/tests/test_previsto_pelo_dia_da_jornada.py:1` | 73 |
-
-**4. Como caber no teto sem perder os nove casos**
-
-No arquivo novo, reduzir 98 para 73 linhas:
-
-- Retirar 13 linhas em branco e o docstring, preservando a referência à lei junto à classe. −14. `app/ponto/tests/test_previsto_pelo_dia_da_jornada.py:1-98`
-- Reunir os casos 01 e 07 numa matriz de três variantes, conservando mapa do juiz e dia explícito. −4. `app/ponto/tests/test_previsto_pelo_dia_da_jornada.py:28-34,80-83`
-- Reunir 04 e 09 numa matriz, mantendo o vizinho zero e os dois pares no mesmo motor. −2. `app/ponto/tests/test_previsto_pelo_dia_da_jornada.py:52-54,94-98`
-- Agrupar asserções em tuplas nos casos 02, 03, 05, 06 e 08, preservando valores e ordem de avaliação. −5. `app/ponto/tests/test_previsto_pelo_dia_da_jornada.py:36-50,67-78,85-92`
-
-**Conta final proposta:** 73 + 25 + 2 já gastas em `app/core/tests/test_medida_turno_do_par.py:140-141` = **100 linhas de teste**. Execução das curas [nao verificado].
-
-Ressalva da leitura: uma janela excedeu o limite da DIETA durante a exploração de `app/ponto/motor_calculo_v2.py:2790-2942`. Nenhum arquivo foi gravado.
-
-_8141 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8143 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
