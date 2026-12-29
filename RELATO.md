@@ -27736,3 +27736,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 21:35 DESPACHO ESCOPO-POR-BASE: o pedido da T2 em dois lotes (pedido_t2) -> Codex leitura, sobre a95da61ff
 - 21:35 DIA-DA-BATIDA-JUIZ-UNICO, medida do item (2) do DIA-PAR-REPETIDO: a árvore sem a cura (parbase, 6a3019222) roda na sombra; o comparador (compara_par.py) lido sobre a medida das 19:43 acha 2 dias com par em dobro em 26.856: col992 em 18/12 e col200 em 30/10
 - 21:36 colhido DIA-PAR-REPETIDO-2812-2125 r.rc (21:36 rc=0): conferência verde na quarta, com o rito inteiro escrito; o construtor (construtor_par) espera a vaga da DIA, ocupada pela segunda volta da parte (2)
+- 21:38 colhido ESCOPO-POR-BASE r_base_t1b/r.rc (21:38 rc=0): a base da T1 com as três peças juntas está certa, 284 testes e zero quedas em a95da61ff
