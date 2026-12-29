@@ -1,7 +1,80 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 16:02** · publicado em **29/12/2026 16:01** (UTC-3)
+> Ultima resposta processada: **29/12/2026 16:04** · publicado em **29/12/2026 16:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 16:04 · sessao 78114ecc9db8 · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
+
+RESUMO: verde | proximo: sessão certificar suíte e mutantes | onde: app/core/views_gestao_campo.py:79
+
+### Entrega
+
+Meu dia passa à `fila` exclusivamente os chamados da equipe, excluindo os do próprio supervisor. A data vem diretamente da Resolver. A tela Pessoa mantém seus leitores. `app/core/views_gestao_campo.py:79,101,174,220`
+
+### Teto conferido
+
+| Arquivo | Entram | Saem | Saldo |
+|---|---:|---:|---:|
+| `views_gestao_campo.py` | 2 | 6 | −4 |
+| `test_gestao_campo.py` | 30 | 15 | +15 |
+
+Dentro do teto pelo `git diff --numstat`. `git diff --check` sem apontamentos.
+
+### Asserções trocadas
+
+| Antes | Depois | Onde |
+|---|---|---|
+| Universo incluía pedidos próprios visíveis. | Universo contém somente chamados da equipe. | `app/core/tests/test_gestao_campo.py:558` |
+| Excluía internos próprios. | Exclui todos os chamados próprios. | `app/core/tests/test_gestao_campo.py:557` |
+| Casos pertenciam ao titular. | Casos pertencem à equipe. | `app/core/tests/test_gestao_campo.py:560` |
+| Mudança de data própria visível alterava a página. | Página inteira permanece idêntica, inclusive ao cruzar folha paga, na viva e na lavrada. | `app/core/tests/test_gestao_campo.py:576-590` |
+
+Dono, motivo, hora da resposta, sigilo e contadores continuam conferidos com chamados da equipe. `app/core/tests/test_gestao_campo.py:559-574`
+
+### Defeitos a plantar
+
+**R1. Reintroduzir os chamados próprios.**
+
+Substituir a linha 79 por:
+
+```python
+titular = next((p for p in pessoas.values() if p.usuario_id == user.pk), None)
+proprios = chamados_do_colab(titular) if titular else ChamadoColaborador.objects.none()
+universo = ChamadoColaborador.objects.filter(colaborador_id__in=pessoas).exclude(colaborador__usuario=user) | proprios
+```
+
+RED esperado em `test_Meu_dia_R5_R6_R12_R13_R16_R17_sigilo`, linha 557.
+
+**R2. Restaurar o comportamento anterior completo.**
+
+Aplicar R1 e recolocar, após a montagem de `chamados`:
+
+```python
+ids_proprios = {ch.pk for ch in chamados.values() if titular and ch.colaborador_id == titular.pk}
+datas = dias_do_fato([ch for ch in visiveis if ch.pk in ids_proprios], ids_visiveis={ch.pk for ch in visiveis}) if ids_proprios and (visiveis := list(proprios.select_related('celula'))) else {}
+```
+
+Restaurar também:
+
+```python
+dia = (datas.get(ch.pk) or (c['abertura'] if motivo == resolver.MOTIVO_PEDIDO else None)) if ch.pk in ids_proprios else c['dia_do_fato'] or c['dia']
+```
+
+RED esperado em `test_Meu_dia_sigilo_data_interna_folha_paga`, linha 590.
+
+**R3. Retirar o `exclude`.**
+
+```python
+universo = ChamadoColaborador.objects.filter(colaborador_id__in=pessoas)
+```
+
+RED esperado em `test_Meu_dia_R5_R6_R12_R13_R16_R17_sigilo`, linhas 557-558.
+
+### Pendência de certificação
+
+A fotografia foi adaptada para medir chamados reais da equipe, mantendo os limites de consultas das linhas 625, 632, 633, 665 e 669 de `app/core/tests/test_gestao_campo.py`.
+
+Suíte, contagem efetiva de consultas e morte dos três mutantes [nao verificado], conforme o rito solicitado. [nao verificado]
 
 ## 29/12 16:02 · sessao 8bd1a8de8ef8 · O280 · leitura · origem=Code
 
@@ -977,114 +1050,4 @@ Já existem instrumentos que fotografam mensal e diário e restauram ambos em tr
 
 Levantamento do item (5), listas 1 e 3, enviado ao agente principal. Nenhuma correção adicional à primeira leitura foi comprovada. A existência de 17 regras sem caso específico decorre da tabela fornecida em x_2. A aprovação dos casos existentes permanece [nao verificado].
 
-## 29/12 15:32 · sessao 24bdf4bb568d · O280 · leitura · origem=Code
-
-RESUMO: achado | faz igual 31, diferente 9, nao faz 18, nao da para dizer 6 | abertos que valem 26 de 50 | lugares que somem 2 de 17 | proximo: segunda leitura | onde: app/ponto/services/fechamento.py:1527
-
-## (2) Regra por regra
-
-A leitura distingue as regras que o calculador executa das decisões que ainda recebe prontas do v2. Quando ambos recebem o mesmo valor de um serviço comum, a igualdade indicada vale para a lavratura atual.
-
-Convenções das tabelas:
-
-- `M` = `app/ponto/motor_calculo_v2.py`.
-- `C/` = `app/ponto/calculador/`.
-- `S/` = `app/ponto/services/`.
-- `B` = `app/ponto/tests/test_o280_bateria_da_lei.py`.
-- `T/` = `app/ponto/tests/`.
-- `BL` = `app/docs/BACKLOG.md`.
-- `GM` = `app/docs/GRADE-MESTRA.md`.
-- `RA` = `app/docs/RELATO-ARQUIVO.md`.
-
-A existência de um teste foi conferida por leitura. Sua aprovação nesta cópia fica **[nao verificado]**. Onde consta «não há», nenhum caso específico foi localizado nos arquivos da bateria consultados. [nao verificado]
-
-| Nº | Regra | Onde mora hoje | Lei | Motor novo | Caso na bateria | Fonte do novo e do caso |
-|---:|---|---|---|---|---|---|
-| 1 | Turno sem saída não ganha horas inventadas. | M:3216-3221,3678-3683 | CLT art. 4 | FAZ IGUAL no período isolado. | `test_v3_turno_aberto_nao_recebe_hora_inventada` | C/periodo.py:335-354, B:3771 |
-| 2 | A jornada pertence ao dia de início, mesmo atravessando a meia-noite. | M:2835-2864 | L-085 | NÃO DÁ PARA DIZER LENDO. Falta provar a origem do dia sem o v2. | `test_v3_F2_o_dia_cross_meia_noite_e_UM_e_a_v3_da_UMA_resposta` | C/alimentacao.py:96-106, C/periodo.py:610-620, B:3663 |
-| 3 | Par invertido não produz tempo negativo. | M:3269,3731 | L-097, CLT art. 4 | FAZ IGUAL. | `test_v3_B_P4a_o_par_efetivo_INVERTIDO_nao_vira_hora_NEGATIVA` | C/alimentacao.py:141-153, C/periodo.py:710-714, B:4972 |
-| 4 | A janela de HE obedece ao cadastro da empresa e à autorização do dia. | M:1914-2066 | L-097 | NÃO FAZ. Recebe os horários já julgados. | `test_v3_B_P4c_par_INTEIRO_antes_do_marco_base_invertida` | C/alimentacao.py:96-136, B:5042 |
-| 5 | Entrada antes do marco, em turno que cruza a meia-noite, conta no trabalho e no noturno. | M:2034-2066,2089-2100 | L-097, emenda de 28/12 | NÃO DÁ PARA DIZER LENDO. Falta comprovar a formação dessa base sem o v2. | não há | C/alimentacao.py:42-47,130-135, C/periodo.py:766-797 |
-| 6 | A saída depois do marco conta no trabalho e no noturno. A autorização decide a HE. | M:2023-2038,3219-3246 | L-097, emenda de 25/11 | NÃO DÁ PARA DIZER LENDO. Ainda recebe o recorte do v2. | `test_v3_B_I28_PINADO_o_minuto_fora_do_marco_nao_gera_HE` | C/alimentacao.py:130-135, C/periodo.py:779-795, B:5234 |
-| 7 | Só se desconta a parte da pausa contida no período efetivo. | M:2270-2315 | L-032 | FAZ IGUAL quando recebe a pausa julgada. | `test_v3_F7d_a_pausa_REAL_fora_do_marco_e_intrajornada` | C/periodo.py:288-305, C/alimentacao.py:35-39, B:3815 |
-| 8 | Pausa batida deve sair do trabalho mesmo em jornada curta. | M:3242-3256,3710-3722 | L-032, CLT art. 71 | FAZ DIFERENTE. A releitura do novo retira a pausa que alguns ramos do v2 deixam no trabalho. A lei manda o desconto da pausa. | `test_v3_F7b_e_F7c_a_lei_nao_depende_do_RAMO` | C/periodo.py:763-777, B:3639 |
-| 9 | Pausa fixa pré-assinalada é descontada quando o dia é elegível. | M:2194-2257,3242-3269 | L-031, L-032 | NÃO FAZ. Recebe a decisão financeira pronta. | `test_turno_cheio_conserva_desconto_da_pausa_pre_assinalada` | C/periodo.py:772-777, C/regras.py:884-894, T/test_v3_l084_turno_fechado.py:127 |
-| 10 | O intervalo mínimo respeita o cadastro e o piso legal, considerando o fato quando falta previsto. | M:2184-2192 | L-031, CLT art. 71 | FAZ DIFERENTE. O novo inclui também o intervalo declarado do dia na comparação. A lei manda respeitar cadastro e piso. A precedência em caso de dois cadastros conflitantes está [nao verificado]. | `test_v3_F2b_PINADO_a_faixa_de_4h_6h_espera_a_DECISAO_DE_CADASTRO` | C/periodo.py:196-210, B:3682, app/docs/LEIS.md:79-82 |
-| 11 | A duração da jornada determina a indenização da pausa. | M:3252-3261,3720-3724 | L-031, CLT art. 71 | FAZ DIFERENTE. O 12x36 usa duração bruta e o novo usa líquida. O piso de 15 minutos entre 4 e 6 horas está escrito. A questão de cadastro permanece pendente. | `test_F2b_PINADO_o_intervalo_de_15_min_da_faixa_4h_6h_e_suprimido` | C/periodo.py:308-333, B:1393 |
-| 12 | Pausa suprimida até 10 minutos não indeniza. Acima disso, indeniza todo o suprimido. | M:69,3261-3262,3724-3725 | L-031, complemento de 21/12 | FAZ IGUAL. | `test_v3_F7_intervalo_dividido_em_dois` | C/periodo.py:331-333, C/regras.py:891-893, B:3709, app/docs/LEIS.md:80 |
-| 13 | A HE devolve ao limite somente a pausa que o previsto já descontou. | M:2130-2165 | L-031, L-032 | FAZ IGUAL. | `test_FC5_FC6_dia_comum_o_excedente_segue_o_limite_com_suprimido` | C/regras.py:899-902, B:6277 |
-| 14 | Excesso diário até 10 minutos não paga HE. Passou, paga integralmente. | M:3334-3335,3614-3621,3899-3906 | CLT art. 58, Súmula 366 | FAZ IGUAL nos ramos comparados. | `test_v3_F9b_a_tolerancia_do_Art58_tambem_e_da_HORA_EXTRA` | C/regras.py:901-903, B:3906 |
-| 15 | A divisão de HE diária entre 50% e 100% usa hoje o degrau de 120 minutos. | M:3338-3343,3617-3622,3902-3907 | L-006, corte O280 de 23/10 | FAZ IGUAL no defeito. O corte manda buscar o degrau no cadastro. Para empresa CLT, aplica-se o percentual legal sem esse degrau. | `test_v3_A6_e_A6b_a_hora_acima_do_limite_legal_segue_DEVIDA` | C/periodo.py:375-387, C/regras.py:934-949, B:3931, BL:1784 |
-| 16 | Turno partido pode calcular excedente por hora legal ou por relógio, conforme a régua. | M:3584-3614 | L-034, CCT | NÃO FAZ a divisão específica por regime. | `test_C4_regua_excedente_tem_3_valores_e_hoje_so_o_turno_partido_a_le` | C/periodo.py:390-420, C/regras.py:899-903, B:3225 |
-| 17 | Turno partido com régua semanal calcula o excedente acima de 44 horas. | M:3625-3653 | CLT art. 59, CCT | NÃO FAZ a conta semanal. | `test_C4_regua_excedente_tem_3_valores_e_hoje_so_o_turno_partido_a_le` | C/periodo.py:390-420, C/regras.py:899-903, B:3225 |
-| 18 | O limite diário do comercial com pausa pré-assinalada vem do previsto. | M:3859-3897 | L-032, corte INTERVALO-FECHA-2112-1652 | FAZ DIFERENTE. O novo usa o previsto em todos os dias. A autoridade do previsto é a grade. | `test_F1_previsto_do_mes_e_soma_dos_dias_nao_30_x_jornada` | C/periodo.py:515-522, C/regras.py:899-903, B:1339, CLAUDE.md:129 |
-| 19 | Adicional noturno mede a janela 22h–5h e a prorrogação autorizada pelo regime. | M:82-119,1100-1124 | L-035, CLT art. 73 | FAZ IGUAL no par isolado. | `test_v3_F2_a_janela_do_art73_pelo_juiz_IMPORTADO` | C/regras.py:63-89, C/periodo.py:487-512, B:4391 |
-| 20 | A pausa não deve eliminar a prorrogação noturna devida no restante do turno. | M:1100-1137 | L-035, Súmula 60-II | NÃO DÁ PARA DIZER LENDO. A releitura usa o par inteiro, mas a lavra usa segmentos que podem perder a prorrogação. | `test_S1_lei_prorrogacao_sobrevive_a_pausa` | C/periodo.py:487-512, C/alimentacao.py:156-185, T/test_v3_dobra_split_noturno_porta.py:230-238 |
-| 21 | Hora noturna vale 52,5 ou 60 minutos conforme o regime. | M:1121-1124 | L-036, CCT | FAZ IGUAL para o mesmo cadastro. | `test_v3_F4c_a_cl38d_muda_o_FATOR_e_nao_o_relogio` | C/regras.py:88-89, B:4440 |
-| 22 | O intervalo noturno é retirado pela mesma janela de prorrogação do turno. | M:121-173,2339-2351 | CLT art. 73, Súmula 60-II | FAZ IGUAL. Usa a função do v2. | `test_intervalo_na_prorrogacao_apos_5h_e_noturno` | C/regras.py:63,85-86, C/periodo.py:508-512, T/test_v3_parei_p5_parte_menor_que_todo.py:111 |
-| 23 | A janela noturna longa pode zerar acima de 26 horas ou contar uma faixa duas vezes. | M:94-119 | CLT art. 73, Súmula 60-II | FAZ IGUAL no defeito, pela função compartilhada. | `test_recorte_de_24h_da_meia_noite_intervalo_2230` | C/regras.py:85, C/periodo.py:487-512, T/test_v3_parei_p5_parte_menor_que_todo.py:270 |
-| 24 | HE noturna é repartida por período entre 50% e 100%. | M:411-484,1138-1162 | CLT art. 73, corte de 02/10 | FAZ IGUAL para os mesmos insumos. | `test_P5_HE50_noturna_pela_regra` | C/regras.py:957-968, C/alimentacao.py:128-135, T/test_v3_parei_p5_parte_menor_que_todo.py:68 |
-| 25 | O recorte isolado da HE pode perder a prorrogação após 5h. | M:476-478 | Súmula 60-II | FAZ IGUAL no defeito. Usa a mesma função de HE noturna. | não há | C/regras.py:957-968 |
-| 26 | A tolerância de pontualidade aplicada hoje é de 10 minutos por ponta. | M:60,2431-2435 | CLT art. 58, §1 | FAZ IGUAL. A insuficiência da regra continua compartilhada. | `test_i26_B3_a_fronteira_da_tolerancia_nos_DOIS_lados` | C/regras.py:115,289, B:5750 |
-| 27 | Duas pontas a mais de três horas dos marcos acusam Cadastro x Realidade e não descontam pontualidade. | M:2358-2374,2411-2430 | L-084 | FAZ IGUAL no comparador. | `test_v3_F9c_a_L084_recusa_o_marco_e_as_horas_CONTAM` | C/regras.py:114-115,289, B:4094 |
-| 28 | A pontualidade deve usar os marcos do dia da jornada. | M:2478,2518,2543,2623-2635 | L-084, L-085 | FAZ DIFERENTE. O novo ancora os marcos no dia publicado. O v2 ainda usa datas civis. A lei manda o dia da jornada. | `test_v3_B_I27a_e_b_o_marco_e_do_dia_da_JORNADA_nao_do_dia_da_BATIDA` | C/alimentacao.py:317-339, B:4244 |
-| 29 | Ida e volta da pausa não são pontas de atraso ou saída antecipada. | M:2536-2543,2599-2603 | L-084, O271 | FAZ IGUAL quando recebe os mesmos marcos. | `test_C10_a_IDA_para_o_intervalo_se_perdoa_por_PROXIMIDADE_e_a_VOLTA_por_JUIZ` | C/regras.py:276-288, B:3468 |
-| 30 | Entrada muito distante, sem marco de pausa, perde o previsto de entrada. | M:2543-2583 | Corte L-084-VENCE-O-T8 | FAZ IGUAL. | `test_v3_B_I27c_sem_intervalo_cadastrado_o_T8_derruba_o_marco_de_entrada` | C/regras.py:276-285, B:4271 |
-| 31 | A soma dos descontos de pontualidade é limitada ao previsto menos o trabalho real. | M:1395-1436 | L-093 | FAZ IGUAL. Usa o mesmo teto e a mesma repartição proporcional. | `test_v3_F9_a_tolerancia_e_o_teto_pelo_juiz_IMPORTADO` | C/regras.py:116,300-303, C/periodo.py:469-477, B:4070 |
-| 32 | Pausa batida por duração modifica o teto da pontualidade pelo valor declarado. | M:1164-1218,1395-1433 | L-093, corte de 22/12 | NÃO FAZ o julgamento de elegibilidade. Usa o valor carimbado pelo v2. | não há | C/alimentacao.py:345-348, C/regras.py:297-302 |
-| 33 | Turno aberto ou par relâmpago não gera desconto de pontualidade. | M:1293-1341 | Teto temporal, corte de 01/10 | FAZ IGUAL. | `test_v3_B_O271b_uma_batida_so_da_zero_pelo_TETO_nao_por_omissao` | C/regras.py:116,297-302, B:4134 |
-| 34 | Um par repetido só pode pagar uma vez. | M:745-749 | CLT art. 4, corte de 28/12 | NÃO DÁ PARA DIZER LENDO. A releitura elimina a cópia das rubricas, mas a alimentação da pontualidade ainda passa por cada período. | `test_v3_B_P4b_o_par_REPETIDO_paga_UM_turno_UMA_vez` | C/periodo.py:750-762, C/alimentacao.py:296-348, B:5363 |
-| 35 | Em dia que o cadastro não descreve, a pausa presumida não deve retirar trabalho real. | M:1836-1901,2194-2233 | L-084, L-031 | NÃO FAZ o julgamento independente. Recebe a decisão da pausa. | `test_turno_cheio_conserva_desconto_da_pausa_pre_assinalada` | C/periodo.py:772-777, C/alimentacao.py:35-39, T/test_v3_l084_turno_fechado.py:127 |
-| 36 | Falta descontada vem de ausência aprovada e é rateada pelos dias do registro. | app/folha/export.py:75-128,143-206, S/fechamento.py:1181-1184 | L-039 | FAZ IGUAL na lavratura pelo mapa comum. | `test_A1_zero_batidas_em_dia_previsto_e_falta_com_numero` | C/regras.py:554-555, S/fechamento.py:1475,1541, B:2211 |
-| 37 | Desde 12/2026, falta coberta por abono inteiro vigente não desconta. | app/folha/export.py:130-165,232-234 | Corte FALTA-COM-ABONO-2812-1710 | FAZ IGUAL pelo mapa comum. | não há | S/fechamento.py:1475,1541, C/regras.py:555, app/docs/LEIS.md:839 |
-| 38 | O abono cobre somente o previsto ainda descoberto pelo trabalho. | S/dia_pago.py:386-421, S/fechamento.py:1339-1361 | L-024, L-039, L-095, corte B21 | FAZ IGUAL pelo mapa comum. | `test_l2_B21_o_abono_se_CANCELA_no_dia_trabalhado` | S/fechamento.py:1482-1483,1545-1546, T/test_o287_leg2_absurdos_do_esmeril.py:276 |
-| 39 | Justificativa aprovada deve completar até o previsto. | S/fechamento.py:913-919, S/dia_pago.py:412-415 | Corte JUSTIFICATIVA-COMPLETA-ATE-O-PREVISTO | FAZ IGUAL no defeito. A grade ainda entrega abono zero nesse caso. | `test_lei_col789_abona_440_e_mensal_confere_com_a_soma_dos_dias` | S/fechamento.py:1482,1545, T/test_v3_justificativa_ate_previsto.py:103-114 |
-| 40 | Justificativa pendente ou rejeitada não paga. | S/dia_decidido.py:464-479, S/fechamento.py:913-918 | Mesmo corte | FAZ IGUAL pelo mapa comum. | `test_col428_justificativa_pendente_abona_zero` e `test_col428_justificativa_rejeitada_abona_zero` | S/fechamento.py:1482,1545, T/test_v3_justificativa_sem_aprovacao.py:71-74 |
-| 41 | Crédito parcial abate atraso no próprio dia. | S/dia_pago.py:280-287 | Corte de 17/09, L-093 | FAZ DIFERENTE. A lavra nova pode substituir o atraso líquido pelo bruto. A regra manda conservar o abatimento. | não há | C/regras.py:296-302, S/dia_pago.py:341-350 |
-| 42 | Dia previsto com furo só ganha o sinal após seu encerramento. | S/fechamento.py:453-499,1489-1498 | L-085, L-095 | FAZ IGUAL pela lista comum de furos. | `test_A1_zero_batidas_em_dia_previsto_e_falta_com_numero` | S/fechamento.py:1549-1552, S/dia_pago.py:297-303, B:2211 |
-| 43 | Folga trabalhada com escala certa paga 100%. Sem escala certa, conserva a hora trabalhada. | S/fechamento.py:1241-1272, S/dia_pago.py:236-269 | L-007, corte de 27/09 | FAZ IGUAL pela mesma partição entregue à lavra atual. | `test_v3_a_folga_trabalhada_segue_a_familia_1` | C/regras.py:390-396,418-475, C/alimentacao.py:409-429, B:4624 |
-| 44 | Feriado em folga e com escala certa pode pagar direto, respeitada a recusa vigente. | M:1704-1757 | L-097, emenda de 27/11 | NÃO FAZ o julgamento. Recebe o par já liberado ou bloqueado. | não há | C/alimentacao.py:568-579,652-655 |
-| 45 | A dobra do feriado retira o intervalo suprimido da dobra e mantém o trabalho inteiro. | S/fechamento.py:1247-1262, S/dia_pago.py:126-145,248-261 | Corte FERIADO-SEM-LIMITE-DO-SUPRIMIDO | FAZ IGUAL pela conta compartilhada na lavra atual. | `test_FS4_partido_o_suprimido_do_dia_sai_da_dobra_do_dia` | C/alimentacao.py:399-440,584-587, C/regras.py:905-921, B:6161 |
-| 46 | Dia com parte normal e parte de folga conserva a intra de ambas. | S/dia_pago.py:196-198,225-227,236-269 | L-031, corte de 30/09 | FAZ DIFERENTE. O novo pode substituir as duas parcelas por uma conta diária. A regra manda conservar ambas. | `test_lei_pre_assinalada_normal_conserva_intra_ft` | C/regras.py:845-896, S/dia_pago.py:341-350, T/test_v3_intra_dia_misto.py:77-85 |
-| 47 | Empresa CLT recebe piso legal. Empresa CCT recebe a convenção aplicável, com piso legal na falta ou empate do cadastro. | app/core/regua_cct.py:190-223,404-433 | L-034, L-035, L-036 | FAZ IGUAL na resolução da régua para os mesmos argumentos. | `test_C3_as_tres_flags_da_cct_sao_do_motor_e_pelo_NOME` | C/alimentacao.py:489-506, B:3124 |
-| 48 | A régua acompanha a vigência do vínculo, inclusive quando muda dentro do mês. | S/fechamento.py:989-1010 | L-021, L-034 | FAZ DIFERENTE. O novo resolve a CCT no início da janela. A lei manda considerar a vigência. | `test_S4_lei_fator_noturno_e_do_vinculo_do_dia` | C/alimentacao.py:489-506,659-666, T/test_v3_fator_noturno_vinculo.py:50-59 |
-| 49 | Intermitente não usa calendário de feriados nesse cálculo. | M:4061,4076 | Corte S6-INTERMITENTE-FERIADO-CURA-A | FAZ IGUAL. | `test_v3_A11_o_intermitente_nao_tem_jornada_previa` | C/alimentacao.py:651-654, C/regras.py:386-388, B:4883 |
-| 50 | Falta sem justificativa nos dias obrigatórios pode retirar o DSR da semana. | M:3043-3096,3953-3974 | Lei 605/49 | NÃO FAZ a conta semanal. | não há | C/regras.py:554-564, S/fechamento.py:1381-1383 |
-| 51 | Reflexo de DSR usa as extras, os dias trabalhados e os repousos, sem duplicar a dobra. | M:3095-3120,3973-3990 | Súmula 172, Lei 605/49 | NÃO FAZ. Recebe o resultado mensal do v2. | não há | C/regras.py:561-562, S/fechamento.py:1543 |
-| 52 | Banco de horas do comercial usa jornada proporcional e retira extras já pagas. | M:3909-3943 | CLT art. 59, §2 | NÃO FAZ. Recebe o ajuste mensal. | não há | C/regras.py:563-564, S/fechamento.py:1544 |
-| 53 | Colaborador isento pelo art. 62 não emite evento de ponto no TXT. | app/folha/export.py:487-490 | CLT art. 62 | NÃO FAZ. Regra da exportação. | não há | C/regras.py:529-564 |
-| 54 | TXT reúne atraso e antecipada e não duplica extras noturnas já contidas na HE. | app/folha/export.py:454-471,493-530 | L-095, corte de 24/09 | NÃO FAZ. Regra da exportação mensal. | não há | C/regras.py:529-564 |
-| 55 | Férias com batida retêm o TXT porque o pagamento de férias tem módulo próprio. | app/folha/export.py:1069-1080 | L-089, corte de férias | NÃO FAZ. Regra externa. | não há | C/alimentacao.py:445-448,675 |
-| 56 | Desligado não retém a folha por furo. Os dias pendentes ficam como informação ao DP. | app/folha/export.py:1446-1470 | Corte LEI-DESLIGADO-NAO-TRAVA | NÃO FAZ. Regra externa. | não há | C/alimentacao.py:640-675, app/docs/CORTES.md:795 |
-| 57 | Rescisão sai pela porta própria, lendo dias pagos e a mesma falta descontada. | app/folha/export.py:58-65,1053-1058, app/folha/services/rescisao_txt.py:106-206 | CLT art. 477 | NÃO FAZ. A rescisão ainda lê a versão motor. | não há | C/regras.py:529-564, app/folha/services/rescisao_txt.py:151-157 |
-| 58 | Trabalho no buraco entre vínculos entra em horas cruas, sem HE presumida. | S/fechamento.py:1022-1102 | L-007, L-099, O85 | FAZ IGUAL na lavra pelo mesmo mapa de órfãos. | `test_A10_batida_fora_da_vigencia_do_vinculo` | S/fechamento.py:1474,1540, S/dia_pago.py:287-290, B:2411 |
-| 59 | HE acima do limite, sem decisão, retém somente a pessoa. | app/folha/export.py:1190-1222 | L-097, emenda de 17/12 | NÃO FAZ. Regra da porta de exportação. | não há | C/alimentacao.py:640-675, app/docs/LEIS.md:685 |
-| 60 | A exibição do total pago reúne trabalho normal, folga paga e folga-feriado. | S/dia_pago.py:951-991 | L-095, O156 | NÃO DÁ PARA DIZER LENDO. Falta a integração dos leitores com a nova versão. | não há | C/alimentacao.py:409-429, S/dia_pago.py:248-261,341-350 |
-| 61 | A ordem de entrega das batidas não deve alterar o dinheiro. | M:1011-1026,2776 | L-110, propriedade P3 | FAZ DIFERENTE. O novo ordena a entrada. O v2 ainda contém comparação de distância com sinal. A propriedade manda o resultado independente da ordem. | `test_v3_B_B27_PINADO_a_ordem_da_lista_nao_muda_o_dia` | C/nucleo.py:84-106, B:5335 |
-| 62 | Par acima do teto do dia fica aberto, salvo dobra com lastro. | app/ponto/turnos.py:74-86,1440-1458 | O276, O316 item 3 | NÃO FAZ esse julgamento. Recebe períodos formados pelo juiz. | `test_A6_PINADO_o_par_alem_do_teto_do_dia_NAO_fecha` | C/alimentacao.py:96-115, B:2290-2320 |
-| 63 | Par de zero ou um minuto é marca sobrando. | app/ponto/turnos.py:137-138,1493 | O316, B13/B14 | NÃO FAZ a decisão de formação do turno. | não há | C/alimentacao.py:96-115 |
-| 64 | O teto diário de tolerância de pontualidade é de 20 minutos. | M:61,2431-2435 | CLT art. 58, O316 item 2 | FAZ IGUAL na omissão. O valor está declarado, mas falta seu exercício na conta. | `test_F9_a_tolerancia_tem_dois_numeros_e_o_segundo_e_diario` | C/regras.py:115,289, T/test_f0_conformidade.py:163-213, B:3366 |
-
-### Contagem
-
-| Resultado | Regras |
-|---|---:|
-| FAZ IGUAL | 31 |
-| FAZ DIFERENTE | 9 |
-| NÃO FAZ | 18 |
-| NÃO DÁ PARA DIZER LENDO | 6 |
-| **Total** | **64** |
-
-## (3) Os abertos
-
-### Pendências do esmeril de outubro
-
-| Item | Destino | Motivo | Fonte |
-|---|---|---|---|
-| I9 | JÁ RESOLVIDO | O315 resolveu a distinção entre par quebrado, dia sem número e dia cujo número deve ser conservado. | BL:1823, RA:785 |
-| I14 | JÁ RESOLVIDO | Régua de excedente restrita ao turno partido. Promessa da tela corrigida. | BL:1824, app/core/regua_cct.py:100-113 |
-| I16b | AINDA VALE | A lei foi respondida. O teto do dia já aparece no fechament
-
-[truncado em 20000 de 33453 caracteres]
-
-_8455 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8456 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
