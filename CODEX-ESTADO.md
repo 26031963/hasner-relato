@@ -1,7 +1,479 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 21:20** · publicado em **28/12/2026 21:21** (UTC-3)
+> Ultima resposta processada: **28/12/2026 21:27** · publicado em **28/12/2026 21:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 21:27 · sessao 1e68d2f0f8b1 · - · - · origem=Ronald (tmux)
+
+RESUMO: achado | teto 640 de produto e 640 de teste | números com leitor 1 de 4 | recomendação: confirmar o login pessoal como entrada e aprovar somente as leituras que já têm fonte na casa | onde: app/docs/CORTES.md:2433
+
+## 1. Contrato das três telas
+
+A contagem acima considera um leitor de postos descobertos pela regra atual. Os quatro números completos da versão 4 ainda dependem de leitores adicionais. Nenhuma fórmula de negócio deve nascer no celular. app/core/views.py:661, app/docs/LEIS-UI.md:23.
+
+### Meu dia
+
+| O que o protótipo mostra | Leitor e destino nesta fatia |
+|---|---|
+| 1. Postos totalmente descobertos | `montar_painel_operacional` devolve postos classificados como descobertos. Reaproveitar a contagem existente, com o alcance do supervisor e a situação atual da cobertura explicitada. app/core/services/painel_op.py:253, app/core/views.py:661. |
+| 2. Posições sem cobertura | Sem leitor do saldo exato. O painel tem previsto e presença, mas seu `total` representa a equipe cadastrada. Fora. app/core/services/painel_op.py:257,268. |
+| 3. Coberturas em andamento | Sem leitor da situação exigida pelo protótipo. Fora pelo x_3. app/docs/CORTES.md:3054. |
+| 4. Pendências que pedem ação do supervisor | Sem leitor exato. `exige_o_admin` conta validar e decidir, mas a responsabilidade individual do supervisor e os pedidos de autorização ainda faltam. Fora o total integral. app/chamados/services/verbos.py:25. |
+| Lista de postos totalmente descobertos | A mesma lista classificada que alimenta o primeiro número. app/core/services/painel_op.py:260. |
+| Lista de posições vagas, com e sem substituto | Sem leitor completo. Fora pelo x_3. app/docs/CORTES.md:3057. |
+| Quantidade de vagas sem solução | Sem leitor. Fora pelo x_3. app/docs/CORTES.md:3054. |
+| Lista e quantidade de coberturas atrasadas | Sem leitor. Fora pelo x_3. app/docs/CORTES.md:3054. |
+| Lista e quantidade de substitutos que chegaram | Sem leitor da situação definitiva. Fora pelo x_3. app/docs/CORTES.md:3055. |
+| Lista de respostas para validar | `resolver_lavrado.fila` devolve casos com lado, verbo, motivo e resposta. Entra para consulta dos casos do recorte. app/chamados/services/resolver_lavrado.py:104. |
+| Lista de pedidos para autorizar e respectivos totais | Sem leitor confirmado. Fora. [nao verificado] |
+| Últimas batidas, 2, 4 e 8 horas, e quantidade | `cell_ultimas_batidas` lê marcações cruas e geofence. Reaproveitar a leitura com janela e recorte parametrizados, antes do limite de resultados. app/core/cell.py:7. |
+| Busca de pessoas e postos | `qs_colaborador` e `_posto`, limitados ao universo autorizado antes da busca. app/core/busca.py:116,172. |
+| Comece por aqui, três primeiros e fila completa | Sem leitor da ordem de prioridade da versão 4. Fora essa ordenação. app/docs/CORTES.md:3054. |
+| Todos os casos por posto | `tarefa_do_dia` devolve ações exigíveis por marco e responsável. A Resolver fornece casos da central para consulta. app/chamados/services/tarefa_do_dia.py:43,1300. |
+| Com você, com o colaborador, com o DP | Há leitores de verbo, departamento e responsável. Sem leitor da partição exata nesses três grupos. Fora os três contadores. app/chamados/services/verbos.py:30, app/chamados/utils.py:40. |
+| Ocupação por posto, barra e proporção | Sem leitor do denominador operacional completo da versão 4. Fora. app/core/services/painel_op.py:253. |
+| Postos em ordem e quantidade | Sem leitor confirmado de posto sem qualquer caso do protótipo. Fora. [nao verificado] |
+| Casos resolvidos hoje e quantidade | `dia_a_dia` devolve atos humanos, sem equivalência confirmada com casos resolvidos. Fora. app/core/atos_de_gestao.py:603. |
+| Posto mais próximo, visita registrada e horário | Sem leitor confirmado. Fora. [nao verificado] |
+| Próximo compromisso e solicitações à central | Sem leitor confirmado. Fora. [nao verificado] |
+
+### Postos e detalhe do posto
+
+| O que mostra | Leitor e destino |
+|---|---|
+| Todos, quantidade e lista | `postos_e_donos` devolve posto ativo, praça, empresa e dono. Entra limitado ao recorte. app/core/views_supervisao_campo.py:23. |
+| Falta gente, quantidade e lista | Sem leitor completo que inclua substituições. Fora. app/docs/CORTES.md:3057. |
+| Completos, quantidade e lista | Mesma dependência. Fora. app/core/services/painel_op.py:243. |
+| Equipe, quantidade e nomes | `postos_com_equipe` já devolve esses campos. Entra. app/core/views_supervisao_campo.py:40. |
+| Pessoas em turno agora | `gaveta_posto.equipes` devolve cada pessoa com turno aberto ou `None`. Entra. app/colaboradores/services/gaveta_posto.py:28. |
+| Quem falta e quem vem substituir | Sem leitor exato. Fora pelo x_3. app/docs/CORTES.md:3054. |
+| Empresa, praça e município | Cadastro do posto e leitor de postos e donos. app/colaboradores/models.py:219,230,231, app/core/views_supervisao_campo.py:23. |
+| Escala de cada integrante | `equipe_com_escala` devolve escala vigente e eventual posto diferente da escala. Entra. app/colaboradores/services/gaveta_posto.py:39. |
+| Dia, Noite, Folga, suas listas e contadores | Sem leitor desses três agrupamentos prontos. Fora os agrupamentos. app/colaboradores/services/gaveta_posto.py:39. |
+| Semana, dias previstos, trabalhados e folgas | `semana` devolve a grade com sete dias, equipe e situação de cada dia. Leitor existente, mas fica para outra fatia pelo custo. app/colaboradores/services/gaveta_posto.py:53. |
+
+### Pessoa — Hoje
+
+| O que mostra | Leitor e destino |
+|---|---|
+| Nome, posto, escala e telefone | `ficha_do_cabecalho` devolve esses campos, sem cálculo de horas. app/colaboradores/services/ficha.py:219,267. |
+| Situação do aplicativo | A mesma ficha devolve plataforma, última batida e disponibilidade de canal de aviso. app/colaboradores/services/ficha.py:139. |
+| Entrada, saída, intervalo e volta | `dia_da_pessoa` devolve relógio previsto e marcações efetivas, inclusive a identificação das retratadas. app/chamados/services/resolver.py:356. |
+| Problema, pergunta, resposta e responsável atual | `tarefa_do_dia`, `RespostaParaTela` e `dia_da_pessoa`. app/chamados/services/tarefa_do_dia.py:43, app/chamados/services/apresentacao_resposta.py:8, app/chamados/services/resolver.py:356. |
+| Distância da batida | `dia_da_pessoa` devolve o tipo e a distância gravados no alerta GPS. app/chamados/services/resolver.py:379. |
+| Chegou ao celular e apareceu na tela | `anotar_para_o_admin` fornece os registros para perguntas vivas aguardando resposta. app/chamados/services/pergunta_no_aparelho.py:59. |
+| Horários de resposta e validação | `RespostaParaTela` devolve leitura da decisão vigente e seus horários. app/chamados/services/apresentacao_resposta.py:29. |
+| Trilha inteira do aviso imediato do turno | Sem leitor confirmado. Fora. [nao verificado] |
+| Situação da cobertura da pessoa e do posto | Sem leitor completo. Fora pelo x_3. app/docs/CORTES.md:3054. |
+| Sugestão de substituto livre | Fora pelo x_3. app/docs/CORTES.md:3058. |
+| Pedidos de mudança, próximo caso e quantidade de respostas para validar | Sem leitor da fila específica do supervisor. Fora. [nao verificado] |
+| Últimos 14 dias | `contexto_calendario`, em janela personalizada, devolve dias, situações e batidas. app/colaboradores/services/calendario.py:365,945. |
+
+### Pessoa — No tempo
+
+| O que mostra | Leitor e destino |
+|---|---|
+| Calendário mensal, meses anterior e seguinte, legenda | `contexto_calendario` devolve dias, situação, rótulos e navegação. app/colaboradores/services/calendario.py:945,1031. |
+| Lista de casos do mês | `montar_chamados_fio` devolve os chamados da pessoa, inclusive encerrados. `dias_do_fato` fornece as datas para o recorte mensal. app/chamados/services/fio.py:576, app/chamados/juizes.py:197. |
+| Detalhe do dia, previsto e batido | `dia_da_pessoa`. app/chamados/services/resolver.py:356. |
+| Respostas, validações e decisões anteriores | `historico_do_chamado` devolve os eventos do caso. app/chamados/services/historico.py:147. |
+| Marca de caso no calendário | O calendário já fornece a indicação de chamado vivo. A marca de qualquer caso histórico fica fora até haver leitor correspondente. app/colaboradores/services/calendario.py:945. |
+| Trilha completa de envio, entrega e exibição de perguntas encerradas | Sem leitor confirmado. Fora. [nao verificado] |
+
+## 2. Quem vê o quê
+
+- A entrada permanece `/webview/gestao-campo/`, com `tem_acao(user, 'gestao_campo')`, carimbo do app e resposta 404 para quem estiver fora. Acrescentar restrição a GET. app/core/urls.py:26, app/core/views_gestao_campo.py:9.
+- **Achado:** `LigacaoConta` liga uma conta de gestão a uma pessoa. O login pessoal do celular é `Colaborador.usuario`. São ligações distintas e a conta administrativa é recusada no login móvel. app/colaboradores/models.py:351,670, app/api/login_helpers.py:149.
+- Contrato proposto: login pessoal → pessoa → `ligacoes_vivas` por `colaborador_id` → postos cujo dono efetivo é essa pessoa, por `donos_dos_postos`. app/colaboradores/services/estrutura.py:335,149.
+- Adaptar o leitor oficial `get_postos_visiveis` para esse caminho. Hoje o recorte por dono exige o perfil `supervisor_posto`, que o x_1 mantém vazio. app/colaboradores/mixins.py:198,220.
+- O recorte vale para listas, contadores, busca, endereço direto da pessoa e histórico. app/docs/LEIS-UI.md:12, app/docs/CORTES.md:2437.
+- Ao trocar a conta de gestão durante o dia, a ligação anterior termina. Na próxima consulta, a leitura usa a ligação vigente. O login pessoal continua pertencendo à mesma pessoa. app/colaboradores/services/estrutura.py:448.
+- Os atos anteriores continuam atribuídos a quem estava ligado no instante do ato. app/core/atos_de_gestao.py:569.
+
+## 3. Sem posto
+
+**“Você ainda não tem postos sob sua supervisão.”** Proposta para a resposta vazia. Nenhum nome, posto, histórico ou contador da empresa aparece. app/colaboradores/services/estrutura.py:149, app/docs/CORTES.md:2437.
+
+## 4. Superusuário em teste [nao verificado]
+
+Uma proposta: ver todos os postos ativos, inclusive os sem dono, com a indicação **Visão de teste — todos os postos**, pelo portão existente. app/colaboradores/mixins.py:208,322.
+
+O teste atual simula a entrada do superusuário por token. A entrada real desse login pelo aplicativo precisa ser confirmada, pois o login móvel administrativo é recusado. app/core/tests/test_gestao_campo.py:114, app/api/login_helpers.py:155. [nao verificado]
+
+## 5. Custo com 100 pessoas
+
+Estimativas estáticas, excluindo consultas comuns de sessão e autorização. Tempo real e totais definitivos [nao verificado].
+
+- **Meu dia:** aproximadamente 26–29 consultas no caminho limpo, somando painel, Resolver lavrada e últimas batidas. Há acréscimos variáveis por turnos encerrados e avisos pendentes. app/core/services/painel_op.py:74,285, app/chamados/services/resolver_lavrado.py:104,134.
+- **Postos:** 7–8 consultas em lote. Detalhe de um posto com escala: 8–10. app/core/views_supervisao_campo.py:23,40, app/colaboradores/services/gaveta_posto.py:28,39.
+- **Semana do posto:** aproximadamente 103 consultas para 100 integrantes, antes das explicações de buracos. Fica fora. app/escala/services/semana_do_posto.py:90,126,177.
+- **Pessoa — Hoje:** uma pessoa por abertura. Calendário com teto existente de 55 consultas, acrescido do cabeçalho e detalhe do dia. app/core/tests/test_selo_performance.py:260,439.
+- **Pessoa — No tempo:** mesmo teto do calendário, acrescido da leitura dos chamados. Total exato [nao verificado]. app/chamados/services/fio.py:576.
+- O leitor pesado é a Resolver ao vivo, seguido da leitura de calendário e da semana do posto. A tabela `CasoResolverLavrado` já guarda motivos, verbos, responsáveis, referências e respostas. app/chamados/models.py:5629.
+- Reutilizar `resolver_lavrado.fila` com seu controle de validade, avisos pendentes e retorno à fonte viva. A implementação atual carrega a tabela inteira e precisa receber o recorte. app/chamados/services/resolver_lavrado.py:20,104.
+- Medir futuramente na sombra com 100 pessoas, por tela, SQL, tempo mediano, p95, volume lido, lista fresca e vencida, turno noturno, troca de ligação e escala personalizada. Meta proposta de p95 até 1 segundo. [nao verificado]
+
+## 6. Fora pela cobertura
+
+- Quantidade e lista de posições vagas, cobertura sem solução e cobertura simultânea por titular. app/docs/CORTES.md:3053,3057.
+- A caminho, atrasada, chegou, terminou, não veio, respectivos horários e listas. app/docs/CORTES.md:3054.
+- Prioridade da fila fundada em cobertura atrasada ou falta descoberta. app/docs/CORTES.md:3054,3057.
+- Identificação de quem substitui quem, confirmação da chegada e situação do posto após substituição. app/docs/CORTES.md:3055.
+- Sugestão de substitutos, conferência de descanso, disponibilidade e efeito em outros postos. app/docs/CORTES.md:3058.
+- Mandar, substituir, cancelar cobertura e comunicar ao celular. app/docs/CORTES.md:3059,3060.
+- Separadamente, ficam fora todas as gravações de ponto, validações, cobranças, visitas, agenda, mudanças de posto ou escala e permutas, pelo limite de leitura do x_1. app/core/views_gestao_campo.py:13.
+
+## 7. Duas cascas e aplicativo
+
+Reaproveitar `base_tpl`, `hx-view-sm`, cartões, botões e o componente Voltar. O aplicativo já recebe o ícone Gestão pelo servidor. app/templates/core/gestao_campo.html:1,18, app/api/painel_do_app.py:58.
+
+Abas inferiores Meu dia e Postos com os componentes existentes. Pessoa abre por detalhe, com Hoje e No tempo. Efetivo e Agenda ficam fora. app/templates/core/config/contas_setores.html:7, app/static/css/hasner-ponto.css:508.
+
+Provar ambas as cascas, o retorno interno e a entrada pelo aplicativo, sem alterar o CSS compartilhado. .claude/skills/front-ui/SKILL.md:15.
+
+## 8. Fatias e teto proposto
+
+| Fatia | Produto | Teste | Arquivos | [nao verificado]
+|---|---:|---:|---|
+| 1. Escopo, entrada e Postos | 190 | 220 | `app/colaboradores/mixins.py`, `app/core/views_gestao_campo.py`, `app/core/views_supervisao_campo.py` |
+| 2. Meu dia | 230 | 210 | `app/core/services/painel_op.py`, `app/chamados/services/resolver_lavrado.py`, `app/core/cell.py` |
+| 3. Pessoa | 220 | 210 | `app/core/views_gestao_campo.py`, `app/templates/core/gestao_campo.html` |
+| **Total** | **640** | **640** | Testes em `app/core/tests/test_gestao_campo.py:32` e partials da tela |
+
+Proposta de uma volta por fatia, condicionada a novo aval. CLAUDE.md:277.
+
+**Caso de origem proposto:** em dados de teste, 28/12/2026, competência 01/2027, dois supervisores, 100 pessoas e postos distintos. Um posto sem ninguém e outro com turno noturno aberto. Conferir listas, batidas, histórico, troca de ligação durante a sessão, tentativa de endereço alheio e ausência de gravação. app/core/tests/test_gestao_campo.py:74, app/colaboradores/tests/test_porta_posto_supervisor.py:243.
+
+## 9. Defeitos a plantar futuramente
+
+1. Contar posto parcialmente ocupado como totalmente descoberto. O teste deve falhar. app/ponto/selecao_periodo.py:246.
+2. Contar equipe inteira como posições vagas. Deve falhar; número indisponível nesta fatia. app/core/services/painel_op.py:268.
+3. Exibir cobertura vencida como em andamento. Deve falhar na fatia de cobertura. app/docs/CORTES.md:3054.
+4. Contar resposta entregue ao DP como pendência pessoal do supervisor. Deve falhar; total indisponível nesta fatia. app/chamados/utils.py:40.
+
+Acrescentar defeito de vazamento ao trocar a ligação e acessar diretamente uma pessoa de outro posto. app/colaboradores/services/estrutura.py:448.
+
+## 10. Lei viva
+
+**Divergência que precisa de resposta:** o x_1 associa a entrada do supervisor à conta, enquanto o corte vigente determina login pessoal no celular. O código confirma essa separação. app/docs/CORTES.md:2433, app/api/login_helpers.py:149.
+
+O restante do contrato respeita contador igual à lista, um leitor por regra, botão somente quando age, previsão pela grade e teto explícito. app/docs/LEIS-UI.md:12,23,39, CLAUDE.md:130,277.
+
+Contrato entregue somente em leitura. Nenhum arquivo alterado, teste executado ou ambiente operacional consultado. [nao verificado]
+
+## 28/12 21:26 · sessao 0c47cd921af5 · ESCOPO-POR-BASE · leitura · origem=Code
+
+RESUMO: pronto | T1 produto 985, teste 850 | T2 produto 580, teste 540 | perguntas de lei: 0 | onde: app/core/views_contas_setores.py:231-302
+
+**O que existe e o que falta**
+
+1. A página, as três abas, a gaveta, a barra dos 14 módulos e a área Atividades já existem. `app/core/views_contas_setores.py:205-302`
+2. A tela ainda é exclusivamente GET, com guarda própria, e exclui contas inativas. `app/core/views_contas_setores.py:29-49`
+3. Setor, código futuro e fábrica ainda saem da regra provisória da sombra. Essa fonte deve ser substituída pelo Miolo. `app/core/regra_contas_setores.py:1-35`
+4. O Miolo já tem classificação, geração de código, reserva, praças, definição de pessoa, revisão e auditoria estrita. `app/colaboradores/services/contas_setores.py:137-226`
+5. Já existe a projeção de módulos próprios, emprestados e recebidos por cobertura. `app/colaboradores/queries.py:107-136`
+6. A criação pelo Miolo ainda nasce inativa e com senha inutilizável. O escritor de credenciais já sabe gerar a provisória e marcar a conta criada. `app/colaboradores/services/contas_setores.py:178-187`, `app/core/credenciais.py:285-299`
+7. Redefinir e Exigir existem no serviço. Falta ligá-los à gaveta. `app/core/credenciais.py:303-335`
+8. Bloquear, Reativar, Promover e Rebaixar precisam completar o escritor de credenciais, com proteção dos alvos e concorrência. `app/core/credenciais.py:373-383`, `app/core/views_usuarios.py:83-106`
+9. Falta tratar a conta legada bloqueada, ainda sem classificação, ligada a pessoa desligada. A classificação atualmente exige conta ativa. `app/colaboradores/services/contas_setores.py:159-175`
+10. Praça, situação do login antigo, etiquetas, pílulas novas e recuperação do último acesso ainda não estão na lista. `app/core/views_contas_setores.py:22-26,182-194`
+11. Atividades já reconhece ligação, senha, bloqueio e acesso integral. Faltam Exigir e os novos atos de configuração pertinentes. `app/core/atos_de_gestao.py:375-387`
+12. **T1:** pôr a pessoa na conta e redefinir sua senha. **T2:** emprestar o módulo, operar Setores, cobertura, fábrica e Desfazer. Juntas cumprem o caso JSP04. `app/docs/CORTES.md:2890-2891`, `x_1_aval.txt:4,7`
+
+=== PEDIDO
+
+PAPEL: construir
+
+OBRA: ESCOPO-POR-BASE, tela Contas e setores que grava, bloco T1 — aba Contas e gaveta da conta.
+
+APETITE: até **985 linhas de produto e 850 de teste**, contando as linhas que entram. Um commit e uma volta depois da primeira leitura do verificador. [nao verificado]
+
+- T1 original, C1: 650 de produto e 450 de teste. [nao verificado]
+- Emenda E6: mais 115 de produto e 140 de teste. [nao verificado]
+- Acréscimo da senha e do bloqueio: reservar 220 de produto e 260 de teste para T1. [nao verificado]
+- T2 recebe os 30 de produto e 40 de teste restantes, passando a 580 de produto e 540 de teste. [nao verificado]
+
+A divisão consome exatamente o adicional autorizado de 250/300 e conserva o teto conjunto de duas voltas da Tela. T1 e T2 têm pousos próprios. Não couber, PARE e diga o que ficou de fora. `x_3_contrato.md`, C1 e E6, `x_5_senha_e_bloqueio.txt:20`, `x_1_aval.txt:6-7`
+
+BASE: @H@. COPIA: @W@ (HEAD = BASE, limpa).
+
+A BASE é a junção da main com as três peças, tela no desenho, Miolo e senha. Constrói já em cópia. Se uma delas mudar, a sessão refaz a junção. O pouso espera seus pré-requisitos. T2 abre sobre T1. `x_1_aval.txt:6-7` [nao verificado]
+
+**Anexos**
+
+- x_1 — UAC-NA-FRENTE-2812-2115, especialmente o item (3).
+- x_2 — Pedido T1 com as emendas.
+- x_3 — Contrato inteiro com emenda 1.
+- x_4 — CONTAS-E-SETORES-2712-1925.
+- x_5 — UAC-SENHA-E-BLOQUEIO-2812-1630.
+- x_6 — UAC-NO-DESENHO-2812-1615.
+- x_7 — Modelo de pedido aceito, para a forma.
+- x_8 — UAC-DOIS-NOMES-E-PRACA-2812-1115.
+
+CASO-DE-ORIGEM: em dados de teste, JSP04, conta comum, 28/12/2026, comp nenhuma. O superusuário abre Contas e setores, classifica a conta como SUP, atribui col01 e escolhe praça cadastrada. A lista e a gaveta mostram a mesma identidade, a pessoa e a configuração para a virada. Clica em Redefinir, recebe a provisória uma vez e derruba a sessão anterior da conta. JSP04 entra, continua obrigada a trocar a senha ao tentar outra página e, depois da troca, segue normalmente. Atividades mostra quem atribuiu e quem redefiniu, com os horários. O último acesso registrado não desaparece e as 33 respostas legadas de `tem_acao` continuam iguais. Na T2, completa-se o caso emprestando Folha ao SUP, com origem DP. `app/core/credenciais.py:271-335`, `app/colaboradores/services/contas_setores.py:159-226,263-265`, `x_1_aval.txt:4`
+
+ARQUIVOS:
+
+```text
+app/core/views_contas_setores.py
+app/core/regra_contas_setores.py
+app/core/urls.py
+app/core/views_config.py
+app/core/views_usuarios.py
+app/core/credenciais.py
+app/core/atos_de_gestao.py
+app/core/portas.py
+app/core/filtro.py
+app/colaboradores/queries.py
+app/colaboradores/services/contas_setores.py
+app/colaboradores/services/estrutura.py
+app/templates/core/config/hub.html
+app/templates/core/config/contas_setores.html
+app/templates/core/config/_contas_setores_contas.html
+app/templates/core/config/_contas_setores_conta.html
+app/templates/core/_filtro_campos.html
+app/core/tests/test_contas_setores_tela.py
+app/core/tests/test_contas_setores_sombra.py
+app/core/tests/test_contas_setores_atividades.py
+app/core/tests/test_smoke_contas_setores.py
+app/core/tests/test_contract_filtro_universal.py
+app/core/tests/test_chave_contas.py
+app/colaboradores/tests/test_contas_setores_escritor.py
+```
+
+`test_contas_setores_tela.py` é novo. Os demais sítios já existem na árvore, com os escritores e leitores discriminados abaixo.
+
+leitores:
+
+- `app/colaboradores/mixins.py:334-347` — `tem_acao`, juiz vigente dos direitos e do passe integral.
+- `app/core/views_contas_setores.py:98-114` — `acesso_hoje`, interface da tela e da sonda para os 33 direitos.
+- `app/colaboradores/models.py:706-817` — setores, módulos, concessões, identidade da conta, reservas, praças, coberturas e revisão.
+- `app/colaboradores/queries.py:95-136` — praças cadastradas elegíveis e projeção de módulos em sombra.
+- `app/colaboradores/services/estrutura.py:334-393,416-465` — ligação viva, titular e elegibilidade.
+- `app/colaboradores/models.py:670-704` — histórico dos períodos da ligação.
+- `app/core/credenciais.py:271-281` — marca de troca obrigatória e distinção do login pessoal.
+- `app/core/models.py:349-390` — LogAuditoria e marca persistente da senha.
+- `app/core/views.py:62-73` — produtor da trilha de login do site.
+- `app/core/atos_de_gestao.py:579-617,634-685` — Atividades e leitores da Gestão de campo.
+- `app/core/filtro.py:34-51,70-107,152-212` — contrato universal dos filtros.
+- `app/pautas/services.py:72-92` — identidade de autoria das rotinas, incluindo o primeiro superusuário ativo.
+- `app/templates/core/_drawer_generico.html:13-46,87-101` — abertura, descarte de resposta aposentada e fechamento da gaveta.
+- `app/core/respostas.py:173-207` — resposta HTML e feedback da casa.
+- `app/colaboradores/urls.py:50` — endereço da ficha do colaborador cujo login pessoal está protegido.
+
+escritores:
+
+- `app/colaboradores/services/contas_setores.py:137-156` — coordenador, revisão, serialização e auditoria estrita.
+- `app/colaboradores/services/contas_setores.py:159-175` — `classificar_conta`.
+- `app/colaboradores/services/contas_setores.py:178-187` — `criar_conta`.
+- `app/colaboradores/services/contas_setores.py:190-195` — `definir_pracas`.
+- `app/colaboradores/services/contas_setores.py:198-226` — `definir_pessoa`.
+- `app/colaboradores/services/estrutura.py:424-465,482-534` — escritor canônico de ligação, troca e encerramento de período.
+- `app/core/credenciais.py:285-299,303-307,324-349` — criação marcada, Exigir, Redefinir e senha de promoção.
+- `app/core/credenciais.py:352-383` — escritores existentes de bloqueio e atividade, a completar para os atos da T1.
+- `app/core/views_usuarios.py:83-106` — escrita atual do acesso integral, a concentrar no serviço de credenciais.
+- `app/core/observ.py:94-152` — trilha estrita.
+- `app/core/portas.py:472-478,558-565` — registro dos escritores.
+
+decisoes:
+
+**D-1. Guarda.** Página, gaveta, criação, busca de pessoas e ações exigem `tem_acao(ator)` sem argumentos, que já responde exclusivamente para superusuário ativo. Usar o mesmo juiz na apresentação e no servidor. Preservar a recusa de acesso direto da tela atual. `app/colaboradores/mixins.py:334-347`, `app/core/views_contas_setores.py:29-45`
+
+**D-2. Endereços.** Crescer sobre as duas rotas atuais. Acrescentar GET `conta/nova/`, GET `pessoas/` e POST `acao/`. O hub oferece Contas e setores ao superusuário, ao lado da tela antiga. `app/core/urls.py:46-47`, `app/templates/core/config/hub.html:13`, `app/docs/CORTES.md:2891`
+
+**D-3. POST.** Toda gravação usa POST com CSRF obrigatório. Os GET continuam puros. A nova porta de escrita não recebe a isenção de CSRF da guarda atual. `app/core/views_contas_setores.py:29-36`, `CLAUDE.md:26-29`
+
+**D-4. Fonte.** A T1 passa a ler o Miolo. Retirar `regra_contas_setores.py`, conforme o destino já escrito nele. Preservar exclusivamente o mapeamento necessário para apresentar, pelo nome dos módulos, as respostas legadas de `tem_acao`. Catálogo, fábrica e concessões vêm das tabelas. `app/core/regra_contas_setores.py:1-35`, `app/colaboradores/queries.py:107-136`, `app/docs/CORTES.md:3141`
+
+**D-5. Universo.** Uma linha por `User.pk` da equipe, incluindo as contas bloqueadas. Incluir as contas criadas em preparação. Distinguir `User.pk` de `ContaEquipe.pk` ao chamar o escritor. `app/core/views_contas_setores.py:48-49,278-281`, `app/colaboradores/models.py:751-764`
+
+**D-6. Alvos protegidos.** Nenhum ato da T1 sobre a própria conta, `admin` ou `sistema`. Recusar também POST forjado. Os botões só aparecem quando o serviço admite o ato. `app/core/views_usuarios.py:83-106`, `x_5_senha_e_bloqueio.txt:12-13`, `app/docs/LEIS-UI.md:23-30,39-54`
+
+**D-7. Login pessoal.** Conta que também é `Colaborador.usuario` permanece consultável, com indicação e link para o cadastro. Nenhuma ação desta gaveta altera essa conta ou sua credencial. `app/core/credenciais.py:277-281`, `app/colaboradores/urls.py:50`
+
+**D-8. Classificação.** Conta ainda sem setor persistido apresenta **A decidir**. A sugestão existente por prefixo continua identificada como preparação. O botão **Atribuir**, no formulário de classificação, chama `classificar_conta`, recebe setor e praças por PK e grava a trilha `ContaEquipe/classificar_conta`. Nenhuma conta recebe Campo nesta etapa. `app/core/views_contas_setores.py:52-68`, `app/colaboradores/services/contas_setores.py:68-96,159-175`
+
+**D-9. Código.** O código vem do escritor de classificação ou criação e fica imutável. JSP e JDP conservam o número na conversão prevista. A conversão exata para GER01 também deve ser garantida pelo escritor. Recusar colisão e impedir que uma criação nova tome código reservado a uma conversão obrigatória. `app/core/regra_contas_setores.py:3-4`, `app/colaboradores/services/contas_setores.py:38-96`, `app/docs/CORTES.md:3164`
+
+**D-10. Atribuir pessoa.** Conta vaga ou ainda sem pessoa recebe **Atribuir**, chamando `definir_pessoa` com colaborador elegível ou nome externo. Na conta legada sem classificação, a classificação expressa pode integrar o mesmo ato, em transação única. A ligação grava `LigacaoConta/ligar_conta` e a fotografia da configuração. `app/colaboradores/services/contas_setores.py:159-175,198-226`, `app/colaboradores/services/estrutura.py:424-465`
+
+**D-11. Trocar.** Chamar `definir_pessoa` com o novo titular. Encerrar o período anterior e sua cobertura e abrir o período novo, preservando a conta e suas praças. Autor, instante e períodos ficam na trilha de estrutura. Recusar retirada de quem ainda possui postos. `app/colaboradores/services/contas_setores.py:198-226`, `app/colaboradores/services/estrutura.py:416-465,482-534`
+
+**D-12. Liberar.** Chamar `definir_pessoa` sem colaborador e sem nome externo. Encerrar o período e a cobertura, com `LigacaoConta/desligar_conta`. Preservar senha, sessões e permissões legadas. Mostrar a ressalva de entrada antes da virada. `app/colaboradores/services/contas_setores.py:198-226`, `app/docs/CORTES.md:2890`
+
+**D-13. Criar.** O botão chama `criar_conta` e, dentro da mesma transação coordenada, `credenciais.marcar_conta_criada`. A segunda função gera senha quando ela é inutilizável, cria a marca obrigatória e devolve a provisória uma vez. A conta nova permanece inativa, preparada para a virada, sem concessão legada. Trilhas de criação do Miolo e `User/criar_usuario_adm`, ambas sem senha. Falha de qualquer trilha desfaz conta, reserva, praça, marca e revisão. `app/colaboradores/services/contas_setores.py:178-187`, `app/core/credenciais.py:285-299`, `app/colaboradores/mixins.py:167-174`
+
+**D-14. Redefinir.** Chamar `credenciais.resetar_senha_de_sistema` pelo coordenador. Mostrar a provisória uma vez, marcar a troca, derrubar sessões do site e revogar tokens WebView. Preservar `last_login`. Trilha `User/reset_senha_adm`. `app/core/credenciais.py:317-335`
+
+**D-15. Exigir.** Chamar `credenciais.exigir_troca_de_sistema`. Marcar com ator e instante, conservar a senha e cobrar na próxima entrada. Trilha `User/exigir_troca_senha_adm`, com frase correspondente no leitor de Atividades. `app/core/credenciais.py:303-307`, `app/core/atos_de_gestao.py:380-387`
+
+**D-16. Bloquear.** Completar o escritor de `credenciais.py` com operação de estado explícito. Bloquear grava `is_active=False`, revoga as sessões da conta e registra `User/toggle_ativo_adm` com antes/depois. Confirmar pela casa. Repetição de POST obsoleto não alterna de volta o estado. `app/core/credenciais.py:317-321,352-383`
+
+**D-17. Reativar.** O mesmo escritor admite a conta legada bloqueada, grava `is_active=True` e chama o escritor de redefinição para gerar e marcar a provisória. Trilhas `User/toggle_ativo_adm` e `User/reset_senha_adm`. Conta criada exclusivamente para a preparação continua bloqueada até a virada, identificável pela reserva do código sem nome anterior. `app/core/credenciais.py:324-335,373-383`, `app/colaboradores/services/contas_setores.py:171-172,178-187`
+
+**D-18. Pessoa desligada.** Exibir Pessoa desligada e exigir, antes de Reativar, nova pessoa elegível ou pessoa externa. A troca e a reativação constituem um único ato transacional. Tratar também a conta legada bloqueada ainda sem `ContaEquipe`, permitindo sua classificação expressa sob a guarda do coordenador, sem relaxar a elegibilidade das portas de Gestão de campo. `app/colaboradores/services/contas_setores.py:159-175,198-226`, `app/colaboradores/services/estrutura.py:416-465`, `x_5_senha_e_bloqueio.txt:12`
+
+**D-19. Promover.** Concentrar no escritor de credenciais a escrita hoje feita por `alternar_super_admin`. Promover estabelece `is_superuser=True`, aproveita `senha_de_promocao`, marca a provisória e revoga os acessos anteriores. Trilha `User/alternar_super` com antes/depois, além da trilha de credencial correspondente. A confirmação informa o acesso integral e a consequência para a senha. `app/core/views_usuarios.py:83-106`, `app/core/credenciais.py:338-349`
+
+**D-20. Rebaixar.** Pelo mesmo escritor, estabelecer `is_superuser=False`, preservar o hash da senha e conservar as concessões legadas da conta. Trilha `User/alternar_super`. A confirmação informa que a conta perde o passe integral e volta aos direitos que já possui. A porta antiga delega ao escritor comum, preservando seu contrato. `app/core/views_usuarios.py:83-106`, `app/core/tests/test_chave_contas.py:157-202`
+
+**D-21. Último superusuário.** Bloquear e Rebaixar concorrem sob a mesma disciplina de travas. Travar ator e alvo em ordem estável, reler a autoridade do ator depois da trava, verificar a existência de superusuário ativo remanescente e recusar estado ou revisão obsoletos. Dois atos cruzados, inclusive um Bloquear contra um Rebaixar, não retiram o último passe integral. Atualizar o registro do escritor. `app/core/credenciais.py:77-95`, `app/core/portas.py:558-565`, `app/colaboradores/services/contas_setores.py:137-156`
+
+**D-22. Conta de assinatura.** Se o alvo for o primeiro superusuário ativo escolhido pelo auxiliar de autoria da casa, a confirmação explica a consequência para a assinatura das rotinas. `app/pautas/services.py:72-92`
+
+**D-23. Revisão.** O POST leva a revisão apresentada. O coordenador serializa classificação, criação, pessoa, praça e atos de credenciais. Repetição ou fotografia antiga recebe recusa e estado atualizado. Atos compostos são atômicos, seguindo a ordem de travas do escritor de estrutura. `app/colaboradores/services/contas_setores.py:137-156`, `app/colaboradores/services/estrutura.py:424-465`
+
+**D-24. Praça.** Selecionar uma ou mais praças por PK de `pracas_elegiveis_conta()`. Atribuir ou Trocar, no formulário de praça, chama `definir_pracas`, com trilha `ContaEquipe/definir_pracas`. Excluir A definir, T e praças inativas da escolha. Preservar referência histórica de praça inativada. Sem escolha anterior, mostrar A escolher. `app/colaboradores/queries.py:95-104`, `app/colaboradores/services/contas_setores.py:99-113,190-195`
+
+**D-25. Alcance.** Mostrar **Empresa toda** e o texto obrigatório: “A praça é uma etiqueta da conta. Ela ainda não limita o que esta conta vê.” Nenhuma consulta de autorização recebe a praça como condição. `app/docs/CORTES.md:3165`, `app/colaboradores/mixins.py:198-263,334-347`
+
+**D-26. Filtro.** Acrescentar Praça ao filtro universal, admitindo pertinência em um conjunto de PKs e preservando o uso escalar dos demais leitores. Praça, setor, busca e estado compõem por E. Uma conta com duas praças aparece em cada filtro individual e uma vez na lista geral. Preservar filtros em uso, vagas e cobrindo. `app/core/filtro.py:152-212`, `app/templates/core/_filtro_campos.html:73-107`, `app/docs/LEIS-UI.md:64-76`
+
+**D-27. Identidade apresentada.** Nome da pessoa vem da ficha ou do nome externo da ligação viva. Conta classificada sem titular apresenta Vaga. Conta legada ainda sem identificação da pessoa apresenta Falta dizer quem é. Histórico lê todos os períodos, inclusive encerrados. `app/colaboradores/models.py:670-704`, `app/core/views_contas_setores.py:177-195`
+
+**D-28. Último acesso.** Usar `User.last_login`. Quando vazio, procurar o último `LogAuditoria` da própria conta com `modelo=User` e `acao=login`. Sem qualquer registro, mostrar Sem registro. O mesmo valor alimenta lista, gaveta e pílulas. `app/core/views.py:62-73`, `app/core/atos_de_gestao.py:604-617`, `app/core/views_contas_setores.py:193,294`
+
+**D-29. Etiquetas.** Provisória resulta da marca persistente de troca obrigatória. Bloqueada resulta de `is_active=False`. Pessoa desligada resulta da situação da pessoa ligada. Podem coexistir na mesma conta. `app/core/credenciais.py:271-281`, `app/core/views_contas_setores.py:48-49`, `x_5_senha_e_bloqueio.txt:14`
+
+**D-30. Pílulas.** Provisórias, Bloqueadas e Paradas aparecem individualmente quando sua contagem for maior que zero. Bloqueadas ficam fora das demais contagens. Parada é conta ativa, com acesso registrado e último acesso há pelo menos 60 dias. Cada número corresponde exatamente à lista que seu filtro abre, conservando os outros filtros acesos. `app/core/views_contas_setores.py:71-96`, `app/docs/LEIS-UI.md:13-21`, `x_5_senha_e_bloqueio.txt:12,14`
+
+**D-31. Login antigo.** Acrescentar a coluna **Ainda entra pelo antigo**. Antes da virada, mostrar Vigente — Legado para a conta com conversão preparada, Não — conta impedida quando bloqueada e “—” para a identidade sem mudança. O resolvedor definitivo, prazo e alias de 90 dias pertencem à virada E1/E2. Nesta T1, nenhuma autenticação ou username é alterado por classificação. `app/docs/CORTES.md:3163-3164`, `app/core/views_contas_setores.py:60-68`
+
+**D-32. Módulos.** A gaveta mostra a configuração para a virada, com Faz, Vê, Nada, origem própria, fábrica, empréstimo e cobertura vigente. Usar `modulos_em_sombra`, completando sua apresentação para conservar as origens pertinentes e o maior nível. A barra e os blocos fecham pel
+
+[truncado em 20000 de 32027 caracteres]
+
+## 28/12 21:25 · sessao ae8d21c6359c · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 2 | observacoes 5 | proximo: completar roteiro antes do construtor | onde: app/docs/CORTES.md:3365
+
+**DIVERGENCIA**
+
+1. A medida do item (3) cobre a cura isolada, mas o aval mantém o pouso anterior «com estas tres excecoes». Falta exigir novamente zero piora nos 174+30 casos, zero mudança em turno que não cruza e releitura dos cadastros ou batidas alterados. Correção: explicitar ambos os portões. x_1_aval.txt:8; app/docs/CORTES.md:3365.
+2. O item (5) fixa três competências para regravação. A regra exige «toda competencia [...] em que a conta mudou» e «depois mede a porta». Correção: incluir toda competência elegível afetada, inclusive a 10 se couber, medir a porta, guardar a reversão e entregar a lista completa da 12 ao DP no mesmo dia. app/docs/CORTES.md:1423,3365.
+
+**OBSERVACAO**
+
+1. Escopo, teto, testes vermelhos e três exceções conferem. A pausa restante fica expressamente dispensada neste pouso. x_1_aval.txt:4-10. [nao verificado]
+2. Leitores: cálculo mensal, motores 12x36, Comercial e Plantão; Partido retorna antes da substituição. app/ponto/motor_calculo_v2.py:616-627,2742,3177,3325,3636,3979.
+3. Outro leitor direto é `montar_periodos_de`, que cria motor sem células alimentadas e, portanto, passa pela guarda anterior à cura. app/ponto/selecao_periodo.py:36-40; app/ponto/motor_calculo_v2.py:628-633,916.
+4. Nenhum leitor encontrado exige a cópia repetida. As somas a contam novamente, e a releitura possui proteção expressa contra a duplicação. app/ponto/motor_calculo_v2.py:325-399; app/ponto/calculador/periodo.py:721-760.
+5. Rearme B3 e nova junção estão corretos. Conferir o recibo APROVA-DIFF exigido pelo aval, pois a trava automática de digest pode dispensá-lo quando não há caminhos guardados. .claude/skills/paradas-e-avais/SKILL.md:20-39; app/docs/CORTES.md:3432-3433; bin/disjuntor.py:2664-2667.
+
+**NAO VERIFICADO:** registro do aval novo no CORTES, identidade da árvore c28, dados completos dos casos e impacto efetivo da cura.
+
+## 28/12 21:25 · sessao 8288722b9889 · - · - · origem=Ronald (tmux)
+
+**Pessoa**
+
+- Cabeçalho, posto, escala, telefone, situação do aplicativo: `ficha_do_cabecalho`, leitura sob demanda, sem horas, propostas ou pendências (`app/colaboradores/services/ficha.py:267`).
+- Previsto, batidas reais, GPS, distância gravada e respostas: `dia_da_pessoa` (`app/chamados/services/resolver.py:356`).
+- Pergunta, resposta vigente e horário: `RespostaParaTela` (`app/chamados/services/apresentacao_resposta.py:8`).
+- Chegada ao aparelho e exibição: `anotar_para_o_admin`, exclusivamente para perguntas vivas aguardando resposta. A chegada significa inclusão na resposta do servidor ao aparelho (`app/chamados/services/pergunta_no_aparelho.py:59`, `app/chamados/models.py:5614`).
+- Trilha completa de envio e entrega de perguntas encerradas: sem leitor confirmado.
+- Calendário de 14 dias e mês: `contexto_calendario`, modos custom e mes, com status, rótulos, batidas, chamados vivos e navegação (`app/colaboradores/services/calendario.py:365`, `:818`, `:945`, `:1031`).
+- Casos do mês: `montar_chamados_fio` devolve chamados inclusive encerrados, e `dias_do_fato` dá sua data em lote. Perguntas encerradas completas ficam fora dessa leitura (`app/chamados/services/fio.py:576`, `:405`, `app/chamados/juizes.py:197`).
+- Histórico dos atos: `historico_do_chamado`, incluindo nascimento, followups, estado, resposta, validação e materialização (`app/chamados/services/historico.py:69`, `:147`).
+
+**Postos**
+
+- Equipe e turno efetivamente aberto: `equipes`, estima-se 5–6 consultas para 100 pessoas em lote (`app/colaboradores/services/gaveta_posto.py:28`, `app/ponto/turnos.py:2359`, `app/escala/alimentacao.py:107`).
+- Escala vigente: `equipe_com_escala`, estima-se 8–10 consultas, incluindo equipe (`app/colaboradores/services/gaveta_posto.py:39`, `app/escala/alimentacao.py:332`).
+- Semana: `semana` e `grade_do_posto`, 103 consultas para 100 pessoas antes de consultar explicações individuais de buracos (`app/colaboradores/services/gaveta_posto.py:53`, `app/escala/services/semana_do_posto.py:90`, `:126`, `:177`).
+- Dia/noite/folga: sem leitor dos três grupos e respectivos contadores já prontos. O painel fornece previsão e tipo de turno individual (`app/core/services/painel_op.py:199`).
+
+**Custo de Pessoa**
+
+- Calendário existente tem teto de 55 consultas, mais 20 por dia pendente quando habilitada a preparação de atos (`app/core/tests/test_selo_performance.py:260`, `:284`). Usar uma pessoa por abertura, sem preparação desses atos.
+- Leitura curta de status do dia pela D4 com carga única suporta toda a janela, estima-se 5–7 consultas de base, mais 5–6 quando precisa da natureza do dia, consultada uma vez por pessoa com carga compartilhada (`app/ponto/turnos.py:3318`, `:3154`, `app/ponto/status_dia.py:222`).
+- Tempo e SQL total da nova tela [nao verificado].
+
+## 28/12 21:24 · sessao 717a432d610e · - · - · origem=Ronald (tmux)
+
+**Meu dia**
+
+- Postos totalmente descobertos: há leitor de presença atual, `montar_painel_operacional`, cujo resultado `descoberto` corresponde a previsto positivo e nenhuma presença. Contador em `app/core/views.py:661`. A cobertura futura permanece fora. `app/core/services/painel_op.py:243-270`, `app/ponto/selecao_periodo.py:237-251`.
+- Posições vagas: sem leitor exato. O painel fornece previsão individual e presença, mas `total` significa equipe cadastrada. Não criar saldo na tela. `app/core/services/painel_op.py:201-209`, `:253-268`.
+- Coberturas em andamento, atrasadas e chegadas: sem leitor situacional confirmado. Fora pelo x_3. O modelo guarda designada, em curso, concluída, cancelada. `app/ponto/models.py:1087-1095`.
+- Pendências da supervisão: `particionar_verbos` + `exige_o_admin` já fornecem validar + decidir, com recorte dos próprios postos e departamento da supervisão. `app/chamados/services/verbos.py:25-61`, `app/chamados/utils.py:40-53`. O total integral do protótipo, que inclui pedidos de autorização e responsabilidade pessoal do supervisor, fica sem leitor exato.
+- Lista de problemas: `tarefa_do_dia` devolve ações exigíveis por marco, respectivas portas e fio colab/admin/chamado/sistema. Não atribuir automaticamente o fio admin ao dono do posto. `app/chamados/services/tarefa_do_dia.py:43-58`, `:1300-1312`.
+- Fila de prioridade v4: sem leitor daquela ordenação; depende da cobertura, chegada e pedidos.
+- Últimas batidas 2, 4 e 8 horas: `batidas_apuraveis` aceita intervalo de instantes, retorna QuerySet com batidas não retratadas; recorte por escopo e ordenação decrescente. `app/ponto/turnos.py:2997-3028`. A lista crua existente limita-se a 30 do dia civil. `app/core/cell.py:7-20`.
+- Busca de pessoa/posto: `qs_colaborador`, limitado ao escopo, e lista dos postos autorizados. `app/core/busca.py:116`, `app/core/views_supervisao_campo.py:23-31`.
+- Todos os casos, separados por responsável: `departamento_do_chamado` e `particionar_verbos` são leitores distintos que dão departamento e verbo; os três grupos integrais do protótipo não têm leitor único. `app/chamados/utils.py:40-53`, `app/chamados/services/verbos.py:30-61`.
+- Postos em ordem, casos resolvidos hoje, GPS da visita, agenda seguinte e pedidos de movimentação: sem leitor exato confirmado. `dia_a_dia` fornece atos humanos, não casos resolvidos. `app/core/atos_de_gestao.py:603-644`.
+
+**Custo**
+
+- Equipe e turno para 100 pessoas: 5–6 consultas de base, mais a autorização. `app/colaboradores/services/gaveta_posto.py:28-37`, `app/ponto/turnos.py:2359-2455`, `app/escala/alimentacao.py:150-161`.
+- Presença e previsão no painel: 11–12 consultas explícitas de base, acrescidas de D4 para encerrados e eventuais consultas por escala personalizada. `app/core/services/painel_op.py:74-116`, `:246-249`, `:285-310`, `app/escala/models.py:493-522`. Total final para 100 pessoas [nao verificado].
+- Lista pronta Resolver: `CasoResolverLavrado` contém posto, pessoa, motivos, verbos, datas, respostas e índices. `app/chamados/models.py:5629-5696`. O leitor valida controle de até 25 minutos, falhas e avisos, reconsulta pessoas atingidas e devolve `None` para leitura viva quando necessário. `app/chamados/services/resolver_lavrado.py:20-45`, `:104-132`, `app/chamados/views_resolver.py:261-270`.
+- Caminho limpo da lista lavrada: 4–5 consultas de controle e avisos, até quatro consultas de adaptação, duas para perguntas e decisões, além da apresentação. `app/chamados/services/resolver_lavrado.py:59-132`, `:134-153`. A consulta atual lê a tabela inteira; precisa de recorte seguro por postos. Custo exato da tela [nao verificado].
+- Medir na sombra consulta e tempo por tela com 100 pessoas, controle válido/inválido, avisos pendentes, turnos encerrados, escala personalizada e falta de célula, incluindo volume total lido pela Resolver. Alvo de um segundo [nao verificado].
+
+## 28/12 21:24 · sessao 251e584fa0df · - · - · origem=Ronald (tmux)
+
+**Achado de acesso.** A conta de gestão ligada por `LigacaoConta` é diferente do login pessoal do app. A conta de gestão não tem `Colaborador.usuario`, e o login móvel administrativo é recusado. `app/colaboradores/models.py:670`, `app/colaboradores/services/estrutura.py:326`, `app/api/login_helpers.py:149`, `app/api/views_core.py:279`.
+
+- A rota conserva a ação `gestao_campo` e o carimbo do portão. `app/core/views_gestao_campo.py:9`, `app/core/urls.py:26`.
+- O juiz dos postos usa `PostoSupervisor` quando o perfil é supervisor de posto. A ligação da conta ainda não participa desse juiz. `app/colaboradores/mixins.py:198`, `app/colaboradores/services/estrutura.py:149`.
+- O corte anterior manda usar esse juiz e estabelece login pessoal no celular. O novo desenho precisa resolver a divergência antes de construir. `app/docs/CORTES.md:1438`, `app/docs/CORTES.md:2433`.
+- A proposta única para superusuário é mostrar todos os postos ativos, com indicação de visão de teste, mantendo o portão existente. A entrada pelo login nativo administrativo permanece bloqueada. `app/colaboradores/mixins.py:208`, `app/api/login_helpers.py:155`.
+- A troca de ligação fecha o período anterior e abre o novo. Cada consulta deve reler o vínculo vigente, inclusive nas páginas de pessoa. `app/colaboradores/services/estrutura.py:448`, `app/core/views_gestao_campo.py:17`.
+- Reaproveitar `base_tpl`, `hx-view-sm`, cartões, botões e o componente Voltar. As abas podem seguir os links da tela de Contas e setores. `app/templates/core/gestao_campo.html:1`, `app/core/context_processors.py:195`, `app/templates/core/config/contas_setores.html:7`, `app/templates/core/_voltar.html:6`.
+- O app 35 recebe o ícone Gestão do servidor. Os anteriores mantêm o quadro Supervisão em Chamados. `app/api/painel_do_app.py:58`, `app/chamados/views.py:758`. Código nativo e funcionamento efetivo do botão Voltar [nao verificado].
+
+## 28/12 21:23 · sessao 856aead26bef · - · - · origem=Ronald (tmux)
+
+**Miolo pronto.** O coordenador já possui classificação, criação, praças, titular, revisão global e auditoria estrita (`app/colaboradores/services/contas_setores.py:137-226`). Empréstimo, fábrica, Desfazer e cobertura pertencem à T2 (`:229-375`).
+
+**T1 deve completar:**
+
+- Criar chama `criar_conta` e, na mesma transação, `credenciais.marcar_conta_criada`, que gera senha quando inutilizável, marca a troca e devolve a provisória. A conta permanece inativa até a virada (`contas_setores.py:178-187`, `app/core/credenciais.py:285-299`).
+- Atribuir, Trocar e Liberar chamam `definir_pessoa`, com escrituras delegadas a `estrutura`, histórico, recusa de pessoa desligada, recusa de retirar titular com postos e encerramento de cobertura (`contas_setores.py:198-226`, `app/colaboradores/services/estrutura.py:424-534`).
+- Redefinir e Exigir têm serviço pronto. A trilha de Exigir já é estrita. Redefinir usa trilha legada cujo modo estrito deve ser disponibilizado à T1 (`app/core/credenciais.py:111-115,303-335`, `app/core/auditoria.py:8-25`).
+- Bloquear/Reativar e Promover/Rebaixar exigem extensão do escritor de credenciais, estado explícito, proteção do alvo, travas ordenadas de ator/alvo com releitura, proteção do último superusuário e auditoria estrita (`app/core/credenciais.py:77-95,338-383`, `app/core/views_usuarios.py:84-106`). O escritor de privilégio deve ser registrado na casa (`app/core/portas.py:558-565`).
+- A promoção da porta existente gera senha provisória e revoga credenciais, enquanto rebaixamento preserva o hash. São contratos de teste a preservar (`app/core/tests/test_chave_contas.py:157-200`).
+- A conta legada bloqueada e ainda sem classificação precisa de caminho expresso para trocar titular antes de reativar. Hoje a classificação recusa inativa, e a ligação de inativa exige `ContaEquipe` (`contas_setores.py:164-167,200-201`, `estrutura.py:416-421`).
+- A conversão obrigatória para GER01 está na projeção, mas o gerador do miolo só trata JSP/JDP. A T1 deve impedir divergência e colisão (`app/core/regra_contas_setores.py:2-4`, `contas_setores.py:77-96`).
+- Atividades já lê ligação, senha, bloqueio, promoção e criação legada. Exigir e os atos de configuração do miolo carecem de frase. Evitar duplicar os atos delegados (`app/core/atos_de_gestao.py:375-387`).
+- Os 33 direitos permanecem idênticos diante da preparação de configuração e dos atos do caso de origem. Bloqueio, reativação, promoção e rebaixamento expressamente clicados têm o efeito do juiz atual, autorizado pelo corte da senha (`app/colaboradores/mixins.py:334-347`, x_5 [nao verificado]).
+
+Testes existentes do miolo cobrem vetor, reservas, praça, revisão, rollback, vínculo, preparação bloqueada e corrida (`app/colaboradores/tests/test_contas_setores_escritor.py:59-109,179-292,314-392`). O quadro já prova o vetor após cada ato e Desfazer sob revisão (`app/colaboradores/tests/test_contas_setores_quadro.py:81-121,254-297`).
+
+Nenhuma execução de testes feita. [nao verificado] quanto ao resultado de execução. Nenhuma alteração de arquivo. [nao verificado]
+
+## 28/12 21:23 · sessao 581d80cfcd5e · - · - · origem=Ronald (tmux)
+
+**T1 já dispõe** da página, abas, comparação dos 14 módulos, gaveta, filtros por setor e busca, Atividades e smoke nas duas cascas. `app/templates/core/config/contas_setores.html:37-119`, `app/core/tests/test_smoke_contas_setores.py:121-149`.
+
+**T1 precisa completar**:
+
+- Rotas de criação, busca e POST, com atalho no hub restrito ao superusuário. `app/core/urls.py:46-47`, `app/templates/core/config/hub.html:13`, `app/docs/CORTES.md:2891`.
+- Conta, titular, praças, etiquetas, login antigo, origem dos módulos, histórico e atos na gaveta. `app/templates/core/config/_contas_setores_contas.html:1-38`, `app/templates/core/config/_contas_setores_conta.html:1-45`.
+- Migração da fonte de apresentação para o Miolo, conforme a exigência expressa de retirar os dados provisórios da sombra. `app/docs/CORTES.md:3141`.
+- Filtro de pertinência de múltiplas praças, preservando os leitores escalares, e controle independente da exibição de Praça e Posto. `app/core/filtro.py:152-212`, `app/templates/core/_filtro_campos.html:73-107`.
+- Confirmação e resposta da casa, com atualização da linha, gaveta e contadores, preservando foco e filtros. `app/templates/core/_dialogo.html:247-263`, `app/core/respostas.py:195-207`, `app/templates/core/_drawer_generico.html:13-46,87-101`.
+
+**Testes existentes a ajustar**: `app/core/tests/test_contas_setores_sombra.py:88-110,191-268,343-377,420-466`; ampliar `app/core/tests/test_contract_filtro_universal.py:110-138,157-197,280-340` e `app/core/tests/test_smoke_contas_setores.py:121-149`. O harness existente executa POST real e pode reter respostas para provar concorrência visual. `app/core/tests/navegador_com_portas.py:56-77,111-140`.
+
+**T2** recebe concessões, empréstimos, cobertura, restauração, Desfazer e gaveta do módulo. A aba atual é somente leitura, com cinco colunas. `app/templates/core/config/_contas_setores_setores.html:1-23`, `app/docs/CORTES.md:2890-2891`.
+
+Nenhuma alteração de arquivo ou execução de suíte. [nao verificado] quanto ao resultado futuro dos testes. [nao verificado]
+
+## 28/12 21:23 · sessao cc6a52fcda06 · - · - · origem=Ronald (tmux)
+
+- Juiz de guarda existente: `tem_acao(ator)` sem argumentos, com autenticação, atividade e superusuário. `app/colaboradores/mixins.py:334-347`.
+- Criar deve combinar o M2 com `marcar_conta_criada` em transação única, gerando a provisória, registrando a marca e mantendo a conta inativa até a ativação autorizada. `app/colaboradores/services/contas_setores.py:178-187`, `app/core/credenciais.py:271-299`.
+- Redefinir usa `resetar_senha_de_sistema`; Exigir usa `exigir_troca_de_sistema`. Ambos preservam último acesso e recusam conta pessoal. `app/core/credenciais.py:277-281,302-335`.
+- Bloquear, Reativar, Promover e Rebaixar precisam de serviços absolutos em `credenciais.py`, com trilha estrita, revisão e releitura dos atores sob trava ordenada. As implementações atuais são toggles. `app/core/credenciais.py:84-94,338-383`, `app/core/views_usuarios.py:83-106`.
+- Reativar com pessoa desligada exige primeiro a troca pelo coordenador e escritor de ligação, na mesma transação. `app/colaboradores/services/contas_setores.py:198-225`, `app/colaboradores/services/estrutura.py:424-513`.
+- Atividades já interpreta criação, ligações, reset, bloqueio e acesso integral. Falta Exigir, além das frases pertinentes aos novos atos M2. `app/core/atos_de_gestao.py:375-387`.
+- Último acesso usa `last_login` e, quando ausente, o último `LogAuditoria` de login da conta. `app/core/views_contas_setores.py:79,193,294`, `app/core/views.py:73`, `app/core/atos_de_gestao.py:604-615`.
+- A trilha antiga de credenciais engole falhas. A T1 deve propagar falha de auditoria e desfazer a operação. `app/core/credenciais.py:111-115`, `app/core/auditoria.py:8-27`, `app/core/observ.py:94-110`.
+- Testemunhas existentes: `app/core/tests/test_senha_da_conta_de_gestao.py:60,141-200,280-291`, `app/core/tests/test_chave_contas.py:157-202,986`, `app/core/tests/test_smoke_senha_da_conta.py:63`.
+
+Nada executado além da leitura estática. Resultados dos testes e dados reais [nao verificado]. [nao verificado]
 
 ## 28/12 21:20 · sessao 65db81c0484f · DATA-DIGITADA · construtor · origem=Code
 
@@ -282,386 +754,4 @@ DECIDIDO PELA LEI ENTRADA-DE-OBRA (5) / PARADA 3: encerrar a volta, registrar o 
 - A lei escrita resolve. Pergunta de lei somente em lacuna. CLAUDE.md:197-207.
 - A mensagem do commit exige `LEI-AKITA: origem=<sitio>, testemunha=<autoridade lida>, RED=<teste>, quem-mais-le=<censo>, juizes novos=<0>, padrao=<termo>` no corpo. CLAUDE.md:62-70. [nao verificado]
 
-## 28/12 21:01 · sessao 70d7da2b43d8 · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 4 | commit 608dea448593dd710db87076d0a9d14e85f636d5 | proximo: suite inteira | onde: app/core/atos_de_gestao.py:609
-
-**1. A conta fecha**
-
-- JSP04, pelos dados do teste: 13 hoje, depois 4 fazem, 5 veem e 5 desaparecem. Gaveta com blocos de 4, 4, 5 e 1. `app/core/tests/test_contas_setores_sombra.py:283`
-- Os nove pares possíveis são exclusivos. Em parte conta como mexe hoje. Módulos ausentes antes e depois entram na linha discreta. `app/core/views_contas_setores.py:145`
-- Conta indefinida aguarda setor. Integral mantém seu acesso e a gaveta identifica a simulação pelo setor. `app/templates/core/config/_contas_setores_conta.html:14`
-- Indefinidas, Alteradas e Integrais particionam a equipe. Sem registro cruza as três pelo último login. `app/core/views_contas_setores.py:71`
-
-**2. Direitos**
-
-- Hoje, os 33 direitos são consultados diretamente por `tem_acao`, inclusive a restrição de edição de escalas. Nenhum par classificado no bloco errado. `app/core/views_contas_setores.py:98` e `app/colaboradores/mixins.py:322`
-- Depois, a projeção usa a matriz dos setores. A igualdade com as permissões efetivamente implantadas na virada é [nao verificado]. `app/core/views_contas_setores.py:116`
-
-**3. Atividades**
-
-- Mesmo leitor, regras, frases, assuntos e vínculo no instante do ato, inclusive nas trocas de pessoa durante o dia. `app/core/atos_de_gestao.py:527`, `app/core/atos_de_gestao.py:573`
-- Gestão de campo, gaveta e PDF preservam seus consumidores. `app/core/views_painel_campo.py:76`, `app/core/views_painel_campo.py:135`, `app/core/views_painel_campo.py:188`
-- Acessos leem exclusivamente a trilha `User/login` escrita pelo site. Permanecem excluídos da Gestão de campo. `app/core/views.py:71` e `app/core/atos_de_gestao.py:521`, `app/core/atos_de_gestao.py:607`
-- Conta da equipe com ficha própria e nunca ligada entra em Atividades e fica fora do histórico geral da Gestão de campo. `app/core/atos_de_gestao.py:628` e `app/core/tests/test_contas_setores_atividades.py:82`
-- **Diferença de ordem:** Atividades apresenta os mais recentes primeiro. Gestão de campo e PDF apresentam os mais antigos primeiro. A identidade dos atos permanece igual. `app/core/atos_de_gestao.py:548`, `app/core/atos_de_gestao.py:609`
-
-**4. Guarda e escrita**
-
-- Página e gaveta têm a mesma guarda de superusuário ativo e aceitam somente GET. `app/core/views_contas_setores.py:29`, `app/core/views_contas_setores.py:232`, `app/core/views_contas_setores.py:278`
-- Dia inválido retorna hoje, conta inexistente não abre gaveta, estado e setor desconhecidos produzem filtro vazio. `app/core/views_painel_campo.py:27`, `app/core/views_contas_setores.py:206`, `app/core/filtro.py:165`
-- Nenhum caminho próprio de escrita identificado. Os controles têm ações de leitura. `app/core/views_contas_setores.py:232`, `app/templates/core/config/contas_setores.html:77`
-- Teste de igualdade do banco cobre sete tabelas, incluindo auditoria. Sessão efetiva [nao verificado]. `app/core/tests/test_contas_setores_sombra.py:45`
-
-**5. Aval item por item**
-
-| Item | Resultado e prova |
-|---|---|
-| (1) | Cumpre. Barra da casa, dois quadros, contagens e atalhos. `app/core/views_contas_setores.py:83` |
-| (2) | Cumpre. Quatro colunas, código futuro, pessoa, barra, frase, legenda e filtro. `app/templates/core/config/_contas_setores_contas.html:1` |
-| (3) | Cumpre. Blocos, comparação, direitos parciais, Uso e ressalvas. `app/templates/core/config/_contas_setores_conta.html:1` |
-| (4) | Cumpre diferente. Cartões e rodapés presentes, grade empilhada no celular e título da seção somente acessível. `app/templates/core/config/_contas_setores_setores.html:1` |
-| (5) | Cumpre diferente na ordem em relação à Gestão de campo. `app/core/atos_de_gestao.py:609` |
-| (6) | Cumpre nesta tela. Rótulos futuros de T1/T2 [nao verificado]. `app/templates/core/config/_contas_setores_conta.html:10` |
-| (7) | Cumpre pelo código. Empilhamento, quebra de texto e largura adaptável. Navegador efetivo [nao verificado]. `app/templates/core/config/contas_setores.html:28`, `app/templates/core/config/contas_setores.html:92` |
-
-**6. Custo e proibido**
-
-- Lista: 33 chamadas ao juiz por conta, pessoas em lote. O teste de consultas isola o juiz e, portanto, não demonstra o custo total. `app/core/tests/test_contas_setores_sombra.py:175`
-- Atividades: até 24 consultas de negócio pelo código, para todos os tipos de atos presentes, sem consulta individual por ato. Medição em dia cheio [nao verificado]. `app/core/atos_de_gestao.py:440`, `app/core/atos_de_gestao.py:598`
-- O diff fornecido preserva o juiz, login, motor, batida, folha e migrations. Há CSS próprio sobre componente existente. `app/templates/core/config/contas_setores.html:21`
-- Nenhum afrouxamento de teste vizinho identificado no diff fornecido. O smoke amplia a cobertura para quatro combinações de casca e largura. `app/core/tests/test_smoke_contas_setores.py:121`
-
-**7. Fila**
-
-1. Construtor — registrar a diferença de ordem. A2 ordena os resultados antes de compará-los, portanto não detecta essa diferença. `app/core/tests/test_contas_setores_atividades.py:78`
-2. Construtor — divergências visuais e duplicação de estilo das pílulas da casa. `app/templates/core/config/contas_setores.html:21`, `app/templates/core/_barra_gestao.html:68`
-3. Verificador — cobertura da barra nas cascas dinâmicas, omitidas pela enumeração do teste vizinho. `app/folha/tests/test_retrato_folha_duas_cascas.py:96`
-4. Verificador — medir o custo completo da lista, incluindo as consultas internas ao juiz. `app/core/tests/test_contas_setores_sombra.py:178`
-
-**Limite da prova:** soma das 27 contas reais, ganhos e perdas de produção, identidade do hash da cópia e resultados da pista [nao verificado]. Os anexos fornecidos não incluem a tabela efetiva da sonda.
-
-## 28/12 21:01 · sessao 147129254d1f · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: achado | casos 0 de 24 | produto 120 de 120, teste 240 de 240, contra 46dcf80d3 | proximo: resolver o bloqueio R9 no FD6 | onde: app/ponto/motor_calculo_v2.py:3301
-
-## Bloqueio confirmado por leitura
-
-O teste FD6 exige 100 minutos de dobra no feriado. Restaurar a geometria correta conserva 120 minutos pelo motor vigente. `app/ponto/tests/test_o280_bateria_da_lei.py:6238-6263`
-
-| Par | Trabalhado | Suprimido | Dobra vigente |
-|---|---:|---:|---:|
-| 07:00–13:40 | 400 | 420 | 0 |
-| 17:00–19:00 | 120 | 0 | 120 |
-| **Total** | **520** | **420** | **120** |
-
-A lei exige 520 − 420 = **100 minutos**. O vão de 200 minutos excede o separador da classe de 180 minutos. `app/ponto/motor_calculo_v2.py:787-828,839`
-
-A origem literal do defeito é esta chamada do motor:
-
-```python
-_dobra = self._escrever_dobra_do_dia([periodo])
-```
-
-`app/ponto/motor_calculo_v2.py:3301`
-
-O próprio teste de lei já está marcado como `expectedFailure`, com destino registrado em `FERIADO-12X36-PASSADA-POR-DIA`. `app/ponto/tests/test_o280_bateria_da_lei.py:6236-6238`
-
-**Mutante da futura cura:** substituir a chamada com os períodos do dia pela chamada individual acima. A diferença que o RED deve detectar é 100 → 120 minutos. Execução [nao verificado].
-
-## Entrega
-
-Apliquei a parada literal de R9. Retirei o rascunho incompleto e conferi que a cópia permanece limpa no hash `c95cc7274577bfc9e1bf40eadb79c8ff32f2ec96`.
-
-Os 120/240 correspondem à primeira volta. Nenhuma alteração desta segunda volta permaneceu na cópia.
-
-A ordem de posse, as 16 causas, os testes de regressão e os dias reais de x_8 permanecem [nao verificado]. A suíte e os mutantes não foram executados. [nao verificado]
-
-**Recomendação única:** devolver o FD6 à fatia própria do motor. O escopo autorizado impede concluir integralmente R9 nesta volta.
-
-## 28/12 20:51 · sessao 25d2cce2344a · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
-
-RESUMO: achado | quedas 5 de 7 | código 4 linhas de registro + 37 de docstring, teste 15 linhas | proximo: regenerar diagrama e mapa, certificar pelo Code | onde: app/core/tests/test_selo_diagrama_do_codigo.py:44
-
-- **D1.** Declarado `fila_mostrada` como `CONSUMIDO`, identificando o leitor que recusa a alteração em tela desatualizada. `app/core/configuracao_efeito.py:219`
-- **D2.** A pendência permanece. A função `ranking_furos` ainda calcula os contadores e monta as linhas do PDF localmente. Atualizada somente a impressão registrada. `app/relatorios/views.py:1801-1817`, `app/core/juizes.py:819`
-- **D3.** Inscrito o módulo na bolha existente `folha`, com os sete campos solicitados e os leitores efetivos. Corpo funcional preservado por comparação de AST. `app/ponto/services/conta_pendente.py:1-36`
-- **D4.** Atualizado o relógio do dublê e preservadas as cobranças originais do teste. `app/ponto/tests/test_atela_pergunta_sem_par.py:329-366`
-- **D5.** A trilha permanece nos três caminhos de gravação. O teste observa `evento`, exige exatamente um evento estrito e conserva as cobranças dos 200 IDs e respectivos motivos. `app/ponto/services/fechamento.py:1608-1631`, `app/ponto/tests/test_feriado_guarda_c11n.py:278-288`
-
-**D6 — achados no mesmo dublê**
-
-Três incompatibilidades subsequentes foram corrigidas dentro das 15 linhas de teste. [nao verificado]
-
-- Empresa sem `pk`. `app/folha/previa.py:68`
-- Ausência do dublê de `conta_pendente`. `app/ponto/tests/test_atela_pergunta_sem_par.py:351`
-- Dublê de `classificar_export` sem o argumento `contas_pendentes`. `app/ponto/tests/test_atela_pergunta_sem_par.py:348`
-
-**Mutantes para certificação pelo Code**
-
-| Decisão | Mutante |
-|---|---|
-| D1 | Remover a declaração de `fila_mostrada`. `app/core/configuracao_efeito.py:219` |
-| D2 | Restaurar a impressão antiga. `app/core/juizes.py:819` |
-| D3 | Remover a inscrição da bolha. `app/ponto/services/conta_pendente.py:3` |
-| D4 | Restaurar o dublê sem `now`. `app/ponto/tests/test_atela_pergunta_sem_par.py:329` |
-| D5 | Retirar `estrito=True` da gravação. `app/ponto/services/fechamento.py:1611` |
-| Diagrama | Restaurar os artefatos divergentes da base. `app/core/tests/test_selo_diagrama_do_codigo.py:44,85` |
-
-Diff restrito aos cinco arquivos autorizados, sem alteração de comportamento e sem commit. `git diff --check` passou. [nao verificado]
-
-As duas quedas dos artefatos gerados aguardam a sessão. Suíte e mutantes [nao verificado], conforme a divisão de papéis. [nao verificado]
-
-## 28/12 20:47 · sessao 7163344d9e20 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: verde | casos 10 de 10 | produto 24 de 35, teste 100 de 100, contra 46dcf80d3 | proximo: Code conferir RED-CERTO, mutante e suite | onde: app/ponto/motor_calculo_v2.py:3011
-
-## Decisões cumpridas
-
-| Decisão | Alteração | Onde |
-|---|---|---|
-| Q1 | A conta do dia aberto recebe `dia_jornada=_d_a`. | `app/ponto/motor_calculo_v2.py:3011` |
-| Q2 | Seis chamadas E3 recebem `date`. Permanecem as cobranças 15/60/0 e 60/160/15. | `app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:85,88,90,131,136,142` |
-| Q2 | A conta avulsa recebe `dia_jornada=DIA`. Permanece `(391,360,60,60)`. | `app/ponto/tests/test_entrada_antes_do_marco.py:171-177` |
-| Q3 | Primeiro par 22:00–00:00, dublê retorna 120. Permanecem HE=120 e reflexo=2. | `app/ponto/tests/test_ramo2_heranca_vao.py:494-501` |
-| Q4 | Atualizado exclusivamente o SHA-256 do partido. Ambos os hashes conferidos por leitura estática. | `app/ponto/tests/test_ramo2b_c2u_escopo.py:75-76` |
-| Q5 | Caudas 02:00–09:00 e DNA seguinte 02:00–08:00. Permanecem 60 minutos de HE por par nos dois testes A6. | `app/ponto/tests/test_esmeril_espelho.py:184-204` |
-| Q6 | Observador suspenso durante o cálculo avulso exclusivamente no Comercial. Preservadas as asserções financeiras e de quantidade de capturas. | `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:111-126,151-159` |
-| Q7 | O diff contra a BASE contém uma única alteração de produto, em Q1. | `app/ponto/motor_calculo_v2.py:3011` |
-
-## Caso novo e mutante
-
-Par inicial 22:00–00:00, pausa posicional até 01:00 e cauda fechada até 09:00. O juiz entrega D, mas a volta gravada como S não entra no mapa de entradas. O teste exige previsto 480, pausa 60, limite 540 e crédito de 480 minutos no período aberto. `app/ponto/tests/test_previsto_pelo_dia_da_jornada.py:67-76`
-
-**Mutante:** retirar `dia_jornada=_d_a` da chamada em `app/ponto/motor_calculo_v2.py:3011`.
-
-Na leitura estática, o mutante perde o dia, recorre aos 720 minutos do template e lê pausa zero. O resultado previsto é `(720,0,720)` diante dos `(480,60,540)` exigidos. `app/ponto/motor_calculo_v2.py:927,997-1008,1063,1520-1535,3223,3326-3333`
-
-Execução do RED na BASE e morte do mutante [nao verificado].
-
-## Conservação dos nove casos
-
-Referências ao arquivo `app/ponto/tests/test_previsto_pelo_dia_da_jornada.py`.
-
-| Casos | Cobrança preservada | Linha |
-|---|---|---:|
-| 01 e 07 | Mínimo 60, contador zero, mapa do juiz e dia explícito | 24-29 |
-| 02 | Previsto 480, pausa 60, limite 540, HE zero | 30-35 |
-| 03 | Previsto zero, pausa zero, HE zero e contador zero | 36-38 |
-| 04 e 09 | Vizinho zero e dois pares com seus respectivos previstos no mesmo motor | 39-44 |
-| 05 | Mínimo 60 e indenização zero | 45-55 |
-| 06 | Ausência de juiz, pausa zero, contador, cadastro e nenhuma consulta | 56-61 |
-| 08 | Igualdade integral de `PeriodoCalculo` e contador zero | 62-66 |
-
-O arquivo passou de 98 para 76 linhas pela retirada de espaços e docstring, reunião dos casos em matrizes e agrupamento de asserções. Os dez casos estão representados. `app/ponto/tests/test_previsto_pelo_dia_da_jornada.py:1-76`
-
-## Teto e entrega
-
-- Produto: **24/35**. `app/ponto/motor_calculo_v2.py:3011`
-- Testes: **100/100**, sendo 76 do arquivo novo, 22 das adaptações antigas e duas já gastas em `app/core/tests/test_medida_turno_do_par.py:140-141`.
-- Todos os ajustes solicitados couberam no teto.
-
-Diff entregue na cópia, sem commit. Análise sintática e `git diff --check` concluídos. Suíte, RED-CERTO, mutantes executados e impacto conjunto na frota [nao verificado]. [nao verificado]
-
-## 28/12 20:44 · sessao 0af09cde5a80 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: verde | produto 0 linhas, teste 16 de 30 | proximo: Code conferir o RED na pista | onde: app/ponto/tests/test_entrada_antes_do_marco.py:179
-
-HE 100% noturna, em minutos, sem pausa anterior → com pausa anterior:
-
-- Motor12x36 — BASE 360 → 360; m15 360 → 350.
-- MotorComercial — BASE 240 → 240; m15 240 → 230.
-
-**RED:** a igualdade de `minutos_extra_100_noturna` cai nos dois motores (`app/ponto/tests/test_entrada_antes_do_marco.py:193`).
-
-**Mutante:** substituir `if _inicio_base is not None:` por `if False:` em `app/ponto/motor_calculo_v2.py:1151`.
-
-Prova pontual executada em memória com suporte mínimo de Django via `unittest`. Execução pelo runner Django oficial e certificação pelo Code [nao verificado].
-
-## 28/12 20:43 · sessao f855314cabfd · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: A ata velha [antiguidade não verificada] | B sempre sai | linhas de motor 2 | recomendação: incluir na fatia 3, mediante `!`, com teto de 4 linhas de motor | onde: app/ponto/motor_calculo_v2.py:3206,3671
-
-**Limite da leitura:** a cópia não contém `.git` nem `logs/`. As referências abaixo correspondem aos arquivos disponíveis. O commit `c95cc727` e o contrato específico da fatia 3 estão [nao verificado].
-
-## A. O corte pela ata
-
-### A1. De onde vem a saída errada
-
-Confirmado. `_periodos_pelo_marco` substitui o período do motor pelo devolvido de `periodos_do_dia`. Esta função lê as lâmpadas da ata e toma a lâmpada `hf` como saída. A hora de 06:05 vem, portanto, da autoridade gravada na célula. `app/ponto/motor_calculo_v2.py:668-750`, `app/ponto/juiz_batida.py:240-244,321-352`.
-
-O escritor **já pergunta ao juiz do turno**:
-
-- Pré-pareia a jornada e seleciona o turno fechado. `app/escala/utils.py:1604-1628,1761-1769`.
-- Passa esse turno ao casamento dos marcos quando há ida e volta cadastradas. `app/escala/utils.py:1874-1876`.
-- Atribui a última batida ao marco final pela posição, respeitadas as guardas. `app/escala/utils.py:450-487,524-605`.
-- Grava as lâmpadas resultantes na ata. `app/escala/utils.py:770-787`.
-
-Assim, uma relavra que receba o turno correto pode colocar 09:21 na saída. Há condições que ainda fazem o escritor recorrer ao casamento por custo, e o julgamento posterior só recupera pontas faltantes. Que a ata específica seja antiga e que a relavra resolva o caso estão [nao verificado]. `app/escala/utils.py:628-704,2178-2181`.
-
-### A2. Porta de relavra existente
-
-| Pergunta | Resposta | Fonte |
-|---|---|---|
-| Qual porta? | `julgar_celula(colab, data, apply_=True, forcar=True)` | `app/ponto/services/cartorio.py:2423-2447` |
-| Quem a chama? | Batidas, ausências, justificativas, chamados e reescrita da grade | `app/ponto/signals.py:90-203`, `app/chamados/signals.py:205-243`, `app/ponto/portas/celula.py:555-573` |
-| Existe lote? | `processar_cartorio --apply --forcar` | `app/ponto/management/commands/processar_cartorio.py:27-29,61-71` |
-| Só mudar código relavra? | Não. A rotina diária roda sem força. A versão explícita participa da impressão dos insumos. | `app/config/crons.py:694`, `app/ponto/services/cartorio.py:504-534,1657-1684` |
-| A sombra pode medir e desfazer? | Sim. Existe precedente de relavra, recálculo e classificação dentro de transação revertida. | `app/ponto/management/commands/celula_veredito_velho.py:155-190` |
-
-A relavra forçada ainda respeita a proteção da ata entregue em casos de ponta sem par. `app/ponto/services/cartorio.py:1675-1681`.
-
-### A3. Por que a guarda não pega
-
-`_dentro > _acesas` conta as marcas dentro do próprio período recortado pela ata. Se ele acaba às 06:05, as marcas de 07:05 e 09:21 ficam fora da contagem. `app/ponto/motor_calculo_v2.py:717-732`.
-
-A menor intervenção inicialmente indicada é **zero linhas de motor para A**, usando a porta existente. Se uma ata recém-lavrada continuar cortando o turno correto, a alternativa é proteger o período fechado fornecido pelo juiz antes da substituição, com cerca de três linhas novas e o deslocamento de uma linha. Essa alternativa depende da alimentação efetiva pelo juiz na fatia 3 [nao verificado]. `app/ponto/motor_calculo_v2.py:733-750`, `app/ponto/adaptador_motor.py:71-82`.
-
-### A4. Os 93 dias
-
-O mesmo total de minutos em p1 e p2a não demonstra que todos os 93 tinham a mesma geometria. O anexo x_3 registra dez dias cortados em p1. A causa individual dos demais está [nao verificado]. `x_3_dias_cortados.txt:2-13`.
-
-**col263 em 01/09/2026** tem, pelos horários apresentados:
-
-- 08:51–15:11 = 380 minutos.
-- 16:11–19:01 = 170 minutos.
-- Total devido = **550 minutos trabalhados**.
-
-A diferença entre o turno reconhecido e o período utilizado pelo motor é estrutural pela L-099. Eventual erro adicional de cadastro e a origem dos 60 minutos pagos estão [nao verificado]. `x_3_dias_cortados.txt:21`, `app/docs/LEIS.md:82,118,124`.
-
-## B. A pausa que não sai do trabalhado
-
-### B1. A lei
-
-**Toda pausa reconhecida e gozada sai do trabalhado.**
-
-- **L-032:** o intervalo cadastrado sempre sai da jornada. `app/docs/LEIS.md:82`.
-- **L-031:** o cadastro decide a indenização do intervalo suprimido, com as condições e tolerâncias previstas. `app/docs/LEIS.md:79-81`.
-- **Art. 71, §2º, da CLT:** os intervalos de descanso não são computados na duração do trabalho. O próprio teste F7b registra expressamente que isso vale para qualquer duração da jornada. `app/ponto/tests/test_o280_bateria_da_lei.py:2055-2067`.
-- **ENTRADA-IGUAL-SAIDA-V2-1712-1915:** os minutos anteriores ao marco integram o trabalhado e o noturno nos turnos abrangidos pelo corte. `app/docs/CORTES.md:927`.
-
-Não encontrei corte que autorize pagar como trabalho a pausa gozada em jornada de até seis horas. O F7c registra precisamente esse defeito no 12x36. `app/ponto/tests/test_o280_bateria_da_lei.py:2086-2110`.
-
-### B2. Menor mudança
-
-| Motor | Mudança proposta | Linhas |
-|---|---|---:|
-| 12x36 | `if pre_assinalada or intervalos or _liq > 360:` | 1 |
-| Comercial | `if pre_assinalada or intervalos or _liq > 240:` | 1 |
-
-Fontes: `app/ponto/motor_calculo_v2.py:3206,3671`.
-
-As guardas internas de indenização permanecem nas linhas 3213 e 3679. Na cópia disponível, ampliar a guarda externa para descontar o intervalo real não cria uma nova indenização nos dias curtos. `app/ponto/motor_calculo_v2.py:2021-2044,3206-3221,3671-3679`.
-
-No partido, o vão entre pares já fica fora do trabalhado. Caso o juiz entregue uma pausa interna ao mesmo par, cabem duas linhas adicionais para registrar `intra_descontada` e deduzi-la de `minutos_trabalhados`. `app/ponto/motor_calculo_v2.py:3341-3346,3388-3417`.
-
-**Total obrigatório: 2 linhas. Teto com partido: 4.** A função `_recuperar_entrada` citada no pedido não existe na cópia disponível. O recorte da pausa na janela recuperada do commit solicitado está [nao verificado]. [nao verificado]
-
-### B3. Resposta de cada dia do x_2
-
-Valores em minutos, pela subtração da pausa reconhecida da presença informada. Fontes legais: `app/docs/LEIS.md:79-82`, `app/ponto/tests/test_o280_bateria_da_lei.py:2055-2067`.
-
-| Colaborador | Dia | Presença | Pausa | Trabalhado devido | Fonte x_2 |
-|---|---|---:|---:|---:|---:|
-| col382 | 25/08 | 334 | 65 | **269** | 4 |
-| col820 | 01/09 | 480 | 60 | **420** | 5 |
-| col859 | 18/09 | 300 | 59 | **241** | 6 |
-| col415 | 13/10 | 228 | 154 | **74** | 7 |
-| col961 | 16/10 | 216 | 155 | **61** | 8 |
-| col868 | 16/11 | 693 | 57 | **636** | 9 |
-| col879 | 13/11 | 330 | 66 | **264** | 10 |
-| col923 | 18/11 | 349 | 58 | **291** | 11 |
-| col949 | 24/10 | 720 | 59 | **661** | 12 |
-| col067 | 12/12 | 309 | 62 | **247** | 13 |
-| col382 | 18/12 | 578 | 40 | **538** | 14 |
-| col382 | 19/12 | 576 | 85 | **491** | 15 |
-| col382 | 20/12 | 574 | 52 | **522** | 16 |
-| col701 | 23/11 | 233 | 163 | **70** | 17 |
-| col923 | 17/12 | 567 | 59 | **508** | 18 |
-| col923 | 18/12 | 577 | 82 | **495** | 19 |
-| col923 | 19/12 | 582 | 58 | **524** | 20 |
-| col382 | 26/12 | 571 | 58 | **513** | 21 |
-| col923 | 24/12 | 573 | 60 | **513** | 22 |
-| col923 | 25/12 | 571 | 59 | **512** | 23 |
-| col923 | 26/12 | 576 | 148 | **428** | 24 |
-
-Fonte das linhas: `x_2_dias_sem_o_desconto.txt`, conforme o texto raspado.
-
-**col868 e col949 merecem RED próprio.** Com mínimo devido de 60 minutos, as supressões seriam de três e um minuto, respectivamente, dentro da tolerância da L-031. A pausa paga seria zero. O cadastro efetivo e a causa dos 60 minutos pagos estão [nao verificado]. `app/docs/LEIS.md:80`, `x_2_dias_sem_o_desconto.txt:9,12`.
-
-## C. Onde entra
-
-**Recomendação única: fatia 3, com `!` próprio, relavra experimental de A antes da medida e teto de quatro linhas para B.**
-
-A substituição do período julgado pela ata e a guarda que impede o desconto da pausa são heranças estruturais do motor. O corte anterior já destina o motor, o fechamento e a retirada da herança à mesma etapa, mediante autorização própria. `app/docs/CORTES.md:3074-3081`.
-
-A compatibilidade exata com o DIA-PARTE-DOIS-2812-1845, item (7), e `logs/DIA-DA-BATIDA-JUIZ-UNICO/p2/contrato_f3/r.md` está [nao verificado].
-
-### REDs indispensáveis
-
-| Caso | Resposta da regra | Fonte |
-|---|---|---|
-| col922 20/12 | **525 trabalhados, 0 pausa paga** | `app/docs/CORTES.md:3072` |
-| col174 14/11 | **662 trabalhados** | `x_3_dias_cortados.txt:64`, `app/docs/LEIS.md:82` |
-| col263 01/09 | **550 trabalhados** | `x_3_dias_cortados.txt:21` |
-| Jornada curta 12x36 e comercial | 330 − 60 = **270 trabalhados** | `app/ponto/tests/test_o280_bateria_da_lei.py:2055-2110` |
-| Ata que completa corretamente um período curto | **419 trabalhados** | `app/ponto/tests/test_selo_motor_nao_pareia_pelo_tipo_gravado.py:95-118` |
-| 21 dias de x_2 | Valores da tabela B3 | `x_2_dias_sem_o_desconto.txt:4-24` |
-
-Dos seis dias que perderam minutos, col988 23/12, col474 24/12 e 17/12, e col922 23/12 precisam do mesmo RED de preservação da jornada fechada. Seus valores absolutos pela lei estão [nao verificado].
-
-### Quem mais lê o que muda
-
-- **Ata e períodos:** juiz do turno, chamados, cadastro versus realidade e retenção da folha. `app/ponto/turnos.py:1645`, `app/chamados/juizes.py:1091-1093`, `app/escala/services/cadastro_realidade.py:286-301`, `app/folha/export.py:1321-1326`.
-- **Trabalhado e pausa descontada:** fechamento, DiaPago, esmeril e calculador de conferência. `app/ponto/services/fechamento.py:1283-1292`, `app/ponto/services/dia_pago.py:184`, `app/ponto/services/esmeril_espelho.py:197-208`, `app/ponto/calculador/alimentacao.py:144-157`.
-
-Nenhum arquivo foi alterado. Nenhuma suíte ou medida foi executada. [nao verificado]
-
-## 28/12 20:42 · sessao a6c06255c8c4 · - · - · origem=Ronald (tmux)
-
-**A: a hora sai da ata.** A leitura de `periodos_do_dia` usa a luz gravada em `hf`, preservando HH:MM e reconstruindo somente a data. A antiguidade da ata de col922 e o resultado da relavratura são [nao verificado]. (`app/ponto/juiz_batida.py:89-121,240-244,321-352`)
-
-O escritor consulta o juiz do turno e coloca suas bordas nos primeiros e últimos marcos quando recebe um único turno fechado, com pausa fixa, e o alinhamento é compatível com as guardas. Fora dessas condições pode ocorrer novo casamento por custo. A reconciliação posterior só corrige uma ponta apagada, deixando intacta uma ponta indevidamente acesa. (`app/escala/utils.py:450-487,537-605,628-704,1604-1628,1761-1769,1874-1876,2178-2181`)
-
-O motor troca os períodos e pausas do dia integralmente. A guarda conta apenas batidas dentro do intervalo já encurtado. Portanto, 07:05 e 09:21 ficam fora. (`app/ponto/motor_calculo_v2.py:717-745`)
-
-A relavra existente é `julgar_celula(apply_=True, forcar=True)` ou `julgar_colab` em janela completa. O cron ordinário usa `--apply` sem `--forcar`, e a impressão considera insumos e versão declarada da regra. Uma alteração isolada de código não garante relavra. (`app/ponto/services/cartorio.py:1015-1037,1668-1685,2423-2426,2510-2513`; `app/config/crons.py:694`)
-
-Se a relavra seguida de medida em transação desfeita ainda truncar, a guarda mínima na fatia 3 custa três linhas novas e o deslocamento de `_dmap` de `:741` para antes de `:733`. Recusar substituição que exclua qualquer trecho fechado do mesmo dia já julgado pela autoridade, preservando também seus intervalos. A aplicação é condicionada a os períodos serem efetivamente os do juiz, pois o código atual ainda admite parâmetros `AUT_*` próprios do motor. (`app/ponto/motor_calculo_v2.py:733-745,976-991`; `app/ponto/adaptador_motor.py:71-82`)
-
-O RED contrário precisa manter a correção da ata invertida de 07:01 a 14:59, com pausa de 59 minutos e 419 minutos trabalhados. (`app/ponto/tests/test_selo_motor_nao_pareia_pelo_tipo_gravado.py:95-118`)
-
-Col263 em 01/09 tem **550 minutos** pelo dado fornecido, na precisão das horas exibidas: 08:51–15:11 = 380, 16:11–19:01 = 170. A classificação do cadastro exige os marcos ausentes do anexo. A perda de trabalho reconhecido pelo juiz é uma divergência estrutural mesmo quando existe cadastro inadequado. (`app/docs/LEIS.md:118,124,158`; segundos e cadastro [nao verificado]).
-
-Todas as referências foram conferidas na cópia local de leitura. A correspondência exata com o commit solicitado ficou [nao verificado] por ausência dos objetos Git. [nao verificado]
-
-## 28/12 20:42 · sessao a55752ba6da6 · - · - · origem=Ronald (tmux)
-
-**B — sempre sai.** A regra está expressa em `app/ponto/tests/test_o280_bateria_da_lei.py:2055-2067` e `:2086-2110`: o Art. 71 §2 exclui a pausa gozada mesmo em jornada curta. L-031 e L-032 constam em `app/docs/LEIS.md:79-82`. A indenização de 4–6 h é objeto próprio da O270, `app/docs/BACKLOG.md:1773`.
-
-**Motor:** duas linhas obrigatórias, acrescentando `or intervalos` às guardas de `app/ponto/motor_calculo_v2.py:3206` e `:3671`. Não nasce indenização porque as guardas internas de `:3213` e `:3679` continuam exigindo base superior a 360 minutos, e a base termina até a saída integral (`:2041-2044`).
-
-Partido: duas linhas adicionais caso comprovada pausa interna julgada, registrando `periodo.intra_descontada` e subtraindo-a de `duracao` em `:3343`. O noturno já recebe os intervalos (`:3346`, `:1109-1113`), e a HE usa a soma dos minutos trabalhados (`:3388-3390`, `:3548-3567`). O vão normal entre blocos já fica excluído (`:3310-3318`).
-
-**x_2:** minutos líquidos calculados na ordem fornecida: 269, 420, 241, 74, 61, 636, 264, 291, 661, 247, 538, 491, 522, 70, 508, 495, 524, 513, 513, 512, 428. Valores arredondados dos anexos. Col868 e col949 têm causa adicional provável: com mínimo de 60 minutos e pausas de 57/59, as supressões de 3/1 seriam cobertas pela tolerância de 10 minutos (`:3213-3230`). Cadastro, recorte e intervalo efetivamente recebido pelo motor desses dias [nao verificado].
-
-O compromisso indicado não pôde ser lido via Git. A cópia local não contém `_recuperar_entrada` ou a variável `desconta_pausa`. A aplicação das duas linhas à versão exata dessa função permanece [nao verificado].
-
-## 28/12 20:41 · sessao 945f1f91f400 · - · - · origem=Ronald (tmux)
-
-A2. Existe porta unitária `julgar_celula(colab,data,apply_=True,forcar=True)`, que chama `julgar_colab` e força o rejulgamento mesmo com impressão igual. Ela rejeita datas futuras ou células inexistentes. `app/ponto/services/cartorio.py:2423-2447,2510-2513`.
-
-- A rotina diária chama o lote `processar_cartorio --apply`, sem `--forcar`. Batidas, ausências, justificativas, mudanças de estado de chamado e reescritas da grade também acionam o cartório. `app/config/crons.py:694`, `app/ponto/signals.py:167-203`, `app/chamados/signals.py:205-243`, `app/ponto/portas/celula.py:555-573`.
-- Alterar o código sozinho não invalida a impressão. Existe versionamento explícito por competência em `REGRA_VERSOES`. `app/ponto/services/cartorio.py:162-171,288-307,504-534,1657-1684`.
-- Existe precedente implementado de relavrar, medir recálculo e classificação dentro do mesmo `atomic` e desfazer tudo. `app/ponto/management/commands/celula_veredito_velho.py:155-192`. O envelope de sonda verifica o rollback com canário. `bin/sondas_rollback.py:49-72`. Nenhuma execução foi realizada.
-- A força respeita a preservação da ata entregue em casos de ponta sem par. `app/ponto/services/cartorio.py:1675-1681`.
-
-C. Recomendo incluir as causas comprovadas do motor na fatia 3, mediante autorização específica. O corte anterior prevê motor e fechamento (14+3 lugares) com a retirada da herança e autorização própria. O caso de origem tem resposta expressa de 525 minutos trabalhados e zero de pausa paga. `app/docs/CORTES.md:3072-3077,3079-3081`.
-
-O corte `DIA-PARTE-DOIS-2812-1845` e o contrato `logs/DIA-DA-BATIDA-JUIZ-UNICO/p2/contrato_f3/r.md` estão indisponíveis nesta cópia. Enquadramento contratual exato [nao verificado].
-
-Outros leitores de `periodos_do_dia` são `app/ponto/turnos.py:1645`, `app/chamados/juizes.py:1091-1093`, `app/escala/services/cadastro_realidade.py:286-301` e `app/folha/export.py:1321-1326`. O resultado monetário segue para fechamento, DiaPago e esmeril. `app/ponto/services/fechamento.py:419,1283,1292,1472,1538`, `app/ponto/services/dia_pago.py:184`, `app/ponto/services/esmeril_espelho.py:197-208`.
-
-Commit solicitado [nao verificado]. A cópia não possui `.git`, portanto as referências são aos arquivos disponíveis no diretório entregue. [nao verificado]
-
-_8143 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8152 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
