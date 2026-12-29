@@ -1,3 +1,5 @@
+RESPONDIDA por clear_auto (12:51 29/12, contexto limpo): PAREI: ! CLEAR | espera Ronald -- (12:50 29/12) PRONTO PARA CLEAR: retomada em logs/ESCOPO-POR-BASE/RETOMADA-2912-1250.md. Nenhum agente vivo; tudo roda destacado e grava r.rc. PRIMEIRO na retomada: colher pedido_banc3, largar o construtor da bancada e religar a espera única.
+
 lei: quem constrói quando o Codex recusa o pedido pelo conteúdo (ESMERIL-NA-RUA-2912-0745, item 2, fatia 2 de 3) | espera Ronald, só esta fatia -- (12:42 29/12) a fatia 2 faz quatro telas (holerite por número, documento da ausência, anexo de chamado e caderno de espelhos) usarem a mesma guarda de permissão da fatia 1: até 60 linhas de produto e 180 de teste. O Codex encerrou três vezes sem construir (12:33, 12:35 e 12:37); numa delas disse que não prepara teste de falha de controle de acesso. Nenhuma lei escrita dá substituto: CODEX item 2 troca por sonnet só em leitura, censo e sonda; AGENTES e a PÉTREA dão ao opus uma lista fechada de arquivos, e estes quatro não estão nela; a L-126 pede duas reprovações do verificador final. Leitura em logs/ESCOPO-POR-BASE/lei_quem_constroi/r.md. Opções: (a) o opus constrói esta fatia numa cópia, só estes quatro arquivos e o teste, com verificador Codex e leitura final de outro opus; custo: exceção escrita na trava dos agentes, só para esta fatia. (b) a fatia 2 fica de fora e a obra segue com a 1 e a 3; custo: as quatro telas continuam com a permissão de hoje, sem perguntar quem atende a pessoa.
 
 AVISO AO RONALD (12:41 29/12): o segundo comboio está inteiro no ar desde as 12:40, sete peças. Para o botão da folga aparecer no Resolver dia, falta você marcar o tipo: Configurações, "Tipos de Ausência" (/ponto/tipos-ausencia/), clicar no tipo, marcar "Botão no Resolver dia" e salvar. Só vira botão o tipo ativo, com abono e sem documento exigido.
@@ -19929,6 +19931,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 12:48:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0ef27a3215 (717 car., na trilha privada)
+
 **29/12 12:40:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:231487fd74 (1828 car., na trilha privada)
 
 **29/12 12:34:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:bd92ff18c1 (6438 car., na trilha privada)
@@ -28688,3 +28692,13 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 12:44 DESPACHO ESMERIL-DA-FABRICA bancada: conferência do aval -> Codex verificador (no ar) | leitura do pedido -> Codex leitura (atrás do recibo) | construtor -> Codex, em vaga vazia | rodadas por grupo -> sessão | leitura final da volta -> Codex verificador
 - 12:44 colhido ESCOPO-POR-BASE r_tr2/r.rc (12:42 rc=0): a base cai em 2 dos 41, o conserto passa nos 41
 - 12:44 colhido ESCOPO-POR-BASE construtor_msk1/r.rc (12:42 rc=0): cura da máscara escrita na cópia; falta commit, prova e defeitos
+- 12:48 colhido BANCADA-VAGA-LIVRE-2912-1240 r.rc (12:46 rc=1): uma divergência, no plano da sessão, item 4: faltavam quatro entregas do corte anterior; plano completado e reenviado
+- 12:48 colhido ESMERIL-DA-FABRICA pedido_banc3/r.rc (12:46 rc=8): só abre com a conferência verde; rearmado
+- 12:48 máscara da cópia de testes em 678dee03c (refs/rescaldo/mascara-1): base cai nos 4 testes, cura passa, 7 de 7 defeitos pegos; volta do meio e verificador armados atrás da bateria do comboio
+- 12:48 terceiro comboio remontado sem a fila da batida, que a medida segura: c43, topo a94d3238f (refs/rescaldo/c43), três elos: nomes novos da batida, tranca no Desfazer da folga e o arquivo js do quadro; suíte na pista, bateria e pouso armados
+- 12:48 DESPACHO ESCOPO-POR-BASE arquivos, fatia 1: volta do meio -> pista | verificador -> Codex, atrás dela
+- 12:49 colhido BANCADA-VAGA-LIVRE-2912-1240 r.rc (12:48 rc=0): segunda conferência verde, 0 divergências, recibo gravado; a leitura do pedido do construtor largou
+- 12:49 colhido ESCOPO-POR-BASE construtor_ob2/r.rc (12:46 rc=0): autor da trilha é do cliente em que se grava, em f22a8218f (refs/rescaldo/trilha-painel-1); prova r_ob2 armada
+- 12:50 colhido PILHA-DA-BATIDA-RECALCULO-INLINE mede_iso/r.rc (12:49 rc=1): não mediu; a cópia A não tinha app/logs e app/media e o contêiner não montou; pastas criadas, medida rearmada para depois do pouso do c43
+- 12:50 DESPACHO ESCOPO-POR-BASE trilha do painel: prova r_ob2 -> pista e VM, cura e quatro defeitos
+- 12:52 retomada depois do clear: PAREI ! CLEAR marcado RESPONDIDA por clear_auto; juiz dos rc em 0; pedido_banc3 ainda em leitura no Codex

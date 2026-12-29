@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 12:46** · publicado em **29/12/2026 12:46** (UTC-3)
+> Ultima resposta processada: **29/12/2026 12:48** · publicado em **29/12/2026 12:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 12:48 · sessao bf748d7b4aec · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: leitura que fecha o pedido do construtor | onde: app/docs/CORTES.md:3135
+
+**DIVERGENCIA**
+
+Nenhuma. A correção fecha integralmente a divergência anterior, sem abrir outra (app/docs/CORTES.md:3135).
+
+**OBSERVACAO**
+
+- Item 1 — Segue. Sete itens, provas adicionais, volta única e tetos expressamente autorizados (x_1_aval.txt:5-8).
+- Item 2 — Segue. Precedência e construção em cópia própria autorizadas (x_1_aval.txt:5-9; .claude/skills/codex-e-agentes/SKILL.md:43-59).
+- Item 3 — Segue. Rodadas separadas, respeitando as vagas e os limites autorizados (x_1_aval.txt:7-10; app/docs/CORTES.md:3127-3130).
+- Item 4 — Corrigido. As quatro entregas faltantes foram incorporadas: tamanho do código, lista caso a caso, contrato de cinco linhas e quadro das três etapas. O Pronto anterior está completo (app/docs/CORTES.md:3135). O contrato deve refletir uma volta e dez minutos por grupo (x_1_aval.txt:6-8).
+- Item 5 — Segue. Todo o Proibido anterior permanece vigente, inclusive a proteção da trilha da ACORDA e a proibição de abrir trabalho real (x_1_aval.txt:8-10; app/docs/CORTES.md:3133-3134).
+
+**NAO VERIFICADO**
+
+- Condições efetivas de disponibilidade da vaga, do comboio, da bateria e dos produtos [nao verificado].
+- Contrato, brief, referência da cópia e conteúdo dos três arquivos da bancada [nao verificado].
+- Registro do aval de 29/12 e recibo desta reconferência pelo escritor existente [nao verificado].
 
 ## 29/12 12:46 · sessao 61d286ca9c3f · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -406,41 +428,4 @@ As três conferências foram preservadas.
 
 Execução do RED, mutante e suíte reservada à sessão, conforme D-4. [nao verificado] [nao verificado]
 
-## 29/12 11:51 · sessao a4a90ca4e835 · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
-
-Cura entregue na cópia. O botão Postos só é renderizado quando sua rota existe (`app/templates/core/gestao_campo.html:8`).
-
-### Teto
-
-`git diff --numstat` sobre a base informada:
-
-| Arquivo | Entram | Saem | Saldo |
-|---|---:|---:|---:|
-| `gestao_campo.html` | 1 | 1 | 0 |
-| `test_gestao_campo.py` | 10 | 10 | 0 |
-
-Teto respeitado. A maior linha nova de teste tem 156 colunas (`app/core/tests/test_gestao_campo.py:656`).
-
-### Asserções juntadas
-
-Todas em `app/core/tests/test_gestao_campo.py`, preservando argumentos e ordem.
-
-| Antes (base) | Depois (cópia) | Conferências preservadas |
-|---|---|---|
-| 573 e 574 | 573 | Igualdade e diferença das páginas |
-| 579 e 580 | 578 | Ausência e presença de Plantão |
-| 588 e 589 | 591 | Descobertos nulos e mensagem de falha |
-| 652 e 653 | 654 | Casos iguais e teto de consultas |
-| 655 e 656 | 656 | Quantidade de descobertos e texto exibido |
-
-### RED R3
-
-O teste simula a rota ausente e exige HTTP 200 sem o botão Postos nas duas páginas (`app/core/tests/test_gestao_campo.py:580-583`).
-
-**Mutante:** restaurar a resolução direta da URL na linha 8 do template. Falha esperada: `NoReverseMatch`.
-
-Execução do RED, mutante e suíte reservada à sessão, conforme D-4. Resultado [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/templates/core/gestao_campo.html:8, testemunha=app/core/urls.py:31, RED=R3, quem-mais-le=0, juizes novos=0, padrao=Single Source of Truth.
-
-_8413 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8414 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
