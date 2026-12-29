@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 15:16** · publicado em **29/12/2026 15:20** (UTC-3)
+> Ultima resposta processada: **29/12/2026 15:26** · publicado em **29/12/2026 15:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 15:26 · sessao 5e1c1763a58d · - · - · origem=Ronald (tmux)
+
+Item (2), regras exteriores ao núcleo, entregue ao agente principal com **25 linhas**, sendo 11 FAZ IGUAL, 3 FAZ DIFERENTE, 10 NÃO FAZ e 1 NÃO DÁ PARA DIZER.
+
+A comparação inclui as duas lavraturas em `app/ponto/services/fechamento.py:1473-1498` e `:1539-1552`, as regras declaradamente ausentes em `app/ponto/calculador/regras.py:554-564` e a substituição das rubricas em `app/ponto/services/dia_pago.py:341-350`.
+
+Nenhum teste executado. [nao verificado]
 
 ## 29/12 15:16 · sessao 6079dd5f9371 · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -1335,24 +1343,4 @@ Nenhuma. A correção fecha integralmente a divergência anterior, sem abrir out
 - Contrato, brief, referência da cópia e conteúdo dos três arquivos da bancada [nao verificado].
 - Registro do aval de 29/12 e recibo desta reconferência pelo escritor existente [nao verificado].
 
-## 29/12 12:46 · sessao 61d286ca9c3f · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | observacoes 4 | proximo: completar o item 4; demais itens seguem | onde: app/docs/CORTES.md:3135
-
-**DIVERGENCIA**
-
-- Item 4 — O aval diz «O resto vale» (x_1_aval.txt:8). O Pronto anterior exige também tamanho do código, lista caso a caso em arquivo, contrato de cinco linhas no RELATO e quadro das três etapas (app/docs/CORTES.md:3135). Correção mínima: acrescentar essas quatro entregas ao item 4.
-
-**OBSERVACAO**
-
-- Item 1 — Sem divergência. Os sete itens, a volta única e os tetos estão autorizados expressamente (x_1_aval.txt:6-8).
-- Item 2 — Sem divergência. A nova precedência está autorizada, com construção em cópia própria e preservação das obras em voo (.claude/skills/codex-e-agentes/SKILL.md:43-59; x_1_aval.txt:5-9).
-- Item 3 — Sem divergência. Rodadas separadas, banco próprio, trabalhos fictícios e falta de espaço simulada pelo limite do banco (app/docs/CORTES.md:3127-3130).
-- Item 5 — Sem divergência. Continua valendo todo o Proibido anterior, inclusive quanto à trilha da ACORDA e à abertura de trabalho real (app/docs/CORTES.md:3134). A sombra continua condicionada à medida das acordadas (app/docs/CORTES.md:3133).
-
-**NAO VERIFICADO**
-
-- Segundo comboio efetivamente no ar, disponibilidade da vaga, bateria parada e ausência de produto apto a largar [nao verificado].
-- Existência e conteúdo do contrato e brief atualizados, da referência a2aa39ebb e dos três arquivos da bancada [nao verificado].
-
-_8432 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8433 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
