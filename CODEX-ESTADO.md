@@ -1,7 +1,133 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 02:24** · publicado em **29/12/2026 02:27** (UTC-3)
+> Ultima resposta processada: **29/12/2026 02:32** · publicado em **29/12/2026 02:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 02:32 · sessao f45558359edc · DATA-DIGITADA · construtor · origem=Code
+
+RESUMO: entregue | produto 60 linhas | testes 120 linhas | proximo: Code roda | onde: app/templates/colaboradores/partials/_fase_12x36.html:69
+
+**Decisões**
+
+- D-1. Cada pedido guarda o valor do campo na saída. Se ele mudou, a resposta é descartada e a intenção antiga de salvar é apagada. `_fase_12x36.html:63-81`
+- D-2. O htmx 1.9.10 usa por padrão a fila `last`, que conserva o último pedido enfileirado. Este bloco usa `hx-sync="this:replace"`, que aborta o pedido anterior e permite o segundo Enter. `_fase_12x36.html:3`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`
+- D-3. F5 incluído. A rotina de falha limpa `ultimaData`, permitindo repetir Enter com a mesma data. `_fase_12x36.html:77`
+- D-4. Calendário imediato e opções de início preservados. `_fase_12x36.html:34-50`
+- D-5. Modo `atrasada` acrescentado nas duas cascas, exigindo um único POST, vigência, âncora e histórico em 16/12/2026. `app/colaboradores/tests/test_smoke_data_digitada.py:65-72,92-119`
+
+**Mutantes para o RED**
+
+1. Retirar `evento.preventDefault()` da linha 76. O campo será substituído pela resposta antiga. O teste exige sua preservação na linha 71. [nao verificado]
+2. Trocar `f.projecaoData.escrita` por `campo.defaultValue` na linha 75. A projeção legítima de 16/12 será descartada e o teste não obterá o POST esperado na linha 72. [nao verificado]
+3. Retirar `limpar()` da linha 78. A variante `intencao` arma a intenção de salvar e modifica o valor sem disparar `input`, exercitando diretamente a guarda. O teste exige intenção apagada nas linhas 68-71. [nao verificado]
+4. Retirar a limpeza de `ultimaData` da linha 77. A variante `falha` exige novo pedido após abortar e repetir Enter na linha 67.
+
+Resultados dos RED e mutantes [nao verificado].
+
+**Verificação e pendências**
+
+Sintaxe Python e JavaScript conferida em memória. Os tokens Django permanecem iguais aos da base. Compilação pelo Django, navegador, suíte e segundo Enter concorrente [nao verificado]. [nao verificado]
+
+O teto medido por `git diff --numstat dcba98e60` foi respeitado. BLOQUEIO 1 e F5 contemplados. F1–F4 e F6 ficam na fila da leitura fornecida.
+
+LEI-AKITA: origem=_fase_12x36.html:69-78, testemunha=campo.value no instante do pedido, RED=test_smoke_data_digitada.py:65-72, quem-mais-le=_fase_12x36.html:82-97, juizes novos=0, padrao=Single Source of Truth
+
+## 29/12 02:31 · sessao 7371d33a5b41 · ESCOPO-POR-BASE · construtor · origem=Code
+
+RESUMO: achado | produto 44 de 45, teste 35 de 35 | proximo: sessão conferir recusas do lote 2 e executar RED-CERTO | onde: app/colaboradores/services/contas_setores.py:591
+
+## Decisões realizadas
+
+| Decisão | Implementação |
+|---|---|
+| D-1 | Guarda, GET puro e CSRF preservados. `app/core/views_contas_setores.py:104,585` |
+| D-2 | Campo disponível exclusivamente na criação. `app/templates/core/config/_contas_setores_conta.html:36` |
+| D-3 | Universo por usuário e identidade persistida, incluindo bloqueadas. `app/core/views_contas_setores.py:124,332` |
+| D-4 | Minha equipe com **Só no celular**, consumindo o quadro persistido. `app/core/views_contas_setores.py:321` |
+| D-5 | Pessoa, praça, estado e histórico apresentados. `app/templates/core/config/_contas_setores_conta.html:7,93` |
+| D-6 | Entrada pelo login pessoal explicitada. `app/core/views_contas_setores.py:292` |
+| D-7 | Campo excluído da comparação da lista e gaveta, inclusive por `ver_como` forjado. `app/core/views_contas_setores.py:284,480` |
+| D-8 | Seleção inicial e busca HTMX pela espécie. `app/core/views_contas_setores.py:459,479,577` |
+| D-9 | Campo oferece somente pessoa da ficha. `app/templates/core/config/_contas_setores_conta.html:46` |
+| D-10 | Atos oferecidos pelo escritor existente. `app/core/views_contas_setores.py:487` |
+| D-11 | Formulários de cobertura suprimidos para Campo. `app/core/views_contas_setores.py:498` |
+| D-12 | Gaveta de módulo mantém projeção persistida e atos autorizados. `app/core/views_contas_setores.py:356,372` |
+| D-13 | Motivo de impedimento de liberação apresentado diretamente do escritor. `app/core/views_contas_setores.py:514` |
+| D-14 | Confirmações consumidas do escritor. `app/core/views_contas_setores.py:495` |
+| D-15 | Marcas de senha e segredo suprimidas para Campo. `app/core/views_contas_setores.py:269`, `app/templates/core/config/_contas_setores_conta.html:14` |
+| D-16 | Atualização, revisão e retorno das recusas preservados. `app/core/views_contas_setores.py:531,636` |
+| D-17 | Desfazer continua delegado ao escritor canônico. `app/colaboradores/services/contas_setores.py:535` |
+
+O leitor duplicado de identidade Campo em credenciais foi removido. Suas chamadas usam `conta_de_campo` de mixins. `app/core/credenciais.py:49,330,351,459,484`
+
+## RED-CERTO
+
+Testes escritos antes das alterações de produto. Execução e morte dos mutantes [nao verificado]. [nao verificado]
+
+| RED | Defeito literal a plantar | Testemunha |
+|---|---|---|
+| R4-1 | Trocar `especie=especie` por `especie='interna'`. | `app/core/tests/test_contas_setores_tela.py:97` |
+| R4-2 | Trocar `{% if nova or codigo != 'CAMPO' %}` por `{% if codigo != 'CAMPO' %}`. Admitir Campo na lista de setores comparáveis. | `app/core/tests/test_contas_setores_tela.py:242`, `app/core/tests/test_contas_setores_sombra.py:169` |
+| R4-3 | Trocar `'Só no celular'` por `'Só nos postos dele'`. | `app/core/tests/test_contas_setores_sombra.py:264` |
+| R4-4 | Restaurar `if identidade and viva:` ou renderizar `name="nome_externo"` incondicionalmente. | `app/core/tests/test_contas_setores_tela.py:101` |
+| R4-5 | Retirar `and setor != 'CAMPO'` de `comparar` ou restaurar a seção de comparação na gaveta Campo. | `app/core/tests/test_contas_setores_tela.py:101,111` |
+
+O caso HTTP também verifica a presença de Campo bloqueada na gaveta Minha equipe, a atribuição interna posterior e a conservação dos direitos de JSP04. `app/core/tests/test_contas_setores_tela.py:107-111`
+
+## Selos existentes ajustados
+
+- R2, R3 e R5: ganhos, projeção DP e comparação interna. `app/core/tests/test_contas_setores_sombra.py:120-169`
+- R7 e R10: matriz das cinco colunas e nota Campo. `app/core/tests/test_contas_setores_sombra.py:229,264`
+- U1, U2, U5 e U7: SUP com quatro Faz, quatro Vê e seis Nada. `app/core/tests/test_contas_setores_sombra.py:277,303,399,428`
+- U8: 32 cartões, 11 destinos de arraste e três módulos protegidos. `app/core/tests/test_contas_setores_sombra.py:437`
+- R41/R44: Campo na criação e ausente da classificação e comparação internas. `app/core/tests/test_contas_setores_tela.py:225`
+- Smoke: frase e blocos de JSP04 ajustados. `app/core/tests/test_smoke_contas_setores.py:101`
+
+As fixtures antigas podem continuar usando o valor padrão `interna`, definido no modelo. `app/colaboradores/models.py:680`
+
+## Achados na base
+
+Há divergências entre os textos pedidos e os escritores entregues pelo lote 2.
+
+- Classificação, cobertura, empréstimo e nível proibido possuem frases diferentes das previstas no brief. `app/colaboradores/services/contas_setores.py:91,448,492,570`
+- `encerrar_cobertura` devolve a recusa genérica de ausência de cobertura ativa. A recusa específica de Campo ainda precisa ser conferida pela sessão. `app/colaboradores/services/contas_setores.py:591-598`
+- O motivo de impedimento por postos e as três confirmações Campo também possuem redações diferentes. `app/colaboradores/services/estrutura.py:500`, `app/colaboradores/services/contas_setores.py:250-252`
+
+A tela consome as frases vigentes dos escritores. `app/core/views_contas_setores.py:495,514,636`
+
+## Contagem final
+
+Linhas incluídas, medidas pelo `git diff --numstat`.
+
+| Arquivo | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| core/views_contas_setores.py | 22 | |
+| core/credenciais.py | 5 | |
+| _contas_setores_conta.html | 14 | |
+| _contas_setores_contas.html | 3 | |
+| test_contas_setores_sombra.py | | 16 |
+| test_contas_setores_tela.py | | 18 |
+| test_smoke_contas_setores.py | | 1 |
+| **Total** | **44/45** | **35/35** |
+
+## Censo e pendências
+
+**Leitores:** lista, filtros, quadro, gavetas, busca e Atividades. `app/core/views_contas_setores.py:124,264,305,332,356,379,406,459,466`
+
+**Escritores:** coordenador, atos da conta, concessões e estrutura. `app/colaboradores/services/contas_setores.py:178,315,371,398,465,535,567`, `app/colaboradores/services/estrutura.py:433,457,503`
+
+Conferidos estaticamente os cinco arquivos Python por AST, o balanceamento dos blocos dos dois templates e `git diff --check`.
+
+Pendentes da sessão:
+
+- REDs, mutantes, suíte, bateria, verificador e opus com APROVA-DIFF [nao verificado]. [nao verificado]
+- Caso de origem completo de 29/12/2026, nas duas ordens de bloqueio, em navegador real [nao verificado].
+- Renderização pelo Django, invariância dos direitos internos e igualdade dos pares posto/dono após o pouso [nao verificado]. [nao verificado]
+- Exclusão de Campo da futura tabela da virada, prevista para apresentação pela sessão. `app/docs/CORTES.md:2893`
+
+**LEI-AKITA:** origem=app/colaboradores/services/contas_setores.py:197,465 e app/colaboradores/services/estrutura.py:336,428, testemunha=app/core/views_contas_setores.py:264,305,466, RED=R4-1 a R4-5, quem-mais-le=lista, quadro, gavetas, busca e Atividades, juizes novos=0, padrao=Single Source of Truth.
+
+**Perguntas de lei: 0.**
 
 ## 29/12 02:24 · sessao e29539d18b32 · FOLHA-GESTAO-ETAPA-3 · construtor · origem=Code
 
@@ -1076,33 +1202,4 @@ Conferência concluída. Autoridade do lote 5 permanece nas portas e escritores 
 - A ordem vigente é postos por PK, ligações por PK e, nos escritores de conta que as adquirem, contas por PK. `app/colaboradores/services/estrutura.py:212-221,379-403,503-512`
 - As dependências de testes externos e as divergências de referências do contrato foram encaminhadas ao agente principal. Nenhum arquivo alterado ou teste executado. [nao verificado em execução] [nao verificado]
 
-## 29/12 01:43 · sessao 9b0c11c75a8c · - · - · origem=Ronald (tmux)
-
-Histórico já agrega as duas espécies por pessoa e período. Preservar `app/core/atos_de_gestao.py:614-619,687-709` e acrescentar `codigo_conta` por ato, obtido em lote de `ContaEquipe.codigo`, com fallback para `User.username`. Preservar `ato['conta']` como PK, consumido por Atividades em `app/core/views_contas_setores.py:387`.
-
-Exibir uma coluna Conta antes da frase no HTML e PDF, em `app/templates/core/partials/_painel_campo_dia.html:24-28` e `app/core/views_painel_campo.py:197-206`. Preservar a última célula, usada pelos smokes em `app/core/tests/test_smoke_supervisao_campo.py:228` e `app/core/tests/test_smoke_painel_campo.py:84`.
-
-RED histórico: duas ligações simultâneas de espécies distintas, um ato sintético por conta, uma linha por pessoa e o código correto no HTML e PDF. Mutante literal: atribuir a todos os atos o código da primeira conta. Preservar os períodos mesmo após troca ou bloqueio, conforme `app/core/tests/test_painel_campo.py:283-299`. Preservar custo independente do número de atos e as nove consultas do parcial, em `app/core/tests/test_painel_campo.py:761-808`.
-
-Dependências externas afetadas foram enviadas ao agente principal, incluindo o selo do lote 1 que chama a busca removida, em `app/colaboradores/tests/test_contas_setores_catalogo.py:278`, e testes de gavetas e CHAVE que dependem da antiga elegibilidade ou da rota de ligação.
-
-Execução, contagem de diff e comportamento em produção [nao verificado].
-
-## 29/12 01:42 · sessao 8668fb0b9780 · ESCOPO-POR-BASE · construtor · origem=Code
-
-RESUMO: verde | produto 1 linhas de 1, teste 3 de 4 | proximo: Code conferir RED, mutantes e suíte | onde: app/colaboradores/services/contas_setores.py:498
-
-- **D-1:** Desfazer relê o ator antes de consultar a trilha. `app/colaboradores/services/contas_setores.py:498`
-- **D-2:** Incluído o Desfazer com o PK do empréstimo, preservando as asserções de recusa e estado. `app/colaboradores/tests/test_contas_setores_quadro.py:393,403,406–408`
-- **D-3:** A asserção procura `hx-confirm=`. A busca nos templates não encontrou esse atributo. `app/core/tests/test_contas_setores_tela.py:428`
-
-**RED e mutantes**
-
-- D-2: remover a releitura da linha 498 deve provocar recusa por revisão desatualizada, divergindo da mensagem esperada. `app/colaboradores/services/contas_setores.py:506–507`
-- D-3: restaurar `hx-confirm` reproduz a queda x_2. Introduzir `hx-confirm="..."` no formulário do quadro deve derrubar a asserção corrigida. `app/templates/core/config/_contas_setores_setores.html:12`
-
-Diff restrito aos três arquivos autorizados. Sintaxe conferida em memória. RED, mutantes, suíte e página renderizada [não verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/colaboradores/services/contas_setores.py:496, testemunha=_reler_ator_do_quadro, RED=test_t2_r26 com Desfazer, quem-mais-le=app/core/views_contas_setores.py:524, juizes novos=0, padrao=Single Source of Truth.
-
-_8218 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8220 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

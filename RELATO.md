@@ -28008,3 +28008,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:23 fila da DATA-DIGITADA, sem segurar: Dia a dia (parte 2), testes de 31/02, ano curto, colagem e calendário nativo, dupla busca em Atividades
 - 02:25 colhido FOLHA-GESTAO-ETAPA-3 construtor_p1/r.rc (02:24 rc=0): as duas linhas acham a pessoa pelo número, 3 linhas de produto e 6 de teste; 8511559f9, prova r_p1 e leitura verif_p1 armadas
 - 02:26 pistas: o pedido de prova recorte só deixava 2 provas por máquina, resto de antes da admissão por peso; agora o 3º e o 4º entram quando a soma cabe nos núcleos, com folga de 4 na pista 2 (logs/PIRAMIDE-DOS-JUIZES/recorte_p10/pistas.sh; cópia anterior ao lado)
+- 02:31 colhido FOLHA-GESTAO-ETAPA-3 r_p1/r.rc (02:31 rc=1): 118 de 121 verdes; os 3 que caíram procuram data-detalhe= na página, e o seletor novo escreve esse texto no script; construtor_p2 acerta em 2 linhas
+- 02:31 colhido FOLHA-GESTAO-ETAPA-3 verif_p1/r.rc (02:31 rc=75): a leitura só abre com a prova verde; rearma no commit novo
+- 02:31 colhido ESCOPO-POR-BASE construtor_tc4/r.rc (02:31 rc=0): lote 4 da conta de campo em baefe4c91 (refs/rescaldo/campo-c4), 44 de 45 linhas de produto e 35 de 35 de teste; falta o lote 5
