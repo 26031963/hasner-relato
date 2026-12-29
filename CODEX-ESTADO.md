@@ -1,7 +1,107 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 19:38** · publicado em **29/12/2026 19:37** (UTC-3)
+> Ultima resposta processada: **29/12/2026 19:42** · publicado em **29/12/2026 19:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 19:42 · sessao 54a58c3dcbf7 · ESCOPO-POR-BASE · leitura · origem=Code
+
+RESUMO: achado | mesma classe sim | segura o pouso nao | proximo: aceitar a redução e seguir os portões | onde: CLAUDE.md:166-174,250-253,277-281 [nao verificado]
+
+**1. MESMA CLASSE? Sim.**
+
+- x_2: “conservam nomes digitados isoladamente”. x_1: “o recibo pode conservar a matrícula pessoal”. Ambos discutem valores legíveis na máscara. `bin/sombra_regras_pessoais.py:21-48`
+- A perda de formato do TXT já estava na fila de x_2 e reaparece em x_1. `bin/sombra_regras_pessoais.py:55-65`
+
+**2. BLOQUEIO 1.**
+
+- Sim. O código permanece cru no cadastro e nas tabelas de participantes mensal e rescisório, quando preenchidas. `app/colaboradores/models.py:312-315; app/folha/models.py:253,278; bin/sombra_mascara.py:60-77`
+- O conteúdo do TXT mensal recebe a máscara antiga. `bin/sombra_regras_pessoais.py:31-35,129`
+- O inventário não classifica `codigo_dominio` como campo pessoal. A regra conserva números curtos. O recibo repete um identificador já disponível na sombra. `bin/sombra_regras_pessoais.py:10-12,21,48,192-195`
+- O corte fala de texto, inclusive palavras isoladas e siglas. D-3 ressalva expressamente números curtos, embora armazenados como strings. O código segue essa decisão. `bin/sombra_regras_pessoais.py:48`
+
+**3. BLOQUEIO 2.**
+
+- A sonda fornecida encontrou zero ocorrências no cadastro e no recibo. O código de integração da empresa ficou sem medição [nao verificado].
+- A porta de criação e edição da integração aceita esses caracteres. A validação do TXT usa `isdigit()`. `app/folha/views.py:611-618,629-633; app/folha/export.py:331-333`
+- Se entrassem, haveria perda do formato da linha na sombra, com o conteúdo convertido em código. `bin/sombra_regras_pessoais.py:59-64`
+
+**4. SEGURA O POUSO? Nenhum dos dois achados justifica bloqueio confirmado.** [nao verificado]
+
+- Dinheiro errado e competência exportada: não. A escrita ocorre na sombra. `bin/sombra_mascara_pessoal.py:11-16,41-64`
+- Corrupção ou mistura silenciosa: não demonstrada. A linha rejeitada recebe marcador visível. `bin/sombra_regras_pessoais.py:63`
+- Sem volta: não. O dump permite reconstruir a cópia. `bin/sombra.sh:327-361`
+- Regressão da volta: não demonstrada. A máscara nova preserva as linhas ASCII e mascara integralmente os textos livres. `bin/sombra_regras_pessoais.py:38-65`
+- Bug reproduzido pela porta real: [nao verificado]. A possibilidade de entrada está demonstrada no código.
+- Entrega obrigatória: o caso central está atendido no código. A redução deve registrar expressamente as duas exceções. `CLAUDE.md:172-174; bin/sombra_regras_pessoais.py:38-65`
+
+**5. IMPACTO.** Sonda fornecida, linhas do arquivo [nao verificado].
+
+- Cadastro: 1.030 pessoas, 888 com código, 885 com código curto, zero com algarismos fora de ASCII.
+- Bloqueio 1: zero pessoas e zero linhas de recibo.
+- Bloqueio 2: zero pessoas e zero linhas nos universos medidos.
+- Impacto na folha: zero minutos, nenhuma competência. Tempo de execução do instrumento [nao verificado].
+
+**6. DECISÃO — (a).** O commit já representa a redução praticável. Registrar os dois pontos como saldo na lista de **ESCOPO-POR-BASE**, fatia da máscara pessoal. Numeração da fatia [nao verificado]. A alternativa (b) encerraria a fatia com aviso interno, deixando a permissividade anterior. `CLAUDE.md:172-174,270-281; app/docs/BACKLOG.md:2956`
+
+`DECIDIDO PELA LEI ENTRADA-DE-OBRA (5): reduzir ao que cabe no teto | contestavel`. Aplica-se também “Abaixo de 10 colabs e sem dinheiro errado ja exportado, reduz o escopo a lista ao DP ou aviso”. `CLAUDE.md:250-253,277-281`. Contagem independente do diff [nao verificado], pois a cópia não contém metadados Git.
+
+**7. PRIMEIRA CÓPIA NOVA.** Refazer pelo dump completo → máscara inicial → máscara pessoal → selo pessoal → conferir o caso de origem e as exceções registradas → ensaio e carimbo. `bin/sombra.sh:327-431,530-536; CLAUDE.md:46-49`
+
+## 29/12 19:42 · sessao 73bc719187c2 · FOLHA-GESTAO-ETAPA-4 · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 2 | observacoes 18 | proximo: conferir as duas emendas faltantes e abrir os itens liberados | onde: CLAUDE.md:269
+
+## DIVERGENCIA
+
+1. **ENTRADA-DE-OBRA.** O aval declara “0 colabs, 0 min” e abre obra nova. A regra exige: “Abaixo de 10 colabs e sem dinheiro errado ja exportado [...] nao obra”. Menor correção: dispensar expressamente o item (2) por ser pedido de produto, como no precedente da Gestão de Campo. (x_1_aval.txt:3, CLAUDE.md:269, app/docs/CORTES.md:1450).
+2. **Item (1).** “Com o dia na frente quando a foto nao for de hoje” contraria o FOLHA-FOTO-COM-DIA-2712-1005, que exige dia, mês, hora e ano quando diferente, além de manter o aviso vermelho. Esse corte ficou fora da EMENDA. Menor correção: acrescentá-lo à EMENDA, exclusivamente quanto à apresentação da data e do aviso na Folha. (app/docs/CORTES.md:2774).
+
+## OBSERVACAO
+
+**Entrada de obra**
+
+1. (a) e (c) — É mudança de apresentação e navegação. Cadastro, decisão administrativa ou lista ao DP não entregam a experiência pedida. Os leitores e as portas principais já existem. (app/folha/views_gestao.py:295).
+2. (b) O escopo preserva o cálculo. Os seis números fornecidos somam exatamente 336. O impacto financeiro efetivo permanece [nao verificado]. (x_1_aval.txt:3–4).
+3. (d) A fatia 1 utiliza autoridades existentes. A fatia 2 depende da Resolver. Contas e setores preserva a resposta de `tem_acao` até a virada, permitindo consumir essa função. (app/docs/CORTES.md:2921, app/chamados/views_resolver.py:392).
+4. (e) Tetos escritos. Fatia 1: 220/350 linhas. Fatia 2: 200/300. Uma volta cada. (x_1_aval.txt:20).
+
+**Conferência dos itens**
+
+5. (1) Fora da divergência apontada, levar o aviso inteiro ao title preserva a autoridade do frescor e atende à L7. (app/folha/retrato_folha.py:1677, app/docs/LEIS-UI.md:77).
+6. (2) Retirar os atalhos está expressamente autorizado. Preservar rotas, leitores e endereço com filtro Dias. (app/folha/views_gestao.py:272, app/folha/views_retrato.py:239).
+7. (3) A abertura já é estado de apresentação separado do recorte. Os zeros podem aparecer como informação sem botão, conforme L4. Usar `recortar` e `quadros_da_gestao`. (app/folha/views_gestao.py:69, app/folha/retrato_folha.py:1079, app/docs/LEIS-UI.md:39).
+8. (4) O campo Situação cabe no filtro existente, preservando as situações e os recortes atuais. (app/folha/services/gestao_fechamento.py:19, app/docs/LEIS-UI.md:68).
+9. (5) O PDF deve receber o recorte efetivo do bloco pela mesma autoridade. A rota já lê `_recorte_da_barra`. (app/folha/views_retrato.py:376).
+10. (6) A cor e o peso estão expressamente emendados. Conferidos 26 arquivos que incluem o partial. Atualizar também o texto da L9 e o comentário do componente. (app/docs/LEIS-UI.md:95, app/templates/core/_btn_pdf.html:18, app/static/css/hasner-ponto.css:368).
+11. (7) A exibição das versões anteriores está expressamente liberada. Histórico, download e PDF já exigem `ver_folha`. Gerar exige `editar_folha`. Manter ambas as travas. (app/folha/views.py:654,667,963, app/folha/views_gestao.py:263).
+12. (7) Atenção ao limite de 200, à competência sem versão válida e às tentativas fora do limite. `e_vigente` e `invalidada_em` são informações distintas. Preservar o juiz e o nome canônico. (app/folha/services/exportacoes.py:13, app/folha/models.py:160,294, app/folha/export.py:590).
+13. (8) Configurações exige `ver_configuracoes`, hoje equivalente a `gerir_usuarios`. Rubricas exige `editar_folha`. O Voltar e o botão devem consultar os direitos correspondentes. (app/core/views_config.py:35, app/colaboradores/mixins.py:333, app/folha/views.py:38).
+14. (9) Reutilizar a gaveta é compatível com a lei. Preservar também a trava `ver_cadastro` do calendário e a janela da competência pela L-090. (app/chamados/views_resolver.py:435, app/colaboradores/views.py:36, app/docs/LEIS.md:125).
+15. (10) Medição pela leitura real de casos da pessoa, no período correto, sem gravação. (app/chamados/views_resolver.py:406, CLAUDE.md:29).
+
+**Plano da sessão e Proibido**
+
+16. Plano 1 e 2 — Fechar o dossiê e o censo antes do construtor, incluindo cruzamento de arquivos com obras vivas. Tetos e mudança da skill pelo Codex estão corretos. (.claude/skills/fila-e-dossie/SKILL.md:33, CLAUDE.md:348).
+17. Plano 3 — Rito correto. Exigir também selos de host na volta intermediária, pois toca `.claude/`, linha LEI-AKITA no commit, fotos especificadas e aviso de subida. (CLAUDE.md:62,151, x_1_aval.txt:23). [nao verificado]
+18. Plano 4 a 8 — Ordem, medidas e registros compatíveis com o aval. Os pontos de contato com o Proibido são o contador de motivo, a eleição do TXT vigente, as travas de acesso, a gaveta e o espelho. Todos devem reutilizar suas fontes existentes. (x_1_aval.txt:19–22, CLAUDE.md:14).
+
+## NAO VERIFICADO
+
+- [nao verificado] Contas reais com `editar_folha` e sem `ver_configuracoes`.
+- [nao verificado] Quantidades por empresa em produção, impacto efetivo, acervo de tentativas e quantidade de casos zero da fatia 2.
+- [nao verificado] Registro local do aval atual, do corte UM-CAMINHO-V2 e estado dos comboios. Os anexos foram considerados.
+
+## O QUE SEGURA O POUSO DA FATIA 1 [nao verificado]
+
+- (1) Emenda da data e do aviso, title completo e ausência de retrato corretamente indicada. (app/docs/CORTES.md:2774).
+- (2) Elementos retirados e portas antigas preservadas. (x_1_aval.txt:7).
+- (3) Seis blocos, soma correta por empresa, abertura única, filtros, paginação e endereço antigo. (x_1_aval.txt:8).
+- (4) Situação somente em colunas, pela leitura existente. (x_1_aval.txt:9).
+- (5) PDF acompanha todo recorte efetivo e desaparece em colunas. (x_1_aval.txt:10).
+- (6) Três formas do botão corretas nos 26 consumidores, incluindo submit e classe principal. (x_1_aval.txt:11).
+- (7) Histórico atualizado após gerar, tentativas acessíveis, cópias fiéis, vigência e permissões preservadas. (x_1_aval.txt:12).
+- (8) Rubricas e Voltar respeitam as duas permissões; medida das contas entregue. (x_1_aval.txt:13).
+- **Geral:** teto, RED, defeitos plantados, verificador, caso de origem a 1920 e 1366 nas duas cascas, três fotos, inteira certificada, bateria e APROVA-DIFF da árvore que sobe. (x_1_aval.txt:20–23, CLAUDE.md:175,352).
 
 ## 29/12 19:38 · sessao 865366f8c1d6 · ESCOPO-POR-BASE · verificador · origem=Code
 
@@ -1201,49 +1301,4 @@ Minutos de cada hora. As fases livres foram distribuídas para evitar novas larg
 - Suite, bateria, leitura final, APROVA-DIFF ou linha LEI-AKITA faltantes. CLAUDE.md:63-64, .claude/skills/cura-e-selos/SKILL.md:50-58.
 - Ordem do comboio, documentação ou instalação sem check verde. .claude/skills/raias-e-pouso/SKILL.md:42-54, bin/crons.sh:30-40.
 
-## 29/12 17:07 · sessao ec4188f5a8e0 · ESCOPO-POR-BASE · construtor · origem=Code
-
-RESUMO: achado | proximo: revisão autorizada da guarda e dos testes | onde: app/core/media_protegida.py:47,81
-
-Diff não produzido. A construção permanece pendente. [nao verificado]
-
-## 29/12 17:06 · sessao 128f96149b14 · UI-RESCISAO-V2 · sonda · origem=Code
-
-RESUMO: achado | proximo: conferir a sonda original e o fechamento da obra do TXT | onde: CLAUDE.md:263
-
-**1. Desligados por competência, conforme o dado raspado**
-
-| Competência | Pessoas |
-|---|---:|
-| 05/2026 | 38 |
-| 06/2026 | 64 |
-| 07/2026 | 41 |
-| 08/2026 | 42 |
-| 09/2026 | 39 |
-| 10/2026 | 44 |
-| 11/2026 | 52 |
-| 12/2026 | 37 |
-| 01/2027 | 1 |
-| 07/2027 | 1 |
-| **Total** | **359** |
-
-Números fornecidos pela sonda, sem conferência independente [nao verificado].
-
-**2. Conferência da conta**
-
-- `esta_desligado` julga pela situação gravada. `periodo_da_rescisao` usa a data de demissão e o corte da empresa. As duas funções conferem com o critério pedido. (app/colaboradores/services/desligamento.py:29, app/folha/services/rescisao.py:14, app/ponto/janelas.py:72)
-- Pelo dado raspado, sobram zero pessoas com data e ainda não desligadas. Falta atribuir competência a uma pessoa desligada sem data. Há 577 candidatas ao formulário [nao verificado].
-- O arquivo `logs/UI-RESCISAO-V2/quanto_afeta_codex/sonda.py` está ausente da cópia. Uso efetivo das funções, universo inteiro e ausência de filtro por pessoa [nao verificado].
-
-**3. Corte de 10:** passa pelo número. Todas as oito competências de 05 a 12/2026 superam o corte. Dias e minutos históricos [nao verificado]. (CLAUDE.md:263)
-
-**4. Demais perguntas da entrada de obra**
-
-- (1) É melhoria de produto. O cadastro desliga, mas a gaveta apenas informa a ausência da data. (app/templates/colaboradores/editar.html:274, app/templates/folha/_rescisao_posicao.html:101)
-- (3) Reaproveitar a porta existente resolve a gravação. O ato inteiro na gaveta exige integrar as duas operações. (app/colaboradores/views.py:1750, app/folha/views_rescisao.py:143)
-- (4) Há dependência do veredito da TXT-RESCISAO-DOMINIO, cuja leitura final ainda consta pendente. Conferir seu fechamento antes da abertura independente. (app/folha/views_rescisao.py:120, app/docs/RELATO.md:28501, CLAUDE.md:273)
-- (5) Passa pelo teto escrito no aval fornecido — 140 linhas de produto, 320 de teste e uma volta. (CLAUDE.md:277) [nao verificado]
-
-**5. Contas:** das 751 ativas, 26 editam a folha e **zero editam sem poder ver**, conforme o dado fornecido. O juiz de permissão foi conferido. (app/colaboradores/mixins.py:334, app/folha/views_rescisao.py:246)
-
-_8491 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8493 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
