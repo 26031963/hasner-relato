@@ -28840,3 +28840,16 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 14:56 DESPACHO PILHA-DA-BATIDA-RECALCULO-INLINE: a mesma medida com o cron consumindo e saindo, como hoje, em cópia que não pousa -> máquina, banco lateral (mede_iso2); com o número, a pergunta sobe ao Ronald, porque o DOIS-SIMS mandou subir sem mais volta
 - 14:59 RETOMA-VAGA: ORDEM VIVA conferida de novo às 14:59. PUXADA ESCOPO-POR-BASE, arquivos fatia 3 de 3 (origem dos registros de sistema, arquivo sem dono, quadro neutro e entrega sem guardar), autorizada no ESMERIL-NA-RUA-2912-0745 item (2) e sobre a fatia 2; sobra da obra 292 linhas de produto e 211 de teste. As demais: peças entregues e em prova, ou esperando palavra do Ronald (INTERVALO-PELO-ADMIN, SENHA-ERRADA-MEDE-O-LIMITE, RESOLVER-F1 pelo teste na tela)
 - 14:59 DESPACHO ESCOPO-POR-BASE fatia 3 dos arquivos: censo e decisões -> Codex censo (arq3_censo) | construtor -> Codex, assim que o censo fechar | Caddyfile, que o Codex não escreve -> sessão | verificação -> Codex | leitura final -> opus
+- 15:30 colhido ESCOPO-POR-BASE volta_c45/r.rc (15:22 rc=1): suíte do quinto comboio, 23.351 testes, 1 vermelho: o teste dos estáticos pede js/contas-setores.js no conjunto publicado, e a pista3 usa uma cópia dela que ainda não o tem; na VM ele está publicado desde 14:25. O código passou inteiro
+- 15:30 colhido ESCOPO-POR-BASE c45/pouso/r.rc (15:22 rc=2): não subiu nada, 0 de 5; refaz com a suíte
+- 15:30 colhido ESCOPO-POR-BASE verif_quadro_h/r.rc (15:22 rc=2): não rodou, esperava a suíte
+- 15:30 colhido GESTAO-DE-CAMPO-CELULAR verif_postos_h/r.rc (15:22 rc=2): não rodou, esperava a suíte
+- 15:30 colhido GESTAO-DE-CAMPO-CELULAR verif_pessoa_h/r.rc (15:22 rc=2): não rodou, esperava a suíte
+- 15:30 colhido GESTAO-DE-CAMPO-CELULAR medida_6/r.rc (15:22 rc=2): não rodou, esperava a suíte
+- 15:30 colhido ESCOPO-POR-BASE verif_tp2/r.rc (14:59 rc=0): trilha do painel: o código passou em todas as perguntas; bloqueia só por 22 linhas de teste contra o teto de 20
+- 15:30 DECIDIDO PELA LEI ENTRADA-DE-OBRA item (5), reduzir ao que cabe no teto: sai da trilha o commit 030fb0a46, de uma linha, que é do selo dos horários e não dela; a peça fica 8641d76f9, 14 e 20 linhas; na árvore do c45 esse selo já passa sem a linha | contestável
+- 15:30 colhido ESCOPO-POR-BASE arq3_censo/r.rc (15:06 rc=0): fatia 3 dos arquivos, censo fechado, cabe no teto, 0 pergunta de lei; pedido do construtor em seguida
+- 15:30 colhido CENTRAL-DE-ACAO-LISTA he3/igual/r.rc (15:22 rc=0): RESOLVER-PISCA item (6) para a cura (1): código de antes contra o de depois na cópia do banco, 0 diferenças em 2.200 gavetas, 534 pessoas com hora extra, a lista e a Gestão de HE
+- 15:30 colhido CENTRAL-DE-ACAO-LISTA-F4 r_hl1/r.rc (15:24 rc=0): item (3), hora extra da lista: 467 testes verdes, os 10 defeitos e a base pegos
+- 15:30 colhido ESMERIL-DA-FABRICA roda_banc4/r.rc (15:13 rc=1): bancada, 5 das 8 rodadas verdes; nas quedas, 651 pontos provados, 2 falharam e 1.683 ficaram sem provar nos 10 minutos de cada parte; 12 casos de 12; 27 de 28 defeitos
+- 15:30 colhido ESMERIL-DA-FABRICA verif_banc3/r.rc (15:16 rc=0): a leitura única bloqueia 6 e recomenda encerrar; volta ao Ronald, sem outra volta

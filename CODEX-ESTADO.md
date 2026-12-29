@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 15:26** · publicado em **29/12/2026 15:25** (UTC-3)
+> Ultima resposta processada: **29/12/2026 15:28** · publicado em **29/12/2026 15:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 15:28 · sessao 7f9408bf61c6 · - · - · origem=Ronald (tmux)
+
+Item (3) concluído e encaminhado ao agente principal.
+
+- 50 itens classificados.
+- 26 AINDA VALE.
+- 16 JÁ RESOLVIDO.
+- 8 MORREU.
+
+As fontes, dependências e registros perdidos foram incluídos nas duas partes da tabela.
+
+## 29/12 15:27 · sessao 77325fd54044 · - · - · origem=Ronald (tmux)
+
+Entregues ao agente principal 37 regras do núcleo, com referências, leis, nomes dos testes e classificação. [nao verificado]
+
+- FAZ IGUAL: 19.
+- FAZ DIFERENTE: 6.
+- NÃO FAZ: 7.
+- NÃO DÁ PARA DIZER LENDO: 5.
+
+Total de 37, sujeito à consolidação das regras compartilhadas com o fechamento. As contagens representam a classificação feita nesta leitura. Nenhum teste foi executado. [nao verificado]
 
 ## 29/12 15:26 · sessao 5e1c1763a58d · - · - · origem=Ronald (tmux)
 
@@ -1265,82 +1287,4 @@ O catálogo completo contém os 28 defeitos, com os literais integrais e as resp
 
 LEI-AKITA: origem=bin/runner_bancada/orquestrador.py, testemunha=o banco da rodada, RED=bin/runner_bancada/teste.py, quem-mais-le=ninguem, juizes novos=0, padrao=n/a (instrumento) [nao verificado]
 
-## 29/12 12:52 · sessao eb2c8a6b6342 · ESMERIL-DA-FABRICA · leitura · origem=Code
-
-RESUMO: achado | trocas 7 | partes quedas 2? defeitos ? | proximo: corrigir pedido | onde: bin/runner_bancada/teste.py:614
-
-**1. Decisões e frases para troca**
-
-- **D1 — incompleta.** A abertura adquire `BEGIN EXCLUSIVE` antes de conferir o prazo, limita a espera pelo banco a 1 s, reconfere o prazo antes do commit e, se vencido, desfaz abertura e consumo, grava ABERTURA_INCERTA e sai 75. Se o banco impedir a gravação, sai 81 e deixa o destino para a recuperação. `trabalho.py:19-44`, `orquestrador.py:147-158,245` [nao verificado]
-- **D2 — incompleta.** O pai recolhe as saídas antes da recuperação e novamente antes de reservar, sem reservar nem lançar outra autorização enquanto houver filho local vivo. Ao encontrar 81–83, sai com esse código. O RED usa duas autorizações. `orquestrador.py:305-321`, `teste.py:451-477` [nao verificado]
-- **D3 — fecha.** A barreira deve estar na entrada da execução, com saída ainda ausente, e a disputa da vaga deve preceder sua liberação. `teste.py:292-310`, `trabalho.py:89-107` [nao verificado]
-- **D4 — incompleta.** Todas as gravações de preparo e teste passam por processos derrubáveis registrados na rodada, mantendo as provas de pausa anterior e acrescentando pausa tardia. A confirmação tardia mantém sua barreira durante quedas, os concorrentes recebem fases distintas e a descoberta distingue caminhos de recuperação, eliminando apenas repetições equivalentes. `teste.py:100-127,552-615,742-747` [nao verificado]
-- **D5 — incompleta.** PONTOS conta somente mortes confirmadas no alvo. Tentativa sem atingir o alvo é FALHA. Após cada queda, conferem-se as sete regras aplicáveis ao estado intermediário e, após recuperação, todas as condições finais. ABERTURA_INCERTA exige aviso, ausência de abertura e de consumo. `teste.py:100-127,168-191,754-759` [nao verificado]
-- **D6 — incompleta.** Cada mutante exige controle verde e RED pela asserção prevista. M21 e M22 atingem exclusivamente o trecho executável atualizado. M07 conserva a prova atual e ganha prova própria da abertura com INTENTO ativo, pausa e geração divergente. Acrescentam-se REDs para a limpeza de órfãos, o teto por grupo e a aceitação indevida de mutante. `teste.py:658-705`, `trabalho.py:31-35` [nao verificado]
-- **D7 — incompleta.** A limpeza identifica todos os descendentes da rodada, inclusive os de pai morto antes de registrar o filho e os dos mutantes, confirma sua identidade antes de sinalizar e espera seu encerramento antes de remover a pasta. Conserva a prova do grupo recolhido. `teste.py:64-68,193-219,700` [nao verificado]
-- **D8 — incompleta.** Retira-se o limite de 300, repartem-se os grupos deterministicamente e cada caso pertence a uma única parte. O teto inclui encerramento e limpeza dos processos. A lista apresenta os pontos planejados sem execução, distinguindo os ainda dependentes de descoberta. A parada informa faltantes conhecidos e ramos ainda inexplorados, com saída diferente de zero. `teste.py:708-776` [nao verificado]
-
-**2. Citações a corrigir**
-
-- Escritores do orquestrador, `orquestrador.py:225` → `orquestrador.py:161-188,224-290`.
-- Escritores do trabalho, `trabalho.py:19` → `trabalho.py:12-58`.
-- Escritores do teste, `teste.py:221` → `teste.py:47-55,266-276,342-343`. [nao verificado]
-- Referências aos chamadores, `teste.py:1` e `trabalho.py:1` → `teste.py:64-68`, `orquestrador.py:270-280`. [nao verificado]
-- X_8 corresponde à leitura x_4. X_9 corresponde ao aval x_1. [nao verificado]
-
-**3. Teto**
-
-Orçamento estimado de acréscimos por decisão, código/teste [nao verificado]. [nao verificado]
-
-| D1 | D2 | D3 | D4 | D5 | D6 | D7 | D8 |
-|---|---|---|---|---|---|---|---|
-| 20/20 | 14/15 | 0/6 | 0/48 | 0/30 | 0/38 | 0/30 | 0/100 |
-
-- Código: 478 + 34 = **512/550**. Teste: 789 + 287 = 1.076. [nao verificado] [nao verificado]
-- Substituir o executor antigo economiza 69 linhas. Fundir a prova de prazo inalterado com o caso 08 economiza aproximadamente 10. Preservar ambas as asserções. `teste.py:312-322,406-419,708-776` [nao verificado]
-- Resultado estimado: **997/1.000**. Cabe no orçamento, ainda sem confirmação. [nao verificado]
-
-**4. Grupos**
-
-- 301/220 × 300 = **410 pontos por parte**, pela velocidade informada.
-- D4 acrescenta 72 pontos de preparação em `teste/` e 31 de `preparo/`. A descoberta inicial passa de 221 para **324**, antes da pausa tardia. `teste.py:531-595,614` [nao verificado]
-- Acrescentando uma pausa tardia com 14 pontos, seriam 338 iniciais. Com os 80 caminhos adicionais contabilizados na rodada anterior, seriam 418. **Duas partes provisórias**. A quantidade final de recuperações permanece [nao verificado].
-- Defeitos: 22 atuais, mais pelo menos quatro conforme as correções acima. A duração desses REDs não foi medida. Número de partes [nao verificado]. `teste.py:646-705` [nao verificado]
-
-**5. SQLite**
-
-- O diário esperado na criação é DELETE, padrão do SQLite. O modo efetivo não foi consultado. `orquestrador.py:110-137` [nao verificado]
-- `BEGIN IMMEDIATE` já existe e permite que o commit espere por leitores. `BEGIN EXCLUSIVE` resolve essa espera adquirindo a exclusividade antes da conferência final. A garantia absoluta de durabilidade antes do vencimento, inclusive diante de atraso de disco ou suspensão do processo, permanece [nao verificado]. `orquestrador.py:147-158` [nao verificado]
-
-**6. Contradições**
-
-- A GUARDA deve citar o item (3) de RUNNER-BANCADA-2812-0035. As sete regras estão em `app/docs/CORTES.md:3129`.
-- D5 precisa distinguir condições intermediárias das finais, pois exigir F2 final imediatamente após a queda condenaria recuperações válidas. `teste.py:119,179` [nao verificado]
-- D8 precisa resolver a contagem dinâmica antes de prometer uma lista exata e faltantes exatos. `teste.py:742-759` [nao verificado]
-- Outra divergência com o Proibido [nao verificado].
-
-Nenhum teste executado e nenhum arquivo alterado. [nao verificado]
-
-## 29/12 12:48 · sessao bf748d7b4aec · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 5 | proximo: leitura que fecha o pedido do construtor | onde: app/docs/CORTES.md:3135
-
-**DIVERGENCIA**
-
-Nenhuma. A correção fecha integralmente a divergência anterior, sem abrir outra (app/docs/CORTES.md:3135).
-
-**OBSERVACAO**
-
-- Item 1 — Segue. Sete itens, provas adicionais, volta única e tetos expressamente autorizados (x_1_aval.txt:5-8).
-- Item 2 — Segue. Precedência e construção em cópia própria autorizadas (x_1_aval.txt:5-9; .claude/skills/codex-e-agentes/SKILL.md:43-59).
-- Item 3 — Segue. Rodadas separadas, respeitando as vagas e os limites autorizados (x_1_aval.txt:7-10; app/docs/CORTES.md:3127-3130).
-- Item 4 — Corrigido. As quatro entregas faltantes foram incorporadas: tamanho do código, lista caso a caso, contrato de cinco linhas e quadro das três etapas. O Pronto anterior está completo (app/docs/CORTES.md:3135). O contrato deve refletir uma volta e dez minutos por grupo (x_1_aval.txt:6-8).
-- Item 5 — Segue. Todo o Proibido anterior permanece vigente, inclusive a proteção da trilha da ACORDA e a proibição de abrir trabalho real (x_1_aval.txt:8-10; app/docs/CORTES.md:3133-3134).
-
-**NAO VERIFICADO**
-
-- Condições efetivas de disponibilidade da vaga, do comboio, da bateria e dos produtos [nao verificado].
-- Contrato, brief, referência da cópia e conteúdo dos três arquivos da bancada [nao verificado].
-- Registro do aval de 29/12 e recibo desta reconferência pelo escritor existente [nao verificado].
-
-_8433 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8435 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
