@@ -1,7 +1,62 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 18:25** · publicado em **29/12/2026 18:27** (UTC-3)
+> Ultima resposta processada: **29/12/2026 18:38** · publicado em **29/12/2026 18:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 18:38 · sessao 019c58436371 · CENTRAL-DE-ACAO-LISTA · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 3 | commit af7cbf9e257c27b41e032760ad8b818a6fe7fe94 | proximo: bateria de selos e leitura final opus com APROVA-DIFF | onde: app/templates/chamados/partials/_js_resolver.html:617
+
+## 1. O bloqueio 1 fechou?
+
+**Sim.** A conclusão incerta impede novas antecipações e o consumo de qualquer guarda até recarregar a página. `app/templates/chamados/partials/_js_resolver.html:320,387,617`
+
+- Incerto em B, voltando para A. B será aberta por GET normal.
+- Incerto em A, avançando para B. A guarda de B fica inutilizável.
+- Coletivo incerto. O impedimento aberto no início permanece após a conclusão.
+- Outra gravação em curso. Sua conclusão certa não elimina o impedimento do incerto.
+
+Os quatro caminhos estão cobertos pela mesma condição. `app/templates/chamados/partials/_js_resolver.html:387-397,607-629`
+
+Trocar filtro ou atualizar a lista descarta a guarda e conserva o impedimento. `app/templates/chamados/partials/_js_resolver.html:134,180,230`
+
+## 2. Comportamento sem incerto
+
+Preservado. O contador sobe uma vez por coletivo e desce uma vez na conclusão certa. Cada conclusão está ligada à respectiva gravação, inclusive na troca via XHR. Não encontrei caminho que produza saldo negativo ou preso. `app/templates/chamados/partials/_js_resolver.html:604-621,674-689,856-861`
+
+A espera pela lista continua dependendo de `gravando`, com os mesmos disparos e conferências de revisão. `app/templates/chamados/partials/_js_resolver.html:148-171,618-634`
+
+## 3. Depois do incerto
+
+Avançar, abrir pela lista e gravar continuam disponíveis pelas portas habituais. O avanço usa GET normal. `app/templates/chamados/partials/_js_resolver.html:353-397,663-689,756-762`
+
+## 4. Testes [nao verificado]
+
+Sim. A retenção espera a resposta do servidor antes de simular a perda. Os testes conferem estados no banco, quantidade de POSTs e, no individual, notas gravadas. `app/core/tests/test_smoke_resolver_lista.py:28-38`, `app/chamados/tests/test_resolver_decide.py:73-74`, `app/core/tests/test_smoke_resolver_proxima_guardada.py:35-40,99,126`
+
+As conferências anteriores foram preservadas, ajustando a contagem para admitir o GET antecipado. `app/core/tests/test_smoke_resolver.py:380-393`, `app/core/tests/test_smoke_resolver_lista.py:347-365`, `app/core/tests/test_smoke_resolver_portas.py:1019-1043`
+
+Correspondência dos defeitos informados em x_4:
+
+- c1, c6, c10 — aproveitamento, retirada local e calendário. `app/core/tests/test_smoke_resolver_proxima_guardada.py:60-73`
+- c2, c3, c9, c11 — marca, pedido antigo, fechamento e filtro. `app/core/tests/test_smoke_resolver_proxima_guardada.py:143-172`
+- c7, c8 — prazo e limite de buscas. `app/core/tests/test_smoke_resolver_proxima_guardada.py:151-171`
+- c4, c5, p1, p2 — gravações individuais e coletivas, certas e incertas. `app/core/tests/test_smoke_resolver_proxima_guardada.py:75-126`
+- p3 — fecha a antiga fila 2. O modo `invalidacao` conserva a guarda anterior durante a gravação e exige um GET novo antes de liberar a releitura retida. `app/core/tests/test_smoke_resolver_proxima_guardada.py:82-98`
+
+X_4 informa todos os mutantes detectados pelo motivo esperado. Alterações literais dos mutantes e mensagens das falhas [nao verificado].
+
+## 5. Sobras e teto
+
+Sem sobras identificadas. `app/templates/chamados/partials/_js_resolver.html:22,318-346,387,608-617`
+
+Pelo patch x_5, produto **70/70** (60 adições e 10 exclusões) e testes **180/180** (178 adições e 2 exclusões). O `git diff --numstat` falhou por ausência dos metadados Git. Conferência independente do teto e do HEAD [nao verificado]. [nao verificado]
+
+- **Fila 1:** relógio atrasado, já registrado. `app/templates/chamados/partials/_js_resolver.html:316`
+- **Fila 2:** restante da antiga fila 3. Falta prova dedicada de consumo com diferença não nula e de antecipação sob incerto anterior ao commit. `app/core/tests/test_smoke_resolver_proxima_guardada.py:53-126`
+- **Fila 3:** o vizinho vermelho informado em x_4 precisa de esclarecimento. Causa e vínculo com esta peça [nao verificado]. `app/core/tests/test_smoke_supervisao_campo.py:2017`
+
+A única falha da suíte informada em x_9 foi atribuída à documentação. Conforme o dado fornecido, fica fora dos bloqueios desta peça. `app/core/tests/test_crons_na_documentacao.py:87`
 
 ## 29/12 18:25 · sessao ea26cb7bea56 · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
 
@@ -1238,50 +1293,4 @@ RESUMO: bloqueia 3 | fila 5 | proximo: corrigir alcance coletivo, empresa histó
 
 Suíte informada em x_9: 23.368 testes, verde. Execução independente [nao verificado]. [nao verificado]
 
-## 29/12 17:03 · sessao 4762099efeb0 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
-
-RESUMO: consumidor novo aumenta a disputa pela trava de Empresa mesmo com a chave desligada | proximo: medir bloqueadores e isolar as duas novas travas | onde: app/chamados/reconciliador.py:1745-1754
-
-**1. O que a medida mede**
-
-- `sql_batida` soma o tempo de relógio de cada execução SQL, incluindo espera por trava, execução no banco, I/O e comunicação. O tempo específico de trava não foi publicado. `x_3_roteiro.py:411-438`. [nao verificado]
-- A e D têm 29 conexões de batida, uma do consumidor e uma do observador. O disparo reproduz os horários originais, compartilhando uma CPU no runner. `x_3_roteiro.py:449-460,806-852,1563-1569`.
-- As rodadas usam o mesmo perfil dentro de cada ensaio, mas a concorrência efetiva varia. Em x_1, D mantém o consumidor por 45 s a cada disparo. Em x_2, mesmo saindo no vazio, D trabalha entre 54 e 66 s por rodada, contra 39 a 44 s de A. `x_1_medida_1.txt:3-6`, `x_2_medida_2.txt:3-6`.
-- O roteiro encerra A/D quando acabam as batidas e os eventos novos, podendo deixar estoque antigo. Conta bloqueadores a cada 0,5 s, mas omite essas amostras na saída raspada. `x_3_roteiro.py:168-200,684-686,846-906,1178-1184,1635-1647`.
-- A contribuição isolada do roteiro e da concorrência real para a demora permanece [nao verificado].
-
-**2. A consulta a mais**
-
-- É o `exists()` de `ParametroSistema`, procurando empresa, chave `batida_recalculo_na_fila` e valor `1`. `app/ponto/registro_batida.py:171-187`.
-- No roteiro, roda em autocommit, antes das transações de lavra. É um SELECT comum, com trava de leitura da tabela e sem trava de linha explícita. `x_3_roteiro.py:139-143`, `app/ponto/registro_batida.py:171-187`.
-- Descontada essa consulta, as 58 batidas de x_2 têm contagem SQL idêntica à de A e continuam mais lentas. `x_2_medida_2.txt:11`.
-
-**3. A causa da demora**
-
-- Chave desligada segue pela deduplicação, julgamento de colisão e criação da batida, sem o novo atomic exterior da modalidade FILA. `app/ponto/registro_batida.py:178-261`.
-- A criação dispara reconstrução dos turnos, cartório, reconciliação de chamados e adesão. Os novos savepoints desses sinais são condicionados à modalidade FILA. `app/ponto/signals.py:21-61,100-117,171-176,251-280`.
-- A batida continua produzindo eventos ordinários. O cartório já disputa Empresa → Colaborador durante a lavra. `app/ponto/nucleo.py:40-97`, `app/ponto/services/cartorio.py:1063-1101`.
-- Depois da criação, julga os dias afetados e recalcula o mensal via `on_commit`, executado imediatamente no autocommit do ensaio. `app/ponto/registro_batida.py:295-310`, `app/ponto/services/fechamento.py:2436-2474,2486-2498`.
-- Esse mensal já tomava Empresa → Colaborador em A. A trava de Empresa é `FOR NO KEY UPDATE` e permanece durante o recálculo. `app/folha/export.py:655-673`, `app/chamados/models.py:3315-3322`, `app/ponto/services/fechamento.py:2521-2545`.
-- **Mudança principal:** o consumidor ordinário de A tomava Colaborador nas duas etapas. D passou a tomar Empresa → Colaborador durante reconciliação, fábrica de perguntas e HE. `app/chamados/reconciliador.py:1745-1754` e x_4, trecho antigo a partir de `app/chamados/reconciliador.py:1644`.
-- Assim, o consumidor pode segurar Empresa enquanto espera um colaborador, atrasando batidas de outros colaboradores da mesma empresa. A batida também pode fazer o consumidor esperar. `app/ponto/services/fechamento.py:2528-2545`.
-- A fila antiga de REGEN também mudou de Evento → mensal para Empresa → Colaborador → Evento. O consumidor passou a priorizar pedidos financeiros, atualizar o corte temporal e procurar recuperações mesmo com a chave desligada. `app/chamados/reconciliador.py:1682-1727,1780-1835`.
-- A trava advisory do consumidor protege contra outro consumidor do mesmo schema. `app/chamados/reconciliador.py:1549-1577`.
-- **Certeza alta** sobre a ampliação das travas. Sua participação quantitativa na demora permanece [nao verificado].
-- Medida de até 10 minutos, com base preparada: três rajadas D de 29 batidas, normal, com as duas transações ordinárias de A e com cron desativado. Registrar SQL demorado, `wait_event_type`, `pg_blocking_pids` e duração das travas de Empresa. A hipótese é testável nas linhas `app/chamados/reconciliador.py:1747,1752`.
-
-**4. A pessoa diferente**
-
-- `furo_apurado` é um booleano de três estados. O mensal calcula faltas e filtra os dias pelo encerramento efetivo do turno, usando o relógio de cada passada. `app/ponto/models.py:365-376`, `app/ponto/services/fechamento.py:859,1158-1163`, `app/ponto/turnos.py:2066-2096`.
-- A corrida mais plausível é a última lavra acontecer antes ou depois do encerramento de um turno. Outra possibilidade é uma batida mudar os fatos entre as leituras do mensal. Ambas existem também em A. `app/ponto/registro_batida.py:250-258`, `app/ponto/services/fechamento.py:453-508`. A corrida concreta é [nao verificado].
-- O número final compara todas as fotografias com A1, inclusive A4. A chave inclui data, tipo e versão. Duas diferenças podem ser um único dia nas versões motor e oráculo. `x_3_roteiro.py:1043-1074,1245-1274`, `app/ponto/services/fechamento.py:1496,1553`.
-- O x_2 mostra diferença apenas nesse campo, sem identificar rodada, datas, versões ou valores. Erro monetário [nao verificado]. `x_2_medida_2.txt:9`.
-- A próxima lavra bem-sucedida recria os valores diários. Competência entregue ou ausência de nova lavra podem impedir a correção. `app/ponto/services/dia_pago.py:364-382`, `app/ponto/services/fechamento.py:1130-1149`.
-
-**5. A menor cura**
-
-- Candidata: restaurar a trava exclusiva de Colaborador nas duas etapas ordinárias, preservando Empresa → Colaborador nos pedidos financeiros. `app/chamados/reconciliador.py:1747,1752,1786`.
-- Risco: reintroduzir inversão de travas, adiamento do cartório e veto do mensal em operações disparadas pela reconciliação. Segurança dessa reversão [nao verificado]. `app/ponto/services/cartorio.py:2448-2477`, `app/ponto/services/fechamento.py:1133-1150`.
-- Se subir como está, a chave desligada mantém o financeiro da batida inline, mas o consumidor continua com as novas travas. A sombra já mostrou mediana de resposta de 2,47 para 3,81 s, sem falhas nas batidas. Impacto em produção [nao verificado]. `app/ponto/registro_batida.py:293-310`, `app/chamados/reconciliador.py:1745-1754`, `x_2_medida_2.txt:7`.
-
-_8487 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8488 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
