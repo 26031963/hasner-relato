@@ -1,7 +1,194 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 20:19** · publicado em **29/12/2026 20:20** (UTC-3)
+> Ultima resposta processada: **29/12/2026 20:28** · publicado em **29/12/2026 20:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 20:28 · sessao 853f8fd9c37f · FOLHA-GESTAO-ETAPA-4 · leitura · origem=Code
+
+RESUMO: achado | proximo: medir com resultados anonimizados da gaveta viva | onde: app/chamados/views_resolver.py:407
+
+## 1. Caminho real
+
+**Folha**
+
+- `linhas_do_retrato` entrega as linhas da foto gravada. `recortar` seleciona `f=bloqueado` e `dono=admin`. [app/folha/retrato_folha.py:135](app/folha/retrato_folha.py:135), [app/folha/retrato_folha.py:751](app/folha/retrato_folha.py:751)
+- `motivo_da_gestao` entrega o motivo de cada linha. A pessoa com vários motivos conta no de maior precedência do retrato. [app/folha/retrato_folha.py:1044](app/folha/retrato_folha.py:1044), [app/folha/retrato_folha.py:1062](app/folha/retrato_folha.py:1062)
+- `quadros_da_gestao` entrega os números das seis pílulas usando `recortar`. [app/folha/retrato_folha.py:1068](app/folha/retrato_folha.py:1068)
+
+**Resolver**
+
+- A rota `chamados:resolver_pessoa` aponta para `pessoa`, que chama `resolver.da_pessoa`. O primeiro elemento do retorno contém os casos da gaveta. [app/chamados/urls.py:33](app/chamados/urls.py:33), [app/chamados/views_resolver.py:407](app/chamados/views_resolver.py:407)
+- O período entra por `de_data` e `ate_data`. Para 12/2026 deve vir de `janela_fechamento(12, 2026, empresa)`, respeitando o corte próprio da empresa. [app/chamados/views_resolver.py:114](app/chamados/views_resolver.py:114), [app/ponto/janelas.py:66](app/ponto/janelas.py:66)
+- A gaveta consulta casos vivos. A página principal pode consultar a tabela lavrada. [app/chamados/services/resolver.py:292](app/chamados/services/resolver.py:292), [app/chamados/views_resolver.py:324](app/chamados/views_resolver.py:324)
+
+## 2. Cuidados com a sonda
+
+- `_recorte_da_barra` pode gravar a preferência de empresa do usuário. [app/folha/views_retrato.py:165](app/folha/views_retrato.py:165)
+- `bin/sonda_leitura.sh` exige um arquivo pertencente ao chamador, recusa argumentos extras e executa Python no schema `juliani`. [bin/sonda_leitura.sh:68](bin/sonda_leitura.sh:68), [bin/sonda_leitura.sh:87](bin/sonda_leitura.sh:87), [bin/sonda_leitura.sh:239](bin/sonda_leitura.sh:239)
+- A sonda configura a role de leitura do banco e mantém arquivos próprios de credencial e trilha. [bin/sonda_leitura.sh:132](bin/sonda_leitura.sh:132), [bin/sonda_leitura.sh:141](bin/sonda_leitura.sh:141), [bin/sonda_leitura.sh:249](bin/sonda_leitura.sh:249)
+
+## 3. Roteiro de contagem
+
+A função `montar_casos` permite leitura coletiva, mas a equivalência integral com a gaveta individual ainda precisa ser comprovada, inclusive na HE, que tem caminhos distintos de leitura. [app/chamados/services/resolver.py:145](app/chamados/services/resolver.py:145), [app/chamados/services/resolver.py:79](app/chamados/services/resolver.py:79)
+
+O código abaixo consolida dados previamente anonimizados obtidos pela sessão autorizada. Usa as funções reais de recorte e contagem. A aquisição automatizada dos dados de produção por superusuário e o tempo dessa aquisição ficam pendentes. [nao verificado]
+
+```python
+from datetime import datetime
+from time import monotonic
+from types import SimpleNamespace
+
+from django.utils import timezone
+
+from folha.retrato_folha import (
+    MOTIVOS_DA_GESTAO,
+    linhas_do_retrato,
+    quadros_da_gestao,
+    recortar,
+)
+from chamados.services import resolver
+from ponto.janelas import janela_fechamento
+
+# Preencher com resultados anonimizados da leitura autorizada.
+#
+# Cada empresa deve conter:
+# corte: dia de inicio da competencia
+# foto_em: carimbo ISO da foto
+# leitura_em: carimbo ISO da leitura dos casos
+# linhas: linhas originais do retrato com colab anonimizado
+# casos: mapa colab anonimizado -> casos da gaveta
+#
+# Cada caso conserva somente dia, lado e motivo.
+# Cada pessoa examinada deve constar no mapa,
+# inclusive quando sua lista de casos for vazia.
+
+DADOS = []
+
+if not DADOS:
+    raise SystemExit("Sem dados para medir")
+
+inicio = monotonic()
+preparados = []
+total_pessoas = set()
+total_com_caso = set()
+
+grupos = {"f": ["bloqueado"], "dono": ["admin"]}
+
+for numero, dado in enumerate(DADOS, 1):
+    leitura = datetime.fromisoformat(dado["leitura_em"])
+    hoje = timezone.localtime(leitura).date()
+
+    # app/ponto/janelas.py:66
+    empresa = SimpleNamespace(
+        dia_inicio_competencia=dado["corte"]
+    )
+    de, ate = janela_fechamento(12, 2026, empresa)
+
+    # app/folha/retrato_folha.py:135,751,1068
+    retrato = SimpleNamespace(linhas=dado["linhas"])
+    universo = linhas_do_retrato(retrato)
+    admin = recortar(universo, grupos, hoje=hoje)
+    quadros = quadros_da_gestao(
+        universo, grupos, competencia="12/2026",
+        hoje=hoje
+    )
+
+    pessoas = {str(linha["colab"]) for linha in admin}
+
+    if pessoas - set(dado["casos"]):
+        raise SystemExit(
+            f"Empresa {numero}: "
+            f"faltam {len(pessoas - set(dado['casos']))} leituras"
+        )
+
+    preparados.append(
+        (numero, dado, de, ate, hoje, admin, quadros, pessoas)
+    )
+
+total = sum(len(item[-1]) for item in preparados)
+lidos = 0
+
+for numero, dado, de, ate, hoje, admin, quadros, pessoas in preparados:
+    com_caso = set()
+    entradas = {
+        "de_data": de.isoformat(),
+        "ate_data": ate.isoformat(),
+    }
+
+    for pessoa in pessoas:
+        if monotonic() - inicio >= 1200:
+            print(f"PARADA: faltam {total - lidos} pessoas")
+            raise SystemExit(2)
+
+        # app/chamados/services/resolver.py:99,106
+        casos = resolver.no_recorte(
+            dado["casos"][pessoa], entradas
+        )
+        casos = resolver.do_quadro(
+            casos, resolver.RESOLVER, ""
+        )
+
+        if casos:
+            com_caso.add(pessoa)
+
+        lidos += 1
+
+        if lidos % 50 == 0:
+            print(
+                f"Lidas {lidos}/{total} "
+                f"em {monotonic() - inicio:.1f}s"
+            )
+
+    print(f"\nEmpresa {numero}")
+    print("Foto", dado["foto_em"])
+    print("Leitura", dado["leitura_em"])
+    print("Periodo", de, ate)
+    print("Tabela Resolver: gaveta viva")
+
+    soma = 0
+    print("Motivo | Admin | Com caso | Zero caso")
+
+    for nome, tipos in MOTIVOS_DA_GESTAO:
+        linhas = recortar(
+            admin, {"tipo": tipos}, hoje=hoje
+        )
+        n = len(linhas)
+        com = sum(
+            str(linha["colab"]) in com_caso
+            for linha in linhas
+        )
+        soma += n
+        print(f"{nome} | {n} | {com} | {n - com}")
+
+    falta = quadros[0]["itens"][0]["numero"]
+
+    if soma != falta:
+        print(f"DIVERGE motivos={soma} Falta resolver={falta}")
+
+    print(
+        f"Total sem repetir: {len(pessoas)} | "
+        f"{len(com_caso)} | {len(pessoas - com_caso)}"
+    )
+
+    total_pessoas.update(pessoas)
+    total_com_caso.update(com_caso)
+
+print(
+    f"\nGeral sem repetir: {len(total_pessoas)} | "
+    f"{len(total_com_caso)} | "
+    f"{len(total_pessoas - total_com_caso)}"
+)
+
+print("FIM")
+```
+
+O roteiro de consolidação está sem teste executado e depende da aquisição dos resultados da gaveta pela sessão. [nao verificado] [nao verificado]
+
+## 4. Limite da medida
+
+Uma pessoa bloqueada na foto da manhã pode já ter sido resolvida quando a gaveta for consultada. Portanto, zero caso mede a diferença observada entre a foto e a gaveta naquele instante. [app/folha/views_retrato.py:213](app/folha/views_retrato.py:213), [app/chamados/views_resolver.py:402](app/chamados/views_resolver.py:402)
+
+Os seis números do aval somam 336. A quantidade de pessoas com zero caso permanece **[nao verificado]**.
 
 ## 29/12 20:19 · sessao affa15c7c45a · ESCOPO-POR-BASE · leitura · origem=Code
 
@@ -1264,68 +1451,4 @@ OBSERVACAO 4 — Nenhum ato adicional exigido pelo aval literal foi identificado
 
 NAO VERIFICADO — Suíte verde, demais portões do pouso, duração efetiva da janela, trilhas dos rearmes e documentos de 28 e 29/12. [nao verificado] [nao verificado]
 
-## 29/12 19:54 · sessao bfdd443f0633 · FOLHA-GESTAO-ETAPA-4 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 10 | proximo: abrir construtor da fatia 1 | onde: CLAUDE.md:255 [nao verificado]
-
-**DIVERGENCIA**
-
-Nenhuma encontrada nas regras conferidas, consideradas as emendas literais do aval.
-
-**0. Divergências anteriores**
-
-- ENTRADA-DE-OBRA (2): sim. A dispensa expressa fecha a divergência. CLAUDE.md:263.
-- Hora da foto: sim. A resposta emenda o corte anterior exclusivamente na Folha. app/templates/folha/_gestao_barra.html:6.
-
-**1. ENTRADA-DE-OBRA**
-
-- (a) Pedido de produto. A composição atual da tela ainda contém os elementos que devem sair. app/folha/views_gestao.py:239-293.
-- (b) Impacto declarado de 0 colabs e 0 minutos. Os itens preservam as autoridades do cálculo e do TXT. app/folha/retrato_folha.py:1068; app/folha/export.py:590.
-- (c) A implementação cabe nas rotinas, componentes e portas existentes. app/folha/views_gestao.py:79; app/folha/services/exportacoes.py:6.
-- (d) Nenhuma dependência impeditiva identificada na fatia 1. A fatia 2 espera expressamente a Resolver. CLAUDE.md:274-277; app/chamados/views_resolver.py:392.
-- (e) Tetos escritos em x_1, respectivamente 220/350 e 200/300 linhas, uma volta cada. Conforme CLAUDE.md:278.
-
-**OBSERVACAO — 2. Itens do aval**
-
-1. Hora: conservar o juiz, o aviso integral no title e o carimbo mais antigo em Todas as empresas. app/folha/retrato_folha.py:1677; app/folha/views_retrato.py:213.
-2. Retiradas: autorizadas pelas emendas. Preservar as rotas e o filtro antigo de Dias. app/folha/views_gestao.py:256-293; app/folha/urls.py:8-12.
-3. Blocos: usar `quadros_da_gestao` e `recortar`. Zero deve ser informação sem botão. `aberto` já é estado de apresentação. app/folha/retrato_folha.py:1080-1098; app/folha/views_gestao.py:69; app/docs/LEIS-UI.md:39.
-4. Colunas: conservar as situações existentes e o filtro cumulativo. app/folha/views_gestao.py:147-156; app/docs/LEIS-UI.md:68.
-5. PDF: transmitir o recorte do bloco aberto, inclusive nas atualizações parciais. app/folha/views_gestao.py:361; app/docs/LEIS-UI.md:12.
-6. PDF geral: confirmados 26 templates consumidores. A emenda permite cor e peso. Permanecem partial único, SVG, rótulo e title. app/templates/core/_btn_pdf.html:34-46; app/docs/LEIS-UI.md:95-118.
-7. Histórico: a emenda resolve O100 e DINHEIRO (3). Preservar `anotar_vigencia`/`so_vigentes`, cópia fiel e acesso por `ver_folha`. Garantir consulta das tentativas mesmo em competência sem vigente. app/docs/BACKLOG.md:1449; .claude/skills/dinheiro-e-exportacao/SKILL.md:46; app/folha/models.py:294-305; app/folha/views.py:649-683.
-8. Rubricas: Configurações exige `ver_configuracoes`, Rubricas exige `editar_folha`. Conservar ambas as travas e as demais portas. app/core/views_config.py:33-37; app/folha/views.py:35-39.
-9. Resolver: reutilizar a gaveta e preservar `pode_abrir_resolver`, as permissões dos atos e a leitura do espelho. app/chamados/views_resolver.py:392-459; app/colaboradores/mixins.py:368.
-10. Medida anterior à fatia 2: chamar a leitura real dos casos. O resultado não segura a fatia, conforme x_1. app/chamados/views_resolver.py:407.
-
-**3. Plano da sessão**
-
-- (1) Conforme. Entrada respondida e dispensa expressa. CLAUDE.md:255-283.
-- (2) Conforme. A cláusula pétrea entrega `.claude/` ao construtor nesta obra nova. CLAUDE.md:344-355.
-- (3) Conforme. A volta intermediária inclui também selos de host por tocar `.claude/`. CLAUDE.md:151-154; .claude/skills/codex-e-agentes/SKILL.md:28-34.
-- (4) Conforme quanto à separação da fatia 2. CLAUDE.md:274-277.
-- (5) Conforme. Medir separadamente as duas permissões pela função real. app/colaboradores/mixins.py:348.
-- (6) Conforme à ordem literal do aval. Estado atual dos comboios [nao verificado].
-- (7) Conforme. Os três registros ficam fora da construção. app/docs/BACKLOG.md:2844; demais registros [nao verificado].
-- (8) Conforme. O escopo é de apresentação e leitura. CLAUDE.md:10-31; CLAUDE.md:195.
-
-**4. Proibido**
-
-Os pontos de atenção são o contador e PDF (3–5), a vigência e preservação do TXT (7), as permissões (8–9) e a reutilização da gaveta (9). Todos têm caminho compatível com o aval. app/folha/retrato_folha.py:1080; app/folha/models.py:294; app/colaboradores/mixins.py:348-372.
-
-**NAO VERIFICADO**
-
-- Hash independente da cópia, cortes de 28–29/12 ausentes, censo informado, dados de produção e situação dos comboios [nao verificado].
-- Quantidade de contas do item (8), medida do item (10) e o caso de origem em produção [nao verificado].
-
-**5. O que segura o pouso da fatia 1** [nao verificado]
-
-- RED pelo motivo certo, defeitos plantados, teto e uma volta. CLAUDE.md:19-20; teto em x_1.
-- Volta intermediária verde, incluindo selos de host, seguida de verificador independente. CLAUDE.md:151-154. [nao verificado]
-- Caso de origem nas duas cascas, a 1920 e 1366, soma dos seis blocos por empresa e três fotos exigidas no Pronto de x_1. CLAUDE.md:38-41.
-- Preservação das contas, filtros, arquivos, portas e permissões nos testes. CLAUDE.md:164-177. [nao verificado]
-- Suite inteira certificada e bateria de host na árvore que pousa. .claude/skills/suite-e-pistas/SKILL.md:18-23.
-- Leitura final independente com `APROVA-DIFF`. CLAUDE.md:352-355.
-- Comboio autorizado, merge e deploy no mesmo ato, seguido da linha de aviso exigida em x_1. .claude/skills/raias-e-pouso/SKILL.md:19-20.
-
-_8516 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8517 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
