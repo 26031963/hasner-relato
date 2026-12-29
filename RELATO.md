@@ -10,6 +10,13 @@ RESPONDIDA por construtor_1d (18:50, censo fechado): PAREI: censo-PROVA-NA-MEMOR
 
 RESPONDIDA por construtor_j2 (15:52, censo fechado): PAREI: censo-CENTRAL-DE-ACAO-LISTA-F5 | espera Codex
 
+PAREI: ! CENTRAL-DE-ACAO-LISTA-F3 seis botões da Resolver gravam decisão sobre dia que já se resolveu | espera Ronald, só esta pergunta; nada mais para -- (01:52 29/12) item (3) do seu AVISOS-ENCERRA-2912-0125. Dos 34 botões, 10 conferem na hora se o caso ainda vale, 23 conferem em parte e 1 não confere. O que já gravou errado em produção, nos últimos 90 dias: de 135 faltas e justificativas criadas pelos botões "Não trabalhou" e "Justificado", 10 caíram em dia que já tinha entrada e saída, e 3 dessas são falta, que desconta quando o dia tinha jornada prevista. O conserto é uma conferência só, na hora de gravar: 4 a 6 linhas, e vale para os seis botões do dia (trabalhou, não trabalhou, justificado, um a um e em lote).
+   (A) recomendo: obra pequena, teto de 15 linhas de produto e 60 de teste, 1 volta; o botão recusa e diz "Este dia mudou, atualize a tela". Os 10 casos vão em lista ao DP. (B) não mexer: os 10 casos vão ao DP e os botões ficam como linha na fila da CENTRAL-DE-ACAO-LISTA-F5.
+   Os outros que podem errar sem prova de que já erraram (Inverter tipo, Aceitar folga, Confirmar cadastro, Realocar, Aplicar proposta e Confirmar a troca) entram na fila da F5, sem obra. Prova: logs/CENTRAL-DE-ACAO-LISTA-F5/botoes_conferem/r.md e conta_botoes/r.md
+
+PAREI: ! PROVA-NA-MEMORIA a medida passou do limite que você deu | espera Ronald, só esta obra -- (01:54 29/12) item (3) do seu PROVA-NA-MEMORIA-2812-1825: pasta acima de 1 GB ou memória acima de 5 GB, para e diz o número. Medido numa suíte inteira de 22.877 testes, na pista 2, com 47 amostras: a pasta temporária chega a 94 MB, longe de 1 GB; a memória com ela chega a 5,3 GB, acima dos 5, e o contêiner tem 6. Mas a pasta quase não pesa: sem ela a suíte já usa 5,2 GB.
+   (A) recomendo: seguir com o limite da pasta em 256 MB no lugar de 1,5 GB. No pior caso a prova usa 5,5 GB dos 6, e pasta cheia cai vermelha, nunca verde. (B) encerrar e deixar a pasta no disco. Nada foi instalado. Prova: logs/PROVA-NA-MEMORIA/mede_1/v.log
+
 PAREI: ! CENTRAL-DE-ACAO-LISTA-F3 encerrar ou dar novo teto | RESPONDIDA por AVISOS-ENCERRA-2912-0125 (01:28 29/12, corte Ronald, opção (a)) | espera Ronald, só esta obra -- (01:14 29/12) o que está no ar já faz quase tudo o que a F3 faria: ato feito dentro da Resolver aparece no clique seguinte. O que falta: ato feito fora dela (batida, ausência lançada em outra tela, rotina) aparece na próxima rodada do relógio, de 10 em 10 minutos, atraso que o corte da tabela pronta já aceitou. Um caso decidido fora da tela pode continuar na lista até essa rodada; a cobrança em massa confere cada caso de novo antes de sair. Juntar a F3 inteira são 787 linhas de produto, com dois jeitos de gravar o mesmo aviso. (a) encerrar a F3, ficar com o relógio de 10 minutos e deixar o aviso de fora na lista, que eu recomendo; (b) reduzir ao aviso dos atos de fora, com teto novo dado por você. Leitura em logs/CENTRAL-DE-ACAO-LISTA-F3/laco_encaixe/r.md
 
 AVISO AO RONALD (01:14 29/12), CAMPO-CONTA-PROPRIA-2912-0030: o contrato cabe no teto contando só as linhas que entram, 291 de 450 no produto e 385 de 550 no teste. Somando as que saem são 602 e 568, porque a Gestão de campo perde o código do + Supervisor e do Excluir. O corte não diz qual conta vale; segui a que você deu no TRES-RESPOSTAS-2712-1645 e que já valeu na T1 e na T2. Se quiser a outra, uma palavra para a obra antes do pouso. O direito gestao_campo passa a ser lido da conta de campo na hora, sem permissão gravada: ligar ou desligar a permissão à mão deixa de valer. Hoje 1 login pessoal tem esse direito à mão e perde o acesso no pouso, até ganhar a conta de campo; os 10 superusuários seguem iguais
@@ -19846,6 +19853,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 01:50:31 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:57dcfc1432 (423 car., na trilha privada)
+
 **29/12 01:29:27 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:08d6d8a25a (495 car., na trilha privada)
 
 **29/12 01:24:15 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8dc9c08132 (917 car., na trilha privada)
@@ -27947,3 +27956,19 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:34 colhido ESCOPO-POR-BASE pedido_campo/r.rc (01:34 rc=124): o Codex passou do tempo escrevendo os cinco pedidos de uma vez; refaz em cinco chamadas menores
 - 01:34 colhido PILHA-DA-BATIDA-RECALCULO-INLINE construtor_j34/r.rc (01:34 rc=0): a Folha nova diz conta chegando, 30 linhas de produto e 90 de teste; dois dublês vizinhos a acertar pela sessão
 - 01:34 colhido DIA-DA-BATIDA-JUIZ-UNICO laco_h4/r.rc (01:34 rc=0): mesma classe, e a batida direta também cobraria competência paga; DECIDIDO PELA LEI ENTRADA-DE-OBRA (5): encerrar a causa H sem subir e mandar os casos em lista ao DP | contestável
+- 01:47 aval DIA-FECHA-PELO-CADASTRO-2912-0145 (corte Ronald, 01:45): a parte (1) sobe e o resto da DIA para; literal em logs/avais/DIA-FECHA-PELO-CADASTRO-2912-0145/x_1_aval.txt, conferência no Codex
+- 01:47 DESPACHO DIA-FECHA-PELO-CADASTRO: conferência -> Codex | conta na sombra, lista e AVISO -> sessão
+- 01:47 parada da DIA feita às 01:46: sete lançadores da própria sessão (causa, leitura dos 91 dias, relavra, medida da pausa duas vezes, contrato e sonda da cobrança na virada), nenhum com trabalho na pista; o pouso da parte (1) ficou de pé
+- 01:47 colhido GESTAO-DE-CAMPO-CELULAR r_1/r.rc (01:40 rc=0): a tela Postos do celular passa em 11 testes novos e 364 vizinhos; os defeitos plantados esperam a fatia da conta de campo
+- 01:47 colhido CENTRAL-DE-ACAO-LISTA-F5 botoes_conferem/r.rc (01:40 rc=0): 34 botões, 10 conferem na hora, 23 em parte e 1 não; 21 podem gravar decisão antiga; dois casos conferidos no código pela sessão; conta de quantas vezes aconteceu em conta_botoes
+- 01:47 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: conta de 90 dias em produção, só leitura -> Codex
+- 01:47 colhido ESCOPO-POR-BASE construtor_t2c/r.rc (01:42 rc=0): o Desfazer do quadro relê quem pede; T2 rejuntada sobre o comboio das contas, prova r_t2 com 29 defeitos na pista
+- 01:47 colhido AUSENCIA-UMA-VIGENTE construtor_2b/r.rc (01:39 rc=0): o cartão de período livre decide dia a dia, 160 de 160 e 320 de 320 linhas; prova r_6 com 19 defeitos na pista
+- 01:47 colhido ESCOPO-POR-BASE pedido_campo_1/r.rc (01:47 rc=0): pedido do lote 1, 18 decisões e 7 REDs; construtor_tc1 largado
+- 01:47 colhido ESCOPO-POR-BASE pedido_campo_2/r.rc (01:47 rc=0): pedido do lote 2, com três testes a mais que ficaram sem dono
+- 01:47 colhido ESCOPO-POR-BASE pedido_campo_3/r.rc (01:47 rc=0): pedido do lote 3, as portas de entrada
+- 01:47 colhido ESCOPO-POR-BASE pedido_campo_4/r.rc (01:45 rc=0): pedido do lote 4, com o teste de navegador das contas
+- 01:47 colhido ESCOPO-POR-BASE pedido_campo_5/r.rc (01:47 rc=0): pedido do lote 5, com dois testes do painel de campo
+- 01:52 colhido CENTRAL-DE-ACAO-LISTA-F5 conta_botoes/r.rc (01:49 rc=0): em 90 dias, 10 de 135 faltas e justificativas criadas pelos botões caíram em dia que já tinha entrada e saída; 3 são falta; a pergunta foi ao topo e o resto à fila da F5
+- 01:52 colhido DIA-FECHA-PELO-CADASTRO-2912-0145 r.rc (01:50 rc=0): conferência verde, 0 divergências, 8 observações, recibo gravado; a conta única entrou na sombra atrás do cron, e a consulta das quatro pessoas foi a produção, só leitura
+- 01:52 colhido PROVA-NA-MEMORIA mede_1/r.rc (01:50 rc=0): suíte inteira de 22.877 testes com o medidor ao lado; a pasta temporária chega a 94 MB e a memória com ela a 5,3 GB
