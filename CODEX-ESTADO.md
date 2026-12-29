@@ -1,7 +1,32 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 05:54** · publicado em **29/12/2026 05:57** (UTC-3)
+> Ultima resposta processada: **29/12/2026 06:06** · publicado em **29/12/2026 06:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 06:06 · sessao 626359362874 · ESCALA-BOTAO-ADMIN · construtor · origem=Code
+
+Diff entregue na cópia, nos cinco arquivos autorizados.
+
+| Arquivo | Adições | Remoções |
+|---|---:|---:|
+| `app/escala/services/escala_descreve.py:1` | 6 | 1 |
+| `app/escala/tests/test_contract_juiz_escala.py:163` | 4 | 1 |
+| `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:135` | 2 | 0 |
+| `app/chamados/tests/test_e3_r3_c14_sem_banco.py:78` | 7 | 3 |
+| `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:677` | 7 | 0 |
+| **Total** | **26** | **5** |
+
+**RED-CERTO — mutantes para certificação**
+
+- Retirar o cabeçalho da bolha (`escala_descreve.py:1`).
+- Retirar a autoridade do registro (`core/juizes.py:1347`).
+- Retirar a inscrição em HOJE (`test_semselo5_ativo_nao_responde_por_dia.py:135`).
+- Retirar o carregador ou alterar seu swap (`calendario_partial.html:53`).
+- Suprimir a substituição do carregador pela resposta real (`test_smoke_clique_feriado_vira_trabalho.py:680`).
+
+R1, os 20 casos do escopo e a morte dos mutantes aguardam certificação pelo Code. Suíte e `py_compile` não executados. [nao verificado] [nao verificado]
+
+LEI-AKITA: origem=`escala_descreve.py:18`, testemunha=`core/juizes.py:1347`, RED=R1, quem-mais-le=Espelho e Resolver (`chamados/views_resolver.py:73` e `:88`), juizes novos=0, padrao=Single Source of Truth.
 
 ## 29/12 05:54 · sessao b42df8265c13 · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
 
@@ -588,8 +613,4 @@ RESUMO: achado | bloqueia 0 | fila 1 | commit d9c855ac8ad26250a087008ea79afbc02b
 
 Identidade do commit por Git [nao verificado]. Suíte [nao verificado]. [nao verificado]
 
-## 29/12 04:36 · sessao 5f74e7a538f2 · - · - · origem=Ronald (tmux)
-
-Consolidação encaminhada ao agente principal. Compose principal, configuração efetiva do host, credenciais SSH, exposição externa e RTO permanecem [nao verificado]. O compose principal é explicitamente ignorado em `.gitignore:40-42`. A mensageria declara `restart: unless-stopped` e dependência do banco saudável, mas não declara healthcheck próprio (`docker-compose.mensageria.yml:1-26`).
-
-_8309 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8310 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

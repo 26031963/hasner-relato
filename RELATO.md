@@ -19880,6 +19880,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 05:59:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f2364aa962 (648 car., na trilha privada)
+
 **29/12 05:55:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ee66e12085 (439 car., na trilha privada)
 
 **29/12 05:21:24 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7b458d796f (2471 car., na trilha privada)
@@ -28219,3 +28221,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 05:48 colhido GESTAO-DE-CAMPO-CELULAR construtor_3a/r.rc (05:46 rc=0): os contratos voltaram a enxergar as duas consultas, sem mexer em teste (9285f7ed8, 230 linhas de produto do teto de 230); 19 testes dos contratos verdes, tipos limpos; prova r_7 e leitura verif_3 armadas atrás do comboio
 - 05:52 colhido GESTAO-DE-CAMPO-CELULAR r_5/r.rc (05:52 rc=0): a volta da tela Postos verde, 2 defeitos plantados pegos; releitura curta em verif_1v
 - 05:56 colhido GESTAO-DE-CAMPO-CELULAR verif_1v/r.rc (05:55 rc=0): releitura da volta da tela Postos sem bloqueio; os 2 itens da lista seguem na lista (cookie posto à mão; Voltar escondido com ?app=1)
+- 05:59 colhido GESTAO-DE-CAMPO-CELULAR medida_1/r.rc (05:58 rc=0): na sombra, 104 pessoas e 11 postos, mediana de 12 aberturas: Postos 0,08 s, um posto 0,04 s, Pessoa 0,50 s (dentro do teto de 2 s e do alvo de 1 s); Meu dia 5,7 s, ACIMA do teto: a fatia Meu dia espera, e o traço de onde o tempo vai roda em perfil_1. Postos e Pessoa seguem
+- 05:59 TXT-RESCISAO-DOMINIO deixa de esperar as contas: juntado sobre o comboio de seis peças (e99d872b1, migration da data de início vira a 0060; ruff, mypy 880, mapa e import tardio verdes). As contas, quando voltarem, renumeram as migrations delas para depois da 0060
+- 06:00 colhido GESTAO-DE-CAMPO-CELULAR perfil_1/r.rc (06:00 rc=0): Meu dia carrega 90 mil registros; 10,1 dos 10,7 s medidos com o cronômetro ligado estão em _casos_meu_dia (Resolver inteira 6,1 s, dias das batidas 4,1 s, perguntas 1,7 s); o banco responde por 1,9 s
+- 06:04 colhido ESCOPO-POR-BASE volta_c36/r.rc (06:02 rc=1): suíte inteira do comboio de seis peças: 23.111 testes, 21 vermelhos, nenhum de conta ou tela errada. 1 é da FOLGA (o ponto importa chamados no topo do arquivo) e 20 são do botão ADMIN (quatro listas que contam arquivos e o teste de clique do feriado, que não atende o endereço novo). Dois consertos curtos no Codex: FOLGA/construtor_3 e BOTAO/construtor_2; depois a árvore se refaz e a suíte roda de novo
+- 06:04 colhido GESTAO-DE-CAMPO-CELULAR medida_2/r.rc (06:02 rc=1): lendo a Resolver já lavrada, a tela Meu dia cai de 5,7 para 2,3 s com 104 pessoas, ainda acima dos 2 s; a segunda metade da medida caiu por nome de campo errado na sonda, refaço
