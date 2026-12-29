@@ -19880,6 +19880,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 05:21:24 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7b458d796f (2471 car., na trilha privada)
+
+**29/12 05:17:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a2e104d307 (944 car., na trilha privada)
+
 **29/12 04:26:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2519f80c93 (434 car., na trilha privada)
 
 **29/12 04:24:02 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:4a97be323a (429 car., na trilha privada)
@@ -28189,3 +28193,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 05:09 colhido ESCOPO-POR-BASE volta_c33/r.rc (05:08 rc=0): comboio c33 com 23.073 testes verdes na árvore de cima; falta só a bateria de selos, que larga às 09:20
 - 05:09 colhido GESTAO-DE-CAMPO-CELULAR verif_1/r.rc (04:59 rc=0): tela Postos lida pelo Codex, sem bloqueio e 3 itens de fila
 - 05:09 c34 montado sobre o c33: falta com abono (6cdf1cf1e), folga no Resolver (6a51e45c4) e botão ADMIN (34c9b675e); o import novo de dia_decidido.py subiu ao topo do módulo, senão a bateria de selos derrubava
+- 05:19 AUSENCIA-UMA-VIGENTE: a leitura final reprovou a 6cdf1cf1e por um erro só: a palavra rateada por dia entrou também na linha do lançamento inteiro, na aba Histórico (22h viraria 7h20 em 3 lançamentos da 12); o Codex decide em laco_v8 entre limitar ao dia e retirar
+- 05:20 PRE-APROVADO PARADA 6(a): cancelado na pista o job 1229050654_490f4ee7, vizinhos da r_1 do botão ADMIN, volta superada pela r_2; o conferidor de tipos acusou uma anotação faltando na falta com abono (folha/export.py:127), que entra no mesmo acerto do laco_v8
