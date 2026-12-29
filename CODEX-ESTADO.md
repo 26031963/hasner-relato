@@ -1,7 +1,42 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 06:24** · publicado em **29/12/2026 06:24** (UTC-3)
+> Ultima resposta processada: **29/12/2026 06:27** · publicado em **29/12/2026 06:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 06:27 · sessao e4ea9603100d · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
+
+Acerto aplicado na cópia. [nao verificado]
+
+- Consulta reduzida aos campos de D-1, preservando a comparação de pessoa. `app/core/views_gestao_campo.py:92-93`
+- R1 substitui o `print` pela conferência de que, com `fresco`, no máximo uma consulta seleciona o texto da pergunta. `app/core/tests/test_gestao_campo.py:607`
+
+**Contagem do diff**
+
+| Escopo | Adições | Remoções |
+|---|---:|---:|
+| Produto do acerto | 1 | 1 |
+| Teste do acerto | 1 | 1 | [nao verificado]
+| Produto acumulado | 230 | 57 |
+| Testes acumulados | 210 | 21 | [nao verificado]
+
+Limites preservados, conforme `git diff --numstat`.
+
+**Mutantes a executar**
+
+1. `app/core/views_gestao_campo.py:92` — remover literalmente
+   ```python
+   .select_related(None).select_related('disputa').only('chamado_destino_id', 'colaborador_id', 'disputa__chamado_id')
+   ```
+2. `app/core/views_gestao_campo.py:92` — remover literalmente
+   ```python
+   .select_related(None)
+   ```
+3. `app/core/views_gestao_campo.py:93` — remover literalmente
+   ```python
+    and p.colaborador_id == chamados[chamado_que_lista(p)].colaborador_id
+   ```
+
+`git diff --check` passou. Suíte, RED, morte dos mutantes e desempenho após o acerto [nao verificado], conforme D-5. [nao verificado]
 
 ## 29/12 06:24 · sessao 4ac5e527b8be · AUSENCIA-UMA-VIGENTE · verificador · origem=Code
 
@@ -614,34 +649,4 @@ Para testar após o pouso: [nao verificado]
 
 **Pouso pendente da certificação do Code, verificador, suíte, medida na sombra e opus final com APROVA-DIFF.** `CLAUDE.md:22-34` [nao verificado]
 
-## 29/12 04:40 · sessao 1077ae95d69c · ESCALA-BOTAO-ADMIN · construtor · origem=Code
-
-**ESCALA-BOTAO-ADMIN construída na cópia, sem commit. Certificação integral pendente.** [nao verificado]
-
-O botão ADMIN, a abertura direta da Resolver e o quadro da escala estão implementados. [Juiz da escala](escala/services/escala_descreve.py:13) · [Portas da Resolver](chamados/views_resolver.py:42).
-
-**Saldo real:** 175/200 linhas de produto e 220/220 de teste. [Inventário](/tmp/tmp.pG1uQr5LEG/inventario.txt:2). [nao verificado]
-
-### RED executado
-
-| Mutante | Troca literal plantada | Resultado |
-|---|---|---|
-| R1 | `n >= 8` → `n >= 1` | RED |
-| R2 | `> .20` → `>= .20` | RED |
-| R3 | `> 60` → `>= 60`, nas duas pontas | RED |
-| R4 | Retirar `or not cel.trabalha` | RED |
-| R5 | Retirar `or d in feriados` | RED |
-| R6 | `ini = max(ini0, e.data_inicio)` → `ini = ini0` | RED |
-| R7 | `in (None, 'intermitente')` → `in (None,)` | RED |
-
-Todos restaurados. Os quatro testes unitários passaram no ensaio isolado, e quatro mutantes adicionais de janela, pontas e moda também produziram RED. [Evidências](/tmp/tmp.pG1uQr5LEG/mutantes_conta.txt:1). [nao verificado]
-
-R8, R11, R12 e R13 produziram RED em sondas parciais. [Evidências](/tmp/tmp.pG1uQr5LEG/sondas_portas_sem_django.txt:1).
-
-**Pendências:** Django, Chromium e Node estão indisponíveis neste ambiente. R9, R10, o mutante HTMX, as consultas reais, a suíte e o portão de produção permanecem [nao verificado]. [Inventário](/tmp/tmp.pG1uQr5LEG/inventario.txt:37). [nao verificado]
-
-O relatório completo registra os mutantes, os sítios, os controles e as pendências para certificação pelo Code.
-
-**[Abrir r.md](/tmp/tmp.pG1uQr5LEG/r.md)**
-
-_8315 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8316 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
