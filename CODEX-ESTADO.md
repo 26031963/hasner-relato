@@ -1,7 +1,88 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 12:40** · publicado em **29/12/2026 12:41** (UTC-3)
+> Ultima resposta processada: **29/12/2026 12:46** · publicado em **29/12/2026 12:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 12:46 · sessao 61d286ca9c3f · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | observacoes 4 | proximo: completar o item 4; demais itens seguem | onde: app/docs/CORTES.md:3135
+
+**DIVERGENCIA**
+
+- Item 4 — O aval diz «O resto vale» (x_1_aval.txt:8). O Pronto anterior exige também tamanho do código, lista caso a caso em arquivo, contrato de cinco linhas no RELATO e quadro das três etapas (app/docs/CORTES.md:3135). Correção mínima: acrescentar essas quatro entregas ao item 4.
+
+**OBSERVACAO**
+
+- Item 1 — Sem divergência. Os sete itens, a volta única e os tetos estão autorizados expressamente (x_1_aval.txt:6-8).
+- Item 2 — Sem divergência. A nova precedência está autorizada, com construção em cópia própria e preservação das obras em voo (.claude/skills/codex-e-agentes/SKILL.md:43-59; x_1_aval.txt:5-9).
+- Item 3 — Sem divergência. Rodadas separadas, banco próprio, trabalhos fictícios e falta de espaço simulada pelo limite do banco (app/docs/CORTES.md:3127-3130).
+- Item 5 — Sem divergência. Continua valendo todo o Proibido anterior, inclusive quanto à trilha da ACORDA e à abertura de trabalho real (app/docs/CORTES.md:3134). A sombra continua condicionada à medida das acordadas (app/docs/CORTES.md:3133).
+
+**NAO VERIFICADO**
+
+- Segundo comboio efetivamente no ar, disponibilidade da vaga, bateria parada e ausência de produto apto a largar [nao verificado].
+- Existência e conteúdo do contrato e brief atualizados, da referência a2aa39ebb e dos três arquivos da bancada [nao verificado].
+
+## 29/12 12:46 · sessao fc4873313c64 · ESCOPO-POR-BASE · construtor · origem=Code
+
+Cura entregue na cópia. `evento` preserva o IP e registra `sistema:painel` com usuário vazio quando os esquemas divergem. O autor explícito continua prevalecendo. (app/core/observ.py:116-126)
+
+**Teto conferido pelo `git diff --numstat`:**
+
+| Arquivo | Adições | Remoções | Total |
+|---|---:|---:|---:|
+| app/core/observ.py | 10 | 5 | **15/16** |
+| app/tenants/test_control_plane.py | 9 | 1 | 10 |
+| app/core/tests/test_trilha_com_contexto.py | 9 | 1 | 10 |
+| **Testes** | **18** | **2** | **20/20** | [nao verificado]
+
+**RED e mutantes:**
+
+- R1: remover a comparação entre esquemas restaura a autoria indevida. (app/tenants/test_control_plane.py:40-53)
+- R2: rejeitar também o autor do próprio esquema ou sobrepor o autor explícito deve derrubar as respectivas asserções. (app/core/tests/test_trilha_com_contexto.py:63-81)
+
+Execução do RED, mutantes e suíte reservada ao Code. Resultados [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/core/observ.py::evento, testemunha=app/core/observ.py::evento, RED=R1 e R2, quem-mais-le=0, juizes novos=0, padrao=Single Source of Truth.
+
+## 29/12 12:42 · sessao bdb2bac1f95b · ESCOPO-POR-BASE · construtor · origem=Code
+
+**Cura escrita na cópia.** Certificação pelo Code e opus pendente [nao verificado].
+
+- Máscara SHA-256 de 128 bits, determinística e idempotente nas quatro colunas. `bin/sombra_regras_pessoais.py:24,38,41,184`
+- TXT da rescisão preserva as quebras, rubricas e valores. `bin/sombra_regras_pessoais.py:55`
+- Selo confere os valores pela mesma regra da máscara. `bin/sombra_selo_pessoal.py:49`
+
+### Teto medido
+
+| Arquivo | Linhas inseridas |
+|---|---:|
+| `bin/sombra_regras_pessoais.py` | 29 |
+| `bin/sombra_mascara_pessoal.py` | 2 |
+| `bin/sombra_selo_pessoal.py` | 8 |
+| `bin/inventario_pessoal_dos_modelos.py` | 1 |
+| **Instrumento** | **40/40** |
+| `bin/tests/test_sombra_texto_todo.sh` | **60/60** |
+
+Incluí o quarto leitor do instrumento pela LEI-AKITA 6. Ele também precisava consumir o inventário atualizado. `bin/inventario_pessoal_dos_modelos.py:53`
+
+### RED e mutantes para o Code
+
+| RED | Mutante a eliminar |
+|---|---|
+| R1 | Voltar as três colunas à regra `texto`. `test_sombra_texto_todo.sh:18` |
+| R2 | Voltar o recibo ao JSON permissivo. `test_sombra_texto_todo.sh:25` |
+| R3 | Mascarar o TXT inteiro com `texto_todo`. `test_sombra_texto_todo.sh:37` |
+| R4 | Restaurar o hash curto ou retirar a proteção de idempotência. `test_sombra_texto_todo.sh:50` |
+
+Execução dos REDs, mutantes e suíte [nao verificado]. [nao verificado]
+
+### Tela da rescisão
+
+- **Acervo abre?** A leitura por índice é preservada para TXT originalmente íntegro. `app/folha/views_rescisao.py:165-168`
+- **Matrícula desconhecida derruba a tradução?** Não. A tradução recebe o colaborador diretamente e exibe seu nome com a matrícula mascarada. `app/folha/pdf_export.py:145-147`
+
+LEI-AKITA: origem=`bin/sombra_regras_pessoais.py:38`, testemunha=`bin/sombra_selo_pessoal.py:53`, RED=R1 a R4, juizes novos=0, padrao=Single Source of Truth.
 
 ## 29/12 12:40 · sessao 3a000749e85e · ESCOPO-POR-BASE · leitura · origem=Code
 
@@ -362,96 +443,4 @@ Execução do RED, mutante e suíte reservada à sessão, conforme D-4. Resultad
 
 LEI-AKITA: origem=app/templates/core/gestao_campo.html:8, testemunha=app/core/urls.py:31, RED=R3, quem-mais-le=0, juizes novos=0, padrao=Single Source of Truth.
 
-## 29/12 11:50 · sessao 318788304390 · ESCOPO-POR-BASE · construtor · origem=Code
-
-**Entregue na cópia.** A conta comum é bloqueada no banco e sua recuperação pela sessão deve retornar `None`. (`app/colaboradores/tests/test_contas_setores_catalogo.py:468-469`)
-
-### Teto conferido
-
-```text
-3  3  app/colaboradores/tests/test_contas_setores_catalogo.py
-```
-
-- Produto: zero linhas alteradas.
-- Teste: saldo zero, maior linha nova com 144 colunas. [nao verificado]
-- `git diff --check` passou. [nao verificado]
-
-### Compactação
-
-Antes, três asserções separadas. Depois, uma comparação conjunta preservando as três contagens. (`app/colaboradores/tests/test_contas_setores_catalogo.py:431`)
-
-| Conferência | Antes | Depois |
-|---|---:|---:|
-| SetorAcesso | 5 | 5 |
-| ModuloAcesso | 14 | 14 |
-| ConcessaoModulo | 70 | 70 |
-
-### RED R1
-
-Mutante `x_1` substitui a guarda por `return user` em `app/core/signals.py:96`. A asserção nova deve falhar ao receber a conta bloqueada.
-
-Execução da suíte e do mutante [nao verificado], conforme D-3. [nao verificado]
-
-## 29/12 11:49 · sessao b393cba13181 · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 6 | proximo: abrir os construtores na ordem prevista | onde: CLAUDE.md:150-154 [nao verificado]
-
-**DIVERGENCIA**
-
-Nenhuma. A correção do item 4 fecha a divergência anterior, sem abrir outra (CLAUDE.md:150-154).
-
-**OBSERVACAO**
-
-1. QUADRO — Conforme. A guarda atende ao bloqueio por página que cai (app/docs/CORTES.md:3239).
-2. POSTOS — Conforme. Os dois pedidos somam 8 das 10 linhas autorizadas (app/docs/RELATO.md:10,28591-28592, recortes).
-3. MEU DIA — Cabe fora deste aval, na volta própria ainda sem releitura, conforme o estado informado (app/docs/CORTES.md:3536; app/docs/RELATO.md:28582, recorte).
-4. RITO — Corrigido. A volta do meio verde antecede o verificador. Registrar também seu log no RELATO (CLAUDE.md:150-154). [nao verificado]
-5. ORDEM — Conforme. Preserva os comboios montados e as dependências entre peças (app/docs/CORTES.md:3467,3527,3576,3581).
-6. LIMITES — Conforme. O aval amplia somente o teto das duas guardas (app/docs/PROMPTS.md:4601, recorte; CLAUDE.md:193-196).
-
-**NAO VERIFICADO**
-
-- Diffs futuros, contagens efetivas, preservação das asserções, consumo da volta própria do Meu dia e estado atual dos comboios [nao verificado].
-- As cópias das peças não estão demonstradas pelo código disponível (app/core/urls.py:26,46-47).
-
-**O QUE SEGURA CADA POUSO** [nao verificado]
-
-- Todas — RED certo, defeitos plantados, volta do meio verde, verificação, inteira certificada, bateria, leitura final com APROVA-DIFF e merge com deploy no mesmo ato (CLAUDE.md:150-154; app/docs/CORTES.md:3468,3539,3579; app/docs/LEIS.md:135).
-- Quadro — Página funcionando durante a troca, direitos e ações aprovados preservados (app/docs/CORTES.md:3239,3463).
-- Conta de campo — Separação das espécies, acesso correto, donos dos postos e direitos internos preservados conforme o corte (app/docs/CORTES.md:3580-3583).
-- Postos — Conta de campo no ar, guarda funcionando, recorte correto e mediana de até 2 segundos com 100 pessoas (app/docs/CORTES.md:3535-3536,3576).
-- Pessoa — Postos no ar, isolamento, sigilo, somente leitura e mesma prova de desempenho (app/docs/CORTES.md:3527,3533-3536).
-- Meu dia — Pessoa no ar, guarda do botão Postos, números fiéis à fonte, sigilo e mesma prova de desempenho (app/docs/CORTES.md:3527,3533-3536).
-
-## 29/12 11:47 · sessao cba4ce453fe7 · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | observacoes 6 | proximo: corrigir a ordem do rito e reconferir | onde: CLAUDE.md:150-154
-
-**DIVERGENCIA**
-
-- Item 4. O aval concede «uma volta a mais, só para este ponto» (app/docs/PROMPTS.md:4601, recorte fornecido). O plano coloca o verificador antes da volta do meio. A regra exige «ANTES do verificador e da inteira» (CLAUDE.md:153). Correção mínima: rodar a volta do meio antes do verificador Codex, mantendo a prova da junção final.
-
-**OBSERVACAO**
-
-1. QUADRO — A guarda proposta cabe no escopo. A rota existente pode servir de referência, preservando a autoridade do servidor (CLAUDE.md:11-15; app/docs/RELATO.md:28591, recorte).
-2. POSTOS — A retirada temporária do link cabe no aval. Os dois pedidos somam 6 + 2 = 8 linhas de produto, dentro das 10 autorizadas (app/docs/PROMPTS.md:4601; app/docs/RELATO.md:28591-28592, recortes).
-3. MEU DIA — Cabe na volta própria, conforme o estado informado. Tem teto próprio de 230 linhas de produto, 210 de teste e uma volta (app/docs/CORTES.md:3536; app/docs/RELATO.md:28582, recorte).
-4. RITO — A conferência do delta é permitida. Na cadeia final, incluir R3 do Meu dia, preservar todos os defeitos plantados anteriores e exigir APROVA-DIFF (CLAUDE.md:22-23; .claude/skills/cura-e-selos/SKILL.md:32-34; app/docs/CORTES.md:955,3539).
-5. ORDEM — Preservar os comboios montados e juntar as dependências na ordem quadro, conta de campo, Postos, Pessoa e Meu dia respeita os cortes (app/docs/CORTES.md:3467,3527,3576,3581).
-6. LIMITES — A volta adicional está expressamente autorizada. Continuam valendo as restrições de acesso, gravação, motor e demais matérias protegidas (app/docs/PROMPTS.md:4601, recorte; CLAUDE.md:193-196; app/docs/CORTES.md:3540,3582).
-
-**NAO VERIFICADO**
-
-- A cópia disponível contém versões anteriores das telas e das rotas (app/templates/core/config/contas_setores.html:42-56; app/templates/core/gestao_campo.html:21-31; app/core/urls.py:26,46-47).
-- Os três diffs futuros, suas contagens efetivas, preservação das asserções, consumo da volta do Meu dia e estado dos comboios [nao verificado].
-
-**O QUE SEGURA CADA POUSO** [nao verificado]
-
-- Todas — RED pelo motivo certo, defeitos plantados, volta do meio, verificador, inteira certificada na árvore candidata, bateria verde, APROVA-DIFF e merge com deploy no mesmo ato (CLAUDE.md:150-154; .claude/skills/suite-e-pistas/SKILL.md:46; app/docs/CORTES.md:3468,3539,3579; app/docs/LEIS.md:135).
-- Quadro — Página funcionando durante a troca, sem acesso indevido, regressão nos direitos, nos dados ou nas ações aprovadas, respeitados os tetos (app/docs/CORTES.md:3239,3463).
-- Conta de campo — Separação das espécies, controle de acesso, donos dos postos preservados e direitos internos intactos fora da exceção aprovada (app/docs/CORTES.md:3580-3583).
-- Postos — Conta de campo no ar, lista funcionando sem a rota nova, recorte correto e mediana de até 2 segundos com 100 pessoas (app/docs/CORTES.md:3535-3536,3576).
-- Pessoa — Postos no ar, isolamento entre supervisores, sigilo, somente leitura e a mesma prova de desempenho (app/docs/CORTES.md:3527,3533-3536).
-- Meu dia — Pessoa no ar, guarda do botão Postos, números fiéis à fonte, sigilo, somente leitura e a mesma prova de desempenho (app/docs/CORTES.md:3527,3533-3536).
-
-_8410 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8413 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
