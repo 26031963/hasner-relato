@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 05:29** · publicado em **29/12/2026 05:31** (UTC-3)
+> Ultima resposta processada: **29/12/2026 05:36** · publicado em **29/12/2026 05:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 05:36 · sessao fe2ff9c2aebb · PROVA-NA-MEMORIA · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 1 | commit 714c55036b2face5a5adce8cc41c17b7a62dbdd8 | proximo: corrigir prazo efetivo e aviso preventivo nos quatro blocos | onde: x_4_instala_pista2.txt:11
+
+**Verificação**
+
+- B3 fecha. O auxiliar foi eliminado e a trava continua comum à instalação e à volta. `x_4_instala_pista2.txt:2`; `x_4_volta_pista2.txt:2`.
+- B4 permanece. `timeout 20` sem `--kill-after` pode esperar indefinidamente se o Docker não terminar após SIGTERM. A pista permaneceria fechada sem aviso. O travamento efetivo está [nao verificado]. `x_4_instala_pista2.txt:11-12,23-24`.
+- B5 fecha. Se `--abre` retornar erro ou timeout, `FECHOU` permanece marcado e `para` avisa do fechamento. `x_4_instala_pista2.txt:8,24,28`; `x_4_volta_pista2.txt:8,17,20`.
+- B1 continua fechado. A máquina é conferida antes da trava. `x_4_instala_pista2.txt:1-2,13`.
+- B2 continua fechado. A cópia anterior é preservada e conferida sob a trava. `x_4_instala_pista2.txt:16,21`; `x_4_volta_pista2.txt:14-19`.
+- F2 continua fechado. Erro do Docker mantém a lista de vivos não vazia. `x_4_instala_pista2.txt:11`.
+- F3 também fecha. O retorno do `flock`, inclusive 73, é preservado. `x_4_instala_pista2.txt:37`; `x_4_volta_pista2.txt:24`.
+
+**Segundo bloqueio**
+
+- Uma interrupção por Ctrl+C durante a espera pode encerrar o bloco sem passar por `para`. Falta o aviso preventivo de reabertura decidido em x_1. `x_1_decisao_do_laco.md:16`; `x_4_instala_pista2.txt:8,12,22-28`; `x_4_volta_pista2.txt:8,12,16-20`. Reprodução [nao verificado].
+
+**Fila**
+
+- O prazo de 3.600 segundos pode ser ultrapassado pela última consulta, pelo `sleep` e pela tentativa de reabertura. `x_4_instala_pista2.txt:11-12,24`.
+
+**Demais respostas**
+
+- Aspas, `$` e quebras internas são preservados. A substituição remove apenas as quebras finais. `x_4_instala_pista2.txt:2-36`. Colagem interativa efetiva [nao verificado].
+- A pista3 repete os mesmos mecanismos e achados. `x_4_instala_pista3.txt:1-38`; `x_4_volta_pista3.txt:1-25`.
+- O fechamento impede novos pedidos e preserva os executores existentes. `bin/pista.sh:144-146,167-168,280-286`.
+- Ensaios relatados e hash Git da cópia [nao verificado].
 
 ## 29/12 05:29 · sessao b4d0d2aba2fb · PROVA-NA-MEMORIA · leitura · origem=Code
 
@@ -641,25 +670,4 @@ Volume no instante de cada migration, tamanho atual e duração dos bloqueios [n
 
 Leitura encerrada no escopo do item (2) do aval registrado em `app/docs/CORTES.md:3662`. Nenhum arquivo alterado.
 
-## 29/12 04:22 · sessao 73de1d2194e0 · - · - · origem=Ronald (tmux)
-
-### Achados do lote
-
-| Gravidade | Arquivo:linha | Achado | Ganho | Dona |
-|---|---|---|---|---|
-| Alta | `app/chamados/migrations/0051_decisao_pergunta.py:41` | Renomeia tabela e campos enquanto o deploy ainda mantém processos antigos. O selo `bin/tests/test_deploy_portoes_antes_do_migrate.sh:9–13` documenta a incompatibilidade. | Duas subidas compatíveis, primeiro expandindo e depois contraindo o schema. | `FIO-E0-V4-E1-ENTRADAS`, BACKLOG:2604, fechada. |
-| Alta | `app/colaboradores/migrations/0012_matricula_hasner.py:13` | Elimina matrícula antiga obrigatória e única (`0001_initial.py:69`) sem copiar seu conteúdo às novas colunas. Volume perdido [nao verificado]. | Preservar identificação histórica. | sem dona |
-| Alta | `app/chamados/migrations/0060_perguntadisputa_origem_marco.py:10` | Adiciona coluna obrigatória sem `db_default`, incompatível com inserções dos processos antigos durante a janela do deploy (`bin/deploy.sh:295,304–307`). | Compatibilidade transitória entre versões. | `ATELA-PERGUNTA-PROPRIA-SEM-PAR`, BACKLOG:2320, pousada. |
-| Média | `app/chamados/migrations/0024_rebaixar_urgencia_resolvidos_regressao.py:14` | A reversa desfaz rebaixamentos realizados também pela migration 0023. | Reverter somente as linhas efetivamente modificadas. | sem dona |
-| Média | `app/colaboradores/migrations/0037_acoes_folha_ferias_comunicados.py:29` | A reversa mantém concessões de permissões preexistentes adicionadas pela migration. Problema equivalente em `0035_catalogo_acoes_rbac_2.py:33–41`. | Restabelecer corretamente as permissões anteriores. | sem dona |
-| Baixa | `app/colaboradores/migrations/0025_onboarding_db_defaults.py:11` | SQL reversível altera defaults persistentes que não constam no estado das migrations nem no modelo (`models.py:369–371`). | Alinhar estado declarado e schema efetivo. | sem dona |
-
-Busca de proteções efetuada nos testes, cron, LEIS e BACKLOG. Os testes de urgência em `app/chamados/tests/test_s123_urgencia.py:21–61` cobrem transições. O selo de criação de setores em `app/colaboradores/tests/test_setor_semeia_acoes.py:16–36` cobre semeadura e preservação da personalização. Os respectivos testes de reversão específicos não foram encontrados [nao verificado].
-
-### NÃO LIDO
-
-- 123 migrations numeradas abertas. Retornos parcialmente truncados em chamados 0050 e colaboradores 0010, 0011 e 0032 [nao verificado].
-- Modelos de chamados parcialmente lidos. Métodos extensos e helpers restantes de colaboradores não alcançados.
-- Tamanho das tabelas e duração das operações em produção [nao verificado].
-
-_8306 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8307 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
