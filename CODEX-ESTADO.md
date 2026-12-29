@@ -1,7 +1,45 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 20:41** · publicado em **29/12/2026 20:41** (UTC-3)
+> Ultima resposta processada: **29/12/2026 20:51** · publicado em **29/12/2026 20:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 20:51 · sessao 4afb095788e2 · UI-RESCISAO-V2 · construtor · origem=Code
+
+RESUMO: verde | proximo: sessão rodar RED, mutantes e suíte | onde: app/colaboradores/services/desligamento.py:213
+
+**Cura entregue na cópia.**
+
+- Campo `confirmado` inicialmente vazio, preenchido pela função que monta o aviso. (`app/templates/colaboradores/_desligar_form.html:8`, `app/templates/core/_dialogo.html:231`)
+- Divergências recusadas antes do executor, com a mensagem solicitada. Pedidos sem o campo conservam a compatibilidade. (`app/colaboradores/services/desligamento.py:211-217`)
+- HTMX coleta os valores depois de `htmx:confirm`. (`app/core/tests/vendor/htmx-1.9.10.min.js:1`)
+
+**Teto medido contra `bb36bf3a7c69ca6116cb9c9835428e50b9d724b2`**
+
+| Categoria | Linhas | Teto |
+|---|---:|---:|
+| Produto | 139 | 140 |
+| Teste | 320 | 320 | [nao verificado]
+
+Uma linha documental anterior consta separadamente em `app/docs/MAPA.md:252`.
+
+**Defeitos a plantar**
+
+| Mutante literal | RED esperado |
+|---|---|
+| Apagar o `if` e seu `return False` em `desligamento.py:213-215` | R3 — pedido divergente aceito |
+| Trocar `'confirmado' in request.POST` por `request.POST.get('confirmado')` | R3 — campo vazio aceito |
+| Apagar `<input type="hidden" name="confirmado" value="">` | R6 — campo ausente |
+| Trocar `value=""` por `value="preenchido"` no campo escondido | R6 — campo nasce preenchido |
+| Apagar `form.elements.confirmado.value = [dados.hoje, data, motivo].join('|');` | R6 — confirmação enviada vazia |
+| Trocar `[dados.hoje, data, motivo]` por `[dados.hoje, dia, motivo]` | R6 — data vazia do cadastro vira hoje |
+
+R3 cobre as quatro divergências nas duas portas (`app/folha/tests/test_rescisao_ato_unico.py:163-166`). R6 verifica inclusive o conteúdo efetivamente enviado (`app/folha/tests/test_rescisao_ato_unico.py:228-257`).
+
+RED, mutantes e suíte executados [nao verificado]. [nao verificado]
+
+**AVISO AO RONALD:** Se o aviso divergir da data ou do motivo enviado, o desligamento será recusado e o DP deverá reabrir a pessoa e conferir os dados. (`app/colaboradores/services/desligamento.py:215`)
+
+LEI-AKITA: origem=app/colaboradores/services/desligamento.py:210, testemunha=o que o aviso anunciou, RED=R3 e R6, quem-mais-le=2, juizes novos=0, padrao=Single Source of Truth.
 
 ## 29/12 20:41 · sessao e03581b8dbfb · UI-RESCISAO-V2 · leitura · origem=Code
 
@@ -1310,215 +1348,4 @@ RESUMO: bloqueia 1 | fila 3 | proximo: corrigir alcance da empresa histórica | 
 
 Verificação somente por leitura. Nenhum arquivo alterado.
 
-## 29/12 20:09 · sessao 9dc9a7add00d · UNIFORMES · censo · origem=Code
-
-RESUMO: achado | Uniformes cabe na família cadastro, com três modelos novos em colaboradores, uma porta própria e os componentes de tela existentes. | proximo: construir após o comboio, começando pelos REDs | onde: app/core/portas.py:462
-
-## (1) Onde mora
-
-- Recomendo `colaboradores/models.py` com `PecaUniforme`, `PedidoUniforme` e `PassoPedidoUniforme`, seguindo o precedente de Benefícios. Porta nova `colaboradores/services/uniformes.py`, views novas `colaboradores/views_uniformes.py`, rotas em `colaboradores/urls.py` e templates em `templates/colaboradores/uniformes/`. app/colaboradores/models.py:876; app/core/portas.py:483.
-- App próprio exigiria `TENANT_APPS`, configuração comum, URLconfs das duas cascas e revisão dos contratos que enumeram apps. Permanecer em colaboradores evita essa ampliação. app/config/settings/saas.py:34; app/config/urls.py:28; app/config/urls_ci.py:7; app/core/tests/test_contract_import_local_resolve.py:22.
-- Regenerar MAPA pelo gerador da casa. Conferir `CLASSIFICAR` para as funções novas que tratam data civil, especialmente o juiz e a porta. app/docs/MAPA.md:1; app/core/tests/test_medida_turno_do_par.py:634.
-
-## (2) Modelos e migration
-
-Proposta de estrutura conforme x_1, itens 1–2.
-
-- `PecaUniforme` — nome único, tipo fechado, tamanhos em JSON, prazo inteiro positivo, ativa. Lista vazia representa sem tamanho.
-- `PedidoUniforme` — colaborador, peça, posto nullable, tamanho escolhido, motivo fechado, estado. Todas as referências protegidas.
-- `PassoPedidoUniforme` — pedido, tipo, autor, instante, motivo livre da recusa. Uma linha imutável por passo.
-- `UniqueConstraint` condicional sobre colaborador e peça nos estados Pedido/Separado. Segunda restrição única sobre pedido e tipo de passo. Índices para estado/posto e colaborador/peça/estado. Estrutura proposta [nao verificado].
-- Exigente — `BooleanField(default=False, db_default=False)`. Exemplo literal em app/chamados/migrations/0054_decisao_da_ressuscitacao.py:19.
-- Uma migration aditiva com as três tabelas, restrições, coluna e `RunPython` com `bulk_create` das oito peças. Usar modelos históricos e alias do schema. Precedente de semeadura em app/colaboradores/migrations/0061_contas_e_setores.py:29.
-- Camisa/Jaqueta P–XG, Calça 36–56 de dois em dois, Calçado 34–46, Crachá/Lanterna/Óculos/Capacete sem tamanho, todos ativos e prazo 3. Fonte x_1(1) e x_3.
-- `TransactionTestCase` deve recriar o catálogo na preparação de cada caso, porque o flush pode retirar dados de migration. Precedente: app/colaboradores/tests/test_j3_chave_acao.py:22.
-- Recomendo `SET LOCAL lock_timeout = '4s'` na migration atômica. Exemplo da forma em app/chamados/tests/test_e4c_f5_plantio_concorrente.py:44. Prazo específico de migration da casa [nao verificado].
-- Últimas migrations da cópia: colaboradores **0064**, core **0019**. Contas e setores já ocupa a sequência de colaboradores. Confirmar o próximo número após a composição da main. app/colaboradores/migrations/0064_conta_campo.py:90; app/core/migrations/0019_troca_obrigatoria_da_conta.py:41.
-
-## (3) Porta única de escrita
-
-- `@transaction.atomic` e `select_for_update` na entidade que serializa o ato. Conferência sob a trava, seguida de gravação e trilha. Molde em app/colaboradores/services/estrutura.py:267.
-- Criar pedido serializando pelo colaborador, conferindo peça ativa e pedido aberto. A restrição única protege também a integridade do banco. Retornar o pedido existente ao segundo clique. app/docs/GLOSSARIO.md:30.
-- Transição trava o pedido e relê seu estado e passos. Receber a ação explícita; o segundo Separar retorna o autor do Separado já gravado. Assim dois cliques jamais avançam automaticamente até Entregue. app/colaboradores/tests/test_porta_posto_supervisor.py:454.
-- Estado e passo gravados na mesma transação. Recusa exige texto não vazio. Cadastro de peças na mesma porta, com desativação e FK `PROTECT`. Decisão proposta conforme x_1 e CLAUDE.md:26.
-- Cadastrar os três modelos em `FAMILIA_DE` e `PORTAS['cadastro']`. app/core/portas.py:84,462.
-- Modelos novos ficam fora do admin até registro explícito. Caso se deseje consulta administrativa, usar `SoLeitura`, que impede adicionar, alterar e apagar. app/core/admin.py:66.
-
-## (4) Posto na hora do pedido
-
-- `escala/alimentacao.py::vinculo_do_dia_carregado(colaborador_id, data)` consulta a autoridade do vínculo. A versão plural carrega em 2–3 consultas. app/escala/alimentacao.py:309,340.
-- `carregar_posto_do_vinculo(colaborador, hoje)` já devolve ID e nome do posto, ou `None`. Usado em vincular, transferir, adicionar e retirar pessoa do posto. app/colaboradores/services/aviso_posto.py:4; app/colaboradores/views.py:427,827,876,1685.
-- Sem posto pelo vínculo, ler `Colaborador.posto_id`, FK nullable. Sem ambos, guardar nulo. app/colaboradores/models.py:323.
-- Guardar o posto na criação. Transferência posterior não troca o posto do pedido. Decisão conforme x_1(2) e app/docs/GLOSSARIO.md:26.
-
-## (5) Prazo
-
-- Juiz existente `feriados_de(municipio, data_ini, data_fim=None, carregados=None)` devolve conjunto de datas. app/core/feriados.py:70.
-- `dias_uteis_do_mes(ano, mes, municipio=None)` conta segunda a sexta excluindo esses feriados. app/colaboradores/models.py:1146.
-- Recomendo novo juiz em `colaboradores/services/uniformes.py`, `dias_uteis_decorridos(data_pedido, hoje, municipio=None, *, carregados=None)`. Conta intervalo `(data_pedido, hoje]`, vermelho quando decorrido > prazo. app/colaboradores/models.py:1146; x_1(4).
-- Converter o instante do Pedido por `timezone.localdate(instante)` e injetar `hoje` uma vez na borda. Fuso do sistema e datetimes conscientes em app/config/settings/base.py:95–97.
-- Município é `Posto.municipio`; sem município só feriado nacional. `resolver_municipio(cidade, uf)` casa texto normalizado com a tabela IBGE durante o cadastro. app/core/feriados.py:40–84; app/colaboradores/models.py:1130; app/colaboradores/views.py:1018.
-- Para 500 pedidos: `select_related` de pessoa, peça, posto e município, passos em lote, feriados carregados uma vez do pedido mais antigo a hoje. Usar `carregados` e memoizar por município em memória. app/core/feriados.py:70,96.
-- Registrar em `JUIZES['tela']`. app/core/juizes.py:755.
-- Frase exigida: `corte Ronald: juiz dias_uteis_decorridos nasce`. Está no x_1(4). A presença no CORTES.md desta cópia [nao verificado]. Deve constar antes do pouso, pelo selo bin/tests/test_juiz_novo_tem_corte.sh:39 e CLAUDE.md:74.
-
-## (6) Exigente
-
-- Checkbox próximo de Ativo, em app/templates/colaboradores/posto_form.html:119.
-- `form_posto` monta `dados` e chama `criar_posto` ou `atualizar_posto`. Este último já grava apenas `update_fields`. app/colaboradores/views.py:1035–1079; app/colaboradores/services/estrutura.py:126,150.
-- Recomendo enviar o valor original da marca com o formulário. Sob trava, comparar com o atual antes de alterá-lo. A casa já compara a fotografia vista com a realidade travada em app/colaboradores/services/estrutura.py:245,289,316.
-- Declarar `('Posto', 'exigente'): (CONSUMIDO, None, 'prioridade dos pedidos de uniforme')` em app/core/configuracao_efeito.py:95–116.
-- Django admin mostra automaticamente o campo somente leitura. app/colaboradores/admin.py:57–70.
-- Importação de posto: escritor adicional encontrado apenas para município, com campos próprios. Manter padrão falso e preservar a marca em atualizações. app/colaboradores/management/commands/backfill_municipio_posto.py:90; importador geral [nao verificado].
-- Trilhar alteração da marca com autor e antes/depois. Molde em app/colaboradores/services/estrutura.py:64–71. A eventual exposição em Atividades exige regra própria em app/core/atos_de_gestao.py:346.
-- PDF geral lê lotação do cadastro. API de geofence lê o posto efetivo e geometria. Ambos seguem suas perguntas atuais. app/relatorios/views.py:1414; app/ponto/services/geofence.py:226.
-- A marca deve ser lida pelo posto gravado no pedido, inclusive para ordenar pedidos antigos. Decisão conforme x_1(5).
-
-## (7) Quem pode
-
-- `tem_acao(user, *acoes)` responde qualquer direito informado. Usuário inativo é recusado. `conta_de_campo(user=None, *, filtro=False)` identifica conta persistida do setor Campo. app/colaboradores/mixins.py:340–366.
-- `get_postos_visiveis(user)` e `get_colaboradores_visiveis(user)` devolvem querysets segundo perfil, empresas e supervisão efetiva. app/colaboradores/mixins.py:203,243.
-- Precedente de portão e lista: app/core/views.py:354–371. Busca de pessoas ativas: app/colaboradores/views.py:762–784.
-- Ver: `ver_postos`. Pedir, Separar, Entregar e Peças: também `editar_postos`. Recusar: também `tem_acao(user, 'editar_postos', 'editar_beneficios')`. Conta de campo recusada em todos os caminhos. Fonte x_1(6); app/core/views_contas_setores.py:45–51.
-- Para conta recortada, exigir pessoa visível e posto do pedido visível na criação. A leitura posterior usa o posto gravado. Sem posto entra apenas no universo integral. Proposta conforme x_1(6) e app/colaboradores/mixins.py:203–273.
-- `@login_required`, `@acao_required(...)` ou recusa explícita pelo juiz, POST para atos e nova conferência na porta. app/colaboradores/mixins.py:374.
-- Preservar os 33 direitos e módulos atuais. app/colaboradores/tests/test_contas_setores_catalogo.py:151,249; app/core/views_contas_setores.py:40.
-
-## (8) Tela
-
-- Molde mais recente: Folha Gestão, `app/templates/folha/gestao.html:32`, `folha/_gestao_barra.html:8`, com filtro, PDF e barra. Molde do campo opcional: app/core/views_contas_setores.py:437–441 e app/templates/core/_filtro_campos.html:108.
-- `_barra_gestao.html` recebe quadros e itens por dicionário. app/templates/core/_barra_gestao.html:15–32. Montar Situação, Prazo, Atalhos conforme x_1(3).
-- Adicionar `peca` em `CAMPOS_OPCIONAIS`, rótulo, leitor e select condicionado a `fu.pecas`. Limpar com `vals_limpando` e `campos_todos` incluindo `peca`. app/core/filtro.py:37,182,232; app/core/views_contas_setores.py:440.
-- Corrigir a busca universal de CPF cru ou mascarado no aplicador. Hoje compara a string diretamente. app/core/filtro.py:214.
-- Para Pedir, reutilizar `qs_colaborador(q, empresa=None)`, intersectado com pessoas ativas e visíveis, em endpoint próprio. A busca genérica só exige staff. app/core/busca.py:116–151; app/core/views.py:95.
-- Gaveta no nome, histórico de passos, última entrega da mesma peça, ação seguinte e recusa. Componente `app/templates/core/_drawer_generico.html`. Histórico das encerradas com os mesmos filtros. Fonte x_1(3).
-- PDF por `_btn_pdf.html`, chamando `gerar_pdf_selecao` com o resultado filtrado, filtros por extenso, total, autor e data. app/core/relatorio_pdf.py:1–39.
-- Carregar um universo de pedidos abertos por recorte, aplicar filtros e derivar contagens e linhas sobre ele. Ordem `-posto__exigente`, instante de Pedido crescente, PK como desempate. app/docs/LEIS-UI.md:12.
-- Foto, Recebi, notificação e app dos desenhos ficam nas fatias futuras. Fonte x_1, REGISTRAR.
-
-Leis de UI:
-
-- L1 — contador e lista compartilham universo. app/docs/LEIS-UI.md:12.
-- L2 — ação e tela leem o mesmo juiz. app/docs/LEIS-UI.md:23.
-- L3 — mostrar o último estado válido. app/docs/LEIS-UI.md:31.
-- L4 — botão existe apenas quando pode agir. app/docs/LEIS-UI.md:39.
-- L5 — feedback e bloqueio durante ação lenta. app/docs/LEIS-UI.md:56.
-- L6 — filtro cumulativo, componente único. app/docs/LEIS-UI.md:68.
-- L7 — ajuda em tooltip/componente. app/docs/LEIS-UI.md:77.
-- L8 — diálogo da casa. app/docs/LEIS-UI.md:87.
-- L9/L10 — PDF padrão e SVG. app/docs/LEIS-UI.md:95,120.
-- Smoke nas duas cascas e prova de clique antes do pouso. .claude/skills/front-ui/SKILL.md:15.
-
-## (9) Painel situacional e menu
-
-- `quadros_barra_situacional` monta Operação. Acrescentar parâmetro opcional para a pílula Uniformes, preenchido quando autorizado. app/colaboradores/views.py:2858–2891,3062.
-- A pílula consulta pedidos vivos em estado Pedido pelo mesmo leitor da lista, com recorte do usuário e atraso pelo juiz. Aponta para `?estado=pedido`. Fonte x_1(7); app/docs/LEIS-UI.md:12.
-- O painel existente tem `PlacarSituacional` lavrado para recortes cobertos e soma viva nos demais. A nova pílula deve ler diretamente os pedidos, independente dessa fotografia. app/colaboradores/views.py:2992–3047.
-- Sem `ver_postos`, comparar HTML da barra com a testemunha preexistente e provar ausência de consulta às tabelas novas. app/colaboradores/tests/test_o122_etapa0_barra_e_a_mesma.py:225.
-- Menu Gestão, seção hoje chamada DP, imediatamente após Benefícios. app/templates/base.html:242–248.
-- A cópia contém `base.html` e `base_app.html`; o menu de gestão está no primeiro. Renderizar a entrada administrativa nas duas cascas de serviço e provar ausência na raiz do colaborador. app/folha/tests/test_o48_passo6_menu_abre_o_retrato.py:166–194.
-- Preservar o SVG novo da Folha, já selado nesta cópia. app/folha/tests/test_gestao_atalhos.py:161. Enumeração independente do menu inteiro [nao verificado].
-
-## (10) Máscara
-
-Com os nomes de campos propostos, acrescentar exatamente:
-
-```python
-# TEXTO
-('colaboradores', 'PassoPedidoUniforme'): ('motivo_recusa',),
-# ISENTOS
-'colaboradores_pecauniforme.nome': 'catalogo de pecas',
-'colaboradores_pecauniforme.tipo': 'codigo de choices',
-'colaboradores_pecauniforme.tamanhos': 'catalogo de tamanhos',
-'colaboradores_pedidouniforme.motivo': 'codigo de choices',
-'colaboradores_pedidouniforme.tamanho': 'tamanho de catalogo',
-'colaboradores_pedidouniforme.estado': 'codigo de choices',
-'colaboradores_passopedidouniforme.tipo': 'codigo de choices',
-```
-
-Forma baseada em bin/sombra_regras_pessoais.py:85–100,210–220. Inventário verifica nomes e cobertura dos modelos reais em bin/inventario_pessoal_dos_modelos.py:46–80. Confirmar contra os campos efetivamente escolhidos.
-
-## (11) Testes e selos [nao verificado]
-
-- app/colaboradores/tests/test_chokepoint_cadastro_gate.py:52::test_MORDE_nenhuma_escrita_de_satelite_fora_da_porta — incluir as três entidades, manter allowlist vazia.
-- app/core/tests/test_censo_escritas.py:312::test_toda_entidade_de_familia_e_modelo_que_existe — nomes registrados têm de existir no Django.
-- app/core/tests/test_censo_escritas.py:354::test_toda_porta_declarada_existe_no_disco — arquivo novo real.
-- app/core/tests/test_contract_configuracao_nao_mente.py:93::test_MORDE_todo_campo_editavel_esta_declarado — declarar Exigente consumido.
-- app/core/tests/test_admin_so_leitura.py:83::test_MORDE_as_entidades_nao_tem_campo_editavel — campo novo trancado no admin de Posto.
-- app/core/tests/test_contract_filtro_universal.py:350::test_R6_setor_opcional_e_tela_antiga — espelhar para peça, inclusive limpar e CPF.
-- app/core/tests/test_contract_busca.py:102::test_MORDE_cpf_entra_cru_e_mascarado_e_nao_sai — manter o contrato da busca.
-- app/core/tests/test_rota_pede_sessao.py:255::test_MORDE_nenhuma_rota_responde_sem_sessao — todas as novas rotas protegidas.
-- app/core/tests/test_rota_pede_sessao.py:307::test_MORDE_o_urlconf_de_ci_cobre_a_casca_do_ui — rotas nas duas configurações.
-- app/core/tests/test_contract_portas.py:19::test_MORDE_cada_impressao_existe — registro de portas da tela e suas assinaturas.
-- app/core/tests/test_contract_smoke_porta.py:38::test_toda_porta_de_fato_apuravel_tem_post_em_teste — novos POSTs exercitados.
-- app/core/tests/test_contract_juiz_tela.py:24::test_toda_autoridade_declarada_existe — juiz novo resolvível.
-- app/core/tests/test_medida_turno_do_par.py:634::test_a_classificar_publicado_sem_entrar_como_criterio_amplo — registrar funções novas conforme o censo real.
-- app/core/tests/test_selo_diagrama_do_codigo.py:44::test_MORDE_o_mmd_commitado_bate_com_o_codigo — regenerar mapa.
-- app/core/tests/test_contract_import_local_resolve.py:59::test_MORDE_todo_nome_importado_existe_no_modulo — imports válidos.
-- app/core/tests/test_contract_template_bem_formado.py:162::test_MORDE_nenhum_atributo_lixo — novos templates válidos.
-- app/core/tests/test_contract_btn_pdf.py:87::test_MORDE_nenhum_botao_de_pdf_fora_do_partial — usar o partial.
-- app/core/tests/test_selo_performance.py:403::test_painel_situacional — preservar teto atual e provar consultas fixas com 500 pedidos.
-- bin/atomicidade_da_porta.py:38 — todo `select_for_update` sob `atomic`, selo bin/tests/test_atomicidade_da_porta.sh.
-- bin/tests/test_juiz_novo_tem_corte.sh:39 — autorização literal do juiz.
-- bin/inventario_pessoal_dos_modelos.py:54 — novos textos classificados.
-
-## (12) Matriz RED proposta
-
-Todos os nomes abaixo são testes a escrever [nao verificado], com base no x_1(2,6) e CLAUDE.md:21–28. [nao verificado]
-
-| Transição ou caso | RED | Defeito plantado |
-|---|---|---|
-| Novo → Pedido | test_pedir | omitir passo inicial |
-| Pedido → Separado | test_separar | omitir ator ou instante |
-| Separado → Entregue | test_entregar | não encerrar pedido |
-| Pedido → Recusado | test_recusar_pedido | vetar recusa válida |
-| Separado → Recusado | test_recusar_separado | vetar recusa válida |
-| Pedido → Entregue | test_pular_passo | liberar salto |
-| Encerrado → qualquer passo | test_terminal | liberar transição terminal |
-| Passo repetido simultâneo | test_dois_cliques | retirar trava ou reler estado antigo |
-| Novo com pedido aberto | test_pedido_repetido | criar duplicado |
-| Recusa sem motivo | test_motivo_obrigatorio | aceitar espaços |
-| Peça desativada no meio | test_peca_desativada | impedir conclusão de pedido existente |
-| Pessoa desligada no meio | test_pessoa_desligada | impedir conclusão de pedido existente |
-| Criar para inativo | test_inativos | retirar guarda de atividade |
-| Direito ausente | test_direitos | liberar POST direto |
-| Conta de campo | test_campo | liberar por direito herdado |
-| Fora do recorte | test_recorte | omitir recorte no detalhe, PDF ou ato |
-| Falha na trilha | test_rollback | gravar estado sem passo |
-
-Navegador prova busca, foco, limpar, abertura da gaveta, próximo botão, feedback da recusa, PDF, menu e pílula em 1920/1366. Fotos exigidas pelo x_1. .claude/skills/front-ui/SKILL.md:15.
-
-## (13) Tamanho
-
-Estimativa de linhas novas, produto/teste, ainda [nao verificado]. [nao verificado]
-
-| Itens | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| 1–2 Modelos, migration e rotas | 135 | 65 |
-| 3–4 Porta e posto | 120 | 180 |
-| 5 Prazo e leitor | 65 | 60 |
-| 6 Exigente | 25 | 40 |
-| 7 Direitos | 40 | 65 |
-| 8 Tela, gaveta, peças e PDF | 230 | 95 |
-| 9 Painel e menu | 30 | 45 |
-| 10–16 Registros, compatibilidade e selos | 35 | 40 |
-| **Total estimado** | **680** | **590** |
-
-Margem curta. Primeiro cortar JS próprio, estilos duplicados, paginação própria e helpers redundantes. Preservar os casos RED e o escopo integral. Teto e volta única pelo x_1.
-
-## (14) Entre merge e recarga
-
-- O menu com `{% url 'colaboradores:uniformes' %}` pode quebrar toda a base sob URLconf antigo. Usar variável de contexto nova contendo URL e autorização, com `{% if ... %}` externo. Molde de guarda em app/core/context_processors.py:42–46.
-- Painel monta pílula nova somente pelo código recarregado. O template existente já itera dicionários. app/templates/core/_barra_gestao.html:68.
-- Checkbox novo precisa de guarda de capacidade fornecida pelo código, evitando edição perdida entre merge e HUP. Testar render antirrecarga pelo molde app/core/tests/test_contas_setores_sombra.py:282.
-- Deploy aplica migration antes de HUP das cascas. bin/deploy.sh:295,338.
-
-## (15) Arquivos contra obra em voo
-
-- Folha/TXT e Rescisão — `templates/base.html`, registro de portas, mapa e máscara. A cópia contém o novo ícone e os textos da Rescisão na máscara. app/templates/base.html:141; bin/sombra_regras_pessoais.py:117. Uniformes aguarda o comboio pelo x_1.
-- Resolver — possível encontro em `core/juizes.py`, `CLASSIFICAR` e mapa. app/core/juizes.py:752; app/docs/CORTES.md:3596. Reconciliar registros após composição.
-- Contas e setores — `colaboradores/models.py`, migrations, `core/filtro.py` e `_filtro_campos.html`. app/colaboradores/migrations/0064_conta_campo.py:92; app/core/views_contas_setores.py:440. Aguardar composição necessária, sem esperar
-
-[truncado em 20000 de 22980 caracteres]
-
-_8525 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8526 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
