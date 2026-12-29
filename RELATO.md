@@ -2,6 +2,8 @@ RESPONDIDA por construtor_2 (03:41 29/12, censo fechado): PAREI: censo-GESTAO-DE
 
 AVISO: CLEAR devido desde 04:21
 
+PAREI: ! ESMERIL-V2 quais itens da lista viram fatia | espera Ronald, só esta obra; o resto da fila segue -- (05:10 29/12) a lista única está em logs/ESMERIL-V2/LISTA.md. (A) recomendado: os itens 1, 2 e 3, nesta ordem, cada um com contrato próprio e na vaga que sobrar; (B) outros números da lista; (C) nenhum agora.
+
 AVISO AO RONALD (04:57 29/12), ESMERIL-V2-DISPARO-2912-0330, item (2), a lista única: 7 eixos lidos, 168 achados juntos em 24 itens, do mais grave ao menos grave, cada um com dona e ganho, em logs/ESMERIL-V2/LISTA.md. O aplicativo (Kotlin) fica "não lido": o código não está neste repositório. Nada foi consertado nem instalado; item vira fatia só com a sua palavra. Os três que recomendo primeiro, todos sem dona e fora do cálculo:
 (1) a cópia do banco mora na mesma máquina do banco, e os 8,9 GB de fotos, atestados e holerites não têm cópia nenhuma; (2) oito bibliotecas no ar têm falha pública conhecida e versão corrigida; (3) qualquer conta de gestão abre qualquer atestado, foto ou PDF se souber o endereço.
 
@@ -28184,3 +28186,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:57 ESMERIL-V2: primeiro passo entregue, a lista única em logs/ESMERIL-V2/LISTA.md e no AVISO das 04:57; conferido na máquina: um cliente só no ar, nenhum cadastro global repetido, 29 links de holerite no log de acesso, versões das bibliotecas atingidas
 - 04:58 colhido AUSENCIA-UMA-VIGENTE verif_7/r.rc (04:57 rc=0): Codex leu a versão reduzida, sem bloqueio e 4 itens de fila; segue para a junção sobre o comboio c33, suíte e leitura final
 - 04:58 colhido FOLHA-GESTAO-ETAPA-3 verif_menu/r.rc (04:57 rc=0): Codex leu a troca do menu, sem bloqueio e 3 itens de fila; falta a comparação em produção, que só existe com a Folha no ar
+- 05:09 colhido ESCOPO-POR-BASE volta_c33/r.rc (05:08 rc=0): comboio c33 com 23.073 testes verdes na árvore de cima; falta só a bateria de selos, que larga às 09:20
+- 05:09 colhido GESTAO-DE-CAMPO-CELULAR verif_1/r.rc (04:59 rc=0): tela Postos lida pelo Codex, sem bloqueio e 3 itens de fila
+- 05:09 c34 montado sobre o c33: falta com abono (6cdf1cf1e), folga no Resolver (6a51e45c4) e botão ADMIN (34c9b675e); o import novo de dia_decidido.py subiu ao topo do módulo, senão a bateria de selos derrubava
