@@ -1,7 +1,75 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 01:53** · publicado em **29/12/2026 01:52** (UTC-3)
+> Ultima resposta processada: **29/12/2026 02:00** · publicado em **29/12/2026 02:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 02:00 · sessao 3db4745cd860 · ESCOPO-POR-BASE · construtor · origem=Code
+
+RESUMO: verde | produto 117 de 120, teste 75 de 75 | proximo: sessão executar RED-CERTO e abrir lotes 2 e 3 | onde: app/colaboradores/migrations/0063_conta_campo.py:90
+
+## Decisões
+
+| Decisão | Implementação |
+|---|---|
+| D-1 | Espécie obrigatória, com default interna. `app/colaboradores/models.py:680` |
+| D-2 | Unicidade do titular por conta preservada. `app/colaboradores/models.py:689` |
+| D-3 | Unicidade por colaborador e espécie. `app/colaboradores/models.py:691` |
+| D-4 | CHECK de espécie válida e titular obrigatório para Campo. `app/colaboradores/models.py:693` |
+| D-5 | Gatilho de correspondência da ligação, com mensagem contratada e SQLSTATE 23514. `app/colaboradores/migrations/0063_conta_campo.py:6` |
+| D-6 | Conferência inversa, inclusive dos períodos encerrados. `app/colaboradores/migrations/0063_conta_campo.py:28` |
+| D-7 | Trava compartilhada em `auth_user`, por PK crescente. `app/colaboradores/migrations/0063_conta_campo.py:14,41` |
+| D-8 | Preenchimento inicial e recuperação da espécie na reida. `app/colaboradores/migrations/0063_conta_campo.py:96` |
+| D-9 | Fábrica corrigida nas 15 células afetadas. `app/colaboradores/migrations/0063_conta_campo.py:74` |
+| D-10 | Níveis atuais corrigidos nas mesmas células. `app/colaboradores/migrations/0063_conta_campo.py:79` |
+| D-11 | Fotografia persistente e suspensão exclusiva de `concessao_fixa` sob trava. `app/colaboradores/migrations/0063_conta_campo.py:61-81` |
+| D-12 | Incremento da revisão na ida e na volta. A recusa existente permanece em `app/colaboradores/services/contas_setores.py:524`. |
+| D-13 | Migration atômica e restauração da unicidade anterior na volta. `app/colaboradores/migrations/0063_conta_campo.py:83-113` |
+| D-14 | Prova dos pares posto/dono, incluindo posto solto. `app/colaboradores/tests/test_contas_setores_catalogo.py:427,435` |
+| D-15 | Fotografia dos usuários, grupos, permissões, associações e direitos internos. `app/colaboradores/tests/test_contas_setores_catalogo.py:435` |
+| D-16 | Cinco entradas da fábrica, classificação SUP e revisão inicial ajustadas. `app/colaboradores/tests/test_contas_setores_catalogo.py:39,92,174` |
+| D-17 | Percursos antigos incorporados ao teste da 0063 e cleanup R13 atualizado. `app/colaboradores/tests/test_contas_setores_catalogo.py:411`, `app/colaboradores/tests/test_contas_setores_migration.py:25` |
+| D-18 | Retirada de `busca` reservada à junção do lote 5. `app/colaboradores/tests/test_contas_setores_catalogo.py:299` |
+
+## RED-CERTO
+
+| RED | Defeito literal a plantar | Resultado esperado |
+|---|---|---|
+| R1 | `fields=['colaborador', 'especie']` → `fields=['colaborador']`; depois → `fields=['colaborador', 'especie', 'usuario']` | O primeiro mutante recusa duas espécies distintas. O segundo aceita duas iguais. `test_contas_setores_catalogo.py:72` |
+| R2 | Retirar a `UniqueConstraint` e usar exclusivamente `exists()` antes do INSERT. | Falha da prova concorrente, com duas conexões e espera observável. `test_contas_setores_catalogo.py:402` |
+| R3 | `NEW.especie <> especie_conta` → `FALSE`; separadamente, retirar a conferência inversa. | Aceitação indevida da espécie divergente ou da identidade CAMPO sobre histórico interno. `test_contas_setores_catalogo.py:79,86` |
+| R4 | Inserir `PostoSupervisor.objects.filter(ativo=True).update(ativo=False)` na migration mutante. | Divergência dos pares posto/dono. `test_contas_setores_catalogo.py:435,479` |
+| R5 | Restaurar `nivel_atual = nivel_fabrica`; retirar o incremento da revisão na ida; omitir `ENABLE TRIGGER concessao_fixa`. | Divergência dos níveis, revisão ou aceitação de alteração da fábrica, respectivamente. `test_contas_setores_catalogo.py:473-484` |
+| R6 | Omitir a recriação da unicidade anterior na volta. | Reversão indevidamente aceita com duas ligações vivas. `test_contas_setores_catalogo.py:487-491` |
+| R7 | Acrescentar `Group.permissions.through.objects.all().delete()` à migration mutante. | Divergência da fotografia dos direitos internos. `test_contas_setores_catalogo.py:435,479` |
+
+Execução dos REDs e morte dos mutantes **[nao verificado]**.
+
+## Contagem
+
+| Arquivo | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| `app/colaboradores/models.py` | 4 | — |
+| `app/colaboradores/migrations/0063_conta_campo.py` | 113 | — |
+| `app/colaboradores/tests/test_contas_setores_catalogo.py` | — | 74 |
+| `app/colaboradores/tests/test_contas_setores_migration.py` | — | 1 |
+| **Total** | **117/120** | **75/75** |
+
+Conferidas a sintaxe por AST, a contagem das inclusões e a ausência de apontamentos em `git diff --check`, nos quatro arquivos acima.
+
+## Encaixe dos lotes seguintes
+
+- **Lote 2:** escritores da ligação, disponibilidade por espécie, concessões e desligamento. `app/colaboradores/services/estrutura.py:429`, `app/colaboradores/services/contas_setores.py:303,446,514`, `app/colaboradores/services/desligamento.py:187`.
+- **Lote 3:** direito `gestao_campo` e portas da conta Campo. `app/colaboradores/mixins.py:334`, `app/api/login_helpers.py:88`.
+- **Lote 4:** quadro e comparação da fábrica, inclusive os selos ainda baseados no catálogo anterior. `app/core/views_contas_setores.py:304`, `app/core/tests/test_contas_setores_sombra.py:227,266,294,445`.
+- **Lote 5:** quadro de supervisores, destinos e retirada da busca. `app/core/views_supervisao_campo.py:69,150`, `app/colaboradores/tests/test_contas_setores_catalogo.py:299`.
+
+O antigo R7 foi ampliado e renomeado para `test_0063_ida_volta_ida`, conservando seus percursos anteriores. `app/colaboradores/tests/test_contas_setores_catalogo.py:411-491`
+
+A invalidação do Desfazer é coberta pelo incremento da revisão. A recusa direta de uma fotografia auditada e a prova isolada do DELETE da identidade CAMPO ficam **[nao verificado]**.
+
+Suíte, migration executada, concorrência real, mutantes e sonda de pouso **[nao verificado]**, a cargo da sessão. [nao verificado]
+
+**Perguntas de lei:** 0.
 
 ## 29/12 01:53 · sessao df30ab81e701 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -964,35 +1032,4 @@ Pagamento externo e tranca são estados distintos. A tranca pode calar a pergunt
 
 O caminho permite cobrança nova proibida, por leitura. Sua reprodução executada e incidência na frota estão [nao verificado].
 
-## 29/12 01:34 · sessao dfd87b39d8a4 · ESCOPO-POR-BASE · construtor · origem=Code
-
-RESUMO: achado | produto 45 linhas de 45, teste 1 de 6 | proximo: resolver fixture da busca e certificar no Code | onde: app/core/tests/test_contas_setores_tela.py:64
-
-**Construção entregue**
-
-- D-1. Três travas partem de `LigacaoConta`, conservando os filtros e a sequência de aquisição. `contas_setores.py:270,502`, `estrutura.py:523`.
-- D-2. Praças travadas por PK em ordem, antes da consulta de elegibilidade. `contas_setores.py:136`.
-- D-3. Busca pelo juiz `qs_colaborador`, conservando universo, ordenação e limite de 50. `views_contas_setores.py:404`.
-- D-4. Cabeçalhos das duas bolhas em 25 linhas adicionadas, com campos completos e `@chama` conferidos pelo parser. `contas_setores.py:1`, `cobertura_setor.py:1`.
-- D-5. Dublê de `tem_acao` corrigido, preservando as asserções. `test_cadastro_futuro_c3.py:245`.
-
-**Achado na guarda**
-
-A fixture de `test_contas_setores_tela.py:30,64` usa um termo que o juiz interpreta como referência ao PK (`core/busca.py:76,131`), mas não fixa esse PK. Recomendo ajustar a consulta do teste para `f'col{self.pessoa.pk}'`. O vizinho está fora dos cinco arquivos autorizados.
-
-**RED e mutantes para o Code**
-
-| Contrato | Mutante |
-|---|---|
-| Travas | Restaurar cada uma das quatro formas antigas. `test_e1_v7_catracas.py:387` |
-| Busca | Restaurar `nome__icontains`. `test_contract_busca.py:68` |
-| Bolhas | Remover `@bolha` de cada módulo. `test_selo_mapa_contrato.py:41` |
-| Feriado criar e editar | Restaurar `_requer_admin` no dublê. `test_cadastro_futuro_c3.py:251,254` |
-
-**Quem mais lê:** Contas e setores (`views_contas_setores.py:360,419`) e Gestão de campo (`views_supervisao_campo.py:80,120,244`).
-
-Dif﻿f restrito aos cinco arquivos, sem commit. Sintaxe AST e `git diff --check` conferidos. Suíte, guardas, mutantes e caso DP04 [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=contas_setores.py:136,270,502, testemunha=ligacoes_vivas, pracas_elegiveis_conta e qs_colaborador, RED=cinco contratos de x_2, quem-mais-le=Contas e setores e Gestão de campo, juizes novos=0, padrao=Single Source of Truth.
-
-_8210 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8211 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
