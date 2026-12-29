@@ -27920,3 +27920,13 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:13 PILHA fatia 2 junta sobre a árvore de H4, Folha e Data em c27c85f64: a Folha nova em colunas cai quando a conta da pessoa está na fila. DESPACHO PILHA-DA-BATIDA-RECALCULO-INLINE: encaixe de 30 linhas -> Codex construtor (construtor_j34) | prova e suíte -> sessão
 - 01:14 DESPACHO CAMPO-CONTA-PROPRIA-2912-0030: os cinco pedidos do construtor -> Codex leitura (pedido_campo) | commits e junções -> sessão
 - 01:17 colhido GESTAO-DE-CAMPO-CELULAR construtor_1/r.md.rc (01:16 rc=1): a chamada das 00:58, sobre a árvore no ar, trabalhou até o fim e deixou a tela Postos em rascunho (7 arquivos); vira ponto de partida do construtor armado, que abre sobre a T2
+- 01:18 colhido GESTAO-DE-CAMPO-CELULAR construtor_1 (01:16): tela Postos em d0076aa1c (refs/rescaldo/campo-postos-1), 92 linhas que entram e 98 que saem; prova do código certo em r_1; junta-se sobre a conta de campo antes de pousar. A vaga das contas fica livre para a conta de campo, e a tela Pessoa vem depois
+- 01:22 colhido ESCOPO-POR-BASE volta_c30/r.rc (01:20 rc=1): 23.095 testes, 5 caem, todos contrato de forma: cabeçalho de dois módulos, uma busca escrita à mão, travas que o varredor não reconhece e um dublê antigo; nenhum erro de comportamento
+- 01:22 superado ESCOPO-POR-BASE verif_c30_senha/r.rc (01:20 rc=75): a suíte não fechou; a leitura refaz na árvore nova
+- 01:22 superado ESCOPO-POR-BASE verif_c30_miolo/r.rc (01:20 rc=75): a suíte não fechou; a leitura refaz na árvore nova
+- 01:22 superado ESCOPO-POR-BASE verif_c30_tela/r.rc (01:20 rc=75): a suíte não fechou; a leitura refaz na árvore nova
+- 01:22 superado ESCOPO-POR-BASE c30/host/r.rc (01:20 rc=2): espera a árvore nova
+- 01:22 superado ESCOPO-POR-BASE c30/pouso/r.rc (01:20 rc=2): nada subiu
+- 01:22 DESPACHO ESCOPO-POR-BASE: acerto dos cinco contratos -> Codex construtor (construtor_c30c), primeiro da fila | junção nas peças, prova e suíte -> sessão
+- 01:22 colhido DIA-DA-BATIDA-JUIZ-UNICO r_h4/r.rc (01:20 rc=0): cobrança da virada com a cerca, 253 testes verdes e os 5 defeitos pegos em 869794e56
+- 01:22 Comboio refeito (COMBOIO-PELA-REGRA-2812-1016): senha, miolo, tela, releitura, cobrança da virada, Folha e campo de data numa árvore só, uma suíte e uma bateria; monta assim que o construtor_c30c entregar
