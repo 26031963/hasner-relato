@@ -1,7 +1,181 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 07:54** · publicado em **29/12/2026 07:54** (UTC-3)
+> Ultima resposta processada: **29/12/2026 07:59** · publicado em **29/12/2026 07:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 07:59 · sessao b44639738919 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
+
+RESUMO: verde | fila 0 | mesma classe nao | commit f7324faa7f3c1de1e3de9eb2b97f32a4cd7efde5 | proximo: segundo passo | onde: app/ponto/services/conta_pendente.py:20
+
+1. **Bloqueio de x_4 fechado.** O módulo antigo satisfaz o novo import. A resolução de `obrigacoes_excepcionais` ficou dentro das funções ainda sem chamador ativo. Espelho e cartão passam pelo import. `app/ponto/services/conta_pendente.py:20,53,110`.
+2. Nenhum outro nome novo exigido no topo dos arquivos do passo. Nenhum ciclo ou carregamento antecipado de modelo introduzido. `app/ponto/registro_batida.py:1-3`, `app/ponto/services/espelho.py:12`, `app/relatorios/cartao_pela_celula.py:21`.
+3. Cabeçalho completo, incluindo as duas dependências antes omitidas. Juiz registrado conforme o corte, com função existente. `app/ponto/services/conta_pendente.py:7-16,86`, `app/core/juizes.py:330`, `app/docs/CORTES.md:2286`.
+4. **Folga:** nenhuma incompatibilidade nas interfaces lidas identificada. O clique pode alterar ausência e célula pelas portas existentes. `app/ponto/services/veredito_celula.py:654-657,248`, `app/ponto/turnos.py:3216`.
+
+**LACO — mesma classe: não.**
+
+- x_4: «ImportError» por incompatibilidade entre versões durante o pouso. `app/ponto/services/conta_pendente.py:18` (versão anterior).
+- x_5: «placar omite esse resultado» (`bin/placar_code.sh:330-332`) e «grava a tranca com uma conta aberta» (`app/ponto/services/fechamento.py:1834-1844`, versão anterior). Classes distintas, respectivamente omissão de indicador e concorrência.
+
+Identidade Git, comparação independente com o pai, execução dos cliques, produção, suíte e bateria [nao verificado]. [nao verificado]
+
+## 29/12 07:58 · sessao e68e1bb39384 · SENHA-ERRADA-MEDE-O-LIMITE · leitura · origem=Code
+
+RESUMO: verde | origens 41 | recusas 174 | maior origem num dia 29 | teto 450/550/2 | recomendacao: Medir contas antes de bloquear | onde: app/api/login_helpers.py:130
+
+## MEDIDA
+
+Dia | Site recusou/entrou/403 | App recusou/entrou | Origens recusadas | Máximo | >5/>10/>20 | Fonte
+---|---:|---:|---:|---:|---:|---
+22/12 | 2/58/4 | 26/13 | 7 | 9 | 3/0/0 | x_3:4
+23/12 | 2/52/0 | 2/8 | 3 | 2 | 0/0/0 | x_3:124
+24/12 | 8/44/2 | 51/12 | 18 | 15 | 3/1/0 | x_3:191
+25/12 | 1/36/4 | 16/3 | 4 | 10 | 1/0/0 | x_3:318
+26/12 | 5/41/1 | 24/16 | 9 | 6 | 2/0/0 | x_3:378
+27/12 | 1/33/0 | 1/5 | 2 | 1 | 0/0/0 | x_3:465
+28/12 | 14/56/0 | 20/6 | 3 | 29 | 1/1/1 | x_3:505
+29/12 | 1/29/0 | 0/1 | 1 | 1 | 0/0/0 | x_3:602
+
+- Total de 629 pedidos, 266 origens, 413 entradas, 174 recusas, 11 formulários vencidos. Trocas separadas: 12 concluídas e 19 recusadas. x_3:4–632.
+- Das 41 origens recusadas, 9 passaram de 5, duas de 10 e uma de 20 no mesmo dia. São 10, 2 e 1 pares origem-dia, respectivamente. x_3:4–632.
+- Rajadas dentro de uma hora: 13 recusas em 24/12, 10 em 25/12 e 12 em 28/12. Minutos exatos [nao medido]. x_3:191–601.
+- Rede compartilhada: máximo de 10 pessoas identificadas no mesmo dia. Sete origens tiveram mais de uma pessoa, em 18 pares origem-dia. x_3:4–632.
+- Oito pares origem-dia tiveram sucessos em hora posterior à recusa. Recusas anteriores comprovadas: 22/12: 2; 24/12: 2 e 1; 26/12: 3, 2 e 3; 27/12: 1; 28/12: 28. Outros 17 pares coincidem na mesma hora. x_3:4–601.
+- A mesma pessoa ter errado e depois entrado [nao medido]. As recusas não identificam a conta tentada. x_3:1.
+- Antes do sistema: fail2ban cobre SSH, UFW controla portas e Caddy encaminha pedidos. Nenhum limite de entrada identificado. x_4:2–5; Caddyfile:7–19.
+- [nao medido] Tentativas por conta, motivo individual das recusas, pessoas nos sucessos do aplicativo, ordem dentro da hora e conteúdo das 36 linhas ilegíveis. x_3:1–3.
+
+## CONTRATO PROPOSTO
+
+**1. Porta única.** Site e aplicativo já chamam `autenticar_colaborador`. O limite deve morar na autenticação comum, aproveitando o escritor `core/credenciais.py` e alcançando também `/admin/`. Uma conta, um contador compartilhado no banco, entre as cascas e os processos. app/api/login_helpers.py:130; app/core/views.py:58; app/api/views_core.py:204; app/api/views.py:225; app/docs/CORTES.md:3194.
+
+**Pergunta de lei:** autorizar o predicado de bloqueio temporário por conta. Essa decisão ainda precisa de dono registrado. CLAUDE.md:74–77.
+
+**2. Números propostos para medir na sombra.** Dez falhas de credencial em 60 minutos, com espera de 30 minutos após a décima. Por origem, somente alerta acima de 20 recusas diárias. x_3:191–601.
+
+- Bloqueio por origem proposto: zero origens e zero pessoas presas. Uma trava diária de 20 teria atingido um posto com 10 pessoas e impedido entradas posteriores de pelo menos quatro delas. x_3:505–601.
+- Bloqueio por conta com dez falhas: origens e pessoas afetadas [nao medido]. Há três rajadas candidatas dentro de uma hora. x_3:191–601.
+
+**3. Saída.** Decurso do prazo, troca ou redefinição da senha limpa a marca temporária. Pedidos barrados não renovam o prazo. O admin libera pela ficha existente, com direito já conferido e trilha obrigatória de autor, conta, instante e motivo. app/core/credenciais.py:91–135,295–321; app/core/views_usuarios.py:351–378; app/core/observ.py:94.
+
+**4. Medição.** Tabela própria no app `core`, por empresa e conta interna, com instante, casca, resultado e origem pseudonimizada. Identificador desconhecido recebe HMAC secreto. Retenção proposta de 30 dias. Excluir CSRF, troca de senha, renovação de token e recusas de situação cadastral do contador. app/config/settings/saas.py:83; app/api/login_helpers.py:130–175.
+
+A trilha atual de sucesso e troca usa `username` na descrição. Substituir por identificador interno nas portas tocadas e provar ausência de valores sensíveis nos registros. app/core/views.py:73–74; app/core/credenciais.py:315–318.
+
+**5. Tela e aplicativo.** Site mantém HTTP 200 e apresenta mensagem e dica. Aplicativo recebe HTTP 401, `erro_codigo`, `erro_msg`, `erro_dica` e `erro`. Mensagem proposta: “Muitas tentativas. Aguarde 30 minutos ou procure a administração.” app/templates/login.html:122–126; app/api/views_core.py:197–212.
+
+O contrato do aplicativo manda apresentar mensagem e dica. O comportamento do aplicativo instalado diante dessa resposta [nao verificado]. Exigir prova nas versões atuais de Android e iPhone. app/docs/HANDOFF.md:49.
+
+**6. Ninguém que entra hoje deixa de entrar.** x_1:8,13.
+
+- Fatia 1, medição sem recusa nova. Testar alternância entre cascas, aliases da mesma conta, empresas distintas, simultaneidade, exclusões e sigilo. Teto 180 linhas de produto, 250 de teste, uma volta. app/api/login_helpers.py:130; app/docs/CORTES.md:3194.
+- Fatia 2, limite e liberação, após novo aval. Testar expiração, troca, liberação com trilha, permissão, `/admin/`, ausência de recusa indevida e aplicativo atual. Teto 270 linhas de produto, 300 de teste, uma volta. app/core/credenciais.py:295; app/core/views_usuarios.py:351.
+- Seguram o pouso: sucesso que seria barrado na sombra, contador dividido, bloqueio permanente, vazamento, trilha ausente ou aplicativo sem saída compreensível. RED, defeitos plantados, suíte inteira, verificador, leitura final e smoke das duas cascas. .claude/skills/cura-e-selos/SKILL.md:16,38–57.
+
+**7. Ordem.** ESCOPO-POR-BASE primeiro. Ela altera senha, bloqueio e entrada. Refazer a conferência sobre a árvore que subir, incluindo a futura resolução dos dois identificadores. Pouso efetivo [nao verificado]. app/docs/CORTES.md:3194,3250–3261,3455–3459.
+
+**AVISO:** medir por conta antes de bloquear. A amostra prova rajadas e redes compartilhadas, mas não permite calcular quantas contas legítimas seriam presas. Construção depende de novo aval. x_1:8–13; app/docs/BACKLOG.md:2957.
+
+## 29/12 07:58 · sessao efef35577e2c · - · - · origem=Ronald (tmux)
+
+Medida de x_3, linhas 4–632: 174 recusas de entrada, 413 sucessos e 11 formulários vencidos. 41 origens recusantes distintas, 47 pares origem-dia. Maior origem-dia: 29 recusas.
+
+Dez pares origem-dia passam de 5, dois passam de 10 e um passa de 20. Três concentram pelo menos 10 recusas na mesma hora. Minutos exatos [nao medido].
+
+Há 18 pares origem-dia com múltiplas pessoas carimbadas, em 7 origens distintas. Máximo de 10 pessoas identificadas no mesmo dia. O bloqueio diário acima de 20 recusas atingiria uma origem com pelo menos quatro pessoas que entraram posteriormente.
+
+Há 25 pares origem-dia com recusas e sucessos na mesma hora ou em hora posterior. Oito têm ordem posterior demonstrável. Identidade da conta recusada [nao medido].
+
+## 29/12 07:57 · sessao 5ad25c8a8877 · PWA-FILA-OFFLINE-400 · leitura · origem=Code
+
+RESUMO: verde | pelo site 56 | iphone 46 | no risco 55 | teto 500/650/3 | recomendacao: Aprovar três fatias com RED | onde: app/docs/BACKLOG.md:2835
+
+### MEDIDA
+
+- **Pessoas por semana:** 01/12: 48; 07/12: 47; 14/12: 50; 21/12: 50; 28/12: 42 (semana parcial). Total distinto: 56. Dado raspado, linhas 4–9.
+- **iPhone:** cadastro indica 38 PWA-iOS e 1 iOS. O registro de acesso confirma 46 pessoas pelo navegador do iPhone entre 22 e 29/12, sendo 40 entre 28 e 29/12. Dado raspado, linhas 12–67; x_3:5 em diante.
+- Cadastro `app`, mas site pelo iPhone: 204, 276, 302, 468, 475, 575, 829, 873, 879, 908, 1012. Cadastro `ios`, mas navegador: 950. x_3:5 em diante.
+- Cadastro PWA-iOS, mas computador: 61, 137. O 390 usa ambos. O login web só preenche a plataforma quando vazia. app/core/views.py:63–71.
+- Aplicativo iPhone na casa inteira: zero aparelhos ativos, zero pessoas e zero batidas identificadas. Dado raspado, linha 68.
+- O servidor aceita cadastro `ios`, token WebView e assinatura ECDSA P-256. A disponibilidade efetiva do aplicativo ao colaborador é [nao verificado]. app/colaboradores/models.py:896; app/api/views.py:3019–3045; app/api/views_core.py:59–68.
+- **12 pessoas usam site e aplicativo:** 302, 392, 398, 468, 476, 549, 551, 552, 575, 950, 1012, 1057. Dado raspado, linhas 12–67.
+- **44 usam exclusivamente o site:** 39, 61, 98, 110, 112, 118, 125, 137, 151, 202, 204, 272, 274, 276, 347, 348, 360, 364, 390, 428, 444, 475, 496, 502, 570, 709, 829, 835, 838, 845, 850, 852, 873, 879, 908, 953, 978, 986, 999, 1007, 1040, 1068, 1097, 1116. Dado raspado, linhas 12–67.
+- Aparelho compartilhado: não medido. Identidade física do aparelho [nao verificado].
+- Fila offline: zero chegadas identificadas, zero atrasos de cinco minutos ou mais e zero `offline_pendente`. Dado raspado, linhas 9–67.
+- HTTP 400: zero pedidos do site observados. Um do Android, em 28/12 às 13h. HTTP 500: um do site pelo iPhone, número 1097, em 28/12 às 02h. x_3:5 em diante.
+- O registro cobre 22–29/12 e tem 36 linhas não interpretadas. Perda efetiva de batidas e desfecho do 500 [nao verificado]. x_3:2–4.
+- **Risco potencial atual: 56 − 1 desligado = 55 pessoas.** Dessas, 43 dependem exclusivamente do site e 40 têm uso exclusivo do site pelo iPhone confirmado. A fila defeituosa também expõe quem alterna canais. Dado raspado, linhas 12–67; app/static/pwa.js:107–179.
+
+### CONTRATO
+
+**1. O que acontece hoje**
+
+- Sem rede: a navegação retorna antes de guardar a página. Sem cópia, recebe `Response.error()`. A v2 ainda recarrega após cinco minutos. app/static/sw.js:29–79; app/templates/ponto/bater_ponto_v2.html:368–373.
+- Troca de pessoa: a fila não guarda o colaborador. O envio usa a sessão atual e a API grava para o colaborador autenticado. app/static/pwa.js:107–155; app/api/views_core.py:387–390, 657–669.
+- HTTP 400: apaga a pendência com aviso apenas no console. HTTP 200 também apaga sem examinar o desfecho. app/static/pwa.js:158–179.
+- HTTP 500: a v2 mostra erro e sai sem enfileirar. A tela antiga já enfileira falhas HTTP. A triagem envia formulário diretamente. app/templates/ponto/bater_ponto_v2.html:391–410; app/templates/ponto/bater_ponto.html:529–553; app/templates/ponto/triagem/apto.html:231–238.
+- Sem câmera: a triagem offline esconde o botão; a v2 impede o envio. O servidor já aceita batida PWA sem foto e sinaliza a ausência. app/templates/ponto/triagem/apto.html:242–256; app/templates/ponto/bater_ponto_v2.html:332–337; app/api/views_core.py:436–452.
+
+**2. Causa escrita da reversão**
+
+- A leitura de 12/11 nomeou a classe C1: o SW nunca guardava documentos de navegação. Defeito anterior à v6. Reversão de `d14450fff` registrada. app/docs/RELATO-ARQUIVO.md:46621,46629.
+- A causa específica de uma regressão exclusiva da v6 é [nao verificado]. O teste inicial deve reproduzir o clique morto e a recarga branca. app/docs/BACKLOG.md:3499.
+
+**3. Invariantes da cura**
+
+- Reaproveitar IndexedDB. Guardar identidade de origem, instante do toque, tipo, foto opcional e GPS. Conferir identidade também no servidor. Pendência antiga sem dono comprovado permanece para identificação segura. app/static/pwa.js:107–155; app/api/views_core.py:387–390.
+- Manter a marca diante de 400, 5xx, troca de sessão ou resposta inconclusiva. Mostrar o desfecho e garantir reenvio sem duplicação. app/static/pwa.js:158–179; app/ponto/registro_batida.py:188–205.
+- Sem câmera, guardar a marca com foto ausente. Escrita exclusivamente pela porta existente. CLAUDE.md:124–125.
+
+**4. Três fatias — teto proposto de 500 linhas de produto, 650 de teste e 3 voltas** [nao verificado]
+
+- **F1 — RED primeiro e identidade (160/230/1):** navegador real, HTTP real, `sw.js` e `pwa.js` reais. Abrir com rede, cortar, tocar e recarregar. Reproduzir troca de conta A→B, fila antiga sem dono e envio duplicado. app/core/tests/test_sw_offline_fallback.py:11–14,79–97; app/static/pwa.js:107–179; app/api/views_core.py:387.
+- **F2 — Casca offline (200/220/1):** guardar casca neutra, sem HTML pessoal, alcançar a tela v2 e impedir recarga destrutiva. Testar vazamento entre contas, cache antigo e atualização do SW. app/static/sw.js:10–85; app/templates/ponto/bater_ponto_v2.html:368–373; app/docs/PROMPTS.md:1876.
+- **F3 — Desfecho e câmera (140/200/1):** testar 400 retido e visível, 500 antes e depois da escrita, reconexão repetida, câmera recusada, ausente ou sem resposta. app/static/pwa.js:158–179; app/templates/ponto/bater_ponto_v2.html:332–425; app/templates/ponto/triagem/apto.html:242–282.
+- Pouso conjunto após RED, defeitos plantados, GREEN, suite inteira, verificação Codex, leitura final e clique nas duas cascas, incluindo iPhone em modo avião. Classe A. app/docs/CORTES.md:785–787; app/docs/LEIS.md:101.
+- Preservar aparência e posição do botão, código do aplicativo e porta única de escrita. app/templates/core/dashboard_colaborador_v2.html:30–39; CLAUDE.md:124–125; x_1_aval.txt, item 5 e Proibido.
+
+**5. Desligamento**
+
+Preparar chave reversível para desativar a nova casca offline, servir versão compatível do SW e preservar IndexedDB e a proteção de autoria. Reversão ensaiada antes do pouso, com deploy e smoke. O aparelho isolado receberá a mudança ao reconectar. app/core/views.py:544–586; app/docs/RELATO-ARQUIVO.md:46629.
+
+**Motivo da recomendação:** 43 pessoas dependem do site, sem alternativa de uso demonstrada no período. Há falhas concretas de perda silenciosa e um 500 observado. Dado raspado, linhas 12–67; app/static/pwa.js:166–179.
+
+## 29/12 07:56 · sessao b354a685171f · - · - · origem=Ronald (tmux)
+
+- O maior posto teve 10 pessoas identificadas em 28/12. Sete origens diferentes tiveram mais de uma pessoa no mesmo dia, somando 18 pares origem-dia. Sucessos do aplicativo sem carimbo ficam fora da contagem. Fonte: x_3.
+- Oito pares origem-dia tiveram sucesso em hora posterior à recusa. Outros 17 coincidiram na mesma hora, sem ordem demonstrável. Identidade da conta recusada [nao medido]. Fonte: x_3.
+- A origem com 29 recusas em 28/12 teve sete entradas de quatro pessoas após as 13h. Um limite diário de 20 prenderia essas quatro pessoas e possivelmente uma quinta. Fonte: x_3.
+- Site apresenta mensagem e dica, HTTP 200. app/core/views.py:77-81; app/templates/login.html:122-126.
+- Aplicativo deve receber 401 com `erro_codigo`, `erro_msg`, `erro_dica` e `erro`, conforme app/api/views_core.py:197-211 e app/api/views.py:217-231. O tratamento efetivo pelo aplicativo atual [nao verificado]. O precedente Android com 403 mostrava credenciais inválidas. app/api/tests/test_api_login.py:98-102.
+- A trilha atual de sucesso registra o identificador de login na descrição. Substituir por identificação interna e descrição neutra no futuro contrato. app/core/views.py:73-74.
+
+## 29/12 07:55 · sessao bd6492ed4c6b · - · - · origem=Ronald (tmux)
+
+- Porta já compartilhada pelas duas cascas: `autenticar_colaborador`, em app/api/login_helpers.py:130-147. Consumidores em app/core/views.py:55-58, app/api/views.py:222-232 e app/api/views_core.py:202-212.
+- O `/admin/` tem autenticação própria. O corte manda unificar as três portas na resolução dos dois identificadores da conta. app/docs/CORTES.md:3194.
+- Limite temporal por conta é decisão nova. Proponho corte para um único predicado na autenticação e aproveitamento do escritor de credenciais. app/core/credenciais.py:57-95.
+- Limite compartilhado entre processos exige estado compartilhado. O limitador de PDF existente usa memória por processo. app/chamados/views.py:1285-1313.
+- Troca e redefinição limpam o contador temporal pelo escritor existente. Permissão administrativa existente, `gerir_usuarios`, com trilha obrigatória por `evento(estrito=True)`. app/core/credenciais.py:99-135,252-261,295-321; app/core/views_usuarios.py:30-31; app/core/observ.py:94-110.
+- Registrar PK ou HMAC secreto do identificador desconhecido, hora, resultado e casca. Retenção proposta de 30 dias. Nunca interpolar username na trilha nova, pois pode conter documento. app/core/identifiers.py:81-94; app/core/views.py:73; app/core/credenciais.py:315-318.
+- Caddy apenas encaminha as duas cascas. Caddyfile:7-19. O anexo x_4 confirma ausência de limitador de entrada anterior ao sistema.
+- ESCOPO-POR-BASE primeiro, incluindo conferência sobre a árvore que efetivamente subiu. app/docs/CORTES.md:3250-3254,3261,3455-3459. Pouso efetivo [nao verificado].
+
+## 29/12 07:55 · sessao e9c6e478ae52 · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
+
+Diff entregue em `app/core/tests/test_gestao_campo.py:496`.
+
+**Teto cumprido: 210/210 linhas somadas.** Nesta volta, 37 inserções e 37 remoções, preservando as conferências anteriores.
+
+RED esperado:
+
+- **m1:** incluir `parcial` entre os descobertos faz cair a conferência em `app/core/tests/test_gestao_campo.py:540`.
+- **m6:** retirar o recorte da Resolver faz cair a conferência dos argumentos em `app/core/tests/test_gestao_campo.py:559`.
+- **m7:** retirar os filtros do painel faz cair a conferência das pessoas retornadas em `app/core/tests/test_gestao_campo.py:532`.
+
+**Ressalva do m1:** o painel normaliza `parcial` em `coberto` (`app/core/services/painel_op.py:260`). O teste confere a cobertura real e depois exercita o rótulo devolvido pelo juiz na fronteira da tela.
+
+Suite, compilação e execução dos mutantes [não verificado], conforme D-4. [nao verificado]
 
 ## 29/12 07:54 · sessao aadaa5f89984 · ESMERIL-V2 · leitura · origem=Code
 
@@ -513,250 +687,4 @@ Sim. A seleção restringe o conjunto aprovado, mas `_pulados` considera somente
 
 A dona técnica é a porta de aprovação do Fechamento Mensal, em `app/ponto/views.py:1394`. Obra específica já registrada para esse defeito [nao verificado].
 
-## 29/12 07:13 · sessao 1cc64d6674cc · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: achado | bloqueia 1 | fila 4 | commit b76617d9137cc888309b148427c7736ea510ffc3 | proximo: fechar acesso por sessão anterior à migration | onde: app/core/middleware.py:13
-
-**1. Miolo — encaixe correto.** As diferenças de x_2 preservam o comportamento do produto. Mudam importações, numeração, dependências e referências dos testes. O mapa conserva os dois lados. `app/colaboradores/services/estrutura.py:11-23`, `app/core/tests/test_medida_turno_do_par.py:362-365`.
-
-**2. Migrations — ordem compatível.**
-
-- Colaboradores segue 0059 → 0060 → 0061 → 0062 → 0063, sem bifurcação nova. `app/colaboradores/migrations/0060_empresa_data_inicio_rescisao.py:5`, `0061_contas_e_setores.py:171`, `0062_nome_reservado_conta.py:8`, `0063_conta_praca.py:6`.
-- Core 0019 e folha 0015 dependem dos respectivos antecessores e de colaboradores 0059. Ponto 0083 depende de 0082. `app/core/migrations/0019_troca_obrigatoria_da_conta.py:42-45`, `app/folha/migrations/0015_rescisao_e_quem_saiu_no_mensal.py:74-78`, `app/ponto/migrations/0083_tipo_ausencia_botao_no_resolver_dia.py:5`.
-- As dependências permitem a ordem proposta. Aplicação isolada de cada peça em banco [nao verificado].
-
-**3. Cruzamentos — os dois lados estão presentes.**
-
-- `app/colaboradores/views.py:29-30,637-655,1625-1627,2307-2311` — reserva de nomes, configuração da rescisão e botão ADMIN.
-- `app/colaboradores/services/estrutura.py:30-104,611-615` — guarda do corte da empresa, trilha da rescisão e encerramento da cobertura.
-- `app/colaboradores/models.py:47,752-790` — data da rescisão e cadastro das contas.
-- `app/core/urls.py:46-57` — endereços das contas e da gestão de campo.
-- `app/core/juizes.py:767-768` e `app/docs/MAPA.md:244-245` — juiz do Resolver dia e juiz da oferta do abono.
-- `app/core/portas.py:474-481,536-537` — escritores das contas, senha e rescisão.
-- `app/core/configuracao_efeito.py:132,218-219` e `app/core/tests/test_contract_configuracao_nao_mente.py:253-259` — ambos os campos declarados, contagens correspondentes.
-- `app/templates/chamados/resolver.html:40-41` e `app/templates/colaboradores/calendario_partial.html:53` — datas digitadas e carregamento do botão ADMIN.
-
-**4. Direitos — preservados antes da virada.** `tem_acao` continua lendo permissões antigas. O abono exige `regularizar_batida`, ADMIN exige `ver_saude_sistema`, e a rescisão exige `ver_folha`, `editar_folha` ou `autorizar_he`, conforme o ato. `app/colaboradores/mixins.py:316-353`, `app/ponto/views.py:3600-3605`, `app/folha/views_rescisao.py:197-216,245-253`.
-
-**5. BLOQUEIO — sessão anterior à migration.**
-
-- Caminho concreto: conta de gestão com direito à folha, senha temporária e sessão vigente anterior ao deploy. A migration 0019 semeia a obrigação de troca sem invalidar essa sessão. `app/core/migrations/0019_troca_obrigatoria_da_conta.py:15-38`.
-- O carimbo é preenchido no login. A sessão anterior pode chegar sem ele, passando pelo middleware diretamente à nova tela `/folha/rescisao/`, que aceita a permissão antiga. `app/core/signals.py:75-88`, `app/core/middleware.py:13-15`, `app/folha/urls.py:13`, `app/folha/views_rescisao.py:41-46`.
-- RED proposto: autenticar antes da semeadura, semear a marca e exigir recusa nesse endereço. Os testes atuais marcam antes de autenticar. `app/core/tests/test_senha_da_conta_de_gestao.py:85-106`.
-- Sessões efetivamente atingidas em produção e inventário completo das novas APIs [nao verificado].
-
-**6. Desligamento — sem conflito demonstrado.** Data de saída e bloqueio da conta elegível ficam no mesmo `atomic`. A rescisão rele o colaborador sob trava e distingue desligamento agendado do efetivado. `app/colaboradores/services/desligamento.py:157-199,243-246`, `app/core/credenciais.py:412-441`, `app/folha/services/rescisao_veredito.py:42-54,230-250`.
-
-**7. Data digitada.** O campo novo `data_inicio_rescisao` usa formulário com Salvar explícito e validação no servidor. Pode permanecer assim. Os filtros De e Até da Resolver usam a peça compartilhada. `app/templates/colaboradores/empresa_form.html:58-64`, `app/colaboradores/views.py:637-644`, `app/templates/chamados/resolver.html:40-41`.
-
-**Fila — 4**
-
-- Autoria da criação de cliente, dispensada pelo aval x_1. `app/core/observ.py:119`.
-- Concentração de apresentação na tela das contas. `app/core/views_contas_setores.py:262`.
-- Enter seguido imediatamente da seta do mês, conforme x_1. `app/templates/core/_data_digitada.html:1-7`.
-- Data do dia a dia da gestão de campo. `app/templates/core/partials/_painel_campo_dia.html:8-9`.
-
-Identidade Git independente, suíte inteira e ocorrência em produção [nao verificado]. [nao verificado]
-
-## 29/12 07:13 · sessao f2570377066e · - · - · origem=Ronald (tmux)
-
-- **PDF:** pypdf 7.4.2 em rebuild próprio. pdfplumber 0.11.11, pdfminer.six 20260107, Pillow 13.0.0 e pypdfium2 5.15.2 juntos, pelas dependências exatas e correções posteriores às propostas iniciais (x_2–x_4).
-- **Urgência:** PDF externo entregue pelo DP chega efetivamente aos parsers e à clonagem de páginas (`app/holerite/views.py:1719-1736`, `app/holerite/motor.py:47-53`, `94-98`, `139-143`). Exploração efetiva [nao verificado].
-- **Pillow:** uploads guardam os bytes (`app/core/views.py:1060-1074`, `app/ponto/registro_batida.py:460-476`). O QR gerado localmente chega ao ReportLab (`app/holerite/comprovante.py:82-95`, `app/core/relatorio_pdf.py:102-112`). Os caminhos até decodificadores vulneráveis de imagens externas permanecem [nao verificado].
-- **Provas:** testes reais do parser, bancada opcional, publicação simulada, maço, comunicação anexada e QR (`app/holerite/tests/test_selo_c1_parser_vivo.py:70-108`, `test_selo_carona_comunicado.py:69-86`, `test_selo_verbos.py:154-173`, `201-211`, `test_selo_comprovante.py:96-105`). Comparar na sombra os resultados do parser e o placar sem publicar (`app/holerite/motor.py:312-329`, `390-395`).
-
-## 29/12 07:13 · sessao bbe6d1860743 · - · - · origem=Ronald (tmux)
-
-- Django core 5.2.14 → 5.2.20 e mensageria 5.1.15 → 5.2.20. Corrigem as falhas registradas na série 5.2, sem antecipar Django 6.1.4, cujas notas de incompatibilidade faltam (x_2, x_3, x_4).
-- DRF 3.17.1 → 3.18.3. A .2 corrige as falhas de segurança, a .3 restaura a compatibilidade de `order_by_precedence`. Login público expõe parsing JSON e negociação `Accept` (`app/api/views.py:215-225`, `app/api/views_core.py:195-205`, `app/api/login_helpers.py:108-118`). Nenhum uso direto de `ListSerializer`, `TokenProxy` ou serializers próprios localizado. O limite agora aplicado ao JSON pode recusar cargas antes aceitas. Testes `app/api/tests/test_login_campos.py:34-58`, `test_corpo_chegou_inteiro.py:69-86`, `test_o19_ausencia_diz_por_que_falhou.py:92-100`.
-- PyJWT 2.14.0 → 2.15.1. Corrige recursão e aceita padding válido. Bearer externo chega aos dois decodes sem assinatura, já protegidos por `except Exception` (`app/api/credencial.py:228-240`, `app/core/middleware.py:187-199`). Indisponibilidade efetiva [nao verificado]. Testes `app/api/tests/test_401_diz_qual.py:39-86`, `app/core/tests/test_401_com_dono.py:46-99`, `app/api/tests/test_api_login.py:221-255`.
-- CVE-2026-132092 exige `%` em alias ou key transform, associado a `range` com cardinalidade incorreta ou `in` bilateral (x_3). O `%` fornecido à busca é valor de `contains`, com alias fixo e `pk__in` (`app/core/busca.py:139-146`). Nenhum caminho de injeção localizado. CVEs GIS 15307/124827 não encontram GeoDjango nos apps configurados (`app/config/settings/base.py:9-31`, `app/config/settings/saas.py:22-54`, `mensageria/config/settings.py:6-10`).
-- Amarras SimpleJWT atendidas pelas versões propostas (x_2). Compatibilidade declarada da versão instalada de django-tenants com versões posteriores [nao verificado]. Teste de isolamento de schemas `app/tenants/test_isolamento.py:28-63`.
-- Mensageria exige rebuild próprio. O core envia `application/json` fixo e o serviço verifica token antes do JSON (`app/core/views_ia.py:37-46`, `mensageria/nucleo/views.py:113-136`). Acesso externo direto [nao verificado]. Teste `mensageria/nucleo/tests/test_api_perguntar.py:39-91`.
-- Risco de regressão silenciosa de parser Django/DRF: o juiz de integridade do upload lê atributos internos (`app/api/corpo_recebido.py:45-77`). O teste exige respostas booleanas para corpo íntegro/truncado (`app/api/tests/test_corpo_chegou_inteiro.py:69-86`). Completar com JSON acima do teto, Accept excessivo, charset não textual e Bearer profundamente aninhado.
-
-## 29/12 07:12 · sessao 93f156379030 · - · - · origem=Ronald (tmux)
-
-- **urllib3 2.7.0 → 2.8.1.** A versão 2.8.1 acrescenta três correções altas à 2.8.0, sem remoção de API usada identificada. O cliente GLPI usa `requests` e lê respostas JSON/texto, podendo alcançar as falhas de chunk/gzip por um servidor externo. Os requisitos das falhas de proxy HTTPS e redirecionamento de baixo nível, assim como o transporte transitivo do Web Push, permanecem [nao verificado]. (x_2, x_3, x_4; `app/chamados/glpi_client.py:61-114`; `app/ponto/views.py:1982-2006`; `app/chamados/push_utils.py:40-47`).
-- **certifi 2026.7.22 → 2026.11.20 nos dois contêineres.** Correção mínima 2026.10.18, CVE-2026-144304 crítica. Saídas HTTPS para Meta, IA e FCM existem, cadeia comprometida efetivamente usada [nao verificado]. Notas da versão ausentes de x_3, quebra [nao verificado]. (`mensageria/nucleo/whatsapp.py:18,55-61`; `mensageria/nucleo/ia.py:17,79-91`; `app/chamados/fcm_utils.py:88`; x_2, x_4).
-- **Testes existentes:** GLPI offline simula `requests` (`app/chamados/tests/test_glpi_offline.py:46-129`), Web Push e FCM usam dublês (`app/chamados/tests/test_push_fcm.py:108-165,214-217`), WhatsApp simula HTTP (`mensageria/nucleo/tests/test_whatsapp_driver.py:31-38`), IA substitui a chamada externa (`mensageria/nucleo/tests/test_ia.py:33`). A suite de mensageria bloqueia transporte real (`mensageria/nucleo/runner.py:37-54`). Prova de TLS e decodificação de respostas exige integração específica.
-- **cryptography:** CVE-2026-69247 afeta PKCS#7 EnvelopedData decrypt. Uso confirmado restringe-se a Fernet/HKDF e verificação de assinaturas EC/RSA por PEM. Uso transitivo vulnerável [nao verificado]. (`app/core/crypto_fields.py:5-27`; `app/api/views.py:180-182`; `app/api/views_core.py:94-96`; x_4).
-- **aiohttp, msgpack, pyasn1 e sqlparse:** nenhum caminho direto de entrada externa aos decodificadores afetados identificado. A sonda sequer detalha CVEs do aiohttp. Alcance transitivo [nao verificado] (x_4).
-- **Amarras:** firebase-admin 7.8.0 exigiria PyJWT ≥2.15.1, cryptography ≥50.0.2, httpx ==0.28.1 e atualização de bibliotecas Google. Manter 7.4.0 limita o alcance da troca, seus requisitos completos [nao verificado] (x_2).
-
-## 29/12 07:10 · sessao 6e7a49623c2a · FOLGA-NO-RESOLVER-DIA · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 1 | commit 53c5d85ce5adb9dc291ae937fdc66ea8cc33686a | proximo: devolver ao corte | onde: app/ponto/services/ausencia.py:1316
-
-**BLOQUEIO 1 — Competência trancada sem mensal aprovado**
-
-- O juiz consulta a tranca somente quando existe TXT. Sem TXT, a F6 consulta exclusivamente o status do mensal. O Desfazer pode passar com mensal aberto e tranca vigente. `app/ponto/services/fechamento.py:2079-2111`, `app/ponto/janelas.py:105-114`.
-- Reprodução pela tela: conceder abono sobre falta, aprovar somente outro colaborador da mesma empresa pela seleção do fechamento e cancelar o abono original. A aprovação selecionada pode trancar a empresa inteira. `app/ponto/views.py:1302-1304`, `:1390-1395`, `:2498`.
-- RED: repetir `test_desfaz_com_falta_por_baixo` mantendo o mensal aberto, com a tranca vigente. A recusa esperada falharia. `app/ponto/tests/test_folga_no_resolver_dia.py:234-245`.
-
-**BLOQUEIO 2 — Corrida entre a consulta e a aprovação**
-
-- A aprovação pela tela grava o mensal sem adquirir as mesmas travas do cancelamento. Pode intercalar sua gravação entre o retorno favorável do juiz e `_decidir_no_ato`. `app/ponto/services/fechamento.py:1647-1656`, `app/ponto/views.py:1390-1395`, `app/ponto/services/ausencia.py:1316-1320`.
-- RED concorrente: pausar o cancelamento após o juiz, aprovar e trancar pela outra sessão, retomar o cancelamento e exigir preservação da ausência e da célula. `app/ponto/tests/test_folga_no_resolver_dia.py:234-245`. Execução [nao verificado].
-
-**Demais conferências**
-
-- **Guarda:** aprovação, holerite publicado e TXT na guarda são recusados antes da escrita. A F6 verifica mensal aprovado ou exportado. `app/ponto/services/fechamento.py:2078-2111`, `app/ponto/janelas.py:105-114`.
-- **Trilhas:** quando há veto, a exceção antecede as gravações e os registros do cancelamento. A recusa possui registro próprio. `app/ponto/services/ausencia.py:1314-1324`, `app/ponto/views.py:2970-2986`, `app/core/respostas.py:164-166`.
-- **Escopo:** a guarda nova alcança ausência aprovada de tipo marcado com célula justificada pelo admin, inclusive lançamento manual. Tipo não marcado ganha somente a consulta de marca, introduzida antes desta volta. Férias conservam a recusa própria. `app/ponto/services/ausencia.py:173-179`, `:1308-1318`. Cadastro efetivo em produção [nao verificado].
-- **Recusas:** individual devolve a frase pelo envelope existente. Lote devolve JSON com a primeira recusa e continua processando os demais registros. `app/ponto/views.py:2503-2517`, `:2985-2986`.
-- **Chamado e gaveta:** o chamado oferece rejeição de ausência aberta. A gaveta apresenta a recusa do Resolver e encaminha o Desfazer para Ausências. `app/chamados/services/resolver_caso.py:217-256`, `app/templates/chamados/partials/_js_resolver.html:575-579`, `app/templates/colaboradores/partials/_calendario_grade.html:156`.
-- **Sem veto:** Desfazer, refazer e preservação do outro dia continuam cobertos pelos testes existentes. `app/ponto/tests/test_folga_no_resolver_dia.py:207-264`.
-
-**Fila — 1 achado novo:** o link Desfazer abre o registro, mas o painel da ausência aprovada não oferece cancelamento próprio. O cancelamento disponível fica na barra de seleção da lista. `app/templates/ponto/ausencias.html:116-151`, `app/templates/ponto/partials/painel_ausencia.html:293-352`.
-
-Leitura estática concluída. Hash independente, execução dos REDs, pista e produção [nao verificado].
-
-## 29/12 07:10 · sessao 84c78f997ace · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
-
-Acerto entregue na cópia.
-
-- D-1. Fotografia antes da primeira medição. `app/core/tests/test_gestao_campo.py:467`
-- D-2. Comparação das medidas ao final da captura SQL. `app/core/tests/test_gestao_campo.py:476`
-
-**Diff:** 2 inserções, 2 remoções. Contagem contra `9241031b` preservada em todos os arquivos. `git diff --check` passou.
-
-**R1:** o mutante grava `viu_em` ao abrir a tela. A nova ordem deve detectar essa gravação. `app/core/views_gestao_campo.py:110`
-
-RED e verde aguardam certificação da sessão. [nao verificado] [nao verificado]
-
-## 29/12 07:10 · sessao 43d0a36db1b3 · ESMERIL-V2 · leitura · origem=Code
-
-RESUMO: verde | pastas 12 | teto 500 linhas de produto e 600 de teste, 3 voltas | sobe depois da virada | proximo: aval para construir | onde: app/core/media_protegida.py:14
-RECOMENDACAO: liberar cada arquivo somente para quem tem o direito de consultar aquele documento e alcança a pessoa a quem ele pertence, preservando o acesso do próprio colaborador. (x_1, app/colaboradores/mixins.py:238)
-
-### 1. Contrato por pasta
-
-São 12 pastas encontradas em produção, duas adicionais previstas pelo código e arquivos soltos na raiz. Os direitos abaixo são o contrato proposto. (x_2; app/ponto/models.py:942; app/chamados/services/competencia_trancada.py:47)
-
-| Pasta e quantidade (x_2) | Conteúdo, escritor e tela | Direito hoje | Módulo depois da virada (x_3) |
-|---|---|---|---|
-| `ausencias/` — 6.121 | Atestados e documentos enviados pelo DP ou colaborador. Lista de ausências, gaveta e Resolver. `app/ponto/views.py:2154`, `app/api/views.py:1830`, `app/templates/ponto/ausencias.html:172` | `ver_ausencias` | Faltas — DP, SUP |
-| `batidas/` — 151.664 | Selfies gravadas pelo registro da batida. Dashboard e ficha. `app/ponto/registro_batida.py:460`, `app/templates/colaboradores/detalhe.html:186` | `ver_inconsistencias`, escolhida sobre `ver_dashboard_gestao` por pertencer ao Ponto | Ponto — SUP, DP, GER |
-| `fotos_batidas/` — 152.567 | Segundo registro da selfie, alimentado pela API. Tela pelo campo da batida. `app/ponto/registro_batida.py:463`, `app/api/views.py:851` | Mesmo direito de `batidas/` | Ponto |
-| `colaboradores/` — 193 | Foto cadastral, gravada no cadastro e onboarding. Ficha, edição e cobertura. `app/core/views.py:1071`, `app/colaboradores/views.py:1600`, `app/ponto/views.py:3324` | `ver_cadastro`, escolhida sobre `editar_cobertura` por ser foto cadastral | Cadastro — DP, SUP, GER |
-| `chamados/` — 757 | PDF de espelho anexado ao chamado. Detalhe do chamado. `app/relatorios/services.py:92`, `app/relatorios/views.py:1078` | `ver_relatorios` com `ver_inconsistencias`, pois contém espelho de ponto. Alternativa: `gerir_chamados` | Ponto |
-| `holerites/` — 1.839 | PDF individual e original dos lotes, gravados pelo processamento da folha. Holerites e histórico. `app/holerite/motor.py:424`, `:504`, `app/templates/holerite/historico_lotes.html:32` | Individual: `ver_folha`. Original: `editar_folha`, direito já exigido no histórico (`views.py:1787`) | Folha — DP, GER vê; original exige Faz |
-| `cartoes_lote/` — 794 | Cadernos PDF e logs da geração. Tela de progresso e download. `app/relatorios/lote_espelho.py:124`, `:253`, `app/relatorios/views.py:1361` | PDF: `ver_relatorios` com `ver_inconsistencias`. Logs: Sistema | Ponto; Sistema para logs |
-| `importacoes/` — 5 | Arquivos AEJ. Importador legado e administração somente leitura. `app/ponto/models.py:205`, `app/ponto/admin.py:25` | `ver_inconsistencias`, escolhida sobre `ver_relatorios`, com alcance integral comprovado | Ponto |
-| `envios/` — 1 | Logs de envio de holerites. `app/holerite/views.py:650-676`. URL em tela [nao verificado] | `ver_saude_sistema`, escolhida sobre `editar_folha`, por serem logs operacionais | Sistema — TI, GER |
-| `lotes/` — 16 | Logs do processamento de holerites. `app/holerite/views.py:1640-1675`. URL em tela [nao verificado] | Mesmo critério de `envios/` | Sistema |
-| `porta_export/` — 44 KB | Logs da medição da exportação. `app/folha/porta_export.py:1495`. Quantidade e tela [nao verificado] | `ver_saude_sistema`, escolhida sobre `ver_folha` | Sistema |
-| `plano/` — 9 | Servida diretamente pelo Caddy. Conteúdo e escritor [nao verificado]. `Caddyfile:34-36` | Sistema, mediante origem comprovada. Acesso público depende de comprovação do conteúdo | Sistema |
-| `cartas_permuta/` — presença [nao verificado] | Documentos da permuta. `app/ponto/portas/carta_permuta.py:29`. Tela direta [nao verificado] | `ver_ausencias`, escolhida sobre `ver_escalas`, pois a decisão exige `editar_ausencias` (`:18-26`) | Faltas |
-| `competencia_trancada/` — presença [nao verificado] | Logs operacionais. `app/chamados/services/competencia_trancada.py:317`. Tela [nao verificado] | `ver_saude_sistema`, escolhida sobre `gerir_chamados` | Sistema |
-| Raiz da mídia — 12 arquivos | HTML, CSV, PDF e PNG listados no x_2. Escritor confirmado de `invariantes_chamados.html` em `app/chamados/management/commands/auditar_invariantes_chamados.py:1891` | Sistema com origem comprovada; demais recusados | Sistema |
-
-A raiz inclui `smoke_lote_faltas.pdf`, `img_test.png`, `furos_preview.html`, `prontidao_ra.html`, `invariantes_chamados.html`, `perseguicao.html`, `mapa_chamados_v1.html`, `furos_batidas_2026-07-18.csv`, `painel.html`, `evolucao.html`, `auditoria_folha_jun2026.html` e `teste_espelho.pdf`. Conteúdo efetivo [nao verificado]. (x_2)
-
-### 2. A pessoa e a autoridade
-
-O contrato exige cumulativamente conta ativa, `tem_acao`, registro pertencente ao cliente da requisição e titular dentro de `get_colaboradores_visiveis`. As autoridades existentes são `app/colaboradores/mixins.py:198-266,322-337`.
-
-- DP e demais perfis amplos alcançam todos; Supervisão alcança empresas dos seus setores; supervisor de posto alcança os postos dos quais é efetivamente dono. (`mixins.py:198-266`)
-- A conta CAMPO será um vínculo ativo, sem login próprio. O login pessoal abre Minha equipe pelos postos de que é dono. Campo fica sem os módulos Faltas, Férias, Escala e Postos, pela emenda posterior ao x_3. (`app/docs/CORTES.md:3569-3575`)
-- Portanto, ter `gestao_campo` não dá acesso aos atestados, holerites ou selfies de terceiros. Sua consulta de ausências permanece restrita aos dias. (`app/docs/CORTES.md:3530,3573`)
-
-**Identificação pelo caminho completo gravado no banco**
-
-| Campo | Caminho até o titular ou universo |
-|---|---|
-| `Ausencia.documento` | Ausência → colaborador, inclusive documento referenciado pela raiz. `app/ponto/models.py:748,782`, `app/ponto/views.py:2140` |
-| `Batida.foto` | Batida → colaborador. `app/ponto/models.py:27,83` |
-| `FotoBatida.foto` | Foto → batida → colaborador. `app/ponto/models.py:1072-1076` |
-| `Colaborador.foto` | O próprio registro cadastral. `app/colaboradores/models.py:355` |
-| `Holerite.arquivo` | Holerite → colaborador, respeitando também a empresa histórica do documento. `app/holerite/models.py:103-126` |
-| `FollowupChamado.anexo_pdf` | Followup → chamado → colaborador. `app/chamados/models.py:52,1893,1906` |
-| `CartaPermuta.documento` | Colaborador e contraparte. O mesmo arquivo pode ter duas referências. `app/ponto/models.py:938-942`, `app/ponto/services/troca_de_plantao.py:139-144` |
-| `LoteEspelho.arquivo` | Empresa e alvo. Alvo vazio significa empresa inteira, sem lista histórica congelada. `app/relatorios/models.py:98-135` |
-| `LoteHolerite.arquivo_original` | Lote possivelmente multiempresa, inclusive páginas sem identificação. `app/holerite/models.py:13-25` |
-| `ImportacaoAEJ.arquivo` | Importação → importador; titular individual e empresa ausentes do modelo. `app/ponto/models.py:205-220` |
-
-Para arquivos coletivos, exigir alcance comprovado sobre todo o conteúdo. Quando faltar a composição histórica, exigir autoridade de alcance integral no cliente. Referências múltiplas precisam ser examinadas juntas. (`app/relatorios/models.py:98-123`, `app/holerite/models.py:13-25`)
-
-### 3. O que muda hoje
-
-- Das 27 contas de equipe, 10 são superusuárias e 17 comuns. Para cada direito medido, 16 comuns possuem o direito e uma abre arquivos apesar de não possuí-lo. A proteção pelo direito beneficia imediatamente **1 de 17 comuns (5,9%)**. (x_2)
-- As outras 26 contas passam pelo requisito do direito medido. O número adicional barrado pelo alcance pessoal é [nao verificado]. (x_2)
-- Antes da virada, o valor principal está no isolamento por titular, cliente e origem do arquivo. Depois, a divisão dos módulos passa a restringir efetivamente os documentos. (x_3, x_4)
-
-### 4. Outras portas de abertura
-
-| Porta | O que confere hoje |
-|---|---|
-| Atestado por ID | `ver_ausencias`, registro e documento raiz. Falta alcance pessoal. `app/ponto/views.py:2127-2152` |
-| Holerite web | Titular ou `ver_folha`. Falta alcance do gestor. `app/holerite/views.py:1237-1251` |
-| Holerite por token | Assinatura, ID, titular atual e validade de 24 horas. Token sem schema explícito; possibilidade efetiva de colisão entre clientes [nao verificado]. `app/holerite/link_temporario.py:29-55` |
-| Foto do aplicativo | POST autenticado, batida própria. GET nativo independente [nao verificado]. `app/api/views.py:839-864`, `app/api/views_core.py:814-839` |
-| API nativa de holerite | Autenticação e holerite do próprio titular. `app/api/views.py:1197-1272` |
-| Anexo de chamado | `ver_relatorios` ou chamado do universo permitido ao titular. `app/relatorios/views.py:1078-1105` |
-| Espelho PDF, avulso e lote | `ver_relatorios`; busca pessoa ou lote sem recorte pessoal explícito. `app/relatorios/views.py:1110-1193,1360-1379` |
-| Exportações | Maço de holerites exige `ver_folha`; ZIP de atestados exige `ver_relatorios`, `ver_folha`, `ver_ausencias` e empresa selecionada. TXT/PDF da folha exige `ver_folha`. `app/holerite/views.py:917-948`, `app/relatorios/views.py:350-398`, `app/folha/views.py:664-679` |
-| Cron e jobs | Processamento do lote escolhe schema e lê o arquivo internamente. Cron de selfie verifica registros no banco. `app/holerite/management/commands/processar_lote_holerite.py:29-54,88`, `app/ponto/management/commands/marcar_foto_ausente_retro.py:60-76` |
-| Caddy | `/plano/*` aberto diretamente; a mídia protegida recebe autorização do Django. `Caddyfile:11-16,34-36` |
-
-As portas administrativas que entregam os mesmos documentos precisam compartilhar a guarda proposta. A emissão pública de comprovante de autenticidade, que confere HMAC e devolve dados da prova, conserva seu contrato. (`app/holerite/views.py:871-914`)
-
-### 5. O próprio colaborador
-
-Preservar as próprias selfies, foto cadastral, holerites no site e aplicativo, links temporários válidos e anexos de chamados autorizados. A porta `/media` já recusa os demais arquivos ao colaborador comum. (`app/core/media_protegida.py:20-43`, `app/holerite/views.py:1237-1251`, `app/api/views.py:1231-1272`, `app/relatorios/views.py:1091-1105`)
-
-### 6. Órfãos e isolamento
-
-O código registra quatro atestados órfãos medidos em outubro e admite PDFs órfãos após rollback. Existência e quantidade atuais [nao verificado]. (`app/ponto/services/ausencia.py:715-725`, `app/holerite/motor.py:405-408`)
-
-**Contrato:** recusar e registrar, inclusive para superusuário, quando faltar vínculo ou origem comprovada. Preservar o arquivo. A mídia usa raiz compartilhada; logs com nomes por ID podem colidir entre clientes. (`app/config/settings/base.py:103`, `app/config/settings/saas.py:109-112`, `app/holerite/views.py:662`)
-
-### 7. Custo
-
-Hoje, a autorização de staff acrescenta zero consultas na porta. A ficha carrega até 60 batidas e o dashboard até 30. (`app/core/media_protegida.py:14-17`, `app/colaboradores/views.py:1151-1167`, `app/core/views.py:1170-1180`)
-
-Caminho proposto: índice nos dois campos de selfie, consulta `EXISTS` pelo caminho exato com subconsulta dos titulares visíveis, mais o custo das autoridades de acesso. Uma busca de titular por foto; permissões conferidas a cada requisição. Resposta efetiva do Caddy com `private, no-store`. Quantidade total de consultas e latência [nao verificado]. (`app/ponto/models.py:83,1072-1080`, `Caddyfile:11-16`)
-
-### 8. Trilha
-
-Existe log HTTP com ator, endereço e status, com retenção configurada de sete dias. Abertura documental por gestor carece de evento próprio; o `visto_em` do holerite é do titular. (`app/gunicorn.conf.py:48-50`, `app/core/middleware.py:150-163`, `app/core/management/commands/rotacionar_access_log.py:31`, `app/holerite/views.py:1281-1303`)
-
-Nesta obra cabe o registro de recusa por vínculo ausente. A auditoria completa de leitura documental fica como outra obra, apoiada no escritor existente. (`app/core/observ.py:94-106`)
-
-### 9. Ordem
-
-Depois da virada, conforme a preservação de direitos antes dela. A espera pela competência 12 foi revogada; permanece o aval específico da virada. (`app/docs/CORTES.md:2926,3315-3321`)
-
-Senha, miolo e tela seguem no primeiro comboio disponível pelo x_1. T2 antecede a conta CAMPO e as três telas do celular. Ler as autoridades resultantes e renumerar as migrations sobre a base consolidada. (`app/docs/CORTES.md:3458-3459,3578`)
-
-Cruzamentos conhecidos são `colaboradores/mixins.py` com ESCOPO-POR-BASE, `ponto/models.py` com Cobertura e `relatorios/views.py` com a proteção do universo de chamados. A correção de autoria do `core/observ.py` vem pelo x_1. Sobreposição efetiva com cópias em construção [nao verificado]. (`app/docs/CORTES.md:2918,3065,2332`)
-
-### 10. Teto da obra
-
-Estimativa proposta de **500 linhas de produto, 600 de teste, três voltas**, ainda sem construção. [nao verificado] [nao verificado]
-
-| Fatia | Arquivos previstos | Produto/teste | [nao verificado]
-|---|---|---:|
-| 1. Titulares e direitos | `core/media_protegida.py`, `ponto/models.py`, migrations de índices, `core/tests/test_media_protegida.py` | 180/220 |
-| 2. Portas diretas e lotes | `ponto/views.py`, `holerite/views.py`, `relatorios/views.py` e testes correspondentes | 200/240 |
-| 3. Origem, órfãos e entrega | `core/media_protegida.py`, `Caddyfile` e testes de integração | 120/140 |
-
-O Caddyfile exige encaminhamento fora da faixa de escrita do construtor Codex. Pouso coordenado das fatias, após RED, defeitos plantados, suíte inteira e verificação. (`.claude/skills/codex-e-agentes/SKILL.md:35-43`, `app/docs/CORTES.md:2925`)
-
-| Caso | Defeito a plantar |
-|---|---|
-| 1. Equipe sem direito, com URL conhecida | Restaurar a liberação por `is_staff`. |
-| 2. Direito válido, titular fora do alcance | Retirar o filtro de colaboradores visíveis. |
-| 3. Cliente diferente, IDs coincidentes | Consultar fora do cliente da requisição. |
-| 4. Titular acessa seus próprios documentos | Retirar a autorização pelo titular. |
-| 5. Arquivo coletivo com uma pessoa fora do alcance | Autorizar apenas pela primeira referência. |
-| 6. Órfão ou caminho desconhecido | Liberar por prefixo ou superusuário. |
-| 7. Atestado, holerite ou anexo por porta direta | Suprimir a guarda compartilhada. |
-| 8. Permissão retirada entre duas aberturas | Reutilizar autorização anterior ou cache público. |
-
-Casos propostos para as brechas demonstradas em `app/core/media_protegida.py:14-43`, `app/ponto/views.py:2132`, `app/holerite/views.py:1244`, `app/relatorios/views.py:1091` e `Caddyfile:34-36`.
-
-Contrato entregue em leitura, conforme x_1. Nenhum arquivo alterado.
-
-_8350 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8357 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
