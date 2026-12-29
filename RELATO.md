@@ -10,7 +10,7 @@ RESPONDIDA por construtor_1d (18:50, censo fechado): PAREI: censo-PROVA-NA-MEMOR
 
 RESPONDIDA por construtor_j2 (15:52, censo fechado): PAREI: censo-CENTRAL-DE-ACAO-LISTA-F5 | espera Codex
 
-PAREI: ! CENTRAL-DE-ACAO-LISTA-F3 encerrar ou dar novo teto | espera Ronald, só esta obra -- (01:14 29/12) o que está no ar já faz quase tudo o que a F3 faria: ato feito dentro da Resolver aparece no clique seguinte. O que falta: ato feito fora dela (batida, ausência lançada em outra tela, rotina) aparece na próxima rodada do relógio, de 10 em 10 minutos, atraso que o corte da tabela pronta já aceitou. Um caso decidido fora da tela pode continuar na lista até essa rodada; a cobrança em massa confere cada caso de novo antes de sair. Juntar a F3 inteira são 787 linhas de produto, com dois jeitos de gravar o mesmo aviso. (a) encerrar a F3, ficar com o relógio de 10 minutos e deixar o aviso de fora na lista, que eu recomendo; (b) reduzir ao aviso dos atos de fora, com teto novo dado por você. Leitura em logs/CENTRAL-DE-ACAO-LISTA-F3/laco_encaixe/r.md
+PAREI: ! CENTRAL-DE-ACAO-LISTA-F3 encerrar ou dar novo teto | RESPONDIDA por AVISOS-ENCERRA-2912-0125 (01:28 29/12, corte Ronald, opção (a)) | espera Ronald, só esta obra -- (01:14 29/12) o que está no ar já faz quase tudo o que a F3 faria: ato feito dentro da Resolver aparece no clique seguinte. O que falta: ato feito fora dela (batida, ausência lançada em outra tela, rotina) aparece na próxima rodada do relógio, de 10 em 10 minutos, atraso que o corte da tabela pronta já aceitou. Um caso decidido fora da tela pode continuar na lista até essa rodada; a cobrança em massa confere cada caso de novo antes de sair. Juntar a F3 inteira são 787 linhas de produto, com dois jeitos de gravar o mesmo aviso. (a) encerrar a F3, ficar com o relógio de 10 minutos e deixar o aviso de fora na lista, que eu recomendo; (b) reduzir ao aviso dos atos de fora, com teto novo dado por você. Leitura em logs/CENTRAL-DE-ACAO-LISTA-F3/laco_encaixe/r.md
 
 AVISO AO RONALD (01:14 29/12), CAMPO-CONTA-PROPRIA-2912-0030: o contrato cabe no teto contando só as linhas que entram, 291 de 450 no produto e 385 de 550 no teste. Somando as que saem são 602 e 568, porque a Gestão de campo perde o código do + Supervisor e do Excluir. O corte não diz qual conta vale; segui a que você deu no TRES-RESPOSTAS-2712-1645 e que já valeu na T1 e na T2. Se quiser a outra, uma palavra para a obra antes do pouso. O direito gestao_campo passa a ser lido da conta de campo na hora, sem permissão gravada: ligar ou desligar a permissão à mão deixa de valer. Hoje 1 login pessoal tem esse direito à mão e perde o acesso no pouso, até ganhar a conta de campo; os 10 superusuários seguem iguais
 
@@ -19846,6 +19846,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 01:29:27 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:08d6d8a25a (495 car., na trilha privada)
+
 **29/12 01:24:15 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8dc9c08132 (917 car., na trilha privada)
 
 **29/12 01:03:28 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:14d720fe55 (49 car., na trilha privada)
@@ -27934,3 +27936,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:22 Comboio refeito (COMBOIO-PELA-REGRA-2812-1016): senha, miolo, tela, releitura, cobrança da virada, Folha e campo de data numa árvore só, uma suíte e uma bateria; monta assim que o construtor_c30c entregar
 - 01:24 colhido DATA-DIGITADA r_a2/r.rc (01:23 rc=0): campo de data provado em eaa77654f, 580 testes verdes e os 13 defeitos pegos; entra na árvore única com as contas, a cobrança e a Folha
 - 01:27 colhido AUSENCIA-UMA-VIGENTE construtor_2/r.rc (01:25 rc=0): B2 e B3 fechados, B1 fechado para o período livre inteiro na 12 em diante; resta o período que junta dias de antes e de depois; complemento da mesma volta em construtor_2b
+- 01:30 colhido DIA-DA-BATIDA-JUIZ-UNICO verif_h4/r.rc (01:29 rc=0): o ponto da volta 1 fechou; bloqueia 1 novo, a cerca cala também quem trocou da escala noturna para a diurna, com a competência entregue, e hoje é perguntado; teto de 2 voltas gasto
+- 01:30 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: LACO da causa H, mesma classe? e reduzir ou encerrar -> Codex leitura (laco_h4) | encaixe -> sessão
+- 01:30 DESPACHO CENTRAL-DE-ACAO-LISTA-F3: conferência do AVISOS-ENCERRA-2912-0125 -> Codex | fecho nos documentos -> sessão | depois do fecho, os botões da Resolver que conferem o caso na hora -> Codex leitura, atrás da DIA e da ESCOPO
+- 01:31 colhido AVISOS-ENCERRA-2912-0125 r.rc (01:30 rc=0): conferência verde, 0 divergência
+- 01:31 FECHADA CENTRAL-DE-ACAO-LISTA-F3, sem subir, pelo AVISOS-ENCERRA-2912-0125, opção (a): a cópia fica em refs/rescaldo/central-de-acao-lista-f3-encerrada-2912; o relógio da tabela segue de 10 em 10 minutos; o aviso na hora do ato feito fora da Resolver é o item (9) da CENTRAL-DE-ACAO-LISTA-DEPOIS, só registro; 0 pessoa, 0 minuto, nada muda no ar
+- 01:31 colhido ESCOPO-POR-BASE construtor_t2b/r.rc (01:30 rc=0): segunda metade dos setores entregue, com arraste, Desfazer e navegador; 525 de 580 linhas de produto e 515 de 540 de teste na T2 inteira
+- 01:32 colhido FOLGA-NO-RESOLVER-DIA r_3/r.rc (01:31 rc=1): 3.364 de 3.367 verdes; os 3 que caem são um dublê que a falta com abono já acertou depois (98cd73c24); a folga se junta de novo sobre a árvore final da falta com abono, que sobe antes dela
