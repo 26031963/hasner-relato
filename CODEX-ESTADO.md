@@ -1,7 +1,106 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 17:43** · publicado em **29/12/2026 17:48** (UTC-3)
+> Ultima resposta processada: **29/12/2026 17:53** · publicado em **29/12/2026 17:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 17:53 · sessao 6143b7b7f671 · GESTAO-DE-CAMPO-CELULAR · sonda · origem=Code
+
+RESUMO: achado | 0,9% das 08 as 18 | espera mediana 322,6 s | proximo: reconciliar apenas o alcance no Meu dia | onde: app/chamados/services/resolver_lavrado.py:30-45
+
+**1. Cobertura e espera**
+
+| Dia | 06–22 | 08–18 | Avisos |
+|---|---:|---:|---:|
+| 29/12 | 0,9% | 0,9% | 18 |
+
+Todos confirmados, nenhum sem pessoa. Primeiro aviso às 08:08. (Sonda `s_avisos.py`, dado raspado fornecido.)
+
+- Mediana de espera: **322,6 s**.
+- P95: 332,2 s.
+- Pior: 332,2 s.
+
+Outros dias e cobertura integral das janelas [nao verificado].
+
+**2. Quem confirma**
+
+O comando automático `reconstruir_lista_resolver --apply`, programado de dez em dez minutos, nos minutos 04, 14, 24, 34, 44 e 54 de cada hora. `app/config/crons.py:429-432`
+
+A confirmação ocorre após publicar a fotografia integral. `app/chamados/services/lista_resolver_lavrada.py:471-479`
+
+**3. Aberturas lentas**
+
+Estimativa de **0,9% das aberturas a 5,3 s por causa dos avisos**, supondo aberturas uniformemente distribuídas e as demais condições de leitura satisfeitas. `app/chamados/services/resolver_lavrado.py:114-136` (commit do anexo).
+
+A sonda mede tempo com aviso pendente. A frequência real das aberturas, a representatividade do dia e a incidência de outras causas de leitura ao vivo estão [nao verificado].
+
+**4. Reconciliação por equipe**
+
+Sim. A Resolver já dispõe das peças necessárias.
+
+- Calcular o alcance completo dos avisos, incluindo vínculos entre chamados e perguntas. `app/chamados/services/lista_resolver_lavrada.py:93-135`
+- Reaproveitar as linhas gravadas das pessoas não atingidas e recalcular as atingidas. `app/chamados/services/resolver_lavrado.py:30-45`
+- Aplicar o universo autorizado do supervisor antes de entregar os casos, preservando o sigilo e a leitura atual da Resolver. `app/core/views_gestao_campo.py:78-83` (anexo).
+- Preservar a leitura ao vivo quando a reconciliação for insegura. `app/chamados/services/resolver_lavrado.py:31-33`
+
+**Tamanho estimado:** uma fatia de 30–60 linhas de produto e 50–100 linhas de testes, sem migration. Cumprimento do teto de 2 s após a mudança [nao verificado]. [nao verificado]
+
+## 29/12 17:51 · sessao 2c00ed291c48 · GESTAO-DE-CAMPO-CELULAR · leitura · origem=Code
+
+RESUMO: achado | mesma classe sim | segura o pouso nao | proximo: decidir pelo encerramento da fatia | onde: app/chamados/services/resolver_lavrado.py:124
+
+### 1. Mesma classe? Sim.
+
+- Leitura anterior — “Meu dia ainda revela informação pela contagem de casos.” `x_2_leitura_anterior.md:3`
+- Leitura nova — “Aviso de chamado interno ainda pode alterar a tela do titular.” `x_1_leitura_nova.md:3`
+
+A classe é a interferência indireta do chamado interno na tela. A consequência concreta mudou. O LACO por classe se aplica. `CLAUDE.md:222-226`
+
+### 2. O fato
+
+O chamado aberto pela equipe já existe antes do aviso. A abertura pelo aplicativo não gera aviso da Resolver. `app/api/views.py:2133-2147`, `app/chamados/services/lista_resolver_lavrada.py:310-323`
+
+A transição do interno gera um aviso. Qualquer aviso pendente ou falho faz Meu dia abandonar a fotografia e ler ao vivo. `app/chamados/signals.py:440-449`, `app/chamados/services/resolver_lavrado.py:124-127`, `app/core/views_gestao_campo.py:79-83`
+
+- **(i) Conteúdo do interno:** no caminho do B1, nenhum fato do chamado interno chega à página. Os chamados próprios estão excluídos do universo nas duas leituras. `app/core/views_gestao_campo.py:79-83`
+- **(ii) Atualidade:** aparece um Pedido da equipe que já existia. A contagem passa a refletir essa leitura mais recente. `app/core/views_gestao_campo.py:93-107`, `app/templates/core/_gestao_campo_meu_dia.html:26-29`
+
+O titular consegue perceber uma atualização. Atribuí-la ao próprio chamado é impossível apenas por essa observação, pois qualquer aviso produz o mesmo efeito. `app/chamados/services/resolver_lavrado.py:124-127`
+
+### 3. O corte proíbe?
+
+A frase pertinente é “o titular ver chamado interno dele”. `app/docs/CORTES.md:3533`
+
+A letra do corte protege o conteúdo, as listas e os números relativos ao interno. O efeito de atualização global descrito pelo B1 fica fora dessa proibição literal. `app/docs/CORTES.md:3530-3533`
+
+### 4. Segura o pouso pelo PRINCIPIO? Não, por este achado. [nao verificado]
+
+Nenhuma das hipóteses foi demonstrada pelo B1. A mudança ocorre na atualidade da leitura, sem gravação ou alteração de folha. Regressão introduzida pela volta e reprodução executada permanecem [nao verificado]. `CLAUDE.md:166-172`, `app/core/views_gestao_campo.py:79-83,109-120`
+
+Na Resolver também existe atualização provocada por avisos. Entretanto, seu caminho normal reconcilia somente as pessoas alcançadas pelo aviso. Meu dia força a leitura viva integral do seu recorte. `app/chamados/views_resolver.py:324-329`, `app/chamados/services/resolver_lavrado.py:30-45,124-127`
+
+A existência desse efeito na Resolver atualmente em produção é [nao verificado].
+
+### 5. Impacto
+
+- **B1 anterior:** 71 chamados em 67 pessoas, zero supervisores atingidos pela pergunta escondida. `x_5_medida.txt:3-5`
+- **B1 atual:** um supervisor no universo medido. Quantos efetivamente experimentaram a atualização pelo aviso interno [nao verificado]. `x_5_medida.txt:3`
+- **Minutos alterados:** zero em qualquer competência, pela natureza de leitura da tela. `app/docs/CORTES.md:3526`, `app/core/views_gestao_campo.py:109-120`
+
+A redução prevista abaixo de dez pessoas, sem dinheiro exportado errado, é lista ao DP ou aviso simples. `CLAUDE.md:250-253`
+
+### 6. Saídas
+
+| Saída | Linhas de produto | Risco |
+|---|---:|---|
+| **(a) Subir como está** | 0 | Atualização global permanece. A leitura viva medida em 5,3 s excede o limite. `x_7_fatos.txt:3` |
+| **(b) Reduzir Meu dia às informações operacionais**, deixando os casos em Pessoa | Estimativa de 4 inserções e 45 remoções | Perde a fila consolidada, mas elimina a consulta responsável pela leitura de 5,3 s. Tempo resultante [nao verificado]. `app/core/views_gestao_campo.py:62-107`, `app/templates/core/_gestao_campo_meu_dia.html:23-31` |
+| **(c) Encerrar sem subir**, usando Pessoa | 0 | Perde a terceira tela. Os casos continuam disponíveis individualmente. `app/core/views_gestao_campo.py:220-246` |
+
+A opção **(b)** preserva o leitor da Resolver. Exige aprovação da redução de escopo e nova medida de tempo. `app/docs/CORTES.md:3532-3533`
+
+**Recomendo (c).** O teto está esgotado, existe uma saída pela tela Pessoa e o comboio independente já foi remontado. A lei viva favorece o encerramento nessas condições. O aval determina devolver a decisão ao seu autor. `CLAUDE.md:270-281`, `x_7_fatos.txt:4-5`, `x_6_conferencia_do_aval.md:14`
+
+Identidade Git da cópia [nao verificado]. Nenhuma suíte executada ou arquivo alterado. [nao verificado]
 
 ## 29/12 17:43 · sessao 44fe2541d46a · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
 
@@ -1184,67 +1283,4 @@ A menor cura demonstrável pelo código é reaproveitar `p['dias']`. A de maior 
 
 - Reverter isoladamente as duas transações de `1747` e `1752` permite testar a hipótese. A cura requer preservar Empresa→Colaborador nas operações que dependem da guarda financeira. Sem isso, o cartório pode adiar lavra e o mensal recusar por ordem de travas. `app/ponto/services/cartorio.py:2453-2463`, `app/ponto/services/fechamento.py:1133-1150`, `app/ponto/portas/he.py:160-176`. Segurança da reversão [não verificado].
 
-## 29/12 17:00 · sessao 551a577bbb52 · - · - · origem=Ronald (tmux)
-
-Causa principal provável, com certeza alta sobre a mudança de travas: em D, o consumidor ordinário passou a travar Empresa antes do Colaborador nas duas etapas de processamento. Isso amplia a competição para outras batidas da mesma empresa, inclusive com a chave desligada. `app/chamados/reconciliador.py:1745-1754`, `app/ponto/services/fechamento.py:2521-2545`, `app/folha/export.py:655-673`, x_4.
-
-A consulta adicional é `exists()` de `ParametroSistema`, em `app/ponto/registro_batida.py:171-187`, executada em autocommit no roteiro antes de adquirir travas de Empresa/Colaborador. É leitura simples, sem trava de linha. A consulta não explica a demora remanescente após descontá-la, conforme x_2.
-
-A correção candidata é devolver as duas etapas ordinárias à trava anterior somente de Colaborador, preservando Empresa → Colaborador nos pedidos financeiros. Isso altera o comportamento de lavras disparadas pelo consumidor, que podem adiar execução por ordem inversa. `app/ponto/services/cartorio.py:2448-2477,2510-2542`. A aceitação da correção depende de medir novamente as esperas e validar guardas financeiras. [não verificado]
-
-## 29/12 17:00 · sessao 220ce185224c · UI-RESCISAO-V2 · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | observacoes 12 | proximo: responder entrada da obra | onde: CLAUDE.md:263
-
-## DIVERGENCIA
-
-- Passo 1. O aval manda construir com “0 colabs, 0 min [...] no pouso”. A ENTRADA-DE-OBRA exige medir os afetados pela função real e restringe obras abaixo de 10 colaboradores. Falta dispensar expressamente esse portão, como em outros pedidos de produto. Correção mínima: “A pergunta (2) da ENTRADA-DE-OBRA se registra e não barra”. CLAUDE.md:255-289. [nao verificado]
-
-## OBSERVACAO
-
-**Conferência item por item**
-
-1. **(1) Formulário:** conforme. Usar `esta_desligado`; exigir data na borda da gaveta, preservando o padrão do cadastro. `app/colaboradores/services/desligamento.py:59-70`.
-2. **(2) Escritor:** conforme. Atenção à palavra “liberação”: o corte vigente determina bloqueio da conta de gestão, com exceções protegidas e mensagem. Preservar esse comportamento. `app/docs/CORTES.md:3257`.
-3. **(3) Confirmação:** conforme. Compartilhar mensagem e diálogo da casa. `hxConfirmSubmit` chama `form.submit()`, que não preserva o fluxo HTMX. A gaveta dispõe de confirmação com `issueRequest`. `app/templates/core/_dialogo.html:228-243`, `:251-262`; `app/docs/LEIS-UI.md:77-93`.
-4. **(4) Resposta:** conforme. Reutilizar `_render_posicao`, `_ler` e os motivos existentes. O link da empresa exige `editar_cadastro`. `app/folha/views_rescisao.py:76-103`, `:119-178`; `app/colaboradores/views.py:605-608`.
-5. **(5) Permissões:** conforme. Julgar separadamente `ver_folha`, `editar_cadastro` e `editar_folha`. `tem_acao` com várias ações retorna verdadeiro para qualquer uma delas. `app/colaboradores/mixins.py:334-347`.
-6. **(6) Sem TXT:** conforme. A consulta paginada já carrega empresa e participantes de rescisão em lote. `app/folha/services/rescisao.py:49-73`.
-7. **(7) Registro:** conforme. As quatro emendas são expressas; os demais itens permanecem registrados. Passo 5 conforme. `app/docs/BACKLOG.md:1545`, `:3001`, `:3077`.
-8. **Passos 2 e 3:** compatíveis com cópia isolada, mão única, RED, mutantes, volta intermediária, inteira e verificação final. Dossiê obrigatório antes do construtor. `CLAUDE.md:150-178`; `.claude/skills/fila-e-dossie/SKILL.md:34`.
-9. **Passo 4:** ordem compatível com a prioridade expressa no aval; conferir arquivos em comum e pré-requisitos antes de abrir. `.claude/skills/raias-e-pouso/SKILL.md:36-45`.
-
-**Porta de hoje — pergunta 2**
-
-10. O cadastro exige login, POST e `editar_cadastro`; desligamento é isento da trava de disputa. Busca diretamente pelo PK, enquanto a gaveta usa `get_colaboradores_visiveis`. Preservar o recorte da gaveta também no POST. `app/colaboradores/views.py:1738-1752`; `app/folha/views_rescisao.py:65-71`.
-   - A data vazia vale hoje no cadastro; data inválida, motivo vazio e futuro superior a 90 dias são recusados pelo juiz existente. `app/colaboradores/services/desligamento.py:59-103`.
-   - Compartilhar o tratamento de `ContaProtegida` e a composição da mensagem. Hoje ambos moram na view, inclusive o acréscimo de `conta_gestao`. `app/colaboradores/views.py:1501-1509`, `:1754-1761`.
-   - Usar também `resposta_acao` para preservar o registro das recusas; a função aceita HTML preparado pela view. `app/core/respostas.py:146-174`.
-
-**Duplo clique — pergunta 3**
-
-11. A efetivação relê o colaborador sob trava. O segundo POST recebe “já está desligado”. Agendamento idêntico retorna sucesso agendado sem gravar novamente. `app/colaboradores/services/desligamento.py:63-64`, `:158-177`, `:205-219`. Existe teste concorrente exigindo um único informativo. `app/colaboradores/tests/test_desligamento_liquida_fio_corrida.py:61-67`.
-
-**Afastados, férias e rótulo — perguntas 4 e 5**
-
-12. O cadastro mostra formulário para ambos, condicionado a `pode_editar_conta`. A gaveta permite buscar qualquer colaborador visível; sua lista inicial exige data de demissão. `app/templates/colaboradores/editar.html:213-282`; `app/folha/services/rescisao.py:21-34`, `:67-73`.
-   - Efetivado: `esta_desligado`, consumido por `com_estado_do_desligamento`. `app/colaboradores/services/desligamento.py:29-56`, `:106-115`.
-   - Data de início e TXT vigente: `ler_data_inicio_rescisao` e `veredito_rescisao`, utilizados pela prévia da gaveta. `app/folha/services/rescisao_veredito.py:56-57`, `:131-150`; `app/folha/views_rescisao.py:119-120`.
-   - Reaproveitar essas decisões em lote na lista, considerando o episódio da saída. “Sem TXT” não significa autorizado a gerar: há outras travas vigentes. `app/folha/services/rescisao_veredito.py:175-222`.
-
-## NAO VERIFICADO
-
-- Hash exato do quinto comboio: a cópia não possui metadados Git e o anexo mostra tratamento de várias contas onde a cópia ainda trata uma. [nao verificado]
-- Medida de afetados, dossiê concluído e situação atual da fila. [nao verificado]
-- **Teto (pergunta 6):** parece viável em 140 linhas. O maior risco é compartilhar confirmação, tratamento da resposta e permissões nos itens (2), (3) e (5). Contagem efetiva e suficiência das 320 linhas de teste [nao verificado]. [nao verificado]
-
-## 7. O que segura o pouso [nao verificado]
-
-- Desligamento sem confirmação ou após cancelar. `app/docs/LEIS-UI.md:87-93`.
-- Resultado ou trilha diferente entre cadastro e gaveta. `CLAUDE.md:26-28`.
-- Duplo clique produzindo duas gravações. `app/colaboradores/services/desligamento.py:158-177`.
-- Desligamento sem permissão ou fora do universo visível. `app/colaboradores/mixins.py:240-267`, `:334-347`.
-- TXT liberado contrariando o veredito existente. `app/docs/CORTES.md:2755-2759`.
-- Caso de origem, provas obrigatórias, teto ou rito do aval descumpridos. `CLAUDE.md:31-32`, `:46-49`, `:166-178`.
-
-_8481 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8483 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
