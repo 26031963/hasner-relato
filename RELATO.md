@@ -28407,3 +28407,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:45 Leitura final dos nomes novos da batida (peça 7 do segundo comboio): APROVADO na árvore 2e9850c3a; nada segura; duas de oito leituras prontas
 - 08:45 DESPACHO leitura final da tranca no Desfazer (peça 1 do terceiro comboio) -> opus verificador; os lançadores do terceiro comboio estão montados em ESCOPO-POR-BASE/c40, sem largar
 - 08:48 DESPACHO ESMERIL-V2 cópia do banco: refeita sobre o topo do terceiro comboio (f35be0ddb, sem conflito); a suíte inteira espera a do terceiro fechar verde e o pouso é próprio, depois do produto e antes da cópia das 04:25
+- 08:49 Leitura final da tranca no Desfazer (peça 1 do terceiro comboio): REPROVADO, classe ACHADO, árvore 08fb4dc2f: o selo do O44 lista quem pode ler a tranca e o leitor novo não foi declarado; volta única, 1 linha de teste; a suíte do terceiro comboio segue até o fim para mostrar o resto
+- 08:49 DESPACHO FOLGA-NO-RESOLVER-DIA volta única da tranca: declarar o leitor no selo do O44 -> Codex (construtor_6)
+- 08:52 colhido FOLGA-NO-RESOLVER-DIA construtor_6/r.rc (08:51 rc=0): volta única da tranca, 35c06abfc, duas linhas de teste, teto 20 de 20; prova r_9 aberta com o selo do O44 e dois defeitos plantados

@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 08:43** · publicado em **29/12/2026 08:47** (UTC-3)
+> Ultima resposta processada: **29/12/2026 08:51** · publicado em **29/12/2026 08:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 08:51 · sessao 24e5477f245a · FOLGA-NO-RESOLVER-DIA · construtor · origem=Code
+
+Correção aplicada nos dois arquivos da cópia. [nao verificado]
+
+- Leitor declarado em `PERMITIDO`, com motivo e corte, em 120 colunas. `app/chamados/tests/test_o44_tranca_nao_barra_o_toque.py:382`
+- Caso reduzido em uma linha, preservando todas as conferências. `app/ponto/tests/test_folga_no_resolver_dia.py:255`
+
+**Teto conferido pelo `git diff --numstat 4c0b29d8a -- app`**
+
+| Arquivo | Linhas somadas |
+|---|---:|
+| `ausencia.py` | 6 |
+| `test_o44_tranca_nao_barra_o_toque.py` | 1 |
+| `test_folga_no_resolver_dia.py` | 19 |
+| Total de testes | **20/20** | [nao verificado]
+
+**Mutantes para o RED**
+
+- R1: remover a entrada da linha 382. O selo deve acusar o leitor de `competencia_trancada`.
+- R2: remover a guarda de `ausencia.py:1322-1323`. O teste deve falhar pela ausência da recusa esperada. [nao verificado]
+
+Suíte, compilação e mutantes reservados à sessão. Resultados [não verificado]. [nao verificado]
 
 ## 29/12 08:43 · sessao 7f673003afc3 · ESCOPO-POR-BASE · verificador · origem=Code
 
@@ -1069,29 +1092,4 @@ RESUMO: mesma classe sim | decisao: seguir | bloqueia 0 | fila 6 | onde: scripts
 - Comprovar as três recusas previstas no corte e o aviso pelo cron existente. Há testes escritos, mas execução verde e aviso efetivo [nao verificado]. `bin/tests/test_backup_recusa_lista_vazia.sh:44-78`; `bin/cron_run.sh:27-38`.
 - RED, mutantes, bateria de host, suite inteira verde e leitura final proporcional ainda [nao verificado]. `CLAUDE.md:150-154,175-178,357-358`. [nao verificado]
 
-## 29/12 07:52 · sessao d3d9c2ded278 · ESMERIL-V2 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 3 | proximo: seguir os cinco itens, ajustando a coleta do login | onde: CLAUDE.md:326-338 [nao verificado]
-
-**DIVERGENCIA**
-
-- (1) FOLGA — Verde. Os dois bloqueios foram expressamente dispensados. `x_1_aval.txt:5,11`, `app/docs/CORTES.md:3345`.
-- (2) ARQUIVOS — Verde. A fatia permanece na obra dona das autoridades de acesso. `CLAUDE.md:273-277`. [nao verificado]
-- (3) BIBLIOTECAS — Verde. O agrupamento e a divisão entre construtores respeitam as regras. `.claude/skills/infra-operacional/SKILL.md:21`, `.claude/skills/codex-e-agentes/SKILL.md:36-44`.
-- (4) LOGIN — Verde. A correção fechou a divergência de despacho. `CLAUDE.md:326-338`. [nao verificado]
-- (5) BATIDA SEM REDE — Verde. A correção fechou a mesma divergência e respeita o limite de dez pessoas. `CLAUDE.md:264-269,326-338`. [nao verificado]
-
-**OBSERVACAO**
-
-- O1. A sonda monta `/app/logs` vazio. Para medir o login, acrescentar `--anexo` com o registro de acesso raspado na mesma chamada, deixando a contagem com o Codex. `bin/sonda_leitura.sh:203,235-240`, `bin/codex_pergunta.sh:940-952`.
-- O2. O registro de acesso guarda sete dias. A identificação histórica dos iPhones desde 01/12 depende de registros disponíveis ou de estimativa identificada. `app/core/management/commands/rotacionar_access_log.py:27-32`, `app/colaboradores/models.py:943-950`.
-- O3. Nenhuma nova divergência de autorização ou ordem foi encontrada. Os demais requisitos continuam valendo pelos contratos incorporados. `x_1_aval.txt:5-14`.
-
-**NAO VERIFICADO**
-
-- Disponibilidade efetiva dos registros, números das duas medidas e estado atual do segundo comboio. [nao verificado]
-- Registro do novo aval e do aval emendado de 06:45 na árvore viva. [nao verificado]
-
-**3, 4 e 5.** Mantidas as respostas da primeira conferência, conforme solicitado. `x_8_primeira_conferencia.md`.
-
-_8368 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8369 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
