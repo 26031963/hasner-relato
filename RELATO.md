@@ -1,6 +1,58 @@
 ESPERANDO: suíte inteira da Resolver (c47), que larga sozinha com as leituras da lista e da próxima pessoa sem bloqueio | pid=1886794 | arquivo=logs/CENTRAL-DE-ACAO-LISTA/volta_c47/r.rc
 
-PAREI: ! FOLHA-GESTAO-ETAPA-3 falta o texto do FOLHA-UM-CAMINHO-V2-2912-1632 | espera Ronald, só esta obra -- (16:36 29/12) chegaram o aval das 16:25 e o complemento do V2; o V2 em si não chegou. Conferência e construtor parados antes de largar, sem perder nada; o complemento já está no pedido. Com o V2 colado, os dois largam.
+PAREI: ! FOLHA-GESTAO-ETAPA-3 falta o texto do FOLHA-UM-CAMINHO-V2-2912-1632 | espera Ronald, só esta obra -- (16:36 29/12) chegaram o aval das 16:25 e o complemento do V2; o V2 em si não chegou. Conferência e construtor parados antes de largar, sem perder nada; os dois complementos (o de 16:36 e o de 16:46, do menu por permissão) já estão no pedido. Com o V2 colado, os dois largam.
+
+AVISO AO RONALD (16:50 29/12), CONTAS-E-SETORES-2712-1925, tabela da virada. Só leitura em produção; nada mudou em conta nenhuma, e a virada espera o seu sim. É a foto da regra de fábrica que está no ar, sem empréstimo. São 32 contas da equipe: 10 com acesso integral, 17 comuns ativas e 5 bloqueadas. Conta sem código aparece pelo número dela no sistema. Não há conta de Campo.
+
+O que muda é igual para todas as contas comuns do mesmo setor, porque hoje quase todas fazem tudo:
+
+- **Perde DP**: deixa de ter Gestão de campo, Contas da equipe e Sistema; passa a só ver Ponto, Escala, Postos, Hora extra e Reabrir período. Continua fazendo Cadastro, Faltas, Férias, Benefícios e Folha.
+- **Perde SUP**: deixa de ter Benefícios, Folha e convenção, Reabrir período, Contas da equipe e Sistema; passa a só ver Cadastro, Faltas, Férias e Gestão de campo. Continua fazendo Ponto, Escala, Postos e Hora extra.
+- **Ganha**: DP, nada. SUP ganha ver Minha equipe pela regra de hoje, e isso sai quando o quinto comboio subir, porque Minha equipe fica só no Campo.
+
+| Conta hoje | Código novo | Setor | O que perde | O que ganha |
+|---|---|---|---|---|
+| GERENCIAJULIANI | GER01 | GER | nada, acesso integral | nada |
+| JDP01 | DP01 | DP | nada, acesso integral | nada |
+| JDP02 | DP02 | DP | nada, acesso integral | nada |
+| JDP03 | DP03 | DP | Perde DP | nada |
+| JDP04 | DP04 | DP | Perde DP | nada |
+| JSP01 | SUP01 | SUP | nada, acesso integral | nada |
+| JSP02 | SUP02 | SUP | nada, acesso integral | nada |
+| JSP03 | SUP03 | SUP | Perde SUP | ver Minha equipe |
+| JSP04 | SUP04 | SUP | Perde SUP | ver Minha equipe |
+| JSP05 | SUP05 | SUP | Perde SUP | ver Minha equipe |
+| JSP06 | SUP06 | SUP | Perde SUP | ver Minha equipe |
+| JSP07 | SUP07 | SUP | Perde SUP | ver Minha equipe |
+| JSP08 | SUP08 | SUP | Perde SUP | ver Minha equipe |
+| JSP09 | SUP09 | SUP | Perde SUP | ver Minha equipe |
+| 909 | a definir | SUP, sugerido pelo nome da conta | Perde SUP | ver Minha equipe |
+| 996, 1014, 1024, 1030, 1058, 1143 | sem código | você escolhe | hoje fazem os 13 módulos do computador; perdem a lista do setor que você der | conforme o setor |
+| 911 | sem código | você escolhe | nada: hoje não tem direito nenhum | conforme o setor |
+| admin | não muda | não muda | nada, acesso integral | nada |
+| 651, 842, 845, 846 | sem código | você escolhe | nada, acesso integral | nada |
+| 650, 676, 704, 910, 942 | sem código | nenhum | nada, estão bloqueadas | nada |
+
+À parte, as 14 contas comuns de fora do DP que hoje veem E editam a folha. De onde vem: todas estão no setor Supervisão da empresa 2, o único dos quatro setores de Supervisão que tem os 32 direitos, folha inclusive; os outros três têm 22 ou 23, sem folha. Nenhuma tem o direito dado direto na conta. O uso vem do registro de acesso, que só guarda de 22 a 29/12: antes disso não dá para dizer quem abriu a tela. Para os 30 dias, vale o que a conta gravou e quando entrou.
+
+| Conta | O direito vem de | Abriu a Folha ou os holerites, 22 a 29/12 | Nos 30 dias |
+|---|---|---|---|
+| JSP03 | Supervisão da 2 e DP das 4 empresas | não | entrou, última vez 26/12 |
+| JSP04 | Supervisão da 2 e DP das empresas 1, 2 e 3 | sim, 16 vezes, em 24, 26 e 29/12 | em uso |
+| JSP05 | só Supervisão da 2 | não | nunca entrou |
+| JSP06 | Supervisão da 2 e DP da empresa 1 | não | em uso, última entrada 28/12 |
+| JSP07 | só Supervisão da 2 | não | nunca entrou |
+| JSP08 | só Supervisão da 2 | não | entrou, última vez 21/12 |
+| JSP09 | Supervisão da 2 e DP das empresas 2, 3 e 4 | sim, 1 vez, em 29/12 | em uso |
+| 909 | Supervisão da 2 e DP das 4 empresas | não | em uso, última entrada 28/12 |
+| 996 | Supervisão da 2 e DP das 4 empresas | sim, 6 vezes, em 22 e 26/12 | em uso |
+| 1014 | só Supervisão da 2 | não | não entrou; última vez 14/10 |
+| 1024 | Supervisão da 2 e DP das 4 empresas | sim, 7 vezes, em 28/12 | em uso |
+| 1030 | só Supervisão da 2 | não | não entrou; última vez 26/10 |
+| 1058 | Supervisão da 2 e DP das empresas 1, 2 e 4 | sim, 9 vezes, em 22/12 | em uso, última entrada 23/12 |
+| 1143 | Supervisão da 2 e DP das 4 empresas | sim, 24 vezes, em 22, 24, 28 e 29/12 | em uso |
+
+Na auditoria dos 30 dias, nenhuma das 14 gravou mudança na folha; a 1058 teve 4 recálculos barrados pela trava. Nenhum comando da casa procura pelo nome as contas que mudam de código; em 20 comandos o nome se digita, e eles são acertados antes da virada (pedido V1). A 651 é citada pelo nome em 4 comandos: se ganhar código, eles mudam antes. Login pessoal com direito dado direto: 1, só com Minha equipe. FALTA PARA A VIRADA: (1) o seu sim; (2) construir a virada em si, que ainda não começou, com os pedidos V1 e V2 já escritos: os comandos, os dois nomes por 90 dias e a chave de liga e desliga; (3) o setor das 8 contas comuns sem código (996, 1014, 1024, 1030, 1058, 1143, 911 e a confirmação da 909) e, se quiser que tenham código, das 4 de acesso integral. A espera pela 12/2026 já tinha caído (A-12-SAI-DO-CAMINHO-2812-1725). Medida em logs/ESCOPO-POR-BASE/tabela_virada/ (s2.txt, s3.txt e uso_folha.json).
 
 RESPONDIDA por clear_auto (16:23 29/12): PAREI: ! CLEAR | espera Ronald -- (16:21 29/12) PRONTO PARA CLEAR: retomada em logs/ESCOPO-POR-BASE/RETOMADA-2912-1345.md, a começar pela última seção (16:13), no fim do arquivo. Depois dela: volta_arq1c verde às 16:14 (falta a leitura verif_arq1d); r_arq3, volta_arq3 e verif_arq3 religados às 16:15 atrás da prova r_px1 da Resolver; volta_hl1 andando na pista 2, sem falha até 16:21. Nenhum agente vivo; tudo roda destacado e grava r.rc. PRIMEIRO na retomada: religar a espera única; com a suíte da Resolver verde, abrir as três leituras finais.
 
@@ -28944,3 +28996,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 16:40 colhido CENTRAL-DE-ACAO-LISTA volta_c47/r.rc (16:39 rc=2): caiu por espera; religado, e o c47/pouso também. A suíte inteira da Resolver segue tendo de sair toda verde
 - 16:41 colhido ESCOPO-POR-BASE volta_quadro_i/r.rc (16:41 rc=0): o quadro com as 2 linhas da gaveta passou a suíte inteira na pista3, 23.371 testes, sem falha; a leitura do Codex (verif_quadro_i) larga quando a bateria de selos soltar a máquina
 - 16:41 clear nao dado, seguiu (o PAREI ! CLEAR das 16:31 expirou sem /clear); de volta à fila
+- 16:46 colhido GESTAO-DE-CAMPO-CELULAR r_md7/r.rc (16:44 rc=1): código certo verde (86 testes) e 9 dos 10 defeitos pegos; passou o m23 (ler a pergunta inteira), porque sem os pedidos próprios a página faz uma consulta a menos e o limite do teste ficou com folga. Limite de 3 para 2, só teste, em 2e4ffe908; prova em r_md7b
+- 16:46 colhido GESTAO-DE-CAMPO-CELULAR volta_md7/r.rc (16:44 rc=2): caiu por espera da prova; religada atrás do r_md7b
+- 16:46 colhido GESTAO-DE-CAMPO-CELULAR verif_md7/r.rc (16:44 rc=2): caiu por espera da volta; religada no commit novo
+- 16:46 quinto comboio com o ajuste no alto: topo b7f40bb14 (refs/rescaldo/c48-quinto); os cinco elos conferem; suíte, bateria e pouso religados
+- 16:46 colhido CENTRAL-DE-ACAO-LISTA-F4 r_hl1b/r.rc (16:44 rc=0): os 5 arquivos de navegador que caíram na volta da lista passaram inteiros no mesmo commit, 56 testes; era a pista cheia, não defeito. A leitura do Codex larga quando a bateria soltar
+- 16:48 colhido CENTRAL-DE-ACAO-LISTA r_px1/r.rc (16:47 rc=0): próxima pessoa com o código certo verde e todos os defeitos pegos, inclusive o c11, que tinha ficado sem resultado; a volta do meio larga sozinha
+- 16:50 ESCOPO-POR-BASE: tabela da virada das contas entregue no topo (32 contas, lidas em produção sem gravar nada). As 14 contas comuns de fora do DP que veem e editam a folha estão todas na Supervisão da empresa 2, a única das quatro com folha. O registro de acesso guarda só 8 dias, então o uso da tela antes de 22/12 não dá para provar
+- 16:51 colhido GESTAO-DE-CAMPO-CELULAR r_md7b/r.rc (16:48 rc=0): com o limite apertado, o código certo passa e o m23 é pego; os 10 defeitos do Meu dia estão pegos e a volta do meio larga sozinha
