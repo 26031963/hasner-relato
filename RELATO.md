@@ -1,4 +1,4 @@
-ESPERANDO: suíte do c45 (quinto comboio) e as leituras atrás dela | pid=4011599 | arquivo=logs/ESCOPO-POR-BASE/volta_c45/r.rc
+ESPERANDO: suíte do c45 (quinto comboio) e as leituras atrás dela | pid=848416 | arquivo=logs/ESCOPO-POR-BASE/volta_c45/r.rc
 
 RESPONDIDA por clear_auto (14:13 29/12): PAREI: ! CLEAR | espera Ronald -- (14:12 29/12) PRONTO PARA CLEAR: retomada em logs/ESCOPO-POR-BASE/RETOMADA-2912-1345.md, já com o aval RESOLVER-PISCA-2912-1345 (item 13) e o que mudou depois (item 12b). Nenhum agente vivo; tudo roda destacado e grava r.rc. PRIMEIRO na retomada: a espera única e a colheita do que chegou, a começar pela bateria do terceiro comboio (logs/ESCOPO-POR-BASE/c46/host e c46/pouso)
 
@@ -19945,6 +19945,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 14:38:47 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:48898fc55e (844 car., na trilha privada)
+
 **29/12 14:35:01 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:720178416e (3996 car., na trilha privada)
 
 **29/12 14:28:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:10e9b6ee67 (2330 car., na trilha privada)
@@ -28807,3 +28809,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 14:36 colhido RESOLVER-PISCA-2912-1345 r.rc (14:35 rc=0): reconferência verde, com o plano lendo os 0,3 s na hora extra inteira do clique
 - 14:36 DECIDIDO PELA LEI (x_1 do RESOLVER-PISCA-2912-1345, item (4)): gravação feita noutra tela ou por outra pessoa não ganha aviso novo entre telas; vale o que o próprio item manda, 60 s, a marca da linha, a lista que volta do servidor e a porta conferindo ao gravar | contestável
 - 14:36 DESPACHO CENTRAL-DE-ACAO-LISTA construtor_px1: item (4), a próxima pessoa já carregada -> Codex construtor, sobre o topo do quinto comboio, teto 70 e 180, uma volta
+- 14:37 colhido ESCOPO-POR-BASE construtor_arq1c/r.rc (14:36 rc=0): arquivos, fatia 1: cada batida do teste num minuto próprio; gravado em 0c2582157, prova r_arq1c, volta_arq1c e verif_arq1d armadas em fila
+- 14:37 colhido ESCOPO-POR-BASE volta_arq1b/r.rc (14:34 rc=2): não rodou, a prova anterior caiu; refeita como volta_arq1c
+- 14:37 colhido ESCOPO-POR-BASE verif_arq1c/r.rc (14:34 rc=2): não rodou, pelo mesmo motivo; refeita como verif_arq1d
+- 14:37 ESCOPO-POR-BASE, arquivos, fatia 2 (ARQUIVOS-FATIA-2-2912-1315), construída pela sessão: ausência, holerite, anexo do espelho e caderno do lote perguntam à mesma guarda da mídia; 56 linhas de produto e 169 de teste, sobre a fatia 1 (ee09a5e74)
+- 14:38 DESPACHO ESCOPO-POR-BASE arquivos: volta do meio e verificador das fatias 1 e 2 armados atrás das provas r_arq1c e r_arq2b; o verificador da fatia 2 é o Codex, uma vez
