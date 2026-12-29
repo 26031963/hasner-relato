@@ -1,7 +1,133 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 02:32** · publicado em **29/12/2026 02:32** (UTC-3)
+> Ultima resposta processada: **29/12/2026 02:35** · publicado em **29/12/2026 02:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 02:35 · sessao 379e1353cc84 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 7 | commit 27fc88b17bbddfa573f45f4c43ce6d65b124eb12 | proximo: volta do construtor | onde: app/core/signals.py:83
+
+**Bloqueios**
+
+- **B1 — Gestão entra sem cumprir troca obrigatória.** No schema público, a criação dispensa a marca e o sinal de login dispensa o carimbo. Um superusuário em primeiro acesso entra pelo `/admin/login/` e alcança `/painel/`. O provisionamento pelo `/painel/novo/` também cria o superusuário do tenant sem marca. app/core/credenciais.py:285-287; app/core/signals.py:82-88; app/tenants/views.py:21-65; app/tenants/bootstrap.py:34-40.
+  - Teste que falharia: estender `test_S6_admin_criacao` e `test_S3_toda_porta_de_sessao` ao public e ao tenant provisionado, exigindo troca antes de qualquer página. app/core/tests/test_senha_da_conta_de_gestao.py:88,178.
+- **B2 — Bloqueio sem trilha pela tela antiga.** Conta comum ativa → POST `acao=toggle_ativo` em `/configuracoes/usuarios-ad/ficha/<uid>/acao/` → falha na inserção da auditoria → conta bloqueada e resposta de sucesso. A auditoria best-effort absorve a falha em transação própria. app/core/urls.py:101; app/core/views_usuarios.py:366-371; app/core/credenciais.py:374-383; app/core/auditoria.py:18-25; app/core/observ.py:110-152.
+  - Teste que falharia: acrescentar falha de auditoria ao `test_toggle_ativo_e_guarda_self`, exigindo que a conta permaneça ativa. app/core/tests/test_u3c_ficha_acoes.py:38; app/colaboradores/tests/test_desligamento_bloqueia_conta.py:57.
+
+**Itens do corte**
+
+1. **Marca:** parcial. Tabela própria, autor, instante, escritor registrado e retirada na troca pelo dono cumpridos. Criação fora das portas previstas em B1. app/core/models.py:386-390; app/core/portas.py:469; app/core/credenciais.py:271-301,408-417.
+2. **Cobrança:** parcial. A sessão marcada do tenant recebe redirecionamento ou recusa, inclusive nas gavetas e no admin. Login, renovação JWT e emissão WebView consultam a marca. app/core/middleware.py:7-26; app/api/views.py:128,235,3044; app/api/views_core.py:178,215.
+3. **Redefinir e Exigir:** cumpridos nas portas previstas da tela antiga e do serviço. Preservam último acesso, recusam login pessoal e Redefinir revoga sessões e tokens WebView pendentes. app/core/credenciais.py:277-335; app/templates/core/config/usuarios_ad.html:228.
+4. **Senha nova:** cumprido nas três portas do tenant e na criação antiga. Gestão exige oito caracteres e diferença da atual na troca. A tela distingue gestão de colaborador. app/core/credenciais.py:57-68; app/core/views.py:298-339; app/api/views.py:2915-2939; app/api/views_core.py:1221-1245; app/core/views_usuarios.py:308-310.
+5. **Desligamento:** cumprido no percurso normal, inclusive agendado, com trilha estrita, autoria, instante e mensagem no histórico. Conta protegida ou integral é poupada. Reativação conserva o bloqueio da gestão. app/core/credenciais.py:352-371; app/core/observ.py:126-152; app/core/models.py:371; app/colaboradores/services/desligamento.py:243-285,332-349.
+6. **Itens 6–11:** reservados à T1/T2 e ao backlog, conforme x_1 [nao verificado].
+
+**Conferências adicionais**
+
+- **Portas:** `/media/`, downloads, endereços antigos e `/admin/` passam pela guarda Django do tenant. `urls_core` tem somente saúde e API. app/config/urls.py:24-41; app/config/urls_core.py:4-7; app/core/middleware.py:13-26.
+- **SSE:** recusa o carimbo marcado na abertura e volta a consultar a existência da sessão durante o fluxo. app/sse_server.py:35-60,84-110.
+- **Colaborador:** preservados flag pessoal, mínimo de seis caracteres, mensagens próprias e emissão/renovação de tokens no percurso normal. app/colaboradores/mixins.py:277-280; app/core/credenciais.py:57-59; app/core/views.py:301-328; app/api/views.py:235-252,2915-2952.
+- **Tabela do token:** `CredencialUsuario` continua separada da marca e seu mecanismo de versão permanece no código. app/api/credencial.py:71-137; app/core/models.py:301,386. Alteração frente à base Git [nao verificado].
+- **Sigilo:** os escritores examinados enviam à trilha somente mecanismo e metadados. A provisória aparece na resposta autorizada e na mensagem da interface administrativa. app/core/credenciais.py:298,306,332-335,415-417; app/core/views_usuarios.py:341,365; app/core/admin.py:198. Vazamento em logs de produção [nao verificado].
+- **Falha no desligamento:** a falha da nova trilha desfaz o desligamento inteiro. É consequência da atomicidade exigida pelo item 5 e está expressamente prevista no teste. app/colaboradores/services/desligamento.py:158,245; app/colaboradores/tests/test_desligamento_bloqueia_conta.py:57-70.
+- **Migration:** aditiva, reversível estruturalmente e com dependência de colaboradores. A tabela nova permite convivência estrutural com o modelo anterior. app/core/migrations/0019_troca_obrigatoria_da_conta.py:41-59. Tempo de trava em produção [nao verificado].
+
+**Fila — sem segurar o pouso** [nao verificado]
+
+- **F1 — Migration, construtor.** Registro anterior ao corte com último acesso vazio fica marcado. A contagem dos anteriores ao corte não é produzida pela migration. app/core/migrations/0019_troca_obrigatoria_da_conta.py:21-38; app/core/tests/test_senha_da_conta_de_gestao.py:319-320.
+- **F2 — Deploy, responsável pelo pouso.** Entre semeadura e recarga, uma criação, redefinição ou troca pelo código anterior pode deixar a marca divergente. app/core/migrations/0019_troca_obrigatoria_da_conta.py:9-38; bin/deploy.sh:295-305.
+- **F3 — Concorrência, construtor.** Trocar e Exigir serializam pela trava do usuário. Bloquear e entrar não têm a mesma proteção: login autentica antes de gravar a sessão, podendo gravá-la depois da revogação. O SSE aceita sessão existente sem conferir usuário ativo. app/core/credenciais.py:277,303,317,406; app/core/views.py:61-62; app/sse_server.py:35-60.
+- **F4 — Ligação, construtor.** `ligar_conta` confere a situação antes de travar a conta; `desligar_conta` começa pela ligação. Há janela concorrente com o desligamento. app/colaboradores/services/estrutura.py:414-423,450-464; app/colaboradores/services/desligamento.py:187-197.
+- **F5 — Sessões e portas, construtor.** O SSE pode transmitir até a próxima verificação. `/plano/*` é servido diretamente pelo Caddy. `/health/` recebe redirecionamento para namespace ausente em `urls_core`. app/sse_server.py:105-113; Caddyfile:8,34-36; app/config/urls_core.py:4-7; app/core/middleware.py:26.
+- **F6 — Colaborador, construtor.** A falha ao limpar a flag pessoal depois de alterar a senha agora propaga exceção nas três portas. O comportamento excepcional anterior consta no diff fornecido. app/core/views.py:315-322; app/api/views.py:2939-2949; app/api/views_core.py:1245-1255.
+- **F7 — Publicação e AVISO, responsável pelo pouso.** Confirmar recarga do SSE, pois o deploy enumera outros três processos. bin/deploy.sh:335-338. Contagens reais solicitadas [nao verificado].
+
+**Limite da leitura:** somente código da cópia e anexos fornecidos. Identidade Git independente do commit, dados de produção e execução dos testes [nao verificado]. [nao verificado]
+
+## 29/12 02:35 · sessao 52fd890b7d8c · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 1 | commit b462e51fbe9a473178f90cf83e38f57843e9ae0f | proximo: construtor corrigir | onde: app/core/admin.py:210
+
+**Bloqueios**
+
+1. **Conta em preparação pode entrar antes da virada.** Criar pela T1, guardar a provisória, abrir `/admin/auth/user/<id>/change/`, marcar a conta ativa e salvar. O admin grava diretamente, contornando a recusa de preparação. O login aceita a conta de gestão assim ativada. `app/colaboradores/services/contas_setores.py:303`, `app/core/admin.py:150`, `app/core/admin.py:210`, `app/core/credenciais.py:457`, `app/api/login_helpers.py:145`, `app/core/views.py:62`.
+   - Teste que falharia: estender `test_t1_r15_r19_preparacao_marcada_sem_reativacao` com o POST pelo admin e a tentativa de login. `app/colaboradores/tests/test_contas_setores_escritor.py:458`.
+
+2. **Inversão de travas entre duas portas de produção.** Com dois superusuários A e B, A.pk < B.pk, A liga B pela Supervisão de campo e segura a linha de B. B redefine A pela T1, trava A e espera B. A grava a trilha, cuja chave estrangeira referencia A. Fecha-se o ciclo de espera entre as transações. `app/core/urls.py:64`, `app/core/views_supervisao_campo.py:213`, `app/colaboradores/services/estrutura.py:406`, `app/colaboradores/services/estrutura.py:549`, `app/core/credenciais.py:85`, `app/core/models.py:359`.
+   - Teste que falharia: concorrência entre essas duas portas, exigindo conclusão ou recusa controlada, conforme `test_t1_r23_bloquear_e_rebaixar_cruzados`. `app/colaboradores/tests/test_contas_setores_escritor.py:649`. Execução do cenário [nao verificado].
+
+**Fila**
+
+- Dono: construtor T1. A view conserva catálogo de direitos, cálculo de níveis, classificação das pílulas, contagem de setores e frases de comparação. São regras de apresentação próprias da tela. `app/core/views_contas_setores.py:43`, `app/core/views_contas_setores.py:164`, `app/core/views_contas_setores.py:183`, `app/core/views_contas_setores.py:249`, `app/core/views_contas_setores.py:301`.
+
+**Demais conferências**
+
+- As cinco rotas têm guarda de superusuário ativo. Os métodos admitidos recusam conta comum com 404. CSRF inválido pode retornar 403 e método indevido, 405. `app/core/urls.py:46`, `app/core/views_contas_setores.py:105`, `app/core/views_contas_setores.py:459`, `app/core/tests/test_contas_setores_tela.py:97`.
+- Os atos da T1 passam pelos escritores, com revisão e trilha estrita na mesma transação. Duplo envio da mesma revisão é recusado e o motivo volta à gaveta. `app/colaboradores/services/contas_setores.py:171`, `app/colaboradores/services/contas_setores.py:178`, `app/core/views_contas_setores.py:507`.
+- `tem_acao` continua lendo permissões nativas. Classificação, ligação, praça e cobertura conservam essa fonte. Existe teste dos 33 direitos e 14 equivalências por ato. `app/colaboradores/mixins.py:334`, `app/colaboradores/tests/test_contas_setores_escritor.py:617`. Igualdade nas contas reais [nao verificado].
+- Redefinir marca a troca, invalida sessões e tokens web e entrega a provisória na resposta. A própria conta é protegida. A trilha recebe somente a fotografia da credencial. `app/core/credenciais.py:287`, `app/core/credenciais.py:376`, `app/core/credenciais.py:383`, `app/templates/core/config/_contas_setores_conta.html:14`.
+- A tela desabilita o histórico HTMX e remove o segredo ao sair. A resposta é servida sem cache. Logs externos e comportamento efetivo do navegador [nao verificado]. `app/templates/core/config/contas_setores.html:4`, `app/templates/core/config/contas_setores.html:160`, `app/core/middleware.py:230`.
+- A busca usa o leitor da casa e devolve identificador e nome. Sem texto, lista até 50 pessoas ativas e livres, ordenadas por nome e identificador. `app/core/views_contas_setores.py:404`, `app/colaboradores/services/estrutura.py:429`, `app/templates/core/config/_contas_setores_conta.html:3`. Igualdade com a versão intermediária [nao verificado].
+- A T1 protege o último superusuário. `app/core/credenciais.py:307`, `app/core/credenciais.py:450`, `app/core/credenciais.py:471`.
+- As três pílulas principais particionam as contas ativas. Sem registro é sobreposta, e Bloqueadas completa o universo. Barra e gaveta compartilham a comparação. `app/core/views_contas_setores.py:267`, `app/core/views_contas_setores.py:198`, `app/core/views_contas_setores.py:427`.
+- Atividades e Gestão de campo compartilham o leitor de atos. `app/core/atos_de_gestao.py:611`, `app/core/atos_de_gestao.py:651`, `app/core/views_painel_campo.py:79`.
+- Nenhum import residual de `regra_contas_setores` encontrado na cópia. `app/core/tests/test_contas_setores_sombra.py:239`.
+- Botões de gravação têm ação e rótulos de uma palavra. Há teste de navegador a 375 px. Resultado visual [nao verificado]. `app/core/views_contas_setores.py:432`, `app/templates/core/config/_contas_setores_conta.html:47`, `app/core/tests/test_smoke_contas_setores.py:261`.
+- O filtro preserva a comparação escalar e acrescenta conjuntos. Os novos campos são condicionais. `app/core/filtro.py:165`, `app/core/filtro.py:204`, `app/templates/core/_filtro_campos.html:73`, `app/templates/core/_filtro_campos.html:100`.
+- As alterações de estado da T1 dependem de atos explícitos. `app/colaboradores/services/contas_setores.py:385`. Execução automática no deploy, migrations e comandos [nao verificado].
+
+**Limites:** a cópia está sem metadados Git, e o dado fornecido termina antes dos anexos x_6, x_7 e x_8. Hash, teto, estado de produção e execução dos testes [nao verificado]. [nao verificado]
+
+## 29/12 02:34 · sessao d71f6f550580 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 3 | commit 5713b3455c00fdf308025557005d664500f20ae3 | proximo: corrigir imports do escritor | onde: app/colaboradores/services/contas_setores.py:27
+
+**Bloqueio**
+
+1. O escritor canônico usa dois modelos que não importou: `Praca` e `LigacaoConta`. Classificar ou criar conta com praça válida chega a `NameError` em `_pracas`. Iniciar ou encerrar cobertura chega ao mesmo erro em `_ligacao_para_cobertura`. Reprodução pela porta canônica registrada em `app/core/portas.py:473`. Falhariam R1 e Q5. `app/colaboradores/services/contas_setores.py:27,117,175,193,326` · `app/colaboradores/tests/test_contas_setores_escritor.py:59` · `app/colaboradores/tests/test_contas_setores_quadro.py:255`.
+
+**Fila**
+
+1. **Dono: tela de Contas.** O leitor `_pessoas` dereferencia `colaborador.nome` quando a ligação pode pertencer a pessoa externa. A produção desse registro pela tela desta cópia permanece [nao verificado]. `app/core/views_contas_setores.py:177,247,292`.
+2. **Dono: miolo de Contas.** O banco garante a unicidade do nome normalizado entre reservas. A exclusividade perante `auth_user` depende do escritor. O comando que cria `sistema_bot` contorna essa conferência. Colisão efetiva com reserva em produção [nao verificado]. `app/colaboradores/migrations/0061_nome_reservado_conta.py:17` · `app/colaboradores/services/contas_setores.py:64` · `app/ponto/management/commands/marcar_abandono_provisorio.py:36`.
+3. **Dono: Estrutura.** A elegibilidade da conta é conferida antes da trava do usuário. Após esperar por bloqueio concorrente da conta, a condição de atividade pode estar desatualizada. Vulnerabilidade já presente no caminho legado. `app/colaboradores/services/estrutura.py:417,430,432` · `app/core/credenciais.py:374`.
+
+**Conferência dos demais itens**
+
+- **Acesso:** as equivalências continuam consultando `gerir_usuarios` pelo próprio `tem_acao`. Os módulos em sombra permanecem em consulta separada. Igualdade nas 27 contas reais [nao verificado]. `app/colaboradores/mixins.py:316,334` · `app/colaboradores/queries.py:107`.
+- **Escritor único:** gravações diretas dos novos modelos concentradas nos módulos declarados, com semeadura inicial pela migration. `app/core/portas.py:473` · `app/colaboradores/migrations/0060_contas_e_setores.py:29`.
+- **Cobertura:** troca, desligamento interno e externo convergem para `_encerrar_periodo`, que fecha a cobertura antes da ligação, dentro da transação. A fórmula de encerramento e a trilha estrita estão preservadas. `app/colaboradores/services/estrutura.py:483,503,517` · `app/colaboradores/services/cobertura_setor.py:33,40,46`.
+- **Travas:** revisão antes das alterações do quadro, ligação antes do usuário no desligamento, usuários substitutos em ordem de PK. Praça consultada novamente após esperar pela trava. Ligações relidas após espera. Concorrência efetiva [nao verificado]. `app/colaboradores/services/contas_setores.py:49,117,158` · `app/colaboradores/services/estrutura.py:379,493`.
+- **Importações:** a separação da cobertura não introduz ciclo direto entre os escritores. `app/colaboradores/services/cobertura_setor.py:12` · `app/colaboradores/services/estrutura.py:16` · `app/colaboradores/services/contas_setores.py:30`.
+- **Praça:** somente ativa, excluindo A definir e T, mediante identificadores. Nenhum consumo dessa etiqueta em `tem_acao`. `app/colaboradores/queries.py:95,103` · `app/colaboradores/mixins.py:334`.
+- **Externo:** identidade histórica pela PK da ligação, exclusão do quadro de supervisores e preservação da ocupação da conta. Ressalva da fila 1. `app/colaboradores/services/estrutura.py:342,349` · `app/core/views_supervisao_campo.py:80,120`.
+- **Migrations:** 0061 e 0062 criam tabelas com restrições e operações reversíveis. A aprovação anterior de M1 não foi reaberta. Execução online, segundo esquema e convivência efetiva entre versões [nao verificado]. `app/colaboradores/migrations/0061_nome_reservado_conta.py:12` · `app/colaboradores/migrations/0062_conta_praca.py:8`.
+- **Trilha:** atos do coordenador registram ator, fotografias e revisão dentro da transação. Falha estrita propaga e desfaz a escrita. `app/colaboradores/services/contas_setores.py:151` · `app/core/observ.py:94,139`.
+- **REDs:** asserções de revisão obsoleta, encerramento da cobertura e rollback correspondem aos invariantes pedidos. O bloqueio acima impede atribuir falhas desta cópia exclusivamente aos mutantes. `app/colaboradores/tests/test_contas_setores_escritor.py:193,201,441` · `app/colaboradores/tests/test_contas_setores_quadro.py:255,304`.
+
+Leitura estática somente. Execução dos testes e identidade Git da árvore fornecida [nao verificado]. [nao verificado]
+
+## 29/12 02:34 · sessao 0fbacf893e20 · FOLHA-GESTAO-ETAPA-3 · construtor · origem=Code
+
+RESUMO: entregue | produto 2 linhas | testes 0 linhas | proximo: Code roda | onde: app/templates/folha/gestao.html:68
+
+**Decisões**
+
+- D-1: localizar pelo número em `dataset.detalhe` e `dataset.pessoa` (`gestao.html:68,76`).
+- D-2: preservar a remoção opcional do detalhe e buscar o link da própria pessoa (`gestao.html:69,76`).
+- D-3: somente as duas linhas foram alteradas. Sintaxe JavaScript conferida em memória (`gestao.html:68,76`).
+
+**Defeitos a plantar**
+
+1. `gestao.html:76`: trocar a busca por `document.querySelector('#gestao-colunas tr[data-pessoa] [data-gestao-pessoa]')`. Seleciona a primeira pessoa.
+2. `gestao.html:68`: trocar o lado direito da comparação por `String(Number(link.closest('tr[data-pessoa]').dataset.pessoa) + 1)`. Procura outro número.
+3. `gestao.html:68`: trocar a busca por `link.closest('tr[data-pessoa]').nextElementSibling`. O selo deve acusar (`app/core/selo_js.py:23`).
+4. Restaurar os seletores da BASE nas linhas 68 e 76. Reproduz os vermelhos fornecidos em `app/folha/tests/test_gestao_folha.py:453,492,745`.
+
+**Ficou de fora:** execução dos testes, dos mutantes e do caso de origem no navegador. A mordida dos defeitos 1 e 2 pelos testes existentes permanece [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=gestao.html:68,76, testemunha=_gestao_colunas.html:10,13,52, RED=test_gestao_folha.py:453,492,745 e test_selo_js_por_posicao.py:14, quem-mais-le=gestao.html:67-90, juizes novos=0, padrao=Single Source of Truth
 
 ## 29/12 02:32 · sessao f45558359edc · DATA-DIGITADA · construtor · origem=Code
 
@@ -1030,176 +1156,4 @@ perguntas de lei: 0
 
 [truncado em 20000 de 20911 caracteres]
 
-## 29/12 01:47 · sessao c64da79aa07b · ESCOPO-POR-BASE · leitura · origem=Code
-
-RESUMO: achado | l5 produto 90, teste 150 | perguntas de lei: 0 | onde: app/core/views_supervisao_campo.py:69
-
-=== PEDIDO 5
-
-PAPEL: construir
-
-OBRA: ESCOPO-POR-BASE
-
-BASE: @H@. COPIA: @W@ (HEAD = BASE, limpa).
-
-CASO-DE-ORIGEM: 29/12/2026, dados de teste, comp nenhuma. A possui SUP04 e recebe CAMPO01. Aparece em Gestão de campo e abre Gestão no aplicativo pelo login pessoal. Bloquear CAMPO01 conserva SUP04 e os postos, marcados **Acesso bloqueado**, e retira o acesso móvel. Reativar CAMPO01 e bloquear SUP04 conserva a supervisão e o acesso móvel. B, somente com DP01, fica fora do quadro, da busca de supervisores e dos destinos, e tem a Gestão móvel recusada. `x_1_corte.txt:4` [nao verificado]
-
-APETITE: lote 5 da CAMPO-CONTA-PROPRIA-2912-0030. Até 90 linhas de produto e 150 de teste, contando exclusivamente as que entram. Teto conjunto de 450 e 550, respectivamente. Abre sobre a junção dos lotes 1, 2 e 3, em paralelo com o 4. Cabimento pelo diff [nao verificado]. [nao verificado]
-
-ARQUIVOS:
-
-- `app/core/views_supervisao_campo.py`
-- `app/core/views_painel_campo.py`
-- `app/core/urls.py`
-- `app/core/atos_de_gestao.py`
-- `app/templates/core/partials/_supervisores_quadros.html`
-- `app/templates/core/partials/_supervisores_linha.html`
-- `app/templates/core/partials/_supervisor_gaveta.html`
-- `app/templates/core/partials/_supervisores_pessoas.html`
-- `app/templates/core/partials/_supervisores_script.html`
-- `app/templates/core/partials/_painel_campo_dia.html`
-- `app/core/tests/test_supervisao_campo.py`
-- `app/core/tests/test_smoke_supervisao_campo.py`
-- `app/core/tests/test_painel_campo.py`
-
-leitores:
-
-- `app/core/views_supervisao_campo.py:23-40` — postos, donos e equipes.
-- `app/core/views_supervisao_campo.py:69-99` — universo e motivos dos supervisores.
-- `app/core/views_supervisao_campo.py:137-145` — destinos e motivos para a gaveta do posto.
-- `app/core/views_painel_campo.py:88-128,158-173` — quadro, contadores e gaveta.
-- `app/colaboradores/services/estrutura.py:150-164,336-376` — donos, ligações vivas e elegibilidade.
-- `app/templates/colaboradores/partials/_gaveta_posto_script.html:221-244` — consumidor da lista de destinos.
-- `app/templates/core/partials/_supervisores_script.html:161-202,228-346` — gravação, releitura e atualização.
-- `app/core/atos_de_gestao.py:614-636,669-730` — autoria no instante do ato, histórico e última atividade.
-- `app/core/views_contas_setores.py:385-389` — consumidor do PK da conta dos atos.
-- `app/colaboradores/mixins.py:334` — `tem_acao`.
-- `app/core/views_gestao_campo.py:9-19`, `app/api/painel_do_app.py:58` — consumidores móveis do direito.
-
-escritores:
-
-- `app/colaboradores/services/estrutura.py:168-244` — `por_postos_supervisor(vistos, supervisor_id, *, ator, tambem_travar=())`, `tirar_posto_supervisor(vistos, *, ator, tambem_travar=())`, `desfazer_supervisao(ato, *, ator)`.
-- `app/colaboradores/services/estrutura.py:267-321` — gravação dos vínculos de posto e trilha estrita.
-- `app/core/views_supervisao_campo.py:256-267` — porta HTTP, transação e recusa.
-- `app/colaboradores/services/estrutura.py:434,457,500,520` — escritores de ligação, exclusivamente pelos atos autorizados.
-- `app/colaboradores/services/contas_setores.py:161-177,285-301,340-399` — coordenador, criação, titular e credencial.
-- `app/core/credenciais.py:412-465` — estado da conta.
-- `app/core/portas.py:470-471` — registro dos escritores de PostoSupervisor e LigacaoConta.
-
-decisoes:
-
-- D-1. Guarda do computador. Preservar `tem_acao(request.user, 'ver_gestao_de_campo')` para leitura e `tem_acao(request.user, 'editar_gestao_de_campo')` para destinos e gravação. Preservar login, POST, CSRF, 403 e 409 nas portas existentes. `app/core/views_painel_campo.py:88,158`, `app/core/views_supervisao_campo.py:137,252-267`
-
-- D-2. Universo. `supervisores` junta `donos_dos_postos` e titulares de ligações vivas `especie='campo'` com conta ativa. Campo bloqueada só aparece se a pessoa possuir posto. Todas as ligações Campo pertinentes ficam disponíveis para explicar o motivo dos donos. Uma linha por colaborador. `app/core/views_supervisao_campo.py:69-99`
-
-- D-3. Marca. Dono sem Campo viva apresenta **Sem acesso de campo**. Dono com Campo viva bloqueada apresenta **Acesso bloqueado**. Usar o vermelho existente em ambos os casos. Com Campo ativa, permanece a regra de situação do colaborador, inclusive a frase `f'{pessoa.get_situacao_display()}: o colaborador precisa estar ativo para receber postos.'`. Esperar esses motivos de `motivos_para_receber_postos`. `app/colaboradores/services/estrutura.py:349-376`, `app/templates/core/partials/_supervisores_linha.html:2-4`
-
-- D-4. Conta apresentada. Ler `ligacao.usuario.contaequipe.codigo`, carregando a relação em lote. Mostrar CAMPO01 ou o código correspondente, e **—** quando ausente. Retirar seletor, perfil, Escolha a conta, Confirmar e Cancelar. `app/colaboradores/models.py:751-755`, `app/core/views_supervisao_campo.py:79-99`, `app/templates/core/partials/_supervisores_linha.html:7-15`
-
-- D-5. Gaveta. Mostrar o código e o mesmo motivo do quadro no alto. Dar postos aparece exclusivamente quando `carga.motivo` estiver vazio. Tirar postos continua disponível ao dono em vermelho. `app/templates/core/partials/_supervisor_gaveta.html:1-30`
-
-- D-6. Destinos. Quadro Postos, arraste, gaveta do supervisor e JSON da gaveta do posto oferecem exclusivamente pessoas elegíveis por `motivos_para_receber_postos`. A gaveta do posto preserva a indicação desabilitada do dono atual inválido, acompanhada do motivo. `app/core/views_supervisao_campo.py:137-145`, `app/core/views_painel_campo.py:169`, `app/templates/core/partials/_supervisores_script.html:115-119,503-506`, `app/templates/colaboradores/partials/_gaveta_posto_script.html:221-244`
-
-- D-7. + Supervisor. Para superusuário ativo, abrir `{% url 'core:contas_setores' %}?setor=CAMPO`, preservando `&app=1` quando aplicável. Para os demais usuários autorizados ao quadro, apresentar exatamente **O acesso de campo se dá em Contas e setores.** `app/core/urls.py:46`, `app/core/views_contas_setores.py:404-446`, `app/templates/core/partials/_supervisores_quadros.html:21-46`
-
-- D-8. Busca. Aposentar a busca geral de colaboradores para criar supervisor. Preservar a busca do quadro Postos, inclusive por colaborador da equipe, e a busca própria do Histórico. `app/core/views_supervisao_campo.py:128-155`, `app/templates/core/partials/_supervisores_quadros.html:66`, `app/core/views_painel_campo.py:93-104`
-
-- D-9. Soltar na linha. Substituir Excluir por **Soltar**, oferecido quando houver postos. A linha manda todos os postos da pessoa para Sem supervisor, inclusive os ocultos pela busca ou por Com gente. `app/templates/core/partials/_supervisores_linha.html:14-15`, `app/templates/core/partials/_supervisores_script.html:386-397`
-
-- D-10. Soltar na gaveta. Usar **Soltar** como título e verbo. Preservar **Os postos vão para** e a opção **sem supervisor**, com os demais destinos elegíveis. Retirar a guarda de conta protegida, pois o ato atua sobre postos. `app/templates/core/partials/_supervisor_gaveta.html:34-43`
-
-- D-11. Confirmação. Usar o diálogo da casa, com título `Soltar os postos de {nome}?`, seguido de `1 posto vai ficar sem supervisor.` ou `{N} postos vão ficar sem supervisor.`, ou das formas correspondentes `1 posto vai para {destino}.` e `{N} postos vão para {destino}.`. Concluir com `A conta da pessoa não muda.` e `O cadastro da pessoa não muda.`. Verbo **Soltar**. `app/templates/core/partials/_supervisores_script.html:386-397`
-
-- D-12. Escrita. Reaproveitar `core:supervisao_campo_desligar` como porta de Soltar, despachando para `_soltar`. Receber `supervisor`, `destino` e todos os `visto`. Delegar ao escritor vigente de postos, com `tambem_travar=(supervisor,)`. Campo bloqueada ou ausente permite Soltar. Preservar todas as ligações, contas, estados e credenciais. `app/core/urls.py:67-68`, `app/core/views_supervisao_campo.py:225-249`
-
-- D-13. Resposta. Soltar bem-sucedido devolve `1 posto agora sem supervisor.`, `{N} postos agora sem supervisor.`, `1 posto agora com {nome}.` ou `{N} postos agora com {nome}.`. Pedido vazio, confirmado sem postos restantes, devolve `Os postos já estavam assim.` e `ato=null`. Manter a recusa de ganho de posto após a fotografia. `app/core/views_supervisao_campo.py:177-200,225-246`
-
-- D-14. Desfazer. Após Soltar, devolver o identificador do ato exclusivamente quando a pessoa solta puder restaurar postos segundo `motivos_para_receber_postos(..., restaurando=True)`, que exige Campo ativa. Bloqueada ou sem Campo recebe `ato=null`, preservada a trilha do ato realizado. A porta `desfazer_supervisao` relê elegibilidade sob trava, inclusive quando o bloqueio ocorrer entre os cliques. Preservar a regra de restauração de afastado ou em férias e a recusa de desligado. `app/core/views_supervisao_campo.py:203-205,225-246`, `app/colaboradores/services/estrutura.py:179-244,250-265,349-376`
-
-- D-15. Atualização. Consumir `feito.ato` no JavaScript. A fotografia esperada após Soltar usa `campos.destino`, inclusive destino vazio. Após releitura, retirar o Desfazer de Soltar se a origem perdeu Campo ativa, por marca do servidor. Fechar a gaveta quando a pessoa sair do universo. Quem conserva Campo ativa permanece na linha e na gaveta, com os números atualizados. `app/templates/core/partials/_supervisores_script.html:178-202,265,582`
-
-- D-16. Recusas. Manter em Soltar, Dar, Tirar e Desfazer os textos vigentes aplicáveis:
-
-  | Caso | Texto literal |
-  |---|---|
-  | Pedido inválido | O pedido chegou incompleto; nada mudou. Recarregue a página (F5) e tente de novo. |
-  | Novo posto da origem | Esta pessoa ganhou um posto depois que a tela abriu; nada mudou. Confira os postos novamente. |
-  | Dono mudou | Um posto mudou de supervisor depois que a tela abriu; nada mudou. Confira os postos novamente. |
-  | Posto inativo | Um posto não está mais ativo. |
-  | Nenhum posto para Dar ou Tirar | Escolha pelo menos um posto. |
-  | Destinatário inexistente | O colaborador precisa estar ativo para receber postos. |
-  | Destinatário sem Campo | Sem acesso de campo |
-  | Destinatário com Campo bloqueada | Acesso bloqueado |
-  | Desfazer desconhecido | A mudança para desfazer não foi encontrada. |
-  | Posto alterado depois do ato | Este posto ja mudou de novo; nada foi desfeito |
-  | Destinatário desligado durante a escrita | O supervisor foi desligado no meio da gravação; nada mudou. |
-  | Dono anterior desligado | O supervisor de antes não está mais na empresa; nada foi desfeito. |
-  | Ligação alterada durante a trava | A conta mudou durante a gravação; confira a linha novamente. |
-
-  `app/core/views_supervisao_campo.py:177-179`, `app/colaboradores/services/estrutura.py:145-147,179-244,250-265,303-306,349-403`
-
-- D-17. Concorrência. Preservar a ordem atual de travas do ato de supervisão, Posto por PK, depois LigacaoConta viva por PK. Nos escritores de conta que avançam para User, conservar a ordem por PK. Soltar e uma atribuição simultânea conferem o conjunto de postos restante antes do fechamento da transação. Se Soltar vencer primeiro, a pessoa com Campo ativa poderá receber posto novamente. `app/colaboradores/services/estrutura.py:212-244,379-403,503-512`, `app/core/views_supervisao_campo.py:239`
-
-- D-18. Histórico. Conservar o agrupamento por pessoa e os períodos `[inicio, fim)`, reunindo interna e Campo, inclusive ligações encerradas e contas bloqueadas. Conservar também os períodos de pessoas de fora das internas. `app/core/atos_de_gestao.py:614-636,669-710`
-
-- D-19. Código de cada ato. Acrescentar `codigo_conta` à projeção do detalhe, com consulta em lote por PK de `ato['conta']`. Usar `ContaEquipe.codigo`, ou `User.username` para conta legada ainda sem classificação. Preservar `ato['conta']` e `ato['frase']`. Apresentar a coluna **Conta** antes de **O que fez**, no HTML e PDF. `app/core/atos_de_gestao.py:627-636,687-717`, `app/core/views_painel_campo.py:197-206`, `app/templates/core/partials/_painel_campo_dia.html:24-28`
-
-- D-20. Órfãos. Retirar `_perfis_das_contas`, `contas_livres`, `quem_pode_ser`, `busca`, `_ligar`, `_desligar_a_vista`, `_CONTA_MUDOU`, seus imports, contextos, manipuladores e os seletores correspondentes. Retirar as rotas `supervisao_campo_busca`, `supervisao_campo_ligar` e o parcial `_supervisores_pessoas.html`. Conservar os endereços antigos, `lista` e a porta reaproveitada por Soltar. Aplicar L-111 aos testes exclusivos dos caminhos retirados. `app/core/views_supervisao_campo.py:52,118-155,208-249`, `app/core/views_painel_campo.py:22-23,119-120,168`, `app/core/urls.py:56-68`, `app/templates/core/partials/_supervisores_script.html:161,265-304,349-375,418-484`, `app/docs/LEIS.md:139`
-
-- D-21. Contrato com os lotes anteriores. Consumir, pelos nomes exatos, `LigacaoConta.especie` do lote 1, `ligacoes_vivas(linhas=None)` e `motivos_para_receber_postos(pessoas, *, ligacoes=None, restaurando=False)` do lote 2, `tem_acao(user, *acoes)` do lote 3 e `core:contas_setores` com filtro `setor=CAMPO` do lote 4. Nenhum juiz adicional de elegibilidade. `app/colaboradores/models.py:670-700`, `app/colaboradores/services/estrutura.py:336-376`, `app/colaboradores/mixins.py:334`, `app/core/urls.py:46`
-
-- D-22. Preparação dos testes. Usar `criar_conta(setor_codigo, pracas_ids, *, ator, revisao)`, `definir_pessoa(conta_id, *, ator, revisao, agora, colaborador_id=None, nome_externo=None, usuario_id=None, setor_codigo=None, pracas_ids=None, acao=None)` e `agir_credencial(usuario_id, acao, *, ator, revisao, agora, colaborador_id=None, nome_externo=None, setor_codigo=None, pracas_ids=None)` do lote 2. Conservar as internas necessárias como autoras do histórico e acrescentar Campo nos casos de supervisão. Preservar o contrato dos fixtures compartilhados com outros arquivos. `app/colaboradores/services/contas_setores.py:161-177,285,340,367`, `app/core/tests/test_supervisao_campo.py:54-94`, `app/core/tests/test_painel_campo.py:46-67`
-
-RED, escritos pela regra antes da construção:
-
-| Caso nomeado | Defeito literal a plantar e resposta esperada |
-|---|---|
-| R5-01 — `test_origem_duas_ordens_de_bloqueio` | Trocar `especie='campo'` por `especie='interna'` em `supervisores`. A possui as duas espécies, Campo bloqueada conserva posto e aviso, SUP bloqueada conserva Campo, B com DP fica fora. Complementar o caso integrado chamando a porta móvel existente e conferindo ícone e página pela sessão pessoal. `test_supervisao_campo.py:242`, `app/core/tests/test_gestao_campo.py:73`, `app/api/tests/test_painel_do_app.py:99` |
-| R5-02 — `test_posto_nao_muda_de_dono_sozinho` | Inserir `PostoSupervisor.objects.filter(ativo=True).update(ativo=False)` no leitor `supervisores`, exclusivamente como mutante de teste. Comparar todos os pares posto/dono, inclusive soltos, antes e depois dos GETs e de cada bloqueio. **Segura o pouso.** `app/core/tests/test_supervisao_campo.py:110-116,716` |
-| R5-03 — `test_motivo_unico_da_linha_gavetas_e_porta` | Retirar a condição de elegibilidade da lista JSON, ou reincluir internas no universo. Conferir os dois motivos literais, conta apresentada, ausência de Dar postos e recusa 409 em destino forjado. `app/core/tests/test_supervisao_campo.py:242-290,694` |
-| R5-04 — `test_soltar_conserva_as_duas_contas` | Reintroduzir `_desligar_a_vista(...)` e sua chamada antiga após mover os postos. Conferir todas as ligações, períodos e estados de ambas as contas antes e depois. Provar transferência e destino vazio. **Segura o pouso.** `app/core/tests/test_supervisao_campo.py:677-715` |
-| R5-05 — `test_desfazer_soltar_rele_campo` | Devolver `ato` sem conferir a elegibilidade da origem, ou substituir a chamada a `motivos_para_receber_postos` no Desfazer por aceitação incondicional. Campo bloqueada no momento de Soltar recebe ato nulo. Bloqueio depois de Soltar produz 409 com **Acesso bloqueado**, sem mudança parcial. `app/core/tests/test_supervisao_campo.py:677-694`, `app/colaboradores/services/estrutura.py:221-244` |
-| R5-06 — Fotografia vencida | Retirar a conferência de donos após o ato ou a recusa `_GANHOU_POSTO`. Posto recebido depois da abertura da tela causa recusa e rollback integral. `app/core/tests/test_supervisao_campo.py:751-775` |
-| R5-07 — + Supervisor e portas aposentadas | Retornar a URL de busca antiga no + Supervisor ou reintroduzir a rota `supervisao_campo_ligar`. Conferir destino com filtro Campo para superusuário, aviso literal para conta comum e ausência das duas portas aposentadas. `app/core/tests/test_supervisao_campo.py:214-232,789-820`, `app/core/tests/test_smoke_supervisao_campo.py` [nao verificado linha do novo caso] |
-| R5-08 — Soltar no navegador | Restaurar `ato = excluido ? null : feito.ato` ou calcular `vistosAtoPagina` com `campos.supervisor` no Soltar. O navegador perde o Desfazer válido. Provar confirmação, cancelamento, destino, atualização, origem bloqueada e posterior releitura. `app/templates/core/partials/_supervisores_script.html:178-202,386-397` |
-| R5-09 — `test_historico_identifica_a_conta_de_cada_ato` | Atribuir a todas as linhas o `codigo_conta` da primeira conta da pessoa. Criar trilhas sintéticas das duas espécies em horários conhecidos. Conferir uma pessoa no Histórico e o código correspondente a cada ato no HTML e PDF, inclusive após troca de titular. `app/core/tests/test_painel_campo.py:140-168,264-345` |
-| R5-10 — Guarda preservada | Trocar a guarda de edição por `tem_acao(request.user, 'gestao_campo')` ou omitir `@csrf_protect`. Recusar gravação forjada pelo login pessoal que possui Campo e conservar a porta de computador para quem já está autorizado. `app/core/tests/test_supervisao_campo.py:789-820` |
-
-GUARDA:
-
-- O lote 1 entrega unicidade viva por `(colaborador, especie)` e a prova da migration que conserva os postos. O lote 2 prova duas atribuições simultâneas, com uma única vencedora para contas distintas da mesma espécie e possibilidade de coexistência das espécies. A prova do mutante da migration `PostoSupervisor.objects.filter(ativo=True).update(ativo=False)` pertence ao lote 1. R5-02 cobre a mesma propriedade nas portas deste lote. `app/colaboradores/models.py:688-700`, `app/colaboradores/services/estrutura.py:434-455`, `x_2_contrato.md` §10 [nao verificado em execução].
-- O lote 2 deve entregar a recusa de liberar ou trocar titular Campo com postos, inclusive com Campo bloqueada. Texto esperado **Esta pessoa ainda tem postos; solte os postos antes de liberar ou trocar a pessoa.** Interna deixa de ser impedida pelos postos. Bloquear Campo conserva postos e ligação. `app/colaboradores/services/estrutura.py:492-518`, `app/core/credenciais.py:428-465`, `x_1_corte.txt:8`
-- Desligamento pertence ao lote 2. As duas contas são relidas e bloqueadas na mesma transação, com as exceções existentes de contas protegidas. Falha na segunda trilha reverte o ato inteiro. Preservar a disciplina de travas específica do desligamento. `app/colaboradores/services/desligamento.py:184-195,241,270`, `app/core/credenciais.py:412-426`
-- Campo somente nasce por criação autorizada, sem senha utilizável. Conversão de espécie, pessoa de fora, Redefinir, Exigir, Promover, Cobrir e Emprestar Campo permanecem proibidos. O lote 3 responde `gestao_campo` exclusivamente pela ligação Campo ativa dentro de `tem_acao`, preservado o superusuário e sem escrita ou exclusão de permissões. `app/colaboradores/services/contas_setores.py:69,285-301,524`, `app/colaboradores/mixins.py:334`, `x_1_corte.txt:5-7`
-- O lote 4 entrega a nota **Só no celular**, o filtro Campo e a exclusão das contas Campo da tabela da virada. As três telas móveis preservam obra, recorte por posto e pouso próprios, depois desta fatia. `app/core/views_contas_setores.py:300-324,404-446`, `app/docs/CORTES.md:3517-3526`, `x_1_corte.txt:9-10`
-- Preservar trilha estrita, histórico, últimas atividades, quantidades, ausência de N+1, endereços antigos, filtros, foco, duas cascas e proteção de gaveta aposentada. Conservar as provas de postos, tirada, transferência e Desfazer existentes. `app/core/t
-
-[truncado em 20000 de 24880 caracteres]
-
-## 29/12 01:45 · sessao c7ea390c14b2 · ESCOPO-POR-BASE · leitura · origem=Code
-
-[resposta retida: senha_atribuida -- nao se publica credencial nem caminho de segredo]
-
-## 29/12 01:44 · sessao f1615be2d17d · - · - · origem=Ronald (tmux)
-
-Leitura concluída, somente consulta.
-
-- O lote pode retirar integralmente a busca geral, `quem_pode_ser`, `contas_livres`, `_ligar`, os seletores e `_supervisores_pessoas.html`. Preservar `supervisao_campo_lista`, que atende à gaveta de posto. `app/core/views_supervisao_campo.py:118-154`, `app/core/urls.py:57-68`, `app/templates/colaboradores/partials/_gaveta_posto_script.html:221-244`.
-- O + Supervisor deve levar a `core:contas_setores?setor=CAMPO`, conservando `app=1`. `app/core/views_contas_setores.py:404-446`, `app/colaboradores/models.py:707`.
-- Soltar mantém as contas, usa todos os postos, conserva a conferência de donos e adapta o Desfazer já no JavaScript. Hoje o botão é suprimido incondicionalmente na exclusão e a gaveta fecha mesmo quando a pessoa continua elegível. `app/templates/core/partials/_supervisores_script.html:178-202,386-397`.
-- O código da conta deve integrar cada ato sem modificar `ato['conta']` nem `ato['frase']`, consumidos por outros leitores. A mesma apresentação alimenta HTML e PDF. `app/core/atos_de_gestao.py:627-635`, `app/core/views_painel_campo.py:203-206`, `app/core/tests/test_contas_setores_atividades.py:91-92`.
-- Dependências externas comunicadas ao responsável incluem `test_chave_contas.py:484`, `test_ligacao_conta.py:766`, `test_contas_setores_catalogo.py:278`, `test_gaveta_do_posto.py:90`, `test_smoke_gaveta_do_posto.py:233`, `test_painel_campo_postos.py:112` e `test_painel_campo_externo.py:45`.
-
-Cabimento efetivo, RED, mutantes e navegador [nao verificado].
-
-## 29/12 01:44 · sessao 783d33097fc2 · - · - · origem=Ronald (tmux)
-
-Conferência concluída. Autoridade do lote 5 permanece nas portas e escritores existentes.
-
-- Quadro, gavetas e destinos consomem a ligação Campo e `motivos_para_receber_postos`. `app/core/views_supervisao_campo.py:69-99,137-145`
-- Soltar preserva as contas e verifica os postos ganhos durante a gravação. `app/core/views_supervisao_campo.py:225-246`
-- O Desfazer precisa corrigir tanto a resposta condicionada pelo servidor quanto a supressão e identificação dos destinos no JavaScript. `app/templates/core/partials/_supervisores_script.html:178,197-202`
-- A ordem vigente é postos por PK, ligações por PK e, nos escritores de conta que as adquirem, contas por PK. `app/colaboradores/services/estrutura.py:212-221,379-403,503-512`
-- As dependências de testes externos e as divergências de referências do contrato foram encaminhadas ao agente principal. Nenhum arquivo alterado ou teste executado. [nao verificado em execução] [nao verificado]
-
-_8220 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8224 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -28011,3 +28011,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:31 colhido FOLHA-GESTAO-ETAPA-3 r_p1/r.rc (02:31 rc=1): 118 de 121 verdes; os 3 que caíram procuram data-detalhe= na página, e o seletor novo escreve esse texto no script; construtor_p2 acerta em 2 linhas
 - 02:31 colhido FOLHA-GESTAO-ETAPA-3 verif_p1/r.rc (02:31 rc=75): a leitura só abre com a prova verde; rearma no commit novo
 - 02:31 colhido ESCOPO-POR-BASE construtor_tc4/r.rc (02:31 rc=0): lote 4 da conta de campo em baefe4c91 (refs/rescaldo/campo-c4), 44 de 45 linhas de produto e 35 de 35 de teste; falta o lote 5
+- 02:34 colhido ESCOPO-POR-BASE volta_c30e/r.rc (02:31 rc=0): suíte inteira das quatro peças, 23.095 testes, 0 vermelhos, em 73d6cbac1; abriram as três leituras do Codex e a leitura final da releitura na Resolver
+- 02:34 colhido DATA-DIGITADA construtor_a2/r.rc (02:32 rc=0): a resposta atrasada não troca mais o campo mudado; 74c53ed26, dentro do teto; prova r_a3 com 18 defeitos e releitura armadas
+- 02:35 colhido FOLHA-GESTAO-ETAPA-3 construtor_p2/r.rc (02:34 rc=0): 2 linhas trocadas, 11e67b18a; prova r_p2 com 5 defeitos e leitura verif_p2 armadas
