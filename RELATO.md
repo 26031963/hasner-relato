@@ -28131,3 +28131,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:58 colhido ESMERIL-V2 eixo_1_python/r.rc (03:57 rc=0): eixo 1 lido, 6 altas, 17 médias, 2 baixas e 1 fora do teto; vai na lista única do fim. DESPACHO eixo 2, segurança -> Codex leitura
 - 04:02 colhido AUSENCIA-UMA-VIGENTE laco_v7/r.rc (04:00 rc=0): DECIDIDO PELA LEI (CLAUDE.md, ENTRADA-DE-OBRA item (5)): reduzir ao que cabe no teto | contestável; o dia da 11 no cartão de período misto volta a sair como hoje. DESPACHO construtor_4 -> Codex construtor, só retirada de linha
 - 04:02 DESPACHO ESMERIL-V2: eixos 3 (dependências), 4 (front), 6 (migrations), 7 (logs) e 8 (infra) -> Codex leitura, um atrás do outro; o eixo 3 leva a comparação das versões instaladas com a base pública de falhas, feita nesta máquina
+- 04:02 DESPACHO ESCALA-BOTAO-ADMIN: escrever o pedido do construtor -> Codex leitura, na vaga que sobrou
+- 04:06 colhido DATA-DIGITADA r_a3/r.rc (04:05 rc=0): prova verde no mesmo commit, 18 de 18 defeitos pegos, navegador real nas duas cascas; a leitura do Codex já corre em verif_a3 e a leitura final vem em seguida
+- 04:06 colhido GESTAO-DE-CAMPO-CELULAR construtor_2/r.rc (04:03 rc=0): tela Pessoa construída no teto, 220 de produto e 210 de teste, commit e2f385aa5. DESPACHO r_3 -> pista, 26 defeitos; pedido_3 -> Codex leitura, escrever o pedido da tela Meu dia
