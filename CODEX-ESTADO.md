@@ -1,7 +1,160 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 19:59** · publicado em **29/12/2026 19:58** (UTC-3)
+> Ultima resposta processada: **29/12/2026 20:04** · publicado em **29/12/2026 20:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 20:04 · sessao f5b8a5c0e988 · CENTRAL-DE-ACAO-LISTA-F4 · construtor · origem=Code
+
+RESUMO: verde | perguntas de lei 0 | proximo: Code executar RED, mutantes e verificador | onde: app/chamados/services/resolver_lavrado.py:59
+
+## Entrega
+
+Implementado o item (5) nos dois arquivos autorizados.
+
+- Leitura leve do universo, com conferência das quatro referências e das respostas antes do corte. [resolver_lavrado.py:59](/home/ronald/wt-codex-central-de-acao-lista-f4-195747/app/chamados/services/resolver_lavrado.py:59)
+- Montagem completa e formatação das respostas dos casos solicitados pela apresentação. [resolver_lavrado.py:144](/home/ronald/wt-codex-central-de-acao-lista-f4-195747/app/chamados/services/resolver_lavrado.py:144)
+- Cinco testes novos, com publicação real, GET real e ampliação da cobertura da comparação existente. [test_resolver_lavrado_leitura_pagina.py:40](/home/ronald/wt-codex-central-de-acao-lista-f4-195747/app/chamados/tests/test_resolver_lavrado_leitura_pagina.py:40) [nao verificado]
+
+**Apetite cumprido.** Produto com 37 inserções e 18 remoções, totalizando 55 linhas de diff. Testes com 199 linhas. [nao verificado]
+
+## RED e contraprovas
+
+| Teste | Evidência pela leitura da BASE | [nao verificado]
+|---|---|
+| A-R1 | A montagem ORM instancia 52 colaboradores e 53 chamados antes da página. A expectativa é de 50 e 50, depois 2 e 2. `resolver_lavrado.py:59-81` na BASE. |
+| A-R2 | Busca por nome atualizado e CPF fora da primeira página. Teste novo:93. | [nao verificado]
+| A-R3 | Pílulas, HE viva, aviso, folha entregue, páginas e tokens. Teste novo:108. | [nao verificado]
+| A-R4 | Recusa empatada com a publicação, fora da página solicitada. Teste novo:159. | [nao verificado]
+| A-R5 | Referência inexistente fora da página, para cada uma das quatro entidades. Teste novo:183. | [nao verificado]
+
+Sintaxe AST dos dois arquivos conferida. Execução do RED, caracterizações e contraprovas **[nao verificado]**, conforme a divisão de responsabilidades do despacho.
+
+## Mutantes para o Code
+
+| Original | Defeito a plantar | Teste | [nao verificado]
+|---|---|---|
+| `_adaptar(linhas, leve=True)` | `_adaptar(linhas)` | A-R1 |
+| Compreensão leve de `pessoas`, linha 63 | `pessoas = Colaborador.objects.only('nome', 'cpf').in_bulk(pessoas_ids)` | A-R1 |
+| `recorte = resolver.no_recorte(casos, dados['entradas'], empresa)` | Aplicar a substituição abaixo | A-R2 |
+| `cpf=cpf` | `cpf=''` | A-R2 |
+| `_quadros(dados, he_central, lado, motivo, filtros, he_medicao, he_ausentes)` | `_quadros(dict(dados, vivos=principais), he_central, lado, motivo, filtros, he_medicao, he_ausentes)` | A-R3 |
+| `linhas = _he_atual(linhas, he_central, agora)` | Remover a linha | A-R3 |
+| `_respostas([c for c in recorte if not c['folha_paga']])` | Aplicar a substituição abaixo | A-R4 |
+| `if vigente.respondida_em != linha.resposta_em or not pergunta_respondida(vigente):` | Remover o bloco condicional e seu `return False` | A-R4 |
+| Conferência das referências, linha 75 | Acrescentar `not leve and` ao predicado do `if` | A-R5 |
+| `resolver.preencher_resposta(caso, resposta)` | `resolver.preencher_resposta(caso, None)` | Teste existente `test_56_recusa_concorrente_e_empate_com_a_fotografia` | [nao verificado]
+
+Mutante de busca, em `resolver_lavrado.py:138`.
+
+```python
+recorte = resolver.no_recorte(
+    casos, {k: v for k, v in dados['entradas'].items() if k != 'q'}, empresa)
+if dados['entradas'].get('q'):
+    primeiras = {
+        l['caso']['colab'].pk
+        for l in resolver.por_pessoa(recorte)[:50]
+    }
+    recorte = resolver.no_recorte(
+        [c for c in recorte if c['colab'].pk in primeiras],
+        dados['entradas'], empresa)
+```
+
+Mutante de conferência restrita aos principais das primeiras 50 pessoas, em `resolver_lavrado.py:139`.
+
+```python
+if not _respostas([
+    l['caso'] for l in resolver.por_pessoa(
+        [c for c in recorte if not c['folha_paga']])[:50]
+]):
+    return None, None
+```
+
+## Leitores e autoridades conferidos
+
+- Catálogo, recorte, ordenação, contadores e tokens. `resolver.py:99-142,185-232`, `views_resolver.py:324-371`.
+- Apresentação, testemunha de igualdade e casos secundários. `resolver.py:260-289`, `test_resolver_lavrado.py:35-115`, teste novo:147-157. [nao verificado]
+- Gaveta, avanço adiantado e cobrança. `views_resolver.py:392-461`, `_js_resolver.html:306-341,386-397`, `views_cobrar.py:55-63,150-190,458-511`.
+- Escritor e avisos existentes. `lista_resolver_lavrada.py:158-182,248-270,357-418`.
+
+**LEI-AKITA:** origem=`resolver_lavrado.py::_adaptar`, testemunha=linha lavrada corrigida, `no_recorte`, `por_pessoa`, `DecisaoPergunta.composta` e `pergunta_respondida`, RED=A-R1, quem-mais-le=lista, catálogo, tokens e prova de sombra, juízes novos=0, padrão=Single Source of Truth.
+
+## Pendente de certificação
+
+Suite inteira, mutantes executados, igualdade na sombra, bateria, verificador e APROVA-DIFF **[nao verificado]**. [nao verificado]
+
+As medianas anteriores à presente fatia são 0,79–0,87 s para HE e 0,78–0,85 s para Batida (`x_3_medida.txt:10-17`). A melhoria efetiva e o cumprimento do alvo de 0,5 s permanecem **[nao verificado]**.
+
+## 29/12 20:03 · sessao cdbebc234008 · O280 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 3 | proximo: resolver a regra 51 no papel | onde: CLAUDE.md:197 [nao verificado]
+
+**DIVERGENCIA** — Nenhuma identificada.
+
+**Reconferencia das correcoes**
+
+00. Sim. O construtor inteiro aguarda a resposta da regra 51. (LEIS.md:138)
+0a. Sim. A lacuna de lei sera tratada antes do codigo. (CLAUDE.md:197-205)
+0b. Sim. A vez condiciona todos os passos. (x_1_aval.txt:1)
+0c. Sim. O defeito plantado em memoria preserva a zona inviolavel. (CLAUDE.md:123,177)
+0d. Sim. Censo previo e leitura final foram incluidos. (CLAUDE.md:177)
+
+**OBSERVACAO**
+
+1. Conforme. Casos escritos pela regra antes do codigo. (app/docs/LEIS.md:138)
+2. Conforme. Uma volta, 180 linhas de teste, zero produto. Pino e gemeo medido preservados. (x_1_aval.txt:1; app/ponto/tests/test_o280_bateria_da_lei.py:54-62)
+3. Conforme. A precedencia literal do aval foi respeitada no plano. (x_1_aval.txt:1)
+4. Conforme. Mao unica, mutante, volta do meio, certificacao e opus final. (CLAUDE.md:150-177; app/docs/LEIS.md:133-135)
+5. Conforme. Nenhuma fatia seguinte foi liberada. (x_1_aval.txt:1)
+
+Escopo — O plano cabe integralmente no aval. (x_1_aval.txt:1)
+O1. Usar arquivo de teste novo, conforme o registro da bateria. (app/docs/BACKLOG.md:1785-1786)
+O2. A exclusao da dobra aparece no codigo. A autoridade da regra ainda precisa ser localizada. (app/ponto/motor_calculo_v2.py:3099; CLAUDE.md:38)
+O3. Registrar a conferencia verde pelo escritor oficial antes do construtor. (bin/disjuntor.py:3395-3396)
+
+**NAO VERIFICADO** — Registro dos documentos de 29/12, cobertura das 15 regras, estimativa de linhas, pousos anteriores, horarios e disponibilidade de vaga. [nao verificado]
+
+**O que segura o pouso** [nao verificado]
+- Lacuna da regra 51, casos incompletos ou teto excedido. (LEIS.md:138; CLAUDE.md:31)
+- Precedencias ou vaga pendentes. (x_1_aval.txt:1)
+- Censo, prova do mutante, volta do meio ou verificacao pendentes. (CLAUDE.md:150-177)
+- Suite inteira sem certificacao, arvore divergente, B3 ativo ou opus final sem aprovacao. (CLAUDE.md:176; .claude/skills/cura-e-selos/SKILL.md:50-57; .claude/skills/paradas-e-avais/SKILL.md:21-28)
+- Pouso fora da porta oficial ou comboio misturado com instrumento. (app/docs/LEIS.md:133-135)
+
+## 29/12 20:00 · sessao 8751c05fffa9 · O280 · leitura · origem=Code
+
+RESUMO: achado | nenhuma lei escrita responde | proximo: perguntar as duas opções | onde: app/docs/LEIS.md:119-120,138
+
+**Candidatas examinadas**
+
+- `app/docs/LEIS.md:119` — L-085: “A JORNADA PERTENCE AO DIA DE INICIO”. **NÃO RESPONDE PORQUE** determina a semana à qual pertence a jornada.
+- `app/docs/LEIS.md:120` — L-086: “domingo ou feriado so pagam dobra em dia NAO previsto”. Emenda: “feriado previsto DOBRA conforme feriado_em_dobra do ciclo”. **NÃO RESPONDE PORQUE** determina quando há dobra.
+- `app/docs/LEIS.md:122` — L-088: “falta e dia previsto sem trabalho e sem justificativa”. **NÃO RESPONDE PORQUE** define a falta.
+- `app/docs/LEIS.md:117` — L-097: “feriado trabalhado e lei, paga direto pelo ciclo, nao entra no filtro de autorizar HE”. **NÃO RESPONDE PORQUE** dispensa a autorização da HE.
+- `app/templates/core/manual.html:367` — “Horas extras refletem no DSR (Súmula 172 TST).” **NÃO RESPONDE PORQUE** não especifica a inclusão da dobra.
+- `app/ponto/tests/test_feriado_sumula146.py:1` — “feriado trabalhado paga TODAS as horas em dobro”. **NÃO RESPONDE PORQUE** descreve o pagamento do feriado.
+- `app/ponto/tests/test_feriado_12x36_art59a.py:5-10` — Art. 59-A: “serao considerados compensados os feriados”. **NÃO RESPONDE PORQUE** trata da compensação no 12x36.
+- `app/docs/CORTES.md:967` — “A dobra de feriado devida pelo ciclo [...] fica fora da conta do PRONTO de frota”. **NÃO RESPONDE PORQUE** trata do critério de aprovação da obra.
+- `app/docs/BACKLOG.md:2485` — “HE e reflexo no DSR saem menores que a regra (L-085)”. **NÃO RESPONDE PORQUE** trata do previsto descontado repetidamente.
+- `app/docs/BACKLOG.md:1781` — “SDF/intermitente em feriado NAO recebe dobra”. **NÃO RESPONDE PORQUE** delimita quem recebe a dobra.
+- `app/docs/RELATO-ARQUIVO.md:20348-20349` — “a folga trabalhada paga 100% tambem e extra; o cartao soma o que o TXT emite”. **NÃO RESPONDE PORQUE** trata do total de extras apresentado no cartão.
+- `app/docs/LEIS.md:889` — CCT PR000251/2026, cl. 25: “folgas semanais compensando domingos e feriados sem dobra ou HE a 100%”. **NÃO RESPONDE PORQUE** trata especificamente do regime SDF.
+- `app/docs/LEIS.md:928,982` — CCTs PR000573/2026 e PR000687/2026: “piso [...] com DSR incluído”. **NÃO RESPONDEM PORQUE** tratam de comissionados.
+- `app/core/regua_cct.py:138-140` — CCT cl. 38-d: “considerada normal de 60 (sessenta) minutos”. **NÃO RESPONDE PORQUE** trata da duração da hora noturna.
+
+**Limite documental:** `app/docs/cct/` não consta na cópia. O inteiro teor da Lei 605/49, das Súmulas 146 e 172 e das convenções permanece [nao verificado]. A skill de validação exige a resposta pela regra (`.claude/skills/validacao-do-calculo/SKILL.md:15-16`).
+
+**Pergunta ao Ronald**
+
+As horas trabalhadas em dia pago em dobro também devem aumentar o reflexo das horas extras no repouso?
+
+Exemplo hipotético, mantendo cinco dias trabalhados, dois repousos, 2h30 extras comuns e 5h trabalhadas em feriado pago em dobro. Fórmula de referência em `app/ponto/tests/test_dsr_reflexo_sumula172.py:4-5`.
+
+- **A — Excluir a dobra:** 150 ÷ 5 × 2 = **60 minutos (1h)** de reflexo.
+- **B — Incluir a dobra:** (150 + 300) ÷ 5 × 2 = **180 minutos (3h)** de reflexo.
+
+A opção B acrescentaria 2h de reflexo à apuração. Ambas preservam o pagamento da dobra. A diferença monetária efetiva no holerite está [nao verificado].
+
+**Regra 51 permanece sem resposta normativa localizada.**
 
 ## 29/12 19:59 · sessao dbdf2f5b06f5 · O280 · verificador · origem=Code
 
@@ -1077,137 +1230,4 @@ Sim. A Resolver já dispõe das peças necessárias.
 
 **Tamanho estimado:** uma fatia de 30–60 linhas de produto e 50–100 linhas de testes, sem migration. Cumprimento do teto de 2 s após a mudança [nao verificado]. [nao verificado]
 
-## 29/12 17:51 · sessao 2c00ed291c48 · GESTAO-DE-CAMPO-CELULAR · leitura · origem=Code
-
-RESUMO: achado | mesma classe sim | segura o pouso nao | proximo: decidir pelo encerramento da fatia | onde: app/chamados/services/resolver_lavrado.py:124
-
-### 1. Mesma classe? Sim.
-
-- Leitura anterior — “Meu dia ainda revela informação pela contagem de casos.” `x_2_leitura_anterior.md:3`
-- Leitura nova — “Aviso de chamado interno ainda pode alterar a tela do titular.” `x_1_leitura_nova.md:3`
-
-A classe é a interferência indireta do chamado interno na tela. A consequência concreta mudou. O LACO por classe se aplica. `CLAUDE.md:222-226`
-
-### 2. O fato
-
-O chamado aberto pela equipe já existe antes do aviso. A abertura pelo aplicativo não gera aviso da Resolver. `app/api/views.py:2133-2147`, `app/chamados/services/lista_resolver_lavrada.py:310-323`
-
-A transição do interno gera um aviso. Qualquer aviso pendente ou falho faz Meu dia abandonar a fotografia e ler ao vivo. `app/chamados/signals.py:440-449`, `app/chamados/services/resolver_lavrado.py:124-127`, `app/core/views_gestao_campo.py:79-83`
-
-- **(i) Conteúdo do interno:** no caminho do B1, nenhum fato do chamado interno chega à página. Os chamados próprios estão excluídos do universo nas duas leituras. `app/core/views_gestao_campo.py:79-83`
-- **(ii) Atualidade:** aparece um Pedido da equipe que já existia. A contagem passa a refletir essa leitura mais recente. `app/core/views_gestao_campo.py:93-107`, `app/templates/core/_gestao_campo_meu_dia.html:26-29`
-
-O titular consegue perceber uma atualização. Atribuí-la ao próprio chamado é impossível apenas por essa observação, pois qualquer aviso produz o mesmo efeito. `app/chamados/services/resolver_lavrado.py:124-127`
-
-### 3. O corte proíbe?
-
-A frase pertinente é “o titular ver chamado interno dele”. `app/docs/CORTES.md:3533`
-
-A letra do corte protege o conteúdo, as listas e os números relativos ao interno. O efeito de atualização global descrito pelo B1 fica fora dessa proibição literal. `app/docs/CORTES.md:3530-3533`
-
-### 4. Segura o pouso pelo PRINCIPIO? Não, por este achado. [nao verificado]
-
-Nenhuma das hipóteses foi demonstrada pelo B1. A mudança ocorre na atualidade da leitura, sem gravação ou alteração de folha. Regressão introduzida pela volta e reprodução executada permanecem [nao verificado]. `CLAUDE.md:166-172`, `app/core/views_gestao_campo.py:79-83,109-120`
-
-Na Resolver também existe atualização provocada por avisos. Entretanto, seu caminho normal reconcilia somente as pessoas alcançadas pelo aviso. Meu dia força a leitura viva integral do seu recorte. `app/chamados/views_resolver.py:324-329`, `app/chamados/services/resolver_lavrado.py:30-45,124-127`
-
-A existência desse efeito na Resolver atualmente em produção é [nao verificado].
-
-### 5. Impacto
-
-- **B1 anterior:** 71 chamados em 67 pessoas, zero supervisores atingidos pela pergunta escondida. `x_5_medida.txt:3-5`
-- **B1 atual:** um supervisor no universo medido. Quantos efetivamente experimentaram a atualização pelo aviso interno [nao verificado]. `x_5_medida.txt:3`
-- **Minutos alterados:** zero em qualquer competência, pela natureza de leitura da tela. `app/docs/CORTES.md:3526`, `app/core/views_gestao_campo.py:109-120`
-
-A redução prevista abaixo de dez pessoas, sem dinheiro exportado errado, é lista ao DP ou aviso simples. `CLAUDE.md:250-253`
-
-### 6. Saídas
-
-| Saída | Linhas de produto | Risco |
-|---|---:|---|
-| **(a) Subir como está** | 0 | Atualização global permanece. A leitura viva medida em 5,3 s excede o limite. `x_7_fatos.txt:3` |
-| **(b) Reduzir Meu dia às informações operacionais**, deixando os casos em Pessoa | Estimativa de 4 inserções e 45 remoções | Perde a fila consolidada, mas elimina a consulta responsável pela leitura de 5,3 s. Tempo resultante [nao verificado]. `app/core/views_gestao_campo.py:62-107`, `app/templates/core/_gestao_campo_meu_dia.html:23-31` |
-| **(c) Encerrar sem subir**, usando Pessoa | 0 | Perde a terceira tela. Os casos continuam disponíveis individualmente. `app/core/views_gestao_campo.py:220-246` |
-
-A opção **(b)** preserva o leitor da Resolver. Exige aprovação da redução de escopo e nova medida de tempo. `app/docs/CORTES.md:3532-3533`
-
-**Recomendo (c).** O teto está esgotado, existe uma saída pela tela Pessoa e o comboio independente já foi remontado. A lei viva favorece o encerramento nessas condições. O aval determina devolver a decisão ao seu autor. `CLAUDE.md:270-281`, `x_7_fatos.txt:4-5`, `x_6_conferencia_do_aval.md:14`
-
-Identidade Git da cópia [nao verificado]. Nenhuma suíte executada ou arquivo alterado. [nao verificado]
-
-## 29/12 17:43 · sessao 44fe2541d46a · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 1 | commit 2e4ffe908c6d7b9f6c49bcb1b988f4a94c17c230 | proximo: corrigir o efeito do aviso interno sobre Meu dia | onde: app/chamados/services/resolver_lavrado.py:124
-
-**B1 — Aviso de chamado interno ainda pode alterar a tela do titular.**
-
-- Qualquer aviso pendente força a leitura viva, independentemente do colaborador envolvido. `app/chamados/services/resolver_lavrado.py:114-136`.
-- Reprodução prevista: com fotografia válida e pelo menos um caso da equipe, um subordinado abre novo Pedido por `/api/chamados/abrir/`. Essa porta não emite aviso da Resolver. O titular abre Meu dia e ainda recebe a fotografia anterior. `app/api/views.py:2133-2149`, `app/chamados/services/lista_resolver_lavrada.py:310-323`.
-- Antes da próxima fotografia, o DP passa um chamado interno do titular para `em_analise` pela porta `chamados:resolver_decidir`. O aviso produzido força a leitura viva. O novo Pedido da equipe aparece e aumenta a contagem, embora a equipe permaneça idêntica entre as duas consultas. `app/chamados/services/fio.py:1153-1166`, `app/chamados/signals.py:440-449`, `app/core/views_gestao_campo.py:79-83`.
-- Teste que falharia: ampliar `test_Meu_dia_R15_R19_fotografia_e_lote` com esse intervalo e comparar as páginas antes e depois do ato interno. O teste atual mantém a fotografia sincronizada ao conferir o aviso. `app/core/tests/test_gestao_campo.py:638-648`. Reprodução executada [nao verificado].
-
-**Demais conferências**
-
-1. O bloqueio direto de x_4 fechou. Todos os chamados do titular saem do universo antes da seleção por folha paga, nas duas leituras. `app/core/views_gestao_campo.py:79-83`.
-2. Busca, presença e batidas usam cadastro e fatos operacionais. HE fica fora da fila. Números e frase de tela vazia derivam dos casos retornados. `app/core/views_gestao_campo.py:63-75,107`, `app/chamados/services/resolver.py:162`, `app/templates/core/_gestao_campo_meu_dia.html:23-31`.
-3. A costura de pergunta para chamado de outro colaborador é recusada na porta de produção. Vínculos cruzados legados [nao verificado]. `app/chamados/services/fio.py:1333-1338,2265-2281`.
-4. O Pedido próprio permanece em Pessoa, inclusive com conferência explícita na fixture. `app/core/views_gestao_campo.py:220,246`, `app/core/tests/test_gestao_campo.py:408-416`.
-5. Para a equipe, permanecem o universo autorizado, o cálculo de dono, motivo, data, ordem e números. A expressão da data é a mesma do ramo anterior da equipe. `app/core/views_gestao_campo.py:79-107`.
-6. O teste novo cruza efetivamente o corte de 20 para 21/12, confere `folha_paga` na fotografia, distingue os dois leitores e compara o HTML inteiro. `app/core/tests/test_gestao_campo.py:576-590`, `app/ponto/janelas.py:36-45`.
-7. As conferências de dono, motivo, resposta, números, integridade e consultas permanecem. O limite que deixou m23 passar foi apertado. `app/core/tests/test_gestao_campo.py:557-574,621-634,664-671`.
-8. As provas fornecidas registram os dez defeitos capturados após o ajuste. A asserção exata de cada falha não consta do relato [nao verificado]. `x_3_provas.txt:1-15`.
-9. O patch fornecido respeita o aval quanto aos arquivos alterados. Identidade Git da cópia e ausência de outras alterações [nao verificado].
-
-**Fila nova (1)**
-
-- Testes Gestão de Campo — acrescentar conferência positiva da mudança de data de um Pedido da equipe e da ordem esperada dos casos. `app/core/tests/test_gestao_campo.py:571-590,638-640`.
-
-Não executei suíte nem reprodução. A ocorrência do B1 em produção permanece [nao verificado]. [nao verificado]
-
-## 29/12 17:42 · sessao ec44d32830b1 · UI-RESCISAO-V2 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar REDs, mutantes e suíte | onde: app/folha/tests/test_rescisao_ato_unico.py:86
-
-**Construção entregue na cópia.** A gaveta chama o mesmo executor do cadastro, com reconferência das permissões sob a trava e retorno à posição atualizada (`app/folha/views_rescisao.py:196`, `app/colaboradores/services/desligamento.py:165`).
-
-### Teto
-
-| Categoria | Linhas adicionadas | Teto |
-|---|---:|---:|
-| Produto | 134 | 140 |
-| Testes | 317 | 320 | [nao verificado]
-
-Contagem por `git diff --numstat` contra a base, acrescida dos dois arquivos novos. `git diff --check` passou. [nao verificado]
-
-### Mutantes para o RED-CERTO
-
-Todos pendentes de execução [nao verificado]. As referências aos testes abaixo são de `app/folha/tests/test_rescisao_ato_unico.py`.
-
-| RED | Defeito a plantar | Teste que deve cair | [nao verificado]
-|---|---|---|
-| R1 | Trocar o predicado por `pode_desligar=colaborador.situacao == 'ativo'` (`app/folha/views_rescisao.py:176`). | Linha 86 |
-| R1 | Remover `as desligar_url` da resolução da rota (`app/templates/folha/_rescisao_posicao.html:102`). | Linha 86 |
-| R2 | Substituir a chamada ao executor na gaveta por `ok, mensagem = True, 'Desligamento efetuado. Acesso bloqueado.'` (`app/folha/views_rescisao.py:214`). | Linhas 126 e 144 |
-| R3 | Trocar a condição de data obrigatória por `if False:` (`app/folha/views_rescisao.py:211`). | Linha 153 |
-| R3 | Suprimir, individualmente, as recusas `if _dd > hoje + timedelta(days=TETO_AVISO_DIAS):` e `if not motivo:` (`app/colaboradores/services/desligamento.py:85`, `:92`). | Linha 153 |
-| R3 | Trocar `return False, str(recusa)` por `raise` na conta protegida (`app/colaboradores/services/desligamento.py:216`). | Linha 153 |
-| R3 | Trocar o retorno final por `return posicao`, suprimindo o registro da recusa (`app/folha/views_rescisao.py:222`). | Linha 153 |
-| R4 | Suprimir individualmente `ver_folha`, o recorte de visibilidade e as conferências de `editar_cadastro` (`app/folha/views_rescisao.py:185`, `:187`, `:202`, `:209`). | Linha 167 |
-| R4 | Suprimir `ator = conferir_acesso(dono)` e a condição que o envolve (`app/colaboradores/services/desligamento.py:165`). | Linha 167 |
-| R4 | Remover `@require_POST` ou tornar a rota isenta de CSRF (`app/folha/views_rescisao.py:195`). | Linha 187 |
-| R5 | Suprimir a recusa `if esta_desligado(colaborador):` (`app/colaboradores/services/desligamento.py:63`). | Linha 195 |
-| R5 | Suprimir a guarda do agendamento idêntico. Em outro mutante, substituí-la por `if colaborador.data_demissao: return` (`app/colaboradores/services/desligamento.py:234`). | Linha 195 |
-| R6 | Suprimir a condição `if(ok)` antes de `f.submit()` ou de `e.detail.issueRequest(true)` (`app/templates/core/_dialogo.html:249`, `:276`). | Linha 211 |
-| R6 | Retirar o nome da composição do aviso ou suprimir as verificações `isConnected` da caixa (`app/templates/core/_dialogo.html:229`, `:184`). | Linha 211 |
-| R6 | Retirar `hx-disabled-elt="#btn-desligar"` (`app/templates/colaboradores/_desligar_form.html:5`). | Linha 211 |
-| R7 | Fixar `pessoa.sem_txt = True`, suprimir `por_pessoa[pk].sem_txt = False` ou inserir `pessoa.empresa.refresh_from_db()` no laço (`app/folha/services/rescisao.py:57`, `:63`). | Linha 268 |
-| R7 | Suprimir `participante.substituido_por_id is None` do predicado compartilhado (`app/folha/services/rescisao_veredito.py:113`). | Linha 268 |
-| R8 | Fixar `edita_cadastro=True` ou `edita=True`. Em outro mutante, remover `edita_cadastro and` do link da empresa (`app/folha/views_rescisao.py:157`, `:175`, `app/templates/folha/_rescisao_previa.html:31`). | Linha 298 |
-
-**Certificação pendente:** REDs, mutantes, navegador, suíte inteira e APROVA-DIFF [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/folha/views_rescisao.py:196, testemunha=executar_desligamento, RED=R1 a R8, quem-mais-le=2, juizes novos=0, padrao=Single Source of Truth.
-
-**AVISO AO RONALD:** O DP poderá informar a data e o motivo, confirmar o desligamento e acompanhar a prévia e o TXT na própria gaveta (`app/templates/colaboradores/_desligar_form.html:2`, `app/folha/views_rescisao.py:221`).
-
-_8499 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8502 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
