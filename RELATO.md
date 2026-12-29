@@ -28766,3 +28766,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 13:41 colhido V3-MAPA-REFAZ-2912-1310 r.rc (13:36 rc=0): conferência verde, 0 divergências
 - 13:41 colhido ARQUIVOS-FATIA-2-2912-1315 volta_1336/r.rc (13:36 rc=1): uma divergência no pedido, corrigida; reconferência armada
 - 13:42 clear nao dado, seguiu
+- 14:05 registrado o aval RESOLVER-PISCA-2912-1345 (chegou 13:57): PROMPTS, CORTES, LEIS e BACKLOG; conferência no Codex armada em logs/avais/RESOLVER-PISCA-2912-1345, larga quando a bateria soltar a máquina.
+- 14:05 DESPACHO RESOLVER-PISCA-2912-1345: conferência do aval, estudo do item (4), estudo do item (3) e verificador do item (1) -> Codex | junção, provas, medida e igualdade -> sessão, por lançador | leitura final do item (1) -> opus.
+- 14:05 RESOLVER-PISCA, item (1): a cura pronta (8620680ef e 70023ff68) entrou sem conflito sobre o topo do quinto comboio, dce06dabb, mesmo conteúdo da original; prova refeita em logs/CENTRAL-DE-ACAO-LISTA/he3 (recorte na sobra da pista3, volta atrás da do quinto comboio, verificador depois).
+- 14:05 RESOLVER-PISCA, itens (2) e (6): medida por pedaço em logs/CENTRAL-DE-ACAO-LISTA-F4/medida_pedacos, em produção, só leitura, depois do pouso do terceiro comboio; prova de igualdade em logs/CENTRAL-DE-ACAO-LISTA/he3/igual, na cópia do banco, depois da medida.
+- 14:06 colhido ESCOPO-POR-BASE volta_c46/r.rc (14:05 rc=0): suíte inteira do terceiro comboio refeito verde, 23.355 testes; falta a bateria de selos para o pouso
