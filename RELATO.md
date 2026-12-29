@@ -19923,6 +19923,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 11:49:51 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4ca4f6f1f1 (4292 car., na trilha privada)
+
+**29/12 11:44:53 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2f52b94cbf (390 car., na trilha privada)
+
+**29/12 11:44:50 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0bcce30eb5 (806 car., na trilha privada)
+
 **29/12 10:42:29 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fcc95460da (1106 car., na trilha privada)
 
 **29/12 10:33:18 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2600e25f93 (270 car., na trilha privada)
@@ -28594,3 +28600,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 11:34 disjuntor perguntado peça por peça para o segundo comboio: 4, 5 e 7 livres; 2, 3 e 6 com o recibo do diff no laudo; a peça 1 (TXT-RESCISAO-DOMINIO) seria recusada, porque a liberação das 10:57 é da árvore da remissão. PAREI ! no topo pedindo o rearme
 - 11:39 aval "QUADRO, pode a volta" repetido no contexto limpo: já recebido às 11:34, construtor_t2x e construtor_1p armados
 - 11:39 o aval das 11:34 estava sem recibo de conferência, e o portão recusaria os construtores das duas obras (construtor_t2x, construtor_1p, construtor_md5, construtor_tc12). DESPACHO ESCOPO-POR-BASE: conferência do aval -> Codex verificador (logs/avais/QUADRO-MAIS-UMA-VOLTA-2912-1134), larga no fim da bateria; os construtores cedem a vez até o recibo verde
+- 11:47 colhido ESCOPO-POR-BASE c39h/host/r.rc (11:45 rc=0): bateria de selos do segundo comboio VERDE, 146 selos, topo 74251c3a6
+- 11:47 colhido ESCOPO-POR-BASE c39h/pouso/r.rc (11:45 rc=2): o pouso parou antes do primeiro merge, 0 de 7 no ar. O portão cobra a leitura do Codex sobre o inventário da sombra (verif_inv, 10:09), que tem 2 bloqueios; às 10:14 a sessão os mandou à lista, e o portão não aceita isso, com razão
+- 11:47 colhido ESCOPO-POR-BASE r_tc11/r.rc (11:42 rc=1): 64 dos 65 defeitos pegos, s8 inclusive; só o v3 passou, como já se sabia às 11:25. O teste que falta é o do construtor_tc12
+- 11:47 colhido ESCOPO-POR-BASE construtor_arq1/r.rc (11:42 rc=2): esperava a prova da conta de campo verde; relança com a r_tc12
+- 11:47 colhido ESCOPO-POR-BASE construtor_ob1/r.rc (11:45 rc=75): espera as contas no ar; relança junto com o pouso
+- 11:47 colhido QUADRO-MAIS-UMA-VOLTA-2912-1134 r.rc (11:47 rc=1): a conferência do aval achou uma divergência só, no plano da sessão: o verificador vinha antes da volta do meio (CLAUDE.md:150-154). Ordem corrigida; DESPACHO ESCOPO-POR-BASE: reconferência -> Codex verificador. Os quatro construtores seguem cedendo a vez
+- 11:49 colhido QUADRO-MAIS-UMA-VOLTA-2912-1134 r.rc (11:49 rc=0): reconferência do aval VERDE, 0 divergências, recibo gravado; a trava de vez saiu sozinha e os construtores das duas obras podem abrir
