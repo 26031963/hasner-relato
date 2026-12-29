@@ -1,4 +1,4 @@
-AVISO: CLEAR devido desde 10:13
+RESPONDIDA por clear_auto (10:42 29/12; o /clear veio colado no texto do aval e não limpou, a sessão segue com o mesmo contexto): PAREI: ! CLEAR | espera Ronald
 
 RESPONDIDA por clear_auto (09:51 29/12; o /clear veio colado no texto do aval e não limpou, a sessão segue com o mesmo contexto): PAREI: ! CLEAR | espera Ronald -- (09:49 29/12) PRONTO PARA CLEAR: nenhuma leitura final viva. Seguem sozinhos, com rc em arquivo: bateria e pouso do c36d, suítes volta_c39e e volta_c40, bateria e pouso do c39e, e o que larga atrás da bateria. Retomada em logs/ESCOPO-POR-BASE/RETOMADA-2912.md
 
@@ -19911,6 +19911,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 10:42:29 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fcc95460da (1106 car., na trilha privada)
+
 **29/12 10:33:18 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2600e25f93 (270 car., na trilha privada)
 
 **29/12 10:09:05 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:724bc3515a (2496 car., na trilha privada)
@@ -28540,3 +28542,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:36 PROVA-NA-MEMORIA: leitura final APROVADA na árvore 0e5fc0489 (final/laudo_c41.md); nada segura. Nenhum Docker real rodou com a linha ainda: a primeira prova real é o passo 5 do bloco da pista 2, que é ato do Ronald
 - 10:36 DESPACHO ESCOPO-POR-BASE: quadro e conta de campo juntos sobre o topo dos instrumentos (c42, 144b95700, diffs iguais aos lidos); leitura final do quadro -> opus agora; a do campo espera a prova r_tc11 e a leitura verif_tc11
 - 10:36 suíte inteira do quinto comboio (volta_c42) armada: espera a dos instrumentos, a prova e a leitura da conta de campo
+- 10:42 RETOMA-VAGA: vaga vazia pela bateria do segundo comboio (máquina sozinha até perto de 11:14), não por fila; quatro construtores armados para o fim dela
+- 10:42 junção do quinto comboio (144b95700): import tardio 0 acusados e inventário de dado pessoal 0 colunas de fora, contra o topo dos instrumentos
