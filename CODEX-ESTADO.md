@@ -1,7 +1,122 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 07:22** · publicado em **29/12/2026 07:23** (UTC-3)
+> Ultima resposta processada: **29/12/2026 07:27** · publicado em **29/12/2026 07:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 07:27 · sessao 17b3e345b73b · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 8 | proximo: juntar a fila e abrir a fatia 1 na vez prevista | onde: bin/codex_pergunta.sh:335
+
+**DIVERGENCIA:** nenhuma. O plano corrigido respeita a cerca de escrita do wrapper e o escopo dos dois itens do aval. `bin/codex_pergunta.sh:335-359`, `x_1_aval.txt:5-10`.
+
+**OBSERVACAO**
+
+1. Trancar depois do TXT tem fundamento expresso. A tranca encerra chamados e perguntas sem alterar ata, célula ou folha. `app/docs/CORTES.md:1137`, `app/ponto/services/fechamento.py:1803-1814`.
+2. A parada pela volta curta foi expressamente dispensada. Registrar os dois pontos restantes, com os números fornecidos. `app/docs/CORTES.md:3244`, `x_1_aval.txt:5-7`.
+3. Preservar o comboio montado e manter os avisos da Resolver fora do pouso da batida. `app/docs/CORTES.md:3322`.
+4. Os dois passos precisam respeitar a árvore certificada, o merge seguido de deploy e o APROVA-DIFF correspondente quando exigível. `.claude/skills/raias-e-pouso/SKILL.md:42-49`, `bin/disjuntor.py:2587`.
+5. A fatia 1 deve detectar arquivo faltante da corrida atual, preservar a retenção existente e retornar exit 1 na falha. `scripts/backup_tenant.sh:9-17`, `bin/cron_run.sh:22-38`.
+6. Incluir expressamente no plano da cópia a suíte inteira verde, a bateria de host e a certificação antes do pouso. `CLAUDE.md:176-178`, `.claude/skills/suite-e-pistas/SKILL.md:18-23`.
+7. A cópia fica concluída quando houver primeiro efeito real medido e registrado. `.claude/skills/raias-e-pouso/SKILL.md:67-72`.
+8. Descer a parada como RESPONDIDA pelo aval e registrar as fatias restantes sem vez. `.claude/skills/paradas-e-avais/SKILL.md:54-56`, `x_1_aval.txt:6-8`.
+
+**NAO VERIFICADO**
+
+- Registro dos dois avais mais recentes e atualização de 29/12 do BACKLOG na árvore viva. [nao verificado]
+- Conteúdo do commit `6bf415d0c`, provas anteriores e composição efetiva dos comboios. [nao verificado]
+- Identificador da pessoa de 09/2026, números do painel e confirmação independente das 39 combinações de produção. [nao verificado]
+
+**3. Condições restantes do BATIDA-RESPONDE-ANTES-2612-1355**
+
+- Caso de origem na sombra, com o pico das 07:00. `app/docs/CORTES.md:2286`.
+- TXT com contas pendentes igual, linha a linha, ao TXT posterior. `app/docs/CORTES.md:2286`.
+- Provar HE nova, mudança de veredito e empresa sem mensal, conforme o complemento. `app/docs/CORTES.md:2288`.
+- Número final igual nos dois caminhos em todas as provas do contrato. `app/docs/CORTES.md:2286`.
+- Chave desligada, resposta e consultas iguais às atuais, salvo leitura da chave. `app/docs/CORTES.md:2286`.
+- Chave ligada, falha do pedido preserva a batida e dispara a conta na hora. `app/docs/CORTES.md:2286`.
+- Tempo de chegada da conta medido. `app/docs/CORTES.md:2286`.
+- Preservar as regras de aprovação, conta pendente, alarme e competência guardada. `app/docs/CORTES.md:2286`.
+- Manter a marca de conta chegando nos leitores determinados. `app/docs/CORTES.md:2288`.
+- Caiu a espera pela entrega da competência 12. A ativação da chave continua reservada ao titular, empresa por empresa. `app/docs/CORTES.md:3314-3321`.
+- Permanecem os demais portões obrigatórios, inclusive RED, mutantes, suíte e leitura final. `app/docs/CORTES.md:2286`, `CLAUDE.md:175-178`.
+
+**4. Cópia do banco**
+
+- Comando principal e dump por cliente: `scripts/backup_all.sh:5-8`, `scripts/backup_tenant.sh:9-17`.
+- Chamador diário às 04:25: `app/config/crons.py:327`, `app/config/crons.py:2045`.
+- Aviso por Pauta de sistema à TI e contador no placar: `bin/cron_run.sh:27-38`, `app/core/services/crons_quebrados.py:48-66`, `bin/placar_code.sh:471-473`.
+- Fora da JUIZ-FECHADA e proibido ao Codex construtor. A própria sessão constrói corretamente em cópia. `bin/codex_pergunta.sh:335-359`, `.claude/skills/codex-e-agentes/SKILL.md:43-45`.
+
+## 29/12 07:26 · sessao 75bee786fa27 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: verde | fila 4 | commit ca14dd811b8803bd3c5b0c36a3c72928df0096c1 | proximo: suíte inteira no topo do comboio | onde: app/core/tests/test_contract_configuracao_nao_mente.py:254
+
+**1. Retirada da folga**
+
+- Sim, pelo diff fornecido. Mudam as contagens do TXT e uma linha de contexto do miolo. Senha, tela e data têm diferenças vazias. `x_2_diferenca_do_encaixe.txt:1-26`.
+- Nenhuma dependência residual dos quatro identificadores procurados no código de produção. O único homônimo em teste trata do botão Cobrar dia. `app/chamados/tests/test_cobrar_dia.py:98-107`.
+
+**2. Contratos — contagens conferidas por leitura estática**
+
+- Configuração: 46 CONSUMIDO, 27 CADASTRO, zero SEM_EFEITO, 73 declarações. `app/core/tests/test_contract_configuracao_nao_mente.py:239-257`.
+- Classificação: 9 em A2−A1 e 131 em B2−B1, listas integralmente iguais ao censo recalculado. `app/core/medida_turno_do_par.py:447`, `app/core/tests/test_medida_turno_do_par.py:633-637`.
+- Mapa: as dez linhas da tabela de cobertura conferem. Família tela com 12 juízes, uma pergunta sem juiz e 106 pendentes. `app/docs/MAPA.md:95-106`, `app/core/juizes.py:755-774`.
+
+**3. Migrations — ordem compatível**
+
+- Colaboradores: cadeia única 0059 → 0060 → 0061 → 0062 → 0063. `app/colaboradores/migrations/0060_empresa_data_inicio_rescisao.py:5`, `0061_contas_e_setores.py:171`, `0062_nome_reservado_conta.py:8`, `0063_conta_praca.py:6`.
+- Core 0019 depende de core 0018 e colaboradores 0059. Folha 0015 depende de folha 0014 e colaboradores 0059. `app/core/migrations/0019_troca_obrigatoria_da_conta.py:42-45`, `app/folha/migrations/0015_rescisao_e_quem_saiu_no_mensal.py:74-78`.
+- Nenhuma dependência de ponto 0083. Ponto termina em 0082. A ordem TXT → senha → miolo → tela → data é compatível com as dependências declaradas. Aplicação isolada em banco [nao verificado].
+
+**4. Ponto 5 de x_5 — bloqueio encerrado pelo corte**
+
+- O item (2) determina expressamente: “a marca se le na entrada, por qualquer porta de login, e fica na sessao” e “Quem estava dentro quando eu clico Exigir so e cobrado na proxima entrada”. `app/docs/CORTES.md:3251`.
+- A cláusula geral que segura o pouso por acesso de conta marcada deve ser lida junto dessa regra específica. A derrubada de sessões é exigida para Redefinir. `app/docs/CORTES.md:3251-3252,3264`.
+- A migration semeia a marca, o login carimba a sessão e o middleware lê esse carimbo. O comportamento corresponde ao corte. `app/core/migrations/0019_troca_obrigatoria_da_conta.py:15-38`, `app/core/signals.py:75-88`, `app/core/middleware.py:13-15`.
+- A sonda das 07:14 registra 27 contas, cinco seriam marcadas e zero tinham sessão aberta. `x_7_sessoes_medidas.txt:1`.
+
+**Fila — quatro itens já registrados em x_5**
+
+- Autoria da criação de cliente. `app/core/observ.py:119`.
+- Concentração de apresentação. `app/core/views_contas_setores.py:262`.
+- Enter seguido da seta do mês. `app/templates/core/_data_digitada.html:1-7`.
+- Data da gestão de campo. `app/templates/core/partials/_painel_campo_dia.html:8-9`.
+
+Identidade Git independente, regeneração integral do mapa, suíte inteira e estado de produção posterior à sonda [nao verificado]. [nao verificado]
+
+## 29/12 07:25 · sessao ca205fef592a · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 4 | commit 1ae27bc38fe723215ebdef84678a367c6d86963e | proximo: corrigir o recorte da data do fato | onde: app/core/views_gestao_campo.py:96
+
+## Bloqueio
+
+**B1 — Informação do chamado interno altera a data e a contagem dos chamados comuns do titular.**
+
+- `dias_do_fato` consulta todas as perguntas da disputa do chamado comum, inclusive aquelas cujo destino é um interno excluído. A filtragem por âncora acontece depois, quando o mês já foi composto. `app/chamados/juizes.py:234-245`, `app/core/views_gestao_campo.py:96-105`.
+- Reprodução pela porta HTTP: na fixture existente, deixar `self.credito` sem data própria e atribuir 03/01/2027 à pergunta destinada a `self.internos[0]`. Entrar como titular e abrir `/webview/gestao-campo/pessoa/<pk>/mes/2026/12/` e depois janeiro. O chamado comum desaparece de dezembro e revela em janeiro a data da pergunta excluída. `app/core/tests/test_gestao_campo.py:318-335`, `app/core/views_gestao_campo.py:99-103`.
+- **Teste que falharia:** ampliar R10 e R16 para exigir que alterar exclusivamente uma pergunta ancorada num interno preserve as datas, listas e contagens dos chamados visíveis ao titular. `app/core/tests/test_gestao_campo.py:386`.
+- Reprodução demonstrada pelo código. Execução HTTP e ocorrência em produção [nao verificado].
+
+## Conferência dos sete pontos
+
+1. **Recorte:** as quatro portas compartilham a autorização, reconsultam a CAMPO ativa e os donos vigentes, e buscam a pessoa dentro da equipe autorizada. Parâmetros de consulta não ampliam esse universo. `app/core/urls.py:27-30`, `app/core/views_gestao_campo.py:131-145`, `app/colaboradores/services/estrutura.py:349-357`.
+2. **Titular:** lista, histórico direto, crédito das perguntas e marca do chamado no calendário têm recorte autorizado. A exceção identificada é B1. `app/core/views_gestao_campo.py:95-108,144-145`, `app/colaboradores/services/calendario.py:647-667`.
+3. **Sigilo:** assunto, descrição, opções e respostas livres ficam fora da projeção. Histórico usa rótulos fixos. A frase de entrega ao aparelho contém somente estados e horários. `app/core/views_gestao_campo.py:85-123,167-170`, `app/chamados/services/pergunta_no_aparelho.py:78-88`.
+4. **Número:** turno noturno, marcos, horários, batidas retratadas e GPS vêm dos leitores da casa. O calendário utiliza o D4. Não identifiquei cálculo próprio de ponto. `app/core/views_gestao_campo.py:156-173`, `app/chamados/services/resolver.py:360-390`, `app/colaboradores/services/calendario.py:824`.
+5. **Só lê:** GET e HEAD são os únicos métodos aceitos. Nenhum escritor funcional identificado no fluxo novo. O telefone utiliza `tel:`, com os dígitos do cadastro. `app/core/views_gestao_campo.py:131-135`, `app/colaboradores/services/ficha.py:230`, `app/templates/core/_gestao_campo_pessoa.html:5`. Escrita indireta em execução [nao verificado].
+6. **Custo:** há crescimento por dia com batida e por entrada, inclusive no mês. `app/colaboradores/services/calendario.py:831,916`, `app/ponto/presenca.py:29-80`.
+7. **Página que cai:** data inválida é recusada, telefone ausente é tratado e dia sem célula recebe uma estrutura vazia do leitor. `app/core/views_gestao_campo.py:138-140`, `app/templates/core/_gestao_campo_pessoa.html:5`, `app/escala/services/leitor_celula.py:520-532`. Os demais extremos em execução [nao verificado].
+
+## Fila
+
+| Achado | Dono |
+|---|---|
+| Consultas por dia e por entrada, inclusive para informação geográfica descartada pela projeção. `app/colaboradores/services/calendario.py:831,916` | Calendário |
+| Rótulo genérico de dia aberto afirma ausência de saída mesmo quando o D4 informa saída registrada. A indicação específica de feriado também se perde. `app/ponto/status_dia.py:294`, `app/colaboradores/services/calendario.py:898,958`, `app/templates/core/_gestao_campo_pessoa.html:40` | Pessoa |
+| Perguntas de conversa são excluídas de Hoje e da alimentação dos verbos, embora o fio administrativo as carregue. `app/chamados/juizes.py:2710`, `app/chamados/services/fio.py:306`, `app/core/views_gestao_campo.py:105-107` | Chamados |
+| Ampliar os testes HTTP para perda do posto nas quatro rotas, ausência de escala e telefone, e dia futuro. `app/core/tests/test_gestao_campo.py:352-385` | Testes |
+
+A prova verde de r_6b foi informada no dado fornecido. Conferência independente dos resultados [nao verificado]. [nao verificado]
 
 ## 29/12 07:22 · sessao b9d783a88c37 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
 
@@ -618,140 +733,4 @@ A Pauta DP já oferece a saída manual ancorada no dia, usando `/pautas/contexto
 
 - **Recálculo e aviso.** `post_save` recompõe turno, julga células e reconcilia chamados (`app/ponto/signals.py:21-49,97-115,167-172,245-258`). A relavra mensal necessita `motivo_fechamento` explícito, pois `is_intervalo` está fora do disparador automático (`app/ponto/registro_batida.py:380-397`). O sinal Resolver também ignora alterações exclusivas da flag (`app/chamados/signals.py:454-457`), exigindo ampliação do filtro e registro da rota (`app/chamados/services/lista_resolver_lavrada.py:302-308`). Aproveitar o mecanismo de aviso existente. O ato administrativo deve exigir relavra bem-sucedida, visto que os sinais são defensivos e podem engolir falhas.
 
-## 29/12 06:56 · sessao d1c9f678ff23 · ESMERIL-V2 · leitura · origem=Code
-
-[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
-
-## 29/12 06:55 · sessao 48750c038b87 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
-
-RESUMO: mesma classe sim | recomenda a | linhas 22 | proximo: pedir novo aval | onde: app/docs/CORTES.md:3244
-
-**1. Mesma classe?**
-
-- B1 — **Sim.** Leitura anterior: «o placar de produção descarta o contador». Hoje: «o placar continua descartando». `bin/placar_code.sh:330-332`.
-- B2 — **Não.** Anteriormente, «tranca perdida após selecionar todos». Hoje, tranca indevida durante reabertura simultânea. `app/ponto/views.py:1450-1453`.
-- A volta autorizada terminou. Outra exige decisão expressa. `app/docs/CORTES.md:3244`.
-
-**2. Placar**
-
-- O placar fazia parte do plano de correção do ponto 1, com pouso separado por ser instrumento. `app/docs/RELATO.md:27534-27537`.
-- O comando `cartao_x_txt_divergentes` publica o número. A porta de exportação exclui entregues, acusa falha e exibe a quantidade na prévia da folha. `app/relatorios/management/commands/cartao_x_txt_divergentes.py:94`, `app/folha/porta_export.py:540-543,1456`, `app/templates/folha/_estado_da_porta.html:8-11`.
-- Falta a publicação no painel interno. Nenhuma alteração incorreta de valores da folha decorre dessa omissão. `bin/placar_code.sh:330-332`. Disponibilidade efetiva desses leitores em produção [nao verificado].
-
-**3. Concorrência**
-
-- A janela já existe no ar. O código anterior aprova e depois tranca. A obra diminui a janela ao reconferir os abertos, mas ainda deixa essa consulta fora da trava e acrescenta outro caminho de fechamento. `x_4_no_ar_hoje.txt:59-66`, `app/ponto/views.py:1450-1453`.
-- Pode nascer uma tranca com mensal aberto, retirando chamados e perguntas da fila. `app/ponto/services/fechamento.py:1731-1737,1844-1864`.
-- Desfaz-se pela reabertura do período, com motivo, devolução à fila e reabertura de todos os mensais aprovados. `app/ponto/views.py:1643-1666`, `app/ponto/services/fechamento.py:1866-1887`.
-
-**4. Competência entregue**
-
-- **Alcança.** O caminho novo pode criar ou reativar a tranca e disparar o encerramento de chamados sem consultar `competencia_entregue`. `app/ponto/views.py:1396-1399`, `app/ponto/services/fechamento.py:1834-1864`.
-- Das 39 combinações empresa/competência fornecidas, **zero** satisfazem as condições. As três sem tranca que possuem aprovados somam 201 aprovados e 403 abertos, todas em 09/2026. `x_5_producao.txt:1-39`. Ocorrências de concorrência e minutos afetados [nao verificado].
-
-**5. Conserto mínimo — estimativa**
-
-- B1: 2 linhas de instrumento, extraindo e publicando o contador da saída existente. Até 12 de teste, incluindo o selo de raspagem do placar. `bin/placar_code.sh:332`, `bin/tests/test_placar_conta_o_retido_do_lastro.sh:503,624-656`.
-- B2: até 12 de produto, conferindo os mensais sob trava da Empresa e das próprias linhas antes de trancar, com retorno de recusa à tela. Até 30 de teste, intercalando os dois POSTs. `app/ponto/services/fechamento.py:1834`, `app/ponto/views.py:1452`, `app/ponto/tests/test_recalculo_apaga_aprovacao.py:236`.
-- Entregue: até 8 de produto, usando `competencia_entregue` no botão, no POST e sob trava no escritor para o caminho novo. Até 25 de teste. `app/folha/export.py:724`, `app/ponto/views.py:1217,1396`, `app/ponto/services/fechamento.py:1834`.
-- **Total: 20 de produto + 2 de instrumento + 67 de teste = 89 linhas estimadas, zero juízes novos.** Contagem após implementação [nao verificado]. [nao verificado]
-
-**6. Decisão**
-
-- **(a) Recomendo:** autorizar última volta com teto de 20 linhas de produto, 2 de instrumento em pouso próprio e 67 de teste. Preserva o botão de fechamento e impede as duas trancas indevidas. `app/docs/LEIS.md:133`, `app/ponto/views.py:1396-1453`.
-- (b) Reduzir: retirar somente o fechamento sem seleção. Perde-se a possibilidade de trancar mês inteiramente aprovado sem tranca, hoje com zero casos no recorte. A concorrência anterior permanece. `app/ponto/views.py:1217-1224,1396-1399`, `x_5_producao.txt:1-39`.
-- (c) Subir como está: conserva o botão novo, a omissão do placar e o risco de trancar competência entregue. Exige novo aval. `app/docs/CORTES.md:3244`, `app/ponto/views.py:1450-1453`.
-
-## 29/12 06:52 · sessao 88965d49557a · CRON-NAO-CABE-SOMBRA-155-MIN · leitura · origem=Code
-
-RESUMO: verde | ganho 1.810 s projetados | sobra depois 37,6 min | teto 2 voltas | proximo: aval do portao por comando | onde: app/docs/BACKLOG.md:924
-RECOMENDACAO: tirar o selo dos leitores e a auditoria de chamados do ensaio obrigatório de toda madrugada, mantendo a execução diária em produção e exigindo ensaio na sombra antes de pousos que os afetem. Perde-se a prova antecipada diária desses dois comandos. (x_2; app/docs/CORTES.md:761)
-
-### 1. A saída
-
-Aplicar o corte de 28/10, que já prevê o portão de deploy pelos comandos afetados pela fatia. (app/docs/BACKLOG.md:924)
-
-| Comando retirado da corrida obrigatória | Economia em 29/12 |
-|---|---:|
-| `selo_leitores_no_mesmo_numero --rollout --origem cron`, inteiro | 1.302 s |
-| `auditar_invariantes_chamados --html` | 508 s |
-| **Total (x_2)** | **1.810 s** |
-
-- Corrida projetada: 9.306 − 1.810 = **7.496 s**, deixando 41,7 min de sobra na base de 29/12. Com duas noites de crescimento, sobram **37,6 min**. Ganho efetivo após a mudança [nao verificado]. (x_1, x_2)
-- O selo continua na VM saas-hasner-sp, em produção, no encadeamento de aproximadamente 07:37. A auditoria continua às 07:56. Ambos conservam seus argumentos, universos e escritores. (app/config/crons.py:1956,605; x_3; .claude/skills/infra-operacional/SKILL.md:13)
-- Quando uma fatia afetar esses comandos ou seus insumos, exigir ensaio completo na mesma sombra, na primeira janela disponível após as 04:45, antes do pouso. Impacto desconhecido também exige ensaio completo. Disponibilidade dessa janela [nao verificado]. (app/docs/BACKLOG.md:924; bin/trava.sh:23-52)
-- A escolha evita uma alteração nas contas de HE, CXR e folha. A auditoria retirada é somente leitura dos dados, com publicação de HTML. (x_8; app/chamados/management/commands/auditar_invariantes_chamados.py:1-3)
-
-### 2. O que se perde
-
-Hoje o carimbo comprova restauração, máscaras, completude, correspondência de schema e execução ordenada do bloco sem erro técnico. Aceita retorno 2 como alarme de negócio. (bin/sombra.sh:327-431,508-568)
-
-O carimbo reduzido precisa declarar expressamente os dois comandos pendentes. O selo também pode relavrar HE, portanto o estado observado pelos comandos seguintes pode mudar. (app/config/crons.py:2073-2117; x_5)
-
-| Leitor | Comportamento exigido |
-|---|---|
-| Deploy e trava de dinheiro | Aceitar cobertura suficiente para a fatia. Recusar cobertura desconhecida ou insuficiente. Hoje consultam o verde geral. (bin/deploy.sh:144-147; bin/trava.sh:52) |
-| Aviso da esteira | Exibir o alcance do ensaio e os dois resultados pendentes. Hoje o placar lê `sombra_nao_verde_hoje`. (bin/placar_code.sh:151-161) |
-| Cron das 08:40 | Continua conferindo as execuções de produção. Sua lista de esperados não inclui diretamente os encadeados, como o selo. (app/core/management/commands/pipeline_placar.py:35-50,113-150) |
-
-A porta do TXT continua lendo o carimbo próprio dos leitores por empresa e competência. O comando registra a recusa crítica quando a medição falha ou diverge. (app/folha/porta_export.py:1267-1292,1377-1410)
-
-O envelope já encaminha falha técnica à Pauta de TI. Para alarmes de negócio, exigir que o responsável Code leia a saída dos dois comandos, inclusive o HTML da auditoria. Aviso automático específico desses alarmes [nao verificado]. (bin/cron_run.sh:19-38; app/chamados/management/commands/auditar_invariantes_chamados.py:1891-1897)
-
-Um defeito detectado às 02:16 pelo selo ou às 02:30 pela auditoria passaria, em condições comparáveis, a ser detectado aproximadamente seis horas depois. Defeitos exclusivos da sombra poderiam esperar o ensaio sob demanda. (x_3; app/config/crons.py:605,1956)
-
-### 3. Por quanto tempo
-
-Projeção mantendo integralmente o crescimento de 123 s/noite. (x_1; ritmo informado)
-
-| Data | Sobra medida projetada |
-|---|---:|
-| 29/12, base corrigida | 41,7 min |
-| 31/12, pouso hipotético | 37,6 min | [nao verificado]
-| 03/01 | 31,5 min |
-| 04/01 | **29,4 min** |
-| 18/01 | 0,7 min |
-| 19/01 | **Corredor excedido** |
-
-A saída também retira duas varreduras cujo custo combinado cresceu 727 s entre 15 e 29/12. Parte desse aumento foi o degrau do selo. A redução futura do ritmo permanece [nao verificado]. (x_2)
-
-**Atenção à medida da grade:** o p95 conserva as corridas antigas durante sete dias. Com pouso em 31/12 e crescimento integral de 123 s/noite, a folga de 30 min na grade renderizada não está assegurada, mesmo recuperando essa folga na corrida diária. (bin/crons_duracao.py:69-101)
-
-### 4. Cortes vivos
-
-- Outubro recusou cortar cobertura calado e empurrar o vizinho. Autorizou a solução por cobertura declarada e portão por comando. (app/docs/CORTES.md:761; app/docs/BACKLOG.md:924)
-- Duas sombras independentes perderiam os efeitos acumulados dos escritores. A ordem do bloco integra a prova. (x_5; app/config/crons.py:2100-2117)
-- O corredor de 250 min, a folga de 1,5 e a tolerância de 2 min estão preservados pelo corte de 26/12. (app/docs/CORTES.md:2461-2475)
-- O aval de 26/12 proibiu mexer em HE, CXR e no selo. O de 28/12 retirou a espera pelo TXT da 12. O de 29/12 autorizou somente este contrato. A implementação do portão ainda exige palavra expressa. (x_8; app/docs/CORTES.md:3311-3329; x_0)
-
-### 5. As outras
-
-| Saída | Ganho e motivo para perder |
-|---|---|
-| Retirar somente o selo inteiro | 1.302 s. Sobra 32,6 min hoje e apenas 28,5 min após duas noites. (x_2) |
-| Retirar somente a competência 12 | 709 s medidos isoladamente. A 01/2027 levou 834 s e encontrou divergência. As duas somaram 1.543 s isoladas contra 1.302 s no bloco, impossibilitando atribuir diretamente a economia. (x_7) |
-| Recuperar o custo antigo do selo | 673 s projetados. Insuficiente sozinho. (x_2) |
-| HE e CXR com recorte protegido | 924 s projetados anteriormente. Sobra 26,97 min mesmo sem crescimento. A guarda teria de conservar a janela antiga quando houver vínculos sobrepostos, evitando 480 min no lugar de 240. Ganho após a guarda [nao verificado]. (x_4) |
-| Paralelizar máscaras e selo pessoal | Teto ideal de 219 s. Ganho real [nao verificado]. (x_1, x_3) |
-| Paralelizar cartórios | Teto ideal de 201 s, com alteração da ordem das escritas. (x_2, x_5) |
-| Dividir internamente os seis maiores com mais CPU | Teto ideal de 2.922 s. Ganho real e contenção [nao verificado]. (x_2, x_5) |
-| Duas sombras | Economia ideal de milhares de segundos, com perda de estado acumulado. (x_5) |
-
-### 6. Teto proposto
-
-- **2 voltas.** Uma para provar cobertura e dependências, outra para construir e verificar. Primeira noite possível de efeito em 31/12 [nao verificado].
-- **0 linhas de produto em app/**. Instrumentação em `bin/sombra.sh`, `bin/deploy.sh`, `bin/trava.sh`, `bin/placar_code.sh` e respectivos selos. Teto proposto: 180 linhas de instrumento e 120 de teste. Suficiência [nao verificado].
-- Dispensa mudança em `app/config/crons.py`. O instrumento de deploy exige construtor Opus, pela lista fechada. (bin/codex_pergunta.sh:317-340)
-
-### 7. Casos obrigatórios
-
-1. **Cobertura:** plantar comando afetado fora do ensaio. Deploy deve recusar. (app/docs/BACKLOG.md:924)
-2. **Carimbo:** plantar resultado pendente apresentado como verde integral. O aviso deve denunciar a cobertura incompleta. (bin/placar_code.sh:151-161)
-3. **Leitores:** plantar divergência da competência 01/2027. A porta do TXT permanece fechada. (x_7; app/folha/porta_export.py:1377-1410)
-4. **Ordem:** plantar relavra de HE cuja ausência altera um leitor posterior. Exigir ensaio completo da fatia. (x_5; app/config/crons.py:2100-2117)
-5. **Falha:** plantar retorno técnico diferente de 0 e 2, ou resultado ausente. Deve haver recusa e aviso. (bin/cron_run.sh:19-38)
-6. **Economia:** plantar execução inadvertida dos dois comandos na corrida reduzida. O histórico deve demonstrar duração inferior a 8.200 s. (bin/sombra.sh:521-524; x_0, x_2)
-
-**Conclusão:** há uma saída projetada acima dos 30 minutos de sobra na corrida medida. Sua abertura depende da aprovação expressa da cobertura reduzida e da prova do novo portão. (x_0; app/docs/BACKLOG.md:924)
-
-_8340 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8343 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
