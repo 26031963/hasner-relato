@@ -27877,3 +27877,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:33 colhido FOLHA-GESTAO-ETAPA-3 r_m3/r.rc (00:32 rc=0): código certo verde e 7 de 7 defeitos pegos; a suíte volta_m3 espera a das contas
 - 00:33 ESCOPO-POR-BASE: a volta das contas abria uma segunda bateria na VM (o diff leva app/docs/MAPA.md) e nunca chegaria à pista; trocada às 00:33 pela suíte inteira na pista 3, com a próxima vaga; os selos dela seguem em c30/host
 - 00:33 DIA-PAPEL-UNICO-2912-0040: conferência no Codex; armados atrás dela o rastreio dos quatro dias nas duas contas, a relavra desfeita da col922, os fatos dos 91 dias, a leitura deles por competência, a sonda dos 15 dias e as duas linhas de ensaio
+- 00:39 colhido DIA-DA-BATIDA-JUIZ-UNICO c29/host/r.rc (00:38 rc=0): bateria do pouso verde, 146 selos e 168 defeitos pegos em 25daa1d40; o pouso espera o ensaio de 29/12
