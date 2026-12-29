@@ -1,3 +1,7 @@
+ESPERANDO: bateria de selos do c46 (terceiro comboio refeito) | pid=3999730 | arquivo=logs/ESCOPO-POR-BASE/c46/host/r.rc
+
+RESPONDIDA por prazo vencido (13:42 29/12, clear nao dado, seguiu): PAREI: ! CLEAR | espera Ronald -- (13:41 29/12) PRONTO PARA CLEAR: retomada em logs/ESCOPO-POR-BASE/RETOMADA-2912-1345.md. Nenhum agente vivo; tudo roda destacado e grava r.rc. PRIMEIRO na retomada: religar a espera única, colher a bateria e o pouso do c46 (terceiro comboio refeito) e a reconferência da fatia 2 dos arquivos; verde = a sessão constrói.
+
 RESPONDIDA por c43/host vermelho (13:35 29/12; o contexto não limpou, a sessão segue): PAREI: ! CLEAR | espera Ronald -- (13:28 29/12) PRONTO PARA CLEAR: vale a mesma retomada, logs/ESCOPO-POR-BASE/RETOMADA-2912-1326.md. Nenhum agente vivo; tudo roda destacado e grava r.rc. PRIMEIRO na retomada: religar a espera única e colher a bateria do terceiro comboio e as duas conferências de aval (arquivos, fatia 2, e mapa do motor). Item 6, fatia 2, código já lido, desenho: tirar o miolo de servir_media_protegida para conta_abre(user, path) em core/media_protegida.py, com a mesma tabela e o mesmo registro de órfão, e servir_media_protegida passa a chamá-la; documento da ausência pergunta pelo caminho da raiz e recusa com 404; holerite, titular primeiro e depois a guarda, 404; anexo de chamado, guarda ou o caminho do titular de hoje, 403; caderno em lote, não pronto dá 404 e recusa redireciona como hoje. Os testes antigos a acertar estão no diário das 13:28.
 
 RESPONDIDA por clear_auto (13:26 29/12, contexto limpo): PAREI: ! CLEAR | espera Ronald -- (13:24 29/12) PRONTO PARA CLEAR: retomada em logs/ESCOPO-POR-BASE/RETOMADA-2912-1326.md. Nenhum agente vivo; tudo roda destacado e grava r.rc. PRIMEIRO na retomada: religar a espera única e colher a bateria do terceiro comboio e as duas conferências de aval (arquivos, fatia 2, e mapa do motor).
@@ -28756,3 +28760,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 13:41 colhido O280 V3-MAPA-REFAZ-2912-1310 (13:36 rc=0): conferência do aval verde, sem divergência; as duas leituras do mapa seguem sozinhas atrás das leituras de comboio
 - 13:41 colhido ESCOPO-POR-BASE ARQUIVOS-FATIA-2-2912-1315 (13:36 rc=1): uma divergência, no pedido e não no aval: a D-7 mandava não rodar suíte nem compilar, texto escrito para o Codex. Corrigido, com as observações (teto de uma volta, escritores do holerite, o próprio colaborador nas quatro telas, a conta de quem perde acesso); reconferência armada, larga quando a bateria soltar a VM
 - 13:41 DESPACHO ESCOPO-POR-BASE arquivos fatia 2: reconferência -> Codex verificador | construção -> sessão, só com ela verde
+- 13:41 colhido V3-MAPA-REFAZ-2912-1310 r.rc (13:36 rc=0): conferência verde, 0 divergências
+- 13:41 colhido ARQUIVOS-FATIA-2-2912-1315 volta_1336/r.rc (13:36 rc=1): uma divergência no pedido, corrigida; reconferência armada
+- 13:42 clear nao dado, seguiu
