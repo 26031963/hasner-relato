@@ -1,7 +1,103 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 04:59** · publicado em **29/12/2026 05:03** (UTC-3)
+> Ultima resposta processada: **29/12/2026 05:24** · publicado em **29/12/2026 05:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 05:24 · sessao 92545957c825 · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
+
+Diff entregue na cópia, somente com adições.
+
+- **Produto (+2 linhas)** — remove o caractere nulo em `qs_colaborador`, antes de interpretar o termo, preservando `None`. `app/core/busca.py:129-130`
+- **Testes (+15 linhas)** — R1 cobre `%00` com posto próprio. R2 cobre igualdade das listas e busca sem correspondência. `app/core/tests/test_gestao_campo.py:217-230`
+
+**Mutante para R1 e R2**
+
+Apagar literalmente estas duas linhas de `app/core/busca.py:129-130`:
+
+```python
+    if q is not None:
+        q = q.replace('\x00', '')
+```
+
+RED esperado em ambos os testes por `ValueError` ou `DataError` no filtro de matrícula. `app/core/busca.py:145` [nao verificado].
+
+**Total:** 17 adições, zero remoções. `git diff --check` sem apontamentos.
+
+Suíte e mutante reservados à sessão certificadora [nao verificado]. [nao verificado]
+
+## 29/12 05:24 · sessao ccd4b2dd9f56 · PROVA-NA-MEMORIA · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 2 | commit 714c55036b2face5a5adce8cc41c17b7a62dbdd8 | proximo: corrigir os blocos x_4 | onde: x_4_instala_pista2.txt:21
+
+**Bloqueios**
+
+- B1 — Máquina errada. Os quatro blocos executam `cat > ~/pista/...` antes da guarda de hostname. Colar o bloco da pista 2 na pista3 sobrescreve o script auxiliar antes da recusa. Teste exigido: hostname divergente e nenhum arquivo alterado. `x_4_instala_pista2.txt:1,13` e `x_4_volta_pista2.txt:1,13`. [nao verificado]
+- B2 — Perda da cópia anterior. Duas instalações simultâneas podem passar pelo MD5 antigo. Pause B antes da cópia, deixe A instalar, retome B: `cp -p` sobrescreve `roda.sh.antes_memoria` com a versão nova. A conferência recusa depois da perda. Teste exigido: duas instalações concorrentes preservam o MD5 anterior. `x_4_instala_pista2.txt:16,21,26`. O bloco da pista3 tem o mesmo defeito. [nao verificado]
+
+**Respostas**
+
+1. O diff fornecido acrescenta uma linha exclusivamente ao contêiner de `suite()`. A limpeza permanece intacta. O certificador e `recursos.sh` consultam outros atributos. `bin/pista_roda.sh:67,83-90`; `bin/pista_certifica.sh:50-111`; `bin/recursos.sh:159-192`. Medidor [nao verificado].
+2. As opções são exatamente `rw,exec,size=256m,mode=1777`, com `--memory 6g`. `bin/pista_roda.sh:84-85`. O Chromium usa perfil temporário e `--disable-dev-shm-usage`. `app/core/tests/test_smoke_chromium.py:169`; `app/core/tests/smoke_feriado_chromium.js:23-26`. A mídia de CI também usa temporários. `app/config/settings/ci.py:26-32`. O PostgreSQL é separado e staticfiles tem montagem própria. `app/config/settings/ci.py:6-18`; `bin/pista_roda.sh:54,89`. Contabilização efetiva no cgroup, conteúdo ocultado pela montagem e comportamento sob saturação [nao verificado].
+3. Quando a falta de espaço produz retorno não zero, o executor conserva esse retorno, confere o estado Docker e o entrega ao `espera`. `bin/pista_roda.sh:95-117,134-139`; `bin/pista.sh:217-235`. O certificador recusa rc diferente de zero. `bin/pista_certifica.sh:76-77`. Saturação real com eventual verde [nao verificado].
+4. Sim. O caso25 verifica os argumentos efetivamente enviados ao Docker simulado, quantidade de montagens, opções exatas, memória e ausência de tmpfs na limpeza. As quatro mutações perguntadas quebram suas asserções. `bin/tests/test_pista_admissao.sh:83-105,1110-1129`. Execução dos sete mutantes [nao verificado].
+5. Os MD5 do `pista.sh` e do novo `roda.sh` conferem com a cópia local. Em execução isolada, a instalação guarda o anterior e a volta restaura seus bytes mediante conferência. `x_4_instala_pista2.txt:15-21`; `x_4_volta_pista2.txt:14-19`. O fechamento impede novos pedidos e permite os já admitidos avançarem. `bin/pista.sh:146-148,178-186,281-286`. MD5 instalado nas máquinas [nao verificado].
+6. Sim, a divergência é possível. O selo copia o executor do repositório, enquanto a pista chama o instalado. `bin/tests/test_pista_admissao.sh:176-178`; `bin/pista.sh:167`. O certificador aceita pelas provas existentes, sem conferir o MD5 do executor. `bin/pista_certifica.sh:50-114` . O pre-push usa seu próprio contêiner. `bin/pre-push.sh:143`.
+
+**Fila — dono INFRA**
+
+- F1 — Falta diagnóstico específico de pasta cheia. O selo simula rc=1, sem provocar ENOSPC. `bin/pista_roda.sh:109-117`; `bin/tests/test_pista_admissao.sh:1116-1129`.
+- F2 — A drenagem pode interpretar falha de `docker ps` sem saída como pista vazia. Exigir leitura bem-sucedida antes de declarar vazio. `x_4_instala_pista2.txt:11-12`.
+
+**Medida:** os 94 MB e 5,3 GB informados cabem nos limites do aval atualizado. Comparação antes/depois, logs originais e identidade Git da cópia [nao verificado].
+
+## 29/12 05:23 · sessao 081e6eecc804 · AUSENCIA-UMA-VIGENTE · leitura · origem=Code
+
+RESUMO: decisao R1 | proximo: reduzir o rateio ao leitor do dia e conferir o RED | onde: app/ponto/services/dia_decidido.py:544
+
+**1. A reprovação procede.**
+
+- A porta `ponto:painel_ausencia` entra pela URL, chama `_historico_do_colab`, que chama `linha_do_tempo`. O molde imprime o período, a quantidade de dias e `h.rotulo`. `app/ponto/urls.py:77`, `app/ponto/views.py:2045,2116,2141`, `app/templates/ponto/partials/painel_ausencia.html:195-198`.
+- O censo completo dos chamadores diretos de produção é:
+
+| Função | Leitor | Unidade |
+|---|---|---|
+| `rotulo_de` | `do_dia` (`dia_decidido.py:486`) | Dia |
+| `rotulo_de` | `cartao_do_dia` (`dia_decidido.py:582`) | Ambas |
+| `cartao_do_dia` | `decididos_do_periodo` (`dia_decidido.py:624`) | Dia |
+| `cartao_do_dia` | `linha_do_tempo` (`dia_decidido.py:662`) | Lançamento |
+| `decididos_do_periodo` | `app/ponto/services/espelho.py:668` | Dia |
+| `decididos_do_periodo` | `app/colaboradores/services/calendario.py:768` | Dia |
+| `linha_do_tempo` | `app/ponto/views.py:2045` | Lançamento |
+| `linha_do_tempo` | `app/ponto/services/atestados_lote.py:57` | Lançamento |
+
+- O PDF e o app também recebem a palavra diária pelo espelho. `app/relatorios/pdf_espelho.py:180,641`, `app/api/views.py:1341,1410`.
+- Histórico e lote passam indevidamente a mostrar 7h20, 8h e 9h pelos lançamentos de 22h, 16h e 27h. O CSV ainda carrega os minutos totais. `app/ponto/services/dia_decidido.py:556-558,640-662`, `app/ponto/services/atestados_lote.py:128`, `x_7_conta_em_producao.txt:25-34`.
+
+**2. R2 deixa dívida anterior.** O corte determina retirar a falta quando vence abono integral e preservar a divisão financeira. x_3 explicitamente destinou os oito dias à lista, e x_4 aplicou o mesmo entendimento à multiplicidade preexistente. O portão continua vedando divergências introduzidas pela obra. `app/docs/CORTES.md:3294-3296,3303`, `x_3_decisao_v5.md`, item B2; `x_4_decisao_v7.md`, item 3.
+
+**3. R1 fecha todos os caminhos de produção identificados.** Os dois chamadores de `do_dia` têm a data efetiva disponível. O Histórico e o lote continuarão recebendo o total. Na virada, consulta-se `_falta_alcancada` pela data efetiva, respeitando competência, empresa e guarda, com denominador do registro inteiro. `app/ponto/services/espelho.py:329`, `app/colaboradores/services/calendario.py:931`, `app/folha/export.py:110-136`.
+
+**4. DECIDIDO PELA LEI ENTRADA-DE-OBRA (5): R1, redução de escopo | contestável.** `CLAUDE.md:277-281`.
+
+Trocas propostas em `app/ponto/services/dia_decidido.py`:
+
+- 445: acrescentar `dia=None` à assinatura de `do_dia`; 486: `rotulo_de(cobertura, dia=dia)`.
+- 544 e 575: acrescentar `*, dia=None`; ajustar as respectivas docstrings e o comentário da linha 550.
+- 556-558: condicionar o rateio a `dia is not None`, `DESCONTADO`, falta aprovada com `data_fim`; usar `_falta_alcancada(dia, ausencia.colaborador.empresa)` e `_rateio_por_dia(ausencia, dia, dia).get(dia, 0)`.
+- 582: `rotulo_de(ausencia, dia=dia)`; 624: `cartao_do_dia(a, dia=d)`.
+- Passar `dia=_d['data']` em `app/ponto/services/espelho.py:329` e `dia=data` em `app/colaboradores/services/calendario.py:931`. Conservar `dia_decidido.py:662`.
+
+**RED e teto dos testes**, em `app/folha/tests/test_falta_coberta_por_abono.py`:
+
+- 20,111-117: importar também `dia_decidido`, guardar o registro criado e conferir sua linha de Histórico com `(dias, minutos, rotulo) == (3, 1440, 'Falta (desconta 24h)')`. Manter a palavra diária de 8h na 12. Acrescentar ao laço um intervalo de 19 a 21/11, esperando 24h no primeiro dia e 8h no último; ajustar as expectativas financeiras de 118 e 120 incluindo `INI: 480`.
+- 103-108 e 238-244: incorporar a folga pendente como quarto dia de F2, preservando sua expectativa de desconto. Economia de 5 linhas.
+- 124-135: condensar em sete linhas, formando uma lista de pares `(desconto, cobertura, minutos_da_cobertura)`, um mapa de expectativas e um único laço de lançamentos. Economia de 5 linhas.
+- 91-92: conferir diretamente a palavra retornada por `next`; 178-179: retirar o `subTest` isolado, mantendo sua asserção. Economia de 2 linhas.
+- Saldo estimado pelos números fornecidos: produto 154/160, teste 330 + 2 − 12 = **320/320**, incluindo os dublês. Diff final, RED executado e suíte [nao verificado]. [nao verificado]
+
+**5. Mensagem do merge.** Além das duas pessoas e dos 1.100 minutos retirados, declarar a mudança exclusivamente textual em oito dias de três outras pessoas da 12, correspondentes a 3.900 minutos já descontáveis. Histórico conserva os totais dos lançamentos. A medida anterior antecedeu essa alteração textual. `x_7_conta_em_producao.txt:25-34`, `x_2_leitura_final_que_reprovou.md`.
+
+Pouso condicionado à prova final exigida pelo corte. Hash Git e medida final [nao verificado]. `app/docs/CORTES.md:3302-3305`.
 
 ## 29/12 04:59 · sessao 04443b015380 · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
 
@@ -611,30 +707,4 @@ Contagem física inclusiva, da abertura `<script>` ao fechamento `</script>`, lo
 
 Nenhum arquivo criado, editado ou apagado. Nenhuma obra aberta. A próxima etapa segue para o eixo 6, conforme o aval de `app/docs/CORTES.md:3662`.
 
-## 29/12 04:15 · sessao 510219b2a87e · - · - · origem=Ronald (tmux)
-
-Achados encaminhados ao agente principal, com referências, busca de selos e obras donas.
-
-O mais grave está em `app/templates/colaboradores/partials/agenda_edit_dia.html:268-285`: a colagem pode apagar blocos da agenda e falhar ao recriá-los, sem conferir o resultado HTTP de cada operação. As portas realizam escritas independentes em `app/escala/services/agenda.py:11-26`.
-
-**NÃO LIDO:** leitura integral de todos os templates e CSS, renderização a 375 px, navegação assistiva e impacto em produção [nao verificado]. Nenhum arquivo alterado.
-
-## 29/12 04:15 · sessao 7f26023b6ac8 · - · - · origem=Ronald (tmux)
-
-Leitura de escape e cliques concluída. Enviei os candidatos priorizados, as referências dos selos existentes, donos localizados e limites da leitura ao agente principal. Nenhum arquivo alterado.
-
-## 29/12 04:14 · sessao e2270325204b · - · - · origem=Ronald (tmux)
-
-Fechada a leitura das categorias 3 e 4. Os 11 candidatos foram encaminhados à consolidação, com referências às obras e aos mecanismos existentes.
-
-**PARA ADR**
-
-- Estratégia de atualização e retenção do cache, considerando o compromisso entre captura offline e privacidade (`app/static/sw.js:35-77`, `app/docs/BACKLOG.md:2125`).
-- Identificação e retenção das batidas pendentes através da troca de sessão (`app/static/pwa.js:107-155`).
-- Política de persistência offline de outros formulários (`app/static/sw.js:35`, `app/static/pwa.js:50-57`).
-
-**NÃO LIDO**
-
-Comportamento efetivo dos navegadores, armazenamento sob pressão, duração real dos dados no aparelho e ocorrências em produção [nao verificado].
-
-_8300 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8303 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
