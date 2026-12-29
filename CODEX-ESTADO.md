@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 08:01** · publicado em **29/12/2026 08:04** (UTC-3)
+> Ultima resposta processada: **29/12/2026 08:07** · publicado em **29/12/2026 08:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 08:07 · sessao 0d36dd00dc0a · ESMERIL-V2 · construtor · origem=Code
+
+RESUMO: verde no diff e no teto | proximo: provar RED e mutantes nas duas imagens | onde: `app/api/tests/test_bibliotecas_da_entrada.py:20`
+
+### Entrega
+
+| Arquivo | Adições | Remoções | Teto |
+|---|---:|---:|---:|
+| `app/requirements.txt` | 6 | 3 | 9/14 |
+| `app/api/tests/test_bibliotecas_da_entrada.py` | 110 | 0 | 110/110 |
+
+As cinco versões solicitadas foram fixadas. Nenhum outro arquivo foi alterado. `app/requirements.txt:13-36`
+
+### RED e mutantes
+
+| Prova | Mutante e vermelho esperado |
+|---|---|
+| R1/R3 — versão | Trocar qualquer uma das cinco versões fixadas. A comparação com a instalada deve falhar. `test_bibliotecas_da_entrada.py:20` |
+| Entrada de hoje | Retirar o suporte multipart. O login deve falhar na exigência de 200. `test_bibliotecas_da_entrada.py:43` |
+| R2 — pedido hostil | Retirar a proteção de Accept excessivo ou de charset não textual. Espero vermelho na imagem antiga pelos 5.000 tipos com JSON ao final ou pelos charsets `hex` e `zlib`, conforme x_4. `test_bibliotecas_da_entrada.py:65` |
+| R4 — token anterior | Retirar `cred` do payload assinado. O relógio congelado no mesmo segundo permite que o legado sobreviva pela condição `iat >= desde`, contrariando o 401 exigido. `app/api/credencial.py:132-135`, `test_bibliotecas_da_entrada.py:84` |
+| Token torto | Retirar o tratamento de recursão do PyJWT. O payload profundamente aninhado deve reprovar a exigência de 401. `test_bibliotecas_da_entrada.py:100` |
+
+**Pendente de prova:** RED, mutantes, instalação das bibliotecas e suíte nas duas imagens [nao verificado]. Nenhum teste ou compilação executado, conforme D-7. [nao verificado]
+
+LEI-AKITA: origem=app/requirements.txt, testemunha=versão instalada na imagem, RED=app/api/tests/test_bibliotecas_da_entrada.py, quem-mais-le=app/Dockerfile:37-38 e suíte, juizes novos=0, padrao=n/a (instrumento). [nao verificado]
 
 ## 29/12 08:01 · sessao 71369598e0ba · FOLGA-NO-RESOLVER-DIA · verificador · origem=Code
 
@@ -580,103 +607,4 @@ RESUMO: vermelho | divergencias 1 | observacoes 4 | proximo: juntar a fila da ba
 - Aviso por Pauta de sistema à TI e contador no placar — bin/cron_run.sh:27-38; app/core/services/crons_quebrados.py:57-75; bin/placar_code.sh:471-473.
 - Fora da JUIZ-FECHADA, porém proibido ao construtor Codex pela restrição de diretórios — bin/codex_pergunta.sh:335,345-355.
 
-## 29/12 07:15 · sessao 6ec90b04cafb · ESMERIL-V2 · leitura · origem=Code
-
-RESUMO: verde | bibliotecas 11 | passos 6 | teto 180 linhas de produto e 220 de teste, 6 voltas | urgente: certifi, DRF, pdfminer, pypdf, urllib3, PyJWT | proximo: passo 1 | onde: app/requirements.txt:13
-RECOMENDACAO: aprovar as trocas em seis fatias, mantendo o login, a leitura de holerites e o recebimento de avisos funcionando para quem usa o sistema. (x_1–x_4)
-
-**AVISO — ESMERIL-V2, contrato do item 2**
-
-Conferência do aval verde para leitura. O anexo x_1 complementa o corte registrado em `app/docs/CORTES.md:3662`. Construção aguarda novo aval. Nenhuma alteração ou teste executado.
-
-## 1. Biblioteca por biblioteca
-
-| Biblioteca | Hoje → alvo | Motivo e possível quebra | Teste da casa | [nao verificado]
-|---|---|---|---|
-| Django core | 5.2.14 → **5.2.20** | Corrige as falhas da série. A 6.1.4 representa salto maior, sem notas fornecidas. Mudanças em lookups espaciais, `range` e cabeçalhos. Nenhuma quebra nominal localizada. (x_2/x_3; `app/core/busca.py:139-146`) | `app/core/tests/test_busca_pessoa_por_palavras.py:30-58`; `app/tenants/test_isolamento.py:28-63` |
-| Django mensageria | 5.1.15 → **5.2.20** | Alinha os dois serviços na série corrigida e elimina `5.1.*`. Incompatibilidades específicas de 5.1 para 5.2 [nao verificado]. (`mensageria/requirements.txt:1`; x_2/x_4) | `mensageria/nucleo/tests/test_api_perguntar.py:39-91` |
-| DRF | 3.17.1 → **3.18.3** | A mais nova corrige também a regressão de `order_by_precedence` da 3.18.2. Limites de JSON e formulário podem rejeitar corpos antes tolerados. Mudança de erros `many=True` para dicionário sem consumidor localizado. (x_3; `app/api/corpo_recebido.py:45-77`) | `app/api/tests/test_login_campos.py:34-58`; `app/api/tests/test_corpo_chegou_inteiro.py:69-86` |
-| PyJWT | 2.14.0 → **2.15.1** | A mais nova corrige recursão, tipos de claims e padding. As exceções alteradas já são capturadas. Nenhuma quebra identificada em tokens válidos. (x_3; `app/api/credencial.py:228-240`) | `app/api/tests/test_401_diz_qual.py:39-86`; `app/api/tests/test_api_login.py:221-255` |
-| urllib3 | 2.7.0 → **2.8.1** | A 2.8.1 acrescenta três correções altas à 2.8.0. Respostas HTTP malformadas passam a ser tratadas mais estritamente. Configuração de proxy que dependesse do comportamento antigo pode falhar. (x_3; `app/chamados/glpi_client.py:61-114`) | `app/chamados/tests/test_glpi_offline.py:43-129` |
-| certifi | 2026.7.22 → **2026.11.20** | A mais nova supera a correção mínima 2026.10.18. Certificados retirados podem interromper conexões. Notas específicas ausentes de x_3. Cadeias utilizadas [nao verificado]. (x_2/x_4) | `mensageria/nucleo/tests/test_whatsapp_driver.py:31-38`; `app/chamados/tests/test_push_fcm.py:198-217` |
-| pypdf | 6.14.2 → **7.4.2** | Inclui limites de memória adicionais posteriores à 7.2.0. Remoções de APIs depreciadas sem uso identificado. Pode alterar leitura, clonagem e serialização de páginas. (x_3; `app/holerite/motor.py:47-53,94-98`) | `app/holerite/tests/test_selo_c1_parser_vivo.py:70-108`; `app/holerite/tests/test_selo_carona_comunicado.py:69-86` |
-| pdfminer.six | 20250506 → **20260107** | Corrige execução de código e desserialização insegura. Novos CMaps e tratamento de erros podem mudar o texto extraído e, consequentemente, o casamento de holerites. (x_3/x_4; `app/holerite/motor.py:98-114`) | `app/holerite/tests/test_selo_c1_parser_vivo.py:70-95` |
-| pdfplumber | 0.11.7 → **0.11.11** | Necessário para levar o pdfminer corrigido. Mudanças na extração e nas exceções podem alterar o resultado dos parsers. (x_2/x_3; `app/holerite/motor.py:139-154`) | `app/holerite/tests/test_selo_c1_parser_vivo.py:70-108` |
-| Pillow | 11.0.0 → **13.0.0** | Necessária para corrigir as críticas e acompanhar pdfplumber. Remoções de ImageCms, ImageMath e conversões antigas sem consumidor direto localizado. (x_3/x_4; `app/holerite/comprovante.py:82-95`) | `app/holerite/tests/test_selo_comprovante.py:96-105`; `app/holerite/tests/test_selo_verbos.py:201-211` |
-| pypdfium2 | 5.13.0 → **5.15.2** | Dependência obrigatória do pdfplumber novo. Versão mínima exigida, sem notas próprias fornecidas. (x_2/x_3) | Mesmo teste real do parser. Cobertura específica da renderização [nao verificado]. | [nao verificado]
-
-## 2. As amarras
-
-- **pdfplumber 0.11.11 + pdfminer 20260107 + Pillow 13.0.0 + pypdfium2 5.15.2** precisam subir juntos. (x_2/x_3)
-- SimpleJWT 5.5.1 aceita os alvos Django, DRF e PyJWT pelos mínimos declarados. (`app/requirements.txt:13-15`; x_2)
-- django-tenants 4.1.3 aceita Django 5.2 até abaixo de 6.2. As exigências completas da instalada 3.9.0 [nao verificado]. (`app/requirements.txt:16`; x_2)
-- ReportLab 5.2.0 exige Pillow 13. A compatibilidade das versões instaladas de ReportLab e qrcode com Pillow 13 deve passar pelo resolvedor e pelos testes de PDF e QR. (`app/requirements.txt:27-28`; x_2)
-- Firebase-admin 7.8.0 exige PyJWT ≥2.15.1, cryptography ≥50.0.2, httpx 0.28.1 e novas bibliotecas Google. Preservar 7.4.0 nesta obra. (x_2)
-- Requests aceita urllib3 abaixo de 3 na versão mais nova consultada. Os requisitos completos da versão instalada [nao verificado]. (x_2)
-
-## 3. Ordem e fatias propostas
-
-| Passo | Rebuild | Motivo |
-|---|---|---|
-| 1 | Core, certifi + urllib3 + PyJWT | Corrige confiança TLS, respostas HTTP e leitura de tokens, com alterações pequenas. (x_3/x_4) |
-| 2 | Mensageria, certifi | Fecha a mesma crítica no segundo contêiner, isolando o risco TLS. (x_4) |
-| 3 | Core, Django + DRF | Protege a entrada pública e permite provar conjuntamente o framework e os parsers. (`app/api/views.py:215-225`; x_3) |
-| 4 | Core, bloco obrigatório PDF/Pillow | Corrige execução de código na extração de PDFs externos. (x_2/x_4) |
-| 5 | Core, pypdf | Rebuild próprio pelo salto de versão e pela necessidade de atribuir diferenças de leitura e clonagem. (x_3) |
-| 6 | Mensageria, Django | Rebuild próprio pelo salto de série e pelas migrações executadas no boot. (`docker-compose.mensageria.yml:24`) |
-
-## 4. O que realmente nos alcança
-
-**Urgente**
-
-- **Certifi CVE-2026-144304, crítica.** Saídas HTTPS para WhatsApp, IA e FCM. Cadeia emSign efetivamente utilizada [nao verificado]. (`mensageria/nucleo/whatsapp.py:55-61`; `mensageria/nucleo/ia.py:79-91`; `app/chamados/fcm_utils.py:88`; x_4)
-- **DRF 114136 e 114138.** Login público → negociação de Accept e parser de `request.data`. O caminho existe antes da autenticação. (`app/api/views.py:215-225`; `app/api/login_helpers.py:108-118`; x_4)
-- **PyJWT 101918.** Bearer externo → decode sem assinatura em dois sítios. Ambos capturam exceções. Indisponibilidade efetiva [nao verificado]. (`app/api/credencial.py:228-240`; `app/core/middleware.py:187-199`; x_4)
-- **urllib3 97689, 141413 e 141414.** Resposta externa do GLPI → requests → leitura JSON/texto. Gatilho interno de streaming [nao verificado]. (`app/chamados/glpi_client.py:61-114`; x_3/x_4)
-- **pdfminer 64512 e 70559.** PDF entregue pelo DP → job → pdfplumber → pdfminer. O parser recebe o arquivo externo. Exploração efetiva e acesso a CMap local [nao verificado]. (`app/holerite/views.py:1719-1736`; `app/holerite/motor.py:87-98`; x_4)
-- **pypdf 102994–102997, 115572/580/585, 119203–119205, 119207–119209 e 150312.** Mesmo PDF chega à leitura de objetos, fontes, páginas, referências e clonagem. Percurso interno individual [nao verificado]. (`app/holerite/motor.py:47-53,94-98,139-143`; x_4)
-- **Django 84429**, moderada, também chega pelos cabeçalhos do login público. (`app/api/views_core.py:195-205`; x_3)
-
-**Demais altas e críticas**
-
-- **Django 132092.** A injeção exige `%` em alias ou transformação de chave, associado a `range` irregular ou `in` bilateral. Na busca, `%` é valor de `contains`, com alias fixo. Nenhum caminho vulnerável localizado. (`app/core/busca.py:139-146`; x_3)
-- **Django 15307/124827.** Os usos exigem campos espaciais ou `RasterField`. Os dois serviços usam PostgreSQL comum, sem GeoDjango nos apps configurados. (`app/config/settings/saas.py:22-54,83-94`; `mensageria/config/settings.py:6-10,30-36`)
-- **DRF 114137.** A falha de exclusão exige `TokenProxy`. A autenticação da casa usa JWT. (`app/config/settings/base.py:29-51`; x_3)
-- **urllib3 97687/141412.** Exigem proxy HTTPS ou redirecionamento de baixo nível. Configuração real [nao verificado]. Endpoint Web Push é fornecido pelo colaborador, mas seu transporte transitivo [nao verificado]. (`app/ponto/views.py:1982-2006`; `app/chamados/push_utils.py:40-47`)
-- **pypdf 102993/103000/119206, 102998 e 102999.** APIs de rótulos de página, geração de aparências e anexos embutidos sem chamada direta localizada. Efeito indireto pela clonagem [nao verificado]. (`app/holerite/motor.py:47-53`; x_4)
-- **Pillow, decodificadores:** 112398/403/404/897, 96637/39/43/44, 112390/399/400/892, 25990, 42311, 40192, 54058, 59204 e OpenJPEG. As fotos recebidas são guardadas como arquivos; caminho até decodificação vulnerável [nao verificado]. (`app/core/views.py:1060-1074`; `app/ponto/registro_batida.py:460-476`; x_3/x_4)
-- **Pillow, encoders:** 112393/896/902, 128067 e 96778 requerem gravação TIFF/JPEG com condições específicas. O QR da casa é PNG gerado localmente. (`app/holerite/comprovante.py:82-95`; x_3/x_4)
-- **Pillow, PDF:** 112406/894/895, 96640 e 59200 exigem o parser/escritor PDF da Pillow. Holerites usam pypdf e pdfplumber. (`app/holerite/motor.py:87-98`; x_3/x_4)
-- **Pillow, APIs especializadas:** 112392/397/402/893/900, 59197/99, 59205, 54059/60, 55379/80 e 96642. Nenhum uso direto identificado dos filtros, fontes externas, transforms, Ghostscript ou TarIO afetados. Uso transitivo [nao verificado]. (x_3/x_4)
-- **cryptography 69247.** Exige decifração PKCS#7 EnvelopedData. A casa usa Fernet, HKDF e assinaturas RSA/EC. Caminho vulnerável transitivo [nao verificado]. Fora das seis fatias. (`app/core/crypto_fields.py:5-27`; `app/api/views.py:180-182`; x_4)
-- **aiohttp, msgpack 114613, pyasn1 119194–119197 e sqlparse 54284/59893/71491.** Alcance dos decodificadores vulneráveis por dependência transitiva [nao verificado]. Os 11 avisos altos do aiohttp não vêm detalhados. Permanecem registrados. (x_4)
-- A Pillow ainda tem CVE-2026-137940 sem correção indicada. (x_4)
-
-## 5. Como se prova
-
-- Cada fatia exige `pip check`, inventário de versões e suite inteira com a **imagem candidata**, antes da troca. A suite da casa certifica ID, camadas e árvore executada. (`bin/suite.sh:876-895`; `bin/pista_certifica.sh:48-49`)
-- Core: `bin/suite.sh --dir <copia> --motivo "pouso ESMERIL-V2"` e control-plane separado com `manage.py test tenants`. (`.claude/skills/suite-e-pistas/SKILL.md:12-26`; `bin/pre-push.sh:198-199`)
-- Mensageria: `python manage.py test nucleo` em contêiner irmão com banco isolado, mais prova das rotas compartilhadas. (`mensageria/config/settings.py:30-36,53`; `bin/regua_rotas_mensageria.sh:21-45`)
-- Passos 1–3: entrada pelo aplicativo com access e refresh emitidos pela imagem anterior, sem trocar chaves. Validar também token torto, expirado e senha alterada. Adicionar casos de Accept excessivo, charset indevido, JSON acima do limite e JWT aninhado. (`app/api/tests/test_401_diz_qual.py:39-86`; x_3)
-- Passos 4–5: mesmo holerite verdadeiro nas duas imagens, localmente, na sombra. Comparar páginas, identificadores, CNPJ, pareamento, tipos, contagem e páginas anexadas usando `dry_run=True`. Nenhum dado pessoal sai da máquina. (`app/holerite/motor.py:312-329,390-395`; x_1)
-- Passos 1, 2 e 6: aviso sintético para destinatário de teste, com confirmação de entrega e verificação real do TLS. Os testes existentes simulam o transporte. (`app/chamados/tests/test_push_fcm.py:106-129`; `mensageria/nucleo/runner.py:42-54`)
-- A suite pode passar sem o PDF real de bancada, sem rede externa e sem reproduzir os arquivos hostis ou os tokens antigos. Essas são provas adicionais obrigatórias do contrato. (`app/holerite/tests/test_selo_c1_parser_vivo.py:83-95`; `mensageria/nucleo/runner.py:42-54`)
-
-## 6. O ato e a volta
-
-- Construir a imagem candidata em cópia, guardar a imagem anterior por ID e tag, conferir dependências e certificar a candidata. A pista importa a imagem `saas-hasner-core:latest` da VM. A troca dessa tag deverá ocorrer em janela exclusiva, com as cascas antigas ainda rodando. (`bin/pista_roda.sh:36-51`; `bin/suite.sh:876-895`)
-- O comando da casa que efetivamente troca a imagem é `docker compose up -d core ui`. Para mensageria, o equivalente é recriar exclusivamente seu serviço com a imagem candidata. O compose principal não está na cópia; invocação exata da mensageria [nao verificado]. (`app/docs/TICKETS.md:903`; `docker-compose.mensageria.yml:1-4`)
-- Depois, `bin/deploy.sh --sem-migrate` prova as três cascas, condicionada à conferência das migrações. HUP e restart comum não trocam imagem. (`bin/deploy.sh:20-22,390-396`)
-- Indisponibilidade durante a recriação [nao verificado]. Medir em ensaio o intervalo entre a última resposta antiga e a primeira resposta saudável nova, incluindo collectstatic e boot da mensageria. (`app/Dockerfile:44`; `docker-compose.mensageria.yml:24`)
-- Reversão proposta: restabelecer a tag da imagem anterior, recriar os mesmos serviços e repetir as provas. Se aparecer migração nova, provar também sua reversibilidade antes do pouso. (`app/docs/INFRA.md:88-97`; procedimento de reversão ainda [nao verificado])
-- O rebuild hoje pode atualizar silenciosamente PyJWT, certifi, pdfminer, pdfium, aiohttp, dependências Google, msgpack, pyasn1, sqlparse e outras transitivas. Mensageria também deixa Django, psycopg, gunicorn, httpx e anthropic abertos. (`app/requirements.txt:1-33`; `mensageria/requirements.txt:1-5`; x_2)
-- Fixar as dependências transitivas a partir do inventário das duas imagens e permitir diferenças somente pelas amarras acima. As bases Python e pacotes apt também precisam ser conferidos. (`app/Dockerfile:1,30-38`; `mensageria/Dockerfile:1-4`)
-
-## 7. Teto da obra
-
-- **Seis fatias, uma volta por fatia.** Teto proposto de 180 linhas de produto, incluindo os dois requirements, arquivos de constraints e ajustes necessários nos Dockerfiles; 220 linhas de testes. Estimativa [nao verificado], sujeita ao inventário da mensageria. [nao verificado]
-- Cruzamentos com obra viva: Contas pela autenticação, arquivos pelo acesso aos holerites e HAIKU-OPERADOR-PERGUNTA pela mensageria. (x_1; `app/docs/BACKLOG.md:3101`)
-- O HEIC pendente também depende de janela de rebuild, mas pertence à O30. (`app/docs/BACKLOG.md:3511`)
-- O comboio já montado conserva sua vez. Primeiro a cópia externa, depois a permissão dos arquivos, então estas fatias com novo aval. (x_1)
-
-_8358 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8359 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
