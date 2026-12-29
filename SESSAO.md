@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 29/12/2026 06:35:25.** Transcript: `33a69c0f-6538-47fc-b8ce-119487e15cf1.jsonl` (79.7 MB). Acoes na janela: **2272**.
+**Medido em 29/12/2026 06:40:57.** Transcript: `33a69c0f-6538-47fc-b8ce-119487e15cf1.jsonl` (79.7 MB). Acoes na janela: **2274**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 06:39:39 | Bash | Espera única: acorda quando algum resultado chegar | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 06:39:36 | Bash |  | `cd /home/ronald/saas-hasner; date +%T; python3 bin/rc_sem_colher.py \| cut -c1-200; cat logs/FOLGA-NO-RESOLVER-DIA/r_6/*.v \| cut -c1-220; cat logs/TXT-RESCISAO-DOMINIO/r_j4/cura_*.v 2>/dev/null \| cut -c1-300; for h in pista pista3; do echo "== $h"; ssh -o BatchMode=yes $h estado </dev/null \| grep -v ' fim rc=' \| cut -c1-90; done` |
 | 06:34:30 | Bash | Espera única: acorda quando algum resultado chegar | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 06:34:28 | Bash |  | `cd /home/ronald/saas-hasner; date +%T; python3 bin/rc_sem_colher.py \| cut -c1-200; cat /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bonxb8kpv.output \| cut -c1-200; cat logs/FOLGA-NO-RESOLVER-DIA/r_6/*.v \| cut -c1-220; cat logs/TXT-RESCISAO-DOMINIO/r_j4/cura_viz.v 2>/dev/null \| cut -c1-300; for h in pista pista3; do echo "== $h"; ssh -o BatchMode=yes $h e ...` |
 | 06:31:41 | Bash | Registra a leitura final do botão ADMIN e vê a pista | `cd /home/ronald/saas-hasner; python3 /tmp/claude-1001/s/753176632192/scratchpad/dl.py <<'E' ESCALA-BOTAO-ADMIN: leitura final APROVADO na árvore 8e2e031bd. Lista da Resolver, nada segura: quem abre a Resolver mas não alcança a pessoa vê um aviso vermelho ao abrir o Espelho dela; Aplicar não diz qual escala nem que vale de hoje; erro na lavra derruba a gaveta, não a página; gaveta antiga sem recort ...` |
