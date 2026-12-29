@@ -28142,3 +28142,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:10 colhido ESCOPO-POR-BASE verif_t2w/r.rc (04:10 rc=0): quadro dos setores sem bloqueio, fila 1 (confirmar Cobrir com outra gravação pendente ainda descarta o segundo pedido, já era assim); a peça espera a resposta das três das contas para se juntar
 - 04:10 colhido ESCALA-BOTAO-ADMIN pedido_1/r.rc (04:10 rc=0): pedido do construtor pronto, 190 de produto e 210 de teste; construtor só na vaga que sobrar, atrás das contas, da Resolver, da Folha e do celular
 - 04:11 colhido GESTAO-DE-CAMPO-CELULAR r_3/r.rc (04:10 rc=1): 123 de 124; a queda era do próprio teste, que desligava o outro supervisor antes; acertado e relargado com os 26 defeitos
+- 04:17 colhido DATA-DIGITADA laco_a3/r.rc (04:11 rc=0): mesma classe, encerrar: nenhuma das duas reduções fecha o caso, e o conserto pede linha nova, que é volta que a obra não tem
+- 04:17 colhido ESMERIL-V2 eixo_3_dependencias/r.rc (04:11 rc=0): 22 achados, 5 altas, todas de versão com correção publicada; o eixo 4 abriu sozinho
+- 04:17 colhido FOLHA-GESTAO-ETAPA-3 construtor_menu/r.rc (04:12 rc=0): a volta do TXT conserva as colunas e o manual diz Folha; troca do menu num commit só, 4e83b3b7b (refs/rescaldo/folha-menu-unico); prova r_menu com 8 defeitos, verif_menu e volta_menu armadas atrás
+- 04:17 colhido ESCOPO-POR-BASE construtor_tc6/r.rc (04:13 rc=0): conta de campo com os sete testes acertados, 417 de produto e 548 de teste (refs/rescaldo/campo-c7); segue a prova com os defeitos dos cinco lotes
+- 04:17 DESPACHO FOLHA-GESTAO-ETAPA-3: releitura da troca do menu -> Codex verificador | prova e suíte -> pistas | comparação em produção -> sessão, depois do c33 no ar | leitura final -> opus
