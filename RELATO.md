@@ -1,4 +1,6 @@
-PAREI: censo-CENTRAL-DE-ACAO-LISTA-F4 | espera Codex
+RESPONDIDA por clear_auto (14:58 29/12): PAREI: ! CLEAR | espera Ronald -- (14:57 29/12) PRONTO PARA CLEAR: retomada em logs/ESCOPO-POR-BASE/RETOMADA-2912-1345.md, a começar pela seção 14:57, no fim do arquivo. Nenhum agente vivo; tudo roda destacado e grava r.rc. PRIMEIRO na retomada: religar a espera única e colher as provas r_px1, r_hl1 e r_arq2d, a suíte do quinto comboio (logs/ESCOPO-POR-BASE/volta_c45) e a medida mede_iso2 da batida, que vira pergunta ao Ronald.
+
+RESPONDIDA pela sessao (14:57 29/12, estudo e construtor colhidos): PAREI: censo-CENTRAL-DE-ACAO-LISTA-F4 | espera Codex
 
 ESPERANDO: suíte do c45 (quinto comboio) e as leituras atrás dela | pid=848416 | arquivo=logs/ESCOPO-POR-BASE/volta_c45/r.rc
 
@@ -19947,6 +19949,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 14:55:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b553a8f5fa (594 car., na trilha privada)
+
 **29/12 14:45:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f36220cb9e (1201 car., na trilha privada)
 
 **29/12 14:45:01 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:7e637252b8 (50 car., na trilha privada)
@@ -28830,3 +28834,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 14:52 colhido ESCOPO-POR-BASE verif_arq2c/r.rc (14:51 rc=2): não rodou, a leitura única do Codex segue por gastar; armada como verif_arq2d
 - 14:52 colhido CENTRAL-DE-ACAO-LISTA-F4 construtor_hl1/r.rc (14:52 rc=0): RESOLVER-PISCA item (3), a hora extra da lista lê só o necessário: entregue, a conferir
 - 14:53 CENTRAL-DE-ACAO-LISTA-F4 item (3) gravado em 0c9df6f19 (50 de produto, 131 de teste, sobre a cura (1)); prova r_hl1 com 10 defeitos e a base
+- 14:56 colhido PILHA-DA-BATIDA-RECALCULO-INLINE mede_iso/r.rc (14:54 rc=1): o rc é da forma do diagnóstico, a medida fechou limpa. Com a chave DESLIGADA o passo 2 deixa a batida mais lenta: metade em 2,9 s contra 2,0 hoje, 95% em 8,1 contra 4,9, pior 11,8 contra 8,5; a CPU da batida é igual (0,9 s), o que dobra é o tempo de banco (54 s contra 28 na soma). Causa no código: consumir_eventos_celula.py:31 passa prazo ao consumidor, que fica 45 s consultando a cada meio segundo, contra 7 a 16 s hoje
+- 14:56 DESPACHO PILHA-DA-BATIDA-RECALCULO-INLINE: a mesma medida com o cron consumindo e saindo, como hoje, em cópia que não pousa -> máquina, banco lateral (mede_iso2); com o número, a pergunta sobe ao Ronald, porque o DOIS-SIMS mandou subir sem mais volta

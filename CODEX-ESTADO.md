@@ -1,7 +1,129 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 14:52** · publicado em **29/12/2026 14:53** (UTC-3)
+> Ultima resposta processada: **29/12/2026 14:59** · publicado em **29/12/2026 14:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 14:59 · sessao db3bd108f9d2 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 4 | proximo: ajustar o teto de testes | onde: app/core/tests/test_crons_na_documentacao.py:28
+
+**1. Troca de cliente durante o pedido**
+
+- As três cascas usam o middleware de tenant antes do middleware da trilha, com uma única conexão Django configurada. app/config/settings/saas.py:67-95; app/config/settings/base.py:60-62.
+- A troca dentro de uma requisição encontrada é justamente o provisionamento pelo painel. O `tenant_context(cliente)` envolve a criação do administrador. app/tenants/views.py:52; app/tenants/bootstrap.py:20-40.
+- As demais trocas encontradas pertencem a comandos, crons e conexões independentes de leitura. app/tenants/cron.py:25; app/sse_server.py:39-44.
+- Nenhum caminho de clique comum que perderia o autor foi encontrado. A igualdade em produção permanece [nao verificado].
+
+**2. Requisição sem tenant**
+
+- Continua recuperando o usuário autenticado quando `schema` é `None`. app/core/observ.py:120-125.
+- Admin público passa pelo middleware de tenant. O app por token autentica dentro da view, e o middleware guarda a requisição inteira. app/config/urls_public.py:7; app/core/middleware.py:96-110; app/api/credencial.py:186-199.
+- Comando sem requisição conserva o ator do processo. Comportamento efetivo de views assíncronas [nao verificado]. app/core/observ.py:126-127.
+
+**3. Leitores da trilha**
+
+- **Fila 1:** a tela de auditoria mostra `—` para usuário vazio, ocultando `sistema:painel`. app/templates/core/log_auditoria.html:58.
+- O relatório de atos de gestão reconhece o prefixo `sistema:` e seleciona atos por usuário. app/core/atos_de_gestao.py:316,534-543.
+- O censo de portas e a tranca de atos humanos exigem usuário preenchido. app/core/portas_da_tela.py:179-181; app/chamados/juizes.py:1463-1465.
+- O vigia de estados aceita o ator textual. O contador de crons seleciona somente atores correspondentes aos comandos cadastrados. app/chamados/services/vigia_loop.py:33,84-91.
+
+**4. Duplicidade**
+
+- **Fila 2:** sim, `unica=True` compara usuário e ator. Uma linha antiga com autoria diferente pode gerar outra. O provisionamento em questão usa o valor padrão `unica=False`. app/core/observ.py:94-95,143-158; app/core/credenciais.py:115-116.
+
+**5. Outros escritores**
+
+- A gravação permanece centralizada em `evento`. app/core/observ.py:158.
+- **Fila 3:** `registrar_log` e `_trilha` de credenciais recuperam o usuário da requisição e o passam explicitamente. A célula também guarda o autor recuperado da requisição para uso posterior na trilha. app/core/auditoria.py:19-22; app/core/credenciais.py:112-119; app/ponto/portas/celula.py:1757-1759; app/ponto/services/fechamento.py:1618-1624.
+- Uso desses caminhos com usuário de outro schema [nao verificado].
+
+**6. Prova**
+
+- M1 e M4 caíram no teste do provisionamento. M2 caiu no clique comum e M3 na precedência do autor explícito. x_4_prova.txt:2-5,10-11; app/tenants/test_control_plane.py:53; app/core/tests/test_trilha_com_contexto.py:66,81.
+- M5 reproduziu as 12 falhas e erros. M6 e M7 caíram no selo dos horários. Os detalhes individuais das exceções permanecem [nao verificado]. x_4_prova.txt:6-8.
+- O caso de origem passa pela view real, middleware da trilha, provisionamento e consulta dentro do cliente criado. O teste monta `request.tenant` manualmente e confere usuário vazio, ator e IP. A coincidência dos dois IDs não é afirmada pelo teste. app/tenants/test_control_plane.py:12,40-53.
+
+**7. Teto — BLOQUEIA**
+
+- Produto: **14/16** linhas.
+- Testes: **22/20** linhas. São 10 da trilha, 10 do painel e 2 do selo de horários. x_1_cura.patch; app/docs/CORTES.md:3680.
+- Contagem pelo diff fornecido. Conferência independente por `git diff --numstat` [nao verificado], pois a cópia está sem metadados Git.
+
+**8. Importação e CORTES**
+
+- A importação tardia evita acessar `connection` nos testes sem requisição. Em produção, a conexão já está configurada; nenhum efeito novo identificado. app/core/observ.py:109-127; app/config/settings/saas.py:83-93.
+- **Fila 4:** a isenção abrange documentos com horários ainda vigentes, como o corte da madrugada de 26/12. A consulta oficial continua coberta pelo selo. app/docs/CORTES.md:2468-2469; app/docs/CRONS.md:35-42; app/core/tests/test_crons_na_documentacao.py:64-85,103-104.
+
+## 29/12 14:54 · sessao 3a1d5e742958 · - · - · origem=Ronald (tmux)
+
+RESUMO: bloqueia 6 | fila 4 | commit 982f7d24e9ff2e7f099b59fc237bd92029208671 | proximo: Ronald decidir o destino da obra | onde: bin/runner_bancada/teste.py:981
+
+**AVISO AO RONALD:** 326 pontos OK informados, 2 falhas contabilizadas e 885 faltantes na parte 2. Parte 1 sem conta disponível. Quatro grupos com OK interno, oito chamadas sem saída verde, 27/28 defeitos pegos. Código 489 linhas, teste 1.000. Recomendação: encerrar. `x_4_rodada.txt:1-9`, `teste.py:1000`, `orquestrador.py:367`, `trabalho.py:122` [nao verificado]
+
+### Os sete bloqueios anteriores
+
+1. **FECHADO — caso 07.** Disputa a vaga com o trabalho vivo e sem saída da execução. M13 caiu em A07. `teste.py:345-366`, `defeitos_1.log` [nao verificado]
+2. **ABERTO — descoberta.** Incluiu preparo, escritas e concorrentes distintos. A cobertura inteira continua sem demonstração. `teste.py:608-720` [nao verificado]
+3. **ABERTO — contagem.** Melhorou a confirmação da morte e a conferência intermediária. Ainda há situações de contagem incorreta. `teste.py:114-128,225-239,942-954` [nao verificado]
+4. **FECHADO — leitor impedindo commit da abertura.** A transação exclusiva precede a abertura e a conferência final do prazo. M24 caiu em D4_LEITOR. `trabalho.py:15-44`, `defeitos_2.log` [nao verificado]
+5. **FECHADO — erro do filho.** O pai recolhe antes da recuperação e antes de reservar novamente. M18 caiu em D5. `orquestrador.py:318-333`, `defeitos_2.log`
+6. **ABERTO — mutantes.** M01 falhou no próprio controle verde. `teste.py:432-438,177-178`, `defeitos_1.log:1` [nao verificado]
+7. **ABERTO — limpeza.** O órfão anterior ao registro ganhou prova, mas a limpeza pode sinalizar processos de outra rodada. `teste.py:26,241-262,764-778` [nao verificado]
+
+Reinicialização normal e grupo já recolhido continuam **FECHADOS**, pelas provas D6 e D7. Reinicialização física [nao verificado]. `teste.py:540-558`, `defeitos_2.log` [nao verificado]
+
+### D1 a D8
+
+| Pedido | Veredito | Evidência |
+|---|---|---|
+| D1 | FECHADO | `trabalho.py:15-44`, `orquestrador.py:148-159` |
+| D2 | FECHADO | `orquestrador.py:300-333`, `teste.py:507-527` | [nao verificado]
+| D3 | FECHADO | `teste.py:345-366` | [nao verificado]
+| D4 | ABERTO | Descoberta interrompida e equivalência dos caminhos sem prova completa. `teste.py:704-715,925-954` | [nao verificado]
+| D5 | ABERTO | Contagem e identidade da morte ainda vulneráveis. `teste.py:225-239,942-954` | [nao verificado]
+| D6 | ABERTO | M01 sem controle verde. `teste.py:432-450,844-848` | [nao verificado]
+| D7 | ABERTO | Identidade compartilhável e limpeza sem prazo próprio. `teste.py:26,241-262` | [nao verificado]
+| D8 | ABERTO | Divisão implementada, cobertura e encerramento incompletos. `teste.py:925-986` | [nao verificado]
+
+### Os seis bloqueios desta volta
+
+- **B1 — descoberta incompleta.** Cada parte refaz sua descoberta independentemente. A parte 1 terminou rc=75 sem resumo. A parte 2 deixou 885 pontos conhecidos. Igualdade das listas iniciais [nao verificado]. `teste.py:925-933`, `x_4_rodada.txt:2-3` [nao verificado]
+- **B2 — conta incorreta.** Se SIGALRM chegar após incrementar PONTOS e antes de retirar o ponto da fila, esse mesmo ponto entra também em FALTARAM. Se chegar após incrementar faltaram, pode contá-lo duas vezes. `teste.py:942-954,977-985` [nao verificado]
+- **B2 — identidade da morte.** Um PID reutilizado por outro filho da mesma rodada pode aproveitar a saída SIGKILL anterior. A primeira conferência ignora o instante de nascimento e a identidade da autorização. `teste.py:225-228`, `orquestrador.py:306` [nao verificado]
+- **B3 — M01.** O controle lança A normalmente e depois cria deliberadamente outro processo com o mesmo token. A conferência genérica reprova os dois nascimentos, mesmo quando a segunda abertura foi recusada corretamente. `teste.py:177-178,432-438,740-748` [nao verificado]
+- **B4 — processo alheio.** Duas chamadas que herdem o mesmo BANCADA_GRUPO compartilham a identidade. Quando uma termina, sua limpeza pode matar a outra e seus descendentes. A leitura de `/proc/*/environ` também alcança processos alheios. `teste.py:25-26,241-262,981` [nao verificado]
+- **B5 — teto.** Uma chamada pode ultrapassar 600 segundos durante a limpeza, pois SIGALRM fica bloqueado no fechamento e a última limpeza roda fora da vigia, sem limite de espera. `teste.py:217-223,241-262,919,980-986` [nao verificado]
+- **B6 — provas incompletas.** O grupo dois pode passar com execuções sucessivas. Basta o primeiro terminar antes de o segundo disputar a vaga. A conferência final genérica também deixa F5, F6 e F7 dependentes de cenários específicos. `teste.py:171-199,468-475,693-700` [nao verificado]
+
+### Casos, contagem e grupos
+
+- **Caso 07:** pega a liberação imediata da vaga. Uma liberação indevida posterior às primeiras consultas dos recuperadores ainda pode escapar, porque a barreira é liberada logo depois delas. `teste.py:357-366` [nao verificado]
+- **Doze casos:** controles verdes demonstrados para 01, 03, 04, 05, 07, 08, 09, 10, 11 e 12. Casos 02 e 06 [nao verificado]. Zero adiados. A conta formal da parte 1 [nao verificado]. `teste.py:792-839,844-874`, `x_4_rodada.txt:2,8-9` [nao verificado]
+- **Quedas:** descoberta inicial da parte 2 soma 356 pontos. Seus 326 OK, uma tentativa com Prazo e uma falha de teto foram registrados. FALHARAM mistura falha de ponto e falha da rodada. O total das duas partes [nao verificado]. `quedas_2.log:1-23`, `teste.py:985` [nao verificado]
+- **FALTARAM:** inclui a fila conhecida. Uma interrupção durante a descoberta inicial deixa modos ainda inexplorados apenas em RAMOS_SEM_EXPLORAR. `teste.py:916,926-933,982-985` [nao verificado]
+
+| Grupo | Resultado informado | Conferência |
+|---|---|---|
+| dois | OK interno, rc137 | Simultaneidade insuficientemente provada. `teste.py:468-475` | [nao verificado]
+| sem_espaco | OK interno, rc137 | Exige 82, diagnóstico e consumo preservado. `teste.py:565-596` | [nao verificado]
+| ocupado | OK interno, rc137 | Exige 81 e nenhuma abertura nova. `teste.py:568-589` | [nao verificado]
+| estragado | Dois OK internos, rc137 | Truncamento e alteração, restauração e abertura posterior. `teste.py:582-596` | [nao verificado]
+| defeitos | 27/28, rc137 nas duas partes | 27 REDs aceitos após controle verde. `teste.py:842-875` | [nao verificado]
+
+Saídas dos grupos em `x_4_rodada.txt:4-9`. Causa dos rc137 [nao verificado].
+
+### Regressões, proibido e fila
+
+A conferência de ABERTURA_INCERTA melhorou: exige ausência de abertura, consumo correspondente e execução. Regressão operacional adicional das sete regras [nao verificado]. `teste.py:183-195` [nao verificado]
+
+**Fila 4**
+
+- Prazo ocupado aceito pela prova até 1,5 segundo, acima do segundo contratado. `teste.py:569-574` [nao verificado]
+- Reutilização explícita do boot-id antigo continua possível. `orquestrador.py:75-85,358`
+- Hard link preexistente em raiz artificialmente marcada ainda permite escrita externa. `orquestrador.py:62-68,96`
+- Ruff reportou 12 erros. `x_4_rodada.txt`, `teste.py:358,685,746,867` [nao verificado]
+
+Identidade Git da cópia [nao verificado], pois não há metadados Git disponíveis. Nenhum teste executado ou arquivo alterado nesta verificação. [nao verificado]
 
 ## 29/12 14:52 · sessao 2128a31cf6fb · CENTRAL-DE-ACAO-LISTA-F4 · construtor · origem=Code
 
@@ -1005,44 +1127,4 @@ Execução dos REDs, mutantes e suíte [nao verificado]. [nao verificado]
 
 LEI-AKITA: origem=`bin/sombra_regras_pessoais.py:38`, testemunha=`bin/sombra_selo_pessoal.py:53`, RED=R1 a R4, juizes novos=0, padrao=Single Source of Truth.
 
-## 29/12 12:40 · sessao 3a000749e85e · ESCOPO-POR-BASE · leitura · origem=Code
-
-RESUMO: há lacuna na lei viva | proximo: abrir pergunta de lei | onde: CLAUDE.md:203-215
-
-**1.** O Codex é o construtor do `app/` comum e dos testes. Não há substituto autorizado para a recusa de conteúdo descrita (CLAUDE.md:329-337). [nao verificado]
-
-**2. Candidatas**
-
-- CODEX item 2: não responde porque a substituição por Sonnet abrange somente leitura, censo e sonda (CLAUDE.md:336-337).
-- RAIAS item 3, AGENTES: não responde porque restringe o construtor Opus às exceções por arquivo (CLAUDE.md:293-300).
-- Cláusula Pétrea: não responde porque possui lista fechada de exceções (CLAUDE.md:344-358).
-- Skill codex-e-agentes: não responde porque disciplina vagas, papéis e capacidade (.claude/skills/codex-e-agentes/SKILL.md:21-59).
-- Skill fila-e-dossie: não responde porque manda seguir à próxima fatia ou obra diante de bloqueio (.claude/skills/fila-e-dossie/SKILL.md:12-29).
-- `agente_nega`: não responde porque aplica a lista fechada também em caso de falha do Codex (bin/disjuntor.py:4178-4223).
-- L-126: não responde porque a transferência ao Opus exige segunda reprovação pelo verificador final e postmortem (app/docs/LEIS.md:149).
-- CORTES e BACKLOG: não respondem porque autorizam a obra dos arquivos sem designar substituto (app/docs/CORTES.md:3710; app/docs/BACKLOG.md:2957).
-
-**3.** Sim. Em 26/11, o construtor da DIA-DA-BATIDA F4e sofreu recusa de conteúdo. A casa anunciou Opus, mas o Codex entregou a segunda volta e o Opus ficou com `models.py`, então reservado (app/docs/RELATO.md:17606; app/docs/RELATO-ARQUIVO.md:55956,55986).
-- Em 04/12 e 14/12, recusas de conteúdo foram resolvidas com Opus no papel de verificador (app/docs/RELATO.md:24352,11881-11882).
-- Em 24/12, a sessão recebeu dispensa expressa por falta de cota, válida até 26/12 (app/docs/CORTES.md:1819-1826).
-
-**4.** Opus com cópia própria: **não pode** construir os quatro arquivos (CLAUDE.md:296-300; bin/disjuntor.py:4219-4223). A sessão também **não pode** (.claude/skills/fila-e-dossie/SKILL.md:16-18). A fatia aguarda decisão de lei e a fila segue (CLAUDE.md:203-215; .claude/skills/fila-e-dossie/SKILL.md:27-29).
-
-## 29/12 12:39 · sessao 209a287c176f · ESCOPO-POR-BASE · construtor · origem=Code
-
-Diff entregue na cópia. D-1 aplicado, com todas as assertions preservadas. [Arquivo alterado](core/tests/test_contas_setores_atividades.py:250).
-
-**Teto conferido**
-
-| Área | Entram | Saem |
-|---|---:|---:|
-| Produto | 0 | 0 |
-| Teste | 3 | 2 | [nao verificado]
-
-`git diff --check` passou. [nao verificado]
-
-**RED R1:** o mutante restaura `DIA + timedelta(days=2)` nas chamadas das linhas 250 e 254. A recusa esperada está em `app/colaboradores/services/contas_setores.py:549`.
-
-Execução do RED, suíte e selo [nao verificado], conforme D-2. [nao verificado]
-
-_8428 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8430 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
