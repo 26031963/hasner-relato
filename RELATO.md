@@ -28434,3 +28434,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 09:24 DESPACHO ESCOPO-POR-BASE autor na trilha (MANHA-SEIS-RESPOSTAS, item 1): construtor_ob1 -> Codex, armado para depois das contas no ar
 - 09:25 TXT-RESCISAO-DOMINIO: leitura final APROVADA na árvore 95245e99d, com APROVA-DIFF; mensagem do merge corrigida; à lista: reativado depois de um arquivo de rescisão (antes da primeira data) e a remissão do corte 1350 na skill de dinheiro
 - 09:25 DESPACHO TXT-RESCISAO-DOMINIO remissão do corte 1350 na skill de dinheiro: construtor_remissao -> Codex (pétrea, mão única), atrás da bateria
+- 09:29 leitura final do comboio c39d: senha APROVADA (f1c1ab40d); miolo REPROVADO, classe ACHADO: 5 colunas novas fora do inventário de dado pessoal da sombra; tela REPROVADA, classe ACHADO: 5 dos 30 defeitos de r_t1cm não rodaram (classe de teste errada) e o placar contou como pegos. O c39d saiu com 0 de 8 elos no ar
+- 09:29 DECIDIDO PELA LEI CORTES.md:3159 (a linha do inventário vai junto do produto dela) e PRINCIPIO (regressão da volta bloqueia): o inventário entra no elo do miolo, sem mudar nada em app/ | contestável | volta: git revert do merge
+- 09:29 DESPACHO comboio c39e: a cadeia refeita com um arquivo de bin/ a mais (topo d84567b2d), suíte inteira volta_c39e na pista, r_t1d com os 5 defeitos na classe certa, construtor_inv -> Codex com o texto exato, leituras finais novas do miolo e da tela -> opus
+- 09:29 PILHA-DA-BATIDA-RECALCULO-INLINE mede_diag parado às 09:27: acordou com o c39d e correria junto da bateria do primeiro comboio; bancos e rede de teste apagados
+- 09:29 colhido PILHA-DA-BATIDA-RECALCULO-INLINE mede_diag/r.rc (09:27 rc=9): parado por mim, sem medida; volta a rodar com a VM livre, antes da mede_c40
+- 09:29 colhido ESCOPO-POR-BASE c39d/host/r.rc (09:25 rc=2): saiu pela reprovação do miolo, sem gastar a VM; superado pelo c39e
+- 09:29 colhido ESCOPO-POR-BASE c39d/pouso/r.rc (09:25 rc=2): nenhum elo no ar; superado pelo c39e
+- 09:29 colhido ESCOPO-POR-BASE construtor_ob1/r.rc (09:25 rc=75): autor na trilha esperava as contas no ar; relança atrás do c39e
