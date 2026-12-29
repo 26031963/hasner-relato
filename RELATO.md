@@ -19907,6 +19907,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 09:56:56 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:52192558ac (534 car., na trilha privada)
+
+**29/12 09:53:21 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ae769c0db7 (581 car., na trilha privada)
+
 **29/12 09:37:21 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1757218fcc (611 car., na trilha privada)
 
 **29/12 09:33:40 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:516166f18d (510 car., na trilha privada)
@@ -28475,3 +28479,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 09:49 ESCOPO-POR-BASE: leitura final da tela (peça 4 do c39e) APROVADA na árvore 31b78bbb7, por outro leitor; 953 linhas de produto e 880 de teste, dentro do teto. Falta a do miolo, com o pedido pronto
 - 09:51 RETOMA-VAGA (09:50, já recebido hoje): zero construtor porque a bateria de selos do primeiro comboio reserva a VM desde 09:20 (CODEX-COM-BATERIA-2312-0040). Armados atrás dela: construtor_inv, construtor_tc11 e construtor_remissao; construtor_ob1 atrás do segundo comboio
 - 09:51 DESPACHO ESCOPO-POR-BASE miolo (c39e): leitura final nova, por outro leitor -> opus
+- 09:54 colhido ESCOPO-POR-BASE volta_c40/r.rc (09:53 rc=1): suíte do terceiro comboio na árvore antiga, 13 vermelhos em 23.523. Dois são o ponto da tranca, já curado na árvore nova; dez são de navegador e um é a prévia da selfie, com Chromium que não encerra: rodou na pista, onde o navegador não passa
+- 09:54 colhido ESCOPO-POR-BASE volta_c40d/r.rc (09:53 rc=75): não rodou, a condição pedia um vermelho só; refaz preso à pista3
+- 09:54 colhido ESMERIL-V2 volta_copia/r.rc (09:53 rc=75): não rodou, espera a do terceiro comboio; rearmada atrás dela
+- 09:54 as duas suites do terceiro comboio e da copia rearmadas, presas a pista3: a primeira espera a vaga que a suite do segundo comboio solta; a segunda, a primeira verde
+- 09:55 colhido ESCOPO-POR-BASE volta_c39e/r.rc (09:55 rc=0): suíte inteira do segundo comboio VERDE em d84567b2d, 23.354 testes, pista3, 26 min; faltam a leitura final do miolo (viva), o checador do inventário, a leitura do Codex e a bateria
