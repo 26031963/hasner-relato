@@ -1,7 +1,230 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 14:59** · publicado em **29/12/2026 14:58** (UTC-3)
+> Ultima resposta processada: **29/12/2026 15:06** · publicado em **29/12/2026 15:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 15:06 · sessao 6d581683043f · ESCOPO-POR-BASE · censo · origem=Code
+
+RESUMO: censo | leitores 4 | escritores 6 | perguntas de lei 0 | cabe no teto sim | onde: app/core/media_protegida.py:52
+
+O defeito central está nas sete entradas de sistema da tabela `_PASTAS`. Elas exigem o direito correto, mas ainda dispensam a comprovação da origem. (`app/core/media_protegida.py:66,108-111`)
+
+O teto cabe como estimativa de construção. A contagem efetiva de linhas é [nao verificado].
+
+## 1. Escritores
+
+### Registros operacionais
+
+| Pasta | Escritor e nome | Registro possível no banco |
+|---|---|---|
+| `envios/` | `disparar_job_envio`, `<envio.pk>.log` | `EnvioHolerite.pk` e `LogAuditoria`, ação `holerite_envio_job`, `objeto_id` e `descricao`. (`app/holerite/views.py:653-676`) |
+| `lotes/` | `disparar_job_lote`, `<lote.pk>.log` | `LoteHolerite.pk` e `LogAuditoria`, ação `lote_holerite_job`, `objeto_id` e `descricao`. (`app/holerite/views.py:1641-1671`) |
+| `cartoes_lote/` | `disparar`, `<lote.pk>.log` | `LoteEspelho.pk` e `LogAuditoria`, ação `cartao_lote_job`. O campo `arquivo` aponta para o PDF. (`app/relatorios/lote_espelho.py:116-146`, `app/relatorios/models.py:135`) |
+| `porta_export/` | `disparar`, `emp<empresa>_<ano>-<mes>.log` | `MetricaSnapshot.chave`, `escopo_id`, `detalhe` e evento `porta_export_job`. (`app/folha/porta_export.py:953-955,1115-1121,1495-1514`) |
+| `competencia_trancada/` | `disparar_no_ato`, `<empresa>_<mes>_<ano>.log` | `PeriodoFechado.empresa_id`, `mes`, `ano` e evento `disparar_encerramento_competencia_trancada`. (`app/ponto/models.py:962-987`, `app/chamados/services/competencia_trancada.py:305-332`) |
+| Raiz | Comando `auditar_invariantes_chamados --html`, `invariantes_chamados.html` | Nenhum registro de origem do arquivo produzido pelo comando. (`app/chamados/management/commands/auditar_invariantes_chamados.py:1882-1892`) |
+| `plano/` | Escritor [nao verificado] | Registro [nao verificado]. |
+
+Os cinco escritores de logs abrem os arquivos em modo de acréscimo. Essa característica importa para o isolamento entre clientes. (`app/holerite/views.py:666,1660`, `app/relatorios/lote_espelho.py:131`, `app/folha/porta_export.py:1498`, `app/chamados/services/competencia_trancada.py:324`)
+
+### Todos os nomes do x_4
+
+| Nomes | Registro correspondente possível |
+|---|---|
+| `envios/1.log` | `EnvioHolerite.pk=1`. (`app/holerite/views.py:662`) |
+| `lotes/6.log` até `21.log`, inclusive | `LoteHolerite.pk` igual ao número de cada arquivo. (`app/holerite/views.py:1654`) |
+| `cartoes_lote/8.log`, `9.log`, `90.log` até `99.log` | `LoteEspelho.pk` igual ao número de cada arquivo. (`app/relatorios/lote_espelho.py:125`) |
+| `porta_export/emp2_2026-11.log` | Pedido de medição da empresa 2, 11/2026. (`app/folha/porta_export.py:953-955,1497`) |
+| `porta_export/emp3_2026-11.log` | Pedido da empresa 3, 11/2026. (`app/folha/porta_export.py:1119,1497`) |
+| `porta_export/emp4_2026-05.log`, `emp4_2026-06.log`, `emp4_2026-10.log`, `emp4_2026-11.log`, `emp4_2026-12.log` | Pedidos da empresa 4 nas respectivas competências. (`app/folha/porta_export.py:1119,1497`) |
+| `competencia_trancada/` | Nenhum arquivo no levantamento. (`x_4_pastas_em_producao.txt:28`) |
+
+A existência desses registros em produção e a correspondência com todos os bytes dos arquivos são [nao verificado].
+
+| Nomes restantes | Origem |
+|---|---|
+| `plano/corte.html`, `deck.html`, `gantt2.html`, `gantt3.html`, `gantt4.html`, `gantt.html`, `gantt_print.html`, `mapa.html`, `plano.html` | Nenhum registro identificado. [nao verificado] |
+| `invariantes_chamados.html` | Escritor identificado, sem referência gravada no banco pelo escritor. (`app/chamados/management/commands/auditar_invariantes_chamados.py:1891`) |
+| `perseguicao.html`, `smoke_lote_faltas.pdf`, `furos_preview.html`, `pendencias_ja_2026-07-18.csv`, `prontidao_ra.html`, `evolucao.html`, `painel.html`, `auditoria_folha_jun2026.html`, `auditoria_ra.csv`, `furos_batidas_2026-07-18.csv`, `adocao.html`, `teste_espelho.pdf`, `img_test.png`, `mapa_chamados_v1.html` | Escritor e referência no banco [nao verificado]. |
+
+## 2. Leitores
+
+A contagem de quatro inclui a porta comum e três pontos que apresentam endereços de arquivos de sistema. (`app/config/urls.py:40`, `app/templates/core/log_auditoria.html:73`, `app/chamados/management/commands/auditar_invariantes_chamados.py:1888-1892`)
+
+| Pasta | Consumidor encontrado |
+|---|---|
+| `envios/` | A auditoria apresenta em texto o caminho do log. A tela de progresso consulta o registro do envio. (`app/holerite/views.py:671-699`, `app/templates/core/log_auditoria.html:73`) |
+| `lotes/` | Caminho em texto na auditoria. (`app/holerite/views.py:1667-1671`, `app/templates/core/log_auditoria.html:73`) |
+| `cartoes_lote/*.log` | Caminho em texto na auditoria. A porta de download do caderno entrega o PDF. (`app/relatorios/lote_espelho.py:141-146`, `app/relatorios/views.py:1372-1379`) |
+| `porta_export/` | Endereço HTTP consumido por tela, comando ou API [nao verificado]. |
+| `competencia_trancada/` | A descrição da auditoria informa a pasta e a competência. (`app/chamados/services/competencia_trancada.py:328-332`) |
+| `plano/` | A porta pública consta na cópia, mas foi retirada no ar pelo patch fornecido. (`Caddyfile:34-36`, `x_5_caddy_no_ar.patch:5`) |
+| Raiz | O comando anuncia `/media/invariantes_chamados.html`, cujo HTML aponta para `/media/mapa_chamados_v1.html`. (`app/chamados/management/commands/auditar_invariantes_chamados.py:1888-1892`) |
+
+Existência de outros consumidores externos [nao verificado].
+
+## 3. Clientes
+
+**Sim, números de clientes diferentes podem coincidir.** Os registros de negócio estão em schemas separados, enquanto o armazenamento usa a mesma raiz de mídia. (`app/config/settings/saas.py:34-50,68,109-112`, `app/config/settings/base.py:104`)
+
+- O registro de um envio, lote ou caderno comprova que aquele pedido existiu no cliente consultado. Outro cliente pode ter produzido um log com o mesmo nome. (`app/holerite/views.py:662-666,1654-1660`, `app/relatorios/lote_espelho.py:125-131`)
+- O mesmo vale para empresa e competência. O schema é passado ao processo, mas falta no nome do arquivo. (`app/folha/porta_export.py:1488-1498`, `app/chamados/services/competencia_trancada.py:318-324`)
+- Um arquivo antigo pode conter acréscimos de dois clientes. Ocorrência efetiva desse caso em produção [nao verificado].
+
+**Decisão proposta:** criar os próximos logs em caminhos exclusivos por disparo, por exemplo `envios/<uuid>/1.log`, e registrar o caminho completo em `LogAuditoria.valor_depois`, dentro do evento que o escritor já emite. A porta exige correspondência exata desse campo, da ação esperada e do cliente corrente. (`app/core/models.py:349-369`, `app/core/observ.py:94-106`)
+
+Os logs antigos sem comprovação ficam recusados e preservados. A mera existência de um número correspondente no banco não resolve a origem compartilhada. (`app/holerite/views.py:662-666`, `app/core/media_protegida.py:93-111`)
+
+## 4. Foto
+
+### Censo das telas
+
+| Tela ou script | Pode aparecer para conta recusada pela porta? |
+|---|---|
+| Feed do dashboard, inclusive HTML devolvido pelo polling | Sim. Dashboard exige `ver_dashboard_gestao`, enquanto a selfie exige `ver_inconsistencias`. (`app/core/views.py:1170,1187,1205`, `app/templates/core/_d2_feed.html:6`, `app/core/media_protegida.py:57`) |
+| Gaveta da batida no dashboard | Sim, pela mesma diferença de direito. (`app/core/views.py:983-1020`, `app/templates/core/dashboard2.html:247-249`) |
+| Ampliação da selfie no dashboard | Sim. Usa o endereço recebido pela gaveta. (`app/templates/core/dashboard2.html:202-203,327-329`) |
+| Ficha do colaborador, tabela de batidas | Sim. A ficha exige `ver_cadastro` e a foto exige `ver_inconsistencias`. (`app/colaboradores/views.py:577-587`, `app/templates/colaboradores/detalhe.html:186`) |
+| Edição cadastral | Sim, por diferença de direito ou alcance. (`app/colaboradores/views.py:1514-1518`, `app/templates/colaboradores/editar.html:32-35`) |
+| Cabeçalho da gaveta cadastral | Sim, por alcance. A gaveta busca o colaborador por número. (`app/colaboradores/views.py:1169-1178`, `app/templates/colaboradores/partials/_cabecalho_drawer.html:19-22`) |
+| Cabeçalho cadastral dentro da gaveta de ausência | Sim. A gaveta exige `ver_ausencias` e a foto cadastral exige `ver_cadastro`. (`app/ponto/views.py:2104-2116`, `app/templates/ponto/partials/painel_ausencia.html:24`) |
+| Prévia do documento na gaveta de ausência | Sim, por alcance ou ausência de referência válida. (`app/ponto/views.py:2104-2113,2147-2160`, `app/templates/ponto/partials/painel_ausencia.html:80`) |
+| Histórico de documentos na mesma gaveta | Sim. A miniatura consulta a porta do documento por número. (`app/templates/ponto/partials/painel_ausencia.html:228-234`) |
+| Lightbox genérico de documentos | Sim. A imagem recebe o endereço solicitado pela gaveta. (`app/templates/core/_drawer_generico.html:59-81`) |
+| Documento no Resolver | Sim, por alcance. A projeção exige `ver_ausencias` antes de fornecer a URL, mas a porta ainda confere os titulares. (`app/chamados/services/resolver_caso.py:223-227`, `app/templates/chamados/partials/_resolver_pessoa.html:94-98`) |
+
+### Endereços oferecidos sem imagem exibida
+
+- Cobertura oferece `foto_url`, porém os cartões atuais desenham nome, matrícula e posto. (`app/ponto/views.py:3341-3347`, `app/templates/core/painel_operacional.html:361-372`)
+- O serviço da ficha fornece a URL da selfie no JSON do mapa. O código do mapa desenha tipo, horário e origem. (`app/colaboradores/services/detalhe.py:79-88`, `app/templates/colaboradores/detalhe.html:225-250`)
+- O aplicativo recebe atalhos de telas e usa APIs de envio de foto e documento. Consumidor nativo de imagem protegida, sua autenticação e cache [nao verificado]. (`app/api/painel_do_app.py:41-60`, `app/api/urls.py:59,83`)
+
+### Menor solução comum
+
+| Caminho | Custo estimado | Efeito |
+|---|---:|---|
+| Responder imagem neutra pela porta quando `Sec-Fetch-Dest: image` | 15–25 linhas | Exige tratar `/media/` e documento de ausência. Um `200` substituto altera o contrato de recusa. Cliente antigo sem esse cabeçalho fica sem o tratamento. Leitor de tela conserva o texto original da foto. (`app/core/media_protegida.py:126-138`, `app/ponto/views.py:2147-2160`) |
+| Manipulador único de erro nas duas cascas | 18–24 linhas | Preserva os códigos HTTP, atende imagens inseridas depois por AJAX e permite ajustar `alt` para “Imagem indisponível”. (`app/templates/base.html:83`, `app/templates/base_app.html:77`, `app/templates/core/dashboard2.html:181,248`) |
+| Tratamento em cada imagem | 30–45 linhas | Repete o tratamento entre templates e scripts, inclusive as ampliações. (`app/templates/core/dashboard2.html:203,248`, `app/templates/core/_drawer_generico.html:70-79`) |
+
+Custos e comportamento efetivo em navegador [nao verificado].
+
+**Escolha:** manipulador comum instalado cedo no `<head>` das duas cascas, capturando erros de `<img>` de `/media/` e da porta do documento de ausência. Substituir a imagem por quadro neutro local, com texto alternativo e sem repetir a requisição recusada. A miniatura histórica já tem um `onerror` que esconde a imagem e precisa ser adaptado ao mesmo tratamento. (`app/templates/base.html:83`, `app/templates/base_app.html:77`, `app/templates/ponto/partials/painel_ausencia.html:230-234`)
+
+## 5. Entrega e cache
+
+- **Caddy.** Aplicar `header >Cache-Control "private, no-store"` dentro de `handle_response @accel`, onde ocorre a entrega final pelo `file_server`. Aplicar a mesma política às respostas normais das portas protegidas, incluindo recusas. O middleware atual abrange HTML, enquanto o handoff entrega os bytes pelo Caddy. (`Caddyfile:11-16`, `app/core/middleware.py:231-241`)
+- **Plano.** Incorporar à cópia a retirada da porta pública já informada no x_5. (`Caddyfile:34-36`, `x_5_caddy_no_ar.patch:5`)
+- **Service worker.** A mídia cai hoje no ramo de rede primeiro, com possibilidade de recuperar uma cópia antiga quando a rede falha. Acrescentar antes dos demais ramos o tratamento das portas de arquivos protegidos, com busca de rede usando `cache: 'no-store'` e sem recuperação do CacheStorage. (`app/static/sw.js:29-48,80-84`)
+- **Cache anterior.** A ativação do novo service worker já elimina caches das versões anteriores. Existência de imagens guardadas fora desse mecanismo [nao verificado]. (`app/static/sw.js:17-23`)
+- **Aplicativo.** As imagens abertas pelas cascas web recebem o tratamento comum. O comportamento do armazenamento nativo [nao verificado]. (`app/templates/base_app.html:77`, `app/api/painel_do_app.py:41-60`)
+
+## 6. Teto e o que fica de fora
+
+| Parte | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| Origem e recusa na mídia | 32 | 25 |
+| Cinco escritores e prova do caminho | 35 | 45 |
+| Quadro neutro nas cascas | 24 | 27 |
+| Service worker | 8 | 12 |
+| Isolamento entre clientes | 0 | 18 |
+| Entrega pelo Caddy | 10 | 8 |
+| **Total estimado** | **109** | **135** |
+
+Estimativa [nao verificado]. A faixa proposta respeita o teto de 120/140 e deixa 11/5 linhas de margem.
+
+Ficam de fora:
+
+- A recuperação de arquivos antigos cuja origem não possa ser comprovada, inclusive os relatórios soltos. Os arquivos ficam guardados e a porta os recusa. (`app/core/media_protegida.py:93-111`)
+- A auditoria completa das leituras documentais autorizadas, reservada pelo contrato para outra obra. (`app/core/observ.py:94-106`)
+- Alterações no aplicativo nativo e na fila offline da batida. Seus contratos são independentes do tratamento da imagem protegida. (`app/static/sw.js:109-115`, `app/api/views.py:847-868`)
+- Migration. O campo JSON `LogAuditoria.valor_depois` já comporta o caminho exato. (`app/core/models.py:363`)
+
+## 7. Testes existentes [nao verificado]
+
+| Teste | Cobertura atual | [nao verificado]
+|---|---|
+| `app/core/tests/test_media_protegida.py:169-173` | Direito de Sistema. Atualmente aceita caminhos fictícios sem origem. Precisa ser corrigido nesta fatia. |
+| `app/core/tests/test_media_protegida.py:192-220` | Órfão recusado ao superusuário, trilha única, preservação do arquivo, retirada de direito e conta inativa. |
+| `app/core/tests/test_media_protegida.py:81-108` | Selfies e foto cadastral, incluindo acesso próprio. |
+| `app/core/tests/test_media_portas_diretas.py:94-149` | Portas por número, titular autorizado, link assinado e alcance dos documentos coletivos. |
+| `app/holerite/tests/test_selo_job_envio.py:80`, `app/holerite/tests/test_selo_job_lote.py:72` | Disparo dos jobs de holerite. |
+| `app/relatorios/tests/test_selo_job_lote_espelho.py:165` | Disparo do caderno. |
+| `app/folha/tests/test_porta_sem_beco.py:71,167` | Disparo e falha da medição de exportação. |
+| `app/chamados/tests/test_competencia_trancada.py:78` | Processo próprio para competência grande. |
+| `app/tenants/test_isolamento.py:28-39` | Isolamento dos registros entre schemas. |
+| `app/ponto/tests/test_drawer_ausencia_no_molde.py:135-168`, `app/chamados/tests/test_resolver_decide.py:949` | Endereços e prévias dos documentos. |
+| `app/core/tests/test_sw_offline_fallback.py:79-98` | Comportamento de rede e cache. |
+| `app/core/tests/test_smoke_chromium.py:278-294` | Infraestrutura de teste das duas cascas no navegador. |
+
+Prova específica de origem isolada dos logs, quadro neutro e cabeçalho efetivo do Caddy [nao verificado].
+
+## decisoes:
+
+- **A-1.** Completar o ramo reservado de `_PASTAS`. Exigir origem comprovada e `_direitos` com `ver_saude_sistema`. Manter `get_colaboradores_visiveis` na guarda dos documentos pessoais. (`app/core/media_protegida.py:53-90,100-123`)
+- **A-2.** Fazer os cinco escritores criarem caminhos exclusivos por disparo e incluírem o caminho relativo completo no evento existente de auditoria. Conferir ação e caminho exatos no schema corrente. (`app/holerite/views.py:662,1654`, `app/relatorios/lote_espelho.py:125`, `app/folha/porta_export.py:1497`, `app/chamados/services/competencia_trancada.py:318`)
+- **A-3.** Recusar e registrar arquivos de sistema sem referência comprovada, inclusive para superusuário, usando `_anotar_orfao`. Preservar os arquivos e os eventos de auditoria. (`app/core/media_protegida.py:93-98`, `app/core/observ.py:104-106`)
+- **A-4.** Distinguir os logs dos PDFs de `cartoes_lote/`, inclusive nos caminhos exclusivos novos. (`app/core/media_protegida.py:64,103-104`)
+- **A-5.** Instalar o tratamento visual único nas duas cascas, preservando as recusas HTTP atuais e o texto alternativo acessível. (`app/templates/base.html:83`, `app/templates/base_app.html:77`, `app/core/tests/test_media_protegida.py:45`, `app/ponto/tests/test_servir_documento.py:54`)
+- **A-6.** Retirar as portas protegidas do fallback de cache do service worker. (`app/static/sw.js:29-48,80-84`)
+- **A-7.** Entregar à sessão a política de cache do Caddy e incorporar a retirada de `/plano/*` já realizada no ar. (`Caddyfile:11-16,34-36`)
+- **A-8.** Preservar acesso próprio, link assinado e anexo autorizado do chamado. (`app/core/tests/test_media_protegida.py:81-108`, `app/core/tests/test_media_portas_diretas.py:115-137`)
+
+## ARQUIVOS:
+
+Produto:
+
+- `app/core/media_protegida.py:52`
+- `app/holerite/views.py:650`
+- `app/relatorios/lote_espelho.py:116`
+- `app/folha/porta_export.py:1475`
+- `app/chamados/services/competencia_trancada.py:305`
+- `app/templates/base.html:83`
+- `app/templates/base_app.html:77`
+- `app/templates/ponto/partials/painel_ausencia.html:230`
+- Novo partial comum de quadro neutro, incluído pelas duas cascas. (`app/templates/base.html:83`, `app/templates/base_app.html:77`)
+- `app/static/sw.js:33`
+
+Testes: [nao verificado]
+
+- `app/core/tests/test_media_protegida.py:169`
+- `app/holerite/tests/test_selo_job_envio.py:80`
+- `app/holerite/tests/test_selo_job_lote.py:72`
+- `app/relatorios/tests/test_selo_job_lote_espelho.py:165`
+- `app/folha/tests/test_porta_sem_beco.py:71`
+- `app/chamados/tests/test_competencia_trancada.py:78`
+- `app/tenants/test_isolamento.py:28`
+- `app/core/tests/test_smoke_chromium.py:278`
+- `app/core/tests/test_sw_offline_fallback.py:79`
+
+Com a sessão:
+
+- `Caddyfile:11-16,34-36`
+
+## leitores:
+
+- Porta comum de mídia. (`app/config/urls.py:40`)
+- Tela de auditoria, que apresenta os caminhos operacionais em texto. (`app/templates/core/log_auditoria.html:73`)
+- Endereço anunciado pelo comando de invariantes. (`app/chamados/management/commands/auditar_invariantes_chamados.py:1892`)
+- Link do relatório de invariantes para o mapa. (`app/chamados/management/commands/auditar_invariantes_chamados.py:1888`)
+
+## escritores:
+
+- Cinco escritores de logs operacionais. (`app/holerite/views.py:653,1641`, `app/relatorios/lote_espelho.py:116`, `app/folha/porta_export.py:1475`, `app/chamados/services/competencia_trancada.py:305`)
+- Um escritor de relatório HTML solto, sem registro de origem do arquivo. (`app/chamados/management/commands/auditar_invariantes_chamados.py:1891`)
+
+## RED:
+
+| Prova proposta | Defeito que deve pegar |
+|---|---|
+| Sistema com origem comprovada, três contas | Liberar sem direito ou exigir alcance pessoal para o registro operacional. (`app/core/media_protegida.py:72-90,108-111`) |
+| Cada escritor grava caminho e referência correspondentes | Voltar ao nome compartilhado ou deixar de registrar o caminho exato. (`app/holerite/views.py:662,1654`, `app/relatorios/lote_espelho.py:125`, `app/folha/porta_export.py:1497`, `app/chamados/services/competencia_trancada.py:318`) |
+| Dois schemas, mesmo número de pedido | Autorizar os bytes do outro cliente pelo número coincidente. (`app/tenants/test_isolamento.py:28-39`) |
+| Legado, raiz e plano sem origem, inclusive superusuário | Liberar por prefixo, apagar o arquivo ou perder a trilha. (`app/core/media_protegida.py:93-111`) |
+| Foto recusada nas duas cascas, inicial e inserida dinamicamente | Mostrar imagem quebrada, manter texto alternativo enganoso ou alterar a recusa HTTP. (`app/templates/core/dashboard2.html:181,248`, `app/core/tests/test_media_protegida.py:45`) |
+| Imagem própria autorizada | Substituir por quadro neutro uma imagem que deveria abrir. (`app/core/tests/test_media_prote
+
+[truncado em 20000 de 20572 caracteres]
 
 ## 29/12 14:59 · sessao db3bd108f9d2 · ESCOPO-POR-BASE · verificador · origem=Code
 
@@ -1088,43 +1311,4 @@ Execução do RED, mutantes e suíte reservada ao Code. Resultados [nao verifica
 
 LEI-AKITA: origem=app/core/observ.py::evento, testemunha=app/core/observ.py::evento, RED=R1 e R2, quem-mais-le=0, juizes novos=0, padrao=Single Source of Truth.
 
-## 29/12 12:42 · sessao bdb2bac1f95b · ESCOPO-POR-BASE · construtor · origem=Code
-
-**Cura escrita na cópia.** Certificação pelo Code e opus pendente [nao verificado].
-
-- Máscara SHA-256 de 128 bits, determinística e idempotente nas quatro colunas. `bin/sombra_regras_pessoais.py:24,38,41,184`
-- TXT da rescisão preserva as quebras, rubricas e valores. `bin/sombra_regras_pessoais.py:55`
-- Selo confere os valores pela mesma regra da máscara. `bin/sombra_selo_pessoal.py:49`
-
-### Teto medido
-
-| Arquivo | Linhas inseridas |
-|---|---:|
-| `bin/sombra_regras_pessoais.py` | 29 |
-| `bin/sombra_mascara_pessoal.py` | 2 |
-| `bin/sombra_selo_pessoal.py` | 8 |
-| `bin/inventario_pessoal_dos_modelos.py` | 1 |
-| **Instrumento** | **40/40** |
-| `bin/tests/test_sombra_texto_todo.sh` | **60/60** |
-
-Incluí o quarto leitor do instrumento pela LEI-AKITA 6. Ele também precisava consumir o inventário atualizado. `bin/inventario_pessoal_dos_modelos.py:53`
-
-### RED e mutantes para o Code
-
-| RED | Mutante a eliminar |
-|---|---|
-| R1 | Voltar as três colunas à regra `texto`. `test_sombra_texto_todo.sh:18` |
-| R2 | Voltar o recibo ao JSON permissivo. `test_sombra_texto_todo.sh:25` |
-| R3 | Mascarar o TXT inteiro com `texto_todo`. `test_sombra_texto_todo.sh:37` |
-| R4 | Restaurar o hash curto ou retirar a proteção de idempotência. `test_sombra_texto_todo.sh:50` |
-
-Execução dos REDs, mutantes e suíte [nao verificado]. [nao verificado]
-
-### Tela da rescisão
-
-- **Acervo abre?** A leitura por índice é preservada para TXT originalmente íntegro. `app/folha/views_rescisao.py:165-168`
-- **Matrícula desconhecida derruba a tradução?** Não. A tradução recebe o colaborador diretamente e exibe seu nome com a matrícula mascarada. `app/folha/pdf_export.py:145-147`
-
-LEI-AKITA: origem=`bin/sombra_regras_pessoais.py:38`, testemunha=`bin/sombra_selo_pessoal.py:53`, RED=R1 a R4, juizes novos=0, padrao=Single Source of Truth.
-
-_8430 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8431 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
