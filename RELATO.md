@@ -28210,3 +28210,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 05:34 colhido FOLHA-GESTAO-ETAPA-3 volta_menu/r.rc (05:32 rc=0): suíte inteira verde com a Folha no menu (c8016f2b0); o menu só troca depois da comparação em produção, no pouso próprio
 - 05:35 PILHA-DA-BATIDA-RECALCULO-INLINE: junta sobre o comboio novo em 36b990133, sem conflito; prova r_j38 e leitura dos dois pontos mais o encaixe em verif_j38
 - 05:37 colhido PROVA-NA-MEMORIA verif_3/r.rc (05:36 rc=0): caiu de 3 para 2 pontos; os dois já estavam na decisão do laço (avisar antes de fechar) ou são prazo do Docker sem corte final; aplicados e ensaiados, e a conferência fica na leitura final do pouso, sem outra volta
+- 05:38 volta_c36: duas tentativas recusadas (05:32 e 05:35) por pasta staticfiles vazia na cópia, minha falha; pasta tirada, suíte rodando na pista3 desde 05:38; a vez da pista3 ficou presa cerca de 5 min por isso
