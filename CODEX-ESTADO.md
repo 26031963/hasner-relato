@@ -1,7 +1,125 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 21:39** · publicado em **28/12/2026 21:42** (UTC-3)
+> Ultima resposta processada: **28/12/2026 21:54** · publicado em **28/12/2026 21:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 21:54 · sessao 70eb5b7e0885 · ESCOPO-POR-BASE · construtor · origem=Code
+
+RESUMO: achado | produto 379 de 400, teste 401 de 430 | proximo: ajustar a fixture da matriz antiga e executar RED-CERTO pela sessão | onde: app/colaboradores/tests/test_contas_setores_quadro.py:126
+
+## Entrega T1 — lote 1
+
+Construção dos atos concluída na cópia, sobre a BASE `aa3e65b3cd887cfb6b22756a5fdb7c255719efca`.
+
+**Pendência identificada:** a matriz antiga classifica a própria conta do ator. D-6 passa a recusar essa operação. O ajuste necessário custa uma linha de teste, usando outro superusuário como alvo. O arquivo está fora da lista autorizada deste lote. `app/colaboradores/tests/test_contas_setores_quadro.py:126-129`
+
+## Decisões
+
+| Decisão | Implementação |
+|---|---|
+| D-6 | Recusa da própria conta, `admin` e `sistema`, compartilhada entre consulta e escritor. `app/core/credenciais.py:287` |
+| D-7 | Proteção do login pessoal com frase indicando o cadastro. `app/core/credenciais.py:326` |
+| D-8 | Classificação expressa pelo escritor. Campo recusado. `app/colaboradores/services/contas_setores.py:277,69` |
+| D-9 | Código gerado, setor imutável e conversões obrigatórias protegidas antes da geração. `app/colaboradores/services/contas_setores.py:78-113` |
+| D-10 | Atribuição com classificação composta opcional e fotografia auditada. `app/colaboradores/services/contas_setores.py:312-364` |
+| D-11 | Troca delegada ao escritor dos períodos e encerramento da cobertura. `app/colaboradores/services/estrutura.py:490-531` |
+| D-12 | Liberação sem alterar credenciais. Ressalva pré-virada disponível na confirmação. `app/colaboradores/services/contas_setores.py:214,321` |
+| D-13 | Criação inativa, marcada e com provisória devolvida uma vez. `app/colaboradores/services/contas_setores.py:285-299` |
+| D-14 | Redefinição coordenada, marca e revogação dos acessos anteriores. `app/core/credenciais.py:378-398` |
+| D-15 | Exigir conserva a senha e registra a marca. `app/core/credenciais.py:361-366` |
+| D-16 | Bloqueio explícito com auditoria e revogação. `app/core/credenciais.py:430-465` |
+| D-17 | Reativação com provisória e recusa das contas em preparação. `app/core/credenciais.py:447-465` |
+| D-18 | Classificação e substituição de pessoa desligada na mesma transação da reativação. `app/colaboradores/services/contas_setores.py:367-401` |
+| D-19 | Promoção pelo escritor comum, com `senha_de_promocao`. `app/core/credenciais.py:468-486` |
+| D-20 | Rebaixamento preserva senha e concessões legadas. A porta antiga delega. `app/core/credenciais.py:468-486`, `app/core/views_usuarios.py:98` |
+| D-21 | Travas por PK, autoridade relida sob trava e proteção do último superusuário ativo. `app/core/credenciais.py:84,294-311` |
+| D-22 | Aviso sobre a assinatura das rotinas nas confirmações de Bloquear e Rebaixar. `app/colaboradores/services/contas_setores.py:209-233` |
+| D-23 | Revisão global, transação coordenada e recusa de fotografia ou ato obsoleto. `app/colaboradores/services/contas_setores.py:161-177,340-364` |
+| D-24 | Conjunto de praças validadas por PK, com fotografia anterior e posterior. `app/colaboradores/services/contas_setores.py:115-129,303-309` |
+| D-33 | Frases de classificação, praça e Exigir. Fotografias do coordenador excluídas da contagem de atos e efeitos. `app/core/atos_de_gestao.py:313-314,383-385` |
+| D-34 | Auditoria estrita de credenciais, com estado e marca antes/depois. `app/core/credenciais.py:112,281,340-398` |
+| D-39 | Fonte legada preservada. Prova das 33 respostas e 14 equivalências escrita por ato. `app/colaboradores/mixins.py:334-347`, `app/colaboradores/tests/test_contas_setores_escritor.py:617` |
+
+## Interface entregue ao lote 2
+
+Em `app/colaboradores/services/contas_setores.py`:
+
+- `atos_da_conta(ator, usuario)` — admissibilidade, motivos de recusa, confirmações e aviso de assinatura. Linha 180.
+- `classificar_conta(...)`, `definir_pracas(...)` — conta e revisão. Linhas 277 e 303.
+- `definir_pessoa(...)` — aceita `ContaEquipe.pk` ou `usuario_id` para conta sem classificação. A tela deve enviar o ato explícito `atribuir`, `trocar` ou `liberar`. Linha 340.
+- `criar_conta(...)` — retorna `(conta, revisão, senha_provisória)`. Linha 285.
+- `agir_credencial(...)` — recebe `User.pk` e retorna `(usuario, revisão, senha_provisória_ou_None)`. Linha 367.
+
+A liberação implícita de uma conta já vaga conserva a idempotência do Miolo, sem gravação adicional. A operação explícita da gaveta recebe recusa nesse estado. `app/colaboradores/services/contas_setores.py:350-358`
+
+## RED-CERTO
+
+Testes escritos e mutantes **descritos para execução pela sessão**. Resultado da execução [nao verificado]. [nao verificado]
+
+Na tabela, as linhas numéricas referenciam `app/colaboradores/tests/test_contas_setores_escritor.py`, salvo indicação de outro arquivo.
+
+| RED | Defeito literal a plantar | Resposta esperada |
+|---|---|---|
+| R6 | Retirar `ator.pk == user.pk` ou a proteção `{'admin', 'sistema'}` | Recusa de todos os atos protegidos. Linha 368 |
+| R7 | `_motivo_login_pessoal` devolver `None` | Login híbrido indevidamente admitido derruba o teste. Linha 368 | [nao verificado]
+| R8 | Aceitar `codigo='SUP99'` ou retirar a recusa de classificação definitiva | Código arbitrário e reclassificação recusados. Linhas 99, 392 |
+| R9 | Retirar `(setor.pk, numero) in reservados` ou a conversão `GERENCIAJULIANI → GER01` | Criação recebe GER02 e as demais conversões conservam seus números. Linha 392 |
+| R10 | Retirar `setor.pk == 'CAMPO'` da recusa | Campo recusado na classificação e criação. Linhas 282, 392 |
+| R11 | Retirar `situacao='ativo'`, ignorar `_conta_ja_e_dela` ou criar colaborador para externo | Pessoa inválida recusada e externo sem ficha fictícia. Linha 412 |
+| R12 | Suprimir `_encerrar_periodo` ou `encerrar_cobertura_da_ligacao` | Período anterior e cobertura encerrados. Linhas 226, 412 |
+| R13 | Retirar `motivo_para_desligar_conta` do escritor de estrutura | Pessoa com postos conserva a ligação. Linha 412 |
+| R14 | Inserir `resetar_senha_de_sistema` na liberação | Hash, sessão, praças e direitos preservados. Linhas 412, 617 |
+| R15 | Substituir `marcar_conta_criada` por `senha = None` ou criar com `is_active=True` | Conta inativa, marcada, auditada e com provisória válida. Linha 458 |
+| R16 | Gravar `last_login=None` ou omitir `revogar_acesso_web` e `_marcar_troca` | Último acesso preservado, acessos revogados e marca presente. Linha 472 |
+| R17 | Inserir `set_password` ou `revogar_acesso_web` em Exigir | Senha, sessão e token conservados. Linha 472 |
+| R18 | Substituir a operação explícita e sua recusa de estado por `user.is_active = not user.is_active` | Repetição do bloqueio recusada. Linha 472 |
+| R19 | Omitir a redefinição na reativação ou fazer `_em_preparacao` retornar `False` | Legada recebe nova provisória e preparada permanece bloqueada. Linhas 458, 472 |
+| R20 | Reativar antes da troca ou recusar classificação da bloqueada | Operação composta válida e rollback completo na falha. Linha 519 |
+| R21 | Substituir `senha_de_promocao` por `None` ou omitir a trilha `alternar_super` | Provisória válida, acessos revogados e trilha presente. Linha 556 |
+| R22 | Alterar senha ou chamar `user.user_permissions.clear()` no rebaixamento | Hash, grupos e direitos preservados. Linha 556 |
+| R23 | Usar `atual = ator` em vez de reler o ator sob trava | Segundo ato cruzado recusado. Linha 649 |
+| R24 | Substituir `aviso` por `''` | Confirmações da conta de assinatura perdem aviso e derrubam o teste. Linha 556 | [nao verificado]
+| R25 | Retirar `linha.revisao != revisao` | Revisão antiga recusada mesmo para ato atualmente admissível. Linhas 201, 472 |
+| R26 | Passar `estrito=False` à auditoria de credenciais | Falha propaga e desfaz o ato. Linhas 209, 519, 587 |
+| R27 | Substituir validação de `_pracas` por `return sorted(ids)` | Conjunto inválido recusado integralmente. Linha 183 |
+| R28 | Gravar `ids[:1]` | As duas praças são exigidas pela prova. Linhas 183, 617 |
+| R39 | Omitir Exigir, contar fotografias como efeitos ou resolver autoria pelo titular atual | Frases, horários e pessoas históricas exatos. `app/core/tests/test_contas_setores_atividades.py:113` |
+| R40 | Inserir `senha_temp` em `valor_depois` | Provisória, hash e token ausentes da trilha. Linhas 472, 587 |
+| R46 | Consultar `modulos_em_sombra` dentro de `tem_acao` para conta classificada | Vetor legado permanece igual em cada ato de preparação. Linha 617 |
+
+## Testes antigos ajustados [nao verificado]
+
+- Criação e atribuição em preparação agora exigem senha utilizável, marca obrigatória e conta inativa. `app/colaboradores/tests/test_contas_setores_escritor.py:282,324`
+- Teste de classificação admite conta legada bloqueada, conforme D-18. `app/colaboradores/tests/test_contas_setores_escritor.py:99`
+- Testes de criação recebem a terceira posição do retorno, reservada à provisória. `app/colaboradores/tests/test_contas_setores_escritor.py:56`
+- Prova de praça conserva também a fotografia da praça posteriormente inativada. `app/colaboradores/tests/test_contas_setores_escritor.py:183`
+
+## Censo dos leitores e escritores
+
+| Sítio | Responsabilidade |
+|---|---|
+| `app/colaboradores/services/contas_setores.py:161` | Coordenação, revisão e fotografia |
+| `app/colaboradores/services/estrutura.py:424,482,533` | Elegibilidade, períodos, postos e trilha de ligação |
+| `app/core/credenciais.py:340,385,414,447,468` | Senhas, marca, bloqueio e acesso integral |
+| `app/core/views_usuarios.py:98,366` | Porta antiga delegada |
+| `app/colaboradores/services/desligamento.py:244` | Bloqueio decorrente de desligamento |
+| `app/core/atos_de_gestao.py:599` | Autoria histórica compartilhada por Atividades e Gestão de campo |
+| `app/colaboradores/queries.py:103` | Praças elegíveis |
+| `app/colaboradores/mixins.py:334` | Juiz vigente dos direitos |
+| `app/core/portas.py:559` | Cadastro atualizado do escritor de privilégio |
+
+O censo estático de privilégios retornou **zero escritas fora das portas registradas**. `app/core/censo_escritas.py:886`
+
+## Conferência e pendências
+
+- Sintaxe AST dos oito arquivos modificados conferida. `git diff --check` sem ocorrências.
+- O selo estático antigo das credenciais apresenta seis funções acusadas na BASE e quatro na cópia, pela aplicação de seu próprio predicado AST. A triagem desse selo cabe à sessão. `app/core/tests/test_bug116_credencial_deixa_trilha.py:199-218`
+- RED executados, mutantes mortos, suíte, bateria, concorrência efetiva e APROVA-DIFF [nao verificado]. [nao verificado]
+- Caso JSP04 em navegador e as 891 comparações antigas mais 378 equivalências em produção [nao verificado].
+
+**LEI-AKITA:** origem=`app/colaboradores/services/contas_setores.py:161` e `app/core/credenciais.py:340`; testemunha=`tem_acao` e escritor canônico da ligação; RED=R6–R28, R39, R40 e R46 deste lote; quem-mais-le=Atividades, Gestão de campo, credenciais e porta antiga; juízes novos=0; padrão=Single Source of Truth.
+
+HEAD preservado. Entrega restrita ao diff da cópia. Nenhum commit, suíte, migration ou acesso à produção executado. [nao verificado]
 
 ## 28/12 21:39 · sessao b7bc9bab8abe · ESCOPO-POR-BASE · leitura · origem=Code
 
@@ -981,12 +1099,4 @@ Sim, seria remendo pela LEI-AKITA 1. Deixar de recuperar a segunda cópia conser
 
 **Recomendação:** autorizar a substituição do par cru na origem, com os dois testes vermelhos, e exigir o acerto dos 118,02 min da pausa antes do pouso pela L-110. `app/docs/LEIS.md:138`.
 
-## 28/12 21:12 · sessao 7d692107663e · - · - · origem=Ronald (tmux)
-
-- **col992, 17/12:** zero apurável nas duas versões, turno em aberto pelo T. A madrugada pertence ao dia 18 na resposta do juiz fornecida. Fechar o turno do dia 17 exigiria outros fatos. `app/docs/LEIS.md:119,122`, `app/ponto/motor_calculo_v2.py:3182`.
-- **18/12:** madrugada 299,733 min brutos − 118,017 de pausa = 181,717; turno seguinte 323,533; lei = **505,25 trabalhados e 413,12 noturnos legais**. Hoje 323,52/205,83; parte (1) 923,00/620,41; eliminando uma cópia, ≈623,27/413,12. Ainda sobram 118,02 min trabalhados, correspondentes à pausa. `app/docs/LEIS.md:82,85,86`; `app/ponto/motor_calculo_v2.py:82,1095,1112,3190,3651`; medição x3.
-- **col200:** juiz atribui o par à véspera, 29/10. Lei para o par fechado com pausas válidas vazias = **239,60 trabalhados e 205,12 noturnos** (fator 8/7 sem prorrogação, consistente com o registro). Dia 30 tem zero pela lei e zero medido em ambas as versões, embora devolva dois pares. O dia 29 não consta na medição D. `app/docs/LEIS.md:119`; `app/docs/RELATO.md:16382`.
-- O mapa interno `_dia_do_turno` só registra batidas de tipo gravado E, enquanto o juiz externo projeta todas as marcas. Isso pode explicar D30 versus T29. O tipo gravado e possível diferença na carga do juiz interno estão [nao verificado]. `app/ponto/motor_calculo_v2.py:976,993`; `app/ponto/turnos.py:3119`.
-- A cópia não possui `.git` e não contém `_recuperar_entrada` nem `_pontas_factuais`. A revisão solicitada e o corpo desses métodos estão [nao verificado]; a análise da parte (1) depende do anexo x1 e dos números entregues.
-
-_8156 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8157 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
