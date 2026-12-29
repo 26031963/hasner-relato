@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 06:06** · publicado em **29/12/2026 06:06** (UTC-3)
+> Ultima resposta processada: **29/12/2026 06:07** · publicado em **29/12/2026 06:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 06:07 · sessao 100cb73cc132 · FOLGA-NO-RESOLVER-DIA · construtor · origem=Code
+
+Correção entregue em `app/ponto/services/veredito_celula.py:567-571`. O import de `PerguntaDisputa` passou para dentro da função, preservando a consulta e sua ordem.
+
+- **Diff:** 1 arquivo, 2 adições, 2 remoções.
+- **RED R1:** falha registrada no anexo fornecido, em `app/core/tests/test_contract_direcao_a16.py:132`.
+- **Mutante:** restaurar o import no topo e o acesso por `chamados_models`. Deve reproduzir R1 [nao verificado].
+
+`git diff --check` passou. Suíte e `py_compile` não executados, conforme solicitado. [nao verificado]
 
 ## 29/12 06:06 · sessao 626359362874 · ESCALA-BOTAO-ADMIN · construtor · origem=Code
 
@@ -601,16 +611,4 @@ Enviei ao agente principal a relação dos arquivos lidos integralmente, parcial
 
 Entreguei ao agente principal seis achados candidatos, com gravidade, evidências, proteção existente, donos e limitações. Destaques: falta de teto de memória da sombra (`bin/sombra.sh:183-191`) e compartilhamento de rede e credenciais de produção (`bin/sombra.sh:183-191`, `app/config/settings/saas.py:83-89`). Estado efetivo dos servidores [nao verificado].
 
-## 29/12 04:36 · sessao ba02c7fdf5a7 · CRON-NAO-CABE-SOMBRA-155-MIN · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 1 | commit d9c855ac8ad26250a087008ea79afbc02bc8f6dd | proximo: seguir para o selo | onde: app/core/tests/test_crons_na_documentacao.py:21
-
-1. **Nenhuma regressão encontrada nos textos existentes.** As duas ocorrências antes capturadas descrevem a tela publicada às 15:21. app/docs/CORTES.md:3222, app/docs/CORTES.json:4627.
-2. Os quatro formatos pedidos continuam capturados. Horários divergentes do render continuam reprovando o selo. app/core/tests/test_crons_na_documentacao.py:21-25,113-122.
-3. Nenhum outro teste ou script referencia `HORARIO_DA_SOMBRA`. app/core/tests/test_crons_na_documentacao.py:20,113.
-
-**Fila 1:** a exclusão também alcança `em ensaio` e `em sombra.sh`. Uma futura frase que documente o cron nesses formatos poderá escapar. app/core/tests/test_crons_na_documentacao.py:15-21.
-
-Identidade do commit por Git [nao verificado]. Suíte [nao verificado]. [nao verificado]
-
-_8310 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8311 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
