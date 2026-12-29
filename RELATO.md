@@ -1,4 +1,4 @@
-ESPERANDO: subida do c46 (terceiro comboio), uma peça por vez | pid=3999728 | arquivo=logs/ESCOPO-POR-BASE/c46/pouso/r.rc
+ESPERANDO: suíte do c45 (quinto comboio) e as leituras atrás dela | pid=4011599 | arquivo=logs/ESCOPO-POR-BASE/volta_c45/r.rc
 
 RESPONDIDA por clear_auto (14:13 29/12): PAREI: ! CLEAR | espera Ronald -- (14:12 29/12) PRONTO PARA CLEAR: retomada em logs/ESCOPO-POR-BASE/RETOMADA-2912-1345.md, já com o aval RESOLVER-PISCA-2912-1345 (item 13) e o que mudou depois (item 12b). Nenhum agente vivo; tudo roda destacado e grava r.rc. PRIMEIRO na retomada: a espera única e a colheita do que chegou, a começar pela bateria do terceiro comboio (logs/ESCOPO-POR-BASE/c46/host e c46/pouso)
 
@@ -19945,6 +19945,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 14:35:01 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:720178416e (3996 car., na trilha privada)
+
+**29/12 14:28:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:10e9b6ee67 (2330 car., na trilha privada)
+
 **29/12 14:08:29 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:4874f82957 (715 car., na trilha privada)
 
 **29/12 14:00:46 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d6fe8e2d42 (6210 car., na trilha privada)
@@ -28790,3 +28794,16 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 14:13 RETOMA-VAGA (14:13): conferida a ORDEM VIVA obra por obra. TEMPO1 fechada; TEMPO2 e TEMPO3 fechadas, encerradas ou com o resto travado: ESMERIL-DA-FABRICA travada por pista (roda_banc3, armada), RESOLVER-F1 travada por teste do Ronald na tela, DIA-DA-BATIDA-JUIZ-UNICO parada por corte. Andáveis com passo de Codex: ESCOPO-POR-BASE (construtor_ob3, construtor_arq1b), CENTRAL-DE-ACAO-LISTA e F4 (conferência e dois estudos), todas travadas por: bateria do c46 na VM. Nada mais a despachar até ela soltar
 - 14:13 RETOMA-VAGA, conferência completa (14:14): TEMPO2 lida pelo PROXIMO de cada obra. Fechadas: SELOS-LENTOS-CENSO-300, ENTRADA-DE-OBRA, PISTA-PESO, LIMPEZA-3-ORIGEM, REGISTRO-LIMPO. Abertas: ESMERIL-DA-FABRICA travada por pista (roda_banc3) e CUSTO-DE-COORDENACAO travada por primeiro efeito real na trilha do disjuntor. PISTA-PESO e LIMPEZA-3 constavam abertas no BACKLOG e as linhas foram acertadas
 - 14:25 colhido ESCOPO-POR-BASE c46/host/r.rc (14:24 rc=0): bateria de selos do terceiro comboio refeito, 147 verdes em 8561b4ea4; a subida largou sozinha às 14:25, uma peça por vez
+- 14:30 colhido ESCOPO-POR-BASE c46/pouso/r.rc (14:28 rc=0): terceiro comboio NO AR em ba865b8b5, seis peças, um deploy cada, o último às 14:28: a tranca no Desfazer da folga, o js do quadro, as versões da mensageria, a cópia do banco, a prova na memória e a remissão da rescisão
+- 14:30 colhido ARQUIVOS-FATIA-2-2912-1315 r.rc (14:27 rc=0): conferência verde, 0 divergências; a sessão constrói a fatia 2 em cópia nascida da fatia 1 já corrigida
+- 14:30 colhido RESOLVER-PISCA-2912-1345 r.rc (14:28 rc=1): 1 divergência, no plano da sessão e não no aval: o limite de 0,3 s vale para a hora extra inteira do clique, e o plano o lia só no miolo. Texto corrigido ao pé do aval e reconferência no Codex; a medida já separa os dois e não muda
+- 14:30 colhido ESCOPO-POR-BASE construtor_ob3/r.rc (14:26 rc=0): trilha do painel, volta 1 gravada em 8641d76f9, e o selo dos horários à parte em 030fb0a46; prova r_ob3 na pista, depois volta_tp2 e verif_tp2
+- 14:30 colhido ESCOPO-POR-BASE construtor_arq1b/r.rc (14:27 rc=0): arquivos, fatia 1, volta 1 gravada em fb8813fe6, 152 linhas de produto e 219 de teste; prova r_arq1b na pista, depois volta_arq1b e verif_arq1c
+- 14:30 colhido ESCOPO-POR-BASE r_ob3/r.rc (14:30 rc=0): trilha do painel, volta 1: cura verde nos testes dela, nos doze que tinham caído e no selo dos horários, e os sete defeitos plantados pegos; volta_tp2 larga sozinha
+- 14:35 colhido ESCOPO-POR-BASE r_arq1b/r.rc (14:34 rc=1): arquivos, fatia 1, volta 1: os 20 defeitos pegos, mas o código certo caiu em dois testes; com a hora fixa, duas batidas da mesma pessoa ficam no mesmo instante e o banco recusa. Só teste; volta ao Codex com uma linha (construtor_arq1c)
+- 14:35 colhido CENTRAL-DE-ACAO-LISTA brief_proxima/r.rc (14:31 rc=0): estudo da próxima pessoa já carregada, com o pedido do construtor pronto e uma pergunta sobre gravação feita noutra tela
+- 14:35 colhido CENTRAL-DE-ACAO-LISTA-F4 brief_he_lista/r.rc (14:31 rc=0): estudo da hora extra da lista pronto, 0 perguntas; só se constrói se a medida der 0,3 s ou mais
+- 14:35 volta_c45 trocada de formato (14:34): a volta do meio abria uma bateria de selos na VM e segurava o Codex e a medida; agora é a suíte inteira direto na pista 3, como no terceiro comboio, e os selos rodam uma vez, em c45/host. O estilo dos 57 arquivos .py do comboio passou à parte. A subida lê volta.log, que só esse formato escreve | contestável
+- 14:36 colhido RESOLVER-PISCA-2912-1345 r.rc (14:35 rc=0): reconferência verde, com o plano lendo os 0,3 s na hora extra inteira do clique
+- 14:36 DECIDIDO PELA LEI (x_1 do RESOLVER-PISCA-2912-1345, item (4)): gravação feita noutra tela ou por outra pessoa não ganha aviso novo entre telas; vale o que o próprio item manda, 60 s, a marca da linha, a lista que volta do servidor e a porta conferindo ao gravar | contestável
+- 14:36 DESPACHO CENTRAL-DE-ACAO-LISTA construtor_px1: item (4), a próxima pessoa já carregada -> Codex construtor, sobre o topo do quinto comboio, teto 70 e 180, uma volta
