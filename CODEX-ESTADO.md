@@ -1,7 +1,84 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 06:07** · publicado em **29/12/2026 06:08** (UTC-3)
+> Ultima resposta processada: **29/12/2026 06:19** · publicado em **29/12/2026 06:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 06:19 · sessao 90592676f2d9 · FOLGA-NO-RESOLVER-DIA · construtor · origem=Code
+
+**FOLGA-NO-RESOLVER-DIA — cura entregue na cópia.**
+
+A guarda consulta o juiz existente após `_abrir_ato` e antes de qualquer gravação, exclusivamente quando existe `cel_desfazer`. Os cancelamentos individual e em lote já propagam a frase da recusa. (`app/ponto/services/ausencia.py:1314-1320`, `app/ponto/views.py:2985-2986`, `2503-2515`)
+
+### Diff
+
+| Arquivo | Adições | Remoções |
+|---|---:|---:|
+| `app/ponto/services/ausencia.py:1314` | 5 | 0 |
+| `app/ponto/tests/test_folga_no_resolver_dia.py:238` | 10 | 1 |
+
+Teto respeitado. `git diff --check` sem apontamentos.
+
+### RED R1 e mutantes
+
+O teste aprova e tranca a competência pelas portas reais, exige a recusa pela F6 e verifica a preservação da ausência e da célula. (`app/ponto/tests/test_folga_no_resolver_dia.py:238-249`)
+
+- **M1:** remover integralmente o bloco `if cel_desfazer:` das linhas 1314-1318. RED esperado na linha 242.
+- **M2:** mover esse mesmo bloco para imediatamente depois da chamada `_decidir_no_ato`. RED esperado na linha 244, pois a instância já terá recebido o status `rejeitada`. (`app/ponto/services/ausencia.py:1186`)
+
+RED, mutantes e suíte aguardam execução pela sessão. [nao verificado] [nao verificado]
+
+**LEI-AKITA:** origem=`ausencia.py:1263`, testemunha=`fechamento.py:2044`, RED=R1, quem-mais-le=`views.py:2498,2970`, juízes novos=0, padrão=Single Source of Truth.
+
+## 29/12 06:15 · sessao 4eef4e607d0d · FOLGA-NO-RESOLVER-DIA · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 5 | commit 6a51e45c4630f5f2aa25fc080e23451830928757 | proximo: corrigir guarda do Desfazer | onde: app/ponto/services/ausencia.py:1308
+
+**BLOQUEIO 1 — Desfazer grava veredito em competência trancada**
+
+- Reprodução por portas de produção: lançar falta, conceder o abono pelo Resolver dia, aprovar e trancar a competência, cancelar o abono pela tela de ausências. `app/ponto/views.py:3658`, `:1392`, `:2970`.
+- O cancelamento passa a lavrar `faltou` na célula, sem consultar a guarda exigida para o ato humano. A lavratura grava efetivamente o novo veredito. `app/ponto/services/ausencia.py:1308-1320`, `app/ponto/portas/celula.py:1950-1956`.
+- RED a acrescentar ao teste de Desfazer com falta por baixo, trancando a competência antes do cancelamento e exigindo preservação da célula. `app/ponto/tests/test_folga_no_resolver_dia.py:234`.
+
+**Conferência dos sete itens do corte**
+
+1. **Cumprido.** Marca desligada de fábrica, validação no cadastro e nome do botão vindo do tipo cadastrado. `app/ponto/models.py:590`, `app/ponto/services/ausencia.py:2069`, `app/templates/ponto/partials/_veredito_dia.html:80`.
+2. **Cumprido.** Motivo obrigatório no servidor, descrição da ausência, trilha, aprovação e fecho pela porta existente. `app/ponto/services/veredito_celula.py:512`, `:568`, `:650-682`, `:723`.
+3. **Cumprido no caso de origem.** Oferta adicional por juiz próprio, inclusive hoje após a entrada. `app/colaboradores/services/calendario.py:114-142`.
+4. **Cumprido.** Sobreposição autorizada, alcance compartilhado com a folha e recusa também no POST. `app/ponto/precedencia.py:136-179`, `app/folha/export.py:130-159`, `app/ponto/services/veredito_celula.py:550-556`.
+5. **Cumprido para batida existente.** Batida posterior pendente de prova específica. `app/colaboradores/services/calendario.py:118`, `app/ponto/tests/test_folga_no_resolver_dia.py:156`.
+6. **Parcial.** Desfazer e refazer implementados, com o bloqueio acima. `app/ponto/services/ausencia.py:1308-1320`, `app/ponto/services/veredito_celula.py:658-673`.
+7. **Cumprido no servidor.** `regularizar_batida` para resolver e `editar_ausencias` para cancelar. `app/ponto/views.py:3604`, `:2485`, `:2963`. Direitos da conta indicada [nao verificado].
+
+**Caso de origem e caminhos antigos**
+
+- As duas formas do caso de origem têm testes que exigem ausência aprovada, célula justificada, cobertura vencedora, zero desconto, trilha e encerramento do chamado e da pergunta. Também há cobertura dos três ciclos e do caso sem pergunta. `app/ponto/tests/test_folga_no_resolver_dia.py:80-145`.
+- Sem os parâmetros novos, permanece a ordem das recusas anteriores: veredito inválido, tranca, guarda quando aplicável, motivo da pergunta aberta e validação da operação. Justificado, Trabalhou, Não trabalhou e lote conservam seus caminhos. `app/ponto/services/veredito_celula.py:509-568`, `:648-682`, `app/ponto/views.py:3641-3663`.
+- Com `botao_abono`, exige primeiro motivo, depois cadastro válido, oferta e guardas do dia. Competência aprovada sem TXT e trancada recusam. TXT vigente livre admite ato humano pela regra existente. `app/ponto/services/fechamento.py:2073-2105`, `app/colaboradores/services/calendario.py:140`.
+
+**Leitores e alcance**
+
+- `resolver_dia_oferecido` conserva o predicado e seus insumos. O lote conserva a seleção pelo campo antigo. `app/colaboradores/services/calendario.py:100-108`, `:1058`, `app/templates/colaboradores/partials/_calendario_grade.html:161`.
+- Ficha e gaveta da tela Resolver habilitam a carga nova conforme o direito. Uma consulta aos tipos marcados, mais histórico e trancas quando houver marca. `app/colaboradores/views.py:2260`, `app/colaboradores/services/drawer.py:142`, `app/colaboradores/services/calendario.py:1041-1053`.
+- Relatório de furos e PDF recebem os dois campos adicionais de histórico vazios, sem ativar as consultas novas. Tarefa do dia e seus consumidores continuam lendo TT11. O portal/app lê D4 por outra entrada. `app/relatorios/furos.py:184`, `app/relatorios/views.py:1629`, `app/chamados/services/tarefa_do_dia.py:785-799`, `app/api/views.py:1491-1494`.
+- Alcance anterior à 12/2026 ou protegido pela guarda recusa falta aprovada. `app/folha/export.py:130-136`, `app/ponto/tests/test_folga_no_resolver_dia.py:181`. Horizonte efetivo por empresa no pouso [nao verificado].
+
+**Desfazer e outros cancelamentos**
+
+- Sequência abono → desfazer → Não trabalhou → abono preserva a identidade do registro e o outro dia. Falta nova de vários dias recusa integralmente. `app/ponto/tests/test_folga_no_resolver_dia.py:207`, `:245`, `:257`.
+- Falta anterior abrangendo vários dias fica vigente, com exclusão do desconto apenas no dia coberto. `app/ponto/turnos.py:2906-2922`, `app/folha/export.py:152-159`.
+- Pergunta encerrada administrativamente fica fora da devolução de perguntas absorvidas. `app/chamados/services/materializacao.py:1332-1335`, `app/ponto/tests/test_folga_no_resolver_dia.py:234`.
+- Cancelamento individual e lote entram em `decidir`. Chamados encaminham rejeição de abertas. App e cron sem chamador direto de cancelamento encontrado. `app/ponto/views.py:2498`, `:2930`, `:2970`, `app/chamados/services/resolver_caso.py:256`.
+- Tipo não marcado ganha consulta de marca. Tipo marcado pode relavrar a célula. Dois cancelamentos simultâneos são serializados pela trava e releitura da ausência, com recusa da segunda transição. `app/ponto/services/ausencia.py:131-145`, `:1284`, `:1308-1320`.
+
+**Fila — não segura**
+
+1. **Migration / deploy.** 0083 aditiva, após 0082, com `default=False`. Falta `db_default` persistente para garantir INSERT pelo código velho durante a recarga. Conflito com outra obra viva e SQL efetivo [nao verificado]. `app/ponto/migrations/0083_tipo_ausencia_botao_no_resolver_dia.py:4-9`.
+2. **Construtor.** Histórico identifica qualquer ausência de tipo marcado pela data inicial, inclusive lançamento manual de vários dias. Conferir identidade do registro apontado pelo Desfazer. `app/colaboradores/services/calendario.py:1047-1065`.
+3. **Permissões.** O link Desfazer consulta `editar_ausencias`, mas a página de destino exige também `ver_ausencias`. `app/templates/colaboradores/partials/_calendario_grade.html:156`, `app/ponto/views.py:2215-2218`.
+4. **Folha.** TXT vigente livre admite abono, mas o caminho novo não aciona expressamente a relavra síncrona reservada ao Trabalhou. Conferir mensal e retrato. `app/ponto/services/veredito_celula.py:704-720`, `app/ponto/services/fechamento.py:2348-2359`.
+5. **Testes.** Acrescentar batida posterior ao abono e conferir pagamento pela regra vigente. `app/ponto/tests/test_folga_no_resolver_dia.py:156`.
+
+Leitura exclusivamente estática. Hash independente, resultado da pista, sombra e produção [nao verificado].
 
 ## 29/12 06:07 · sessao 100cb73cc132 · FOLGA-NO-RESOLVER-DIA · construtor · origem=Code
 
@@ -603,12 +680,4 @@ RESUMO: achado | altas 8, médias 13, baixas 3, fora do teto 0 | proximo: montar
 - `bin/volta_intermediaria.sh:2-13` foi localizado, com cabeçalho lido. É instrumento de certificação de obra, sem relação direta com rollback de deploy.
 - Provas operacionais e logs de backup, restore e execução dos vigias [nao verificado], conforme restrição de acesso.
 
-## 29/12 04:37 · sessao a835ec938169 · - · - · origem=Ronald (tmux)
-
-Enviei ao agente principal a relação dos arquivos lidos integralmente, parcialmente e das janelas não lidas.
-
-## 29/12 04:37 · sessao a835ec938169 · - · - · origem=Ronald (tmux)
-
-Entreguei ao agente principal seis achados candidatos, com gravidade, evidências, proteção existente, donos e limitações. Destaques: falta de teto de memória da sombra (`bin/sombra.sh:183-191`) e compartilhamento de rede e credenciais de produção (`bin/sombra.sh:183-191`, `app/config/settings/saas.py:83-89`). Estado efetivo dos servidores [nao verificado].
-
-_8311 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8313 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

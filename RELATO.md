@@ -1,6 +1,6 @@
 RESPONDIDA por construtor_2 (03:41 29/12, censo fechado): PAREI: censo-GESTAO-DE-CAMPO-CELULAR | espera Codex
 
-AVISO: CLEAR devido desde 05:39
+AVISO: CLEAR devido desde 06:16
 
 PAREI: ! ESMERIL-V2 quais itens da lista viram fatia | espera Ronald, só esta obra; o resto da fila segue -- (05:10 29/12) a lista única está em logs/ESMERIL-V2/LISTA.md. (A) recomendado: os itens 1, 2 e 3, nesta ordem, cada um com contrato próprio e na vaga que sobrar; (B) outros números da lista; (C) nenhum agora.
 
@@ -19880,6 +19880,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 06:17:31 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4d636a35ad (538 car., na trilha privada)
+
 **29/12 05:59:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f2364aa962 (648 car., na trilha privada)
 
 **29/12 05:55:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ee66e12085 (439 car., na trilha privada)
@@ -28231,3 +28233,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:08 GESTAO-DE-CAMPO-CELULAR, tela Meu dia, 104 pessoas e 11 postos na sombra: 2,4 s com a Resolver já lavrada, 5,9 s quando a conta é feita na hora, página idêntica nos dois caminhos; passa dos 2 s, a fatia espera. O peso é a leitura de 13 mil perguntas para listar os casos vivos (1,5 s só no dono de cada pergunta). Vai para a volta dela, junto com o que a leitura do Codex achar
 - 06:11 colhido FOLGA-NO-RESOLVER-DIA construtor_3/r.rc (06:07 rc=0): o import volta para dentro da função, 2 linhas; junto na peça 5, eed3ae6bf
 - 06:11 COMBOIO de seis peças refeito com os dois consertos: peça 5 eed3ae6bf, peça 6 77eaeb360 (árvore d73b5b26c); suíte inteira volta_c36b na pista 3 e os 21 vermelhos à parte em BOTAO/r_3
+- 06:14 colhido PILHA-DA-BATIDA-RECALCULO-INLINE r_j38/r.rc (06:06 rc=1): 1.759 testes, 2 vermelhos: o import da FOLGA, já curado, e um dublê de teste que não conhecia a falta com abono, acertado
+- 06:14 superado PILHA-DA-BATIDA-RECALCULO-INLINE verif_j38/r.rc (06:06 rc=75): a leitura não abriu porque a prova caiu; nova em verif_c38
+- 06:14 COMBOIO SEGUINTE montado: TXT da rescisão 070748332 mais PILHA e1bd4063d sobre as seis peças; o cadastro da empresa e o relatório do TXT, que as duas mexiam, resolvidos num lugar só. Provas r_j4 e r_c38, leituras verif_j4 e verif_c38, uma suíte só (volta_c38) atrás da do comboio de hoje
+- 06:15 colhido FOLGA-NO-RESOLVER-DIA verif_3/r.rc (06:15 rc=0): leitura do Codex da peça da FOLGA colhida; a sessão abre a leitura final
+- 06:16 FOLGA-NO-RESOLVER-DIA, primeira leitura do Codex: bloqueia 1, e procede pelo corte ("gravar em competencia que nao aceita ato"): desfazer o abono com o mês trancado gravava "faltou" no dia. Volta única aberta (construtor_4): o Desfazer pergunta ao mesmo juiz do clique e recusa sem gravar. Lista, sem segurar: valor de fábrica no banco para a migration 0083, identidade do registro que o Desfazer aponta, direito de ver ausências no link, retrato da folha depois do abono, teste de batida posterior
+- 06:17 colhido ESCALA-BOTAO-ADMIN r_2/r.rc (06:17 rc=1): 18 de 18 defeitos pegos; o código certo caiu em 19 testes de contrato, os mesmos da suíte inteira, já acertados em 77eaeb360 e em prova na r_3
+- 06:17 superado ESCALA-BOTAO-ADMIN verif_1/r.rc (06:17 rc=75): a leitura não abriu porque era do commit antigo; reabre em verif_2 no commit certo
+- 06:18 colhido ESCALA-BOTAO-ADMIN r_3/r.rc (06:18 rc=0): os 21 testes que a suíte do comboio acusou estão verdes em 77eaeb360; a leitura verif_2 abriu nesse commit
