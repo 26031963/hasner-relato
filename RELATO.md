@@ -28614,3 +28614,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 11:53 colhido GESTAO-DE-CAMPO-CELULAR construtor_1p/r.rc (11:52 rc=0): guarda da tela Postos, 2 linhas entram e 1 sai no produto; gravada em c7cf7d10c, ruff verde
 - 11:53 colhido GESTAO-DE-CAMPO-CELULAR construtor_md5/r.rc (11:51 rc=0): guarda do Meu dia, 1 linha entra e 1 sai; gravada em bcf50ba3d, ruff verde
 - 11:53 DESPACHO GESTAO-DE-CAMPO-CELULAR: as duas guardas, código certo e defeito plantado -> pista (r_g1); a pilha Postos, Pessoa e Meu dia se refaz uma vez só, sobre a conta de campo com o quadro novo, e lá correm todos os defeitos
+- 11:57 colhido ESCOPO-POR-BASE construtor_t2x/r.rc (11:55 rc=0): guarda do quadro dos setores, 6 linhas entram e 3 saem no produto, teste saldo zero; gravada em 255b3dd01 (refs/rescaldo/quadro-g), ruff verde
+- 11:57 colhido GESTAO-DE-CAMPO-CELULAR r_g1/r.rc (11:56 rc=1): as duas guardas pegam o defeito plantado e a tela Postos está verde; o Meu dia caiu num teste que já caía antes da guarda: 49 consultas contra o teto de 45, por causa do conserto da data (aedbe9e01, das 10:57, que nunca tinha rodado). O teto não se mexe sem medir
+- 11:57 DESPACHO ESCOPO-POR-BASE: quadro certo, 3 defeitos, a janela do código velho com as telas novas nas três telas, e a contagem de consultas do Meu dia antes e depois -> pista (r_q1)
+- 11:57 ESCOPO-POR-BASE: as janelas de r_q1 não valem (as telas ficaram iguais às velhas, montagem recusada pelo git); refeitas em r_q2, com a troca das telas conferida
+- 11:57 colhido ESMERIL-V2 volta_c41/r.rc (11:57 rc=0): suíte inteira do quarto comboio, só instrumento, VERDE em 0ec53f986 (Ran 23523 tests in 1586.097s); a bateria dele espera o terceiro comboio no ar

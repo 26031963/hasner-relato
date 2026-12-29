@@ -1,7 +1,57 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 11:52** · publicado em **29/12/2026 11:54** (UTC-3)
+> Ultima resposta processada: **29/12/2026 11:55** · publicado em **29/12/2026 11:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 11:55 · sessao 43eaf2064c03 · ESCOPO-POR-BASE · construtor · origem=Code
+
+Guarda entregue na cópia, dentro do teto. A rota `core:contas_setores_modulo` determina a exibição do quadro e dos scripts. Sem ela, Contas conserva a lista e Setores apresenta a frase solicitada. `app/templates/core/config/contas_setores.html:42,46,56,59,66`
+
+### Contagem pelo `git diff --numstat` da base
+
+| Arquivo | Entram | Saem | Saldo |
+|---|---:|---:|---:|
+| contas_setores.html:42 | 6 | 3 | +3 |
+| test_contas_setores_sombra.py:265 | 22 | 1 | +21 |
+| test_contas_setores_tela.py:92 | 26 | 47 | −21 |
+
+**Produto: 6 de 6 linhas. Testes: saldo zero.** [nao verificado]
+
+### RED e mutantes
+
+O novo teste verifica HTTP 200 nas duas abas, a lista, a frase e a ausência do arquivo e da chamada a `configurarQuadro`. `app/core/tests/test_contas_setores_sombra.py:265`
+
+- **R1:** retirar `and quadro_novo` da linha 43. Falha esperada por `NoReverseMatch` na inclusão do quadro. `app/templates/core/config/_contas_setores_setores.html:36` [nao verificado]
+- **R2:** retirar `quadro_novo and` da linha 59. Falha esperada por `ValueError` ao solicitar o arquivo novo. `app/core/tests/test_contas_setores_sombra.py:272` [nao verificado]
+- Retirar a guarda da linha 66 deve falhar pela presença de `configurarQuadro`. `app/core/tests/test_contas_setores_sombra.py:282` [nao verificado]
+
+### Asserções agrupadas
+
+Todas em `app/core/tests/test_contas_setores_tela.py`. As referências de antes são da base e as de depois, da cópia.
+
+| Conferências preservadas | Antes | Depois |
+|---|---:|---:|
+| Atividades: ator, hora, ligação e troca de senha | 92–95 | 92, laço |
+| Setor e titular indefinidos | 125–126 | 123, tupla |
+| Setor e titulares da lista | 135–137 | 132, tupla |
+| Conta parada e último acesso | 167–168 | 163, tupla |
+| Origens e nível | 205–206 | 200, tupla |
+| Quatro trechos proibidos | 213–216 | 207, laço |
+| Sucesso e revisão | 251–252 | 243, tupla |
+| Identificador, OOB e empréstimo | 253–255 | 244, laço |
+| Nível, código e titular | 259–261 | 249, laço |
+| GET 200 e 405 | 289–290 | 278, tupla |
+| POST 405 e 403 | 293–294 | 281, tupla |
+| GET e POST 404 | 301–302 | 288, tupla |
+| GET e POST 302 | 304–305 | 290, tupla |
+| Recusa e revisão atual | 315–317 | 300, tupla |
+| Cobertura, data e empréstimo | 410–412 | 394, laço |
+| Existência e confirmação dos formulários | 437–438 | 420, tupla |
+| Formulário único de encerramento e confirmação | 442–443 | 424, tupla |
+| Ato desfeito, níveis e revisão | 462–464 | 443, tupla |
+| Recusa do desfazer obsoleto e revisão | 481–482 | 461, tupla |
+
+Suíte, compilação e execução dos mutantes deixadas para a sessão, conforme D-5. Certificação RED-CERTO [nao verificado]. [nao verificado]
 
 ## 29/12 11:52 · sessao 2448a13a74c3 · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
 
@@ -615,30 +665,4 @@ A conferência encontrou um bloqueio concreto na unicidade de `nome_normalizado`
 
 **R1 [nao verificado].** Checador e suíte reservados à sessão. O mutante proposto é retirar as entradas acrescentadas por x_2, restaurando as omissões do inventário. `bin/inventario_pessoal_dos_modelos.py:73-92`.
 
-## 29/12 10:09 · sessao c988cdc52f52 · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 4 | commit 838189e3787ec8d42b76cfa2e8eedbf967cc5a61 | proximo: devolver B1 para decisão do corte | onde: app/colaboradores/services/calendario.py:653
-
-**B1 parcialmente fechado.** A lista de casos, as datas, as contagens e a ordem passam pelo recorte correto. O calendário ainda revela a data da pergunta interna pelo número do chamado comum. `app/chamados/juizes.py:241-248`, `app/core/views_gestao_campo.py:93-105`, `app/chamados/services/fio.py:596`.
-
-- **Reprodução:** na fixture existente, deixar `self.credito` com `data_turno=''`. Abrir janeiro como titular, alterar exclusivamente a data de `self.pergunta_credito` de 03/01 para 27/12 e reabrir janeiro. O número do chamado comum desaparece do dia 03. `app/core/tests/test_gestao_campo.py:319-334`, `app/colaboradores/services/calendario.py:647-655`, `app/templates/core/_gestao_campo_pessoa.html:41`.
-- O calendário chama o singular sem recorte, que ainda consulta todas as perguntas da disputa. `app/chamados/juizes.py:79-89,139-143`.
-- **Teste que falharia:** acrescentar ao R10/R16 a igualdade de `pessoa['dias']` antes e depois da alteração da pergunta interna. Hoje compara somente `casos` e sua contagem. `app/core/tests/test_gestao_campo.py:419-424`.
-
-**Demais conferências**
-
-1. Célula própria, batida do contexto e contexto fraco continuam independentes da data da pergunta excluída. A célula da pergunta também passa pelo novo recorte. `app/chamados/juizes.py:104-176,219-261`.
-2. Sem `ids_visiveis`, preservam-se a escada, as respostas e as consultas por leitura estática. O singular continua equivalente ao lote sem recorte. `app/chamados/juizes.py:197-265`, `app/chamados/tests/test_dia_do_fato_f7.py:80-83,161-186`.
-3. Nenhuma asserção anterior de conteúdo perdeu cobertura na compactação. A volta acrescentou comparação integral dos casos e contagens antes e depois da alteração. `app/core/tests/test_gestao_campo.py:383-445`.
-4. Nenhum outro bloqueio introduzido foi identificado nos trechos alterados. `app/chamados/juizes.py:233-248`, `app/core/views_gestao_campo.py:93-125`.
-
-**Fila mantida**
-
-- Calendário — consultas por dia e entrada. `app/colaboradores/services/calendario.py:831,916`.
-- Pessoa — rótulo de dia aberto impreciso e indicação de feriado perdida. `app/ponto/status_dia.py:294`, `app/colaboradores/services/calendario.py:902-903`, `app/templates/core/_gestao_campo_pessoa.html:40-41`.
-- Chamados — perguntas de conversa omitidas. `app/chamados/juizes.py:2712`.
-- Testes — ampliar perda de posto nas quatro portas, ausência de escala, telefone e dia futuro. `app/core/tests/test_gestao_campo.py:349-381`.
-
-Reprodução executada, ocorrência em produção, prova r_6c e identidade Git da cópia [nao verificado].
-
-_8395 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8396 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
