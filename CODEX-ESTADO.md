@@ -1,7 +1,216 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 21:35** · publicado em **28/12/2026 21:35** (UTC-3)
+> Ultima resposta processada: **28/12/2026 21:39** · publicado em **28/12/2026 21:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 21:39 · sessao b7bc9bab8abe · ESCOPO-POR-BASE · leitura · origem=Code
+
+RESUMO: pronto | lote 1 produto 350, teste 310 | lote 2 produto 230, teste 230 | perguntas de lei: 0 | onde: app/colaboradores/services/contas_setores.py:229-376
+
+**O que existe e o que falta**
+
+- A página já tem as abas Contas, Setores e Atividades, no mesmo endereço e com guarda de superusuário ativo. `app/core/views_contas_setores.py:29-45,231-274`
+- Setores já apresenta cinco colunas responsivas, cartões dos módulos e Só vê no pé. Ainda lê a regra estática, com cartões sem ação. `app/core/views_contas_setores.py:196-202`, `app/templates/core/config/_contas_setores_setores.html:1-23`
+- O Miolo já tem catálogo, concessões, dono, fábrica e níveis Nada, Vê e Faz. `app/colaboradores/models.py:706-749`
+- Os escritores de empréstimo, retirada, leitura, restauração, cobertura e Desfazer já existem. `app/colaboradores/services/contas_setores.py:229-376`
+- A revisão global, a transação e a auditoria estrita já estão no coordenador. `app/colaboradores/services/contas_setores.py:137-156`
+- A projeção `modulos_em_sombra` já considera a data exclusiva da cobertura e a exceção de Contas ao cobrir GER. Hoje conserva somente a origem do maior nível. `app/colaboradores/queries.py:107-136`
+- Atividades já possui leitor único e autoria pelo titular no instante do ato. Faltam as frases próprias dos atos da T2. `app/core/atos_de_gestao.py:375-387,579-617`
+- Os testes do Miolo já exercitam operações, expiração, concorrência, falha de trilha e Desfazer obsoleto. `app/colaboradores/tests/test_contas_setores_quadro.py:82-366`, `app/colaboradores/tests/test_contas_setores_escritor.py:441-495`
+- O navegador já prova leitura nas duas cascas, em 1440 e 375 px. Falta provar as gravações e os gestos da T2. `app/core/tests/test_smoke_contas_setores.py:120-149`
+- A T2 deve substituir o selo que hoje proíbe cartões clicáveis e arrastar, preservando a prova do catálogo e do desenho. `app/core/tests/test_contas_setores_sombra.py:446-466`
+- A fronteira é a D-40 do pedido T1 fornecido. A implementação efetiva dessa T1 ainda está [nao verificado].
+- A divisão proposta consome exatamente o teto fornecido de 580 linhas de produto e 540 de teste. O tamanho do diff futuro está [nao verificado]. [nao verificado]
+
+=== PEDIDO
+
+# LOTE 1 — Atos, cobertura e gaveta do módulo
+
+PAPEL: construir
+
+OBRA: ESCOPO-POR-BASE, tela Contas e setores que grava, bloco T2, lote 1 de 2.
+
+APETITE: até 350 linhas de produto e 310 de teste, contando linhas que entram. Uma chamada de até 32 minutos. Os dois lotes compõem a mesma T2 e seu pouso próprio, dentro da volta autorizada para o bloco. Teto conjunto de 580/540, conforme x_7 fornecido. [nao verificado] [nao verificado]
+
+BASE: @H@. COPIA: @W@ (HEAD = BASE, limpa).
+
+Abrir sobre a T1 completa, pela ordem do item (3) de x_1. As referências abaixo pertencem à árvore a95da61ff2e15bfac0b5bc567833f34a13a73256. Reconferir os sítios deslocados pela T1 antes do primeiro RED. [nao verificado]
+
+CASO-DE-ORIGEM: em dados de teste, JSP04, conta comum, 28/12/2026, comp nenhuma. Sobre a atribuição da pessoa e a configuração SUP da T1, o superusuário abre Folha e convenção em DP, empresta ao SUP e lê Faz com origem DP na gaveta da conta e na do módulo. Atividades mostra autor, horário e empréstimo. As 33 respostas legadas da conta continuam iguais. `app/colaboradores/services/contas_setores.py:239-264`, `app/colaboradores/queries.py:107-136`, `app/docs/CORTES.md:2881-2897`
+
+ARQUIVOS:
+
+- `app/core/views_contas_setores.py`
+- `app/core/urls.py`
+- `app/core/atos_de_gestao.py`
+- `app/colaboradores/queries.py`
+- `app/colaboradores/services/contas_setores.py`
+- `app/templates/core/config/contas_setores.html`
+- `app/templates/core/config/_contas_setores_setores.html`
+- `app/templates/core/config/_contas_setores_conta.html`
+- `app/templates/core/config/_contas_setores_modulo.html`
+- `app/core/tests/test_contas_setores_tela.py`
+- `app/core/tests/test_contas_setores_sombra.py`
+- `app/core/tests/test_contas_setores_atividades.py`
+- `app/colaboradores/tests/test_contas_setores_quadro.py`
+- `app/colaboradores/tests/test_contas_setores_escritor.py`
+
+O partial do módulo é novo. `test_contas_setores_tela.py` é esperado da T1, conforme x_7. [nao verificado]
+
+leitores:
+
+- `app/colaboradores/mixins.py:334-347` — `tem_acao`, autoridade vigente.
+- `app/core/views_contas_setores.py:108-114` — respostas dos 33 direitos de hoje.
+- `app/core/views_contas_setores.py:145-202` — blocos, resumo e colunas existentes.
+- `app/colaboradores/models.py:706-764` — catálogo, concessões e conta classificada.
+- `app/colaboradores/models.py:787-817` — períodos de cobertura e revisão.
+- `app/colaboradores/queries.py:107-136` — projeção compartilhada para a virada.
+- `app/colaboradores/services/estrutura.py:335-345` — ligação viva e identificação do titular interno ou externo.
+- `app/core/atos_de_gestao.py:533-617,634-685` — Atividades e Gestão de campo.
+- `app/core/models.py:349-379` — trilha auditada.
+- `app/templates/core/_drawer_generico.html:13-46,87-101` — gaveta da casa.
+- `app/templates/core/_dialogo.html:247-263` — confirmação.
+- `app/core/respostas.py:195-207` — fragmento e feedback.
+
+escritores:
+
+- `app/colaboradores/services/contas_setores.py:137-156` — coordenador transacional.
+- `app/colaboradores/services/contas_setores.py:263-264` — `emprestar_modulo`.
+- `app/colaboradores/services/contas_setores.py:268-270` — `tirar_emprestimo`.
+- `app/colaboradores/services/contas_setores.py:274-278` — `definir_leitura`.
+- `app/colaboradores/services/contas_setores.py:281-285` — `voltar_fabrica`.
+- `app/colaboradores/services/contas_setores.py:349-366` — `iniciar_cobertura`.
+- `app/colaboradores/services/contas_setores.py:370-376` — `encerrar_cobertura`.
+- `app/colaboradores/services/contas_setores.py:333-345` — encerramento pela ligação.
+- `app/core/observ.py:94-152` — auditoria estrita.
+- `app/core/portas.py:473-479` — registro dos escritores existentes.
+
+decisoes:
+
+- D-1. Página, gavetas e ações exigem `tem_acao(ator)` sem argumentos, exclusivamente para superusuário ativo. Preservar a recusa direta de conta comum, anônima e inativa. `app/colaboradores/mixins.py:334-347`, `app/core/views_contas_setores.py:29-45`
+
+- D-2. Acrescentar GET `modulo/<codigo>/` sob o endereço existente, com 404 para módulo desconhecido. `app/core/urls.py:46-47`, `app/core/views_contas_setores.py:278-281`
+
+- D-3. Todos os atos usam o POST `acao/` entregue pela T1, com CSRF obrigatório e despacho explícito de operações e parâmetros. Os GET permanecem puros. `app/core/views_contas_setores.py:29-36`, `app/core/urls.py:46-47`
+
+- D-4. As cinco colunas leem `SetorAcesso`, `ModuloAcesso` e `ConcessaoModulo.nivel_atual`. Fábrica vem de `nivel_fabrica`; contagem das contas vem do universo preparado pela T1. `app/colaboradores/models.py:706-764`
+
+- D-5. Cada cartão distingue módulo próprio de empréstimo recebido. Módulo emprestado aparece em amarelo com a frase “Emprestado de [setor dono]”. `app/colaboradores/models.py:725-737`, `app/colaboradores/queries.py:116-124`, `app/docs/CORTES.md:2891`
+
+- D-6. O clique no cartão abre a gaveta do módulo, mostrando os cinco setores e seus níveis persistidos Nada, Vê e Faz. A titularidade do módulo permanece com seu dono. `app/colaboradores/models.py:722-749`
+
+- D-7. **Emprestar** chama `emprestar_modulo(modulo, origem, destino, ator, revisao)` para conceder Faz no módulo inteiro. A origem é o setor dono. Trilha `ConcessaoModulo/emprestar_modulo`. `app/colaboradores/services/contas_setores.py:239-264`
+
+- D-8. Cada destinatário recebe sua concessão independente. O empréstimo permanece até retirada ou mudança expressa do nível. O cartão recebido jamais oferece reempréstimo. `app/colaboradores/services/contas_setores.py:229-270`
+
+- D-9. Contas da equipe, Sistema e Minha equipe jamais admitem empréstimo Faz. Campo ainda não recebe empréstimos. O servidor recusa a tentativa direta, inclusive com origem forjada. `app/colaboradores/services/contas_setores.py:239-248`, `app/docs/CORTES.md:2890`
+
+- D-10. A escolha Vê ou Nada chama `definir_leitura`. Trilha `ConcessaoModulo/definir_leitura`. Os módulos protegidos admitem configuração desses dois níveis nos setores destinatários, conforme o escritor existente. `app/colaboradores/services/contas_setores.py:273-278`, `app/colaboradores/tests/test_contas_setores_quadro.py:199-215`
+
+- D-11. O setor dono conserva Faz. Seus controles de alteração de nível ficam ausentes. `app/colaboradores/services/contas_setores.py:229-236`
+
+- D-12. **Restaurar**, na concessão emprestada, chama `tirar_emprestimo`, voltando ao nível original de fábrica. Trilha `ConcessaoModulo/tirar_emprestimo`. Uma concessão originalmente Vê volta a Vê. `app/colaboradores/services/contas_setores.py:267-270`
+
+- D-13. **Restaurar**, no quadro completo, chama `voltar_fabrica`. Restaura as 70 concessões em uma transação, preservando titulares, setores das contas, praças e coberturas. Trilha `ConcessaoModulo/voltar_fabrica`. `app/colaboradores/services/contas_setores.py:280-285`, `app/colaboradores/tests/test_contas_setores_quadro.py:345-354`
+
+- D-14. Restaurar desaparece quando o respectivo nível ou quadro já está no padrão de fábrica. As operações sem mudança de estado não geram botão nem trilha repetida. `app/docs/LEIS-UI.md:39-54`, `app/colaboradores/models.py:739-748`
+
+- D-15. **Cobrir**, na gaveta da conta classificada com titular vivo, chama `iniciar_cobertura`, com a PK de `ContaEquipe`, setor coberto e data final obrigatória. Trilha `CoberturaSetor/iniciar_cobertura`. `app/colaboradores/services/contas_setores.py:349-366`
+
+- D-16. A cobertura admite outro setor administrativo, inclusive TI, titular interno ou externo. Recusar vaga, setor próprio, Campo, data inválida, data igual ou anterior a hoje e segunda cobertura vigente. `app/colaboradores/services/contas_setores.py:68-75,349-366`, `app/colaboradores/tests/test_contas_setores_quadro.py:123-198,241-253`
+
+- D-17. A cobertura pertence à ligação da pessoa. Troca ou liberação da conta encerra a cobertura anterior na transação de estrutura, preservando o histórico. `app/colaboradores/services/estrutura.py:518-520`, `app/colaboradores/services/contas_setores.py:333-345`
+
+- D-18. A data final é exclusiva pela data civil local. Exibir “Cobrindo [setor] — encerra em DD/MM/AAAA” e esclarecer que naquele dia já deixa de contribuir. Ontem contribui, na data final e depois dela deixa de contribuir, inclusive sem escrita no banco. `app/colaboradores/queries.py:107-113`, `app/colaboradores/tests/test_contas_setores_quadro.py:217-239`
+
+- D-19. A configuração resultante toma o maior nível entre setor próprio, concessão e cobertura. Cobrir GER jamais acrescenta Contas da equipe. Direitos de origem própria são conservados. `app/colaboradores/queries.py:115-136`
+
+- D-20. **Encerrar** chama `encerrar_cobertura` exclusivamente quando há cobertura vigente. Trilha `CoberturaSetor/encerrar_cobertura`. O encerramento antecipado retira imediatamente sua contribuição. `app/colaboradores/services/contas_setores.py:326-330,369-376`
+
+- D-21. A gaveta do módulo apresenta duas listas, Faz e Vê, consumindo a mesma projeção que a T1 usa na gaveta da conta. Completar `modulos_em_sombra` somente onde a T1 ainda não tiver conservado todas as origens pertinentes. Uma conta aparece uma vez, pelo maior nível. Nada não entra nessas listas. `app/colaboradores/queries.py:107-136`
+
+- D-22. Cada conta da gaveta do módulo apresenta código, titular vivo ou indicação de vaga, setor e origem da configuração. Sem classificação persistida, indicar pendência de definição. Bloqueadas conservam sua etiqueta e o acesso integral ativo aparece identificado pelo mesmo tratamento da gaveta da conta. A lista descreve a configuração para a virada. `app/colaboradores/models.py:751-764`, `app/colaboradores/services/estrutura.py:335-345`, `app/templates/core/config/_contas_setores_conta.html:1-15`
+
+- D-23. Quando um módulo aparece por cobertura, a gaveta do módulo e a da conta mostram o setor coberto e a mesma data final. Quando aparece por empréstimo, ambas mostram o dono original. `app/colaboradores/queries.py:119-136`
+
+- D-24. Exibir em Setores e nas duas gavetas: **“Configuração para a virada. Emprestar, cobrir e restaurar ainda não mudam o acesso de ninguém.”** Preservar o aviso de avaliação da página. `app/templates/core/config/contas_setores.html:37-40`, `app/docs/CORTES.md:2887,2893`
+
+- D-25. Todos os atos levam a revisão da fotografia exibida e passam pela única trava de `RevisaoContas`. Reler a autoridade do ator sob a disciplina de travas herdada da T1, inclusive se outro administrador o rebaixou ou bloqueou. `app/colaboradores/services/contas_setores.py:28-35,137-156`, `app/colaboradores/mixins.py:334-347`
+
+- D-26. Dois superusuários partindo da mesma revisão têm no máximo um ato confirmado. O segundo recebe recusa informativa e quadro atualizado, sem reaplicação automática da intenção. Pode executar novo ato após conferir a revisão recebida. `app/colaboradores/tests/test_contas_setores_escritor.py:441-495`
+
+- D-27. `LogAuditoria` recebe o ator, instante, alvo, antes, depois e revisão pela trilha estrita do coordenador. Falha de auditoria desfaz a gravação completa. `app/colaboradores/services/contas_setores.py:137-156`, `app/core/models.py:349-379`
+
+- D-28. Atividades reconhece empréstimo, retirada, alteração de nível, restauração, início e encerramento de cobertura no leitor `atos_de_gestao`. As frases identificam módulo, setor, conta ou período pelos dados da trilha. A autoria humana vem da ligação no instante do ato. `app/core/atos_de_gestao.py:375-387,416-454,533-617`
+
+- D-29. O fechamento automático pela troca de titular conserva sua trilha estrita e o vínculo com o ato de troca. Preservar a história da pessoa e evitar contagem duplicada do mesmo clique. `app/colaboradores/services/contas_setores.py:333-345`, `app/core/atos_de_gestao.py:562-602`
+
+- D-30. Toda operação oferece confirmação pelo diálogo da casa, com o módulo, setor ou conta e a consequência antes do sim. Cancelar não envia POST. `app/templates/core/_dialogo.html:247-263`
+
+- D-31. Sucesso e recusa de negócio retornam fragmentos HTML com o quadro, revisão e gaveta pertinentes atualizados e feedback da casa. Preservar filtros, aba, `app=1` e a proteção da gaveta aberta pela T1. `app/core/respostas.py:195-207`, `app/templates/core/_drawer_generico.html:13-46`
+
+- D-32. Rótulos dos atos têm uma palavra: Emprestar, Vê, Nada, Cobrir, Encerrar e Restaurar. Faz é o nível concedido pelo ato Emprestar. Nome do módulo e etiquetas são identificação. `app/docs/LEIS-UI.md:39-61`, x_6 item (6) e x_2 fornecidos.
+
+- D-33. Neste lote, todos os atos ficam utilizáveis por formulário e clique. Arrastar e Desfazer entram no lote 2. `app/docs/CORTES.md:2891`, `app/core/tests/test_contas_setores_sombra.py:446-466`
+
+RED:
+
+| Caso e resposta esperada | Defeito literal a plantar |
+|---|---|
+| R1. JSP04/SUP recebe Folha de DP na tela e nas duas gavetas. | Despachar Emprestar sem chamar `emprestar_modulo`. |
+| R2. Guarda de GET e POST direto. | Usar `tem_acao(ator, 'gerir_usuarios')`. |
+| R3. POST com CSRF e GET puro. | Aplicar `@csrf_exempt` à ação ou aceitar GET para gravar. |
+| R4. Quadro lê concessão persistida. | Montar a coluna por `nivel_fabrica` em vez de `nivel_atual`. |
+| R5. Empréstimo identifica DP como origem. | Mostrar o setor destinatário como origem. |
+| R6. Dois destinatários independentes. | Alterar todas as concessões do módulo ao emprestar para um setor. |
+| R7. Reempréstimo recusado. | Omitir a comparação `origem != concessao.modulo.setor_dono_id`. |
+| R8. Três módulos protegidos e Campo recusam Faz. | Retirar `emprestavel` ou a recusa de destino CAMPO. |
+| R9. Dono conserva Faz. | Retirar `destino == concessao.modulo.setor_dono_id`. |
+| R10. Vê e Nada gravam os níveis escolhidos. | Chamar sempre `emprestar_modulo` ao selecionar um nível. |
+| R11. Retirada volta à fábrica daquele destinatário. | Gravar sempre `'nada'`. |
+| R12. Restaurar quadro preserva conta, praça e cobertura. | Incluir `CoberturaSetor` na restauração. |
+| R13. Quadro original não oferece Restaurar. | Renderizar Restaurar incondicionalmente. |
+| R14. Cobertura exige titular e setor admissível. | Retirar a recusa de ligação inexistente ou de setor próprio. |
+| R15. Cobertura exige data final posterior a hoje. | Aceitar `data_fim <= hoje` ou campo vazio. |
+| R16. Uma cobertura vigente por pessoa. | Substituir a cobertura aberta sem recusa. |
+| R17. Expiração exclusiva nas duas gavetas, sem escrita. | Trocar `data_fim__gt=hoje` por `data_fim__gte=hoje`. |
+| R18. Cobertura de GER preserva a exclusão de Contas. | Retirar a condição `modulo_id == 'contas_equipe'`. |
+| R19. Nível próprio maior permanece. | Sobrescrever o resultado próprio com qualquer nível da cobertura. |
+| R20. Encerrar retira contribuição imediatamente. | Omitir a gravação de `fim_antecipado`. |
+| R21. Troca e liberação encerram a cobertura anterior. | Omitir `encerrar_cobertura_da_ligacao`. |
+| R22. Contas que fazem e veem coincidem com a gaveta da conta, inclusive quando a cobertura muda o nível. | Montar a lista apenas por `ContaEquipe.setor_id`. |
+| R23. Titular externo e vaga aparecem corretamente. | Usar `username` como nome da pessoa. |
+| R24. Revisão obsoleta e duplo clique não sobrescrevem o primeiro ato. | Retirar `linha.revisao != revisao`. |
+| R25. Dois superusuários disputam empréstimo ou restauração. | Retirar `select_for_update` da revisão. |
+| R26. Ator que perdeu acesso não grava. | Usar a autoridade obtida antes da trava, sem releitura. |
+| R27. Falha da trilha deixa quadro, revisão e cobertura iguais. | Trocar `estrito=True` por auditoria best effort. |
+| R28. Atividades apresenta o ato e o titular histórico. | Omitir `emprestar_modulo` do leitor ou usar o titular atual. |
+| R29. Cancelar confirmação não emite POST. | Retirar `data-confirmar` do formulário. |
+| R30. Fragmento atualizado sem recarga. | Responder sucesso sem atualizar quadro e revisão. |
+| R31. Botões com uma palavra. | Renderizar “Voltar ao padrão de fábrica” como rótulo de botão. |
+| R32. As 33 respostas e as 14 equivalências permanecem iguais após cada ato. | Fazer `tem_acao` consultar `modulos_em_sombra`. |
+
+Fundamento dos RED: D-1 a D-33, `app/colaboradores/tests/test_contas_setores_quadro.py:82-366`, `app/colaboradores/tests/test_contas_setores_catalogo.py:70-152`, `app/colaboradores/tests/test_contas_setores_escritor.py:441-495`.
+
+GUARDA:
+
+- Reutilizar a matriz do Miolo. Os RED novos atravessam a porta HTTP e a apresentação, além das lacunas da projeção compartilhada. `app/colaboradores/tests/test_contas_setores_quadro.py:123-366`
+- Preservar o contrato da T1 para titular, praça, credenciais, proteção do último superusuário e filtros. A T2 completa a fronteira D-40 fornecida. [nao verificado]
+- Ajustar o selo U8 somente para admitir o clique e os novos atos do quadro. A recusa de arrastar permanece até o lote 2. `app/core/tests/test_contas_setores_sombra.py:446-466`
+- Preservar os leitores históricos, a autoria externa e a trilha única de Atividades. `app/core/tests/test_contas_setores_atividades.py:58-110`
+- Seguram a entrega abertura indevida, nível errado, divergência entre gavetas, perda de atualização, cobertura fora do período, ato sem trilha, erro de página ou regressão do caso de origem. `CLAUDE.md:12-34,46-49`
+
+PROIBIDO:
+
+Virada, mudança de `tem_acao`, redefinição automática de senha por cobertura, mudança de setor da conta, abertura de Campo, concessão territorial, juiz novo, escritor paralelo, migration, cron, ORM de gravação na view, direito avulso, nome de direito interno no HTML, diálogo nativo, CSS novo onde existe componente, botão sem ação, operação em conta real, motor, batida, folha, arquivo fora da lista, suíte ou migrate pelo construtor, commit pelo construtor. `app/docs/CORTES.md:2887-2897`, `CLAUDE.md:12-34`, `.claude/skills/codex-e-agentes/SKILL.md:19-45`
+
+ENTREGA:
+
+Primeira linha do r.md:
+
+`RESUMO: verde|achado | produto N de 350, teste N de 310 | proximo: <passo
+
+[truncado em 20000 de 35052 caracteres]
 
 ## 28/12 21:35 · sessao 7dd38b70ac30 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
 
@@ -780,12 +989,4 @@ Sim, seria remendo pela LEI-AKITA 1. Deixar de recuperar a segunda cópia conser
 - O mapa interno `_dia_do_turno` só registra batidas de tipo gravado E, enquanto o juiz externo projeta todas as marcas. Isso pode explicar D30 versus T29. O tipo gravado e possível diferença na carga do juiz interno estão [nao verificado]. `app/ponto/motor_calculo_v2.py:976,993`; `app/ponto/turnos.py:3119`.
 - A cópia não possui `.git` e não contém `_recuperar_entrada` nem `_pontas_factuais`. A revisão solicitada e o corpo desses métodos estão [nao verificado]; a análise da parte (1) depende do anexo x1 e dos números entregues.
 
-## 28/12 21:11 · sessao 02ae42701ea3 · - · - · origem=Ronald (tmux)
-
-- A cópia fornecida já contém `_dmap` nas linhas 741–744 de `app/ponto/motor_calculo_v2.py`. O filtro civil citado no enunciado consta do comentário histórico em `app/ponto/calculador/periodo.py:743–750`. A correspondência da cópia com `2f408d493` está [nao verificado].
-- A duplicação surge se a ata aceita reivindica um par pertencente a outro dia pelo mapa, preservando o original na limpeza e reinscrevendo-o em `periodos.append` (`app/ponto/motor_calculo_v2.py:668–745`). Os estados concretos do DNA, ata e tipos gravados de ambas as colaboradoras estão [nao verificado].
-- Desenho mínimo: preservar o mapa existente, removendo também o mesmo par que será substituído e sua chave de intervalo antes do `append`. A atribuição permanece com o juiz (`app/ponto/motor_calculo_v2.py:2795–2826`). A extensão para plantão exige verificação, pois utiliza a mesma origem (`:3977–3984`).
-- Col992, pela atribuição T do anexo, dia 18 deve conter 505,25 trabalhados e 413,12 noturnos sem prorrogação. Suprimir uma cópia deixa aproximadamente 623,26 trabalhados, com excesso de 118,02 correspondente à pausa. Dia 17 permanece aberto. (`app/docs/LEIS.md:82,119`; valores calculados do anexo).
-- Col200, três marcas e entrada faltante constam de `app/docs/RELATO.md:16382,1974`. A regra de entrada esquecida determina pedir a entrada quando as demais marcas cobrem ida, volta e saída (`app/docs/LEIS.md:652`). Sem cadastro, a aplicação exata dessa regra ao dia está [nao verificado].
-
-_8155 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8156 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
