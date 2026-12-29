@@ -1,7 +1,175 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 14:36** · publicado em **29/12/2026 14:36** (UTC-3)
+> Ultima resposta processada: **29/12/2026 14:52** · publicado em **29/12/2026 14:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 14:52 · sessao 2128a31cf6fb · CENTRAL-DE-ACAO-LISTA-F4 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e volta intermediária | onde: app/ponto/services/gestao_he.py:446
+
+## Construção
+
+- **A-1 e A-2:** extraídos `_dias_julgados`, `_maior_espiga` e `_ordem_espiga`, compartilhados com `enriquecer`. (app/ponto/services/gestao_he.py:234-247,317,339,385,392)
+- **A-3 a A-5:** a Resolver solicita leitura curta na lista geral. O caminho lê o retrato, consulta decisões e conserva minutos, ordem e ocorrências. (app/chamados/services/resolver.py:84-85, app/ponto/services/gestao_he.py:441-463)
+- **A-6 a A-8:** a busca por CPF e os demais consumidores continuam usando o enriquecimento completo. O julgamento consulta as decisões vigentes a cada leitura. (app/ponto/services/gestao_he.py:92-107,410-463)
+
+## RED e contraprovas
+
+Todos os quatro testes estão em `app/chamados/tests/test_resolver_he_leitura_lista.py`.
+
+| Selo | Resultado esperado na BASE | Evidência exigida |
+|---|---|---|
+| A-R1, linha 34 | Vermelho | Duas consultas dentro do leitor, custo constante entre 1 e 3 pessoas, nenhuma montagem de calendário. |
+| A-R2, linha 67 | Verde | Pílulas e casos seguem a decisão real e sua revogação. A foto permanece fixa. | [nao verificado]
+| A-R3, linha 91 | Verde | Espiga decidida, empates, nomes do retrato, repetições, limite exato, retrato vazio e ausência de cadastro. | [nao verificado]
+| A-R4, linha 115 | Verde | POST de ciência com CPF parcial pontuado, ambos os donos e composição com pessoa. | [nao verificado]
+
+A causa do RED de A-R1 está na BASE, que chama `enriquecer` e executa consultas de cadastro, decisões, lavratura e montagem de calendário. (BASE, app/ponto/services/gestao_he.py:267-279,327-329,432-435)
+
+Execução do RED e das contraprovas pelo Code. [nao verificado]
+
+## Defeitos a plantar
+
+Trechos literais do código entregue e suas substituições:
+
+| Onde | Antes | Depois | Selo |
+|---|---|---|---|
+| resolver.py:85 | `leitura_curta=colab_id is None` | `leitura_curta=False` | A-R1 |
+| gestao_he.py:456 | `dias = _dias_julgados(c, vivo, limite=limite)` | Mesma linha seguida de `_calendario(_tira(c['dias'], ini, fim))` | A-R1 |
+| gestao_he.py:237 | `estado=estado_do_dia(vivo, c['colab'], d.get('data'))` | `estado=d.get('estado')` | A-R2 |
+| gestao_he.py:93 | `DecisaoHE.objects.vigentes()` | `DecisaoHE.objects.all()` | A-R2 |
+| gestao_he.py:238 | `acima=acima_do_limite(d.get('minutos') or 0, limite)` | `acima=int(d.get('minutos') or 0) >= int(limite)` | A-R3 |
+| gestao_he.py:457 | `maior=_maior_espiga(dias)` | `maior=_maior_espiga([d for d in dias if d['estado'] == 'sem_decisao'])` | A-R3 |
+| gestao_he.py:247 | `return (-linha['maior'], linha['nome'])` | `return (-linha['maior'], linha['colab'])` | A-R3 |
+| gestao_he.py:446 | `if leitura_curta and not _busca:` | `if leitura_curta or _busca:` | A-R4 |
+| gestao_he.py:446 | `if leitura_curta and not _busca:` | `if not _busca:` | Selo individual R1 e R4 |
+
+Mutante de deduplicação para A-R3, em `app/ponto/services/gestao_he.py:461-463`.
+
+Antes:
+
+```python
+return ['%s:%s:%s' % (c['colab'], d['data'], d['minutos'])
+        for c in _vis['colabs'] for d in c['dias'] if d.get('estado') == 'sem_decisao'
+        and (d.get('acima') or not so_acima)]
+```
+
+Depois:
+
+```python
+return list(dict.fromkeys([
+    '%s:%s:%s' % (c['colab'], d['data'], d['minutos'])
+    for c in _vis['colabs'] for d in c['dias'] if d.get('estado') == 'sem_decisao'
+    and (d.get('acima') or not so_acima)]))
+```
+
+Mordida efetiva dos mutantes. [nao verificado]
+
+## Contagem do diff
+
+| Arquivo | Inclusões | Remoções |
+|---|---:|---:|
+| app/ponto/services/gestao_he.py | 38 | 10 |
+| app/chamados/services/resolver.py | 1 | 1 |
+| app/chamados/tests/test_resolver_he_leitura_lista.py | 131 | 0 |
+
+**Produto: 50/50 linhas alteradas. Testes: 131/150 linhas.** [nao verificado]
+
+Validação sintática por AST dos três arquivos e `git diff --check` concluídos sem erros.
+
+## Pendências de certificação
+
+- RED na BASE, GREEN, mutantes, selos existentes, suíte inteira, bateria e APROVA-DIFF. [nao verificado] [nao verificado]
+- Igualdade campo a campo na sombra, com todos os filtros. [nao verificado]
+- Medição de desempenho posterior em produção. [nao verificado]
+
+**LEI-AKITA:** origem=`gestao_he.py::_dias_julgados`, testemunha=`estado_do_dia`, `acima_do_limite`, retrato lavrado, RED=A-R1, quem-mais-le=Resolver, Gestão de HE, PDF, gaveta, ciência e período, juizes novos=0, padrao=Single Source of Truth. (app/ponto/services/gestao_he.py:234-247, app/docs/GLOSSARIO.md:11)
+
+Perguntas de lei: **0**. (CLAUDE.md:185-213, aval x_1 fornecido)
+
+## 29/12 14:50 · sessao a244e958430d · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e verificação | onde: app/core/tests/test_smoke_resolver_proxima_guardada.py:53
+
+Construção entregue dentro dos dois tetos do aval. A confirmação comportamental permanece [nao verificado].
+
+### Decisões
+
+| Decisão | Implementação |
+|---|---|
+| A-1 | Uma resposta HTML guardada em memória, usando a próxima identidade e o endereço da linha. `_js_resolver.html:318-343` |
+| A-2 | Captura de identidade, filtro, marca, instante e pedido. `_js_resolver.html:314-342` |
+| A-3 | Argumento opcional de HTML pronto, aproveitando a instalação comum. `_drawer_generico.html:13-53` |
+| A-4 | Consumo no avanço, com descarte anterior à instalação. `_js_resolver.html:380-399` |
+| A-5 | Antecipação pelo evento de conteúdo, conservando o orçamento na mesma pessoa. `_js_resolver.html:318-332,734-742` |
+| A-6 | Invalidação por navegação, fotografia e fechamento. `_js_resolver.html:134,180,230,346` |
+| A-7 | Gravações pendentes impedem antecipar a pessoa afetada. A conclusão invalida sua guarda. `_js_resolver.html:329,604-639` |
+| A-8 | Coletivos invalidam a guarda antes da atualização integral. `_js_resolver.html:629-632,674,856` |
+| A-9 | Comparação literal de `contados`. `_js_resolver.html:316` |
+| A-10 | Prazo de 60 segundos, três buscas por permanência e suspensão em aba oculta. `_js_resolver.html:310-345` |
+| A-11 | Rejeição silenciosa de respostas inválidas e abertura normal quando necessário. `_js_resolver.html:334-343,387-397` |
+| A-12 | Conservados os caminhos de continuação, próxima pessoa gravando e fim de página. `_js_resolver.html:380-442` |
+| A-13 | Frescor limitado pelo prazo e pelas invalidações locais. `_js_resolver.html:314-316,629` |
+| A-14 | Chamadas existentes continuam pelo GET do componente comum. `_drawer_generico.html:24-32` |
+| A-15 | Tetos respeitados, conforme contagem abaixo. |
+
+Os caminhos `_js_resolver.html` e `_drawer_generico.html` correspondem respectivamente a `app/templates/chamados/partials/` e `app/templates/core/`.
+
+### REDs preparados
+
+Arquivo [test_smoke_resolver_proxima_guardada.py](core/tests/test_smoke_resolver_proxima_guardada.py).
+
+| RED | Motivo previsto da falha na BASE |
+|---|---|
+| A-R1 | A espera pelo GET antecipado de Bia vence sem resposta. Linha 53. |
+| A-R2 | A primeira guarda exigida inexiste. A prova também confere a gravação retida e o caso restante. Linha 82. |
+| A-R3 | A guarda anterior ao ato coletivo inexiste. Linha 97. |
+| A-R4 | Inexiste pedido antecipado para reter e aposentar. Linha 111. |
+| A-R5 | Inexiste consumo antecipado com a marca intacta. Linha 133. |
+| A-R6 | Inexistem a primeira busca e o temporizador de renovação. Linha 154. |
+| A-R7 | Inexiste GET antecipado para simular as falhas HTTP e de transporte. Linha 133. |
+| A-R8 | Inexiste avanço pela guarda até o fim da lista. Linha 53. |
+
+Todos os REDs efetivos permanecem [nao verificado].
+
+### Defeitos plantados para o Code aplicar
+
+| Defeito | Trecho original → mutante | RED esperado |
+|---|---|---|
+| Ignorar guarda | `abrirPessoa(proxima, aviso, html)` → `abrirPessoa(proxima, aviso, undefined)` | A-R1 |
+| Aceitar marca alterada | `pedido.contados === linha.dataset.contados` → `true` | A-R5 |
+| Ignorar identidade do pedido | `!(guardada === pedido)` → `!true` | A-R4 |
+| Ignorar gravação individual | Retirar `\|\| gravando.has(linha.dataset.pessoa)` da linha 329 e `\|\| guardada?.pessoa === secao.dataset.resolverPessoa` da linha 629 | A-R2 |
+| Ignorar coletivo | `if (coletivo \|\| guardada?.pessoa === secao.dataset.resolverPessoa)` → `if (guardada?.pessoa === secao.dataset.resolverPessoa)` | A-R3 |
+| Invalidar por saída local | `linha.remove();` → `linha.remove(); descartarGuardada();` | A-R1 |
+| Contar idade pela entrega | `guardada = {...pedido, html};` → `guardada = {...pedido, inicio: Date.now(), html};` | A-R6 |
+| Buscar indefinidamente | Retirar `\|\| tentativas >= 3` da linha 329 | A-R6 |
+| Ignorar fechamento | Retirar o ouvinte `drawer:fechou` da linha 346 | A-R4 |
+| Instalação incompleta | `if (window.htmx)` → `if (window.htmx && htmlPronto === undefined)` em `_drawer_generico.html:40` | A-R8 |
+
+A-R2 usa um mutante composto porque a proteção individual foi implementada tanto na autorização da busca quanto na conclusão da gravação. A morte do mutante isolado da conclusão permanece [nao verificado].
+
+### Contagem do diff
+
+| Produto | Postas + tiradas |
+|---|---:|
+| `_js_resolver.html` | 56 + 6 |
+| `_drawer_generico.html` | 4 + 4 |
+| **Total** | **70/70** |
+
+| Testes | Postas + tiradas | [nao verificado]
+|---|---:|
+| `test_smoke_resolver_proxima_guardada.py` | 173 + 0 |
+| `test_smoke_resolver.py` | 2 + 1 |
+| `test_smoke_resolver_lista.py` | 2 + 1 |
+| `test_smoke_resolver_portas.py` | 1 + 0 |
+| **Total** | **180/180** |
+
+Conferências estáticas de AST dos arquivos Python e `git diff --check` realizadas. REDs executados, mutantes, navegador, JavaScript, suíte inteira, bateria, desempenho em produção e APROVA-DIFF [nao verificado]. [nao verificado]
+
+Perguntas de lei: 0.
+
+LEI-AKITA: origem=abertura da Resolver, testemunha=GET pessoa e contados da linha, RED=A-R1 a A-R8, quem-mais-le=componente comum e ouvintes da Resolver, juizes novos=0, padrao=Single Source of Truth
 
 ## 29/12 14:36 · sessao a0919690686e · ESCOPO-POR-BASE · construtor · origem=Code
 
@@ -877,21 +1045,4 @@ Diff entregue na cópia. D-1 aplicado, com todas as assertions preservadas. [Arq
 
 Execução do RED, suíte e selo [nao verificado], conforme D-2. [nao verificado]
 
-## 29/12 12:39 · sessao 34bd76a446d4 · - · - · origem=Ronald (tmux)
-
-- L-126 manda Codex construir em cópia. Após a segunda reprovação pelo opus final, passa a obra ao construtor opus com postmortem. Não responde à recusa anterior à construção, sem diff. `app/docs/LEIS.md:149`.
-- CODEX-NO-FIM manda a construção esperar quando acaba a cota e proíbe o opus construir o que cabe ao Codex. Não responde à recusa de conteúdo. `app/docs/CORTES.md:1790-1794`.
-- CODEX-VOLTOU trata a recusa por limite e encerra as dispensas anteriores. `app/docs/CORTES.md:2154-2155`.
-- A sessão recebeu autorização excepcional para construir uma volta em cópia durante a falta de cota, mediante suspensão expressa das regras. Essa autorização tinha prazo e obra determinados. `app/docs/CORTES.md:1819-1826`.
-- O corte dos arquivos autoriza a obra, mas não designa construtor substituto. `app/docs/CORTES.md:3710`.
-- A cláusula pétrea ampliou a competência do Codex, sem instituir substituto para `app/` comum. `app/docs/CORTES.md:944-945`, `app/docs/BACKLOG.md:3040`.
-
-## 29/12 12:39 · sessao d254acdbaa29 · - · - · origem=Ronald (tmux)
-
-- Em 26/11, DIA-DA-BATIDA F4e teve construtor recusado pelo filtro de conteúdo do provedor. Anunciou-se transferência ao Opus, mas o Codex entregou a segunda volta. O Opus ficou com `models.py`, reservado pela regra de então. app/docs/RELATO.md:17606, app/docs/RELATO-ARQUIVO.md:55956,55986.
-- Em 29/11, até `models.py` voltou ao Codex após mudança da regra. app/docs/RELATO-ARQUIVO.md:57985.
-- Em 04/12, a recusa do verificador E4C-F8 deixou a revisão ao Opus final. app/docs/RELATO.md:24352.
-- Em 14/12, outro filtro de conteúdo levou ACORDA-NA-PORTA-USO ao Opus verificador pelo CODEX 5(d). app/docs/RELATO.md:11881-11882.
-- A construção pela sessão em 24/12 exigiu corte específico e temporário por cota, expirado em 26/12. app/docs/CORTES.md:1819-1825.
-
-_8426 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8428 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
