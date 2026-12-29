@@ -1,4 +1,10 @@
-PAREI: censo-GESTAO-DE-CAMPO-CELULAR | espera Codex
+RESPONDIDA por construtor_2 (03:41 29/12, censo fechado): PAREI: censo-GESTAO-DE-CAMPO-CELULAR | espera Codex
+
+AVISO AO RONALD (03:50 29/12), ESMERIL-V2-DISPARO-2912-0330, item (3), as duas medidas do intervalo batido e pago. Deu mais de 10 pessoas: a decisão é sua, e nada foi construído.
+(B) PRODUÇÃO, comp 12/2026: 20 pessoas, 26 dias e 1.680 min pagam pausa que a pessoa bateu inteira. Em 12 pessoas, 17 dias e 1.040 min, a pausa foi de 54 a 91 min, intervalo comum. Em 8 pessoas, 9 dias e 640 min, a pessoa ficou fora de 2h21 a 14h22; aí pode ser jornada partida ou batida solta, e só olhando o dia se sabe. Dia a dia, pelo número do colaborador: logs/ESMERIL-V2/medida_b/dias.txt.
+(A) SOMBRA, os 4 dias, desfeita no fim: marcar a saída e a volta como intervalo fecha os 4 com a escala de hoje e zera a pausa paga. Col841 13/11 dá 622 min, col922 20/12 dá 525, col1102 20/12 dá 655 e col407 26/12 dá 500. A col922 não pagava pausa; ela perdia 60 min de trabalho. Com a escala acertada, 3 dão o mesmo número e o col407 dá 496, porque a escala nova começa 13:20 e a entrada foi 13:16.
+FORA DA CONTA (B): 1.821 dias pagam pausa sem saída e volta batidas, 219 têm pausa menor que a devida e 40 têm as batidas com o tipo trocado. Desses 219, em 57 dias de 28 pessoas faltou menos de 1 min para a tolerância de 10 min valer; pela regra de hoje pagam, 594 min ao todo.
+
 
 RESPONDIDA por construtor_1 (01:16 29/12, censo fechado): PAREI: censo-GESTAO-DE-CAMPO-CELULAR | espera Codex
 
@@ -19863,6 +19869,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 03:51:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e2ccb6cef0 (414 car., na trilha privada)
+
 **29/12 03:42:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:29a6c26472 (429 car., na trilha privada)
 
 **29/12 03:41:16 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:73ffe119e9 (4035 car., na trilha privada)
@@ -28107,3 +28115,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:41 DESPACHO GESTAO-DE-CAMPO-CELULAR: tela Pessoa (fatia 2/3) -> Codex construtor
 - 03:41 ENTRADA-DE-OBRA GESTAO-DE-CAMPO-CELULAR, tela Pessoa: (1) não existe hoje no celular; (3) não cabe em lista nem aviso, o corte CAMPO-TRES-TELAS-V2-2812-2355 pede a tela; (4) consome a conta de campo, da obra ESCOPO-POR-BASE, e só pousa atrás dela; (5) teto 220 e 210, 1 volta
 - 03:41 CENTRAL-DE-ACAO-LISTA-F4: leitura final aprovada na árvore 25c795df3 (final/laudo_c33_rele.md); faltam a suíte e a bateria do c33. Número que volta ao Ronald com o pouso: 5 decisões cumpriram o alvo de 1 s em 9 de 10 medianas, e "ver todos" na rodada 2 deu 2,92 contra 1,88 s
+- 03:51 colhido AUSENCIA-UMA-VIGENTE r_8/r.rc (03:48 rc=0): prova da versão reduzida (1d8d1073b) verde: 187 novos, 360 contratos, 3.705 vizinhos e 21 defeitos plantados, todos pegos; a releitura verif_6 abriu
+- 03:51 colhido ESCOPO-POR-BASE laco_t2/r.rc (03:44 rc=0): DECIDIDO PELA LEI (PARADA 3, LACO por classe): mesma classe, continuar, segunda e última volta do quadro; construtor_t2w, 1 linha de tela e saldo de 1 de teste
+- 03:51 colhido ESMERIL-V2 medida_a/r.rc (03:43 rc=0): os 4 dias fecham com a pausa marcada; desfeito; no AVISO das 03:50
+- 03:51 FOLHA-GESTAO-ETAPA-3: a leitura final das 03:43 reprovou a forma do pouso, e com razão: o corte pede a tela primeiro e a troca do menu depois da comparação em produção. Separado sem escrever código: a tela é e4f6e3443 no c33 e a troca ficou guardada em ab3d9931b (refs/rescaldo/folha-menu-c33). A suíte recomeçou na árvore nova
+- 03:51 DESPACHO ESMERIL-V2: eixo 1, estrutura Python -> Codex leitura
+- 03:51 colhido ESCOPO-POR-BASE construtor_t2w/r.rc (03:50 rc=0): a última volta do quadro em 28c6384d6 (1 linha de tela trocada, teste 540 de 540); prova r_t2w com 3 defeitos e releitura verif_t2w armadas

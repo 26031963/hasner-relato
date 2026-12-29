@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 03:44** · publicado em **29/12/2026 03:46** (UTC-3)
+> Ultima resposta processada: **29/12/2026 03:50** · publicado em **29/12/2026 03:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 03:50 · sessao 8089366d4724 · ESCOPO-POR-BASE · construtor · origem=Code
+
+RESUMO: achado | produto 0, teste +1 | proximo: Code certificar R1 | onde: app/static/js/contas-setores.js:2
+
+**Cura:** a detecção inclui todos os formulários POST e o bloqueio exige `data-confirmar`. O filtro GET fica fora. `app/static/js/contas-setores.js:2-5`
+
+**R1:** verifica gravação em curso, ausência de confirmação, aviso e novo envio após o assentamento. A sequência esperada ganha `pracas`. `app/core/tests/test_smoke_contas_setores.py:331-339,459`
+
+**Mutante:** trocar exclusivamente `form[hx-post]` por `form[data-confirmar]` na linha 2 do JS. A queda esperada é «Confirmação durante a gravação de praças», na linha 333 do smoke. [nao verificado]
+
+Diff e sintaxe Python conferidos. Nenhuma asserção removida. Suíte, RED e mutante aguardam execução pelo Code. [nao verificado] [nao verificado]
 
 ## 29/12 03:44 · sessao d33de596f802 · ESCOPO-POR-BASE · leitura · origem=Code
 
@@ -698,50 +710,4 @@ RESUMO: classe mesma | sobe reduzida | pergunta de lei 0 | onde: CLAUDE.md:230
 
 A redução segue para leitura final. Se os bloqueios obrigatórios permanecerem, encerra-se pelo teto consumido. `CLAUDE.md:166-170,277-283`.
 
-## 29/12 02:58 · sessao 1aa5c03ae597 · AUSENCIA-UMA-VIGENTE · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 5 | commit fbbc2f3fdefd17657cfcdf9adc2308a5a3356103 | proximo: decisão do corte sobre os bloqueios da volta | onde: app/relatorios/cartao_pela_celula.py:444
-
-### Bloqueios
-
-**B1 — Cartão livre perde a multiplicidade. Mesma classe do B1 anterior.**
-
-- Reprodução pela porta de produção: lançar falta de 09 a 11/12 e materializar outra falta em 11/12 pela resposta `FALTA_DIA`. Essa porta admite sobreposição quando as datas iniciais diferem. app/ponto/views.py:2583, app/chamados/services/materializacao.py:1176, app/ponto/services/ausencia.py:607
-- O TXT conta quatro parcelas descontáveis. O cartão livre conta três, pois converte as datas em `set`, inclusive para quem nunca teve abono. app/folha/export.py:228, app/folha/export.py:265, app/relatorios/cartao_pela_celula.py:444
-- RED: estender F6 para exigir quatro parcelas no cartão, em igualdade com o TXT. app/folha/tests/test_falta_coberta_por_abono.py:168
-
-**B2 — A palavra do dia ainda pode omitir desconto. Mesma classe do B2 anterior.**
-
-- Na reprodução acima, abonar integralmente 10/12. A folha desconta 480 minutos em 09/12 e 960 em 11/12, numa jornada diária de 480 minutos. A palavra de 11/12 informa somente 8h, relativas ao registro vencedor. app/folha/export.py:200, app/ponto/services/dia_decidido.py:485
-- Também é possível lançar falta e depois declaração abonadora de 60 minutos. A falta continua descontando, mas a palavra apresenta somente a declaração. A porta admite esse lançamento. app/ponto/precedencia.py:136, app/ponto/turnos.py:2678, app/ponto/services/dia_decidido.py:543
-- RED: estender F3 com a segunda falta e F4 com a conferência da palavra do dia parcialmente abonado. app/folha/tests/test_falta_coberta_por_abono.py:110,123
-
-**B3 — A exceção por empresa depende de preenchimento externo. Mesma classe do B3 anterior.**
-
-- Gerar o TXT de dezembro de uma empresa antes do pouso, deixando outra aberta. Neste commit, ambas recebem o horizonte 12/2026, pois o dicionário de exceções está vazio. app/folha/views.py:362, app/folha/export.py:126
-- Quem declara a entrega é `competencia_entregue`, pela existência de TXT vigente e não revogado. O horizonte não consulta esse juiz. app/folha/export.py:720,135
-- Empresa que entregar depois do pouso permanece na regra nova, corretamente. A distinção depende de preencher as exceções das empresas entregues anteriormente e conservá-las. Empresas efetivamente entregues antes do pouso [nao verificado]. [nao verificado]
-- RED: estender F5 com entrega anterior ao pouso e duas empresas, sem injetar manualmente o horizonte que se pretende provar. app/folha/tests/test_falta_coberta_por_abono.py:139
-
-### Conferência da volta
-
-| Caso | Resultado |
-|---|---|
-| Dia único e período livre sem falta aprovada | Correção presente. app/relatorios/cartao_pela_celula.py:440 |
-| Recorte atravessando competências | Preserva os furos históricos do motor e aplica a regra nova aos dias alcançados. app/relatorios/cartao_pela_celula.py:443 |
-| Mês da competência e somente abono | Fonte financeira comum. app/folha/tests/test_falta_coberta_por_abono.py:71 |
-| Período terminando hoje | A porta do cartão avulso recusa a emissão. app/relatorios/views.py:1154, app/relatorios/services.py:42 |
-| Rateio de uma falta com abono intermediário | Corrigido para o registro isolado. app/folha/tests/test_falta_coberta_por_abono.py:110 |
-| DSR, férias, precedência e demais efeitos | Sem regressão financeira identificada pela leitura. app/folha/export.py:158,176, app/folha/tests/test_falta_coberta_por_abono.py:123,193,235 |
-
-### Fila — 5 itens
-
-1. **Construtor:** completar as provas de atestado integral, férias sobre falta e rateio fracionário na palavra. app/ponto/services/dia_decidido.py:162, app/folha/tests/test_falta_coberta_por_abono.py:123
-2. **Inteligência:** conferir alertas anteriormente emitidos e abrangência do ranking. app/inteligencia/management/commands/gerar_alertas.py:22, app/inteligencia/views.py:16
-3. **Desempenho:** a volta introduziu consultas por dia histórico de `so_motor`, chamando o previsto sem alimentação de escala ou célula. O horizonte por empresa é calculado em memória. Custo de frota [nao verificado]. app/relatorios/cartao_pela_celula.py:447, app/escala/utils.py:2448, app/folha/export.py:135
-4. **Resolver/DP:** concordância da gaveta após relavratura [nao verificado]. app/chamados/services/resolver.py:356
-5. **Sessão:** conferir novamente a sonda, registrar o caso excluído de atestado e preparar relavratura seletiva com reversão. Execução [nao verificado].
-
-A medida de produção posterior e a ausência de alterações fora da lista da sonda permanecem [nao verificado]. A leitura foi exclusivamente estática. Os três bloqueios pertencem às classes já apontadas antes da volta.
-
-_8249 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8250 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
