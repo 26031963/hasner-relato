@@ -1,7 +1,515 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 17:16** · publicado em **29/12/2026 17:17** (UTC-3)
+> Ultima resposta processada: **29/12/2026 17:20** · publicado em **29/12/2026 17:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 17:20 · sessao fc597377c512 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
+
+RESUMO: achado | proximo: medir quatro rajadas ADAD | onde: app/folha/export.py:668
+
+**A demora já observada foi de 1,344 s na mediana.** A parcela devida à trava de Empresa permanece [nao verificado]. (x_2_medida_iso2.txt:7)
+
+- Duas rodadas por variante, alternadas em `ADAD`, permitem verificar se a contribuição da trava se repete nos dois pares. É o mínimo para este diagnóstico. [nao verificado]
+- A preparação anterior levou 525,5 s. Para respeitar o teto, proponho limitar o dreno inicial, fazer as quatro cópias em paralelo e limitar os disparos da rajada aos primeiros 40 s, preservando sua ordem e proporções. Isso altera as condições temporais do ensaio anterior. A duração resultante precisa ser medida. (x_2_medida_iso2.txt:2) [nao verificado]
+- A sonda estima os segundos de espera por amostras a cada 50 ms, seguindo a fila de travas até o detentor. O veredito calcula a diferença das medianas e quanto dessa diferença desaparece ao descontar a espera atribuída a Empresa–consumidor de cada batida. [nao verificado]
+- A fotografia reduzida de `furo_apurado` permite publicar eventuais divergências entre as rodadas curtas. A existência de duas datas distintas na divergência anterior permanece [nao verificado]. (app/ponto/models.py:374)
+
+**Diff proposto.** Conferi a sintaxe das novas funções em memória. A aplicação do patch e a execução no banco de ensaio permanecem [nao verificado].
+
+```diff
+--- a/roteiro.py
++++ b/roteiro.py
+@@ -17,7 +17,7 @@
+ TETO = int(os.environ.get("PILHA_TETO", "2400"))
+-PRAZO_PREPARO = 900
+-JANELA_CANARIO = 166
+-PRAZO_PARADA_CRON = 150
+-JANELA = int(os.environ.get("PILHA_JANELA", "240"))
+-RODADAS = "ADDA"
++PRAZO_PREPARO = 140
++JANELA_CANARIO = 166
++PRAZO_PARADA_CRON = 8
++JANELA = int(os.environ.get("PILHA_JANELA", "60"))
++RODADAS = "ADAD"
+ REDE = "pilha_ensaio"
+@@ -50,3 +50,101 @@
++def travas_agora(db, pids):
++    t0 = time.monotonic()
++    with db.cursor() as c:
++        c.execute(r"""
++            WITH l AS MATERIALIZED (
++                SELECT *, ROW(locktype, database, relation, page, tuple,
++                    virtualxid, transactionid, classid, objid, objsubid)::text AS tag
++                FROM pg_locks
++            )
++            SELECT a.pid, w.locktype, w.tag,
++                   CASE
++                     WHEN w.relation IS NOT NULL THEN coalesce(b.relname, r.relname)
++                     WHEN w.locktype = 'transactionid'
++                       AND a.query ~* '\mFOR\s+(NO\s+KEY\s+UPDATE|UPDATE|SHARE|KEY\s+SHARE)\M'
++                       AND a.query !~* '\m(JOIN|UNION|INTERSECT|EXCEPT)\M'
++                     THEN substring(lower(a.query) FROM '\mfrom\s+"?([a-z_][a-z0-9_]*)')
++                     WHEN w.locktype = 'transactionid'
++                       AND a.query ~* '^\s*(UPDATE|DELETE\s+FROM)\s+"?escala_eventocelula\M'
++                     THEN 'escala_eventocelula'
++                   END,
++                   pg_blocking_pids(a.pid),
++                   ARRAY(SELECT g.pid FROM l g
++                         WHERE g.granted AND g.tag = w.tag)
++              FROM pg_stat_activity a
++              LEFT JOIN l w ON w.pid = a.pid AND NOT w.granted
++              LEFT JOIN pg_class r ON r.oid = w.relation
++              LEFT JOIN pg_index i ON i.indexrelid = r.oid
++              LEFT JOIN pg_class b ON b.oid = i.indrelid
++             WHERE a.datname = current_database() AND a.wait_event_type = 'Lock'
++        """)
++        linhas = c.fetchall()
++    instante = (t0 + time.monotonic()) / 2
++    espera = {pid: (tipo, tag, rel, donos, set(titulares))
++              for pid, tipo, tag, rel, donos, titulares in linhas}
++
++    def raizes(pid, vistos):
++        if pid in vistos or pid not in espera:
++            return {None}
++        tipo, tag, rel, donos, titulares = espera[pid]
++        if not donos or tag is None:
++            return {None}
++        saida = set()
++        for dono in donos:
++            outra = espera.get(dono)
++            if dono in titulares:
++                # A fila de tuple locks pode estar atras de quem espera o XID
++                # do verdadeiro dono da linha. Nao seguir a espera do dono de XID.
++                if tipo == "tuple" and outra and outra[0] == "transactionid":
++                    saida.update(raizes(dono, vistos | {pid}))
++                else:
++                    saida.add(dono)
++            elif outra and outra[1] == tag:
++                saida.update(raizes(dono, vistos | {pid}))
++            else:
++                saida.add(None)
++        return saida
++
++    tabelas = {"colaboradores_empresa": "empresa",
++               "colaboradores_colaborador": "colaborador",
++               "escala_eventocelula": "evento"}
++    estados = {}
++    for pid, (_, _, rel, _, _) in espera.items():
++        if pids.get(pid) != "batida":
++            continue
++        donos = raizes(pid, set())
++        papeis = {pids.get(dono) for dono in donos}
++        incerto = rel is None or None in papeis or len(papeis) != 1
++        papel = next(iter(papeis)) if len(papeis) == 1 else None
++        quem = {"cron": "consumidor", "batida": "outra_batida"}.get(papel, "outro")
++        estados[pid] = (quem, tabelas.get(rel, "outra"), incerto)
++    return instante, estados
++
++
++def tempo_travas(r, amostras):
++    duracoes = Counter()
++    cobertura = incerto = 0.0
++    for i in range(1, len(amostras) - 1):
++        t, estados = amostras[i]
++        if not r["inicio"] <= t <= r["fim"]:
++            continue
++        a = (amostras[i - 1][0] + t) / 2
++        b = (t + amostras[i + 1][0]) / 2
++        dt = max(0, min(b, r["fim"]) - max(a, r["inicio"]))
++        cobertura += dt
++        estado = estados.get(r["pid"])
++        if estado:
++            quem, tabela, duvida = estado
++            duracoes[quem, tabela] += dt
++            incerto += dt * duvida
++    return {
++        "total_s": r["segundos"], "trava_s": sum(duracoes.values()),
++        "empresa_consumidor_s": duracoes["consumidor", "empresa"],
++        "incerto_s": incerto, "cobertura_s": cobertura,
++        "travas": [{"quem": q, "tabela": t, "s": s}
++                   for (q, t), s in sorted(duracoes.items())],
++    }
++
++
+ def worker(jeito, banco, oid, cluster, dia, endereco):
+     # app/config/settings/sombra.py:29,47-65
+     import logging
+@@ -153,3 +251,4 @@
+         with mutex:
+             pids[pid] = papel
++        local.pid = pid
+         return db
+@@ -227,4 +326,4 @@
+-            # O consumidor adia alguns eventos e eles ficam na fila, como na producao: passa ate parar de baixar.
+-            while len(passadas) < 8:
+-                n = reconciliador.eventos_pendentes().count()
+-                r = reconciliador.consumir_eventos_celula(limite=max(100, n))
++            # Uma passada curta: o estoque restante e comum aos quatro clones.
++            while len(passadas) < 1:
++                n = reconciliador.eventos_pendentes().count()
++                r = reconciliador.consumir_eventos_celula(limite=20, prazo_s=10)
+@@ -263,2 +362,4 @@
+     n = len(lote)
+-    exigir(n > 0, "fotografia sem rajada elegivel")
++    exigir(n == 29, "rajada diferente de 29")
++    extensao = (lote[-1].criado_em - ini).total_seconds()
++    escala_tempo = min(1.0, 40 / max(extensao, 1))
+@@ -495,2 +596,3 @@
+                             segundos=fim_porta - inicio,
++                            inicio=inicio, fim=fim_porta, pid=local.pid,
+                             consultas=local.consultas,
+@@ -790,3 +892,4 @@
++    amostras_trava = []
+     try:
+         for t in threads:
+             t.start()
+@@ -807,2 +910,3 @@
+         proxima_sonda = inicio_monotono
+         proximo_evento = inicio_monotono
++        proxima_trava = time.monotonic()
+@@ -818,3 +922,3 @@
+-                    + (b.criado_em - ini).total_seconds()
++                    + (b.criado_em - ini).total_seconds() * escala_tempo
+                 )
+                 if agora < previsto:
+@@ -831,3 +935,7 @@
+-            if agora >= proximo_evento:
++            if jeito in ("A", "D") and agora >= proxima_trava:
++                amostras_trava.append(travas_agora(db, pids))
++                proxima_trava = agora + .05
++
++            if jeito == "B" and agora >= proximo_evento:
+                 observar_eventos()
+                 proximo_evento = agora + 1
+@@ -849,5 +957,4 @@
+-                if fila_viva() == 0:
+-                    if jeito != "B":
+-                        break
+-
++                if jeito in ("A", "D") and not threads[-1].is_alive():
++                    break
++                if jeito == "B" and fila_viva() == 0:
+                     novas_ids = [r["pk"] for r in respostas if "pk" in r]
+@@ -867,3 +974,6 @@
+-        observar_eventos()
++        if jeito == "B":
++            observar_eventos()
++        else:
++            amostras_trava.append(travas_agora(db, pids))
+     except Exception:
+         errar("instrumento")
+@@ -876,2 +986,2 @@
+-        ate_batidas = time.monotonic() + 60
++        ate_batidas = time.monotonic() + PRAZO_PARADA_CRON
+         for t in threads[:-1]:
+@@ -898,3 +1008,53 @@
+     exigir(not vivas, "threads residuais batidas=%d cron=%d" % (vivas_batidas, vivas - vivas_batidas))
++    if jeito in ("A", "D"):
++        verificar_sessoes(db)
++        por_original = {r["original"]: r for r in respostas}
++        amostras = []
++        for ordem, batida in enumerate(lote, 1):
++            r = por_original.get(batida.pk, {})
++            item = {"batida": ordem, "erro": r.get("erro")}
++            if "inicio" in r:
++                item.update(tempo_travas(r, amostras_trava))
++                if r["fim"] > limite or r["segundos"] - item["cobertura_s"] > .25:
++                    errar("coleta_incompleta")
++            else:
++                item.update(total_s=None, trava_s=None, travas=[])
++            if "pk" not in r:
++                errar("batida_faltante")
++            elif r["atraso_disparo"] > 1:
++                errar("perfil_atrasado")
++            item["resposta"] = r.get("resposta")
++            amostras.append(item)
++
++        lacuna = max((b[0] - a[0] for a, b in zip(amostras_trava, amostras_trava[1:])),
++                     default=JANELA)
++        if lacuna > .25:
++            errar("lacuna_sonda")
++        if cron["disparos"] != 1 or cron["falhas"]:
++            errar("cron_incompleto")
++
++        # A mesma fotografia, restrita ao campo solicitado; aliases estaveis.
++        pessoas = {cid: f"col{i:02d}" for i, cid in
++                   enumerate(sorted({b.colaborador_id for b in lote}), 1)}
++        furo = {}
++        for cid, mes, ano, data, tipo, versao, valor in DiaPago.objects.filter(
++            colaborador_id__in=pessoas
++        ).values_list("colaborador_id", "mes", "ano", "data", "tipo", "versao", "furo_apurado"):
++            chave = json.dumps([pessoas[cid], mes, ano, data, tipo, versao], default=str)
++            exigir(chave not in furo, "dia duplicado")
++            furo[chave] = valor
++
++        dado = {
++            "jeito": jeito, "universo": n, "identidade": identidade,
++            "amostras": amostras, "furo": furo, "escala_tempo": escala_tempo,
++            "lacuna_s": lacuna, "pendentes_iniciais": pendentes_iniciais,
++            "resposta_s": estatistica([a["total_s"] for a in amostras
++                                      if a["total_s"] is not None]),
++            "erros": sum(erros.values()), "tipos_erro": dict(erros),
++        }
++        db.close()
++        print("RESULTADO " + json.dumps(dado), flush=True)
++        return
++
+     observar_eventos()
+     verificar_sessoes(db)
+@@ -1340,4 +1500,72 @@
+-def host(raiz_viva, copia, dia):
+-    import fcntl
++def resumir_pilha(rodadas):
++    referencia = rodadas[0] if rodadas and rodadas[0]["jeito"] == "A" else None
++    for r in rodadas:
++        print("SONDA " + json.dumps({
++            k: r[k] for k in ("rodada", "jeito", "lacuna_s",
++                              "escala_tempo", "pendentes_iniciais")
++        }), flush=True)
++        for a in r["amostras"]:
++            print("BATIDA " + json.dumps({
++                "rodada": r["rodada"], "jeito": r["jeito"],
++                **{k: v for k, v in a.items() if k != "resposta"},
++            }), flush=True)
++        if referencia and r["identidade"] == referencia["identidade"]:
++            antes, depois = referencia["furo"], r["furo"]
++            for chave in sorted(antes.keys() | depois.keys()):
++                v0, v1 = antes.get(chave, "ausente"), depois.get(chave, "ausente")
++                if v0 != v1:
++                    pessoa, mes, ano, data, tipo, versao = json.loads(chave)
++                    print("FURO " + json.dumps({
++                        "pessoa": pessoa, "mes": mes, "ano": ano, "data": data,
++                        "tipo": tipo, "versao": versao, "rodada_ref": referencia["rodada"],
++                        "rodada": r["rodada"], "antes": v0, "depois": v1,
++                    }), flush=True)
++
++    if ("".join(r["jeito"] for r in rodadas) != RODADAS
++        or len({r["identidade"] for r in rodadas}) != 1
++        or len({r["pendentes_iniciais"] for r in rodadas}) != 1
++        or any(r["erros"] or len(r["amostras"]) != 29 for r in rodadas)
++        or any([a["resposta"] for a in r["amostras"]] !=
++               [a["resposta"] for a in referencia["amostras"]] for r in rodadas)):
++        return 1, {"situacao": "inconclusivo", "delta_s": None, "explicada_s": None}
++
++    def medida(aa, dd):
++        a = [b for r in aa for b in r["amostras"]]
++        d = [b for r in dd for b in r["amostras"]]
++        def medianas(bs):
++            return tuple(statistics.median(v) for v in (
++                [b["total_s"] for b in bs],
++                [b["empresa_consumidor_s"] for b in bs],
++                [b["total_s"] - b["empresa_consumidor_s"] for b in bs],
++                [b["total_s"] - b["empresa_consumidor_s"] - b["incerto_s"] for b in bs],
++            ))
++        ta, wa, sa, ia = medianas(a)
++        td, wd, sd, id_ = medianas(d)
++        delta = td - ta
++        explicada = delta - (sd - sa)
++        return {"delta_s": round(delta, 3), "explicada_s": round(explicada, 3),
++                "delta_p50_trava_s": round(wd - wa, 3),
++                "percentual": round(100 * explicada / delta, 1) if delta > 0 else None,
++                "faixa_incerta_s": [round(delta - (sd - ia), 3),
++                                   round(delta - (id_ - sa), 3)]}
++
++    pares = [medida([a], [d]) for a, d in zip(rodadas[::2], rodadas[1::2])]
++    total = medida(rodadas[::2], rodadas[1::2])
++    if all(p["delta_s"] > 0 and p["faixa_incerta_s"][0] > 0 for p in pares):
++        situacao = "contribui"
++    elif all(p["delta_s"] > 0 and p["faixa_incerta_s"][1] <= 0 for p in pares):
++        situacao = "sem_contribuicao"
++    elif all(p["delta_s"] <= 0 for p in pares):
++        situacao = "sem_aumento"
++    else:
++        situacao = "inconclusivo"
++    return int(situacao == "inconclusivo"), {
++        **total, "situacao": situacao, "pares": pares,
++    }
++
++
++def host(raiz_viva, copia, dia):
++    import fcntl
++    from concurrent.futures import ThreadPoolExecutor
+ 
+     inicio = time.monotonic()
+@@ -1360,3 +1588,4 @@
+     bancos = set()
+     runners = set()
+     rodadas = []
++    clones = {}
+@@ -1370,3 +1599,3 @@
+     def prazo(maximo, limpeza=False):
+-        reserva = 0 if limpeza else 60
++        reserva = 0 if limpeza else 120
+         restante = fim - time.monotonic() - reserva
+@@ -1470,3 +1699,4 @@
+         exigir(arvore_a != arvore_b, "arvores iguais")
+-        exigir(RODADAS == "ADDA" and LIMITE == 0, "medida incompleta")  # diagnostico: nunca certifica, sai rc=1 por faltar B
++        exigir(RODADAS == "ADAD" and LIMITE == 0 and JANELA == 60 and TETO <= 600,
++               "medida incompleta")
+         for arvore, hash_esperado in (
+@@ -1525,2 +1755,2 @@
+         livre = int(df.splitlines()[-1].split()[3]) * 1024
+-        exigir(livre >= 3 * tamanho, "espaco insuficiente para ensaio")
++        exigir(livre >= (1 + len(RODADAS)) * tamanho, "espaco insuficiente para ensaio")
+@@ -1555,3 +1785,3 @@
+                 if not preparo:
+-                    rodada["criacao_s"] = criar(banco, base)
++                    rodada["criacao_s"] = clones[banco]
+                 banco_oid = oid(banco)
+@@ -1594,3 +1824,3 @@
+-                    timeout=prazo(PRAZO_PREPARO if preparo else 900),
++                    timeout=prazo(PRAZO_PREPARO if preparo else JANELA + 22),
+                 )
+                 linhas = [
+@@ -1605,2 +1835,2 @@
+                     ult = (p.stderr.strip().splitlines() or [""])[-1]
+-                    rodada["onde"].append(ult[:120] if ult.startswith("RuntimeError") else ult.split(":")[0][:60])
++                    rodada["onde"].append(ult.split(":")[0][:60])
+@@ -1616,2 +1846,3 @@
+-                    exigir(dado["universo"] == universo, "universo mudou")
++                    exigir(dado["universo"] == universo == 29, "universo mudou")
++                    dado["rodada"] = numero
+                     rodadas.append(dado)
+@@ -1642,2 +1873,4 @@
+                     "medida_cpu": rodada.get("medida_cpu"), "resposta_s": rodada.get("resposta_s"),
++                    "pendentes_iniciais": rodada.get("pendentes_iniciais"),
++                    "parou_de_baixar": rodada.get("parou_de_baixar"),
+                     "falha": rodada.get("falha"), "motivo": rodada.get("motivo"), "onde": rodada.get("onde"),
+@@ -1650,11 +1883,18 @@
+             exigir(not runners, "runner residual")
+-            exigir(bancos == {base}, "lateral residual")
+-            exigir(not canario or not erros, "canario com erro")
+-            exigir(preparo or "falha" not in rodada, "rodada caiu, as seguintes nao rodam")
+-            if preparo:
+-                exigir(rodada.get("erros") == 0
+-                       and rodada.get("parou_de_baixar") is True
+-                       and "falha" not in rodada and "limpeza_falhou" not in rodada,
+-                       "preparo falhou")
+-                exigir(sessoes(base) == 0, "base ocupada")
+-                pg(f'ALTER DATABASE "{base}" ALLOW_CONNECTIONS false')
++            futuros = {f"{PREFIXO}{token}_r{i:02d}"
++                       for i in range(numero + 1, len(RODADAS) + 1)} if not preparo else set()
++            exigir(bancos == {base} | futuros, "lateral residual")
++            exigir(not canario or not erros, "canario com erro")
++            exigir(preparo or "falha" not in rodada, "rodada caiu, as seguintes nao rodam")
++            if preparo:
++                exigir(rodada.get("erros") == 0
++                       and bool(rodada.get("passadas"))
++                       and not any(p[3] for p in rodada["passadas"])
++                       and "falha" not in rodada and "limpeza_falhou" not in rodada,
++                       "preparo falhou")
++                exigir(sessoes(base) == 0, "base ocupada")
++                pg(f'ALTER DATABASE "{base}" ALLOW_CONNECTIONS false')
++                nomes = [f"{PREFIXO}{token}_r{i:02d}" for i in range(1, len(RODADAS) + 1)]
++                with ThreadPoolExecutor(max_workers=4) as pool:
++                    clones = dict(zip(nomes, pool.map(lambda nome: criar(nome, base), nomes)))
++                print("CLONES_S " + json.dumps(list(clones.values())), flush=True)
+@@ -1713,3 +1953,4 @@
+-        erros += resumir_medida(rodadas)
++        erro_medida, veredito = resumir_pilha(rodadas)
++        erros += erro_medida
+ 
+         try:
+@@ -1741,2 +1982,3 @@
+             f"CONCLUIU universo={universo} rodadas={len(rodadas)} "
+-            f"residuo={residuo} erros={erros}", flush=True
++            f"residuo={residuo} erros={erros} VEREDITO "
++            + json.dumps(veredito), flush=True
+```
+
+**Comando em x_3**
+
+`PILHA_TETO=600 PILHA_JANELA=60 PILHA_ARVORE_A=/home/ronald/wt-c39g-2912 PILHA_ARVORE_B=/home/ronald/wt-c40e-2912 python3 -B "$P/roteiro.py" "$PWD" /home/ronald/wt-c40e-2912 $(cat "$P/dia.txt") > "$P/saida.txt" 2>&1 </dev/null; r=$?`
+
+O objetivo é obter 116 linhas `BATIDA`, as divergências `FURO` que reaparecerem e uma linha final `VER
+
+[truncado em 20000 de 20147 caracteres]
+
+## 29/12 17:18 · sessao 72b8bb3bdea4 · CENTRAL-DE-ACAO-LISTA · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 3 | commit 82b3adecf5857141d7cd0e479eb62c36fa986150 | proximo: volta do construtor, suíte, bateria de selos e leitura final opus | onde: app/templates/chamados/partials/_js_resolver.html:615
+
+## 1. O que o aval pede
+
+- Prazo de 60 s desde o início da busca. Cumpre em condições normais de relógio. `app/templates/chamados/partials/_js_resolver.html:314-333`
+- Próxima pessoa da mesma lista e filtro. Cumpre. `app/templates/chamados/partials/_js_resolver.html:301-316`
+- Fotografia recebida do servidor. Descarta. `app/templates/chamados/partials/_js_resolver.html:179-180`
+- Marca da linha alterada. Rejeita no recebimento e no consumo. `app/templates/chamados/partials/_js_resolver.html:314-336,387`
+- Gravação individual. Descarta ao receber resultado certo ou incerto, com a ressalva do bloqueio abaixo. `app/templates/chamados/partials/_js_resolver.html:615-629`
+- Ato coletivo. Impede consumo durante o POST e descarta na conclusão certa ou incerta. `app/templates/chamados/partials/_js_resolver.html:387,608,629`
+- Fechamento. Descarta e cancela o temporizador. `app/templates/chamados/partials/_js_resolver.html:310-312,346`
+
+## 2. Pessoa certa
+
+- Resposta atrasada: identidade do pedido e da pessoa conferidas antes de guardar. `app/templates/chamados/partials/_js_resolver.html:336-342`
+- Troca de filtro e volta pelo navegador: descarte, aposentadoria e instalação da fotografia vigente. `app/templates/chamados/partials/_js_resolver.html:134,179-186,250-257`
+- Fechar, reabrir e clicar diretamente noutra linha: abertura numerada e descarte na mudança de pessoa. `app/templates/core/_drawer_generico.html:13-53,87-93` e `app/templates/chamados/partials/_js_resolver.html:353-358`
+- Avanços sucessivos: cada instalação procura somente a próxima pessoa. Formulários e calendário entram na instalação efetiva. `app/templates/chamados/partials/_js_resolver.html:387-398,734-741` e `app/templates/core/_drawer_generico.html:33-44`
+
+## 3. Diferença uma vez
+
+- A antecipação guarda HTML em memória. A instalação chama o mesmo atualizador de linha e pilulas da abertura normal, conferindo a marca original. `app/templates/chamados/partials/_js_resolver.html:336-373`
+- Guarda descartada: segue pelo GET normal, com o mesmo atualizador. A retirada local da linha conserva a antecipação válida. `app/templates/chamados/partials/_js_resolver.html:387-398,479-486`
+- A prova cobre contadores até o fim da lista e após ato coletivo. `app/core/tests/test_smoke_resolver_proxima_guardada.py:53-109`
+
+## 4. Gravação
+
+**BLOQUEIO 1 — POST incerto ainda capaz de gravar.**
+
+1. Abrir B, iniciar uma decisão de HE e voltar para A enquanto B aguarda a trava do servidor. `app/chamados/services/resolver_he.py:153-167` e `app/templates/chamados/partials/_js_resolver.html:353-358`
+2. O POST pode vencer o prazo no navegador enquanto a execução no servidor continua. `app/templates/chamados/partials/_js_resolver.html:574-576` e `app/gunicorn.conf.py:19-21`
+3. A conclusão incerta libera B, descarta a guarda anterior, relê e permite nova antecipação de B antes do commit atrasado. `app/templates/chamados/partials/_js_resolver.html:615-641`
+4. Se o commit ocorrer depois dessa antecipação, avançar para B pode consumir o caso anterior à gravação. A conferência da guarda desconhece esse POST ainda capaz de terminar. `app/templates/chamados/partials/_js_resolver.html:314-316,387-398`
+
+A ordem acima é possível pelo código. Sua ocorrência em produção é [nao verificado].
+
+- Gravação ordinária de A conserva B. Recusa certa conserva a guarda. `app/templates/chamados/partials/_js_resolver.html:623-629`
+- A porta continua conferindo pessoa, chamado, permissão, estado e minutos vistos. `app/chamados/views_resolver.py:485-539` e `app/chamados/services/resolver_he.py:150-167`
+
+## 5. Outras telas
+
+O argumento ausente conserva Carregando, GET, sessão expirada, erro HTTP, processamento e aposentadoria. `app/templates/core/_drawer_generico.html:13-53`
+
+Conferidos os pontos de uso:
+
+- `app/templates/base.html:413` e `app/templates/base_app.html:154`
+- `app/templates/folha/_retrato_lista.html:61` e `app/templates/folha/index.html:16,37`
+- `app/templates/colaboradores/partials/painel_colaborador.html:29-43`
+- `app/templates/ponto/ausencias.html:235` e `app/templates/chamados/painel_gestao.html:17,120,444,669`
+
+## 6. A lista nunca se busca sozinha
+
+- Nenhum novo disparo de busca integral. A antecipação usa exclusivamente o endereço da pessoa. `app/templates/chamados/partials/_js_resolver.html:333,632,801-804`
+- Uma leitura habitual adiantada substitui o GET do avanço. Até três GETs adicionais se forem desperdiçados. Aba oculta suspende renovação. `app/templates/chamados/partials/_js_resolver.html:318-345,387`
+- **Fila 1:** relógio atrasado pode prolongar a validade além de 60 s, pois a idade usa `Date.now()`. Ocorrência concreta [nao verificado]. `app/templates/chamados/partials/_js_resolver.html:316,330-332`
+
+## 7. Segurança e registro
+
+- A porta GET conserva autenticação e permissão. Na leitura examinada não encontrei gravação de negócio ou marcação de visto. `app/chamados/views_resolver.py:389-462`
+- Existe registro técnico do GET, inclusive quando ninguém abriu a pessoa. O formato do access log registra método e caminho. `app/gunicorn.conf.py:42-49`
+- Registro efetivo em produção [nao verificado].
+
+## 8. Testes [nao verificado]
+
+Os três ajustes antigos são estritos e conservam as conferências anteriores. `app/core/tests/test_smoke_resolver.py:380-393`, `app/core/tests/test_smoke_resolver_lista.py:350-361`, `app/core/tests/test_smoke_resolver_portas.py:1019-1043`
+
+Correspondência dos defeitos plantados com os testes indicados em x_4: [nao verificado]
+
+- c1, c6, c10: aproveitamento, retirada local e calendário. `app/core/tests/test_smoke_resolver_proxima_guardada.py:53-80`
+- c2: marca literal. `app/core/tests/test_smoke_resolver_proxima_guardada.py:133-152`
+- c3, c9, c11: pedido antigo, fechamento e filtro. `app/core/tests/test_smoke_resolver_proxima_guardada.py:111-131`
+- c5: coletivo. `app/core/tests/test_smoke_resolver_proxima_guardada.py:97-109`
+- c7, c8: prazo e limite de buscas. `app/core/tests/test_smoke_resolver_proxima_guardada.py:154-173`
+- **Fila 2:** c4 corresponde ao teste de gravação, mas este descarta a guarda ao abrir B e impede nova antecipação durante o POST. A queda causada exclusivamente pela retirada da invalidação individual não está demonstrada. `app/core/tests/test_smoke_resolver_proxima_guardada.py:85-94`
+- **Fila 3:** falta prova dedicada de consumo com diferença já não nula no HTML guardado e de invalidação após POST incerto que termina atrasado. `app/core/tests/test_smoke_resolver_proxima_guardada.py:53-109`
+
+Os resultados fornecidos indicam RED, 11 mutantes detectados, 48 testes da cura verdes, 438 dos vizinhos verdes e suíte de 23.357 testes verde. Trechos literais dos mutantes e mensagens exatas das falhas [nao verificado]. [nao verificado]
+
+## 9. Sobras
+
+Nenhuma função, variável ou comentário novo sem uso identificado. `app/templates/chamados/partials/_js_resolver.html:22,310-346,608-629`
+
+Teto pelo diff fornecido: **70 linhas de produto e 180 de teste**. Conferência independente por Git [nao verificado], pois a cópia disponível não contém metadados Git. Uma janela de leitura excedeu o limite solicitado [nao verificado]. [nao verificado]
 
 ## 29/12 17:16 · sessao 884e96b4a6ce · FOLHA-GESTAO-ETAPA-3 · construtor · origem=Code
 
@@ -761,39 +1269,4 @@ Não encontrei mudança de minuto, dia, estado ou universo entregue aos atos. Ci
 
 **Pouso:** x_9 registra seis falhas na suite inteira e 56 testes verdes na repetição dos arquivos afetados. Ainda falta a suite integral verde na árvore de pouso, a bateria de selos e a leitura final. `x_9_suite.txt:1-9` [nao verificado]
 
-## 29/12 16:59 · sessao 61ac59e25314 · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 1 | commit e0f10147262e109a0791dbf2003850a1500e9c04 | proximo: junção | onde: app/templates/core/config/contas_setores.html:66
-
-**1. Bloqueio anterior fechado.**
-
-- Contas registra o clique mesmo durante o intervalo, sem depender de `configurarQuadro`. Após a recarga do servidor, a página aberta conserva o caminho da gaveta. `app/templates/core/config/contas_setores.html:66,69,188,200`.
-- A abertura usa a rota da conta, entrega o foco ao controle escolhido e, ao fechar, devolve-o ao botão da lista. `app/core/urls.py:47`, `app/templates/core/config/contas_setores.html:140,222-234`.
-- O filtro preserva conta e comparação. O endereço é atualizado por `replaceState`, sem criar uma entrada adicional no histórico. Uma nova abertura pelo endereço restaura a gaveta. `app/templates/core/config/contas_setores.html:91-111`, `app/core/views_contas_setores.py:444-454`.
-
-**2. Setores e Atividades preservados.**
-
-- Setores mantém o aviso durante o intervalo e recupera o quadro após a recarga e nova abertura. Atividades continua sem o estático e sem os eventos da gaveta. `app/templates/core/config/contas_setores.html:42-69`.
-
-**3. Teste de navegador válido para o bloqueio.** [nao verificado]
-
-- O primeiro GET é renderizado com a ausência simulada da rota do quadro e do estático. O `ExitStack` encerra a simulação antes de entregar o HTML ao navegador. O clique posterior já encontra o servidor restaurado. `app/core/tests/test_contas_setores_sombra.py:268-280`, `app/core/tests/test_smoke_contas_setores.py:131-140`, `app/core/tests/navegador_com_portas.py:164-170`.
-- A guarda antiga impediria o registro do clique e faria expirar a espera pelos blocos da gaveta. A prova fornecida registra a queda de q4 nos dois testes R8. `app/core/tests/test_smoke_contas_setores.py:21-26,105-106`, `x_3_provas.txt:3`. Mensagem efetiva da falha [nao verificado].
-
-**4. Aval respeitado.** As duas linhas de produto correspondem ao autorizado. As conferências anteriores permanecem no teste reorganizado e no percurso R9/U9. `app/templates/core/config/contas_setores.html:66,69`, `app/core/tests/test_contas_setores_sombra.py:282-292`, `app/core/tests/test_smoke_contas_setores.py:116-170`. Comparação independente do commit [nao verificado].
-
-**Fila 1 — dono: verificação.** Permanece a confirmação das trocas parciais com o servidor velho efetivo, incluindo filtro e retorno pelo navegador durante a transição. `app/core/views_contas_setores.py:422-448`. Comportamento real nessa janela [nao verificado].
-
-## 29/12 16:57 · sessao 898779ade9c1 · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 0 | proximo: leitura defensiva da copia | onde: app/core/media_protegida.py:54 [nao verificado]
-
-A suíte informada passou com 23.368 testes. [nao verificado] [nao verificado]
-
-Os anexos descrevem a preservação das selfies próprias, da foto cadastral e do acesso por titular nas demais portas, cuja revisão pertence à fatia 2. [nao verificado]
-
-A migration 0084 merece revisão pelo impacto operacional durante a criação dos índices. `app/ponto/migrations/0084_indice_das_selfies.py:7`
-
-A comprovação definitiva dos oito pontos depende da leitura da cópia. [nao verificado]
-
-_8476 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8478 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
