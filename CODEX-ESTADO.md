@@ -1,7 +1,54 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 15:51** · publicado em **29/12/2026 15:51** (UTC-3)
+> Ultima resposta processada: **29/12/2026 15:54** · publicado em **29/12/2026 15:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 15:54 · sessao 45ab11e09c9b · ESCOPO-POR-BASE · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar suíte e RED R1–R3 | onde: app/templates/core/config/contas_setores.html:66
+
+**Cura entregue dentro do teto.**
+
+| Arquivo | Entram | Saem |
+|---|---:|---:|
+| `app/templates/core/config/contas_setores.html:66` | 2 | 2 |
+| `app/core/tests/test_contas_setores_sombra.py:268` | 11 | 2 |
+| `app/core/tests/test_smoke_contas_setores.py:131` | 14 | 0 |
+
+Total de 25 linhas adicionadas nos testes, com as conferências anteriores preservadas. [nao verificado]
+
+**Mutantes para o RED-CERTO**
+
+R1 — `contas_setores.html:66`
+
+```diff
+-  {% if aba == 'contas' or aba == 'setores' and quadro_novo %}
++  {% if quadro_novo and aba != 'atividades' %}
+```
+
+Derruba o HTML na aba Contas e o navegador por prazo da gaveta (`test_contas_setores_sombra.py:292`, `test_smoke_contas_setores.py:26`).
+
+R2 — `contas_setores.html:69`
+
+```diff
+-  const receberQuadro = {% if aba == 'setores' %}configurarQuadro(pagina, sincronizarModulo){% else %}null{% endif %};
++  const receberQuadro = abaSetores ? configurarQuadro(pagina, sincronizarModulo) : null;
+```
+
+Derruba o HTML pela presença de `configurarQuadro` em Contas (`test_contas_setores_sombra.py:290`).
+
+R3 — `contas_setores.html:66`
+
+```diff
+-  {% if aba == 'contas' or aba == 'setores' and quadro_novo %}
++  {% if aba != 'atividades' %}
+```
+
+Derruba o HTML na aba Setores sem a rota (`test_contas_setores_sombra.py:290`).
+
+O navegador reutiliza a sonda dos quatro blocos e encerra os substitutos após a primeira resposta (`test_smoke_contas_setores.py:113-140`).
+
+Suíte, compilação e execução dos mutantes [nao verificado], conforme o rito solicitado. [nao verificado]
 
 ## 29/12 15:51 · sessao b053de46ee00 · CENTRAL-DE-ACAO-LISTA · verificador · origem=Code
 
@@ -1185,75 +1232,4 @@ RESUMO: bloqueia 1 | fila 4 | proximo: ajustar o teto de testes | onde: app/core
 - A importação tardia evita acessar `connection` nos testes sem requisição. Em produção, a conexão já está configurada; nenhum efeito novo identificado. app/core/observ.py:109-127; app/config/settings/saas.py:83-93.
 - **Fila 4:** a isenção abrange documentos com horários ainda vigentes, como o corte da madrugada de 26/12. A consulta oficial continua coberta pelo selo. app/docs/CORTES.md:2468-2469; app/docs/CRONS.md:35-42; app/core/tests/test_crons_na_documentacao.py:64-85,103-104.
 
-## 29/12 14:54 · sessao 3a1d5e742958 · - · - · origem=Ronald (tmux)
-
-RESUMO: bloqueia 6 | fila 4 | commit 982f7d24e9ff2e7f099b59fc237bd92029208671 | proximo: Ronald decidir o destino da obra | onde: bin/runner_bancada/teste.py:981
-
-**AVISO AO RONALD:** 326 pontos OK informados, 2 falhas contabilizadas e 885 faltantes na parte 2. Parte 1 sem conta disponível. Quatro grupos com OK interno, oito chamadas sem saída verde, 27/28 defeitos pegos. Código 489 linhas, teste 1.000. Recomendação: encerrar. `x_4_rodada.txt:1-9`, `teste.py:1000`, `orquestrador.py:367`, `trabalho.py:122` [nao verificado]
-
-### Os sete bloqueios anteriores
-
-1. **FECHADO — caso 07.** Disputa a vaga com o trabalho vivo e sem saída da execução. M13 caiu em A07. `teste.py:345-366`, `defeitos_1.log` [nao verificado]
-2. **ABERTO — descoberta.** Incluiu preparo, escritas e concorrentes distintos. A cobertura inteira continua sem demonstração. `teste.py:608-720` [nao verificado]
-3. **ABERTO — contagem.** Melhorou a confirmação da morte e a conferência intermediária. Ainda há situações de contagem incorreta. `teste.py:114-128,225-239,942-954` [nao verificado]
-4. **FECHADO — leitor impedindo commit da abertura.** A transação exclusiva precede a abertura e a conferência final do prazo. M24 caiu em D4_LEITOR. `trabalho.py:15-44`, `defeitos_2.log` [nao verificado]
-5. **FECHADO — erro do filho.** O pai recolhe antes da recuperação e antes de reservar novamente. M18 caiu em D5. `orquestrador.py:318-333`, `defeitos_2.log`
-6. **ABERTO — mutantes.** M01 falhou no próprio controle verde. `teste.py:432-438,177-178`, `defeitos_1.log:1` [nao verificado]
-7. **ABERTO — limpeza.** O órfão anterior ao registro ganhou prova, mas a limpeza pode sinalizar processos de outra rodada. `teste.py:26,241-262,764-778` [nao verificado]
-
-Reinicialização normal e grupo já recolhido continuam **FECHADOS**, pelas provas D6 e D7. Reinicialização física [nao verificado]. `teste.py:540-558`, `defeitos_2.log` [nao verificado]
-
-### D1 a D8
-
-| Pedido | Veredito | Evidência |
-|---|---|---|
-| D1 | FECHADO | `trabalho.py:15-44`, `orquestrador.py:148-159` |
-| D2 | FECHADO | `orquestrador.py:300-333`, `teste.py:507-527` | [nao verificado]
-| D3 | FECHADO | `teste.py:345-366` | [nao verificado]
-| D4 | ABERTO | Descoberta interrompida e equivalência dos caminhos sem prova completa. `teste.py:704-715,925-954` | [nao verificado]
-| D5 | ABERTO | Contagem e identidade da morte ainda vulneráveis. `teste.py:225-239,942-954` | [nao verificado]
-| D6 | ABERTO | M01 sem controle verde. `teste.py:432-450,844-848` | [nao verificado]
-| D7 | ABERTO | Identidade compartilhável e limpeza sem prazo próprio. `teste.py:26,241-262` | [nao verificado]
-| D8 | ABERTO | Divisão implementada, cobertura e encerramento incompletos. `teste.py:925-986` | [nao verificado]
-
-### Os seis bloqueios desta volta
-
-- **B1 — descoberta incompleta.** Cada parte refaz sua descoberta independentemente. A parte 1 terminou rc=75 sem resumo. A parte 2 deixou 885 pontos conhecidos. Igualdade das listas iniciais [nao verificado]. `teste.py:925-933`, `x_4_rodada.txt:2-3` [nao verificado]
-- **B2 — conta incorreta.** Se SIGALRM chegar após incrementar PONTOS e antes de retirar o ponto da fila, esse mesmo ponto entra também em FALTARAM. Se chegar após incrementar faltaram, pode contá-lo duas vezes. `teste.py:942-954,977-985` [nao verificado]
-- **B2 — identidade da morte.** Um PID reutilizado por outro filho da mesma rodada pode aproveitar a saída SIGKILL anterior. A primeira conferência ignora o instante de nascimento e a identidade da autorização. `teste.py:225-228`, `orquestrador.py:306` [nao verificado]
-- **B3 — M01.** O controle lança A normalmente e depois cria deliberadamente outro processo com o mesmo token. A conferência genérica reprova os dois nascimentos, mesmo quando a segunda abertura foi recusada corretamente. `teste.py:177-178,432-438,740-748` [nao verificado]
-- **B4 — processo alheio.** Duas chamadas que herdem o mesmo BANCADA_GRUPO compartilham a identidade. Quando uma termina, sua limpeza pode matar a outra e seus descendentes. A leitura de `/proc/*/environ` também alcança processos alheios. `teste.py:25-26,241-262,981` [nao verificado]
-- **B5 — teto.** Uma chamada pode ultrapassar 600 segundos durante a limpeza, pois SIGALRM fica bloqueado no fechamento e a última limpeza roda fora da vigia, sem limite de espera. `teste.py:217-223,241-262,919,980-986` [nao verificado]
-- **B6 — provas incompletas.** O grupo dois pode passar com execuções sucessivas. Basta o primeiro terminar antes de o segundo disputar a vaga. A conferência final genérica também deixa F5, F6 e F7 dependentes de cenários específicos. `teste.py:171-199,468-475,693-700` [nao verificado]
-
-### Casos, contagem e grupos
-
-- **Caso 07:** pega a liberação imediata da vaga. Uma liberação indevida posterior às primeiras consultas dos recuperadores ainda pode escapar, porque a barreira é liberada logo depois delas. `teste.py:357-366` [nao verificado]
-- **Doze casos:** controles verdes demonstrados para 01, 03, 04, 05, 07, 08, 09, 10, 11 e 12. Casos 02 e 06 [nao verificado]. Zero adiados. A conta formal da parte 1 [nao verificado]. `teste.py:792-839,844-874`, `x_4_rodada.txt:2,8-9` [nao verificado]
-- **Quedas:** descoberta inicial da parte 2 soma 356 pontos. Seus 326 OK, uma tentativa com Prazo e uma falha de teto foram registrados. FALHARAM mistura falha de ponto e falha da rodada. O total das duas partes [nao verificado]. `quedas_2.log:1-23`, `teste.py:985` [nao verificado]
-- **FALTARAM:** inclui a fila conhecida. Uma interrupção durante a descoberta inicial deixa modos ainda inexplorados apenas em RAMOS_SEM_EXPLORAR. `teste.py:916,926-933,982-985` [nao verificado]
-
-| Grupo | Resultado informado | Conferência |
-|---|---|---|
-| dois | OK interno, rc137 | Simultaneidade insuficientemente provada. `teste.py:468-475` | [nao verificado]
-| sem_espaco | OK interno, rc137 | Exige 82, diagnóstico e consumo preservado. `teste.py:565-596` | [nao verificado]
-| ocupado | OK interno, rc137 | Exige 81 e nenhuma abertura nova. `teste.py:568-589` | [nao verificado]
-| estragado | Dois OK internos, rc137 | Truncamento e alteração, restauração e abertura posterior. `teste.py:582-596` | [nao verificado]
-| defeitos | 27/28, rc137 nas duas partes | 27 REDs aceitos após controle verde. `teste.py:842-875` | [nao verificado]
-
-Saídas dos grupos em `x_4_rodada.txt:4-9`. Causa dos rc137 [nao verificado].
-
-### Regressões, proibido e fila
-
-A conferência de ABERTURA_INCERTA melhorou: exige ausência de abertura, consumo correspondente e execução. Regressão operacional adicional das sete regras [nao verificado]. `teste.py:183-195` [nao verificado]
-
-**Fila 4**
-
-- Prazo ocupado aceito pela prova até 1,5 segundo, acima do segundo contratado. `teste.py:569-574` [nao verificado]
-- Reutilização explícita do boot-id antigo continua possível. `orquestrador.py:75-85,358`
-- Hard link preexistente em raiz artificialmente marcada ainda permite escrita externa. `orquestrador.py:62-68,96`
-- Ruff reportou 12 erros. `x_4_rodada.txt`, `teste.py:358,685,746,867` [nao verificado]
-
-Identidade Git da cópia [nao verificado], pois não há metadados Git disponíveis. Nenhum teste executado ou arquivo alterado nesta verificação. [nao verificado]
-
-_8448 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8449 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
