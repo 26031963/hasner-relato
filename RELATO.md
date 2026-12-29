@@ -29094,3 +29094,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 17:55 colhido GESTAO-DE-CAMPO-CELULAR avisos_md/r.rc (17:53 rc=0)
 - 17:55 MEU DIA: aviso pendente em 0,9% do horário das 8 às 18 de hoje (18 avisos, espera mediana de 5 min 23 s, a rotina confirma a cada 10 min); a escolha subiu ao Ronald no topo
 - 17:55 RESCISÃO: a prova achou uma linha errada no teste R1 (trocava reverse no lugar errado); acertada em 85f4d9b26, mesmo código de produto. O código certo e 3 defeitos do R1 rodam em r_ato2; os outros defeitos e os vizinhos valem de r_ato. Junção refeita em 413ee8d61 e suíte única religada
+- 18:01 PISTA 2: a vez é da prova da Resolver, que ia a 3 de 15 defeitos em 25 min dividindo a pista; as provas da Folha, da rescisão e dos arquivos param de pedir vaga e religam sozinhas (vez_px2) quando ela tiver os 17 pedidos aceitos; o que já rodou se colhe na volta
