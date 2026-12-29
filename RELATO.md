@@ -1,3 +1,5 @@
+PAREI: censo-CENTRAL-DE-ACAO-LISTA-F4 | espera Codex
+
 ESPERANDO: suíte do c45 (quinto comboio) e as leituras atrás dela | pid=848416 | arquivo=logs/ESCOPO-POR-BASE/volta_c45/r.rc
 
 RESPONDIDA por clear_auto (14:13 29/12): PAREI: ! CLEAR | espera Ronald -- (14:12 29/12) PRONTO PARA CLEAR: retomada em logs/ESCOPO-POR-BASE/RETOMADA-2912-1345.md, já com o aval RESOLVER-PISCA-2912-1345 (item 13) e o que mudou depois (item 12b). Nenhum agente vivo; tudo roda destacado e grava r.rc. PRIMEIRO na retomada: a espera única e a colheita do que chegou, a começar pela bateria do terceiro comboio (logs/ESCOPO-POR-BASE/c46/host e c46/pouso)
@@ -19945,6 +19947,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 14:45:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f36220cb9e (1201 car., na trilha privada)
+
+**29/12 14:45:01 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:7e637252b8 (50 car., na trilha privada)
+
 **29/12 14:38:47 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:48898fc55e (844 car., na trilha privada)
 
 **29/12 14:35:01 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:720178416e (3996 car., na trilha privada)
@@ -28811,3 +28817,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 14:37 colhido ESCOPO-POR-BASE verif_arq1c/r.rc (14:34 rc=2): não rodou, pelo mesmo motivo; refeita como verif_arq1d
 - 14:37 ESCOPO-POR-BASE, arquivos, fatia 2 (ARQUIVOS-FATIA-2-2912-1315), construída pela sessão: ausência, holerite, anexo do espelho e caderno do lote perguntam à mesma guarda da mídia; 56 linhas de produto e 169 de teste, sobre a fatia 1 (ee09a5e74)
 - 14:38 DESPACHO ESCOPO-POR-BASE arquivos: volta do meio e verificador das fatias 1 e 2 armados atrás das provas r_arq1c e r_arq2b; o verificador da fatia 2 é o Codex, uma vez
+- 14:44 colhido CENTRAL-DE-ACAO-LISTA-F4 medida_pedacos/r.rc (14:42 rc=0): RESOLVER-PISCA item (2), em produção, só leitura, 12 a 90 vezes cada gesto. Trocar o motivo, hoje e com a cura (1): mediana 2,03 -> 1,22 s, pior 3,95 -> 1,67. Pedaços com a cura (1), mediana: hora extra 0,52 (itens sem decisão 0,43 + resto 0,08), objetos 0,23, respostas do funcionário 0,19, tabela 0,13, conta da Central 0,09, página 0,03, desenho 0,02. Abrir a pessoa: 1,66 -> 0,46, pior 3,04 -> 0,87. Clique logo depois de decidir: 2,59 -> 1,57, pior 3,48 -> 1,80
+- 14:44 DECIDIDO PELO AVAL RESOLVER-PISCA-2912-1345, item (3): a hora extra leva 0,52 s do clique, acima de 0,3 s -> constrói, em cima da cura (1)
+- 14:44 colhido CENTRAL-DE-ACAO-LISTA he3/igual/r.rc (14:42 rc=1): a sombra da madrugada não tem a coluna que a rescisão criou às 12:33; refeita sobre a main de 12:32, onde os arquivos da Resolver são iguais, com a mesma cura
+- 14:44 colhido ESCOPO-POR-BASE r_arq2b/r.rc (14:43 rc=1): arquivos, fatia 2: 582 testes, 1 queda certa: a tela da ausência respondia a quem não tem sessão sem perguntar quem é; agora pergunta primeiro (ea7d10d25, 56 e 169 linhas); prova, volta e verificador refeitos (r_arq2c, volta_arq2c, verif_arq2c)
+- 14:45 DESPACHO CENTRAL-DE-ACAO-LISTA-F4 construtor_hl1: RESOLVER-PISCA item (3), a hora extra da lista lê só o necessário -> Codex construtor, sobre a cura (1), teto 50 e 150, uma volta
+- 14:46 colhido ESCOPO-POR-BASE r_arq1c/r.rc (14:46 rc=0): arquivos, fatia 1: 115 testes verdes e os 20 defeitos plantados pegos; a volta do meio larga sozinha
