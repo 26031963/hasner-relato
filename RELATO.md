@@ -27889,3 +27889,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:47 DESPACHO FOLGA-NO-RESOLVER-DIA: acertos dos contratos (construtor_2) -> Codex | prova e suíte -> pistas
 - 00:48 colhido GESTAO-DE-CAMPO-CELULAR pedido_1b/r.rc (00:48 rc=0): pedido da tela Postos escrito, 187 linhas de produto e 218 de teste previstas, zero pergunta de lei
 - 00:51 colhido CENTRAL-DE-ACAO-LISTA-F3 r_b2ac/r.rc (00:50 rc=0): 4 de 4 defeitos pegos em 3637528ba; a volta sai da fila porque abriria outra bateria na VM; falta juntar à árvore de hoje, com 10 conflitos, antes da suíte e da leitura
+- 00:57 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_H4/r.rc (00:54 rc=0): cobrança da virada com a cerca nas duas portas, 15 linhas de produto e 60 de teste; commit 7e3b43a6f na cópia
+- 00:57 colhido AUSENCIA-UMA-VIGENTE volta_4/r.rc (00:55 rc=0): suíte inteira verde em 98cd73c24, 22.888 testes; a leitura do Codex abriu sozinha
+- 01:00 colhido ESCOPO-POR-BASE construtor_t2a/r.rc (00:57 rc=0): T2 lote 1, o quadro e a gaveta do módulo que gravam, 307 de 350 linhas; commit 718a1cd81; o lote 2 largou sobre ele
+- 01:00 colhido TXT-RESCISAO-DOMINIO construtor_v6/r.rc (00:57 rc=0): a rescisão pergunta à porta da hora extra, 11 linhas de produto; commit f635c07ad
+- 01:01 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_ens/r.rc (00:59 rc=0): as duas linhas da pausa, só na cópia de ensaio; a medida abre depois da relavra de um dia
+- 01:01 colhido AUSENCIA-UMA-VIGENTE verif_4/r.rc (00:59 rc=0): 3 bloqueios na falta com abono; cabe a volta única do corte; a suíte das três obras perde esta peça
