@@ -20034,6 +20034,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 17:50:09 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b34404ea1c (1270 car., na trilha privada)
+
 **29/12 17:34:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:275e3b5822 (3495 car., na trilha privada)
 
 **29/12 17:31:41 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:62b97a1b70 (338 car., na trilha privada)
@@ -29080,3 +29082,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 17:49 colhido ESCOPO-POR-BASE c48/pouso/r.rc (17:44 rc=2)
 - 17:49 MEU DIA: a leitura do Codex bloqueou 1 ponto: um aviso sobre um chamado interno do próprio supervisor, que ele não vê, faz a página dele vir mais nova. Pela conferência do aval (item 4), a tela saiu do quinto comboio, que segue com quadro, conta de campo, Postos e Pessoa; topo a139b88c0, papéis religados. A pilha com o Meu dia fica em refs/rescaldo/c48-com-meudia
 - 17:49 DESPACHO GESTAO-DE-CAMPO-CELULAR: laço por classe, medida e saídas pela lei viva -> Codex leitura (laco_md7); com a resposta, a pergunta sobe ao Ronald
+- 17:50 colhido PILHA-DA-BATIDA-RECALCULO-INLINE mede_iso3/r.rc (17:43 rc=1)
+- 17:50 BATIDA: a medida curta não serviu: com a janela encurtada para 60 s e 449 itens ainda na fila, a rajada não acabou no prazo. Refeita como mede_iso4, com a fila esvaziada antes e as batidas no tempo real, como na mede_iso2, mais a espera de cada trava; resultado bruto gravado por rodada; termina perto das 18:12
+- 17:50 DESPACHO PILHA-DA-BATIDA-RECALCULO-INLINE: medida na sombra -> VM (mede_iso4)
