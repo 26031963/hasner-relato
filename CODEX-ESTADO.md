@@ -1,7 +1,35 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 03:36** · publicado em **29/12/2026 03:36** (UTC-3)
+> Ultima resposta processada: **29/12/2026 03:44** · publicado em **29/12/2026 03:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 03:44 · sessao d33de596f802 · ESCOPO-POR-BASE · leitura · origem=Code
+
+RESUMO: mesma classe sim | decisao a | proximo: corrigir seletor e repetir prova | onde: app/static/js/contas-setores.js:2-3
+
+**1. Mesma classe? Sim.**
+
+- Primeira leitura: «O segundo envio é descartado pela sincronização `drop`». x_1_primeira_leitura.md:7.
+- Releitura: «seu envio é descartado pelo `drop`, sem aviso». x_2_releitura.md:11.
+- Permanece a perda silenciosa de um ato confirmado.
+
+**2. Quanto afeta?** Somente superusuário ativo alcança a sequência. `app/core/views_contas_setores.py:105-122,578-585`, `app/colaboradores/mixins.py:334-347`.
+- Praças grava normalmente. Cobrir desaparece antes de chegar ao escritor, deixando a configuração pretendida incompleta. `app/core/views_contas_setores.py:613-623`, `app/templates/core/config/_contas_setores_conta.html:25-27`.
+- A cobertura ainda está em sombra. Colaboradores, dias e minutos efetivamente afetados em produção [nao verificado]. `app/colaboradores/queries.py:114-116`.
+
+**3. Segura o pouso? Sim.** O corte exige cobertura e trilha. x_6 mantém os critérios dos avais anteriores. `app/docs/CORTES.md:2890-2891`, x_6_corte_uac_na_frente.txt:7.
+- x_4 remete ao contrato, cuja lista completa de bloqueios está [nao verificado]. x_4_pedido_do_bloco.md:5.
+- Manda o PRINCIPIO, que bloqueia bug provado no caminho da fatia, independentemente do impacto financeiro. `CLAUDE.md:162-171`.
+
+**4. Teto.** x_5 estabelece duas voltas para a fatia Tela. x_6 divide os pousos e conserva os tetos. `app/docs/CORTES.md:2891`, x_6_corte_uac_na_frente.txt:6-7.
+- x_4 informa teto de linhas, sem fixar voltas. x_4_pedido_do_bloco.md:10.
+- A única volta demonstrada de T2 não esgota duas. Consumo anterior de T1 e eventual teto específico de T2 [nao verificado].
+
+**5. Decisão a — continuar.** A correção cabe no escopo e no PRINCIPIO. `CLAUDE.md:231-235,277-281`.
+- Na linha 2, usar `:is(#contas-setores, #drawer-geral) form[hx-post]`. A linha 3 permanece. Procurar qualquer formulário prenderia também a leitura GET disparada pelo filtro. `app/templates/core/config/contas_setores.html:95-99`.
+- Prova: substituir as quatro linhas 331-334 do smoke por cinco: função que preenche e envia Cobrir; envio de praças seguido imediatamente de Cobrir; conferência de gravação em curso, ausência de modal e aviso; espera da troca da gaveta; novo envio e confirmação.
+- A praça existente já permite gravação real. Acrescentar `pracas` à sequência esperada na linha 458. Conservam-se todas as conferências anteriores, com saldo líquido de uma linha. `app/core/tests/test_smoke_contas_setores.py:331-338,458-472`, `app/colaboradores/services/contas_setores.py:320-327`.
+- Total estimado pelo saldo informado: 507/540 linhas. Contagem final e prova executada [nao verificado].
 
 ## 29/12 03:36 · sessao 2b1c962650d2 · GESTAO-DE-CAMPO-CELULAR · leitura · origem=Code
 
@@ -716,32 +744,4 @@ RESUMO: bloqueia 3 | fila 5 | commit fbbc2f3fdefd17657cfcdf9adc2308a5a3356103 | 
 
 A medida de produção posterior e a ausência de alterações fora da lista da sonda permanecem [nao verificado]. A leitura foi exclusivamente estática. Os três bloqueios pertencem às classes já apontadas antes da volta.
 
-## 29/12 02:55 · sessao 1896fcae2d71 · ESCOPO-POR-BASE · construtor · origem=Code
-
-RESUMO: entregue | produto 5 linhas | testes 55 linhas | proximo: Code roda | onde: app/core/admin.py:150
-
-**Decisões**
-
-- D-1. `is_active` somente leitura para conta em preparação, inclusive para superusuário, usando `_em_preparacao` e respeitando o esquema público. app/core/admin.py:152.
-- D-2. Ambas as travas usam `no_key=True`. Ordem por `pk` preservada. app/core/credenciais.py:82,88.
-- D-3. POST pelo admin, confirmação de gravação do nome, conta inativa e login recusado. Inclui conta classificada que permanece editável. app/colaboradores/tests/test_contas_setores_escritor.py:458.
-- D-4. Teste concorrente pelas duas portas reais, sincronizado por eventos, com fechamento das conexões. app/colaboradores/tests/test_contas_setores_escritor.py:661.
-- D-5. Contrato de trava atualizado, preservando o contrato de ordem. app/core/tests/test_chave_contas.py:620,637.
-
-**RED — defeitos a plantar**
-
-| Arquivo e linha | Mutante | Teste que deve reprovar | [nao verificado]
-|---|---|---|
-| app/core/admin.py:154 | Trocar `campos += ('is_active',)` por `pass`. | `test_t1_r15_r19_preparacao_marcada_sem_reativacao` |
-| app/core/admin.py:153 | Trocar `credenciais._em_preparacao(obj)` por `credenciais.ContaEquipe.objects.filter(usuario=obj).exists()`. | Mesmo teste, na conta classificada. |
-| app/core/credenciais.py:82 | Trocar `select_for_update(no_key=True)` por `select_for_update()`. | `test_travar_usuario_exige_transacao` |
-| app/core/credenciais.py:88 | Trocar `select_for_update(no_key=True)` por `select_for_update()`. | `test_t1_r23_ligar_e_redefinir_cruzados`, por deadlock. |
-| app/core/admin.py:152 | Retirar a condição `getattr(connection, 'schema_name', None) != 'public'`. | `test_admin_salva_conta_e_senha_no_public` |
-
-Sintaxe em memória conferida nos quatro arquivos. Execução dos REDs, mutantes e suíte [nao verificado]. [nao verificado]
-
-**Ficou de fora:** nenhum dos dois consertos pedidos. A fila de apresentação permanece fora desta volta (app/core/views_contas_setores.py:43,164).
-
-LEI-AKITA: origem=app/core/admin.py:150 e app/core/credenciais.py:78, testemunha=_em_preparacao em app/core/credenciais.py:313, RED=mutantes acima, quem-mais-le=app/core/admin.py:171,235 e app/core/credenciais.py:92,297, juizes novos=0, padrao=Single Source of Truth.
-
-_8248 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8249 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
