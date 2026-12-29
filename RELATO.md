@@ -28402,3 +28402,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:38 DESPACHO leituras finais do segundo comboio: nomes da batida e Folha no menu -> opus verificador; as outras seis (TXT, senha, miolo, tela, data, folga) abrem com r_c39d e r_7 fechadas
 - 08:39 Provas do campo (Pessoa e Meu dia) retomadas só na pista 2, que estava com 3 de 16 lugares usados; o comboio segue com a pista 3 inteira
 - 08:42 Leitura final da Folha no menu (peça 8 do segundo comboio): APROVADO na árvore 5645de344; nada segura; mensagem do merge acertada; ler o tempo da tela nova contra a atual na saída da produção
+- 08:44 colhido ESCOPO-POR-BASE verif_campo2/r.rc (08:43 rc=0): conta de campo, primeira leitura: bloqueia 1, fila 5. O ponto: desfazer e reaplicar a migration deixaria valer uma sessão aberta pelo código antigo. Volta 1 de 2, sem LACO porque é a primeira leitura
+- 08:44 DESPACHO ESCOPO-POR-BASE conta de campo volta 1: a cura na migration, o valor de fábrica da espécie no banco, a frase e o botão Soltar -> Codex (construtor_tc10)
+- 08:45 Leitura final dos nomes novos da batida (peça 7 do segundo comboio): APROVADO na árvore 2e9850c3a; nada segura; duas de oito leituras prontas
+- 08:45 DESPACHO leitura final da tranca no Desfazer (peça 1 do terceiro comboio) -> opus verificador; os lançadores do terceiro comboio estão montados em ESCOPO-POR-BASE/c40, sem largar
+- 08:48 DESPACHO ESMERIL-V2 cópia do banco: refeita sobre o topo do terceiro comboio (f35be0ddb, sem conflito); a suíte inteira espera a do terceiro fechar verde e o pouso é próprio, depois do produto e antes da cópia das 04:25

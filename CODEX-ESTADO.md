@@ -1,7 +1,55 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 08:36** · publicado em **29/12/2026 08:36** (UTC-3)
+> Ultima resposta processada: **29/12/2026 08:43** · publicado em **29/12/2026 08:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 08:43 · sessao 7f673003afc3 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 5 | commit 2a247dcdb894cc473192e2bbe30bbca860b3c5d9 | proximo: corrigir a guarda de sessão existente | onde: app/core/middleware.py:11
+
+**BLOQUEIO 1 — Conta Campo com sessão anterior consegue entrar no site.**
+
+- Sequência reproduzível pelas portas de produção: criar CAMPO01 vaga, reverter para 0062 e recarregar o código anterior. Pelo `/admin/` anterior, marcar staff, definir senha e entrar pelo site. Reaplicar 0063 e recarregar conservando a sessão. A migration preserva o usuário e sua credencial. `app/colaboradores/migrations/0063_conta_campo.py:94`, `app/core/admin.py:155,211`, conforme as alterações de x_4.
+- A sessão existente passa pelo middleware de autenticação. `GET /hora/` exige somente usuário autenticado e devolve JSON. Não há guarda de espécie nesse percurso. `app/config/settings/base.py:57-67`, `app/core/middleware.py:11`, `app/core/views.py:19-30`.
+- RED que falharia: acrescentar à fixture com sessão Campo já aberta um GET em `/hora/`, exigindo recusa. O teste existente verifica apenas a troca de senha dessa sessão. `app/core/tests/test_chave_contas.py:911-922`. Execução e existência de sessão Campo em produção [nao verificado].
+
+**Conferência dos seis itens do corte**
+
+1. **Cumprido.** Unicidade por pessoa e espécie, titular único por conta, recusa de externo em Campo e identidade imutável protegida pelo banco. `app/colaboradores/models.py:688-703`, `app/colaboradores/migrations/0063_conta_campo.py:6-51`, `app/colaboradores/migrations/0060_contas_e_setores.py:101-119`.
+2. **Parcial.** CAMPO nasce ativa, sem senha utilizável, sem staff e sem concessão de acesso integral. Atos próprios e desligamento das duas contas fecham. Ressalva do bloqueio acima. `app/colaboradores/services/contas_setores.py:315-330`, `app/core/credenciais.py:345-365,422-502`, `app/colaboradores/services/desligamento.py:187-197,244-245`.
+3. **Cumprido.** O juiz deriva `gestao_campo` da ligação Campo viva e ativa pelo login pessoal. Direito direto, grupo e permissões legadas tornam-se inertes para essa ação. Superusuário ativo permanece autorizado. `app/colaboradores/mixins.py:349-365`.
+4. **Cumprido.** Quadro, destinos, gaveta, Soltar e Desfazer seguem a espécie Campo. A liberação de conta interna independe dos postos. `app/core/views_supervisao_campo.py:48-72,91-101,153-169`, `app/colaboradores/services/estrutura.py:231-244,495-523`.
+5. **Cumprido na configuração atual.** Campo fica com Minha equipe. SUP e GER perdem essa concessão na sombra. As demais permissões efetivas continuam pela fonte legada. `app/colaboradores/migrations/0063_conta_campo.py:74-81`, `app/core/views_contas_setores.py:281-295,318-328`, `app/colaboradores/queries.py:114-117`.
+6. **Cumprido na dependência de acesso.** Ícone e página consultam `tem_acao`. A implementação das três novas telas e seu recorte ainda são [nao verificado]. `app/api/painel_do_app.py:58`, `app/core/views_gestao_campo.py:9-16`.
+
+**Caso de origem e independência**
+
+- As duas ordens de bloqueio fecham pela leitura do código e pelas asserções dos testes. A espécie interna conserva credenciais, direitos e ligação, enquanto a Campo determina acesso móvel e elegibilidade para postos. DP isolada não entra no universo Campo. `app/colaboradores/tests/test_contas_setores_escritor.py:457-489`, `app/core/tests/test_gestao_campo.py:82-107`.
+- Criar, atribuir, trocar, liberar, praças, bloquear e reativar operam sobre a conta indicada. As consultas de titular distinguem espécies. As travas transacionais alcançam ambas as ligações quando necessário para serializar atos. `app/colaboradores/services/contas_setores.py:269-290,334-429`, `app/colaboradores/services/estrutura.py:428-493`.
+- Desligamento bloqueia ambas na mesma transação. Readmissão restaura somente o login pessoal. `app/colaboradores/services/desligamento.py:187-197,244-245,333-350`.
+- Histórico reúne os períodos por pessoa e identifica o código de cada conta no detalhe. `app/core/atos_de_gestao.py:678-722`.
+
+**Portas e direitos**
+
+- Site, login API nos dois kernels, JWT antigo e renovação, emissão e consumo de token webview possuem recusa explícita. `/admin/` recusa login, edição, senha e exclusão individual ou em lote. `app/api/login_helpers.py:156`, `app/api/views.py:121,227,3043`, `app/api/views_core.py:170,206`, `app/api/credencial.py:114`, `app/core/views.py:1269`, `app/core/admin.py:140-154,211-258,283`.
+- `is_admin_user` exclui Campo individualmente e em lote. `contas_de_gestao` herda a exclusão. Os destinatários de avisos examinados selecionam grupos administrativos ou staff, que Campo nasce sem possuir. `app/api/login_helpers.py:95-106`, `app/colaboradores/services/estrutura.py:327-333`, `app/chamados/push_utils.py:81-110`.
+- Demais direitos de `tem_acao` preservados, inclusive equivalências e recorte de escalas. `app/colaboradores/mixins.py:349-365`, `app/core/tests/test_chave_contas.py:935-955`.
+
+**Postos, migration e concorrência**
+
+- A 0063 conserva postos e usuários. A troca de restrição é atômica, e a alteração do padrão de fábrica desativa e restaura o gatilho sob trava exclusiva. O teste cobre ida, volta e recusa de reversão com duas ligações vivas. `app/colaboradores/migrations/0063_conta_campo.py:65-113`, `app/colaboradores/tests/test_contas_setores_catalogo.py:437-458`.
+- Duas atribuições da mesma espécie são barradas pelo banco. Atribuição e bloqueio, desligamento e reativação passam pelas travas dos respectivos escritores. `app/colaboradores/tests/test_ligacao_conta.py:410-415`, `app/colaboradores/services/estrutura.py:221-238,371-395`, `app/colaboradores/services/contas_setores.py:269-290`. Prova concorrente específica destes últimos casos [nao verificado].
+- A sonda fornecida registra 216 postos ativos, cinco com dono, um dono distinto, uma ligação, um direito direto pessoal e dez superusuários ativos. `x_3_producao_hoje.txt:3-9`. Identidade comum entre esses conjuntos [nao verificado].
+
+**Fila — cinco registros**
+
+1. **Construtor — compatibilidade durante a recarga.** A 0063 acrescenta campo obrigatório com `default` de modelo, sem `db_default` persistente. O escritor antigo insere sem espécie. A inserção pode falhar nesse intervalo. RED com modelo histórico 0062 após migrate. `app/colaboradores/migrations/0063_conta_campo.py:96-97`, `app/colaboradores/services/estrutura.py:446-447`, x_4.
+2. **Construtor — testes retirados.** Repor prova de Soltar concorrendo com chegada de outro posto e de Soltar cruzado nas duas ordens. A proteção permanece relevante. O teste sequencial de tela vencida cobre apenas parte desse universo. `app/core/views_supervisao_campo.py:159-169`, `app/core/tests/test_supervisao_campo.py:602-625`, x_5.
+3. **Construtor — acabamento.** A mensagem de classificação ainda diz que Campo não recebe contas. A gaveta oferece Soltar mesmo com zero postos. `app/colaboradores/services/contas_setores.py:86-91`, `app/templates/core/partials/_supervisor_gaveta.html:34-42`.
+4. **Coordenação — numeração.** A cópia contém 0063 dependente de 0062. Colisão com migration de outra obra viva [nao verificado]. `app/colaboradores/migrations/0063_conta_campo.py:91-92`.
+5. **Coordenação — registros.** Formalizar a escolha do juiz derivado no RELATO e o teclado alfanumérico no BACKLOG. Registro final desses dois pontos [nao verificado].
+
+Leitura exclusivamente estática. Confirmação independente do hash Git, resultados de r_tc8m e r_tc9, suíte, bateria e sonda de pouso [nao verificado]. [nao verificado]
 
 ## 29/12 08:36 · sessao 559caf682937 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
 
@@ -1046,28 +1094,4 @@ RESUMO: verde | divergencias 0 | observacoes 3 | proximo: seguir os cinco itens,
 
 **3, 4 e 5.** Mantidas as respostas da primeira conferência, conforme solicitado. `x_8_primeira_conferencia.md`.
 
-## 29/12 07:51 · sessao 13869d1cb041 · ESMERIL-V2 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 4 | commit 15b5c0d08772221d92db61ac03d77710103de5f0 | proximo: devolver ao corte, teto de uma volta atingido | onde: scripts/backup_all.sh:11
-
-**Bloqueios residuais**
-
-1. O `tr` interrompido agora derruba a cópia. Porém, se o `printf` emitir parte da lista e morrer, o `tr` pode retornar 0, deixando somente os primeiros clientes para copiar. `scripts/backup_all.sh:11-31`.
-2. Uma lista com `a`, `a\nb` e `b` pode copiar somente `a` e `b` repetidamente e terminar verde. A admissibilidade e existência desses nomes na base são [nao verificado]. `scripts/backup_all.sh:7-22`.
-
-**Conferência da volta**
-
-- Os dois exemplos de x_2 foram corrigidos, inclusive o nome com espaço. `scripts/backup_all.sh:11-22`.
-- `IFS` e `set -f` não afetam o processo próprio de `backup_tenant.sh`. A escolha do Compose antecede ambos. `scripts/backup_all.sh:5-22`, `scripts/backup_tenant.sh:1-10`.
-- Teto respeitado pelo diff fornecido. 27 linhas alteradas de produto e 81 adicionadas de teste. `scripts/backup_all.sh:1-31`, `bin/tests/test_backup_recusa_lista_vazia.sh:1-81`.
-
-**Fila**
-
-1. TI — entrega efetiva do aviso e tratamento do rc 2. `bin/cron_run.sh:11-38`.
-2. TI — divergência entre o log anunciado e `backup.log`. `app/core/services/crons_quebrados.py:69-70`, `app/config/crons.py:327`.
-3. Construtor — item parcialmente fechado. Cobertos arquivo prometido e `mv` falho. Falta preservar uma cópia preexistente **do próprio cliente que falha**. `bin/tests/test_backup_recusa_lista_vazia.sh:26-30,66-78`.
-4. TI — colisão preexistente de cópias simultâneas do mesmo schema. `scripts/backup_tenant.sh:9-15`.
-
-Hash independente, execução dos testes, mutantes e comportamento em produção [nao verificado]. [nao verificado]
-
-_8367 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8368 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
