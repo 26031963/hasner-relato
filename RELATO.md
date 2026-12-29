@@ -20041,6 +20041,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 19:20:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1f3e066d48 (675 car., na trilha privada)
+
 **29/12 18:41:56 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c7560f4153 (1097 car., na trilha privada)
 
 **29/12 18:14:25 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ecac53ff6f (455 car., na trilha privada)
@@ -29153,3 +29155,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 19:11 colhido UI-RESCISAO-V2 r_ato3/r.rc (19:10 rc=0): código certo 67 testes OK; o defeito c4 (recusa de conta protegida) caiu nos 2 testes esperados; a suíte da pilha nova (Folha, Rescisão, Meu dia e rotinas, 8129f6591) largou às 19:10
 - 19:11 colhido PILHA-DA-BATIDA-RECALCULO-INLINE amostra_espera/r.rc (19:10 rc=0): 1.199 s medidos em produção, só leitura; as esperas são entre quem atende e o vigia_de_hora, em cima da mesma linha da empresa (somas de 41, 36, 31, 28, 25 e 24 s); a leitura do Codex (amostra_leitura) sai sozinha
 - 19:14 colhido CENTRAL-DE-ACAO-LISTA r_px2b/r.rc (19:14 rc=0): o módulo da tela dos supervisores passou três vezes no mesmo commit (af7cbf9e2), 35 testes em cada; era uma das duas provas que o laudo da próxima pessoa cobrava, e falta só a bateria c48/host; os PAREI da lista e do quadro seguem com o Ronald
+- 19:19 aval QUADRO-SOBE-B-2912-1917 registrado (PROMPTS): o quadro dos setores sobe como está, com os segundos entre o merge e a recarga aceitos pelo Ronald; os dois rearmes estão na trilha das 19:17
+- 19:19 DECISÃO TÉCNICA: o pouso do quinto (c48/pouso) religado; no elo 1 ele aceita o laudo reprovado só com a árvore lida, o literal do aval e o rearme na trilha; a mensagem do merge diz o caso aceito
+- 19:19 PROVA: a trava respondeu livre nos 4 elos do quinto e nos 3 da Resolver, cada um com a base dele; os recibos das leituras, os avais e os defeitos plantados estão verdes; falta só a bateria c48/host, em curso, e a Resolver no ar
