@@ -29141,3 +29141,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:46 leitura final da conta de campo APROVADA (laudo_c48_campo.md, 18:47) com APROVA-DIFF; só sobe com o quadro curado ou dispensado; TESTE PASSOU 3 linhas do teto (553 de 550), registrado; a volta da migration 0064 roda antes do git revert; para a lista: prova de dois Soltar cruzados, substituta e travar= sem uso
 - 18:48 aval BATIDA-A-UMA-VOLTA-2912-1846 registrado; conferência no Codex largada, construtor atrás dela
 - 18:48 DESPACHO PILHA-DA-BATIDA-RECALCULO-INLINE: conferência do aval, volta da trava e leitura -> Codex | prova e volta do meio -> pista | medida -> sombra | leitura final -> opus
+- 18:54 colhido FOLHA-GESTAO-ETAPA-3 r_icone/r.rc (18:51 rc=1) os 16 defeitos caem, mas o código certo tem 8 vermelhos em 5 testes; volto à cópia antes da suíte
