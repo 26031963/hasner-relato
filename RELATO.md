@@ -28028,3 +28028,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:48 colhido FOLHA-GESTAO-ETAPA-3 r_p2/r.rc (02:44 rc=0): acerto da tela Folha verde e os 5 defeitos pegos, 11e67b18a
 - 02:48 colhido FOLHA-GESTAO-ETAPA-3 verif_p2/r.rc (02:47 rc=0): Codex sem bloqueio, 4 na fila; a Folha entra no comboio c32
 - 02:48 superado ESCOPO-POR-BASE c30e/host/r.rc (02:47 rc=9): encerrado por mim; o c30e virou c32, com sete peças e uma suíte só: senha, miolo, tela, Resolver, Folha, campo de data e quadro dos setores
+- 02:52 colhido ESCOPO-POR-BASE construtor_s5/r.rc (02:50 rc=0): volta da senha, 6 linhas de produto e teste em 550 de 550, gravada em 8f3b693e4
+- 02:52 superado DIA-DA-BATIDA-JUIZ-UNICO cadastro/tent1/r.rc (02:48 rc=1): faltava pasta de log na cópia; a rodada única rodou depois, rc=0 às 02:50
+- 02:53 colhido AUSENCIA-UMA-VIGENTE r_7/r.rc (02:52 rc=0): prova verde no fbbc2f3fd, novos, contratos, vizinhos e os 19 defeitos pegos
+- 02:54 colhido ESCOPO-POR-BASE construtor_tc5/r.rc (02:50 rc=0): lote 5 da conta de campo com o produto em 80 de 90; os testes passaram do teto (300 de 150), volta só para encolher os testes em construtor_tc5b
+- 02:55 colhido ESCOPO-POR-BASE construtor_t1f/r.rc (02:55 rc=0): volta da tela, 5 linhas de produto e 55 de teste, gravada em 636221c5f
