@@ -28486,3 +28486,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 09:54 colhido ESMERIL-V2 volta_copia/r.rc (09:53 rc=75): não rodou, espera a do terceiro comboio; rearmada atrás dela
 - 09:54 as duas suites do terceiro comboio e da copia rearmadas, presas a pista3: a primeira espera a vaga que a suite do segundo comboio solta; a segunda, a primeira verde
 - 09:55 colhido ESCOPO-POR-BASE volta_c39e/r.rc (09:55 rc=0): suíte inteira do segundo comboio VERDE em d84567b2d, 23.354 testes, pista3, 26 min; faltam a leitura final do miolo (viva), o checador do inventário, a leitura do Codex e a bateria
+- 10:02 colhido ESCOPO-POR-BASE c39e/host/r.rc (09:56 rc=2): a leitura final do miolo reprovou por seis colunas do TXT da rescisão fora do inventário de dado pessoal, e a bateria nem começou
+- 10:02 colhido ESCOPO-POR-BASE c39e/pouso/r.rc (09:56 rc=2): nenhuma peça subiu; segundo comboio refeito como c39f
+- 10:02 colhido ESCOPO-POR-BASE construtor_ob1/r.rc (09:57 rc=75): esperava as contas no ar; rearma atrás do c39f
+- 10:02 ESCOPO-POR-BASE c39f: inventário do TXT na peça 1 e o das contas no miolo, só bin/sombra_regras_pessoais.py (19 linhas); checador real: 6 e 5 colunas fora antes, 0 depois, na árvore de cada peça (inventario/r.txt). Topo 5a66e3b51; terceiro comboio 2a8a74a69; cópia do banco 5d3fed24e; conta de campo 49fe7fb05. Suítes em fila na pista3
+- 10:02 DESPACHO TXT-RESCISAO-DOMINIO: leitura final na árvore nova -> opus | ESCOPO-POR-BASE miolo: leitura final -> opus | inventário: conferência e construção do texto exato -> Codex, atrás da bateria
+- 10:03 colhido GESTAO-DE-CAMPO-CELULAR r_10/r.rc (10:02 rc=0): a tela Meu dia em 8872e837e, código certo verde e os defeitos pegos; a primeira leitura do Codex (verif_3b) larga quando a bateria soltar a VM
