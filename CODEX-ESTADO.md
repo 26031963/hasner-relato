@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 07:27** · publicado em **29/12/2026 07:28** (UTC-3)
+> Ultima resposta processada: **29/12/2026 07:32** · publicado em **29/12/2026 07:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 07:32 · sessao d972ae6948d6 · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
+
+**Cura entregue na cópia.**
+
+- `dias_do_fato` aceita `ids_visiveis` e recorta as perguntas pela âncora autorizada. Sem o parâmetro, preserva a leitura anterior. `app/chamados/juizes.py:197-245`
+- Somente `_casos_pessoa` fornece o recorte, sem acrescentar consultas. `app/core/views_gestao_campo.py:93-95`
+
+**RED-CERTO**
+
+- R1 confere data, lista e contagem do titular antes e depois da alteração da pergunta interna. Mutante: retirar o filtro por `ids_visiveis`. `app/core/tests/test_gestao_campo.py:410-424`
+- R2 confere a data para o outro supervisor nos dois meses. Mutante: excluir todas as perguntas quando há recorte. `app/core/tests/test_gestao_campo.py:440-445`
+
+**Tetos conferidos por `git diff --numstat`:**
+
+| Categoria | Linhas somadas | Teto |
+|---|---:|---:|
+| Produto | 220 | 220 |
+| Testes | 210 | 210 | [nao verificado]
+
+Suíte, compilação e execução dos mutantes reservadas à sessão, conforme D-4. Resultados [nao verificado]. [nao verificado]
 
 ## 29/12 07:27 · sessao 17b3e345b73b · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
 
@@ -723,14 +744,4 @@ A Resolver reutiliza o calendário do Espelho, permitindo oferecer o mesmo botã
 
 A Pauta DP já oferece a saída manual ancorada no dia, usando `/pautas/contexto-dia/` e `/pautas/escrever/`. (`app/templates/core/_copiloto.html:535-543,629-650`, `app/pautas/urls.py:9-10`).
 
-## 29/12 07:01 · sessao ad0c9895d4a6 · - · - · origem=Ronald (tmux)
-
-- **Ato.** A marca `Batida.is_intervalo` já existe (`app/ponto/models.py:31`). A porta de alteração é `anotar`, que hoje rejeita esse campo pela lista `CAMPOS_ANOTAVEIS`; cabe ampliá-la e aproveitar a trilha, idempotência e bloqueio de linha existentes (`app/ponto/registro_batida.py:304-307,337-397`). Nova ação HTTP com permissão `regularizar_batida`, duas PKs, motivo obrigatório e reversão conjunta. A trilha precisa ter êxito confirmado, pois o registrador de auditoria captura falhas (`app/core/auditoria.py:17-27`). Zero criação de batidas.
-
-- **Competência.** O ato deve consultar K10, que compõe TXT vigente e marca ativa de pagamento externo (`app/folha/services/competencia_paga.py:23-63`), sob a trava da empresa (`app/folha/export.py:601-619`), além das guardas de holerite e F6. A guarda genérica permite TXT não trancado, portanto é insuficiente para o aval específico (`app/ponto/services/fechamento.py:2043-2110`). Conferir dia do turno e instantes das duas marcas antes e depois.
-
-- **Mudanças posteriores.** Flip, retratação, restauração e ajuste deixam `is_intervalo` persistido (`app/ponto/services/flip_batida.py:77-83`, `app/ponto/registro_batida.py:399-427`, `app/chamados/services/regularizacao_ext.py:149-164`). O pareador aceita uma ponta marcada e S→E adjacentes, podendo descontar outro vão (`app/ponto/turnos.py:801-868`). O contrato deve invalidar ambas as marcas quando a composição se torna inválida, com trilha. Batida nova de chão entra normalmente (L-030, `app/docs/LEIS.md:78`).
-
-- **Recálculo e aviso.** `post_save` recompõe turno, julga células e reconcilia chamados (`app/ponto/signals.py:21-49,97-115,167-172,245-258`). A relavra mensal necessita `motivo_fechamento` explícito, pois `is_intervalo` está fora do disparador automático (`app/ponto/registro_batida.py:380-397`). O sinal Resolver também ignora alterações exclusivas da flag (`app/chamados/signals.py:454-457`), exigindo ampliação do filtro e registro da rota (`app/chamados/services/lista_resolver_lavrada.py:302-308`). Aproveitar o mecanismo de aviso existente. O ato administrativo deve exigir relavra bem-sucedida, visto que os sinais são defensivos e podem engolir falhas.
-
-_8343 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8344 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
