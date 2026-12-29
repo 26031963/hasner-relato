@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 06:56** · publicado em **29/12/2026 06:56** (UTC-3)
+> Ultima resposta processada: **29/12/2026 07:02** · publicado em **29/12/2026 07:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 07:02 · sessao 176f00992c28 · - · - · origem=Ronald (tmux)
+
+- Meio da jornada: `batidas_do_dia_turno` fornece o universo apurável do dia da jornada (`app/ponto/turnos.py:3442-3471`), e `turnos_do_colab` admite ensaio com histórico em memória (`:1864-1884`). O pareador já consome `is_intervalo` como marca interna (`:1177-1191`, `:1333-1386`). A autoridade sobre a intenção da saída é a confirmação do admin. O relógio sozinho não distingue pausa de ressunção de outro serviço. O ensaio deve preservar vínculo, dias vizinhos e identidade das marcas, reconhecendo o par pela autoridade `intervalos_do_turno` (`:485-530`).
+- Última E: os quatro dias do col468 são candidatos segundo x_2. A L-115 (`app/docs/LEIS.md:158`) pode fechar a saída pela posição depois de reconhecer a pausa, mas o juiz exige DNA, candidata unitária aberta, proximidade da saída e abstenção da ata (`app/ponto/turnos.py:928-1011`, `:1049-1086`). Se permanecer aberto, conserva a pendência e a porta de inversão, sem inventar saída. Efeito específico não verificado.
+- Dois serviços suspeitos: comp11 col922 em 01/11, jornada aparente de 24h10 para 480 min previstos; comp12 nenhum caso inequívoco entre os candidatos até 120 min. São inferências das marcas x_2, não confirmação de postos.
+- Entrada: PAR encerrada (`app/docs/BACKLOG.md:2202`), INTERVALO-PRE-ASSINALADO fechada (`:2973`), MOTOR-LE-O-TURNO encerrada (`:2586`), DIA congelada (`app/docs/CORTES.md:3612`, `app/docs/BACKLOG.md:1950`). Não reabrir juiz. INTERVALO-DECLARADO pertence à RESOLVER-F1 (`:1722`, `:2598`) e trata da saída ausente; o botão trata de duas batidas existentes. Compartilham ensaio e recálculo. Alteração de autoridade ainda em unificação deve ser fatia da dona (`CLAUDE.md:273-276`). A ação humana ainda não existe, apesar de o cálculo reconhecer as marcas conforme x_3.
+- Casos de limite: 109 min para devida 60 entra; 109 para devida 120 fica pago; 110 para devida 120 entra; 121 segue para DP (x_1/x_4). Piso de descanso reconhecido de 15 min (`app/ponto/turnos.py:525-530`) exige verificar o resultado do juiz em pausas devidas curtas.
+
+## 29/12 07:02 · sessao 825fc76a3b87 · - · - · origem=Ronald (tmux)
+
+O recálculo já possui a cadeia necessária de sinais, cartório, fechamento e DiaPago. A alteração da marca exige acrescentar `is_intervalo` à porta `anotar` e ao gatilho de atualização da Resolver, além de assegurar a relavra final do par. (`app/ponto/registro_batida.py:301-395`, `app/ponto/signals.py:167-171,245-258`, `app/chamados/signals.py:458-473`).
+
+A Resolver reutiliza o calendário do Espelho, permitindo oferecer o mesmo botão sem outra interface. O caso sai quando sua premissa é refutada pelo cartório, permanecendo os demais casos vivos. (`app/chamados/views_resolver.py:367-378`, `app/chamados/services/resolver.py:288-315`).
+
+A Pauta DP já oferece a saída manual ancorada no dia, usando `/pautas/contexto-dia/` e `/pautas/escrever/`. (`app/templates/core/_copiloto.html:535-543,629-650`, `app/pautas/urls.py:9-10`).
+
+## 29/12 07:01 · sessao ad0c9895d4a6 · - · - · origem=Ronald (tmux)
+
+- **Ato.** A marca `Batida.is_intervalo` já existe (`app/ponto/models.py:31`). A porta de alteração é `anotar`, que hoje rejeita esse campo pela lista `CAMPOS_ANOTAVEIS`; cabe ampliá-la e aproveitar a trilha, idempotência e bloqueio de linha existentes (`app/ponto/registro_batida.py:304-307,337-397`). Nova ação HTTP com permissão `regularizar_batida`, duas PKs, motivo obrigatório e reversão conjunta. A trilha precisa ter êxito confirmado, pois o registrador de auditoria captura falhas (`app/core/auditoria.py:17-27`). Zero criação de batidas.
+
+- **Competência.** O ato deve consultar K10, que compõe TXT vigente e marca ativa de pagamento externo (`app/folha/services/competencia_paga.py:23-63`), sob a trava da empresa (`app/folha/export.py:601-619`), além das guardas de holerite e F6. A guarda genérica permite TXT não trancado, portanto é insuficiente para o aval específico (`app/ponto/services/fechamento.py:2043-2110`). Conferir dia do turno e instantes das duas marcas antes e depois.
+
+- **Mudanças posteriores.** Flip, retratação, restauração e ajuste deixam `is_intervalo` persistido (`app/ponto/services/flip_batida.py:77-83`, `app/ponto/registro_batida.py:399-427`, `app/chamados/services/regularizacao_ext.py:149-164`). O pareador aceita uma ponta marcada e S→E adjacentes, podendo descontar outro vão (`app/ponto/turnos.py:801-868`). O contrato deve invalidar ambas as marcas quando a composição se torna inválida, com trilha. Batida nova de chão entra normalmente (L-030, `app/docs/LEIS.md:78`).
+
+- **Recálculo e aviso.** `post_save` recompõe turno, julga células e reconcilia chamados (`app/ponto/signals.py:21-49,97-115,167-172,245-258`). A relavra mensal necessita `motivo_fechamento` explícito, pois `is_intervalo` está fora do disparador automático (`app/ponto/registro_batida.py:380-397`). O sinal Resolver também ignora alterações exclusivas da flag (`app/chamados/signals.py:454-457`), exigindo ampliação do filtro e registro da rota (`app/chamados/services/lista_resolver_lavrada.py:302-308`). Aproveitar o mecanismo de aviso existente. O ato administrativo deve exigir relavra bem-sucedida, visto que os sinais são defensivos e podem engolir falhas.
 
 ## 29/12 06:56 · sessao d1c9f678ff23 · ESMERIL-V2 · leitura · origem=Code
 
@@ -525,88 +551,4 @@ RESUMO: bloqueia 2 | fila 1 | commit 714c55036b2face5a5adce8cc41c17b7a62dbdd8 | 
 - O fechamento impede novos pedidos e preserva os executores existentes. `bin/pista.sh:144-146,167-168,280-286`.
 - Ensaios relatados e hash Git da cópia [nao verificado].
 
-## 29/12 05:29 · sessao b4d0d2aba2fb · PROVA-NA-MEMORIA · leitura · origem=Code
-
-RESUMO: decisao a | proximo: simplificar os quatro blocos | onde: x_3_instala_pista2.txt:2,37
-
-- **Mesma classe? Sim.** Concorrência no procedimento manual de instalação.
-- x_1, B2 — “Duas instalações simultâneas podem passar pelo MD5 antigo.” `x_1_leitura_1.md:6`.
-- x_2, B3 — “O `cat >` trunca o auxiliar antes de adquirir a trava.” `x_2_leitura_2.md:5`.
-- **Decisão a.** Elimina os scripts auxiliares, preserva a trava existente e atende à MENOS-E-MAIS. `CLAUDE.md:179-184`.
-- A opção b deixa B4 e B5 sem solução, mesmo com um único operador. O corte exige esperar esvaziar e entregar a volta. `x_5_corte.txt:8`; `x_2_leitura_2.md:6-7`.
-- Impacto declarado: zero colaboradores e zero minutos. `x_5_corte.txt:3`.
-- Preservar os argumentos de `docker ps`, tratar erro e timeout como ocupado e conferir o prazo total. As 360 iterações podem ultrapassar 60 minutos após acrescentar o timeout. `x_3_instala_pista2.txt:12-13`.
-- Preservar o retorno do `flock`, inclusive 73, depois de emitir eventual aviso. `x_3_instala_pista2.txt:37`.
-- **Aspas e `$`: sim.** O delimitador entre aspas protege o conteúdo do heredoc e as aspas externas preservam o argumento de `bash -c`. Colagem interativa efetiva [nao verificado].
-- **Entrada padrão:** `pista.sh` não a lê. O executor recebe `DEVNULL` e o `tail` recebe o arquivo de log. `bin/pista.sh:167-168,233,251,276-340`.
-- **Ainda pode ficar fechada sem aviso explícito? Sim.** A conferência do MD5 após a troca pode chamar `para` sem mencionar o fechamento. `x_3_instala_pista2.txt:9-11,27-29`; `x_4_volta_pista2.txt:19-21`.
-- Emitir a instrução de reabertura antes do fechamento e repeti-la nas falhas até a abertura confirmada.
-- `--abre` também pode ficar aguardando a trava de admissão. `bin/pista.sh:34-37,280-287`. Interrupções reais e travamentos [nao verificado].
-
-DECIDIDO PELA LEI `CLAUDE.md:179-184,231-235` — opção a, contestável.
-
-## 29/12 05:28 · sessao ba5891f6b72c · AUSENCIA-UMA-VIGENTE · construtor · origem=Code
-
-RESUMO: cura entregue | proximo: Code conferir RED e mutantes | onde: `app/ponto/services/dia_decidido.py:544`
-
-A palavra do dia usa os minutos rateados. O Histórico e o relatório em lote recebem o total do lançamento. `app/ponto/services/dia_decidido.py:556-558,624,662`
-
-### Diff contra a BASE
-
-| Arquivo | Adições | Remoções |
-|---|---:|---:|
-| `app/ponto/services/dia_decidido.py:444` | 13 | 13 |
-| `app/ponto/services/espelho.py:329` | 1 | 1 |
-| `app/colaboradores/services/calendario.py:931` | 1 | 1 |
-| `app/folha/export.py:127` | 1 | 1 |
-| `app/folha/tests/test_falta_coberta_por_abono.py:91` | 27 | 39 |
-
-**Saldo líquido do produto: 0. Saldo dos testes: −12.** Ambos dentro do teto, conforme `git diff --numstat`. [nao verificado]
-
-### Mutantes a executar
-
-Sítios em `app/ponto/services/dia_decidido.py`:
-
-| Linha | Substituição literal | Asserção esperada |
-|---:|---|---|
-| 662 | `cartao = cartao_do_dia(a, dia=a.data)` | R1 |
-| 624 | `out[d] = cartao_do_dia(a)` | R3 |
-| 486 | `rotulo_de(cobertura)` | R2/R3 |
-| 557 | `if _falta_alcancada(ausencia.data, ausencia.colaborador.empresa):` | R3 |
-| 582 | `'rotulo': rotulo_de(ausencia),` | R3 |
-| 558 | `minutos = ausencia.minutos` | R2/R3 |
-
-Mutante adicional em `app/ponto/services/espelho.py:329`: retirar `dia=_d['data'],`.
-
-As asserções correspondentes estão em `app/folha/tests/test_falta_coberta_por_abono.py:109-123`.
-
-### Mensagem para o merge
-
-Além dos 1.100 minutos retirados de dois colaboradores, há alteração textual em oito dias de outros três colaboradores, correspondentes a 3.900 minutos já descontáveis. A medida anterior antecedeu essa alteração textual. [nao verificado] — dado fornecido, anexo x_1, item 5.
-
-RED, mutantes e suíte ficam para certificação pelo Code, conforme D-8. [nao verificado] [nao verificado]
-
-## 29/12 05:27 · sessao 0686d7d11203 · PROVA-NA-MEMORIA · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 1 | commit 714c55036b2face5a5adce8cc41c17b7a62dbdd8 | proximo: corrigir os quatro blocos | onde: x_4_instala_pista2.txt:2
-
-**Bloqueios**
-
-- B3 — O `cat >` trunca o auxiliar antes de adquirir a trava. Uma colagem concorrente pode interromper a leitura do script ativo depois do `--fecha`, deixando a pista fechada silenciosamente. `x_4_instala_pista2.txt:2,23,37`; `x_4_volta_pista2.txt:2,17,24`.
-- B4 — Docker travado indefinidamente impede a drenagem de respeitar os 60 minutos, mantendo a pista fechada. `x_4_instala_pista2.txt:12-13,23-24`.
-- B5 — No esgotamento da espera, `--abre` pode falhar e o bloco anunciar falsamente que reabriu. `x_4_instala_pista2.txt:24`; `x_4_volta_pista2.txt:18`; `bin/pista.sh:283-286`.
-
-**Respostas**
-
-1. B1 fecha. O `if` protege inclusive o heredoc na colagem interativa, linha a linha. As aspas estão corretas. `x_4_instala_pista2.txt:1-2,36-38`.
-2. B2 fecha quanto à preservação do MD5 anterior. A trava é comum aos dois blocos e `-o` impede sua herança pela prova. A segunda instalação após a volta reutiliza a cópia preservada. `x_4_instala_pista2.txt:17,22,37`; `x_4_volta_pista2.txt:19-20,24`; `bin/pista.sh:167-168`.
-3. F2 fecha quando o Docker retorna erro. O aviso torna a lista de vivos não vazia. O travamento indefinido permanece em B4. `x_4_instala_pista2.txt:12-13`.
-4. A pista3 repete os mesmos mecanismos e achados. `x_4_instala_pista3.txt:1-38`; `x_4_volta_pista3.txt:1-25`.
-
-**Fila**
-
-- F3 — O retorno externo fica invertido: sucesso da instalação retorna 1 e disputa pela trava retorna 0. `x_4_instala_pista2.txt:37`; `x_4_volta_pista2.txt:24`.
-
-Execução real dos blocos e reprodução das corridas [nao verificado].
-
-_8323 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8326 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
