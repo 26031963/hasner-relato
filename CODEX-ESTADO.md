@@ -1,7 +1,335 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 07:02** · publicado em **29/12/2026 07:02** (UTC-3)
+> Ultima resposta processada: **29/12/2026 07:10** · publicado em **29/12/2026 07:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 07:10 · sessao 6e7a49623c2a · FOLGA-NO-RESOLVER-DIA · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 1 | commit 53c5d85ce5adb9dc291ae937fdc66ea8cc33686a | proximo: devolver ao corte | onde: app/ponto/services/ausencia.py:1316
+
+**BLOQUEIO 1 — Competência trancada sem mensal aprovado**
+
+- O juiz consulta a tranca somente quando existe TXT. Sem TXT, a F6 consulta exclusivamente o status do mensal. O Desfazer pode passar com mensal aberto e tranca vigente. `app/ponto/services/fechamento.py:2079-2111`, `app/ponto/janelas.py:105-114`.
+- Reprodução pela tela: conceder abono sobre falta, aprovar somente outro colaborador da mesma empresa pela seleção do fechamento e cancelar o abono original. A aprovação selecionada pode trancar a empresa inteira. `app/ponto/views.py:1302-1304`, `:1390-1395`, `:2498`.
+- RED: repetir `test_desfaz_com_falta_por_baixo` mantendo o mensal aberto, com a tranca vigente. A recusa esperada falharia. `app/ponto/tests/test_folga_no_resolver_dia.py:234-245`.
+
+**BLOQUEIO 2 — Corrida entre a consulta e a aprovação**
+
+- A aprovação pela tela grava o mensal sem adquirir as mesmas travas do cancelamento. Pode intercalar sua gravação entre o retorno favorável do juiz e `_decidir_no_ato`. `app/ponto/services/fechamento.py:1647-1656`, `app/ponto/views.py:1390-1395`, `app/ponto/services/ausencia.py:1316-1320`.
+- RED concorrente: pausar o cancelamento após o juiz, aprovar e trancar pela outra sessão, retomar o cancelamento e exigir preservação da ausência e da célula. `app/ponto/tests/test_folga_no_resolver_dia.py:234-245`. Execução [nao verificado].
+
+**Demais conferências**
+
+- **Guarda:** aprovação, holerite publicado e TXT na guarda são recusados antes da escrita. A F6 verifica mensal aprovado ou exportado. `app/ponto/services/fechamento.py:2078-2111`, `app/ponto/janelas.py:105-114`.
+- **Trilhas:** quando há veto, a exceção antecede as gravações e os registros do cancelamento. A recusa possui registro próprio. `app/ponto/services/ausencia.py:1314-1324`, `app/ponto/views.py:2970-2986`, `app/core/respostas.py:164-166`.
+- **Escopo:** a guarda nova alcança ausência aprovada de tipo marcado com célula justificada pelo admin, inclusive lançamento manual. Tipo não marcado ganha somente a consulta de marca, introduzida antes desta volta. Férias conservam a recusa própria. `app/ponto/services/ausencia.py:173-179`, `:1308-1318`. Cadastro efetivo em produção [nao verificado].
+- **Recusas:** individual devolve a frase pelo envelope existente. Lote devolve JSON com a primeira recusa e continua processando os demais registros. `app/ponto/views.py:2503-2517`, `:2985-2986`.
+- **Chamado e gaveta:** o chamado oferece rejeição de ausência aberta. A gaveta apresenta a recusa do Resolver e encaminha o Desfazer para Ausências. `app/chamados/services/resolver_caso.py:217-256`, `app/templates/chamados/partials/_js_resolver.html:575-579`, `app/templates/colaboradores/partials/_calendario_grade.html:156`.
+- **Sem veto:** Desfazer, refazer e preservação do outro dia continuam cobertos pelos testes existentes. `app/ponto/tests/test_folga_no_resolver_dia.py:207-264`.
+
+**Fila — 1 achado novo:** o link Desfazer abre o registro, mas o painel da ausência aprovada não oferece cancelamento próprio. O cancelamento disponível fica na barra de seleção da lista. `app/templates/ponto/ausencias.html:116-151`, `app/templates/ponto/partials/painel_ausencia.html:293-352`.
+
+Leitura estática concluída. Hash independente, execução dos REDs, pista e produção [nao verificado].
+
+## 29/12 07:10 · sessao 84c78f997ace · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
+
+Acerto entregue na cópia.
+
+- D-1. Fotografia antes da primeira medição. `app/core/tests/test_gestao_campo.py:467`
+- D-2. Comparação das medidas ao final da captura SQL. `app/core/tests/test_gestao_campo.py:476`
+
+**Diff:** 2 inserções, 2 remoções. Contagem contra `9241031b` preservada em todos os arquivos. `git diff --check` passou.
+
+**R1:** o mutante grava `viu_em` ao abrir a tela. A nova ordem deve detectar essa gravação. `app/core/views_gestao_campo.py:110`
+
+RED e verde aguardam certificação da sessão. [nao verificado] [nao verificado]
+
+## 29/12 07:10 · sessao 43d0a36db1b3 · ESMERIL-V2 · leitura · origem=Code
+
+RESUMO: verde | pastas 12 | teto 500 linhas de produto e 600 de teste, 3 voltas | sobe depois da virada | proximo: aval para construir | onde: app/core/media_protegida.py:14
+RECOMENDACAO: liberar cada arquivo somente para quem tem o direito de consultar aquele documento e alcança a pessoa a quem ele pertence, preservando o acesso do próprio colaborador. (x_1, app/colaboradores/mixins.py:238)
+
+### 1. Contrato por pasta
+
+São 12 pastas encontradas em produção, duas adicionais previstas pelo código e arquivos soltos na raiz. Os direitos abaixo são o contrato proposto. (x_2; app/ponto/models.py:942; app/chamados/services/competencia_trancada.py:47)
+
+| Pasta e quantidade (x_2) | Conteúdo, escritor e tela | Direito hoje | Módulo depois da virada (x_3) |
+|---|---|---|---|
+| `ausencias/` — 6.121 | Atestados e documentos enviados pelo DP ou colaborador. Lista de ausências, gaveta e Resolver. `app/ponto/views.py:2154`, `app/api/views.py:1830`, `app/templates/ponto/ausencias.html:172` | `ver_ausencias` | Faltas — DP, SUP |
+| `batidas/` — 151.664 | Selfies gravadas pelo registro da batida. Dashboard e ficha. `app/ponto/registro_batida.py:460`, `app/templates/colaboradores/detalhe.html:186` | `ver_inconsistencias`, escolhida sobre `ver_dashboard_gestao` por pertencer ao Ponto | Ponto — SUP, DP, GER |
+| `fotos_batidas/` — 152.567 | Segundo registro da selfie, alimentado pela API. Tela pelo campo da batida. `app/ponto/registro_batida.py:463`, `app/api/views.py:851` | Mesmo direito de `batidas/` | Ponto |
+| `colaboradores/` — 193 | Foto cadastral, gravada no cadastro e onboarding. Ficha, edição e cobertura. `app/core/views.py:1071`, `app/colaboradores/views.py:1600`, `app/ponto/views.py:3324` | `ver_cadastro`, escolhida sobre `editar_cobertura` por ser foto cadastral | Cadastro — DP, SUP, GER |
+| `chamados/` — 757 | PDF de espelho anexado ao chamado. Detalhe do chamado. `app/relatorios/services.py:92`, `app/relatorios/views.py:1078` | `ver_relatorios` com `ver_inconsistencias`, pois contém espelho de ponto. Alternativa: `gerir_chamados` | Ponto |
+| `holerites/` — 1.839 | PDF individual e original dos lotes, gravados pelo processamento da folha. Holerites e histórico. `app/holerite/motor.py:424`, `:504`, `app/templates/holerite/historico_lotes.html:32` | Individual: `ver_folha`. Original: `editar_folha`, direito já exigido no histórico (`views.py:1787`) | Folha — DP, GER vê; original exige Faz |
+| `cartoes_lote/` — 794 | Cadernos PDF e logs da geração. Tela de progresso e download. `app/relatorios/lote_espelho.py:124`, `:253`, `app/relatorios/views.py:1361` | PDF: `ver_relatorios` com `ver_inconsistencias`. Logs: Sistema | Ponto; Sistema para logs |
+| `importacoes/` — 5 | Arquivos AEJ. Importador legado e administração somente leitura. `app/ponto/models.py:205`, `app/ponto/admin.py:25` | `ver_inconsistencias`, escolhida sobre `ver_relatorios`, com alcance integral comprovado | Ponto |
+| `envios/` — 1 | Logs de envio de holerites. `app/holerite/views.py:650-676`. URL em tela [nao verificado] | `ver_saude_sistema`, escolhida sobre `editar_folha`, por serem logs operacionais | Sistema — TI, GER |
+| `lotes/` — 16 | Logs do processamento de holerites. `app/holerite/views.py:1640-1675`. URL em tela [nao verificado] | Mesmo critério de `envios/` | Sistema |
+| `porta_export/` — 44 KB | Logs da medição da exportação. `app/folha/porta_export.py:1495`. Quantidade e tela [nao verificado] | `ver_saude_sistema`, escolhida sobre `ver_folha` | Sistema |
+| `plano/` — 9 | Servida diretamente pelo Caddy. Conteúdo e escritor [nao verificado]. `Caddyfile:34-36` | Sistema, mediante origem comprovada. Acesso público depende de comprovação do conteúdo | Sistema |
+| `cartas_permuta/` — presença [nao verificado] | Documentos da permuta. `app/ponto/portas/carta_permuta.py:29`. Tela direta [nao verificado] | `ver_ausencias`, escolhida sobre `ver_escalas`, pois a decisão exige `editar_ausencias` (`:18-26`) | Faltas |
+| `competencia_trancada/` — presença [nao verificado] | Logs operacionais. `app/chamados/services/competencia_trancada.py:317`. Tela [nao verificado] | `ver_saude_sistema`, escolhida sobre `gerir_chamados` | Sistema |
+| Raiz da mídia — 12 arquivos | HTML, CSV, PDF e PNG listados no x_2. Escritor confirmado de `invariantes_chamados.html` em `app/chamados/management/commands/auditar_invariantes_chamados.py:1891` | Sistema com origem comprovada; demais recusados | Sistema |
+
+A raiz inclui `smoke_lote_faltas.pdf`, `img_test.png`, `furos_preview.html`, `prontidao_ra.html`, `invariantes_chamados.html`, `perseguicao.html`, `mapa_chamados_v1.html`, `furos_batidas_2026-07-18.csv`, `painel.html`, `evolucao.html`, `auditoria_folha_jun2026.html` e `teste_espelho.pdf`. Conteúdo efetivo [nao verificado]. (x_2)
+
+### 2. A pessoa e a autoridade
+
+O contrato exige cumulativamente conta ativa, `tem_acao`, registro pertencente ao cliente da requisição e titular dentro de `get_colaboradores_visiveis`. As autoridades existentes são `app/colaboradores/mixins.py:198-266,322-337`.
+
+- DP e demais perfis amplos alcançam todos; Supervisão alcança empresas dos seus setores; supervisor de posto alcança os postos dos quais é efetivamente dono. (`mixins.py:198-266`)
+- A conta CAMPO será um vínculo ativo, sem login próprio. O login pessoal abre Minha equipe pelos postos de que é dono. Campo fica sem os módulos Faltas, Férias, Escala e Postos, pela emenda posterior ao x_3. (`app/docs/CORTES.md:3569-3575`)
+- Portanto, ter `gestao_campo` não dá acesso aos atestados, holerites ou selfies de terceiros. Sua consulta de ausências permanece restrita aos dias. (`app/docs/CORTES.md:3530,3573`)
+
+**Identificação pelo caminho completo gravado no banco**
+
+| Campo | Caminho até o titular ou universo |
+|---|---|
+| `Ausencia.documento` | Ausência → colaborador, inclusive documento referenciado pela raiz. `app/ponto/models.py:748,782`, `app/ponto/views.py:2140` |
+| `Batida.foto` | Batida → colaborador. `app/ponto/models.py:27,83` |
+| `FotoBatida.foto` | Foto → batida → colaborador. `app/ponto/models.py:1072-1076` |
+| `Colaborador.foto` | O próprio registro cadastral. `app/colaboradores/models.py:355` |
+| `Holerite.arquivo` | Holerite → colaborador, respeitando também a empresa histórica do documento. `app/holerite/models.py:103-126` |
+| `FollowupChamado.anexo_pdf` | Followup → chamado → colaborador. `app/chamados/models.py:52,1893,1906` |
+| `CartaPermuta.documento` | Colaborador e contraparte. O mesmo arquivo pode ter duas referências. `app/ponto/models.py:938-942`, `app/ponto/services/troca_de_plantao.py:139-144` |
+| `LoteEspelho.arquivo` | Empresa e alvo. Alvo vazio significa empresa inteira, sem lista histórica congelada. `app/relatorios/models.py:98-135` |
+| `LoteHolerite.arquivo_original` | Lote possivelmente multiempresa, inclusive páginas sem identificação. `app/holerite/models.py:13-25` |
+| `ImportacaoAEJ.arquivo` | Importação → importador; titular individual e empresa ausentes do modelo. `app/ponto/models.py:205-220` |
+
+Para arquivos coletivos, exigir alcance comprovado sobre todo o conteúdo. Quando faltar a composição histórica, exigir autoridade de alcance integral no cliente. Referências múltiplas precisam ser examinadas juntas. (`app/relatorios/models.py:98-123`, `app/holerite/models.py:13-25`)
+
+### 3. O que muda hoje
+
+- Das 27 contas de equipe, 10 são superusuárias e 17 comuns. Para cada direito medido, 16 comuns possuem o direito e uma abre arquivos apesar de não possuí-lo. A proteção pelo direito beneficia imediatamente **1 de 17 comuns (5,9%)**. (x_2)
+- As outras 26 contas passam pelo requisito do direito medido. O número adicional barrado pelo alcance pessoal é [nao verificado]. (x_2)
+- Antes da virada, o valor principal está no isolamento por titular, cliente e origem do arquivo. Depois, a divisão dos módulos passa a restringir efetivamente os documentos. (x_3, x_4)
+
+### 4. Outras portas de abertura
+
+| Porta | O que confere hoje |
+|---|---|
+| Atestado por ID | `ver_ausencias`, registro e documento raiz. Falta alcance pessoal. `app/ponto/views.py:2127-2152` |
+| Holerite web | Titular ou `ver_folha`. Falta alcance do gestor. `app/holerite/views.py:1237-1251` |
+| Holerite por token | Assinatura, ID, titular atual e validade de 24 horas. Token sem schema explícito; possibilidade efetiva de colisão entre clientes [nao verificado]. `app/holerite/link_temporario.py:29-55` |
+| Foto do aplicativo | POST autenticado, batida própria. GET nativo independente [nao verificado]. `app/api/views.py:839-864`, `app/api/views_core.py:814-839` |
+| API nativa de holerite | Autenticação e holerite do próprio titular. `app/api/views.py:1197-1272` |
+| Anexo de chamado | `ver_relatorios` ou chamado do universo permitido ao titular. `app/relatorios/views.py:1078-1105` |
+| Espelho PDF, avulso e lote | `ver_relatorios`; busca pessoa ou lote sem recorte pessoal explícito. `app/relatorios/views.py:1110-1193,1360-1379` |
+| Exportações | Maço de holerites exige `ver_folha`; ZIP de atestados exige `ver_relatorios`, `ver_folha`, `ver_ausencias` e empresa selecionada. TXT/PDF da folha exige `ver_folha`. `app/holerite/views.py:917-948`, `app/relatorios/views.py:350-398`, `app/folha/views.py:664-679` |
+| Cron e jobs | Processamento do lote escolhe schema e lê o arquivo internamente. Cron de selfie verifica registros no banco. `app/holerite/management/commands/processar_lote_holerite.py:29-54,88`, `app/ponto/management/commands/marcar_foto_ausente_retro.py:60-76` |
+| Caddy | `/plano/*` aberto diretamente; a mídia protegida recebe autorização do Django. `Caddyfile:11-16,34-36` |
+
+As portas administrativas que entregam os mesmos documentos precisam compartilhar a guarda proposta. A emissão pública de comprovante de autenticidade, que confere HMAC e devolve dados da prova, conserva seu contrato. (`app/holerite/views.py:871-914`)
+
+### 5. O próprio colaborador
+
+Preservar as próprias selfies, foto cadastral, holerites no site e aplicativo, links temporários válidos e anexos de chamados autorizados. A porta `/media` já recusa os demais arquivos ao colaborador comum. (`app/core/media_protegida.py:20-43`, `app/holerite/views.py:1237-1251`, `app/api/views.py:1231-1272`, `app/relatorios/views.py:1091-1105`)
+
+### 6. Órfãos e isolamento
+
+O código registra quatro atestados órfãos medidos em outubro e admite PDFs órfãos após rollback. Existência e quantidade atuais [nao verificado]. (`app/ponto/services/ausencia.py:715-725`, `app/holerite/motor.py:405-408`)
+
+**Contrato:** recusar e registrar, inclusive para superusuário, quando faltar vínculo ou origem comprovada. Preservar o arquivo. A mídia usa raiz compartilhada; logs com nomes por ID podem colidir entre clientes. (`app/config/settings/base.py:103`, `app/config/settings/saas.py:109-112`, `app/holerite/views.py:662`)
+
+### 7. Custo
+
+Hoje, a autorização de staff acrescenta zero consultas na porta. A ficha carrega até 60 batidas e o dashboard até 30. (`app/core/media_protegida.py:14-17`, `app/colaboradores/views.py:1151-1167`, `app/core/views.py:1170-1180`)
+
+Caminho proposto: índice nos dois campos de selfie, consulta `EXISTS` pelo caminho exato com subconsulta dos titulares visíveis, mais o custo das autoridades de acesso. Uma busca de titular por foto; permissões conferidas a cada requisição. Resposta efetiva do Caddy com `private, no-store`. Quantidade total de consultas e latência [nao verificado]. (`app/ponto/models.py:83,1072-1080`, `Caddyfile:11-16`)
+
+### 8. Trilha
+
+Existe log HTTP com ator, endereço e status, com retenção configurada de sete dias. Abertura documental por gestor carece de evento próprio; o `visto_em` do holerite é do titular. (`app/gunicorn.conf.py:48-50`, `app/core/middleware.py:150-163`, `app/core/management/commands/rotacionar_access_log.py:31`, `app/holerite/views.py:1281-1303`)
+
+Nesta obra cabe o registro de recusa por vínculo ausente. A auditoria completa de leitura documental fica como outra obra, apoiada no escritor existente. (`app/core/observ.py:94-106`)
+
+### 9. Ordem
+
+Depois da virada, conforme a preservação de direitos antes dela. A espera pela competência 12 foi revogada; permanece o aval específico da virada. (`app/docs/CORTES.md:2926,3315-3321`)
+
+Senha, miolo e tela seguem no primeiro comboio disponível pelo x_1. T2 antecede a conta CAMPO e as três telas do celular. Ler as autoridades resultantes e renumerar as migrations sobre a base consolidada. (`app/docs/CORTES.md:3458-3459,3578`)
+
+Cruzamentos conhecidos são `colaboradores/mixins.py` com ESCOPO-POR-BASE, `ponto/models.py` com Cobertura e `relatorios/views.py` com a proteção do universo de chamados. A correção de autoria do `core/observ.py` vem pelo x_1. Sobreposição efetiva com cópias em construção [nao verificado]. (`app/docs/CORTES.md:2918,3065,2332`)
+
+### 10. Teto da obra
+
+Estimativa proposta de **500 linhas de produto, 600 de teste, três voltas**, ainda sem construção. [nao verificado] [nao verificado]
+
+| Fatia | Arquivos previstos | Produto/teste | [nao verificado]
+|---|---|---:|
+| 1. Titulares e direitos | `core/media_protegida.py`, `ponto/models.py`, migrations de índices, `core/tests/test_media_protegida.py` | 180/220 |
+| 2. Portas diretas e lotes | `ponto/views.py`, `holerite/views.py`, `relatorios/views.py` e testes correspondentes | 200/240 |
+| 3. Origem, órfãos e entrega | `core/media_protegida.py`, `Caddyfile` e testes de integração | 120/140 |
+
+O Caddyfile exige encaminhamento fora da faixa de escrita do construtor Codex. Pouso coordenado das fatias, após RED, defeitos plantados, suíte inteira e verificação. (`.claude/skills/codex-e-agentes/SKILL.md:35-43`, `app/docs/CORTES.md:2925`)
+
+| Caso | Defeito a plantar |
+|---|---|
+| 1. Equipe sem direito, com URL conhecida | Restaurar a liberação por `is_staff`. |
+| 2. Direito válido, titular fora do alcance | Retirar o filtro de colaboradores visíveis. |
+| 3. Cliente diferente, IDs coincidentes | Consultar fora do cliente da requisição. |
+| 4. Titular acessa seus próprios documentos | Retirar a autorização pelo titular. |
+| 5. Arquivo coletivo com uma pessoa fora do alcance | Autorizar apenas pela primeira referência. |
+| 6. Órfão ou caminho desconhecido | Liberar por prefixo ou superusuário. |
+| 7. Atestado, holerite ou anexo por porta direta | Suprimir a guarda compartilhada. |
+| 8. Permissão retirada entre duas aberturas | Reutilizar autorização anterior ou cache público. |
+
+Casos propostos para as brechas demonstradas em `app/core/media_protegida.py:14-43`, `app/ponto/views.py:2132`, `app/holerite/views.py:1244`, `app/relatorios/views.py:1091` e `Caddyfile:34-36`.
+
+Contrato entregue em leitura, conforme x_1. Nenhum arquivo alterado.
+
+## 29/12 07:08 · sessao 7d1b1650be8d · - · - · origem=Ronald (tmux)
+
+- Atestados: `app/ponto/views.py:2127-2152` exige `ver_ausencias`, busca ausência pelo ID, segue `documento_referencia` e devolve bytes. Não confere alcance pessoal nem registra evento explícito de abertura.
+- Holerite web: titular ou `ver_folha`, sem recorte pessoal para gestor (`app/holerite/views.py:1237-1251`). O token assina ID do holerite e titular atual, expira em 24 horas e não exige sessão (`app/holerite/link_temporario.py:29-52`). Schema não integra o token; colisão real entre clientes [nao verificado].
+- Holerite nativo: autenticado, restrito ao titular, consulta os 24 últimos holerites e entrega PDF próprio (`app/api/views.py:1197-1272`).
+- Foto pelo aplicativo: POST autenticado restrito à própria batida (`app/api/views_core.py:814-839`, `app/api/views.py:839-864`). GET nativo de foto fora `/media` [nao verificado]. O onboarding também grava somente foto própria (`app/core/views.py:1048-1075`).
+- Anexos de chamados: `ver_relatorios` ou chamado pertencente ao colaborador no universo autorizado (`app/relatorios/views.py:1078-1105`, `app/chamados/services/janela_colab.py:49-53`). Preservar o acesso próprio.
+- PDF avulso e lote: `ver_relatorios`, sem recorte individual explícito (`app/relatorios/views.py:22-25,1110-1193,1360-1379`). ZIP/CSV de atestados exige ainda `ver_folha` e `ver_ausencias` (`app/relatorios/views.py:350-398`). Maço de holerites exige `ver_folha` e registra ator (`app/holerite/views.py:917-948`).
+- Exportações TXT/PDF: `ver_folha`, registro e conteúdo gravados (`app/folha/views.py:664-679,957-975`). Geração exige `editar_folha` (`app/folha/views.py:119-133`).
+- Verificação pública de autenticidade calcula hash do arquivo, confere HMAC e apresenta apenas os dados da prova (`app/holerite/views.py:871-914`, `app/holerite/comprovante.py:41-52`).
+- Jobs de holerites e cartões são disparados pelas views com schema determinado, fora do HTTP (`app/config/crons.py:1513-1515`, `app/holerite/management/commands/processar_lote_holerite.py:29-54,88`, `app/relatorios/management/commands/gerar_cartoes_em_lote.py:28-47`). Cron de selfie verifica registros no banco (`app/ponto/management/commands/marcar_foto_ausente_retro.py:60-76`).
+- Caddy serve `/plano/*` diretamente, enquanto `/media` passa pelo X-Accel (`Caddyfile:11-16,33-38`).
+- Trilha documental: holerite grava primeira entrega do titular, geração e uso de link; abertura por gestor sem evento individual explícito (`app/holerite/views.py:1281-1303,1415-1486`). Existe access log genérico com ator, path, status e IP, retenção configurada de sete dias (`app/core/middleware.py:130-163`, `app/gunicorn.conf.py:48-50,97-104`, `app/core/management/commands/rotacionar_access_log.py:31-32,63-84`). Disponibilidade efetiva em produção [nao verificado]. Trilha documental completa cabe em obra posterior.
+
+## 29/12 07:07 · sessao 6fdcb4cb89ff · - · - · origem=Ronald (tmux)
+
+**Inventário:** 12 pastas físicas do anexo x_2, incluindo `porta_export`, cujo volume aparece sem contagem. Uma pasta adicional prevista pelo código, `cartas_permuta`, não consta do inventário de produção.
+
+- **Ausências:** `Ausencia.documento → colaborador`, inclusive referência ao registro raiz. `ver_ausencias → faltas`, DP/SUP. CAMPO somente datas, sem documento médico (x_3; `app/ponto/models.py:748,782`; `app/ponto/views.py:2132-2143`).
+- **Batidas e fotos_batidas:** `Batida.foto → colaborador`; `FotoBatida.foto → batida → colaborador`. `ver_inconsistencias` como ação de Ponto, considerando também os leitores legítimos do dashboard e cadastro (`app/ponto/models.py:27,83,1072-1076`; `app/core/views.py:982,1013`; `app/colaboradores/views.py:1151-1167`).
+- **Colaboradores:** `Colaborador.foto → próprio registro`. `ver_cadastro → cadastro` DP/SUP/GER; seleção de cobertura também apresenta fotos (`app/colaboradores/models.py:355`; `app/core/views.py:1071`; `app/colaboradores/views.py:1600`; `app/ponto/views.py:3300-3324`).
+- **Chamados:** `FollowupChamado.anexo_pdf → chamado → colaborador`. Escolher `ver_relatorios` contra `gerir_chamados`, pois o arquivo é espelho auditável. Futuro Ponto/acompanhamento de relatórios (x_3; `app/chamados/models.py:52,1893,1906`; `app/relatorios/services.py:91-92`; `app/relatorios/views.py:1080-1104`).
+- **Holerites:** individual `Holerite.arquivo → colaborador`, `ver_folha → folha`; original `LoteHolerite.arquivo_original` pode incluir várias empresas e páginas sem identificação, `editar_folha → folha` com alcance integral demonstrado (`app/holerite/models.py:13-25,103-126`; `app/holerite/views.py:1787-1793`).
+- **Cartões_lote:** `LoteEspelho.arquivo → empresa/alvo`, `ver_relatorios → ponto/acompanhamento`. `alvo=[]` significa empresa inteira, sem lista congelada, o que exige comprovar alcance integral. Logs na mesma pasta recebem tratamento operacional (`app/relatorios/models.py:98-135`; `app/relatorios/lote_espelho.py:124-125,253-255`; `app/relatorios/views.py:1372-1379`).
+- **Importações:** `ImportacaoAEJ.arquivo → importado_por`, sem vínculo individual ou empresa; importador desativado, admin somente leitura. Restrição integral e `ver_inconsistencias → ponto`; candidato alternativo `ver_relatorios` (`app/ponto/models.py:205-220`; `app/ponto/legacy/aej_importer.py.disabled:193-200`; `app/ponto/admin.py:25-26`).
+- **Envios, lotes, porta_export:** logs operacionais, nomes por PK ou empresa/período sem identificação de tenant no caminho. Escolher Sistema restrito, exigindo vínculo de tenant demonstrável, contra permissões de Folha (`app/holerite/views.py:650-676,1640-1675`; `app/folha/porta_export.py:1485-1516`).
+- **Plano:** Caddy aberto diretamente, produtor e conteúdo [nao verificado]. Sistema restrito salvo arquivos explicitamente públicos (`Caddyfile:34-36`).
+- **Raiz:** auditorias, HTML, CSV, PDF e PNG pelos nomes no x_2. Conteúdo [nao verificado]. Escritor confirmado de `invariantes_chamados.html` (`app/chamados/management/commands/auditar_invariantes_chamados.py:1888-1892`); recusar onde faltar origem demonstrável.
+- **Cartas_permuta:** `CartaPermuta.documento → colaborador e contraparte`, com mesma foto referenciada em duas cartas da pessoa. `ver_ausencias → faltas` contra Escala, porque a gravação exige `editar_ausencias`. Tela direta [nao verificado] (`app/ponto/models.py:925-946`; `app/ponto/portas/carta_permuta.py:18-41`; `app/ponto/services/troca_de_plantao.py:139-144`).
+
+Quatro órfãos históricos medidos em outubro aparecem no comentário da cura de gravação (`app/ponto/services/ausencia.py:715-725`), contagem atual [nao verificado]. Dashboard carrega até 30 fotos, ficha até 60 batidas (`app/core/views.py:1170-1180`; `app/colaboradores/views.py:1151-1167`). Consulta indexada por caminho exato, com `EXISTS` filtrado pelo alcance do titular, evita carregar objetos completos. As permissões devem ser verificadas a cada pedido.
+
+## 29/12 07:06 · sessao f5ce8d7fcbfb · - · - · origem=Ronald (tmux)
+
+- **Acesso atual:** `tem_acao` exige usuário autenticado e ativo, aceita superusuário e consulta permissões nativas (`app/colaboradores/mixins.py:322-337`). Além do direito, consultar `get_colaboradores_visiveis`: DP e demais perfis amplos veem todos, Supervisão vê empresas dos setores, supervisor de posto vê titulares dos postos que efetivamente possui, colaborador vê a si mesmo (`app/colaboradores/mixins.py:198-266`; `app/colaboradores/services/estrutura.py:149-161`).
+- **Campo:** a última emenda prevalece sobre x3. Conta CAMPO será vínculo ativo sem senha ou acesso direto. Login pessoal abre Minha equipe pelos postos próprios. Campo não terá módulo Faltas, documento, tipo de ausência ou anexo. SUP/GER perdem Minha equipe como módulo independente (`app/docs/CORTES.md:3528-3530,3568-3575`). As telas atuais usam `tem_acao('gestao_campo')` e carimbo do aplicativo (`app/core/views_gestao_campo.py:9-18`).
+- **Impacto:** por cada direito medido, 26/27 contas de equipe passam (96,3%), incluindo 10 superusuários e 16 comuns. Só 1/17 comuns (5,9%) perde pelo direito. Total afetado por titular [nao verificado]. Fonte x2.
+- **Custo:** dashboard entrega até 30 selfies (`app/core/views.py:184-197,1163-1180`). Hoje a equipe tem zero consultas adicionais de autorização na porta (`app/core/media_protegida.py:14-17`). Contrato futuro: uma consulta indexada de existência por caminho exato no campo correspondente, subconsulta do titular visível, mais resolução atual do direito/perfil. Campos de ambas as tabelas de selfie não têm índice de caminho (`app/ponto/models.py:83,107-114,1072-1080`). Criar índice, sem cache de autorização entre requisições. Medir consultas e tempo reais [nao verificado]. Resposta real do Caddy `private, no-store`, pois o middleware atual protege somente HTML (`app/core/middleware.py:202-213`; `Caddyfile:11-16`).
+- **Ordem:** depois da virada, que exige competência 12 entregue nas três empresas e autorização (`app/docs/CORTES.md:2924-2926`). Antes, o corte preserva acesso das internas. Senha e miolo precedem tela; T2 precede conta CAMPO e três telas móveis (`app/docs/CORTES.md:3457-3460,3578`; x1). Reutilizar autoridades e evitar edição concorrente de `mixins.py`; renumerar migrações depois do comboio. Colisão efetiva de arquivo em cópias externas [nao verificado].
+- **Órfãos:** registro histórico de quatro atestados órfãos e proibição de apagá-los sem autorização (`app/docs/BACKLOG.md:3390`). Existência e quantidades atuais [nao verificado]. Recusar e registrar ausência de vínculo, inclusive para superusuário, preservando arquivos e omitindo dado pessoal da trilha.
+
+## 29/12 07:04 · sessao 91454ef64c39 · INTERVALO-PELO-ADMIN · leitura · origem=Code
+
+RESUMO: verde | alcanca 11 pessoas e 18 dias na 11 e 12 e 17 na 12 | teto 340 linhas de produto e 260 de teste, 2 voltas | proximo: aguardar aval para fatia da RESOLVER-F1 | onde: app/docs/BACKLOG.md:2598
+RECOMENDACAO: Dar ao admin o botão Intervalo e o respectivo Desfazer no Espelho, com confirmação das duas marcações e recálculo no ato, aproveitando a mesma tela na Resolver. (x_1; app/ponto/registro_batida.py:337)
+
+### 1. O meio da jornada
+
+- O universo vem de `batidas_do_dia_turno`, pelo dia da jornada, inclusive quando cruza a meia-noite. Os 18 dias da comp 11 e os 17 da comp 12 têm dois ou três turnos antes do ato. (app/ponto/turnos.py:3442-3471; x_2)
+- Exigir pausa paga, saída e retorno consecutivos, uma marca anterior e outra posterior, vão suficiente pela L-031 e máximo de 120 minutos. O devido vem do cadastro e do piso já aplicado pelo motor. (app/ponto/juiz_batida.py:136-189; app/ponto/motor_calculo_v2.py:2166-2192; x_1)
+- Ensaiar as duas marcas com `is_intervalo=True` em memória, pelo juiz existente, preservando suas identidades. Ele já reconhece essas marcas como internas ao turno. (app/ponto/services/simular_dia.py:5-9; app/ponto/turnos.py:1177-1191,1333-1386)
+- **O admin é a autoridade sobre o fato de ter sido intervalo.** O juiz responde pela geometria e pelo valor. Dois serviços em postos diferentes podem ter exatamente a mesma sequência de marcas que uma jornada com pausa. O ensaio deve preservar vínculo e dias vizinhos, inclusive no 12x36. (app/docs/LEIS.md:119,155; x_2)
+
+### 2. O ato
+
+- O campo já existe, `Batida.is_intervalo`. O escritor é `registro_batida.anotar`, cuja lista de campos permitidos ainda não inclui essa marca. (app/ponto/models.py:31; app/ponto/registro_batida.py:304-307)
+- Cabe ampliar o escritor existente. A interface precisa de uma ação POST própria, com a permissão `regularizar_batida` já usada para inverter e retratar. (app/ponto/views.py:3493-3531)
+- Contrato proposto: gravar as duas marcas em uma transação, com as duas PKs identificadas na trilha, usuário, instante, motivo obrigatório e antes/depois. Desfazer pela mesma porta. Repetir o ato é idempotente. (app/ponto/registro_batida.py:327-397)
+- A falha de auditoria precisa impedir o sucesso do ato administrativo, pois hoje o registrador captura essa exceção. O número de batidas permanece idêntico, conforme L-030. (app/core/auditoria.py:17-27; app/docs/LEIS.md:78)
+
+### 3. A célula se rejulga
+
+- O `post_save` já recompõe os turnos, chama o cartório para julgar as células afetadas e reconcilia chamados. Essa cadeia deve receber o estado final das duas marcas. (app/ponto/signals.py:20-49,100-138,167-171,245-258)
+- A alteração exclusiva de `is_intervalo` não dispara hoje o recálculo mensal pelo escritor. A célula também pode conservar a mesma classificação, deixando a conta antiga. (app/ponto/registro_batida.py:380-397; app/ponto/portas/celula.py:1780-1802)
+- Usar o recálculo síncrono existente, `recalcular_por_evento`, com propagação de falha, uma vez por competência afetada. A mesma conta produz `FechamentoMensal` e `DiaPago`. Aplicar igualmente ao desfazer. (app/ponto/services/fechamento.py:1470-1506,2318-2383)
+- O aceite exige célula, valor lavrado e total mensal coerentes antes de confirmar sucesso. O caminho assíncrono atual pode apenas registrar falha no log. (app/ponto/services/fechamento.py:2419-2432)
+
+### 4. Competência entregue ou paga
+
+- Marcar e desfazer ficam indisponíveis, com indicação do motivo e encaminhamento ao DP. Consultar `competencia_ja_paga`, que reconhece TXT vigente e pagamento externo declarado, além das guardas existentes de holerite e competência. (app/folha/services/competencia_paga.py:23-63; app/ponto/services/fechamento.py:2043-2110; x_1)
+- Verificar as competências atingidas antes e depois do ensaio, sob a trava da empresa. A guarda genérica atual permite certas alterações após entrega, portanto sozinha é insuficiente para este aval. (app/folha/export.py:601-619; app/ponto/services/fechamento.py:2043-2110)
+- O estado de entrega das competências medidas é [nao verificado].
+
+### 5. Depois do ato
+
+Hoje a inversão, retratação, restauração e ajuste podem conservar `is_intervalo`. O pareador admite uma só ponta marcada para reconhecer determinado par, podendo descontar outro vão indevidamente. (app/ponto/services/flip_batida.py:77-83; app/ponto/registro_batida.py:399-427; app/chamados/services/regularizacao_ext.py:149-164; app/ponto/turnos.py:801-868)
+
+Contrato proposto, enquanto a competência estiver aberta:
+
+- Inverter, retratar ou ajustar uma das duas marcas invalida o par inteiro, com trilha. Desfazer a retratação exige nova confirmação do intervalo. (app/ponto/registro_batida.py:337-427)
+- Nova batida entre as pontas entra normalmente e provoca revalidação. Se o par perder a validade, caem ambas as marcas de intervalo. (app/docs/LEIS.md:78; app/ponto/signals.py:245-258)
+- O aviso segue pelo mecanismo existente da Resolver e pelo DP. Se entretanto a competência foi entregue, o botão e sua reversão permanecem vedados e eventual conflito segue ao DP. (app/chamados/services/lista_resolver_lavrada.py:324-335,363-379; x_1)
+
+### 6. Dia terminado em entrada
+
+O botão deve oferecer a confirmação da pausa nos quatro dias do col468, sujeito às demais guardas. (x_2)
+
+A L-115 permite reconhecer uma última entrada como saída pela posição, mas o juiz exige condições adicionais de cadastro, proximidade do marco e ausência de papel contrário na ata. Se continuar aberto, permanece a pendência de batida, resolvível pelo ato existente de inversão. O efeito exato nesses quatro dias é [nao verificado]. (app/docs/LEIS.md:158; app/ponto/turnos.py:928-1011,1049-1086; app/ponto/urls.py:65)
+
+### 7. A gaveta da Resolver
+
+A gaveta já reutiliza o calendário do Espelho. O mesmo botão cabe junto aos atos da marcação, sem outra interface. (app/templates/chamados/partials/_resolver_pessoa.html:156-160; app/templates/colaboradores/partials/_calendario_grade.html:142)
+
+O caminho será **Resolver → pessoa → dia → horário da saída → Intervalo → confirmar**. A lista é atualizada pelo aviso existente, que hoje ignora mudanças exclusivas de `is_intervalo`. (app/chamados/signals.py:454-457; app/templates/chamados/partials/_js_resolver.html:613-649)
+
+Sai da lista o caso cuja causa o novo julgamento resolveu. Outras pendências continuam vivas. Nem todo dia que paga pausa necessariamente tem chamado na Resolver. (app/chamados/services/resolver.py:288-315)
+
+### 8. Alcance e dinheiro
+
+Todos os números abaixo vêm de x_2. Pessoas podem aparecer em mais de uma classe.
+
+| Classe | Comp 11 pessoas/dias/min | Comp 12 pessoas/dias/min |
+|---|---:|---:|
+| Pausa paga, universo total | 272 / 2.116 / 118.705 | 267 / 2.108 / 117.996 |
+| Candidatos ao botão | 11 / 18 / 1.110 | 12 / 17 / 1.040 |
+| Lista DP, acima de 120 min | 2 / 2 / 120 | 8 / 9 / 640 |
+| Pausa batida aquém da tolerância | 79 / 204 / 4.014 | 77 / 219 / 4.404 |
+| Sem saída e retorno no meio | 194 / 1.861 / 111.734 | 191 / 1.823 / 109.576 |
+| Par inteiro, tipo trocado | 16 / 31 / 1.726 | 18 / 40 / 2.336 |
+
+- O alcance bruto do botão é de 35 dias e 2.150 minutos indenizados. A eliminação efetiva desses minutos depende da confirmação humana, das guardas e do resultado do juiz. (x_2)
+- Fora do botão permanecem 2.098 dias na 11 e 2.091 na 12. Pela soma total, 117.595 e 116.956 minutos, respectivamente. A quantidade de pessoas distintas que permanecem recebendo é [nao verificado]. (x_2)
+- Entre os candidatos, **um dia na 11 parece dois serviços**, col922 em 01/11, com extensão de 24h10 para 480 minutos previstos. Na 12, nenhum caso tão evidente pelas marcas. São indícios, pois os postos não constam do dado. Os quatro dias do col468 têm outra dúvida, a última entrada. (x_2)
+- As quatro jornadas ensaiadas fecharam com a escala atual. Uma delas já tinha zero de pausa paga e recuperou 60 minutos de trabalho. Corrigir o cadastro também pode mudar o trabalhado, como o caso que passou de 499,56 para 496,05 minutos. (x_3) [nao verificado]
+- A pausa devida não deve ser inferida pelo valor pago: há duas divergências dessa equivalência na comp 12. (x_2)
+
+### 9. Lista ao DP
+
+A saída existente é a **Pauta DP do dia**, botão DP no Espelho da ficha, já ancorado no colaborador e na data. Os 11 dias com vão acima de 120 minutos podem ser encaminhados pela lista medida, usando essa porta manual. (app/templates/colaboradores/partials/_calendario_grade.html:161; app/pautas/urls.py:9-10; x_2)
+
+### 10. Entrada de obra
+
+- O cálculo já entende a marca, mas falta o ato humano que a grave. Corrigir apenas a escala não resolveu todos os casos medidos. O alcance supera dez pessoas em ambas as competências. (x_2; x_3; app/ponto/registro_batida.py:304-307)
+- PAR-PELO-TURNO e MOTOR-LE-O-TURNO foram encerradas sem pouso, INTERVALO-PRE-ASSINALADO foi fechada e DIA-DA-BATIDA está congelada. O contrato aproveita os juízes que já existem. (app/docs/BACKLOG.md:2202,2586,2973; app/docs/CORTES.md:3612)
+- INTERVALO-DECLARADO trata da saída ausente. Este botão trata de duas marcas existentes. Ambos cruzam no ensaio, na gaveta e no recálculo da RESOLVER-F1, atualmente em obra. (app/docs/BACKLOG.md:1722,2598)
+- **Não é obra independente.** Cabe como fatia de ato administrativo da RESOLVER-F1, conforme a ENTRADA-DE-OBRA, itens 3 e 4. (CLAUDE.md:269-276)
+
+### 11. Teto e prova
+
+Teto proposto, sujeito à confirmação pelo construtor [nao verificado]: **340 linhas de produto, 260 de teste e duas voltas.** [nao verificado]
+
+- 120 linhas para escritor, invalidação do par e eventos. `app/ponto/registro_batida.py:337`, `app/ponto/signals.py:245`.
+- 140 para serviço do ato, guardas, ensaio e relavra. `app/ponto/services/simular_dia.py:5`, `app/ponto/services/fechamento.py:2318`.
+- 60 para apresentação e ação POST. `app/ponto/views.py:3493`, `app/templates/colaboradores/partials/_calendario_grade.html:142`.
+- 20 para atualização da Resolver. `app/chamados/signals.py:454`, `app/chamados/services/lista_resolver_lavrada.py:324`.
+
+Oito casos de aceite propostos, com respectivos defeitos a plantar:
+
+| Caso | Resultado pela regra | Defeito a plantar |
+|---|---|---|
+| 1. Col990, dia partido, e variante noturna | Pausa paga zero (x_1, x_3) | Exigir turno único antes do ato |
+| 2. Marcar e desfazer | Restaurar a conta anterior e as duas flags (x_1) | Desfazer apenas uma ponta |
+| 3. Vão 109 min | Entra para devida de 60; fica pago para devida de 120 (x_4) | Ignorar a tolerância de 10 min |
+| 4. Vãos 120 e 121 min | 120 admite, 121 vai ao DP (x_1) | Admitir 121 |
+| 5. Entregue ou paga externamente | Recusa com gravado intacto (x_1) | Omitir a consulta K10 |
+| 6. Alteração posterior | Invalidar par afetado; batida de chão entra (LEIS.md:78) | Conservar marca órfã |
+| 7. Última entrada | Julgamento pela autoridade existente (LEIS.md:158) | Forçar o fechamento |
+| 8. Gaveta e recálculo | Célula, DiaPago, mês e lista coerentes (CLAUDE.md:12-16) | Omitir a atualização da Resolver |
+
+Mão única, RED antes da construção, mutantes, verificação, inteira e opus final. Se o teto acabar, encerra-se pela lista ao DP. (CLAUDE.md:166-180,277-286)
+
+Nenhuma construção autorizada por este contrato. (x_1)
 
 ## 29/12 07:02 · sessao 176f00992c28 · - · - · origem=Ronald (tmux)
 
@@ -359,196 +687,4 @@ RESUMO: achado | bloqueia 0 | fila 3 | commit 77eaeb360911794e5ac588441af2e17735
 
 **Limite da conferência:** a cópia não disponibiliza metadados Git. Identidade do commit e inventário integral do diff contra a base [nao verificado]. Nenhuma violação nova do Proibido demonstrada pelo código e pelos anexos fornecidos. Pouso [nao verificado]. [nao verificado]
 
-## 29/12 06:19 · sessao 90592676f2d9 · FOLGA-NO-RESOLVER-DIA · construtor · origem=Code
-
-**FOLGA-NO-RESOLVER-DIA — cura entregue na cópia.**
-
-A guarda consulta o juiz existente após `_abrir_ato` e antes de qualquer gravação, exclusivamente quando existe `cel_desfazer`. Os cancelamentos individual e em lote já propagam a frase da recusa. (`app/ponto/services/ausencia.py:1314-1320`, `app/ponto/views.py:2985-2986`, `2503-2515`)
-
-### Diff
-
-| Arquivo | Adições | Remoções |
-|---|---:|---:|
-| `app/ponto/services/ausencia.py:1314` | 5 | 0 |
-| `app/ponto/tests/test_folga_no_resolver_dia.py:238` | 10 | 1 |
-
-Teto respeitado. `git diff --check` sem apontamentos.
-
-### RED R1 e mutantes
-
-O teste aprova e tranca a competência pelas portas reais, exige a recusa pela F6 e verifica a preservação da ausência e da célula. (`app/ponto/tests/test_folga_no_resolver_dia.py:238-249`)
-
-- **M1:** remover integralmente o bloco `if cel_desfazer:` das linhas 1314-1318. RED esperado na linha 242.
-- **M2:** mover esse mesmo bloco para imediatamente depois da chamada `_decidir_no_ato`. RED esperado na linha 244, pois a instância já terá recebido o status `rejeitada`. (`app/ponto/services/ausencia.py:1186`)
-
-RED, mutantes e suíte aguardam execução pela sessão. [nao verificado] [nao verificado]
-
-**LEI-AKITA:** origem=`ausencia.py:1263`, testemunha=`fechamento.py:2044`, RED=R1, quem-mais-le=`views.py:2498,2970`, juízes novos=0, padrão=Single Source of Truth.
-
-## 29/12 06:15 · sessao 4eef4e607d0d · FOLGA-NO-RESOLVER-DIA · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 5 | commit 6a51e45c4630f5f2aa25fc080e23451830928757 | proximo: corrigir guarda do Desfazer | onde: app/ponto/services/ausencia.py:1308
-
-**BLOQUEIO 1 — Desfazer grava veredito em competência trancada**
-
-- Reprodução por portas de produção: lançar falta, conceder o abono pelo Resolver dia, aprovar e trancar a competência, cancelar o abono pela tela de ausências. `app/ponto/views.py:3658`, `:1392`, `:2970`.
-- O cancelamento passa a lavrar `faltou` na célula, sem consultar a guarda exigida para o ato humano. A lavratura grava efetivamente o novo veredito. `app/ponto/services/ausencia.py:1308-1320`, `app/ponto/portas/celula.py:1950-1956`.
-- RED a acrescentar ao teste de Desfazer com falta por baixo, trancando a competência antes do cancelamento e exigindo preservação da célula. `app/ponto/tests/test_folga_no_resolver_dia.py:234`.
-
-**Conferência dos sete itens do corte**
-
-1. **Cumprido.** Marca desligada de fábrica, validação no cadastro e nome do botão vindo do tipo cadastrado. `app/ponto/models.py:590`, `app/ponto/services/ausencia.py:2069`, `app/templates/ponto/partials/_veredito_dia.html:80`.
-2. **Cumprido.** Motivo obrigatório no servidor, descrição da ausência, trilha, aprovação e fecho pela porta existente. `app/ponto/services/veredito_celula.py:512`, `:568`, `:650-682`, `:723`.
-3. **Cumprido no caso de origem.** Oferta adicional por juiz próprio, inclusive hoje após a entrada. `app/colaboradores/services/calendario.py:114-142`.
-4. **Cumprido.** Sobreposição autorizada, alcance compartilhado com a folha e recusa também no POST. `app/ponto/precedencia.py:136-179`, `app/folha/export.py:130-159`, `app/ponto/services/veredito_celula.py:550-556`.
-5. **Cumprido para batida existente.** Batida posterior pendente de prova específica. `app/colaboradores/services/calendario.py:118`, `app/ponto/tests/test_folga_no_resolver_dia.py:156`.
-6. **Parcial.** Desfazer e refazer implementados, com o bloqueio acima. `app/ponto/services/ausencia.py:1308-1320`, `app/ponto/services/veredito_celula.py:658-673`.
-7. **Cumprido no servidor.** `regularizar_batida` para resolver e `editar_ausencias` para cancelar. `app/ponto/views.py:3604`, `:2485`, `:2963`. Direitos da conta indicada [nao verificado].
-
-**Caso de origem e caminhos antigos**
-
-- As duas formas do caso de origem têm testes que exigem ausência aprovada, célula justificada, cobertura vencedora, zero desconto, trilha e encerramento do chamado e da pergunta. Também há cobertura dos três ciclos e do caso sem pergunta. `app/ponto/tests/test_folga_no_resolver_dia.py:80-145`.
-- Sem os parâmetros novos, permanece a ordem das recusas anteriores: veredito inválido, tranca, guarda quando aplicável, motivo da pergunta aberta e validação da operação. Justificado, Trabalhou, Não trabalhou e lote conservam seus caminhos. `app/ponto/services/veredito_celula.py:509-568`, `:648-682`, `app/ponto/views.py:3641-3663`.
-- Com `botao_abono`, exige primeiro motivo, depois cadastro válido, oferta e guardas do dia. Competência aprovada sem TXT e trancada recusam. TXT vigente livre admite ato humano pela regra existente. `app/ponto/services/fechamento.py:2073-2105`, `app/colaboradores/services/calendario.py:140`.
-
-**Leitores e alcance**
-
-- `resolver_dia_oferecido` conserva o predicado e seus insumos. O lote conserva a seleção pelo campo antigo. `app/colaboradores/services/calendario.py:100-108`, `:1058`, `app/templates/colaboradores/partials/_calendario_grade.html:161`.
-- Ficha e gaveta da tela Resolver habilitam a carga nova conforme o direito. Uma consulta aos tipos marcados, mais histórico e trancas quando houver marca. `app/colaboradores/views.py:2260`, `app/colaboradores/services/drawer.py:142`, `app/colaboradores/services/calendario.py:1041-1053`.
-- Relatório de furos e PDF recebem os dois campos adicionais de histórico vazios, sem ativar as consultas novas. Tarefa do dia e seus consumidores continuam lendo TT11. O portal/app lê D4 por outra entrada. `app/relatorios/furos.py:184`, `app/relatorios/views.py:1629`, `app/chamados/services/tarefa_do_dia.py:785-799`, `app/api/views.py:1491-1494`.
-- Alcance anterior à 12/2026 ou protegido pela guarda recusa falta aprovada. `app/folha/export.py:130-136`, `app/ponto/tests/test_folga_no_resolver_dia.py:181`. Horizonte efetivo por empresa no pouso [nao verificado].
-
-**Desfazer e outros cancelamentos**
-
-- Sequência abono → desfazer → Não trabalhou → abono preserva a identidade do registro e o outro dia. Falta nova de vários dias recusa integralmente. `app/ponto/tests/test_folga_no_resolver_dia.py:207`, `:245`, `:257`.
-- Falta anterior abrangendo vários dias fica vigente, com exclusão do desconto apenas no dia coberto. `app/ponto/turnos.py:2906-2922`, `app/folha/export.py:152-159`.
-- Pergunta encerrada administrativamente fica fora da devolução de perguntas absorvidas. `app/chamados/services/materializacao.py:1332-1335`, `app/ponto/tests/test_folga_no_resolver_dia.py:234`.
-- Cancelamento individual e lote entram em `decidir`. Chamados encaminham rejeição de abertas. App e cron sem chamador direto de cancelamento encontrado. `app/ponto/views.py:2498`, `:2930`, `:2970`, `app/chamados/services/resolver_caso.py:256`.
-- Tipo não marcado ganha consulta de marca. Tipo marcado pode relavrar a célula. Dois cancelamentos simultâneos são serializados pela trava e releitura da ausência, com recusa da segunda transição. `app/ponto/services/ausencia.py:131-145`, `:1284`, `:1308-1320`.
-
-**Fila — não segura**
-
-1. **Migration / deploy.** 0083 aditiva, após 0082, com `default=False`. Falta `db_default` persistente para garantir INSERT pelo código velho durante a recarga. Conflito com outra obra viva e SQL efetivo [nao verificado]. `app/ponto/migrations/0083_tipo_ausencia_botao_no_resolver_dia.py:4-9`.
-2. **Construtor.** Histórico identifica qualquer ausência de tipo marcado pela data inicial, inclusive lançamento manual de vários dias. Conferir identidade do registro apontado pelo Desfazer. `app/colaboradores/services/calendario.py:1047-1065`.
-3. **Permissões.** O link Desfazer consulta `editar_ausencias`, mas a página de destino exige também `ver_ausencias`. `app/templates/colaboradores/partials/_calendario_grade.html:156`, `app/ponto/views.py:2215-2218`.
-4. **Folha.** TXT vigente livre admite abono, mas o caminho novo não aciona expressamente a relavra síncrona reservada ao Trabalhou. Conferir mensal e retrato. `app/ponto/services/veredito_celula.py:704-720`, `app/ponto/services/fechamento.py:2348-2359`.
-5. **Testes.** Acrescentar batida posterior ao abono e conferir pagamento pela regra vigente. `app/ponto/tests/test_folga_no_resolver_dia.py:156`.
-
-Leitura exclusivamente estática. Hash independente, resultado da pista, sombra e produção [nao verificado].
-
-## 29/12 06:07 · sessao 100cb73cc132 · FOLGA-NO-RESOLVER-DIA · construtor · origem=Code
-
-Correção entregue em `app/ponto/services/veredito_celula.py:567-571`. O import de `PerguntaDisputa` passou para dentro da função, preservando a consulta e sua ordem.
-
-- **Diff:** 1 arquivo, 2 adições, 2 remoções.
-- **RED R1:** falha registrada no anexo fornecido, em `app/core/tests/test_contract_direcao_a16.py:132`.
-- **Mutante:** restaurar o import no topo e o acesso por `chamados_models`. Deve reproduzir R1 [nao verificado].
-
-`git diff --check` passou. Suíte e `py_compile` não executados, conforme solicitado. [nao verificado]
-
-## 29/12 06:06 · sessao 626359362874 · ESCALA-BOTAO-ADMIN · construtor · origem=Code
-
-Diff entregue na cópia, nos cinco arquivos autorizados.
-
-| Arquivo | Adições | Remoções |
-|---|---:|---:|
-| `app/escala/services/escala_descreve.py:1` | 6 | 1 |
-| `app/escala/tests/test_contract_juiz_escala.py:163` | 4 | 1 |
-| `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:135` | 2 | 0 |
-| `app/chamados/tests/test_e3_r3_c14_sem_banco.py:78` | 7 | 3 |
-| `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:677` | 7 | 0 |
-| **Total** | **26** | **5** |
-
-**RED-CERTO — mutantes para certificação**
-
-- Retirar o cabeçalho da bolha (`escala_descreve.py:1`).
-- Retirar a autoridade do registro (`core/juizes.py:1347`).
-- Retirar a inscrição em HOJE (`test_semselo5_ativo_nao_responde_por_dia.py:135`).
-- Retirar o carregador ou alterar seu swap (`calendario_partial.html:53`).
-- Suprimir a substituição do carregador pela resposta real (`test_smoke_clique_feriado_vira_trabalho.py:680`).
-
-R1, os 20 casos do escopo e a morte dos mutantes aguardam certificação pelo Code. Suíte e `py_compile` não executados. [nao verificado] [nao verificado]
-
-LEI-AKITA: origem=`escala_descreve.py:18`, testemunha=`core/juizes.py:1347`, RED=R1, quem-mais-le=Espelho e Resolver (`chamados/views_resolver.py:73` e `:88`), juizes novos=0, padrao=Single Source of Truth.
-
-## 29/12 05:54 · sessao b42df8265c13 · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 2 | commit 9241031b13efb7112002da56533ffed743da288f | proximo: leitura final do pouso | onde: app/core/busca.py:129
-
-1. **F3 fechado.** A remoção do nulo acontece antes de todos os filtros, beneficiando cada consumidor de `qs_colaborador`. `app/core/busca.py:129-151`.
-
-2. **Equivalência confirmada por leitura.** Termos sem nulo permanecem idênticos, inclusive `None` e `''`. Os filtros, parâmetros e ordenação são preservados. `app/core/busca.py:129-151`.
-
-3. **Nenhum novo bloqueio identificado.** A busca continua interceptada pelo recorte dos próprios postos. Os dois testes novos cobrem nulo isolado, combinado e busca sem resultado. `app/core/views_gestao_campo.py:27-34`, `app/core/tests/test_gestao_campo.py:217-230`.
-
-4. **F1 — Portão, dono Core.** Cookie manual permite a entrada, limitada aos postos próprios. Cabe na fila pelo corte. `app/core/utils.py:62-65`, `app/colaboradores/services/estrutura.py:349-357`, `x_1_corte.txt:10`.
-
-5. **F2 — Navegação, dono Construtor.** `?app=1` esconde Voltar. Cabe na fila pelo corte. `app/templates/core/_voltar.html:6`, `x_1_corte.txt:10`.
-
-Confirmação independente do hash, execução dos testes e comportamento em produção [nao verificado]. [nao verificado]
-
-## 29/12 05:46 · sessao e528239d580c · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
-
-Acerto entregue na cópia, nos dois arquivos previstos.
-
-- `app/core/cell.py:7-28` — filtros por dia civil restaurados na função registrada. Ordenação, limite de 30 no computador e marcação de geofence compartilhados.
-- `app/core/services/painel_op.py:98-103` — consulta direta `EscalaColaborador.objects.filter(ativa=True)` restaurada, com o recorte condicional.
-
-### Contagem conferida pelo Git
-
-| Diff | Produto | Testes | [nao verificado]
-|---|---:|---:|
-| Fatia na BASE | +230 / −63 | +210 / −21 |
-| Acerto | +14 / −13 | 0 |
-| Fatia acertada | **+230 / −62** | +210 / −21 |
-
-Teto de 230 adições de produto respeitado. `git diff --check` sem ocorrências.
-
-### Mutantes para o verificador
-
-**R1** — em `app/core/services/painel_op.py:98`, substituir a consulta direta por:
-
-```python
-qs_escalas = EscalaColaborador.objects.all()
-qs_escalas = qs_escalas.filter(ativa=True)
-```
-
-**R2** — em `app/core/cell.py:7-25`, restaurar a versão da BASE, recolocando `timestamp__date=hoje` e `batida__timestamp__date=hoje` dentro de `ultimas_batidas`.
-
-Os mutantes existentes permanecem executáveis:
-
-- `app/ponto/tests/test_contract_no_batida_date.py:451` — inserir `Batida.objects.filter(timestamp__date=hoje)` após `hoje = datetime.date.today()`.
-- `app/ponto/tests/test_contract_no_batida_date.py:461` — remover literalmente `batida__timestamp__date=hoje, `.
-
-**Validação pendente:** execução de R1, R2, mutantes e suíte pela sessão. Equivalência em execução e quantidade de consultas [não verificado]. [nao verificado]
-
-## 29/12 05:36 · sessao fe2ff9c2aebb · PROVA-NA-MEMORIA · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 1 | commit 714c55036b2face5a5adce8cc41c17b7a62dbdd8 | proximo: corrigir prazo efetivo e aviso preventivo nos quatro blocos | onde: x_4_instala_pista2.txt:11
-
-**Verificação**
-
-- B3 fecha. O auxiliar foi eliminado e a trava continua comum à instalação e à volta. `x_4_instala_pista2.txt:2`; `x_4_volta_pista2.txt:2`.
-- B4 permanece. `timeout 20` sem `--kill-after` pode esperar indefinidamente se o Docker não terminar após SIGTERM. A pista permaneceria fechada sem aviso. O travamento efetivo está [nao verificado]. `x_4_instala_pista2.txt:11-12,23-24`.
-- B5 fecha. Se `--abre` retornar erro ou timeout, `FECHOU` permanece marcado e `para` avisa do fechamento. `x_4_instala_pista2.txt:8,24,28`; `x_4_volta_pista2.txt:8,17,20`.
-- B1 continua fechado. A máquina é conferida antes da trava. `x_4_instala_pista2.txt:1-2,13`.
-- B2 continua fechado. A cópia anterior é preservada e conferida sob a trava. `x_4_instala_pista2.txt:16,21`; `x_4_volta_pista2.txt:14-19`.
-- F2 continua fechado. Erro do Docker mantém a lista de vivos não vazia. `x_4_instala_pista2.txt:11`.
-- F3 também fecha. O retorno do `flock`, inclusive 73, é preservado. `x_4_instala_pista2.txt:37`; `x_4_volta_pista2.txt:24`.
-
-**Segundo bloqueio**
-
-- Uma interrupção por Ctrl+C durante a espera pode encerrar o bloco sem passar por `para`. Falta o aviso preventivo de reabertura decidido em x_1. `x_1_decisao_do_laco.md:16`; `x_4_instala_pista2.txt:8,12,22-28`; `x_4_volta_pista2.txt:8,12,16-20`. Reprodução [nao verificado].
-
-**Fila**
-
-- O prazo de 3.600 segundos pode ser ultrapassado pela última consulta, pelo `sleep` e pela tentativa de reabertura. `x_4_instala_pista2.txt:11-12,24`.
-
-**Demais respostas**
-
-- Aspas, `$` e quebras internas são preservados. A substituição remove apenas as quebras finais. `x_4_instala_pista2.txt:2-36`. Colagem interativa efetiva [nao verificado].
-- A pista3 repete os mesmos mecanismos e achados. `x_4_instala_pista3.txt:1-38`; `x_4_volta_pista3.txt:1-25`.
-- O fechamento impede novos pedidos e preserva os executores existentes. `bin/pista.sh:144-146,167-168,280-286`.
-- Ensaios relatados e hash Git da cópia [nao verificado].
-
-_8326 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8333 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
