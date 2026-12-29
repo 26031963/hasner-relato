@@ -1,7 +1,41 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 04:00** · publicado em **29/12/2026 03:59** (UTC-3)
+> Ultima resposta processada: **29/12/2026 04:00** · publicado em **29/12/2026 04:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 04:00 · sessao db5b9c30f311 · AUSENCIA-UMA-VIGENTE · leitura · origem=Code
+
+RESUMO: decisao a | proximo: aplicar a redução e conferir F6 | onde: app/relatorios/cartao_pela_celula.py:439-452
+
+1. **Histórico preservado.** A folga vencedora já exclui o dia das faltas do motor, independentemente da competência. O candidato conserva essa conta. `app/ponto/services/efeito_ausencia.py:53-65`, `app/ponto/motor_calculo_v2.py:3024-3047`.
+
+- **F6:** 20/11 e 09/12 permanecem abonados, ausentes de `datas_falta`, contribuindo 0h. O cartão conserva os 13 dias apurados pelo motor: 13 × 480 = **104h**. A recomposição atual exige indevidamente 15,33h e acrescenta a falta histórica à palavra. `app/folha/tests/test_falta_coberta_por_abono.py:39-44,179-185`.
+- **x_3:** 18/11 e 09/12 continuam contribuindo 0h no cartão livre. Na folha, 440 + 440 passam a 440 + 0 minutos. `app/folha/export.py:130-160`. Total integral do cartão x_3 [nao verificado].
+
+2. **Sim.** A partir da vigência, a folha também exclui a falta coberta integralmente. O cartão livre já a excluía pelo motor. `app/folha/export.py:151-160,199-202,228-234`.
+
+3. **Multiplicidade preexistente, portanto lista.** No primeiro cenário F6, o motor conta `[09/12,11/12]`, 16h. A folha conta `[09/12,11/12,11/12]`, 1.400 minutos. `app/ponto/motor_calculo_v2.py:3024-3047`, `app/folha/tests/test_falta_coberta_por_abono.py:174-178`. Zero casos produtivos dessa classe na 12 e 01, conforme `x_7_conta_em_producao.txt:24-36`. A exigência das três parcelas no cartão está no teste identificado com esta obra, `app/folha/tests/test_falta_coberta_por_abono.py:1,178`. Histórico Git [nao verificado].
+
+4. **Nenhuma linha adicional** na competência ou lavratura parcial, condicionada à relavratura prevista no corte. As datas já são filtradas e as horas vêm do fechamento ou DiaPago. `app/relatorios/cartao_pela_celula.py:337,365,385,429-438`, `app/ponto/services/fechamento.py:1182-1184,1470-1475`. Relavratura efetiva [nao verificado].
+
+5. **Redução exata.** Substituir `app/relatorios/cartao_pela_celula.py:439-452` por oito linhas:
+
+```python
+    if not somente_abertos and _comp is None and not lavratura_parcial:
+        retirados = {d for _, d, _, desconta in parcelas if not desconta}
+        retirados &= set(resumo.get('datas_falta') or ())
+        if retirados:
+            from escala.utils import minutos_previstos_do_dia
+            datas = [d for d in resumo['datas_falta'] if d not in retirados]
+            horas = resumo['horas_falta'] - sum(minutos_previstos_do_dia(colaborador, d) for d in retirados) / 60
+            resumo.update(datas_falta=datas, dias_falta=len(datas), horas_falta=horas)
+```
+
+- Retirar `app/ponto/services/espelho.py:1397-1400`. A chave `datas_falta_com_abono` desaparece com as duas intervenções.
+- F6: trocar a expectativa do cartão em 178, inserir três linhas antes de 181 capturando o resultado com horizonte 2027-01, substituir 183 por duas linhas conferindo palavra e ausência da data histórica, e 185 por três linhas comparando datas, dias e horas com a referência e excluindo 09/12. `app/folha/tests/test_falta_coberta_por_abono.py:178-185`.
+- **Produto:** entram 8, saem 18. Diff resultante da obra: **149 adições**, 58 exclusões. **Teste:** entram 9, saem 3, arquivo passa de 275 para **281 linhas**. Cabem nos tetos de 160 e 320 por adições. `x_6_diff_produto.patch`, `app/folha/tests/test_falta_coberta_por_abono.py:275`. Métrica formal do teto e diff integral de testes [nao verificado].
+
+6. **DECIDO (a), reduzir.** A substituição menor fecha o bloqueio histórico sem introduzir a divergência de multiplicidade. A lei autoriza essa redução. `CLAUDE.md:232-236,277-281`. Execução dos testes e medida final [nao verificado]. [nao verificado]
 
 ## 29/12 04:00 · sessao b568c7c8cb87 · - · - · origem=Ronald (tmux)
 
@@ -577,27 +611,4 @@ RESUMO: bloqueia 1 | fila 1 | commit cb4b31222fe20adfe4ebccf35d142d3c0aefd323 | 
 
 Execução dos testes e ocorrência em produção [nao verificado]. [nao verificado]
 
-## 29/12 03:28 · sessao 7c29639f424a · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 0 | commit 8f3b693e49e501499ccea39abb157f49e2ab1f6a | proximo: decisão sobre regressão | onde: app/core/observ.py:119
-
-**B1 — Marca corrigida, regressão na autoria da trilha.**
-
-- O bootstrap grava a marca na mesma transação, pelo escritor existente, sem substituir a senha digitada. app/tenants/bootstrap.py:26-40; app/core/credenciais.py:271-298.
-- **Bloqueio:** autenticar um superusuário no public → POST `/painel/novo/` → entrar no schema do cliente → registrar a criação. O escritor recupera implicitamente o autor da requisição pública e grava sua chave na auditoria do tenant. Havendo coincidência de identificadores, atribui a criação à conta errada. app/tenants/views.py:43-62; app/core/middleware.py:105-110; app/core/observ.py:112-152; app/core/models.py:359.
-- Sem identificador correspondente no tenant, há risco de falha da chave estrangeira. Ocorrência efetiva [nao verificado].
-- **Teste que falharia:** estender `test_novo_post_provisiona` para passar pelo middleware real e exigir autoria de sistema na trilha. O teste atual chama diretamente a view, deixando esse percurso descoberto. app/tenants/test_control_plane.py:36-45; app/tenants/tests.py:140-141.
-- A guarda do login pessoal foi preservada. A dispensa da marca e do carimbo no public permanece conforme x_2. app/core/credenciais.py:277-287; app/core/signals.py:82-88; app/colaboradores/mixins.py:271-280.
-
-**B2 — Fechado.**
-
-- Falha na auditoria desfaz a alteração nos dois sentidos. A tela informa falha na ação. app/core/credenciais.py:373-383; app/core/observ.py:110-152; app/templates/core/config/usuarios_ad.html:247-248.
-- O único chamador encontrado na cópia é a ficha antiga. app/core/views_usuarios.py:369.
-- O teste exige reversão tanto no bloqueio quanto na reativação. app/core/tests/test_u3c_ficha_acoes.py:39-52.
-
-**Teto de testes** [nao verificado]
-
-- Nenhuma conferência retirada na volta. As condensações preservam as condições verificadas e acrescentam os casos de bootstrap e reversão do bloqueio. app/core/tests/test_senha_da_conta_de_gestao.py:68-303; app/tenants/tests.py:138-144; app/core/tests/test_u3c_ficha_acoes.py:39-52.
-- Saldo exato de 550 linhas e identidade Git independente [nao verificado].
-
-_8259 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8260 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
