@@ -1,7 +1,169 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 19:42** · publicado em **29/12/2026 19:43** (UTC-3)
+> Ultima resposta processada: **29/12/2026 19:44** · publicado em **29/12/2026 19:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 19:44 · sessao a83fa761d34a · FOLHA-GESTAO-ETAPA-4 · censo · origem=Code
+
+RESUMO: achado | Os oito itens cabem nas portas existentes, mas a soma dos motivos tem uma armadilha no contador de Falta resolver | proximo: RED da soma com Responsável e do histórico com versões anteriores | onde: app/folha/retrato_folha.py:901,1068
+
+## (1) A hora
+
+- A frase vermelha está na linha 6 da barra. A hora vem de `RetratoFolha.lavrado_em`, usando a foto mais antiga entre as empresas selecionadas. Sem foto, `atualizado=None`. app/templates/folha/_gestao_barra.html:6; app/folha/views_retrato.py:203-222
+- Usar sempre `atualizado` em cinza, acrescentando a data quando diferente de `rec['hoje']`. Sem foto, conservar a mensagem da lista. app/folha/views_gestao.py:347; app/templates/folha/_gestao_lista.html:3-4
+- Title integral, com os horários locais preenchidos por empresa: `retrato lavrado em DD/MM HH:MM -- DESATUALIZADO: o fechamento mudou em DD/MM HH:MM, depois dele A situação da pessoa é de agora. A lista por motivo é da foto de DD/MM/AAAA HH:MM.` Havendo vários avisos, reunir todos. app/folha/retrato_folha.py:1677-1692; app/folha/views_gestao.py:342-345
+
+## (2) O que sai
+
+- Da barra saem o Raio-X do recorte, a gaveta Mais e o include da legenda. Do contexto saem `raiox_href`, `retrato_legenda` e `_quadro_situacao`. De `_atalhos` saem `link`, `mais`, a chamada de `janela_fechamento` e os três links. app/templates/folha/_gestao_barra.html:7-22; app/folha/views_gestao.py:239-292,353-359
+- `PARTICAO` e a contagem de situações perdem o leitor visual da gestão. `ler_fechamentos` também entrega cadastro e universo para colunas. Preservar seu contrato nesta fatia. app/folha/services/gestao_fechamento.py:25,57-105; app/folha/views_gestao.py:318-337
+- Permanecem `legenda_dos_leds` e `_retrato_legenda.html`, usados pelo Fechamento e pela ficha individual. app/folha/views_retrato.py:355,369; app/colaboradores/views.py:1229-1240; app/templates/folha/_retrato_o_que_fazer.html:102
+- Permanecem os dois Raio-X. O do retrato tem leitor em `_retrato_barra.html:72`. O diário tem leitores em ponto/fechamento.html:87, folha/index.html:38 e folha/exportar.html:56, todos sob app/templates/. Quem cobrar permanece em app/templates/relatorios/index.html:102.
+- Dias entra por `saldo` em `ler_grupos`, passa por `no_periodo` e `recortar`, segue nos endereços e no PDF. Retirar somente o quadro visual. Dar saída ao saldo legado pelo limpar, pois hoje esse endereço conserva os grupos. app/folha/retrato_folha.py:716-787,891-898; app/folha/views_retrato.py:223-249,268-272,450
+
+## (3) Os seis blocos
+
+- `MOTIVOS_DA_GESTAO` ordena Batida, Escala, Ausência, HE, Cadastro, Sem causa. A função já calcula todos pela mesma chamada a `recortar`, descartando os zeros ao final. app/folha/retrato_folha.py:1036-1044,1068-1098
+- Acrescentar opção de entrega dos seis para a Folha. Manter o comportamento padrão do outro chamador, o PDF, que lê também os quadros Motivo e Dias para rotular o recorte. app/folha/views_retrato.py:439-455
+- **Atenção à soma:** `_alterna` ao escolher `f` descarta os outros grupos. Assim, Falta resolver pode contar fora do Responsável ou saldo selecionado enquanto os motivos conservam esses filtros. Ajustar na própria `quadros_da_gestao` o recorte e o endereço de Falta resolver para conservar os eixos pertinentes. Praça, posto, escala e período já chegam em `universo`. app/folha/retrato_folha.py:901-959,1082-1098; app/folha/views_retrato.py:223-238
+- `_lista` recebe os motivos, monta os endereços `aberto`, recorta somente o aberto e pagina de 50 em 50. Entram, Rescisão e busca por nome são listas diretas. app/folha/views_gestao.py:79-144
+- Normalizar `tipo` legado antes do recorte da Folha para `aberto`, retirando o filtro `tipo` dos endereços e campos ocultos. Para um tipo que pertence a um único motivo, abrir o motivo correspondente. Combinações antigas abrangendo motivos diferentes exigem conservar a leitura direta exata. app/folha/retrato_folha.py:716-741,1036-1044; app/folha/views_gestao.py:83-102
+- Tirar os cabeçalhos de dentro de cada `tbody` e usar `.flex .flex-wrap` ou `.grid`, com largura igual utilizando o dimensionamento já empregado no filtro da casa. Uma única tabela abaixo, com as linhas existentes. Zero cinza sem link, `aria-expanded` somente no controle clicável. Se houver retrato vazio, apresentar os seis zeros. app/templates/folha/_gestao_lista.html:3-65; app/static/css/hasner-ponto.css:508-528; app/templates/core/_filtro_campos.html:27-33
+- HTMX troca `#gestao-lista`, devolve barra, empresa, filtros e campos de estado por OOB e publica a canônica. Preservar paginação, detalhes, Aprovar e Reabrir. app/templates/folha/_gestao_parcial.html:1-12; app/folha/views_gestao.py:105-144,361-363
+
+## (4) Ver em colunas
+
+- Mover `modo_href` para a linha da Empresa, com atualização OOB própria. O filtro universal inclui `_filtro_campos.html`, lugar do campo opcional `fu.opcoes_situacao`. Preencher essa chave somente na gestão em colunas, após `_filtro_da_tela`. app/templates/folha/gestao.html:15-32; app/templates/core/_filtro_universal.html:20-24; app/folha/views_gestao.py:334-356
+- As sete opções vêm de `SITUACOES`. Em Todas, omitir Sem âncora. Substituir o hidden `gestao-situacao` pelo select sem duplicar `name` ou `id`, inclusive no parcial. app/folha/services/gestao_fechamento.py:19-24; app/folha/views_gestao.py:147-155; app/templates/folha/gestao.html:28
+- `_estado_colunas` sanitiza situação, ordem e direção. `retorno_ato` reencontra a pessoa na situação e página após um ato. Preservar ambas as funções. app/folha/views_gestao.py:147-199,224-227; app/ponto/views.py:1477
+
+## (5) PDF da Folha
+
+- Usar a posição existente junto ao campo de busca, na ponta direita de `_filtro_campos`, com `pdf_href` opcional, 30 × 128 px e mesmo title. O PDF atual usa link direto. app/templates/core/_filtro_campos.html:117-134; app/templates/folha/_gestao_barra.html:8
+- O OOB dos filtros hoje só atualiza inputs e selects, cancelando o swap. Atualizar também o href do PDF pelo seu id, sem perder o foco. app/templates/folha/gestao.html:101-116
+- Acrescentar ao `recorte_exportacao` o `tipo` completo de `MOTIVOS_DA_GESTAO` correspondente ao bloco aberto. `retrato_pdf` já aceita esse eixo pela porta comum, inclusive com outros filtros. Página e pessoa ficam fora do PDF. app/folha/views_gestao.py:302,357; app/folha/views_retrato.py:418-451
+
+## (6) Botão PDF do sistema
+
+- As três formas são `<a href>`, `<button type="submit">` e `<button type="button" onclick="hxAbrir(...)">`. O SVG usa `currentColor`. app/templates/core/_btn_pdf.html:34-46; app/templates/core/_icone_pdf.html:4
+- Uma classe exclusiva nas três formas e uma regra `.hx-btn.hx-btn-pdf:not(:disabled)` vence fundo, cor e borda `!important` de submit/primary, inclusive hover. Branco, `#b91c1c`, peso 700 e sombra normal. Preservar o tratamento de disabled. app/static/css/hasner-ponto.css:342-390,543-565
+- Censo dos 26 arquivos com include direto. Prefixo dos caminhos abaixo: `app/templates/`. A = link, B = botão comum, S = submit, D = classe padrão `hx-btn hx-btn-sm`.
+
+| Arquivo:linha | Forma/classe |
+|---|---|
+| inteligencia/index.html:12 | A/D |
+| ponto/gestao_he.html:38 | S/hx-btn |
+| ponto/partials/painel_ausencia.html:220 | A/D |
+| chamados/detalhe.html:111 | A/D |
+| chamados/detalhe_local.html:119 | A/D |
+| escala/cadastro_x_realidade.html:11 | A/D |
+| holerite/_busca_resultado.html:29 | A/D |
+| holerite/lista_dp.html:66 | A/D |
+| holerite/ver.html:54 | A/D |
+| holerite/_celula_lista.html:148 | A/D |
+| ferias/lista.html:45 | B/D |
+| relatorios/espelho_lote.html:80 | S/hx-btn hx-btn-primary |
+| relatorios/furos.html:16 | S/hx-btn |
+| relatorios/_lote_espelho_progresso.html:53 | A/hx-btn hx-btn-primary hx-btn-sm |
+| relatorios/historico_chamados.html:80 | S/hx-btn hx-btn-primary |
+| relatorios/ranking_furos.html:32 | B/D |
+| relatorios/espelho_pdf_avulso.html:84 | S/hx-btn hx-btn-primary |
+| core/_filtro_campos.html:133 | B/D |
+| core/partials/_painel_campo_dia.html:12 | A/D |
+| core/_quadro_pdf.html:23 | repassa parâmetros |
+| folha/historico_exportacoes.html:31 | A/hx-btn |
+| folha/_gestao_historico.html:23 | A/D |
+| folha/_gestao_barra.html:8 | A/hx-btn |
+| folha/_retrato_barra.html:51 | A/hx-btn |
+| folha/_rescisao_emissoes.html:14 | A/D |
+| folha/_rescisao_posicao.html:20 | S/D |
+
+- Consumidores indiretos incluem os dois PDFs do holerite e os dois PDFs da prévia da Folha. app/templates/holerite/_celula_lista.html:49-51; app/folha/views.py:535-546
+- L9 exige partial único, rótulo, title e SVG. Seu texto sobre peso precisa da emenda. O selo de HE exige a regra azul global intacta. app/docs/LEIS-UI.md:95-119; app/core/tests/test_contract_btn_pdf.py:87-137; app/ponto/tests/test_smoke_gestao_he_cascata.py:247-272
+- As duas cascas já carregam o CSS pelo `{% static %}`. Produção usa manifesto por conteúdo e o deploy contempla collectstatic. SW usa cache-first para estáticos, cujo endereço versionado muda, e seu BUILD_ID governa outros cinco arquivos. Nenhuma alteração de casca ou SW necessária. app/templates/base.html:17; app/templates/base_app.html:17; app/config/settings/saas.py:111; bin/deploy.sh:242-256; app/core/views.py:541-574; app/static/sw.js:53-65. Selo de hash literal do CSS [nao verificado].
+
+## (7) Gerar TXT
+
+- A prévia atual é HTML montado em `preview_exportacao`, com `ver_folha` e, para origem gestão, `editar_folha`, empresa visível e competência válida. O formulário só nasce se houver elegíveis. app/folha/views.py:413-448,554-575
+- `exportacoes_vigentes()` limita hoje os 200 registros globais antes de qualquer recorte por empresa. Chamadores são a gaveta e o histórico antigo. Acrescentar empresa antes do limite, eleger pela função existente e carregar todas as tentativas das competências representadas. Ordenar competências por ano/mês decrescentes. app/folha/services/exportacoes.py:6-24; app/folha/views_gestao.py:390-393; app/folha/views.py:649-661
+- `anotar_vigencia` desempata por `(gerado_em, pk)` e consulta o acervo completo. `so_vigentes` seleciona o mais recente. **Último invalidado sem substituto:** `competencia_entregue` ainda verifica `invalidada_em`. Mostrar a invalidação, preservando esse juiz. app/folha/models.py:294-334; app/folha/export.py:724-763
+- Registro guarda empresa, competência, arquivo, conteúdo, linhas, hash, autor, data, reexportação, invalidação, motivo e substituto. app/folha/models.py:106-148
+- Baixar cópia de substituído já existe por `folha:baixar_exportacao`, com `ver_folha` e conteúdo gravado. PDF por `folha:baixar_exportacao_pdf`, com login, `ver_folha` e conteúdo. Ambas aceitam o id de versão antiga. Nenhuma rota nova necessária. app/folha/urls.py:33-34; app/folha/views.py:664-680,956-976
+- Reutilizar trecho de histórico em ambas as gavetas, com `<details>` para tentativas, Baixar somente quando houver conteúdo e legenda `sem cópia`. Preservar Histórico quando não aparecer Gerar TXT. app/templates/folha/_gestao_historico.html:8-27; app/folha/views_gestao.py:260-270
+- Após attachment, o JS baixa o blob e mostra feedback. Nesse ramo, reler somente o fragmento de histórico por GET com empresa explícita e atualizar a mesma gaveta. Guardar contra resposta tardia em gaveta trocada. HX-Redirect continua navegando. Recusa HE continua substituindo o corpo pelos casos; anexar o histórico também nessa resposta, se necessário. app/templates/folha/gestao.html:144-198; app/folha/views.py:328-331,353-392
+- Atualizar a docstring do serviço e a skill, cuja proibição de versões anteriores foi emendada. Nome canônico e registro permanecem com os seus escritores. app/folha/services/exportacoes.py:7-11; .claude/skills/dinheiro-e-exportacao/SKILL.md:46-51; app/folha/views.py:338-367
+
+## (8) Rubricas
+
+- Link novo no quadro Pessoal & Folha. Hub exige `ver_configuracoes`, Rubricas exige `editar_folha`. Usar `tem_acao` em ambos os contextos para link e Voltar, conservando fallback Folha condicionado a `ver_folha`. app/templates/core/config/hub.html:32-60; app/core/views_config.py:33-37; app/folha/views.py:35-42; app/templates/folha/rubricas_quadro.html:4
+- Outras portas permanecem em folha/index.html:156, folha/exportar.html:6, sob app/templates/, e app/folha/portas_retencao.py:71.
+- Sonda fornecida: 26 contas editam Folha, zero sem Configurações, zero sem ver Folha. Revalidação independente [nao verificado]. O teste anterior já cobre a conta que edita Rubricas sem ver Folha. app/folha/tests/test_gestao_atalhos.py:133-147
+
+## (9) Testes e selos a ajustar [nao verificado]
+
+- app/folha/tests/test_gestao_folha.py::test_os_motivos_somam_falta_resolver_e_o_clique_abre_o_numero (148) — trocar clique da pílula pelo bloco, conservar soma e ids.
+- app/folha/tests/test_gestao_folha.py::test_um_tipo_sozinho_filtra_e_nao_acende_a_pilula_de_varios (164) — abertura do motivo legado.
+- app/folha/tests/test_gestao_folha.py::test_so_aparece_o_motivo_que_tem_gente_e_a_acesa_nunca_some (169) — seis, incluindo zeros inertes.
+- app/folha/tests/test_gestao_folha.py::test_motivo_e_responsavel_juntos_contam_a_mesma_lista (180) — provar bloco e soma sob Responsável.
+- app/folha/tests/test_gestao_folha.py::test_o_aviso_de_retrato_velho_e_o_do_fechamento (216) — testar title e texto cinza.
+- app/folha/tests/test_gestao_folha.py::test_os_txt_sao_os_mesmos_do_historico_de_hoje_e_a_versao_velha_fica_fora (327) — uma linha principal, versão velha nas tentativas.
+- app/folha/tests/test_gestao_folha.py::test_R1_fechada_e_numeros (447) — seis blocos e projeção zero.
+- app/folha/tests/test_gestao_folha.py::test_R2_motivo_abre_e_recolhe (472) — abertura única sem pílula.
+- app/folha/tests/test_gestao_folha.py::test_R3_tipo_exato_e_busca (486) — legado normalizado e busca direta.
+- app/folha/tests/test_gestao_folha.py::test_R5_periodo_e_saldo (530) — manter dias e recorte, adaptar legado.
+- app/folha/tests/test_gestao_folha.py::test_R6_baldes_e_pilulas (542) — blocos ausentes em Entram/Rescisão, soma sob bloqueados.
+- app/folha/tests/test_gestao_folha.py::test_R12_pdf_integral_e_auditado (756) — bloco delimita todos os seus registros, independentemente da página.
+- app/folha/tests/test_gestao_folha.py::test_A2_R2_raiox_integral_e_atualizado_no_parcial (876) — ausência na Folha, porta disponível.
+- app/folha/tests/test_gestao_folha.py::test_A2_R3_legenda_da_autoridade_na_barra_e_no_oob (905) — ausência inicial e OOB.
+- app/folha/tests/test_gestao_folha.py::test_A2_R4_dias_contam_pessoas_e_acumulam_filtros (930) — ausência do quadro, preservar recorte.
+- app/folha/tests/test_gestao_folha.py::test_A2_R5_saldo_direto_na_url_e_periodo (952) — legado e saída do filtro.
+- app/folha/tests/test_gestao_situacao.py::test_R1_3_exclusivo_do_retrato (88) — exclusão nas colunas pelo conjunto.
+- app/folha/tests/test_gestao_situacao.py::test_R1_4_pendentes_somente_aberto_sem_turno (94) — filtro Situacao.
+- app/folha/tests/test_gestao_situacao.py::test_R1_5_aprovado_com_turno_nos_dois_contadores (100) — pertencimento aos dois filtros.
+- app/folha/tests/test_gestao_situacao.py::test_R1_7_precedencia_sem_ancora (129) — preservar precedência.
+- app/folha/tests/test_gestao_situacao.py::test_R1_8_todas_nao_pergunta_juiz (147) — Sem âncora indisponível.
+- app/folha/tests/test_gestao_situacao.py::test_R1_9_zero_ausente_na_barra (155) — quadro ausente, opção no select.
+- app/folha/tests/test_gestao_situacao.py::test_R1_14_particao (305) — provar pessoas/partição pelo serviço.
+- app/folha/tests/test_gestao_situacao.py::test_R1_16_T1_abertura (321) — ausência de situação no modo motivos.
+- app/folha/tests/test_gestao_situacao.py::test_R1_16_T8_trocar_empresa (367) — valor do select persiste, página/pessoa reiniciam.
+- app/folha/tests/test_gestao_atalhos.py::test_3_1_raiox_diario (37) — porta permanece, link sai.
+- app/folha/tests/test_gestao_atalhos.py::test_3_3_quem_cobrar_janela_da_empresa (48) — porta por Relatórios.
+- app/folha/tests/test_gestao_atalhos.py::test_3_4_rubricas (58) — porta em Configurações.
+- app/folha/tests/test_gestao_atalhos.py::test_mais_respeita_as_portas (83) — Mais ausente para todos os perfis.
+- app/folha/tests/test_gestao_atalhos.py::test_3_6_menu_le_o_formulario_apos_troca_htmx (91) — provar nova empresa no endereço TXT.
+- app/folha/tests/test_gestao_atalhos.py::test_voltar_rubricas_exige_ver_folha (133) — Configurações, fallback e permissões.
+- app/folha/tests/test_gestao_volta1.py::test_V6_duas_sessoes (78) — situação atual pelo filtro.
+- app/folha/tests/test_gestao_volta1.py::test_V7_rescisao_viva (100) — pertinência consultada por situação.
+- app/folha/tests/test_gestao_volta1.py::test_W1_recarga_conserva_sem_escala (111) — preservar resultado após recarga.
+- app/folha/tests/test_gestao_volta1.py::test_V8_botoes_da_foto (259) — somente PDF em motivos, mesmos filtros.
+- app/folha/tests/test_smoke_gestao_folha.py::test_do_numero_a_pessoa_e_ao_historico (666) — clique no bloco e novo destino histórico.
+- app/folha/tests/test_smoke_gestao_folha.py::test_R15_recolher_abrir_e_voltar_nas_duas_cascas (709) — seletores de bloco, aviso e PDF.
+- app/folha/tests/test_smoke_gestao_folha.py::test_R8_gaveta_txt_download_e_recusas_nas_duas_cascas (1219) — incluir atualização do histórico após download.
+
+Contratos a preservar na bateria: porta única de recorte e imports (`app/folha/tests/test_gestao_folha.py:370-387`, `test_retrato_pdf.py:331-346`, `test_retrato_folha_um_derivador.py:55-98`, sob app/folha/tests/). L9 (`app/core/tests/test_contract_btn_pdf.py:87-137`), filtro universal (`app/core/tests/test_contract_filtro_universal.py:290-350`), censo de portas (`app/core/tests/test_contract_portas.py:32`), MAPA.md (`app/docs/MAPA.md:218-239`), CLASSIFICAR (`app/core/tests/test_medida_turno_do_par.py:401-403,635-636`). Manter funções e rotas enumeradas. Outros selos específicos de enumeração [nao verificado].
+
+## (10) Vermelho antes
+
+- Hora local/mais antiga/dia/title — mutante usa foto mais nova ou mantém frase visível. app/folha/views_retrato.py:211-222
+- Seis zeros e ordem — mutante descarta zeros ou troca motivo. app/folha/retrato_folha.py:1036-1098
+- Soma sob cada filtro — mutante limpa Responsável ou saldo. app/folha/retrato_folha.py:901-959
+- Legado e abertura única — mutante conserva `tipo` escondido ou abre dois blocos. app/folha/views_gestao.py:83-103
+- Situação e retorno — mutante duplica campo, perde filtro ou inclui Sem âncora em Todas. app/folha/views_gestao.py:147-183
+- PDF do bloco — mutante ignora bloco ou limita à página. app/folha/views_gestao.py:302,357
+- Histórico — mutante limita globalmente, troca vencedor no empate, perde tentativa, oferece cópia inexistente ou confunde inválido com substituído. app/folha/services/exportacoes.py:12-24; app/folha/models.py:305-334
+- Rubricas — mutante libera link a leitor ou oferece configuração sem permissão. app/core/views_config.py:33-37; app/folha/views.py:35-42
+- Navegador, 1920 e 1366 nas duas cascas: largura igual, quebra sem corte, lista inteira abaixo, foco, PDF atualizado e tamanho 30 × 128, três formas brancas/vermelhas inclusive submit/primary, gaveta que atualiza após download real. app/templates/folha/gestao.html:101-198; app/folha/tests/test_smoke_gestao_folha.py:1219-1228
+
+## (11) Tamanho
+
+Estimativa de linhas entradas, ainda sem diff [nao verificado]: (1) 6/15, (2) 4/30, (3) 45/70, (4) 23/30, (5) 15/30, (6) 12/25, (7) 91/105, (8) 12/25. Total **208 produto / 330 teste**. Usar os testes e gavetas existentes. Se estourar, cortar duplicação de markup, consulta repetida e novos helpers. Preservar todas as regras do corte. [nao verificado]
+
+## (12) Entre merge e recarga
+
+- Template novo recebe `quadros` velhos com Motivo/Situação/Dias e dados ainda esparsos. Usar guarda explícita do novo contexto, mantendo fallback antigo onde necessário. app/folha/views_gestao.py:347-359
+- Campo Situação e PDF movido precisam de guardas para contextos ausentes e para OOB de versões diferentes. Histórico novo deve tolerar `regs` sem tentativas. Nenhuma `{% url %}` nova dependente de recarga. app/templates/folha/_gestao_parcial.html:1-12; app/templates/folha/ge
+
+[truncado em 20000 de 22322 caracteres]
 
 ## 29/12 19:42 · sessao 54a58c3dcbf7 · ESCOPO-POR-BASE · leitura · origem=Code
 
@@ -1226,79 +1388,4 @@ A lista de perfis permanece única, consumida pelos dois leitores (`app/colabora
 
 `git diff --check` sem erros. RED, mutantes, suíte e execução da migration [nao verificado], conforme o rito solicitado. [nao verificado]
 
-## 29/12 17:08 · sessao 1070b40db747 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 7 | proximo: construção em cópia na vez prevista | onde: CLAUDE.md:325-340 [nao verificado]
-
-**DIVERGÊNCIA**
-
-Nenhuma pendente no rito corrigido por x_6. As duas emendas expressas são compatíveis com a construção pelo opus. CLAUDE.md:330-335, app/docs/CORTES.md:1756-1757,2289.
-
-**OBSERVAÇÃO — conferência item por item**
-
-- O1 — (1), passo 1. Coleta destacada pelo envelope e conclusão pelo Codex atendem ao despacho e à raspagem obrigatória. A amostra não condiciona a construção. CLAUDE.md:326-338, bin/codex_pergunta.sh:940-954.
-- O2 — (2), passo 3. A mudança exclusiva dos minutos cabe no aval. A definição técnica do horário pertence à sessão. .claude/skills/paradas-e-avais/SKILL.md:40.
-- O3 — (3), passo 3. Selo com RED anterior, construção em cópia e documentação no mesmo commit atendem ao rito. CLAUDE.md:176, app/docs/LEIS.md:134.
-- O4 — (4), passo 6. Conferência pelo Codex após 24 h, conforme a dispensa expressa dessa medida como portão de pouso. CLAUDE.md:326-329. [nao verificado]
-- O5 — (5), passo 2 e pergunta 7. A divergência anterior fechou para os próximos despachos. A medição já realizada permanece registrada como desvio histórico, sem repetição, conforme x_6. CLAUDE.md:326-338.
-- O6 — Passo 4. Volta do meio, import tardio, verificador, inteira, bateria e opus final são compatíveis. Limite de espera do comboio de 30 minutos preservado. CLAUDE.md:150-153, app/docs/CORTES.md:2419-2421, .claude/skills/raias-e-pouso/SKILL.md:42-45.
-- O7 — Passo 5. Instalação pela porta prevista, depois do deploy, no mesmo ato. O `--seco` mostra o diff, mas a aceitação pelo crontab depende do install efetivo. bin/crons.sh:18-40, app/docs/LEIS.md:135.
-
-**GRADE RECOMENDADA — perguntas 2 e 3**
-
-Minutos de cada hora. As fases livres foram distribuídas para evitar novas largadas simultâneas entre as sete rotinas de horário livre do item (2).
-
-| Minutos | Rotinas | Fonte |
-|---|---|---|
-| 00 a 59 | consumir_eventos_celula — exceção | app/config/crons.py:451 |
-| 00,05,10,15,20,25,30,35,40,45,50,55 | processar_alertas_turno — exceção | app/config/crons.py:415 |
-| 01,06,11,16,21,26,31,36,41,46,51,56 | lavrar_badge_navbar | app/config/crons.py:433 |
-| 02,07,12,17,22,27,32,37,42,47,52,57 | detectar_ausencias, escalonar_chamados_supervisao | app/config/crons.py:417,422 |
-| 03,08,13,18,23,28,33,38,43,48,53,58 | lavrar_perguntas_stale, lavrar_pautas | app/config/crons.py:439-448 |
-| 04,09,14,19,24,29,34,39,44,49,54,59 | lavrar_placar_situacional | app/config/crons.py:427 |
-| 08,18,28,38,48,58 | vigia_de_hora — três empresas | app/config/crons.py:420-421 |
-| 02,17,32,47 | reconciliar_chamados | app/config/crons.py:452 |
-| 07,22,37,52 | reconciliar_fantasmas | app/config/crons.py:449 |
-| 03,33 | processar_alertas_avancados | app/config/crons.py:416 |
-| 12,42 | reavaliar_ausencias_lancadas — três empresas | app/config/crons.py:453 |
-| 23,53 | fechar_chamados_ausencia | app/config/crons.py:454 |
-| 13 | alertar_chamados_sla | app/config/crons.py:455 |
-| 43 | fechar_cobranca_com_lastro | app/config/crons.py:804 |
-| 04,14,24,34,44,54 | reconstruir_lista_resolver — preservada | app/config/crons.py:431 |
-
-- **A grade é possível.** Preserva todos os intervalos e as posições obrigatórias. Todas as rotinas de fase livre ficam nas posições 2 ou 3. O menor peso efetivo por minuto permanece [nao verificado].
-- A separação é de largadas. A duração informada da badge permite sobreposição durante a execução. app/config/crons_duracao.json:37.
-- O selo alcança exatamente 16 rotinas hoje nos minutos proibidos, incluindo as duas exceções. São 14 mudanças, duas exceções e nenhuma diária de estágio contínuo. app/config/crons.py:415-455,804-805.
-- Rotinas do host e demais estágios ficam nos horários vigentes. app/config/crons.py:327-378,457-833.
-- Usar listas explícitas de minutos, entendidas pelo matcher atual. app/core/management/commands/pipeline_placar.py:19-38.
-
-**DEPENDÊNCIAS — pergunta 4**
-
-- Corrente e arquivo de fim: as rotinas alteradas declaram `depende=()` e ficam fora do bloco diário. app/config/crons.py:415-455,804-805,2077-2093.
-- B6 compara somente horários fixos com hora numérica. Os selos de ordem diária excluem o estágio contínuo. app/config/orcamento_cron.py:67-82, app/chamados/tests/test_contract_crons.py:88-100,355-372.
-- O placar deriva frequência, último disparo e atraso da agenda. Há tolerância de 30 minutos. app/core/management/commands/pipeline_placar.py:16-54,124-129.
-- A medição de duração usa a agenda instalada. Horários recorrentes com hora livre contam sempre. bin/crons_duracao.py:48-65, app/config/crons.py:2501-2507.
-- O lembrete depende da janela de 240 segundos. Correto preservar seu minuto. app/ponto/turnos.py:3582-3595, app/ponto/management/commands/processar_alertas_turno.py:116-118.
-- A tabela da Resolver tem limite de 25 minutos e o badge alarma após 15 minutos sem atualização. app/chamados/services/resolver_lavrado.py:25, app/chamados/management/commands/auditar_invariantes_chamados.py:1279-1283.
-- Nenhum selo de minuto literal das rotinas móveis foi encontrado. Os selos de papel continuam aplicáveis. app/ponto/tests/test_lastro_parte2_fecho_no_evento.py:275-282, app/chamados/tests/test_jv3_reconciliar_vira_vigia.py:242-247.
-
-**MEDIDA — pergunta 6**
-
-- Sim. A partição consumiu 153 dos 169,2 segundos das passadas, aproximadamente 90%, com 41.606 das 41.654 consultas. x_4_peso_medido.txt:3-8.
-- A cura 1 ataca as consultas individuais de disputa, usando o juiz em lote existente. A cura 4 também ataca a partição. app/chamados/services/fio.py:135,165-193, app/chamados/juizes.py:105.
-- A menor cura identificada é a 2, reaproveitar `p['dias']` em `toques`, eliminando a segunda leitura. app/chamados/services/fila_por_causa.py:211,319,364-367.
-- Essa cura atua na passada de 14,5 segundos. Ganho real, igualdade sob concorrência, distribuição interna dos 153 segundos e consumidores externos permanecem [nao verificado].
-
-**NAO VERIFICADO**
-
-- Aval novo registrado no commit, execução da amostra, estado real dos comboios, agenda instalada, identificação da espera no banco e resultado após 24 h [nao verificado]. [nao verificado]
-
-**O QUE SEGURA O POUSO — pergunta 5** [nao verificado]
-
-- Rotina perdida, repetida, frequência alterada ou mudança fora do item (2). app/docs/LEIS.md:62.
-- Mudança no horário do lembrete. app/ponto/turnos.py:3587-3595.
-- Excesso do teto, RED sem mordida, mutantes, volta do meio, import tardio ou verificação reprovados. CLAUDE.md:150-153,176-177, app/docs/CORTES.md:2419-2421.
-- Suite, bateria, leitura final, APROVA-DIFF ou linha LEI-AKITA faltantes. CLAUDE.md:63-64, .claude/skills/cura-e-selos/SKILL.md:50-58.
-- Ordem do comboio, documentação ou instalação sem check verde. .claude/skills/raias-e-pouso/SKILL.md:42-54, bin/crons.sh:30-40.
-
-_8493 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8494 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
