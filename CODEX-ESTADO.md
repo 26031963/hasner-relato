@@ -1,7 +1,48 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 00:59** · publicado em **29/12/2026 01:00** (UTC-3)
+> Ultima resposta processada: **29/12/2026 01:05** · publicado em **29/12/2026 01:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 01:05 · sessao ca763a006184 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 7 | proximo: escrever o contrato em leitura | onde: app/docs/JUIZES.md:56
+
+**DIVERGENCIA:** nenhuma confirmada contra as regras vivas consultadas (CLAUDE.md:26 e :163; x_1_aval.txt:12).
+
+**OBSERVACOES**
+
+1. Registrar a ENTRADA-DE-OBRA no RELATO e manter o teto aprovado (x_1_aval.txt:3 e :14).
+2. Explicitar no contrato as proibições de converter espécies, atribuir Campo a pessoa de fora, redefinir, exigir, promover, cobrir ou emprestar (x_1_aval.txt:5-6).
+3. Preservar a recusa de liberar ou trocar conta de campo com postos, o Desfazer condicionado à conta ativa e o histórico por pessoa, identificando a conta de cada ato (x_1_aval.txt:8).
+4. Incluir o destino do + Supervisor, a retirada da busca geral de colaboradores, a nota Só no celular, a exclusão de Campo da tabela da virada e o registro do futuro login CAMPO no BACKLOG (x_1_aval.txt:7-9).
+5. Manter o censo dos escritores, a trilha e os selos contra escrita paralela. O escritor registrado de LigacaoConta é estrutura.py (app/core/portas.py:467; CLAUDE.md:26).
+6. Nas três telas, preservar os pousos separados, o recorte por posto, a leitura exclusiva e os limites de tempo do aval anterior (app/docs/CORTES.md:3517-3526).
+7. Se o login pessoal passar por ser superusuário, o AVISO deve dizer que esse teste não prova a conta de campo (x_1_aval.txt:7). [nao verificado]
+
+**NAO VERIFICADO:** o hash da T1, a migration 0060, o cabimento efetivo nos tetos e o número atual de logins com gestao_campo. O dado fornecido não contém essa contagem.
+
+**3. Alcance das emendas:** os oito avais são alcançados nos pontos alterados. Nenhum trecho remanescente contrário foi identificado (x_1_aval.txt:12). A regra anterior de ligação neutra permanece aplicável às contas internas (app/docs/CORTES.md:1847).
+
+**4. Juiz:** cabe no existente. A autoridade registrada para permissão de tela é `tem_acao` (app/docs/JUIZES.md:56; app/colaboradores/mixins.py:322). O ícone e a página já consultam essa função (app/api/painel_do_app.py:58; app/core/views_gestao_campo.py:10). A escolha da fonte da resposta é técnica, sujeita ao escritor único (CLAUDE.md:26).
+
+## 29/12 01:01 · sessao 98c1622e5d29 · FOLGA-NO-RESOLVER-DIA · construtor · origem=Code
+
+RESUMO: verde | produto 1 de 8, teste 7 de 12 | proximo: Code conferir RED, mutantes e suite | onde: app/ponto/services/veredito_celula.py:569
+
+- D-1: teto 55 → 56, justificado ao lado do número. A leitura existente usa cache de 60 segundos, e a leitura fresca da grade é condicional e descarta a marca do botão. A consulta adicional é fixa. Medida fornecida: 56 consultas, 254 ms. `app/core/tests/test_selo_performance.py:260`, `app/ponto/catalogo/ausencias.py:249,261,308`, `app/escala/utils.py:1310`, `app/colaboradores/services/calendario.py:1045`.
+- D-2: união de conjuntos com `|= set(...)`, preservando a leitura. `app/ponto/services/veredito_celula.py:569`.
+- D-3: função registrada na classificação existente. `app/core/tests/test_medida_turno_do_par.py:362`.
+- D-4: confirmado por contagem estática que o único campo adicional é `TipoAusencia.botao_no_resolver_dia`. CONSUMIDO passa a 46 e DECLARACAO a 73. `app/core/configuracao_efeito.py:132`, `app/core/tests/test_contract_configuracao_nao_mente.py:253`.
+
+**Mutantes para reproduzir os quatro RED de x_9**
+
+- `test_calendario`: restaurar `'colaboradores/N/calendario': 55,` — `app/core/tests/test_selo_performance.py:262`.
+- `test_nenhum_escritor_fora_do_censo`: restaurar `abertas_antes.update(chamados_models.PerguntaDisputa.objects.filter(` — `app/ponto/services/veredito_celula.py:569`.
+- `test_a_classificar_publicado_sem_entrar_como_criterio_amplo`: excluir `'colaboradores/services/calendario.py::abono_oferecido_no_dia',` — `app/core/tests/test_medida_turno_do_par.py:362`.
+- `test_o_numero_do_E0_esta_de_pe`: restaurar `self.assertEqual(len(consumido), 45, 'o CONSUMIDO mudou de tamanho: %s' % sorted(consumido))` — `app/core/tests/test_contract_configuracao_nao_mente.py:254`.
+
+Diff conferido, sintaxe válida nos quatro arquivos. Sem commit. [nao verificado]
+Suite, execução dos mutantes e nova medição de consultas após a cura: [nao verificado]. [nao verificado]
 
 ## 29/12 00:59 · sessao 761f2ef797cc · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -1342,45 +1383,4 @@ Primeira linha do r.md:
 
 [truncado em 20000 de 35052 caracteres]
 
-## 28/12 21:35 · sessao 7dd38b70ac30 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 7 | proximo: abrir construtor em copia | onde: app/ponto/motor_calculo_v2.py:741-745
-
-DIVERGENCIA: nenhuma encontrada entre o roteiro e as regras vigentes (CLAUDE.md:196, app/docs/CORTES.md:3365).
-
-OBSERVACAO
-1. O conserto na origem, pela igualdade das duas pontas, respeita o escopo autorizado e o padrão Single Source of Truth (x_1_aval.txt:5-10, CLAUDE.md:11-14).
-2. Os testes vermelhos, os três dias excepcionados e a medida na sombra correspondem ao aval (x_1_aval.txt:5-8, app/docs/CORTES.md:3365).
-3. A volta intermediária, a inteira certificada e as leituras paralelas estão na ordem correta (CLAUDE.md:150-153, app/docs/CORTES.md:3372).
-4. O rearme do B3 cabe à autoridade do aval. O APROVA-DIFF manual continua necessário pelo corte anterior (app/docs/CORTES.md:3365, .claude/skills/paradas-e-avais/SKILL.md:20-38).
-5. A regravação deve considerar todas as competências e empresas elegíveis afetadas pela parte (1) completa, inclusive a 10 se elegível (app/docs/CORTES.md:1423).
-6. A ficha do gabarito deve preceder as novas medidas da parte (2) e da fatia 1, conforme a expressão «antes de rodar qualquer medida» (app/docs/CORTES.md:3428-3432).
-7. Leitores da lista:
-   - Motor 12x36, comercial e plantão. O partido retorna antes da substituição (app/ponto/motor_calculo_v2.py:616-627,3177,3325,3636,3979).
-   - Seleção de períodos, que cria motor sem células alimentadas (app/ponto/selecao_periodo.py:36-40, app/ponto/motor_calculo_v2.py:628-633,916).
-   - Fechamento, espelho e, indiretamente, TXT. A repetição infla as somas (app/ponto/services/fechamento.py:419, app/ponto/services/espelho.py:1231, app/folha/export.py:461).
-   - A releitura considera a cópia um defeito e zera suas rubricas. Nenhum leitor examinado depende da duplicação legítima (app/ponto/calculador/periodo.py:721-759).
-
-NAO VERIFICADO: registro do novo aval no CORTES, identidade do comboio c28, dados completos dos casos, elegibilidade atual das competências e resultado das provas futuras [nao verificado].
-
-## 28/12 21:32 · sessao c8325c82c6ce · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | observacoes 6 | proximo: completar item 5 do roteiro | onde: CLAUDE.md:150-153
-
-**DIVERGENCIA 1:** O rito do item 5 não inclui expressamente a volta intermediária. A regra exige `bin/volta_intermediaria.sh` antes do verificador e da inteira. Correção mínima: acrescentar essa etapa antes do item 5(c). CLAUDE.md:150-153.
-
-**OBSERVACAO 1:** O aval x_1 autoriza a cura na origem, pelo par cru completo, preservando o juiz e as pausas. As três exceções estão expressamente autorizadas. app/ponto/motor_calculo_v2.py:741-745.
-
-**OBSERVACAO 2:** A inteira antes da leitura final, as leituras paralelas e o pedido de rearme do B3 estão corretos. .claude/skills/cura-e-selos/SKILL.md:50, app/docs/CORTES.md:3372, .claude/skills/paradas-e-avais/SKILL.md:20-28.
-
-**OBSERVACAO 3:** A regravação prevista respeita a regra vigente, inclusive a elegibilidade condicional da competência 10. .claude/skills/dinheiro-e-exportacao/SKILL.md:20-35.
-
-**OBSERVACAO 4:** A nova junção e medida são obrigatórias. Conferir a ficha do gabarito antes da medida da parte (2). app/docs/CORTES.md:3428,3432.
-
-**OBSERVACAO 5:** Leitores diretos: motores 12x36, Comercial, Plantão e Intermitente por herança. O Partido sai antes do filtro. `selecao_periodo` usa motor sem células alimentadas. app/ponto/motor_calculo_v2.py:616-633,916,3177,3325,3636,3979,4018, app/ponto/selecao_periodo.py:37-40.
-
-**OBSERVACAO 6:** Nenhum leitor examinado depende da duplicação original. Fechamento e espelho consomem os períodos calculados. A releitura protege contra duplicatas e o teste B-P4b injeta sua própria cópia. app/ponto/services/fechamento.py:1283-1292, app/ponto/services/espelho.py:82-84, app/ponto/calculador/periodo.py:721-756, app/ponto/tests/test_o280_bateria_da_lei.py:5436-5452.
-
-**NAO VERIFICADO:** Registro de x_1 no CORTES.md, identidade da árvore c28, dados completos dos dois casos, estado atual das competências e resultados das provas ainda pendentes.
-
-_8173 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8175 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

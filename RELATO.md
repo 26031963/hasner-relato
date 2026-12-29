@@ -1,3 +1,5 @@
+PAREI: censo-GESTAO-DE-CAMPO-CELULAR | espera Codex
+
 RESPONDIDA por construtor_t1a (21:29 28/12, censo fechado): PAREI: censo-ESCOPO-POR-BASE | espera Codex
 
 RESPONDIDA por clear (20:39): PAREI: ! CLEAR | espera Ronald
@@ -19840,6 +19842,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 01:03:28 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:14d720fe55 (49 car., na trilha privada)
+
+**29/12 01:01:48 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:9ecec178bb (41 car., na trilha privada)
+
 **29/12 00:47:12 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b2c5fb580c (5571 car., na trilha privada)
 
 **29/12 00:25:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:678702f78b (326 car., na trilha privada)
@@ -27895,3 +27901,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:00 colhido TXT-RESCISAO-DOMINIO construtor_v6/r.rc (00:57 rc=0): a rescisão pergunta à porta da hora extra, 11 linhas de produto; commit f635c07ad
 - 01:01 colhido DIA-DA-BATIDA-JUIZ-UNICO construtor_ens/r.rc (00:59 rc=0): as duas linhas da pausa, só na cópia de ensaio; a medida abre depois da relavra de um dia
 - 01:01 colhido AUSENCIA-UMA-VIGENTE verif_4/r.rc (00:59 rc=0): 3 bloqueios na falta com abono; cabe a volta única do corte; a suíte das três obras perde esta peça
+- 01:06 colhido CAMPO-CONTA-PROPRIA-2912-0030 r.rc (01:05 rc=0): conferência verde, 0 divergências; o contrato da conta de campo abre no Codex; hoje em produção 1 login com o direito, 1 ligação, 5 postos com dono
+- 01:06 colhido FOLGA-NO-RESOLVER-DIA construtor_2/r.rc (01:02 rc=0): os 4 contratos que caíram, 1 linha de produto; commit 9351688ba; prova r_3 na fila
+- 01:06 colhido ESCOPO-POR-BASE construtor_t2b/r.rc (01:01 rc=2): recusado pelo portão, havia corte novo em conferência; relançado
+- 01:06 colhido GESTAO-DE-CAMPO-CELULAR construtor_1/r.rc (01:03 rc=2): texto depois da última linha do pedido; consertado e relançado atrás do T2
+- 01:06 ENTRADA-DE-OBRA da conta de campo (CAMPO-CONTA-PROPRIA-2912-0030): pedido do Ronald, produto; 0 pessoas e 0 minutos de folha; não cabe em lista nem cadastro; mexe no mesmo código da T2, então é fatia da ESCOPO-POR-BASE, depois dela; teto 450 e 550 linhas, 2 voltas
+- 01:06 DESPACHO CAMPO-CONTA-PROPRIA-2912-0030: conferência, contrato, construtor e verificador -> Codex | contagem de produção, junções e provas -> sessão | leitura final -> opus
+- 01:06 DESPACHO AUSENCIA-UMA-VIGENTE: volta única dos 3 bloqueios -> Codex | commit, prova e suíte -> sessão | leitura final -> opus
