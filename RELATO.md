@@ -28050,3 +28050,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:10 superado TXT-RESCISAO-DOMINIO verif_v6/r.rc (03:10 rc=75): o portão pedia a prova no outro commit; os arquivos da rescisão são os mesmos nos dois, e a leitura foi relançada
 - 03:13 colhido ESCALA-BOTAO-ADMIN-2912-0305 r.rc (03:12 rc=1): conferência com 1 divergência, do meu plano e não do seu texto: abaixo de 10 pessoas acesas a lei manda lista, não obra; entra como condição da medida e volta à conferência com o número
 - 03:13 colhido ESCOPO-POR-BASE verif_t2k/r.rc (03:12 rc=0): leitura do quadro com a chave do banco recebida
+- 03:16 colhido TXT-RESCISAO-DOMINIO verif_v6/r.rc (03:13 rc=0): os três casos fechados, nada segura; 4 achados vão para a lista, e a medida dos desligados é no dia do pouso
+- 03:16 colhido AUSENCIA-UMA-VIGENTE construtor_3/r.rc (03:15 rc=0): redução entregue, com menos linhas de produto; segue a prova r_8 com os defeitos
+- 03:16 colhido ESCOPO-POR-BASE volta_c32_sete/r.rc (03:14 rc=9): suíte da árvore de sete peças parada por mim, porque o quadro voltou da leitura com 2 pontos; o comboio c32 segue com seis
+- 03:19 DESPACHO ESCOPO-POR-BASE (03:19): volta do quadro das Contas, só os 2 pontos da leitura -> Codex construtor (construtor_t2v); o comboio c32 segue com seis peças
+- 03:20 ESCALA-BOTAO-ADMIN medida em produção, só leitura (logs/ESCALA-BOTAO-ADMIN/medida_1/saida.txt): 446 pessoas medidas, 94 acendem (limite 130); col592 acesa, 40 de 40 dias; col219 apagada, 1 de 26. A obra segue; conferência do corte refeita com o número
