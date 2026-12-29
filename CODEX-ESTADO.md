@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 12:10** · publicado em **29/12/2026 12:10** (UTC-3)
+> Ultima resposta processada: **29/12/2026 12:30** · publicado em **29/12/2026 12:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 12:30 · sessao dec97d63dbc0 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 2 | observacoes 3 | proximo: corrigir item 1 e reconferir | onde: x_3_portao_antes_depois.txt:7-12
+
+**DIVERGENCIA**
+
+- **Item 1.** O aval diz “outro achado continua segurando”. O `|| aceito_1230` permite que um laudo diferente, com resumo verde, passe pela condição antiga. Correção mínima: `verif_inv` exige exclusivamente `aceito_1230` após conferir o rc. Os demais mantêm a condição original. `x_1_aval.txt:5`, `x_3_portao_antes_depois.txt:11`, `CLAUDE.md:31-32`. [nao verificado]
+- **Item 1.** A conferência exigida pode passar com `confere.rc` vermelho ou desatualizado, pois o lançador exige apenas arquivo não vazio. Correção mínima: cobrar do novo aval recibo verde válido, vinculado ao hash do laudo, pelo juiz existente. `x_3_portao_antes_depois.txt:7`, `bin/disjuntor.py:3502-3530`.
+
+**OBSERVACAO**
+
+- **Item 2. Segue após corrigir o item 1.** Reutilizar suite e bateria da árvore certificada, com mudança exclusivamente documental, respeita a regra. Merge, deploy individual e reversão também. Falta explicitar a nova junção e suite se houver mudança de código, o comando pronto na parada que depender de autorização, a linha do pouso e o AVISO da folga. `x_1_aval.txt:6,12`, `.claude/skills/raias-e-pouso/SKILL.md:41-48,62-64`, `app/docs/CORTES.md:3159,3350`.
+- **Item 3. Segue.** A emenda da máscara é literal. A cura em comboio próprio, com os tetos e o rito propostos, é compatível. A prova deve cobrir também colisões, o selo pessoal e a preservação do formato do TXT. `x_1_aval.txt:7,9`, `x_2_laudo_verif_inv.txt:6-10`, `bin/sombra_selo_pessoal.py:74-97`, `app/docs/LEIS.md:133`.
+- **Itens 4 e 5. Seguem.** Priorizar o comboio e registrar a conduta no CORTES respeita a L-105 e a L-117. As restrições de produto e de saída de dados permanecem preservadas. `app/docs/LEIS.md:133,140`, `CLAUDE.md:159,194-196`, `x_1_aval.txt:8-11`.
+
+**NAO VERIFICADO**
+
+- Hash efetivo do laudo original, origem de `CX`, base atual da main, certificados, rearmes B3, recibos finais e composição do c41. [nao verificado]
+- As migrations e os serviços mais recentes citados no laudo estão ausentes da cópia. A confirmação integral dos achados fica pendente. [nao verificado]
 
 ## 29/12 12:10 · sessao 78efb6c9ade7 · ESCOPO-POR-BASE · construtor · origem=Code
 
@@ -712,12 +732,4 @@ RESUMO: achado | bloqueia 0 | fila 3 | commit 8872e837ebaa405eec32d58a28dbe5f42f
 
 Nenhum bloqueio demonstrado nesta leitura. A execução dos testes, a identidade Git independente da cópia e a leitura final permanecem [nao verificado]. [nao verificado]
 
-## 29/12 10:10 · sessao 62caf63f874f · - · - · origem=Ronald (tmux)
-
-15 rotas diretas de conteúdo, além da mídia protegida, com avulso mensal e livre na mesma rota. O histórico de chamados gera PDF e persiste hash/metadados, sem guardar seus bytes (`app/relatorios/pdf_base.py:164-188`). 
-
-A rescisão merece guarda especial: o TXT histórico filtra somente o participante selecionado e entrega o arquivo integral, que admite múltiplos participantes (`app/folha/views_rescisao.py:329-340`, `app/folha/models.py:261-284`).
-
-Censo detalhado, autoridades atuais, consumidores e referências enviados à consolidação. Hash da cópia [nao verificado].
-
-_8399 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8400 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

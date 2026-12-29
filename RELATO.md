@@ -19923,6 +19923,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 12:31:13 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:9ecec178bb (41 car., na trilha privada)
+
 **29/12 12:29:27 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:dc13580f0e (563 car., na trilha privada)
 
 **29/12 11:51:33 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:6b342b669f (1324 car., na trilha privada)
@@ -28648,3 +28650,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 12:29 RECEBIDO COMBOIO-2-SOBE-2912-1230 (corte Ronald): o segundo comboio sobe agora, com os dois pontos da máscara da sombra aceitos só nesta árvore; portão ajustado pela impressão do laudo que ele leu, conferência no Codex em curso; verde, o pouso sai sozinho. A main é a base certificada: valem a suíte das 11:30 e a bateria das 11:45
 - 12:29 DESPACHO ESCOPO-POR-BASE: conferência do aval -> Codex verificador | pouso das sete peças -> máquina, destacado | cura da máscara (item 3) -> Codex construtor, no próximo comboio de instrumentos
 - 12:29 superado PILHA-DA-BATIDA-RECALCULO-INLINE mede_iso/r.rc (12:26 rc=1): a segunda tentativa também recusou começar (o roteiro confere o commit das árvores); fica para depois do comboio
+- 12:30 colhido ESCOPO-POR-BASE volta_quadro_g/r.rc (12:28 rc=1): 23.538 testes, 3 vermelhos: (1) relógio solto no teste novo do quadro, nosso; (2) teste já na main (test_falta_coberta_por_abono) deixa "folga abona" na memória do processo e contamina o vizinho; (3) contas-setores.js é arquivo novo e a pista usa os estáticos do ar, onde ele ainda não existe. O segundo comboio não tem nenhum dos três
