@@ -1,9 +1,72 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 21:27** · publicado em **28/12/2026 21:26** (UTC-3)
+> Ultima resposta processada: **28/12/2026 21:35** · publicado em **28/12/2026 21:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
-## 28/12 21:27 · sessao 1e68d2f0f8b1 · - · - · origem=Ronald (tmux)
+## 28/12 21:35 · sessao 7dd38b70ac30 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 7 | proximo: abrir construtor em copia | onde: app/ponto/motor_calculo_v2.py:741-745
+
+DIVERGENCIA: nenhuma encontrada entre o roteiro e as regras vigentes (CLAUDE.md:196, app/docs/CORTES.md:3365).
+
+OBSERVACAO
+1. O conserto na origem, pela igualdade das duas pontas, respeita o escopo autorizado e o padrão Single Source of Truth (x_1_aval.txt:5-10, CLAUDE.md:11-14).
+2. Os testes vermelhos, os três dias excepcionados e a medida na sombra correspondem ao aval (x_1_aval.txt:5-8, app/docs/CORTES.md:3365).
+3. A volta intermediária, a inteira certificada e as leituras paralelas estão na ordem correta (CLAUDE.md:150-153, app/docs/CORTES.md:3372).
+4. O rearme do B3 cabe à autoridade do aval. O APROVA-DIFF manual continua necessário pelo corte anterior (app/docs/CORTES.md:3365, .claude/skills/paradas-e-avais/SKILL.md:20-38).
+5. A regravação deve considerar todas as competências e empresas elegíveis afetadas pela parte (1) completa, inclusive a 10 se elegível (app/docs/CORTES.md:1423).
+6. A ficha do gabarito deve preceder as novas medidas da parte (2) e da fatia 1, conforme a expressão «antes de rodar qualquer medida» (app/docs/CORTES.md:3428-3432).
+7. Leitores da lista:
+   - Motor 12x36, comercial e plantão. O partido retorna antes da substituição (app/ponto/motor_calculo_v2.py:616-627,3177,3325,3636,3979).
+   - Seleção de períodos, que cria motor sem células alimentadas (app/ponto/selecao_periodo.py:36-40, app/ponto/motor_calculo_v2.py:628-633,916).
+   - Fechamento, espelho e, indiretamente, TXT. A repetição infla as somas (app/ponto/services/fechamento.py:419, app/ponto/services/espelho.py:1231, app/folha/export.py:461).
+   - A releitura considera a cópia um defeito e zera suas rubricas. Nenhum leitor examinado depende da duplicação legítima (app/ponto/calculador/periodo.py:721-759).
+
+NAO VERIFICADO: registro do novo aval no CORTES, identidade do comboio c28, dados completos dos casos, elegibilidade atual das competências e resultado das provas futuras [nao verificado].
+
+## 28/12 21:32 · sessao c8325c82c6ce · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | observacoes 6 | proximo: completar item 5 do roteiro | onde: CLAUDE.md:150-153
+
+**DIVERGENCIA 1:** O rito do item 5 não inclui expressamente a volta intermediária. A regra exige `bin/volta_intermediaria.sh` antes do verificador e da inteira. Correção mínima: acrescentar essa etapa antes do item 5(c). CLAUDE.md:150-153.
+
+**OBSERVACAO 1:** O aval x_1 autoriza a cura na origem, pelo par cru completo, preservando o juiz e as pausas. As três exceções estão expressamente autorizadas. app/ponto/motor_calculo_v2.py:741-745.
+
+**OBSERVACAO 2:** A inteira antes da leitura final, as leituras paralelas e o pedido de rearme do B3 estão corretos. .claude/skills/cura-e-selos/SKILL.md:50, app/docs/CORTES.md:3372, .claude/skills/paradas-e-avais/SKILL.md:20-28.
+
+**OBSERVACAO 3:** A regravação prevista respeita a regra vigente, inclusive a elegibilidade condicional da competência 10. .claude/skills/dinheiro-e-exportacao/SKILL.md:20-35.
+
+**OBSERVACAO 4:** A nova junção e medida são obrigatórias. Conferir a ficha do gabarito antes da medida da parte (2). app/docs/CORTES.md:3428,3432.
+
+**OBSERVACAO 5:** Leitores diretos: motores 12x36, Comercial, Plantão e Intermitente por herança. O Partido sai antes do filtro. `selecao_periodo` usa motor sem células alimentadas. app/ponto/motor_calculo_v2.py:616-633,916,3177,3325,3636,3979,4018, app/ponto/selecao_periodo.py:37-40.
+
+**OBSERVACAO 6:** Nenhum leitor examinado depende da duplicação original. Fechamento e espelho consomem os períodos calculados. A releitura protege contra duplicatas e o teste B-P4b injeta sua própria cópia. app/ponto/services/fechamento.py:1283-1292, app/ponto/services/espelho.py:82-84, app/ponto/calculador/periodo.py:721-756, app/ponto/tests/test_o280_bateria_da_lei.py:5436-5452.
+
+**NAO VERIFICADO:** Registro de x_1 no CORTES.md, identidade da árvore c28, dados completos dos dois casos, estado atual das competências e resultados das provas ainda pendentes.
+
+## 28/12 21:29 · sessao f7b93af32e86 · DIA-DA-BATIDA-JUIZ-UNICO · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | observacoes 7 | proximo: ajustar o rito e reconferir | onde: .claude/skills/cura-e-selos/SKILL.md:50-51
+
+**DIVERGENCIA 1** — O roteiro põe a inteira depois da leitura final. A regra exige «Suite INTEIRA [...] VERDE» e o opus «depois dela». O aval permite as duas leituras em paralelo. Correção mínima: certificar a inteira antes de abrir ambas. .claude/skills/cura-e-selos/SKILL.md:50-51, app/docs/CORTES.md:3373.
+
+**OBSERVACAO 1** — Escopo correto: retirar somente o par idêntico, conservar períodos distintos e manter o dicionário de pausas. app/ponto/motor_calculo_v2.py:741-745, x_1_aval.txt:5-10.
+
+**OBSERVACAO 2** — Os portões dos 174 e dos 30 casos foram recuperados, respeitadas as três exceções expressas. app/docs/CORTES.md:3365, x_1_aval.txt:7.
+
+**OBSERVACAO 3** — Regravação correta. A 10 depende também de ausência de tranca e holerite publicado. Exigir prova de frota e hash antes/depois das exportadas. .claude/skills/dinheiro-e-exportacao/SKILL.md:20-34.
+
+**OBSERVACAO 4** — Rearme B3 e recomposição da parte (2) e da fatia 1 estão previstos corretamente. .claude/skills/paradas-e-avais/SKILL.md:20-33, app/docs/CORTES.md:3432.
+
+**OBSERVACAO 5** — Leitores: 12x36, Comercial, Plantão e variantes. Partido retorna antes do trecho alterado. app/ponto/motor_calculo_v2.py:588,616-627,3177,3325,3636,3979,4018.
+
+**OBSERVACAO 6** — `calcular_mes` percorre cada par, alimentando a herança de seis horas e as somas. `montar_periodos_de` também recebe a lista. Nenhum leitor encontrado depende da duplicação. app/ponto/motor_calculo_v2.py:2742,2795-2826,2878,324-354, app/ponto/selecao_periodo.py:37-40.
+
+**OBSERVACAO 7** — `guardado=nenhum` não fornece digest. O laudo deve vincular a aprovação manual ao diff e à árvore efetivos. bin/disjuntor.py:2603-2605,4937-4942.
+
+**NAO VERIFICADO** — Registro local do aval das 21:25, identidade da árvore c28, cadastros atuais, resultados da medida e cumprimento dos portões.
+
+## 28/12 21:27 · sessao 1e68d2f0f8b1 · GESTAO-DE-CAMPO-CELULAR · leitura · origem=Code
 
 RESUMO: achado | teto 640 de produto e 640 de teste | números com leitor 1 de 4 | recomendação: confirmar o login pessoal como entrada e aprovar somente as leituras que já têm fonte na casa | onde: app/docs/CORTES.md:2433
 
@@ -725,33 +788,4 @@ Sim, seria remendo pela LEI-AKITA 1. Deixar de recuperar a segunda cópia conser
 - Col992, pela atribuição T do anexo, dia 18 deve conter 505,25 trabalhados e 413,12 noturnos sem prorrogação. Suprimir uma cópia deixa aproximadamente 623,26 trabalhados, com excesso de 118,02 correspondente à pausa. Dia 17 permanece aberto. (`app/docs/LEIS.md:82,119`; valores calculados do anexo).
 - Col200, três marcas e entrada faltante constam de `app/docs/RELATO.md:16382,1974`. A regra de entrada esquecida determina pedir a entrada quando as demais marcas cobrem ida, volta e saída (`app/docs/LEIS.md:652`). Sem cadastro, a aplicação exata dessa regra ao dia está [nao verificado].
 
-## 28/12 21:11 · sessao 96f9025c01a8 · - · - · origem=Ronald (tmux)
-
-4. A redução preserva a cura da entrada corrigida, conforme x_3 resposta 1 e `disputa_emissao.py:812-816`. Porém, mantém a segunda regra que absolve um furo do próprio dia quando a véspera fechou (`app/escala/servico_jornada.py:249-260,362-366`). Perde a cura dos dois lugares e a redução da dívida exigida pelo aval (`app/docs/CORTES.md:3366,3374`). As 93 mudanças de diagnóstico da segunda porta deixam de ocorrer. Os 14 chamados liberados pela primeira porta continuam exigindo medida e lista. Quantas perguntas nasceriam na redução [nao verificado].
-
-6. Campos corrigidos, conforme `CLAUDE.md:62-70`.
-
-- `origem=app/chamados/services/disputa_emissao.py; app/escala/servico_jornada.py`
-- `RED=app/chamados/tests/test_guard_cross_meianoite.py; app/escala/tests/test_noturno_completo_intervalo.py; app/chamados/tests/test_pergunta_no_app_causas.py` (x_3 item 3; execução sobre a base [nao verificado]).
-- `quem-mais-le=app/chamados/juizes.py:813,1693; app/ponto/marcos.py:217; app/ponto/management/commands/reconciliar_grade.py:241; app/ponto/services/triagem_batida.py:667; app/api/views.py:641; app/api/views_core.py:626; app/chamados/management/commands/retratar_chamados_lei_cala.py:30; app/chamados/management/commands/auditar_invariantes_chamados.py:1679,1811`, além dos leitores anteriores da fábrica.
-
-A raiz fornecida não contém metadados Git. O conteúdo do commit e as linhas dos novos testes R1–R7 [nao verificado]. [nao verificado]
-
-## 28/12 21:11 · sessao 5dc6c36d8282 · - · - · origem=Ronald (tmux)
-
-- **Alternativa:** impedir resgate duplicado encobre o defeito da fonte, vedado pela LEI-AKITA 1 (`CLAUDE.md:11-14`, `app/docs/LEIS.md:59`). A releitura já protege as rubricas pela chave do par cru (`app/ponto/calculador/periodo.py:721-755`). O resgate isolado mantém períodos duplicados, divergência de dia e pausas.
-- **RED:** montar células e marcas reais, chamar `calcular_mes`, exigir unicidade em `periodos` + `periodos_ft`, atribuição ao dia do juiz e minutos pela L-085, L-032, L-110 e Art. 4 CLT. O B-P4b atual injeta uma cópia no resultado para testar a releitura, portanto não comprova a origem (`app/ponto/tests/test_o280_bateria_da_lei.py:5383-5479`).
-- Col992 deve pegar o mutante que restaura a duplicação e dobra a entrada recuperada. Col200 deve pegar o mesmo mutante pela estrutura, mesmo com zero minuto financeiro nas duas cópias (`x_3_dias_medidos.txt`).
-- Par efetivamente invertido pelo corte da entrada pode sair de zero com a parte (1). Sem marco, `_janela_do_dia` devolve `None` e `_entrada_efetiva` devolve a entrada crua, sem minuto a recuperar (`app/ponto/motor_calculo_v2.py:1790-1803,1943-1967`). Bloqueio por folga/feriado sem previsto tem porta própria que zera rubricas e colapsa o par (`:1691-1746`), vínculo concreto com col200 [nao verificado].
-- Col1105 em 18/12, de 0 a 239,3 min, consta do anexo x1, sem marcas para conferir. Demais zeros e a árvore `2f408d493` [nao verificado]: a cópia local não tem `.git` nem os ajudantes `_pontas_factuais` / `_recuperar_entrada`.
-
-## 28/12 21:10 · sessao c59479d5b3a2 · - · - · origem=Ronald (tmux)
-
-DECIDIDO PELA LEI ENTRADA-DE-OBRA (5) / PARADA 3: encerrar a volta, registrar o saldo e encaminhar os casos à lista do DP | contestavel.
-
-- H2 consumiu a única volta autorizada. Estourado o teto, cabem redução ou encerramento, conforme CLAUDE.md:231-235,277-281 e app/docs/CORTES.md:3366.
-- A redução para um lugar descumpre a entrega expressa dos dois lugares juntos e a diminuição da dívida em pelo menos dois. app/docs/CORTES.md:3366,3374. O PRONTO obrigatório descumprido bloqueia pelo CLAUDE.md:166-171.
-- A lei escrita resolve. Pergunta de lei somente em lacuna. CLAUDE.md:197-207.
-- A mensagem do commit exige `LEI-AKITA: origem=<sitio>, testemunha=<autoridade lida>, RED=<teste>, quem-mais-le=<censo>, juizes novos=<0>, padrao=<termo>` no corpo. CLAUDE.md:62-70. [nao verificado]
-
-_8152 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8155 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
