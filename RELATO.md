@@ -19880,6 +19880,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 06:23:56 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:145f2bf99d (313 car., na trilha privada)
+
+**29/12 06:22:41 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5f5233e41e (428 car., na trilha privada)
+
 **29/12 06:17:31 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4d636a35ad (538 car., na trilha privada)
 
 **29/12 05:59:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f2364aa962 (648 car., na trilha privada)
@@ -28241,3 +28245,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:17 colhido ESCALA-BOTAO-ADMIN r_2/r.rc (06:17 rc=1): 18 de 18 defeitos pegos; o código certo caiu em 19 testes de contrato, os mesmos da suíte inteira, já acertados em 77eaeb360 e em prova na r_3
 - 06:17 superado ESCALA-BOTAO-ADMIN verif_1/r.rc (06:17 rc=75): a leitura não abriu porque era do commit antigo; reabre em verif_2 no commit certo
 - 06:18 colhido ESCALA-BOTAO-ADMIN r_3/r.rc (06:18 rc=0): os 21 testes que a suíte do comboio acusou estão verdes em 77eaeb360; a leitura verif_2 abriu nesse commit
+- 06:22 colhido FOLGA-NO-RESOLVER-DIA construtor_4/r.rc (06:19 rc=0): o Desfazer pergunta ao juiz do clique antes de gravar; 5 linhas de produto e 10 de teste, dentro do teto; as peças 5 e 6 do comboio refeitas em 53c5d85ce e 395a93249, prova r_6, releitura verif_4 e suíte volta_c36c no lugar da volta_c36b, que saiu da pista
+- 06:22 colhido PILHA-DA-BATIDA-RECALCULO-INLINE r_c38a/r.rc (06:19 rc=1): prova do rascunho 8177e7d60, trocada pela r_c38 no commit e1bd4063d
+- 06:22 colhido GESTAO-DE-CAMPO-CELULAR medida_4/r.rc (06:20 rc=0): rascunho da tela Meu dia lendo só as três colunas que usa: mediana de 12 aberturas com 104 pessoas cai de 2,40 s para 0,28 s pela lista lavrada, e de 5,95 s para 3,88 s quando a Resolver é calculada na hora; páginas iguais entre os dois caminhos; entra na volta única dela, depois da leitura verif_3
+- 06:23 CORREÇÃO da linha das 06:22 sobre a tela Meu dia: o 0,28 s não vale. A página saiu com 53 mil caracteres contra 237 mil da de hoje, porque a leitura rápida caiu e a tela mostrou o bloco sem os casos. Rascunho acertado e medido de novo em medida_5, agora comparando a página inteira com a de hoje
+- 06:24 colhido AUSENCIA-UMA-VIGENTE r_10/r.rc (06:20 rc=0): 4.725 testes verdes e 23 de 23 defeitos pegos em bcd52519e
+- 06:24 colhido AUSENCIA-UMA-VIGENTE verif_8/r.rc (06:24 rc=0): bloqueia 0, fila 2 (o último dia de falta múltipla mostra 440 min e a folha soma 920, dívida antiga já na lista; uma consulta por falta no absenteísmo); abre a leitura final

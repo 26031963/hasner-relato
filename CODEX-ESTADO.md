@@ -1,7 +1,60 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 06:19** · publicado em **29/12/2026 06:18** (UTC-3)
+> Ultima resposta processada: **29/12/2026 06:24** · publicado em **29/12/2026 06:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 06:24 · sessao 4ac5e527b8be · AUSENCIA-UMA-VIGENTE · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 2 | commit bcd52519e772382af9b1b486cac5d39639d016c1 | proximo: suíte inteira e bateria | onde: app/docs/CORTES.md:3303
+
+1. **Erro de x_2 fechado.** Histórico e lote recuperam o total do lançamento para descontos e preservam a regra anterior dos abonos. As três faltas do anexo voltam a dizer 22h, 16h e 27h. `app/ponto/services/dia_decidido.py:544-558,662`, `app/ponto/services/atestados_lote.py:57,128`.
+
+2. **Leitores diários conferidos.** Calendário, drawer e espelho passam a data efetiva. O portal, o app e o PDF recebem a montagem do espelho. O resumo do Histórico conta lançamentos. `app/colaboradores/services/calendario.py:931`, `app/colaboradores/services/drawer.py:142`, `app/ponto/services/espelho.py:329`, `app/ponto/views.py:164,2063`, `app/api/views.py:1410`, `app/relatorios/pdf_espelho.py:641`.
+
+3. **Vigência correta.** A competência é calculada pelo dia lido, respeitando o corte da empresa, o horizonte individual e a guarda. O denominador continua sendo o registro inteiro. `app/folha/export.py:110-136`, `app/ponto/janelas.py:72-75`.
+
+4. **Condensação preservou as conferências.** F2 mantém a pendência, F4 mantém os oito pares e F3 acrescenta Histórico e virada de competência. Comparação de x_4 com `app/folha/tests/test_falta_coberta_por_abono.py:89-133,175-192`.
+
+5. **Conta financeira correta pelo corte.** Somente a falta aprovada coberta pelo abono integral vencedor sai da soma e das datas do TXT. Os demais descontos e a multiplicidade são preservados. `app/folha/export.py:150-161,198-201,228-234`, `app/ponto/turnos.py:2817-2834`.
+
+**Fila**
+
+- **Ponto/Folha:** divergência preexistente na multiplicidade. Na montagem de F6, o último dia mostra a falta vencedora de 440 min, enquanto a folha soma 920 min. A decisão de x_3 mantém essa dívida na lista. `app/folha/tests/test_falta_coberta_por_abono.py:171-175`, `app/ponto/services/dia_decidido.py:486`, `app/folha/export.py:200`.
+- **ESMERIL:** custo de consultas por falta alcançada no absenteísmo. `app/relatorios/views.py:214`, `app/folha/export.py:159,167`.
+
+**[nao verificado]** Entregas efetivas da competência 12 por empresa, sonda final, resultado da pista e identidade Git independente da cópia. Nenhuma suíte executada nesta leitura. [nao verificado]
+
+## 29/12 06:22 · sessao b9c5ac317b09 · ESCALA-BOTAO-ADMIN · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 3 | commit 77eaeb360911794e5ac588441af2e17735bc7982 | proximo: suíte inteira e bateria | onde: app/chamados/tests/test_escala_botao_admin.py:28
+
+**Conferência do corte**
+
+1. **Botão — cumprido.** ADMIN roxo, carregado separadamente e condicionado à trava compartilhada da Resolver. app/chamados/views_resolver.py:70-78; app/colaboradores/mixins.py:338-341.
+2. **Quando acende — cumprido.** Pessoa ativa, escala não intermitente, janela inclusiva de ontem até 56 dias atrás, limitada pelo início da escala vigente. Mínimo de oito dias, desvio estritamente superior a 60 minutos e proporção estritamente superior a 20%. app/escala/services/escala_descreve.py:20-58.
+3. **Dias elegíveis — cumprido.** Agrupa pelo `data_turno` do juiz, conta cada dia uma vez e consulta os marcos da célula. Exclui folga, feriado, turno incompleto e ausência de horário previsto. app/escala/services/escala_descreve.py:33-57.
+4. **Clique — cumprido.** Abre a gaveta mesmo sem caso, com horários predominantes e quantidade de dias divergentes. O quadro não contém número de chamado. app/chamados/views_resolver.py:384-385; app/templates/chamados/partials/_resolver_pessoa.html:19-30.
+5. **Medida — passou.** Col592 acesa, 40/40; col219 apagada, 1/26; 94 acesos entre 559 examinados, zero erros. Abaixo do teto de 130. x_6_producao.txt:4-7. Medição anterior registrada em app/docs/RELATO.md:28071.
+
+**Portas e guardas**
+
+- O fragmento ADMIN, a página direta e a gaveta com `escala_admin=1` validam pessoa, posto e empresa pelo recorte compartilhado. app/chamados/views_resolver.py:48-56,71-72,316,398-403.
+- Aplicar reutiliza o juiz da proposta e replica as condições da porta. Vincular exige ambas as permissões. Folgas reutiliza o predicado do 6x1 e o recorte de vínculos. app/chamados/views_resolver.py:91-102; app/escala/views.py:830-839; app/escala/views_plano_folgas.py:28-60.
+- Lista, pílulas, totais, paginação e próximo caso continuam calculados pelas funções existentes. Há teste comparativo na mesma fotografia. app/chamados/views_resolver.py:324-385,450-456; app/chamados/tests/test_escala_botao_admin.py:71-87.
+- As releituras da mesma pessoa conservam `escala_admin=1`, mantendo a navegação anterior. app/templates/chamados/partials/_resolver_pessoa.html:4; app/templates/chamados/partials/_js_resolver.html:467-495.
+- Falha do juiz retorna fragmento vazio ou gaveta sem quadro. app/chamados/views_resolver.py:59-74,88-90.
+- Custo coberto por testes de até uma consulta adicional na abertura, oito no juiz e vinte no fragmento. Valores efetivamente medidos nesta leitura [nao verificado]. app/chamados/tests/test_escala_botao_admin.py:28-52.
+- HTMX neutraliza `hx-include`, `hx-select` e `hx-sync` ancestrais. Na gaveta Resolver, o carregador é suprimido. app/templates/colaboradores/calendario_partial.html:53-54; app/colaboradores/views.py:2281-2284.
+- Espelho próprio, PDF e aplicativo conservam suas portas. app/ponto/views.py:213-214; app/relatorios/pdf_espelho.py:812-830; app/api/views.py:1346-1378.
+- As portas novas são de leitura. Aplicar exige POST e clique explícito. app/chamados/views_resolver.py:67-78,389-403; app/escala/views.py:830-846.
+
+**Fila**
+
+1. **Dono Resolver.** A porta legada da gaveta, sem `escala_admin=1`, conserva busca sem recorte pessoal e pode renderizar identidade e posto. Comportamento anterior à obra, conforme diff fornecido. app/chamados/views_resolver.py:399-401; app/templates/chamados/partials/_resolver_pessoa.html:4,14.
+2. **Dono Chamados.** O logger registra PK, mas também inclui a mensagem integral da exceção. Ausência de nome em qualquer mensagem de erro [nao verificado]. app/chamados/views_resolver.py:59-64.
+3. **Dono Testes da Resolver.** Faltam controles específicos para recusa do fragmento fora do recorte e falha do juiz durante abertura direta da gaveta. app/chamados/tests/test_escala_botao_admin.py:43-52,89-115.
+
+**Limite da conferência:** a cópia não disponibiliza metadados Git. Identidade do commit e inventário integral do diff contra a base [nao verificado]. Nenhuma violação nova do Proibido demonstrada pelo código e pelos anexos fornecidos. Pouso [nao verificado]. [nao verificado]
 
 ## 29/12 06:19 · sessao 90592676f2d9 · FOLGA-NO-RESOLVER-DIA · construtor · origem=Code
 
@@ -591,93 +644,4 @@ O relatório completo registra os mutantes, os sítios, os controles e as pendê
 
 **[Abrir r.md](/tmp/tmp.pG1uQr5LEG/r.md)**
 
-## 29/12 04:39 · sessao a80f84c42999 · ESMERIL-V2 · leitura · origem=Code
-
-RESUMO: achado | altas 8, médias 13, baixas 3, fora do teto 0 | proximo: montar a lista única para o Ronald | onde: app/docs/INFRA.md:4-49
-
-## ACHADOS — EIXO 8/8: INFRA E STAGING
-
-| Nº | Gravidade | Arquivo:linha | O que é | O que se ganha | Dona |
-|---:|---|---|---|---|---|
-| 1 | Alta | `app/docs/INFRA.md:4-49` | Uma VM concentra banco, proxy e aplicação. A queda do host interrompe o serviço inteiro. Há diagnóstico de saúde em `app/config/crons.py:466`, mas o tempo de recuperação é [nao verificado]. | Continuidade do atendimento diante da perda do host. | sem dona |
-| 2 | Alta | `scripts/backup_all.sh:5-8` e `scripts/backup_tenant.sh:7-17` | O backup diário copia schemas de tenants para disco local, com retenção de 14 dias e validação do índice do dump. O fluxo não inclui schema público, mídia (`app/config/settings/base.py:102-103`) ou banco da mensageria (`mensageria/config/settings.py:32`). Envio externo e cifragem efetivos [nao verificado]. | Recuperação integral do serviço, inclusive após perda da máquina. | sem dona |
-| 3 | Alta | `scripts/backup_all.sh:1-8` | Uma falha na consulta dos schemas pode ser mascarada pelo `tr` do pipeline, terminar sem backup e retornar sucesso. O vigia de `bin/cron_run.sh:12-38` depende desse código de retorno. | Detectar imediatamente a ausência da cópia diária. | sem dona |
-| 4 | Alta | `scripts/restore_tenant.sh:3-9` | A restauração usa `--clean` sem transação única nem interrupção no primeiro erro, permitindo restauração parcial. A lei restringe seu uso na sombra (`CLAUDE.md:159`). | Preservar a integridade do banco diante de uma restauração interrompida. | sem dona |
-| 5 | Alta | `bin/sombra.sh:183-191` | O ensaio de código de uma raia recebe o ambiente da casa e entra na rede que alcança o banco de produção. A separação lógica em `app/config/settings/sombra.py:47-51`, L-077 e o selo `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:83-90` protegem o caminho normal. Acesso efetivo indevido [nao verificado]. | Isolamento efetivo entre código experimental e dados do cliente. | sem dona |
-| 6 | Alta | `bin/sombra.sh:183-191` | O contêiner do ensaio tem limite de CPU e nenhum teto explícito de memória. O selo `bin/tests/test_recursos_sourced.sh:94-103` protege o teto do banco da sombra. Há registro de sonda consumindo 8,6 GB em `app/docs/BACKLOG.md:2903`. | Evitar pressão de memória e indisponibilidade da produção. | SOMBRA-COM-TETO (`app/docs/BACKLOG.md:2903`) |
-| 7 | Alta | `bin/deploy.sh:294-397` | A migration antecede a recarga e a prova das rotas. Uma falha posterior encerra o deploy sem compensar a migration. O selo `bin/tests/test_deploy_portoes_antes_do_migrate.sh:90-119` protege os portões anteriores à migração. | Evitar incompatibilidade entre código ativo e schema atualizado. | sem dona |
-| 8 | Alta | `app/core/esteira_vigia.py:1331-1358` | A reversão automática ignora o retorno do deploy da versão restaurada. O selo `app/core/tests/test_auto_revert.py:22-54` cobre a seleção da reversão e seu teto. | Confirmar que a versão recuperada realmente entrou no ar. | sem dona |
-| 9 | Média | `app/gunicorn.conf.py:23-37` | Um worker que morre pode renascer importando código já presente no volume antes do deploy autorizado. L-012 e L-107 (`app/docs/LEIS.md:70,135`) disciplinam a publicação. | Preservar a fronteira de publicação mesmo quando um worker cai. | DEPLOY-RESPAWN-SEM-PORTAO (`app/docs/BACKLOG.md:2607`) |
-| 10 | Média | `scripts/drill_restore.sh:22-92` | O ensaio de restauração usa tenant sintético, comparação manual de contagens e remoção da amostra ao terminar. A prova datada de recuperação integral é [nao verificado]. | Obter veredito automático, evidência auditável e tempo medido de recuperação. | sem dona |
-| 11 | Média | `bin/sombra.sh:471-509` e `bin/pista_roda.sh:82-90` | A sombra ensaia comandos Django selecionados, a pista executa a suite e a prova das rotas reais ocorre depois da publicação (`bin/deploy.sh:390-396`). L-083 exige smoke pós-deploy (`app/docs/LEIS.md:112`). | Descobrir falhas de migration, inicialização das cascas, proxy, TLS, assets e crons antes de atender o cliente. | sem dona |
-| 12 | Média | `bin/sombra.sh:545-629` | Operações incrementais e sondas podem alterar a sombra mantendo o carimbo do bloco anterior. Os selos `app/core/tests/test_sombra_incremental.py:17-40` e `bin/tests/test_sombra_bloco_falhou_rc.sh:75-87` cobrem partes do fluxo. | Garantir que o carimbo verde corresponde ao estado realmente ensaiado. | SOMBRA-CARIMBO-MENTE (`app/docs/BACKLOG.md:2826`) |
-| 13 | Média | `bin/sombra.sh:620-629` | O `echo` final do caminho `--rodar` pode mascarar o retorno de falha do contêiner. O selo `bin/tests/test_sombra_guarda_num_sitio.sh:15-33` protege a fronteira de chamada. | Evitar sonda apresentada como concluída quando a execução falhou. | sem dona |
-| 14 | Média | `app/config/crons.py:243-249` | O ensaio cresce até ameaçar o corredor disponível. A ampliação de 25 minutos está registrada e sua margem atual é [nao verificado]. Há guarda de horário e teste em `app/core/tests/test_crons_na_documentacao.py:78`. | Preservar a janela do backup e a disponibilidade do portão de deploy. | CRON-NAO-CABE-SOMBRA-155-MIN (`app/docs/BACKLOG.md:894`) |
-| 15 | Média | `app/core/integrador_lote.py:713-753` | O integrador pode prosseguir para push e deploy após falha de commit de código já copiado. O selo `app/core/tests/test_selo_pronta_nao_e_residuo.py:211-237` verifica o resultado do deploy. A obra registra a condição como dormente. | Assegurar correspondência entre código publicado e commit recuperável. | INTEGRADOR-COMMIT-RECUSADO-SEGUE-AO-DEPLOY (`app/docs/BACKLOG.md:808`) |
-| 16 | Média | `bin/deploy.sh:182-210` | Migrations simultaneamente pendentes no core e na mensageria podem bloquear tanto o deploy normal quanto o restart. Existem portões cobertos por `bin/tests/test_deploy_portoes_antes_do_migrate.sh:90-119`. | Publicação coordenada quando os dois serviços precisam migrar. | DEPLOY-PORTAO-RESTOS-V6 (`app/docs/BACKLOG.md:2615`) |
-| 17 | Média | `bin/deploy.sh:290-321` | O restart verifica a existência de cron em execução, sem exclusão mútua que impeça um cron de nascer entre a verificação e o restart. | Evitar interrupção de trabalho em andamento. | DEPLOY-EXCLUSAO-ENVELOPE (`app/docs/BACKLOG.md:2616`) |
-| 18 | Média | `.gitignore:41` | O compose principal está explicitamente excluído da versão. A conferência de CPU em `bin/recursos.sh:196-197` cobre parte da configuração operacional. Uma receita integral alternativa na cópia é [nao verificado]. | Reduzir o tempo de reconstrução do ambiente. | sem dona |
-| 19 | Média | `docker-compose.mensageria.yml:1-26` | A mensageria declara reinício automático e espera pelo banco saudável, sem limite explícito de memória ou healthcheck próprio. A conferência de recursos verifica o cpuset (`bin/recursos.sh:179-197`). | Limitar o impacto sobre os demais serviços e detectar falha interna. | sem dona |
-| 20 | Média | `Caddyfile:7-20` | O proxy não declara limite de corpo total nem de ritmo. Há vigia de login (`bin/vigia_logins.sh:18-24`) e validações específicas de tamanho (`app/api/tests/test_o19_ausencia_diz_por_que_falhou.py:93-97`). | Reduzir saturação por requisições grandes ou repetidas. | sem dona |
-| 21 | Média | `bin/recursos.sh:69-81` | O isolamento dos testes limita CPU e memória, mas não declara limite de I/O. Há vigia de ocupação e retenção em `bin/disco_estado.py:19-34`, com selo `bin/tests/test_disco_estado.sh`. A contenção efetiva no disco é [nao verificado]. | Reduzir a interferência de testes e ensaios sobre as operações de produção. | sem dona |
-| 22 | Baixa | `app/Dockerfile:1-44` e `mensageria/Dockerfile:1-4` | Os Dockerfiles não declaram usuário de execução sem privilégios. O compose da mensageria também omite `user` (`docker-compose.mensageria.yml:1-26`). Usuário efetivo em produção e selo específico [nao verificado]. | Reduzir os privilégios disponíveis dentro dos contêineres. | sem dona |
-| 23 | Baixa | `app/Dockerfile:1,29-35` e `mensageria/Dockerfile:1` | As imagens-base usam tags mutáveis e os pacotes do sistema não têm versões fixadas. `bin/recursos.sh:145-174` confere as camadas da imagem existente para a pista. | Reproduzir a imagem após rebuild ou recuperação. | sem dona |
-| 24 | Baixa | `docker-compose.mensageria.yml:10` | A mensageria recebe o arquivo de ambiente inteiro. L-076 (`app/docs/LEIS.md:105`) e `bin/tests/test_segredo_fora_do_argv.sh:2` protegem a passagem de senhas pelo comando de teste. O escopo efetivo das credenciais da mensageria é [nao verificado]. | Restringir a exposição dos segredos aos serviços que necessitam deles. | sem dona |
-
-## PARA ADR
-
-- **Separação core/UI/mensageria.** Preserva a responsividade das rotas de autenticação e batida diante do trabalho das demais telas (`app/docs/INFRA.md:35-49`).
-- **Código montado por volume e recarga graciosa.** Desenho explícito, sustentado pelas L-012 e L-107, com assimetria conhecida entre a publicação de templates e código Python (`app/docs/INFRA.md:73-97`; `app/docs/LEIS.md:70,135`).
-- **Produção e ensaio no mesmo host.** A divisão de núcleos, os limites dos contêineres de teste e as cercas de recursos reduzem a disputa (`app/docs/INFRA.md:7-32`). A execução efetiva das cercas é [nao verificado].
-- **Sombra para ensaio com dados mascarados e pistas para testes automatizados.** A divisão atende duas formas de validação complementares (`bin/sombra.sh:327-352`; `bin/pista_roda.sh:82-90`).
-- **Certificação da pista por árvore, camadas da imagem e resultado da suite.** O contrato define expressamente seu alcance (`bin/pista_certifica.sh:6-25`).
-- **TLS gerenciado pelo Caddy.** Renovação por ACME e emissão sob demanda condicionada à consulta ao aplicativo (`Caddyfile:1-5,25-38`).
-
-## NÃO LIDO
-
-| Objeto | Limite da leitura |
-|---|---|
-| Compose principal | Ausente da cópia por `.gitignore:41`. Portas publicadas, volumes, usuário, limites de memória e políticas efetivas de reinício do banco, proxy, core e UI [nao verificado]. | [nao verificado]
-| Tempo de recuperação | A mensageria declara `restart: unless-stopped` (`docker-compose.mensageria.yml:9`) e o controlador da esteira declara reinício após 10 segundos (`bin/hasner-slots.service:20-21`). RTO do serviço ao cliente [nao verificado]. |
-| Backup real | Frequência escrita diária às 04:25 (`app/config/crons.py:327`), com RPO nominal de aproximadamente 24 horas se cada execução suceder. Última cópia íntegra, armazenamento externo, cifragem e RPO real [nao verificado]. |
-| Última prova de restauração | O registro localizado de 06/12 aponta sombra verde (`app/docs/RELATO.md:9438`). Em 07/12 há registro de restauração com falha de coluna (`app/docs/RELATO.md:7292`). Prova de recuperação integral em máquina nova [nao verificado]. |
-| Volta com migration nova | A volta registrada por `bin/vigia_logins.sh:87` usa revert e deploy sem migrate. Existe o padrão expand-contract, L-127 (`app/docs/LEIS.md:150`). Compatibilidade efetiva das migrations com versões anteriores [nao verificado]. |
-| Rede e TLS efetivos | Há configuração de cookies seguros, HSTS e tratamento do proxy (`app/config/settings/saas.py:100-107`; `app/config/settings/base.py:54-66,140`). Cabeçalhos recebidos pelo cliente, firewall, exposição sem proxy e validade atual dos certificados [nao verificado]. |
-| Acesso ao servidor | A porta de sonda registra chamador, banco, hash e resultado (`bin/sonda_leitura.sh:245-252`). Contas SSH, chaves compartilhadas, permissões administrativas e trilha de acesso ao host [nao verificado]. |
-| Scripts de sombra e pista | Leitura parcial dos auxiliares `sombra_db.sh`, `sombra_trava.sh`, `sombra_incremental.sh`, `pista.sh`, `pista_roda.sh` e `pista_certifica.sh`. Partes fora das janelas examinadas e scripts Python auxiliares de mascaramento [nao verificado]. |
-| Settings | `base.py`, `prod.py` e `saas.py` lidos. Settings de desenvolvimento, CI, teste do motor e sombra examinados por trechos. Configuração efetivamente carregada no servidor [nao verificado]. | [nao verificado]
-| Voltas específicas de dados | Leitura parcial de `bin/restore_o263_comp10.py:2-6`, `bin/restore_relavratura_10_2026.py:2-7` e `bin/ensaio_reversao_o263_sombra.sh:140-170`. Execução e resultados [nao verificado]. |
-| Medidas operacionais | CPU, RAM, latência, I/O, ocupação do disco, serviços e timers efetivamente ativos, execução dos selos e incidência dos riscos em produção [nao verificado]. |
-
-
-
-## 29/12 04:37 · sessao 6b0bdc4e9d4a · - · - · origem=Ronald (tmux)
-
-| Gravidade | Arquivo:linha | Achado e ganho | Dona |
-|---|---|---|---|
-| Alta | scripts/backup_all.sh:5-8; scripts/backup_tenant.sh:7-17 | Backup por schema de tenant, local, sem cifragem ou envio externo no fluxo. Não inclui `public`, arquivos de mídia (app/config/settings/base.py:102-103) ou banco da mensageria (mensageria/config/settings.py:32). Recuperar o serviço inteiro e sobreviver à perda da máquina. | sem dona |
-| Alta | scripts/backup_all.sh:1-8 | Falha na consulta de schemas pode ser mascarada pelo `tr` do pipeline, terminar sem dump e com rc zero. Fazer o vigia perceber a ausência de backup, pois bin/cron_run.sh:12-38 julga pelo rc. | sem dona |
-| Alta | scripts/restore_tenant.sh:3-9 | Restore usa `--clean --if-exists` na base configurada sem transação única ou interrupção no primeiro erro. Evitar restauração parcial e indisponibilidade prolongada. | sem dona |
-| Alta | bin/deploy.sh:294-397,408-414 | Migração antecede HUP e prova de rotas; falha posterior apenas encerra, sem compensação, e o carimbo do novo deploy só é escrito no sucesso. Recuperar coerência entre banco e código. | sem dona |
-| Alta | app/core/esteira_vigia.py:1331-1358 | Auto-revert confere a suite, mas ignora o rc de publicação da reversão e da eventual reversão da reversão. Confirmar que o código restaurado realmente entrou no ar. | sem dona |
-| Alta potencial | app/core/integrador_lote.py:466-481,638,713-753 | Commit recusado não impede push/deploy do lote com código já copiado. A condição está registrada como dormente enquanto a esteira permanece pausada. Garantir correspondência código publicado–commit. | INTEGRADOR-COMMIT-RECUSADO-SEGUE-AO-DEPLOY — app/docs/BACKLOG.md:808 |
-| Média | scripts/drill_restore.sh:22-79,82-92 | Ensaio sintético exige comparação manual de contagens e apaga a amostra no final. Obter veredito automático, prova datada e tempo de recuperação. | sem dona |
-| Média | bin/deploy.sh:182-210 | Core e mensageria simultaneamente com migrations pendentes bloqueiam tanto o deploy normal quanto o restart. Destravar publicação coordenada. | DEPLOY-PORTAO-RESTOS-V6 — app/docs/BACKLOG.md:2615 |
-| Média | bin/deploy.sh:290-293,317-321 | Restart manual testa presença de cron sem exclusão mútua, permitindo que um cron nasça imediatamente antes do restart. Preservar a execução do cron. | DEPLOY-EXCLUSAO-ENVELOPE — app/docs/BACKLOG.md:2616 |
-
-**Proteções conferidas**
-
-- Agendamento diário às 04:25, retenção de 14 dias, arquivo `.part` e validação de índice do dump. `app/config/crons.py:327`, `scripts/backup_tenant.sh:4-17`. O RPO nominal é de aproximadamente 24 horas quando todas as execuções sucedem. RPO real, armazenamento externo, cifragem do disco e RTO [nao verificado].
-- Selos `app/core/tests/test_crons_na_documentacao.py:78`, `app/chamados/tests/test_cron_longo_sai_da_medida.py:151-165`, lei `app/docs/LEIS.md:779` conferem agenda, sem provar recuperabilidade integral.
-- Deploy tem portões antes da migração, seal `bin/tests/test_deploy_portoes_antes_do_migrate.sh:90-119,213-215`, recarga graciosa `bin/tests/test_deploy_reload_gracioso.sh:116-159` e L-083/L-107/L-127 `app/docs/LEIS.md:112,135,159`.
-- Volta automática por commit é guardada por `app/core/tests/test_auto_revert.py:22-54`. `bin/vigia_logins.sh:87` possui outra volta via revert e deploy sem migrate, protegida contra sobreposição por `bin/tests/test_vigia_logins_sem_sobreposicao.sh:71-79`. Nenhuma dessas voltas aplica migration reversa.
-- O integrador verifica rc do deploy antes de marcar conclusão, `app/core/tests/test_selo_pronta_nao_e_residuo.py:211-237`. Seu selo exige push mesmo se nenhuma fatia subiu, `app/core/tests/test_integrador_lote.py:47-52`. A falha de commit permanece no código.
-- Última prova encontrada com data explícita de sombra verde é `app/docs/RELATO.md:9438` (06/12, status OK). Em 07/12 houve restore de dump antigo com falha de coluna, `app/docs/RELATO.md:7292`. A prova de drill completo, restauração em máquina nova e tempo de recuperação [nao verificado].
-
-**NÃO LIDO**
-
-- Scripts específicos de dados `bin/restore_o263_comp10.py`, `bin/snapshot_o263_comp10.py`, `bin/restore_relavratura_10_2026.py`, `bin/snapshot_relavratura_10_2026.py`, `bin/ensaio_reversao_o263_sombra.sh` foram localizados e lidos por trechos de funções e comentários, sem análise integral. São voltas de dados de competências, distintas da recuperação de infraestrutura (respectivamente `:2-6`, `:2-7`, `:2-7`, `:2-13` e `:140-170`).
-- `bin/volta_intermediaria.sh:2-13` foi localizado, com cabeçalho lido. É instrumento de certificação de obra, sem relação direta com rollback de deploy.
-- Provas operacionais e logs de backup, restore e execução dos vigias [nao verificado], conforme restrição de acesso.
-
-_8313 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8315 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
