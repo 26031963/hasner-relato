@@ -1,7 +1,166 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 15:43** · publicado em **29/12/2026 15:46** (UTC-3)
+> Ultima resposta processada: **29/12/2026 15:51** · publicado em **29/12/2026 15:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 15:51 · sessao b053de46ee00 · CENTRAL-DE-ACAO-LISTA · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 1 | commit dce06dabbea8b974330fd590a8460e49c8037922 | proximo: suite inteira verde, bateria de selos e leitura final opus com APROVA-DIFF | onde: app/chamados/tests/test_resolver.py:593
+
+**Veredito da primeira leitura:** nenhuma regressão demonstrada. A prova raspada registra 5.688 comparações, 4.428 com conteúdo e zero diferenças. A cópia não contém metadados Git, portanto a identidade do commit e o diff integral contra a base indicada permanecem [nao verificado]. (Anexo x_8:23-25). [nao verificado]
+
+### 1. A lista
+
+**Igual, por inspeção.** Antecipar o recorte conserva a igualdade textual e a ordem relativa das linhas selecionadas. A ordenação estável por maior excedente e nome, a ordem interna dos dias e as repetições permanecem. `app/ponto/services/gestao_he.py:379,429-435`.
+
+- Número positivo, texto equivalente e texto com espaços selecionam a mesma pessoa.
+- `None`, vazio, espaços e zero numérico selecionam todos. `"0"`, zero à esquerda e texto ilegível conservam a comparação textual.
+- Pessoa ausente do retrato devolve lista vazia. Pessoa presente sem cadastro conserva seus dias.
+- Busca por nome ou CPF permanece cumulativa com a seleção da pessoa.
+
+`app/ponto/services/gestao_he.py:258-315,341-350,429-435`. O R3 cobra listas literais, inclusive repetições e essas distinções. `app/ponto/tests/test_selo_gestao_he_leitura_individual.py:166-189`.
+
+O x_8 registra 1.858 comparações individuais sem diferença. (Anexo x_8:23-25).
+
+### 2. Sem pessoa
+
+**Igual.** Com `_so` vazio, o retrato inteiro chega ao enriquecimento. A ciência em lote mantém `so_acima=False`, busca e ordem dos itens. A consulta acima do limite mantém `so_acima=True`. `app/ponto/services/gestao_he.py:429-435`, `app/ponto/views.py:600-620`, `app/ponto/portas/he.py:306-322`.
+
+O x_8 registra 12 comparações do universo completo sem diferença. (Anexo x_8:23-25).
+
+### 3. Enriquecer
+
+As dependências foram conferidas individualmente.
+
+| Conta | Efeito do recorte |
+|---|---|
+| Cadastro | Consulta os IDs selecionados. `app/ponto/services/gestao_he.py:61-66` |
+| Decisão vigente | Chave por pessoa e data, janela integral preservada. `app/ponto/services/gestao_he.py:92-108` |
+| Minutos decididos | Agregados por pessoa e estado. `app/ponto/services/gestao_he.py:123-129` |
+| Soma lavrada | Agrupada por pessoa. `app/ponto/services/dia_pago.py:869-875` |
+| Cobertura | Competências determinadas por empresa, existência de fechamento e lavratura conferida por pessoa. Preserva evidência fora da janela exibida. `app/ponto/services/dia_pago.py:877-914` |
+| Maior excedente | Máximo dos dias daquela linha. `app/ponto/services/gestao_he.py:325` |
+| Padrão | Minutos, sentidos e denominador da própria pessoa. `app/ponto/services/gestao_he.py:207-231` |
+| Calendário | Dias da pessoa, janela integral e escala fixa de 120 minutos. `app/ponto/services/gestao_he.py:58,132-205` |
+| Limite | Total daquele dia comparado ao limite recebido. `app/ponto/services/gestao_he.py:299-301`, `app/ponto/portas/he.py:322` |
+
+Os únicos resultados coletivos são os catálogos e totais do enriquecimento. A lista de pendências consome exclusivamente `colabs` e seus dias. `app/ponto/services/gestao_he.py:379-395,432-435`.
+
+### 4. Nome de reserva
+
+**Nenhuma alteração de texto encontrada.** `Posto` e `Praca` possuem campos `nome` carregados pelo cadastro. Nome vazio permanece vazio. Relação ausente continua sem opção no catálogo. `app/colaboradores/models.py:178-194,220-231,323`, `app/ponto/services/gestao_he.py:61-66,287-315`.
+
+A Gestão recebe os mesmos catálogos e campos das linhas. O PDF utiliza o campo `posto` da linha, cuja atribuição permanece intacta. `app/ponto/views.py:966-980,817-823,853-866`.
+
+### 5. A foto
+
+**Íntegra.** O recorte cria outro dicionário e outra lista. `enriquecer` copia cada linha e cada dia antes de acrescentar estado, limite e apresentação. As pontas compartilhadas são lidas para montar a tira e o padrão. `app/ponto/services/gestao_he.py:294-301,132-177,207-231,431`.
+
+O R4 compara o retrato original antes e depois da leitura individual seguida da coletiva, inclusive os metadados e a janela passada à soma. `app/ponto/tests/test_selo_gestao_he_leitura_individual.py:191-208`.
+
+### 6. Todos os chamadores
+
+Censo da árvore disponível.
+
+| Leitor | Caminho |
+|---|---|
+| Resolver, lista viva | `app/chamados/services/resolver.py:73-94,151-182` |
+| Resolver, gaveta | `app/chamados/services/resolver.py:301-311` |
+| Resolver, calendário e decisão HE | `app/chamados/services/resolver_he.py:21-38`, `app/chamados/views_resolver.py:414,428,534` |
+| Resolver, tabela pronta com HE viva | `app/chamados/services/resolver_lavrado.py:48-58,129` |
+| Reconciliação dos avisos | `app/chamados/services/resolver_lavrado.py:43`, `app/chamados/services/lista_resolver_lavrada.py:138-155` |
+| Escritor da tabela | `app/chamados/services/lista_resolver_lavrada.py:145,158-180,456-473` |
+| Comando de reconstrução | `app/chamados/management/commands/reconstruir_lista_resolver.py:53-73` |
+| Gestão de Campo | `app/core/views_gestao_campo.py:82-84` |
+| Ciência em lote | `app/ponto/views.py:600-620` |
+| Autorização por período | `app/ponto/views.py:639-679,709,751` |
+| PDF | `app/ponto/views.py:817-823` |
+| Gestão de HE | `app/ponto/views.py:966-980` |
+
+A reconciliação por alcance fechado dispensa HE. A reconstrução que a inclui utiliza a leitura coletiva, mesmo quando restringe posteriormente as pessoas. `app/chamados/services/lista_resolver_lavrada.py:138-155`, `app/chamados/services/resolver.py:162-165`.
+
+**Selo da prévia preservado.** Ambos os passos chamam `_pedido_de_periodo`, obtêm a mesma sequência de tuplas e passam pelo mesmo `_ato`. A confirmação continua desfazendo a transação quando o DIFF diverge. Os testes atuais cobram 100 minutos, cinco decisões e recusa do DIFF adulterado. `app/ponto/views.py:671-679,709-730,751-765`, `app/ponto/services/autorizacao_he_periodo.py:249-277,306-357`, `app/ponto/tests/test_o214_item2_autorizar_periodo.py:579-643`.
+
+### 7. Testes [nao verificado]
+
+**O novo custo constante tem fundamento no código.** O acesso à empresa pelo `Posto.__str__` foi eliminado quando existe `nome`. Posto com nome vazio também evita esse acesso. Pessoa sem posto pula o ramo. A consulta de cobertura restante depende das empresas e competências, agrupadas, e independe da quantidade de pessoas da mesma empresa. `app/colaboradores/models.py:277,323`, `app/ponto/services/gestao_he.py:61-66,287-293`, `app/ponto/services/dia_pago.py:877-897`.
+
+O teste atual exige diferença zero entre três e doze pessoas. O anterior exigia nove, conforme x_4. Trata-se de uma exigência mais estrita na propriedade de desempenho. `app/chamados/tests/test_resolver.py:615-624`.
+
+**Defeitos plantados:** as quedas registradas no x_5 correspondem às seguintes asserções.
+
+| Defeito | Motivo da queda |
+|---|---|
+| m1 | IDs alheios no SQL e tamanho do retrato entregue. |
+| m2 | Avaliação antecipada de `__str__`. |
+| m3 | Seleção indevida com zero à esquerda. |
+| m4 janela | Metadados, intervalo de soma e decisão vigente. |
+| m4 foto | Alteração do retrato compartilhado. |
+| m5 | Perda de ocorrência repetida. |
+| m6 | Ordem literal divergente. |
+| m7 | Perda da pessoa sem cadastro. |
+| m8 | Perda das opções do enriquecimento direto. |
+| m9 | Nome vazio ou nulo substituído pela reserva. |
+
+`app/ponto/tests/test_selo_gestao_he_leitura_individual.py:93-208,237-296`, anexo x_5:9-18. Os tracebacks e o código efetivamente plantado permanecem [nao verificado].
+
+O R1 exige seis consultas das quatro tabelas especificadas, cada uma com o ID alvo. Exige também uma soma, uma leitura distinta de cobertura e igualdade do SQL e parâmetros entre as duas fotografias. Consultas às demais tabelas ficam fora desse contador. O R2 e o teste de custo integral complementam essa cobertura. `app/ponto/tests/test_selo_gestao_he_leitura_individual.py:93-136,138-164`, `app/chamados/tests/test_resolver.py:601-624`.
+
+Nenhum afrouxamento observado no diff fornecido. Comparação integral dos testes existentes contra a base [nao verificado]. [nao verificado]
+
+O x_5 registra o teste de avisos vermelho no grupo da base e verde isoladamente nas três árvores. A causa dessa diferença permanece [nao verificado]. `app/chamados/tests/test_avisos_resolver.py:385-405`.
+
+### 8. Dinheiro
+
+**Nenhuma mudança demonstrada de minuto, dia ou estado gravado.** Os itens preservam dias, minutos e decisões vigentes, e continuam alimentando as portas existentes. A reconstrução da tabela recebe os mesmos casos, com os mesmos campos de HE. `app/ponto/services/gestao_he.py:299-301,433-435`, `app/ponto/views.py:611-620,671-679`, `app/chamados/services/lista_resolver_lavrada.py:158-180`.
+
+O x_8 sustenta a igualdade das leituras. Igualdade de gravações efetivamente executadas em produção [nao verificado].
+
+### 9. Sobras
+
+**Fila 1 — comentário desatualizado.** A descrição de `CustoTest` ainda declara uma exceção de custo por pessoa na leitura da Gestão de HE, justamente o custo removido e agora proibido pelo teste. `app/chamados/tests/test_resolver.py:593,615-624`.
+
+Nenhuma função ou import órfão identificado nos trechos alterados. `app/ponto/services/gestao_he.py:285-315,426-435`.
+
+**Pendência do pouso:** o x_9 registra 23.356 testes e uma falha, atribuída ao estático `js/contas-setores.js`. O caminho citado existe no template e está sujeito ao selo de publicação. A causa ambiental relatada permanece [nao verificado]. `app/templates/core/config/contas_setores.html:59`, `app/core/tests/test_contract_static_no_manifest.py:102-109`.
+
+Segue para suíte inteira verde, bateria de selos e leitura final do opus. [nao verificado]
+
+## 29/12 15:49 · sessao 4cb9422aab8b · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 8 | proximo: registrar conferencia e abrir construtor | onde: CLAUDE.md:239 [nao verificado]
+
+**DIVERGENCIA**
+
+Nenhuma. A volta adicional está expressamente autorizada em x_1_aval.txt:1.
+
+**OBSERVACAO**
+
+1. Construtor — adequado ao escopo e ao teto adicional autorizado. (CLAUDE.md:31-34)
+2. Rito — correto, com RED pelo motivo certo, defeitos plantados e volta do meio antes do verificador. (CLAUDE.md:26,150-154)
+3. Remontagem — permitida como decisão técnica. Certificar a árvore remontada e fazer os pousos próprios. (.claude/skills/paradas-e-avais/SKILL.md:40-42; app/docs/LEIS.md:135)
+4. Suíte antiga — segurar sua execução atende à ordem expressa do aval. (x_1_aval.txt:1) [nao verificado]
+5. Novo bloqueio — devolver ao autor do aval. Liberar as peças independentes após conferir as dependências. (x_1_aval.txt:1)
+6. Limites preservados — manter as demais decisões pendentes e restringir o construtor aos arquivos autorizados. (CLAUDE.md:31-32; x_3_pedido.md:15-17)
+7. O plano cumpre o aval integralmente. A remontagem e as provas são atos técnicos previstos pela lei. (.claude/skills/paradas-e-avais/SKILL.md:40-48)
+8. Conferir as duas cascas no teste de front ou demonstrar pelo grafo de includes. (.claude/skills/front-ui/SKILL.md:16)
+
+**NAO VERIFICADO**
+
+- A cópia disponível antecede a peça descrita: a guarda `quadro_novo` e a chamada `configurarQuadro` não aparecem no trecho correspondente. (app/templates/core/config/contas_setores.html:54-69)
+- Base 0841b606, suficiência das duas linhas, testes novos, dependências das peças 2–5 e paradas atuais [nao verificado].
+- Registro efetivo do aval no repositório e recibos de execução [nao verificado].
+
+**3. O QUE SEGURA O POUSO** [nao verificado]
+
+- Conferência registrada e recibo válido antes do construtor, quando exigível. (CLAUDE.md:239-241)
+- Teto respeitado e linha LEI-AKITA no corpo do commit. (x_3_pedido.md:7; CLAUDE.md:63-64) [nao verificado]
+- Caso de origem atendido, RED correto e três defeitos plantados detectados. (CLAUDE.md:26,47-49; x_3_pedido.md:42-44)
+- Volta do meio verde e verificador sem bloqueio. (CLAUDE.md:150-154,166-171) [nao verificado]
+- Encaixe conferido e suíte inteira certificada na árvore que sobe. (.claude/skills/raias-e-pouso/SKILL.md:41-45)
+- Bateria de host verde e leitura final independente aprovada, com APROVA-DIFF exigível. (app/docs/CORTES.md:3239,3158-3163)
+- Ausência de regressão, entrega obrigatória faltante ou dúvida bloqueante. (CLAUDE.md:166-171)
+- Merge e deploy no mesmo ato, seguidos de smoke. (app/docs/LEIS.md:112,135)
 
 ## 29/12 15:43 · sessao 8d92866593b7 · GESTAO-DE-CAMPO-CELULAR · leitura · origem=Code
 
@@ -1097,172 +1256,4 @@ A conferência de ABERTURA_INCERTA melhorou: exige ausência de abertura, consum
 
 Identidade Git da cópia [nao verificado], pois não há metadados Git disponíveis. Nenhum teste executado ou arquivo alterado nesta verificação. [nao verificado]
 
-## 29/12 14:52 · sessao 2128a31cf6fb · CENTRAL-DE-ACAO-LISTA-F4 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e volta intermediária | onde: app/ponto/services/gestao_he.py:446
-
-## Construção
-
-- **A-1 e A-2:** extraídos `_dias_julgados`, `_maior_espiga` e `_ordem_espiga`, compartilhados com `enriquecer`. (app/ponto/services/gestao_he.py:234-247,317,339,385,392)
-- **A-3 a A-5:** a Resolver solicita leitura curta na lista geral. O caminho lê o retrato, consulta decisões e conserva minutos, ordem e ocorrências. (app/chamados/services/resolver.py:84-85, app/ponto/services/gestao_he.py:441-463)
-- **A-6 a A-8:** a busca por CPF e os demais consumidores continuam usando o enriquecimento completo. O julgamento consulta as decisões vigentes a cada leitura. (app/ponto/services/gestao_he.py:92-107,410-463)
-
-## RED e contraprovas
-
-Todos os quatro testes estão em `app/chamados/tests/test_resolver_he_leitura_lista.py`.
-
-| Selo | Resultado esperado na BASE | Evidência exigida |
-|---|---|---|
-| A-R1, linha 34 | Vermelho | Duas consultas dentro do leitor, custo constante entre 1 e 3 pessoas, nenhuma montagem de calendário. |
-| A-R2, linha 67 | Verde | Pílulas e casos seguem a decisão real e sua revogação. A foto permanece fixa. | [nao verificado]
-| A-R3, linha 91 | Verde | Espiga decidida, empates, nomes do retrato, repetições, limite exato, retrato vazio e ausência de cadastro. | [nao verificado]
-| A-R4, linha 115 | Verde | POST de ciência com CPF parcial pontuado, ambos os donos e composição com pessoa. | [nao verificado]
-
-A causa do RED de A-R1 está na BASE, que chama `enriquecer` e executa consultas de cadastro, decisões, lavratura e montagem de calendário. (BASE, app/ponto/services/gestao_he.py:267-279,327-329,432-435)
-
-Execução do RED e das contraprovas pelo Code. [nao verificado]
-
-## Defeitos a plantar
-
-Trechos literais do código entregue e suas substituições:
-
-| Onde | Antes | Depois | Selo |
-|---|---|---|---|
-| resolver.py:85 | `leitura_curta=colab_id is None` | `leitura_curta=False` | A-R1 |
-| gestao_he.py:456 | `dias = _dias_julgados(c, vivo, limite=limite)` | Mesma linha seguida de `_calendario(_tira(c['dias'], ini, fim))` | A-R1 |
-| gestao_he.py:237 | `estado=estado_do_dia(vivo, c['colab'], d.get('data'))` | `estado=d.get('estado')` | A-R2 |
-| gestao_he.py:93 | `DecisaoHE.objects.vigentes()` | `DecisaoHE.objects.all()` | A-R2 |
-| gestao_he.py:238 | `acima=acima_do_limite(d.get('minutos') or 0, limite)` | `acima=int(d.get('minutos') or 0) >= int(limite)` | A-R3 |
-| gestao_he.py:457 | `maior=_maior_espiga(dias)` | `maior=_maior_espiga([d for d in dias if d['estado'] == 'sem_decisao'])` | A-R3 |
-| gestao_he.py:247 | `return (-linha['maior'], linha['nome'])` | `return (-linha['maior'], linha['colab'])` | A-R3 |
-| gestao_he.py:446 | `if leitura_curta and not _busca:` | `if leitura_curta or _busca:` | A-R4 |
-| gestao_he.py:446 | `if leitura_curta and not _busca:` | `if not _busca:` | Selo individual R1 e R4 |
-
-Mutante de deduplicação para A-R3, em `app/ponto/services/gestao_he.py:461-463`.
-
-Antes:
-
-```python
-return ['%s:%s:%s' % (c['colab'], d['data'], d['minutos'])
-        for c in _vis['colabs'] for d in c['dias'] if d.get('estado') == 'sem_decisao'
-        and (d.get('acima') or not so_acima)]
-```
-
-Depois:
-
-```python
-return list(dict.fromkeys([
-    '%s:%s:%s' % (c['colab'], d['data'], d['minutos'])
-    for c in _vis['colabs'] for d in c['dias'] if d.get('estado') == 'sem_decisao'
-    and (d.get('acima') or not so_acima)]))
-```
-
-Mordida efetiva dos mutantes. [nao verificado]
-
-## Contagem do diff
-
-| Arquivo | Inclusões | Remoções |
-|---|---:|---:|
-| app/ponto/services/gestao_he.py | 38 | 10 |
-| app/chamados/services/resolver.py | 1 | 1 |
-| app/chamados/tests/test_resolver_he_leitura_lista.py | 131 | 0 |
-
-**Produto: 50/50 linhas alteradas. Testes: 131/150 linhas.** [nao verificado]
-
-Validação sintática por AST dos três arquivos e `git diff --check` concluídos sem erros.
-
-## Pendências de certificação
-
-- RED na BASE, GREEN, mutantes, selos existentes, suíte inteira, bateria e APROVA-DIFF. [nao verificado] [nao verificado]
-- Igualdade campo a campo na sombra, com todos os filtros. [nao verificado]
-- Medição de desempenho posterior em produção. [nao verificado]
-
-**LEI-AKITA:** origem=`gestao_he.py::_dias_julgados`, testemunha=`estado_do_dia`, `acima_do_limite`, retrato lavrado, RED=A-R1, quem-mais-le=Resolver, Gestão de HE, PDF, gaveta, ciência e período, juizes novos=0, padrao=Single Source of Truth. (app/ponto/services/gestao_he.py:234-247, app/docs/GLOSSARIO.md:11)
-
-Perguntas de lei: **0**. (CLAUDE.md:185-213, aval x_1 fornecido)
-
-## 29/12 14:50 · sessao a244e958430d · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e verificação | onde: app/core/tests/test_smoke_resolver_proxima_guardada.py:53
-
-Construção entregue dentro dos dois tetos do aval. A confirmação comportamental permanece [nao verificado].
-
-### Decisões
-
-| Decisão | Implementação |
-|---|---|
-| A-1 | Uma resposta HTML guardada em memória, usando a próxima identidade e o endereço da linha. `_js_resolver.html:318-343` |
-| A-2 | Captura de identidade, filtro, marca, instante e pedido. `_js_resolver.html:314-342` |
-| A-3 | Argumento opcional de HTML pronto, aproveitando a instalação comum. `_drawer_generico.html:13-53` |
-| A-4 | Consumo no avanço, com descarte anterior à instalação. `_js_resolver.html:380-399` |
-| A-5 | Antecipação pelo evento de conteúdo, conservando o orçamento na mesma pessoa. `_js_resolver.html:318-332,734-742` |
-| A-6 | Invalidação por navegação, fotografia e fechamento. `_js_resolver.html:134,180,230,346` |
-| A-7 | Gravações pendentes impedem antecipar a pessoa afetada. A conclusão invalida sua guarda. `_js_resolver.html:329,604-639` |
-| A-8 | Coletivos invalidam a guarda antes da atualização integral. `_js_resolver.html:629-632,674,856` |
-| A-9 | Comparação literal de `contados`. `_js_resolver.html:316` |
-| A-10 | Prazo de 60 segundos, três buscas por permanência e suspensão em aba oculta. `_js_resolver.html:310-345` |
-| A-11 | Rejeição silenciosa de respostas inválidas e abertura normal quando necessário. `_js_resolver.html:334-343,387-397` |
-| A-12 | Conservados os caminhos de continuação, próxima pessoa gravando e fim de página. `_js_resolver.html:380-442` |
-| A-13 | Frescor limitado pelo prazo e pelas invalidações locais. `_js_resolver.html:314-316,629` |
-| A-14 | Chamadas existentes continuam pelo GET do componente comum. `_drawer_generico.html:24-32` |
-| A-15 | Tetos respeitados, conforme contagem abaixo. |
-
-Os caminhos `_js_resolver.html` e `_drawer_generico.html` correspondem respectivamente a `app/templates/chamados/partials/` e `app/templates/core/`.
-
-### REDs preparados
-
-Arquivo [test_smoke_resolver_proxima_guardada.py](core/tests/test_smoke_resolver_proxima_guardada.py).
-
-| RED | Motivo previsto da falha na BASE |
-|---|---|
-| A-R1 | A espera pelo GET antecipado de Bia vence sem resposta. Linha 53. |
-| A-R2 | A primeira guarda exigida inexiste. A prova também confere a gravação retida e o caso restante. Linha 82. |
-| A-R3 | A guarda anterior ao ato coletivo inexiste. Linha 97. |
-| A-R4 | Inexiste pedido antecipado para reter e aposentar. Linha 111. |
-| A-R5 | Inexiste consumo antecipado com a marca intacta. Linha 133. |
-| A-R6 | Inexistem a primeira busca e o temporizador de renovação. Linha 154. |
-| A-R7 | Inexiste GET antecipado para simular as falhas HTTP e de transporte. Linha 133. |
-| A-R8 | Inexiste avanço pela guarda até o fim da lista. Linha 53. |
-
-Todos os REDs efetivos permanecem [nao verificado].
-
-### Defeitos plantados para o Code aplicar
-
-| Defeito | Trecho original → mutante | RED esperado |
-|---|---|---|
-| Ignorar guarda | `abrirPessoa(proxima, aviso, html)` → `abrirPessoa(proxima, aviso, undefined)` | A-R1 |
-| Aceitar marca alterada | `pedido.contados === linha.dataset.contados` → `true` | A-R5 |
-| Ignorar identidade do pedido | `!(guardada === pedido)` → `!true` | A-R4 |
-| Ignorar gravação individual | Retirar `\|\| gravando.has(linha.dataset.pessoa)` da linha 329 e `\|\| guardada?.pessoa === secao.dataset.resolverPessoa` da linha 629 | A-R2 |
-| Ignorar coletivo | `if (coletivo \|\| guardada?.pessoa === secao.dataset.resolverPessoa)` → `if (guardada?.pessoa === secao.dataset.resolverPessoa)` | A-R3 |
-| Invalidar por saída local | `linha.remove();` → `linha.remove(); descartarGuardada();` | A-R1 |
-| Contar idade pela entrega | `guardada = {...pedido, html};` → `guardada = {...pedido, inicio: Date.now(), html};` | A-R6 |
-| Buscar indefinidamente | Retirar `\|\| tentativas >= 3` da linha 329 | A-R6 |
-| Ignorar fechamento | Retirar o ouvinte `drawer:fechou` da linha 346 | A-R4 |
-| Instalação incompleta | `if (window.htmx)` → `if (window.htmx && htmlPronto === undefined)` em `_drawer_generico.html:40` | A-R8 |
-
-A-R2 usa um mutante composto porque a proteção individual foi implementada tanto na autorização da busca quanto na conclusão da gravação. A morte do mutante isolado da conclusão permanece [nao verificado].
-
-### Contagem do diff
-
-| Produto | Postas + tiradas |
-|---|---:|
-| `_js_resolver.html` | 56 + 6 |
-| `_drawer_generico.html` | 4 + 4 |
-| **Total** | **70/70** |
-
-| Testes | Postas + tiradas | [nao verificado]
-|---|---:|
-| `test_smoke_resolver_proxima_guardada.py` | 173 + 0 |
-| `test_smoke_resolver.py` | 2 + 1 |
-| `test_smoke_resolver_lista.py` | 2 + 1 |
-| `test_smoke_resolver_portas.py` | 1 + 0 |
-| **Total** | **180/180** |
-
-Conferências estáticas de AST dos arquivos Python e `git diff --check` realizadas. REDs executados, mutantes, navegador, JavaScript, suíte inteira, bateria, desempenho em produção e APROVA-DIFF [nao verificado]. [nao verificado]
-
-Perguntas de lei: 0.
-
-LEI-AKITA: origem=abertura da Resolver, testemunha=GET pessoa e contados da linha, RED=A-R1 a A-R8, quem-mais-le=componente comum e ouvintes da Resolver, juizes novos=0, padrao=Single Source of Truth
-
-_8446 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8448 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
