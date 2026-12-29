@@ -19853,6 +19853,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 02:39:46 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3d0e3e5bb6 (359 car., na trilha privada)
+
 **29/12 02:07:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:37a4bf321a (1300 car., na trilha privada)
 
 **29/12 02:06:49 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:8afbfadc8b (46 car., na trilha privada)
@@ -28014,3 +28016,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:34 colhido ESCOPO-POR-BASE volta_c30e/r.rc (02:31 rc=0): suíte inteira das quatro peças, 23.095 testes, 0 vermelhos, em 73d6cbac1; abriram as três leituras do Codex e a leitura final da releitura na Resolver
 - 02:34 colhido DATA-DIGITADA construtor_a2/r.rc (02:32 rc=0): a resposta atrasada não troca mais o campo mudado; 74c53ed26, dentro do teto; prova r_a3 com 18 defeitos e releitura armadas
 - 02:35 colhido FOLHA-GESTAO-ETAPA-3 construtor_p2/r.rc (02:34 rc=0): 2 linhas trocadas, 11e67b18a; prova r_p2 com 5 defeitos e leitura verif_p2 armadas
+- 02:38 DESPACHO LACO-CONTAS-2912-0245: comparar os três laudos das contas e decidir ponto a ponto pela lei -> Codex leitura
+- 02:38 colhido ESCOPO-POR-BASE verif_c30d_senha/r.rc (02:35 rc=0): bloqueia 2: conta de cliente novo ou do esquema público nasce sem a marca; e bloquear pela tela antiga pode ficar sem trilha até a peça 3 subir. Vai ao LACO
+- 02:38 colhido ESCOPO-POR-BASE verif_c30d_tela/r.rc (02:35 rc=0): bloqueia 2: o admin do Django ativa conta em preparação; e dois atos ao mesmo tempo podem se prender. Vai ao LACO
+- 02:38 colhido ESCOPO-POR-BASE verif_c30d_miolo/r.rc (02:34 rc=0): bloqueia 1: faltavam duas importações na peça 2 sozinha; consertado em 42ba4778c, com o topo das quatro peças igual (árvore 5a2756a70)
+- 02:39 colhido PILHA-DA-BATIDA-RECALCULO-INLINE r_j35b/r.rc (02:37 rc=0): 1.719 testes verdes e os 5 defeitos pegos em 344180f15; rejunta sobre a Folha consertada
+- 02:39 CENTRAL-DE-ACAO-LISTA-F4: a leitura final reprovou por falta de prova: os 8 defeitos plantados nunca tinham rodado, e o pedido e a mensagem do pouso, escritos por mim, diziam que sim. O código passou nas 6 perguntas. Os 8 rodam agora em r_p2
