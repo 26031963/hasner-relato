@@ -19831,6 +19831,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**28/12 21:02:28 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:32f030db65 (936 car., na trilha privada)
+
 **28/12 21:00:30 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:8d063ecdf3 (2168 car., na trilha privada)
 
 **28/12 20:59:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:18a97e0bf8 (5764 car., na trilha privada)
@@ -27685,3 +27687,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 20:58 DESPACHO DIA-DA-BATIDA-JUIZ-UNICO: leituras finais da parte (1) e da cobrança na virada (final/q_c28_p1.md e q_c28_h.md) -> opus verificador, em paralelo com o Codex, como manda o aval 1755
 - 21:00 colhido PILHA-DA-BATIDA-RECALCULO-INLINE construtor_f2v3d/r.rc (20:51 rc=0): os sete testes acertados em 2db083938, zero linha de comportamento; a declaração nova moveu duas contagens fixas (46 para 47 e 73 para 74), acertadas junto; prova, volta e verificador armados atrás da DIA
 - 21:00 DIA-DA-BATIDA-JUIZ-UNICO: bateria e pouso do c28 armados; só andam com suíte, verificadores e leituras finais verdes
+- 21:03 a DIA passa a segurar a trava da pista enquanto espera a vaga (pede_frente.sh), para a próxima vaga ser dela, como manda a VEZ do aval 1755; nada que rodava parou
+- 21:05 colhido ESCOPO-POR-BASE volta_uac7/r.rc (20:57 rc=0): 22.894 testes certos no commit 608dea448
+- 21:05 colhido ESCOPO-POR-BASE verif_uac7/r.rc (21:01 rc=0): 0 bloqueio, 4 itens de fila (a ordem de Atividades é a inversa da Gestão de campo; estilo repetido das pílulas; a barra nas cascas; medir o custo da lista)
+- 21:05 ESCOPO-POR-BASE, em produção, só leitura (sonda_uac7): 27 contas, 8 ganhos e 88 perdas; as 10 contas com setor fecham em 14 módulos; em 14 dias, 735 atos iguais aos da Gestão de campo, e a Gestão de campo igual nas duas versões
+- 21:05 DESPACHO ESCOPO-POR-BASE: leitura final da tela no desenho (final/q_c29_uac.md) -> opus verificador

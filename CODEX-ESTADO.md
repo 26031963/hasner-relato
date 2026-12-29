@@ -1,7 +1,66 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **28/12/2026 21:01** · publicado em **28/12/2026 21:00** (UTC-3)
+> Ultima resposta processada: **28/12/2026 21:01** · publicado em **28/12/2026 21:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 28/12 21:01 · sessao 70d7da2b43d8 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 4 | commit 608dea448593dd710db87076d0a9d14e85f636d5 | proximo: suite inteira | onde: app/core/atos_de_gestao.py:609
+
+**1. A conta fecha**
+
+- JSP04, pelos dados do teste: 13 hoje, depois 4 fazem, 5 veem e 5 desaparecem. Gaveta com blocos de 4, 4, 5 e 1. `app/core/tests/test_contas_setores_sombra.py:283`
+- Os nove pares possíveis são exclusivos. Em parte conta como mexe hoje. Módulos ausentes antes e depois entram na linha discreta. `app/core/views_contas_setores.py:145`
+- Conta indefinida aguarda setor. Integral mantém seu acesso e a gaveta identifica a simulação pelo setor. `app/templates/core/config/_contas_setores_conta.html:14`
+- Indefinidas, Alteradas e Integrais particionam a equipe. Sem registro cruza as três pelo último login. `app/core/views_contas_setores.py:71`
+
+**2. Direitos**
+
+- Hoje, os 33 direitos são consultados diretamente por `tem_acao`, inclusive a restrição de edição de escalas. Nenhum par classificado no bloco errado. `app/core/views_contas_setores.py:98` e `app/colaboradores/mixins.py:322`
+- Depois, a projeção usa a matriz dos setores. A igualdade com as permissões efetivamente implantadas na virada é [nao verificado]. `app/core/views_contas_setores.py:116`
+
+**3. Atividades**
+
+- Mesmo leitor, regras, frases, assuntos e vínculo no instante do ato, inclusive nas trocas de pessoa durante o dia. `app/core/atos_de_gestao.py:527`, `app/core/atos_de_gestao.py:573`
+- Gestão de campo, gaveta e PDF preservam seus consumidores. `app/core/views_painel_campo.py:76`, `app/core/views_painel_campo.py:135`, `app/core/views_painel_campo.py:188`
+- Acessos leem exclusivamente a trilha `User/login` escrita pelo site. Permanecem excluídos da Gestão de campo. `app/core/views.py:71` e `app/core/atos_de_gestao.py:521`, `app/core/atos_de_gestao.py:607`
+- Conta da equipe com ficha própria e nunca ligada entra em Atividades e fica fora do histórico geral da Gestão de campo. `app/core/atos_de_gestao.py:628` e `app/core/tests/test_contas_setores_atividades.py:82`
+- **Diferença de ordem:** Atividades apresenta os mais recentes primeiro. Gestão de campo e PDF apresentam os mais antigos primeiro. A identidade dos atos permanece igual. `app/core/atos_de_gestao.py:548`, `app/core/atos_de_gestao.py:609`
+
+**4. Guarda e escrita**
+
+- Página e gaveta têm a mesma guarda de superusuário ativo e aceitam somente GET. `app/core/views_contas_setores.py:29`, `app/core/views_contas_setores.py:232`, `app/core/views_contas_setores.py:278`
+- Dia inválido retorna hoje, conta inexistente não abre gaveta, estado e setor desconhecidos produzem filtro vazio. `app/core/views_painel_campo.py:27`, `app/core/views_contas_setores.py:206`, `app/core/filtro.py:165`
+- Nenhum caminho próprio de escrita identificado. Os controles têm ações de leitura. `app/core/views_contas_setores.py:232`, `app/templates/core/config/contas_setores.html:77`
+- Teste de igualdade do banco cobre sete tabelas, incluindo auditoria. Sessão efetiva [nao verificado]. `app/core/tests/test_contas_setores_sombra.py:45`
+
+**5. Aval item por item**
+
+| Item | Resultado e prova |
+|---|---|
+| (1) | Cumpre. Barra da casa, dois quadros, contagens e atalhos. `app/core/views_contas_setores.py:83` |
+| (2) | Cumpre. Quatro colunas, código futuro, pessoa, barra, frase, legenda e filtro. `app/templates/core/config/_contas_setores_contas.html:1` |
+| (3) | Cumpre. Blocos, comparação, direitos parciais, Uso e ressalvas. `app/templates/core/config/_contas_setores_conta.html:1` |
+| (4) | Cumpre diferente. Cartões e rodapés presentes, grade empilhada no celular e título da seção somente acessível. `app/templates/core/config/_contas_setores_setores.html:1` |
+| (5) | Cumpre diferente na ordem em relação à Gestão de campo. `app/core/atos_de_gestao.py:609` |
+| (6) | Cumpre nesta tela. Rótulos futuros de T1/T2 [nao verificado]. `app/templates/core/config/_contas_setores_conta.html:10` |
+| (7) | Cumpre pelo código. Empilhamento, quebra de texto e largura adaptável. Navegador efetivo [nao verificado]. `app/templates/core/config/contas_setores.html:28`, `app/templates/core/config/contas_setores.html:92` |
+
+**6. Custo e proibido**
+
+- Lista: 33 chamadas ao juiz por conta, pessoas em lote. O teste de consultas isola o juiz e, portanto, não demonstra o custo total. `app/core/tests/test_contas_setores_sombra.py:175`
+- Atividades: até 24 consultas de negócio pelo código, para todos os tipos de atos presentes, sem consulta individual por ato. Medição em dia cheio [nao verificado]. `app/core/atos_de_gestao.py:440`, `app/core/atos_de_gestao.py:598`
+- O diff fornecido preserva o juiz, login, motor, batida, folha e migrations. Há CSS próprio sobre componente existente. `app/templates/core/config/contas_setores.html:21`
+- Nenhum afrouxamento de teste vizinho identificado no diff fornecido. O smoke amplia a cobertura para quatro combinações de casca e largura. `app/core/tests/test_smoke_contas_setores.py:121`
+
+**7. Fila**
+
+1. Construtor — registrar a diferença de ordem. A2 ordena os resultados antes de compará-los, portanto não detecta essa diferença. `app/core/tests/test_contas_setores_atividades.py:78`
+2. Construtor — divergências visuais e duplicação de estilo das pílulas da casa. `app/templates/core/config/contas_setores.html:21`, `app/templates/core/_barra_gestao.html:68`
+3. Verificador — cobertura da barra nas cascas dinâmicas, omitidas pela enumeração do teste vizinho. `app/folha/tests/test_retrato_folha_duas_cascas.py:96`
+4. Verificador — medir o custo completo da lista, incluindo as consultas internas ao juiz. `app/core/tests/test_contas_setores_sombra.py:178`
+
+**Limite da prova:** soma das 27 contas reais, ganhos e perdas de produção, identidade do hash da cópia e resultados da pista [nao verificado]. Os anexos fornecidos não incluem a tabela efetiva da sonda.
 
 ## 28/12 21:01 · sessao 147129254d1f · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
 
@@ -732,84 +791,4 @@ Para caber no teto, substituir o bloco de continuidade já acrescentado em `app/
 
 As fixtures de lavratura têm ciclo 5x2 e classe padrão 12x36 (`test_bateria_lavratura.py:457`, `escala/models.py:226-230`).
 
-## 28/12 19:33 · sessao 397289efd2f8 · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
-
-RESUMO: decidido 35 | em aberto 27 | sem lei 0 | cadastro 24 | mudaram 37 | proximo: juntar as partes | onde: app/docs/CORTES.md:3058
-
-```json
-[
-{"n":87,"dia":"col277 2026-10-28","estado":"em aberto","jornadas":[["28 18:31","29 02:00","29 03:00","29 06:33"]],"trab":null,"paga":null,"disputada":"29 02:00","mudou":true,"motivo":"A2: pausa invertida sem marcos concordantes; ata [nao verificado]. L-087/088 app/docs/LEIS.md:121-122"},
-{"n":88,"dia":"col278 2026-11-06","estado":"decidido","jornadas":[["06 07:44","06 14:41","06 15:41","06 15:50"]],"trab":410.5,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pausa cumprida; entrada computada desde 08:00. app/docs/LEIS.md:82,117"},
-{"n":89,"dia":"col282 2026-12-26","estado":"em aberto","jornadas":[["26 19:05","27 00:00","27 07:00"]],"trab":655.1,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Marco confirma saída; retorno faltante, pré-assinalação sem trilha indenizatória. app/docs/LEIS.md:79,121-122; app/docs/CORTES.md:984"},
-{"n":90,"dia":"col288 2026-10-22","estado":"decidido","jornadas":[["22 17:08","22 23:03"]],"trab":351.2,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pausa anterior à entrada; 18:08 órfã; saída computada até marco diurno. app/docs/LEIS.md:82,117,121"},
-{"n":91,"dia":"col288 2026-12-23","estado":"decidido","jornadas":[["23 17:23","23 23:02"]],"trab":337.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pausa anterior à entrada; 18:24 órfã; saída computada até marco diurno. app/docs/LEIS.md:82,117,121"},
-{"n":92,"dia":"col297 2026-09-21","estado":"em aberto","jornadas":[["21 23:15","22 01:56","22 02:56"]],"trab":null,"paga":null,"disputada":"21 23:15","mudou":true,"motivo":"A1: saída disputada pode fechar jornada anterior ou iniciar outra; ata [nao verificado]. app/docs/LEIS.md:122,155"},
-{"n":93,"dia":"col297 2026-09-22","estado":"decidido","jornadas":[["22 23:28","23 02:06","23 03:06","23 09:28"]],"trab":539.4,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Marcos confirmam pausa invertida; L-115 fecha posicionalmente. app/docs/LEIS.md:121,158"},
-{"n":94,"dia":"col297 2026-10-24","estado":"em aberto","jornadas":[["24 17:00","24 21:42","24 22:42","25 01:01"]],"trab":null,"paga":null,"disputada":"24 21:42","mudou":true,"motivo":"A2: ambas intermediárias mais próximas do retorno; inversão sem confirmação, ata [nao verificado]. app/docs/LEIS.md:121-122"},
-{"n":95,"dia":"col297 2026-11-03","estado":"em aberto","jornadas":[["03 23:29","04 02:17","04 03:17"]],"trab":167.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Saída final faltante; crédito da perna fechada. app/docs/LEIS.md:122; app/docs/CORTES.md:981"},
-{"n":96,"dia":"col297 2026-12-06","estado":"cadastro","jornadas":[["06 16:48","06 21:08","06 22:06","07 00:52"]],"trab":426.1,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Ambas pontas distantes; separador reúne pernas anteriormente separadas. app/docs/LEIS.md:118; app/docs/PROMPTS.md:2852"},
-{"n":97,"dia":"col297 2026-12-16","estado":"decidido","jornadas":[["16 21:46","17 01:04"]],"trab":197.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Jornada atravessa meia-noite; pausa prevista não alcançada. app/docs/LEIS.md:82,119; app/docs/CORTES.md:927"},
-{"n":98,"dia":"col297 2026-12-20","estado":"decidido","jornadas":[["20 19:57","21 02:19","21 03:19","21 05:00"]],"trab":483.5,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pontas reais no turno noturno; pausa dentro da tolerância. app/docs/LEIS.md:80,119; app/docs/CORTES.md:927"},
-{"n":99,"dia":"col300 2026-10-28","estado":"em aberto","jornadas":[["28 17:48","29 06:01"]],"trab":673.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pausa faltante pré-assinalada sem trilha indenizatória; entrada real. app/docs/CORTES.md:927,984; app/docs/LEIS.md:79"},
-{"n":100,"dia":"col302 2026-12-06","estado":"em aberto","jornadas":[["06 06:01","07 00:24","07 06:02"]],"trab":1381.4,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Última saída no marco, retorno faltante; duração inferior a 26h. app/docs/LEIS.md:82,122; app/docs/CORTES.md:922"},
-{"n":101,"dia":"col320 2026-12-18","estado":"em aberto","jornadas":[["18 13:05","18 19:00"]],"trab":355.2,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Entrada faltante; retorno e saída pelos marcos, 14:05 órfã. app/docs/LEIS.md:121-122"},
-{"n":102,"dia":"col331 2026-12-20","estado":"em aberto","jornadas":[["20 19:58","21 01:13","21 07:27"]],"trab":314.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Saída posterior excede 26h; crédito da perna fechada. app/docs/CORTES.md:922,981"},
-{"n":103,"dia":"col348 2026-10-12","estado":"em aberto","jornadas":[["12 06:37","12 18:35"]],"trab":658.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Intermitente, pausa pré-assinalada faltante; não aprovada retratada excluída. app/docs/LEIS.md:76,79,82,122"},
-{"n":104,"dia":"col355 2026-10-25","estado":"decidido","jornadas":[["25 15:00","25 20:52"]],"trab":352.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pausa prevista anterior à entrada; 15:54 órfã perante marco final. app/docs/LEIS.md:82,121"},
-{"n":105,"dia":"col363 2026-12-21","estado":"em aberto","jornadas":[["21 12:30","21 13:30","21 17:00"]],"trab":null,"paga":null,"disputada":"21 12:30","mudou":true,"motivo":"A2: entrada equidistante dos marcos de pausa; papel inicial indefinido. app/docs/LEIS.md:121-122"},
-{"n":106,"dia":"col369 2026-12-13","estado":"decidido","jornadas":[["13 14:03","13 19:00","13 20:01","13 21:53"]],"trab":409.7,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Antecipação conta no turno noturno; pausa integral. app/docs/LEIS.md:82; app/docs/CORTES.md:927"},
-{"n":107,"dia":"col376 2026-12-16","estado":"em aberto","jornadas":[["16 11:57","16 13:09","16 17:27"]],"trab":258.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Entrada esquecida; primeira saída cumpre início da pausa; crédito fechado. app/docs/LEIS.md:652; app/docs/CORTES.md:981"},
-{"n":108,"dia":"col382 2026-10-13","estado":"decidido","jornadas":[["13 23:47","14 04:11","14 05:25","14 07:50"]],"trab":409.5,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pausa efetiva integral; pontas reais. app/docs/LEIS.md:82,119; app/docs/CORTES.md:927"},
-{"n":109,"dia":"col382 2026-10-26","estado":"em aberto","jornadas":[["26 23:46","27 06:00","27 07:50"]],"trab":423.4,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Retorno faltante, marco confirma saída final e pausa pré-assinalada. app/docs/LEIS.md:79,82,121-122"},
-{"n":110,"dia":"col382 2026-10-27","estado":"em aberto","jornadas":[["27 23:47","28 04:25","28 07:51"]],"trab":423.9,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Retorno faltante; pausa pré-assinalada e pontas reais. app/docs/LEIS.md:79,82,122; app/docs/CORTES.md:927"},
-{"n":111,"dia":"col382 2026-12-17","estado":"decidido","jornadas":[["17 19:24","18 00:07","18 00:58","18 04:58"]],"trab":523.5,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Separador resolve união em folga; pausa dentro da tolerância. app/docs/PROMPTS.md:2852; app/docs/LEIS.md:80,119"},
-{"n":112,"dia":"col382 2026-12-18","estado":"decidido","jornadas":[["18 19:25","19 00:47","19 01:27","19 05:03"]],"trab":537.9,"paga":20.1,"disputada":null,"mudou":true,"motivo":"Separador resolve folga anterior; pausa 39:55 indeniza suprimido integral. app/docs/PROMPTS.md:2852; app/docs/LEIS.md:80,119"},
-{"n":113,"dia":"col382 2026-12-19","estado":"decidido","jornadas":[["19 19:25","20 01:37","20 03:01","20 05:01"]],"trab":491.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pausa cumprida; madrugada pertence à jornada iniciada no dia 19. app/docs/LEIS.md:80,119"},
-{"n":114,"dia":"col382 2026-12-20","estado":"decidido","jornadas":[["20 19:20","21 00:57","21 01:49","21 04:53"]],"trab":522.2,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pausa suprimida de 8:12 dentro da tolerância; pontas reais. app/docs/LEIS.md:80; app/docs/CORTES.md:927"},
-{"n":115,"dia":"col382 2026-12-21","estado":"decidido","jornadas":[],"trab":0.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Nenhuma jornada iniciada; madrugada pertence ao dia 20. app/docs/LEIS.md:119"},
-{"n":116,"dia":"col382 2026-12-25","estado":"em aberto","jornadas":[["25 19:24","26 04:58"]],"trab":513.4,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pausa pré-assinalada; batida faltante vira pergunta, entrada real. app/docs/LEIS.md:79-82; app/docs/CORTES.md:927"},
-{"n":117,"dia":"col407 2026-12-25","estado":"decidido","jornadas":[["25 13:11","25 20:00","25 21:00","25 22:35"]],"trab":503.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Folga, pausa unida pelo separador; pontualidade zero. app/docs/PROMPTS.md:2852; app/docs/LEIS.md:80,113"},
-{"n":118,"dia":"col407 2026-12-26","estado":"cadastro","jornadas":[["26 13:16","26 20:01","26 21:02","26 22:36"]],"trab":499.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-084: duas pontas distantes, trabalho real e pausa fechada. app/docs/LEIS.md:80,118"},
-{"n":119,"dia":"col438 2026-09-09","estado":"decidido","jornadas":[["09 07:01","09 12:01","09 13:00","09 19:00"]],"trab":660.4,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Separador por classe resolve união em folga; supressão tolerada. app/docs/PROMPTS.md:2852; app/docs/LEIS.md:80"},
-{"n":120,"dia":"col444 2026-12-06","estado":"decidido","jornadas":[["06 09:15","06 15:02","06 15:50","06 19:59"]],"trab":595.5,"paga":11.7,"disputada":null,"mudou":true,"motivo":"Separador resolve união em folga; L-031 indeniza supressão integral superior a dez minutos. app/docs/PROMPTS.md:2852; app/docs/LEIS.md:80"},
-{"n":121,"dia":"col446 2026-12-06","estado":"decidido","jornadas":[["06 11:00","06 15:15","06 16:15","06 19:20"]],"trab":440.7,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Folga, duas pernas e pausa tolerada. L-031/093 app/docs/LEIS.md:80,113; app/docs/PROMPTS.md:2852"},
-{"n":122,"dia":"col450 2026-10-25","estado":"em aberto","jornadas":[["25 12:56","26 05:03"]],"trab":907.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pausa ausente, pré-assinalada; pontas reais, HE recusada. app/docs/LEIS.md:79-82; app/docs/CORTES.md:927"},
-{"n":123,"dia":"col450 2026-11-08","estado":"cadastro","jornadas":[["08 12:55","08 17:00","08 18:00","09 01:01"]],"trab":666.4,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Ambas pontas distantes; separador reúne pernas anteriormente separadas. app/docs/LEIS.md:80,118; app/docs/PROMPTS.md:2852"},
-{"n":124,"dia":"col450 2026-11-22","estado":"cadastro","jornadas":[["22 12:55","22 17:00","22 18:00","23 01:02"]],"trab":666.4,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Ambas pontas distantes; separador reúne pernas anteriormente separadas. app/docs/LEIS.md:80,118; app/docs/PROMPTS.md:2852"},
-{"n":125,"dia":"col450 2026-12-06","estado":"cadastro","jornadas":[["06 12:55","06 17:00","06 18:06","07 01:02"]],"trab":660.6,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Ambas pontas distantes; separador reúne pernas anteriormente separadas. app/docs/LEIS.md:80,118; app/docs/PROMPTS.md:2852"},
-{"n":126,"dia":"col450 2026-12-20","estado":"cadastro","jornadas":[["20 12:55","20 17:00","20 18:00","21 01:01"]],"trab":666.3,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Ambas pontas distantes; separador reúne pernas anteriormente separadas. app/docs/LEIS.md:80,118; app/docs/PROMPTS.md:2852"},
-{"n":127,"dia":"col451 2026-10-23","estado":"em aberto","jornadas":[],"trab":null,"paga":null,"disputada":"23 06:52","mudou":true,"motivo":"A1: possível saída da véspera ou entrada do dia; ata [nao verificado]. app/docs/LEIS.md:121-122"},
-{"n":128,"dia":"col465 2026-09-21","estado":"decidido","jornadas":[["21 12:58","21 19:39"]],"trab":360.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Saída computada até 19:30; descontada sobreposição da pausa pré-assinalada. app/docs/LEIS.md:82,117,121"},
-{"n":129,"dia":"col468 2026-11-18","estado":"em aberto","jornadas":[["18 13:20","18 14:18","18 18:07","18 19:07","18 22:38"]],"trab":null,"paga":null,"disputada":"18 13:20","mudou":false,"motivo":"Entrada faltante ou saída retroativa excedente; cadastro real incerto. app/docs/LEIS.md:121-122,652"},
-{"n":130,"dia":"col468 2026-11-19","estado":"cadastro","jornadas":[["19 14:11","19 17:37","19 18:37","19 22:32"]],"trab":441.3,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Ambas pontas distantes; separador reúne pernas anteriormente separadas. app/docs/LEIS.md:80,118; app/docs/PROMPTS.md:2852"},
-{"n":131,"dia":"col468 2026-11-21","estado":"decidido","jornadas":[["21 08:57","21 15:52","21 17:15","21 18:00"]],"trab":417.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-115: última E fecha após pausa; L-097 mantém marcos diurnos. app/docs/LEIS.md:117,158; app/docs/CORTES.md:927"},
-{"n":132,"dia":"col474 2026-12-17","estado":"decidido","jornadas":[["17 19:35","18 00:00","18 01:00","18 05:00"]],"trab":504.9,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Duas pernas, pausa real e cauda integral. L-085/032 app/docs/LEIS.md:82,119; app/docs/CORTES.md:927"},
-{"n":133,"dia":"col474 2026-12-18","estado":"decidido","jornadas":[["18 19:34","19 00:00","19 01:00","19 05:00"]],"trab":505.5,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Cauda do próprio turno e pausa cumprida. L-085/032 app/docs/LEIS.md:82,119; app/docs/CORTES.md:927"},
-{"n":134,"dia":"col474 2026-12-19","estado":"decidido","jornadas":[["19 19:31","20 00:00","20 01:00","20 05:00"]],"trab":509.4,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Separador por classe resolve união em folga; L-085 herda madrugada. app/docs/PROMPTS.md:2852; app/docs/LEIS.md:119"},
-{"n":135,"dia":"col474 2026-12-20","estado":"decidido","jornadas":[["20 19:34","21 00:00","21 01:00","21 05:00"]],"trab":505.8,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Separador resolve folga anterior; madrugada pertence ao dia 19. app/docs/PROMPTS.md:2852; app/docs/LEIS.md:119"},
-{"n":136,"dia":"col474 2026-12-21","estado":"decidido","jornadas":[["21 19:34","22 00:00","22 01:00","22 05:00"]],"trab":506.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Cauda do próprio turno, pausa real tolerada. L-085/032 app/docs/LEIS.md:80,82,119"},
-{"n":137,"dia":"col474 2026-12-22","estado":"decidido","jornadas":[],"trab":0.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-085: todas as marcas do dia pertencem ao turno anterior. app/docs/LEIS.md:119"},
-{"n":138,"dia":"col474 2026-12-24","estado":"decidido","jornadas":[["24 19:31","25 00:00","25 01:00","25 05:00"]],"trab":509.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Jornada integral, pausa tolerada. L-031/085 app/docs/LEIS.md:80,119; app/docs/CORTES.md:927"},
-{"n":139,"dia":"col474 2026-12-25","estado":"decidido","jornadas":[["25 19:33","26 00:00","26 01:00","26 05:00"]],"trab":506.7,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Cauda integral pertence ao dia inicial; pausa cumprida. app/docs/LEIS.md:80,119; app/docs/CORTES.md:927"},
-{"n":140,"dia":"col489 2026-08-27","estado":"em aberto","jornadas":[],"trab":null,"paga":null,"disputada":"27 08:00","mudou":false,"motivo":"L-132 separa novo vínculo; saída órfã sem entrada. L-088 app/docs/LEIS.md:122,155"},
-{"n":141,"dia":"col489 2026-08-28","estado":"cadastro","jornadas":[["28 00:00","28 05:00","28 06:00","28 08:00"],["28 22:00","29 02:00","29 03:00","29 06:00"]],"trab":839.3,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Novo vínculo; separador confirma união matutina antes incerta; faltam marcos reais. app/docs/LEIS.md:155; app/docs/PROMPTS.md:2852"},
-{"n":142,"dia":"col491 2026-10-05","estado":"decidido","jornadas":[["05 22:51","06 02:00","06 03:00","06 06:50"]],"trab":418.6,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Entrada real e pausa cumprida, HE recusada. L-097 emendada app/docs/LEIS.md:82,117; app/docs/CORTES.md:927"},
-{"n":143,"dia":"col491 2026-10-17","estado":"decidido","jornadas":[["17 22:50","18 01:56","18 02:56","18 06:50"]],"trab":420.1,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Entrada real, pausa tolerada, HE recusada. L-097 emendada app/docs/LEIS.md:80,117; app/docs/CORTES.md:927"},
-{"n":144,"dia":"col499 2026-08-24","estado":"em aberto","jornadas":[["24 18:59","24 23:00","25 00:00"]],"trab":240.8,"paga":0.0,"disputada":null,"mudou":false,"motivo":"L-088: falta saída após pausa fechada, primeira perna calculável. app/docs/LEIS.md:122; app/docs/CORTES.md:981"},
-{"n":145,"dia":"col499 2026-09-17","estado":"em aberto","jornadas":[["17 18:00","18 06:00"]],"trab":660.0,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Marco exato resolve entrada; E19 excedente, pausa pré-assinalada faltante. app/docs/LEIS.md:79-82,121"},
-{"n":146,"dia":"col502 2026-10-01","estado":"em aberto","jornadas":[["01 11:24","01 16:01","01 17:27","01 20:05"]],"trab":null,"paga":null,"disputada":"01 17:27","mudou":true,"motivo":"A2: pausa S/S sem marco confirmador; L-115 exige pausa fechada. app/docs/LEIS.md:121-122,158"},
-{"n":147,"dia":"col502 2026-10-14","estado":"em aberto","jornadas":[["14 06:59","14 13:33","14 15:52"]],"trab":213.5,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Entrada efetiva 10:00, retorno sem saída; só primeira perna comprovada. app/docs/LEIS.md:117,122"},
-{"n":148,"dia":"col502 2026-12-01","estado":"decidido","jornadas":[["01 06:02","01 16:53","01 17:53","01 18:00"]],"trab":599.7,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Entrada diurna conta do marco; pausa cumprida e duas pernas. app/docs/LEIS.md:82,117"},
-{"n":149,"dia":"col515 2026-11-30","estado":"em aberto","jornadas":[["30 18:55","01 03:53","01 06:58"]],"trab":662.9,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pausa incompleta pré-assinalada; início real noturno; falta saída da pausa. app/docs/LEIS.md:79,122; app/docs/CORTES.md:927"},
-{"n":150,"dia":"col516 2026-11-21","estado":"em aberto","jornadas":[["21 18:56","22 01:10","22 06:55"]],"trab":659.2,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Pausa incompleta pré-assinalada; início real noturno; falta saída da pausa. app/docs/LEIS.md:79,122; app/docs/CORTES.md:927"},
-{"n":151,"dia":"col516 2026-11-23","estado":"em aberto","jornadas":[["23 19:14","24 01:31","24 07:05"]],"trab":650.8,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Falta retorno; pré-assinalação e ponta final real. L-031/097 app/docs/LEIS.md:79,117,122"},
-{"n":152,"dia":"col522 2026-10-25","estado":"decidido","jornadas":[["25 15:45","25 19:53","25 21:00","25 23:45"]],"trab":412.8,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Entrada real em turno que cruza meia-noite e pausa integral. app/docs/LEIS.md:80; app/docs/CORTES.md:927"},
-{"n":153,"dia":"col522 2026-12-21","estado":"decidido","jornadas":[["21 13:36","21 17:29","21 18:29","21 23:00"]],"trab":504.1,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Entrada real noturna; supressão abaixo da tolerância. app/docs/LEIS.md:80; app/docs/CORTES.md:927"},
-{"n":154,"dia":"col522 2026-12-25","estado":"decidido","jornadas":[["25 12:55","25 17:29","25 18:29","25 23:28"]],"trab":573.3,"paga":0.0,"disputada":null,"mudou":false,"motivo":"Folga, uma jornada pelo separador; pausa dentro da tolerância. app/docs/PROMPTS.md:2852; app/docs/LEIS.md:80,113"},
-{"n":155,"dia":"col532 2026-09-26","estado":"decidido","jornadas":[["26 07:00","26 11:45"]],"trab":239.8,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Marco confirma saída; L-097 limita crédito diurno até 11:00, autorização [nao verificado]. app/docs/LEIS.md:117,121; app/docs/CORTES.md:927"},
-{"n":156,"dia":"col587 2026-08-23","estado":"cadastro","jornadas":[["23 08:57","23 13:05","23 13:58","23 17:18"]],"trab":448.1,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Marcos ausentes; separador reúne pernas anteriormente separadas. app/docs/LEIS.md:80,118; app/docs/PROMPTS.md:2852"},
-{"n":157,"dia":"col587 2026-09-06","estado":"cadastro","jornadas":[["06 08:59","06 13:01","06 13:57","06 17:20"]],"trab":446.1,"paga":0.0,"disputada":null,"mudou":true,"motivo":"Ambas pontas distantes; separador reúne pernas anteriormente separadas. app/docs/LEIS.md:80
-
-[truncado em 20000 de 25040 caracteres]
-
-_8131 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8132 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
