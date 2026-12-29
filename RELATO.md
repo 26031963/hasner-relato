@@ -27888,3 +27888,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:47 FOLGA-NO-RESOLVER-DIA: com o código certo, 195 testes novos verdes e 4 contratos da casa vermelhos (uma consulta a mais no calendário, uma leitura escrita como gravação e dois registros de teste); acertos pedidos ao Codex em construtor_2, a prova dos 25 defeitos recomeça sobre eles
 - 00:47 DESPACHO FOLGA-NO-RESOLVER-DIA: acertos dos contratos (construtor_2) -> Codex | prova e suíte -> pistas
 - 00:48 colhido GESTAO-DE-CAMPO-CELULAR pedido_1b/r.rc (00:48 rc=0): pedido da tela Postos escrito, 187 linhas de produto e 218 de teste previstas, zero pergunta de lei
+- 00:51 colhido CENTRAL-DE-ACAO-LISTA-F3 r_b2ac/r.rc (00:50 rc=0): 4 de 4 defeitos pegos em 3637528ba; a volta sai da fila porque abriria outra bateria na VM; falta juntar à árvore de hoje, com 10 conflitos, antes da suíte e da leitura

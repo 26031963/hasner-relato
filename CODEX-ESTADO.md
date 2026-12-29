@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 00:48** · publicado em **29/12/2026 00:47** (UTC-3)
+> Ultima resposta processada: **29/12/2026 00:54** · publicado em **29/12/2026 00:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 00:54 · sessao 361930624b40 · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
+
+RESUMO: verde | produto 15 linhas de 15, teste 60 de 60 | proximo: Code executar RED-CERTO e guardas | onde: app/chamados/services/disputa_emissao.py:796
+
+**Entrega na cópia, sem commit.** [nao verificado]
+
+- As duas portas passam pela mesma cerca e consultam `competencia_ja_paga`. `app/chamados/services/disputa_emissao.py:276,796,941`
+- A retenção identifica a competência paga na virada e preserva a cobrança pela ata. `app/chamados/services/pergunta_no_app.py:217`
+- R1 a R5 usam batidas gravadas pelo escritor de produção. `app/chamados/tests/test_guard_cross_meianoite.py:328`
+
+**Mutantes propostos para certificação**
+
+| Caso | Troca literal | Teste | [nao verificado]
+|---|---|---|
+| R1 | `_cf = _classificar_falta` → `from escala.servico_jornada import classificar_falta as _cf` | `test_hx_entradas_pendentes.py:20,22` |
+| R2 | Retorno de `_classificar_falta` → `return _cf_a8(colab, data_evento)` | `test_guard_cross_meianoite.py:348` |
+| R3 | Retorno de `competencia_ja_paga(...)` → `return True` | `test_guard_cross_meianoite.py:359` |
+| R4 | `return False` da ausência de vizinho → `pass` | `test_guard_cross_meianoite.py:361` |
+| R5 | Remover `not de.cobra_marcos_da_ata(ch) and` | `test_guard_cross_meianoite.py:366` |
+
+**Conferência:** sintaxe dos quatro arquivos e `git diff --check` verdes. R1 é coletado pela classe em `test_guard_cross_meianoite.py:29`.
+
+**[nao verificado]** Execução dos RED, mutantes, guardas, suíte e impacto em produção. A certificação cabe ao Code e ao opus verificador. [nao verificado]
 
 ## 29/12 00:48 · sessao e865c0d97aea · GESTAO-DE-CAMPO-CELULAR · leitura · origem=Code
 
@@ -1502,30 +1526,4 @@ RESUMO: vermelho | divergencias 2 | observacoes 5 | proximo: completar roteiro a
 
 **NAO VERIFICADO:** registro do aval novo no CORTES, identidade da árvore c28, dados completos dos casos e impacto efetivo da cura.
 
-## 28/12 21:25 · sessao 8288722b9889 · - · - · origem=Ronald (tmux)
-
-**Pessoa**
-
-- Cabeçalho, posto, escala, telefone, situação do aplicativo: `ficha_do_cabecalho`, leitura sob demanda, sem horas, propostas ou pendências (`app/colaboradores/services/ficha.py:267`).
-- Previsto, batidas reais, GPS, distância gravada e respostas: `dia_da_pessoa` (`app/chamados/services/resolver.py:356`).
-- Pergunta, resposta vigente e horário: `RespostaParaTela` (`app/chamados/services/apresentacao_resposta.py:8`).
-- Chegada ao aparelho e exibição: `anotar_para_o_admin`, exclusivamente para perguntas vivas aguardando resposta. A chegada significa inclusão na resposta do servidor ao aparelho (`app/chamados/services/pergunta_no_aparelho.py:59`, `app/chamados/models.py:5614`).
-- Trilha completa de envio e entrega de perguntas encerradas: sem leitor confirmado.
-- Calendário de 14 dias e mês: `contexto_calendario`, modos custom e mes, com status, rótulos, batidas, chamados vivos e navegação (`app/colaboradores/services/calendario.py:365`, `:818`, `:945`, `:1031`).
-- Casos do mês: `montar_chamados_fio` devolve chamados inclusive encerrados, e `dias_do_fato` dá sua data em lote. Perguntas encerradas completas ficam fora dessa leitura (`app/chamados/services/fio.py:576`, `:405`, `app/chamados/juizes.py:197`).
-- Histórico dos atos: `historico_do_chamado`, incluindo nascimento, followups, estado, resposta, validação e materialização (`app/chamados/services/historico.py:69`, `:147`).
-
-**Postos**
-
-- Equipe e turno efetivamente aberto: `equipes`, estima-se 5–6 consultas para 100 pessoas em lote (`app/colaboradores/services/gaveta_posto.py:28`, `app/ponto/turnos.py:2359`, `app/escala/alimentacao.py:107`).
-- Escala vigente: `equipe_com_escala`, estima-se 8–10 consultas, incluindo equipe (`app/colaboradores/services/gaveta_posto.py:39`, `app/escala/alimentacao.py:332`).
-- Semana: `semana` e `grade_do_posto`, 103 consultas para 100 pessoas antes de consultar explicações individuais de buracos (`app/colaboradores/services/gaveta_posto.py:53`, `app/escala/services/semana_do_posto.py:90`, `:126`, `:177`).
-- Dia/noite/folga: sem leitor dos três grupos e respectivos contadores já prontos. O painel fornece previsão e tipo de turno individual (`app/core/services/painel_op.py:199`).
-
-**Custo de Pessoa**
-
-- Calendário existente tem teto de 55 consultas, mais 20 por dia pendente quando habilitada a preparação de atos (`app/core/tests/test_selo_performance.py:260`, `:284`). Usar uma pessoa por abertura, sem preparação desses atos.
-- Leitura curta de status do dia pela D4 com carga única suporta toda a janela, estima-se 5–7 consultas de base, mais 5–6 quando precisa da natureza do dia, consultada uma vez por pessoa com carga compartilhada (`app/ponto/turnos.py:3318`, `:3154`, `app/ponto/status_dia.py:222`).
-- Tempo e SQL total da nova tela [nao verificado].
-
-_8168 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8169 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
