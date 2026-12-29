@@ -1,7 +1,32 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 11:55** · publicado em **29/12/2026 11:59** (UTC-3)
+> Ultima resposta processada: **29/12/2026 12:02** · publicado em **29/12/2026 12:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 12:02 · sessao 1929efb8853f · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
+
+Cura entregue  
+em `app/core/views_gestao_campo.py:88`. Uma única leitura de `proprios` alimenta o juiz e o conjunto de IDs visíveis.
+
+**Teto conferido pelo `git diff --numstat`**
+
+| Arquivo | Entram | Saem | Saldo |
+|---|---:|---:|---:|
+| Produto (`views_gestao_campo.py:88`) | 1 | 1 | 0 |
+| Teste (`test_gestao_campo.py:617`) | 1 | 1 | 0 | [nao verificado]
+
+**RED e mutantes**
+
+- R1 — Restaurar as duas consultas. Resultado esperado de 49 contra 48 (`test_gestao_campo.py:617`, anexo x_1). [nao verificado]
+- R2 — Remover `ids_visiveis` da chamada. Resultado esperado de falha no teste de sigilo (`test_gestao_campo.py:551`). [nao verificado] [nao verificado]
+
+LEI-AKITA: origem=app/core/views_gestao_campo.py:88, testemunha=app/chamados/juizes.py:197, RED=R1 e R2, quem-mais-le=0, juizes novos=0, padrao=Single Source of Truth
+
+Suíte, compilação e mutantes reservados à sessão conforme D-3. [nao verificado]
+
+## 29/12 12:02 · sessao a8014590e631 · ESCOPO-POR-BASE · construtor · origem=Code
+
+Não entreguei a implementação nesta volta. O diff, a contagem de linhas e os REDs estão [nao verificado].
 
 ## 29/12 11:55 · sessao 43eaf2064c03 · ESCOPO-POR-BASE · construtor · origem=Code
 
@@ -639,30 +664,4 @@ Censo concluído. São 10 campos FileField/ImageField, mais 3 campos de conteúd
 
 Cobertura oferece `foto_url`, mas o template atual renderiza somente nome, matrícula e posto (`app/ponto/views.py:3419`, `app/templates/core/painel_operacional.html:343-372`). Código nativo e renderização efetiva do Django admin [nao verificado].
 
-## 29/12 10:10 · sessao ba75f4bea82a · - · - · origem=Ronald (tmux)
-
-- Fatia 1. Preservar equivalência dos direitos e recorte por posto (`app/colaboradores/tests/test_contas_setores_catalogo.py:68-150`, `test_visibilidade_por_posto.py:26-51`), tetos de consultas por página (`app/core/tests/test_selo_performance.py:357-374,424-449,500-505`). O GET da página não mede as requisições das imagens.
-- Fatia 2. Testes de atestado e raiz (`app/ponto/tests/test_servir_documento.py:44-67`, `test_drawer_ausencia_no_molde.py:135-168`), anexo de chamado (`app/chamados/tests/test_chamado_interno_colab.py:526-560`), holerite assinado, titular e ciência (`app/holerite/tests/test_selo_link_temporario.py:63-141`, `test_selo_api_ciencia.py:80-101`), maço (`test_selo_verbos.py:154-170`), ZIP/CSV (`app/relatorios/tests/test_atestados_lote_tela.py:201-232`), lote e bytes (`test_selo_job_lote_espelho.py:213-238`), espelho mensal/livre (`app/relatorios/test_view_periodo.py:44-54`), TXT/PDF (`app/folha/tests/test_smoke_gestao_folha.py:1219`, `test_retrato_pdf.py:100,339`).
-- Fatia 3. Isolamento de mídia de teste (`app/core/tests/test_contract_media_isolado.py:15-20`), selo de certificados Caddy (`app/docs/CORTES.md:635`). Teste específico do leitor e entrega Caddy [nao verificado].
-- Transversais. Imports locais (`app/core/tests/test_contract_import_local_resolve.py:59-97`), inventário de sessão com `re_path` opaco (`test_rota_pede_sessao.py:65-68,255-268,308-355`), inventário de 75 identidades/76 rotas de retorno (`test_selo_volta_ao_contexto.py:641-661`).
-
-Teto não comprovado. A redução deve respeitar o aval (`CLAUDE.md:231-232,277-280`, `app/docs/LEIS.md:62`). As portas equivalentes são obrigatórias pelo x_1, cuja íntegra foi fornecida. Auditoria documental completa pertence a outra obra segundo x_2.
-
-perguntas de lei: 0. L-002, L-004, L-011, L-037 e L-038 têm resposta no contrato (`app/docs/LEIS.md:60,62,69,93-94`).
-
-A cópia por `git archive` é prevista em `.claude/skills/codex-e-agentes/SKILL.md:16-20`. Confirmação independente do hash [nao verificado].
-
-## 29/12 10:10 · sessao 3c91f12c60e6 · ESCOPO-POR-BASE · construtor · origem=Code
-
-**Diff não aplicado, conforme D-2.** A cópia permanece limpa. [nao verificado]
-
-A conferência encontrou um bloqueio concreto na unicidade de `nome_normalizado`.
-
-- **MARCADOR correto.** Preserva nulos e vazios e respeita `ligacao_conta_um_titular`. `bin/sombra_mascara_pessoal.py:22-26`, `app/colaboradores/migrations/0061_contas_e_setores.py:277-280`.
-- **Unicidade não garantida.** Executei apenas `texto()` com valores sintéticos. Tanto `login.exemplo.993573` quanto `login.exemplo.1288998` produzem `… ca583ac835`. A restrição UNIQUE recusaria essa colisão. `bin/sombra_regras_pessoais.py:29-33`, `app/colaboradores/migrations/0062_nome_reservado_conta.py:17`. Ocorrência em produção [nao verificado].
-- **Gatilhos compatíveis.** O da ligação dispara exclusivamente em atualização de `usuario_id`. `app/colaboradores/migrations/0061_contas_e_setores.py:146`.
-- **Cobertura das migrations.** As 11 colunas apontadas estão contempladas em x_2. A migration ponto 0083 não foi localizada nesta base. Sua cobertura fica [nao verificado].
-
-**R1 [nao verificado].** Checador e suíte reservados à sessão. O mutante proposto é retirar as entradas acrescentadas por x_2, restaurando as omissões do inventário. `bin/inventario_pessoal_dos_modelos.py:73-92`.
-
-_8396 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8398 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
