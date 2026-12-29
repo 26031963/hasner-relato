@@ -28920,3 +28920,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 16:13 coletor da amostra testado por 25 s às 16:10 (amostra_espera/teste2): separa rotina de quem atende; com 7 processos de rotina ligados ao banco, 0,68 em uso por segundo e nenhuma trava. É só um trecho, não é a medida
 - 16:13 Resolver, c47: junção, suíte, bateria, pouso em 3 elos e pedidos de leitura final prontos; bateria e pouso armados atrás dos portões
 - 16:13 Codex parado desde 16:07 pela bateria de selos da volta_msk1, deixada seguir porque a Resolver ainda espera a pista
+- 16:15 pista: o teste dos estáticos pedido às 15:53 foi cancelado (as duas pistas já respondem 1); r_arq3, volta_arq3 e verif_arq3 religados atrás da prova da próxima pessoa da Resolver, sem perder prova nenhuma
+- 16:15 colhido ESCOPO-POR-BASE volta_arq1c/r.rc (16:14 rc=0): 23.368 testes verdes na pista3, sem o vermelho dos estáticos; verif_arq1d larga quando a bateria soltar o Codex
