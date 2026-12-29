@@ -29113,3 +29113,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:14 colhido GESTAO-DE-CAMPO-CELULAR avisos_carga/r.rc (18:13 rc=0) se toda decisão de 28 dias passasse pela Resolver, a casa inteira teria até 5 pessoas atingidas em 95% das janelas de dez minutos, 12 em 99% e 66 na pior; por equipe não há número, porque em produção só há uma equipe cadastrada, com uma pessoa
 - 18:14 MEUDIA-B: limite da medida fixado antes dela: mediana até 2 s com 66 pessoas da mesma equipe avisadas ao mesmo tempo, o pior da casa inteira; 1, 5, 12 e a equipe toda saem no relatório
 - 18:16 MEUDIA-B-UMA-VOLTA-2912-1809: a conferência das 18:15 deu vermelha por dois pontos, o filtro que pegava também pedido comum do supervisor e a ordem da volta do meio; os dois corrigidos no pedido e reconferência largada
+- 18:18 colhido MEUDIA-B-UMA-VOLTA-2912-1809 r.rc (18:18 rc=0) conferência verde sem divergência; construtor do Meu dia (b) aberto às 18:18

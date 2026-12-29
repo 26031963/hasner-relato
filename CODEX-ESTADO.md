@@ -1,7 +1,45 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 18:15** · publicado em **29/12/2026 18:17** (UTC-3)
+> Ultima resposta processada: **29/12/2026 18:18** · publicado em **29/12/2026 18:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 18:18 · sessao 7f568a2440d5 · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 3 | proximo: registrar a conferencia e abrir o construtor | onde: CLAUDE.md:239 [nao verificado]
+
+**DIVERGENCIA**
+
+Nenhuma encontrada. A volta adicional está expressamente autorizada no anexo x_1_aval.txt:1.
+
+**CONFERENCIA DOS SETE ITENS**
+
+1. Conforme. D-2 limita a exceção ao chamado interno do titular. D-3 e D-4 preservam a fonte comum. CLAUDE.md:14-15; app/chamados/services/janela_colab.py:30-54.
+2. Conforme. A volta do meio antecede o verificador e a suíte inteira. CLAUDE.md:150-154. [nao verificado]
+3. Conforme. Cem pessoas, doze aberturas por mediana e limite de 2 s atendem ao corte. app/docs/CORTES.md:3535.
+4. Conforme. Suíte inteira antes da leitura final, seguida do pouso certificado. .claude/skills/cura-e-selos/SKILL.md:50-54; app/docs/LEIS.md:135.
+5. Conforme. A volta única e o retorno à versão anterior estão autorizados. Os demais portões permanecem obrigatórios. x_1_aval.txt:1; CLAUDE.md:175-177.
+6. Conforme. As demais obras seguem, respeitada a junção do leitor compartilhado. app/docs/CORTES.md:3537; CLAUDE.md:191.
+7. Conforme. Preserva sigilo, acesso, escritores e relógio. app/docs/CORTES.md:3533-3540,3576,3593.
+
+**OBSERVACAO**
+
+- D-2 deve distinguir aviso em estado de falha da falha registrada na auditoria, cuja proteção permanece pela D-6. app/chamados/services/lista_resolver_lavrada.py:348-354.
+- Executar os defeitos plantados uma única vez na cadeia final. app/docs/CORTES.md:955.
+- Permanecem as provas nas duas cascas e no aplicativo a 375 px, e o caminho para testar no AVISO. app/docs/CORTES.md:3539-3541.
+
+**NAO VERIFICADO**
+
+- A cópia ainda contém o protótipo. As assinaturas com `universo`, os testes novos e o corte anterior do titular não puderam ser conferidos. app/core/views_gestao_campo.py:13-19; app/chamados/services/resolver_lavrado.py:104.
+- Máximo simultâneo de 66 pessoas em 28 dias, resultados da nova medida e estado dos comboios. [nao verificado]
+
+**O QUE SEGURA O POUSO** [nao verificado]
+
+- Teto da volta, RED pelo motivo certo e defeitos plantados comprovados. x_1_aval.txt:1; CLAUDE.md:21-22.
+- Volta do meio verde e verificador independente sem bloqueio. CLAUDE.md:150-153. [nao verificado]
+- Acesso indevido, vazamento, gravação indevida, número errado ou página que cai. app/docs/CORTES.md:3536.
+- Mediana até 2 s para a versão nova ou retorno à anterior conforme o aval. app/docs/CORTES.md:3535; x_1_aval.txt:1.
+- Suíte certificada da árvore que sobe, leitura final, APROVA-DIFF e bateria verde. app/docs/CORTES.md:3539.
+- Merge e deploy no mesmo ato. app/docs/LEIS.md:135.
 
 ## 29/12 18:15 · sessao b2bd31811366 · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
 
@@ -1250,73 +1288,4 @@ A separação é de largada. Com 207 s, o badge iniciado no minuto 1 termina apr
 - Precedência da Resolver e do quinto comboio. (x_1_aval.txt:11)
 - Render recusado, diff seco estranho ao aval ou instalação sem check verde. (x_1_aval.txt:12; bin/crons.sh:18-40)
 
-## 29/12 17:01 · sessao 8aaf8fa4cc10 · PILHA-DA-BATIDA-RECALCULO-INLINE · leitura · origem=Code
-
-RESUMO: achado | curas 5 | proximo: medir as duas leituras do dia do fato e as consultas por disputa | onde: app/chamados/services/fila_por_causa.py:160,319
-
-Os 165 s de mediana e 207 s nas piores corridas vêm do anexo fornecido. A divisão desse tempo entre as passadas permanece [nao verificado].
-
-**1. O caminho, na ordem**
-
-- Uma execução global a cada cinco minutos, abrangendo todas as empresas do tenant, com `--apply`. O envelope mede a duração total. `app/config/crons.py:29,433,2050`; `bin/cron_run.sh:7-13`.
-- `montar_contexto_painel(so_placar=True)` monta o queryset sem filtros e executa sete contagens por status e urgência. `app/chamados/services/painel.py:200-226`.
-- `particionar_verbos` lê os vivos, os créditos das perguntas e classifica cada chamado uma vez. `app/chamados/services/painel.py:230`; `app/chamados/services/raiox.py:72-190`; `app/chamados/services/verbos.py:30-62`.
-- Mais doze contagens de resoluções humanas, validações e resoluções automáticas, nas janelas hoje, 48h, 72h e 7d. `app/chamados/services/painel.py:237-280`.
-- `placar_aceite` lê cobranças, registros de abertura e respostas dos últimos sete dias. `app/chamados/services/verbos.py:287-362`.
-- `particionar` carrega a fila de cobrança, determina o dia de cada chamado, busca vínculos e feriados em lote e lê a última lavra de fase. `app/chamados/services/fila_por_causa.py:159-184`.
-- Carrega batidas e células previstas desde o fato mais antigo menos 60 dias. Pareia uma vez por pessoa com batidas e escolhe uma gaveta por chamado. `app/chamados/services/fila_por_causa.py:60,186-211`.
-- A escolha da gaveta pode consultar a disputa e suas respostas individualmente por chamado. `app/chamados/services/fila_por_causa.py:214-227`; `app/chamados/services/fio.py:121-135`.
-- `toques` recebe a partição pronta, mas pergunta novamente o dia do fato. Agrupa por pessoa, pessoa/semana ou chamado. `app/chamados/services/fila_por_causa.py:295-337`.
-- `bloqueios_para_fechar` reaproveita partição e dias. Consulta uma competência corrente por empresa representada nas oito gavetas de fechamento. `app/chamados/services/fila_por_causa.py:342-385`.
-- `na_fila` repete a partição por verbo de todos os vivos e conta por pessoa e empresa. `app/chamados/services/na_fila.py:10-26`.
-- Grava uma única linha, `pk=1`, com o badge, o JSON dos números e o horário da lavra. `app/core/management/commands/lavrar_badge_navbar.py:91-96`.
-
-**2. O que se lê duas vezes**
-
-- `dias_do_fato`: exatamente os mesmos chamados, primeiro em `particionar`, depois em `toques`. O mapa já está em `p['dias']`. `app/chamados/services/fila_por_causa.py:160,211,319`.
-- Esse juiz pode carregar todo o histórico de batidas de uma pessoa, células e escalas, além de julgar tentativas individualmente. Repeti-lo pode custar muito mais que duas consultas. `app/chamados/juizes.py:179-258`; `app/ponto/turnos.py:3154-3250`.
-- `particionar_verbos`: duas vezes sobre os mesmos status vivos, globalmente. Mudam a ordenação do queryset e o instante de leitura. `app/chamados/services/painel.py:96-155,230`; `app/chamados/services/na_fila.py:16-19`.
-- `qs_na_fila`: usado nas contagens do painel e na montagem das gavetas. Mesmo universo de cobrança, sujeito ao relógio do silenciamento. `app/chamados/services/painel.py:189-226`; `app/chamados/services/fila_por_causa.py:159`.
-- A mesma disputa pode ser consultada e julgada para vários chamados. Cada busca individual chama um juiz que já aceita o lote inteiro. `app/chamados/services/fio.py:135,165-193`; `app/chamados/models.py:2094-2147`.
-- `placar_aceite` percorre duas vezes as cobranças de sete dias, uma por usuário e outra por colaborador. A carga pode ser compartilhada. `app/chamados/services/verbos.py:318-340`.
-- O pareamento histórico do dia do fato e o pareamento cru dos vizinhos usam alimentações diferentes. A equivalência entre eles não está demonstrada. `app/ponto/turnos.py:3231-3247`; `app/chamados/services/fila_por_causa.py:186-201`.
-
-**3. Quem lê cada número gravado**
-
-| Campo | Leitor encontrado |
-|---|---|
-| `badge_chamados` | Navbar e painel de chamados. `app/core/context_processors.py:84`; `app/templates/base.html:173`; `app/templates/chamados/painel_gestao.html:214` |
-| `badge_registrados` | Tooltip da navbar e painel. `app/core/context_processors.py:141`; `app/templates/base.html:172`; `app/templates/chamados/painel_gestao.html:216` |
-| `verbos_contagens` | Pílulas Validar, Cobrar, Decidir e Arquivados, atualizadas por JS. `app/templates/chamados/painel_gestao.html:335-338` |
-| `equipe_janelas`, `resolvidos_auto` | Quadro de desempenho. Das resoluções automáticas, usa hoje e 7d. `app/templates/chamados/painel_gestao.html:339-341` |
-| `aceite` | Lente de cobranças, seis números. `app/templates/chamados/painel_gestao.html:343-349` |
-| `na_fila`, `na_fila_por_empresa` | Inteligência, contador de chamados abertos. `app/inteligencia/views.py:119-121`; `app/templates/inteligencia/index.html:97` |
-| `lavrado_em` | Idade no tooltip e auditoria de cron parado. `app/core/context_processors.py:123-124`; `app/chamados/management/commands/auditar_invariantes_chamados.py:1279-1283` |
-
-- Sem leitor específico encontrado na aplicação: `badge_admin`, `badge_toques`, `badge_solicitacoes`, `badge_soma_dos_verbos`, `bloqueios_para_fechar_hoje`, `bloqueios_por_empresa`. Há testes que exigem parte desses campos. `app/core/management/commands/lavrar_badge_navbar.py:66-78`; `app/core/tests/test_badge_navbar_consome_particao.py:45-46`.
-- Também sem consumo encontrado pelo JS: `registros_n`, `cobranca`, `arquivados`, contagens de atrasados/urgentes dos verbos e histórico. `app/chamados/services/painel.py:291-299`; `app/templates/chamados/painel_gestao.html:334-349`.
-- O pré-fechamento calcula seus próprios bloqueios pela função existente. `app/folha/management/commands/pre_fechamento.py:42-46`.
-- O endpoint de placar publica o JSON inteiro. Consumidores externos à cópia permanecem [nao verificado]. `app/chamados/views.py:968-987`.
-
-**4. Curas mantendo todos os números**
-
-Ordem provisória por ganho provável, ainda [nao verificado]. Tamanhos estimados de produto.
-
-1. **20–35 linhas.** Buscar disputas em lote pelo juiz existente, carregar perguntas e decisões juntas e reaproveitar o julgamento por disputa. Risco médio, sobretudo a tranca e a precedência da disputa eleita. `app/chamados/services/fio.py:165-193`; `app/chamados/models.py:2094-2147`.
-2. **3–5 linhas.** `toques` consome `p['dias']`, como os bloqueios já fazem. Conserva a resposta do mesmo juiz para o mesmo chamado. Risco baixo. `app/chamados/services/fila_por_causa.py:319,364-367`.
-3. **8–15 linhas.** Entregar o mapa de verbos produzido pelo painel a `na_fila`. Conservar o agrupamento existente por pessoa e empresa. Risco baixo, desde que o instante e o universo sejam compartilhados. `app/chamados/services/painel.py:230`; `app/chamados/services/na_fila.py:19-26`.
-4. **2–5 linhas.** Carregar a célula junto do chamado e dispensar followups na partição por causa. Evita consultas individuais do dia forte e materialização desnecessária. Risco baixo. `app/chamados/juizes.py:105`; `app/chamados/services/painel.py:98-100`; `app/chamados/services/fila_por_causa.py:159-211`.
-5. **4–8 linhas.** Pular as contagens de resolvidos, fechados, cancelados e emergências quando `so_placar=True`. Nenhuma delas entra no retorno desse ramo. Risco baixo. `app/chamados/services/painel.py:217-226,291-299`.
-
-**Decisão adicional:** retirar os números sem leitor permitiria dispensar toda a partição por causa nesta rotina. O número de registrados já corresponde à fila de cobrança calculada pelo painel. Exigiria novo aval, pois altera campos gravados e contratos existentes. `app/core/context_processors.py:147-150`; `app/core/tests/test_badge_navbar_consome_particao.py:45-46`.
-
-**5. O que a sessão precisa cronometrar**
-
-- Painel, separando créditos das perguntas, partição por verbo, contagens e aceite. `app/chamados/services/painel.py:200-299`.
-- Partição por causa, separando dia do fato, vínculos/feriados, batidas/pareamento e disputa/respostas. `app/chamados/services/fila_por_causa.py:159-227`.
-- Toques, sobretudo o segundo `dias_do_fato`, bloqueios, `na_fila` e gravação. `app/core/management/commands/lavrar_badge_navbar.py:64-93`.
-- Em cada trecho, tempo total, tempo de SQL, quantidade de consultas e pessoas/chamados/disputas distintos. Distribuição atual e ganho em segundos [nao verificado].
-
-A menor cura demonstrável pelo código é reaproveitar `p['dias']`. A de maior ganho efetivo fica para a medida. `app/chamados/services/fila_por_causa.py:211,319,364`.
-
-_8485 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8486 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
