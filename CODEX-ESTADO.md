@@ -1,7 +1,83 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 04:22** · publicado em **29/12/2026 04:23** (UTC-3)
+> Ultima resposta processada: **29/12/2026 04:25** · publicado em **29/12/2026 04:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 04:25 · sessao b497b379e5ab · ESMERIL-V2 · leitura · origem=Code
+
+RESUMO: achado | altas 14, médias 8, baixas 1, fora do teto 0 | proximo: eixo 7, logs e observabilidade | onde: app/chamados/migrations/0051_decisao_pergunta.py:41
+
+## Achados — eixo 6, migrations
+
+As gravidades consideram as consequências demonstráveis pelo código quando as migrations são aplicadas ou revertidas. A ocorrência efetiva em produção permanece [nao verificado]. [nao verificado]
+
+| Nº | Gravidade | Arquivo:linha | O que é | O que se ganha | Dona |
+|---:|---|---|---|---|---|
+| 1 | Alta | `app/chamados/migrations/0051_decisao_pergunta.py:41` | Renomeia tabela e colunas enquanto ainda existem workers antigos. O selo `bin/tests/test_deploy_portoes_antes_do_migrate.sh:9` registra essa classe de falha e protege a ordem dos portões. | Publicação em duas subidas, preservando a compatibilidade entre versões. | **FIO-E0-V4-E1-ENTRADAS** (`app/docs/BACKLOG.md:2604`). Proteção operacional em **BUG-DEPLOY-PORTAO-ANTES-DO-MIGRATE** (`:2606`). |
+| 2 | Alta | `app/ponto/migrations/0038_batida_is_intervalo.py:13` | Coluna obrigatória com default exclusivamente Python pode impedir a inserção pelo worker antigo. Mesmo padrão em `app/escala/migrations/0038_celuladia_dna_anterior_celuladia_regeneracoes_and_more.py:18`, `app/chamados/migrations/0060_perguntadisputa_origem_marco.py:10` e `app/core/migrations/0012_tokenacessoweb_cliente.py:13`. A casa já prova e cura essa classe em `app/chamados/tests/test_f2_db_default_das_colunas_novas.py:18`. | Continuidade das gravações de batida, célula, pergunta e credencial durante o deploy. | **ATELA-PERGUNTA-PROPRIA-SEM-PAR** (`app/docs/BACKLOG.md:2320`) para a origem da 0060. Residual transversal sem dona. |
+| 3 | Alta | `app/colaboradores/migrations/0012_matricula_hasner.py:13` | Remove a matrícula anteriormente obrigatória e única (`0001_initial.py:69`) sem transportar seu conteúdo para os novos campos. Proteção de migração desse dado [nao verificado]. | Preservar a identificação histórica. | sem dona |
+| 4 | Alta | `app/ponto/migrations/0004_alter_justificativa_options_and_more.py:20` | Elimina aprovação, data e minutos antigos e cria data de turno fixa e estado pendente; a 0007 também elimina o horário de saída informado (`app/ponto/migrations/0007_batida_aprovada_em_justificativa_saida_informada_and_more.py:73`). Preservação dos valores anteriores [nao verificado]. | Preservar justificativas, decisões e horários históricos. | sem dona |
+| 5 | Alta | `app/escala/migrations/0013_alter_tipoescalabloco_options_and_more.py:22` | Descarta `dia_semana` e atribui `dia_ciclo=1` aos registros existentes, sem converter a programação anterior. Proteção da conversão [nao verificado]. | Manter a distribuição original dos dias de trabalho. | sem dona |
+| 6 | Alta | `app/ponto/migrations/0009_offline_campos_batida.py:13` | Renomeia `Ausencia.aprovado_em`, quebrando consultas do modelo antigo durante a janela do deploy. A remoção de `Feriado.recorrente` tem risco equivalente (`app/core/migrations/0013_remove_feriado_recorrente_feriado_fonte.py:49`). L-083 disciplina o deploy (`app/docs/LEIS.md:112`). | Preservar as consultas em andamento durante mudanças de schema. | sem dona |
+| 7 | Alta | `app/ponto/migrations/0067_diapago.py:49` | A unicidade permite múltiplos ajustes com data nula, embora o leitor some essas linhas (`app/ponto/services/dia_pago.py:632`). O vigia acusa duplicatas, mas elas são aceitas pelo banco (`app/ponto/tests/test_o208_contador_do_recalculo.py:253`). | Impedir duplicação de valores e saldo na apuração. | **O-DIA-PAGO** (`app/docs/BACKLOG.md:1303`), fechada. Contador em **O196** (`:1669`). |
+| 8 | Alta | `app/folha/models.py:70` | A unicidade de rubrica por evento e empresa admite duplicatas globais porque empresa pode ser nula. A exportação resolve o mapa por dicionário (`app/folha/export.py:1156`). O selo de precedência (`app/folha/tests/test_r1_caracterizacao_rubricas_map.py:25`) cobre outro recorte. | Garantir uma rubrica global inequívoca por evento financeiro. | sem dona |
+| 9 | Alta | `app/folha/migrations/0008_folga_trabalhada_rubrica_200.py:10` | A reversa transforma indiscriminadamente rubricas globais 200 em 150, inclusive as que já eram 200. O teste `app/ponto/tests/test_classe3_folga_100.py:73` cobre a ida. | Restaurar exatamente o cadastro financeiro anterior. | sem dona |
+| 10 | Alta | `app/folha/migrations/0009_evento_he100_rubrica_200.py:13` | A reversa pode excluir rubrica global preexistente que a ida apenas encontrou. O selo `app/folha/tests/test_he100_rubrica.py:32` cobre a configuração resultante. | Preservar rubricas que precederam a migration ou receberam configuração posterior. | sem dona |
+| 11 | Alta | `app/ponto/migrations/0052_seed_tipoausencia.py:33` | A ida usa `get_or_create`, mas a reversa apaga os tipos por código, inclusive registros preexistentes ou posteriormente editados. Ausências guardam o código (`app/ponto/models.py:748`). | Preservar o catálogo associado às ausências históricas. | **ABONO-LE-O-CATALOGO** (`app/docs/BACKLOG.md:2357`). |
+| 12 | Alta | `app/ponto/migrations/0066_semente_motivos_retratacao.py:23` | A reversa apaga motivos por nome, inclusive os preexistentes e utilizados. A trilha guarda referências em JSON (`app/ponto/services/retratar_humano.py:187`). O selo `app/ponto/tests/test_porta_retratar_batida.py:244` protege a inativação. | Preservar a procedência dos motivos de retratação. | **O6** (`app/docs/BACKLOG.md:1457`). |
+| 13 | Alta | `app/core/models.py:274` | A unicidade de `ParametroSistema` aceita duas linhas globais da mesma chave; o leitor da chave financeira `regua_cct_ativa` seleciona a primeira (`app/core/regua_cct.py:496`). O selo `app/ponto/tests/test_prorrogacao_pos5h_por_cadastro.py:142` verifica o comportamento da chave. | Impedir configuração financeira contraditória no banco. | sem dona |
+| 14 | Alta | `app/ponto/migrations/0029_batida_batida_timestamp_idx.py:13` | Cria índice sem `CONCURRENTLY`, bloqueando escritas durante a construção. Mesmo padrão em `app/chamados/migrations/0007_indexes.py:8` e `0009_chamadocolaborador_chamados_status_idx_and_more.py:13`. O selo de deploy verifica portões, sem medir duração do DDL (`bin/tests/test_deploy_portoes_antes_do_migrate.sh:47`). | Evitar indisponibilidade de gravações durante a indexação. | sem dona |
+| 15 | Média | `app/ponto/migrations/0062_fim_dos_17_tipos.py:58` | A reversa força `bloqueia_ponto=False` na maternidade, embora a semente anterior já estabelecesse `True` (`app/ponto/migrations/0052_seed_tipoausencia.py:21`). O selo `app/ponto/tests/test_fim_separado.py:76` cobre as datas. | Recuperar o estado anterior em uma reversão de cliente novo. | sem dona |
+| 16 | Média | `app/ponto/migrations/0082_semente_desconta_parcial.py:21` | Atualiza a configuração de desconto parcial com reversa vazia. O teste `app/ponto/tests/test_abono_le_catalogo.py:140` cobre seletividade e idempotência da ida. | Restaurar a configuração anterior em caso de recuo. | **ABONO-LE-O-CATALOGO** (`app/docs/BACKLOG.md:2357`). |
+| 17 | Média | `app/chamados/migrations/0024_rebaixar_urgencia_resolvidos_regressao.py:14` | A reversa também desfaz rebaixamentos realizados pela 0023. O selo `app/chamados/tests/test_s123_urgencia.py:21` cobre transições de urgência. | Reverter uma migration sem desfazer a anterior. | sem dona |
+| 18 | Média | `app/colaboradores/migrations/0037_acoes_folha_ferias_comunicados.py:29` | A reversa conserva permissões adicionais concedidas pela ida. Problema equivalente em `0035_catalogo_acoes_rbac_2.py:33`. O selo `app/colaboradores/tests/test_setor_semeia_acoes.py:16` cobre a semeadura e personalização dos setores. | Restabelecer as permissões anteriores corretamente. | sem dona |
+| 19 | Média | `app/holerite/migrations/0008_alter_holerite_unique_together_and_more.py:16` | As reversões da 0003 e 0008 restauram unicidades incompatíveis com holerites complementares e versionados; a 0005 volta a exigir publicação para lotes que podem estar pendentes. Selos `app/holerite/tests/test_selo_verbos.py:213` e `test_selo_job_lote.py:63`. | Permitir recuo da aplicação preservando versões e trabalhos pendentes. | sem dona |
+| 20 | Média | `app/relatorios/migrations/0003_registro_pdf_livre.py:8` | Reversões da 0003 e 0004 restauram obrigatoriedade de hash e autor, contrariando os fluxos que admitem ausência desses dados (`app/relatorios/services.py:112`, `app/folha/tests/test_rescisao.py:594`). | Preservar PDFs e registros de auditoria na volta. | **O58** (`app/docs/BACKLOG.md:1541`). |
+| 21 | Média | `app/inteligencia/migrations/0003_alter_scorecolaborador_options_and_more.py:19` | A reversa restaura relação OneToOne, incompatível com várias competências por colaborador. O selo `app/inteligencia/tests/test_scores_competencia.py:100` protege a evolução mensal. | Recup​​erar a versão anterior da aplicação preservando o histórico de scores. | sem dona |
+| 22 | Média | `app/core/migrations/0004_alter_logauditoria_acao.py:16` | A reversa reduz `acao` de 64 para 20 caracteres, embora existam escritores de verbos maiores (`app/chamados/services/acoes_disputa.py:260`) e testes que os esperam (`app/chamados/tests/test_ui2_abrir_para_colaborador.py:66`). | Evitar incompatibilidade da reversão com a trilha acumulada. | sem dona |
+| 23 | Baixa | `app/colaboradores/migrations/0025_onboarding_db_defaults.py:11` | Dois `RunSQL` estabelecem defaults persistentes sem atualizar o estado declarado pelo Django (`app/colaboradores/models.py:369`). Selo específico de equivalência do schema [nao verificado]. | Alinhar o estado declarado ao schema efetivo. | sem dona |
+
+### Janela do deploy [nao verificado]
+
+A migration precede o HUP, e os workers antigos terminam as requisições em andamento (`bin/deploy.sh:295`, `:304`, `:339`). Para os achados 1, 2 e 6, a sequência segura em duas subidas é:
+
+1. Expandir o schema com campos anuláveis ou defaults persistentes, preservar campos antigos e publicar código compatível com ambas as representações.
+2. Após a drenagem dos workers anteriores e a conferência dos dados transportados, impor as restrições definitivas e retirar a representação antiga.
+
+A casa já possui o padrão Expand-Contract, L-127 (`app/docs/LEIS.md:150`), e um exemplo de compatibilidade por `db_default` (`app/ponto/migrations/0064_fechamento_horas_folga_trabalhada.py:17`).
+
+### Tamanho das tabelas
+
+Há referências históricas no código, úteis para avaliar o risco de DDL:
+
+| Tabela | Referência histórica |
+|---|---|
+| `Batida` | 25.867 batidas vivas em 30 dias (`app/ponto/management/commands/marcar_foto_ausente_retro.py:20`). |
+| `CelulaDia` | 123.482 linhas (`app/escala/alimentacao.py:134`). |
+| `LogAuditoria` | Aproximadamente 450 mil linhas por mês (`app/core/migrations/0015_logauditoria_ator.py:5`). |
+| `ChamadoColaborador` | Aproximadamente 2 mil chamados materializados pelo painel (`app/chamados/services/painel.py:462`). Cardinalidade total [nao verificado]. |
+
+Volume no instante de cada migration, tamanho atual e duração dos bloqueios [nao verificado].
+
+## PARA ADR
+
+- **Restrição `NOT VALID` em vínculos.** Preserva o passado congelado enquanto protege novas escritas, decisão respaldada pela L-021 (`app/escala/migrations/0041_ec_vigencia_not_valid.py:3`, `app/docs/LEIS.md:72`). 
+- **Tabela de competências pagas preservada no rollback.** Escolha explícita para manter histórico financeiro, com teste de ida e volta (`app/folha/migrations/0014_competenciapagaforadosistema.py:45`, `app/folha/tests/test_competencia_ja_paga.py:491`).
+- **Reconstrução de prazos em reversões.** As migrations A4 remontam estados e relógios mediante regras declaradas e trilha (`app/ponto/migrations/0057_a4_backfill_pendente.py:45`, `0058_a4_relogio_recomeca.py:43`, `0059_a4_d0_no_primeiro_dia_do_cron.py:37`). Convém explicitar no ADR a semântica dessa reversão.
+- **Campos aposentados de `PerfilApuracao`.** A preservação física do dado é deliberada e selada (`app/ponto/models.py:1012`, `app/ponto/tests/test_perfil_apuracao_lapide.py:1`).
+- **Reversa vazia de backfill em coluna recém-criada.** A coluna será eliminada na própria reversão estrutural (`app/holerite/migrations/0005_loteholerite_concluido_em_loteholerite_erro_and_more.py:14`).
+- **Dependências Python preservadas para migrations antigas.** Validadores e classes de campos personalizados precisam permanecer importáveis para permitir instalações novas (`app/colaboradores/migrations/0004_colaborador_data_demissao_alter_colaborador_cpf_and_more.py:25`, `0032_alter_contabancaria_agencia_and_more.py:17`).
+
+## NÃO LIDO
+
+- **Cobertura das migrations:** 324 arquivos numerados abertos, em 14 apps. A leitura integral sofreu truncamento nas janelas de `escala` 0015 e 0027; `ponto` 0013, 0060, 0061, 0064 e 0065; `chamados` 0050; `colaboradores` 0010, 0011 e 0032. Integralidade desses 11 arquivos [nao verificado].
+- **Models:** declarações e classes críticas examinadas. Métodos e helpers restantes de `ponto`, `escala`, `chamados` e `colaboradores` tiveram cobertura parcial [nao verificado].
+- **Grafo de migrations:** a varredura das dependências literais encontrou uma folha por app, sem numeração repetida ou ciclo entre as migrations do projeto. Validação pelo carregador real do Django [nao verificado].
+- **Multi-cliente:** a divisão entre apps compartilhados e de tenant está em `app/config/settings/saas.py:22` e `:34`. Execução completa em schema recém-criado, isolamento efetivo dos dados e eventuais falhas de migração [nao verificado].
+- **Campos e tabelas mortos:** censo semântico exaustivo de leitores e escritores, inclusive acessos dinâmicos [nao verificado].
+- **Banco efetivo:** migrations aplicadas, divergência física de schema, perdas históricas, duplicatas presentes e impacto em colaboradores ou minutos [nao verificado]. [nao verificado]
+
+Leitura encerrada no escopo do item (2) do aval registrado em `app/docs/CORTES.md:3662`. Nenhum arquivo alterado.
 
 ## 29/12 04:22 · sessao 73de1d2194e0 · - · - · origem=Ronald (tmux)
 
@@ -852,47 +928,4 @@ Diff entregue na cópia, sem commit. [nao verificado]
 - Smoke de navegador nas duas cascas, em página e drawer, já tem modelo. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:32,581,723-786`
 - PDF, aplicativo e espelho do colaborador usam portas distintas do calendário administrativo. `app/relatorios/pdf_espelho.py:176-180`, `app/api/views.py:1332-1346`, `app/ponto/views.py:116-128,213-214`.
 
-## 29/12 04:05 · sessao 8759e13ff977 · DATA-DIGITADA · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 6 | commit 74c53ed265b4fa98f51348907295a22cf7d80bc6 | proximo: proteger a data digitada na navegação entre meses | onde: app/templates/colaboradores/partials/_fase_12x36.html:23-24
-
-**BLOQUEIO 1 — Ainda é possível gravar a data anterior à digitada.**
-
-- Reprodução pela porta do vínculo: projetar 15/12/2026, digitar 16/12/2026, apertar Enter, reter essa resposta e clicar em avançar mês.
-- A seta envia 15/12, embutido no HTML anterior. O `hx-sync` cancela o pedido de 16/12. `app/templates/colaboradores/partials/_fase_12x36.html:3,23-24`
-- O novo pedido registra 16/12 como valor do campo na saída. A resposta com 15/12 passa pela guarda, que compara somente o valor do campo antes e depois do pedido. `app/templates/colaboradores/partials/_fase_12x36.html:63-76`
-- O servidor projeta 15/12 como início e âncora. Após a troca, Salvar autoriza essa data e a porta a grava. `app/colaboradores/views_fase.py:86-100`, `app/templates/colaboradores/partials/_fase_12x36.html:93-94`, `app/colaboradores/services/vinculo.py:328-330`
-- Teste que falharia: acrescentar essa sequência ao modo `atrasada`, exigindo 16/12 no campo, POST, vigência, âncora e histórico. `app/colaboradores/tests/test_smoke_data_digitada.py:65-72,115-119`. Reprodução executada [nao verificado].
-
-**Conferência**
-
-0. O cenário literal de x_7 foi corrigido. A resposta atrasada é descartada, a intenção anterior é limpa e Salvar solicita a projeção da nova data. A cobertura exige a gravação de 16/12. `app/templates/colaboradores/partials/_fase_12x36.html:69-97`, `app/colaboradores/tests/test_smoke_data_digitada.py:65-72,115-119`
-
-   Ainda pode haver divergência temporária entre rádio selecionado, início e âncora da projeção anterior após um descarte. A rotina preserva o bloco existente sem reconciliar o rádio. `app/templates/colaboradores/partials/_fase_12x36.html:34-44,73-78`
-
-   Exigir completar a data mesmo com outra opção selecionada é compatível com o corte de data incompleta. `app/templates/colaboradores/partials/_fase_12x36.html:91-92`
-
-1. **Origem:** teclado, Tab, Enter e Salvar estão cobertos nas duas cascas, com conferência do POST e da trilha. `app/colaboradores/tests/test_smoke_data_digitada.py:64-83,91-119`
-
-2. **Datas incompletas e apagadas:** mensagem e ausência de POST conferidas pelo teste. 31/02, ano curto e colagem [nao verificado]. `app/colaboradores/tests/test_smoke_data_digitada.py:60-63`
-
-3. **Calendário e projeção:** seleção por `change` testada; escolha nativa seguida de gravação [nao verificado]. A função de cálculo permanece a mesma no diff fornecido. `app/colaboradores/tests/test_smoke_data_digitada.py:56-59`, `app/colaboradores/views_fase.py:109-110`
-
-4. **Pedidos:** Histórico confere a sequência exata. Resolver preserva o formulário e impede consultas concorrentes. A repetição de Enter após abortar ganhou cobertura, fechando F5 de x_7. `app/colaboradores/tests/test_smoke_data_digitada.py:67,111`, `app/templates/chamados/partials/_js_resolver.html:79-99,229-240`
-
-5. **Atividades:** o teste exige uma única busca com 15/12 e confirma a data após recarga, nas duas cascas. Os 13 modos regulares e as três variantes de atraso estão presentes. Comparação integral com o teste anterior [nao verificado]. `app/colaboradores/tests/test_smoke_data_digitada.py:36-39,92,105-107`
-
-6. **Parte 2:** Dia a dia permanece com o gatilho imediato que substitui a seção ou a gaveta. `app/templates/core/partials/_painel_campo_dia.html:8-9`, `app/templates/core/partials/_supervisores_script.html:736-756`
-
-**FILA — sem bloquear**
-
-- F1 — Construtor da parte 2. Corrigir Dia a dia e cobrir teclado real. `app/templates/core/partials/_painel_campo_dia.html:8-9`
-- F2 — Construtor. Cobrir calendário nativo seguido de Salvar. `app/colaboradores/tests/test_smoke_data_digitada.py:56-59`
-- F3 — Construtor. Cobrir 31/02, ano curto e colagem. `app/templates/core/_data_digitada.html:1-7`
-- F4 — Construtor. Conferir dupla busca no clique direto em Buscar e contagem exata dos pedidos do Resolver. `app/templates/core/config/_contas_setores_atividades.html:10-12`, `app/colaboradores/tests/test_smoke_data_digitada.py:45-49`
-- F5 — Construtor. Reconciliar a opção selecionada após descarte da projeção. `app/templates/colaboradores/partials/_fase_12x36.html:73-78`
-- F6 — Responsável pela obra. Pedir o print da tela com início e fim. Identidade da tela [nao verificado].
-
-Pista verde conforme relato fornecido, com o último mutante ainda em execução. Resultado independente, suíte inteira e produção [nao verificado]. [nao verificado]
-
-_8287 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8288 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -19875,6 +19875,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 04:26:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2519f80c93 (434 car., na trilha privada)
+
 **29/12 04:24:02 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:4a97be323a (429 car., na trilha privada)
 
 **29/12 03:51:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e2ccb6cef0 (414 car., na trilha privada)
@@ -28159,3 +28161,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:21 colhido ESMERIL-V2 eixo_4_front/r.rc (04:17 rc=0): 25 achados, 11 altas; sete já têm dona no BACKLOG; o eixo 6 abriu sozinho
 - 04:21 DESPACHO GESTAO-DE-CAMPO-CELULAR: tela Meu dia -> Codex construtor | defeitos e vizinhos -> pistas | medida com 100 pessoas -> sombra, antes do pouso
 - 04:23 colhido CRON-NAO-CABE-SOMBRA-155-MIN tempo_2912/r.rc (04:21 rc=0): 709 s na 12/2026 e 834 s na 01/2027; na 01/2027 a conferência saiu vermelha, 1 pessoa com cartão diferente do TXT na cópia de ensaio, e o ensaio das 02:15 tinha saído verde; medindo quem é, em produção e na cópia, só lendo (tempo_2912/cartao.sh)
+- 04:26 colhido ESMERIL-V2 eixo_6_migrations/r.rc (04:25 rc=0): lido; o eixo 7, logs, abriu sozinho
+- 04:26 colhido CRON-NAO-CABE-SOMBRA-155-MIN tempo_2912/cartao.rc (04:26 rc=0): produção tem 0 divergência na 01/2027 entre 256 pessoas; na cópia de ensaio sobra o col1101, 17,41 contra 16,90 horas noturnas, a meia hora de entrada antes do horário que a parte (1) da DIA passou a contar às 02:48: a cópia foi tirada antes disso e não foi recalculada. Sem ação
