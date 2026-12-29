@@ -1,3 +1,5 @@
+AVISO: CLEAR devido desde 10:13
+
 RESPONDIDA por clear_auto (09:51 29/12; o /clear veio colado no texto do aval e não limpou, a sessão segue com o mesmo contexto): PAREI: ! CLEAR | espera Ronald -- (09:49 29/12) PRONTO PARA CLEAR: nenhuma leitura final viva. Seguem sozinhos, com rc em arquivo: bateria e pouso do c36d, suítes volta_c39e e volta_c40, bateria e pouso do c39e, e o que larga atrás da bateria. Retomada em logs/ESCOPO-POR-BASE/RETOMADA-2912.md
 
 RESPONDIDA por clear_auto (08:21 29/12; o /clear chegou no meio do turno e não limpou, a sessão segue com o mesmo contexto): PAREI: ! CLEAR | espera Ronald
@@ -13,8 +15,6 @@ RESPONDIDA por REARMA B3 ESCOPO-POR-BASE (29/12 09:47:36 por ronald, trilha logs
    python3 bin/disjuntor.py --rearma-b3 ESCOPO-POR-BASE "sobe so com as leituras novas do miolo e da tela aprovadas"
 
 PAREI: ! ESCOPO-POR-BASE B3 | espera Ronald, só esta obra -- (10:09 29/12) a senha das contas e o miolo, peças 2 e 3 do segundo comboio, estão aprovados na leitura final (laudo_c39d_senha e laudo_c39f_miolo). O disjuntor parou a obra de novo às 09:57, quando a leitura anterior achou colunas fora do inventário de dado pessoal, já curadas. A liberação automática vale para uma árvore só, e aqui são duas. Sem o rearme, sobe só o TXT da rescisão, e as outras sete peças esperam. No terminal, o mesmo comando do rearme das 09:47 para ESCOPO-POR-BASE
-
-AVISO: CLEAR devido desde 09:30
 
 RESPONDIDA por ESMERIL-NA-RUA-2912-0745 (07:42 29/12, corte Ronald, opção (A), sobe como está): PAREI: ! FOLGA-NO-RESOLVER-DIA o Desfazer do botão de folga | espera Ronald, só esta obra; o comboio das 09:20 segue com as outras cinco peças -- (07:24 29/12) o botão está pronto e provado, mas a única volta já foi usada e a releitura achou dois buracos no Desfazer. (1) Mês que o admin trancou sem TXT gerado e com a conta da pessoa ainda aberta: o Desfazer passa e grava a falta de volta. Hoje isso existe em 9 meses de empresa, todos de 04 a 08/2026; de setembro em diante, nenhum. Dos 22 dias com abono dado à mão, nenhum cai num desses meses. (2) Alguém aprova o mês no mesmo segundo em que outro desfaz: hoje todo cancelamento de ausência já tem essa mesma brecha.
    (A) recomendo: sobe como está no comboio seguinte e os dois pontos vão para a lista, porque o botão não piora o que já existe no ar e nenhum caso existe hoje. (B) mais uma volta, só para o Desfazer recusar mês trancado: até 10 linhas de produto e 20 de teste. (C) sobe sem o Desfazer, que volta depois. Prova: logs/FOLGA-NO-RESOLVER-DIA/laco_1/r.md e x_5_medida_em_producao.txt
@@ -28519,3 +28519,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:20 ESCOPO-POR-BASE: a volta 2, a última da conta de campo, virou o commit be4219f04 sobre a cadeia nova (433 de 450 linhas de produto, 550 de 550 de teste). A sessão de conta de campo se recusa onde o Django recupera o usuário, na mesma consulta. Ruff, mypy, contratos, diagrama, migrations e inventário verdes; a prova com 65 defeitos corre na pista
 - 10:20 DESPACHO ESCOPO-POR-BASE leitura da volta 2 da conta de campo -> Codex
 - 10:22 colhido CENTRAL-DE-ACAO-LISTA-F4 tempo_no_ar/r.rc (10:21 rc=1): em produção, 72 cliques sem decisão nova, de 1,7 a 4,7 s com duas medidas minhas ao mesmo tempo; nenhuma decisão real no intervalo, então o número de depois da decisão ainda não existe. Trocada por um vigia que só abre a tela quando há decisão
+- 10:23 colhido CENTRAL-DE-ACAO-LISTA-F4 tempo_no_ar/r.rc (10:23 rc=9): era o vigia longo que eu mesmo encerrei; o curto segue, sai antes da bateria
