@@ -28047,3 +28047,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:10 superado ESCOPO-POR-BASE r_c32/r.rc (03:09 rc=1): os testes de cliente novo só rodam com a configuração de vários clientes, que a pista não tem; voltam na VM, e as três curas voltam à pista sem eles
 - 03:10 colhido TXT-RESCISAO-DOMINIO r_v6/r.rc (03:09 rc=0): cura verde e os defeitos pegos; falta juntar numa árvore sem a falta com abono e a releitura
 - 03:10 DESPACHO ESCALA-BOTAO-ADMIN (03:08): conferência do corte ESCALA-BOTAO-ADMIN-2912-0305 -> Codex; a medida em produção vem depois dela, e o construtor só na vaga que sobrar
+- 03:10 superado TXT-RESCISAO-DOMINIO verif_v6/r.rc (03:10 rc=75): o portão pedia a prova no outro commit; os arquivos da rescisão são os mesmos nos dois, e a leitura foi relançada
+- 03:13 colhido ESCALA-BOTAO-ADMIN-2912-0305 r.rc (03:12 rc=1): conferência com 1 divergência, do meu plano e não do seu texto: abaixo de 10 pessoas acesas a lei manda lista, não obra; entra como condição da medida e volta à conferência com o número
+- 03:13 colhido ESCOPO-POR-BASE verif_t2k/r.rc (03:12 rc=0): leitura do quadro com a chave do banco recebida
