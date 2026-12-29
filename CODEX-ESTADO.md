@@ -1,7 +1,121 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 01:34** · publicado em **29/12/2026 01:33** (UTC-3)
+> Ultima resposta processada: **29/12/2026 01:38** · publicado em **29/12/2026 01:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 01:38 · sessao c98ba6f5c3b2 · - · - · origem=Ronald (tmux)
+
+Gaveta dinâmica, sem HE e Cobrar, tem 16 atos de gravação. Variantes de rótulo foram agrupadas por ato, conforme `app/chamados/services/resolver_caso.py:40-45,107-127,185-202,252-293,340-354`.
+
+| Botão | View | Escritor | Conferência/trava | Caso resolvido |
+|---|---|---|---|---|
+| Confirmar resposta/horário, inclusive assim mesmo | `app/chamados/views_resolver.py:417` | `app/chamados/services/validacao.py:711,856` | Em parte, trava colaborador, resposta e plantio, C6 apenas na disputa fechada `app/chamados/services/fio.py:950-1016` | Pode validar novamente |
+| Gravar este horário | idem | `app/chamados/services/acoes_disputa.py:448-480` | Em parte, trava e relê resposta, falta C6 `:345-366,433-465` | Pode alterar resposta |
+| Não aceitar e perguntar de novo | idem | `app/chamados/services/validacao.py:1080-1128` | Em parte, trava colaborador, testa resposta e estado parcial `:1038-1081` | Pode reabrir e cobrar novamente |
+| Aceitar a(s) batida(s) | idem | `app/chamados/services/acoes_chamado.py:275-285` | Sim, `app/chamados/services/fio.py:916-930`, `acoes_chamado.py:47-54` | Recusa com aviso |
+| Aceitar com advertência | idem | `app/chamados/services/acoes_chamado.py:245-285` | Sim, idem | Recusa com aviso |
+| Recusar a batida | idem | `app/ponto/registro_batida.py:399`, `app/chamados/services/acoes_chamado.py:328-341` | Sim, idem | Recusa com aviso |
+| Aprovar a batida (exceção) | `app/chamados/views_resolver.py:398-445` | `app/chamados/services/acoes_chamado.py:76-116` | Sim, contexto relido sob trava `:47-54` | Recusa com aviso |
+| Aprovar / Aprovar assim mesmo | `app/ponto/views.py:2777` | `app/ponto/services/ausencia.py:1309-1331` | Sim, trava ausência e colaborador `:128-141,1148-1152,1260-1291` | Recusa com aviso |
+| Rejeitar ausência | `app/ponto/views.py:2885` | idem | Sim, idem | Recusa com aviso |
+| Aceitar folga | `app/chamados/views.py:471` | `app/escala/services/cadastro_tipo.py:265-266,389-405` | Não, trava template somente `app/chamados/services/limbo_folgas.py:86-121` | Pode sobrescrever |
+| Confirmar: o cadastro está errado | `app/chamados/views.py:478` | `app/colaboradores/services/vinculo.py:1156-1184` | Em parte, vínculo ativo travado, ausência de corroboração `app/escala/regua_defesa.py:648-675` | Pode vetar cobranças indevidamente |
+| Realocar para destino | `app/chamados/views.py:499` | `app/colaboradores/services/vinculo.py:206-305` | Em parte, existência do destino e regras do novo vínculo `app/escala/regua_defesa.py:283-336` | Pode substituir vínculo correto |
+| Aplicar proposta | `app/chamados/views_resolver.py:417` | `app/colaboradores/services/vinculo.py:1082-1089` | Em parte, recalcula assinatura, sem trava durante a conferência `app/chamados/services/proposta_no_fio.py:96-154` | Pode reaplicar proposta obsoleta |
+| Recusar proposta | idem | `app/escala/services/propositor.py:705-720` | Em parte, recalcula assinatura sem trava `app/chamados/services/proposta_no_fio.py:158-179` | Pode gravar recusa novamente |
+| Responder e encerrar | idem | `app/chamados/services/fio.py:1121-1165` | Sim, chamado relido e travado `:1147-1169`, `acoes_chamado.py:47-54` | Recusa com aviso |
+| Só responder | idem | idem | Sim, idem | Recusa com aviso |
+
+**Sequências e correções**
+
+- A, Confirmar resposta de folga. A abre a resposta contestando a escala. B decide Trabalhou, grava as marcas e encerra a pergunta, mantendo a disputa aberta por outro dia. A confirma a resposta antiga. Pode criar folga e relavrar célula. Conferir `pergunta_viva` sob trava antes da validação. `app/ponto/services/veredito_celula.py:217-237,546-619`, `app/chamados/services/validacao.py:813-815,584-615`, `app/ponto/services/declarar_dia.py:95-132,197-241`, `app/escala/folgas.py:491-542`.
+- Em parte, Gravar este horário. Mesmo encerramento por B, A corrige a resposta antiga, que fica registrada se o ato concluir. Alteração efetiva de ponto [não verificado]. Conferir `pergunta_viva` sob trava antes da correção. `app/chamados/services/acoes_disputa.py:448-486`, `app/chamados/services/disputa_emissao.py:1636-1640,1687-1710`.
+- B, Não aceitar. A abre resposta, B decide o dia e deixa outra pergunta da disputa aberta, A recusa a resposta antiga. Reabertura, trilha e push pedindo resposta novamente. Conferir `pergunta_viva` sob trava antes da recusa. `app/chamados/services/fio.py:165-195`, `app/chamados/services/validacao.py:1038-1128`, `app/chamados/services/disputa_emissao.py:1833-1897`.
+- A, Aceitar folga. A abre sugestão segunda-feira, B corrige para terça-feira, A aceita segunda-feira. O template passa a ter a folga antiga. Validar chamado e sugestão vigente sob trava do template. `app/chamados/services/limbo_folgas.py:86-137`, `app/escala/services/cadastro_tipo.py:265-266`.
+- A, Confirmar cadastro errado. A abre aviso, B corrige o mesmo vínculo, A confirma. Grava confiança zero e suspende cobrança. Revalidar aviso e diagnóstico sob trava do vínculo. `app/chamados/views.py:478-494`, `app/escala/regua_defesa.py:648-675`.
+- A, Realocar. A abre destino X, B corrige vínculo para Y, A clica X. Grava vínculo X. Conferir aviso, vínculo e destino vigentes sob trava do dono. `app/escala/regua_defesa.py:305-336`.
+- A, Aplicar proposta. A recalcula, B corrige vínculo antes da escrita de A, A aplica a proposta antiga. Grava template/âncora/vigência. Travar dono e vínculo antes de recalcular e manter até o fim. `app/chamados/services/proposta_no_fio.py:96-154`, `app/escala/services/propositor.py:765-787`, `app/colaboradores/services/vinculo.py:1082-1089`.
+- Recusar proposta. A e B recalculam a mesma proposta antes da primeira gravação. B recusa, A grava outra recusa. Persistem duas decisões, ambas suprimindo a proposta. Efeito direto sobre ponto/veredito [não verificado]. Travar dono antes de recalcular e manter até o fim. `app/escala/services/propositor.py:579-583,705-720`.
+
+A ocorrência desses cenários em produção está [não verificada].
+
+## 29/12 01:38 · sessao 5a88d0f472c8 · - · - · origem=Ronald (tmux)
+
+**Espelho e troca: 14 botões, 4 conferem, 10 em parte.** Busca por `include`, `<form`, `<button`, `action`, `formaction`, `hx-post` em `app/templates/colaboradores/calendario_partial.html:72-73`, `_calendario_grade.html:92,99,142,146,158-159` e inclusões `app/templates/ponto/partials/`.
+
+| Botão | Conferência | Trava e escritor |
+|---|---|---|
+| Inverter tipo | Em parte, A | `app/ponto/services/flip_batida.py:21-37,57-86` |
+| Não foi trabalho (retratar) | Sim, repetição sem escrita | `app/ponto/registro_batida.py:351-386,399-408` |
+| ↶ desfazer | Em parte, A | `app/ponto/services/retratar_humano.py:200-220`, `app/ponto/registro_batida.py:351-386` |
+| Tornar dia de trabalho | Em parte, A | `app/ponto/views.py:3728-3743`, `app/ponto/portas/celula.py:753-800` |
+| Validar HH:MM | Sim, recusa/nada se resolvido | `app/ponto/services/veredito_celula.py:274-311,341-348`, `app/chamados/services/validacao.py:769-798` |
+| Trabalhou no horário da escala | Em parte, A | `app/ponto/services/veredito_celula.py:514-551,244-247` |
+| Não trabalhou (falta) | Em parte, A | `app/ponto/services/veredito_celula.py:514-547,622-647` |
+| Justificado | Em parte, A | Idem |
+| Trabalharam no horário da escala | Em parte, A | Idem, `app/ponto/views.py:3635-3641` |
+| Faltas | Em parte, A | Idem |
+| Justificados | Em parte, A | Idem |
+| Cobrar este dia (pergunta no app) | Em parte, B [não verificado], C demonstrável | `app/chamados/services/cobrar_dia.py:35-60`, `app/chamados/services/disputa_emissao.py:1174-1243,1435-1458` |
+| Confirmar a troca | Sim, mesma troca já feita não escreve | `app/ponto/services/troca_de_plantao.py:123-143`, `app/ponto/portas/celula.py:1310-1375` |
+| Desfazer a troca | Sim, recusa troca desfeita/modificada | `app/ponto/portas/celula.py:1434-1469` |
+
+Os cenários e os menores consertos foram encaminhados ao agente principal com referências. A execução efetiva em produção permanece [não verificado].
+
+## 29/12 01:36 · sessao 9fbdf7956e08 · - · - · origem=Ronald (tmux)
+
+**4 botões atuais — 1 Cobrar e 3 HE, todos em parte pela falta de confirmação integral da pendência viva.** Rótulos em `app/chamados/services/resolver_caso.py:361-366` e `app/chamados/services/resolver_he.py:79-87`.
+
+| Botão | View | Escritor | Conferência/trava |
+|---|---|---|---|
+| Cobrar | `app/chamados/views_cobrar.py:135` | `app/chamados/views_cobrar.py:106-131` | Em parte. Trava colaborador, relê chamado, confere área, folha e cobrança diária, mas só revalida fila se massa (`:70-105`). |
+| Autorizar Xh | `app/chamados/views_resolver.py:452` | `app/ponto/portas/he.py:44-94,178-251` | Em parte. Estado vivo travado, minutos da fotografia anterior à trava (`app/chamados/services/resolver_he.py:149-168`). |
+| Dar ciência neste dia | Mesma view | Mesmo escritor | Em parte, mesma proteção `app/chamados/services/resolver_he.py:149-168`. |
+| Dar ciência nos N dias | Mesma view | `app/ponto/portas/he.py:254-294` | Em parte. Trava e confere decisão por dia, minutos vêm da fotografia (`app/chamados/services/resolver_he.py:102-139`). |
+
+**B — Cobrar.** A abre gaveta, colaborador responde, A clica antes de atualizar. Com folha mutável, token válido e sem cobrança anterior no dia, podem sair push, reserva, registro de desfecho e ocorrência `[COBRANCA]`. Correção em `_cobrar_pessoa` antes da reserva, conferindo sob trava a condição atual da oferta da gaveta. `app/chamados/views_cobrar.py:70-131`.
+
+**A — três botões HE.** A abre gaveta com HE não decidida; B corrige ou exclui a batida que produziu a ponta, deixando o dia sem HE; antes da próxima fotografia, A autoriza ou dá ciência, inclusive em lote. A decisão é gravada com minutos antigos. A exclusão agenda a lavra mensal (`app/ponto/registro_batida.py:429-456`), enquanto a HE lê a fotografia (`app/ponto/services/he_pendente_lavrado.py:313-319`, `app/config/crons.py:1719-1721`) e a view a lê antes da trava (`app/chamados/views_resolver.py:465-466`). Correção comum aos três, conferir os minutos vivos pela conta existente em `app/ponto/services/he_pendente_lavrado.py:90-95`, dentro da trava de `app/chamados/services/resolver_he.py:119-166`. Ocorrência em produção [não verificado].
+
+Se outro admin já tomou a decisão HE, os três protegem a decisão: avulso devolve informação ou recusa, lote pula e avisa (`app/chamados/services/resolver_he.py:119-139,153-165`).
+
+**Cobrar TODOS** existe na tela antiga (`app/templates/chamados/painel_gestao.html:58-105`), e está pedido para a F5 (`app/docs/CORTES.md:2968`). Os quadros atuais da Resolver são filtros e links (`app/chamados/views_resolver.py:196-237`, `app/templates/core/_barra_gestao.html:68`). O reenvio é confirmação do mesmo submit (`app/templates/chamados/partials/_js_resolver.html:611-619`).
+
+## 29/12 01:34 · sessao 1f75d05edbe1 · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
+
+RESUMO: achado | produto 30 linhas de 30, teste 90 de 90 | proximo: Code certificar REDs e conferir guardas | onde: app/folha/services/gestao_fechamento.py:28
+
+### Decisões implementadas
+
+- **D-1 e D-2.** Reaproveitamento da marca do recorte, preservação dos aprovados e correção das contagens. `app/folha/services/gestao_fechamento.py:36,102,122`
+- **D-3.** Marca e supressão dos valores antigos nas colunas e no detalhe. `app/templates/folha/_gestao_colunas.html:24,44`, `app/templates/folha/_gestao_pessoa.html:1,33`
+- **D-4.** Contas pendentes ficam depois dos valores numéricos nas duas direções. `app/folha/services/gestao_fechamento.py:188`
+- **D-5.** Aprovar condicionado à ausência de conta chegando. Reabrir preservado. `app/folha/services/gestao_fechamento.py:139`
+- **D-6.** Controle de consultas e igualdade do HTML da linha antes da pendência e após a baixa. `app/folha/tests/test_gestao_conta_pendente.py:41`
+
+### Mutantes para os REDs
+
+| RED | Troca literal que deve derrubá-lo |
+|---|---|
+| Colunas e controle, linha 41 | Retirar `{% if not r.conta_chegando %}` e o `{% endif %}` da célula Trabalhadas. |
+| Ordenação, linha 60 | Trocar `numerica = ordem in (...)` por `numerica = False`. |
+| Detalhe e releitura, linha 67 | Trocar `elif not linha.get('conta_chegando'):` por `else:`. |
+| Contagens, linha 82 | Trocar a atribuição de `conta` na linha 102 por `conta = r.get('conta_chegando')`. |
+
+REDs e mutantes aguardam certificação pelo Code. [nao verificado]
+
+### Achados anteriores ao diff
+
+- `app/folha/tests/test_gestao_situacao.py:59` contém um dublê que não aceita o argumento `contas_pendentes`, já fornecido em `app/ponto/services/fechamento_lista.py:95`.
+- `app/folha/tests/test_retrato_conta_pendente.py:73` exige a chave `mensal`, ausente na projeção de `app/folha/views_gestao.py:37-46`.
+
+Esses dois vizinhos precisam de conferência pelo Code e estão fora da lista autorizada.
+
+### Conferência
+
+AST dos três arquivos Python e balanceamento dos blocos dos dois templates conferidos. O diff está na cópia, restrito aos cinco arquivos autorizados.
+
+A suíte, a compilação dos templates pelo Django e a igualdade integral da tela com a BASE seguem [nao verificado]. [nao verificado]
 
 ## 29/12 01:34 · sessao 6710eea03e3a · DIA-DA-BATIDA-JUIZ-UNICO · leitura · origem=Code
 
@@ -855,84 +969,4 @@ A mudança do quadro exige invalidar o Desfazer anterior pela revisão e conserv
 
 Nenhuma alteração ou teste executado. [nao verificado]
 
-## 29/12 01:08 · sessao 5b9743f6836e · - · - · origem=Ronald (tmux)
-
-Censo concluído, enviado ao agente principal com referências, escolha do juiz, pontos de adaptação da T2 e testes afetados. [nao verificado]
-
-A recomendação é julgar `gestao_campo` diretamente pela ligação de campo viva e ativa em `app/colaboradores/mixins.py:334-348`, preservando o superusuário e ignorando concessões avulsas desse direito. A ligação permanece sob o escritor registrado em `app/core/portas.py:471`, conforme `CLAUDE.md:11-15,23-25`.
-
-A latência real da migration em produção permanece [não verificado].
-
-## 29/12 01:05 · sessao ca763a006184 · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 7 | proximo: escrever o contrato em leitura | onde: app/docs/JUIZES.md:56
-
-**DIVERGENCIA:** nenhuma confirmada contra as regras vivas consultadas (CLAUDE.md:26 e :163; x_1_aval.txt:12).
-
-**OBSERVACOES**
-
-1. Registrar a ENTRADA-DE-OBRA no RELATO e manter o teto aprovado (x_1_aval.txt:3 e :14).
-2. Explicitar no contrato as proibições de converter espécies, atribuir Campo a pessoa de fora, redefinir, exigir, promover, cobrir ou emprestar (x_1_aval.txt:5-6).
-3. Preservar a recusa de liberar ou trocar conta de campo com postos, o Desfazer condicionado à conta ativa e o histórico por pessoa, identificando a conta de cada ato (x_1_aval.txt:8).
-4. Incluir o destino do + Supervisor, a retirada da busca geral de colaboradores, a nota Só no celular, a exclusão de Campo da tabela da virada e o registro do futuro login CAMPO no BACKLOG (x_1_aval.txt:7-9).
-5. Manter o censo dos escritores, a trilha e os selos contra escrita paralela. O escritor registrado de LigacaoConta é estrutura.py (app/core/portas.py:467; CLAUDE.md:26).
-6. Nas três telas, preservar os pousos separados, o recorte por posto, a leitura exclusiva e os limites de tempo do aval anterior (app/docs/CORTES.md:3517-3526).
-7. Se o login pessoal passar por ser superusuário, o AVISO deve dizer que esse teste não prova a conta de campo (x_1_aval.txt:7). [nao verificado]
-
-**NAO VERIFICADO:** o hash da T1, a migration 0060, o cabimento efetivo nos tetos e o número atual de logins com gestao_campo. O dado fornecido não contém essa contagem.
-
-**3. Alcance das emendas:** os oito avais são alcançados nos pontos alterados. Nenhum trecho remanescente contrário foi identificado (x_1_aval.txt:12). A regra anterior de ligação neutra permanece aplicável às contas internas (app/docs/CORTES.md:1847).
-
-**4. Juiz:** cabe no existente. A autoridade registrada para permissão de tela é `tem_acao` (app/docs/JUIZES.md:56; app/colaboradores/mixins.py:322). O ícone e a página já consultam essa função (app/api/painel_do_app.py:58; app/core/views_gestao_campo.py:10). A escolha da fonte da resposta é técnica, sujeita ao escritor único (CLAUDE.md:26).
-
-## 29/12 01:01 · sessao 98c1622e5d29 · FOLGA-NO-RESOLVER-DIA · construtor · origem=Code
-
-RESUMO: verde | produto 1 de 8, teste 7 de 12 | proximo: Code conferir RED, mutantes e suite | onde: app/ponto/services/veredito_celula.py:569
-
-- D-1: teto 55 → 56, justificado ao lado do número. A leitura existente usa cache de 60 segundos, e a leitura fresca da grade é condicional e descarta a marca do botão. A consulta adicional é fixa. Medida fornecida: 56 consultas, 254 ms. `app/core/tests/test_selo_performance.py:260`, `app/ponto/catalogo/ausencias.py:249,261,308`, `app/escala/utils.py:1310`, `app/colaboradores/services/calendario.py:1045`.
-- D-2: união de conjuntos com `|= set(...)`, preservando a leitura. `app/ponto/services/veredito_celula.py:569`.
-- D-3: função registrada na classificação existente. `app/core/tests/test_medida_turno_do_par.py:362`.
-- D-4: confirmado por contagem estática que o único campo adicional é `TipoAusencia.botao_no_resolver_dia`. CONSUMIDO passa a 46 e DECLARACAO a 73. `app/core/configuracao_efeito.py:132`, `app/core/tests/test_contract_configuracao_nao_mente.py:253`.
-
-**Mutantes para reproduzir os quatro RED de x_9**
-
-- `test_calendario`: restaurar `'colaboradores/N/calendario': 55,` — `app/core/tests/test_selo_performance.py:262`.
-- `test_nenhum_escritor_fora_do_censo`: restaurar `abertas_antes.update(chamados_models.PerguntaDisputa.objects.filter(` — `app/ponto/services/veredito_celula.py:569`.
-- `test_a_classificar_publicado_sem_entrar_como_criterio_amplo`: excluir `'colaboradores/services/calendario.py::abono_oferecido_no_dia',` — `app/core/tests/test_medida_turno_do_par.py:362`.
-- `test_o_numero_do_E0_esta_de_pe`: restaurar `self.assertEqual(len(consumido), 45, 'o CONSUMIDO mudou de tamanho: %s' % sorted(consumido))` — `app/core/tests/test_contract_configuracao_nao_mente.py:254`.
-
-Diff conferido, sintaxe válida nos quatro arquivos. Sem commit. [nao verificado]
-Suite, execução dos mutantes e nova medição de consultas após a cura: [nao verificado]. [nao verificado]
-
-## 29/12 00:59 · sessao 761f2ef797cc · DIA-DA-BATIDA-JUIZ-UNICO · construtor · origem=Code
-
-RESUMO: verde | produto 2 de 2 | proximo: medida na sombra | onde: app/ponto/motor_calculo_v2.py:3244
-
-### B2 — Ensaio da pausa
-
-- **12x36:** `desconta_pausa = pre_assinalada or bool(intervalos) or _liq > 360`. (`app/ponto/motor_calculo_v2.py:3244`)
-- **Comercial:** mesma mudança, mantendo o limite de 240. (`app/ponto/motor_calculo_v2.py:3712`)
-- Ambas usam o recorte `intervalos` já calculado nas linhas 3238 e 3708.
-- Diff conferido. Exatamente duas linhas substituídas, inclusive com os comentários preservados.
-
-### Caso de origem — 19/12/2026
-
-- Presença informada: 582,03 min.
-- Antes, com a guarda falsa: 582,03 − 0 = **582,03 min**. (`app/ponto/motor_calculo_v2.py:2098`)
-- Depois, com intervalo reconhecido no recorte: 582,03 − 58,40 = **523,63 min**. (`app/ponto/motor_calculo_v2.py:2096-2098`)
-- Gabarito fornecido: 523,64 min. A diferença de 0,01 min e a janela efetivamente usada no caso estão [nao verificado].
-
-### Leitores e guardas
-
-- `desconta_pausa`: guardas nas linhas 3245 e 3713 e `_recuperar_entrada`, na linha 2095.
-- `intra_descontada`: recuperação da entrada e teto de pontualidade (`app/ponto/motor_calculo_v2.py:1175-1185,2094-2098`), segmentação e releitura (`app/ponto/calculador/alimentacao.py:37,156`, `app/ponto/calculador/periodo.py:764`).
-- `calcular_mes`: recebe o período na linha 2914. Leitores do resultado incluem fechamento, DiaPago, espelho e esmeril (`app/ponto/services/fechamento.py:419,1265,1472`, `app/ponto/services/espelho.py:1311`, `app/ponto/services/esmeril_espelho.py:208`).
-- Dia curto sem pausa cadastrada ganha indenização por esta mudança? **Não.** As guardas internas permanecem nas linhas 3252 e 3721.
-
-Quatro invariantes preservadas no diff. A medida por competência permanece [nao verificado]. (`app/docs/CORTES.md:1011`)
-
-LEI-AKITA: origem=motor_calculo_v2.py:3244,3712 | testemunha=intervalos do juiz | RED=medida na sombra | juízes novos=0 | padrão=Single Source of Truth.
-
-Ensaio entregue na cópia, sem commit e sem execução de testes. [nao verificado]
-
-_8192 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8196 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
