@@ -1,7 +1,99 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 08:16** · publicado em **29/12/2026 08:15** (UTC-3)
+> Ultima resposta processada: **29/12/2026 08:26** · publicado em **29/12/2026 08:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 08:26 · sessao d4252c9d8dd7 · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
+
+Diff entregue em `app/ponto/tests/test_conta_pendente.py:64`, com 22 adições e 1 remoção.
+
+- Turno noturno de 20/12, com saída em 21/12 às 10h UTC (`:75–81`).
+- Pendência esperada exclusivamente em 12/2026 (`:83`).
+
+**RED R1:** substituir `set(julgar_evento_da_batida(batida, None).dias)` por `{batida.timestamp.date()}` em `app/ponto/services/conta_pendente.py:100`. A competência indevida 01/2027 deverá derrubar a asserção.
+
+RED e GREEN [não verificado]. Execução reservada à sessão, conforme solicitado.
+
+## 29/12 08:24 · sessao 64fb3c581440 · ESMERIL-V2 · verificador · origem=Code
+
+RESUMO: bloqueia 6 | fila 0 | commit f570172472e117508684034a8a587e1e03ace58d | proximo: completar as provas e corrigir o roteiro de troca e volta | onde: bin/suite.sh:876
+
+**1. Versões e teto — verde pelo diff** [nao verificado]
+
+- Imagem 1: Django 5.2.20, DRF 3.18.3, urllib3 2.8.1, PyJWT 2.15.1 e certifi 2026.11.20. Todas aprovadas. (`app/requirements.txt:13-14,35-38`)
+- Imagem 2: pdfplumber 0.11.11, pdfminer.six 20260107, pypdfium2 5.15.2, Pillow 13.0.0 e pypdf 7.4.2. Todas aprovadas. (`app/requirements.txt:20-25`)
+- Imagem 3: Django 5.2.20 e certifi 2026.11.20. As 23 dependências estão numeradas. O teste compara o inventário instalado com o declarado, excetuando pip, setuptools e wheel. Execução verde [nao verificado]. (`mensageria/requirements.txt:1-24`, `mensageria/nucleo/tests/test_versoes_escritas.py:12-20`, diff x_3)
+- Teto respeitado: 35 adições + 11 remoções = 46 linhas de produto; 111 + 65 + 20 = 196 linhas de teste. (`x_3_diff.patch`, hunks fornecidos) [nao verificado]
+
+**2. Bloqueio 1 — a troca deixa a certificação na imagem velha**
+
+O comando de x_4 muda as cascas para `saas-hasner-libs2:2912`, mas conserva `saas-hasner-core:latest` apontando para a velha.
+
+- **Suíte:** continua executando pelo ID da velha. Depois da entrada dos requirements na main, o teste de versões ficará vermelho. (`bin/suite.sh:876-896`, `app/api/tests/test_bibliotecas_da_entrada.py:19-25`)
+- **Pistas:** importam a velha. O certificador também compara contra a velha, portanto pode aceitar uma prova de imagem diferente daquela em produção. (`bin/pista_roda.sh:38-52`, `bin/pista_certifica.sh:48-52`)
+- **Sombra:** continua fazendo ensaios com a velha, inclusive o cron diário. (`bin/sombra.sh:77,182-191`, `app/config/crons.py:403-404`)
+- **Crons:** os executados por `docker exec` passam à nova automaticamente. O vigia da árvore e a parte de teste do placar continuam na velha. (`app/config/crons.py:21,341`, `bin/vigia_arvore.sh:84-85,132-133`, `bin/placar_code.sh:138-143`)
+- **Demais consumidores da velha:** pre-push, régua, simulador, isolamento, sondas, moldes de cura e vigia da esteira. (`bin/pre-push.sh:186,198`, `bin/regua.sh:167`, `bin/simular_folha.sh:41`, `bin/isolamento.sh:32`, `bin/sonda_leitura.sh:239`, `bin/molde_autocura/rodar.sh:20`, `app/core/esteira_vigia.py:760`)
+- A prova de casca acompanha a imagem declarada na UI, com fallback para a velha. (`bin/prova_de_casca.sh:27-34`)
+
+O aviso precisa incluir a atualização coordenada das tags canônicas, preservação das imagens anteriores e recertificação das pistas após a troca. (`bin/pista_certifica.sh:48-52`)
+
+**3. Bloqueio 2 — comandos e volta incompletos**
+
+- Os comandos selecionam corretamente `core ui` juntos e `mensageria` separadamente, com `--no-deps --no-build`. O banco fica fora da recriação. (`x_4_provas.txt:70-92`)
+- Falta o comando da imagem 1. A volta depende de tags mutáveis, sem IDs registrados das três imagens atualmente em execução. A identidade das imagens de retorno [nao verificado].
+- O override precisa continuar valendo em futuras recriações. O compose principal está ausente da cópia [nao verificado].
+
+**4. Bloqueio 3 — provas do core incompletas**
+
+- O login testa formatos e respostas reais da API. A batida pelo aplicativo atualmente distribuído [nao verificado]. (`app/api/tests/test_bibliotecas_da_entrada.py:44-64`)
+- O teste de pedido hostil aceita qualquer 4xx, inclusive recusa por outra causa. JSON inválido já podia ser recusado pela versão antiga. (`app/api/tests/test_bibliotecas_da_entrada.py:66-74`, `app/api/corpo_recebido.py:28`)
+- O token é assinado artesanalmente dentro do teste. A rejeição de tokens tortos também aproveita tratamentos de exceção existentes. O resultado diferencial na biblioteca velha [nao verificado]. (`app/api/tests/test_bibliotecas_da_entrada.py:76-111`, `app/api/credencial.py:223-240`, `app/core/middleware.py:190-199`)
+- X_4 registra positivamente a compatibilidade de token, sessão, senha e cookie nos dois sentidos. (`x_4_provas.txt:46-49`)
+- O PDF sintético exercita extração, clonagem e PNG. O teste hostil aceita qualquer exceção exceto RecursionError e MemoryError, inclusive defeitos alheios à segurança. A construção do PDF torto pode falhar antes dessa verificação. (`app/holerite/tests/test_bibliotecas_do_pdf.py:26-65`)
+- A comparação do mesmo holerite real entre imagens [nao verificado]. O teste de bancada existente pode ser pulado. (`app/holerite/tests/test_selo_c1_parser_vivo.py:83-93`)
+
+**5. Bloqueio 4 — provas da mensageria**
+
+Os testes de WhatsApp, IA e GLPI simulam transporte. O runner da mensageria bloqueia rede real. Conversas reais, TLS, `pip check`, suíte inteira na candidata 2 e suíte da mensageria na candidata 3 com banco isolado [nao verificado]. (`mensageria/nucleo/tests/test_whatsapp_driver.py:35-38`, `mensageria/nucleo/tests/test_ia.py:33-34`, `app/chamados/tests/test_glpi_offline.py:43-68`, `mensageria/nucleo/runner.py:46-54`)
+
+**6. Bloqueio 5 — efeitos persistentes do boot**
+
+- A UI roda `collectstatic` na partida e grava no diretório compartilhado com o host. Voltar a imagem não restaura automaticamente esses arquivos. (`bin/deploy.sh:242-255`, `app/docs/INFRA.md:35`, `app/config/settings/base.py:100`)
+- A mensageria executa obrigatoriamente `migrate --noinput` antes do Gunicorn, inclusive na volta. Usa o banco persistente `mensageria`. (`docker-compose.mensageria.yml:12,24-27`)
+- Falta provar o plano de migrações do Django 5.2, inclusive das aplicações internas do framework, e a reversibilidade sobre o banco existente [nao verificado].
+
+**7. Bloqueio 6 — janela operacional**
+
+X_4 registra partida da imagem 2 em 1,389–1,473 s no core e 4,148–4,881 s na UI. Isso mede tempo até responder. Indisponibilidade integral, partida da mensageria e janela sem turno, cron ou comboio em curso [nao verificado]. (`x_4_provas.txt:50-68`)
+
+**8. Proibidos**
+
+O diff fornecido não altera `bin/` nem apaga arquivos. Nenhuma ação de escrita ou execução operacional foi realizada nesta verificação. Integridade do commit completo e estado efetivo da produção [nao verificado]. [nao verificado]
+
+## 29/12 08:23 · sessao 38cb3c95e1d3 · FOLGA-NO-RESOLVER-DIA · verificador · origem=Code
+
+RESUMO: verde | fila 2 | commit 4efd9053246d121fc4f909d4a96f735d0c4636f7 | proximo: suite inteira e leitura final | onde: app/ponto/services/ausencia.py:1321
+
+1. **Caso de origem fechado.** A tranca viva é consultada mesmo sem TXT e com mensal aberto. A recusa antecede a gravação da ausência e da célula. `app/ponto/services/ausencia.py:1314-1329`, `app/ponto/services/fechamento.py:1858-1865`.
+   - Individual: recusa pelo envelope existente. `app/ponto/views.py:2970-2986`.
+   - Lote: recusa o registro e segue os demais. `app/ponto/views.py:2498-2517`.
+   - Chamado: rejeição restrita às ausências abertas. `app/chamados/services/resolver_caso.py:217-256`.
+
+2. **Competência correta.** Usa a data da ausência e o corte cadastrado da empresa atual da pessoa, inclusive após transferência, pela mesma autoridade da guarda anterior. Com corte 21, o próprio dia 21 pertence à competência seguinte. `app/ponto/services/fechamento.py:2011-2018`, `app/ponto/services/ausencia.py:1321-1322`, `app/ponto/janelas.py:36-75`. Teste específico de transferência [nao verificado].
+
+3. **Escopo preservado.** A guarda adicional exige cancelamento de ausência aprovada, tipo marcado e célula justificada pelo admin. Aprovação, rejeição de aberta e edição de período conservam o caminho anterior. `app/ponto/services/ausencia.py:1267-1325`. O teste confirma cancelamento da falta sem marca e Desfazer após reabertura. `app/ponto/tests/test_folga_no_resolver_dia.py:265-272`.
+
+4. **Teto cumprido.** Pelo diff fornecido, 6 adições e 1 remoção de produto, 20 adições de teste. Motor e gravado de competência entregue fora do diff. `app/ponto/services/ausencia.py:1315-1323`, `app/ponto/tests/test_folga_no_resolver_dia.py:254-273`.
+
+**Prova:** 96 testes verdes e defeito plantado capturado por `test_desfaz_com_tranca_sem_txt`. `x_4_prova.txt:1-2` (anexo fornecido). [nao verificado]
+
+**Fila**
+
+- Corrida com aprovação simultânea. Já destinada à fila pelo corte. Dono proposto: fechamento. `app/ponto/services/fechamento.py:1647-1656`, `app/ponto/views.py:1390-1395`.
+- Desfazer abre painel sem cancelamento próprio. Cancelamento disponível pela seleção da lista. Dono proposto: FOLGA-NO-RESOLVER-DIA. `app/templates/colaboradores/partials/_calendario_grade.html:156`, `app/templates/ponto/ausencias.html:123`, `app/templates/ponto/partials/painel_ausencia.html:293-352`.
+
+Hash independente, execução própria dos testes, suíte inteira e produção [nao verificado]. [nao verificado]
 
 ## 29/12 08:16 · sessao 30807421c248 · FOLGA-NO-RESOLVER-DIA · construtor · origem=Code
 
@@ -480,106 +572,4 @@ RESUMO: bloqueia 2 | fila 4 | commit 83469407d562525a45501422c44497f5c06cae18 | 
 
 Hash independente, execução em dash do host, RED, mutantes e aviso efetivo em produção [nao verificado].
 
-## 29/12 07:32 · sessao d972ae6948d6 · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
-
-**Cura entregue na cópia.**
-
-- `dias_do_fato` aceita `ids_visiveis` e recorta as perguntas pela âncora autorizada. Sem o parâmetro, preserva a leitura anterior. `app/chamados/juizes.py:197-245`
-- Somente `_casos_pessoa` fornece o recorte, sem acrescentar consultas. `app/core/views_gestao_campo.py:93-95`
-
-**RED-CERTO**
-
-- R1 confere data, lista e contagem do titular antes e depois da alteração da pergunta interna. Mutante: retirar o filtro por `ids_visiveis`. `app/core/tests/test_gestao_campo.py:410-424`
-- R2 confere a data para o outro supervisor nos dois meses. Mutante: excluir todas as perguntas quando há recorte. `app/core/tests/test_gestao_campo.py:440-445`
-
-**Tetos conferidos por `git diff --numstat`:**
-
-| Categoria | Linhas somadas | Teto |
-|---|---:|---:|
-| Produto | 220 | 220 |
-| Testes | 210 | 210 | [nao verificado]
-
-Suíte, compilação e execução dos mutantes reservadas à sessão, conforme D-4. Resultados [nao verificado]. [nao verificado]
-
-## 29/12 07:27 · sessao 17b3e345b73b · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 8 | proximo: juntar a fila e abrir a fatia 1 na vez prevista | onde: bin/codex_pergunta.sh:335
-
-**DIVERGENCIA:** nenhuma. O plano corrigido respeita a cerca de escrita do wrapper e o escopo dos dois itens do aval. `bin/codex_pergunta.sh:335-359`, `x_1_aval.txt:5-10`.
-
-**OBSERVACAO**
-
-1. Trancar depois do TXT tem fundamento expresso. A tranca encerra chamados e perguntas sem alterar ata, célula ou folha. `app/docs/CORTES.md:1137`, `app/ponto/services/fechamento.py:1803-1814`.
-2. A parada pela volta curta foi expressamente dispensada. Registrar os dois pontos restantes, com os números fornecidos. `app/docs/CORTES.md:3244`, `x_1_aval.txt:5-7`.
-3. Preservar o comboio montado e manter os avisos da Resolver fora do pouso da batida. `app/docs/CORTES.md:3322`.
-4. Os dois passos precisam respeitar a árvore certificada, o merge seguido de deploy e o APROVA-DIFF correspondente quando exigível. `.claude/skills/raias-e-pouso/SKILL.md:42-49`, `bin/disjuntor.py:2587`.
-5. A fatia 1 deve detectar arquivo faltante da corrida atual, preservar a retenção existente e retornar exit 1 na falha. `scripts/backup_tenant.sh:9-17`, `bin/cron_run.sh:22-38`.
-6. Incluir expressamente no plano da cópia a suíte inteira verde, a bateria de host e a certificação antes do pouso. `CLAUDE.md:176-178`, `.claude/skills/suite-e-pistas/SKILL.md:18-23`.
-7. A cópia fica concluída quando houver primeiro efeito real medido e registrado. `.claude/skills/raias-e-pouso/SKILL.md:67-72`.
-8. Descer a parada como RESPONDIDA pelo aval e registrar as fatias restantes sem vez. `.claude/skills/paradas-e-avais/SKILL.md:54-56`, `x_1_aval.txt:6-8`.
-
-**NAO VERIFICADO**
-
-- Registro dos dois avais mais recentes e atualização de 29/12 do BACKLOG na árvore viva. [nao verificado]
-- Conteúdo do commit `6bf415d0c`, provas anteriores e composição efetiva dos comboios. [nao verificado]
-- Identificador da pessoa de 09/2026, números do painel e confirmação independente das 39 combinações de produção. [nao verificado]
-
-**3. Condições restantes do BATIDA-RESPONDE-ANTES-2612-1355**
-
-- Caso de origem na sombra, com o pico das 07:00. `app/docs/CORTES.md:2286`.
-- TXT com contas pendentes igual, linha a linha, ao TXT posterior. `app/docs/CORTES.md:2286`.
-- Provar HE nova, mudança de veredito e empresa sem mensal, conforme o complemento. `app/docs/CORTES.md:2288`.
-- Número final igual nos dois caminhos em todas as provas do contrato. `app/docs/CORTES.md:2286`.
-- Chave desligada, resposta e consultas iguais às atuais, salvo leitura da chave. `app/docs/CORTES.md:2286`.
-- Chave ligada, falha do pedido preserva a batida e dispara a conta na hora. `app/docs/CORTES.md:2286`.
-- Tempo de chegada da conta medido. `app/docs/CORTES.md:2286`.
-- Preservar as regras de aprovação, conta pendente, alarme e competência guardada. `app/docs/CORTES.md:2286`.
-- Manter a marca de conta chegando nos leitores determinados. `app/docs/CORTES.md:2288`.
-- Caiu a espera pela entrega da competência 12. A ativação da chave continua reservada ao titular, empresa por empresa. `app/docs/CORTES.md:3314-3321`.
-- Permanecem os demais portões obrigatórios, inclusive RED, mutantes, suíte e leitura final. `app/docs/CORTES.md:2286`, `CLAUDE.md:175-178`.
-
-**4. Cópia do banco**
-
-- Comando principal e dump por cliente: `scripts/backup_all.sh:5-8`, `scripts/backup_tenant.sh:9-17`.
-- Chamador diário às 04:25: `app/config/crons.py:327`, `app/config/crons.py:2045`.
-- Aviso por Pauta de sistema à TI e contador no placar: `bin/cron_run.sh:27-38`, `app/core/services/crons_quebrados.py:48-66`, `bin/placar_code.sh:471-473`.
-- Fora da JUIZ-FECHADA e proibido ao Codex construtor. A própria sessão constrói corretamente em cópia. `bin/codex_pergunta.sh:335-359`, `.claude/skills/codex-e-agentes/SKILL.md:43-45`.
-
-## 29/12 07:26 · sessao 75bee786fa27 · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: verde | fila 4 | commit ca14dd811b8803bd3c5b0c36a3c72928df0096c1 | proximo: suíte inteira no topo do comboio | onde: app/core/tests/test_contract_configuracao_nao_mente.py:254
-
-**1. Retirada da folga**
-
-- Sim, pelo diff fornecido. Mudam as contagens do TXT e uma linha de contexto do miolo. Senha, tela e data têm diferenças vazias. `x_2_diferenca_do_encaixe.txt:1-26`.
-- Nenhuma dependência residual dos quatro identificadores procurados no código de produção. O único homônimo em teste trata do botão Cobrar dia. `app/chamados/tests/test_cobrar_dia.py:98-107`.
-
-**2. Contratos — contagens conferidas por leitura estática**
-
-- Configuração: 46 CONSUMIDO, 27 CADASTRO, zero SEM_EFEITO, 73 declarações. `app/core/tests/test_contract_configuracao_nao_mente.py:239-257`.
-- Classificação: 9 em A2−A1 e 131 em B2−B1, listas integralmente iguais ao censo recalculado. `app/core/medida_turno_do_par.py:447`, `app/core/tests/test_medida_turno_do_par.py:633-637`.
-- Mapa: as dez linhas da tabela de cobertura conferem. Família tela com 12 juízes, uma pergunta sem juiz e 106 pendentes. `app/docs/MAPA.md:95-106`, `app/core/juizes.py:755-774`.
-
-**3. Migrations — ordem compatível**
-
-- Colaboradores: cadeia única 0059 → 0060 → 0061 → 0062 → 0063. `app/colaboradores/migrations/0060_empresa_data_inicio_rescisao.py:5`, `0061_contas_e_setores.py:171`, `0062_nome_reservado_conta.py:8`, `0063_conta_praca.py:6`.
-- Core 0019 depende de core 0018 e colaboradores 0059. Folha 0015 depende de folha 0014 e colaboradores 0059. `app/core/migrations/0019_troca_obrigatoria_da_conta.py:42-45`, `app/folha/migrations/0015_rescisao_e_quem_saiu_no_mensal.py:74-78`.
-- Nenhuma dependência de ponto 0083. Ponto termina em 0082. A ordem TXT → senha → miolo → tela → data é compatível com as dependências declaradas. Aplicação isolada em banco [nao verificado].
-
-**4. Ponto 5 de x_5 — bloqueio encerrado pelo corte**
-
-- O item (2) determina expressamente: “a marca se le na entrada, por qualquer porta de login, e fica na sessao” e “Quem estava dentro quando eu clico Exigir so e cobrado na proxima entrada”. `app/docs/CORTES.md:3251`.
-- A cláusula geral que segura o pouso por acesso de conta marcada deve ser lida junto dessa regra específica. A derrubada de sessões é exigida para Redefinir. `app/docs/CORTES.md:3251-3252,3264`.
-- A migration semeia a marca, o login carimba a sessão e o middleware lê esse carimbo. O comportamento corresponde ao corte. `app/core/migrations/0019_troca_obrigatoria_da_conta.py:15-38`, `app/core/signals.py:75-88`, `app/core/middleware.py:13-15`.
-- A sonda das 07:14 registra 27 contas, cinco seriam marcadas e zero tinham sessão aberta. `x_7_sessoes_medidas.txt:1`.
-
-**Fila — quatro itens já registrados em x_5**
-
-- Autoria da criação de cliente. `app/core/observ.py:119`.
-- Concentração de apresentação. `app/core/views_contas_setores.py:262`.
-- Enter seguido da seta do mês. `app/templates/core/_data_digitada.html:1-7`.
-- Data da gestão de campo. `app/templates/core/partials/_painel_campo_dia.html:8-9`.
-
-Identidade Git independente, regeneração integral do mapa, suíte inteira e estado de produção posterior à sonda [nao verificado]. [nao verificado]
-
-_8361 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8364 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

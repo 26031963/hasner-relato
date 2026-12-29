@@ -28376,3 +28376,13 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:21 DESPACHO ESMERIL-V2 bibliotecas: leitura das três imagens e dos comandos de troca -> Codex (verif_libs)
 - 08:22 colhido ESCOPO-POR-BASE r_tc8m/r.rc (08:21 rc=1): 58 defeitos da conta de campo, 1 passou verde (gravar com o direito só de ver) e o do superusuário só parecia pego; os dois e o da troca de espécie estão no construtor_tc9
 - 08:22 colhido ESCOPO-POR-BASE verif_campo/r.rc (08:22 rc=75): a leitura não abriu porque a prova fechou vermelha, como esperado; abre de novo no commit do acerto
+- 08:23 colhido FOLGA-NO-RESOLVER-DIA verif_8/r.rc (08:23 rc=0): a leitura fechou verde a fatia do mês trancado, com 6 linhas de produto e 20 de teste; os 2 pontos da fila já estavam na lista por corte; falta suíte e leitura final, no comboio seguinte ao segundo
+- 08:23 Pendências das leituras que não seguram pouso agora têm arquivo por obra: logs/<OBRA>/LISTA-PENDENCIAS.md, em 8 obras
+- 08:25 colhido PILHA-DA-BATIDA-RECALCULO-INLINE r_c39p2/r.rc (08:23 rc=1): o código certo passa nas duas metades (1.818 testes) e 8 dos 9 defeitos são pegos; passou verde o da conta pendente do turno da noite, que lê o dia do relógio em vez do dia do turno; falta um teste, o produto está certo
+- 08:25 colhido PILHA-DA-BATIDA-RECALCULO-INLINE verif_c39p2/r.rc (08:23 rc=75): a leitura não abriu porque a prova fechou com esse defeito solto; abre de novo no commit do acerto
+- 08:25 DESPACHO PILHA-DA-BATIDA-RECALCULO-INLINE: teste da conta pendente no turno da noite -> Codex construtor (construtor_g9), só teste, até 25 linhas
+- 08:25 colhido ESMERIL-V2 verif_libs/r.rc (08:24 rc=0): versões e teto certos; segura 6 pontos, o principal é que a troca deixaria suíte, sombra e pistas na versão velha; o comando passa a levar o nome da imagem, como o corte pede; prova_troca mede arquivos da tela, migração e tempo da mensageria; holerites e suíte inteira já estavam na fila
+- 08:26 colhido PILHA-DA-BATIDA-RECALCULO-INLINE roteiro_c39p/r.rc (08:25 rc=124): o Codex estourou o tempo escrevendo o roteiro inteiro; pedido de novo só com os trechos que mudam
+- 08:26 DESPACHO PILHA-DA-BATIDA-RECALCULO-INLINE: roteiro da medida na sombra, só as mudanças -> Codex (roteiro_c39p2)
+- 08:27 colhido ESMERIL-V2 prova_troca/r.rc (08:26 rc=0): a troca não deixa rastro: 166 arquivos da tela idênticos, nenhuma migração na mensageria na ida nem na volta, mensageria responde em 1,3 a 1,5 s; comandos corrigidos em logs/ESMERIL-V2/troca/COMANDOS.md, com o nome da imagem indo junto
+- 08:27 colhido ESMERIL-V2 prova_holerites/r.rc (08:25 rc=0): 1.834 holerites e 141 páginas de lote iguais nas duas imagens pelo leitor que a casa usa
