@@ -1,7 +1,598 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 08:28** · publicado em **29/12/2026 08:31** (UTC-3)
+> Ultima resposta processada: **29/12/2026 08:36** · publicado em **29/12/2026 08:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 08:36 · sessao 559caf682937 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 3 | commit 3acf8396c6d468c045d9ebc69b1cdf7f28ef1aec | proximo: suíte inteira | onde: app/colaboradores/services/estrutura.py:95
+
+### 1. Funções transferidas
+
+- As quatro conservam os predicados e retornos de x_7, inclusive o limite de cinco tentativas. `app/ponto/services/conta_pendente.py:50-107`.
+- Consumidor, recuperação, vigia e tela de saúde usam os endereços novos. Nenhum chamador encontrado no endereço antigo. `app/chamados/reconciliador.py:1784,1818`, `app/chamados/management/commands/reconciliar_chamados.py:59`, `app/core/views_config.py:611`.
+- O teste acrescentado exige que a obrigação excepcional da saída noturna pertença à competência do turno. `app/ponto/tests/test_conta_pendente.py:64-83`.
+
+### 2. Folga e abono
+
+- Conservados o veto da folga lançada, a oferta de abono e o juiz do Resolver dia. `app/colaboradores/services/calendario.py:114-138,1072-1088`.
+- A falta coberta por abono integral continua excluída do desconto, respeitando a vigência de 12/2026, no TXT, mensal e cartão. O leitor pendente conserva essa autoridade. `app/folha/export.py:130-160,924-930`, `app/ponto/services/fechamento.py:1181-1184`, `app/relatorios/cartao_pela_celula.py:70-102,370-412`.
+- Espelho conserva o número lavrado com a marca de pendência. ADMIN e Folgas permanecem disponíveis pelos respectivos predicados. `app/ponto/services/espelho.py:178-188`, `app/chamados/views_resolver.py:70-103`.
+
+### 3. Cadastro e chave desligada
+
+- Na edição, data, corte e chave participam da mesma transação, com trilhas próprias. A chave exige superusuário ativo. `app/colaboradores/services/estrutura.py:66-122`.
+- As portas de perfil, setor e senha conservam seus controles de acesso. `app/colaboradores/views.py:1790-1818,1899-1918`, `app/core/views_usuarios.py:204-231`. Equivalência integral das telas anteriores [nao verificado].
+- Chave desligada segue pelo escritor anterior. O selo compara consultas, resposta, callbacks e mensal nas três portas, exigindo exatamente uma leitura adicional. `app/ponto/registro_batida.py:171-188`, `app/ponto/tests/test_selo_chokepoint_escrita.py:588-632`. Execução [nao verificado].
+
+### 4. Troca de código e proibidos
+
+- Os dois suspeitos importam nomes do retrato no topo, mas ambos são carregados pelo registro das URLs da Folha. `app/folha/views_gestao.py:20-29`, `app/folha/views_retrato.py:49-55`, `app/folha/urls.py:2`, `app/config/urls.py:36`. Presença desses nomes na memória do processo anterior [nao verificado].
+- As transferências usam imports locais e a guarda financeira continua sendo consultada pelo escritor. `app/chamados/reconciliador.py:1784,1818`, `app/ponto/services/fechamento.py:1128-1149`.
+- A chave exige gravação explícita para ficar ligada. `app/colaboradores/services/estrutura.py:81-91`, `app/ponto/registro_batida.py:171-174`. Estado em produção, ausência de alteração integral do motor e identidade Git independente [nao verificado].
+
+### 5. Fila
+
+1. **Code:** contador de referência ausente omitido pelo painel, aceito em x_3. `bin/placar_code.sh:330-332`.
+2. **Ponto:** corrida entre reabertura individual e tranca, aceita em x_3. `app/ponto/views.py:1450-1453,1549-1568`.
+3. **Cadastro:** na criação da empresa, o corte é gravado sem trilha explícita própria. É uma lacuna anterior à junção, conforme x_6. `app/colaboradores/services/estrutura.py:95-99,117-119`.
+
+Nenhum bloqueio novo demonstrado pelos seis pontos examinados. A suíte inteira, a sombra e a leitura final permanecem posteriores [nao verificado]. [nao verificado]
+
+## 29/12 08:33 · sessao 8cf50433ab57 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
+
+RESUMO: verde | proximo: rodar a medida | onde: app/folha/export.py:864
+
+- A e D ficam com a chave desligada. B recebe a chave por SQL em todas as empresas do lateral (app/ponto/registro_batida.py:171-187, app/core/models.py:251-274).
+- Duas rodadas completas de cada jeito, em ordem ADBBDA, com teto de 2.400 s. A medida anterior gastou 597 s somente no preparo. Caberem nove rodadas está [nao verificado].
+- O cron chama `consumir_eventos_celula` a cada 60 s, com seu prazo original de 45 s (app/chamados/management/commands/consumir_eventos_celula.py:18-31, app/chamados/reconciliador.py:1545).
+- A chegada da conta é medida após o commit do consumidor, pois o instante entregue ao escritor antecede o recálculo (app/chamados/reconciliador.py:1780-1813).
+- O TXT usa uma fotografia transacional consistente, com o recálculo de leitura e os mesmos objetos entregues ao classificador e ao montador pelo botão (app/folha/views.py:265-317).
+- A fila medida inclui todos os eventos novos e as obrigações financeiras das pessoas da rajada. O estoque ordinário herdado é informado separadamente (app/chamados/reconciliador.py:1581-1587).
+- A comparação abrange os campos do mês e do dia, incluindo JSON e status, excluídos IDs e carimbos (app/ponto/models.py:286-484).
+- Para a equivalência temporal de D, adotei como limite superior a variação observada nas duas rodadas A, descontado o tempo da consulta da chave. Tolerância previamente avalizada [nao verificado].
+- O tempo medido continua sendo o da porta Python, como em x_1. Tempo HTTP, disponibilidade das duas árvores, execução e resultados da medida [nao verificado].
+
+```python
+<<<<<<< VELHO
+TETO = 5700
+PRAZO_PREPARO = 2700  # 986 pedidos herdados da copia da noite
+=======
+TETO = 2400
+PRAZO_PREPARO = 650
+>>>>>>> NOVO
+
+<<<<<<< VELHO
+RODADAS = os.environ.get("PILHA_RODADAS", "ABABAB")
+=======
+RODADAS = "ADBBDA"
+>>>>>>> NOVO
+
+<<<<<<< VELHO
+    exigir(jeito in ("P", "A", "B"), "jeito invalido")
+=======
+    exigir(jeito in ("P", "A", "D", "B"), "jeito invalido")
+>>>>>>> NOVO
+
+<<<<<<< VELHO
+    from colaboradores.services.estrutura import atualizar_empresa
+=======
+    from django.core.management import call_command
+    from io import StringIO
+    from types import SimpleNamespace
+>>>>>>> NOVO
+
+<<<<<<< VELHO
+    from django.contrib.auth.models import User
+    chefe = User.objects.filter(is_superuser=True, is_active=True).order_by("pk").first()
+    exigir(chefe is not None, "sem administrador ativo")
+    for empresa in empresas.values():
+        # 7c4ae140b, estrutura.py:18-24: a chave so muda por administrador ativo e a partir do estado visto
+        atualizar_empresa(empresa, batida_recalculo_na_fila=jeito == "B", ator=chefe,
+                          fila_mostrada="1" if registro.batida_recalculo_na_fila(empresa.pk) else "0")
+        exigir(registro.batida_recalculo_na_fila(empresa.pk) == (jeito == "B"),
+               "chave nao gravada")
+=======
+    # app/core/models.py:251-274
+    # app/ponto/registro_batida.py:171-174
+    with transaction.atomic(), db.cursor() as c:
+        c.execute("SELECT current_database(), current_schema()")
+        exigir(c.fetchone() == (banco, "juliani"), "alvo da chave errado")
+        c.execute("""
+            INSERT INTO core_parametrosistema
+                (empresa_id, chave, valor, descricao, atualizado_em)
+            SELECT id, 'batida_recalculo_na_fila', %s, '', now()
+              FROM colaboradores_empresa
+            ON CONFLICT (empresa_id, chave)
+            DO UPDATE SET valor = EXCLUDED.valor,
+                          atualizado_em = EXCLUDED.atualizado_em
+        """, ["1" if jeito == "B" else "0"])
+        c.execute("""
+            SELECT count(*)
+              FROM colaboradores_empresa e
+             WHERE NOT EXISTS (
+                SELECT 1 FROM core_parametrosistema p
+                 WHERE p.empresa_id = e.id
+                   AND p.chave = 'batida_recalculo_na_fila'
+                   AND p.valor = %s
+             )
+        """, ["1" if jeito == "B" else "0"])
+        exigir(c.fetchone()[0] == 0, "chave incompleta")
+>>>>>>> NOVO
+
+<<<<<<< VELHO
+    evento_real = registro._fechamento_por_evento
+=======
+    evento_real = registro._fechamento_por_evento
+    dias_real = turnos.dias_do_salvamento
+
+    def dias_observados(*args, **kwargs):
+        dias = dias_real(*args, **kwargs)
+        alvo = getattr(local, "dias_evento", None)
+        if alvo is not None:
+            dias = tuple(dias)
+            alvo.update(dias)
+        return dias
+
+    turnos.dias_do_salvamento = dias_observados
+>>>>>>> NOVO
+
+<<<<<<< VELHO
+    def evento_observado(colaborador, quando, motivo, **kwargs):
+=======
+    def evento_observado(colaborador, quando, motivo, **kwargs):
+        original = getattr(local, "original", None)
+        if original is None or not kwargs.get("criada"):
+            return evento_real(colaborador, quando, motivo, **kwargs)
+
+        dias = set(kwargs.get("dias_lavrados", ()))
+        if kwargs.get("data_turno") is not None:
+            dias.add(kwargs["data_turno"])
+        local.dias_evento = dias
+        try:
+            return evento_real(colaborador, quando, motivo, **kwargs)
+        finally:
+            local.dias_evento = None
+            with mutex:
+                dias_esperados[original] = (colaborador.pk, dias)
+
+    def _antes_evento_observado(colaborador, quando, motivo, **kwargs):
+>>>>>>> NOVO
+
+<<<<<<< VELHO
+            jeito == "A"
+            and original is not None
+=======
+            original is not None
+>>>>>>> NOVO
+
+<<<<<<< VELHO
+        retorno, vetos = mensal_real(
+            mes, ano, *args, retornar_barrados=True, **kwargs)
+=======
+        queria_vetos = kwargs.pop("retornar_barrados", False)
+        retorno, vetos = mensal_real(
+            mes, ano, *args, retornar_barrados=True, **kwargs)
+>>>>>>> NOVO
+
+<<<<<<< VELHO
+        transaction.on_commit(confirmar)
+        return retorno
+=======
+        transaction.on_commit(confirmar)
+        return (retorno, vetos) if queria_vetos else retorno
+>>>>>>> NOVO
+
+<<<<<<< VELHO
+    def registrar_observado(*args, **kwargs):
+=======
+    def registrar_observado(*args, **kwargs):
+        local.consultas = 0
+        local.consultas_chave = 0
+        local.chave_s = 0.0
+
+        def capturar(execute, sql, params, many, context):
+            chave = (
+                "core_parametrosistema" in sql.lower()
+                and "batida_recalculo_na_fila" in str(params)
+            )
+            local.consultas += 1
+            local.consultas_chave += int(chave)
+            t0 = time.monotonic()
+            try:
+                retorno = execute(sql, params, many, context)
+            finally:
+                if chave:
+                    local.chave_s += time.monotonic() - t0
+            if sql.lstrip().upper().startswith('INSERT INTO "PONTO_BATIDA"'):
+                transaction.on_commit(
+                    lambda: setattr(local, "commit_em", timezone.now()) [nao verificado]
+                )
+            return retorno
+
+        with connections["default"].execute_wrapper(capturar):
+            return registro.registrar_batida(*args, **kwargs)
+
+    def _antes_registrar_observado(*args, **kwargs):
+>>>>>>> NOVO
+
+<<<<<<< VELHO
+                    finalmente_placeholder
+=======
+>>>>>>> NOVO
+```
+
+```python
+<<<<<<< VELHO
+                        fim_porta = time.monotonic()
+                    finally:
+                        with mutex:
+                            ativos -= 1
+=======
+                    finally:
+                        fim_porta = time.monotonic()
+                        resultado.update(
+                            segundos=fim_porta - inicio,
+                            consultas=local.consultas,
+                            consultas_chave=local.consultas_chave,
+                            chave_s=local.chave_s,
+                        )
+                        with mutex:
+                            ativos -= 1
+>>>>>>> NOVO
+
+<<<<<<< VELHO
+                        atraso_disparo=max(0, inicio - previsto),
+=======
+                        atraso_disparo=max(0, inicio - previsto),
+                        resposta=digest((
+                            nova.colaborador_id, nova.timestamp,
+                            nova.tipo, nova.origem,
+                            getattr(nova, "tipo_registro", None),
+                            conflito is None,
+                        )),
+>>>>>>> NOVO
+
+<<<<<<< VELHO
+    def executar_cron():
+=======
+    conta_commit = {}
+    consumir_real = reconciliador.consumir_eventos_celula
+
+    if jeito == "B":
+        # app/chamados/reconciliador.py:1780-1813
+        consumir_pedido_real = reconciliador._consumir_recalculo_da_regen
+
+        def consumir_pedido_observado(evento_id, agora):
+            resultado = consumir_pedido_real(evento_id, agora)
+
+            def confirmar():
+                with mutex:
+                    conta_commit.setdefault(evento_id, timezone.now())
+
+            transaction.on_commit(confirmar)
+            return resultado
+
+        reconciliador._consumir_recalculo_da_regen = consumir_pedido_observado
+
+    def consumir_observado(*args, **kwargs):
+        r = consumir_real(*args, **kwargs)
+        with mutex:
+            cron["disparos"] += 1
+            cron["falhas"] += r["falhas"]
+            cron["eventos"] += r["eventos"]
+        return r
+
+    reconciliador.consumir_eventos_celula = consumir_observado
+
+    def executar_cron():
+        # app/config/crons.py:451
+        # app/chamados/management/commands/consumir_eventos_celula.py:18-31
+        conexao = None
+        try:
+            conexao = abrir("cron")
+            pronta.wait(timeout=30)
+            partida.wait()
+            tick = 0
+            while tick < JANELA and not parar.is_set():
+                if parar.wait(max(0, inicio_monotono + tick - time.monotonic())):
+                    break
+
+                antes = cron["disparos"]
+                call_command("consumir_eventos_celula",
+                             stdout=StringIO(), stderr=StringIO())
+                if cron["disparos"] == antes:
+                    cron["pulou_trava"] += 1
+
+                tick += 60
+                while tick < JANELA and inicio_monotono + tick < time.monotonic():
+                    cron["pulou_atrasado"] += 1
+                    tick += 60
+        except Exception:
+            errar("cron")
+            pronta.abort()
+        finally:
+            if conexao is not None:
+                conexao.close()
+
+    def _antes_executar_cron():
+>>>>>>> NOVO
+
+<<<<<<< VELHO
+            "pedido_recalculo", "recalculado_em",
+=======
+            "pedido_recalculo", "criado_em", "recalculado_em",
+>>>>>>> NOVO
+
+<<<<<<< VELHO
+    threads = [
+        threading.Thread(target=executar_batidas, daemon=True)
+=======
+    def fila_viva():
+        return reconciliador.eventos_pendentes(
+            EventoCelula.objects.filter(pk__gt=ultimo_evento)
+        ).count()
+
+    def recorte_contas():
+        colabs_lote = Colaborador.objects.in_bulk(
+            {b.colaborador_id for b in lote}
+        )
+        chaves_lote = set()
+        for cid, dias in dias_esperados.values():
+            for d in dias:
+                m, a = fechamento.competencia_do_fato(colabs_lote[cid], d)
+                chaves_lote.add((cid, m, a))
+        return colabs_lote, chaves_lote
+
+    def pendencias_lote():
+        from ponto.services.conta_pendente import conta_pendente
+        colabs_lote, chaves_lote = recorte_contas()
+        mapa = conta_pendente(
+            pessoas=list(colabs_lote),
+            competencias={(m, a) for _, m, a in chaves_lote},
+        )
+        return set(mapa) & chaves_lote
+
+    def montar_txt():
+        # app/folha/views.py:226-317
+        # app/folha/export.py:864-932,955-1032
+        from folha.export import (
+            codigo_no_sistema_dominio, classificar_export,
+            montar_linhas_export, validar_layout_dominio,
+        )
+        from ponto.services.conta_pendente import conta_pendente
+
+        blocos = []
+        pessoas_pendentes = set()
+        pendentes_com_linha = set()
+        pendentes_da_rajada = set()
+        emitidas = set()
+
+        with transaction.atomic():
+            with db.cursor() as c:
+                c.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ READ ONLY")
+
+            colabs_lote, chaves_lote = recorte_contas()
+            recortes = {
+                (colabs_lote[cid].empresa_id, mes, ano)
+                for cid, mes, ano in chaves_lote
+            }
+            exigir(bool(recortes), "TXT sem competencia")
+
+            for eid, mes, ano in sorted(recortes):
+                empresa = empresas[eid]
+                empresa.refresh_from_db()
+                codigo_no_sistema_dominio(empresa)
+
+                gravados = FechamentoMensal.objects.filter(
+                    colaborador__empresa_id=eid, mes=mes, ano=ano,
+                    status__in=("aberto", "aprovado"),
+                )
+                exigir(gravados.exists(), "TXT sem fechamento gravado")
+
+                fechs_lido = list(fechamento.recalcular_fechamento_mes(
+                    mes, ano, empresa_id=eid,
+                    somente_leitura=True, retornar_objeto=True,
+                    propagar_falha=True,
+                ).values())
+
+                pendentes = conta_pendente(
+                    pessoas=[f.colaborador_id for f in fechs_lido],
+                    competencias={(mes, ano)},
+                )
+                itens = classificar_export(
+                    empresa, mes, ano, fechamentos=fechs_lido,
+                    abertos_gravados=dict(gravados.values_list(
+                        "colaborador_id", "turnos_abertos"
+                    )),
+                    contas_pendentes=pendentes,
+                )
+                emissores = {}
+                linhas, _ = montar_linhas_export(
+                    empresa, mes, ano, itens=itens,
+                    fechamentos=fechs_lido, emissores=emissores,
+                )
+                exigir(not validar_layout_dominio(linhas), "layout TXT invalido")
+
+                com_linha = {
+                    cid for por_matricula in emissores.values()
+                    for cid in por_matricula
+                }
+                pend_ids = {cid for cid, _, _ in pendentes}
+                pessoas_pendentes.update(pend_ids)
+                pendentes_com_linha.update(pend_ids & com_linha)
+                emitidas.update(com_linha)
+
+                novos_pendentes = set(EventoCelula.objects.filter(
+                    pk__gt=ultimo_evento,
+                    colaborador_id__in=pend_ids,
+                    pedido_recalculo__tipo="batida",
+                    recalculado_em__isnull=True,
+                ).values_list("colaborador_id", flat=True))
+                pendentes_da_rajada.update(
+                    novos_pendentes & com_linha & set(colabs_lote)
+                )
+
+                # A ordem retornada pelo montador e preservada.
+                blocos.append((eid, mes, ano, tuple(linhas)))
+
+        resumo = {
+            "competencias": len(blocos),
+            "linhas": sum(len(bloco[3]) for bloco in blocos),
+            "pessoas_com_linha": len(emitidas),
+            "pessoas_pendentes": len(pessoas_pendentes),
+            "pendentes_com_linha": len(pendentes_com_linha),
+            "pendentes_da_rajada_com_linha": len(pendentes_da_rajada),
+            "sha256": digest(blocos),
+        }
+        return blocos, resumo
+
+    txt_antes = None
+    txt_depois = None
+    txt_igual = False
+
+    threads = [
+        threading.Thread(target=executar_batidas, daemon=True)
+>>>>>>> NOVO
+
+<<<<<<< VELHO
+        inicio_monotono = time.monotonic() + 61 - (time.time() + 1) % 60
+=======
+        inicio_monotono = time.monotonic() + 1
+>>>>>>> NOVO
+
+<<<<<<< VELHO
+            time.sleep(.02)
+=======
+            if indice == n and len(respostas) == n:
+                todas_gravadas = all("pk" in r for r in respostas)
+                if jeito == "B" and txt_antes is None and todas_gravadas:
+                    txt_antes = montar_txt()
+                    if not txt_antes[1]["pendentes_da_rajada_com_linha"]:
+                        errar("txt_sem_pendente_da_rajada")
+
+                if fila_viva() == 0:
+                    if jeito != "B":
+                        break
+
+                    novas_ids = [r["pk"] for r in respostas if "pk" in r]
+                    sem_pedido = registro.batidas_sem_pedido_recalculo(
+                        agora=timezone.now()
+                    ).filter(pk__in=novas_ids).exists()
+                    if not sem_pedido and not pendencias_lote():
+                        break
+
+            time.sleep(.02)
+>>>>>>> NOVO
+
+<<<<<<< VELHO
+    boas = [r for r in respostas if "pk" in r]
+=======
+    exigir(not vivas, "threads residuais")
+    observar_eventos()
+    verificar_sessoes(db)
+
+    fila_restante = fila_viva()
+    if fila_restante:
+        erros["fila_nova_viva"] += fila_restante
+
+    contas_restantes = len(pendencias_lote()) if jeito == "B" else 0
+    if contas_restantes:
+        erros["contas_restantes"] += contas_restantes
+
+    if jeito == "B" and txt_antes is not None:
+        if not fila_restante and not contas_restantes:
+            txt_depois = montar_txt()
+            txt_igual = (
+                txt_antes[0] == txt_depois[0]
+                and txt_antes[1]["pendentes_da_rajada_com_linha"] > 0
+                and txt_antes[1]["linhas"] > 0
+            )
+        if not txt_igual:
+            errar("txt_divergente_ou_incompleto")
+
+    boas = [r for r in respostas if "pk" in r]
+>>>>>>> NOVO
+
+<<<<<<< VELHO
+        if jeito == "A":
+=======
+        if jeito in ("A", "D"):
+>>>>>>> NOVO
+
+<<<<<<< VELHO
+        realizados = {
+            (e["pedido_recalculo"]["mes"], e["pedido_recalculo"]["ano"])
+            for e in pedidos
+        }
+        if not realizados <= comps or len(pedidos) != len(realizados):
+            erros["cobertura_B"] += 1
+
+        quitada = quitacoes_visiveis.get(r["pk"])
+        if not comps or quitada is None or any(
+            e["pk"] not in baixas_visiveis for e in pedidos
+        ):
+            censuradas += 1
+            continue
+
+        atrasos_visiveis.append((quitada - r["commit_em"]).total_seconds()) [nao verificado]
+        if pedidos:
+            atrasos.append((max(e["recalculado_em"] for e in pedidos)
+                            - r["commit_em"]).total_seconds()) [nao verificado]
+        else:
+            sem_carimbo += 1
+=======
+        # app/ponto/services/conta_pendente.py:86-90
+        from ponto.services.conta_pendente import dias_do_pedido
+
+        realizados = {
+            fechamento.competencia_do_fato(colabs[r["cid"]], d)
+            for e in pedidos
+            for d in dias_do_pedido(SimpleNamespace(**e))
+        }
+        inline = {
+            (m, a) for m, a, ok, _ in mensais_a[original] if ok
+        }
+        quitada = quitacoes_visiveis.get(r["pk"])
+
+        completas = (
+            bool(comps)
+            and realizados <= comps
+            and (realizados | inline == comps or quitada is not None)
+            and all(
+                e["recalculado_em"] is not None
+                and e["pk"] in conta_commit
+                and e["processado_em"] is not None
+                for e in pedidos
+            )
+            and (bool(pedidos) or quitada is not None)
+        )
+        if not completas:
+            censuradas += 1
+            continue
+
+        for e in pedidos:
+            segundos = (
+                conta_commit[e["pk"]] - e["criado_em"]
+            ).total_seconds()
+            atrasos.append(segundos)
+            atrasos_visiveis.append(
+                (baixas_visiveis[e["pk"]] - e["criado_em"]).total_seconds()
+            )
+
+        if not pedidos:
+            sem_carimbo += 1
+>>>>>>> NOVO
+
+<<<<<<< VELHO
+    # Hash dos números finais para comparação entre os jeitos.
+=======
+    exigir(not any(t < 0 for t in atrasos), "tempo de conta negativo")
+
+    # app/ponto/models.py:286-484
+    # Cada campo recebe seu próprio resumo para localizar divergencia
+
+[truncado em 20000 de 31760 caracteres]
 
 ## 29/12 08:28 · sessao 5bfcaecebc8c · ESCOPO-POR-BASE · construtor · origem=Code
 
@@ -479,86 +1070,4 @@ RESUMO: bloqueia 2 | fila 4 | commit 15b5c0d08772221d92db61ac03d77710103de5f0 | 
 
 Hash independente, execução dos testes, mutantes e comportamento em produção [nao verificado]. [nao verificado]
 
-## 29/12 07:47 · sessao cf739b8e6e7b · ESMERIL-V2 · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 2 | observacoes 7 | proximo: corrigir o despacho das medidas e seguir os itens 1 a 3 | onde: CLAUDE.md:338
-
-**DIVERGENCIA**
-
-- (1) FOLGA — Verde. A dispensa dos dois bloqueios é expressa. Os demais portões continuam valendo. `x_1_aval.txt:5`, `app/docs/CORTES.md:3345`.
-- (2) ARQUIVOS — Verde. A fatia pertence à obra que modifica as autoridades de acesso, conforme a ENTRADA-DE-OBRA (4). `CLAUDE.md:273-277`. [nao verificado]
-- (3) BIBLIOTECAS — Verde. O agrupamento das trocas respeita a regra de rebuild. `.claude/skills/infra-operacional/SKILL.md:21`.
-- (4) LOGIN — Vermelho. O aval diz “por Codex leitura”; o plano atribui a medida à sessão. A regra diz “Sessao principal nao faz sonda [...] nem contagem inline”. Correção: Codex leitura com dados raspados. `x_1_aval.txt:8`, `CLAUDE.md:326-338`.
-- (5) BATIDA SEM REDE — Vermelho pelo mesmo motivo. Correção: despachar a medida pelo Codex, usando a porta de sonda existente. `x_1_aval.txt:9`, `CLAUDE.md:328-338`, `.claude/skills/codex-e-agentes/SKILL.md:19-20`.
-
-**OBSERVACAO — conferência do plano**
-
-- O1. Folga: confirmar a dependência AUSENCIA-UMA-VIGENTE no ar, manter os testes de escalas, prova na sombra e AVISO após deploy. `app/docs/CORTES.md:3338,3344-3347`.
-- O2. Arquivos: incluir titular, órfãos, quadro neutro, isolamento entre clientes e testes por pasta. `tem_acao` recebe ações alternativas (OU); direitos cumulativos exigem conferências separadas. `x_1_aval.txt:6,14`, `app/colaboradores/mixins.py:322-337`.
-- O3. O Dockerfile principal está dentro de `app/`, portanto cabe ao construtor Codex caso precise mudar. Caddyfile e mensageria ficam fora dessa faixa. `app/Dockerfile:37-38`, `.claude/skills/codex-e-agentes/SKILL.md:36-44`.
-- O4. Bibliotecas: preservar os grupos 1+3, 4+5 e 2+6, segunda imagem derivada da primeira, teto 180/220 e uma volta por imagem. Falha exclui a biblioteca; AVISO inclui tempo parado e janela. `x_1_aval.txt:7`.
-- O5. Login: a medida deve investigar bloqueio anterior ao sistema. O log registra origem, rota e status; a recusa web renderiza HTML, enquanto a API devolve status explícito. `app/gunicorn.conf.py:48-49`, `app/core/views.py:77-81`, `app/api/views_core.py:206-211`.
-- O6. PWA: o contrato deve incluir abertura sem rede, identidade da fila, desfecho do 400, 5xx e câmera, com causa da reversão e RED offline. `app/docs/BACKLOG.md:2125,2740,2835`, `x_1_aval.txt:9`.
-- O7. A ordem proposta está conforme o corte. Ambos os contratos voltam em AVISO, com teto e uma recomendação. `x_1_aval.txt:10-12`.
-
-**NAO VERIFICADO**
-
-- Registro dos dois cortes de 29/12 na cópia, estado atual do segundo comboio, código final da folga e respectivos resultados de testes. [nao verificado] [nao verificado]
-- BACKLOG da folga diverge em atualização temporal do anexo, que traz a parada posterior. `app/docs/BACKLOG.md:2954`; atualização na árvore viva [nao verificado].
-- Recusas reais de login, bloqueios externos, população PWA, aparelhos compartilhados, cobertura do aplicativo iPhone e perdas de acesso por setor. [nao verificado]
-
-**3. BIBLIOTECAS**
-
-- Sim. A trava aceita comando arbitrário e mantém o `flock` durante sua execução. `bin/trava_teste.sh:14-20,266-273,328-338`.
-- Usar contêiner irmão, `$TESTE_DOCKER`, `teste_envfile`, LABELS da régua, montagem existente e settings CI. `bin/suite.sh:834-895`, `.claude/skills/suite-e-pistas/SKILL.md:45`.
-- Um run por banco, com veredito pelo rc do processo. `CLAUDE.md:146-149`, `app/docs/LEIS.md:103`.
-- Fora da bateria de host, que voltou a exigir VM exclusiva e carga de um minuto abaixo de 5. `app/docs/CORTES.md:1551,1554,1558,2364`.
-- A suite normal e as pistas usam `saas-hasner-core:latest`; o certificado de pouso continua pelas pistas após a troca. `bin/suite.sh:876-895`, `bin/pista_roda.sh:38-49`, `.claude/skills/suite-e-pistas/SKILL.md:46`.
-- Core: `app/requirements.txt:12-33`, consumido por `app/Dockerfile:37-38`; serviços core e UI. `app/docs/TICKETS.md:903`, `app/docs/INFRA.md:37-43`.
-- Mensageria: `mensageria/requirements.txt:1-5`, consumido por `mensageria/Dockerfile:1-4`; serviço mensageria. `docker-compose.mensageria.yml:1-4,24`.
-- Atenção ao teste da mensageria: host `db` fixo, banco configurável. Exige ambiente isolado. `mensageria/config/settings.py:30-36`.
-- Compose principal excluído do versionamento. Mapeamento efetivo das imagens na VM [nao verificado]. `.gitignore:40-41`.
-
-**4. ARQUIVOS — portas adicionais**
-
-- Maço de holerites, que lê os PDFs diretamente. `app/holerite/views.py:917-948`.
-- ZIP de atestados, que abre os documentos diretamente. `app/relatorios/views.py:350-398`, `app/ponto/services/atestados_lote.py:135-157`.
-- Espelho avulso mensal e de período livre. `app/relatorios/views.py:1110-1205`.
-- Espelho de rescisão e histórico, já com alcance pessoal. `app/folha/views_rescisao.py:90-111`.
-- TXT e PDF de exportação da folha, com guarda de direito. `app/folha/views.py:664-679,957-975`.
-- Preservar download nativo pelo titular e link assinado. `app/api/views.py:1233-1272`, `app/holerite/views.py:1416-1439`.
-- `/plano/*` contorna a autorização Django. Conteúdo pessoal nessa pasta [nao verificado]. `Caddyfile:34-36`.
-
-**5. O que segura cada entrega**
-
-- (1) Dependência no ar, junção provada, suite certificada, bateria, APROVA-DIFF e deploy. Desconto, falta indevida, abono sem motivo ou trilha e pergunta reaberta continuam bloqueando. `app/docs/CORTES.md:3344-3347`, `x_1_aval.txt:5`.
-- (2) Tela que grava e conta de campo prontas; virada autorizada; provas por pasta, contagens e nova certificação da árvore que sobe. `x_1_aval.txt:6,14`, `app/docs/CORTES.md:3316`.
-- (3) Provas da imagem candidata, comandos de troca e volta, janela medida e autorização expressa para recriar serviços. `x_1_aval.txt:7`.
-- (4) Medida agregada e contrato completo, com recuperação do bloqueio, em AVISO. `x_1_aval.txt:8,10`.
-- (5) Medida do risco; abaixo de dez, lista; a partir de dez, contrato completo em AVISO. `x_1_aval.txt:9-10`.
-
-## 29/12 07:40 · sessao 8f886c73253b · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 1 | commit 721130a1c33ee0468558c08bc3370cf5c4444935 | proximo: corrigir import e rever primeiro passo | onde: app/ponto/services/conta_pendente.py:18
-
-**Bloqueio 1 — incompatibilidade na janela do pouso.** [nao verificado]
-
-1. Worker antigo recebe POST em `/ponto/offline-pendentes/` e carrega `registro_batida` antigo. (app/ponto/views.py:464)
-2. O primeiro passo chega ao disco enquanto o worker conserva o módulo antigo em memória. (bin/deploy.sh:4)
-3. O mesmo worker abre o espelho pela primeira vez, carregando `espelho.py` novo, que importa `conta_pendente.py`. (app/ponto/views.py:163, app/ponto/services/espelho.py:12)
-4. O import de `obrigacoes_excepcionais` encontra o módulo antigo sem esse nome e levanta `ImportError`. (app/ponto/services/conta_pendente.py:18)
-5. O checador não alcança essa cadeia porque examina imports dentro de funções. (bin/import_tardio_contra_o_ar.py:64)
-
-**Demais conferências**
-
-- Só soma pelo x_2 fornecido. Imports sem ciclo aparente ou carregamento antecipado de modelos. A declaração do juiz altera intencionalmente o catálogo e o diagrama. (app/ponto/registro_batida.py:1, app/core/juizes.py:330, app/core/management/commands/gerar_diagrama.py:344)
-- Nenhum chamador de produção encontrado para executar as funções novas. (app/chamados/reconciliador.py:1585, app/ponto/registro_batida.py:171, app/ponto/services/espelho.py:144, app/relatorios/cartao_pela_celula.py:212)
-- Os quatro corpos conferem com x_3, ressalvada a mudança dos imports. (app/ponto/services/conta_pendente.py:24-81)
-- Juiz declarado conforme o corte e com função existente. (app/docs/CORTES.md:2286, app/core/juizes.py:330, app/ponto/services/conta_pendente.py:84)
-- Proibido preservado no diff fornecido. A chave tem somente leitor novo e nenhuma exposição encontrada na tela de parâmetros. (app/ponto/registro_batida.py:171, app/core/views_config.py:581)
-
-**Fila 1 — dono: construtor da obra.** Completar o cabeçalho `@chama` com `escala/models.py` e `ponto/turnos.py`, dependências efetivas omitidas. (app/ponto/services/conta_pendente.py:10-14,27,69)
-
-Hash e pai sem confirmação independente, pois a cópia não contém metadados Git. Ocorrência em produção, suíte e bateria [nao verificado]. [nao verificado]
-
-_8365 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8367 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

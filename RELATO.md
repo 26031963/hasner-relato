@@ -28391,3 +28391,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:30 colhido ESCOPO-POR-BASE construtor_tc9/r.rc (08:28 rc=0): acerto de teste da conta de campo entregue em 550 de 550 linhas, sem mexer no produto; commit 2a247dcdb
 - 08:30 colhido PILHA-DA-BATIDA-RECALCULO-INLINE construtor_g9/r.rc (08:26 rc=0): o teste da conta pendente no turno da noite entregue em 22 linhas; commit 3acf8396c
 - 08:30 Provas curtas na VM, no banco de teste, enquanto a bateria não abre: r_g9 (batida) e r_tc9 (conta de campo, 8 defeitos e o código certo); as leituras verif_c39p3 e verif_campo2 abrem sozinhas com elas verdes
+- 08:34 colhido PILHA-DA-BATIDA-RECALCULO-INLINE roteiro_c39p2/r.rc (08:33 rc=0): roteiro da medida em três jeitos; acrescentei a etapa que aplica as sete mudanças de banco só no banco lateral
+- 08:34 colhido PILHA-DA-BATIDA-RECALCULO-INLINE r_g9/r.rc (08:33 rc=0): código certo verde e o defeito do turno da noite pego pelo teste novo; com isso os 9 defeitos do segundo passo têm teste
+- 08:34 Medida da batida na sombra largada às 08:34 (mede_c40), pico das 07:00 de 28/12, duas rodadas de cada jeito, para antes das 09:14
+- 08:37 colhido PILHA-DA-BATIDA-RECALCULO-INLINE verif_c39p3/r.rc (08:36 rc=0): a leitura do segundo passo não bloqueou; na fila, os dois pontos já aceitos por corte e um antigo, a criação de empresa que grava o dia de corte sem trilha própria
