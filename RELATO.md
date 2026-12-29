@@ -29142,3 +29142,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:48 aval BATIDA-A-UMA-VOLTA-2912-1846 registrado; conferência no Codex largada, construtor atrás dela
 - 18:48 DESPACHO PILHA-DA-BATIDA-RECALCULO-INLINE: conferência do aval, volta da trava e leitura -> Codex | prova e volta do meio -> pista | medida -> sombra | leitura final -> opus
 - 18:54 colhido FOLHA-GESTAO-ETAPA-3 r_icone/r.rc (18:51 rc=1) os 16 defeitos caem, mas o código certo tem 8 vermelhos em 5 testes; volto à cópia antes da suíte
+- 19:00 Folha: três testes acompanham o menu novo (ec496e7b4), dentro do teto (180); Rescisão: MAPA.md conta a porta nova (574456338), senão a suíte cairia; pilha remontada, topo 5c9b4ab15; r_icone2 na pista 3 e o resto religado atrás
+- 19:00 ROTINAS: agenda e selo prontos na cópia (17 linhas de produto, 49 de teste), oito defeitos e a agenda antiga caem; falta desenho, commit e leitura
