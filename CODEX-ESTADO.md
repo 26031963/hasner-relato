@@ -1,7 +1,94 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 13:36** · publicado em **29/12/2026 13:40** (UTC-3)
+> Ultima resposta processada: **29/12/2026 14:27** · publicado em **29/12/2026 14:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 14:27 · sessao f547b8897b0d · ESCOPO-POR-BASE · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar R1, R2, R3 e mutantes | onde: app/core/media_protegida.py:96
+
+- **D-1 cumprida.** `_travar_usuario(user.pk)` dentro da transação existente (`app/core/media_protegida.py:93-97`).
+- **Importação sem ciclo na leitura estática.** As dependências de `core/credenciais.py:48-71` não retornam ao módulo de mídia (`app/api/credencial.py:28-29`, `app/colaboradores/services/colaborador.py:31-33`).
+- **D-2 cumprida.** Batida fixada em 29/12/2026, às 12h UTC (`app/core/tests/test_media_protegida.py:66`).
+
+**Teto conferido por `git diff --numstat`**
+
+| Categoria | Total | Teto |
+|---|---:|---:|
+| Produto | 152 | 180 |
+| Teste | 219 | 220 | [nao verificado]
+
+**Mutantes para certificação**
+
+- R1 — Restaurar a consulta própria com `select_for_update()` e seu import. Deve derrubar a catraca (`app/chamados/tests/test_e1_v7_catracas.py:387-390`).
+- R2 — Restaurar `timezone.now()` e o import Django. Deve derrubar o selo (`app/core/tests/test_selo_teste_sem_relogio.py:67-71`).
+
+R3 preservado no código, inclusive a assertiva de trilha única (`app/core/tests/test_media_protegida.py:191-203`).
+
+`git diff --check` passou. Somente os dois arquivos autorizados foram alterados. R1, R2, R3 e mutantes aguardam execução pelo Code [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/core/media_protegida.py::_anotar_orfao, testemunha=app/core/credenciais.py::_travar_usuario, RED=R1 e R2, quem-mais-le=1, juizes novos=0, padrao=Single Source of Truth
+
+## 29/12 14:27 · sessao 4443b5d49ea5 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: aguardar a vez da construção | onde: app/docs/CORTES.md:3710
+
+**DIVERGENCIA**
+
+Nenhuma identificada nas regras vivas aplicáveis e nos limites do aval fornecido. (CLAUDE.md:31-33,213-215)
+
+**CONFERÊNCIA ITEM A ITEM**
+
+1. Segue. Respeitada também a prontidão da tela que grava e da conta de campo. (app/docs/BACKLOG.md:2957)
+2. Segue. A construção pela sessão está expressamente autorizada pelo x_1, com as emendas necessárias. (CLAUDE.md:325-337, app/docs/LEIS.md:149)
+3. Segue. Os tetos de 60 linhas de produto, 180 de teste e uma volta correspondem ao aval, incluindo a D-7. (CLAUDE.md:31-34) [nao verificado]
+4. Segue. A D-7 corrigida contempla compilação, RED, defeitos plantados, volta intermediária e inteira. (CLAUDE.md:22,151-154, .claude/skills/raias-e-pouso/SKILL.md:24)
+5. Segue. A substituição excepcional do verificador está expressamente autorizada pelo x_1. (app/docs/CORTES.md:1756-1759)
+6. Segue. Inteira verde e leitura final independente obrigatórias. (.claude/skills/cura-e-selos/SKILL.md:50-57)
+7. Segue. Virada autorizada, prova refeita e medida das perdas antes do pouso. (app/docs/CORTES.md:3710)
+8. Segue. A dispensa termina nesta fatia, conforme x_1(4). (CLAUDE.md:325-337)
+
+**OBSERVACAO**
+
+- Item 2. Os cinco acertos da D-7 cabem no teste autorizado. As contas de teste e o caminho do anexo justificam a previsão, preservadas as conferências existentes. (app/ponto/tests/test_servir_documento.py:14, app/holerite/tests/test_selo_matriz_dp.py:219, app/holerite/tests/test_contract_lapide_nao_vaza.py:100, app/holerite/tests/test_selo_ver_visualizador.py:48, app/chamados/tests/test_chamado_interno_colab.py:524)
+- Item 2. Nenhuma tela ou arquivo proibido está previsto. O censo corrigido do holerite contempla a guarda compartilhada e a gravação da entrega. (app/holerite/views.py:1281,1343,1373,1451,1463)
+- Item 4. Qualificar R4 como titular comum, conforme D-4. O teste antigo exige que o titular gestor continue abrindo seus anexos internos. (app/chamados/tests/test_chamado_interno_colab.py:529-545)
+- Item 4. Em R7, interpretar igualdade como decisão de acesso, preservando as respostas próprias de cada porta. (app/ponto/views.py:2153, app/relatorios/views.py:1095,1374)
+- Item 5. Continua obrigatória a triagem dos achados pela sessão. (.claude/skills/cura-e-selos/SKILL.md:42-49)
+
+**NAO VERIFICADO**
+
+- Commit e guarda da fatia 1, dossiê completo, estado dos comboios e medida de produção. [nao verificado] [nao verificado]
+- Registro do x_1 nos documentos da cópia. A conferência utiliza o anexo fornecido. [nao verificado]
+
+## 29/12 14:26 · sessao dfc3335cec85 · ESCOPO-POR-BASE · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir REDs, mutantes e suíte | onde: app/core/observ.py:109
+
+**Correções entregues na cópia**
+
+- D-1 — `connection` importada somente no ramo de autoria implícita da requisição. `app/core/observ.py:109` e `:119`.
+- D-2 — `CORTES` incluído nos documentos históricos. `app/core/tests/test_crons_na_documentacao.py:28`.
+
+**Teto acumulado (`git diff --numstat`)**
+
+| Arquivo | Adições | Remoções | Total |
+|---|---:|---:|---:|
+| app/core/observ.py:109 | 10 | 4 | 14/16 |
+| app/core/tests/test_trilha_com_contexto.py:64 | 9 | 1 | 10 |
+| app/tenants/test_control_plane.py:40 | 9 | 1 | 10 |
+
+Produto **14/16**. Testes **20/20**. D-2 à parte, uma linha substituída. [nao verificado]
+
+**Mutantes a plantar**
+
+- D-1 — Restaurar `from django.db import connection, transaction` na linha 109 e remover a importação da linha 119. R1 deve reproduzir os quatro erros e oito falhas do anexo x_2. `app/ponto/tests/test_regen_previsto_exato.py:106` e `app/ponto/tests/test_os6_turno_aberto_saida.py:467`.
+- D-2 — Trocar `HANDOFF|CORTES` por `HANDOFF`. R2 deve voltar a acusar `ensaio (06:53` nos dois registros históricos. `app/core/tests/test_crons_na_documentacao.py:122`.
+- Contraprova R2 — Inserir a mesma frase em um documento comum de `app/docs/` deve reprová-lo. `app/core/tests/test_crons_na_documentacao.py:103` e `:122`.
+
+A cópia contém somente as duas alterações solicitadas. `git diff --check` passou. [nao verificado]
+
+Execução dos REDs, mutantes e suíte reservada ao Code **[nao verificado]**. [nao verificado]
 
 ## 29/12 13:36 · sessao 9a9b01b7dbcb · ESCOPO-POR-BASE · verificador · origem=Code
 
@@ -382,106 +469,4 @@ Teto respeitado. Nenhuma asserção alterada. Suíte, RED e mutantes [nao verifi
 
 Não executei alterações nesta fatia. O diff, a contagem de linhas e os testes R1–R7 permanecem pendentes. [nao verificado] [nao verificado]
 
-## 29/12 12:33 · sessao 045da49c32fb · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 5 | proximo: relançar o pouso | onde: x_3_portao_antes_depois.txt:3-14 [nao verificado]
-
-**DIVERGENCIA**
-
-Nenhuma nas mudanças apresentadas. As duas divergências anteriores foram corrigidas. `x_3_portao_antes_depois.txt:3-14`
-
-**OBSERVACAO**
-
-- **Item 1. Segue.** `verif_inv` exige exclusivamente o hash do laudo e a árvore autorizada. O novo aval exige recibo com rc zero e hash do laudo vivo. Os demais portões conservam suas condições. `x_3_portao_antes_depois.txt:3-14`, `bin/disjuntor.py:3435,3493-3530`.
-- **Item 2. Segue.** O plano incorporou todas as exigências antes omitidas. `x_1_aval.txt:6,12`, `.claude/skills/raias-e-pouso/SKILL.md:41-48,62-64`, `app/docs/CORTES.md:3350`.
-- **Item 3. Segue.** Cura, emenda, tetos e rito compatíveis. `x_1_aval.txt:7,9`, `.claude/skills/codex-e-agentes/SKILL.md:22-35`, `app/docs/LEIS.md:133`.
-- **Item 4. Segue.** Registro de conduta expressamente autorizado. `x_1_aval.txt:8`, `app/docs/LEIS.md:133,140`.
-- **Item 5. Segue.** Restrições preservadas integralmente no plano. `x_1_aval.txt:11`, `CLAUDE.md:159,194-196`.
-
-**NAO VERIFICADO**
-
-- Hash efetivo do laudo original, origem de `CX`, lançador completo, base viva, certificados, rearmes, recibos finais e composição do c41. [nao verificado]
-
-## 29/12 12:30 · sessao dec97d63dbc0 · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 2 | observacoes 3 | proximo: corrigir item 1 e reconferir | onde: x_3_portao_antes_depois.txt:7-12
-
-**DIVERGENCIA**
-
-- **Item 1.** O aval diz “outro achado continua segurando”. O `|| aceito_1230` permite que um laudo diferente, com resumo verde, passe pela condição antiga. Correção mínima: `verif_inv` exige exclusivamente `aceito_1230` após conferir o rc. Os demais mantêm a condição original. `x_1_aval.txt:5`, `x_3_portao_antes_depois.txt:11`, `CLAUDE.md:31-32`. [nao verificado]
-- **Item 1.** A conferência exigida pode passar com `confere.rc` vermelho ou desatualizado, pois o lançador exige apenas arquivo não vazio. Correção mínima: cobrar do novo aval recibo verde válido, vinculado ao hash do laudo, pelo juiz existente. `x_3_portao_antes_depois.txt:7`, `bin/disjuntor.py:3502-3530`.
-
-**OBSERVACAO**
-
-- **Item 2. Segue após corrigir o item 1.** Reutilizar suite e bateria da árvore certificada, com mudança exclusivamente documental, respeita a regra. Merge, deploy individual e reversão também. Falta explicitar a nova junção e suite se houver mudança de código, o comando pronto na parada que depender de autorização, a linha do pouso e o AVISO da folga. `x_1_aval.txt:6,12`, `.claude/skills/raias-e-pouso/SKILL.md:41-48,62-64`, `app/docs/CORTES.md:3159,3350`.
-- **Item 3. Segue.** A emenda da máscara é literal. A cura em comboio próprio, com os tetos e o rito propostos, é compatível. A prova deve cobrir também colisões, o selo pessoal e a preservação do formato do TXT. `x_1_aval.txt:7,9`, `x_2_laudo_verif_inv.txt:6-10`, `bin/sombra_selo_pessoal.py:74-97`, `app/docs/LEIS.md:133`.
-- **Itens 4 e 5. Seguem.** Priorizar o comboio e registrar a conduta no CORTES respeita a L-105 e a L-117. As restrições de produto e de saída de dados permanecem preservadas. `app/docs/LEIS.md:133,140`, `CLAUDE.md:159,194-196`, `x_1_aval.txt:8-11`.
-
-**NAO VERIFICADO**
-
-- Hash efetivo do laudo original, origem de `CX`, base atual da main, certificados, rearmes B3, recibos finais e composição do c41. [nao verificado]
-- As migrations e os serviços mais recentes citados no laudo estão ausentes da cópia. A confirmação integral dos achados fica pendente. [nao verificado]
-
-## 29/12 12:10 · sessao 78efb6c9ade7 · ESCOPO-POR-BASE · construtor · origem=Code
-
-**Fatia 1/3 construída na cópia**, com guarda compartilhada de direitos e titulares, trilha de órfãos e índices para as duas selfies. (`app/core/media_protegida.py:53`, `:75`, `:93`, `app/ponto/models.py:114`, `:1087`)
-
-### Teto
-
-| Arquivo | Adições | Remoções |
-|---|---:|---:|
-| `app/core/media_protegida.py:1` | 113 | 26 |
-| `app/ponto/models.py:114` | 2 | 0 |
-| `app/ponto/migrations/0084_indice_das_selfies.py:1` | 11 | 0 |
-| `app/core/tests/test_media_protegida.py:1` | 220 | 0 |
-
-**Produto: 152/180 linhas. Testes: 220/220 linhas.** [nao verificado]
-
-Contagem pelo `git diff --numstat` contra a base, complementada pelo `--no-index` dos dois arquivos novos.
-
-### Direitos e consultas por pasta
-
-Referências da tabela em `app/core/media_protegida.py:53`. As linhas de teste abaixo correspondem a `app/core/tests/test_media_protegida.py`.
-
-| Pasta | Direito exigido | Consulta pelo caminho completo | Teste | [nao verificado]
-|---|---|---|---:|
-| `ausencias/` | `ver_ausencias` | Ausência e referências à raiz | 73 |
-| `cartas_permuta/` | `ver_ausencias` | Titular e contraparte | 109 |
-| `batidas/` | `ver_inconsistencias` | Batida e FotoBatida | 81 |
-| `fotos_batidas/` | `ver_inconsistencias` | Batida e FotoBatida | 91 |
-| `colaboradores/` | `ver_cadastro` | Foto cadastral | 101 |
-| `chamados/` | `ver_relatorios` + `ver_inconsistencias` | Followup → chamado → titular | 118 |
-| `holerites/` | `ver_folha` | Holerite, titular e empresa histórica | 124, 130 |
-| `holerites/lotes/` | `editar_folha` | Lote original e alcance integral | 141 |
-| `cartoes_lote/` | `ver_relatorios` + `ver_inconsistencias` | Alvos ou alcance integral | 149 |
-| `importacoes/` | `ver_inconsistencias` | AEJ e alcance integral | 162 |
-| `envios/` | `ver_saude_sistema` | Origem na fatia 3 | 169 |
-| `lotes/` | `ver_saude_sistema` | Origem na fatia 3 | 169 |
-| `cartoes_lote/*.log` | `ver_saude_sistema` | Origem na fatia 3 | 169 |
-| `porta_export/` | `ver_saude_sistema` | Origem na fatia 3 | 169 |
-| `competencia_trancada/` | `ver_saude_sistema` | Origem na fatia 3 | 169 |
-| `plano/` | `ver_saude_sistema` | Origem na fatia 3 | 169 |
-| Raiz | `ver_saude_sistema` | Origem na fatia 3 | 169 |
-
-### RED e mutantes para certificação
-
-| RED | Defeito a plantar | Teste | [nao verificado]
-|---|---|---|
-| R1 | Restaurar a liberação por `is_staff` | `:49`, `:73`–`:169` |
-| R2 | Suprimir a conferência dos titulares visíveis | `:73` |
-| R3 | Autorizar pela primeira referência ou ignorar a referência à raiz | `:175`, `:185` |
-| R4 | Remover a conferência do próprio titular ou liberar documentos por permissão avulsa | `:73`, `:81`, `:91`, `:101` |
-| R5 | Comparar pelo prefixo, isentar superusuário ou desativar a deduplicação da trilha | `:192` |
-| R6 | Suprimir o alcance integral ou considerar apenas um alvo | `:141`, `:149`, `:162` |
-| R7 | Suprimir um dos direitos cumulativos ou liberar qualquer staff | `:49`, `:73`–`:169` |
-| R8 | Reutilizar autorização após a retirada da permissão | `:206` |
-
-Testes e mutantes descritos para o rito RED-CERTO em `app/core/tests/test_media_protegida.py`. Execução, motivo efetivo do RED e morte dos mutantes **[não verificado]**.
-
-**Juízes novos: 0.** A guarda reutiliza `tem_acao` e `get_colaboradores_visiveis`. (`app/core/media_protegida.py:71`, `:75`)
-
-A origem dos arquivos operacionais está reservada à fatia 3, conforme D5. (`app/core/media_protegida.py:66`)
-
-Diff entregue para certificação pelo Code e leitura final do opus. Suíte, compilação e migration não executadas. [nao verificado]
-
-_8418 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8421 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
