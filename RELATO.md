@@ -28004,3 +28004,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:20 colhido ESCOPO-POR-BASE construtor_tc3/r.rc (02:19 rc=0): lote 3 da conta de campo em 116f7de80 (refs/rescaldo/campo-c3), 73 de 75 linhas de produto e 130 de 130 de teste; espera o lote 2 para juntar
 - 02:21 colhido ESCOPO-POR-BASE construtor_tc2/r.rc (02:20 rc=0): lote 2 da conta de campo em c0e022ee8, 115 de 120 linhas de produto e 160 de 160 de teste; junto com o lote 3 sem conflito (refs/rescaldo/campo-c23); lotes 4 e 5 largados sobre a junção
 - 02:21 DIA-FECHA-PELO-CADASTRO: os construtores da DIA saíram da fila de vagas
+- 02:23 colhido DATA-DIGITADA verif_a2/r.rc (02:21 rc=0): bloqueia 1, fila 6. A projeção que responde atrasada devolve ao campo a data velha, e o Salvar grava a velha. É o que o corte manda segurar (gravar data diferente da escrita). A obra usa a volta que tem: construtor_a2, sem linha a mais, porque o teto já está cheio
+- 02:23 fila da DATA-DIGITADA, sem segurar: Dia a dia (parte 2), testes de 31/02, ano curto, colagem e calendário nativo, dupla busca em Atividades
+- 02:25 colhido FOLHA-GESTAO-ETAPA-3 construtor_p1/r.rc (02:24 rc=0): as duas linhas acham a pessoa pelo número, 3 linhas de produto e 6 de teste; 8511559f9, prova r_p1 e leitura verif_p1 armadas
+- 02:26 pistas: o pedido de prova recorte só deixava 2 provas por máquina, resto de antes da admissão por peso; agora o 3º e o 4º entram quando a soma cabe nos núcleos, com folga de 4 na pista 2 (logs/PIRAMIDE-DOS-JUIZES/recorte_p10/pistas.sh; cópia anterior ao lado)
