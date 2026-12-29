@@ -1,7 +1,91 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 05:24** · publicado em **29/12/2026 05:26** (UTC-3)
+> Ultima resposta processada: **29/12/2026 05:29** · publicado em **29/12/2026 05:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 05:29 · sessao b4d0d2aba2fb · PROVA-NA-MEMORIA · leitura · origem=Code
+
+RESUMO: decisao a | proximo: simplificar os quatro blocos | onde: x_3_instala_pista2.txt:2,37
+
+- **Mesma classe? Sim.** Concorrência no procedimento manual de instalação.
+- x_1, B2 — “Duas instalações simultâneas podem passar pelo MD5 antigo.” `x_1_leitura_1.md:6`.
+- x_2, B3 — “O `cat >` trunca o auxiliar antes de adquirir a trava.” `x_2_leitura_2.md:5`.
+- **Decisão a.** Elimina os scripts auxiliares, preserva a trava existente e atende à MENOS-E-MAIS. `CLAUDE.md:179-184`.
+- A opção b deixa B4 e B5 sem solução, mesmo com um único operador. O corte exige esperar esvaziar e entregar a volta. `x_5_corte.txt:8`; `x_2_leitura_2.md:6-7`.
+- Impacto declarado: zero colaboradores e zero minutos. `x_5_corte.txt:3`.
+- Preservar os argumentos de `docker ps`, tratar erro e timeout como ocupado e conferir o prazo total. As 360 iterações podem ultrapassar 60 minutos após acrescentar o timeout. `x_3_instala_pista2.txt:12-13`.
+- Preservar o retorno do `flock`, inclusive 73, depois de emitir eventual aviso. `x_3_instala_pista2.txt:37`.
+- **Aspas e `$`: sim.** O delimitador entre aspas protege o conteúdo do heredoc e as aspas externas preservam o argumento de `bash -c`. Colagem interativa efetiva [nao verificado].
+- **Entrada padrão:** `pista.sh` não a lê. O executor recebe `DEVNULL` e o `tail` recebe o arquivo de log. `bin/pista.sh:167-168,233,251,276-340`.
+- **Ainda pode ficar fechada sem aviso explícito? Sim.** A conferência do MD5 após a troca pode chamar `para` sem mencionar o fechamento. `x_3_instala_pista2.txt:9-11,27-29`; `x_4_volta_pista2.txt:19-21`.
+- Emitir a instrução de reabertura antes do fechamento e repeti-la nas falhas até a abertura confirmada.
+- `--abre` também pode ficar aguardando a trava de admissão. `bin/pista.sh:34-37,280-287`. Interrupções reais e travamentos [nao verificado].
+
+DECIDIDO PELA LEI `CLAUDE.md:179-184,231-235` — opção a, contestável.
+
+## 29/12 05:28 · sessao ba5891f6b72c · AUSENCIA-UMA-VIGENTE · construtor · origem=Code
+
+RESUMO: cura entregue | proximo: Code conferir RED e mutantes | onde: `app/ponto/services/dia_decidido.py:544`
+
+A palavra do dia usa os minutos rateados. O Histórico e o relatório em lote recebem o total do lançamento. `app/ponto/services/dia_decidido.py:556-558,624,662`
+
+### Diff contra a BASE
+
+| Arquivo | Adições | Remoções |
+|---|---:|---:|
+| `app/ponto/services/dia_decidido.py:444` | 13 | 13 |
+| `app/ponto/services/espelho.py:329` | 1 | 1 |
+| `app/colaboradores/services/calendario.py:931` | 1 | 1 |
+| `app/folha/export.py:127` | 1 | 1 |
+| `app/folha/tests/test_falta_coberta_por_abono.py:91` | 27 | 39 |
+
+**Saldo líquido do produto: 0. Saldo dos testes: −12.** Ambos dentro do teto, conforme `git diff --numstat`. [nao verificado]
+
+### Mutantes a executar
+
+Sítios em `app/ponto/services/dia_decidido.py`:
+
+| Linha | Substituição literal | Asserção esperada |
+|---:|---|---|
+| 662 | `cartao = cartao_do_dia(a, dia=a.data)` | R1 |
+| 624 | `out[d] = cartao_do_dia(a)` | R3 |
+| 486 | `rotulo_de(cobertura)` | R2/R3 |
+| 557 | `if _falta_alcancada(ausencia.data, ausencia.colaborador.empresa):` | R3 |
+| 582 | `'rotulo': rotulo_de(ausencia),` | R3 |
+| 558 | `minutos = ausencia.minutos` | R2/R3 |
+
+Mutante adicional em `app/ponto/services/espelho.py:329`: retirar `dia=_d['data'],`.
+
+As asserções correspondentes estão em `app/folha/tests/test_falta_coberta_por_abono.py:109-123`.
+
+### Mensagem para o merge
+
+Além dos 1.100 minutos retirados de dois colaboradores, há alteração textual em oito dias de outros três colaboradores, correspondentes a 3.900 minutos já descontáveis. A medida anterior antecedeu essa alteração textual. [nao verificado] — dado fornecido, anexo x_1, item 5.
+
+RED, mutantes e suíte ficam para certificação pelo Code, conforme D-8. [nao verificado] [nao verificado]
+
+## 29/12 05:27 · sessao 0686d7d11203 · PROVA-NA-MEMORIA · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 1 | commit 714c55036b2face5a5adce8cc41c17b7a62dbdd8 | proximo: corrigir os quatro blocos | onde: x_4_instala_pista2.txt:2
+
+**Bloqueios**
+
+- B3 — O `cat >` trunca o auxiliar antes de adquirir a trava. Uma colagem concorrente pode interromper a leitura do script ativo depois do `--fecha`, deixando a pista fechada silenciosamente. `x_4_instala_pista2.txt:2,23,37`; `x_4_volta_pista2.txt:2,17,24`.
+- B4 — Docker travado indefinidamente impede a drenagem de respeitar os 60 minutos, mantendo a pista fechada. `x_4_instala_pista2.txt:12-13,23-24`.
+- B5 — No esgotamento da espera, `--abre` pode falhar e o bloco anunciar falsamente que reabriu. `x_4_instala_pista2.txt:24`; `x_4_volta_pista2.txt:18`; `bin/pista.sh:283-286`.
+
+**Respostas**
+
+1. B1 fecha. O `if` protege inclusive o heredoc na colagem interativa, linha a linha. As aspas estão corretas. `x_4_instala_pista2.txt:1-2,36-38`.
+2. B2 fecha quanto à preservação do MD5 anterior. A trava é comum aos dois blocos e `-o` impede sua herança pela prova. A segunda instalação após a volta reutiliza a cópia preservada. `x_4_instala_pista2.txt:17,22,37`; `x_4_volta_pista2.txt:19-20,24`; `bin/pista.sh:167-168`.
+3. F2 fecha quando o Docker retorna erro. O aviso torna a lista de vivos não vazia. O travamento indefinido permanece em B4. `x_4_instala_pista2.txt:12-13`.
+4. A pista3 repete os mesmos mecanismos e achados. `x_4_instala_pista3.txt:1-38`; `x_4_volta_pista3.txt:1-25`.
+
+**Fila**
+
+- F3 — O retorno externo fica invertido: sucesso da instalação retorna 1 e disputa pela trava retorna 0. `x_4_instala_pista2.txt:37`; `x_4_volta_pista2.txt:24`.
+
+Execução real dos blocos e reprodução das corridas [nao verificado].
 
 ## 29/12 05:24 · sessao 92545957c825 · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
 
@@ -578,133 +662,4 @@ Busca de proteções efetuada nos testes, cron, LEIS e BACKLOG. Os testes de urg
 - Modelos de chamados parcialmente lidos. Métodos extensos e helpers restantes de colaboradores não alcançados.
 - Tamanho das tabelas e duração das operações em produção [nao verificado].
 
-## 29/12 04:21 · sessao 2cc51f90187a · - · - · origem=Ronald (tmux)
-
-Leitura concluída dos 43 arquivos numerados de migrations, sete `__init__.py` e sete `models.py` dos apps atribuídos.
-
-Achados prioritários enviados ao agente principal, incluindo reversões destrutivas de rubricas, unicidade insuficiente de rubricas globais, incompatibilidade de schema durante o deploy e bloqueios de rollback de holerites, PDFs e scores. [nao verificado]
-
-**PARA ADR:** preservação deliberada da tabela de competências pagas durante rollback (`app/folha/migrations/0014_competenciapagaforadosistema.py:45`) e reversa vazia do backfill de uma coluna recém-criada (`app/holerite/migrations/0005_loteholerite_concluido_em_loteholerite_erro_and_more.py:14`).
-
-**NÃO LIDO:** censo semântico exaustivo de leitores e escritores de todos os campos. Volume das tabelas, duração de bloqueios e ocorrência efetiva dos riscos em produção [nao verificado].
-
-Nenhum arquivo alterado.
-
-## 29/12 04:21 · sessao 251d0b162671 · - · - · origem=Ronald (tmux)
-
-Leitura de 127 migrations numeradas de `ponto` e `escala`, com achados e referências encaminhados para consolidação. Os models receberam leitura das declarações de schema e das classes críticas. Algumas janelas foram truncadas pela ferramenta, conforme informado ao agente principal.
-
-Nenhuma alteração realizada. Impacto em produção, duração de bloqueios e divergências efetivas no banco [nao verificado].
-
-## 29/12 04:17 · sessao 91a44f7ff012 · ESMERIL-V2 · leitura · origem=Code
-
-RESUMO: achado | altas 11, médias 9, baixas 5, fora do teto 6 | proximo: eixo 6, migrations (o 5, app Kotlin, sai como não lido: o código não está neste repositório) | onde: app/static/pwa.js:113
-
-**ESMERIL-V2 — Eixo 4/8 — FRONT E JS**
-
-Aval conferido conforme `app/docs/CORTES.md:3662`, `app/docs/BACKLOG.md:1966` e `CLAUDE.md:157`.
-
-As gravidades consideram as consequências possíveis pelos caminhos do código. Ocorrências efetivas em produção [nao verificado]. Os selos citados foram localizados por leitura estática.
-
-## ACHADOS
-
-| Nº | Gravidade | Arquivo:linha | O que é | O que se ganha | Dona |
-|---:|---|---|---|---|---|
-| 1 | Alta | `app/static/pwa.js:50,113,126-155` | A fila IndexedDB guarda foto, localização e horário sem identificar o titular, e o sincronizador envia pela sessão corrente, cujo usuário determina o colaborador em `app/api/views.py:407-410`; o logout encerra a sessão em `app/core/views.py:84-89`. | Isolamento de dados e autoria da batida em aparelho compartilhado. | **PWA-OFFLINE-APP-SHELL** (`app/docs/BACKLOG.md:2125`, encerrada sem mexida). |
-| 2 | Alta | `app/static/pwa.js:335-340` | A inscrição de push permanece depois do logout e a próxima sessão pode reutilizá-la sem atualizar o titular (`app/static/pwa.js:246-252`); o SW exibe o conteúdo recebido independentemente da sessão (`app/static/sw.js:88-102`). O selo `app/chamados/tests/test_push_subscription_ativa.py:62,112` cobre inscrições inativas. | Impedir que avisos de uma pessoa apareçam no aparelho depois que ela sai. | sem dona |
-| 3 | Alta | `app/templates/colaboradores/partials/agenda_edit_dia.html:257-285` | Colar uma agenda apaga blocos e cria outros em pedidos independentes, sem conferir os resultados HTTP; uma recusa intermediária pode deixar a agenda incompleta, pois as escritas são independentes em `app/escala/services/agenda.py:11-28`. Selos das portas individuais em `app/colaboradores/tests/test_agenda_endpoints.py:52-120`. | Integridade da agenda e confirmação do resultado da decisão. | sem dona |
-| 4 | Alta | `app/templates/chamados/meu_atendimento.html:233-241` | O envio de mensagem apaga o texto e apresenta confirmação visual mesmo quando o servidor devolve erro HTTP, com possibilidade de envio repetido; a porta efetivamente recusa pedidos em `app/chamados/views.py:1172-1174`. | Preservar a manifestação do colaborador até sua confirmação. | sem dona |
-| 5 | Alta | `app/static/pwa.js:158-176` | A sincronização elimina batidas pendentes tanto em HTTP 400 quanto em resposta 2xx com status de batida ignorada, sem apresentar o desfecho à pessoa; o selo `app/ponto/tests/test_tela_diz_o_que_o_servidor_disse.py:153` cobre o envio imediato. | Conservar a marca pendente e tornar sua recusa visível, conforme `app/docs/LEIS.md:78`. | **PWA-FILA-OFFLINE-400** (`app/docs/BACKLOG.md:2835`) e **PWA-SYNC-NAO-DIZ-STATUS** (`:2677`, fechada sem obra). |
-| 6 | Alta | `app/templates/ponto/bater_ponto_v2.html:391-410` | Resposta HTTP 5xx no envio imediato reabilita a interface, mas a entrada na fila offline fica reservada ao caminho de exceção de rede. | Preservar a batida durante indisponibilidade do servidor. | **PWA-FILA-OFFLINE-400** (`app/docs/BACKLOG.md:2835`). |
-| 7 | Alta | `app/static/sw.js:45-48` | Navegações fazem fetch sem gravar o documento no cache e podem impedir a abertura da tela de batida sem rede; o selo `app/core/tests/test_sw_offline_fallback.py:79-96` testa o fallback, sem comprovar a captura completa offline. | Permitir a captura da batida durante perda de conectividade. | **TRIAGEM-OFFLINE-RED-HEADLESS** (`app/docs/BACKLOG.md:3499`) e **PWA-OFFLINE-APP-SHELL** (`:2125`). |
-| 8 | Alta | `app/templates/ponto/triagem/apto.html:212,243-256`; `app/templates/ponto/bater_ponto_v2.html:332-337,380-381` | A falha da câmera pode impedir a captura ou o enfileiramento da batida; o selo `app/ponto/tests/test_l030_forma_js.py:93-134` verifica GPS e o caminho da fila. | Preservar a batida de chão conforme L-030 (`app/docs/LEIS.md:78`). | **TRIAGEM-OFFLINE-SEM-CAMERA** (`app/docs/BACKLOG.md:2740`, revertida). |
-| 9 | Alta | `app/templates/relatorios/espelho_lote.html:101-103`; `app/templates/relatorios/historico_chamados.html:169-174`; `app/templates/core/painel_operacional.html:368-372`; `app/templates/inteligencia/index.html:312-320` | Dados pessoais vindos de JSON são interpolados diretamente em HTML, criando possibilidade de interpretação como código; existe selo geral contra markup cru em `app/core/tests/test_contract_template_bem_formado.py:180`. | Impedir execução de conteúdo injetado e possível exposição de informações pessoais. | sem dona |
-| 10 | Alta | `app/templates/core/painel_tv.html:192-239`; `app/templates/chamados/fio_colaborador.html:316-328`; `app/templates/chamados/painel_gestao.html:619-639`; `app/templates/ponto/turnos_abertos.html:128-132` | Nomes provenientes de dados do template ou de atributos DOM são novamente interpretados como HTML; o escape realizado na entrada do JavaScript não protege essa segunda interpretação. Selo geral em `app/core/tests/test_contract_template_bem_formado.py:180`. | Impedir injeção de HTML em painéis, mapas e gavetas. | sem dona |
-| 11 | Alta | `app/templates/ponto/_fech_linha.html:3`; `app/templates/colaboradores/gestao_usuarios.html:65,73` | Nomes de pessoas entram em literais JavaScript de atributos `onclick` com escape HTML, inadequado para esse contexto. Selo de permissões em `app/colaboradores/tests/test_rbac_aliases_s100.py:45-49`. | Evitar quebra do clique ou execução de código por conteúdo cadastrado. | sem dona |
-| 12 | Média | `app/static/pwa.js:177-199,320-328` | Respostas 403/404/5xx deixam registros pendentes para novas tentativas, sem desfecho individual visível; a deduplicação do servidor existe em `app/api/views.py:539-557`. | Informar por que uma batida continua pendente. | **PWA-SYNC-NAO-DIZ-STATUS** (`app/docs/BACKLOG.md:2677`). |
-| 13 | Média | `app/static/pwa.js:246-252,365-372` | A inscrição de push retorna sucesso sem conferir `Response.ok` e pode mostrar “Avisos ligados” após recusa HTTP. O selo `app/core/tests/test_pwa_endpoints.py:42` verifica as rotas. | Confirmação verdadeira da ativação dos avisos. | sem dona |
-| 14 | Média | `app/static/pwa.js:113-119,141-152` | A fila offline deixa de preservar campos de precisão do GPS e diagnóstico do relógio que o servidor sabe receber (`app/api/views.py:438`; `app/api/hora_do_aparelho.py:124-154`). | Preservar as evidências usadas na avaliação de uma batida. | **TRIAGEM-OFFLINE-FILA** (`app/docs/BACKLOG.md:2770`). |
-| 15 | Média | `app/templates/inteligencia/index.html:334-348` | As ações de marcar alertas como lidos retiram-nos da interface sem conferir sucesso HTTP; as portas estão em `app/inteligencia/views.py:419-442`. | Manter visível o alerta cuja ação falhou. | sem dona |
-| 16 | Média | `app/templates/relatorios/espelho_lote.html:116-151` | As buscas de posto, escala e colaborador não tratam falhas HTTP ou de rede, podendo apresentar resultado vazio ou deixar a seleção sem resposta. O selo `app/relatorios/tests/test_filtro_coerente_data_final.py:69-76` cobre coerência dos filtros. | Distinguir ausência de resultados de falha na consulta. | sem dona |
-| 17 | Média | `app/templates/holerite/historico_lotes.html:51-60` | O botão fica desabilitado em “Enviando” se o fetch ou a leitura da resposta falhar por exceção; `app/holerite/tests/test_avisar_lote.py:44` testa a porta no servidor. | Recuperar o botão e mostrar o erro ao DP. | sem dona |
-| 18 | Média | `app/templates/core/_drawer_generico.html:170-192`; `app/templates/ponto/fechamento.html:357-365`; `app/templates/ponto/fila_justificativas.html:141-150`; `app/templates/ponto/turnos_abertos.html:135-139`; `app/templates/ponto/tipos_ausencia.html:62-67` | As aberturas de gaveta repetem pedidos sem tratamento suficiente de erro; a gaveta genérica pode marcar como carregado um conteúdo recusado. Selo de retorno ao calendário em `app/colaboradores/tests/test_volta_calendario_drawer.py:62`. | Recuperação da interface e nova tentativa compreensível. | sem dona |
-| 19 | Média | `app/templates/core/onboarding.html:269-281` | O POST de localização pode avançar a etapa após erro HTTP ou deixá-la parada numa falha de rede; a porta pode recusar em `app/core/views.py:1081-1102`. | Informar corretamente o resultado do cadastro. | sem dona |
-| 20 | Média | `app/templates/holerite/_celula_lista.html:31,39` | O mesmo botão acumula indicador e desabilitação do htmx, situação registrada como causa do rótulo “Enviando” preso; o selo `app/holerite/tests/test_selo_feedback_envio.py:77-96` exige os atributos no HTML. | Restaurar o estado do botão após falha. | **BOTAO-PRESO-NO-ENVIANDO** (`app/docs/BACKLOG.md:3052`) e **HOLERITE-UM-ENVIO-POR-VEZ** (`:3053`), ambas encerradas. |
-| 21 | Baixa | `app/templates/relatorios/ferias_vencendo.html:50` | A tela usa `<= hoje` para rotular férias vencidas, enquanto o modelo usa `< hoje` (`app/ferias/models.py:103`); o cron de alerta existe em `app/config/crons.py:781`. | Classificação de vencimento coerente com a autoridade do servidor. | **TELA-42** (`app/docs/BACKLOG.md:3161`, inventário de tela). |
-| 22 | Baixa | `app/templates/holerite/confirmacao.html:17` | O contador de pendentes usa `total\|add:"-"\|add:assinados`, expressão que não representa uma subtração; a view fornece os inteiros em `app/holerite/views.py:1573-1578`. Resultado renderizado [nao verificado]. | Contador confiável de documentos pendentes. | **TELA-33** (`app/docs/BACKLOG.md:3152`, inventário de tela). |
-| 23 | Baixa | `app/templates/login.html:134-163`; `app/templates/core/trocar_senha.html:92-115`; `app/templates/colaboradores/partials/painel_vinculo.html:275-296` | O comportamento de mostrar/ocultar senha possui três implementações, com diferenças de estado acessível e botões excluídos da navegação por Tab. O login também utiliza placeholders como rótulos. | Componente consistente, rótulos persistentes e acesso pelo teclado. | sem dona |
-| 24 | Baixa | `app/templates/colaboradores/fila_solicitacoes_beneficio.html:39,51-53,85,114` | A tabela de 780 px possui rolagem, mas a gaveta e sua margem fixa de 460 px excedem a largura de 375 px; a abertura pela linha depende de `onclick`. Renderização efetiva [nao verificado]. | Acesso à solicitação em celular e pelo teclado. | sem dona |
-| 25 | Baixa | `app/static/js/doc-table.js:1`; `app/static/js/dropdown.js:1`; `app/static/js/hasner-icons.js:1`; `app/static/css/ui-table.css:95,127,134,161` | Há três arquivos JS sem carregador literal localizado e seletores CSS sem ocorrência literal no código de produção; o selo `app/core/tests/test_contract_static_no_manifest.py:102-131` verifica existência dos estáticos referenciados. | Reduzir código residual e superfície de manutenção. | sem dona |
-
-### Busca de proteção
-
-Os achados foram precedidos por buscas dirigidas pelo nome do arquivo, função, seletor e comportamento em `app/*/tests`, `bin/tests`, crons, comandos de vigia, `app/docs/LEIS.md` e `app/docs/BACKLOG.md`.
-
-As proteções transversais encontradas incluem:
-
-- L-030, sobre captura da batida de chão (`app/docs/LEIS.md:78`).
-- L-072, sobre smoke obrigatório nas duas cascas (`app/docs/LEIS.md:101`).
-- L-111, sobre sítios sem chamadores (`app/docs/LEIS.md:139`).
-- L1, L2 e L3 de UI, sobre contador, autoridade e estado (`app/docs/LEIS-UI.md:12-37`).
-- L5 de UI, sobre feedback obrigatório em ações lentas (`app/docs/LEIS-UI.md:56-66`).
-
-### Fora do teto — 6 achados de gravidade baixa
-
-| Tipo | Referência |
-|---|---|
-| Duplicação do controle dos menus nas duas cascas | `app/templates/base.html:358-404`; `app/templates/base_app.html:99-144` |
-| Inclusão duplicada do motor de tabelas, com guarda de inicialização | `app/templates/base.html:84`; `app/templates/chamados/painel_gestao.html:295`; `app/static/js/hasner-table.js:7-9` |
-| Diálogo modal sem confinamento completo do foco | `app/templates/core/_dialogo.html:120,153,195,211` |
-| Repetição em JS da distância circular e dos limiares de hora implausível | `app/templates/chamados/partials/_script_formulario_pergunta.html:117-134`; `app/chamados/juizes.py:2087-2111`; **TELA-20**, `app/docs/BACKLOG.md:3139` |
-| Limiar do desvio do relógio repetido no template | `app/templates/ponto/batidas_offline_pendentes.html:79`; `app/api/views_core.py:889-897`; **TELA-64**, `app/docs/BACKLOG.md:3183` |
-| Imagens de documentos sem altura ou proporção reservada | `app/templates/chamados/partials/_resolver_pessoa.html:83`; `app/templates/ponto/partials/painel_ausencia.html:80` |
-
-### Medida de peso
-
-- **11.648 bytes de JS próprio** sem carregador literal localizado, somando os três arquivos do achado 25 por `wc -c`. Redução de tráfego decorrente da remoção desses arquivos [nao verificado].
-- **61 classes CSS distintas candidatas a desuso**, estimadas pela extração de seletores simples com prefixos `hx-`, `estado-` e `badge-` e busca literal em HTML, JS e Python de produção. Exemplos em `app/static/css/hasner-ui.css:334-372`, `app/static/css/hasner-ponto.css:490` e `app/static/css/ui-table.css:127-153`. Uso por montagem dinâmica [nao verificado].
-- PDF.js, Leaflet e Chart.js possuem chamadas de uso nas páginas que os carregam (`app/templates/holerite/ver.html:176`; `app/templates/ponto/bater_ponto_v2.html:234`; `app/templates/inteligencia/index.html:381`).
-
-## PARA ADR
-
-- **JavaScript dentro do template.** A concentração de lógica em scripts inline merece uma decisão sobre modularização e configuração fornecida pelo servidor (`app/templates/chamados/partials/_js_resolver.html:3`; `app/templates/core/partials/_supervisores_script.html:2`).
-- **Política de cache da PWA.** Os estáticos usam cache-first, sem prazo explícito de expiração, e o cache anterior é eliminado na ativação da nova versão (`app/static/sw.js:1-22,55-62`). A navegação autenticada consulta a rede, com proteção `no-store` no servidor (`app/core/middleware.py:202-214`).
-- **Atualização da PWA.** Há verificação no carregamento, retorno de foco, reconexão e intervalo de 15 minutos, além de tratamento de formulário alterado antes da recarga (`app/static/pwa.js:12-46`). O contrato de versão possui selo próprio (`app/core/tests/test_sw_casca_versao.py:83-126`).
-- **Persistência offline.** Definir a política de retenção da fila com identificação do titular, considerando a conservação da batida que ainda precisa ser transmitida (`app/static/pwa.js:50-57,107-155`).
-- **Idempotência da batida.** As tentativas de sincronização podem repetir pedidos, enquanto o servidor possui deduplicação temporal. O identificador estável do clique já tem registro próprio (`app/api/views.py:539-557`; **BATIDA-ID-DO-CLIQUE**, `app/docs/BACKLOG.md:2759`).
-- **Formulários offline.** A fila persistente identificada é a de batidas e o SW deixa passar métodos diferentes de GET. O contrato de persistência dos demais formulários precisa de definição (`app/static/pwa.js:50-57`; `app/static/sw.js:35`).
-
-### Os 12 maiores blocos de script em templates
-
-Contagem física inclusiva, da abertura `<script>` ao fechamento `</script>`, localizada por `rg -n`. Total dos 12 blocos de **4.649 linhas**.
-
-| Nº | Arquivo:linha inicial–final | Linhas |
-|---:|---|---:|
-| 1 | `app/templates/chamados/partials/_js_resolver.html:3-840` | 838 |
-| 2 | `app/templates/core/partials/_supervisores_script.html:2-817` | 816 |
-| 3 | `app/templates/chamados/painel_gestao.html:296-672` | 377 |
-| 4 | `app/templates/core/_copiloto.html:296-655` | 360 |
-| 5 | `app/templates/colaboradores/partials/_gaveta_posto_script.html:2-338` | 337 |
-| 6 | `app/templates/ponto/bater_ponto.html:285-612` | 328 |
-| 7 | `app/templates/core/config/usuarios_ad.html:103-409` | 307 |
-| 8 | `app/templates/ponto/bater_ponto_v2.html:137-425` | 289 |
-| 9 | `app/templates/escala/wizard_tipo_escala.html:230-499` | 270 |
-| 10 | `app/templates/escala/plano_folgas.html:116-379` | 264 |
-| 11 | `app/templates/holerite/ver.html:63-299` | 237 |
-| 12 | `app/templates/core/onboarding.html:115-340` | 226 |
-
-## NÃO LIDO
-
-| Escopo | Motivo |
-|---|---|
-| Aplicativo Kotlin — eixo 5 | Inventário `rg --files -g '*.kt'` retornou zero arquivos. |
-| Leitura integral dos templates e CSS | Foi realizada busca dirigida nos 326 templates localizados e nos arquivos JS/CSS próprios, seguida de leitura dos trechos pertinentes. Cobertura linha a linha [nao verificado]. |
-| Bibliotecas minificadas de terceiros | Excluídas por instrução do eixo. |
-| Navegadores, celular de 375 px e navegação assistiva | Comportamento avaliado estaticamente. Execução e geometria efetiva [nao verificado]. |
-| Armazenamento, expiração e atualização no aparelho real | Contratos lidos em `app/static/sw.js:1-77` e `app/static/pwa.js:12-57`. Retenção efetiva pelo navegador e comportamento sob pressão de armazenamento [nao verificado]. |
-| Peso comprimido, tempo de carregamento e CSS efetivamente utilizado | Sem medição no navegador [nao verificado]. |
-| Produção, banco, logs e incidência dos achados | O anexo fornecido contém o aval e seu contexto, sem medidas de incidência deste eixo. Impacto efetivo em pessoas ou competências [nao verificado]. |
-
-Nenhum arquivo criado, editado ou apagado. Nenhuma obra aberta. A próxima etapa segue para o eixo 6, conforme o aval de `app/docs/CORTES.md:3662`.
-
-_8303 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8306 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
