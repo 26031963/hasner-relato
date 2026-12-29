@@ -1,3 +1,5 @@
+PAREI: ! CLEAR | espera Ronald
+
 PAREI: ! ESCOPO-POR-BASE quadro dos setores, mais uma volta | espera Ronald, só esta obra -- (10:56 29/12) A leitura final do quadro da tela Contas e setores reprovou por um ponto: na troca de versão, entre o merge e a recarga, a tela nova pede o que o código velho ainda não tem e cai com erro. Hoje essa troca levou de 14 a 17 segundos por peça. Só superusuário abre essa tela e nada se grava. O corte UAC-NO-DESENHO-2812-1615 diz que página que cai segura, e as duas voltas do quadro já foram usadas (logs/ESCOPO-POR-BASE/laco_t2c). A tela Postos do celular tem o mesmo ponto e também já usou a volta dela. A conta de campo e as telas do celular sobem por cima do quadro e esperam junto.
    (A) recomendo: uma volta a mais, só para este ponto, no quadro e na tela Postos, até 10 linhas de produto; nada do que já foi aprovado muda. (B) sobe como está, aceitando a tela fora do ar nesses segundos. (C) o quadro fica de fora, e a conta de campo e o celular são refeitos sem ele.
    Resposta: QUADRO, pode a volta.
@@ -28573,3 +28575,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:58 colhido GESTAO-DE-CAMPO-CELULAR construtor_md4/r.rc (10:57 rc=0): volta única do Meu dia, a data do caso do próprio supervisor só vem do que ele pode ver; falta a guarda da rota Postos, que entrou no pedido depois de ele nascer
 - 10:59 colhido GESTAO-DE-CAMPO-CELULAR construtor_2x/r.rc (10:58 rc=0): guarda da rota da pessoa na página do posto
 - 10:59 DESPACHO GESTAO-DE-CAMPO-CELULAR: guarda da rota Postos no Meu dia -> Codex construtor (construtor_md5, depois da bateria); prova da Pessoa nova, 32 defeitos -> pista (r_6d, depois da prova da conta de campo)
+- 11:04 colhido ESCOPO-POR-BASE volta_c40f/r.rc (11:04 rc=0): suíte inteira do terceiro comboio VERDE, 23.523 testes em 1.552 s, topo 2a8a74a69; falta a medida da fila (mede_c40c), a leitura final dela e a bateria
+- 11:06 colhido ESCOPO-POR-BASE r_janela/r.rc (11:05 rc=0): código velho com as telas novas, testes que caem com erro: quadro 5 de 45, conta de campo 5 de 226 (só pelo arquivo apagado), Postos 10 de 17, Pessoa 2 de 13 (já curada), Meu dia 11 de 16 (cura armada)
