@@ -1,7 +1,69 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 12:02** · publicado em **29/12/2026 12:04** (UTC-3)
+> Ultima resposta processada: **29/12/2026 12:10** · publicado em **29/12/2026 12:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 12:10 · sessao 78efb6c9ade7 · ESCOPO-POR-BASE · construtor · origem=Code
+
+**Fatia 1/3 construída na cópia**, com guarda compartilhada de direitos e titulares, trilha de órfãos e índices para as duas selfies. (`app/core/media_protegida.py:53`, `:75`, `:93`, `app/ponto/models.py:114`, `:1087`)
+
+### Teto
+
+| Arquivo | Adições | Remoções |
+|---|---:|---:|
+| `app/core/media_protegida.py:1` | 113 | 26 |
+| `app/ponto/models.py:114` | 2 | 0 |
+| `app/ponto/migrations/0084_indice_das_selfies.py:1` | 11 | 0 |
+| `app/core/tests/test_media_protegida.py:1` | 220 | 0 |
+
+**Produto: 152/180 linhas. Testes: 220/220 linhas.** [nao verificado]
+
+Contagem pelo `git diff --numstat` contra a base, complementada pelo `--no-index` dos dois arquivos novos.
+
+### Direitos e consultas por pasta
+
+Referências da tabela em `app/core/media_protegida.py:53`. As linhas de teste abaixo correspondem a `app/core/tests/test_media_protegida.py`.
+
+| Pasta | Direito exigido | Consulta pelo caminho completo | Teste | [nao verificado]
+|---|---|---|---:|
+| `ausencias/` | `ver_ausencias` | Ausência e referências à raiz | 73 |
+| `cartas_permuta/` | `ver_ausencias` | Titular e contraparte | 109 |
+| `batidas/` | `ver_inconsistencias` | Batida e FotoBatida | 81 |
+| `fotos_batidas/` | `ver_inconsistencias` | Batida e FotoBatida | 91 |
+| `colaboradores/` | `ver_cadastro` | Foto cadastral | 101 |
+| `chamados/` | `ver_relatorios` + `ver_inconsistencias` | Followup → chamado → titular | 118 |
+| `holerites/` | `ver_folha` | Holerite, titular e empresa histórica | 124, 130 |
+| `holerites/lotes/` | `editar_folha` | Lote original e alcance integral | 141 |
+| `cartoes_lote/` | `ver_relatorios` + `ver_inconsistencias` | Alvos ou alcance integral | 149 |
+| `importacoes/` | `ver_inconsistencias` | AEJ e alcance integral | 162 |
+| `envios/` | `ver_saude_sistema` | Origem na fatia 3 | 169 |
+| `lotes/` | `ver_saude_sistema` | Origem na fatia 3 | 169 |
+| `cartoes_lote/*.log` | `ver_saude_sistema` | Origem na fatia 3 | 169 |
+| `porta_export/` | `ver_saude_sistema` | Origem na fatia 3 | 169 |
+| `competencia_trancada/` | `ver_saude_sistema` | Origem na fatia 3 | 169 |
+| `plano/` | `ver_saude_sistema` | Origem na fatia 3 | 169 |
+| Raiz | `ver_saude_sistema` | Origem na fatia 3 | 169 |
+
+### RED e mutantes para certificação
+
+| RED | Defeito a plantar | Teste | [nao verificado]
+|---|---|---|
+| R1 | Restaurar a liberação por `is_staff` | `:49`, `:73`–`:169` |
+| R2 | Suprimir a conferência dos titulares visíveis | `:73` |
+| R3 | Autorizar pela primeira referência ou ignorar a referência à raiz | `:175`, `:185` |
+| R4 | Remover a conferência do próprio titular ou liberar documentos por permissão avulsa | `:73`, `:81`, `:91`, `:101` |
+| R5 | Comparar pelo prefixo, isentar superusuário ou desativar a deduplicação da trilha | `:192` |
+| R6 | Suprimir o alcance integral ou considerar apenas um alvo | `:141`, `:149`, `:162` |
+| R7 | Suprimir um dos direitos cumulativos ou liberar qualquer staff | `:49`, `:73`–`:169` |
+| R8 | Reutilizar autorização após a retirada da permissão | `:206` |
+
+Testes e mutantes descritos para o rito RED-CERTO em `app/core/tests/test_media_protegida.py`. Execução, motivo efetivo do RED e morte dos mutantes **[não verificado]**.
+
+**Juízes novos: 0.** A guarda reutiliza `tem_acao` e `get_colaboradores_visiveis`. (`app/core/media_protegida.py:71`, `:75`)
+
+A origem dos arquivos operacionais está reservada à fatia 3, conforme D5. (`app/core/media_protegida.py:66`)
+
+Diff entregue para certificação pelo Code e leitura final do opus. Suíte, compilação e migration não executadas. [nao verificado]
 
 ## 29/12 12:02 · sessao 1929efb8853f · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
 
@@ -658,10 +720,4 @@ A rescisão merece guarda especial: o TXT histórico filtra somente o participan
 
 Censo detalhado, autoridades atuais, consumidores e referências enviados à consolidação. Hash da cópia [nao verificado].
 
-## 29/12 10:10 · sessao 3f254910aa3f · - · - · origem=Ronald (tmux)
-
-Censo concluído. São 10 campos FileField/ImageField, mais 3 campos de conteúdo persistido sem `upload_to`. As referências dos escritores, seis elementos de imagem, caminhos múltiplos, registros órfãos e logs foram enviados ao agente principal.
-
-Cobertura oferece `foto_url`, mas o template atual renderiza somente nome, matrícula e posto (`app/ponto/views.py:3419`, `app/templates/core/painel_operacional.html:343-372`). Código nativo e renderização efetiva do Django admin [nao verificado].
-
-_8398 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8399 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
