@@ -1,7 +1,81 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 07:47** · publicado em **29/12/2026 07:49** (UTC-3)
+> Ultima resposta processada: **29/12/2026 07:54** · publicado em **29/12/2026 07:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 07:54 · sessao aadaa5f89984 · ESMERIL-V2 · leitura · origem=Code
+
+RESUMO: mesma classe sim | decisao: seguir | bloqueia 0 | fila 6 | onde: scripts/backup_all.sh:11
+
+**1. Mesma classe, achado por achado**
+
+- SIM. x_2:5 «A falha intermediária do `tr` pode terminar verde». x_3:5 «se o `printf` emitir parte da lista e morrer». Mesma classe: truncamento silencioso da lista. `scripts/backup_all.sh:11`.
+- SIM. x_2:6 «A divisão da lista pode omitir um schema». x_3:6 «Uma lista com `a`, `a\nb` e `b` pode copiar somente `a` e `b`». Mesma classe: divisão indevida de nomes. `scripts/backup_all.sh:17-22`.
+
+**2. Produtores**
+
+- `printf` interno: saída medida inferior a 60 bytes, compatível com uma única escrita atômica no pipe. Se morrer antes dessa escrita, a lista vazia é recusada; depois dela, a lista inteira chegou. Não há produtor demonstrado para a meia lista nesse caminho. `scripts/backup_all.sh:11-15`; `x_5_fatos_medidos.txt:4`.
+- Quebra de linha: zero entre os dois clientes medidos. A porta de cadastro recusa esse nome, e tanto a tela quanto o comando de cadastro passam pelo mesmo serviço de criação. Nenhuma outra porta produtora encontrada. `x_5_fatos_medidos.txt:2-3`; `app/tenants/views.py:46-62`; `app/tenants/management/commands/criar_cliente.py:23-32`; `app/tenants/models.py:14-21`.
+
+**3. Decisão**
+
+- Impacto de folha: 0 colabs, 0 minutos, nenhuma competência. `x_1_aval.txt:3`.
+- DECIDIDO PELA LEI `CLAUDE.md:162-174`: seguir | contestável. O PRINCIPIO manda passar ao saldo os achados sem produtor.
+- Uma volta de uma permitida, 27/60 linhas de produto e 81/100 de teste. Seguir com a cópia atual e seis itens na fila não consome outra volta. `CLAUDE.md:278-281`; `x_5_fatos_medidos.txt:5`. [nao verificado]
+
+**4. Antes do pouso** [nao verificado]
+
+- Comprovar as três recusas previstas no corte e o aviso pelo cron existente. Há testes escritos, mas execução verde e aviso efetivo [nao verificado]. `bin/tests/test_backup_recusa_lista_vazia.sh:44-78`; `bin/cron_run.sh:27-38`.
+- RED, mutantes, bateria de host, suite inteira verde e leitura final proporcional ainda [nao verificado]. `CLAUDE.md:150-154,175-178,357-358`. [nao verificado]
+
+## 29/12 07:52 · sessao d3d9c2ded278 · ESMERIL-V2 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 3 | proximo: seguir os cinco itens, ajustando a coleta do login | onde: CLAUDE.md:326-338 [nao verificado]
+
+**DIVERGENCIA**
+
+- (1) FOLGA — Verde. Os dois bloqueios foram expressamente dispensados. `x_1_aval.txt:5,11`, `app/docs/CORTES.md:3345`.
+- (2) ARQUIVOS — Verde. A fatia permanece na obra dona das autoridades de acesso. `CLAUDE.md:273-277`. [nao verificado]
+- (3) BIBLIOTECAS — Verde. O agrupamento e a divisão entre construtores respeitam as regras. `.claude/skills/infra-operacional/SKILL.md:21`, `.claude/skills/codex-e-agentes/SKILL.md:36-44`.
+- (4) LOGIN — Verde. A correção fechou a divergência de despacho. `CLAUDE.md:326-338`. [nao verificado]
+- (5) BATIDA SEM REDE — Verde. A correção fechou a mesma divergência e respeita o limite de dez pessoas. `CLAUDE.md:264-269,326-338`. [nao verificado]
+
+**OBSERVACAO**
+
+- O1. A sonda monta `/app/logs` vazio. Para medir o login, acrescentar `--anexo` com o registro de acesso raspado na mesma chamada, deixando a contagem com o Codex. `bin/sonda_leitura.sh:203,235-240`, `bin/codex_pergunta.sh:940-952`.
+- O2. O registro de acesso guarda sete dias. A identificação histórica dos iPhones desde 01/12 depende de registros disponíveis ou de estimativa identificada. `app/core/management/commands/rotacionar_access_log.py:27-32`, `app/colaboradores/models.py:943-950`.
+- O3. Nenhuma nova divergência de autorização ou ordem foi encontrada. Os demais requisitos continuam valendo pelos contratos incorporados. `x_1_aval.txt:5-14`.
+
+**NAO VERIFICADO**
+
+- Disponibilidade efetiva dos registros, números das duas medidas e estado atual do segundo comboio. [nao verificado]
+- Registro do novo aval e do aval emendado de 06:45 na árvore viva. [nao verificado]
+
+**3, 4 e 5.** Mantidas as respostas da primeira conferência, conforme solicitado. `x_8_primeira_conferencia.md`.
+
+## 29/12 07:51 · sessao 13869d1cb041 · ESMERIL-V2 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 4 | commit 15b5c0d08772221d92db61ac03d77710103de5f0 | proximo: devolver ao corte, teto de uma volta atingido | onde: scripts/backup_all.sh:11
+
+**Bloqueios residuais**
+
+1. O `tr` interrompido agora derruba a cópia. Porém, se o `printf` emitir parte da lista e morrer, o `tr` pode retornar 0, deixando somente os primeiros clientes para copiar. `scripts/backup_all.sh:11-31`.
+2. Uma lista com `a`, `a\nb` e `b` pode copiar somente `a` e `b` repetidamente e terminar verde. A admissibilidade e existência desses nomes na base são [nao verificado]. `scripts/backup_all.sh:7-22`.
+
+**Conferência da volta**
+
+- Os dois exemplos de x_2 foram corrigidos, inclusive o nome com espaço. `scripts/backup_all.sh:11-22`.
+- `IFS` e `set -f` não afetam o processo próprio de `backup_tenant.sh`. A escolha do Compose antecede ambos. `scripts/backup_all.sh:5-22`, `scripts/backup_tenant.sh:1-10`.
+- Teto respeitado pelo diff fornecido. 27 linhas alteradas de produto e 81 adicionadas de teste. `scripts/backup_all.sh:1-31`, `bin/tests/test_backup_recusa_lista_vazia.sh:1-81`.
+
+**Fila**
+
+1. TI — entrega efetiva do aviso e tratamento do rc 2. `bin/cron_run.sh:11-38`.
+2. TI — divergência entre o log anunciado e `backup.log`. `app/core/services/crons_quebrados.py:69-70`, `app/config/crons.py:327`.
+3. Construtor — item parcialmente fechado. Cobertos arquivo prometido e `mv` falho. Falta preservar uma cópia preexistente **do próprio cliente que falha**. `bin/tests/test_backup_recusa_lista_vazia.sh:26-30,66-78`.
+4. TI — colisão preexistente de cópias simultâneas do mesmo schema. `scripts/backup_tenant.sh:9-15`.
+
+Hash independente, execução dos testes, mutantes e comportamento em produção [nao verificado]. [nao verificado]
 
 ## 29/12 07:47 · sessao cf739b8e6e7b · ESMERIL-V2 · verificador · origem=Code
 
@@ -685,45 +759,4 @@ Casos propostos para as brechas demonstradas em `app/core/media_protegida.py:14-
 
 Contrato entregue em leitura, conforme x_1. Nenhum arquivo alterado.
 
-## 29/12 07:08 · sessao 7d1b1650be8d · - · - · origem=Ronald (tmux)
-
-- Atestados: `app/ponto/views.py:2127-2152` exige `ver_ausencias`, busca ausência pelo ID, segue `documento_referencia` e devolve bytes. Não confere alcance pessoal nem registra evento explícito de abertura.
-- Holerite web: titular ou `ver_folha`, sem recorte pessoal para gestor (`app/holerite/views.py:1237-1251`). O token assina ID do holerite e titular atual, expira em 24 horas e não exige sessão (`app/holerite/link_temporario.py:29-52`). Schema não integra o token; colisão real entre clientes [nao verificado].
-- Holerite nativo: autenticado, restrito ao titular, consulta os 24 últimos holerites e entrega PDF próprio (`app/api/views.py:1197-1272`).
-- Foto pelo aplicativo: POST autenticado restrito à própria batida (`app/api/views_core.py:814-839`, `app/api/views.py:839-864`). GET nativo de foto fora `/media` [nao verificado]. O onboarding também grava somente foto própria (`app/core/views.py:1048-1075`).
-- Anexos de chamados: `ver_relatorios` ou chamado pertencente ao colaborador no universo autorizado (`app/relatorios/views.py:1078-1105`, `app/chamados/services/janela_colab.py:49-53`). Preservar o acesso próprio.
-- PDF avulso e lote: `ver_relatorios`, sem recorte individual explícito (`app/relatorios/views.py:22-25,1110-1193,1360-1379`). ZIP/CSV de atestados exige ainda `ver_folha` e `ver_ausencias` (`app/relatorios/views.py:350-398`). Maço de holerites exige `ver_folha` e registra ator (`app/holerite/views.py:917-948`).
-- Exportações TXT/PDF: `ver_folha`, registro e conteúdo gravados (`app/folha/views.py:664-679,957-975`). Geração exige `editar_folha` (`app/folha/views.py:119-133`).
-- Verificação pública de autenticidade calcula hash do arquivo, confere HMAC e apresenta apenas os dados da prova (`app/holerite/views.py:871-914`, `app/holerite/comprovante.py:41-52`).
-- Jobs de holerites e cartões são disparados pelas views com schema determinado, fora do HTTP (`app/config/crons.py:1513-1515`, `app/holerite/management/commands/processar_lote_holerite.py:29-54,88`, `app/relatorios/management/commands/gerar_cartoes_em_lote.py:28-47`). Cron de selfie verifica registros no banco (`app/ponto/management/commands/marcar_foto_ausente_retro.py:60-76`).
-- Caddy serve `/plano/*` diretamente, enquanto `/media` passa pelo X-Accel (`Caddyfile:11-16,33-38`).
-- Trilha documental: holerite grava primeira entrega do titular, geração e uso de link; abertura por gestor sem evento individual explícito (`app/holerite/views.py:1281-1303,1415-1486`). Existe access log genérico com ator, path, status e IP, retenção configurada de sete dias (`app/core/middleware.py:130-163`, `app/gunicorn.conf.py:48-50,97-104`, `app/core/management/commands/rotacionar_access_log.py:31-32,63-84`). Disponibilidade efetiva em produção [nao verificado]. Trilha documental completa cabe em obra posterior.
-
-## 29/12 07:07 · sessao 6fdcb4cb89ff · - · - · origem=Ronald (tmux)
-
-**Inventário:** 12 pastas físicas do anexo x_2, incluindo `porta_export`, cujo volume aparece sem contagem. Uma pasta adicional prevista pelo código, `cartas_permuta`, não consta do inventário de produção.
-
-- **Ausências:** `Ausencia.documento → colaborador`, inclusive referência ao registro raiz. `ver_ausencias → faltas`, DP/SUP. CAMPO somente datas, sem documento médico (x_3; `app/ponto/models.py:748,782`; `app/ponto/views.py:2132-2143`).
-- **Batidas e fotos_batidas:** `Batida.foto → colaborador`; `FotoBatida.foto → batida → colaborador`. `ver_inconsistencias` como ação de Ponto, considerando também os leitores legítimos do dashboard e cadastro (`app/ponto/models.py:27,83,1072-1076`; `app/core/views.py:982,1013`; `app/colaboradores/views.py:1151-1167`).
-- **Colaboradores:** `Colaborador.foto → próprio registro`. `ver_cadastro → cadastro` DP/SUP/GER; seleção de cobertura também apresenta fotos (`app/colaboradores/models.py:355`; `app/core/views.py:1071`; `app/colaboradores/views.py:1600`; `app/ponto/views.py:3300-3324`).
-- **Chamados:** `FollowupChamado.anexo_pdf → chamado → colaborador`. Escolher `ver_relatorios` contra `gerir_chamados`, pois o arquivo é espelho auditável. Futuro Ponto/acompanhamento de relatórios (x_3; `app/chamados/models.py:52,1893,1906`; `app/relatorios/services.py:91-92`; `app/relatorios/views.py:1080-1104`).
-- **Holerites:** individual `Holerite.arquivo → colaborador`, `ver_folha → folha`; original `LoteHolerite.arquivo_original` pode incluir várias empresas e páginas sem identificação, `editar_folha → folha` com alcance integral demonstrado (`app/holerite/models.py:13-25,103-126`; `app/holerite/views.py:1787-1793`).
-- **Cartões_lote:** `LoteEspelho.arquivo → empresa/alvo`, `ver_relatorios → ponto/acompanhamento`. `alvo=[]` significa empresa inteira, sem lista congelada, o que exige comprovar alcance integral. Logs na mesma pasta recebem tratamento operacional (`app/relatorios/models.py:98-135`; `app/relatorios/lote_espelho.py:124-125,253-255`; `app/relatorios/views.py:1372-1379`).
-- **Importações:** `ImportacaoAEJ.arquivo → importado_por`, sem vínculo individual ou empresa; importador desativado, admin somente leitura. Restrição integral e `ver_inconsistencias → ponto`; candidato alternativo `ver_relatorios` (`app/ponto/models.py:205-220`; `app/ponto/legacy/aej_importer.py.disabled:193-200`; `app/ponto/admin.py:25-26`).
-- **Envios, lotes, porta_export:** logs operacionais, nomes por PK ou empresa/período sem identificação de tenant no caminho. Escolher Sistema restrito, exigindo vínculo de tenant demonstrável, contra permissões de Folha (`app/holerite/views.py:650-676,1640-1675`; `app/folha/porta_export.py:1485-1516`).
-- **Plano:** Caddy aberto diretamente, produtor e conteúdo [nao verificado]. Sistema restrito salvo arquivos explicitamente públicos (`Caddyfile:34-36`).
-- **Raiz:** auditorias, HTML, CSV, PDF e PNG pelos nomes no x_2. Conteúdo [nao verificado]. Escritor confirmado de `invariantes_chamados.html` (`app/chamados/management/commands/auditar_invariantes_chamados.py:1888-1892`); recusar onde faltar origem demonstrável.
-- **Cartas_permuta:** `CartaPermuta.documento → colaborador e contraparte`, com mesma foto referenciada em duas cartas da pessoa. `ver_ausencias → faltas` contra Escala, porque a gravação exige `editar_ausencias`. Tela direta [nao verificado] (`app/ponto/models.py:925-946`; `app/ponto/portas/carta_permuta.py:18-41`; `app/ponto/services/troca_de_plantao.py:139-144`).
-
-Quatro órfãos históricos medidos em outubro aparecem no comentário da cura de gravação (`app/ponto/services/ausencia.py:715-725`), contagem atual [nao verificado]. Dashboard carrega até 30 fotos, ficha até 60 batidas (`app/core/views.py:1170-1180`; `app/colaboradores/views.py:1151-1167`). Consulta indexada por caminho exato, com `EXISTS` filtrado pelo alcance do titular, evita carregar objetos completos. As permissões devem ser verificadas a cada pedido.
-
-## 29/12 07:06 · sessao f5ce8d7fcbfb · - · - · origem=Ronald (tmux)
-
-- **Acesso atual:** `tem_acao` exige usuário autenticado e ativo, aceita superusuário e consulta permissões nativas (`app/colaboradores/mixins.py:322-337`). Além do direito, consultar `get_colaboradores_visiveis`: DP e demais perfis amplos veem todos, Supervisão vê empresas dos setores, supervisor de posto vê titulares dos postos que efetivamente possui, colaborador vê a si mesmo (`app/colaboradores/mixins.py:198-266`; `app/colaboradores/services/estrutura.py:149-161`).
-- **Campo:** a última emenda prevalece sobre x3. Conta CAMPO será vínculo ativo sem senha ou acesso direto. Login pessoal abre Minha equipe pelos postos próprios. Campo não terá módulo Faltas, documento, tipo de ausência ou anexo. SUP/GER perdem Minha equipe como módulo independente (`app/docs/CORTES.md:3528-3530,3568-3575`). As telas atuais usam `tem_acao('gestao_campo')` e carimbo do aplicativo (`app/core/views_gestao_campo.py:9-18`).
-- **Impacto:** por cada direito medido, 26/27 contas de equipe passam (96,3%), incluindo 10 superusuários e 16 comuns. Só 1/17 comuns (5,9%) perde pelo direito. Total afetado por titular [nao verificado]. Fonte x2.
-- **Custo:** dashboard entrega até 30 selfies (`app/core/views.py:184-197,1163-1180`). Hoje a equipe tem zero consultas adicionais de autorização na porta (`app/core/media_protegida.py:14-17`). Contrato futuro: uma consulta indexada de existência por caminho exato no campo correspondente, subconsulta do titular visível, mais resolução atual do direito/perfil. Campos de ambas as tabelas de selfie não têm índice de caminho (`app/ponto/models.py:83,107-114,1072-1080`). Criar índice, sem cache de autorização entre requisições. Medir consultas e tempo reais [nao verificado]. Resposta real do Caddy `private, no-store`, pois o middleware atual protege somente HTML (`app/core/middleware.py:202-213`; `Caddyfile:11-16`).
-- **Ordem:** depois da virada, que exige competência 12 entregue nas três empresas e autorização (`app/docs/CORTES.md:2924-2926`). Antes, o corte preserva acesso das internas. Senha e miolo precedem tela; T2 precede conta CAMPO e três telas móveis (`app/docs/CORTES.md:3457-3460,3578`; x1). Reutilizar autoridades e evitar edição concorrente de `mixins.py`; renumerar migrações depois do comboio. Colisão efetiva de arquivo em cópias externas [nao verificado].
-- **Órfãos:** registro histórico de quatro atestados órfãos e proibição de apagá-los sem autorização (`app/docs/BACKLOG.md:3390`). Existência e quantidades atuais [nao verificado]. Recusar e registrar ausência de vínculo, inclusive para superusuário, preservando arquivos e omitindo dado pessoal da trilha.
-
-_8347 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8350 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

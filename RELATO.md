@@ -19891,6 +19891,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 07:53:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:de83ff862e (469 car., na trilha privada)
+
 **29/12 07:27:39 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:403e4f9dd9 (589 car., na trilha privada)
 
 **29/12 07:05:28 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:27ba88a7db (1191 car., na trilha privada)
@@ -28319,3 +28321,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 07:24 comboio das 09:20 remontado sem a folga (c36d, f35722140): cinco peças, suíte volta_c36d na pista, botão ADMIN aprovado de novo na árvore dele; segundo comboio remontado em ca14dd811 (TXT, senha, miolo, tela, data), com suíte, prova e leitura andando; a fila da batida já junta por cima em 8fcc2b4ca
 - 07:25 colhido DOIS-SIMS-2912-0715 r.rc (07:22 rc=1): uma divergência, no meu plano e não no corte: a cópia do banco fica em scripts/, onde o Codex não escreve; o construtor passa a ser a sessão, em cópia; reconferência andando
 - 07:29 colhido DOIS-SIMS-2912-0715 r.rc (07:27 rc=0): conferência verde, sem divergência; cópia do banco gravada em 83469407d (21 linhas de produto, 67 de teste, vermelho antes com 7 falhas, 9 defeitos plantados e 9 pegos)
+- 07:51 colhido PILHA-DA-BATIDA-RECALCULO-INLINE verif_c39n/r.rc (07:40 rc=0): bloqueia 1, o import do nome no topo quebrava um processo antigo na troca de código; curado (importa o módulo) e juntado sobre a folga
+- 07:51 colhido ESMERIL-V2 verif_copia_1/r.rc (07:40 rc=0): bloqueia 2 na cópia do banco, curados na volta única; releitura verif_copia_2 no Codex
+- 07:51 colhido TXT-RESCISAO-DOMINIO mede_c39d/r.rc (07:40 rc=0): 173 desligados, 173 montam, 72 recusados com motivo, 101 saem, igual à medida anterior
+- 07:51 colhido TXT-RESCISAO-DOMINIO confere_c39d/r.rc (07:42 rc=0): 101 de 101 iguais em código e valor à conta do mês; 7 com dia fora da janela da saída
+- 07:51 colhido GESTAO-DE-CAMPO-CELULAR r_9/r.rc (07:45 rc=1): Meu dia verde com o código certo, 24 de 28 defeitos pegos; os 3 cegos são do teste do recorte, acerto no Codex (construtor_3e); o quarto (m24) só soma leitura, não muda a tela
+- 07:51 colhido GESTAO-DE-CAMPO-CELULAR verif_3/r.rc (07:45 rc=75): não leu, a prova veio com defeito escapado; relê depois do acerto
+- 07:51 colhido ESMERIL-NA-RUA-2912-0745 r.rc (07:47 rc=1): itens 1, 2 e 3 verdes; 4 e 5 vermelhos só no plano (a medida é do Codex, não da sessão); plano corrigido, segunda conferência no Codex
+- 07:51 SEGUNDO COMBOIO refeito com a folga: txt, senha, miolo, tela, data, folga 141929c33, nomes f7324faa7, menu 92f6d489e; a fila completa d8c5f8d7f fica no pouso seguinte
