@@ -28001,3 +28001,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:10 FOLGA-NO-RESOLVER-DIA: junta a falta com abono final em 89d8579c1 (refs/rescaldo/folga-r4), sem conflito; prova r_4 com os 25 defeitos armada atrás da r_7 da AUSENCIA
 - 02:10 colhido ESCOPO-POR-BASE r_t2/r.rc (02:10 rc=1): os 1.150 testes de regra verdes; os dois de navegador são os que 77526065a acerta, e a r_t2k mede agora
 - 02:13 colhido PROVA-NA-MEMORIA selo_2/r.rc (02:13 rc=0): 256 MB, selo verde e os 7 defeitos pegos em 714c55036; blocos de instalar e de voltar escritos em logs/PROVA-NA-MEMORIA/instalacao, para usar só com todas as provas verdes
+- 02:20 colhido ESCOPO-POR-BASE construtor_tc3/r.rc (02:19 rc=0): lote 3 da conta de campo em 116f7de80 (refs/rescaldo/campo-c3), 73 de 75 linhas de produto e 130 de 130 de teste; espera o lote 2 para juntar
+- 02:21 colhido ESCOPO-POR-BASE construtor_tc2/r.rc (02:20 rc=0): lote 2 da conta de campo em c0e022ee8, 115 de 120 linhas de produto e 160 de 160 de teste; junto com o lote 3 sem conflito (refs/rescaldo/campo-c23); lotes 4 e 5 largados sobre a junção
+- 02:21 DIA-FECHA-PELO-CADASTRO: os construtores da DIA saíram da fila de vagas
