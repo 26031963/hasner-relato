@@ -2,6 +2,9 @@ RESPONDIDA por construtor_2 (03:41 29/12, censo fechado): PAREI: censo-GESTAO-DE
 
 AVISO: CLEAR devido desde 04:21
 
+AVISO AO RONALD (04:57 29/12), ESMERIL-V2-DISPARO-2912-0330, item (2), a lista única: 7 eixos lidos, 168 achados juntos em 24 itens, do mais grave ao menos grave, cada um com dona e ganho, em logs/ESMERIL-V2/LISTA.md. O aplicativo (Kotlin) fica "não lido": o código não está neste repositório. Nada foi consertado nem instalado; item vira fatia só com a sua palavra. Os três que recomendo primeiro, todos sem dona e fora do cálculo:
+(1) a cópia do banco mora na mesma máquina do banco, e os 8,9 GB de fotos, atestados e holerites não têm cópia nenhuma; (2) oito bibliotecas no ar têm falha pública conhecida e versão corrigida; (3) qualquer conta de gestão abre qualquer atestado, foto ou PDF se souber o endereço.
+
 AVISO AO RONALD (04:23 29/12), A-12-SAI-DO-CAMINHO-2812-1725, item (7): o ensaio da madrugada de 29/12 levou 9.306 s dos 10.000 s que cabem; crescendo cerca de 123 s por noite, cabem mais 5 noites. A conferência dos leitores no mesmo número gastou 1.302 s desse total; medida sozinha, por competência, deu 709 s na 12/2026 e 834 s na 01/2027. Nada foi construído.
 
 AVISO AO RONALD (03:50 29/12), ESMERIL-V2-DISPARO-2912-0330, item (3), as duas medidas do intervalo batido e pago. Deu mais de 10 pessoas: a decisão é sua, e nada foi construído.
@@ -28176,3 +28179,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:50 colhido GESTAO-DE-CAMPO-CELULAR construtor_3/r.rc (04:50 rc=0): tela Meu dia entregue na cópia, em conferência
 - 04:54 colhido GESTAO-DE-CAMPO-CELULAR r_2/r.rc (04:45 rc=0): tela Postos, 121 testes verdes e os 21 defeitos pegos; a leitura do Codex abriu sozinha. Postos e Pessoa rejuntadas sobre a conta de campo nova (6cbccad82 e 93448a59f, mesmos diffs), e a Meu dia gravada por cima (ed4335ff1, 230 de 230 linhas de produto), com 23 defeitos na fila
 - 04:54 colhido ESCOPO-POR-BASE r_tc8/r.rc (04:47 rc=0): o arquivo de teste acertado passa, 28 testes; os 58 defeitos da conta de campo estão correndo
+- 04:55 c33: a bateria de selos só pode correr sozinha antes das 04:30 ou depois das 09:20; o lançador reservou a máquina às 04:35 e segurou três leituras do Codex por 20 minutos. Refeito para reservar só com a janela aberta; as leituras abriram. O comboio sobe depois das 09:20 e, até lá, leva junto o que ficar pronto
+- 04:57 colhido ESMERIL-V2 eixo_7_logs/r.rc (04:33 rc=0): lido
+- 04:57 ESMERIL-V2: primeiro passo entregue, a lista única em logs/ESMERIL-V2/LISTA.md e no AVISO das 04:57; conferido na máquina: um cliente só no ar, nenhum cadastro global repetido, 29 links de holerite no log de acesso, versões das bibliotecas atingidas
+- 04:58 colhido AUSENCIA-UMA-VIGENTE verif_7/r.rc (04:57 rc=0): Codex leu a versão reduzida, sem bloqueio e 4 itens de fila; segue para a junção sobre o comboio c33, suíte e leitura final
+- 04:58 colhido FOLHA-GESTAO-ETAPA-3 verif_menu/r.rc (04:57 rc=0): Codex leu a troca do menu, sem bloqueio e 3 itens de fila; falta a comparação em produção, que só existe com a Folha no ar
