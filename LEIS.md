@@ -855,6 +855,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `AVISOS-ENCERRA-2912-0125` (corte Ronald de 29/12, obra CENTRAL-DE-ACAO-LISTA-F3: a F3 encerra sem subir, a tabela da Resolver segue refeita de 10 em 10 minutos, e as comparações que só serviam para afrouxar o relógio saem da lista. Literal no CORTES.md; sem lei nova)
 - `DIA-FECHA-PELO-CADASTRO-2912-0145` (corte Ronald de 29/12, obra DIA-DA-BATIDA-JUIZ-UNICO: a parte (1) sobe, a parte (2), o motor, o fechamento e a cobranca na virada param; dia com escala diferente do feito ou marca trocada vai para lista, nao julga codigo; a linha da DIA fica CONGELADA depois do AVISO. Literal no CORTES.md; sem lei nova)
 - `DUAS-RESPOSTAS-2912-0205` (corte Ronald de 29/12, obra CENTRAL-DE-ACAO-LISTA-F5: opção (B) nos seis botões do dia da Resolver, sem mexer; PROVA-NA-MEMORIA com pasta de 256 MB e pico de até 5,5 GB dos 6. Literal no CORTES.md; sem lei nova)
+- `ESCALA-BOTAO-ADMIN-2912-0305` (corte Ronald de 29/12, obra ESCALA-BOTAO-ADMIN: botão ADMIN na aba Espelho, só aviso; juiz escala_descreve_a_pessoa nasce, só para esta tela; mede antes de construir, passou de 130 volta a ele. Literal no CORTES.md; sem lei nova)
 
 ## CCT escrita -- clausulas de ponto/folha por instrumento (aval CCT-EM-LEI-1112-0155; NAO sao L-NNN)
 

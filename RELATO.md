@@ -19853,6 +19853,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 03:07:45 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:544384af55 (600 car., na trilha privada)
+
 **29/12 03:03:31 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:8cadc477c6 (742 car., na trilha privada)
 
 **29/12 02:39:46 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3d0e3e5bb6 (359 car., na trilha privada)
@@ -28040,3 +28042,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:00 LACO disparado em AUSENCIA-UMA-VIGENTE por CLASSE (verif_4 e verif_5): sem construtor até a decisão
 - 03:04 colhido FOLGA-NO-RESOLVER-DIA r_4/r.rc (03:03 rc=1): um motivo só, a junção: a função mudou de nome na folga e a volta da falta com abono ganhou um uso novo com o nome velho; acerto de nome na junção
 - 03:05 colhido AUSENCIA-UMA-VIGENTE laco_v5/r.rc (03:05 rc=0): consulta do laço lida; a decisão entra na linha seguinte
+- 03:06 DECIDIDO PELA LEI (PARADA 3, LACO por classe) AUSENCIA-UMA-VIGENTE: reduzir, dentro do teto gasto. O cartão de período livre só muda quando há falta retirada por abono, a palavra rateada do dia só vale da 12 em diante, e a exceção por empresa fica vazia até o pouso. Medida em produção: 0 dia nos dois casos na 12 e na 01/2027. Construtor_3 só tira linhas | contestável
+- 03:07 colhido ESCOPO-POR-BASE r_t2k/r.rc (03:07 rc=0): a prova do quadro com chave do banco passou, com todos os defeitos pegos; segue a releitura do Codex, já armada
+- 03:10 superado ESCOPO-POR-BASE r_c32/r.rc (03:09 rc=1): os testes de cliente novo só rodam com a configuração de vários clientes, que a pista não tem; voltam na VM, e as três curas voltam à pista sem eles
+- 03:10 colhido TXT-RESCISAO-DOMINIO r_v6/r.rc (03:09 rc=0): cura verde e os defeitos pegos; falta juntar numa árvore sem a falta com abono e a releitura
+- 03:10 DESPACHO ESCALA-BOTAO-ADMIN (03:08): conferência do corte ESCALA-BOTAO-ADMIN-2912-0305 -> Codex; a medida em produção vem depois dela, e o construtor só na vaga que sobrar
