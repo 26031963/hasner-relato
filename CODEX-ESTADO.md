@@ -1,7 +1,65 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 07:40** · publicado em **29/12/2026 07:44** (UTC-3)
+> Ultima resposta processada: **29/12/2026 07:47** · publicado em **29/12/2026 07:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 07:47 · sessao cf739b8e6e7b · ESMERIL-V2 · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 2 | observacoes 7 | proximo: corrigir o despacho das medidas e seguir os itens 1 a 3 | onde: CLAUDE.md:338
+
+**DIVERGENCIA**
+
+- (1) FOLGA — Verde. A dispensa dos dois bloqueios é expressa. Os demais portões continuam valendo. `x_1_aval.txt:5`, `app/docs/CORTES.md:3345`.
+- (2) ARQUIVOS — Verde. A fatia pertence à obra que modifica as autoridades de acesso, conforme a ENTRADA-DE-OBRA (4). `CLAUDE.md:273-277`. [nao verificado]
+- (3) BIBLIOTECAS — Verde. O agrupamento das trocas respeita a regra de rebuild. `.claude/skills/infra-operacional/SKILL.md:21`.
+- (4) LOGIN — Vermelho. O aval diz “por Codex leitura”; o plano atribui a medida à sessão. A regra diz “Sessao principal nao faz sonda [...] nem contagem inline”. Correção: Codex leitura com dados raspados. `x_1_aval.txt:8`, `CLAUDE.md:326-338`.
+- (5) BATIDA SEM REDE — Vermelho pelo mesmo motivo. Correção: despachar a medida pelo Codex, usando a porta de sonda existente. `x_1_aval.txt:9`, `CLAUDE.md:328-338`, `.claude/skills/codex-e-agentes/SKILL.md:19-20`.
+
+**OBSERVACAO — conferência do plano**
+
+- O1. Folga: confirmar a dependência AUSENCIA-UMA-VIGENTE no ar, manter os testes de escalas, prova na sombra e AVISO após deploy. `app/docs/CORTES.md:3338,3344-3347`.
+- O2. Arquivos: incluir titular, órfãos, quadro neutro, isolamento entre clientes e testes por pasta. `tem_acao` recebe ações alternativas (OU); direitos cumulativos exigem conferências separadas. `x_1_aval.txt:6,14`, `app/colaboradores/mixins.py:322-337`.
+- O3. O Dockerfile principal está dentro de `app/`, portanto cabe ao construtor Codex caso precise mudar. Caddyfile e mensageria ficam fora dessa faixa. `app/Dockerfile:37-38`, `.claude/skills/codex-e-agentes/SKILL.md:36-44`.
+- O4. Bibliotecas: preservar os grupos 1+3, 4+5 e 2+6, segunda imagem derivada da primeira, teto 180/220 e uma volta por imagem. Falha exclui a biblioteca; AVISO inclui tempo parado e janela. `x_1_aval.txt:7`.
+- O5. Login: a medida deve investigar bloqueio anterior ao sistema. O log registra origem, rota e status; a recusa web renderiza HTML, enquanto a API devolve status explícito. `app/gunicorn.conf.py:48-49`, `app/core/views.py:77-81`, `app/api/views_core.py:206-211`.
+- O6. PWA: o contrato deve incluir abertura sem rede, identidade da fila, desfecho do 400, 5xx e câmera, com causa da reversão e RED offline. `app/docs/BACKLOG.md:2125,2740,2835`, `x_1_aval.txt:9`.
+- O7. A ordem proposta está conforme o corte. Ambos os contratos voltam em AVISO, com teto e uma recomendação. `x_1_aval.txt:10-12`.
+
+**NAO VERIFICADO**
+
+- Registro dos dois cortes de 29/12 na cópia, estado atual do segundo comboio, código final da folga e respectivos resultados de testes. [nao verificado] [nao verificado]
+- BACKLOG da folga diverge em atualização temporal do anexo, que traz a parada posterior. `app/docs/BACKLOG.md:2954`; atualização na árvore viva [nao verificado].
+- Recusas reais de login, bloqueios externos, população PWA, aparelhos compartilhados, cobertura do aplicativo iPhone e perdas de acesso por setor. [nao verificado]
+
+**3. BIBLIOTECAS**
+
+- Sim. A trava aceita comando arbitrário e mantém o `flock` durante sua execução. `bin/trava_teste.sh:14-20,266-273,328-338`.
+- Usar contêiner irmão, `$TESTE_DOCKER`, `teste_envfile`, LABELS da régua, montagem existente e settings CI. `bin/suite.sh:834-895`, `.claude/skills/suite-e-pistas/SKILL.md:45`.
+- Um run por banco, com veredito pelo rc do processo. `CLAUDE.md:146-149`, `app/docs/LEIS.md:103`.
+- Fora da bateria de host, que voltou a exigir VM exclusiva e carga de um minuto abaixo de 5. `app/docs/CORTES.md:1551,1554,1558,2364`.
+- A suite normal e as pistas usam `saas-hasner-core:latest`; o certificado de pouso continua pelas pistas após a troca. `bin/suite.sh:876-895`, `bin/pista_roda.sh:38-49`, `.claude/skills/suite-e-pistas/SKILL.md:46`.
+- Core: `app/requirements.txt:12-33`, consumido por `app/Dockerfile:37-38`; serviços core e UI. `app/docs/TICKETS.md:903`, `app/docs/INFRA.md:37-43`.
+- Mensageria: `mensageria/requirements.txt:1-5`, consumido por `mensageria/Dockerfile:1-4`; serviço mensageria. `docker-compose.mensageria.yml:1-4,24`.
+- Atenção ao teste da mensageria: host `db` fixo, banco configurável. Exige ambiente isolado. `mensageria/config/settings.py:30-36`.
+- Compose principal excluído do versionamento. Mapeamento efetivo das imagens na VM [nao verificado]. `.gitignore:40-41`.
+
+**4. ARQUIVOS — portas adicionais**
+
+- Maço de holerites, que lê os PDFs diretamente. `app/holerite/views.py:917-948`.
+- ZIP de atestados, que abre os documentos diretamente. `app/relatorios/views.py:350-398`, `app/ponto/services/atestados_lote.py:135-157`.
+- Espelho avulso mensal e de período livre. `app/relatorios/views.py:1110-1205`.
+- Espelho de rescisão e histórico, já com alcance pessoal. `app/folha/views_rescisao.py:90-111`.
+- TXT e PDF de exportação da folha, com guarda de direito. `app/folha/views.py:664-679,957-975`.
+- Preservar download nativo pelo titular e link assinado. `app/api/views.py:1233-1272`, `app/holerite/views.py:1416-1439`.
+- `/plano/*` contorna a autorização Django. Conteúdo pessoal nessa pasta [nao verificado]. `Caddyfile:34-36`.
+
+**5. O que segura cada entrega**
+
+- (1) Dependência no ar, junção provada, suite certificada, bateria, APROVA-DIFF e deploy. Desconto, falta indevida, abono sem motivo ou trilha e pergunta reaberta continuam bloqueando. `app/docs/CORTES.md:3344-3347`, `x_1_aval.txt:5`.
+- (2) Tela que grava e conta de campo prontas; virada autorizada; provas por pasta, contagens e nova certificação da árvore que sobe. `x_1_aval.txt:6,14`, `app/docs/CORTES.md:3316`.
+- (3) Provas da imagem candidata, comandos de troca e volta, janela medida e autorização expressa para recriar serviços. `x_1_aval.txt:7`.
+- (4) Medida agregada e contrato completo, com recuperação do bloqueio, em AVISO. `x_1_aval.txt:8,10`.
+- (5) Medida do risco; abaixo de dez, lista; a partir de dez, contrato completo em AVISO. `x_1_aval.txt:9-10`.
 
 ## 29/12 07:40 · sessao 8f886c73253b · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
 
@@ -668,116 +726,4 @@ Quatro órfãos históricos medidos em outubro aparecem no comentário da cura d
 - **Ordem:** depois da virada, que exige competência 12 entregue nas três empresas e autorização (`app/docs/CORTES.md:2924-2926`). Antes, o corte preserva acesso das internas. Senha e miolo precedem tela; T2 precede conta CAMPO e três telas móveis (`app/docs/CORTES.md:3457-3460,3578`; x1). Reutilizar autoridades e evitar edição concorrente de `mixins.py`; renumerar migrações depois do comboio. Colisão efetiva de arquivo em cópias externas [nao verificado].
 - **Órfãos:** registro histórico de quatro atestados órfãos e proibição de apagá-los sem autorização (`app/docs/BACKLOG.md:3390`). Existência e quantidades atuais [nao verificado]. Recusar e registrar ausência de vínculo, inclusive para superusuário, preservando arquivos e omitindo dado pessoal da trilha.
 
-## 29/12 07:04 · sessao 91454ef64c39 · INTERVALO-PELO-ADMIN · leitura · origem=Code
-
-RESUMO: verde | alcanca 11 pessoas e 18 dias na 11 e 12 e 17 na 12 | teto 340 linhas de produto e 260 de teste, 2 voltas | proximo: aguardar aval para fatia da RESOLVER-F1 | onde: app/docs/BACKLOG.md:2598
-RECOMENDACAO: Dar ao admin o botão Intervalo e o respectivo Desfazer no Espelho, com confirmação das duas marcações e recálculo no ato, aproveitando a mesma tela na Resolver. (x_1; app/ponto/registro_batida.py:337)
-
-### 1. O meio da jornada
-
-- O universo vem de `batidas_do_dia_turno`, pelo dia da jornada, inclusive quando cruza a meia-noite. Os 18 dias da comp 11 e os 17 da comp 12 têm dois ou três turnos antes do ato. (app/ponto/turnos.py:3442-3471; x_2)
-- Exigir pausa paga, saída e retorno consecutivos, uma marca anterior e outra posterior, vão suficiente pela L-031 e máximo de 120 minutos. O devido vem do cadastro e do piso já aplicado pelo motor. (app/ponto/juiz_batida.py:136-189; app/ponto/motor_calculo_v2.py:2166-2192; x_1)
-- Ensaiar as duas marcas com `is_intervalo=True` em memória, pelo juiz existente, preservando suas identidades. Ele já reconhece essas marcas como internas ao turno. (app/ponto/services/simular_dia.py:5-9; app/ponto/turnos.py:1177-1191,1333-1386)
-- **O admin é a autoridade sobre o fato de ter sido intervalo.** O juiz responde pela geometria e pelo valor. Dois serviços em postos diferentes podem ter exatamente a mesma sequência de marcas que uma jornada com pausa. O ensaio deve preservar vínculo e dias vizinhos, inclusive no 12x36. (app/docs/LEIS.md:119,155; x_2)
-
-### 2. O ato
-
-- O campo já existe, `Batida.is_intervalo`. O escritor é `registro_batida.anotar`, cuja lista de campos permitidos ainda não inclui essa marca. (app/ponto/models.py:31; app/ponto/registro_batida.py:304-307)
-- Cabe ampliar o escritor existente. A interface precisa de uma ação POST própria, com a permissão `regularizar_batida` já usada para inverter e retratar. (app/ponto/views.py:3493-3531)
-- Contrato proposto: gravar as duas marcas em uma transação, com as duas PKs identificadas na trilha, usuário, instante, motivo obrigatório e antes/depois. Desfazer pela mesma porta. Repetir o ato é idempotente. (app/ponto/registro_batida.py:327-397)
-- A falha de auditoria precisa impedir o sucesso do ato administrativo, pois hoje o registrador captura essa exceção. O número de batidas permanece idêntico, conforme L-030. (app/core/auditoria.py:17-27; app/docs/LEIS.md:78)
-
-### 3. A célula se rejulga
-
-- O `post_save` já recompõe os turnos, chama o cartório para julgar as células afetadas e reconcilia chamados. Essa cadeia deve receber o estado final das duas marcas. (app/ponto/signals.py:20-49,100-138,167-171,245-258)
-- A alteração exclusiva de `is_intervalo` não dispara hoje o recálculo mensal pelo escritor. A célula também pode conservar a mesma classificação, deixando a conta antiga. (app/ponto/registro_batida.py:380-397; app/ponto/portas/celula.py:1780-1802)
-- Usar o recálculo síncrono existente, `recalcular_por_evento`, com propagação de falha, uma vez por competência afetada. A mesma conta produz `FechamentoMensal` e `DiaPago`. Aplicar igualmente ao desfazer. (app/ponto/services/fechamento.py:1470-1506,2318-2383)
-- O aceite exige célula, valor lavrado e total mensal coerentes antes de confirmar sucesso. O caminho assíncrono atual pode apenas registrar falha no log. (app/ponto/services/fechamento.py:2419-2432)
-
-### 4. Competência entregue ou paga
-
-- Marcar e desfazer ficam indisponíveis, com indicação do motivo e encaminhamento ao DP. Consultar `competencia_ja_paga`, que reconhece TXT vigente e pagamento externo declarado, além das guardas existentes de holerite e competência. (app/folha/services/competencia_paga.py:23-63; app/ponto/services/fechamento.py:2043-2110; x_1)
-- Verificar as competências atingidas antes e depois do ensaio, sob a trava da empresa. A guarda genérica atual permite certas alterações após entrega, portanto sozinha é insuficiente para este aval. (app/folha/export.py:601-619; app/ponto/services/fechamento.py:2043-2110)
-- O estado de entrega das competências medidas é [nao verificado].
-
-### 5. Depois do ato
-
-Hoje a inversão, retratação, restauração e ajuste podem conservar `is_intervalo`. O pareador admite uma só ponta marcada para reconhecer determinado par, podendo descontar outro vão indevidamente. (app/ponto/services/flip_batida.py:77-83; app/ponto/registro_batida.py:399-427; app/chamados/services/regularizacao_ext.py:149-164; app/ponto/turnos.py:801-868)
-
-Contrato proposto, enquanto a competência estiver aberta:
-
-- Inverter, retratar ou ajustar uma das duas marcas invalida o par inteiro, com trilha. Desfazer a retratação exige nova confirmação do intervalo. (app/ponto/registro_batida.py:337-427)
-- Nova batida entre as pontas entra normalmente e provoca revalidação. Se o par perder a validade, caem ambas as marcas de intervalo. (app/docs/LEIS.md:78; app/ponto/signals.py:245-258)
-- O aviso segue pelo mecanismo existente da Resolver e pelo DP. Se entretanto a competência foi entregue, o botão e sua reversão permanecem vedados e eventual conflito segue ao DP. (app/chamados/services/lista_resolver_lavrada.py:324-335,363-379; x_1)
-
-### 6. Dia terminado em entrada
-
-O botão deve oferecer a confirmação da pausa nos quatro dias do col468, sujeito às demais guardas. (x_2)
-
-A L-115 permite reconhecer uma última entrada como saída pela posição, mas o juiz exige condições adicionais de cadastro, proximidade do marco e ausência de papel contrário na ata. Se continuar aberto, permanece a pendência de batida, resolvível pelo ato existente de inversão. O efeito exato nesses quatro dias é [nao verificado]. (app/docs/LEIS.md:158; app/ponto/turnos.py:928-1011,1049-1086; app/ponto/urls.py:65)
-
-### 7. A gaveta da Resolver
-
-A gaveta já reutiliza o calendário do Espelho. O mesmo botão cabe junto aos atos da marcação, sem outra interface. (app/templates/chamados/partials/_resolver_pessoa.html:156-160; app/templates/colaboradores/partials/_calendario_grade.html:142)
-
-O caminho será **Resolver → pessoa → dia → horário da saída → Intervalo → confirmar**. A lista é atualizada pelo aviso existente, que hoje ignora mudanças exclusivas de `is_intervalo`. (app/chamados/signals.py:454-457; app/templates/chamados/partials/_js_resolver.html:613-649)
-
-Sai da lista o caso cuja causa o novo julgamento resolveu. Outras pendências continuam vivas. Nem todo dia que paga pausa necessariamente tem chamado na Resolver. (app/chamados/services/resolver.py:288-315)
-
-### 8. Alcance e dinheiro
-
-Todos os números abaixo vêm de x_2. Pessoas podem aparecer em mais de uma classe.
-
-| Classe | Comp 11 pessoas/dias/min | Comp 12 pessoas/dias/min |
-|---|---:|---:|
-| Pausa paga, universo total | 272 / 2.116 / 118.705 | 267 / 2.108 / 117.996 |
-| Candidatos ao botão | 11 / 18 / 1.110 | 12 / 17 / 1.040 |
-| Lista DP, acima de 120 min | 2 / 2 / 120 | 8 / 9 / 640 |
-| Pausa batida aquém da tolerância | 79 / 204 / 4.014 | 77 / 219 / 4.404 |
-| Sem saída e retorno no meio | 194 / 1.861 / 111.734 | 191 / 1.823 / 109.576 |
-| Par inteiro, tipo trocado | 16 / 31 / 1.726 | 18 / 40 / 2.336 |
-
-- O alcance bruto do botão é de 35 dias e 2.150 minutos indenizados. A eliminação efetiva desses minutos depende da confirmação humana, das guardas e do resultado do juiz. (x_2)
-- Fora do botão permanecem 2.098 dias na 11 e 2.091 na 12. Pela soma total, 117.595 e 116.956 minutos, respectivamente. A quantidade de pessoas distintas que permanecem recebendo é [nao verificado]. (x_2)
-- Entre os candidatos, **um dia na 11 parece dois serviços**, col922 em 01/11, com extensão de 24h10 para 480 minutos previstos. Na 12, nenhum caso tão evidente pelas marcas. São indícios, pois os postos não constam do dado. Os quatro dias do col468 têm outra dúvida, a última entrada. (x_2)
-- As quatro jornadas ensaiadas fecharam com a escala atual. Uma delas já tinha zero de pausa paga e recuperou 60 minutos de trabalho. Corrigir o cadastro também pode mudar o trabalhado, como o caso que passou de 499,56 para 496,05 minutos. (x_3) [nao verificado]
-- A pausa devida não deve ser inferida pelo valor pago: há duas divergências dessa equivalência na comp 12. (x_2)
-
-### 9. Lista ao DP
-
-A saída existente é a **Pauta DP do dia**, botão DP no Espelho da ficha, já ancorado no colaborador e na data. Os 11 dias com vão acima de 120 minutos podem ser encaminhados pela lista medida, usando essa porta manual. (app/templates/colaboradores/partials/_calendario_grade.html:161; app/pautas/urls.py:9-10; x_2)
-
-### 10. Entrada de obra
-
-- O cálculo já entende a marca, mas falta o ato humano que a grave. Corrigir apenas a escala não resolveu todos os casos medidos. O alcance supera dez pessoas em ambas as competências. (x_2; x_3; app/ponto/registro_batida.py:304-307)
-- PAR-PELO-TURNO e MOTOR-LE-O-TURNO foram encerradas sem pouso, INTERVALO-PRE-ASSINALADO foi fechada e DIA-DA-BATIDA está congelada. O contrato aproveita os juízes que já existem. (app/docs/BACKLOG.md:2202,2586,2973; app/docs/CORTES.md:3612)
-- INTERVALO-DECLARADO trata da saída ausente. Este botão trata de duas marcas existentes. Ambos cruzam no ensaio, na gaveta e no recálculo da RESOLVER-F1, atualmente em obra. (app/docs/BACKLOG.md:1722,2598)
-- **Não é obra independente.** Cabe como fatia de ato administrativo da RESOLVER-F1, conforme a ENTRADA-DE-OBRA, itens 3 e 4. (CLAUDE.md:269-276)
-
-### 11. Teto e prova
-
-Teto proposto, sujeito à confirmação pelo construtor [nao verificado]: **340 linhas de produto, 260 de teste e duas voltas.** [nao verificado]
-
-- 120 linhas para escritor, invalidação do par e eventos. `app/ponto/registro_batida.py:337`, `app/ponto/signals.py:245`.
-- 140 para serviço do ato, guardas, ensaio e relavra. `app/ponto/services/simular_dia.py:5`, `app/ponto/services/fechamento.py:2318`.
-- 60 para apresentação e ação POST. `app/ponto/views.py:3493`, `app/templates/colaboradores/partials/_calendario_grade.html:142`.
-- 20 para atualização da Resolver. `app/chamados/signals.py:454`, `app/chamados/services/lista_resolver_lavrada.py:324`.
-
-Oito casos de aceite propostos, com respectivos defeitos a plantar:
-
-| Caso | Resultado pela regra | Defeito a plantar |
-|---|---|---|
-| 1. Col990, dia partido, e variante noturna | Pausa paga zero (x_1, x_3) | Exigir turno único antes do ato |
-| 2. Marcar e desfazer | Restaurar a conta anterior e as duas flags (x_1) | Desfazer apenas uma ponta |
-| 3. Vão 109 min | Entra para devida de 60; fica pago para devida de 120 (x_4) | Ignorar a tolerância de 10 min |
-| 4. Vãos 120 e 121 min | 120 admite, 121 vai ao DP (x_1) | Admitir 121 |
-| 5. Entregue ou paga externamente | Recusa com gravado intacto (x_1) | Omitir a consulta K10 |
-| 6. Alteração posterior | Invalidar par afetado; batida de chão entra (LEIS.md:78) | Conservar marca órfã |
-| 7. Última entrada | Julgamento pela autoridade existente (LEIS.md:158) | Forçar o fechamento |
-| 8. Gaveta e recálculo | Célula, DiaPago, mês e lista coerentes (CLAUDE.md:12-16) | Omitir a atualização da Resolver |
-
-Mão única, RED antes da construção, mutantes, verificação, inteira e opus final. Se o teto acabar, encerra-se pela lista ao DP. (CLAUDE.md:166-180,277-286)
-
-Nenhuma construção autorizada por este contrato. (x_1)
-
-_8346 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8347 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
