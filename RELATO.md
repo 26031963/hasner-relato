@@ -19853,6 +19853,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 03:30:39 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7c50c39513 (355 car., na trilha privada)
+
 **29/12 03:23:28 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:b74d1501f6 (2781 car., na trilha privada)
 
 **29/12 03:07:45 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:544384af55 (600 car., na trilha privada)
@@ -28061,3 +28063,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:23 colhido ESCOPO-POR-BASE construtor_t2v/r.rc (03:22 rc=0): os 2 pontos da leitura do quadro curados, 8 linhas de produto; prova na pista (r_t2v)
 - 03:24 colhido ESCALA-BOTAO-ADMIN-2912-0305 r.rc (03:23 rc=0): conferência verde
 - 03:26 DESPACHO GESTAO-DE-CAMPO-CELULAR (03:27): tela Postos junta sobre a conta de campo (a4afe733e), pela sessão; pedido da tela Pessoa -> Codex leitura (pedido_2)
+- 03:30 recebido ESMERIL-V2-DISPARO-2912-0330 (corte Ronald): contrato 20 fica em 19 com os 23 lugares escritos como dívida; ESMERIL-V2 só no primeiro passo, leitura por eixo; duas medidas do intervalo batido e pago. Registrado em CORTES.json, PROMPTS e LEIS; conferência no Codex (logs/avais/ESMERIL-V2-DISPARO-2912-0330/r.rc)
+- 03:30 DESPACHO ESMERIL-V2 (03:31): conferência do corte -> Codex verificador; medidas A (sombra) e B (produção, só leitura) -> sessão, na sobra; revisão por eixo -> Codex leitura, um eixo por vez, na vaga que sobrar
+- 03:30 colhido ESCOPO-POR-BASE r_tc45/r.rc (03:26 rc=1): o código não subia, import em círculo no lote 3; curado em a3be01212 e prova relançada
