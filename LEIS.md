@@ -857,6 +857,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `DUAS-RESPOSTAS-2912-0205` (corte Ronald de 29/12, obra CENTRAL-DE-ACAO-LISTA-F5: opção (B) nos seis botões do dia da Resolver, sem mexer; PROVA-NA-MEMORIA com pasta de 256 MB e pico de até 5,5 GB dos 6. Literal no CORTES.md; sem lei nova)
 - `ESCALA-BOTAO-ADMIN-2912-0305` (corte Ronald de 29/12, obra ESCALA-BOTAO-ADMIN: botão ADMIN na aba Espelho, só aviso; juiz escala_descreve_a_pessoa nasce, só para esta tela; mede antes de construir, passou de 130 volta a ele. Literal no CORTES.md; sem lei nova)
 - `ESMERIL-V2-DISPARO-2912-0330` (corte Ronald de 29/12, obra ESMERIL-V2: o contrato 20 fica em 19 com a dívida escrita; primeiro passo do ESMERIL-V2, só leitura; duas medidas do intervalo batido e pago; a VAO-DA-JORNADA-JUIZ espera a palavra dele depois da lista. Literal no CORTES.md; sem lei nova)
+- `MANHA-SEIS-RESPOSTAS-2912-0645` (corte Ronald de 29/12, obras ESCOPO-POR-BASE, DATA-DIGITADA, DIA-DA-BATIDA-JUIZ-UNICO e ESMERIL-V2: as contas e a data digitada sobem como estão no primeiro comboio ainda não montado; a porta da 10/2026 fica como está; cinco contratos por Codex leitura, ensaio, cópia do banco, intervalo, arquivos e bibliotecas, sem construir. Literal no CORTES.md; sem lei nova)
 
 ## CCT escrita -- clausulas de ponto/folha por instrumento (aval CCT-EM-LEI-1112-0155; NAO sao L-NNN)
 
