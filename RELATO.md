@@ -28033,3 +28033,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:53 colhido AUSENCIA-UMA-VIGENTE r_7/r.rc (02:52 rc=0): prova verde no fbbc2f3fd, novos, contratos, vizinhos e os 19 defeitos pegos
 - 02:54 colhido ESCOPO-POR-BASE construtor_tc5/r.rc (02:50 rc=0): lote 5 da conta de campo com o produto em 80 de 90; os testes passaram do teto (300 de 150), volta só para encolher os testes em construtor_tc5b
 - 02:55 colhido ESCOPO-POR-BASE construtor_t1f/r.rc (02:55 rc=0): volta da tela, 5 linhas de produto e 55 de teste, gravada em 636221c5f
+- 02:59 colhido AUSENCIA-UMA-VIGENTE verif_5/r.rc (02:58 rc=0): a releitura bloqueia 3, os três da mesma classe dos anteriores; a volta única do corte já foi gasta; vai ao Codex decidir pela lei entre reduzir e encerrar
