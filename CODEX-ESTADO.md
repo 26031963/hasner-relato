@@ -1,7 +1,232 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 15:54** · publicado em **29/12/2026 15:56** (UTC-3)
+> Ultima resposta processada: **29/12/2026 16:02** · publicado em **29/12/2026 16:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 16:02 · sessao 8bd1a8de8ef8 · O280 · leitura · origem=Code
+
+RESUMO: achado | casos 1 | fora 15 | sem resposta 1 | linhas 50 [nao verificado] | proximo: escrever caso 25 | onde: app/ponto/tests/test_o280_bateria_da_lei.py:4350
+
+**Referências abreviadas:** B = `app/ponto/tests/test_o280_bateria_da_lei.py`, M = `app/ponto/motor_calculo_v2.py`, LEIS e CORTES = respectivos arquivos em `app/docs/`.
+
+### Regra por regra
+
+**5 — FORA. 0 linhas.**
+
+- Já cobra 369 minutos trabalhados e noturnos, com base de HE de 360, na escala 23h–05h com batidas 22h52–05h01. `app/ponto/tests/test_entrada_antes_do_marco.py:41-65`.
+- Lei L-097, emendada em 28/12. `LEIS.md:117`.
+- Hoje sim, pela leitura do motor. `M:2055-2066`.
+
+**25 — CASO NOVO. 50 linhas estimadas [nao verificado].**
+
+- O teste existente cruza as 05h dentro do trecho extraordinário. Falta a HE inteiramente depois das 05h. `app/ponto/tests/test_v3_parei_p5_parte_menor_que_todo.py:52-74`.
+- Lei L-035 e L-036, prorrogação e duração da hora noturna conforme CCT. `LEIS.md:85-86`.
+- Cadastro N12, 12x36, 19h–07h, pausa 01h–02h, ativo desde 01/08/2026. CCT vigente concedendo prorrogação e hora noturna de 60 minutos. Janela de HE desligada. `B:1171-1174,1257-1268,2591-2593`.
+- Batidas propostas: 02/09/2026 E19h, 03/09 S01h, E02h, S08h. Confirmar dia previsto com `dia_de`. `B:1271-1277`.
+- Resposta pela lei: trabalho 780 − 60 = **720 minutos**. Previsto 660. HE50 = 720 − 660 = **60**. Noturno = 600 − 60 = **540**. HE50 noturna das 07h às 08h = **60 minutos**. `LEIS.md:85-86`.
+- Onde: `V3Familia4Test`, reaproveitando `test_v3_F4b_a_prorrogacao_vem_do_CADASTRO_e_NAO_de_default` e `_BaseBateria.rodar`. Para o cadastro real da CCT, reaproveitar `app/ponto/tests/test_prorrogacao_pos5h_por_cadastro.py:195-210`. `B:1279-1287,4350-4438`.
+- Portas: `julgar_o_dia` → `get_motor` → `calcular_mes`, e `rubricas_por_dia` para o calculador novo, conforme a montagem de `B:129-161,3170-3181`.
+- Hoje **não**. O recorte isolado 07h–08h perde a informação de que houve trabalho antes das 05h. Ambos usam a mesma função. `M:107-116,473-480`, `app/ponto/calculador/regras.py:957-968`.
+- Pino exige 60 minutos de HE50 noturna. Gêmeo deve medir o zero indicado pela leitura atual. Medição executada [nao verificado]. `B:50-65`.
+
+**32 — FORA. 0 linhas.**
+
+- Já cobra o teto de pontualidade de 10 minutos pela conta 540 − 60 − 470, nas três portas do cálculo. `app/ponto/tests/test_teto_pausa_batida.py:153-217`.
+- Lei do corte de 22/12. `CORTES.md:1164-1169`.
+- Hoje sim, pela leitura. `M:1164-1218,1395-1433`.
+
+**37 — FORA. 0 linhas.**
+
+- Já cobra falta zero, ausência do evento 8792 e vigência do abono. `app/folha/tests/test_falta_coberta_por_abono.py:71-89,135-147`.
+- Lei do corte de 28/12. `LEIS.md:839`.
+- Hoje sim. `app/folha/export.py:134-161`.
+
+**41 — FORA. 0 linhas.**
+
+- Já cobra 30 − 30 = 0 minutos de atraso na folha e no cartão, inclusive a separação dos dias. `app/ponto/tests/test_credito_no_proprio_dia.py:76-92`.
+- Lastro L-093 e cobertura parcial. `LEIS.md:113`, `CORTES.md:736`. Corte original de 17/09 [nao verificado].
+- Hoje o dia pago aplica o abatimento. O calculador novo pode sobrescrevê-lo [nao verificado]. `app/ponto/services/dia_pago.py:280-287,341-350`.
+
+**44 — FORA. 0 linhas.**
+
+- Já cobra 240 minutos na folga-feriado liberada e zero diante da recusa vigente. `app/ponto/tests/test_feriado_l097_c11.py:117-119,166-215`.
+- Lei L-097. `LEIS.md:117`.
+- Hoje sim. `M:1729-1748`.
+
+**50 — FORA. 0 linhas.**
+
+- Já cobra uma semana de DSR perdida por falta vigente e zero quando prevalece o atestado. `app/ponto/tests/test_fechamento_ausencia_pela_autoridade.py:41-74`.
+- Lei L-085 e L-088. `LEIS.md:119,122`.
+- Hoje sim, pelo cálculo semanal do motor. `M:3061-3070,3119-3120`.
+
+**51 — SEM RESPOSTA na parte restante. 0 linhas.**
+
+- A fórmula já tem teste. Três horas extras ÷ três dias trabalhados × quatro repousos = 240 minutos de reflexo. `app/ponto/tests/test_dsr_reflexo_sumula172.py:51-72`.
+- Falta provar especificamente a exclusão da dobra. A L-085 define a pertença semanal e a L-086 define a dobra. `LEIS.md:119-120`.
+- Falta localizar a norma escrita que determina a exclusão na base do reflexo [nao verificado].
+- Hoje o motor faz essa exclusão. Isso apenas registra o comportamento atual. `M:3096-3105,3974-3978`.
+
+**52 — FORA. 0 linhas.**
+
+- Já cobra 41h trabalhadas − 1h de HE paga − 44h previstas = −240 minutos. Também há teste de semana proporcional. `app/ponto/tests/test_banco_horas_art59.py:61-85`, `app/ponto/tests/test_banco_horas_pergunta_ao_vinculo.py:38-60`.
+- Art. 59 §2 indicado no mapa. Formulação específica nos três documentos exigidos [nao verificado].
+- Hoje sim. `M:3910-3942`.
+
+**53 — FORA. 0 linhas.**
+
+- Já exige zero eventos para isento com fechamento contendo horas extras e atraso. `app/folha/tests/test_isento_cargo_export.py:58-68`.
+- Art. 62 indicado no mapa. Mandato de isenção em `CORTES.md:766`. Regra específica do TXT no corte vigente [nao verificado].
+- Hoje sim. `app/folha/export.py:484-490`.
+
+**54 — FORA. 0 linhas.**
+
+- Já cobra 30 + 90 = 120 minutos no evento 8069. `app/folha/tests/test_export_8069_antecipada.py:22-27`.
+- A ausência de duplicação das extras noturnas também está coberta. `app/folha/tests/test_export_59a.py:13-38`.
+- Lei L-093, L-095 e corte da antecipada. `LEIS.md:113,115`, `CORTES.md:623`.
+- Hoje sim. `app/folha/export.py:470,491-520`.
+
+**55 — FORA. 0 linhas.**
+
+- Já exige retenção por férias com batida e zero linhas no TXT pela classificação real. `app/folha/tests/test_ferias_com_batida.py:79-105`, `app/folha/tests/test_inventario_competencia.py:593-616`, `app/folha/tests/_celulas.py:44-73`.
+- Lastro geral L-095. `LEIS.md:115`. Corte específico de férias com batida [nao verificado].
+- Hoje sim. `app/folha/export.py:1069-1080`.
+
+**56 — FORA. 0 linhas.**
+
+- Já exige zero retenções para desligado com três dias pendentes, preservando os três como informação. `app/folha/tests/test_lei_desligado_nao_trava.py:67-104`.
+- Lei do desligado. `CORTES.md:795`.
+- Hoje sim. `app/folha/export.py:1453-1470`.
+
+**57 — FORA. 0 linhas.**
+
+- Já cobra 90 minutos de HE50 no evento 0150 da rescisão. Outro caso exige evento 8792 de um dia na rescisão e dois dias no mensal. `app/folha/tests/test_rescisao_txt.py:115-133,240-254`.
+- Lei L-095 e corte da rescisão. `LEIS.md:115`, `CORTES.md:2753`.
+- Hoje sim, pela porta `montar_rescisao_txt`. `app/folha/services/rescisao_txt.py:145-206`.
+
+**59 — FORA. 0 linhas.**
+
+- Já cobra 16 minutos diante do limite de 15, retenção individual e TXT das outras duas pessoas. `app/folha/tests/test_he_retem_so_o_colab.py:68-89,160-188`.
+- Lei L-097 e emenda de 17/12. `LEIS.md:117,685`.
+- Hoje sim. `app/folha/export.py:1194-1222`.
+
+**60 — FORA. 0 linhas.**
+
+- Já cobra 600 minutos normais + 210 de folga + 135 de folga-feriado = **945 minutos pagos**. `app/relatorios/tests/test_pdf_linha_do_dia_e_o_pago.py:207-223`.
+- Lei L-095. `LEIS.md:115`. Fórmula específica do corte O156 [nao verificado].
+- Hoje sim para a versão motor. Integração com a nova versão [nao verificado]. `app/ponto/services/dia_pago.py:951-991`.
+
+**63 — FORA, inclusive a parte de um minuto. 0 linhas.**
+
+- Já cobra zero pares fechados, um aberto e uma saída órfã nos casos de zero e um minuto. `app/ponto/tests/test_o316_par_de_um_minuto_nao_e_par.py:61-80`.
+- A própria bateria também cobra zero trabalho, atraso e HE no caso de um minuto. `B:4193-4220`.
+- Corte O316 B13/B14 identificado no teste. Registro específico nos três documentos exigidos [nao verificado]. [nao verificado]
+- Hoje sim, pela porta `parear_turnos`. `app/ponto/turnos.py:137-138,1488-1503`.
+
+### Fecho da fatia
+
+- **50 de 180 linhas**, com margem estimada de 130. Inclui cadastro, montagem, catálogo, pino e gêmeo da regra 25 [nao verificado].
+- O caso 25 entra na própria bateria. O selo exige correspondência entre `MATRIZ`, `CASOS` e os testes exercidos. `B:1110-1138`. Limite fixo de tamanho do arquivo [nao verificado]. [nao verificado]
+- Nenhum caso precisa ser adiado por orçamento. A parte restante da regra 51 aguarda resposta escrita.
+- Aprovação dos testes, números efetivamente medidos e impacto financeiro em produção [nao verificado]. [nao verificado]
+
+## 29/12 16:00 · sessao 1ae140faa5c2 · - · - · origem=Ronald (tmux)
+
+- **50 — FORA.** Falta vigente derruba exatamente uma semana de DSR. `app/ponto/tests/test_fechamento_ausencia_pela_autoridade.py:57-65`. Lei L-088 e L-085, `app/docs/LEIS.md:119,122`.
+- **51 — FORA quanto à fórmula.** Reflexo de 240 min explicitamente cobrado em `app/ponto/tests/test_dsr_reflexo_sumula172.py:51-72`. A exclusão da dobra permanece sem teste específico localizado e sem norma escrita localizada nos documentos exigidos [nao verificado].
+- **52 — FORA.** Exclusão da HE paga e proporção semanal cobradas em `app/ponto/tests/test_banco_horas_art59.py:61-85` e `app/ponto/tests/test_banco_horas_pergunta_ao_vinculo.py:38-60`.
+- **53 — FORA.** Zero eventos para isento com fechamento contendo horas extras e atraso. `app/folha/tests/test_isento_cargo_export.py:58-68`.
+- **54 — FORA.** Soma do desconto em `app/folha/tests/test_export_8069_antecipada.py:22-27`. Exclusão das duplicatas de HE noturna em `app/folha/tests/test_export_59a.py:13-38`. Lei L-095 e corte da antecipada, `app/docs/LEIS.md:115`, `app/docs/CORTES.md:623`.
+- **55 — FORA.** Retenção em férias com batida e zero linhas no TXT cobrados em `app/folha/tests/test_ferias_com_batida.py:79-105` e `app/folha/tests/_celulas.py:44-73`, pela chamada `app/folha/tests/test_inventario_competencia.py:593-616`.
+
+Total proposto de novas linhas nestas seis regras: **0**. A exclusão da dobra da regra 51 depende da confirmação da norma escrita. [nao verificado]
+
+## 29/12 16:00 · sessao bee997f1b630 · - · - · origem=Ronald (tmux)
+
+- **5 FORA.** `app/ponto/tests/test_entrada_antes_do_marco.py:41-65` cobra 369 minutos trabalhados e noturnos, com base HE de 360, no turno 23h–05h com batidas 22h52–05h01. Lei `app/docs/LEIS.md:117`.
+- **25 CASO, 30 linhas estimadas [nao verificado].** L-035 e L-036 autorizam a prorrogação e a hora de 60 minutos por cadastro (`app/docs/LEIS.md:85-86`). Reusar N12, ativo desde 01/08, CCT com ambos os parâmetros ligados, janela desligada. Dia 02/09/2026 E19h, dia 03/09 S01h, E02h, S08h. Trabalho 780−60=720, previsto 660, HE50=60, HE50 noturna=60, noturno=600−60=540. Cadastro `app/ponto/tests/test_o280_bateria_da_lei.py:1171-1174,1257-1268`. Hoje não, o recorte 07h–08h perde a prorrogação e resulta em zero pela leitura de `app/ponto/motor_calculo_v2.py:107-116,475-480`. Pino 60 e gêmeo zero, a medição executada fica [nao verificado]. Usar `_BaseBateria.rodar` e `V3Familia4Test` (`app/ponto/tests/test_o280_bateria_da_lei.py:1279-1287,4350-4390`), chamando também `rubricas_por_dia` pelo molde da linha 3170. O teste P5 existente cruza 05h, como mostra `app/ponto/tests/test_v3_parei_p5_parte_menor_que_todo.py:52-74`.
+- **32 FORA.** `app/ponto/tests/test_teto_pausa_batida.py:153-212,215-217` cobra nas três portas 540−60−470=10 minutos. Lei `app/docs/CORTES.md:1164-1169`.
+- **37 FORA.** `app/folha/tests/test_falta_coberta_por_abono.py:71-89,135-147` cobra falta zero, ausência do evento 8792 e vigência do corte. Lei `app/docs/LEIS.md:839`, implementação `app/folha/export.py:134-161`.
+- **41 FORA.** `app/ponto/tests/test_credito_no_proprio_dia.py:76-92` cobra 30−30=0 na folha e no cartão, inclusive limites entre dias. Lei `app/docs/LEIS.md:113` e `app/docs/CORTES.md:736`. O corte original de 17/09 não foi localizado nesses documentos [nao verificado]. A lavratura pode sobrescrever o atraso líquido (`app/ponto/services/dia_pago.py:280-287,341-350`).
+- **44 FORA.** `app/ponto/tests/test_feriado_l097_c11.py:117-119,166-215` cobra folga-feriado com 240 minutos liberados ou zero diante de recusa. Lei `app/docs/LEIS.md:117`, decisão atual `app/ponto/motor_calculo_v2.py:1729-1748`.
+
+Total desta parte: cinco fora, um caso, 30 linhas estimadas [nao verificado]. Aprovação dos testes [nao verificado]. [nao verificado]
+
+## 29/12 15:59 · sessao 9f2e8855bcb3 · O280 · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 4 | observacoes 3 | proximo: corrigir o plano e reconferir | onde: CLAUDE.md:193
+
+**DIVERGENCIA**
+
+- Item 1 — «Só os casos que faltam pela regra». A L-110 exige encaminhar lacunas de lei ao topo do RELATO antes de codar. Acrescentar esse encaminhamento. app/docs/LEIS.md:138
+- Item 3 — «Em vaga que sobrar e atrás da Resolver e do quinto comboio». As duas condições regem também o despacho das leituras e do construtor. Explicitar a prioridade em todos os passos. x_1_aval.txt:1; CLAUDE.md:31
+- Item 4 — «180 linhas de teste». Plantar defeito mediante edição do v2, mesmo em cópia, exige aval explícito. Usar mutante em memória, sem editar o motor. CLAUDE.md:123; CLAUDE.md:195; app/ponto/tests/test_o280_bateria_da_lei.py:10
+- Item 4 — «Uma volta» não dispensa o rito de mão única. Teste em `ponto/` exige censo e opus final após a inteira. Acrescentar ambos. CLAUDE.md:163; CLAUDE.md:177 [nao verificado]
+
+**OBSERVACAO**
+
+- Item 2 — Correto: somente testes, em cópia, com asserção da lei intacta, pino e gêmeo medido. app/ponto/tests/test_o280_bateria_da_lei.py:50
+- Item 5 — Correto: nenhuma outra fatia está autorizada. x_1_aval.txt:1
+- Item 1 — São 16 regras sem caso e uma parcialmente coberta. Excluir somente cobertura duplicada comprovada. x_2_aviso.md:3
+
+**NAO VERIFICADO**
+
+- Mapa de 29/12, lista nominal das 17 regras, cobertura atual, bateria verde, vagas e andamento dos dois predecessores. [nao verificado] [nao verificado]
+
+**O QUE SEGURA O POUSO** [nao verificado]
+
+- Escopo, teto de 180 linhas e uma volta respeitados. x_1_aval.txt:1
+- Vez da Resolver e do quinto comboio cumprida. x_1_aval.txt:1
+- Censo, casos pela lei e mutantes com mordida comprovada. CLAUDE.md:177
+- Volta intermediária verde e verificador conferido pela sessão. CLAUDE.md:150; .claude/skills/cura-e-selos/SKILL.md:38
+- Suite inteira certificada na pista para a árvore que pousa. .claude/skills/suite-e-pistas/SKILL.md:46
+- Opus final aprovado e B3 livre. .claude/skills/cura-e-selos/SKILL.md:50; .claude/skills/paradas-e-avais/SKILL.md:20
+- Merge e deploy no mesmo ato, em comboio compatível ou pouso próprio. .claude/skills/raias-e-pouso/SKILL.md:41
+
+## 29/12 15:59 · sessao 8911649054e3 · - · - · origem=Ronald (tmux)
+
+Regras 56, 57, 59, 60 e 63 **FORA**, com casos já existentes e respostas numéricas conferidas por leitura. Custo adicional de 0 linhas.
+
+- 56 — `app/folha/tests/test_lei_desligado_nao_trava.py:67-104`.
+- 57 — `app/folha/tests/test_rescisao_txt.py:115-133,240-254`.
+- 59 — `app/folha/tests/test_he_retem_so_o_colab.py:160-188`.
+- 60 — `app/relatorios/tests/test_pdf_linha_do_dia_e_o_pago.py:207-223`.
+- 63 — `app/ponto/tests/test_o316_par_de_um_minuto_nao_e_par.py:61-98`.
+
+Aprovação dos testes e integração do leitor com a versão nova [nao verificado]. [nao verificado]
+
+## 29/12 15:59 · sessao eb10a9706008 · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 8 | proximo: registrar a conferencia e abrir o construtor do Meu dia em copia | onde: CLAUDE.md:214-241 [nao verificado]
+
+**DIVERGENCIA**
+
+Nenhuma demonstrada. As duas escolhas estão dentro do alcance literal do aval. `x_1_aval.txt:1`, `CLAUDE.md:214-217`.
+
+**OBSERVACAO**
+
+1. **Resolver na frente.** A troca de ordem está autorizada. Cada obra conserva sua leitura final. Respeitar os 30 minutos, separar conflito ou vermelho e certificar a árvore que pousará. `x_2_paradas.md:3`, `app/docs/CORTES.md:3154-3163`.
+2. **Meu dia.** A retirada dos pedidos próprios e a volta adicional correspondem à opção (a). O teto de construção está escrito. Preservar os leitores compartilhados e a tela Pessoa. `x_2_paradas.md:5`, `x_3_pedido_meu_dia.md:7-11`, `CLAUDE.md:31-34`.
+3. **Rito.** A volta intermediária deve estar verde antes do verificador. A leitura do ponto alterado cabe na volta do meio. A leitura final abrange o diff completo e seus leitores. `CLAUDE.md:150-154`, `.claude/skills/cura-e-selos/SKILL.md:31-56`.
+4. **Novo bloqueio.** Parar o Meu dia e deixar as peças independentes seguirem respeita o alcance da parada. `CLAUDE.md:191-196,222-237`.
+5. **Pistas.** O fato informado libera o uso das duas pela rota existente. Continua obrigatório o certificador com rc 0, hash, log e recibo do mesmo job. `x_1_aval.txt:1`, `.claude/skills/suite-e-pistas/SKILL.md:16-18,46`.
+6. **Limites.** As exclusões do item 6 respeitam as zonas protegidas e o escopo literal. `CLAUDE.md:122-144,193-196`.
+7. **Portões preservados.** O Meu dia exige expressamente APROVA-DIFF, medida na sombra de 100 pessoas, mediana de até 2 segundos, duas cascas e aplicativo em 375 px. O corte continua valendo independentemente da cobrança mecânica. `app/docs/CORTES.md:3535-3541`.
+8. **Provas.** Confirmar o RED pela asserção esperada. Conservar os defeitos plantados do contrato e executar a bateria de mutantes uma vez, na cadeia que abre a leitura final. Registrar LEI-AKITA no commit. `app/docs/CORTES.md:955,3539`, `CLAUDE.md:62-69`.
+
+**NAO VERIFICADO**
+
+- Os dois avais de 29/12 citados, as cópias das peças e a base indicada não foram localizados. A cópia contém ainda a tela de exemplo. `app/core/views_gestao_campo.py:1-19`.
+- Estado real das pistas, ausência de conflito, resultados das provas, números de produção e conferência do quadro dos setores. [nao verificado].
+- O leitor comum efetivamente classifica folha paga antes de separar os casos vivos. O efeito sobre o Meu dia da cópia mais nova permanece [nao verificado]. `app/chamados/services/resolver.py:165-188`.
+
+**O QUE SEGURA CADA POUSO** [nao verificado]
+
+- Gaveta — provas da peça, leitura sem bloqueio e certificação da árvore conjunta. `CLAUDE.md:166-178`.
+- Lista — mesmos portões, preservando a leitura e o universo autorizados. `app/docs/CORTES.md:2556-2558`.
+- Próxima pessoa — RED, defeitos plantados e leitura final da peça na árvore certificada. `.claude/skills/cura-e-selos/SKILL.md:38-57`.
+- Meu dia — ausência dos pedidos próprios, sigilo, recorte, números coerentes, página estável, provas, desempenho e APROVA-DIFF. Conta de campo já no ar. `app/docs/CORTES.md:3533-3541,3576`.
+- Quadro dos setores — portões do aval próprio, cujo texto está [nao verificado].
+- Quinto comboio — nova suíte certificada sobre a junção efetiva, leitura final de cada obra, bateria compartilhada e merge/deploy em sequência. `app/docs/CORTES.md:3154-3163`, `app/docs/LEIS.md:135`.
 
 ## 29/12 15:54 · sessao 45ab11e09c9b · ESCOPO-POR-BASE · construtor · origem=Code
 
@@ -862,374 +1087,4 @@ A existência de um teste foi conferida por leitura. Sua aprovação nesta cópi
 
 [truncado em 20000 de 33453 caracteres]
 
-## 29/12 15:28 · sessao 7f9408bf61c6 · - · - · origem=Ronald (tmux)
-
-Item (3) concluído e encaminhado ao agente principal.
-
-- 50 itens classificados.
-- 26 AINDA VALE.
-- 16 JÁ RESOLVIDO.
-- 8 MORREU.
-
-As fontes, dependências e registros perdidos foram incluídos nas duas partes da tabela.
-
-## 29/12 15:27 · sessao 77325fd54044 · - · - · origem=Ronald (tmux)
-
-Entregues ao agente principal 37 regras do núcleo, com referências, leis, nomes dos testes e classificação. [nao verificado]
-
-- FAZ IGUAL: 19.
-- FAZ DIFERENTE: 6.
-- NÃO FAZ: 7.
-- NÃO DÁ PARA DIZER LENDO: 5.
-
-Total de 37, sujeito à consolidação das regras compartilhadas com o fechamento. As contagens representam a classificação feita nesta leitura. Nenhum teste foi executado. [nao verificado]
-
-## 29/12 15:26 · sessao 5e1c1763a58d · - · - · origem=Ronald (tmux)
-
-Item (2), regras exteriores ao núcleo, entregue ao agente principal com **25 linhas**, sendo 11 FAZ IGUAL, 3 FAZ DIFERENTE, 10 NÃO FAZ e 1 NÃO DÁ PARA DIZER.
-
-A comparação inclui as duas lavraturas em `app/ponto/services/fechamento.py:1473-1498` e `:1539-1552`, as regras declaradamente ausentes em `app/ponto/calculador/regras.py:554-564` e a substituição das rubricas em `app/ponto/services/dia_pago.py:341-350`.
-
-Nenhum teste executado. [nao verificado]
-
-## 29/12 15:16 · sessao 6079dd5f9371 · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: bloqueia 6 | fila 4 | commit 982f7d24e9ff2e7f099b59fc237bd92029208671 | proximo: encerrar e voltar ao Ronald | onde: bin/runner_bancada/teste.py:950
-
-### Os sete itens de x_7 e as decisões do pedido
-
-1. **FECHADO — casos / D3.** O caso 07 disputa a vaga antes da saída do trabalho. M13 caiu em A07. `teste.py:345-366`, `defeitos_1.log:12-13`. [nao verificado]
-2. **ABERTO — descoberta / D4.** Entraram preparo, escritas externas, pausa tardia e fases distintas. Ainda há caminhos de recuperação excluídos. Bloqueio 1. `teste.py:608-715,950`. [nao verificado]
-3. **ABERTO — contagem e conferência / D5.** Melhoraram as conferências intermediárias e o destino ABERTURA_INCERTA. Restam problemas na identidade da morte e na abrangência das conferências finais. Bloqueios 1 e 2. `teste.py:171-199,225-239,942-950`. [nao verificado]
-4. **FECHADO — abertura vencida / D1.** A transação exclusiva fecha a sequência do leitor SQLite. M17 e M24 caíram pelas asserções previstas. `trabalho.py:15-44`, `teste.py:477-505`, `defeitos_1.log:16-17`, `defeitos_2.log:23-24`. [nao verificado]
-5. **FECHADO — erro do filho / D2.** O pai recolhe antes da recuperação e antes da reserva. A prova exige B ainda NOVA e sem lançamento. `orquestrador.py:300-333`, `teste.py:507-538`; M18 RED em `defeitos_2.log:17-18`. [nao verificado]
-6. **FECHADO — reinicialização normal.** O identificador da inicialização continua determinando o vencimento. Reinicialização física [nao verificado]. `orquestrador.py:71-76,244-246`.
-7. **FECHADO — grupo já recolhido.** Permanece a consulta a `poll()` antes da sinalização. M20 caiu em D7. `teste.py:200-208,553-558`, `defeitos_2.log:19-20`. [nao verificado]
-
-- **D6 ABERTO.** M01 falhou no controle verde. Bloqueio 3. `teste.py:844-848`, `defeitos_1.log:1`. [nao verificado]
-- **D7 ABERTO.** A prova do órfão passou, mas a limpeza alcança processos pela identidade ambiental herdada. Bloqueio 5. `teste.py:241-262,764-778`. [nao verificado]
-- **D8 ABERTO.** O limite de 300 saiu. Os grupos foram separados, mas a descoberta e o encerramento ainda têm lacunas. Bloqueios 1 e 6. `teste.py:895-986`. [nao verificado]
-
-### Os seis bloqueios
-
-**1. Descoberta incompleta.** Em `misto`, derrubar A após o commit da abertura. A termina SEM_FIM e B prossegue. Os pontos de B já presentes na descoberta inicial são descartados, mesmo com o estado anterior diferente. As conferências finais genéricas também deixam F5–F7 para verificações específicas de alguns cenários. `teste.py:604-606,650-655,683-715,950`. [nao verificado]
-
-**2. Contagem pode aceitar morte errada.** Uma saída antiga por SIGKILL, seguida de reutilização do PID de um filho do mesmo orquestrador, satisfaz `morte_confirmada` sem conferir o início daquele processo. O contador passa a aceitar a morte anterior. `teste.py:114-127,225-237`. Ocorrência efetiva [nao verificado]. [nao verificado]
-
-**3. M01 sem controle verde.** A prova cria deliberadamente um segundo processo de trabalho. A conferência genérica rejeita seus dois nascimentos, inclusive com uma única abertura correta. O defeito anunciado fica sem RED válido. `teste.py:174-178,432-438,844-848`, `defeitos_1.log:1`. [nao verificado]
-
-**4. Concorrência sem prova de sobreposição.** Se o primeiro orquestrador concluir enquanto o segundo aguarda execução, o grupo ainda passa. A asserção exige destinos e entradas únicas, sem testemunhar a disputa simultânea. `teste.py:468-475`. [nao verificado]
-
-**5. Limpeza pode atingir outra rodada.** `BANCADA_GRUPO` aceita valor herdado. Duas chamadas com essa mesma identidade podem ter os processos de uma atingidos pelo encerramento da outra. A limpeza consulta todos os ambientes acessíveis em `/proc`. `teste.py:25-26,241-262,981`. [nao verificado]
-
-**6. Teto incompleto.** Uma limpeza que demora além da margem de três segundos continua fora da vigilância do prazo. O laço não tem limite próprio e a conferência dos 600 segundos acontece depois dele. As duas partes também terminaram com milhares de provas pendentes. `teste.py:217-223,241-262,919,977-986`, `x_4_rodada.txt:2-3`. [nao verificado]
-
-### Os 12 casos
-
-- 01, 02, 03 e 04 passaram. `quedas_1.log:1-4`, `teste.py:274-317`. [nao verificado]
-- 05, 06, 07 e 08 passaram. `quedas_1.log:5-8`, `teste.py:319-380`. [nao verificado]
-- 09, 10, 11 e 12 passaram. `quedas_1.log:9-12`, `teste.py:382-425`. [nao verificado]
-- O defeito antigo de liberação imediata da vaga agora cai no caso 07. Os demais defeitos antigos sem mutante correspondente [nao verificado]. `teste.py:816-817`, `defeitos_1.log:12-13`. [nao verificado]
-
-### Contagem e grupos
-
-- **Descoberta inicial:** 356 pontos anunciados em cada parte. A divisão depende da lista descoberta novamente em cada chamada. Igualdade das listas completas [nao verificado]. `quedas_1.log:13-30`, `quedas_2.log:1-18`, `teste.py:925-932`. [nao verificado]
-- **FALTARAM:** 759 + 924 = **1.683 conhecidos faltantes**, com 1.684 ramos informados como não explorados. Os pontos excluídos pelo filtro do bloqueio 1 ficam fora dessa conta. `x_4_rodada.txt:2-3`, `teste.py:950-952,982-985`. [nao verificado]
-- **Dois:** OK informado, prova insuficiente pelo bloqueio 4. `teste.py:468-475`, `dois_1.log:1`. [nao verificado]
-- **Sem espaço:** OK, limite SQLite, erro 82, restauração e consumo histórico conferidos. `orquestrador.py:122-124`, `teste.py:560-596`, `sem_espaco_1.log:1`. [nao verificado]
-- **Ocupado:** OK, disputa de escrita e erro 81 conferidos. Prazo estrito de um segundo ainda sem prova. `teste.py:568-577`, `ocupado_1.log:1`. [nao verificado]
-- **Estragado:** OK nos dois modos, truncamento e alteração estrutural, erro 83 e restauração. `teste.py:581-596`, `estragado_1.log:1-2`. [nao verificado]
-
-### Defeitos, regressões e proibido
-
-- **27/28 defeitos pegos.** M02–M28 apresentaram o RED anunciado após controle verde. M01 falhou antes da mutação. `teste.py:842-875`, `defeitos_1.log:1-27`, `defeitos_2.log:1-28`. [nao verificado]
-- A prova de F4 no cenário de reuso perdeu a exigência explícita de ausência de abertura de B. O destino RECUSADA sozinho não a substitui. `teste.py:692-696`, `x_8_esta_volta.patch` [nao verificado quanto à execução desse defeito]. [nao verificado]
-- Violação operacional nova das sete regras, além das lacunas de prova descritas, [nao verificado].
-- Os bancos e fontes mutantes ficam em pastas temporárias. Há leitura dos fontes da cópia e de `/proc` fora delas. Acesso efetivo à árvore viva ou sinalização de processo alheio [nao verificado]. `teste.py:241-267,849-871`, `orquestrador.py:62-87`. [nao verificado]
-
-### Fila 4
-
-- M03 pode cair pelo vermelho antigo de B sem chegar à conferência específica de A. `teste.py:412-425`. [nao verificado]
-- M08 admite margem superior ao segundo contratado. `teste.py:573-574`. [nao verificado]
-- Um hard link preexistente numa raiz artificialmente preparada permanece sem guarda. `orquestrador.py:62-68,96-98`.
-- Ruff informou 12 ocorrências pendentes. `x_4_rodada.txt` [nao verificado independentemente].
-
-**AVISO AO RONALD —** 651 pontos contabilizados, 650 OK, duas tentativas de ponto falhas e dois estouros de teto. 12 casos passaram, 0 falharam, 0 adiados. Cinco das oito chamadas verdes. 27/28 defeitos pegos. Código 489 linhas, teste 1.000, total 1.489. **Encerrar.** `x_4_rodada.txt:1-9`, `orquestrador.py:367`, `trabalho.py:122`, `teste.py:1000`. [nao verificado]
-
-Identidade Git da cópia [nao verificado]. Nenhum teste executado nesta leitura. [nao verificado]
-
-## 29/12 15:06 · sessao 6d581683043f · ESCOPO-POR-BASE · censo · origem=Code
-
-RESUMO: censo | leitores 4 | escritores 6 | perguntas de lei 0 | cabe no teto sim | onde: app/core/media_protegida.py:52
-
-O defeito central está nas sete entradas de sistema da tabela `_PASTAS`. Elas exigem o direito correto, mas ainda dispensam a comprovação da origem. (`app/core/media_protegida.py:66,108-111`)
-
-O teto cabe como estimativa de construção. A contagem efetiva de linhas é [nao verificado].
-
-## 1. Escritores
-
-### Registros operacionais
-
-| Pasta | Escritor e nome | Registro possível no banco |
-|---|---|---|
-| `envios/` | `disparar_job_envio`, `<envio.pk>.log` | `EnvioHolerite.pk` e `LogAuditoria`, ação `holerite_envio_job`, `objeto_id` e `descricao`. (`app/holerite/views.py:653-676`) |
-| `lotes/` | `disparar_job_lote`, `<lote.pk>.log` | `LoteHolerite.pk` e `LogAuditoria`, ação `lote_holerite_job`, `objeto_id` e `descricao`. (`app/holerite/views.py:1641-1671`) |
-| `cartoes_lote/` | `disparar`, `<lote.pk>.log` | `LoteEspelho.pk` e `LogAuditoria`, ação `cartao_lote_job`. O campo `arquivo` aponta para o PDF. (`app/relatorios/lote_espelho.py:116-146`, `app/relatorios/models.py:135`) |
-| `porta_export/` | `disparar`, `emp<empresa>_<ano>-<mes>.log` | `MetricaSnapshot.chave`, `escopo_id`, `detalhe` e evento `porta_export_job`. (`app/folha/porta_export.py:953-955,1115-1121,1495-1514`) |
-| `competencia_trancada/` | `disparar_no_ato`, `<empresa>_<mes>_<ano>.log` | `PeriodoFechado.empresa_id`, `mes`, `ano` e evento `disparar_encerramento_competencia_trancada`. (`app/ponto/models.py:962-987`, `app/chamados/services/competencia_trancada.py:305-332`) |
-| Raiz | Comando `auditar_invariantes_chamados --html`, `invariantes_chamados.html` | Nenhum registro de origem do arquivo produzido pelo comando. (`app/chamados/management/commands/auditar_invariantes_chamados.py:1882-1892`) |
-| `plano/` | Escritor [nao verificado] | Registro [nao verificado]. |
-
-Os cinco escritores de logs abrem os arquivos em modo de acréscimo. Essa característica importa para o isolamento entre clientes. (`app/holerite/views.py:666,1660`, `app/relatorios/lote_espelho.py:131`, `app/folha/porta_export.py:1498`, `app/chamados/services/competencia_trancada.py:324`)
-
-### Todos os nomes do x_4
-
-| Nomes | Registro correspondente possível |
-|---|---|
-| `envios/1.log` | `EnvioHolerite.pk=1`. (`app/holerite/views.py:662`) |
-| `lotes/6.log` até `21.log`, inclusive | `LoteHolerite.pk` igual ao número de cada arquivo. (`app/holerite/views.py:1654`) |
-| `cartoes_lote/8.log`, `9.log`, `90.log` até `99.log` | `LoteEspelho.pk` igual ao número de cada arquivo. (`app/relatorios/lote_espelho.py:125`) |
-| `porta_export/emp2_2026-11.log` | Pedido de medição da empresa 2, 11/2026. (`app/folha/porta_export.py:953-955,1497`) |
-| `porta_export/emp3_2026-11.log` | Pedido da empresa 3, 11/2026. (`app/folha/porta_export.py:1119,1497`) |
-| `porta_export/emp4_2026-05.log`, `emp4_2026-06.log`, `emp4_2026-10.log`, `emp4_2026-11.log`, `emp4_2026-12.log` | Pedidos da empresa 4 nas respectivas competências. (`app/folha/porta_export.py:1119,1497`) |
-| `competencia_trancada/` | Nenhum arquivo no levantamento. (`x_4_pastas_em_producao.txt:28`) |
-
-A existência desses registros em produção e a correspondência com todos os bytes dos arquivos são [nao verificado].
-
-| Nomes restantes | Origem |
-|---|---|
-| `plano/corte.html`, `deck.html`, `gantt2.html`, `gantt3.html`, `gantt4.html`, `gantt.html`, `gantt_print.html`, `mapa.html`, `plano.html` | Nenhum registro identificado. [nao verificado] |
-| `invariantes_chamados.html` | Escritor identificado, sem referência gravada no banco pelo escritor. (`app/chamados/management/commands/auditar_invariantes_chamados.py:1891`) |
-| `perseguicao.html`, `smoke_lote_faltas.pdf`, `furos_preview.html`, `pendencias_ja_2026-07-18.csv`, `prontidao_ra.html`, `evolucao.html`, `painel.html`, `auditoria_folha_jun2026.html`, `auditoria_ra.csv`, `furos_batidas_2026-07-18.csv`, `adocao.html`, `teste_espelho.pdf`, `img_test.png`, `mapa_chamados_v1.html` | Escritor e referência no banco [nao verificado]. |
-
-## 2. Leitores
-
-A contagem de quatro inclui a porta comum e três pontos que apresentam endereços de arquivos de sistema. (`app/config/urls.py:40`, `app/templates/core/log_auditoria.html:73`, `app/chamados/management/commands/auditar_invariantes_chamados.py:1888-1892`)
-
-| Pasta | Consumidor encontrado |
-|---|---|
-| `envios/` | A auditoria apresenta em texto o caminho do log. A tela de progresso consulta o registro do envio. (`app/holerite/views.py:671-699`, `app/templates/core/log_auditoria.html:73`) |
-| `lotes/` | Caminho em texto na auditoria. (`app/holerite/views.py:1667-1671`, `app/templates/core/log_auditoria.html:73`) |
-| `cartoes_lote/*.log` | Caminho em texto na auditoria. A porta de download do caderno entrega o PDF. (`app/relatorios/lote_espelho.py:141-146`, `app/relatorios/views.py:1372-1379`) |
-| `porta_export/` | Endereço HTTP consumido por tela, comando ou API [nao verificado]. |
-| `competencia_trancada/` | A descrição da auditoria informa a pasta e a competência. (`app/chamados/services/competencia_trancada.py:328-332`) |
-| `plano/` | A porta pública consta na cópia, mas foi retirada no ar pelo patch fornecido. (`Caddyfile:34-36`, `x_5_caddy_no_ar.patch:5`) |
-| Raiz | O comando anuncia `/media/invariantes_chamados.html`, cujo HTML aponta para `/media/mapa_chamados_v1.html`. (`app/chamados/management/commands/auditar_invariantes_chamados.py:1888-1892`) |
-
-Existência de outros consumidores externos [nao verificado].
-
-## 3. Clientes
-
-**Sim, números de clientes diferentes podem coincidir.** Os registros de negócio estão em schemas separados, enquanto o armazenamento usa a mesma raiz de mídia. (`app/config/settings/saas.py:34-50,68,109-112`, `app/config/settings/base.py:104`)
-
-- O registro de um envio, lote ou caderno comprova que aquele pedido existiu no cliente consultado. Outro cliente pode ter produzido um log com o mesmo nome. (`app/holerite/views.py:662-666,1654-1660`, `app/relatorios/lote_espelho.py:125-131`)
-- O mesmo vale para empresa e competência. O schema é passado ao processo, mas falta no nome do arquivo. (`app/folha/porta_export.py:1488-1498`, `app/chamados/services/competencia_trancada.py:318-324`)
-- Um arquivo antigo pode conter acréscimos de dois clientes. Ocorrência efetiva desse caso em produção [nao verificado].
-
-**Decisão proposta:** criar os próximos logs em caminhos exclusivos por disparo, por exemplo `envios/<uuid>/1.log`, e registrar o caminho completo em `LogAuditoria.valor_depois`, dentro do evento que o escritor já emite. A porta exige correspondência exata desse campo, da ação esperada e do cliente corrente. (`app/core/models.py:349-369`, `app/core/observ.py:94-106`)
-
-Os logs antigos sem comprovação ficam recusados e preservados. A mera existência de um número correspondente no banco não resolve a origem compartilhada. (`app/holerite/views.py:662-666`, `app/core/media_protegida.py:93-111`)
-
-## 4. Foto
-
-### Censo das telas
-
-| Tela ou script | Pode aparecer para conta recusada pela porta? |
-|---|---|
-| Feed do dashboard, inclusive HTML devolvido pelo polling | Sim. Dashboard exige `ver_dashboard_gestao`, enquanto a selfie exige `ver_inconsistencias`. (`app/core/views.py:1170,1187,1205`, `app/templates/core/_d2_feed.html:6`, `app/core/media_protegida.py:57`) |
-| Gaveta da batida no dashboard | Sim, pela mesma diferença de direito. (`app/core/views.py:983-1020`, `app/templates/core/dashboard2.html:247-249`) |
-| Ampliação da selfie no dashboard | Sim. Usa o endereço recebido pela gaveta. (`app/templates/core/dashboard2.html:202-203,327-329`) |
-| Ficha do colaborador, tabela de batidas | Sim. A ficha exige `ver_cadastro` e a foto exige `ver_inconsistencias`. (`app/colaboradores/views.py:577-587`, `app/templates/colaboradores/detalhe.html:186`) |
-| Edição cadastral | Sim, por diferença de direito ou alcance. (`app/colaboradores/views.py:1514-1518`, `app/templates/colaboradores/editar.html:32-35`) |
-| Cabeçalho da gaveta cadastral | Sim, por alcance. A gaveta busca o colaborador por número. (`app/colaboradores/views.py:1169-1178`, `app/templates/colaboradores/partials/_cabecalho_drawer.html:19-22`) |
-| Cabeçalho cadastral dentro da gaveta de ausência | Sim. A gaveta exige `ver_ausencias` e a foto cadastral exige `ver_cadastro`. (`app/ponto/views.py:2104-2116`, `app/templates/ponto/partials/painel_ausencia.html:24`) |
-| Prévia do documento na gaveta de ausência | Sim, por alcance ou ausência de referência válida. (`app/ponto/views.py:2104-2113,2147-2160`, `app/templates/ponto/partials/painel_ausencia.html:80`) |
-| Histórico de documentos na mesma gaveta | Sim. A miniatura consulta a porta do documento por número. (`app/templates/ponto/partials/painel_ausencia.html:228-234`) |
-| Lightbox genérico de documentos | Sim. A imagem recebe o endereço solicitado pela gaveta. (`app/templates/core/_drawer_generico.html:59-81`) |
-| Documento no Resolver | Sim, por alcance. A projeção exige `ver_ausencias` antes de fornecer a URL, mas a porta ainda confere os titulares. (`app/chamados/services/resolver_caso.py:223-227`, `app/templates/chamados/partials/_resolver_pessoa.html:94-98`) |
-
-### Endereços oferecidos sem imagem exibida
-
-- Cobertura oferece `foto_url`, porém os cartões atuais desenham nome, matrícula e posto. (`app/ponto/views.py:3341-3347`, `app/templates/core/painel_operacional.html:361-372`)
-- O serviço da ficha fornece a URL da selfie no JSON do mapa. O código do mapa desenha tipo, horário e origem. (`app/colaboradores/services/detalhe.py:79-88`, `app/templates/colaboradores/detalhe.html:225-250`)
-- O aplicativo recebe atalhos de telas e usa APIs de envio de foto e documento. Consumidor nativo de imagem protegida, sua autenticação e cache [nao verificado]. (`app/api/painel_do_app.py:41-60`, `app/api/urls.py:59,83`)
-
-### Menor solução comum
-
-| Caminho | Custo estimado | Efeito |
-|---|---:|---|
-| Responder imagem neutra pela porta quando `Sec-Fetch-Dest: image` | 15–25 linhas | Exige tratar `/media/` e documento de ausência. Um `200` substituto altera o contrato de recusa. Cliente antigo sem esse cabeçalho fica sem o tratamento. Leitor de tela conserva o texto original da foto. (`app/core/media_protegida.py:126-138`, `app/ponto/views.py:2147-2160`) |
-| Manipulador único de erro nas duas cascas | 18–24 linhas | Preserva os códigos HTTP, atende imagens inseridas depois por AJAX e permite ajustar `alt` para “Imagem indisponível”. (`app/templates/base.html:83`, `app/templates/base_app.html:77`, `app/templates/core/dashboard2.html:181,248`) |
-| Tratamento em cada imagem | 30–45 linhas | Repete o tratamento entre templates e scripts, inclusive as ampliações. (`app/templates/core/dashboard2.html:203,248`, `app/templates/core/_drawer_generico.html:70-79`) |
-
-Custos e comportamento efetivo em navegador [nao verificado].
-
-**Escolha:** manipulador comum instalado cedo no `<head>` das duas cascas, capturando erros de `<img>` de `/media/` e da porta do documento de ausência. Substituir a imagem por quadro neutro local, com texto alternativo e sem repetir a requisição recusada. A miniatura histórica já tem um `onerror` que esconde a imagem e precisa ser adaptado ao mesmo tratamento. (`app/templates/base.html:83`, `app/templates/base_app.html:77`, `app/templates/ponto/partials/painel_ausencia.html:230-234`)
-
-## 5. Entrega e cache
-
-- **Caddy.** Aplicar `header >Cache-Control "private, no-store"` dentro de `handle_response @accel`, onde ocorre a entrega final pelo `file_server`. Aplicar a mesma política às respostas normais das portas protegidas, incluindo recusas. O middleware atual abrange HTML, enquanto o handoff entrega os bytes pelo Caddy. (`Caddyfile:11-16`, `app/core/middleware.py:231-241`)
-- **Plano.** Incorporar à cópia a retirada da porta pública já informada no x_5. (`Caddyfile:34-36`, `x_5_caddy_no_ar.patch:5`)
-- **Service worker.** A mídia cai hoje no ramo de rede primeiro, com possibilidade de recuperar uma cópia antiga quando a rede falha. Acrescentar antes dos demais ramos o tratamento das portas de arquivos protegidos, com busca de rede usando `cache: 'no-store'` e sem recuperação do CacheStorage. (`app/static/sw.js:29-48,80-84`)
-- **Cache anterior.** A ativação do novo service worker já elimina caches das versões anteriores. Existência de imagens guardadas fora desse mecanismo [nao verificado]. (`app/static/sw.js:17-23`)
-- **Aplicativo.** As imagens abertas pelas cascas web recebem o tratamento comum. O comportamento do armazenamento nativo [nao verificado]. (`app/templates/base_app.html:77`, `app/api/painel_do_app.py:41-60`)
-
-## 6. Teto e o que fica de fora
-
-| Parte | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| Origem e recusa na mídia | 32 | 25 |
-| Cinco escritores e prova do caminho | 35 | 45 |
-| Quadro neutro nas cascas | 24 | 27 |
-| Service worker | 8 | 12 |
-| Isolamento entre clientes | 0 | 18 |
-| Entrega pelo Caddy | 10 | 8 |
-| **Total estimado** | **109** | **135** |
-
-Estimativa [nao verificado]. A faixa proposta respeita o teto de 120/140 e deixa 11/5 linhas de margem.
-
-Ficam de fora:
-
-- A recuperação de arquivos antigos cuja origem não possa ser comprovada, inclusive os relatórios soltos. Os arquivos ficam guardados e a porta os recusa. (`app/core/media_protegida.py:93-111`)
-- A auditoria completa das leituras documentais autorizadas, reservada pelo contrato para outra obra. (`app/core/observ.py:94-106`)
-- Alterações no aplicativo nativo e na fila offline da batida. Seus contratos são independentes do tratamento da imagem protegida. (`app/static/sw.js:109-115`, `app/api/views.py:847-868`)
-- Migration. O campo JSON `LogAuditoria.valor_depois` já comporta o caminho exato. (`app/core/models.py:363`)
-
-## 7. Testes existentes [nao verificado]
-
-| Teste | Cobertura atual | [nao verificado]
-|---|---|
-| `app/core/tests/test_media_protegida.py:169-173` | Direito de Sistema. Atualmente aceita caminhos fictícios sem origem. Precisa ser corrigido nesta fatia. |
-| `app/core/tests/test_media_protegida.py:192-220` | Órfão recusado ao superusuário, trilha única, preservação do arquivo, retirada de direito e conta inativa. |
-| `app/core/tests/test_media_protegida.py:81-108` | Selfies e foto cadastral, incluindo acesso próprio. |
-| `app/core/tests/test_media_portas_diretas.py:94-149` | Portas por número, titular autorizado, link assinado e alcance dos documentos coletivos. |
-| `app/holerite/tests/test_selo_job_envio.py:80`, `app/holerite/tests/test_selo_job_lote.py:72` | Disparo dos jobs de holerite. |
-| `app/relatorios/tests/test_selo_job_lote_espelho.py:165` | Disparo do caderno. |
-| `app/folha/tests/test_porta_sem_beco.py:71,167` | Disparo e falha da medição de exportação. |
-| `app/chamados/tests/test_competencia_trancada.py:78` | Processo próprio para competência grande. |
-| `app/tenants/test_isolamento.py:28-39` | Isolamento dos registros entre schemas. |
-| `app/ponto/tests/test_drawer_ausencia_no_molde.py:135-168`, `app/chamados/tests/test_resolver_decide.py:949` | Endereços e prévias dos documentos. |
-| `app/core/tests/test_sw_offline_fallback.py:79-98` | Comportamento de rede e cache. |
-| `app/core/tests/test_smoke_chromium.py:278-294` | Infraestrutura de teste das duas cascas no navegador. |
-
-Prova específica de origem isolada dos logs, quadro neutro e cabeçalho efetivo do Caddy [nao verificado].
-
-## decisoes:
-
-- **A-1.** Completar o ramo reservado de `_PASTAS`. Exigir origem comprovada e `_direitos` com `ver_saude_sistema`. Manter `get_colaboradores_visiveis` na guarda dos documentos pessoais. (`app/core/media_protegida.py:53-90,100-123`)
-- **A-2.** Fazer os cinco escritores criarem caminhos exclusivos por disparo e incluírem o caminho relativo completo no evento existente de auditoria. Conferir ação e caminho exatos no schema corrente. (`app/holerite/views.py:662,1654`, `app/relatorios/lote_espelho.py:125`, `app/folha/porta_export.py:1497`, `app/chamados/services/competencia_trancada.py:318`)
-- **A-3.** Recusar e registrar arquivos de sistema sem referência comprovada, inclusive para superusuário, usando `_anotar_orfao`. Preservar os arquivos e os eventos de auditoria. (`app/core/media_protegida.py:93-98`, `app/core/observ.py:104-106`)
-- **A-4.** Distinguir os logs dos PDFs de `cartoes_lote/`, inclusive nos caminhos exclusivos novos. (`app/core/media_protegida.py:64,103-104`)
-- **A-5.** Instalar o tratamento visual único nas duas cascas, preservando as recusas HTTP atuais e o texto alternativo acessível. (`app/templates/base.html:83`, `app/templates/base_app.html:77`, `app/core/tests/test_media_protegida.py:45`, `app/ponto/tests/test_servir_documento.py:54`)
-- **A-6.** Retirar as portas protegidas do fallback de cache do service worker. (`app/static/sw.js:29-48,80-84`)
-- **A-7.** Entregar à sessão a política de cache do Caddy e incorporar a retirada de `/plano/*` já realizada no ar. (`Caddyfile:11-16,34-36`)
-- **A-8.** Preservar acesso próprio, link assinado e anexo autorizado do chamado. (`app/core/tests/test_media_protegida.py:81-108`, `app/core/tests/test_media_portas_diretas.py:115-137`)
-
-## ARQUIVOS:
-
-Produto:
-
-- `app/core/media_protegida.py:52`
-- `app/holerite/views.py:650`
-- `app/relatorios/lote_espelho.py:116`
-- `app/folha/porta_export.py:1475`
-- `app/chamados/services/competencia_trancada.py:305`
-- `app/templates/base.html:83`
-- `app/templates/base_app.html:77`
-- `app/templates/ponto/partials/painel_ausencia.html:230`
-- Novo partial comum de quadro neutro, incluído pelas duas cascas. (`app/templates/base.html:83`, `app/templates/base_app.html:77`)
-- `app/static/sw.js:33`
-
-Testes: [nao verificado]
-
-- `app/core/tests/test_media_protegida.py:169`
-- `app/holerite/tests/test_selo_job_envio.py:80`
-- `app/holerite/tests/test_selo_job_lote.py:72`
-- `app/relatorios/tests/test_selo_job_lote_espelho.py:165`
-- `app/folha/tests/test_porta_sem_beco.py:71`
-- `app/chamados/tests/test_competencia_trancada.py:78`
-- `app/tenants/test_isolamento.py:28`
-- `app/core/tests/test_smoke_chromium.py:278`
-- `app/core/tests/test_sw_offline_fallback.py:79`
-
-Com a sessão:
-
-- `Caddyfile:11-16,34-36`
-
-## leitores:
-
-- Porta comum de mídia. (`app/config/urls.py:40`)
-- Tela de auditoria, que apresenta os caminhos operacionais em texto. (`app/templates/core/log_auditoria.html:73`)
-- Endereço anunciado pelo comando de invariantes. (`app/chamados/management/commands/auditar_invariantes_chamados.py:1892`)
-- Link do relatório de invariantes para o mapa. (`app/chamados/management/commands/auditar_invariantes_chamados.py:1888`)
-
-## escritores:
-
-- Cinco escritores de logs operacionais. (`app/holerite/views.py:653,1641`, `app/relatorios/lote_espelho.py:116`, `app/folha/porta_export.py:1475`, `app/chamados/services/competencia_trancada.py:305`)
-- Um escritor de relatório HTML solto, sem registro de origem do arquivo. (`app/chamados/management/commands/auditar_invariantes_chamados.py:1891`)
-
-## RED:
-
-| Prova proposta | Defeito que deve pegar |
-|---|---|
-| Sistema com origem comprovada, três contas | Liberar sem direito ou exigir alcance pessoal para o registro operacional. (`app/core/media_protegida.py:72-90,108-111`) |
-| Cada escritor grava caminho e referência correspondentes | Voltar ao nome compartilhado ou deixar de registrar o caminho exato. (`app/holerite/views.py:662,1654`, `app/relatorios/lote_espelho.py:125`, `app/folha/porta_export.py:1497`, `app/chamados/services/competencia_trancada.py:318`) |
-| Dois schemas, mesmo número de pedido | Autorizar os bytes do outro cliente pelo número coincidente. (`app/tenants/test_isolamento.py:28-39`) |
-| Legado, raiz e plano sem origem, inclusive superusuário | Liberar por prefixo, apagar o arquivo ou perder a trilha. (`app/core/media_protegida.py:93-111`) |
-| Foto recusada nas duas cascas, inicial e inserida dinamicamente | Mostrar imagem quebrada, manter texto alternativo enganoso ou alterar a recusa HTTP. (`app/templates/core/dashboard2.html:181,248`, `app/core/tests/test_media_protegida.py:45`) |
-| Imagem própria autorizada | Substituir por quadro neutro uma imagem que deveria abrir. (`app/core/tests/test_media_prote
-
-[truncado em 20000 de 20572 caracteres]
-
-## 29/12 14:59 · sessao db3bd108f9d2 · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 4 | proximo: ajustar o teto de testes | onde: app/core/tests/test_crons_na_documentacao.py:28
-
-**1. Troca de cliente durante o pedido**
-
-- As três cascas usam o middleware de tenant antes do middleware da trilha, com uma única conexão Django configurada. app/config/settings/saas.py:67-95; app/config/settings/base.py:60-62.
-- A troca dentro de uma requisição encontrada é justamente o provisionamento pelo painel. O `tenant_context(cliente)` envolve a criação do administrador. app/tenants/views.py:52; app/tenants/bootstrap.py:20-40.
-- As demais trocas encontradas pertencem a comandos, crons e conexões independentes de leitura. app/tenants/cron.py:25; app/sse_server.py:39-44.
-- Nenhum caminho de clique comum que perderia o autor foi encontrado. A igualdade em produção permanece [nao verificado].
-
-**2. Requisição sem tenant**
-
-- Continua recuperando o usuário autenticado quando `schema` é `None`. app/core/observ.py:120-125.
-- Admin público passa pelo middleware de tenant. O app por token autentica dentro da view, e o middleware guarda a requisição inteira. app/config/urls_public.py:7; app/core/middleware.py:96-110; app/api/credencial.py:186-199.
-- Comando sem requisição conserva o ator do processo. Comportamento efetivo de views assíncronas [nao verificado]. app/core/observ.py:126-127.
-
-**3. Leitores da trilha**
-
-- **Fila 1:** a tela de auditoria mostra `—` para usuário vazio, ocultando `sistema:painel`. app/templates/core/log_auditoria.html:58.
-- O relatório de atos de gestão reconhece o prefixo `sistema:` e seleciona atos por usuário. app/core/atos_de_gestao.py:316,534-543.
-- O censo de portas e a tranca de atos humanos exigem usuário preenchido. app/core/portas_da_tela.py:179-181; app/chamados/juizes.py:1463-1465.
-- O vigia de estados aceita o ator textual. O contador de crons seleciona somente atores correspondentes aos comandos cadastrados. app/chamados/services/vigia_loop.py:33,84-91.
-
-**4. Duplicidade**
-
-- **Fila 2:** sim, `unica=True` compara usuário e ator. Uma linha antiga com autoria diferente pode gerar outra. O provisionamento em questão usa o valor padrão `unica=False`. app/core/observ.py:94-95,143-158; app/core/credenciais.py:115-116.
-
-**5. Outros escritores**
-
-- A gravação permanece centralizada em `evento`. app/core/observ.py:158.
-- **Fila 3:** `registrar_log` e `_trilha` de credenciais recuperam o usuário da requisição e o passam explicitamente. A célula também guarda o autor recuperado da requisição para uso posterior na trilha. app/core/auditoria.py:19-22; app/core/credenciais.py:112-119; app/ponto/portas/celula.py:1757-1759; app/ponto/services/fechamento.py:1618-1624.
-- Uso desses caminhos com usuário de outro schema [nao verificado].
-
-**6. Prova**
-
-- M1 e M4 caíram no teste do provisionamento. M2 caiu no clique comum e M3 na precedência do autor explícito. x_4_prova.txt:2-5,10-11; app/tenants/test_control_plane.py:53; app/core/tests/test_trilha_com_contexto.py:66,81.
-- M5 reproduziu as 12 falhas e erros. M6 e M7 caíram no selo dos horários. Os detalhes individuais das exceções permanecem [nao verificado]. x_4_prova.txt:6-8.
-- O caso de origem passa pela view real, middleware da trilha, provisionamento e consulta dentro do cliente criado. O teste monta `request.tenant` manualmente e confere usuário vazio, ator e IP. A coincidência dos dois IDs não é afirmada pelo teste. app/tenants/test_control_plane.py:12,40-53.
-
-**7. Teto — BLOQUEIA**
-
-- Produto: **14/16** linhas.
-- Testes: **22/20** linhas. São 10 da trilha, 10 do painel e 2 do selo de horários. x_1_cura.patch; app/docs/CORTES.md:3680.
-- Contagem pelo diff fornecido. Conferência independente por `git diff --numstat` [nao verificado], pois a cópia está sem metadados Git.
-
-**8. Importação e CORTES**
-
-- A importação tardia evita acessar `connection` nos testes sem requisição. Em produção, a conexão já está configurada; nenhum efeito novo identificado. app/core/observ.py:109-127; app/config/settings/saas.py:83-93.
-- **Fila 4:** a isenção abrange documentos com horários ainda vigentes, como o corte da madrugada de 26/12. A consulta oficial continua coberta pelo selo. app/docs/CORTES.md:2468-2469; app/docs/CRONS.md:35-42; app/core/tests/test_crons_na_documentacao.py:64-85,103-104.
-
-_8449 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8455 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
