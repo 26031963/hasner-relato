@@ -20035,6 +20035,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 18:06:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:818d66498e (656 car., na trilha privada)
+
 **29/12 17:50:09 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b34404ea1c (1270 car., na trilha privada)
 
 **29/12 17:34:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:275e3b5822 (3495 car., na trilha privada)
@@ -29095,3 +29097,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 17:55 MEU DIA: aviso pendente em 0,9% do horário das 8 às 18 de hoje (18 avisos, espera mediana de 5 min 23 s, a rotina confirma a cada 10 min); a escolha subiu ao Ronald no topo
 - 17:55 RESCISÃO: a prova achou uma linha errada no teste R1 (trocava reverse no lugar errado); acertada em 85f4d9b26, mesmo código de produto. O código certo e 3 defeitos do R1 rodam em r_ato2; os outros defeitos e os vizinhos valem de r_ato. Junção refeita em 413ee8d61 e suíte única religada
 - 18:01 PISTA 2: a vez é da prova da Resolver, que ia a 3 de 15 defeitos em 25 min dividindo a pista; as provas da Folha, da rescisão e dos arquivos param de pedir vaga e religam sozinhas (vez_px2) quando ela tiver os 17 pedidos aceitos; o que já rodou se colhe na volta
+- 18:05 superado ESCOPO-POR-BASE volta_msk1/r.rc (18:04 rc=124)
+- 18:05 superado ESCOPO-POR-BASE verif_msk1/r.rc (18:04 rc=2)
+- 18:05 MÁSCARA da cópia de testes: a suíte na pista 2 estourou o prazo com 16.555 testes feitos e nenhum vermelho; cancelada para dar a vaga à Resolver. Ruff e 148 selos já tinham passado; a suíte se refaz na pista3 (volta_msk2), atrás dos comboios, e a leitura do Codex espera por ela
