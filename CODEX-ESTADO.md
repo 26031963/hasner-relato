@@ -1,7 +1,24 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 08:26** · publicado em **29/12/2026 08:26** (UTC-3)
+> Ultima resposta processada: **29/12/2026 08:28** · publicado em **29/12/2026 08:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 08:28 · sessao 5bfcaecebc8c · ESCOPO-POR-BASE · construtor · origem=Code
+
+Acerto entregue na cópia, com alterações apenas nos três arquivos de teste. [nao verificado]
+
+| RED | Cobertura e mutante |
+|---|---|
+| R1 | Recusa do não superusuário. Desativar a guarda e18 deve derrubar o teste. [test_ligacao_conta.py:144](colaboradores/tests/test_ligacao_conta.py#L144) |
+| R2 | Troca entre espécies nos dois sentidos. Desativar a guarda e17 deve derrubar o teste. [test_ligacao_conta.py:146](colaboradores/tests/test_ligacao_conta.py#L146) |
+| R3 | Quatro operações recusadas para quem só pode ver. Substituir `editar_gestao_de_campo` por `ver_gestao_de_campo` deve derrubar o teste. [test_supervisao_campo.py:657](core/tests/test_supervisao_campo.py#L657) |
+| R4 | Permissões faltantes recriadas com `get_or_create`. [test_contas_setores_catalogo.py:390](colaboradores/tests/test_contas_setores_catalogo.py#L390) |
+
+**Teto aferido pelo `git diff --numstat 28c6384d6 -- app` — 550/550 linhas de teste.**
+
+Alterações de produto desde a BASE: **zero**.
+
+Suíte, RED e mutantes ficam para certificação pela sessão [nao verificado]. [nao verificado]
 
 ## 29/12 08:26 · sessao d4252c9d8dd7 · PILHA-DA-BATIDA-RECALCULO-INLINE · construtor · origem=Code
 
@@ -544,32 +561,4 @@ RESUMO: bloqueia 1 | fila 1 | commit 721130a1c33ee0468558c08bc3370cf5c4444935 | 
 
 Hash e pai sem confirmação independente, pois a cópia não contém metadados Git. Ocorrência em produção, suíte e bateria [nao verificado]. [nao verificado]
 
-## 29/12 07:40 · sessao 20dab1458486 · ESMERIL-V2 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 4 | commit 83469407d562525a45501422c44497f5c06cae18 | proximo: corrigir as duas aceitações indevidas | onde: scripts/backup_all.sh:11
-
-**BLOQUEIOS**
-
-1. A falha intermediária do `tr` pode terminar verde. Reprodução estática: consulta retorna dois schemas; primeiro `tr` entrega apenas o primeiro e é interrompido; segundo `tr` termina com rc 0; somente o primeiro cliente é copiado e o script retorna 0. `scripts/backup_all.sh:11-27`.
-2. A divisão da lista pode omitir um schema. Com a lista contendo `a`, `a b` e `b`, o laço copia `a` e `b` repetidamente e pode terminar verde. A admissibilidade desses nomes na base é [nao verificado]. `scripts/backup_all.sh:11-18`.
-
-**CONFERÊNCIA**
-
-- Consulta falha, inclusive depois de emitir resultados, e lista vazia retornam rc 1. `scripts/backup_all.sh:7-15`.
-- Falhas detectadas de `pg_dump`, `mv` e `pg_restore -l` acumulam o schema faltante, permitem copiar os demais e retornam rc 1. `scripts/backup_tenant.sh:2-16`, `scripts/backup_all.sh:17-27`.
-- O aviso identifica o schema faltante, sem consultar dados pessoais. `scripts/backup_all.sh:7,21-25`.
-- Nenhum limite de tamanho foi introduzido. A retenção continua em 14 dias e falhas anteriores à validação impedem sua execução para aquele cliente. `scripts/backup_tenant.sh:4-17`.
-- Sintaxe compatível com dash por inspeção. No caso bom, permanece um caminho de arquivo por cliente no `backup.log`. `scripts/backup_all.sh:18-19`, `scripts/backup_tenant.sh:18`, `app/config/crons.py:327`.
-- O teste cobre as três recusas com Docker simulado e HOME temporário. `bin/tests/test_backup_recusa_lista_vazia.sh:12-59`.
-- O diff fornecido respeita o PROIBIDO e o teto: 23 linhas alteradas de produto e 67 de teste. `scripts/backup_all.sh:1-27`, `bin/tests/test_backup_recusa_lista_vazia.sh:1-67`.
-
-**FILA**
-
-1. TI: abertura efetiva da pauta depende do envelope sobreviver e do Docker responder. Inclui interrupção geral, disco cheio e rc 2 ignorado. `bin/cron_run.sh:11-38`.
-2. TI: a pauta usa por padrão `logs/backup_all.sh.log`, enquanto o cron grava `backup.log`. `app/core/services/crons_quebrados.py:69-70`, `app/config/crons.py:327`.
-3. Construtor: ampliar teste para retorno 0 sem arquivo, falha de `mv` e preservação de cópia preexistente do cliente que falha. `bin/tests/test_backup_recusa_lista_vazia.sh:29-64`.
-4. TI: risco preexistente de colisão entre duas cópias do mesmo schema no mesmo segundo. `scripts/backup_tenant.sh:9-15`.
-
-Hash independente, execução em dash do host, RED, mutantes e aviso efetivo em produção [nao verificado].
-
-_8364 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8365 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
