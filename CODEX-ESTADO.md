@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 08:51** · publicado em **29/12/2026 08:52** (UTC-3)
+> Ultima resposta processada: **29/12/2026 08:57** · publicado em **29/12/2026 08:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 08:57 · sessao ab8067710f2e · ESCOPO-POR-BASE · construtor · origem=Code
+
+**Volta 1 construída na cópia. Teto atendido.**
+
+| Linhas adicionadas | Medido | Teto |
+|---|---:|---:|
+| Produto | 423 | 450 |
+| Testes | 550 | 550 | [nao verificado]
+
+Medição pelo `git diff --numstat 28c6384d6 -- app`. As conferências existentes foram compactadas para acomodar os REDs.
+
+**RED-CERTO — mutantes para a sessão conferir**
+
+| RED | Mutante que deve fazê-lo falhar |
+|---|---|
+| R1 | Retirar o `UPDATE auth_user` da migration. A sessão anterior continua válida. `test_contas_setores_catalogo.py:446` |
+| R2 | Retirar o `db_default` da migration. O INSERT sem espécie falha. `test_contas_setores_catalogo.py:458` |
+| R3 | Restaurar a frase antiga. `test_contas_setores_escritor.py:420` |
+| R4 | Voltar a renderizar Soltar quando há zero postos. `test_supervisao_campo.py:566` |
+
+A cura da sessão e da senha está em `app/colaboradores/migrations/0063_conta_campo.py:100`. A busca estática não encontrou gatilho impeditivo em `auth_user`. Banco real [nao verificado].
+
+`git diff --check` passou. Suíte, REDs e mutantes ficaram para certificação pela sessão, conforme solicitado [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=0063_conta_campo.py:100, testemunha=setor CAMPO da ContaEquipe, RED=R1 a R4, quem-mais-le=portas de autenticação, juízes novos=0, padrão=Single Source of Truth.
 
 ## 29/12 08:51 · sessao 24e5477f245a · FOLGA-NO-RESOLVER-DIA · construtor · origem=Code
 
@@ -1067,29 +1093,4 @@ RED esperado:
 
 Suite, compilação e execução dos mutantes [não verificado], conforme D-4. [nao verificado]
 
-## 29/12 07:54 · sessao aadaa5f89984 · ESMERIL-V2 · leitura · origem=Code
-
-RESUMO: mesma classe sim | decisao: seguir | bloqueia 0 | fila 6 | onde: scripts/backup_all.sh:11
-
-**1. Mesma classe, achado por achado**
-
-- SIM. x_2:5 «A falha intermediária do `tr` pode terminar verde». x_3:5 «se o `printf` emitir parte da lista e morrer». Mesma classe: truncamento silencioso da lista. `scripts/backup_all.sh:11`.
-- SIM. x_2:6 «A divisão da lista pode omitir um schema». x_3:6 «Uma lista com `a`, `a\nb` e `b` pode copiar somente `a` e `b`». Mesma classe: divisão indevida de nomes. `scripts/backup_all.sh:17-22`.
-
-**2. Produtores**
-
-- `printf` interno: saída medida inferior a 60 bytes, compatível com uma única escrita atômica no pipe. Se morrer antes dessa escrita, a lista vazia é recusada; depois dela, a lista inteira chegou. Não há produtor demonstrado para a meia lista nesse caminho. `scripts/backup_all.sh:11-15`; `x_5_fatos_medidos.txt:4`.
-- Quebra de linha: zero entre os dois clientes medidos. A porta de cadastro recusa esse nome, e tanto a tela quanto o comando de cadastro passam pelo mesmo serviço de criação. Nenhuma outra porta produtora encontrada. `x_5_fatos_medidos.txt:2-3`; `app/tenants/views.py:46-62`; `app/tenants/management/commands/criar_cliente.py:23-32`; `app/tenants/models.py:14-21`.
-
-**3. Decisão**
-
-- Impacto de folha: 0 colabs, 0 minutos, nenhuma competência. `x_1_aval.txt:3`.
-- DECIDIDO PELA LEI `CLAUDE.md:162-174`: seguir | contestável. O PRINCIPIO manda passar ao saldo os achados sem produtor.
-- Uma volta de uma permitida, 27/60 linhas de produto e 81/100 de teste. Seguir com a cópia atual e seis itens na fila não consome outra volta. `CLAUDE.md:278-281`; `x_5_fatos_medidos.txt:5`. [nao verificado]
-
-**4. Antes do pouso** [nao verificado]
-
-- Comprovar as três recusas previstas no corte e o aviso pelo cron existente. Há testes escritos, mas execução verde e aviso efetivo [nao verificado]. `bin/tests/test_backup_recusa_lista_vazia.sh:44-78`; `bin/cron_run.sh:27-38`.
-- RED, mutantes, bateria de host, suite inteira verde e leitura final proporcional ainda [nao verificado]. `CLAUDE.md:150-154,175-178,357-358`. [nao verificado]
-
-_8369 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8370 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

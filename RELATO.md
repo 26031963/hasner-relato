@@ -28410,3 +28410,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:49 Leitura final da tranca no Desfazer (peça 1 do terceiro comboio): REPROVADO, classe ACHADO, árvore 08fb4dc2f: o selo do O44 lista quem pode ler a tranca e o leitor novo não foi declarado; volta única, 1 linha de teste; a suíte do terceiro comboio segue até o fim para mostrar o resto
 - 08:49 DESPACHO FOLGA-NO-RESOLVER-DIA volta única da tranca: declarar o leitor no selo do O44 -> Codex (construtor_6)
 - 08:52 colhido FOLGA-NO-RESOLVER-DIA construtor_6/r.rc (08:51 rc=0): volta única da tranca, 35c06abfc, duas linhas de teste, teto 20 de 20; prova r_9 aberta com o selo do O44 e dois defeitos plantados
+- 08:57 colhido ESCOPO-POR-BASE construtor_tc10/r.rc (08:57 rc=0): conta de campo volta 1 em f3b267429; produto 423 de 450, teste 550 de 550; nenhuma conferência perdida, só juntadas
