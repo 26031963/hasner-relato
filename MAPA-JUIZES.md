@@ -66,6 +66,7 @@ esperam migrar -- a lista so encolhe).
 
 | pergunta | juiz (dono) |
 |---|---|
+| o horario da escala vigente descreve os dias da pessoa? | `escala/services/escala_descreve.py::escala_descreve_a_pessoa` |
 | o vinculo cobre a data? | `escala/alimentacao.py::vinculo_cobre_a_data` |
 | qual a razao desta ocorrencia que sobrou na grade? | `escala/orfa_classe.py::razao_da_sobra` |
 | qual vinculo vale neste dia? | `escala/alimentacao.py::vinculo_do_dia` |
@@ -175,7 +176,7 @@ esperam migrar -- a lista so encolhe).
 
 - **numero de tela sem autoridade declarada (score, faixa de horario, atraso de sincronizacao)?** -- score (produtor inteiro por conta propria, pendentes A1/C1), faixa manha/tarde/noite e atraso de sincronizacao -- pergunta de negocio de cada tela, vem na fatia dela
 
-**PENDENTES nesta familia**: 108 leitor(es) com regra propria, esperando migrar.
+**PENDENTES nesta familia**: 106 leitor(es) com regra propria, esperando migrar.
 
 ## Familia `portas`
 
@@ -183,7 +184,7 @@ esperam migrar -- a lista so encolhe).
 |---|---|
 | a porta de escrita tem uso humano e smoke de clique? | `core/portas_da_tela.py::censo` |
 
-**PENDENTES nesta familia**: 123 leitor(es) com regra propria, esperando migrar.
+**PENDENTES nesta familia**: 122 leitor(es) com regra propria, esperando migrar.
 
 ## Totais
 
@@ -192,11 +193,11 @@ esperam migrar -- a lista so encolhe).
 | `batida` | 5 | 2 | 0 |
 | `turno/marcos` | 16 | 0 | 0 |
 | `celula/precedencia` | 10 | 0 | 0 |
-| `escala` | 3 | 0 | 0 |
+| `escala` | 4 | 0 | 0 |
 | `ausencia/ferias` | 17 | 0 | 0 |
 | `chamado` | 24 | 0 | 0 |
 | `fechamento` | 10 | 0 | 0 |
 | `feriado/prazo` | 6 | 2 | 11 |
-| `tela` | 12 | 1 | 108 |
-| `portas` | 1 | 0 | 123 |
-| **total** | **104** | **5** | **242** |
+| `tela` | 12 | 1 | 106 |
+| `portas` | 1 | 0 | 122 |
+| **total** | **105** | **5** | **239** |

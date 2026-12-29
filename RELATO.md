@@ -12,6 +12,8 @@ RESPONDIDA por REARMA B3 ESCOPO-POR-BASE (29/12 09:47:36 por ronald, trilha logs
    python3 bin/disjuntor.py --rearma-b3 FOLGA-NO-RESOLVER-DIA "leitura final aprovou o botao da folga no segundo comboio"
    python3 bin/disjuntor.py --rearma-b3 ESCOPO-POR-BASE "sobe so com as leituras novas do miolo e da tela aprovadas"
 
+PAREI: ! ESCOPO-POR-BASE B3 | espera Ronald, só esta obra -- (10:09 29/12) a senha das contas e o miolo, peças 2 e 3 do segundo comboio, estão aprovados na leitura final (laudo_c39d_senha e laudo_c39f_miolo). O disjuntor parou a obra de novo às 09:57, quando a leitura anterior achou colunas fora do inventário de dado pessoal, já curadas. A liberação automática vale para uma árvore só, e aqui são duas. Sem o rearme, sobe só o TXT da rescisão, e as outras sete peças esperam. No terminal, o mesmo comando do rearme das 09:47 para ESCOPO-POR-BASE
+
 AVISO: CLEAR devido desde 09:30
 
 RESPONDIDA por ESMERIL-NA-RUA-2912-0745 (07:42 29/12, corte Ronald, opção (A), sobe como está): PAREI: ! FOLGA-NO-RESOLVER-DIA o Desfazer do botão de folga | espera Ronald, só esta obra; o comboio das 09:20 segue com as outras cinco peças -- (07:24 29/12) o botão está pronto e provado, mas a única volta já foi usada e a releitura achou dois buracos no Desfazer. (1) Mês que o admin trancou sem TXT gerado e com a conta da pessoa ainda aberta: o Desfazer passa e grava a falta de volta. Hoje isso existe em 9 meses de empresa, todos de 04 a 08/2026; de setembro em diante, nenhum. Dos 22 dias com abono dado à mão, nenhum cai num desses meses. (2) Alguém aprova o mês no mesmo segundo em que outro desfaz: hoje todo cancelamento de ausência já tem essa mesma brecha.
@@ -19907,6 +19909,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 10:09:05 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:724bc3515a (2496 car., na trilha privada)
+
 **29/12 09:58:23 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fc1e5fc9bc (1246 car., na trilha privada)
 
 **29/12 09:56:56 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:52192558ac (534 car., na trilha privada)
@@ -28492,3 +28496,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:02 ESCOPO-POR-BASE c39f: inventário do TXT na peça 1 e o das contas no miolo, só bin/sombra_regras_pessoais.py (19 linhas); checador real: 6 e 5 colunas fora antes, 0 depois, na árvore de cada peça (inventario/r.txt). Topo 5a66e3b51; terceiro comboio 2a8a74a69; cópia do banco 5d3fed24e; conta de campo 49fe7fb05. Suítes em fila na pista3
 - 10:02 DESPACHO TXT-RESCISAO-DOMINIO: leitura final na árvore nova -> opus | ESCOPO-POR-BASE miolo: leitura final -> opus | inventário: conferência e construção do texto exato -> Codex, atrás da bateria
 - 10:03 colhido GESTAO-DE-CAMPO-CELULAR r_10/r.rc (10:02 rc=0): a tela Meu dia em 8872e837e, código certo verde e os defeitos pegos; a primeira leitura do Codex (verif_3b) larga quando a bateria soltar a VM
+- 10:09 colhido ESCOPO-POR-BASE c36d/host/r.rc (10:07 rc=0): bateria do primeiro comboio VERDE, 146 selos, 47 min, sozinha na VM
+- 10:09 o pouso recusou às 10:07 por porta escrita errado, minha: cobrava rc=0 da medida da falta com abono, que fecha em rc=1 por um erro da sonda igual antes e depois (28/12 18:11). Trocada pela condição do corte: mudam só os dois dias da lista, conferidos linha a linha, e um dia trocado faz a porta recusar. Relançado 10:08
+- 10:09 colhido AUSENCIA-UMA-VIGENTE regrava/c12/r.rc (10:07 rc=2): caiu junto com a primeira tentativa do pouso, nada aplicado; rearmado, espera a peça 4 no ar
+- 10:09 colhido TXT-RESCISAO-DOMINIO construtor_remissao/r.rc (10:08 rc=0): 5 linhas na skill do dinheiro, nenhuma apagada; commit 1ffa61a2d; pétrea, precisa de leitura final e pouso próprio, junto da PROVA-NA-MEMORIA
+- 10:09 leituras finais APROVADAS: TXT da rescisão (8208a83e0) e miolo das contas (a07c2e15c), por leitores novos; as duas mensagens de merge corrigidas pelo que eles apontaram
+- 10:11 colhido GESTAO-DE-CAMPO-CELULAR verif_2v/r.rc (10:09 rc=0): a releitura da tela da pessoa fechou os casos e deixou 1: o número do chamado no calendário entrega a data de uma pergunta interna. LAÇO: segundo bloqueio seguido, volta única já usada
+- 10:11 DESPACHO GESTAO-DE-CAMPO-CELULAR laço da tela da pessoa: mesma classe, impacto, e reduzir ou encerrar -> Codex

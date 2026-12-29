@@ -103,7 +103,7 @@ core/tests/test_selo_diagrama_do_codigo.py regenera os dois e compara.
 | tela | 12/1 | 106 + sitio novo: nao sei (sem varredor) | 66 | 4 | 36 + sitio novo: nao sei (sem varredor) | 0 | 2 |
 | portas | 1/0 | 122 + sitio novo: nao sei (sem varredor) | 0 | 0 | 122 + sitio novo: nao sei (sem varredor) | 0 | 26 |
 | batida | 5/2 | 0 + sitio novo: nao sei (sem varredor) | 0 | 0 | 0 + sitio novo: nao sei (sem varredor) | 0 | 2 |
-| escala | 3/0 | 0 + sitio novo: nao sei (sem varredor) | 0 | 0 | 0 + sitio novo: nao sei (sem varredor) | 0 | 1 |
+| escala | 4/0 | 0 + sitio novo: nao sei (sem varredor) | 0 | 0 | 0 + sitio novo: nao sei (sem varredor) | 0 | 1 |
 
 ### celula/precedencia -- fora_de_autoridade('celula/precedencia') = 0
 - pendentes: sem chamar 0 · chama e deriva 0 · nao sei 0
@@ -275,3 +275,4 @@ core/tests/test_selo_diagrama_do_codigo.py regenera os dois e compara.
   - qual vinculo vale neste dia? -> `escala/alimentacao.py::vinculo_do_dia` · registro 0
   - o vinculo cobre a data? -> `escala/alimentacao.py::vinculo_cobre_a_data` · registro 0
   - qual a razao desta ocorrencia que sobrou na grade? -> `escala/orfa_classe.py::razao_da_sobra` · registro 0
+  - o horario da escala vigente descreve os dias da pessoa? -> `escala/services/escala_descreve.py::escala_descreve_a_pessoa` · registro 0
