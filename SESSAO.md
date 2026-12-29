@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 29/12/2026 13:51:08.** Transcript: `9a540eeb-fa92-4400-9c1a-17b55d4ffdfc.jsonl` (2.3 MB). Acoes na janela: **67**.
+**Medido em 29/12/2026 13:56:12.** Transcript: `9a540eeb-fa92-4400-9c1a-17b55d4ffdfc.jsonl` (2.3 MB). Acoes na janela: **69**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 13:52:06 | Bash | Espera única: acorda no próximo resultado de obra | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 13:52:04 | Bash |  | `date; echo == espera; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/b1aen6bk4.output; echo == novos; find logs -mindepth 2 -name 'r.rc' -mmin -7 2>/dev/null \| while read f; do echo "$f: $(head -c 260 $f)"; done; echo == bateria; tail -c 200 logs/ESCOPO-POR-BASE/c46/host/volta.out; tail -1 logs/ESCOPO-POR-BASE/c46/host/carga.txt` |
 | 13:46:58 | Bash | Espera única: acorda no próximo resultado de obra | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 13:46:56 | Bash |  | `date; echo == espera; grep -v 'Permission denied' /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bfkjp6os2.output; echo == novos; find logs -mindepth 2 -name 'r.rc' -mmin -8 2>/dev/null \| while read f; do echo "$f: $(head -c 260 $f)"; done; echo == bateria; tail -c 200 logs/ESCOPO-POR-BASE/c46/host/volta.out; tail -1 logs/ESCOPO-POR-BASE/c46/host/carga.txt` |
 | 13:42:15 | Bash | Declara a espera da bateria no topo do RELATO | `grep -nE '^(RESPONDIDA[^:]*: )?ESPERANDO' app/docs/RELATO.md \| tail -3 \| cut -c1-300; P=$(pgrep -f '^bash logs/ESCOPO-POR-BASE/c46/host/lanca\.sh$' \| head -1); python3 - "$P" <<'E' import os,sys p='app/docs/RELATO.md'; s=open(p,encoding='utf-8').read() s='ESPERANDO: bateria de selos do c46 (terceiro comboio refeito) \| pid=%s \| arquivo=logs/ESCOPO-POR-BASE/c46/host/r.rc\n\n'%sys.argv[1]+s open ...` |
