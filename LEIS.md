@@ -858,6 +858,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `ESCALA-BOTAO-ADMIN-2912-0305` (corte Ronald de 29/12, obra ESCALA-BOTAO-ADMIN: botão ADMIN na aba Espelho, só aviso; juiz escala_descreve_a_pessoa nasce, só para esta tela; mede antes de construir, passou de 130 volta a ele. Literal no CORTES.md; sem lei nova)
 - `ESMERIL-V2-DISPARO-2912-0330` (corte Ronald de 29/12, obra ESMERIL-V2: o contrato 20 fica em 19 com a dívida escrita; primeiro passo do ESMERIL-V2, só leitura; duas medidas do intervalo batido e pago; a VAO-DA-JORNADA-JUIZ espera a palavra dele depois da lista. Literal no CORTES.md; sem lei nova)
 - `MANHA-SEIS-RESPOSTAS-2912-0645` (corte Ronald de 29/12, obras ESCOPO-POR-BASE, DATA-DIGITADA, DIA-DA-BATIDA-JUIZ-UNICO e ESMERIL-V2: as contas e a data digitada sobem como estão no primeiro comboio ainda não montado; a porta da 10/2026 fica como está; cinco contratos por Codex leitura, ensaio, cópia do banco, intervalo, arquivos e bibliotecas, sem construir. Literal no CORTES.md; sem lei nova)
+- `DOIS-SIMS-2912-0715` (corte Ronald de 29/12, obras PILHA-DA-BATIDA-RECALCULO-INLINE e ESMERIL-V2: a fila da batida sobe como está, chave desligada, no primeiro comboio ainda não montado; trancar mês entregue pela mão do admin não conta como mexer em competência entregue; a cópia do banco recusa e avisa quando a lista de clientes falha, vem vazia ou algum cliente fica sem arquivo. Literal no CORTES.md; sem lei nova)
 
 ## CCT escrita -- clausulas de ponto/folha por instrumento (aval CCT-EM-LEI-1112-0155; NAO sao L-NNN)
 

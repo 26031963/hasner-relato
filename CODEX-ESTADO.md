@@ -1,7 +1,44 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 07:15** · publicado em **29/12/2026 07:17** (UTC-3)
+> Ultima resposta processada: **29/12/2026 07:22** · publicado em **29/12/2026 07:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 07:22 · sessao b9d783a88c37 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | observacoes 4 | proximo: juntar a fila da batida e corrigir o despacho da copia | onde: bin/codex_pergunta.sh:335
+
+**DIVERGENCIA**
+
+1. **Cópia, construtor.** O aval libera construção da fatia 1 (x_1_aval.txt:6-7), mas o plano escolhe Codex para alterar `scripts/backup_all.sh`. O wrapper proíbe expressamente arquivos fora de `app/`, `bin/`, `.claude/` e `CLAUDE.md`, com recusa rc 3. Menor correção: “construtor opus em cópia”, mantendo teto, RED e verificação. (bin/codex_pergunta.sh:335,425; .claude/skills/codex-e-agentes/SKILL.md:38)
+
+**OBSERVACAO**
+
+1. Batida liberada. A tranca retira chamados da fila sem alterar folha, ata ou célula. As perguntas saem por leitura, preservando a L-051. O aceite escrito é compatível com a regra do gravado exportado. (app/ponto/services/fechamento.py:1805-1812,1840-1843; app/chamados/services/competencia_trancada.py:202-205; CLAUDE.md:193)
+2. Cada passo do pouso deve corresponder à árvore certificada, com merge e deploy no mesmo ato. O comboio respeita o limite de espera de 30 minutos. (.claude/skills/raias-e-pouso/SKILL.md:41-49; app/docs/CORTES.md:3151)
+3. Cópia com RED, defeitos plantados, verificador, suíte e leitura final. Aplicar o rito operacional de pouso próprio e primeiro efeito real medido, pois o comando é chamado pelo cron. (.claude/skills/cura-e-selos/SKILL.md:38-41; .claude/skills/raias-e-pouso/SKILL.md:67-72; app/config/crons.py:327)
+4. Registro conforme o aval, incluindo os dois achados sem vez. A unidade da medida fornecida é 39 combinações empresa/competência, com zero casos alcançados. (x_1_aval.txt:5; x_6_a_parada_da_fila.md:24; .claude/skills/paradas-e-avais/SKILL.md:54)
+
+**NAO VERIFICADO**
+
+- Commit 6bf415d0c, árvore juntada, resultados das provas, composição do comboio das 09:20 e instalação efetiva dos crons. [nao verificado]
+- Identificação da pessoa da competência 09/2026 e avais de 29/12 na árvore disponível. [nao verificado]
+
+**3. Condições restantes do BATIDA-RESPONDE-ANTES**
+
+- Caso de origem na sombra, incluindo o pico das 07:00. (app/docs/CORTES.md:2286)
+- TXT com contas pendentes idêntico, linha a linha, ao TXT após as contas chegarem. Nenhuma retenção por pendência. (app/docs/CORTES.md:2286)
+- Número final igual em todas as provas do contrato. (app/docs/CORTES.md:2286)
+- Chave desligada, resposta e consultas iguais às atuais, salvo leitura da chave. (app/docs/CORTES.md:2286)
+- Chave ligada, falha do pedido conserva a batida e executa a conta imediatamente. (app/docs/CORTES.md:2286)
+- Tempo de chegada da conta medido. (app/docs/CORTES.md:2286)
+- Chave somente após fatia 2 no ar, por ato do titular. A espera pelo TXT da 12 caiu, preservando a autorização empresa por empresa. (app/docs/CORTES.md:2286,3314-3316,3321)
+
+**4. Cópia do banco**
+
+- Comando principal e executor por cliente — scripts/backup_all.sh:5-8; scripts/backup_tenant.sh:9-17.
+- Chamador agendado às 04:25 — app/config/crons.py:327,2045.
+- Aviso por Pauta de sistema à TI e contador no placar — bin/cron_run.sh:27-38; app/core/services/crons_quebrados.py:57-75; bin/placar_code.sh:471-473.
+- Fora da JUIZ-FECHADA, porém proibido ao construtor Codex pela restrição de diretórios — bin/codex_pergunta.sh:335,345-355.
 
 ## 29/12 07:15 · sessao 6ec90b04cafb · ESMERIL-V2 · leitura · origem=Code
 
@@ -717,41 +754,4 @@ A saída também retira duas varreduras cujo custo combinado cresceu 727 s entre
 
 **Conclusão:** há uma saída projetada acima dos 30 minutos de sobra na corrida medida. Sua abertura depende da aprovação expressa da cobertura reduzida e da prova do novo portão. (x_0; app/docs/BACKLOG.md:924)
 
-## 29/12 06:51 · sessao a9ed53a3db11 · PILHA-DA-BATIDA-RECALCULO-INLINE · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 0 | commit e1bd4063d687133ba62fe1c752b04388494c172a | proximo: devolver a Ronald | onde: bin/placar_code.sh:332
-
-### 1. Ponto 1 — parcialmente corrigido
-
-- A conferência conta uma vez cada pessoa com lavratura do motor e sem mensal. Exclui as recuperáveis. A porta desconsidera a ausência de referência nas empresas entregues, pelo juiz existente. `app/relatorios/cartao_pela_celula.py:225-238`, `app/folha/porta_export.py:540-543`.
-- **Bloqueio 1:** o placar continua descartando `sem_referencia_gravada_competencia`. O comando publica o contador, mas o placar extrai somente as divergências. `app/relatorios/management/commands/cartao_x_txt_divergentes.py:93-95`, `bin/placar_code.sh:330-332`.
-- **Reprodução:** lavrar dia pago sem mensal pela porta `lavrar_dias_pagos`. O comando acusa uma referência ausente e o placar omite esse resultado. `app/ponto/management/commands/lavrar_dias_pagos.py:113-114`.
-- **RED:** ampliar `app/folha/tests/test_porta_conta_pendente.py:189` para conferir também a publicação do contador pelo placar.
-
-### 2. Ponto 2 — corrigido no percurso sequencial
-
-- Marcar todos tranca. Marcar parte mantém aberto enquanto houver mensal aberto. O último aprovado tranca. O botão reaparece para o mês aprovado sem tranca. Mês vazio recebe «Nada aprovado». `app/ponto/views.py:1217-1224,1396-1414,1450-1453`.
-- Dois aprovadores simultâneos passam pelo mesmo escritor de tranca, serializado pela Empresa. A unicidade e o predicado `ato` impedem repetir a trilha. `app/ponto/services/fechamento.py:1834-1864`, `app/ponto/models.py:990`.
-- **Bloqueio 2:** o caminho novo de tranca consulta os mensais abertos antes de adquirir a trava da Empresa. O escritor reconfere somente contas pendentes. `app/ponto/views.py:1450-1453`, `app/ponto/services/fechamento.py:1834-1844`.
-- **Reprodução:** DP A aprova todos e passa pela consulta de abertos. DP B reabre uma dessas contas pelo POST de reabertura individual. DP A prossegue e grava a tranca com uma conta aberta. `app/ponto/urls.py:33-35`, `app/ponto/views.py:1549-1568`, `app/ponto/services/fechamento.py:1731-1737`.
-- **RED:** ampliar `app/ponto/tests/test_recalculo_apaga_aprovacao.py:236` com essa intercalação, exigindo ausência de tranca após a reabertura.
-
-### 3. Encaixe com o comboio
-
-- A falta coberta pelo abono integral conserva o horizonte de 12/2026. O mensal, o cartão e o leitor da conta pendente continuam passando pelo juiz da falta. `app/folha/export.py:130-160,232-238`, `app/relatorios/cartao_pela_celula.py:99-100,370-415`, `app/ponto/services/fechamento.py:1181-1184`.
-- A Folha em colunas apresenta a marca conta chegando, suprime prontidão e números e impede oferecer aprovação da conta pendente. `app/ponto/services/fechamento_lista.py:99-136`, `app/folha/services/gestao_fechamento.py:122-147`, `app/templates/folha/_gestao_colunas.html:28-48`.
-- O calendário conserva a oferta de abono e a marca da conta. O espelho conserva o valor diário lavrado. `app/colaboradores/services/calendario.py:1028-1029,1057-1086`, `app/ponto/services/espelho.py:178-188`. Botão ADMIN e relavra individual da Resolver em funcionamento [nao verificado].
-
-### 4. Encaixe com TXT da rescisão
-
-- Data de início, corte e chave permanecem no mesmo ato transacional, com as respectivas trilhas. Os chamadores antigos conservam compatibilidade por parâmetros opcionais. `app/colaboradores/services/estrutura.py:77-121`, `app/colaboradores/views.py:638-679`, `app/colaboradores/admin.py:35-44`.
-- A rescisão conserva as faltas do período recortado. O TXT mensal conserva a montagem existente e a pendência afeta o carimbo de aprovação. `app/folha/services/rescisao_txt.py:203-207`, `app/folha/export.py:904-934,1028-1034`, `app/folha/views.py:273-316`.
-- O PDF identifica os emissores efetivos e conserva o alerta de código repetido. `app/folha/validacao_pdf.py:70-77,103-128`. Igualdade efetiva dos bytes [nao verificado].
-
-### 5. Proibido e conclusão
-
-- O novo caminho de tranca alcança também competência entregue com mensais aprovados e sem tranca viva. Pode gravar a tranca e disparar o encerramento de chamados naquela competência. `app/ponto/views.py:1396-1399,1450-1453`, `app/ponto/services/fechamento.py:1834-1864`.
-- Ausência de outras alterações proibidas no commit integral e identidade Git independente [nao verificado]. Execução da pista, suíte, sombra e produção [nao verificado]. [nao verificado]
-- Fila de novos achados desta releitura: 0. Os dois bloqueios exigem retorno a Ronald conforme o aval. `app/docs/CORTES.md:3244`.
-
-_8339 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8340 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
