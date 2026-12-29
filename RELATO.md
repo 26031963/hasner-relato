@@ -28916,3 +28916,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 16:07 colhido O280 casos_f1/r.rc (16:02 rc=0): 15 das 17 regras já têm teste em outro lugar, 1 caso falta e 1 espera a lei; AVISO no topo
 - 16:07 colhido CENTRAL-DE-ACAO-LISTA-F4 igual_hl1/r.rc (16:00 rc=0): na sombra, a lista da Resolver antes e depois da cura, zero diferença
 - 16:07 colhido ESCOPO-POR-BASE r_q3/r.rc (16:00 rc=0): código certo com 64 testes verdes, os 3 defeitos pegos e a janela da troca de versão sem erro de tela
+- 16:13 aval ROTINAS-ESPALHADAS-2912-1610 recebido. DESPACHO PILHA-DA-BATIDA-RECALCULO-INLINE: conferência -> Codex verificador | estudo do item (5) -> Codex leitura | peso de cada passada e amostra das 18:50 -> sessão, só leitura | construção dos itens (2) e (3) -> opus, atrás da Resolver e do quinto comboio
+- 16:13 coletor da amostra testado por 25 s às 16:10 (amostra_espera/teste2): separa rotina de quem atende; com 7 processos de rotina ligados ao banco, 0,68 em uso por segundo e nenhuma trava. É só um trecho, não é a medida
+- 16:13 Resolver, c47: junção, suíte, bateria, pouso em 3 elos e pedidos de leitura final prontos; bateria e pouso armados atrás dos portões
+- 16:13 Codex parado desde 16:07 pela bateria de selos da volta_msk1, deixada seguir porque a Resolver ainda espera a pista
