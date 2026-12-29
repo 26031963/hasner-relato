@@ -29068,3 +29068,15 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 17:39 colhido CENTRAL-DE-ACAO-LISTA construtor_px2/r.rc (17:34 rc=0)
 - 17:39 colhido GESTAO-DE-CAMPO-CELULAR medida_7/r.rc (17:16 rc=1)
 - 17:39 colhido PILHA-DA-BATIDA-RECALCULO-INLINE roteiro_trava/r.rc (17:20 rc=0)
+- 17:40 colhido GESTAO-DE-CAMPO-CELULAR volta_md7/r.rc (17:40 rc=0)
+- 17:40 MEU DIA: suíte inteira verde, 23.352 testes; a leitura do Codex (verif_md7) larga sozinha. A suíte da Resolver, com a correção, entrou na pista3 às 17:40
+- 17:42 colhido GESTAO-DE-CAMPO-CELULAR medida_8/r.rc (17:41 rc=0)
+- 17:42 MEU DIA: tempo das telas do celular com 104 pessoas em 11 postos, na sombra, mediana de cada uma: Meu dia 1,5 s, Pessoa 0,5 s, Postos 0,1 s, posto 0,04 s; o aval pede até 2 s. Se a lista gravada faltar, o Meu dia faz a conta na hora e leva 5,3 s, com a mesma página
+- 17:42 BATIDA: as quatro rajadas com as travas medidas largaram na sombra
+- 17:47 colhido UI-RESCISAO-V2 construtor_f1/r.rc (17:42 rc=0)
+- 17:47 RESCISÃO: construída com 134 linhas de produto e 317 de teste (teto 140 e 320); diff lido, ruff e mypy verdes, gravada na cópia em 887cac6ba (refs/rescaldo/rescisao-ato-unico), em cima da Folha. Prova na pista 2: código certo com os vizinhos, o antes e 34 defeitos
+- 17:49 colhido GESTAO-DE-CAMPO-CELULAR verif_md7/r.rc (17:43 rc=0)
+- 17:49 colhido ESCOPO-POR-BASE volta_c48/r.rc (17:44 rc=2)
+- 17:49 colhido ESCOPO-POR-BASE c48/pouso/r.rc (17:44 rc=2)
+- 17:49 MEU DIA: a leitura do Codex bloqueou 1 ponto: um aviso sobre um chamado interno do próprio supervisor, que ele não vê, faz a página dele vir mais nova. Pela conferência do aval (item 4), a tela saiu do quinto comboio, que segue com quadro, conta de campo, Postos e Pessoa; topo a139b88c0, papéis religados. A pilha com o Meu dia fica em refs/rescaldo/c48-com-meudia
+- 17:49 DESPACHO GESTAO-DE-CAMPO-CELULAR: laço por classe, medida e saídas pela lei viva -> Codex leitura (laco_md7); com a resposta, a pergunta sobe ao Ronald

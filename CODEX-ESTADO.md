@@ -1,7 +1,82 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 17:34** · publicado em **29/12/2026 17:34** (UTC-3)
+> Ultima resposta processada: **29/12/2026 17:43** · publicado em **29/12/2026 17:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 17:43 · sessao 44fe2541d46a · GESTAO-DE-CAMPO-CELULAR · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 1 | commit 2e4ffe908c6d7b9f6c49bcb1b988f4a94c17c230 | proximo: corrigir o efeito do aviso interno sobre Meu dia | onde: app/chamados/services/resolver_lavrado.py:124
+
+**B1 — Aviso de chamado interno ainda pode alterar a tela do titular.**
+
+- Qualquer aviso pendente força a leitura viva, independentemente do colaborador envolvido. `app/chamados/services/resolver_lavrado.py:114-136`.
+- Reprodução prevista: com fotografia válida e pelo menos um caso da equipe, um subordinado abre novo Pedido por `/api/chamados/abrir/`. Essa porta não emite aviso da Resolver. O titular abre Meu dia e ainda recebe a fotografia anterior. `app/api/views.py:2133-2149`, `app/chamados/services/lista_resolver_lavrada.py:310-323`.
+- Antes da próxima fotografia, o DP passa um chamado interno do titular para `em_analise` pela porta `chamados:resolver_decidir`. O aviso produzido força a leitura viva. O novo Pedido da equipe aparece e aumenta a contagem, embora a equipe permaneça idêntica entre as duas consultas. `app/chamados/services/fio.py:1153-1166`, `app/chamados/signals.py:440-449`, `app/core/views_gestao_campo.py:79-83`.
+- Teste que falharia: ampliar `test_Meu_dia_R15_R19_fotografia_e_lote` com esse intervalo e comparar as páginas antes e depois do ato interno. O teste atual mantém a fotografia sincronizada ao conferir o aviso. `app/core/tests/test_gestao_campo.py:638-648`. Reprodução executada [nao verificado].
+
+**Demais conferências**
+
+1. O bloqueio direto de x_4 fechou. Todos os chamados do titular saem do universo antes da seleção por folha paga, nas duas leituras. `app/core/views_gestao_campo.py:79-83`.
+2. Busca, presença e batidas usam cadastro e fatos operacionais. HE fica fora da fila. Números e frase de tela vazia derivam dos casos retornados. `app/core/views_gestao_campo.py:63-75,107`, `app/chamados/services/resolver.py:162`, `app/templates/core/_gestao_campo_meu_dia.html:23-31`.
+3. A costura de pergunta para chamado de outro colaborador é recusada na porta de produção. Vínculos cruzados legados [nao verificado]. `app/chamados/services/fio.py:1333-1338,2265-2281`.
+4. O Pedido próprio permanece em Pessoa, inclusive com conferência explícita na fixture. `app/core/views_gestao_campo.py:220,246`, `app/core/tests/test_gestao_campo.py:408-416`.
+5. Para a equipe, permanecem o universo autorizado, o cálculo de dono, motivo, data, ordem e números. A expressão da data é a mesma do ramo anterior da equipe. `app/core/views_gestao_campo.py:79-107`.
+6. O teste novo cruza efetivamente o corte de 20 para 21/12, confere `folha_paga` na fotografia, distingue os dois leitores e compara o HTML inteiro. `app/core/tests/test_gestao_campo.py:576-590`, `app/ponto/janelas.py:36-45`.
+7. As conferências de dono, motivo, resposta, números, integridade e consultas permanecem. O limite que deixou m23 passar foi apertado. `app/core/tests/test_gestao_campo.py:557-574,621-634,664-671`.
+8. As provas fornecidas registram os dez defeitos capturados após o ajuste. A asserção exata de cada falha não consta do relato [nao verificado]. `x_3_provas.txt:1-15`.
+9. O patch fornecido respeita o aval quanto aos arquivos alterados. Identidade Git da cópia e ausência de outras alterações [nao verificado].
+
+**Fila nova (1)**
+
+- Testes Gestão de Campo — acrescentar conferência positiva da mudança de data de um Pedido da equipe e da ordem esperada dos casos. `app/core/tests/test_gestao_campo.py:571-590,638-640`.
+
+Não executei suíte nem reprodução. A ocorrência do B1 em produção permanece [nao verificado]. [nao verificado]
+
+## 29/12 17:42 · sessao ec44d32830b1 · UI-RESCISAO-V2 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar REDs, mutantes e suíte | onde: app/folha/tests/test_rescisao_ato_unico.py:86
+
+**Construção entregue na cópia.** A gaveta chama o mesmo executor do cadastro, com reconferência das permissões sob a trava e retorno à posição atualizada (`app/folha/views_rescisao.py:196`, `app/colaboradores/services/desligamento.py:165`).
+
+### Teto
+
+| Categoria | Linhas adicionadas | Teto |
+|---|---:|---:|
+| Produto | 134 | 140 |
+| Testes | 317 | 320 | [nao verificado]
+
+Contagem por `git diff --numstat` contra a base, acrescida dos dois arquivos novos. `git diff --check` passou. [nao verificado]
+
+### Mutantes para o RED-CERTO
+
+Todos pendentes de execução [nao verificado]. As referências aos testes abaixo são de `app/folha/tests/test_rescisao_ato_unico.py`.
+
+| RED | Defeito a plantar | Teste que deve cair | [nao verificado]
+|---|---|---|
+| R1 | Trocar o predicado por `pode_desligar=colaborador.situacao == 'ativo'` (`app/folha/views_rescisao.py:176`). | Linha 86 |
+| R1 | Remover `as desligar_url` da resolução da rota (`app/templates/folha/_rescisao_posicao.html:102`). | Linha 86 |
+| R2 | Substituir a chamada ao executor na gaveta por `ok, mensagem = True, 'Desligamento efetuado. Acesso bloqueado.'` (`app/folha/views_rescisao.py:214`). | Linhas 126 e 144 |
+| R3 | Trocar a condição de data obrigatória por `if False:` (`app/folha/views_rescisao.py:211`). | Linha 153 |
+| R3 | Suprimir, individualmente, as recusas `if _dd > hoje + timedelta(days=TETO_AVISO_DIAS):` e `if not motivo:` (`app/colaboradores/services/desligamento.py:85`, `:92`). | Linha 153 |
+| R3 | Trocar `return False, str(recusa)` por `raise` na conta protegida (`app/colaboradores/services/desligamento.py:216`). | Linha 153 |
+| R3 | Trocar o retorno final por `return posicao`, suprimindo o registro da recusa (`app/folha/views_rescisao.py:222`). | Linha 153 |
+| R4 | Suprimir individualmente `ver_folha`, o recorte de visibilidade e as conferências de `editar_cadastro` (`app/folha/views_rescisao.py:185`, `:187`, `:202`, `:209`). | Linha 167 |
+| R4 | Suprimir `ator = conferir_acesso(dono)` e a condição que o envolve (`app/colaboradores/services/desligamento.py:165`). | Linha 167 |
+| R4 | Remover `@require_POST` ou tornar a rota isenta de CSRF (`app/folha/views_rescisao.py:195`). | Linha 187 |
+| R5 | Suprimir a recusa `if esta_desligado(colaborador):` (`app/colaboradores/services/desligamento.py:63`). | Linha 195 |
+| R5 | Suprimir a guarda do agendamento idêntico. Em outro mutante, substituí-la por `if colaborador.data_demissao: return` (`app/colaboradores/services/desligamento.py:234`). | Linha 195 |
+| R6 | Suprimir a condição `if(ok)` antes de `f.submit()` ou de `e.detail.issueRequest(true)` (`app/templates/core/_dialogo.html:249`, `:276`). | Linha 211 |
+| R6 | Retirar o nome da composição do aviso ou suprimir as verificações `isConnected` da caixa (`app/templates/core/_dialogo.html:229`, `:184`). | Linha 211 |
+| R6 | Retirar `hx-disabled-elt="#btn-desligar"` (`app/templates/colaboradores/_desligar_form.html:5`). | Linha 211 |
+| R7 | Fixar `pessoa.sem_txt = True`, suprimir `por_pessoa[pk].sem_txt = False` ou inserir `pessoa.empresa.refresh_from_db()` no laço (`app/folha/services/rescisao.py:57`, `:63`). | Linha 268 |
+| R7 | Suprimir `participante.substituido_por_id is None` do predicado compartilhado (`app/folha/services/rescisao_veredito.py:113`). | Linha 268 |
+| R8 | Fixar `edita_cadastro=True` ou `edita=True`. Em outro mutante, remover `edita_cadastro and` do link da empresa (`app/folha/views_rescisao.py:157`, `:175`, `app/templates/folha/_rescisao_previa.html:31`). | Linha 298 |
+
+**Certificação pendente:** REDs, mutantes, navegador, suíte inteira e APROVA-DIFF [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/folha/views_rescisao.py:196, testemunha=executar_desligamento, RED=R1 a R8, quem-mais-le=2, juizes novos=0, padrao=Single Source of Truth.
+
+**AVISO AO RONALD:** O DP poderá informar a data e o motivo, confirmar o desligamento e acompanhar a prévia e o TXT na própria gaveta (`app/templates/colaboradores/_desligar_form.html:2`, `app/folha/views_rescisao.py:221`).
 
 ## 29/12 17:34 · sessao 7513a22de76e · CENTRAL-DE-ACAO-LISTA · construtor · origem=Code
 
@@ -1172,57 +1247,4 @@ RESUMO: vermelho | divergencias 1 | observacoes 12 | proximo: responder entrada 
 - TXT liberado contrariando o veredito existente. `app/docs/CORTES.md:2755-2759`.
 - Caso de origem, provas obrigatórias, teto ou rito do aval descumpridos. `CLAUDE.md:31-32`, `:46-49`, `:166-178`.
 
-## 29/12 17:00 · sessao 1cde6e55fcf3 · FOLHA-GESTAO-ETAPA-3 · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 2 | observacoes 12 | proximo: corrigir os dois pontos do aval | onde: app/folha/views.py:38
-
-**DIVERGENCIA**
-
-- D1 — Item (3), passo 1: «Voltar [...] para todo perfil». Rubricas aceita `editar_folha` isoladamente, mas a Folha nova exige `ver_folha`. Contraria «Sem ação, sem botão». Emenda mínima: Rubricas volta para Exportar quando o perfil edita sem poder ver. O destino antigo também já recusava esse perfil. app/folha/views.py:38,122,580; app/folha/views_gestao.py:31-34; app/docs/LEIS-UI.md:39-41.
-- D2 — Passo 5: o caso no navegador e a foto não completam a L-072, que exige smoke de clique nas duas cascas antes do push. Acrescentar essa condição e a cobertura das duas cascas pelos selos de front. app/docs/LEIS.md:101; .claude/skills/front-ui/SKILL.md:15-16.
-
-**OBSERVACAO**
-
-- O1 — Item (1) e complementos x_2 e x_3 conformes. A exceção ao currentColor é expressa. `tem_acao` é o juiz adequado, inclusive para superusuário ativo. app/docs/LEIS-UI.md:120-122; app/colaboradores/mixins.py:334-347.
-- O2 — Item (2) conforme às emendas. Preservar as rotas, os dois links do fechamento e o script que atualiza seus parâmetros. Retirar o comentário desatualizado sobre Mais. app/docs/CORTES.md:3006-3008,3363; app/templates/ponto/fechamento.html:88-89; app/templates/base.html:141-142,341-353.
-- O3 — Item (4) conforme. O manual também conserva duas instruções desatualizadas sobre aprovação e exportação nas linhas 164 e 197. app/templates/core/manual.html:162-197; app/templates/folha/index.html:81-83.
-- O4 — Item (5) conforme. Um commit reversível atende à rede de volta. CLAUDE.md:173-176. [nao verificado]
-- O5 — Passos 1 a 3 conformes quanto à construção em cópia, RED, mutantes, volta intermediária, mão única, verificador e opus depois da inteira. CLAUDE.md:22,32,152-178; .claude/skills/cura-e-selos/SKILL.md:50-54.
-- O6 — Passo 4 compatível com pouso em comboio. A vez efetiva permanece [nao verificado]. .claude/skills/raias-e-pouso/SKILL.md:42-49.
-- O7 — Passo 2 deve distinguir os testes dos atalhos retirados dos testes dos links remanescentes. Há provas de recorte, mudança HTMX e retorno que precisam sobreviver. app/folha/tests/test_gestao_atalhos.py:40-105; app/folha/tests/test_fechamento_para_folha.py:314-328.
-- O8 — Outro selo usa Ver fechamento como referência visual e exige quatro atalhos. Consome a mesma função de renderização pelas sentinelas já previstas. app/escala/tests/test_o122_etapa1_barra_em_tipos.py:137-158; app/colaboradores/tests/test_o122_etapa0_barra_e_a_mesma.py:84-86.
-- O9 — Outros selos citam Tela anterior, mas referem-se ao Retrato, cujo atalho continua. app/folha/tests/test_o48_passo6_menu_abre_o_retrato.py:201-209,347; app/folha/tests/test_volta_do_fechamento.py:150,266,279; app/folha/tests/test_retrato_folha_smoke_chromium.py:377-402.
-- O10 — O copiloto ainda indica Exportar, como registrado no aval. A busca geral procura objetos, e o teclado do menu usa ESC para fechar. app/api/views_mensageria.py:62-67; app/core/busca.py:204-213; app/templates/base.html:393-395. Outras referências em scripts ou atalhos de teclado: [nao verificado].
-- O11 — As permissões de ver e editar são independentes e podem ser concedidas separadamente. Supervisão padrão não tem nenhuma delas. DP e TI padrão têm ambas. app/core/views_quadro.py:25-48; app/colaboradores/mixins.py:376-405.
-- O12 — O número da linha do BACKLOG mudou de 3066 para 3101. `tem_acao` está na linha 334 da cópia, contra 348 de x_5, e sua implementação também difere. As referências explícitas do aval a base, Rubricas, Integrações e manual conferem. app/docs/BACKLOG.md:3101; app/colaboradores/mixins.py:334; app/templates/base.html:256; app/templates/folha/rubricas_quadro.html:4,11; app/templates/folha/integracoes_lista.html:4; app/templates/core/manual.html:186.
-
-**QUEM PERDE O CAMINHO**
-
-- Os dois itens atuais do menu aparecem para staff, mas suas telas exigem `ver_folha`. Supervisão padrão perde links sem acesso efetivo. app/templates/base.html:121,150,255-256; app/folha/views.py:580; app/folha/views_gestao.py:33.
-- Quem vê e edita mantém Rubricas, Integrações por Rubricas, Histórico e Gerar TXT com empresa selecionada. Perde os atalhos para as telas antigas. app/folha/views_gestao.py:260-293; app/templates/folha/rubricas_quadro.html:11.
-- Quem só vê mantém Histórico e Rescisão. Perde a prévia e os PDFs expressamente dispensados pelo aval. Já não podia abrir Rubricas ou Exportar. app/folha/views.py:38,122,414,538-552; app/folha/views_gestao.py:260-292.
-- Quem só edita pode abrir Rubricas e Exportar pelo endereço, mas já não entra pelo menu antigo nem por Mais, cujas telas exigem `ver_folha`. app/folha/views.py:38,122,580; app/folha/views_gestao.py:33,298.
-- Voltar de Integrações e Histórico abre para todos os perfis admitidos nessas telas. A exceção é Rubricas para quem só edita, conforme D1. app/folha/views.py:38,595,654; app/folha/views_gestao.py:33.
-
-**NAO VERIFICADO**
-
-- Existência de contas reais com permissões isoladas, zero cliques informado, desempenho, hash efetivo da base b7f40bb14 e situação dos comboios. [nao verificado]
-
-**6. O QUE SEGURA O POUSO** [nao verificado]
-
-- Resolver D1 sem ampliar permissões. app/docs/LEIS-UI.md:39-41.
-- Respeitar teto e escopo literal do aval. CLAUDE.md:32-33.
-- RED pelo motivo correto, defeitos plantados e volta intermediária verde. CLAUDE.md:22,150-154. [nao verificado]
-- Verificador, suite inteira certificada e bateria verde. .claude/skills/cura-e-selos/SKILL.md:38-54; .claude/skills/suite-e-pistas/SKILL.md:18-23.
-- Opus final com APROVA-DIFF do diff que pousa. CLAUDE.md:163-178.
-- Caso de origem, foto e AVISO com frase de volta, conforme x_1. Execução [nao verificado].
-- Pouso na vez autorizada, com deploy no mesmo ato. .claude/skills/raias-e-pouso/SKILL.md:44-49.
-- D2 segura o push enquanto faltar o smoke exigido. app/docs/LEIS.md:101.
-
-## 29/12 17:00 · sessao 3b45f62cb88c · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: [nao verificado] | proximo: concluir leitura da cópia | onde: app/core/media_protegida.py:1
-
-A verificação solicitada permanece pendente. [nao verificado]
-
-_8479 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8481 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
