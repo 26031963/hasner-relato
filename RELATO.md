@@ -19923,6 +19923,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 11:51:33 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:6b342b669f (1324 car., na trilha privada)
+
 **29/12 11:49:51 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4ca4f6f1f1 (4292 car., na trilha privada)
 
 **29/12 11:44:53 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2f52b94cbf (390 car., na trilha privada)
@@ -28607,3 +28609,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 11:47 colhido ESCOPO-POR-BASE construtor_ob1/r.rc (11:45 rc=75): espera as contas no ar; relança junto com o pouso
 - 11:47 colhido QUADRO-MAIS-UMA-VOLTA-2912-1134 r.rc (11:47 rc=1): a conferência do aval achou uma divergência só, no plano da sessão: o verificador vinha antes da volta do meio (CLAUDE.md:150-154). Ordem corrigida; DESPACHO ESCOPO-POR-BASE: reconferência -> Codex verificador. Os quatro construtores seguem cedendo a vez
 - 11:49 colhido QUADRO-MAIS-UMA-VOLTA-2912-1134 r.rc (11:49 rc=0): reconferência do aval VERDE, 0 divergências, recibo gravado; a trava de vez saiu sozinha e os construtores das duas obras podem abrir
+- 11:51 colhido ESCOPO-POR-BASE construtor_tc12/r.rc (11:50 rc=0): teste da conta bloqueada, saldo zero de linhas; gravado em b8b4a4282 (refs/rescaldo/campo-c12), ruff verde
+- 11:51 DESPACHO ESCOPO-POR-BASE: prova da conta de campo com o teste novo -> pista (r_tc12: o código certo e 14 defeitos; os outros 51 se conferem um a um em r_tc11); construtor_arq1 religado, espera a r_tc12 verde, base b8b4a4282
+- 11:53 colhido GESTAO-DE-CAMPO-CELULAR construtor_1p/r.rc (11:52 rc=0): guarda da tela Postos, 2 linhas entram e 1 sai no produto; gravada em c7cf7d10c, ruff verde
+- 11:53 colhido GESTAO-DE-CAMPO-CELULAR construtor_md5/r.rc (11:51 rc=0): guarda do Meu dia, 1 linha entra e 1 sai; gravada em bcf50ba3d, ruff verde
+- 11:53 DESPACHO GESTAO-DE-CAMPO-CELULAR: as duas guardas, código certo e defeito plantado -> pista (r_g1); a pilha Postos, Pessoa e Meu dia se refaz uma vez só, sobre a conta de campo com o quadro novo, e lá correm todos os defeitos

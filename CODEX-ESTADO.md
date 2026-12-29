@@ -1,7 +1,114 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 11:49** · publicado em **29/12/2026 11:48** (UTC-3)
+> Ultima resposta processada: **29/12/2026 11:52** · publicado em **29/12/2026 11:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 11:52 · sessao 2448a13a74c3 · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
+
+**Cura entregue na cópia, dentro do teto.**
+
+- `app/templates/core/gestao_campo.html:30-31` — consulta protegida com `as posto_url` e `href` condicional.
+- `app/core/tests/test_gestao_campo.py:183-184` — cenário com rota ausente, conferindo HTTP 200, nome do posto e ausência de endereço e link.
+
+### Contagem conferida
+
+| Arquivo | Entram | Saem |
+|---|---:|---:|
+| `app/templates/core/gestao_campo.html:30` | 2 | 1 |
+| `app/core/tests/test_gestao_campo.py:158` | 3 | 3 |
+
+Maior linha nova do teste com 159 colunas. [nao verificado]
+
+### Asserções juntadas
+
+Antes (`test_gestao_campo.py:158-160` na base)
+
+```python
+self.assertNotContains(resposta, 'SUPERVISÃO')
+self.assertNotContains(resposta, 'SUPERVISAO')
+self.assertNotContains(resposta, URL)
+```
+
+Depois (`test_gestao_campo.py:158`)
+
+```python
+for texto in ('SUPERVISÃO', 'SUPERVISAO', URL): self.assertNotContains(resposta, texto)
+```
+
+As três conferências foram preservadas.
+
+### RED R1
+
+**Mutante:** restaurar o `href` com a tag `url` direta da base. Falha esperada por `NoReverseMatch` em `test_gestao_campo.py:184`.
+
+Execução do RED, mutante e suíte reservada à sessão, conforme D-4. [nao verificado] [nao verificado]
+
+## 29/12 11:51 · sessao a4a90ca4e835 · GESTAO-DE-CAMPO-CELULAR · construtor · origem=Code
+
+Cura entregue na cópia. O botão Postos só é renderizado quando sua rota existe (`app/templates/core/gestao_campo.html:8`).
+
+### Teto
+
+`git diff --numstat` sobre a base informada:
+
+| Arquivo | Entram | Saem | Saldo |
+|---|---:|---:|---:|
+| `gestao_campo.html` | 1 | 1 | 0 |
+| `test_gestao_campo.py` | 10 | 10 | 0 |
+
+Teto respeitado. A maior linha nova de teste tem 156 colunas (`app/core/tests/test_gestao_campo.py:656`).
+
+### Asserções juntadas
+
+Todas em `app/core/tests/test_gestao_campo.py`, preservando argumentos e ordem.
+
+| Antes (base) | Depois (cópia) | Conferências preservadas |
+|---|---|---|
+| 573 e 574 | 573 | Igualdade e diferença das páginas |
+| 579 e 580 | 578 | Ausência e presença de Plantão |
+| 588 e 589 | 591 | Descobertos nulos e mensagem de falha |
+| 652 e 653 | 654 | Casos iguais e teto de consultas |
+| 655 e 656 | 656 | Quantidade de descobertos e texto exibido |
+
+### RED R3
+
+O teste simula a rota ausente e exige HTTP 200 sem o botão Postos nas duas páginas (`app/core/tests/test_gestao_campo.py:580-583`).
+
+**Mutante:** restaurar a resolução direta da URL na linha 8 do template. Falha esperada: `NoReverseMatch`.
+
+Execução do RED, mutante e suíte reservada à sessão, conforme D-4. Resultado [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/templates/core/gestao_campo.html:8, testemunha=app/core/urls.py:31, RED=R3, quem-mais-le=0, juizes novos=0, padrao=Single Source of Truth.
+
+## 29/12 11:50 · sessao 318788304390 · ESCOPO-POR-BASE · construtor · origem=Code
+
+**Entregue na cópia.** A conta comum é bloqueada no banco e sua recuperação pela sessão deve retornar `None`. (`app/colaboradores/tests/test_contas_setores_catalogo.py:468-469`)
+
+### Teto conferido
+
+```text
+3  3  app/colaboradores/tests/test_contas_setores_catalogo.py
+```
+
+- Produto: zero linhas alteradas.
+- Teste: saldo zero, maior linha nova com 144 colunas. [nao verificado]
+- `git diff --check` passou. [nao verificado]
+
+### Compactação
+
+Antes, três asserções separadas. Depois, uma comparação conjunta preservando as três contagens. (`app/colaboradores/tests/test_contas_setores_catalogo.py:431`)
+
+| Conferência | Antes | Depois |
+|---|---:|---:|
+| SetorAcesso | 5 | 5 |
+| ModuloAcesso | 14 | 14 |
+| ConcessaoModulo | 70 | 70 |
+
+### RED R1
+
+Mutante `x_1` substitui a guarda por `return user` em `app/core/signals.py:96`. A asserção nova deve falhar ao receber a conta bloqueada.
+
+Execução da suíte e do mutante [nao verificado], conforme D-3. [nao verificado]
 
 ## 29/12 11:49 · sessao b393cba13181 · ESCOPO-POR-BASE · verificador · origem=Code
 
@@ -534,51 +641,4 @@ RESUMO: bloqueia 1 | fila 4 | commit 838189e3787ec8d42b76cfa2e8eedbf967cc5a61 | 
 
 Reprodução executada, ocorrência em produção, prova r_6c e identidade Git da cópia [nao verificado].
 
-## 29/12 10:09 · sessao 549dffcd8366 · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: achado | bloqueia 2 | fila 1 | onde: bin/sombra_regras_pessoais.py
-
-1. **Inventário completo.** Conferi as seis migrations. Os 11 campos que casam com o padrão estão cobertos. Colaboradores 0060 e core 0019 acrescentam zero correspondências. (`bin/sombra_regras_pessoais.py:68,100,117-118,176-179,225-226,247-251`; coincide com x_2).
-2. `grafia` e `recibo_previa` escapam do padrão, mas estão inventariados. `ContaEquipe.codigo` guarda login gerado por setor e número. (`bin/sombra_regras_pessoais.py:100,172`; `app/colaboradores/services/contas_setores.py:115,311-313`).
-3. `nome_externo` respeita a restrição de titular. A máscara preserva nulos e vazios. O gatilho da ligação só dispara em `usuario_id`. (`bin/sombra_mascara_pessoal.py:22-26`; `app/colaboradores/migrations/0061_contas_e_setores.py:146,277-280`).
-4. **Bloqueio 1.** `nome_normalizado` e `grafia` podem conservar nomes pessoais usados como login. O hash de 40 bits também admite colisões entre valores distintos, capazes de violar a chave única e abortar a máscara. (`bin/sombra_regras_pessoais.py:21-33,100`; `app/colaboradores/migrations/0062_nome_reservado_conta.py:17-18`).
-5. O login das contas de gestão já permanece original na sombra. (`bin/sombra_mascara.py:60-77`).
-6. **Bloqueio 2.** `motivo_correcao` e o motivo dentro de `recibo_previa` conservam nomes digitados isoladamente em minúsculas até 20 caracteres ou maiúsculas até quatro. (`bin/sombra_regras_pessoais.py:21-42`; `app/folha/services/rescisao_veredito.py:101-109`).
-7. **Selo.** Tabelas vazias passam. Tabelas preenchidas também podem passar com esses nomes crus, pois o selo aceita `MANTER`. Resultado real em banco [nao verificado]. (`bin/sombra_selo_pessoal.py:74-97`).
-8. **Fila 1.** Mascarar o TXT inteiro destrói o formato e provoca `IndexError` no acervo quando houver duas ou mais linhas. (`app/folha/views_rescisao.py:165-168`).
-9. A máscara do recibo também altera as comparações de conteúdo e repetição da emissão. Impacto no ensaio diário [nao verificado]. (`app/folha/services/rescisao_emissao.py:27-31,91`; `app/folha/services/rescisao_veredito.py:153-155`).
-10. Nenhum nome pessoal semeado nas colunas isentas. Os valores são catálogos, chaves e datas. (`app/colaboradores/migrations/0061_contas_e_setores.py:6-44`; `app/core/migrations/0019_troca_obrigatoria_da_conta.py:35-38`).
-
-## 29/12 10:08 · sessao 6bf2da84b024 · TXT-RESCISAO-DOMINIO · construtor · origem=Code
-
-Remissão acrescentada ao DINHEIRO item 3, conforme o corte registrado em `app/docs/CORTES.md:2285`.
-
-- **Diff:** 5 linhas novas, zero apagadas. Único arquivo alterado: `.claude/skills/dinheiro-e-exportacao/SKILL.md:51`.
-- **R1:** contagem antes = 0, depois = 1.
-- **Mutante:** remover as cinco linhas acrescentadas restaura a contagem 0.
-- **Suíte:** [nao verificado], conforme solicitado. [nao verificado]
-
-Diff entregue na cópia.
-
-## 29/12 09:14 · sessao 4e2fe6300d7f · ESCOPO-POR-BASE · leitura · origem=Code
-
-RESUMO: mesma classe sim | decisao: volta | bloqueia 1 | fila 3 | onde: app/core/middleware.py:11
-
-1. **Mesma classe.** x_2 diz “Conta Campo com sessão anterior consegue entrar no site”. x_3 diz “A sessão pode renascer entre a migration e a recarga”. Ambos tratam da aceitação de sessão de conta Campo.
-
-2. **Impacto.** Hoje, 0 contas e 0 colaboradores. No instante do pouso, também 0, pois nenhuma conta Campo nasce automaticamente. Após criações manuais, quantidade [nao verificado]. Zero minutos de folha e nenhuma competência afetada (x_5_fatos.txt:1,6; x_1_corte.txt:3,8; CLAUDE.md:250-269). [nao verificado]
-
-3. **Produtor.** A sequência literal de x_3 exige:
-   - Criar Campo, ato permitido após o pouso (app/colaboradores/services/contas_setores.py:315-330).
-   - Desfazer a migration manualmente, sem porta de tela ou cron (x_5_fatos.txt:4-5).
-   - Voltar o código, habilitar a conta, dar senha, entrar e emitir token, usando as portas antigas (x_4; app/core/admin.py:163-229).
-   - Reaplicar a migration e consumir o token antes da recarga, em 120 segundos (bin/deploy.sh:294-305; app/core/models.py:398).
-   - Há, porém, outra possibilidade: a volta normal conserva a migration aplicada. O código anterior pode habilitar uma Campo já criada, e a volta ao código novo pode conservar sua sessão sem repetir o UPDATE. Reprodução [nao verificado] (x_5_fatos.txt:4; x_4; app/colaboradores/migrations/0064_conta_campo.py:98-105).
-
-4. **DECIDIDO PELA LEI CLAUDE.md:169-171: volta | contestável.** A reversão manual isoladamente iria para a fila. A possibilidade pela volta normal impede demonstrar ausência de produtor. Cabe no teto, com 27 linhas de produto disponíveis e uma volta (x_5_fatos.txt:3).
-   - Cura proposta em até 10 linhas: na recuperação do usuário da sessão pelo backend Django, aplicar `exclude(conta_de_campo(filtro=True))` à consulta já existente e encaminhar as sessões do backend antigo ao mesmo leitor. Preserva uma única consulta e recusa qualquer sessão Campo (app/colaboradores/mixins.py:340-345; app/config/settings/base.py:60-61). Implementação e prova [nao verificado].
-   - A guarda atual lê a marca de troca obrigatória e libera `/hora/`. A marca é gravada na entrada pelo signal. Acrescentar apenas outra marca deixaria descobertas sessões nascidas pelo código anterior (app/core/middleware.py:11-15; app/core/signals.py:75-88).
-
-5. **Segundo item da fila.** Mesma dúvida sobre a reversão normal. O UPDATE conserva os privilégios apontados, e o desligamento preserva superusuários. Mantenho o saneamento na fila, conforme os bloqueios expressos no corte. (app/colaboradores/migrations/0064_conta_campo.py:100-104; app/core/credenciais.py:422-435; x_1_corte.txt:14).
-
-_8392 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8395 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
