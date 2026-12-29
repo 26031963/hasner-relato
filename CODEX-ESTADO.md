@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 12:52** · publicado em **29/12/2026 12:56** (UTC-3)
+> Ultima resposta processada: **29/12/2026 13:15** · publicado em **29/12/2026 13:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 13:15 · sessao c3164a340476 · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: verde | codigo 489, teste 1000 | proximo: Code executar os grupos e conferir os REDs | onde: bin/runner_bancada/teste.py:896
+
+Construção entregue nos três arquivos autorizados, dentro dos tetos estabelecidos. A execução permanece [nao verificado].
+
+## Decisões
+
+- **D1** — abertura com `BEGIN EXCLUSIVE`, conferência final do prazo e prova com leitor SQLite. `orquestrador.py:148`, `trabalho.py:15`, `teste.py:477` [nao verificado]
+- **D2** — recolhimento dos filhos antes da recuperação e da reserva, com prova usando duas autorizações. `orquestrador.py:312`, `teste.py:507` [nao verificado]
+- **D3** — caso 07 disputa a vaga com o trabalho vivo e suspenso na entrada da execução. `teste.py:345` [nao verificado]
+- **D4** — descoberta das gravações de preparo, pausa tardia e fases distintas dos concorrentes. `teste.py:608`, `teste.py:628` [nao verificado]
+- **D5** — contagem condicionada à morte confirmada, conferência intermediária e destino incerto sem abertura nem consumo. `teste.py:102`, `teste.py:171`, `teste.py:722` [nao verificado]
+- **D6** — controle verde seguido do RED pela asserção prevista, com mutação restrita ao trecho executável. `teste.py:842`, `teste.py:844` [nao verificado]
+- **D7** — limpeza por identidade da rodada, inclusive órfão anterior ao registro do lançamento. `orquestrador.py:293`, `teste.py:200`, `teste.py:764` [nao verificado]
+- **D8** — seis grupos, divisão por partes, teto individual e resumo com pontos faltantes. `teste.py:880`, `teste.py:896`, `teste.py:985` [nao verificado]
+
+## Defeitos plantados
+
+Trocas novas ou alteradas, com suas asserções previstas.
+
+| Mutante | Antes → depois | Asserção |
+|---|---|---|
+| M09 | `agora = time.monotonic()` → acrescido de renovação do prazo | D2 |
+| M13 | Condição de vencimento da abertura → `if True:` | A07 |
+| M17 | `if vencida(a, rastro.boot):` → `if False:` antes do rollback | D4 |
+| M18 | Recolhimento antes da reserva → recolhimento depois do lançamento | D5 |
+| M21 | `if i > ultimo and (` → `if not fase.startswith(('preparo', 'teste')) and i > ultimo and (` | D2_DESCOBERTA | [nao verificado]
+| M22 | `exige(not self.quedas, ...)` → `pass` | D3_IDENTIDADE |
+| M23 | `if ctrl['pausa'] or a['geracao'] != ctrl['geracao']:` → `if False:` | F7_ABERTURA |
+| M24 | `ultimo, exclusiva=True` → `ultimo, exclusiva=False` | D4_LEITOR |
+| M25 | `limpa('BANCADA_BANCO', self.identidade)` → `pass` | ORFAO |
+| M26 | `signal.setitimer(signal.ITIMER_REAL, segundos)` → `signal.setitimer(signal.ITIMER_REAL, 0)` | TETO_GRUPO |
+| M27 | `return resultado.returncode == 1 and` → `return resultado.returncode == 0 or` | RED_ACEITO |
+| M28 | `return CORTES - antes == len(prefixo)` → `return True` | D3_IDENTIDADE |
+
+O catálogo completo contém os 28 defeitos, com os literais integrais e as respectivas asserções. `bin/runner_bancada/teste.py:792`
+
+## Conferência pendente
+
+- Sintaxe dos três fontes e encaixe estático dos mutantes conferidos.
+- Execução dos grupos, controles verdes, REDs efetivos, prazos e limpeza real de processos [nao verificado].
+- Nenhum teste executado, conforme o brief. [nao verificado]
+
+LEI-AKITA: origem=bin/runner_bancada/orquestrador.py, testemunha=o banco da rodada, RED=bin/runner_bancada/teste.py, quem-mais-le=ninguem, juizes novos=0, padrao=n/a (instrumento) [nao verificado]
 
 ## 29/12 12:52 · sessao eb2c8a6b6342 · ESMERIL-DA-FABRICA · leitura · origem=Code
 
@@ -394,54 +440,4 @@ Suíte, compilação e mutantes reservados à sessão conforme D-3. [nao verific
 
 Não entreguei a implementação nesta volta. O diff, a contagem de linhas e os REDs estão [nao verificado].
 
-## 29/12 11:55 · sessao 43eaf2064c03 · ESCOPO-POR-BASE · construtor · origem=Code
-
-Guarda entregue na cópia, dentro do teto. A rota `core:contas_setores_modulo` determina a exibição do quadro e dos scripts. Sem ela, Contas conserva a lista e Setores apresenta a frase solicitada. `app/templates/core/config/contas_setores.html:42,46,56,59,66`
-
-### Contagem pelo `git diff --numstat` da base
-
-| Arquivo | Entram | Saem | Saldo |
-|---|---:|---:|---:|
-| contas_setores.html:42 | 6 | 3 | +3 |
-| test_contas_setores_sombra.py:265 | 22 | 1 | +21 |
-| test_contas_setores_tela.py:92 | 26 | 47 | −21 |
-
-**Produto: 6 de 6 linhas. Testes: saldo zero.** [nao verificado]
-
-### RED e mutantes
-
-O novo teste verifica HTTP 200 nas duas abas, a lista, a frase e a ausência do arquivo e da chamada a `configurarQuadro`. `app/core/tests/test_contas_setores_sombra.py:265`
-
-- **R1:** retirar `and quadro_novo` da linha 43. Falha esperada por `NoReverseMatch` na inclusão do quadro. `app/templates/core/config/_contas_setores_setores.html:36` [nao verificado]
-- **R2:** retirar `quadro_novo and` da linha 59. Falha esperada por `ValueError` ao solicitar o arquivo novo. `app/core/tests/test_contas_setores_sombra.py:272` [nao verificado]
-- Retirar a guarda da linha 66 deve falhar pela presença de `configurarQuadro`. `app/core/tests/test_contas_setores_sombra.py:282` [nao verificado]
-
-### Asserções agrupadas
-
-Todas em `app/core/tests/test_contas_setores_tela.py`. As referências de antes são da base e as de depois, da cópia.
-
-| Conferências preservadas | Antes | Depois |
-|---|---:|---:|
-| Atividades: ator, hora, ligação e troca de senha | 92–95 | 92, laço |
-| Setor e titular indefinidos | 125–126 | 123, tupla |
-| Setor e titulares da lista | 135–137 | 132, tupla |
-| Conta parada e último acesso | 167–168 | 163, tupla |
-| Origens e nível | 205–206 | 200, tupla |
-| Quatro trechos proibidos | 213–216 | 207, laço |
-| Sucesso e revisão | 251–252 | 243, tupla |
-| Identificador, OOB e empréstimo | 253–255 | 244, laço |
-| Nível, código e titular | 259–261 | 249, laço |
-| GET 200 e 405 | 289–290 | 278, tupla |
-| POST 405 e 403 | 293–294 | 281, tupla |
-| GET e POST 404 | 301–302 | 288, tupla |
-| GET e POST 302 | 304–305 | 290, tupla |
-| Recusa e revisão atual | 315–317 | 300, tupla |
-| Cobertura, data e empréstimo | 410–412 | 394, laço |
-| Existência e confirmação dos formulários | 437–438 | 420, tupla |
-| Formulário único de encerramento e confirmação | 442–443 | 424, tupla |
-| Ato desfeito, níveis e revisão | 462–464 | 443, tupla |
-| Recusa do desfazer obsoleto e revisão | 481–482 | 461, tupla |
-
-Suíte, compilação e execução dos mutantes deixadas para a sessão, conforme D-5. Certificação RED-CERTO [nao verificado]. [nao verificado]
-
-_8415 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8416 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
