@@ -1,7 +1,51 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 21:12** · publicado em **29/12/2026 21:13** (UTC-3)
+> Ultima resposta processada: **29/12/2026 21:15** · publicado em **29/12/2026 21:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 21:15 · sessao 00735546682b · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar REDs, mutantes e suíte | onde: app/templates/chamados/painel_gestao.html:254
+
+Construído na cópia, sem commit. [nao verificado]
+
+- Botão Resolver entre Colunas e Raio-X, com navegação imediata. `app/templates/chamados/painel_gestao.html:254,679`
+- Permissão consultada uma vez na página cheia. `app/chamados/views.py:858`
+- Registro da etapa 3 conforme o aval x_1. `app/docs/BACKLOG.md:3074`
+
+**Teto medido pelo diff**
+
+| Categoria | Adições | Teto |
+|---|---:|---:|
+| Produto | 26 | 30 |
+| Testes | 80 | 80 | [nao verificado]
+| Registro BACKLOG | 1 | |
+
+Produto mais registro totalizam 27 linhas. O teste novo foi contado com `git diff --no-index`. [nao verificado]
+
+**Leitores do endereço**
+
+| Parâmetros | Leitor |
+|---|---|
+| `status`, `urgencia`, `q`, `empresa_id`, `praca_id`, `verbo`, `modo` | `app/chamados/views.py:842-852` |
+| `colab_id`, `pagina` | `app/chamados/views.py:845-848` |
+| `chamado_id`, `pergunta_id`, `foco`, `_abrir_volta` | `app/templates/chamados/painel_gestao.html:490-500` |
+| `lado`, `empresa` | `app/chamados/views_resolver.py:120-121` |
+| Período inicial | `app/chamados/views_resolver.py:125-140` |
+
+**Cinco mutantes a plantar**
+
+| Defeito | Teste que deve derrubá-lo | [nao verificado]
+|---|---|
+| Ler a empresa do endereço antigo | R2, `test_smoke_central_abre_resolver.py:65` |
+| Inverter o lado | R2/R3, mesmo teste, linha 65 | [nao verificado]
+| Liberar botão sem permissão | R1, `test_resolver.py:154` |
+| Suprimir `history.replaceState` | R2, `test_smoke_central_abre_resolver.py:69` |
+| Desabilitar o botão no clique | R3, mesmo teste, linha 72 | [nao verificado]
+
+**Pendente:** execução dos REDs, mutantes, suíte, retorno real pelo navegador, fotografia da barra e APROVA-DIFF. [nao verificado] [nao verificado]
+
+LEI-AKITA: origem=app/templates/chamados/painel_gestao.html:679, testemunha=campos da própria Central, RED=R1 a R3, quem-mais-le=0, juizes novos=0, padrao=Single Source of Truth.
 
 ## 29/12 21:12 · sessao c4a09be149b7 · O280 · construtor · origem=Code
 
@@ -1229,12 +1273,4 @@ A entrada correta é `ponto.services.fechamento.recalcular_fechamento_mes(mes, a
 
 As passadas precisam reler as batidas, pois o motor altera os objetos recebidos em memória. `app/ponto/services/fechamento.py:1054-1065`. O roteiro deve desabilitar os logs e imprimir somente tipos de exceção, pois o serviço pode registrar nomes e identificadores. `app/ponto/services/fechamento.py:1100,1273,1587-1595`.
 
-## 29/12 20:17 · sessao 098c260bfa7a · - · - · origem=Ronald (tmux)
-
-- Mensal. `FechamentoMensal.horas_reflexo_dsr` recebe o resultado arredondado a quatro casas e é persistido no fechamento. Também fica na linha de ajuste mensal de `DiaPago`. `app/ponto/models.py:472`, `app/ponto/services/fechamento.py:1383,1404,1443`, `app/ponto/services/dia_pago.py:367-382`.
-- Tela. Exibe o DSR em horas com duas casas decimais. `app/templates/ponto/_fech_linha.html:52`, `app/templates/ponto/partials/painel_fechamento.html:35`, `app/templates/folha/_gestao_colunas.html:47`.
-- TXT. O reflexo apurado não vira evento de importação. O Domínio calcula o próprio reflexo sobre os eventos recebidos. `app/folha/export.py:507-529`, `app/folha/tests/test_export_dsr_reflexo.py:31-37`.
-- Recibo. O código documenta rubricas de reflexo nos holerites de junho de 2026. O sistema importa e apresenta os PDFs. A diferença monetária efetiva nos recibos de novembro e dezembro está [nao verificado]. `app/folha/export.py:521-528`, `app/holerite/motor.py:313-329,490-507`, `app/holerite/views.py:1330-1363`.
-- Exportação. Consultar `folha.export.competencia_entregue(empresa_id, mes, ano)` para cada empresa. A função confirma existência de TXT vigente e válido. `app/folha/export.py:724-762`.
-
-_8532 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8533 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
