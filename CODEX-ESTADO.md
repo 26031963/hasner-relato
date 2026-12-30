@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 13:54** · publicado em **30/12/2026 13:53** (UTC-3)
+> Ultima resposta processada: **30/12/2026 13:59** · publicado em **30/12/2026 14:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 13:59 · sessao 372d1d735e75 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | fila 0 | proximo: rodar suíte de medida | onde: CLAUDE.md:176 [nao verificado]
+
+1. **Bloqueio fechado por leitura.** `tranca_viva` foi injetada e importa o `ponto.models` do ambiente isolado. `app/chamados/tests/test_e4b_c4v14_memoria.py:76,108`, `app/ponto/services/fechamento.py:1855`.
+   - `Linhas` implementa `.filter()` e `.first()`. Falta `.none()`, mas o juiz descarta antecipadamente colaboradores sem empresa. `app/chamados/tests/test_e4b_classe_e_memoria.py:167,171,201`, `app/chamados/juizes.py:1174`.
+
+2. **Destaque correto por leitura.** O DOM simulado agora representa o elemento criado pelo HTML real. A atualização da lista preserva o fio. `app/folha/tests/test_os6_botao_do_dia_c6.py:237`, `app/templates/chamados/painel_gestao.html:419,499,508`.
+   - Uma nova abertura invalida legitimamente a anterior. Um POST HTMX atrasado também poderia retirar o elemento durante a espera. Essa corrida permanece [nao verificado]. `app/templates/chamados/partials/modal_fio.html:50`.
+
+3. **MAPA correto.** A redução vem da retirada do pendente sobre o aviso de não lido em `app/core/juizes.py:823`. O registro de `app/core/selo_js.py:37` é independente. Os números 105 e 34 conferem. `app/docs/MAPA.md:229,230,241`.
+
+4. Nenhum outro caso de nome novo ausente identificado. A extração de `cobrarMassa` já fornece `atualizarListaCentral`. A de `atualizar_posto` não entra no ramo Exigente. `app/chamados/tests/test_e5b_cobrar_massa.py:95,104`, `app/ponto/tests/test_cadastro_futuro_c3.py:192`, `app/colaboradores/services/estrutura.py:164`.
+
+5. O anexo x_6 altera somente dois testes e o MAPA. `app/chamados/tests/test_e4b_c4v14_memoria.py:76`, `app/folha/tests/test_os6_botao_do_dia_c6.py:237`, `app/docs/MAPA.md:103`. Comparação independente com o Git [nao verificado].
+
+Execução dos testes, regeneração do MAPA e suíte completa [nao verificado]. [nao verificado]
 
 ## 30/12 13:54 · sessao cc593498ada1 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -687,25 +705,4 @@ Maior linha nova da compensação tem 175 caracteres.
 
 RED de origem documentado no anexo x_1. Suíte, mutantes, teto de consultas e equivalência da tela após a cura [nao verificado], conforme o rito solicitado. [nao verificado]
 
-## 30/12 13:09 · sessao e420c48b31ed · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code validar x_1 | onde: app/ponto/apps.py:7
-
-- **G-1:** import e decorator removidos. Assinatura restaurada em `app/ponto/signals.py:337`.
-- **G-2:** ouvinte registrado no `ready`, com `**kwargs`, `weak=False` e `dispatch_uid`. Reavaliação agendada após o commit. `app/ponto/apps.py:7`, `app/ponto/signals.py:350`.
-- **G-3:** imports de `ponto` transferidos para as respectivas funções. `app/chamados/services/resolver_caso.py:189`, `:443`, `:534`.
-- **G-4:** filtro `obsoleto_em__isnull=True` aplicado, preservando a distância da ocorrência. `app/chamados/services/resolver_caso.py:196`, `:205`.
-- **G-5:** diff restrito aos três arquivos autorizados. Zero linhas de teste alteradas. [nao verificado]
-
-**Teto de produto:** contra `d18bbaaa19622fdb437472677d6df897f5201648`, a contagem medida por `git diff --numstat` passou de 140 para **143/145 linhas adicionadas**.
-
-**Mutantes para o Code:**
-
-- Restaurar o import de topo do sinal. `app/ponto/tests/test_juiz_unico_eventos.py:163`.
-- Retirar `**kwargs` do ouvinte. `app/ponto/apps.py:10`.
-- Recolocar os imports de `ponto` no topo da gaveta. `app/core/tests/test_contract_direcao_a16.py:112`.
-- Retirar o filtro de obsolescência. `app/ponto/tests/test_contract_alerta_vivo.py:31`.
-
-Diff pronto, sem commit e com `git diff --check` limpo. Suíte, mutantes e funcionamento em DEBUG [nao verificado]. [nao verificado]
-
-_8807 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8808 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
