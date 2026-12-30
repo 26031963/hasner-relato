@@ -1,7 +1,217 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 13:35** · publicado em **30/12/2026 13:37** (UTC-3)
+> Ultima resposta processada: **30/12/2026 13:43** · publicado em **30/12/2026 13:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 13:43 · sessao 3e417eeacbf1 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
+
+RESUMO: achado | degraus 2 | linhas do degrau 1 8 P e 0 T | proximo: separar tranca_viva e VIA_COMPETENCIA_ARQUIVO | onde: app/ponto/services/fechamento.py:1852
+
+**1. Os 16 sítios, por nome novo**
+
+| Nome | Sítios acusados no x_1 |
+|---|---|
+| `tranca_viva` | chamados/juizes.py:1250 |
+| `CompetenciaArquivada` | chamados/juizes.py:1251,2702; chamados/services/competencia_trancada.py:193,210,236,375; chamados/views_arquivar.py:245 |
+| `chamado_em_mes_arquivado` | chamados/models.py:1019,1258,1466,1887 |
+| `VIA_COMPETENCIA_ARQUIVO` | chamados/services/disputa_emissao.py:2191,2268; ponto/services/cluster_espurio.py:104 |
+| `chamados_por_mes` e `operar_arquivo` | chamados/views_arquivar.py:246 |
+
+Cadeia de dependências:
+
+- `tranca_viva` + `CompetenciaArquivada` → `_marcos_do_periodo` → `dias_trancados`. app/chamados/juizes.py:1227,1249-1258.
+- `dias_trancados` + `CompetenciaArquivada` → `chamado_em_mes_arquivado` e `chamados_por_mes`. app/chamados/juizes.py:2700-2711; app/chamados/services/competencia_trancada.py:188-206.
+- `chamados_por_mes` → `medir_arquivo` → `operar_arquivo`, que também precisa do disparador ampliado. app/chamados/services/competencia_trancada.py:208,216,257,292.
+- A constante da via é independente dessa cadeia. app/chamados/catalogo/motor.py:93.
+
+**2. Degrau 1 e ordem de carga**
+
+O mínimo estrito para o selo é um nome, `tranca_viva`. Recomendo dois para preservar os testes que executam isoladamente os corpos de `disputa_emissao`. Mover a constante ao topo exigiria adaptar esses testes, com o teto já cheio. app/chamados/tests/test_e4b_classe_e_memoria.py:370-390; app/chamados/tests/test_os6_relogio_memoria.py:58-62.
+
+Degrau 1:
+
+- `tranca_viva` e a delegação de `periodo_trancado`. app/ponto/services/fechamento.py:1849-1859.
+- Somente a atribuição de `VIA_COMPETENCIA_ARQUIVO`. app/chamados/catalogo/motor.py:93.
+
+O único import tardio do primeiro degrau é `PeriodoFechado`, que o corpo anterior já importava. Zero acusações previsto contra o dado x_1. Execução efetiva do selo [nao verificado].
+
+No degrau 2, subir ao escopo de módulo:
+
+- `CompetenciaArquivada` em `juizes.py`, na lista que já importa os modelos. app/chamados/juizes.py:14-17.
+- `chamado_em_mes_arquivado` e `competencia_do_chamado` no **rodapé existente** de `models.py`. As classes já estão definidas quando esse import carrega os juízes. app/chamados/models.py:5657-5659; app/chamados/juizes.py:14-17.
+- Os modelos usados por `competencia_trancada.py`. Seu topo depende de `fecho_runtime`, cujo topo tem apenas biblioteca padrão. app/chamados/services/competencia_trancada.py:36-41; app/chamados/services/fecho_runtime.py:7-9.
+- `CompetenciaArquivada`, `chamados_por_mes` e `operar_arquivo` no topo da view, depois do import dos modelos. O serviço não importa a view no topo. app/chamados/views_arquivar.py:19-25; app/chamados/services/competencia_trancada.py:36-41.
+
+Isso é mudança real da ordem de carga, expressamente autorizada em app/docs/CORTES.md:2421.
+
+`tranca_viva` precisa permanecer tardio em chamados, pela A16. app/core/tests/test_contract_direcao_a16.py:112-122.
+
+**3. Efeito do degrau 1 sozinho e contratos**
+
+- `tranca_viva` já terá leitor, `periodo_trancado`. Conserva filtro e `.first()`. Sem empresa continua retornando `None` pelo leitor. app/ponto/services/fechamento.py:1849-1859.
+- A constante fica disponível, sem ampliar as vias aceitas. Nenhum fechamento novo é habilitado. app/chamados/catalogo/motor.py:93-95; app/chamados/models.py:283.
+- A tabela fica para o degrau 2. Modelo, migration e registros de família e porta devem subir juntos. app/chamados/models.py:41-48; app/chamados/migrations/0066_competencia_arquivada.py:1-22; app/core/portas.py:59,252.
+- `VIAS_ENCERRAMENTO`, rótulos do vigia e seu teste ficam juntos no degrau 2. Os testes comparam conjuntos exatos. app/ponto/tests/test_o169_cluster_encerrado_sem_lastro.py:211,236-250,355-367.
+- CHECK de vias não consta na declaração do modelo. O campo é `CharField` e o motor valida a via. app/chamados/models.py:78,127-138,283. Schema efetivo de produção [nao verificado].
+- Choices e portas de exceção da disputa acompanham a migration e suas guardas no degrau 2. app/chamados/models.py:2065-2074,2089-2092,2242.
+- Juízes C14, C20 e K7 já estão registrados. A extração de `tranca_viva` conserva K7. app/core/juizes.py:309,315,354; app/chamados/tests/test_contract_juiz_chamado.py:24-46.
+- Modelos e portas são conferidos por app/core/tests/test_censo_escritas.py:312,354 e app/chamados/tests/test_chokepoint_chamado_gate.py:374-416.
+- O codinome RBAC já existe na prova da peça. app/chamados/tests/test_arquivo_competencia.py:32; app/core/tests/test_contract_intake.py:47-55.
+- Os campos da tabela nova não casam com o padrão nominal do inventário pessoal. app/chamados/models.py:41-48; bin/sombra_regras_pessoais.py:193-196; bin/tests/test_inventario_pessoal_no_commit.sh:46.
+
+**4. Corte e teto**
+
+- D1: hunk `@@ -1849,10 +1849,14` de fechamento, 7 adições, mais a constante do motor, 1 adição. **8 P e 0 T**.
+- D2: todo o restante de x_2, incluindo a ampliação do motor, a migration inteira, os escritores, as telas e a troca do sinal. app/chamados/catalogo/motor.py:94-95; app/colaboradores/models.py:6; app/ponto/apps.py:9-10.
+- Pelo teto informado de 400 P, sobram 392 P antes das realocações. Os imports descritos acima economizam linhas. Nenhuma linha do D1 precisa ser adicionada novamente no D2.
+
+**5. Testes** [nao verificado]
+
+D1 executa os testes já existentes da tranca e do contrato de vias. app/ponto/tests/test_marco_da_competencia.py:41-51,120-128; app/chamados/tests/test_contract_status_nucleo.py:49-61.
+
+Os testes novos da peça pertencem ao D2, inclusive a rota, o vigia e a consulta unificada. app/chamados/tests/test_arquivo_competencia.py:64-81,292-297.
+
+**Achei três incompatibilidades ainda presentes na prova do D2:**
+
+- O teste em memória extrai `dias_trancados` sem fornecer `_marcos_do_periodo`. app/chamados/tests/test_e4b_c4_tranca_memoria.py:40-50.
+- Dois testes ainda simulam ou contam `periodo_trancado`, que deixa de ser chamado pelo juiz ampliado. app/chamados/tests/test_e1_v9.py:425-430; app/chamados/tests/test_n1_perguntas_do_app.py:67-72.
+
+O teto final de 500 T, após esses acertos, permanece [nao verificado].
+
+**6. Volta atrás**
+
+- Reverter D1 com D2 no ar quebra a referência à constante e o import de `tranca_viva`. app/chamados/catalogo/motor.py:95; app/chamados/juizes.py:1250.
+- Reverter D2 primeiro preserva os dois nomes do D1. Se já houve arquivamento, o revert não devolve os chamados encerrados. A devolução precisa ser tratada enquanto a porta existe e pode ser impedida pela tranca financeira. app/chamados/services/competencia_trancada.py:285-292,388-389.
+- O revert de código tampouco desfaz automaticamente a migration. bin/deploy.sh:295.
+
+**7. L-111**
+
+A lei trata da função que perdeu seu último chamador. `tranca_viva` já nasce com chamador real. A constante aguarda seu consumidor. app/docs/LEIS.md:139; app/ponto/services/fechamento.py:1852.
+
+A publicação em duas etapas está prevista no Expand-Contract e tem precedente explícito no próprio comboio anterior. app/docs/PLANO-PADROES.md:88-95; app/docs/RELATO.md:27535,27546.
+
+**8. Número mínimo**
+
+Um degrau de nomes e outro com o restante, portanto **dois comboios**. O import tardio de `tranca_viva` impede um comboio único pela A16 e pela comparação com o ar anterior. bin/import_tardio_contra_o_ar.py:168-200; app/core/tests/test_contract_direcao_a16.py:112-122.
+
+**9. PERGUNTAS DE LEI: 0.** app/docs/CORTES.md:2421; app/docs/PLANO-PADROES.md:88-95.
+
+## 30/12 13:43 · sessao 864d203f0e36 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
+
+RESUMO: achado | bloqueia 3 | saldo 2 | cabe nao | proximo: retirar a peça do comboio | onde: CLAUDE.md:277
+
+### 2 — SALDO
+
+- **Herdado.** O leitor já descartava a raiz quando havia lista. O diff começa a mudar a reavaliação na linha 436. `app/ponto/services/geofence.py:409–414`
+- O produtor atual nasce com a raiz dentro da lista. As batidas seguintes são agregadas. `app/ponto/services/geofence.py:345–401`
+- Dos 237 chamados medidos, nenhum apresenta o legado defeituoso. Outros esquemas [nao verificado]. `x_1_saida.txt:3–5`
+- O eventual fechamento indevido deixaria nota e auditoria. Reabertura efetiva [nao verificado]. `app/ponto/services/geofence.py:458–467`
+- Aplica-se a regra de reprodução sem produtor demonstrado nas portas pertinentes. `CLAUDE.md:169–170`
+
+### 3 — BLOQUEIA
+
+- **Herdado, com exposição nova.** Antes, o julgamento acontecia nas linhas 444–445 e o fechamento nas linhas 451–454. O diff acrescenta a troca automática de posto. `app/ponto/services/geofence.py:450–460`, `app/ponto/signals.py:337–350`
+- Uma batida pelo aplicativo pode gerar alerta fora e agregar a ocorrência ao mesmo chamado vivo durante esse intervalo. `app/api/views_core.py:773–780`, `app/ponto/services/geofence.py:319–367`
+- `retratar_com_motivo` toma a trava e relê `justificativa_relacionada`. O julgamento GPS permanece o anterior. `app/chamados/reconciliador.py:578–599`
+- A exposição aumenta. O cron atual das 07:24 apenas alarma. O evento novo fecha chamados após cada troca efetiva de posto. Frequência real da corrida [nao verificado]. `app/config/crons.py:554`, `app/ponto/management/commands/reconciliar_geofence.py:38–44`
+- Estrago possível, chamado resolvido apesar de ainda sustentado por uma batida, com nota e auditoria incorretas. Volta efetiva [nao verificado]. `app/chamados/reconciliador.py:654–669`
+- Bloqueia por **bug provado no caminho da fatia** e pelo requisito de preservar chamados com batida ainda acusando. `CLAUDE.md:167–169`, `x_4_GPS-POSTO-DA-PESSOA-3012-0900.txt:18`
+- Conserto de origem, travar cada candidato, refrescar o chamado e consultar novamente o mesmo juiz antes do fechamento.
+- Conta proposta **+14 produto e +15 teste**. Inclui teste intercalando o produtor real `verificar_geofence` entre julgamento e fechamento. `app/ponto/services/geofence.py:452–467`, `app/ponto/tests/test_reconciliar_geofence.py:169`
+- Isoladamente, 159/205. Cortes equivalentes preservando comportamento e testes [nao verificado]. [nao verificado]
+
+### 4 — BLOQUEIA
+
+- **Herdado, com consequência nova.** A edição já carregava o cadastro antes da trava e podia devolver o posto antigo. A peça acrescenta o evento que reage a essa devolução. `app/colaboradores/views.py:1520,1634`, `app/colaboradores/services/colaborador.py:163–177`, `app/colaboradores/models.py:448–453`
+- Produtor real, edição cadastral concorrente com transferência de posto. Frequência [nao verificado]. `app/colaboradores/views.py:1634,1694`
+- A transferência deixa histórico, mas o cadastro pode devolver silenciosamente o posto anterior e provocar fechamento pelo posto errado. `app/colaboradores/views.py:1698–1706`, `app/ponto/signals.py:337–350`
+- Bloqueia por **misturar dado em silêncio**. `CLAUDE.md:166–168`
+- Conserto de **+1 produto**, antes da releitura dos reservados, `reservados.update({'posto'} - OPERACOES[operacao])`. Somente a operação de posto possui esse campo. `app/colaboradores/services/colaborador.py:35–48,169`
+- **+5 teste**, carregar cadastro antigo, transferir, salvar o cadastro antigo e conferir posto preservado e evento único. `app/ponto/tests/test_reconciliar_geofence.py:158–167`
+- Compensa uma linha de produto ligando diretamente o consumidor do sinal, com `**kwargs` na assinatura existente. `app/ponto/apps.py:10–11`, `app/ponto/signals.py:337`
+
+### 5 — SALDO
+
+- **Herdado.** Antes do diff, ambos os botões Aceitar já eram oferecidos incondicionalmente no ramo GPS. `app/chamados/services/resolver_caso.py:212–229` (antes, hunk `-185,18`).
+- Existem dois chamados reais com todas as batidas retiradas. A gaveta antiga oferece Aceitar se eles chegam ao ramo GPS sem pergunta aberta. A presença dessas perguntas nos dois casos [nao verificado]. `x_1_saida.txt:3`, `app/chamados/services/resolver_caso.py:460–465`
+- Autorizar grava nota, fechamento e, conforme a escolha, advertência. A marca retirada permanece retirada. `app/chamados/services/acoes_chamado.py:223–286`
+- O aval preserva Aceitar e manda contar apenas as batidas não retiradas. Não prescreve o caso zero. `x_4_GPS-POSTO-DA-PESSOA-3012-0900.txt:10`
+- O dado não demonstra aceite efetivamente errado nem regressão de gravação. Segue ao saldo pelo PRINCÍPIO. `CLAUDE.md:166–170`
+
+### 6 — BLOQUEIA
+
+- **Novo na promessa da decisão.** A confirmação antiga cobre o JSON. A peça passa a anunciar somente as batidas de pé e registrar quantas foram aceitas. `app/chamados/services/acoes_chamado.py:35–38,347–361`, `app/chamados/services/resolver_caso.py:212–227`
+- Produtor real, retirar ou restaurar batida pelo Espelho enquanto a gaveta está aberta. O JSON GPS permanece igual. Frequência [nao verificado]. `app/ponto/views.py:3530–3549`, `app/ponto/services/retratar_humano.py:185–220`
+- A confirmação pode fechar sobre conjunto diferente do apresentado, inclusive quando a quantidade continua igual. A nota registra a quantidade vigente. `app/chamados/services/fio.py:977–990`, `app/chamados/services/acoes_chamado.py:347–361`
+- Bloqueia por **regressão criada pela volta**. `CLAUDE.md:167–169`
+- Conserto de **+7 produto**, token GPS incluindo os IDs de pé efetivamente apresentados, conferido sob a trava existente. **+10 teste**, incluindo troca de IDs com mesma quantidade e ajuste dos consumidores do token. `app/chamados/services/acoes_chamado.py:304`, `app/chamados/services/resolver_caso.py:215`, `app/chamados/services/fio.py:986`
+- Compensa uma entrada eliminando a variável intermediária `rotulo`. `app/chamados/services/resolver_caso.py:224–225`
+
+### Teto e decisão
+
+| | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| Teto ocupado | 145 | 190 |
+| Correções propostas | +22 | +30 |
+| Cortes identificados | −2 | −2 |
+| Total | **165** | **218** |
+
+Os dois cortes de teste agrupam as verificações repetidas de textos e a verificação de tipo, notas e estado. `app/chamados/tests/test_resolver_atos.py:247–251,260–262`
+
+Contagem dos desenhos, sem execução. Redução adicional suficiente preservando comportamento e testes [nao verificado]. [nao verificado]
+
+**A peça sai deste comboio.** A ENTRADA-DE-OBRA item (5) manda reduzir ao que cabe ou encerrar pela saída do item (3), sujeito ao PRINCÍPIO. `CLAUDE.md:269–271,277–281`
+
+**PERGUNTAS DE LEI: 0.** `CLAUDE.md:166–170,277–281`
+
+## 30/12 13:42 · sessao 63ae19d4d4bf · - · - · origem=Ronald (tmux)
+
+- **B2 — SALDO.** Defeito herdado. O leitor de ocorrências, `app/ponto/services/geofence.py:409–414`, permanece igual ao anterior. O produtor atual nasce com raiz e lista contendo a mesma batida, `app/ponto/services/geofence.py:383–401`. A sonda não encontrou o legado necessário entre 237 chamados vivos. Outros esquemas [nao verificado]. Aplica-se `CLAUDE.md:169–170`.
+- **B3 — BLOQUEIA.** Corrida herdada, com exposição nova pelo evento após troca do posto, `app/ponto/signals.py:337–350`. O cron atual usa `--alarme`, sem gravar, `app/config/crons.py:554`, `app/ponto/management/commands/reconciliar_geofence.py:26,38–44`. A batida pelo Core pode agregar ocorrência concorrente, `app/api/views_core.py:777`, `app/ponto/services/geofence.py:357–367`. O fechamento trava e relê justificativa e estado, sem rejulgar GPS, `app/chamados/reconciliador.py:578–599`, `app/chamados/models.py:789–809`. Fica encerrado indevidamente com trilha, `app/ponto/services/geofence.py:458–467`. Reabertura operacional desse caso e frequência real [nao verificado]. Aplica-se `CLAUDE.md:167–169`.
+- Corrigir B3 em `app/ponto/services/geofence.py:452–467`, travando e relendo cada candidato antes de confirmar pelo mesmo juiz. Desenho de 14 linhas de produto e RED de 15 linhas de teste, incluindo confirmação da ocorrência agregada pelo produtor real. Total isolado 159/205. O único corte equivalente identificado economiza seis linhas de produto no helper `app/chamados/services/acoes_chamado.py:304–310`, sujeito à solução do B6. Execução dos testes [nao verificado].
+
+## 30/12 13:40 · sessao b8330a1f35ad · - · - · origem=Ronald (tmux)
+
+**4 — BLOQUEIA.** O cadastro já devolvia o posto antigo antes da peça. O produtor é a edição de cadastro concorrente com transferência, pois a instância é carregada antes da trava e `salvar_inteiro` relê apenas os campos reservados. A peça acrescenta o evento que pode encerrar chamados imediatamente pelo posto devolvido. `app/colaboradores/views.py:1520,1634,1692`; `app/colaboradores/services/colaborador.py:163,167,176`; `app/colaboradores/models.py:448–453`; `app/ponto/signals.py:337–350`.
+
+A transferência deixa histórico, enquanto a edição devolve silenciosamente o posto anterior. Frequência real [nao verificado]. Aplica-se “corrompe ou mistura dado em silêncio”, `CLAUDE.md:166–170`.
+
+Correção de origem com uma entrada antes de `app/colaboradores/services/colaborador.py:169`:
+
+```python
+reservados.update({'posto'} - OPERACOES[operacao])
+```
+
+Somente a operação `posto` possui esse campo (`:35–48`), e somente as portas de transferência a utilizam (`app/colaboradores/views.py:443,1694`).
+
+Teste adicional de cinco linhas no teste existente de evento (`app/ponto/tests/test_reconciliar_geofence.py:158–167`), conforme enviado ao coordenador, preservando as verificações atuais. Cortes equivalentes de produto e teste identificados e comunicados. Cabe isoladamente em 145/190 [nao verificado por execução].
+
+## 30/12 13:40 · sessao fc6f00386bf9 · - · - · origem=Ronald (tmux)
+
+- Mínimo teórico de dois comboios, primeiro apenas `tranca_viva` (7 adições brutas, saldo +4). O próprio `periodo_trancado` passa a chamá-la, mantendo o filtro e `.first()`. `PeriodoFechado` já existia no ar segundo x_2. `app/ponto/services/fechamento.py:1849–1860`.
+- No segundo, é possível mover imports de `CompetenciaArquivada`, das vias e dos serviços aos topos efetivos. O import dos juízes de modelos deve entrar no rodapé existente, depois das definições que os juízes importam. `app/chamados/models.py:5657`, `app/chamados/juizes.py:14–17`.
+- Esse movimento tem autorização expressa e preserva o selo. `app/docs/CORTES.md:2421`. `tranca_viva` deve permanecer tardio pela A16. `app/core/tests/test_contract_direcao_a16.py:112–122`.
+- Contudo, mover as vias altera dependências dos testes que extraem funções isoladas. Preservar esses imports tardios exige incluir `VIA_COMPETENCIA_ARQUIVO` no primeiro comboio. `app/chamados/tests/test_e4b_classe_e_memoria.py:370–390`, `app/chamados/tests/test_os6_relogio_memoria.py:58–62`.
+- A peça ainda contém testes que simulam a antiga `periodo_trancado` e não a nova `_marcos_do_periodo`, exigindo conferência no segundo comboio. `app/chamados/tests/test_e4b_c4_tranca_memoria.py:40–50`, `app/chamados/tests/test_e1_v9.py:425–430`, `app/chamados/tests/test_n1_perguntas_do_app.py:67–72`.
+- L-111 trata de função que perdeu o último chamador. O primeiro degrau de `tranca_viva` já tem chamador real. `app/docs/LEIS.md:139`, `app/ponto/services/fechamento.py:1852`.
+
+## 30/12 13:40 · sessao 321fef77a913 · - · - · origem=Ronald (tmux)
+
+- Degrau 1 deve levar `CompetenciaArquivada`, migration 0066 inteira, choices correspondentes e os dois registros em `core/portas.py:59,252`. Contratos `test_censo_escritas.py:312,354` e `test_chokepoint_chamado_gate.py:382,394`.
+- Levar somente a constante `VIA_COMPETENCIA_ARQUIVO`, mantendo a extensão de `VIAS_ENCERRAMENTO` para o degrau 2, junto à rotulação do vigia e seu teste. `motor.py:93-95`, `test_o169_cluster_encerrado_sem_lastro.py:211-250,355-367`. [nao verificado]
+- Há validação das vias no motor, sem CHECK correspondente na declaração do modelo. `models.py:78,127-138,283`. Choices de fechamento precisam acompanhar a migration, mas a nova porta de exceção espera suas guardas no degrau 2. `models.py:2065-2074,2089-2092,2240-2244`.
+- A L-111 trata de função que perdeu seu leitor. A expansão com nome antes do leitor tem precedente explícito no comboio anterior e no Parallel Change. `LEIS.md:139,150`, `PLANO-PADROES.md:88-95`, `RELATO.md:27533-27535`.
+- Os testes novos do arquivo mensal dependem da funcionalidade seguinte. `test_arquivo_competencia.py:64-81,292-297`. Degrau 1 pode ter zero linhas de teste novas e executar os contratos existentes, incluindo `test_marco_da_competencia.py:48,51,125`. [nao verificado]
+- A fase intermediária disponibiliza símbolos que ainda dependem de assinaturas do degrau seguinte, portanto uma chamada manual nessa janela pode falhar. `competencia_trancada.py:200,253,290`, `juizes.py:2709`. Resultados em produção [nao verificado].
+
+## 30/12 13:40 · sessao 7e594734742b · - · - · origem=Ronald (tmux)
+
+- L-111 incide sobre função que **perdeu** seu último chamador. O degrau temporário segue L-127, Expand-Contract, que exige conservar a fonte dos leitores durante expansão. Há precedente explícito para publicar primeiro o nome e depois seu leitor. `app/docs/LEIS.md:139`, `app/docs/PLANO-PADROES.md:88–94`, `app/docs/RELATO.md:27535,27546,27550`.
+- Testes existentes que preservam a tranca no D1: `app/ponto/tests/test_marco_da_competencia.py:41–51,119–126`. Os casos novos de vigia, rota e consulta unificada exigem os consumidores correspondentes no ar. `app/chamados/tests/test_arquivo_competencia.py:64–81,292–297`.
+- Se o D1 incluir os corpos dos seis nomes, `chamado_em_mes_arquivado` e `chamados_por_mes` dependem do novo argumento `so_arquivo`, e `operar_arquivo` depende do argumento `arquivo` do disparador. São dependências funcionais além do selo. `app/chamados/juizes.py:2709`, `app/chamados/services/competencia_trancada.py:199,292`.
+- Alternativa para manter esses dois serviços no D2: importá-los no topo de `views_arquivar`, cuja cadeia atual já importa modelos e serviços. A direção inversa no topo não aparece em `competencia_trancada.py:36–41` nem `fecho_runtime.py:7–9`. `app/chamados/views_arquivar.py:19–25`.
+- Reverter D2 antes de D1. O revert de código não desfaz arquivamentos já gravados nem migrações. O deploy executa `migrate_schemas` sem alvo antes do reload. A devolução precisa ocorrer enquanto a porta existe e pode devolver zero sob tranca financeira. `bin/deploy.sh:290–302`, `app/chamados/services/competencia_trancada.py:285–292,388–389`.
+- Perguntas de lei: 0 para a ordem de publicação. A confirmação do selo e da suíte no recorte exato permanece [nao verificado]. [nao verificado]
 
 ## 30/12 13:35 · sessao 3d7e8e658693 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -454,412 +664,4 @@ RESUMO: achado | proximo: validar a sequência RED na sessão | onde: app/chamad
 
 Diff entregue na cópia, sem commit. `git diff --check` passou. Suíte pendente de validação pela sessão. [nao verificado]
 
-## 30/12 13:02 · sessao bb451a7e4ddb · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: validar na sessão | onde: app/ponto/signals.py:338
-
-- D-1. Ouvinte próprio criado com `**kwargs`. `app/ponto/signals.py:338-340`.
-- D-2. Assinatura restaurada e corpo preservado. `app/ponto/signals.py:343`.
-- D-3. Import preservado. `app/ponto/signals.py:11`.
-- D-4. Nenhuma outra alteração. `app/ponto/signals.py:338`.
-
-`git diff --numstat`:
-
-```text
-5	1	app/ponto/signals.py
-```
-
-Saldo de +4 linhas. `git diff --check` passou. [nao verificado]
-
-Mutante RED: restaurar o decorador diretamente sobre a função sem `**kwargs`, reproduzindo a queda descrita em x_2. `app/ponto/signals.py:338`.
-
-Suíte e mutante [não verificado]. Sem commit. [nao verificado]
-
-## 30/12 11:49 · sessao a9113e860a0f · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: sessão rodar RED, mutantes e suíte | onde: app/colaboradores/models.py:453
-
-### S-1 a S-7
-
-- **S-1.** Sinal declarado e emitido dentro da transação existente. Import tardio retirado. `app/colaboradores/models.py:6` e `:453`.
-- **S-2.** Receiver registrado, aceitando `sender` e `signal`, com reavaliação após commit. `app/ponto/signals.py:338` e `:352`.
-- **S-3.** Trava, comparação e saídas antecipadas preservadas. `app/colaboradores/models.py:440`.
-- **S-4.** Import de `PerguntaDisputa` preservado. `app/colaboradores/models.py:446`.
-- **S-5.** Teste cobra raio atual de 250 m, distância atual de 149 m, distância histórica de 405 m, mapa oculto sem coordenadas e botão Aceitar. `app/chamados/tests/test_resolver_decide.py:1363`.
-- **S-6.** Montagens repetidas reunidas, preservando as conferências. `app/ponto/tests/test_reconciliar_geofence.py:133` e `app/chamados/tests/test_resolver_gaveta.py:76`.
-- **S-7.** Diff restrito aos cinco arquivos autorizados. Nenhum defeito adicional identificado na leitura da gaveta. `app/chamados/services/resolver_caso.py:190`.
-
-### Contagem contra `0c62ce892e4a`
-
-Medida pelo `git diff --numstat` solicitado.
-
-| Categoria | Antes | Depois | Teto |
-|---|---:|---:|---:|
-| Produto | 139 | **140** | 145 |
-| Testes | 190 | **190** | 190 | [nao verificado]
-
-A contagem efetiva de produto na base foi 139, ante os 144 informados no brief. O crescimento foi de uma linha.
-
-### Ciclo de imports
-
-- `ponto.signals` é carregado pelo `ready`, após os modelos. `app/ponto/apps.py:8`.
-- Seus demais importadores de produção são `app/ponto/services/par_relampago_na_lista.py:318`, `:517` e `app/chamados/management/commands/backfill_fio_morto_e4b.py:197`, todos com imports locais.
-- Entre os importadores de `colaboradores.models` estão `app/ponto/models.py:6`, `app/chamados/models.py:9`, `app/escala/models.py:6` e `app/core/signals.py:14`. A leitura desses caminhos indica ausência de ciclo novo.
-
-### Quatro defeitos a plantar
-
-| Arquivo e linha | Trecho literal | Troca | Caso que deve cair |
-|---|---|---|---|
-| `app/colaboradores/models.py:453` | `posto_da_pessoa_trocado.send(sender=Colaborador, colaborador_id=self.pk)` | Restaurar o import tardio e a chamada direta | `test_import_tardio_contra_o_ar.sh` |
-| `app/ponto/signals.py:338` | `@receiver(posto_da_pessoa_trocado)` | Apagar a linha | `test_evento_so_para_posto_gravado_e_commit` |
-| `app/templates/chamados/partials/_resolver_pessoa.html:87` | `{{ colab.posto.latitude\|default_if_none:''\|unlocalize }}` | Usar `caso.chamado.contexto_json.posto_lat` | `test_mapa_com_coordenadas_e_texto_sem_os_pontos` |
-| `app/chamados/services/resolver_caso.py:204` | `blat=lat, blon=lon, dist=dist,` | Trocar `dist=dist` por `dist=occ.get('distancia_metros')` | Mesmo teste do mapa |
-
-AST dos cinco arquivos e `git diff --check` passaram. Diff entregue na cópia, sem commit. [nao verificado]
-
-RED, mutantes e suíte pela sessão **[nao verificado]**. [nao verificado]
-
-## 30/12 11:14 · sessao 704317ef5b55 · CONSTRUTOR-FORA-DA-VPS-1012-0352 · leitura · origem=Code
-
-RESUMO: achado | correcoes 12 | PISTA 51 | FABRICA 81 | MADRUGADA 12 | MAQUINA 4 | proximo: AVISO | onde: bin/tests/test_tentativa.sh:125
-
-## 1. Conferência da soma
-
-**148 de 148. Nenhuma repetição, falta ou sobra.** Comparei os nomes da tabela fornecida com os arquivos da árvore. A contagem coincide com a bateria verde. (x_2_tabela.md:5-152; x_4_bateria_verde.txt:3; bin/suite_impacto_host.sh:21)
-
-A bateria verde dispensou 14 casos do selo `test_tentativa.sh` por falta do systemd de usuário. (x_4_bateria_verde.txt:2) [nao verificado]
-
-O hash informado coincide com o do anexo. A cópia local não contém o repositório Git necessário para confirmar seu HEAD. [nao verificado]
-
-## 2. Os 11 selos originalmente em MAQUINA e MADRUGADA
-
-| Selo | Fato vivo que consulta | Lugar mantido |
-|---|---|---|
-| cpuset_de_teste | Containers ativos e seus cpusets. `bin/tests/test_cpuset_de_teste.sh:48-76` | MAQUINA |
-| ensaio_fora_do_postgres_de_prod | Catálogo de bancos do PostgreSQL de produção. `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:34-52` | MAQUINA |
-| import_tardio_contra_o_ar | Commit registrado no carimbo do deploy. `bin/import_tardio_contra_o_ar.py:45-55` | MAQUINA |
-| publicacao_sem_nome | Nomes atuais do banco e arquivos do repositório público. `bin/tests/test_publicacao_sem_nome.sh:30-79` | MAQUINA |
-| baixa_diferida_host | Pacotes existentes na `.esteira`. `bin/tests/test_baixa_diferida_host.sh:47-63` | MADRUGADA |
-| cortes_registrados | Cortes, idade dos registros e pausa local. `bin/tests/test_cortes_registrados.sh:11-69` | MADRUGADA |
-| deck_tamanho | Arquivo externo do deck e histórico Git. `bin/tests/test_deck_tamanho.sh:15-45` | MADRUGADA |
-| fabricante_seco | Crontab efetivamente instalado. `bin/tests/test_fabricante_seco.sh:233-256` | MADRUGADA |
-| hook_mensagem_em_toda_copia | Worktrees e hooks instalados. `bin/tests/test_hook_mensagem_em_toda_copia.sh:28-53` | MADRUGADA |
-| hook_nao_e_copia | Arquivo efetivo do hook pre-push. `bin/tests/test_hook_nao_e_copia.sh:28-55` | MADRUGADA |
-| hook_stop_vivo | Configuração instalada, execução do hook e idade da trilha. `bin/tests/test_hook_stop_vivo.sh:21-74` | MADRUGADA |
-
-O estado atual dessas dependências é [nao verificado].
-
-## 3. Selos com dependência viva esquecida
-
-Cinco correções de lugar.
-
-- `test_handoff_sessao.sh`: de PISTA para MADRUGADA, porque confere o hook instalado na máquina. (bin/tests/test_handoff_sessao.sh:15-19)
-- `test_commit_so_o_declarado.sh`: de FABRICA para MADRUGADA, porque confere o pre-commit efetivamente instalado. (bin/tests/test_commit_so_o_declarado.sh:57-61)
-- `test_vigia_logins.sh`: de FABRICA para MADRUGADA, porque chama o vigia que consulta os logs recentes do container. (bin/tests/test_vigia_logins.sh:43-47; bin/vigia_logins.sh:45)
-- `test_trava_a_vazia_le_a_pausa.sh`: de FABRICA para MADRUGADA, porque consulta a pausa real e o contador que lê o log do fabricante. (bin/tests/test_trava_a_vazia_le_a_pausa.sh:19-34; bin/trava_a_vazia.sh:21-48)
-- `test_segredo_fora_do_argv.sh`: de FABRICA para MADRUGADA, porque verifica a permissão do arquivo de ambiente existente em `logs/`. (bin/tests/test_segredo_fora_do_argv.sh:49-55)
-
-O caminho fixo `/home/ronald/saas-hasner` recebe a montagem da candidata durante a bateria. Isso permite manter `test_sem_arquivo_de_mount.sh` na PISTA. (bin/suite_impacto_host.sh:340-369; bin/tests/test_sem_arquivo_de_mount.sh:23-26)
-
-## 4. Conferência da FABRICA
-
-Dos 15 sorteados, dois precisam mudar, `test_tentativa.sh` e `test_trava_a_vazia_le_a_pausa.sh`. (bin/tests/test_tentativa.sh:125-143; bin/tests/test_trava_a_vazia_le_a_pausa.sh:19-34)
-
-Os outros 13 passaram pelo critério.
-
-| Selo sorteado | Evidência |
-|---|---|
-| rc_sem_colher_trava_vencida | Processo de ensaio. `bin/tests/test_rc_sem_colher_trava_vencida.sh:36-68` |
-| disjuntor_agentes_em_fluxo | Ensaio temporário. `bin/tests/test_disjuntor_agentes_em_fluxo.sh:23-35` |
-| suite_pouso_na_pista | Aplicativos sintéticos. `bin/tests/test_suite_pouso_na_pista.sh:114-139` |
-| codex_pergunta | Executor simulado. `bin/tests/test_codex_pergunta.sh:2-16` |
-| parei_estaciona_so_a_obra | Registro sintético. `bin/tests/test_parei_estaciona_so_a_obra.sh:13-26` |
-| sondas_rollback | AST do instrumento. `bin/tests/test_sondas_rollback.sh:8-13` |
-| selo_proporcao | Repositório sintético. `bin/tests/test_selo_proporcao.sh:12-34` |
-| medicao_de_cron_nao_expira | Cron e relógio simulados. `bin/tests/test_medicao_de_cron_nao_expira.sh:43-73` |
-| codex_estado_evento | Ensaio temporário. `bin/tests/test_codex_estado_evento.sh:2-8` |
-| pista_certifica | Docker simulado. `bin/tests/test_pista_certifica.sh:8-31` |
-| deploy_reload_gracioso | Docker simulado. `bin/tests/test_deploy_reload_gracioso.sh:9-15` |
-| raia_declarada_no_estado | Git temporário. `bin/tests/test_raia_declarada_no_estado.sh:39-55` |
-| crons_sh_nao_passa_o_crontab_do_host | Crontab simulado. `bin/tests/test_crons_sh_nao_passa_o_crontab_do_host.sh:45-67` |
-
-A busca por dependências reais de `app/`, fora de `app/docs/`, revelou sete correções adicionais.
-
-- `test_tentativa.sh`: de FABRICA para PISTA, porque varre código real de `bin/` e `app/`. (bin/tests/test_tentativa.sh:125-143)
-- `test_mao_unica.sh`: de FABRICA para PISTA, porque copia código real dos juízes e da esteira. (bin/tests/test_mao_unica.sh:285-298)
-- `test_wrapper2_lista_fechada.sh`: de FABRICA para PISTA, porque copia código do produto para o ensaio. (bin/tests/test_wrapper2_lista_fechada.sh:245-266)
-- `test_recursos_sourced.sh`: de FABRICA para PISTA, porque varre `app/` real. (bin/tests/test_recursos_sourced.sh:26-35)
-- `test_montagem_vem_do_arvore_do_push.sh`: de FABRICA para PISTA, porque consulta os arquivos estáticos reais. (bin/tests/test_montagem_vem_do_arvore_do_push.sh:92-98)
-- `test_vigia_arvore_delega_no_relato.sh`: de FABRICA para PISTA, porque exige a existência de código em `app/core/`. (bin/tests/test_vigia_arvore_delega_no_relato.sh:25-35)
-- `test_rm_com_guarda.sh`: de FABRICA para PISTA, porque consulta diretórios e metadados de `app/`. (bin/tests/test_rm_com_guarda.sh:176-191)
-
-**As duas leituras aplicaram o critério de forma diferente.** A primeira colocou o censo na PISTA pela dependência de `app/core/`. A segunda conservou na FABRICA selos com essa mesma dependência. (bin/tests/test_censo_antes_da_vaga.sh:1368; bin/tests/test_mao_unica.sh:286; bin/tests/test_wrapper2_lista_fechada.sh:245)
-
-## 5. Incidente de origem e data
-
-Dez selos sorteados.
-
-| Selo | Conferência |
-|---|---|
-| grep_q_sem_sigpipe | SIGPIPE, 08/11. Confirmado no cabeçalho. `bin/tests/test_grep_q_sem_sigpipe.sh:2-8` |
-| hook_stop_vivo | Hook mudo, 28/09. Confirmado no cabeçalho. `bin/tests/test_hook_stop_vivo.sh:2-10` |
-| crons_sh_nao_passa_o_crontab_do_host | Obra confirmada no cabeçalho. Data [nao verificado]. `bin/tests/test_crons_sh_nao_passa_o_crontab_do_host.sh:2-5` |
-| disco_estado | VIGIA-DISCO-V2, 26/11. Confirmado no cabeçalho. `bin/tests/test_disco_estado.sh:2-4` |
-| atomicidade_da_porta | Dois erros 500, 22/10. Confirmado no cabeçalho. `bin/tests/test_atomicidade_da_porta.sh:2-12` |
-| pista_admissao | Registro de criação em 19/12. Data do incidente [nao verificado]. `x_6_registro.md:526` |
-| furo_encadeado_ao_cartorio | Finalidade confirmada. Incidente e data de origem [nao verificado]. `bin/tests/test_furo_encadeado_ao_cartorio.sh:2-12` |
-| handoff_sessao | HIGIENE-DE-CONTEXTO, 01/10. Confirmado no cabeçalho. `bin/tests/test_handoff_sessao.sh:2-9` |
-| hook_mensagem_em_toda_copia | HOOKMSG, 14/11. Confirmado no cabeçalho. `bin/tests/test_hook_mensagem_em_toda_copia.sh:2-10` |
-| selo_proporcao | PROPORCAO-POR-RISCO, 11/11. Confirmado no cabeçalho. `bin/tests/test_selo_proporcao.sh:2-8` |
-
-## 6. Contagem corrigida
-
-Reconstituí exatamente a contagem original de x_5 usando a maior medida disponível de cada selo em 22/12. Apliquei as 12 mudanças pelo mesmo critério. (x_5_contagem.txt:2; x_2_tabela.md:5-152) [nao verificado]
-
-| Lugar | Selos | Segundos medidos | Sem medida |
-|---|---:|---:|---:|
-| PISTA | 51 | 1.394 | 22 |
-| FABRICA | 81 | 1.548 | 42 |
-| MADRUGADA | 12 | 26 | 6 |
-| MAQUINA | 4 | 87 | 0 |
-| **Total** | **148** | **3.055** | **70** |
-
-**MAQUINA fica com 1 minuto e 27 segundos medidos.** O tempo efetivo após a mudança permanece [nao verificado].
-
-### AVISO AO RONALD
-
-Quando abrir o passo 1, comece por provar os selos no ambiente de destino, garantindo a execução dos 14 casos hoje dispensados do `test_tentativa.sh`. Assim, o alívio preservará todas as provas obrigatórias. (x_4_bateria_verde.txt:2; bin/tests/test_tentativa.sh:301-309)
-
-## 30/12 11:11 · sessao f938c2d8f049 · - · - · origem=Ronald (tmux)
-
-**Item 4 — 15 sorteados, 2 classificados incorretamente.**
-
-- `test_tentativa.sh: de FABRICA para PISTA, porque varre os leitores do registro em bin/ e app/ reais. (bin/tests/test_tentativa.sh:125-143)` Sem medida.
-- `test_trava_a_vazia_le_a_pausa.sh: de FABRICA para MADRUGADA, porque consulta a pausa e o log atual do fabricante. (bin/tests/test_trava_a_vazia_le_a_pausa.sh:19-34; bin/trava_a_vazia.sh:21-48)` Sem medida.
-
-Outros erros encontrados na busca por dependências de `app/`:
-
-- `test_mao_unica.sh: de FABRICA para PISTA, porque copia o registro de juízes e esteira_vigia reais. (bin/tests/test_mao_unica.sh:285-298)` 46/53 s.
-- `test_wrapper2_lista_fechada.sh: de FABRICA para PISTA, porque copia o mesmo código do produto para o ensaio. (bin/tests/test_wrapper2_lista_fechada.sh:245-266)` 71 s.
-- `test_recursos_sourced.sh: de FABRICA para PISTA, porque varre bin/ e app/ reais. (bin/tests/test_recursos_sourced.sh:26-35)` 2 s.
-- `test_montagem_vem_do_arvore_do_push.sh: de FABRICA para PISTA, porque consulta a presença dos arquivos estáticos no ambiente de ensaio. (bin/tests/test_montagem_vem_do_arvore_do_push.sh:92-98)` Sem medida.
-- `test_vigia_arvore_delega_no_relato.sh: de FABRICA para PISTA, porque exige a existência de app/core/esteira_vigia.py. (bin/tests/test_vigia_arvore_delega_no_relato.sh:25-35)` Sem medida.
-
-Os outros 13 sorteados podem permanecer na FABRICA:
-
-| Selo | Evidência |
-|---|---|
-| rc_sem_colher_trava_vencida | Cópia, processo próprio. `bin/tests/test_rc_sem_colher_trava_vencida.sh:36-68` |
-| disjuntor_agentes_em_fluxo | Ensaio temporário. `bin/tests/test_disjuntor_agentes_em_fluxo.sh:23-35` |
-| suite_pouso_na_pista | Aplicativos sintéticos. `bin/tests/test_suite_pouso_na_pista.sh:114-139` |
-| codex_pergunta | Executor falso. `bin/tests/test_codex_pergunta.sh:2-16` |
-| parei_estaciona_so_a_obra | RELATO e BACKLOG sintéticos. `bin/tests/test_parei_estaciona_so_a_obra.sh:13-26` |
-| sondas_rollback | AST do instrumento. `bin/tests/test_sondas_rollback.sh:8-13` |
-| selo_proporcao | Git sintético. `bin/tests/test_selo_proporcao.sh:12-34` |
-| medicao_de_cron_nao_expira | Crontab e relógio simulados. `bin/tests/test_medicao_de_cron_nao_expira.sh:43-73` |
-| codex_estado_evento | Ensaio sintético, unit transitória facultativa. `bin/tests/test_codex_estado_evento.sh:2-8` |
-| pista_certifica | Docker simulado. `bin/tests/test_pista_certifica.sh:8-31` |
-| deploy_reload_gracioso | Docker simulado. `bin/tests/test_deploy_reload_gracioso.sh:9-15` |
-| raia_declarada_no_estado | Git temporário. `bin/tests/test_raia_declarada_no_estado.sh:39-55` |
-| crons_sh_nao_passa_o_crontab_do_host | Crontab simulado. `bin/tests/test_crons_sh_nao_passa_o_crontab_do_host.sh:45-67` |
-
-A aplicação do critério foi inconsistente. A primeira leitura considerou dependência real de `app/core/` como motivo de PISTA (`bin/tests/test_censo_antes_da_vaga.sh:1368`), mas a segunda conservou em FABRICA selos que copiam código desse mesmo diretório (`bin/tests/test_mao_unica.sh:286`, `bin/tests/test_wrapper2_lista_fechada.sh:245`).
-
-## 30/12 11:10 · sessao a4f2c3c20bb0 · - · - · origem=Ronald (tmux)
-
-Achados do item 3:
-
-- `test_handoff_sessao.sh`: de PISTA para MADRUGADA, porque confere os hooks instalados e a raiz efetiva das montagens Git (bin/tests/test_handoff_sessao.sh:15–19,80–82,129–130).
-- `test_commit_so_o_declarado.sh`: de FABRICA para MADRUGADA, porque confere o `pre-commit` efetivamente instalado (bin/tests/test_commit_so_o_declarado.sh:57–61).
-- `test_vigia_logins.sh`: de FABRICA para MADRUGADA, porque chama o vigia que consulta logs recentes do container de produção (bin/tests/test_vigia_logins.sh:43–47; bin/vigia_logins.sh:45).
-
-Outras correções pelo critério FABRICA:
-
-- `test_rm_com_guarda.sh`: de FABRICA para PISTA, porque consulta metadados e diretórios de `app/` (bin/tests/test_rm_com_guarda.sh:176–191).
-- `test_recursos_sourced.sh`: de FABRICA para PISTA, porque varre código em `app/` (bin/tests/test_recursos_sourced.sh:31).
-- `test_montagem_vem_do_arvore_do_push.sh`: de FABRICA para PISTA, porque confere `app/staticfiles` (bin/tests/test_montagem_vem_do_arvore_do_push.sh:92–98).
-
-O executor monta a candidata no caminho fixo da produção (bin/suite_impacto_host.sh:340–369). Portanto, esse caminho sozinho não demonstra dependência da produção.
-
-`test_tentativa.sh` e `test_codex_estado_evento.sh` podem permanecer na FABRICA com barramento systemd de usuário disponível, pois exercitam serviços de ensaio (bin/tests/test_tentativa.sh:301–309; bin/tests/test_codex_estado_evento.sh:101–109).
-
-O verde informado não comprova que `test_vigia_logins.sh` conseguiu acessar o log, dada a ocultação de `/run` pelo executor e a tolerância à falha na consulta (bin/suite_impacto_host.sh:241–243; bin/vigia_logins.sh:45).
-
-## 30/12 11:10 · sessao 7b5e1d3e9041 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
-
-RESUMO: achado | bloqueia 3 | fila 2 | proximo: reduzir escopo e provar o alcance gravado do arquivo | onde: app/chamados/services/competencia_trancada.py:270
-
-## 1. Os bloqueios
-
-| Caso | Medida fornecida | Decisão |
-|---|---:|---|
-| B1 | 7 chamados | Bloqueia. |
-| B2 | 310 disputas mistas abertas | Bloqueia. |
-| B3 | 35 resgates por resposta | Fila. |
-| B4 | 1 incompatibilidade restante no core e no processo avulso | Bloqueia. |
-
-Fontes: `x_2_medida.txt:4-6`, `x_6_dois_elos.txt:7-18`.
-
-**B1 — Real pela porta de produção.**
-
-1. Chamado de outubro recebe pergunta de novembro pela disputa existente.
-2. O juiz passa a considerar novembro como sua competência.
-3. Arquivar novembro cala a pergunta antes da seleção definitiva.
-4. O chamado volta a ser classificado em outubro e escapa do encerramento.
-
-Mistura o alcance dos meses em silêncio. Dinheiro gravado errado [nao verificado]. `app/chamados/services/disputa_emissao.py:581`, `app/chamados/juizes.py:2694`, `app/chamados/services/competencia_trancada.py:265-278`.
-
-**B2 — Real pela porta de produção.**
-
-1. Uma disputa contém perguntas de novembro e dezembro.
-2. Arquivar novembro cala a primeira pergunta.
-3. Validar dezembro encerra a disputa por `veredito`.
-4. Devolver novembro devolve a vitalidade da pergunta antiga, mas a disputa permanece fechada.
-5. O aplicativo oferece a pergunta somente no histórico.
-
-Há perda silenciosa da possibilidade de responder pelo aplicativo. Dinheiro errado [nao verificado]. `app/chamados/services/validacao.py:904`, `app/chamados/services/materializacao.py:2377`, `app/chamados/services/competencia_trancada.py:399`, `app/chamados/services/pergunta_no_app.py:127`.
-
-**B3 — Real, mas fila.** O resgate libera a pergunta no C6. A tarefa do calendário ainda cala o dia inteiro. Existe a porta alternativa de validação pelo detalhe do chamado, quando a pergunta e a disputa satisfazem suas guardas. `app/chamados/juizes.py:1258`, `app/chamados/services/tarefa_do_dia.py:239,551`, `app/chamados/views.py:544-561`.
-
-Os 35 resgates medidos são por resposta. Quantos sofreriam especificamente o B3 [nao verificado]. `x_2_medida.txt:6`.
-
-## 2. A cura na origem
-
-**Mesma classe literal, B1 e B2? Não.** B1 recalcula a competência. B2 perde o vínculo entre o arquivamento e uma disputa posteriormente encerrada por outra via. Ambos admitem a mesma cura. B3 pertence à leitura da tarefa do dia. `app/chamados/services/competencia_trancada.py:199,399`, `app/chamados/services/tarefa_do_dia.py:551`.
-
-**DECIDIDO PELA LEI L-099 e ENTRADA-DE-OBRA (5): guardar o alcance do ato | contestavel.** `app/docs/LEIS.md:124`, `CLAUDE.md:277-283`.
-
-Na própria `CompetenciaArquivada`, guardar:
-
-- IDs dos chamados selecionados e seus dias de competência antes do silêncio.
-- IDs das disputas e perguntas vivas alcançadas, inclusive as disputas mistas.
-- O instante do ato, que já existe e identifica sua geração.
-
-A confirmação grava o alcance junto do estado e da trilha. O encerramento e a devolução leem esse alcance. As portas existentes continuam conferindo vitalidade, motivo, permissões e tranca financeira. `app/chamados/models.py:41,473,1889,2379`, `app/chamados/services/competencia_trancada.py:265`.
-
-Isso permite substituir ou apagar estes trechos acrescentados pelo diff:
-
-| Arquivo | Trecho que perde a função |
-|---|---|
-| `competencia_trancada.py:194-205` | Seleção de devolução pelo mês recalculado. |
-| `competencia_trancada.py:217-224` | Redescoberta das disputas depois do silêncio. |
-| `competencia_trancada.py:274-278` | Nova varredura de travas depois da confirmação. A trava coletiva existente pode preceder a seleção. |
-| `competencia_trancada.py:381-405` | Redescoberta de chamados e disputas para devolver. |
-| `models.py:1887-1892` | Conferência do mês recalculado para autorizar o encerramento do arquivo. |
-
-Referência da trava coletiva existente: `app/chamados/models.py:3339`.
-
-## 3. Teto e redução de escopo
-
-A obra alcança potencialmente 2.997 chamados de 411 pessoas. Os afetados distintos por B2 e os minutos por competência estão [nao verificado]. Os sete casos de B1, isoladamente, justificariam lista ao DP pelo limite da ENTRADA-DE-OBRA. A correção conjunta aproveita a obra mensal já autorizada. `x_2_medida.txt:2-5`, `CLAUDE.md:263-272`.
-
-Com o teto cheio, **não aprovo acrescentar a cura integral ao diff atual**.
-
-Reduzo uma função: o resgate individual específico do arquivo mensal fica para depois. Permanecem Arquivar mês, Devolver mês e o toque administrativo por dia. Os resgates individuais anteriores continuam pelas suas portas existentes. O dono perde temporariamente a possibilidade de devolver apenas um chamado do arquivo mensal. `app/chamados/juizes.py:1258,1270`, `app/chamados/views_arquivar.py:81-115`.
-
-Estimativa de linhas da revisão, descontando somente trechos introduzidos pelo diff. Contagem efetiva [nao verificado].
-
-| Produto | Entram | Saem |
-|---|---:|---:|
-| `competencia_trancada.py` | 42 | 42 |
-| `models.py` | 9 | 15 |
-| Migration `0066` | 1 | 0 |
-| `juizes.py` | 12 | 25 |
-| `fechamento.py` | 4 | 10 |
-| Comando de encerramento | 3 | 1 |
-| `views_arquivar.py` | 5 | 15 |
-| `carga_pergunta_viva.py` | 2 | 4 |
-| `raiox.py` | 1 | 1 |
-| **Total** | **79** | **113** |
-
-Estimativa de produto final: **366/400**. [nao verificado].
-
-| Testes | Entram | Saem | [nao verificado]
-|---|---:|---:|
-| `test_arquivo_competencia.py` | 39 | 43 |
-| `test_o44_tranca_nao_barra_o_toque.py` | 2 | 2 |
-| `test_o169_cluster_encerrado_sem_lastro.py` | 1 | 0 |
-| **Total** | **42** | **45** |
-
-Estimativa de testes final: **497/500**. [nao verificado]. [nao verificado]
-
-As economias de teste vêm da retirada da funcionalidade de resgate mensal individual. As provas das funcionalidades mantidas permanecem exigidas. `app/chamados/tests/test_arquivo_competencia.py:150-190`, `CLAUDE.md:277-283`.
-
-## 4. B4 — Os dois elos
-
-**Mover somente `fechamento.py` para B não fecha.** O elo A já chama `periodo_trancado(com_arquivo=True)`. Durante o intervalo entre os elos, a versão anterior de `fechamento.py` recusaria esse argumento. `app/chamados/juizes.py:1229`, `x_5_produto.diff`, hunk de `fechamento.py:1849`.
-
-A menor alteração é conservar `fechamento.py` em A, expondo sua seleção financeira existente para o C20 combinar com o arquivo dentro de `juizes.py`. Assim desaparece a importação de `CompetenciaArquivada` pelo serviço financeiro. `app/ponto/services/fechamento.py:1854-1864`.
-
-Além disso:
-
-- Mover `cluster_espurio.py` e seu selo de rótulos para A, junto do catálogo do motor. `app/ponto/tests/test_o169_cluster_encerrado_sem_lastro.py:236`.
-- Dividir a atualização da allowlist de O44 conforme os leitores que entram em cada elo. `app/chamados/tests/test_o44_tranca_nao_barra_o_toque.py:467`.
-- As telas de B entram após a disponibilidade da rota. `app/templates/chamados/partials/_busca_arquivados.html:9`.
-- Conferir a saída dos processos antigos antes de publicar B. O HUP deixa sobreviver comandos avulsos. `bin/deploy.sh:302-307`.
-
-A divisão corrigida precisa repetir a sonda x_6. Resultado de zero quebras [nao verificado].
-
-## 5. As quatro filas do laudo
-
-| Fila | Destino | Motivo |
-|---|---|---|
-| F1 — Transferência | Junto | A devolução encontra os IDs originalmente arquivados. `competencia_trancada.py:381`. |
-| F2 — Corrida entre gerações | Junto | O processo confere o instante do ato que recebeu. `models.py:1889`. |
-| F3 — Motivo sob trava | Junto | A devolução confere novamente o fechamento e a vitalidade. `competencia_trancada.py:402`. |
-| F4 — Palavras da tela | BACKLOG | A contagem pode aproveitar o alcance efetivamente devolvível. A revisão dos rótulos fica em fila. `views_arquivar.py:283`, `_busca_arquivados.html:58`. |
-
-Segunda linha de BACKLOG: **B3 — Resgate individual do arquivo mensal e oferta de validação no calendário**, com a prova pela tarefa do dia. `app/chamados/services/tarefa_do_dia.py:239`.
-
-## 6. Contrato do construtor
-
-### Vermelhos primeiro
-
-Em `app/chamados/tests/test_arquivo_competencia.py`, reutilizar os cenários existentes e acrescentar as seguintes provas pelas portas reais. Nomes propostos [nao verificado].
-
-| Teste | Defeito plantado que deve pegar | [nao verificado]
-|---|---|
-| `test_RED_mes_do_chamado_guardado_antes_do_silencio` | Recalcular o mês depois de calar e deixar escapar o chamado. |
-| `test_RED_devolver_disputa_mista_fechada_por_veredito` | Devolver somente disputas com motivo `competencia_arquivo`. Validar dezembro e conferir novembro pendente no app após a devolução. |
-| `test_RED_devolver_apos_transferencia` | Filtrar os IDs guardados exclusivamente pela empresa atual. |
-| `test_RED_processo_de_geracao_anterior_recusa` | Aceitar o processo da primeira arquivação durante a segunda. |
-| `test_RED_devolver_reconfere_motivo` | Reabrir disputa encerrada deliberadamente pelo administrador enquanto aguardava a trava. |
-| `test_RED_resgate_mensal_individual_recusado` | Permitir resgate parcial do arquivo mensal enquanto essa funcionalidade estiver fora do escopo. |
-
-Reaproveitar os testes de exceções, ciclos, crédito da resposta, processo grande e devolução já presentes em `app/chamados/tests/test_arquivo_competencia.py:114,175,212,280,400`.
-
-### Construção
-
-- **`models.py` e migration `0066`:** guardar o alcance na tabela já criada. Conferir geração e pertinência na porta de encerramento. `app/chamados/models.py:41,1889`.
-- **`competencia_trancada.py`:** selecionar sob trava antes do silêncio. Confirmar estado, alcance e trilha juntos. Encerrar pela lista guardada. Devolver os IDs dessa lista, preservando outros motivos de fechamento e a tranca financeira. Manter o caso de devolução posterior à reabertura financeira. `app/chamados/services/competencia_trancada.py:244,265,369`.
-- **`juizes.py`:** reconhecer o chamado já alcançado pelo arquivo usando seu dia guardado. Manter o juiz de competência para os nascimentos novos. Retirar a exceção específica do resgate individual mensal. `app/chamados/juizes.py:1250-1262,2704`.
-- **`fechamento.py`:** manter a fonte financeira e corrigir a dependência entre os elos. `app/ponto/services/fechamento.py:1849`.
-- **Comando:** receber e conferir a geração do arquivamento. Preservar o comando financeiro usado para os 166 autorizados, com lista guardada antes. `app/chamados/management/commands/encerrar_por_competencia_trancada.py:14`, `x_3_aval.txt:1`.
-- **`views_arquivar.py`, `carga_pergunta_viva.py`, `raiox.py`:** ajustar os leitores à redução do resgate individual. Preservar a prévia, os meses protegidos, as perguntas de conversa e as permissões. `app/chamados/views_arquivar.py:247`, `app/chamados/services/carga_pergunta_viva.py:89`, `app/chamados/services/raiox.py:168`.
-- **Catálogo, contador, portas, rotas e templates:** publicar na ordem dos elos corrigidos. `app/chamados/catalogo/motor.py:93`, `app/ponto/services/cluster_espurio.py:145`, `app/core/portas.py:251`, `app/chamados/urls.py:44`.
-
-**Pronto:** B1 e B2 pelas portas reais, financeiro preservado, segunda passagem sem residual, teto respeitado, selos antigos verdes e sonda dos dois elos sem quebra. `app/chamados/tests/test_arquivo_competencia.py:192,239,280`, `CLAUDE.md:175-178`.
-
-A execução, os mutantes, a contagem final de linhas e a comparação financeira estão [nao verificado]. A decisão foi feita em leitura da cópia e dos anexos fornecidos.
-
-## 30/12 11:09 · sessao 86f744c98d29 · - · - · origem=Ronald (tmux)
-
-**Item 2 — os 11 lugares estão coerentes com as dependências.**
-
-| Selo | Lugar | Fato vivo consultado |
-|---|---|---|
-| `test_cpuset_de_teste.sh` | MAQUINA | Contêineres ativos e seus cpusets, diretamente ou por fotografia. `:48-76` |
-| `test_ensaio_fora_do_postgres_de_prod.sh` | MAQUINA | Catálogo de bancos do PostgreSQL de produção. `:34-52` |
-| `test_import_tardio_contra_o_ar.sh` | MAQUINA | Commit registrado no `deploy.stamp`. `bin/import_tardio_contra_o_ar.py:45-55` |
-| `test_publicacao_sem_nome.sh` | MAQUINA | Nomes atuais do banco e documentos públicos rastreados. `:30-79` |
-| `test_baixa_diferida_host.sh` | MADRUGADA | Pacotes existentes na `.esteira`. `:47-63` |
-| `test_cortes_registrados.sh` | MADRUGADA | Cortes registrados, idade e pausa local. `:11-69` |
-| `test_deck_tamanho.sh` | MADRUGADA | Deck externo e histórico Git. `:15-45` |
-| `test_fabricante_seco.sh` | MADRUGADA | Crontab instalado e agenda renderizada. `:233-256` |
-| `test_hook_mensagem_em_toda_copia.sh` | MADRUGADA | Worktrees e hooks efetivamente instalados. `:28-53`, `:95-102` |
-| `test_hook_nao_e_copia.sh` | MADRUGADA | Arquivo efetivo do hook pre-push. `:28-55` | [nao verificado]
-| `test_hook_stop_vivo.sh` | MADRUGADA | Configuração instalada, decisão do hook e data da trilha. `:21-74` |
-
-O estado atual das dependências permanece [nao verificado]. Os caminhos abreviados na tabela referem-se aos respectivos arquivos em `bin/tests/`.
-
-_8797 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8804 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
