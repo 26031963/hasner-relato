@@ -29637,3 +29637,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:19 colhido CENTRAL-DE-ACAO-LISTA-F5 r_f1b/r.rc (01:13 rc=1): 4 erros, todos do congelamento de relógio que eu pus em dobro nos testes do Mais; curado na origem em a4a7afd39 (só teste), prova refeita em r_f1c
 - 01:19 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_f1/r.rc (01:13 rc=2): não largou porque a prova saiu vermelha; rearmado em verif_f1b
 - 01:19 colhido CENTRAL-DE-ACAO-LISTA-F5 volta_c54/r.rc (01:13 rc=2): não largou pelo mesmo motivo; rearmada em volta_c54b no topo a4a7afd39
+- 01:30 colhido UNIFORMES verif_2/r.rc (01:22 rc=0): releitura da volta única: o Voltar fechou; fica 1 bloqueio, pedido de posto desativado de uma empresa aparece para quem tem recorte de outra; a volta do aval acabou
+- 01:30 colhido O280 construtor_f3/r.rc (01:23 rc=9): parado por mim; a fatia 2 ficou bloqueada depois das duas voltas e nada se empilha em cima dela
+- 01:30 colhido PWA-FILA-OFFLINE-400 construtor_1/r.rc (01:23 rc=0): fatia 1 com 54 de 160 e 230 de 230; levada para 5b1a21ca3 sobre as contas; a prova vem agora
+- 01:30 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_f1b/r.rc (01:25 rc=0): VERDE, 0 bloqueio e 2 de lista; suíte rodando e leitura final largada
+- 01:30 colhido O280 verif_f2v2/r.rc (01:19 rc=0): 3 bloqueios, duas voltas gastas; medindo na frota se os casos existem
