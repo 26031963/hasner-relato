@@ -29737,3 +29737,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:10 colhido PWA-FILA-OFFLINE-400 construtor_3/r.rc (03:04 rc=0): fatia 3 escrita, produto 115 de 140 e teste 170 de 200; diff em leitura da sessão antes de juntar; o diagnóstico r_b5d mostrou o banco local preso ao abrir (bancos=[], abre=PRESO, banco novo abre)
 - 03:12 DESPACHO PWA-FILA-OFFLINE-400: fatia 3 junta na cópia da obra, prova r_b6 na pista; ensaio r_b5e repete a entrada rápida para medir o banco preso; volta 1 da fatia 1 ganhou quatro pontos curtos (V-5 a V-8), teto 60/75, e larga depois da bateria do c52e
 - 03:17 colhido ESCOPO-POR-BASE r_ct3b/r.rc (03:16 rc=0): a2 pego por test_r5_admin_permite_dona_salvar_o_proprio_nome; a1 também pego na r_ct3; faltam a3 e a suíte inteira volta_c55c para a leitura final
+- 03:18 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: casa da r_f3bc caiu em 4, as quatro por teste (hora solta no ensaio novo e o fetch de mentira do botão do dia); consertos em 3204feaa5 sem tocar no produto; refeita em r_f3be
+- 03:18 colhido ESCOPO-POR-BASE volta_c55c/r.rc (03:18 rc=0): suíte inteira verde em d154e13fe, 23.520 testes em 27 minutos; falta o defeito a3 da r_ct3 para despachar a leitura final
+- 03:19 colhido PWA-FILA-OFFLINE-400 r_b5e/r.rc (03:19 rc=9): parada por mim antes de rodar, estava atrás da fila da pista 2; o mesmo ensaio segue em r_b5f na pista3, que ficou livre
+- 03:20 colhido ESCOPO-POR-BASE r_ct3c/r.rc (03:20 rc=0): a3 pego em cinco testes; com a1 e a2 pegos, cura_a, cura_b e a suíte inteira verdes, o elo 3 das contas foi à leitura final
+- 03:20 DESPACHO ESCOPO-POR-BASE: leitura final do elo 3 do c55d -> opus verificador (final/q_c55_c.md)
+- 03:20 colhido CENTRAL-DE-ACAO-LISTA-F5 mede_f3/r.rc (03:20 rc=0): medida com 6.000 chamados antes e depois, vai ao x_4 da leitura
+- 03:21 colhido PWA-FILA-OFFLINE-400 r_b5f/r.rc (03:20 rc=0): não mediu, a página de apoio do ensaio (/hora/) não abriu; refeito em r_b5g com um arquivo estático no lugar
+- 03:23 colhido CENTRAL-DE-ACAO-LISTA-F5 r_f3e2/r.rc (03:22 rc=1): e2 agora é pego por test_R5 e o código certo passa nos 10 testes; o rc=1 é só do lançador, que esperava queda também no código certo
+- 03:23 colhido PWA-FILA-OFFLINE-400 r_b5g/r.rc (03:23 rc=0): causa confirmada do banco preso: saindo do login no meio da criação, o Chrome guarda a página congelada e ela segura o banco para todas (preso na 17a tentativa e não soltou); sem guardar a página, 0 em 80; com o login sem criar banco, 0 em 80; decisões V-7 e V-8 da volta 1 atualizadas
