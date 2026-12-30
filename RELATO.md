@@ -20094,6 +20094,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 09:28:11 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:66882f82db (690 car., na trilha privada)
+
 **30/12 09:24:21 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b5ebec132c (955 car., na trilha privada)
 
 **30/12 09:24:16 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:837a0dc00d (604 car., na trilha privada)
@@ -30129,3 +30131,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 09:21 colhido PWA-FILA-OFFLINE-400 r_a3/r.rc (09:16 rc=0): o defeito da foto foi pego
 - 09:21 DESPACHO GPS-POSTO-DA-PESSOA-3012-0900: conferência e dossiê -> Codex | construção -> Codex construtor na primeira vaga que não é do motor | leitura final com APROVA-DIFF -> opus
 - 09:21 DESPACHO PRODUCAO-SO-RECEBE-3012-0915: conferência, tabela dos selos e conferência dela -> Codex, na vaga que sobrar, nunca com bateria rodando
+- 09:26 DESPACHO CRON-NAO-CABE-SOMBRA-155-MIN: leitura final com APROVA-DIFF do ensaio (f4e9aa357) -> opus
+- 09:26 DESPACHO O280: leitura final da fatia 2 sobre o comboio (1d6f0a1e8) -> opus | prova rápida do comboio novo -> pista
+- 09:26 DESPACHO HAIKU-OPERADOR-FAZ: leitura final dos botões do chat (4b57f49d9) -> opus
+- 09:26 DESPACHO PWA-FILA-OFFLINE-400: mesma classe? e o que segura -> Codex, depois da bateria do comboio
+- 09:26 CENTRAL-DE-ACAO-LISTA-F5 arquivo por mês: a rodada r_arq3 foi parada por mim, porque um teste estava errado (corte no dia 10 põe o dia 10/11 em 12/2026) e deixava todo defeito vermelho por outro motivo; o teste passou a cortar no dia 11 (8f8876d91) e a prova recomeçou em r_arq4
+- 09:27 colhido HAIKU-OPERADOR-FAZ r_b2/r.rc (09:26 rc=0): os 13 defeitos plantados pegos e o código certo verde (207 testes); a leitura final está com o opus
+- 09:31 CRON-NAO-CABE-SOMBRA-155-MIN: leitura final do ensaio APROVADA (logs/CRON-NAO-CABE-SOMBRA-155-MIN/final/laudo_v3.md), sem nada que segure. Decidido: entra no topo do próximo comboio, com junção e publicação próprias, na ordem juntar, corrida completa, publicar; dali em diante os lançadores perguntam ao portão pelo commit que sobe, antes de juntar
+- 09:31 CENTRAL-DE-ACAO-LISTA-F5 arquivo por mês: o código certo caiu num teste vizinho (a conta de pergunta viva repetida); a chamada passou à porta única fio_vivo na cópia, 9 testes verdes sem banco; o commit espera as outras linhas da prova
