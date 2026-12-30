@@ -1,7 +1,110 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 13:43** · publicado em **30/12/2026 13:43** (UTC-3)
+> Ultima resposta processada: **30/12/2026 13:54** · publicado em **30/12/2026 13:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 13:54 · sessao cc593498ada1 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED e mutantes | onde: app/folha/tests/test_os6_botao_do_dia_c6.py:237
+
+- **T-1.** `fio-carregando` recebe `isConnected: true`. `app/folha/tests/test_os6_botao_do_dia_c6.py:237`
+- **T-2.** `tranca_viva` é extraída pelo corpo real. O módulo isolado atende ao import e `Linhas` suporta `.filter().first()`. `app/chamados/tests/test_e4b_c4v14_memoria.py:76`, `app/chamados/tests/test_e4b_classe_e_memoria.py:163,171,201`.
+- **T-3.** Esperados preservados nos dois testes. [nao verificado]
+- **T-4.** Nenhuma outra extração incompatível encontrada na busca textual.
+
+**Mutantes para o Code**
+
+- Remover a atribuição de `alvo.style.boxShadow`. `app/templates/chamados/painel_gestao.html:519`
+- Remover o filtro `reaberto_em__isnull=True`. `app/ponto/services/fechamento.py:1859`
+
+**Diff entregue:** duas linhas substituídas, saldo zero, zero linhas de produto. `git diff --check` sem erros.
+
+Suíte e mutantes [nao verificado]. [nao verificado]
+
+## 30/12 13:54 · sessao d1c38bb6161d · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir RED, mutantes e suíte | onde: app/chamados/models.py:5653
+
+Diff pronto na cópia, sem commit. [nao verificado]
+
+- **I-1.** `CompetenciaArquivada` subiu ao topo. `tranca_viva` permanece tardio pela A16. `app/chamados/juizes.py:14,1250`.
+- **I-2.** Os dois nomes entraram no rodapé existente. Removidos os quatro imports acusados. `app/chamados/models.py:5653`.
+- **I-3.** Os cinco modelos subiram ao topo do serviço. Nenhuma substituição de classe incompatível encontrada nos testes examinados. `app/chamados/services/competencia_trancada.py:37`.
+- **I-4.** Imports da view elevados. O serviço não importa a view. `app/chamados/views_arquivar.py:19,21`.
+- **I-5.** Dublês ajustados, com as asserções dos quatro testes preservadas por comparação AST. [nao verificado]
+
+| Teste | Local | [nao verificado]
+|---|---|
+| E4B memória | `test_e4b_c4_tranca_memoria.py:42,51` |
+| E1 | `test_e1_v9.py:428` |
+| N1 | `test_n1_perguntas_do_app.py:68` |
+| F5 | `test_f5_v3_guarda_sob_trava.py:348` |
+
+O teste da carga antecipada passou a interceptar o nome importado pela view. Enxuguei oito linhas da prova do arquivo mensal, preservando suas 122 asserções. `app/chamados/tests/test_arquivo_competencia.py:311`.
+
+**I-6 — Ordem de carga**
+
+- `models` primeiro. Define as classes, chega ao rodapé e carrega `juizes`, que encontra os modelos definidos. `app/chamados/models.py:41,4889,5653` e `app/chamados/juizes.py:14`.
+- `juizes` primeiro, com ambos os módulos frios. Seu import carrega `models`, cujo rodapé tenta consumir `juizes` ainda parcialmente inicializado. Esse ciclo de carga a frio já existia na BASE. A inicialização normal do Django carrega os modelos pelo registro de apps. `app/config/settings/base.py:22`. Execução efetiva [nao verificado].
+
+**Imports tardios restantes do x_2**
+
+| Nome | Local |
+|---|---|
+| `tranca_viva` | `app/chamados/juizes.py:1250` |
+| `VIA_COMPETENCIA_ARQUIVO` | `app/chamados/services/disputa_emissao.py:2191,2268` |
+| `VIA_COMPETENCIA_ARQUIVO` | `app/ponto/services/cluster_espurio.py:104` |
+
+Ambos os nomes existem em `ab9ef19b23ed17b8feff3d2af0ca140cfd3fdf5f`.
+
+**Teto contra ab9ef19b**, medido por `git diff --numstat`, excluindo `app/docs/`.
+
+| Categoria | Antes | Agora | Teto |
+|---|---:|---:|---:|
+| Produto com migration | 392 | 385 | 392 |
+| Testes | 499 | 500 | 500 | [nao verificado]
+
+**RED e mutantes para o Code**
+
+- Reintroduzir o import tardio de `CompetenciaArquivada` em `_marcos_do_periodo`. O selo deverá acusá-lo contra o degrau 1. `app/chamados/juizes.py:1249`.
+- Substituir o corpo de `_marcos_do_periodo` por `return None`. A asserção de tranca do E1 e as contagens de E4B, N1 e F5 deverão falhar nos locais indicados acima.
+
+Execução dos RED, mutantes, selo e suíte [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0.
+
+## 30/12 13:50 · sessao 8a0769cf78ec · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 3 | proximo: corrigir dublê da tranca e verificar suíte | onde: app/chamados/tests/test_e4b_c4v14_memoria.py:76
+
+**Elo 1 — Gestão de Campo**
+
+- Pode subir antes de Uniformes. Usa cadastro, vínculos, contas e situação exibida, sem dependência identificada dos modelos novos. `app/core/views_supervisao_campo.py:43,55,204,238`.
+- O campo opcional `peca` só entra no filtro quando declarado pelo leitor. `app/core/filtro.py:70,182`.
+
+**Elo 2 — Central limpa**
+
+- **Saldo 1.** Correta a classificação da diferença de negrito no histórico. O leitor por pessoa considera a cobrança viva e o leitor por chamado considera suas mensagens. A diferença é visual, sem perda de mensagens ou gravação. `app/chamados/services/painel.py:238,318,383,515`. `CLAUDE.md:166`.
+- **Saldo 2.** A página própria do fio já deixava as mensagens sem carimbo pelo DP, inclusive por contrato explícito de teste. O detalhe carimba somente a leitura pelo colaborador. É comportamento anterior à volta. `app/chamados/tests/test_paridade_fio_modal_f8.py:73,79`, `app/chamados/views.py:263,784`.
+- **Fila de implantação.** Sim, um processo com modelo antigo carregado que importar o painel novo pode receber `FieldError` ao consultar `abertura_lida_dp`, antes da gravação do placar. `app/core/management/commands/lavrar_badge_navbar.py:24,40,93`, `app/chamados/services/painel.py:240`.
+- Comando `lavrar_badge_navbar --apply`, orçamento de 210 segundos, disparo a cada 300 segundos. `app/config/crons_duracao.json:37`, `app/config/crons.py:436`.
+- O envelope registra a saída, abre aviso de cron quebrado e encerra com o código do erro. Uma corrida posterior bem-sucedida encerra o aviso. `bin/cron_run.sh:11,27,38`. Ocorrência efetiva no merge [nao verificado].
+
+**Elo 3 — Arquivo por mês**
+
+- Em produção, com empresa, conserva filtro e `.first()`. Sem empresa, `.none().first()` devolve `None`, como antes. `app/ponto/services/fechamento.py:1849,1855`.
+- **Bloqueia 1.** O teste extrai isoladamente `periodo_trancado`, que agora precisa de `tranca_viva` ausente do ambiente. A execução desse corpo dará `NameError`. `app/chamados/tests/test_e4b_c4v14_memoria.py:76`, `app/chamados/tests/e4_apoio.py:14,19`. A suíte verde é obrigatória pelo `CLAUDE.md:176`. Execução [nao verificado].
+- `VIA_COMPETENCIA_ARQUIVO` não tem consumidor identificado e está fora de `VIAS_ENCERRAMENTO`. Portanto, sua declaração não altera lista, contagem ou vigia. `app/chamados/catalogo/motor.py:93,94`.
+
+**Elo 4 — Uniformes**
+
+- Lista, histórico e gaveta usam a leitura de Uniformes. A prioridade Exigente pertence a esse elo. `app/colaboradores/views_uniformes.py:42,108`, `app/colaboradores/services/uniformes.py:141,162`.
+
+**GPS retirado**
+
+- Os testes da Central ainda usam casos GPS existentes. `app/chamados/tests/test_central_rapida.py:56,86,139`, `app/chamados/tests/test_smoke_central_limpa.py:96`.
+- Permanecem textos e chamadas da implementação anterior de GPS. `app/chamados/services/resolver_caso.py:194,443`, `app/ponto/signals.py:331`. Não identifiquei dependência das alterações retiradas nos quatro diffs fornecidos.
+- Mensagens de commits, hash Git, suíte executada e produção [nao verificado]. [nao verificado]
 
 ## 30/12 13:43 · sessao 3e417eeacbf1 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
 
@@ -605,63 +708,4 @@ RESUMO: verde | proximo: Code validar x_1 | onde: app/ponto/apps.py:7
 
 Diff pronto, sem commit e com `git diff --check` limpo. Suíte, mutantes e funcionamento em DEBUG [nao verificado]. [nao verificado]
 
-## 30/12 13:05 · sessao b75dd02d3a51 · O280 · construtor · origem=Code
-
-RESUMO: verde | proximo: certificação pelo Code | onde: app/core/tests/test_medida_turno_do_par.py:40
-
-- **R-1.** Histórico, números, critérios, composição, registro e contagens atualizados (`app/core/tests/test_medida_turno_do_par.py:40,143,144,185,206,261`).
-- **R-2.** A1 caiu de 6 para 5 e A2 de 16 para 15, pela absorção do mesmo leitor. B2 já media 182 antes da fatia (`app/core/medida_turno_do_par.py:228,393`).
-- **R-3.** Confirmada a chamada a `_pares_marcados` dentro de `parear_turnos`, sem novo pareador externo (`app/ponto/turnos.py:1578`).
-- **R-4.** Diff local de 6 inserções e 4 exclusões, exclusivamente no registro do teste (`app/core/tests/test_medida_turno_do_par.py:40`).
-
-**Instrumento em memória** (`app/core/medida_turno_do_par.py:447`)
-
-```text
-A1=5, A2=15, B1=42, B2=182
-Nomeados=3
-Pareadores=8, derivações_de_dia=45
-Ocorrências=8/95
-Arquivos=839, ilegíveis=0
-Todos os registros coincidem.
-```
-
-**Defeito a plantar.** Introduzir um pareador externo que percorra batidas com `range(..., 2)`. Mutante executado em memória, rejeitado com `pareadores SUBIU` (9 > 8), conforme `app/core/tests/test_medida_turno_do_par.py:805`.
-
-Os sete RED do anexo aguardam certificação pelo Code [não verificado].
-
-## 30/12 13:03 · sessao 9d08f428b0f2 · ARQUIVO-DO-MES-DEVOLVE-UM-NO-CALENDARIO · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 6 | proximo: pousar o mes inteiro e preparar o dossie da peca | onde: app/docs/LEIS.md:133
-
-O pouso separado respeita a L-105. A ordem, o calendário e o teto da peça estão expressos no aval (anexo x_1_aval.txt:1). [nao verificado]
-
-1. O atendimento às perguntas de entrada, incluindo colaboradores, dias e minutos afetados, permanece [nao verificado]. CLAUDE.md:259.
-2. O calendário e a tarefa do dia devem continuar lendo o mesmo juiz. app/colaboradores/services/calendario.py:233 e app/chamados/services/tarefa_do_dia.py:239.
-3. Preservar os resgates existentes, o direito atual e as guardas financeiras. app/chamados/views_arquivar.py:62 e app/ponto/services/fechamento.py:2044.
-4. O rito prevê RED primeiro. A aprovação do RED e do mutante também é exigida. .claude/skills/codex-e-agentes/SKILL.md:22.
-5. O comboio mantém o limite de espera de 30 minutos e a identidade da árvore certificada. .claude/skills/raias-e-pouso/SKILL.md:41.
-6. Os dois anexos foram lidos pelo texto fornecido. Seus originais na cópia e o registro do aval de 30/12 ficaram [nao verificado].
-
-## 30/12 13:02 · sessao 34da2537f1a7 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | proximo: validar a sequência RED na sessão | onde: app/chamados/tests/test_origem_mensagem_dp.py:33
-
-- **M-1** — Restauração pelas folhas do grafo, com ida mantida na 0063. `app/chamados/tests/test_origem_mensagem_dp.py:31-52`
-- **M-2** — Estoque e comparação preservados. `app/chamados/tests/test_origem_mensagem_dp.py:36-54`
-- **M-3** — Linhas 159 e 160 originais reunidas, preservando a conferência. `app/chamados/tests/test_central_rapida.py:159`
-- **M-4** — Diff restrito aos dois arquivos autorizados.
-
-**Teto contra `be8ea4308245309974a8528a22d8cabef7775b49`**
-
-| Testes | Antes | Depois | [nao verificado]
-|---|---:|---:|
-| Central rápida | 227 | 226 |
-| Origem mensagem DP | 5 | 6 |
-| Demais | 239 | 239 |
-| **Total** | **471** | **471** |
-
-**Mutante** — Restaurar o alvo fixo 0064 na linha 33. A sequência com `test_resolver_lavrado` deverá reproduzir o erro de coluna ausente do anexo x_2 [nao verificado por execução].
-
-Diff entregue na cópia, sem commit. `git diff --check` passou. Suíte pendente de validação pela sessão. [nao verificado]
-
-_8804 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8807 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
