@@ -1,3 +1,4 @@
+PAREI: ! CLEAR | espera Ronald -- (21:12 29/12) PRONTO PARA CLEAR: retomada em logs/ESCOPO-POR-BASE/RETOMADA-2912-1345.md, primeiro bloco; nenhuma pergunta aberta; nenhum agente nem espera viva na sessão, e o que roda está destacado e grava r.rc. PRIMEIRO na retomada: religar a espera única
 RESPONDIDA por construtor_25 (20:55, censo fechado): PAREI: censo-O280 | espera Codex
 
 RESPONDIDA por clear_auto (20:54 29/12): PAREI: ! CLEAR | espera Ronald -- (20:53 29/12) PRONTO PARA CLEAR: retomada em logs/ESCOPO-POR-BASE/RETOMADA-2912-1345.md, primeiro bloco; uma pergunta aberta, a da regra 51; nenhum agente nem espera viva na sessão, e o que roda está destacado e grava r.rc. PRIMEIRO na retomada: religar a espera única
@@ -29318,3 +29319,14 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 21:06 leitura final da máscara da cópia de testes APROVADA (final/laudo_c52_mascara.md, árvore 4c23a4620): 1a peça do c52. NÃO fazer o merge entre 00:13 e o fim da cópia da madrugada; depois dela, ler logs/sombra/selo_pessoal.log. Lista: a mesma palavra do motivo segue legível na trilha da rescisão (rescisao_emissao.py:114), que o corte não pediu
 - 21:06 DESPACHO BOTAO-RESOLVER-NA-CENTRAL-2912-2105: conferência -> Codex verificador; construção -> Codex construtor, na primeira vaga curta | DESPACHO REGRA-51-A-2912-2104: caso na bateria -> Codex construtor (construtor_51) | CENTRAL-DE-ACAO-LISTA-F5, junção dos botões, sem o link antigo -> Codex construtor (construtor_j5)
 - 21:06 DECISÃO TÉCNICA CENTRAL-DE-ACAO-LISTA-F5: o link antigo da Central, que vinha na cópia dos botões, sai da junção, porque o BOTAO-RESOLVER-NA-CENTRAL-2912-2105 o refaz por outro caminho
+- 21:10 colhido UI-RESCISAO-V2 r_ato4/r.rc (21:05 rc=0): 679 testes verdes no código certo e os 6 defeitos novos pegos; o clique duplo não cai no Sim em nenhuma das 6 medidas (1920 e 1366, cadastro e gaveta), então não segura; volta_ato4 e verif_ato4 largadas sobre o c51
+- 21:10 colhido FOLHA-GESTAO-ETAPA-4 r_f1b/r.rc (21:04 rc=1): 942 testes verdes e os 2 defeitos que faltavam pegos; o único erro é de carga, a lista da sessão pediu um teste da Rescisão que não existe nesta cópia; volta_f1c e verif_f1c largadas, sem esperar os Arquivos
+- 21:10 superado FOLHA-GESTAO-ETAPA-4 volta_f1b/r.rc (21:09 rc=9): trocada pela volta_f1c
+- 21:10 superado FOLHA-GESTAO-ETAPA-4 verif_f1b/r.rc (21:09 rc=9): trocada pela verif_f1c
+- 21:10 colhido O280 r_25/r.rc (21:08 rc=0): regra 25 com a bateria verde e os 3 defeitos em memória pegos (extra toda noturna, prorrogação perdida, cadastro ignorado); espera o caso da regra 51 para uma suíte só
+- 21:10 colhido CENTRAL-DE-ACAO-LISTA-F5 BOTAO-RESOLVER-NA-CENTRAL-2912-2105 conferência verde, 0 divergências e 5 observações: provar a troca dupla de empresa e o sem rede, leitura final sempre com APROVA-DIFF, e o AVISO ao Ronald no pouso; construtor_bot aberto na main de hoje
+- 21:10 colhido BOTAO-RESOLVER-NA-CENTRAL-2912-2105 r.rc (21:08 rc=0): conferência verde
+- 21:10 colhido REGRA-51-A-2912-2104 r.rc (21:09 rc=0): conferência verde, 0 divergências; construtor_51 aberto
+- 21:12 colhido CENTRAL-DE-ACAO-LISTA-F4 volta_fl1/r.rc (21:02 rc=0): 23.364 testes verdes na árvore de antes da junção com a Meu dia
+- 21:12 colhido CENTRAL-DE-ACAO-LISTA-F4 verif_fl1/r.rc (21:05 rc=0): Codex sem bloqueio, 3 itens de fila, na árvore de antes da junção; vai anexado à leitura nova
+- 21:12 CENTRAL-DE-ACAO-LISTA-F4: r_fl2 já com o código certo verde (433 testes) e 7 dos 12 defeitos pegos, entre eles o que tiraria o verbo e o dia da tela do supervisor; volta_fl2, igual_fl2 (223 páginas na sombra, comboio contra peça) e verif_fl2 armadas atrás dela

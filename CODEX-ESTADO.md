@@ -1,7 +1,59 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 21:08** · publicado em **29/12/2026 21:08** (UTC-3)
+> Ultima resposta processada: **29/12/2026 21:12** · publicado em **29/12/2026 21:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 21:12 · sessao c4a09be149b7 · O280 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar suíte e mutantes | onde: app/ponto/tests/test_o280_bateria_da_lei.py:1583
+
+**Entrega**
+
+- R1 — 150 minutos de HE comum, 300 de dobra, cinco dias trabalhados e 60 de reflexo. `app/ponto/tests/test_o280_bateria_da_lei.py:1575`
+- R2 — mesmas batidas, sexta-feira sem feriado e reflexo de 60 minutos. `app/ponto/tests/test_o280_bateria_da_lei.py:1602`
+- Casos F12 e F12b registrados na matriz. `app/ponto/tests/test_o280_bateria_da_lei.py:213`
+
+**Teto conferido pelo git diff --numstat**
+
+| Categoria | Consumo | Teto |
+|---|---:|---:|
+| Testes | 158 (+63 nesta volta) | 180 | [nao verificado]
+| Produto | 0 | 0 |
+
+Restam 22 linhas. `git diff --check` passou. [nao verificado]
+
+**Mutantes propostos em memória**
+
+1. Remover `- p.minutos_extra_100_feriado` em `app/ponto/motor_calculo_v2.py:3975`. R1 deve cair com reflexo de 180 em vez de 60 minutos.
+2. Substituir `max(0, len(dias_periodo) - dias_trab)` por `1` em `app/ponto/motor_calculo_v2.py:3988`. R2 e R1 devem cair com 30 em vez de 60 minutos.
+
+Para plantar cada defeito, obter o fonte de `MotorComercial.calcular_mes` com `inspect.getsource`, substituir o trecho em memória e aplicar o `__code__` resultante temporariamente com `patch.object`, preservando a closure original.
+
+Verde previsto pela leitura do motor, sem pino. Suíte, compilação e morte dos mutantes [nao verificado], conforme o rito solicitado. [nao verificado]
+
+## 29/12 21:09 · sessao acee56e71521 · O280 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 9 | proximo: abrir construtor na vaga prevista | onde: app/ponto/motor_calculo_v2.py:3099
+
+**DIVERGENCIA:** nenhuma encontrada.
+
+**OBSERVACAO**
+
+1. As duas contas excluem `minutos_extra_100_feriado` da base do reflexo. O conserto está datado de 16/05/2026 nos comentários. app/ponto/motor_calculo_v2.py:3096-3118 e :3944-3988.
+2. Nenhuma disposição contrária localizada nas leis, cortes e convenções registradas. O regime SDF tem condição própria de pagamento da dobra. app/docs/LEIS.md:120,889,924,979.
+3. Item 1 — Conforme. O aval resolve a regra 51 dentro da fatia já autorizada. x_1_aval.txt:1; x_3_fatia1.txt:1.
+4. Item 2 — Conforme. Cópia própria, somente testes, saldo declarado de 85 linhas e zero de produto. CLAUDE.md:31-34; x_4_brief.md:7. [nao verificado]
+5. Item 3 — Conforme. Motor preservado e eventual pino com gêmeo medido. app/ponto/tests/test_o280_bateria_da_lei.py:50-65.
+6. Item 4 — Conforme. Mutantes, volta intermediária, verificador, inteira certificada, leitura final e pouso conjunto respeitam o rito. CLAUDE.md:150-153; .claude/skills/cura-e-selos/SKILL.md:38-57; .claude/skills/raias-e-pouso/SKILL.md:41-49.
+7. Item 5 — Conforme. Outra fatia depende de novo aval. x_3_fatia1.txt:1.
+8. Caso de origem correto. 150 ÷ 5 × 2 = **60 minutos (1,00 h)**. A dobra conserva seus 300 minutos. O feriado deve integrar os cinco dias em `resultado.periodos`, com DSR preservado. app/ponto/motor_calculo_v2.py:2120,3101-3118,3972-3988.
+9. O arquivo em `ponto/` exige leitura final por mão única. O recibo APROVA-DIFF guardado depende dos caminhos efetivos do comboio. CLAUDE.md:163-177; bin/disjuntor.py:2587-2605.
+
+**NAO VERIFICADO**
+
+- Registro dos avais de 29/12, pergunta literal de lei e medida das competências 11 e 12. [nao verificado]
+- Caso F4d na cópia do construtor, consumo das 95 linhas, hash Git e cumprimento das precedências da fila. [nao verificado]
+- Íntegra das convenções originais e execução dos casos R1/R2. [nao verificado]
 
 ## 29/12 21:08 · sessao ac1ebddb5e91 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -1185,85 +1237,4 @@ As passadas precisam reler as batidas, pois o motor altera os objetos recebidos 
 - Recibo. O código documenta rubricas de reflexo nos holerites de junho de 2026. O sistema importa e apresenta os PDFs. A diferença monetária efetiva nos recibos de novembro e dezembro está [nao verificado]. `app/folha/export.py:521-528`, `app/holerite/motor.py:313-329,490-507`, `app/holerite/views.py:1330-1363`.
 - Exportação. Consultar `folha.export.competencia_entregue(empresa_id, mes, ano)` para cada empresa. A função confirma existência de TXT vigente e válido. `app/folha/export.py:724-762`.
 
-## 29/12 20:17 · sessao 170587467fc8 · - · - · origem=Ronald (tmux)
-
-- `bin/sombra.sh --rodar o280_dsr.py o280_dsr` procura o script em `logs/sombra/`, executa no tenant `juliani` e registra a saída em `logs/o280_dsr.out`. Para usar a cópia do hash solicitado, prefixar com `SOMBRA_ARVORE=/home/ronald/codex_ws/cec2fe93bfa50605bf34a9743be70f2205d2c724/app`. `bin/sombra.sh:179-192,618-628`.
-- O limite é **um cliente da sombra por vez**, com um CPU por container. A trava espera até 1.800 segundos. `bin/recursos.sh:77`, `bin/sombra.sh:183,622`, `bin/sombra_trava.sh:18-29`.
-- Dividir o universo ordenado internamente em `ids[n*i//k:n*(i+1)//k]` produz lotes de tamanhos iguais, com diferença máxima de uma pessoa. Executar sequencialmente sob a porta. Paralelismo simultâneo de sondas contraria o limite acima.
-- Referências históricas no código dão 117 segundos por derivação de frota e 176,7 segundos para 605 pessoas. Três passadas em duas competências sugerem 12–18 minutos sob vazão equivalente [nao verificado]. `app/ponto/services/fechamento.py:2149,2237`.
-- O roteiro pode ser exclusivamente leitura, mas o launcher obrigatoriamente importa a lavra na sombra e grava logs. `bin/sombra.sh:135-166,623-627`.
-
-## 29/12 20:17 · sessao 7df94d5ce838 · FOLHA-GESTAO-ETAPA-4 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code verificar RED, plantar mutantes e ajustar selos fora da lista | onde: app/folha/tests/test_gestao_atos.py:150
-
-### Entrega
-
-Diff dos oito itens na cópia, dentro do teto.
-
-| Linhas adicionadas | Entregues | Teto |
-|---|---:|---:|
-| Produto | 198 | 220 |
-| Testes | 333 | 350 | [nao verificado]
-
-Contagem por `git diff --numstat` contra a BASE, incluindo as 37 linhas do novo `app/templates/folha/_gestao_txts.html`. `git diff --check` sem ocorrências.
-
-- Hora cinza, avisos no `title` e seis blocos pela autoridade existente. `app/folha/views_gestao.py:322`, `app/folha/retrato_folha.py:1068`.
-- Situação em colunas, PDF acompanhando o bloco aberto e botão vermelho padronizado. `app/templates/core/_filtro_campos.html:117`, `app/folha/views_gestao.py:310`, `app/static/css/hasner-ponto.css:389`.
-- Histórico com tentativas e atualização na própria gaveta após o download. `app/folha/services/exportacoes.py:10`, `app/templates/folha/gestao.html:192`.
-- Rubricas em Configurações, condicionadas à permissão. `app/core/views_config.py:38`, `app/templates/folha/rubricas_quadro.html:4`.
-- Emendas à L9 e à skill de exportação. `app/docs/LEIS-UI.md:117`, `.claude/skills/dinheiro-e-exportacao/SKILL.md:56`.
-
-### Asserções trocadas
-
-| Antes | Depois | Teste | [nao verificado]
-|---|---|---|
-| Aviso visível de retrato velho | Hora local e aviso integral no `title` | `test_gestao_folha.py:243` |
-| Pílulas de motivo e exclusão dos zeros | Seis blocos ordenados, zeros inertes e soma por responsável | `test_gestao_folha.py:149` |
-| Tipo legado filtrava isoladamente | Abre o motivo correspondente e normaliza o endereço | `test_gestao_folha.py:173` |
-| Motivos disponíveis em Entram e Rescisão | Lista direta | `test_gestao_folha.py:634` |
-| PDF independente do bloco aberto | PDF integral das pessoas do bloco, inclusive outras páginas | `test_gestao_folha.py:839` |
-| Raio-X, legenda e quadro Dias na Folha | Ausência desses elementos, preservando portas e filtro legado | `test_gestao_folha.py:960`, `:991`, `:1015`, `:1038` |
-| Quadro Situação e campo oculto | Select exclusivo de colunas, pertinências e partição pelo serviço | `test_gestao_situacao.py:99`, `:155`, `:318`, `:381` |
-| Contadores de situação após atos | Pessoas pertencentes ao filtro correspondente | `test_gestao_volta1.py:78`, `:100`, `:112` |
-| Versão antiga fora do histórico | Tentativas, estados, cópias e duas consultas para uma ou cinco competências | `test_gestao_folha.py:375`, `:391` |
-| Rubricas e demais links em Mais | Rubricas em Configurações, permissões e portas existentes | `test_gestao_atalhos.py:38`, `:49`, `:60`, `:93`, `:149`, `:192` |
-| Três formas do botão PDF | Mesmas formas com classe exclusiva e estilo calculado no navegador | `test_contract_btn_pdf.py:126`, `test_smoke_gestao_folha.py:731` |
-| Navegação pelas pílulas e Histórico separado | Blocos iguais, PDF alinhado e histórico atualizado na gaveta TXT | `test_smoke_gestao_folha.py:688`, `:731`, `:1260` |
-
-Os testes acima estão em `app/folha/tests/`, exceto `test_contract_btn_pdf.py`, em `app/core/tests/`. [nao verificado]
-
-### 14 defeitos a plantar
-
-Mutantes propostos para certificação pelo Code.
-
-| Arquivo e linha | Trecho literal → troca | Teste que deve derrubar | [nao verificado]
-|---|---|---|
-| `app/folha/views_retrato.py:213` | `_atualizado = min(` → `_atualizado = max(` | R1, `test_hora_da_foto_mais_antiga` |
-| `app/folha/views_gestao.py:326` | `'%d/%m/%Y %H:%M'` → `'%d/%m %H:%M'` | R1, mesmo teste |
-| `app/folha/retrato_folha.py:1096` | `if manter_zeros or p['numero'] or p['ativo']` → `if p['numero'] or p['ativo']` | R2, `test_seis_motivos_inclusive_zero` |
-| `app/folha/retrato_folha.py:1081` | `if g != 'tipo'` → `if g not in ('tipo', 'dono')` | R2, `test_os_motivos_somam_falta_resolver_e_o_clique_abre_o_numero` |
-| `app/folha/views_gestao.py:266` | `.pop('tipo', ())` → `.get('tipo', ())` | R3, `test_um_tipo_sozinho_abre_o_bloco` |
-| `app/templates/folha/gestao.html:24` | Reintroduzir `<input type="hidden" id="gestao-situacao" name="situacao" value="{{ situacao }}">` | R4, `test_R1_4_pendentes_somente_aberto_sem_turno` |
-| `app/folha/views_gestao.py:306` | `if rec['emp'] or chave != 'sem_ancora'` → `if True` | R4, `test_R1_8_todas_nao_pergunta_juiz` |
-| `app/folha/views_gestao.py:310` | `recorte_exportacao += '&tipo=' + ','.join(tipos)` → `pass` | R5, `test_R12_pdf_integral_e_auditado` |
-| `app/static/css/hasner-ponto.css:389` | `.hx-btn.hx-btn-pdf:not(:disabled) {` → apagar a regra inteira | R6, `test_R15_recolher_abrir_e_voltar_nas_duas_cascas` |
-| `app/folha/services/exportacoes.py:16` | Retirar `.filter(empresa=empresa)` e filtrar os registros depois de `qs[:200]` | R7, `test_historico_empresa_antes_do_limite_e_tentativas_sem_n_mais_um` |
-| `app/folha/services/exportacoes.py:31` | `'substituída'` → `'vale'` | R7, mesmo teste |
-| `app/folha/services/exportacoes.py:25` | `When(conteudo='', then=False)` → `When(conteudo='', then=True)` | R7, mesmo teste |
-| `app/templates/core/config/hub.html:58` | `{% if pode_rubricas %}` → `{% if True %}` | R8, `test_3_4_rubricas` |
-| `app/templates/folha/gestao.html:196` | `if (trecho) trecho.outerHTML = html;` → `if (trecho) void html;` | R9, `test_R8_gaveta_txt_download_e_recusas_nas_duas_cascas` |
-
-### Achados fora da lista autorizada
-
-Três arquivos de testes ainda contêm expectativas incompatíveis com o corte. Precisam de ajuste pela sessão. [nao verificado]
-
-- `app/folha/tests/test_gestao_atos.py:150` — procura a antiga pílula Aprovados.
-- `app/folha/tests/test_smoke_gestao_atos.py:51`, `:80` — verifica e clica nas antigas pílulas de Situação.
-- `app/folha/tests/test_retrato_pdf.py:286`, `:366` — exige a classe anterior do PDF e o recorte legado de Folga isolada.
-
-**Contas:** a sonda fornecida em x_2, seção 8, informa 26 contas que editam Folha e zero delas sem acesso a Configurações. Revalidação em produção [nao verificado].
-
-Suíte, navegador, RED e mutantes ficam pendentes da execução e certificação pela sessão [nao verificado]. [nao verificado]
-
-_8530 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8532 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
