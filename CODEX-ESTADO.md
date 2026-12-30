@@ -1,7 +1,87 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 08:50** · publicado em **30/12/2026 08:52** (UTC-3)
+> Ultima resposta processada: **30/12/2026 08:55** · publicado em **30/12/2026 08:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 08:55 · sessao 476864f79c53 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar suíte, REDs e mutantes | onde: app/chamados/services/competencia_trancada.py:189
+
+Construção entregue na cópia, sem commit. Certificação pendente [nao verificado]. [nao verificado]
+
+## Numstat
+
+| Arquivo | Entram | Saem |
+|---|---:|---:|
+| `chamados/services/competencia_trancada.py` | 44 | 17 |
+| `chamados/views_arquivar.py` | 44 | 0 |
+| `chamados/urls.py` | 1 | 0 |
+| `templates/chamados/partials/_busca_arquivados.html` | 30 | 2 |
+| `templates/chamados/partials/_arquivo_meses.html`¹ | 21 | 0 |
+| `chamados/tests/test_arquivo_competencia.py` | 126 | 0 |
+| `chamados/tests/test_smoke_central_limpa.py` | 54 | 0 |
+
+¹ Arquivo novo, contado adicionalmente ao `git diff --numstat` da base.
+
+| | Entram | Teto |
+|---|---:|---:|
+| Produto | **140** | 140 |
+| Testes | **180** | 180 | [nao verificado]
+
+## Contrato G-1 a G-9
+
+| Regra | Construção |
+|---|---|
+| G-1 | Seleção mensal compartilhada em lote pelo C14. `app/chamados/services/competencia_trancada.py:189` |
+| G-2 | Carga sob demanda, calendário por empresa e autoria pela trilha. `app/chamados/views_arquivar.py:257` |
+| G-3 | Prévia com pessoas, respostas não lidas e Ver com links. `app/chamados/views_arquivar.py:280` |
+| G-4 | Reconferência anterior à gravação e nova confirmação após HTTP 409. `app/chamados/services/competencia_trancada.py:255`, `app/templates/chamados/partials/_busca_arquivados.html:87` |
+| G-5 | Permissão geral e conferência dos departamentos nos dois atos. `app/chamados/views_arquivar.py:256`, `app/chamados/services/competencia_trancada.py:250` |
+| G-6 | Atualização da lista, aviso de processo, botão desabilitado e erro na linha. `app/templates/chamados/partials/_busca_arquivados.html:74` |
+| G-7 | Conversão das recusas em HTTP 400 e 403. Escrita condicionada ao POST. `app/chamados/views_arquivar.py:272` |
+| G-8 | Ativação pelo primeiro gesto, diálogo da casa e tabela fluida. Smoke em 375 px preparado. `app/templates/chamados/partials/_busca_arquivados.html:6`, `app/chamados/tests/test_smoke_central_limpa.py:204` |
+| G-9 | Reutilização de C14, C20 e da porta mensal existente. `app/chamados/services/competencia_trancada.py:189` |
+
+## Selos
+
+A leitura estática indica compatibilidade dos quatro selos. A aprovação depende da execução.
+
+| Selo | Conferência |
+|---|---|
+| `test_selo_volta_ao_contexto.py` | Links usam `next_para`. `app/core/tests/test_selo_volta_ao_contexto.py:504` |
+| `test_contract_l8_dialogo.py` | Usa `hxConfirmar`. `app/core/tests/test_contract_l8_dialogo.py:92` |
+| `test_selo_performance.py` | Rotas medidas preservadas. `app/core/tests/test_selo_performance.py:408` |
+| `test_b8_smoke_portas.py` | Portas enumeradas preservadas. `app/chamados/tests/test_b8_smoke_portas.py:32` |
+
+Resultado dos selos [nao verificado].
+
+## Defeitos a plantar
+
+As quedas abaixo são esperadas [nao verificado].
+
+| Nº | Arquivo e trecho literal | Troca | RED esperado |
+|---|---|---|---|
+| 1 | `competencia_trancada.py:197` — `if not fica_fora_da_tranca(ch.modulo_origem)` | Retirar a condição | G-1, inclui cadastro e rescisão |
+| 2 | `competencia_trancada.py:199` — `comps = competencias_dos_chamados(chamados, agora=timezone.now())` | Importar `competencia_do_chamado` e calcular individualmente | G-1, consultas crescem |
+| 3 | `competencia_trancada.py:224` — `lido_dp_em__isnull=True).exclude` | Retirar o filtro | G-3, inclui resposta lida |
+| 4 | `competencia_trancada.py:255` — `if aplicar and len(previa['chamados']) > vistos:` | Trocar `>` por `<` | G-4, aceita número velho |
+| 5 | `competencia_trancada.py:253` — `if erro := recusa_de_area(autor, departamento=dep):` | `if False:` | G-5, aceita departamento alheio |
+| 6 | `competencia_trancada.py:246` — `>= janela_anterior(timezone.localdate(), emp)[1]` | Trocar `>=` por `>` | G-5, permite mês anterior |
+| 7 | `views_arquivar.py:267` — `meses.keys() \| arquivos.keys() \| protegidos.keys()` | Retirar `arquivos.keys()` da união | G-6, desaparece mês arquivado sem vivos |
+| 8 | `_busca_arquivados.html:87` — `linha.querySelector('[data-ver]').innerHTML = d.ver;` | Retirar a linha | Smoke, desaparece Ver |
+| 9 | `_busca_arquivados.html:96` — `if (d.processo)` | `if (false)` | Smoke, desaparece aviso de processo |
+
+Testes em `app/chamados/tests/test_arquivo_competencia.py:295` e `app/chamados/tests/test_smoke_central_limpa.py:204`.
+
+## Limites da entrega
+
+- O Ver permanece na linha e pode ser consultado após cancelar a confirmação, antes de solicitar novamente o Arquivar. `app/templates/chamados/partials/_busca_arquivados.html:87`
+- A medição das disputas pelo executor existente permanece com suas consultas próprias. A prévia da gaveta usa a seleção em lote. `app/chamados/services/competencia_trancada.py:220`
+- Desempenho efetivo, concorrência, comportamento no Chromium e os números de produção continuam [nao verificado].
+
+Nenhum teste ou mutante foi executado nesta volta, conforme solicitado. [nao verificado]
+
+**PERGUNTAS DE LEI: 0**
 
 ## 30/12 08:50 · sessao 18c2992ce11d · CRON-NAO-CABE-SOMBRA-155-MIN · verificador · origem=Code
 
@@ -1755,35 +1835,4 @@ RESUMO: verde | bloqueia 0 | lista 3 | proximo: montar os dois pousos | onde: ap
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 08:07 · sessao 5dd8a66103e4 · UNIFORMES · verificador · origem=Code
-
-RESUMO: achado | bloqueia 1 | lista 2 | proximo: devolver para conserto | onde: app/colaboradores/services/uniformes.py:34
-
-**(1) Caso de x_3 — parcialmente fechado.**
-
-- O cenário testado protege contra as duas supervisões e preserva o acesso do DP. `app/colaboradores/tests/test_uniformes.py:229-251`
-- Lista, PDF e Histórico passam por `ler_pedidos`, que usa `recorte`. `app/colaboradores/views_uniformes.py:42-64`, `app/colaboradores/urls.py:8-11`
-- Gaveta, última entrega, pílula, separação, entrega, recusa e pedido repetido respeitam `recorte`. `app/colaboradores/views_uniformes.py:108-113`, `app/colaboradores/services/uniformes.py:57,74-106,134-163`
-
-**(2) BLOQUEIO 1 — alcance integral confundido com cobertura circunstancial.**
-
-- `~Exists(...)` verifica se existe algum posto ativo fora do alcance da conta. Uma supervisão com alcance restrito pode satisfazer essa condição. `app/colaboradores/services/uniformes.py:33-36`, `app/colaboradores/mixins.py:215-234`
-- Sem postos ativos, a expressão é verdadeira para qualquer conta. A supervisão por empresa ainda pode enxergar colaboradores. A supervisão por posto fica sem colaboradores visíveis. `app/colaboradores/mixins.py:252-260`
-- `NOT IN` com nulo pode produzir resultado SQL desconhecido. Aqui a subconsulta seleciona a chave primária de `Posto`, obrigatoriamente não nula. `app/colaboradores/migrations/0001_initial.py:52`
-- A supervisão por empresa possui permissões padrão de leitura e edição. A exceção pode admitir indevidamente uma conta de alcance restrito. `app/colaboradores/mixins.py:395-403`
-- O teste novo cobre somente o cenário com outro posto ativo fora do alcance. `app/colaboradores/tests/test_uniformes.py:229-251`
-
-**(3) Mesma empresa — preservado.** O pedido desativado continua visível quando a pessoa pertence ao recorte de colaboradores. `app/colaboradores/services/uniformes.py:35-37`, `app/colaboradores/tests/test_uniformes.py:192-204`
-
-**(4) Regressões — nenhuma adicional identificada.** Pedidos sem posto e de posto ativo preservam o filtro. `Exists` integra a mesma consulta SQL. O teste compara uma e 500 linhas; medição antes/depois e tempo de execução [nao verificado]. `app/colaboradores/services/uniformes.py:33-37`, `app/colaboradores/tests/test_uniformes.py:253-267`
-
-Prova fornecida: 55 testes da obra e 199 da casa verdes, três defeitos plantados detectados. `x_4_prova.txt:1-5` [nao verificado]
-
-**LISTA (2), mantida**
-
-- Consulta adicional de identificação da conta de campo. `app/colaboradores/services/uniformes.py:22-28`
-- Reversão da migration elimina as novas tabelas e suas trilhas. `app/colaboradores/migrations/0065_uniformes.py:22-54`
-
-PERGUNTAS DE LEI: 0
-
-_8738 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8739 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
