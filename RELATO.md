@@ -20078,6 +20078,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 00:30:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fe2aaa88ed (696 car., na trilha privada)
+
 **29/12 23:56:59 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b6836139c4 (440 car., na trilha privada)
 
 **29/12 23:54:15 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e60f0fb48c (11207 car., na trilha privada)
@@ -29582,3 +29584,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:24 colhido ESCOPO-POR-BASE construtor_contasb2/r.rc (00:18 rc=0): passada 2 da tela, 220 de 220 e 170 de 170; faltou só o arraste no navegador; gravada em contas-b2 com o acerto da B1; prova r_b2 com 16 defeitos largada
 - 00:24 colhido ESCOPO-POR-BASE laco_al2/r.rc (00:23 rc=0): DECIDIDO PELA LEI ENTRADA-DE-OBRA (3) e (5) | contestável: a peça (A) segue; o caso de três atos na subida vira aviso e a sonda compara conta por conta, antes e depois, se cada nome aceito ainda abre a mesma conta
 - 00:24 colhido O280 roteiro_dinheiro/r.rc (00:19 rc=0): roteiro da prova do dinheiro na sombra, comparador, defeito plantado e tempo
+- 00:27 colhido UNIFORMES r_u3/r.rc (00:24 rc=1): 26 de 26 defeitos pegos; código certo ainda acusa página larga com a gaveta fechada, no teste do navegador; diagnóstico diag_largura2 largado
+- 00:27 colhido O280 laco_f2v1/r.rc (00:24 rc=0): DECIDIDO PELA LEI L-085, L-087, L-088, L-110 e L-132 | contestável: continuar com a volta 2, a última, no desenho de um lugar só que decide antes de absorver; construtor_f2v2 largado 00:27
+- 00:27 AVAL CENTRAL-LIMPA-E-LEVE-3012-0030 recebido 00:25: registrado em PROMPTS, CORTES, LEIS, BACKLOG e TICKETS; conferência no Codex; fatia 1 na primeira vaga curta
+- 00:27 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: conferência, contrato da fatia 4 e verificador -> Codex | fatias 1, 2 e 3 -> Codex construtor | leitura final -> opus
+- 00:31 colhido UNIFORMES diag_largura2/r.rc (00:29 rc=0): a tela trazia a gaveta da casa duas vezes, e a cópia de dentro abria 460 pontos de rolagem; defeito da tela, curado em e7b87c01f; prova r_u4 com 28 defeitos largada
+- 00:31 colhido O280 r_f2v1b/r.rc (00:25 rc=0): prova da volta 1 verde em 374bf144b; a volta 2 está em construção
+- 00:31 colhido CENTRAL-LIMPA-E-LEVE-3012-0030 r.rc (00:30 rc=0): conferência verde, zero divergência, 12 observações; recibo gravado
+- 00:31 PUXADA ESCOPO-POR-BASE contas, passada 3 de 3 -> vaga 2 | CENTRAL-DE-ACAO-LISTA-F5 fatia 1 armada, entra na primeira vaga curta

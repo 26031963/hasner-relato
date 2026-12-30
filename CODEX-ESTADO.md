@@ -1,7 +1,81 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 00:24** · publicado em **30/12/2026 00:26** (UTC-3)
+> Ultima resposta processada: **30/12/2026 00:30** · publicado em **30/12/2026 00:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 00:30 · sessao 360035a1a549 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 12 | proximo: abrir construtor da fatia 1 | onde: app/chamados/views_cobrar.py:458
+
+### ENTRADA-DE-OBRA
+
+- (a) Faz parcialmente. A Central já agrupa 25 pessoas, mas recalcula a partição e busca a contagem do lote. O arquivo mensal pedido é distinto do atual. `app/chamados/services/painel.py:230,498; app/chamados/views_arquivar.py:170`.
+- (b) As fatias autorizadas preservam os números de folha, ponto e batida. A comprovação do impacto zero fica para os testes. [nao verificado]. [nao verificado]
+- (c) Nenhuma saída alternativa existente satisfaz o pedido de mudança da tela. `app/chamados/views.py:834`.
+- (d) Nenhuma dependência nova de juiz foi identificada. Preservar a partição existente e a propriedade da lista da Resolver. `app/chamados/services/verbos.py:30; app/docs/BACKLOG.md:3073`.
+- (e) Tetos presentes no anexo x_1, inclusive o limite da leitura da fatia 4. A construção do item 5 continua fechada. `CLAUDE.md:277`.
+
+### DIVERGENCIA
+
+Nenhuma regra viva contrariada pelo aval sem emenda identificada. As alterações expressamente autorizadas prevalecem. `app/docs/LEIS.md:140`.
+
+### OBSERVACAO
+
+1. **Item 1:** retirar toda a contagem automática, mantendo a classificação e os dois números na prévia. `app/chamados/services/validacao.py:1495; app/templates/chamados/partials/_lote_preview.html:14,27`.
+2. **Item 2:** servir biblioteca local tem precedentes na casa, com Leaflet e PDF.js. `app/templates/ponto/bater_ponto_v2.html:136; app/templates/holerite/ver.html:62`.
+3. **Item 3a:** Inconsistências por posto tem somente o link da Central localizado. Sua retirada foi expressamente autorizada. Preservar a página e sua porta até o item 5. `app/templates/chamados/painel_gestao.html:17; app/colaboradores/urls.py:84`.
+4. **Item 3a:** a emenda alcança a manchete da Central. O balão e seus dois números permanecem protegidos. Ajustar `app/core/tests/test_ui12_nenhum_numero_sem_rotulo.py:39,51` e `app/chamados/tests/test_badge_topo_coerente.py:78,92`, preservando `app/templates/base.html:162-165`.
+5. **Item 3b:** preservar o acesso atual ao Painel Situacional. Colunas precisa de guarda no JS quando ausente. `app/templates/colaboradores/partials/botao_painel_situacional.html:2; app/templates/chamados/painel_gestao.html:506`.
+6. **Itens 3c–3d:** a mensagem humana do DP já tem discriminador próprio. Mensagens deve contar pessoas distintas do universo da lista, antes da paginação. `app/chamados/services/nota.py:77-95; app/chamados/models.py:1902; app/docs/LEIS-UI.md:13`.
+7. **Item 3e:** a busca atual inclui silenciados e encerrados pela tranca. A pílula parte dos vivos. Conferir igualdade entre número e universo da gaveta, preservando as recusas de Devolver. `app/chamados/views_arquivar.py:60-95,175-195; app/chamados/services/painel.py:230`.
+8. **Item 3f:** existe a abertura automática da primeira linha. O modal marca mensagens como lidas. Preservar também o teste da entrada direta pelo fio. `app/templates/chamados/painel_gestao.html:497-506; app/chamados/views.py:1001-1004; app/folha/tests/test_os6_botao_do_dia_c6.py:206`.
+9. **Item 3g:** PlacarNavbar aceita atraso de cinco minutos e serve o universo inteiro. A Central filtrada recalcula. O novo contrato exige atualização imediata e igualdade sob filtros, usando o mesmo juiz. `app/core/models.py:517-521; app/chamados/views.py:960-983; app/docs/LEIS-UI.md:13-26`.
+10. **Item 4:** L-050 e L-113 estão expressamente emendadas. Preservar L-051, histórico, correções do dia e a proteção do gravado. Usar a competência por empresa, conforme `app/docs/LEIS.md:93-94,160-161; app/ponto/janelas.py:66-78`. O arquivo mensal deverá ter identidade própria.
+11. **Item 5:** manter os controles de decisão até os substitutos e permissões estarem no ar. A preparação inclui verificar contas que perderiam Equipe, propostas sem caso e confirmação pelo assistente, conforme x_2/x_4. `app/docs/CORTES.md:2114-2118,2291; app/colaboradores/mixins.py:368`.
+12. **Rito:** a fatia 2 exige smoke de clique nas duas cascas. O mapa e censo devem anteceder também as fatias curtas, proporcionais à mudança. `.claude/skills/front-ui/SKILL.md:15; .claude/skills/fila-e-dossie/SKILL.md:34`.
+
+### CONFERÊNCIA DO PLANO
+
+- Passos 1 e 2 — conformes ao aval, com as dependências abaixo. `app/chamados/urls.py:46; app/templates/base.html:19`.
+- Passo 3 — contrato apenas. Separar chamados residuais de perguntas legitimamente resgatadas, tocadas ou aguardando decisão. `app/chamados/services/competencia_trancada.py:335-358`.
+- Passo 4 — ordem conforme x_1. O plano de leitura deve incluir filtros, escritores, concorrência, casos vermelhos e permissões. `.claude/skills/fila-e-dossie/SKILL.md:34`.
+- Passo 5 — somente preparação, com teto e nova autorização para retirada. `app/docs/CORTES.md:2117-2118`.
+- Passo 6 — registro correto no MODAL-LOTE, sem antecipar construção. `app/docs/TICKETS.md:1163`.
+- Passo 7 — rito compatível. Incluir os smokes e as três fotos exigidas pelo aval. `.claude/skills/front-ui/SKILL.md:15; app/docs/LEIS.md:126`.
+
+### 4. FATIA 1 — arquivos que mudam juntos
+
+- `app/templates/chamados/painel_gestao.html:17` — rótulo, span HTMX e atributo `data-lote-botao`, sem outro consumidor literal encontrado.
+- `app/chamados/urls.py:46` e `app/chamados/views_cobrar.py:458-464` — retirar rota e função.
+- `app/chamados/tests/test_fila_validar_lote.py:398,414-417` — substituir a consulta retirada por prova da contagem na prévia e do novo botão.
+- Preservar `lote_preview`, `validar_lote_tela` e a classificação compartilhada. `app/chamados/views_cobrar.py:468,489; app/chamados/services/validacao.py:1470`.
+- Catraca percorre as rotas dinamicamente. Nenhuma entrada literal adicional encontrada no mapa ou inventário de portas de escrita. `app/core/tests/test_rota_pede_sessao.py:121,238; app/core/portas_da_tela.py:130-146; app/core/juizes.py:1086-1097`.
+
+### 5. FATIA 2 — arquivos que mudam juntos
+
+- `app/templates/base.html:19; app/templates/base_app.html:19` — endereço local.
+- `app/core/tests/vendor/htmx-1.9.10.min.js:1` — cópia existente, SHA-256 `b3bdcf5c741897a53648b1207fff0469a0d61901429ba1f6e88f98ebd84e669e`.
+- `app/core/tests/test_smoke_chromium.py:59,105-107`, `app/core/tests/navegador_com_portas.py:90,130`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:187` e `app/ponto/tests/test_aviso_abono_portas_f2.py:686` — substituições e fornecimento local.
+- Preservar provas de bloqueio da rede em `app/core/tests/test_smoke_chromium.py:390,417; app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:621,639`.
+- CSP dos testes usa recursos locais. Não exige mudança identificada. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:38-42`.
+- Worker já cacheia `/static/` por demanda. Precache não contém HTMX. `app/static/sw.js:3-8,52-63`.
+- Preservar mapa externo em `app/templates/chamados/fio_colaborador.html:303-304`.
+
+### 6. PROIBIDO
+
+Compatível. As exceções de testes em ponto e folha cobrem os dois arquivos identificados. Nenhum arquivo fechado ao construtor é necessário nas fatias curtas. Se a fatia 3 exigir cron ou migration, reavaliar antes de construir. `bin/codex_pergunta.sh:345-358; .claude/skills/codex-e-agentes/SKILL.md:27`.
+
+### 7. O QUE SEGURA O POUSO [nao verificado]
+
+- F1 — nome simples, prévia correta, ausência da chamada em produção. `app/chamados/views_cobrar.py:458-479`.
+- F2 — integridade dos bytes, duas cascas funcionando com unpkg bloqueado, smoke e mapa preservado. `.claude/skills/front-ui/SKILL.md:15`.
+- F3 — 6.000 chamados, números iguais às listas, atualização imediata, permissões, três fotos e tempos de 0,5/1 segundo. `app/docs/LEIS-UI.md:13-26; app/chamados/services/painel.py:498`.
+- F4 — contrato, explicação medida dos 166, teto e uma recomendação, conforme x_1. `app/chamados/services/competencia_trancada.py:66,335`.
+- Item 5 — nova porta, substitutos no ar, condições do Raio-X e palavra expressa para retirada. `app/docs/CORTES.md:2291,2980-2988`.
+
+### NAO VERIFICADO
+
+Identidade byte a byte com a distribuição original, CSP da infraestrutura de produção, medidas e uso efetivos, causa dos 166, contas de Equipe, cortes posteriores ausentes da cópia e cumprimento real da ordem da fila. [nao verificado].
 
 ## 30/12 00:24 · sessao c0390af35571 · O280 · verificador · origem=Code
 
@@ -1524,50 +1598,4 @@ RESUMO: verde | proximo: RED-CERTO pelo Code | onde: app/colaboradores/services/
 
 REDs e mutantes [nao verificado]. Banco, suíte e compilador não executados, conforme solicitado. [nao verificado]
 
-## 29/12 23:54 · sessao efa0d2fd00e9 · O280 · construtor · origem=Code
-
-RESUMO: verde | proximo: sessão executar RED-CERTO, mutantes e suíte | onde: app/ponto/turnos.py:1356
-
-### Cura entregue
-
-- O pareador consulta `vao_da_jornada` antes de absorver a pausa sem marcos, com vínculo, início e fim do bloco. `app/ponto/turnos.py:1354`
-- A carga fornece a última batida apurável de cada pessoa em uma consulta adicional por lote. `app/ponto/calculador/dia_e_pares.py:108`
-
-### Teto acumulado
-
-Medido por `git diff --numstat 67e3ea0f44ff08a0d84239beccbd2398be19fb62`.
-
-| Categoria | Linhas inseridas | Teto |
-|---|---:|---:|
-| Produto | 220 | 220 |
-| Testes | 160 | 160 | [nao verificado]
-
-`git diff --check` sem apontamentos.
-
-### Casos pela lei
-
-| Caso | Dia 20 | Dia 21 | Referência |
-|---|---:|---:|---|
-| 01 — origem | 654 min | — | `test_o280_bateria_da_lei.py:6490` |
-| 31 — troca de vínculo | 240 min | 240 min | `test_o280_bateria_da_lei.py:6528` |
-| 32 — teto de 26 h | 1.320 min | 180 min | `test_o280_bateria_da_lei.py:6529` |
-| 33 — fato posterior | 540 min | — | `test_o280_bateria_da_lei.py:6530` |
-
-O caso 33 compara os recortes até 20 e 24 pela carga real. O teste de lote exige quatro consultas para uma e para 30 pessoas. `app/ponto/tests/test_o280_bateria_da_lei.py:6544` e `:6571`.
-
-### Mutantes a plantar
-
-| Arquivo e linha | Troca literal | Caso que deve cair |
-|---|---|---|
-| `app/ponto/turnos.py:1356` | `donos[dia_volta]` → `donos[dia_ref]` | 31 |
-| `app/ponto/turnos.py:1357` | `fim_bloco=saida.timestamp` → `fim_bloco=volta.timestamp` | 32 |
-| `app/ponto/turnos.py:1358` | `if not jornada_v3 or motivo == 'continua':` → `if True:` | 31 e 32 |
-| `app/ponto/calculador/dia_e_pares.py:108` | `ultimas_batidas_apuraveis(ids)` → `{}` | 33 e contagem de consultas |
-| `app/ponto/calculador/dia_e_pares.py:109` | `ultima_batida=ultimas.get(cid)` → `ultima_batida=None` | 33 |
-| `app/ponto/calculador/dia_e_pares.py:38` | `ultima_batida=ultima_batida` → `ultima_batida=None` | 33 |
-
-**Evidência de execução:** RED, verde dos testes, mutantes, suíte inteira e equivalência da folha atual [nao verificado]. A certificação cabe à sessão e ao opus verificador. [nao verificado]
-
-Perguntas de lei — 0.
-
-_8612 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8613 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
