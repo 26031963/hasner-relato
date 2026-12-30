@@ -20084,6 +20084,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 03:54:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7e58d86f9c (1077 car., na trilha privada)
+
 **30/12 03:29:19 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:5ec8b3529b (1048 car., na trilha privada)
 
 **30/12 03:15:59 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:50678fd508 (1144 car., na trilha privada)
@@ -29772,3 +29774,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:40 colhido CENTRAL-DE-ACAO-LISTA-F5 r_f3z/r.rc (03:40 rc=1): c3, p04, p10, p13 e p18 pegos; o rc=1 é só do ch2, refeito verde em r_f3y. Prova da fatia 3 completa: código certo verde e todos os defeitos plantados pegos
 - 03:40 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: primeira leitura da fatia 3 (f10e3098a) -> Codex verificador (verif_f3c), armado atrás da bateria do c52e
 - 03:41 GESTAO-DE-CAMPO-PAGINA-UNICA-F3: os 13 defeitos da passada 1 e os grupos resto e posto refeitos no commit da leitura (r_p3h), para a prova inteira ser do 4c9e3f52f
+- 03:52 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 r_p3i/r.rc (03:52 rc=1): casa (177) e gaveta do posto (8) VERDES no 4c9e3f52f; o rc=1 é do lançador copiado da lista de defeitos, que conta código certo verde como falta
+- 03:54 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 r_p3h/r.rc (03:53 rc=1): os 13 defeitos da passada 1 PEGOS e o grupo resto (199) verde no 4c9e3f52f; o rc=1 é do mesmo lançador, que conta código certo verde como falta
+- 03:54 colhido EXAME-NOTURNO-SEM-VEREDITO c52e/host/r.rc (03:52 rc=0): bateria verde, 148 selos; o pouso do c52e segue sozinho
