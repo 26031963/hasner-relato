@@ -29559,3 +29559,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:04 colhido UNIFORMES construtor_4/r.rc (00:01 rc=0): conserto só de teste, 575 linhas antes e depois; prova inteira com 26 defeitos refeita na pista
 - 00:04 colhido BATIDA-SEM-REDE-3012-0000 r.rc (00:03 rc=0): conferência verde, 0 divergências e 7 observações, recibo gravado; a marca antiga sem dono fica guardada, sem atribuir autoria; o dossiê confere a dependência da PILHA
 - 00:04 colhido UI-RESCISAO-V2 r_200/r.rc (00:03 rc=0): 679 testes verdes sobre o c52 sem a Folha, e os dois defeitos pegos no teste certo; falta a releitura curta
+- 00:07 colhido FOLHA-GESTAO-ETAPA-4 construtor_v2/r.rc (00:05 rc=0): 10 de 15 linhas de produto e 30 de 30 de teste; gravado em 45b1ca7e1; prova com 2 defeitos e releitura curta largadas
+- 00:07 colhido PWA-FILA-OFFLINE-400 DOSSIE/r.rc (00:06 rc=0): plano das três fatias; as duas perguntas de lei passam antes pela leitura da lei no Codex
+- 00:13 colhido O280 r_f2v1/r.rc (00:10 rc=1): 14 de 14 defeitos pegos no caso certo; o único vermelho era a lista congelada da composição, registrada em 374bf144b, no teto de 160; prova que falta em r_f2v1b, releitura e roteiro da prova de dinheiro largados
+- 00:13 colhido PWA-FILA-OFFLINE-400 lei_2/r.rc (00:10 rc=0): DECIDIDO PELA LEI L-099 e L-030 | contestável: a marca antiga sem dono fica guardada, com aviso para procurar o DP, que já tem o registro manual; o toque direto da página antiga entra como hoje, com trilha; a fila antiga recebe 409 e fica. 0 perguntas sobem
+- 00:13 colhido ESCOPO-POR-BASE construtor_al2/r.rc (23:57 rc=0): peça (A), volta única, 135 de 150 e 300 de 300, gravada em 244b37195; prova r_al2 com 18 defeitos
+- 00:13 colhido ESCOPO-POR-BASE r_b1/r.rc (00:11 rc=1): 18 de 19 defeitos pegos; o vermelho era o teste criando de novo a conta "sistema"; acertado em f7c1e5a3f, prova r_b1b com o b11
+- 00:13 colhido UI-RESCISAO-V2 verif_200/r.rc (23:59 rc=0): 1 ponto e 2 de lista; o ponto (motivo só de emojis cabe a metade na tela) não grava errado e vai para a lista, pelo aval de 23:38; a leitura final confirma
