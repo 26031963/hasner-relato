@@ -1,7 +1,218 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 14:41** · publicado em **30/12/2026 14:41** (UTC-3)
+> Ultima resposta processada: **30/12/2026 14:46** · publicado em **30/12/2026 14:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 14:46 · sessao 45b1431181db · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 3 | proximo: corrigir confirmação do chat e preservar a fila offline | onde: app/core/views_ia.py:950, app/static/pwa.js:173
+
+**1. Junção das peças**
+- Somente as peças 4 e 5 compartilham arquivo e função. A 5 substitui a revisão final dos vãos introduzida pela 4. As demais são independentes pelos diffs fornecidos. `app/ponto/turnos.py:1567`
+
+**2. Janela entre merge e recarga**
+- P1 — Processo antigo continua sem a pílula. Importação tardia da view nova com serviço antigo em memória pode falhar. `app/colaboradores/views.py:35`
+- P2 — Template novo aceita resposta antiga sem botões. Processo antigo pode receber proposta nova e ignorar sua identidade. `app/templates/core/_copiloto.html:160`, `app/core/views_ia.py:950` (anexo 2).
+- P3 — Template novo pode usar JavaScript antigo durante a troca de cache. `app/static/sw.js:49`
+- P4 — Comando novo com `turnos` antigo em memória falha pelo argumento novo `batidas`. `app/ponto/calculador/dia_e_pares.py:76`
+- P5 — A mudança permanece dentro do ramo v3, sem nova interface. `app/ponto/turnos.py:1567`
+- Nenhuma nova tela identificada no saas_core. `app/config/urls_core.py:5`, `app/api/urls_core.py:7`
+
+**3. Uniformes**
+- Sem `ver_postos`, zero consultas de Uniformes e nenhuma pílula. A contagem corresponde à lista filtrada por `pedido`. `app/colaboradores/services/uniformes.py:34,142,166`, `app/colaboradores/views_uniformes.py:44`
+- FILA 1 — A verificação de conta de campo faz consulta ao banco. Zero consultas totais não se confirma. `app/colaboradores/mixins.py:340`
+
+**4. Chat**
+- A versão nova trava a sessão e registra o consumo antes da escrita. Repetição da mesma identidade encontra a trava ou o registro anterior. `app/core/views_ia.py:250`
+- BLOQUEIO 1 — Confirmação digitada pode atingir proposta de outra aba. O servidor aceita texto sem identidade, e `respondeu` indica qualquer resposta anterior. Durante a troca de processos, a versão antiga também ignora o consumo novo. `app/core/views_ia.py:950`, `app/templates/core/_copiloto.html:178`
+- BLOQUEIO 2 — A tela de ausência restringe pessoas a ativo/afastado. O chat verifica visibilidade e chama o escritor sem essa restrição. `app/ponto/views.py:2525,2554`, `app/core/views_ia.py:1076`, `app/ponto/services/checar_ausencia.py:43`
+- FILA 2 — O botão anterior de validar lote continua usando outra rota, sem o consumo da proposta e sem o recorte novo. `app/templates/core/_copiloto.html:249`, `app/chamados/views_cobrar.py:342`
+
+**5. Batida**
+- JavaScript novo conserva recusas e retira automaticamente somente `ok` ou `ja_registrada`. A retirada manual exige confirmação local do acerto com o DP. `app/static/pwa.js:174,228`
+- BLOQUEIO 3 — JavaScript antigo ainda apaga HTTP 400 e qualquer HTTP 200, inclusive `ignorada_intervalo`. Página nova com cache antigo pode perder a batida definitivamente. `app/static/pwa.js:155` (anexo 3, versão anterior), `app/api/views_core.py:682`
+- Página antiga com JavaScript novo conserva as recusas e oferece link quando existe indicador. A renovação do cache é automática. `app/static/pwa.js:209`, `app/core/views.py:551`
+- FILA 3 — Reenvio após resposta perdida continua possível. A deduplicação depende do instante efetivo, que muda quando a marca ultrapassa 48h. `app/static/pwa.js:170`, `app/api/hora_do_aparelho.py:142`, `app/api/views_core.py:532`
+
+**6. O280**
+- O caminho padrão conserva os argumentos e decisões anteriores pela leitura dos diffs. Igualdade numérica em folha, tela, PDF e exportação [nao verificado]. `app/ponto/turnos.py:1193,1567`, `app/ponto/motor_calculo_v2.py:563`
+- Único chamador v3 identificado é o comando diagnóstico de leitura. `app/ponto/calculador/dia_e_pares.py:35`, `app/ponto/management/commands/diff_calculador.py:79`
+
+**7. Volta**
+- P1, P2 e P3 são independentes das superiores. Voltar P3 reintroduz perda das recusas locais. P4 depende de retirar P5 primeiro. Revert efetivo [nao verificado]. `app/static/pwa.js:174`, `app/ponto/turnos.py:1567`
+
+**8. Selos**
+- A cópia não contém `.git` nem os cinco diffs como arquivos. Usei os anexos fornecidos. Mensagens e cinco linhas LEI-AKITA [nao verificado].
+- Suites, reprodução em produção e dados reais [nao verificado]. Bloqueios classificados pela dúvida sobre escrita indevida e perda de dados, conforme `CLAUDE.md:166-171`.
+
+## 30/12 14:43 · sessao 6ee25eddf5b7 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: sessão executar RED-CERTO e mutantes | onde: app/templates/chamados/resolver.html:27
+
+Diff pronto na cópia, sem commit. [nao verificado]
+
+| Item | Alteração | Referência |
+|---|---|---|
+| H-1 | Atualização alinhada à direita do título. | `resolver.html:27-33` |
+| H-2 | Contagem e explicação junto ao botão, inclusive no lado Cobrar e sem botão. | `resolver.html:75-92` |
+| H-3 | Quebra responsiva dos textos. | `resolver.html:27-29,75-90` |
+| H-4 | Campos e condições dos formulários preservados. | `resolver.html:76-101` |
+| H-5 | Smoke de geometria em 1366 e 375, nos dois lados. | `test_smoke_resolver.py:29-57` |
+
+**Conta contra a BASE**
+
+- Produto — **14/15** linhas.
+- Teste — **30/30** linhas. [nao verificado]
+- `git diff --check` sem erros.
+
+**RED e mutantes para a sessão**
+
+- BASE — deve falhar na geometria do título e atualização.
+- Remover o flex do título — deve falhar na linha 44 do teste. [nao verificado]
+- Remover o flex da faixa dos botões — deve falhar na linha 52.
+- Impedir a quebra dos textos em 375 — deve falhar na linha 55.
+
+Execução do navegador, RED e mutantes [nao verificado].
+
+PERGUNTAS DE LEI: 0
+
+## 30/12 14:43 · sessao 7447d4db80ce · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
+
+RESUMO: achado | bloqueia 4 | saldo 4 | cabe nao | saida C | proximo: retirar a peca do comboio e registrar pendencias | onde: CLAUDE.md:277
+
+**1. MESMA CLASSE? SIM.**
+
+- Antes: “O julgamento GPS permanece o anterior”. Agora: B4 permite alterar o posto entre o segundo julgamento e o fechamento. `x_3_laco_anterior.md:§3`, `x_1_verificador.md:28`.
+- Antes: “misturar dado em silêncio”. Agora: B2 conserva o posto novo e devolve a empresa velha. `x_3_laco_anterior.md:§4`, `app/colaboradores/services/colaborador.py:169–178`.
+- Antes: decisão sobre conjunto diferente do apresentado. Agora: B1 produz essa divergência durante a construção do token. `x_3_laco_anterior.md:§6`, `app/chamados/services/resolver_caso.py:215,444–448`.
+- B3 acrescenta outro defeito, a escolha do posto usado no julgamento. `app/ponto/models.py:103–105`, `app/ponto/services/geofence.py:433–451`.
+
+**2. B1 — BLOQUEIA**
+
+- **Regressão da volta.** O token passou a consultar novamente as batidas depois de a gaveta montar o quadro. `app/chamados/services/acoes_chamado.py:35–41`, `app/chamados/services/resolver_caso.py:215,444–448`.
+- Porta real: administrador retira ou restaura uma batida pelo Espelho durante a abertura da gaveta. Dos 237 chamados, 175 agregam batidas. Frequência da corrida [nao verificado]. `app/ponto/views.py:3530–3549`, `app/docs/CORTES.md:4013`.
+- A confirmação passa com conjunto diferente do mostrado. Pode gravar fechamento, advertência ou retratação e nota com quantidade diferente. Há auditoria do ato efetivamente gravado. Reversão integral [nao verificado]. `app/chamados/services/fio.py:986–990`, `app/chamados/services/acoes_chamado.py:226–286,347–365`.
+- Regra: “regressao criada pela volta”. `CLAUDE.md:167`.
+- Conserto literal em `app/chamados/services/acoes_chamado.py:35,39` e `app/chamados/services/resolver_caso.py:215`:
+
+```python
+def contexto_visto(chamado, batidas=None):
+    # No ramo GPS, substituir a montagem do contexto por:
+    contexto = [contexto, [b.pk for b in (_batidas_de_pe(chamado) if batidas is None else batidas)]]
+# Em _do_gps:
+visto = {'contexto_visto': acoes_chamado.contexto_visto(chamado, batidas)}
+```
+
+- **+2 adições ao diff de produto; +9 teste proposto.** Intercalar retirada e restauração dentro de `_do_gps`, antes do token, e reutilizar `conferir_gps_mudou` para verificar os três atos. `app/chamados/tests/test_resolver_atos.py:206–233`. Execução [nao verificado].
+
+**3. B2 — BLOQUEIA**
+
+- **Regressão da volta sobre defeito herdado.** Se o POST carregou o colaborador antes da transferência, antes devolvia empresa e posto velhos. Agora devolve somente a empresa. `app/colaboradores/services/colaborador.py:169–178`, diff `x_4_gps.diff`, hunk `-166,6`.
+- Se a transferência ocorreu entre abrir o formulário e enviar o POST, a mistura já era possível anteriormente. A view carrega novamente o colaborador e recebe a empresa antiga do formulário. `app/colaboradores/views.py:1520,1598`.
+- Porta real: editar cadastro simultaneamente com transferência entre CNPJs. Foram 493 trocas e 160 edições em 90 dias. Interseção, transferências entre CNPJs e frequência da corrida [nao verificado]. `x_2_medida.txt:6–7`.
+- Grava empresa incompatível com o posto e pode direcionar a folha ao CNPJ errado. A transferência registra histórico, inclusive mudança de CNPJ. A correção cadastral é possível, seus efeitos posteriores na folha [nao verificado]. `app/colaboradores/views.py:1693–1706`, `app/folha/services/gestao_fechamento.py:124–145`.
+- Regra: “mistura dado em silencio” e “regressao criada pela volta”. `CLAUDE.md:166–170`.
+- **Reservar `{'posto', 'empresa'}` na mesma linha quebra a edição intencional.** A operação `cadastro` não contém empresa em `OPERACOES`, mas o formulário e testes existentes permitem alterá-la. `app/colaboradores/services/colaborador.py:35–48`, `app/templates/colaboradores/editar.html:81–84`, `app/colaboradores/tests/test_empresa_corte_com_arquivo.py:73–75`.
+- Conserto na origem, seguindo a confirmação já existente do CPF. Acrescentar `empresa_mostrada=None` à assinatura e, após a releitura dos reservados, inserir em `app/colaboradores/services/colaborador.py:156,170`:
+
+```python
+if operacao == 'cadastro' and empresa_mostrada is not None:
+    enviada = str(colab.empresa_id)
+    colab.refresh_from_db(fields=['empresa'])
+    if enviada != empresa_mostrada:
+        if str(colab.empresa_id) != (empresa_mostrada or enviada):
+            raise EmpresaAlterada('Empresa alterada. Recarregue o formulário. Nada foi gravado.')
+        colab.empresa_id = enviada
+```
+
+- Acrescentar `class EmpresaAlterada(ValueError)`, passar e tratar a exceção na view, preservar `empresa_mostrada` na reexibição e inserir `<input type="hidden" name="empresa_mostrada" value="{{ empresa_mostrada }}">`. `app/colaboradores/views.py:1540,1634–1660`, `app/templates/colaboradores/editar.html:48`.
+- Assim, cadastro sem mudança de empresa conserva a gravada. Mudança intencional com formulário atual funciona. Conflito exige recarga. Chamadores diretos mantêm sua assinatura compatível. **+18 produto, pelo menos +12 teste.** Testar transferência, formulário antigo, troca intencional e formulário sem confirmação. `app/colaboradores/tests/test_colab_views_s109.py:167–188`. Execução [nao verificado].
+
+**4. B3 — BLOQUEIA**
+
+- **Herdado, com exposição nova.** O produtor julga pelo posto efetivo da batida. A reavaliação já julgava pelo posto da pessoa. A peça acrescenta a reavaliação a cada transferência. `app/ponto/services/geofence.py:258,433–451`, `app/ponto/signals.py:337–350`.
+- Porta real: batida do aplicativo durante substituição, seguida de transferência da pessoa. Zero dos 237 vivos têm substituição e zero batidas apresentaram posto efetivo divergente em 90 dias. Chance futura [nao verificado]. `app/api/views_core.py:562–568,662–675,775–777`, `x_2_medida.txt:3–4`.
+- Pode encerrar acusação ainda válida. Deixa nota e auditoria de fechamento e pode atingir justificativas e perguntas vinculadas. Volta automática pelo evento inexiste. `app/chamados/reconciliador.py:645–669`, `app/ponto/services/geofence.py:473–477`, `app/ponto/signals.py:342–350`.
+- Regra: “bug provado no caminho da fatia”. O aval proíbe expressamente encerrar chamado com batida ainda acusando. `CLAUDE.md:167–170`, `app/docs/CORTES.md:4029`.
+- Substituir a consulta e o julgamento de `app/ponto/services/geofence.py:438–449` por:
+
+```python
+dados = {str(b.pk): b for b in Batida.objects.filter(pk__in=[b for b, _la, _lo in occ if b])
+         .select_related('posto_efetivo')}
+occ = [(dados.get(str(b)), la, lo) for b, la, lo in occ
+       if str(b) not in dados or dados[str(b)].retratada_em is None]
+if not occ:
+    continue
+locais = [(b, la, lo, b.posto_efetivo if b and b.posto_efetivo_id else posto) for b, la, lo in occ]
+if any(p.latitude is None or p.longitude is None for _, _, _, p in locais):
+    continue
+acusam = sum(classificar_posicao(calcular_distancia(la, lo, p.latitude, p.longitude),
+                                b.gps_accuracy if b else None, raio_do_posto(p)) == 'fora'
+             for b, la, lo, p in locais)
+```
+
+- **12 linhas substituem sete adições do diff, saldo +5 produto; cerca de +12 teste**, passando pelo produtor real e transferindo a pessoa para perto da batida. O chamado deve continuar vivo. `app/ponto/tests/test_reconciliar_geofence.py:141–157`. Execução [nao verificado].
+- Resta conferir a edição da cerca do próprio posto efetivo, pois o evento atual filtra pelo posto cadastral da pessoa. `app/ponto/signals.py:338–348`.
+
+**5. B4 — BLOQUEIA**
+
+- **Herdado, com exposição nova.** Edição de coordenadas ou raio grava independentemente da trava do colaborador. O segundo julgamento da volta ainda permite essa corrida. `app/colaboradores/views.py:1056–1079`, `app/colaboradores/services/estrutura.py:157–176`, `app/ponto/services/geofence.py:461–468`.
+- Frequência de edição de coordenadas, raio e concorrência [nao verificado]. `x_2_medida.txt:7`.
+- **O evento só fecha.** Seleciona `VIVOS`, executa com `aplicar=True` depois do commit. Um chamado encerrado por engano fica fora da próxima seleção. `app/ponto/signals.py:342–350`.
+- O cron das 07:24 usa `--alarme`, consulta vivos, sinaliza candidatos e sai com código 2. Também não reabre fechados. `app/config/crons.py:554`, `app/ponto/management/commands/reconciliar_geofence.py:27–43`.
+- Regra: “bug provado no caminho da fatia” e “Duvida bloqueia”. `CLAUDE.md:168–170`.
+- Conserto de origem: travar também os postos usados no julgamento, **antes** do colaborador. Há portas que já seguem essa ordem. `app/colaboradores/services/feriado_do_posto.py:348–373`.
+- Desenho literal para `app/ponto/services/geofence.py:461–463`, importando `Posto`:
+
+```python
+def _postos_do_chamado(ch):
+    from ponto.models import Batida
+    ids = [b for b, _, _ in ocorrencias_do_chamado(ch.contexto_json) if b]
+    return ({ch.colaborador.posto_id} | set(Batida.objects.filter(pk__in=ids)
+            .values_list('posto_efetivo_id', flat=True))) - {None}
+# Antes da trava do colaborador, dentro do atomic:
+travados = set(Posto.objects.select_for_update(no_key=True).filter(
+    pk__in=_postos_do_chamado(ch)).order_by('pk').values_list('pk', flat=True))
+# Depois do refresh:
+atual = reavaliar_chamados_geofence([ch]) if _postos_do_chamado(ch) <= travados else []
+```
+
+- **Cerca de +10 produto e +27–29 teste.** Duas conexões, edição real do posto entre julgamento e fechamento, exigindo que a edição espere pela trava. Censo completo da ordem das travas e execução [nao verificado]. [nao verificado]
+
+**6. SAÍDAS**
+
+| Saída | Produto | Teste | Resultado | [nao verificado]
+|---|---:|---:|---|
+| A. Inteira, corrigida | ~198/165 | ≥280/220 | Não cabe no desenho encontrado |
+| B. Gaveta | 112/165 | ~132/220 | Cabe no desenho, mas contraria a prioridade do aval |
+| C. Encerrar pelo item (3) | 0/165 | 0/220 | Cabe |
+
+- **A:** conta proposta `165+2+18+5+10−2=198`. Os dois cortes identificados são ligar diretamente o consumidor do sinal, aceitando `**kwargs`, e unir a atribuição de `distancia` ao seu teste de nulidade. `app/ponto/apps.py:10–11`, `app/ponto/signals.py:337`, `app/chamados/services/acoes_chamado.py:346–348`. Cortes equivalentes adicionais suficientes [nao verificado].
+- **B:** saem 55 adições dos hunks de `colaboradores/models.py`, `services/colaborador.py`, `sinais.py`, `ponto/apps.py`, `signals.py` e `services/geofence.py`. Ficam quadro, mapa, dois postos, recusa, auditoria, textos e correção B1. `x_4_gps.diff`, `app/chamados/services/resolver_caso.py:188–229`, `app/templates/chamados/partials/_resolver_pessoa.html:84–97`.
+- B retira a regressão B2 e a exposição nova de B3/B4. Os defeitos herdados continuam na produção atual. Os testes da gaveta ficam. `app/chamados/tests/test_resolver_gaveta.py:68–86`, `app/chamados/tests/test_resolver_atos.py:206–268`, `app/core/tests/test_smoke_resolver_portas.py:312–359`.
+- Conta de teste B estimada em `220−97+9=132`, retirando o bloco de evento e reavaliação. O diff de teste não foi fornecido, logo a conta exata é [nao verificado]. `app/ponto/tests/test_reconciliar_geofence.py:123–219`.
+- B cumpre os itens (3) a (5), mas o aval manda subir primeiro (1), (2) e (5). O aval intermediário confirma essa ordem. `app/docs/CORTES.md:4028,4059`.
+
+**DECIDIDO PELA LEI CLAUDE.md:277–281 — C | contestável.**
+
+A única volta adicional autorizada já foi usada. O corte manda, estourado o teto, reduzir ao que cabe ou encerrar pela saída do item (3). `x_5_aval_teto.txt:1`, `CLAUDE.md:269–281`.
+
+Retirar a peça do comboio. Registrar aviso ao DP dos candidatos do estoque para conferência pela porta existente, sem aplicar fechamento automático. `app/docs/CORTES.md:4018`, `app/ponto/management/commands/reconciliar_geofence.py:27–43`.
+
+**Lista do que falta:** B1–B4, evento e estoque, quadro completo, recusa individual, contagem e os quatro saldos do verificador — publicação mista, raiz legada, aceite com zero batidas e contador `recusados_mudou`. Registrar em RELATO/BACKLOG. `x_1_verificador.md:31–34`, `CLAUDE.md:171–174,281`.
+
+Leitura exclusivamente da cópia e dos anexos fornecidos. Sem diff de testes, execução, acesso a banco ou logs; essas verificações permanecem [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0
+
+## 30/12 14:43 · sessao e31e47b82b85 · - · - · origem=Ronald (tmux)
+
+- **B3 BLOQUEIA.** Herdado, com exposição nova pela troca de posto. A porta de cobertura cria ordem ativa (`ponto/urls.py:51`, `ponto/views.py:3286–3297`, `ponto/services/cobertura.py:70–116`). A batida usa posto efetivo (`api/views_core.py:562–568,662–675,775–777`, `ponto/models.py:103–105`), mas a reavaliação usa posto cadastrado (`ponto/services/geofence.py:433–449`). Zero substituições nos 237 vivos e zero postos efetivos divergentes em 90 dias não demonstram ausência de produtor (`x_2_medida.txt:3–4`). Bloqueia por bug provado pela porta de produção (`CLAUDE.md:168–170`).
+- **B4 BLOQUEIA.** Herdado, janela reduzida pela segunda leitura e exposição ampliada pelo evento da transferência. A edição do posto grava sem a trava do colaborador (`colaboradores/views.py:1056–1079`, `colaboradores/services/estrutura.py:157–176`), podendo invalidar o julgamento antes do fechamento (`ponto/services/geofence.py:461–468`). Frequência [nao verificado].
+- Ambos podem fechar indevidamente chamado, rejeitar justificativas, resolver perguntas e deixar nota/auditoria de retratação (`chamados/reconciliador.py:645–669`, `ponto/services/geofence.py:473–477`). O evento só seleciona vivos (`ponto/signals.py:342–350`). O cron diário 07:24 só alarma, sem gravar, com saída 2 se encontra premissa morta (`config/crons.py:554`, `ponto/management/commands/reconciliar_geofence.py:27–43`). Nova batida pode criar outro chamado (`ponto/services/geofence.py:361–369`). Reabertura efetiva do GPS antigo [nao verificado].
+- B3, julgar individualmente pelo `posto_efetivo` quando preenchido, usando o posto atual nos demais, o mesmo `classificar_posicao` e o raio do posto julgado. Desenho transmitido ao pai, +5 produto e +12 teste. [nao verificado]
+- B4, travar primeiro os postos relevantes por PK com `select_for_update(no_key=True)`, depois colaborador e chamado. Refrescar e rejeitar se surgiu posto não travado; nunca tomar trava de Posto em ordem inversa à porta de feriado (`colaboradores/services/feriado_do_posto.py:348–373`). Desenho +9 produto e +27–29 teste estimados [nao verificado].
+- Somente B3/B4 levariam 165/220 a 179/259–261, estimativa sem execução [nao verificado]. B elimina a exposição nova, mas inverte a prioridade explícita de redução do aval. C é a saída compatível com o teto e a volta consumida (`x_5_aval_teto.txt:1`, `x_6_aval_da_peca.txt`, `CLAUDE.md:269–281`).
 
 ## 30/12 14:41 · sessao f757f1501feb · - · - · origem=Ronald (tmux)
 
@@ -705,115 +916,4 @@ Os três consertos respeitam a origem, o juiz único e o escritor único (CLAUDE
 
 Nenhuma nova pergunta de lei identificada (CLAUDE.md:203–209).
 
-## 30/12 14:14 · sessao c12881d33c24 · FOLHA-GESTAO-ETAPA-4 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 6 | proximo: registrar aval e abrir RED | onde: app/docs/CORTES.md:3785
-
-O teto emendado pelo anexo x_1_aval.txt:1 respeita o apetite da obra e mantém uma volta. CLAUDE.md:277.
-
-O rito previsto respeita a mão única, inclusive a leitura final após a suíte certificada. CLAUDE.md:175; .claude/skills/cura-e-selos/SKILL.md:50.
-
-**Observações**
-
-1. Corrigir no dossiê e no RED a proposta de filtro por motivo. Prevalece a abertura sem filtro do anexo x_1_aval.txt:1.
-2. As estimativas de 192 linhas de produto, 275 de teste e 498 movimentadas ainda precisam de confirmação no diff. [nao verificado] [nao verificado]
-3. Preservar a guarda `pode_abrir_resolver` e o direito existente à ficha. app/colaboradores/mixins.py:368; app/templates/folha/_gestao_lista.html:34.
-4. A medida de pessoas com zero caso continua devida, sem barrar a fatia. app/docs/CORTES.md:3781. Resultado [nao verificado].
-5. Incluir na montagem do comboio os testes de importação tardia e os censos já existentes. app/docs/CORTES.md:4061.
-6. Anexos conferidos pelo texto fornecido. Registro da emenda de 30/12, hash da cópia e pré-requisitos no ar [nao verificado].
-
-
-
-## 30/12 14:07 · sessao a07486acee99 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: bloqueia 5 | fila 4 | proximo: corrigir os cinco achados e repetir a pista | onde: app/chamados/services/competencia_trancada.py:338
-
-**1. Cura anterior**
-
-- B1 fechou no percurso original. O encerramento consulta o dia guardado antes do silêncio. `app/chamados/juizes.py:2703`, `app/chamados/models.py:1886`.
-- B2 fechou. A devolução relê o motivo da disputa sob trava e reabre pelo C6. `app/chamados/services/competencia_trancada.py:419`.
-- B3 fechou na porta pedida, com a frase literal “Este chamado saiu com o mês inteiro. Devolva o mês.” `app/chamados/views_arquivar.py:82`.
-- Fila 1 fechou para o chamado transferido. A devolução usa o PK guardado, independentemente da empresa atual. `app/chamados/services/competencia_trancada.py:399`.
-- B4 permanece aberto, conforme o item 6.
-
-**2. Alcance**
-
-- Arquivar novamente soma os registros. Devolver desativa o instante. Novo arquivamento substitui o alcance anterior. `app/chamados/services/competencia_trancada.py:279`.
-- Nascimentos ordinários encontram a guarda do arquivo. `app/chamados/models.py:1019`, `:1257`, `:3595`.
-- **Bloqueio 1.** Após transferência, a pergunta guardada pode voltar a viver antes da devolução. O C20 usa a empresa atual e ignora o argumento `perguntas`. A consulta do app volta a apresentá-la. `app/chamados/juizes.py:1153`, `:1224`, `app/chamados/services/pergunta_no_app.py:70`.
-- **Bloqueio 2.** Entre calar novembro e encerrar seus chamados, arquivar outubro pode capturar o mesmo chamado. A listagem recalcula sua competência após calar novembro. O chamado fica preso a dois arquivos. `app/chamados/services/competencia_trancada.py:197`, `:204`, `app/chamados/juizes.py:2703`.
-- **Bloqueio 3.** [nome] ainda consegue devolver um chamado individual pelo seletor de status do detalhe. A transição consulta a recusa de reabertura somente para desligados. `app/templates/chamados/detalhe_local.html:393`, `app/chamados/services/acoes_chamado.py:381`, `app/chamados/models.py:167`, `app/chamados/catalogo/motor.py:151`.
-
-**3. Corridas**
-
-- Processo de geração antiga recusa pelo instante, inclusive sob a trava do chamado e da disputa. `app/chamados/services/competencia_trancada.py:212`, `app/chamados/models.py:1886`, `:2300`.
-- Dois administradores serializam o estado pela trava da empresa. A janela entre confirmação e encerramento permanece, conforme bloqueio 2. `app/chamados/services/competencia_trancada.py:243`, `:290`.
-- Resposta ordinária relê o C6 sob trava e recusa após o silêncio. `app/chamados/services/disputa_emissao.py:1663`, `:1694`.
-- Batida pode resolver o chamado nesse intervalo. O encerramento relê o status e confere as perguntas vivas. `app/ponto/signals.py:246`, `app/chamados/models.py:1881`, `:1892`.
-- **Fila 1.** A declaração de horário pode reutilizar pergunta calada sem carimbo e aceitar resposta que ficará escondida até a devolução. `app/chamados/services/declaracao_texto.py:268`, `:460`, `app/chamados/juizes.py:1737`.
-
-**4. Consultas**
-
-- `periodo_trancado` preserva o filtro financeiro. `dias_trancados` conserva uma consulta por empresa e competência, mediante UNION. `app/ponto/services/fechamento.py:1849`, `app/chamados/juizes.py:1249`.
-- `carga_da_vida` conserva a tranca dos fatos e corrige a conversa que compartilha seu dia civil. `app/chamados/services/carga_pergunta_viva.py:146`.
-- **Fila 2.** A Central ganha um EXISTS correlacionado por pergunta. Consultas adicionais por linha na tela [nao verificado]. `app/chamados/services/raiox.py:168`.
-
-**5. Dinheiro**
-
-- **Bloqueio 4.** Arquivar fecha disputa e dispara, após o commit, a retomada de regularização externa confirmada. A porta pode gravar batidas mesmo em competência trancada, recompor turnos e disparar recálculo financeiro. `app/chamados/services/competencia_trancada.py:338`, `app/chamados/signals.py:135`, `app/chamados/services/regularizacao_ext.py:67`, `:228`, `app/ponto/nucleo.py:62`, `app/ponto/registro_batida.py:282`. Alteração efetiva de exportação [nao verificado].
-
-**6. Subida**
-
-- **Bloqueio 5 (B4).** Worker antigo da UI pode importar tarde `competencia_trancada`, cujo topo exige `CompetenciaArquivada` ausente da memória antiga. Aprovar ou reabrir período engole o erro e informa sucesso, deixando a fila sem tratamento. `app/chamados/services/competencia_trancada.py:37`, `app/ponto/services/fechamento.py:1812`, `:1832`, `app/ponto/views.py:1402`, `:1596`.
-- O processo avulso também importa esse módulo dentro de `handle`. `app/chamados/management/commands/encerrar_por_competencia_trancada.py:21`.
-- A gaveta nova com resolvedor antigo produz `NoReverseMatch` e exibe HTTP 500. `app/templates/chamados/partials/_busca_arquivados.html:9`, `app/chamados/urls.py:44`, `app/templates/core/_drawer_generico.html:29`.
-- `raiox` já carrega no início das três cascas, pela cadeia de signals. Outra queda específica do core ou cron periódico [nao verificado]. `app/chamados/apps.py:8`, `app/chamados/signals.py:16`, `app/chamados/services/lista_resolver_lavrada.py:23`, `app/chamados/services/resolver.py:20`.
-
-**7. Testes** [nao verificado]
-
-- Os cinco dublês citados preservam as verificações de comportamento ou contagem. `app/chamados/tests/test_e1_v9.py:428`, `test_n1_perguntas_do_app.py:68`, `test_f5_v3_guarda_sob_trava.py:348`, `test_e4b_c4_tranca_memoria.py:42`, `app/ponto/tests/test_resolver_passa_na_frente.py:151`.
-- **Fila 3.** O ORM ainda espiona `periodo_trancado` em duas portas desviadas para `_marcos_do_periodo`. A asserção de diferença de uma consulta tende a falhar. `app/chamados/tests/test_e4b_c4_orm.py:95`, `:136`, `:187`. Execução [nao verificado].
-
-**8. Frases**
-
-- **Fila 4.** A prévia promete devolução mesmo sob tranca financeira. A busca continua rotulando o arquivo mensal como “Historico”. `app/chamados/views_arquivar.py:275`, `app/chamados/services/competencia_trancada.py:385`, `app/templates/chamados/partials/_busca_arquivados.html:58`.
-
-Resultado da pista, sete mutantes e reprodução executada dos achados [nao verificado].
-
-## 30/12 13:59 · sessao 372d1d735e75 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: verde | fila 0 | proximo: rodar suíte de medida | onde: CLAUDE.md:176 [nao verificado]
-
-1. **Bloqueio fechado por leitura.** `tranca_viva` foi injetada e importa o `ponto.models` do ambiente isolado. `app/chamados/tests/test_e4b_c4v14_memoria.py:76,108`, `app/ponto/services/fechamento.py:1855`.
-   - `Linhas` implementa `.filter()` e `.first()`. Falta `.none()`, mas o juiz descarta antecipadamente colaboradores sem empresa. `app/chamados/tests/test_e4b_classe_e_memoria.py:167,171,201`, `app/chamados/juizes.py:1174`.
-
-2. **Destaque correto por leitura.** O DOM simulado agora representa o elemento criado pelo HTML real. A atualização da lista preserva o fio. `app/folha/tests/test_os6_botao_do_dia_c6.py:237`, `app/templates/chamados/painel_gestao.html:419,499,508`.
-   - Uma nova abertura invalida legitimamente a anterior. Um POST HTMX atrasado também poderia retirar o elemento durante a espera. Essa corrida permanece [nao verificado]. `app/templates/chamados/partials/modal_fio.html:50`.
-
-3. **MAPA correto.** A redução vem da retirada do pendente sobre o aviso de não lido em `app/core/juizes.py:823`. O registro de `app/core/selo_js.py:37` é independente. Os números 105 e 34 conferem. `app/docs/MAPA.md:229,230,241`.
-
-4. Nenhum outro caso de nome novo ausente identificado. A extração de `cobrarMassa` já fornece `atualizarListaCentral`. A de `atualizar_posto` não entra no ramo Exigente. `app/chamados/tests/test_e5b_cobrar_massa.py:95,104`, `app/ponto/tests/test_cadastro_futuro_c3.py:192`, `app/colaboradores/services/estrutura.py:164`.
-
-5. O anexo x_6 altera somente dois testes e o MAPA. `app/chamados/tests/test_e4b_c4v14_memoria.py:76`, `app/folha/tests/test_os6_botao_do_dia_c6.py:237`, `app/docs/MAPA.md:103`. Comparação independente com o Git [nao verificado].
-
-Execução dos testes, regeneração do MAPA e suíte completa [nao verificado]. [nao verificado]
-
-## 30/12 13:54 · sessao cc593498ada1 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED e mutantes | onde: app/folha/tests/test_os6_botao_do_dia_c6.py:237
-
-- **T-1.** `fio-carregando` recebe `isConnected: true`. `app/folha/tests/test_os6_botao_do_dia_c6.py:237`
-- **T-2.** `tranca_viva` é extraída pelo corpo real. O módulo isolado atende ao import e `Linhas` suporta `.filter().first()`. `app/chamados/tests/test_e4b_c4v14_memoria.py:76`, `app/chamados/tests/test_e4b_classe_e_memoria.py:163,171,201`.
-- **T-3.** Esperados preservados nos dois testes. [nao verificado]
-- **T-4.** Nenhuma outra extração incompatível encontrada na busca textual.
-
-**Mutantes para o Code**
-
-- Remover a atribuição de `alvo.style.boxShadow`. `app/templates/chamados/painel_gestao.html:519`
-- Remover o filtro `reaberto_em__isnull=True`. `app/ponto/services/fechamento.py:1859`
-
-**Diff entregue:** duas linhas substituídas, saldo zero, zero linhas de produto. `git diff --check` sem erros.
-
-Suíte e mutantes [nao verificado]. [nao verificado]
-
-_8826 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8830 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

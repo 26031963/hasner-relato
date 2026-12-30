@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 30/12/2026 14:41:33.** Transcript: `a0fb5c2a-62ef-42bf-b873-951042d99381.jsonl` (1.9 MB). Acoes na janela: **42**.
+**Medido em 30/12/2026 14:47:06.** Transcript: `a0fb5c2a-62ef-42bf-b873-951042d99381.jsonl` (1.9 MB). Acoes na janela: **43**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 14:41:47 | Bash |  | `ps -o pid,etime,args -p 3295766 \| cut -c1-140; python3 - <<'E' import datetime,os h=datetime.datetime.now().strftime('%H:%M'); p='app/docs/RELATO.md'; s=open(p,encoding='utf-8').read(); assert s.startswith('PAREI: ! CLEAR \| RESPONDIDA por clear_auto (14:31 30/12)') n=f'PAREI: ! CLEAR \| espera Ronald -- PRONTO PARA CLEAR (30/12 {h}): nenhum agente vivo e nenhuma leitura final em curso; os trabal ...` |
 | 14:41:32 | Bash |  | `python3 logs/CENTRAL-DE-ACAO-LISTA-F5/c57/ferramentas/dl.py <<'E' colhido CENTRAL-DE-ACAO-LISTA-F5 c58/montagem/r.rc (14:31 rc=0): 30 de 30 conferências verdes nas cinco peças do comboio seguinte colhido CENTRAL-DE-ACAO-LISTA-F5 c58/montagem_6/r.rc (14:36 rc=0): o GPS como sexta peça, 6 de 6 conferências verdes; ruff, mypy e atomicidade verdes na árvore de cima; candidato em refs/rescaldo/c58e-6 c ...` |
 | 14:41:16 | Bash |  | `F=logs/CENTRAL-DE-ACAO-LISTA-F5; V=$F/verif_c58; ls -d $V 2>/dev/null; mkdir $V && while IFS='\|' read -r n o b c t l m; do git diff $b $c -- app bin ':!app/docs' ':!app/*/tests/*' > $V/x_${n}_elo$n.diff; done < $F/c58/pouso/elos_5.txt; wc -c $V/x_*.diff \| tail -6; T=$(git rev-parse refs/rescaldo/c58e-5); echo $T > $V/topo.txt cat > $V/q.md <<'E' obra CENTRAL-DE-ACAO-LISTA-F5 PAPEL: verificador L ...` |
 | 14:40:58 | Bash |  | `F=logs/CENTRAL-DE-ACAO-LISTA-F5; V=$F/verif_c58; mkdir $V; while IFS='\|' read -r n o b c t l m; do git diff $b $c -- app bin ':!app/docs' ':!app/*/tests/*' > $V/x_${n}_elo$n.diff; done < $F/c58/pouso/elos_5.txt; wc -c $V/x_*.diff \| tail -6; T=$(git rev-parse refs/rescaldo/c58e-5); echo $T > $V/topo.txt cat > $V/q.md <<'E' obra CENTRAL-DE-ACAO-LISTA-F5 PAPEL: verificador Leitura da JUNCAO do comb ...` |
