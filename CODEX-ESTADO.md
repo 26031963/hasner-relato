@@ -1,7 +1,698 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 22:23** · publicado em **29/12/2026 22:23** (UTC-3)
+> Ultima resposta processada: **29/12/2026 22:26** · publicado em **29/12/2026 22:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 22:26 · sessao afc45d229fc5 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: abrir o censo da peca (A) | onde: app/docs/CORTES.md:3572
+
+**DIVERGENCIA**
+
+Nenhuma restante. A correção do item (6) resolve a divergência anterior. A conta Campo vale quando recebe pessoa e a conta interna em preparação espera a virada. app/docs/CORTES.md:3572; app/core/credenciais.py:313.
+
+**1. ENTRADA-DE-OBRA**
+
+- (a) Parcialmente. Código, vínculo e reserva existem. Alias e entrada pelos dois nomes faltam. app/colaboradores/services/contas_setores.py:295; app/api/login_helpers.py:152.
+- (b) O escopo autorizado tem impacto zero em folha, ponto e batida. A medição em produção permanece [nao verificado].
+- (c) A alteração exige a entrada e a tela existente de Contas. app/core/urls.py:52; CLAUDE.md:268.
+- (d) Nenhuma mudança necessária no juiz de acesso identificado. app/colaboradores/mixins.py:348.
+- (e) Tetos escritos no anexo x_1. A: 150/300; B: 500/500; uma volta cada. CLAUDE.md:277.
+
+**2. AVAL, ITEM POR ITEM**
+
+- (1) Conforme a emenda dos dois nomes. Preservar troca obrigatória, CPF e recusas existentes. app/docs/CORTES.md:3197; app/api/views_core.py:215.
+- (2) Conforme. Reserva, revisão e trilha têm escritor próprio. app/core/portas.py:479; app/colaboradores/services/contas_setores.py:178.
+- (3) Conforme. O admin precisa da nova trava de edição. app/core/admin.py:118; app/core/admin.py:167.
+- (4) Conforme a emenda das pílulas. Contadores e listas precisam compartilhar universo. app/docs/CORTES.md:3261; app/docs/LEIS-UI.md:12.
+- (5) Conforme. A conversão já existe individualmente. Conversão coletiva exige atomicidade. app/colaboradores/services/contas_setores.py:95; app/docs/LEIS.md:65.
+- (6) Conforme após x_3. Campo sem alias, senha, pessoa externa ou espera pela virada. app/docs/CORTES.md:3571-3573.
+- (7) Conforme. Reutilizar admissibilidade, travas e confirmações existentes. app/colaboradores/services/contas_setores.py:197; app/docs/CORTES.md:3259.
+- (8) Conforme a emenda expressa da obrigatoriedade de praça. app/docs/CORTES.md:3199; app/colaboradores/services/contas_setores.py:132.
+- (9) Conforme. Desfazer condicionado à revisão e às regras do escritor. app/colaboradores/services/contas_setores.py:178; app/docs/LEIS.md:65.
+- (10) Conforme. Atividades mantém seu leitor único. app/docs/CORTES.md:3234; app/core/atos_de_gestao.py:640.
+- (11) Conforme as leis de UI. app/docs/LEIS-UI.md:39-95.
+- ETIQUETA e EMENDA conformes, com preservação dos direitos até a virada. app/docs/CORTES.md:2927-2930.
+- REGISTRAR, VEZ e QUEM E COMO conformes ao escopo e rito. app/docs/CORTES.md:3460-3467; CLAUDE.md:327-335.
+
+**OBSERVACAO**
+
+1. A obra de limite de tentativas tem autorização para medida e contrato. A correção preserva essa separação. app/docs/CORTES.md:3710.
+2. O censo deve incluir comandos que procuram contas pelo nome, obrigação ainda vigente. app/docs/CORTES.md:3198.
+3. Preservar o motivo visível sem botão de ação inadmissível, conforme x_3. app/docs/LEIS-UI.md:39.
+4. Acrescentar ao rito o checador de import tardio após o commit e antes da reserva da VM, inclusive na peça empilhada. app/docs/CORTES.md:2419-2420.
+5. A tabela da virada continua exigida, inclusive contas sem setor e logins pessoais com direitos diretos. app/docs/CORTES.md:2927; app/docs/CORTES.md:3463.
+
+**3. PORTAS**
+
+- Site, API nas duas cascas e admin. Site e API compartilham `autenticar_colaborador`; admin usa `LoginAdmin`. app/core/views.py:60; app/api/views.py:227; app/api/views_core.py:206; app/core/admin.py:140.
+- O comando de diagnóstico também chama `authenticate`. WebView usa token e o painel público remete ao admin. app/colaboradores/management/commands/diagnostico_login.py:57; app/core/views.py:1254; app/tenants/views.py:21.
+
+**4. `_em_preparacao`**
+
+Lê conta com código fora de Campo e ausência de reserva do tipo `anterior`. Dar ou retirar alias deve conservar essa reserva, evitando alterar a resposta. app/core/credenciais.py:313-315; app/colaboradores/services/contas_setores.py:299.
+
+**5. PLANO**
+
+- 1 e 2 conformes à entrada e ao censo. 3 e 4 conformes à escrita única e à construção em cópia. CLAUDE.md:255-280; app/core/portas.py:475-479.
+- 5 conforme após x_3, observada a checagem de import tardio. 6 conforme à prova dos 33 direitos. app/docs/CORTES.md:2419; app/docs/CORTES.md:2931.
+- 7 conforme após incluir competência entregue nas três empresas. 8 conforme ao anexo x_1, REGISTRAR e Pronto. app/docs/CORTES.md:2927.
+
+**6. PROIBIDO** — Compatível. Os atos disponíveis ao proprietário conservam as travas existentes. Nenhum arquivo fechado ao construtor é exigido pelo desenho; `models.py`, migrations e o raspador de nomes são permitidos. app/core/credenciais.py:455; bin/codex_pergunta.sh:317-359.
+
+**7. SEGURAM OS DOIS POUSOS** — Perda de entrada vigente, entrada na conta alheia, entrada de bloqueada ou Campo, direito alterado ou sessão derrubada pela subida. Também cumprir os portões de prova, teto, navegador, suíte, bateria e leitura final do anexo x_1. CLAUDE.md:277; .claude/skills/cura-e-selos/SKILL.md:50; .claude/skills/raias-e-pouso/SKILL.md:41.
+
+**NAO VERIFICADO** — Quantidade atual de contas, limite efetivo de tentativas por nome em produção, desenho externo, estado dos pedidos e provas futuras. Nenhum desses dados foi medido nesta leitura. [nao verificado]
+
+## 29/12 22:25 · sessao 7fc5f8b039bc · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
+
+RESUMO: achado de abertura indevida do ADMIN se mudar somente a porta | atos 59 | mais largos 7 | mais estreitos 10 | proximo: construtor da porta | onde: app/colaboradores/mixins.py:368
+
+## 1. Tabela ato por ato
+
+Comparação considerando a porta geral já igual à da Central. As diferenças de permissão da tela e do servidor estão indicadas separadamente.
+
+**Perguntas de permissão**
+
+- G = `is_staff` ou grupo `dp_rh`, `gestor`, `admin_ti`. Central exige G. `app/chamados/views.py:40,51,853`.
+- A = `pode_agir_chamado`: departamento dono, gestor geral, departamento desconhecido ou conta sem competência declarada. `app/chamados/utils.py:35,55,60,76`.
+- T = `is_staff` ou grupo `admin_ti`. `app/chamados/services/acoes_disputa.py:272`.
+- C = `tem_acao('gerir_chamados')`. S = permissão contextual da Supervisão. `app/chamados/views_cobrar.py:448`.
+- P = `regularizar_batida`. K = `ver_cadastro`. `app/ponto/services/retratar_humano.py:131`; `app/colaboradores/views.py:36`.
+
+**Referências abreviadas da tabela** — cada sigla identifica o arquivo abaixo.
+
+| Sigla | Arquivo |
+|---|---|
+| R / RC / RH | `app/chamados/views_resolver.py` / `app/chamados/services/resolver_caso.py` / `app/chamados/services/resolver_he.py` |
+| V / F / CB | `app/chamados/views.py` / `app/chamados/services/fio.py` / `app/chamados/views_cobrar.py` |
+| M / D / FC | `app/templates/chamados/partials/modal_fio.html` / `app/templates/chamados/detalhe_local.html` / `app/templates/chamados/fio_colaborador.html` |
+| RP / RL / CP | `app/templates/chamados/partials/_resolver_pessoa.html` / `app/templates/chamados/resolver.html` / `app/templates/chamados/painel_gestao.html` |
+| PV / CV | `app/ponto/views.py` / `app/colaboradores/views.py` |
+| CG / VD / VL | `app/templates/colaboradores/partials/_calendario_grade.html` / `app/templates/ponto/partials/_veredito_dia.html` / `app/templates/ponto/partials/_veredito_lote_barra.html` |
+| AD / DA | `app/chamados/services/acoes_disputa.py` / `app/chamados/views_disputa_admin.py` |
+
+As rotas abaixo usam os nomes registrados em `app/chamados/urls.py:11,24-38,39-62`, ou o namespace indicado.
+
+| Ato | Rota | Tela Resolver | Servidor Resolver | Tela Central/fio/detalhe ou equivalente | Servidor Central/equivalente | Comparação |
+|---|---|---|---|---|---|---|
+| 1. Lista, filtros, abrir pessoa/caso | resolver / resolver_pessoa | G, RL:108 | R:409,511 | G, CP:17 | V:853,1013 | igual |
+| 2. Ligar | `tel:` | K, R:576; RP:21 | telefone entregue sob K, R:576 | G, M:14; `app/colaboradores/services/ficha.py:267` | V:1013,1074 | Resolver mais estreita |
+| 3. Ver conversa e marcar lida | resolver_conversa | chamado presente, R:577; RP:129 | G, identidade e recibo, R:594-615 | G, M:126 | V:1013,1019 | igual |
+| 4. Ver batidas, previsto e respostas do dia | resolver_pessoa | dia do caso, RP:139-150 | G, R:511,537 | só na Resolver nesse formato; calendário exige K, CV:2274 | CV:2274 | Resolver mais larga |
+| 5. Ver mapa GPS | resolver_pessoa | coordenadas, RP:82-92 | G, RC:433 | G, FC:123 | V:792,818 | igual |
+| 6. Ver espelho/calendário | colaboradores:calendario_ponto | K, R:556 | K, CV:2274 | só na Resolver embutido; calendário do cadastro | CV:2274 | igual |
+| 7. Histórico HE, inclusive dias decididos | resolver_pessoa | `ver_folha` ou `autorizar_he`, R:518,527; RP:47 | V:895; RH:45 | Gestão HE, PV:927 | PV:927 | igual |
+| 8. Abrir documento/atestado | ponto:servir_documento_ausencia | `ver_ausencias`, RC:229; RP:97 | PV:2153 | detalhe leva à ausência, D:214; V:1706 | PV:2153 | igual |
+| 9. Aprovar ausência/atestado | ponto:aprovar_ausencia | `editar_ausencias` + A, RC:252,462 | PV:2806, `editar_ausencias` | painel exige `ver_ausencias`, decisão exige edição, PV:2107,2124 | PV:2806 | Resolver mais larga na leitura necessária ao botão; mais estreita por A |
+| 10. Rejeitar ausência | ponto:rejeitar_ausencia | edição + A, RC:260,462 | PV:2911 | PV:2107,2124 | PV:2911 | Resolver mais larga na leitura necessária ao botão; mais estreita por A |
+| 11. Validar resposta, inclusive implausível confirmada | resolver_decidir | A e resposta elegível, RC:113-124,462 | R:660; F:1108,1135 | A, M:126,287-324 | V:1013; F:1108,1135 | igual |
+| 12. Não aceitar resposta | resolver_decidir | A, RC:130,462 | F:1108,1190 | A, M:126,337 | F:1108,1190 | igual |
+| 13. Corrigir horário | resolver_decidir | A, RC:127,462 | F:1108,1190 | A, M:126,348 | F:1108,1190 | igual |
+| 14. Aceitar GPS | resolver_decidir | A, RC:195,462 | F:1042 | A, M:548,554 | F:1042; V:474 | igual |
+| 15. Aceitar GPS com advertência | resolver_decidir | A, RC:196,462 | F:1042 | A, M:548,565 | F:1042 | igual |
+| 16. Recusar batida GPS | resolver_decidir | A e módulo adequado, RC:200,462 | F:1042,1046 | A, M:548,576 | F:1042 | igual |
+| 17. Aprovar exceção de horário | resolver_decidir | A + `_pode_aprovar`, R:545; RC:438,462 | R:625,627 | A, M:643; D:238 | V:474,480 | Resolver mais estreita na tela; servidor igual |
+| 18. Só responder | resolver_decidir | A, RC:205,450,462 | F:1328 | A, M:699-700 | F:1328 | igual |
+| 19. Responder e encerrar | resolver_decidir | A, RC:207,462 | F:1328,1351 | A, M:700,716 | F:1328,1353 | igual |
+| 20. Cobrar resposta individual | cobrar_chamado | C+A, RC:460,462 | CB:139,78 | A ou botão da lista, M:126,395; `app/templates/chamados/partials/_lista_chamados.html:85` | CB:139,78 | Resolver mais estreita na tela |
+| 21. Cobrar todos | resolver_cobrar_massa | C, lado Cobrar, R:425 | R:405; CB:155,189 | G, CP:104 | CB:155,189 | Resolver mais estreita na tela |
+| 22. Validar várias, prévia e confirmação | resolver_validar | C+S, R:467; RL:84-91 | R:370,381 | botão visível a G, CP:17; prévia C+S, CB:466 | CB:508,448 | Resolver mais estreita na tela |
+| 23. Validar todas do chamado | resolver_validar | C+A, R:549 | R:370,381 | botão da lista por estado, `app/templates/chamados/partials/_lista_chamados.html:82-83` | CB:245,253 | Resolver mais estreita na tela |
+| 24. Reenviar questionário | reabrir_disputa_supervisao | G+(C ou A), RC:326; V:65 | V:1556,1568,1605 | A, M:126,413 | V:1556,1568 | Resolver mais larga na tela; servidor compartilha C ou A |
+| 25. Conferir data | conferir_data_pergunta | C, RC:337 | V:1462 | A+C no contexto parcial, M:126,177; F:873 | V:1462 | Resolver mais larga na tela |
+| 26. Encerrar perguntas sem resposta | encerrar_disputa_admin | T, RC:322,348 | DA:52,37 | T, FC:12; `app/templates/chamados/disputa_admin.html:16` | DA:37,53 | igual |
+| 27. Reabrir pela TI | resolver_decidir | T+A, RC:371-375 | F:1108; AD:325 | T+A, M:126,431 | F:1108; AD:325 | igual |
+| 28. Perguntar ao colaborador/orfãos | resolver_decidir | G, RC:314,365 | F:1055; AD:246 | G, M:665 | F:1055 | igual |
+| 29. Regularizar disputa | resolver_decidir | A, RC:371,382 | F:1108,1213 | A, M:126,398 | F:1108,1213 | igual |
+| 30. Aplicar hora escrita na conversa | resolver_decidir | A, RC:371,391 | F:1108,1110 | A, M:126,143 | F:1108,1110 | igual |
+| 31. Regularizar batidas, abrir lotes | regularizacao_painel | G+S, RC:359 | `app/chamados/views_regularizacao.py:19,28` | link direto, FC:19 | mesma rota | Resolver mais estreita na tela |
+| 32. Aceitar folga sugerida | detalhe_local | G+A, RC:274,462 | V:474,487 | A, M:595 | V:474,487 | igual |
+| 33. Confirmar cadastro errado | detalhe_local | G+A, RC:280,462 | V:494 | A, M:611,614 | V:474,494 | igual |
+| 34. Realocar escala | detalhe_local | G+A, RC:282,462 | V:474,515 | A, M:611,623 | V:474,515 | igual |
+| 35. Aplicar proposta de escala | resolver_decidir | `editar_escalas`+A, RC:295,462 | F:1008; `app/chamados/services/proposta_no_fio.py:136` | proposta presente, M:50 | mesma função, F:1013 | Resolver mais estreita na tela |
+| 36. Recusar proposta de escala | resolver_decidir | `editar_escalas`+A, RC:295,462 | F:1016; `app/chamados/services/proposta_no_fio.py:168` | M:57 | mesma função | Resolver mais estreita na tela |
+| 37. Trocar plantão | ponto:troca_de_plantao_confirmar | edição de escalas e ausências, RC:300; CG:92 | `app/ponto/views_troca_de_plantao.py:38,48,92` | calendário, CG:92 | mesma rota | igual |
+| 38. Desfazer troca | ponto:troca_de_plantao_desfazer | mesmas permissões, `app/templates/ponto/partials/_troca_de_plantao.html:12` | `app/ponto/views_troca_de_plantao.py:38,114` | calendário, CG:92 | mesma rota | igual |
+| 39. Autorizar HE | resolver_he | `autorizar_he`, R:542; RH:76 | RH:147; `app/ponto/portas/he.py:206` | PV:988 | mesma porta HE, PV:508 | igual |
+| 40. Dar ciência HE individual | resolver_he | `autorizar_he`, RH:82 | RH:147 | Gestão HE, PV:988 | `app/ponto/portas/he.py:206` | igual |
+| 41. Ciência HE em lote | resolver_he | `autorizar_he`, RH:86 | RH:147 | Gestão HE, `app/templates/ponto/gestao_he.html:144` | PV:555 | igual |
+| 42. Inverter batida | ponto:flip_batida | K+P, CV:2274,2286; CG:142 | PV:3516 | calendário, CG:142 | PV:3516 | igual |
+| 43. Retratar batida | ponto:retratar_batida | K+P, CG:142 | PV:3533 | calendário, CG:142 | PV:3533 | igual |
+| 44. Desfazer retratação | ponto:desfazer_retratacao | K+P e prazo, CG:146 | PV:3545 | calendário, CG:146 | PV:3545 | igual |
+| 45. Trabalhou | ponto:veredito_celula | K+P, CG:159; VD:58 | PV:3604 | só na Resolver embutido; calendário | PV:3604 | igual |
+| 46. Falta/refazer falta | ponto:veredito_celula | K+P, VD:61,71 | PV:3604 | calendário, VD:61,71 | mesma rota | igual |
+| 47. Justificar dia | ponto:veredito_celula | K+P, VD:62 | PV:3604 | calendário, VD:62 | mesma rota | igual |
+| 48. Abonar dia | ponto:veredito_celula | K+P, VD:76-80 | PV:3604,3640 | calendário, VD:76 | mesma rota | igual |
+| 49. Trabalharam, lote | ponto:veredito_celula | K+P, VL:10 | PV:3604,3656 | calendário, VL:10 | mesma rota | igual |
+| 50. Faltas, lote | ponto:veredito_celula | K+P, VL:11 | PV:3604,3656 | calendário, VL:11 | mesma rota | igual |
+| 51. Justificados, lote | ponto:veredito_celula | K+P, VL:13 | PV:3604,3656 | calendário, VL:13 | mesma rota | igual |
+| 52. Cobrar este dia | cobrar_dia | K+P+S, CV:2317; VD:64 | CB:426,430 | calendário mostra sob P, VD:64 | CB:426,430 | Resolver mais estreita na tela |
+| 53. Validar hora pelo calendário | ponto:veredito_celula | K+P, CG:159; `app/colaboradores/services/calendario.py:169` | PV:3604; `app/ponto/services/veredito_celula.py:342` | fio exige A, M:126,287; calendário usa P | F:1108 no fio; PV:3604 no calendário | Resolver mais larga frente ao fio; igual à porta do calendário |
+| 54. Tornar feriado dia de trabalho | ponto:feriado_vira_trabalho | K+`editar_escalas`, CG:98; CV:2304 | PV:3737 | calendário, CG:98 | mesma rota | igual |
+| 55. Ver ausência/desfazer abono | ponto:lista_ausencias | P; rótulo depende de `editar_ausencias`, CG:155-156 | PV:2217; PV:2179 | calendário, CG:155 | mesmas portas | igual |
+| 56. Abrir quadro ADMIN | resolver_escala_admin | porta geral, CV:2309 | R:76,410,512 | só na Resolver; ADMIN do calendário | R:76 | Resolver mais larga se apenas mudar a porta |
+| 57. ADMIN: aplicar escala | escala:aplicar_proposta_da_lista | G, sem recorte por posto, R:101 | `app/escala/views.py:830` | só na Resolver ADMIN; Cadastro x Realidade | mesma rota | igual |
+| 58. ADMIN: vincular escala | colaboradores:vincular | edição cadastro + escalas, R:103 | CV:43,502 | tela de vínculos, CV:41 | CV:43,502 | igual |
+| 59. ADMIN: folgas | escala:plano_folgas | `ver_escalas` e vínculo visível, R:105 | `app/escala/views_plano_folgas.py:28,40` | Plano de Folgas | mesma rota | igual |
+
+Contagem por classificação principal da última coluna. Aprovar e rejeitar ausência têm diferenças nos dois sentidos.
+
+Não encontrei botão próprio de histórico médico na Resolver. A porta existente é `historico_atestados`, com `ver_ausencias`. PV:3076,3079. O histórico da conversa e o histórico de HE estão nas linhas 3 e 7.
+
+## 2. O que só se lê
+
+- **Previsto, batidas, tipo do dia, diferenças de horário e GPS:** a gaveta entrega esses dados sem pedir K. O calendário exige K, mas o relógio resumido exige somente a porta geral. R:537,556; `app/chamados/services/resolver.py:360-392`; RP:139-150.
+- **Respostas:** a lista mostra a última declaração e a gaveta reúne as respostas do caso. A Central já permite ler o fio inteiro sem autorização para agir. `app/chamados/services/resolver.py:242,270,385`; V:792,810.
+- **Ausência:** datas, dias de trabalho/folga e data da entrega aparecem pela porta geral. O documento exige `ver_ausencias`. RC:229-244. O servidor do documento repete essa trava. PV:2153.
+- **HE:** dias, minutos e decisões anteriores exigem `ver_folha` ou `autorizar_he`. A Central já oferece esse mesmo acesso pela pílula HE. V:895,904; R:518; RH:45,76.
+- **Espelho:** competência ou semana, com K. R:556-566; CV:2274.
+- **Telefone:** a Resolver exige K; o fio já recebe a ficha com contato. R:576; `app/colaboradores/services/ficha.py:267,271`.
+
+## 3. As quatro contas se mudar somente a porta
+
+| Conta | O que aparece | O que o servidor recusa / diferença |
+|---|---|---|
+| Só DP, direitos de faltas | Todos os casos, datas e respostas. Aprovar/rejeitar ausência própria da área. HE oculta se faltarem ambos os direitos de leitura. RC:252,260,462; V:895 | Lote de validação da Supervisão, HE sem autorização e atos dependentes de A fora do DP. CB:448; RH:147; F:1108. Se for staff, também poderá encerrar perguntas como na Central. DA:37 |
+| Só Supervisão | Decisões dos chamados de sua área; calendário com K+P; HE se possuir um dos direitos correspondentes. RC:462; CV:2286; V:895 | Ausência sem edição, HE sem autorização, atos de outra área. PV:2806,2911; RH:147; F:1108. Se staff, T passa |
+| TI | Acesso geral; com os direitos semeados e competência TI, vê os atos correspondentes. `app/colaboradores/mixins.py:411-428`; R:545 | Recusas por estado e alcance continuam. R:361-382,625-632 |
+| Conta sem Central | Resolver não abre | 404 nas portas próprias, pois G continua exigida. V:51; R:47 |
+
+**Atenção:** o calendário permite validar hora pela permissão de regularizar batida, enquanto o fio exige autorização da área. Uma conta com P e fora da área pode encontrar essa decisão na Resolver embutida, pela porta de calendário já existente. PV:3604; F:1108; `app/ponto/services/veredito_celula.py:342`. A ocorrência concreta nas quatro contas é [nao verificado].
+
+O DP sem `autorizar_he` não autoriza HE. O DP com `ver_folha` ainda a lê. A semeadura atual do DP inclui `ver_folha`. Portanto, o caso de origem precisa de uma conta com os direitos de faltas especificados no aval. `app/colaboradores/mixins.py:400-410`; V:895; RH:147.
+
+## 4. Só da TI — ADMIN
+
+| Lugar | Pergunta hoje |
+|---|---|
+| Calendário, oferta do botão | `pode_abrir_resolver`, CV:2309 |
+| Rota do fragmento roxo | `_exige_acesso`, R:75-76 |
+| Pessoa indicada na URL da lista | `_exige_acesso` e depois `_pessoa_escala_admin`, R:409-410 |
+| Quadro da escala na gaveta | `_exige_acesso` e depois `escala_admin`, R:511-516 |
+
+Os quatro passam hoje por G + `ver_saude_sistema`. `app/colaboradores/mixins.py:368`. Nenhum quinto consumidor específico do ADMIN encontrado no censo. O fragmento é renderizado em `app/templates/colaboradores/calendario_partial.html:53`.
+
+Demais consumidores da porta geral: validação R:360, cobrança R:392, lista R:409, pessoa R:511, conversa R:594, decisão R:641, HE R:679. A origem de atos compartilhados também pergunta pela porta, V:57-60, usada na conferência V:1459, reenvio V:1555 e encerramento DA:52.
+
+## 5. Diferença entre texto e código — AVISO
+
+- **Encerrar disputa, só TI:** `app/docs/CORTES.md:2113,2984`. A Central aceita qualquer `is_staff` ou membro de `admin_ti`. DA:37.
+- **Reabrir pela TI:** RC:376; comentário e recusa AD:316,326. O código aceita T, acrescentando a área do chamado no fio. AD:272; F:1108.
+- **Aprovação de exceção:** comentário diz gestor e `admin_ti`, mas `is_staff` também passa. V:70-74.
+- **Documento de ausência:** comentário diz somente staff, mas a porta aceita qualquer conta autorizada em `ver_ausencias`. PV:2148,2153.
+
+Para a sessão contar: contas ativas com **T e sem `ver_saude_sistema`**. Para reabertura, cruzar também com A de cada chamado. Para distinguir pertencimento real à TI do direito emprestado, conferir a competência do setor. `app/colaboradores/mixins.py:128,338-365`; AD:272; F:1108.
+
+Quantidade de contas em produção em cada condição: [nao verificado]. Os anexos fornecidos não contêm esse censo.
+
+## 6. Menor mudança
+
+| Linhas a tocar | Mudança | Estimativa de produto |
+|---|---|---:|
+| `app/colaboradores/mixins.py:368` | Porta geral igual a G; pergunta própria ADMIN conserva G + saúde do sistema | 5–7 |
+| CV:7,2309; R:32,76,410,512 | Usar pergunta ADMIN nos quatro lugares, com recusa antes da leitura especial | 9–12 |
+| R:48; RC:252,260,295,462 | Acertar oferta de ausência e proposta pela autoridade da porta correspondente; evitar que a guarda genérica A esconda atos com direito próprio | 7–11 |
+| R:549; RC:326,337 | Preservar as guardas de servidor de validação, reenvio e conferência | 0–3 |
+
+**Estimativa: 21–33 linhas de produto e 115–150 de teste** [nao verificado]. Cabe no teto em princípio. A equivalência entre validar hora no fio e pelo calendário precisa ser conferida antes de fechar o construtor, pois as duas portas existentes perguntam direitos diferentes. F:1108; PV:3604. [nao verificado]
+
+Testes que acompanham a mudança: [nao verificado]
+
+- `app/chamados/tests/test_resolver.py:132` — passar a testar G.
+- `app/chamados/tests/test_resolver_decide.py:814` — separar abertura, leitura de HE e autorização.
+- `app/chamados/tests/test_resolver_mais_portas.py:326,354` — origem compartilhada com a nova porta.
+- `app/chamados/tests/test_escala_botao_admin.py:46,61,108` — pergunta própria e recusa dos três endereços especiais.
+- `app/chamados/tests/test_resolver_decide.py:667,1011,1030,1352` e `app/chamados/tests/test_resolver_gaveta.py:269` — paridade de área, ausência e calendário.
+
+## 7. Quem mais muda
+
+- Toda conta que satisfaz G sem `ver_saude_sistema` ganha a Resolver. V:51; `app/colaboradores/mixins.py:368`.
+- O botão Resolver da Central deve acompanhar a mesma pergunta geral, conforme `app/docs/CORTES.md:2980`. Não encontrei esse botão implementado na cópia examinada de `app/templates/chamados/painel_gestao.html`. Sua implementação no ar é [nao verificado].
+- A virada das contas altera a fonte de `tem_acao`, o alcance e os departamentos, conforme `app/docs/CORTES.md:2921-2924`. A presente obra pode conservar as perguntas existentes.
+- A abertura e os atos dependem dos direitos efetivos de cada conta, não apenas do rótulo DP ou Supervisão. `app/colaboradores/mixins.py:128,338-365`.
+
+**Conclusão:** bloquear a abertura do ADMIN junto com a mudança geral e conferir a diferença entre as duas portas de validar hora. R:76,410,512; CV:2309; F:1108; PV:3604.
+
+Leitura estática, sem prova no navegador ou em produção. Hash Git da cópia [nao verificado]. Nenhum teste executado. [nao verificado]
+
+## 29/12 22:25 · sessao 69c8efb4cd22 · O280 · leitura · origem=Code
+
+RESUMO: pausa e janela ainda chegam julgadas pelo v2 | produto 148 | teste 138 | casos 26 | leis 14 | proximo: brief do construtor | onde: app/ponto/calculador/alimentacao.py:96-195
+
+## 1. Mapa curto
+
+- A fatia 3 depende exclusivamente da porta de dia e pares da fatia 2. A prova verde da fatia 2 está [nao verificado]. [nao verificado]
+- O calculador já recorta segmentos, soma trabalho e aplica rubricas. Ainda recebe do v2 as pontas efetivas, intervalos, desconto da pausa, base da HE e indenização da pausa pré-assinalada. `app/ponto/calculador/alimentacao.py:35-47,107-195`
+- `periodo_do_dia` recebe os intervalos julgados. `reler` ainda consulta carimbos financeiros do v2, inclusive a base da HE. `app/ponto/calculador/periodo.py:335-354,764-801`
+- A fatia entrega os fatos necessários às regras 4–9 e 35 do mapa. A unificação da indenização permanece na 6, o noturno na 7 e as rubricas da HE na 8. Fonte: x_3, seção 6.1.
+- A cópia está acessível. A confirmação independente do hash por Git, a situação dos arquivos em voo e os resultados da suíte estão [nao verificado]. [nao verificado]
+
+## 2. Censo dos leitores e escritores
+
+Referências abreviadas neste dossiê: `A` = `app/ponto/calculador/alimentacao.py`, `P` = `app/ponto/calculador/periodo.py`, `R` = `app/ponto/calculador/regras.py`, `M` = `app/ponto/motor_calculo_v2.py`, `B` = `app/ponto/tests/test_o280_bateria_da_lei.py`, `L` = `app/docs/LEIS.md`, `C` = `app/docs/CORTES.md`.
+
+**leitores:**
+
+- `segmentos_do_motor` — `insumos_do_calculador`, uma vez por resultado. A:350-362.
+- `pausas_descontadas_do_motor` e `entrada_e_pausas_da_base` — alimentação e releitura, por período. A:156-195, P:764-785.
+- `segmentos_do_par` — alimentação e período do dia, por par fechado. A:163,192, P:353.
+- `periodo_do_dia` — releitura, por período e novamente quando há base distinta. P:776-785.
+- `insumos_do_calculador` e `rubricas_por_dia` — fechamento lateral por colaborador/competência. `app/ponto/services/fechamento.py:1525-1556`.
+- As mesmas duas funções — DIFF, por colaborador. `app/ponto/management/commands/diff_calculador.py:345-346,451-461`.
+- Pontas efetivas, pausa, minutos da base — noturno, HE, pontualidade e releitura. M:1149-1185,3014-3015, A:107-192, P:764-801, R:414,453-460.
+- `intervalos_do_turno` — adaptador, realizado, grade e motor. `app/ponto/adaptador_motor.py:53,81`, `app/ponto/turnos.py:739`, `app/escala/utils.py:457-468`, M:2223,3003,3456.
+- `pausas_abaixo_do_piso` — mesmos fatos da geometria e serviço de piso. `app/ponto/turnos.py:532-550`, `app/ponto/services/piso_intervalo.py:26,56`.
+- `periodos_do_dia` — chamados, turnos, motor, Cadastro x Realidade e exportação. `app/chamados/juizes.py:1094`, `app/ponto/turnos.py:1583,1645`, M:638,677,2227, `app/escala/services/cadastro_realidade.py:286,301`, `app/folha/export.py:1389-1394`.
+- `intervalo_cadastrado` — validação da escala, juiz da ata, calculador, DIFF e motor. `app/escala/models.py:679,1049`, `app/ponto/juiz_batida.py:375,417`, P:518-519, A:480, M:945,1208-1213,2242.
+- `entrada_efetiva`, `saida_efetiva`, marcos e limites — motor e calculador. M:1820-1822,1971,2021, A:274, R:30-31.
+- Recortes da janela — espelho, calendário, tela e PDF. `app/ponto/services/espelho.py:438-444,742-768`, `app/ponto/views.py:163-164`, `app/templates/ponto/espelho.html:204`, `app/colaboradores/services/calendario.py:607-613`, `app/relatorios/pdf_espelho.py:651`.
+- Decisões HE — motor, Gestão de HE, retrato de pendências, ponta pequena e rescisão. M:1655-1677, `app/ponto/services/gestao_he.py:69-95,123`, `app/ponto/services/he_pendente_lavrado.py:220,297`, `app/ponto/services/ponta_pequena.py:53`, `app/folha/services/rescisao_txt.py:63-86`.
+- Cadastro da janela por empresa — motor, espelho, calendário e exportação. M:1648-1650,1919-1925, `app/ponto/services/espelho.py:438-444`, `app/colaboradores/services/calendario.py:610-613`, `app/folha/export.py:1179`.
+- TXT — lê rubricas do fechamento e pendências HE. `app/folha/export.py:491-519,1179-1222`, `app/folha/porta_export.py:192,545`.
+- Versão lateral `oraculo` — comandos de lavra, fotografia e auditoria. `app/ponto/management/commands/recalcular_fechamento.py:81-92,202`, `app/ponto/management/commands/lavrar_dias_pagos.py:52,125`, `app/chamados/services/foto_e4b.py:300`.
+
+**escritores:**
+
+- Pontas efetivas e intervalos do período — `MotorBase._carimbar_segmento`. M:2259-2267.
+- Base da HE — `_escrever_base_da_he` e `_gravar_base_da_he`. M:2071-2087.
+- Desconto e recuperação da entrada — corpos dos motores e `_recuperar_entrada`. M:2089-2100,3246-3269,3710-3722.
+- Pausa pré-assinalada — `_pausa_pre_assinalada`. M:2194-2257.
+- Resultado da releitura — `reler`, nos objetos do ensaio. P:790-820.
+- Decisão HE — `_gravar`, `decidir_he`, atos em lote e revogação. `app/ponto/portas/he.py:46-96,224-237,263-294,424-458,563-651`.
+- Cadastro da empresa — `atualizar_empresa`, admin e comando específico. `app/colaboradores/services/estrutura.py:88`, `app/colaboradores/admin.py:37`, `app/ponto/management/commands/aplicar_janela_he_total.py:101-129`.
+- DNA dos marcos e pausas — produtor da célula. `app/ponto/management/commands/gerar_celulas.py:36-89`.
+- Dinheiro diário pago e versão lateral — fechamento. `app/ponto/services/fechamento.py:1470-1497,1537-1556`.
+- **Novo escritor em memória:** somente a porta proposta da fatia 3, com retorno próprio e sem campos persistidos. Base do isolamento: A:50, `app/ponto/services/fechamento.py:1567-1577`.
+
+A frequência acima é a do código. Frequência efetiva em produção e exaustividade de chamadas dinâmicas [nao verificado].
+
+## 3. Quem responde
+
+| Pergunta | Autoridade e resposta | Entrega atual do v2 e regra |
+|---|---|---|
+| Qual foi a pausa batida? | `intervalos_do_turno(turno)` devolve pares de instantes julgados; `pausas_abaixo_do_piso(turno)` devolve os inferiores a 15 min. `app/ponto/turnos.py:485-550` | M:3246,3710 condiciona desconto pela duração. Pausa reconhecida sai do trabalho, inclusive na jornada curta. L:79-82, CLT art. 71 §2. |
+| Qual o papel das marcas? | `periodos_do_dia(celula,tipo_escala,*,com_intervalo=True,vinculos_por_id=None,ata_recusada=False,conferir_tipo_nominal=False)` devolve bordas, pausas, fonte, orfandade, dúvida e abertura. `app/ponto/juiz_batida.py:225-445` | M:638,677,2227. A ata resolve papel; o instante exato vem da batida. L:121-122. |
+| Qual a pausa cadastrada? | `EC.pausas_do_dia(data,celulas=...)` e `intervalo_cadastrado(tipo_escala,dia,*,cadastro=True,pausas=...)` devolvem janelas e minutos/fonte. `app/escala/models.py:1433-1475`, `app/ponto/juiz_batida.py:136-188` | M:2194-2257 decide elegibilidade e recorte. L:71,79-82. |
+| Quando a fixa sai? | Ata fechada/alinhada, cadastro do dia e janelas alcançadas. Duração sem horário segue corte próprio. `app/core/juizes.py:1218-1225`, C:954,1002,1015,1018 | M:2194-2257 cobre janelas fixas em ramos específicos. Duração sem horário exige tratamento explícito conforme C:954,1018. |
+| Onde caem os marcos? | `marco_no_dia`, `marco_de_saida`; `turno_cruza_meia_noite(hi,hf)`. Datetimes locais conscientes do fuso. `app/ponto/janela_he.py:20-61` | M:1763-1925 resolve antes de clipar. L:117,119. |
+| Cadastro descreve o dia? | Predicado puro `_ContextoPontualidade._cadastro_nao_descreve`, que já empresta a autoridade. R:90-126, M:2358-2373 | Julgamento pelas duas bordas cruas do dia, ambas estritamente além de 180 min. L:118. |
+| Qual a janela da HE? | `entrada_efetiva(entrada,hi,piso_min,teto_min,extra_min,dia)` e `saida_efetiva(saida,marco_saida,piso_min,teto_min,extra_min,dia)` devolvem instante, minutos fora e excesso de teto. `app/ponto/janela_he.py:107-200` | M:1946-2066 compõe trabalho e base HE. L:117 contém as duas emendas factuais. |
+| HE fixa autorizada? | `EC.extra_declarada_do_dia(data,celulas=...)`, minutos antes/depois. `app/escala/models.py:1477-1504` | M:1595-1629 memoiza. A célula existente responde inclusive zero. |
+| Dia autorizado? | `DecisaoHE.objects.vigentes()` unido às recusas do sistema; mapa carregado com estado por dia. `app/ponto/models.py:1306-1378`, M:1655-1677 | Autorizado libera ambas as pontas; recusa conserva o padrão. Falha da consulta é distinta de consulta vazia. L:117. |
+| E folga/feriado? | `eh_dia_trabalho`, `escala_certa_no_dia` e classificação do feriado, entregues pela alimentação. `app/core/juizes.py:193-197`, `app/escala/services/escala_certa.py:49` | M:1679-1760 bloqueia o dia elegível integralmente fora da janela. Feriado com escala certa segue as ressalvas de L:117. |
+
+## 4. Contrato da porta nova
+
+**Proposta:** `pausa_e_janela_dos_julgados(dias_pareados, *, cadastro_por_dia, decisoes_he)` em `app/ponto/calculador/pausa_janela.py`. Complementa a porta da fatia 2. Endereço definitivo desta última [nao verificado]. Base: A:50-195, P:288-354.
+
+- Entrada da fatia 2 por `(colaborador_id, dia_da_jornada, vínculo)`: período, bordas cruas, pausas reconhecidas, marcas em dúvida, turnos separados e identificação das batidas de origem. L:119,121-122,155.
+- Cadastro carregado por dia: célula/DNA/ata, vínculo e tipo, marcos, pausas, previsto, empresa, configuração da janela, HE declarada, classificação trabalho/folga/feriado e certeza. `app/escala/alimentacao.py:248`, `app/escala/models.py:1365-1504`, M:1763-1925.
+- Retorno por período: envelope factual, envelope da base HE, pausas julgadas e recortadas em cada envelope, segmentos líquidos, duração sem horário quando aplicável, minutos fora do trabalho, minutos de ponta pendentes de HE, fonte, estado e pendências. A:50-195, R:729-743.
+- Instantes conservam segundos e microssegundos. Medidas em minutos são `total_seconds()/60`. A ata pode reconhecer uma marca em HH:MM e a batida correspondente fornece o instante original. L:121, P:353, `app/ponto/juiz_batida.py:344-445`.
+- Ausência de resposta permanece identificada. Par incompleto conserva a parte fechada; marca avulsa ou em dúvida fica para o DP. L:122, P:335-354.
+- Sem célula, o juiz de vínculo e o cadastro aplicável continuam disponíveis. A evidência ausente para pré-assinalação fica declarada; a porta conserva a pausa efetivamente julgada. M:2194-2233, `app/escala/models.py:1433-1475`.
+- A troca de vínculo e o dia de competência chegam resolvidos da fatia 2. Pontas da madrugada usam o cadastro e a autorização desse dia, inclusive na fronteira entre competências. L:119,155.
+- Carregamento por empresa e janela, incluindo bordas temporais da fatia 2, antes do laço de pessoas. Mapas de células `(id,dia)`, vínculos com tipo, batidas apuráveis e decisões por `(id,dia)`. A consulta de decisões segue o modelo de lote de `app/ponto/services/he_pendente_lavrado.py:217-221`, com a união exigida em M:1667-1677.
+- A função pura recebe esses mapas completos. Nenhuma consulta ao banco por pessoa ou período. `app/ponto/tests/test_s5b_porta_unica.py:182-245`, B:3744-3769.
+
+## 5. Decisões para construir
+
+- **D-1** — Acrescentar a etapa à porta da fatia 2 e criar modo explícito de leitura no DIFF, antes da chamada à autoridade financeira atual. `app/ponto/management/commands/diff_calculador.py:148-155`.
+- **D-2** — Consumir os períodos e o papel das marcas já julgados; recuperar os instantes exatos pela identidade fornecida pela fatia 2. L:121, `app/ponto/turnos.py:485-550`.
+- **D-3** — Descontar toda pausa reconhecida dentro do envelope factual, qualquer que seja a duração do trabalho. L:82, CLT art. 71 §2.
+- **D-4** — Medir cada período separadamente. O vão entre jornadas separadas, mesmo atribuídas ao mesmo dia, permanece fora da pausa. P:119-126, `app/ponto/calculador/nucleo.py:116-135`.
+- **D-5** — Pausa real e resposta sobre pausa inferior ao piso precedem a pré-assinalação. Preservar a resposta do juiz sem fabricar uma pausa fixa adicional. M:2219-2233, L:79-82.
+- **D-6** — Para fixa elegível, consumir todas as janelas do DNA e encadeá-las pelo leitor existente `cadeia_do_dia` ou produtor canônico de marcos. Recortar pela interseção. `app/escala/utils.py:354-365`, `app/ponto/management/commands/gerar_celulas.py:36-66`, M:2270-2315.
+- **D-7** — Duração sem horário: publicar o desconto devido acima de quatro horas, com fonte e eventual pergunta; carregar primeiro contra base e trecho diurno. A distribuição financeira posterior recebe esse fato. C:954,1015,1018.
+- **D-8** — Julgar L-084 uma vez pelas bordas do dia, antes dos recortes. Ambas acima de 180 min retiram o dia da janela e da presunção de pausa pelo horário incompatível. L:118, R:90-126.
+- **D-9** — Aplicar vigência, ativação, piso, teto de cada ponta, HE declarada e decisão do dia. Usar os dois helpers da janela com parâmetros explícitos. M:1630-1653, L:117.
+- **D-10** — Construir primeiro a base HE. Ancorar o marco de saída pelo dia julgado. Para medir a sobra da saída, usar `saida_efetiva` com o marco absoluto e `dia=None`, pois o parâmetro `dia` ativa a exceção factual dentro do helper. `app/ponto/janela_he.py:41-61,180-200`.
+- **D-11** — A saída factual conserva o trecho posterior pelo texto emendado da L-097, inclusive a saída de turno diurno depois da meia-noite. A entrada factual antecipada é conservada no alcance autorizado para turno que cruza, 12x36 e Comercial. `app/docs/PROMPTS.md:2846,2928,3052,3065`, C:961, L:117.
+- **D-12** — Intersectar a base com o envelope factual. Par integralmente fora da base gera base vazia, sem duração negativa. Conservar o fato e sua pendência. M:2056-2066, B:5042-5060.
+- **D-13** — Recortar a pausa duas vezes, uma em cada envelope; somar os segmentos pelo núcleo existente. O noturno futuro recebe o envelope inteiro e os intervalos. P:288-305,487-512.
+- **D-14** — Separar minutos excluídos do trabalho dos minutos pendentes de autorização HE. Preservar as entradas distintas da pontualidade. L:113,117, C:961.
+- **D-15** — Folga comum elegível sem autorização tem base bloqueada; feriado elegível segue o corte próprio, respeitando recusa e consulta indisponível. A classificação salarial chega das fatias correspondentes. M:1679-1760, L:117.
+- **D-16** — Entregar fonte, duração devida, gozo e evidência de pré-assinalação à fatia 6. O piso 4–6 h está respondido pelo O270; a resolução da indenização e do pino correspondente fica na fatia 6. `app/docs/BACKLOG.md:1774`, B:3682-3707.
+- **D-17** — A saída da porta alimenta a bateria e o DIFF diretamente, usando `segmentos_do_par` e `minutos_do_oraculo` por período. A cadeia lateral continua consumindo a porta atual. P:288-305, `app/ponto/calculador/nucleo.py:104-135`, `app/ponto/services/fechamento.py:1525-1556`.
+
+## 6. Casos pela lei, antes do código
+
+Todos os horários abaixo são de 2026, salvo os explicitamente de 2027. `D` = 20/12 e `D+1` = 21/12. `W` = trabalho factual líquido da pausa; `H` = base líquida da HE; `I` = indenização da pausa. As configurações sintéticas são propostas de teste. [nao verificado]
+
+Arquivo de destino dos 26 grupos: `app/ponto/tests/test_o280_f3_pausa_janela.py`, novo, integrante da bateria pela regra. Referência da integração: B:3639-3717,4972-5252.
+
+| Caso | Cadastro | Batidas | Resposta da lei, em minutos | Lei/fonte |
+|---|---|---|---|---|
+| 1. Origem col1102 | 12x36 sintético 19–07, pausa 01–02, marcas intermediárias de intervalo | D 18:57; D+1 01:01,02:01,06:51 | W=364+290=654, H=651 com janela ativa sem autorização, I=0 | C:3663, x_1; L:79-82,117,119 |
+| 2. Segundos da origem | Mesmo cadastro sintético | D 18:57:00; D+1 01:01:30,02:01:00,06:51:30 | W=364,5+290,5=655; pausa 59,5; I=0 pela tolerância | L:80; segundos reais [nao verificado] |
+| 3. Pausa em jornada curta | Pausa 12–13 | D 09:30,12:00,13:00,15:00 | W=150+120=270; pausa=60 | L:82, B:3639 |
+| 4. Duas pausas | 08–19, 12–13 e 16–16:15 | D 08:00,12:00,13:00,16:00,16:15,19:00 | W=660−75=585; pausa=75 | L:82, B:3709 |
+| 5. Pausa deslocada | 08–19, intervalo devido 60, pausa reconhecida | D 08:00,14:40,15:10,19:00 | W=660−30=630; I=30 | L:80-82, B:3815 |
+| 6. Abaixo do piso da geometria | Par assinalado, duração 14:59 | D 08:00,12:00,12:14:59,17:00 | Juiz publica pausa abaixo do piso, trabalho=540; conservar evidência | `app/ponto/turnos.py:485-550` |
+| 7. Piso exato | Pausa assinalada | D 08:00,12:00,12:15,17:00 | Pausa reconhecida=15; W=540−15=525 | `app/ponto/turnos.py:485-550` |
+| 8. Pausa cruza a borda da janela | 08–17, janela ativa | D 07:30,07:50,08:20,17:00 | Envelope efetivo 08–17; pausa alcançada=20; W=H=520 | L:82,117; M:2270-2315 |
+| 9. Fixa congelada | DNA 11–12; template atual 10–11:30; ata fechada | D 07:00,19:00 | W=720−60=660; fixa=60; I=0 se pré-assinalada | L:71,79-82; `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:355-365` |
+| 10. Fixa parcialmente alcançada | 18–19, sem janela HE ativa, ata válida | D 10:00,18:20 | W=500−20=480; pausa recortada=20 | L:82; `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:408-420` |
+| 11. Fixa inteiramente fora | Mesmo cadastro | D 10:00,17:30 | W=450; desconto=0 | L:82; `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:421-443` |
+| 12. Par dentro da fixa | Pausa 11–12, ata válida | D 11:15,11:45 | W=30−30=0 | L:82; `app/ponto/tests/test_intervalo_pre_assinalado_contrato.py:549-566` |
+| 13. Duração sem horário | 60 min, sem batida de pausa e sem trilha de indenizável | D 08:00–12:00; variante 08:00–12:01 | W=240; variante W=241−60=181 com desconto e pergunta pertinente | C:954,1018 |
+| 14. Autorização | 12x36, 19–07, pausa 01–02; autorizado em D | D 18:30; D+1 01:00,02:00,07:30 | W=H=780−60=720; pendências=0 | L:117 |
+| 15. Recusa/silêncio | Mesmo cadastro, `nao` ou mapa consultado vazio | Mesmas marcas do 14 | W=720; H=720−60=660; 30+30=60 pendentes ou recusados | L:117 |
+| 16. HE fixa, piso e teto | Entrada 08, extra declarada 20, piso 0, teto 60 | D entrada 07:40, 07:39:59, 06:40 ou 06:39 | Sobras=0; 1/60; 60; 61. Só 61 excede teto. | `app/ponto/janela_he.py:85-136`, L:117 |
+| 17. Cauda diurna | 08–17, pausa 12–13, saída ativa | D 08:00,12:00,13:00,17:30 | W=570−60=510; H=540−60=480; ponta=30 | L:117, `app/docs/PROMPTS.md:3065` |
+| 18. Diurno passa da meia-noite | 15–23:50, pausa 19–20 | D 15:00,19:00,20:00; D+1 00:10 | W=550−60=490; H=530−60=470; ponta=20 | L:117,119, `app/docs/PROMPTS.md:2928` |
+| 19. I28, cauda em segundo par | 19–07, previsto 720, D+1 folga, janela ativa | D 18:51; D+1 07:04,07:32,07:43, dois períodos julgados | W=733+11=744; H=720+0=720; HE de ponta sem autorização=0 | B:5092-5127,5234-5252, L:117 |
+| 20. Par todo antes do marco | 19–07, janela ativa, período do dia já julgado | D 17:30–18:30 | W=60; H=0, base vazia | B:5042-5060, L:117 |
+| 21. L-084 | Escala 14:40–23, pausa 18–19 | D 10:00:07.385–18:20:57.797 | Ambas pontas distantes; W≈500,84 íntegros; sem pausa presumida | L:118; `app/ponto/tests/test_v3_pausa_l084.py:74-85,130-149` |
+| 22. Folga | Folga comum certa, previsto 0, janela ativa, sem decisão | D 08:00–12:00 | Fato=240; base liberada=0; pendência=240 | L:117, M:1679-1760 |
+| 23. Sem célula | Vínculo conhecido, horário 08–17, sem pausa declarada | D 08:00,12:00,13:00,17:00, pausa julgada | W=540−60=480; nenhum marco de pausa inventado | L:82,121; `app/escala/models.py:1433-1475` |
+| 24. Avulsa e turno aberto | 08–17 | D 08:00,12:00,13:00 | Parte fechada=240; última marca aberta para DP | L:122, P:335-354 |
+| 25. Troca de vínculo | Vínculo novo em D+1 | D 22:00; D+1 02:00,06:00,11:00 | D=240; D+1=300; pausa entre eles=0 | L:155 |
+| 26. Virada da competência | 19–07, autorizado somente no dia seguinte, fronteira da janela mensal | 31/12 18:30; 01/01/2027 01:00,02:00,07:30 | Dia 31/12; W=720; H=660; decisão de 01/01 sem alcance | L:117,119; C:1016 |
+
+**Casos guardados da DIA a recuperar quando houver os fatos completos:**
+
+- Col922 20/12, col841 13/11 e col407 26/12 — pausa feita e paga; cadastro, marcas e segundos [nao verificado]. C:3666.
+- Col592 17/12, col502 01/12, col868 24/11, col382 19/12 e col788 19/12 — casos guardados; o último possui resposta de 12,4 min de indenização. Cadastro completo, batidas e aplicação do filtro posterior [nao verificado]. C:2278,2284,3613-3615.
+- Col992 18/12 — conta documentada 62
+
+[truncado em 20000 de 26290 caracteres]
+
+## 29/12 22:25 · sessao bd9d63bcb149 · O280 · leitura · origem=Code
+
+RESUMO: alimentação de dia e pares ainda depende do v2 | produto 218 | teste 158 | casos 20 | leis 8 + 5 cortes | proximo: brief do construtor | onde: app/ponto/calculador/alimentacao.py:96
+
+## 1. MAPA CURTO
+
+- O motor novo já soma pares com dia atribuído. A atribuição chega de `resultado.dia_da_jornada`, preenchido pelo v2. `app/ponto/calculador/nucleo.py:103-136`, `app/ponto/calculador/alimentacao.py:96-115`.
+- `periodo_do_dia` sabe calcular um período recebido. `reler` ainda recebe os períodos, as pontas efetivas e os carimbos do v2. `app/ponto/calculador/periodo.py:335-361,542-620,763-800`.
+- A casa já tem o pareador, o juiz da ata, o juiz do vínculo e a autoridade dos marcos. Falta o juiz que atribui a mesma jornada aos blocos separados por vão de até seis horas. `app/core/juizes.py:217-232`, `app/docs/CORTES.md:3554`.
+- A porta atual tem dois chamadores de produto, o fechamento e o DIFF. Cada um a chama por pessoa na apuração da competência. A frequência efetiva de execução é [nao verificado]. `app/ponto/services/fechamento.py:1527-1556`, `app/ponto/management/commands/diff_calculador.py:345-347,451-460`.
+- O hash não pôde ser confirmado pela árvore Git, ausente na cópia. A prova verde da fatia 1 permanece [nao verificado]. [nao verificado]
+
+## 2. CENSO
+
+Escopo dos leitores e escritores abaixo: código de produto e comandos da cópia. Frequência real em produção [nao verificado].
+
+**leitores:**
+
+- `segmentos_do_motor` — `insumos_do_calculador`. `app/ponto/calculador/alimentacao.py:350-362`.
+- `insumos_do_calculador`, `rubricas_por_dia` — fechamento lateral e DIFF. `app/ponto/services/fechamento.py:1527-1556`, `app/ponto/management/commands/diff_calculador.py:345-347,451-460`.
+- `minutos_do_oraculo` — alimentação, período, DIFF e oráculo antigo E6. `app/ponto/calculador/alimentacao.py:552-556`, `app/ponto/calculador/periodo.py:353`, `app/ponto/management/commands/diff_calculador.py:448`, `app/ponto/management/commands/e6_oraculo.py:163`.
+- `dia_da_jornada` — alimentação, releitura e regras. `app/ponto/calculador/alimentacao.py:97,227,275,406,586`, `app/ponto/calculador/periodo.py:601`, `app/ponto/calculador/regras.py:426`.
+- `dia_da_jornada` — dia pago, crédito, fechamento e espelho. `app/ponto/services/dia_pago.py:108-118,138,185,237,249,263`, `app/ponto/services/credito_parcial.py:72-80`, `app/ponto/services/fechamento.py:1250,1284,1487,1547`, `app/ponto/services/espelho.py:86,367`.
+- `dia_da_jornada` — janela HE, API, portão do TXT e DIFF. `app/ponto/janela_he.py:216`, `app/api/views.py:1488`, `app/folha/porta_export.py:106-109,348-350,593`, `app/ponto/management/commands/diff_calculador.py:217-236,299`.
+- `periodos_do_resultado` — espelho, auditoria, janela HE, fechamento e TXT. `app/ponto/services/espelho.py:1190-1234`, `app/ponto/services/esmeril_espelho.py:194-222`, `app/ponto/janela_he.py:203-227`, `app/ponto/services/fechamento.py:1241-1265`, `app/folha/porta_export.py:68-114`.
+- `periodos_do_dia` — chamados, Cadastro x Realidade, pareador, v2 e exportação. `app/chamados/juizes.py:1096`, `app/escala/services/cadastro_realidade.py:301`, `app/ponto/turnos.py:1645`, `app/ponto/motor_calculo_v2.py:677,2227`, `app/folha/export.py:1394`.
+- `papel_por_minuto_da_ata` — fechamento, juiz histórico, turno aberto e v2. `app/ponto/services/fechamento.py:410`, `app/ponto/turnos.py:1910,2309`, `app/ponto/motor_calculo_v2.py:560`.
+- `parear_turnos` — caminhos internos da casa e v2. `app/ponto/turnos.py:1544,1963,2315`, `app/ponto/motor_calculo_v2.py:563`.
+- `parear_turnos` — fila, órfãs, defesa de escala, semana e meio período. `app/chamados/services/fila_por_causa.py:197`, `app/ponto/utils_turno_orfao.py:31`, `app/escala/regua_defesa.py:153`, `app/escala/services/semana_do_posto.py:120`, `app/escala/services/meio_periodo.py:168`.
+- `parear_turnos` — diagnóstico, piso de intervalo, lastro e reconciliação. `app/ponto/services/diagnostico_escala.py:143`, `app/ponto/services/piso_intervalo.py:48`, `app/ponto/services/lastro.py:317`, `app/ponto/management/commands/reconciliar_fantasmas.py:98`.
+- `turnos_de_batidas` — propositor e v2. `app/escala/services/propositor.py:117,152`, `app/ponto/motor_calculo_v2.py:996`.
+- `_data_do_turno` — construção de `Turno`. `app/ponto/turnos.py:319-325`.
+- `_teto_da_jornada` e `_teto_s_da_jornada` — fecho normal, guarda da véspera e recuperação de abertos. `app/ponto/turnos.py:70,237,1071,1162,1440`.
+- `intervalos_do_turno` — adaptador, grade, realizado e v2. `app/ponto/adaptador_motor.py:81`, `app/escala/utils.py:468`, `app/ponto/turnos.py:739`, `app/ponto/motor_calculo_v2.py:2223,3003,3456`.
+- `batidas_apuraveis` — universo utilizado na apuração, nos chamados, na grade, no espelho e nos comandos de auditoria. `app/ponto/services/fechamento.py:254-258`, `app/chamados/services/fio.py:2181,2202,2576,2583`, `app/escala/utils.py:1462-1466`, `app/ponto/services/espelho.py:1082`, `app/ponto/management/commands/vigiar_motor_autoridade.py:54`.
+- `CargaDaJanela` — API, espelho, grade, furos, calendário, status e rescisão. `app/api/views.py:1501`, `app/ponto/services/espelho.py:181`, `app/escala/services/furos_diarios.py:274`, `app/escala/services/cadastro_realidade.py:1352`, `app/colaboradores/services/calendario.py:468`, `app/ponto/status_dia.py:275`, `app/folha/services/rescisao_veredito.py:50`.
+- Versão lateral `oraculo` — comandos de recálculo, lavratura e apuração de furos, fotografia de chamados. `app/ponto/management/commands/recalcular_fechamento.py:60,81-92,202,227`, `app/ponto/management/commands/lavrar_dias_pagos.py:52,125,142-144`, `app/ponto/management/commands/apurar_furo_da_exportada.py:56-79`, `app/chamados/services/foto_e4b.py:300`.
+- Tela e espelho — leitores de períodos e autoridade da apuração. `app/ponto/views.py:164`, `app/api/views.py:1347`, `app/relatorios/views.py:571`, `app/ponto/services/espelho.py:362-479,1309`.
+- TXT — lê valores gravados e seus eventos mensais. `app/folha/export.py:442-530,858-932`, `app/folha/views.py:313`.
+
+**escritores:**
+
+- `Turno.data_turno`, entrada, saída e aberto — pareador e `_mk`, em memória. `app/ponto/turnos.py:44,319-325,1177-1511`.
+- Papéis da ata — julgamento da célula e projeção sobre as marcas reais. `app/ponto/juiz_batida.py:225-374`, `app/ponto/turnos.py:1562-1845`.
+- Carimbos de geometria `_papel_ata`, `_intra_dur`, `_intra_ata` — pareador, sobre objetos de batida. `app/ponto/turnos.py:1292-1318`.
+- `ResultadoMes.dia_da_jornada` — v2 e composição de fatias do fechamento. `app/ponto/motor_calculo_v2.py:2917,3183`, `app/ponto/services/fechamento.py:124,419-426`.
+- Cópia do resultado — DIFF, em memória. `app/ponto/management/commands/diff_calculador.py:296-299`.
+- Dinheiro diário — fechamento grava `motor` e tenta gravar `oraculo`. `app/ponto/services/fechamento.py:1470-1556`, `app/ponto/services/dia_pago.py:381-382`.
+- Dia e pares da porta proposta — um escritor em memória, chamado exclusivamente pelo caminho novo. [nao verificado].
+
+## 3. QUEM RESPONDE
+
+| Pergunta | Autoridade e contrato | O v2 hoje |
+|---|---|---|
+| Quais marcas entram? | `batidas_apuraveis(colab, ini=None, fim=None, *, batidas=None)`. Inclui pendentes, exclui retratadas. Instantes reais. `app/ponto/turnos.py:2997-3030`. | Alimenta sua geometria com as apuráveis. `app/ponto/services/fechamento.py:254-258`. |
+| Qual vínculo? | `vinculo_do_dia(cid, data, escalas, celulas=None)`. Puro; geradora vigente soberana; sem célula usa vigência; sem resposta retorna `None`. `app/escala/alimentacao.py:248-305`. | Recorta por fatias e consulta dois julgamentos na virada. `app/ponto/services/fechamento.py:350-410`. |
+| Qual papel? | `periodos_do_dia(celula, tipo_escala, *, com_intervalo=True, vinculos_por_id=None, ata_recusada=False, ...)`. Devolve papéis, pontas, aberto, órfãs, dúvidas e desalinhamento. Ata tem precisão de minuto. `app/ponto/juiz_batida.py:225-374`. | Lê ata, recupera segundos e substitui pares da geometria. `app/ponto/motor_calculo_v2.py:595-749`. |
+| Qual batida cumpriu o marco? | `_match_marcos(abs_marcos, locs, consumed, tol_min, ...)`. Juiz de ocupação registrado. `app/escala/utils.py:617-696`, `app/core/juizes.py:223`. | Parte do julgamento chega pela ata. `app/ponto/motor_calculo_v2.py:647-679`. |
+| Quais são os pares? | `parear_turnos(batidas, marcos_intervalo=None, marcos_borda=None, marcos_por_dia=None, intra_max_s=..., cont_max_s=..., papel_por_minuto=None, ultima_batida=None)`. Retorna `Turno` com pontas reais, data e aberto. `app/ponto/turnos.py:44,1177-1511`. | Usa geometria e receita de cada classe, com substituição posterior. `app/ponto/motor_calculo_v2.py:513-749`. |
+| Qual dia inicial? | `turnos_do_colab` e `_data_do_turno` respondem pelo turno. `app/ponto/turnos.py:255-325,1864-1884`. | `_dia_do_turno_do_par` e `calcular_mes` ainda completam ausência pela data civil. `app/ponto/motor_calculo_v2.py:1050-1065,2835`. |
+| A jornada continua? | Novo `vao_da_jornada`. Até 21.600 segundos inclusive, salvo entrada nova comprovada, troca, dúvida ou teto. `app/docs/CORTES.md:3554,3557`, `app/docs/LEIS.md:119,121-122,155`. | Predicado inclusivo e exceções internas. `app/ponto/motor_calculo_v2.py:2837-2879`. |
+| Qual teto? | Regra vigente de 26 h; previsto + 4 h é aviso. `app/docs/CORTES.md:956,3108`, `app/docs/PROMPTS.md:2852`. | O pareador compartilhado ainda corta pelo teto menor. `app/ponto/turnos.py:1431-1462`. |
+
+O último item exige atenção especial. O corte de 17/12 superou o O316 (3) quanto ao teto previsto + 4 h. O318 e o pino A6 antigo não podem servir de gabarito para a nova porta. `app/docs/CORTES.md:956`, `app/docs/BACKLOG.md:1824`, `app/ponto/tests/test_o280_bateria_da_lei.py:2291-2320`.
+
+## 4. CONTRATO DA PORTA NOVA
+
+- Módulo proposto `app/ponto/calculador/dia_e_pares.py`, função `dia_e_pares_dos_juizes(cid, ini, fim, *, batidas, celulas, vinculos)`. Entrada completa em memória. Fundamento `app/ponto/turnos.py:1177,1562,1890`, `app/escala/alimentacao.py:248`.
+- Retorno proposto `blocos`, `pares`, `abertos`, `pendencias`, `dia_por_pk`. Cada bloco conserva identificador da jornada, dia atribuído, pontas reais e intervalos geométricos julgados. `app/ponto/turnos.py:44,485`, `app/ponto/calculador/nucleo.py:72-136`.
+- `pares` usa `(entrada, saída, dia)`; saída ausente é `None`. Pausas explicitamente julgadas permitem apresentar trechos de trabalho. O julgamento financeiro da pausa e da janela pertence à fatia 3. `app/ponto/calculador/periodo.py:288-305,335-361`, `app/docs/LEIS.md:79-82,117`.
+- Instantes aware, ordenação por instante e PK, diferenças em segundos reais, conversão para minutos por `/60`. A luz HH:MM serve para localizar o papel, conservando os segundos da marca. `app/ponto/juiz_batida.py:89-107`, `app/ponto/turnos.py:1618-1640`, `app/ponto/calculador/nucleo.py:114`.
+- Dia sem célula usa vínculo e geometria disponíveis. Sem vínculo conhecido, conserva trabalho comprovado e declara ausência cadastral. Marca avulsa ou papel disputado fica aberto, com a ocorrência identificada. `app/escala/alimentacao.py:248-305`, `app/docs/LEIS.md:121-122,124`.
+- Carga por lote de pessoas, antes do laço, pela autoridade `batidas_apuraveis`, `celulas_do_periodo`, `escalas_do_periodo_por_colab`, incluindo geradoras. `marcos_dna_periodo` recebe células carregadas. `app/ponto/turnos.py:3172-3237`, `app/escala/alimentacao.py:54-83,111-171`, `app/escala/utils.py:85-110`.
+- Julgar o histórico necessário antes do recorte final de competência. A carga histórica existente exemplifica esse procedimento. `app/ponto/turnos.py:3154-3247`.
+- `CargaDaJanela.turnos` sozinho é insuficiente. O corpo usa separadores padrão e achata `_TurnosComAta`, perdendo recusas. Reutilizar os carregadores e preservar a resposta completa do pareador direto. `app/ponto/turnos.py:1963-1969,3241,3309-3387`.
+
+## 5. DECISÕES PARA O CONSTRUTOR
+
+- D-1 — Juiz `vao_da_jornada` em `app/ponto/turnos.py`, registrado na família `turno/marcos`. Recebe início da jornada, fim anterior, pontas seguintes, dias julgados, vínculos e evidências. Devolve dia e motivo de continuidade, separação ou abertura. `app/core/juizes.py:217-232`, `app/docs/CORTES.md:3554`.
+- D-2 — Ordenar as marcas, preservar PK e trabalhar sobre cópias. Uma reivindicação física não pode virar dois períodos. `app/ponto/turnos.py:1950-1955`, `app/docs/LEIS.md:138`.
+- D-3 — O juiz de vínculo alimenta os segmentos por vigência. A troca comprovada vence a herança. `app/escala/alimentacao.py:248-305`, `app/docs/LEIS.md:155`.
+- D-4 — Para o pareador, manter separadores Base 3 h, Partido 0, Plantão 8 h; pausa declarada pela ata sem teto próprio. Usar o juiz de desenho para reconhecer o partido. `app/docs/PROMPTS.md:2852`, `app/escala/servico_jornada.py:130-163`.
+- D-5 — No partido, os marcos divisórios são bordas de blocos. Preservar papéis da ata e recusas também nessa classe. Hoje `Xi` pode ser absorvido como pausa e a recusa some com `intra_max_s=0`. `app/ponto/turnos.py:1297-1318,1509-1511`.
+- D-6 — Entrada nova exige marco ou ata aceitos que provem outra jornada. O papel `E` isolado é insuficiente, porque pode ser interno. `app/ponto/turnos.py:873-895`, `app/ponto/juiz_batida.py:336-351`, `app/docs/CORTES.md:3554`.
+- D-7 — Herança somente após fim confirmado, com `0 <= vão <= 21600`. Conservar o início original para o teto de 26 h. Vão negativo ou reivindicação conflitante vai para dúvida. `app/ponto/motor_calculo_v2.py:2838-2839,2868-2879`, `app/docs/CORTES.md:3554,3557`.
+- D-8 — Preservar blocos distintos, inclusive quando pertencem ao mesmo dia. Não transformar automaticamente todo vão entre pares do dia em intervalo. `app/docs/CORTES.md:3554`, `app/ponto/calculador/periodo.py:115-122`.
+- D-9 — Acrescentar opção exclusiva ao pareador para o teto absoluto de 26 h e aviso cadastral. Aplicá-la também nas recuperações de abertos e na atribuição pela véspera. Os valores padrão permanecem os usados pelos leitores atuais. `app/ponto/turnos.py:237,1071,1162,1440-1462`, `app/docs/CORTES.md:956`.
+- D-10 — Preservar par degenerado como sobra, a entrada aberta e a recuperação por saída posterior válida. Preservar L-115 pela borda posicional existente. `app/ponto/turnos.py:621-687,1490-1499`, `app/docs/LEIS.md:158`, `app/docs/BACKLOG.md:1824`.
+- D-11 — Recortar por dia final da jornada, depois do julgamento. `app/ponto/turnos.py:3241`, `app/docs/LEIS.md:119`.
+- D-12 — DIFF ganha modo explícito `--dia-e-pares-v3`, chamando a nova porta antes de qualquer apuração pelo v2 nesse modo. Apresenta dias, pares, abertos e dúvidas. O motor novo pode consumir os pares diretamente pelo contrato do núcleo. `app/ponto/management/commands/diff_calculador.py:29-60,148,345-347`, `app/ponto/calculador/nucleo.py:103-136`.
+- D-13 — Registrar literalmente o aval fornecido em CORTES, o juiz no registro e gerar o mapa. A dívida da guarda da véspera e do v2 vence na fatia 13. `app/docs/BACKLOG.md:2443`, `bin/tests/test_juiz_novo_tem_corte.sh:28-44`.
+
+## 6. CASOS PELA LEI, ANTES DO CÓDIGO
+
+Todos entram em `app/ponto/tests/test_o280_bateria_da_lei.py`, em classe independente que chama a porta nova. Base de casos existentes em `:2291-2519,3663-3680,5335-5392`. Datas sem ano abaixo são de 2026. Cadastros sintéticos explicitados para teste são propostas [nao verificado].
+
+| Caso | Cadastro | Batidas | Resposta da lei, geometria e conta | Lei |
+|---|---|---|---|---|
+| 01 col1102 | Fixture 19:00–06:50, pausa 01–02; cadastro real [nao verificado] | 20/12 18:57; 21/12 01:01, 02:01, 06:51; miolo marcado intervalo | Dia 20, dois trechos de trabalho, 364+290=654 min. Aval informa 655 com segundos ausentes. Pausa paga zero na F3. | LEIS:79-82,119; CORTES:3663 |
+| 02 col922 | Fixture corrigida 23:40–09:20, pausa 06:10–07:10 | 20/12 23:36; 21/12 06:05,07:05,09:21 | Dia 20, 389+136=525 min; pausa 60. | CORTES:3550,3611 |
+| 03 col923 | Corrigido 19:30–05:10, pausa 01:20–02:20 | 19/12 19:25; 20/12 01:15,02:14,05:07 | Dia 19, 350+173=523 min; pausa 59. | CORTES:3608,3611; LEIS:80,119 |
+| 04 Virada | 21–03, contínuo | 20/12 21:00; 21/12 03:00 | Dia 20, 360 min. | LEIS:119 |
+| 05 Vão inferior | Base, mesmo vínculo, sem prova de nova entrada | 20/12 20:00; 21/12 00:00,05:59:59,11:00 | Dia 20, 240+300min01s, dois blocos. | CORTES:3554 |
+| 06 Seis exatas | Mesmo cadastro | 20/12 20:00; 21/12 00:00,06:00,11:00 | Dia 20, 240+300=540 min. | CORTES:3554 |
+| 07 Seis + 1 s | Mesmo cadastro | 20/12 20:00; 21/12 00:00,06:00:01,11:00 | Dias 20 e 21, 240 e 299min59s. | CORTES:3554 |
+| 08 Vão zero | Dois blocos confirmados | 20/12 18:00,22:00,22:00,23:00 | 300 min no dia 20, nenhuma duração duplicada. | CORTES:3554 |
+| 09 Entrada nova | Ata comprova novo turno às 03:00 | 20/12 16:00,22:00; 21/12 03:00,07:00 | Dias 20 e 21, 360 e 240 min. | LEIS:119,121 |
+| 10 Troca de vínculo | D sem marcos, A termina dia 20, B começa dia 21 | 20/12 22:00; 21/12 02:00,06:00,11:00 | Dia 20=240, dia 21=300. Descanso 4 h. | LEIS:155 |
+| 11 Partido | Dois blocos declarados, mesmo vínculo | 20/12 18:00,22:00; 21/12 02:00,06:00 | Dois blocos, dia 20, 480 min. | CORTES:3554; PROMPTS:2852 |
+| 12 Plantão | Pausa confirmada dentro de jornada longa | 20/12 10:00,18:00; 21/12 01:00,08:00 | Mesmo turno, dia 20, 480+420=900 min de trechos. | PROMPTS:2852; LEIS:119 |
+| 13 Saída disputada | Ata incompatível | 20/12 18:00; 21/12 06:00 disputada | Aberto; sem fechamento inventado. | LEIS:121-122; CORTES:3439 |
+| 14 Ata invertida | Marcos 07:00–15:00; pausa 13–14 | 20/12 07:01 E,13:00 S,13:59 S,14:59 E | Papéis pela ata: 359+60=419 min, dia 20. | LEIS:121 |
+| 15 Aberto antes de outro | Primeiro turno sem saída; segundo comprovado | 20/12 23:00 E; 21/12 04:00 E,08:00 S | Primeiro aberto, segundo 240 min no dia 21. | LEIS:122; CORTES:3554 |
+| 16 Sem célula e avulsa | Vínculo sem marcos | 20/12 08:00 S isolada | Uma órfã, zero pares fechados, pendência. | LEIS:122 |
+| 17 Degenerado | Turno simples | 20/12 07:00 E,07:00 S / 07:01 S / 07:01:01 S | Variantes: 0 e 60 s são sobra; 61 s forma par. | BACKLOG:1824; turnos.py:1490 |
+| 18 Teto | Plantão com pontas confirmadas | 20/12 07:00; 21/12 09:00 ou 09:00:01 | 26 h exatas=1560 min; +1 s deixa aberto. | CORTES:956 |
+| 19 Teto cadastral | 12x36, previsto bruto 12 h | 20/12 07:00; 21/12 00:00 | Par 1020 min, acima de 960 gera aviso. | CORTES:956,3108 |
+| 20 Competência, ordem e repetição | Corte dia 20; mesmo vínculo | 20/12 18:00,22:00; 21/12 02:00,06:00, em ordem variável | Dia 20=480 min. Repetir reivindicação não duplica. | LEIS:119,138; CORTES:3554 |
+
+`LEIS`, `CORTES`, `BACKLOG` e `PROMPTS` na tabela referem-se aos arquivos `.md` de `app/docs/`. `turnos.py` refere-se a `app/ponto/turnos.py`.
+
+Dos 46 dias da DIA, 40 fecharam após acertar cadastro ou tipo. A relação individual dos 40 não acompanha o dado. Para col841 e col407, faltam instantes e cadastro. Tampouco estão disponíveis os dados completos dos dez casos de jornada longa, do col820 e dos demais casos guardados. [nao verificado]. `app/docs/CORTES.md:956,3441,3661-3666`.
+
+## 7. DEFEITOS A PLANTAR
+
+| Mutação no código futuro | Caso que precisa cair | Local correspondente na cópia |
+|---|---|---|
+| Trocar `<=21600` por `<21600` | 06 | `app/ponto/motor_calculo_v2.py:2839` |
+| Herdar com 21601 s | 07 | `app/docs/CORTES.md:3554` |
+| Exigir vão estritamente positivo | 08 | `app/docs/CORTES.md:3554` |
+| Ignorar marco ou ata de entrada nova | 09 | `app/docs/LEIS.md:121` |
+| Ignorar mudança de vínculo | 10 | `app/docs/LEIS.md:155` |
+| Fundir os blocos do partido | 11 | `app/docs/CORTES.md:3554` |
+| Rejeitar pausa julgada do plantão | 12 | `app/docs/PROMPTS.md:2852` |
+| Tratar dúvida como saída confirmada | 13 | `app/docs/LEIS.md:122` |
+| Usar tipo gravado acima da ata | 14 | `app/ponto/turnos.py:1391` |
+| Usar entrada aberta como fim anterior | 15 | `app/ponto/motor_calculo_v2.py:2868-2879` |
+| Criar entrada para saída órfã | 16 | `app/docs/LEIS.md:122` |
+| Aceitar 60 s como par ou recusar 61 s | 17 | `app/ponto/turnos.py:1493` |
+| Cortar 26 h exatas ou aceitar 26 h + 1 s | 18 | `app/ponto/turnos.py:1440-1462` |
+| Reintroduzir corte previsto + 
+
+[truncado em 20000 de 24140 caracteres]
+
+## 29/12 22:24 · sessao 21dc5f03fe5f · O280 · leitura · origem=Code
+
+RESUMO: cadastro diário incompleto no motor novo | produto 138 | teste 96 | casos 18 | leis 16 | proximo: brief do construtor | onde: app/ponto/calculador/alimentacao.py:489-666
+
+**O280 — Fatia 4 — Cadastro por dia**
+
+Estimativa de tamanho, aprovação dos testes e impacto em produção [nao verificado]. [nao verificado]
+
+## 1. Mapa curto
+
+- O vínculo já é perguntado por dia, mas, quando o juiz cala, a alimentação conserva o template entregue pelo chamador. A convenção é resolvida uma vez, no início da competência. O feriado também recebe decisões financeiras prontas do v2. `app/ponto/calculador/alimentacao.py:489-548,584-666`
+- `regua_do_dia` consulta o banco. A releitura aceita uma régua diária, porém recebe uma única CCT para todos os períodos. `app/ponto/calculador/periodo.py:515-523,542-625`
+- O v2 monta um motor por fatia de vínculo e resolve a CCT no primeiro dia dessa fatia. Uma mudança de vigência da convenção dentro do mesmo vínculo pode escapar. `app/ponto/services/fechamento.py:977-1010`
+- O fechamento carrega células e feriados em lote, mas ainda carrega vínculos por pessoa. `app/ponto/services/fechamento.py:829-858,900-910`
+- A O300 registra crescimento histórico de 10 para 248 consultas entre 1 e 28 dias. A consulta nacional indevida do v2 já foi restringida na cópia. O conjunto injetado, inclusive vazio, responde sozinho. `app/docs/BACKLOG.md:1808`; `app/ponto/motor_calculo_v2.py:1087-1098`
+- O284-B registra 570 a 1.372 consultas por chamada, com 70,6% delas na pilha do motor. A F4 entrega a alimentação necessária ao motor novo. A eliminação desse custo na lavra que paga depende da troca. `app/docs/BACKLOG.md:1792`
+
+## 2. Censo de leitores e escritores
+
+**Leitores**
+
+- `insumos_do_calculador` — uma vez por pessoa/competência na lavra lateral e no ramo de períodos do DIFF. `app/ponto/services/fechamento.py:1525-1531`; `app/ponto/management/commands/diff_calculador.py:345-346`
+- `rubricas_por_dia` — mesmos dois consumidores, uma vez por pessoa/competência. `app/ponto/services/fechamento.py:1532-1556`; `app/ponto/management/commands/diff_calculador.py:451-459`
+- `segmentos_do_motor`, `marcos_por_dia`, `pontualidade_por_dia` — alimentação atual. A última também serve à releitura de ensaio. `app/ponto/calculador/alimentacao.py:359-361`; `app/ponto/calculador/periodo.py:610-611`
+- `regua_do_dia`, `reler` — consumidores diretos localizados na bateria e nos testes de releitura. `app/ponto/tests/test_o280_bateria_da_lei.py:3732,3972,4041,4382,4533,4717,5541`; `app/ponto/tests/test_v3_col1023_particao_calculador.py:96`; `app/ponto/tests/test_v3_l084_turno_fechado.py:77`; `app/ponto/tests/test_teto_pausa_batida.py:178`
+- Vínculo, célula, previsto e folga — alimentação, grade, fechamento, espelho e calendário. `app/ponto/calculador/alimentacao.py:231-242,523-548,609-655`; `app/escala/utils.py:2339-2510`; `app/ponto/services/fechamento.py:900-910`; `app/ponto/services/espelho.py:1087-1126`
+- CCT e fábrica — fechamento, espelho e DIFF, por pessoa ou fatia. `app/ponto/services/fechamento.py:977-1010`; `app/ponto/services/espelho.py:1172-1234`; `app/ponto/management/commands/diff_calculador.py:382`
+- CCT e fábrica — explicação de chamado e auditoria do espelho. `app/chamados/juizes.py:2243-2260`; `app/ponto/services/esmeril_espelho.py:110,193`
+- CCT e fábrica — instrumentos avulsos. `app/ponto/management/commands/aplicar_09_corte_b.py:98,135`; `app/ponto/management/commands/diff_espelho_alimentacao.py:43,49`; `app/relatorios/management/commands/diff_extrato_parcial.py:60`
+- Feriados — calendário do vínculo, classificador de folga e alimentação das rubricas. `app/core/feriados.py:135-168`; `app/escala/models.py:1652-1677`; `app/ponto/calculador/regras.py:344-383`
+- Tela do espelho — autoridade do período e leitura de DiaPago. `app/ponto/views.py:163-164`; `app/ponto/services/espelho.py:464,1031,1309-1335`
+- PDF e lote — leitor do espelho por pessoa. `app/relatorios/pdf_espelho.py:180,235`; `app/docs/BACKLOG.md:1792`
+- Tela do calendário — feriado diário. `app/colaboradores/views.py:2272`; `app/colaboradores/services/calendario.py:587`
+- TXT — fechamento gravado, eventos mensais e testemunha de DiaPago. Leitura direta da régua ainda existe no legado. `app/folha/export.py:417-434,442-530,858-864`; `app/folha/porta_export.py:74-77,292,622-623`
+- Versão lateral — comandos de recálculo, lavratura avulsa, fotografia de chamado e apuração de furo. `app/ponto/management/commands/recalcular_fechamento.py:60,81-92`; `app/ponto/management/commands/lavrar_dias_pagos.py:125,142-144`; `app/chamados/services/foto_e4b.py:300`; `app/ponto/management/commands/apurar_furo_da_exportada.py:56-79`
+
+**Escritores**
+
+- Vínculo e vigência — criar, alterar, fechar, encerrar, corrigir retroativo. `app/colaboradores/services/vinculo.py:206,320-324,678,924-943,1082,1210-1252`
+- Flag de trabalho em feriado — porta do vínculo, com regeneração e trilha. `app/colaboradores/services/vinculo.py:967-1022`
+- Célula/DNA — gerador automático e edição humana pela porta da célula. `app/escala/models.py:1916-1924`; `app/ponto/portas/celula.py:144,367-378,693,796-805,1638,1691-1704`
+- Regime da empresa — cadastro da empresa. `app/colaboradores/views.py:620-635`
+- Convenção e vigência — cadastro de sindicato. `app/core/views_config.py:263,326-346`
+- Aplicação de convenção — cadastrar e desativar pela porta própria. `app/core/services/aplicacao_convencao.py:101-155`; `app/core/views_config.py:393-423`
+- Feriado — criar, editar, importar e excluir, com regeneração das células futuras. `app/core/views_config.py:42-97,129-146,187-206`; `app/core/signals.py:19-49`
+- Dinheiro diário — lavratura da versão motor e tentativa da versão lateral. `app/ponto/services/fechamento.py:1470-1580`; `app/ponto/services/dia_pago.py:147-154,381-382`
+
+Frequência efetiva de uso das telas em produção e chamadores indiretos além dos caminhos acima [nao verificado].
+
+## 3. Quem responde
+
+| Pergunta | Autoridade, resposta e limites |
+|---|---|
+| Qual vínculo vale? | `vinculo_do_dia(cid,data,escalas,celulas=None)` → vínculo ou `None`. Geradora da célula vence dentro da vigência inclusiva. Geradora inválida ou ausente da carga produz `None`. Sem geradora, julga candidatos vigentes. `app/escala/alimentacao.py:221-308` |
+| Trabalha neste dia? | `EC.eh_dia_trabalho(data,celulas,folgas,feriados=...)` → `True/False/None`. Célula soberana, depois foto e aritmética da escala. `app/escala/models.py:1336-1363,1522-1645` |
+| Quais marcos? | `EC.marcos_do_dia(data,celulas)` → horários locais do DNA congelado, com tratamento de ausência já definido. As chaves das duas pausas pertencem à célula. `app/escala/models.py:1365-1465,1926-1951` |
+| Quanto previsto e intervalo? | `minutos_previstos_do_dia` e `intervalo_declarado_do_dia` → minutos inteiros. Sem vínculo/dia previsto/marcos suficientes, zero. `app/escala/utils.py:2394-2510` |
+| Qual convenção? | `regua_para(colaborador,competencia,tipo_ciclo=None,incluir_carga=True)` → parâmetros e fonte, data obrigatoriamente `date`. Empresa CLT vence aplicação. CCT consulta vigência inclusiva, praça específica vence geral, empate produz piso legal e motivo. `app/core/regua_cct.py:237-280,344-433` |
+| Qual feriado? | `feriados_do_colab(c,ini,fim,carregados,vinculos,celulas)` → conjunto de datas. Município do vínculo diário. Nacional para todos, estadual pela UF, municipal pela UF e cidade. Sem lugar, somente nacional. `app/core/feriados.py:57-83,124-168` |
+| Feriado virou folga? | `EC.feriado_vira_folga(data,escala=None,feriados=...)` → bool, pelo cadastro do vínculo e ciclo. `app/escala/models.py:1646-1677` |
+| Feriado dobra? | `feriado_em_dobra_do_ciclo(tipo_ciclo)` e cláusula convencional. A conta recebe a data da jornada e calendário injetado. `app/ponto/calculador/regras.py:333-383`; `app/core/regua_cct.py:525-529` |
+
+A lei manda usar o cadastro do dia da jornada, inclusive quando o fim do turno cai em outro dia. Troca de vínculo separa jornadas. O registro da casa contém o juiz do vínculo. `app/docs/LEIS.md:71-72,84-86,119-120,155`; `app/core/juizes.py:1343`
+
+**Limite cadastral:** `AplicacaoConvencao` não tem vigência própria. A vigência disponível é a do sindicato. Uma ativação retroativa ou alteração de regime que perdeu seu valor anterior não pode ser reconstruída por esta fatia. Existe obra registrada para essa carência. `app/core/models.py:41-42,122-166`; `app/docs/BACKLOG.md:1864`
+
+## 4. Contrato da entrada nova
+
+Proposta `app/ponto/calculador/cadastro.py::cadastro_dos_dias(colaboradores, inicio, fim)`, chamada uma vez pelo caminho novo, antes de percorrer pessoas e dias. O nome definitivo da porta F2 [nao verificado].
+
+Devolve `{(colaborador_id, dia): CadastroDia}`, contendo vínculo ou ausência, ciclo, marcos, trabalho triestado, `Regua`, parâmetros convencionais e fonte, `CCT` efetiva, calendário completo e causa de cadastro indisponível. Reutiliza `Regua` e `CCT`. `app/ponto/calculador/periodo.py:188-210`; `app/ponto/calculador/nucleo.py:265-336`
+
+**Carga de uma vez**
+
+- Pessoas com empresa carregada; lista integral de vínculos por pessoa, tipo de escala, posto, município e praça. A lista integral é exigida pelos leitores do previsto. `app/escala/utils.py:2339-2364`
+- Células com DNA e geradora, chave composta por pessoa e dia. `app/escala/alimentacao.py:54-84`
+- Folgas de todos os vínculos, abrangendo os meses civis inteiros da janela. `app/escala/alimentacao.py:87-108`
+- Feriados da janela e bordas, carregados uma vez. `app/core/feriados.py:96-168`
+- Aplicações ativas das empresas do lote, com sindicato e vigência carregados, resolvidas pela autoridade de CCT existente. `app/core/regua_cct.py:237-280`
+- O universo de saída abrange todos os dias da competência e os dias atribuídos pela F2 nas bordas. Somente a lavra da competência seleciona os seus dias. `app/docs/LEIS.md:119,155`; `app/ponto/calculador/alimentacao.py:96-106,591-593`
+
+| Estado | Resposta da porta proposta |
+|---|---|
+| Dia sem célula | Pergunta aos juízes com mapas completos; conserva a resposta aritmética legítima. `app/escala/models.py:1336-1363` |
+| Geradora fora da vigência | Sem vínculo; causa CADASTRO. `app/escala/alimentacao.py:286-308` |
+| Batida em dúvida ou avulsa | Cadastro continua disponível; nenhuma duração ou dia de jornada presumido. `app/docs/LEIS.md:119-122`; `app/ponto/calculador/periodo.py:335-354` |
+| Buraco entre vínculos | Preserva fato trabalhado julgado e encaminha cadastro ao DP. `app/ponto/tests/test_o280_bateria_da_lei.py:2411-2424` |
+| Troca e virada | Cada jornada recebe o cadastro da data atribuída pela F2. `app/docs/LEIS.md:119,155` |
+| Unidade | Datas civis para cadastro, datetimes com fuso para batidas, diferença em segundos dividida por 60, minutos fracionários até a conversão da rubrica. `app/ponto/calculador/alimentacao.py:58-60,161-164,409-429` |
+
+## 5. Decisões para o construtor
+
+- **D-1.** Acrescentar a entrada exclusiva, chamada pelo caminho F2 e pelo DIFF explícito. Conservar as duas portas antigas. `app/ponto/calculador/alimentacao.py:350-362,445-448`
+- **D-2.** Em `regua_para`, admitir vínculo e aplicações já carregados, distinguindo ausência de alimentação de vínculo explicitamente inexistente. Extrair somente a carga de aplicações; manter um corpo de vigência e precedência. `app/core/regua_cct.py:237-280,344-433`
+- **D-3.** Extrair, dentro da autoridade CCT, os parâmetros efetivos hoje aplicados pela fábrica; compartilhar as transformações preservando o comportamento da fábrica e seus argumentos. O caminho novo recebe os parâmetros sem fabricar motor. `app/core/regua_cct.py:480-541`
+- **D-4.** Resolver o cadastro novo pela L-034 a L-036. O switch histórico da fábrica permanece com seus leitores atuais. A lacuna do switch desligado já está documentada. `app/docs/LEIS.md:84-86,174`
+- **D-5.** Acrescentar `feriados=None` opcional aos dois leitores de previsto/intervalo e encaminhar ao juiz. Sem isso, dia sem célula ainda abre consulta de feriado mesmo com os outros mapas completos. `app/escala/utils.py:2394-2510`; `app/escala/models.py:1652-1677`
+- **D-6.** Alimentar `regua_do_dia` com os mapas completos, inclusive listas vazias, e entregar o resultado por `(pessoa,dia)`. `app/ponto/calculador/periodo.py:515-523`; `app/escala/utils.py:2339-2364`
+- **D-7.** Passar a CCT efetiva do dia ao cálculo noturno e o calendário ao leitor da dobra com `calendario_injetado=True`. Intermitente recebe calendário vazio declarado. `app/ponto/calculador/periodo.py:487-512`; `app/ponto/calculador/regras.py:344-388`; `app/docs/BACKLOG.md:2564`
+- **D-8.** Guardar `r['fonte']` no cadastro diário novo. Fonte e lacuna devem acompanhar a resposta. `app/core/regua_cct.py:414-433`
+- **D-9.** A F4 transporta também os parâmetros convencionais que serão usados nas fatias seguintes. Cálculo de degrau, excesso semanal, pausa e pontualidade seguem seus próprios cortes. `app/docs/BACKLOG.md:1784,1808`
+- **D-10.** O DIFF ganha ramo explícito para examinar o cadastro da porta nova, antes do laço de pessoas; a comparação com v2 informa divergências, conforme x_1, item (4) [nao verificado na cópia]. `app/ponto/management/commands/diff_calculador.py:26-61,104-120`
+
+## 6. Casos pela lei, antes do código
+
+**Destino proposto:** `app/ponto/tests/test_v3_cadastro_por_dia.py`. Casos sintéticos abaixo são especificações de teste. Os casos de origem conservam a informação fornecida.
+
+| Caso | Cadastro | Batidas | Resposta da lei, com conta | Lei/fonte |
+|---|---|---|---|---|
+| 1. Origem col1102 | Pausa marcada; escala exata [nao verificado] | 20/12/26 18:57; 21/12 01:01,02:01,06:51 | Dia 20; 364+290=654 min, pausa 60, indenização zero. Os 655 min com segundos vêm de x_1; segundos exatos [nao verificado] | L-031/085, `LEIS.md:79,119` |
+| 2. S4 | 12x36 com hora de 60; depois 6x1 com hora de 52,5 | 06/11/26 19–21,22–07; 14/11 22–02,03–05 | Primeiro 660 trabalhados, 420 noturnos legais. Segundo 360 trabalhados, 360×60/52,5=411,428571 legais | L-036, `app/ponto/tests/test_v3_fator_noturno_vinculo.py:19-57` |
+| 3. Vigência CCT | Cláusula de hora normal vigente de 06 a 08/11, 12x36 | 06/11,08/11 e 10/11, cada 19–21,22–07 | 420 legais nos dois limites; depois piso aplicável, fonte de ausência. Na lacuna CCT, prorrogação protegida: 540×60/52,5=617,142857 | L-034–036, `regua_cct.py:191-223,237-280` |
+| 4. CLT vence | Mesmo cadastro convencional do caso 2, empresa CLT | 06/11/26 19–21,22–07 | 660 trabalhados; 420×60/52,5=480 noturnos legais | L-034/035, `LEIS.md:84-85` |
+| 5. Especificidade | CCT geral e específica com flags diferentes, depois duas específicas | 06/11/26 19–21,22–07 | Uma específica: seus parâmetros. Duas: piso com motivo de empate, sem herdar geral | L-034, `regua_cct.py:237-280` |
+| 6. Regime vazio | Empresa sem regime declarado, 12x36 | 06/11/26 19–21,22–07 | Lacuna declarada; proteção pós-5h, 540×60/52,5=617,142857 | L-034/035, `regua_cct.py:191-223,404-417` |
+| 7. Troca de praça | 6x1, feriado municipal apenas na praça antiga | 04/12 e 05/12/26, 08–12 cada | Feriado vigente no dia correto: 240 min dobrados naquele dia; 0 de dobra no outro | L-085/086, `app/ponto/tests/test_feriado_um_juiz_porta.py:1066-1079,1135-1153` |
+| 8. Véspera | 6x1, feriado somente em 25/12 | 24/12/26 21–00; 25/12 01–05 | 180+240=420 trabalhados em 24/12; dobra zero | L-085, `app/ponto/tests/test_feriado_um_juiz_porta.py:1053-1064,1285-1292` |
+| 9. Feriado previsto | 12x36 sem cláusula, com cláusula e 6x1 | 25/12/26 21–00; 26/12 01–05 | Trabalho 420 min nos três; dobra respectivamente 0,420,420 | L-086, `regua_cct.py:525-529`; `LEIS.md:120` |
+| 10. Virada com troca | D=20/12 vínculo A; D+1 vínculo B | 20/12/26 22–02; 21/12 06–11 | 240 em D, 300 em D+1; descanso de 4h declarado pelo alerta existente | L-132, `LEIS.md:155` |
+| 11. Sem célula | 5x2 vigente, segunda-feira de trabalho, 08–17 e pausa 12–13 | 07/12/26 08–12,13–17 | Previsto 540−60=480; realizado 480 e intervalo declarado 60 | L-020, `app/escala/models.py:1336-1404` |
+| 12. DNA congelado | Célula com horário do caso 11; template alterado depois | 07/12/26 08–12,13–17 | Previsto continua 480, marcos do DNA | L-020, `app/escala/models.py:1365-1404` |
+| 13. Geradora vencida | Vínculo encerrado em 30/11, célula remanescente em dezembro | 07/12/26 08–12 | 240 min de fato, previsto 0; causa CADASTRO | L-021/099, `app/escala/alimentacao.py:286-308`; `app/ponto/tests/test_o280_bateria_da_lei.py:2411-2424` |
+| 14. Avulsa e dúvida | Vínculo vigente; uma entrada ou papel de marca duvidoso | 07/12/26 08:00 | Turno aberto; zero minuto inventado, encaminhamento ao DP | L-088, `LEIS.md:122`; `app/ponto/calculador/periodo.py:335-354` |
+| 15. Intermitente | Calendário nacional contém 25/12 | 25/12/26 08–12 | 240 trabalhados, previsto zero, calendário financeiro vazio | `app/docs/BACKLOG.md:1781,2564` |
+| 16. Col923 | Original 23:30–07:30; fixture com cadastro corrigido 19:30–05:10 | 19/12/26 19:25; 20/12 01:15,02:14,05:07 | 350+173=523, pausa 59; 1 min suprimido, indenização zero | L-031/097, `app/docs/CORTES.md:3608` |
+| 17. Col922 | Cadastro correto [nao verificado] | 20/12/26 23:36; 21/12 06:05,07:05,09:21 | 389+136=525, pausa 60. Entra como caso condicionado à confirmação do cadastro | `app/docs/CORTES.md:3438` |
+| 18. Lote | Duas pessoas, mesma data, células e praças distintas | 07/12/26 08–12 para ambas | Cada qual recebe seu próprio cadastro. 240 min de fato para cada; calendário e previsto independentes, zero consultas na leitura diária | L-020/110, `app/ponto/calculador/alimentacao.py:197-245`; `app/docs/BACKLOG.md:1808` |
+
+**Casos guardados pela DIA:** dos 46 dias, 40 fecharam mediante acerto de cadastro ou tipo. Restaram quatro com pausa paga, um com batida faltando e um com folga cadastrada. A individualização completa dos 40 e as marcas/cadastros dos demais dias [nao verificado]. `app/docs/CORTES.md:3661-3666`
+
+Col923 entra como fixture de cadastro corrigido, pois o caso original tinha cadastro incompatível. Os casos 1 e 17 conservam a ressalva de dados incompletos. `app/docs/CORTES.md:3608-3615`
+
+## 7. Defeitos a plantar
+
+Linhas-alvo correspondem ao corpo atual que dará origem à alimentação nova.
+
+| Defeito deliberado | Onde plantar no caminho novo | Caso que cai |
+|---|---|---|
+| CCT fixa no primeiro dia | `alimentacao.py:489-506` | 2, 3 |
+| Limite de vigência exclusivo | `core/regua_cct.py:266-268` | 3 |
+| CCT prevalece sobre empresa CLT | `core/regua_cct.py:404-408` | 4 |
+| Geral prevalece sobre específica; empate escolhe primeira | `core/regua_cct.py:270-280` | 5 |
+| Lacuna recebe regra de CLT declarado | `core/regua_cct.py:191-223` | 6 |
+| Feriado lê praça atual | `core/feriados.py:161-168` | 7 |
+| Feriado lê data civil da saída | `calculador/alimentacao.py:96-106` | 8 |
+| 12x36 dobra sem cláusula | `core/regua_cct.py:525-529` | 9 |
+| Troca conserva vínculo anterior | `escala/alimentacao.py:286-308` | 10, 13 |
+| Ignorar célula ou usar template atual | `escala/models.py:1365-1404` | 11, 12 |
+| Marca avulsa recebe saída presumida | `calculador/periodo.py:335-354` | 14 |
+| Intermitente recebe calendário comum | `calculador/alimentacao.py:651-654` | 15 |
+| Mapa achatado por data, ou vazio dispara consulta | `calculador/alimentacao.py:197-245`; `escala/utils.py:2339-2364` | 18 |
+
+## 8. Selos e contratos
+
+| Selo | Menor alteração proposta |
+|---|---|
+| Porta única | Manter todos os testes do caminho antigo. Acrescentar a guarda de que bateria e ramo novo do DIFF chamam a mesma entrada exclusiva. `app/ponto/tests/test_s5b_porta_unica.py:49-135` |
+| Juiz do vínculo | Conservar a pergunta ao juiz existente e ausência de consulta por dia; incluir a entrada nova no alcance da guarda. `app/ponto/tests/test_s5b_porta_unica.py:182-246` |
+| Juiz da convenção | Ajustar o AST para reconhecer a carga única extraída dentro de `core/regua_cct.py`; manter o único resolvedor e os quatro arquivos autorizados. `app/core/tests/test_regua_pela_empresa.py:320-416` |
+| Flags CCT | Manter a recusa de defaults booleanos e preservar o leitor dos atributos do motor antig
+
+[truncado em 20000 de 23316 caracteres]
+
+## 29/12 22:23 · sessao 9bd3ea0de6e2 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: bloqueia 0 [nao verificado] | fila 3 [nao verificado] | proximo: concluir a conferência | onde: app/relatorios/views.py:1374
+
+A leitura independente do código e a validação integral do D-5 permanecem pendentes [nao verificado].
+
+O anexo x_9 registra sucesso da suíte no hash solicitado, com 23.385 testes [nao verificado independentemente]. [nao verificado]
 
 ## 29/12 22:23 · sessao 09edfc20314c · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -247,406 +938,4 @@ Não consigo concluir a verificação solicitada. O fechamento do D-5 permanece 
 
 O anexo x_9 informa suíte verde no hash indicado, com 23.385 testes executados. [nao verificado independentemente] [nao verificado]
 
-## 29/12 21:32 · sessao ed6585b63c6f · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: achado | erradas 14 | esquecidas 10 | perguntas 3 | proximo: aviso ao Ronald | onde: app/docs/BACKLOG.md:3074
-
-Conferência pelo anexo x_1. O arquivo da lista indicado no aval não existe na cópia [nao verificado]. Uso as abreviações de arquivos da própria lista.
-
-### 1. Correções das linhas
-
-- **1:** filtro Posto existe, mas a cobertura das inconsistências ainda precisa ser demonstrada. Condição parcialmente cumprida. T:50; CORTES.md:2114.
-- **6:** o ✓ valida várias perguntas do chamado. O futuro lote aceita somente classe A. Confirmar individualmente já existe. A equivalência integral precisa de prova. app/chamados/views_cobrar.py:238–312; R:119.
-- **11:** o link alternativo Gestão de HE atende inclusive à falta de retrato. Preservar esse caminho até comprovar cobertura. C:125; app/chamados/services/resolver.py:67–83.
-- **12:** o calendário da Resolver é individual. A Central apresenta um quadro por competência e empresa. Equivalência parcial. H:73; partials/_he_da_central.html:7–19.
-- **13:** Autorizar e Dar ciência substituem decisões, mas o link atual abre a Gestão de HE. A página antiga também atende Relatórios. partials/_he_da_central.html:19; app/templates/relatorios/index.html:115.
-- **16:** abrir pessoa funciona para casos presentes no filtro. Um chamado fora dele pode levar a outro caso. app/chamados/views_resolver.py:411–424.
-- **27:** acrescentar a emenda que manda Regularizar disputa para Mais, pelos botões pendentes. CORTES.md:2980 e 2984.
-- **41:** abrir o registro de ausência também registra ciência e permite consultar pela permissão `ver_ausencias`. Aprovar/Rejeitar cobre apenas a decisão. app/chamados/views.py:1657–1680.
-- **42:** a retirada de Mover para depende da cobertura dos atos que encerram os casos, inclusive os pendentes. CORTES.md:2114 e 2984.
-- **44 e 45:** o corte exige o limite de uso em 30 dias. A medida individual de Assumir e Liberar está [nao verificado]. CORTES.md:2110–2114.
-- **50:** a referência aponta para Abrir lote. A página também permite criar lote e acessar sua edição. regularizacao_painel.html:18,38.
-- **51 e 52:** ficam no detalhe pela decisão vigente sobre batida sem localização. CORTES.md:2284 e 2988.
-
-As demais referências conferem pelos controles citados, com a condição geral da nova porta, dos botões pendentes e da validação do dono. app/colaboradores/mixins.py:368; CORTES.md:2118; BACKLOG.md:3098.
-
-### 2. Dez grupos de controles esquecidos
-
-1. Pílulas Validar, Cobrar, Decidir e Arquivados. Precisam do novo significado de acompanhamento. C:46,49,91,94; CORTES.md:2115.
-2. Coluna Atribuído a. Sua utilidade precisa ser revista junto da saída de Assumir/Liberar. L:25,96.
-3. Filtro de urgência e filtro de encerrados. Preservar na consulta. C:164–185.
-4. Links telefônicos na lista e no resumo. Preservar para contato. L:57; partials/_lista_resumo.html:39.
-5. Abrir fio e Ficha completa. Preservar como consulta. partials/_lista_resumo.html:54; C:284.
-6. Contagem do botão de lote e link Cadastro x Realidade da prévia. O destino do segundo precisa continuar acessível. C:17; partials/_lote_preview.html:17.
-7. Números atuais de Equipe, contagem automática e placar de aceite. Precisam constar individualmente na troca. C:133–139; partials/_raiox_lente.html:18–36; CORTES.md:2291.
-8. Editor dos lotes de regularização, com Remover, Adicionar e Enviar. regularizacao_editar.html:30–66.
-9. Alterar status e Enviar no painel do turno, outra cópia do formulário de decisão. partials/painel_chamado_turno.html:69–84.
-10. Links para detalhes de chamados externos na ficha e no fio. Preservar a consulta. F:291; M:735.
-
-### 3. Portas e endereços que precisam sobreviver
-
-- Regularização de batidas tem porta própria da Supervisão. app/chamados/views_regularizacao.py:19–34.
-- Disputas administrativas mostram todas as disputas abertas da pessoa. Mais precisa alcançar também as que ficaram fora da fila da Resolver. app/chamados/views_disputa_admin.py:38–58; app/chamados/views_resolver.py:405–424.
-- As ações de escala da Resolver ainda enviam ao endereço do detalhe. Preservar o servidor ao retirar os botões. R:265–280.
-- Avisos externos omitidos incluem batida sem posto, tentativa em férias, ausência e escalonamento de disputa. app/ponto/utils.py:73,152; app/ponto/management/commands/detectar_ausencias.py:796; app/ponto/management/commands/escalonar_chamados_supervisao.py:102,118,176,192.
-- Avisos de aceite de escala e agenda ao colaborador precisam continuar abrindo o detalhe. app/colaboradores/views.py:2765; app/colaboradores/services/vinculo.py:471.
-- Quantidade de contas atingidas e uso efetivo dessas portas em produção [nao verificado].
-
-### 4. Perguntas ao dono
-
-**Pergunta original 1 respondida:** manter a decisão de GPS sem localização no detalhe. CORTES.md:2284,2988; LEIS.md:760.
-
-1. **Quem pode abrir Equipe?** A) Quem abre a Central poderá conferir o trabalho realizado. B) Somente quem já tem direito à Gestão de campo. Recomendo B, por preservar o acesso atual. CORTES.md:2291; app/core/views_painel_campo.py:90.
-
-2. **Onde decidir proposta de escala que só corrige cadastro?** A) Deixar os dois botões excepcionalmente no fio. B) Abrir a proposta na Resolver fora da fila, preservando a decisão para quem a utiliza hoje. Recomendo B. M:48–65; R:282; CORTES.md:2113.
-
-3. **Onde confirmar o lote oferecido pelo assistente?** A) Manter a confirmação no próprio assistente, mediante exceção expressa. B) Abrir a lista da Resolver para revisar e confirmar. Recomendo B, conforme o lugar único de decisão. CORTES.md:2110–2112,2117; app/templates/core/_copiloto.html:239.
-
-### 5. Ordem dos pousos
-
-- **Antes:** botões pendentes no ar, validação pelo dono, nova porta e conferência das permissões. BACKLOG.md:3098; anexo x_2, itens 1–3.
-- **Pouso 1:** aceite nas pílulas e Equipe, após decisão sobre seu acesso. Chegou e viu consta como entregue. BACKLOG.md:3087; CORTES.md:2291. [nao verificado]
-- **Pouso 2:** cobertura das propostas sem caso e demais destinos pendentes. GPS sem localização pode permanecer no detalhe. CORTES.md:2284,2988. [nao verificado]
-- **Pouso 3:** retirada autorizada dos controles, simultaneamente nas telas repetidas, com seus links de chegada funcionando. Depende dos anteriores, das medidas pendentes e de novo aval. CORTES.md:2114–2118; anexo x_2, item 4. [nao verificado]
-
-Os três pousos fazem sentido com essas correções. Os tetos de linhas precisam ser revistos após incorporar os controles esquecidos [nao verificado].
-
-## 29/12 21:32 · sessao 5798681c2a3b · O280 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 6 | proximo: dossie da fatia 2, condicionada à prova verde da 1 | onde: .claude/skills/fila-e-dossie/SKILL.md:34
-
-**DIVERGENCIA**
-Nenhuma regra viva encontrada que contrarie o aval sem emenda expressa. A conferência não certifica código futuro nem impacto em produção. [nao verificado]
-
-**1. ENTRADA-DE-OBRA**
-
-- (a) O motor novo ainda recebe dia, pares, pausa e bases da HE julgados pelo v2. A CCT é consultada no início da janela. app/ponto/calculador/alimentacao.py:96-135,489-506
-- (b) Existe risco pelos leitores compartilhados. `particionar_ft` já participa do dinheiro pago e o fechamento grava a versão lateral. Impacto zero efetivo [nao verificado]. app/ponto/services/fechamento.py:1241-1265,1525-1556
-- (c) O trabalho exige alimentação própria do motor novo. O cadastro incorreto continua destinado à lista do DP. app/ponto/calculador/alimentacao.py:96; app/docs/CORTES.md:3605-3616
-- (d) A DIA está parada pelo corte e o esmeril tem autorização de leitura. A situação operacional atual dos demais juízes está [nao verificado]. app/docs/CORTES.md:3615,3665
-- (e) Os tetos de produto/teste/voltas coincidem entre x_1 e x_3, seção 6.1. F2: 220/160/2. F3: 150/140/2. F4: 140/100/1. Registro na cópia [nao verificado]. [nao verificado]
-
-**2 e 5. CONFERÊNCIA DO AVAL E DO PLANO, ITEM POR ITEM**
-
-- (1) Compatível. O v2 permanece inviolável. Herança inclusiva, L-085, L-087, L-088 e L-132 preservadas. As 26 h continuam cortando. app/docs/CORTES.md:3554,3557; app/docs/LEIS.md:119-122,155; CLAUDE.md:123
-- (2) Compatível. A pausa segue L-031/L-032 e a janela segue L-097, inclusive a emenda da entrada antecipada no turno que cruza meia-noite. app/docs/LEIS.md:79-82,117
-- (3) Compatível. Vínculo por vigência, DNA da célula soberana e grade como fonte única do previsto. Carregamento em lote obrigatório pelo aval. CLAUDE.md:129-136; app/core/juizes.py:193-197,1343
-- (4) Compatível. Casos pela regra antes do código, incluindo propriedades fixas. CLAUDE.md:39-60
-- (5) Compatível com isolamento da lavratura atual e prova antes/depois do que paga. app/ponto/services/fechamento.py:1470-1577
-- (6) A corrente antecipada está expressamente autorizada em x_1, item (6). F3 e F4 dependem da F2, conforme x_3, §6.1. Registro atualizado [nao verificado].
-- (7) A transferência da vaga está expressamente autorizada. A preservação do trabalho em voo respeita .claude/skills/fila-e-dossie/SKILL.md:17-21,35.
-- (8) Mapa e aviso final estão autorizados em x_1. O mapa definitivo ainda não foi localizado. [nao verificado]
-- EMENDA: a segunda porta e a duplicidade temporária do vão são dispensas expressas. A dívida dos 23 lugares e o placar 19/20 permanecem. app/docs/CORTES.md:3664; app/docs/LEIS.md:140,143
-- QUEM E COMO e TETO: compatíveis com mão única, pergunta de lei numerada e limite escrito. CLAUDE.md:151-165,273-281
-
-**OBSERVACAO — seis complementos ao plano**
-
-- O1 — Item 2 do plano: completar o dossiê com fonte, unidade, universo, exclusões, escala, padrão, matriz de transições e arquivos em voo. .claude/skills/fila-e-dossie/SKILL.md:34
-- O2 — F2: preservar a separação dos blocos dentro do mesmo dia. A herança exige período anterior encerrado. app/docs/CORTES.md:3554; app/ponto/motor_calculo_v2.py:2865-2868
-- O3 — Item 5 do plano: demora maior reprova. Se leitor compartilhado mudar de resposta, retirar a mudança da fatia e devolver ao dono do aval, conforme x_1, item (5). Medições [nao verificado].
-- O4 — Item 6 do plano: explicitar parada por teto ou voltas esgotadas, sem empilhar trabalho dependente. CLAUDE.md:278-281
-- O5 — Item 6 do rito: incluir LEI-AKITA no commit, B3 regular, certificação e conferência da árvore que efetivamente sobe. CLAUDE.md:63-70; .claude/skills/paradas-e-avais/SKILL.md:15-26; .claude/skills/raias-e-pouso/SKILL.md:42-48
-- O6 — Item 8 do plano: incluir no pedido final os tetos recalibrados das fatias 5–7, conforme x_1, item (8). Registro [nao verificado].
-
-**3. SELOS E CONTRATOS**
-
-- Porta atual e assinatura obrigatórias, DIFF chama ambas as metades, pareamento próprio proibido no comando e na alimentação atual. app/ponto/tests/test_s5b_porta_unica.py:49-135
-- Vínculo diário pelo juiz existente, sem consulta crua no laço de dias. app/ponto/tests/test_s5b_porta_unica.py:182-245
-- Juiz novo exige corte literal e mapa atualizado. bin/tests/test_juiz_novo_tem_corte.sh:28-44; bin/tests/test_mapa_juizes.sh:50-64
-- Juiz declarado sem chamador e função órfã são cobrados pelo censo da superfície. Um chamador real no motor novo satisfaz a ligação. bin/esmeril_turno_censo.py:349-354; bin/tests/test_esmeril_turno_censo.sh:45-65
-- O censo considera comandos Python de `app/` no universo de código de produção. bin/esmeril_comum.py:29-38
-- Novas decisões por data civil, julgamento por tipo cru e falta de teto temporal têm contratos próprios. app/ponto/tests/test_contract_no_batida_date.py:427-448; app/ponto/tests/test_contract_no_raw_tipo_judgment.py:58; app/ponto/tests/test_contract_teto_temporal.py:108
-- Conta pura com zero consultas e teto de custo do registro de batida. app/ponto/tests/test_o280_bateria_da_lei.py:3744-3769; app/ponto/tests/test_selo_chokepoint_escrita.py:344-353
-
-**4. VERSÃO LATERAL**
-
-- Recebe períodos, dia, bases, pausas, rubricas, mapas da grade e ajustes mensais. app/ponto/services/fechamento.py:1525-1556
-- F2 alcançaria dia/pares, F3 pausa/HE e F4 cadastro/CCT/feriado se alterassem a alimentação compartilhada. app/ponto/calculador/alimentacao.py:96-135,445-548
-- A cerca fica na porta exclusiva do motor novo. Preservar a cadeia atual `insumos_do_calculador` → `rubricas_por_dia` e seus auxiliares compartilhados. Falha lateral pode impedir a marca de lavratura completa. app/ponto/services/fechamento.py:1525-1577
-
-**6. PROIBIDO**
-
-Compatível. Manter v2, versão pagadora, guarda, DIA congelada e placar 19/20. A competência 09 está na guarda e a 10 saiu dela. O aval continua proibindo gravação em competência entregue. app/ponto/services/fechamento.py:39-55,782-815; app/docs/CORTES.md:3615,3664
-
-**7. CASO-DE-ORIGEM**
-
-Col1102: 18:57–01:01 = 364 min. 02:01–06:51 = 290 min. Total **654 min = 10h54**, com pausa de 60 min e jornada pertencente ao dia 20. L-085 e L-031, app/docs/LEIS.md:119,79-80. Os segundos que dariam 655 min e o cadastro exato da pausa estão [nao verificado].
-
-**8. O QUE SEGURA CADA POUSO** [nao verificado]
-
-- F2: F1 provada, juiz registrado, dia e pares pela lei, borda inclusiva, teto temporal, troca de vínculo e dúvidas em aberto. app/docs/LEIS.md:119-122,155; CLAUDE.md:74-76
-- F3: F2 provada, pausa e janela pela lei, caso de origem completo. app/docs/LEIS.md:79-82,117; CLAUDE.md:46-49
-- F4: F2 provada, cadastro por vigência e carregamento em lote. app/ponto/tests/test_s5b_porta_unica.py:182-245
-- Todas: teto, RED certo, mutantes, volta intermediária, verificador independente, igualdade do pago, desempenho, inteira, selos, APROVA-DIFF e merge/deploy juntos. CLAUDE.md:151-165; .claude/skills/cura-e-selos/SKILL.md:38-57; .claude/skills/raias-e-pouso/SKILL.md:43-50
-
-**NAO VERIFICADO:** registro literal do aval novo em CORTES.json/CORTES.md, alterações recentes das duas linhas do BACKLOG, prova da F1, localização exata da cópia do vão na guarda da véspera e resultados das provas de produção. Ausências na cópia não constituem divergência. [nao verificado]
-
-## 29/12 21:26 · sessao 1d6f22ac4c88 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
-
-RESUMO: a limpeza depende da nova porta, dos botões pendentes e de uma saída para GPS sem localização | linhas 52 | pousos 3 | perguntas 4 | proximo: conferencia | onde: app/docs/BACKLOG.md:3074
-
-## 1. Tabela da limpeza
-
-**Referências abreviadas** — arquivos em `app/templates/chamados/`, salvo indicação.
-
-- **C** = painel_gestao.html · **L** = partials/_lista_chamados.html · **M** = partials/modal_fio.html.
-- **D** = detalhe_local.html · **F** = fio_colaborador.html · **P** = partials/_pergunta_card.html.
-- **R** = `app/chamados/services/resolver_caso.py` · **H** = `app/chamados/services/resolver_he.py` · **T** = resolver.html.
-- **Mapa** = CENTRAL-DE-ACAO-MAPA-DA-TROCA, `app/docs/CORTES.md:2111–2118`. **Tarde** = TARDE-TRES-ITENS, `app/docs/CORTES.md:2291`. **Nada falta** = RESOLVER-NADA-FALTA, `app/docs/CORTES.md:2983–2985`.
-- **Caso** = Resolver na pessoa, chamado e dia. A gaveta já aceita esses elementos (`app/chamados/views_resolver.py:411–433`).
-
-**Condição geral:** todos os cortes esperam a validação dos botões pelo dono e a abertura da Resolver para quem abre a Central. A porta atual ainda exige `ver_saude_sistema` (`app/colaboradores/mixins.py:368`, aval x_1, itens 1–4). Cumprida na tabela significa que o substituto existe na cópia. Sua validação em produção está [nao verificado].
-
-| O que sai | Onde está hoje | Equivalente na Resolver | Condição do corte | Cumprimento | Destino |
-|---|---|---|---|---|---|
-| 1. Inconsistências por posto (link) | C:17 | Filtro Posto, T:50 | Mapa 4, filtro disponível | cumprida | Resolver, Batida por posto |
-| 2. Página Inconsistências por posto | app/templates/colaboradores/painel_inconsistencias_posto.html:5 | Filtro Posto, T:50 | Mapa 4, cobertura dos casos | nao da para saber pela copia | Resolver, Batida por posto |
-| 3. Validar em lote (botão) | C:17 | nenhum | Mapa 2 | nao cumprida | depende dos botoes que ainda vao subir |
-| 4. Página de prévia do lote | partials/_lote_preview.html:21 | nenhum | Mapa 2 | nao cumprida | depende dos botoes que ainda vao subir |
-| 5. Validar estas respostas | partials/_lote_preview.html:27 | nenhum | Mapa 2 | nao cumprida | depende dos botoes que ainda vao subir |
-| 6. Validar pelo ✓ da lista | L:83 | Confirmar, R:111, uma pergunta por vez | Mapa 1–2, lote equivalente | nao cumprida | depende dos botoes que ainda vao subir |
-| 7. Cobrar pelo sino da lista | L:85 | Cobrar, R:362 | Mapa 1 | cumprida | Caso, lado Cobrar |
-| 8. Cobrar resposta no fio | M:394 | Cobrar, R:362 | Mapa 1 | cumprida | Caso, lado Cobrar |
-| 9. Cobrar TODOS | C:104 | nenhum | Mapa 1, Nada falta 3, filtros e prévia | nao cumprida | depende dos botoes que ainda vao subir |
-| 10. Pílula HE | C:120 | Motivo HE, H:79 | Mapa 4 | cumprida | Resolver, HE |
-| 11. Link alternativo Gestão de HE | C:125 | Motivo HE, H:79 | Mapa 4 | cumprida | Resolver, HE |
-| 12. Gaveta HE por competência e empresa | app/chamados/views.py:885 | Calendário HE, H:73 | Mapa 4 | cumprida | Resolver, HE |
-| 13. Abrir Gestão de HE da gaveta | partials/_he_da_central.html:19 | Autorizar/Dar ciência, H:79–86 | Mapa 1 e 4 | cumprida | Resolver, HE |
-| 14. Botão Raio-X | C:254 | Lista e filtros, T:35–98 | Mapa 4, Tarde 4, aceite e Equipe | nao cumprida | Pílula Resolver |
-| 15. Página/gaveta Raio-X | app/chamados/urls.py:28, partials/_raiox_lente.html:11 | Lista Resolver, T:74, sem substituto pronto para o placar | Tarde 4, aceite nas pílulas e placar em Equipe | nao cumprida | Resolver e Equipe |
-| 16. Clique nas pessoas do Raio-X | partials/_raiox_lente.html:47 | Abrir pessoa, T:87 | Mapa 4 e 7 | cumprida | Caso |
-| 17. Filtro de empresa do Raio-X | partials/_raiox_lente.html:5 | Empresa, T:42 | Mapa 4, Tarde 4 | cumprida | Resolver com empresa |
-| 18. Validar resposta | M:327, P:115 | Confirmar, R:111–119 | Mapa 1 | cumprida | Caso |
-| 19. Validar assim mesmo | M:312, P:91 | Confirmar assim mesmo, R:115 | Mapa 1 | cumprida | Caso |
-| 20. Rejeitar resposta | M:343, P:137 | Não aceitar, R:125 | Mapa 1 | cumprida | Caso |
-| 21. Corrigir resposta | M:357 | Outro horário, R:122 | Mapa 1 | cumprida | Caso |
-| 22. Conferir data | M:182 | nenhum | Mapa 3 | nao cumprida | depende dos botoes que ainda vao subir |
-| 23. Aplicar hora escrita na conversa | M:146 | nenhum | Mapa 3 | nao cumprida | depende dos botoes que ainda vao subir |
-| 24. Reabrir questionário | M:419, D:331 | nenhum | Mapa 3 | nao cumprida | depende dos botoes que ainda vao subir |
-| 25. Reabertura administrativa | M:436–461 | nenhum | Mapa 3 | nao cumprida | depende dos botoes que ainda vao subir |
-| 26. Perguntar ao colaborador | M:677 | nenhum | Mapa 3 | nao cumprida | depende dos botoes que ainda vao subir |
-| 27. Regularizar disputa | M:404, D:306 | nenhum | Mapa 4, preservar materialização de validadas sem gravação | nao cumprida | depende dos botoes que ainda vao subir |
-| 28. Link Disputas | F:13 | nenhum | Mapa 3, encerrar disputa pela TI | nao cumprida | depende dos botoes que ainda vao subir |
-| 29. Página Disputas | disputa_admin.html:13 | nenhum | Mapa 3, seleção de perguntas e motivo | nao cumprida | depende dos botoes que ainda vao subir |
-| 30. Encerrar perguntas marcadas | disputa_admin.html:35 | nenhum | Mapa 3 | nao cumprida | depende dos botoes que ainda vao subir |
-| 31. Aceitar GPS | M:559, D:266 | Aceitar a batida, R:190 | Mapa 1 | cumprida | Caso, GPS |
-| 32. Aceitar GPS com advertência | M:570, D:267 | Aceitar com advertência, R:191 | Mapa 3 | cumprida | Caso, GPS |
-| 33. Recusar batida GPS | M:582, D:268 | Recusar a batida, R:195 | Mapa 3 | cumprida | Caso, GPS |
-| 34. Aprovar exceção | M:649, D:241 | Aprovar a batida, R:340 | Mapa 3 | cumprida | Caso |
-| 35. Aplicar proposta de escala | M:55 | Aplicar, R:292 | Mapa 3, inclusive proposta que só corrige cadastro (M:48) | nao cumprida | Caso, ressalva na pergunta 3 |
-| 36. Recusar proposta de escala | M:65 | Recusar, R:293 | Mapa 3, mesma ressalva | nao cumprida | Caso, ressalva na pergunta 3 |
-| 37. Aceitar folga | M:601 | Aceitar folga, R:270 | Mapa 3 | cumprida | Caso |
-| 38. Confirmar cadastro errado | M:617 | Confirmar, R:276 | Mapa 3 | cumprida | Caso |
-| 39. Realocar pela régua | M:626 | Realocar, R:280 | Mapa 3 | cumprida | Caso |
-| 40. Troca de plantão | M:94, D:45 | Mesma janela, partials/_resolver_pessoa.html:166 | Mapa 1 | cumprida | Caso, Escala |
-| 41. Abrir registro e validar ausência | D:214 | Aprovar/Rejeitar, R:252–256 | Mapa 1 | cumprida | Caso, Ausência |
-| 42. Mover para / Alterar status | M:713, F:269, D:393 | nenhum para a mudança livre de status | Mapa 4, fechamento pelo ato | cumprida | Caso |
-| 43. Enviar encerrando pedido | M:723, F:279, D:406 | Responder e encerrar, R:200–202 | Mapa 1 e 4 | cumprida | Caso, Pedido |
-| 44. Assumir chamado | F:226 | nenhum | Mapa 4, uso em 30 dias não superior a 2 | cumprida segundo o corte | Ficha de consulta |
-| 45. Liberar chamado | F:218 | nenhum | Mapa 4, mesma medida | cumprida segundo o corte | Ficha de consulta |
-| 46. Pedir confirmação de âncora legada | M:693 | nenhum | Mapa 4, resolver os dois chamados vivos | nao da para saber pela copia | Vincular → Escala (M:688) |
-| 47. Aplicar correção sugerida da pergunta cega | M:198 | nenhum | Mapa 4, botão sem tratador | cumprida segundo o corte | Retirar botão |
-| 48. Apagar pergunta cega | M:205 | nenhum | Mapa 4, botão sem tratador | cumprida segundo o corte | Retirar botão |
-| 49. Link Regularizar batidas | F:19 | nenhum | Mapa 4, medir lotes em 90 dias | nao da para saber pela copia | Mais, se houver uso |
-| 50. Página Regularizar batidas | regularizacao_painel.html:38 | nenhum | Mapa 4, Nada falta 5 | nao da para saber pela copia | Mesma página por Mais se houver uso |
-| 51. Autorizar batida sem localização | D:255–266 | Aceitar a batida, R:190, inacessível pela fila normal | DUAS-RESPOSTAS 1 | nao cumprida | Pergunta 1 |
-| 52. Autorizar sem localização com advertência | D:267 | Aceitar com advertência, R:191, inacessível pela fila normal | DUAS-RESPOSTAS 1 | nao cumprida | Pergunta 1 |
-
-A regularização de disputa materializa respostas já validadas (`app/chamados/services/acoes_disputa.py:183`). O saldo dessas respostas, dos lotes de regularização em 90 dias e das duas âncoras antigas está [nao verificado].
-
-## 2. O que fica
-
-Cara, lista, busca, conversa, Painel Situacional, Nova solicitação, Lista detalhada, Colunas, Equipe, Comunicados e Histórico (C:10–17, 106–109, 131–151, 220–266, 288); responder sem encerrar, anexar espelho, PDF, resgatar arquivados, ficha e detalhe de consulta, aceite de escala e agenda pelo colaborador (M:705, D:133–199, 342–407, L:86, F:6; Mapa 7 e emenda Nada falta).
-
-## 3. Batida sem localização
-
-- Hoje é decidida no detalhe, autorizando com ou sem advertência (D:255–268).
-- A Resolver possui ambos os botões, mas o teste exclui esse tipo da fila GPS (`app/chamados/tests/test_resolver_decide.py:623`, `app/chamados/tests/test_resolver_lista.py:362`).
-- Saídas possíveis: manter excepcionalmente os dois botões no detalhe ou abrir o registro diretamente na Resolver, fora da fila e dos totais (`app/docs/CORTES.md:2284`).
-
-## 4. Quem chega por fora
-
-| Origem atual | Destino após a troca |
-|---|---|
-| Barra do sistema e sino da Central (`app/templates/base.html:171`) | Central |
-| Alertas do painel inicial (`app/templates/core/_d2_alertas.html:13`, `_painel_card.html:45`, `_painel_card.html:70`) | Central para acompanhar, Resolver quando o clique for para decidir |
-| Folha, Validar/Decidir no fio (`app/chamados/services/tarefa_do_dia.py:919`, `:944`) | Caso |
-| Folha, Cobrar/Abrir no fio (`app/folha/retrato_folha.py:1154`, `app/templates/folha/_retrato_o_que_fazer.html:72`) | Caso |
-| Folha, célula por colaborador (`app/folha/views.py:787`) | Resolver na pessoa e dia |
-| Espelho (`app/templates/ponto/espelho.html:251`) | Caso |
-| Calendário (`app/templates/colaboradores/partials/_calendario_grade.html:121`) | Caso |
-| Cadastro x Realidade (`app/escala/services/cadastro_realidade.py:857`, `:893`) | Caso |
-| Assistente e pautas (`app/templates/core/_copiloto.html:555`, `app/pautas/semanal.py:137`) | Resolver para decidir |
-| Assistente, validação direta em lote (`app/templates/core/_copiloto.html:77`, `:200`) | Pergunta 4 |
-| Justificativa (`app/templates/ponto/partials/painel_justificativa.html:86`) | Caso |
-| Painel do turno (`app/templates/chamados/partials/painel_chamado_turno.html:69`, `:92`) | Caso para decidir, conversa para consultar |
-| Fila de benefícios (`app/templates/colaboradores/fila_solicitacoes_beneficio.html:119`) | Conversa na Central, decisão no caso |
-| Diagnóstico da ficha (`app/colaboradores/services/drawer.py:147`) | Caso |
-| Aviso de reabertura (`app/chamados/services/acoes_disputa.py:323`) | Caso |
-| Push de nova solicitação pelo celular (`app/api/views.py:2155`, `:2162`) | Caso para a equipe |
-| Alertas de cobrança (`app/chamados/services/cobranca.py:275`, `:282`) | Resolver, Cobrar |
-| Avisos e Atendimento do colaborador no celular (`app/templates/core/dashboard_colaborador_v2.html:74`, `:80`) | Permanecem nas telas do colaborador |
-| Relatórios, retorno após anexar espelho (`app/relatorios/views.py:1046`, `:1074`) | Detalhe de consulta |
-| Histórico de arquivados (partials/_busca_arquivados.html:44) | Detalhe de consulta |
-| Mesa de atendimento, endereço adicional independente | [nao verificado] |
-
-O Raio-X da Folha permanece e continua usando `placar_aceite` (`app/folha/views_retrato.py:580`). Os endereços externos já enviados precisam continuar funcionando (Mapa 7).
-
-## 5. Em quantos pousos cabe
-
-Estimativa de linhas tocadas, incluindo remoções, com teto proposto [nao verificado].
-
-| Pouso | O que leva | Produto / teste (teto) | Precisa estar no ar antes | [nao verificado]
-|---|---|---|---|
-| 1 | Aceite nas pílulas e Equipe usando o Histórico existente | 180 / 200 (250 / 300) | Chegou e viu, registrado no ar em `app/docs/BACKLOG.md:3087`; Tarde 4 |
-| 2 | Saída para GPS sem localização e propostas sem caso, conforme as respostas abaixo | 120 / 150 (180 / 220) | Nova porta e botões da Resolver, `app/docs/BACKLOG.md:3098` |
-| 3 | Retirar os botões, atalhos e páginas autorizados e trocar os links externos no mesmo pouso | 550 / 300 (750 / 450) | Pousos 1 e 2, medidas pendentes, validação e novo aval, Mapa 7–8 | [nao verificado]
-
-A cobrança de permissões antecede a limpeza pelo aval x_1. A retirada simultânea da Central, fio, detalhe e troca dos links decorre do Mapa 7 (`app/docs/CORTES.md:2117`).
-
-## 6. Perguntas que só o dono responde
-
-1. **Onde decidir a batida sem localização?** DUAS-RESPOSTAS 1 manda preservar a decisão, sem escolher a saída definitiva (`app/docs/CORTES.md:2284`). **A)** Manter os dois botões excepcionalmente no detalhe, custo pequeno. **B)** Abrir diretamente na Resolver, fora da fila, custo médio.
-2. **Quem pode abrir Equipe?** Tarde 4 deixa essa decisão aberta (`app/docs/CORTES.md:2291`). Hoje o Histórico pede `ver_gestao_de_campo`, equivalente a `gerir_usuarios` na cópia (`app/core/views_painel_campo.py:90`, `app/colaboradores/mixins.py:330`). **A)** Quem abre a Central, custo pequeno a médio. **B)** Quem tem direito de Gestão de campo, custo pequeno.
-3. **Onde aplicar ou recusar uma proposta de escala que só corrige cadastro?** Mapa 3 manda levar os atos à Resolver, mas o fio aceita proposta sem pergunta resolvida (M:48) e a Resolver exige um chamado associado (R:282). **A)** Manter essa exceção no fio, custo pequeno. **B)** Oferecer a proposta na Resolver fora da fila, custo médio.
-4. **O botão Validar em lote do assistente também sai?** Mapa 2 e 7 tratam do lote da Central e dos links externos. O assistente já possui comando próprio de validação (`app/templates/core/_copiloto.html:77`, `:200`). **A)** Mantê-lo, custo zero. **B)** Levar o clique para a Resolver, custo pequeno.
-
-Os custos das quatro opções são estimativas [nao verificado]. A identificação independente do hash também está [nao verificado], pois a cópia não possui metadados Git.
-
-## 29/12 21:23 · sessao b72e592a71fa · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED, mutantes e suíte | onde: app/chamados/views_resolver.py:494
-
-Junção concluída na cópia, sem commit. Medição por `git diff --numstat` contra a BASE: **24/25 linhas de produto e 32/60 de teste**. `git diff --check` sem apontamentos. [nao verificado]
-
-### Os oito trechos
-
-1. `app/chamados/urls.py:32` — rota do aviso ADMIN e duas rotas dos botões.
-2. `app/chamados/views_resolver.py:13` — `Http404`, `HttpResponse` e `JsonResponse`.
-3. `app/chamados/views_resolver.py:30` — permissões do ar e funções de cobrança e validação dos botões.
-4. `app/chamados/views_resolver.py:37` — resposta de ação e descrição da escala preservadas.
-5. `app/chamados/views_resolver.py:47` — guarda canônica do ar.
-6. `app/chamados/views_resolver.py:491` — contexto do aviso ADMIN e dos dois botões.
-7. `app/templates/chamados/partials/_js_resolver.html:707` — mensagem “Abrindo conversa…” com o argumento `coletivo`.
-8. `app/templates/chamados/resolver.html:41` — datas digitáveis do ar preservadas.
-
-### Itens 2, 3 e 4
-
-- **F5-51:** juiz único em `app/colaboradores/mixins.py:368`, usado também na origem dos atos em `app/chamados/views.py:58`.
-- **F5-50:** imports recompostos e chamadas ligadas às portas existentes de cobrança e validação. `app/chamados/views_resolver.py:31`, `app/chamados/views_cobrar.py:153` e `:495`.
-- **F5-52:** campos e endereços do link antigo retirados da Central, da lista e da gaveta. A seta Central permanece. Nenhum botão depende exclusivamente daquele campo. `app/chamados/views.py:873`, `app/chamados/views_resolver.py:464`, `:553`, `app/templates/chamados/resolver.html:26` e `app/templates/chamados/partials/_resolver_pessoa.html:197`.
-
-### Testes [nao verificado]
-
-Nos cinco arquivos autorizados, **107 → 109 métodos de teste**. Dois novos e um reforçado, sem retirada dos anteriores. [nao verificado]
-
-| Selo | Mutante que deve fazê-lo falhar |
-|---|---|
-| `test_resolver_mais_portas.py:326` | Restaurar o juiz duplicado ou ignorar o juiz canônico na guarda. |
-| `test_resolver_mais_portas.py:338` | Restaurar a propagação do envelope antigo nos endereços da Resolver. |
-| `test_resolver_conversa.py:239` | Retirar a mensagem específica de abertura da conversa. |
-
-**[nao verificado]** RED executado, morte dos mutantes, suíte e caso de origem no navegador. A certificação permanece com o Code e o opus verificador. [nao verificado]
-
-Juízes novos: **0**.
-
-## 29/12 21:20 · sessao 337b5cd906cd · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 8 | proximo: leituras dos itens (2) e (4) | onde: app/colaboradores/mixins.py:368
-
-**DIVERGENCIA**
-
-Nenhuma encontrada. As emendas expressas autorizam a abertura da Resolver e preservam as portas dos atos existentes. app/docs/CORTES.md:2031,2134,2980.
-
-**ENTRADA-DE-OBRA**
-
-- (a) Ainda não faz. A Central exige `_is_gestor`, enquanto a Resolver exige também `ver_saude_sistema`. app/chamados/views.py:836; app/colaboradores/mixins.py:368.
-- (b) Nenhum cálculo de folha, ponto ou batida precisa mudar. app/chamados/views_resolver.py:485,520.
-- (c) Cadastro ou aviso não resolvem a diferença de acesso entre as telas. app/colaboradores/mixins.py:368.
-- (d) A virada mantém as perguntas a `tem_acao` e altera sua fonte. A obra pode consumir essa função existente. app/docs/CORTES.md:2921.
-- (e) Teto explícito no aval fornecido, 40 linhas de produto, 150 de teste, uma volta. Lista com uma leitura e uma conferência. CLAUDE.md:277. [nao verificado]
-
-**OBSERVACAO**
-
-1. Item (1) — A Central usa grupos e `is_staff`. A integração deve preservar essa pergunta, inclusive perante a futura virada das contas. app/chamados/views.py:36,47.
-2. Item (1) — Conta Campo permanece sem login próprio. Supervisor de posto mantém seu recorte de escala e a recusa de edição. app/docs/CORTES.md:3573,2890; app/api/login_helpers.py:156.
-3. Item (1) — O fio já permite ao gestor consultar pessoas sem recorte. A Resolver acrescenta previsto, batidas e respostas do dia. Documento de ausência, HE e espelho conservam suas travas particulares. app/chamados/views.py:772,805,878; app/chamados/services/resolver.py:360; app/chamados/services/resolver_caso.py:224; app/chamados/views_resolver.py:435.
-4. Item (2) — Encerrar e reabrir disputa aceitam `is_staff` além do grupo TI. É matéria do AVISO determinado pelo aval. app/chamados/views_disputa_admin.py:38; app/chamados/services/acoes_disputa.py:275.
-5. Item (2) — Tela e servidor devem compartilhar a pergunta de permissão de cada ato, inclusive área responsável e alcance. app/docs/LEIS-UI.md:23,39; app/chamados/utils.py:76.
-6. Item (4) — Batida sem localização continua decidida no detalhe até existir destino para a limpeza. Preservar também as condições do Raio-X e do aceite das cobranças. app/docs/CORTES.md:2284,2291.
-7. Item (4) e REGISTRAR — Inventariar fio, detalhe, páginas e links, mantendo a limpeza condicionada a outro aval. app/docs/CORTES.md:2114,2118,2987.
-8. EMENDA, VEZ e QUEM E COMO — Compatíveis com a ordem das contas e o rito de mão única. Registrar censo dos consumidores e triagem dos achados. app/docs/CORTES.md:3460,3581; .claude/skills/cura-e-selos/SKILL.md:32,38.
-
-**PLANO DA SESSAO**
-
-- 1 e 2 — Compatíveis com a entrada e a comparação prévia das permissões. CLAUDE.md:255; app/docs/CORTES.md:2134.
-- 3 e 4 — Lista em leitura e construção posterior em cópia, dentro da autorização. CLAUDE.md:33; app/docs/CORTES.md:2119.
-- 5 — Rito correto, incluindo volta intermediária, certificação e leitura final. CLAUDE.md:150; .claude/skills/suite-e-pistas/SKILL.md:46.
-- 6 e 7 — Compatíveis com a espera expressa no aval e a prioridade das contas. app/docs/CORTES.md:3460,3581.
-- 8 e Proibido — Compatíveis. A mudança autorizada é de acesso à Resolver e igualdade das guardas, preservando os escritores e as regras de decisão. app/core/portas.py:254; app/chamados/views_resolver.py:485.
-
-**NAO VERIFICADO**
-
-- Hash Git, registro dos dois cortes das 21h, código reunido dos demais botões, condição efetiva de produção e quantidade de contas para o AVISO. [nao verificado]
-
-**5. Os quatro lugares do ADMIN**
-
-- Calendário — app/colaboradores/views.py:2309.
-- Rota do botão — app/chamados/views_resolver.py:70.
-- Pessoa na página — app/chamados/views_resolver.py:316.
-- Quadro na gaveta — app/chamados/views_resolver.py:399.
-- Nenhum quinto consumidor ADMIN encontrado. O futuro botão da Central será consumidor da porta geral, conforme o anexo. app/chamados/views_resolver.py:42; [nao verificado] na cópia futura.
-
-**6. O QUE SEGURA O POUSO** [nao verificado]
-
-- Qualquer ato permitido na Resolver e negado pela Central. app/docs/LEIS-UI.md:23.
-- ADMIN acessível a quem não tem a permissão exigida. app/colaboradores/mixins.py:368.
-- Outros botões no ar e autorização expressa após o teste do titular. [nao verificado] [nao verificado]
-- Tabela completa, caso de origem com quatro contas, RED e defeitos plantados, volta intermediária verde, suíte certificada, bateria e APROVA-DIFF. CLAUDE.md:22,46,150,177; .claude/skills/suite-e-pistas/SKILL.md:46.
-- Merge e deploy no mesmo ato. .claude/skills/raias-e-pouso/SKILL.md:19.
-
-## 29/12 21:15 · sessao 00735546682b · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar REDs, mutantes e suíte | onde: app/templates/chamados/painel_gestao.html:254
-
-Construído na cópia, sem commit. [nao verificado]
-
-- Botão Resolver entre Colunas e Raio-X, com navegação imediata. `app/templates/chamados/painel_gestao.html:254,679`
-- Permissão consultada uma vez na página cheia. `app/chamados/views.py:858`
-- Registro da etapa 3 conforme o aval x_1. `app/docs/BACKLOG.md:3074`
-
-**Teto medido pelo diff**
-
-| Categoria | Adições | Teto |
-|---|---:|---:|
-| Produto | 26 | 30 |
-| Testes | 80 | 80 | [nao verificado]
-| Registro BACKLOG | 1 | |
-
-Produto mais registro totalizam 27 linhas. O teste novo foi contado com `git diff --no-index`. [nao verificado]
-
-**Leitores do endereço**
-
-| Parâmetros | Leitor |
-|---|---|
-| `status`, `urgencia`, `q`, `empresa_id`, `praca_id`, `verbo`, `modo` | `app/chamados/views.py:842-852` |
-| `colab_id`, `pagina` | `app/chamados/views.py:845-848` |
-| `chamado_id`, `pergunta_id`, `foco`, `_abrir_volta` | `app/templates/chamados/painel_gestao.html:490-500` |
-| `lado`, `empresa` | `app/chamados/views_resolver.py:120-121` |
-| Período inicial | `app/chamados/views_resolver.py:125-140` |
-
-**Cinco mutantes a plantar**
-
-| Defeito | Teste que deve derrubá-lo | [nao verificado]
-|---|---|
-| Ler a empresa do endereço antigo | R2, `test_smoke_central_abre_resolver.py:65` |
-| Inverter o lado | R2/R3, mesmo teste, linha 65 | [nao verificado]
-| Liberar botão sem permissão | R1, `test_resolver.py:154` |
-| Suprimir `history.replaceState` | R2, `test_smoke_central_abre_resolver.py:69` |
-| Desabilitar o botão no clique | R3, mesmo teste, linha 72 | [nao verificado]
-
-**Pendente:** execução dos REDs, mutantes, suíte, retorno real pelo navegador, fotografia da barra e APROVA-DIFF. [nao verificado] [nao verificado]
-
-LEI-AKITA: origem=app/templates/chamados/painel_gestao.html:679, testemunha=campos da própria Central, RED=R1 a R3, quem-mais-le=0, juizes novos=0, padrao=Single Source of Truth.
-
-_8552 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8558 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

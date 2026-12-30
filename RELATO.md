@@ -1,4 +1,5 @@
-PAREI: censo-UNIFORMES | espera Codex
+PAREI: ! CLEAR | espera Ronald -- (22:28 29/12) PRONTO PARA CLEAR: c51 no ar e conferido; retomada em logs/ESCOPO-POR-BASE/RETOMADA-2912-1345.md, primeiro bloco; duas perguntas curtas nos avisos, EQUIPE e LEITURA; nenhum agente nem espera viva na sessão, e o que roda está destacado e grava r.rc. PRIMEIRO na retomada: religar a espera única
+RESPONDIDA por construtor_2 (22:23, censo fechado): PAREI: censo-UNIFORMES | espera Codex
 
 RESPONDIDA por Ronald, /clear (22:16 29/12): PAREI: ! CLEAR | espera Ronald -- (21:40 29/12) PRONTO PARA CLEAR: aval CONTAS-POR-SETOR-E-ALIAS registrado e em conferência; c52 remontado e em cadeia; retomada em logs/ESCOPO-POR-BASE/RETOMADA-2912-1345.md, primeiro bloco; três perguntas sem pressa no aviso da limpeza; nenhum agente nem espera viva na sessão, e o que roda está destacado e grava r.rc. PRIMEIRO na retomada: religar a espera única
 RESPONDIDA por clear_auto (21:32 29/12): PAREI: ! CLEAR | espera Ronald -- (21:31 29/12) PRONTO PARA CLEAR: retomada em logs/ESCOPO-POR-BASE/RETOMADA-2912-1345.md, primeiro bloco; nenhuma pergunta aberta; nenhum agente nem espera viva na sessão, e o que roda está destacado e grava r.rc. PRIMEIRO na retomada: religar a espera única
@@ -23,6 +24,11 @@ RESPONDIDA por REARMA B3 ESCOPO-POR-BASE (29/12 19:17:18 por ronald, trilha logs
 PAREI: ! PILHA-DA-BATIDA-RECALCULO-INLINE a fila da batida com a chave desligada: conserta antes de subir ou não | RESPONDIDA por BATIDA-A-UMA-VOLTA-2912-1846 (18:46 29/12, aval Ronald, opção (a), uma volta) | espera Ronald, só esta obra; as outras seguem -- (18:13 29/12) O seu sim das 07:15 foi para subir com a chave desligada, contando que nada mudasse na batida. Medido na sombra, com 58 batidas de cada jeito e sem nenhuma falha: a batida comum fica igual, 1,8 s, mas a demorada piora: 9 de 58 passam de 4 s, contra 3 de 58 hoje, e a pior foi de 5,6 para 8,3 s. A causa apareceu: a rotina que lê a fila passou a segurar a empresa inteira enquanto trabalha, e quem bate ponto nessa hora espera; isso explica 21 dos 29 segundos a mais. Opções: (a) uma volta curta, em que essa rotina volta a segurar só a pessoa que está tratando, como hoje (até 10 linhas de produto e 80 de teste), com a mesma medida depois, e sobe se empatar com hoje; (b) sobe como está, aceitando a demora; (c) não sobe. RECOMENDO (a): o conserto é pequeno, e quem sente é quem está batendo ponto; o cuidado é conferir que duas rotinas não travem uma à outra. Resposta curta: "BATIDA (a)".
 PAREI: ! GESTAO-DE-CAMPO-CELULAR tela Meu dia: sobe como está ou não | RESPONDIDA por MEUDIA-B-UMA-VOLTA-2912-1809 (18:09 29/12, aval Ronald, opção (b), uma volta) | espera Ronald, só a tela Meu dia; quadro, conta de campo, Postos e Pessoa sobem sem ela -- (17:55 29/12) A tela mostra só a equipe, como você mandou, e a suíte deu verde com 23.352 testes. A leitura do Codex achou um efeito pequeno: quando alguém mexe em qualquer chamado da casa, inclusive num chamado interno sobre o próprio supervisor, a página dele passa a vir mais atualizada por até 10 minutos. Nada do chamado interno aparece, e ele não tem como saber que era sobre ele. Uma segunda leitura do Codex diz que o seu corte não proíbe isso. Nesses minutos a tela também abre em 5,3 s, e não em 1,5 s; o limite é 2 s. Medido em produção, só lendo: hoje isso valeu em 0,9% do horário das 8 às 18, com 18 avisos; é um dia só de medida. Opções: (a) sobe como está, no próximo comboio; (b) mais uma volta, de 30 a 60 linhas de produto e 50 a 100 de teste, para a tela refazer só as pessoas atingidas e continuar rápida; (c) encerra a tela, e o supervisor usa Postos e Pessoa. RECOMENDO (a). Resposta curta que serve: MEU DIA SOBE (a).
 
+AVISO AO RONALD (22:28 29/12), ESCOPO-POR-BASE, fatia 2 dos arquivos: a correção do caderno de espelhos está certa e a suíte passou, mas a sessão não seguiu à risca o seu item (3) do ARQUIVOS-FATIA-2-2912-1315. Ele manda pedir a leitura ao Codex uma vez só, sem reescrever, e passar a um agente opus só se o Codex recusar pelo conteúdo. O Codex devolveu o pedido sem abrir o código, a sessão reescreveu duas vezes, deu no mesmo, e então um agente opus leu. Ele não achou nada errado no código. Opções: (a) a leitura do opus vale como a do verificador, e a leitura final continua com outro agente; (b) o Codex lê de novo, em outro dia, e a fatia espera. RECOMENDO (a), porque a leitura foi feita inteira e a final ainda vem depois. Não há pressa: os arquivos só sobem depois da virada das contas. Resposta curta que serve: LEITURA (a).
+AVISO AO RONALD (22:25 29/12), FOLHA-GESTAO-ETAPA-3: a Folha no menu é agora o único caminho para a folha de pagamento, com o ícone novo, no ar desde 22:19. Saíram do menu a Folha/Exportação e, de Mais, a Folha / Exportar e a Tela anterior. O Voltar de Rubricas, de Integrações e do histórico leva à Folha; conferi em produção, só leitura. O grupo do menu passou a DP, e Ausências ganhou o acento. O ícone Folha e o item Holerites só aparecem para quem pode ver a folha. As telas antigas continuam abrindo pelo endereço. A foto do menu está em logs/FOLHA-GESTAO-ETAPA-3/foto_menu. Peço o seu clique no ícone Folha e no menu DP, no computador e no aplicativo. Se quiser o menu de antes, responda: FOLHA, volta o menu de antes (desfaz só esta peça, 75ea1b288).
+AVISO AO RONALD (22:25 29/12), CAMPO-TRES-TELAS-V2: a tela Meu dia está no ar no celular do supervisor, a última das três. Ela mostra os postos sem ninguém, a presença, as últimas batidas e os casos das pessoas dos postos dele. O pedido do próprio supervisor não aparece ali, só na tela Pessoa. Abri em produção, só leitura: respondeu em 0,15 s com os 5 postos do supervisor que mais tem hoje. Na cópia de testes, com 104 pessoas, levou 1,5 s; com decisão recente na Resolver ainda não processada, até 5,3 s, a demora anotada no MEUDIA-B-UMA-VOLTA-2912-1809. Em produção ainda não existe nenhuma conta de campo com pessoa, então ninguém a vê até você criar a primeira. Como testar: em Contas e setores, crie a sua conta de campo e ponha alguns postos no seu nome; feche e abra o aplicativo no celular, e Meu dia é a primeira tela. Já na lista, sem segurar: batida retirada aparece sem marca, e o alerta de local continua na tela depois que o turno acaba.
+AVISO AO RONALD (22:25 29/12), rotinas espalhadas (ROTINAS-ESPALHADAS-2912-1610): as rotinas de 5 em 5 minutos não largam mais todas no mesmo instante, em cima de quem bate ponto. No ar desde 22:20. A medida das próximas duas trocas de turno, perto das 7h e das 19h de 30/12, roda sozinha, só leitura, e eu trago num aviso quantas batidas passaram de 4 s e a pior, contra a amostra de antes.
+AVISO AO RONALD (22:24 29/12), LIMPEZA-BBB-2912-2221: a lista que você pediu tem uma conta. Hoje 27 contas veem o quadro Equipe da Central; 26 já têm a Gestão de campo e continuariam vendo. A que deixaria de ver é a conta 911, do setor Gestor, que entrou pela última vez em 12/11; o nome está no arquivo local logs/CENTRAL-DE-ACAO-LISTA-F5/quem_ve_equipe/quem/saida.txt. Nada foi construído e nada saiu de tela. Opções: (a) os quatro números continuam para todo mundo que abre a Central, e só o detalhe novo, com o placar do Raio-X, pede a Gestão de campo, e assim ninguém deixa de ver o que vê hoje; (b) o quadro inteiro some para quem não tem a Gestão de campo, e a conta 911 deixa de ver; (c) o quadro inteiro pede a Gestão de campo, e você dá esse direito à conta 911 antes. RECOMENDO (a), porque ninguém perde nada e o acesso novo continua fechado. Na virada das contas por setor a resposta passa a vir do setor, e eu refaço esta lista antes dela. Resposta curta que serve: EQUIPE (a).
 AVISO AO RONALD (21:34 29/12), PORTA-DA-RESOLVER-E-LIMPEZA-2912-2120: a lista do que sai da Central está pronta e conferida por outra leitura. Só leitura: nada saiu de tela nenhuma. São 52 botões, links e páginas: 19 já têm o mesmo na Resolver; 6 têm só uma parte; 19 esperam os botões que ainda vão subir; 6 dependem de uma contagem em produção, que faço a seguir; 2 ficam onde estão, os da batida sem localização, como você decidiu em 26/12. Cabe em três subidas, nesta ordem: o aceite nas pílulas e no quadro Equipe; a proposta de escala; a retirada dos botões, com os links trocados no mesmo dia. A conferência achou dez grupos que a lista tinha esquecido, como as pílulas, a coluna Atribuído a e os avisos que já foram para o celular; eles estão no papel. Três perguntas, sem pressa, porque a limpeza só se constrói com outra palavra sua. EQUIPE, quem pode abrir: (a) quem abre a Central; (b) só quem já tem a Gestão de campo. Recomendo (b), porque ninguém ganha acesso novo. ESCALA, a proposta que só corrige cadastro e não tem caso na fila: (a) fica na conversa da Central; (b) abre na Resolver, fora da fila. Recomendo (b), porque tudo se decide num lugar só. ASSISTENTE, o botão Validar em lote dele: (a) fica como está; (b) passa a abrir a lista da Resolver. Recomendo (b), pelo mesmo motivo. Resposta curta que serve: LIMPEZA b, b, b. O papel: logs/CENTRAL-DE-ACAO-LISTA-F5/limpeza/LISTA.md
 AVISO AO RONALD (19:44 29/12), RESOLVER-PISCA-2912-1345: a Resolver nova está no ar e ficou de duas a quatro vezes mais rápida, mas a troca de motivo ainda não chegou no seu alvo de 0,5 s. Medido em produção às 19:42, só leitura, duas rodadas, do código de antes para o de agora. Abrir a tela: de 1,7 a 2,3 s para 0,8 s. Trocar de motivo: de 1,8 a 2,2 s para 0,8 a 0,9 s; o pior foi de 2,3 para 0,9 s. Abrir a pessoa: de 1,5 a 1,8 s para 0,5 s; o pior foi de 2,0 para 0,7 s. A próxima pessoa já vem carregada enquanto você está na atual; em janela baixa ela pode abrir um pouco abaixo do topo. Como a troca de motivo passou de 0,5 s, o item (5) do seu pedido entra em obra agora. O clique logo depois de decidir depende de decisão de verdade e se mede amanhã, das 08:03 às 09:15.
 AVISO AO RONALD (19:44 29/12), UAC-NA-FRENTE-2812-2115: o quadro dos setores já grava, na tela Contas e setores, aba dos setores. Você muda o nível de cada módulo, as praças e o empréstimo de módulo de cada setor, com Desfazer na hora e o registro em Atividades. O acesso de ninguém mudou com a subida: as 32 contas responderam igual antes e depois. Enquanto a virada não vier, o nível do setor ainda não vale para as contas comuns.
@@ -20065,6 +20071,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 22:26:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:05af2ea7e9 (830 car., na trilha privada)
+
 **29/12 22:22:41 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:163b5b6b7b (35 car., na trilha privada)
 
 **29/12 22:21:54 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:163b5b6b7b (35 car., na trilha privada)
@@ -23396,7 +23404,7 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 
 ## PATCH 3 -- o LIMITE DE DECISAO e cadastro da empresa (default 10 min, SO DE TELA)
 <!-- SEUS-CORTES:INICIO -->
-### SEUS CORTES -- o que voce mandou e ainda nao esta no ar (589)
+### SEUS CORTES -- o que voce mandou e ainda nao esta no ar (586)
 
 > **ALARME: 12 corte(s) com mais de 24 h em "recebido"** -- TROCA-DE-PLANTAO (2331 h), FECHAMENTO-UI-PORTAS (2313 h), CATALOGO-SAIDA-ANTECIPADA-DESCONTA (2310 h), ESTEIRA-RETA-FINAL (2309 h), ZUMBIDO (2306 h), CARTAO-TOTAL-IGUAL-SOMA (2303 h), CERT-VIGIA (2292 h), CHAMADO-GANHA-CADASTRO (2291 h), JUIZ-BATIDA-NASCE (2291 h), JUIZ-ESCALA-NASCE (2291 h), PERTO-DO-MOTOR-ESPERA-O-EXPORT (2291 h), E3-CHAMADO-APOS-ARQUIVO-SIMPLES (2291 h). Cada um vira Pauta de sistema para o DP ate sair de "recebido".
 
@@ -23582,29 +23590,29 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 | **E3-V10-QUAL-MAIN** | 2026-11-14 15:37 | 1086 h | em curso: lei L-129 COLAB-DEVE-PERGUNTA-E-DO-COLAB (LEIS.md na copia wt-e3-v10-150600, pousa com a E3); remedida das 4 condicoes na sombra (logs/e3v10_cond_*.out); literal logs/AVAIS-1313/libera_b3_e3_qual_main_1537.txt | E3 |
 | **E3-V10-COMPLEMENTO-L129** | 2026-11-14 15:5x | 1086 h | em curso: item (2) SUBSTITUIDO por E3-V10-DEGRAU-DONO-E-PORTA 16:16; matriz Codex m1 entregue (logs/E3-V10/matriz/m1.r); literal logs/AVAIS-1313/e3_v10_complemento_l129.txt | E3 |
 | **E3-V10-DEGRAU-DONO-E-PORTA** | 2026-11-14 16:16 | 1086 h | em curso: lei (corte) fio = 1o com ACAO ALCANCAVEL na ordem colab > admin, senao "sem porta" contado; pousa com a E3; obra PORTA-DO-ADMIN-NA-PERGUNTA-VENCIDA registrada (2333); literal logs/AVAIS-1313/e3_v10_degrau_dono_porta.txt | E3 |
+| **LU-01** | 2026-11-14 19:23 | 1083 h | E3-RESTO-R3 (nao barra o pouso da E3 v10); literal logs/AVAIS-1313/lista_unica_cortada.txt | E3 |
+| **LU-02** | 2026-11-14 19:23 | 1083 h | lote LU da E3 v10 (construtor c1 lote_lu); literal logs/AVAIS-1313/lista_unica_cortada.txt | E3 |
+| **LU-03** | 2026-11-14 19:23 | 1083 h | lote LU da E3 v10 (construtor c1 lote_lu); literal logs/AVAIS-1313/lista_unica_cortada.txt | E3 |
+| **LU-04** | 2026-11-14 19:23 | 1083 h | E3-RESTO-R3 (nao barra o pouso da E3 v10); literal logs/AVAIS-1313/lista_unica_cortada.txt | E3 |
+| **LU-05** | 2026-11-14 19:23 | 1083 h | E3-RESTO-R3 (nao barra o pouso da E3 v10); literal logs/AVAIS-1313/lista_unica_cortada.txt | E3 |
+| **LU-06** | 2026-11-14 19:23 | 1083 h | E3-RESTO-R3 (nao barra o pouso da E3 v10); literal logs/AVAIS-1313/lista_unica_cortada.txt | E3 |
+| **LU-07** | 2026-11-14 19:23 | 1083 h | lote LU da E3 v10 (construtor c1 lote_lu); literal logs/AVAIS-1313/lista_unica_cortada.txt | E3 |
+| **LU-08** | 2026-11-14 19:23 | 1083 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | FIO-E0-V4-FATO-A20 |
+| **LU-09** | 2026-11-14 19:23 | 1083 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | CONTRATO-DE-ENTRADA-DO-FIO |
+| **LU-10** | 2026-11-14 19:23 | 1083 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | CONTRATO-DE-ENTRADA-DO-FIO |
+| **LU-11** | 2026-11-14 19:23 | 1083 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | O50 |
+| **LU-12** | 2026-11-14 19:23 | 1083 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | O50 |
+| **LU-13** | 2026-11-14 19:23 | 1083 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | O50 |
+| **LU-14** | 2026-11-14 19:23 | 1083 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | O50 |
+| **LU-15** | 2026-11-14 19:23 | 1083 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | CHAMADO |
+| **LU-16** | 2026-11-14 19:23 | 1083 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | CHAMADO |
+| **LU-17** | 2026-11-14 19:23 | 1083 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | CHAMADO |
+| **LU-18** | 2026-11-14 19:23 | 1083 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | PORTA-DO-ADMIN |
+| **LU-19** | 2026-11-14 19:23 | 1083 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | PORTA-DO-ADMIN |
+| **LU-20** | 2026-11-14 19:23 | 1083 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | PORTA-DO-ADMIN |
+| **LU-21** | 2026-11-14 19:23 | 1083 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | PORTA-DO-ADMIN |
+| **LU-22** | 2026-11-14 19:23 | 1083 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | PORTA-DO-ADMIN |
 | **BO-DISPUTA-PARA-DE-DAR-VOLTA** | 2026-11-14 19:2x | 1083 h | em curso: MATRIZ DE TRANSICOES no Codex (logs/BO-DISPUTA-SEM-PERGUNTA/matriz/m1); copia guardada refs/guardado/bo-disputa-sem-pergunta-c25; B3 SEGUE armado; literal logs/AVAIS-1313/bo_disputa_para_de_dar_volta.txt | BO-DISPUTA-SEM-PERGUNTA |
-| **LU-01** | 2026-11-14 19:23 | 1082 h | E3-RESTO-R3 (nao barra o pouso da E3 v10); literal logs/AVAIS-1313/lista_unica_cortada.txt | E3 |
-| **LU-02** | 2026-11-14 19:23 | 1082 h | lote LU da E3 v10 (construtor c1 lote_lu); literal logs/AVAIS-1313/lista_unica_cortada.txt | E3 |
-| **LU-03** | 2026-11-14 19:23 | 1082 h | lote LU da E3 v10 (construtor c1 lote_lu); literal logs/AVAIS-1313/lista_unica_cortada.txt | E3 |
-| **LU-04** | 2026-11-14 19:23 | 1082 h | E3-RESTO-R3 (nao barra o pouso da E3 v10); literal logs/AVAIS-1313/lista_unica_cortada.txt | E3 |
-| **LU-05** | 2026-11-14 19:23 | 1082 h | E3-RESTO-R3 (nao barra o pouso da E3 v10); literal logs/AVAIS-1313/lista_unica_cortada.txt | E3 |
-| **LU-06** | 2026-11-14 19:23 | 1082 h | E3-RESTO-R3 (nao barra o pouso da E3 v10); literal logs/AVAIS-1313/lista_unica_cortada.txt | E3 |
-| **LU-07** | 2026-11-14 19:23 | 1082 h | lote LU da E3 v10 (construtor c1 lote_lu); literal logs/AVAIS-1313/lista_unica_cortada.txt | E3 |
-| **LU-08** | 2026-11-14 19:23 | 1082 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | FIO-E0-V4-FATO-A20 |
-| **LU-09** | 2026-11-14 19:23 | 1082 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | CONTRATO-DE-ENTRADA-DO-FIO |
-| **LU-10** | 2026-11-14 19:23 | 1082 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | CONTRATO-DE-ENTRADA-DO-FIO |
-| **LU-11** | 2026-11-14 19:23 | 1082 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | O50 |
-| **LU-12** | 2026-11-14 19:23 | 1082 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | O50 |
-| **LU-13** | 2026-11-14 19:23 | 1082 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | O50 |
-| **LU-14** | 2026-11-14 19:23 | 1082 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | O50 |
-| **LU-15** | 2026-11-14 19:23 | 1082 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | CHAMADO |
-| **LU-16** | 2026-11-14 19:23 | 1082 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | CHAMADO |
-| **LU-17** | 2026-11-14 19:23 | 1082 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | CHAMADO |
-| **LU-18** | 2026-11-14 19:23 | 1082 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | PORTA-DO-ADMIN |
-| **LU-19** | 2026-11-14 19:23 | 1082 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | PORTA-DO-ADMIN |
-| **LU-20** | 2026-11-14 19:23 | 1082 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | PORTA-DO-ADMIN |
-| **LU-21** | 2026-11-14 19:23 | 1082 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | PORTA-DO-ADMIN |
-| **LU-22** | 2026-11-14 19:23 | 1082 h | recebido; literal logs/AVAIS-1313/lista_unica_cortada.txt | PORTA-DO-ADMIN |
 | **JUSTIFICATIVA-COMPLETA-ATE-O-PREVISTO** | 2026-11-14 19:4x | 1082 h | em curso: construtor Codex c6 (logs/JUSTIFICATIVA-PAGA/c6); substitui JUSTIFICATIVA-PELA-SOMA 18:08; literal logs/AVAIS-1313/justificativa_completa_ate_o_previsto.txt | JUSTIFICATIVA-PAGA-O-PERIODO |
 | **BO-DISPUTA-DESENHO-RAIZ** | 2026-11-14 19:4x | 1082 h | obra estacionada (refs/guardado/bo-disputa-sem-pergunta-c25); entrada F1 da RAIZ-DA-DISPUTA, atras da E3; literal logs/AVAIS-1313/bo_disputa_desenho_raiz.txt | BO-DISPUTA-SEM-PERGUNTA |
 | **RESTART-PROGRAMADO** | 2026-11-14 19:52 | 1082 h | em curso: espera (a) pouso E3 ou (b) sessao sem nada em voo; prazo 22:52; literal logs/AVAIS-1313/restart_programado.txt | SESSAO |
@@ -23640,7 +23648,7 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 | **RESPOSTAS-1711-1050** | 2026-11-17 10:5x | 1019 h | vigente (texto literal logs/AVAIS-1515/respostas_1711_1050.txt; quebra de linha = espaco; nenhuma lei nova) | ESPINHA F2 (P2) |
 | **CORTE-RESSUSCITAR-TEM-DONO** | 2026-11-17 10:5x | 1019 h | vigente (texto literal logs/AVAIS-1515/corte_ressuscitar_tem_dono_1711.txt; quebra de linha = espaco; nenhuma lei nova) | ESPINHA F2 (P2) cita item 3 |
 | **CORTE-FOLHA-UNIDADE-1711** | 2026-11-17 14:5x | 1015 h | recebido; corte registrado (RESPOSTAS-1711-1410 itens 3-5 + COMPLEMENTO-2 item 4); pre-desenho final no Codex; aval de construcao vem depois citando a entrega | FOLHA-ENTRA-COM-DISPUTA-ABERTA |
-| **JUIZ-PESSOA-SEGURA-A-FOLHA-1725** | 2026-11-17 17:25 | 1012 h | recebido; so LEITURA: pre-desenho volta 4 (pd4) no Codex retomando do item (ii); construcao so por aval novo citando a entrega, nao pousa antes de quinta 19/11 | FOLHA-ENTRA-COM-DISPUTA-ABERTA |
+| **JUIZ-PESSOA-SEGURA-A-FOLHA-1725** | 2026-11-17 17:25 | 1013 h | recebido; so LEITURA: pre-desenho volta 4 (pd4) no Codex retomando do item (ii); construcao so por aval novo citando a entrega, nao pousa antes de quinta 19/11 | FOLHA-ENTRA-COM-DISPUTA-ABERTA |
 | **[nome]-D1-1800** | 2026-11-17 18:00 | 1012 h | substituido por RESPOSTAS-1711-1950 item 1 (17/11 19:50) | [nome]-NAO-DESFAZ-O-PAPEL |
 | **DST-L1-1800** | 2026-11-17 18:00 | 1012 h | vigente | DIA-SEM-TRABALHO-PORTA |
 | **DST-L2-1800** | 2026-11-17 18:00 | 1012 h | vigente | DIA-SEM-TRABALHO-PORTA |
@@ -23702,11 +23710,11 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 | **ORDEM-ACERTO-0303-0850-RAZAO-1** | 2026-12-03 08:50 | 637 h | recebido; obra RAZAO-DA-SOBRA c15 (Codex construtor registra em core/juizes.py) | RAZAO-DA-SOBRA |
 | **ORDEM-ACERTO-0303-0850-RAZAO-2** | 2026-12-03 08:50 | 637 h | recebido; obra RAZAO-DA-SOBRA c15 (Codex construtor registra em core/juizes.py) | RAZAO-DA-SOBRA |
 | **FOLGA-ALCANCA-O-DIA-0312-0950** | 2026-12-03 09:50 | 636 h | recebido; MAPA CURTO em Codex leitura (logs/ESCALA-NAO-DESCREVE/folga_mapa1) | FOLGA-ALCANCA-O-DIA |
-| **RESOLVER-B3-0312-1325** | 2026-12-03 13:25 | 632 h | construindo | RESOLVER-PASSA-NA-FRENTE |
+| **RESOLVER-B3-0312-1325** | 2026-12-03 13:25 | 633 h | construindo | RESOLVER-PASSA-NA-FRENTE |
 | **TELA-JUIZ-DESTINO-0312-2200** | 2026-12-03 22:00 | 624 h | recebido; obra TELA-VOLTA-AO-CONTEXTO c5 (sessao registra em core/juizes.py; Codex construtor unifica as portas e a ponte, RED dos contra-exemplos) | TELA-VOLTA-AO-CONTEXTO |
 | **LEIS-AGRUPA-87-0612-1900** | 2026-12-06 19:00 | 555 h | recebido; DESPACHO Codex construtor dos 14 sitios C.1 pelo juiz existente (logs/DIA-DA-BATIDA-JUIZ-UNICO/c1_14) | DIA-DA-BATIDA-JUIZ-UNICO |
 | **TETO-HOST-1212-0715** | 2026-12-12 07:13 | 423 h | vale ate o pouso da SELOS-LENTOS ou 15/12 07:15; conferencia do aval em curso | SELOS-LENTOS |
-| **RETOMA-TUDO-1212-0725** | 2026-12-12 07:22 | 422 h | em curso; seis obras na volta intermediaria | PAR-PELO-TURNO |
+| **RETOMA-TUDO-1212-0725** | 2026-12-12 07:22 | 423 h | em curso; seis obras na volta intermediaria | PAR-PELO-TURNO |
 | **CODEX-UPDATE-1212-0750** | 2026-12-12 07:49 | 422 h | em curso; itens 1 e 2 prontos, troca espera o pouso do comboio PAR+INTERVALO | CODEX-UPDATE-1212-0750 |
 | **TETO-HOST-ESCOPO-1212-0820** | 2026-12-12 08:19 | 422 h | em curso; cura do alarme descartada pela LIMPEZA-2-ALARME-1212-0850; recortes refeitos pela volta | SELO-ALARME-NO-BWRAP-1212-0058 |
 | **SELO-SO-QUANDO-MUDA-1212-0840** | 2026-12-12 08:35 | 421 h | em curso; conferencia e construtor da volta por impacto | SELO-SO-QUANDO-MUDA-1212-0840 |
@@ -23715,7 +23723,7 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 | **PETREA-CODEX-1212-0945** | 2026-12-12 09:45 | 420 h | construindo: clausula em copia (0b3ba5632); wrapper e disjuntor depois do comboio | PETREA-CODEX-1212-0945 |
 | **PETREA-CODEX-JA-1212-0950** | 2026-12-12 09:50 | 420 h | construindo: clausula em copia (0b3ba5632), pousa depois da SELO-SO e da CRON | PETREA-CODEX-1212-0945 |
 | **ESMERIL-ANDA-1712-1320** | 2026-12-17 13:15 | 297 h | construindo: voltas novas na fila da pista; construtores da 3b e do runner abrem com a conferencia verde; ORDEM VIVA pronta em copia | ESMERIL-DA-FABRICA |
-| **PAR-ENCERRA-1712-1430** | 2026-12-17 14:24 | 295 h | construindo: PAR encerrada sem pouso; medida da comp 11 rodando na sombra; dossies do B8 e do B1 no Codex; A1, B3 e B7 esperam resposta do chat (item 3) | PAR-PELO-TURNO |
+| **PAR-ENCERRA-1712-1430** | 2026-12-17 14:24 | 296 h | construindo: PAR encerrada sem pouso; medida da comp 11 rodando na sombra; dossies do B8 e do B1 no Codex; A1, B3 e B7 esperam resposta do chat (item 3) | PAR-PELO-TURNO |
 | **REAPONTA-SEM-PAR-1712-1435** | 2026-12-17 14:30 | 295 h | construindo: f9b cancelada e PROXIMO das cinco obras reescritos; escopos da INTERVALO e da TOLERANCIA no Codex | INTERVALO-PRE-ASSINALADO-CONTRATO |
 | **HE-RETEM-SO-O-COLAB-1712-1445** | 2026-12-17 14:43 | 295 h | construindo: conferencia e dossie no Codex; emenda da L-097 item 2 entra com o pouso | PORTA-DO-EXPORT-SEM-BECO |
 | **NOTURNO-FOLGA-E-ENTRADA-1712-1505** | 2026-12-17 15:03 | 295 h | construindo: conferencia e dossie no Codex; emenda da L-097 item 1 entra com o pouso | NOTURNO-NAO-APURADO |
@@ -23731,7 +23739,7 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 | **COMP11-SEM-TRAVA-1712-1845** | 2026-12-17 18:45 | 291 h | construindo: reconferencia no Codex e brief do construtor do teto | MOTOR-LE-O-TURNO |
 | **ENTRADA-IGUAL-SAIDA-V2-1712-1915** | 2026-12-17 19:15 | 291 h | construindo: conferencia no Codex e construtor da entrada | NOTURNO-NAO-APURADO |
 | **SELOS-LENTOS-JA-1712-2020** | 2026-12-17 20:20 | 290 h | lei: no topo do RELATO (ordem SELOS x MUTANTE, conferencia 20:24) | SELOS-LENTOS-CENSO-300 |
-| **CASO-DE-ORIGEM-1812-0825** | 2026-12-18 08:25 | 277 h | construindo: conferencia e lista dos casos de origem no Codex; a frase entra no CLAUDE.md pelo rito da petrea | CLAUDE.md (LEI-AKITA 13) e obras abertas nascidas de BO |
+| **CASO-DE-ORIGEM-1812-0825** | 2026-12-18 08:25 | 278 h | construindo: conferencia e lista dos casos de origem no Codex; a frase entra no CLAUDE.md pelo rito da petrea | CLAUDE.md (LEI-AKITA 13) e obras abertas nascidas de BO |
 | **RUNNER-REGISTRO-DO-JOB-1812-1305** | 2026-12-18 13:05 | 273 h | construindo: conferencia e dossie no Codex | ESMERIL-DA-FABRICA |
 | **MOTOR-1N-ALCANCE-E-DOBRA-1812-1320** | 2026-12-18 13:20 | 273 h | construindo: conferencia no Codex, depois o construtor da 1/N | MOTOR-LE-O-TURNO |
 | **RUNNER-ORQUESTRADOR-1812-1345** | 2026-12-18 13:45 | 272 h | construindo: fatia seguinte da ESMERIL, travada pelo pouso do registro do job | ESMERIL-DA-FABRICA |
@@ -23745,7 +23753,7 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 | **AUDITA-REGISTROS-1812-1710** | 2026-12-18 17:10 | 269 h | em curso: duas leituras no Codex; nada muda nos registros | AUDITA-REGISTROS |
 | **HAIKU-OPERADOR-1812-1735** | 2026-12-18 17:35 | 268 h | registrado: obra no BACKLOG, sem vez antes do 20/20; nada em construcao | HAIKU-OPERADOR |
 | **DIAL-CODEX-2-1812-1805** | 2026-12-18 18:05 | 268 h | cumprido: vagas_codex=2 na main (bc09075b7); volta a 4 so por corte depois do orquestrador da ESMERIL-DA-FABRICA | DIAL-CODEX-2-1812-1805 |
-| **REGISTRO-LIMPO-1812-1825** | 2026-12-18 18:25 | 267 h | substituido inteiro pelo REGISTRO-LIMPO-1812-1830 (18/12 18:31) | REGISTRO-LIMPO |
+| **REGISTRO-LIMPO-1812-1825** | 2026-12-18 18:25 | 268 h | substituido inteiro pelo REGISTRO-LIMPO-1812-1830 (18/12 18:31) | REGISTRO-LIMPO |
 | **REGISTRO-LIMPO-1812-1830** | 2026-12-18 18:31 | 267 h | registrado: conferencia no Codex | REGISTRO-LIMPO |
 | **PISTA-PESO-1812-1905** | 2026-12-18 19:06 | 267 h | construindo: base da medida e censo do servidor da pista | PISTA-PESO |
 | **PREVISTO-DOIS-INVALIDADORES-1812-2316** | 2026-12-18 23:18 | 263 h | construindo: c16, so os dois invalidadores | PREVISTO-ZERADO-SEM-GUARDA |
@@ -23761,11 +23769,11 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 | **ORDEM-VIVA-1912-1012** | 2026-12-19 10:12 | 252 h | construindo: marcador movido; a SELOS-LENTOS e a proxima volta | ORDEM-VIVA-1912-1012 |
 | **CAMINHO-DO-20-1912-1020** | 2026-12-19 10:20 | 252 h | substituido por MOTOR-VIRA-FATIA-V4-1912-1150 (19/12 11:50) | DIA-DA-BATIDA-JUIZ-UNICO |
 | **MOTOR-VIRA-FATIA-V4-1912-1150** | 2026-12-19 11:50 | 250 h | construindo: MOTOR encerrada, INTERVALO f18 no construtor, DIA com a fatia no PROXIMO | DIA-DA-BATIDA-JUIZ-UNICO |
-| **RUNNER-QUADRO-VIVO-1912-1425** | 2026-12-19 14:25 | 247 h | cumprindo: quadro com as duas linhas do topo, reescrito a cada colheita da ESMERIL ou da B3-SOLTA-INSTAVEL (ultima 19/12 15:30) | ESMERIL-DA-FABRICA |
+| **RUNNER-QUADRO-VIVO-1912-1425** | 2026-12-19 14:25 | 248 h | cumprindo: quadro com as duas linhas do topo, reescrito a cada colheita da ESMERIL ou da B3-SOLTA-INSTAVEL (ultima 19/12 15:30) | ESMERIL-DA-FABRICA |
 | **LIBERA-B3-APP-MSG0-V2-1912-1430** | 2026-12-19 14:30 | 247 h | cumprindo: c22 no ar (e3b107e69, 14:12); fatia d2 (contagem do encerramento) em teste | APP-MENSAGENS-MSG-0 |
 | **ENTRADA-E-LACO-POR-CLASSE-1912-1600** | 2026-12-19 15:57 | 246 h | construindo: conferencia no Codex, construtor encadeado; regra (2) ja em uso | ENTRADA-DE-OBRA-1112-1620 |
 | **CONSTRUTOR-COM-RECORTE-1912-1620** | 2026-12-19 16:15 | 246 h | em uso: proximo brief de construtor ja leva os trechos; medida em 20/12 16:20 | ESMERIL-DA-FABRICA |
-| **ESMERIL-VOLTA-SOZINHA-1912-1625** | 2026-12-19 16:25 | 245 h | substituido inteiro pelo ESMERIL-VOLTA-SOZINHA-V2-1912-1810; item 2 cumprido (a11 e a12) | ESMERIL-DA-FABRICA |
+| **ESMERIL-VOLTA-SOZINHA-1912-1625** | 2026-12-19 16:25 | 246 h | substituido inteiro pelo ESMERIL-VOLTA-SOZINHA-V2-1912-1810; item 2 cumprido (a11 e a12) | ESMERIL-DA-FABRICA |
 | **ESMERIL-VOLTA-SOZINHA-V2-1912-1810** | 2026-12-19 18:08 | 244 h | cumprido 18:09: bateria de host da a11 verde (143 selos), trava solta, fila da VM andando | ESMERIL-DA-FABRICA |
 | **PIRAMIDE-P1-OPCAO-B-1912-1945** | 2026-12-19 19:45 | 242 h | cumprido: P1 fechada pela opcao (B); o item do 1o lote foi substituido pelo PIRAMIDE-LOTE-POR-CAMADA-V3-2012-1525 | PIRAMIDE-DOS-JUIZES |
 | **LEITURA-LONGA-V2-1912-1945** | 2026-12-19 19:45 | 242 h | cumprido: dossies da DIA e contratos da ESMERIL gravados | DIA-DA-BATIDA-JUIZ-UNICO, ESMERIL-DA-FABRICA, PIRAMIDE-DOS-JUIZES |
@@ -23773,7 +23781,7 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 | **FURO-DIARIO-SEGUE-V2-2012-0215** | 2026-12-20 02:15 | 236 h | registrado: nada a construir; fd1 na fila de pouso | VINCULO-DE-HOJE-FORA-DO-CENSO |
 | **SEPARA-O-CJ4-2012-1510** | 2026-12-20 15:10 | 223 h | em execucao: a11 da ABONO pousa sozinha, o instrumento depois | ABONO-LE-O-CATALOGO, SELOS-LENTOS-CENSO-300, ENTRADA-DE-OBRA-1112-1620 |
 | **MAPA-TRAVAS-ABRE-V2-2012-1515** | 2026-12-20 15:14 | 223 h | em execucao: quatro leituras do Codex abertas 15:16; nada se constroi | MAPA-TRAVAS |
-| **PIRAMIDE-LOTE-POR-CAMADA-V3-2012-1525** | 2026-12-20 15:24 | 222 h | registrado 15:33: lote trocado no ADR 0004; o censo por camada espera a P3 no ar; P4 fechada ate a medida | PIRAMIDE-DOS-JUIZES |
+| **PIRAMIDE-LOTE-POR-CAMADA-V3-2012-1525** | 2026-12-20 15:24 | 223 h | registrado 15:33: lote trocado no ADR 0004; o censo por camada espera a P3 no ar; P4 fechada ate a medida | PIRAMIDE-DOS-JUIZES |
 | **INTERVALO-ENCERRA-PELA-MEDIDA-V2-2012-1850** | 2026-12-20 18:50 | 219 h | registrado 19:06 (confere_encerra2 confere): INTERVALO FECHADA sem pouso; sai da raia PRODUTO; substitui o item (3) do MOTOR-VIRA-FATIA-V4-1912-1150; sonda dos 18 dias e comps 11/12 a lancar; lista do DP quando ela voltar; caso INTERVALO-REFATORA-NO-JUIZ-1812-1615 na V3-BATERIA-DE-CASOS-PELA-REGRA | INTERVALO-PRE-ASSINALADO-CONTRATO |
 | **TRAVA-DA-VM-POR-CHEGADA-V3-2012-1850** | 2026-12-20 18:50 | 219 h | registrado 19:07 (conferencia_c3 confere; precedencia vigente em CORTES.md:830, nao :821): fatia de instrumento da ESMERIL-DA-FABRICA; dossie_t1 (identidade dos chamadores e leitura da classe) antes do construtor | ESMERIL-DA-FABRICA |
 | **ENTRADA-COM-APETITE-V2-2012-1905** | 2026-12-20 19:05 | 219 h | registrado 19:25 (conferencia_a2 confere; redacao proposta em logs/ENTRADA-COM-APETITE/conferencia_a2/r.md secao 3): fatia da ENTRADA-DE-OBRA-1112-1620; CLAUDE.md (ENTRADA-DE-OBRA e LEI-PELO-CODEX item (c)) pelo rito da CLAUSULA PETREA (Codex constroi, opus final, APROVA-DIFF); item (6) vale ja: revisao por obra na proxima colheita de verificador, 1a a O50 | ENTRADA-DE-OBRA-1112-1620 |
@@ -23827,14 +23835,14 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 | **CODEX-RESTO-NO-RUNNER-2312-0215** | 2026-12-23 02:08 | 164 h | retirado inteiro por CODEX-RESTO-NO-RUNNER-RETIRADO-2312-0225; fica so o item (4), a linha de quando o Codex zerar | ESMERIL-DA-FABRICA |
 | **CODEX-RESTO-NO-RUNNER-RETIRADO-2312-0225** | 2026-12-23 02:14 | 164 h | cumprido: retirada no RELATO, conferida em verde pelo Codex 02:15; fica devida a linha de quando a cota do Codex zerar | ESMERIL-DA-FABRICA |
 | **CAUSA-G-PISO-DE-ADESAO-2312-0217** | 2026-12-23 02:17 | 164 h | construindo: teto a 225 no construtor_G2, atras da conferencia e do construtor_F1; saldo no BACKLOG | DIA-DA-BATIDA-JUIZ-UNICO |
-| **DIA-CAUSAS-F-H-B-2312-0725** | 2026-12-23 07:23 | 158 h | em execucao: F e H encerradas, B fechada sem abrir; saldos no BACKLOG, listas ao DP | DIA-DA-BATIDA-JUIZ-UNICO |
-| **ESMERIL-REGISTRO-DA-SOMBRA-2312-0725** | 2026-12-23 07:23 | 158 h | construindo: conferencia no Codex, depois a ultima volta da fatia a | ESMERIL-DA-FABRICA |
+| **DIA-CAUSAS-F-H-B-2312-0725** | 2026-12-23 07:23 | 159 h | em execucao: F e H encerradas, B fechada sem abrir; saldos no BACKLOG, listas ao DP | DIA-DA-BATIDA-JUIZ-UNICO |
+| **ESMERIL-REGISTRO-DA-SOMBRA-2312-0725** | 2026-12-23 07:23 | 159 h | construindo: conferencia no Codex, depois a ultima volta da fatia a | ESMERIL-DA-FABRICA |
 | **COMPETENCIA-PAGA-REDUZIR-OU-COMPLETAR-2312-0840** | 2026-12-23 08:40 | 157 h | construindo: conferencia no Codex, depois a volta de retirada da K1 | ORDEM-CADASTRO-CELULA |
 | **DIA-LISTA-UNICA-AO-DP-2312-0910** | 2026-12-23 08:58 | 157 h | substituido inteiro por DIA-LISTA-UNICA-AO-DP-V3-2312-0935 (conferencia vermelha no item 3); as medidas de estado feitas ate 09:06 passam ao V3 | DIA-DA-BATIDA-JUIZ-UNICO |
 | **DIA-LISTA-UNICA-AO-DP-V3-2312-0935** | 2026-12-23 09:07 | 157 h | em execucao: conferencia no Codex; agente opus verificador le, conta e escreve a lista e o desenho | DIA-DA-BATIDA-JUIZ-UNICO |
 | **O121-MAIS-UMA-VOLTA-2312-1416** | 2026-12-23 14:16 | 152 h | cumprido 23/12: a volta caiu (1 vermelho em 21.571) e a cura da lentidao encerrou sem pouso | O121 |
 | **ENTRADA-ESQUECIDA-OPCAO-B-2312-1416** | 2026-12-23 14:16 | 152 h | em execucao: espera o DP limpar a lista entrada_esquecida.md; dossie so leitura antes | DIA-DA-BATIDA-JUIZ-UNICO |
-| **RUNNER-REDESENHO-NO-PAPEL-2312-1435** | 2026-12-23 14:25 | 151 h | entregue 14:38: desenho escrito e respondido pelo aval ESMERIL-REGISTRO-NOVO-2312-1458 | ESMERIL-DA-FABRICA |
+| **RUNNER-REDESENHO-NO-PAPEL-2312-1435** | 2026-12-23 14:25 | 152 h | entregue 14:38: desenho escrito e respondido pelo aval ESMERIL-REGISTRO-NOVO-2312-1458 | ESMERIL-DA-FABRICA |
 | **ESMERIL-REGISTRO-NOVO-2312-1458** | 2026-12-23 14:59 | 151 h | construindo: conferencia no Codex, depois o construtor | ESMERIL-DA-FABRICA |
 | **PISTA-PESO-INSTALA-DEPOIS-2312-1501** | 2026-12-23 15:01 | 151 h | cumprido 24/12: instalada nas duas pistas (853f33cfc), conferida de fora 11:18 | PISTA-PESO |
 | **IA-RESPONDE-INDISPONIVEL-2312-1520** | 2026-12-23 15:20 | 151 h | construindo: item (1) confirmado; conferencia no Codex, item (2) em copia | IA-RESPONDE-INDISPONIVEL |
@@ -23853,7 +23861,7 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 | **LEITURA-VOLTA-AO-CODEX-2312-2335** | 2026-12-23 23:33 | 142 h | em curso; vale ate 30/12 18:00; a divergencia da conferencia foi respondida pelo ESCALADA-OPUS-SUSPENSA-2412-0009 | CUSTO-DE-COORDENACAO-TURNOS-1012-0235 |
 | **ESCALADA-OPUS-SUSPENSA-2412-0009** | 2026-12-24 00:09 | 142 h | em curso; vale ate 30/12 18:00 | CUSTO-DE-COORDENACAO-TURNOS-1012-0235 |
 | **O121-LINHA-DO-RUFF-2412-0010** | 2026-12-24 00:11 | 142 h | em curso: conferencia e construtor da linha armados no Codex | O121 |
-| **PIRAMIDE-P3-ULTIMA-VOLTA-2412-0022** | 2026-12-24 00:22 | 141 h | cumprido 24/12 01:32: ultima volta feita, verificador bloqueou 4, encerrada pelo item (4); (5) segue no pouso das tres | PIRAMIDE-DOS-JUIZES |
+| **PIRAMIDE-P3-ULTIMA-VOLTA-2412-0022** | 2026-12-24 00:22 | 142 h | cumprido 24/12 01:32: ultima volta feita, verificador bloqueou 4, encerrada pelo item (4); (5) segue no pouso das tres | PIRAMIDE-DOS-JUIZES |
 | **ESMERIL-REGISTRO-COM-PAI-2412-0115** | 2026-12-24 01:10 | 141 h | cumprido 24/12 01:34: volta feita, prova verde na VM; verificador achou verde falso novo, encerrada pelo item (4); codigo guardado em esmeril-tentativa-r5 | ESMERIL-DA-FABRICA |
 | **CODEX-NO-FIM-OPUS-VERIFICA-2412-0148** | 2026-12-24 01:47 | 140 h | substituido inteiro 24/12 02:02 pelo CODEX-NO-FIM-V2-2412-0205 | CUSTO-DE-COORDENACAO-TURNOS-1012-0235 |
 | **CODEX-NO-FIM-V2-2412-0205** | 2026-12-24 02:02 | 140 h | em curso ate 26/12 18:58 so para a tabela da DIA; a leitura da GESTAO-DE-CAMPO saiu do Codex 24/12 02:24 | CUSTO-DE-COORDENACAO-TURNOS-1012-0235 |
@@ -23907,7 +23915,7 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 | **CAMPO-GAVETA-DO-SUPERVISOR-2712-0740** | 2026-12-27 07:40 | 62 h | conferido verde 27/12 07:47, 0 divergencias, 12 observacoes; contrato no Codex | GESTAO-DE-CAMPO-PAGINA-UNICA-F2 |
 | **PDF-QUEBRA-LINHA-V2-2712-0745** | 2026-12-27 07:45 | 62 h | conferido verde 27/12 07:49, 0 divergencias, 12 observacoes; censo no Codex | RETRATO-PDF-CORTA-POR-QUE |
 | **CAMPO-VOLTA-CURTA-2712-0915** | 2026-12-27 09:12 | 61 h | conferido verde 27/12 09:14, 0 divergencias, 5 observacoes; construtor da volta 3 na porta da vaga | GESTAO-DE-CAMPO-PAGINA-UNICA |
-| **LISTA-VOLTA-CURTA-2712-0925** | 2026-12-27 09:23 | 60 h | conferido verde 10:13 de 27/12, 0 divergencias, 8 observacoes; volta 3, a ultima, em construcao desde 10:13 | CENTRAL-DE-ACAO-LISTA |
+| **LISTA-VOLTA-CURTA-2712-0925** | 2026-12-27 09:23 | 61 h | conferido verde 10:13 de 27/12, 0 divergencias, 8 observacoes; volta 3, a ultima, em construcao desde 10:13 | CENTRAL-DE-ACAO-LISTA |
 | **FOLHA-FOTO-COM-DIA-2712-1005** | 2026-12-27 10:13 | 60 h | conferido verde 10:19 de 27/12, 0 divergencias, 5 observacoes; pedido escrito; constroi depois da parte A da FOLHA no ar, atras do PDF-QUEBRA-LINHA-V2 | FOLHA-GESTAO-ETAPA-2 |
 | **CAMPO-SOBE-ASSIM-2712-1045** | 2026-12-27 10:45 | 59 h | conferido verde no Codex em 27/12 11:27 | GESTAO-DE-CAMPO-PAGINA-UNICA, GESTAO-DE-CAMPO-PAGINA-UNICA-F2 |
 | **COPILOTO-NAO-GUARDA-2712-1055** | 2026-12-27 10:55 | 59 h | conferido verde no Codex em 27/12 11:29 | COPILOTO-CONVERSA-POR-SESSAO |
@@ -23917,8 +23925,8 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 | **TRES-RESPOSTAS-2712-1645** | 2026-12-27 16:43 | 53 h | construindo; o Proibido de ligar a tela na tabela emendado pelo RESOLVER-LE-A-TABELA-JA-2712-1800 | COPILOTO-CONVERSA-POR-SESSAO, GESTAO-DE-CAMPO-PAGINA-UNICA-F2, CENTRAL-DE-ACAO-LISTA-F3 |
 | **ESCOPO-SO-VE-2712-1740** | 2026-12-27 17:40 | 52 h | recebido; conferencia e construtor largam com a janela do registro fechada | ESCOPO-POR-BASE |
 | **RESOLVER-LE-A-TABELA-JA-2712-1800** | 2026-12-27 18:00 | 52 h | recebido; conferencia e dossie largam com a janela do registro fechada | CENTRAL-DE-ACAO-LISTA-F4 |
-| **CAMPO-VOLTA-DE-UMA-LINHA-2712-1922** | 2026-12-27 19:22 | 50 h | construindo | GESTAO-DE-CAMPO-PAGINA-UNICA-F2 |
-| **CONTAS-E-SETORES-2712-1925** | 2026-12-27 19:25 | 50 h | recebido; conferencia no Codex | ESCOPO-POR-BASE |
+| **CAMPO-VOLTA-DE-UMA-LINHA-2712-1922** | 2026-12-27 19:22 | 51 h | construindo | GESTAO-DE-CAMPO-PAGINA-UNICA-F2 |
+| **CONTAS-E-SETORES-2712-1925** | 2026-12-27 19:25 | 51 h | recebido; conferencia no Codex | ESCOPO-POR-BASE |
 | **HAIKU-ESCOLHE-A-FERRAMENTA-2712-1950** | 2026-12-27 19:48 | 50 h | recebido; conferencia no Codex, armada atras da bateria do c10 | HAIKU-OPERADOR-PERGUNTA |
 | **RUNNER-QUADRO-ATUAL-2712-1955** | 2026-12-27 19:53 | 50 h | recebido; conferencia no Codex | ESMERIL-DA-FABRICA |
 | **RESOLVER-NADA-FALTA-2712-2020** | 2026-12-27 20:33 | 49 h | recebido; conferencia no Codex, armada atras da bateria do c10 | CENTRAL-DE-ACAO-LISTA-F5 |
@@ -23932,7 +23940,7 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 | **CHAMADOS-CINCO-ACERTOS-2812-0029** | 2026-12-28 00:29 | 45 h | construindo: os 5 acertos prontos e provados em 679e8fd1d; a leitura final reprovou por 1 linha fora dos 5; espera a palavra do Ronald | CHAMADOS-NAO-LIDO-FORA-DA-TELA |
 | **RUNNER-BANCADA-2812-0035** | 2026-12-28 00:31 | 45 h | construindo: bancada em 395aee579, volta 1 de 2; a rodada na VM espera o ensaio da sombra | ESMERIL-DA-FABRICA |
 | **DEZ-RESPOSTAS-2812-0920** | 2026-12-28 09:20 | 37 h | recebido; conferencia no Codex | HORA-ESCRITA-LE-O-MES, CENTRAL-DE-ACAO-LISTA-F4, CENTRAL-DE-ACAO-LISTA-F5, CHAMADOS-NAO-LIDO-FORA-DA-TELA, ESCOPO-POR-BASE, TXT-RESCISAO-DOMINIO, CENTRAL-DE-ACAO-LISTA-F3, DIA-DA-BATIDA-JUIZ-UNICO, ESMERIL-DA-FABRICA |
-| **COMBOIO-PELA-REGRA-2812-1016** | 2026-12-28 10:22 | 35 h | recebido; conferencia no Codex | HORA-ESCRITA-LE-O-MES, CENTRAL-DE-ACAO-LISTA-F4, CENTRAL-DE-ACAO-LISTA-F5, CHAMADOS-NAO-LIDO-FORA-DA-TELA |
+| **COMBOIO-PELA-REGRA-2812-1016** | 2026-12-28 10:22 | 36 h | recebido; conferencia no Codex | HORA-ESCRITA-LE-O-MES, CENTRAL-DE-ACAO-LISTA-F4, CENTRAL-DE-ACAO-LISTA-F5, CHAMADOS-NAO-LIDO-FORA-DA-TELA |
 | **CHAMADOS-DOIS-TESTES-2812-1036** | 2026-12-28 10:35 | 35 h | recebido; conferencia no Codex | CHAMADOS-NAO-LIDO-FORA-DA-TELA |
 | **UAC-EM-SOMBRA-2812-1035** | 2026-12-28 10:40 | 35 h | construído e provado; suíte e leitura final, sobe no próximo comboio | ESCOPO-POR-BASE |
 | **HORA-FILTRO-TIPO-E-DIA-2812-1043** | 2026-12-28 10:44 | 35 h | recebido; conferencia no Codex | HORA-ESCRITA-LE-O-MES |
@@ -23958,10 +23966,9 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 | **SEM-RETRATO-NAO-CONTA-2812-1827** | 2026-12-28 18:27 | 27 h | recebido; vale na comparacao em producao | FOLHA-GESTAO-ETAPA-3 |
 | **DIA-PARTE-DOIS-2812-1845** | 2026-12-28 18:40 | 27 h | recebido; conferencia no Codex; parte (2) na primeira vaga de construtor, fatia 1 na seguinte | DIA-DA-BATIDA-JUIZ-UNICO |
 | **UAC-NA-FRENTE-2812-2115** | 2026-12-28 21:15 | 25 h | recebido; conferencia no Codex; a tela que grava abre em copia e o contrato do celular em leitura | ESCOPO-POR-BASE |
-| **DIA-PAR-REPETIDO-2812-2125** | 2026-12-28 21:25 | 24 h | recebido; conferencia no Codex; construtor na vaga livre, sobre a parte (1) | DIA-DA-BATIDA-JUIZ-UNICO |
+| **DIA-PAR-REPETIDO-2812-2125** | 2026-12-28 21:25 | 25 h | recebido; conferencia no Codex; construtor na vaga livre, sobre a parte (1) | DIA-DA-BATIDA-JUIZ-UNICO |
 | **COBRANCA-MAIS-UMA-2812-2210** | 2026-12-28 22:10 | 24 h | em curso | DIA-DA-BATIDA-JUIZ-UNICO |
 | **CAMPO-TRES-TELAS-2812-2212** | 2026-12-28 22:12 | 24 h | substituido inteiro por CAMPO-TRES-TELAS-V2-2812-2355 (23:55 28/12) | GESTAO-DE-CAMPO-CELULAR |
-| **CAMPO-TRES-TELAS-V2-2812-2355** | 2026-12-28 23:55 | 22 h | em curso | GESTAO-DE-CAMPO-CELULAR |
 | **DIA-PAPEL-UNICO-2912-0040** | 2026-12-29 00:27 | 21 h | em curso | DIA-DA-BATIDA-JUIZ-UNICO |
 | **CAMPO-CONTA-PROPRIA-2912-0030** | 2026-12-29 01:01 | 21 h | em obra: conferencia e contrato no Codex | ESCOPO-POR-BASE |
 | **AVISOS-ENCERRA-2912-0125** | 2026-12-29 01:28 | 20 h | vigente: F3 encerrada sem subir; leitura dos botoes da Resolver depois do fecho | CENTRAL-DE-ACAO-LISTA-F3 |
@@ -23977,18 +23984,16 @@ ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de mode
 | **ARQUIVOS-FATIA-2-2912-1315** | 2026-12-29 13:10 | 9 h | EM CURSO | ESCOPO-POR-BASE |
 | **V3-MAPA-REFAZ-2912-1310** | 2026-12-29 13:13 | 9 h | EM CURSO | O280 |
 | **RESOLVER-PISCA-2912-1345** | 2026-12-29 13:59 | 8 h | EM CURSO | CENTRAL-DE-ACAO-LISTA e CENTRAL-DE-ACAO-LISTA-F4 |
-| **ROTINAS-ESPALHADAS-2912-1610** | 2026-12-29 16:10 | 6 h | EM CURSO 29/12: conferido verde 17:08; amostra das 18:50 às 19:10 armada; construção depois da Resolver e do quinto | PILHA-DA-BATIDA-RECALCULO-INLINE |
-| **FOLHA-UM-CAMINHO-V2-2912-1632** | 2026-12-29 16:51 | 5 h | EM CURSO 29/12: conferido verde 17:06; construído e lido (67183e437), em prova; pousa no comboio depois do quinto | FOLHA-GESTAO-ETAPA-3 |
-| **FOLHA-UM-CAMINHO-2912-1625** | 2026-12-29 16:25 | 5 h | reprovado: substituido inteiro pelo FOLHA-UM-CAMINHO-V2-2912-1632 antes de construir | FOLHA-GESTAO-ETAPA-3 |
+| **FOLHA-UM-CAMINHO-2912-1625** | 2026-12-29 16:25 | 6 h | reprovado: substituido inteiro pelo FOLHA-UM-CAMINHO-V2-2912-1632 antes de construir | FOLHA-GESTAO-ETAPA-3 |
 | **RESCISAO-ATO-UNICO-2912-1630** | 2026-12-29 16:30 | 5 h | EM CURSO 29/12: conferido verde 17:06; no construtor Codex, em cima da Folha | UI-RESCISAO-V2 |
 | **FOLHA-FOCO-NO-TXT-2912-1935** | 2026-12-29 19:35 | 2 h | respondido 19:52 29/12, sim para os dois pontos; reconferência no Codex; censo da fatia 1 colhido | FOLHA-GESTAO-ETAPA-4 |
 | **UNIFORMES-PARTE-1-2912-2000** | 2026-12-29 20:00 | 2 h | EM CURSO 29/12: conferido verde 20:06; censo no Codex; a construção espera o comboio da Folha com a Rescisão | UNIFORMES |
 | **REGRA-51-A-2912-2104** | 2026-12-29 21:04 | 1 h | EM CURSO 29/12: respondida a regra 51; o caso entra na bateria, na fatia 1 do V3 | O280 |
 | **BOTAO-RESOLVER-NA-CENTRAL-2912-2105** | 2026-12-29 21:05 | 1 h | EM CURSO 29/12: conferencia no Codex; construtor na primeira vaga curta | CENTRAL-DE-ACAO-LISTA-F5 |
 | **PORTA-DA-RESOLVER-E-LIMPEZA-2912-2120** | 2026-12-29 21:14 | 1 h | EM CURSO 29/12: conferencia no Codex; pouso da porta espera a palavra do Ronald | CENTRAL-DE-ACAO-LISTA-F5 |
+| **V3-PRIMEIRO-BLOCO-2912-2135** | 2026-12-29 21:25 | 1 h | EM CURSO 29/12: conferencia no Codex; dossie das fatias 2, 3 e 4 armado atras dela | O280 |
 | **W12X36-HPD** | 2026-09-24 14:xx / 16:5x | 0 h | construindo | O26 W12X36-HPD |
 | **FECHAMENTO-ONLINE** | 2026-09-20 21:0x (corte original, NAO registrado na epoca) / reafirmado 2026-09-25 12:0x | 0 h | recebido | O48 FECHAMENTO-ONLINE |
-| **V3-PRIMEIRO-BLOCO-2912-2135** | 2026-12-29 21:25 | 0 h | EM CURSO 29/12: conferencia no Codex; dossie das fatias 2, 3 e 4 armado atras dela | O280 |
 | **CONTAS-POR-SETOR-E-ALIAS-2912-2045** | 2026-12-29 21:37 | 0 h | EM CURSO 29/12: conferencia no Codex; censo da peca (A) armado atras dela | ESCOPO-POR-BASE |
 | **LIMPEZA-BBB-2912-2221** | 2026-12-29 22:21 | 0 h | EM CURSO 29/12: levantamento de quem ve o quadro Equipe; nada se constroi sem a palavra do Ronald | CENTRAL-DE-ACAO-LISTA-F5 |
 <!-- SEUS-CORTES:FIM -->
@@ -29408,3 +29413,19 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 22:23 colhido CONTAS-POR-SETOR-E-ALIAS-2912-2045 r.rc (22:21 rc=1): conferência com uma divergência no item (6), a etiqueta Na virada nas contas de campo
 - 22:23 superado ESCOPO-POR-BASE censo_alias/r.rc (22:21 rc=2): esperava a conferência verde; armado de novo atrás da segunda
 - 22:23 DECIDIDO PELA LEI CAMPO-CONTA-PROPRIA-2912-0030, item (2): a etiqueta Na virada aparece só nas contas internas em preparação, porque a conta de campo vale assim que tem pessoa; a virada espera também a 12/2026 entregue nas três empresas. Texto em logs/avais/CONTAS-POR-SETOR-E-ALIAS-2912-2045/x_3_correcao_da_sessao.md; segunda conferência solta, contestável
+- 22:24 colhido CENTRAL-DE-ACAO-LISTA-F5 quem_ve_equipe/r.rc (22:22 rc=0): 27 contas veem o quadro Equipe, 26 seguiriam vendo e uma, a 911, deixaria de ver; pergunta no aviso do topo, nada se constrói até a resposta
+- 22:24 colhido CENTRAL-DE-ACAO-LISTA-F5 quem_ve_equipe/quem/r.rc (22:23 rc=0): identificação da conta 911 em arquivo local
+- 22:25 colhido LIMPEZA-BBB-2912-2221 r.rc (22:23 rc=0): conferência verde, 0 divergências
+- 22:25 superado ESCOPO-POR-BASE verif_arq2i/r.rc (22:23 rc=0): terceira resposta sem abrir arquivo; o aval ARQUIVOS-FATIA-2-2912-1315, item (3), pedia o Codex uma vez só, sem reformular, e a sessão refez duas vezes antes de reler; daí em diante quem verifica é o agente opus que o mesmo item manda
+- 22:25 DESPACHO ESCOPO-POR-BASE arquivos fatia 2: leitura do verificador -> opus (o Codex não abriu o código em três pedidos; item (3) do aval)
+- 22:25 c51 conferido em produção, só leitura (c51/no_ar_telas): Rubricas, Integrações, histórico e Folha respondem 200 e apontam para a Folha; Meu dia 200 em 0,15 s com 5 postos; nenhuma conta de campo com pessoa ainda; log de erro sem linha nova das telas
+- 22:25 colhido FOLHA-GESTAO-ETAPA-3 c51/no_ar_telas/r.rc (22:25 rc=0): telas do c51 conferidas em produção, só leitura
+- 22:25 colhido O280 dossie_f4/r.rc (22:24 rc=0): estudo da fatia 4 do motor, 138 de produto e 96 de teste, 18 casos, 0 perguntas de lei
+- 22:25 colhido O280 dossie_f2/r.rc (22:25 rc=0): estudo da fatia 2, 218 de produto e 158 de teste, 20 casos, 0 perguntas de lei
+- 22:25 colhido O280 dossie_f3/r.rc (22:25 rc=0): estudo da fatia 3, 148 de produto e 138 de teste, 26 casos, 0 perguntas de lei
+- 22:27 DESPACHO O280 fatia 2: construção -> Codex construtor (construtor_f2), base 67e3ea0f4, o topo do c52, que traz a fatia 1; a sessão confere na pista e gera o mapa
+- 22:27 colhido CONTAS-POR-SETOR-E-ALIAS-2912-2045 r.rc (22:26 rc=0): segunda conferência verde, com a correção do item (6); o censo da peça (A) largou sozinho
+- 22:27 colhido CENTRAL-DE-ACAO-LISTA-F5 atos_tabela/r.rc (22:25 rc=0): tabela ato por ato, Central contra Resolver
+- 22:28 colhido ESCOPO-POR-BASE verif_arq2_opus/r.md, leitura do agente opus: código sem bloqueio, D-5 fechado, 5 itens de fila; um bloqueio de rito, porque a sessão reescreveu o pedido ao Codex duas vezes e nenhuma resposta dele diz recusa pelo conteúdo; pergunta no aviso do topo, LEITURA (a) ou (b)
+- 22:28 DESPACHO CENTRAL-DE-ACAO-LISTA-F5 porta da Resolver: construção -> Codex construtor (construtor_porta), armada atrás da r_j5b verde e do construtor da Uniformes; pouso só com os botões no ar e a palavra do Ronald
+- 22:28 retomada gravada em logs/ESCOPO-POR-BASE/RETOMADA-2912-1345.md, primeiro bloco; marco do c51 fechado
