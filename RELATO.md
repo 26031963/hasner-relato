@@ -29596,3 +29596,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:40 colhido ESCOPO-POR-BASE r_b2/r.rc (00:39 rc=1): a tela das contas passou em tudo menos num teste que cria a conta sistema duas vezes; a trava contra toque duplo não tem teste. Os dois entram na passada 3, que está em construção
 - 00:41 colhido FOLHA-GESTAO-ETAPA-4 r_v4/r.rc (00:40 rc=0): a Folha passou inteira em 7464af2bd e os dois defeitos plantados foram pegos; vai para a releitura curta
 - 00:42 colhido CENTRAL-DE-ACAO-LISTA-F5 arquivo_mes/medida/r.rc (00:41 rc=0): a medida dos chamados vivos em mês trancado chegou e já foi anexada ao pedido do contrato, que saiu sozinho
+- 00:44 colhido FOLHA-GESTAO-ETAPA-4 verif_v4/r.rc (00:43 rc=0): a releitura curta da Folha veio verde, nada segura; a leitura final por outro leitor já saiu
+- 00:45 medida CENTRAL-DE-ACAO-LISTA-F5, lista detalhada: de 23 a 29/12 a Central foi aberta 121 vezes e a lista detalhada nenhuma; o registro de acesso só guarda 7 dias, então a conta se repete em 06, 13 e 20/01 e a resposta de 30 dias sai em 22/01 (logs/CENTRAL-DE-ACAO-LISTA-F5/lista_detalhada/conta.sh)
+- 00:45 colhido UNIFORMES r_u4/r.rc (00:45 rc=1): a tela passou a carregar inteira e o teste chegou ao "limpar", que colava a página toda dentro da lista; consertado em 274bf9d51, prova r_u5 rodando e verificador armado atrás dela
+- 00:46 colhido ESCOPO-POR-BASE construtor_contasb3/r.rc (00:45 rc=0): a gaveta das contas ficou pronta, 139 de 150 de tela e 140 de 140 de teste; a sessão confere a praça inativa e monta a prova
