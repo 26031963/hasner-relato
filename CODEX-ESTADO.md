@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 02:27** · publicado em **30/12/2026 02:28** (UTC-3)
+> Ultima resposta processada: **30/12/2026 02:35** · publicado em **30/12/2026 02:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 02:35 · sessao 6c95d7ac16ef · PWA-FILA-OFFLINE-400 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/static/sw.js:49
+
+**Fatia 2 construída na cópia, sem commit.** A casca neutra permite escolher o tipo de batida, guardar o toque com a identidade local e voltar automaticamente ao dashboard após a reconexão. `app/static/sem-rede.html:103`, `app/static/pwa.js:111`.
+
+### Numstat
+
+| Categoria | Linhas acrescentadas | Margem desta volta | Teto |
+|---|---:|---:|---:|
+| Produto | 167 | 170 | 200 |
+| Testes | 190 | 190 | 220 | [nao verificado]
+
+Contagem contra `6bb2926d755984fedcafc9a13cf53e7d86b28a11`, incluindo os dois arquivos novos. `git diff --check` sem ocorrências.
+
+### Testes entregues [nao verificado]
+
+| Arquivo | Prova preparada |
+|---|---|
+| `test_batida_sem_rede.py:87` | R12 sem `expectedFailure`. |
+| `test_batida_sem_rede_casca.py:34` | Caso de origem, escolha obrigatória, toque duplo, foto e sincronização. |
+| `test_batida_sem_rede_casca.py:49` | Logout, gestão e troca A → B. |
+| `test_batida_sem_rede_casca.py:80` | R14/R16, atualização, cache legado e preservação da fila. |
+| `test_batida_sem_rede_casca.py:102` | Seis minutos, `pageshow`, `controllerchange` e reconexão durante a gravação. |
+| `test_sw_offline_fallback.py:112` | Instalação renovada, arquivo faltante e respostas HTTP preservadas. |
+| `test_sw_casca_versao.py:131` | Mudança da versão pela chave, com a restrição de banco do `SimpleTestCase`. |
+| `navegador_sem_rede.py:83` | Troca da chave no servidor de ensaio e leitura do SW da cópia. |
+
+### Defeitos a plantar
+
+| Decisão | Trecho literal e mutação | Teste que deve cair | [nao verificado]
+|---|---|---|
+| S-3 | `pwa.js:85` — substituir a atribuição de `identidadeDaTela` por `Promise.resolve(identidadeDaPagina)`. | Casca `:34`, `:68` |
+| S-4 | `pwa.js:338` — condicionar `salvarConfig` a `if (identidadeDaPagina)`. | Casca `:49`, `:60` |
+| S-5 | `sw.js:16` — substituir `cache: 'reload'` por `cache: 'default'`. | Fallback `:112` |
+| S-6 | `sw.js:52` — trocar `doCacheOuErroDeRede('/static/sem-rede.html')` por `doCacheOuErroDeRede(event.request)`. | Fallback `:119`, R12 `:87` |
+| S-7 | `sw.js:24` — trocar `k !== CACHE_NAME` por `false`, preservando caches antigos. | Casca `:80` |
+| S-8 | `bater_ponto_v2.html:371` — retirar `navigator.onLine &&`. | Casca `:102` |
+| S-9 | `sem-rede.html:66,72` — retirar as duas verificações de `toquePendente`. | Casca `:113` |
+| S-10 | `core/views.py:564,576` — substituir `settings.PWA_TELA_SEM_REDE` por `False`. | Versão `:131` |
+
+**Mutante complementar de S-7:** restaurar o ramo `comCache` da base, com `cache.put` para `/` e `/ponto/bater/`, antes do ramo genérico em `sw.js:71`. Deve derrubar o teste da casca `:96`. [nao verificado]
+
+RED, GREEN e mordida efetiva dos mutantes permanecem **[nao verificado]**, conforme a ordem de a sessão executar e certificar.
+
+### Para a fatia 3
+
+- Tratar os desfechos HTTP e a exclusão de pendências em `app/static/pwa.js:171–190`.
+- Completar o tratamento de câmera e erro HTTP das telas existentes em `app/templates/ponto/bater_ponto_v2.html:332,398` e `app/templates/ponto/triagem/apto.html:244`.
+- Reaproveitar o escritor único em `app/static/pwa.js:111`, que agora aceita o instante original do toque como último argumento.
+
+**Achado fora do pedido:** existe outra recarga automática na tela de turnos abertos, em `app/templates/ponto/turnos_abertos.html:147`.
+
+### iPhone
+
+Os testes usam Chromium e fecham o documento navegando para `about:blank` (`app/core/tests/test_batida_sem_rede_casca.py:11`). Safari, encerramento do aplicativo, modo avião físico, câmera e persistência efetiva do IndexedDB no iPhone permanecem **[nao verificado]**.
 
 ## 30/12 02:27 · sessao 6d7e12984102 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -1146,39 +1203,4 @@ RESUMO: achado | bloqueia 2 | lista 2 | proximo: devolver para conserto | onde: 
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 00:54 · sessao e41b8ab61bc8 · O280 · construtor · origem=Code
-
-RESUMO: achado | proximo: RED-CERTO pelo Code e APROVA-DIFF | onde: app/ponto/turnos.py:1333
-
-**Diff entregue na cópia.** O pareador consulta `vao_da_jornada` antes do carimbo e conserva o início original entre os blocos. A porta recebe o dia julgado. `app/ponto/turnos.py:1333`, `app/ponto/calculador/dia_e_pares.py:41`
-
-**Teto acumulado:** produto **220/220** e testes **160/160**, conferidos pelo `git diff --numstat` contra `67e3ea0f44ff08a0d84239beccbd2398be19fb62`.
-
-### Casos novos
-
-| Caso | Minutos dia 20/21 | Pares fechados | Referência |
-|---|---:|---:|---|
-| 34 — vínculo com carimbo | 240/240 | 2 | `app/ponto/tests/test_o280_bateria_da_lei.py:6526` |
-| 35 — teto com carimbo | 1320/180 | 2 | `app/ponto/tests/test_o280_bateria_da_lei.py:6527` |
-| 36 — teto desde o início | 1140/120 | 3 | `app/ponto/tests/test_o280_bateria_da_lei.py:6528` |
-
-Os três casos conferem também os instantes exatos de cada par. `app/ponto/tests/test_o280_bateria_da_lei.py:6549`
-
-### Defeitos a plantar
-
-| Arquivo e linha | Trecho literal → mutação | Caso que deve cair |
-|---|---|---|
-| `app/ponto/turnos.py:1337` | `borda_ata, _pa_b = True, ...` → `pass` | 34 e 35 |
-| `app/ponto/turnos.py:398` | Remover `or vinculo_anterior != vinculo_novo` | 31 e 34 |
-| `app/ponto/turnos.py:399` | Remover `or (fim_bloco or entrada).timestamp() - inicio.timestamp() > ENVELOPE_FECHO_SEGUNDOS` | 32 e 35 |
-| `app/ponto/turnos.py:1333` | `vao_da_jornada(inicio,` → `vao_da_jornada(anterior.entrada.timestamp,` | 36 |
-| `app/ponto/turnos.py:1328` | Remover `or papel_por_minuto.entrada_por_marco(novo, volta.timestamp)` | 09 marco sem ata |
-| `app/ponto/turnos.py:398` | Remover `and not pausa_ata` | 12 plantão |
-| `app/ponto/turnos.py:1558` | Remover `or motivo == 'aberto'` | 15 aberto sem prova |
-| `app/ponto/turnos.py:1561` | `dia=dia` → `dia=t.data_turno` | 05 e 06 |
-
-Quedas dos mutantes, caso de origem de 654 minutos, demais casos e censo final **[nao verificado]**. Suíte e compilador ficaram reservados à sessão, conforme solicitado. [nao verificado]
-
-**PERGUNTAS DE LEI: 0**
-
-_8637 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8638 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

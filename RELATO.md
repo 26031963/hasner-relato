@@ -29712,3 +29712,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:30 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_f3b/r.rc (02:27 rc=0): verde, 150/150 e 175/175; juntada sobre a passada 1 em wt-f3a-3012, com a cura do Cobrar TODOS (a busca digitada não chegava ao servidor); falta commit e prova
 - 02:30 colhido PWA-FILA-OFFLINE-400 r_b4b/r.rc (02:28 rc=1): 12 de 13 defeitos pegos; b12 passou porque o teste do envio duplo depende de os dois chegarem juntos; o teste vai forçar o encontro, e b08, b12 e b13 rodam de novo
 - 02:30 PUXADA HAIKU-OPERADOR-FAZ -> vaga 2 (02:28, passada 1 do core, base e5ee05243)
+- 02:37 colhido PWA-FILA-OFFLINE-400 construtor_2/r.rc (02:35 rc=0): fatia 2 verde, 167/200 e 190/220; achei no diff o pedido de navegação refeito, que trocava a página de origem por /sw.js e quebraria o Voltar; cura na junção
+- 02:37 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 r_p3c/r.rc (02:37 rc=0): 199 testes verdes com o teste do acesso bloqueado acertado; os defeitos saem quando a r_p3a fechar
+- 02:37 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 r_p2a/r.rc (02:37 rc=1): passada 2 superada; as 35 quedas são da gaveta antiga, que a passada 3 mudou; quem vale é a r_p3a
