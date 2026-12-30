@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 30/12/2026 15:35:59.** Transcript: `4f726f03-1eaf-4a3c-a9b7-df8fba7b676c.jsonl` (1.8 MB). Acoes na janela: **43**.
+**Medido em 30/12/2026 15:41:15.** Transcript: `4f726f03-1eaf-4a3c-a9b7-df8fba7b676c.jsonl` (1.9 MB). Acoes na janela: **45**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 15:40:16 | Bash | Espera única pelo próximo resultado das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 15:40:14 | Bash |  | `cd /home/ronald/saas-hasner; date; python3 bin/rc_sem_colher.py; echo rc=$?; echo "== rcs novos"; find logs -mindepth 2 -name '*.rc' -newermt '2026-12-30 15:24:30' -printf '%TH:%TM %p\n' 2>/dev/null \| sort \| while read h f; do echo "$h $f $(head -c 200 $f \| tr '\n' ' ')"; done; F=logs/CENTRAL-DE-ACAO-LISTA-F5; echo "== host"; tail -c 400 $F/c57/host/volta.out; tail -1 $F/c57/host/carga.txt; pgr ...` |
 | 15:35:08 | Bash | Espera única pelo próximo resultado das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 15:35:02 | Bash |  | `cd /home/ronald/saas-hasner; date; python3 bin/rc_sem_colher.py; echo rc=$?; echo "== rcs novos"; find logs -mindepth 2 -name '*.rc' -newermt '2026-12-30 15:24:30' -printf '%TH:%TM %p\n' 2>/dev/null \| sort \| while read h f; do echo "$h $f $(head -c 200 $f \| tr '\n' ' ')"; done; F=logs/CENTRAL-DE-ACAO-LISTA-F5; echo "== host"; tail -c 400 $F/c57/host/volta.out; tail -1 $F/c57/host/carga.txt; pgr ...` |
 | 15:30:13 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'FIM' import os p='logs/FOLHA-GESTAO-ETAPA-4/PROXIMO.md'; s=open(p).read() s="- 15:31: defeito m09 (tirar o pintarResolvidos de dentro da releitura, gestao.html:60) não caiu na árvore velha: a marca volta sozinha quando o espelho carrega por htmx (gestao.html:77). A linha só faz falta para quem não pode abrir o calendário, porque aí não há troca depois da d ...` |
