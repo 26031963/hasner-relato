@@ -20093,6 +20093,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 09:04:25 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8398774587 (337 car., na trilha privada)
+
+**30/12 09:04:20 disjuntor (NEGOU B3-SEM-OBRA)** -- agente principal -- Agent verificador -- alvo sha1:9961e7f4e5 (44 car., na trilha privada)
+
 **30/12 08:51:55 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2d17c70b1c (5958 car., na trilha privada)
 
 **30/12 08:48:53 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b239146a79 (7646 car., na trilha privada)
@@ -30087,3 +30091,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 09:03 colhido HAIKU-OPERADOR-FAZ construtor_b1/r.rc (09:01 rc=0): botões Confirmar e Cancelar prontos, 110 de 110 e 230 de 230, lint limpo; prova com dez defeitos (r_b1) e leitura no Codex (verif_b1)
 - 09:03 colhido PWA-FILA-OFFLINE-400 r_a1/r.rc (09:02 rc=0): batida recusada: quatro grupos verdes com o código certo e 11 de 11 defeitos pegos
 - 09:03 DESPACHO HAIKU-OPERADOR-FAZ: leitura dos botões, nove perguntas (verif_b1) -> Codex
+- 09:07 colhido CRON-NAO-CABE-SOMBRA-155-MIN construtor_e2/r.rc (09:03 rc=0): cinco consertos, 147 de 180 e 120 de 120; no host 20 defeitos pegos e o código certo verde; releitura no Codex (verif_e2)
+- 09:07 colhido CENTRAL-DE-ACAO-LISTA-F5 r_arq1/r.rc (09:04 rc=1): 13 defeitos do arquivo por mês pegos; o código certo derruba testes antigos em três grupos; conserto com o construtor_arq3
+- 09:07 colhido PWA-FILA-OFFLINE-400 laco_a1/r.rc (09:04 rc=0): continuar dentro do teto, três consertos por troca de linha; feitos, em prova (r_a2)
+- 09:07 colhido HAIKU-OPERADOR-FAZ r_b1/r.rc (09:05 rc=0): botões do chat: 207 testes verdes com o código certo e 10 de 10 defeitos pegos
+- 09:07 DESPACHO PWA-FILA-OFFLINE-400: prova da recusada com 17 linhas, três defeitos novos (r_a2) -> pista
