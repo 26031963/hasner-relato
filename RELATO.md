@@ -20084,6 +20084,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 03:29:19 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:5ec8b3529b (1048 car., na trilha privada)
+
 **30/12 03:15:59 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:50678fd508 (1144 car., na trilha privada)
 
 **30/12 02:58:52 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8d96766f7f (413 car., na trilha privada)
@@ -29746,3 +29748,14 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:21 colhido PWA-FILA-OFFLINE-400 r_b5f/r.rc (03:20 rc=0): não mediu, a página de apoio do ensaio (/hora/) não abriu; refeito em r_b5g com um arquivo estático no lugar
 - 03:23 colhido CENTRAL-DE-ACAO-LISTA-F5 r_f3e2/r.rc (03:22 rc=1): e2 agora é pego por test_R5 e o código certo passa nos 10 testes; o rc=1 é só do lançador, que esperava queda também no código certo
 - 03:23 colhido PWA-FILA-OFFLINE-400 r_b5g/r.rc (03:23 rc=0): causa confirmada do banco preso: saindo do login no meio da criação, o Chrome guarda a página congelada e ela segura o banco para todas (preso na 17a tentativa e não soltou); sem guardar a página, 0 em 80; com o login sem criar banco, 0 em 80; decisões V-7 e V-8 da volta 1 atualizadas
+- 03:28 colhido ESCOPO-POR-BASE final/laudo_c55_c.md: APROVADO na árvore ea7034e51, nada segura; achou o lançador do pouso exigindo rc=0 da r_ct3, que fecha rc=1 pelo a2: pouso parado antes de qualquer merge, corrigido (r_ct3b, r_ct3c) e largado de novo
+- 03:28 DESPACHO ESCOPO-POR-BASE: leitura do elo 3 -> Codex verificador (verif_ct3), que o aval pede e faltava; armado atrás da bateria, e o pouso espera por ele
+- 03:28 colhido PWA-FILA-OFFLINE-400 r_b5a/r.rc (03:27 rc=1): fatia 2: casa, obra1, ponto e navegação (34) verdes; as 2 quedas da obra2 são o banco local preso, com causa confirmada em r_b5g e cura na volta 1
+- 03:28 colhido PWA-FILA-OFFLINE-400 r_b5d/r.rc (03:27 rc=1): diagnóstico cumprido: as quedas param todas no banco local preso (bancos=[], abre=PRESO); a causa está em r_b5g
+- 03:29 colhido CENTRAL-DE-ACAO-LISTA-F5 r_f3ab/r.rc (03:29 rc=9): 14 de 15 prontos (13 pegos, e2 refeito em r_f3e2); c3 passou para r_f3z, na pista3
+- 03:29 colhido CENTRAL-DE-ACAO-LISTA-F5 r_f3bn/r.rc (03:29 rc=9): cura_n1, cura_n2, cura_ab verdes e 14 defeitos pegos; p04, p10, p13 e p18 passaram para r_f3z
+- 03:29 colhido CENTRAL-DE-ACAO-LISTA-F5 r_f3bc/r.rc (03:29 rc=1): casa com 4 quedas de teste, refeita em r_f3be; cura_ch2 passou para r_f3z
+- 03:29 colhido HAIKU-OPERADOR-FAZ r_h1c/r.rc (03:29 rc=1): cura_novo (57) e cura_chat1 (100) verdes; cura_chat2 passou para r_h1d, na pista3
+- 03:31 colhido HAIKU-OPERADOR-FAZ r_h1d/r.rc (03:31 rc=1): cura_chat2 com 5 quedas em 138 testes, três causas em leitura (lote pelo chat, aviso do abono, clique no Enviar)
+- 03:32 HAIKU-OPERADOR-FAZ: as 5 quedas do cura_chat2 eram de teste (a resposta única do serviço de mentira ia para o operador); quatro testes com `sem_operador`, o quarto achado por censo da porta (test_o121); commit bc73d4c36, sem linha de produto; prova em r_h1e, e o construtor da passada 2 parte dele
+- 03:32 PWA-FILA-OFFLINE-400: obra3 da r_b6 com 6 de 7; a queda é a nona no mesmo ponto (banco local preso no `entrar`), curada pela V-8 da volta 1. PUXADA PWA-FILA-OFFLINE-400 construtor_v1 (volta 1, 60/75) -> vaga, armado atrás da bateria do c52e na base f30c0cb6a
