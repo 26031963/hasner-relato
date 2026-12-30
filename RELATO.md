@@ -29515,3 +29515,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:31 leituras finais das peças 2, 3 e 4 do c52d: APROVADO nas três (O280, lista da Resolver, botão da Central), sem nada que segure; mensagens de merge acertadas pelo que elas apontaram
 - 23:31 ESCOPO-POR-BASE construtor_contasb1: a primeira chamada (23:26) voltou em 9 segundos sem comando nenhum; relançada com a abertura reforçada, trabalhando
 - 23:33 colhido ESCOPO-POR-BASE r_al1/r.rc (23:32 rc=0): contas, peça (A), 217 testes verdes e 16 defeitos pegos; primeira leitura do verificador largada em verif_al1
+- 23:35 colhido HAIKU-MORDE-2912-2330 r.rc (23:32 rc=0): conferência verde, 0 divergências, 18 observações; a 11 pede dados inventados antes do envio externo, e a medida já nasce assim
+- 23:35 HAIKU-OPERADOR-FAZ medida: largada às 23:35 na cópia de testes, nomes inventados, transação desfeita no fim; volta em logs/HAIKU-OPERADOR-FAZ/medida/medida.txt
+- 23:37 colhido FOLHA-GESTAO-ETAPA-4 r_c52d/r.rc (23:34 rc=0): 12 testes verdes no navegador e os 3 defeitos caindo pela releitura que falhou; recorte_c52d/r.rc também verde às 23:35
+- 23:37 colhido O280 r_f2/r.rc (23:33 rc=1): 293 e 264 testes verdes e 8 defeitos pegos; o vermelho era só o registro de dois pontos no contrato de quem lê o dia civil, acertado em 6ee768103; prova curta em r_f2c e primeira leitura do verificador em verif_f2

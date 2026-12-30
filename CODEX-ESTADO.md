@@ -1,7 +1,75 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 23:32** · publicado em **29/12/2026 23:32** (UTC-3)
+> Ultima resposta processada: **29/12/2026 23:35** · publicado em **29/12/2026 23:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 23:35 · sessao 4649271c1131 · EXAME-NOTURNO-SEM-VEREDITO · verificador · origem=Code
+
+RESUMO: verde | bloqueia 0 | fila 10 | proximo: leitura final e pouso | onde: eval/noturno.py:66
+
+**1. Junção e horário**
+- `git hash-object` confirmou os oito arquivos de x_1, byte por byte. Comparação independente com a main indisponível, pois a cópia veio sem `.git`. [nao verificado]
+- As três portas continuam compatíveis. `eval/harness.py:21,41`, `mensageria/nucleo/views.py:145-158`.
+- Horário calculado na cópia: 05:02, piso 04:43, vizinho 05:35. Prazo de 32 minutos. `app/config/crons.py:665`, `eval/noturno.py:19`.
+- O envelope e o medidor aceitam os exits 0 e 2. `bin/cron_run.sh:22`, `bin/crons_duracao.py:36`.
+
+**2. Merge durante a rodada**
+- Os subprocessos seguintes podem carregar código novo enquanto o noturno ainda executa código antigo. `eval/noturno.py:36,76-82,144-149`. Efeito real [nao verificado].
+
+**3. Bloqueios**
+- Nenhum reproduzido. `ls -ad eval/runs` confirmou ausência da pasta nesta cópia. Gravação, carga e nota em produção [nao verificado].
+- O prazo anteriormente bloqueado está aceito no aval. `x_2_aval.txt:15`.
+
+**4. Provas**
+- São 54 testes, com 54 verdes e 74 mutantes mortos registrados. `x_4_provas.txt:16-17`. [nao verificado]
+- Reexecutei três provas sem gravação, todas verdes. `eval/test_juiz.py:56,76,88`.
+- As provas cobrem ausência de julgamento, corte, isolamento e publicação. O prazo usa relógio simulado. Madrugada real [nao verificado]. `eval/test_noturno.py:137,183,237,251,319`.
+
+**5. Gerador**
+- `python3 -B eval/gerador.py` retornou 1 por medidores sem descrição. Restam 68 perguntas fixas. A rodada segue e registra a ausência das novas. `eval/gerador.py:35-38`, `eval/golden.py:5`, `eval/noturno.py:76-77,104-106`.
+
+**Fila desta leitura — dono: sessão de eval/mensageria**
+1. Mistura de versões durante merge. `eval/noturno.py:36`.
+2. Contexto e resposta obtidos em consultas independentes. `eval/harness.py:89-93`.
+3. Absolvição por coincidência numérica. `eval/juiz.py:367-375`.
+4. Aceitação de JSON incompleto. `eval/juiz.py:319-335`.
+5. ID do modelo pode sobrescrever o original. `eval/juiz.py:405`.
+6. Corte externo do juiz pode perder julgamentos. `eval/juiz.py:383-405`.
+7. Processos internos podem sobreviver ao corte externo. `eval/harness.py:47-59`.
+8. Gerador sem descrição de medidores. `eval/gerador.py:35-38`.
+9. Falha do oráculo pode chegar ao julgamento. `eval/oraculo.py:122-124`.
+10. Estatística histórica omite quantidade sem julgamento. `eval/estatisticas.py:17-31`.
+
+As 12 pendências anteriores permanecem registradas. A deduplicação integral com esta fila está [nao verificado].
+
+## 29/12 23:35 · sessao c02a0eecc0a5 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: achado | bloqueia 1 | fila 6 | proximo: corrigir a janela de subida e provar pelas portas reais | onde: app/colaboradores/migrations/0065_alias_da_conta.py:27
+
+**Bloqueio 1 — classificação durante a subida.**
+
+- O deploy migra antes de recarregar os processos antigos. A migration deixa `alias_ativo=False` como padrão no banco. bin/deploy.sh:295, bin/deploy.sh:301, app/colaboradores/migrations/0065_alias_da_conta.py:27
+- Reprodução em teste: entrar com JSP04, aplicar a 0065, classificar pelo formulário `/configuracoes/contas-setores/acao/` ainda servido pelo código antigo e recarregar. JSP04 passa a ser recusado em `/login/`, embora ninguém tenha retirado seu alias. app/core/views_contas_setores.py:615, app/core/signals.py:110
+- O caso decorre do código. Sua ocorrência em produção permanece [nao verificado].
+
+**Conferência das portas e da identidade**
+
+- Site, admin e ambas as APIs chegam ao backend centralizado. app/core/views.py:60, app/core/admin.py:145, app/api/views.py:227, app/api/views_core.py:206, app/core/signals.py:127
+- Troca de senha usa o usuário autenticado. Renovação usa o ID do token. O diagnóstico de linha de comando usa `authenticate`. app/core/views.py:300, app/api/views.py:2904, app/api/views_core.py:1209, app/api/views.py:91, app/api/views_core.py:133, app/colaboradores/management/commands/diagnostico_login.py:57
+- Segundo fator [nao verificado].
+- Maiúsculas, minúsculas, acentos e pontos passam pela comparação `casefold`. Site e APIs conservam o tratamento anterior de espaços e CPF. Contas sem código seguem pelo backend original. app/core/signals.py:102, app/api/login_helpers.py:145, app/core/identifiers.py:81
+- Nomes reservados continuam protegidos entre contas, inclusive após retirada. A trava de revisão serializa os escritores. app/colaboradores/services/contas_setores.py:46, app/colaboradores/services/contas_setores.py:68, app/colaboradores/services/contas_setores.py:373
+- Contas bloqueadas, em preparação e de campo têm testes de recusa nas portas reais. app/api/tests/test_login_campos.py:48, app/api/tests/test_login_campos.py:157
+- Sessões, tokens e os 33 direitos são conservados nos casos testados. app/core/tests/test_senha_da_conta_de_gestao.py:258, app/colaboradores/tests/test_contas_setores_escritor.py:65
+
+**Fila — seis itens**
+
+1. Alias legado com onze algarismos continua aceito após retirada. Alias legado fora do formato também pode ficar impossível de restaurar. Ambos ficam fora do teto de bloqueio. app/core/signals.py:102, app/colaboradores/services/contas_setores.py:347
+2. A edição de CPF ainda pode alterar o username de conta classificada com associação pessoal direta. A classificação regular recusa essa associação. Existência desse caso em produção [nao verificado]. app/colaboradores/views.py:1633, app/core/credenciais.py:324
+3. A migration é atômica e limita a espera por trava a quatro segundos. A duração efetiva da trava, o estado das reservas das 32 contas e a reversão após uso de aliases novos permanecem [nao verificado]. app/colaboradores/migrations/0065_alias_da_conta.py:19, app/colaboradores/tests/test_contas_setores_escritor.py:796
+4. Faltam provas pelas portas reais para migração seguida de login, coexistência dos processos antigos e novos, acentos e aliases legados fora do formato. app/api/tests/test_login_campos.py:136, app/colaboradores/tests/test_contas_setores_escritor.py:796
+5. O anexo relata 217 testes verdes e 16 mutantes vermelhos. Os mutantes 1–14 têm falhas compatíveis com os testes esperados. Motivos exatos dos 16 e alterações dos mutantes 15–16 [nao verificado]. O `git show` falhou por ausência do repositório Git na cópia. Hash [nao verificado]. [nao verificado]
+6. A recusa de alias retirado calcula um hash de senha, mas percorre menos consultas. Igualdade do tempo de recusa [nao verificado]. app/core/signals.py:104, app/core/signals.py:122, app/api/tests/test_login_campos.py:145
 
 ## 29/12 23:32 · sessao e4b8b708e31d · HAIKU-OPERADOR-FAZ · verificador · origem=Code
 
@@ -1666,109 +1734,4 @@ RESUMO: achado | bloqueia 0 | fila 3 | proximo: rodar suite inteira do topo e re
 - Correção do relógio com 41 testes verdes. Suite inteira do topo e igualdade posterior à junção pendentes. (x_9_suite.txt:5-7, x_8_igualdade.txt:1-2) [nao verificado]
 - Cinco comandos pedidos executados. `git grep` executado, mas a cópia não contém repositório Git. Censo completado com `grep` e `rg`. Hash independente [nao verificado].
 
-## 29/12 22:46 · sessao e513eccee96e · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 3 | proximo: rodar a suite inteira do topo novo | onde: x_9_suite.txt:1 [nao verificado]
-
-**1. Itens do corte**
-
-- (1) Cumprido. Botão entre Colunas e Raio-X, mesmo estilo, ícone existente e sem número. `app/templates/chamados/painel_gestao.html:254`
-- (2) Cumprido. Lê os filtros no clique e navega na mesma aba. `app/templates/chamados/painel_gestao.html:679`
-- (3) Cumprido. Grava os sete filtros no endereço e retira os identificadores da pessoa e do chamado. `app/templates/chamados/painel_gestao.html:681`
-- (4) Cumprido. Usa a permissão existente e testa presença e ausência do botão. `app/chamados/views.py:858`, `app/chamados/tests/test_resolver.py:147`
-- Registro da etapa 3 cumprido pelo texto fornecido. Bloqueio anterior encerrado. `app/docs/BACKLOG.md:3074`, anexo x_6.
-
-**2. Clique**
-
-- Duas trocas de empresa, pílula acesa ou apagada, Arquivados, filtro por pessoa e busca ainda não enviada funcionam pela leitura direta dos campos. `app/templates/chamados/painel_gestao.html:461`, `app/templates/chamados/painel_gestao.html:681`
-- Pedidos pendentes não interferem. Sem rede, o botão permanece habilitado e tenta navegar. `app/templates/chamados/painel_gestao.html:679`
-- A Resolver mantém seu período inicial e usa a mesma fonte de empresas visíveis da Central. `app/chamados/views_resolver.py:124`, `app/chamados/services/painel.py:438`
-
-**3. Volta**
-
-- A view aceita os sete filtros gravados. A página restaurada da memória do navegador é recarregada. `app/chamados/views.py:842`, `app/static/pwa.js:431`
-- O campo oculto da pessoa nasce vazio. A lista volta à primeira página. `app/templates/chamados/painel_gestao.html:152`, `app/templates/chamados/painel_gestao.html:686`
-- O quadro lateral ainda pode abrir o primeiro chamado da lista, pelo comportamento existente. `app/templates/chamados/painel_gestao.html:504`
-- `contexto_volta` e seus nomes legados podem alimentar o botão Voltar existente, mediante outro clique. A abertura automática da pessoa depende dos identificadores retirados. `app/core/respostas.py:38`, `app/templates/chamados/painel_gestao.html:12`, `app/templates/chamados/painel_gestao.html:489`
-
-**4. Quem vê**
-
-- Uma chamada à permissão por página cheia. Botão, função e destino protegidos pela mesma condição. O ramo parcial retorna antes dessa chamada. `app/chamados/views.py:856`, `app/templates/chamados/painel_gestao.html:254`, `app/templates/chamados/painel_gestao.html:678`
-
-**5. Outros componentes e importação**
-
-- Nenhuma alteração nos demais botões pelo diff fornecido. `x_1_diff.patch`, `app/templates/chamados/painel_gestao.html:261`
-- O import de retorno é local à função. O teste que executa a view extraída da fonte usa o ramo parcial. `app/colaboradores/mixins.py:370`, `app/core/tests/test_selo_volta_ao_contexto.py:347`
-
-**6. Merge e recarga**
-
-- Com código antigo, o template novo omite o botão e a função pela ausência da variável de permissão. `app/templates/chamados/painel_gestao.html:254`, `app/templates/chamados/painel_gestao.html:678`
-
-**7. Prova e tetos**
-
-- **Fila 1.** O Chromium mede destino, endereço de origem, histórico e pedidos pendentes. Faltam retorno efetivo, desligamento da pílula e filtro por pessoa ativo. `app/chamados/tests/test_smoke_central_abre_resolver.py:55`
-- **Fila 2.** Os nove vermelhos foram informados. Motivo individual das falhas [nao verificado].
-- **Fila 3.** Foto da barra [nao verificado].
-- Tetos respeitados pelo diff fornecido, 26 linhas de produto e 80 de teste. `app/templates/chamados/painel_gestao.html:254`, `app/chamados/views.py:858`, `app/chamados/tests/test_resolver.py:147`
-- A suite inteira do novo topo continua pendente e segura o pouso. `x_9_suite.txt:1` [nao verificado]
-
-## 29/12 22:43 · sessao 27a50da544cb · CENTRAL-DE-ACAO-LISTA-F4 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 3 | proximo: devolver excesso do teto ao dono e rodar suite do topo | onde: app/chamados/tests/test_resolver_lavrado_leitura_pagina.py:201
-
-**Bloqueio único — teto de testes.** São 201 linhas para um teto de 200. A leitura anterior registrava 199. A correção do relógio acrescentou duas linhas. Adotei a contagem literal do teto do aval. (`x_2_aval.txt:13`, `app/chamados/tests/test_resolver_lavrado_leitura_pagina.py:26-28,201`)
-
-**1. Busca, filtros, números, ordem e paginação**
-
-- Todos os campos necessários permanecem no caso leve. Empresa, dia, nome, CPF, posto e praça sustentam os filtros e o catálogo. (`app/chamados/services/resolver.py:105-148`, `app/core/filtro.py:153-218`)
-- As pílulas usam `lado`, `motivo` e `folha_paga`. A dica de HE usa lado e motivo. (`app/chamados/views_resolver.py:234-297`, `app/chamados/services/resolver.py:191-195`)
-- A ordem usa dia, abertura, PK do chamado, nome e PK da pessoa. A paginação corta os principais em 50. (`app/chamados/services/resolver.py:198-214`, `app/chamados/views_resolver.py:330-347`)
-- `contados` conserva todos os casos vivos das pessoas da página. `chave_contada` mantém chave, competência HE, empresa e PK da pessoa. (`app/chamados/views_resolver.py:364-370`, `app/chamados/services/resolver.py:234-238`)
-
-**2. Fotografia e referências ausentes**
-
-- A porta de produção envolve ambas as adaptações e a renderização em `REPEATABLE READ, READ ONLY`. (`app/chamados/urls.py:31`, `app/chamados/views_resolver.py:303-311`)
-- Os testes novos usam `TransactionTestCase` com GET real. A comparação direta abre sua própria fotografia. Chamadas dentro de `TestCase` herdam a transação existente. (`app/chamados/tests/test_resolver_lavrado_leitura_pagina.py:22`, `app/chamados/tests/test_resolver_lavrado.py:97-111`, `app/chamados/tests/test_resolver.py:35,100`)
-- **Fila 1.** Ausência na primeira adaptação provoca leitura viva. Se a segunda devolver `None`, o `zip` lança `TypeError`. Nenhuma porta de produção exposta a essa corrida foi identificada. (`app/chamados/services/resolver_lavrado.py:75-78,142-157`, `app/chamados/views_resolver.py:303-329`)
-
-**3. Respostas**
-
-- A conferência conserva o corte histórico, a igualdade do carimbo e o juiz da resposta. O texto nasce depois, usando a resposta conferida. Nenhuma mudança de julgamento encontrada. (`app/chamados/services/resolver_lavrado.py:97-119,147-162`)
-
-**4. Outros leitores**
-
-- A Resolver chama `fila` e `apresentar`. Meu dia chama `fila` com universo restrito. A comparação de testes chama `apresentar` para todo o recorte. (`app/chamados/views_resolver.py:324,349`, `app/core/views_gestao_campo.py:80`, `app/chamados/tests/test_resolver_lavrado.py:57`)
-- Comando de publicação, reconciliação, cobrança e validação em massa conservam suas fontes próprias de casos completos. (`app/chamados/services/lista_resolver_lavrada.py:138-156,456`, `app/chamados/views_cobrar.py:55-63,177,458-511`)
-
-**5. Consultas**
-
-- Oito consultas nas duas adaptações quando presentes as quatro referências. Para 500 pessoas, oito por página e 80 ao percorrer dez páginas, nas mesmas condições. (`app/chamados/services/resolver_lavrado.py:59-74,142,156`)
-- **Fila 2.** Postos e praças são consultados novamente. O teste mede as adaptações de 52 pessoas. O total do GET e o volume de 500 pessoas não foram medidos no dado entregue. (`app/chamados/tests/test_resolver_lavrado_leitura_pagina.py:42-85`, `app/chamados/models.py:4488-4511`)
-
-**6. Defeitos plantados**
-
-- M1–M6, M8 e M10 apresentam falhas coerentes com os testes esperados. M7 e M9 também caíram. N1 derrubou o teste específico da Meu dia. (`x_4_prova.txt:2-12`) [nao verificado]
-- A causa exata dos erros de execução e o trecho literal de N1 estão [nao verificado].
-- Falta testar o desaparecimento de referência entre as duas adaptações. O teste atual planta a ausência antes do GET. Já registrado na fila 1. (`app/chamados/tests/test_resolver_lavrado_leitura_pagina.py:185-201`)
-
-**7. Merge e recarga**
-
-- O template continua recebendo casos completos, com os mesmos campos e formato dos tokens. (`app/chamados/views_resolver.py:348-370`, `app/templates/chamados/resolver.html:85-112`)
-- A coexistência efetiva dos processos durante a recarga está [nao verificado].
-
-**8. Meu dia**
-
-- `leve=universo is None` preserva a montagem completa para o supervisor. Verbo, dia do fato e hora da resposta permanecem disponíveis. (`app/chamados/services/resolver_lavrado.py:86-92,142-147`)
-- `restrito=True` continua preenchendo a resposta e conferindo o vínculo da pergunta com a pessoa e o chamado. (`app/chamados/services/resolver_lavrado.py:106-116`)
-- O recorte permanece limitado à equipe ativa dos postos do supervisor, excluindo seus próprios chamados. (`app/colaboradores/services/estrutura.py:426-435`, `app/core/views_gestao_campo.py:54-108`)
-- Os testes cobrem sigilo, igualdade entre fotografia e leitura viva, ausência de gravações e limites de consultas. (`app/core/tests/test_gestao_campo.py:552-590,613-668`)
-
-**9. Sobras e fechamento**
-
-- **Fila 3.** Documentação do módulo desatualizada quanto ao contrato leve e à Meu dia. Argumento `empresas` continua sem uso. (`app/chamados/services/resolver_lavrado.py:1-6,122`)
-- Produto dentro das 80 linhas. Testes acima do teto literal. (`x_1_diff.patch:1`, `app/chamados/tests/test_resolver_lavrado_leitura_pagina.py:201`)
-- Igualdade anterior à junção informada em 223 páginas, 5.593 pessoas, zero diferenças. (`x_8_igualdade.txt:1-11`)
-- Correção do relógio com 41 testes verdes. A suite inteira do topo novo permanece pendente. (`x_9_suite.txt:5-7`) [nao verificado]
-- Os cinco comandos pedidos foram executados. `git grep` falhou pela ausência do repositório Git na cópia. O censo foi completado com `grep` e `rg`. Hash independente e igualdade posterior à junção [nao verificado].
-
-_8584 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8586 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
