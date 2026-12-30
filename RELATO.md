@@ -30643,3 +30643,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 17:59 colhido AUSENCIA-UMA-VIGENTE verif_par1/r.rc (17:58 rc=0) -- bloqueia 1: empresa que já tivesse entregue a 12; medido em produção às 18:00, nenhuma entregou (portao/3012_1800.txt); a mesma pergunta se repete antes do merge e, se alguma entregar, ela entra no mapa por empresa
 - 18:00 DESPACHO AUSENCIA-UMA-VIGENTE: leitura final da parcial, elo 1 do c60 (2c97fa5d05, base ac81ae080b) -> opus
 - 18:00 c60 montado com duas peças em cima do c59: parcial (2c97fa5d05) e atestado (25c81aaeab), mesmo diff dos commits provados; a Folha sem a marca e o texto com a linha dos botões entram como elos 3 e 4 quando voltarem
+- 18:03 colhido FOLHA-GESTAO-ETAPA-4 construtor_f6/r.rc (17:59 rc=0) -- a marca saiu inteira (12 linhas entram, 60 saem); ruff, mypy e import tardio verdes; elo 3 do c60; prova r_f6 com 16 defeitos e leitura verif_f6 largadas
+- 18:03 colhido ESPERA-O-ATESTADO verif_2/r.rc (18:01 rc=0) -- bloqueia 1: dois testes rebatizados que o instrumento de defeitos chama pelo nome antigo; nomes devolvidos, arquivo igual ao da base, instrumento pega os defeitos de novo; fila 3 vira saldo
+- 18:03 DESPACHO ESPERA-O-ATESTADO: leitura final, elo 2 do c60 (cd62c0e94f) -> opus
+- 18:03 DESPACHO FOLHA-GESTAO-ETAPA-4: leitura da peça sem a marca (verif_f6) -> Codex | leitura final -> opus
+- 18:06 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_txt2/r.rc (18:05 rc=0) -- parte A inteira (os 4 pontos do texto); a linha dos botões ficou de fora porque o construtor somou entra com sai; pela conta da casa, a peça tem 92 de 150 e 146 de 260
+- 18:06 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: linha dos botões por uma tabela só (construtor_txt3), continuação da mesma volta 2, sem leitura no meio, teto 58 e 114 do que sobra -> Codex
+- 18:06 PUXADA CENTRAL-DE-ACAO-LISTA-F5 -> vaga 1

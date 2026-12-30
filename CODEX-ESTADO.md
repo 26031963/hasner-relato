@@ -1,7 +1,197 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 18:01** · publicado em **30/12/2026 18:00** (UTC-3)
+> Ultima resposta processada: **30/12/2026 18:06** · publicado em **30/12/2026 18:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 18:06 · sessao 6d78af684d63 · FOLHA-GESTAO-ETAPA-4 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 4 | proximo: concluir a prova na pista e subir sem a marca | onde: app/folha/tests/test_smoke_gestao_folha.py:695
+
+**1. Retirada da marca**
+
+- Saiu inteira. A busca pelos rótulos, atributos, variáveis e ouvintes encontrou somente o teste que exige sua ausência. `app/folha/tests/test_gestao_folha.py:353`
+- A Resolver conserva sua releitura, atualização dos contadores e avanço de pessoa. `app/templates/chamados/partials/_js_resolver.html:403,559`
+- Conversa, trava de gravação, troca de plantão, espelho e devolução do foco permanecem. `app/templates/chamados/partials/_js_resolver_gaveta.html:165,230,269,390`, `app/templates/folha/gestao.html:51-62`
+
+**2. Os três arquivos**
+
+- Os hashes atuais correspondem exatamente aos hashes finais de x_2. `app/core/respostas.py:123`, `app/chamados/services/acoes_disputa.py:305`, `app/templates/ponto/partials/_troca_de_plantao.html:12`
+- A resposta voltou a conter `msg` e `tipo`. `app/core/respostas.py:179`
+- A igualdade com `HEAD~1`, relatada em x_4, ficou [nao verificado]. A cópia não contém o histórico Git.
+
+**3. A foto e o caso vivo**
+
+- A Folha conserva as linhas e informa a hora da foto. A gaveta relê o estado atual pela porta original. `app/templates/folha/_gestao_barra.html:6`, `app/templates/chamados/partials/_js_resolver_gaveta.html:57-78`
+- Clicar novamente mostra **0 casos**, “Nenhum caso em aberto neste filtro”, o período e, havendo permissão, o espelho da competência. A mensagem é verdadeira dentro daquele recorte. `app/templates/chamados/partials/_resolver_pessoa.html:19,23,58,224`, `app/chamados/views_resolver.py:593`
+
+**4. Testes** [nao verificado]
+
+- As provas da marca deram lugar à igualdade das linhas, números e foto, inclusive após recusa, decisões e reabertura do bloco. `app/folha/tests/test_smoke_gestao_folha.py:677-704`
+- Saiu também a prova dos dias da resposta de encerramento parcial. O contrato do toast e a prova de encerramento seletivo continuam cobertos. `app/core/tests/test_volta_ao_contexto.py:107`, `app/chamados/tests/test_resolver_mais_portas.py:249-264`
+- Não identifiquei afrouxamento das provas exigidas para a gaveta. `app/chamados/tests/test_resolver_decide.py:1306-1328`
+
+**5. Recortes e permissões**
+
+- Cada pessoa usa o corte da própria empresa. Há provas escritas para cortes 10 e 21, releitura e zero caso. `app/chamados/views_resolver.py:550`, `app/chamados/tests/test_resolver_gaveta.py:179-233`
+- Quem só tem Ficha continua abrindo a Ficha pelo nome. A porta da Resolver conserva o mesmo juiz de acesso. `app/templates/folha/_gestao_lista.html:35-36`, `app/templates/folha/_gestao_colunas.html:17-18`, `app/chamados/views_resolver.py:49-52`
+
+**Fila anterior preservada**
+
+1. Alcance de Regularizar disputa. `app/chamados/services/materializacao.py:2480-2485`
+2. Guarda individual de visibilidade [nao verificado].
+3. Espelho semanal de HE [nao verificado].
+4. Navegador, RED, mutantes, suíte, mistura de versões e teto integral [nao verificado]. [nao verificado]
+
+Nenhum bloqueio novo pelo PRINCÍPIO. `CLAUDE.md:166-172`. Aval de retirada recebido no enunciado, registro do aval na cópia [nao verificado].
+
+## 30/12 18:05 · sessao 567d699d7c0b · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir RED e mutantes da Parte A, redimensionar Parte B | onde: app/chamados/services/resolver_caso.py:59
+
+**Parte A entregue integralmente na cópia. A Parte B excede o teto desta volta.**
+
+### Conta contra a BASE
+
+| | Inserções | Exclusões | Total | Teto |
+|---|---:|---:|---:|---:|
+| Produto | 54 | 14 | **68** | 95 |
+| Testes | 80 | 24 | **104** | 165 | [nao verificado]
+
+A Parte B exige pelo menos mais **46 linhas de produto**.
+
+- 28 chamadas a `_formulario`, sendo nove de linha única e 19 multilinha, exigem no mínimo 37 linhas de diff. `resolver_caso.py:203-542`, `resolver_he.py:79-88`.
+- Campo novo e apresentação nos cinco lugares exigem pelo menos outras nove linhas. `resolver_caso.py:124`, `_resolver_pessoa.html:149-213`.
+
+O total combinado seria de pelo menos **114 linhas**, antes da composição dinâmica dos efeitos. Dimensionamento integral dos testes da Parte B [não verificado]. [nao verificado]
+
+### Parte A
+
+| Decisão | Entrega |
+|---|---|
+| A-1 | Carimbo aplicado sem promessa de batida. `resolver_caso.py:65`. | [nao verificado]
+| A-2 | Alerta de implausibilidade exibido também nos estados bloqueados que permitem confirmar. `resolver_caso.py:196-198`. |
+| A-3 | Tradução do detalhe completo, preservando datas, horas, tipos e comparação entre declarado e gravado. `resolver_caso.py:80-99`. |
+| A-4 | Preservação da causa da paridade, data divergente, rótulo histórico, retratação e orientação de reabertura. `resolver_caso.py:90-115`. |
+| A-5 | Assunto e título distintos nos testes. Classificação real de implausibilidade e detalhes completos dos emissores. `test_resolver_texto_em_portugues.py:14,76,94,115`. | [nao verificado]
+
+### Estados e apresentação
+
+| Estado | Detalhe do emissor | Frase ou informação apresentada |
+|---|---|---|
+| `aplicada` | Carimbo de materialização. `materializacao.py:1009` | Resposta já aplicada. Confira as batidas do dia. | [nao verificado]
+| `aplicavel` | `validar vai registrar batida S 07:00 no espelho` | Confirmar registra a batida de saída às 07:00 no espelho. `materializacao.py:1091` |
+| `aplicavel`, par | `E 21/12 13:00 e S 21/12 12:00` | Confirmar registra as duas batidas do intervalo: entrada em 21/12 às 13:00 e saída em 21/12 às 12:00. `materializacao.py:1077` |
+| `ja_satisfeita` | `batida E 21/12 07:00 ja registrada` | A batida de entrada em 21/12 às 07:00 já está registrada — confirmar apenas encerra a pendência; o espelho não muda. `materializacao.py:1047` |
+| `bloqueada_data` | Slot ISO `2026-12-21T13:45:00-03:00` | Data divergente, horário 21/12/2026 às 13:45 e orientação de conferir a data. `materializacao.py:684` |
+| `bloqueada_paridade` | Detalhe do impedimento do par | Preserva a metade implausível, datas divergentes, ordem do intervalo ou batida vizinha do mesmo tipo. `materializacao.py:233-264,1080` |
+| `bloqueada_competencia` | Competência fechada e batida | Preserva a competência, o horário e «reabra antes de ajustar». `ponto/janelas.py:115` |
+| `bloqueada_competencia_entregue` | Folha entregue | A folha já foi entregue. A resposta fica guardada para o DP. `materializacao.py:915` |
+| `bloqueada_sem_dia_do_fato` | Falta do dia do fato | Falta a data do dia. Nada será gravado. `materializacao.py:903` |
+| `invalida`, retratação | `Batida S 21/12 07:00 retratada` | A batida de saída em 21/12 às 07:00 foi recusada. O marco segue sem batida. `materializacao.py:1105` |
+| `invalida`, relógio | `default do relogio` | Frase literal do aval, com orientação de conferir a escala e usar Outro horário. `resolver_caso.py:61-63` |
+| `espera_declarado_x_gravado` | Gravaria S 13:00; declarou S 12:00 | Horários divergentes: seria gravada a saída às 13:00, a pessoa declarou saída às 12:00 — aguarde a correção. `materializacao.py:830-843` |
+| `recusada_paridade` | Encerramento sem batida | Pendência encerrada sem nova batida. Se discordar, corrija a batida vizinha. `materializacao.py:974` |
+| `recusada_fato_ocupado` | Marcação oposta existente | Pendência encerrada e orientação de conferir a batida existente. `materializacao.py:977` |
+| `encerrada_desligamento` | Encerramento por desligamento | Pergunta encerrada por desligamento. `materializacao.py:994` |
+| `indisponivel` | Testemunha indisponível | Não foi possível conferir o registro. Tente novamente. `fio.py:473-483` |
+
+A composição das frases está em `resolver_caso.py:59-117`.
+
+### Parte B
+
+| Decisão | Situação |
+|---|---|
+| E-1 | Pendente. `resolver_caso.py:124`. |
+| E-2 | Pendente. `_resolver_pessoa.html:149-213`. |
+| E-3 | Frases do dossiê, conferência individual das portas pendente. |
+| E-4 | Pendente. Estado disponível em `resolver_caso.py:189`. |
+| E-5 | Pendente. `resolver_caso.py:196-198`. |
+| E-6 | Pendente. `resolver_caso.py:285-286`. |
+| E-7 | Pendente. `resolver_caso.py:274-280`. |
+| E-8 | Pendente. `_resolver_pessoa.html:163-213`. |
+| E-9 | Entregue com A-2. `resolver_caso.py:197-198`. |
+| E-10 | Imports no topo. Somente apresentação e testes alterados. Teto de consultas [não verificado]. | [nao verificado]
+
+### Botões e efeitos previstos para a Parte B
+
+Tabela do anexo x_3, com as referências das portas fornecidas. Conferência independente e implementação [não verificado]. O símbolo † marca frases já ajustadas pelo dossiê em relação ao texto inicial do aval.
+
+| Botão | Frase proposta | Gravação descrita no dossiê |
+|---|---|---|
+| Autorizar | Passa a contar como hora extra na folha. | Decisão HE autorizada. `ponto/portas/he.py:46-111` |
+| Dar ciência, um ou vários dias | Não conta como hora extra. As batidas ficam como estão. | Decisão HE negativa. `resolver_he.py:114-145` |
+| Confirmar hora † | Grava a entrada às 08:00 no espelho. | Batida conforme estado. `materializacao.py:1091` |
+| Confirmar batida existente † | Apenas encerra a pendência. | Reaproveitamento da batida. `materializacao.py:1047` |
+| Confirmar par † | Grava as duas horas do intervalo. | Materialização do par. `materializacao.py:1077` |
+| Confirmar data e hora | Grava a primeira entrada confirmada. A fase ainda precisa ser declarada no vínculo. | Âncora. `materializacao.py:1864-1935` |
+| Confirmar escolha | Valida a escolha e encerra a pendência, sem nova batida. | Validação. `materializacao.py:1937-1956` |
+| Confirmar falta ou folga | Registra a ausência para decisão do DP. Ou declara o dia como folga, conforme a resposta. | Ausência ou folga. `validacao.py:515-650` |
+| Confirmar posto ou escala | Confirma a resposta apresentada. Essa escolha não cria batida. | Validação. `materializacao.py:2257-2279` |
+| Outro horário † | Tenta registrar a hora que você escrever. Se aceita, a resposta da pessoa fica guardada. | Correção e validação. `acoes_disputa.py:423-546` |
+| Não aceitar | Nada muda no espelho. A pergunta volta para a pessoa com o seu texto. | Recusa e reabertura. `validacao.py:1084-1131` |
+| Aceitar batida GPS | As batidas continuam valendo e o chamado se encerra. | Fechamento. `acoes_chamado.py:223-288` |
+| Com advertência | As batidas continuam valendo, o chamado se encerra e fica uma advertência no histórico da pessoa. | Fechamento e advertência. `acoes_chamado.py:223-288` |
+| Recusar batida GPS † | A batida escolhida sai da conta. Se faltar marcação, o dia volta a ser cobrado. | Retratação. `acoes_chamado.py:312-364` |
+| Aprovar batida | Registra a batida da tentativa no espelho e encerra o chamado. | Registro da tentativa. `acoes_chamado.py:57-135` |
+| Aprovar ausência | Aprova a ausência e aplica o abono ou desconto previsto para o tipo. | Aprovação. `ponto/views.py:2797-2875` |
+| Rejeitar ausência | Rejeita a ausência. Ela deixa de produzir o efeito na folha. | Rejeição. `ponto/views.py:2905-2952` |
+| Aceitar folga | Grava a folga fixa na escala de todos que usam esse cadastro. | Folga fixa. `limbo_folgas.py:80-157` |
+| Confirmar cadastro errado | Suspende a cobrança de furos deste vínculo até corrigir o cadastro. | Suspensão. `escala/regua_defesa.py:648-677` |
+| Realocar | Vincula a pessoa à escala indicada a partir de hoje. | Vínculo. `escala/regua_defesa.py:283-335` |
+| Aplicar proposta | Corrige a escala desde a data proposta e retira cobranças que perderem o motivo. | Aplicação da proposta. `escala/services/propositor.py:730-786` |
+| Recusar proposta | Guarda a recusa da proposta com seu motivo. | Decisão recusada. `escala/services/propositor.py:705-719` |
+| Responder | Responder e encerrar envia sua mensagem e encerra o chamado. Só responder envia sua mensagem e mantém o chamado aberto. | Mensagem e eventual fechamento. `fio.py:1215-1310` |
+| Cobrar | Envia uma cobrança ao colaborador e registra o envio. | Envio e trilha. `views_cobrar.py:67-150` |
+| Validar todas | Valida as respostas apresentadas e grava as marcações que puderem entrar no espelho. | Lote. `views_resolver.py:359-384` |
+| Mais — Reenviar questionário | As respostas voltarão para correção. Ou as perguntas sem resposta serão cobradas de novo. | Reabertura ou cobrança. `chamados/views.py:1551-1668` |
+| Mais — Conferir data | Confirma a data do fato e libera a pergunta para decidir. | Conferência. `validacao.py:1133-1202` |
+| Mais — Encerrar perguntas | Encerra as perguntas escolhidas sem gravar batidas. | Encerramento. `views_disputa_admin.py:51-98` |
+| Mais — Regularizar batidas | Abre a tela de regularização das batidas. | Navegação. `resolver_caso.py:440` |
+| Mais — Perguntar | Envia as perguntas dos atendimentos mostrados ao colaborador. | Disputa e perguntas. `fio.py:993-1011` |
+| Mais — Reabrir pela TI | Reabre o atendimento e pede nova confirmação ao colaborador. | Reabertura. `acoes_disputa.py:314-412` |
+| Mais — Regularizar disputa | Grava as respostas prontas que puderem entrar no espelho e encerra o atendimento se ficar resolvido. | Materialização. `fio.py:1151-1214` |
+| Mais — Aplicar hora | Registra a hora declarada na conversa no espelho, se puder ser gravada. | Validação e registro. `declaracao_texto.py:686-768` |
+
+### Doze defeitos a plantar
+
+**Parte A — testes escritos no diff** [nao verificado]
+
+| Mutante | Teste que deve detectá-lo | [nao verificado]
+|---|---|
+| Restaurar a promessa de registro para `aplicada`. | `test_carimbo_nao_prova_batida:67` | [nao verificado]
+| Restaurar a restrição do alerta a `aplicavel`. | `test_alerta_quando_a_guarda_permite_confirmar:76` |
+| Restaurar a extração isolada de horas, descartando datas. | `test_horarios_dos_emissores:94` |
+| Substituir os motivos completos por uma frase genérica de paridade. | `test_motivos_do_emissor_e_rotulo_historico:115` |
+
+Arquivo `app/chamados/tests/test_resolver_texto_em_portugues.py`. Mordida dos mutantes [não verificado].
+
+**Parte B — testes previstos, ainda pendentes** [nao verificado]
+
+| Mutante | Teste previsto | [nao verificado]
+|---|---|
+| Trocar os efeitos de Autorizar e Dar ciência. | `test_he` |
+| Omitir o efeito da ciência em vários dias. | `test_he` |
+| Prometer nova batida quando já existe uma. | `test_confirmar_hora` |
+| Omitir uma das duas horas do par. | `test_confirmar_par` |
+| Trocar os efeitos de Outro horário e Não aceitar. | `test_corrigir_e_recusar_resposta` |
+| Omitir advertência no aceite GPS. | `test_gps` |
+| Omitir efeitos de ausência, proposta, Responder ou Mais. | `test_todos_os_atos_tem_efeito` |
+| Tornar obrigatório `efeito` na renderização do processo antigo. | `test_ato_antigo_sem_efeito` |
+
+Arquivo previsto `app/chamados/tests/test_resolver_efeito_do_botao.py` [não verificado].
+
+### Entrega
+
+Arquivos modificados:
+
+- [resolver_caso.py](chamados/services/resolver_caso.py:59)
+- [test_resolver_texto_em_portugues.py](chamados/tests/test_resolver_texto_em_portugues.py:67)
+
+Testes escritos antes da cura. AST e `git diff --check` conferidos nos dois arquivos. RED executado, mutantes, suíte, navegador e produção [não verificado]. Diff entregue sem commit. [nao verificado]
+
+**LEI-AKITA:** origem=resolver_caso.py:59, testemunha=estado_aplicacao_no_fio, RED=test_resolver_texto_em_portugues.py:67, quem-mais-le=gaveta pela Folha (`templates/folha/_gestao_lista.html:35`), juizes novos=0, padrao=Single Source of Truth.
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 18:01 · sessao 28e78f534ef9 · ESPERA-O-ATESTADO · verificador · origem=Code
 
@@ -968,76 +1158,4 @@ Contagem conferida no diff contra a BASE. Sintaxe dos quatro arquivos conferida 
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 17:22 · sessao b9469ddd3887 · - · - · origem=Ronald (tmux)
-
-Dos 27 selos FABRICA examinados, 18 são elegíveis, com economia máxima de **541 segundos (9 min 1 s)**. Oito não têm medida. A classificação, as dependências transitivas e as contas por comboio foram encaminhadas ao agente principal.
-
-Os casos `codex_sonda` e `hook_esperando_com_prova` ficaram de fora por conservadorismo, respectivamente por prova real opcional e dependência de processos vivos (`bin/tests/test_codex_sonda.sh:312`, `bin/tests/test_hook_esperando_com_prova.sh:160,228`). Nenhum arquivo foi alterado.
-
-## 30/12 17:22 · sessao a88880165167 · HAIKU-OPERADOR-FAZ · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 3 | proximo: reforçar os testes | onde: app/core/tests/test_haiku_cirurgico.py:109
-
-O diff atende ao pedido de produto pela leitura estática. Encontrei três lacunas na cobertura dos testes. A execução permanece [nao verificado]. [nao verificado]
-
-## 1. Caso de origem
-
-- **Já desligado na prévia:** recebe `intake_recusado` com a frase pedida, antes de guardar proposta ou lançar ausência. `app/ponto/services/checar_ausencia.py:24` (diff), `app/core/views_ia.py:963`.
-- **Desligado entre a prévia e o sim:** a porta consulta novamente o banco pelo PK, levanta `AusenciaInvalida` antes da escrita e a resposta é traduzida corretamente. `app/ponto/services/checar_ausencia.py:51` (diff), `app/core/views_ia.py:1020`.
-- Um `sim` solto após a prévia recusada pode seguir para o modelo, pois nenhuma proposta foi armada. A resposta desse turno está [nao verificado]. `app/core/views_ia.py:894`, `app/core/views_ia.py:934`.
-
-## 2. Tela Lançar ausência
-
-**Preservada.** A função compartilhada reproduz exatamente o filtro anterior e a ordenação por nome. O POST continua buscando o PK dentro da mesma lista, com a mesma frase de recusa. `app/ponto/services/checar_ausencia.py:14` (diff), `app/ponto/views.py:2525`, `app/ponto/views.py:2563`.
-
-## 3. Situações do cadastro
-
-| Situação | Tela | Chat depois do diff |
-|---|---|---|
-| `ativo` | Aceita | Aceita |
-| `afastado` | Aceita | Aceita |
-| `ferias` | Recusa | Passa a recusar |
-| `desligado` | Recusa | Passa a recusar |
-
-São as quatro situações declaradas no modelo. A restrição adicional sobre quem está em férias corresponde à lista aprovada no pedido. `app/colaboradores/models.py:297`, `app/ponto/views.py:2525`, `app/ponto/services/checar_ausencia.py:14` (diff).
-
-## 4. Outros consumidores
-
-- `views_ia.py` chama diretamente as duas funções. `app/core/views_ia.py:959`, `app/core/views_ia.py:1012`.
-- `intake.py` declara os dois caminhos e os resolve dinamicamente. As assinaturas permanecem compatíveis. `app/core/intake.py:108`, `app/core/intake.py:481`.
-- O teste de absolvição do range usa colaborador **ativo**, portanto a guarda nova permite que ele continue chegando ao juiz de sobreposição. `app/ponto/tests/test_bo_atestado_range_absolve_tudo.py:63`, `app/ponto/tests/test_bo_atestado_range_absolve_tudo.py:139`.
-
-Nenhuma regressão nesses consumidores foi identificada pela leitura. A execução está [nao verificado].
-
-## 5. Escopo
-
-| Decisão | Veredito | Evidência |
-|---|---|---|
-| A-1 | Cumprida | `app/ponto/services/checar_ausencia.py:14` (diff) |
-| A-2 | Cumprida | `app/ponto/services/checar_ausencia.py:24` e `:51` (diff) |
-| A-3 | Cumprida | `app/ponto/services/checar_ausencia.py:25` e `:52` (diff) |
-| A-4 | Cumprida | Import no topo, módulo sem importações de nível superior que criem círculo. `app/ponto/views.py:10` (diff), `app/ponto/services/checar_ausencia.py:1` |
-| A-5 | Cumprida | Três arquivos alterados no diff fornecido. `x_1_o_diff.diff:1` |
-
-Contagem das linhas acrescentadas no diff fornecido:
-
-- Produto — 8 no serviço e 2 na view. **10/10**.
-- Teste — 1 no golden e 14 nos novos testes. **15/15**. [nao verificado]
-
-`criar_ausencia` permanece intacta no diff. `app/ponto/services/ausencia.py:391`, `x_1_o_diff.diff:1`.
-
-## 6. Achados para a fila
-
-**1. O RED da prévia é insuficiente.** Só verifica `intake_recusado`. Passaria com mensagem errada ou escrita indevida seguida de recusa. Faltam as verificações da frase e da inexistência da ausência. `app/core/tests/test_haiku_cirurgico.py:109` (diff).
-
-**2. Falta testar quem está em férias e a equivalência da lista.** Uma cura que excluísse somente desligados poderia passar nos três testes, apesar de admitir quem está em férias. `app/core/tests/test_haiku_cirurgico.py:94` (diff), `app/colaboradores/models.py:297`.
-
-**3. Falta um selo da localização da guarda.** Uma cura que colocasse a recusa dentro de `criar_ausencia`, acompanhada da recusa na prévia, poderia passar nos três testes e violar o escopo autorizado. `app/core/tests/test_haiku_cirurgico.py:94` (diff), `app/ponto/services/ausencia.py:391`.
-
-O RED do desligamento antes do sim é o mais forte dos três. Força uma instância antiga, ainda ativa em memória, e exige a frase correta e ausência de gravação. Ele detecta tanto a retirada da guarda da escrita quanto o uso indevido da situação em memória. `app/core/tests/test_haiku_cirurgico.py:113` (diff).
-
-**Veredito:** produto aprovado por leitura estática, com três lacunas de teste. Resultados RED/verde executados e dados de produção [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_8897 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8899 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
