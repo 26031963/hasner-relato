@@ -1,4 +1,4 @@
-AVISO: CLEAR devido desde 02:59
+AVISO: CLEAR devido desde 03:12
 AVISO AO RONALD (01:02 30/12): o arquivo por mês da folha está desenhado e espera a sua palavra; nada foi construído. Recomendo construir, com teto de 400 linhas de produto e 500 de teste, em duas partes: o servidor (260 e 320) e a gaveta com o Ver (140 e 180). Arquivar até 11/2026 tira da fila 3.165 dos 7.568 chamados vivos: 4 em 07/2026, 164 em 08/2026, 646 em 09/2026, 923 em 10/2026 e 1.428 em 11/2026. Desses, 48 têm mensagem que ninguém leu e 25 têm resposta sem decisão. Os 323 sem dia ficam de fora. Os 166 que sobraram: 164 nasceram na manhã de 22/10, por um defeito já consertado em 23/10 (app/chamados/reconciliador.py:1025); o comando que os encerra já existe e só roda com a sua palavra. Mês trancado e arquivado: devolver o mês tira só o arquivo, a tranca fica. Pessoa que mudou de empresa conta na empresa de hoje. Contrato: logs/CENTRAL-DE-ACAO-LISTA-F5/arquivo_mes/contrato/r.md e conferencia/r.md
 PAREI: ! UI-RESCISAO-V2 B3 | espera Ronald -- (01:36 30/12) a leitura final reprovou a Rescisão de 20:39 (a página aberta na véspera desligava com a data velha); você deu mais uma volta às 23:38, ela foi feita, e a leitura final nova APROVOU as duas partes (final/laudo_c53_nomes.md e laudo_c53_rescisao.md). A trava do pouso não abre sozinha porque a reprovação é da sessão anterior e a peça sobe em dois passos. Falta só o seu rearme; ela é a primeira de um comboio de sete (Rescisão, botões da Resolver, Folha e o lote da Central), que sobe assim que você rearmar e a bateria fechar
 PAREI: ! FOLHA-GESTAO-ETAPA-4 B3 | espera Ronald -- (01:43 30/12) a leitura final reprovou a tela Folha às 23:51 (o mesmo TXT com duas horas); você deu mais uma volta às 23:57, ela foi feita, e a leitura final nova APROVOU (final/laudo_c54_folha.md). A trava do pouso não abre sozinha porque a reprovação é da sessão anterior. Falta só o seu rearme; ela é a sexta das sete partes do mesmo comboio da Rescisão
@@ -20084,6 +20084,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 03:15:59 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:50678fd508 (1144 car., na trilha privada)
+
 **30/12 02:58:52 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8d96766f7f (413 car., na trilha privada)
 
 **30/12 02:11:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:dd01892bf7 (5184 car., na trilha privada)
@@ -29733,3 +29735,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:05 colhido HAIKU-OPERADOR-FAZ r_h1b/r.rc (03:05 rc=9): parada por mim; chat1 deu 21 quedas, 19 de testes que contavam as chamadas à IA e duas mudanças que não deviam existir na conversa comum (prazo e um campo a mais), curadas em 335e480b1; refeita em r_h1c
 - 03:10 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 r_p3a/r.rc (03:10 rc=1): rodada do commit velho; casa verde (177); as quedas de tela1, tela2 e histórico já têm causa e conserto em 4c9e3f52f, e a prova que vale é a r_p3e
 - 03:10 colhido PWA-FILA-OFFLINE-400 construtor_3/r.rc (03:04 rc=0): fatia 3 escrita, produto 115 de 140 e teste 170 de 200; diff em leitura da sessão antes de juntar; o diagnóstico r_b5d mostrou o banco local preso ao abrir (bancos=[], abre=PRESO, banco novo abre)
+- 03:12 DESPACHO PWA-FILA-OFFLINE-400: fatia 3 junta na cópia da obra, prova r_b6 na pista; ensaio r_b5e repete a entrada rápida para medir o banco preso; volta 1 da fatia 1 ganhou quatro pontos curtos (V-5 a V-8), teto 60/75, e larga depois da bateria do c52e
+- 03:17 colhido ESCOPO-POR-BASE r_ct3b/r.rc (03:16 rc=0): a2 pego por test_r5_admin_permite_dona_salvar_o_proprio_nome; a1 também pego na r_ct3; faltam a3 e a suíte inteira volta_c55c para a leitura final
