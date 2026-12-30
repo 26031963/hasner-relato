@@ -1,7 +1,139 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 21:23** · publicado em **29/12/2026 21:23** (UTC-3)
+> Ultima resposta processada: **29/12/2026 21:26** · publicado em **29/12/2026 21:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 21:26 · sessao 1d6f22ac4c88 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
+
+RESUMO: a limpeza depende da nova porta, dos botões pendentes e de uma saída para GPS sem localização | linhas 52 | pousos 3 | perguntas 4 | proximo: conferencia | onde: app/docs/BACKLOG.md:3074
+
+## 1. Tabela da limpeza
+
+**Referências abreviadas** — arquivos em `app/templates/chamados/`, salvo indicação.
+
+- **C** = painel_gestao.html · **L** = partials/_lista_chamados.html · **M** = partials/modal_fio.html.
+- **D** = detalhe_local.html · **F** = fio_colaborador.html · **P** = partials/_pergunta_card.html.
+- **R** = `app/chamados/services/resolver_caso.py` · **H** = `app/chamados/services/resolver_he.py` · **T** = resolver.html.
+- **Mapa** = CENTRAL-DE-ACAO-MAPA-DA-TROCA, `app/docs/CORTES.md:2111–2118`. **Tarde** = TARDE-TRES-ITENS, `app/docs/CORTES.md:2291`. **Nada falta** = RESOLVER-NADA-FALTA, `app/docs/CORTES.md:2983–2985`.
+- **Caso** = Resolver na pessoa, chamado e dia. A gaveta já aceita esses elementos (`app/chamados/views_resolver.py:411–433`).
+
+**Condição geral:** todos os cortes esperam a validação dos botões pelo dono e a abertura da Resolver para quem abre a Central. A porta atual ainda exige `ver_saude_sistema` (`app/colaboradores/mixins.py:368`, aval x_1, itens 1–4). Cumprida na tabela significa que o substituto existe na cópia. Sua validação em produção está [nao verificado].
+
+| O que sai | Onde está hoje | Equivalente na Resolver | Condição do corte | Cumprimento | Destino |
+|---|---|---|---|---|---|
+| 1. Inconsistências por posto (link) | C:17 | Filtro Posto, T:50 | Mapa 4, filtro disponível | cumprida | Resolver, Batida por posto |
+| 2. Página Inconsistências por posto | app/templates/colaboradores/painel_inconsistencias_posto.html:5 | Filtro Posto, T:50 | Mapa 4, cobertura dos casos | nao da para saber pela copia | Resolver, Batida por posto |
+| 3. Validar em lote (botão) | C:17 | nenhum | Mapa 2 | nao cumprida | depende dos botoes que ainda vao subir |
+| 4. Página de prévia do lote | partials/_lote_preview.html:21 | nenhum | Mapa 2 | nao cumprida | depende dos botoes que ainda vao subir |
+| 5. Validar estas respostas | partials/_lote_preview.html:27 | nenhum | Mapa 2 | nao cumprida | depende dos botoes que ainda vao subir |
+| 6. Validar pelo ✓ da lista | L:83 | Confirmar, R:111, uma pergunta por vez | Mapa 1–2, lote equivalente | nao cumprida | depende dos botoes que ainda vao subir |
+| 7. Cobrar pelo sino da lista | L:85 | Cobrar, R:362 | Mapa 1 | cumprida | Caso, lado Cobrar |
+| 8. Cobrar resposta no fio | M:394 | Cobrar, R:362 | Mapa 1 | cumprida | Caso, lado Cobrar |
+| 9. Cobrar TODOS | C:104 | nenhum | Mapa 1, Nada falta 3, filtros e prévia | nao cumprida | depende dos botoes que ainda vao subir |
+| 10. Pílula HE | C:120 | Motivo HE, H:79 | Mapa 4 | cumprida | Resolver, HE |
+| 11. Link alternativo Gestão de HE | C:125 | Motivo HE, H:79 | Mapa 4 | cumprida | Resolver, HE |
+| 12. Gaveta HE por competência e empresa | app/chamados/views.py:885 | Calendário HE, H:73 | Mapa 4 | cumprida | Resolver, HE |
+| 13. Abrir Gestão de HE da gaveta | partials/_he_da_central.html:19 | Autorizar/Dar ciência, H:79–86 | Mapa 1 e 4 | cumprida | Resolver, HE |
+| 14. Botão Raio-X | C:254 | Lista e filtros, T:35–98 | Mapa 4, Tarde 4, aceite e Equipe | nao cumprida | Pílula Resolver |
+| 15. Página/gaveta Raio-X | app/chamados/urls.py:28, partials/_raiox_lente.html:11 | Lista Resolver, T:74, sem substituto pronto para o placar | Tarde 4, aceite nas pílulas e placar em Equipe | nao cumprida | Resolver e Equipe |
+| 16. Clique nas pessoas do Raio-X | partials/_raiox_lente.html:47 | Abrir pessoa, T:87 | Mapa 4 e 7 | cumprida | Caso |
+| 17. Filtro de empresa do Raio-X | partials/_raiox_lente.html:5 | Empresa, T:42 | Mapa 4, Tarde 4 | cumprida | Resolver com empresa |
+| 18. Validar resposta | M:327, P:115 | Confirmar, R:111–119 | Mapa 1 | cumprida | Caso |
+| 19. Validar assim mesmo | M:312, P:91 | Confirmar assim mesmo, R:115 | Mapa 1 | cumprida | Caso |
+| 20. Rejeitar resposta | M:343, P:137 | Não aceitar, R:125 | Mapa 1 | cumprida | Caso |
+| 21. Corrigir resposta | M:357 | Outro horário, R:122 | Mapa 1 | cumprida | Caso |
+| 22. Conferir data | M:182 | nenhum | Mapa 3 | nao cumprida | depende dos botoes que ainda vao subir |
+| 23. Aplicar hora escrita na conversa | M:146 | nenhum | Mapa 3 | nao cumprida | depende dos botoes que ainda vao subir |
+| 24. Reabrir questionário | M:419, D:331 | nenhum | Mapa 3 | nao cumprida | depende dos botoes que ainda vao subir |
+| 25. Reabertura administrativa | M:436–461 | nenhum | Mapa 3 | nao cumprida | depende dos botoes que ainda vao subir |
+| 26. Perguntar ao colaborador | M:677 | nenhum | Mapa 3 | nao cumprida | depende dos botoes que ainda vao subir |
+| 27. Regularizar disputa | M:404, D:306 | nenhum | Mapa 4, preservar materialização de validadas sem gravação | nao cumprida | depende dos botoes que ainda vao subir |
+| 28. Link Disputas | F:13 | nenhum | Mapa 3, encerrar disputa pela TI | nao cumprida | depende dos botoes que ainda vao subir |
+| 29. Página Disputas | disputa_admin.html:13 | nenhum | Mapa 3, seleção de perguntas e motivo | nao cumprida | depende dos botoes que ainda vao subir |
+| 30. Encerrar perguntas marcadas | disputa_admin.html:35 | nenhum | Mapa 3 | nao cumprida | depende dos botoes que ainda vao subir |
+| 31. Aceitar GPS | M:559, D:266 | Aceitar a batida, R:190 | Mapa 1 | cumprida | Caso, GPS |
+| 32. Aceitar GPS com advertência | M:570, D:267 | Aceitar com advertência, R:191 | Mapa 3 | cumprida | Caso, GPS |
+| 33. Recusar batida GPS | M:582, D:268 | Recusar a batida, R:195 | Mapa 3 | cumprida | Caso, GPS |
+| 34. Aprovar exceção | M:649, D:241 | Aprovar a batida, R:340 | Mapa 3 | cumprida | Caso |
+| 35. Aplicar proposta de escala | M:55 | Aplicar, R:292 | Mapa 3, inclusive proposta que só corrige cadastro (M:48) | nao cumprida | Caso, ressalva na pergunta 3 |
+| 36. Recusar proposta de escala | M:65 | Recusar, R:293 | Mapa 3, mesma ressalva | nao cumprida | Caso, ressalva na pergunta 3 |
+| 37. Aceitar folga | M:601 | Aceitar folga, R:270 | Mapa 3 | cumprida | Caso |
+| 38. Confirmar cadastro errado | M:617 | Confirmar, R:276 | Mapa 3 | cumprida | Caso |
+| 39. Realocar pela régua | M:626 | Realocar, R:280 | Mapa 3 | cumprida | Caso |
+| 40. Troca de plantão | M:94, D:45 | Mesma janela, partials/_resolver_pessoa.html:166 | Mapa 1 | cumprida | Caso, Escala |
+| 41. Abrir registro e validar ausência | D:214 | Aprovar/Rejeitar, R:252–256 | Mapa 1 | cumprida | Caso, Ausência |
+| 42. Mover para / Alterar status | M:713, F:269, D:393 | nenhum para a mudança livre de status | Mapa 4, fechamento pelo ato | cumprida | Caso |
+| 43. Enviar encerrando pedido | M:723, F:279, D:406 | Responder e encerrar, R:200–202 | Mapa 1 e 4 | cumprida | Caso, Pedido |
+| 44. Assumir chamado | F:226 | nenhum | Mapa 4, uso em 30 dias não superior a 2 | cumprida segundo o corte | Ficha de consulta |
+| 45. Liberar chamado | F:218 | nenhum | Mapa 4, mesma medida | cumprida segundo o corte | Ficha de consulta |
+| 46. Pedir confirmação de âncora legada | M:693 | nenhum | Mapa 4, resolver os dois chamados vivos | nao da para saber pela copia | Vincular → Escala (M:688) |
+| 47. Aplicar correção sugerida da pergunta cega | M:198 | nenhum | Mapa 4, botão sem tratador | cumprida segundo o corte | Retirar botão |
+| 48. Apagar pergunta cega | M:205 | nenhum | Mapa 4, botão sem tratador | cumprida segundo o corte | Retirar botão |
+| 49. Link Regularizar batidas | F:19 | nenhum | Mapa 4, medir lotes em 90 dias | nao da para saber pela copia | Mais, se houver uso |
+| 50. Página Regularizar batidas | regularizacao_painel.html:38 | nenhum | Mapa 4, Nada falta 5 | nao da para saber pela copia | Mesma página por Mais se houver uso |
+| 51. Autorizar batida sem localização | D:255–266 | Aceitar a batida, R:190, inacessível pela fila normal | DUAS-RESPOSTAS 1 | nao cumprida | Pergunta 1 |
+| 52. Autorizar sem localização com advertência | D:267 | Aceitar com advertência, R:191, inacessível pela fila normal | DUAS-RESPOSTAS 1 | nao cumprida | Pergunta 1 |
+
+A regularização de disputa materializa respostas já validadas (`app/chamados/services/acoes_disputa.py:183`). O saldo dessas respostas, dos lotes de regularização em 90 dias e das duas âncoras antigas está [nao verificado].
+
+## 2. O que fica
+
+Cara, lista, busca, conversa, Painel Situacional, Nova solicitação, Lista detalhada, Colunas, Equipe, Comunicados e Histórico (C:10–17, 106–109, 131–151, 220–266, 288); responder sem encerrar, anexar espelho, PDF, resgatar arquivados, ficha e detalhe de consulta, aceite de escala e agenda pelo colaborador (M:705, D:133–199, 342–407, L:86, F:6; Mapa 7 e emenda Nada falta).
+
+## 3. Batida sem localização
+
+- Hoje é decidida no detalhe, autorizando com ou sem advertência (D:255–268).
+- A Resolver possui ambos os botões, mas o teste exclui esse tipo da fila GPS (`app/chamados/tests/test_resolver_decide.py:623`, `app/chamados/tests/test_resolver_lista.py:362`).
+- Saídas possíveis: manter excepcionalmente os dois botões no detalhe ou abrir o registro diretamente na Resolver, fora da fila e dos totais (`app/docs/CORTES.md:2284`).
+
+## 4. Quem chega por fora
+
+| Origem atual | Destino após a troca |
+|---|---|
+| Barra do sistema e sino da Central (`app/templates/base.html:171`) | Central |
+| Alertas do painel inicial (`app/templates/core/_d2_alertas.html:13`, `_painel_card.html:45`, `_painel_card.html:70`) | Central para acompanhar, Resolver quando o clique for para decidir |
+| Folha, Validar/Decidir no fio (`app/chamados/services/tarefa_do_dia.py:919`, `:944`) | Caso |
+| Folha, Cobrar/Abrir no fio (`app/folha/retrato_folha.py:1154`, `app/templates/folha/_retrato_o_que_fazer.html:72`) | Caso |
+| Folha, célula por colaborador (`app/folha/views.py:787`) | Resolver na pessoa e dia |
+| Espelho (`app/templates/ponto/espelho.html:251`) | Caso |
+| Calendário (`app/templates/colaboradores/partials/_calendario_grade.html:121`) | Caso |
+| Cadastro x Realidade (`app/escala/services/cadastro_realidade.py:857`, `:893`) | Caso |
+| Assistente e pautas (`app/templates/core/_copiloto.html:555`, `app/pautas/semanal.py:137`) | Resolver para decidir |
+| Assistente, validação direta em lote (`app/templates/core/_copiloto.html:77`, `:200`) | Pergunta 4 |
+| Justificativa (`app/templates/ponto/partials/painel_justificativa.html:86`) | Caso |
+| Painel do turno (`app/templates/chamados/partials/painel_chamado_turno.html:69`, `:92`) | Caso para decidir, conversa para consultar |
+| Fila de benefícios (`app/templates/colaboradores/fila_solicitacoes_beneficio.html:119`) | Conversa na Central, decisão no caso |
+| Diagnóstico da ficha (`app/colaboradores/services/drawer.py:147`) | Caso |
+| Aviso de reabertura (`app/chamados/services/acoes_disputa.py:323`) | Caso |
+| Push de nova solicitação pelo celular (`app/api/views.py:2155`, `:2162`) | Caso para a equipe |
+| Alertas de cobrança (`app/chamados/services/cobranca.py:275`, `:282`) | Resolver, Cobrar |
+| Avisos e Atendimento do colaborador no celular (`app/templates/core/dashboard_colaborador_v2.html:74`, `:80`) | Permanecem nas telas do colaborador |
+| Relatórios, retorno após anexar espelho (`app/relatorios/views.py:1046`, `:1074`) | Detalhe de consulta |
+| Histórico de arquivados (partials/_busca_arquivados.html:44) | Detalhe de consulta |
+| Mesa de atendimento, endereço adicional independente | [nao verificado] |
+
+O Raio-X da Folha permanece e continua usando `placar_aceite` (`app/folha/views_retrato.py:580`). Os endereços externos já enviados precisam continuar funcionando (Mapa 7).
+
+## 5. Em quantos pousos cabe
+
+Estimativa de linhas tocadas, incluindo remoções, com teto proposto [nao verificado].
+
+| Pouso | O que leva | Produto / teste (teto) | Precisa estar no ar antes | [nao verificado]
+|---|---|---|---|
+| 1 | Aceite nas pílulas e Equipe usando o Histórico existente | 180 / 200 (250 / 300) | Chegou e viu, registrado no ar em `app/docs/BACKLOG.md:3087`; Tarde 4 |
+| 2 | Saída para GPS sem localização e propostas sem caso, conforme as respostas abaixo | 120 / 150 (180 / 220) | Nova porta e botões da Resolver, `app/docs/BACKLOG.md:3098` |
+| 3 | Retirar os botões, atalhos e páginas autorizados e trocar os links externos no mesmo pouso | 550 / 300 (750 / 450) | Pousos 1 e 2, medidas pendentes, validação e novo aval, Mapa 7–8 | [nao verificado]
+
+A cobrança de permissões antecede a limpeza pelo aval x_1. A retirada simultânea da Central, fio, detalhe e troca dos links decorre do Mapa 7 (`app/docs/CORTES.md:2117`).
+
+## 6. Perguntas que só o dono responde
+
+1. **Onde decidir a batida sem localização?** DUAS-RESPOSTAS 1 manda preservar a decisão, sem escolher a saída definitiva (`app/docs/CORTES.md:2284`). **A)** Manter os dois botões excepcionalmente no detalhe, custo pequeno. **B)** Abrir diretamente na Resolver, fora da fila, custo médio.
+2. **Quem pode abrir Equipe?** Tarde 4 deixa essa decisão aberta (`app/docs/CORTES.md:2291`). Hoje o Histórico pede `ver_gestao_de_campo`, equivalente a `gerir_usuarios` na cópia (`app/core/views_painel_campo.py:90`, `app/colaboradores/mixins.py:330`). **A)** Quem abre a Central, custo pequeno a médio. **B)** Quem tem direito de Gestão de campo, custo pequeno.
+3. **Onde aplicar ou recusar uma proposta de escala que só corrige cadastro?** Mapa 3 manda levar os atos à Resolver, mas o fio aceita proposta sem pergunta resolvida (M:48) e a Resolver exige um chamado associado (R:282). **A)** Manter essa exceção no fio, custo pequeno. **B)** Oferecer a proposta na Resolver fora da fila, custo médio.
+4. **O botão Validar em lote do assistente também sai?** Mapa 2 e 7 tratam do lote da Central e dos links externos. O assistente já possui comando próprio de validação (`app/templates/core/_copiloto.html:77`, `:200`). **A)** Mantê-lo, custo zero. **B)** Levar o clique para a Resolver, custo pequeno.
+
+Os custos das quatro opções são estimativas [nao verificado]. A identificação independente do hash também está [nao verificado], pois a cópia não possui metadados Git.
 
 ## 29/12 21:23 · sessao b72e592a71fa · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -939,39 +1071,4 @@ Uma pessoa bloqueada na foto da manhã pode já ter sido resolvida quando a gave
 
 Os seis números do aval somam 336. A quantidade de pessoas com zero caso permanece **[nao verificado]**.
 
-## 29/12 20:19 · sessao affa15c7c45a · ESCOPO-POR-BASE · leitura · origem=Code
-
-RESUMO: achado | segura o pouso nao | proximo: seguir com saldo registrado | onde: app/core/media_protegida.py:119
-
-**1. Produção.** A sonda informa 1 cliente ativo, 429 eventos, 422 caminhos antigos distintos e **0 caminhos nomeados por mais de um cliente**. O caso de referência compartilhada não apareceu na contagem. Fonte: sonda fornecida, linha [nao verificado]. O conteúdo histórico dos arquivos permanece [nao verificado].
-
-**2. Antes da fatia.** Segundo o contrato fornecido, qualquer conta ativa da equipe com `ver_saude_sistema` podia abrir esses registros, independentemente da origem. A fatia restringe o acesso, exigindo também a referência na trilha local. `app/core/media_protegida.py:78,119-124`. A versão anterior pelo Git ficou [nao verificado], pois a cópia não contém o repositório Git.
-
-**3. Contrato.** A-4 e R3 já decidiram expressamente pela abertura do registro antigo quando o evento local nomeia o caminho. O bloqueio pede uma garantia adicional de exclusividade dos bytes. Recusar todos os antigos contrariaria R3. `app/core/media_protegida.py:119-122`, `app/core/tests/test_media_protegida.py:234-248`.
-
-**4. PRINCIPIO, item por item.** `CLAUDE.md:166-174`.
-
-- Dinheiro errado: nenhum achado.
-- Competência exportada: nenhum achado.
-- Corrupção ou mistura silenciosa: possibilidade anterior à fatia, sem ocorrência demonstrada. `app/config/settings/base.py:104`, `Caddyfile:15`.
-- Irreversibilidade: nenhuma demonstrada. Os arquivos recusados são preservados. `app/core/tests/test_media_protegida.py:286-294`.
-- Regressão criada pela fatia: nenhuma demonstrada. `app/core/media_protegida.py:119-124`.
-- Bug provado no caminho: nenhuma reprodução apresentada conforme `CLAUDE.md:169`.
-- Entrega obrigatória: R3 está implementado e possui teste. `app/core/tests/test_media_protegida.py:234-248`.
-
-**5. DECIDIDO PELA LEI — opção (a).** Segue como está. Registra `ESCOPO-POR-BASE-ISOLAMENTO-REGISTROS-LEGADOS` na lista, sem nova fatia. A frase que manda é: “Satisfeitos os demais portoes, a obra pousa com a lista do que falta.” `CLAUDE.md:174`.
-
-Sobram 263 linhas de produto e 47 de teste, pelo teto informado. Nenhuma alteração proposta. Contagem independente [nao verificado]. [nao verificado]
-
-**6. Filas de x_1.**
-
-- Fila 1: não bloqueia. Falha eventual de disparo ou auditoria, sem ocorrência demonstrada. `app/core/observ.py:94-110`.
-- Fila 2: não bloqueia. Desempenho ainda não medido. `app/core/models.py:378`.
-- Fila 3: não bloqueia. A recusa da raiz foi decidida em A-6. `app/core/media_protegida.py:73,119-124`.
-- Fila 4: não bloqueia. Custo real e CSP [nao verificado]. `app/templates/core/_quadro_neutro.html:18-28`.
-
-Dois schemas reais: a ausência dessa prova específica não bloqueia pelo contrato R1–R6. O teste atual cobre caminho alheio. `app/core/tests/test_media_protegida.py:250-259`.
-
-Os demais portões obrigatórios continuam exigíveis, inclusive a suíte verde na árvore do pouso. `CLAUDE.md:175-178`. Certificação independente [nao verificado]. [nao verificado]
-
-_8535 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8536 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
