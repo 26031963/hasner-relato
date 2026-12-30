@@ -20145,6 +20145,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 20:32:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9fbf71b95a (1072 car., na trilha privada)
+
 **30/12 20:24:41 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ffcab91e73 (513 car., na trilha privada)
 
 **30/12 20:23:55 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:757f0376ea (811 car., na trilha privada)
@@ -30815,3 +30817,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 20:25 colhido CENTRAL-DE-ACAO-LISTA-F5 c59z/pouso/r.rc (20:24 rc=0) -- c59 NO AR às 20:24: duas linhas a menos no alto da Resolver, aviso da escala na gaveta, ausência pelo chat só para quem está ativo ou afastado, e os botões do chat valendo para uma proposta só
 - 20:25 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_txt8/r.rc (20:24 rc=0) -- bloqueia 2, os dois respondidos: a frase da resposta 07:00 é o texto literal do Ronald (RESOLVER-MOSTRA-A-CAUSA item 4 e RESOLVER-TEXTO-A, que manda subir); e o processo com programa antigo é coberto pela trava do pouso, que não abre merge com processo frio (views_resolver.py:26 já carrega o resolver_lavrado na partida)
 - 20:25 DECIDIDO PELA LEI escopo literal do aval (LEI-AKITA 9): o texto da Resolver sobe no comboio depois do c60, com a troca da linha do relógio | contestavel
+- 20:32 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_gpsg4/r.rc (20:25 rc=0) -- gaveta do GPS, última volta: 163 de 165 e 220 de 220, d334d4ad6 (refs/rescaldo/gpsg-4-1); ruff, atomicidade e import tardio limpos; prova com oito defeitos nas pistas (r_gps7) e leitura única armada (verif_gpsg4)
