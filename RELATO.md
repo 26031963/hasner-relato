@@ -29716,3 +29716,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:37 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 r_p3c/r.rc (02:37 rc=0): 199 testes verdes com o teste do acesso bloqueado acertado; os defeitos saem quando a r_p3a fechar
 - 02:37 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 r_p2a/r.rc (02:37 rc=1): passada 2 superada; as 35 quedas são da gaveta antiga, que a passada 3 mudou; quem vale é a r_p3a
 - 02:43 PUXADA PWA-FILA-OFFLINE-400 -> vaga 1: fatia 3 (desfecho de cada batida e câmera), sobre a fatia 2 gravada em ed9aa8355; DECIDIDO no pedido, contestável: batida com mais de 48 horas na fila não se envia, fica à vista com o pedido de procurar o DP, porque o servidor gravaria a hora da chegada
+- 02:46 colhido PWA-FILA-OFFLINE-400 r_b4c/r.rc (02:46 rc=0): código certo verde e os defeitos b08, b12 e b13 pegos no teste certo, com o encontro dos dois envios forçado; a fatia 1 vai ao verificador Codex
+- 02:50 colhido CENTRAL-DE-ACAO-LISTA-F5 foto_f3/r.rc (02:40 rc=0): 12 fotos nas quatro larguras; em Arquivados no celular a data e o botão Devolver quebravam em duas linhas, curado
+- 02:50 colhido CENTRAL-DE-ACAO-LISTA-F5 r_f3bd/r.rc (02:47 rc=1): o teste clicava com a gaveta ainda deslizando, e o clique caía fora do botão; a tela está certa. Os outros dois testes já passam. Prova nova r_f3bn com 3 grupos no código certo e 18 defeitos
+- 02:50 colhido ESCOPO-POR-BASE volta_c55b/r.rc (02:47 rc=1): suíte inteira das contas com 2 falhas em 23.520, as duas da peça A: senha embaralhada fora do lugar único (core/signals.py) e o admin consultando a conta de equipe. Conserto em d154e13fe, prova curta r_ct3 e suíte inteira de novo em seguida
+- 02:50 colhido ESCOPO-POR-BASE c55/pouso/r.rc (02:47 rc=2): o comboio das contas parou sozinho por causa das 2 falhas, nada subiu; nasce de novo com um terceiro elo
+- 02:50 colhido ESCOPO-POR-BASE c55/host/r.rc (02:47 rc=2): a bateria não largou, pelo mesmo motivo
