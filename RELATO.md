@@ -30187,3 +30187,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 09:55 colhido CENTRAL-DE-ACAO-LISTA-F5 laco_nomes_l111/r.rc (09:53 rc=0): os nomes não podem subir antes de quem os chama (L-111) e declarar no selo seria instrumento junto com produto (RAIAS item 5); DECIDIDO PELA LEI L-111: um elo só, com os imports no topo | contestável
 - 09:55 colhido O280 dinheiro_sombra/diag2/r.rc (09:53 rc=0): empresas 1 e 4 em 01/2027 iguais; tempo da batida 688, 667, 709 e 670 ms e do recálculo 1172, 1119, 1227 e 1113 ms, nas quatro medidas da empresa 1
 - 09:55 colhido HAIKU-OPERADOR-FAZ laco_b1/r.rc (09:53 rc=124): estourou o tempo lendo, sem resposta; volta com pergunta menor (laco_b2)
+- 10:07 c56 refeito num trem só, com oito elos: Rescisão; botões da Resolver, com os nomes e os imports no topo; Folha; F5; teste; contas em três. A árvore de cima é a mesma de antes mais 58 linhas de import (caea20f03, topo b9ee8ceaa). O selo do import tardio não vê módulo com `__getattr__`; medido à parte, dois imports da mesma classe entraram na cura
+- 10:07 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: volta_c56u2 -> pista; leituras finais dos elos 1, 2 e 4 -> opus verificador; construtor_arq4 -> Codex construtor
+- 10:07 DESPACHO HAIKU-OPERADOR-FAZ: construtor_b2 -> Codex construtor
+- 10:07 PUXADA CENTRAL-DE-ACAO-LISTA-F5 -> vaga 1
+- 10:07 PUXADA HAIKU-OPERADOR-FAZ -> vaga 2
