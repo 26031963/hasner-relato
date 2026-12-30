@@ -30045,3 +30045,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:28 colhido BATIDA-SEM-REDE-A-3012-0822 r.rc (08:26 rc=0): verde, sem divergência; construtor do defeito 1 no Codex (construtor_a1, vaga 2, 08:27)
 - 08:28 colhido ENSAIO-CONSTROI-3012-0822 r.rc (08:26 rc=0): verde, sem divergência; aval lavrado no CORTES.json e no LEIS.md; dossiê no Codex (dossie_v3)
 - 08:28 colhido O280 verif_f2v3/r.rc (08:24 rc=0): seguram 4; a sobra em zero não está provada
+- 08:34 DESPACHO O280: laço por classe e recontagem independente da sobra (laco_f2v3) -> Codex; rodar a sonda em produção, só leitura -> sessão
+- 08:34 colhido CRON-NAO-CABE-SOMBRA-155-MIN dossie_v3/r.rc (08:29 rc=0): lista fechada confirmada; o portão sai de dentro do --conferir, sem tocar o deploy.sh. Medido: 19 dos últimos 30 pousos mexem no que os dois leem, então a manhã completa o ensaio do selo em diante, na ordem (37 comandos, 54 min), uma vez por dia; a madrugada cai de 8.825 s para 6.994 s. Construtor pedido (construtor_e1), na frente da fila de vaga
+- 08:34 DECIDIDO PELA LEI LEI-AKITA 9: --sem-sombra e o integrador ficam como estão, porque o aval fala do ensaio exigido hoje e não do desvio com motivo escrito | contestável
+- 08:34 colhido HAIKU-OPERADOR-FAZ prova_100/falhou_montagem/h55_100/r.rc (08:31 rc=5): faltavam duas pastas na cópia nova; relançada 08:33
+- 08:36 colhido CENTRAL-DE-ACAO-LISTA-F5 r_f3v8/r.rc (08:32 rc=1): código certo verde (55 testes) e 3 de 4 defeitos pegos; o quarto, chamado aberto sem autor, ganhou caso no teste; refeita em r_f3v9
+- 08:36 colhido O280 laco_f2v3/r.rc (08:34 rc=0): mesma classe; segura 1, a dúvida espalhada para o dia inteiro; recontagem independente escrita e rodando em produção

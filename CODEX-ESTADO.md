@@ -1,7 +1,588 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 08:29** · publicado em **30/12/2026 08:29** (UTC-3)
+> Ultima resposta processada: **30/12/2026 08:34** · publicado em **30/12/2026 08:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 08:34 · sessao ed77c25f9c65 · O280 · verificador · origem=Code
+
+RESUMO: mesma classe sim | seguram 1 | B7 retém o pronto da fatia | proximo: recontagem independente | onde: app/ponto/turnos.py:1749
+
+## 1. Mesma classe
+
+**Sim.** Os dois laudos encontram defeitos na determinação do dia da jornada e no fechamento dos blocos pelo motor v3.
+
+- Anterior, B5: «Teto medido pela saída provisória». `app/ponto/turnos.py:1339`
+- Atual, B5: «A saída provisória das 02:00:30 faz o juiz aceitar a continuidade». `app/ponto/turnos.py:1339,1575`
+- O gatilho por classe está satisfeito. `CLAUDE.md:229-234`
+
+## 2. B9
+
+**Não segura mais por si.** Segundo a informação posterior fornecida, `cura_par1` passou com 453 testes e n4 foi detectado. A prova r_f2v3c está [nao verificado] na cópia. [nao verificado]
+
+Suíte inteira, desempenho e sombra continuam sendo portões obrigatórios do pouso. `CLAUDE.md:175-178`, `x_1_laudo_desta_volta.md`, seção 5. [nao verificado]
+
+## 3. B5, B7 e B8
+
+### B5 — Defeito anterior
+
+| Passo | Resultado | Referência |
+|---|---|---|
+| D 01:00–22:00 | 1.260 minutos | `app/ponto/turnos.py:1552-1554` |
+| D+1 02:00 E | O juiz considera a saída provisória 02:00:30 | `app/ponto/turnos.py:1339-1343` |
+| Julgamento | Vão de 4h, envelope de 25h00min30s. Continua em D | `app/ponto/turnos.py:398-404` |
+| 02:00:30 S | Saída degenerada, vira órfã | `app/ponto/turnos.py:1548-1551` |
+| 04:00 S | Fecha o segundo bloco | `app/ponto/turnos.py:1552-1554` |
+| Revisão | Ambos já fechados. A condição de revisão é falsa | `app/ponto/turnos.py:1562,1575` |
+
+Resultado **1.380/0**, esperado **1.260/120**, pois o envelope efetivo alcança 27h. `app/ponto/turnos.py:399`
+
+**Destino:** saldo estrutural da O280, sujeito à medição real. A ocorrência em produção está [nao verificado]. Ausente nos dados, pode integrar a lista da mesma obra, fatia k/N, numeração [nao verificado]. `CLAUDE.md:166-174`
+
+### B7 — Defeito desta volta
+
+| Passo | Resultado | Referência |
+|---|---|---|
+| Ata 18:00–06:00 com saída incerta | O juiz conserva a luz, devolve `acesa=None` e `instante_luz=None` | `app/ponto/juiz_batida.py:113-118,337` |
+| Alimentação v3 | A incerteza de uma borda marca todos os minutos civis de D | `app/ponto/turnos.py:1748-1749` |
+| 07:00 E–10:00 S | Par físico de 180 minutos, anterior à entrada da ata | `app/ponto/turnos.py:1552-1554` |
+| Revisão | As duas pontas da manhã pertencem a `disputadas` | `app/ponto/turnos.py:1589` |
+| Publicação | O código retira a saída do bloco da manhã | `app/ponto/turnos.py:1590-1592` |
+
+**Segura o pronto da fatia.** O defeito contraria diretamente a condição de x_4. Os 42 classificados como V1 pela sonda anterior precisam ser examinados novamente, assim como os demais blocos em dúvida. A sobra real permanece [nao verificado]. `x_4_aval_da_volta.txt:1`, `x_6_medida_e_prova.txt:7`, `CLAUDE.md:167-171`
+
+### B8 — Defeito desta volta
+
+| Passo | Resultado | Referência |
+|---|---|---|
+| D 01:00 E | Fica sem saída quando chega outra entrada | `app/ponto/turnos.py:1479-1483` |
+| D 20:00 E | Mesmo dia permite separar | `app/ponto/turnos.py:402` |
+| Início | Passa a ser 20:00 | `app/ponto/turnos.py:1345-1347` |
+| D 21:00 S | Fecha 60 minutos | `app/ponto/turnos.py:1552-1554` |
+| D+1 02:00–04:00 | Vão de 5h e envelope de 8h desde o início adotado. Continua em D | `app/ponto/turnos.py:398-404` |
+
+Uma saída faltante às 19:00 permitiria herdar o início das 01:00 e alcançar 27h, separando o último par. Uma saída às 05:00 permitiria iniciar outra jornada às 20:00. O dia dos últimos 120 minutos permanece incerto pela regra. `app/ponto/turnos.py:398-404`, `app/docs/LEIS.md:119,122`
+
+**Destino:** saldo estrutural da O280, sujeito à medição real. Ausente nos dados, integra a lista da mesma obra, fatia k/N, numeração [nao verificado]. `CLAUDE.md:166-174`
+
+A busca de consumidores na cópia encontrou a ativação da v3 na porta nova e seu consumo por `diff_calculador`. `app/ponto/calculador/dia_e_pares.py:32-35`, `app/ponto/management/commands/diff_calculador.py:65-75`
+
+## 4. Recontagem independente
+
+**Limites da sonda**
+
+- Usa o histórico integral da porta. A equivalência da população de blocos com os 192 anteriores precisa ser medida, pois x_5 aplicava um recorte de 12 dias. `app/ponto/calculador/dia_e_pares.py:74-82`, `x_5_sonda_da_sessao.py:17-21`
+- Quando o juiz não identifica o instante da lâmpada incerta, a localização pode permanecer indeterminada. O contador correspondente impede declarar zero indevidamente. `app/ponto/juiz_batida.py:98-118`
+- B5 e B8 são contados pelas suas formas estruturais, sem os horários fixos dos exemplos artificiais. O alcance em produção está [nao verificado].
+- A execução integral em menos de 60 segundos está [nao verificado]. A sonda tem limite de 55 segundos e identifica execução incompleta.
+- `jornadas` serve exclusivamente para selecionar os blocos que o produto abriu com motivo `duvida`. As pontas físicas anteriores à retirada da saída são capturadas em `turnos.py:1564`. O julgamento usa as marcas gravadas e as respostas diretas de `periodos_do_dia`.
+
+```python
+import datetime as dt
+import signal
+import time
+from collections import Counter, defaultdict
+from functools import lru_cache
+from unittest import mock
+
+from django.db import connection, transaction
+from django.utils import timezone
+from ponto.models import Batida
+import ponto.calculador.dia_e_pares as m
+import ponto.turnos as tr
+import ponto.juiz_batida as juiz
+from escala.alimentacao import vinculo_do_dia
+from escala.utils import cadeia_do_dia, _match_marcos
+from escala.regua_defesa import RAIO_DO_MARCO_MIN
+from ponto.motor_calculo_v2 import MotorBase
+
+comps = [
+    ('10/2026', dt.date(2026, 9, 21), dt.date(2026, 10, 20)),
+    ('11/2026', dt.date(2026, 10, 21), dt.date(2026, 11, 20)),
+    ('12/2026', dt.date(2026, 11, 21), dt.date(2026, 12, 20)),
+    ('01/2027', dt.date(2026, 12, 21), dt.date(2026, 12, 29)),
+]
+
+TETO = tr.ENVELOPE_FECHO_SEGUNDOS
+DIA = dt.timedelta(days=1)
+real = m.parear_turnos
+real_dia = m.dia_e_pares_dos_juizes
+real_ata = juiz.periodos_do_dia
+real_fecho = tr._fechar_aberto_na_pausa_sem_volta
+cap = []
+ctx = {}
+
+def minuto(z):
+    if timezone.is_aware(z):
+        z = timezone.localtime(z)
+    return z.replace(tzinfo=None, second=0, microsecond=0)
+
+def tipo(b):
+    return (b.tipo or '').upper()[:1]
+
+def seg(a, b):
+    return (b.timestamp - a.timestamp).total_seconds()
+
+def hora(b):
+    return timezone.localtime(b.timestamp).strftime('%d/%m %H:%M:%S')
+
+# Captura insumos originais da porta - dia_e_pares.py:14-35.
+def espiao_dia(cid, ini, fim, **kw):
+    ctx.clear()
+    ctx.update(cid=cid, celulas=kw['celulas'],
+               vinculos=tuple(kw['vinculos']), atas={}, pre=())
+    return real_dia(cid, ini, fim, **kw)
+
+# Resposta direta do juiz, antes de virar mapa do pareador.
+def espiao_ata(cel, *a, **k):
+    try:
+        r = real_ata(cel, *a, **k)
+    except Exception:
+        ctx['atas'][cel.data] = None
+        raise
+    ctx['atas'][cel.data] = r
+    return r
+
+# Último estágio físico antes de turnos.py:1575-1592.
+def espiao_fecho(*a, **k):
+    r = real_fecho(*a, **k)
+    ctx['pre'] = tuple(r)
+    return r
+
+# Mesmo ponto de observação de x_5.
+def espiao(*a, **k):
+    r = real(*a, **k)
+    if a[0]:
+        cap.append((tuple(a[0]), k['marcos_por_dia'], r, dict(ctx)))
+    return r
+
+def analisar(bs, marcos, r, dados, ini, fim, registrar, tot):
+    cid = dados['cid']
+    cru = sorted(bs, key=lambda b: (b.timestamp, b.pk))
+    por_pk = {b.pk: b for b in cru}
+    pos = {b.pk: i for i, b in enumerate(cru)}
+    por_min = defaultdict(list)
+    for b in cru:
+        por_min[minuto(b.timestamp)].append(b)
+
+    cs = dados['celulas']
+    vs = dados['vinculos']
+    chaves = {(cid, d): c for d, c in cs.items()}
+
+    @lru_cache(None)
+    def dono(d):
+        v = vinculo_do_dia(cid, d, vs, celulas=chaves)
+        return getattr(v, 'pk', None)
+
+    disputas = set()
+    sem_local = set()
+    reivind = defaultdict(set)
+    confirmadas = defaultdict(set)
+    entradas = defaultdict(set)
+
+    # juiz_batida.py:109-118,337-352.
+    for d, a in dados['atas'].items():
+        if a is None:
+            sem_local.add(d)
+            continue
+
+        ps = a.get('papeis') or []
+        ata = getattr(cs.get(d), 'ata', None)
+        lamps = ata.get('lampadas') if isinstance(ata, dict) else None
+
+        if a.get('desalinhado'):
+            if lamps and a.get('porque') != 'ata sem geradora vigente':
+                sem_local.add(d)
+            continue
+
+        completo = bool(a.get('entrada') and a.get('saida'))
+        bordas = [
+            p for p in ps
+            if p.get('borda_externa') and p.get('instante_luz')
+        ]
+        if completo and len(bordas) == 2 and all(
+            p.get('instante_marco') for p in bordas
+        ):
+            if all(
+                abs((p['instante_luz'] - p['instante_marco'])
+                    .total_seconds()) / 60
+                > MotorBase.CADASTRO_NAO_DESCREVE_MIN
+                for p in bordas
+            ):
+                continue
+
+        for p in ps:
+            z = p.get('instante_luz')
+            if p.get('acesa') is None:
+                z = z or juiz._instante_da_luz(
+                    p.get('instante_marco'), p.get('luz')
+                )
+                if z is None:
+                    # Ata posicional ou sem identidade temporal.
+                    sem_local.add(d)
+                else:
+                    disputas.add(minuto(z))
+                continue
+
+            if not p.get('acesa') or not z:
+                continue
+
+            z = minuto(z)
+            marcas = por_min.get(z, ())
+            reivind[z].add((d, p.get('chave'), p.get('tipo')))
+
+            if len(marcas) > 1:
+                disputas.add(z)
+            elif not marcas:
+                if p.get('borda_externa'):
+                    sem_local.add(d)
+            else:
+                b = marcas[0]
+                k = p.get('tipo')
+                if completo and k:
+                    confirmadas[z].add((d, k))
+                if (p.get('borda_externa') and k == 'E'
+                        and (completo or tipo(b) == 'E')):
+                    entradas[z].add(d)
+
+        if completo:
+            lo, hi = minuto(a['entrada']), minuto(a['saida'])
+            disputas.update(
+                z for z, marcas in por_min.items()
+                if len(marcas) > 1 and lo < z < hi
+            )
+
+    disputas.update(
+        z for z, pedidos in reivind.items() if len(pedidos) > 1
+    )
+
+    dias_disputa = {z.date() for z in disputas}
+
+    def incerta(b, esperado):
+        z = minuto(b.timestamp)
+        return (
+            z in disputas
+            or len(por_min[z]) > 1
+            or any(k != esperado for _, k in confirmadas[z])
+        )
+
+    def dia_bruto(b):
+        z = minuto(b.timestamp)
+        ds = {d for d, _ in confirmadas[z]} | entradas[z]
+        return next(iter(ds)) if len(ds) == 1 else z.date()
+
+    # Reutiliza o juiz de marco sobre os tipos gravados.
+    # turnos.py:1644-1649; escala/utils.py:617.
+    locs = [(timezone.localtime(b.timestamp), tipo(b)) for b in cru]
+
+    @lru_cache(None)
+    def entrada_marco(d):
+        if d in cs:
+            return None
+        mm = marcos.get(d)
+        if not mm:
+            return None
+        cadeia = cadeia_do_dia(
+            d, mm, [mm[2:]] if mm[2] and mm[3] else []
+        )
+        if not cadeia:
+            return None
+        _, orfas = _match_marcos(
+            cadeia, locs, [False] * len(locs),
+            RAIO_DO_MARCO_MIN, derivar=False,
+        )
+        return orfas.ocupantes.get(0, (None,))[0]
+
+    def prova_entrada(b):
+        z = minuto(b.timestamp)
+        return (
+            bool(entradas[z])
+            or entrada_marco(z.date()) == b.timestamp
+        )
+
+    pre = sorted(
+        (t for t in dados['pre'] if t.entrada),
+        key=lambda t: (t.entrada.timestamp, t.entrada.pk),
+    )
+    post = {t.entrada.pk: t for t in r if t.entrada}
+    usados = {t.saida.pk for t in pre if t.saida}
+    usadas_e = {t.entrada.pk for t in pre}
+
+    def saida_bruta(t):
+        e = por_pk[t.entrada.pk]
+
+        # Ponta observada, cuja identidade será julgada pelo fato bruto.
+        if t.saida:
+            return por_pk[t.saida.pk]
+
+        # Sem ponta física: procura S gravada imediatamente seguinte.
+        i = pos[e.pk] + 1
+        if i >= len(cru):
+            return None
+        s = cru[i]
+        if (tipo(s) != 'S' or s.pk in usados or s.pk in usadas_e
+                or tr._par_degenerado(seg(e, s))
+                or seg(e, s) > TETO):
+            return None
+        return s
+
+    def sem_cadastro(*bs):
+        dias = {minuto(b.timestamp).date() for b in bs}
+        return all(
+            not any(marcos.get(d) or ())
+            and not getattr(cs.get(d), 'ata', None)
+            for d in dias
+        )
+
+    def par_limpo(e, s):
+        return (
+            s is not None and tipo(e) == 'E' and tipo(s) == 'S'
+            and not e.is_intervalo and not s.is_intervalo
+            and not incerta(e, 'E') and not incerta(s, 'S')
+            and not tr._par_degenerado(seg(e, s))
+            and seg(e, s) <= TETO
+            and dono(dia_bruto(e)) == dono(dia_bruto(s))
+        )
+
+    # Inícios possíveis, deduzidos em ordem das marcas.
+    # turnos.py:393-404; LEIS.md:119,122,155.
+    estados = set()
+    ant = None
+
+    for k, t in enumerate(pre):
+        e = por_pk[t.entrada.pk]
+        s = saida_bruta(t)
+        p = post[e.pk]
+        de = dia_bruto(e)
+
+        novos = {(e.pk, de)}
+        if ant:
+            ea, sa = ant
+            continua = set()
+            separa = False
+
+            for pk, da in estados:
+                a = por_pk[pk]
+                if (
+                    dono(da) != dono(de)
+                    or prova_entrada(e)
+                    or seg(a, s or e) > TETO
+                ):
+                    separa = True
+                elif sa is None or incerta(sa, 'S'):
+                    # Uma saída faltante pode mudar a decisão.
+                    continua.add((pk, da))
+                    if seg(ea, e) > 21600:
+                        separa = True
+                elif 0 <= seg(sa, e) <= 21600:
+                    continua.add((pk, da))
+                else:
+                    separa = True
+
+            novos = continua | (novos if separa or not continua else set())
+
+        dias_possiveis = {d for _, d in novos}
+
+        if ini <= p.data_turno <= fim:
+            tot['blocos_com_entrada'] += 1
+
+            # Uso exclusivo de jornadas: identificar a população-alvo.
+            if r.jornadas[e.pk][2] == 'duvida':
+                tot['abertos_em_duvida'] += 1
+                dz = {minuto(e.timestamp).date(), de}
+                if s:
+                    dz.add(minuto(s.timestamp).date())
+
+                if incerta(e, 'E') or (s and incerta(s, 'S')):
+                    grupo = 'A_DUVIDA_PROPRIA'
+                elif s is None:
+                    grupo = (
+                        'INDETERMINADO' if sem_local & dz
+                        else 'C_SEM_SAIDA'
+                    )
+                elif len(dias_possiveis) > 1:
+                    grupo = 'D_DEPENDE_DE_SAIDA_ANTERIOR'
+                elif sem_local & dz or not par_limpo(e, s):
+                    grupo = 'INDETERMINADO'
+                elif dias_disputa & dz:
+                    grupo = 'B_SOBRA_OUTRA_MARCA'
+                else:
+                    grupo = 'SOBRA_SEM_OUTRA_MARCA_LOCALIZADA'
+
+                registrar(grupo, cid, e, s)
+
+            # B5: saída provisória antes do teto, efetiva depois.
+            # turnos.py:1339,1548-1554,1575.
+            if k >= 1 and p.saida and t.saida:
+                ta = pre[k - 1]
+                pa = post[ta.entrada.pk]
+                ea, sa = ta.entrada, ta.saida
+
+                if (sa and pa.saida
+                        and pa.data_turno == p.data_turno
+                        and minuto(ea.timestamp).date()
+                            != minuto(e.timestamp).date()
+                        and 0 <= seg(sa, e) <= 21600
+                        and not prova_entrada(e)
+                        and dono(dia_bruto(ea)) == dono(de)
+                        and seg(ea, t.saida) > TETO):
+
+                    miolo = cru[pos[e.pk] + 1:pos[t.saida.pk]]
+                    provisoria = miolo[0] if miolo else None
+
+                    if (provisoria and tipo(provisoria) == 'S'
+                            and seg(ea, provisoria) <= TETO
+                            and (provisoria.is_intervalo
+                                 or tr._par_degenerado(
+                                     seg(e, provisoria)))):
+                        grupo = (
+                            'B5' if sem_cadastro(ea, sa, e, t.saida)
+                            else 'B5_FORMA_COM_CADASTRO'
+                        )
+                        registrar(grupo, cid, e, t.saida,
+                                  exemplo=(ea, sa, e, provisoria, t.saida))
+
+            # B8: entrada aberta, par do mesmo dia, par na virada.
+            # turnos.py:402,1345-1347.
+            if k >= 2 and p.saida and t.saida:
+                ta, tb = pre[k - 2:k]
+                ea, eb, sb = ta.entrada, tb.entrada, tb.saida
+                pb = post[eb.pk]
+
+                if (ta.saida is None and saida_bruta(ta) is None
+                        and sb and pb.saida
+                        and minuto(ea.timestamp).date()
+                            == minuto(eb.timestamp).date()
+                        and minuto(eb.timestamp).date()
+                            != minuto(e.timestamp).date()
+                        and pb.data_turno == p.data_turno
+                        and seg(ea, eb) > 21600
+                        and 0 <= seg(sb, e) <= 21600
+                        and seg(ea, t.saida) > TETO
+                        and seg(eb, t.saida) <= TETO
+                        and not prova_entrada(eb)
+                        and not prova_entrada(e)
+                        and dono(dia_bruto(ea))
+                            == dono(dia_bruto(eb)) == dono(de)):
+                    grupo = (
+                        'B8' if sem_cadastro(ea, eb, sb, e, t.saida)
+                        else 'B8_FORMA_COM_CADASTRO'
+                    )
+                    registrar(grupo, cid, e, t.saida,
+                              exemplo=(ea, eb, sb, e, t.saida))
+
+        estados = novos
+        ant = (e, s)
+
+
+class Prazo(BaseException):
+    pass
+
+def alarme(*_):
+    raise Prazo()
+
+inicio = time.monotonic()
+geral = Counter()
+gente_total = defaultdict(set)
+mins_total = Counter()
+completas = 0
+antigo_handler = signal.signal(signal.SIGALRM, alarme)
+signal.setitimer(signal.ITIMER_REAL, 55)
+
+try:
+    with transaction.atomic(), \
+         mock.patch.object(m, 'parear_turnos', espiao), \
+         mock.patch.object(m, 'dia_e_pares_dos_juizes', espiao_dia), \
+         mock.patch.object(juiz, 'periodos_do_dia', espiao_ata), \
+         mock.patch.object(tr, '_fechar_aberto_na_pausa_sem_volta',
+                           espiao_fecho):
+
+        with connection.cursor() as cur:
+            cur.execute('SHOW transaction_read_only')
+            if cur.fetchone()[0] != 'on':
+                raise RuntimeError('transacao')
+
+        for nome, ini, fim in comps:
+            ids = sorted(set(Batida.objects.filter(
+                timestamp__date__gte=ini,
+                timestamp__date__lte=fim + DIA,
+            ).values_list('colaborador_id', flat=True)))
+
+            n = Counter()
+            gente = defaultdict(set)
+            mins = Counter()
+            ex = defaultdict(list)
+            tot = Counter()
+
+            def registrar(grupo, cid, e, s, exemplo=None):
+                n[grupo] += 1
+                gente[grupo].add(cid)
+                if s:
+                    mins[grupo] += int(seg(e, s) // 60)
+                if len(ex[grupo]) < 3:
+                    marcas = exemplo or ((e, s) if s else (e,))
+                    ex[grupo].append(tuple(hora(b) for b in marcas))
+
+            lotes = 0
+            for i in range(0, len(ids), 40):
+                restante = int((55 - (time.monotonic() - inici
+
+[truncado em 20000 de 24289 caracteres]
+
+## 30/12 08:33 · sessao 0efd3600cfd1 · PWA-FILA-OFFLINE-400 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED, mutantes e suíte | onde: app/static/pwa.js:174
+
+Cura e sonda entregues na cópia, dentro dos dois tetos.
+
+### Numstat
+
+| Arquivo | Entram | Saem |
+|---|---:|---:|
+| app/static/pwa.js | 70 | 34 |
+| app/templates/ponto/bater_ponto_v2.html | 2 | 0 |
+| app/templates/ponto/triagem/base_triagem.html | 2 | 0 |
+| app/ponto/tests/test_fila_offline_recusa.py | 120 | 0 |
+
+**Produto 74/74. Teste 120/120.** O arquivo novo está listado pela comparação com `/dev/null`. [nao verificado]
+
+### Decisões
+
+- **B-1** — Exclusão mediante HTTP 200 com `ok` ou `ja_registrada`, conforme ambos os kernels. `app/static/pwa.js:176-177`, `app/api/views_core.py:540,806`, `app/api/views.py:561,822`.
+- **B-2** — Recusas definitivas conservam o item inteiro, acrescentando motivo e instante da recusa. `app/static/pwa.js:178-183`.
+- **B-3** — Respostas inconclusivas conservam a pendência. `app/static/pwa.js:174-186`.
+- **B-4** — Ordenação cronológica e salto das recusadas. `app/static/pwa.js:152-154`.
+- **B-5** — Aviso persistente com tipo, hora local, dia e motivo em `textContent`. `app/static/pwa.js:210-236`, `app/templates/ponto/bater_ponto_v2.html:39`, `app/templates/ponto/triagem/base_triagem.html:16`.
+- **B-6** — Botão individual condicionado a `hxConfirmar` e à confirmação positiva. `app/static/pwa.js:222-234`.
+- **B-7** — Indicador conta exclusivamente as pendências de envio. `app/static/pwa.js:200-209`.
+- **B-8** — Fluxo de batida direta preservado e falhas do aviso tratadas. `app/templates/ponto/bater_ponto_v2.html:376-425`, `app/static/pwa.js:195-199,238`.
+- **B-9** — IndexedDB permanece na versão 2, compatível com itens sem `recusa`. `app/static/pwa.js:50,154`.
+- **B-10** — Gatilhos existentes de sincronização preservados. `app/static/pwa.js:356-364`.
+
+### Dez mutantes para o RED-CERTO
+
+Todos os trechos a plantar pertencem a `app/static/pwa.js`. Os resultados esperados estão em `app/ponto/tests/test_fila_offline_recusa.py`.
+
+| Linha | Trecho literal | Troca | Caso que deve cair |
+|---:|---|---|---|
+| 174 | `if (resp.redirected) continue;` | `if (false) continue;` | Redirecionamento, teste:81 | [nao verificado]
+| 176 | `['ok', 'ja_registrada'].includes(data?.status)` | `!!data` | Estado desconhecido e intervalo, teste:80-81 | [nao verificado]
+| 178 | `[400, 409, 422]` | `[409]` | Retenção de 400 e 422, teste:65,80 | [nao verificado]
+| 179 | `['colab_desligado', 'colab_ferias', 'colab_situacao_invalida'].includes(data?.codigo)` | `true` | 403 de sessão, teste:81 | [nao verificado]
+| 180 | `data?.erro === 'Colaborador não encontrado.'` | `true` | 404 inconclusivo, teste:81 | [nao verificado]
+| 183 | `{...b, recusa:` | `{...b, foto: null, recusa:` | Integridade do item, teste:66 | [nao verificado]
+| 154 | `if (b.recusa) continue;` | `if (false) continue;` | Reenvio indevido, teste:70 | [nao verificado]
+| 200 | `fila.filter(b => !b.recusa).length` | `fila.length` | Contagem, teste:69,84 | [nao verificado]
+| 220 | `linha.textContent = 'Batida das '` | `linha.innerHTML = 'Batida das '` | Motivo literal com `<b>`, teste:68 | [nao verificado]
+| 229 | `if (!await hxConfirmar('Confirma que acertou esta batida com o DP?', 'Já acertei com o DP')) return;` | `await hxConfirmar('Confirma que acertou esta batida com o DP?', 'Já acertei com o DP');` | Cancelamento, teste:98 | [nao verificado]
+
+### Verificação
+
+A sonda usa IndexedDB real, `registrarBatidaOffline` e dublê de `fetch` em Chromium. `app/ponto/tests/test_fila_offline_recusa.py:20-55,112-120`.
+
+- `git diff --check` e sintaxe Python conferidos.
+- Sintaxe JS, RED, mutantes e suíte **[nao verificado]**. O executável `node` está ausente do PATH. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 08:29 · sessao 4bd71199992a · CRON-NAO-CABE-SOMBRA-155-MIN · verificador · origem=Code
 
@@ -1607,59 +2188,4 @@ O dado fornecido registra a cura verde e os dez mutantes vermelhos. As mensagens
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 07:44 · sessao 3226aa08d345 · UNIFORMES · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar suíte e RED | onde: app/colaboradores/services/uniformes.py:35
-
-Cura e teste entregues na cópia. `recorte` reutiliza a consulta de postos visíveis, conforme V-1 e V-2. `app/colaboradores/services/uniformes.py:31-37`
-
-**Numstat**
-
-```text
-7   4   app/colaboradores/services/uniformes.py
-25  1   app/colaboradores/tests/test_uniformes.py
-```
-
-**Três defeitos para o RED**
-
-Trecho literal comum aos três mutantes (`app/colaboradores/services/uniformes.py:35`):
-
-```python
-desativado = Q(posto__ativo=False) & (Q(posto__empresa=F('colaborador__empresa')) | Q(todos))
-```
-
-- **R1** — trocar por `desativado = Q(posto__ativo=False)`. Deve cair `test_recorte_posto_desativado_outra_empresa`, nas contas de supervisão. `app/colaboradores/tests/test_uniformes.py:229-250`
-- **R2** — trocar por `desativado = Q(posto__ativo=False) & Q(posto__empresa=F('colaborador__empresa'))`. Deve cair o mesmo teste, na conta DP. `app/colaboradores/tests/test_uniformes.py:241-244`
-- **R3** — trocar por `desativado = Q(posto__ativo=False) & Q(todos)`. Deve cair `test_recorte_gaveta_pdf_e_ato`. `app/colaboradores/tests/test_uniformes.py:200`
-
-Sintaxe e `git diff --check` conferidos. Suíte, RED, mutantes e contagem de consultas [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 07:42 · sessao f0aa608cb66c · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 6 | proximo: completar a guarda de reversao e executar o portao | onde: app/chamados/signals.py:158
-
-**1. Conferência do aval**
-
-- Arquivo mensal: contrato reduzido, teto 400/500, censo prévio e ordem compatíveis com as regras vivas. `.claude/skills/fila-e-dossie/SKILL.md:34`
-- Rito de construção e pouso compatível. `.claude/skills/cura-e-selos/SKILL.md:50`, `.claude/skills/raias-e-pouso/SKILL.md:45`
-- Limpeza: prevalecem as quatro partes do aviso x_5, totalizando 405/820, com as condições da retirada preservadas. `app/docs/CORTES.md:2118`
-- Haiku: medir em cópia, mantendo o modelo em produção, respeita a proibição vigente. `app/docs/CORTES.md:2953`
-
-**2. Encerramento dos 166**
-
-- Sem escrita financeira direta. Opera com o cartório calado. A retirada de aprovação pertence à reabertura financeira. `app/chamados/services/competencia_trancada.py:202`, `app/ponto/services/fechamento.py:1835`
-- Fecha disputa pela porta própria, após consultar o juiz. `app/chamados/services/competencia_trancada.py:232`
-- **A divergência da primeira conferência está resolvida pelo portão proposto**, condicionada à sua execução efetiva. O zero de regularizações informado em x_6 elimina a retomada naquele universo. `app/chamados/services/regularizacao_ext.py:222` — produção [nao verificado].
-
-**3. Observações**
-
-1. O comando mede novamente no apply. O portão precisa assegurar os IDs autorizados e o zero de regularizações até a execução do signal. `app/chamados/services/competencia_trancada.py:190`, `app/chamados/signals.py:158`
-2. A lista guardada é insuficiente para reversão exata. Falta **urgencia_original** e, para restauração literal, `atualizado_em`. `app/chamados/models.py:524`, `:264`
-3. Guardar também os demais campos de fechamento da disputa e os carimbos das perguntas alcançadas pelo S144. `app/chamados/models.py:2401`, `app/chamados/services/materializacao.py:2624`
-4. Guardar a situação anterior da Pauta do DP e identificar eventual Pauta criada pelo comando. `app/chamados/services/competencia_trancada.py:247`
-5. Conferir contagens e valores gravados antes e depois, pois contagens iguais podem esconder alterações. `CLAUDE.md:194`
-6. Encontrar o aval de 30/12 registrado na cópia, conferir a lista integral e confirmar o resultado do apply permanecem [nao verificado].
-
-_8731 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8733 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
