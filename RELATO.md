@@ -29997,3 +29997,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 07:44 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_f3v6/r.rc (07:40 rc=0): bloqueia 3, a anterior também bloqueou; comparação de classe e decisão pelo LAÇO no Codex (laco_f3v6)
 - 07:44 colhido HAIKU-OPERADOR-FAZ pontos_v2/r.rc (07:40 rc=0): 4 pontos seguram e 14 defeitos escritos para a prova; comparação de classe e decisão pelo LAÇO no Codex (laco_v2)
 - 07:44 DESPACHO BATIDA-SEM-REDE-B-3012-0743: desenho dos dois defeitos antigos, com teto e risco -> Codex leitura (logs/PWA-FILA-OFFLINE-400/desenho_sem_rede); nada se constrói
+- 07:49 colhido UNIFORMES construtor_6/r.rc (07:44 rc=0): 7 linhas de produto e 25 de teste, dentro do teto; commit 13 da raia em refs/rescaldo/uniformes-u8, prova com 3 defeitos na pista (r_u7)
+- 07:49 colhido PWA-FILA-OFFLINE-400 verif_d1/r.rc (07:45 rc=0): bloqueia 4 na batida direta; a decidir ponto a ponto pela regra do pouso
+- 07:49 colhido PWA-FILA-OFFLINE-400 desenho_sem_rede/r.rc (07:47 rc=0): desenho pronto; recomenda só a primeira metade, 74 de produto e 120 de teste
+- 07:49 colhido ARQUIVO-LIMPEZA-HAIKU55-3012-0722 r.rc (07:42 rc=0): conferência verde; a lista de antes ganha a urgência original, a disputa inteira e a pauta antes do apply
+- 07:49 colhido CENTRAL-DE-ACAO-LISTA-F5 laco_f3v6/r.rc (07:48 rc=0): mesma classe sim; reduzir, tirando a nota nova e lendo a fala de onde ela já mora
+- 07:49 colhido HAIKU-OPERADOR-FAZ laco_v2/r.rc (07:48 rc=0): mesma classe sim; consertar com texto literal, sem linha a mais, para fechar a entrega que o prazo cortou
+- 07:49 O280 separação medida: dos 1.822 blocos em dúvida nos quatro meses, 1.279 eram sobra e 543 dúvida de verdade; com o ensaio de 28 linhas a sobra vai a zero nos quatro meses (276+283+313+200 na primeira régua, 331+332+366+250 na régua completa) e restam 144 em dúvida; construtor largado (construtor_f2v3)
