@@ -1,7 +1,46 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 08:43** · publicado em **30/12/2026 08:44** (UTC-3)
+> Ultima resposta processada: **30/12/2026 08:50** · publicado em **30/12/2026 08:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 08:50 · sessao 18c2992ce11d · CRON-NAO-CABE-SOMBRA-155-MIN · verificador · origem=Code
+
+[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
+
+## 30/12 08:48 · sessao a3a3746ba86b · PWA-FILA-OFFLINE-400 · verificador · origem=Code
+
+RESUMO: mesma classe sim | fecha sim | continuar | bloqueia 1 | proximo: corrigir a sonda e conferir RED/VERDE | onde: app/ponto/tests/test_camera_alternativa_previa.py:198
+
+**(1) Mesma classe — SIM.** Concorrência assíncrona que descarta estado válido durante a batida.
+
+- x_1: «O pedido de recarga é descartado» e «a nova recarga pode descartar a foto».
+- x_2: «O novo `else` apaga inclusive essa posição válida».
+- A recarga já foi retirada. Resta a concorrência do GPS. `app/templates/ponto/bater_ponto_v2.html:201–223,338–342,367–372`
+
+**(2) O conserto fecha — SIM, pela leitura do código.**
+
+- Antes das tentativas: posição válida dispensa renovação.
+- Entre as tentativas: posição aceita atualiza `gpsCapturedAt`; duas falhas posteriores preservam a posição.
+- Depois das tentativas: se aceita antes da decisão final, é preservada. Se chegar após o POST, fica disponível para o próximo toque.
+- Posição vencida há mais de 60 segundos, sem renovação aceita, continua sendo limpa. `app/templates/ponto/bater_ponto_v2.html:201–223,338–342,381–394`
+
+**(3) O teste novo tem um defeito.** `app/ponto/tests/test_camera_alternativa_previa.py:198`
+
+1. O GPS inicial é chamado imediatamente pelo template. `app/templates/ponto/bater_ponto_v2.html:223`
+2. A sonda instala o GPS falso posteriormente, antes de `</body>`. `app/core/tests/test_smoke_chromium.py:127`
+3. Na sequência pretendida, `tarde` guarda o callback da primeira renovação do toque, cuja promessa já foi resolvida. `app/ponto/tests/test_camera_alternativa_previa.py:198,211` e `app/templates/ponto/bater_ponto_v2.html:322–330`
+4. Chamá-lo novamente não executa `aceitarFix`. A terceira batida pode continuar sem GPS mesmo com o conserto, contrariando a expectativa da linha 280.
+5. Portanto, a sonda pode cair com ambos os códigos. É necessário capturar um callback periódico verdadeiro e entregá-lo durante a renovação. Resultado da execução [nao verificado].
+
+**(4) Outro caminho aberto pelo conserto — NÃO identificado.** A condição apenas restringe a limpeza do GPS, sem acrescentar espera ou retorno antecipado. `app/templates/ponto/bater_ponto_v2.html:338–342,381–394`
+
+**(5) DECIDIDO PELA LEI CLAUDE.md:167–173,231–235: CONTINUAR | contestavel.**
+
+- Impacto potencial registrado de 55 colaboradores. Afetados efetivos, dias e minutos por competência [nao verificado]. `app/docs/BACKLOG.md:2835`
+- O conserto de produto pode permanecer. O bloqueio restante é a prova da concorrência, obrigatória pelo `CLAUDE.md:176–178`.
+- Teto registrado de três voltas. Consumo efetivo [nao verificado]. `app/docs/BACKLOG.md:2835`
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 08:43 · sessao d0f59e8e82d7 · PWA-FILA-OFFLINE-400 · verificador · origem=Code
 
@@ -1747,205 +1786,4 @@ Prova fornecida: 55 testes da obra e 199 da casa verdes, três defeitos plantado
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 08:04 · sessao 316a500be93b · O280 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/ponto/tests/test_o280_bateria_da_lei.py:6481
-
-Diff entregue na cópia, sem commit. Numstat contra a BASE: [nao verificado]
-
-```text
-59  13  app/ponto/turnos.py
-40   2  app/ponto/tests/test_o280_bateria_da_lei.py
-```
-
-Sintaxe e `git diff --check` conferidos. Suíte e certificação formal [nao verificado]. [nao verificado]
-
-## Decisões V-1 a V-6
-
-- **V-1.** Ensaio incorporado a partir do texto do anexo, com quatro correções descritas abaixo. `app/ponto/turnos.py:393`
-- **V-2.** Separação, herança do início e propagação da dúvida pelo mesmo juiz. `app/ponto/turnos.py:398`, `:1345`
-- **V-3.** Disputa localizada por minuto, preservando a recusa e a prioridade da primeira ata. `app/ponto/turnos.py:1736`, `:1779`, `:1931`
-- **V-4.** Ata aberta confirma somente entrada também gravada como entrada. `app/ponto/turnos.py:1809`
-- **V-5.** Saída recuperada provoca nova consulta ao juiz, em ordem. `app/ponto/turnos.py:1562`
-- **V-6.** Caso 11 fecha os 180 minutos adicionais e conserva a pendência. Caso 29 fecha 300 minutos. As demais expectativas existentes foram preservadas. `app/ponto/tests/test_o280_bateria_da_lei.py:6498`, `:6523`
-
-## Correções sobre x_2
-
-| Caso | Achado e cura |
-|---|---|
-| 42 | A saída física de um bloco com dia ainda incerto podia resolver indevidamente a dúvida do seguinte. A prova agora exige dia resolvido e saída sem disputa. `app/ponto/turnos.py:1593` |
-| 45 | O ensaio registrava somente o primeiro minuto duplicado dentro do vão. Agora registra todos. `app/ponto/turnos.py:1870` |
-| 47 | Entrada disputada antes da pausa podia fechar indevidamente a manhã e deixar aberta a tarde. A separação física dos pares preserva os 240 minutos da tarde. `app/ponto/turnos.py:1349` |
-| 48 | Saída recuperada às 02:00 altera o julgamento da volta às 08:00. O vão de seis horas exatas mantém os 120 minutos no dia 0. `app/ponto/turnos.py:1575` |
-
-## Mutantes a plantar
-
-Trechos e substituições propostos para o RED-CERTO. Resultado formal dos mutantes [nao verificado].
-
-| Arquivo e linha | Trecho literal | Troca | Caso que deve cair |
-|---|---|---|---|
-| `app/ponto/turnos.py:1809` | `if any(_minuto(b.timestamp) == _m and (b.tipo or '').upper()[:1] == 'E' for b in batidas):` | `if True:` | 37 e 29 |
-| `app/ponto/turnos.py:402` | `separa or dia == dia_novo` | `separa` | 38 |
-| `app/ponto/turnos.py:1779` | `out.disputadas.update(_m for _m in _luzes if _bats_min.get(_m, 0) > 1)` | `pass` | 39 |
-| `app/ponto/turnos.py:1776` | `p.get('borda_externa') and _minuto(p['instante_luz']) not in _bats_min` | `_minuto(p['instante_luz']) not in _bats_min` | 40 |
-| `app/ponto/turnos.py:399` | `> ENVELOPE_FECHO_SEGUNDOS` | `> float('inf')` | 41 |
-| `app/ponto/turnos.py:1593` | `ant = t if not dia_incerto and t.saida and minutos[t.saida.pk] not in disputadas else None` | Retirar `not dia_incerto and` | 42 |
-| `app/ponto/turnos.py:1575` | `if ant and (motivo == 'aberto' or ant.entrada.pk in rever_apos):` | `if False:` | 43 |
-| `app/ponto/turnos.py:1589` | `if dia_incerto or any(` | Inserir `dias[minutos[t.entrada.pk]] in papel_por_minuto.atas_recusadas or` antes de `any(` | 44 e 11 |
-| `app/ponto/turnos.py:1870` | `out.disputadas.add(_m)` seguido de `continue` | Trocar esse `continue` por `break` | 45 |
-| `app/ponto/turnos.py:1748` | `p.get('borda_externa') and estado_da_lampada(p) is None` | `estado_da_lampada(p) is None` | 46 |
-| `app/ponto/turnos.py:1349` | `bordas_disputadas.update((b.pk, volta.pk))` | `pass` | 47 |
-| `app/ponto/turnos.py:1575` | `if ant and (motivo == 'aberto' or ant.entrada.pk in rever_apos):` | `if ant and motivo == 'aberto':` | 48 |
-
-Os casos 37–48 estão na mesma tabela da bateria. `app/ponto/tests/test_o280_bateria_da_lei.py:6531`
-
-A contagem fornecida para x_2 registra zero sobras e 144 dúvidas. A recontagem após as quatro correções permanece [nao verificado].
-
-LEI-AKITA: origem=app/ponto/turnos.py:393, testemunha=ata do dia e tipo gravado, RED=test_casos_da_lei, quem-mais-le=dia_e_pares_dos_juizes, juizes novos=0, padrao=Single Source of Truth.
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 07:48 · sessao cfabb1f10202 · HAIKU-OPERADOR-FAZ · verificador · origem=Code
-
-RESUMO: mesma classe sim | seguram 4 | consertar | entram 500 de produto e 650 de teste | proximo: concluir a entrega da volta 2 | onde: app/core/intake_operador.py:228
-
-## 1. Mesma classe?
-
-| x_1 | Trecho de x_2 | Mesma classe |
-|---|---|---|
-| B1 — «mistura de pessoa» (`app/core/intake_operador.py:228`) | B1 — «a pessoa anterior ainda pode vencer a pessoa pedida» (`app/core/intake_operador.py:198`, versão anterior) | Sim |
-| B2 — «regressão de visibilidade» (`app/core/intake_operador.py:331`) | B3 — «a visibilidade pode mudar durante a preparação» (`app/core/views_ia.py:469`, versão anterior) | Sim |
-| B3 — «regressão na confirmação concorrente» (`app/core/views_ia.py:927`) | B7 — «a retirada da proposta pode ser desfeita» (`app/core/views_ia.py:918`, versão anterior) | Sim |
-| B4 — «regressão na unicidade da escala» (`app/core/intake_operador.py:258`) | O B4 anterior tratava da escolha da ação pelo modelo (`app/core/intake_operador.py:174`, versão anterior) | Não |
-
-Três classes recorrentes e uma regressão adicional. Dispara o LAÇO pelo critério de classe. `CLAUDE.md:224-227`.
-
-## 2. Quais seguram pelo PRINCÍPIO?
-
-- **B1 — SIM.** Em «da joana amanha», `_quem` pode devolver Ana pela semelhança de 0,75. A guarda W-2 fica inalcançável e a prévia conserva Ana. É precisamente o caso de origem de x_5 e a terceira linha da tabela RED. `app/core/intake_operador.py:141,228,244`; `app/core/tests/test_ia_operador.py:264`.
-- **B2 — SIM.** O DP já conhecia o nome. O defeito é a emissão nova, depois da perda de visibilidade, pelo contexto enviado ao modelo e pelo lembrete da consulta. A guarda da prévia não alcança esse leitor novo. `app/core/intake_operador.py:318,331,365,383`; `app/core/intake_conversa.py:70-75`.
-- **B3 — SIM, pela dúvida e pela regressão da guarda.** O DP teria visto a prévia antiga, com a data antiga, e confirmado aquele conteúdo. Na mesma página os botões são retirados ao enviar. Resta a disputa entre requisições concorrentes, inclusive de duas abas. Sob trava, a identidade consumida pode já ter sido substituída. `app/templates/core/_copiloto.html:170-206`; `app/core/views_ia.py:917-934`. Ocorrência real [nao verificado].
-- **B4 — SIM, pela dúvida.** `candidatas` devolve todas as correspondências, mas somente vinte chegam à memória julgada por `_serve`. Uma compatível omitida permite falsa unicidade. `app/colaboradores/services/troca_pelo_chat.py:18-35`; `app/core/intake_operador.py:188-191,258`.
-
-**Censo B4:** quantidade de escalas da frota com a mesma marca horária [nao verificado]. Contar `TipoEscala` com `is_template=True`, agrupando por `tipo_ciclo`, `hora_inicio`, `hora_fim`. Conferir também buscas amplas de `candidatas` com mais de vinte resultados, pois podem misturar horários diferentes. `app/escala/models.py:106-107,173,182`; `app/colaboradores/services/troca_pelo_chat.py:18-35`.
-
-Impacto em colaboradores e minutos por competência [nao verificado]. O aval x_4 aprova expressamente esta mudança de produto. Os quatro defeitos impedem cumprir suas garantias. `CLAUDE.md:166-171,253-270`.
-
-## 3. Decisão
-
-**DECIDIDO PELA LEI — PARADA 3(c): consertar | contestavel.** Concluir a entrega interrompida da segunda volta, dentro do teto. `CLAUDE.md:228-235`.
-
-As substituições abaixo cabem com saldo líquido zero. A contagem contra a base Git e a preservação dos 97 pedidos informados em x_5 permanecem [nao verificado].
-
-## 4. Consertos literais
-
-**B1 — `app/core/intake_operador.py:228`**
-
-```diff
--    if candidatos is None and de_quem:
-+    if de_quem and (candidatos is None or any(p['ref'] == de_quem for p in candidatos)):
-```
-
-A guarda existente passa a alcançar também a falsa identificação da pessoa anterior. A comparação com as palavras efetivamente presentes no nome continua em `app/core/intake_operador.py:236`. Nenhum limiar de semelhança novo.
-
-**B2 — `app/core/intake_operador.py:321`**
-
-```diff
-     anterior = via._intake_vivo(request)
-+    if anterior and anterior.get('colab') and not visiveis.filter(pk=anterior['colab']).exists():
-+        request.session.pop(via.INTAKE_NA_SESSAO, None)
-+        return JsonResponse({'resposta': 'Pessoa indisponível.', 'motivo': 'intake_recusado'})
-     (anterior or {}).pop('ambig', None)
-```
-
-Aplica à leitura do contexto a mesma recusa já existente na preparação. `app/core/views_ia.py:474-477`.
-
-**B3 — `app/core/views_ia.py:925-931`**
-
-```diff
--        request.session.pop(PROPOSTA_NA_SESSAO, None)
-         with transaction.atomic():
-             sessao = request.session.model.objects.select_for_update().filter(session_key=request.session.session_key, expire_date__gt=timezone.now()).first()
--            if not sessao or not identidade or LogAuditoria.objects.filter(acao='ia_sim', usuario=request.user, descricao=identidade).exists():
-+            if not sessao or not identidade or sessao.get_decoded().get(PROPOSTA_NA_SESSAO) != proposta or LogAuditoria.objects.filter(acao='ia_sim', usuario=request.user, descricao=identidade).exists():
-                 return JsonResponse({'resposta': 'Essa proposta não vale mais. Peça de novo.', 'motivo': 'proposta_vencida'})
-             evento('ia_sim', 'IntakeIA', 0, descricao=identidade, ator=request.user, estrito=True)
-+        request.session.pop(PROPOSTA_NA_SESSAO, None)
-```
-
-A proposta persistida precisa coincidir com a confirmada. O `pop` posterior preserva a nova proposta diante de um sim recusado. `app/config/settings/base.py:144`; `app/core/views_ia.py:925-934`.
-
-**B4 — `app/core/intake_operador.py:188-191`**
-
-```diff
--                      entra=e.hora_inicio.strftime('%H:%M'), sai=e.hora_fim.strftime('%H:%M')) for e in escalas[:20]]
-+                      entra=e.hora_inicio.strftime('%H:%M'), sai=e.hora_fim.strftime('%H:%M')) for e in escalas]
-         memoria['escalas'].update({str(e['ref']): dict(e, total=len(escalas)) for e in itens})
--        return {'total': len(escalas), 'escalas': itens}
-+        return {'total': len(escalas), 'escalas': itens[:20]}
-```
-
-O julgamento considera todas as candidatas. A apresentação conserva o limite de vinte. `app/core/intake_operador.py:258,376`.
-
-## 5. RED e defeitos plantados
-
-Todos os testes abaixo pertencem a `app/core/tests/test_ia_operador.py`. As quedas são previstas por inspeção, execução [nao verificado].
-
-**B1 — `test_completa_ou_substitui_acao_aberta`, linha 258.** Já contém o RED literal. Plantar a condição anterior em `intake_operador.py:228`. A linha 264 volta a falhar.
-
-**B2 — `test_visibilidade_perdida_na_previa_e_no_sim`, linhas 406-420.** Acrescentar a consulta de outro assunto à tabela existente.
-
-```diff
--        for fase in ('previa', 'sim'):
-+        for fase in ('previa', 'sim', 'lembrete'):
--                if fase == 'previa':
-+                if fase != 'sim':
--                    frase, voltas, post = 'hoje', [volta(self.preparar(data_inicio=('2026-12-29', 'hoje')))], {}
-+                    frase, voltas, post = ('existe 5x2', [volta(self.escala()), volta(chamada('mostrar_achados'))], {}) if fase == 'lembrete' else ('hoje', [volta(self.preparar(data_inicio=('2026-12-29', 'hoje')))], {})
--                    r, _ = self.pedir(frase, *voltas, **post)
-+                    r, serv = self.pedir(frase, *voltas, **post)
-+                if fase == 'lembrete':
-+                    serv.assert_not_called()
-```
-
-Defeito plantado: retirar as três linhas novas de B2. Cai a asserção de ausência da chamada ao modelo.
-
-**B3 — `test_botoes_da_previa_velha_e_viva`, linhas 352 e 366.** Inserir após a obtenção de `velha`:
-
-```python
-        proposta_velha = self.client.session['proposta_ia']
-```
-
-Inserir imediatamente antes do sim da proposta `nova`:
-
-```python
-            with patch('core.views_ia._proposta_viva', return_value=proposta_velha):
-                self.assertEqual((self.pedir('sim', proposta=velha)[0]['motivo'], dict(self.client.session.items())), ('proposta_vencida', antes))
-            grava.assert_not_called()
-```
-
-Defeito plantado: retirar a comparação com `sessao.get_decoded()` em `views_ia.py:928`. Cai a recusa da proposta antiga já carregada.
-
-**B4 — `test_regras_de_data_e_escala`, após linha 505.** Conservar as duas candidatas existentes e acrescentar dezenove intermediárias com outro horário.
-
-```python
-        self.pedir('cancela')
-        for i in range(19):
-            TipoEscala.objects.create(codigo=f'OP-M{i:02}', template_nome=f'Meio {i:02} 12x36 dia', descricao='12x36 dia', tipo_ciclo='12x36', hora_inicio='08:00', hora_fim='20:00', is_template=True)
-        r, serv = self.pedir('troca joao da silva para 12 por 36 de dia das 07:00 a 19:00 hoje', volta(self.pessoa(), chamada('procurar_escala', termo='12x36 dia')), volta(self.troca(template_id=(a.pk, '12 por 36 de dia das 07:00 a 19:00'))))
-        achados = serv.call_args_list[1].args[1]['resultados'][1]['resultado']
-        self.assertEqual((achados['total'], len(achados['escalas']), b.pk in {e['ref'] for e in achados['escalas']}), (21, 20, False))
-        self.assertFalta(r, 'template_id')
-```
-
-Defeito plantado: recolocar `escalas[:20]` na construção de `itens`. Cai a exigência de perguntar qual escala.
-
-## 6. Fechamento do teto
-
-- **Produto:** três linhas líquidas adicionais em B2. Retirar três linhas vazias de `app/core/intake_operador.py:113,116,124`.
-- **Teste:** treze linhas líquidas adicionais. Retirar as linhas vazias de `app/core/tests/test_ia_operador.py:60,76,113,134,143,172,191,219,290,318,348,376,434`.
-- **Saldo:** zero linha adicional e nenhuma asserção existente retirada. Total de 500/650 condicionado à contagem inicial fornecida em x_5. Numstat definitivo, suíte e repetição das duas rodadas [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_8736 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8738 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

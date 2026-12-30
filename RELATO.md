@@ -20093,6 +20093,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 08:51:55 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2d17c70b1c (5958 car., na trilha privada)
+
+**30/12 08:48:53 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b239146a79 (7646 car., na trilha privada)
+
 **30/12 08:00:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:51dbbecfba (2072 car., na trilha privada)
 
 **30/12 07:05:50 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:734ae4f7d3 (1745 car., na trilha privada)
@@ -30068,3 +30072,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:46 colhido PWA-FILA-OFFLINE-400 verif_d4/r.rc (08:43 rc=0): segura 1, a posição que chega durante a espera era apagada; consertado na mesma linha, prova r_d5 rodando e laço de classe no Codex (laco_d4)
 - 08:46 DESPACHO CRON-NAO-CABE-SOMBRA-155-MIN: leitura do diff (verif_e1) -> Codex; conserto dos achados -> Codex construtor; leitura final -> opus
 - 08:46 DESPACHO PWA-FILA-OFFLINE-400: laço de classe (laco_d4) -> Codex; prova r_d5 -> sessão
+- 08:49 DESPACHO HAIKU-OPERADOR-FAZ: pedaço menor do laco_v3, os botões Confirmar e Cancelar (construtor_b1, 110 e 230, sobre o topo do comboio) -> Codex construtor
+- 08:49 PUXADA CENTRAL-DE-ACAO-LISTA-F5 -> vaga: gaveta do arquivo por mês (construtor_arq2); a primeira largada foi recusada porque eu citei o aval errado no lançador, relançada com o certo
+- 08:52 colhido CRON-NAO-CABE-SOMBRA-155-MIN verif_e1/r.rc (08:50 rc=0): segura 6; os dois maiores eu já tinha medido (arquivo solto na árvore deixaria todo pouso vermelho; a corrida do meio-dia rebaixava o carimbo); cinco vão à volta 2 (construtor_e2); o sexto cita duas esteiras de outubro, já rodadas e sem quem as chame, e não segura
+- 08:52 colhido PWA-FILA-OFFLINE-400 laco_d4/r.rc (08:48 rc=0): o conserto da posição fecha; o teste guardava a chamada errada; acertado, prova curta r_d6
+- 08:52 colhido UNIFORMES volta_j2/r.rc (08:48 rc=1): 6 de 23.546, todos contratos que contam coisas (pílula nova, campo Exigente, diagrama, mapa, um número sem hxEsc); acerto na cópia e a suíte de novo
+- 08:52 DESPACHO CRON-NAO-CABE-SOMBRA-155-MIN: volta 2, cinco consertos (construtor_e2) -> Codex construtor, na primeira vaga que soltar
