@@ -1,7 +1,174 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 10:00** · publicado em **30/12/2026 10:01** (UTC-3)
+> Ultima resposta processada: **30/12/2026 10:13** · publicado em **30/12/2026 10:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 10:13 · sessao 63f87a2f2daa · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: prova da sessão e liberação da A-4 | onde: app/ponto/services/cluster_espurio.py:144
+
+Diff gravado na cópia. Sintaxe Python e `git diff --check` conferidos. Resultado da suíte [nao verificado]. [nao verificado]
+
+### Numstat desde `af5ba51c5332ac08d0a4441f19547f51f2ff2c0b`
+
+| Categoria | Entradas | Teto |
+|---|---:|---:|
+| Produto | 400 | 400 |
+| Testes | 500 | 500 | [nao verificado]
+
+### A-1 a A-7
+
+| Decisão | Resultado |
+|---|---|
+| A-1 | Tranca e arquivo lidos em um `UNION ALL`, compartilhando o memo existente. `ponto/services/fechamento.py:1849`, `chamados/juizes.py:1229`. Tetos de 56, 148 e 225 [nao verificado]. |
+| A-2 | `medir_arquivo` consulta `qs_na_fila`. `chamados/services/competencia_trancada.py:224`. |
+| A-3 | Leitura financeira declarada no selo O44. `chamados/tests/test_o44_tranca_nao_barra_o_toque.py:370`. |
+| A-4 | **Bloqueada pelo brief.** O rótulo pertence ao produto em `ponto/services/cluster_espurio.py:144`, fora da lista. A via merece exclusão por arquivamento administrativo. |
+| A-5 | Dublês corrigidos na matriz Resolver, OS6, juiz de eventos e sinal da âncora. |
+| A-6 | O verdadeiro causador restaura a migration 0064. Corrigido para 0065 em `chamados/tests/test_origem_mensagem_dp.py:32`. |
+| A-7 | Diff desta volta restrito à leitura, aos contratos e aos testes. | [nao verificado]
+
+A-1 e A-6 exigiram editar dois arquivos além dos enumerados no brief, respectivamente a autoridade existente da tranca e o teste responsável pela restauração do schema. [nao verificado]
+
+### Conferência das falhas de x_2 por leitura
+
+Todas as previsões de aprovação abaixo aguardam a suíte [nao verificado]. [nao verificado]
+
+**Restauração do schema — `chamados/tests/test_origem_mensagem_dp.py:32`**
+
+- `test_frota_repetida_so_avanca_controle`
+- `test_mesma_fotografia_mesmas_linhas_e_controle`
+- `test_foto_permanece_quando_callback_posterior_ao_commit_falha`
+
+**Selo O44 — `chamados/tests/test_o44_tranca_nao_barra_o_toque.py:370`**
+
+- `test_quem_le_a_tranca_em_producao`
+- `test_r6_o44_registra_a_porta_e_rejeita_recorte_do_cartorio`
+
+**Argumento `perguntas` — `escala/tests/test_signal_ancora.py:146-150`**
+
+- `test_MORDE_dia_civil_da_conversa`
+- `test_RED_avulso_em_lote_preserva_conversa_da_E1`
+
+**Nomes ausentes — `ponto/tests/test_juiz_unico_eventos.py:140-141`**
+
+- `test_f4n_c6_em_lote_respeita_o_instante_inclusivo`
+- `test_rf4_5_c6_e_leitura_singular_concordam_nas_tres_janelas`
+- `test_rf4_7_c6_reusa_o_cache_da_entrada_publica_turnos`
+
+**OS6 — `chamados/juizes.py:1229` e `ponto/tests/test_os6_turno_aberto_saida.py:517`**
+
+- `test_RED_e2_retem_setembro_entregue_e_processa_novembro`
+- `test_RED_k6_falha_no_insert_da_retencao_de_setembro_impede_baixa`
+
+**Constante de fechamento — `ponto/tests/test_resolver_f1a.py:1308`**
+
+- `test_r10_silencio_selecionado_pela_c7_sem_lavra_humana`
+
+**Família ResolverHora — `chamados/juizes.py:1229` e `ponto/tests/test_resolver_passa_na_frente.py:218`**
+
+- `test_corrigir_hora_exportada_relavra_o_dia`
+- `test_devolver_hora_exportada_relavra_o_dia`
+- `test_encerrar_silencio_exportado_relavra_o_dia`
+- `test_f6_da_outra_competencia_sem_txt_recusa_o_plantio_overnight`
+- `test_r2_saida_declarada`
+- `test_r3_correcao_implausivel_desfaz_resposta_nota_e_log`
+- `test_r5_volta_declarada_no_marco_oposto_tem_as_duas_horas_na_recusa`
+- `test_r6_overnight_respeita_competencia_do_turno`
+- `test_r8_reenvio_da_validacao_nao_repete_batida_carimbo_ou_log`
+
+**Família MatrizResolver — mesma correção em `ponto/tests/test_resolver_passa_na_frente.py:218`**
+
+- `test_c1_abertas_encerradas_com_celula_e_tres_trilhas`
+- `test_c2_resposta_posterior_preserva_o_silencio_do_resolver`
+- `test_c3_viva_com_resposta_segue_sem_oferta`
+- `test_c4_branco_recusa_abertas_avulso_e_lote_e_dia_sem_pergunta_passa`
+- `test_c6_competencia_corrente_segue_sem_oferta`
+- `test_c7_historico_ate_o_fim_da_competencia_com_celula_admin`
+- `test_c7_historico_publica_o_estado_da_pergunta`
+- `test_r1_tranca_do_acervo_recusada_pelo_c20_antes_da_escrita`
+- `test_r2_pergunta_aberta_na_competencia_corrente_oferece_e_resolve`
+- `test_r3_historico_do_dia_passado_ate_o_fim_da_competencia_da_decisao`
+
+**Família SaidaNoturnaC48 — herda o dublê corrigido em `ponto/tests/test_resolver_f1a.py:65-68`**
+
+- `test_RED_resolver_desfaz_correcao_plausivel_recusada_pela_data`
+- `test_RED_resolver_recusa_hora_implausivel_antes_da_data` (23:15 e 25:99)
+- `test_resolver_corrige_com_pedido_completo_e_sem_disputa_de_data`
+- `test_resolver_desfaz_correcao_implausivel_e_sua_trilha`
+- `test_resolver_recusa_cartao_trocado_sob_a_trava_da_correcao`
+- `test_resolver_recusa_hora_fora_do_formato_antes_de_gravar_data`
+- `test_resolver_recusa_sem_declaracao_antes_de_gravar_data`
+- `test_resolver_recusa_sem_motivo_antes_de_gravar_data`
+
+**Família ResolverGrade — herda o mesmo dublê em `ponto/tests/test_resolver_f1a_grade.py:113-116`**
+
+- `test_RED_resolver_dia_oculta_validar_com_pendencia_admin`
+- `test_g1_entrada_oferecida_mostra_a_hora_declarada_e_a_acao_do_juiz`
+- `test_g2_pergunta_muda_mostra_a_espera_sem_acao`
+- `test_g3_c20_barra_o_dia_mesmo_depois_de_toque_humano`
+- `test_g4_post_do_formulario_chega_ao_escritor_da_c1`
+- `test_g5_a_grade_segue_a_resposta_de_c19_e_da_testemunha`
+
+**Desempenho — `chamados/juizes.py:1227-1230`**
+
+- `test_calendario`
+- `test_registrar_batida_com_1_furo_vivo_que_fica`
+- `test_registrar_batida_com_3_furos_vivos_que_ficam`
+
+A consulta separada saiu. A redução efetiva nos três caminhos permanece [nao verificado].
+
+**Contagem — `chamados/services/competencia_trancada.py:224`**
+
+- `test_toda_contagem_por_status_de_pendencia_le_o_juiz_ou_esta_declarada`
+
+**Pendentes da A-4 — `ponto/services/cluster_espurio.py:144`**
+
+- `test_RED_rotulo_fiel_por_via_exata`
+- `test_contrato_declara_universo_e_excluidos_com_motivo`
+
+### Mutantes para a sessão
+
+| Arquivo e linha | Trecho literal → troca | RED esperado |
+|---|---|---|
+| `chamados/juizes.py:1227` | `if chave not in memo:` → `if chave not in memo or so_arquivo:` | `test_RED_tranca_e_arquivo_compartilham_uma_consulta` |
+| `chamados/juizes.py:1229` | `com_arquivo=True` → `com_arquivo=False` | `test_RED_03_excecoes_e_silencio_nas_listas` |
+| `chamados/services/competencia_trancada.py:224` | `qs_na_fila(_base=ChamadoColaborador.objects.filter(pk__in=ids))` → `ChamadoColaborador.objects.filter(pk__in=ids)` | `test_RED_02_previa_sem_escrita` |
+| `chamados/tests/test_origem_mensagem_dp.py:32` | `0065_competencia_arquivada` → `0064_origem_mensagem_dp` | Três erros de schema de x_2 |
+
+Certificação RED e mutantes pela sessão [nao verificado].
+
+## 30/12 10:11 · sessao ae7b4c342e8c · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 6 | proximo: RED e construção da parte 2 | onde: CLAUDE.md:276 [nao verificado]
+
+- A emenda do teto respeita a ENTRADA-DE-OBRA e as três alterações expressas no aval original. CLAUDE.md:276; app/docs/CORTES.md:703,2136,2633.
+- O rito proposto respeita as regras de construção, certificação e pouso. CLAUDE.md:150-178; app/docs/LEIS.md:135.
+
+**Observações**
+
+1. Saldo correto de 68 linhas de produto e 48 de teste. O orçamento por item do dossiê sugere risco de exceder ambos. [nao verificado] [nao verificado]
+2. Registrar o recibo desta conferência antes de abrir o construtor. CLAUDE.md:239-242.
+3. Se tocar Python de produto, cumprir a verificação de imports tardios, inclusive a regra para obras empilhadas. app/docs/CORTES.md:2419-2420.
+4. Preservar as permissões, os vetos da porta e a apresentação quando faltarem coordenadas. app/docs/CORTES.md:2134-2136; app/chamados/reconciliador.py:562-605.
+5. Respeitar o limite de 30 minutos do comboio e a árvore certificada. .claude/skills/raias-e-pouso/SKILL.md:41-47.
+6. Os três anexos estão ausentes da cópia. Usei os textos fornecidos. Medidas de produção, diff da parte 1 e registros posteriores ausentes [nao verificado].
+
+## 30/12 10:11 · sessao 3a525db5762a · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 4 | proximo: registrar aval e abrir construtor | onde: app/docs/CORTES.md:2990
+
+- O aval autoriza expressamente os novos tetos de 31/21 e a migration vazia. `x_1_aval.txt:1` (anexo).
+- O desenho respeita a porta de leitura e o recorte por chamado da Resolver. `app/docs/CORTES.md:3024`.
+- Construção em cópia, mão única, suite certificada, opus final e APROVA-DIFF seguem o rito vigente. `CLAUDE.md:163-178`, `.claude/skills/codex-e-agentes/SKILL.md:24-33`.
+- A saída no comboio seguinte está expressamente autorizada. `x_1_aval.txt:1` (anexo).
+
+**Observações**
+
+1. Os dois cortes de 30/12 não foram encontrados na cópia. [nao verificado]
+2. Conferir o censo de escritores e leitores antes da construção. `.claude/skills/fila-e-dossie/SKILL.md:34`.
+3. Rodar os defeitos plantados na cadeia que abre o opus final. `app/docs/CORTES.md:955`.
+4. As contagens do diff, os testes e o comportamento da migration ainda dependem da construção e da prova. [nao verificado] [nao verificado]
 
 ## 30/12 10:00 · sessao 794d422d4dcf · HAIKU-OPERADOR-FAZ · verificador · origem=Code
 
@@ -1277,192 +1444,4 @@ esac
 - **Q3 — Medição:** confirmar redução efetiva da duração noturna. `bin/crons_duracao.py:96-116`.
 - **Q4 — Interrupção real:** provar repetibilidade do banco e republicação da captura após interrupção entre carimbo e publicação. `bin/sombra.sh:587-592,713`.
 
-## 30/12 09:07 · sessao e89894140e5d · HAIKU-OPERADOR-FAZ · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 4 | proximo: corrigir as três regressões | onde: app/core/views_ia.py:948
-
-**1. Sim digitado — BLOQUEIO 1**
-
-- Sim. Sem proposta alguma, o código agora intercepta a conversa e responde como se houvesse proposta vencida. Viola B-2 e o comportamento anterior. `views_ia.py:943-949`, `app/docs/CORTES.md:2803`.
-- Troca literal em `app/core/views_ia.py:948`:
-  - Sai `or (sim and not identidade)):`
-  - Entra `or (sim and not identidade and PROPOSTA_NA_SESSAO in request.session)):`
-
-**2. Cancelamento — BLOQUEIO 2**
-
-- Sem proposta e sem ação em curso, "cancela" deixou de chegar ao modelo. `app/core/views_ia.py:973-980`.
-- Troca literal em `app/core/views_ia.py:973`:
-  - Sai `if cancelar:`
-  - Entra `if cancelar and (proposta or _ik_estado):`
-- A perda do nome da ação e da pessoa atende B-4. A tela exibe e guarda a resposta no histórico. Os testes existentes cobram o motivo e a trilha guarda campos próprios. `app/templates/core/_copiloto.html:160-193`, `app/core/tests/test_haiku_cirurgico.py:246`, `app/core/intake_conversa.py:79-85`.
-
-**3. Consumo do sim**
-
-- Para a mesma identidade, a trava, a releitura da sessão e a trilha persistente impedem uma segunda aplicação, inclusive após restaurar a proposta consumida. Concorrência efetivamente executada [nao verificado]. `app/core/views_ia.py:250-271`.
-- Recusas do juiz consomem a confirmação, informam a recusa e permitem novo pedido. `app/core/views_ia.py:957-964`, `:758-759`, `:1110-1111`.
-- Sim, `ia_sim` fica registrado mesmo quando `respondeu=0` ou o escritor recusa. Registra o consumo da confirmação. A fase `aplicada` depende do retorno do escritor. `app/core/views_ia.py:264-265`, `:954-964`.
-- **Fila 1 — IA-SESSAO-SOBRESCRITA.** A sessão inteira ainda é salva a partir da fotografia carregada pela requisição. Alterações concorrentes de outras chaves podem ser perdidas, como já podiam anteriormente. `app/core/views_ia.py:259-270`, `app/holerite/views.py:1735`, `app/config/settings/base.py:144`.
-- **Fila 2 — IA-ERRO-RESULTADO-INCERTO.** Exceção inesperada produz aviso genérico no navegador. No lote pode haver processamento parcial. Caminho anterior preservado. `app/chamados/services/validacao.py:1346`, `app/templates/core/_copiloto.html:194`.
-
-**4. Visibilidade**
-
-- Busca inicial, prévia e confirmação filtram a pessoa. O período aquisitivo está vinculado ao colaborador em ambas as etapas. `app/core/views_ia.py:375`, `:505-509`, `:591`, `:746`.
-- "Pessoa indisponível." abrange pessoa excluída ou fora da visão, sem confirmar sua existência atual. `app/core/views_ia.py:167-168`.
-- **Fila 3 — IA-LEMBRETE-VISIBILIDADE.** Estado anteriormente guardado pode repetir nome ou homônimos cuja visibilidade mudou. O caminho do lembrete permaneceu igual. `app/core/views_ia.py:987`, `app/core/intake_conversa.py:33-38`, `:70-76`.
-- **Fila 4 — IA-ATALHO-LOTE-VISIBILIDADE.** O antigo botão Validar em lote possui porta própria, lista global com nomes e escrita sem esse novo recorte. `app/templates/core/_copiloto.html:231-260`, `app/chamados/views_cobrar.py:342-408`.
-
-**5. Lote**
-
-- Para quem enxerga todos, permanecem a mesma fila, ordem e teto de 200. `app/chamados/juizes.py:1998-2003`, `app/chamados/services/validacao.py:1587-1615`, `app/chamados/views_cobrar.py:464`.
-- Já havia materialização em Python. Agora acrescenta-se o conjunto de IDs visíveis e outra filtragem linear, poupando a classificação das perguntas excluídas. Custo real [nao verificado]. `app/core/views_ia.py:148-150`.
-
-**6. Extração do nome — BLOQUEIO 3**
-
-- A expressão nova prioriza "semana" ou "12x36" sobre o nome reconhecido pelo extrator anterior. Regressão na resolução da pessoa. `app/core/views_ia.py:300-315`, `:364-365`.
-- Troca literal em `app/core/views_ia.py:365`:
-  - Sai `termo = trecho[1] if trecho else _termo_de_pessoa_no_core(texto, primeira)`
-  - Entra `termo = _termo_de_pessoa_no_core(texto, primeira) or (trecho[1] if trecho else None)`
-
-**7. Tela**
-
-- Texto e rótulos entram por `textContent`. Os novos botões desaparecem no envio seguinte e no recarregamento. `app/templates/core/_copiloto.html:143-193`.
-- Altura mínima de 36 px implementada. Geometria efetiva em 375 px [nao verificado]. `app/templates/core/_copiloto.html:165`, `app/core/tests/test_smoke_operador_botoes.py:49-51`.
-- O campo legado `botao` permanece. A confirmação digitada de uma proposta nova continua compatível com a página antiga. Proposta legada sem identidade é recusada conforme B-7. `app/core/views_ia.py:546`, `:943-956`.
-
-**8. Testes** [nao verificado]
-
-- Os dez mutantes descritos têm asserções capazes de detectar as alterações plantadas. Resultado efetivo [nao verificado]. `app/core/tests/test_ia_botoes_da_proposta.py:54-164`, `app/core/tests/test_smoke_operador_botoes.py:37-59`.
-- O teste antigo do sim solto passa mesmo com o bloqueio 1, pois verifica apenas ausência de escrita. Trocar `esc.assert_not_called()` por `self.assertEqual((esc.call_count, _ch.call_count), (0, 1))`. `app/core/tests/test_ia_escreve_com_sim.py:73-76`.
-- Faltam provas de cancelamento sem estado, precedência do extrator antigo e concorrência real [nao verificado].
-- Nenhuma asserção removida nos três testes alterados. O perfil e as perguntas da fixture permitem alcançar os gates originais. `app/core/tests/test_ia_escala_com_sim.py:124-130`, `app/core/tests/test_ia_intake.py:135-139`, `app/core/tests/test_ia_escreve_com_sim.py:146-149`, `:229-234`.
-
-**9. Escopo e tamanho**
-
-- 110 linhas de produto e 230 de testes conforme o diff fornecido. Medição independente [nao verificado]. [nao verificado]
-- B-6 diverge literalmente quanto à recuperação da conversa. A página vazia preserva a escolha expressa do corte anterior. `app/docs/CORTES.md:2802`.
-- Os três bloqueios corrigem regressões por substituições de igual número de linhas, conforme o PRINCÍPIO. `CLAUDE.md:166-172`.
-
-Suíte, mutantes, navegador e produção [nao verificado]. [nao verificado]
-
-## 30/12 09:04 · sessao 9322bd3c189c · PWA-FILA-OFFLINE-400 · verificador · origem=Code
-
-RESUMO: mesma classe sim | continuar | bloqueia 3 | proximo: corrigir as três regressões dentro do teto e repetir a prova | onde: app/static/pwa.js:135-234
-
-**1. Classe**
-
-- x_1: “o novo `else` apaga inclusive essa posição válida”. `x_1_leitura_anterior.md:16` (anexo).
-- x_2: “executa `put` sobre sua cópia antiga, recriando o item”. `x_2_leitura_de_agora.md:20` (anexo).
-- Mesma classe de regressão: uma operação concorrente modifica indevidamente um estado válido. Dispara o LAÇO. `CLAUDE.md:222-227`
-
-**2. Bloqueios pelo PRINCÍPIO**
-
-- **P1 — SIM.** A recusa cadastral precede a deduplicação. A mensagem nova pode induzir ao acerto de uma batida já registrada. Há uma correção importante na premissa: a versão anterior apagava 400 e sucessos HTTP, mas conservava 403 para nova tentativa. A suspensão desse reenvio foi prevista expressamente no desenho. `app/api/views_core.py:406-416,533-549`, `app/static/pwa.js:158-179` (versão anterior, anexo x_3), `x_4_decisoes.md:4`.
-- **P2 — SIM.** A concorrência já existia. Ressuscitar um item confirmado mediante `put` é regressão introduzida pela peça. `app/static/pwa.js:135-140,176-183,356-364`
-- **P3 — SIM.** A nova exclusão manual alcança inclusive recusadas que anteriormente permaneciam na fila. A mensagem “seu ponto” atribui implicitamente a batida à conta que lê o aviso. A confirmação genérica agrava esse risco. `app/static/pwa.js:113-119,220-234`
-- **P4 — NÃO.** A cura da pergunta ficou verde com 33 testes. O anexo também informa 11 mutantes derrubados. Suíte integral verde [nao verificado]. `x_6_prova_e_aval.txt:2-16` [nao verificado]
-
-**3. Consertos literais**
-
-P1 e P3 — substituir somente `app/static/pwa.js:220` por:
-
-```js
-linha.textContent = 'Batida das ' + hora + ' feita neste celular: o servidor recusou o envio. Ela continua salva neste celular e pode já estar registrada. Confira o espelho com o DP. ' +
-```
-
-Conservar tipo, data e motivo da linha 221. Substituir `app/static/pwa.js:229` por:
-
-```js
-if (!await hxConfirmar('Confirma que o DP conferiu e acertou a batida feita neste celular às ' + hora + ' (' + (b.tipo === 'E' ? 'Entrada' : 'Saída') + ')' + data + '?', 'Já acertei com o DP')) return;
-```
-
-Isso corrige a atribuição implícita e exige confirmação individualizada. Impedir tecnicamente a exclusão por outra conta exige a autoria, reservada pelo aval ao segundo defeito. `app/static/pwa.js:113-119`, `x_6_prova_e_aval.txt:17`
-
-P2 — substituir as três linhas `app/static/pwa.js:138-140` por:
-
-```js
-const store = tx.objectStore('batidas_pendentes');
-const req = remover ? store.delete(b.id) : store.get(b.id);
-if (!remover) req.onsuccess = () => { if (req.result) store.put({...req.result, recusa: b.recusa}); };
-```
-
-- Confirmação primeiro: a leitura posterior encontra o item ausente e a recusa não o recria.
-- Recusa primeiro: a confirmação posterior apaga o item marcado.
-- Ambas as ordens ficam cobertas pela mesma transação `readwrite`, preservando os campos do item existente. `app/static/pwa.js:135-143`
-- Execução dessa correção [nao verificado].
-
-**4. Provas faltantes dentro das 120 linhas**
-
-- **P1:** na linha 78, simular resposta perdida para o item 3 antes do 403. Na linha 80, acrescentar à asserção existente a presença do motivo cadastral e da informação de que a batida pode já estar registrada. Atualizar o texto esperado nas linhas 67 e 93. Mutante: restaurar mensagem que induz à conclusão de batida ausente. `app/ponto/tests/test_fila_offline_recusa.py:67-93`
-- **P2:** permitir resposta assíncrona controlada no dublê da linha 24. Antes da recarga da linha 91, semear um item, suspender seu primeiro fetch, completar a segunda sincronização e liberar o primeiro. Repetir invertendo `ok` e 400. Nas duas ordens, exigir ausência do item, incorporando o resultado a `resultados.confirmadas`. Mutantes: restaurar `put(b)` incondicional e impedir a exclusão de item já marcado. `app/ponto/tests/test_fila_offline_recusa.py:24,82,91`
-- **P3:** incorporar à asserção `resultados.pergunta` a conferência do texto do diálogo, incluindo celular, 08:00 e Entrada. Mutante: restaurar pergunta genérica. `app/ponto/tests/test_fila_offline_recusa.py:96`, `app/templates/core/_dialogo.html:121-122`
-- Para acomodar seis linhas da prova concorrente, aproveitar as cinco linhas vazias existentes e juntar as linhas 87–88. Mantêm-se os 20 resultados exigidos. `app/ponto/tests/test_fila_offline_recusa.py:4,6,9,87-88,109-110,119`. Contagem após aplicação [nao verificado].
-
-**5. Decisão pela lei**
-
-A exposição informada é de 55 pessoas. Colaboradores efetivamente afetados, dias e minutos por competência [nao verificado]. O limite de redução por impacto inferior a dez colaboradores não está demonstrado. `x_5_desenho.md:28`, `CLAUDE.md:250-273`
-
-**DECIDIDO PELA LEI — PRINCÍPIO e ENTRADA-DE-OBRA (3)(5): continuar | contestavel.** Os ajustes de produto cabem por substituição de linhas na primeira cura autorizada. O segundo defeito permanece reservado. O pouso depende das novas provas e da suíte verde, dentro do teto de 74/120 e da volta autorizada. `CLAUDE.md:166-177,274-281`, `x_6_prova_e_aval.txt:17-18` [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 09:03 · sessao 9405a29652ae · CRON-NAO-CABE-SOMBRA-155-MIN · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar os REDs e Opus verificar o diff | onde: bin/sombra.sh:648
-
-### Numstat contra `ee5639f369640ef23f1931de8bfd9356b14dc2bc`
-
-```text
-1    0   bin/crons_duracao.py
-1    1   bin/diff_janela_he_total.sh
-2    1   bin/placar_code.sh
-1    1   bin/simular_folha.sh
-141  24  bin/sombra.sh
-2    0   bin/tests/test_sombra_bloco_falhou_rc.sh
-118  0   bin/tests/test_sombra_pendentes.sh
-1    1   bin/trava.sh
-```
-
-**Teto cumprido:** instrumento 147/180, testes 120/120, app 0/0. [nao verificado]
-
-### Decisões
-
-- **V-1:** arquivos inertes aceitos e novos não rastreados limitados a `app/`. A leitura recursiva dos imports dos dois comandos não encontrou caminho até o leitor do JSON. (`bin/sombra.sh:633,657`, `app/config/crons.py:155-169`)
-- **V-2:** completa conserva o carimbo durante a corrida, admite retomada após interrupção e grava FALHOU diante de erro técnico, inclusive antecipado. (`bin/sombra.sh:476-480,709-712`)
-- **V-3:** base da noite registrada e ambos os diffs exigidos. Base ausente ou desconhecida reprova. (`bin/sombra.sh:479-480,648-658`)
-- **V-4:** árvore alternativa recusada antes da trava nos dois modos. (`bin/sombra.sh:674`)
-- **V-5:** placar aprovado pelo selo existente. (`bin/placar_code.sh:155-156`)
-- **V-6:** B6, Q1, Q2 e demais itens excluídos ficaram fora do diff desta volta.
-
-### Saída dos cinco testes [nao verificado]
-
-Todos retornaram 0.
-
-```text
-test_sombra_pendentes: OK
-test_sombra_bloco_falhou_rc: OK
-test_sombra_captura_teste: OK
-test_sombra_guarda_num_sitio: OK -- 1 assercao, 1 definicao, 3 leitores da MESMA guarda
-test_placar_conta_o_retido_do_lastro: OK -- trecho do placar AVALIADO ate o TOTAL, ecos (a)/(a2) lidos da saida: (a)=0/(a2)=3 -> 0/3, (a)=2/(a2)=0 -> 2/0, saida vazia -> 'sem medida'/'?' e 1+1 no TOTAL; rotulo (a2) nomeia premissa e pergunta viva
-```
-
-### Sete defeitos para plantar
-
-Executados em cópias temporárias, com retorno 1 em cada caso. Certificação cabe ao Code.
-
-| Arquivo e linha | Trecho literal | Troca | Caso que cai |
-|---|---|---|---|
-| `bin/sombra.sh:633` | `Caddyfile\|app/config/crons_duracao.json\|` | Apagar | Inertes, teste:81 |
-| `bin/sombra.sh:657` | `git ls-files --others --exclude-standard -z -- app/` | Retirar `-- app/` | Arquivos soltos na raiz, teste:81 |
-| `bin/sombra.sh:476` | `if [ "$modo" != completa ]; then` | `if true; then` | Carimbo durante a completa, teste:100 |
-| `bin/sombra.sh:710` | Linha inteira iniciada por `carimbar` e terminada em `falhou "carimbo de falha da completa"` | `:` | Falha antecipada da lista, teste:112 |
-| `bin/sombra.sh:656` | `git diff --no-renames --name-only -z "$base" "${candidato[@]}" -- &&` | `true &&` | Commit do ar igual ao candidato, teste:87 |
-| `bin/sombra.sh:674` | Braço `--bloco\|--completa)` | `--bloco\|--completa) : ;;` | Árvore alternativa, teste:98 |
-| `bin/placar_code.sh:155-156` | `$(bash -c '. bin/sombra.sh; pendentes; conferir_carimbo >/dev/null')` e `[ -n "$_pendentes" ] &&` | Restaurar as duas linhas da BASE | Lista fechada do selo, linha 555 |
-
-As referências `teste:N` correspondem a `bin/tests/test_sombra_pendentes.sh`.
-
-A execução contra a BASE retornou 1 na ausência de `SOMBRA_BASE_COMMIT` (`bin/tests/test_sombra_pendentes.sh:72`).
-
-Diff entregue na cópia, sem commit. Resultado efetivo em produção e falha permanente do armazenamento [nao verificado]. [nao verificado]
-
-_8761 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8764 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
