@@ -20131,6 +20131,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 18:12:01 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:b964da5803 (786 car., na trilha privada)
+
 **30/12 17:52:40 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:161bc11b77 (3620 car., na trilha privada)
 
 **30/12 17:52:18 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:84f02a3d4c (50 car., na trilha privada)
@@ -30650,3 +30652,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:06 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_txt2/r.rc (18:05 rc=0) -- parte A inteira (os 4 pontos do texto); a linha dos botões ficou de fora porque o construtor somou entra com sai; pela conta da casa, a peça tem 92 de 150 e 146 de 260
 - 18:06 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: linha dos botões por uma tabela só (construtor_txt3), continuação da mesma volta 2, sem leitura no meio, teto 58 e 114 do que sobra -> Codex
 - 18:06 PUXADA CENTRAL-DE-ACAO-LISTA-F5 -> vaga 1
+- 18:07 colhido FOLHA-GESTAO-ETAPA-4 verif_f6/r.rc (18:06 rc=0) -- sem a marca, bloqueia 0 e fila 4; leitura final largada
+- 18:07 DESPACHO FOLHA-GESTAO-ETAPA-4: leitura final, elo 3 do c60 -> opus
+- 18:10 AUSENCIA-UMA-VIGENTE: a leitura final reprovou a parcial por um erro só (laudo_c60_1.md): a tela Meu dia da Gestão de campo ainda diz Falta para atraso e saída antecipada; o dinheiro está certo
+- 18:10 DECIDIDO PELA LEI (ENTRADA-DE-OBRA item (5) e PARADA 4, como em 29/12 05:19 nesta obra): cura dentro dos mesmos 45 e 125 da peça inteira, e leitura final nova; se não couber, volta ao Ronald com o número | contestável
+- 18:10 DESPACHO AUSENCIA-UMA-VIGENTE: cura da tela Meu dia (construtor_par3) -> Codex | leitura final nova -> opus; PUXADA AUSENCIA-UMA-VIGENTE -> vaga 2
+- 18:10 colhido ESPERA-O-ATESTADO leitura final (laudo_c60_2.md): APROVADO, 42 de 60 e 128 de 130; saldo: frase velha por horas na foto até a rodada da manhã, prova do caminho da pergunta de falta, texto velho de porta_app, coluna estreita no PDF; falta o comboio e o AVISO com os seis dias

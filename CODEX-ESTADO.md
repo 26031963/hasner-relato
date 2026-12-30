@@ -1,7 +1,11 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 18:06** · publicado em **30/12/2026 18:06** (UTC-3)
+> Ultima resposta processada: **30/12/2026 18:12** · publicado em **30/12/2026 18:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 18:12 · sessao 82a0ccb335c6 · CONSTRUTOR-FORA-DA-VPS-1012-0352 · leitura · origem=Code
+
+[resposta retida: senha_atribuida -- nao se publica credencial nem caminho de segredo]
 
 ## 30/12 18:06 · sessao 6d78af684d63 · FOLHA-GESTAO-ETAPA-4 · verificador · origem=Code
 
@@ -1088,74 +1092,4 @@ Observação 5. Os anexos não existem como arquivos na cópia. Usei os textos f
 
 O rito comum é compatível. O ALÍVIO terá pouso próprio de ferramenta, conforme a L-105. app/docs/LEIS.md:133, CLAUDE.md:172, app/docs/CORTES.md:4066.
 
-## 30/12 17:23 · sessao c2598cbc1b9b · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED, mutantes e suíte | onde: app/chamados/services/resolver_caso.py:40
-
-**Item (4) entregue na cópia, dentro do teto.**
-
-| Decisão | Implementação |
-|---|---|
-| T-1 | Apresentação centralizada em `resolver_caso.py:40`, compartilhada pela lista viva, lavrada e gaveta. |
-| T-2 | Reconhecimento por módulo e subcategoria, campos existentes em `models.py:60-61`. |
-| T-3 | Rótulos existentes reaproveitados com os acentos do dossiê. `resolver_caso.py:43-50`. |
-| T-4 | Avisos traduzidos pelo estado devolvido pelo fio. `resolver_caso.py:58-78`. |
-| T-5 | Crivo identificado pelo estado `invalida` e pela marca existente `default do relogio`. `materializacao.py:730`, `resolver_caso.py:60-62`. |
-| T-6 | `subcategoria` incluída no `.only()`. `resolver_lavrado.py:70`. Teto de consultas [não verificado]. |
-| T-7 | Reutilizado o campo `c.resposta` que o template já consome. `resolver.py:280`, `_resolver_pessoa.html:55`. Compatibilidade em execução [não verificado]. |
-| T-8 | Importações no topo e alterações restritas à apresentação. `resolver.py:20`, `resolver_caso.py:10-30`. |
-
-A coluna `resposta_lista` conserva a resposta vigente utilizada na conferência. O botão recebe o assunto traduzido quando precisa exibir o chamado. `resolver.py:271-280`.
-
-### Estados e frases
-
-| Estado | Frase | Onde |
-|---|---|---|
-| Crivo do relógio | A pessoa respondeu 07:00, e esse horário não está no previsto do dia. Confira a escala; se a hora certa for outra, use Outro horário. | `resolver_caso.py:61` |
-| `aplicada` | Resposta registrada no espelho. | `resolver_caso.py:64` | [nao verificado]
-| `encerrada_desligamento` | Pergunta encerrada por desligamento. | `resolver_caso.py:64` |
-| `aplicavel` | Confirmar registra no espelho. | `resolver_caso.py:65` |
-| `ja_satisfeita` | A batida já está registrada. Confirmar apenas encerra a pendência. | `resolver_caso.py:65` |
-| `bloqueada_paridade` | As batidas não formam um par de entrada e saída. Confira o dia. | `resolver_caso.py:66` |
-| `bloqueada_data` | Não é possível registrar a batida neste dia. Confira a data. | `resolver_caso.py:67` |
-| `bloqueada_competencia` | O período está fechado. A confirmação não altera o espelho. | `resolver_caso.py:68` |
-| `bloqueada_competencia_entregue` | A folha já foi entregue. A resposta fica guardada para o DP. | `resolver_caso.py:69` |
-| `bloqueada_sem_dia_do_fato` | Falta a data do dia. Nada será gravado. | `resolver_caso.py:70` |
-| `indisponivel` | Não foi possível conferir o registro. Tente novamente. | `resolver_caso.py:70` |
-| `invalida` | A resposta não pode ser registrada no espelho. Confira o horário. | `resolver_caso.py:71` |
-| `recusada_paridade` | Pendência encerrada sem nova batida. Se discordar, corrija a batida vizinha. | `resolver_caso.py:72` |
-| `recusada_fato_ocupado` | Pendência encerrada: já existe uma batida de tipo oposto perto desse horário. | `resolver_caso.py:73` |
-| `espera_declarado_x_gravado` | O registro que seria feito difere do declarado. Aguarde a correção. | `resolver_caso.py:74` |
-| Estado desconhecido | Texto original sem o número da pergunta. | `resolver_caso.py:78` |
-
-Horários recebidos da testemunha são preservados, com entrada e saída por extenso. `resolver_caso.py:76-77`.
-
-### Oito mutantes para o Code
-
-Testes em `app/chamados/tests/test_resolver_texto_em_portugues.py`.
-
-| Defeito a plantar | Teste que deve pegar | [nao verificado]
-|---|---|
-| Retornar os três assuntos crus | `test_tres_leituras_e_acervo:13` |
-| Reconhecer pelo prefixo textual | `test_tres_leituras_e_acervo:13` |
-| Restaurar o assunto cru na lista viva | `test_tres_leituras_e_acervo:33` |
-| Restaurar o assunto cru na lavrada | `test_tres_leituras_e_acervo:33` |
-| Restaurar o título cru no botão | `test_tres_leituras_e_acervo:38` |
-| Retirar `subcategoria` do `.only()` | `test_tres_leituras_e_acervo:46` |
-| Apagar a tradução da recusa do relógio | `test_crivo_do_relogio_na_gaveta:52` |
-| Restaurar os avisos crus do fio | `test_aviso_por_estado_e_sem_numero:66` |
-
-### Apetite
-
-| | Linhas | Teto |
-|---|---:|---:|
-| Produto | 51 inserções + 9 exclusões = **60** | 60 |
-| Teste | **90** | 90 | [nao verificado]
-
-Contagem conferida no diff contra a BASE. Sintaxe dos quatro arquivos conferida via AST.
-
-**RED, mutantes e suíte** [não verificado], conforme o rito solicitado. Nenhum commit realizado. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_8899 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8900 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
