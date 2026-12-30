@@ -20085,6 +20085,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 06:15:38 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:4734f4a7bd (1131 car., na trilha privada)
+
 **30/12 05:45:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0a55d52562 (685 car., na trilha privada)
 
 **30/12 05:44:01 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:260c9b33de (455 car., na trilha privada)
@@ -29902,3 +29904,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:11 colhido PWA-FILA-OFFLINE-400 r_v3/r.rc (06:10 rc=0): o teste corrigido passa três vezes no código certo e pega os dois defeitos; terceira leitura largada em verif_v3
 - 06:11 colhido CENTRAL-DE-ACAO-LISTA-F5 r_f3v3/r.rc (06:09 rc=0): Central fatia 3, o código certo três vezes verde e os sete defeitos pegos; terceira leitura largada em verif_f3v3
 - 06:11 DESPACHO HAIKU-OPERADOR-FAZ: laço de classe -> Codex (laco_v1); medida d5 com o texto enxuto -> pista
+- 06:15 colhido HAIKU-OPERADOR-FAZ prova_100/d5/r.rc (06:15 rc=0): 93 de 100, zero grave, zero queda (84 pela régua antiga, que conta como erro o que a própria tela recusa); a prova de reserva, com 50 pedidos nunca vistos, larga agora com a conferência de pessoa refeita

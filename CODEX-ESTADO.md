@@ -1,7 +1,200 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 06:08** · publicado em **30/12/2026 06:11** (UTC-3)
+> Ultima resposta processada: **30/12/2026 06:15** · publicado em **30/12/2026 06:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 06:15 · sessao 6a0daeb4583f · HAIKU-OPERADOR-FAZ · verificador · origem=Code
+
+RESUMO: mesma classe sim | seguram 4 | entram ~522 de produto e 650 de teste antes das novas curas, cabem não | proximo: redesenhar | onde: app/core/intake_operador.py:198
+
+## 1. Comparação das duas leituras
+
+| Bloqueio | x_3, primeira leitura | x_2, segunda leitura | Mesma classe |
+|---|---|---|---|
+| B1 | “conserva a pessoa anterior” — `app/core/intake_operador.py:162` | “a pessoa anterior ainda pode vencer a pessoa pedida” — `app/core/intake_operador.py:198` | Sim |
+| B3 | “visibilidade de dados guardados” — `app/core/intake_operador.py:241` | “a visibilidade pode mudar durante a preparação” — `app/core/views_ia.py:469` | Sim |
+| B5 | “a entrada não os mascara” — `app/core/intake_operador.py:252` | “campos e formatos sem cobertura” — `app/core/intake_operador.py:109` | Sim |
+| B7 | “não possui garantia explícita de consumo único” — `app/core/views_ia.py:914` | “a retirada da proposta pode ser desfeita” — `app/core/views_ia.py:918` | Sim |
+
+As quatro curas anteriores reduziram a superfície do defeito. A obrigação original permanece. `CLAUDE.md:166-173`
+
+## 2. B1 — Pessoa errada
+
+- **Caminho:** `ia_perguntar` → `atender` → `_preparar` → reaproveitamento pela intenção → `_avancar_intake` → prévia para o identificador conservado → escritor após o sim. `app/core/views_ia.py:962,469,934`, `app/core/intake_operador.py:198-218,349`.
+- **Antes da obra:** um novo pedido reconhecido pela lista abria outra ação. Uma frase complementar podia conservar a pessoa anterior. A regressão nova é reaproveitar o estado mesmo quando o modelo reconhece um novo pedido da mesma classe. `app/core/views_ia.py:302-320,357-392`, x_5, hunk `-913`.
+- **Prévia:** mostra o nome efetivamente escolhido, permitindo intervenção humana. O aval exige pessoa certa já na prévia, expressamente. **Segura.** `app/core/views_ia.py:588-596,1051-1054`, x_1 item 9.
+
+**Raiz:** o trecho copiado prova que determinadas palavras apareceram. A ausência de um trecho entregue pelo modelo não prova ausência de nome no pedido. O protótipo mantém precisamente essa lacuna. `x_6:_preparar` [nao verificado: numeração do protótipo].
+
+A condição mínima para reaproveitar a ação precisa ser desta forma, em substituição à decisão de `mesma`:
+
+```python
+mesma = anterior and anterior['intencao'] == a and continuidade_comprovada
+```
+
+Essa única linha expressa a guarda necessária. Ainda falta provar `continuidade_comprovada` independentemente da omissão do modelo. `app/core/intake_operador.py:203`; implementação completa [nao verificado].
+
+Casos cotidianos afetados por uma recusa indiscriminada são “amanhã”, “30 dias”, “às sete”, “nela”, “é ela mesmo” e a repetição do nome da própria pessoa enquanto se corrige uma data. `app/core/views_ia.py:357-392`, x_6 `_preparar`.
+
+**Homônimos:** refazer a busca pelo trecho validado, no universo visível e com situação atualizada, é necessário. A busca existente encontra também substrings e matrículas, portanto ainda precisa da preferência por palavras inteiras de V-2. `app/core/busca.py:116-151`, `app/core/intake_operador.py:78-86`.
+
+Um trecho truncado também pode omitir justamente o sobrenome que distingue dois colaboradores. A única pessoa ativa nos resultados truncados não prova unicidade. `app/core/intake_operador.py:141-147,191-218`.
+
+## 3. B3 — Quem pode ver a pessoa
+
+**Quem entra:** `pode_usar_a_ia` verifica permissões por ação e exclui `supervisor_posto`. Existem 11 perfis administrativos nominais potencialmente elegíveis no conjunto abaixo. O número de usuários autorizados em produção e as permissões efetivamente concedidas estão [nao verificado]. `app/core/ia_acoes.py:69-71`, `app/colaboradores/mixins.py:197,348-364`.
+
+- Nove com visão integral: admin_ti, dp_rh, dp, rh, financeiro, jurídico, segurança, comercial e ti.
+- Supervisão: empresas dos setores vinculados. Gestor regional: colaboradores em postos visíveis, atualmente todos os postos ativos.
+- A porta aceita permissões concedidas individualmente. Uma conta de outro perfil com essas permissões também requer consideração. `app/colaboradores/mixins.py:214-265,348-364`.
+
+**Caminho:** busca recortada → memória recortada no início → preparação → recuperação direta do colaborador → prévia → sim → recuperação direta pelo escritor. `app/core/intake_operador.py:141,285-291,348`, `app/core/views_ia.py:469,934,1069,1098`.
+
+**Censo:** são 12 consultas diretas de colaborador por identificador no caminho individual, contando uma preparação comum, seis prévias e cinco aplicações. Férias aplica pelo período aquisitivo, uma porta adicional. `app/core/views_ia.py:469,563,628,686,717,762,810,843,888,1012,1036,1069,1098`.
+
+Há dois pontos comuns adequados à guarda, `_avancar_intake` e `_aplicar_proposta`. O lote passa pelo segundo, mas tem alvos próprios. `app/core/views_ia.py:162-189,448`.
+
+**Telas atuais:**
+
+- Férias busca o período diretamente. Troca busca o colaborador diretamente. Ausência usa a lista de ativos e afastados. `app/ferias/views.py:289-293`, `app/colaboradores/views.py:493-506`, `app/ponto/views.py:2521-2527,2562-2564`.
+- A troca de plantão possui exemplo explícito de consulta recortada. `app/ponto/views_troca_de_plantao.py:49`.
+- A tela de lote aplica também a autoridade da área de supervisão. O chat verifica apenas `gerir_chamados`. `app/chamados/views_cobrar.py:446-449`, `app/core/views_ia.py:185`.
+
+**Antes da obra:** já existiam consultas diretas. O leitor legado também busca sem recorte. A passagem nova de resultados da busca para a prévia possui obrigação expressa de visibilidade. A ressalva do chat antigo vale para seu alcance anterior. **Segura o caminho novo.** `app/core/views_ia.py:339,469`, x_1 itens 2 e 9.
+
+Menor guarda individual, na preparação, substituindo `views_ia.py:469` (**3 linhas**):
+
+```python
+from colaboradores.mixins import get_colaboradores_visiveis
+colab = get_colaboradores_visiveis(request.user).filter(pk=estado.get('colab')).first()
+if estado.get('colab') and colab is None:
+    return JsonResponse({'resposta': 'Pessoa indisponível.', 'motivo': 'intake_recusado'})
+```
+
+Contagem literal: **4 linhas**, incluindo a recusa. Na entrada do despachante, repetir a conferência para `proposta['colab']`. Para férias, conferir também a propriedade do período. Para lote, conferir todas as referências pelo `PerguntaDisputa.colaborador_id` autorizado e a autoridade da área. `app/core/views_ia.py:162,717`, `app/chamados/models.py:3053`, `app/chamados/services/validacao.py:1312`. Estimativa adicional de 12–18 linhas [nao verificado].
+
+## 4. B5 — CPF e telefone
+
+- **Aval literal:** “pessoa, por nome em qualquer forma ou CPF” e “o modelo escrever numero, codigo ou nome que nao veio de busca”, este último no Proibido. O aval x_1 não contém regra textual específica de telefone. V-7 determina “CPF E TELEFONE NÃO SAEM DAQUI” e máscara de outra sequência de dez dígitos ou mais. x_1 item 2 e Proibido, x_4 V-7 [nao verificado: numeração dos anexos].
+- **Caminho:** pergunta e histórico parcialmente mascarados → corpo HTTP com resultados e ação aberta → `_mensagens` → `_modelo`. `app/core/intake_operador.py:109-115,299-310`, `mensageria/nucleo/operador.py:85-125`.
+- **Antes:** o patch comprova o envio anterior de pergunta e histórico brutos. O serviço antigo inclui ambos e o contexto no prompt. `x_5`, hunk `-921`, `mensageria/nucleo/copiloto.py:349-380,660-663`.
+- **Prévia:** nenhuma proteção, porque o transporte acontece antes dela. **Segura a fronteira nova pela V-7.** `app/core/intake_operador.py:306-347`.
+
+Uma função recursiva fecha a cobertura estrutural dos valores textuais. Esqueleto para x_6, antes de `_chamar_servico` (**7 linhas**, incluindo aplicação):
+
+```python
+def _proteger(v, cpfs):
+    if isinstance(v, dict):
+        return {k: _proteger(x, cpfs) for k, x in v.items()}
+    if isinstance(v, list):
+        return [_proteger(x, cpfs) for x in v]
+    return _mascarar(v, cpfs) if isinstance(v, str) else v
+# Enviar _proteger(corpo, cpfs) na chamada ao operador.
+```
+
+A máscara ainda precisa distinguir formatos e resolver referências. Datas ISO usuais devem sobreviver. Matrículas, códigos de escala e números de posto longos podem ser mascarados pela regra de dez dígitos. Números locais de telefone exigem tratamento contextual. `app/core/intake_operador.py:109-115`, `app/core/busca.py:132-147`.
+
+A conversa antiga também merece teste de regressão: substituir CPF por `CPF1` pode inutilizar sua busca, pois o resolvedor antigo recebe a pergunta já mascarada. O diário mascara CPF somente na pergunta. `app/core/views_ia.py:981-983`, `mensageria/nucleo/diario.py:72-81,142-148`.
+
+## 5. B7 — O sim vale uma vez
+
+**Caminho:** proposta da sessão → releitura sob trava → retirada → gravação da sessão → soltura da trava → escritor → trilha. `app/core/views_ia.py:915-940`.
+
+A sessão usa banco e outras rotas gravam chaves dessa sessão. A reprodução de restauração da proposta por uma gravação concorrente posterior está [nao verificado]. `app/config/settings/base.py:144`, `app/holerite/views.py:1689`, `app/comunicados/views.py:158`.
+
+**Antes:** a ausência de consumo durável já existia. A prévia limita o conteúdo autorizado, e a identidade nova protege o clique vencido. Ainda falta garantir a unicidade prometida em V-9. **Segura por dúvida na garantia**, conforme `CLAUDE.md:169-171`.
+
+Conferir somente `aplicada` é insuficiente: ela vem depois do escritor, cobre propostas individuais e pode falhar silenciosamente. `app/core/views_ia.py:934-940`, `app/core/intake_conversa.py:79-87`, `app/core/auditoria.py:14-23`.
+
+Já existe escrita estrita de auditoria em `core.observ.evento`. O desenho menor usa uma identidade própria de cada prévia e registra seu consumo estritamente, sob a trava existente, antes do escritor. Núcleo da guarda (**7 linhas**):
+
+```python
+from core.models import LogAuditoria
+from core.observ import evento
+marca = f'{identidade}|consumida'
+if LogAuditoria.objects.filter(acao='ia_acao_turno', modelo='IntakeIA',
+                               usuario=request.user, descricao=marca).exists():
+    return JsonResponse({'resposta': 'Proposta vencida.', 'motivo': 'proposta_vencida'})
+evento('ia_acao_turno', 'IntakeIA', 0, descricao=marca, ator=request.user, estrito=True)
+```
+
+A guarda precisa incluir lote, identidade nova por prévia e falha estrita tratada antes de autorizar escrita. Consumo anterior ao escritor aceita perder a proposta se o escritor falhar, conforme V-9. `app/core/observ.py:94-154`, `app/core/views_ia.py:157,504,918-940`.
+
+| Ato | Proteção contra segundo registro igual |
+|---|---|
+| Férias | Duplicata conferida sob trava do período. `app/ferias/services.py:575-587` |
+| Ausência | Sobreposição e duplicidade na porta de criação. `app/ponto/services/ausencia.py:578-606,639-645` |
+| Falta | Veto de lançamento existente e escritor de ausência. `app/ponto/services/declarar_dia.py:129,243-249`, `app/ponto/precedencia.py:562-565` |
+| Folga | Recusa da folga preexistente. `app/ponto/services/declarar_dia.py:120-128` |
+| Troca | Mesma escala, data e âncora levam a `no_op`. `app/colaboradores/services/vinculo.py:153-159`, `app/colaboradores/services/troca_pelo_chat.py:76` |
+| Correção | Assinatura e vínculo são reconferidos. Idempotência integral [nao verificado]. `app/core/views_ia.py:688-698` |
+| Cobrança | Recusa enquanto o prazo estiver correndo. `app/chamados/services/cobranca.py:156-162` |
+| Lote | Relê validação anterior sob trava do colaborador. `app/chamados/services/validacao.py:1344-1363` |
+
+Essas proteções diminuem o dano possível do segundo sim. A garantia geral de consumo único continua independente delas. Duplicações reais [nao verificado].
+
+## 6. O que os protótipos ainda abrem
+
+Todos os achados abaixo decorrem do texto fornecido de x_6 e x_7. Numeração final desses arquivos [nao verificado].
+
+| Sítio | Problema |
+|---|---|
+| `x_6:_na_frase` | Aceita subsequência descontínua. O modelo pode omitir palavras que mudam o sentido. |
+| `x_6:_lido` | Tipo de ausência pode ser escolhido entre códigos válidos sem correspondência semântica com o trecho. |
+| `x_6:_dia` | Para ausência e folga, a escolha entre passado e futuro pode depender do valor sugerido pelo modelo. |
+| `x_6:_dias` | Um intervalo superior a 60 dias desaparece. “Semana que vem” pode virar segunda-feira automaticamente. |
+| `x_6:_lido` | Número de data pode virar quantidade de dias. Uma âncora pode aproveitar o trecho que dizia a data de início. |
+| `x_6:_preparar` | Campo anterior sobrevive quando o modelo omite uma correção. Escala única na memória pode ter outros homônimos fora dela. |
+| `x_6:_marcas` | Pontuação por posto e hora pode escolher uma pessoa por coincidência parcial. V-2 exige conferência de todas as alternativas relevantes. |
+| `x_6:_a_corrigir` | Confere textos de toda a memória, incluindo outros assuntos. Depois de uma resposta torta, deixa de conferir. |
+| `x_7`, hunk `-111` | A normalização de campos pode esconder conflito entre dois valores ao conservar o primeiro campo reconhecido. |
+| `x_7`, hunk `-19` | O calendário e as instruções ajudam a interpretação. A garantia do core continua necessária. |
+
+Retiraria a escolha por `_marcas`, o desempate pela sugestão em `_dia` e a normalização que descarta campos conflitantes. Substituiria `_cabe` pela busca atualizada por evidência textual. Preservação da nota e quantidade líquida removível [nao verificado].
+
+## 7. Desenho e teto
+
+1. Usar testemunhas por campo, guardadas exclusivamente na ação.
+2. Reutilizar a pessoa anterior somente com continuidade comprovada.
+3. Resolver homônimos no universo visível atual.
+4. Conferir visibilidade na preparação e aplicação comuns, incluindo cada alvo de lote.
+5. Usar máscara recursiva na fronteira do operador, com referências resolvidas pelo core.
+6. Consumir identidade própria da prévia por auditoria estrita antes do escritor.
+7. Campo conflitante ou sem testemunha válida vira pergunta. `CLAUDE.md:166-182`, `app/core/views_ia.py:448,162,918`, `app/core/observ.py:94`.
+
+| Arquivo | Linhas de produto antes das novas curas |
+|---|---:|
+| `app/core/intake_operador.py` — x_6 | ~415 |
+| `app/core/views_ia.py` | 69 |
+| `app/templates/core/_copiloto.html` | 32 |
+| `app/colaboradores/services/troca_pelo_chat.py` | 6 |
+| **Total app** | **~522/500** |
+| **Testes app** | **650/650** | [nao verificado]
+
+Fonte da conta: x_2 seção 10 e tamanho informado de x_6. Mensageria/eval partem de 180/250 de produto e 115/300 de teste. O diff definitivo e a quantidade liberada por substituições estão [nao verificado]. Já faltam aproximadamente 22 linhas antes das quatro curas. [nao verificado]
+
+**RED mínimo, reaproveitando os testes existentes** (`app/core/tests/test_ia_operador.py:92,96,125,413-437`):
+
+- “troca a escala da Ana”, depois “da Joana amanhã” com Joana não localizada → pergunta, sem prévia para Ana.
+- “amanhã” complementando pedido inequívoco para Ana → prévia para Ana.
+- “troca João Silva para 5x2” com dois ativos, um omitido pela busca → pergunta qual.
+- “lança férias da Ana” após mudança de visibilidade → recusa sem exposição. Revogação entre prévia e sim também recusa.
+- “valida tudo que está certo” → somente alvos autorizados.
+- “procura pelo CPF [documento]”, com telefone em cadastro textual → busca correta, corpo protegido, datas e códigos preservados.
+- “sim” para proposta já consumida → recusa. Falha da gravação estrita → nenhum escritor chamado.
+- “atestado da Ana ontem” → tipo comprovado ou pergunta. “troca dia 5, primeiro plantão dia 7” → campos distintos.
+
+Contagem literal dos testes substitutos e execução [nao verificado]. A suíte não foi rodada. [nao verificado]
+
+## 8. Decisão
+
+**Redesenhar.** O protótipo informado já ultrapassa o teto, as duas leituras encontraram as mesmas quatro classes e a última nota informada é 84/100, aquém dos 95 exigidos. x_1 item 8 e TETO, x_8, `CLAUDE.md:166-171`.
+
+O recorte que subiria sozinho com utilidade é a consulta de pessoa e escala, contendo visibilidade e proteção do transporte, mantendo a entrada de escrita anterior. Essa redução altera a entrega aprovada e precisa voltar ao Ronald. x_1 itens 1-3 e Pronto.
+
+O dado fornecido permite julgar os caminhos estáticos. Ocorrência efetiva dos defeitos em produção, contagem contra a base Git e nota do protótipo final [nao verificado].
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 06:08 · sessao e22019325583 · GESTAO-DE-CAMPO-PAGINA-UNICA-F3 · construtor · origem=Code
 
@@ -1418,130 +1611,4 @@ Eliminados após busca por leitores:
 
 **PERGUNTAS DE LEI: 0**
 
-## 30/12 05:09 · sessao 3c1f0ee58106 · PWA-FILA-OFFLINE-400 · verificador · origem=Code
-
-RESUMO: mesma classe sim | seguram 9 | entram 161 de produto e 88 de teste, cabem sim | proximo: redesenhar autoria e hora | onde: CLAUDE.md:167-179 [nao verificado]
-
-A contagem é um orçamento de construção, dentro do saldo informado de 183/88. A contagem do futuro diff e sua aprovação nos testes são [nao verificado]. [nao verificado]
-
-## 1. Mesma classe
-
-**Sim.** A primeira leitura já identificava a classe de autoria incerta: “novo toque em aba cuja sessão mudou” (x_3, B2). A segunda encontra “autoria na casca neutra” (x_4, B4). Ambas chegam à possibilidade de atribuir um toque à pessoa errada. `app/static/pwa.js:93-136`.
-
-A incompatibilidade durante a publicação também aparece nas duas leituras, respectivamente em B1 e B9. São manifestações diferentes da mesma classe de defeito. `bin/deploy.sh:242-305`.
-
-## 2. Julgamento dos nove pontos
-
-**B4 — Autoria na casca neutra — SEGURA.**
-
-- Caminho: navegação sem rede → SW entrega a casca → recupera última identidade → outra pessoa toca → fila guarda identidade anterior → titular reconecta → API aceita a identidade correspondente à sessão. `app/static/sw.js:50-54`, `app/static/sem-rede.html:103-115`, `app/static/pwa.js:93-136,189-210`, `app/api/views_core.py:398-402`.
-- Nasceu na peça. O lado menos do SW não entregava essa casca. Mistura silenciosa de autoria. `CLAUDE.md:124-126,167-169`.
-- Mínimo: usar `Promise.resolve(null)` para `identidadeDaTela` na casca neutra, mostrar sempre `el('tela-batida').hidden = false;` e retirar `if (!identidade) return;`. **2 linhas entram**, mais aviso e apresentação da pendência ao DP. `app/static/pwa.js:93`, `app/static/sem-rede.html:103-105`.
-
-**B5 — Hora e repetição — SEGURA.**
-
-- Caminho: `/ponto/bater-v2/` → toque → relógio bruto no POST → autoridade da hora aceita atraso de até 48h → gravação → eventual 500 → fila reenvia → autoridade pode escolher outro instante. `app/ponto/urls.py:13`, `app/templates/ponto/bater_ponto_v2.html:374-405`, `app/api/hora_do_aparelho.py:124-153`, `app/api/views_core.py:517-546,668`.
-- A hora bruta da fila era anterior. Mandá-la também online e recuperar o 500 posterior à escrita são novidades da peça. Uma segunda marca pode nascer fora da janela de deduplicação. `app/ponto/registro_batida.py:188-205`.
-- Mínimo parcial: retirar `fd.set('timestamp_dispositivo', new Date(instante).toISOString());` e enviar pela fila o instante corrigido já guardado em `b.timestamp`. **1 substituição**, insuficiente para fechar a repetição. A solução completa está na seção 3.
-
-**B6 — Recarga destrutiva — SEGURA.**
-
-- Caminho: botão inicia `_enviando` → espera câmera/GPS/HTTP/IndexedDB → `controllerchange`, `pageshow` ou retorno após cinco minutos → recarga online. `app/templates/ponto/bater_ponto_v2.html:330-409`, `app/static/pwa.js:39-49,498`.
-- A recarga já existia. A peça acrescenta operações durante as quais ela pode destruir o toque, inclusive a recuperação do 500. Defeito no caminho da entrega obrigatória. `CLAUDE.md:169`.
-- Mínimo: expor `window.batidaEmCurso = () => _enviando;`, acrescentar `!window.batidaEmCurso?.()` nas duas recargas comuns e `!_enviando` nas duas da v2, liberando o estado após confirmação. **7 linhas entram.** `app/static/pwa.js:45-49,498`, `app/templates/ponto/bater_ponto_v2.html:366-409`.
-
-**B7 — Reconexão antes de guardar — SEGURA.**
-
-- Caminho: evento `online` sincroniza a fila vazia → termina a gravação → atualiza somente o indicador. Um 500 online também entra nesse caminho. `app/static/pwa.js:124-149,383-395`.
-- A corrida era anterior. O 500 online enfileirado é novo. A entrega automática contratada continua incompleta. `app/docs/BACKLOG.md:2835`.
-- Mínimo: após gravar, `if (navigator.onLine) tentarSync();`, reutilizando a sincronização também num intervalo controlado, com uma tentativa automática por vez. **8 linhas de orçamento.** `app/static/pwa.js:149,179-223,383`.
-
-**B8 — Desfecho inconclusivo — SEGURA.**
-
-- Caminho: aba antiga → sessão diferente → POST recebe 409 → toast e retorno. No 200 desconhecido, `v2RespostaDoServidor` também encerra o toque. `app/templates/ponto/bater_ponto_v2.html:172-183,388-405`, `app/api/views_core.py:398-402`.
-- O 409 de autoria nasceu nesta peça. O encerramento diante de 200 desconhecido já existia.
-- Mínimo: `if (r.status === 409) throw new Error('Autoria incerta');` e substituir o aviso final de `v2RespostaDoServidor` por `throw new Error('Sem confirmação');`. **2 linhas entram**, conduzindo à fila existente. `app/templates/ponto/bater_ponto_v2.html:183,396-405`.
-
-**B9 — Publicação incompatível — SEGURA.**
-
-- Caminho: `collectstatic` publica SW novo → processo anterior lê arquivo → substitui somente `__BUILD_ID__` → marcador `__TELA_SEM_REDE__` chega sem definição. `bin/deploy.sh:242-275`, `app/static/sw.js:2`, `app/core/views.py:589-591`.
-- A janela de publicação era anterior. A incompatibilidade do marcador e a dependência da identidade são novas.
-- Mínimo: **0 linhas**, mediante publicação em duas etapas, detalhada na seção 5.
-
-**B10 — Gestão criando banco — SEGURA.**
-
-- Caminho: conta sem `is_staff` com permissão administrativa → `/ponto/turnos-abertos/` → `tem_acao` autoriza → base marca como colaborador → PWA abre banco. A configuração de privilégios existe no admin. `app/core/admin.py:160-210`, `app/ponto/urls.py:16`, `app/ponto/views.py:382-384`, `app/colaboradores/mixins.py:348-360`, `app/templates/base.html:16`, `app/static/pwa.js:94-97,391-395`.
-- O indicador incorreto era anterior. A garantia V-8, introduzida pela volta, depende dele. Quantidade de contas afetadas [nao verificado].
-- Mínimo: bloco `{% block pwa_colaborador %}{% endblock %}` nas bases, preenchido pelas páginas efetivamente destinadas ao colaborador. Usar esse marcador na criação e sincronização e gravar `null` ao limpar a identidade. **8 linhas de orçamento.**
-
-**B11 — Órfão — SEGURA.**
-
-- O lado menos chamava `obterGap()` na gravação. O novo lê diretamente `ntp_gap`. Restaram somente a função, `JulianiPWA.agora` e a exportação. `app/static/pwa.js:117-130,369-380`.
-- Nasceu na peça. A retirada é obrigatória pelo PRINCIPIO. `CLAUDE.md:172`.
-- Mínimo: **0 linhas entram**, saem 11 linhas de código dessa cadeia. A medição do gap permanece em `calcularESalvarGap`. `app/static/pwa.js:99-115`.
-
-**B12 — Teste quebrado e prova — SEGURA.** [nao verificado]
-
-- O caminho é de teste. `funcao()` executa a função extraída no ambiente fornecido, que perdeu `aberta_do_container`. A função executada continua chamando esse nome. `app/chamados/tests/e4_apoio.py:8-20`, `app/chamados/services/fio.py:662`, `app/folha/tests/test_os6_botao_do_dia_c5.py:113-132`.
-- Regressão introduzida pelo lado mais do patch.
-- Mínimo: restaurar `for nome in ('aberta_do_container', 'disputa_do_cabecalho_no_fio', 'disputa_fechada_da_reabertura_admin'):`. **1 linha de teste entra.** Suíte integral, RED cronológico e iPhone físico [nao verificado]. São entregas obrigatórias. `CLAUDE.md:174-177`. [nao verificado]
-
-## 3. A hora
-
-**Antes, na v2 online, a autoridade era o servidor.** O formulário e o POST não enviavam `timestamp_dispositivo` no lado menos do patch. A API usa `timezone.now()` e, sem timestamp informado, conserva `agora`. `app/templates/ponto/bater_ponto_v2.html:386-395` (lado menos), `app/api/views_core.py:507-519`, `app/api/hora_do_aparelho.py:132-139`.
-
-**Nesta peça, o aparelho passou a fornecer a hora online**, quando seu instante está na janela aceita pelo servidor. `app/templates/ponto/bater_ponto_v2.html:387`, `app/api/hora_do_aparelho.py:141-153`.
-
-É possível preservar a autoridade anterior e usar a hora corrigida somente na fila. A página já mede o gap e guarda `tsCorrigido`. `app/static/pwa.js:99-115,129-137`.
-
-O problema é a perda da resposta depois da escrita. Com somente a hora como chave, a primeira gravação usa a chegada e a segunda pode usar o toque corrigido. A unicidade atual é sobre colaborador e instante. `app/ponto/models.py:111`.
-
-Para garantir a repetição, o desenho precisa conservar um identificador do toque e seu desfecho durável. A proposta é reintroduzir `codigo_toque`, agora com consumidor, e reutilizar o recibo do primeiro processamento nas duas portas, inclusive para `ja_registrada` e `ignorada_intervalo`. A atomicidade dessa proposta com a porta existente é [nao verificado]. `app/api/views_core.py:668-700`, `app/ponto/registro_batida.py:231-247`.
-
-## 4. Celular dividido
-
-| Saída | Julgamento |
-|---|---|
-| A. Mostrar nome e pedir confirmação | Identidade declarada pela pessoa, sujeita a confirmação errada. Garantia de autoria [nao verificado]. |
-| B. Guardar sem dono | Permite o toque e impede atribuição automática. Reaproveita identidade nula e guarda existente. `app/static/pwa.js:130-145,189` |
-| C. Como está | Atribui à última conta conhecida, mesmo sem saber quem tocou. `app/static/pwa.js:93-97,130-136` |
-
-**B é a menor saída compatível com a lei.** A pendência fica no aparelho para identificação pelo DP. A tabela `Batida` exige colaborador, portanto a marca definitiva precisa esperar a identificação. A tela atual do DP também exige uma batida já vinculada. `app/ponto/models.py:26`, `app/ponto/views.py:446-458`, `CLAUDE.md:124-126`.
-
-A apresentação segura dessa pendência ao DP ainda precisa ser construída e provada.
-
-## 5. Subida
-
-Ordem atual do deploy: [nao verificado]
-
-1. Arquivos copiados entram na árvore por bind-mount, enquanto processos antigos continuam com módulos em memória. `bin/deploy.sh:3-7`.
-2. `collectstatic` publica os estáticos, seguido da prova de casca e do selo. `bin/deploy.sh:252-283`.
-3. Migração, quando aplicável. `bin/deploy.sh:295-297`.
-4. HUP simultâneo de `saas_core`, `saas_ui` e `mensageria`, seguido da espera pela saída dos workers antigos. `bin/deploy.sh:338-351`.
-
-**Dois pousos resolvem a janela específica de B9 sem linha adicional.** Primeiro, servidor compatível e metadados de identidade, conservando os estáticos antigos. Segundo, publicação do PWA, SW e casca novos. A convivência entre abas durante essa passagem ainda exige prova. `app/core/views.py:589-591`, `app/templates/base.html:16-21`, `bin/deploy.sh:338-351`.
-
-## 6. Desenho menor — orçamento
-
-- Casca guarda toque sem autoria comprovada. V2 conserva autoria da página e protege o toque em curso. `app/static/sem-rede.html:103-124`, `app/static/pwa.js:124-149`.
-- Online usa hora do servidor. Fila conserva hora corrigida. Código estável e recibo durável reconhecem a mesma tentativa nas duas portas. `app/api/views_core.py:517-546`.
-- Após gravação local, tentar enviar com rede. Desfecho desconhecido permanece guardado. `app/static/pwa.js:149,213-222`.
-- **Produto:** `pwa.js` 32, `sem-rede.html` 6, `bater_ponto_v2.html` 18, `triagem/apto.html` 1, bases e marcadores de página 5.
-- **Produto, continuação:** helper de recibo 36, modelo 8, migração 23, duas views API 12, `hora_do_aparelho.py` 8, `registro_batida.py` 12.
-- **Teste:** `navegador_sem_rede.py` 5, `test_batida_sem_rede.py` 14, `test_batida_sem_rede_casca.py` 16, `test_batida_sem_rede_desfecho.py` 32, testes SW 8, pergunta 7, câmera 1, forma JS 4, folha 1. [nao verificado]
-- **Total estimado: 161/183 e 88/88.** Viabilidade da implementação e suficiência dessa distribuição [nao verificado].
-- Saem a cadeia órfã, a atribuição automática na casca, o timestamp bruto no envio online e as expectativas de teste que exigem esses comportamentos. `app/static/pwa.js:93,117-122,369-380`, `app/templates/ponto/bater_ponto_v2.html:387`.
-
-## 7. O que pode subir sozinho
-
-A proteção contra criação concorrente da mesma batida é separável. Se dois envios disputarem a mesma chave, a porta recupera a marca já gravada, evitando o 500 provocado pela colisão. São 14 linhas de produto da peça. `app/ponto/registro_batida.py:185-247`. Seu aval independente depende da prova obrigatória [nao verificado].
-
-## 8. Decisão
-
-**Redesenhar dentro do teto.** Autoria e autoridade da hora precisam ser resolvidas juntas com o reenvio, antes de ativar a casca. O orçamento proposto cabe aritmeticamente, mas ainda não constitui um conserto contado e provado.
-
-O risco potencial de 55 pessoas está registrado. A quantidade de batidas efetivamente perdidas ou atribuídas à pessoa errada é [nao verificado]. `app/docs/BACKLOG.md:2835`.
-
-PERGUNTAS DE LEI: 0
-
-_8680 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8681 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
