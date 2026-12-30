@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 18:43** · publicado em **30/12/2026 18:44** (UTC-3)
+> Ultima resposta processada: **30/12/2026 18:49** · publicado em **30/12/2026 18:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 18:49 · sessao 2ab03439137e · HAIKU-OPERADOR-FAZ · construtor · origem=Code
+
+RESUMO: achado | proximo: Code verificar confirmação do lote | onde: app/core/views_ia.py:195
+
+Troca aplicada em `app/chamados/tests/test_fila_validar_lote.py:470`.
+
+```diff
+-            pk=pk, disputa=disputa, disputa_id=1, chamado_destino_id=None, motivo='orfao_14h',
++            pk=pk, disputa=disputa, colaborador_id=self.colab.pk, disputa_id=1, chamado_destino_id=None, motivo='orfao_14h',
+```
+
+- D-2. O outro dublê usa perguntas reais (`app/core/tests/test_ia_botoes_da_proposta.py:106`).
+- Achado adicional. A confirmação consulta perguntas persistidas pelos PKs fictícios da fila (`app/core/views_ia.py:195`). Possível falha posterior [nao verificado].
+- Mutante. Retirar `colaborador_id=self.colab.pk` restaura o `AttributeError` em `app/core/views_ia.py:153`.
+
+Uma linha de teste trocada, zero de produto. `git diff --check` passou. Suíte [nao verificado]. [nao verificado]
+
+## 30/12 18:47 · sessao 427a9e1ec4fe · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 4 | proximo: seguir a fila | onde: CLAUDE.md:277-281 [nao verificado]
+
+1. **O280 — VERDE.** Teto e última volta autorizados. Dúvidas legítimas podem permanecer. A fatia 2B continua obrigatória antes da troca do motor. CORTES.md:3873,4014. [nao verificado]
+2. **Alívio — VERDE.** Os novos tetos, a retirada dos 15 minutos e a prova dos oito selos são emendas expressas. x_1_aval.txt:3. [nao verificado]
+3. **Ensaio da pele — VERDE.** Duas conferências, isolamento da produção e execução condicionada às travas. Nenhum pouso. x_1_aval.txt:4; .claude/skills/infra-operacional/SKILL.md:14-17.
+4. **GPS — VERDE.** Última volta somente da gaveta. Reavaliação automática permanece registrada separadamente. CORTES.md:4099. [nao verificado]
+5. **Fechamento que cala — VERDE.** Registrar sem construir respeita o aval e a regra de entrada. x_1_aval.txt:6; CLAUDE.md:262-274. [nao verificado]
+
+**Observações**
+- O1. O280 mantém a prova de igualdade dos consumidores atuais, a bateria pela lei e o pouso próprio. CORTES.md:3876-3878. [nao verificado]
+- O2. Alívio tem pouso próprio, preserva a bateria inteira do pre-opus e exige contrato de cinco linhas entregue ao Codex. .claude/skills/raias-e-pouso/SKILL.md:48-49; .claude/skills/suite-e-pistas/SKILL.md:23; .claude/skills/fila-e-dossie/SKILL.md:36.
+- O3. Se incorporar o import tardio, acertar também a frase do CLAUDE.md no mesmo pouso. CORTES.md:2452. A dispensa de ajustar o cabeçalho da volta consta do QUATRO-RESPOSTAS? [nao verificado]. [nao verificado]
+- O4. Anexos utilizados pelo texto fornecido. Avais recentes ausentes da cópia e medidas de produção independentes [nao verificado].
 
 ## 30/12 18:43 · sessao 22d75345366e · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -1062,108 +1095,4 @@ Impacto informado pelo dossiê: uma pessoa, um dia da 8792 e zero minuto de falt
 
 Leitura estática concluída. Hash efetivo da cópia e prova verde informada [nao verificado]. [nao verificado]
 
-## 30/12 17:52 · sessao 1990ac032dbf · FOLHA-GESTAO-ETAPA-4 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 4 | proximo: subir a gaveta sem a marca | onde: app/templates/chamados/partials/_resolver_pessoa.html:163
-
-**1. Os oito atos**
-
-- Caso — usa o dia da pergunta ou `null` para o caso do recorte. Há uma exceção bloqueante descrita abaixo. `app/templates/chamados/partials/_resolver_pessoa.html:163,180`
-- Coletivo — o encerramento usa somente os dias das perguntas efetivamente carimbadas, inclusive quando a seleção atravessa o corte. `app/chamados/services/acoes_disputa.py:306`
-- HE — extrai as datas do campo `dias`, inclusive no lote com minutos. `app/chamados/services/resolver_he.py:78,87`
-- Resolver dia — usa `data` ou todas as `datas` selecionadas. Um sucesso integral marca se pelo menos um dia pertence à competência. `app/templates/chamados/partials/_js_resolver_gaveta.html:167`, `app/templates/folha/gestao.html:58`
-- Cobrança — tanto pelo chamado quanto pelo espelho, fica sem marca. `app/templates/chamados/partials/_js_resolver_gaveta.html:246`
-- Validação integral — usa as referências aceitas e materializadas, incluindo os pares. `app/chamados/views_resolver.py:409`, `app/chamados/services/validacao.py:1418`
-- Troca de plantão — confirmação usa os dois dias do formulário. Desfazer usa os dias registrados na troca. `app/templates/ponto/partials/_troca_de_plantao.html:12,36`
-- Conversa — abrir ou só responder fica sem marca. Responder e encerrar conta como decisão. `app/chamados/services/resolver_caso.py:245`, `app/templates/chamados/partials/_js_resolver_gaveta.html:246`
-
-O ato próprio partindo de zero foi corrigido. O ato vizinho pelo espelho fica sem marca. `app/templates/folha/gestao.html:58-61`
-
-**2. BLOQUEIO 1 — exclusivamente da marca**
-
-A validação individual pode materializar outras perguntas da mesma disputa, inclusive de outra competência.
-
-- A gaveta permite escolher uma pergunta cujo dia difere do dia do caso. `app/chamados/services/resolver_caso.py:112`, `app/templates/chamados/partials/_resolver_pessoa.html:117`
-- A porta `resolver_decidir` chama a validação individual, que também materializa as perguntas anteriormente validadas da disputa inteira. `app/chamados/services/fio.py:1112`, `app/chamados/services/validacao.py:914`
-- Contraexemplo pela porta de produção com corte no dia 10. Caso de 09/11, pergunta pronta de 09/11 e pergunta respondida de 10/11. Validar a segunda pode gravar ambas e quitar a disputa. `app/chamados/services/materializacao.py:2539,2563`
-- O formulário informa somente 10/11 e a resposta dessa porta omite os dias adicionais. A Folha pode ficar com zero casos, sem reconhecer o ato realizado em 09/11. `app/templates/chamados/partials/_resolver_pessoa.html:180`, `app/chamados/views_resolver.py:718`, `app/templates/folha/gestao.html:58`
-
-Execução desse contraexemplo no navegador [nao verificado]. A atribuição incorreta da marca é regressão da volta. `CLAUDE.md:167`
-
-**3. Contratos e gravação**
-
-- Resolver lê o toast e conserva sua própria releitura. Desktop e celular compartilham o consumidor de `msg` e `tipo`. `app/templates/chamados/partials/_js_resolver.html:559`, `app/templates/core/_dialogo.html:84`, `app/templates/base_app.html:145`
-- Fio e lote convencional mantêm suas portas. A validação em massa da Resolver também conserva a resposta anterior. `app/chamados/views_cobrar.py:242,498`, `app/chamados/views_resolver.py:406`
-- Há uma consulta adicional por resposta de encerramento seletivo e por validação integral do chamado. Nenhuma consulta adicional por pergunta. Tempo medido [nao verificado]. `app/chamados/services/acoes_disputa.py:306`, `app/chamados/views_resolver.py:410`
-- A alteração de `acoes_disputa.py` acrescenta somente leitura e composição da resposta. `app/chamados/services/acoes_disputa.py:305-309`
-
-**4. Troca de versão**
-
-- Processo antigo com tela nova pode omitir uma marca por falta das datas ou da janela. Tela antiga com processo novo conserva a regra visual antiga. `app/templates/chamados/partials/_js_resolver_gaveta.html:135,163`, `app/templates/folha/gestao.html:58`
-- Nenhum 500 identificado por leitura. A marca vive no `Set` da página. Execução com versões misturadas [nao verificado]. `app/templates/folha/gestao.html:48,62`
-
-**5. Testes** [nao verificado]
-
-As provas anteriores foram preservadas. Entraram a decisão intermediária sem marca, a última com marca e a cobrança e decisão nos dois lados do corte. `app/folha/tests/test_smoke_gestao_folha.py:691,710,755,785`
-
-**6. Fila e decisão**
-
-- Alcance real de Regularizar disputa. A prévia inclui possíveis dias de outras disputas abertas. `app/chamados/services/materializacao.py:2480`
-- Guarda individual de visibilidade — saldo anterior [nao verificado].
-- Espelho semanal de HE — saldo anterior [nao verificado].
-- Navegador, RED, mutantes, mistura de versões, suíte e teto integral — [nao verificado]. [nao verificado]
-
-**Bloqueio da gaveta em si: 0. Bloqueio da marca: 1.** `CLAUDE.md:166-169`
-
-Pelo aval fornecido, a gaveta pode seguir sem a marca. A localização do novo aval no CORTES.md [nao verificado].
-
-## 30/12 17:45 · sessao f55609eb984d · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: bloqueia 4 | fila 2 | proximo: corrigir os avisos e testar com os detalhes reais dos emissores | onde: app/chamados/services/resolver_caso.py:58
-
-## Bloqueios
-
-1. **`aplicada` promete registro sem prova de batida.** O emissor devolve esse estado pelo carimbo `materializada_em`. Existe teste anterior que espera `aplicada` após um carimbo pela via `VIA_ADMIN_DECIDIU`. A frase nova afirma que a resposta foi registrada no espelho.   [nao verificado]
-   `app/chamados/services/resolver_caso.py:64`, `app/chamados/services/materializacao.py:1009`, `app/chamados/tests/test_e4c_f5_voltaC_sitios.py:117-123`.
-
-2. **O alerta de implausibilidade desaparece.** A guarda permite confirmar perguntas em `ja_satisfeita`, `bloqueada_data`, `bloqueada_paridade` e `bloqueada_competencia`. A condição nova suprime nesses estados o aviso de horário incompatível, embora continue exigindo a justificativa para confirmar.  
-   `app/chamados/services/resolver_caso.py:153-162`, `app/chamados/services/fio.py:486-492`, `app/chamados/rotulos.py:141-145`.
-
-3. **A extração de horários mistura informações.** O emissor usa `hora_local`, cujo formato padrão inclui a data. Um detalhe como `E 21/12 07:00` vira `entrada, 07:00`. Pior, um slot ISO como `2026-12-21T13:45:00-03:00` vira `45:00, 03:00`. Na espera declarado × gravado, também desaparece a identificação de qual horário foi declarado e qual seria gravado. Descumpre T-4.  
-   `app/core/fmt.py:10`, `app/chamados/services/materializacao.py:685-686,830-831,1047-1083`, `app/chamados/services/resolver_caso.py:76-78`.
-
-4. **A tradução apaga instruções necessárias à decisão.** O impedimento de paridade distingue outra metade implausível, data divergente, ordem incorreta e batida vizinha. Todos acabam no mesmo «Confira o dia». Também desaparece o rótulo histórico «anterior a 18/10», expressamente exigido pelo aval anterior e coberto por teste. A situação de batida retratada perde igualmente sua explicação.   [nao verificado]
-   `app/chamados/services/materializacao.py:198-264,295-308,1080-1083,1105`, `app/chamados/tests/test_bug_par_projetado.py:689-690`, `app/chamados/services/resolver_caso.py:66-78`.
-
-## Demais verificações
-
-| Estado ou caminho | Veredito |
-|---|---|
-| `bloqueada_competencia` | Efeito correto para F6, mas perde a orientação de reabrir a competência. `app/ponto/janelas.py:112-115` |
-| `bloqueada_competencia_entregue` | Frase coerente com a preservação para o DP. `app/chamados/services/materializacao.py:915-918` |
-| `ja_satisfeita` | Frase coerente com o reuso da batida existente. `app/chamados/services/materializacao.py:1046-1049` |
-| `recusada_paridade`, `recusada_fato_ocupado` | Traduções coerentes com os respectivos detalhes emitidos. `app/chamados/services/materializacao.py:971-979` |
-| `encerrada_desligamento`, `indisponivel`, `bloqueada_sem_dia_do_fato` | Frases coerentes com os emissores. `app/chamados/services/materializacao.py:994,903-913`, `app/chamados/services/fio.py:473-483` |
-| `resposta` | É usada no botão da gaveta. A coluna e a conferência do lote usam `resposta_lista`. `app/templates/chamados/partials/_resolver_pessoa.html:55`, `app/templates/chamados/resolver.html:122`, `app/chamados/views_resolver.py:366` |
-| Busca, filtro, ordem e contagem | Usam campos próprios. `app/core/filtro.py:171-218`, `app/chamados/services/resolver.py:106-115,194-221` |
-| Chamado nulo | Existe para HE e está protegido. `app/chamados/services/resolver.py:62-91,275-280` |
-| Importação | Existe dependência circular entre módulos, mas o acesso a `resolver.horas` ocorre dentro da função. Falha na subida ou recarga [nao verificado]. `app/chamados/services/resolver.py:20`, `app/chamados/services/resolver_caso.py:30,210` |
-| Consultas | A lista viva carrega o chamado completo e a lavrada inclui `subcategoria` no `.only()`. Meu Dia usa essas mesmas fontes. Aumento de consultas não identificado por leitura. Medição e Folha [nao verificado]. `app/chamados/services/resolver.py:66-71`, `app/chamados/services/resolver_lavrado.py:68-70`, `app/core/views_gestao_campo.py:78-108` |
-| Gravação | A lavra continua guardando as referências e a frase calculada conforme a origem. `app/chamados/services/resolver_caso.py:197-223`, `app/chamados/services/lista_resolver_lavrada.py:173-177` |
-
-## Fila
-
-1. O trecho literal `default do relogio` pertence ao crivo de 00:00 e 07:00. A hora exibida vem da resposta vigente. A frase atende ao aval literal, embora o comentário do juiz caracterize o relógio intocado como ausência de resposta. `app/chamados/services/materializacao.py:711-734`, `app/chamados/services/apresentacao_resposta.py:40-41`, `app/chamados/services/resolver_caso.py:60-62`.
-2. O teste de preservação do texto usa assunto e título idênticos, permitindo que uma cura que troque indevidamente um pelo outro passe. `app/chamados/tests/test_resolver_texto_em_portugues.py:21-22,42-43`.
-
-## Teto e testes [nao verificado]
-
-**60/60 de produto** pelo diff fornecido, com 51 adições e 9 exclusões. **90/90 de teste** conferidas no arquivo. Comparação independente contra a base [nao verificado]. [nao verificado]
-
-O teste de estados injeta detalhes simplificados e desliga a classificação de implausibilidade. Assim, aceita os quatro bloqueios acima, inclusive a perda da data e do significado dos horários. `app/chamados/tests/test_resolver_texto_em_portugues.py:66-90`.
-
-Banco, logs, execução dos testes e ocorrência desses defeitos em produção [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_8912 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8914 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
