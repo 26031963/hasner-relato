@@ -1,7 +1,189 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 22:26** · publicado em **29/12/2026 22:28** (UTC-3)
+> Ultima resposta processada: **29/12/2026 22:29** · publicado em **29/12/2026 22:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 22:29 · sessao 04fb63660053 · ESCOPO-POR-BASE · leitura · origem=Code
+
+RESUMO: achado | portas 4 | casos 18 | proximo: RED da entrada e do escritor de alias | onde: app/colaboradores/services/contas_setores.py:295
+
+## mapa
+
+- **Item (1):** código, conta e reserva do nome anterior já existem. Falta aceitar os dois nomes na entrada. app/colaboradores/services/contas_setores.py:295-303.
+- **Item (2):** existem reserva exclusiva, revisão, transação e trilha. Falta distinguir nome reservado de alias vigente. app/colaboradores/services/contas_setores.py:46-83,178-194.
+- **Item (3):** `_em_preparacao` distingue conta legada de conta nova pela reserva do tipo `anterior`. O admin ainda permite editar o nome da conta classificada. app/core/credenciais.py:313; app/core/admin.py:118-128,167-176.
+- O vínculo da pessoa já tem escritor próprio. app/colaboradores/services/contas_setores.py:352-367.
+- A conta interna criada pelo + nasce inativa e marcada para troca de senha. app/colaboradores/services/contas_setores.py:315-330; app/core/credenciais.py:345-364.
+
+## portas
+
+| Porta | Função | Fonte |
+|---|---|---|
+| Site | `login_view` | app/core/views.py:49-82 |
+| API completa | `api_login` | app/api/views.py:220-268 |
+| API kernel core | `api_login` | app/api/views_core.py:199-247 |
+| Admin | `LoginAdmin` | app/core/admin.py:140-144,281 |
+
+São quatro entradas concretas, correspondentes às três famílias de portas do aval. Site e APIs compartilham o leitor atual. app/api/login_helpers.py:137-183.
+
+Portas relacionadas que devem conservar o comportamento existente.
+
+- Troca de senha pelo site e pelas duas APIs. app/core/views.py:291; app/api/views.py:2889; app/api/views_core.py:1194.
+- Redefinição administrativa. app/core/admin.py:214; app/core/views_usuarios.py:46; app/colaboradores/views.py:1802.
+- Renovação de token e WebView. app/api/urls.py:63-65; app/core/views.py:1254.
+- Painel público encaminha ao admin. app/tenants/views.py:21-25.
+- Trocar de conta como porta independente [nao verificado].
+
+**Recomendação:** concentrar a regra na camada comum de autenticação, conservando a identidade da conta, a validação de senha, as recusas existentes e a compatibilidade das sessões. O ponto definitivo precisa passar pelos quatro testes de entrada. app/api/login_helpers.py:152; app/core/admin.py:140; app/core/signals.py:91-97.
+
+## leitores
+
+| Leitor | Resultado esperado na peça A | Fonte |
+|---|---|---|
+| Busca de Contas | Preservar até B | app/core/views_contas_setores.py:37 |
+| Identificação na lista | Nome gravado e código atual | app/core/views_contas_setores.py:149-156 |
+| Trilha de entrada | Mesma conta e identificação gravada | app/core/views.py:72-74 |
+| Trilha de configuração | Registrar antes e depois do alias | app/colaboradores/services/contas_setores.py:155-175 |
+| Atividades | Conservar autoria e acrescentar frases dos atos novos em B | app/core/atos_de_gestao.py:399-400,721 |
+| Busca de Atividades | Busca pelo alias em B | app/core/views_contas_setores.py:379-398 |
+| Sessão | Conservar a conta identificada atualmente | app/core/signals.py:50-57,83-97 |
+| Token | Conservar identidade e regras de renovação | app/api/views_core.py:22,129 |
+| Usuários e Grupos | Nome gravado | app/templates/core/config/usuarios_ad.html:60,76 |
+| Avisos de credencial | Nome gravado | app/core/credenciais.py:358,372,381 |
+| Relatórios PDF | Nome gravado na autoria | app/relatorios/pdf_base.py:151-184 |
+| Cache de Contas | Leitura sem cache | app/core/views_contas_setores.py:104-117 |
+| Limite efetivo de tentativas em produção | [nao verificado] | [nao verificado] |
+
+Comandos que recebem nome de usuário também dependem da identidade gravada. Exemplos confirmados em `app/core/management/commands/semear_aplicacao_convencao.py:87`, `app/pautas/management/commands/suporte_hasner.py:55` e `app/escala/management/commands/propostas_de_escala.py:53`. A conclusão do censo integral desses comandos permanece [nao verificado].
+
+## escritores
+
+- **Código, reserva e futuro alias:** `contas_setores.py`, com a revisão e trilha do `_ato`. app/colaboradores/services/contas_setores.py:178-194,295-330.
+- Criação de conta pela tela antiga. app/core/views_usuarios.py:288-311.
+- Criação e alteração do login pessoal. app/colaboradores/views.py:1441-1442,1633-1634.
+- O admin grava os campos do formulário de usuário. A nova regra deve recusar alterações de nome da conta classificada e indicar **Contas e setores**. app/core/admin.py:118-128,202-211,232-240.
+- O registro de escritores já atribui a reserva e a conta ao serviço correto. app/core/portas.py:475-480.
+
+## contrato de entrada
+
+| Aspecto | Contrato recomendado |
+|---|---|
+| Fonte | Código e reserva vinculados à mesma conta. app/colaboradores/models.py:755-777. |
+| Unidade | Uma identidade de usuário, uma senha, até um alias vigente. app/colaboradores/models.py:756. |
+| Universo | Contas internas classificadas, preservadas as condições atuais de entrada. app/colaboradores/services/contas_setores.py:197-215. |
+| Exclusões | Campo, contas pessoais, contas protegidas e contas sem código conservam suas regras. app/colaboradores/services/contas_setores.py:208-215,245-252. |
+| Maiúsculas e minúsculas | Comparação pela normalização única da reserva. app/colaboradores/services/contas_setores.py:60,82. |
+| Espaço nas pontas | Preservar a normalização existente e testá-la em todas as portas. app/core/identifiers.py:81-94. |
+| CPF formatado ou simples | Preservar o caminho atual e provar igualdade do número de consultas. app/core/identifiers.py:81-94. |
+| Nome igual entre contas | Recusar a atribuição, inclusive quando houver reserva histórica. app/colaboradores/services/contas_setores.py:56-83. |
+
+## transicoes
+
+Os resultados abaixo são os RED propostos pelo aval. A execução permanece [nao verificado].
+
+| Nº | Caso | Resposta certa | `_em_preparacao` |
+|---:|---|---|---|
+| 1 | Sem código | Entrada atual | Falso |
+| 2 | Ganha código | Nome anterior vira alias | Falso |
+| 3 | Entra pelo código | Mesma conta e senha | Falso |
+| 4 | Entra pelo alias | Mesma conta e senha | Falso |
+| 5 | Alias tirado | Recusa na próxima entrada, reserva mantida | Falso |
+| 6 | Alias reposto | Volta a entrar | Falso |
+| 7 | Alias novo | Aceita se válido e disponível | Falso |
+| 8 | Segundo alias | Recusa | Falso |
+| 9 | Alias com formato de código | Recusa | Falso |
+| 10 | Nome de outra conta, inclusive antigo | Recusa | Igual |
+| 11 | Bloqueada | Entrada recusada | Igual |
+| 12 | Campo | Entrada recusada | Falso |
+| 13 | Interna criada pelo + | Entrada recusada até a virada | Verdadeiro |
+| 14 | CPF simples ou formatado | Resposta e consultas atuais | Igual |
+| 15 | Login pessoal | Resposta atual | Igual |
+| 16 | Painel da Hasner | Resposta atual | Igual |
+| 17 | Token e sessão já abertos | Continuam válidos conforme regras atuais | Igual |
+| 18 | Dois pedidos simultâneos pelo mesmo alias | Apenas uma atribuição válida | Igual |
+
+Fontes das invariantes da tabela: app/core/credenciais.py:313-315; app/colaboradores/services/contas_setores.py:46-83,178-194,295-330; app/api/login_helpers.py:137-183; app/core/signals.py:83-97.
+
+## dado
+
+**Precisa de campo novo.** A reserva atual guarda grafia, normalização, dona e tipo. Ela não representa a vigência do alias. app/colaboradores/models.py:770-777.
+
+Proposta [nao verificado]:
+
+- Adicionar `alias_ativo`, booleano, em `NomeReservadoConta`.
+- Garantir no banco um único alias ativo por conta.
+- Conservar o tipo `anterior` independentemente da vigência.
+- Acrescentar o tipo de reserva para aliases novos.
+- Migration aditiva após `0064_conta_campo`, com semeadura dos aliases anteriores aplicáveis. app/colaboradores/migrations/0064_conta_campo.py:90-92.
+
+As duas colunas que armazenam nomes já estão inventariadas no raspador. O novo booleano dispensa outra coluna textual mascarada. bin/sombra_regras_pessoais.py:97-100.
+
+As transições de alias conservam a resposta de `_em_preparacao` porque a reserva anterior continua existindo. app/core/credenciais.py:313-315.
+
+## testes [nao verificado]
+
+**Existentes que precisam revisão na peça A**
+
+- `test_r1_origem_preserva_login_e_33_direitos` — conservar senha, identidade e direitos, acrescentando a vigência do alias. app/colaboradores/tests/test_contas_setores_escritor.py:63.
+- `test_r5_admin_permite_dona_salvar_o_proprio_nome` — acrescentar recusa de mudança do nome da conta classificada. app/colaboradores/tests/test_contas_setores_escritor.py:168.
+- `test_r6_reserva_sobrevive_a_exclusao_e_a_caixa` — conservar reserva também após remover alias. app/colaboradores/tests/test_contas_setores_escritor.py:172.
+- `test_r9_trilha_falha_desfaz_tudo` — incluir rollback do alias. app/colaboradores/tests/test_contas_setores_escritor.py:210.
+- `test_r12_preparacao_inativa_sem_privilegios_e_sem_login` — continuar recusando conta criada pelo +. app/colaboradores/tests/test_contas_setores_escritor.py:281.
+- `test_R1_R40_caso_JSP04_e_provisoria_so_na_resposta` — conservar identidade e provar entrada pelos dois nomes. app/core/tests/test_contas_setores_tela.py:58.
+- `test_campo_nao_autentica` — conservar recusas nas portas existentes. app/api/tests/test_login_campos.py:38.
+- `test_cpf_formatado_funciona` — acrescentar igualdade de consultas. app/api/tests/test_login_helpers.py:48.
+- `test_S8_api_login_refresh_e_webview` — conservar marca e comportamento de tokens. app/core/tests/test_senha_da_conta_de_gestao.py:241.
+
+**Contratos de fonte**
+
+- Registro de escritor único. app/core/portas.py:475-480.
+- Censo de escritas e validade das portas declaradas. app/core/tests/test_censo_escritas.py:298,354.
+- Inventário de dados pessoais. bin/sombra_regras_pessoais.py:7-8,100.
+- Checagem de import tardio antes da prova. bin/import_tardio_contra_o_ar.py:150-217.
+- Igualdade dos 33 direitos. app/colaboradores/tests/test_contas_setores_catalogo.py:69.
+
+## obras em voo
+
+| Obra | Interseção identificada |
+|---|---|
+| Comboio c52 | Lista exata de arquivos [nao verificado] |
+| Fatia 2 anterior | Contrato cita `credenciais.py` e `login_helpers.py`. app/docs/RELATO.md:25325 |
+| Conta própria de Campo | Compartilha `models.py` e `contas_setores.py`. app/docs/CORTES.md:3567-3578 |
+| Três telas do celular | Dependência da identidade e ligação de Campo. app/docs/CORTES.md:3576 |
+| Peça B | Consome o escritor, os atos admissíveis e a reserva entregues em A. app/core/views_contas_setores.py:487,585-634 |
+
+## padrao
+
+- **Single Writer Principle**, escritor único. app/docs/GLOSSARIO.md:12; app/docs/LEIS.md:65.
+- **Parallel Change / Expand-Contract**, migration aditiva e conservação do dado histórico. app/docs/GLOSSARIO.md:18.
+
+## tamanho
+
+Estimativa de orçamento para construção [nao verificado].
+
+| Arquivo | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| `core/signals.py` ou camada comum equivalente | 32 | |
+| `colaboradores/models.py` | 8 | |
+| Migration aditiva | 29 | |
+| `colaboradores/services/contas_setores.py` | 62 | |
+| `core/admin.py` | 12 | |
+| Inventário de dados pessoais | 2 | |
+| `test_contas_setores_escritor.py` | | 110 |
+| `test_login_campos.py` | | 105 |
+| `test_contas_setores_tela.py` | | 35 |
+| `test_senha_da_conta_de_gestao.py` | | 35 |
+| **Total estimado** | **145/150** | **285/300** |
+
+Cabe em estimativa, com pouca folga. A interface de alias, a busca e a apresentação dos nomes ficam na peça B, conforme a divisão expressa no aval. [nao verificado].
+
+Nenhum arquivo foi alterado. Os sete comandos solicitados foram executados. A suíte, a contagem real do diff, os dados de produção e a confirmação independente do hash permanecem [nao verificado]. [nao verificado]
+
+## perguntas de lei
+
+1. **Se existir conta já classificada cujo nome vigente diverge do nome anterior reservado, qual deve nascer como alias?** A lei do escritor único exige preservar o estado e a trilha, mas não escolhe entre esses dois nomes. app/docs/LEIS.md:65; app/colaboradores/services/contas_setores.py:299; app/core/admin.py:118-128. Recomendo preservar a entrada vigente e a reserva histórica. A existência desse caso no estoque permanece [nao verificado].
+
+PERGUNTAS DE LEI: 1
 
 ## 29/12 22:26 · sessao afc45d229fc5 · ESCOPO-POR-BASE · verificador · origem=Code
 
@@ -932,10 +1114,4 @@ Os comandos exigidos ainda não foram executados. [nao verificado]
 
 Não há laudo válido nesta resposta.
 
-## 29/12 22:18 · sessao 61aa7bfa0c3f · ESCOPO-POR-BASE · verificador · origem=Code
-
-Não consigo concluir a verificação solicitada. O fechamento do D-5 permanece [nao verificado].
-
-O anexo x_9 informa suíte verde no hash indicado, com 23.385 testes executados. [nao verificado independentemente] [nao verificado]
-
-_8558 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8559 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
