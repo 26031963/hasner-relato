@@ -29788,3 +29788,13 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:05 colhido PWA-FILA-OFFLINE-400 construtor_v1/r.rc (04:03 rc=0): volta 1 da batida pronta em 10 minutos, 60 de 60 linhas de produto e 75 de 75 de teste; li o diff, juntei em 92ba0fd54; código certo em r_b7, 41 defeitos em r_b8 atrás dele
 - 04:07 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 r_p3j/r.rc (04:07 rc=1): dos 18 defeitos com o teste mirado, 16 pegos; q01 e v12 passaram pelos testes que escolhi e rodam na tela inteira em r_p3m e r_p3k
 - 04:09 colhido HAIKU-OPERADOR-FAZ construtor_2/r.rc (04:08 rc=0): passada 2 pronta em 16 minutos, 165 de 180 linhas de produto e 240 de 240 de teste; li o diff, juntei em 23f9c1fe3 (refs/rescaldo/haiku-core); código certo em r_h2, defeitos das duas passadas em r_h2m
+- 04:10 colhido PWA-FILA-OFFLINE-400 r_b7x/r.rc (04:09 rc=0): quem anotou a tentativa foi a página que saía: o Chrome avisa "online" 6 ms antes de ela sumir, ela tenta, falha e a batida segue guardada; programa certo, teste comparava também a anotação; acertado em três comparações
+- 04:10 colhido PWA-FILA-OFFLINE-400 r_b8/r.rc (04:08 rc=2): os defeitos não rodaram porque a tela sem rede tinha caído; refeitos em r_b10 atrás de r_b9, no commit 18e576377
+- 04:11 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 r_p3m/r.rc (04:10 rc=0): q01 pego por test_busca_com_e_sem_supervisor_e_com_gente quando roda a tela inteira; faltam v12 e q12
+- 04:11 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: dossiê da conversa em 1 segundo (linha MODAL-LOTE, fatia seguinte à 3) -> Codex leitura, com a base da main; nada se constrói antes da fatia 3 subir
+- 04:13 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 r_p3k/r.rc (04:11 rc=0): v12 caiu por um aviso que demorou, não pela data; o defeito passava de verdade, e o caso que faltava entrou em d4197df16 (só teste, 471 de 500)
+- 04:13 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 r_p3g/r.rc (04:11 rc=1): q12 pego, com o destino errado na lista; o rc 1 é dos 18 que foram para r_p3j; dos 27 falta só v12, em r_p3n
+- 04:13 colhido HAIKU-OPERADOR-FAZ r_h2m/r.rc (04:11 rc=2): os 51 defeitos não rodaram porque o código certo caiu no teste dos botões, altura 0 no navegador; sonda em r_h2x
+- 04:14 colhido CENTRAL-DE-ACAO-LISTA-F5 ensaio_f3/r.rc (04:12 rc=1): o ensaio com 600 pessoas parou na montagem dos dados, faltava dizer de quem é a pergunta; acertado em ensaio_f3b
+- 04:14 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 r_p3n/r.rc (04:14 rc=1): o caso da data digitada passa no código certo e pega o v12; os 27 defeitos da tela estão pegos
+- 04:14 colhido HAIKU-OPERADOR-FAZ r_h2/r.rc (04:14 rc=1): os outros 299 testes verdes; o dos botões caiu porque a IA nasce desligada no teste e o painel não abria (sonda r_h2x); acertado em b7bd17ffd, em r_h3 e r_h3m

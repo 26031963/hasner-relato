@@ -1,7 +1,49 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 04:08** · publicado em **30/12/2026 04:09** (UTC-3)
+> Ultima resposta processada: **30/12/2026 04:14** · publicado em **30/12/2026 04:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 04:14 · sessao 4f3b7cfea1cd · - · - · origem=Ronald (tmux)
+
+- O lote adequado já existe. `carga_da_vida` alimenta células, vínculos, ausências, trilha, testemunhas e turnos do mesmo C6, com uso atual pela Resolver, gestão de campo e calendário. `app/chamados/services/carga_pergunta_viva.py:67-196`, `app/chamados/juizes.py:2870-2894`, `app/chamados/services/resolver_caso.py:386-390`.
+- `turnos_do_colab` custa uma leitura explícita de Batida, mais uma de CelulaDia e uma ou duas de EscalaColaborador quando há histórico pertinente. Consultas auxiliares adicionais [nao verificado]. `app/ponto/turnos.py:3154-3247`, `app/escala/alimentacao.py:160-169`.
+- `classificar_falta` já admite `carga` e relógio, com o mesmo corpo de julgamento. `app/escala/servico_jornada.py:280-293`.
+- O explicador faz uma leitura de batidas cruas por disputa datada. Deve preservar esse universo descritivo ao compartilhar a carga, assim como a testemunha apurável do juiz. `app/chamados/services/explicador.py:120-183`.
+- A proposta textual ignora o prefetch de mensagens ao filtrar e ordenar novamente os followups. `app/chamados/services/declaracao_texto.py:651`, `app/chamados/services/fio.py:597`. O lote de marcos e perguntas por fato existe para reutilização em `app/chamados/services/declaracao_texto.py:595-631`.
+- O selo atual do modal usa 10 chamados e 330 perguntas, teto de 1.238 consultas e sonda por função. `app/chamados/tests/test_selo_teto_modal.py:28-153`, `app/chamados/tests/test_selo_teto_modal.py:187`. A Resolver já prova custo constante entre 1 e 50 casos, por bloco mensal. `app/chamados/tests/test_resolver_lista_autoridades.py:842-886`.
+
+Censo completo dos chamadores diretos identificados e os detalhes das cargas foram encaminhados ao agente principal. Nenhum arquivo alterado.
+
+## 30/12 04:14 · sessao 7449173342d0 · - · - · origem=Ronald (tmux)
+
+## Contrato e portão
+
+- O aval x_2 delimita a fatia como registro, sem construção. A linha MODAL-LOTE na cópia conserva a medida histórica de setembro. `app/docs/TICKETS.md:1163`.
+- A DIA mantém o contrato em 19/20, com 17 sítios encaminhados à O280 e seis congelados. A fatia deve consumir os juízes existentes, sem alterar seu comportamento. Se for indispensável modificar o juiz do turno, encaminhar à dona da obra. `app/docs/CORTES.md:3664`, `app/docs/CORTES.md:3669`, `CLAUDE.md:273-276`.
+- A própria DIA já reduziu o teto do modal de 2837 para 1238 consultas na fixture de 330 perguntas. Os números de setembro exigem nova medição. `app/chamados/tests/test_selo_teto_modal.py:184-187`.
+- Teto sugerido de 250 linhas de produto, 300 de teste e duas voltas [nao verificado]. Parar no primeiro corte que alcance um segundo nas duas amostras, com equivalência de conteúdo e comportamento. [nao verificado]
+- Reaproveitar `CargaDaVida` e `CargaDaJanela` mantém a leitura no juiz atual. `app/chamados/services/carga_pergunta_viva.py:67-174`, `app/ponto/turnos.py:3309-3427`.
+
+## Medição e casos vermelhos
+
+- A sonda `test_profile_e53.py:60-159` já instrumenta o GET real e mede tempo, consultas, chamadas e tamanho da resposta. Ampliar aos quatro juízes da MODAL-LOTE, selecionar previamente os 20 mais pesados e 20 comuns e executar cada GET em transação desfeita, preservando o efeito do lido durante o render e sem persistir seus efeitos. Não encontrei sonda pronta para os 40 casos [nao verificado].
+- Carga da vida de 1 e 4 perguntas gera exatamente três leituras adicionais, com mesmo julgamento. `app/chamados/tests/test_e3_c8b_sem_banco.py:295-313`.
+- Vínculo alimentado deve consumir zero consultas avulsas, incluindo célula sem vínculo e geradora de outro colaborador. `app/escala/tests/test_escala_vigente_pergunta_a_celula.py:118-147`, `app/chamados/tests/test_e3_c8c_orm.py:68-95`.
+- Identidade de instância por pergunta, explicação igual e julgamento C7 preservados. `app/chamados/tests/test_selo_identidade_fio_explicacao.py:62-108`, `app/chamados/tests/test_explicador_disputa.py:46-128`, `app/chamados/tests/test_explicador_disputa.py:167-182`.
+- Lido no modal, idempotência e comportamento distinto do fio completo. `app/chamados/tests/test_paridade_fio_modal_f8.py:62-84`, `app/chamados/tests/test_porta_nota_do_fio.py:235-241`.
+- A comparação integral do HTML deve congelar relógio e normalizar apenas o token CSRF. Há precedente de equivalência de bytes e nós. `app/chamados/tests/test_selo_modal_pior_caso.py:1-19`.
+
+PERGUNTAS DE LEI: 0. O dossiê segue a regra de origem, testemunha, RED, medição e entrada existentes. `CLAUDE.md:9-28`, `CLAUDE.md:255-283`.
+
+## 30/12 04:14 · sessao a07583f174e4 · - · - · origem=Ronald (tmux)
+
+- Central abre o modal, enquanto a página completa tem resumo e histórico GPS próprios. `app/chamados/urls.py:24`, `app/chamados/urls.py:50`, `app/chamados/views.py:790`, `app/chamados/views.py:1015`.
+- O modal calcula três contadores visíveis, faixa de proposta e contagem de órfãos. `app/templates/chamados/partials/modal_fio.html:15`, `:41`, `:665`.
+- Projeção O318 e preparação do formulário do colaborador são despesas evitáveis nesse modal. Seus consumidores estão em `app/templates/chamados/partials/_card_atendimento.html:113` e `app/templates/chamados/partials/_formulario_pergunta.html:17`. Preservar os consumidores do aplicativo e API.
+- Explicação, mensagens e blocos de sistema ficam recolhidos, mas a explicação também alimenta o desenlace visível. `app/templates/chamados/partials/modal_fio.html:119`, `:479`, `app/chamados/services/fio.py:777`.
+- Abertura marca mensagens do colaborador como lidas antes de renderizar, em UPDATE idempotente. Não atualiza PlacarNavbar diretamente. `app/chamados/views.py:1006`, `app/chamados/services/nota.py:132`, `app/core/models.py:494`.
+- Possível latência de rede no render parcial: processador IA consulta status HTTP em cache frio, com timeout de 60 segundos. `app/config/settings/base.py:85`, `app/core/context_processors_ia.py:22`, `app/core/views_ia.py:23`. Participação no tempo medido [nao verificado].
+- Selo atual de 1.238 consultas para 10 chamados e 330 perguntas, com sonda existente por função. `app/chamados/tests/test_selo_teto_modal.py:31`, `:99`, `:187`.
 
 ## 30/12 04:08 · sessao 2bff6f380131 · HAIKU-OPERADOR-FAZ · construtor · origem=Code
 
@@ -1278,156 +1320,4 @@ A fatia 3 depende dos pares fechados, seus intervalos e extremos. A fatia 4 depe
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 01:44 · sessao 348c2cd93632 · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: verde | bloqueia 0 | lista 9 | proximo: suíte inteira | onde: app/colaboradores/services/contas_setores.py:211
-
-**Peça B**
-
-- **(4) CUMPRE.** Sem pessoa conta somente classificadas vagas. Integrais, superusuários ativos. Provisórias, troca obrigatória sem bloqueio. Paradas, ativas sem acesso há 60 dias ou nunca acessadas. Bloqueadas, inativas. As duas últimas excluem Campo e preparação. `app/core/views_contas_setores.py:268`
-- **(4) CUMPRE.** Pílulas filtram faixa e quadros, busca e praça são cumulativas, `setor=CAMPO` direciona o foco e a guarda exige superusuário ativo. `app/core/views_contas_setores.py:103`, `:421`, `:439`; `app/static/js/contas-setores.js:180`.
-- **(5) CUMPRE.** Faixa, conversão obrigatória em lote, exclusão da própria conta com motivo no clique, protegidas apagadas ao final e bloqueadas sem código somente na pílula correspondente. `app/core/views_contas_setores.py:159`, `:439`; `app/colaboradores/services/contas_setores.py:358`; `app/core/credenciais.py:288`.
-- **(5) DIFERE — LISTA 1.** Arrastar e escolher pelo quadro confirmam o código previsto. Entretanto, o formulário de classificação na gaveta permite gravar sem essa confirmação. O mesmo vale para a antiga porta de criação. `app/static/js/contas-setores.js:163`; `app/templates/core/config/_contas_setores_conta.html:64`; `app/core/views_contas_setores.py:655`.
-- **(6) CUMPRE.** Cinco quadros, totais, Criar, código, pessoa, alias, etiquetas, gaveta, busca limitada a oito resultados e De fora. Campo exige pessoa cadastrada e exclui alias e De fora. `app/templates/core/config/_contas_setores_contas.html:25`; `app/core/views_contas_setores.py:611`; `app/colaboradores/services/estrutura.py:550`.
-- **(7) DIFERE — LISTA 2.** Gaveta organizada e atos inadmissíveis omitidos. Cobrir e Encerrar são acrescentados separadamente em `_contexto_gaveta`, fora de `atos_da_conta`. `app/core/views_contas_setores.py:508`, `:520`; `app/templates/core/config/_contas_setores_conta.html:52`.
-- **(8) CUMPRE.** Classificar, criar e retirar a última praça aceitam lista vazia. A gravação afeta somente `ContaPraca`. `app/colaboradores/services/contas_setores.py:148`, `:161`, `:339`, `:399`, `:455`.
-- **(9) CUMPRE** quanto aos inversos, revisão, cobertura encerrada, pessoa inativa a restaurar e exclusão de código, criação, senha e bloqueio. `app/colaboradores/services/contas_setores.py:513`, `:521`, `:528`; `app/colaboradores/services/estrutura.py:521`.
-- **(9) DIFERE — LISTA 3.** Desfazer compara a revisão, mas alterações externas ao escritor podem conservar essa revisão. Um bloqueio pelo desligamento, por exemplo, não invalida necessariamente o Desfazer anterior de alias. `app/colaboradores/services/contas_setores.py:521`; `app/core/credenciais.py:423`.
-- **(10) CUMPRE.** Setores conserva arrastar, Desfazer, Restaurar e Só vê. As três limpezas, frases dos novos atos e busca por alias estão presentes. `app/templates/core/config/_contas_setores_setores.html:3`, `:36`, `:41`; `app/core/views_contas_setores.py:318`, `:394`; `app/core/atos_de_gestao.py:403`.
-- **(11) DIFERE — LISTA 4.** Usa as peças da casa, porém introduz regras locais de apresentação, inclusive sobrescrita de aparência dos botões. A etiqueta superior foi corrigida. `app/templates/core/config/contas_setores.html:15`, `:23`, `:45`. Validação visual nas três larguras consta da prova fornecida. `app/core/tests/test_smoke_contas_setores.py:302`; `x_6_prova.txt:5`.
-
-**Junção e segurança da gravação**
-
-- **(a) DIFERE — LISTA 5.** A consulta aceita `True` e `NULL`, rejeita `False` e exclui código, como na peça A. A entrada conserva uma expressão equivalente própria, sem chamar a definição compartilhada. `app/colaboradores/services/contas_setores.py:173`; `app/core/signals.py:108`.
-- **(b) CUMPRE.** O `atomic(savepoint=False)` interno propaga a falha ao bloco atômico de `_ato`, que desfaz o lote inteiro, incluindo trilha e revisão, mesmo dentro de uma transação do chamador. `app/colaboradores/services/contas_setores.py:211`, `:366`; `app/colaboradores/tests/test_contas_setores_escritor.py:325`.
-- **(c) CUMPRE.** Converter, vincular, alterar alias, praça e seus inversos não escrevem grupos, permissões, `is_staff`, `is_superuser` ou `is_active`. `app/colaboradores/services/contas_setores.py:339`, `:418`, `:445`, `:455`, `:473`, `:528`.
-- A vinculação de Campo conserva o comportamento autorizado de conceder `gestao_campo` ao login pessoal por meio da ligação viva. `app/colaboradores/mixins.py:348`; `app/colaboradores/services/estrutura.py:521`.
-- **(d) CUMPRE.** A trava de revisão serializa as gravações. Revisão velha é recusada, e o JavaScript impede cliques repetidos durante o ato. `app/colaboradores/services/contas_setores.py:46`, `:211`; `app/static/js/contas-setores.js:158`.
-- **(d) DIFERE — LISTA 6.** Converter envia somente identificadores. Uma renomeação externa permitida, conservando os mesmos identificadores, pode alterar o código previsto entre a confirmação e a gravação. `app/static/js/contas-setores.js:186`; `app/colaboradores/services/contas_setores.py:368`; `app/core/admin.py:208`.
-- **(e) DIFERE — LISTA 7.** Na janela merge–recarga, o template novo depende de `faixa` e `quadros_contas`, ausentes no contexto antigo. Também chama `configurarContas`, ausente no JavaScript antigo. As rotas já existentes tornam insuficiente a guarda atual. `app/templates/core/config/_contas_setores_contas.html:10`, `:25`; `app/templates/core/config/contas_setores.html:77`; `app/core/urls.py:52`.
-- **Ordem de subida proposta.** Primeiro `contas-setores.js` e `views_contas_setores.py` com compatibilidade com os templates anteriores, seguido da recarga. Depois os templates novos juntos. O ensaio fornecido simula ausência de rota, sem reproduzir integralmente a mistura de versões acima. `app/core/tests/test_contas_setores_sombra.py:268`.
-- **(f) CUMPRE.** Identidades, praças, titulares, coberturas, aliases e motivos são carregados em lote. O cálculo individual dos 33 direitos saiu da lista. Número fixo por tentativa de leitura, inclusive com a faixa. `app/core/views_contas_setores.py:123`, `:331`; `app/colaboradores/services/contas_setores.py:230`; `app/core/tests/test_contas_setores_sombra.py:184`.
-- **(g) DIFERE — LISTA 8.** A busca devolve HTML com identificador, nome, cargo e posto, sem campo CPF. Entretanto, a página imprime `username` de contas pessoais protegidas que integrem a gestão, podendo exibir CPF usado como login. `app/core/views_contas_setores.py:126`, `:611`; `app/templates/core/config/_contas_setores_contas.html:2`, `:15`; `app/colaboradores/views.py:1442`. Ocorrência em produção [nao verificado].
-
-**Teto, Proibido e prova**
-
-- **Teto B:** contagem manual aproximada dos anexos, 478 linhas de produto e 499 de teste, ante 500/500. Conferência exata [nao verificado]. [nao verificado]
-- **Proibido:** os diffs fornecidos preservam `tem_acao`, a restrição de um alias e os arquivos de ponto, folha, escala e holerite. `x_2_peca_b_produto.patch`; `app/colaboradores/models.py:770`.
-- **FALTA — LISTA 9.** Registro individual dos três pedidos de BACKLOG [nao verificado].
-- **Prova:** o anexo informa 30 defeitos detectados na rodada anterior e a detecção do restante na rodada final, com 44 e 177 testes verdes no código certo. `x_6_prova.txt:5`, `:39`. [nao verificado]
-- **Pouso:** zero regressões bloqueantes identificadas na peça B. A decisão da peça A permanece fechada. A comparação efetiva dos 33 direitos e das entradas em produção continua [nao verificado]. `x_5_decisao_da_peca_a.md:24`. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 01:25 · sessao 9ebe6b8531eb · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: verde | bloqueia 0 | lista 2 | proximo: suíte inteira | onde: app/templates/chamados/painel_gestao.html:17
-
-**(1) CUMPRE.** O botão mostra apenas Validar em lote, abre a prévia e perdeu a consulta automática. A rota e a função saíram. A única referência restante é o teste que exige sua ausência. Nenhuma outra chamada encontrada na cópia. `painel_gestao.html:17`, `app/chamados/urls.py:48-50`, `app/chamados/views_cobrar.py:446-455`, `app/chamados/tests/test_fila_validar_lote.py:433-437`.
-
-**(2) Mesma regra.** A prévia continua classificando perguntas, selecionando a classe A, respeitando o teto de 200 e contando chamados distintos. Saiu somente a classificação antecipada da abertura. `app/chamados/services/validacao.py:1587-1615`, `app/chamados/views_cobrar.py:463-472`, `app/templates/chamados/partials/_lote_preview.html:13-14`.
-
-**(3) Subida.** O template novo funciona com as rotas antigas. A prévia permanece disponível antes e depois da recarga. Uma página antiga já aberta conserva o número que recebeu. `app/templates/chamados/painel_gestao.html:17`, `app/chamados/urls.py:48-50`.
-
-- **LISTA 1:** se o GET antigo ainda estiver pendente quando a rota desaparecer, poderá receber 404 e mostrar “Não deu: Endereço não existe mais.” O botão continua abrindo a prévia. F5 atualiza o rótulo. `app/templates/core/_dialogo.html:61-73`, `app/templates/chamados/painel_gestao.html:17`. Ocorrência real [nao verificado].
-
-**(4) HTMX.** Identidade byte a byte confirmada por `cmp` e SHA-256 dos dois arquivos. O hash coincide com o selo em `app/core/tests/test_smoke_chromium.py:237-241`.
-
-- Nenhuma tela referencia o arquivo novo. `app/templates/base.html:19`, `app/templates/base_app.html:19`.
-- Service worker não o inclui no pré-cache nem no cálculo da versão. `app/static/sw.js:3-12`, `app/core/views.py:542-566`.
-- O deploy prevê collectstatic antes da recarga e da prova de casca. `bin/deploy.sh:242-276`.
-- O `node_check.sh` incluirá o arquivo na checagem sintática. `bin/node_check.sh:30-37`. Resultado [nao verificado], Node indisponível na cópia.
-- Os selos de posição e navegação excluem arquivos `.min.js`. `app/core/selo_js.py:79`, `app/core/tests/test_selo_volta_ao_contexto.py:417`.
-
-**(5) Correto.** Publicar primeiro o arquivo evita citar um caminho ausente do manifesto. As duas molduras e o mapa continuam com seus endereços atuais. `bin/deploy.sh:262-276`, `app/templates/base.html:19`, `app/templates/base_app.html:19`, `app/templates/chamados/fio_colaborador.html:304`.
-
-**(6) Testes.** As duas classes herdam o relógio congelado da cena. A data explícita equivale à data anterior do teste, e a comparação do SLA usa o mesmo instante. `app/chamados/tests/test_resolver.py:28-44`, `app/chamados/tests/test_resolver_decide.py:42`, `app/chamados/tests/test_resolver_mais_fio.py:55`, `app/chamados/tests/test_resolver_mais_portas.py:80`.
-
-- O selo de diálogo exclui o caminho exato do HTMX. `app/core/tests/test_contract_l8_dialogo.py:64`.
-- **LISTA 2:** o selo de interpolação exclui por substring. Atualmente alcança somente o fornecedor pretendido, mas poderá excluir outro arquivo próprio cujo caminho contenha esse nome. `app/core/tests/test_contract_template_bem_formado.py:127-137`.
-- A troca na lista do dia civil conserva ambas as funções, alterando apenas a ordem. `app/core/tests/test_medida_turno_do_par.py:403-404`.
-- O anexo de prova registra 179 testes verdes, quatro defeitos plantados detectados e 235 testes da casa verdes após as correções. `x_3_prova.txt:2-10`. [nao verificado]
-
-**(7) Teto.** Pelo recorte fornecido da fatia 1, produto +2/-15 e teste +22/-4. Cabe contando as linhas que entram, conforme o precedente de `app/docs/CORTES.md:2881` e `app/docs/RELATO.md:83`. Fonte do recorte: `x_2_diff.patch`.
-
-A cópia está sem metadados Git. O `git show --numstat` e a atribuição exata por commit ficaram [nao verificado]. Produção e suíte inteira [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 01:23 · sessao e5611ad30db7 · PWA-FILA-OFFLINE-400 · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão executar RED-CERTO e conferir concorrência R07 | onde: app/core/tests/test_batida_sem_rede.py:79
-
-### Entrega
-
-Cura e testes escritos na cópia, com o teste construído primeiro. [nao verificado]
-
-- Identidade assinada pelo servidor, contendo somente o número do colaborador. `app/api/identidade_da_batida.py:7`
-- Fila com identidade, código do toque e instante original, preservando o IndexedDB existente. `app/static/pwa.js:109–123`
-- Conferência de autoria nas duas APIs antes da escrita e da deduplicação. `app/api/views_core.py:398`, `app/api/views.py:419`
-- Chromium com HTTP local, service worker ativo, cookies reais e corte efetivo da conexão. `app/core/tests/navegador_sem_rede.py:43–98`
-
-### Teto
-
-| Arquivo | Linhas novas |
-|---|---:|
-| `api/identidade_da_batida.py` | 20 |
-| `api/views.py` | 6 |
-| `api/views_core.py` | 6 |
-| `core/context_processors.py` | 2 |
-| `static/pwa.js` | 16 |
-| `templates/base.html` | 2 |
-| `templates/base_app.html` | 2 |
-| **Produto** | **54/160** |
-| `core/tests/navegador_sem_rede.py` | 112 |
-| `core/tests/test_batida_sem_rede.py` | 118 |
-| **Teste** | **230/230** | [nao verificado]
-
-Contagem pelo `git diff --numstat` contra a BASE, acrescida dos três arquivos novos ainda sem registro no índice.
-
-### RED escritos
-
-| Caso | Testemunha |
-|---|---|
-| R05 — Troca A → B → A, com recuperação da hora original | `test_batida_sem_rede.py:48` |
-| R06 — Pendência antiga sem dono | `test_batida_sem_rede.py:62` |
-| 409 — Sessão trocada em aba aberta | `test_batida_sem_rede.py:66` |
-| R07 — Dois envios concorrentes | `test_batida_sem_rede.py:79` |
-| R08 — HTTP 500 depois da escrita | `test_batida_sem_rede.py:82` |
-| R12 — Recarga sem rede, `expectedFailure` da fatia 2 | `test_batida_sem_rede.py:86` |
-| R02 — HTTP 400 apaga a pendência, `expectedFailure` da fatia 3 | `test_batida_sem_rede.py:91` |
-| Assinatura adulterada, autoria, compatibilidade Android e paridade das APIs | `test_batida_sem_rede.py:95` |
-| Meta restrita ao colaborador nas duas cascas | `test_batida_sem_rede.py:112` |
-
-Reprodução efetiva dos defeitos e resultado dos testes **[nao verificado]**, conforme a execução reservada à sessão. [nao verificado]
-
-### Mutantes para o Code
-
-| Arquivo e linha | Trecho literal e troca | Teste que deve morrer | [nao verificado]
-|---|---|---|
-| `app/static/pwa.js:145` | Trocar a guarda por `if (!b.identidade_batida) continue;` | R05 |
-| `app/api/identidade_da_batida.py:18` | Retirar `== str(colaborador_id)`, aceitando qualquer assinatura válida | Duas portas |
-| `app/api/views_core.py:399`, `app/api/views.py:420` | Mover `if not identidade_confere(...)` para depois de `registrar_batida(...)` | Duas portas |
-| `app/static/pwa.js:176` | Trocar `resp.status === 400` por `resp.status === 400 \|\| resp.status === 409` | Retenção 409 |
-| `app/static/pwa.js:145` | Trocar a guarda por `if (b.identidade_batida && b.identidade_batida !== identidadeDaPagina) continue;` | R06 |
-| `app/static/pwa.js:337` | Retirar `salvarConfig('identidade_batida', identidadeDaPagina)` | R05 |
-| `app/static/pwa.js:154` | Retirar `form.append('codigo_toque', b.codigo_toque)` | R07 e R08 |
-| `app/api/identidade_da_batida.py:13` | Trocar `return 'da_fila' not in dados` por `return True` | Duas portas |
-| `app/templates/base.html:17`, `app/templates/base_app.html:17` | Retirar a `meta` de identidade de qualquer casca | Meta nas duas cascas |
-
-### Achado B-7
-
-Existe uma janela de corrida entre a consulta da batida existente e sua criação. A chave única impede duas linhas com o mesmo colaborador e instante, mas o segundo pedido concorrente pode receber erro em vez do mesmo recibo. `app/ponto/registro_batida.py:201–205,229–232`, `app/ponto/models.py:111`
-
-O R07 exige dois HTTP 200 com o mesmo ID. Sua reprodução está **[nao verificado]**. O escritor permanece fora do diff, conforme B-7.
-
-### Conferência e saldo
-
-- AST Python, sintaxe JavaScript em V8 e `git diff --check` conferidos.
-- Suíte, mutantes e teste existente do SW pendentes de execução pela sessão. `app/core/tests/test_sw_offline_fallback.py:79`
-- Fatia 2 conserva o RED da recarga. Fatia 3 conserva o RED do HTTP 400 e recebe câmera e desfechos restantes.
-- HEAD preservado em `1a5294c403ccdb9cf510faf4661412f35e564777`.
-
-**PERGUNTAS DE LEI: 0**
-
-_8646 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8649 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
