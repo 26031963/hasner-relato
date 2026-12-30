@@ -1,7 +1,77 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 02:22** · publicado em **30/12/2026 02:23** (UTC-3)
+> Ultima resposta processada: **30/12/2026 02:27** · publicado em **30/12/2026 02:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 02:27 · sessao 6d7e12984102 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED e mutantes | onde: app/templates/chamados/painel_gestao.html:339
+
+Construção entregue na cópia, sem commit. `git diff --check` sem ocorrências. [nao verificado]
+
+Execução da suíte, certificação dos mutantes, tempos de resposta e fotografias das três larguras [nao verificado]. [nao verificado]
+
+## Teto da passada
+
+| Entrega | Linhas entrando | Teto |
+|---|---:|---:|
+| Produto | 150 | 150 |
+| Testes existentes | 23 | | [nao verificado]
+| Smoke novo | 152 | |
+| **Total de testes** | **175** | **175** | [nao verificado]
+
+Numstat conferido contra `e472cce9c129073c46de09574c70abf38382c591`. O arquivo novo foi contado separadamente.
+
+## Cura entregue
+
+- Barra limpa, pílulas ordenadas e controles de Colunas restritos à detalhada. `app/templates/chamados/painel_gestao.html:13,46,217`
+- Números provenientes da lista, com proteção contra placar antigo e respostas atrasadas. `app/templates/chamados/painel_gestao.html:261,339,381`
+- Atualização após abertura da conversa, resposta, decisão, cobrança e devolução. `app/templates/chamados/painel_gestao.html:368,434,463,539`
+- Devolver pela porta existente, com confirmação, motivo e recusas exibidas na gaveta. `app/templates/chamados/painel_gestao.html:452`, `app/chamados/views_arquivar.py:60,199`
+- Telefone já disponível no cabeçalho da conversa. `app/templates/colaboradores/partials/_cabecalho_ficha.html:9`
+
+Mantive a semântica existente da aba explícita de encerrados. Escolher uma pílula de trabalho volta à fila ativa e mantém os demais filtros. `app/templates/chamados/painel_gestao.html:435`, `app/chamados/services/painel.py:334`
+
+A exigência de assinatura do desligado permanece sob as condições da porta atual. `app/chamados/views_arquivar.py:80`
+
+## Testes alterados [nao verificado]
+
+| Teste | Motivo | [nao verificado]
+|---|---|
+| `app/chamados/tests/test_central_rapida.py:209` | R10 verifica barra limpa, ordem das pílulas, gaveta única e fragmento detalhado. |
+| `app/chamados/tests/test_smoke_central_limpa.py:37` | Caso de origem com mouse nas três larguras e teclado real em 1366. Também cobre atraso, placar antigo e recusas. |
+| `app/chamados/tests/test_badge_topo_coerente.py:61` | Retirada da manchete da Central, preservando a prova da navbar. |
+| `app/core/tests/test_ui12_nenhum_numero_sem_rotulo.py:39` | Retirada da manchete e do contador do resumo. |
+| `app/chamados/tests/test_ui45_a_gaveta_nao_engole_a_acao.py:202` | Contador somente na detalhada. |
+| `app/chamados/tests/test_smoke_central_abre_resolver.py:44` | Arquivados passa a abrir a gaveta. |
+| `app/core/tests/test_smoke_drawer_resposta_atrasada.py:156` | Atualiza o seletor e o título da gaveta, preservando a prova de resposta atrasada. |
+
+## Defeitos a plantar
+
+Resultado dos mutantes [nao verificado].
+
+| Decisão | Arquivo e trecho literal | Troca | Teste que deve cair | [nao verificado]
+|---|---|---|---|
+| P-1 | `app/templates/chamados/painel_gestao.html:13` — `<h1 class="hx-title">Central de Atendimento</h1>` | Acrescentar a antiga legenda `Gestão de chamados · Grupo Juliani`. | R10 |
+| P-2 | `app/templates/chamados/painel_gestao.html:217` — `{% if not modo_resumo %}` | `{% if True %}` | R10 |
+| P-3 | `app/templates/chamados/painel_gestao.html:445` — `pedirLista(1);` | `pedirLista(_paginaAtual());` | `test_detalhada_e_resposta_atrasada` |
+| P-4 | `app/templates/chamados/painel_gestao.html:97` — `onclick="abrirBuscaArquivados()"` | `onclick="setVerboFiltro(this,'arquivado')"` | `test_caso_de_origem` |
+| P-5 | `app/templates/chamados/painel_gestao.html:339` — comparação dos carimbos com `Date.parse` | `if (true) {` | `test_lavrado_velho_so_atualiza_equipe` |
+| P-6 | `app/templates/chamados/painel_gestao.html:539` — `atualizarListaCentral();` | Apagar a chamada após a abertura do fio. | `test_caso_de_origem` |
+| P-6 | `app/templates/chamados/painel_gestao.html:261` — `hx-sync="#lista-chamados:replace"` | Remover o atributo. | `test_detalhada_e_resposta_atrasada` |
+| P-7 | `app/templates/chamados/painel_gestao.html:454` — `btn.disabled = true;` | `btn.disabled = false;` | `test_caso_de_origem` |
+| P-7 | `app/templates/chamados/painel_gestao.html:462` — `erro.textContent = (d.erros \|\| [d.erro]).join(' \| ');` | `erro.textContent = '';` | `test_devolver_recusas_na_gaveta` |
+| P-8 | `app/templates/chamados/partials/_lista_chamados.html:84` — `{% elif item.verbo == "cobrar" %}` | Restaurar o botão com `title="Resgatar: devolve o chamado a fila agora"`. | R10 |
+| P-9 | `app/templates/chamados/painel_gestao.html:468` — evento `DOMContentLoaded` | Restaurar a abertura automática da primeira `.linha-chamado`. | `test_detalhada_e_resposta_atrasada` |
+| P-10 | `app/templates/chamados/partials/modal_fio.html:14` — `{% include "colaboradores/partials/_cabecalho_ficha.html" with ficha=ficha %}` | Remover o include. | `test_caso_de_origem` |
+
+## Conferência do Ronald
+
+1. Abrir a Central em 1920, 1366 e 375 px e conferir a barra e a conversa. `app/chamados/tests/test_smoke_central_limpa.py:37`
+2. Clicar Mensagens, abrir a pessoa, responder e decidir. Conferir a atualização das pílulas e da lista.
+3. Abrir Arquivados, devolver um chamado e conferir a fila. Repetir o percurso pelo teclado. `app/chamados/tests/test_smoke_central_limpa.py:78`
+
+**PERGUNTAS DE LEI: 0**
 
 ## 30/12 02:22 · sessao 9f558e2bac37 · GESTAO-DE-CAMPO-PAGINA-UNICA-F3 · construtor · origem=Code
 
@@ -1111,38 +1181,4 @@ Quedas dos mutantes, caso de origem de 654 minutos, demais casos e censo final *
 
 **PERGUNTAS DE LEI: 0**
 
-## 30/12 00:48 · sessao 792a2b33f160 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/templates/chamados/painel_gestao.html:17
-
-Fatia 1 construída na cópia, sem commit. O botão mostra `Validar em lote` e conserva o clique, o `title` e o `data-lote-botao`. [nao verificado]
-
-### Numstat contra a base
-
-| Arquivo | Entram | Saem |
-|---|---:|---:|
-| [painel_gestao.html](templates/chamados/painel_gestao.html) | 1 | 1 |
-| [views_cobrar.py](chamados/views_cobrar.py) | 1 | 13 |
-| [urls.py](chamados/urls.py) | 0 | 1 |
-| [test_fila_validar_lote.py](chamados/tests/test_fila_validar_lote.py) | 22 | 4 |
-
-**Teto cumprido:** produto 2/15, testes 22/30. [nao verificado]
-
-### REDs e mutantes
-
-| RED | Defeito a plantar | Teste que deve cair | [nao verificado]
-|---|---|---|
-| R1 | Em `painel_gestao.html:17`, trocar `Validar em lote` por `Validar em lote as <span hx-get="/chamados/validar-lote/contagem/" hx-trigger="load" hx-swap="innerHTML">…</span> coerentes`. | `test_MORDE_a_central_abre_com_botao_sem_contagem`, linha 423. |
-| R2 | Em `urls.py:46`, inserir `path("validar-lote/contagem/", views_cobrar.lote_preview, name="lote_contagem"),`. | `test_MORDE_a_rota_de_contagem_do_lote_nao_existe`, linha 433. |
-| R3 | Em `views_cobrar.py:468`, trocar `'rotulo_lote': f['rotulo_lote']` por `'rotulo_lote': ''`. | `test_a_previa_da_central_lista_so_a_e_conta_o_resto`, linha 389. |
-| R4 | Em `painel_gestao.html:17`, trocar `Validar em lote` por `Validar em lote coerentes`. | `test_o_botao_esta_na_central`, linha 415. |
-
-A fixture do R3 vincula explicitamente a pergunta a um chamado para exigir `1 pergunta em 1 chamado` (`test_fila_validar_lote.py:390`).
-
-LEI-AKITA: origem=app/templates/chamados/painel_gestao.html:17, testemunha=fila_validar_classificada, RED=test_fila_validar_lote, quem-mais-le=lote_preview (views_cobrar.py:465) e views_ia.py:151, juizes novos=0, padrao=Single Source of Truth.
-
-**Conferência:** sintaxe Python e `git diff --check` passaram. REDs, mutantes, suíte e acesso em produção [nao verificado], conforme o rito de entrega. [nao verificado]
-
-Perguntas de lei: 0.
-
-_8636 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8637 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
