@@ -30014,3 +30014,13 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:05 HAIKU-OPERADOR-FAZ consertos do laço aplicados, 500 e 650 exatos; prova r_v2 pegou os 18 defeitos e derrubou 3 testes no código certo, consertados; r_v2b em curso
 - 08:06 colhido CENTRAL-DE-ACAO-LISTA-F4 tempo_clique2/r.rc (08:04 rc=0): em produção, 15 decisões reais desde a subida: 1,2 s no comum e 1,8 s na pior, quase tudo a montagem da tabela
 - 08:06 PWA-FILA-OFFLINE-400: o desenho dos dois defeitos antigos virou AVISO no topo, com uma recomendação só; nada se constrói sem a palavra do Ronald
+- 08:10 colhido UNIFORMES verif_3/r.rc (08:07 rc=0): bloqueia 1, quem cobre todos os postos sem ser de papel irrestrito; medido em produção: 26 contas abrem a tela e as 26 cobrem todos os postos ativos, 5 delas supervisão por empresa. LAÇO disparado (duas leituras seguidas com bloqueio): decisão no Codex em laco_u3
+- 08:10 colhido CENTRAL-DE-ACAO-LISTA-F5 r_f3v7/r.rc (08:08 rc=1): seis grupos certos verdes, 5 de 7 defeitos pegos; os 2 que escaparam ganharam teste e correm em r_f3v7b
+- 08:10 colhido O280 construtor_f2v3/r.rc (08:06 rc=0): 59 de 60 linhas de produto e 40 de 40 de teste. Recontado na produção pela porta de verdade, nos mesmos quatro meses: sobra ZERO; ficam 192 blocos em dúvida, todos com motivo (dia que depende da saída que falta 70, sem saída 74, marca disputada 42, ata completa que contradiz 6). Eram 1.822 em dúvida, 1.279 de sobra
+- 08:10 RETOMA-VAGA e COLHE-AUTO repetidos (08:10): já recebidos às 07:39, seguem valendo
+- 08:14 colhido HAIKU-OPERADOR-FAZ r_v2b/r.rc (08:09 rc=1): três dos quatro grupos certos verdes; sobrou 1 teste vermelho no quarto, consertado no próprio teste (quem não vê a pessoa nem chega ao sim)
+- 08:14 colhido HAIKU-OPERADOR-FAZ r_v2c/r.rc (08:10 rc=0): o quarto grupo verde, 50 testes, e o defeito novo do portão pego; leitura de fecho no Codex em verif_v2
+- 08:14 colhido PWA-FILA-OFFLINE-400 r_d3b/r.rc (08:11 rc=0): código certo verde e os 15 defeitos pegos; segunda leitura no Codex em verif_d2
+- 08:14 colhido CENTRAL-DE-ACAO-LISTA-F5 r_f3v7b/r.rc (08:10 rc=0): código certo verde e os defeitos que faltavam pegos; leitura de fecho no Codex em verif_f3v7
+- 08:14 DESPACHO CENTRAL-DE-ACAO-LISTA-F5 arquivo por mês: dossiê do servidor -> Codex (DOSSIE/arquivo_mes); construtor -> Codex, assim que o dossiê voltar
+- 08:14 O280: prova da última volta em curso (r_f2v3), 3 grupos do código certo e 29 defeitos, 12 deles novos

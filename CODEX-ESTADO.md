@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 08:07** · publicado em **30/12/2026 08:09** (UTC-3)
+> Ultima resposta processada: **30/12/2026 08:11** · publicado em **30/12/2026 08:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 08:11 · sessao ab232d560d7c · UNIFORMES · verificador · origem=Code
+
+RESUMO: verde | bloqueia 0 | lista 3 | proximo: montar os dois pousos | onde: app/colaboradores/services/uniformes.py:34
+
+**(1) Mesma classe? SIM.**
+
+- x_2: «Uma conta da empresa B pode receber um pedido de posto desativado da empresa A». `x_2_leitura_anterior.md:11`
+- x_3: «alcance integral confundido com cobertura circunstancial». `x_3_leitura_nova.md:9`
+
+**(2) QUANTO AFETA?** 26 contas cobrem todos os postos ativos, incluindo as cinco de supervisão. As cinco estão **dentro** da frase do aval. Zero contas medidas fora dessa condição. `x_5_alcance.txt:3-6`, `app/colaboradores/mixins.py:215-224`. Quantidade de pedidos e colaboradores afetados [nao verificado].
+
+**(3) DECIDIDO PELA LEI CLAUDE.md:166-174 e 14-16: A | contestavel.**
+
+- PRINCÍPIO: nenhum bug contrário à condição literal foi demonstrado pela medida fornecida. `CLAUDE.md:166-174`, `x_5_alcance.txt:3-6`
+- LEI-AKITA 2: `recorte` consulta a autoridade existente, `get_postos_visiveis`. Um filtro próprio por papel acrescentaria outra regra de alcance. `app/colaboradores/services/uniformes.py:31-37`
+- Mantém-se x_4 dentro do teto autorizado. `x_1_aval.txt:1`
+
+**(4) Cria porta para alguém que não pode? NÃO**, pela condição literal fornecida. Continuam exigidos o direito de acesso, o recorte aplicável e as permissões de edição para os atos. `app/colaboradores/services/uniformes.py:22-37,74-106`
+
+**LISTA (3)**
+
+- Cobertura circunstancial e universo vazio, apontados em x_3. `app/colaboradores/services/uniformes.py:34`
+- Consulta adicional de identificação da conta de campo. `app/colaboradores/mixins.py:340-345`
+- Reversão da migration elimina as novas tabelas e trilhas. `app/colaboradores/migrations/0065_uniformes.py:22-54`
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 08:07 · sessao 5dd8a66103e4 · UNIFORMES · verificador · origem=Code
 
@@ -1843,282 +1870,4 @@ Após a troca, nenhum caminho impeditivo adicional foi demonstrado entre B1 e B2
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 07:06 · sessao 27c039d5ba84 · PWA-FILA-OFFLINE-400 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 6 | lista 8 | proximo: reduzir mediante aval ou encerrar a obra | onde: app/ponto/registro_batida.py:202
-
-A marca resolve a repetição sequencial de uma batida que efetivamente chegou a ser gravada. O código ainda permite fabricar outra batida ou absorver um toque novo em determinadas situações. `app/ponto/registro_batida.py:189-209,235-246`.
-
-A casca desligada reduz a exposição, mas a fila da v2 continua habilitada. `app/config/settings/base.py:168`; `app/static/pwa.js:406`.
-
-## 1. Conferência das decisões
-
-| Decisão | Veredito | Caminho de produção |
-|---|---|---|
-| E-1 | **DIFERE** | Marca transmitida, conservada na fila e consultada na escrita. A garantia de unicidade permanece incompleta. `app/templates/ponto/bater_ponto_v2.html:383-409`; `app/static/pwa.js:205-206`; `app/ponto/registro_batida.py:202-246` |
-| E-2 | **CURADO** | O instante nasce depois do Sim. `app/templates/ponto/bater_ponto_v2.html:382-383` |
-| E-3 | **DIFERE** | Igualdade implementada no toque e no Sim. A identidade local pode permanecer desatualizada durante o logout. `app/static/pwa.js:93-97,122,253` |
-| E-4 | **CURADO** | Indicadores presentes na v2 e na triagem. A pergunta pode aparecer na própria tela de bater. `app/templates/ponto/bater_ponto_v2.html:131-132`; `app/templates/ponto/triagem/apto.html:3-4`; `app/static/pwa.js:246-280` |
-| E-5 | **DIFERE** | Exceções tratadas liberam o toque. Uma promessa pendente de leitura do banco ainda pode impedir o POST. `app/templates/ponto/bater_ponto_v2.html:384,413-414` |
-| E-6 | **DIFERE** | Colaborador staff recupera a identidade. Gestão sem cadastro ainda pode abrir o banco quando o navegador não oferece `indexedDB.databases`. `app/core/context_processors.py:47-50`; `app/templates/base.html:16-17`; `app/templates/base_app.html:16-17`; `app/static/pwa.js:6,95-96` |
-| E-7 | **CURADO** | Padrão desligado e chave incorporada à versão do SW. `app/config/settings/base.py:168`; `app/core/views.py:564,576,592` |
-| E-8 | **CURADO** | Saiu o escritor de `ntp_calculado_em`. A sonda observa `ntp_gap`. `app/static/pwa.js:99-112`; `app/core/tests/navegador_sem_rede.py:61` |
-
-### Os oito bloqueios de x_3
-
-| Bloqueio | Veredito |
-|---|---|
-| B4 — Autoria | **DIFERE.** A comparação com identidade vazia foi curada. Resta a dependência da atualização local da identidade. `app/static/pwa.js:93-97,122,253` |
-| B5 — Repetição | **DIFERE.** A marca resolve o reenvio sequencial após escrita. Ainda existem caminhos de repetição indevida. `app/ponto/registro_batida.py:202-246` |
-| B6 — Toque preso | **DIFERE.** O `finally` resolve rejeições. Espera indefinida permanece possível. `app/templates/ponto/bater_ponto_v2.html:384,414` |
-| B9 — Publicação | **FALTA.** Ordem operacional definida, execução e ensaio entre versões [nao verificado]. `bin/deploy.sh:252-255,335-351` |
-| B10 — Colaborador staff | **CURADO.** A identidade precede a ramificação staff. `app/core/context_processors.py:47-50` |
-| B11 — Órfão | **CURADO.** Retirada de `ntp_calculado_em`. `app/static/pwa.js:108-112` |
-| B12 — Prova | **FALTA.** Dependência do teste de folha restaurada. Suíte integral no hash final [nao verificado]. `app/folha/tests/test_os6_botao_do_dia_c5.py:113`; `CLAUDE.md:175-177` |
-| B13 — Teto | **CURADO.** A volta entra com 60 linhas de produto e 45 de teste, pela contagem do anexo x_6. Correspondência com Git [nao verificado]. | [nao verificado]
-
-B7 e B8 permanecem curados. Há tentativa após guardar, tentativa por minuto e encaminhamento de 409 ou resposta 200 inconclusiva para a fila. `app/static/pwa.js:141-142,406`; `app/templates/ponto/bater_ponto_v2.html:184,401-409`.
-
-## 2. A marca do toque até a escrita
-
-Caminho comum:
-
-`app/templates/ponto/bater_ponto_v2.html:383-409` → `app/static/pwa.js:115-128,205-206` → `app/api/views_core.py:517-519,668-682` ou `app/api/views.py:538-540,684-698` → `app/ponto/registro_batida.py:202-209,237-239`.
-
-### Caso de origem
-
-Primeira gravação às 11h30. Aparelho dez minutos adiantado, sem gap medido. A marca fica em 11h40.
-
-| Reenvio | Resultado, supondo que a primeira escrita terminou |
-|---|---|
-| 11h31 | Pode encontrar a batida pela janela de cinco minutos. Se passar dessa consulta, encontra pela marca. |
-| 11h36 | A janela pode deixar de encontrar a primeira. A igualdade da marca recupera a existente. |
-| 12h10 | A hora efetiva passa a ser 11h40. A igualdade da marca ainda recupera a batida das 11h30. |
-
-Fundamento dos três casos em `app/api/hora_do_aparelho.py:135-153`; `app/api/views_core.py:539-546`; `app/ponto/registro_batida.py:202-209`.
-
-A prova fornecida contém o caso depois da escrita e o caso antes da escrita. Neste último, a expectativa registrada é uma batida às 11h40, embora o toque tenha ocorrido às 11h30. `app/core/tests/test_batida_sem_rede_desfecho.py:101-115`.
-
-### Outros casos
-
-- **Entrada seguida de Saída.** Cada execução captura outro instante. A marca não confunde os dois tipos quando os instantes diferem. As regras anteriores de colisão continuam podendo impedir a segunda gravação. `app/templates/ponto/bater_ponto_v2.html:379-383`; `app/ponto/registro_batida.py:225-233`.
-- **Dois toques verdadeiros no mesmo minuto.** A marca possui precisão de milissegundos. O dedup anterior, entretanto, absorve batidas do mesmo tipo dentro de cinco minutos. `app/templates/ponto/bater_ponto_v2.html:393`; `app/api/views_core.py:539-546`.
-- **Duas pessoas no mesmo aparelho.** Com identidades corretamente determinadas, a busca é isolada por colaborador. Marcas iguais de colaboradores diferentes podem coexistir. `app/api/views_core.py:398-402`; `app/ponto/registro_batida.py:202-206`.
-- **Relógio errado.** Com rede, a hora efetiva continua sendo a do servidor. Se a primeira escrita falha e a fila chega depois, a hora incorreta do aparelho pode prevalecer dentro da janela de 48 horas. `app/api/hora_do_aparelho.py:135-153`.
-- **Batida retratada pelo DP.** A marca continua presente. A busca exata pode devolver a batida retratada e o reenvio não a recria. A resposta continua sendo `ja_registrada`. `app/ponto/registro_batida.py:202-209,413-419`; `app/ponto/services/resposta_batida.py:14-29`.
-
-Há ainda precedência da deduplicação temporal sobre a consulta pela marca. Portanto, outra batida viva do mesmo tipo pode ser devolvida antes que a porta sequer examine a marca original. `app/api/views_core.py:541-546`; `app/ponto/registro_batida.py:189-206`.
-
-## 3. Quem lê `timestamp_dispositivo`
-
-| Leitor | Resultado |
-|---|---|
-| Tela de revisão offline | Mostra a hora do dispositivo quando preenchida. `app/templates/ponto/batidas_offline_pendentes.html:71-75` |
-| Seleção da fila de revisão | Filtra `origem='offline_pendente'` e `aprovada=False`. Uma batida online com marca não entra nessa fila. `app/ponto/views.py:453-455` |
-| Relatório | Consome o universo de batidas apuráveis. `app/relatorios/views.py:566-568` |
-| Disputa | O detector consulta a hora efetiva e as batidas apuráveis. `app/chamados/detector_anomalias.py:126-149` |
-| Exportação | Consome as batidas apuráveis. `app/folha/export.py:555-571` |
-| Motor | O universo de apuração seleciona por colaborador, `timestamp` e ausência de retratação. `app/ponto/turnos.py:2997-3029` |
-| Contador `descartadas()` | Compara o instante gravado com o instante do dispositivo. **Muda de resposta.** `app/api/hora_do_aparelho.py:156-186` |
-
-Não encontrei leitor de produção que classifique a batida como offline exclusivamente pela presença desse campo. O consumidor com mudança semântica demonstrável é `descartadas()`. `app/api/hora_do_aparelho.py:179-186`.
-
-No caso de origem, a gravação online às 11h30 com marca às 11h40 entra no contador de descartadas, pois ultrapassa a tolerância de três minutos. Essa entrada não corresponde a uma trilha emitida pelo tratamento da hora do aparelho, que recebeu o campo vazio. `app/api/hora_do_aparelho.py:67,135-139,174-186`.
-
-Não encontrei chamador de produção desse contador. Seu impacto operacional permanece [nao verificado].
-
-## 4. A escrita e o custo
-
-Nenhum outro chamador encontrado fornece `marca_toque`.
-
-- Triagem web. `app/ponto/services/triagem_batida.py:721-734`.
-- Justificativas e aprovação em lote. `app/ponto/services/justificativa.py:424,764`; `app/ponto/views.py:1834`.
-- Materialização e autorização de disputa. `app/chamados/services/materializacao.py:1753,1880`; `app/chamados/services/acoes_chamado.py:79`.
-- Regularização externa e veredito da célula. `app/chamados/services/regularizacao_ext.py:67`; `app/ponto/services/veredito_celula.py:618`.
-
-Nesses caminhos, a busca permanece pela pessoa e hora efetiva porque `marca_toque` assume `None`. `app/ponto/registro_batida.py:172,202-209`.
-
-A consulta acrescentada equivale a:
-
-```sql
-WHERE colaborador_id = ?
-  AND (timestamp = ?
-       OR (canal = 'pwa' AND timestamp_dispositivo = ?))
-```
-
-`app/ponto/registro_batida.py:202-207`.
-
-O índice único existente cobre colaborador e `timestamp`. Não há índice específico de `timestamp_dispositivo` no modelo. A busca nova pode examinar o histórico daquele colaborador. A quantidade de consultas permanece uma nesse trecho, mas o custo em linhas examinadas pode crescer com o histórico. O plano SQL e o tempo em produção permanecem [nao verificado]. `app/ponto/models.py:80,110-114`.
-
-A busca por marca inclui retratadas. A consulta temporal anterior as exclui. `app/ponto/registro_batida.py:189-209`.
-
-## 5. Bloqueios de pouso [nao verificado]
-
-### P1 — A mesma tentativa ainda pode fabricar outra batida
-
-**SEGURA. Mesma classe de B5 de x_3.**
-
-Os dois limites colocados na lista possuem produtores de produção identificáveis.
-
-**Envios simultâneos.** Duas abas possuem guardas `syncEmCurso` independentes. Ambas podem ler o mesmo item e enviar a mesma marca. Quando o relógio está adiantado, cada servidor pode atribuir um `agora` diferente. `app/static/pwa.js:176-206`; `app/api/hora_do_aparelho.py:148-153`.
-
-Se ambas passam pela consulta antes da primeira escrita, as duas chegam ao `create`. A restrição existente não impede duas linhas com horas efetivas diferentes. `app/ponto/registro_batida.py:202-209,226-246`; `app/ponto/models.py:111`.
-
-O ensaio concorrente existente cobre a mesma hora efetiva. A ocorrência em produção de concorrência com horas diferentes permanece [nao verificado]. `app/core/tests/test_batida_sem_rede.py:119-123`.
-
-**Primeira resposta `ja_registrada` ou `ignorada_intervalo` perdida.** A API pode responder antes de gravar qualquer linha com a nova marca. Perdida a resposta, a v2 guarda o toque. Em tentativa posterior, a hora efetiva pode sair da janela que produziu a primeira resposta e alcançar o `create`. `app/api/views_core.py:541-554,683-698`; `app/templates/ponto/bater_ponto_v2.html:401-409`; `app/ponto/registro_batida.py:237-239`.
-
-Exemplo pelo caminho normal: uma aba antiga ainda sugere Entrada, a Entrada anterior já existe, a resposta `ja_registrada` se perde e o relógio adiantado coloca o reenvio mais de cinco minutos depois da existente. A consulta anterior deixa de encontrá-la e nenhuma linha contém a marca nova. `app/templates/ponto/bater_ponto_v2.html:104,379-409`; `app/api/views_core.py:539-546,579-587,668-682`.
-
-**Redução para retirar o bloqueio:** retirar o reenvio automático de tentativas inconclusivas. A redução segura, abrangendo também a dúvida de uma tentativa da própria fila, é retirar o envio automático da entrega. A função de sincronização passaria a somente atualizar o aviso:
-
-```javascript
-function sincronizarBatidas() {
-  return atualizarIndicadorOffline();
-}
-```
-
-Retirar junto o laço de envio e suas chamadas redundantes, conservando o item para conferência. `app/static/pwa.js:176-229,254-255,404-420`.
-
-Esse corte reduz o contrato aprovado e exige aval. `CLAUDE.md:167-179`.
-
-### P2 — A marca também pode absorver um toque verdadeiro
-
-**SEGURA.**
-
-A marca é um instante corrigido, sem outro identificador do toque. Um relógio desacertado e posteriormente corrigido pode produzir de novo o mesmo valor. Se os dois toques correspondem a horas efetivas distintas e ultrapassam as janelas anteriores, a busca por marca devolve a primeira batida. `app/templates/ponto/bater_ponto_v2.html:383-393`; `app/ponto/registro_batida.py:189-209`.
-
-A coincidência exata de milissegundos em produção permanece [nao verificado]. O produtor da marca existe na tela de produção.
-
-Além disso, a própria prova aceita a gravação às 11h40 de um toque ocorrido às 11h30 quando a primeira escrita falha e a diferença do relógio era desconhecida. `app/core/tests/test_batida_sem_rede_desfecho.py:101-114`.
-
-**Redução:** juntamente com P1, retirar o uso dessa hora como identificador durável. Saem literalmente:
-
-```javascript
-fd.set('marca_toque', new Date(instante+gap).toISOString());
-form.append('marca_toque', b.timestamp);
-```
-
-`app/templates/ponto/bater_ponto_v2.html:393`; `app/static/pwa.js:206`.
-
-E das duas APIs sai o argumento `marca_toque=hora_lida(...)`, com retirada do ramo correspondente do escritor. `app/api/views_core.py:681`; `app/api/views.py:697`; `app/ponto/registro_batida.py:203-206`.
-
-### P3 — A identidade local ainda pode estar vencida
-
-**SEGURA. Mesma classe de B4 de x_3.**
-
-O servidor encerra a sessão e redireciona para o login. A limpeza da identidade sucede posteriormente pela execução do JS e gravação no IndexedDB. `app/core/views.py:86-91`; `app/templates/login.html:8`; `app/static/pwa.js:93-97`.
-
-Existe uma janela em que outra pessoa toca numa aba antiga, depois de encerrada a sessão, enquanto o banco local ainda contém A. A comparação aceita A. Se A retorna posteriormente, o envio passa pela conferência da API. `app/static/pwa.js:115-128,192-206`; `app/api/identidade_da_batida.py:8-14`.
-
-A ocorrência desse compartilhamento físico nos dados fornecidos permanece [nao verificado].
-
-**Redução:** retirar a atribuição automática de autoria a toques guardados.
-
-```javascript
-const identidadeDoToque = null;
-```
-
-`app/static/pwa.js:122`.
-
-Para encerrar também a possibilidade de confirmação pela mesma identidade local vencida, retirar nesta entrega o Sim que compromete a autoria e encaminhar a pendência ao DP. `app/static/pwa.js:249-258`.
-
-### P4 — A leitura do banco pode prender até a batida com rede
-
-**SEGURA. Mesma classe de B6 de x_3.**
-
-A v2 agora aguarda o gap antes de iniciar os requisitos e antes do POST. `app/templates/ponto/bater_ponto_v2.html:384-396`.
-
-`abrirDB()` tem prazo de cinco segundos. Depois de aberto, `lerConfig()` espera o resultado da operação, sem prazo próprio e sem tratamento explícito de aborto da transação. `app/static/pwa.js:52-70,83-90`.
-
-Se essa promessa não termina, o `finally` da v2 não é alcançado. O botão e as recargas permanecem presos. `app/templates/ponto/bater_ponto_v2.html:369-384,414`; `app/static/pwa.js:46,519`.
-
-**Redução:** retirar da batida online a dependência da leitura do IndexedDB introduzida pela marca. Sai a linha:
-
-```javascript
-var gap=typeof identidadeDaPagina!=='undefined' && identidadeDaPagina ? (await lerConfig('ntp_gap').catch(()=>0) || 0) : 0;
-```
-
-`app/templates/ponto/bater_ponto_v2.html:384`.
-
-O corte depende da retirada da marca online indicada em P2 e de manter a batida direta pela API.
-
-### P5 — Convivência de versões
-
-**SEGURA enquanto o pouso compatível permanecer sem prova. Mesma classe de B9 de x_3.** [nao verificado]
-
-Os estáticos são publicados antes da recarga dos processos. A API e a UI são servidas por processos distintos. `bin/deploy.sh:252-255,335-351`; `Caddyfile:8-10`.
-
-A página nova pode, portanto, alcançar uma API antiga que desconhece a conferência de autoria. O lado anterior está demonstrado no anexo x_7, hunk de `app/api/views_core.py:393`.
-
-**Redução operacional, sem linha nova de produto:**
-
-1. Publicar primeiro as duas portas da API e o escritor compatível.
-2. Confirmar a saída dos workers antigos.
-3. Somente depois publicar as telas, `pwa.js` e o SW.
-
-`bin/deploy.sh:335-351`.
-
-Se essa passagem não ficar demonstrada, retirar telas e JS novos do pouso. [nao verificado]
-
-### P6 — Prova obrigatória
-
-**SEGURA o portão. Mesma classe de B12 de x_3.**
-
-O anexo x_8 registra baterias parciais verdes e mutantes atingidos. O primeiro vermelho de `cura_obra3` foi corrigido no teste e a bateria correspondente posteriormente passou. `x_8_prova.txt:2-25`. [nao verificado]
-
-Continuam [nao verificado]:
-
-- Suíte integral no hash fornecido. [nao verificado]
-- RED cronológico integral.
-- Ensaio operacional da publicação em dois elos.
-- Ensaio físico no iPhone.
-
-A suíte verde antes do pouso é obrigatória. `CLAUDE.md:175-177`. [nao verificado]
-
-A casca neutra pode permanecer fora da entrega até a homologação física. A exigência de suíte verde permanece mesmo com produto reduzido. `app/config/settings/base.py:168`; `CLAUDE.md:175-177`.
-
-## 6. O toque nunca prende
-
-| Situação | Resultado |
-|---|---|
-| Câmera negada | Prossegue sem foto. Espera limitada a três segundos e captura limitada a 1,5 segundo. `app/templates/ponto/bater_ponto_v2.html:333-338` |
-| GPS mudo | Esperas de dez e doze segundos. Depois prossegue. `app/templates/ponto/bater_ponto_v2.html:323-342` |
-| GPS rejeita | Exceção tratada antes do envio. `app/templates/ponto/bater_ponto_v2.html:385` |
-| IndexedDB não abre | A abertura expira em cinco segundos. Sem rede, não consegue guardar e recebe aviso de erro. `app/static/pwa.js:52-70,117-119`; `app/templates/ponto/bater_ponto_v2.html:409-414` |
-| `lerConfig()` não responde após abrir | **Prende inclusive com rede.** P4. `app/static/pwa.js:83-90`; `app/templates/ponto/bater_ponto_v2.html:384` |
-| iPhone congela a página | As recargas voluntárias estão protegidas. Continuidade da execução após congelamento ou encerramento pelo sistema [nao verificado]. `app/static/pwa.js:46,519`; `app/templates/ponto/bater_ponto_v2.html:369-372` |
-| Casca neutra, guarda rejeitada | Libera botão e `toquePendente`. `app/static/sem-rede.html:113-118` |
-
-## 7. A subida e o desligamento
-
-| Combinação | Resultado |
-|---|---|
-| Página antiga, servidor novo | Continua aceitando o protocolo antigo sem identidade e sem `da_fila`. `app/api/identidade_da_batida.py:8-10` |
-| Página nova, servidor antigo | O servidor anterior pode ignorar a nova autoria e marca. P5. Anexo x_7, lado anterior de `app/api/views_core.py:393` e `app/api/views.py:414` |
-| SW novo, página antiga | POST passa fora do interceptor. O JS anterior ainda pode recarregar uma página durante o toque diante de `controllerchange`. `app/static/sw.js:39`; anexo x_7, lado anterior de `app/static/pwa.js:45-48` |
-| JS novo, página antiga sem meta | O item pode ficar guardado sem autoria. A sincronização nessa página permanece desabilitada. `app/static/pwa.js:5-6,115-128,178` |
-
-O desligamento previsto é `PWA_TELA_SEM_REDE=False`, aplicado à configuração do processo. O estado compõe a versão e o ETag do SW. A nova versão deixa de oferecer a casca quando a navegação falha. `app/config/settings/base.py:168`; `app/core/views.py:564,576,582-596`; `app/static/sw.js:50-53`.
-
-A chave não governa a fila da v2. Desligar também o reenvio da fila sem nova publicação de código não tem mecanismo identificado. `app/static/pwa.js:177-182,406`.
-
-## 8. Android e o defeito sem teste [nao verificado]
-
-O servidor identifica APK por `device_id` e desconsidera `marca_toque` na porta de escrita quando o canal é APK. `app/ponto/registro_batida.py:83-91,203`.
-
-Não encontrei na cópia o código-fonte do cliente Android que permita conferir seu formulário. O envio efetivo de `marca_toque` pelo Android permanece [nao verificado].
-
-O teste existente envia `device_id` e `timestamp_dispositivo`, sem marca. Portanto, não detectaria a retirada da condição do canal. `app/core/tests/test_batida_sem_rede.py:152-158`.
-
-Falta a cobertura específica dessa condição. Não considero um bloqueio independente, pois não foi demonstrado um produtor Android dessa combinação na cópia. E-1 já tem mutantes atingidos para a marca, sua ausência e o envio pela fila. `x_8_prova.txt:9-11`.
-
-## 9. L-111 e tetos
-
-### Contagem da volta
-
-Contagem de adições no an
-
-[truncado em 20000 de 23105 caracteres]
-
-_8719 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8720 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
