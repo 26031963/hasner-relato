@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 30/12/2026 20:09:31.** Transcript: `dba740bd-ea99-45fe-bbee-3bd2ce21be48.jsonl` (27.7 MB). Acoes na janela: **650**.
+**Medido em 30/12/2026 20:14:56.** Transcript: `dba740bd-ea99-45fe-bbee-3bd2ce21be48.jsonl` (27.7 MB). Acoes na janela: **651**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 20:09:57 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; } echo "espera r=$r"; date +%H:% ...` |
 | 20:07:58 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M:%S; W=/home/ronald/wt-codex-o280-191022; R=logs/O280/r_f3; mkdir -p $R/mut A=$(grep -rlE "diff_calculador\|dia_e_pares\|pausa_janela\|ponto\.calculador\|ponto/calculador" $W/app --include='test*.py' \| sed "s\|$W/app/\|\|; s\|/\|.\|g; s\|\.py$\|\|" \| sort -u); echo "$A" \| wc -l C=$(cd $W/app && grep -lE "os\.walk\|rglob\|ast\.parse" core/tests/test_*.py p ...` |
 | 20:07:50 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M:%S; for d in r_f2v3 r_f2v3b r_f2v1; do echo "== $d"; grep "^cura" logs/O280/$d/lista.txt \| cut -c1-1500; done; W=/home/ronald/wt-codex-o280-191022; ls bin \| grep -i impacto; grep -rln "diff_calculador\\|dia_e_pares\\|pausa_janela\\|calculador" $W/app --include=test*.py \| sed "s\|$W/app/\|\|" \| head -40 \| tr '\n' ' '; tail -1 /tmp/claude-1001/-home-rona ...` |
 | 20:07:45 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M:%S; cat > logs/O280/msg_f3.txt <<'E' O280, fatia 3: a pausa e a janela de hora extra do motor novo, por bloco de trabalho, com a fonte e a dúvida escritas O motor novo passa a dizer, para cada bloco que os juízes entregaram, o que foi trabalho, o que foi pausa e o que ficou fora da janela de hora extra. A pausa batida sai sempre; a pré-assinalada só entra c ...` |
