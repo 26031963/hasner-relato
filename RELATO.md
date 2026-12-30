@@ -29911,3 +29911,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:18 colhido CENTRAL-DE-ACAO-LISTA-F5 r_porta/r.rc (06:18 rc=1): a porta da Resolver tem 11 de 12 defeitos pegos e cinco das seis provas verdes; caíram dois testes da decisão, em leitura
 - 06:18 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_porta/r.rc (06:18 rc=2): a leitura da porta não foi largada porque a prova não fechou verde
 - 06:20 colhido HAIKU-OPERADOR-FAZ prova_100/e1/r.rc (06:18 rc=0): prova de reserva, 50 pedidos que o Haiku nunca tinha visto: 33 certos; os 93 de 100 vinham de ajuste em cima dos mesmos pedidos, e a nota que vale é a da reserva
+- 06:24 colhido CENTRAL-DE-ACAO-LISTA-F5 r_porta2/r.rc (06:21 rc=0): a porta da Resolver fechou: 143 testes da decisão verdes e o defeito da hora extra pego; com a prova anterior, seis de seis verdes e 12 de 12 defeitos pegos
+- 06:25 colhido CENTRAL-DE-ACAO-LISTA-F5 laco_f3b/r.rc (06:22 rc=0): a conta de voltas da fatia 3 acabou; a lei manda reduzir, e cabe trocando cinco linhas no lugar, sem linha a mais: 348 de 350 e 450 de 450; a sessão troca, a prova e o verificador conferem; DECIDIDO PELA LEI ENTRADA-DE-OBRA (5): reduzir | contestável
+- 06:25 colhido PWA-FILA-OFFLINE-400 laco_v3/r.rc (06:24 rc=0): mesma classe, seguram seis, cabe na última volta; a decisão sobre a batida repetida sai com o desenho
+- 06:25 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 r_v2b/r.rc (06:24 rc=0): o grupo de tela que caiu na pista pesada passou inteiro na pista3, e o teste do número velho passou quatro vezes seguidas; queda de carga, não da tela
+- 06:25 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_porta2/r.rc (06:22 rc=0): a leitura voltou em cinco segundos sem abrir o código; não vale, relançada com os comandos escritos
