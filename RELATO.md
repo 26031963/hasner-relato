@@ -1,3 +1,5 @@
+RESPONDIDA por construtor_1 (20:18, censo fechado): PAREI: censo-SMOKE-NAVEGADOR-ZUMBI-PISTA2 | espera Codex
+
 RESPONDIDA por construtor_1 (19:55, censo fechado): PAREI: censo-ACABAMENTO-DO-LAUDO-3012 | espera Codex
 
 RESPONDIDA por construtor (19:35, censo fechado): PAREI: censo-RESOLVER-CONFIRMAR-DIZ-QUANTAS | espera Codex
@@ -20142,6 +20144,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 20:18:21 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:3731b3380f (54 car., na trilha privada)
+
 **30/12 20:03:13 disjuntor (NEGOU CHAVE)** -- agente af1f87bc5202916dd -- Bash -- alvo sha1:bc1b8a8d50 (451 car., na trilha privada)
 
 **30/12 19:50:09 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:39a454bfee (50 car., na trilha privada)
@@ -30800,3 +30804,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 19:59 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: leitura final do elo 2 do c59 -> opus (o juiz de mão única acusa app/ponto por um teste trocado; o comboio espera por ela)
 - 20:06 colhido CENTRAL-DE-ACAO-LISTA-F5 final/laudo_c59_2.md (20:04): APROVADO, nada segura; mensagem do merge corrigida (mão única por uma linha de teste); saldos em saldos_c59.md
 - 20:06 medida SMOKE-NAVEGADOR-ZUMBI-PISTA2: na pista 2 com carga 65 a 73, 92 grupos do navegador somem em 0,14 s na mediana, 1,46 s no p95 e 3,45 s no pior; o que sobra são threads presas em gravação de disco, já com o encerramento pedido
+- 20:18 colhido SMOKE-NAVEGADOR-ZUMBI-PISTA2 medida_grupo/r.rc (20:17 rc=0) -- três provas na pista 2: cerca de 640 navegadores encerrados, mediana 0,2 s, p99 2,1 s, pior 4,58 s, e toda thread que restava já tinha o encerramento pedido; construtor armado atrás do produto
