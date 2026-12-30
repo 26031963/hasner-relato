@@ -29715,3 +29715,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:37 colhido PWA-FILA-OFFLINE-400 construtor_2/r.rc (02:35 rc=0): fatia 2 verde, 167/200 e 190/220; achei no diff o pedido de navegação refeito, que trocava a página de origem por /sw.js e quebraria o Voltar; cura na junção
 - 02:37 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 r_p3c/r.rc (02:37 rc=0): 199 testes verdes com o teste do acesso bloqueado acertado; os defeitos saem quando a r_p3a fechar
 - 02:37 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 r_p2a/r.rc (02:37 rc=1): passada 2 superada; as 35 quedas são da gaveta antiga, que a passada 3 mudou; quem vale é a r_p3a
+- 02:43 PUXADA PWA-FILA-OFFLINE-400 -> vaga 1: fatia 3 (desfecho de cada batida e câmera), sobre a fatia 2 gravada em ed9aa8355; DECIDIDO no pedido, contestável: batida com mais de 48 horas na fila não se envia, fica à vista com o pedido de procurar o DP, porque o servidor gravaria a hora da chegada
