@@ -1,7 +1,59 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 14:07** · publicado em **30/12/2026 14:10** (UTC-3)
+> Ultima resposta processada: **30/12/2026 14:16** · publicado em **30/12/2026 14:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 14:16 · sessao 8661b8c6ab32 · - · - · origem=Ronald (tmux)
+
+**B5 — Medida de pouso, zero linhas adicionais.** O caminho de importação tardia já existia (`app/ponto/services/fechamento.py:1812,1832`; `app/chamados/management/commands/encerrar_por_competencia_trancada.py:21`). A incompatibilidade com o modelo novo é desta peça (`app/chamados/services/competencia_trancada.py:37`). O degrau 1 precisa estar carregado nas três cascas e a rota mensal disponível antes da publicação do template (`app/chamados/urls.py:44`; `app/templates/chamados/partials/_busca_arquivados.html:9`). Avulsos sobrevivem ao HUP (`bin/deploy.sh:302-307`). O recibo que comprova o aquecimento e saída dos avulsos está [nao verificado]. A prova do deploy em shell novo (`bin/deploy.sh:375-381`) não basta para atestar a memória de todos os workers.
+
+**Fila 3 — Cai por leitura estática.** O seletor `dias_trancados` passou a executar `_marcos_do_periodo`, inclusive o SQL UNION (`app/chamados/juizes.py:1227,1249-1257`). A diferença exigida de uma chamada ao antigo `periodo_trancado` fica zero (`app/chamados/tests/test_e4b_c4_orm.py:135-138`). Execução [nao verificado].
+
+Trocas mínimas em `test_e4b_c4_orm.py`, seis linhas que entram:
+
+- 48 e 158: `from ponto.services import fechamento` → `from chamados import juizes`
+- 57 e 174: `periodo_real = fechamento.periodo_trancado` → `periodo_real = juizes._marcos_do_periodo`
+- 95 e 187: `mock.patch.object(fechamento, 'periodo_trancado', side_effect=periodo)` → `mock.patch.object(juizes, '_marcos_do_periodo', side_effect=periodo)`
+
+Conservam-se as asserções de contagem e SQL. Espionar `tranca_viva` seria inadequado, pois ela retorna um QuerySet e o SQL ocorre posteriormente (`app/ponto/services/fechamento.py:1855-1859`).
+
+## 30/12 14:14 · sessao aa3f2e421ac9 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 6 | proximo: abrir a volta dos tres consertos | onde: CLAUDE.md:277 [nao verificado]
+
+O aumento do teto e a volta adicional estão expressamente autorizados. A regra de APETITE fica atendida (x_1_aval.txt:1, anexo; CLAUDE.md:277–281).
+
+Os três consertos respeitam a origem, o juiz único e o escritor único (CLAUDE.md:11–28; app/docs/CORTES.md:4024–4029).
+
+**Observações**
+
+1. Os anexos foram lidos pelo texto fornecido. Registro do novo aval na cópia: [nao verificado].
+2. A previsão de 165/218 cabe no novo teto. Contagem efetiva após construção: [nao verificado].
+3. Registrar a conferência verde pelo rito vigente (CLAUDE.md:239–241). [nao verificado]
+4. Preservar o PRONTO original, a sonda do caso de origem e o censo proporcional dos escritores (CLAUDE.md:46–49,176–178; app/docs/CORTES.md:4030).
+5. Antes da suite do c58, cumprir a conferência de importação tardia e os censos de cada elo (app/docs/CORTES.md:4061).
+6. O estoque permanece para depois do deploy, primeiro sem gravar, com as recusas contabilizadas (app/docs/CORTES.md:4018).
+
+Nenhuma nova pergunta de lei identificada (CLAUDE.md:203–209).
+
+## 30/12 14:14 · sessao c12881d33c24 · FOLHA-GESTAO-ETAPA-4 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 6 | proximo: registrar aval e abrir RED | onde: app/docs/CORTES.md:3785
+
+O teto emendado pelo anexo x_1_aval.txt:1 respeita o apetite da obra e mantém uma volta. CLAUDE.md:277.
+
+O rito previsto respeita a mão única, inclusive a leitura final após a suíte certificada. CLAUDE.md:175; .claude/skills/cura-e-selos/SKILL.md:50.
+
+**Observações**
+
+1. Corrigir no dossiê e no RED a proposta de filtro por motivo. Prevalece a abertura sem filtro do anexo x_1_aval.txt:1.
+2. As estimativas de 192 linhas de produto, 275 de teste e 498 movimentadas ainda precisam de confirmação no diff. [nao verificado] [nao verificado]
+3. Preservar a guarda `pode_abrir_resolver` e o direito existente à ficha. app/colaboradores/mixins.py:368; app/templates/folha/_gestao_lista.html:34.
+4. A medida de pessoas com zero caso continua devida, sem barrar a fatia. app/docs/CORTES.md:3781. Resultado [nao verificado].
+5. Incluir na montagem do comboio os testes de importação tardia e os censos já existentes. app/docs/CORTES.md:4061.
+6. Anexos conferidos pelo texto fornecido. Registro da emenda de 30/12, hash da cópia e pré-requisitos no ar [nao verificado].
+
+
 
 ## 30/12 14:07 · sessao a07486acee99 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -684,32 +736,4 @@ Há selos antigos que ainda dublam ou contam chamadas a `periodo_trancado`, agor
 
 Quedas efetivas [nao verificado].
 
-## 30/12 13:29 · sessao c1ebcc925a44 · - · - · origem=Ronald (tmux)
-
-- **Leis** — `CLAUDE.md:11–32,41–49,62–69`; `app/docs/CORTES.md:2134–2143,3003–3007,3023–3024`. A foto permanece fonte única, decisão pelas portas existentes e RED antes do código. Padrões CQRS, Single Source of Truth, Single Writer e Policy Enforcement Point (`app/docs/GLOSSARIO.md:11–15,25–26,33`).
-- **Contratos de fonte** — JS por atributos nomeados (`app/core/tests/test_selo_js_por_posicao.py:15–27`); lápides com `{% comment %}` (`app/holerite/tests/test_contract_lapide_nao_vaza.py:65–92,167–183`); teto de consulta sem duplicação (`app/chamados/tests/test_ui_resposta_diz_o_que_e.py:495–511`); mapa único nas duas cascas (`app/colaboradores/tests/test_geo_painel.py:20–42`).
-- **Testes vizinhos** — `app/folha/tests/test_gestao_folha.py:327–335,461–490`; `app/chamados/tests/test_resolver_decide.py:660–689,1306–1311,1478–1514,1598–1635`; `app/chamados/tests/test_resolver_gaveta.py:68–85`; `app/chamados/tests/test_resolver_lista.py:395–428`.
-- **Smoke** — a fixture Folha usa superusuário, portanto os percursos da ficha precisam explicitar qual permissão exercitam (`app/folha/tests/test_gestao_folha.py:42–80`, `app/folha/tests/test_smoke_gestao_folha.py:682–724,1076,1289`). Esc já existe, foco de retorno ainda precisa ser implementado para a Folha (`app/templates/core/_drawer_generico.html:86–102`).
-- **Teto** — não há regra geral identificada de exclusão de linhas movidas. Os precedentes `app/docs/CORTES.md:2873,2881` têm critérios específicos de contagem. A contagem desta fatia permanece estimativa [nao verificado].
-
-## 30/12 13:28 · sessao 4943c41c79cc · - · - · origem=Ronald (tmux)
-
-**Gaveta compartilhada.** O corte deve preservar os gestos, travas, POST, releitura, tratamento de incerteza, calendário, troca e GPS já existentes. A Folha fornece abertura e atualização da própria linha, sem avançar para a próxima nem atualizar os contadores da Resolver. O script atual liga diretamente esses gestos à lista (`app/templates/chamados/partials/_js_resolver.html:291-555,637-725,828-900`).
-
-A gaveta genérica já oferece largura adaptável, descarte de respostas atrasadas, processamento HTMX e Esc. O retorno de foco à linha precisa ser ligado ao evento `drawer:fechou` (`app/templates/core/_drawer_generico.html:13-52,87-101`).
-
-**Teto.** A separação movimenta aproximadamente 498 linhas específicas da lista, antes das alterações funcionais. O teto de 200 só parece viável contando movimentações intactas à parte, critério [não verificado]. A extração deve manter um `<script>` completo ou arquivo JS, pois fragmentos nus ficam invisíveis ao selo (`app/core/selo_js.py:46-59`).
-
-**Contratos.** Atualizar o leitor de fonte crua `app/chamados/tests/test_resolver_decide.py:1306-1311`. Preservar os testes de gaveta sem lista, calendário e mapa `:1478-1634`, os limites de consulta `app/chamados/tests/test_resolver.py:612-652`, e seletores por nome `app/core/tests/test_selo_js_por_posicao.py:13-29`. O mapa continua usando `app/static/js/geo-colab-map.js:112-152`, carregado nas duas cascas (`app/colaboradores/tests/test_geo_painel.py:20-42`).
-
-Padrões aplicáveis ao desenho são CQRS com projeções reconstruíveis e eliminação de lógica duplicada (`app/docs/GLOSSARIO.md:25-26`). Zero novos juízes.
-
-## 30/12 13:27 · sessao d045c30c11fb · - · - · origem=Ronald (tmux)
-
-Conferência enviada ao agente principal.
-
-O ponto crítico da sonda é que `_recorte_da_barra` pode gravar preferência de empresa. A sonda deve chamar os leitores reais da foto diretamente, dentro de transação `READ ONLY`, e usar `resolver.da_pessoa` com o período calculado por `janela_fechamento`. `app/folha/views_retrato.py:160-167`, `app/folha/retrato_folha.py:135-145,751-779`, `app/chamados/services/resolver.py:302-335`, `app/ponto/janelas.py:66-69`.
-
-A contagem de produção permanece [nao verificado].
-
-_8809 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8812 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
