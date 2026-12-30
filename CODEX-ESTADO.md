@@ -1,7 +1,90 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 19:06** · publicado em **30/12/2026 19:05** (UTC-3)
+> Ultima resposta processada: **30/12/2026 19:10** · publicado em **30/12/2026 19:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 19:10 · sessao 7f7a2d5df50e · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: verificação pelo Code e Opus | onde: app/chamados/services/acoes_chamado.py:63
+
+**RED — BASE (rc 1)**
+
+```text
+select_for_update: total=95 sob_atomic=93 arquivos=39 VIOLACAO=2
+  VIOLA chamados/services/acoes_chamado.py:351::_quadro_gps
+  VIOLA chamados/services/acoes_chamado.py:62::reler_chamado_vivo
+```
+
+**Depois (rc 0)**
+
+```text
+select_for_update: total=95 sob_atomic=95 arquivos=39 VIOLACAO=0
+```
+
+Verificador executado nos dois estados (`bin/atomicidade_da_porta.py:97`).
+
+- Posto travado dentro do `atomic` (`app/chamados/services/acoes_chamado.py:63`).
+- Alertas materializados dentro do `atomic` (`app/chamados/services/acoes_chamado.py:354`).
+- Transação externa do ato preservada (`app/chamados/views_resolver.py:697`). Duração efetiva das travas em banco [nao verificado].
+
+**Mutante:** remover os dois blocos `atomic`, mantendo suas leituras. A BASE demonstra o RED correspondente.
+
+**Conta do diff:** 7 adições + 2 remoções = **9 linhas de produto, 0 de teste** (`app/chamados/services/acoes_chamado.py:62` e `:353`). Diff entregue na cópia, sem commit.
+
+## 30/12 19:06 · sessao 26695a7f6261 · CONSTRUTOR-FORA-DA-VPS-1012-0352 · leitura · origem=Code
+
+RESUMO: achado | bloqueia 3 | proximo: completar as medidas das viradas | onde: x_5_cliente.py:39-43, x_5_ensaio.sh:64-67,144-158
+
+**CAMINHO, EM ORDEM**
+
+1. Montagem por ID com builder clássico e bibliotecas da imagem de três meses atrás: funcionamento [nao verificado]. x_5_ensaio.sh:47,99-104.
+2. O healthcheck do Postgres pode passar durante a inicialização temporária pelo socket local, antes de aceitar TCP. x_5_ensaio.sh:110-112.
+3. A criação do cliente prevê criação automática do schema e suas migrations. Os limites são 832 MiB para a semente e 640 MiB para o banco. Duração e consumo real [nao verificado]. app/tenants/models.py:21, app/tenants/test_isolamento.py:20, x_5_ensaio.sh:110-112.
+4. Os campos da semente conferem, inclusive a senha sem troca obrigatória e o login textual. app/colaboradores/models.py:265-267,353-355,1034-1074, app/core/identifiers.py:81-94.
+5. O login do aplicativo aceita os campos enviados e retorna `tokens.access`. app/api/views_core.py:199-245.
+6. A batida de 45 horas atrás cabe na janela de 48 horas. Os seis minutos entre pedidos superam a trava de repetição. app/api/hora_do_aparelho.py:138-146, app/api/views_core.py:534-548, app/ponto/registro_batida.py:56-62.
+7. `/health/` devolve o schema esperado. A versão é carimbada pelo middleware do ensaio. app/core/views.py:1303-1306, x_5_semente.py:4-9.
+8. Caddy em `:80` com `auto_https off`, DNS interno e cópia dos estáticos por tar: funcionamento efetivo [nao verificado]. x_5_ensaio.sh:107-108,118-128.
+9. O comando longo pode terminar enquanto B ainda está subindo. Nesse caso a linha 141 encerra o ensaio antes da troca. x_5_ensaio.sh:138-143.
+10. Apenas A roda migrations. Uma B com migrations pendentes pode passar pelo portão sem ter seu banco preparado. x_5_ensaio.sh:112-113,140, x_5_semente.py:15-20.
+
+**OS TRÊS BLOQUEIOS DA MEDIDA**
+
+- **1. Medidas das viradas.** Falhas e misturas são somadas pelo ensaio inteiro. Memória e disco também têm um pico geral. Os segundos incluem preparação, recarga e confirmação. Faltam os números separados de ida e volta. x_5_cliente.py:39-43, x_5_ensaio.sh:31,65-67,139-146.
+- **2. Estáticos.** Só A é conferida depois de sair. O manifesto ainda contém referências sem versão que escapam da expressão de captura da página. app/static/manifest.json:12,18, x_5_cliente.py:47-49, x_5_ensaio.sh:144-146.
+- **3. Resultado interrompido.** Falha em `probe`, `ack`, `wait` ou timeout encerra pelo `set -e`. O resultado recebe o código e a etapa, mas perde a consolidação dos pedidos já feitos. x_5_ensaio.sh:2,16-37,60,141-157.
+
+O contador de mistura aceita A ou B durante a transição, evitando falso positivo pela chegada de uma resposta iniciada antes da troca. Contudo, também aceita tela servida por A e batida por B durante toda essa janela. Divergências entre os dois cabeçalhos e o marcador HTML são detectadas. x_5_cliente.py:56-63.
+
+Os três defeitos plantados têm as recusas previstas por leitura, códigos 32, 33 e 31. Resultado efetivo [nao verificado]. x_5_semente.py:12-20, x_5_ensaio.sh:148-154.
+
+**TROCAS PONTUAIS**
+
+- x_5_ensaio.sh:111 — `again docker exec pele-db pg_isready -U pele -d pele` → `again docker exec pele-db pg_isready -h pele-db -U pele -d pele`. Confere prontidão TCP.
+- x_5_ensaio.sh:138 — `time.sleep(90); assert` → `time.sleep(90); exec("while not Path(\"/tmp/trocou\").exists(): time.sleep(1)"); assert`. Mantém o comando longo vivo até a troca.
+- x_5_ensaio.sh:141 — `route b reload; phase b "$vb"` → `route b reload; docker exec pele-core-a touch /tmp/trocou; phase b "$vb"`. Libera o comando após a recarga.
+- x_5_ensaio.sh:140 — `probe pele-ui-b:8000 pele-core-b:8000 "$vb" >/dev/null` → `probe pele-ui-b:8000 pele-core-b:8000 "$vb" > "$d/estaticos-b"`. Guarda os estáticos da página B.
+- x_5_ensaio.sh:146 — após `heavy docker stop -t 40 pele-core-b pele-ui-b`, inserir `docker exec -i pele-cliente python cliente.py old < "$d/estaticos-b" || bad=1`. Confere a retenção na volta.
+- x_5_ensaio.sh:113 — antes de `exec gunicorn` na casca core, inserir `python manage.py migrate_schemas --tenant --check;`. Barra candidata com migration pendente, conforme a porta existente em bin/deploy.sh:166.
+
+**TEMPO E TETO**
+
+- Há pelo menos 98 segundos de esperas explícitas, além das duas montagens, migrations, inicializações e requisições. Duração total [nao verificado]. x_5_ensaio.sh:104,112,135,138.
+- O corte é de 23 minutos e inclui as montagens. Pode interromper antes das medidas finais. x_5_ensaio.sh:64,71.
+- Com os dois pares de cascas ativos, o teto conjunto é **4.288 MiB**, incluídos banco, Caddy e cliente. Consumo efetivo [nao verificado]. x_5_ensaio.sh:110,113,128-129.
+- Os anexos somam 261 linhas. Restam nove até o teto autorizado. As trocas pontuais ajudam, mas ainda é preciso resolver os três bloqueios de medição. x_5_ensaio.sh:158, x_5_cliente.py:64, x_5_semente.py:39, x_7_aval_novo.txt.
+
+## 30/12 19:06 · sessao 6e6749c4c967 · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: achado | proximo: revisão do contrato de execução e recibos | onde: bin/suite_impacto_host.sh:49
+
+Nenhum arquivo foi alterado e nenhum teste foi executado. A implementação e a certificação de H-1 a H-9 permanecem pendentes [nao verificado]. [nao verificado]
+
+## 30/12 19:06 · sessao 6ae7d8b3f5ea · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: achado | proximo: revisar a implementação autorizada | onde: bin/suite_impacto_host.sh:49-68
+
+Nenhuma alteração foi realizada. Implementação, RED, testes e contagem do diff permanecem [nao verificado]. [nao verificado]
 
 ## 30/12 19:06 · sessao 435ff246e81d · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -662,294 +745,4 @@ Outra obra. A leitura após 300 ms mede a tela antes de confirmar sua disponibil
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 18:26 · sessao 7240350c49cc · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: bloqueia 5 | fila 3 | proximo: corrigir a importação circular e as frases que divergem das portas | onde: app/chamados/services/resolver_caso.py:30
-
-## Bloqueios
-
-**B1. Importação circular na subida do Django.**
-
-O caminho de produção é determinante.
-
-- `app/chamados/apps.py:10` importa `signals`.
-- `app/chamados/signals.py:16` importa `lista_resolver_lavrada`.
-- `app/chamados/services/lista_resolver_lavrada.py:23` importa `resolver`.
-- `app/chamados/services/resolver.py:20` importa `resolver_caso`.
-- `app/chamados/services/resolver_caso.py:30` importa `validacao`.
-- `app/chamados/services/validacao.py:53` tenta importar `avisar_ato_resolver` e `requisicao_resolver`, ainda indisponíveis no módulo parcialmente inicializado. Suas definições estão em `app/chamados/services/lista_resolver_lavrada.py:312,328`.
-
-A dependência introduzida nesta peça impede a inicialização nessa ordem. Execução da subida [nao verificado].
-
-**B2. Confirmar uma resposta pode gravar outras respostas da disputa.**
-
-A frase mais perigosa é **«Apenas encerra a pendência.»**
-
-A porta chamada pela gaveta usa `validar_pergunta` com `somente_pergunta=False`. Depois de tratar a pergunta escolhida, percorre todas as respostas validadas ainda por materializar da disputa. Pode criar outras batidas e até materializar uma declaração de ausência. A mesma omissão alcança as frases de confirmação de escolha, posto, escala e aplicação de hora da conversa. `app/chamados/services/resolver_caso.py:202-218`, `app/chamados/services/fio.py:1114`, `app/chamados/services/acoes_disputa.py:37`, `app/chamados/services/validacao.py:714,914`, `app/chamados/services/materializacao.py:2504-2565`, `app/chamados/services/declaracao_texto.py:770`.
-
-Regularizar disputa também pode materializar ausências. Sua frase precisa contemplar esse efeito. `app/chamados/services/resolver_caso.py:60`, `app/chamados/services/fio.py:1191`, `app/chamados/services/materializacao.py:1937-1956`.
-
-**B3. Rejeitar e aprovar ausência têm frases inexatas.**
-
-Rejeitar oferece a frase «Ela deixa de produzir o efeito na folha». A gaveta e a porta só admitem ausências abertas. A folha considera ausências aprovadas. Portanto, essa ausência ainda não produzia o efeito anunciado. `app/chamados/services/resolver_caso.py:344,382`, `app/ponto/views.py:2912-2932`, `app/ponto/services/ausencia.py:1098`, `app/ponto/turnos.py:2738-2739`.
-
-Aprovar também pode produzir supressão de jornada, como nos afastamentos pelo INSS. A frase contempla somente abono ou desconto. Ambas as decisões alcançam os registros abertos de todo o evento. `app/ponto/catalogo/ausencias.py:88-94`, `app/ponto/views.py:2825-2840,2922-2932`.
-
-**B4. Validar todas mantém uma condição falsa sobre o intervalo.**
-
-A frase afirma que o intervalo só é validado com as duas metades respondidas. A porta permite materializar uma metade isolada quando ela preenche o furo sem quebrar a sequência. O impedimento do par não impede necessariamente o registro individual. `app/templates/chamados/partials/_resolver_pessoa.html:156`, `app/chamados/services/materializacao.py:1050-1093`, `app/chamados/services/validacao.py:884-890`.
-
-Essa condição já aparecia no texto anterior, mas integra a nova frase explicativa cuja veracidade o aval exige.
-
-**B5. Recusar a batida omite o encerramento do chamado agregado.**
-
-A porta retrata a batida escolhida e encerra o chamado, inclusive quando este reúne outras ocorrências. A frase explica a retratação e a eventual cobrança do dia, mas deixa sem aviso o encerramento do atendimento inteiro. `app/chamados/services/resolver_caso.py:48,310-323`, `app/chamados/services/acoes_chamado.py:296-342`.
-
-## Os quatro bloqueios anteriores
-
-| Bloqueio anterior | Conferência |
-|---|---|
-| Carimbo tratado como prova de batida | **Fechou.** A frase agora manda conferir as batidas. O emissor efetivamente devolve `aplicada` pelo carimbo. `app/chamados/services/materializacao.py:1009`, `app/chamados/services/resolver_caso.py:86` |
-| Alerta de implausibilidade suprimido | **Fechou.** A condição `fora` preserva o alerta nos estados confirmáveis e continua exigindo justificativa. `app/chamados/services/fio.py:486-492`, `app/chamados/services/resolver_caso.py:236-244` |
-| Mistura de horários | **Fechou para os formatos emitidos examinados.** Horários com dia, ISO com fuso e declarado × gravado conservam suas informações. `app/chamados/services/materializacao.py:685-686,830-844,1047-1093`, `app/chamados/services/resolver_caso.py:101-119` |
-| Perda dos impedimentos e do rótulo histórico | **Fechou.** São preservadas as explicações sobre data, outra metade, ordem, vizinha, competência e batida retratada. `app/chamados/services/materializacao.py:198-264,295-308,1080-1083,1105`, `app/chamados/services/resolver_caso.py:112-138` |
-
-### Extração do efeito de Confirmar
-
-- Em `aplicavel`, o formato real do emissor produz efeito com tipo e horário. O eventual rótulo histórico fica no aviso. `app/chamados/services/materializacao.py:1077-1093`, `app/chamados/services/resolver_caso.py:206-209`.
-- Em `ja_satisfeita`, permanece a identificação da batida existente. A afirmação de encerramento exclusivo é falsa pelo B2. `app/chamados/services/resolver_caso.py:204-205`.
-- Em `aplicada`, o efeito genérico promete tentar registrar a resposta, embora a porta pule a materialização individual quando já existe carimbo. `app/chamados/services/resolver_caso.py:218`, `app/chamados/services/validacao.py:884`.
-- A justificativa de horário incompatível continua visível quando exigida pela guarda compartilhada. `app/chamados/services/resolver_caso.py:233-244`.
-
-Efeito vazio nos formatos reais examinados, nenhum identificado. `app/chamados/services/resolver_caso.py:202-218`.
-
-## Cobertura, compatibilidade e consultas
-
-- Todas as chamadas de `_formulario` em Resolver e HE recebem frase explícita ou pelo mapa `EFEITOS`. Os atos de Mais e a validação integral também recebem texto. `app/chamados/services/resolver_caso.py:41-60,145-150,436-517`, `app/chamados/services/resolver_he.py:79-89`, `app/templates/chamados/partials/_resolver_pessoa.html:156,172,176,181,192,215`.
-- O template admite atos produzidos pelo programa antigo sem `efeito`. Todos os acessos novos são condicionais. A renderização efetiva [nao verificado]. `app/templates/chamados/partials/_resolver_pessoa.html:172-215`.
-- Consulta adicional por linha ou gaveta não identificada na leitura. O chamado vivo já vem carregado, a projeção lavrada passou a carregar `subcategoria`, e o estado da pergunta continua sendo consultado uma vez. `app/chamados/services/resolver.py:66-71`, `app/chamados/services/resolver_lavrado.py:69-70`, `app/chamados/services/resolver_caso.py:228-233`. Medição [nao verificado].
-- A subida da nova versão está bloqueada pelo B1. Recarga efetiva e coexistência dos workers [nao verificado].
-
-## Testes e teto [nao verificado]
-
-**260 linhas de teste conferidas na cópia**, sendo 114 em `app/chamados/tests/test_resolver_efeito_do_botao.py:114` e 146 em `app/chamados/tests/test_resolver_texto_em_portugues.py:146`.
-
-Produto informado no dado fornecido, 149/150. Comparação independente contra a base [nao verificado].
-
-Os testes ainda deixam passar defeitos importantes. [nao verificado]
-
-- O teste de Confirmar exige precisamente a frase falsa «Apenas encerra a pendência» e injeta o estado sem executar a porta. `app/chamados/tests/test_resolver_efeito_do_botao.py:33-52`.
-- O teste de ausência exige a frase inexata de Rejeitar e não distingue os três efeitos do catálogo. `app/chamados/tests/test_resolver_efeito_do_botao.py:62-67`.
-- O teste estático de cobertura aceita a mera presença do argumento `efeito`, inclusive se seu valor for vazio. `app/chamados/tests/test_resolver_efeito_do_botao.py:91-98`.
-- O teste de validação integral verifica o HTML, sem conferir a afirmação sobre as duas metades contra a porta. `app/chamados/tests/test_resolver_efeito_do_botao.py:100-114`.
-
-Suíte, mutantes e navegador [nao verificado]. [nao verificado]
-
-## Escopo
-
-Pelo diff fornecido, as alterações concentram-se na apresentação da Resolver, no carregamento de `subcategoria` e nos testes. Nenhuma alteração direta dos escritores das decisões, crivo, fio, detalhe, motor, ponto ou folha foi identificada. Comparação integral contra a base [nao verificado]. [nao verificado]
-
-## Fila
-
-1. **Apresentação dos avisos.** Ainda chegam trechos como «nao contam (HE de ponta bloqueada)» e «Dentro da tolerancia». As substituições indiscriminadas também podem alterar conteúdo livre interpolado pelo emissor de divergência. Ocorrência em nomes de pessoa ou posto [nao verificado]. Destino em `app/chamados/services/resolver_caso.py:101-138,237-239`, `app/chamados/services/materializacao.py:830-831`, `app/chamados/rotulos.py:149-170`.
-2. **Realocação de acervo.** O destino sugerido pode ser cíclico, condição em que a porta exige o assistente de escala. Existência de chamado vivo desse tipo em produção [nao verificado]. Destino em `app/escala/regua_defesa.py:238-280,305-306`, `app/chamados/services/resolver_caso.py:406`.
-3. **Verificação após a cura.** Conferir subida, testes de gravação real, teto de consultas e navegador nas duas larguras. `app/chamados/tests/test_resolver_efeito_do_botao.py:33-114`. Resultados [nao verificado].
-
-## Tabela botão por botão
-
-As frases abaixo vêm de `app/chamados/services/resolver_caso.py:41-60,202-218,327,379,382,452,581` e `app/templates/chamados/partials/_resolver_pessoa.html:156`.
-
-| Botão | Frase ou efeito anunciado | Porta real | Verdadeira? |
-|---|---|---|---|
-| Autorizar HE | Passa a contar como hora extra na folha | `app/ponto/portas/he.py:187`, `app/ponto/motor_calculo_v2.py:1964-1969` | Sim |
-| Dar ciência neste dia ou em vários | Não conta como HE. Batidas ficam como estão | `app/chamados/services/resolver_he.py:114-135`, `app/ponto/motor_calculo_v2.py:1964-1969` | Sim |
-| Confirmar hora aplicável | Grava a entrada ou saída identificada | `app/chamados/services/materializacao.py:1091-1093`, `app/chamados/services/validacao.py:914` | Parcial, B2 |
-| Confirmar batida existente | Apenas encerra a pendência | `app/chamados/services/materializacao.py:1047-1049`, `app/chamados/services/validacao.py:914` | **Não, B2** |
-| Confirmar intervalo | Grava as duas horas identificadas | `app/chamados/services/materializacao.py:1077-1079`, `app/chamados/services/validacao.py:884-914` | Parcial, B2 |
-| Confirmar com impedimento | Tenta registrar a resposta no espelho | `app/chamados/services/validacao.py:884-914` | Parcial, B2 |
-| Confirmar resposta já aplicada | Tenta registrar a resposta no espelho | `app/chamados/services/validacao.py:884,914` | **Não, B2** |
-| Confirmar data e hora | Tenta gravar a primeira entrada. A fase precisa ser declarada | `app/chamados/services/materializacao.py:1864-1935` | Sim quanto à entrada escolhida, ressalva B2 |
-| Confirmar escolha | Encerra sem nova batida | `app/chamados/services/materializacao.py:1937-1956`, `app/chamados/services/validacao.py:914` | **Não como efeito integral, B2** |
-| Confirmar posto ou escala | Confirma sem criar batida | `app/chamados/services/validacao.py:914` | Parcial, B2 |
-| Confirmar falta | Registra ausência para decisão do DP | `app/chamados/services/materializacao.py:1108-1139,1954` | Sim quanto à ausência escolhida, ressalva B2 |
-| Confirmar folga | Tenta declarar o dia como folga | `app/chamados/services/validacao.py:520-641,818-819` | Sim quando oferecido |
-| Outro horário | Tenta registrar a hora informada e guarda a resposta anterior | `app/chamados/services/acoes_disputa.py:510-552` | Parcial, alcance da validação B2 |
-| Não aceitar | Devolve a pergunta com o motivo, sem mudar batidas | `app/chamados/services/validacao.py:1084-1108`, `app/chamados/services/disputa_emissao.py:1865-1894` | Sim |
-| Aceitar GPS | Batidas continuam valendo e chamado encerra | `app/chamados/services/acoes_chamado.py:274-286` | Sim |
-| Aceitar com advertência | Encerra e registra advertência | `app/chamados/services/acoes_chamado.py:251-286` | Sim |
-| Recusar batida | Retira a escolhida e pode voltar a cobrar o dia | `app/chamados/services/acoes_chamado.py:326-342` | **Incompleta, B5** |
-| Aprovar batida | Registra a tentativa e encerra o chamado | `app/chamados/services/acoes_chamado.py:77-128` | Sim |
-| Aprovar ausência, inclusive com desconto | Aprova e aplica abono ou desconto | `app/ponto/views.py:2825-2840`, `app/ponto/catalogo/ausencias.py:88-94` | **Incompleta, B3** |
-| Rejeitar ausência | Ela deixa de produzir efeito na folha | `app/ponto/views.py:2912-2932`, `app/ponto/turnos.py:2738-2739` | **Não, B3** |
-| Rejeitar ausência já aprovada | — | `app/chamados/services/resolver_caso.py:344-349` | Botão indisponível |
-| Aceitar folga | Grava folga fixa para todos que usam o cadastro | `app/chamados/services/limbo_folgas.py:80-135` | Sim |
-| Confirmar cadastro errado | Suspende cobrança de furos até correção | `app/escala/regua_defesa.py:648-674` | Sim |
-| Realocar | Vincula à escala a partir de hoje | `app/escala/regua_defesa.py:283-323` | Sim para destino não cíclico |
-| Aplicar proposta | Corrige desde a data proposta e retira cobranças sem motivo | `app/escala/services/propositor.py:730-780` | Sim |
-| Recusar proposta | Guarda a recusa com seu motivo | `app/escala/services/propositor.py:705-720` | Sim |
-| Responder e encerrar | Envia mensagem e fecha | `app/chamados/services/acoes_chamado.py:348-395` | Sim |
-| Só responder | Envia mensagem e mantém chamado aberto | `app/chamados/services/acoes_chamado.py:348-395` | Sim |
-| Cobrar | Envia cobrança e registra envio | `app/chamados/views_cobrar.py:139-151` | Sim |
-| Validar todas | Valida respostas apresentadas e grava marcações, exigindo ambas as metades | `app/chamados/services/validacao.py:884-914,1380-1393` | **Não, B2 e B4** |
-| Reenviar questionário | Devolve respostas para correção ou cobra novamente | `app/chamados/views.py:1618-1645` | Sim |
-| Conferir data | Confirma data e libera decisão | `app/chamados/services/validacao.py:1191-1203` | Sim |
-| Encerrar perguntas | Encerra escolhidas sem gravar batidas | `app/chamados/models.py:2372-2410,2427-2437` | Sim |
-| Regularizar batidas | Abre a tela de regularização | `app/chamados/views_regularizacao.py:26-37` | Sim |
-| Perguntar ao colaborador | Envia perguntas dos atendimentos mostrados | `app/chamados/services/acoes_disputa.py:251-275` | Sim |
-| Reabrir pela TI | Reabre e pede nova confirmação | `app/chamados/services/acoes_disputa.py:350-395` | Sim |
-| Regularizar disputa | Grava respostas prontas e encerra se resolvido | `app/chamados/services/fio.py:1191`, `app/chamados/services/materializacao.py:2504-2565` | Parcial, B2 |
-| Aplicar hora da conversa | Registra a hora declarada, se possível | `app/chamados/services/declaracao_texto.py:770-773`, `app/chamados/services/validacao.py:914` | Parcial, B2 |
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 18:23 · sessao f404d723b2ab · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar a sonda x_1 | onde: app/chamados/services/resolver_caso.py:202
-
-Import deslocado para `_efeito_confirmar`, preservando a constante original e a frase “Tenta declarar o dia como folga.” (`resolver_caso.py:202-211`, `validacao.py:96`).
-
-**Cadeias conferidas**
-
-- `lista_resolver_lavrada.py:23` → `resolver.py:20` → `resolver_caso.py:30`.
-- `resolver_he.py:13-15` → `resolver`, `resolver_caso`, `lista_resolver_lavrada`.
-- `resolver_lavrado.py:15` → `lista_resolver_lavrada` → `resolver` → `resolver_caso`.
-- `views_resolver.py:26` → `lista_resolver_lavrada` e demais serviços.
-- `core/views_gestao_campo.py:21-22` → `resolver`, `resolver_caso`, `resolver_lavrado`.
-
-**Outros imports novos**
-
-- `_DECLARA_FALTA_MAPA` → módulo já importado na base, com mapa definido em `chamados/models.py:4710`.
-- `hora_local` → `core/fmt.py:8` → `django.utils.timezone`.
-- `datetime` e `re` → biblioteca padrão (`resolver_caso.py:9-10`).
-- `resolver` ↔ `resolver_caso` → importação mútua de módulos, com acesso aos atributos somente dentro das funções (`resolver.py:280`, `resolver_caso.py:291`).
-- `_hoje` → `veredito_lavrado.py:88-95` → biblioteca padrão e Django (`tarefa_do_dia.py:69`).
-
-**`git diff --numstat`**
-
-```text
-1	1	app/chamados/services/resolver_caso.py
-```
-
-Saldo de zero linhas de produto e zero de teste. [nao verificado]
-
-**Mutante RED:** devolver o import de `resolver_caso.py:202` ao topo. Reconstitui o círculo registrado em `x_1_erro.txt` por `validacao.py:53`.
-
-Sonda, suíte e mutante em execução: [nao verificado]. [nao verificado]
-
-## 30/12 18:19 · sessao 436d515c7547 · - · - · origem=Ronald (tmux)
-
-[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
-
-## 30/12 18:18 · sessao 0153070f091e · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED-CERTO, mutantes e suíte | onde: app/chamados/services/resolver_caso.py:145
-
-Construção entregue dentro do teto, na cópia indicada, sem commit. A execução dos testes, dos mutantes e a conferência visual estão [nao verificado]. [nao verificado]
-
-## Conta contra a BASE
-
-| Arquivo | Inserções |
-|---|---:|
-| `resolver_caso.py` | 52 |
-| `_resolver_pessoa.html` | 6 |
-| **Produto** | **58/58** |
-| `test_resolver_efeito_do_botao.py` | **114/114** |
-
-Medição por `git diff --numstat` e, para o teste novo, `git diff --no-index --numstat`. [nao verificado]
-
-A primeira medição de produto deu 61 inserções. A organização final eliminou três linhas, preservando as frases completas.
-
-## B-1 a B-9
-
-| Decisão | Entrega |
-|---|---|
-| B-1 | Tabela única `EFEITOS` e campo `efeito`. As 28 chamadas foram conferidas por AST. `resolver_caso.py:41,145` |
-| B-2 | Confirmação usa o estado já lido e o detalhe traduzido. `resolver_caso.py:202,228` |
-| B-3 | Frases aplicadas conforme a tabela abaixo. `resolver_caso.py:41,202` | [nao verificado]
-| B-4 | Efeitos abaixo dos atos diretos e dos formulários já abertos, acima da gravação nos passos, e junto aos atos de Mais. `_resolver_pessoa.html:172,176,181,192,215` |
-| B-5 | Confirmação integral com efeito e condição das duas metades do intervalo. `_resolver_pessoa.html:156` |
-| B-6 | Promessa de gravação retirada do aviso repetido, preservando contexto e alerta. `resolver_caso.py:202-239` |
-| B-7 | Responder contempla as duas decisões. As tuplas de três elementos foram preservadas. `resolver_caso.py:327` |
-| B-8 | Renderização condicionada à existência de `ato.efeito`. `_resolver_pessoa.html:172,176,181,192,215` |
-| B-9 | Imports no topo e reaproveitamento da leitura existente. `resolver_caso.py:25,31,228`. Teto de consultas medido [nao verificado]. |
-
-`resolver_he.py` recebe os efeitos pela importação do formulário comum, já existente na linha 14.
-
-## Botão, frase e gravação
-
-Referências abreviadas aos arquivos de `app/chamados/services/`. **†** indica frase ajustada ou condicionada após a leitura da porta.
-
-| Botão | Frase entregue | Gravação da porta |
-|---|---|---|
-| Autorizar | Passa a contar como hora extra na folha. | Decisão HE autorizada. `ponto/portas/he.py:46` |
-| Dar ciência neste dia ou em vários | Não conta como hora extra. As batidas ficam como estão. | Decisão HE negativa. `resolver_he.py:114` |
-| Confirmar hora † | Grava a entrada às 08:00 no espelho. | Batida conforme tipo e horário da testemunha. `materializacao.py:1091` |
-| Confirmar batida existente † | Apenas encerra a pendência. | Reaproveitamento da batida. `materializacao.py:1047` |
-| Confirmar intervalo † | Grava as duas horas do intervalo no espelho, com ambas as marcações identificadas no detalhe. | Materialização do par. `materializacao.py:1077` |
-| Confirmar hora com impedimento † | Tenta registrar a resposta no espelho. | Validação sujeita à recusa. `validacao.py:860` |
-| Confirmar data e hora † | Tenta gravar a primeira entrada confirmada. A fase ainda precisa ser declarada no vínculo. | Batida de âncora, sujeita às guardas. `materializacao.py:1864` |
-| Confirmar escolha | Valida a escolha e encerra a pendência, sem nova batida. | Validação e reconciliação. `materializacao.py:1937` |
-| Confirmar falta | Registra a ausência para decisão do DP. | Criação de ausência. `materializacao.py:1108` |
-| Confirmar folga † | Tenta declarar o dia como folga. | Declaração sujeita à checagem da porta. `validacao.py:586` |
-| Confirmar posto ou escala | Confirma a resposta apresentada. Essa escolha não cria batida. | Validação da resposta. `materializacao.py:2257` |
-| Outro horário † | Tenta registrar a hora que você escrever. Se aceita, a resposta da pessoa fica guardada. | Correção, validação e trilha, com possibilidade de recusa. `acoes_disputa.py:510`, `app/chamados/views_resolver.py:695` |
-| Não aceitar | Nada muda no espelho. A pergunta volta para a pessoa com o seu texto. | Recusa e reabertura. `validacao.py:1084` |
-| Aceitar GPS | As batidas continuam valendo e o chamado se encerra. | Fechamento. `acoes_chamado.py:223` |
-| Com advertência | As batidas continuam valendo, o chamado se encerra e fica uma advertência no histórico da pessoa. | Fechamento e advertência. `acoes_chamado.py:251` |
-| Recusar batida † | A batida escolhida sai da conta. Se faltar marcação, o dia volta a ser cobrado. | Retratação da batida escolhida. `acoes_chamado.py:312` |
-| Aprovar batida | Registra a batida da tentativa no espelho e encerra o chamado. | Registro de exceção. `acoes_chamado.py:57` |
-| Aprovar ausência | Aprova a ausência e aplica o abono ou desconto previsto para o tipo. | Aprovação e período. `app/ponto/views.py:2832` |
-| Rejeitar ausência | Rejeita a ausência. Ela deixa de produzir o efeito na folha. | Rejeição. `app/ponto/views.py:2924` |
-| Aceitar folga | Grava a folga fixa na escala de todos que usam esse cadastro. | Alteração do template. `limbo_folgas.py:80` |
-| Confirmar cadastro errado | Suspende a cobrança de furos deste vínculo até corrigir o cadastro. | Corroboração da régua. `app/escala/regua_defesa.py:648` |
-| Realocar | Vincula a pessoa à escala indicada a partir de hoje. | Alteração do vínculo. `app/escala/regua_defesa.py:283` |
-| Aplicar proposta | Corrige a escala desde a data proposta e retira cobranças que perderem o motivo. | Correção retroativa e decisão aceita. `app/escala/services/propositor.py:730` |
-| Recusar proposta | Guarda a recusa da proposta com seu motivo. | Decisão recusada. `app/escala/services/propositor.py:705` |
-| Responder e encerrar / Só responder | Envia sua mensagem. Responder e encerrar fecha o chamado. Só responder mantém o chamado aberto. | Mensagem e transição opcional. `fio.py:1215` |
-| Cobrar | Envia uma cobrança ao colaborador e registra o envio. | Reserva, envio e trilha. `app/chamados/views_cobrar.py:67` |
-| Validar todas | Valida as respostas apresentadas e grava as marcações que puderem entrar no espelho. O intervalo só é validado com as duas metades respondidas. | Validação em lote. `app/chamados/views_resolver.py:384` |
-| Mais — Reenviar questionário | As respostas voltarão para correção. / As perguntas sem resposta serão cobradas de novo. | Reabertura ou nova cobrança. `app/chamados/views.py:1618` |
-| Mais — Conferir data | Confirma a data do fato e libera a pergunta para decidir. | Carimbo de conferência. `validacao.py:1191` |
-| Mais — Encerrar perguntas | Encerra as perguntas escolhidas sem gravar batidas. | Encerramento administrativo. `app/chamados/views_disputa_admin.py:51` |
-| Mais — Regularizar batidas | Abre a tela de regularização das batidas. | Navegação. `app/chamados/views_regularizacao.py:26` |
-| Mais — Perguntar ao colaborador | Envia as perguntas dos atendimentos mostrados ao colaborador. | Repasse para disputa. `acoes_disputa.py:251` |
-| Mais — Reabrir pela TI | Reabre o atendimento e pede nova confirmação ao colaborador. | Reabertura administrativa. `acoes_disputa.py:314` |
-| Mais — Regularizar disputa | Grava as respostas prontas que puderem entrar no espelho e encerra o atendimento se ficar resolvido. | Materialização e fechamento condicionado. `fio.py:1151` |
-| Mais — Aplicar hora da conversa | Registra a hora declarada na conversa no espelho, se puder ser gravada. | Aplicação e validação. `declaracao_texto.py:686` |
-
-## RED-CERTO — oito defeitos a plantar
-
-Arquivo `app/chamados/tests/test_resolver_efeito_do_botao.py`.
-
-| Mutante | Teste que deve detectá-lo | [nao verificado]
-|---|---|
-| Trocar os efeitos de Autorizar e Dar ciência. | `test_he:24` |
-| Suprimir o efeito da ciência em vários dias. | `test_he:24` |
-| Prometer nova batida quando já existe. | `test_confirmar_hora_e_par:33` |
-| Omitir uma das horas do intervalo. | `test_confirmar_hora_e_par:33` |
-| Trocar os efeitos de Outro horário e Não aceitar. | `test_confirmar_hora_e_par:33` |
-| Omitir a advertência no aceite GPS. | `test_gps:54` |
-| Retirar Regularizar batidas da tabela. | `test_mais:77` e `test_toda_chamada_tem_efeito:91` |
-| Retirar a condição de existência do efeito no template. | `test_ato_antigo_sem_efeito_e_posicao_dos_novos:100` |
-
-**Motivos previstos do RED na BASE:** ausência do campo `efeito`, da tabela obrigatória e da linha no template. Testes escritos antes do produto. Execução e mordida dos mutantes [nao verificado]. [nao verificado]
-
-A cena utiliza relógio congelado de `test_resolver.py:38-44`.
-
-## Igualdades existentes
-
-O censo por AST encontrou comparações integrais de listas vazias em `test_resolver_decide.py:679,812,1019,1195,1200,1436,1440` e `test_resolver_atos.py:65`. Nenhuma comparação integral de ato não vazio foi encontrada nos 23 arquivos examinados.
-
-## Entrega
-
-- [resolver_caso.py](chamados/services/resolver_caso.py:41)
-- [_resolver_pessoa.html](templates/chamados/partials/_resolver_pessoa.html:156)
-- [test_resolver_efeito_do_botao.py](chamados/tests/test_resolver_efeito_do_botao.py:24)
-
-AST conferida, argumentos anteriores das 28 chamadas preservados e `git diff --check` sem apontamentos. Navegador em 1366 e 375, suíte, tempo de abertura e decisão [nao verificado]. [nao verificado]
-
-**LEI-AKITA:** origem=`resolver_caso.py:145`, testemunha=`estado_aplicacao_no_fio`, RED=`test_resolver_efeito_do_botao.py`, quem-mais-le=gaveta pela Folha (`templates/folha/_gestao_lista.html:35`), juizes novos=0, padrao=Single Source of Truth.
-
-**PERGUNTAS DE LEI: 0**
-
-_8924 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8928 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

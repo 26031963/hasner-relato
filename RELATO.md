@@ -20133,6 +20133,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 19:07:50 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:dd29e2f9b0 (375 car., na trilha privada)
+
 **30/12 19:05:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:477e6d5cb8 (317 car., na trilha privada)
 
 **30/12 19:00:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5a5944b157 (6105 car., na trilha privada)
@@ -30741,3 +30743,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 19:03 colhido RESOLVER-CONFIRMAR-DIZ-QUANTAS DOSSIE/r.rc (19:02 rc=0) -- medida em produção, só leitura: 85 das 2.033 respostas com Confirmar em caso aberto levam mais de uma (24 levam 1, 25 levam 2, 14 levam 3, 8 levam 4, 14 levam 13), em 52 chamados, 11 disputas e 11 pessoas; fora de caso aberto, mais 28 de 822. ENTRADA-DE-OBRA: (1) o sistema grava certo e a tela não avisa; (2) 11 pessoas, acima do corte de 10, 0 minuto; (3) cabe no aviso que a gaveta já mostra; (4) nenhum juiz muda, lê perguntas_prontas_da_disputa; (5) 20 e 40, 1 volta. Constrói
 - 19:04 FOLHA-GESTAO-ETAPA-4: leitura final do c60 aprovada na árvore 45acd8706e, 0 bloqueio (final/laudo_c60_3b.md). O teste estava errado e a regra do botão, certa. Fila nova: teste de navegador que decida pela Folha um dia do mês corrente com pergunta aberta
 - 19:04 PUXADA RESOLVER-CONFIRMAR-DIZ-QUANTAS -> vaga de construtor, atrás do corte do texto (mesmo arquivo) e do alívio da bateria
+- 19:09 colhido O280 recontagem_2c/r.rc (19:07 rc=0) -- todo dia de toda pessoa nas comps 10, 11, 12 e 01, fatia 2 contra 2B: 33 dúvidas viraram certo, 21 seguem e 5 dias certos viraram dúvida, de 3 pessoas (788 em 25/09 e 01/10; 556 em 14/12; 922 em 17/12 e 27/12). Pelo critério do CINCO-RESPOSTAS-3012-1850 (1), a 2B fica guardada em refs/rescaldo/o280-2c1 e não volta ao Ronald; o motor novo segue com a fatia 2
+- 19:09 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_gpsg2/r.rc (19:04 rc=0) -- gaveta do GPS, última volta, 156 de 165 e 220 de 220; posta sobre o topo do c60 em refs/rescaldo/gpsg-3-1. O verificador de transação acusou duas travas fora do lugar; conserto de até 9 linhas em construtor_gpsg3, antes da prova
+- 19:09 colhido CONSTRUTOR-FORA-DA-VPS pele/conf_protecao/r.rc (19:05 rc=0) -- a conferência de proteção segura com 4 pontos: dono dos recursos depois de queda, isolamento do host, prioridade da máquina e teto de disco. O ensaio não roda hoje
+- 19:09 colhido CONSTRUTOR-FORA-DA-VPS pele/conf_quebra/r.rc (19:07 rc=0) -- a do que quebra segura com 3: medida de ida e volta juntas, estático da B sem conferência e resultado perdido quando interrompe
+- 19:09 colhido ESMERIL-DA-FABRICA construtor_b1/r.rc (19:07 rc=8) -- o Codex respondeu três vezes sem abrir arquivo, por ler como mexida sem autorização; pedido refeito em dois menores, com a autorização escrita apontada (construtor_b2 e construtor_b3)
+- 19:10 PUXADA O280 fatia 3 (a pausa e a janela da hora extra) -> vaga do motor, sobre o topo do c60, 150 de produto e 140 de teste, volta 0 de 2 (V3-PRIMEIRO-BLOCO-2912-2135). A fatia 4 abre em copia com a 3 provada, ou antes se a 3 parar em lei
