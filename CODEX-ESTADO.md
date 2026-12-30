@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 01:51** · publicado em **30/12/2026 01:51** (UTC-3)
+> Ultima resposta processada: **30/12/2026 01:56** · publicado em **30/12/2026 01:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 01:56 · sessao 253207e0b0ff · PWA-FILA-OFFLINE-400 · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão validar R07 e mutantes | onde: app/ponto/registro_batida.py:236
+
+Cura entregue na cópia. O `IntegrityError` fora de transação provoca nova leitura da mesma chave e devolve a batida gravada, antes do recálculo. `app/ponto/registro_batida.py:229–246`
+
+**Numstat contra a BASE**
+
+- Produto: **14/14** linhas adicionadas, 4 removidas.
+- Testes: **0/0** linhas adicionadas. [nao verificado]
+
+**Defeitos a plantar**
+
+1. `app/ponto/registro_batida.py:237`
+   - Literal: `if transaction.get_connection().in_atomic_block:`
+   - Troca: `if not transaction.get_connection().in_atomic_block:`
+   - RED esperado: retorno do HTTP 500.
+
+2. `app/ponto/registro_batida.py:242`
+   - Literal: `return mesma_chave, None`
+   - Troca: `return None, None`
+   - RED esperado: falha na entrega do recibo (`app/api/views_core.py:683–684`).
+
+Ambos devem morrer em `test_R07_duplo_envio_concorrente` (`app/core/tests/test_batida_sem_rede.py:79`). Execução e certificação [nao verificado].
+
+## 30/12 01:53 · sessao 5000a950bfea · PWA-FILA-OFFLINE-400 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir GREEN, mutantes e teto dos selos | onde: app/ponto/registro_batida.py:233
+
+Cura aplicada. A escrita ganhou um ponto de volta próprio. Em caso de `IntegrityError`, a porta consulta novamente a mesma chave e devolve a batida existente. Se ela não existir, propaga o erro. `app/ponto/registro_batida.py:201–245`.
+
+**Numstat:** `14 entradas, 5 saídas`, produto **14/14**, testes **0/0**. Somente `app/ponto/registro_batida.py` editado.
+
+**Contagem de consultas:** previsão de +2 comandos SQL por criação dentro de uma transação, `SAVEPOINT` e `RELEASE SAVEPOINT`. O selo possui teto de 26 registrado com folga zero. `app/ponto/tests/test_selo_chokepoint_escrita.py:110,384`. Resultado efetivo [nao verificado].
+
+**Defeitos a plantar:**
+
+| Arquivo e linha | Trecho literal | Troca | Teste que deve pegar | [nao verificado]
+|---|---|---|---|
+| `app/ponto/registro_batida.py:237` | `except IntegrityError:` | `except ValueError:` | `test_R07_duplo_envio_concorrente` (`app/core/tests/test_batida_sem_rede.py:79`) |
+| `app/ponto/registro_batida.py:201` | `filter(colaborador=colaborador, timestamp=timestamp)` | Acrescentar `tipo=tipo` ao filtro | `test_MORDE_mesmo_instante_com_outro_tipo_devolve_a_batida_gravada` (`app/ponto/tests/test_bater_mesma_chave_idempotente.py:40`) |
+
+Os ensaios sem banco que executam a porta real também merecem conferência pelo Code, pois usam armazenamento dublê sem dublar `transaction.atomic()`. `app/ponto/tests/test_dedup_retratada_c3.py:43,79`.
+
+GREEN, mutantes e suíte [nao verificado]. Nenhum teste ou compilador executado. Diff entregue sem commit. [nao verificado]
 
 ## 30/12 01:51 · sessao 90acb1f9543b · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -1266,99 +1312,4 @@ Checagens locais de sintaxe Python, estrutura dos templates e `git diff --check`
 
 Diff entregue na cópia, dentro dos tetos, com certificação reservada ao Code e ao opus verificador.
 
-## 30/12 00:43 · sessao 86ff47b26bb2 · FOLHA-GESTAO-ETAPA-4 · verificador · origem=Code
-
-RESUMO: verde | bloqueia 0 | lista 2 | proximo: leitura final | onde: app/folha/tests/test_gestao_situacao.py:189
-
-1. **Testes preservados dentro do aval.** [nao verificado]
-   - A leitura mensal excedente agora é proibida. Permanecem as guardas e a conferência da pessoa aberta. `app/folha/tests/test_gestao_folha.py:1170`
-   - R1_12 mantém as três verificações de ausência de chamadas e exige uma leitura nas colunas. `app/folha/tests/test_gestao_situacao.py:189`
-   - A contagem SQL usa os limites da captura original, preservando a comparação entre 1 e 30 pessoas. `app/folha/tests/test_gestao_situacao.py:248`
-   - As duas verificações da hora local permanecem. `app/folha/tests/test_k6_competencia_entregue.py:123`
-2. **Espera limitada.** O Chromium tem prazo de 120 segundos, com falha explícita. O encerramento do servidor libera a espera e o teste exige o conteúdo exato do TXT. `app/core/tests/smoke_processo.py:14`, `app/folha/tests/test_smoke_gestao_folha.py:1407`
-3. **Teto respeitado.** Diff consolidado, contando linhas adicionadas: 10/15 de produto e 30/30 de teste. `x_3_volta.txt:1`, `x_2_diff.txt:1` [nao verificado]
-4. **Somente testes em x_2.** Os quatro arquivos alterados pertencem a `app/folha/tests/`. `x_2_diff.txt:1` [nao verificado]
-
-Prova fornecida: 484 testes verdes e os dois defeitos plantados detectados. `x_4_placar.txt:1` [nao verificado]
-
-LISTA
-- A guarda SQL específica de escala saiu. A regressão desta volta permanece coberta pelo R1_12. `app/folha/tests/test_gestao_situacao.py:189`, `app/folha/tests/test_gestao_situacao.py:405`
-- A cópia está sem metadados Git. Hash e diff integral do HEAD [nao verificado].
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 00:30 · sessao 360035a1a549 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 12 | proximo: abrir construtor da fatia 1 | onde: app/chamados/views_cobrar.py:458
-
-### ENTRADA-DE-OBRA
-
-- (a) Faz parcialmente. A Central já agrupa 25 pessoas, mas recalcula a partição e busca a contagem do lote. O arquivo mensal pedido é distinto do atual. `app/chamados/services/painel.py:230,498; app/chamados/views_arquivar.py:170`.
-- (b) As fatias autorizadas preservam os números de folha, ponto e batida. A comprovação do impacto zero fica para os testes. [nao verificado]. [nao verificado]
-- (c) Nenhuma saída alternativa existente satisfaz o pedido de mudança da tela. `app/chamados/views.py:834`.
-- (d) Nenhuma dependência nova de juiz foi identificada. Preservar a partição existente e a propriedade da lista da Resolver. `app/chamados/services/verbos.py:30; app/docs/BACKLOG.md:3073`.
-- (e) Tetos presentes no anexo x_1, inclusive o limite da leitura da fatia 4. A construção do item 5 continua fechada. `CLAUDE.md:277`.
-
-### DIVERGENCIA
-
-Nenhuma regra viva contrariada pelo aval sem emenda identificada. As alterações expressamente autorizadas prevalecem. `app/docs/LEIS.md:140`.
-
-### OBSERVACAO
-
-1. **Item 1:** retirar toda a contagem automática, mantendo a classificação e os dois números na prévia. `app/chamados/services/validacao.py:1495; app/templates/chamados/partials/_lote_preview.html:14,27`.
-2. **Item 2:** servir biblioteca local tem precedentes na casa, com Leaflet e PDF.js. `app/templates/ponto/bater_ponto_v2.html:136; app/templates/holerite/ver.html:62`.
-3. **Item 3a:** Inconsistências por posto tem somente o link da Central localizado. Sua retirada foi expressamente autorizada. Preservar a página e sua porta até o item 5. `app/templates/chamados/painel_gestao.html:17; app/colaboradores/urls.py:84`.
-4. **Item 3a:** a emenda alcança a manchete da Central. O balão e seus dois números permanecem protegidos. Ajustar `app/core/tests/test_ui12_nenhum_numero_sem_rotulo.py:39,51` e `app/chamados/tests/test_badge_topo_coerente.py:78,92`, preservando `app/templates/base.html:162-165`.
-5. **Item 3b:** preservar o acesso atual ao Painel Situacional. Colunas precisa de guarda no JS quando ausente. `app/templates/colaboradores/partials/botao_painel_situacional.html:2; app/templates/chamados/painel_gestao.html:506`.
-6. **Itens 3c–3d:** a mensagem humana do DP já tem discriminador próprio. Mensagens deve contar pessoas distintas do universo da lista, antes da paginação. `app/chamados/services/nota.py:77-95; app/chamados/models.py:1902; app/docs/LEIS-UI.md:13`.
-7. **Item 3e:** a busca atual inclui silenciados e encerrados pela tranca. A pílula parte dos vivos. Conferir igualdade entre número e universo da gaveta, preservando as recusas de Devolver. `app/chamados/views_arquivar.py:60-95,175-195; app/chamados/services/painel.py:230`.
-8. **Item 3f:** existe a abertura automática da primeira linha. O modal marca mensagens como lidas. Preservar também o teste da entrada direta pelo fio. `app/templates/chamados/painel_gestao.html:497-506; app/chamados/views.py:1001-1004; app/folha/tests/test_os6_botao_do_dia_c6.py:206`.
-9. **Item 3g:** PlacarNavbar aceita atraso de cinco minutos e serve o universo inteiro. A Central filtrada recalcula. O novo contrato exige atualização imediata e igualdade sob filtros, usando o mesmo juiz. `app/core/models.py:517-521; app/chamados/views.py:960-983; app/docs/LEIS-UI.md:13-26`.
-10. **Item 4:** L-050 e L-113 estão expressamente emendadas. Preservar L-051, histórico, correções do dia e a proteção do gravado. Usar a competência por empresa, conforme `app/docs/LEIS.md:93-94,160-161; app/ponto/janelas.py:66-78`. O arquivo mensal deverá ter identidade própria.
-11. **Item 5:** manter os controles de decisão até os substitutos e permissões estarem no ar. A preparação inclui verificar contas que perderiam Equipe, propostas sem caso e confirmação pelo assistente, conforme x_2/x_4. `app/docs/CORTES.md:2114-2118,2291; app/colaboradores/mixins.py:368`.
-12. **Rito:** a fatia 2 exige smoke de clique nas duas cascas. O mapa e censo devem anteceder também as fatias curtas, proporcionais à mudança. `.claude/skills/front-ui/SKILL.md:15; .claude/skills/fila-e-dossie/SKILL.md:34`.
-
-### CONFERÊNCIA DO PLANO
-
-- Passos 1 e 2 — conformes ao aval, com as dependências abaixo. `app/chamados/urls.py:46; app/templates/base.html:19`.
-- Passo 3 — contrato apenas. Separar chamados residuais de perguntas legitimamente resgatadas, tocadas ou aguardando decisão. `app/chamados/services/competencia_trancada.py:335-358`.
-- Passo 4 — ordem conforme x_1. O plano de leitura deve incluir filtros, escritores, concorrência, casos vermelhos e permissões. `.claude/skills/fila-e-dossie/SKILL.md:34`.
-- Passo 5 — somente preparação, com teto e nova autorização para retirada. `app/docs/CORTES.md:2117-2118`.
-- Passo 6 — registro correto no MODAL-LOTE, sem antecipar construção. `app/docs/TICKETS.md:1163`.
-- Passo 7 — rito compatível. Incluir os smokes e as três fotos exigidas pelo aval. `.claude/skills/front-ui/SKILL.md:15; app/docs/LEIS.md:126`.
-
-### 4. FATIA 1 — arquivos que mudam juntos
-
-- `app/templates/chamados/painel_gestao.html:17` — rótulo, span HTMX e atributo `data-lote-botao`, sem outro consumidor literal encontrado.
-- `app/chamados/urls.py:46` e `app/chamados/views_cobrar.py:458-464` — retirar rota e função.
-- `app/chamados/tests/test_fila_validar_lote.py:398,414-417` — substituir a consulta retirada por prova da contagem na prévia e do novo botão.
-- Preservar `lote_preview`, `validar_lote_tela` e a classificação compartilhada. `app/chamados/views_cobrar.py:468,489; app/chamados/services/validacao.py:1470`.
-- Catraca percorre as rotas dinamicamente. Nenhuma entrada literal adicional encontrada no mapa ou inventário de portas de escrita. `app/core/tests/test_rota_pede_sessao.py:121,238; app/core/portas_da_tela.py:130-146; app/core/juizes.py:1086-1097`.
-
-### 5. FATIA 2 — arquivos que mudam juntos
-
-- `app/templates/base.html:19; app/templates/base_app.html:19` — endereço local.
-- `app/core/tests/vendor/htmx-1.9.10.min.js:1` — cópia existente, SHA-256 `b3bdcf5c741897a53648b1207fff0469a0d61901429ba1f6e88f98ebd84e669e`.
-- `app/core/tests/test_smoke_chromium.py:59,105-107`, `app/core/tests/navegador_com_portas.py:90,130`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:187` e `app/ponto/tests/test_aviso_abono_portas_f2.py:686` — substituições e fornecimento local.
-- Preservar provas de bloqueio da rede em `app/core/tests/test_smoke_chromium.py:390,417; app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:621,639`.
-- CSP dos testes usa recursos locais. Não exige mudança identificada. `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:38-42`.
-- Worker já cacheia `/static/` por demanda. Precache não contém HTMX. `app/static/sw.js:3-8,52-63`.
-- Preservar mapa externo em `app/templates/chamados/fio_colaborador.html:303-304`.
-
-### 6. PROIBIDO
-
-Compatível. As exceções de testes em ponto e folha cobrem os dois arquivos identificados. Nenhum arquivo fechado ao construtor é necessário nas fatias curtas. Se a fatia 3 exigir cron ou migration, reavaliar antes de construir. `bin/codex_pergunta.sh:345-358; .claude/skills/codex-e-agentes/SKILL.md:27`.
-
-### 7. O QUE SEGURA O POUSO [nao verificado]
-
-- F1 — nome simples, prévia correta, ausência da chamada em produção. `app/chamados/views_cobrar.py:458-479`.
-- F2 — integridade dos bytes, duas cascas funcionando com unpkg bloqueado, smoke e mapa preservado. `.claude/skills/front-ui/SKILL.md:15`.
-- F3 — 6.000 chamados, números iguais às listas, atualização imediata, permissões, três fotos e tempos de 0,5/1 segundo. `app/docs/LEIS-UI.md:13-26; app/chamados/services/painel.py:498`.
-- F4 — contrato, explicação medida dos 166, teto e uma recomendação, conforme x_1. `app/chamados/services/competencia_trancada.py:66,335`.
-- Item 5 — nova porta, substitutos no ar, condições do Raio-X e palavra expressa para retirada. `app/docs/CORTES.md:2291,2980-2988`.
-
-### NAO VERIFICADO
-
-Identidade byte a byte com a distribuição original, CSP da infraestrutura de produção, medidas e uso efetivos, causa dos 166, contas de Equipe, cortes posteriores ausentes da cópia e cumprimento real da ordem da fila. [nao verificado].
-
-_8632 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8634 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
