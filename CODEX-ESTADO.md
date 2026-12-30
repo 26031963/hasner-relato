@@ -1,7 +1,70 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 19:30** · publicado em **30/12/2026 19:32** (UTC-3)
+> Ultima resposta processada: **30/12/2026 19:35** · publicado em **30/12/2026 19:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 19:35 · sessao dab341f2ca49 · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir RED-CERTO e mutantes | onde: app/ponto/calculador/pausa_janela.py:39
+
+**Diff entregue na cópia**, sobre a base `07dd177e2ad8cd3815def2cc0d1cc2a5b098fedd`.
+
+### Teto
+
+| Entrega | Linhas adicionadas | Teto |
+|---|---:|---:|
+| Produto | 150 | 150 |
+| Teste | 140 | 140 | [nao verificado]
+
+Contagem pelo `git diff --numstat`, acrescida das 129 linhas do arquivo novo `app/ponto/calculador/pausa_janela.py`.
+
+### Construído
+
+- Porta pura de pausa e janela, com envelopes, segmentos líquidos, minutos excluídos, fontes e pendências. `pausa_janela.py:39`
+- Decisões de HE carregadas em lote. `dia_e_pares.py:84`
+- Modo existente do DIFF ampliado. `diff_calculador.py:75`
+- Os 26 grupos de casos escritos antes da implementação, com variantes de fronteira e propriedades fixas. `test_o280_bateria_da_lei.py:6616`
+- Caso de origem com resposta esperada de 654 minutos trabalhados, 651 na base e 3 fora. `test_o280_bateria_da_lei.py:6628`
+
+**Achado:** a alimentação completa da classificação de feriado e certeza da escala permanece dependente da fatia 4. A porta aceita essas respostas em memória e registra a indisponibilidade quando necessária. `dia_e_pares.py:97`, `pausa_janela.py:51`
+
+### Defeitos a plantar
+
+Todos os mutantes abaixo são propostos para `app/ponto/calculador/pausa_janela.py`. A morte de cada um está **[nao verificado]**.
+
+| Linha | Trecho literal e troca | Caso que deve cair |
+|---|---|---|
+| 90 | `ps = ps or fixa` → aceitar `ps` somente acima de 360 min | 03 |
+| 90 | `ps = ps or fixa` → `ps = ps[:1] or fixa` | 04 |
+| 74 | `intervalos_do_turno(t)` → pausas nominais de `cadeia_do_dia` | 05 |
+| 74 | `intervalos_do_turno(t)` → `intervalos_do_turno(t) + pausas_abaixo_do_piso(t)` | 06 |
+| 74 | Filtrar `intervalos_do_turno(t)` excluindo duração igual a 15 min | 07 |
+| 23 | Substituir o recorte por `tuple(sorted(pausas))` | 08, 10, 11 |
+| 71 | `ec.pausas_do_dia(dia, celulas=cels)` → `te.pausas_do_dia(dia)` | 09 |
+| 23 | `if max(e, a) < min(s, z)` → `if e <= a < z <= s` | 12 |
+| 114 | `piso_intervalo_art71(sum(...))` → comparação `sum(...) >= 240` | 13 |
+| 69 | Retirar `and decisao != 'autorizado'` | 14 |
+| 69 | `decisao != 'autorizado'` → `decisao not in ('autorizado', 'nao')` | 15 |
+| 93 | `extra_min=extras[0]` → `extra_min=0` | 16 |
+| 97 | Acrescentar ao teste do teto a igualdade entre a sobra e o teto cadastrado | 16 | [nao verificado]
+| 103 | `_medir(e, s, ps, dia)` → `_medir(be, bz, ps, dia)` | 17, 18, 19 |
+| 99 | `be = min(max(be, e), s)` → `be = max(be, e)` | 20 |
+| 62 | Passar a distância da entrada nas duas posições do predicado L-084 | 21 |
+| 68 | `bloqueia_dia = ...` → `bloqueia_dia = False` | 22 |
+| 85 | `if t.saida else None` → `if t.saida else e` | 24 |
+| 43 | `dias[t.data_turno]` → `dias[julgado.blocos[0].data_turno]` | 25 |
+| 52 | `decisoes_he.get(dia)` → consultar a data civil local da saída | 26 |
+| 24 | Truncar segundos dos segmentos antes de entregá-los ao núcleo | 02 |
+
+### Prova pendente
+
+O teste de lote exige cinco consultas para uma e trinta pessoas. `test_o280_bateria_da_lei.py:6609` [nao verificado]
+
+Suíte, RED-CERTO, mutantes, impacto financeiro e desempenho **[nao verificado]**. Nenhuma suíte ou compilador foi executado, conforme o brief. [nao verificado]
+
+Os casos adicionais guardados da DIA ficaram fora por ausência de cadastro completo no material fornecido **[nao verificado]**.
+
+**PERGUNTAS DE LEI: 0**
 
 ## 30/12 19:30 · sessao 8f1ca259fa27 · ACABAMENTO-DO-LAUDO-3012 · leitura · origem=Code
 
@@ -614,43 +677,4 @@ RESUMO: achado | proximo: revisar a implementação autorizada | onde: bin/suite
 
 Nenhuma alteração foi realizada. Implementação, RED, testes e contagem do diff permanecem [nao verificado]. [nao verificado]
 
-## 30/12 19:06 · sessao 435ff246e81d · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED, mutantes e suíte | onde: app/chamados/tests/test_resolver_texto_em_portugues.py:12
-
-**Construção entregue na cópia, sem commit.** [nao verificado]
-
-### X-1 a X-5
-
-- **X-1.** Fonte única para os dois textos autorizados nas quatro apresentações, preservando o texto da disputa. `resolver.py:270,288`, `resolver_caso.py:177`, `resolver_lavrado.py:176`.
-- **X-2.** Aviso restrito ao crivo do relógio, com menção a Outro horário condicionada ao ato disponível. `resolver_caso.py:131-136`.
-- **X-3.** `resolver.py` não pede nomes novos. `resolver_caso.py` e `resolver_lavrado.py` consultam opcionalmente `resolver.texto_do_chamado`, preservando o fallback caso o módulo carregado seja da versão anterior. `resolver_caso.py:25,177`, `resolver_lavrado.py:176`.
-- **X-4.** `subcategoria` incluída na consulta existente. `resolver_lavrado.py:70`.
-- **X-5.** Testes com `Cena`, cobrindo as quatro apresentações, disputa, acervo, 07:00, 00:00, disputa fechada e outros avisos. `test_resolver_texto_em_portugues.py:12,53`. [nao verificado]
-
-### Conta de linhas
-
-| Arquivo | Entram | Saem |
-|---|---:|---:|
-| `resolver.py:270` | 11 | 1 |
-| `resolver_caso.py:131` | 11 | 4 |
-| `resolver_lavrado.py:70` | 4 | 2 |
-| `test_resolver_texto_em_portugues.py:1` | 80 | 0 |
-
-**Produto: 26/40. Testes: 80/90.** Arquivo novo contabilizado com `git diff --no-index --numstat`. [nao verificado]
-
-### RED e cinco mutantes para o Code
-
-| Defeito a plantar | Asserção que deve cair |
-|---|---|
-| Apagar a tradução de `nunca_bateu` | Teste das quatro apresentações, linhas 36, 40 e 45 | [nao verificado]
-| Apagar a tradução de `turno_aberto_24h` | Mesmo teste, linhas 36, 40 e 45 | [nao verificado]
-| Retirar `subcategoria` da consulta | Teste do campo diferido, linha 50 | [nao verificado]
-| Apagar a tradução do crivo | Comparação do aviso, linha 70 |
-| Mencionar Outro horário incondicionalmente | Comparação do aviso com disputa fechada, linha 70 |
-
-Na BASE, os RED esperados são as comparações das frases antigas com as autorizadas e do detalhe técnico com o aviso em português. `test_resolver_texto_em_portugues.py:36,40,45,70`.
-
-Sintaxe dos quatro arquivos conferida por AST. RED, mutantes e suíte **[nao verificado]**, conforme o rito. [nao verificado]
-
-_8943 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8944 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

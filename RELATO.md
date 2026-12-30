@@ -1,4 +1,4 @@
-PAREI: censo-RESOLVER-CONFIRMAR-DIZ-QUANTAS | espera Codex
+RESPONDIDA por construtor (19:35, censo fechado): PAREI: censo-RESOLVER-CONFIRMAR-DIZ-QUANTAS | espera Codex
 
 ESPERANDO: suíte inteira do c59 de novo (18:13 30/12), porque o banco de teste da pista3 caiu no meio da primeira; depois a bateria de selos e o pouso das quatro peças | arquivo=logs/CENTRAL-DE-ACAO-LISTA-F5/c59z/pouso/r.rc
 
