@@ -1,7 +1,85 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 04:03** · publicado em **30/12/2026 04:03** (UTC-3)
+> Ultima resposta processada: **30/12/2026 04:08** · publicado em **30/12/2026 04:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 04:08 · sessao 2bff6f380131 · HAIKU-OPERADOR-FAZ · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão certificar RED-CERTO e Chromium | onde: app/core/tests/test_smoke_operador_botoes.py:69
+
+## Entrega
+
+Diff na cópia, com HEAD na base solicitada. Conferência textual do diff concluída. Suíte, RED e mutantes executados [nao verificado]. [nao verificado]
+
+| Arquivo | Linhas adicionadas |
+|---|---:|
+| `app/core/intake_operador.py` | 104 |
+| `app/core/views_ia.py` | 29 |
+| `app/templates/core/_copiloto.html` | 32 |
+| **Produto** | **165 / 180** |
+| `app/core/tests/test_ia_operador.py` | 125 |
+| `app/core/tests/test_smoke_operador_botoes.py` (novo) | 115 |
+| **Testes** | **240 / 240** | [nao verificado]
+
+O arquivo novo foi contabilizado separadamente pelo numstat contra `/dev/null`.
+
+## Defeitos a plantar
+
+Legenda dos arquivos
+
+- **O** — `app/core/intake_operador.py`
+- **V** — `app/core/views_ia.py`
+- **C** — `app/templates/core/_copiloto.html`
+- **T** — `app/core/tests/test_ia_operador.py`
+- **S** — `app/core/tests/test_smoke_operador_botoes.py`
+
+Resultados dos mutantes [nao verificado].
+
+| Decisão | Trecho literal e troca | Teste que deve cair | [nao verificado]
+|---|---|---|
+| P-1 | V:155 `identidade = uuid4().hex` → `identidade = 'fixa'` | `test_lote_usa_a_fila_de_hoje_com_o_escopo`, T:283 |
+| P-1 | V:505 `_botoes_da_proposta(estado['id'])` → `_botoes_da_proposta('fixa')` | `test_pagina_antiga_com_sim_digitado`, T:402 |
+| P-2 | V:916 `if 'proposta' in request.POST and (not identidade or request.POST['proposta'] != identidade):` → `if False:` | `test_confirmar_previa_velha`, T:382 e `test_cancelar_previa_velha`, T:385 |
+| P-2, compatibilidade | V:916, na mesma condição, exigir a identidade também no sim digitado | `test_pagina_antiga_com_sim_digitado`, T:402 |
+| P-3 | V:945 `'colab': proposta.get('colab')}, 'cancelada')` → `'colab': proposta.get('colab')}, 'recusada')` | `test_cancelar_previa_viva`, T:388 |
+| P-4 | C:187, retirar `if(env.disabled)return;` de `enviar` | `test_clique_duplo_um_post`, S:95 |
+| P-4 | C:189, retirar `apagarBotoes();` imediatamente antes de `bolha('Voce',acao?acao.rotulo:q,'#f1f3f4');` | `test_nova_pergunta_apaga_os_botoes`, S:102 |
+| P-4 | C:176 `min-height:36px;flex:1` → `min-height:20px;flex:1` | `test_origem_no_chromium`, S:69 |
+| P-5 | C:166 `linha.textContent=busca;c.appendChild(linha);` → `linha.innerHTML=busca;c.appendChild(linha);` | `test_linha_de_busca_e_texto`, S:109 |
+| P-5 | O:100 `termo = entrada['termo'] if _dito(entrada['termo'], frase) else ''` → `termo = entrada['termo']` | `test_termo_nao_dito_na_busca`, T:410 |
+| P-6 | O:76 `if not all(any(t in n for n in nome) for t in termos):` → `if not _dito(pessoa['nome'], frase):` | `test_nome_pela_metade_caio`, T:427 |
+| P-6 | O:92 `if nomes_vizinhos[vizinha]:` → `if False:` | `test_sobrenome_vizinho_recusa_joao`, T:430 |
+| P-6 | O:183 `len(ativos) == 1` → `len(ativos) >= 1` | `test_dois_marcios_ativos`, T:438 |
+| P-6 | O:168, substituir o `re.sub` que retira `dias` seguido de número pela frase integral | `test_dias_com_numero_nao_e_sobrenome`, T:446 |
+| P-6 | O:176 `if inteiros:` → `if False:` | `test_nome_inteiro_desempata_ativos`, T:451 |
+| P-7 | O:315, substituir `partes.append(f"{n} " + ('pergunta sem resposta' if n == 1 else 'perguntas sem resposta') + '.')` por `partes.append(f"perguntas_sem_resposta: {n}")` | `test_consulta_em_aberto_em_frases`, T:459 |
+| P-8 | V:516 `f' Havia outro com esse nome: {outro.nome}, {situacao}.'` → `f' Havia outro com esse nome: {situacao}.'` | `test_origem_no_chromium`, S:69 |
+
+## Caso de origem
+
+Texto esperado pela leitura do código e da fixture. Renderização [nao verificado].
+
+**«existe a escala 5x2 com horario 11:46 a 21:20»**
+
+> Procurei escala 5x2, 11:46 a 21:20: 1 achada
+>
+> Achei 1 escala: OP-5X2, 5x2, das 11:46 às 21:20.
+
+O:96, O:308.
+
+**«coloca o joao da silva nela a partir de hoje»**
+
+> Procurei pessoa "joao da silva": 2 achados
+>
+> João da Silva: escala OP-6X1 6x1 -> OP-5X2 5x2 a partir de 29/12/2026; Fora do teto ou das folgas. Semana: 42h50, teto 42h00. Folgas: 2, a regra pede 2.. Responda sim (ou clique Confirmar) para trocar. Havia outro com esse nome: João da Silva, desligado.
+>
+> **Confirmar** **Cancelar**
+
+O aviso de carga acima decorre da fase geral cadastrada para a data da fixture. O:96, V:516, V:1040, `app/core/migrations/0018_carga_semanal.py:15`.
+
+O smoke exige o clique em 375 px, os dois botões lado a lado, altura mínima de 36 px, uma gravação e autoria do usuário que confirmou. S:69.
+
+**LEI-AKITA:** origem=C:186 e V:899, testemunha=proposta viva e buscas do core, RED=S:69 e T:382, quem-mais-le=`app/templates/base.html:408`, juizes novos=0, padrao=Single Source of Truth.
 
 ## 30/12 04:03 · sessao fbaf09cff27c · PWA-FILA-OFFLINE-400 · construtor · origem=Code
 
@@ -1352,32 +1430,4 @@ O R07 exige dois HTTP 200 com o mesmo ID. Sua reprodução está **[nao verifica
 
 **PERGUNTAS DE LEI: 0**
 
-## 30/12 01:22 · sessao 77e44c9a826e · UNIFORMES · verificador · origem=Code
-
-RESUMO: achado | bloqueia 1 | lista 2 | proximo: devolver para conserto | onde: app/colaboradores/services/uniformes.py:33
-
-**(1) BLOQUEIO 2 — FECHADO.**
-
-- Chips, limpar e campos herdam `hx-replace-url` do formulário. O HTMX resolve o atributo pelos ancestrais e usa o endereço da requisição com os filtros. `app/core/tests/vendor/htmx-1.9.10.min.js:1`, `app/templates/colaboradores/uniformes/lista.html:7`
-- As mudanças substituem a entrada corrente do histórico. O caminho anterior de voltar entre filtros foi eliminado. Histórico e paginação fazem navegação normal. `app/colaboradores/views_uniformes.py:72-83`, `app/templates/colaboradores/uniformes/lista.html:35-40`
-- O smoke confirma endereço, quantidade de entradas e limpar. O Voltar efetivo no navegador permanece [nao verificado]. `app/colaboradores/tests/test_smoke_uniformes.py:165-170`
-
-**(2) BLOQUEIO 1 — MANTIDO pela leitura literal do aval.**
-
-- A frase ferida é «Quem tem recorte de postos so ve e so pede para os dele». Uma conta da empresa B pode receber um pedido de posto desativado da empresa A quando a pessoa é transferida para B. `app/colaboradores/services/uniformes.py:31-35`, `app/colaboradores/mixins.py:218-224,249-260`
-- A ficha já mostra o histórico de postos. Uniformes acrescenta a marca Exigente daquele posto, os motivos do pedido e da recusa, os autores e os horários dos passos. `app/templates/chamados/fio_colaborador.html:85-98`, `app/templates/colaboradores/uniformes/_gaveta.html:2-10`
-- O DP, cujo alcance é integral, pode atender esses pedidos. A exceção para contas com recorte exige respaldo no aval. `app/colaboradores/mixins.py:215-217,249-251`
-
-**(3) REGRESSÕES — Nenhuma identificada no diff fornecido.**
-
-- PDF e Histórico continuam usando a consulta filtrada comum. A gaveta permanece fora do formulário alterado. `app/colaboradores/views_uniformes.py:42-64,108-113`, `app/templates/core/_drawer_generico.html:13-42`
-- Prova fornecida: 54 testes da obra e 199 da casa verdes, ambos os defeitos plantados detectados. `x_4_prova.txt:3-6`. O `git show HEAD` falhou por ausência do repositório Git na cópia. Integridade do commit [nao verificado]. [nao verificado]
-
-**LISTA (2), mantida da leitura anterior**
-
-- Consulta adicional de identificação da conta de campo. `app/colaboradores/services/uniformes.py:22-28`
-- Reversão da migration elimina as novas tabelas e suas trilhas. `app/colaboradores/migrations/0065_uniformes.py:22-54`
-
-PERGUNTAS DE LEI: 0
-
-_8645 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8646 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
