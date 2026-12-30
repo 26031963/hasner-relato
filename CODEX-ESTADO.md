@@ -1,7 +1,330 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 04:58** · publicado em **30/12/2026 05:02** (UTC-3)
+> Ultima resposta processada: **30/12/2026 05:11** · publicado em **30/12/2026 05:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 05:11 · sessao da6f0483531e · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: mesma classe não | seguram 5 | entram 9 de produto e 18 de teste, cabem sim | proximo: segunda volta dentro do teto | onde: CLAUDE.md:166-172 [nao verificado]
+
+## 1. Comparação das leituras
+
+Quatro achados continuam bloqueios anteriores. O quinto achado funcional é novo.
+
+| x_2 | x_3 | Resultado |
+|---|---|---|
+| B2: “nota escrita pelo sistema” | “Sobrou outro escritor” | Mesma classe. `app/chamados/models.py:2839` |
+| B5: “Devolver pode anunciar sucesso sem devolver” | “Chamado vivo guardado perde a possibilidade de voltar” | Mesma entrega incompleta. `app/chamados/views_arquivar.py:202` |
+| B6: “Perda do filtro por pessoa” | “Trocar de modo pode marcar mensagem como lida” | Regressão da cura. `app/templates/chamados/painel_gestao.html:397` |
+| B9: “Pronto ainda não demonstrado integralmente” | “Pronto parcialmente demonstrado” | Mesma classe. `CLAUDE.md:168` |
+| Sem correspondente direto | “Aviso falso na conversa” | Defeito novo. `app/templates/chamados/painel_gestao.html:525` |
+
+## 2. Os cinco achados e suas curas mínimas
+
+**1 — Nota automática. SEGURA pelo item 3c do aval e pelo PRINCIPIO.** A porta web (`app/chamados/urls.py:22`, `app/chamados/views.py:1514`) ou API (`app/api/urls.py:94`, `app/api/views.py:2694`) chama `reabrir_por_colab`, que grava a nota automática (`app/chamados/models.py:2839`). O novo seletor a apresenta como fala humana (`app/chamados/services/painel.py:510-519`). O escritor preexistia. A apresentação incorreta nasceu na peça, conforme x_5.
+
+Cura de **2 linhas de produto**.
+
+- Em `app/chamados/models.py:2839`, acrescentar `origem_mensagem_dp='sistema'` à chamada existente.
+- Em `app/chamados/services/painel.py:517`, substituir pela linha `Q(conteudo__startswith='Escala recusada pelo colaborador.') | Q(conteudo__startswith='[Solicitacao de correcao - '))`.
+
+**2 — Arquivamento vencido. SEGURA pela entrega obrigatória 3e.** A porta de arquivar continua registrada (`app/chamados/urls.py:41`), grava o silêncio (`app/chamados/views_arquivar.py:41-46`) por 30 dias (`app/chamados/catalogo/motor.py:84`). Vencido o prazo, o juiz classifica como Histórico (`app/chamados/services/verbos.py:48-51`). A busca encontra o chamado, mas não oferece Devolver (`app/chamados/views_arquivar.py:184-203`). A porta de devolução aceita o silêncio vencido (`app/chamados/views_arquivar.py:89-98`).
+
+O caminho anterior já retirava esses chamados da fila. A condição defeituosa do novo botão nasceu na peça, conforme x_5. O cron citado em x_3 está desativado (`app/config/crons.py:1592`). Quantidade efetivamente afetada em produção [nao verificado].
+
+Cura de **1 linha de produto**, em `app/chamados/views_arquivar.py:202`.
+
+`ch.pode_devolver = bool((ch.status_local in VIVOS and ch.silenciado_ate)`
+
+**3 — Leitura involuntária. SEGURA por regressão que grava estado de leitura.** Clique na detalhada (`app/templates/chamados/partials/_lista_chamados.html:44`), filtro preenchido (`app/templates/chamados/painel_gestao.html:637-644`), fechamento da conversa e troca de modo (`:397-403`). O `colab_id` vira ordem de abertura (`app/chamados/templatetags/chamados_tags.py:26-32`), chegando à gravação de leitura (`app/chamados/views.py:1029-1040`). O lado menos de x_5 não transportava o filtro do formulário na troca.
+
+Cura de **3 linhas de produto**, em `app/templates/chamados/painel_gestao.html:397-446`.
+
+```javascript
+p.set('so_filtro', '1');
+['pagina', '_abrir_volta', 'chamado_id', 'pergunta_id', 'foco'].forEach(k => p.delete(k));
+if (fio.fioDireto && (!urlParams.has('so_filtro') || fioVolta || chamadoFromUrl || perguntaFromUrl || urlParams.get('foco'))) {
+```
+
+A última linha substitui a condição atual. Preserva os endereços explícitos que usam somente `colab_id`, existentes em `app/escala/services/cadastro_realidade.py:15`.
+
+**4 — Aviso falso. SEGURA por regressão da peça.** Abrir A, abrir B e receber a falha atrasada de A acende o aviso sobre B (`app/templates/chamados/painel_gestao.html:497-525`). A porta é `app/chamados/urls.py:53`. No lado menos de x_5, esse tratamento de falha não existia.
+
+Cura de **3 linhas de produto**, usando o elemento de carregamento como identidade de cada abertura, inclusive duas aberturas da mesma pessoa (`app/templates/chamados/painel_gestao.html:498-525`).
+
+```javascript
+var abertura = document.getElementById('fio-conteudo').firstElementChild;
+if (_fioAberto !== id || abertura !== document.getElementById('fio-conteudo').firstElementChild) return;
+}).catch(function(){ if (_fioAberto === id && abertura === document.getElementById('fio-conteudo').firstElementChild) document.getElementById('fio-conteudo').textContent = 'Não foi possível carregar a conversa.'; });
+```
+
+**5 — Prova. SEGURA pelo Pronto.** É entrega obrigatória, sem alteração de produto. `CLAUDE.md:168`, `app/chamados/tests/test_central_rapida.py:96-118`. Os quatro caminhos funcionais acima são alcançáveis pelas portas do código. Ocorrências reais em produção [nao verificado].
+
+## 3. Censo da fala humana
+
+**Encontrei 10 escritores de texto montado pelo sistema em nome do colaborador.** Quatro registram exclusivamente o ato realizado.
+
+- Agenda e escala respondidas, já corrigidos. `app/chamados/services/acoes_chamado.py:159`, `:204`
+- Comprovante anexado, já corrigido. `app/api/views.py:3150`
+- Pedido de correção, ainda sem origem. `app/chamados/models.py:2839`
+
+Seis montam texto contendo informações fornecidas ou escolhidas pela pessoa.
+
+- Regularização de retorno, com horário e motivos. `app/ponto/services/regularizacao.py:137-139`
+- Autorização, com motivo escrito pela pessoa. `app/ponto/services/triagem_batida.py:328`, `:371`
+- Resposta de pergunta, contendo pergunta e resposta. `app/chamados/services/disputa_emissao.py:1820-1828`
+- Declarações de não trabalho e horário. `app/chamados/services/declaracao_texto.py:224`, `:464-466`
+- Resposta tardia, contendo os dados enviados. `app/chamados/services/resposta_tardia.py:18-27`, `:52-54`
+
+Há ainda cinco escritores de conteúdo livre da pessoa (`app/api/views.py:994`, `:2149`, `app/chamados/views.py:1268`, `app/colaboradores/views.py:2350`, `app/chamados/services/acoes_chamado.py:354-355`).
+
+A porta de origem é única (`app/chamados/services/nota.py:75-94`). Os quatro avisos automáticos devem declarar `sistema`. As respostas formatadas carregam informação humana que precisa ser preservada. A exclusão indiscriminada delas eliminaria respostas da apresentação.
+
+O legado precisa da mesma cura de leitura. O prefixo resolve as notas antigas de correção sem regravar o banco. A distinção perfeita de uma fala antiga idêntica ao texto automático permanece [nao verificado], conforme a ressalva admitida em x_4.
+
+## 4. Onde cabe
+
+Contagem pelas linhas adicionadas em x_5 e x_6.
+
+| Operação | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| Já gasto | 350 | 450 |
+| Entram na cura | 9 | 18 |
+| Saem por substituição de linhas da própria peça | −5 | −5 |
+| Reduções adicionais abaixo | −4 | −13 |
+| **Total final proposto** | **350** | **450** |
+
+**Produto — devolver quatro linhas ao teto.**
+
+- Unificar os dois imports locais de `FollowupChamado` no import existente, 2 → 1. `app/chamados/services/painel.py:17`, `:238`, `:507`
+- Calcular `sum(g['n'] for g in lista)` diretamente na entrada `total` do contexto, 2 → 1. `app/chamados/services/painel.py:499`, `:533`
+- Retirar o comentário redundante sobre desempate, 1 → 0. `app/chamados/services/painel.py:502`
+- Restaurar o estilo anterior do botão Ficha completa, alteração cosmética fora do aval, 1 → 0 no diff. `app/templates/chamados/painel_gestao.html:281`
+
+**Teste — devolver treze linhas ao teto, preservando as verificações.** [nao verificado]
+
+- Tirar comentário redundante, encurtar docstring e retirar outra docstring repetida pelas asserções, economizando uma linha em cada. `app/chamados/tests/test_selo_painel_oferece_cobrar.py:293`, `app/chamados/tests/test_contract_origem_do_catalogo.py:87`, `app/chamados/tests/test_ui45_a_gaveta_nao_engole_a_acao.py:203`
+- Restaurar a docstring anterior, ainda verdadeira, 1 → 0 no diff. `app/chamados/tests/test_ui_fatia2_taxonomia.py:79`
+- Retirar o `print` de consultas, mantendo todos os limites e comparações, 1 → 0. Juntar GET e conferência do status, 2 → 1. `app/chamados/tests/test_central_rapida.py:111-118`
+- Juntar asserções de total e pessoas, e de ausência de fala com aviso por ler, cada par 2 → 1. `app/chamados/tests/test_central_rapida.py:162-163`, `:188-189`
+- Incorporar R8 ao final de R7, mantendo a troca de usuário e ambas as recusas, 2 → 0 nas linhas separadoras. Juntar os dois status, 2 → 1. Juntar GET e conferência do JSON, 2 → 1. `app/chamados/tests/test_central_rapida.py:199-213`
+- Passar a chamada de `montar_contexto_painel` diretamente à asserção de payload, 2 → 1. `app/chamados/tests/test_central_rapida.py:217-224`
+
+**RED da segunda volta — orçamento de 18 entradas de teste.** [nao verificado]
+
+- Nota de correção real com origem `sistema` e nota antiga excluída da fala, 2 linhas. `app/chamados/tests/test_b8_smoke_reabertura.py:57`, `app/chamados/tests/test_central_rapida.py:184`
+- Usar arquivo vencido no cenário de 375 px, ajustar a contagem esperada e transportar essa condição ao navegador, 3 substituições. `app/chamados/tests/test_smoke_central_limpa.py:64`, `:101`, `:103`
+- Estender a detalhada com fechamento, troca para Resumo, conferência do filtro e da conversa fechada após recarregar. Ajustar a seleção dos pedidos anteriores à troca, 4 linhas. `app/chamados/tests/test_smoke_central_limpa.py:112-133`
+- Estender o ensaio de resposta atrasada com duas aberturas da mesma pessoa, rejeição da primeira e falha da abertura atual, conferindo a mensagem correta, 9 linhas. `app/chamados/tests/test_smoke_central_limpa.py:145-149`
+
+O orçamento é uma proposta de composição do diff. Sua contagem final e a execução das provas permanecem [nao verificado].
+
+## 5. Pronto e decisão
+
+Além dos três tempos pendentes, falta conferir o conteúdo das oito fotos e demonstrar no navegador os números corretos, as 25 primeiras pessoas e a última fala no cenário de 6.000 chamados. x_7 relata a execução, enquanto os testes da cópia demonstram separadamente esses aspectos (`app/chamados/tests/test_central_rapida.py:96-118`, `app/chamados/tests/test_smoke_central_limpa.py:64-106`). A conferência integral [nao verificado]. Os registros do RED anterior à cura também permanecem [nao verificado].
+
+**Decisão: continuar na segunda volta, com as quatro curas, as reduções enumeradas e a conclusão da prova.** Saldo projetado necessário ao Ronald de **0 linhas de produto e 0 de teste**. O laço cabe no aval se o diff final confirmar essa conta. `CLAUDE.md:277-281`. Se não a confirmar, encerra-se a volta dentro da regra do teto. [nao verificado]
+
+PERGUNTAS DE LEI: 0
+
+## 30/12 05:10 · sessao 4077040f0c85 · GESTAO-DE-CAMPO-PAGINA-UNICA-F3 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO e verificar o diff | onde: app/templates/core/partials/_supervisores_script.html:54
+
+Construção entregue na cópia, dentro dos dois tetos. Execução dos testes, mutantes e suíte [nao verificado]. [nao verificado]
+
+## Teto da volta
+
+`git diff --numstat d4197df1683ce4ba685522df5c8cd594d4e8571a`
+
+| Arquivo | Entram | Saem |
+|---|---:|---:|
+| `painel_campo.html` | 1 | 1 |
+| `_supervisor_gaveta.html` | 2 | 2 |
+| `_supervisores_linha.html` | 2 | 2 |
+| `_supervisores_quadros.html` | 3 | 3 |
+| `_supervisores_script.html` | 40 | 21 |
+| **Produto — teto 48** | **48** | **29** |
+| `test_painel_campo_postos.py` | 2 | 2 |
+| `test_smoke_supervisao_campo.py` | 25 | 9 |
+| `test_supervisao_campo.py` | 1 | 1 |
+| **Teste — teto 28** | **28** | **12** | [nao verificado]
+
+## Bloqueios
+
+- **B1 — V-1 e V-2.** A gaveta recebe os contadores da página, com singular e plural. A chegada tardia usa a identidade da abertura e a série de atividade. Passar acompanha a carga. `_supervisores_script.html:54,540,564,698`; `_supervisor_gaveta.html:17`.
+- **B2 — V-5 e V-6.** Desfazer fica escondido durante a fila. Os atos da gaveta aguardam sua promessa de conclusão. Habilitar possui marca própria. `_supervisores_script.html:150,342,377,389,601`.
+- **B3 — V-3 e V-4.** Raiz renomeada para `painel-campo-quadros`. Passar nasce escondido. A condição de permissão existente permanece em `_supervisores_quadros.html:54`. `painel_campo.html:15`; `_supervisor_gaveta.html:18`.
+- **B4 — V-7.** Arrasto recebe tipo próprio com série. Tanto a indicação de destino quanto a soltura conferem essa identidade. `_supervisores_script.html:493,506,508`.
+
+**V-8 coube integralmente.** Situação exibida na linha e Habilitar identificado na busca. `_supervisores_linha.html:5`; `_supervisores_script.html:475`.
+
+## Testes alterados [nao verificado]
+
+Arquivo principal `app/core/tests/test_smoke_supervisao_campo.py`.
+
+| Teste | Prova acrescentada | [nao verificado]
+|---|---|
+| `test_gravacao_espera_a_releitura_mais_nova_e_recebe_o_resultado_dela`:1451 | Gaveta inicialmente vazia, três cliques, segundo preso, carga atualizada, Passar aguardando a fila e Desfazer do último ato. |
+| `test_o_caso_de_origem_inteiro_nas_duas_larguras_e_cascas`:674 | Um + durante Habilitar retido. |
+| `test_o_caso_de_origem_arrastando`:663 | Origem retirada pelo redesenho, arrasto de texto recusado e arrasto próprio aceito. |
+| `test_gaveta_do_supervisor_caso_de_origem_com_mouse_e_teclado_reais`:734 | Visibilidade de Passar com zero postos. |
+| `test_releitura_troca_o_html_inteiro_antes_de_desenhar`:1205 | Identificador novo e resposta sem a raiz esperada. |
+
+Também ajustados o leitor da raiz em `test_painel_campo_postos.py:36` e a prova do HTML escondido em `test_supervisao_campo.py:570`.
+
+## Defeitos a plantar
+
+Todos aguardam certificação pelo Code [nao verificado].
+
+| Decisão | Arquivo e trecho literal → troca | Teste que deve cair | [nao verificado]
+|---|---|---|
+| V-1 | `_supervisores_script.html:54` — apagar a chamada `cargaGaveta(local, ...)` | Gravação com releitura mais nova, carga durante a fila. |
+| V-2 | `_supervisor_gaveta.html:17` — `{% if pode_editar %}` → `{% if carga.postos and pode_editar %}` | Gravação com fila e `test_excluir_quem_so_tem_posto_ou_so_tem_conta`. |
+| V-3 | `painel_campo.html:15`, `_supervisores_quadros.html:7`, `_supervisores_script.html:5` — `painel-campo-quadros` → `painel-campo-conteudo` | Releitura do HTML inteiro, guarda da raiz antiga. |
+| V-3 | `_supervisor_gaveta.html:18` — `<section class="hx-card" hidden>` → `<section class="hx-card">` | `test_excluir_quem_so_tem_posto_ou_so_tem_conta`. |
+| V-4 | `_supervisores_quadros.html:54` — retirar o `{% if pode_editar %}` que envolve Vincular | `test_destinatario_so_aparece_se_pode_receber_e_tirar_independe_de_dar`:700, pela prova de leitura sem edição. |
+| V-5 | `_supervisores_script.html:150` — `desfazer.hidden = !ato \|\| (area === aviso && fila.length > 0);` → `desfazer.hidden = !ato;` | Gravação com fila, Desfazer indevidamente visível. |
+| V-5 | `_supervisores_script.html:601` — `if (fila.length) await fimFila;` → `if (fila.length) return;` | Gravação com fila, Passar perdido. |
+| V-6 | `_supervisores_script.html:389` — `habilitando = true;` → `habilitando = gravando = true;` | Caso de origem inteiro, + durante Habilitar. |
+| V-7 | `_supervisores_script.html:493` — retirar `!transporte?.types.includes(arrastado.tipo) \|\|` | Caso de origem arrastando, conteúdo externo aceito. |
+
+## Limpeza V-9
+
+Eliminados após busca por leitores:
+
+- `[data-supervisor-gaveta] summary` e `[data-supervisor-gaveta] [data-posto]` — `_supervisores_quadros.html:16`.
+- `data-barra-carga` — `_supervisores_linha.html:8`.
+
+`data-total-postos` possui leitor em `test_smoke_supervisao_campo.py:900` e foi preservado.
+
+**PERGUNTAS DE LEI: 0**
+
+## 30/12 05:09 · sessao 3c1f0ee58106 · PWA-FILA-OFFLINE-400 · verificador · origem=Code
+
+RESUMO: mesma classe sim | seguram 9 | entram 161 de produto e 88 de teste, cabem sim | proximo: redesenhar autoria e hora | onde: CLAUDE.md:167-179 [nao verificado]
+
+A contagem é um orçamento de construção, dentro do saldo informado de 183/88. A contagem do futuro diff e sua aprovação nos testes são [nao verificado]. [nao verificado]
+
+## 1. Mesma classe
+
+**Sim.** A primeira leitura já identificava a classe de autoria incerta: “novo toque em aba cuja sessão mudou” (x_3, B2). A segunda encontra “autoria na casca neutra” (x_4, B4). Ambas chegam à possibilidade de atribuir um toque à pessoa errada. `app/static/pwa.js:93-136`.
+
+A incompatibilidade durante a publicação também aparece nas duas leituras, respectivamente em B1 e B9. São manifestações diferentes da mesma classe de defeito. `bin/deploy.sh:242-305`.
+
+## 2. Julgamento dos nove pontos
+
+**B4 — Autoria na casca neutra — SEGURA.**
+
+- Caminho: navegação sem rede → SW entrega a casca → recupera última identidade → outra pessoa toca → fila guarda identidade anterior → titular reconecta → API aceita a identidade correspondente à sessão. `app/static/sw.js:50-54`, `app/static/sem-rede.html:103-115`, `app/static/pwa.js:93-136,189-210`, `app/api/views_core.py:398-402`.
+- Nasceu na peça. O lado menos do SW não entregava essa casca. Mistura silenciosa de autoria. `CLAUDE.md:124-126,167-169`.
+- Mínimo: usar `Promise.resolve(null)` para `identidadeDaTela` na casca neutra, mostrar sempre `el('tela-batida').hidden = false;` e retirar `if (!identidade) return;`. **2 linhas entram**, mais aviso e apresentação da pendência ao DP. `app/static/pwa.js:93`, `app/static/sem-rede.html:103-105`.
+
+**B5 — Hora e repetição — SEGURA.**
+
+- Caminho: `/ponto/bater-v2/` → toque → relógio bruto no POST → autoridade da hora aceita atraso de até 48h → gravação → eventual 500 → fila reenvia → autoridade pode escolher outro instante. `app/ponto/urls.py:13`, `app/templates/ponto/bater_ponto_v2.html:374-405`, `app/api/hora_do_aparelho.py:124-153`, `app/api/views_core.py:517-546,668`.
+- A hora bruta da fila era anterior. Mandá-la também online e recuperar o 500 posterior à escrita são novidades da peça. Uma segunda marca pode nascer fora da janela de deduplicação. `app/ponto/registro_batida.py:188-205`.
+- Mínimo parcial: retirar `fd.set('timestamp_dispositivo', new Date(instante).toISOString());` e enviar pela fila o instante corrigido já guardado em `b.timestamp`. **1 substituição**, insuficiente para fechar a repetição. A solução completa está na seção 3.
+
+**B6 — Recarga destrutiva — SEGURA.**
+
+- Caminho: botão inicia `_enviando` → espera câmera/GPS/HTTP/IndexedDB → `controllerchange`, `pageshow` ou retorno após cinco minutos → recarga online. `app/templates/ponto/bater_ponto_v2.html:330-409`, `app/static/pwa.js:39-49,498`.
+- A recarga já existia. A peça acrescenta operações durante as quais ela pode destruir o toque, inclusive a recuperação do 500. Defeito no caminho da entrega obrigatória. `CLAUDE.md:169`.
+- Mínimo: expor `window.batidaEmCurso = () => _enviando;`, acrescentar `!window.batidaEmCurso?.()` nas duas recargas comuns e `!_enviando` nas duas da v2, liberando o estado após confirmação. **7 linhas entram.** `app/static/pwa.js:45-49,498`, `app/templates/ponto/bater_ponto_v2.html:366-409`.
+
+**B7 — Reconexão antes de guardar — SEGURA.**
+
+- Caminho: evento `online` sincroniza a fila vazia → termina a gravação → atualiza somente o indicador. Um 500 online também entra nesse caminho. `app/static/pwa.js:124-149,383-395`.
+- A corrida era anterior. O 500 online enfileirado é novo. A entrega automática contratada continua incompleta. `app/docs/BACKLOG.md:2835`.
+- Mínimo: após gravar, `if (navigator.onLine) tentarSync();`, reutilizando a sincronização também num intervalo controlado, com uma tentativa automática por vez. **8 linhas de orçamento.** `app/static/pwa.js:149,179-223,383`.
+
+**B8 — Desfecho inconclusivo — SEGURA.**
+
+- Caminho: aba antiga → sessão diferente → POST recebe 409 → toast e retorno. No 200 desconhecido, `v2RespostaDoServidor` também encerra o toque. `app/templates/ponto/bater_ponto_v2.html:172-183,388-405`, `app/api/views_core.py:398-402`.
+- O 409 de autoria nasceu nesta peça. O encerramento diante de 200 desconhecido já existia.
+- Mínimo: `if (r.status === 409) throw new Error('Autoria incerta');` e substituir o aviso final de `v2RespostaDoServidor` por `throw new Error('Sem confirmação');`. **2 linhas entram**, conduzindo à fila existente. `app/templates/ponto/bater_ponto_v2.html:183,396-405`.
+
+**B9 — Publicação incompatível — SEGURA.**
+
+- Caminho: `collectstatic` publica SW novo → processo anterior lê arquivo → substitui somente `__BUILD_ID__` → marcador `__TELA_SEM_REDE__` chega sem definição. `bin/deploy.sh:242-275`, `app/static/sw.js:2`, `app/core/views.py:589-591`.
+- A janela de publicação era anterior. A incompatibilidade do marcador e a dependência da identidade são novas.
+- Mínimo: **0 linhas**, mediante publicação em duas etapas, detalhada na seção 5.
+
+**B10 — Gestão criando banco — SEGURA.**
+
+- Caminho: conta sem `is_staff` com permissão administrativa → `/ponto/turnos-abertos/` → `tem_acao` autoriza → base marca como colaborador → PWA abre banco. A configuração de privilégios existe no admin. `app/core/admin.py:160-210`, `app/ponto/urls.py:16`, `app/ponto/views.py:382-384`, `app/colaboradores/mixins.py:348-360`, `app/templates/base.html:16`, `app/static/pwa.js:94-97,391-395`.
+- O indicador incorreto era anterior. A garantia V-8, introduzida pela volta, depende dele. Quantidade de contas afetadas [nao verificado].
+- Mínimo: bloco `{% block pwa_colaborador %}{% endblock %}` nas bases, preenchido pelas páginas efetivamente destinadas ao colaborador. Usar esse marcador na criação e sincronização e gravar `null` ao limpar a identidade. **8 linhas de orçamento.**
+
+**B11 — Órfão — SEGURA.**
+
+- O lado menos chamava `obterGap()` na gravação. O novo lê diretamente `ntp_gap`. Restaram somente a função, `JulianiPWA.agora` e a exportação. `app/static/pwa.js:117-130,369-380`.
+- Nasceu na peça. A retirada é obrigatória pelo PRINCIPIO. `CLAUDE.md:172`.
+- Mínimo: **0 linhas entram**, saem 11 linhas de código dessa cadeia. A medição do gap permanece em `calcularESalvarGap`. `app/static/pwa.js:99-115`.
+
+**B12 — Teste quebrado e prova — SEGURA.** [nao verificado]
+
+- O caminho é de teste. `funcao()` executa a função extraída no ambiente fornecido, que perdeu `aberta_do_container`. A função executada continua chamando esse nome. `app/chamados/tests/e4_apoio.py:8-20`, `app/chamados/services/fio.py:662`, `app/folha/tests/test_os6_botao_do_dia_c5.py:113-132`.
+- Regressão introduzida pelo lado mais do patch.
+- Mínimo: restaurar `for nome in ('aberta_do_container', 'disputa_do_cabecalho_no_fio', 'disputa_fechada_da_reabertura_admin'):`. **1 linha de teste entra.** Suíte integral, RED cronológico e iPhone físico [nao verificado]. São entregas obrigatórias. `CLAUDE.md:174-177`. [nao verificado]
+
+## 3. A hora
+
+**Antes, na v2 online, a autoridade era o servidor.** O formulário e o POST não enviavam `timestamp_dispositivo` no lado menos do patch. A API usa `timezone.now()` e, sem timestamp informado, conserva `agora`. `app/templates/ponto/bater_ponto_v2.html:386-395` (lado menos), `app/api/views_core.py:507-519`, `app/api/hora_do_aparelho.py:132-139`.
+
+**Nesta peça, o aparelho passou a fornecer a hora online**, quando seu instante está na janela aceita pelo servidor. `app/templates/ponto/bater_ponto_v2.html:387`, `app/api/hora_do_aparelho.py:141-153`.
+
+É possível preservar a autoridade anterior e usar a hora corrigida somente na fila. A página já mede o gap e guarda `tsCorrigido`. `app/static/pwa.js:99-115,129-137`.
+
+O problema é a perda da resposta depois da escrita. Com somente a hora como chave, a primeira gravação usa a chegada e a segunda pode usar o toque corrigido. A unicidade atual é sobre colaborador e instante. `app/ponto/models.py:111`.
+
+Para garantir a repetição, o desenho precisa conservar um identificador do toque e seu desfecho durável. A proposta é reintroduzir `codigo_toque`, agora com consumidor, e reutilizar o recibo do primeiro processamento nas duas portas, inclusive para `ja_registrada` e `ignorada_intervalo`. A atomicidade dessa proposta com a porta existente é [nao verificado]. `app/api/views_core.py:668-700`, `app/ponto/registro_batida.py:231-247`.
+
+## 4. Celular dividido
+
+| Saída | Julgamento |
+|---|---|
+| A. Mostrar nome e pedir confirmação | Identidade declarada pela pessoa, sujeita a confirmação errada. Garantia de autoria [nao verificado]. |
+| B. Guardar sem dono | Permite o toque e impede atribuição automática. Reaproveita identidade nula e guarda existente. `app/static/pwa.js:130-145,189` |
+| C. Como está | Atribui à última conta conhecida, mesmo sem saber quem tocou. `app/static/pwa.js:93-97,130-136` |
+
+**B é a menor saída compatível com a lei.** A pendência fica no aparelho para identificação pelo DP. A tabela `Batida` exige colaborador, portanto a marca definitiva precisa esperar a identificação. A tela atual do DP também exige uma batida já vinculada. `app/ponto/models.py:26`, `app/ponto/views.py:446-458`, `CLAUDE.md:124-126`.
+
+A apresentação segura dessa pendência ao DP ainda precisa ser construída e provada.
+
+## 5. Subida
+
+Ordem atual do deploy: [nao verificado]
+
+1. Arquivos copiados entram na árvore por bind-mount, enquanto processos antigos continuam com módulos em memória. `bin/deploy.sh:3-7`.
+2. `collectstatic` publica os estáticos, seguido da prova de casca e do selo. `bin/deploy.sh:252-283`.
+3. Migração, quando aplicável. `bin/deploy.sh:295-297`.
+4. HUP simultâneo de `saas_core`, `saas_ui` e `mensageria`, seguido da espera pela saída dos workers antigos. `bin/deploy.sh:338-351`.
+
+**Dois pousos resolvem a janela específica de B9 sem linha adicional.** Primeiro, servidor compatível e metadados de identidade, conservando os estáticos antigos. Segundo, publicação do PWA, SW e casca novos. A convivência entre abas durante essa passagem ainda exige prova. `app/core/views.py:589-591`, `app/templates/base.html:16-21`, `bin/deploy.sh:338-351`.
+
+## 6. Desenho menor — orçamento
+
+- Casca guarda toque sem autoria comprovada. V2 conserva autoria da página e protege o toque em curso. `app/static/sem-rede.html:103-124`, `app/static/pwa.js:124-149`.
+- Online usa hora do servidor. Fila conserva hora corrigida. Código estável e recibo durável reconhecem a mesma tentativa nas duas portas. `app/api/views_core.py:517-546`.
+- Após gravação local, tentar enviar com rede. Desfecho desconhecido permanece guardado. `app/static/pwa.js:149,213-222`.
+- **Produto:** `pwa.js` 32, `sem-rede.html` 6, `bater_ponto_v2.html` 18, `triagem/apto.html` 1, bases e marcadores de página 5.
+- **Produto, continuação:** helper de recibo 36, modelo 8, migração 23, duas views API 12, `hora_do_aparelho.py` 8, `registro_batida.py` 12.
+- **Teste:** `navegador_sem_rede.py` 5, `test_batida_sem_rede.py` 14, `test_batida_sem_rede_casca.py` 16, `test_batida_sem_rede_desfecho.py` 32, testes SW 8, pergunta 7, câmera 1, forma JS 4, folha 1. [nao verificado]
+- **Total estimado: 161/183 e 88/88.** Viabilidade da implementação e suficiência dessa distribuição [nao verificado].
+- Saem a cadeia órfã, a atribuição automática na casca, o timestamp bruto no envio online e as expectativas de teste que exigem esses comportamentos. `app/static/pwa.js:93,117-122,369-380`, `app/templates/ponto/bater_ponto_v2.html:387`.
+
+## 7. O que pode subir sozinho
+
+A proteção contra criação concorrente da mesma batida é separável. Se dois envios disputarem a mesma chave, a porta recupera a marca já gravada, evitando o 500 provocado pela colisão. São 14 linhas de produto da peça. `app/ponto/registro_batida.py:185-247`. Seu aval independente depende da prova obrigatória [nao verificado].
+
+## 8. Decisão
+
+**Redesenhar dentro do teto.** Autoria e autoridade da hora precisam ser resolvidas juntas com o reenvio, antes de ativar a casca. O orçamento proposto cabe aritmeticamente, mas ainda não constitui um conserto contado e provado.
+
+O risco potencial de 55 pessoas está registrado. A quantidade de batidas efetivamente perdidas ou atribuídas à pessoa errada é [nao verificado]. `app/docs/BACKLOG.md:2835`.
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 04:58 · sessao 2b5ea0da47e3 · PWA-FILA-OFFLINE-400 · verificador · origem=Code
 
@@ -2419,192 +2742,4 @@ Os tempos apresentados atendem ao alvo. A execução no hash informado e os resu
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 03:57 · sessao 86320a6d25d8 · HAIKU-OPERADOR-FAZ · leitura · origem=Code
-
-RESUMO: verde | proximo: comparar os dois gabaritos | onde: x_1_elenco.json:1 [nao verificado]
-```jsonl
-{"n":1,"frase":"põe o do cpf {CPF:P07} das 11:46 as 21:20 começando hj","acao":"trocar_escala","pessoa":"P07","campos":{"escala":"E6","data_inicio":"2026-12-29"},"falta":[],"nota":"CPF e horário identificam ambos, x_1_elenco.json:21 e x_1_elenco.json:9"}
-{"n":2,"frase":"preciso programar os 20 dias de descanso anual da debora esteves","acao":"agendar_ferias","pessoa":"P04","campos":{"dias":20},"falta":["data_inicio"],"nota":"Débora identificada, início omitido, x_1_elenco.json:18"}
-{"n":3,"frase":"o adao furou ontem pode descontar esse dia","acao":"declarar_falta","pessoa":"P01","campos":{"dias":["2026-12-28"]},"falta":[],"nota":"Ontem foi segunda, x_1_elenco.json:2 e x_1_elenco.json:15"}
-{"n":4,"frase":"fatima guedes trouxe papel do medico de 3 dias cadastra pra mim","acao":"lancar_ausencia","pessoa":"P06","campos":{"tipo":"atestado","dias_corridos":3},"falta":["data"],"nota":"Documento médico sem início informado, x_1_elenco.json:20"}
-{"n":5,"frase":"manda outro zap pra neide q ela nao deu retorno ainda","acao":"cobrar_colaborador","pessoa":"P15","campos":{},"falta":[],"nota":"Neide tem três respostas pendentes, x_1_elenco.json:29"}
-{"n":6,"frase":"otavio do hospital fica no 12 por 36 de dia agora","acao":"trocar_escala","pessoa":"P16","campos":{"data_inicio":"2026-12-29"},"falta":["escala"],"nota":"Dois horários diurnos possíveis, x_1_elenco.json:4 e x_1_elenco.json:6"}
-{"n":7,"frase":"pode dar ok de uma vez nas respostas que ja conferi","acao":"validar_lote","pessoa":null,"campos":{},"falta":[],"nota":"Validação conjunta das respostas, x_2_aval.txt:12"}
-{"n":8,"frase":"domingo a zelia tava liberada pelo posto deixa o dia de descanso","acao":"declarar_folga","pessoa":"P24","campos":{"dias":["2026-12-27"]},"falta":[],"nota":"Domingo anterior dia 27, x_1_elenco.json:2 e x_1_elenco.json:38"}
-{"n":9,"frase":"o horario da debora do hospital ta desencontrado com os registros aceita o acerto sugerido","acao":"aplicar_proposta_escala","pessoa":"P04","campos":{},"falta":[],"nota":"Débora tem correção proposta, x_1_elenco.json:18"}
-{"n":10,"frase":"deixa marcado pro bittencourt tirar 20 dias e vender 10 começando dia 18","acao":"agendar_ferias","pessoa":"P01","campos":{"data_inicio":"2027-01-18","dias":20,"dias_vendidos":10},"falta":[],"nota":"Próximo dia 18 em janeiro, x_1_elenco.json:2 e x_1_elenco.json:15"}
-{"n":11,"frase":"a joana klein perdeu o pai dia 26 ficou fora por 2 dias registra por falecimento","acao":"lancar_ausencia","pessoa":"P10","campos":{"tipo":"licenca_luto","data":"2026-12-26","dias_corridos":2},"falta":[],"nota":"Falecimento e período explícitos, x_1_elenco.json:24"}
-{"n":12,"frase":"ivo vai pra noite 19h as 7 a contar de 1/1 primeiro plantao dia 2","acao":"trocar_escala","pessoa":"P09","campos":{"escala":"E2","data_inicio":"2027-01-01","data_ancora":"2027-01-02"},"falta":[],"nota":"Vigência e primeiro plantão distintos, x_1_elenco.json:5 e x_1_elenco.json:23"}
-{"n":13,"frase":"agenda as feras do inacio da escola pra proxima segunda","acao":"agendar_ferias","pessoa":"P08","campos":{"data_inicio":"2027-01-04"},"falta":[],"nota":"Segunda próxima dia 4, x_1_elenco.json:2 e x_1_elenco.json:22"}
-{"n":14,"frase":"aquele dia que deu problema no ponto da quitéria ela tava de descanso pode acertar","acao":"declarar_folga","pessoa":"P18","campos":{},"falta":["dias"],"nota":"Descanso confirmado sem data, x_1_elenco.json:32"}
-{"n":15,"frase":"aprove o ajuste de jornada que apareceu para rogério do fórum","acao":"aplicar_proposta_escala","pessoa":"P19","campos":{},"falta":[],"nota":"Rogério tem correção proposta, x_1_elenco.json:33"}
-{"n":16,"frase":"tadeu sumiu do posto sem justificativa coloca como dia perdido","acao":"declarar_falta","pessoa":"P21","campos":{},"falta":["dias"],"nota":"Dia do não comparecimento omitido, x_1_elenco.json:35"}
-{"n":17,"frase":"{CPF:P03} foi na consulta ontem e trouxe comprovante de comparecimento bota la","acao":"lancar_ausencia","pessoa":"P03","campos":{"tipo":"declaracao","data":"2026-12-28"},"falta":[],"nota":"CPF e comprovante de comparecimento, x_1_elenco.json:17"}
-{"n":18,"frase":"da baixa em todas as respostas que estao certinhas","acao":"validar_lote","pessoa":null,"campos":{},"falta":[],"nota":"Lote de respostas corretas, x_2_aval.txt:12"}
-{"n":19,"frase":"passa a sonia esteves pro comercial das 8 as 17:48","acao":"trocar_escala","pessoa":"P20","campos":{"escala":"E4"},"falta":["data_inicio"],"nota":"Horário inequívoco sem vigência, x_1_elenco.json:7 e x_1_elenco.json:34"}
-{"n":20,"frase":"a tavares do shopping ta me devendo duas explicações cutuca ela pelo chat","acao":"cobrar_colaborador","pessoa":"P05","campos":{},"falta":[],"nota":"Tavares tem duas pendências, x_1_elenco.json:19"}
-{"n":21,"frase":"marcio abreu não apareceu dia 24 marca q nao trabalhou","acao":"declarar_falta","pessoa":null,"campos":{"dias":["2026-12-24"]},"falta":["pessoa"],"nota":"Dois Márcios ativos, x_1_elenco.json:27 e x_1_elenco.json:28"}
-{"n":22,"frase":"recebi o papel da médica da ursula junqueira desde dia 21 por 5 dias lança","acao":"lancar_ausencia","pessoa":null,"campos":{"tipo":"atestado","data":"2026-12-21","dias_corridos":5},"falta":["pessoa"],"nota":"Úrsula está afastada, x_1_elenco.json:36"}
-{"n":23,"frase":"o marcio que entra as seis no terminal muda ele pras 7 ate as 19 dia 4","acao":"trocar_escala","pessoa":"P13","campos":{"escala":"E1","data_inicio":"2027-01-04"},"falta":[],"nota":"Márcio do turno cedo identificado, x_1_elenco.json:27 e x_1_elenco.json:4"}
-{"n":24,"frase":"pega aquele conserto que o programa achou no turno do ivo jardim e efetiva","acao":"aplicar_proposta_escala","pessoa":"P09","campos":{},"falta":[],"nota":"Ivo tem ajuste proposto, x_1_elenco.json:23"}
-{"n":25,"frase":"quero deixar as férias do adao encaminhadas vai tirar 15","acao":"agendar_ferias","pessoa":"P01","campos":{"dias":15},"falta":["data_inicio"],"nota":"Quantidade informada, início ausente, x_1_elenco.json:15"}
-{"n":26,"frase":"lembra a fatima do shopping que ela tem q responder o negocio do ponto","acao":"cobrar_colaborador","pessoa":"P06","campos":{},"falta":[],"nota":"Fátima tem resposta pendente, x_1_elenco.json:20"}
-{"n":27,"frase":"joao da silva ficou em casa na sexta por ordem nossa assinala descanso","acao":"declarar_folga","pessoa":"P11","campos":{"dias":["2026-12-25"]},"falta":[],"nota":"Único João ativo, x_1_elenco.json:25 e x_1_elenco.json:26"}
-{"n":28,"frase":"a zelia, que ta na limpeza da tarde, passa pro 5x2 das 7 em diante a contar de amanha","acao":"trocar_escala","pessoa":"P24","campos":{"escala":"E5","data_inicio":"2026-12-30"},"falta":[],"nota":"Ciclo e entrada exclusivos, x_1_elenco.json:8 e x_1_elenco.json:38"}
-{"n":29,"frase":"edmilson ferrari nao pisou no posto segunda passada registra a perda","acao":"declarar_falta","pessoa":null,"campos":{"dias":["2026-12-28"]},"falta":["pessoa"],"nota":"Edmilson ausente do elenco fornecido, x_1_elenco.json:14"}
-{"n":30,"frase":"fecha em bloco as justificativas respondidas que batem com a conferência","acao":"validar_lote","pessoa":null,"campos":{},"falta":[],"nota":"Fechamento conjunto das respostas corretas, x_2_aval.txt:12"}
-{"n":31,"frase":"Solicito programar as férias de Neide Ornelas com início em 11 de janeiro.","acao":"agendar_ferias","pessoa":"P15","campos":{"data_inicio":"2027-01-11"},"falta":[],"nota":"Início explícito e duração padrão, x_1_elenco.json:29"}
-{"n":32,"frase":"lança pra mim o descanso semanal da tavares que ficou errado","acao":"declarar_folga","pessoa":"P05","campos":{},"falta":["dias"],"nota":"Descanso semanal sem dia indicado, x_1_elenco.json:19"}
-{"n":33,"frase":"abate a ausencia justificada da joana colombo de ontem o motivo ainda nao me passaram","acao":"lancar_ausencia","pessoa":"P10","campos":{"data":"2026-12-28"},"falta":["tipo"],"nota":"Motivo da ausência não informado, x_1_elenco.json:24"}
-{"n":34,"frase":"as respostas q tao ok pode confirmar tudo junto","acao":"validar_lote","pessoa":null,"campos":{},"falta":[],"nota":"Confirmação coletiva de respostas, x_2_aval.txt:12"}
-{"n":35,"frase":"coloca o adao no horario de limpeza seis por um valendo dia 5","acao":"trocar_escala","pessoa":"P01","campos":{"data_inicio":"2027-01-05"},"falta":["escala"],"nota":"Limpeza tem dois horários, x_1_elenco.json:10 e x_1_elenco.json:11"}
-{"n":36,"frase":"pro cpf {CPF:P02} reserva ferias a partir de 25/01 quinze dias, sem venda","acao":"agendar_ferias","pessoa":"P02","campos":{"data_inicio":"2027-01-25","dias":15,"dias_vendidos":0},"falta":[],"nota":"CPF, quinze dias e venda zero explícitos, x_1_elenco.json:16"}
-{"n":37,"frase":"arruma o turno cadastrado da debora com base no que o sistema sugeriu","acao":"aplicar_proposta_escala","pessoa":"P04","campos":{},"falta":[],"nota":"Correção sugerida disponível, x_1_elenco.json:18"}
-{"n":38,"frase":"sonia do banco nao respondeu o pedido de esclarecimento insiste com ela por favor","acao":"cobrar_colaborador","pessoa":"P20","campos":{},"falta":[],"nota":"Sônia tem resposta pendente, x_1_elenco.json:34"}
-{"n":39,"frase":"neide aquela do terminal nao veio ontem nem anteontem deixa os dois dias sem abono","acao":"declarar_falta","pessoa":"P15","campos":{"dias":["2026-12-27","2026-12-28"]},"falta":[],"nota":"Dois dias anteriores, x_1_elenco.json:2 e x_1_elenco.json:29"}
-{"n":40,"frase":"pro rogerio faz 12x36 das seis da manha ja hoje mas estreia no plantao dia 30","acao":"trocar_escala","pessoa":"P19","campos":{"escala":"E3","data_inicio":"2026-12-29","data_ancora":"2026-12-30"},"falta":[],"nota":"Entrada, início e âncora explícitos, x_1_elenco.json:6 e x_1_elenco.json:33"}
-{"n":41,"frase":"preciso que mande um lembrete individual pra responder a pendencia do ponto","acao":"cobrar_colaborador","pessoa":null,"campos":{},"falta":["pessoa"],"nota":"Destinatário não indicado, app/core/intake.py:31"}
-{"n":42,"frase":"filho do otavio nasceu dia 23 coloca os 5 dias de direito dele como pai","acao":"lancar_ausencia","pessoa":"P16","campos":{"tipo":"licenca_paternidade","data":"2026-12-23","dias_corridos":5},"falta":[],"nota":"Nascimento e cinco dias explícitos, x_1_elenco.json:30"}
-{"n":43,"frase":"tavares vai pegar o da limpeza das duas da tarde ate 22h20 de janeiro em diante desde dia primeiro","acao":"trocar_escala","pessoa":"P05","campos":{"escala":"E8","data_inicio":"2027-01-01"},"falta":[],"nota":"Horário da limpeza tarde, x_1_elenco.json:11 e x_1_elenco.json:19"}
-{"n":44,"frase":"desconta da quiteria os dias 22 e 24 ela nem deu as caras","acao":"declarar_falta","pessoa":"P18","campos":{"dias":["2026-12-22","2026-12-24"]},"falta":[],"nota":"Dias distintos de dezembro, x_1_elenco.json:2 e x_1_elenco.json:32"}
-{"n":45,"frase":"usa a sugestão do sistema pra regularizar o horario do rogerio","acao":"aplicar_proposta_escala","pessoa":"P19","campos":{},"falta":[],"nota":"Proposta existente para Rogério, x_1_elenco.json:33"}
-{"n":46,"frase":"joana teve nenem preciso cadastrar a licença de mãe dela","acao":"lancar_ausencia","pessoa":"P10","campos":{"tipo":"licenca_maternidade"},"falta":["data"],"nota":"Maternidade sem início informado, x_1_elenco.json:24"}
-{"n":47,"frase":"inacio pediu pra sair de feras dia 12 20 dias e vender os outros dez deixa agendado","acao":"agendar_ferias","pessoa":"P08","campos":{"data_inicio":"2027-01-12","dias":20,"dias_vendidos":10},"falta":[],"nota":"Início próximo e abono explícitos, x_1_elenco.json:2 e x_1_elenco.json:22"}
-{"n":48,"frase":"valide em conjunto as respostas já conferidas e corretas","acao":"validar_lote","pessoa":null,"campos":{},"falta":[],"nota":"Validação de todas as corretas, x_2_aval.txt:12"}
-{"n":49,"frase":"fatima uchoa volta pra limpeza 6x1 de 6 as 14:20 a partir da segunda q vem","acao":"trocar_escala","pessoa":"P06","campos":{"escala":"E7","data_inicio":"2027-01-04"},"falta":[],"nota":"Horário exato e segunda próxima, x_1_elenco.json:10 e x_1_elenco.json:20"}
-{"n":50,"frase":"ivo não era pra vir nem sabado nem domingo poe os dois de descanso","acao":"declarar_folga","pessoa":"P09","campos":{"dias":["2026-12-26","2026-12-27"]},"falta":[],"nota":"Último fim de semana, x_1_elenco.json:2 e x_1_elenco.json:23"}
-{"n":51,"frase":"no dia 24 o posto fechou pra sonia gouveia registra que era dia livre","acao":"declarar_folga","pessoa":"P20","campos":{"dias":["2026-12-24"]},"falta":[],"nota":"Dia livre explicitado, x_1_elenco.json:34"}
-{"n":52,"frase":"tadeu vai ficar fixo na portaria 6 por 1 das 8 as 16:20 desde dia 6","acao":"trocar_escala","pessoa":"P21","campos":{"escala":"E9","data_inicio":"2027-01-06"},"falta":[],"nota":"Portaria seis por um, x_1_elenco.json:12 e x_1_elenco.json:35"}
-{"n":53,"frase":"da mais um toque na neide orn que to esperando ela responder","acao":"cobrar_colaborador","pessoa":"P15","campos":{},"falta":[],"nota":"Nome parcial e pendências confirmados, x_1_elenco.json:29"}
-{"n":54,"frase":"deixa pronto o descanso anual do marcio do terminal que trabalha 7h as 19h","acao":"agendar_ferias","pessoa":"P14","campos":{},"falta":["data_inicio"],"nota":"Horário distingue Márcio, início ausente, x_1_elenco.json:28"}
-{"n":55,"frase":"ja olhei as respostas certas pode aprovar elas todas juntas","acao":"validar_lote","pessoa":null,"campos":{},"falta":[],"nota":"Respostas conferidas em lote, x_2_aval.txt:12"}
-{"n":56,"frase":"adão ficou no curso da empresa de 21 a 23 tira esses dias do apontamento normal como curso","acao":"lancar_ausencia","pessoa":"P01","campos":{"tipo":"treinamento","data":"2026-12-21","dias_corridos":3},"falta":[],"nota":"Curso durante três dias inclusivos, x_1_elenco.json:15"}
-{"n":57,"frase":"manda aceitar a correçao automatica pro jardim do forum a grade dele ta errda","acao":"aplicar_proposta_escala","pessoa":"P09","campos":{},"falta":[],"nota":"Jardim do Fórum tem proposta, x_1_elenco.json:23"}
-{"n":58,"frase":"põe como dia livre da debora o de natal e o de ontem","acao":"declarar_folga","pessoa":"P04","campos":{"dias":["2026-12-25","2026-12-28"]},"falta":[],"nota":"Natal e ontem, x_1_elenco.json:2 e x_1_elenco.json:18"}
-{"n":59,"frase":"a partir de 4 de janeiro a debora vai mudar de turno pode preparar","acao":"trocar_escala","pessoa":"P04","campos":{"data_inicio":"2027-01-04"},"falta":["escala"],"nota":"Novo horário omitido, x_1_elenco.json:18"}
-{"n":60,"frase":"joao da silva do banco furou do dia 21 ao 23 sem dar noticia registra todos","acao":"declarar_falta","pessoa":"P11","campos":{"dias":["2026-12-21","2026-12-22","2026-12-23"]},"falta":[],"nota":"João ativo e intervalo inclusivo, x_1_elenco.json:25 e x_1_elenco.json:26"}
-{"n":61,"frase":"zelia tomou gancho de dois dias a partir de segunda passada coloca no ponto","acao":"lancar_ausencia","pessoa":"P24","campos":{"tipo":"suspensao","data":"2026-12-28","dias_corridos":2},"falta":[],"nota":"Gancho disciplinar de dois dias, x_1_elenco.json:38"}
-{"n":62,"frase":"muda a esteves pro plantao 12x36 das 19h dia 7","acao":"trocar_escala","pessoa":null,"campos":{"escala":"E2","data_inicio":"2027-01-07"},"falta":["pessoa"],"nota":"Duas Esteves ativas, x_1_elenco.json:18 e x_1_elenco.json:34"}
-{"n":63,"frase":"a pessoa do {CPF:P17} vai descansar 30 dias de férias começando em 1 fevereiro","acao":"agendar_ferias","pessoa":"P17","campos":{"data_inicio":"2027-02-01","dias":30},"falta":[],"nota":"Identificação por CPF e período expresso, x_1_elenco.json:31"}
-{"n":64,"frase":"a guedes do shopping precisa receber aviso de novo da pergunta que ficou sem retorno","acao":"cobrar_colaborador","pessoa":"P06","campos":{},"falta":[],"nota":"Guedes do Shopping é Fátima, x_1_elenco.json:20"}
-{"n":65,"frase":"inacio nao trabalhou quarta passada e nada de justificativa registra isso","acao":"declarar_falta","pessoa":"P08","campos":{"dias":["2026-12-23"]},"falta":[],"nota":"Quarta anterior dia 23, x_1_elenco.json:2 e x_1_elenco.json:22"}
-{"n":66,"frase":"coloca a sonia de ferias a partir da outra segunda dia 11","acao":"agendar_ferias","pessoa":"P20","campos":{"data_inicio":"2027-01-11"},"falta":[],"nota":"Dia 11 futuro, x_1_elenco.json:2 e x_1_elenco.json:34"}
-{"n":67,"frase":"autoriza aquele reparo de horario que apareceu pro rogerio do forum","acao":"aplicar_proposta_escala","pessoa":"P19","campos":{},"falta":[],"nota":"Reparo sugerido existente, x_1_elenco.json:33"}
-{"n":68,"frase":"joao da silva sai da portaria e fica das 8 as 17h48 no 5x2 dia 11","acao":"trocar_escala","pessoa":"P11","campos":{"escala":"E4","data_inicio":"2027-01-11"},"falta":[],"nota":"João ativo e horário comercial, x_1_elenco.json:25 e x_1_elenco.json:7"}
-{"n":69,"frase":"otavio foi dispensado de vir nos dias 23 24 e 25 deixa esses dias livres","acao":"declarar_folga","pessoa":"P16","campos":{"dias":["2026-12-23","2026-12-24","2026-12-25"]},"falta":[],"nota":"Três dias de descanso explícitos, x_1_elenco.json:30"}
-{"n":70,"frase":"regulariza a ausencia abonada da neide nos dias 21 e 22 ainda vou ver o motivo","acao":"lancar_ausencia","pessoa":"P15","campos":{"data":"2026-12-21","dias_corridos":2},"falta":["tipo"],"nota":"Dois dias consecutivos, motivo pendente, x_1_elenco.json:29"}
-{"n":71,"frase":"quiteria evangelista começa dia 8 no horario de sete até quatro e vinte e quatro","acao":"trocar_escala","pessoa":"P18","campos":{"escala":"E5","data_inicio":"2027-01-08"},"falta":[],"nota":"Entrada e saída exclusivas, x_1_elenco.json:8 e x_1_elenco.json:32"}
-{"n":72,"frase":"ivo não compareceu nos dias 18 e 19 deste mês sem apresentar justificativa registre","acao":"declarar_falta","pessoa":"P09","campos":{"dias":["2026-12-18","2026-12-19"]},"falta":[],"nota":"Dezembro de 2026, x_1_elenco.json:2 e x_1_elenco.json:23"}
-{"n":73,"frase":"programa pro adao 30 dias de ferias com saida dia 4 de janeiro","acao":"agendar_ferias","pessoa":"P01","campos":{"data_inicio":"2027-01-04","dias":30},"falta":[],"nota":"Duração e início informados, x_1_elenco.json:15"}
-{"n":74,"frase":"a fatima compensou hora extra na quinta passada lança como compensação de banco de horas","acao":"lancar_ausencia","pessoa":"P06","campos":{"tipo":"folga_compensatoria","data":"2026-12-24"},"falta":[],"nota":"Compensação explícita, x_1_elenco.json:2 e x_1_elenco.json:20"}
-{"n":75,"frase":"tira o tadeu das seis e bota no 12 por 36 de 7 a 19 valendo a partir de 2/1 primeiro dia que trabalha é o 3","acao":"trocar_escala","pessoa":"P21","campos":{"escala":"E1","data_inicio":"2027-01-02","data_ancora":"2027-01-03"},"falta":[],"nota":"Vigência e plantão informados, x_1_elenco.json:4 e x_1_elenco.json:35"}
-{"n":76,"frase":"a sonia esteves ficou de responder e nada manda refazer o pedido pra ela","acao":"cobrar_colaborador","pessoa":"P20","campos":{},"falta":[],"nota":"Sônia tem pendência, x_1_elenco.json:34"}
-{"n":77,"frase":"zelia jardim descansou hj eu liberei ela pode anotar","acao":"declarar_folga","pessoa":"P24","campos":{"dias":["2026-12-29"]},"falta":[],"nota":"Descanso autorizado hoje, x_1_elenco.json:2 e x_1_elenco.json:38"}
-{"n":78,"frase":"o zanetti tá com a jornada errada de novo confirma a correção encontrada","acao":"aplicar_proposta_escala","pessoa":"P09","campos":{},"falta":[],"nota":"Zanetti possui proposta, x_1_elenco.json:23"}
-{"n":79,"frase":"marca 20 dias de férias pro marcio abreu começando dia 18","acao":"agendar_ferias","pessoa":null,"campos":{"data_inicio":"2027-01-18","dias":20},"falta":["pessoa"],"nota":"Homônimos ativos, x_1_elenco.json:27 e x_1_elenco.json:28"}
-{"n":80,"frase":"no sabado a tavares largou o posto vazio nem foi trabalhar marca o dia sem pagamento","acao":"declarar_falta","pessoa":"P05","campos":{"dias":["2026-12-26"]},"falta":[],"nota":"Sábado anterior, x_1_elenco.json:2 e x_1_elenco.json:19"}
-{"n":81,"frase":"o kowalski da escola quer aqueles dez dias de férias que sobraram prepara ai","acao":"agendar_ferias","pessoa":"P23","campos":{"dias":10},"falta":["data_inicio"],"nota":"Saldo mencionado, início não informado, x_1_elenco.json:37"}
-{"n":82,"frase":"o rogerio do forum não apareceu de 19 ate 20 pode registrar a fa
-
-[truncado em 20000 de 24861 caracteres]
-
-## 30/12 03:55 · sessao bdc798f1045c · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: verde | bloqueia 0 | lista 2 | proximo: leitura final | onde: app/core/signals.py:121, app/core/admin.py:124
-
-**1. Autenticação com nome vazio.** Não encontrei backend adicional, middleware ou sinal da casa que diferencie esse caso de um nome inexistente. O site e as APIs continuam devolvendo a recusa de senha incorreta. `app/config/settings/base.py:54`, `app/api/login_helpers.py:151-154`, `app/core/signals.py:53-98`.
-
-A substituição do nome ocorre apenas no argumento local do backend. O chamador conserva o nome original ou sua forma normalizada. A casa registra o login bem-sucedido, e não encontrei registro de tentativa falhada nem contador por nome. O comportamento interno do sinal de falha do Django e eventuais limites externos são [nao verificado]. `app/core/signals.py:116-122`, `app/core/views.py:58-82`.
-
-**2. Criação de conta vazia.** Nenhuma porta de criação encontrada admite expressamente esse nome.
-
-- Cadastro de equipe exige nome preenchido. `app/core/views_usuarios.py:290-311`.
-- Admissão exige CPF. `app/colaboradores/services/cadastro.py:22`, `app/colaboradores/services/cadastro.py:63-74`.
-- Contas por setor recebem código gerado. `app/colaboradores/services/contas_setores.py:119-121,408`.
-- O admin e o bootstrap delegam a validação aos formulários e ao gerenciador do Django. `app/core/admin.py:135`, `app/tenants/bootstrap.py:35-39`. A implementação dessas dependências e a inexistência de contas vazias em produção são [nao verificado].
-
-**3. Equivalência do `hasattr`.** A relação é `OneToOneField`, com acesso reverso `contaequipe`. `app/colaboradores/models.py:755-756`.
-
-| Caso | Resultado |
-|---|---|
-| Conta nova | A condição para no `pk`. |
-| Sem código | Relação ausente, condição falsa. |
-| Com código | Relação presente, condição verdadeira. |
-| Esquema público | A condição para antes de acessar a relação. |
-
-`app/core/admin.py:122-127`. A edição no público tem cobertura específica em `app/colaboradores/tests/test_contas_setores_escritor.py:577-586`.
-
-**4. Import e chamadores.** Nenhuma referência restante ao import removido em `admin.py`. O único chamador de produção encontrado para `_username_da_entrada` é o backend alterado. `app/core/admin.py:52-54`, `app/core/signals.py:101-125`.
-
-**5. Defeitos plantados.** Os três são pertinentes. A1 cobre a recusa do alias retirado, A2 cobre a proteção do nome da conta classificada e A3 cobre a execução do hash na recusa. `app/api/tests/test_login_campos.py:135-173`, `app/colaboradores/tests/test_contas_setores_escritor.py:186-192`.
-
-**LISTA, sem bloquear**
-
-1. Prova explícita da invariância de nome vazio. A bateria de alias não cobre esse dado preexistente. `app/api/tests/test_login_campos.py:110-159`.
-2. Contraprova da mutação inversa de A2, que recusaria indevidamente a edição de conta sem código. `app/core/admin.py:122-127`.
-
-O anexo x_3 informa 23.520 testes verdes e os três defeitos detectados. Execução independente [nao verificado]. A cópia veio sem metadados Git acessíveis, portanto a confirmação do HEAD também é [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 03:04 · sessao 94ec42bc299d · PWA-FILA-OFFLINE-400 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/static/pwa.js:134
-
-A cura está escrita na cópia, sem commit. A fila conserva as batidas recusadas, apresenta o desfecho ao colaborador e admite a batida sem selfie. `app/static/pwa.js:167`, `app/templates/ponto/bater_ponto_v2.html:330`, `app/templates/ponto/triagem/apto.html:264`.
-
-### Numstat contra o teto
-
-| Arquivo | Entradas | Saídas |
-|---|---:|---:|
-| `app/static/pwa.js:134` | 60 | 28 |
-| `app/templates/ponto/bater_ponto_v2.html:330` | 25 | 38 |
-| `app/templates/ponto/triagem/apto.html:142` | 30 | 18 |
-| **Produto** | **115/140** | **84** |
-| `app/core/tests/navegador_sem_rede.py:68` | 18 | 6 |
-| `app/core/tests/test_batida_sem_rede.py:91` | 1 | 2 |
-| `app/core/tests/test_batida_sem_rede_desfecho.py:1` (novo) | 131 | 0 |
-| `app/ponto/tests/test_l030_forma_js.py:36` | 11 | 14 |
-| `app/ponto/tests/test_camera_alternativa_previa.py:63` | 1 | 1 |
-| `app/ponto/tests/test_pergunta_da_batida_repetida.py:49` | 8 | 6 |
-| **Testes** | **170/200** | **29** | [nao verificado]
-
-Limite desta volta atingido exatamente, **115 linhas de produto e 170 de teste**. O arquivo novo foi contado separadamente pelo `git diff --no-index --numstat`. [nao verificado]
-
-### Testes alterados [nao verificado]
-
-- `test_batida_sem_rede.py:91` — retirado o `expectedFailure` do R02.
-- `test_batida_sem_rede_desfecho.py:33` — janela de 48 horas, recusas, reconexões, concorrência, privacidade, confirmação do aviso, 500 antes e depois da escrita, prazo de envio e câmera nas duas telas.
-- `navegador_sem_rede.py:82` — respostas HTTP controladas para os cenários de ensaio.
-- `test_l030_forma_js.py:125` — passagem pela função única de enfileiramento, preservando os selos da pergunta repetida.
-- `test_camera_alternativa_previa.py:63` — recusa HTTP 400 para conservar a prova da selfie alternativa.
-- `test_pergunta_da_batida_repetida.py:212` — prova de que o Sim segue mesmo sem selfie.
-
-A gravação local usa o último gap armazenado para evitar depender de outra requisição durante a falha de rede. O sincronizador também recebeu prazo de 20 segundos. `app/static/pwa.js:114`, `app/static/pwa.js:169`.
-
-### Defeitos a plantar
-
-Mutantes propostos para execução pelo Code. Resultado de execução [nao verificado].
-
-| Decisão | Arquivo e trecho literal | Troca | Teste que deve cair | [nao verificado]
-|---|---|---|---|
-| T-1 | `pwa.js:193` — `resp.ok && ['ok', 'ja_registrada'].includes(data?.status)` | `resp.ok` ou HTTP 400 | `test_R02_400_nao_apaga_fatia_3` |
-| T-2 | `pwa.js:141` — `const atual = req.result;` | `const atual = req.result \|\| {id};` | `test_T2_resposta_atrasada_nao_ressuscita_item_confirmado` |
-| T-3 | `pwa.js:167` — `b.desfecho?.final` | Retirar da condição de exclusão do envio | `test_T3_T7_final_entendi_e_reabertura` |
-| T-4 | `pwa.js:167` — `batidaAntiga(b, gap)` | Retirar da condição de exclusão do envio | `test_T4_T5_49h_e_outra_conta_sem_detalhe` |
-| T-5 | `pwa.js:220` — `b.identidade_batida !== identidadeDaPagina` | Retirar da condição de privacidade do aviso | `test_T4_T5_49h_e_outra_conta_sem_detalhe` |
-| T-6 | `pwa.js:226` — `linha.textContent` | `linha.innerHTML` | `test_T1_T5_T6_recusas_tres_reconexoes_e_texto` |
-| T-7 | `pwa.js:230` — `gravarDesfecho(db, b.id, {visto: true})` | `gravarDesfecho(db, b.id, null)` | `test_T3_T7_final_entendi_e_reabertura` |
-| T-8 | `bater_ponto_v2.html:396` — `r.status>=500` | Retirar da condição que conduz à fila | `test_T8_T9_origem_500_antes_e_depois_da_escrita` |
-| T-9 | `bater_ponto_v2.html:341` — `return true;` | `return !!_fotoBlob;` | `test_T9_T10_camera_sem_api_negada_ausente_ou_pendente` |
-| T-10 | `triagem/apto.html:268` — `btn.style.display = 'block'` | `btn.style.display = _streamOffline ? 'block' : 'none'` | `test_T9_T10_camera_sem_api_negada_ausente_ou_pendente` |
-
-### Prova pendente
-
-O instrumento utiliza Chromium, corte de rede e condições de câmera controladas. `app/core/tests/navegador_sem_rede.py:19`, `:47`, `app/core/tests/test_batida_sem_rede_desfecho.py:23`.
-
-Permissões reais do Safari, abertura da câmera do sistema, persistência do IndexedDB no iPhone e funcionamento em modo avião permanecem [nao verificado].
-
-A suíte, o RED e os mutantes ficam para certificação pela sessão, conforme o rito solicitado. [nao verificado] [nao verificado]
-
-_8660 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8663 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
