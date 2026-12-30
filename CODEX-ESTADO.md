@@ -1,7 +1,319 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 05:39** · publicado em **30/12/2026 05:39** (UTC-3)
+> Ultima resposta processada: **30/12/2026 05:47** · publicado em **30/12/2026 05:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 05:47 · sessao be19c251f64e · GESTAO-DE-CAMPO-PAGINA-UNICA-F3 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 4 | lista 9 | proximo: volta 2 de 2 e nova leitura | onde: app/templates/core/partials/_supervisores_script.html:405
+
+## 1. B1 a B4
+
+| Bloqueio anterior | Veredito | Caminho conferido |
+|---|---|---|
+| B1 | **CURADO** | POST confirmado → atualização do molde → `desenhar()` → números da linha e da gaveta. A chegada atrasada da gaveta também passa pelo desenho. `app/templates/core/partials/_supervisores_script.html:53-54`, `:354-370`, `:698`. |
+| B2 | **FALTA** | A fila ganhou promessa própria e esconde Desfazer enquanto trabalha. Permanecem caminhos que descartam cliques e avisos durante Habilitar. `app/templates/core/partials/_supervisores_script.html:150`, `:387-409`. |
+| B3 | **CURADO** conforme V-3 e V-4 | A raiz mudou, a seção Passar nasce escondida e a permissão ausente produz uma página sem edição. `app/templates/core/painel_campo.html:15`, `app/templates/core/partials/_supervisor_gaveta.html:18-25`, `app/templates/core/partials/_supervisores_quadros.html:24-32`. |
+| B4 | **DIFERE** | A identificação própria do arrasto fecha o caminho do estado residual. A compatibilidade do arrasto real entre navegadores e após substituição do DOM permanece [nao verificado]. `app/templates/core/partials/_supervisores_script.html:491-527`. |
+
+## 2. Bloqueios de pouso [nao verificado]
+
+### C1 — Posto pode ser vinculado ao supervisor diferente daquele mostrado
+
+**Caminho de produção:**
+
+1. Habilitar B e, enquanto sua resposta está em trânsito, escolher A e vincular um posto.
+2. A releitura decorrente do posto chega depois da criação da conta de B. B já aparece elegível, com A escolhido.
+3. Chega a resposta de Habilitar. O código atribui B a `estado.destinatario` e inicia outra leitura, sem redesenhar imediatamente.
+4. Antes dessa leitura chegar, clicar em outro +. A tela ainda mostra A escolhido, mas o pedido usa B.
+
+`app/templates/core/partials/_supervisores_script.html:377-405`, `:437-446`.
+
+O servidor pode aceitar B porque a conta dele está ativa e o dono anterior do posto confere. A porta verifica a elegibilidade e o dono visto. `app/colaboradores/services/estrutura.py:308-319`.
+
+Se B ainda estiver ausente ou inelegível na fotografia anterior, o mesmo clique é descartado em `mover()`. `app/templates/core/partials/_supervisores_script.html:334`.
+
+**Conserto:** em `app/templates/core/partials/_supervisores_script.html:405`, publicar a mudança de destinatário juntamente com o desenho que mostra essa escolha. Provar o clique entre a resposta de Habilitar e a releitura.
+
+### C2 — Segundo toque oferecido fica perdido
+
+**Caminho de produção:** durante uma fila de postos, tocar Habilitar para uma pessoa e depois Habilitar para outra. A primeira chamada fica esperando `fimFila`. O segundo botão continua disponível, mas a chamada retorna imediatamente por `habilitando`.
+
+`app/templates/core/partials/_supervisores_linha.html:6`, `app/templates/core/partials/_supervisores_script.html:387-393`.
+
+Há também concorrência entre confirmações. Enquanto a consulta de Habilitar está em trânsito, pode-se tocar Vincular para um lote acima de 20. Quando a consulta termina, a segunda confirmação cancela automaticamente a primeira pela implementação da casa.
+
+`app/templates/core/partials/_supervisores_script.html:339`, `:395-398`, `app/templates/core/_dialogo.html:187-194`.
+
+**Conserto:** coordenar a disponibilidade dos controles de habilitação e as confirmações concorrentes em `app/templates/core/partials/_supervisores_script.html:339`, `:387-409`. O controle indisponível precisa ficar explicitamente indisponível.
+
+**Mesma classe de B2.**
+
+### C3 — Habilitar apaga a recusa ou o Desfazer de um ato de posto
+
+**Caminho de produção:** iniciar Habilitar, gravar um + e deixar o POST de Habilitar terminar depois do POST do posto.
+
+O posto foi efetivamente vinculado e seu aviso oferece Desfazer. A resposta de Habilitar chama `dizer()` com ato nulo, apagando esse Desfazer. Se o posto foi recusado, a mesma chamada pode apagar a recusa.
+
+`app/templates/core/partials/_supervisores_script.html:143-151`, `:374-377`, `:403`.
+
+Na ordem inversa, o aviso da fila pode apagar o resultado ou a recusa de Habilitar. `app/templates/core/partials/_supervisores_script.html:376`, `:403-408`.
+
+**Conserto:** preservar os resultados dos dois atos concorrentes e o Desfazer do último ato de posto em `app/templates/core/partials/_supervisores_script.html:143-151`, `:376`, `:403-408`.
+
+**Mesma classe de B2**, com perda de um controle que funcionava anteriormente.
+
+### C4 — Arrasto real entre navegadores ainda sem prova
+
+O código usa diretamente `transporte.types.includes()`. Num navegador que exponha `types` como coleção sem esse método, tanto `dragover` quanto `drop` falham antes de completar o gesto.
+
+`app/templates/core/partials/_supervisores_script.html:493`, `:513`, `:520`.
+
+A prova oferecida constrói `DataTransfer` e dispara `DragEvent` programaticamente. Chrome, Firefox e Safari com gesto físico e substituição da origem durante o gesto estão [nao verificado]. `app/core/tests/test_smoke_supervisao_campo.py:161-166`.
+
+**Conserto:** tratar as representações de `types` em `app/templates/core/partials/_supervisores_script.html:493` e provar o arrasto físico durante o redesenho nos navegadores solicitados.
+
+Pela regra de dúvida do aval, este ponto segura o pouso. [nao verificado]
+
+## 3. A espera por `fimFila`
+
+| Situação | Resultado da leitura |
+|---|---|
+| Fila ordinária | A promessa nasce quando entra o primeiro pedido e termina depois da retirada do último. `app/templates/core/partials/_supervisores_script.html:340-377`. |
+| Recusa ou falha de rede | A exceção é capturada, o pedido sai da fila e os demais continuam. O fetch tem prazo de 60 segundos. `app/templates/core/partials/_supervisores_script.html:156`, `:371-377`. |
+| Promessa que nunca termina | Não encontrei caminho ordinário pela rede ou pela recusa. Uma exceção fora do tratamento poderia impedir `concluirFila()`, mas caminho real que a produza está [nao verificado]. `app/templates/core/partials/_supervisores_script.html:375-377`. |
+| Termina antes da hora | Termina antes da releitura integral, conforme a decisão. Passar utiliza a fotografia atualizada pelos atos confirmados. `app/templates/core/partials/_supervisores_script.html:377-382`, `:412-414`. |
+| Gaveta trocada ou fechada | A identidade da abertura é conferida novamente depois da espera. `app/templates/core/partials/_supervisores_script.html:535`, `:599-603`, `app/templates/core/_drawer_generico.html:87-92`. |
+| Lista desatualizada | Se o servidor encontrar dono diferente ou posto adicional no Passar, recusa a operação inteira. `app/core/views_supervisao_campo.py:166-182`, `app/colaboradores/services/estrutura.py:316-317`. |
+
+**Dois toques esperando juntos:** a promessa acorda ambos. Ela própria não serializa as continuações. Dois Passar podem disputar a confirmação da casa. Desfazer pode marcar `gravando` antes de outro atendente prosseguir, fazendo-o retornar. O caminho de dois controles distintos da mesma gaveta simultaneamente disponíveis durante uma fila está [nao verificado]. `app/templates/core/partials/_supervisores_script.html:598-608`, `app/templates/core/_dialogo.html:187`.
+
+O caminho efetivamente oferecido de dois Habilitar está no C2.
+
+## 4. Habilitar e + ao mesmo tempo
+
+| Resultado dos pedidos | O que fica gravado |
+|---|---|
+| Ambos aceitos | Conta com pessoa vinculada e posto atribuído ao destinatário enviado pelo +. |
+| Habilitar recusado | O + independente pode gravar normalmente. |
+| + recusado | Habilitar pode criar ou reativar a conta normalmente. |
+| Resposta de Habilitar perdida | A conta pode ter sido gravada. O resultado concreto fica desconhecido. |
+| Resposta do + perdida | O posto pode ter mudado de dono. A fila registra a incerteza e solicita releitura. |
+
+Fundamento: `app/core/views_supervisao_campo.py:192-201`, `:223-247`, `app/colaboradores/services/contas_setores.py:406-456`, `app/templates/core/partials/_supervisores_script.html:371-409`.
+
+A tela tem uma única área de aviso para esses resultados. A última resposta pode esconder a anterior, inclusive seu Desfazer, conforme C3. Na perda da resposta de Habilitar, o tratamento mostra “Não foi possível confirmar ou atualizar” e não solicita nova leitura. `app/templates/core/partials/_supervisores_script.html:403-409`.
+
+As duas garantias do servidor continuam presentes.
+
+- Conta e pessoa participam do mesmo ato atômico. `app/colaboradores/services/contas_setores.py:406-426`, `:436-456`.
+- Somente superusuário ativo pode habilitar. `app/core/views_supervisao_campo.py:224-225`, `app/colaboradores/mixins.py:348-362`.
+
+## 5. Arrasto com tipo próprio
+
+A identidade aleatória acrescida do número de série distingue o arrasto atual de arquivo, link, texto e arrasto anterior. O `drop` exige o mesmo tipo que o `dragover`. `app/templates/core/partials/_supervisores_script.html:491-525`.
+
+O redesenho conserva o estado JavaScript e os postos capturados no começo do gesto. Se o navegador entregar o `drop` correspondente, o pedido segue usando o dono visto originalmente. Caso esse dono tenha mudado, a porta recusa. `app/templates/core/partials/_supervisores_script.html:271-279`, `:483-498`, `app/colaboradores/services/estrutura.py:316-317`.
+
+A continuidade do gesto físico após a remoção do elemento de origem permanece [nao verificado], conforme C4.
+
+## 6. Números da gaveta
+
+- **Busca e praça.** A linha e a gaveta usam o universo integral. Os quadros de postos usam o universo filtrado. `app/templates/core/partials/_supervisores_script.html:32-54`, `:61-65`.
+- **Posto inativo.** Fica fora da leitura de ambos. Também é recusado caso tenha sido desativado depois da leitura. `app/core/views_supervisao_campo.py:25`, `app/colaboradores/services/estrutura.py:289-293`.
+- **Supervisor fora da lista.** Após perder seu último posto e sem conta ativa, a linha sai, a gaveta recebe zero e a releitura fecha a gaveta. `app/templates/core/partials/_supervisores_script.html:53-54`, `:279-280`, `:369-370`.
+- **Gaveta recém-aberta sem ato local concorrente.** Conserva os números da consulta do servidor. Uma alteração externa entre as duas consultas pode produzir fotografias diferentes até a próxima releitura. `app/core/views_painel_campo.py:166-170`, `app/templates/core/partials/_supervisores_script.html:698-699`.
+
+O caso específico de B1 foi contemplado pelo teste que segura a chegada da gaveta e o segundo POST. `app/core/tests/test_smoke_supervisao_campo.py:1459-1464`.
+
+## 7. Subida e comparação de classes
+
+**Página antiga com servidor novo:** segundo o diff fornecido, a busca pela raiz antiga deixa de encontrar o conteúdo e segue pelo tratamento de releitura diferente. A nova gaveta esconde Passar. Há um erro residual no callback antigo da gaveta, capturado pelo componente genérico. `app/templates/core/painel_campo.html:15`, `app/templates/core/partials/_supervisor_gaveta.html:18`, `app/templates/core/_drawer_generico.html:34-44`.
+
+**Página nova com servidor antigo:** a resolução da URL usa a forma `as`, e os controles exigem `pode_editar`. O botão de habilitação, os botões de posto e o arrasto ficam indisponíveis. `app/templates/core/partials/_supervisores_quadros.html:24-32`, `app/templates/core/partials/_supervisores_moldes_postos.html:2-7`.
+
+A execução efetiva das duas combinações em navegadores permanece [nao verificado].
+
+| Achado | Classe de x_2 |
+|---|---|
+| C1 | B2 e mudança involuntária de destinatário |
+| C2 | **Mesma classe de B2** |
+| C3 | **Mesma classe de B2** |
+| C4 | Continuação da dúvida de B4 |
+
+## 8. Lista da obra
+
+1. **L2:** troca automática do lado inicial mesmo sem busca. `app/templates/core/partials/_supervisores_script.html:41-42`.
+2. **L3:** Passar e Desfazer ainda aguardam a releitura integral. `app/templates/core/partials/_supervisores_script.html:164-200`.
+3. **L5 / L-111:** `data-total-postos` continua escrito sem consumidor de produção localizado. Também permanece o ramo de foco para `[data-abre-supervisor]` dentro do posto, cujo botão foi retirado. `app/templates/core/partials/_supervisores_linha.html:2`, `app/templates/core/partials/_supervisores_script.html:50`, `:105`, `app/templates/core/partials/_supervisores_moldes_postos.html:2-6`.
+4. **L6:** linha própria F3 no BACKLOG [nao verificado]. Referência à obra localizada na lápide. `app/docs/LAPIDES.md:1071`.
+5. **L7:** cobertura de gestos físicos e concorrências ainda incompleta. `app/core/tests/test_smoke_supervisao_campo.py:161-166`, `:1457-1462`.
+6. **Subida:** callback antigo da gaveta encontra estrutura retirada. O componente captura a exceção e mantém o conteúdo recebido. `app/templates/core/partials/_supervisor_gaveta.html:1-27`, `app/templates/core/_drawer_generico.html:42`.
+7. **Dois atendentes da fila:** provar concorrência de Passar e Desfazer na mesma abertura. `app/templates/core/partials/_supervisores_script.html:598-608`.
+8. **Escopo:** x_5 contém alterações na Central de Atendimento e no formulário de Contas e setores. A origem dessas duas alterações na sequência de commits está [nao verificado]. `app/templates/chamados/painel_gestao.html:17`, `app/templates/core/config/_contas_setores_conta.html:7`.
+9. **Teto de teste da volta:** excedido em duas linhas pelo x_4. `app/core/tests/test_smoke_supervisao_campo.py:1459-1486`.
+
+### L-111 e tetos
+
+A volta direta da gaveta do posto foi retirada, com os dois chamadores restantes utilizando a assinatura reduzida. A lápide 84 foi atualizada. `app/templates/core/partials/_supervisores_script.html:452`, `app/templates/colaboradores/partials/_postos_tabela.html:14`, `app/docs/LAPIDES.md:1071-1075`.
+
+Minha contagem das linhas `+` dos diffs fornecidos, incluindo linhas em branco e substituições:
+
+| Recorte | Linhas | Teto | Resultado |
+|---|---:|---:|---|
+| Produto inteiro, x_5 | 434 | 450 | Dentro |
+| Produto da volta, x_4 | 48 | 48 | No teto |
+| Testes da volta, x_4 | 30 | 28 | **Excedeu 2** | [nao verificado]
+| Testes da fatia inteira | [nao verificado] | 500 | Sem contagem integral independente | [nao verificado]
+
+A volta soma 40 linhas no script e oito nos demais templates. Nos testes, são 27 no smoke, duas no teste do painel e uma no teste de supervisão. `app/templates/core/partials/_supervisores_script.html:5-699`, `app/core/tests/test_smoke_supervisao_campo.py:69-1486`, `app/core/tests/test_painel_campo_postos.py:33-39`, `app/core/tests/test_supervisao_campo.py:563-570`.
+
+A cópia não possui `.git`. O anexo x_5 também não traz o diff integral dos testes. Por isso, a contagem total de teste e a confirmação independente do hash estão [nao verificado]. [nao verificado]
+
+## Prova e conclusão
+
+O anexo x_6 relata a detecção dos doze defeitos plantados, inclusive `v1_chegada` depois da correção do teste. A execução independente desses resultados está [nao verificado]. [nao verificado]
+
+O caso original de B1 foi curado. A volta introduziu uma janela em que a escolha apresentada e o destinatário usado podem divergir, além de manter perdas de interação durante atos concorrentes. `app/templates/core/partials/_supervisores_script.html:387-409`, `:437-446`.
+
+**Pouso retido.** Os quatro bloqueios acima cabem na última volta de correção autorizada pelo aval fornecido. A verificação foi somente por leitura. [nao verificado]
+
+PERGUNTAS DE LEI: 0
+
+## 30/12 05:47 · sessao 51dae9899ea5 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
+
+RESUMO: achado | erros 11 | produto 405 | teste 820 | perguntas 0 | proximo: levar ao dono | onde: app/chamados/views_resolver.py:534
+
+## 1. ERROS DO PAPEL
+
+Referências utilizadas:
+
+- R = `app/chamados/services/resolver_caso.py`
+- V = `app/chamados/views_resolver.py`
+- C, M, D, F = `app/templates/chamados/` → `painel_gestao.html`, `partials/modal_fio.html`, `detalhe_local.html`, `fio_colaborador.html`.
+
+**Onze linhas precisam de correção:**
+
+| Nº | Frase certa |
+|---|---|
+| 4 | A prévia nova mostra as selecionadas. A antiga também informa as excluídas por classe. V:374–378, `app/chamados/views_cobrar.py:455–472`. |
+| 6 | Valida as respostas apresentadas, inclusive fora da classe A. Respostas já validadas são puladas, podendo ser materializadas por outra resposta do conjunto. `app/chamados/services/validacao.py:1342–1386`. |
+| 7 | Mesmo escritor de cobrança, com oferta diferente. A lista antiga verifica cobrança já feita no dia. R:459–461, `app/templates/chamados/partials/_lista_chamados.html:85`. |
+| 8 | Cobrar resposta no fio exige disputa muda. A Resolver também oferece pelo lado Cobrar. M:380–394, R:459–461. |
+| 10 | HE da Resolver cobre os dias acima do limite. A Central conta todos os pendentes de decisão. `app/chamados/services/resolver.py:73–90`, `app/ponto/services/gestao_he.py:532–536`. |
+| 23 | Mesmo escritor, com conferências adicionais de identidade e desligamento. M:126–146, `app/chamados/services/fio.py:967–975,1093–1117`. |
+| 25 | Mesma guarda administrativa efetiva. A nova oferta verifica previamente as recusas da reabertura. M:430–461, R:374–381. |
+| 26 | Mesmo escritor, mas o conjunto de órfãos oferecido pela Resolver é mais restrito. `app/chamados/services/fio.py:845–902,1055–1073`. |
+| 40 | Mesma janela de troca de plantão, com restrição departamental adicional na Resolver. R:302–303,462; `app/ponto/views_troca_de_plantao.py:39–73`. |
+| 42 | O encerramento pelo ato próprio ainda não substitui todas as mudanças de status. R:205–208,447–453, M:699–723. |
+| 43 | Fecha o Pedido sem porta própria. A resposta do fio e a do detalhe têm escritores distintos, embora compartilhem a transição final. `app/chamados/services/fio.py:1328–1362`, `app/chamados/services/acoes_chamado.py:345–396`. |
+
+**Demais linhas da conferência obrigatória:**
+
+- **3, 5 e 9:** mesmos escritores e guardas. Seleção e recorte da Resolver seguem x_3(2–3). V:327–405. Paridade da ordem antiga de validação [nao verificado].
+- **11, 12 e 13:** ressalvas procedentes. A Gestão de HE existente atende consulta por competência, empresa, ausência de retrato e dias fora da fila. Basta preservar seu acesso. C:121–129, `app/templates/chamados/partials/_he_da_central.html:14–19`.
+- **22 e 24:** ressalvas procedentes. Conferir data tem diferença de oferta por área. Reenviar acrescenta confirmação do alcance e recusa de desligado. `app/chamados/views.py:1479–1489,1575–1630`.
+- **27:** mesmo materializador. O saldo fora da fila permanece [nao verificado]. R:382–390, `app/chamados/services/fio.py:1213–1277`.
+- **28–30:** mesma porta de encerramento, com confirmação adicional. A página antiga alcança todas as disputas abertas da pessoa. R:349–359, `app/chamados/services/acoes_disputa.py:286–313`.
+- **35–36:** falta a proposta exclusivamente cadastral e a paridade de área. M:41–66, R:286–301,462.
+- **41:** falta preservar a ciência e a consulta do registro, inclusive após a ausência decidida. R:219–220, `app/chamados/views.py:1710–1735`.
+
+## 2. MENOS CÓDIGO
+
+Aplicar MENOS-E-MAIS e reaproveitar as portas existentes. `CLAUDE.md:179–184`.
+
+| Entrega | De → para produto/teste | Fundamentação | [nao verificado]
+|---|---:|---|
+| Aceite | 35/55 → 20/35 | Pedido em x_3 Tarde(4). Mover a leitura e o atualizador existentes. `app/chamados/services/painel.py:304–314`, C:345–351. |
+| Equipe | 100/140 → 75/110 | Pedido em x_3 Tarde(4) e x_4 EQUIPE(a). Reutilizar Histórico, acrescentar período e assuntos, ajustar acesso. `app/core/views_painel_campo.py:40–90,176–189`. |
+| Entrada no caso | 100/150 → 50/90 | Pedido em x_3 Mapa(7). Reusar caso, dia, pergunta e volta. Avisar quando o caso estiver ausente. V:520–546. |
+| Proposta cadastral | 40/60 → 40/60 | Escolha b de x_4. Reutilizar proposta e POST existentes, fora dos totais. `app/chamados/services/proposta_no_fio.py:59–92`, `app/chamados/services/fio.py:1008–1018`. |
+| Disputas | 45/70 → 15/30 | Link para a página existente, pela guarda atual. Regularização antiga fica até prova da cobertura. `app/chamados/views_disputa_admin.py:43–58`, R:382–390. |
+| HE | 20/40 → 10/20 | Link para Gestão de HE com empresa e competência. `app/ponto/views.py:900–948`. |
+| Inconsistências | 50/65 → 10/25 | Filtro Posto existente e link temporário de consulta da página atual. `app/templates/chamados/resolver.html:51–54`, `app/colaboradores/views.py:3389–3405`. |
+| Ausência | 10/20 → 10/20 | Reutilizar o link que registra ciência. `app/chamados/views.py:1710–1735`. |
+| **Total** | **400/600 → 230/390** | **Economia estimada de 170/210** [nao verificado]. |
+
+A saída definitiva da página de inconsistências espera a cobertura dos 51 casos do dado fornecido, conforme x_1(3a,5). O filtro sozinho ainda não a prova. V:418–424.
+
+**Novo teto geral proposto: 405 de produto e 820 de teste**, incluindo porta 40/150 e retirada 135/280. Estimativas anteriores ao diff [nao verificado]. [nao verificado]
+
+## 3. PRIMEIRA RETIRADA PEQUENA
+
+Depois da porta aberta, da validação pelo dono, da Central limpa e do aval de retirada, conforme x_1(5), x_3 Mapa(7–8) e x_4(3).
+
+| O que pode sair | Produto/teste estimados | Prova exigida | [nao verificado]
+|---|---:|---|
+| Validar em lote e sua prévia, incluindo encaminhar o assistente à Resolver | 10/30 | `app/chamados/tests/test_resolver_validacao_lote.py:160,176,402,459`. |
+| Cobrar TODOS | 5/20 | V:391–405. Conferir recortes e envio único em `app/chamados/tests/test_resolver_cobrar_massa.py:208,317–323`. |
+| Dois botões cegos, linhas 47–48 | 0/10 | M:195–205. Atualizar `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:214`. |
+| **Primeira retirada** | **15/60** | Estimativa incluída no teto geral [nao verificado]. |
+
+Confirmar, corrigir, rejeitar respostas, GPS normal, exceção, aceitar folga e régua já têm atos correspondentes. Podem integrar a retirada seguinte assim que os links abrirem o caso certo e a paridade estiver provada. R:102–127,190–201,265–280,434–440.
+
+Ficam para depois o Raio-X, HE, inconsistências, propostas cadastrais, disputas fora da fila, mudança livre de status e os demais atos dependentes da chegada correta. V:524–546, R:286–301,349–390; x_3 Tarde(4).
+
+## 4. O QUE SOBE COM RISCO
+
+- Avisos já enviados apontam para fio e painel antigos. Preservar destino e consulta. `app/api/views.py:2155,2162`, `app/chamados/services/acoes_disputa.py:379`.
+- Um link pode abrir outro chamado da mesma pessoa silenciosamente. V:524–535.
+- Contas de outra área podem perder decisão de ausência, proposta ou troca de plantão. R:286–303,462. Quantidade de contas [nao verificado].
+- ADMIN precisa conservar guarda própria de TI antes da abertura. V:75–83,410,512–516.
+- No celular, preservar os destinos do colaborador, pois a gestão tem entrada restrita. `app/core/middleware.py:309–313`, `app/templates/core/dashboard_colaborador_v2.html:73–83`.
+- Uso de Assumir/Liberar, saldo das âncoras e regularização de batidas [nao verificado]. F:217–226, M:684–693, R:360–364.
+
+## 5. PERGUNTAS AO DONO
+
+Nenhuma nova. As escolhas de Equipe, proposta cadastral e assistente constam de x_4. As condições restantes são de cobertura, paridade e medição, conforme `app/docs/CORTES.md:2114–2118`.
+
+Conferência exclusivamente em leitura. Validação em produção, censo de contas e execução dos testes [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0
+
+## 30/12 05:45 · sessao 9cc586116742 · - · - · origem=Ronald (tmux)
+
+**Pouso 2 revisto:** 230 linhas de produto e 390 de teste, redução estimada de 170/210 [nao verificado]. [nao verificado]
+
+| Entrega | Produto/teste | Simplificação | [nao verificado]
+|---|---:|---|
+| Aceite | 20/35 | Mover o trecho existente para as pílulas. O JSON e o atualizador já existem. x_3 Tarde(4), `painel.py:304–314`, `painel_gestao.html:345–351`. |
+| Equipe | 75/110 | Reusar Histórico, acrescentar sete dias e assuntos, ajustar a guarda da gaveta e dos atos. x_3 Tarde(4), x_4 EQUIPE(a), `views_painel_campo.py:40–90,176–189`, `atos_de_gestao.py:687–726`. |
+| Entrada | 50/90 | Reusar caso/dia/pergunta e envelope de volta. Avisar se o caso não aparecer, sem abrir outro automaticamente. x_3 Mapa(7), `views_resolver.py:520–546`, `nav_extras.py:42–108`. |
+| Proposta cadastral | 40/60 | Abrir quadro independente de chamado, reutilizando a proposta e o POST existentes. x_4 BBB, `proposta_no_fio.py:59–92`, `fio.py:1008–1018`, `views_resolver.py:638–665`. |
+| Disputas | 15/30 | Link em Mais para a página existente, que lista todas as disputas abertas. Preservar regularização antiga até prova da cobertura. x_3 Mapa(4), `acoes_disputa.py:310–313`. |
+| HE | 10/20 | Link para Gestão de HE por competência/empresa. A Resolver só inclui HE acima do limite. `gestao_he.py:488–497`, `resolver.py:73–90`, `ponto/views.py:900–948`. |
+| Inconsistências | 10/25 | Filtro existente; manter transitoriamente link para consulta dos 51 casos ausentes, até provar cobertura conforme x_1(3a,5). `resolver.html:51–54`, `colaboradores/views.py:3389–3405`. |
+| Ausência | 10/20 | Preservar link existente que registra ciência; nenhum mecanismo adicional. `chamados/views.py:1710–1735`. |
+
+MENOS-E-MAIS determina trava na origem e aviso simples para evitar mecanismos novos (`CLAUDE.md:179–184`).
+
+Com os tetos originais dos pousos 1 e 3, total proposto 405/820 [nao verificado]. A retirada parcial exige reestimar o terceiro.
+
+Riscos concretos:
+
+- Avisos antigos têm endereços gravados para o painel do chamado e o fio. `api/views.py:2155,2162`, `acoes_disputa.py:379`.
+- Acervo da Folha pode conter `href` pronto; adaptar na leitura. `tarefa_do_dia.py:1128–1156,1189–1202`.
+- Resolver bloqueada no celular de equipe; Avisos e Chamados do colaborador precisam conservar seus destinos. `core/middleware.py:309–313`, `dashboard_colaborador_v2.html:73–83`.
+
+## 30/12 05:45 · sessao 1700859bce8c · - · - · origem=Ronald (tmux)
+
+- **27–30:** regularização e encerramento possuem escritores existentes, mas a gaveta restringe a disputa e exige confirmação do alcance. Preservar a página administrativa existente como destino para disputas fora da fila. `app/chamados/services/resolver_caso.py:349–390`, `app/chamados/services/fio.py:1213–1232`, `app/chamados/services/acoes_disputa.py:286–310`.
+- **35–36:** falta proposta exclusivamente cadastral e paridade de área. `app/templates/chamados/partials/modal_fio.html:39–66`, `app/chamados/services/resolver_caso.py:286–301,462`.
+- **40:** a Resolver acrescenta recusa departamental à troca de plantão. A porta existente exige os dois direitos e a visibilidade da pessoa. `app/chamados/services/resolver_caso.py:302–303,462`, `app/ponto/views_troca_de_plantao.py:39–73`.
+- **41:** reutilizar o link existente que registra ciência e abre a ausência. `app/chamados/views.py:1710–1735`.
+- **42–43:** fechamento de Pedido existe, mas a Resolver usa a resposta livre do fio, enquanto o detalhe usa `acao_resposta_livre`. Ambos chamam a transição compartilhada. `app/chamados/views_resolver.py:647–650`, `app/chamados/services/fio.py:1328–1362`, `app/chamados/views.py:612`, `app/chamados/services/acoes_chamado.py:345–396`.
+- **7–8:** mesma porta de cobrança, ofertas diferentes. `app/chamados/views_cobrar.py:138–150`, `app/templates/chamados/partials/_lista_chamados.html:85`, `app/templates/chamados/partials/modal_fio.html:380–394`, `app/chamados/services/resolver_caso.py:459–462`.
+- **Primeiro pouso:** candidatos 18–21, 31–34, 37–39, 47–48, após comprovar acesso ao caso exato e paridade dos atos. Testes existentes `app/chamados/tests/test_resolver_decide.py:123,135,487,501,539,567,606,619,1099,1122,1168,1182`. Os controles cegos constam em `app/templates/chamados/partials/modal_fio.html:195,202`, sem tratador identificado.
+- Validação produtiva, uso real e quantidade de contas atingidas [nao verificado].
+
+## 30/12 05:45 · sessao 4c9781349a4a · - · - · origem=Ronald (tmux)
+
+- 4: prévia antiga mostra o universo inteiro, as classes excluídas e a ordem das perguntas. A nova mostra as selecionadas. A seleção por página foi aprovada em x_3(2). `app/chamados/views_cobrar.py:455–472`, `app/chamados/views_resolver.py:327–378`.
+- 6: mesmo escritor, inclusive respostas fora da classe A. A nova confirmação limita às respostas vistas e exige par de intervalo confirmado. Já validadas são puladas. `app/chamados/services/validacao.py:1342–1386`.
+- 11–13: preservar a Gestão de HE existente por link, inclusive quando faltam retratos ou não há pendências. `app/templates/chamados/painel_gestao.html:121–129`, `app/templates/chamados/partials/_he_da_central.html:14–19`.
+- 23, 25 e 26: mesmas portas de escrita, com conferências adicionais na Resolver. A oferta de órfãos também filtra desligamento, dias já presentes e marcos elegíveis. `app/chamados/services/fio.py:891–902,967–975,1055–1073,1093–1133`.
+- 3, 5 e 9: equivalência de guarda e escritor confirmada, sujeita aos recortes aprovados. `app/chamados/views_resolver.py:327–405`.
+- 22 e 24: ressalvas do papel confirmadas. `app/chamados/views.py:1479–1489,1575–1630`.
 
 ## 30/12 05:39 · sessao bf23cfbcd4a2 · PWA-FILA-OFFLINE-400 · construtor · origem=Code
 
@@ -1852,829 +2164,4 @@ def pedido(frase, limite, medida):
 
 Os detalhes e as alternativas de implementação foram encaminhados ao agente principal.
 
-## 30/12 04:54 · sessao 56df19a08a85 · - · - · origem=Ronald (tmux)
-
-- Elenco e escalas podem ser criados pelas mesmas classes e campos usados em `app/core/tests/test_ia_operador.py:25-41`.
-- Férias com saldo específico podem usar `dias_concedidos=30-saldo` e `aplicar_status(hoje)`. (`app/ferias/models.py:120-133`, `app/ferias/models.py:206-222`)
-- Os casos 1, 4, 6, 8 e 11 apresentam incompatibilidades entre o gabarito e os reconhecedores determinísticos do core. (`app/core/intake_operador.py:21`, `app/core/intake_operador.py:26-27`, `app/core/intake_operador.py:192-199`, `app/core/intake.py:359-375`)
-- O elenco integral, os nomes raspados e os CPFs originais permanecem [não verificado].
-
-Os detalhes e trechos de montagem foram enviados ao agente principal.
-
-## 30/12 04:53 · sessao 147f8cd09c5f · - · - · origem=Ronald (tmux)
-
-- Cobrança tem fixture real em `app/core/tests/test_ia_cobrar.py:80-97`. Crie chamado pai, disputa e perguntas com datas diferentes. Confirme a quantidade usando `checar_cobranca` em `app/chamados/services/cobranca.py:75`.
-- Lote tem fixture real em `app/chamados/tests/test_fila_validar_lote.py:266-296`. Crie pergunta respondida com a hora prevista de saída e confira sua inclusão por `app/chamados/juizes.py:1998` e classificação por `app/chamados/services/validacao.py:1509`.
-- Correção proposta para P09/P19 pode nascer de âncora futura e turnos completos, conforme `app/escala/tests/test_propositor_escala.py:84-125`. Para P04, use 14 turnos alternados das 07h às 19h na janela de 28 dias, acionando o detector de ritmo de `app/escala/services/propositor.py:121-187`. Valide que a proposta produzida tem tipo `template` ou `ancora`.
-- Saldo de férias corresponde a `dias_direito - dias_concedidos - dias_vendidos`, conforme `app/ferias/models.py:221-222`.
-
-A execução e os resultados dessas fixtures permanecem [não verificado]. Somente leitura realizada.
-
-## 30/12 04:25 · sessao 74b2584f7a66 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
-
-RESUMO: achado | proximo: executar a sonda das 40 conversas na sombra existente | onde: bin/sombra.sh:618
-
-```python
-# sonda_fio40.py
-# CENTRAL-DE-ACAO-LISTA-F5 — b2491285e5ce9cec62c693c413ae9608ef848a6e
-
-import sys
-import re
-import time
-import signal
-import logging
-import functools
-import traceback
-import importlib
-from collections import Counter, defaultdict
-from contextlib import redirect_stdout, redirect_stderr
-from statistics import median
-
-from django.conf import settings
-from django.db import connection, transaction
-
-inicio = time.perf_counter()
-saida = sys.stdout
-emitir = functools.partial(print, file=saida, flush=True)
-
-
-class Falha(Exception):
-    pass
-
-
-class Prazo(BaseException):
-    pass
-
-
-def segundos():
-    return time.perf_counter() - inicio
-
-
-def exigir(condicao, codigo):
-    if not condicao:
-        raise Falha(codigo)
-
-
-def conferir_sombra():
-    # Guarda original: bin/sombra.sh:80
-    # Banco, servidor e flags: app/config/settings/sombra.py:29-65
-    exigir(settings.SETTINGS_MODULE == 'config.settings.sombra', 101)
-    exigir(settings.HASNER_SOMBRA is True, 102)
-    exigir(settings.BANCO_DE_ENSAIO is True, 103)
-    exigir(connection.settings_dict['NAME'] == 'sombra', 104)
-    exigir(connection.settings_dict['HOST'] == 'sombra_db', 105)
-    exigir(connection.schema_name == 'juliani', 106)
-    exigir(not connection.in_atomic_block, 107)
-    exigir(connection.get_autocommit(), 108)
-
-    with connection.cursor() as cursor:
-        cursor.execute('SELECT current_database(), current_schema()')
-        exigir(cursor.fetchone() == ('sombra', 'juliani'), 109)
-
-    emitir(0, 1)
-
-
-def cortar(signum, frame):
-    raise Prazo()
-
-
-raiz = str(settings.BASE_DIR) + '/'
-
-
-def local_codigo(arquivo, linha):
-    if arquivo.startswith(raiz):
-        return f'app/{arquivo[len(raiz):]}:{linha}'
-    if '/site-packages/' in arquivo:
-        return f'{arquivo.split("/site-packages/")[-1]}:{linha}'
-    return f'{arquivo.rsplit("/", 1)[-1]}:{linha}'
-
-
-class LogNumerico(logging.Handler):
-    def __init__(self):
-        super().__init__(logging.WARNING)
-        self.contagem = Counter()
-
-    def emit(self, registro):
-        local = local_codigo(registro.pathname, registro.lineno)
-        self.contagem[registro.levelno, local] += 1
-
-
-class SaidaNumerica:
-    def __init__(self):
-        self.caracteres = 0
-
-    def write(self, texto):
-        self.caracteres += len(texto)
-        return len(texto)
-
-    def flush(self):
-        pass
-
-
-# Definicoes dos alvos na copia:
-ALVOS = (
-    ('chamados.services.fio', 'montar_chamados_fio'),             # fio.py:576
-    ('chamados.services.explicador', 'por_que_nao_fecha'),         # explicador.py:151
-    ('chamados.juizes', 'pergunta_viva'),                         # juizes.py:963
-    ('escala.servico_jornada', 'classificar_falta'),              # servico_jornada.py:280
-    ('ponto.turnos', 'turnos_do_colab'),                          # turnos.py:1864
-    ('chamados.services.disputa_emissao', 'motivo_fora_da_fabrica'), # disputa_emissao.py:845
-    ('chamados.services.declaracao_texto', 'propostas_do_chamado'), # declaracao_texto.py:634
-    ('chamados.services.materializacao', 'estado_aplicacao_pergunta'), # materializacao.py:983
-    ('chamados.juizes', 'classificar_resposta_validacao'),         # juizes.py:2271
-    ('chamados.services.desenlace', 'desenlace'),                  # desenlace.py:44
-    ('core.respostas', 'render'),                               # app/core/respostas.py:19,205
-)
-
-nomes = tuple(nome for _, nome in ALVOS)
-originais = {}
-embrulhos = {}
-usados = Counter()
-falhas_fn = Counter()
-pilha = []
-ativa = None
-
-
-class Medida:
-    def __init__(self):
-        self.chamadas = Counter()
-        self.consultas = Counter()
-        self.tempos = Counter()
-        self.sql = Counter()
-        self.total_q = 0
-        self.ns = 0
-        self.bytes = 0
-
-
-def fabricar(original, nome, endereco):
-    @functools.wraps(original)
-    def embrulho(*args, **kwargs):
-        if ativa is None:
-            return original(*args, **kwargs)
-
-        usados[endereco] += 1
-        ativa.chamadas[nome] += 1
-
-        quadro = [nome, 0]
-        pilha.append(quadro)
-        t0 = time.perf_counter_ns()
-        terminou = False
-
-        try:
-            resultado = original(*args, **kwargs)
-            terminou = True
-            return resultado
-        finally:
-            gasto = time.perf_counter_ns() - t0
-            pilha.pop()
-            ativa.tempos[nome] += gasto - quadro[1]
-
-            if pilha:
-                pilha[-1][1] += gasto
-
-            if not terminou and not isinstance(sys.exc_info()[1], Prazo):
-                falhas_fn[nome] += 1
-
-    return embrulho
-
-
-def modulos_da_app():
-    for modulo in tuple(sys.modules.values()):
-        arquivo = getattr(modulo, '__file__', None)
-        if arquivo and arquivo.startswith(raiz):
-            yield modulo
-
-
-def preparar_alvos():
-    for modulo, nome in ALVOS:
-        original = getattr(importlib.import_module(modulo), nome)
-        originais[id(original)] = (original, nome)
-
-
-def instalar():
-    # Captura aliases por identidade, inclusive os reexportados.
-    # app/chamados/models.py:5596,5601
-    # app/chamados/views.py:26,1010
-    # app/chamados/services/fio.py:464,679,689,760
-    # app/chamados/templatetags/chamados_tags.py:212,239
-    for modulo in modulos_da_app():
-        for atributo, valor in tuple(vars(modulo).items()):
-            alvo = originais.get(id(valor))
-            if alvo is None:
-                continue
-
-            original, nome = alvo
-
-            # Mede o render efetivamente usado pelo envelope da rota.
-            if nome == 'render' and (
-                modulo.__name__, atributo
-            ) != ('core.respostas', 'render'):
-                continue
-
-            endereco = f'{modulo.__name__}.{atributo}'
-            usado = fabricar(original, nome, endereco)
-
-            embrulhos[endereco] = (usado, original)
-            setattr(modulo, atributo, usado)
-
-    for modulo, nome in ALVOS:
-        exigir(f'{modulo}.{nome}' in embrulhos, 110)
-
-
-def restaurar():
-    por_identidade = {
-        id(embrulho): original
-        for embrulho, original in embrulhos.values()
-    }
-
-    # Restaura tambem aliases importados durante as requisicoes.
-    for modulo in modulos_da_app():
-        for atributo, valor in tuple(vars(modulo).items()):
-            original = por_identidade.get(id(valor))
-            if original is not None:
-                setattr(modulo, atributo, original)
-
-
-def origem_sql():
-    frame = sys._getframe(1)
-    framework = None
-
-    while frame is not None:
-        arquivo = frame.f_code.co_filename
-
-        if arquivo.startswith(raiz):
-            return local_codigo(arquivo, frame.f_lineno)
-
-        if framework is None and (
-            '/django/' in arquivo or '/django_tenants/' in arquivo
-        ) and '/django/db/' not in arquivo:
-            framework = local_codigo(arquivo, frame.f_lineno)
-
-        frame = frame.f_back
-
-    return framework or '0'
-
-
-@functools.lru_cache(maxsize=4096)
-def forma_sql(sql):
-    # SQL anterior a interpolacao dos parametros.
-    sql = re.sub(r"'(?:''|[^'])*'", '?', sql)
-    sql = re.sub(r'(?<![\w$])\d+(?:\.\d+)?(?![\w$])', '?', sql)
-    sql = re.sub(r'\s+', ' ', sql).strip()
-
-    # Agrupa listas IN com numeros diferentes de parametros.
-    sql = re.sub(
-        r'\bIN\s*\(\s*%s(?:\s*,\s*%s)*\s*\)',
-        'IN (?)',
-        sql,
-        flags=re.IGNORECASE,
-    )
-    return sql
-
-
-def contar_sql(execute, sql, params, many, context):
-    ativa.total_q += 1
-    nome = pilha[-1][0] if pilha else '0'
-    ativa.consultas[nome] += 1
-    ativa.sql[forma_sql(str(sql)), origem_sql()] += 1
-
-    return execute(sql, params, many, context)
-
-
-def abrir(client, url, host):
-    global ativa
-    medida = Medida()
-    exigir(not pilha, 111)
-    ativa = medida
-
-    try:
-        t0 = time.perf_counter_ns()
-
-        with connection.execute_wrapper(contar_sql):
-            resposta = client.get(
-                url,
-                HTTP_HOST=host,
-                HTTP_HX_REQUEST='true',
-                secure=True,
-                follow=False,
-            )
-
-        medida.ns = time.perf_counter_ns() - t0
-
-        exigir(resposta.status_code == 200, 2000 + resposta.status_code)
-        exigir('HX-Redirect' not in resposta.headers, 112)
-        exigir(resposta.wsgi_request.tenant.schema_name == 'juliani', 113)
-        exigir(medida.chamadas['montar_chamados_fio'] == 1, 114)
-        exigir(medida.chamadas['render'] >= 1, 115)
-
-        medida.bytes = len(resposta.content)
-        medida.tempos['0'] = medida.ns - sum(medida.tempos.values())
-
-        exigir(sum(medida.consultas.values()) == medida.total_q, 116)
-        exigir(not pilha, 117)
-        return medida
-
-    finally:
-        ativa = None
-
-
-def selecionar(Chamado, Pergunta, VIVOS):
-    from django.db.models import Count
-
-    # VIVOS: app/chamados/catalogo/motor.py:24
-    # Relacoes: app/chamados/models.py:52,3047
-    vivos = dict(
-        Chamado.objects.filter(status_local__in=VIVOS)
-        .order_by().values('colaborador_id')
-        .annotate(n=Count('pk')).values_list('colaborador_id', 'n')
-    )
-    perguntas = dict(
-        Pergunta.objects.order_by().values('colaborador_id')
-        .annotate(n=Count('pk')).values_list('colaborador_id', 'n')
-    )
-
-    universo = [
-        (pk, vivos.get(pk, 0), perguntas.get(pk, 0))
-        for pk in vivos.keys() | perguntas.keys()
-    ]
-
-    pesados = sorted(
-        universo, key=lambda x: (-(x[1] + x[2]), x[0])
-    )[:20]
-
-    excluidos = {x[0] for x in pesados}
-
-    elegiveis = sorted(
-        (x for x in universo if x[1] > 0),
-        key=lambda x: (x[1] + x[2], x[0]),
-    )
-
-    centro = (len(elegiveis) - 1) / 2
-    comuns = [
-        x for i, x in sorted(
-            enumerate(elegiveis),
-            key=lambda par: (abs(par[0] - centro), par[0]),
-        )
-        if x[0] not in excluidos
-    ][:20]
-
-    emitir(1, 1, len(universo), len(pesados))
-    emitir(1, 2, len(elegiveis), len(comuns))
-
-    selecionados = (
-        [(1, i, x) for i, x in enumerate(pesados, 1)]
-        + [(2, i, x) for i, x in enumerate(comuns, 21)]
-    )
-
-    # Alternancia para preservar as duas faixas sob o limite de tempo.
-    return sorted(selecionados, key=lambda x: ((x[1] - 1) % 20, x[0]))
-
-
-def escolher_dp():
-    from django.contrib.auth import get_user_model
-    from django.db.models import Q
-    from colaboradores.mixins import conta_de_campo, precisa_trocar_senha
-
-    # app/chamados/views.py:37,48-51
-    # app/core/signals.py:89-96
-    candidatos = (
-        get_user_model().objects.filter(is_active=True)
-        .filter(Q(groups__name='dp_rh') | Q(groups__name='dp', is_staff=True))
-        .exclude(conta_de_campo(filtro=True))
-        .distinct().order_by('is_staff', 'pk')
-    )
-
-    usuario = next(
-        (u for u in candidatos if not precisa_trocar_senha(u)), None
-    )
-    exigir(usuario is not None, 118)
-    return usuario
-
-
-def escolher_host():
-    from django.http.request import validate_host
-    from django_tenants.utils import schema_context
-    from tenants.models import Domain
-
-    # app/config/settings/saas.py:94-95,115
-    # app/tenants/models.py:27
-    with schema_context('public'):
-        dominios = list(
-            Domain.objects.filter(tenant__schema_name='juliani')
-            .order_by('domain').values_list('domain', flat=True)
-        )
-
-    validos = [
-        d for d in dominios
-        if validate_host(d.lower(), settings.ALLOWED_HOSTS)
-    ]
-    exigir(bool(validos), 119)
-    return validos[0]
-
-
-def medir_pessoa(pk, usuario, host, Followup):
-    from django.test import Client
-    from django.urls import reverse
-
-    def nao_lidas():
-        return Followup.objects.filter(lido_dp_em__isnull=True).count()
-
-    antes = nao_lidas()
-    medidas = []
-
-    try:
-        # Inclusive force_login e seus signals ficam no rollback.
-        # app/core/signals.py:50-56,76-89
-        with transaction.atomic():
-            with connection.cursor() as cursor:
-                restante = max(1, int((220 - segundos()) * 1000))
-                cursor.execute(
-                    "SELECT set_config('statement_timeout', %s, true)",
-                    [str(restante)],
-                )
-
-            client = Client(raise_request_exception=True)
-            client.force_login(usuario)
-
-            # app/chamados/urls.py:50
-            url = reverse('chamados:modal_fio', args=[pk])
-
-            for i in range(4):
-                if segundos() >= 220:
-                    raise Prazo()
-
-                # Repete o GET a partir do mesmo estado de leitura.
-                # app/chamados/views.py:1006
-                # app/chamados/services/nota.py:132-139
-                with transaction.atomic():
-                    medida = abrir(client, url, host)
-                    transaction.set_rollback(True)
-
-                if i > 0:
-                    medidas.append(medida)
-
-            transaction.set_rollback(True)
-
-    finally:
-        connection.set_schema('juliani')
-        depois = nao_lidas()
-        emitir(7, antes, depois)
-        exigir(antes == depois, 120)
-
-    return medidas
-
-
-def relatorio(concluidas, tabelas):
-    consultas = Counter()
-
-    for grupo in (1, 2):
-        pessoas = [x for x in concluidas if x[0] == grupo]
-        amostras = [m for _, _, _, _, ms in pessoas for m in ms]
-
-        for _, numero, vivos, perguntas, ms in pessoas:
-            emitir(
-                f'p{numero:02d}', grupo, vivos, perguntas,
-                round(median(m.ns for m in ms) / 1e6, 2),
-                median(m.total_q for m in ms),
-                median(m.bytes for m in ms),
-            )
-
-        emitir(
-            3, grupo, len(pessoas), len(amostras),
-            round(sum(m.ns for m in amostras) / 1e6, 2),
-            sum(m.total_q for m in amostras),
-            sum(m.bytes for m in amostras),
-        )
-
-        for nome in (*nomes, '0'):
-            emitir(
-                4, grupo, nome,
-                sum(m.chamadas[nome] for m in amostras),
-                sum(m.consultas[nome] for m in amostras),
-                round(sum(m.tempos[nome] for m in amostras) / 1e6, 2),
-            )
-
-        for medida in amostras:
-            consultas.update(medida.sql)
-
-    frequencias = Counter()
-    origens = defaultdict(Counter)
-
-    for (sql, origem), n in consultas.items():
-        frequencias[sql] += n
-        origens[sql][origem] += n
-
-    for posicao, (sql, n) in enumerate(frequencias.most_common(10), 1):
-        encontradas = sorted(
-            set(re.findall(r'\b\w+\b', sql)) & tabelas
-        )
-        emitir(5, 0, posicao, n, *(encontradas or ['0']))
-
-        for origem, ocorrencias in origens[sql].most_common():
-            emitir(5, 1, posicao, ocorrencias, origem)
-
-    nunca = sorted(set(embrulhos) - set(usados))
-    emitir(6, 0, len(nunca))
-    for endereco in nunca:
-        emitir(6, 1, endereco)
-
-    for nome, n in sorted(falhas_fn.items()):
-        emitir(9, 3, nome, n)
-
-
-def executar():
-    conferir_sombra()
-
-    from django.apps import apps
-    from django.urls import reverse
-    from chamados.models import ChamadoColaborador, PerguntaDisputa, FollowupChamado
-    from chamados.catalogo.motor import VIVOS
-    from core.observ import engolidos
-
-    host = escolher_host()
-    usuario = escolher_dp()
-    selecionados = selecionar(ChamadoColaborador, PerguntaDisputa, VIVOS)
-
-    tabelas = {
-        m._meta.db_table for m in apps.get_models(include_auto_created=True)
-    }
-
-    def nao_lidas():
-        return FollowupChamado.objects.filter(lido_dp_em__isnull=True).count()
-
-    antes = nao_lidas()
-    engolidos_antes = engolidos()['total']
-
-    # Carrega os modulos das rotas antes de examinar os aliases.
-    reverse('chamados:modal_fio', args=[0])
-    preparar_alvos()
-
-    concluidas = []
-    limite = 0
-
-    try:
-        for grupo, numero, (pk, vivos, perguntas) in selecionados:
-            if segundos() >= 180:
-                limite = 1
-                break
-
-            instalar()
-
-            medidas = medir_pessoa(pk, usuario, host, FollowupChamado)
-            concluidas.append((grupo, numero, vivos, perguntas, medidas))
-
-    except Prazo:
-        limite = 2
-
-    finally:
-        restaurar()
-        connection.set_schema('juliani')
-        depois = nao_lidas()
-        emitir(7, 0, antes, depois)
-        exigir(antes == depois, 121)
-
-    relatorio(concluidas, tabelas)
-
-    novos_engolidos = engolidos()['total'] - engolidos_antes
-    emitir(9, 4, novos_engolidos)
-    emitir(8, len(concluidas), limite, round(segundos() * 1000))
-
-    exigir(not falhas_fn and novos_engolidos == 0, 122)
-
-
-# app/config/settings/saas.py:119-170
-# Substitui os destinos de log por contagens em memoria.
-# app/core/observ.py:73-82
-log = LogNumerico()
-captura = SaidaNumerica()
-loggers = [logging.getLogger()] + [
-    l for l in logging.Logger.manager.loggerDict.values()
-    if isinstance(l, logging.Logger)
-]
-configuracao = [(l, l.handlers[:], l.propagate) for l in loggers]
-
-for logger in loggers:
-    logger.handlers = [log] if logger is logging.getLogger() else []
-    logger.propagate = logger is not logging.getLogger()
-
-sinal_anterior = signal.signal(signal.SIGALRM, cortar)
-signal.setitimer(signal.ITIMER_REAL, max(0.001, 220 - segundos()))
-
-try:
-    with redirect_stdout(captura), redirect_stderr(captura):
-        executar()
-
-except Prazo:
-    emitir(8, 0, 2, round(segundos() * 1000))
-    raise SystemExit(124) from None
-
-except Falha as erro:
-    emitir(9, 0, erro.args[0])
-    raise SystemExit(1) from None
-
-except Exception as erro:
-    emitir(9, 0, 999)
-    for frame, linha in traceback.walk_tb(erro.__traceback__):
-        emitir(9, 1, local_codigo(frame.f_code.co_filename, linha),
-               frame.f_code.co_name)
-    raise SystemExit(1) from None
-
-finally:
-    signal.setitimer(signal.ITIMER_REAL, 0)
-    signal.signal(signal.SIGALRM, sinal_anterior)
-
-    for (nivel, local), quantidade in sorted(log.contagem.items()):
-        emitir(9, 2, nivel, quantidade, local)
-
-    emitir(9, 5, captura.caracteres)
-
-    for logger, handlers, propagate in configuracao:
-        logger.handlers = handlers
-        logger.propagate = propagate
-```
-
-1. Entrada direta na sombra já provisionada: `python manage.py tenant_command shell --schema=juliani < sonda_fio40.py`. O `--rodar` consulta a produção e grava arquivos, conforme `bin/sombra.sh:138-146,618-628`.
-2. `0` confirma banco, servidor e tenant. `app/config/settings/sombra.py:29-65`.
-3. `1` informa faixa, população elegível e selecionados. Peso = vivos + todas as perguntas. `app/chamados/catalogo/motor.py:24`, `app/chamados/models.py:3047`.
-4. `pNN` informa faixa, vivos, perguntas, mediana em milissegundos, consultas e bytes.
-5. `3` totaliza pessoas, aberturas medidas, milissegundos, consultas e bytes. `4` apresenta chamadas, consultas próprias e milissegundos próprios por função. Função `0` é o restante.
-6. `5` apresenta as dez formas SQL mais frequentes, tabelas e origens. `6` identifica os embrulhos nunca acionados.
-7. `7` comprova a contagem de não lidas antes e depois. `8` informa pessoas concluídas, motivo de parada e duração. `9` registra falhas e ocorrências de observabilidade.
-8. Disponibilidade de usuário DP elegível e quantidade de pessoas em cada faixa [nao verificado].
-9. Duração efetiva, interrupção de operações bloqueantes e consultas internas executadas diretamente pelo driver [nao verificado].
-10. Sonda entregue por leitura estática, com execução e resultados ainda [nao verificado].
-
-## 30/12 04:22 · sessao ffc894447f07 · GESTAO-DE-CAMPO-PAGINA-UNICA-F3 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 4 | lista 7 | proximo: corrigir os quatro bloqueios e voltar à leitura | onde: app/templates/core/partials/_supervisores_script.html:331
-
-## Bloqueios de pouso [nao verificado]
-
-### B1 — Número errado na gaveta do supervisor
-
-**Caminho de produção:** clicar no + de um posto e, enquanto o POST está em trânsito, abrir a gaveta do supervisor destinatário. A gaveta pode carregar a quantidade anterior de postos e pessoas.
-
-Quando a gravação termina, a página atualiza seus quadros e o Dia a dia da gaveta, mas a carga no cabeçalho da gaveta permanece antiga.
-
-- Entrada durante a gravação permitida em `app/templates/core/partials/_supervisores_script.html:430`.
-- Atualização da página em `app/templates/core/partials/_supervisores_script.html:366`.
-- Atualização somente da atividade em `app/templates/core/partials/_supervisores_script.html:666`.
-- Números apresentados em `app/templates/core/partials/_supervisor_gaveta.html:6`.
-
-**Conserto:** atualizar também a carga da gaveta aberta ao concluir a fila, respeitando sua identidade de abertura e a data escolhida. Provar com POST retido e abertura da gaveta antes da resposta.
-
-### B2 — Clique recebido e descartado
-
-**Caminho de produção:** clicar em três + sucessivos. Assim que o primeiro termina, aparece Desfazer. Se o usuário clicar nele enquanto o segundo estiver em trânsito, o clique chega a `gravar()` e é descartado silenciosamente.
-
-O mesmo ocorre com um + de posto durante a espera pela habilitação de uma conta.
-
-- Exposição do Desfazer em `app/templates/core/partials/_supervisores_script.html:148`.
-- Aviso intermediário da fila em `app/templates/core/partials/_supervisores_script.html:372`.
-- Descarte em `app/templates/core/partials/_supervisores_script.html:163` e `:332`.
-- Habilitação mantém `gravando` durante a operação em `app/templates/core/partials/_supervisores_script.html:384`.
-
-**Conserto:** enfileirar os atos compatíveis e desabilitar explicitamente os incompatíveis enquanto estiverem indisponíveis. Provar que nenhum controle oferecido perde seu clique.
-
-### B3 — Página aberta durante o pouso [nao verificado]
-
-**Caminho de produção:** alguém mantém a página antiga aberta, ocorre a publicação e essa página pede uma releitura ou abre a gaveta do supervisor.
-
-O JavaScript antigo espera os moldes, controles e listas retirados pelo F3. O HTML novo já não os fornece. A página antiga pode ficar inutilizável após receber a releitura. O caminho está demonstrado pelas remoções do x_2 e pela substituição integral do conteúdo em `app/templates/core/partials/_supervisores_script.html:271`.
-
-Há também a combinação inversa durante a subida. Com template novo e view antiga, `pode_editar` não existe e os controles de edição desaparecem. `app/templates/core/partials/_supervisores_quadros.html:25`, `:31`, `:55`.
-
-**Conserto:** compatibilizar a passagem entre as duas versões e provar página antiga aberta, releitura posterior e template novo servido pelo código anterior, nas duas cascas.
-
-### B4 — Dúvida de segurança no arrasto durante releitura
-
-**Caminho de produção:** começar a arrastar um posto enquanto uma releitura está pendente. A releitura pode substituir o elemento que originou o arrasto. O estado `arrastado` permanece guardado e a limpeza depende do `dragend` chegar à raiz.
-
-Um arrasto posterior pode encontrar esse estado antigo. A entrega do evento pelo navegador quando a origem foi retirada do DOM está **[nao verificado]**.
-
-- Substituição do conteúdo em `app/templates/core/partials/_supervisores_script.html:271`.
-- Estado e aceitação do arrasto em `app/templates/core/partials/_supervisores_script.html:483`.
-- Gravação e limpeza em `app/templates/core/partials/_supervisores_script.html:496` a `:518`.
-
-**Conserto:** invalidar o arrasto ao substituir seu conteúdo e conferir, no `drop`, a identidade do arrasto iniciado pela própria tela. Pela regra do aval, a dúvida sobre mudança involuntária de dono segura o pouso. [nao verificado]
-
-## Os doze itens do aval
-
-| Item | Resultado | Conferência |
-|---|---|---|
-| 1. Supervisores | **DIFERE** | Escolha inicial, nome, conta, carga, barra e seta implementados. A situação de afastamento tem uma lacuna descrita na lista L1. `app/templates/core/partials/_supervisores_linha.html:2`, `app/templates/core/partials/_supervisores_script.html:34` e `:54`. |
-| 2. Postos dele | **DIFERE** | Praça, empresa, pessoas, retirada e contadores presentes. A carga da gaveta pode ficar desatualizada conforme B1. `app/templates/core/partials/_supervisores_moldes_postos.html:2`, `app/templates/core/partials/_supervisores_script.html:39` e `:59`. |
-| 3. Postos | **DIFERE** | Duas pílulas, busca por empresa, filtro, Vincular N, ordenação dos vazios e contagem dos achados implementados. Entrada antiga tem a divergência L2. `app/templates/core/partials/_supervisores_script.html:36` a `:70`. |
-| 4. Arrastar | **DIFERE** | Posto e praça, destinos iluminados e equivalentes por botão. B4 pendente. `app/templates/core/partials/_supervisores_script.html:475` a `:518`. |
-| 5. Gaveta do posto | **CUMPRE** | Usa a gaveta existente e conserva a exigência das duas permissões. `app/core/views_painel_campo.py:130`, `app/templates/core/partials/_supervisores_script.html:444`. |
-| 6. Rapidez | **DIFERE** | A fila atualiza os postos após confirmação e realiza releitura posterior. B2 e L3 pendentes. `app/templates/core/partials/_supervisores_script.html:331` a `:379`. |
-| 7. Confirmar e desfazer | **DIFERE** | Confirmação acima de 20, nome, quantidade e aviso presentes. Desfazer pode perder clique conforme B2. `app/templates/core/partials/_supervisores_script.html:337`, `:372` e `:447`. |
-| 8. Habilitar e + | **DIFERE** | Superusuário, ato atômico, revisão, trilha, confirmação e nova pergunta implementados. Divergências de apresentação em L1 e L4. `app/core/views_supervisao_campo.py:204` e `:223`, `app/colaboradores/services/contas_setores.py:434`. |
-| 9. Quem só vê | **CUMPRE** | Controles condicionados às permissões e servidor com recusa própria. `app/templates/core/partials/_supervisores_moldes_postos.html:2`, `app/core/views_supervisao_campo.py:194` e `:224`. |
-| 10. Gaveta do supervisor | **DIFERE** | Mantém identificação, conta, números, última atividade, Dia a dia, PDF e Passar. B1 pendente. `app/templates/core/partials/_supervisor_gaveta.html:1` a `:26`. |
-| 11. Barra | **CUMPRE** | Supervisores, Sem acesso, Postos sem supervisor, Histórico e Contas. Contas restrito ao superusuário. `app/core/views_painel_campo.py:49` a `:65`. |
-| 12. Cara da casa | **CUMPRE** na estrutura | Classes da casa, três colunas e quebra abaixo de 900 px. A apresentação real nas três larguras consta dos testes fornecidos. `app/templates/core/partials/_supervisores_quadros.html:8` a `:22`, `app/core/tests/test_smoke_supervisao_campo.py:471`. |
-
-## Conferências adicionais
-
-**1. Dono de posto — CUMPRE a porta.** Continua passando pelo escritor `_executar_supervisao`, com trava dos postos, conferência do dono visto, elegibilidade do destinatário e trilha. Pedidos concorrentes cujo dono mudou são recusados. Desfazer confere também o último ato. A dúvida de arrasto está em B4. `app/colaboradores/services/estrutura.py:245` a `:264`, `:289` a `:339`.
-
-**2. Três + seguidos — CUMPRE a sequência ordinária.** Os três pedidos distintos entram na fila em ordem. Se o segundo for recusado, o terceiro independente continua. Na falha de rede, o resultado daquele pedido é declarado desconhecido e pedidos envolvendo o mesmo posto são cancelados até nova leitura. Uma leitura anterior é descartada por número de série ou fila ocupada. `app/templates/core/partials/_supervisores_script.html:247`, `:331` a `:379`. O teste cobre três cliques programáticos e uma leitura atrasada em `app/core/tests/test_smoke_supervisao_campo.py:1445`.
-
-**3. Números — CUMPRE a repartição.** Os três conjuntos são disjuntos e cobrem o universo filtrado. A barra utiliza o universo integral.
-
-- Pelo dado fornecido, 216 postos ativos menos cinco com dono resultam em 211 sem supervisor. A distribuição atual por supervisor está **[nao verificado]**.
-- Inativos ficam fora. `app/core/views_supervisao_campo.py:25`.
-- Praça é FK obrigatória no modelo. A existência de anomalia na base de produção está **[nao verificado]**. `app/colaboradores/models.py:232`.
-- Dono desligado é excluído da leitura de donos. O posto aparece sem supervisor quando não houver outro vínculo válido. `app/colaboradores/services/estrutura.py:234`.
-- Busca e praça filtram os conjuntos do meio e da direita. `app/templates/core/partials/_supervisores_script.html:36` a `:57`.
-
-**4. Conta — CUMPRE o escritor e a atomicidade.** A revisão é conferida sob trava. O código previsto não consome número. Criação, vínculo, trilha e avanço de revisão participam da transação. A recusa final desfaz o ato inteiro. `app/colaboradores/services/contas_setores.py:137`, `:214` a `:235`, `:406` a `:452`.
-
-- Conta bloqueada é reativada com o mesmo código.
-- Férias, afastamento e desligamento são recusados na habilitação.
-- Conta interna e conta de campo podem coexistir por espécie.
-- Dois pedidos com a mesma revisão resultam em uma criação e uma recusa.
-- Código ocupado durante a confirmação provoca nova pergunta.
-
-`app/colaboradores/models.py:690` a `:695`, `app/colaboradores/services/contas_setores.py:434` a `:452`, `app/templates/core/partials/_supervisores_script.html:388` a `:398`.
-
-**5. Quem só vê — CUMPRE.** Atribuir, tirar, desfazer e passar compartilham a exigência de `editar_gestao_de_campo`. Habilitar possui exigência adicional de superusuário ativo. `app/core/views_supervisao_campo.py:185` a `:201`, `:223` a `:225`, `app/colaboradores/mixins.py:348`.
-
-**6. Passar e Dia a dia — CUMPRE a porta.** Passar usa todos os postos da fotografia integral e conserva a confirmação de hoje. Se o supervisor ganhou outro posto, a transação é recusada inteira. `app/templates/core/partials/_supervisores_script.html:404`, `app/core/views_supervisao_campo.py:166` a `:182`.
-
-O caso F2 consta do BACKLOG. O novo teste retém a resposta do Dia a dia, transfere os dois postos e exige duas linhas adicionais. A leitura antiga é invalidada. `app/docs/BACKLOG.md:3086`, `app/core/tests/test_smoke_supervisao_campo.py:615` a `:656`, `app/templates/core/partials/_supervisores_script.html:559` a `:579`.
-
-**7. Gaveta do posto — CUMPRE.** No diff fornecido, as alterações são da volta retirada. O cadastro continua chamando a mesma função com dois argumentos. `app/templates/colaboradores/partials/_gaveta_posto_script.html:26`, `app/templates/colaboradores/partials/_postos_tabela.html:14`, `app/core/tests/test_smoke_gaveta_do_posto.py:256`.
-
-**8. Endereços — DIFERE conforme L2.** Preserva `aba`, `posto`, `q`, `praca`, `estado`, `dia`, `parcial`, `app`, além da navegação histórica com `dia_lista` e `q_lista`. Configurações e o atalho do situacional continuam apontando para Gestão de campo. `app/core/views_painel_campo.py:98` a `:131`, `:182` a `:193`, `app/core/views_supervisao_campo.py:89`, `app/templates/core/config/hub.html:16`, `app/colaboradores/views.py:2881`.
-
-**9. Consultas — CUMPRE pela leitura estática.** Postos, donos, equipes, ligações e afastamentos são carregados em lote. A releitura posterior usa essa mesma página. Existem testes de quantidade constante. `app/core/views_supervisao_campo.py:23` a `:85`, `app/colaboradores/services/gaveta_posto.py:28`, `app/core/tests/test_supervisao_campo.py:412` e `:804`.
-
-**10. Subida — FALTA.** B3.
-
-**11. Testes — DIFERE.** As trocas dos seletores antigos e a retirada de testes exclusivos das funções removidas são justificadas. A cobertura de regras ainda vigentes perdeu força em pontos indicados na lista L7. [nao verificado]
-
-**12. L-111 e teto — DIFERE na limpeza residual.** A volta da gaveta foi retirada e a lápide 84 atualizada. `app/docs/LAPIDES.md:1071` a `:1076`.
-
-Minha contagem manual das linhas adicionadas nos anexos foi de **400 linhas de produto**, incluindo seis de documentação, e **469 de teste**. Ambas abaixo dos tetos de 450 e 500. A conferência exata por Git está **[nao verificado]**, pois a cópia fornecida não contém o repositório `.git`. [nao verificado]
-
-## Lista da obra — sete itens
-
-1. **L1 — Afastamento na linha.** Com afastamento reconhecido pelo juiz, situação cadastral ativa e conta de campo ativa, `carga.situacao` pode indicar Afastado enquanto `carga.motivo` está vazio. O template omite a situação. Exibi-la independentemente, preservando a regra vigente de recebimento. `app/core/views_supervisao_campo.py:75` a `:80`, `app/colaboradores/services/estrutura.py:437`, `app/templates/core/partials/_supervisores_linha.html:5`.
-2. **L2 — Lado inicial antigo.** O endereço `estado=com` pode terminar em Sem supervisor pela troca automática, inclusive sem busca. `app/templates/core/partials/_supervisores_script.html:8` e `:41`.
-3. **L3 — Passar e Desfazer aguardam leitura completa.** Ambos ainda passam por `gravar()`, que espera `reler()` antes de concluir a atualização. `app/templates/core/partials/_supervisores_script.html:162` a `:202`.
-4. **L4 — Habilitar na busca.** O botão de resultado de uma pessoa bloqueada mostra nome e código, sem o rótulo Habilitar solicitado. `app/templates/core/partials/_supervisores_script.html:463` a `:468`.
-5. **L5 — Resíduos de apresentação.** Seletores da antiga lista de postos da gaveta e atributos escritos sem consumidor identificado permanecem. `app/templates/core/partials/_supervisores_quadros.html:16` a `:17`, `app/templates/core/partials/_supervisores_script.html:50` e `:103`.
-6. **L6 — Registro da obra.** A linha própria F3 solicitada pelo aval não foi localizada no BACKLOG da cópia. `app/docs/BACKLOG.md:3085` a `:3087`.
-7. **L7 — Cobertura de testes.** O caso completo e os três + usam cliques programáticos. O caso com mouse e teclado reais agora verifica principalmente a abertura e o fechamento da gaveta. Também falta recolocar a prova de transferência com múltiplos donos e Desfazer na página nova, retirada junto com os testes da gaveta antiga. `app/core/tests/test_smoke_supervisao_campo.py:180`, `:728` e `:1445`.
-
-## Proibido e Pronto
-
-O diff de produto fornecido conserva o escritor de postos e a elegibilidade vigente, restringe a gravação nova à habilitação de contas e não apresenta migration nem alteração no aplicativo, ponto, folha ou escala. `app/core/views_supervisao_campo.py:148` a `:201`, `app/colaboradores/services/contas_setores.py:434`.
-
-**PRONTO — FALTA.** Além dos quatro bloqueios, a medida clique–mudança com os postos reais, a suíte inteira, a identidade dos donos antes e depois do pouso e o AVISO AO RONALD estão **[nao verificado]**. O anexo x_4 relata a aprovação dos grupos de testes e a detecção dos defeitos plantados, incluindo q01 e v12 após as complementações. [nao verificado]
-
-A verificação foi somente de leitura. Nenhum teste foi executado, nenhum arquivo foi alterado e nenhum ambiente de produção foi consultado. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 04:19 · sessao 941fa0b46495 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | proximo: RED-CERTO na sessão | onde: app/chamados/tests/test_central_rapida.py:156
-
-B1 a B8 implementados na cópia. Órfãos retirados e `atribuido_a` incluído na consulta da lista detalhada (`app/chamados/services/painel.py:102`).
-
-**Teto conferido** por `git diff --numstat e5ee05243`:
-
-| Grupo | Entradas | Saídas | Teto | Saldo |
-|---|---:|---:|---:|---:|
-| Produto | 348 | 441 | 350 | 2 |
-| Testes | 450 | 34 | 450 | 0 | [nao verificado]
-
-`git diff --check` sem ocorrências. HEAD continua em `f10e3098a1e0ceaabe2c725cc0a55a3a7bad9ebc`.
-
-### Defeitos a plantar
-
-| Decisão | Arquivo e troca literal do mutante | Teste que deve cair | [nao verificado]
-|---|---|---|
-| B1 | `app/chamados/services/painel.py:240` — trocar `if v not in FORA_DA_LISTA_PADRAO` por `if v and v not in FORA_DA_LISTA_PADRAO`. | `test_central_rapida.py:156` |
-| B2 | `app/chamados/services/nota.py:94` — trocar `origem_mensagem_dp=origem_mensagem_dp` por `origem_mensagem_dp=origem_mensagem_dp if autor_tipo == 'dp_rh' else None`. | `test_central_rapida.py:176` e `test_origem_mensagem_dp.py:71` |
-| B3 | `app/templates/chamados/painel_gestao.html:368` — recolocar `&& JSON.parse(evt.detail.xhr.getResponseHeader('HX-Trigger') \|\| '{}').showToast?.tipo !== 'erro'` na condição. | `test_smoke_central_limpa.py:135` |
-| B4 | `app/core/management/commands/lavrar_badge_navbar.py:94` — trocar `'lavrado_em': lido_em` por `'lavrado_em': timezone.now()`. | `test_central_rapida.py:120` |
-| B5 | `app/chamados/views_arquivar.py:202` — restaurar a condição anterior `bool(ch.silenciado_ate and ch.silenciado_ate > agora or ch.via_encerramento == VIA_COMPETENCIA_TRANCADA)` e retirar o bloco `elif not ch.silenciado_ate:` da linha 91. | `test_smoke_central_limpa.py:37` e `:154` |
-| B6 | `app/templates/chamados/partials/_lista_chamados.html:44` — retirar `; filtrarPorColab({{ c.colaborador.pk }},'{{ c.colaborador.nome\|escapejs }}')`. | `test_smoke_central_limpa.py:109` |
-| B7 | `app/templates/chamados/partials/_busca_arquivados.html:88` — trocar `if (typeof atualizarListaCentral === 'function') atualizarListaCentral();` por `atualizarListaCentral();`. | `test_smoke_central_limpa.py:37` |
-| B8 | `app/chamados/services/painel.py:118` — retirar `f_q = (f_q or '').strip()`. | `test_central_rapida.py:80` e `:156` |
-
-### Ressalvas
-
-- B2 declara `pessoa` nas duas portas de resposta, conforme o limite autorizado (`app/api/views.py:994` e `app/chamados/views.py:1268`). A resposta livre legada conserva a origem vazia (`app/chamados/services/acoes_chamado.py:355`).
-- B7 inclui a ativação do script pelo primeiro gesto da gaveta, pois o carregador existente insere o parcial por `innerHTML` (`app/templates/core/_drawer_generico.html:34`, `app/templates/chamados/partials/_busca_arquivados.html:4`).
-- Execução dos testes, motivo efetivo dos REDs, mutantes, tempos e fotos da prova B9: **[nao verificado]**. Cabe à sessão e ao verificador certificar. [nao verificado]
-
-LEI-AKITA: origem=app/chamados/services/painel.py:233, testemunha=partição por verbo e followup gravado, RED=app/chamados/tests/test_central_rapida.py:156, quem-mais-le=app/chamados/views_cobrar.py:174 e app/core/management/commands/lavrar_badge_navbar.py:40, juizes novos=0, padrao=Single Source of Truth.
-
-PERGUNTAS DE LEI: 0
-
-_8670 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8675 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
