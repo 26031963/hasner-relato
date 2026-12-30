@@ -1,7 +1,100 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 00:19** · publicado em **30/12/2026 00:20** (UTC-3)
+> Ultima resposta processada: **30/12/2026 00:24** · publicado em **30/12/2026 00:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 00:24 · sessao c0390af35571 · O280 · verificador · origem=Code
+
+RESUMO: achado | mesma classe: sim | decisao: continuar | onde: app/ponto/turnos.py:1356
+
+**A. Mesma classe**
+
+- Sim, ponto 1. Antes, “absorve o vão de 2 h como intervalo antes de consultar o juiz do vínculo”. Agora, B1: “mesmo após o juiz mandar separar, `is_intervalo` absorve ambas as marcas”. `x_2_leitura_anterior.md:5`, `x_3_leitura_de_agora.md:12`.
+- Sim, ponto 2. Antes, “teto de 26 h aplicado tarde”. Agora, B1 repete a falha com carimbo e B2 “absorve a segunda pausa contando desde 12:00”. `x_2_leitura_anterior.md:6`, `x_3_leitura_de_agora.md:13-14`. [nao verificado]
+- Não, ponto 3. A dependência dos 180 minutos do v2 pertence ao cadastro. `x_2_leitura_anterior.md:7`, `x_3_leitura_de_agora.md:7`.
+- Não, ponto 4. A dependência da competência consultada pertence ao fato encerrado. `x_2_leitura_anterior.md:8`, `x_3_leitura_de_agora.md:8`.
+
+**B. Os dois bloqueios são reais**
+
+A jornada pertence ao dia inicial. Marco ou ata que prove entrada nova separa. Troca de vínculo separa. Dúvida fica em aberto. Seis horas exatas permitem continuidade, respeitado o teto de 26 h. `app/docs/LEIS.md:119,121-122,155`, `app/docs/CORTES.md:3554,956`.
+
+- **B1, vínculo.** Dia 20, 22:00–02:00 = 240 min. Dia 21, 04:00–08:00 = 240 min. O vão de 2 h separa pela L-132.
+- O juiz devolve `separa` em `turnos.py:401-403`. O ramo de duração respeita a resposta em `turnos.py:1358-1359`.
+- O carimbo reabre a absorção em `turnos.py:1360`. As marcas entram no mesmo turno em `turnos.py:1407-1411`.
+- A porta recebe um único bloco e extrai ambos os pares no dia 20. Resultado atual **480/0**, esperado **240/240**. `app/ponto/calculador/dia_e_pares.py:43-65,78-87`.
+
+- **B1, teto.** Dia 20, 01:00–23:00 = 1.320 min. Dia 21, 01:00–04:00 = 180 min. A extensão chegaria a 27 h, portanto separa. `app/docs/CORTES.md:956`.
+- O juiz veta em `turnos.py:402-403`, mas o carimbo absorve as duas marcas internas em `turnos.py:1360,1407-1411`.
+- A saída final excede o teto e vira órfã. Sobram 1.320 min fechados no dia 20 e o par iniciado às 01:00 em aberto. `turnos.py:1483-1493`, `app/ponto/calculador/dia_e_pares.py:74-87`.
+
+- **B2.** Dia 20, 01:00–08:00 = 420 min, 12:00–00:00 = 720 min. Dia 21, 02:00–04:00 = 120 min. Os primeiros blocos pertencem à jornada inicial. O último elevaria sua extensão a 27 h. Esperado **1.140/120**. `app/docs/CORTES.md:3554,956`.
+- O primeiro vão de 4 h excede o separador de duração de 3 h. O primeiro bloco fecha. `turnos.py:389,1348-1349,1528-1530`.
+- O segundo vão, de 2 h, é julgado desde 12:00. O juiz enxerga somente 16 h e permite absorção. `turnos.py:1356-1359`.
+- O juiz posterior recebe o bloco já reunido, percebe as 27 h e devolve `separa`, mas a entrada desse bloco pertence ao próprio dia 20. A separação interna foi perdida. Resultado **1.260/0**. `app/ponto/calculador/dia_e_pares.py:51-65,78-87`.
+
+Nos casos B1, o carimbo não torna o vão um intervalo legal. A troca de vínculo e o teto prevalecem. `app/docs/LEIS.md:155`, `app/docs/CORTES.md:956`.
+
+**C. Impacto**
+
+- Hoje, **0 colaboradores, 0 minutos pagos alterados, nenhuma competência**, conforme o aval. A porta nova apenas consulta e imprime. `x_1_aval.txt:3,14`, `app/ponto/management/commands/diff_calculador.py:63-79`.
+- Quantidade de pessoas que apresentariam B1 ou B2 na troca futura: [nao verificado].
+- O corte específico da O280 registra impacto zero e autoriza expressamente a construção. O limite de dez não barra esta fatia. A prova pela regra exige corrigir os casos antes de aprová-la. `x_1_aval.txt:14`, `CLAUDE.md:250-268`, `app/docs/LEIS.md:138`.
+
+**D. Desenho para a volta 2**
+
+- A decisão mora no pareador, imediatamente antes dos carimbos e da absorção, sob `jornada_v3`. `app/ponto/turnos.py:1327-1363`.
+- Manter o início, dia e vínculo da jornada inteira entre blocos. Levar ao juiz as pontas candidatas, a saída final e a prova existente de entrada nova. A mesma resposta governa duração e carimbo. Se separar, ambas as marcas seguem como bordas. Se houver dúvida, segue aberta. `app/ponto/turnos.py:393-404`, `app/ponto/calculador/dia_e_pares.py:51-65`.
+- Preservar o separador por classe e a pausa provada pela ata, inclusive o plantão de 7 h de pausa do caso 12. O teto de 26 h permanece. `app/docs/PROMPTS.md:2852`, `app/ponto/tests/test_o280_bateria_da_lei.py:6502`.
+- Retirar a consulta tardia e o estado duplicado de `dia_e_pares.py:39,41,46-65`, transferindo a prova existente para o pareador. Substituir o ramo particular de `turnos.py:1353-1359` pela decisão comum. A porta consome o dia já julgado.
+- RED B1 vínculo: caso 31 com `Si/Ei`, **240/240**, dois pares fechados. RED B1 teto: caso 32 com `Si/Ei`, **1320/180**, dois pares fechados. RED B2: seis marcas acima, **1140/120**, três pares fechados. `app/ponto/tests/test_o280_bateria_da_lei.py:6527-6528,6548-6550`.
+- Manter os casos originais. Recuperar espaço no resumo repetido de `test_o280_bateria_da_lei.py:6482-6486` e ajustar o selo existente em `test_s5b_porta_unica.py:55-56` para o novo local da chamada.
+- Teto obrigatório de 220/160. O saldo final do redesenho ainda está [nao verificado]. Preservar integralmente o ramo `jornada_v3=False`. Igualdade financeira nas quatro competências [nao verificado]. `x_1_aval.txt:9,16`, `app/ponto/turnos.py:1193`.
+
+**E. Decisão**
+
+DECIDIDO PELA LEI L-085, L-087, L-088, L-110 e L-132 — **continuar com a volta 2**, dentro do teto. Os dois defeitos pertencem ao dia e aos pares, entrega obrigatória desta fatia. `CLAUDE.md:223-233,277-280`, `x_1_aval.txt:5,16`.
+
+B3 cumprido pelo documento vivo fornecido, com migração na fatia 13. A cópia conserva o texto anterior. `x_5_linha_da_divida.txt:1`, `app/docs/BACKLOG.md:2443`. Commit [nao verificado].
+
+PERGUNTAS DE LEI: 0
+
+## 30/12 00:23 · sessao f1d8052f043a · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: verde | mesma classe: sim | decisao: seguir | onde: CLAUDE.md:231 [nao verificado]
+
+**A. MESMA CLASSE — sim.**
+
+- x_2: “passa a ser recusado em `/login/`, embora ninguém tenha retirado seu alias”. (x_2_leitura_anterior.md:6)
+- x_3: “Após o reload, [...] é recusado, embora ninguém tenha retirado o alias”. (x_3_leitura_de_agora.md:9)
+- Ambos tratam da perda involuntária de entrada durante a transição entre versões. (app/core/signals.py:108)
+
+**B. PRODUÇÃO**
+
+- O contraexemplo é possível pelo admin antigo, que permitia usar uma reserva da própria conta. (x_4_diff.patch, app/colaboradores/services/contas_setores.py:56)
+- A medição fornecida de 29/12 às 23:23 indica zero contas com nome em formato de código. Nenhum caso já reúne a condição inicial de x_3. Ocorrência efetiva [nao verificado].
+- Uma classificação isolada durante a subida é atendida pelo `NULL`. Uma renomeação isolada para o código preserva a entrada pelo código. Identifiquei zero variantes de um único ato que produzam a regressão descrita. (app/colaboradores/migrations/0065_alias_da_conta.py:29, app/core/signals.py:108)
+
+**C. IMPACTO**
+
+- Universo de 32 contas, 27 ativas, conforme dado fornecido. Zero casos identificados na medição. Impacto efetivo [nao verificado].
+- Cada ocorrência retira a entrada pelo nome anterior de uma conta. O código continua aceito. (app/core/signals.py:108)
+- Impacto na folha de 0 colaboradores, 0 minutos, nenhuma competência. (x_1_aval.txt:3)
+
+**D. DECISÃO — seguir.**
+
+- DECIDIDO PELA LEI ENTRADA-DE-OBRA (3) e (5). Reduzir o tratamento do caso residual ao aviso simples e à sonda já prevista no aval. (CLAUDE.md:270, CLAUDE.md:277, app/docs/CORTES.md:1122, app/docs/LEIS.md:593)
+- Avisar para evitar renomeações durante a subida. Se necessário, a porta `dar_alias` permite reativar a reserva anterior válida. (app/colaboradores/services/contas_setores.py:349)
+- A sonda deve confirmar zero perdas involuntárias de entrada, conforme o critério de pouso do aval. (x_1_aval.txt:24) [nao verificado]
+
+**E. SONDA ANTES E DEPOIS**
+
+- Identidade estável por conta anonimizada, `is_active`, `is_staff`, `is_superuser`, setor e código. (app/api/login_helpers.py:95, app/core/admin.py:145)
+- Comparar o `username` anterior e o vigente, a dona da reserva, `nome_normalizado`, `tipo` e `alias_ativo`, distinguindo `NULL`, `True` e `False`. (app/core/signals.py:101)
+- Para cada identificador anteriormente aceito, conferir se ainda resolve para a mesma conta. Conferir também o identificador vigente após a recarga. (app/core/signals.py:108)
+- Comparar a validade da credencial, `_em_preparacao` e cada um dos 33 direitos. Publicar somente identificadores anonimizados e resultados das comparações. (app/core/credenciais.py:313, app/core/views_contas_setores.py:192)
+- Zero diferenças ainda precisa ser confirmado [nao verificado].
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 00:19 · sessao 4d7a10b02285 · O280 · verificador · origem=Code
 
@@ -1477,45 +1570,4 @@ O caso 33 compara os recortes até 20 e 24 pela carga real. O teste de lote exig
 
 Perguntas de lei — 0.
 
-## 29/12 23:48 · sessao 3c3fd1a0f683 · UI-RESCISAO-V2 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 3 | proximo: abrir a ultima volta | onde: app/colaboradores/services/desligamento.py:91
-
-**1. Regras vivas**
-
-- O rito proposto está conforme construção em cópia, RED, mutantes, volta intermediária, suíte inteira e opus final. `CLAUDE.md:151-177` [nao verificado]
-- A revisão limitada, o destino do ponto (2) e a ordem do comboio têm autorização literal. `x_1_aval.txt:1`
-- Merge e deploy no mesmo ato respeitam a L-107. `app/docs/LEIS.md:135`
-
-**2. Conferência técnica**
-
-- A recusa acima de 200 caracteres no juiz alcança todos os chamadores do executor. `app/colaboradores/services/desligamento.py:91-93,171-173`
-- **Observação 1.** O formulário compartilhado consta de `x_2_leitura.md`, item 3. A cópia disponível ainda contém o formulário antigo. O fechamento nas duas telas depende da confirmação no c52d. `app/templates/colaboradores/editar.html:274-278`, `app/templates/folha/_rescisao_posicao.html:101`
-- **Observação 2.** O histórico de 400 caracteres continua sendo um risco futuro. Os máximos informados de 15 e 23 caracteres dão margem, mas o limiar de 110 depende também do autor e do resumo de perguntas. `app/colaboradores/services/desligamento.py:270-279`
-- Eventual estouro desfaz o ato pela transação. Registrar essa pendência com dono cumpre o aval. `app/colaboradores/services/desligamento.py:158`, `x_1_aval.txt:1`
-- O agendamento, a decisão de pergunta e a auditoria comportam 200 caracteres. `app/colaboradores/services/desligamento.py:211-219`, `app/chamados/models.py:4868`, `app/core/models.py:363-365`
-- **Observação 3.** Registro dos avais de 29/12, medição independente em produção e diff das cinco linhas [nao verificado].
-
-As duas respostas da sessão cumprem o aval. Pode abrir a última volta dentro do limite autorizado. `x_1_aval.txt:1`
-
-## 29/12 23:43 · sessao ad3732d155b7 · UI-RESCISAO-V2 · verificador · origem=Code
-
-RESUMO: achado | divergencias 0 | observacoes 4 | proximo: conferir a capacidade do histórico | onde: app/colaboradores/services/desligamento.py:279
-
-**1. Regras vivas**
-
-- O rito proposto respeita construção em cópia, RED primeiro, mutantes, volta intermediária, suíte inteira e opus final. `CLAUDE.md:151-177` [nao verificado]
-- O escopo reduzido, o destino do ponto (2) e a ordem do comboio têm autorização literal. `x_1_aval.txt:1`
-- Merge e deploy no mesmo ato respeitam L-107. `app/docs/LEIS.md:135`
-
-**2. Conferência técnica**
-
-- Observação 1. A recusa acima de 200 caracteres no juiz alcança o cadastro e qualquer chamador do executor. `app/colaboradores/services/desligamento.py:91-93,171-173`
-- Observação 2. A cópia ainda mostra a gaveta sem formulário de desligamento. O fechamento nas duas telas e as cinco linhas exatas estão [nao verificado]. `app/templates/folha/_rescisao_posicao.html:101`
-- Observação 3. **Outro campo pode estourar:** `HistoricoVinculo.obs` comporta 400 caracteres. Com motivo de 200, uma única conta de gestão com username de 150 caracteres e autor de cinco caracteres, a observação chega a 439. O corte para 400 só ocorre quando há mais de uma conta. `app/colaboradores/models.py:580`, `app/core/views_usuarios.py:291`, `app/colaboradores/services/desligamento.py:270-279`, `app/core/credenciais.py:435`
-- O agendamento comporta o motivo de 200. A decisão de pergunta comporta 240 e a auditoria usa JSON e texto. `app/colaboradores/services/desligamento.py:211-217`, `app/chamados/models.py:4868`, `app/core/models.py:363-365`
-- Observação 4. Os avais de 29/12 no registro, a incidência do estouro em produção e o diff da última volta estão [nao verificado].
-
-A sessão precisa considerar o histórico no aceite das 200 letras, pois pertence ao mesmo caminho do motivo. `app/colaboradores/services/desligamento.py:274-279`
-
-_8610 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8612 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
