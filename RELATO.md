@@ -30678,3 +30678,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:21 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: tirar o círculo de importação da frase dos botões -> Codex construtor (construtor_txt4)
 - 18:21 PUXADA CENTRAL-DE-ACAO-LISTA-F5 -> vaga 1
 - 18:22 colhido AUSENCIA-UMA-VIGENTE r_par4/r.rc (18:21 rc=0) -- código certo verde e os seis defeitos pegos, inclusive os três da tela Meu dia
+- 18:23 colhido ESPERA-O-ATESTADO leitura final curta (laudo_c60_2b.md): APROVADO na árvore da peça em cima da parcial, sem bloqueio; o AVISO com os seis dias segue devido depois do pouso
+- 18:24 colhido AUSENCIA-UMA-VIGENTE leitura final nova (laudo_c60_1b.md): APROVADO com ERRO-BOBO, árvore b26e8c671c; nenhum outro leitor diz Falta; pouso repete o portão das entregas antes e depois e recalcula só a 558
+- 18:24 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_txt4/r.rc (18:23 rc=0) -- círculo de importação desfeito; 20 módulos sobem em qualquer ordem, mypy e ruff verdes, 149 de 150 e 260 de 260; prova relançada em r_txt4

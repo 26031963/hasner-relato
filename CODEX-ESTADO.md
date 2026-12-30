@@ -1,7 +1,41 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 18:19** · publicado em **30/12/2026 18:21** (UTC-3)
+> Ultima resposta processada: **30/12/2026 18:23** · publicado em **30/12/2026 18:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 18:23 · sessao f404d723b2ab · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar a sonda x_1 | onde: app/chamados/services/resolver_caso.py:202
+
+Import deslocado para `_efeito_confirmar`, preservando a constante original e a frase “Tenta declarar o dia como folga.” (`resolver_caso.py:202-211`, `validacao.py:96`).
+
+**Cadeias conferidas**
+
+- `lista_resolver_lavrada.py:23` → `resolver.py:20` → `resolver_caso.py:30`.
+- `resolver_he.py:13-15` → `resolver`, `resolver_caso`, `lista_resolver_lavrada`.
+- `resolver_lavrado.py:15` → `lista_resolver_lavrada` → `resolver` → `resolver_caso`.
+- `views_resolver.py:26` → `lista_resolver_lavrada` e demais serviços.
+- `core/views_gestao_campo.py:21-22` → `resolver`, `resolver_caso`, `resolver_lavrado`.
+
+**Outros imports novos**
+
+- `_DECLARA_FALTA_MAPA` → módulo já importado na base, com mapa definido em `chamados/models.py:4710`.
+- `hora_local` → `core/fmt.py:8` → `django.utils.timezone`.
+- `datetime` e `re` → biblioteca padrão (`resolver_caso.py:9-10`).
+- `resolver` ↔ `resolver_caso` → importação mútua de módulos, com acesso aos atributos somente dentro das funções (`resolver.py:280`, `resolver_caso.py:291`).
+- `_hoje` → `veredito_lavrado.py:88-95` → biblioteca padrão e Django (`tarefa_do_dia.py:69`).
+
+**`git diff --numstat`**
+
+```text
+1	1	app/chamados/services/resolver_caso.py
+```
+
+Saldo de zero linhas de produto e zero de teste. [nao verificado]
+
+**Mutante RED:** devolver o import de `resolver_caso.py:202` ao topo. Reconstitui o círculo registrado em `x_1_erro.txt` por `validacao.py:53`.
+
+Sonda, suíte e mutante em execução: [nao verificado]. [nao verificado]
 
 ## 30/12 18:19 · sessao 436d515c7547 · - · - · origem=Ronald (tmux)
 
@@ -847,12 +881,4 @@ Testes em [test_parcial_nao_e_dia.py](folha/tests/test_parcial_nao_e_dia.py). Mo
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 17:37 · sessao 15c45dddc9c8 · - · - · origem=Ronald (tmux)
-
-Inventário complementar de dependências encaminhado ao agente principal, com referências para rotinas do host, comandos encadeados, sondas, sombra, prova de casca, carimbos, logs, mídia, estáticos e mensageria.
-
-Destaque: `app/logs` contém também dados funcionais da folha e provas de reversão. Sua separação exige preservar os arquivos existentes e os caminhos dos respectivos leitores (`bin/artefatos_de_estado.txt:29`, `app/folha/services/certificacao.py:22`, `app/ferias/management/commands/realinhar_concedidos_ferias.py:151`).
-
-A quantidade total de dependentes individuais permanece [nao verificado]. O número 107 informado no anexo representa rotinas que citam a pasta viva, cuja relação integral não foi fornecida.
-
-_8906 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8907 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
