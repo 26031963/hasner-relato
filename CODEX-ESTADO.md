@@ -1,9 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 08:04** · publicado em **30/12/2026 08:03** (UTC-3)
+> Ultima resposta processada: **30/12/2026 08:07** · publicado em **30/12/2026 08:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
-## 30/12 08:04 · sessao 316a500be93b · - · - · origem=Ronald (tmux)
+## 30/12 08:07 · sessao 5dd8a66103e4 · UNIFORMES · verificador · origem=Code
+
+RESUMO: achado | bloqueia 1 | lista 2 | proximo: devolver para conserto | onde: app/colaboradores/services/uniformes.py:34
+
+**(1) Caso de x_3 — parcialmente fechado.**
+
+- O cenário testado protege contra as duas supervisões e preserva o acesso do DP. `app/colaboradores/tests/test_uniformes.py:229-251`
+- Lista, PDF e Histórico passam por `ler_pedidos`, que usa `recorte`. `app/colaboradores/views_uniformes.py:42-64`, `app/colaboradores/urls.py:8-11`
+- Gaveta, última entrega, pílula, separação, entrega, recusa e pedido repetido respeitam `recorte`. `app/colaboradores/views_uniformes.py:108-113`, `app/colaboradores/services/uniformes.py:57,74-106,134-163`
+
+**(2) BLOQUEIO 1 — alcance integral confundido com cobertura circunstancial.**
+
+- `~Exists(...)` verifica se existe algum posto ativo fora do alcance da conta. Uma supervisão com alcance restrito pode satisfazer essa condição. `app/colaboradores/services/uniformes.py:33-36`, `app/colaboradores/mixins.py:215-234`
+- Sem postos ativos, a expressão é verdadeira para qualquer conta. A supervisão por empresa ainda pode enxergar colaboradores. A supervisão por posto fica sem colaboradores visíveis. `app/colaboradores/mixins.py:252-260`
+- `NOT IN` com nulo pode produzir resultado SQL desconhecido. Aqui a subconsulta seleciona a chave primária de `Posto`, obrigatoriamente não nula. `app/colaboradores/migrations/0001_initial.py:52`
+- A supervisão por empresa possui permissões padrão de leitura e edição. A exceção pode admitir indevidamente uma conta de alcance restrito. `app/colaboradores/mixins.py:395-403`
+- O teste novo cobre somente o cenário com outro posto ativo fora do alcance. `app/colaboradores/tests/test_uniformes.py:229-251`
+
+**(3) Mesma empresa — preservado.** O pedido desativado continua visível quando a pessoa pertence ao recorte de colaboradores. `app/colaboradores/services/uniformes.py:35-37`, `app/colaboradores/tests/test_uniformes.py:192-204`
+
+**(4) Regressões — nenhuma adicional identificada.** Pedidos sem posto e de posto ativo preservam o filtro. `Exists` integra a mesma consulta SQL. O teste compara uma e 500 linhas; medição antes/depois e tempo de execução [nao verificado]. `app/colaboradores/services/uniformes.py:33-37`, `app/colaboradores/tests/test_uniformes.py:253-267`
+
+Prova fornecida: 55 testes da obra e 199 da casa verdes, três defeitos plantados detectados. `x_4_prova.txt:1-5` [nao verificado]
+
+**LISTA (2), mantida**
+
+- Consulta adicional de identificação da conta de campo. `app/colaboradores/services/uniformes.py:22-28`
+- Reversão da migration elimina as novas tabelas e suas trilhas. `app/colaboradores/migrations/0065_uniformes.py:22-54`
+
+PERGUNTAS DE LEI: 0
+
+## 30/12 08:04 · sessao 316a500be93b · O280 · construtor · origem=Code
 
 RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/ponto/tests/test_o280_bateria_da_lei.py:6481
 
@@ -2090,131 +2121,4 @@ Contagem de adições no an
 
 [truncado em 20000 de 23105 caracteres]
 
-## 30/12 07:06 · sessao db04668eff6b · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: verde | bloqueia 0 | lista 3 | proximo: cumprir o portão de prova B2 | onde: app/chamados/views_resolver.py:538
-
-## 1. B1 — CURADO
-
-O dia indicado no endereço passa pela autorização antes de qualquer leitura do dia solicitado.
-
-| Leitura | Conferência |
-|---|---|
-| Dia solicitado | Pertence ao caso selecionado ou exige `ver_cadastro`. `app/chamados/views_resolver.py:537-541` |
-| Previsto e batidas | Usam o dia resultante dessa guarda. `app/chamados/services/resolver.py:369-392` |
-| Horários exibidos | Vêm do relógio e das batidas desse mesmo dia. `app/templates/chamados/partials/_resolver_pessoa.html:139-150` |
-| Escala | Usa o dia resultante da guarda. `app/chamados/views_resolver.py:543,588` |
-| Espelho | Exige a mesma permissão do calendário. `app/chamados/views_resolver.py:561`, `app/colaboradores/views.py:2263` |
-
-**Demais parâmetros examinados:**
-
-- `caso` e `proximo` selecionam casos da própria pessoa no recorte vigente. `app/chamados/views_resolver.py:523-536`
-- `olhar` admite o dia decidido de HE mediante o retrato da própria pessoa, a autorização de leitura de HE e os filtros vigentes. `app/chamados/views.py:895`, `app/chamados/services/resolver_he.py:21-55`, `app/chamados/views_resolver.py:528-535`
-- `pergunta` seleciona uma pergunta pertencente ao chamado aberto. `app/chamados/services/resolver_caso.py:57-78,414-431`
-- Os filtros de datas delimitam os casos disponíveis. `app/chamados/views_resolver.py:121-146`, `app/chamados/services/resolver.py:105-109`
-
-Não encontrei outro caminho equivalente ao B1 nas rotas examinadas. `app/chamados/views_resolver.py:410-414,507-592,598-700`
-
-## 2. O contrário — P-1 conserva os dias necessários
-
-| Situação | Resultado |
-|---|---|
-| Caso com vários dias | Todos os dias produzidos pelo serviço continuam acessíveis pelos respectivos botões. `app/chamados/services/resolver.py:327-334`, `app/templates/chamados/partials/_resolver_pessoa.html:72-76` |
-| HE já decidida | O produtor real fornece inclusive `dias: [dia]`. `app/chamados/services/resolver_he.py:45-55` |
-| Caso sem `dias` | A guarda utiliza o próprio `dia` como alternativa. `app/chamados/views_resolver.py:538` |
-| Caso sem dia | `dia` é `None`, a leitura de batidas é dispensada e o template apresenta a mensagem correspondente. `app/chamados/views_resolver.py:541-543`, `app/templates/chamados/partials/_resolver_pessoa.html:152-153` |
-| Pessoa sem caso | A guarda suporta `caso=None`. `app/chamados/views_resolver.py:536-543` |
-
-Os produtores de casos examinados sempre fornecem a chave `dia` antes de chegar à gaveta. Não identifiquei caminho de produção que provoque erro pela alternativa usada em P-1. `app/chamados/services/resolver.py:85-102,310-335`, `app/chamados/services/resolver_he.py:52-55`
-
-## 3. P-2 — aviso da área
-
-| Situação | Aviso e botões |
-|---|---|
-| Dentro da área, aberto | Conserva os atos e avisos próprios do caso. |
-| Fora da área, ausência autorizada | Conserva aprovação/rejeição e aviso da ausência. |
-| Fora da área, proposta autorizada | Conserva Aplicar/Recusar conforme o tipo da proposta. |
-| Fora da área, somente troca autorizada | Conserva Trocar e retira o aviso indevido da área. |
-| Fora da área, sem exceção autorizada | Apresenta a recusa da área e retira os atos principais. |
-| Encerrado, dentro ou fora da área | Retira atos principais, troca, resolver dia e espera de resposta. |
-
-Fonte da tabela: `app/chamados/services/resolver_caso.py:218-305,467-474`.
-
-**P-2 cumprido.** A ressalva de aviso em encerrados fica na Lista 3 abaixo. `app/chamados/services/resolver_caso.py:470-474`
-
-## 4. Ato por ato — mudanças da peça
-
-| Ato | Oferta e servidor | Veredito |
-|---|---|---|
-| Aprovar ausência | Oferta exige leitura e edição. Servidor exige edição, pela porta compartilhada. `app/chamados/services/resolver_caso.py:218,252-259`, `app/ponto/views.py:2099,2806` | Igual à Central |
-| Rejeitar ausência | Mesmas autoridades da aprovação. `app/chamados/services/resolver_caso.py:261`, `app/ponto/views.py:2911` | Igual |
-| Aplicar proposta | Mesmo gate de `INTENCOES`, com exclusão da grade por dia já recusada pelo servidor. `app/chamados/services/resolver_caso.py:297-300`, `app/chamados/services/proposta_no_fio.py:136-151` | Igual |
-| Recusar proposta | Mesmo gate, assinatura recalculada e motivo obrigatório. `app/chamados/services/resolver_caso.py:301-302`, `app/chamados/services/proposta_no_fio.py:168-175` | Igual |
-| Trocar plantão | Duas permissões e alcance da pessoa, conferidos novamente na porta. `app/chamados/services/resolver_caso.py:303-304`, `app/ponto/views_troca_de_plantao.py:38-49,92-118` | Igual |
-| Telefone | A Central já entrega o contato à conta que abre o fio. `app/chamados/views.py:1013,1074`, `app/colaboradores/services/ficha.py:267-272`, `app/chamados/views_resolver.py:581` | Igual |
-
-`atos_sem_area` preserva apenas os atos próprios de ausência e proposta. Cobrar, validar respostas e demais decisões contextuais continuam sujeitos à área. `app/chamados/services/resolver_caso.py:428,455-472`, `app/chamados/services/fio.py:1008-1018,1108`
-
-## 5. TI e ADMIN
-
-A TI com as permissões semeadas conserva calendário, HE, ausências, escala e ADMIN. As permissões efetivas das contas de produção estão [nao verificado]. `app/colaboradores/mixins.py:411-429`
-
-| Lugar do ADMIN | Conta sem `ver_saude_sistema` |
-|---|---|
-| Botão no calendário | Ausente. `app/colaboradores/views.py:2298` |
-| Rota do fragmento | 404. `app/chamados/views_resolver.py:53-63,77-80` |
-| Pessoa no endereço da lista | 404. `app/chamados/views_resolver.py:412` |
-| Quadro ADMIN na gaveta | 404. `app/chamados/views_resolver.py:514-518` |
-
-Os quatro lugares conservam a autoridade anterior, Central mais `ver_saude_sistema`. `app/colaboradores/mixins.py:368-375`
-
-## 6. L-111 e teto
-
-Nenhuma função perdeu todos os chamadores. A porta geral continua consumida pela Central e Resolver, e a porta ADMIN pelo calendário e carregador específico. `app/chamados/views.py:60,874`, `app/chamados/views_resolver.py:49,54`, `app/colaboradores/views.py:2298`
-
-**Recontagem das linhas acrescentadas em x_5:**
-
-| Arquivo | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| `resolver_caso.py:29` | 16 | |
-| `views_resolver.py:32` | 8 | |
-| `mixins.py:368` | 6 | |
-| `colaboradores/views.py:7` | 2 | |
-| `test_escala_botao_admin.py:46` | | 9 |
-| `test_resolver.py:4` | | 40 |
-| `test_resolver_conversa.py:97` | | 3 |
-| `test_resolver_decide.py:664` | | 95 |
-| `test_resolver_mais_portas.py:357` | | 1 |
-| `test_resolver_validacao_lote.py:148` | | 2 |
-| **Total** | **32/40** | **150/150** |
-
-Sobram oito linhas de produto e zero de teste, pela recontagem do diff fornecido. Comparação independente com a base [nao verificado]. [nao verificado]
-
-## 7. Classe
-
-**Mesma classe de B1 de x_3, curada.** O trecho que antes entregava diretamente o dia solicitado agora o submete à guarda de alcance. `app/chamados/views_resolver.py:537-543`
-
-Nenhum bloqueio de código remanescente identificado nos caminhos examinados.
-
-## LISTA
-
-1. O calendário oferece Ver ausência a quem pode regularizar batidas, mesmo quando o destino exige `ver_ausencias`. `app/templates/colaboradores/partials/_calendario_grade.html:155-156`, `app/ponto/views.py:2217`
-2. O calendário pode oferecer Trocar para pessoa fora do alcance da conta. O servidor confere o alcance antes da troca. `app/templates/colaboradores/partials/_calendario_grade.html:92`, `app/ponto/views_troca_de_plantao.py:48-49`
-3. Em encerrado fora da área, a escolha do aviso ainda considera `atos_sem_area` antes de esses atos serem apagados. Pode ficar sem indicação da restrição de área. Os botões principais são corretamente retirados. Ocorrência concreta [nao verificado]. `app/chamados/services/resolver_caso.py:470-474`
-
-## B2 — portão de prova antes do pouso [nao verificado]
-
-O ensaio da sessão precisa mostrar:
-
-- DP restrito decide ausência, sem acesso à HE e sem decisão de batidas da Supervisão. `app/chamados/tests/test_resolver_decide.py:1071-1128`
-- Supervisão decide suas batidas e recebe recusa nas ausências sem permissão. `app/chamados/tests/test_resolver_decide.py:1103-1125`
-- TI conserva os atos autorizados e os quatro lugares do ADMIN. `app/chamados/tests/test_escala_botao_admin.py:58-67`
-- Conta sem Central recebe 404 nas portas próprias. `app/chamados/tests/test_resolver.py:157-176`
-- A leitura do dia indevido recua ao dia do caso, inclusive nos horários e na escala exibidos. Com `ver_cadastro`, a leitura autorizada continua funcionando. O segundo dia legítimo permanece acessível. `app/chamados/views_resolver.py:537-543`, `app/chamados/tests/test_resolver.py:592-597`
-- Tabela completa ato por ato, quatro contas no navegador real e suíte integral no hash final [nao verificado]. [nao verificado]
-
-O quantitativo de contas fora da TI que satisfazem a regra legada de encerramento e reabertura permanece [nao verificado]. `app/chamados/views_disputa_admin.py:36-38`, `app/chamados/services/acoes_disputa.py:272`
-
-PERGUNTAS DE LEI: 0
-
-_8718 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8719 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
