@@ -20108,6 +20108,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 12:23:43 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ba5556da3e (2193 car., na trilha privada)
+
 **30/12 11:48:26 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:54e9718dfe (2072 car., na trilha privada)
 
 **30/12 11:45:44 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f7bb296c3a (524 car., na trilha privada)
@@ -30328,3 +30330,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 12:16 r_mig1: causa provada, o teste da migration 0064 que volta a um número fixo; com o conserto 50 de 50, sem ele 32 erros. O grupo inteiro do GPS roda de novo por cima
 - 12:16 arquivo por mês: o parcial tem 403 e 504 linhas contra o teto de 400 e 500, e o construtor criou um estado escondido (ContextVar buscada por nome em texto) onde a decisão C-7 pedia função simples -> não aceito; a volta curta troca por `tranca_viva` em fechamento.py, importada no topo do juiz (ciclo medido: nenhum)
 - 12:16 bateria do c56w largou às 12:14
+- 12:20 colhido CENTRAL-DE-ACAO-LISTA-F5 r_arq6p/r.rc (12:19 rc=1): código parcial do arquivo por mês, 204 testes, 21 quedas; o texto delas vai no pedido final ao Codex
+- 12:21 colhido CENTRAL-DE-ACAO-LISTA-F5 r_gps4d/r.rc (12:20 rc=1): GPS na árvore de diagnóstico, 22 de 22 defeitos pegos, navegador 37, cadastro 1.273 e casa 225 verdes; o vermelho são os 44 erros da migration, refeitos na r_mig1 com o conserto
+- 12:22 colhido CENTRAL-DE-ACAO-LISTA-F5 r_arq6d/r.rc (12:22 rc=1): a queda da disputa mista é do teste (hora implausível sem motivo), não do código -> r_arq6e com hora plausível
