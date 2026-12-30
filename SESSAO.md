@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 30/12/2026 16:29:10.** Transcript: `4f726f03-1eaf-4a3c-a9b7-df8fba7b676c.jsonl` (8.8 MB). Acoes na janela: **238**.
+**Medido em 30/12/2026 16:34:36.** Transcript: `4f726f03-1eaf-4a3c-a9b7-df8fba7b676c.jsonl` (8.9 MB). Acoes na janela: **240**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 16:30:19 | Bash | Espera única pelo próximo resultado das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 16:30:18 | Bash |  | `cd /home/ronald/saas-hasner; F=logs/CENTRAL-DE-ACAO-LISTA-F5; echo "== espera"; grep -v "Permission denied" /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bmnu09zxi.output \| cut -c1-300; echo "== juiz"; python3 bin/rc_sem_colher.py; echo rc=$?; echo "== rc desde 16:25"; find logs -mindepth 2 -name 'r.rc' -newermt "$(date +%F) 16:25" -printf '%TH:%TM %p\n' 2>/ ...` |
 | 16:25:19 | Bash |  | `cd /home/ronald/saas-hasner; H=$(pgrep -of "c58t/host/lanca.sh"); echo "pid host $H"; git rev-parse -q --verify MERGE_HEAD && echo "merge aberto" \|\| { printf '%s\n' "colhido CENTRAL-DE-ACAO-LISTA-F5 volta_c58t/r.rc (16:24 rc=0) -- suíte inteira do comboio c58 VERDE, 23.567 testes, árvore 314e64a18; falta a bateria de selos (c58t/host), depois c58t/pouso sobe as três peças sozinho" \| python3 log ...` |
 | 16:25:07 | Bash | Espera única pelo próximo resultado das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 16:25:05 | Bash |  | `cd /home/ronald/saas-hasner; F=logs/CENTRAL-DE-ACAO-LISTA-F5; echo "== espera"; grep -v "Permission denied" /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/b3f2hisbd.output \| cut -c1-300; echo "== juiz"; python3 bin/rc_sem_colher.py; echo rc=$?; echo "== rc desde 16:20"; find logs -mindepth 2 -name 'r.rc' -newermt "$(date +%F) 16:20" -printf '%TH:%TM %p\n' 2>/ ...` |
