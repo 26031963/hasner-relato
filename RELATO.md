@@ -30064,3 +30064,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:41 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: prova do servidor do arquivo por mês (r_arq1, 13 defeitos) -> sessão; leitura depois dela -> Codex
 - 08:43 colhido HAIKU-OPERADOR-FAZ prova_100/h55_100/r.rc (08:41 rc=0): Haiku 5.5 fez 90 de 100, contra 96 do 4.5; quatro erros são dia passado lido como o próximo; aviso com as duas notas no topo; a Reserva 2 segue guardada, para o código final
 - 08:43 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: gaveta do arquivo por mês (parte 2, 140 e 180) -> Codex construtor
+- 08:46 colhido CRON-NAO-CABE-SOMBRA-155-MIN construtor_e1/r.rc (08:42 rc=0): ensaio reduzido construído, 130 de 180 e 120 de 120; 13 de 13 defeitos pegos no host em 6 s; achei que o portão novo recusaria todo pouso por causa de arquivo solto na árvore; vai junto para a leitura (verif_e1)
+- 08:46 colhido PWA-FILA-OFFLINE-400 verif_d4/r.rc (08:43 rc=0): segura 1, a posição que chega durante a espera era apagada; consertado na mesma linha, prova r_d5 rodando e laço de classe no Codex (laco_d4)
+- 08:46 DESPACHO CRON-NAO-CABE-SOMBRA-155-MIN: leitura do diff (verif_e1) -> Codex; conserto dos achados -> Codex construtor; leitura final -> opus
+- 08:46 DESPACHO PWA-FILA-OFFLINE-400: laço de classe (laco_d4) -> Codex; prova r_d5 -> sessão
