@@ -164,11 +164,13 @@ esperam migrar -- a lista so encolhe).
 | o colaborador entra na folha (e por que nao)? | `folha/export.py::classificar_export` |
 | o dia acusa (falta, furo, ok) -- o que a celula julgou? | `escala/servico_jornada.py::classificar_falta` |
 | o dia oferece "Resolver dia" (a decisao do dia esta pendente na celula)? | `colaboradores/services/calendario.py::resolver_dia_oferecido` |
+| o dia oferece o abono do cadastro no Resolver dia? | `colaboradores/services/calendario.py::abono_oferecido_no_dia` |
 | o periodo de ferias esta vencido ou vencendo? | `ferias/models.py::status_de_periodo` |
 | para onde a tela volta (parametro de volta/redirect, inclusive a ponte WebView) -- destino interno ou padrao? | `core/respostas.py::destino_volta` |
 | quais os totais da competencia (horas, HE, noturno, faltas)? | `folha/export.py::eventos_do_fechamento` |
 | quais sao os turnos do colaborador (pares de batida)? | `ponto/turnos.py::turnos_do_colab` |
 | qual competencia a tela mostra? | `ponto/janelas.py::janela_atual` |
+| quantos dias úteis decorreram desde o pedido de uniforme? | `colaboradores/services/uniformes.py::dias_uteis_decorridos` |
 | quantos minutos o dia realizou? | `ponto/turnos.py::realizado_do_dia` |
 | quem esta em turno (turno aberto vivo) agora? | `ponto/turnos.py::turno_aberto_de` |
 
@@ -198,6 +200,6 @@ esperam migrar -- a lista so encolhe).
 | `chamado` | 24 | 0 | 0 |
 | `fechamento` | 10 | 0 | 0 |
 | `feriado/prazo` | 6 | 2 | 11 |
-| `tela` | 12 | 1 | 106 |
+| `tela` | 14 | 1 | 106 |
 | `portas` | 1 | 0 | 122 |
-| **total** | **105** | **5** | **239** |
+| **total** | **107** | **5** | **239** |

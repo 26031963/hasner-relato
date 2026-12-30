@@ -1,4 +1,4 @@
-ESPERANDO: pouso do comboio c57 | pid=3541784 | arquivo=logs/CENTRAL-DE-ACAO-LISTA-F5/c57/pouso/r.rc | quatro peças; a suíte volta_c57f e a bateria c57/host correm antes dele
+ESPERANDO: quarta peça do comboio c57, a tela Uniformes, segunda tentativa | pid=361553 | arquivo=logs/CENTRAL-DE-ACAO-LISTA-F5/c57/pouso_4/r.rc | as outras três estão no ar desde 15:44
 AVISO: CLEAR devido desde 15:15
 AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
 RETIRADA pela sessão (13:24 30/12), a trava da quarta peça, que é a Central abrindo sem contar o lote (a lista da Resolver já estava no ar desde a madrugada; o nome que eu usava estava errado): a peça subiu às 13:12 sem o rearme. Com o merge aberto o disjuntor a leu como mão dupla (não toca folha nem ponto) e a leitura final já estava aprovada. Eu pedi a trava sem precisar.
@@ -20117,6 +20117,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 15:49:46 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3242ec139a (669 car., na trilha privada)
+
+**30/12 15:47:43 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fb2f1d230f (2241 car., na trilha privada)
+
 **30/12 15:44:39 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9d0396d459 (560 car., na trilha privada)
 
 **30/12 15:42:26 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:93e3b88217 (280 car., na trilha privada)
@@ -30501,3 +30505,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 15:44 colhido VINCULAR-NO-PADRAO-3012-1505 r.rc (15:44 rc=0) -- conferência verde, zero divergência; o dossiê da VINCULAR-UI largou atrás dela
 - 15:44 colhido GPS-SO-A-GAVETA-B-3012-1504 r.rc (15:44 rc=0) -- conferência verde; o construtor da gaveta (construtor_gpsg1) largou atrás dela
 - 15:45 colhido PLANO-DE-ESCALAS-FECHA-3012-1515 r.rc (15:44 rc=0) -- conferência verde, zero divergência; o dossiê largou atrás dela
+- 15:48 colhido CENTRAL-DE-ACAO-LISTA-F5 c57/pouso/r.rc (15:45 rc=1) -- três peças no ar (Gestão de Campo 15:42, Central limpa 15:43, arquivo por mês degrau 1 15:44); a quarta, Uniformes, voltou sozinha: a migration 0066 esperou 4 s pela tabela de postos, presa 52 s pelo cron reconstruir_lista_resolver (15:44:02 a 15:44:56); no banco nada ficou (logs/UNIFORMES-PARTE-1/lock_3012/saida.txt)
+- 15:48 UNIFORMES-PARTE-1 de novo em c57/pouso_4: mesma árvore certificada f6167ec3b (commit d4a281c6b), merge só no minuto que termina em 9 e sem cron pesado em curso

@@ -100,7 +100,7 @@ core/tests/test_selo_diagrama_do_codigo.py regenera os dois e compara.
 | chamado | 24/0 | 0 | 0 | 0 | 0 | 3 | 13 |
 | feriado/prazo | 6/2 | 11 | 8 | 2 | 1 | 4 | 1 |
 | fechamento | 10/0 | 0 | 0 | 0 | 0 | 5 | 1 |
-| tela | 13/1 | 105 + sitio novo: nao sei (sem varredor) | 66 | 4 | 35 + sitio novo: nao sei (sem varredor) | 0 | 2 |
+| tela | 14/1 | 105 + sitio novo: nao sei (sem varredor) | 66 | 4 | 35 + sitio novo: nao sei (sem varredor) | 0 | 2 |
 | portas | 1/0 | 122 + sitio novo: nao sei (sem varredor) | 0 | 0 | 122 + sitio novo: nao sei (sem varredor) | 0 | 26 |
 | batida | 5/2 | 0 + sitio novo: nao sei (sem varredor) | 0 | 0 | 0 + sitio novo: nao sei (sem varredor) | 0 | 2 |
 | escala | 4/0 | 0 + sitio novo: nao sei (sem varredor) | 0 | 0 | 0 + sitio novo: nao sei (sem varredor) | 0 | 1 |
@@ -244,12 +244,13 @@ core/tests/test_selo_diagrama_do_codigo.py regenera os dois e compara.
   - o dia oferece "Resolver dia" (a decisao do dia esta pendente na celula)? -> `colaboradores/services/calendario.py::resolver_dia_oferecido` · registro 0
   - o dia oferece o abono do cadastro no Resolver dia? -> `colaboradores/services/calendario.py::abono_oferecido_no_dia` · registro 0
   - para onde a tela volta (parametro de volta/redirect, inclusive a ponte WebView) -- destino interno ou padrao? -> `core/respostas.py::destino_volta` · registro 0
+  - quantos dias úteis decorreram desde o pedido de uniforme? -> `colaboradores/services/uniformes.py::dias_uteis_decorridos` · registro 0
   - [SEM JUIZ] numero de tela sem autoridade declarada (score, faixa de horario, atraso de sincronizacao)? · registro 4 (sem chamar 0, chama e deriva 0, nao sei 4)
 
 ### portas -- fora_de_autoridade('portas') = 122
 - pendentes: sem chamar 0 · chama e deriva 0 · nao sei 122 + sitio novo: nao sei (sem varredor) · [juiz = censo dos proprios sitios (NAO_SE_CHAMA): 122]
 - nao sei, por desenho: o juiz e o CENSO que mede a porta (core/portas_da_tela.py::censo) e a porta nao o chama por desenho; ela sai do registro pelo smoke de clique. A TRILHA vem da metade estatica do censo (logo abaixo); uso 14d e quem pode leem o banco e o log de acesso -- nao sei aqui
-- portas de escrita no codigo: 220 · portas sem trilha (sem registrar_log no fonte da view): 197 -- core/portas_da_tela.py::portas_do_codigo (a metade estatica do censo), urlconf config.urls_ci
+- portas de escrita no codigo: 223 · portas sem trilha (sem registrar_log no fonte da view): 200 -- core/portas_da_tela.py::portas_do_codigo (a metade estatica do censo), urlconf config.urls_ci
 - padroes proibidos: 0 -- sem varredor de sitio novo: nao sei
 - selos: chamados/tests/test_smoke_clique_regularizacao_add_item.py, chamados/tests/test_smoke_clique_regularizacao_criar.py, chamados/tests/test_smoke_clique_regularizacao_del_item.py, core/tests/test_contract_portas.py, core/tests/test_smoke_clique_comunicado_confirmar.py, core/tests/test_smoke_clique_comunicado_criar.py, core/tests/test_smoke_clique_comunicado_encerrar.py, core/tests/test_smoke_clique_console_sininho.py, core/tests/test_smoke_clique_criar_setor_ad.py, core/tests/test_smoke_clique_criar_usuario_ad.py, core/tests/test_smoke_clique_excluir_feriado.py, core/tests/test_smoke_clique_feriado_form.py, core/tests/test_smoke_clique_ficha_setor_acao.py, core/tests/test_smoke_clique_ficha_usuario_acao.py, core/tests/test_smoke_clique_grupo_criar.py, core/tests/test_smoke_clique_grupo_salvar.py, core/tests/test_smoke_clique_ia_perguntar.py, core/tests/test_smoke_clique_quadro_setores_api.py, core/tests/test_smoke_clique_vincular_setor_usuario.py, core/tests/test_smoke_gaveta_do_posto.py, escala/tests/test_smoke_clique_folga_calendario.py, escala/tests/test_smoke_clique_wizard_preview.py, pautas/tests/test_smoke_clique_pauta_cancelar.py, pautas/tests/test_smoke_clique_pauta_escrever.py, pautas/tests/test_smoke_clique_pauta_feita.py, ponto/tests/test_smoke_clique_tipo_ausencia.py
 - perguntas:
