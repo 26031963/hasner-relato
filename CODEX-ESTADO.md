@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 07:40** · publicado em **30/12/2026 07:40** (UTC-3)
+> Ultima resposta processada: **30/12/2026 07:42** · publicado em **30/12/2026 07:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 07:42 · sessao f0aa608cb66c · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 6 | proximo: completar a guarda de reversao e executar o portao | onde: app/chamados/signals.py:158
+
+**1. Conferência do aval**
+
+- Arquivo mensal: contrato reduzido, teto 400/500, censo prévio e ordem compatíveis com as regras vivas. `.claude/skills/fila-e-dossie/SKILL.md:34`
+- Rito de construção e pouso compatível. `.claude/skills/cura-e-selos/SKILL.md:50`, `.claude/skills/raias-e-pouso/SKILL.md:45`
+- Limpeza: prevalecem as quatro partes do aviso x_5, totalizando 405/820, com as condições da retirada preservadas. `app/docs/CORTES.md:2118`
+- Haiku: medir em cópia, mantendo o modelo em produção, respeita a proibição vigente. `app/docs/CORTES.md:2953`
+
+**2. Encerramento dos 166**
+
+- Sem escrita financeira direta. Opera com o cartório calado. A retirada de aprovação pertence à reabertura financeira. `app/chamados/services/competencia_trancada.py:202`, `app/ponto/services/fechamento.py:1835`
+- Fecha disputa pela porta própria, após consultar o juiz. `app/chamados/services/competencia_trancada.py:232`
+- **A divergência da primeira conferência está resolvida pelo portão proposto**, condicionada à sua execução efetiva. O zero de regularizações informado em x_6 elimina a retomada naquele universo. `app/chamados/services/regularizacao_ext.py:222` — produção [nao verificado].
+
+**3. Observações**
+
+1. O comando mede novamente no apply. O portão precisa assegurar os IDs autorizados e o zero de regularizações até a execução do signal. `app/chamados/services/competencia_trancada.py:190`, `app/chamados/signals.py:158`
+2. A lista guardada é insuficiente para reversão exata. Falta **urgencia_original** e, para restauração literal, `atualizado_em`. `app/chamados/models.py:524`, `:264`
+3. Guardar também os demais campos de fechamento da disputa e os carimbos das perguntas alcançadas pelo S144. `app/chamados/models.py:2401`, `app/chamados/services/materializacao.py:2624`
+4. Guardar a situação anterior da Pauta do DP e identificar eventual Pauta criada pelo comando. `app/chamados/services/competencia_trancada.py:247`
+5. Conferir contagens e valores gravados antes e depois, pois contagens iguais podem esconder alterações. `CLAUDE.md:194`
+6. Encontrar o aval de 30/12 registrado na cópia, conferir a lista integral e confirmar o resultado do apply permanecem [nao verificado].
 
 ## 30/12 07:40 · sessao 23804281f8b1 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -2255,99 +2281,4 @@ A prova e o teto desse recorte separado ficam [nao verificado]. O teto da obra i
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 06:41 · sessao c9a74d87e19f · GESTAO-DE-CAMPO-PAGINA-UNICA-F3 · verificador · origem=Code
-
-RESUMO: mesma classe sim | seguram 4 | reduzir | acrescentam 1 de produto e 0 de teste | proximo: redução e ensaio físico | onde: app/templates/core/partials/_supervisores_script.html:382
-
-Referências abreviadas:
-
-- S = `app/templates/core/partials/_supervisores_script.html`.
-- Q = `app/templates/core/partials/_supervisores_quadros.html`.
-- T = `app/core/tests/test_smoke_supervisao_campo.py`.
-- E = `app/colaboradores/services/estrutura.py`.
-
-## 1. Mesma classe?
-
-| Achado | Mesma classe? | Trecho da segunda leitura |
-|---|---|---|
-| D1 | Sim | C3, «apaga a recusa ou o Desfazer de um ato de posto». S:376-382. |
-| D2 | Sim | C2, «Segundo toque oferecido fica perdido». S:164,610-613. |
-| D3 | Não | C2, «O controle indisponível precisa ficar explicitamente indisponível». Agora há perda de foco na saída da indisponibilidade. S:312-318,611-613. |
-| D4 | Sim | C4, «Arrasto real entre navegadores ainda sem prova». S:499-535. |
-
-## 2. D1 — Desfazer errado
-
-- A fila A grava, publica seu ato e solicita releitura. A fila B grava outro posto para o mesmo destinatário, publica seu ato e solicita outra releitura. Ambas podem compartilhar a promessa pendente. S:342-383,238-259.
-- A última releitura falha. O aviso tem texto idêntico nas duas filas. O primeiro tratador republica A e altera o texto, impedindo o segundo tratador de republicar B. O caminho existe. S:380-382.
-- O servidor pode aceitar A, pois confere o último ato **sobre cada posto**. Postos distintos permitem desfazer A depois de B. E:327-339.
-- **Segura.** A pessoa pede Desfazer a última mudança e pode devolver outro posto. S:463, E:327-339.
-- A hipótese de passar `null` fecha a republicação do ato errado em qualquer ordem dos dois tratadores. Um deles poderá retirar o botão, nenhum poderá republicar seu identificador anterior. S:142-151,380-382.
-- O Desfazer publicado antes da falha continua correto enquanto representa o último ato confirmado. Cada fila inicia limpando o aviso e publica o identificador recebido do servidor. S:344-376. [nao verificado]
-- `postos:mudaram` tem a mesma comparação por texto e já passa `null`. S:721-728. `gravar()` também oferece Desfazer quando a releitura falha, mas trabalha sob trava exclusiva e publica seu próprio ato. S:165-210.
-
-## 3. D2 — Disponibilidade enganosa
-
-- Fila andando → abrir gaveta → Passar → `ocupar(true)` → espera por `fimFila`. A gaveta fica inerte e seu botão conserva a aparência ordinária. S:164,607-619.
-- **Segura pelo clique perdido.** A extensão do seletor elimina a diferença visual entre os quadros ocupados e a gaveta ocupada. Q:10.
-- Os dois elementos são separados, portanto suas opacidades não se multiplicam. Um botão já desabilitado dentro da gaveta terá também as cores apagadas da casa. A legibilidade efetiva precisa de inspeção visual. Q:10, `app/static/css/hasner-ponto.css`:554-564. [nao verificado]
-
-## 4. D3 — Foco
-
-- **Fechar durante a espera:** `fecharDrawer()` incrementa a abertura, dispara o evento e tenta devolver o foco. A raiz inerte impede a devolução. Depois da fila, a trava libera e o tratador retorna. S:312-318,611-613,712-718, `app/templates/core/_drawer_generico.html`:87-92.
-- Na base fornecida, Soltar perguntava antes de ocupar a tela. Durante a gravação, o `finally` devolvia o foco após liberar a raiz. A espera anterior à pergunta introduziu a regressão. S:427-430,225-229, anexo x_5.
-- **Botão desaparecido:** o POST modifica o molde, `desenhar()` troca os filhos da lista e `preencher()` procura o controle antigo. Quando ele saiu do quadro, perde-se o foco. S:84-98,361-369.
-- Na base, Dar e Tirar eram controles externos à lista, e a conclusão da gravação focalizava o aviso. O equivalente funcional conservava um destino de foco. S:230-236, anexo x_5. A execução no ar permanece [nao verificado].
-- **Segura por regressão.** O quadro de origem é um destino focalizável existente. Q:40,46.
-- Há ainda duas manifestações da mesma perda de foco que devem entrar na redução. O botão Vincular desaparece quando acaba a lista, e o cancelamento de Passar tenta restaurar o foco antes de retirar o `inert`. S:67-71,427-428, `app/templates/core/_dialogo.html`:149-154. O comportamento efetivo do navegador nesses dois casos está [nao verificado].
-
-## 5. D4 — Prova
-
-- `dragstart` guarda os elementos arrastados e gera um tipo exclusivo. O redesenho remove os elementos da página, mas conserva a variável `arrastado`. S:84-89,369,491-518.
-- Se o navegador continuar entregando `dragover` e `drop` com aquele tipo, ambos serão reconhecidos. O destino usa os donos vistos no começo do gesto, e a porta recusa fotografia vencida. S:499-533,332-336, E:316-319.
-- O `dragend` é ouvido na raiz. Se for entregue somente à origem já desconectada, poderá deixar de alcançar esse tratador. Um arrasto posterior recebe outro tipo, evitando aproveitar o estado residual. S:516,535. O comportamento especificado e implementado pelo Chrome está [nao verificado].
-- **Segura pela prova pendente do gesto aprovado.** O teste existente fabrica `DragEvent` e `DataTransfer`. T:108-119,161-166. [nao verificado]
-- Ensaio fora da suíte, em ambiente de teste: prender a resposta do primeiro +, iniciar com o mouse o arrasto de outro posto, liberar a resposta mantendo o botão pressionado, conferir que a origem saiu do DOM, mover até o destino e soltar. Conferir destaque, exatamente um POST do segundo posto, destinatário correto e números finais. Repetir cancelando o gesto. T:50-64,667,1464-1468. [nao verificado]
-- **Se verde, D4 fecha com zero linhas de produto.** A execução permanece [nao verificado]. [nao verificado]
-
-## 6. Lista da leitura
-
-| Item | Decisão |
-|---|---|
-| 3. Trava permanente | Lista. Caminho ordinário que a produza [nao verificado]. S:167-229. |
-| 4. Espera prematura do teste | Lista de prova. Número errado persistente [nao verificado]. T:54,98. | [nao verificado]
-| 5. Combinação de versões | Lista, conforme a decisão anterior. Execução efetiva [nao verificado]. S:250. |
-| 6. BACKLOG F3 | Falta registro localizado. `app/docs/BACKLOG.md`:3085-3086. |
-| 7. Marcador da equipe | Lista. L-111, sem regressão demonstrada. `_supervisores_moldes_postos.html`:5. |
-| 8. Busca de pessoas apagada | Lista. A releitura pode apagar a busca em andamento. S:271-279,469-486. |
-| 9. Contagem independente | [nao verificado]. O total de 500 vem do dado fornecido. |
-| Recusa substituída ao confirmar Passar | Lista. O ato seguinte confirmado assume o aviso. S:172,376,428-430. |
-
-## 7. DECISÃO — REDUZIR
-
-| Arquivo e linha | Antes | Depois | Produto |
-|---|---|---|---:|
-| S:382 | `ato, !!recusas.length);` | `null, !!recusas.length);` | 0 |
-| Q:10 | `#painel-campo-quadros[inert] #quadros-supervisores { opacity:.5; }` | `#painel-campo-quadros[inert] #quadros-supervisores, [data-supervisor-gaveta][inert] { opacity:.5; }` | 0 |
-| S:611 | `try { if (fila.length) await fimFila; } finally { ocupar(false); }` | `try { if (fila.length) await fimFila; } finally { ocupar(false); if (!drawerVisivel() && numeroAberturaDrawer === contexto.abertura + 1) devolverFoco(contexto.origem); }` | 0 |
-| S:97 | `if (volta) volta.focus({preventScroll: true});` | `if (foco) { volta?.focus({preventScroll: true}); if (document.activeElement !== volta) lugar.closest('[data-quadro]').focus({preventScroll: true}); }` | 1 |
-| S:68 | `lote.hidden = !buscando \|\| !visiveis.length;` | `if (document.activeElement === lote && (!buscando \|\| !visiveis.length)) um('[data-quadro="postos"]').focus({preventScroll: true}); lote.hidden = !buscando \|\| !visiveis.length;` | 0 |
-| S:428 | `finally { ocupar(false); }` | `finally { ocupar(false); if (emCena(contexto)) linha.querySelector('[data-excluir]').focus({preventScroll: true}); }` | 0 |
-
-A linha 97 conta uma porque era linha de contexto na base x_5. As demais já pertencem à fatia. Total de produto proposto: **450**.
-
-**Testes, sem aumentar o arquivo:** [nao verificado]
-
-- T:303-304, trocar o clique em Desfazer e sua espera pela conferência de botão escondido e identificador vazio, seguida de `await relerDaGaveta();`. T:1433, desfazer diretamente no preparo do cenário com `estrutura.desfazer_supervisao(ato, ator=self.admin)`. T:1449, primeiro `True` passa a `False`.
-- T:1466, acrescentar à condição de gaveta inerte a conferência de `Number(getComputedStyle(local).opacity) < 1`.
-- T:298-300, focalizar o + antes do clique e conferir o foco no quadro de origem após seu desaparecimento. T:1018-1036, adaptar o cenário de Escape para fechar durante a espera anterior a Passar.
-- Provar também as duas filas separadas com avisos idênticos. T:380-382 do roteiro correspondente [nao verificado].
-
-O saldo proposto é zero linhas adicionais no arquivo de teste. A contagem dessas substituições contra a base integral dos testes continua [nao verificado]. [nao verificado]
-
-**Pouso:** a redução fecha os caminhos de D1 a D3 identificados acima por leitura. D4 permanece como portão de prova, juntamente com a confirmação do foco e da legibilidade no navegador. Nenhum outro caminho impeditivo foi demonstrado nesta leitura. [nao verificado] [nao verificado]
-
-A decisão cabe no LACO e na ENTRADA-DE-OBRA, item 5. `CLAUDE.md`:231-235,277-281.
-
-PERGUNTAS DE LEI: 0
-
-_8711 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8712 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
