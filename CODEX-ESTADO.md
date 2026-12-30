@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 06:36** · publicado em **30/12/2026 06:36** (UTC-3)
+> Ultima resposta processada: **30/12/2026 06:38** · publicado em **30/12/2026 06:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 06:38 · sessao f8a35a70cb15 · HAIKU-OPERADOR-FAZ · leitura · origem=Code
+
+RESUMO: verde | proximo: comparar os dois gabaritos | onde: x_1_elenco.json:1 [nao verificado]
+
+```jsonl
+{"n":1,"acao":"agendar_ferias","pessoa":"P23","campos":{"data_inicio":"2027-07-05","dias":6},"falta":[],"nota":"Kowalski da escola, próximo julho. x_1_elenco.json:37 x_3_frases.txt:1"}
+{"n":2,"acao":"lancar_ausencia","pessoa":"P02","campos":{"tipo":"atestado","data":"2026-12-24","dias_corridos":2},"falta":[],"nota":"CPF identificado, repouso prescrito pelo dentista. x_1_elenco.json:16 x_3_frases.txt:2"}
+{"n":3,"acao":"trocar_escala","pessoa":"P15","campos":{"escala":"E8","data_inicio":"2027-01-01"},"falta":[],"nota":"Horário exato, início de janeiro. x_1_elenco.json:11,29 x_3_frases.txt:3"}
+{"n":4,"acao":"declarar_falta","pessoa":"P06","campos":{"dias":["2026-11-15"]},"falta":[],"nota":"Serviço confirmado, ausência sem abono pedido. x_1_elenco.json:20 x_3_frases.txt:4"}
+{"n":5,"acao":"cobrar_colaborador","pessoa":"P05","campos":{},"falta":[],"nota":"Tavares possui respostas pendentes. x_1_elenco.json:19 x_3_frases.txt:5"}
+{"n":6,"acao":"declarar_folga","pessoa":"P09","campos":{"dias":["2026-12-04","2026-12-06"]},"falta":[],"nota":"Descansos decorrentes de permuta autorizada. x_1_elenco.json:23 x_3_frases.txt:6"}
+{"n":7,"acao":"agendar_ferias","pessoa":"P08","campos":{"dias":10},"falta":["data_inicio"],"nota":"Diretora ainda definirá a saída. x_1_elenco.json:22 x_3_frases.txt:7"}
+{"n":8,"acao":"lancar_ausencia","pessoa":"P20","campos":{"tipo":"treinamento","data":"2026-12-07","dias_corridos":2},"falta":[],"nota":"Capacitação obrigatória durante dois dias consecutivos. x_1_elenco.json:34 x_3_frases.txt:8"}
+{"n":9,"acao":"trocar_escala","pessoa":"P10","campos":{"escala":"E3","data_inicio":"2027-02-22","data_ancora":"2027-02-23"},"falta":[],"nota":"12x36 cedo, vigência e primeiro plantão distintos. x_1_elenco.json:6,24 x_3_frases.txt:9"}
+{"n":10,"acao":"validar_lote","pessoa":null,"campos":{},"falta":[],"nota":"Confirmação coletiva das respostas conferidas. x_2_aval.txt:12 x_3_frases.txt:10"}
+{"n":11,"acao":"declarar_falta","pessoa":"P18","campos":{"dias":["2026-12-02","2026-12-03"]},"falta":[],"nota":"Dois dias de serviço sem justificativa. x_1_elenco.json:32 x_3_frases.txt:11"}
+{"n":12,"acao":"aplicar_proposta_escala","pessoa":"P04","campos":{},"falta":[],"nota":"Débora possui correção calculada disponível. x_1_elenco.json:18 x_3_frases.txt:12"}
+{"n":13,"acao":"lancar_ausencia","pessoa":"P11","campos":{"tipo":"licenca_luto","data":"2026-12-13","dias_corridos":2},"falta":[],"nota":"João ativo, afastamento por falecimento do irmão. x_1_elenco.json:25,26 x_3_frases.txt:13"}
+{"n":14,"acao":"agendar_ferias","pessoa":"P04","campos":{"data_inicio":"2027-02-03","dias":15},"falta":[],"nota":"Primeira quarta-feira de fevereiro. x_1_elenco.json:18 x_3_frases.txt:14"}
+{"n":15,"acao":"declarar_folga","pessoa":"P07","campos":{"dias":["2026-12-03"]},"falta":[],"nota":"CPF identificado, descanso concedido pela chefia. x_1_elenco.json:21 x_3_frases.txt:15"}
+{"n":16,"acao":"trocar_escala","pessoa":"P24","campos":{"data_inicio":"2027-01-04"},"falta":["escala"],"nota":"DUVIDA entre E1 e E3, ambas diurnas. x_1_elenco.json:4,6,38 x_3_frases.txt:16"}
+{"n":17,"acao":"lancar_ausencia","pessoa":"P21","campos":{"tipo":"folga_compensatoria","data":"2026-12-27"},"falta":[],"nota":"Compensação com crédito do banco de horas. x_1_elenco.json:35 x_3_frases.txt:17"}
+{"n":18,"acao":"declarar_falta","pessoa":null,"campos":{"dias":["2026-12-24"]},"falta":["pessoa"],"nota":"DUVIDA entre Débora e Sônia Esteves. x_1_elenco.json:18,34 x_3_frases.txt:18"}
+{"n":19,"acao":"cobrar_colaborador","pessoa":"P06","campos":{},"falta":[],"nota":"Reenvio da cobrança pendente. x_1_elenco.json:20 x_3_frases.txt:19"}
+{"n":20,"acao":"agendar_ferias","pessoa":"P13","campos":{"data_inicio":"2027-01-03","dias":18},"falta":[],"nota":"Márcio das seis, dois dias após primeiro de janeiro. x_1_elenco.json:6,27,28 x_3_frases.txt:20"}
+{"n":21,"acao":"trocar_escala","pessoa":"P11","campos":{"escala":"E5","data_inicio":"2027-01-09"},"falta":[],"nota":"João ativo, horário correspondente à E5. x_1_elenco.json:8,25,26 x_3_frases.txt:21"}
+{"n":22,"acao":"declarar_folga","pessoa":"P24","campos":{"dias":["2026-12-19"]},"falta":[],"nota":"Expediente integral liberado para festa. x_1_elenco.json:38 x_3_frases.txt:22"}
+{"n":23,"acao":"lancar_ausencia","pessoa":"P15","campos":{"tipo":"declaracao","data":"2026-12-28"},"falta":[],"nota":"Comprovante de comparecimento, segunda após Natal. x_1_elenco.json:29 x_3_frases.txt:23"}
+{"n":24,"acao":"aplicar_proposta_escala","pessoa":"P09","campos":{},"falta":[],"nota":"Ivo possui proposta de correção calculada. x_1_elenco.json:23 x_3_frases.txt:24"}
+{"n":25,"acao":"declarar_falta","pessoa":"P01","campos":{"dias":["2026-12-08","2026-12-10"]},"falta":[],"nota":"Desconto por dois dias sem assumir o posto. x_1_elenco.json:15 x_3_frases.txt:25"}
+{"n":26,"acao":"validar_lote","pessoa":null,"campos":{},"falta":[],"nota":"Aceite conjunto das respostas revisadas e corretas. x_2_aval.txt:12 x_3_frases.txt:26"}
+{"n":27,"acao":"agendar_ferias","pessoa":"P06","campos":{"data_inicio":"2027-03-01","dias":12},"falta":[],"nota":"Primeiro dia de março, duração explícita. x_1_elenco.json:20 x_3_frases.txt:27"}
+{"n":28,"acao":"trocar_escala","pessoa":"P18","campos":{"escala":"E6"},"falta":["data_inicio"],"nota":"5x2 tarde, gerente ainda definirá vigência. x_1_elenco.json:9,32 x_3_frases.txt:28"}
+{"n":29,"acao":"lancar_ausencia","pessoa":null,"campos":{"tipo":"treinamento","data":"2026-12-19"},"falta":["pessoa"],"nota":"Ursula consta como afastada. x_1_elenco.json:36 x_3_frases.txt:29"}
+{"n":30,"acao":"declarar_folga","pessoa":"P16","campos":{"dias":["2026-12-05"]},"falta":[],"nota":"Sábado cinco, descanso autorizado. x_1_elenco.json:30 x_3_frases.txt:30"}
+{"n":31,"acao":"cobrar_colaborador","pessoa":"P20","campos":{},"falta":[],"nota":"Sônia possui esclarecimento pendente. x_1_elenco.json:34 x_3_frases.txt:31"}
+{"n":32,"acao":"trocar_escala","pessoa":"P01","campos":{"escala":"E9","data_inicio":"2027-01-06"},"falta":[],"nota":"6x1 portaria, quarta-feira após Ano Novo. x_1_elenco.json:12,15 x_3_frases.txt:32"}
+{"n":33,"acao":"agendar_ferias","pessoa":"P18","campos":{"data_inicio":"2027-04-01","dias":10,"dias_vendidos":10},"falta":[],"nota":"Dez dias de gozo, dez vendidos. x_1_elenco.json:32 x_3_frases.txt:33"}
+{"n":34,"acao":"declarar_falta","pessoa":"P17","campos":{},"falta":["dias"],"nota":"CPF identificado, data ainda desconhecida. x_1_elenco.json:31 x_3_frases.txt:34"}
+{"n":35,"acao":"lancar_ausencia","pessoa":"P24","campos":{"tipo":"licenca_luto"},"falta":["data"],"nota":"Falecimento da mãe, início ainda indefinido. x_1_elenco.json:38 x_3_frases.txt:35"}
+{"n":36,"acao":"aplicar_proposta_escala","pessoa":"P19","campos":{},"falta":[],"nota":"Efetivação do acerto de jornada sugerido. x_1_elenco.json:33 x_3_frases.txt:36"}
+{"n":37,"acao":"declarar_folga","pessoa":"P11","campos":{"dias":["2026-12-17"]},"falta":[],"nota":"João ativo, descanso confirmado. x_1_elenco.json:25,26 x_3_frases.txt:37"}
+{"n":38,"acao":"trocar_escala","pessoa":"P06","campos":{"escala":"E4","data_inicio":"2027-02-01"},"falta":[],"nota":"Guedes do shopping, horário comercial, primeira segunda. x_1_elenco.json:7,20 x_3_frases.txt:38"}
+{"n":39,"acao":"agendar_ferias","pessoa":"P01","campos":{"data_inicio":"2027-01-25","dias":25,"dias_vendidos":5},"falta":[],"nota":"Última segunda de janeiro, gozo e venda explícitos. x_1_elenco.json:15 x_3_frases.txt:39"}
+{"n":40,"acao":"lancar_ausencia","pessoa":"P10","campos":{"tipo":"suspensao","data":"2026-12-01","dias_corridos":1},"falta":[],"nota":"Primeira terça de dezembro, suspensão de um dia. x_1_elenco.json:24 x_3_frases.txt:40"}
+{"n":41,"acao":"declarar_falta","pessoa":null,"campos":{"dias":["2026-12-12"]},"falta":["pessoa"],"nota":"Bianca da lavanderia sem correspondência. x_1_elenco.json:15-38 x_3_frases.txt:41"}
+{"n":42,"acao":"cobrar_colaborador","pessoa":"P15","campos":{},"falta":[],"nota":"Neide possui explicações pendentes. x_1_elenco.json:29 x_3_frases.txt:42"}
+{"n":43,"acao":"trocar_escala","pessoa":"P21","campos":{"escala":"E2","data_inicio":"2027-02-15","data_ancora":"2027-02-16"},"falta":[],"nota":"12x36 noturna, vigência e primeiro plantão explícitos. x_1_elenco.json:5,35 x_3_frases.txt:43"}
+{"n":44,"acao":"declarar_folga","pessoa":"P04","campos":{},"falta":["dias"],"nota":"Descanso concedido, dia ainda desconhecido. x_1_elenco.json:18 x_3_frases.txt:44"}
+{"n":45,"acao":"lancar_ausencia","pessoa":"P08","campos":{"data":"2026-12-26"},"falta":["tipo"],"nota":"Documento comprobatório ainda indefinido. x_1_elenco.json:22 x_3_frases.txt:45"}
+{"n":46,"acao":"agendar_ferias","pessoa":"P10","campos":{"data_inicio":"2027-01-02"},"falta":[],"nota":"Próximo dia dois, duração automática. x_1_elenco.json:24 x_3_frases.txt:46"}
+{"n":47,"acao":"validar_lote","pessoa":null,"campos":{},"falta":[],"nota":"Aceite em lote das respostas julgadas corretas. x_2_aval.txt:12 x_3_frases.txt:47"}
+{"n":48,"acao":"declarar_falta","pessoa":"P20","campos":{"dias":["2026-12-06"]},"falta":[],"nota":"Domingo seis, falta sem justificativa. x_1_elenco.json:34 x_3_frases.txt:48"}
+{"n":49,"acao":"aplicar_proposta_escala","pessoa":null,"campos":{},"falta":["pessoa"],"nota":"DUVIDA entre os dois Márcio ativos. x_1_elenco.json:27,28 x_3_frases.txt:49"}
+{"n":50,"acao":"trocar_escala","pessoa":"P08","campos":{"data_inicio":"2027-01-12"},"falta":["escala"],"nota":"Próximo dia doze, novo horário indefinido. x_1_elenco.json:22 x_3_frases.txt:50"}
+```
 
 ## 30/12 06:36 · sessao d2a0246625dd · GESTAO-DE-CAMPO-PAGINA-UNICA-F3 · verificador · origem=Code
 
@@ -2196,72 +2253,4 @@ Riscos concretos:
 - 3, 5 e 9: equivalência de guarda e escritor confirmada, sujeita aos recortes aprovados. `app/chamados/views_resolver.py:327–405`.
 - 22 e 24: ressalvas do papel confirmadas. `app/chamados/views.py:1479–1489,1575–1630`.
 
-## 30/12 05:39 · sessao bf23cfbcd4a2 · PWA-FILA-OFFLINE-400 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/core/tests/test_batida_sem_rede_desfecho.py:100
-
-Construção entregue na cópia, dentro dos dois tetos. HEAD permanece em `42783cd22d91d93af5987b0bc965c490209f1c53`.
-
-## Numstat contra a BASE
-
-**Produto — 65/90 linhas de entrada.**
-
-```text
-52  32  app/static/pwa.js
- 4   9  app/static/sem-rede.html
- 1   1  app/static/sw.js
- 8   8  app/templates/ponto/bater_ponto_v2.html
-```
-
-**Teste — 88/88 linhas de entrada.** [nao verificado]
-
-```text
- 9   3  app/core/tests/navegador_sem_rede.py
- 9   7  app/core/tests/test_batida_sem_rede.py
-30  15  app/core/tests/test_batida_sem_rede_casca.py
-39  10  app/core/tests/test_batida_sem_rede_desfecho.py
- 1   1  app/folha/tests/test_os6_botao_do_dia_c5.py
-```
-
-## Decisões
-
-| Decisão | Construção |
-|---|---|
-| D-1 | Casca anônima, confirmação Sim/Não, recusa persistida por identidade e atribuição em transação. `app/static/pwa.js:117,155,246` |
-| D-2 | Frase de confirmação após guardar sem identidade. `app/static/pwa.js:140`, `app/static/sem-rede.html:46` |
-| D-3 | POST online sem timestamp do aparelho, fila envia `b.timestamp` corrigido. `app/templates/ponto/bater_ponto_v2.html:387`, `app/static/pwa.js:206` |
-| D-4 | Guarda de toque em curso nas quatro recargas. `app/static/pwa.js:46,518`, `app/templates/ponto/bater_ponto_v2.html:147,367,369` |
-| D-5 | Tentativa após guardar, repetição por minuto e uma sincronização em curso por página. `app/static/pwa.js:143,179,405` |
-| D-6 | 409 e 200 inconclusivo entram na fila. O 409 também deixa a autoria pendente de confirmação. `app/templates/ponto/bater_ponto_v2.html:184,396,405` |
-| D-7 | Marca do SW comparada como texto com `'true'`. `app/static/sw.js:2` |
-| D-8 | Identidade exigida para inicialização e sincronização do colaborador. `app/static/pwa.js:6,179,233,412` |
-| D-9 | Órfãos retirados e `aberta_do_container` restaurada no teste da folha. `app/static/pwa.js:99,393`, `app/folha/tests/test_os6_botao_do_dia_c5.py:113` |
-
-A cena de origem verifica a pergunta com **30/12/2026, 07:02**, seguida de Sim. A segunda cena verifica Não, reabertura pela primeira pessoa e confirmação pela segunda. `app/core/tests/test_batida_sem_rede_casca.py:38,74`
-
-## Defeitos a plantar
-
-| Decisão | Arquivo e trecho literal | Troca | Teste que deve cair | [nao verificado]
-|---|---|---|---|
-| D-1 | `app/static/pwa.js:158` — `else store.put({...atual, recusas: [...(atual.recusas \|\| []), identidadeDaPagina]});` | `else return;` | `test_R13_A_recusa_e_B_confirma_a_mesma_batida`, casca:74 |
-| D-2 | `app/static/pwa.js:140` — `aviso.textContent = 'Quando a internet voltar, abra o site e confirme que foi você.'` | `aviso.textContent = '1 ' + avisoSemDono` | `test_toque_em_aba_de_A_depois_de_B_entrar`, batida:75 |
-| D-3 | `app/static/pwa.js:206` — `form.append('timestamp_dispositivo', b.timestamp);` | Usar `b.timestamp_dispositivo` | `test_T8_T9_origem_500_antes_e_depois_da_escrita`, desfecho:100 |
-| D-3 | `app/templates/ponto/bater_ponto_v2.html:387` — `fd.set('gps_accuracy', window._gpsAccuracy==null?'':Math.round(window._gpsAccuracy));` | Acrescentar `fd.set('timestamp_dispositivo', new Date(instante).toISOString());` | `test_online_hora_do_servidor_e_atualizacao_durante_toque`, desfecho:151 |
-| D-4 | `app/static/pwa.js:46` — `\|\| window.batidaEmCurso?.()` | Retirar a guarda | `test_online_hora_do_servidor_e_atualizacao_durante_toque`, desfecho:151 |
-| D-5 | `app/static/pwa.js:143` — `if (navigator.onLine) Promise.resolve(syncEmCurso).then(sincronizarBatidas);` | Apagar a chamada | `test_rede_volta_antes_de_guardar_e_reenvio_por_minuto`, desfecho:161 |
-| D-5 | `app/static/pwa.js:405` — `if (paginaColaborador) setInterval(sincronizarBatidas, 60000);` | Apagar a linha | Mesmo teste, desfecho:161 |
-| D-5 | `app/static/pwa.js:180` — `if (!syncEmCurso)` | Retirar a condição | `test_T2_resposta_atrasada_nao_ressuscita_item_confirmado`, desfecho:68 |
-| D-6 | `app/templates/ponto/bater_ponto_v2.html:396` — `\|\| r.status===409` | Retirar a condição | `test_409_e_200_sem_confirmacao_entram_na_fila`, desfecho:144 |
-| D-6 | `app/templates/ponto/bater_ponto_v2.html:184` — `throw new Error('Sem confirmação');` | `v2Aviso('Não foi possível confirmar. Confira no seu espelho.');` | Mesmo teste, desfecho:144 |
-| D-7 | `app/static/sw.js:2` — `'__TELA_SEM_REDE__' === 'true'` | `__TELA_SEM_REDE__` | `test_marca_crua_entregue_pelo_programa_antigo_desliga_a_casca`, casca:138 |
-| D-8 | `app/static/pwa.js:6` — `!!identidadeDaPagina &&` | Retirar a exigência | `test_login_e_gestao_sem_banco_nao_abrem_banco`, batida:97 |
-
-## Pendências de certificação
-
-- Divergência fora do escopo autorizado. `app/ponto/tests/test_pergunta_da_batida_repetida.py:169` ainda exige o timestamp online, contrariando D-3.
-- `git diff --check` concluído sem ocorrências.
-- RED cronológico, execução dos mutantes e suíte, conforme delegação expressa ao Code — **[nao verificado]**. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_8689 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8690 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
