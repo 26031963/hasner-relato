@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 30/12/2026 04:46:18.** Transcript: `3b27c77d-4600-4cbd-b76a-d4182d99d0bc.jsonl` (31.6 MB). Acoes na janela: **686**.
+**Medido em 30/12/2026 04:51:15.** Transcript: `3b27c77d-4600-4cbd-b76a-d4182d99d0bc.jsonl` (31.6 MB). Acoes na janela: **688**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 04:49:23 | Bash | Espera única pelo próximo resultado | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 04:49:21 | Bash |  | `cd /home/ronald/saas-hasner; tail -3 /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/b7nov6udb.output \| grep -v "^find"; python3 bin/rc_sem_colher.py; echo "juiz $?"; ls logs/CENTRAL-DE-ACAO-LISTA-F5/c54v/host \| tr '\n' ' '; pgrep -af "wt-c54f-3012/bin/tests/" \| grep -oE "test_[a-z0-9_]+\.sh" \| sort -u \| tr '\n' ' '; date` |
 | 04:44:11 | Bash | Espera única pelo próximo resultado | `M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
 | 04:44:09 | Bash | Fecha a prova e larga a segunda leitura da Central | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/193877444931/scratchpad; D=logs/CENTRAL-DE-ACAO-LISTA-F5; Z=$D/verif_f3d; W=/home/ronald/wt-f3a-3012; H=a14deadcfb4db148db78221fef1ddb6826701853; [ "$(git -C $W rev-parse HEAD)" = $H ] \|\| exit 1 git -C $W diff e5ee05243 $H -- app ':(exclude)app/docs' ':(exclude,glob)app/**/tests/**' > $Z/x_4_produto.patch; git -C $W diff e5ee05243 $H -- ':(glob)a ...` |
 | 04:43:59 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/CENTRAL-DE-ACAO-LISTA-F5; tail -4 /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/bsnmnwkn7.output \| grep -v "^find"; echo "== juiz"; python3 bin/rc_sem_colher.py; echo "r_g4 $(ls $D/r_g4/*.v \| wc -l)"; cut -c1-200 $D/r_g4/p04.v 2>/dev/null; pgrep -f "c54v/host/lanca.sh" \| wc -l; date` |
