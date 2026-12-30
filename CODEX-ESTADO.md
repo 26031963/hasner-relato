@@ -1,7 +1,61 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 15:55** · publicado em **30/12/2026 15:56** (UTC-3)
+> Ultima resposta processada: **30/12/2026 15:59** · publicado em **30/12/2026 16:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 15:59 · sessao c66084ea67bb · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutantes e suíte | onde: app/chamados/views_resolver.py:614
+
+- **R-1.** Sonda retém o GET do htmx e confere quantidade, método e rota. Conferência do console preservada. `app/core/tests/test_smoke_resolver.py:135,271,353`.
+- **R-2.** CNPJ visível exclusivo da classe do navegador. `app/core/tests/test_smoke_resolver_portas.py:1090`.
+- **R-3.** Quadro condicionado à existência de casos vivos. Teste revisita a HE decidida com zero casos. `app/chamados/views_resolver.py:614`, `app/chamados/tests/test_resolver_gaveta.py:129`.
+- **R-4.** Diff restrito aos quatro arquivos citados.
+
+**Teto cumprido:** 2/3 linhas de produto e 20/20 de teste, contando adições e remoções. [nao verificado]
+
+**Defeitos a plantar**
+
+1. Retirar `hx-trigger="load"`. Pega o smoke de HE pela contagem de pedidos.
+2. Retirar `and casos` da condição. Pega `test_falha_do_quadro_nao_entra_na_abertura_nem_na_decisao`.
+
+Sintaxe Python e `git diff --check` conferidos. RED, mutantes, navegador e JavaScript [nao verificado]. Suíte e banco reservados ao Code. [nao verificado]
+
+PERGUNTAS DE LEI: 0.
+
+## 30/12 15:59 · sessao 899cdfd5bd4d · FOLHA-GESTAO-ETAPA-4 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED, mutantes e suíte | onde: app/templates/folha/gestao.html:58
+
+### Entrega
+
+- **R-1.** A marca exige que a seção anterior tivesse casos. A autoridade é `data-total-casos`, lida antes de substituir a seção. `app/templates/folha/gestao.html:58`, `app/templates/chamados/partials/_js_resolver_gaveta.html:72`.
+- **R-2.** Teste de dezembro navega para novembro, decide uma falta com sucesso e confere zero casos e ausência da marca em dezembro. `app/folha/tests/test_smoke_gestao_folha.py:748`
+- **R-3.** Visibilidade da marca conferida no evento de releitura, antes da carga do espelho. `app/folha/tests/test_smoke_gestao_folha.py:694`
+- **R-4.** `STATIC_ROOT` restaurado nas duas classes. `app/folha/tests/test_smoke_gestao_folha.py:623`, `:785`
+- **R-5.** O teste usa Ana, da empresa Sul, com corte diferente da primeira empresa da lista. `app/chamados/tests/test_resolver_gaveta.py:153`
+- **R-6.** Diff restrito aos três arquivos autorizados, conforme `git status --short`.
+
+### Teto da fatia inteira
+
+| Categoria | Linhas novas | Teto |
+|---|---:|---:|
+| Produto¹ | 151 | 200 |
+| Testes | 300 | 300 | [nao verificado]
+
+¹ Contagem fornecida de 151, com acréscimo de zero nesta volta. Conferência pelo `git diff --numstat 8ff1c7e82b^`.
+
+### RED e três mutantes a plantar
+
+| Mutante | Teste que deve derrubá-lo | [nao verificado]
+|---|---|
+| Retirar `secao.dataset.totalCasos !== '0'` | `test_conversa_cobranca_e_resposta_incerta_com_zero_nao_marcam`, linha 749 |
+| Retirar `pintarResolvidos()` da releitura | `test_nome_abre_resolver_na_competencia_e_marca_ultima_decisao`, linha 698 |
+| Trocar `colab.empresa` por `empresas[0]` | `test_folha_usa_competencia_da_pessoa_sem_filtros`, linha 161 |
+
+**RED por leitura da BASE.** A decisão no espelho conserva a seção e a competência originais. O sucesso seguido de zero casos satisfazia a condição anterior e pintava indevidamente a marca. `app/templates/chamados/partials/_js_resolver_gaveta.html:218`, `:233`, `:61`; `app/templates/folha/gestao.html:58`.
+
+Diff entregue na cópia, sem commit. `git diff --check` e análise sintática Python concluídos. Suíte, navegador, RED executado e mutantes [não verificado]. [nao verificado]
 
 ## 30/12 15:55 · sessao 958a8493337c · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -914,90 +968,4 @@ RESUMO: verde | divergencias 0 | observacoes 5 | proximo: registrar a conferenci
 4. Na leitura de produção, conferir se são as mesmas duas regularizações que continuam esperando. x_1_aval.txt:1 (anexo).
 5. Contrato das 01:02, migration 0066, peça pronta e estado atual do GPS ausentes da conferência local [nao verificado].
 
-## 30/12 14:48 · sessao 1c00be35de88 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO e mutantes | onde: app/escala/services/escala_descreve.py:57
-
-Diff pronto na cópia, incluindo o parcial novo.
-
-**H-1 a H-7**
-
-| H | Entrega | Referência |
-|---|---|---|
-| 1 | Quadro ADMIN extraído para parcial reutilizável. | `_resolver_pessoa.html:26`, `_resolver_quadro_escala.html:1` |
-| 2 | Rota GET protegida, com resposta vazia em falha de leitura. | `views_resolver.py:119`, `urls.py:34` |
-| 3 | Carga assíncrona acima dos casos HE, Batida e Escala. | `views_resolver.py:614`, `_resolver_pessoa.html:29` |
-| 4 | Aviso para quem não dispõe dos três botões. | `_resolver_quadro_escala.html:10` |
-| 5 | Contagem do deslocamento das duas pontas, respeitando o dia do turno. | `escala_descreve.py:57` |
-| 6 | Frase escolhida no servidor pela maioria estrita. | `views_resolver.py:98` |
-| 7 | Testes dos casos solicitados, incluindo navegador em 1366 e 375. | `test_smoke_resolver_portas.py:250` | [nao verificado]
-
-**RED e mutantes previstos**
-
-| Caso | Defeito que o teste deve pegar | Referência | [nao verificado]
-|---|---|---|
-| a | Suprimir a contagem dos 12 dias deslocados. | `test_escala_descreve.py:43` |
-| b | Acender o quadro com escala correta. | `test_escala_botao_admin.py:124` |
-| c | Trocar `>` por `>=` na maioria. | `test_escala_botao_admin.py:133` |
-| d | Desancorar os marcos do dia do turno. | `test_escala_descreve.py:43,63` |
-| e | Trocar o limite de 60 minutos por `>= 60`. | `test_escala_descreve.py:43` |
-| f | Suprimir a comparação dos sentidos. | `test_escala_descreve.py:43` |
-| g | Omitir o aviso ao DP ou liberar botão indevido. | `test_escala_botao_admin.py:144` |
-| h | Consultar o juiz dentro da abertura ou da decisão, ou propagar falha de leitura. | `test_resolver_gaveta.py:134` |
-| i | Carregar o quadro para GPS ou Ausência. | `test_resolver_gaveta.py:58,165` |
-| j | Suprimir o quadro, colocá-lo abaixo dos casos ou impedir Autorizar. | `test_smoke_resolver_portas.py:250` |
-
-**Apetite medido pelo numstat**
-
-- Produto: **53/60**, incluindo 12 linhas do parcial novo.
-- Testes: **110/110**. [nao verificado]
-- Sintaxe Python conferida por AST e `git diff --check` limpo.
-- Execução do RED, mutantes, suíte e navegador: **[nao verificado]**. Certificação a cargo do Code. [nao verificado]
-
-LEI-AKITA: origem=escala/services/escala_descreve.py:19, testemunha=escala_descreve_a_pessoa, RED=test_escala_descreve e test_escala_botao_admin, quem-mais-le=gaveta e ADMIN, juizes novos=0, padrao=Single Source of Truth
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 14:46 · sessao 45b1431181db · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 3 | proximo: corrigir confirmação do chat e preservar a fila offline | onde: app/core/views_ia.py:950, app/static/pwa.js:173
-
-**1. Junção das peças**
-- Somente as peças 4 e 5 compartilham arquivo e função. A 5 substitui a revisão final dos vãos introduzida pela 4. As demais são independentes pelos diffs fornecidos. `app/ponto/turnos.py:1567`
-
-**2. Janela entre merge e recarga**
-- P1 — Processo antigo continua sem a pílula. Importação tardia da view nova com serviço antigo em memória pode falhar. `app/colaboradores/views.py:35`
-- P2 — Template novo aceita resposta antiga sem botões. Processo antigo pode receber proposta nova e ignorar sua identidade. `app/templates/core/_copiloto.html:160`, `app/core/views_ia.py:950` (anexo 2).
-- P3 — Template novo pode usar JavaScript antigo durante a troca de cache. `app/static/sw.js:49`
-- P4 — Comando novo com `turnos` antigo em memória falha pelo argumento novo `batidas`. `app/ponto/calculador/dia_e_pares.py:76`
-- P5 — A mudança permanece dentro do ramo v3, sem nova interface. `app/ponto/turnos.py:1567`
-- Nenhuma nova tela identificada no saas_core. `app/config/urls_core.py:5`, `app/api/urls_core.py:7`
-
-**3. Uniformes**
-- Sem `ver_postos`, zero consultas de Uniformes e nenhuma pílula. A contagem corresponde à lista filtrada por `pedido`. `app/colaboradores/services/uniformes.py:34,142,166`, `app/colaboradores/views_uniformes.py:44`
-- FILA 1 — A verificação de conta de campo faz consulta ao banco. Zero consultas totais não se confirma. `app/colaboradores/mixins.py:340`
-
-**4. Chat**
-- A versão nova trava a sessão e registra o consumo antes da escrita. Repetição da mesma identidade encontra a trava ou o registro anterior. `app/core/views_ia.py:250`
-- BLOQUEIO 1 — Confirmação digitada pode atingir proposta de outra aba. O servidor aceita texto sem identidade, e `respondeu` indica qualquer resposta anterior. Durante a troca de processos, a versão antiga também ignora o consumo novo. `app/core/views_ia.py:950`, `app/templates/core/_copiloto.html:178`
-- BLOQUEIO 2 — A tela de ausência restringe pessoas a ativo/afastado. O chat verifica visibilidade e chama o escritor sem essa restrição. `app/ponto/views.py:2525,2554`, `app/core/views_ia.py:1076`, `app/ponto/services/checar_ausencia.py:43`
-- FILA 2 — O botão anterior de validar lote continua usando outra rota, sem o consumo da proposta e sem o recorte novo. `app/templates/core/_copiloto.html:249`, `app/chamados/views_cobrar.py:342`
-
-**5. Batida**
-- JavaScript novo conserva recusas e retira automaticamente somente `ok` ou `ja_registrada`. A retirada manual exige confirmação local do acerto com o DP. `app/static/pwa.js:174,228`
-- BLOQUEIO 3 — JavaScript antigo ainda apaga HTTP 400 e qualquer HTTP 200, inclusive `ignorada_intervalo`. Página nova com cache antigo pode perder a batida definitivamente. `app/static/pwa.js:155` (anexo 3, versão anterior), `app/api/views_core.py:682`
-- Página antiga com JavaScript novo conserva as recusas e oferece link quando existe indicador. A renovação do cache é automática. `app/static/pwa.js:209`, `app/core/views.py:551`
-- FILA 3 — Reenvio após resposta perdida continua possível. A deduplicação depende do instante efetivo, que muda quando a marca ultrapassa 48h. `app/static/pwa.js:170`, `app/api/hora_do_aparelho.py:142`, `app/api/views_core.py:532`
-
-**6. O280**
-- O caminho padrão conserva os argumentos e decisões anteriores pela leitura dos diffs. Igualdade numérica em folha, tela, PDF e exportação [nao verificado]. `app/ponto/turnos.py:1193,1567`, `app/ponto/motor_calculo_v2.py:563`
-- Único chamador v3 identificado é o comando diagnóstico de leitura. `app/ponto/calculador/dia_e_pares.py:35`, `app/ponto/management/commands/diff_calculador.py:79`
-
-**7. Volta**
-- P1, P2 e P3 são independentes das superiores. Voltar P3 reintroduz perda das recusas locais. P4 depende de retirar P5 primeiro. Revert efetivo [nao verificado]. `app/static/pwa.js:174`, `app/ponto/turnos.py:1567`
-
-**8. Selos**
-- A cópia não contém `.git` nem os cinco diffs como arquivos. Usei os anexos fornecidos. Mensagens e cinco linhas LEI-AKITA [nao verificado].
-- Suites, reprodução em produção e dados reais [nao verificado]. Bloqueios classificados pela dúvida sobre escrita indevida e perda de dados, conforme `CLAUDE.md:166-171`.
-
-_8849 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8851 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

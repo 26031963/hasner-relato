@@ -20119,6 +20119,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 16:02:35 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5fef13d07f (723 car., na trilha privada)
+
 **30/12 15:49:46 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3242ec139a (669 car., na trilha privada)
 
 **30/12 15:47:43 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fb2f1d230f (2241 car., na trilha privada)
@@ -30518,3 +30520,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 15:53 colhido CENTRAL-DE-ACAO-LISTA-F5 r_causa1/r.rc (15:49 rc=1) -- 17 de 19; cura_nav cai em 12 porque a gaveta pede o quadro por uma rota que os testes antigos não respondem, e a empresa de teste tem CNPJ de diagnóstico; cura_navf é a linha do STATIC_ROOT da Folha. Nenhum defeito escapou; volta em construtor_causa5
 - 15:53 PUXADA CENTRAL-DE-ACAO-LISTA-F5 -> vaga 2 (construtor_causa5)
 - 15:53 DESPACHO COMBOIO-C58: três peças (pílula dos Uniformes, batida, O280 fatia 2) sobre o marco do c57; montagem e suíte -> sessão, leitura final da batida -> opus
+- 16:01 colhido FOLHA-GESTAO-ETAPA-4 construtor_f3/r.rc (15:59 rc=0) -- a marca só sai para quem tinha caso; 151 de 200 e 300 de 300; prova r_p3 na pista
+- 16:01 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_arq12/r.rc (15:55 rc=0) -- quatro pontos e nove testes, 408 e 579 de 422 e 579; a trava do arquivo rodava fora de transação na recusa barata, curada em duas linhas; prova r_arq13 e construtor_arq13 (teste fora de transação, zero linha a mais)
+- 16:01 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_gpsg1/r.rc (15:51 rc=0) -- a gaveta do GPS lê a marca das batidas que mostra; 111 de 165 e 134 de 220
+- 16:01 superado CENTRAL-DE-ACAO-LISTA-F5 r_gps5/r.rc (15:46 rc=0) -- árvore velha do GPS
+- 16:02 CORREÇÃO: às 15:53 escrevi no BACKLOG que Ronald já tinha aceitado a perda da batida pelo programa antigo do celular. Não há aval disso; a frase saiu. O ponto não segura pelo PRINCÍPIO (laudo_c58_2, item 3): a página nova pede sempre o programa novo
+- 16:02 PWA-FILA-OFFLINE-400 leitura final APROVADA (final/laudo_c58_2.md, segura 0, fila 6); a mensagem do merge diz o defeito certo, que era a página recusar a batida sem selfie
+- 16:02 colhido UNIFORMES-PARTE-1 r_pilula/r.rc (16:01 rc=0) -- pílula do painel: 81 testes verdes e 3 defeitos pegos
