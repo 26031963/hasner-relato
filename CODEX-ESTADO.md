@@ -1,7 +1,173 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 05:11** · publicado em **30/12/2026 05:12** (UTC-3)
+> Ultima resposta processada: **30/12/2026 05:31** · publicado em **30/12/2026 05:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 05:31 · sessao 7f760ac66d03 · HAIKU-OPERADOR-FAZ · construtor · origem=Code
+
+RESUMO: achado | proximo: Code gerar HAIKU-DENTES e executar RED-CERTO | onde: app/core/intake_operador.py:200
+
+Construção da volta 1 entregue na cópia, sobre a base `b7bd17ffd50176351b34b52d0f50fe6e55973605`. Certificação da suíte, dos REDs e dos mutantes [nao verificado].
+
+## Teto
+
+Medido com `git diff --numstat e5ee05243`, contando as linhas que entram.
+
+| Área | Entram | Teto | Folga |
+|---|---:|---:|---:|
+| Produto em app/ | 500 | 500 | 0 |
+| Testes em app/ | 650 | 650 | 0 | [nao verificado]
+| Gerador dos dentes | 14 | 40 | 26 |
+
+`git diff --check` retornou zero. Os quatro arquivos alterados são:
+
+- [app/core/intake_operador.py](core/intake_operador.py)
+- [app/core/views_ia.py](core/views_ia.py)
+- [app/core/tests/test_ia_operador.py](core/tests/test_ia_operador.py)
+- [bin/gerar_haiku_dentes.py](../bin/gerar_haiku_dentes.py)
+
+## Decisões
+
+| Decisão | Implementação |
+|---|---|
+| V-1 | Substituição da ação ao mudar de pessoa. Divergência sem nome confirmado reinicia os campos. Trilha `substituida`. `app/core/intake_operador.py:200` |
+| V-2 | Palavra inteira, tolerância de uma letra e prefixo condicionado à inexistência da palavra inteira. `app/core/intake_operador.py:85` |
+| V-3 | Testemunhas guardadas na ação, com a data civil de cada frase para preservar o sentido de datas relativas à meia-noite. Estado antigo começa com a frase corrente. `app/core/intake_operador.py:218` |
+| V-4 | Data mais recente, intervalo completo, início inequívoco, âncora separada e quantidade derivada do intervalo. `app/core/intake_operador.py:33`, `app/core/intake_operador.py:227`, `app/core/intake_operador.py:253` |
+| V-5 | Revalidação dos nomes em dúvida antes da chamada à mensageria. `app/core/intake_operador.py:293` |
+| V-6 | Escolha da ação pelo modelo preservada. `app/core/intake_operador.py:174` |
+| V-7 | CPF por referência numerada, telefone mascarado, resolução local e exibição dos três últimos dígitos do CPF. `app/core/intake_operador.py:109`, `app/core/intake_operador.py:124`, `app/core/intake_operador.py:335` |
+| V-8 | Achados conservados após exceção ou segunda resposta torta. `app/core/intake_operador.py:313`, `app/core/intake_operador.py:352` |
+| V-9 | Consumo persistente da proposta com `select_for_update`, antes da chamada ao escritor. `app/core/views_ia.py:918` |
+| V-10 | Seis degraus, coluna por classe e nota do D5. `bin/gerar_haiku_dentes.py:157`, `bin/gerar_haiku_dentes.py:164`, `bin/gerar_haiku_dentes.py:222` |
+| V-11 | `hj`, `agora`, domingo passado e identificação da escala pelos horários escritos. `app/core/intake_operador.py:21`, `app/core/intake_operador.py:28`, `app/core/intake_operador.py:236` |
+| V-12 | Horários da linha de busca conferidos contra a frase do administrador. `app/core/intake_operador.py:128` |
+
+## Testes reunidos [nao verificado]
+
+Todos os destinos abaixo estão em `app/core/tests/test_ia_operador.py`.
+
+| Casos anteriores | Destino e asserções preservadas |
+|---|---|
+| Sem sim e página antiga | `:82` — ausência de gravação antes do sim, botão antigo, identidade e aplicação. |
+| Pessoa diferente, referência inventada, data inventada e `<UNKNOWN>` | `:103` — tabela dos campos que devem ficar faltando. |
+| Prazo com achado e falhas da mensageria | `:155` — achado preservado, uma pergunta e quantidade de chamadas. |
+| Endpoint inexistente e formato torto persistente | `:173` — recuo, endpoint, chamadas e ausência da pergunta no log. |
+| Direitos de busca, ação e blocos em aberto | `:198` — consultas impedidas, recusa e serviços autorizados. |
+| Homônimos, desligados, erro de letra, sobrenome vizinho, nome inteiro e escolha por referência | `:251` — pessoa selecionada, ambiguidade, ausência de proposta e identificação do desligado. |
+| Completar ação aberta | `:291` — ação em curso e colaborador da prévia, acrescidos dos dois casos de substituição. |
+| Horário exato, horário alterado pelo modelo e termo inventado | `:349` — busca vazia, escala faltando e linha sem termo indevido. |
+| Expiração e cancelamento da memória | `:367` — escala esquecida e cancelamento sem modelo. |
+| Férias de Caio, sobrenome Dias e dias vendidos | `:439` — pessoa, prévia, período padrão e argumentos do juiz. O caso das datas soltas agora exige completar o início. |
+| Resposta do colaborador como dado e consulta em aberto | `:463` — ausência do texto da ordem nos resultados e resposta em frases. |
+| Datas relativas e de fim de ano | `:478` — mesmas datas esperadas, agrupadas em `subTest`, com os casos novos. |
+
+## Defeitos a plantar
+
+Os REDs abaixo são os esperados pelos testes escritos. Execução [nao verificado]. [nao verificado]
+
+| Regra | Trecho literal e mutação | Teste que deve cair | [nao verificado]
+|---|---|---|
+| V-1 | `app/core/intake_operador.py:203` — retirar `and not mudou` de `mesma`. | `:291` — pessoa anterior reaproveitada. |
+| V-2 | `app/core/intake_operador.py:85` — voltar a `if not all(any(t in n for n in nome) for t in termos):`. | `:251` — Ana confundida com Mariana. |
+| V-3 | `app/core/intake_operador.py:226` — trocar a leitura por `[datas(t, a, hoje, campos=True) for t in memoria['textos']]`. | `:439` — data da consulta aceita nas férias. |
+| V-3 | `app/core/intake_operador.py:226` — trocar `dt.date.fromisoformat(dia)` por `hoje`. | `:317` — data relativa muda à meia-noite. |
+| V-4 | `app/core/intake_operador.py:227` — trocar `reversed(leituras)` por `leituras`. | `:317` — correção da data ignorada. |
+| V-4 | `app/core/intake_operador.py:59` — trocar `if grupos == 1 and extremos <= 2` por `if ds`. | `:327` — início aceito com duas datas soltas. |
+| V-4 | `app/core/intake_operador.py:51` — trocar `if dia and ancora:` por `if False:`. | `:327` — âncora confundida com início. |
+| V-4 | `app/core/intake_operador.py:35` — trocar `(?:a\|ao\|ate)` por `(?:a\|ate)`. | `:478` — intervalo incompleto. |
+| V-4 | `app/core/intake_operador.py:22` — retirar a normalização de `entre os dias`. | `:478` — intervalo incompleto. |
+| V-4 | `app/core/intake_operador.py:253` — acrescentar `k == 'dias_corridos' and` à condição de `intervalo`. | `:439` — juiz recebe o padrão de férias em vez de seis dias. |
+| V-5 | `app/core/intake_operador.py:297` — trocar `[n for n in ambig if n in nomes]` por `ambig`. | `:282` — nome invisível reaparece. |
+| V-7 | `app/core/intake_operador.py:115` — trocar o retorno de `re.sub` por `return texto`. | `:413` — CPF e telefone expostos no corpo. |
+| V-7 | `app/core/intake_operador.py:335` — trocar a resolução de `termo` por `termo=e['termo']`. | `:413` — CPF numerado deixa de achar a pessoa. |
+| V-7 | `app/core/intake_operador.py:124` — retirar o mascaramento de `termo`. | `:413` — CPF exposto na linha de busca. |
+| V-8 | `app/core/intake_operador.py:313` — trocar o retorno parcial por `return None`. | `:155` — achado perdido na exceção. |
+| V-8 | `app/core/intake_operador.py:319` — trocar `break` por `return None`. | `:155` — achado perdido na segunda resposta torta. |
+| V-9 | `app/core/views_ia.py:925` — retirar `request.session.save()`. | `:426` — proposta continua no banco ao entrar no escritor. |
+| V-9 | `app/core/views_ia.py:919` — retirar `.select_for_update()`. | `:426` — contagem das travas deixa de ser dois. |
+| V-10 | `bin/gerar_haiku_dentes.py:162` — retirar a definição do D5 e regenerar o documento. | `:503` — definição ausente. |
+| V-11 | `app/core/intake_operador.py:21` — trocar `hoje\|hj\|agora\|amanha` por `hoje\|amanha`. | `:478` — datas relativas ausentes. |
+| V-11 | `app/core/intake_operador.py:28` — retirar a condição de passado de `declarar_folga`. | `:117`, `:478` — domingo errado. |
+| V-11 | `app/core/intake_operador.py:236` — retirar o bloco de identificação somente pelos horários. | `:349` — escala faltando. |
+| V-12 | `app/core/intake_operador.py:129` — voltar a `entra, sai = entrada.get('entra'), entrada.get('sai')`. | `:349` — horário inventado na linha. |
+
+LEI-AKITA: origem=app/core/intake_operador.py:174, testemunha=app/core/intake_operador.py:223, RED=app/core/tests/test_ia_operador.py:291, quem-mais-le=app/core/views_ia.py:448 e app/core/intake_conversa.py:34, juízes novos=0, padrão=Single Source of Truth.
+
+**PERGUNTAS DE LEI: 0**
+
+## 30/12 05:24 · sessao c18c87977d3c · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/templates/chamados/painel_gestao.html:400
+
+As quatro curas estão na cópia. O teto foi respeitado. A certificação permanece com a sessão. [nao verificado]
+
+## Numstat contra `e5ee05243`
+
+| Categoria | Entradas | Saídas | Teto |
+|---|---:|---:|---:|
+| Produto | 348 | 443 | 350 |
+| Teste | 450 | 33 | 450 | [nao verificado]
+
+Contagem conferida pelo `git diff --numstat`, classificando os caminhos `/tests/` como testes. O `git diff --check` passou. [nao verificado]
+
+## Curas
+
+- **C-1** — Pedido de correção identificado como sistema, inclusive na leitura das notas antigas. `app/chamados/models.py:2839` e `app/chamados/services/painel.py:513`
+- **C-2** — Devolver disponível também após vencer o arquivamento. `app/chamados/views_arquivar.py:202`
+- **C-3** — Troca de modo preserva os filtros e retira os parâmetros de abertura. `app/templates/chamados/painel_gestao.html:400` e `:447`
+- **C-4** — A identidade do carregamento protege a conversa atual. A falha atual escreve a mensagem no corpo. `app/templates/chamados/painel_gestao.html:500`, `:507` e `:527`
+
+## Linhas devolvidas ao teto
+
+**Produto — quatro linhas**
+
+- Imports de `FollowupChamado` unificados. `app/chamados/services/painel.py:17`
+- Total calculado na entrada do contexto. `app/chamados/services/painel.py:529`
+- Comentário de desempate retirado, ordenação preservada. `app/chamados/services/painel.py:500`
+- Estilo anterior de Ficha completa restaurado. `app/templates/chamados/painel_gestao.html:281`
+
+**Teste — treze linhas previstas em x_2** [nao verificado]
+
+| Redução | Linhas | Asserções preservadas |
+|---|---:|---|
+| Comentário e três docstrings | 4 | `test_selo_painel_oferece_cobrar.py:293`, `test_contract_origem_do_catalogo.py:91`, `test_ui45_a_gaveta_nao_engole_a_acao.py:204`, `test_ui_fatia2_taxonomia.py:113` |
+| GET e status reunidos, print retirado | 2 | `test_central_rapida.py:102-106` |
+| Total e pessoas reunidos | 1 | `test_central_rapida.py:145` |
+| Fala ausente e aviso por ler reunidos | 1 | `test_central_rapida.py:171` |
+| JSON, incorporação de R8 em R7 e ambos os status 404 | 4 | `test_central_rapida.py:187-191` |
+| Chamada direta na asserção do payload | 1 | `test_central_rapida.py:198` |
+
+**Dezessete linhas adicionais da própria peça**, necessárias para manter o ensaio anterior e acrescentar o percurso real da troca de modo.
+
+- Oito separadores vazios entre métodos auxiliares. `test_central_rapida.py:32-55`
+- Três linhas pela reunião dos seis casos parametrizados. `test_central_rapida.py:75-84`
+- Cinco linhas pela reunião dos GETs com suas verificações de pílulas. `test_central_rapida.py:125`, `:132`, `:136`, `:144`, `:216`
+- Uma linha pela reunião do GET do modal com o status esperado. `test_central_rapida.py:135`
+
+Todas as referências de teste acima ficam em `app/chamados/tests/`. [nao verificado]
+
+## Mutantes a plantar
+
+Cada queda abaixo é esperada pela leitura do código. Execução [nao verificado].
+
+| Decisão e sítio | Troca literal | Teste que deve cair | [nao verificado]
+|---|---|---|
+| C-1 `models.py:2839` | Retirar `, origem_mensagem_dp='sistema'` | `test_b8_smoke_reabertura.py:58` |
+| C-1 `services/painel.py:513` | Retirar `\| Q(conteudo__startswith='[Solicitacao de correcao - ')` | `test_central_rapida.py:170` |
+| C-2 `views_arquivar.py:202` | Acrescentar `and ch.silenciado_ate > agora` à primeira condição | `test_central_rapida.py:74` e navegador de 375 px em `test_smoke_central_limpa.py:87` |
+| C-3 `painel_gestao.html:400` | Retirar `p.set('so_filtro', '1');` | `test_smoke_central_limpa.py:138` |
+| C-3 `painel_gestao.html:401` | Voltar a `p.delete('pagina');` | `test_smoke_central_limpa.py:138` |
+| C-3 `painel_gestao.html:447` | Voltar a `if (fio.fioDireto) {` | `test_smoke_central_limpa.py:139` |
+| C-4 `painel_gestao.html:507` | Retirar `\|\| abertura !== document.getElementById('fio-conteudo').firstElementChild` | `test_smoke_central_limpa.py:155` |
+| C-4 `painel_gestao.html:527` | Retirar `&& abertura === document.getElementById('fio-conteudo').firstElementChild` | `test_smoke_central_limpa.py:155` |
+| C-4 `painel_gestao.html:527` | Trocar a atribuição de `textContent` por `avisoDestino.hidden = false` | `test_smoke_central_limpa.py:158` |
+
+A prova de preservação de `colab_id` sozinho e de destino explícito com `so_filtro=1` fica em `app/chamados/tests/test_smoke_central_limpa.py:150` e `:160`. O caso de origem confere também `lido_dp_em=None` em `:147`.
+
+**Pendência:** RED anterior à cura, mutantes, suíte e verificação final pelo opus. Conforme solicitado, a sessão executará essas provas. [nao verificado] [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 05:11 · sessao da6f0483531e · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -2536,210 +2702,4 @@ O smoke exige o clique em 375 px, os dois botões lado a lado, altura mínima de
 
 **LEI-AKITA:** origem=C:186 e V:899, testemunha=proposta viva e buscas do core, RED=S:69 e T:382, quem-mais-le=`app/templates/base.html:408`, juizes novos=0, padrao=Single Source of Truth.
 
-## 30/12 04:03 · sessao fbaf09cff27c · PWA-FILA-OFFLINE-400 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED, mutantes e suíte | onde: app/core/tests/test_batida_sem_rede.py:54
-
-Cura V-1 a V-8 entregue na cópia, sem commit. `git diff --check` passou. RED, GREEN e mutantes [nao verificado], conforme a divisão de trabalho solicitada. [nao verificado]
-
-### Numstat contra a base
-
-| Arquivo | Entram | Saem |
-|---|---:|---:|
-| app/static/pwa.js:52 | 55 | 36 |
-| app/api/identidade_da_batida.py:4 | 3 | 9 |
-| app/core/context_processors.py:171 | 2 | 2 |
-| **Produto** | **60/60** | **47** |
-| app/core/tests/navegador_sem_rede.py:53 | 10 | 4 |
-| app/core/tests/test_batida_sem_rede.py:54 | 52 | 14 |
-| app/core/tests/test_batida_sem_rede_casca.py:67 | 1 | 2 |
-| app/core/tests/test_batida_sem_rede_desfecho.py:44 | 12 | 3 |
-| **Teste** | **75/75** | **23** | [nao verificado]
-
-### Mutantes para o Code
-
-Quedas esperadas, ainda [nao verificado].
-
-| Decisão | Trecho literal e troca proposta | Teste | [nao verificado]
-|---|---|---|
-| V-1 | Em `pwa.js:52`, restaurar o banco padrão `juliani-offline`, versão 2. | `test_R05_troca_de_conta_e_volta_do_dono`, linha 54, e `test_R06_legado_sem_dono_fica`, linha 68. |
-| V-2 | Em `pwa.js:130`, substituir `ultima && ultima !== identidade ? null : identidade` por `identidade`. | `test_toque_em_aba_de_A_depois_de_B_entrar`, linha 74. |
-| V-3 | Em `identidade_da_batida.py:5`, substituir `return str(colaborador_id)` pela assinatura Django dependente de `SECRET_KEY` da base. | `test_rotacao_da_chave_preserva_autoria`, linha 81. |
-| V-5 | Em `pwa.js:242`, restaurar `const recusada = d?.http >= 400 && d?.http < 500;`. | `test_T1_T5_T6_recusas_tres_reconexoes_e_texto`, linha 44. |
-| V-6 | Em `pwa.js:222`, retirar o `.catch(err => console.warn('Desfecho offline:', err))`. | `test_falha_ao_gravar_ou_apagar_desfecho_nao_interrompe`, linha 61. |
-| V-7 | Em `pwa.js:56`, substituir a criação do temporizador por `const prazo = null;`. | `test_banco_sem_resposta_registra_sw_e_libera_botao`, linha 86. |
-| V-8 | Em `pwa.js:96`, retirar a condição que consulta `indexedDB.databases()` antes de abrir o banco. | `test_login_e_gestao_sem_banco_nao_abrem_banco`, linha 96. |
-
-**Ajuste adicional dentro do teto:** a asserção da casca que exigia a assinatura antiga passou a conferir o número textual do colaborador, em `app/core/tests/test_batida_sem_rede_casca.py:75`.
-
-O leitor legado do ensaio segue a leitura encontrada em `e5ee05243:app/static/pwa.js`, conforme a alternativa autorizada em `app/core/tests/test_batida_sem_rede.py:33`.
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 04:00 · sessao babf716a0fd7 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 9 | lista 4 | proximo: volta de cura | onde: app/chamados/services/painel.py:238
-
-## Veredito por item do aval
-
-| Item | Veredito | Fundamentação |
-|---|---|---|
-| 3a | DIFERE | Retiradas autorizadas feitas. A lista detalhada perdeu também o filtro por pessoa ao abrir a conversa. `app/templates/chamados/painel_gestao.html:670`, `app/templates/chamados/partials/_lista_chamados.html:44` |
-| 3b | CUMPRE | Situacional em Atalhos, Nova, Colunas condicionadas ao modo detalhado e Arquivados abrindo a gaveta. `app/templates/chamados/painel_gestao.html:15`, `:97`, `:111`, `:218` |
-| 3c | DIFERE | A linha contém os campos pedidos, mas pode apresentar uma nota automática como última fala humana. `app/chamados/services/painel.py:510`, `app/templates/chamados/partials/_lista_resumo.html:48` |
-| 3d | DIFERE | A pílula pode omitir pessoas com mensagens não lidas presentes na fila padrão. `app/chamados/services/painel.py:238`, `:333` |
-| 3e | DIFERE | Devolver usa a porta existente, mas oferece e anuncia devolução inclusive quando o chamado permanece encerrado. `app/chamados/views_arquivar.py:81`, `:199` |
-| 3f | CUMPRE | Retirada a abertura automática da primeira linha. Endereço explícito continua abrindo o fio. `app/templates/chamados/painel_gestao.html:468` |
-| 3g | DIFERE | A medida apresentada atende ao tempo pedido. Há falhas de atualização imediata e de coerência entre lista e pílulas. `app/templates/chamados/painel_gestao.html:339`, `:368`. Medida de x_4 [nao verificado] independentemente. |
-
-## Bloqueios
-
-**B1 — Mensagens omite pessoas da própria lista.**
-
-A lista padrão admite todo chamado em `COBRANCA` e exclui os verbos Arquivado e Histórico. A conta de Mensagens acrescenta a exigência `if v`, excluindo também o registro cuja natureza produz verbo `None`. `app/chamados/services/painel.py:238`, `:333-350`.
-
-Caminho de produção possível pela passagem de um chamado de auditoria de Registrado para Em análise, seguida de mensagem do titular. A transição é permitida e o módulo de auditoria continua produzindo verbo `None`. A porta de resposta aceita chamados vivos. `app/chamados/catalogo/motor.py:105`, `app/chamados/catalogo/natureza.py:19-52`, `app/chamados/services/resposta_tardia.py:35`, `app/chamados/views.py:1268`.
-
-**Conserto** — em `app/chamados/services/painel.py:239`, derivar a seleção de mensagens do conjunto efetivamente admitido na fila padrão.
-
-**B2 — A última fala humana pode ser uma nota escrita pelo sistema.**
-
-O aceite de agenda e de escala produz textos automáticos com `autor_tipo='colaborador'`. Esses textos passam pelo seletor da última mensagem, inclusive quando pertencem a outro chamado já resolvido da pessoa. `app/chamados/services/acoes_chamado.py:159`, `:204`, `app/chamados/services/painel.py:510-515`.
-
-Também existe exclusão pelo texto literal do aviso de comprovante. Uma pessoa que escreva aquele mesmo texto perde a sua fala na seleção. A porta aceita texto livre e o grava como mensagem. `app/chamados/views.py:1268`, `app/chamados/services/painel.py:513`.
-
-**Conserto** — corrigir a identificação da fala humana na origem e na consulta de `painel.py:510-515`, aproveitando os campos existentes e tratando explicitamente o legado. A procedência dos textos antigos sem identificação suficiente permanece [nao verificado].
-
-**B3 — Resposta gravada pode ficar invisível na lista imediatamente após o ato.**
-
-Na conversa da Central, o caminho legado grava a mensagem antes da tentativa de transição. Se a transição for recusada, devolve um envelope de erro, embora a mensagem tenha sido registrada. O novo listener exclui todo envelope desse tipo da atualização da lista. `app/chamados/services/fio.py:1295`, `:1341-1373`, `app/templates/chamados/painel_gestao.html:368`.
-
-**Conserto** — em `painel_gestao.html:364-368` e no envelope da resposta, identificar se houve alteração efetivamente gravada. Atualizar a lista quando houve escrita, inclusive parcial.
-
-**B4 — O lavrado pode recolocar uma contagem antiga sobre a lista nova.**
-
-O escritor calcula o placar, realiza outras contas e somente ao final grava `lavrado_em`. Uma decisão humana e a atualização da lista podem ocorrer entre esses momentos. O placar anterior ganha carimbo posterior ao da lista e passa pela comparação do navegador. `app/core/management/commands/lavrar_badge_navbar.py:39`, `:65`, `:92-93`, `app/templates/chamados/painel_gestao.html:339-356`.
-
-Além disso, um placar genuinamente mais novo altera o número da pílula sem alterar as linhas correspondentes.
-
-**Conserto** — corrigir a referência temporal do dado no escritor e fazer a atualização das pílulas de trabalho acompanhar a atualização da lista. `app/chamados/services/painel.py:233`, `app/templates/chamados/painel_gestao.html:339`.
-
-**B5 — Devolver pode anunciar sucesso sem devolver o chamado à fila.**
-
-Um chamado silenciado e posteriormente encerrado por motivo comum continua elegível ao botão. A transição para encerrado não limpa os campos do silêncio. Para pessoa ativa, a porta apenas levanta o silêncio, mantém o encerramento, escreve nota de devolução e retorna sucesso. `app/chamados/models.py:262`, `app/chamados/views_arquivar.py:81-106`, `:199`.
-
-Em dois pedidos concorrentes, a releitura sob trava existe, mas a porta não verifica novamente se ainda há devolução a fazer. O segundo pedido pode escrever outra nota de resgate mesmo quando `arquivo.levantar` retorna `False`. `app/chamados/models.py:1560`, `app/chamados/services/arquivo.py:194-198`, `app/chamados/views_arquivar.py:93-106`.
-
-**Conserto** — alinhar o botão à pré-condição real da porta e fazer a conferência sob a trava, antes da nota de sucesso. `app/chamados/views_arquivar.py:81-106`, `:199`.
-
-**B6 — Perda do filtro por pessoa na detalhada.**
-
-O clique anterior abria o fio e filtrava por colaborador, guardando página e rolagem para retornar. O novo clique somente abre o fio. Restou apenas a função para limpar um filtro recebido por endereço. Remoção adicional demonstrada em x_2 e no código atual. `app/templates/chamados/partials/_lista_chamados.html:44`, `app/templates/chamados/painel_gestao.html:670-673`.
-
-**Conserto** — preservar a funcionalidade do filtro por pessoa e sua volta, mantendo a abertura explícita do fio.
-
-**B7 — Incompatibilidade durante a subida.**
-
-- Molde novo com servidor antigo. Mensagens aparece sem sua seleção correspondente e sem os dados novos do placar. `app/templates/chamados/painel_gestao.html:46`, `:379`, `app/chamados/services/painel.py:238-242`, `:349-350`.
-- Página antiga ainda aberta com servidor novo. A gaveta nova chama `buscarArquivados` e `devolverChamado`, cujas definições agora estão na página principal nova. A página antiga não recebeu essas definições. `app/templates/chamados/partials/_busca_arquivados.html:5`, `:22`, `:56`, `app/templates/chamados/painel_gestao.html:447-466`.
-
-**Conserto** — manter compatibilidade dos handlers da gaveta e habilitar os novos controles quando o produtor correspondente estiver disponível.
-
-**B8 — Cobrar TODOS pode interpretar a busca diferentemente da lista.**
-
-O campo correto passou a viajar. Entretanto, a lista usa `f_q` diretamente, enquanto a cobrança aplica `.strip()` aos filtros. Uma busca contendo espaços nas extremidades pode selecionar conjuntos distintos, embora a confirmação anuncie os filtros da tela. `app/templates/chamados/painel_gestao.html:62`, `:71`, `app/chamados/services/painel.py:118-123`, `app/chamados/views_cobrar.py:160-174`.
-
-**Conserto** — uniformizar a normalização do texto na fonte compartilhada dos filtros.
-
-**B9 — Pronto ainda não demonstrado integralmente.**
-
-O ensaio no navegador utiliza três pessoas. O ensaio de 6.000 chamados verifica consultas pelo cliente Django. São provas distintas. `app/chamados/tests/test_smoke_central_limpa.py:85-99`, `app/chamados/tests/test_central_rapida.py:94-116`.
-
-O caso de origem completo no navegador real, as fotos das três telas e o resultado individual de p12 no anexo x_4 permanecem [nao verificado].
-
-**Conserto** — completar a prova exigida pelo aval e apresentar os resultados correspondentes ao código final.
-
-## Respostas às 13 perguntas
-
-**1. Pílulas.** Há um único juiz para Validar, Cobrar e Decidir. Contagens e seleção usam a mesma partição, nos dois modos, considerando os filtros de busca, empresa, praça, pessoa e urgência. Ressalvas B1 e B4. `app/chamados/services/painel.py:113-131`, `:234-235`, `:336-356`.
-
-**2. Mensagens.**
-
-| Conteúdo | Conta como não lido? | Pode aparecer como última mensagem? |
-|---|---|---|
-| Mensagem do colaborador | Sim | Sim |
-| Mensagem humana do DP | Não | Sim |
-| Nota de sistema | Não | Não |
-| Cobrança do DP | Não | Não |
-| Aviso de comprovante | Sim | Não |
-| Nota automática atribuída ao colaborador | Sim, se estiver na fila | Sim |
-| Chamado arquivado, registrado ou encerrado | Não | Sim, se a pessoa tiver outro chamado na lista |
-
-`app/chamados/services/painel.py:238-242`, `:510-515`, `app/chamados/tests/test_central_rapida.py:167-183`.
-
-O comprovante conta expressamente como aviso por ler no teste. A intenção de incluí-lo na pílula, diante do termo *mensagem* no aval, permanece [nao verificado]. As falhas comprovadas estão em B1 e B2. [nao verificado]
-
-**3. Atualização imediata.** Cobrança individual, cobrança em massa, validação inline e devolução chamam a lista novamente após sucesso. `app/templates/chamados/partials/_js_cobranca.html:56`, `app/templates/chamados/partials/_lista_chamados.html:132`, `app/templates/chamados/painel_gestao.html:85`, `:463`.
-
-Há recusa com tipo `aviso` que solicita lista novamente, pois a condição filtra somente `erro`. O ciclo da lista termina no próprio swap. `app/chamados/services/fio.py:1378`, `app/templates/chamados/painel_gestao.html:363-368`.
-
-A proteção contra resposta atrasada está presente e tem teste específico. O relógio local do navegador afeta o agendamento do tick, enquanto a comparação de frescor usa carimbos do servidor. B3 e B4 continuam procedentes. `app/templates/chamados/painel_gestao.html:339`, `:374-376`, `app/chamados/tests/test_smoke_central_limpa.py:101-121`.
-
-**4. Página 2.** Ao desaparecer o último caso da última página, a atualização pede a página corrente e o `Paginator.get_page()` ajusta para a última página existente. A tela então adota o número devolvido. `app/chamados/services/painel.py:362`, `:504`, `app/templates/chamados/painel_gestao.html:366`, `:434`. Ensaio específico de decidir o último caso da página 2 [nao verificado].
-
-**5. Devolver.** Permissão `gerir_chamados`, POST e recusa por departamento estão na porta existente. Há exigência de motivo para reabertura de desligado. O motivo não é exigido pelo servidor para simplesmente levantar o silêncio de um chamado ainda vivo. `app/chamados/views_arquivar.py:60-93`. As falhas de encerramento e concorrência estão em B5.
-
-**6. Cobrar TODOS.** Prévia e envio compartilham os filtros capturados e o envelope assinado delimita os destinatários autorizados pela confirmação. O verbo da pílula ativa não é enviado. A confirmação anuncia a fila Cobrar, independentemente da pílula ativa. `app/templates/chamados/painel_gestao.html:62-81`, `app/chamados/views_cobrar.py:163-174`, `:219-235`. Divergência de normalização em B8.
-
-**7. Portas existentes.** Inconsistências por posto conserva a rota e a view. A retirada de seu botão foi autorizada. Histórico virou a gaveta Arquivados, o telefone permanece na conversa e a abertura por endereço explícito é preservada. `app/colaboradores/urls.py:84`, `app/colaboradores/views.py:3389`, `app/templates/chamados/painel_gestao.html:416-418`, `:468-485`, `app/templates/colaboradores/partials/_cabecalho_ficha.html:9`. A perda adicional é B6.
-
-**8. Teclado, foco e 375 px.** Resumo usa botão nativo. A detalhada aceita Enter e Espaço. A restauração de foco procura a linha substituída quando o elemento anterior saiu do DOM. Se o foco estiver em um campo conectado na conversa, essa condição não o retira. `app/templates/chamados/partials/_lista_resumo.html:48`, `app/templates/chamados/partials/_lista_chamados.html:36`, `app/templates/chamados/painel_gestao.html:304-312`. O teste contempla mouse a 375 px e teclado a 1366 px. `app/chamados/tests/test_smoke_central_limpa.py:48-99`.
-
-**9. Escape.** Nos três moldes examinados, nome, assunto e mensagem passam pelo escape do template, e nome inserido em JavaScript usa `escapejs`. Os atributos textuais são delimitados por aspas. `app/templates/chamados/partials/_lista_resumo.html:48-63`, `app/templates/chamados/partials/_lista_chamados.html:37-59`, `app/templates/chamados/partials/_busca_arquivados.html:45-46`.
-
-**10. Consultas.** O resumo carrega colaboradores, posto, empresa e últimas mensagens por lote. Propostas passam a uma requisição limitada a 25 pessoas. `app/chamados/services/painel.py:503-515`, `app/chamados/views.py:890-898`. Há saldo na detalhada e nas contas da abertura, descrito em L1.
-
-**11. Subida.** Há quebra funcional nos dois sentidos descritos em B7. Gravação automática indevida decorrente especificamente dessa incompatibilidade [nao verificado].
-
-**12. Outras telas.** A cobrança compartilhada continua disponível na casca administrativa. O novo refresh é condicionado à existência de `atualizarListaCentral`. Meus Arquivados possui consulta própria. Não encontrei chamador de produção restante de `arquivarChamado`. `app/templates/base.html:400`, `app/templates/chamados/partials/_js_cobranca.html:56`, `app/templates/chamados/partials/_meus_arquivados.html:59`. A incompatibilidade de `buscarArquivados` está em B7.
-
-**13. Testes, órfãos e teto.** Abaixo. [nao verificado]
-
-## LISTA
-
-1. **Consultas e contas remanescentes.** A detalhada lê `atribuido_a` sem incluí-lo no `select_related`. A abertura completa ainda calcula contadores antigos que perderam a exibição central. `app/chamados/services/painel.py:101-104`, `:215-229`, `app/templates/chamados/partials/_lista_chamados.html:99-102`.
-2. **L-111.** A retirada do escritor de `__qcSticky` deixou seu leitor dormente. Também permanecem `RESUMO_ON`, `montarResumo` e `colapsarNomes`, sem função efetiva. Limpar no marco. `app/templates/chamados/partials/_lista_chamados.html:146-154`, `app/templates/chamados/painel_gestao.html:393`, `:403-413`, `app/docs/LEIS.md:139`.
-3. **Raio-X com Mensagens ativa.** O novo verbo chega à lente, que o converte em seleção geral de acionáveis. `app/templates/chamados/painel_gestao.html:639`, `app/chamados/views.py:1688-1690`.
-4. **Foco e rolagem.** A conversa não possui transferência explícita de foco ao abrir nem retorno de foco à linha ao fechar. A rolagem restaurada pode ficar diferente quando a página diminui. `app/templates/chamados/painel_gestao.html:304-312`, `:510-559`, `:575-580`.
-
-## Teto e prova
-
-Minha contagem das linhas adicionadas nos patches fornecidos, excluindo os cabeçalhos do diff:
-
-| | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| Adições em x_2 e x_3 | 320 | 417 |
-| Teto | 350 | 450 |
-| Saldo | 30 | 33 |
-
-Os dois arquivos de testes novos somam 383 linhas. A conferência independente da diferença contra `e5ee05243` ficou indisponível porque a cópia não contém `.git`. Contagem contra o histórico real [nao verificado].
-
-Os testes novos cobrem leitura, recortes, consultas, permissão, atualização simples, resposta atrasada e devolução. As alterações de testes existentes acompanham majoritariamente a retirada autorizada da interface antiga. `app/chamados/tests/test_central_rapida.py:78-228`, `app/chamados/tests/test_smoke_central_limpa.py:37-155`.
-
-Tempos informados em x_4, em segundos:
-
-| Operação | Antes mediana / pior | Depois mediana / pior |
-|---|---:|---:|
-| Abrir | 0,467 / 1,089 | 0,423 / 0,620 |
-| Validar | 0,286 / 0,395 | 0,202 / 0,413 |
-| Cobrar | 0,212 / 0,285 | 0,164 / 0,360 |
-| Decidir | 0,336 / 0,546 | 0,221 / 0,422 |
-| Mensagens | 0,331 / 0,556 | 0,224 / 0,411 |
-
-Os tempos apresentados atendem ao alvo. A execução no hash informado e os resultados dos defeitos plantados constam do anexo, sem execução independente nesta leitura [nao verificado].
-
-**Pouso retido pelos nove bloqueios**, conforme o princípio de `CLAUDE.md:166-172`. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_8663 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8665 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
