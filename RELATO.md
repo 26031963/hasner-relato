@@ -20086,6 +20086,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 07:05:50 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:734ae4f7d3 (1745 car., na trilha privada)
+
 **30/12 06:35:49 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e24764bcd0 (3728 car., na trilha privada)
 
 **30/12 06:15:38 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:4734f4a7bd (1131 car., na trilha privada)
@@ -29952,3 +29954,13 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 07:05 colhido CENTRAL-DE-ACAO-LISTA-F5 ensaio_f3i/r.rc (07:01 rc=1): ensaio de 600 pessoas; o ensaio leu a conversa antes de ela chegar, a tela está certa
 - 07:05 colhido CENTRAL-DE-ACAO-LISTA-F5 ensaio_f3h/r.rc (07:02 rc=1): os tempos passam com folga, 0,19 s no comum e 0,26 s no pior caso, contra 0,5 e 1 s; as fotos saíram; volume e seta caíram por espera errada do ensaio
 - 07:05 colhido CENTRAL-DE-ACAO-LISTA-F5 ensaio_f3j/r.rc (07:04 rc=1): a seta aberta em página nova guarda filtro, pílula e página e não abre conversa; o volume caiu por ler a lista velha, relançado em ensaio_f3k
+- 07:07 colhido CENTRAL-DE-ACAO-LISTA-F5 ensaio_f3k/r.rc (07:05 rc=0): 600 pessoas e 6.030 chamados no navegador, larguras 1366 e 375: ordem, pílulas, recortes, última fala, leitura carimbada e lista atualizada, tudo certo
+- 07:07 colhido CENTRAL-DE-ACAO-LISTA-F5 r_f3v5/r.rc (07:06 rc=0): os seis grupos do código certo passam e os três defeitos caem; a fatia 3 está na quinta leitura
+- 07:07 colhido CENTRAL-DE-ACAO-LISTA-F5 r_porta3/r.rc (07:05 rc=1): 786 testes verdes e os três defeitos pegos; um teste de navegador caiu porque o Chrome não encerrou no prazo com a pista cheia, repetido sozinho em r_porta3b
+- 07:07 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 verif_v4/r.rc (07:06 rc=0): achado, dois pontos da mesma classe de antes (um aviso que some quando a releitura falha, e o cursor que volta ao lugar errado); vai ao LACO em laco_v3
+- 07:07 LACO GESTAO-DE-CAMPO-PAGINA-UNICA-F3: mesma classe em duas leituras seguidas; Codex decide entre subir com a lista, reduzir ou encerrar
+- 07:08 colhido PWA-FILA-OFFLINE-400 verif_v4b/r.rc (07:06 rc=0): achado, seis pontos; um é regressão da volta (a batida com rede espera o banco do aparelho), dois são de prova e de ordem de subida; as três voltas acabaram, vai ao LACO em laco_v4
+- 07:08 LACO PWA-FILA-OFFLINE-400: mesma classe em duas leituras; Codex compara cada ponto com o que está no ar hoje e decide entre reduzir e encerrar
+- 07:08 colhido CENTRAL-DE-ACAO-LISTA-F5 r_porta3b/r.rc (07:07 rc=0): o teste que caíra com a pista cheia passa sozinho em 10 s
+- 07:08 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_porta4/r.rc (07:06 rc=0): porta da Resolver, segunda leitura VERDE, nada segura, três itens na lista; falta o ensaio das quatro contas no navegador, a suíte e a leitura final
+- 07:09 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 r_v3f/r.rc (07:08 rc=1): o quadro apagado na espera é legível na foto, e as duas filas com aviso igual passam; o arrasto caiu por erro do ensaio (o movimento saía sem o botão apertado) e a gaveta por uma releitura não prevista nele; refeito em r_v3h
