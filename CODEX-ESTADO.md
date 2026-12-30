@@ -1,7 +1,99 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 21:15** · publicado em **29/12/2026 21:18** (UTC-3)
+> Ultima resposta processada: **29/12/2026 21:23** · publicado em **29/12/2026 21:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 21:23 · sessao b72e592a71fa · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutantes e suíte | onde: app/chamados/views_resolver.py:494
+
+Junção concluída na cópia, sem commit. Medição por `git diff --numstat` contra a BASE: **24/25 linhas de produto e 32/60 de teste**. `git diff --check` sem apontamentos. [nao verificado]
+
+### Os oito trechos
+
+1. `app/chamados/urls.py:32` — rota do aviso ADMIN e duas rotas dos botões.
+2. `app/chamados/views_resolver.py:13` — `Http404`, `HttpResponse` e `JsonResponse`.
+3. `app/chamados/views_resolver.py:30` — permissões do ar e funções de cobrança e validação dos botões.
+4. `app/chamados/views_resolver.py:37` — resposta de ação e descrição da escala preservadas.
+5. `app/chamados/views_resolver.py:47` — guarda canônica do ar.
+6. `app/chamados/views_resolver.py:491` — contexto do aviso ADMIN e dos dois botões.
+7. `app/templates/chamados/partials/_js_resolver.html:707` — mensagem “Abrindo conversa…” com o argumento `coletivo`.
+8. `app/templates/chamados/resolver.html:41` — datas digitáveis do ar preservadas.
+
+### Itens 2, 3 e 4
+
+- **F5-51:** juiz único em `app/colaboradores/mixins.py:368`, usado também na origem dos atos em `app/chamados/views.py:58`.
+- **F5-50:** imports recompostos e chamadas ligadas às portas existentes de cobrança e validação. `app/chamados/views_resolver.py:31`, `app/chamados/views_cobrar.py:153` e `:495`.
+- **F5-52:** campos e endereços do link antigo retirados da Central, da lista e da gaveta. A seta Central permanece. Nenhum botão depende exclusivamente daquele campo. `app/chamados/views.py:873`, `app/chamados/views_resolver.py:464`, `:553`, `app/templates/chamados/resolver.html:26` e `app/templates/chamados/partials/_resolver_pessoa.html:197`.
+
+### Testes [nao verificado]
+
+Nos cinco arquivos autorizados, **107 → 109 métodos de teste**. Dois novos e um reforçado, sem retirada dos anteriores. [nao verificado]
+
+| Selo | Mutante que deve fazê-lo falhar |
+|---|---|
+| `test_resolver_mais_portas.py:326` | Restaurar o juiz duplicado ou ignorar o juiz canônico na guarda. |
+| `test_resolver_mais_portas.py:338` | Restaurar a propagação do envelope antigo nos endereços da Resolver. |
+| `test_resolver_conversa.py:239` | Retirar a mensagem específica de abertura da conversa. |
+
+**[nao verificado]** RED executado, morte dos mutantes, suíte e caso de origem no navegador. A certificação permanece com o Code e o opus verificador. [nao verificado]
+
+Juízes novos: **0**.
+
+## 29/12 21:20 · sessao 337b5cd906cd · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 8 | proximo: leituras dos itens (2) e (4) | onde: app/colaboradores/mixins.py:368
+
+**DIVERGENCIA**
+
+Nenhuma encontrada. As emendas expressas autorizam a abertura da Resolver e preservam as portas dos atos existentes. app/docs/CORTES.md:2031,2134,2980.
+
+**ENTRADA-DE-OBRA**
+
+- (a) Ainda não faz. A Central exige `_is_gestor`, enquanto a Resolver exige também `ver_saude_sistema`. app/chamados/views.py:836; app/colaboradores/mixins.py:368.
+- (b) Nenhum cálculo de folha, ponto ou batida precisa mudar. app/chamados/views_resolver.py:485,520.
+- (c) Cadastro ou aviso não resolvem a diferença de acesso entre as telas. app/colaboradores/mixins.py:368.
+- (d) A virada mantém as perguntas a `tem_acao` e altera sua fonte. A obra pode consumir essa função existente. app/docs/CORTES.md:2921.
+- (e) Teto explícito no aval fornecido, 40 linhas de produto, 150 de teste, uma volta. Lista com uma leitura e uma conferência. CLAUDE.md:277. [nao verificado]
+
+**OBSERVACAO**
+
+1. Item (1) — A Central usa grupos e `is_staff`. A integração deve preservar essa pergunta, inclusive perante a futura virada das contas. app/chamados/views.py:36,47.
+2. Item (1) — Conta Campo permanece sem login próprio. Supervisor de posto mantém seu recorte de escala e a recusa de edição. app/docs/CORTES.md:3573,2890; app/api/login_helpers.py:156.
+3. Item (1) — O fio já permite ao gestor consultar pessoas sem recorte. A Resolver acrescenta previsto, batidas e respostas do dia. Documento de ausência, HE e espelho conservam suas travas particulares. app/chamados/views.py:772,805,878; app/chamados/services/resolver.py:360; app/chamados/services/resolver_caso.py:224; app/chamados/views_resolver.py:435.
+4. Item (2) — Encerrar e reabrir disputa aceitam `is_staff` além do grupo TI. É matéria do AVISO determinado pelo aval. app/chamados/views_disputa_admin.py:38; app/chamados/services/acoes_disputa.py:275.
+5. Item (2) — Tela e servidor devem compartilhar a pergunta de permissão de cada ato, inclusive área responsável e alcance. app/docs/LEIS-UI.md:23,39; app/chamados/utils.py:76.
+6. Item (4) — Batida sem localização continua decidida no detalhe até existir destino para a limpeza. Preservar também as condições do Raio-X e do aceite das cobranças. app/docs/CORTES.md:2284,2291.
+7. Item (4) e REGISTRAR — Inventariar fio, detalhe, páginas e links, mantendo a limpeza condicionada a outro aval. app/docs/CORTES.md:2114,2118,2987.
+8. EMENDA, VEZ e QUEM E COMO — Compatíveis com a ordem das contas e o rito de mão única. Registrar censo dos consumidores e triagem dos achados. app/docs/CORTES.md:3460,3581; .claude/skills/cura-e-selos/SKILL.md:32,38.
+
+**PLANO DA SESSAO**
+
+- 1 e 2 — Compatíveis com a entrada e a comparação prévia das permissões. CLAUDE.md:255; app/docs/CORTES.md:2134.
+- 3 e 4 — Lista em leitura e construção posterior em cópia, dentro da autorização. CLAUDE.md:33; app/docs/CORTES.md:2119.
+- 5 — Rito correto, incluindo volta intermediária, certificação e leitura final. CLAUDE.md:150; .claude/skills/suite-e-pistas/SKILL.md:46.
+- 6 e 7 — Compatíveis com a espera expressa no aval e a prioridade das contas. app/docs/CORTES.md:3460,3581.
+- 8 e Proibido — Compatíveis. A mudança autorizada é de acesso à Resolver e igualdade das guardas, preservando os escritores e as regras de decisão. app/core/portas.py:254; app/chamados/views_resolver.py:485.
+
+**NAO VERIFICADO**
+
+- Hash Git, registro dos dois cortes das 21h, código reunido dos demais botões, condição efetiva de produção e quantidade de contas para o AVISO. [nao verificado]
+
+**5. Os quatro lugares do ADMIN**
+
+- Calendário — app/colaboradores/views.py:2309.
+- Rota do botão — app/chamados/views_resolver.py:70.
+- Pessoa na página — app/chamados/views_resolver.py:316.
+- Quadro na gaveta — app/chamados/views_resolver.py:399.
+- Nenhum quinto consumidor ADMIN encontrado. O futuro botão da Central será consumidor da porta geral, conforme o anexo. app/chamados/views_resolver.py:42; [nao verificado] na cópia futura.
+
+**6. O QUE SEGURA O POUSO** [nao verificado]
+
+- Qualquer ato permitido na Resolver e negado pela Central. app/docs/LEIS-UI.md:23.
+- ADMIN acessível a quem não tem a permissão exigida. app/colaboradores/mixins.py:368.
+- Outros botões no ar e autorização expressa após o teste do titular. [nao verificado] [nao verificado]
+- Tabela completa, caso de origem com quatro contas, RED e defeitos plantados, volta intermediária verde, suíte certificada, bateria e APROVA-DIFF. CLAUDE.md:22,46,150,177; .claude/skills/suite-e-pistas/SKILL.md:46.
+- Merge e deploy no mesmo ato. .claude/skills/raias-e-pouso/SKILL.md:19.
 
 ## 29/12 21:15 · sessao 00735546682b · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -882,395 +974,4 @@ Dois schemas reais: a ausência dessa prova específica não bloqueia pelo contr
 
 Os demais portões obrigatórios continuam exigíveis, inclusive a suíte verde na árvore do pouso. `CLAUDE.md:175-178`. Certificação independente [nao verificado]. [nao verificado]
 
-## 29/12 20:19 · sessao c49e00fdd0d7 · O280 · leitura · origem=Code
-
-RESUMO: achado | proximo: executar a sonda na sombra | onde: app/ponto/motor_calculo_v2.py:3102,3975
-
-## 1. Caminho real do reflexo
-
-Há **dois pontos de cálculo** que retiram a dobra de feriado da base.
-
-| Função | Local |
-|---|---|
-| `MotorBase.calcular_mes` | `app/ponto/motor_calculo_v2.py:2690,3102` |
-| `MotorComercial.calcular_mes` | `app/ponto/motor_calculo_v2.py:3786,3975` |
-
-O comercial recalcula o reflexo depois de recalcular as horas extras. A sonda precisa alterar os dois pontos. `app/ponto/motor_calculo_v2.py:3944-3991`
-
-A entrada mensal é `recalcular_fechamento_mes()`. Ela resolve as escalas e os insumos da competência, chama `apurar_por_fatia()` e reúne os resultados dos motores. `app/ponto/services/fechamento.py:654,977-1011,419-439`
-
-| Destino | O que acontece | Fonte |
-|---|---|---|
-| Mensal | Grava `horas_reflexo_dsr` com quatro casas decimais | `app/ponto/services/fechamento.py:1383,1443` |
-| DiaPago | Guarda o reflexo na linha de ajuste mensal | `app/ponto/services/dia_pago.py:367-382` |
-| Tela | Exibe DSR em horas | `app/templates/ponto/_fech_linha.html:52` |
-| TXT | O campo não gera evento de exportação | `app/folha/export.py:507-529` |
-| Recibo | O Domínio calcula o próprio reflexo. O sistema importa o PDF | `app/folha/export.py:521-528`, `app/holerite/motor.py:490-507` |
-
-**Consequência financeira:** o reflexo calculado pelo motor aparece no mensal e na tela. A mudança isolada desse campo não gera uma nova rubrica no TXT. O valor efetivamente pago nos recibos de novembro e dezembro está [nao verificado].
-
-## 2. Roteiro da medida
-
-A sessão deve disponibilizar o roteiro em `logs/sombra/o280_dsr.py` e executar na raiz operacional:
-
-```bash
-SOMBRA_ARVORE=/home/ronald/codex_ws/cec2fe93bfa50605bf34a9743be70f2205d2c724/app bin/sombra.sh --rodar o280_dsr.py o280_dsr
-```
-
-A porta aceita o nome do script e um rótulo. `bin/sombra.sh:179-192,618-628`
-
-O roteiro faz três passadas por pessoa. A primeira usa o motor original, a segunda comprova a reprodução do original recompilado em memória e a terceira inclui a dobra. Usa a porta de leitura com `calcular_devido=True`, inclusive nas competências guardadas. `app/ponto/services/fechamento.py:654-683,801-819`
-
-A unidade da comparação será o minuto correspondente ao reflexo mensal arredondado a quatro casas decimais. A mediana considera as pessoas cujo reflexo mudou. `app/ponto/services/fechamento.py:1383`
-
-```python
-import inspect
-import logging
-import io
-import time
-
-from collections import Counter
-from contextlib import redirect_stdout, redirect_stderr
-from decimal import Decimal
-from statistics import median
-
-from django.db import connection, transaction
-from django.utils import timezone
-
-from ponto import motor_calculo_v2 as motor
-from ponto.services import fechamento as servico
-
-
-# Dois sitios reais do DSR:
-# app/ponto/motor_calculo_v2.py:3102,3975
-TERMO = " - p.minutos_extra_100_feriado"
-
-CLASSES = (
-    motor.MotorBase,
-    motor.MotorComercial,
-)
-
-COMPETENCIAS = ((11, 2026), (12, 2026))
-PARTES = 1
-
-
-class SemApuracao(Exception):
-    pass
-
-
-class ControleDivergente(Exception):
-    pass
-
-
-class AlteracaoIndevida(Exception):
-    pass
-
-
-def preparar_codigos():
-    codigos = []
-
-    for classe in CLASSES:
-        funcao = classe.__dict__["calcular_mes"]
-        fonte = inspect.getsource(funcao)
-
-        if fonte.count(TERMO) != 1:
-            raise AlteracaoIndevida()
-
-        original = funcao.__code__
-        alternativas = []
-
-        for texto in (fonte, fonte.replace(TERMO, "", 1)):
-            ambiente = dict(funcao.__globals__)
-            exec(
-                compile(
-                    f"class {classe.__name__}:\n{texto}",
-                    inspect.getsourcefile(funcao),
-                    "exec",
-                ),
-                ambiente,
-            )
-
-            codigo = ambiente[
-                classe.__name__
-            ].calcular_mes.__code__
-
-            if codigo.co_freevars != original.co_freevars:
-                raise AlteracaoIndevida()
-
-            alternativas.append(codigo)
-
-        codigos.append(
-            (funcao, original, *alternativas)
-        )
-
-    return codigos
-
-
-def selecionar_modo(codigos, modo):
-    for funcao, original, controle, variante in codigos:
-        funcao.__code__ = (
-            original, controle, variante
-        )[modo]
-
-
-def minutos(horas):
-    return Decimal(str(horas or 0)) * 60
-
-
-def apurar(pk, mes, ano, agora):
-    # Porta real, inclusive para competencia guardada.
-    # app/ponto/services/fechamento.py:654-683
-    referencia = servico.vinculo_de_referencia
-    dados = {}
-
-    def capturar_referencia(*args, **kwargs):
-        escala = referencia(*args, **kwargs)
-        dados["regime"] = (
-            escala.tipo_escala.tipo_ciclo
-            if escala else "sem_vinculo"
-        )
-        return escala
-
-    servico.vinculo_de_referencia = capturar_referencia
-
-    try:
-        with redirect_stdout(io.StringIO()):
-            with redirect_stderr(io.StringIO()):
-                retorno = servico.recalcular_fechamento_mes(
-                    mes,
-                    ano,
-                    colaborador_ids=[pk],
-                    somente_leitura=True,
-                    lavrar_dias_pagos=False,
-                    retornar_objeto=True,
-                    calcular_devido=True,
-                    propagar_falha=True,
-                    agora=agora,
-                )
-    finally:
-        servico.vinculo_de_referencia = referencia
-
-    mensal = retorno.get(pk)
-
-    if mensal is None:
-        raise SemApuracao()
-
-    # Mesmo conjunto de campos usado pela porta de leitura.
-    # app/ponto/services/fechamento.py:2271-2275
-    campos = servico._forma_da_leitura(mensal, False)
-    campos["horas_reflexo_dsr"] = mensal.horas_reflexo_dsr
-    campos["horas_extras_100_feriado"] = (
-        mensal.horas_extras_100_feriado
-    )
-
-    return campos, dados.get("regime", "sem_referencia")
-
-
-def medir_competencia(mes, ano, codigos, agora):
-    inicio = time.monotonic()
-
-    # Universo canonico.
-    # app/ponto/services/fechamento.py:511-572
-    universo = list(
-        servico.universo_da_competencia(mes, ano)
-        .order_by("pk")
-        .values_list("pk", "empresa_id")
-    )
-
-    empresas = {empresa for _, empresa in universo}
-
-    # Juiz de exportacao.
-    # app/ponto/services/fechamento.py:1881-1903
-    exportadas = servico.empresas_exportadas_no_escopo(
-        mes, ano, empresa_ids=empresas
-    )
-
-    apuradas = comparadas = feriados = controles_ok = 0
-    regimes = Counter()
-    regimes_feriado = Counter()
-    regimes_mudanca = Counter()
-    erros = Counter()
-    deltas = []
-
-    n = len(universo)
-
-    for parte in range(PARTES):
-        lote = universo[
-            n * parte // PARTES:
-            n * (parte + 1) // PARTES
-        ]
-
-        for pk, _ in lote:
-            etapa = "original"
-
-            try:
-                # Savepoint para isolar falhas de uma pessoa.
-                with transaction.atomic():
-                    selecionar_modo(codigos, 0)
-                    atual, regime = apurar(pk, mes, ano, agora)
-
-                    apuradas += 1
-                    regimes[regime] += 1
-
-                    if atual["horas_extras_100_feriado"] > 0:
-                        feriados += 1
-                        regimes_feriado[regime] += 1
-
-                    etapa = "controle"
-                    selecionar_modo(codigos, 1)
-                    controle = apurar(pk, mes, ano, agora)
-
-                    if controle != (atual, regime):
-                        raise ControleDivergente()
-
-                    controles_ok += 1
-
-                    etapa = "variante"
-                    selecionar_modo(codigos, 2)
-                    variante, regime_novo = apurar(
-                        pk, mes, ano, agora
-                    )
-
-                    # Confere que somente o reflexo mudou.
-                    outros_atual = dict(atual)
-                    outros_novo = dict(variante)
-
-                    antigo = outros_atual.pop("horas_reflexo_dsr")
-                    novo = outros_novo.pop("horas_reflexo_dsr")
-
-                    if (
-                        outros_atual != outros_novo
-                        or regime != regime_novo
-                    ):
-                        raise AlteracaoIndevida()
-
-                    delta = minutos(novo) - minutos(antigo)
-
-                    if delta < 0:
-                        raise AlteracaoIndevida()
-
-                    comparadas += 1
-
-                    if delta:
-                        deltas.append(delta)
-                        regimes_mudanca[regime] += 1
-
-            except Exception as exc:
-                causa = exc.__cause__ or exc
-                erros[(etapa, type(causa).__name__)] += 1
-
-            finally:
-                selecionar_modo(codigos, 0)
-
-    print(f"\nCOMPETENCIA {mes:02d}/{ano}")
-    print("Pessoas no universo:", n)
-    print("Pessoas apuradas:", apuradas)
-    print("Pessoas com feriado em dobro:", feriados)
-    print("Controles identicos:", controles_ok)
-    print("Pessoas comparadas:", comparadas)
-    print("Pessoas cujo reflexo muda:", len(deltas))
-    print(f"Minutos a mais: {sum(deltas):.3f}")
-    print(f"Mediana em minutos: {median(deltas) if deltas else 0:.3f}")
-    print(f"Maior aumento em minutos: {max(deltas, default=0):.3f}")
-
-    print("REGIME | APURADAS | COM DOBRA | MUDARAM")
-
-    for regime in sorted(regimes):
-        print(
-            regime,
-            regimes[regime],
-            regimes_feriado[regime],
-            regimes_mudanca[regime],
-            sep=" | ",
-        )
-
-    if not empresas:
-        situacao = "sem empresas no universo"
-    elif len(exportadas) == len(empresas):
-        situacao = "sim"
-    elif exportadas:
-        situacao = "parcial"
-    else:
-        situacao = "nao"
-
-    print("Competencia exportada:", situacao)
-    print("Empresas exportadas:", len(exportadas), "/", len(empresas))
-    print("Erros por etapa e tipo:", dict(erros))
-    print("Segundos:", round(time.monotonic() - inicio, 2))
-    print("Medida completa:", comparadas == n)
-
-
-def main():
-    logging.disable(logging.CRITICAL)
-    codigos = preparar_codigos()
-    agora = timezone.now()
-
-    try:
-        with transaction.atomic():
-            with connection.cursor() as cursor:
-                cursor.execute(
-                    "SET TRANSACTION ISOLATION LEVEL "
-                    "REPEATABLE READ, READ ONLY"
-                )
-                cursor.execute(
-                    "SELECT current_database(), current_schema()"
-                )
-
-                if cursor.fetchone() != ("sombra", "juliani"):
-                    raise RuntimeError()
-
-            print("Trocas conferidas: uma por funcao")
-            print("Banco: sombra, transacao somente leitura")
-
-            for mes, ano in COMPETENCIAS:
-                medir_competencia(mes, ano, codigos, agora)
-
-    finally:
-        selecionar_modo(codigos, 0)
-
-
-try:
-    main()
-except Exception as exc:
-    print("ERRO_FATAL:", type(exc).__name__)
-finally:
-    print("FIM")
-```
-
-O regime utilizado é o ciclo da escala de referência mensal. `app/ponto/services/fechamento.py:133-151,1103-1107`, `app/escala/models.py:173-177`
-
-A contagem de feriados inclui a dobra reconhecida no fechamento. O impacto mede a inclusão da dobra na base semanal existente do motor. `app/ponto/services/fechamento.py:1239-1255`, `app/ponto/motor_calculo_v2.py:3101-3105,3974-3978`
-
-**Validade da sonda:** considerar o resultado completo quando o número de controles idênticos e de pessoas comparadas coincidir com o universo. O roteiro não foi executado [nao verificado].
-
-## 3. Tempo e divisão
-
-Há uma referência histórica de 399 leituras individuais em 262 segundos. `app/docs/RELATO-ARQUIVO.md:47959`
-
-Para 600 pessoas em cada competência, seriam 3.600 chamadas. Estimativa de aproximadamente **40 minutos** [nao verificado].
-
-A constante `PARTES` permite dividir o universo ordenado em lotes cuja diferença de tamanho é de, no máximo, uma pessoa.
-
-**Limite da casa:** um cliente da sombra por vez, com um CPU por container. As execuções precisam ser serializadas. `bin/recursos.sh:77`, `bin/sombra.sh:183,622`, `bin/sombra_trava.sh:18-29`
-
-## 4. Limites da leitura
-
-- O roteiro foi escrito para operar em uma transação somente leitura. A própria porta `--rodar` mantém a importação operacional da lavra na sombra e grava a saída em log. `bin/sombra.sh:135-166,623-627`
-- População, impacto em minutos e situação atual das exportações [nao verificado].
-- Uma janela de leitura excedeu o tamanho solicitado em `app/ponto/motor_calculo_v2.py:3890-4088`.
-
-## 29/12 20:18 · sessao 2f30c7fb95c6 · - · - · origem=Ronald (tmux)
-
-A entrada correta é `ponto.services.fechamento.recalcular_fechamento_mes(mes, ano, colaborador_ids=[pk], somente_leitura=True, lavrar_dias_pagos=False, retornar_objeto=True, calcular_devido=True, propagar_falha=True, agora=instante_fixo)`. Ela também calcula empresas guardadas e evita gravação. `app/ponto/services/fechamento.py:654-683,755-762,801-819`.
-
-- Universo oficial: `universo_da_competencia(mes, ano)`. `app/ponto/services/fechamento.py:511-572`.
-- Motor efetivo: montagem CCT, cálculo por fatias e soma do reflexo. `app/ponto/services/fechamento.py:977-1011,419-439`. A fábrica chama o motor v2. `app/core/regua_cct.py:480-486,509,531-541`.
-- Regime: `esc.tipo_escala.tipo_ciclo`, obtido interceptando a função `vinculo_de_referencia` que escolhe o último vínculo válido da janela. `app/ponto/services/fechamento.py:133-151,1106-1107`; `app/escala/models.py:82-100,173-177`.
-- Feriado em dobro: `fechamento.horas_extras_100_feriado`, que também inclui a classificação posterior das folgas em feriado. `app/ponto/services/fechamento.py:1239,1247-1257`.
-- Exportada: `empresas_exportadas_no_escopo(mes, ano, empresa_ids=...)`. `app/ponto/services/fechamento.py:1881-1903`.
-- Reflexo apurado é arredondado a quatro casas decimais. `app/ponto/services/fechamento.py:1383`.
-- Tempo histórico de 0,19 s por chamada e outra medição de 262 s por 399 chamadas. `app/docs/RELATO-ARQUIVO.md:39597,47959`. Para três chamadas por pessoa, 600 pessoas por mês, dois meses, a estimativa é 12–40 minutos seriais. Volume e duração atuais [nao verificado].
-
-As passadas precisam reler as batidas, pois o motor altera os objetos recebidos em memória. `app/ponto/services/fechamento.py:1054-1065`. O roteiro deve desabilitar os logs e imprimir somente tipos de exceção, pois o serviço pode registrar nomes e identificadores. `app/ponto/services/fechamento.py:1100,1273,1587-1595`.
-
-_8533 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8535 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

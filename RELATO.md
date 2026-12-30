@@ -1,4 +1,4 @@
-PAREI: ! CLEAR | espera Ronald -- (21:12 29/12) PRONTO PARA CLEAR: retomada em logs/ESCOPO-POR-BASE/RETOMADA-2912-1345.md, primeiro bloco; nenhuma pergunta aberta; nenhum agente nem espera viva na sessão, e o que roda está destacado e grava r.rc. PRIMEIRO na retomada: religar a espera única
+RESPONDIDA por PORTA-DA-RESOLVER-E-LIMPEZA-2912-2120 (21:14 29/12, aval novo do Ronald na mesma sessão): PAREI: ! CLEAR | espera Ronald -- (21:12 29/12) PRONTO PARA CLEAR: retomada em logs/ESCOPO-POR-BASE/RETOMADA-2912-1345.md, primeiro bloco; nenhuma pergunta aberta; nenhum agente nem espera viva na sessão, e o que roda está destacado e grava r.rc. PRIMEIRO na retomada: religar a espera única
 RESPONDIDA por construtor_25 (20:55, censo fechado): PAREI: censo-O280 | espera Codex
 
 RESPONDIDA por clear_auto (20:54 29/12): PAREI: ! CLEAR | espera Ronald -- (20:53 29/12) PRONTO PARA CLEAR: retomada em logs/ESCOPO-POR-BASE/RETOMADA-2912-1345.md, primeiro bloco; uma pergunta aberta, a da regra 51; nenhum agente nem espera viva na sessão, e o que roda está destacado e grava r.rc. PRIMEIRO na retomada: religar a espera única
@@ -29343,3 +29343,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 21:18 DESPACHO PORTA-DA-RESOLVER-E-LIMPEZA-2912-2120: conferência -> Codex verificador | tabela ato por ato (item 2) -> Codex leitura, sobre a junção dos botões | lista da limpeza (item 4) -> Codex leitura, já armada em limpeza/ | porta (item 1) -> Codex construtor, atrás dos botões; pouso só com a palavra do Ronald
 - 21:18 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_bot/r.rc (21:15 rc=0): botão Resolver na Central, 26 de 30 e 80 de 80; gravado em 1be49d537 (refs/rescaldo/c52-botao); prova r_bot na pista 2, 95 módulos vizinhos e 9 defeitos
 - 21:18 colhido CENTRAL-DE-ACAO-LISTA-F4 igual_fl2/r.rc (21:16 rc=1): a cópia do banco é de antes da migração de hoje e não tem data_inicio_rescisao; igual_fl3 refaz depois da cópia das 00:13; vale até lá a igual_fl1, 223 páginas iguais na mesma lógica
+- 21:22 colhido PORTA-DA-RESOLVER-E-LIMPEZA-2912-2120 r.rc (21:20 rc=0): conferência verde, 0 divergências e 8 observações; a Resolver mostra previsto, batidas e respostas que a Central não mostra, e a tabela ato por ato mede isso
+- 21:22 superado ESCOPO-POR-BASE volta_arq2f/r.rc (21:19 rc=9): passou para trás da suíte do c52 (volta_arq2g), porque os Arquivos só sobem depois da virada
+- 21:22 superado ESCOPO-POR-BASE verif_arq2f/r.rc (21:19 rc=9): trocada pela verif_arq2g
+- 21:22 MEDIDA CORRIGIDA O280 r_51: a primeira rodada (21:19) saiu rc=0 sem valer, porque o defeito em memória não se desfazia e os outros dois nem foram plantados; refeita com trava para isso
+- 21:22 MARCO c52 montado: máscara, O280 (regras 25 e 51), Resolver item 5, botão na Central, Folha fatia 1 e Rescisão, topo a0d76f9b9 (refs/rescaldo/c52-topo, cópia wt-c52-2912); cada peça com o mesmo diff da origem; volta_c52 armada atrás de r_bot e r_51, e cinco leituras do Codex (verif_c52) atrás dela
+- 21:22 clear nao dado, seguiu
+- 21:23 colhido O280 r_51/r.rc (21:22 rc=0): código certo verde; a dobra na base dá 180 em vez de 60 e derruba só o F12; um repouso só (30) e dividir pela semana toda (42,9) derrubam F12 e F12b; o motor não foi editado
