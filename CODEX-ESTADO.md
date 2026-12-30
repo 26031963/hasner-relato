@@ -1,7 +1,90 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 18:49** · publicado em **30/12/2026 18:49** (UTC-3)
+> Ultima resposta processada: **30/12/2026 18:55** · publicado em **30/12/2026 18:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 18:55 · sessao 563d1be46afa · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: recortar o texto e medir o Confirmar | onde: CLAUDE.md:232 [nao verificado]
+
+**1. Texto da Resolver — VERDE.** O corte após esgotar o teto é permitido. CLAUDE.md:232-233. [nao verificado]
+- Obs. 1 — Preservar os textos anteriores nos demais casos e conferir lista viva, lavrada, gaveta e botão. app/docs/CORTES.md:4082.
+- Obs. 2 — O crivo também alcança 00:00. A opção Outro horário depende de disputa aberta. app/chamados/services/materializacao.py:725-735; app/chamados/services/resolver_caso.py:124-128.
+
+**2. Frases embaixo dos botões — VERDE.** Encerramento expressamente autorizado pelo aval. x_1_aval.txt:1 (anexo). [nao verificado]
+
+**3. Confirmar diz quantas — VERDE.** A função indicada realmente fornece o conjunto percorrido pela gravação. app/chamados/services/materializacao.py:2450-2457,2539-2542.
+- Obs. 3 — Completar a ENTRADA-DE-OBRA antes da construção, inclusive impacto e limite de 10 colaboradores. CLAUDE.md:258-284. Medida em produção [nao verificado].
+- Obs. 4 — Contar separadamente as outras respostas candidatas ao processamento, que podem sofrer recusa. app/chamados/services/validacao.py:914-935.
+- Obs. 5 — Usar o dia do turno pela função existente. app/chamados/juizes.py:373-377.
+
+**4. Rito — VERDE.** Compatível com RED, cópia, verificação proporcional, suite certificada e pouso atômico. CLAUDE.md:150-178; .claude/skills/raias-e-pouso/SKILL.md:41-49.
+
+Registro do aval novo na cópia [nao verificado].
+
+## 30/12 18:53 · sessao b1d4c21aedfa · HAIKU-OPERADOR-FAZ · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar suíte e mutantes | onde: app/chamados/tests/test_fila_validar_lote.py:464
+
+Diff entregue sem commit. **+8/-1 linhas de teste, zero linhas de produto e sete asserções preservadas**, conferidas por AST. [test_fila_validar_lote.py:464](app/chamados/tests/test_fila_validar_lote.py#L464)
+
+- D-1 e D-2. `colaborador_id` presente e 201 perguntas gravadas por `bulk_create`, vinculadas à disputa real. (`:469-481`)
+- D-3. API, tela e prévia continuam lendo a lista dublada. As PKs explícitas são 1–201 e nenhuma pergunta é criada posteriormente pelo teste. (`:482-519`) [nao verificado]
+- D-4. A API mantém a ordem decrescente. Tela e Central mantêm as primeiras 200 referências em ordem crescente. Nos três casos do chat, o filtro do banco preserva essas referências e o rótulo continua vindo da mesma fila. (`:490-519`, `app/core/views_ia.py:153-208`)
+
+O ponto ainda sujeito a falha em execução é a confirmação na linha 516, incluindo o consumo da proposta da sessão. [não verificado]
+
+**Mutantes para o Code**
+
+- Retirar `colaborador_id` da linha 472 reproduz o erro de x_1.
+- Retirar o `bulk_create` da linha 477 deve produzir “Pessoa indisponível.” e derrubar a asserção da linha 516.
+
+Sintaxe e diff conferidos. Suíte e mutantes não executados, conforme a restrição do brief. [não verificado] [nao verificado]
+
+## 30/12 18:53 · sessao 794096c4e42c · O280 · construtor · origem=Code
+
+RESUMO: verde | proximo: certificação pelo Code e verificação pelo opus | onde: app/ponto/turnos.py:1575
+
+**Decisões executadas**
+
+- **S-1:** último trecho fechado alimenta o teto e a verificação de disputa. O fechamento continua dependendo de `t.saida`. `app/ponto/turnos.py:1575,1592,1599,1602`.
+- **S-2:** `fim_ant` exige saída real, preservando as duas possibilidades do bloco aberto. `app/ponto/turnos.py:1586,1604`.
+- **S-3:** entrada confirmada preservada. O caminho atual continua descartando a ata pela guarda `separadores_v3 is None`. `app/ponto/turnos.py:1911`.
+- **S-4:** a dúvida legítima permanece pela lei do envelope. Os três dias reais seguem [nao verificado]. `app/ponto/turnos.py:398,1586`.
+- **S-5:** as 73 linhas anteriores da tabela, numerada até 66, produziram resultados iguais na comparação em memória. A carga ORM do caso 33 ficou [nao verificado]. `app/ponto/tests/test_o280_bateria_da_lei.py:6481,6594`.
+- **S-6:** três casos acrescentados, com minutos determinados pela lei. `app/ponto/tests/test_o280_bateria_da_lei.py:6578`.
+
+**RED em memória**
+
+| Caso | BASE | Cópia |
+|---|---|---|
+| 67 — 26h52 | D+1 em dúvida | D: 171 min, D+1: 172 min certos |
+| 68 — 26h exatas | Dúvida | Dúvida |
+| 69 — entrada confirmada | 0 min | D+1: 417 min |
+
+Ensaio executado com funções do código e substitutos em memória para Django e entidades. No caso 67, usei marcos nominais para reproduzir o bloco aberto descrito no brief. `app/ponto/tests/test_o280_bateria_da_lei.py:6578,6604,6624`.
+
+**Quatro defeitos a plantar**
+
+1. Descartar `fim` quando `t.saida` estiver ausente. Caso 67 volta à dúvida. `app/ponto/turnos.py:1581`.
+2. Retirar `t.saida and` de `fim_ant`. Caso 67 gera `AttributeError`. `app/ponto/turnos.py:1604`.
+3. Restaurar o descarte integral da ata. Caso 69 perde os 417 minutos. `app/ponto/turnos.py:1911`.
+4. Permitir a emissão parcial também no caminho legado. A asserção que exige papel vazio falha. `app/ponto/tests/test_o280_bateria_da_lei.py:6640`.
+
+Os quatro defeitos foram ensaiados em memória. O caso 68 também acusou a troca de `>` por `>=` no teto. `app/ponto/turnos.py:399`.
+
+**Contagem acumulada desde 03d1f1b5**
+
+| Arquivo | Linhas introduzidas |
+|---|---:|
+| `app/ponto/turnos.py` | 33/45 |
+| `app/ponto/tests/test_o280_bateria_da_lei.py` | 42 |
+| `app/core/tests/test_medida_turno_do_par.py` | 6 |
+| **Total de testes** | **48/48** | [nao verificado]
+
+Diff entregue na cópia. Certificação da suíte e recontagem dos meses reais [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 18:49 · sessao 2ab03439137e · HAIKU-OPERADOR-FAZ · construtor · origem=Code
 
@@ -916,183 +999,4 @@ Testes escritos antes da cura. AST e `git diff --check` conferidos nos dois arqu
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 18:01 · sessao 28e78f534ef9 · ESPERA-O-ATESTADO · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 3 | proximo: restaurar o alvo do mutante C10 e repetir a prova | onde: app/chamados/tests/e3_degrau_mutantes.py:49
-
-## Bloqueio
-
-**B1. A renomeação do C10 quebrou o instrumento de mutação da E3.**
-
-O mutante `documento_da_colab` ainda procura `test_C10_documento_sem_porta_nao_da_colab`. O método agora se chama `test_C10_documento_sem_prazo_nao_da_colab`. O carregamento pelo nome antigo falhará antes de plantar o defeito, invalidando o controle verde obrigatório. `app/chamados/tests/e3_degrau_mutantes.py:49,198,217` e `app/chamados/tests/test_e3_degrau_dono_e_porta.py:156`.
-
-Restaurar o nome anterior do C10 resolve o bloqueio dentro do teto de testes. [nao verificado]
-
-## Entrega do aval
-
-| Pedido | Verificação |
-|---|---|
-| Dono no último degrau | Cumprido. `app/chamados/services/tarefa_do_dia.py:814` |
-| Frase na linha e na gaveta | Cumprido. `app/folha/retrato_folha.py:648,1246` |
-| Frase no que destrava | Cumprido. `app/folha/fora_da_folha.py:361` |
-| Prazo ausente ou vencido | Conserva o julgamento anterior. `app/chamados/services/tarefa_do_dia.py:816` |
-| Dia continua retido | Cumprido. `app/folha/fora_da_folha.py:121,258` |
-| Documento anexado devolve ao DP | Cumprido. `app/ponto/services/ausencia.py:1236` |
-| Exclusão de Cobrar todos | Cumprido. `app/chamados/views_cobrar.py:176` |
-| Aviso ao Ronald após publicação | [nao verificado] |
-
-O caso literal de 21/12, competência 01/2027, está coberto por um teste que exige retenção, dono colaborador e a frase com 05/01 nas três apresentações. `app/folha/tests/test_dono_cadastral_do_dia.py:126-156`.
-
-## Precedência
-
-- Resolver dia, DP e donos anteriormente reconhecidos conservam sua vez. A promoção exige `fio == 'nada'` após esses degraus. `app/chamados/services/tarefa_do_dia.py:787-818`.
-- Pergunta pendente no app, quando a ausência encobriu sua ação por instância, suprime o prazo da apresentação. `app/chamados/services/tarefa_do_dia.py:817-818`.
-- Fora de vínculo, isento, trancado e dia sem trabalho saem antes de receber o prazo. `app/chamados/services/tarefa_do_dia.py:232-247,309-316`.
-- Duas ausências sobrepostas seguem o desempate existente pela maior `(data, pk)`. O juiz recebe uma única ausência de cobertura. `app/ponto/turnos.py:3010-3025,3048,3555-3567`.
-
-## Dinheiro e leitores
-
-A classificação do TXT antecede a atribuição do fio. As contas e os dias retidos continuam vindo do juiz do export. `app/folha/export.py:900-902,953,1420` e `app/folha/fora_da_folha.py:148-159`.
-
-| Leitor | Efeito da mudança |
-|---|---|
-| Folha | Redistribuição de `dias_por_fio` e `dias_sem_porta`. `app/folha/fora_da_folha.py:272-297` |
-| Vigia do fio | Aumenta `fio_vivo` e `alcance_porta_app`. `app/chamados/services/vigia_fio.py:407,652` |
-| Furo sem canal | Reduz o numerador e aumenta `com_porta_app`. O cron grava a métrica. `app/chamados/services/furo_sem_canal.py:105-118`, `app/chamados/management/commands/lavrar_furo_sem_canal.py:48` |
-| Retido calado | Pode reduzir `calados` e `roteados`. `app/folha/vigia_retido_calado.py:73-97` |
-| Pauta dos discordantes | Pode retirar dias do alvo e fechar a pauta correspondente quando executado com `--apply`. É comando sob ordem. `app/ponto/services/pautas_dos_discordantes.py:95,211`, `app/config/crons.py:1603-1620` |
-| C11 | Exclui dias que ganham porta dentro do seu universo. `app/escala/services/cadastro_realidade.py:558` |
-| Backfill | Não recebe ação automática nova. Lê as ações por instância. `app/chamados/management/commands/backfill_fio_morto_e4b.py:80-118` |
-| Gestão de campo e fila | Continuam lendo exigências por pergunta e verbos. `app/core/views_gestao_campo.py:88-105`, `app/chamados/juizes.py:2870-2886` |
-
-A ação de Cobrar todos continua selecionando chamados com verbo `cobrar` e revalidando o verbo sob trava antes do envio. `app/chamados/views_cobrar.py:76,176`.
-
-## Aplicativo do colaborador
-
-- A nova classificação do dia não acrescenta perguntas à lista de pendências nem aumenta o badge. Ambos vêm da consulta por pergunta. `app/chamados/services/pergunta_no_app.py:119-171`.
-- O bloco `anexo_pendente` continua restrito aos chamados de origem `ausencia_colab`. A resposta ATESTADO cria ausência vinculada ao chamado original. `app/api/views.py:1046-1066`, `app/chamados/services/materializacao.py:1170-1178`.
-- A cobrança de documento já existente continua na rotina das 08:41. `app/config/crons.py:791`, `app/ponto/services/ausencia.py:1472-1484`.
-
-A apresentação efetiva no aplicativo nativo permanece [nao verificado].
-
-## Relógio, foto e textos
-
-`_hoje(self.agora)` usa o dia civil de São Paulo, inclusive quando já virou o dia em UTC. O próprio dia do vencimento permanece válido. `app/config/settings/base.py:95-97`, `app/chamados/veredito_lavrado.py:95-104`, `app/chamados/services/tarefa_do_dia.py:816`.
-
-A leitura de registros sem `prazo_documento` é compatível. O processo antigo também pode ler o registro novo, ignorando o campo adicional e conservando os textos anteriores durante a troca de versão. `app/folha/portas_retencao.py:150-156`, `app/chamados/services/tarefa_do_dia.py:1137-1155`. Execução simultânea das duas versões [nao verificado].
-
-Para linhas sem espera, os ramos anteriores de texto foram conservados. Os números dos donos mistos continuam calculados por conjuntos de datas distintas. `app/folha/retrato_folha.py:587-610,617-650`.
-
-Os dois imports novos não formam círculo estático. Os módulos importados mantêm suas dependências de retorno dentro das funções. `app/chamados/veredito_lavrado.py:88-104`, `app/folha/portas_retencao.py:373-374,481`.
-
-## Fila
-
-**F1. Frase vencida em foto antiga.** A linha conserva a frase lavrada mesmo após o vencimento. A gaveta reconsulta a porta vigente quando não há aviso cadastral. O frescor da foto já é determinado pela atualização do fechamento posterior à lavra, sem considerar a expiração do prazo. Trata-se da política existente de retratos gravados. `app/folha/retrato_folha.py:648-650,1233-1254,1672-1683`.
-
-**F2. Falta uma prova específica da resposta ATESTADO ao motivo `falta`.** A cena corrigida passou a usar `orfao_14h`. Na pergunta de escolha respondida pelo escritor real, a ausência nasce, mas a absorção automática percorre as perguntas de hora. A pergunta de escolha ainda viva pode exigir validação do admin, que conserva a precedência anterior. Quando essa exigência termina, o prazo vigente pode ganhar o dono colaborador. `app/chamados/tests/test_e5b_cobrar_massa.py:66`, `app/chamados/services/materializacao.py:1170-1183`, `app/chamados/services/tarefa_do_dia.py:178-180,363-371,814-818`. Prova integral desse percurso [nao verificado].
-
-**F3. Atualizar o contrato escrito de `porta_app`.** A documentação descreve exclusivamente a pergunta pendente no aplicativo, mas o novo degrau também publica essa rota para a entrega de documento. Os leitores de alcance passam a contar essa exceção mesmo sem botão de anexar. `app/chamados/services/tarefa_do_dia.py:51-53,818`, `app/chamados/services/vigia_fio.py:648-654`.
-
-## Teto e prova
-
-O diff fornecido declara 42/60 linhas de produto e 130/130 de teste. A comparação efetiva contra `6829204f66` não pôde ser conferida porque a cópia não contém metadados Git. [nao verificado].
-
-L10 e C10 conservam os mesmos corpos e as mesmas assertivas. Continuam provando o comportamento da escada inicial sem prazo. O bloqueio está na referência externa ao C10. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:95-98,156-159`.
-
-A execução de `r_1`, `r_2` e da suíte integral no hash final permanece [nao verificado]. [nao verificado]
-
-O dado fornecido prevê seis dias migrando para colaborador, em três pessoas, e um permanecendo sem responsável. A confirmação em produção e o aviso correspondente permanecem [nao verificado].
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 17:59 · sessao c24f61dd6d8b · FOLHA-GESTAO-ETAPA-4 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED, mutantes e suíte | onde: app/folha/tests/test_smoke_gestao_folha.py:695
-
-**Entrega M-1 a M-6**
-
-- **M-1.** Retirados o rótulo, o conjunto de resolvidos, a pintura e seu ouvinte. `app/templates/folha/gestao.html:45`, `_gestao_lista.html:35`, `_gestao_colunas.html:17`.
-- **M-2.** Retirados os dias do ato, os atributos exclusivos da marca e os campos adicionais das respostas. `app/templates/chamados/partials/_js_resolver_gaveta.html:217`, `_resolver_pessoa.html:10`, `app/chamados/views_resolver.py:405`.
-- **M-3.** Confirmada igualdade byte a byte com `HEAD~1` nos três arquivos solicitados, conforme x_3. `app/core/respostas.py:123`, `app/chamados/services/acoes_disputa.py:306`, `app/templates/ponto/partials/_troca_de_plantao.html:12`.
-- **M-4.** Removido o consumidor da Folha. O gancho compartilhado permanece para a releitura da tela Resolver. `app/templates/chamados/partials/_js_resolver.html:559`.
-- **M-5.** Preservados clique, foco, competência, espelho, Ficha, permissões e trava de gravação. `app/templates/folha/gestao.html:51-60`, `app/chamados/views_resolver.py:550`, `app/templates/chamados/partials/_resolver_pessoa.html:227`, `_js_resolver_gaveta.html:221`.
-- **M-6.** Provas ajustadas para igualdade das linhas e dos números da foto. Retirado o teste dos dias do encerramento parcial. `app/folha/tests/test_smoke_gestao_folha.py:695-698`, `app/chamados/tests/test_resolver_gaveta.py:179-202`.
-
-**Censo dos leitores**
-
-Saíram `diasDoAto`, `aviso.dias`, `aviso.decisao`, `data-dias-ato`, `data-periodo-de`, `data-periodo-ate`, `data-folha` da gaveta e o campo `dias` adicional das respostas.
-
-Ficaram os campos com outros leitores.
-
-- `data-folha-resolver`, usado pelo clique e pela devolução do foco.
-- `host.releitura`, usado pela Resolver.
-- `periodo_de` e `periodo_ate`, usados no período exibido.
-- `ato.dias`, usado nos dias alcançados da decisão coletiva.
-- `msg` e `tipo`, usados pelo toast compartilhado.
-
-Referências — `app/templates/folha/gestao.html:51-60`, `app/templates/chamados/partials/_js_resolver.html:559`, `_resolver_pessoa.html:23,194`, `app/templates/core/_dialogo.html:85`.
-
-**Testes alterados** [nao verificado]
-
-| Teste | Prova mantida | [nao verificado]
-|---|---|
-| Smoke do nome | Esc, foco, largura, recusa, duas decisões, zero caso, espelho, linhas e foto preservadas. `app/folha/tests/test_smoke_gestao_folha.py:637` |
-| Smoke da conversa | Conversa, cobrança, decisão nos dois lados do corte e resposta perdida. `app/folha/tests/test_smoke_gestao_folha.py:716` |
-| Competência da pessoa | Cortes diferentes por empresa e releitura do recorte. `app/chamados/tests/test_resolver_gaveta.py:179` |
-| Linha e permissões | Conteúdo da linha, Ficha, permissão e ausência da marca na lista e nas colunas. `app/folha/tests/test_gestao_folha.py:215,337` |
-
-**RED e três defeitos a plantar**
-
-1. Reintroduzir a marca após a última decisão. O smoke falha na igualdade das linhas. Esse é também o RED esperado na BASE. `app/folha/tests/test_smoke_gestao_folha.py:695`.
-2. Reintroduzir o rótulo oculto somente nas colunas. O teste de permissões falha pela presença do texto. `app/folha/tests/test_gestao_folha.py:353`.
-3. Reintroduzir a marca após resolver o dia 10/11 pelo espelho. O smoke falha na igualdade da foto. `app/folha/tests/test_smoke_gestao_folha.py:748`.
-
-**Teto do diff**
-
-| Categoria | Adicionadas | Retiradas | Teto |
-|---|---:|---:|---:|
-| Produto | 12 | 60 | 15 |
-| Testes | 24 | 37 | 30 | [nao verificado]
-
-Diff na cópia, sem commit. `git diff --check` sem apontamentos. Execução do RED, mutantes e suíte **[nao verificado]**, conforme o rito solicitado. [nao verificado]
-
-LEI-AKITA: origem=app/templates/folha/gestao.html, testemunha=chamados:resolver_pessoa, RED=test_smoke_gestao_folha, quem-mais-le=tela Resolver, juizes novos=0, padrao=Single Source of Truth.
-
-## 30/12 17:58 · sessao c900e50fd233 · AUSENCIA-UMA-VIGENTE · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 3 | commit d5916c5961ce9ac09a8cf4a484e09188c72d0010 | proximo: proteger a competência entregue | onde: app/folha/export.py:141
-
-**BLOQUEIO 1 — Competência entregue antes da mudança.**
-- A vigência consulta o horizonte por empresa e a guarda. O mapa de exceções está vazio e somente setembro consta na guarda. app/folha/export.py:130-145; app/ponto/services/fechamento.py:39.
-- Reprodução: entregar dezembro pelo código pai com o caso de origem na 8792. Após carregar este commit, abrir o cartão da mesma competência. O leitor recalcula e retira o dia que consta no TXT entregue. app/folha/views.py:314,365; app/ponto/services/fechamento.py:2282; app/relatorios/cartao_pela_celula.py:89-103.
-- RED necessário: ampliar `test_parcial_horizonte_empresa_guarda` com entrega vigente anterior ao corte e exigir preservação das datas e minutos. app/folha/tests/test_parcial_nao_e_dia.py:82. Existência desse caso em produção [nao verificado].
-
-**Conferência dos sete itens**
-
-1. **Origem:** correto. Previsto 480 min, realizado 360 min, antecipada 120 min. A parcela deixa de descontar dia e minuto. O mensal grava 2h de antecipada, a 8069 emite `000000200` uma vez, sem 8792 nem registro 11 correspondente. app/ponto/motor_calculo_v2.py:2651; app/ponto/services/fechamento.py:1288; app/folha/export.py:170,477,526,922-934. Selo em app/folha/tests/test_parcial_nao_e_dia.py:29-49.
-
-2. **Leitores:** cartão mensal, espelho, portal e PDF convergem pela mesma apuração. Rescisão também retira as datas. app/relatorios/cartao_pela_celula.py:89; app/ponto/services/espelho.py:1376; app/ponto/views.py:164; app/relatorios/pdf_espelho.py:243; app/folha/services/rescisao_txt.py:145,206.
-   - Palavra específica chega ao calendário, Gestão de campo e API do app. app/ponto/services/dia_decidido.py:556; app/colaboradores/services/calendario.py:939,982; app/templates/core/_gestao_campo_pessoa.html:41; app/api/views.py:1542. Renderização instalada do app [nao verificado].
-   - Absenteísmo conserva as ocorrências por tipo. app/relatorios/views.py:214; app/folha/export.py:175-177.
-
-3. **Vigência:** decide pela competência que contém o dia, respeitando o corte empresarial. Novembro/2026 e anteriores permanecem iguais. Ressalva do bloqueio 1. app/ponto/janelas.py:36-46,72; app/folha/export.py:135-145.
-
-4. **Demais descontos:** a exclusão é restrita aos dois tipos aprovados. Falta verdadeira conserva sua parcela, salvo abono integral vencedor pela regra anterior. Suspensão, desligamento e acompanhante continuam descontando. app/folha/export.py:132,164-172; app/ponto/turnos.py:2946-2959. Férias continuam contando exclusivamente registros de falta para o período aquisitivo. app/ferias/models.py:145-152.
-
-5. **Consultas:** o relato do construtor subestima o custo. São consultas por **dia retirado**, com pelo menos duas consultas na chamada ao previsto, quando restam outras faltas no cartão. app/relatorios/cartao_pela_celula.py:447; app/escala/utils.py:2335,2377,2455-2457. Estouro de teto medido [nao verificado].
-
-6. **Sem par fechado:** pode sair sem 8792 e sem 8069. A decisão permanece registrada e visível, mas o TXT não emite diagnóstico específico. app/ponto/motor_calculo_v2.py:3218; app/folha/export.py:170,922-936; app/relatorios/cartao_pela_celula.py:430,492. A retenção existente depende do veredito da célula. app/folha/export.py:1553-1569.
-
-7. **Testes alterados:** corretos. F3 retira uma data e 20 minutos; F4 retira exclusivamente atraso e antecipada. app/folha/tests/test_falta_coberta_por_abono.py:125,135.
-
-**Fila**
-
-- Relatórios — medir e eliminar consultas adicionais por dia no cartão livre. app/relatorios/cartao_pela_celula.py:447.
-- DP — confirmar lista de dias sem par fechado ou pontualidade zerada antes do pouso. O dossiê informa zero nas competências 12 e 01 [nao verificado]. [nao verificado]
-- Testes — ampliar cobertura de férias sobrepostas, demais descontos coexistindo com parcial e paridade dos leitores sob horizonte próprio. app/folha/tests/test_parcial_nao_e_dia.py:66-123.
-
-Impacto informado pelo dossiê: uma pessoa, um dia da 8792 e zero minuto de falta a retirar [nao verificado].
-
-Leitura estática concluída. Hash efetivo da cópia e prova verde informada [nao verificado]. [nao verificado]
-
-_8914 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8917 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
