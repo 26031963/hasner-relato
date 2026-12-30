@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 20:51** · publicado em **29/12/2026 20:52** (UTC-3)
+> Ultima resposta processada: **29/12/2026 21:01** · publicado em **29/12/2026 21:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 21:01 · sessao 98cb3a1aff0d · CENTRAL-DE-ACAO-LISTA-F4 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutantes e suíte | onde: app/chamados/services/resolver_lavrado.py:142
+
+**Junção entregue na cópia.** O teste de x_2 é idêntico ao original, confirmado pelo hash do arquivo. [nao verificado]
+
+- `_adaptar` preserva `pessoas`, `universo` e os vínculos da base, incorporando a montagem leve de x_2. `app/chamados/services/resolver_lavrado.py:59`
+- A construção do caso conserva posto e praça da base e os campos condicionais de x_2. `app/chamados/services/resolver_lavrado.py:79`
+- `fila` conserva o recorte da Meu dia e ativa a montagem leve exclusivamente na Resolver. `app/chamados/services/resolver_lavrado.py:142`
+- `_respostas` conserva a conferência restrita e o escritor da base. `apresentar` completa as respostas da Resolver conforme x_2. `app/chamados/services/resolver_lavrado.py:97,152`
+
+**Teto:** 40/80 linhas de produto e 199/200 de teste, apuradas por `git diff --numstat` e `git diff --no-index --numstat` para o teste ainda não rastreado. [nao verificado]
+
+**FL2-2:** nenhum teste adicional necessário. `test_Meu_dia_R15_R19_fotografia_e_lote` exige igualdade integral entre os casos lavrados e vivos em `app/core/tests/test_gestao_campo.py:640,669`.
+
+**Três defeitos a plantar**
+
+| Mutação literal | Teste que deve falhar | [nao verificado]
+|---|---|
+| `leve=universo is None` → `leve=True` | `test_Meu_dia_R15_R19_fotografia_e_lote`, igualdade dos casos na linha 640. |
+| `leve=universo is None` → `leve=False` | `test_objetos_completos_somente_dos_principais_da_pagina`, contagem de instâncias nas linhas 73–74. |
+| `if vigente.respondida_em != linha.resposta_em or not pergunta_respondida(vigente):` → `if restrito and (vigente.respondida_em != linha.resposta_em or not pergunta_respondida(vigente)):` | `test_resposta_recusada_fora_da_pagina_invalida_fotografia`, exigência de leitura viva na linha 177. |
+
+Mutantes e resultados da suíte: [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/services/resolver_lavrado.py, testemunha=CasoResolverLavrado, RED=testes de x_2 e Meu dia, quem-mais-le=Resolver e Meu dia, juizes novos=0, padrao=Single Source of Truth. [nao verificado]
+
+## 29/12 20:59 · sessao 4777e0d1a41d · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão medir R1–R3 e mutantes em memória | onde: app/ponto/tests/test_o280_bateria_da_lei.py:4446
+
+**Entrega na cópia:** 95/180 linhas de teste, 0 de produto. Caso F4d registrado em `MATRIZ` e `CASOS` (linhas 206 e 307). [nao verificado]
+
+| RED | Resultado exigido em minutos | Linha |
+|---|---|---|
+| R1 — lei pinada | 720, 660, 60, 540, 60 | 4446 |
+| R2 — gêmeo | 720, 660, 60, 540, 0 | 4463 |
+| R3 — sem prorrogação | 720, 660, 60, 360, 0 | 4478 |
+
+**Gêmeo:** 0 minutos de HE50 noturna, pela leitura do motor, na asserção de `app/ponto/tests/test_o280_bateria_da_lei.py:4475`. Medição [nao verificado].
+
+### Mutantes em memória
+
+- **R1 e R2** — `app/ponto/motor_calculo_v2.py:474`. Substituir `minutos_extra_not = minutos_noturnos(inicio_extra, fim, prorrogacao=prorrogacao)` por `minutos_extra_not = total_extra if prorrogacao else 0.0`. R1 deve produzir sucesso inesperado e R2 deve falhar.
+- **R2** — `app/ponto/motor_calculo_v2.py:110`. Substituir `if prorrogacao and inter_s1_ini < s1_fim and fim > s1_fim:` por `if False:`. Deve derrubar a asserção dos 540 minutos na linha 4474.
+- **R3** — `app/core/regua_cct.py:518`. Substituir `kwargs['prorrogacao_noturna_pos5h'] = r['prorrogacao_noturna_pos5h']` por `kwargs['prorrogacao_noturna_pos5h'] = True`. Deve derrubar a asserção dos 360 minutos na linha 4488.
+
+Mutantes descritos, testes e compilação não executados. Certificação pela sessão [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/tests/test_o280_bateria_da_lei.py:4446, testemunha=L-035/L-036 (app/docs/LEIS.md:85-86), RED=R1–R3, quem-mais-le=0, juizes novos=0, padrao=Single Source of Truth.
 
 ## 29/12 20:51 · sessao 4afb095788e2 · UI-RESCISAO-V2 · construtor · origem=Code
 
@@ -1211,141 +1262,4 @@ Registrar na lista com o nome canônico proposto `HOLERITE-EMPRESA-HISTORICA-SEM
 
 O pouso final continua condicionado à prova obrigatória e à suíte verde da árvore que subir. (`CLAUDE.md:175-178`) [nao verificado]
 
-## 29/12 20:16 · sessao 37c80bdf5090 · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 3 | proximo: corrigir D-5 e provar as quatro respostas | onde: app/relatorios/views.py:1374
-
-**1. Comportamento das quatro telas**
-
-- Ausência — cumpre. Consulta o documento da raiz, exige alcance de todos os titulares e recusa com 404. `app/ponto/views.py:2157`, `app/core/media_protegida.py:37`.
-- Holerite — cumpre. Preserva o titular e exige direito e alcance da equipe. Recusa com 404. `app/holerite/views.py:1246`.
-- Anexo de chamado — cumpre. Preserva o universo do titular e aplica a guarda comum à equipe. Recusa com 403. `app/relatorios/views.py:1094`.
-- Caderno — cumpre a regra de alcance, inclusive o alcance integral, mas descumpre a ordem de recusa do D-5. `app/core/media_protegida.py:42`, `app/relatorios/views.py:1374`.
-
-**2. Titulares e holerite**
-
-Ambos os tipos de titular conservam o acesso próprio. O anexo também preserva a distinção entre chamado comum e interno. `app/holerite/views.py:1246`, `app/relatorios/views.py:1097`, `app/chamados/tests/test_chamado_interno_colab.py:541`.
-
-As quatro rotas usam a mesma guarda, conforme previsto. `app/holerite/views.py:1341`, `:1371`, `:1449`, `:1461`.
-
-A comparação por PK é equivalente para registros válidos. O colaborador do holerite é obrigatório. `app/holerite/models.py:104`, `app/holerite/views.py:1246`.
-
-**3. Link assinado, API e ciência**
-
-Preservados. A abertura pelo link mantém sua validação própria. A geração do link acompanha a nova guarda. A API conserva a consulta pelo titular e a ciência mantém suas validações. `app/holerite/views.py:1414`, `:1449`, `:1522`, `app/api/views.py:1269`, `:1303`.
-
-**4. Bloqueio — D-5**
-
-Considerando o direito anterior, `ver_relatorios`, conforme `app/relatorios/views.py:23` e a remoção mostrada em x_1.
-
-| Conta | Caderno | Antes | Agora |
-|---|---|---|---|
-| Com direito | Pronto | 200 | 200 se passar pela guarda, senão 302 |
-| Com direito | Inacabado | 404 | 404 |
-| Sem direito | Pronto | 302 | 302 |
-| Sem direito | Inacabado | 302 | 404 |
-
-`app/relatorios/views.py:1374–1381`.
-
-A resposta à conta sem direito passou a revelar informação de estado. A entrega do PDF continua condicionada à guarda. Isso descumpre D-5. `app/relatorios/views.py:1375`.
-
-Correção mínima — restaurar `_requer_staff` antes da busca do lote e manter `conta_abre` antes da entrega. `app/relatorios/views.py:1373`.
-
-**5. Caminhos**
-
-Os quatro campos usam pastas reconhecidas pela tabela, com armazenamento padrão e `MEDIA_URL` correspondente. `app/ponto/models.py:789`, `app/holerite/models.py:110`, `app/chamados/models.py:1907`, `app/relatorios/models.py:135`, `app/core/media_protegida.py:53`, `app/config/settings/base.py:103`, `app/config/settings/saas.py:109`.
-
-**Fila 1:** conferir os caminhos efetivamente gravados nos registros antigos antes do pouso. Sua existência e distribuição em produção estão [nao verificado]. [nao verificado]
-
-**6. Trilha**
-
-Com caminhos regulares e registros correspondentes, a trilha de órfão não dispara. As portas passaram a alcançar essa anotação quando há inconsistência no caminho ou na consulta do registro. É coerente com a guarda comum. `app/core/media_protegida.py:94`, `:114`, `:122`.
-
-Ocorrências reais dessa trilha em produção [nao verificado].
-
-**7. Outros leitores**
-
-- Ausência: painel, histórico, listagem e resolução de chamado. `app/templates/ponto/partials/painel_ausencia.html:76`, `:206`, `app/templates/ponto/ausencias.html:172`, `app/chamados/services/resolver_caso.py:226`.
-- Holerite: lista pessoal, lista DP, busca e JavaScript do visualizador, que trata respostas de erro. `app/templates/holerite/meus.html:22`, `lista_dp.html:66`, `_busca_resultado.html:29`, `ver.html:73`, `:168`, `:207`.
-- Anexos: detalhes local e integrado do chamado. `app/templates/chamados/detalhe_local.html:118`, `app/templates/chamados/detalhe.html:110`.
-- Caderno: botão apresentado após conclusão e acompanhamento por polling. `app/templates/relatorios/_lote_espelho_progresso.html:13`, `:39`, `:52`.
-- Aplicativo: lista pessoal pelo painel e download por API própria. `app/api/painel_do_app.py:54`, `app/api/views.py:1239`. Dependências externas por e-mail [nao verificado].
-
-**8. Provas e testes** [nao verificado]
-
-Os cinco arquivos antigos tiveram somente ajustes de conta, direitos da conta ou caminho de anexo, conforme x_1. As conferências foram preservadas.
-
-- `app/ponto/tests/test_servir_documento.py:14`
-- `app/holerite/tests/test_selo_matriz_dp.py:219`
-- `app/holerite/tests/test_contract_lapide_nao_vaza.py:100`
-- `app/holerite/tests/test_selo_ver_visualizador.py:48`
-- `app/chamados/tests/test_chamado_interno_colab.py:524`, `:547`
-
-Os nomes dos testes que falharam em x_4 são compatíveis com os defeitos plantados. O motivo exato de cada falha está [nao verificado], pois o anexo omite as asserções que falharam. [nao verificado]
-
-O caso faltante do D-5 é a conta sem direito diante de caderno inacabado. O teste atual verifica somente a conta autorizada nesse estado. `app/core/tests/test_media_portas_diretas.py:145`.
-
-**Fila 2:** complementar a prova da ausência usando `documento_referencia` na porta direta e conferir o alcance nas outras três rotas do holerite. `app/core/tests/test_media_portas_diretas.py:149`, `:21`, `app/core/tests/test_media_protegida.py:229`.
-
-**Fila 3:** confirmar a suíte na base atual. x_9 informa sucesso para outro hash. A vinculação ao commit solicitado está [nao verificado]. [nao verificado]
-
-Nenhum arquivo foi alterado durante esta verificação.
-
-## 29/12 20:09 · sessao 0ca80bbcae4d · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 3 | proximo: corrigir alcance da empresa histórica | onde: app/core/media_protegida.py:85-91
-
-**Os três bloqueios anteriores fecharam.**
-
-- Alcance integral passou a depender do perfil da conta. A lista permanece idêntica à anterior, preservando o comportamento dos consumidores de `get_colaboradores_visiveis`. (`app/colaboradores/mixins.py:243-260`)
-- Holerite sem empresa reconhecida exige alcance integral. (`app/core/media_protegida.py:87-91`)
-- Os dois índices são concorrentes e a migration está fora da transação. (`app/ponto/migrations/0084_indice_das_selfies.py:6-12`)
-
-**1. Colaborador**
-
-- Selfies próprias, inclusive legadas, e foto cadastral continuam acessíveis. (`app/core/media_protegida.py:31-35,125-126`)
-- Ausência, carta, caderno, chamado e holerite continuam recusados ao colaborador comum pela porta `/media`. (`app/core/media_protegida.py:115-131`, x_1)
-- Anexo autorizado do chamado, holerite próprio pelo site, aplicativo e link assinado continuam disponíveis pelas respectivas portas. (`app/relatorios/views.py:1078-1105`, `app/holerite/views.py:1416-1488`, `app/api/views.py:1238-1275`)
-- Nenhuma perda identificada para o colaborador comum nessas pastas.
-
-**2. Conta de equipe**
-
-- Os dez campos `upload_to` do censo x_5 estão contemplados. Os direitos cumulativos e todos os titulares são conferidos. (`app/core/media_protegida.py:19-91`)
-- Os três escritores de conteúdo em banco pertencem às portas diretas da fatia seguinte. (`app/relatorios/models.py:58`, `app/folha/models.py:117,263`)
-- A comprovação da origem dos arquivos operacionais permanece reservada à fatia 3. (`app/core/media_protegida.py:52,65-67,117-118`)
-
-**3. Coletivos, órfãos e empresa histórica**
-
-- Lote original, AEJ e caderno sem composição histórica exigem autoridade integral. Caderno com alvo exige todos os titulares visíveis. (`app/core/media_protegida.py:23-28,42-45,80-84`)
-- **BLOQUEIO:** a empresa histórica é conferida pelos colaboradores atualmente visíveis. Um supervisor com setor ativo naquela empresa pode receber recusa indevida se ela estiver sem colaboradores cadastrados atualmente. O contrato reconhece o alcance pelas empresas dos setores ativos. (`app/core/media_protegida.py:85-91`, `app/colaboradores/mixins.py:262-268`). Ocorrência em produção [nao verificado].
-- O maço pertence à fatia 2 e ainda usa sua guarda anterior. (`app/holerite/views.py:917-948`)
-
-**4. Recusa e trilha**
-
-- Recusas documentais retornam 403 com o mesmo texto. Caminho inválido recebe 404 e visitante sem sessão passa pelo login. (`app/core/media_protegida.py:101-131`)
-- A trilha deduplica por conta e caminho, sob transação, quando falta referência ou pasta conhecida. Recusa por direito ou alcance dispensa esse evento. (`app/core/media_protegida.py:94-128`, `app/core/observ.py:142-152`)
-
-**5. Migration**
-
-- Risco anterior corrigido. `AddIndexConcurrently` com `atomic=False` permite a escrita durante a criação dos índices. (`app/ponto/migrations/0084_indice_das_selfies.py:1-13`)
-- A busca encontrou esse molde na própria 0084. Outro precedente [nao verificado]. Duração efetiva em produção [nao verificado].
-
-**6. Consultas — fila 1**
-
-- Selfie de equipe autorizada normalmente acrescenta três consultas, além das permissões e eventual vínculo. Superusuário acrescenta duas. Em 60 fotos são respectivamente 180 ou 120 consultas, mais esses custos. (`app/core/media_protegida.py:31-35,71-84`, `app/colaboradores/mixins.py:115-175`)
-- Holerite ainda materializa todo o cadastro de colaboradores para conferir empresas. Latência efetiva [nao verificado]. (`app/core/media_protegida.py:85-91`)
-
-**7. Prova — filas 2 e 3**
-
-- E4 derrubou a montagem do banco pelo motivo esperado, mas não chegou à execução do teste. Os outros seis defeitos informados atingiram os testes esperados. (`x_4_prova.txt:2-8`, anexo) [nao verificado]
-- Faltam selos de isolamento entre clientes, deduplicação concorrente, caminho desconhecido e ausência de trilha nas recusas por direito. O teste histórico também não cobre empresa alcançada sem colaboradores atuais. (`app/core/tests/test_media_protegida.py:180-264`)
-- O anexo apresenta sete defeitos plantados. Os demais [nao verificado]. A suíte verde informa hash diferente desta cópia. (`x_9_suite.txt:2`, anexo) [nao verificado]
-
-**8. Trava e importação**
-
-- Sim. `FOR NO KEY UPDATE` continua serializando duas escritas concorrentes da mesma conta. (`app/core/credenciais.py:78-88`)
-- Não encontrei ciclo pela cadeia de imports das cascas. Inicialização independente de cada uma [nao verificado]. (`app/config/urls.py:21`, `app/config/urls_core.py:2`, `app/config/urls_public.py:4`, `app/core/credenciais.py:48-71`)
-
-Verificação somente por leitura. Nenhum arquivo alterado.
-
-_8526 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8528 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
