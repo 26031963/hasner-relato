@@ -1,7 +1,67 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 02:53** · publicado em **30/12/2026 02:55** (UTC-3)
+> Ultima resposta processada: **30/12/2026 03:04** · publicado em **30/12/2026 03:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 03:04 · sessao 94ec42bc299d · PWA-FILA-OFFLINE-400 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/static/pwa.js:134
+
+A cura está escrita na cópia, sem commit. A fila conserva as batidas recusadas, apresenta o desfecho ao colaborador e admite a batida sem selfie. `app/static/pwa.js:167`, `app/templates/ponto/bater_ponto_v2.html:330`, `app/templates/ponto/triagem/apto.html:264`.
+
+### Numstat contra o teto
+
+| Arquivo | Entradas | Saídas |
+|---|---:|---:|
+| `app/static/pwa.js:134` | 60 | 28 |
+| `app/templates/ponto/bater_ponto_v2.html:330` | 25 | 38 |
+| `app/templates/ponto/triagem/apto.html:142` | 30 | 18 |
+| **Produto** | **115/140** | **84** |
+| `app/core/tests/navegador_sem_rede.py:68` | 18 | 6 |
+| `app/core/tests/test_batida_sem_rede.py:91` | 1 | 2 |
+| `app/core/tests/test_batida_sem_rede_desfecho.py:1` (novo) | 131 | 0 |
+| `app/ponto/tests/test_l030_forma_js.py:36` | 11 | 14 |
+| `app/ponto/tests/test_camera_alternativa_previa.py:63` | 1 | 1 |
+| `app/ponto/tests/test_pergunta_da_batida_repetida.py:49` | 8 | 6 |
+| **Testes** | **170/200** | **29** | [nao verificado]
+
+Limite desta volta atingido exatamente, **115 linhas de produto e 170 de teste**. O arquivo novo foi contado separadamente pelo `git diff --no-index --numstat`. [nao verificado]
+
+### Testes alterados [nao verificado]
+
+- `test_batida_sem_rede.py:91` — retirado o `expectedFailure` do R02.
+- `test_batida_sem_rede_desfecho.py:33` — janela de 48 horas, recusas, reconexões, concorrência, privacidade, confirmação do aviso, 500 antes e depois da escrita, prazo de envio e câmera nas duas telas.
+- `navegador_sem_rede.py:82` — respostas HTTP controladas para os cenários de ensaio.
+- `test_l030_forma_js.py:125` — passagem pela função única de enfileiramento, preservando os selos da pergunta repetida.
+- `test_camera_alternativa_previa.py:63` — recusa HTTP 400 para conservar a prova da selfie alternativa.
+- `test_pergunta_da_batida_repetida.py:212` — prova de que o Sim segue mesmo sem selfie.
+
+A gravação local usa o último gap armazenado para evitar depender de outra requisição durante a falha de rede. O sincronizador também recebeu prazo de 20 segundos. `app/static/pwa.js:114`, `app/static/pwa.js:169`.
+
+### Defeitos a plantar
+
+Mutantes propostos para execução pelo Code. Resultado de execução [nao verificado].
+
+| Decisão | Arquivo e trecho literal | Troca | Teste que deve cair | [nao verificado]
+|---|---|---|---|
+| T-1 | `pwa.js:193` — `resp.ok && ['ok', 'ja_registrada'].includes(data?.status)` | `resp.ok` ou HTTP 400 | `test_R02_400_nao_apaga_fatia_3` |
+| T-2 | `pwa.js:141` — `const atual = req.result;` | `const atual = req.result \|\| {id};` | `test_T2_resposta_atrasada_nao_ressuscita_item_confirmado` |
+| T-3 | `pwa.js:167` — `b.desfecho?.final` | Retirar da condição de exclusão do envio | `test_T3_T7_final_entendi_e_reabertura` |
+| T-4 | `pwa.js:167` — `batidaAntiga(b, gap)` | Retirar da condição de exclusão do envio | `test_T4_T5_49h_e_outra_conta_sem_detalhe` |
+| T-5 | `pwa.js:220` — `b.identidade_batida !== identidadeDaPagina` | Retirar da condição de privacidade do aviso | `test_T4_T5_49h_e_outra_conta_sem_detalhe` |
+| T-6 | `pwa.js:226` — `linha.textContent` | `linha.innerHTML` | `test_T1_T5_T6_recusas_tres_reconexoes_e_texto` |
+| T-7 | `pwa.js:230` — `gravarDesfecho(db, b.id, {visto: true})` | `gravarDesfecho(db, b.id, null)` | `test_T3_T7_final_entendi_e_reabertura` |
+| T-8 | `bater_ponto_v2.html:396` — `r.status>=500` | Retirar da condição que conduz à fila | `test_T8_T9_origem_500_antes_e_depois_da_escrita` |
+| T-9 | `bater_ponto_v2.html:341` — `return true;` | `return !!_fotoBlob;` | `test_T9_T10_camera_sem_api_negada_ausente_ou_pendente` |
+| T-10 | `triagem/apto.html:268` — `btn.style.display = 'block'` | `btn.style.display = _streamOffline ? 'block' : 'none'` | `test_T9_T10_camera_sem_api_negada_ausente_ou_pendente` |
+
+### Prova pendente
+
+O instrumento utiliza Chromium, corte de rede e condições de câmera controladas. `app/core/tests/navegador_sem_rede.py:19`, `:47`, `app/core/tests/test_batida_sem_rede_desfecho.py:23`.
+
+Permissões reais do Safari, abertura da câmera do sistema, persistência do IndexedDB no iPhone e funcionamento em modo avião permanecem [nao verificado].
+
+A suíte, o RED e os mutantes ficam para certificação pela sessão, conforme o rito solicitado. [nao verificado] [nao verificado]
 
 ## 30/12 02:53 · sessao 3bf241394740 · HAIKU-OPERADOR-FAZ · construtor · origem=Code
 
@@ -1279,158 +1339,4 @@ Sintaxe Python e `git diff --check` conferidos. Execução da suíte e dos mutan
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 00:58 · sessao 15eb51bafc19 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: achado | proximo: aprovar contrato reduzido | onde: app/chamados/reconciliador.py:1025
-
-## 1. Conferência de x_2
-
-| Item | Veredito | Conferência |
-|---|---|---|
-| 1. Silêncio da tranca | **Certo** | A pergunta morre por leitura, o chamado encerra por via própria e a disputa fecha pela porta existente. `app/chamados/juizes.py:1632`, `app/chamados/services/competencia_trancada.py:204` |
-| 2. Guarda do mês | **Parcial** | A independência da tranca é necessária. A necessidade de uma tabela própria ainda precisa ser justificada. `app/ponto/services/fechamento.py:1849` |
-| 3. Leitores | **Parcial** | A fila e o aplicativo têm fontes reaproveitáveis. A necessidade de modificar todos os leitores enumerados ficou [nao verificado]. `app/chamados/services/painel.py:158`, `app/chamados/services/pergunta_no_app.py:49` |
-| 4. Causa dos 166 | **Incompleto** | Faltou encontrar a proteção acrescentada ao reconciliador em 23/10, expressamente motivada pelo lote de 22/10. `app/chamados/reconciliador.py:1025` |
-| 5. Cura | **Excessiva** | A guarda geral proposta desconsidera a decisão anterior de substituir a tranca pelo horizonte de emissão automática. `app/ponto/services/cartorio.py:328` |
-| 6. Seis regras | **Correto no desenho** | A separação financeira, o calendário por empresa e a trilha têm fundamento. A implementação e os testes propostos permanecem [nao verificado]. `app/ponto/janelas.py:72`, `app/core/models.py:349` |
-| 7. Riscos | **Procedentes** | As portas já trabalham sob travas e conferem o dono. A concorrência do novo arquivo permanece [nao verificado]. `app/chamados/models.py:997`, `:2258` |
-| 8. Teto | **Reduzível** | A repetição da cura da emissão de outubro deve sair. `app/chamados/reconciliador.py:1056` |
-| 9. Recomendação | **Reformular** | Separar a limpeza dos 166 da construção do arquivo mensal. O comando de limpeza já existe. `app/chamados/management/commands/encerrar_por_competencia_trancada.py:19` |
-
-### Amostra das referências conferidas
-
-| Referência de x_2 | Resultado |
-|---|---|
-| `app/ponto/services/fechamento.py:1785` | Confere. Escritor da tranca. |
-| `app/ponto/services/fechamento.py:1835` | Confere. Retira a aprovação. |
-| `app/ponto/services/fechamento.py:1849` | Confere. Consulta a tranca vigente. |
-| `app/chamados/services/competencia_trancada.py:101` | Confere. Empresa atual e chamados vivos. |
-| `app/chamados/services/competencia_trancada.py:112` | Confere. Exceções. |
-| `app/chamados/services/competencia_trancada.py:188` | Confere. Mede antes de aplicar. |
-| `app/chamados/services/competencia_trancada.py:247` | Confere. Pauta existente impede nova inclusão. |
-| `app/chamados/juizes.py:1153` | Confere. Juiz da tranca em lote. |
-| `app/chamados/juizes.py:1632` | Confere. Pergunta calada por leitura. |
-| `app/chamados/juizes.py:2678` | Confere. Competência pelo fato mais recente. |
-| `app/chamados/models.py:1111` | Confere. Guarda do renascimento. |
-| `app/chamados/models.py:1068` | Confere. Recusa pela régua, sem consulta geral à tranca. |
-| `app/chamados/views_arquivar.py:90` | Confere. Devolução individual. |
-| `app/chamados/views_arquivar.py:170` | Confere. Gaveta de arquivados. |
-| `app/chamados/services/painel.py:158` | Confere. Fonte da fila efetiva. |
-
-A relação completa de consumidores e chamadas indiretas de x_2 permanece [nao verificado].
-
-## 2. A causa dos 166
-
-**O principal achado está em `app/chamados/reconciliador.py:1025`.** O próprio código registra que o reconciliador emitia chamados abaixo do horizonte permitido e identifica o lote de 22/10. A correção de 23/10 passou a consultar o horizonte antes de nascer ou renascer. A recusa está em `app/chamados/reconciliador.py:1056`.
-
-A medida 2 de x_3 é compatível com essa explicação.
-
-- 164 nascimentos na manhã de 22/10.
-- Um nascimento em 12/10.
-- Um nascimento em 26/12, pela porta `abrir`, com autoria humana.
-
-A identificação individual dos emissores dos 165 primeiros permanece [nao verificado].
-
-**Existe proteção da emissão automática antiga.** O horizonte começa em 09/2026, e a varredura respeita esse limite, com exceção do toque humano. `app/ponto/services/cartorio.py:328`, `:2072`.
-
-**A porta geral ainda permite nascimento em competência trancada.** `abrir` e `criar` verificam desligamento, célula e régua. A consulta explícita à tranca existe no renascimento. `app/chamados/models.py:1003`, `:1060`, `:1111`, `:1165`, `:1177`.
-
-Portanto, houve uma correção real para a causa principal. A guarda universal imaginada em x_2 também alteraria a política de emissão aprovada no O44. Cortaria a fatia de 180 linhas de produto e 240 de teste como obra independente. Sobraria conferir a proteção automática e aplicar ao arquivo mensal a guarda exigida pelo novo aval. `app/ponto/services/cartorio.py:328`, `app/chamados/reconciliador.py:1056`.
-
-### Limpeza dos 166
-
-Sim. O comando existente alcança, pela medida 1 de x_3, os 164 da empresa 2 em 08/2026 e os dois da empresa 3 em 07/2026.
-
-- Primeiro mede sem escrever. A aplicação exige autorização expressa. `app/chamados/management/commands/encerrar_por_competencia_trancada.py:13`
-- Encerra os chamados pela via da tranca, registra estado anterior, nota, autor e competência. `app/chamados/services/competencia_trancada.py:208`
-- Pode fechar também a disputa indicada na medida e encaminhar as quatro respostas sem veredito à Pauta do DP. A existência de Pauta anterior pode impedir nova inclusão. `app/chamados/services/competencia_trancada.py:221`, `:241`
-- A devolução individual existe. A devolução coletiva atual acompanha a reabertura da competência financeira. Nenhuma delas garante restaurar literalmente todos os estados anteriores ou desfazer todas as consequências da operação. `app/chamados/views_arquivar.py:60`, `app/chamados/services/competencia_trancada.py:264`
-
-São **167 ações previstas**, conforme x_3, medida 1. O resultado de uma aplicação atual permanece [nao verificado].
-
-## 3. Menor desenho que cumpre o aval
-
-| Situação | Mês guardado como estado | Encerramento apenas dos vivos do momento |
-|---|---|---|
-| Chamado que nasce depois | A guarda impede a emissão automática. | Pode entrar novamente. |
-| Pergunta do colaborador | O C6 consulta o arquivo e a cala. | Uma pergunta posterior pode ficar viva. |
-| Mexer em um dia | O toque posterior libera aquele dia. | A emissão pode voltar sem distinguir o motivo do encerramento coletivo. |
-| Pílulas | Os encerrados saem pela classificação existente. | Os encerrados saem, mas novas emissões voltam a contar. |
-
-Fundamento da comparação: `app/chamados/models.py:1060`, `:1848`, `app/chamados/juizes.py:1228`, `:1632`, `app/chamados/services/painel.py:158`.
-
-**Escolho guardar o mês como estado.** A frase do dono que exige impedir nascimento futuro torna insuficiente o encerramento isolado em lote.
-
-Uma tabela própria é dispensável em tese, pois a trilha existente pode registrar o último ato por competência. A garantia de retenção e o custo dessa leitura como fonte permanente permanecem [nao verificado]. `app/core/models.py:349`.
-
-Para o contrato, manteria uma tabela mínima com empresa, competência e instante do arquivo vigente. A autoria e os ciclos anteriores ficam na trilha existente. Um serviço escreve esse estado e reutiliza o núcleo de encerramento, com motivo próprio do arquivo mensal. `app/core/observ.py:94`, `app/chamados/models.py:233`.
-
-| Regra | Menor solução |
-|---|---|
-| (a) | Validar a competência atual e anterior pela janela da empresa, na tela e no servidor. `app/ponto/janelas.py:72` |
-| (b) | Encerrar atendimento com o cartório calado, preservando a escrita financeira. `app/ponto/services/cartorio.py:122` |
-| (c) | Prévia e confirmação usam o mesmo seletor, com nova conferência no ato. `app/chamados/services/competencia_trancada.py:188` |
-| (d) | Reutilizar as exceções de cadastro e rescisão e a competência do fato mais recente. `app/chamados/catalogo/modulos.py:290`, `app/chamados/juizes.py:2678` |
-| (e) | Devolver pelo serviço de atendimento e pela trilha do arquivo. `app/chamados/views_arquivar.py:60` |
-| (f) | Usar a trilha existente, com gravação obrigatória na transação. `app/core/observ.py:94` |
-
-Dois cuidados indispensáveis nesse desenho:
-
-- O resgate individual atual também é considerado toque do dia. O arquivo mensal precisa distinguir devolver um chamado de liberar todo aquele dia. `app/chamados/juizes.py:1528`, `app/chamados/views_arquivar.py:93`
-- A consulta financeira à tranca deve conservar seu significado. O silêncio adicional entra na leitura de atendimento, inclusive na forma em lote do C6. `app/chamados/juizes.py:1133`, `:1632`, `app/chamados/services/carga_pergunta_viva.py:145`
-
-A conta das pílulas continua pela classificação existente. `app/chamados/services/verbos.py:30`, `app/core/models.py:494`.
-
-## 4. Teto revisado
-
-Estimativa de contrato [nao verificado].
-
-| Fatia | Produto | Teste | Entrega independente | [nao verificado]
-|---|---:|---:|---|
-| Limpeza do passivo | 0 | 0 | Uso do comando existente, mediante aval. |
-| Arquivo mensal no servidor | 260 | 320 | Arquivar, devolver, silêncio, exceções e trilha. |
-| Gaveta e prévia | 140 | 180 | Botões, Ver, informação de impacto e integração com as pílulas. |
-| **Total** | **400** | **500** | |
-
-Fundamento do reaproveitamento: `app/chamados/services/competencia_trancada.py:188`, `app/chamados/views_arquivar.py:170`, `app/chamados/models.py:233`.
-
-Se ultrapassar o teto, cortar primeiro a ampliação geral da cura da tranca, a reforma da Pauta do DP e alterações individuais de leitores que já consultam as fontes existentes. `app/chamados/reconciliador.py:1056`, `app/chamados/services/competencia_trancada.py:241`, `app/chamados/services/pergunta_no_app.py:49`.
-
-## 5. Números do aviso
-
-Somente x_3, medida 2.
-
-| Competência | Sairiam | Pessoas no mês | Chamados com mensagem não lida | Com resposta sem decisão |
-|---|---:|---:|---:|---:|
-| 07/2026 | 4 | 3 | 0 | 0 |
-| 08/2026 | 164 | 40 | 3 | 0 |
-| 09/2026 | 646 | 178 | 1 | 0 |
-| 10/2026 | 923 | 232 | 10 | 6 |
-| 11/2026 | 1.428 | 342 | 34 | 19 |
-| **Soma** | **3.165** | **795** | **48** | **25** |
-
-As 795 ocorrências de pessoas podem repetir a mesma pessoa em meses diferentes. O total de pessoas distintas e a quantidade individual de mensagens permanecem [nao verificado].
-
-Dos 3.165 chamados, 561 estão registrados. Assim, a redução exata das pílulas de ação permanece [nao verificado], pois a fila efetiva exclui os registrados e considera o silêncio vigente. `app/chamados/services/painel.py:158`.
-
-### AVISO AO RONALD
-
-> Arquivar até novembro de 2026 alcançaria 3.165 chamados.  
-> São 795 pessoas somadas mês a mês, com possíveis repetições.  
-> Há 48 chamados com mensagem que ninguém leu.  
-> Há 25 chamados com resposta sem decisão.  
-> Permanecem 4.403 chamados vivos, incluindo os 323 sem dia, que ficam de fora do arquivo.  
-> Dezembro, janeiro, cadastro, rescisão e casos com dia mais novo ficam preservados.  
-> Os 166 antigos da tranca já têm caminho de limpeza.  
-> Teto de construção: 400 linhas de produto e 500 de teste.   [nao verificado]
-> Aprova o arquivo mensal permanente, com devolução por mês, chamado ou dia?
-
-## 6. As duas perguntas de lei
-
-1. **DECIDIDO PELA LEI L-050, L-113 e regras (b) e (e) de x_1: preservar a tranca.** Devolver o arquivo remove o silêncio criado pelo arquivamento. A reabertura financeira é o ato que retira a aprovação da folha. `app/docs/LEIS.md:93`, `:160`, `app/ponto/services/fechamento.py:1817`
-
-2. **DECIDIDO PELA LEI L-099 e pelo alcance de x_1: usar a empresa atual.** O juiz calcula a competência pela empresa atual do colaborador, e `medir` seleciona pela mesma empresa. O novo aval não altera esse critério. Uma regra de propriedade histórica exigiria outro corte do dono. `app/docs/LEIS.md:124`, `app/chamados/juizes.py:2698`, `app/chamados/services/competencia_trancada.py:101`
-
-PERGUNTAS DE LEI: 0
-
-_8640 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8641 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
