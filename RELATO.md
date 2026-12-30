@@ -20084,6 +20084,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 02:11:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:dd01892bf7 (5184 car., na trilha privada)
+
 **30/12 01:47:19 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:40719f5eb1 (1560 car., na trilha privada)
 
 **30/12 01:42:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:18251b57c3 (1326 car., na trilha privada)
@@ -29694,3 +29696,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:00 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_t8/r.rc (01:57 rc=0): leitura do Codex da parte 8 do comboio, verde, 0 e 0; leitura final aprovada na árvore 91aa1172 (laudo_c54_teste.md)
 - 02:00 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_f3a/r.rc (01:51 rc=0): fatia 3, passada 1, 167 e 220 linhas, em e472cce9c sobre as contas; r_f3aa prova o código certo e r_f3ab quinze defeitos
 - 02:06 colhido PWA-FILA-OFFLINE-400 r_b4a/r.rc (02:04 rc=0): código certo da batida sem rede verde, 253 e 73 testes; os 13 defeitos correm em r_b4b
+- 02:09 colhido CENTRAL-DE-ACAO-LISTA-F5 r_f3aa/r.rc (02:08 rc=1): a casa verde com 195 testes, a obra com 2 falhas em 930, as duas no teste da coluna de estado, que lia a lista escondida que saiu; o teste passou a abrir a lista detalhada em a5cdfc772
+- 02:12 colhido ESCOPO-POR-BASE foto_c55/r.rc (02:11 rc=0): fotos da aba Contas nas três larguras, da gaveta, da faixa e da aba Setores
