@@ -1,7 +1,54 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 01:11** · publicado em **30/12/2026 01:17** (UTC-3)
+> Ultima resposta processada: **30/12/2026 01:19** · publicado em **30/12/2026 01:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 01:19 · sessao cd04b5032caf · O280 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 3 | fila 4 | proximo: devolver ao dono, duas voltas esgotadas | onde: app/ponto/turnos.py:1322
+
+**1. Os bloqueios anteriores**
+
+- B1, caso 34: fechado. O juiz encontra vínculos diferentes, desativa a absorção pelo carimbo e forma 22:00–02:00 no dia 20 e 04:00–08:00 no dia 21. **240/240 min**. `app/ponto/turnos.py:398,1333-1374`
+- B1, caso 35: fechado. O intervalo entre a primeira entrada e a última saída alcança 27 h. O juiz separa, formando 01:00–23:00 e 01:00–04:00. **1.320/180 min**. `app/ponto/turnos.py:399,1333-1374`
+- B2, caso 36: fechado. O primeiro vão de 4 h permite continuar no mesmo dia. O segundo elevaria a jornada a 27 h. Formam-se 01:00–08:00, 12:00–00:00 e 02:00–04:00. **1.140/120 min**. `app/ponto/turnos.py:1330-1337`
+- B3: fechado pela frase fornecida que registra a dívida na fatia 13. `x_5_prova.txt:27`, `app/docs/BACKLOG.md:2443`
+
+**2. Bloqueios encontrados nesta volta — dono O280**
+
+- **B4 — Pausa pela metade.** Cadastro 08:00–17:00, pausa 12:00–13:00. Batidas 08:49 E, 12:30 S, 13:00 E, 16:46 E. Ata acende entrada, volta e saída. A ida apagada recebe `X`, a volta recebe `Ei`. `app/ponto/turnos.py:1720-1723,1836-1874`
+- Às 12:30, `ida` é falsa e a marca é absorvida. Às 13:00, o juiz recebe o turno anterior aberto e devolve `aberto`, impedindo a absorção da volta. `app/ponto/turnos.py:1322-1337,1418-1423`
+- O fechamento posterior recupera 221 min da manhã. A tarde fica aberta por dúvida, perdendo 226 min fechados. A regra dá **447 min**. `app/ponto/turnos.py:1165-1184,1558-1561`
+- **B5 — Teto medido pela saída provisória.** Sem marcos: dia 20, 01:00 E, 22:00 S. Dia 21, 02:00 E, 02:00:30 S, 04:00 S. `app/ponto/turnos.py:1334`
+- O juiz considera 02:00:30 como fim. Essa saída degenerada vira órfã. A saída efetiva das 04:00 fecha o segundo bloco sem nova consulta ao juiz. Resultam **1.380/0 min**, quando deveriam ser **1.260/120**. `app/ponto/turnos.py:1534-1540,1556-1561`
+- A mesma brecha existe trocando 02:00:30 S por 02:30 Si: a marca interna é absorvida e o fim efetivo continua sem revisão. `app/ponto/turnos.py:1322,1371,1418`
+- **B6 — Registro obrigatório.** O mapa contém o juiz, mas a cópia não contém o corte literal de nascimento exigido no CORTES. Registro posterior [nao verificado]. `app/docs/MAPA-JUIZES.md:45`, `app/docs/CORTES.md:3553`, `x_3_aval.txt:17`
+
+**3. Leitores existentes**
+
+- Com os parâmetros padrão, o prazo conserva as comparações anteriores e as guardas `not (jornada_v3 and borda_ata)` são verdadeiras. `app/ponto/turnos.py:1364-1369,1445,1456,1515`
+- O `intra_max_s=0` conserva a publicação antiga de `Xi` quando `separadores_v3=None`. A retirada do `continue` mantém o efeito da primeira volta na v3. `app/ponto/turnos.py:1916`
+- `dias_da_ata` preserva o mapa anterior porque `out.dias` recebe outro dicionário. `app/ponto/turnos.py:1920-1921`
+- O único consumidor encontrado de `r.jornadas` é a porta nova. As antigas `duvidas` passam para `atas_recusadas`. `app/ponto/calculador/dia_e_pares.py:47,61`, `app/ponto/turnos.py:1554,1709`
+
+**4. Mapas e invariantes**
+
+- A porta preenche todos os minutos recebidos e os dias correspondentes, inclusive a véspera e dias sem vínculo. Entrada real com chave ausente [nao verificado]. Uma ausência provocaria `KeyError` e interromperia o lote antes da impressão. `app/ponto/calculador/dia_e_pares.py:24-33,82`, `app/ponto/turnos.py:1316,1333,1943`, `app/ponto/management/commands/diff_calculador.py:74`
+- Repetições idênticas e embaralhamento são neutralizados por PK e ordenação. `app/ponto/calculador/dia_e_pares.py:16-21`
+- O pareamento reserva as pontas consumidas e elimina o turno incorporado no fechamento. Duplicação de marca em pares [nao verificado]. `app/ponto/turnos.py:801-880,1096`
+- Com alimentação idêntica, as partes somam o todo pelo filtro de dia. Recortes com histórico diferente podem alterar o fechamento; o caso 33 cobre uma situação específica. `app/ponto/calculador/dia_e_pares.py:37-39`, `app/ponto/tests/test_o280_bateria_da_lei.py:6543`
+
+**5. Prova e fila**
+
+- Os 17 defeitos têm `certo=sim` e os três grupos do código certo passaram. O subcaso exato de cada queda está [nao verificado]. B4 e B5 exemplificam erros que escaparam. `x_5_prova.txt:5-24`
+- F1 — O280, fatia 4. Dependência indireta da constante de duração. `app/ponto/turnos.py:1868`
+- F2 — O280. Cobrir consulta adicional de geradoras ausentes. `app/escala/alimentacao.py:164-168`
+- F3 — O280. Conferir pontas exatas e pendências indevidas nos demais casos. `app/ponto/tests/test_o280_bateria_da_lei.py:6548-6551`
+- F4 — Sessão. Hash, suíte inteira, desempenho e dinheiro na sombra [nao verificado]. [nao verificado]
+
+A porta nova consulta e imprime. Nenhum caminho de gravação identificado. `app/ponto/management/commands/diff_calculador.py:63-79`
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 01:11 · sessao ccfedd00be02 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -1774,29 +1821,4 @@ O contrato permite esse encaixe de transição. A página antiga ainda carregada
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 00:09 · sessao 0ff3c7b20f36 · FOLHA-GESTAO-ETAPA-4 · verificador · origem=Code
-
-RESUMO: verde | bloqueia 0 | lista 1 | proximo: suíte inteira | onde: app/folha/views_gestao.py:286
-
-1. **Hora — OK.** Faixa e lista apresentam a hora local do mesmo TXT. À 01:00 UTC de 26/09, ambas mostram 25/09 às 22:00. `app/folha/views.py:480`, `app/templates/folha/_gestao_txts.html:11`, `app/config/settings/base.py:95`.
-
-2. **Tela normal — OK.** Eliminada a leitura descartada. Números, filtros e PDF continuam saindo do recorte do retrato. Permanecem as leituras necessárias ao frescor e ao detalhe da pessoa aberta. Nenhuma variável exclusiva das colunas é usada indevidamente. `app/folha/views_gestao.py:110`, `:137`, `:286`, `:302`, `:313`, `app/folha/retrato_folha.py:1655`.
-
-3. **Colunas — OK.** Universo, situação, filtro, ordenação, total e abertura individual preservados. `app/folha/services/gestao_fechamento.py:53`, `:94`, `app/folha/views_gestao.py:178`, `:194`, `:215`.
-
-4. **Leitores — OK.** Nenhum leitor restante dos elementos removidos encontrado, inclusive em comandos e templates. Permanece apenas o contador `universo`. `app/folha/views_gestao.py:215`, `:287`, `:306`.
-   - A retirada de `situacao` da projeção inicial não introduz consulta por pessoa. O universo continua filtrado no SQL e `montar_resumos` carrega os cadastros completos. `app/folha/services/gestao_fechamento.py:62`, `app/ponto/services/fechamento.py:569`, `app/ponto/services/fechamento_lista.py:75`.
-
-5. **Testes — OK com ressalva na lista.** Preservadas as perguntas funcionais pelos filtros e totais. O teste da abertura ficou mais forte, exigindo zero chamadas ao serviço. O teste do horário exige concordância na virada do dia. `app/folha/tests/test_gestao_situacao.py:85`, `:134`, `:189`, `:243`, `:406`, `app/folha/tests/test_k6_competencia_entregue.py:123`.
-
-6. **Gravação — OK.** Nenhuma alteração de escrita ou do juiz da competência entregue. `app/folha/views.py:471`, `:480`, `app/folha/views_gestao.py:286`, `app/folha/services/gestao_fechamento.py:53`.
-
-**LISTA (1)**
-
-- R1_14 passou da conferência da partição calculada à conferência dos estados cadastrais. Perdeu a prova da antiga derivação, agora removida do produto. Sem impacto funcional. `app/folha/tests/test_gestao_situacao.py:308`.
-
-**Limite da prova:** `git show --stat HEAD` indisponível porque a cópia não contém repositório Git. Hash, execução dos testes, mutantes e equivalência visual [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_8624 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8625 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
