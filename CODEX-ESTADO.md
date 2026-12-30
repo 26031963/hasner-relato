@@ -1,7 +1,91 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 23:59** · publicado em **29/12/2026 23:59** (UTC-3)
+> Ultima resposta processada: **30/12/2026 00:03** · publicado em **30/12/2026 00:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 00:03 · sessao e35192bbb58e · PWA-FILA-OFFLINE-400 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 7 | proximo: dossiê e fechamento da ENTRADA-DE-OBRA | onde: CLAUDE.md:255 [nao verificado]
+
+**1. Conferência do aval**
+
+- O aval x_1 autoriza a construção e supera a restrição anterior de somente medir e contratar (app/docs/CORTES.md:3710).
+- A obra é classe A e mão única. O rito proposto está de acordo com CLAUDE.md:163–177 e app/docs/CORTES.md:788–792.
+- O dossiê deve incluir leis herdadas, censo fechado, matriz de casos RED e confronto com obras em voo (.claude/skills/fila-e-dossie/SKILL.md:34).
+- A porta única de escrita e a proibição de barrar batidas estão preservadas (app/docs/LEIS.md:78).
+
+**2. ENTRADA-DE-OBRA**
+
+- (1) SIM. Há defeitos no sistema, comprovados em app/static/pwa.js:107–179 e app/static/sw.js:45–74.
+- (2) PARCIAL. As 55 pessoas expostas superam o limite de 10 (app/docs/BACKLOG.md:2835). **Obs. 1:** dias e minutos efetivamente afetados por competência [nao verificado].
+- (3) SIM. Aviso ou cadastro não resolvem a perda silenciosa nem a autoria incorreta (app/static/pwa.js:113–179).
+- (4) PENDENTE. **Obs. 2:** conferir no dossiê a dependência da PILHA-DA-BATIDA-RECALCULO-INLINE, ainda em voo na cópia (app/docs/BACKLOG.md:827; CLAUDE.md:273–276).
+- (5) SIM. Três fatias, 500 linhas de produto, 650 de teste e três voltas (app/docs/BACKLOG.md:2835).
+
+**3. Batida antiga sem dono**
+
+- Nenhuma lei localizada determina a pessoa proprietária dessa marca. A L-030 protege a batida, a L-007 exige autoria verdadeira e a L-099 encaminha problemas do dado ao admin (app/docs/LEIS.md:65,78,124).
+- O contrato aprovado manda preservar a pendência para identificação segura. A sessão atual, sozinha, não comprova autoria (app/static/pwa.js:113–155; app/api/views_core.py:394). Se for necessário atribuir autoria sem evidência, há lacuna de lei (CLAUDE.md:203–206).
+
+**Demais observações**
+
+- **Obs. 3:** o desfecho do 500 afirmado em x_4 permanece [nao verificado].
+- **Obs. 4:** a classe C1 da reversão está documentada. A causa específica do travamento no iPhone permanece [nao verificado] (app/docs/RELATO-ARQUIVO.md:46621,46629).
+- **Obs. 5:** exigir clique do Ronald nas duas cascas. Prova em iPhone real [nao verificado] (.claude/skills/front-ui/SKILL.md:15).
+- **Obs. 6:** o desligamento alcança o aparelho isolado quando ele reconectar (app/static/pwa.js:20–26).
+- **Obs. 7:** registro do aval de 30/12 nos documentos da cópia [nao verificado].
+
+## 30/12 00:01 · sessao 343884b2b975 · UNIFORMES · construtor · origem=Code
+
+Diff entregue na cópia, sem commit. [nao verificado]
+
+| Arquivo | Numstat | Linhas finais |
+|---|---:|---:|
+| `test_smoke_uniformes.py` | +8 −13 | 173 |
+| `test_uniformes.py` | +7 −2 | 402 |
+| **Total** | **+15 −15** | **575** |
+
+**R1.** A espera pela gaveta foi incluída em `test_smoke_uniformes.py:92`, preservando as quatro combinações. O mutante que alarga uma célula além da janela deve cair nas medidas de rolagem da página ou corte da tabela (`:94–95`).
+
+**R2.** O novo caso exige 404, ausência de redirecionamento e integridade dos pedidos e passos (`test_uniformes.py:220–226`). O mutante que troca a guarda de `services/uniformes.py:54` por `if False:` deve falhar na exigência de 404 (`test_uniformes.py:223`).
+
+Sintaxe Python e `git diff --check` conferidos. Suíte e execução dos mutantes [nao verificado], conforme instrução. [nao verificado]
+
+## 30/12 00:00 · sessao 30dc23472f81 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | bloqueia 0 | lista 5 | decisao: seguir | onde: app/docs/RELATO.md:122
+
+**A. MESMA CLASSE?**
+
+1. **Não.** x_3: “carrega a tabela inteira”. x_2: “C3 compara destinatários das duas telas, inclusive empresa e praça”. O segundo trata da correção dos destinatários, enquanto o primeiro trata do custo da leitura. `app/chamados/views_resolver.py:418-423`.
+2. **Não.** x_3: “uma pessoa que muda de praça [...] continua elegível”. x_2: “ainda se pode omitir a confirmação pela própria origem Resolver”. São requisitos distintos de confirmação. `app/chamados/views_resolver.py:363-383`; `app/chamados/views.py:1466-1472`.
+3. **Sim.** x_3: “pode omitir a reserva incerta do dia anterior na trilha”. x_2: “o leitor da interrupção consulta a pessoa e o dia corrente, sem identificar a tentativa interrompida”. `app/chamados/views_cobrar.py:208-226`.
+
+**B. BLOQUEIA?**
+
+1. **Não.** Abrir a Resolver com praça filtrada carrega a fonte inteira antes do recorte. Conforme a comparação de base fornecida, é comportamento anterior à volta. O corte atribui expressamente a lentidão à F4. `app/chamados/services/resolver_lavrado.py:127-146`; `app/docs/CORTES.md:2977`.
+2. **Não.** Marcar uma resposta, abrir a prévia, transferir a pessoa de praça e confirmar. A autorização permanece válida e a identidade da resposta é reconferida sob trava. O corte exige a mesma guarda do lote da Central. Nenhuma escrita indevida foi demonstrada. `app/chamados/views_cobrar.py:448-453`; `app/chamados/services/validacao.py:1220-1260,1333-1388`; `app/docs/CORTES.md:2982`.
+3. **Não.** Confirmar Cobrar todos antes da meia-noite e sofrer interrupção do push após a virada. A reserva conserva o dia original, mas o resumo da auditoria pode omitir um incerto. O corte x_1 aceitou expressamente esse caso pela opção (a). `app/chamados/views_cobrar.py:88-108,208-226`; `app/docs/RELATO.md:122`; `app/docs/CORTES.md:3144`.
+
+**C. ENTRADA-DE-OBRA (2)**
+
+1. Universo potencial de toda a tabela por abertura, com zero atos de validação ou cobrança nessa leitura. Pessoas e tempo por competência [nao verificado]. `app/chamados/services/resolver_lavrado.py:122-149`.
+2. Até 50 pessoas e 100 referências de perguntas por confirmação de página, incluindo as metades dos intervalos. Transferências efetivas, atos e minutos por competência [nao verificado]. `app/chamados/views_resolver.py:327-354,435`; `app/chamados/services/resolver.py:209-215`.
+3. Uma pessoa interrompida por execução e uma contagem potencialmente incorreta na auditoria. Frequência por competência [nao verificado]. `app/chamados/views_cobrar.py:208-226`.
+
+**D. DECISÃO — seguir como está, com cinco itens na lista.**
+
+- Leitura integral sob filtro de praça, pertencente à F4. `app/chamados/views_resolver.py:418`.
+- Transferência de praça durante a confirmação da validação. `app/chamados/views_resolver.py:377-383`.
+- Trilha parcial na virada do dia. `app/chamados/views_cobrar.py:208-214`.
+- Convivência de versões na cobrança, também aceita por x_1. `app/docs/RELATO.md:122`.
+- Número interno na mensagem de recusa. `app/chamados/models.py:2648`.
+
+DECIDIDO PELA LEI, seção 7b — seguir com a lista, respeitando a volta concedida exclusivamente aos casos (3) e (4) da parada original, ambos fechados segundo x_3. `CLAUDE.md:166-174,222-239`; `app/docs/RELATO.md:122`.
+
+Os 842 testes verdes constam de x_4. Execução independente, alcance real por competência e cumprimento dos demais portões de pouso [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 29/12 23:59 · sessao a79a993d31eb · FOLHA-GESTAO-ETAPA-4 · verificador · origem=Code
 
@@ -782,296 +866,4 @@ Não construí o diff nesta passada. Nenhuma alteração ou execução de testes
 
 **Entrega pendente:** D-1 a D-7 e RED R1 a R11. Numstat e certificação [nao verificado].
 
-## 29/12 23:22 · sessao 0b46b64eb162 · ESCOPO-POR-BASE · leitura · origem=Code
-
-RESUMO: achado | rotas 13 | casos 26 | proximo: fechar os RED e o teto da peça B | onde: app/core/views_contas_setores.py:264
-
-O escritor do miolo e os três atos de alias já existem. Os maiores trabalhos da peça B são a conversão coletiva, a leitura dos quadros, a reorganização da gaveta e o Desfazer. (`app/colaboradores/services/contas_setores.py:304`, `:343`, `:368`, `app/core/views_contas_setores.py:332`, `:466`)
-
-O dado fornecido informa 32 contas da equipe. A distribuição real por setor, estado e pessoa está [nao verificado]. O hash da cópia também está [nao verificado], pois a pasta não contém o repositório Git.
-
-## mapa
-
-| Item | Existe | Muda, sai ou falta |
-|---|---|---|
-| (4) Alto | Barra, atalhos, filtro universal | Cinco pílulas, busca com alias, praça e destino Campo. Saem os filtros visíveis de setor e estado e as três pílulas antigas. `app/core/views_contas_setores.py:33`, `:163`, `:406` |
-| (5) Faixa | Conversão individual e sugestão de código | Faixa sem código, conversão coletiva atômica, confirmação, classificação por clique ou arraste e motivo das recusas. `app/colaboradores/services/contas_setores.py:95`, `:316` |
-| (6) Quadros | Setores, códigos, ligações e criação | Cinco quadros de contas, criação por setor, busca de oito pessoas na linha, alias e etiquetas. `app/core/views_contas_setores.py:459`, `:466`, `app/colaboradores/services/contas_setores.py:324` |
-| (7) Gaveta | Gaveta genérica, atos, histórico e comparação | Blocos Pessoa, Entra com, Praça, Acesso, Cobertura, Senha e Histórico. Alias ainda sem formulário. `app/core/views_contas_setores.py:466`, `app/templates/core/config/_contas_setores_conta.html:24` |
-| (8) Praça | Seleção de praças elegíveis | Aceitar conjunto vazio na criação, classificação e edição. `app/colaboradores/services/contas_setores.py:132` |
-| (9) Desfazer | Revisão, trilha e Desfazer do quadro de módulos | Falta Desfazer de pessoa, alias e praça. Faltam confirmações de classificação e criação. `app/colaboradores/services/contas_setores.py:183`, `:579`, `app/core/respostas.py:195` |
-| (10) Setores e Atividades | Arraste, restauração, empréstimos, leitor de atos | Retirar duas notas, corrigir cor, acrescentar as frases dos novos atos e busca por alias. `app/core/views_contas_setores.py:305`, `:379`, `app/core/atos_de_gestao.py:399` |
-| (11) UI | Classes da casa, confirmação, filtro e gaveta | Reduzir botões azuis, prosa e listas extensas. Atualizar etiqueta do alto e testar as três larguras. `app/static/css/hasner-ponto.css:342`, `:368`, `app/templates/core/config/contas_setores.html:39` |
-
-O desenho x_5 serve para a disposição dos elementos. O aval x_1 prevalece nos contadores, conversão coletiva, limite de oito resultados, Desfazer e restrições de Campo. [nao verificado quanto à execução do desenho]
-
-## rotas — itens (4), (6), (7), (10)
-
-São seis rotas declaradas, com 13 formas de entrada e uso abaixo. `app/core/urls.py:52–57`
-
-Nos endereços abaixo, `P` significa `/configuracoes/contas-setores/`.
-
-| Endereço atual | Abre depois |
-|---|---|
-| 1. `P`, inclusive pelo hub, ou `?aba=contas` | Contas, com faixa e cinco quadros. `app/templates/core/config/hub.html:14` |
-| 2. `P?grupo=integrais`, `provisorias`, `paradas`, `bloqueadas` | Pílula correspondente, com a definição nova. `app/core/views_contas_setores.py:33` |
-| 3. `P?grupo=indefinidas`, `alteradas`, `sem_registro` | Indefinidas leva à faixa. As outras duas abrem Contas sem a pílula retirada. Recomendação de compatibilidade. `app/core/views_contas_setores.py:410` |
-| 4. `P?q=...&praca=...&estado=...` | Busca e praça cumulativas. Estado antigo pode continuar aceito pelo endereço, sem seletor visível. `app/core/views_contas_setores.py:415` |
-| 5. `P?setor=DP`, `SUP`, `GER`, `TI` ou `A decidir` | Quadro correspondente ou faixa sem código. Recomendação para os endereços antigos. `app/core/views_contas_setores.py:437` |
-| 6. `P?setor=CAMPO` | Quadro Campo, inclusive vindo de + Supervisor. `app/templates/core/partials/_supervisores_quadros.html:28` |
-| 7. `P?conta=<uid>&ver_como=SUP` | Contas com a gaveta aberta e comparação dentro de Acesso. `app/core/views_contas_setores.py:451` |
-| 8. `Pconta/<uid>/?ver_como=...` | Parcial da nova gaveta, preservando o identificador User. `app/core/views_contas_setores.py:564` |
-| 9. `Pconta/nova/` | Confirmação de criação. O + informa o setor correspondente. `app/core/views_contas_setores.py:572` |
-| 10. `P?aba=setores` | Aba Setores existente. `app/core/views_contas_setores.py:422` |
-| 11. `Pmodulo/<codigo>/` | Gaveta do módulo existente. `app/core/views_contas_setores.py:526` |
-| 12. `P?aba=atividades&dia=...&conta=...&q=...&estado=...` | Atividades com filtros atuais e busca adicional por alias. `app/core/views_contas_setores.py:379` |
-| 13. `Ppessoas/?q=...&especie=campo` e `Pacao/` | Busca inline e porta de gravação, respectivamente. `app/core/views_contas_setores.py:577`, `:585` |
-
-Todas as formas conservam `app=1` quando presente. A guarda atual serve às novas telas. `app/core/views_contas_setores.py:104`, `:408`, `app/templates/core/config/contas_setores.html:194`
-
-## leitores — itens (4), (5), (6), (7)
-
-### Definição dos conjuntos
-
-| Número ou etiqueta | Definição pelo aval x_1 | Fonte na cópia |
-|---|---|---|
-| Sem pessoa | Conta com código e sem ligação viva | `app/colaboradores/services/estrutura.py:413` |
-| Integrais | Conta com acesso integral, observadas as exclusões de bloqueio | `app/core/views_contas_setores.py:273` |
-| Provisórias | Marca de troca obrigatória, fora Campo e bloqueadas | `app/core/views_contas_setores.py:270–281` |
-| Paradas | Conta ativa cujo último acesso tem pelo menos 60 dias ou nunca entrou, fora Campo e preparação | `app/core/views_contas_setores.py:127`, `:278`, `app/core/credenciais.py:313` |
-| Bloqueadas | Conta inativa por bloqueio, fora Campo e preparação | `app/core/views_contas_setores.py:280`, `app/core/credenciais.py:313` |
-| Sem código | Conta ativa sem `ContaEquipe`. A bloqueada sem código aparece apenas na seleção Bloqueadas | `app/core/views_contas_setores.py:134`, `:273` |
-| Cinco quadros | Uma conta com código pertence ao quadro de seu setor gravado | `app/colaboradores/models.py:755` |
-| Pessoa desligada | Titular vivo cuja situação é desligado | `app/colaboradores/services/desligamento.py:29` |
-| Cobrindo | Cobertura vigente sobre a ligação viva | `app/colaboradores/queries.py:107` |
-| Na virada | Conta interna criada em preparação | `app/core/credenciais.py:313` |
-| Alias | Reserva ativa daquela conta | `app/colaboradores/services/contas_setores.py:155` |
-
-**Achado.** Hoje toda conta inativa vira Bloqueada na lista, inclusive a criada para a virada. Nunca ter entrado também ainda não caracteriza Parada. Ambas as condições precisam mudar. Campo bloqueada conserva sua etiqueta no quadro, embora fique fora do contador Bloqueadas. `app/core/views_contas_setores.py:273–281`, aval x_1 (4).
-
-### Uma leitura para a tela
-
-- Aproveitar `_fotografia`: contas, setores, ligações, coberturas, praças e revisão já são carregados juntos. Acrescentar reservas de nomes em lote, inclusive a existência de reserva anterior, e o posto da pessoa. `app/core/views_contas_setores.py:124`, `:332`
-- Formar um universo único em memória, aplicar `q` e praça com o filtro universal e depois selecionar a pílula, a faixa e os cinco quadros. `app/core/filtro.py:19–30`, `app/docs/LEIS-UI.md:12`
-- A admissibilidade da classificação deve sair da regra do escritor, com os fatos carregados em lote. Chamar `atos_da_conta` para cada linha produz consultas por conta. `app/colaboradores/services/contas_setores.py:202`
-- Usar `alias_da_conta` como está na gaveta e nos atos. Na lista, carregar de uma vez o mesmo fato, `NomeReservadoConta.alias_ativo`. `app/colaboradores/services/contas_setores.py:155`, `app/colaboradores/models.py:770`
-- A lista de Contas pode deixar de chamar `acesso_hoje` 33 vezes por conta. A comparação fica em Acesso na gaveta, como manda o item (7). Conservar `acesso_hoje` para a gaveta, a sonda e seus testes. `app/core/views_contas_setores.py:192`, `:264`, `:482`
-- Busca inline pela porta `qs_colaborador`, com pessoas ativas e livres da espécie correspondente, cargo, posto e limite de oito. Hoje retorna até 50 nomes. `app/core/busca.py:116`, `app/colaboradores/services/estrutura.py:516`, `app/core/views_contas_setores.py:459`, `app/colaboradores/models.py:323`
-
-### Fechamentos obrigatórios
-
-- O tamanho da faixa mais os cinco totais dos quadros fecha com o total visível. Cada conta aparece uma vez. `app/docs/LEIS-UI.md:12`
-- O número da pílula fecha com a soma das linhas que ela mostra, considerando busca e praça. As pílulas podem se cruzar entre si. `app/core/views_contas_setores.py:159`, `app/core/filtro.py:19`
-- Uma conta com várias praças continua contando uma vez. `app/colaboradores/models.py:785`
-- Cada módulo aparece uma vez nos blocos de comparação, totalizando 14. As 33 respostas continuam saindo de `tem_acao`. `app/core/views_contas_setores.py:192`, `:228`, `:251`
-- O número de consultas precisa permanecer fixo com mais contas e mais pessoas ligadas. O teste atual isola o custo das consultas internas ao juiz por um mock. A constância real precisa ser provada. `app/core/tests/test_contas_setores_sombra.py:185`
-
-## escritores — itens (5) a (9)
-
-A porta HTTP existente é `Pacao/`. A regra de admissibilidade está em `atos_da_conta`, e a gravação passa pelo escritor de contas. `app/core/views_contas_setores.py:585`, `app/colaboradores/services/contas_setores.py:202`
-
-| Ato | Escritor existente ou necessário |
-|---|---|
-| Dar código | `classificar_conta`, existente. `app/colaboradores/services/contas_setores.py:316` |
-| Converter coletivamente | Falta entrada coletiva no mesmo escritor, reutilizando `_classificar` e `_conversao`. `app/colaboradores/services/contas_setores.py:95`, `:304` |
-| Criar | `criar_conta`, existente. `app/colaboradores/services/contas_setores.py:324` |
-| Vincular | `definir_pessoa`, ação interna `atribuir`. `app/colaboradores/services/contas_setores.py:415` |
-| Trocar | `definir_pessoa`, ação `trocar`. Mesmo período histórico e mesmas travas. `app/colaboradores/services/contas_setores.py:396` |
-| Liberar | `definir_pessoa`, ação `liberar`. `app/colaboradores/services/contas_setores.py:415` |
-| Praça | `definir_pracas`, existente. `app/colaboradores/services/contas_setores.py:378` |
-| Dar alias | `dar_alias`, existente. Falta ligá-lo à tela. `app/colaboradores/services/contas_setores.py:343` |
-| Tirar alias | `tirar_alias`, existente. Falta ligá-lo à tela. `app/colaboradores/services/contas_setores.py:368` |
-| Redefinir e Exigir | `agir_credencial`, existente. `app/colaboradores/services/contas_setores.py:442` |
-| Bloquear e Reativar | `agir_credencial`, inclusive troca obrigatória de titular desligado. `app/colaboradores/services/contas_setores.py:451` |
-| Promover e Rebaixar | `agir_credencial`, existente. `app/colaboradores/services/contas_setores.py:467` |
-| Cobrir e Encerrar | Portas existentes. `app/colaboradores/services/contas_setores.py:611`, `:635` |
-
-### Revisão, conversão e trilha
-
-O decorador `_ato` abre transação, trava a revisão e grava antes e depois com trilha estrita. Uma falha reverte a gravação. `app/colaboradores/services/contas_setores.py:176–199`
-
-A conversão coletiva deve mostrar a lista de códigos previstos, reler as contas sob a trava, aplicar `_classificar` para todos os alvos admissíveis e registrar o conjunto convertido na mesma transação. A revisão avança uma vez. Nenhuma classificação parcial permanece se houver recusa. `app/colaboradores/services/contas_setores.py:95`, `:183`, `:304`, `app/docs/LEIS.md:65`
-
-### Desfazer
-
-O modelo da casa é buscar a fotografia na trilha, conferir a revisão e executar o inverso. `app/colaboradores/services/contas_setores.py:579`
-
-| Ato original | Ato contrário |
-|---|---|
-| Vincular | `definir_pessoa`, Liberar |
-| Trocar | `definir_pessoa`, Trocar para o titular anterior |
-| Liberar | `definir_pessoa`, Vincular o titular anterior |
-| Dar alias | `tirar_alias` |
-| Tirar alias | `dar_alias`, com a grafia registrada antes |
-| Alterar praça | `definir_pracas`, com o conjunto anterior |
-
-Fontes dos atos inversos: `app/colaboradores/services/contas_setores.py:343`, `:368`, `:378`, `:415`.
-
-O servidor recebe a referência ao ato da trilha e a revisão. O inverso passa pela porta original, inclusive suas travas. A confirmação não pode substituir a fotografia registrada. `app/colaboradores/services/contas_setores.py:159`, `:183`, `:579`
-
-**Dois achados.**
-
-- A fotografia atual de `definir_pessoa` não registra se uma cobertura foi encerrada. É necessário obter esse fato na transação original para suprimir Desfazer, inclusive quando a cobertura aberta já chegou à data final. `app/colaboradores/services/contas_setores.py:159`, `app/colaboradores/services/estrutura.py:628`, `app/colaboradores/services/cobertura_setor.py:46`
-- Um nome legado convertido pode ter formato que `dar_alias` hoje recusaria ao restaurá-lo. O aval x_1 (2) permite restaurar a reserva própria. A eventual existência desses nomes nas 32 contas está [nao verificado]. O conflito pertence à peça A, pois B recebeu a determinação de reutilizar seus atos como estão. `app/colaboradores/services/contas_setores.py:308`, `:343–364`
-
-Código, criação, senha, bloqueio, reativação e mudança de acesso integral ficam sem Desfazer. A confirmação de Trocar e Liberar deve conservar as condições existentes e as travas de estrutura. `app/colaboradores/services/contas_setores.py:242`, `:396`, `app/colaboradores/services/estrutura.py:583`
-
-### Praça opcional
-
-Alterar `_pracas` para aceitar o conjunto vazio e conservar a validação de cada identificador informado. `_gravar_pracas` já consegue gravar zero praças. O modelo também admite conta sem linha em `ContaPraca`. `app/colaboradores/services/contas_setores.py:132–146`, `app/colaboradores/models.py:785`
-
-A ausência de `pracas` no formulário precisa ter significado explícito em `acao`, pois hoje `None` também representa operação que não informou praça. `app/core/views_contas_setores.py:600`, `app/colaboradores/services/contas_setores.py:427`
-
-## para a obra de trás — itens (6), (8)
-
-A porta compartilhada deve continuar sendo `criar_conta`, recebendo opcionalmente a pessoa do cadastro. O + atual pode criar uma conta vaga. A F3 chama a mesma função com a pessoa escolhida.
-
-Na criação composta, a reserva do nome, a conta, as praças, a credencial e a ligação são gravadas na mesma transação e revisão, reutilizando o escritor de ligação. `app/colaboradores/services/contas_setores.py:183`, `:324`, `:396`, `app/colaboradores/services/estrutura.py:521`
-
-A previsão deve compartilhar o cálculo de `_codigo`. Hoje essa função também adianta `proximo_numero`. Separar o cálculo do próximo código da gravação do avanço permite apresentar a previsão sem consumir o número. Na confirmação, a revisão e a disponibilidade são conferidas novamente sob a trava. `app/colaboradores/services/contas_setores.py:105–129`
-
-Essa extensão deve conservar o único ponto de criação de usuário da equipe declarado no censo de privilégios. `app/core/portas.py:568`
-
-## transições — 26 casos RED
-
-| Caso | Resposta certa pelo aval |
-|---|---|
-| R01 — JSP04 ativa | Converter em SUP04, com alias JSP04, mesma conta. `app/colaboradores/services/contas_setores.py:95`, `:304` |
-| R02 — conversão DP e Gerência | Preservar número obrigatório e gerar GER01 no caso previsto. `app/colaboradores/services/contas_setores.py:95` |
-| R03 — conta do próprio dono | Fica fora da conversão, com motivo visível. `app/core/credenciais.py:287` |
-| R04 — conta protegida ou login pessoal | Aparece ao fim da faixa com motivo, sem ação de dar código. `app/colaboradores/services/contas_setores.py:202` |
-| R05 — recusa no meio da conversão | Zero contas convertidas, reservas e revisão conservadas. `app/colaboradores/services/contas_setores.py:183` |
-| R06 — código obrigatório ocupado | Recusa integral. `app/colaboradores/services/contas_setores.py:105` |
-| R07 — classificação por clique | Confirmação antes de gravar o código definitivo. `app/colaboradores/services/contas_setores.py:316` |
-| R08 — classificação por arraste | Mesmo ato e confirmação de R07. Campo recusa classificação de conta existente. `app/colaboradores/services/contas_setores.py:86` |
-| R09 — + interno | Cria próximo código, provisória exibida uma vez e etiqueta Na virada. `app/colaboradores/services/contas_setores.py:324`, `app/core/credenciais.py:313` |
-| R10 — + Campo | Conta de Campo, sem senha e sem alias. O vínculo com pessoa do cadastro habilita Campo. `app/colaboradores/services/estrutura.py:521`, `app/core/credenciais.py:345` |
-| R11 — criar ou classificar sem praça | Sucesso. Aval x_1 (8), alteração em `app/colaboradores/services/contas_setores.py:132` |
-| R12 — retirar última praça | Sucesso e possibilidade de Desfazer. Aval x_1 (8), `app/colaboradores/services/contas_setores.py:378` |
-| R13 — procurar e vincular | Até oito resultados elegíveis, com cargo e posto. Aval x_1 (6), `app/core/views_contas_setores.py:459` |
-| R14 — De fora em conta interna | Usa o nome digitado. `app/colaboradores/services/estrutura.py:545` |
-| R15 — De fora em Campo | Ação ausente e recusa do escritor. `app/colaboradores/services/estrutura.py:552` |
-| R16 — pessoa já ligada à mesma espécie | Recusa. `app/colaboradores/services/estrutura.py:568` |
-| R17 — pessoa com interna e Campo | As duas ligações convivem. `app/colaboradores/services/estrutura.py:568` |
-| R18 — trocar ou liberar Campo com posto | Recusa com motivo. `app/colaboradores/services/estrutura.py:583` |
-| R19 — revisão velha | Recusa para atualizar a tela, sem perda de alteração. `app/colaboradores/services/contas_setores.py:189` |
-| R20 — pessoa saiu depois do ato | Desfazer recusa. `app/colaboradores/services/estrutura.py:521`, aval x_1 (9) |
-| R21 — ato encerrou cobertura | Aviso sem Desfazer. `app/colaboradores/services/estrutura.py:628`, aval x_1 (9) |
-| R22 — alias dado, retirado e restaurado | Usa os mesmos escritores, conserva revisão e reserva própria. `app/colaboradores/services/contas_setores.py:343`, `:368` |
-| R23 — clique duplo | Uma gravação e uma revisão. Segundo pedido obsoleto recusado. `app/colaboradores/services/contas_setores.py:183`, `app/docs/LEIS-UI.md:56` |
-| R24 — pílulas | Conta nunca usada é Parada, preparação e Campo saem das duas pílulas determinadas pelo aval. `app/core/views_contas_setores.py:264`, aval x_1 (4) |
-| R25 — 375 px | Quadros, busca, confirmação e gaveta sem rolagem lateral. `app/core/tests/test_smoke_contas_setores.py:141`, aval x_1 (11) |
-| R26 — duas cascas | Percurso completo em `base.html` e `base_app.html`, também em 1920 e 1366 px. `app/core/tests/test_smoke_contas_setores.py:141`, aval x_1 Pronto |
-
-## restos — itens (4), (7), (10), (11)
-
-- Tabela antiga, cabeçalhos, barra de quadrinhos, legenda, coluna de acesso pelo nome antigo e textos repetidos de praça. `app/templates/core/config/_contas_setores_contas.html:1–44`
-- Busca de 50 opções, campo separado para nome externo e todos os formulários empilhados. `app/core/views_contas_setores.py:459`, `app/templates/core/config/_contas_setores_conta.html:24–53`
-- `GRUPOS` antigos, seletor de setor, estados visíveis, `linha.antigo` e lógica de comparação da lista. Verificar os consumidores antes de retirar `_resumo`, `ganha`, `perde` e `_codigo_novo`. `_codigo_novo` também é usado em Atividades. `app/core/views_contas_setores.py:33`, `:149`, `:251`, `:379`
-- CSS de tabela que só atende Contas, lembrando que Atividades ainda usa tabela. `app/templates/core/config/contas_setores.html:8–34`
-- Frases “Só deste setor” e “Configuração para a virada” nos cartões e gaveta de módulo. `app/core/views_contas_setores.py:321`, `app/templates/core/config/_contas_setores_setores.html:2`, `app/templates/core/config/_contas_setores_modulo.html:8`
-- Ajustar a etiqueta do alto para informar que os setores ainda não mudam o acesso. `app/templates/core/confi
-
-[truncado em 20000 de 27922 caracteres]
-
-## 29/12 23:18 · sessao 7215b8454002 · FOLHA-GESTAO-ETAPA-4 · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão executar RED, mutantes e suíte | onde: app/templates/folha/gestao.html:194
-
-**Cura entregue na cópia.** A falha da releitura substitui a lista antiga pela frase aprovada e preserva a guarda da gaveta aberta. `app/templates/folha/gestao.html:191`
-
-O teste cobre a segunda geração, HTTP 503, falha de transporte, ausência da lista antiga e os dois downloads. `app/folha/tests/test_smoke_gestao_folha.py:1233,1474`
-
-**Teto medido pelo `git diff --numstat` da fatia**
-
-| Categoria | Antes | Depois | Teto |
-|---|---:|---:|---:|
-| Produto | 198 | 201 | 220 |
-| Testes | 350 | 350 | 350 | [nao verificado]
-
-Compactei linhas já introduzidas pela fatia para acomodar as novas conferências.
-
-**Defeitos a plantar**
-
-1. `app/templates/folha/gestao.html:194`
-   - Literal: `if (corpo.contains(form) &&`
-   - Troca: `if (html && corpo.contains(form) &&`
-   - Queda esperada na conferência da ausência do histórico antigo. `app/folha/tests/test_smoke_gestao_folha.py:1244`
-
-2. `app/templates/folha/gestao.html:193`
-   - Literal: `.then(r => r.ok ? r.text() : '').catch(() => '');`
-   - Troca: `.then(r => r.ok ? r.text() : '');`
-   - Queda esperada na conferência de geração sem erro de download, no caso de falha de transporte. `app/folha/tests/test_smoke_gestao_folha.py:1243`
-
-`git diff --check` passou. RED, mutantes e suíte [nao verificado], reservados à sessão conforme solicitado. [nao verificado]
-
-## 29/12 23:14 · sessao 772ab2205d4b · O280 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED, mutantes e suíte | onde: app/core/tests/test_medida_turno_do_par.py:316
-
-## Entrega
-
-Diff na cópia, restrito aos quatro arquivos autorizados.
-
-- Censo estático medido em **45 derivações de dia, 9 pareadores e 55 funções na composição do juiz**. Composição, registros, contagens e classificação conferem integralmente. `app/core/tests/test_medida_turno_do_par.py:140`
-- As cinco derivações foram retiradas da porta, que passou a ler o mapa do juiz. `app/ponto/calculador/dia_e_pares.py:26`
-- Os casos anteriores foram preservados e dez casos foram acrescentados à tabela da lei. `app/ponto/tests/test_o280_bateria_da_lei.py:6516`
-- O caso de origem continua exigindo 654 minutos no dia 20. `app/ponto/tests/test_o280_bateria_da_lei.py:6488`
-
-## Teto acumulado
-
-Medido por `git diff --numstat 67e3ea0f44ff08a0d84239beccbd2398be19fb62`.
-
-| Categoria | Entradas | Teto |
-|---|---:|---:|
-| Produto | 219 | 220 |
-| Teste | 160 | 160 | [nao verificado]
-
-`git diff --check` passou. Suíte, execução dos casos, lint, tipos e plantio dos mutantes ficam **[não verificado]**, conforme o rito da sessão. [nao verificado]
-
-## Ramos de x_3 e defeitos finais a plantar
-
-Todas as quedas abaixo são esperadas por leitura do código **[não verificado]**. Os casos pertencem a `V3DiaEParesTest.test_casos_da_lei`.
-
-| Ramo de x_3 | Caso que deve derrubá-lo | Trecho literal e troca |
-|---|---|---|
-| a | saiu | Guarda redundante retirada de `_ivm_de`. `app/ponto/turnos.py:1233` |
-| b | 22 partido eco | `borda_ata = borda_ata or (intra_max_s == 0 and _pa_b in ('E', 'S'))` → `pass`. `app/ponto/turnos.py:1322` |
-| c | 21 borda sem ata | `_sem_marcos = not _ivm_de(b) and not _bm_de(b) and intra_max_s > 0` → `pass`. `app/ponto/turnos.py:1321` |
-| c2 | 11 partido | `intra_max_s = getattr(papel_por_minuto, 'separadores', {}).get(dia_ref, intra_max_s)` → `pass`. `app/ponto/turnos.py:1320` |
-| d | 08 vao zero | Retirar `and (not jornada_v3 or volta.timestamp > b.timestamp)`. `app/ponto/turnos.py:1352` |
-| e | 11 partido | `if jornada_v3 and (borda_ata or intra_max_s == 0):` → `if False:`. `app/ponto/turnos.py:1359` |
-| f | 23 pausa fora | `((not _iv and _ivm_b) or (jornada_v3 and _iv))` → `(not _iv and _ivm_b)`. `app/ponto/turnos.py:1382` |
-| g | 23 pausa fora | Retirar `(jornada_v3 and _iv) or` da condição de fechamento. `app/ponto/turnos.py:1385` |
-| h | 22 partido eco | Retirar `and not (jornada_v3 and borda_ata)` da guarda do eco. `app/ponto/turnos.py:1431` |
-| i | 24 volta ou entrada | Retirar `and not (jornada_v3 and borda_ata)` da guarda S163. `app/ponto/turnos.py:1442` |
-| j | 25 teto previsto | Retirar `None if jornada_v3 else` da atribuição de `_m_fecho`. `app/ponto/turnos.py:1464` |
-| k | saiu | A guarda L-084 voltou à condição original, recebendo os marcos somente quando aplicáveis. `app/ponto/turnos.py:1464` |
-| l | saiu | Guarda retirada do caminho de pausa deslocada com `_ivm` global. `app/ponto/turnos.py:1501` |
-| m | 11 partido recusa | `if intra_max_s or jornada_v3 else ()` → `if intra_max_s else ()`. `app/ponto/turnos.py:1537` |
-| n | 12 plantao | `cont_max_s = ENVELOPE_FECHO_SEGUNDOS` → `pass`. `app/ponto/turnos.py:1220` |
-| o | 26 fecho seguinte | Retirar `, absoluto=jornada_v3`. `app/ponto/turnos.py:1534` |
-| p | 27 fecho na pausa | Retirar `, absoluto=jornada_v3`. `app/ponto/turnos.py:1535` |
-| q | 13 duvida | Substituir a condição iniciada por `if separadores_v3 is not None and (r.get('nao_sei')` por `if False:`. `app/ponto/turnos.py:1680` |
-| r | 28 luz sem marca | `if separadores_v3 is not None and _reiv and not r.get('desalinhado'):` → `if False:`. `app/ponto/turnos.py:1706` |
-| s | 29 entrada aberta | `if separadores_v3 is not None and r.get('entrada'):` → `if False:`. `app/ponto/turnos.py:1734` |
-| t | 11 partido | `intra_max_s = separadores_v3.get(_d, TETO_PAUSA_SEGUNDOS)` → `pass`. `app/ponto/turnos.py:1786` |
-| w | 11 partido | `if intra_max_s == 0: continue` → eliminar essa guarda. `app/ponto/turnos.py:1865` |
-| x | 14 ata invertida | Retirar `('X' if _pa_b == 'Xi' else _pa_b) or` da atribuição de `t`. `app/ponto/turnos.py:1415` |
-| y | 09 marco sem ata | `prova = orfas.ocupantes.get(0, (None,))[0] == e` → `prova = False`. `app/ponto/calculador/dia_e_pares.py:63` |
-| z | 16 sem vinculo | `r.pendencias.append((dia, 'sem vinculo'))` → `pass`. `app/ponto/calculador/dia_e_pares.py:78` |
-| z2 | 19 aviso | `r.pendencias.append((dia, 'previsto mais 4h excedido'))` → `pass`. `app/ponto/calculador/dia_e_pares.py:84` |
-| z3 | 23 pausa fora | `r.pendencias.append((dia, 'marca sem par', b.pk))` → `pass`. `app/ponto/calculador/dia_e_pares.py:100` |
-| z4 | 01 origem | `copy(b) for b in` → `b for b in`. `app/ponto/calculador/dia_e_pares.py:18` |
-
-## Mutantes adicionais da catraca
-
-- **Composição:** restaurar `montar = partial(_mk, absoluto=True) if jornada_v3 else _mk` e substituir todas as chamadas diretas de `_mk` dentro de `parear_turnos` pelas indiretas. Deve cair a composição registrada. `app/ponto/turnos.py:1386`
-- **Dia da ata:** `out.dias.update((_m, _d) for _m in _luzes | set(_orfas))` → `pass`. Caso 11 partido recusa. `app/ponto/turnos.py:1864`
-- **Geometria sem ata:** `dia = novo if minuto in papel.dias_da_ata else dia` → `dia = novo`. Caso 30 vespera sem ata. `app/ponto/calculador/dia_e_pares.py:53`
-- **Meia-noite:** substituir a chamada de `_mk` por `r.blocos.append(t._replace(data_turno=dia))`. Caso 20 competencia. `app/ponto/calculador/dia_e_pares.py:75`
-- **Classificação:** apagar a entrada `ponto/calculador/dia_e_pares.py::dia_e_pares_dos_juizes`. Deve cair `test_a_classificar_publicado_sem_entrar_como_criterio_amplo`. `app/core/tests/test_medida_turno_do_par.py:316`
-
-Plantio e confirmação das cinco quedas adicionais **[não verificado]**.
-
-_8599 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8602 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
