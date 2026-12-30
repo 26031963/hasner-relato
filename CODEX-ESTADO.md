@@ -1,7 +1,75 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 14:21** · publicado em **30/12/2026 14:20** (UTC-3)
+> Ultima resposta processada: **30/12/2026 14:29** · publicado em **30/12/2026 14:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 14:29 · sessao db58c61a40fb · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 7 | proximo: dossiê das duas peças | onde: CLAUDE.md:175 [nao verificado]
+
+**1. Regra viva**
+
+- Itens (1) e (2) compatíveis com as emendas expressas sobre o quadro da escala, preservando as permissões dos botões. app/docs/CORTES.md:3671,3848.
+- Itens (3) a (6) podem seguir nos limites do aval. O rito atende ao CLAUDE.md:175-178 e à .claude/skills/cura-e-selos/SKILL.md:53.
+
+**2. Registro do juiz**
+
+- A autoridade já está declarada e selada. Não precisa de novo registro de juiz. app/core/juizes.py:1348, app/escala/tests/test_contract_juiz_escala.py:168.
+- **Observação 1:** registrar no dossiê fonte, unidade, universo e exclusões da nova contagem, conforme .claude/skills/cura-e-selos/SKILL.md:15.
+- **Observação 2:** a maioria é sobre os dias ruins, enquanto M é o total contado. A direção do deslocamento precisa respeitar a distância circular. app/escala/services/escala_descreve.py:43-58, app/escala/regua_defesa.py:393-414.
+
+**3. Textos dos botões**
+
+- **Observação 3:** Confirmar pode apenas encerrar uma pendência quando a batida já existe, ou gravar duas batidas do intervalo. app/chamados/services/materializacao.py:1047-1079.
+- **Observação 4:** Outro horário pode sofrer recusa, inclusive pelo crivo dos horários padrão. A porta guarda a resposta original na trilha quando a correção é efetivada. app/chamados/services/acoes_disputa.py:513-546, app/chamados/services/materializacao.py:725-734.
+- Autorizar, Dar ciência, Não aceitar e os três atos de GPS estão coerentes com os efeitos descritos. app/chamados/services/resolver_he.py:143-181, app/chamados/services/validacao.py:1087-1130, app/chamados/services/acoes_chamado.py:222-342.
+
+**4. Motivos da disputa**
+
+O catálogo declarado em `DisputaSupervisao.MOTIVOS_CHOICES` contém 16 valores (app/chamados/models.py:1963-1980):
+
+- `orfao_14h`, `saida_sem_entrada`, `colisao_escala`, `ordem_substituicao_invalida`
+- `posto_desativado`, `sem_posto`, `em_ferias`, `batida_fora_escala_grave`
+- `gps_ausente`, `foto_ausente`, `gps_mock`, `device_comprometido`
+- `liveness_indisponivel`, `ancora_ausente`, `intervalo_saida`, `intervalo_volta`
+
+**Demais observações**
+
+- **Observação 5:** preservar a distinção entre horário recebido e resposta considerada válida pelo crivo. app/chamados/services/materializacao.py:717-734.
+- **Observação 6:** os selos de apresentação devem cobrir as duas cascas. .claude/skills/front-ui/SKILL.md:16.
+- **Observação 7:** medidas de produção, origem das 63 respostas, tempos e situação efetiva do GPS no ar [nao verificado].
+
+## 30/12 14:27 · sessao 0ec2341dda37 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir REDs, mutantes e suíte | onde: app/ponto/services/geofence.py:459
+
+- **H-1** — Releitura integral sob a trava, novo julgamento pelo mesmo juiz e registro de `recusados_mudou`. `app/ponto/services/geofence.py:459–478`
+- **H-2** — Cadastro antigo preserva o posto vigente. `app/colaboradores/services/colaborador.py:169`
+- **H-3** — Token GPS inclui os IDs ordenados das batidas de pé. `app/chamados/services/acoes_chamado.py:35–41`
+- **H-4** — Três cenários RED escritos, com os mutantes descritos abaixo.
+- **H-5** — Variável intermediária eliminada e asserções agrupadas preservando as verificações. `app/chamados/services/resolver_caso.py:224`, `app/chamados/tests/test_resolver_atos.py:257–268`
+- **H-6** — Nenhuma expectativa conflitante encontrada nas chamadas examinadas. `app/colaboradores/tests/test_empresa_corte_com_arquivo.py:73–74`, `app/core/tests/test_chave_contas.py:671–678`, `app/chamados/tests/test_resolver_decide.py:1801–1802`
+
+### RED-CERTO
+
+| Teste | Falha esperada na BASE e mutante | [nao verificado]
+|---|---|
+| `test_reconciliar_geofence.py:174` | Fechamento indevido após entrada da nova ocorrência. Restaurar o encerramento pelo julgamento anterior. |
+| `test_reconciliar_geofence.py:159` | Cadastro antigo devolve o posto. Remover a inclusão de `posto` nos reservados. |
+| `test_resolver_atos.py:206` | Troca de batidas com quantidade igual permite decisão pela gaveta antiga. Remover os IDs de pé do token. |
+
+Execução dos REDs e mutantes **[nao verificado]**, conforme o rito solicitado.
+
+### Teto medido contra `06e2a58b`
+
+| | Entradas | Teto |
+|---|---:|---:|
+| Produto | 165 | 165 |
+| Testes | 220 | 220 | [nao verificado]
+
+Diff pronto na cópia, sem commit. Sintaxe conferida por AST nos seis arquivos alterados e `git diff --check` sem ocorrências. Suíte pendente de certificação. [nao verificado]
+
+**PERGUNTAS DE LEI: 0.**
 
 ## 30/12 14:21 · sessao 240a1c9cceb7 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
 
@@ -597,63 +665,4 @@ Teste adicional de cinco linhas no teste existente de evento (`app/ponto/tests/t
 - Reverter D2 antes de D1. O revert de código não desfaz arquivamentos já gravados nem migrações. O deploy executa `migrate_schemas` sem alvo antes do reload. A devolução precisa ocorrer enquanto a porta existe e pode devolver zero sob tranca financeira. `bin/deploy.sh:290–302`, `app/chamados/services/competencia_trancada.py:285–292,388–389`.
 - Perguntas de lei: 0 para a ordem de publicação. A confirmação do selo e da suíte no recorte exato permanece [nao verificado]. [nao verificado]
 
-## 30/12 13:35 · sessao 3d7e8e658693 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: bloqueia 6 | fila 2 | proximo: corrigir e verificar novamente | onde: app/ponto/services/geofence.py:409
-
-**Elo 1 — Central**
-
-- **Bloqueia 1.** No histórico, uma mensagem não lida pode deixar o chamado em negrito e a mesma pessoa sem destaque. Os dois leitores usam universos diferentes. `app/chamados/services/painel.py:238,383,516`.
-- O placar periódico também atualiza a pílula sem atualizar os negritos da lista. `app/templates/chamados/painel_gestao.html:336,374`.
-- A abertura pelo site nasce falsa quando tem texto. A abertura pela equipe fica nula. App e benefício registram a abertura como nota. `app/chamados/services/abertura.py:53,182`, `app/api/views.py:2149`, `app/colaboradores/views.py:2352`.
-- **Fila 1.** Modal e recibo do Resolver marcam a abertura como lida. A página independente do fio e o detalhe continuam sem esse carimbo pelo DP. Confirmar o alcance desejado. `app/chamados/views.py:263,784,1045`, `app/chamados/services/resolver_caso.py:330`.
-
-**Elo 2 — Troca de posto**
-
-- **Bloqueia 2.** Chamado legado com batida original fora recebe uma ocorrência nova dentro. A reavaliação passa a considerar somente a lista agregada, esquecendo a original. Pode encerrar indevidamente. `app/ponto/services/geofence.py:366,409`, `app/chamados/services/contexto.py:146`.
-- **Bloqueia 3.** A reavaliação decide antes de tomar a trava. Outra batida fora pode entrar no chamado nesse intervalo. A porta de fechamento relê o estado, sem rejulgar as ocorrências. `app/ponto/services/geofence.py:450,457`, `app/chamados/reconciliador.py:578`, `app/chamados/models.py:789`.
-- **Bloqueia 4.** Uma edição concorrente do cadastro pode devolver o posto antigo: a gravação integral preserva o posto da instância anterior à trava. O sinal novo então reavalia pelo posto devolvido indevidamente. `app/colaboradores/views.py:1520,1634`, `app/colaboradores/services/colaborador.py:156,176`, `app/colaboradores/models.py:454`.
-- As portas examinadas de troca passam pelo save. A escrita em lote recusa posto. `app/colaboradores/views.py:443,849,883,1694`, `app/colaboradores/services/colaborador.py:181`.
-- O consumidor é registrado uma vez e agenda a reavaliação após o commit. Duas trocas efetivas na mesma transação podem agendar duas reavaliações. `app/ponto/apps.py:10`, `app/ponto/signals.py:337`.
-- A cerca de competência entregue protege escritas de perguntas. O fechamento isolado de um chamado GPS sem pergunta não tem esse veto pelo dia da batida. `app/chamados/reconciliador.py:562`, `app/chamados/services/fio.py:2036`.
-
-**Elo 3 — Gaveta GPS**
-
-- **Bloqueia 5.** Com todas as batidas retiradas, a gaveta ainda oferece “Aceitar a batida” e “Aceitar com advertência”. A porta permite registrar essa aceitação. `app/chamados/services/resolver_caso.py:216`, `app/chamados/services/acoes_chamado.py:223`.
-- **Bloqueia 6.** A confirmação protege somente o JSON do chamado. Se outra batida for retirada ou restaurada entre a abertura e a decisão, o conjunto aceito pode divergir do anunciado. `app/chamados/services/acoes_chamado.py:35,346`, `app/chamados/services/fio.py:986`.
-- A seleção da linha atualiza o mapa, o rótulo e o ID enviado à recusa. `app/templates/chamados/partials/_js_resolver.html:848`.
-- Sem posto ou coordenadas, o raio tem valor padrão e o mapa fica oculto. A gaveta identifica a pessoa sem posto. `app/ponto/services/geofence.py:199`, `app/static/js/geo-colab-map.js:119`, `app/templates/chamados/partials/_resolver_pessoa.html:20`.
-
-**Elo 4 — Uniformes**
-
-- Lista, histórico, PDF e gaveta usam `ler_pedidos`. O prazo do encerrado termina no dia do último passo. `app/colaboradores/views_uniformes.py:42,64,109`, `app/colaboradores/services/uniformes.py:155`.
-- Não encontrei dependência da pílula retirada no painel da Central. [nao verificado]
-
-**Elo 5 — Gestão de campo**
-
-- A seleção automática de supervisor muda o estado visual. As gravações examinadas exigem clique ou arrasto e conferem o dono observado sob trava. `app/templates/core/partials/_supervisores_script.html:31,331,528`, `app/colaboradores/services/estrutura.py:304,332`.
-
-**Recarga e comprovação**
-
-- **Fila 2.** Conferir processos avulsos e cron antigos. O painel novo consulta `abertura_lida_dp`, que o modelo antigo desconhece. O cron importa o serviço durante a execução. `app/chamados/services/painel.py:240`, `app/core/management/commands/lavrar_badge_navbar.py:24`.
-- O caminho de batida do core usa o serviço de geofence. A execução durante a recarga e a ordem das migrações permanecem [nao verificado]. `app/api/views_core.py:777`.
-- Mensagens dos commits, hash Git, testes executados e estado efetivo de produção [nao verificado]. [nao verificado]
-
-## 30/12 13:34 · sessao a33a44b33a41 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar x_1 | onde: app/ponto/apps.py:2
-
-Diff pronto na cópia, sem commit. [nao verificado]
-
-- **H-1** — Aviso próprio com `Signal()` e comentário explicativo. `app/colaboradores/sinais.py:1`.
-- **H-2** — Import no topo, emissão preservada. `app/colaboradores/models.py:5` e `:452`.
-- **H-3** — Import no topo e conexão preservada com `weak=False`, `**kwargs` e mesmo `dispatch_uid`. `app/ponto/apps.py:2` e `:10`.
-- **H-4** — Somente os três arquivos autorizados foram alterados, conforme `git status --short`.
-
-**Teto de produto** — 80 + 2 = **82/82 linhas** contra `cd3ee990ee07d21a6084d3eaf6159917408fb6d5`, incluindo o arquivo novo `app/colaboradores/sinais.py:1`. Zero linhas de teste adicionadas.
-
-**RED e mutante** — O anexo x_1 comprova o vermelho na BASE. O mutante restaura o import tardio de `colaboradores.models` dentro de `ready`. Espera-se que o selo volte a acusá-lo (`bin/tests/test_import_tardio_contra_o_ar.sh:25`).
-
-Resultado do selo após a cura [nao verificado]. Certificação a cargo do Code.
-
-_8815 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8817 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
