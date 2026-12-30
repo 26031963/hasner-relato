@@ -1,7 +1,65 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 15:51** · publicado em **30/12/2026 15:51** (UTC-3)
+> Ultima resposta processada: **30/12/2026 15:55** · publicado em **30/12/2026 15:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 15:55 · sessao 958a8493337c · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar REDs, mutantes e suíte | onde: app/chamados/tests/test_arquivo_competencia.py:276
+
+Diff pronto na cópia. `git diff --check` e análise sintática dos 15 arquivos passaram. Homologação dos testes pela sessão [nao verificado]. [nao verificado]
+
+## J-1 a J-7
+
+- **J-1:** aplicadas as seis trocas e fechada uma sétima entrada pela Defesa 1, que poderia reconciliar o chamado-pai durante o arquivamento. `app/chamados/signals.py:32`.
+- **J-2:** prova com duas regularizações confirmadas, sinais reais e execução dos callbacks. Compara todas as batidas, regularizações e itens antes do arquivo e após a devolução. Confere a retomada pelo fechamento comum. `app/chamados/tests/test_arquivo_competencia.py:276`.
+- **J-3:** alcance ativo impede captura do chamado por outro mês da empresa. `app/chamados/services/competencia_trancada.py:196`.
+- **J-4:** seletor individual recusa a reabertura e manda devolver o mês. A devolução mensal usa `ch.reabrir(humano=True)`, porta distinta de `transicionar`. `app/chamados/models.py:163`, `app/chamados/services/competencia_trancada.py:408`.
+- **J-5:** alcance das perguntas consultado em lote pelo C20, com os leitores adaptados. `app/chamados/juizes.py:1208`, `app/chamados/services/carga_pergunta_viva.py:88`, `app/chamados/services/raiox.py:169`.
+- **J-6:** corrigidos os dublês dos quatro testes C7, dos dois OS6 e a instrumentação do teste ORM C4. Esperados preservados. `app/chamados/tests/test_e4b_c4v14_memoria.py:67`, `app/ponto/tests/test_os6_turno_aberto_saida.py:338`, `app/chamados/tests/test_e4b_c4_orm.py:57`.
+- **J-7:** quatro selos atualizados. A leitura adicional em `carga_pergunta_viva.py` recebeu permissão nominal. `app/chamados/tests/test_o44_tranca_nao_barra_o_toque.py:360`, `app/chamados/tests/test_e2_tarefa_do_dia.py:1296`, `app/ponto/tests/test_contract_juiz_fechamento.py:20`, `app/ponto/tests/test_contract_competencia_nao_e_mes_civil.py:51`.
+
+## Caminhos conferidos no J-1
+
+| Caminho | Tratamento |
+|---|---|
+| Retomada direta da regularização | Guarda em `app/chamados/signals.py:143`. |
+| Materialização S144 | Guarda em `app/chamados/signals.py:167`. |
+| Fechamento pelo beco | Guarda em `app/chamados/services/becos.py:22`. |
+| Filho encerrado acordando o reconciliador | Guarda em `app/chamados/signals.py:388`. |
+| Devolução emitindo evento de célula | Via anterior conferida em `app/chamados/signals.py:202` e `:224`. |
+| Defesa 1 reconciliando o pai | Sétima entrada fechada em `app/chamados/signals.py:32`. |
+| Resolver S143 | Guarda mensal existente em `app/chamados/services/disputa_emissao.py:2192` e `:2275`. |
+| Cartório síncrono | Escopo calado em `app/chamados/services/competencia_trancada.py:307` e `:389`. |
+| Evento da pergunta após relavra | Os campos gravados pela relavra ficam fora dos campos que acordam o evento. `app/chamados/veredito_lavrado.py:285`, `app/chamados/signals.py:286`. |
+
+## RED-CERTO
+
+Resultados esperados na BASE e mutantes para a sessão certificar.
+
+| Prova | RED esperado e mutante |
+|---|---|
+| J-2, `test_arquivo_competencia.py:276` | Regularização materializada indevidamente ou disputa encerrada pelo beco. Retirar a guarda de `signals.py:143` ou de `becos.py:22`. |
+| J-3, `test_arquivo_competencia.py:103` | PK presente no alcance de outubro. Retirar a exclusão de alcance ativo em `competencia_trancada.py:204`. |
+| J-4, `test_arquivo_competencia.py:220` | POST permite reabrir. Retirar a recusa de `models.py:163`. |
+| J-5, `test_arquivo_competencia.py:144` | Pergunta reaparece após a transferência. Retirar a leitura do alcance ativo em `juizes.py:1208`, ou reverter individualmente as adaptações dos leitores. |
+
+Execução dos REDs e mutantes [nao verificado].
+
+## Teto
+
+Medido por `git diff --numstat` contra `d66e75c59c48ae0cccdd426910a976f46eb657ed`, em `app`, excluindo `app/docs/`.
+
+| | BASE | Final | Teto |
+|---|---:|---:|---:|
+| Produto, incluindo migration | 385 | **407** | 422 |
+| Testes | 500 | **579** | 579 | [nao verificado]
+
+J-8 reservado à geração pela sessão. Entrega sem commit. [nao verificado]
+
+LEI-AKITA: origem=signals.py, competencia_trancada.py, models.py e juizes.py, testemunha=dias_trancados, RED=test_arquivo_competencia, quem-mais-le=Central, gaveta, aplicativo, raio-x e reconciliador, juizes novos=0, padrao=Single Source of Truth.
+
+**PERGUNTAS DE LEI: 0**
 
 ## 30/12 15:51 · sessao 2b57e7e5705c · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -942,35 +1000,4 @@ RESUMO: bloqueia 3 | fila 3 | proximo: corrigir confirmação do chat e preserva
 - A cópia não contém `.git` nem os cinco diffs como arquivos. Usei os anexos fornecidos. Mensagens e cinco linhas LEI-AKITA [nao verificado].
 - Suites, reprodução em produção e dados reais [nao verificado]. Bloqueios classificados pela dúvida sobre escrita indevida e perda de dados, conforme `CLAUDE.md:166-171`.
 
-## 30/12 14:43 · sessao 6ee25eddf5b7 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: sessão executar RED-CERTO e mutantes | onde: app/templates/chamados/resolver.html:27
-
-Diff pronto na cópia, sem commit. [nao verificado]
-
-| Item | Alteração | Referência |
-|---|---|---|
-| H-1 | Atualização alinhada à direita do título. | `resolver.html:27-33` |
-| H-2 | Contagem e explicação junto ao botão, inclusive no lado Cobrar e sem botão. | `resolver.html:75-92` |
-| H-3 | Quebra responsiva dos textos. | `resolver.html:27-29,75-90` |
-| H-4 | Campos e condições dos formulários preservados. | `resolver.html:76-101` |
-| H-5 | Smoke de geometria em 1366 e 375, nos dois lados. | `test_smoke_resolver.py:29-57` |
-
-**Conta contra a BASE**
-
-- Produto — **14/15** linhas.
-- Teste — **30/30** linhas. [nao verificado]
-- `git diff --check` sem erros.
-
-**RED e mutantes para a sessão**
-
-- BASE — deve falhar na geometria do título e atualização.
-- Remover o flex do título — deve falhar na linha 44 do teste. [nao verificado]
-- Remover o flex da faixa dos botões — deve falhar na linha 52.
-- Impedir a quebra dos textos em 375 — deve falhar na linha 55.
-
-Execução do navegador, RED e mutantes [nao verificado].
-
-PERGUNTAS DE LEI: 0
-
-_8848 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8849 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
