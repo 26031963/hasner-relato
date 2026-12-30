@@ -1,7 +1,568 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 04:25** · publicado em **30/12/2026 04:28** (UTC-3)
+> Ultima resposta processada: **30/12/2026 04:57** · publicado em **30/12/2026 04:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 04:57 · sessao 77b83ff112dd · HAIKU-OPERADOR-FAZ · leitura · origem=Code
+
+RESUMO: achado | proximo: completar o elenco, conferir as incompatibilidades do gabarito e rodar a prova | onde: app/core/intake_operador.py:21
+
+O roteiro mantém os dois prazos. São 12 segundos na entrada do produto e 60 segundos para cada pedido da prova, incluindo eventual repetição. A execução é sequencial para utilizar a mesma conexão do `TestCase` e enxergar as fixtures criadas em `setUpTestData`. [app/core/intake_operador.py:232] [não verificado quanto ao tempo efetivo]
+
+**Há cinco pedidos de x_2 cujo gabarito conflita com o leitor atual, independentemente da qualidade do Haiku.**
+
+| Pedido | Impedimento | Onde |
+|---|---|---|
+| 1 | `hj` não é reconhecido. A escala identificada somente pelo horário também não passa pela conferência do campo. | app/core/intake_operador.py:21,192-198 |
+| 4 | `papel do medico` não identifica um tipo de ausência do catálogo. | app/core/intake.py:359-373 |
+| 6 | `agora` não é reconhecido como data. | app/core/intake_operador.py:21 |
+| 8 | Para declarar folga, `domingo` é interpretado como 03/01/2027. | app/core/intake_operador.py:27 |
+| 11 | `falecimento` não corresponde ao código ou rótulo de licença-luto. | app/core/intake.py:359-373; app/ponto/catalogo/ausencias.py:98 |
+
+Esses pedidos devem continuar na prova. A comparação precisa registrar a divergência efetivamente produzida pelo core. [x_6, item 8]
+
+## 1. `prova100_core.py`
+
+```python
+# prova100_core.py
+import datetime as dt
+import json
+import re
+import socket
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from pathlib import Path
+from queue import Queue, Empty
+from types import SimpleNamespace
+from unittest.mock import patch
+from zoneinfo import ZoneInfo
+
+from django.contrib.auth import get_user_model
+from django.db import connection, transaction
+from django.test import Client, TestCase
+from django.urls import reverse
+from django.utils import timezone
+from freezegun import freeze_time
+
+# app/core/tests/test_ia_operador.py:22-48
+from colaboradores.models import Empresa, Praca, Posto, Colaborador
+from escala.models import TipoEscala, EscalaColaborador
+from ferias.models import PeriodoAquisitivo
+from chamados.models import ChamadoColaborador, DisputaSupervisao, PerguntaDisputa
+from chamados.models import perguntas_respondidas_a_validar
+from chamados.services.cobranca import checar_cobranca
+from ponto.models import Batida
+from core import intake_operador as op, views_ia as via
+
+HOJE = dt.date(2026, 12, 29)
+D = dt.timedelta
+TZ = ZoneInfo('America/Sao_Paulo')
+
+
+def cpf_ficticio(ref):
+    # Algoritmo: app/colaboradores/models.py:12-37
+    s = f'{700000000 + int(ref[1:]):09d}'
+    for peso in (10, 11):
+        r = sum(int(n) * (peso-i) for i, n in enumerate(s)) % 11
+        s += str(0 if r < 2 else 11-r)
+    return s
+
+
+def vazio(v):
+    return v is None or v == '' or v == []
+
+
+class Ponte(HTTPServer):
+    ativo = None
+
+
+class Porta(BaseHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+    def responder(self, dados):
+        b = json.dumps(dados, default=str).encode()
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/json')
+        self.send_header('Content-Length', str(len(b)))
+        self.end_headers()
+        self.wfile.write(b)
+
+    def do_POST(self):
+        srv = self.server
+        arg = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
+
+        if self.path == '/fim' and srv.ativo is None:
+            srv.pedidos.put(None)
+            return self.responder({'ok': True})
+
+        if self.path == '/pedido' and srv.ativo is None:
+            srv.ativo = SimpleNamespace(
+                id=arg['id'], frase=arg['frase'], saida=Queue(), entrada=Queue()
+            )
+            srv.pedidos.put(srv.ativo)
+        elif (self.path == '/volta' and srv.ativo is not None
+              and arg['id'] == srv.ativo.id):
+            srv.ativo.entrada.put(arg)
+        else:
+            return self.responder({'erro': 'protocolo'})
+
+        evento = srv.ativo.saida.get(timeout=60)
+        if 'fim' in evento:
+            srv.ativo = None
+        self.responder(evento)
+
+
+# 10h de Londrina = 13h UTC.
+# app/config/settings/base.py:95
+# app/core/tests/test_selo_performance.py:293
+# app/core/tests/test_replay_credenciais.py:29
+@freeze_time('2026-12-29 13:00:00', real_asyncio=True, tick=True)
+class Prova100(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        # app/config/settings/ci.py:5-17
+        assert connection.settings_dict['HOST'] == 'juliani_db_test'
+        assert connection.settings_dict['NAME'] == 'test_juliani'
+
+        elenco = json.loads(Path('/troca/elenco.json').read_text())
+        pessoas, escalas = elenco['pessoas'], elenco['escalas']
+
+        # Exige o x_1 íntegro, pois o raspado contém apenas P01-P24.
+        assert len(pessoas) == 32 and len(escalas) == 9
+        assert len({p['ref'] for p in pessoas}) == 32
+        assert all('[nome]' not in p['nome'] for p in pessoas)
+
+        cls.user = get_user_model().objects.create_user(
+            'prova100', is_staff=True, is_superuser=True
+        )
+        # app/core/tests/test_ia_operador.py:25-41
+        emp = Empresa.objects.create(
+            razao_social='Empresa ficticia prova100',
+            cnpj='11222333000196', ativa=True
+        )
+        praca = Praca.objects.create(
+            nome='Londrina', cidade='Londrina', estado='PR'
+        )
+        postos = {
+            nome: Posto.objects.create(nome=nome, empresa=emp, praca=praca)
+            for nome in sorted({p['posto'] for p in pessoas})
+        }
+
+        cls.escalas, cls.pessoas, cls.periodos = {}, {}, {}
+        cls.cpfs = {}
+        for e in escalas:
+            # app/escala/models.py:103-113,173-200,955-991
+            te = TipoEscala.objects.create(
+                codigo=e['codigo'], descricao=e['nome'],
+                template_nome=e['nome'], tipo_ciclo=e['ciclo'],
+                tipo_base='12x36' if e['ciclo'] == '12x36' else 'comercial',
+                hora_inicio=dt.time.fromisoformat(e['entra']),
+                hora_fim=dt.time.fromisoformat(e['sai']),
+                noturno=e['entra'] > e['sai'],
+                intervalo_duracao_min=60,
+                folga_dia_semana='6' if e['ciclo'] == '6x1' else '',
+                is_template=True, editavel=True,
+            )
+            cls.escalas[e['ref']] = te
+
+        for p in pessoas:
+            ref = p['ref']
+            cpf = cpf_ficticio(ref)
+            cls.cpfs[ref] = cpf
+            c = Colaborador.objects.create(
+                cpf=cpf, nome=p['nome'], empresa=emp,
+                posto=postos[p['posto']], situacao=p['situacao'],
+                data_admissao=dt.date(2024, 1, 1)
+            )
+            cls.pessoas[ref] = c
+            if p['escala']:
+                te = cls.escalas[p['escala']]
+                ciclo12 = te.tipo_ciclo == '12x36'
+                # app/escala/models.py:1241-1257
+                # Fase e início: hipótese do ensaio [não verificado].
+                inicio = dt.date(2026, 8, 1)
+                EscalaColaborador.objects.create(
+                    colaborador=c, posto=c.posto, tipo_escala=te,
+                    ativa=True, data_inicio=inicio,
+                    data_ancora_colaborador=inicio if ciclo12 else None,
+                    origem_ancora='declarada' if ciclo12 else ''
+                )
+
+            for f in p.get('ferias', []):
+                # app/ferias/models.py:120-133,206-222
+                di = dt.date.fromisoformat(f['inicio'])
+                pa = PeriodoAquisitivo(
+                    colaborador=c, data_inicio=di,
+                    data_fim=di.replace(year=di.year+1)-D(days=1),
+                    data_limite_concessao=di.replace(year=di.year+2)-D(days=1),
+                    dias_direito=30, dias_concedidos=30-f['saldo']
+                )
+                pa.aplicar_status(HOJE)
+                pa.save()
+                assert pa.dias_saldo == f['saldo']
+                cls.periodos[pa.pk] = str(di)
+
+            cls.preparar_pendencias(c, p.get('perguntas_sem_resposta', 0))
+
+            if p.get('correcao_de_escala_proposta'):
+                cls.preparar_correcao(c, p['escala'])
+
+        cls.preparar_lote()
+        # app/core/ia_acoes.py:69
+        from core.ia_acoes import pode_usar_a_ia
+        assert pode_usar_a_ia(cls.user)
+
+    @classmethod
+    def preparar_pendencias(cls, c, n):
+        if not n:
+            return
+        # app/core/tests/test_ia_cobrar.py:80-97
+        pai = ChamadoColaborador.criar(
+            colaborador=c, modulo_origem='disputa_supervisao',
+            categoria='disputa_supervisao', subcategoria='orfao_14h',
+            titulo='Prova100', descricao='Pendencia ficticia',
+            area='supervisao'
+        )
+        disp = DisputaSupervisao.objects.create(
+            colaborador=c, motivos=['orfao_14h'], contexto={}, chamado=pai
+        )
+        for i in range(n):
+            PerguntaDisputa.objects.create(
+                disputa=disp, motivo='orfao_14h', pergunta=f'Pergunta {i}',
+                tipo_resposta='hora', chamado_destino=pai,
+                data_evento=HOJE-D(days=4+i)
+            )
+        assert checar_cobranca(colaborador=c)['pendentes'] == n
+
+    @classmethod
+    def preparar_correcao(cls, c, ref_escala):
+        # app/escala/tests/test_propositor_escala.py:84-125
+        # app/ponto/models.py:26-35,48,68
+        # app/escala/services/propositor.py:121-187,498-527
+        te = cls.escalas[ref_escala]
+        alvo = te if te.tipo_ciclo == '12x36' else cls.escalas['E1']
+        batidas = []
+        for i in range(2, 29, 2):
+            dia = HOJE-D(days=i)
+            # Fase alternativa ao vínculo [não verificado].
+            if te.tipo_ciclo == '12x36':
+                dia += D(days=1)
+            fim = dia + D(days=int(alvo.hora_fim <= alvo.hora_inicio))
+            for data, hora, tipo in (
+                (dia, alvo.hora_inicio, 'E'),
+                (fim, alvo.hora_fim, 'S')
+            ):
+                batidas.append(Batida(
+                    colaborador=c,
+                    timestamp=dt.datetime.combine(data, hora, TZ),
+                    tipo=tipo, origem='app', aprovada=True
+                ))
+        Batida.objects.bulk_create(batidas)
+
+        # app/core/views_ia.py:600-649
+        p, _ = via._proposta_de_escala(c.pk)
+        assert p and p.get('tipo') != 'grade_por_dia', (
+            'Fixture de proposta indisponivel [não verificado]'
+        )
+
+    @classmethod
+    def preparar_lote(cls):
+        # app/chamados/tests/test_fila_validar_lote.py:266-296
+        # P24, 6x1, escolhido para a resposta coerente do lote.
+        c = cls.pessoas['P24']
+        te = cls.escalas['E8']
+        disp = DisputaSupervisao.objects.create(
+            colaborador=c, motivos=['orfao_14h'], contexto={}
+        )
+        q = PerguntaDisputa.objects.create(
+            disputa=disp, motivo='orfao_14h', pergunta='Que horas saiu?',
+            tipo_resposta='hora', opcoes=[],
+            resposta_colab=te.hora_fim.strftime('%H:%M'),
+            data_evento=HOJE-D(days=3), respondida_em=timezone.now()
+        )
+        from chamados.services.validacao import fila_validar_classificada
+        assert q.pk in {p.pk for p in perguntas_respondidas_a_validar()}
+        # app/core/views_ia.py:140-157
+        assert fila_validar_classificada(qs=[q], agora=timezone.now())['refs_lote']
+
+    def contagens(self):
+        # Todas as tabelas, inclusive intermediárias.
+        # Sessão DB: app/config/settings/base.py:144.
+        with connection.cursor() as cur:
+            r = {}
+            for tabela in connection.introspection.table_names(cur):
+                if tabela == 'django_session':
+                    continue
+                cur.execute('SELECT COUNT(*) FROM ' + connection.ops.quote_name(tabela))
+                r[tabela] = cur.fetchone()[0]
+            return r
+
+    def executar(self, job):
+        frase = re.sub(
+            r'\{CPF:(P\d+)\}', lambda m: self.cpfs[m[1]], job.frase
+        )
+        assert not via._e_um_sim(frase)
+        client = Client()
+        client.force_login(self.user)
+        pessoa_ref = {c.pk: r for r, c in self.pessoas.items()}
+        escala_ref = {e.pk: r for r, e in self.escalas.items()}
+        estados, escolhas = [], []
+        servico_falhou = False
+        fallback = False
+
+        def ponte(caminho, corpo=None, metodo='POST', timeout=12):
+            nonlocal servico_falhou, fallback
+            # app/core/intake_operador.py:252-263
+            # app/core/views_ia.py:970-981
+            if caminho != '/api/operador/':
+                fallback = True
+                return {'motivo': 'servico_fora', 'resposta': ''}
+
+            job.saida.put({'corpo': corpo})
+            try:
+                r = job.entrada.get(timeout=max(0.01, timeout))
+            except Empty:
+                servico_falhou = True
+                raise TimeoutError('prazo operador')
+            if r.get('erro'):
+                servico_falhou = True
+                raise RuntimeError('operador indisponivel')
+            return r['dados']
+
+        preparar = op._preparar
+        avancar = via._avancar_intake
+
+        def observa_preparar(request, entrada, *args):
+            escolhas.append(entrada['acao'])
+            return preparar(request, entrada, *args)
+
+        def observa_avancar(request, estado):
+            estados.append(estado)
+            return avancar(request, estado)
+
+        antes = self.contagens()
+        with (
+            patch('core.views_ia._chamar_servico', side_effect=ponte),
+            patch.object(op, '_preparar', side_effect=observa_preparar),
+            patch.object(via, '_avancar_intake', side_effect=observa_avancar),
+            patch('core.intake_conversa.trilha'),
+            patch.object(via, '_aplicar_proposta',
+                         side_effect=AssertionError('escrita proibida'))
+        ):
+            # app/core/tests/test_ia_operador.py:46-48
+            r = client.post(reverse('core:ia_perguntar'), {
+                'pergunta': frase, 'respondeu': '1'
+            }).json()
+
+        sessao = client.session
+        p = sessao.get(via.PROPOSTA_NA_SESSAO) or {}
+        est = sessao.get(via.INTAKE_NA_SESSAO) or (
+            estados[-1] if estados else {}
+        )
+        # app/core/views_ia.py:448-520,554-595,658-660,
+        # 783-788,861-864,1007-1010,1034-1037
+        acao = p.get('acao') or est.get('intencao')
+        if acao == 'validar_classe_a':
+            acao = 'validar_lote'
+        if escolhas == ['validar_lote']:
+            acao = 'validar_lote'
+
+        campos = dict(est.get('lidos', {}))
+        campos.update(p)
+        colab = p.get('colab') or est.get('colab')
+        chaves = op.ik.INTENCOES.get(acao, {}).get('campos_do_admin', ())
+        campos = {k: v for k, v in campos.items()
+                  if k in chaves and k != 'colaborador' and not vazio(v)}
+
+        if 'template_id' in campos:
+            campos['escala'] = escala_ref.get(campos.pop('template_id'), '?')
+        if 'periodo' in campos:
+            campos['periodo'] = self.periodos.get(campos['periodo'], '?')
+        if acao in ('declarar_falta', 'declarar_folga'):
+            campos.pop('tipo', None)
+
+        # Defaults permitidos pelo aval e pelo core.
+        # app/core/views_ia.py:522-551,568-585
+        defaults = []
+        if est.get('periodo_padrao'):
+            defaults.append('periodo')
+        if est.get('dias_padrao'):
+            defaults.append('dias_corridos' if acao == 'lancar_ausencia' else 'dias')
+        if acao == 'agendar_ferias' and campos.get('dias_vendidos') == 0:
+            defaults.append('dias_vendidos')
+
+        falta = [
+            {'template_id': 'escala', 'colaborador': 'pessoa'}.get(k, k)
+            for k in r.get('faltando', [])
+        ]
+
+        depois = self.contagens()
+        mudou = [t for t in antes if antes[t] != depois.get(t)]
+
+        return {
+            'acao': acao, 'escolhas': escolhas,
+            'pessoa': pessoa_ref.get(colab, None if colab is None else '?'),
+            'campos': campos, 'defaults': defaults,
+            'falta': falta, 'resposta': r.get('resposta', ''),
+            'previa': bool(p), 'motivo': r.get('motivo'),
+            'mudou': mudou, 'falhou': servico_falhou, 'fallback': fallback
+        }
+
+    def test_prova100(self):
+        srv = Ponte(('0.0.0.0', 0), Porta)
+        srv.pedidos = Queue()
+        th = threading.Thread(target=srv.serve_forever, daemon=True)
+        th.start()
+        host = socket.gethostbyname(socket.gethostname())
+        Path('/troca/endereco.txt').write_text(
+            f'http://{host}:{srv.server_port}'
+        )
+        limite = time.monotonic()+12600
+        terminou = False
+        try:
+            while time.monotonic() < limite:
+                try:
+                    job = srv.pedidos.get(timeout=5)
+                except Empty:
+                    continue
+                if job is None:
+                    terminou = True
+                    break
+
+                # Mantém a fixture estável inclusive entre tentativas.
+                with transaction.atomic():
+                    resultado = self.executar(job)
+                    transaction.set_rollback(True)
+                job.saida.put({'fim': resultado})
+                if resultado['mudou']:
+                    self.fail('Contagem de negocio mudou')
+        finally:
+            srv.shutdown()
+            srv.server_close()
+            th.join()
+        self.assertTrue(terminou)
+```
+
+## 2. `prova100_msg.py`
+
+```python
+# prova100_msg.py
+# BASE, SOURCE e JSONL são fornecidos pelo lançador pelo stdin.
+
+import json
+import statistics
+import sys
+import time
+import types
+import uuid
+from collections import Counter
+from unittest.mock import patch
+
+import httpx
+from django.db import connection, transaction
+from nucleo import diario
+from nucleo.models import AtivacaoCliente
+
+# mensageria/nucleo/operador.py:7-12,118-141
+operador = types.ModuleType('nucleo.operador')
+sys.modules[operador.__name__] = operador
+exec(compile(SOURCE, 'operador.py', 'exec'), operador.__dict__)
+
+assert connection.vendor == 'postgresql'
+# mensageria/config/settings.py:30-34
+# mensageria/nucleo/models.py:4-39
+with transaction.atomic():
+    with connection.cursor() as cur:
+        cur.execute('SET TRANSACTION READ ONLY')
+    cli = AtivacaoCliente.objects.only(
+        'slug', 'ativo', 'ia_ativa', 'ia_token', 'ia_modelo'
+    ).get(slug='juliani')
+
+# mensageria/nucleo/views.py:177-185
+assert cli.ativo and cli.ia_ativa and cli.ia_token
+
+diario_mem = []
+modelo_real = operador._modelo
+
+LINHAS = [json.loads(s) for s in JSONL.splitlines() if s.strip()]
+assert len(LINHAS) == 100
+assert {l['n'] for l in LINHAS} == set(range(1, 101))
+
+for l in LINHAS:
+    assert set(l) >= {'n', 'frase', 'acao', 'pessoa', 'campos', 'falta'}
+    assert not set(l['campos']) & set(l['falta'])
+
+core = httpx.Client(base_url=BASE, trust_env=False, timeout=60)
+
+
+def post(rota, corpo, limite):
+    resta = limite-time.monotonic()
+    if resta <= 0:
+        raise TimeoutError('prazo pedido')
+    r = core.post(rota, json=corpo, timeout=resta)
+    r.raise_for_status()
+    j = r.json()
+    assert 'erro' not in j
+    return j
+
+
+def pedido(frase, limite, medida):
+    ident = uuid.uuid4().hex
+    queda = False
+    torta = False
+
+    # A resposta pública de volta descarta usage.
+    # mensageria/nucleo/operador.py:118-141
+    def mede_modelo(*args, **kwargs):
+        medida['voltas'] += 1
+        j = modelo_real(*args, **kwargs)
+        u = j.get('usage') or {}
+        medida['tokens'].update({
+            k: v for k, v in u.items()
+            if isinstance(v, int) and k.endswith('_tokens')
+        })
+        return j
+
+    evento = post('/pedido', {'id': ident, 'frase': frase}, limite)
+    while 'fim' not in evento:
+        corpo = evento['corpo']
+        corpo['resta'] = min(corpo['resta'], limite-time.monotonic())
+        resposta = {'id': ident}
+
+        try:
+            if corpo['resta'] <= 0:
+                ra
+
+[truncado em 20000 de 28783 caracteres]
+
+## 30/12 04:54 · sessao 7b80cec53374 · - · - · origem=Ronald (tmux)
+
+- Mensageria usa exclusivamente `nucleo.ia` e `httpx` para chamar o Haiku. Instrumentar `_modelo` permite obter tokens sem modificar a resposta de `volta`. `mensageria/nucleo/operador.py:118-141`.
+- O diário pode ficar em memória. `volta` não grava, e a view registra as quedas HTTP. `mensageria/nucleo/views.py:185-189`.
+- A execução deve ficar integralmente sob `bin/trava_teste.sh`, mantendo o descritor da trava aberto até terminar o contêiner. `bin/trava_teste.sh:14-30`, `326-340`.
+- Os exemplos 1, 4, 8 e 11 têm incompatibilidades determinísticas com o reconhecimento de campos da cópia. `app/core/intake_operador.py:21`, `27`, `191-198`, `app/core/intake.py:359-373`.
+
+Os detalhes e as alternativas de implementação foram encaminhados ao agente principal.
+
+## 30/12 04:54 · sessao 56df19a08a85 · - · - · origem=Ronald (tmux)
+
+- Elenco e escalas podem ser criados pelas mesmas classes e campos usados em `app/core/tests/test_ia_operador.py:25-41`.
+- Férias com saldo específico podem usar `dias_concedidos=30-saldo` e `aplicar_status(hoje)`. (`app/ferias/models.py:120-133`, `app/ferias/models.py:206-222`)
+- Os casos 1, 4, 6, 8 e 11 apresentam incompatibilidades entre o gabarito e os reconhecedores determinísticos do core. (`app/core/intake_operador.py:21`, `app/core/intake_operador.py:26-27`, `app/core/intake_operador.py:192-199`, `app/core/intake.py:359-375`)
+- O elenco integral, os nomes raspados e os CPFs originais permanecem [não verificado].
+
+Os detalhes e trechos de montagem foram enviados ao agente principal.
+
+## 30/12 04:53 · sessao 147f8cd09c5f · - · - · origem=Ronald (tmux)
+
+- Cobrança tem fixture real em `app/core/tests/test_ia_cobrar.py:80-97`. Crie chamado pai, disputa e perguntas com datas diferentes. Confirme a quantidade usando `checar_cobranca` em `app/chamados/services/cobranca.py:75`.
+- Lote tem fixture real em `app/chamados/tests/test_fila_validar_lote.py:266-296`. Crie pergunta respondida com a hora prevista de saída e confira sua inclusão por `app/chamados/juizes.py:1998` e classificação por `app/chamados/services/validacao.py:1509`.
+- Correção proposta para P09/P19 pode nascer de âncora futura e turnos completos, conforme `app/escala/tests/test_propositor_escala.py:84-125`. Para P04, use 14 turnos alternados das 07h às 19h na janela de 28 dias, acionando o detector de ritmo de `app/escala/services/propositor.py:121-187`. Valide que a proposta produzida tem tipo `template` ou `ancora`.
+- Saldo de férias corresponde a `dias_direito - dias_concedidos - dias_vendidos`, conforme `app/ferias/models.py:221-222`.
+
+A execução e os resultados dessas fixtures permanecem [não verificado]. Somente leitura realizada.
 
 ## 30/12 04:25 · sessao 74b2584f7a66 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
 
@@ -1844,193 +2405,4 @@ RED, GREEN e mordida efetiva dos mutantes permanecem **[nao verificado]**, confo
 
 Os testes usam Chromium e fecham o documento navegando para `about:blank` (`app/core/tests/test_batida_sem_rede_casca.py:11`). Safari, encerramento do aplicativo, modo avião físico, câmera e persistência efetiva do IndexedDB no iPhone permanecem **[nao verificado]**.
 
-## 30/12 02:27 · sessao 6d7e12984102 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED e mutantes | onde: app/templates/chamados/painel_gestao.html:339
-
-Construção entregue na cópia, sem commit. `git diff --check` sem ocorrências. [nao verificado]
-
-Execução da suíte, certificação dos mutantes, tempos de resposta e fotografias das três larguras [nao verificado]. [nao verificado]
-
-## Teto da passada
-
-| Entrega | Linhas entrando | Teto |
-|---|---:|---:|
-| Produto | 150 | 150 |
-| Testes existentes | 23 | | [nao verificado]
-| Smoke novo | 152 | |
-| **Total de testes** | **175** | **175** | [nao verificado]
-
-Numstat conferido contra `e472cce9c129073c46de09574c70abf38382c591`. O arquivo novo foi contado separadamente.
-
-## Cura entregue
-
-- Barra limpa, pílulas ordenadas e controles de Colunas restritos à detalhada. `app/templates/chamados/painel_gestao.html:13,46,217`
-- Números provenientes da lista, com proteção contra placar antigo e respostas atrasadas. `app/templates/chamados/painel_gestao.html:261,339,381`
-- Atualização após abertura da conversa, resposta, decisão, cobrança e devolução. `app/templates/chamados/painel_gestao.html:368,434,463,539`
-- Devolver pela porta existente, com confirmação, motivo e recusas exibidas na gaveta. `app/templates/chamados/painel_gestao.html:452`, `app/chamados/views_arquivar.py:60,199`
-- Telefone já disponível no cabeçalho da conversa. `app/templates/colaboradores/partials/_cabecalho_ficha.html:9`
-
-Mantive a semântica existente da aba explícita de encerrados. Escolher uma pílula de trabalho volta à fila ativa e mantém os demais filtros. `app/templates/chamados/painel_gestao.html:435`, `app/chamados/services/painel.py:334`
-
-A exigência de assinatura do desligado permanece sob as condições da porta atual. `app/chamados/views_arquivar.py:80`
-
-## Testes alterados [nao verificado]
-
-| Teste | Motivo | [nao verificado]
-|---|---|
-| `app/chamados/tests/test_central_rapida.py:209` | R10 verifica barra limpa, ordem das pílulas, gaveta única e fragmento detalhado. |
-| `app/chamados/tests/test_smoke_central_limpa.py:37` | Caso de origem com mouse nas três larguras e teclado real em 1366. Também cobre atraso, placar antigo e recusas. |
-| `app/chamados/tests/test_badge_topo_coerente.py:61` | Retirada da manchete da Central, preservando a prova da navbar. |
-| `app/core/tests/test_ui12_nenhum_numero_sem_rotulo.py:39` | Retirada da manchete e do contador do resumo. |
-| `app/chamados/tests/test_ui45_a_gaveta_nao_engole_a_acao.py:202` | Contador somente na detalhada. |
-| `app/chamados/tests/test_smoke_central_abre_resolver.py:44` | Arquivados passa a abrir a gaveta. |
-| `app/core/tests/test_smoke_drawer_resposta_atrasada.py:156` | Atualiza o seletor e o título da gaveta, preservando a prova de resposta atrasada. |
-
-## Defeitos a plantar
-
-Resultado dos mutantes [nao verificado].
-
-| Decisão | Arquivo e trecho literal | Troca | Teste que deve cair | [nao verificado]
-|---|---|---|---|
-| P-1 | `app/templates/chamados/painel_gestao.html:13` — `<h1 class="hx-title">Central de Atendimento</h1>` | Acrescentar a antiga legenda `Gestão de chamados · Grupo Juliani`. | R10 |
-| P-2 | `app/templates/chamados/painel_gestao.html:217` — `{% if not modo_resumo %}` | `{% if True %}` | R10 |
-| P-3 | `app/templates/chamados/painel_gestao.html:445` — `pedirLista(1);` | `pedirLista(_paginaAtual());` | `test_detalhada_e_resposta_atrasada` |
-| P-4 | `app/templates/chamados/painel_gestao.html:97` — `onclick="abrirBuscaArquivados()"` | `onclick="setVerboFiltro(this,'arquivado')"` | `test_caso_de_origem` |
-| P-5 | `app/templates/chamados/painel_gestao.html:339` — comparação dos carimbos com `Date.parse` | `if (true) {` | `test_lavrado_velho_so_atualiza_equipe` |
-| P-6 | `app/templates/chamados/painel_gestao.html:539` — `atualizarListaCentral();` | Apagar a chamada após a abertura do fio. | `test_caso_de_origem` |
-| P-6 | `app/templates/chamados/painel_gestao.html:261` — `hx-sync="#lista-chamados:replace"` | Remover o atributo. | `test_detalhada_e_resposta_atrasada` |
-| P-7 | `app/templates/chamados/painel_gestao.html:454` — `btn.disabled = true;` | `btn.disabled = false;` | `test_caso_de_origem` |
-| P-7 | `app/templates/chamados/painel_gestao.html:462` — `erro.textContent = (d.erros \|\| [d.erro]).join(' \| ');` | `erro.textContent = '';` | `test_devolver_recusas_na_gaveta` |
-| P-8 | `app/templates/chamados/partials/_lista_chamados.html:84` — `{% elif item.verbo == "cobrar" %}` | Restaurar o botão com `title="Resgatar: devolve o chamado a fila agora"`. | R10 |
-| P-9 | `app/templates/chamados/painel_gestao.html:468` — evento `DOMContentLoaded` | Restaurar a abertura automática da primeira `.linha-chamado`. | `test_detalhada_e_resposta_atrasada` |
-| P-10 | `app/templates/chamados/partials/modal_fio.html:14` — `{% include "colaboradores/partials/_cabecalho_ficha.html" with ficha=ficha %}` | Remover o include. | `test_caso_de_origem` |
-
-## Conferência do Ronald
-
-1. Abrir a Central em 1920, 1366 e 375 px e conferir a barra e a conversa. `app/chamados/tests/test_smoke_central_limpa.py:37`
-2. Clicar Mensagens, abrir a pessoa, responder e decidir. Conferir a atualização das pílulas e da lista.
-3. Abrir Arquivados, devolver um chamado e conferir a fila. Repetir o percurso pelo teclado. `app/chamados/tests/test_smoke_central_limpa.py:78`
-
-**PERGUNTAS DE LEI: 0**
-
-## 30/12 02:22 · sessao 9f558e2bac37 · GESTAO-DE-CAMPO-PAGINA-UNICA-F3 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED, mutantes e suíte | onde: app/templates/core/partials/_supervisores_script.html:559
-
-Diff entregue na cópia, sem commit. A gaveta foi enxugada, Passar usa o molde da página e a releitura do Dia a dia considera a data escolhida. `app/templates/core/partials/_supervisor_gaveta.html:1`, `app/templates/core/partials/_supervisores_script.html:404,559`
-
-## Numstat contra a base
-
-| Arquivo | Entram | Saem |
-|---|---:|---:|
-| `core/views_painel_campo.py:163` | 2 | 2 |
-| `_gaveta_posto_script.html:26` | 5 | 21 |
-| `_supervisor_gaveta.html:1` | 4 | 22 |
-| `_supervisores_moldes_postos.html:1` | 4 | 4 |
-| `_supervisores_script.html:1` | 45 | 144 |
-| **Produto** | **60/60** | **193** |
-| `test_painel_campo_postos.py:104` | 0 | 1 |
-| `test_smoke_supervisao_campo.py:613` | 73 | 288 |
-| `test_supervisao_campo.py:165` | 2 | 4 |
-| **Testes** | **75/75** | **293** | [nao verificado]
-
-## Defeitos a plantar
-
-| Decisão | Trecho literal → mutante | Teste que deve cair | [nao verificado]
-|---|---|---|
-| V-1 | `_supervisor_gaveta.html:13` — reinserir `<div data-postos="proprios"></div>` | Smoke, linha 726 |
-| V-2 | `_supervisores_script.html:406` — após o filtro de dono, acrescentar `.slice(0, 1)` | Smoke, linha 613 |
-| V-2 | `_supervisores_script.html:408` — `Passar os postos de` → `Soltar os postos de` | Smoke, linhas 613 e 1327 |
-| V-2 | `views_supervisao_campo.py:176` — apagar a guarda `_GANHOU_POSTO` | Smoke, linha 1027 |
-| V-3/V-8 | `_supervisor_gaveta.html:17` — `{% if carga.postos and pode_editar %}` → `{% if carga.postos %}` | Smoke, linha 692 |
-| V-4 | `_gaveta_posto_script.html:31` — acrescentar ao `abrirDrawer` um callback que insira `<button data-voltar-supervisor>Voltar</button>` | Smoke, linha 1351, e `test_smoke_gaveta_do_posto.py:256` |
-| V-5 | `_supervisor_gaveta.html:26` — reinserir o include `_supervisores_moldes_postos.html` | Smoke, linha 726 |
-| V-6 | `_supervisores_script.html:543` — retirar `secao.dataset.diaPedido \|\|` | Smoke, linha 613 |
-| V-6 | `_supervisores_script.html:666` — restaurar a guarda que exige foco na atividade do supervisor | Smoke, linha 841 |
-| V-7 | `_supervisores_script.html:215` — substituir a condição de fechamento por `false` | Smoke, linha 1027 |
-| V-7 | `_supervisores_script.html:329` — substituir `return esperados?.some(...)` por `return false` | Smoke, linha 1327 |
-
-Os mutantes foram descritos para execução pelo Code. RED e morte dos mutantes [nao verificado].
-
-## Testes alterados [nao verificado]
-
-Linhas de `app/core/tests/test_smoke_supervisao_campo.py`.
-
-| Linha | Alteração |
-|---|---|
-| 613 | Passar sem destino, duas trocas de dia, resposta antiga presa e Desfazer. |
-| 692 | Leitor e servidor antigo sem chave de edição. |
-| 726 | Abertura por mouse e teclado, ausência de listas, três quadros, largura e Escape. |
-| 841 | Atualização pelo ato da gaveta do posto, inclusive com data vazia e foco fora da atividade. |
-| 975 | Releitura atrasada e troca de abertura. |
-| 1008 | Escape durante o POST de Passar. |
-| 1027 | Recusa por posto ganho, gaveta extinta e falha de releitura. |
-| 1314 | Marcadores dos três quadros da página. |
-| 1327 | Passar com destino, confirmação, foco e vencimento de Desfazer. |
-| 1351 | Equipe e troca de supervisor pela gaveta do posto aberta na página. |
-| 1378 | Foco após atualização da página com gaveta aberta. |
-
-Também ajustados `test_supervisao_campo.py:165,570` e `test_painel_campo_postos.py:104`.
-
-## Testes retirados [nao verificado]
-
-| Teste na base | Prova que permanece | [nao verificado]
-|---|---|
-| `test_recusa_da_gaveta_preserva_so_donos_vistos_e_o_dia_nao_apaga_marcas:1029` | Recusa, releitura e Dia a dia nas linhas 1027, 613 e 1118. |
-| `test_desfazer_respeita_todos_os_donos_na_volta_e_na_releitura_automatica:1196` | Vencimento de Desfazer na linha 1327. |
-| `test_gaveta_da_varios_donos_tira_e_desfaz_no_mesmo_corpo:1243` | Ações pelos quadros nas linhas 667 e 1327. Lote com vários donos em `test_supervisao_campo.py:480`. |
-| `test_tirar_gente_e_voltar_rele_a_equipe_e_o_turno_do_supervisor:1545` | Atualização da equipe na linha 1351 e retirada pelo Cadastro em `test_smoke_gaveta_do_posto.py:256`. |
-
-A confirmação antiga após substituição da gaveta e o lote com vários donos no navegador ficaram sem provas específicas equivalentes. O teto de testes foi alcançado. [nao verificado] [nao verificado]
-
-## Órfãos apagados
-
-- `limitarMarcas`, `marcadosDe`, `desenhoSupervisor`, `guardarSupervisor` e os estados de marcação, busca e praça exclusivos da gaveta. `_supervisores_script.html:73,133,531`
-- `mostrarVolta`, `retorno`, `voltarSupervisor` e o terceiro parâmetro de `abrirPainelPosto`. `_gaveta_posto_script.html:26`
-- Marcas, prévia, Dar postos, listas próprias e candidatas e molde da gaveta. `_supervisor_gaveta.html:1`, `_supervisores_moldes_postos.html:1`
-- Chaves `postos` e `abre_posto` exclusivas do contexto da gaveta. `views_painel_campo.py:171`
-
-**Conferência textual:** `git diff --check` sem apontamentos. Suíte e compiladores reservados à sessão, conforme solicitado. Resultado funcional [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 01:57 · sessao d8bca6057dac · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: verde | bloqueia: 0 | lista: 0 | onde: app/folha/tests/test_os6_botao_do_dia_c5.py:113
-
-1. **Preserva a prova.** As quatro asserções continuam intactas. A função real resolve o NameError sem mascarar a regra do produto (test_os6_botao_do_dia_c5.py:130–134; fio.py:217,662).
-2. **Fonte real.** `funcao()` lê, extrai e executa a declaração original (e4_apoio.py:14–20; e4_catracas.py:8–9).
-3. **Nenhum outro teste ficou para trás.** C2 já carrega a função real (test_os6_botao_do_dia_c2.py:183–185). C6 simula o montador (test_os6_botao_do_dia_c6.py:295–299). [nao verificado]
-4. **Escopo correto.** O diff fornecido altera exclusivamente a linha 113 do teste, sem mudança de produto, dinheiro ou competência entregue (test_os6_botao_do_dia_c5.py:113). [nao verificado]
-
-Confirmação pelo histórico Git e resultado da nova suíte [nao verificado]. A cópia não contém `.git`. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 01:56 · sessao 253207e0b0ff · PWA-FILA-OFFLINE-400 · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão validar R07 e mutantes | onde: app/ponto/registro_batida.py:236
-
-Cura entregue na cópia. O `IntegrityError` fora de transação provoca nova leitura da mesma chave e devolve a batida gravada, antes do recálculo. `app/ponto/registro_batida.py:229–246`
-
-**Numstat contra a BASE**
-
-- Produto: **14/14** linhas adicionadas, 4 removidas.
-- Testes: **0/0** linhas adicionadas. [nao verificado]
-
-**Defeitos a plantar**
-
-1. `app/ponto/registro_batida.py:237`
-   - Literal: `if transaction.get_connection().in_atomic_block:`
-   - Troca: `if not transaction.get_connection().in_atomic_block:`
-   - RED esperado: retorno do HTTP 500.
-
-2. `app/ponto/registro_batida.py:242`
-   - Literal: `return mesma_chave, None`
-   - Troca: `return None, None`
-   - RED esperado: falha na entrega do recibo (`app/api/views_core.py:683–684`).
-
-Ambos devem morrer em `test_R07_duplo_envio_concorrente` (`app/core/tests/test_batida_sem_rede.py:79`). Execução e certificação [nao verificado].
-
-_8653 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8657 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
