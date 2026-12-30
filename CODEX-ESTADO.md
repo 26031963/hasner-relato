@@ -1,7 +1,776 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 04:19** · publicado em **30/12/2026 04:19** (UTC-3)
+> Ultima resposta processada: **30/12/2026 04:25** · publicado em **30/12/2026 04:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 04:25 · sessao 74b2584f7a66 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
+
+RESUMO: achado | proximo: executar a sonda das 40 conversas na sombra existente | onde: bin/sombra.sh:618
+
+```python
+# sonda_fio40.py
+# CENTRAL-DE-ACAO-LISTA-F5 — b2491285e5ce9cec62c693c413ae9608ef848a6e
+
+import sys
+import re
+import time
+import signal
+import logging
+import functools
+import traceback
+import importlib
+from collections import Counter, defaultdict
+from contextlib import redirect_stdout, redirect_stderr
+from statistics import median
+
+from django.conf import settings
+from django.db import connection, transaction
+
+inicio = time.perf_counter()
+saida = sys.stdout
+emitir = functools.partial(print, file=saida, flush=True)
+
+
+class Falha(Exception):
+    pass
+
+
+class Prazo(BaseException):
+    pass
+
+
+def segundos():
+    return time.perf_counter() - inicio
+
+
+def exigir(condicao, codigo):
+    if not condicao:
+        raise Falha(codigo)
+
+
+def conferir_sombra():
+    # Guarda original: bin/sombra.sh:80
+    # Banco, servidor e flags: app/config/settings/sombra.py:29-65
+    exigir(settings.SETTINGS_MODULE == 'config.settings.sombra', 101)
+    exigir(settings.HASNER_SOMBRA is True, 102)
+    exigir(settings.BANCO_DE_ENSAIO is True, 103)
+    exigir(connection.settings_dict['NAME'] == 'sombra', 104)
+    exigir(connection.settings_dict['HOST'] == 'sombra_db', 105)
+    exigir(connection.schema_name == 'juliani', 106)
+    exigir(not connection.in_atomic_block, 107)
+    exigir(connection.get_autocommit(), 108)
+
+    with connection.cursor() as cursor:
+        cursor.execute('SELECT current_database(), current_schema()')
+        exigir(cursor.fetchone() == ('sombra', 'juliani'), 109)
+
+    emitir(0, 1)
+
+
+def cortar(signum, frame):
+    raise Prazo()
+
+
+raiz = str(settings.BASE_DIR) + '/'
+
+
+def local_codigo(arquivo, linha):
+    if arquivo.startswith(raiz):
+        return f'app/{arquivo[len(raiz):]}:{linha}'
+    if '/site-packages/' in arquivo:
+        return f'{arquivo.split("/site-packages/")[-1]}:{linha}'
+    return f'{arquivo.rsplit("/", 1)[-1]}:{linha}'
+
+
+class LogNumerico(logging.Handler):
+    def __init__(self):
+        super().__init__(logging.WARNING)
+        self.contagem = Counter()
+
+    def emit(self, registro):
+        local = local_codigo(registro.pathname, registro.lineno)
+        self.contagem[registro.levelno, local] += 1
+
+
+class SaidaNumerica:
+    def __init__(self):
+        self.caracteres = 0
+
+    def write(self, texto):
+        self.caracteres += len(texto)
+        return len(texto)
+
+    def flush(self):
+        pass
+
+
+# Definicoes dos alvos na copia:
+ALVOS = (
+    ('chamados.services.fio', 'montar_chamados_fio'),             # fio.py:576
+    ('chamados.services.explicador', 'por_que_nao_fecha'),         # explicador.py:151
+    ('chamados.juizes', 'pergunta_viva'),                         # juizes.py:963
+    ('escala.servico_jornada', 'classificar_falta'),              # servico_jornada.py:280
+    ('ponto.turnos', 'turnos_do_colab'),                          # turnos.py:1864
+    ('chamados.services.disputa_emissao', 'motivo_fora_da_fabrica'), # disputa_emissao.py:845
+    ('chamados.services.declaracao_texto', 'propostas_do_chamado'), # declaracao_texto.py:634
+    ('chamados.services.materializacao', 'estado_aplicacao_pergunta'), # materializacao.py:983
+    ('chamados.juizes', 'classificar_resposta_validacao'),         # juizes.py:2271
+    ('chamados.services.desenlace', 'desenlace'),                  # desenlace.py:44
+    ('core.respostas', 'render'),                               # app/core/respostas.py:19,205
+)
+
+nomes = tuple(nome for _, nome in ALVOS)
+originais = {}
+embrulhos = {}
+usados = Counter()
+falhas_fn = Counter()
+pilha = []
+ativa = None
+
+
+class Medida:
+    def __init__(self):
+        self.chamadas = Counter()
+        self.consultas = Counter()
+        self.tempos = Counter()
+        self.sql = Counter()
+        self.total_q = 0
+        self.ns = 0
+        self.bytes = 0
+
+
+def fabricar(original, nome, endereco):
+    @functools.wraps(original)
+    def embrulho(*args, **kwargs):
+        if ativa is None:
+            return original(*args, **kwargs)
+
+        usados[endereco] += 1
+        ativa.chamadas[nome] += 1
+
+        quadro = [nome, 0]
+        pilha.append(quadro)
+        t0 = time.perf_counter_ns()
+        terminou = False
+
+        try:
+            resultado = original(*args, **kwargs)
+            terminou = True
+            return resultado
+        finally:
+            gasto = time.perf_counter_ns() - t0
+            pilha.pop()
+            ativa.tempos[nome] += gasto - quadro[1]
+
+            if pilha:
+                pilha[-1][1] += gasto
+
+            if not terminou and not isinstance(sys.exc_info()[1], Prazo):
+                falhas_fn[nome] += 1
+
+    return embrulho
+
+
+def modulos_da_app():
+    for modulo in tuple(sys.modules.values()):
+        arquivo = getattr(modulo, '__file__', None)
+        if arquivo and arquivo.startswith(raiz):
+            yield modulo
+
+
+def preparar_alvos():
+    for modulo, nome in ALVOS:
+        original = getattr(importlib.import_module(modulo), nome)
+        originais[id(original)] = (original, nome)
+
+
+def instalar():
+    # Captura aliases por identidade, inclusive os reexportados.
+    # app/chamados/models.py:5596,5601
+    # app/chamados/views.py:26,1010
+    # app/chamados/services/fio.py:464,679,689,760
+    # app/chamados/templatetags/chamados_tags.py:212,239
+    for modulo in modulos_da_app():
+        for atributo, valor in tuple(vars(modulo).items()):
+            alvo = originais.get(id(valor))
+            if alvo is None:
+                continue
+
+            original, nome = alvo
+
+            # Mede o render efetivamente usado pelo envelope da rota.
+            if nome == 'render' and (
+                modulo.__name__, atributo
+            ) != ('core.respostas', 'render'):
+                continue
+
+            endereco = f'{modulo.__name__}.{atributo}'
+            usado = fabricar(original, nome, endereco)
+
+            embrulhos[endereco] = (usado, original)
+            setattr(modulo, atributo, usado)
+
+    for modulo, nome in ALVOS:
+        exigir(f'{modulo}.{nome}' in embrulhos, 110)
+
+
+def restaurar():
+    por_identidade = {
+        id(embrulho): original
+        for embrulho, original in embrulhos.values()
+    }
+
+    # Restaura tambem aliases importados durante as requisicoes.
+    for modulo in modulos_da_app():
+        for atributo, valor in tuple(vars(modulo).items()):
+            original = por_identidade.get(id(valor))
+            if original is not None:
+                setattr(modulo, atributo, original)
+
+
+def origem_sql():
+    frame = sys._getframe(1)
+    framework = None
+
+    while frame is not None:
+        arquivo = frame.f_code.co_filename
+
+        if arquivo.startswith(raiz):
+            return local_codigo(arquivo, frame.f_lineno)
+
+        if framework is None and (
+            '/django/' in arquivo or '/django_tenants/' in arquivo
+        ) and '/django/db/' not in arquivo:
+            framework = local_codigo(arquivo, frame.f_lineno)
+
+        frame = frame.f_back
+
+    return framework or '0'
+
+
+@functools.lru_cache(maxsize=4096)
+def forma_sql(sql):
+    # SQL anterior a interpolacao dos parametros.
+    sql = re.sub(r"'(?:''|[^'])*'", '?', sql)
+    sql = re.sub(r'(?<![\w$])\d+(?:\.\d+)?(?![\w$])', '?', sql)
+    sql = re.sub(r'\s+', ' ', sql).strip()
+
+    # Agrupa listas IN com numeros diferentes de parametros.
+    sql = re.sub(
+        r'\bIN\s*\(\s*%s(?:\s*,\s*%s)*\s*\)',
+        'IN (?)',
+        sql,
+        flags=re.IGNORECASE,
+    )
+    return sql
+
+
+def contar_sql(execute, sql, params, many, context):
+    ativa.total_q += 1
+    nome = pilha[-1][0] if pilha else '0'
+    ativa.consultas[nome] += 1
+    ativa.sql[forma_sql(str(sql)), origem_sql()] += 1
+
+    return execute(sql, params, many, context)
+
+
+def abrir(client, url, host):
+    global ativa
+    medida = Medida()
+    exigir(not pilha, 111)
+    ativa = medida
+
+    try:
+        t0 = time.perf_counter_ns()
+
+        with connection.execute_wrapper(contar_sql):
+            resposta = client.get(
+                url,
+                HTTP_HOST=host,
+                HTTP_HX_REQUEST='true',
+                secure=True,
+                follow=False,
+            )
+
+        medida.ns = time.perf_counter_ns() - t0
+
+        exigir(resposta.status_code == 200, 2000 + resposta.status_code)
+        exigir('HX-Redirect' not in resposta.headers, 112)
+        exigir(resposta.wsgi_request.tenant.schema_name == 'juliani', 113)
+        exigir(medida.chamadas['montar_chamados_fio'] == 1, 114)
+        exigir(medida.chamadas['render'] >= 1, 115)
+
+        medida.bytes = len(resposta.content)
+        medida.tempos['0'] = medida.ns - sum(medida.tempos.values())
+
+        exigir(sum(medida.consultas.values()) == medida.total_q, 116)
+        exigir(not pilha, 117)
+        return medida
+
+    finally:
+        ativa = None
+
+
+def selecionar(Chamado, Pergunta, VIVOS):
+    from django.db.models import Count
+
+    # VIVOS: app/chamados/catalogo/motor.py:24
+    # Relacoes: app/chamados/models.py:52,3047
+    vivos = dict(
+        Chamado.objects.filter(status_local__in=VIVOS)
+        .order_by().values('colaborador_id')
+        .annotate(n=Count('pk')).values_list('colaborador_id', 'n')
+    )
+    perguntas = dict(
+        Pergunta.objects.order_by().values('colaborador_id')
+        .annotate(n=Count('pk')).values_list('colaborador_id', 'n')
+    )
+
+    universo = [
+        (pk, vivos.get(pk, 0), perguntas.get(pk, 0))
+        for pk in vivos.keys() | perguntas.keys()
+    ]
+
+    pesados = sorted(
+        universo, key=lambda x: (-(x[1] + x[2]), x[0])
+    )[:20]
+
+    excluidos = {x[0] for x in pesados}
+
+    elegiveis = sorted(
+        (x for x in universo if x[1] > 0),
+        key=lambda x: (x[1] + x[2], x[0]),
+    )
+
+    centro = (len(elegiveis) - 1) / 2
+    comuns = [
+        x for i, x in sorted(
+            enumerate(elegiveis),
+            key=lambda par: (abs(par[0] - centro), par[0]),
+        )
+        if x[0] not in excluidos
+    ][:20]
+
+    emitir(1, 1, len(universo), len(pesados))
+    emitir(1, 2, len(elegiveis), len(comuns))
+
+    selecionados = (
+        [(1, i, x) for i, x in enumerate(pesados, 1)]
+        + [(2, i, x) for i, x in enumerate(comuns, 21)]
+    )
+
+    # Alternancia para preservar as duas faixas sob o limite de tempo.
+    return sorted(selecionados, key=lambda x: ((x[1] - 1) % 20, x[0]))
+
+
+def escolher_dp():
+    from django.contrib.auth import get_user_model
+    from django.db.models import Q
+    from colaboradores.mixins import conta_de_campo, precisa_trocar_senha
+
+    # app/chamados/views.py:37,48-51
+    # app/core/signals.py:89-96
+    candidatos = (
+        get_user_model().objects.filter(is_active=True)
+        .filter(Q(groups__name='dp_rh') | Q(groups__name='dp', is_staff=True))
+        .exclude(conta_de_campo(filtro=True))
+        .distinct().order_by('is_staff', 'pk')
+    )
+
+    usuario = next(
+        (u for u in candidatos if not precisa_trocar_senha(u)), None
+    )
+    exigir(usuario is not None, 118)
+    return usuario
+
+
+def escolher_host():
+    from django.http.request import validate_host
+    from django_tenants.utils import schema_context
+    from tenants.models import Domain
+
+    # app/config/settings/saas.py:94-95,115
+    # app/tenants/models.py:27
+    with schema_context('public'):
+        dominios = list(
+            Domain.objects.filter(tenant__schema_name='juliani')
+            .order_by('domain').values_list('domain', flat=True)
+        )
+
+    validos = [
+        d for d in dominios
+        if validate_host(d.lower(), settings.ALLOWED_HOSTS)
+    ]
+    exigir(bool(validos), 119)
+    return validos[0]
+
+
+def medir_pessoa(pk, usuario, host, Followup):
+    from django.test import Client
+    from django.urls import reverse
+
+    def nao_lidas():
+        return Followup.objects.filter(lido_dp_em__isnull=True).count()
+
+    antes = nao_lidas()
+    medidas = []
+
+    try:
+        # Inclusive force_login e seus signals ficam no rollback.
+        # app/core/signals.py:50-56,76-89
+        with transaction.atomic():
+            with connection.cursor() as cursor:
+                restante = max(1, int((220 - segundos()) * 1000))
+                cursor.execute(
+                    "SELECT set_config('statement_timeout', %s, true)",
+                    [str(restante)],
+                )
+
+            client = Client(raise_request_exception=True)
+            client.force_login(usuario)
+
+            # app/chamados/urls.py:50
+            url = reverse('chamados:modal_fio', args=[pk])
+
+            for i in range(4):
+                if segundos() >= 220:
+                    raise Prazo()
+
+                # Repete o GET a partir do mesmo estado de leitura.
+                # app/chamados/views.py:1006
+                # app/chamados/services/nota.py:132-139
+                with transaction.atomic():
+                    medida = abrir(client, url, host)
+                    transaction.set_rollback(True)
+
+                if i > 0:
+                    medidas.append(medida)
+
+            transaction.set_rollback(True)
+
+    finally:
+        connection.set_schema('juliani')
+        depois = nao_lidas()
+        emitir(7, antes, depois)
+        exigir(antes == depois, 120)
+
+    return medidas
+
+
+def relatorio(concluidas, tabelas):
+    consultas = Counter()
+
+    for grupo in (1, 2):
+        pessoas = [x for x in concluidas if x[0] == grupo]
+        amostras = [m for _, _, _, _, ms in pessoas for m in ms]
+
+        for _, numero, vivos, perguntas, ms in pessoas:
+            emitir(
+                f'p{numero:02d}', grupo, vivos, perguntas,
+                round(median(m.ns for m in ms) / 1e6, 2),
+                median(m.total_q for m in ms),
+                median(m.bytes for m in ms),
+            )
+
+        emitir(
+            3, grupo, len(pessoas), len(amostras),
+            round(sum(m.ns for m in amostras) / 1e6, 2),
+            sum(m.total_q for m in amostras),
+            sum(m.bytes for m in amostras),
+        )
+
+        for nome in (*nomes, '0'):
+            emitir(
+                4, grupo, nome,
+                sum(m.chamadas[nome] for m in amostras),
+                sum(m.consultas[nome] for m in amostras),
+                round(sum(m.tempos[nome] for m in amostras) / 1e6, 2),
+            )
+
+        for medida in amostras:
+            consultas.update(medida.sql)
+
+    frequencias = Counter()
+    origens = defaultdict(Counter)
+
+    for (sql, origem), n in consultas.items():
+        frequencias[sql] += n
+        origens[sql][origem] += n
+
+    for posicao, (sql, n) in enumerate(frequencias.most_common(10), 1):
+        encontradas = sorted(
+            set(re.findall(r'\b\w+\b', sql)) & tabelas
+        )
+        emitir(5, 0, posicao, n, *(encontradas or ['0']))
+
+        for origem, ocorrencias in origens[sql].most_common():
+            emitir(5, 1, posicao, ocorrencias, origem)
+
+    nunca = sorted(set(embrulhos) - set(usados))
+    emitir(6, 0, len(nunca))
+    for endereco in nunca:
+        emitir(6, 1, endereco)
+
+    for nome, n in sorted(falhas_fn.items()):
+        emitir(9, 3, nome, n)
+
+
+def executar():
+    conferir_sombra()
+
+    from django.apps import apps
+    from django.urls import reverse
+    from chamados.models import ChamadoColaborador, PerguntaDisputa, FollowupChamado
+    from chamados.catalogo.motor import VIVOS
+    from core.observ import engolidos
+
+    host = escolher_host()
+    usuario = escolher_dp()
+    selecionados = selecionar(ChamadoColaborador, PerguntaDisputa, VIVOS)
+
+    tabelas = {
+        m._meta.db_table for m in apps.get_models(include_auto_created=True)
+    }
+
+    def nao_lidas():
+        return FollowupChamado.objects.filter(lido_dp_em__isnull=True).count()
+
+    antes = nao_lidas()
+    engolidos_antes = engolidos()['total']
+
+    # Carrega os modulos das rotas antes de examinar os aliases.
+    reverse('chamados:modal_fio', args=[0])
+    preparar_alvos()
+
+    concluidas = []
+    limite = 0
+
+    try:
+        for grupo, numero, (pk, vivos, perguntas) in selecionados:
+            if segundos() >= 180:
+                limite = 1
+                break
+
+            instalar()
+
+            medidas = medir_pessoa(pk, usuario, host, FollowupChamado)
+            concluidas.append((grupo, numero, vivos, perguntas, medidas))
+
+    except Prazo:
+        limite = 2
+
+    finally:
+        restaurar()
+        connection.set_schema('juliani')
+        depois = nao_lidas()
+        emitir(7, 0, antes, depois)
+        exigir(antes == depois, 121)
+
+    relatorio(concluidas, tabelas)
+
+    novos_engolidos = engolidos()['total'] - engolidos_antes
+    emitir(9, 4, novos_engolidos)
+    emitir(8, len(concluidas), limite, round(segundos() * 1000))
+
+    exigir(not falhas_fn and novos_engolidos == 0, 122)
+
+
+# app/config/settings/saas.py:119-170
+# Substitui os destinos de log por contagens em memoria.
+# app/core/observ.py:73-82
+log = LogNumerico()
+captura = SaidaNumerica()
+loggers = [logging.getLogger()] + [
+    l for l in logging.Logger.manager.loggerDict.values()
+    if isinstance(l, logging.Logger)
+]
+configuracao = [(l, l.handlers[:], l.propagate) for l in loggers]
+
+for logger in loggers:
+    logger.handlers = [log] if logger is logging.getLogger() else []
+    logger.propagate = logger is not logging.getLogger()
+
+sinal_anterior = signal.signal(signal.SIGALRM, cortar)
+signal.setitimer(signal.ITIMER_REAL, max(0.001, 220 - segundos()))
+
+try:
+    with redirect_stdout(captura), redirect_stderr(captura):
+        executar()
+
+except Prazo:
+    emitir(8, 0, 2, round(segundos() * 1000))
+    raise SystemExit(124) from None
+
+except Falha as erro:
+    emitir(9, 0, erro.args[0])
+    raise SystemExit(1) from None
+
+except Exception as erro:
+    emitir(9, 0, 999)
+    for frame, linha in traceback.walk_tb(erro.__traceback__):
+        emitir(9, 1, local_codigo(frame.f_code.co_filename, linha),
+               frame.f_code.co_name)
+    raise SystemExit(1) from None
+
+finally:
+    signal.setitimer(signal.ITIMER_REAL, 0)
+    signal.signal(signal.SIGALRM, sinal_anterior)
+
+    for (nivel, local), quantidade in sorted(log.contagem.items()):
+        emitir(9, 2, nivel, quantidade, local)
+
+    emitir(9, 5, captura.caracteres)
+
+    for logger, handlers, propagate in configuracao:
+        logger.handlers = handlers
+        logger.propagate = propagate
+```
+
+1. Entrada direta na sombra já provisionada: `python manage.py tenant_command shell --schema=juliani < sonda_fio40.py`. O `--rodar` consulta a produção e grava arquivos, conforme `bin/sombra.sh:138-146,618-628`.
+2. `0` confirma banco, servidor e tenant. `app/config/settings/sombra.py:29-65`.
+3. `1` informa faixa, população elegível e selecionados. Peso = vivos + todas as perguntas. `app/chamados/catalogo/motor.py:24`, `app/chamados/models.py:3047`.
+4. `pNN` informa faixa, vivos, perguntas, mediana em milissegundos, consultas e bytes.
+5. `3` totaliza pessoas, aberturas medidas, milissegundos, consultas e bytes. `4` apresenta chamadas, consultas próprias e milissegundos próprios por função. Função `0` é o restante.
+6. `5` apresenta as dez formas SQL mais frequentes, tabelas e origens. `6` identifica os embrulhos nunca acionados.
+7. `7` comprova a contagem de não lidas antes e depois. `8` informa pessoas concluídas, motivo de parada e duração. `9` registra falhas e ocorrências de observabilidade.
+8. Disponibilidade de usuário DP elegível e quantidade de pessoas em cada faixa [nao verificado].
+9. Duração efetiva, interrupção de operações bloqueantes e consultas internas executadas diretamente pelo driver [nao verificado].
+10. Sonda entregue por leitura estática, com execução e resultados ainda [nao verificado].
+
+## 30/12 04:22 · sessao ffc894447f07 · GESTAO-DE-CAMPO-PAGINA-UNICA-F3 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 4 | lista 7 | proximo: corrigir os quatro bloqueios e voltar à leitura | onde: app/templates/core/partials/_supervisores_script.html:331
+
+## Bloqueios de pouso [nao verificado]
+
+### B1 — Número errado na gaveta do supervisor
+
+**Caminho de produção:** clicar no + de um posto e, enquanto o POST está em trânsito, abrir a gaveta do supervisor destinatário. A gaveta pode carregar a quantidade anterior de postos e pessoas.
+
+Quando a gravação termina, a página atualiza seus quadros e o Dia a dia da gaveta, mas a carga no cabeçalho da gaveta permanece antiga.
+
+- Entrada durante a gravação permitida em `app/templates/core/partials/_supervisores_script.html:430`.
+- Atualização da página em `app/templates/core/partials/_supervisores_script.html:366`.
+- Atualização somente da atividade em `app/templates/core/partials/_supervisores_script.html:666`.
+- Números apresentados em `app/templates/core/partials/_supervisor_gaveta.html:6`.
+
+**Conserto:** atualizar também a carga da gaveta aberta ao concluir a fila, respeitando sua identidade de abertura e a data escolhida. Provar com POST retido e abertura da gaveta antes da resposta.
+
+### B2 — Clique recebido e descartado
+
+**Caminho de produção:** clicar em três + sucessivos. Assim que o primeiro termina, aparece Desfazer. Se o usuário clicar nele enquanto o segundo estiver em trânsito, o clique chega a `gravar()` e é descartado silenciosamente.
+
+O mesmo ocorre com um + de posto durante a espera pela habilitação de uma conta.
+
+- Exposição do Desfazer em `app/templates/core/partials/_supervisores_script.html:148`.
+- Aviso intermediário da fila em `app/templates/core/partials/_supervisores_script.html:372`.
+- Descarte em `app/templates/core/partials/_supervisores_script.html:163` e `:332`.
+- Habilitação mantém `gravando` durante a operação em `app/templates/core/partials/_supervisores_script.html:384`.
+
+**Conserto:** enfileirar os atos compatíveis e desabilitar explicitamente os incompatíveis enquanto estiverem indisponíveis. Provar que nenhum controle oferecido perde seu clique.
+
+### B3 — Página aberta durante o pouso [nao verificado]
+
+**Caminho de produção:** alguém mantém a página antiga aberta, ocorre a publicação e essa página pede uma releitura ou abre a gaveta do supervisor.
+
+O JavaScript antigo espera os moldes, controles e listas retirados pelo F3. O HTML novo já não os fornece. A página antiga pode ficar inutilizável após receber a releitura. O caminho está demonstrado pelas remoções do x_2 e pela substituição integral do conteúdo em `app/templates/core/partials/_supervisores_script.html:271`.
+
+Há também a combinação inversa durante a subida. Com template novo e view antiga, `pode_editar` não existe e os controles de edição desaparecem. `app/templates/core/partials/_supervisores_quadros.html:25`, `:31`, `:55`.
+
+**Conserto:** compatibilizar a passagem entre as duas versões e provar página antiga aberta, releitura posterior e template novo servido pelo código anterior, nas duas cascas.
+
+### B4 — Dúvida de segurança no arrasto durante releitura
+
+**Caminho de produção:** começar a arrastar um posto enquanto uma releitura está pendente. A releitura pode substituir o elemento que originou o arrasto. O estado `arrastado` permanece guardado e a limpeza depende do `dragend` chegar à raiz.
+
+Um arrasto posterior pode encontrar esse estado antigo. A entrega do evento pelo navegador quando a origem foi retirada do DOM está **[nao verificado]**.
+
+- Substituição do conteúdo em `app/templates/core/partials/_supervisores_script.html:271`.
+- Estado e aceitação do arrasto em `app/templates/core/partials/_supervisores_script.html:483`.
+- Gravação e limpeza em `app/templates/core/partials/_supervisores_script.html:496` a `:518`.
+
+**Conserto:** invalidar o arrasto ao substituir seu conteúdo e conferir, no `drop`, a identidade do arrasto iniciado pela própria tela. Pela regra do aval, a dúvida sobre mudança involuntária de dono segura o pouso. [nao verificado]
+
+## Os doze itens do aval
+
+| Item | Resultado | Conferência |
+|---|---|---|
+| 1. Supervisores | **DIFERE** | Escolha inicial, nome, conta, carga, barra e seta implementados. A situação de afastamento tem uma lacuna descrita na lista L1. `app/templates/core/partials/_supervisores_linha.html:2`, `app/templates/core/partials/_supervisores_script.html:34` e `:54`. |
+| 2. Postos dele | **DIFERE** | Praça, empresa, pessoas, retirada e contadores presentes. A carga da gaveta pode ficar desatualizada conforme B1. `app/templates/core/partials/_supervisores_moldes_postos.html:2`, `app/templates/core/partials/_supervisores_script.html:39` e `:59`. |
+| 3. Postos | **DIFERE** | Duas pílulas, busca por empresa, filtro, Vincular N, ordenação dos vazios e contagem dos achados implementados. Entrada antiga tem a divergência L2. `app/templates/core/partials/_supervisores_script.html:36` a `:70`. |
+| 4. Arrastar | **DIFERE** | Posto e praça, destinos iluminados e equivalentes por botão. B4 pendente. `app/templates/core/partials/_supervisores_script.html:475` a `:518`. |
+| 5. Gaveta do posto | **CUMPRE** | Usa a gaveta existente e conserva a exigência das duas permissões. `app/core/views_painel_campo.py:130`, `app/templates/core/partials/_supervisores_script.html:444`. |
+| 6. Rapidez | **DIFERE** | A fila atualiza os postos após confirmação e realiza releitura posterior. B2 e L3 pendentes. `app/templates/core/partials/_supervisores_script.html:331` a `:379`. |
+| 7. Confirmar e desfazer | **DIFERE** | Confirmação acima de 20, nome, quantidade e aviso presentes. Desfazer pode perder clique conforme B2. `app/templates/core/partials/_supervisores_script.html:337`, `:372` e `:447`. |
+| 8. Habilitar e + | **DIFERE** | Superusuário, ato atômico, revisão, trilha, confirmação e nova pergunta implementados. Divergências de apresentação em L1 e L4. `app/core/views_supervisao_campo.py:204` e `:223`, `app/colaboradores/services/contas_setores.py:434`. |
+| 9. Quem só vê | **CUMPRE** | Controles condicionados às permissões e servidor com recusa própria. `app/templates/core/partials/_supervisores_moldes_postos.html:2`, `app/core/views_supervisao_campo.py:194` e `:224`. |
+| 10. Gaveta do supervisor | **DIFERE** | Mantém identificação, conta, números, última atividade, Dia a dia, PDF e Passar. B1 pendente. `app/templates/core/partials/_supervisor_gaveta.html:1` a `:26`. |
+| 11. Barra | **CUMPRE** | Supervisores, Sem acesso, Postos sem supervisor, Histórico e Contas. Contas restrito ao superusuário. `app/core/views_painel_campo.py:49` a `:65`. |
+| 12. Cara da casa | **CUMPRE** na estrutura | Classes da casa, três colunas e quebra abaixo de 900 px. A apresentação real nas três larguras consta dos testes fornecidos. `app/templates/core/partials/_supervisores_quadros.html:8` a `:22`, `app/core/tests/test_smoke_supervisao_campo.py:471`. |
+
+## Conferências adicionais
+
+**1. Dono de posto — CUMPRE a porta.** Continua passando pelo escritor `_executar_supervisao`, com trava dos postos, conferência do dono visto, elegibilidade do destinatário e trilha. Pedidos concorrentes cujo dono mudou são recusados. Desfazer confere também o último ato. A dúvida de arrasto está em B4. `app/colaboradores/services/estrutura.py:245` a `:264`, `:289` a `:339`.
+
+**2. Três + seguidos — CUMPRE a sequência ordinária.** Os três pedidos distintos entram na fila em ordem. Se o segundo for recusado, o terceiro independente continua. Na falha de rede, o resultado daquele pedido é declarado desconhecido e pedidos envolvendo o mesmo posto são cancelados até nova leitura. Uma leitura anterior é descartada por número de série ou fila ocupada. `app/templates/core/partials/_supervisores_script.html:247`, `:331` a `:379`. O teste cobre três cliques programáticos e uma leitura atrasada em `app/core/tests/test_smoke_supervisao_campo.py:1445`.
+
+**3. Números — CUMPRE a repartição.** Os três conjuntos são disjuntos e cobrem o universo filtrado. A barra utiliza o universo integral.
+
+- Pelo dado fornecido, 216 postos ativos menos cinco com dono resultam em 211 sem supervisor. A distribuição atual por supervisor está **[nao verificado]**.
+- Inativos ficam fora. `app/core/views_supervisao_campo.py:25`.
+- Praça é FK obrigatória no modelo. A existência de anomalia na base de produção está **[nao verificado]**. `app/colaboradores/models.py:232`.
+- Dono desligado é excluído da leitura de donos. O posto aparece sem supervisor quando não houver outro vínculo válido. `app/colaboradores/services/estrutura.py:234`.
+- Busca e praça filtram os conjuntos do meio e da direita. `app/templates/core/partials/_supervisores_script.html:36` a `:57`.
+
+**4. Conta — CUMPRE o escritor e a atomicidade.** A revisão é conferida sob trava. O código previsto não consome número. Criação, vínculo, trilha e avanço de revisão participam da transação. A recusa final desfaz o ato inteiro. `app/colaboradores/services/contas_setores.py:137`, `:214` a `:235`, `:406` a `:452`.
+
+- Conta bloqueada é reativada com o mesmo código.
+- Férias, afastamento e desligamento são recusados na habilitação.
+- Conta interna e conta de campo podem coexistir por espécie.
+- Dois pedidos com a mesma revisão resultam em uma criação e uma recusa.
+- Código ocupado durante a confirmação provoca nova pergunta.
+
+`app/colaboradores/models.py:690` a `:695`, `app/colaboradores/services/contas_setores.py:434` a `:452`, `app/templates/core/partials/_supervisores_script.html:388` a `:398`.
+
+**5. Quem só vê — CUMPRE.** Atribuir, tirar, desfazer e passar compartilham a exigência de `editar_gestao_de_campo`. Habilitar possui exigência adicional de superusuário ativo. `app/core/views_supervisao_campo.py:185` a `:201`, `:223` a `:225`, `app/colaboradores/mixins.py:348`.
+
+**6. Passar e Dia a dia — CUMPRE a porta.** Passar usa todos os postos da fotografia integral e conserva a confirmação de hoje. Se o supervisor ganhou outro posto, a transação é recusada inteira. `app/templates/core/partials/_supervisores_script.html:404`, `app/core/views_supervisao_campo.py:166` a `:182`.
+
+O caso F2 consta do BACKLOG. O novo teste retém a resposta do Dia a dia, transfere os dois postos e exige duas linhas adicionais. A leitura antiga é invalidada. `app/docs/BACKLOG.md:3086`, `app/core/tests/test_smoke_supervisao_campo.py:615` a `:656`, `app/templates/core/partials/_supervisores_script.html:559` a `:579`.
+
+**7. Gaveta do posto — CUMPRE.** No diff fornecido, as alterações são da volta retirada. O cadastro continua chamando a mesma função com dois argumentos. `app/templates/colaboradores/partials/_gaveta_posto_script.html:26`, `app/templates/colaboradores/partials/_postos_tabela.html:14`, `app/core/tests/test_smoke_gaveta_do_posto.py:256`.
+
+**8. Endereços — DIFERE conforme L2.** Preserva `aba`, `posto`, `q`, `praca`, `estado`, `dia`, `parcial`, `app`, além da navegação histórica com `dia_lista` e `q_lista`. Configurações e o atalho do situacional continuam apontando para Gestão de campo. `app/core/views_painel_campo.py:98` a `:131`, `:182` a `:193`, `app/core/views_supervisao_campo.py:89`, `app/templates/core/config/hub.html:16`, `app/colaboradores/views.py:2881`.
+
+**9. Consultas — CUMPRE pela leitura estática.** Postos, donos, equipes, ligações e afastamentos são carregados em lote. A releitura posterior usa essa mesma página. Existem testes de quantidade constante. `app/core/views_supervisao_campo.py:23` a `:85`, `app/colaboradores/services/gaveta_posto.py:28`, `app/core/tests/test_supervisao_campo.py:412` e `:804`.
+
+**10. Subida — FALTA.** B3.
+
+**11. Testes — DIFERE.** As trocas dos seletores antigos e a retirada de testes exclusivos das funções removidas são justificadas. A cobertura de regras ainda vigentes perdeu força em pontos indicados na lista L7. [nao verificado]
+
+**12. L-111 e teto — DIFERE na limpeza residual.** A volta da gaveta foi retirada e a lápide 84 atualizada. `app/docs/LAPIDES.md:1071` a `:1076`.
+
+Minha contagem manual das linhas adicionadas nos anexos foi de **400 linhas de produto**, incluindo seis de documentação, e **469 de teste**. Ambas abaixo dos tetos de 450 e 500. A conferência exata por Git está **[nao verificado]**, pois a cópia fornecida não contém o repositório `.git`. [nao verificado]
+
+## Lista da obra — sete itens
+
+1. **L1 — Afastamento na linha.** Com afastamento reconhecido pelo juiz, situação cadastral ativa e conta de campo ativa, `carga.situacao` pode indicar Afastado enquanto `carga.motivo` está vazio. O template omite a situação. Exibi-la independentemente, preservando a regra vigente de recebimento. `app/core/views_supervisao_campo.py:75` a `:80`, `app/colaboradores/services/estrutura.py:437`, `app/templates/core/partials/_supervisores_linha.html:5`.
+2. **L2 — Lado inicial antigo.** O endereço `estado=com` pode terminar em Sem supervisor pela troca automática, inclusive sem busca. `app/templates/core/partials/_supervisores_script.html:8` e `:41`.
+3. **L3 — Passar e Desfazer aguardam leitura completa.** Ambos ainda passam por `gravar()`, que espera `reler()` antes de concluir a atualização. `app/templates/core/partials/_supervisores_script.html:162` a `:202`.
+4. **L4 — Habilitar na busca.** O botão de resultado de uma pessoa bloqueada mostra nome e código, sem o rótulo Habilitar solicitado. `app/templates/core/partials/_supervisores_script.html:463` a `:468`.
+5. **L5 — Resíduos de apresentação.** Seletores da antiga lista de postos da gaveta e atributos escritos sem consumidor identificado permanecem. `app/templates/core/partials/_supervisores_quadros.html:16` a `:17`, `app/templates/core/partials/_supervisores_script.html:50` e `:103`.
+6. **L6 — Registro da obra.** A linha própria F3 solicitada pelo aval não foi localizada no BACKLOG da cópia. `app/docs/BACKLOG.md:3085` a `:3087`.
+7. **L7 — Cobertura de testes.** O caso completo e os três + usam cliques programáticos. O caso com mouse e teclado reais agora verifica principalmente a abertura e o fechamento da gaveta. Também falta recolocar a prova de transferência com múltiplos donos e Desfazer na página nova, retirada junto com os testes da gaveta antiga. `app/core/tests/test_smoke_supervisao_campo.py:180`, `:728` e `:1445`.
+
+## Proibido e Pronto
+
+O diff de produto fornecido conserva o escritor de postos e a elegibilidade vigente, restringe a gravação nova à habilitação de contas e não apresenta migration nem alteração no aplicativo, ponto, folha ou escala. `app/core/views_supervisao_campo.py:148` a `:201`, `app/colaboradores/services/contas_setores.py:434`.
+
+**PRONTO — FALTA.** Além dos quatro bloqueios, a medida clique–mudança com os postos reais, a suíte inteira, a identidade dos donos antes e depois do pouso e o AVISO AO RONALD estão **[nao verificado]**. O anexo x_4 relata a aprovação dos grupos de testes e a detecção dos defeitos plantados, incluindo q01 e v12 após as complementações. [nao verificado]
+
+A verificação foi somente de leitura. Nenhum teste foi executado, nenhum arquivo foi alterado e nenhum ambiente de produção foi consultado. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 04:19 · sessao 941fa0b46495 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -1264,108 +2033,4 @@ Cura entregue na cópia. O `IntegrityError` fora de transação provoca nova lei
 
 Ambos devem morrer em `test_R07_duplo_envio_concorrente` (`app/core/tests/test_batida_sem_rede.py:79`). Execução e certificação [nao verificado].
 
-## 30/12 01:53 · sessao 5000a950bfea · PWA-FILA-OFFLINE-400 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code conferir GREEN, mutantes e teto dos selos | onde: app/ponto/registro_batida.py:233
-
-Cura aplicada. A escrita ganhou um ponto de volta próprio. Em caso de `IntegrityError`, a porta consulta novamente a mesma chave e devolve a batida existente. Se ela não existir, propaga o erro. `app/ponto/registro_batida.py:201–245`.
-
-**Numstat:** `14 entradas, 5 saídas`, produto **14/14**, testes **0/0**. Somente `app/ponto/registro_batida.py` editado.
-
-**Contagem de consultas:** previsão de +2 comandos SQL por criação dentro de uma transação, `SAVEPOINT` e `RELEASE SAVEPOINT`. O selo possui teto de 26 registrado com folga zero. `app/ponto/tests/test_selo_chokepoint_escrita.py:110,384`. Resultado efetivo [nao verificado].
-
-**Defeitos a plantar:**
-
-| Arquivo e linha | Trecho literal | Troca | Teste que deve pegar | [nao verificado]
-|---|---|---|---|
-| `app/ponto/registro_batida.py:237` | `except IntegrityError:` | `except ValueError:` | `test_R07_duplo_envio_concorrente` (`app/core/tests/test_batida_sem_rede.py:79`) |
-| `app/ponto/registro_batida.py:201` | `filter(colaborador=colaborador, timestamp=timestamp)` | Acrescentar `tipo=tipo` ao filtro | `test_MORDE_mesmo_instante_com_outro_tipo_devolve_a_batida_gravada` (`app/ponto/tests/test_bater_mesma_chave_idempotente.py:40`) |
-
-Os ensaios sem banco que executam a porta real também merecem conferência pelo Code, pois usam armazenamento dublê sem dublar `transaction.atomic()`. `app/ponto/tests/test_dedup_retratada_c3.py:43,79`.
-
-GREEN, mutantes e suíte [nao verificado]. Nenhum teste ou compilador executado. Diff entregue sem commit. [nao verificado]
-
-## 30/12 01:51 · sessao 90acb1f9543b · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED, mutantes e medir consultas | onde: app/chamados/services/painel.py:197
-
-Construção entregue na cópia, sem commit. Certificação da suíte e dos mutantes [nao verificado]. [nao verificado]
-
-### Teto da passada
-
-| Arquivo | Linhas entrando |
-|---|---:|
-| `services/painel.py` | 93 |
-| `views.py` | 17 |
-| `urls.py` | 1 |
-| `_lista_resumo.html` | 56 |
-| **Produto** | **167/175** |
-| `test_central_rapida.py` | 207 |
-| Demais testes alterados | 13 | [nao verificado]
-| **Testes** | **220/220** | [nao verificado]
-
-Numstat conferido contra a BASE, incluindo o arquivo novo separadamente. `git diff --check` passou. [nao verificado]
-
-### Consultas
-
-- Página inteira sem filtro e com Equipe lavrada elimina as doze consultas das janelas, mediante uma leitura do placar. `app/chamados/services/painel.py:244`
-- Lista HTMX elimina sete contagens de status e urgência e doze contagens das janelas. `app/chamados/services/painel.py:211,247`
-- O resumo elimina a materialização dos chamados e retira o propositor do pedido principal. `app/chamados/services/painel.py:470`, `app/chamados/views.py:890`
-
-| Pedido | Antes, medido | Depois, medido | Teto do R2 |
-|---|---|---|---:|
-| Página inteira | [nao verificado] | [nao verificado] | 85 |
-| Lista | [nao verificado] | [nao verificado] | 65 |
-| Mensagens | [nao verificado] | [nao verificado] | 65 |
-| Validar | [nao verificado] | [nao verificado] | 65 |
-| Cobrar | [nao verificado] | [nao verificado] | 65 |
-| Decidir | [nao verificado] | [nao verificado] | 65 |
-| Arquivados | [nao verificado] | [nao verificado] | 65 |
-
-O R2 registra as consultas para 3, 30, 60 e 600 pessoas, chegando a 6.000 chamados. A execução foi reservada à sessão conforme o brief. `app/chamados/tests/test_central_rapida.py:93`
-
-### Testes alterados [nao verificado]
-
-- `test_central_rapida.py:77` — R1 a R9, com relógio fixo.
-- `test_resumo_so_a_pagina.py:23` — exige 25 linhas por página e zero objetos Chamado materializados.
-- `test_contract_origem_do_catalogo.py:86` — conserva o contrato de origem da lista detalhada.
-- `test_proposta_faixa_na_tela.py:117` — verifica a etiqueta carregada pela nova rota.
-
-O aviso automático de comprovante continua contando como mensagem por ler, mas é excluído da última fala humana pelo texto fixo gravado na sua origem. `app/api/views.py:3150`, `app/chamados/tests/test_central_rapida.py:164`
-
-### Defeitos a plantar
-
-Referências aos arquivos sob `app/`. Resultado dos mutantes [nao verificado].
-
-| Decisão | Arquivo e trecho literal | Troca | Teste que deve cair | [nao verificado]
-|---|---|---|---|
-| C-1 | `chamados/services/painel.py:211` — `if so_lista:` | `if False:` | R3 |
-| C-2 | `chamados/services/painel.py:247` — `calcular_equipe = not so_lista and not (...)` | `calcular_equipe = not so_lista` | R3 |
-| C-3 | `templates/chamados/partials/_lista_resumo.html:6` — `{{ verbos_contagens.validar.n\|unlocalize }}` | `0` | R1 |
-| C-4 | `chamados/services/painel.py:199` — `leve=True` | `leve=False` | R1 |
-| C-5 | `chamados/services/painel.py:482` — `chave_fio = (ORD[v], criado_em, urg, c_id)` | `chave_fio = (criado_em, ORD[v], urg, c_id)` | R5 |
-| C-6 | `chamados/views.py:894` — `len(ids) > 25 or` | Remover essa condição | R7 |
-| C-7 | `chamados/services/painel.py:513` — `.exclude(conteudo='Comprovante anexado pelo colaborador.', autor_tipo='colaborador')` | Remover a exclusão | R6 |
-| C-8 | `chamados/services/painel.py:350` — `chamados_qs.filter(colaborador_id__in=pessoas_nao_lidas)` | `chamados_qs` | R5 |
-| C-9 | `templates/chamados/partials/_lista_resumo.html:48` — `<button type="button" class="hx-grp hx-resumo-grid"` | Trocar o botão por `div` | `test_o_cartao_segue_com_nome_e_chamado` |
-
-Mutantes complementares para os demais RED:
-
-- R2 — retirar a junção de posto em `painel.py:508` para provocar consultas por pessoa.
-- R4 — remover `lido_dp_em__isnull=True` em `painel.py:240`.
-- R8 — remover a guarda `_is_gestor` em `views.py:891`.
-- R9 — retirar `'mensagens': mensagens` em `painel.py:309`.
-
-### Passada 2
-
-O resumo publica em `#filtros-efetivos` os cinco atributos `data-n-mensagens`, `data-n-validar`, `data-n-cobrar`, `data-n-decidir`, `data-n-arquivado` e o carimbo ISO `data-lido-em`. O filtro é `verbo=mensagens`. `app/templates/chamados/partials/_lista_resumo.html:6`, `app/chamados/services/painel.py:349`
-
-Mensagens é um inteiro separado no payload de `so_placar`, pois conta pessoas. A segunda passada precisa ligar as pílulas aos números frescos do fragmento e ajustar a atualização periódica, que ainda lê o placar lavrado. `app/chamados/services/painel.py:309`, `app/templates/chamados/painel_gestao.html:342`
-
-A linha usa botão nativo para teclado, foco visível e grade responsiva. A abertura a 375 px, a compatibilidade de subida e o clique real no navegador permanecem [nao verificado]. `app/templates/chamados/partials/_lista_resumo.html:29`
-
-**LEI-AKITA:** origem=app/chamados/services/painel.py:197, testemunha=app/chamados/services/verbos.py:30, RED=app/chamados/tests/test_central_rapida.py:77, quem-mais-le=placar_json, lavrar_badge_navbar e pílulas, juizes novos=0, padrao=Single Source of Truth.
-
-PERGUNTAS DE LEI: 0
-
-_8651 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8653 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
