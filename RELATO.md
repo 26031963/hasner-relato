@@ -29890,3 +29890,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 05:56 PUXADA GESTAO-DE-CAMPO-PAGINA-UNICA-F3 volta 2 de 2 -> vaga de construtor
 - 05:57 colhido CENTRAL-DE-ACAO-LISTA-F5 volta_c56r1/r.rc (05:55 rc=0): suíte inteira do segundo pouso (d4f3f72f2) verde, 23.386 testes
 - 05:57 colhido HAIKU-OPERADOR-FAZ prova_100/d2/r.rc (05:55 rc=0): com o modelo copiando as palavras do pedido, a conferência medida fora do core sobe de 44 para 81 em 100; próximo: protótipo do core inteiro em prova_100/d3
+- 06:03 colhido HAIKU-OPERADOR-FAZ prova_100/d3/r.rc (06:02 rc=0): protótipo no core inteiro sobe de 44 para 68 em 100, com 4 graves; dos 32 erros, 6 são a tela recusando o ato (o item 8 do aval julga ação e campos) e 2 são a régua tratando resposta torta diferente do que a mensageria faz de verdade; as duas medidas foram acertadas em prova_100/diag, com a versão anterior guardada ao lado; próximo: prova_100/d4
+- 06:04 colhido CENTRAL-DE-ACAO-LISTA-F5 r_f3v2/r.rc (06:03 rc=1): 23 de 24; caiu só cura_limpa, e o erro era do teste, que não esperava a lista filtrada na segunda navegação; corrigido só o teste, prova curta em r_f3v3 com o certo três vezes e os sete defeitos desse teste
+- 06:04 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_f3v2/r.rc (06:03 rc=2): leitura não largada porque a prova não fechou verde; armada de novo em verif_f3v3

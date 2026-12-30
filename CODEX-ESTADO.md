@@ -1,7 +1,186 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 05:54** · publicado em **30/12/2026 05:54** (UTC-3)
+> Ultima resposta processada: **30/12/2026 06:06** · publicado em **30/12/2026 06:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 06:06 · sessao 0661de146191 · HAIKU-OPERADOR-FAZ · verificador · origem=Code
+
+RESUMO: achado | bloqueia 4 | lista 6 | proximo: RED e segunda volta de consertos | onde: app/core/intake_operador.py:198
+
+## 1. Veredito dos bloqueios anteriores
+
+| Bloqueio | Veredito | Fundamento |
+|---|---|---|
+| B1 — Pessoa errada | FALTA | A pessoa anterior ainda pode prevalecer quando a busca deixa de localizar a nova pessoa pedida. `app/core/intake_operador.py:188-205` |
+| B3 — Visibilidade | DIFERE | V-5 filtra a ambiguidade guardada. Falta renovar a visibilidade imediatamente antes da prévia. `app/core/intake_operador.py:285-298`, `app/core/views_ia.py:469` |
+| B5 — CPF e telefone | DIFERE | A máscara cobre os formatos testados, mas existem campos e formatos sem cobertura. `app/core/intake_operador.py:109-115,300-310` |
+| B6 — Prazo | DIFERE | Recupera achados após queda da mensageria. O limite absoluto continua sem garantia. `app/core/intake_operador.py:306-352` |
+| B7 — Consumo único | DIFERE | A trava protege dois sins concorrentes. A gravação posterior de uma cópia da sessão continua possível. `app/core/views_ia.py:918-934`, `app/config/settings/base.py:57,144` |
+
+B4 permanece conforme V-6. A escolha da ação pertence ao modelo, e o core conserva a prévia e a confirmação. `app/core/intake_operador.py:174-177,257-260`, `app/core/views_ia.py:913-940`
+
+## 2. Quatro bloqueios
+
+### B1 — A pessoa anterior ainda pode vencer a pessoa pedida
+
+Com uma ação aberta para Maria, o administrador pede a mesma ação para Joana. Se a busca não trouxer Joana e o modelo repetir Maria ou omitir o colaborador, `refs` fica vazio, `mudou` fica falso e `estado` conserva Maria. A prévia pode sair para Maria quando os demais campos estiverem completos. `app/core/intake_operador.py:188-205,212-218`, `app/core/views_ia.py:469-497`
+
+Há outras duas lacunas na mesma conferência:
+
+- Uma busca posterior substitui o `termo` guardado de cada pessoa. Isso permite perder parte do conjunto de homônimos que fundamentava a ambiguidade. `app/core/intake_operador.py:147,188-195`
+- A preferência por palavras inteiras considera somente os resultados guardados. Um nome parecido pode prevalecer quando o nome exato ficou fora da busca escolhida pelo modelo. `app/core/intake_operador.py:61-86,191-196`
+
+**Conserto:** em `app/core/intake_operador.py:188-218`, conferir a pessoa explicitamente mencionada contra o universo visível, preservar a ambiguidade e condicionar o reaproveitamento da ação anterior à identificação positiva de sua continuidade.
+
+### B3 — A visibilidade pode mudar durante a preparação
+
+O operador confere a visibilidade no começo do pedido. Entre essa conferência e a prévia podem ocorrer outras voltas da mensageria. `_avancar_intake` recupera o colaborador pelo identificador diretamente no cadastro, sem renovar o recorte. `app/core/intake_operador.py:285-291,306-347`, `app/core/views_ia.py:469-474`
+
+A confirmação também verifica o direito da ação e recupera o colaborador pelo identificador, sem refazer expressamente o recorte de pessoas. `app/core/views_ia.py:1067-1071,1096-1101`
+
+**Conserto:** renovar o recorte antes da consulta que monta a prévia e antes de entregar o colaborador ao escritor. Aplicar a mesma conferência aos alvos de lote. `app/core/views_ia.py:469-474,918-934`, `app/chamados/services/validacao.py:1310-1313`
+
+Ocorrência efetiva de mudança de visibilidade em produção: [nao verificado].
+
+### B5 — A fronteira do CPF e do telefone está incompleta
+
+`_mascarar` atua sobre pergunta e histórico. Números separados por formatos diferentes dos previstos e telefones locais de nove dígitos podem passar. Os campos livres de cadastro enviados nos resultados e na ação aberta também ficam fora dessa máscara. `app/core/intake_operador.py:109-115,144-147,299-310`
+
+A conversa devolvida pela mensageria é encaminhada novamente sem tratamento de seus campos textuais. `app/core/intake_operador.py:310,322`, `mensageria/nucleo/operador.py:85-102,141`
+
+**Conserto:** aplicar a proteção de V-7 a todos os campos textuais do transporte, conservando a resolução dos documentos exclusivamente no core. Cobrir também o diário e as respostas registradas pelo caminho antigo. `app/core/intake_operador.py:109-115,299-310,322`, `mensageria/nucleo/diario.py:132-148`
+
+### B7 — A retirada da proposta pode ser desfeita por uma gravação posterior da sessão
+
+A confirmação trava a linha, relê a sessão, retira a proposta, salva e desativa `modified`. A correção cobre a disputa imediata entre dois pedidos de confirmação. `app/core/views_ia.py:918-926`
+
+A sessão continua sendo compartilhada com outras rotas que alteram suas próprias chaves. Uma cópia carregada anteriormente pode conter a proposta retirada e ser gravada depois pelo middleware. Há, por exemplo, escritores de sessão em `app/holerite/views.py:1689` e `app/comunicados/views.py:158,218`. O backend é o de sessões em banco. `app/config/settings/base.py:57,144`
+
+A implementação instalada do middleware e a reprodução concorrente desse caso estão [nao verificado].
+
+Existe ainda a possibilidade de duas preparações concorrentes reaproveitarem o mesmo identificador de ação aberta, pois a identidade da proposta individual deriva dele. `app/core/intake_operador.py:203-205`, `app/core/views_ia.py:502-505`
+
+**Conserto:** tornar o consumo da identidade da proposta durável e independente de gravações posteriores do conteúdo da sessão. Conferir essa identidade sob trava antes do escritor. `app/core/views_ia.py:918-934`
+
+## 3. Pessoa
+
+| Caso | Resultado |
+|---|---|
+| Ação aberta, outra pessoa encontrada | Substitui a ação e registra `substituida`. `app/core/intake_operador.py:198-208` |
+| Ação aberta, outra pessoa não encontrada | Pode conservar a pessoa anterior. B1. `app/core/intake_operador.py:198-205` |
+| Dois ativos de mesmo nome | Pergunta se ambos permanecerem nos candidatos. `app/core/intake_operador.py:211-218` |
+| Um ativo e um desligado | Escolhe o ativo e informa o outro visível. `app/core/intake_operador.py:211-218`, `app/core/views_ia.py:508-516` |
+| “Ele”, “ela” | Sem pessoa explícita, pode tomar toda a memória como conjunto de candidatos. A referência ao antecedente específico permanece sem prova. `app/core/intake_operador.py:209-210` |
+| Nome parecido | A tolerância de uma letra existe. A preferência pelo nome exato é limitada ao conjunto guardado. `app/core/intake_operador.py:61-86,191-196` |
+| CPF | Resolve a referência no core e confere o documento escrito. `app/core/intake_operador.py:70-83,334-336` |
+| “Ana” dentro de “Mariana” | O caso específico está curado pela comparação de palavras e prefixos. `app/core/intake_operador.py:85-86` |
+| Pessoa invisível | A busca nova intersecta o universo autorizado antes de contar e listar. Resta B3 na preparação posterior. `app/core/intake_operador.py:141-148,285-291` |
+
+A situação funcional da pessoa guardada também pode envelhecer, porque a renovação da memória verifica identificadores visíveis sem atualizar a situação cadastral usada na escolha do ativo. `app/core/intake_operador.py:144-147,211-215,285-287`
+
+## 4. CPF, telefone e trilha
+
+| Campo | Conferência |
+|---|---|
+| Pergunta | Máscara parcial aplicada. B5. `app/core/intake_operador.py:109-115,301` |
+| Histórico | Mesma máscara, após o limite de caracteres. `app/core/views_ia.py:69-85`, `app/core/intake_operador.py:300` |
+| Conversa que volta | Encaminhada integralmente. `app/core/intake_operador.py:310,322` |
+| Resultado de busca | CPF e telefone cadastrais ficam fora da projeção. Campos textuais livres permanecem sem máscara. `app/core/intake_operador.py:144-148` |
+| Ação em curso | Nome e campos faltantes seguem diretamente. `app/core/intake_operador.py:309` |
+| Diário da queda | Grava a pergunta recebida, com proteção adicional específica para CPF. `mensageria/nucleo/views.py:188-190`, `mensageria/nucleo/diario.py:72-81,132-148` |
+| Diário da conversa antiga | Grava também a resposta textual, sem máscara equivalente. `mensageria/nucleo/copiloto.py:637-639`, `mensageria/nucleo/diario.py:145-148` |
+| Log do operador | Registra classe da exceção ou aviso de formato torto. `app/core/intake_operador.py:312,318` |
+| Trilha do intake | Registra identidade, intenção, fase, colaborador e informação adicional. `app/core/intake_conversa.py:79-87` |
+
+O teste existente inspeciona os corpos efetivamente enviados, com exemplos de CPF e telefone. Sua cobertura se limita aos formatos ali usados. `app/core/tests/test_ia_operador.py:413-424`
+
+Presença de documentos completos nos registros reais: [nao verificado].
+
+## 5. O sim vale uma vez
+
+- **Dois sins simultâneos:** o primeiro retira a proposta sob trava. O segundo, ao reler a sessão sem ela, recebe `proposta_vencida`. `app/core/views_ia.py:915-929`
+- **Escritor que falha:** a retirada já foi salva. O caminho de confirmação não recoloca a proposta. `app/core/views_ia.py:924-940`
+- **Sessão inexistente ou vencida:** a releitura produz um estado vazio e a confirmação identificada é recusada. `app/core/views_ia.py:919-929`
+- **Gravação posterior da sessão:** permanece a lacuna de B7. `app/config/settings/base.py:57,144`
+- **Prazo da proposta:** dez minutos. O botão com identidade vencida é recusado. `app/core/views_ia.py:94,108-126,927-929`
+
+O teste novo chama a segunda confirmação de dentro do escritor dublado. Comprova a retirada anterior ao escritor e a releitura da sessão. A concorrência entre transações reais permanece [nao verificado]. `app/core/tests/test_ia_operador.py:426-437`
+
+## 6. Prazo de doze segundos e queda
+
+| Ocorrência | Resposta |
+|---|---|
+| Prazo atingido com achado | Mostra achados e acrescenta uma pergunta. `app/core/intake_operador.py:352,384-393` |
+| Erro da mensageria com achado | Mesmo tratamento especial do prazo. `app/core/intake_operador.py:311-313` |
+| Segunda resposta torta com achado | Sai do laço e mostra achados. `app/core/intake_operador.py:315-352` |
+| Sem achado | Retoma a entrada anterior. `app/core/intake_operador.py:352`, `app/core/views_ia.py:963-984` |
+| Operação local demorada | Pode ultrapassar o prazo depois de ter começado. `app/core/intake_operador.py:325-347` |
+| Falha de operação local | A chamada de busca e a preparação estão fora do tratamento de exceção da mensageria. `app/core/intake_operador.py:306-347` |
+
+O caminho antigo tem timeout próprio de 60 segundos e pode consultar o estado do módulo por mais cinco segundos. `app/core/views_ia.py:26,981-988`
+
+V-8 curou a perda de achados nos dois casos determinados. O teto temporal continua pendente.
+
+## 7. Subida e botões
+
+- **Core novo, mensageria antiga:** o endpoint ausente provoca recuo para o caminho antigo. `app/core/intake_operador.py:307-313`, `app/core/views_ia.py:963-984`
+- **Mensageria nova, core antigo:** o endpoint `/api/perguntar/` permanece disponível. `mensageria/config/urls.py:14-15`, `mensageria/nucleo/views.py:123-158`
+- **Página antiga:** o sim digitado continua aceito sem identidade explícita da proposta. `app/core/views_ia.py:923,930-934`
+- **Página nova:** Confirmar e Cancelar enviam a identidade, removem os botões anteriores e travam o envio enquanto a requisição está em andamento. `app/templates/core/_copiloto.html:170-206`
+
+Subida real nas duas ordens, página aberta atravessando a subida e teste no login do Ronald: [nao verificado]. [nao verificado]
+
+## 8. Mesma classe de x_2
+
+| Achado atual | Classe anterior |
+|---|---|
+| **B1 — mesma classe** | Reaproveitamento indevido da pessoa anterior. Antes `app/core/intake_operador.py:162-186` em x_2. Agora `app/core/intake_operador.py:198-205`. |
+| **B3 — mesma classe** | Autorização envelhecida durante a conversa. Antes `app/core/intake_operador.py:241-247` em x_2. Agora `app/core/intake_operador.py:285-291`, `app/core/views_ia.py:469`. |
+| **B5 — mesma classe** | Dados pessoais atravessando a fronteira da mensageria. Antes `app/core/intake_operador.py:252-255` em x_2. Agora `app/core/intake_operador.py:109-115,299-310`. |
+| **B7 — mesma classe** | Garantia incompleta de consumo único. Antes `app/core/views_ia.py:914-930` em x_2. Agora `app/core/views_ia.py:918-926`, `app/config/settings/base.py:57,144`. |
+
+## 9. L-111
+
+Dois sítios continuam sem chamador de produção identificado:
+
+- `_colab_da_frase`. `app/core/views_ia.py:246`
+- `_periodo_do_colab`. `app/core/views_ia.py:285`
+
+São os mesmos da leitura anterior, preservados por V-13. O levantamento por referências dos novos módulos encontrou chamadores para suas funções. A regra aplicável permanece em `app/docs/LEIS.md:139`.
+
+## 10. Tetos
+
+Contagem das linhas acrescentadas, incluindo substituições e linhas vazias, pelo patch fornecido e pelos arquivos novos da cópia.
+
+| Área | Entram | Teto |
+|---|---:|---:|
+| `app/` código de produto | 500 | 500 |
+| `app/` testes | 650* | 650 | [nao verificado]
+| `mensageria/` + `eval/` produto | 180 | 250 |
+| `mensageria/` + `eval/` testes | 115 | 300 | [nao verificado]
+
+Produto do app: 393 do operador, 69 de `views_ia`, 32 do template e 6 de `troca_pelo_chat`. `app/core/intake_operador.py:393`, `app/core/views_ia.py:918`, `app/templates/core/_copiloto.html:159`, `app/colaboradores/services/troca_pelo_chat.py:18`
+
+*Testes do app: 511 + 115 linhas dos arquivos novos, mais 24 das alterações anteriores registradas em x_2. `app/core/tests/test_ia_operador.py:511`, `app/core/tests/test_smoke_operador_botoes.py:115`
+
+O documento da escada acrescenta outras 15 linhas em `app/docs/HAIKU-DENTES.md:11-32`. Contando documentação junto do produto do app, o total é 515.
+
+**A contagem diretamente contra `e5ee05243` está [nao verificado].** A cópia não possui metadados Git. A contagem pelos patches coloca o código de produto e os testes do app exatamente no teto.
+
+## 11. Lista — seis pendências
+
+1. **B6, prazo absoluto.** Falta limitar operações locais já iniciadas. `app/core/intake_operador.py:325-347`
+2. **Visibilidade do caminho antigo.** O resolvedor legado consulta pessoas sem recorte. Enquadramento na ressalva do aval sobre o chat anterior. `app/core/views_ia.py:323-355`
+3. **Prazo da ação aberta.** A memória vence após 30 minutos, mas `_intake_vivo` continua aceitando o estado sem conferir sua idade. `app/core/intake_operador.py:282-284`, `app/core/views_ia.py:241-243`
+4. **Perda da resposta parcial ao conversar.** O operador guarda as linhas das buscas e entrega a conversa ao endpoint anterior. Se esse endpoint falhar, o usuário recebe a mensagem de indisponibilidade. `app/core/intake_operador.py:341-343`, `app/core/views_ia.py:981-1001`
+5. **L-111 anterior à obra.** Os dois sítios identificados no item 9 permanecem por V-13. `app/core/views_ia.py:246,285`
+6. **Pronto e nota.** A rodada informada de 38/100 está aquém do aval. A segunda rodada, a medição anterior à construção, a suíte inteira e as demais entregas do Pronto estão [nao verificado]. [nao verificado]
+
+A escada D0–D5 está presente na saída e no teste de conteúdo. `app/docs/HAIKU-DENTES.md:11-32`, `app/core/tests/test_ia_operador.py:503-511`
+
+A prova fornecida de x_6 registra testes verdes e defeitos plantados detectados. Execução independente: [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 05:54 · sessao 343ca65087af · GESTAO-DE-CAMPO-PAGINA-UNICA-F3 · verificador · origem=Code
 
@@ -1581,240 +1760,4 @@ O pouso fica retido pelos cinco achados, seguindo o princípio de `CLAUDE.md:166
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 04:57 · sessao 55e0cb6ad99d · HAIKU-OPERADOR-FAZ · verificador · origem=Code
-
-RESUMO: achado | bloqueia 11 | lista 6 | proximo: primeira volta de consertos e RED | onde: app/core/intake_operador.py:162
-
-O maior problema está na conferência dos campos pelo core. Uma volta do modelo pode aproveitar uma pessoa de uma ação anterior, escolher datas de outro assunto e preparar uma ação que o administrador não pediu. `app/core/intake_operador.py:162-217`
-
-A prova fornecida registra 72 testes verdes na última versão e 51 defeitos plantados detectados. A execução independente e o hash Git estão [nao verificado]. A cópia não contém os metadados Git necessários para conferir o diff diretamente. [nao verificado]
-
-## Bloqueios
-
-### B1 — Prévia com a pessoa errada
-
-**Frase:** em uma fixture com João e Maria ativos, pedir uma troca para João sem data. Em seguida, pedir uma troca para Maria com data.
-
-**Caminho:** `_preparar` reaproveita o estado anterior pela igualdade da intenção. Uma vez preenchido `colab`, ignora os novos candidatos e conserva a pessoa anterior. A prévia usa João. `app/core/intake_operador.py:162-186`, `app/core/views_ia.py:469-497`
-
-Também há erro possível com um nome que é parte de outro, por exemplo Ana e Mariana. `_cabe` aceita uma palavra contida em outra. `app/core/intake_operador.py:75-77`
-
-**Conserto:** conferir novamente o destinatário quando a frase nomeia uma pessoa. Exigir correspondência inequívoca antes de reutilizar a pessoa ou os campos anteriores. RED com duas pessoas ativas e duas ações sucessivas da mesma classe.
-
-### B2 — Campos aceitos fora do contexto
-
-**Frase:** consultar uma data e, em seguida, pedir férias sem informar o início.
-
-**Caminho:** `_preparar` reúne as datas de até doze frases, inclusive consultas e ações encerradas. Também aceita qualquer dessas datas como início ou âncora. `app/core/intake_operador.py:188-205`, `app/core/intake_operador.py:240`
-
-Uma solicitação de falta entre o dia 5 e o dia 10, escrita como “do dia 5 ao dia 10”, pode produzir somente os extremos. O separador `ao` não é reconhecido como intervalo. `app/core/intake_operador.py:21-30`, `app/core/intake_operador.py:46-50`
-
-**Conserto:** vincular a evidência à ação e ao campo correspondente. Resolver intervalos completos e perguntar quando a leitura for ambígua. RED por campo, incluindo datas conflitantes de assuntos anteriores.
-
-### B3 — Visibilidade de dados guardados
-
-**Frase:** retomar uma consulta depois de uma alteração no conjunto de pessoas que o usuário pode visualizar.
-
-**Caminho:** a memória de pessoas é filtrada novamente, mas o estado anterior só é removido se tiver `colab` preenchido. Uma ambiguidade guardada pode conter nomes antigos e reaparecer no lembrete. `app/core/intake_operador.py:241-247`, `app/core/intake_operador.py:331-332`, `app/core/intake_conversa.py:34-40`
-
-**Conserto:** renovar a autorização de todos os alvos e dados guardados antes de usá-los. RED com mudança de visibilidade entre turnos, inclusive com ambiguidade pendente.
-
-### B4 — A ação não tem conferência de origem
-
-**Frase:** “existe maria souza”.
-
-**Caminho:** uma volta que escolhe uma ação de escrita pode preparar uma proposta para a própria pessoa consultada. O core verifica a permissão e os campos, mas não verifica se o administrador efetivamente pediu aquela ação. A declaração de falta ou folga deriva inclusive o tipo da ação escolhida pelo modelo. `app/core/intake_operador.py:149-161`, `app/core/intake_operador.py:190-207`
-
-A instrução de tratar texto das buscas como dado está no prompt. O teste da ordem no nome tenta preparar para outra pessoa, exercitando principalmente a conferência do destinatário. `mensageria/nucleo/operador.py:21-35`, `app/core/tests/test_ia_operador.py:141-148`
-
-**Conserto:** exigir evidência do pedido de ação no turno do administrador ou na ação em curso. RED com consulta legítima, pessoa correta e ação indevida sugerida pelo modelo.
-
-### B5 — CPF e telefone podem chegar ao modelo
-
-**Frase:** procurar uma pessoa pelo CPF informado pelo administrador.
-
-**Caminho:** a pergunta e o histórico seguem como texto bruto para a mensageria, que os incorpora à mensagem enviada ao modelo. A projeção dos resultados da busca exclui CPF e telefone, mas a entrada não os mascara. `app/core/intake_operador.py:120-123`, `app/core/intake_operador.py:252-255`, `mensageria/nucleo/operador.py:71-82`, `mensageria/nucleo/operador.py:118-125`
-
-**Conserto:** resolver documentos pelo core e transportar referências apropriadas. Conferir também os dados pessoais do histórico. RED inspecionando a mensagem efetivamente entregue ao modelo.
-
-### B6 — O prazo de doze segundos não é garantido
-
-**Frase:** uma consulta com buscas concluídas, seguida de demora ou erro da mensageria.
-
-**Caminho:** o prazo é conferido antes das chamadas e buscas. Uma operação local já iniciada pode ultrapassá-lo. Uma falha antes do vencimento ou duas respostas tortas descartam a resposta parcial e retomam o caminho antigo. `app/core/intake_operador.py:235-295`
-
-Além disso, `_cabe` realiza buscas auxiliares pelas palavras vizinhas, fora do contador das cinco buscas. `app/core/intake_operador.py:89-91`
-
-**Conserto:** aplicar o orçamento às operações efetivas, conservar resultados parciais nas falhas e contabilizar as buscas auxiliares. RED com demora dentro de uma busca e erro após resultado válido.
-
-### B7 — Consumo concorrente da proposta sem prova suficiente
-
-**Frase:** confirmar a mesma proposta simultaneamente em duas abas.
-
-**Caminho:** a proposta é lida da sessão, retirada e aplicada. A operação inteira não possui garantia explícita de consumo único no ponto de entrada. O bloqueio do botão é local à página. `app/core/views_ia.py:914-930`, `app/templates/core/_copiloto.html:186-206`
-
-A duplicação efetiva da escrita depende do escritor e está [nao verificado].
-
-**Conserto:** assegurar consumo único da proposta e testar duas requisições concorrentes contra o escritor real. A prova atual cobre dois cliques na mesma página. `app/core/tests/test_smoke_operador_botoes.py:95-100`
-
-### B8 — Medição anterior à construção
-
-As trinta frases com buscas, a mediana até a prévia e a realização da medida antes da construção não foram demonstradas. [nao verificado]
-
-**Conserto:** apresentar o registro datado exigido pelo item (7).
-
-### B9 — Prova dos 100 pedidos
-
-A lista própria dos cem pedidos, a comparação dos professores e as duas notas ainda estão [nao verificado]. O dado informa que as rodadas serão realizadas depois desta leitura.
-
-**Conserto:** concluir a entrega do item (8) antes do pouso. [nao verificado]
-
-### B10 — Escada dos dentes incompleta
-
-O documento continua dizendo que a definição da escada está pendente. O gerador continua emitindo esse texto, e a tabela ainda não atribui degraus às classes. `app/docs/HAIKU-DENTES.md:9-24`, `bin/gerar_haiku_dentes.py:146-164`
-
-**Conserto:** aplicar as seis definições do aval ao gerador e regenerar o documento.
-
-### B11 — Entregas obrigatórias pendentes de comprovação
-
-A linha própria da obra, o registro do professor noturno, o relatório da madrugada com nota, o Aviso ao Ronald com três pedidos e a suíte inteira da obra estão [nao verificado]. [nao verificado]
-
-**Conserto:** reunir os registros obrigatórios do Pronto. A afirmação fornecida de que o exame já está no ar é aceita para esta leitura, com nota e identidade da revisão [nao verificado].
-
-## Aval, item por item
-
-| Item | Veredito | Fundamentação |
-|---|---|---|
-| 1. Entrada | DIFERE | Entrada antes dos gatilhos, confirmação e cancelamento fora do modelo. A confiança na ação escolhida e a concorrência permanecem pendentes. `app/core/views_ia.py:914-967` |
-| 2. Quem busca | DIFERE | Direito e escopo na consulta inicial corretos. Memória ambígua precisa de nova autorização. `app/core/intake_operador.py:112-147`, `app/core/intake_operador.py:241-247` |
-| 3. Preparar | DIFERE | Reutiliza o caminho existente, mas mistura evidência e ações. B1–B4. `app/core/intake_operador.py:149-217` |
-| 4. Atitude | DIFERE | A instrução contém as regras aprovadas. A conferência do nome e a pergunta de todos os campos faltantes divergem. `mensageria/nucleo/operador.py:21-35`, `app/core/views_ia.py:481-486` |
-| 5. Mostrar buscas | DIFERE | As linhas são construídas pelo core. Os horários da busca são exibidos sem conferir se foram escritos pelo administrador. `app/core/intake_operador.py:96-110` |
-| 6. Falha | DIFERE | Recuo existente, orçamento incompleto e perda de achados. B6. `app/core/intake_operador.py:250-295` |
-| 7. Medida | FALTA | [nao verificado] |
-| 8. Prova | FALTA | [nao verificado], rodadas anunciadas para depois desta leitura. |
-| 9. Bloqueios | DIFERE | Há testes e defeitos plantados, com lacunas B1–B4 e B7. `app/core/tests/test_ia_operador.py:92-156` |
-| 10. Escada | FALTA | `app/docs/HAIKU-DENTES.md:9-24` |
-| 11. Exame | FALTA | No ar segundo o dado fornecido. Relatório com nota [nao verificado]. |
-| Registrar | FALTA | Registros específicos [nao verificado]. |
-| Teto | CUMPRE | Contagem dos patches abaixo. Identidade do diff Git [nao verificado]. |
-| Proibido | DIFERE | O modelo e os escritores foram preservados nos patches apresentados. Conferência de dados insuficiente e alterações em dois arquivos de teste de `ponto/`. `mensageria/nucleo/operador.py:122`, `app/core/views_ia.py:162-177`, `app/ponto/tests/test_o121_gerar_txt_nao_fecha.py:132`, `app/ponto/tests/test_aviso_abono_dia_trabalhado.py:37` |
-| Pronto | FALTA | B8–B11. Caso de origem com prova fornecida e execução independente [nao verificado]. |
-
-## 1. Os seis pontos do item (9)
-
-| Regra | Guarda existente | Teste e lacuna | [nao verificado]
-|---|---|---|
-| Gravar somente com sim | Despacho da escrita após confirmação. `app/core/views_ia.py:914-930` | `test_sem_sim_nada_grava`, h01. Concorrência B7. `app/core/tests/test_ia_operador.py:92` |
-| Pessoa certa | Conferência de candidatos e ativo único. `app/core/intake_operador.py:168-186` | `test_pessoa_diferente_da_pedida`, h02. Não cobre a reutilização indevida de pessoa já escolhida. `app/core/tests/test_ia_operador.py:96` |
-| Campo com evidência | Referências guardadas e leitura determinística dos valores. `app/core/intake_operador.py:187-217` | Testes de referência, data, número e `<UNKNOWN>`, h03, h15–h17. Não cobrem mistura entre assuntos. `app/core/tests/test_ia_operador.py:103-124` |
-| Visibilidade | Interseção antes de contar e listar. `app/core/intake_operador.py:116-123` | `test_busca_e_previa_respeitam_visibilidade`, h04. Não cobre mudança de escopo durante a conversa. `app/core/tests/test_ia_operador.py:125` |
-| Ato recusado pela tela | Mesmo juiz da troca de escala e recusa sem proposta. `app/core/views_ia.py:1027-1037` | `test_juiz_da_tela_recusa`, h05. Prova da recusa na troca, não uma prova nova individual das oito ações. `app/core/tests/test_ia_operador.py:334` |
-| Texto do colaborador como dado | A consulta de cobrança extrai apenas a quantidade de pendências. `app/core/intake_operador.py:137` | `test_resposta_do_colaborador_e_dado`, h06, e teste do nome. Falta provar que dados de busca não determinam uma ação indevida para a pessoa correta. `app/core/tests/test_ia_operador.py:141-156` |
-
-Os resultados dos mutantes indicados são os de x_5, com execução independente [nao verificado].
-
-## 2. A pessoa certa
-
-| Caso | Resultado da leitura |
-|---|---|
-| Nome pela metade | Aceito quando há candidato único ativo. `app/core/tests/test_ia_operador.py:427` |
-| Nome contido em outro | Correspondência por substring pode escolher indevidamente. B1. `app/core/intake_operador.py:75-77` |
-| Dois ativos | Pergunta se ambos permanecerem nos candidatos. `app/core/intake_operador.py:180-186` |
-| Homônimo desligado | Escolhe o único ativo e informa o outro visível. `app/core/views_ia.py:508-516` |
-| Acento | Normalização existente reutilizada. `app/core/busca.py:54-65` |
-| Palavra comum | `_dito` compara palavras e tolera erro de letra sem determinar sua função na frase. `app/core/intake_operador.py:52-67` |
-| Apelido | Não há resolução por cadastro de apelidos neste caminho. `app/core/intake_operador.py:69-77` |
-| “Ela” e “nela” | Podem recuperar todos os candidatos guardados, inclusive de assuntos anteriores. `app/core/intake_operador.py:178-179`, `app/core/intake_operador.py:194-195` |
-| Pessoa fora do escopo | A busca direta não a conta. A memória anterior precisa do conserto B3. `app/core/intake_operador.py:116-118`, `app/core/intake_operador.py:241-247` |
-
-A reprodução mais direta para RED é a mudança de João para Maria durante uma ação incompleta da mesma classe, descrita em B1.
-
-## 3. A data certa
-
-| Caso | Resultado |
-|---|---|
-| Virada de ano | Férias futuras e troca com diferença superior a 60 dias avançam o ano. `app/core/intake_operador.py:35-45` |
-| Dia sozinho | Reconhecido quando escrito isoladamente ou precedido de “dia”. `app/core/intake_operador.py:21-22` |
-| Dia da semana | Próximo para a maioria das ações, anterior ou atual para falta e ausência. `app/core/intake_operador.py:26-27` |
-| Semana que vem | Segunda-feira seguinte. `app/core/intake_operador.py:26` |
-| Intervalo | Preenchimento entre extremos quando reconhece `a` ou `ate`. `app/core/intake_operador.py:30-48` |
-| Do dia 5 ao dia 10 | Pode aceitar somente os extremos. `app/core/intake_operador.py:30-31` |
-| Data passada | Para troca, aplica tolerância de 60 dias. Para falta e ausência, permite data futura até sete dias. `app/core/intake_operador.py:38-45` |
-| Número que não é data | A expansão de números unidos por `e` ou vírgula pode interpretar quantidades como dias do mês. `app/core/intake_operador.py:24` |
-
-O erro mais grave é permitir que uma data de consulta anterior seja usada em uma ação nova sem data. `app/core/intake_operador.py:188-205`
-
-## 4. O sim
-
-- A proposta individual usa o identificador da ação. A de lote recebe identificador sorteado. `app/core/views_ia.py:155-159`, `app/core/views_ia.py:502-505`
-- Clique antigo com identidade diferente é recusado antes de aplicar ou cancelar. Os dois caminhos têm testes próprios. `app/core/views_ia.py:914-917`, `app/core/tests/test_ia_operador.py:382-386`
-- A validade é de dez minutos. Uma nova pergunta elimina a proposta anterior. `app/core/views_ia.py:94`, `app/core/views_ia.py:121-126`, `app/core/views_ia.py:931-934`
-- Dois cliques na mesma página são bloqueados. Duas requisições concorrentes permanecem em B7. `app/templates/core/_copiloto.html:186-206`
-- O sim digitado continua sem identidade de proposta, conforme P-2. Pode referir-se à proposta mais recente da outra aba. `app/core/views_ia.py:916-923`
-- O lote guarda as referências da fila e reclassifica os itens no momento da aplicação. `app/core/views_ia.py:145-159`, `app/chamados/services/validacao.py:1325-1334`
-
-## 5. Sessão
-
-A chave `operador_ia` guarda textos das últimas doze frases, pessoas, escalas, períodos e horário da última interação. Os achados são reinicializados quando uma nova frase chega após trinta minutos. `app/core/intake_operador.py:12`, `app/core/intake_operador.py:237-244`
-
-O cancelamento elimina a memória. O sim consome a proposta. O estado `intake_ia` não tem conferência própria de prazo. `app/core/views_ia.py:241-243`, `app/core/views_ia.py:919`, `app/core/views_ia.py:941-957`
-
-A sessão usa o banco e o logout chama `django.contrib.auth.logout`. A comprovação da troca de usuário em duas abas ou no navegador real está [nao verificado]. `app/config/settings/base.py:144`, `app/core/views.py:85-90`
-
-## 6. Prazo e cinco buscas
-
-A sexta ferramenta de busca recebe limite, conforme teste h07. A consulta auxiliar de palavras vizinhas não entra nessa contagem. `app/core/intake_operador.py:274-281`, `app/core/intake_operador.py:89-91`, `app/core/tests/test_ia_operador.py:158-167`
-
-O orçamento nominal somado ao caminho antigo pode chegar a **77 segundos** (12 + 60 + 5). Não há teto absoluto demonstrado, pois as operações locais e os timeouts HTTP não são interrompidos pelo relógio externo do operador. `app/core/views_ia.py:26`, `app/core/views_ia.py:37-47`, `app/core/views_ia.py:968-980`
-
-## 7. Caminho de hoje
-
-Mensageria antiga com 404, desligada com 503 e erro de comunicação retornam ao caminho anterior. `app/core/intake_operador.py:250-258`, `mensageria/nucleo/views.py:177-190`
-
-A conversa comum escolhida pelo operador passa diretamente a `/api/perguntar/`, evitando os gatilhos. Entretanto, suprime a guarda de proposta que esse caminho antes possuía. A equivalência texto por texto está [nao verificado]. `app/core/views_ia.py:960-990`
-
-## 8. Modelo, log e diário
-
-- Busca de pessoa devolve nome, referência, situação, posto e escala. `app/core/intake_operador.py:120-123`
-- CPF e telefone presentes na frase ou histórico podem chegar ao modelo. B5.
-- Resposta textual do colaborador não integra o resultado novo de cobrança. `app/core/intake_operador.py:136-139`
-- O log de indisponibilidade do operador registra a classe da exceção. `app/core/intake_operador.py:256-257`
-- O diário registra queda HTTP da IA com pergunta mascarada para CPF, motivo e eixo. Não há gravação equivalente de formato torto. `mensageria/nucleo/views.py:185-190`, `mensageria/nucleo/diario.py:72-81`, `mensageria/nucleo/diario.py:132-151`
-- A trilha registra identidade da ação, intenção, fase e informação adicional, associadas ao colaborador. `app/core/intake_conversa.py:79-87`
-
-## 9. Permissão
-
-Quem não possui qualquer direito das oito ações recebe `sem_permissao` na busca, sem consulta de pessoa. O teste específico existe. `app/core/intake_operador.py:273-279`, `app/core/tests/test_ia_operador.py:212-220`
-
-A prévia nova verifica o direito da ação antes de prosseguir. A busca inicial de pessoa cruza o universo visível antes de contar. `app/core/intake_operador.py:151-152`, `app/core/intake_operador.py:116-123`
-
-B3 cobre a autorização da memória. O alcance geral do chat antigo permanece registrado na obra dona desse problema. `app/docs/BACKLOG.md:833`
-
-## 10. Tela e ordens de subida
-
-- Botões e linhas de busca usam `textContent`. A prévia usa `createTextNode`, com a mesma propriedade de exibição literal do texto. `app/templates/core/_copiloto.html:159-179`
-- Altura mínima de 36 px, disposição lado a lado, remoção dos botões antigos e trava durante requisição. `app/templates/core/_copiloto.html:170-206`
-- O teste Chromium confere 375 px, texto, identidade enviada e uma gravação. `app/core/tests/test_smoke_operador_botoes.py:70-93`
-- Core antes da mensageria recua diante do endpoint ausente. Mensageria antes do core preserva o endpoint antigo. Página antiga continua podendo enviar o sim digitado. `app/core/intake_operador.py:250-258`, `mensageria/nucleo/views.py:123-159`, `app/core/tests/test_ia_operador.py:402-408`
-
-Subida real nas duas ordens e página antiga atravessando a recarga estão [nao verificado].
-
-## 11. `candidatas`
-
-O outro chamador de produto encontrado é `_avancar_intake`, com apenas o termo. Os filtros opcionais de horário são neutros quando ausentes. A correspondência por código, nome, descrição e ciclo continua disponível. `app/core/views_ia.py:458-468`, `app/colaboradores/services/troca_pelo_chat.py:18-36`
-
-## 12. Testes antigos [nao verificado]
-
-A maioria das alterações introduz `sem_operador`, preservando o corpo dos testes do caminho anterior. `app/core/tests/ia_acao_de_teste.py:8`
-
-Há duas flexibilizações adicionais de `assert_called_once()` para `assert_called()`. Continuam provando que o usuário chega ao serviço, mas deixam de provar a quantidade de chamadas. `app/core/tests/test_ia_perguntar_rbac.py:82`, `app/core/tests/test_ia_perguntar_rbac.py:161`
-
-## 13. L-111 e leitores paralelos
-
-- `_colab_da_frase` e `_periodo_do_colab` não tiveram chamador identificado na pesquisa da cópia. São funções anteriores à obra. `app/core/views_ia.py:246`, `app/core/views_ia.py:285`
-- O novo `datas` é leitor paralelo a `data_da_frase`, `data_da_troca` e `dias_da_frase`. A decisão H-8 autoriza essa leitura nova, mas as divergências semânticas precisam de conserto. `app/core/intake_operador.py:16-50`, `app/core/intake.py:280`, `app/core/intake.py:327`, `app/
-
-[truncado em 20000 de 22288 caracteres]
-
-_8677 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8678 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
