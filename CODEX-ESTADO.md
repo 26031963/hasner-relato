@@ -1,7 +1,11 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 19:24** · publicado em **30/12/2026 19:24** (UTC-3)
+> Ultima resposta processada: **30/12/2026 19:26** · publicado em **30/12/2026 19:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 19:26 · sessao 1c37225c0f97 · - · - · origem=Ronald (tmux)
+
+Itens 1 e 2 cabem estimadamente em 10 linhas de produto e 30 de testes [nao verificado]. A Central monta o endereço da Resolver no clique, lendo os filtros atuais da tela. A alteração precisa entrar em `app/templates/chamados/painel_gestao.html:625`. O texto do vazio fica em `app/templates/chamados/resolver.html:130`, reutilizando `ver_todos_url`, já calculado em `app/chamados/views_resolver.py:490`. A gaveta da Folha usa outro template com período fechado pela competência (`app/chamados/views_resolver.py:551`, `app/templates/chamados/partials/_resolver_pessoa.html:58`). Detalhes e referências enviados ao coordenador.
 
 ## 30/12 19:24 · sessao 81269cf06485 · RETRATO-POR-EVENTO · leitura · origem=Code
 
@@ -603,64 +607,4 @@ Contagem conferida por `git diff --numstat` contra `03d1f1b5b8bbbac66e43c0db2fc2
 
 **PERGUNTAS DE LEI: 0**
 
-## 30/12 19:02 · sessao bd5cab36f1c1 · RESOLVER-CONFIRMAR-DIZ-QUANTAS · leitura · origem=Code
-
-RESUMO: verde | proximo: construir aviso das outras respostas prontas | onde: app/chamados/services/resolver_caso.py:124
-
-**1. MEDIDA — produção, 30/12**
-
-- 85 de 2.033 perguntas com Confirmar em caso aberto (4,18%), distribuídas por 52 chamados, 11 disputas e 11 colaboradores. Denominador de chamados distintos [nao verificado].
-- Respostas adicionais por clique: 24 levam 1, 25 levam 2, 14 levam 3, 8 levam 4 e 14 levam 13. Fonte: `CONTA` da sonda anexada.
-- Motivos do Confirmar: `orfao_14h` 27, `batida_fora_escala_grave` 18, `intervalo_saida` 16, `saida_sem_entrada` 13, `intervalo_volta` 11. Fonte: linhas `LEVA` anexadas.
-- As outras respostas estão validadas há 21–110 dias: órfão 50–110, saída sem entrada 83–93, intervalo 84–93, foto ausente 46–48, batida fora da escala 21–37. Fonte: sonda anexada. Tentativas anteriores de gravação [nao verificado].
-- Há ainda 28 de 822 Confirmar fora de caso aberto. A sonda terminou com ERROS 0.
-- O resultado é compatível com `perguntas_prontas_da_disputa` (app/chamados/services/materializacao.py:2450). O fonte `s.py` não está na cópia. Sua chamada efetiva [nao verificado].
-- A sonda mede candidatas, sem demonstrar gravações realizadas, efeitos do par ou do fecho. Nas linhas com total 13, somente 12 outras aparecem discriminadas.
-
-**2. CONJUNTO**
-
-- O Confirmar da gaveta chama a validação integral da disputa (app/chamados/services/fio.py:1112; app/chamados/services/acoes_disputa.py:37; app/chamados/services/validacao.py:914).
-- A fila canônica contém perguntas da mesma disputa, respondidas com ou sem texto, validadas e ainda sem materialização (app/chamados/services/materializacao.py:2445–2458).
-- Para horários, a principal passa primeiro pela porta. `_validar_o_par` pode validar e gravar a outra metade ainda não validada, atomicamente (app/chamados/services/validacao.py:682–709,884–890).
-- As irmãs confirmadas são a eleição reconferida sob trava, usada pelo plantio (app/chamados/services/materializacao.py:2421–2442,221–223).
-- Uma pronta pode sofrer recusa, bloqueio de competência ou já ter sido gravada pela irmã durante o laço (app/chamados/services/materializacao.py:2197–2250,2558–2565).
-- Ao final, a disputa pode fechar e alcançar outras pendências aprovadas pelo juiz (app/chamados/services/materializacao.py:2360–2381,2578–2594).
-- Frase proposta: **“Confirmar também pode tentar gravar 2 respostas já validadas desta disputa: 21/12 e 23/12.”** O “pode” é necessário. A fila pode mudar entre tela e escrita (app/chamados/services/validacao.py:858–914).
-- Excluir a pergunta principal pelo PK. Contar perguntas; apresentar dias distintos. Usar `_dia_de_turno_da_pergunta`, que devolve `None` inclusive para conversa (app/chamados/juizes.py:373–377).
-
-**3. ONDE**
-
-- Inserir dentro do `if pode_validar_pergunta_no_fio`, imediatamente após os dois ramos, antes da linha 124. Acrescentar ao `aviso` existente (app/chamados/services/resolver_caso.py:112–124).
-- Excluir eventual aceite de folga pela guarda existente: esse ramo retorna antes do plantio coletivo (app/chamados/services/validacao.py:515–517,817–819).
-- A gaveta já renderiza `aberto.aviso` antes dos botões (app/templates/chamados/partials/_resolver_pessoa.html:138).
-- Regularizar disputa já informa quantidade e dias, usando o mesmo inventário de prontas (app/chamados/services/resolver_caso.py:383–390; app/templates/chamados/partials/_resolver_pessoa.html:201).
-- Aplicar hora da conversa também chega à validação coletiva, mas mostra apenas a proposta (app/chamados/services/declaracao_texto.py:770; app/templates/chamados/partials/_resolver_pessoa.html:202).
-- Confirmar todas as respostas apresentadas já traz aviso genérico sobre gravações adicionais (app/templates/chamados/partials/_resolver_pessoa.html:163–164).
-
-**4. LEITORES E TESTES** [nao verificado]
-
-- `_da_pergunta` tem um chamador, `do_caso`, na abertura da gaveta (app/chamados/services/resolver_caso.py:426; app/chamados/views_resolver.py:544).
-- A lista lavrada persiste `frase_calculada` e referências, sem o `aviso` da gaveta (app/chamados/services/lista_resolver_lavrada.py:158–181).
-- `test_selo_performance` não mede essa gaveta. Uma consulta adicional constante afeta a leitura da pergunta escolhida. Conferir igualdade 1×9 casos e teto de 75 consultas (app/chamados/tests/test_resolver.py:629–652; app/chamados/tests/test_resolver_decide.py:458–478). Contagem executada [nao verificado].
-- Textos atuais protegidos: aviso sem resposta, rótulo Confirmar e confirmação implausível (app/chamados/tests/test_resolver_decide.py:554,581,602–604). Frases compartilhadas de horário (app/chamados/tests/test_ui_resposta_diz_o_que_e.py:130–186).
-- A quantidade da regularização já tem teste próprio (app/chamados/tests/test_resolver_mais_fio.py:119–134).
-
-**5. ENTRADA-DE-OBRA**
-
-- A escrita já existe. Falta o aviso, que cabe na saída existente e reutiliza o seletor canônico. Nenhum juiz novo necessário (CLAUDE.md:260–275; app/chamados/services/materializacao.py:2450–2458).
-- Cabe no teto de 20 linhas de produto, 40 de teste e uma volta, por estimativa. Implementação [nao verificado]. [nao verificado]
-
-**6. CASOS DE TESTE PROPOSTOS** (app/chamados/services/materializacao.py:2450–2458; app/chamados/services/resolver_caso.py:112–124)
-
-- Nenhuma outra: aviso atual.
-- Uma: “Confirmar também pode tentar gravar 1 resposta já validada desta disputa: 21/12.”
-- Duas em dias diferentes: “Confirmar também pode tentar gravar 2 respostas já validadas desta disputa: 21/12 e 23/12.”
-- Duas no mesmo dia: mesma frase, terminando em “21/12.”
-- Uma sem dia: frase singular, terminando em “sem dia identificado.”
-- Outra disputa da mesma pessoa: aviso atual.
-- Outra já materializada: aviso atual.
-- Repetir com Confirmar assim mesmo e verificar ausência do acréscimo quando não há formulário de validação.
-
-**7. PERGUNTAS DE LEI: 0.** O aviso descreve as candidatas presentes na leitura, conforme o seletor existente (app/chamados/services/materializacao.py:2450–2458). Nenhuma alteração de escrita requerida.
-
-_8938 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8939 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
