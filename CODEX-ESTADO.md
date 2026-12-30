@@ -1,7 +1,209 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 04:14** · publicado em **30/12/2026 04:14** (UTC-3)
+> Ultima resposta processada: **30/12/2026 04:19** · publicado em **30/12/2026 04:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 04:19 · sessao 941fa0b46495 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: RED-CERTO na sessão | onde: app/chamados/tests/test_central_rapida.py:156
+
+B1 a B8 implementados na cópia. Órfãos retirados e `atribuido_a` incluído na consulta da lista detalhada (`app/chamados/services/painel.py:102`).
+
+**Teto conferido** por `git diff --numstat e5ee05243`:
+
+| Grupo | Entradas | Saídas | Teto | Saldo |
+|---|---:|---:|---:|---:|
+| Produto | 348 | 441 | 350 | 2 |
+| Testes | 450 | 34 | 450 | 0 | [nao verificado]
+
+`git diff --check` sem ocorrências. HEAD continua em `f10e3098a1e0ceaabe2c725cc0a55a3a7bad9ebc`.
+
+### Defeitos a plantar
+
+| Decisão | Arquivo e troca literal do mutante | Teste que deve cair | [nao verificado]
+|---|---|---|
+| B1 | `app/chamados/services/painel.py:240` — trocar `if v not in FORA_DA_LISTA_PADRAO` por `if v and v not in FORA_DA_LISTA_PADRAO`. | `test_central_rapida.py:156` |
+| B2 | `app/chamados/services/nota.py:94` — trocar `origem_mensagem_dp=origem_mensagem_dp` por `origem_mensagem_dp=origem_mensagem_dp if autor_tipo == 'dp_rh' else None`. | `test_central_rapida.py:176` e `test_origem_mensagem_dp.py:71` |
+| B3 | `app/templates/chamados/painel_gestao.html:368` — recolocar `&& JSON.parse(evt.detail.xhr.getResponseHeader('HX-Trigger') \|\| '{}').showToast?.tipo !== 'erro'` na condição. | `test_smoke_central_limpa.py:135` |
+| B4 | `app/core/management/commands/lavrar_badge_navbar.py:94` — trocar `'lavrado_em': lido_em` por `'lavrado_em': timezone.now()`. | `test_central_rapida.py:120` |
+| B5 | `app/chamados/views_arquivar.py:202` — restaurar a condição anterior `bool(ch.silenciado_ate and ch.silenciado_ate > agora or ch.via_encerramento == VIA_COMPETENCIA_TRANCADA)` e retirar o bloco `elif not ch.silenciado_ate:` da linha 91. | `test_smoke_central_limpa.py:37` e `:154` |
+| B6 | `app/templates/chamados/partials/_lista_chamados.html:44` — retirar `; filtrarPorColab({{ c.colaborador.pk }},'{{ c.colaborador.nome\|escapejs }}')`. | `test_smoke_central_limpa.py:109` |
+| B7 | `app/templates/chamados/partials/_busca_arquivados.html:88` — trocar `if (typeof atualizarListaCentral === 'function') atualizarListaCentral();` por `atualizarListaCentral();`. | `test_smoke_central_limpa.py:37` |
+| B8 | `app/chamados/services/painel.py:118` — retirar `f_q = (f_q or '').strip()`. | `test_central_rapida.py:80` e `:156` |
+
+### Ressalvas
+
+- B2 declara `pessoa` nas duas portas de resposta, conforme o limite autorizado (`app/api/views.py:994` e `app/chamados/views.py:1268`). A resposta livre legada conserva a origem vazia (`app/chamados/services/acoes_chamado.py:355`).
+- B7 inclui a ativação do script pelo primeiro gesto da gaveta, pois o carregador existente insere o parcial por `innerHTML` (`app/templates/core/_drawer_generico.html:34`, `app/templates/chamados/partials/_busca_arquivados.html:4`).
+- Execução dos testes, motivo efetivo dos REDs, mutantes, tempos e fotos da prova B9: **[nao verificado]**. Cabe à sessão e ao verificador certificar. [nao verificado]
+
+LEI-AKITA: origem=app/chamados/services/painel.py:233, testemunha=partição por verbo e followup gravado, RED=app/chamados/tests/test_central_rapida.py:156, quem-mais-le=app/chamados/views_cobrar.py:174 e app/core/management/commands/lavrar_badge_navbar.py:40, juizes novos=0, padrao=Single Source of Truth.
+
+PERGUNTAS DE LEI: 0
+
+## 30/12 04:17 · sessao 779d7f3589d9 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
+
+RESUMO: achado | proximo: medir o GET real do modal e alimentar os juizes em lote | onde: app/chamados/services/fio.py:576
+
+A Central abre `modal_fio_colaborador`, que julga os chamados individualmente. A casa já dispõe de alimentação em lote para parte substancial desses julgamentos, inclusive o C6, a falta, o vínculo e os turnos. O caminho recomendado é aproveitar essa alimentação e eliminar as leituras redundantes. `app/chamados/views.py:995-1017`, `app/chamados/juizes.py:2870-2894`.
+
+Há uma diferença importante entre a medida de setembro e esta cópia. O selo atual do modal tem teto de 1.238 consultas, reduzido de 2.837 pela DIA-DA-BATIDA-JUIZ-UNICO. As 588 consultas do fio de 27 chamados precisam ser medidas novamente antes da construção. `app/chamados/tests/test_selo_teto_modal.py:183-187`, `x_1_linha.md:1`.
+
+## 1. O caminho
+
+**Porta real da Central.** O clique executa `abrirFio`, que busca `/modal/<colaborador_id>/`, recebe HTML e o insere no painel. A página completa `fio_colaborador.html` tem outra rota. `app/templates/chamados/painel_gestao.html:535-591`, `app/chamados/urls.py:24`, `app/chamados/urls.py:50`.
+
+### Ordem da abertura
+
+| Ordem | Função | Frequência e consultas explícitas |
+|---|---|---|
+| 1 | `_is_gestor`, `get_object_or_404` | Uma vez. Até 1 consulta de grupos e 1 de Colaborador. `app/chamados/views.py:48-51`, `:998-1002` |
+| 2 | `nota.marcar_lidas` | Uma vez. 1 UPDATE de FollowupChamado. `app/chamados/views.py:1006`, `app/chamados/services/nota.py:132-139` |
+| 3 | `montar_chamados_fio` | Uma vez. Chamados, followups e autores em três leituras quando presentes. `app/chamados/services/fio.py:576-602` |
+| 4 | `carga_dos_cartoes_do_fio` | Uma vez. Disputas, perguntas, decisões e eleição por destino. Até 4 consultas explícitas da carga principal. `app/chamados/services/fio.py:137-194`, `:303-315`, `:336-448` |
+| 5 | `marcos_do_lote` | Uma vez. 2 Batida, 1 CelulaDia, 2 PerguntaDisputa. `app/chamados/veredito_lavrado.py:151-214` |
+| 6 | Carga das disputas externas eleitas | Até 2 consultas para todo o fio. `app/chamados/services/fio.py:615-623` |
+| 7 | Montagem dos cartões | Uma volta por chamado, com os julgamentos abaixo. `app/chamados/services/fio.py:624-719` |
+| 8 | `anotar_para_o_admin` | Uma vez. Julga as candidatas e lê PerguntaNoAparelho em 1 SELECT, se necessário. `app/chamados/services/pergunta_no_aparelho.py:59-76` |
+| 9 | `insumos_em_regularizacao` e projeção O318 | Uma leitura de grade por dia distinto candidato, perguntas e decisões em até 2 consultas para os fatos. `app/chamados/services/declaracao_texto.py:595-631`, `app/chamados/services/fio.py:731-760` |
+| 10 | `creditos_perguntas`, filhos vivos, `desenlace` | Crédito em lote, leitura dos filhos e julgamento de órfão por chamado vivo. `app/chamados/services/raiox.py:72-188`, `app/chamados/services/fio.py:762-785` |
+| 11 | Partição das perguntas vivas | Uma passagem final sobre os chamados. Sem consulta própria. `app/chamados/services/fio.py:792-795` |
+| 12 | Contadores e contexto | Órfão novamente por chamado, três contagens SQL, mapa de cores, proposta, ficha e permissões. `app/chamados/views.py:1015-1077` |
+| 13 | `resposta_render` | Renderização do molde, incluindo os julgamentos chamados pelos filtros do template. `app/core/respostas.py:195-208` |
+
+### O trabalho que multiplica
+
+Os números abaixo são contagens estáticas dos ramos explícitos. O total efetivo por função depende dos dados e das relações já carregadas.
+
+| Função | Repetição | Trabalho por volta |
+|---|---|---|
+| `por_que_nao_fecha` | Por disputa distinta | 1 SELECT de Batida bruta para disputa datada. Até 2 consultas adicionais de perguntas e decisões para disputa fechada. Depois julga as perguntas e o fechamento. `app/chamados/services/explicador.py:151-183`, `app/chamados/services/fio.py:690-704` |
+| `pergunta_viva` | Por pergunta | Tranca, célula, resposta, falta e testemunha, conforme o estado. Há memo por instância. O comentário histórico registra 8 consultas no ramo da falta. `app/chamados/juizes.py:963-1006`, `:1622-1720` |
+| `classificar_falta` | Por pergunta ou dia julgado | Até 1 célula inicial, 1 ausência, leitura de célula/vínculo vigente e até duas chamadas de turno. Estimativa avulsa de 6–11 consultas [nao verificado]. `app/escala/servico_jornada.py:249-273`, `:280-406` |
+| `turnos_do_colab` | Por janela pedida | 1 Batida quando o histórico está vazio. Com batidas, acrescenta 1 CelulaDia e 1–2 EscalaColaborador. `app/ponto/turnos.py:3168-3228` |
+| `motivo_fora_da_fabrica` | Por chamado | Pode ler célula, dia do fato, existência de pergunta e consultar turnos em torno do dia. O modal pode pagar duas vezes o mesmo julgamento. `app/chamados/services/disputa_emissao.py:786-814`, `:845-894` |
+| `propostas_do_chamado` | Por chamado de furo com data | 1 Followup redundante. Havendo hora, lê grade e, por fato casado distinto, perguntas e decisões em 2 consultas. `app/chamados/services/declaracao_texto.py:634-684` |
+| `estado_aplicacao_pergunta` | Por pergunta | Para hora respondida e ainda sem carimbo, consulta tranca, slot, batida existente e vizinhança. Só a vizinhança custa 2 consultas. A busca de batida existente custa 1–2. `app/chamados/services/materializacao.py:983-1088`, `:96-128`, `:1096-1107` |
+| `classificar_resposta_validacao` | Por pergunta durante o render | Quando falta marco no contexto, lê EscalaColaborador e TipoEscala. O filtro já compartilha classificação e frase. `app/chamados/juizes.py:2117-2215`, `:2271-2290`, `app/chamados/templatetags/chamados_tags.py:171-225` |
+| `data_do_fato_de` | Três acessos por pergunta | Memo por instância. Destino carregado custa zero; fallback ao container pode consultar ChamadoColaborador e sua célula. `app/chamados/services/fio.py:40-96` |
+| `perguntas_corrigiveis` | Por disputa com reabertura exibida | Até 2 consultas de perguntas/decisões, 1 COUNT e o julgamento das candidatas. A tag já memoriza por disputa. `app/chamados/juizes.py:1989-1996`, `app/chamados/templatetags/chamados_tags.py:253-271` |
+
+A conta total por volta, incluindo relações lazily carregadas, precisa da sonda [nao verificado].
+
+## 2. O que já lê em lote
+
+| Insumo | Alimentação existente | Quem usa e relação com o juiz |
+|---|---|---|
+| Células | `celulas_do_periodo`, 1 consulta | Propositor e cargas de jornada. `grade_da_celula` aceita células prontas e executa o mesmo corpo. `app/escala/alimentacao.py:54-83`, `app/escala/services/leitor_celula.py:494-607` |
+| Vínculos | `escalas_do_periodo_por_colab`, até 2 consultas; `vinculo_do_dia`, zero | A função singular delega à plural. A seleção do vínculo pertence ao mesmo juiz. `app/escala/alimentacao.py:111-169`, `:248-307` |
+| Batidas apuráveis e turnos | `CargaDaJanela` | Alimenta o mesmo carregador usado por `turnos_do_colab`. `app/ponto/turnos.py:1864-1884`, `:3154-3247`, `:3309-3427` |
+| Vitalidade e testemunhas | `carga_da_vida`, `perguntas_vivas_em_lote` | Resolver, Gestão de Campo, tarefa do dia e calendário. Executa o próprio C6 com alimentação e relógio explícito. `app/chamados/services/carga_pergunta_viva.py:67-196`, `app/chamados/juizes.py:2722-2738`, `:2870-2894` |
+| Dia do fato | `dias_do_fato` | Resolver, painel, propositor e demais leitores. Implementa em lote os degraus do dia do chamado; é necessário manter sua paridade com o unitário. `app/chamados/juizes.py:92-145`, `:197-267` |
+| Mensagens | `prefetch_related('followups__autor_user')` | O fio já carrega. O painel percorre os followups carregados. A proposta de texto faz nova consulta. `app/chamados/services/fio.py:597`, `app/chamados/services/painel.py:362-380`, `app/chamados/services/declaracao_texto.py:651` |
+| Perguntas e decisões | `carga_dos_cartoes_do_fio`, `disputas_do_chamado_em_lote` | Fio, janela do colaborador e portas de correção. Eleição unitária delega à função em lote. `app/chamados/services/fio.py:121-194`, `:303-448` |
+| Catálogo | `MOTIVOS` e catálogo de ausências | O primeiro é consultado diretamente pelos leitores. O segundo já possui cache e invalidação no cadastro. `app/chamados/utils.py:40-53`, `app/ponto/catalogo/ausencias.py:263-286` |
+
+**O que falta.** A conversa precisa fornecer esses insumos ao explicador, ao julgamento de órfão e aos leitores por pergunta, reaproveitando as mesmas instâncias e o mesmo instante da consulta. `app/chamados/services/fio.py:624-719`, `:762-785`.
+
+Uma ressalva relevante. O explicador usa batidas **brutas** para determinados textos de diagnóstico. A testemunha do espelho usa o universo apurável. É necessário alimentar cada leitura com seu universo atual para preservar as frases. `app/chamados/services/explicador.py:47-80`, `:171-176`, `app/chamados/services/materializacao.py:1096-1107`.
+
+## 3. Quem mais lê
+
+Censo dos chamadores de produção encontrados pelos nomes e aliases das quatro funções do MODAL-LOTE.
+
+- **Explicador.** O consumidor direto de `por_que_nao_fecha` é o montador do fio. O próprio explicador também chama a testemunha de aplicação e o diagnóstico de desvio. `app/chamados/services/fio.py:701`, `app/chamados/services/explicador.py:129`, `:201`.
+- **Colaborador.** Chamados no aplicativo/PWA, janela de chamados e formulários de Avisos. `app/chamados/views.py:671`, `:701`, `app/chamados/services/janela_colab.py:98`, `app/chamados/services/fio.py:547-573`.
+- **API.** Leitores de vitalidade, disponibilidade e projeções. `app/api/views.py:334`, `:1083`, `:2499`, `:2611`, `app/api/views_core.py:315`, `app/api/views_mensageria.py:559`, `app/api/foto_recebida.py:126`.
+- **Resolver e Gestão de Campo.** Usam carga de vitalidade, dia do fato e disponibilidade das portas do fio. `app/chamados/services/resolver_caso.py:105`, `:386-390`, `app/chamados/services/resolver.py:98`, `app/core/views_gestao_campo.py:173-186`.
+- **Copiloto.** O diagnóstico chega ao dia do colaborador, consumido pela mensageria. `app/chamados/services/pergunta_no_app.py:196`, `app/ponto/services/dia_do_colab.py:105-113`, `app/api/views_mensageria.py:1949`, `:1992-1993`.
+- **Fábrica e cron de chamados.** O julgamento de órfão participa da criação das perguntas. `app/chamados/services/acoes_disputa.py:245-250`, `app/chamados/services/disputa_emissao.py:1192`, `:1219`, `app/ponto/management/commands/processar_alertas_turno.py:376-382`, `processar_alertas_avancados.py:183-189`, `detectar_ausencias.py:809-815`.
+- **Classificação de falta.** C6, materialização, emissão, jornada, marcos e reconciliação. `app/chamados/juizes.py:816-820`, `:1696-1700`, `app/chamados/services/disputa_emissao.py:897-904`, `:1366`, `:1399`, `app/escala/servico_jornada.py:566`, `app/ponto/marcos.py:217-218`, `app/ponto/management/commands/reconciliar_grade.py:241-242`.
+- **Materialização e validação.** A testemunha da tela compartilha os juízes com a porta de escrita. `app/chamados/services/materializacao.py:373`, `:853`, `:983-1088`, `app/chamados/services/validacao.py:826`, `app/colaboradores/services/calendario.py:164`.
+- **Folha, espelho e rescisão.** `app/folha/previa.py:150-154`, `app/folha/services/rescisao_txt.py:129`, `app/relatorios/pdf_espelho.py:252`, `app/ponto/services/espelho.py:632`.
+- **Turnos, escala e outros leitores operacionais.** `app/ponto/views.py:1630`, `:3430`, `app/ponto/nucleo.py:48`, `app/ponto/turno_leitura.py:89-95`, `app/escala/utils.py:1141`, `:1608-1611`, `app/escala/regua_defesa.py:356`, `app/escala/services/impacto_troca.py:18`, `app/colaboradores/services/feriado_do_posto.py:474`.
+
+A alteração deve circunscrever a alimentação ao fio e conservar as chamadas avulsas, inclusive as portas que recalculam imediatamente antes da escrita. `app/chamados/juizes.py:963-1006`, `app/chamados/services/declaracao_texto.py:694-707`.
+
+## 4. O que não precisa abrir junto
+
+| Trabalho | Onde aparece | Decisão sugerida |
+|---|---|---|
+| Projeção O318, marco único e regularização | Cartão do colaborador. `app/templates/chamados/partials/_card_atendimento.html:113-197` | Retirar esse trabalho do modal administrativo. |
+| Preparação do formulário da pergunta | Formulário do colaborador. `app/templates/chamados/partials/_formulario_pergunta.html:17-102` | Executar apenas para seus consumidores. |
+| Disponibilidade de correção e reaberturas do colaborador | `app/templates/chamados/partials/_card_atendimento.html:98-106` | Preservar no aplicativo. |
+| Explicação detalhada | Dentro da gaveta recolhida. `app/templates/chamados/partials/modal_fio.html:479-496` | Pode adiar a apresentação. O desenlace visível já depende da explicação. `app/chamados/services/fio.py:777-785` |
+| Mensagens e descrição | Gaveta recolhida. `app/templates/chamados/partials/modal_fio.html:500-525` | Candidatas a renderização sob demanda. As propostas de texto ainda precisam das mensagens. |
+| Geofence, folga, termômetro e relatório | Gaveta recolhida. `app/templates/chamados/partials/modal_fio.html:529-660` | Candidatos a renderização sob demanda, caso a medida justifique. |
+
+Outro corte pequeno e concreto: o montador chama `marcos_do_lote`, que custa cinco consultas. Seu consumidor, `pergunta_sem_acao_possivel`, atualmente recebe `marcos`, mas seu corpo lê o veredito lavrado ou chama o juiz. Conferir a retirada dessa carga no fio com o selo de clique morto. `app/chamados/services/fio.py:608-610`, `:660-664`, `app/chamados/services/raiox.py:191-230`.
+
+Os três contadores, a proposta de escala, a quantidade de órfãos, as respostas anteriores e as testemunhas de aplicação têm leitores visíveis, respectivamente em `app/templates/chamados/partials/modal_fio.html:15-20`, `:41-65`, `:665-678`, `:210-220`, `:239-329`.
+
+## 5. Escrita ao abrir
+
+A sequência atual é:
+
+1. Conferir o gestor e buscar o colaborador. `app/chamados/views.py:998-1002`.
+2. Marcar todas as mensagens dele destinadas ao DP com `lido_dp_em` ainda vazio. Um UPDATE, preenchido com o instante atual. `app/chamados/views.py:1006`, `app/chamados/services/nota.py:132-139`.
+3. Montar o fio e renderizar. O GET entrega sucesso sem mensagem de recusa. `app/chamados/views.py:1008-1082`, `app/core/respostas.py:195-208`.
+
+A abertura repetida preserva o instante do primeiro lido. A página completa possui comportamento diferente, sem essa chamada. `app/chamados/services/nota.py:132-139`, `app/chamados/views.py:773-829`.
+
+A trilha de acesso passa pelo middleware. O aviso de ata ausente também pode produzir registro de logging. `app/core/middleware.py:85-190`, `app/chamados/services/declaracao_texto.py:67-79`.
+
+O UPDATE de lido não atualiza diretamente o `PlacarNavbar`. O cliente atual limpa visualmente os indicadores antes do fetch. A fatia (3) tem o contrato separado de atualização imediata da linha e da pílula. `app/chamados/services/nota.py:132-139`, `app/core/models.py:494-539`, `app/templates/chamados/painel_gestao.html:559-570`, `x_2_aval.txt`, item 3g.
+
+## 6. De onde vem o tempo fora das consultas
+
+- **HTML.** O molde percorre chamados, perguntas, histórico de respostas, mensagens e formulários. Há um retrato histórico de 1.725.888 bytes e 26.058 nós numa abertura. `app/templates/chamados/partials/modal_fio.html:69`, `:161`, `:210`, `:509`, `app/chamados/tests/test_selo_modal_pior_caso.py:1-18`.
+- **Python.** Existem várias passagens pelos chamados e perguntas, construção de mapas, classificação e desserialização dos campos JSON dos modelos. `app/chamados/services/fio.py:336-448`, `:624-795`, `app/chamados/services/raiox.py:144-164`.
+- **Grade.** Reduzir SQL pode aumentar a quantidade de células materializadas em Python. O código registra uma tentativa anterior de reduzir consultas que aumentou o tempo em 20%. `app/chamados/juizes.py:717-752`.
+- **Navegador.** O HTML recebido passa por `innerHTML`, localização das âncoras, posicionamento e ativação do HTMX. `app/templates/chamados/painel_gestao.html:572-591`.
+- **Mapa.** No modal, o Google Maps é carregado no primeiro clique. Na página completa há Leaflet externo e histórico GPS. `app/static/js/geo-colab-map.js:17-28`, `:94-109`, `app/templates/chamados/fio_colaborador.html:125-132`, `:303-304`.
+- **Processadores de contexto.** Em cache frio, o processador da IA pode consultar status por HTTP, com timeout de 60 segundos. O processador de pautas também pode trabalhar sem que o modal use seus dados. Participação nos 6,75 segundos [nao verificado]. `app/core/context_processors_ia.py:22-32`, `app/core/views_ia.py:23-61`, `app/pautas/context_processors.py:16-34`.
+
+## 7. O contrato
+
+**Recomendação única:** alimentação em lote por fio, com vida limitada à requisição, preservando os mesmos juízes e o HTML entregue. `app/chamados/juizes.py:963-1006`, `app/chamados/services/carga_pergunta_viva.py:67-196`.
+
+Ordem proposta, pela economia esperada na medida histórica de 27 chamados:
+
+| Corte | Produto | Economia estimada | Teto produto/teste | [nao verificado]
+|---|---|---|---|
+| 1. Alimentar julgamentos | `fio.py:336-448`, `:624-785`; `explicador.py:96-201`; `disputa_emissao.py:845-894` | 150–280 consultas de célula, vínculo, batida e testemunhas [nao verificado] | 150/170 linhas |
+| 2. Reusar mensagens e fatos carregados | `declaracao_texto.py:595-684`, `fio.py:597` | Até 26 consultas redundantes de Followup num fio de 27 candidatos, além das releituras dos fatos [nao verificado] | 45/55 linhas |
+| 3. Eliminar trabalho administrativo sem leitor e órfão duplicado | `fio.py:608-610`, `:709-760`, `:762-785`, `views.py:1017` | 5 consultas fixas de marcos, mais as voltas evitadas de O318 e órfão [nao verificado] | 35/45 linhas |
+| 4. Render e contexto | `chamados_tags.py:171-225`, `:253-271`, `context_processors_ia.py:22-32`, `pautas/context_processors.py:16-34` | Economia SQL variável; possível economia de rede e CPU [nao verificado] | 20/30 linhas |
+
+Essas economias se sobrepõem. Os 148 CelulaDia, 91 EscalaColaborador e 64 Batida somam 303 consultas históricas. Parte delas já pode ter desaparecido na cópia atual. `x_1_linha.md:1`, `app/chamados/tests/test_selo_teto_modal.py:183-187`.
+
+**Selos de cada corte:**
+
+- Corte 1. `test_e3_c8b_sem_banco.py:295-313`, `test_e3_c8c_orm.py:35-95`, `test_selo_identidade_fio_explicacao.py:62-108`.
+- Corte 2. `test_porta_nota_do_fio.py:235-241`, `test_paridade_fio_modal_f8.py:62-84`.
+- Corte 3. `test_clique_morto.py:64-105`, `test_e4c_f5_82_render_le_o_juiz.py:197-219`.
+- Corte 4. `test_selo_modal_pior_caso.py:57-99`, `test_selo_teto_modal.py:81-164`.
+
+Todos os testes acima ficam em `app/chamados/tests/`. [nao verificado]
+
+**Ponto de parada.** Medir após cada corte e encerrar no primeiro que entregue o modal em até 1 segundo nos dois grupos da sonda, com equivalência dos textos, ações e efeitos de leitura. A possibilidade de alcançar esse tempo apenas com os cortes 1 e 2 é [nao verificado].
+
+A proposta de escala continua recalculada pela sua porta. O veredito lavrado existente continua sob o escritor `lavrar_perguntas_stale`. Nenhum novo resultado persistido é necessário no desenho. `app/chamados/services/proposta_no_fio.py:86-119`, `app/chamados/services/raiox.py:133-142`.
+
+## 8. A medida
+
+A casa já possui sonda por função em `app/chamados/tests/test_profile_e53.py:60-159` e `app/chamados/tests/test_selo_teto_modal.py:99-153`.
+
+Passos propostos na cópia de testes: [nao verificado]
+
+1. Selecionar 20 pessoas pelo peso do fio, considerando chamados totais, vivos, perguntas e mensagens, e 20 próximas da mediana desses volumes [nao verificado].
+2. Chamar o GET real de `chamados:modal_fio`, autenticado como DP. `app/chamados/urls.py:50`.
+3. Medir tempo, `len(captured_queries)`, tamanho de `response.content` e contagem de chamadas/consultas dos quatro juízes, da montagem, da proposta e do render. Usar o modelo da sonda existente.
+4. Instrumentar tempos inclusivos e exclusivos, evitando somar duas vezes consultas de funções aninhadas [nao verificado].
+5. Executar em transação desfeita para que o lido não persista. Uma segunda passagem com `nota.marcar_lidas` substituída por operação vazia permite medir exclusivamente a leitura. `app/chamados/services/nota.py:132-139`.
+6. Comparar antes/depois com o mesmo relógio, dados e usuá
+
+[truncado em 20000 de 24273 caracteres]
 
 ## 30/12 04:14 · sessao 4f3b7cfea1cd · - · - · origem=Ronald (tmux)
 
@@ -1166,158 +1368,4 @@ A linha usa botão nativo para teclado, foco visível e grade responsiva. A aber
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 01:50 · sessao 72c2594c04b7 · GESTAO-DE-CAMPO-PAGINA-UNICA-F3 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED, mutantes e suíte | onde: app/templates/core/partials/_supervisores_script.html:351
-
-Construção entregue no diff da cópia, com os três quadros, seleção, fila de cliques, atualização local, arraste e Habilitar. `app/templates/core/partials/_supervisores_script.html:32,351,402,503`
-
-## Numstat contra a base
-
-| Arquivo | Entram | Saem |
-|---|---:|---:|
-| `core/views_painel_campo.py:49` | 12 | 6 |
-| `core/views_supervisao_campo.py:40` | 1 | 1 |
-| `_supervisores_linha.html:2` | 9 | 9 |
-| `_supervisores_moldes_postos.html:1` | 5 | 5 |
-| `_supervisores_quadros.html:9` | 24 | 21 |
-| `_supervisores_script.html:32` | 189 | 85 |
-| **Produto** | **240/240** | **127** |
-| `test_painel_campo.py:169` | 5 | 5 |
-| `test_painel_campo_postos.py:79` | 5 | 4 |
-| `test_smoke_gaveta_do_posto.py:103` | 1 | 1 |
-| `test_smoke_painel_campo.py:108` | 1 | 1 |
-| `test_smoke_supervisao_campo.py:480` | 210 | 381 |
-| `test_supervisao_campo.py:146` | 8 | 8 |
-| **Testes** | **230/230** | **400** | [nao verificado]
-
-## RED-CERTO — defeitos a plantar
-
-Os testes abaixo são os candidatos à certificação pelo Code. Execução e morte dos mutantes [nao verificado]. [nao verificado]
-
-| Decisão | Trecho literal e troca | Teste que deve cair | [nao verificado]
-|---|---|---|
-| T-2 | `linhas.find(elegivel)` → `linhas[0]`. `_supervisores_script.html:33` | `test_smoke_supervisao_campo.py:507` |
-| T-3 | `carga.situacao\|default:carga.motivo` → `carga.motivo`. `_supervisores_linha.html:5` | `test_smoke_supervisao_campo.py:507,1688` |
-| T-4 | `preencher(raiz, estado, 'dele', dele, true)` → passar `[]` no lugar de `dele`. `_supervisores_script.html:62` | `test_smoke_supervisao_campo.py:662` |
-| T-5 | Retirar `linha['empresa']` da busca. `views_supervisao_campo.py:40` | `test_smoke_supervisao_campo.py:662` |
-| T-5 | Retirar a comparação de equipe zero da ordenação. `_supervisores_script.html:38` | `test_smoke_supervisao_campo.py:507` |
-| T-6 | `universo.filter` → `postos.filter` na contagem da barra de soltos. `_supervisores_script.html:57` | `test_smoke_supervisao_campo.py:507` |
-| T-7 | Retirar o filtro `!fila.some(...)` que elimina pedidos repetidos. `_supervisores_script.html:354` | `test_smoke_supervisao_campo.py:1660` |
-| T-7 | Retirar `esta !== leitura` da guarda de resposta atrasada. `_supervisores_script.html:266` | `test_smoke_supervisao_campo.py:1660` |
-| T-7 | Retirar a recusa por `recusados.has(...)`. `_supervisores_script.html:365` | `test_smoke_supervisao_campo.py:798` |
-| T-8 | Trocar `linhaDe(estado.destinatario)` por `null` no destino central. `_supervisores_script.html:506` | `test_smoke_supervisao_campo.py:1620` |
-| T-9 | `visto.length > 20` → `visto.length > 21`. `_supervisores_script.html:357` | `test_smoke_supervisao_campo.py:1660` |
-| T-10 | `pessoa.codigo \|\| leitura.codigo` → `leitura.codigo`. `_supervisores_script.html:409` | `test_smoke_supervisao_campo.py:687` |
-| T-10 | `continue` → `break` na recusa de revisão ou código. `_supervisores_script.html:414` | `test_smoke_supervisao_campo.py:662` |
-| T-11 | Trocar a contagem da pílula Sem acesso por `0`. `_supervisores_script.html:56` | `test_smoke_supervisao_campo.py:687` |
-| T-12 | `{% elif pode_editar %}` → `{% else %}` no botão do posto. `_supervisores_moldes_postos.html:3` | `test_smoke_supervisao_campo.py:687` |
-
-## Testes alterados [nao verificado]
-
-**Servidor e templates**
-
-| Arquivo:linha | Motivo |
-|---|---|
-| `test_supervisao_campo.py:146` | Apresentação do dono do posto. |
-| `test_supervisao_campo.py:189,201` | Precedência da situação apresentada. |
-| `test_supervisao_campo.py:240,256` | Três quadros, lado inicial e barra. |
-| `test_painel_campo_postos.py:79,104` | Retirada do turno da linha, preservando a equipe. |
-| `test_painel_campo_postos.py:169` | Empresa pesquisável. |
-| `test_painel_campo_postos.py:232` | Seta para a gaveta. |
-| `test_painel_campo.py:169,274,349,441` | Última atividade consultada na gaveta. |
-| `test_painel_campo.py:651` | Pílula Sem acesso. |
-| `test_smoke_gaveta_do_posto.py:231` | Abertura pela seta. |
-| `test_smoke_painel_campo.py:133` | Abertura pela seta. Este leitor adicional foi encontrado durante a conferência, fora da lista inicial de arquivos. |
-
-**Navegador — `app/core/tests/test_smoke_supervisao_campo.py`**
-
-| Linha | Motivo |
-|---|---|
-| 480 | Três colunas em 1920 e 1366, uma em 375, nas duas cascas. |
-| 507 | Seleção inicial, carga proporcional, busca, partição, situação e vazios no fim. |
-| 530,553 | Endereços antigos e filtro de praça. |
-| 607 | Botão de praça limitado ao recorte. |
-| 624 | Soltar pela gaveta, incluindo cancelamento. |
-| 651 | Arraste, botão de praça e Desfazer. |
-| 662 | Caso de origem e nova confirmação após revisão vencida. |
-| 687 | Conta bloqueada, busca por CPF e permissões separadas por dublê. |
-| 714 | Seleção por mouse e teclado reais. |
-| 798 | Recusa, cancelamento do pedido dependente e continuação do independente. |
-| 852 | Dia a dia pela seta. |
-| 1411 | Seleção, filtros, rolagem e foco atravessando a releitura. |
-| 1477 | Três listas na página e as listas da gaveta. |
-| 1492 | Transferência, retirada por arraste e Desfazer. |
-| 1513 | Retorno da gaveta do posto e preservação da escolha. |
-| 1594 | Foco na seta após troca do dono. |
-| 1620 | Vincular e arrastar limitados à busca. |
-| 1631 | Falha de gravação, recusa e falha de releitura. |
-| 1660 | Três cliques ordenados, duplicata, leitura atrasada e confirmação de 21 postos. |
-| 1688 | Afastado e desligado. |
-| 1705 | Abertura da gaveta e atribuição sem regressão por leitura atrasada. |
-
-## Passada 3
-
-Emagrecer a gaveta, retirar Dar postos, transformar Soltar em Passar e tratar a atualização do Dia a dia e a volta da gaveta do posto. `app/templates/core/partials/_supervisor_gaveta.html:14,22,30,37`
-
-**Verificação pendente:** execução dos smokes, RED, mutantes, suíte, consulta e latência real [nao verificado]. Conforme o rito solicitado, executei a conferência textual do diff, com `git diff --check` sem apontamentos. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 01:50 · sessao 6f4d844e58e6 · O280 · verificador · origem=Code
-
-RESUMO: mesma classe sim | desenho em 56 linhas de produto e 18 de teste | proximo: devolver ao Ronald para novo aval | onde: app/ponto/turnos.py:1320-1337
-
-**1. MESMA CLASSE? SIM.**
-
-- Primeira volta, B2: «O juiz posterior recebe o bloco inteiro». O pareamento permitia ultrapassar as 26 horas. `app/ponto/turnos.py:398-400`
-- Segunda volta, B5: «O juiz considera 02:00:30 como fim». A decisão passou a acontecer antes de conhecer a saída efetiva. `app/ponto/turnos.py:1334`
-- B4 tem a mesma raiz. O juiz recebe um turno provisoriamente aberto e sua resposta impede o próprio pareador de completá-lo. `app/ponto/turnos.py:1325-1337`
-- B3 e B6 são bloqueios documentais, de outra natureza. `x_1_aval.txt:17`, `app/docs/BACKLOG.md:2443`
-
-**2. ONDE NASCEM AS DÚVIDAS**
-
-Uma distinção necessária para interpretar x_3. O carimbo final `E` pode representar tanto uma entrada externa quanto um `Ei` interno. A sonda não preserva essa distinção. `app/ponto/turnos.py:902-904,1342`
-
-- **(a) 06:58–19:03.** Às 13:03, o papel `E` impede reconhecer a sequência S/E em **1322**. Às 13:56, com o turno anterior ainda aberto e sem prova de entrada nova, o juiz devolve `aberto` em **397**. A saída das 19:03 pode fechar fisicamente o turno, mas **1561** a elimina. `app/ponto/turnos.py:1324-1337,1538-1561`. A origem exata do papel das 13:03 está [nao verificado].
-- **(b) 09:53–22:07.** Às 12:51, `X` não satisfaz `ida` em **1322** e é absorvido em **1418-1423**. A volta das 13:52 encontra o turno aberto. Se seu papel original for `Ei`, falta a prova exigida em **1328**, sobrevindo `aberto` em **397** e `duvida` em **1559**. A confirmação do papel original está [nao verificado].
-- **(c) 06:58–19:00.** Aqui o S/E pode ser reconhecido corretamente em **1322**. Entretanto, se a entrada da manhã herdou `aberto`, **1331** descarta até a saída das 13:01 que acabou de receber. A dúvida passa à volta em **397**. O histórico anterior necessário para confirmar essa propagação está [nao verificado].
-- **(d) 04/12–07/12.** São 61h50 entre 04/12 19:01 e 07/12 08:51. O retorno antecipado em **396-397** pode produzir `aberto` antes mesmo de examinar o teto de 26h em **399**. Às 15:06, **1331** pode perpetuar essa dúvida, seguida da supressão da saída em **1561**. Se ambas as entradas forem externas e comprovadas, esse percurso não explica o resultado. A ata original está [nao verificado].
-
-**3. O QUE A LEI MANDA**
-
-L-085 fixa o dia de início, L-087 dá autoridade aos marcos e à ata, L-088 mantém furos reais em aberto, L-132 separa vínculos. O aval acrescenta as seis horas inclusivas e o teto de 26 horas. `app/docs/LEIS.md:119,121-122,155`, `x_1_aval.txt:5`
-
-Para os dias comuns descritos, confirmados os papéis e o vínculo:
-
-- **(a)** Fecha 365 + 307 = **672 min**. A divergência das 13:03 precisa ser resolvida pela autoridade da L-087. `app/docs/LEIS.md:119,121`
-- **(b)** Fecha 178 + 495 = **673 min**. Uma perna de pausa deduzida tem tratamento previsto pelo próprio juiz. `app/ponto/turnos.py:1836-1854`
-- **(c)** Fecha 363 + 302 = **665 min**. A dúvida anterior não invalida um par efetivamente resolvido. `app/docs/LEIS.md:119,122`
-- **(d)** A saída esquecida de 04/12 permanece pendente. O dia 07 deve ser julgado independentemente. Seus registros mostram E/E/S, portanto o fechamento integral depende de conhecer o papel das 15:06. O par de 57 minutos fecha se essa volta estiver comprovada. Eventual saída realmente faltante fica com o DP. `app/docs/LEIS.md:121-122`
-
-**4. DESENHO MENOR**
-
-- Em `parear_turnos`, conservar a autoridade dos papéis e as rotinas de fechamento existentes. `app/ponto/turnos.py:883-904,1548-1549`
-- Retirar de `aberto` provisório o poder de impedir o reconhecimento de uma pausa comprovada. `app/ponto/turnos.py:1336-1337`
-- Preservar os cortes obrigatórios de vínculo, entrada nova e envelope durante o consumo das marcas. `app/ponto/turnos.py:398-399`
-- Consolidar os pares efetivos, inclusive os recuperados, antes da decisão definitiva sobre a ligação entre blocos. Reutilizar `_pares_marcados` e `vao_da_jornada`. `app/ponto/turnos.py:791,393,1548-1561`
-- No juiz do vão, considerar os cortes comprovados mesmo quando falta a saída anterior. Preservar a dúvida quando houver sobreposição ou faltar prova da separação. `app/ponto/turnos.py:396-400`
-- Estimativa por função: `parear_turnos` 48 linhas, `vao_da_jornada` 8, `test_casos_da_lei` 18. Total **56/18**, contagem efetiva [nao verificado].
-- Casos em risco: origem, seis horas inclusivas, plantão, jornada partida, aberto sem prova, fechos recuperados e casos 31–36. `app/ponto/tests/test_o280_bateria_da_lei.py:6485-6528`
-
-**5. A MEDIDA DE ENCERRAMENTO**
-
-- B4 soma **679** blocos. `aberto sem ida perto` soma **1.068**. B5 soma **zero**. `x_3_medida.txt:6,18,31,74`
-- O alvo é **zero dúvidas inventadas** nas duas primeiras categorias e B5 permanecendo zero, inclusive nos casos sintéticos.
-- Dos 679 B4, 483 têm saída posterior e 196 não têm saída na janela da sonda. Entre os 1.068 sem ida próxima, 839 têm saída posterior. São candidatos à conferência. `x_3_medida.txt:6-44,74-86`
-- Devem sobrar furos reais, papéis disputados e atas efetivamente recusadas. O número exato de dúvidas legítimas restantes está [nao verificado]. Exigir zero na contagem bruta apagaria dúvidas protegidas pela L-088. `app/docs/LEIS.md:122`
-
-**6. FATIAS 3 E 4**
-
-Não podem avançar. O aval condiciona ambas à prova verde da fatia 2 e manda devolver ao Ronald após duas voltas esgotadas. O teto original é 220/160. `x_1_aval.txt:10,16` [nao verificado]
-
-A fatia 3 depende dos pares fechados, seus intervalos e extremos. A fatia 4 depende do dia atribuído para selecionar vínculo, convenção e feriado. A porta já entrega esses dias e pares. `app/ponto/calculador/dia_e_pares.py:12,37-60`, `x_1_aval.txt:6-7`
-
-PERGUNTAS DE LEI: 0
-
-_8649 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8651 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
