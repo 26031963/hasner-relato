@@ -30245,3 +30245,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:54 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_lida2/r.rc (10:52 rc=0): a transação saiu da leitura da abertura e o selo ganhou a via nova -> r_lida2 e r_arq5
 - 10:54 O próximo trem (c57) está montado sem conflito: fatia 3 com a leitura, GPS 1, GPS 2 e arquivo por mês, em refs/rescaldo/c57-1 a -4 sobre o c56v
 - 10:54 As cinco provas de recorte esperavam só a pista3, ocupada pela suíte, com a pista 2 vazia; relançadas nas duas às 10:54 (r_gps1, r_gps2, r_k3, r_b3, r_lida2). r_lida1 parou com 9 de 15 linhas, trocada por r_lida2 na árvore nova
+- 10:55 colhido CENTRAL-DE-ACAO-LISTA-F5 laco_c56v/r.rc (10:54 rc=0): mesma classe, e nenhum dos sete pontos é alcançável com os processos do saas_ui aquecidos; o trem segue sem mudar código, bloqueia 0 -> leituras finais dos elos 1 e 2
+- 10:55 DECIDIDO PELO LACO: seguir com o trem c56v e a prova de processo aquecido antes de cada merge (secao 7b, PRINCIPIO) | contestavel
+- 10:55 Trem de sete: leituras finais dos elos 1 e 2 largadas, bateria de selos e pouso armados desde 10:55; o pouso só abre com suíte, bateria, montagem e leituras verdes
+- 10:55 DESPACHO CONSTRUTOR-FORA-DA-VPS-1012-0352: conferência do corte PRODUCAO-SO-RECEBE-3012-0915 -> Codex, na vaga livre; depois a leitura dos selos da bateria
+- 10:56 PUXA CENTRAL-DE-ACAO-LISTA-F5 -> sombra: a segunda metade da prova do dinheiro do O280 (começou às 10:50, perto de uma hora) seguraria a bateria do trem; com a suíte e as leituras verdes ela cede a vez e recomeça depois do pouso (logs/O280/dinheiro_sombra/lanca_corte2.sh, resultado em toda2c)
