@@ -29593,3 +29593,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:31 colhido CENTRAL-LIMPA-E-LEVE-3012-0030 r.rc (00:30 rc=0): conferência verde, zero divergência, 12 observações; recibo gravado
 - 00:31 PUXADA ESCOPO-POR-BASE contas, passada 3 de 3 -> vaga 2 | CENTRAL-DE-ACAO-LISTA-F5 fatia 1 armada, entra na primeira vaga curta
 - 00:36 colhido FOLHA-GESTAO-ETAPA-4 r_v3/r.rc (00:33 rc=1): 483 de 484 e os 2 defeitos pegos; caiu um caso do navegador porque o teste lia o arquivo antes de o navegador gravar; espera acertada, ainda em 30 de 30 linhas; prova r_v4 largada
+- 00:40 colhido ESCOPO-POR-BASE r_b2/r.rc (00:39 rc=1): a tela das contas passou em tudo menos num teste que cria a conta sistema duas vezes; a trava contra toque duplo não tem teste. Os dois entram na passada 3, que está em construção
+- 00:41 colhido FOLHA-GESTAO-ETAPA-4 r_v4/r.rc (00:40 rc=0): a Folha passou inteira em 7464af2bd e os dois defeitos plantados foram pegos; vai para a releitura curta
+- 00:42 colhido CENTRAL-DE-ACAO-LISTA-F5 arquivo_mes/medida/r.rc (00:41 rc=0): a medida dos chamados vivos em mês trancado chegou e já foi anexada ao pedido do contrato, que saiu sozinho
