@@ -1,7 +1,150 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 10:31** · publicado em **30/12/2026 10:33** (UTC-3)
+> Ultima resposta processada: **30/12/2026 10:54** · publicado em **30/12/2026 10:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 10:54 · sessao 2d901f0de890 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 1 | proximo: seguir com a prova quente no pouso | onde: bin/import_tardio_contra_o_ar.py:15
+
+**1. Mesma classe? Sim.**
+
+- x_1: «o import do topo pede nome que a memória não tem» (x_1_laudo_c56u.md:7).
+- x_2: «`_ja_perguntou` antigo não aceita `perguntas=`» (x_2_leitura_c56v.md:7).
+- Ambos misturam código novo do disco com módulos antigos na memória.
+
+**2. Conferência dos sete pontos**
+
+As portas de gestão pertencem ao UI. O core recebe batida, autenticação e demais rotas do kernel (Caddyfile:8-10, app/config/urls_core.py:5-6, app/api/urls_core.py:8-18).
+
+1. **Desligamento:** sem quebra alcançável. As rotas carregadas conservam as views antigas (app/colaboradores/urls.py:52, app/folha/urls.py:19). As chamadas novas em app/colaboradores/views.py:1749 e app/folha/views_rescisao.py:215 ficam inacessíveis. O cron efetiva diretamente, sem o argumento novo (app/config/crons.py:507, app/colaboradores/management/commands/efetivar_desligamentos_agendados.py:45).
+2. **Órfãos:** sem quebra alcançável. A decisão passa por app/chamados/urls.py:37 → app/chamados/views_resolver.py:660 → app/chamados/services/fio.py:1001-1005. A gaveta passa por app/chamados/urls.py:35 → app/chamados/views_resolver.py:544 → app/chamados/services/resolver_caso.py:464,362. Ambos os chamadores permanecem antigos no UI quente (x_3_medida.txt:16-20).
+   - No core, a batida pode importar `fio` novo pelo contrato de saída, mas não chama a oferta de órfãos (app/api/views_core.py:760, app/chamados/models.py:3478, app/chamados/services/fio.py:1771).
+   - O cron da lista chama o enriquecimento dos casos, sem abrir a gaveta (app/config/crons.py:434, app/chamados/services/lista_resolver_lavrada.py:154, app/chamados/services/resolver_caso.py:493-552).
+3. **Conversa:** sem quebra alcançável. Somente a view nova chama `conversa_integral` (app/chamados/urls.py:36, app/chamados/views_resolver.py:608). No UI quente, a view permanece antiga. Core e cron não executam essa porta.
+4. **Avisos:** sem quebra alcançável. A validação e a cobrança novas passam por app/chamados/urls.py:33-34 → app/chamados/views_resolver.py:380,405 → app/chamados/signals.py:424 e app/chamados/views_cobrar.py:130. No UI quente, rotas, views e lista de portas pertencem à versão antiga. No core, as rotas são outras. O cron não possui aquela requisição POST (app/chamados/services/lista_resolver_lavrada.py:312-318).
+5. **Participante vigente:** sem quebra alcançável. O carregamento de app/folha/urls.py:2 já completou as importações de app/folha/views_gestao.py:26 e app/folha/services/rescisao_veredito.py:17. Na medida core/cron, ambos os serviços ainda vêm do disco (x_3_medida.txt:7,12).
+6. **Origem Resolver:** sem quebra alcançável. O UI já carregou ambos os módulos de app/chamados/urls.py:2-5. O import de app/chamados/views_disputa_admin.py:12 fica resolvido. Core e cron não servem essa tela.
+7. **Recusa de reabertura:** sem quebra alcançável. Modelos e `ready()` já completaram a carga (app/chamados/apps.py:8, app/chamados/signals.py:16, app/chamados/services/lista_resolver_lavrada.py:23). A chamada nova de app/chamados/services/resolver_caso.py:373 exigiria a gaveta nova.
+
+**3. Elo 6**
+
+As 18 marcações são de chamadas das telas de contas, incluindo repetições. As portas estão exclusivamente em app/core/urls.py:52-57. Os nomes e argumentos novos são usados em app/core/views_contas_setores.py:343-345,394,604,658-666,703. Não encontrei produtor no core nem em cron.
+
+**4. A prova quente serve? Sim, com alcance definido.**
+
+- São cinco workers configurados, sem reciclagem por contagem (app/gunicorn.conf.py:18,36-37).
+- O corte de 100 MB separou os estados medidos de 81 e 106 MB. Os cinco workers observados passaram (x_5_aquecimento.txt:17-20).
+- A memória é um indicador empírico. Não inspeciona diretamente os módulos carregados nem impede substituição de PID após a conferência (x_5_aquecimento.txt:1-3).
+- O teste aceita cinco ou mais processos. O deploy confere a saída dos PIDs antigos antes de declarar sucesso, com drenagem configurada em 30 segundos e verificação por até 90 segundos (bin/deploy.sh:331-351, app/gunicorn.conf.py:22).
+- A corrida entre conferência e merge dura menos de um segundo, conforme informado. Sua duração efetiva e eventual morte de worker nesse intervalo [nao verificado]. Um worker substituído nesse instante poderia ficar exposto até a recarga.
+
+**5. Decisão pela lei viva.** Seguir com o trem e a prova quente antes de cada merge. Nenhuma troca de código ou aumento do teto. As quebras restantes em memória não têm produtor demonstrado nas portas examinadas (CLAUDE.md:166-180).
+
+**6. Restante da conferência.** Mantidos os resultados de x_2 sobre corpos, ordem de carga e extratores corrigidos (x_2_leitura_c56v.md:23-26). Comparação independente com a árvore anterior, suíte, selo e execução em produção [nao verificado]. Os portões obrigatórios do pouso continuam exigidos (CLAUDE.md:175-178). [nao verificado]
+
+**Fila 1:** corrigir futuramente a premissa do instrumento de importação tardia (bin/import_tardio_contra_o_ar.py:15-18).
+
+## 30/12 10:52 · sessao 85303a10d515 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão certificar os REDs | onde: app/chamados/services/nota.py:131
+
+- **C-1:** removidos o decorador e o import de topo. Os dois carimbos idempotentes foram preservados. `app/chamados/services/nota.py:131`
+- **C-2:** acrescentado o rótulo exato da via arquivo, após a via trancada. `app/ponto/tests/test_o169_cluster_encerrado_sem_lastro.py:245`
+- Compensada uma linha de teste, preservando a asserção. `app/chamados/tests/test_arquivo_competencia.py:202`
+
+**Numstat**
+
+```text
+0  2  app/chamados/services/nota.py
+1  2  app/chamados/tests/test_arquivo_competencia.py
+1  0  app/ponto/tests/test_o169_cluster_encerrado_sem_lastro.py
+```
+
+**Consultas economizadas por chamada efetiva**, estimativa pelo código.
+
+| Chamador | Economia |
+|---|---:|
+| Detalhe — `chamados/views.py:265` | 2 |
+| Modal — `chamados/views.py:1035` | 2 |
+| Leitura individual — `chamados/views.py:1301` | 2 |
+| Leitura em lote — `chamados/views.py:1313` | 2 |
+| API — `api/views.py:1188` | 2 |
+| Resolver caso — `chamados/services/resolver_caso.py:335` | 2 |
+
+A transação externa do recibo continua protegendo a operação em `app/chamados/views_resolver.py:603`.
+
+**RED e mutantes**
+
+- Restaurar o import e o decorador deve reproduzir as 93 consultas contra o teto de 92. Esperado após a cura: 91. `app/core/tests/test_selo_performance.py:419` [nao verificado]
+- Apagar a nova entrada do selo deve reproduzir a divergência no conjunto de vias. `app/ponto/tests/test_o169_cluster_encerrado_sem_lastro.py:249` [nao verificado]
+
+Diff entregue. Suíte e mutantes pendentes de certificação pela sessão. [nao verificado]
+
+## 30/12 10:49 · sessao d4b72a4aeb01 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: ajustar selo O169 na sessão e rodar RED | onde: app/ponto/tests/test_o169_cluster_encerrado_sem_lastro.py:239
+
+Diff gravado na cópia.
+
+### Numstat desde `1696177f2baa79291e566be57b7ac0423b8b6d90`
+
+| Categoria | Entradas | Teto |
+|---|---:|---:|
+| Produto, incluindo a nova migration | 400 | 400 |
+| Testes | 500 | 500 | [nao verificado]
+
+O numstat literal registra 379 linhas de produto, acrescidas das 21 da migration nova.
+
+### Decisões
+
+- **B-1:** Rótulo administrativo registrado. `app/ponto/services/cluster_espurio.py:145`.
+- **B-2:** Migration renumerada, dependência e restauração do schema corrigidas. `app/chamados/migrations/0066_competencia_arquivada.py:5`, `app/chamados/tests/test_origem_mensagem_dp.py:32`.
+- **B-3:** Imports corrigidos por módulo. `app/chamados/views_arquivar.py:24`, `app/chamados/tests/test_arquivo_competencia.py:12`. Import adicional encontrado fora da lista autorizada em `app/chamados/services/raiox.py:8`.
+- **B-4:** Detectado conflito no selo existente. O dicionário literal de `test_RED_rotulo_fiel_por_via_exata` precisa incluir a nova via, mas seu arquivo está fora da lista autorizada. `app/ponto/tests/test_o169_cluster_encerrado_sem_lastro.py:239`.
+
+### Mutantes
+
+| Arquivo | Trecho literal → troca | Caso que deve cair |
+|---|---|---|
+| `app/ponto/services/cluster_espurio.py:145` | `VIA_COMPETENCIA_ARQUIVO: 'Arquivo do mes pelo admin: lei propria, dono ADMIN/DP, L-099.',` → remover a entrada | `test_RED_vigia_rotula_arquivo_do_mes` |
+| `app/chamados/views_arquivar.py:25` | `from chamados.catalogo.motor import VIVOS, ENCERRADOS, VIA_COMPETENCIA_TRANCADA` → acrescentar `, VIA_COMPETENCIA_ARQUIVO` | `test_RED_rotas_com_motor_anterior_em_memoria` |
+
+Sintaxe e `git diff --check` conferidos. RED, mutantes e suíte [nao verificado]. [nao verificado]
+
+## 30/12 10:46 · sessao 47c1c5bd068d · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: bloqueia 7 | fila 1 | proximo: corrigir compatibilidade entre memorias | onde: app/colaboradores/services/desligamento_tela.py:16
+
+**Bloqueios encontrados por leitura**
+
+1. Elo 1. `executar_desligamento` antigo não aceita `conferir_acesso`, enviado inclusive quando vale `None`. As duas telas podem devolver TypeError. `app/colaboradores/services/desligamento_tela.py:16`, `app/colaboradores/views.py:1749`, `app/folha/views_rescisao.py:215`.
+
+2. Elo 2. `_ja_perguntou` antigo não aceita `perguntas=`. Havendo perguntas anteriores, o POST de iniciar disputa quebra. Caminho em `app/chamados/views_resolver.py:659` → `app/chamados/services/fio.py:1001` → `app/chamados/services/disputa_vista.py:77`.
+
+3. Elo 2. O `ready()` carrega `resolver_caso` antes das rotas. A rota nova de conversa pode encontrar esse módulo velho sem `conversa_integral`. `app/chamados/apps.py:8`, `app/chamados/signals.py:16`, `app/chamados/services/lista_resolver_lavrada.py:23`, `app/chamados/views_resolver.py:608`.
+
+4. Elo 2. A lista antiga de portas ignora `resolver_validar` e `resolver_cobrar_massa`. A validação e a cobrança podem gravar sem os respectivos avisos. `app/chamados/services/lista_resolver_lavrada.py:301`, `app/chamados/signals.py:424`, `app/chamados/views_cobrar.py:130`.
+
+**Outras ordens de carga que quebram se a troca ocorrer durante o carregamento**
+
+5. Elo 1. `views_gestao` carrega `rescisao` antes de `views_rescisao`. Se a árvore trocar nesse intervalo, falta `participante_vigente_da_saida`. `app/folha/urls.py:2`, `app/folha/views_gestao.py:25`, `app/folha/services/rescisao_veredito.py:17`.
+
+6. Elo 2. `chamados.urls` carrega `views` antes de `views_disputa_admin`. A segunda pode pedir `origem_resolver` à primeira ainda velha. `app/chamados/urls.py:2`, `app/chamados/views_disputa_admin.py:12`.
+
+7. Elo 2. Se a troca ocorrer entre a carga dos modelos e o `ready()`, a gaveta nova pode chamar `recusa_reabertura_admin` sobre a classe velha. `app/chamados/models.py:2640`, `app/chamados/services/resolver_caso.py:373`, `app/chamados/views_resolver.py:544`.
+
+**Conferências**
+
+- Os doze corpos preservam a lógica do delta, com alteração dos imports. `app/chamados/services/disputa_vista.py:14-128`.
+- O corpo de desligamento também foi preservado. `app/colaboradores/services/desligamento_tela.py:9-26`.
+- O ciclo apontado não aparece na ordem normal de carga. Os juízes já foram importados antes de `disputa_emissao`. `app/chamados/models.py:5613-5623`.
+- Os extratores dos testes foram corrigidos. `app/folha/tests/test_os6_botao_do_dia_c5.py:113`, `app/folha/tests/test_os6_botao_do_dia_c2.py:183`, `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:348-357`.
+- A garantia de compatibilidade entre memórias é falsa pelos bloqueios acima. A sonda fornecida mede imports e atributos, conforme `x_5_tres.py:15-22`.
+
+**Fila 1.** Continua incorreta a premissa do instrumento sobre imports de topo. `bin/import_tardio_contra_o_ar.py:15-18`.
+
+Execução dos caminhos, suíte, selo, produção e ocorrência efetiva dessas misturas de memória [nao verificado]. [nao verificado]
 
 ## 30/12 10:31 · sessao d4a685b37384 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
 
@@ -1179,135 +1322,4 @@ Padrões realizados: **crons virando evento**, **juiz único**, **escritor únic
 
 Nenhum teste executado. Construção, execução em produção e verificação no navegador [nao verificado]. [nao verificado]
 
-## 30/12 09:45 · sessao 574ca4231d6a · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 7 | proximo: DOSSIE | onde: CLAUDE.md:255 [nao verificado]
-
-**Conferência do aval**
-
-- As três emendas são compatíveis com os cortes anteriores. app/docs/CORTES.md:703,2137,2634-2637.
-- A entrada abaixo de 10 pessoas foi expressamente autorizada pelo corte Ronald. CLAUDE.md:212,269.
-- O rito previsto atende à mão única. CLAUDE.md:163-179; app/docs/LEIS.md:135.
-
-**Observações**
-
-1. **Comando do estoque:** `--empresa` aceita ID inteiro. Sem `--apply`, nada é gravado. Os nomes dos colaboradores saem limitados a 24 caracteres. app/ponto/management/commands/reconciliar_geofence.py:15-39.
-   - `docker exec saas_core python manage.py tenant_command reconciliar_geofence --schema=juliani --empresa 2`
-   - Repetir para 3 e 4. Acrescentar `--apply` depois da conferência. app/config/crons.py:18-21,2054-2055.
-
-2. **Competência entregue:** a porta recusa quando o ato alcança escrita de pergunta protegida. Pode encerrar GPS sem pergunta protegida, pois a cerca não veta pelo dia da própria batida. app/chamados/reconciliador.py:562-606; app/chamados/services/fio.py:1825-1908.
-   - O teste existente vincula uma pergunta de competência entregue. app/chamados/tests/test_e4c_b2_cerca_retratar.py:510-524.
-   - DOSSIE deve fechar essa proteção nos itens (1) e (2), antes do apply, conforme a proibição expressa do aval [nao verificado].
-
-3. A porta de atualização em lote já proíbe escrever posto. A tela de posto usa `gravar` por colaborador. Incluir os demais escritores no censo. app/colaboradores/services/colaborador.py:183-188; app/colaboradores/views.py:843-850.
-
-4. A recusa já aceita `batida_id`, mas lê a evidência do contexto original. A contagem atual inclui todas as IDs. O item (5) corrige ambos. app/chamados/services/acoes_chamado.py:296-341.
-
-5. Se houver alteração em JS estático ou template base, vale o smoke nas duas cascas. .claude/skills/front-ui/SKILL.md:15-17.
-
-6. O registro de decidir batida por batida ainda está [nao verificado] nesta cópia. app/docs/BACKLOG.md:3074.
-
-7. Os números e casos de produção foram fornecidos no anexo. Confirmação independente [nao verificado].
-
-## 30/12 09:44 · sessao 6d2a38759807 · PWA-FILA-OFFLINE-400 · verificador · origem=Code
-
-RESUMO: mesma classe sim | continuar | segura 3 | proximo: trocar 3 linhas de produto e 6 de teste, provar | onde: app/static/pwa.js:182-229
-
-### 1. Mesma classe — SIM
-
-- x_1: “A novidade é marcar definitivamente uma batida já gravada como recusada.” (anexo x_1_leitura_um.md:6).
-- x_2: “A recusa por proximidade exibe a mensagem do servidor mandando aguardar e bater novamente.” (anexo x_2_leitura_dois.md:17).
-- Mesma classe de aviso enganoso introduzido pela obra. A exclusão local também permanece como classe de bloqueio nas duas leituras. Dispara o LAÇO. (CLAUDE.md:222-228).
-
-### 2. Julgamento pelo PRINCÍPIO
-
-- **B1 — SEGURA.** A mensagem do servidor já existia. A novidade é apresentá-la numa recusa antiga, induzindo outra batida. Regressão desta volta. (app/api/views_core.py:687, app/api/views.py:703, app/static/pwa.js:182,221).
-- **B2 — SEGURA.** O painel já existia. A entrega obrigatória do aviso fica incompleta justamente na tela inicial, para onde a triagem retorna automaticamente. (app/templates/core/dashboard_colaborador_v2.html:17, app/templates/ponto/triagem/apto.html:298, app/static/pwa.js:200-210).
-- **B3 — SEGURA.** A nova confirmação anuncia retirada do aviso e apaga todo o registro local, inclusive a foto. Regressão desta volta. (app/static/pwa.js:118,139,229-230).
-
-Os três bloqueiam pelo PRINCÍPIO. Alterações gerais no servidor e no painel ficam na fila. (CLAUDE.md:166-175).
-
-### 3. Trocas literais de produto
-
-**app/static/pwa.js:182**
-```js
-const motivo = data?.status === 'ignorada_intervalo' ? 'Batida muito próxima de outra de tipo diferente já registrada.' : data?.erro || data?.mensagem || data?.detail || (data ? JSON.stringify(data) : 'HTTP ' + resp.status);
-```
-
-**app/static/pwa.js:210**
-```js
-if (!aviso) { if (el && fila.some(b => b.recusa)) el.append(Object.assign(document.createElement('a'), {href: '/ponto/bater-v2/', textContent: 'Batida recusada salva neste celular — conferir com o DP'})); return; }
-```
-
-**app/static/pwa.js:229**
-```js
-if (!await hxConfirmar('O DP já conferiu e acertou a batida das ' + hora + ' (' + (b.tipo === 'E' ? 'Entrada' : 'Saída') + ')' + data + ', feita neste celular? Ao confirmar, os dados locais desta batida serão apagados, inclusive a foto, se houver.', 'Já acertei com o DP')) return;
-```
-
-### 4. Trocas literais de teste [nao verificado]
-
-Em `app/ponto/tests/test_fila_offline_recusa.py`:
-
-```js
-// 58
-resultados.vazio = !!aviso()?.hidden && !texto(); const a = aviso(), el = $('indicador-conexao'); a.removeAttribute('id'); await atualizarIndicadorOffline(); resultados.vazio &&= !el.querySelector('a'); a.id = 'aviso-batidas-recusadas';
-// 68
-resultados.online = indicador().includes('Online') && !indicador().includes('Sincronizando'); a.removeAttribute('id'); await atualizarIndicadorOffline(); const link = el.querySelector('a'); resultados.online &&= link?.getAttribute('href') === '/ponto/bater-v2/' && link.textContent === 'Batida recusada salva neste celular — conferir com o DP' && !el.querySelector('b');
-// 69
-el.removeAttribute('id'); await atualizarIndicadorOffline(); a.id = 'aviso-batidas-recusadas'; await atualizarIndicadorOffline(); resultados.online &&= !a.hidden && texto().includes('Batida das 08:00'); el.id = 'indicador-conexao'; await sync(); resultados.pula = !envios.length;
-// 71
-[404,{erro:'Colaborador não encontrado.'}],[409,{erro:'conflito'}],[422,{erro:'inválida'}],[200,{status:'ignorada_intervalo',mensagem:'Entrada ja registrada as 10:00. Aguarde um instante antes de bater de novo.'}]];
-// 77
-resultados.definitivas = ids(recusadas) === '1,3,4,5,6,7,8,9' && recusadas.find(b => b.latitude === 9)?.recusa.motivo === 'Batida muito próxima de outra de tipo diferente já registrada.' && texto().includes('Batida muito próxima de outra de tipo diferente já registrada.') && !texto().includes('Aguarde um instante');
-// 96
-botao()?.click(); resultados.pergunta = !fundo.hidden && fundo.textContent.includes('O DP já conferiu e acertou a batida das 08:00 (Entrada), feita neste celular? Ao confirmar, os dados locais desta batida serão apagados, inclusive a foto, se houver.') && $('hx-confirma-sim').getClientRects().length > 0 && ids(await fila()) === '1,3,4,5,6,7,8,9';
-```
-
-- Sem ambos os elementos, retorna na linha 194. Sem `aviso`, a troca da linha 210 protege o acesso a `el`. O motivo do servidor continua passando por `textContent`. (app/static/pwa.js:193-221).
-- O teste preserva os 20 resultados e as substituições acrescentam zero linhas ao tamanho atual. (app/ponto/tests/test_fila_offline_recusa.py:119, anexo x_6_recusada.diff).
-
-### 5. DECIDIDO PELA LEI — CONTINUAR | contestável
-
-Afetados, dias e minutos por competência [nao verificado]. Redução por impacto inferior a dez colaboradores [nao verificado].
-
-As trocas cabem no teto informado e completam o aviso autorizado. (CLAUDE.md:274-281, anexo x_4_aval.txt:1). Comparação contra a base, execução dos testes e suíte verde [nao verificado]. [nao verificado]
-
-## 30/12 09:19 · sessao fefb5e9dca81 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 3 | proximo: desenho em leitura | onde: CLAUDE.md:32 [nao verificado]
-
-1. **Aval compatível.** Ronald autorizou expressamente mais uma volta de 12 linhas de produto e 30 de teste (x_1_aval.txt:1). [nao verificado]
-2. Escritor único, RED primeiro e construção em cópia respeitam a LEI-AKITA (CLAUDE.md:22-35).
-3. Lista sem marcar leitura e conversa marcando somente o chamado correspondente respeitam app/docs/CORTES.md:3024.
-4. O rito proposto é compatível com CLAUDE.md:150-154 e .claude/skills/raias-e-pouso/SKILL.md:41-48.
-
-**Sobre as aberturas antigas**
-
-Basta distinguir as anteriores ao marco de implantação. A casa já usa o instante de aplicação da migration registrado em `django_migrations` para separar acervo de registros novos (app/chamados/models.py:5091-5097). Dispensa regravar as antigas.
-
-**Observações**
-
-- O escritor existente é `nota.marcar_lidas`, idempotente (app/chamados/services/nota.py:132-138).
-- Há proibição de migration no corte anterior da F5. eventual liberação no corte novo precisa ser conferida (app/docs/CORTES.md:2990).
-- CENTRAL-LIMPA-E-LEVE-3012-0030 não localizado nesta cópia. Seu conteúdo permanece [nao verificado].
-
-## 30/12 09:19 · sessao 32ec5070388a · O280 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 3 | proximo: juntar a fatia 2 e cumprir os portões de pouso | onde: CLAUDE.md:166-178 [nao verificado]
-
-**1. Nenhuma divergência encontrada.**
-
-- Ronald autorizou expressamente a subida com as 32 sobras, destinando-as a uma fatia própria da O280. x_1_aval.txt:1; CLAUDE.md:173-174.
-- O rito proposto respeita a suíte certificada, a leitura final independente e o merge com deploy no mesmo ato. .claude/skills/suite-e-pistas/SKILL.md:18-24; app/docs/LEIS.md:135.
-- O teto de 30 linhas de produto e 30 de teste, o dossiê, o censo e o RED anterior à construção estão de acordo com o aval e as regras. x_1_aval.txt:1; CLAUDE.md:23-30,277-281. [nao verificado]
-- A sombra do motor pagador comprova a conservação dos valores. A certificação do motor novo continua pela bateria da regra e pelas propriedades fixas. CLAUDE.md:39-57.
-
-**2. As 32 sobras precisam estar no ar antes da primeira utilização do motor novo por folha, tela ou TXT.** As fatias 3 e 4 podem seguir após a subida da fatia 2, respeitada essa condição. x_1_aval.txt:1; CLAUDE.md:29.
-
-**Observações**
-
-1. O corte V3-PRIMEIRO-BLOCO-2912-2135 e a autorização anterior das fatias 3 e 4 estão [nao verificado].
-2. O código da nova volta, suas provas, desempenho e ausência de consumidores em produção estão [nao verificado].
-3. Os 18 casos indeterminados devem conservar destino registrado. A distribuição das 32 sobras por colaborador e competência está [nao verificado]. x_3_pergunta.md:1; CLAUDE.md:263-270.
-
-_8768 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8772 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
