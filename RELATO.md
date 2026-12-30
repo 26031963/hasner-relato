@@ -29905,3 +29905,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:11 colhido CENTRAL-DE-ACAO-LISTA-F5 r_f3v3/r.rc (06:09 rc=0): Central fatia 3, o código certo três vezes verde e os sete defeitos pegos; terceira leitura largada em verif_f3v3
 - 06:11 DESPACHO HAIKU-OPERADOR-FAZ: laço de classe -> Codex (laco_v1); medida d5 com o texto enxuto -> pista
 - 06:15 colhido HAIKU-OPERADOR-FAZ prova_100/d5/r.rc (06:15 rc=0): 93 de 100, zero grave, zero queda (84 pela régua antiga, que conta como erro o que a própria tela recusa); a prova de reserva, com 50 pedidos nunca vistos, larga agora com a conferência de pessoa refeita
+- 06:17 colhido HAIKU-OPERADOR-FAZ laco_v1/r.rc (06:15 rc=0): os quatro são a mesma classe das duas leituras; decisão: redesenhar dentro do teto, com a pessoa procurada entre todos os que o administrador vê, a visibilidade em duas portas, a máscara no corpo inteiro e o sim gasto na trilha antes de gravar; DECIDIDO PELA LEI PARADA 3 (c): redesenhar | contestável
+- 06:17 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_f3v3/r.rc (06:16 rc=0): terceira leitura da fatia 3 da Central fechada; lida em seguida
+- 06:18 colhido PWA-FILA-OFFLINE-400 verif_v3/r.rc (06:16 rc=0): a terceira leitura segura oito pontos, seis da mesma classe da anterior; vai ao laço antes da última volta
+- 06:18 colhido CENTRAL-DE-ACAO-LISTA-F5 r_porta/r.rc (06:18 rc=1): a porta da Resolver tem 11 de 12 defeitos pegos e cinco das seis provas verdes; caíram dois testes da decisão, em leitura
+- 06:18 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_porta/r.rc (06:18 rc=2): a leitura da porta não foi largada porque a prova não fechou verde
+- 06:20 colhido HAIKU-OPERADOR-FAZ prova_100/e1/r.rc (06:18 rc=0): prova de reserva, 50 pedidos que o Haiku nunca tinha visto: 33 certos; os 93 de 100 vinham de ajuste em cima dos mesmos pedidos, e a nota que vale é a da reserva
