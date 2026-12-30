@@ -1,7 +1,26 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 09:19** · publicado em **30/12/2026 09:18** (UTC-3)
+> Ultima resposta processada: **30/12/2026 09:19** · publicado em **30/12/2026 09:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 09:19 · sessao fefb5e9dca81 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 3 | proximo: desenho em leitura | onde: CLAUDE.md:32 [nao verificado]
+
+1. **Aval compatível.** Ronald autorizou expressamente mais uma volta de 12 linhas de produto e 30 de teste (x_1_aval.txt:1). [nao verificado]
+2. Escritor único, RED primeiro e construção em cópia respeitam a LEI-AKITA (CLAUDE.md:22-35).
+3. Lista sem marcar leitura e conversa marcando somente o chamado correspondente respeitam app/docs/CORTES.md:3024.
+4. O rito proposto é compatível com CLAUDE.md:150-154 e .claude/skills/raias-e-pouso/SKILL.md:41-48.
+
+**Sobre as aberturas antigas**
+
+Basta distinguir as anteriores ao marco de implantação. A casa já usa o instante de aplicação da migration registrado em `django_migrations` para separar acervo de registros novos (app/chamados/models.py:5091-5097). Dispensa regravar as antigas.
+
+**Observações**
+
+- O escritor existente é `nota.marcar_lidas`, idempotente (app/chamados/services/nota.py:132-138).
+- Há proibição de migration no corte anterior da F5. eventual liberação no corte novo precisa ser conferida (app/docs/CORTES.md:2990).
+- CENTRAL-LIMPA-E-LEVE-3012-0030 não localizado nesta cópia. Seu conteúdo permanece [nao verificado].
 
 ## 30/12 09:19 · sessao 32ec5070388a · O280 · verificador · origem=Code
 
@@ -1730,26 +1749,4 @@ Estimativa, suficiência [nao verificado]. Distribuir testes em 60 linhas de blo
 
 PERGUNTAS DE LEI: 1
 
-## 30/12 08:26 · sessao 4f48108abb35 · CRON-NAO-CABE-SOMBRA-155-MIN · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 5 | proximo: registrar o aval e abrir o dossie | onde: app/docs/CORTES.md:764
-
-**1. Divergências.** Nenhuma encontrada. O aval atende à exigência de autorização expressa dos cortes anteriores. (app/docs/CORTES.md:2471,3323,3685; x_1_aval.txt:1)
-
-**2. Registro.** Sim, no mesmo turno, pela regra CORTES-REGISTRADOS (app/docs/CORTES.md:612).
-O CORTES.json é a fonte e o LEIS.md deve receber uma linha correspondente, como ato autorizado. Dispensa novo L-NNN. (bin/tests/test_leis_indice.sh:4-8; app/docs/LEIS.md:212,384)
-Os documentos entram no commit do pouso próprio, conforme L-106. (app/docs/LEIS.md:134)
-
-**3. Escopo.** O plano respeita os dois comandos, os horários, o teto e a prioridade autorizada. (x_3_aviso_respondido.md:1; x_1_aval.txt:1)
-A divisão entre Codex e Opus está correta. O toque em deploy.sh torna obrigatórios mão única, Opus final independente e APROVA-DIFF. (CLAUDE.md:348-354) [nao verificado]
-A porta do TXT tem carimbo próprio por empresa e competência. (app/folha/porta_export.py:1377-1417)
-
-**Observações para o dossiê**
-
-1. O registro do novo aval na documentação de 30/12 está [nao verificado].
-2. O selo dos leitores também pode relavrar HE. O censo deve abranger seus escritores e leitores posteriores. (app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:30-61)
-3. Conferir os demais consumidores do carimbo e preservar as guardas existentes. (bin/diff_janela_he_total.sh:19; bin/simular_folha.sh:68; bin/deploy.sh:132-147)
-4. Incluir o ensaio completo sob demanda, a leitura dos alarmes pelo Code e os seis casos obrigatórios do contrato. (x_2_contrato.md:16,33,82-87)
-5. A economia efetiva e a recuperação da folga na grade permanecem [nao verificado]. O p95 conserva medições anteriores. (bin/crons_duracao.py:69-101)
-
-_8749 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8750 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
