@@ -1,3 +1,5 @@
+PAREI: censo-CENTRAL-DE-ACAO-LISTA-F5 | espera Codex
+
 ESPERANDO: conserto de uma linha na cena de teste que deixou a suíte do c59 vermelha (17:37 30/12); depois o c59 sobe junto com o c60, uma suíte e uma bateria para as cinco peças
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (16:22 30/12) | espera Ronald
 PAREI: ! O280 fatia 2B | espera Ronald, só o motor novo; as outras seguem -- (17:25 30/12) em dado real a 2B leva as sobras de 32 para 12, mas não limpa: 28 sumiram, 4 ficaram e 8 são novas. Medi as 8 com o código de antes: os oito dias eram certos, e a 2B os deixou em dúvida (01/2027 um, 11/2026 dois, 12/2026 cinco). Ninguém recebe nada errado, porque folha, tela e TXT seguem no motor de hoje, mas é piora criada pela fatia e ela não sobe assim. O conserto vale por 9 das 12; as outras 3 são dúvida de verdade, falta uma saída. A fatia está em 30 de 30 e 37 de 37, e o conserto pede perto de 11 de produto e 6 de teste, por estimativa. (a) teto de 45 e 48 e mais uma volta; (b) a 2B fica guardada e o motor novo segue com a fatia 2 e as 32. Recomendo (a).
@@ -20128,6 +20130,14 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**30/12 17:52:40 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:161bc11b77 (3620 car., na trilha privada)
+
+**30/12 17:52:18 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:84f02a3d4c (50 car., na trilha privada)
+
+**30/12 17:52:12 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:84f02a3d4c (50 car., na trilha privada)
+
+**30/12 17:52:06 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:84f02a3d4c (50 car., na trilha privada)
 
 **30/12 17:18:31 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7ed4d83db1 (646 car., na trilha privada)
 

@@ -1,7 +1,62 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 17:45** · publicado em **30/12/2026 17:49** (UTC-3)
+> Ultima resposta processada: **30/12/2026 17:52** · publicado em **30/12/2026 17:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 17:52 · sessao 1990ac032dbf · FOLHA-GESTAO-ETAPA-4 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 4 | proximo: subir a gaveta sem a marca | onde: app/templates/chamados/partials/_resolver_pessoa.html:163
+
+**1. Os oito atos**
+
+- Caso — usa o dia da pergunta ou `null` para o caso do recorte. Há uma exceção bloqueante descrita abaixo. `app/templates/chamados/partials/_resolver_pessoa.html:163,180`
+- Coletivo — o encerramento usa somente os dias das perguntas efetivamente carimbadas, inclusive quando a seleção atravessa o corte. `app/chamados/services/acoes_disputa.py:306`
+- HE — extrai as datas do campo `dias`, inclusive no lote com minutos. `app/chamados/services/resolver_he.py:78,87`
+- Resolver dia — usa `data` ou todas as `datas` selecionadas. Um sucesso integral marca se pelo menos um dia pertence à competência. `app/templates/chamados/partials/_js_resolver_gaveta.html:167`, `app/templates/folha/gestao.html:58`
+- Cobrança — tanto pelo chamado quanto pelo espelho, fica sem marca. `app/templates/chamados/partials/_js_resolver_gaveta.html:246`
+- Validação integral — usa as referências aceitas e materializadas, incluindo os pares. `app/chamados/views_resolver.py:409`, `app/chamados/services/validacao.py:1418`
+- Troca de plantão — confirmação usa os dois dias do formulário. Desfazer usa os dias registrados na troca. `app/templates/ponto/partials/_troca_de_plantao.html:12,36`
+- Conversa — abrir ou só responder fica sem marca. Responder e encerrar conta como decisão. `app/chamados/services/resolver_caso.py:245`, `app/templates/chamados/partials/_js_resolver_gaveta.html:246`
+
+O ato próprio partindo de zero foi corrigido. O ato vizinho pelo espelho fica sem marca. `app/templates/folha/gestao.html:58-61`
+
+**2. BLOQUEIO 1 — exclusivamente da marca**
+
+A validação individual pode materializar outras perguntas da mesma disputa, inclusive de outra competência.
+
+- A gaveta permite escolher uma pergunta cujo dia difere do dia do caso. `app/chamados/services/resolver_caso.py:112`, `app/templates/chamados/partials/_resolver_pessoa.html:117`
+- A porta `resolver_decidir` chama a validação individual, que também materializa as perguntas anteriormente validadas da disputa inteira. `app/chamados/services/fio.py:1112`, `app/chamados/services/validacao.py:914`
+- Contraexemplo pela porta de produção com corte no dia 10. Caso de 09/11, pergunta pronta de 09/11 e pergunta respondida de 10/11. Validar a segunda pode gravar ambas e quitar a disputa. `app/chamados/services/materializacao.py:2539,2563`
+- O formulário informa somente 10/11 e a resposta dessa porta omite os dias adicionais. A Folha pode ficar com zero casos, sem reconhecer o ato realizado em 09/11. `app/templates/chamados/partials/_resolver_pessoa.html:180`, `app/chamados/views_resolver.py:718`, `app/templates/folha/gestao.html:58`
+
+Execução desse contraexemplo no navegador [nao verificado]. A atribuição incorreta da marca é regressão da volta. `CLAUDE.md:167`
+
+**3. Contratos e gravação**
+
+- Resolver lê o toast e conserva sua própria releitura. Desktop e celular compartilham o consumidor de `msg` e `tipo`. `app/templates/chamados/partials/_js_resolver.html:559`, `app/templates/core/_dialogo.html:84`, `app/templates/base_app.html:145`
+- Fio e lote convencional mantêm suas portas. A validação em massa da Resolver também conserva a resposta anterior. `app/chamados/views_cobrar.py:242,498`, `app/chamados/views_resolver.py:406`
+- Há uma consulta adicional por resposta de encerramento seletivo e por validação integral do chamado. Nenhuma consulta adicional por pergunta. Tempo medido [nao verificado]. `app/chamados/services/acoes_disputa.py:306`, `app/chamados/views_resolver.py:410`
+- A alteração de `acoes_disputa.py` acrescenta somente leitura e composição da resposta. `app/chamados/services/acoes_disputa.py:305-309`
+
+**4. Troca de versão**
+
+- Processo antigo com tela nova pode omitir uma marca por falta das datas ou da janela. Tela antiga com processo novo conserva a regra visual antiga. `app/templates/chamados/partials/_js_resolver_gaveta.html:135,163`, `app/templates/folha/gestao.html:58`
+- Nenhum 500 identificado por leitura. A marca vive no `Set` da página. Execução com versões misturadas [nao verificado]. `app/templates/folha/gestao.html:48,62`
+
+**5. Testes** [nao verificado]
+
+As provas anteriores foram preservadas. Entraram a decisão intermediária sem marca, a última com marca e a cobrança e decisão nos dois lados do corte. `app/folha/tests/test_smoke_gestao_folha.py:691,710,755,785`
+
+**6. Fila e decisão**
+
+- Alcance real de Regularizar disputa. A prévia inclui possíveis dias de outras disputas abertas. `app/chamados/services/materializacao.py:2480`
+- Guarda individual de visibilidade — saldo anterior [nao verificado].
+- Espelho semanal de HE — saldo anterior [nao verificado].
+- Navegador, RED, mutantes, mistura de versões, suíte e teto integral — [nao verificado]. [nao verificado]
+
+**Bloqueio da gaveta em si: 0. Bloqueio da marca: 1.** `CLAUDE.md:166-169`
+
+Pelo aval fornecido, a gaveta pode seguir sem a marca. A localização do novo aval no CORTES.md [nao verificado].
 
 ## 30/12 17:45 · sessao f55609eb984d · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -1035,12 +1090,4 @@ O tempo economizável e o custo em dinheiro não foram medidos. [nao verificado]
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 17:19 · sessao de968f67f669 · - · - · origem=Ronald (tmux)
-
-Conferi 23 selos da coluna f. Classificação preliminar: 19 elegíveis, 7 com medida total de 556 segundos e 12 sem medida. Os quatro excluídos são `test_relato_prova_no_stop.sh`, `test_selo_proporcao.sh`, `test_suite_impacto.sh` e `test_trava_teste.sh` (referências e caminhos enviados ao agente principal).
-
-A prova histórica de `test_suite_motivo.sh` e `test_suite_pouso_na_pista.sh` permanece [nao verificado]. Se ambos continuarem rodando sempre por falta dessa prova, a economia máxima do trecho cai para 221 segundos (x_3 e x_6).
-
-Nenhum teste foi executado nem arquivo alterado. [nao verificado]
-
-_8893 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8894 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
