@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 01:56** · publicado em **30/12/2026 01:56** (UTC-3)
+> Ultima resposta processada: **30/12/2026 01:57** · publicado em **30/12/2026 02:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 01:57 · sessao d8bca6057dac · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | bloqueia: 0 | lista: 0 | onde: app/folha/tests/test_os6_botao_do_dia_c5.py:113
+
+1. **Preserva a prova.** As quatro asserções continuam intactas. A função real resolve o NameError sem mascarar a regra do produto (test_os6_botao_do_dia_c5.py:130–134; fio.py:217,662).
+2. **Fonte real.** `funcao()` lê, extrai e executa a declaração original (e4_apoio.py:14–20; e4_catracas.py:8–9).
+3. **Nenhum outro teste ficou para trás.** C2 já carrega a função real (test_os6_botao_do_dia_c2.py:183–185). C6 simula o montador (test_os6_botao_do_dia_c6.py:295–299). [nao verificado]
+4. **Escopo correto.** O diff fornecido altera exclusivamente a linha 113 do teste, sem mudança de produto, dinheiro ou competência entregue (test_os6_botao_do_dia_c5.py:113). [nao verificado]
+
+Confirmação pelo histórico Git e resultado da nova suíte [nao verificado]. A cópia não contém `.git`. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 01:56 · sessao 253207e0b0ff · PWA-FILA-OFFLINE-400 · construtor · origem=Code
 
@@ -1249,67 +1262,4 @@ Autorizar as três fatias com o teto acima, condicionando a construção às dua
 
 [truncado em 20000 de 20181 caracteres]
 
-## 30/12 00:45 · sessao 70d744d8728f · ESCOPO-POR-BASE · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO e conferir praça inativa | onde: app/colaboradores/services/contas_setores.py:148
-
-Passada 3 construída na cópia, com a gaveta em sete blocos, atos de alias, Desfazer compartilhado e busca de Atividades por alias. (`app/templates/core/config/_contas_setores_conta.html:52`, `app/core/views_contas_setores.py:394`, `:668`, `:703`)
-
-## Numstat contra `58cf6250e8b4252af6f2220743776a6936fa31fc`
-
-| Arquivo | Entram | Saem |
-|---|---:|---:|
-| `core/views_contas_setores.py` | 45 | 23 |
-| `_contas_setores_conta.html` | 64 | 49 |
-| `_contas_setores_modulo.html` | 0 | 1 |
-| `_contas_setores_setores.html` | 1 | 2 |
-| `contas_setores.html` | 29 | 6 |
-| **Produto** | **139/150** | **81** |
-| `test_contas_setores_tela.py` | 85 | 6 |
-| `test_contas_setores_sombra.py` | 6 | 6 |
-| `test_contas_setores_atividades.py` | 16 | 0 |
-| `test_smoke_contas_setores.py` | 33 | 9 |
-| **Testes** | **140/140** | **21** | [nao verificado]
-
-## REDs e mutantes para o Code
-
-Todos os mutantes abaixo estão descritos para execução pela sessão. Resultado dos REDs, mutantes e suíte **[nao verificado]**. [nao verificado]
-
-| RED | Trecho e troca a plantar | Teste que deve pegar | [nao verificado]
-|---|---|---|
-| R1 | Em `services/contas_setores.py:439`, acrescentar `usuario.is_active = False` e persistir ao tirar alias. | `test_contas_setores_tela.py:298` |
-| R2 | Em `_contas_setores_conta.html:32`, trocar `value="{{ alias_digitado }}"` por `value=""`. | `test_contas_setores_tela.py:298` |
-| R3 | Em `views_contas_setores.py:641`, transformar `pracas` vazia em `None` antes de chamar o escritor. | `test_contas_setores_tela.py:298` |
-| R4 | Em `views_contas_setores.py:513`, deixar `alias_tirar` passar por `if admissao['atos'][acao]`, mesmo impedido. | `test_contas_setores_tela.py:331` |
-| R5 | No mesmo trecho, deixar `alias_dar` passar para Campo. | `test_contas_setores_tela.py:331` |
-| R6 | Em `views_contas_setores.py:703`, trocar a condição de reversibilidade por `reversivel = ultimo.pk if ultimo else None`. | `test_contas_setores_tela.py:345` |
-| R7 | Mover o elemento `data-segredo` de `_contas_setores_conta.html:49` para dentro de Senha. | `test_contas_setores_tela.py:345` |
-| R8 | Em `views_contas_setores.py:321`, trocar `'' if m.emprestavel` por `'Só deste setor' if m.emprestavel`. | `test_contas_setores_tela.py:366` |
-| R9 | Em `views_contas_setores.py:394`, substituir `aliases_das_contas(equipe)` por uma consulta individual dentro do laço. | `test_contas_setores_atividades.py:189` |
-| R10 | Em `contas_setores.html:221`, fixar a largura mínima da gaveta em 520 px. | `test_smoke_contas_setores.py:302` |
-| R11 | Em `contas-setores.js:49`, trocar a guarda de destinos por `if (!alvo) return;`. | `test_smoke_contas_setores.py:233` |
-
-## Testes antigos ajustados [nao verificado]
-
-- `test_contas_setores_tela.py:57` — Oficial, alias e pessoa no novo formato.
-- `test_contas_setores_tela.py:153` — conjunto de praças no lugar da frase retirada.
-- `test_contas_setores_tela.py:520` — ausência da cobertura encerrada.
-- `test_contas_setores_tela.py:559` — retirada da frase de configuração.
-- `test_contas_setores_sombra.py:160` — novos rótulos de Acesso.
-- `test_contas_setores_sombra.py:431` — aviso integral abreviado.
-- `test_contas_setores_sombra.py:453` — ausência de Só deste setor.
-- `test_smoke_contas_setores.py:128` — abertura de Acesso durante a recarga.
-- `test_smoke_contas_setores.py:140` — comparação dentro do bloco recolhível.
-- `test_smoke_contas_setores.py:302` — percurso de alias, praça, pessoa, arraste e Desfazer nas duas cascas e três larguras.
-- `test_smoke_contas_setores.py:468` — retirada de praça pelo x.
-- `test_smoke_contas_setores.py:471` — mesmo percurso no aplicativo.
-
-## Achado e pendências
-
-A praça inativa aparece com nome e indicação de inatividade. Entretanto, o escritor existente recusa conjuntos que contenham identificadores inativos. Isso impede conservar outra praça inativa durante uma alteração e pode impedir restaurá-la por Desfazer. A correção desse comportamento depende do serviço cuja edição foi vedada nesta passada. (`app/templates/core/config/_contas_setores_conta.html:21`, `app/colaboradores/services/contas_setores.py:148`)
-
-Checagens locais de sintaxe Python, estrutura dos templates e `git diff --check` concluídas. Renderização Django, navegador, mutantes, suíte e produção **[nao verificado]**. [nao verificado]
-
-Diff entregue na cópia, dentro dos tetos, com certificação reservada ao Code e ao opus verificador.
-
-_8634 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8635 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
