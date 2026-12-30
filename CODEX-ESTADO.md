@@ -1,7 +1,77 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 23:26** · publicado em **29/12/2026 23:27** (UTC-3)
+> Ultima resposta processada: **29/12/2026 23:32** · publicado em **29/12/2026 23:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 23:32 · sessao e4b8b708e31d · HAIKU-OPERADOR-FAZ · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 18 | proximo: medida e exame em marco proprio | onde: CLAUDE.md:255-283 [nao verificado]
+
+**DIVERGENCIA**
+
+Nenhuma comprovada contra regra viva que o aval não tenha expressamente emendado. CLAUDE.md:31-34, app/docs/CORTES.md:2486,2941-2951.
+
+**OBSERVACAO**
+
+1. ENTRADA (a): as oito ações existem. Sete dependem do reconhecimento por palavras; o lote tem roteador próprio. app/core/intake.py:31-132,191; mensageria/nucleo/ferramentas.py:1498.
+2. ENTRADA (b): a fatia altera a interpretação do pedido. As ações confirmadas continuam podendo alterar fatos que repercutem na folha; impacto efetivo zero [nao verificado]. app/core/views_ia.py:775-808,1003-1055.
+3. ENTRADA (c): as ações já têm portas, mas acrescentar palavras não resolve a compreensão pretendida. app/core/intake.py:144-209.
+4. ENTRADA (d): nenhum juiz novo previsto. O plano deve conferir dependências indiretas da DIA, especialmente correção de escala. app/core/views_ia.py:579-599; app/docs/BACKLOG.md:1950.
+5. ENTRADA (e): teto expresso no aval fornecido, suficiente para entrada. CLAUDE.md:277-281.
+6. Item (1): confirmação hoje usa prazo de dez minutos e aviso da página. Botão precisa identificar a proposta específica, inclusive quando outra já estiver aberta. app/core/views_ia.py:94-126,894-899.
+7. Item (2): aplicar `tem_acao` e `get_colaboradores_visiveis` antes de procurar, contar ou oferecer candidatos. A busca atual não recebe usuário. app/core/busca.py:116-153; app/colaboradores/mixins.py:243-268,348.
+8. Item (3): conferir proveniência, associação dos campos à pessoa, permissão específica e visibilidade novamente na confirmação. O histórico recebido do navegador é texto do cliente. app/core/views_ia.py:69-85,438-499,541-555.
+9. Itens (4)-(5): escolha do único ativo expressamente emendada. A busca já aceita nome parcial; horário ainda precisa entrar nas candidatas. A tela hoje ignora o botão retornado. app/core/busca.py:116-153; app/colaboradores/services/troca_pelo_chat.py:18-34; app/templates/core/_copiloto.html:179.
+10. Item (6): prazo integral exige orçamento compartilhado entre chamadas. Hoje cada chamada externa tem 20 segundos e admite reescrita. A exceção do diário está autorizada. mensageria/nucleo/ia.py:20,79-98; mensageria/nucleo/copiloto.py:661-676; app/docs/CORTES.md:3022.
+11. Item (7): medida permitida em cópia de testes isolada, com dados fictícios ou anonimizados antes do envio externo. A regra de dado pessoal continua vigente. CLAUDE.md:158-159; .claude/skills/infra-operacional/SKILL.md:16.
+12. Item (8): prova separada do exame, duas rodadas e discordâncias excluídas da nota, conforme aval. O harness atual pergunta diretamente à mensageria. eval/harness.py:18-24.
+13. Item (9): as seis guardas respeitam escritor único, autorização e confirmação humana. A exceção sobre o chat antigo corresponde à dívida registrada. CLAUDE.md:22-28; app/docs/BACKLOG.md:833.
+14. Item (10): escada exatamente como registrada em 11/09. Gerador ainda escreve pendência. D5 permanece fechado. app/docs/TICKETS.md:361; bin/gerar_haiku_dentes.py:156-157.
+15. Item (11): encerramento anterior confirmado. Reabertura e aceite dos dois pontos são expressos. Preservar os demais limites do exame, inclusive o corredor da madrugada. app/docs/BACKLOG.md:1423; app/docs/CORTES.md:2486; app/config/crons.py:665-666.
+16. EMENDA, VEZ, QUEM E COMO: compatíveis com os cortes fornecidos e o rito de mão única. Conferir arquivos em comum antes de construir. CLAUDE.md:175-178; .claude/skills/raias-e-pouso/SKILL.md:36-38.
+17. Dados e trilha: o intake guarda identificação da ação, pessoa, fase e complemento; o diário guarda pergunta com CPF mascarado, ferramentas e resposta. Nome, posto e escala já chegam ao chat; passam a chegar também pedidos de ação antes interceptados e resultados adicionais da busca. CPF completo no prompt já é possível. Preservar máscara e excluir documentos e texto médico. app/core/intake_conversa.py:79-87; mensageria/nucleo/diario.py:136-144; mensageria/nucleo/copiloto.py:367-381; app/docs/CORTES.md:2199.
+18. O prazo de dez minutos é da proposta; os 30 minutos do intake são usados pelo contador de abandono. Definir validade efetiva dos achados. app/core/views_ia.py:94,231-233; app/core/intake_conversa.py:20,90-93.
+
+**PLANO DA SESSAO (1–9)**
+
+1. Entrada e teto conferidos. CLAUDE.md:255-283.
+2. Medida conforme aval, respeitada a observação 11.
+3. Exame autorizado. Acrescentar explicitamente suite inteira certificada antes do pouso e prova de uma madrugada com nota. CLAUDE.md:175-178; .claude/skills/suite-e-pistas/SKILL.md:18.
+4. Plano compatível com o dossiê obrigatório. .claude/skills/fila-e-dossie/SKILL.md:32-34.
+5. Construção compatível; preservar confirmação e escritores existentes. app/core/views_ia.py:159-193,892-906.
+6. Prova conforme aval; registrar notas, lista própria e limite de duas voltas. eval/harness.py:18-24.
+7. Segurança conforme aval; RED e defeitos plantados obrigatórios. CLAUDE.md:22-28.
+8. Rito correto, incluindo certificação da suite e recibo final. .claude/skills/suite-e-pistas/SKILL.md:18; .claude/skills/codex-e-agentes/SKILL.md:30.
+9. Acrescentar ao plano o caso de origem no navegador e os dois registros futuros pedidos no aval. CLAUDE.md:46-49; outros registros [nao verificado].
+
+**NAO VERIFICADO**
+
+Mediana, dados reais, notas, conteúdo da ref guardada, ausência de cruzamento com obras em voo e disponibilidade das vagas. A cópia não contém metadados Git utilizáveis. [nao verificado]
+
+**4. PROIBIDO E ARQUIVOS FECHADOS**
+
+Nenhum arquivo fechado necessário ao desenho apresentado. Gerador permitido; `models/`, `crons.py`, `.git*` e os resíduos da lista continuam fechados. Usar `deploy.sh` é autorizado. bin/codex_pergunta.sh:328-359.
+Precisar a frase sobre número, código e nome: o item (3) permite também dados escritos pelo admin e defaults determinísticos. A implementação deve preservar essa autorização. app/core/views_ia.py:502-530.
+
+**5. ACOES E CAMPOS AUTOMATICOS**
+
+Entrada comum hoje: `_abrir_intake` → texto e palavras → `_avancar_intake`. Falta entrada estruturada validada e complemento por campos, antes do mesmo despachante. app/core/views_ia.py:292-310,347-384,438-499.
+
+- Férias — `_preview_ferias`; período mais antigo, 30 dias ou saldo, venda zero ou resto calculado. Atenção: `dias_vendidos` explícito hoje não é consumido pela prévia. app/core/views_ia.py:506-521,533-555.
+- Ausência — `_preview_ausencia`; duração de um dia quando omitida. app/core/views_ia.py:955-973.
+- Folga e falta — `_preview_declaracao`; `tipo` deriva da intenção; dias precisam ser fornecidos. app/core/intake.py:76-103,229-235.
+- Cobrar — `_preview_cobranca`; pendências, dias e prazo vêm do juiz. app/core/views_ia.py:811-853.
+- Trocar escala — `_preview_troca`; candidato único fornece template; início precisa ser informado e âncora é condicional. app/core/views_ia.py:448-458,525-529,976-1000.
+- Corrigir escala — `_preview_escala`; detector fornece proposta, assinatura e vínculo. app/core/views_ia.py:603-654.
+- Lote — `pergunta_de_lote` → `lote_da_pergunta` → `_guardar_proposta`; referências saem da fila real. Falta receber a escolha direta do modelo. mensageria/nucleo/ferramentas.py:1498-1510,1548-1555; app/core/views_ia.py:129-156.
+
+**6. PORTOES DO POUSO** [nao verificado]
+
+- Seis bloqueios do aval, cada qual com RED, teste determinístico e defeito plantado; autorização conferida no clique. CLAUDE.md:22-28; app/core/views_ia.py:892-906.
+- Medida até 8 s, duas notas de pelo menos 95%, teto e caso de origem cumpridos. Aval fornecido; resultados [nao verificado].
+- Exame em marco próprio, relatório de madrugada com nota, ou parada conforme aval. app/docs/BACKLOG.md:1423.
+- Suite certificada, bateria, verificador, leitura final, APROVA-DIFF, compatibilidade entre versões e deploy canônico. CLAUDE.md:175-178; .claude/skills/raias-e-pouso/SKILL.md:18.
+- Escada gerada, RELATO e aviso com três pedidos. bin/pre-push.sh:25-26; entregas [nao verificado].
 
 ## 29/12 23:26 · sessao 65138ee59aff · ESCOPO-POR-BASE · construtor · origem=Code
 
@@ -1701,49 +1771,4 @@ RESUMO: bloqueia 1 | fila 3 | proximo: devolver excesso do teto ao dono e rodar 
 - Correção do relógio com 41 testes verdes. A suite inteira do topo novo permanece pendente. (`x_9_suite.txt:5-7`) [nao verificado]
 - Os cinco comandos pedidos foram executados. `git grep` falhou pela ausência do repositório Git na cópia. O censo foi completado com `grep` e `rg`. Hash independente e igualdade posterior à junção [nao verificado].
 
-## 29/12 22:42 · sessao 0818acab8594 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 3 | proximo: registrar etapa 3 e rodar a suite inteira do topo novo | onde: app/docs/BACKLOG.md:3074
-
-**1. Itens do corte**
-
-- (1) Cumprido. Botão entre Colunas e Raio-X, mesmo estilo, ícone existente e sem número. `app/templates/chamados/painel_gestao.html:254`
-- (2) Cumprido. Abre na mesma aba, com empresa e lado escolhidos no instante do clique. `app/templates/chamados/painel_gestao.html:679`
-- (3) Cumprido. Grava os sete filtros no endereço e remove os identificadores da pessoa e do chamado. `app/templates/chamados/painel_gestao.html:681`
-- (4) Cumprido. Permissão compartilhada com a Resolver e teste de presença e ausência do botão. `app/chamados/views.py:858`, `app/chamados/tests/test_resolver.py:147`
-- **Bloqueio 1.** O registro obrigatório da etapa 3 continua com a redação anterior, inclusive sobre substituir o Raio-X. `app/docs/BACKLOG.md:3074`
-
-**2. Clique**
-
-- Duas trocas de empresa, pílula acesa ou apagada, Arquivados e busca ainda sem envio funcionam pela leitura direta dos campos. `app/templates/chamados/painel_gestao.html:461`, `app/templates/chamados/painel_gestao.html:681`
-- O filtro por pessoa e os pedidos pendentes não interferem na escolha. Sem rede, o botão permanece habilitado e tenta navegar. `app/templates/chamados/painel_gestao.html:679`
-- O período inicial continua sendo definido pela Resolver. `app/chamados/views_resolver.py:124`
-
-**3. Volta**
-
-- A view aceita todos os filtros gravados. A página restaurada da memória é recarregada pelo PWA. `app/chamados/views.py:842`, `app/static/pwa.js:431`
-- O campo oculto da pessoa nasce vazio. O quadro lateral pode abrir o primeiro chamado da lista, conforme o comportamento existente. `app/templates/chamados/painel_gestao.html:152`, `app/templates/chamados/painel_gestao.html:504`
-- `contexto_volta` e os nomes legados podem alimentar o botão Voltar já existente, mediante outro clique. A abertura automática do fio usa os identificadores removidos. `app/core/respostas.py:38`, `app/templates/chamados/painel_gestao.html:12`, `app/templates/chamados/painel_gestao.html:489`
-
-**4. Permissão**
-
-- Uma chamada a `pode_abrir_resolver` por página cheia. Botão, função e endereço estão protegidos pela mesma condição. A resposta parcial sai antes dessa chamada. `app/chamados/views.py:856`, `app/templates/chamados/painel_gestao.html:254`, `app/templates/chamados/painel_gestao.html:678`
-
-**5. Outros componentes e importação**
-
-- Nenhuma alteração funcional nos demais botões pelo diff fornecido. O import de retorno é local à função, evitando o ciclo na carga. `app/chamados/views.py:12`, `app/colaboradores/mixins.py:370`
-- O teste que executa a função extraída da fonte usa o ramo parcial, anterior à nova chamada. `app/core/tests/test_selo_volta_ao_contexto.py:347`
-
-**6. Merge e recarga**
-
-- Template novo com contexto antigo omite o botão e sua função pelas condições do template. `app/templates/chamados/painel_gestao.html:254`, `app/templates/chamados/painel_gestao.html:678`
-
-**7. Prova e tetos**
-
-- **Fila 1.** O smoke mede destino, endereço de origem, histórico e ausência de espera. Falta testar o retorno efetivo pelo navegador, desligar a pílula e ativar o filtro por pessoa. `app/chamados/tests/test_smoke_central_abre_resolver.py:55`
-- **Fila 2.** Os nove vermelhos foram informados. Sem os mutantes e as falhas detalhadas, o motivo individual permanece [nao verificado].
-- **Fila 3.** Foto da barra [nao verificado].
-- Tetos respeitados pelo diff fornecido, com 26 linhas de produto e 80 de teste. `app/templates/chamados/painel_gestao.html:254`, `app/chamados/views.py:858`, `app/chamados/tests/test_resolver.py:147`, `app/chamados/tests/test_smoke_central_abre_resolver.py:1`
-- Suite inteira do topo novo ainda pendente, conforme x_9. Resultado final [nao verificado]. [nao verificado]
-
-_8583 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8584 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
