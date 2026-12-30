@@ -1,7 +1,46 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 10:13** · publicado em **30/12/2026 10:12** (UTC-3)
+> Ultima resposta processada: **30/12/2026 10:13** · publicado em **30/12/2026 10:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 10:13 · sessao cb6a6ca9a100 · HAIKU-OPERADOR-FAZ · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED, mutantes e suíte | onde: app/core/views_ia.py:147
+
+Cura aplicada na cópia, com os quatro pontos de autorização. [nao verificado]
+
+- Lote consulta `_pode_validar_lote` na prévia e na confirmação. `app/core/views_ia.py:147` e `:192`.
+- Cobrança consulta `recusa_de_area` pelos chamados pais que o escritor utiliza. `app/core/views_ia.py:858`, `app/chamados/services/cobranca.py:164` e `app/chamados/views_cobrar.py:80`.
+- A asserção antiga de recusa do “sim” foi preservada. `app/core/tests/test_ia_escreve_com_sim.py:236`.
+
+### Numstat contra ee5639f369640ef23f1931de8bfd9356b14dc2bc
+
+```text
+160  0  app/core/tests/test_ia_botoes_da_proposta.py
+1    1  app/core/tests/test_ia_escala_com_sim.py
+9    3  app/core/tests/test_ia_escreve_com_sim.py
+1    1  app/core/tests/test_ia_intake.py
+59   0  app/core/tests/test_smoke_operador_botoes.py
+94  33  app/core/views_ia.py
+16   6  app/templates/core/_copiloto.html
+```
+
+**Produto 110/110. Testes 230/230.** Máximo de 148 colunas nas linhas acrescentadas nesta intervenção. [nao verificado]
+
+### Quatro defeitos a plantar
+
+Teste comum aos quatro `test_lote_recortado_e_cancelavel`, em `app/core/tests/test_ia_botoes_da_proposta.py:102`.
+
+| Defeito | Trecho literal a retirar integralmente | Asserção que deve cair |
+|---|---|---|
+| Prévia do lote — `views_ia.py:147` | `if recusa := _pode_validar_lote(request):`<br>`    return dados.update(resposta=recusa, motivo='sem_permissao')` | `:143`, DP/lote |
+| Gravação do lote — `views_ia.py:192` | `if recusa := _pode_validar_lote(request):`<br>`    return JsonResponse({'resposta': recusa, 'motivo': 'sem_permissao'})` | `:147`, DP/lote |
+| Prévia da cobrança — `views_ia.py:876` | `if recusa := _recusa_cobranca(request, colab):`<br>`    return JsonResponse({'resposta': recusa, 'motivo': 'sem_permissao'})` | `:143`, DP/cobrança |
+| Gravação da cobrança — `views_ia.py:924` | `if recusa := _recusa_cobranca(request, colab):`<br>`    return JsonResponse({'resposta': recusa, 'motivo': 'sem_permissao'})` | `:147`, DP/cobrança |
+
+LEI-AKITA: origem=app/core/views_ia.py:147, testemunha=_pode_validar_lote e recusa_de_area, RED=test_ia_botoes_da_proposta:102, quem-mais-le=app/chamados/views_cobrar.py:80 e :458, juizes novos=0, padrao=Single Source of Truth.
+
+Validação estática de sintaxe e `git diff --check` concluídas. RED, mutantes, suíte e equivalência para pendências órfãs [nao verificado]. [nao verificado]
 
 ## 30/12 10:13 · sessao 63f87a2f2daa · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -1379,69 +1418,4 @@ Por:
 
 Morte dos seis mutantes [nao verificado]. Certificação pendente do Code e do opus verificador.
 
-## 30/12 09:12 · sessao 0e6860bfe8bc · CRON-NAO-CABE-SOMBRA-155-MIN · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 4 | proximo: corrigir a quitacao dos pendentes | onde: bin/sombra.sh:215,555,587
-
-### 1. Os cinco consertos
-
-- **V1 — Fecha.** Arquivos soltos na raiz deixam de contar. Caddyfile e JSON são inertes. O leitor direto do JSON encontrado é `app/config/crons.py:155-169`. Dependências transitivas exaustivas [nao verificado]. `bin/sombra.sh:633-658`.
-- **V2 — Fecha o defeito original.** A completa conserva OK durante a execução e carimba FALHOU se o bloco devolver erro. `bin/sombra.sh:476-481,703-713`.
-- **V3 — Fecha o caso do candidato igual ao ar.** Os dois diffs são obrigatórios. Base ausente ou desconhecida reprova. Há uma regressão descrita abaixo. `bin/sombra.sh:648-668`.
-- **V4 — Fecha.** Ambos os modos recusam árvore alternativa antes de alterar banco ou carimbo. `bin/sombra.sh:674-678`.
-- **V5 — Fecha por leitura.** `bash` e `-n` pertencem à lista permitida pelo selo. Execução desse selo [nao verificado]. `bin/placar_code.sh:155-156`, `bin/tests/test_placar_conta_o_retido_do_lastro.sh:463-485,630`.
-
-### 2. Bloqueios novos e trocas literais
-
-**B1 — A completa pode quitar uma medição tecnicamente fracassada.**
-- O selo dos leitores termina com rc 2 quando uma medição levanta exceção, ou rc 0 quando retorna sem veredito. A auditoria registra exceções como `ERR`, podendo terminar com rc 0. Ambos quitam a pendência. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:266-285,383-407`, `app/chamados/management/commands/auditar_invariantes_chamados.py:566-575,1870-1897`, `bin/sombra.sh:555-589`.
-- Inserir após `bin/sombra.sh:555`, preservando os alarmes de negócio.
-
-```bash
-case "$cmd:$rc" in
-  selo_leitores_no_mesmo_numero:0)
-    grep -q "^SELO VERDE:" "$log" || rc=1 ;; [nao verificado]
-  selo_leitores_no_mesmo_numero:2)
-    { grep -q "^SELO VERMELHO: [0-9][0-9]* divergencia(s)" "$log" &&
-      ! grep -q "sem medicao valida" "$log"; } || rc=1 ;;
-  auditar_invariantes_chamados:0|auditar_invariantes_chamados:2)
-    grep -q "^ERR " "$log" && rc=1 ;;
-esac
-```
-
-**B2 — O primeiro carimbo quitado continua sem base.**
-- Após a primeira completa, um incremental bem-sucedido recoloca os pendentes. Todos os pousos, inclusive inertes, passam a ser recusados por ausência de base. `bin/sombra.sh:215,476-481,587-589,648-650`.
-- Mover `local base` e `base="$(git rev-parse HEAD)" || falhou "commit da arvore ensaiada"` para imediatamente após o `fi` da linha 481. Eliminar o carimbo isolado da linha 480 e acrescentar `"SOMBRA_BASE_COMMIT=$base"` ao carimbo final da linha 587. [nao verificado]
-
-**B3 — Incremental fracassado pode receber certificação inteira.**
-- A cópia altera o banco antes da máscara e do selo pessoal. Se estes falharem, permanece o OK anterior. A completa aceita esse estado e pode quitar os pendentes. `bin/sombra_incremental.sh:68-77`, `bin/sombra.sh:215-230,707-713`.
-- Mover `local st_ant; st_ant="$(sed -n 's/^SOMBRA_STATUS=//p' "$STAMP")"` da linha 227 para antes da 215. Trocar a linha 215 por `carimbar "SOMBRA_PENDENTES=\"$SOMBRA_PENDENCIAS\"" "SOMBRA_STATUS=FALHOU" || falhou "carimbo do incremental"`. O carimbo final restaura o status anterior após o selo.
-
-### 3. Primeiro dia
-
-- **Aceita o formato antigo**, desde que seja de hoje, OK e o banco responda. Campo ausente significa pendência. A base só é exigida pelo portão de pouso. `bin/sombra.sh:133-138,605-630,648-650,707-708`.
-- Regenera a lista vigente, encontra o primeiro dos dois comandos, conserva o prefixo do TSV anterior e roda todo o restante. Se o prefixo divergir da lista vigente, reprova. `bin/sombra.sh:497-518,579-585`.
-- Terminando com sucesso, grava pendentes vazios, republica a captura e libera `--conferir`, ressalvados B1 e B2. Existência do TSV correto de hoje [nao verificado]. `bin/sombra.sh:584-592,643-644`.
-- A madrugada seguinte refaz a cópia, rearma os pendentes e registra HEAD no bloco reduzido. Término antes das 04:45 [nao verificado]. `app/config/crons.py:403-404`, `bin/sombra.sh:361,476-481`.
-- Falha técnica impede repetir diretamente `--completa`. A recuperação prevista é `--refazer && --bloco && --completa`, ou restaurar o instrumento anterior se a janela acabou. `bin/sombra.sh:678-713`.
-
-### 4–5. Horário e interrupção
-
-- Trava exclusiva, espera padrão de 1.800 segundos. A hora é conferida depois de adquirir a trava. Com estimativa de 55 minutos, começar até 22:25, ou solicitar a trava até 21:55 considerando a espera máxima. Prazo real [nao verificado]. `bin/sombra_trava.sh:18-35`, `bin/sombra.sh:704-706`.
-- Carimbo atômico e prefixo recuperável. O teste de interrupção comprova ambos no dublê. Não há restauração do banco ao ponto anterior ao sufixo. Repetibilidade de todas as escritas e encerramento do container sob `kill` real [nao verificado]. `bin/sombra.sh:90-104,195-205,510-511`, `bin/tests/test_sombra_pendentes.sh:100-105`.
-
-### 6–8. Leitores, testes e tamanho [nao verificado]
-
-- O parser Python aceita campos adicionais. Os consumidores de dinheiro exigem inteiro. `app/core/sombra_cobertura.py:15-23`, `bin/trava.sh:52`, `bin/simular_folha.sh:68`, `bin/diff_janela_he_total.sh:19`.
-- As asserções antigas de status, retorno e publicação continuam presentes. Os selos de captura e guarda única são compatíveis por leitura. `bin/tests/test_sombra_bloco_falhou_rc.sh:75-87`, `bin/tests/test_sombra_captura_teste.sh:44-63,85-99`, `bin/tests/test_sombra_guarda_num_sitio.sh:25-33`.
-- A prova fornecida registra 20 mutantes detectados e um sobrevivente explicado pelo tratamento externo. Faltam casos para B1–B3. O teste usa comandos e banco simulados. `x_5_prova.txt:2-24` (anexo), `bin/tests/test_sombra_pendentes.sh:16-53,109-117`.
-- **Teto respeitado.** 147 linhas adicionadas ao instrumento e 120 aos testes, contando as duas adicionadas ao selo antigo. `x_5_prova.txt:31-38` (anexo). [nao verificado]
-
-### Fila
-
-- **Q1 — Esteiras históricas:** corrigir leitores antigos se reativados. Atividade atual [nao verificado]. `fatias_agendadas/o135-teto20/esteira.sh:81`, `fatias_agendadas/abono-no-ar/esteira.sh:30`.
-- **Q2 — Prazo:** impedir que a completa iniciada antes das 23:20 atravesse a janela noturna. `bin/sombra.sh:704-706`.
-- **Q3 — Medição:** confirmar redução efetiva da duração noturna. `bin/crons_duracao.py:96-116`.
-- **Q4 — Interrupção real:** provar repetibilidade do banco e republicação da captura após interrupção entre carimbo e publicação. `bin/sombra.sh:587-592,713`.
-
-_8764 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8765 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
