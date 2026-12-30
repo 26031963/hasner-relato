@@ -1,7 +1,108 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 07:13** · publicado em **30/12/2026 07:15** (UTC-3)
+> Ultima resposta processada: **30/12/2026 07:18** · publicado em **30/12/2026 07:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 07:18 · sessao 263543171c2c · CENTRAL-DE-ACAO-LISTA-F5 · sonda · origem=Code
+
+RESUMO: mesma classe sim | seguram 2 | reduzir | conta final 350/350 e 450/450 | proximo: aplicar a redução e conferir as provas | onde: app/chamados/views.py:240
+
+## 1. A abertura pelo site
+
+**(a) Alcance medido pela sonda fornecida.**
+
+| Período | Chamados | Sem fala gravada | Pessoas |
+|---|---:|---:|---:|
+| Total | 961 | 789 | 341 |
+| Vivos hoje | 286 | 242 | 137 |
+| Últimos 30 dias | 56 | 50 | 36 |
+| Últimos 60 dias | 102 | 90 | 58 |
+| Últimos 90 dias | 225 | 206 | 123 |
+
+Fonte: dado raspado `sonda.py`, hash `a48ecfa0085d0197`. Conferência independente [nao verificado].
+
+Das 137 pessoas, 99 têm fala em outro chamado vivo. Restam 38 sem essa compensação. Se essas falas estão por ler e pertencem à fila padrão [nao verificado]. Pessoas distintas por mês civil [nao verificado]. Minutos e impacto por competência [nao verificado].
+
+**(b) Antes e depois.**
+
+- O resumo antigo mostrava nome, contagens por verbo, data mais antiga e assuntos na expansão. Nenhuma última mensagem ou contagem de mensagens. `app/templates/chamados/partials/_lista_resumo.html:24-90` (base de x_5).
+- A detalhada já mostrava a última nota, quando existente, e contava followups. A descrição da abertura ficava fora dessa contagem. `app/templates/chamados/partials/_lista_chamados.html:58-60,89-93`, `app/chamados/services/painel.py:381-390`.
+- O DP continua tendo acesso à descrição pelo fio. O chamado elegível continua na lista, agrupado por pessoa, com nome, etapa e dias. `app/templates/chamados/partials/modal_fio.html:500-504`, `app/templates/chamados/partials/_lista_resumo.html:47-65`.
+- A peça introduz **Sem conversa** e omite a abertura de Mensagens quando inexiste followup pertinente. Outros chamados da pessoa podem fornecer uma fala. `app/chamados/services/painel.py:238-242,505-521`.
+
+**(c) SEGURA.** A perda de fala na funcionalidade nova viola a entrega obrigatória dos itens 3c e 3d do aval x_1. O PRINCIPIO também bloqueia defeito provado no caminho da fatia. `CLAUDE.md:166-171`. O alcance fornecido supera dez pessoas.
+
+## 2. Menor troca de produto
+
+Inserir imediatamente antes do retorno de sucesso em `app/chamados/views.py:240`.
+
+```python
+        _nota.anexar_ocorrencia(local, descricao, tipo='abertura_pelo_colaborador', autor_tipo='colaborador', autor_user=request.user, origem_mensagem_dp='pessoa')
+```
+
+Uma entrada. O import existe na linha 29. A view possui o autor autenticado. O serviço `abrir_chamado_local` não recebe esse autor. `app/chamados/views.py:29,223-240`, `app/chamados/services/abertura.py:19-21`. A chamada segue o molde de `app/api/views.py:2149`.
+
+**Efeitos comprovados pelo código:**
+
+- Fio DP, fio individual e cartão do colaborador exibem o conteúdo duas vezes, na descrição e na nota. `app/templates/chamados/partials/modal_fio.html:500-525`, `app/templates/chamados/fio_colaborador.html:234-255`, `app/templates/chamados/partials/_card_atendimento.html:38-56`.
+- Detalhe local e detalhe GLPI do titular também duplicam a apresentação. `app/templates/chamados/detalhe_local.html:75-116`, `app/templates/chamados/detalhe.html:67-108`, `app/chamados/views.py:311-319`.
+- Ficha exibe assunto e notas. A descrição não é repetida nesse componente. `app/templates/colaboradores/partials/msgs_lista.html:1-13`.
+- Aplicativo recebe descrição e nota no JSON, como já acontece na abertura pelo aplicativo. Renderização nativa [nao verificado]. `app/api/views.py:1124-1155,2137,2149`.
+- Relatórios HTML e PDF repetem o texto. `app/templates/relatorios/historico_chamados.html:134-145`, `app/relatorios/pdf_chamados.py:130-149`.
+- Não há push adicional na porta da nota. O push da abertura já existe. A nota nasce por ler pelo DP, sem constituir aviso de mensagem nova ao próprio titular. `app/chamados/services/nota.py:85-117`, `app/chamados/services/abertura.py:68-87`, `app/chamados/models.py:1900-1902`, `app/chamados/services/pergunta_no_app.py:134-141`.
+
+Nenhuma asserção de quantidade de notas conflitante encontrada nos testes de abertura web pesquisados. `app/chamados/tests/test_views.py:101-121`, `app/chamados/tests/test_abrir_chamado_caracterizacao.py:51-146`, `app/chamados/tests/test_form_catalogo.py:62-98`. Execução [nao verificado].
+
+A troca cura novas aberturas elegíveis. Os 789 registros anteriores permanecem sem nota de abertura, pois a escrita ocorre somente no POST novo. `app/chamados/views.py:193-240`.
+
+## 3. A linha que sai
+
+Em `app/chamados/services/painel.py:478-479`, substituir as duas atribuições por:
+
+```python
+        v = v if (v := _part['mapa'].get(c_id)) in ORD else 'registro'
+```
+
+Equivalência para Validar, Cobrar, Decidir, registro, arquivado, histórico, `None` e chave ausente. `app/chamados/catalogo/natureza.py:57-75`, `app/chamados/services/verbos.py:46-52`.
+
+As sobras `g.chamados` e `g.tem_proposta` podem ser simplificadas, mas ambas ocupam linhas com conteúdo necessário. A substituição delas não recupera linha de entrada. `app/templates/chamados/partials/_lista_resumo.html:49,53`.
+
+**Produto: 350 − 1 + 1 = 350/350.** Numstat final [nao verificado].
+
+## 4. Teste [nao verificado]
+
+Em `app/chamados/tests/test_origem_mensagem_dp.py:138`, acrescentar ao final da tupla do laço, antes do fechamento:
+
+```python
+, ('abrir', 'chamados', {'assunto': 'Dúvida web', 'descricao': 'Abertura web do titular'})
+```
+
+Na linha 140, substituir pela asserção:
+
+```python
+            self.assertIsNone(self._origem(ChamadoColaborador.objects.get(followups__conteudo=dados['descricao']), dados['descricao'], 'pessoa', 'colaborador', titular).lido_dp_em)
+```
+
+O teste passa pela porta real e exige uma nota com autor, origem e leitura corretos. `app/chamados/tests/test_origem_mensagem_dp.py:61-69`. As provas da Central já exercitam esses campos. `app/chamados/tests/test_central_rapida.py:126-179`.
+
+**Teste: 450 − 1 + 1 − 1 + 1 = 450/450.** Numstat final [nao verificado]. [nao verificado]
+
+## 5. GLPI
+
+**LISTA.** A integração remota preexistente grava comentários diretamente no GLPI, enquanto a Central consulta notas locais. A cura envolve também a composição do detalhe para evitar duplicidade. Ocorrência efetiva de comentário perdido em produção [nao verificado]. `app/chamados/views.py:315-319,330-364`, `app/chamados/services/painel.py:505-514`, `CLAUDE.md:169-174`.
+
+## 6. Decisão
+
+**REDUZIR**, conforme `CLAUDE.md:232-235,277-281`.
+
+Lista fechada de alterações:
+
+- Produto: `views.py:240` e `painel.py:478-479`.
+- Teste: `test_origem_mensagem_dp.py:138,140`. [nao verificado]
+
+Refazer RED da abertura web, conferência de autoria, leitura, inclusão em Mensagens e última fala, exclusão da nota automática, ensaio externo integral, numstat e suíte do comboio. A duplicação visual demonstrada deve constar expressamente da conferência de regressão antes do pouso. `CLAUDE.md:166-175`. Resultados [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 07:13 · sessao ec95f9a38698 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -2525,12 +2626,4 @@ Antes do pouso, conferir o numstat, anexar as provas faltantes, demonstrar a fra
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 06:22 · sessao e80c71ced684 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: achado | bloqueia [nao verificado] | lista [nao verificado] | proximo: concluir verificação de paridade | onde: app/chamados/views_resolver.py:53
-
-Os anexos registram a correção da porta ADMIN e a aprovação dos testes corrigidos. A conferência independente do código da cópia permanece [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_8703 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8704 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
