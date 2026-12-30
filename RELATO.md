@@ -30424,3 +30424,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 14:15 colhido FOLHA-FATIA-2-A-3012-1411 logs/avais/FOLHA-FATIA-2-A-3012-1411/r.rc (14:14 rc=0): conferência verde, recibo gravado
 - 14:15 PUXADA FOLHA-GESTAO-ETAPA-4 -> vaga: construtor_f2, a gaveta da Resolver aberta pelo nome na Folha, 200 e 300 em linha nova
 - 14:15 colhido GPS-POSTO-TETO-B-3012-1411 logs/avais/GPS-POSTO-TETO-B-3012-1411/r.rc (14:14 rc=0): conferência verde, recibo gravado; construtor_gps8 na vaga
+- 14:18 colhido CENTRAL-DE-ACAO-LISTA-F5 r_c57e/r.rc (14:17 rc=0): 543 testes do código certo verdes nas duas pistas e os defeitos plantados do comboio pegos; largadas as leituras finais das peças 2 e 3 e o pouso c57/pouso
+- 14:18 colhido CENTRAL-DE-ACAO-LISTA-F5 c57/montagem/r.rc (14:18 rc=0): 24 de 24 conferências verdes, import tardio contra o ar e os cinco censos em cada peça

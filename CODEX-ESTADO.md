@@ -1,7 +1,162 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 14:16** · publicado em **30/12/2026 14:15** (UTC-3)
+> Ultima resposta processada: **30/12/2026 14:21** · publicado em **30/12/2026 14:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 14:21 · sessao 240a1c9cceb7 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
+
+RESUMO: achado | bloqueia 4 | saldo 1 | cabe nao | proximo: encerrar pelo item (3) | onde: CLAUDE.md:277-281
+
+**1. B1 — Pergunta ressuscitada após transferência**
+
+- **Antigo:** o C20 já consulta a empresa atual. A novidade é o arquivo guardar uma pergunta cujo silêncio pode desaparecer antes da devolução. `app/chamados/juizes.py:1224,1232`.
+- **Produtor:** editar cadastro permite mudar empresa mesmo com disputa aberta. Transferir posto tem guarda de disputa. A medida encontrou zero vínculos cruzados e zero trilhas recentes. `app/colaboradores/views.py:1517-1524,1598,1634,1692`; `x_2_medida.txt:5-6`.
+- **Estrago:** pergunta de disputa mista reaparece como pendente no aplicativo. Pode voltar a receber resposta. Dinheiro alterado [nao verificado]. `app/chamados/services/pergunta_no_app.py:127`.
+- **BLOQUEIA:** existe porta de produção pertinente. Aplica-se também “Duvida bloqueia”. `CLAUDE.md:169-171`.
+
+**Cura proposta — 18 linhas de produto:**
+
+Em `app/chamados/juizes.py:1208`, inserir seis linhas:
+
+```python
+    guardados = {}
+    ids = {getattr(p, 'pk', None) for p in perguntas or ()} - {None}
+    if ids and not acervo:
+        for em, pks in CompetenciaArquivada.objects.filter(arquivado_em__isnull=False).values_list('arquivado_em', 'alcance__perguntas'):
+            for pk in ids.intersection(pks or ()):
+                guardados[pk] = max(em, guardados.get(pk, em))
+```
+
+- `:1232` inserir `guardado = guardados.get(getattr(perguntas[i], 'pk', None)) if perguntas else None` e trocar `(fechado, arquivado)` por `(fechado, arquivado, guardado)`. **2 linhas.**
+- `:1368` trocar `dias_trancados(pares)` por `dias_trancados(pares, perguntas=perguntas)`. **1 linha.**
+- `app/chamados/services/carga_pergunta_viva.py:78` acrescentar os imports `dias_trancados, _dia_de_turno_da_pergunta`. Em `:88` trocar a atribuição por `self._dias_trancados = dict(zip((p.pk for p in perguntas), dias_trancados(` e a continuação `[(p.disputa.colaborador, _dia_de_turno_da_pergunta(p)) for p in perguntas], perguntas=perguntas)))`. Em `:146` trocar o retorno por `return self._dias_trancados[p.pk]`. **4 linhas.**
+- `app/chamados/services/raiox.py:165` importar `JSONArray` de `django.db.models.functions`. Em `:168-170`, substituir o EXISTS por:
+
+```python
+        arquivo = Exists(CompetenciaArquivada.objects.filter(arquivado_em__isnull=False).alias(mes_absoluto=F('ano') * 12 + F('mes')).filter(
+            Q(empresa_id=OuterRef('disputa__colaborador__empresa_id'), mes_absoluto__gte=mes_civil, mes_absoluto__lte=mes_civil + 1) |
+            Q(alcance__perguntas__contains=JSONArray(OuterRef('pk')))))
+```
+
+- `:175` acrescentar `perguntas=candidatas` à chamada. **5 linhas em raiox.**
+- RED: no cenário misto de `app/chamados/tests/test_arquivo_competencia.py:142-162`, trocar empresa pelo POST de cadastro, conferir empresa gravada, C6 avulso, lote, aplicativo e créditos, retornar à empresa original e continuar a prova. **13 linhas propostas.** Execução, dublês e custo adicional [nao verificado]. A cura isolada já excede as sete linhas disponíveis.
+
+**2. B2 — Dois arquivos capturam o mesmo chamado**
+
+- **Novo:** o fechamento antigo recalcula a competência, mas a duplicação de alcance gravado nasce nesta peça. `app/chamados/services/competencia_trancada.py:107,197,281`.
+- **Produtor:** arquivar novembro enquanto outro administrador confirma outubro antes de terminar o encerramento. A medida encontrou 19 chamados com perguntas vivas em mais de um mês arquivável. Frequência da corrida [nao verificado]. `x_2_medida.txt:3`; `app/chamados/services/competencia_trancada.py:242,290`.
+- **Estrago:** dois alcances guardam o mesmo PK. Devolver um mês pode deixar o chamado retido pelo outro. Há trilha dos atos. `app/chamados/juizes.py:2703-2706`; `app/chamados/services/competencia_trancada.py:286,405`.
+- **BLOQUEIA:** “mistura dado em silencio”. `CLAUDE.md:166-167`.
+
+Cura na origem, `app/chamados/services/competencia_trancada.py`, **2 linhas que entram**.
+
+- `:196` trocar a atribuição de `ativos` por `ativos = {(a, m): al.get('chamados', {}) for a, m, al in CompetenciaArquivada.objects.filter(empresa_id=empresa_id, arquivado_em__isnull=False).values_list('ano', 'mes', 'alcance')}`.
+- `:204` trocar `if chave not in ativos or calado:` por `if (chave not in ativos or calado) and not any(str(ch.pk) in ids for outra, ids in ativos.items() if outra != chave):`.
+- RED: em `app/chamados/tests/test_arquivo_competencia.py:110`, acrescentar pergunta de outubro à disputa. Substituir `:114` por seis linhas que suspendem o disparo, arquivam novembro e outubro, conferem ausência do PK no alcance de outubro e executam o encerramento da geração de novembro. Preservar a prova de devolução em `:124-126`. **7 entram, 1 sai.** Execução [nao verificado].
+
+**3. B3 — Seletor de status devolve chamado individual**
+
+- **Antigo:** a transição humana permite reabrir chamado. A regressão é permitir furar a devolução mensal obrigatória. `app/chamados/models.py:158-174`; `app/chamados/views_arquivar.py:82-83`.
+- **Produtor:** seletor do detalhe pelo [nome]. Há 18 trocas históricas, três para aberto. Quantas envolveriam arquivados [nao verificado]. `app/templates/chamados/detalhe_local.html:393`; `app/chamados/catalogo/motor.py:151-157`; `x_2_medida.txt:10`.
+- **Estrago:** apaga via e carimbo de encerramento, deixando o estado incompatível com o arquivo. Há trilha. `app/chamados/models.py:290-296,340-347`.
+- **BLOQUEIA:** “entrega obrigatoria [...] da fatia nao cumpridos”. `CLAUDE.md:168`.
+
+Inserir após `app/chamados/models.py:162`, **2 linhas**:
+
+```python
+            if self.via_encerramento == 'competencia_arquivo':
+                raise ValueError('Este chamado saiu com o mês inteiro. Devolva o mês.')
+```
+
+RED: em `app/chamados/tests/test_arquivo_competencia.py:214`, acrescentar quatro linhas, login de superusuário, POST em `chamados:detalhe_local` com `novo_status='aberto'`, conferência da recusa no `HX-Trigger` e da via preservada. Execução [nao verificado].
+
+**4. B4 — Arquivar produz escrita financeira**
+
+- **Antigo:** o encerramento pela tranca já dispara o mesmo ouvinte. `app/chamados/services/competencia_trancada.py:338`; `app/chamados/signals.py:143-158`.
+- **Produtor:** duas regularizações confirmadas sem batida, ambas de pessoas com disputa aberta. Arquivar a última disputa aberta pode liberar a materialização. `x_2_medida.txt:7-8`; `app/chamados/services/regularizacao_ext.py:117-125,214-228`.
+- **Estrago:** cria, corrige ou remove batidas, recompõe turnos e pode recalcular competência exportada. A devolução do arquivo não desfaz isso. `app/chamados/services/regularizacao_ext.py:67-94,133-156`; `app/ponto/registro_batida.py:201-236`; `app/ponto/services/fechamento.py:707-713`; `app/chamados/services/competencia_trancada.py:389-423`.
+- **BLOQUEIA:** entrega obrigatória da regra (b) do contrato. Alteração monetária efetiva [nao verificado]. `x_4_contrato.md`, seção 6; `CLAUDE.md:166-168`.
+
+**Cura direta — duas linhas:**
+
+- `app/chamados/signals.py:143` trocar `if raw or created or not instance.fechada_em:` por `if raw or created or not instance.fechada_em or getattr(instance, 'motivo_fechamento', '') == 'competencia_arquivo':`.
+- `app/chamados/services/becos.py:22` acrescentar `and getattr(ch, 'via_encerramento', '') != 'competencia_arquivo'` ao retorno. O beco pode fechar ordinariamente antes do encerramento da disputa pelo arquivo. `app/chamados/models.py:358`; `app/chamados/services/becos.py:58-63`.
+
+**Ao devolver:** C6 vivo reabre a disputa e o futuro fechamento ordinário retoma a regularização. Se C6 deixou de estar vivo, a regularização pode ficar confirmada sem novo gatilho. As portas de confirmação procuram estado `aguardando`. Incidência [nao verificado]. `app/chamados/services/competencia_trancada.py:420`; `app/chamados/views_regularizacao.py:201-205`.
+
+**Há outros caminhos**, que exigem fechar mais quatro linhas:
+
+- `app/chamados/signals.py:167` aplicar a mesma guarda de motivo do `:143`. S144 pode materializar carimbos e emitir evento indireto. `app/chamados/services/materializacao.py:2610-2637`.
+- `app/chamados/signals.py:388` trocar `if raw or created:` por `if raw or created or instance.via_encerramento == 'competencia_arquivo':`. O filho encerrado pode acordar reconciliação financeira. `app/chamados/reconciliador.py:647-668`.
+- `app/chamados/signals.py:202` trocar a leitura por `instance._b5_status_antes, instance._b5_via_antes = ChamadoColaborador.objects.filter(pk=instance.pk).values_list('status_local', 'via_encerramento').first() or (None, None)`.
+- `:224` trocar `if candidato:` por `if candidato and getattr(instance, '_b5_via_antes', '') != 'competencia_arquivo':`. O evento da devolução pode chegar ao reconciliador depois do cartório calado. `app/chamados/reconciliador.py:1698-1712,1780-1804`.
+
+RED direto: ampliar `app/chamados/tests/test_arquivo_competencia.py:241-257` com regularização confirmada e item de batida. Confirmar arquivo, executar callbacks entre encerramento do chamado e disputa, conferir motivo, zero batidas, regularização confirmada e disputa reaberta ao devolver. **16 entram, 2 saem.** Provas adicionais das demais cascatas [nao verificado].
+
+**5. B5 — Mistura de versões no pouso** [nao verificado]
+
+- **Novo:** importação tardia antiga passa a exigir modelo novo e a gaveta exige rota nova. `app/chamados/services/competencia_trancada.py:37`; `app/ponto/services/fechamento.py:1812,1832`; `app/chamados/urls.py:44`.
+- **SALDO de código, zero linhas.** Falta recibo do degrau 1 nas três cascas já aquecidas, inclusive saída dos avulsos sobreviventes. O protocolo informado cobre essa necessidade. Resultado efetivo [nao verificado]. `bin/deploy.sh:302-307,330-351`; `CLAUDE.md:167-168`.
+
+**6. Fila 3 — O teste cai** [nao verificado]
+
+A diferença exigida de uma chamada fica zero, pois as portas chamam `_marcos_do_periodo`. Execução [nao verificado]. `app/chamados/tests/test_e4b_c4_orm.py:135-138`; `app/chamados/juizes.py:1227`.
+
+Trocar em `app/chamados/tests/test_e4b_c4_orm.py`, **6 linhas**:
+
+- `:48,158` — `from ponto.services import fechamento` → `from chamados import juizes`.
+- `:57,174` — `fechamento.periodo_trancado` → `juizes._marcos_do_periodo`.
+- `:95,187` — `mock.patch.object(fechamento, 'periodo_trancado', side_effect=periodo)` → `mock.patch.object(juizes, '_marcos_do_periodo', side_effect=periodo)`.
+
+**Conta e decisão**
+
+Em `app/chamados/tests/test_arquivo_competencia.py`, identifiquei 16 linhas recuperáveis sem retirar asserções:
+
+- B2 — quatro linhas vazias `:4,10,21,25` e reunir as asserções `:100-101,118-119`. Economiza 6.
+- B3 — reunir as asserções de `:115-117,125-126,155-156`. Economiza 4.
+- Fila 3 — reunir em tuplas as asserções de `:169-170,233-234,387-388,401-402,404-406`. Economiza 6.
+- B1 e B4 — cortes equivalentes restantes, preservando todas as provas, [nao verificado].
+
+**Produto:** 393 + 18 + 2 + 2 + 6 = **421/400**.  
+**Teste:** 500 + 46 − 3 − 16 = **527/500**, antes das provas adicionais de B4. Certificação final [nao verificado]. [nao verificado]
+
+**DECISÃO:** encerrar esta peça pela saída do item (3). Usar a gaveta existente e a lista ao DP. A operação dos 166 chamados pela tranca antiga já tem aval próprio. `CLAUDE.md:270-281`; `app/chamados/views_arquivar.py:60,185`; `x_3_aval.txt:1`.
+
+PERGUNTAS DE LEI: 0
+
+## 30/12 14:20 · sessao 6bd093bdaab5 · - · - · origem=Ronald (tmux)
+
+**B4 bloqueia.** Arquivar fecha disputa e dispara a materialização de regularizações confirmadas. A via antiga da tranca já tinha esse efeito. Há duas regularizações potencialmente alcançáveis na medida fornecida. O cruzamento efetivo com os meses arquiváveis permanece [nao verificado]. `app/chamados/services/competencia_trancada.py:338`, `app/chamados/signals.py:135-158`, `app/chamados/services/regularizacao_ext.py:214-232`.
+
+O conserto direto exige duas linhas de produto.
+
+- `signals.py:143`: acrescentar `or getattr(instance, 'motivo_fechamento', '') == 'competencia_arquivo'` à guarda.
+- `services/becos.py:22`: acrescentar `and getattr(ch, 'via_encerramento', '') != 'competencia_arquivo'` ao predicado `_resolv`.
+
+A segunda linha impede que a relavra S2 feche a disputa por `veredito` entre o encerramento do chamado e o da disputa, escapando da primeira guarda. `app/chamados/models.py:357-366`, `app/chamados/veredito_lavrado.py:288`, `app/chamados/signals.py:255-266`, `app/chamados/services/becos.py:58-63`.
+
+Ao devolver, a disputa reabre se houver pergunta viva. O posterior fechamento ordinário retoma a regularização. Se nenhuma pergunta continuar viva, existe risco de regularização confirmada permanecer sem gatilho. As três portas de confirmação exigem estado `aguardando`. `app/chamados/services/competencia_trancada.py:419`, `app/chamados/models.py:2738-2745`, `app/chamados/views_regularizacao.py:201`, `app/api/views.py:2997`, `app/api/views_core.py:1302`.
+
+Outras cadeias condicionais incluem reconciliação do pai, carimbos S144 e evento da célula emitido na devolução. Sua incidência real está [nao verificado]. Suprimir também essas cadeias exigiria pelo menos quatro entradas adicionais. `app/chamados/signals.py:162-181,219-243,386-405`, `app/chamados/reconciliador.py:647-668,1698-1712`.
+
+O RED pelas portas existentes, incluindo captura dos callbacks entre fechamento do chamado e disputa, foi entregue ao agente principal. Execução [nao verificado].
+
+## 30/12 14:18 · sessao 2e2905379fd7 · - · - · origem=Ronald (tmux)
+
+**B1 — BLOQUEIA.** A tranca antiga já julgava pela empresa atual, mas o novo arquivo guarda perguntas que deveriam continuar caladas até a devolução. O cadastro permite trocar empresa inclusive com disputa aberta (`app/colaboradores/views.py:1517-1524,1598,1634`). A pergunta de disputa mista pode retornar como pendente (`app/chamados/juizes.py:1224,1644,1717-1718`, `app/chamados/services/pergunta_no_app.py:127`). Zero casos observados no dado fornecido não demonstra ausência do produtor. Aplica-se `CLAUDE.md:167-171`.
+
+A correção proposta ao pai alcança o C20 avulso e em lote, a carga C6 e o crédito da Central, com 18 linhas de produto e 13 de teste. Execução e custo [nao verificado]. [nao verificado]
+
+**B3 — BLOQUEIA.** A transição antiga permite reabrir chamado fechado pelo [nome]. O arquivo novo exige a devolução do mês inteiro (`app/chamados/catalogo/motor.py:151-157`, `app/chamados/views_arquivar.py:82-83`). A porta do detalhe apaga a via e o carimbo de encerramento (`app/chamados/models.py:158-174,290-296`), com trilha (`:340-347`). A regra aplicável é a entrega obrigatória da fatia (`CLAUDE.md:168`).
+
+Inserir duas linhas em `app/chamados/models.py` após a linha 162:
+
+```python
+            if self.via_encerramento == 'competencia_arquivo':
+                raise ValueError('Este chamado saiu com o mês inteiro. Devolva o mês.')
+```
+
+O teste pelo POST real, com superusuário, exige quatro linhas e foi entregue ao pai. A devolução mensal continua usando `reabrir`, porta distinta. Execução [nao verificado]. [nao verificado]
 
 ## 30/12 14:16 · sessao 8661b8c6ab32 · - · - · origem=Ronald (tmux)
 
@@ -501,239 +656,4 @@ Diff pronto na cópia, sem commit. [nao verificado]
 
 Resultado do selo após a cura [nao verificado]. Certificação a cargo do Code.
 
-## 30/12 13:31 · sessao 1b40197fb47d · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar suíte e RED | onde: app/chamados/tests/test_central_rapida.py:154
-
-- **N-1.** Dois avisos inseridos antes do primeiro `self.get()`, ambos com `lido_dp_em=None`. Conferências preservadas. `app/chamados/tests/test_central_rapida.py:154-157`
-- **N-2.** Antes: 222 linhas. Depois: 222 linhas. `app/chamados/tests/test_central_rapida.py:222`
-- **N-3.** Diff restrito ao teste indicado, sem alterações no produto. `app/chamados/tests/test_central_rapida.py:154-155`
-
-**RED esperado:** retirar `autor_tipo='colaborador'` em `app/chamados/services/painel.py:240` faz a contagem subir de 1 para 2. [nao verificado]
-
-Diff pronto, sem commit. Suíte e RED pendentes de certificação. [nao verificado]
-
-## 30/12 13:30 · sessao 403cba6e7940 · FOLHA-GESTAO-ETAPA-4 · leitura · origem=Code
-
-RESUMO: achado | cabe nao | produto ~690 | teste ~275 | proximo: fechar teto da extracao e escrever RED | onde: app/templates/chamados/partials/_js_resolver.html:24
-
-O `x_1_aval.txt` não está na cópia. As referências a ele usam as linhas do anexo fornecido. O hash e a contagem efetiva do futuro diff estão [nao verificado].
-
-## 1. Já faz?
-
-- Na Folha, clicar no nome abre `painel_colaborador`, com mês e ano escolhidos. A seta abre os detalhes do fechamento. Isso vale também em colunas. `app/templates/folha/_gestao_lista.html:27-43`, `app/templates/folha/_gestao_colunas.html:10-17`.
-- A Resolver já tem gaveta, decisões, conversa, calendário, troca de plantão, GPS, mensagens de recusa e releitura após gravar. Tudo pode ser reaproveitado. `app/templates/chamados/partials/_js_resolver.html:513-725,786-995`.
-- A gaveta genérica já oferece largura adaptável, descarte de respostas atrasadas e fechamento por Esc. Falta devolver o foco ao nome que a abriu. `app/templates/core/_drawer_generico.html:13-52,86-102`.
-
-## 2. Quanto afeta e quem usa
-
-- Impacto autorizado de **0 colaboradores, 0 minutos, nenhuma competência alterada pelo pouso**. As decisões continuam gravando pelas portas existentes. `x_1_aval.txt:3,15`, `app/chamados/views_resolver.py:638-690`.
-- Folha exige `ver_folha`. A ficha atual exige `ver_cadastro`. Resolver exige gestor e `ver_saude_sistema`. `app/folha/views_gestao.py:31-34,341`, `app/colaboradores/mixins.py:348-371`.
-- Gestor é staff ou membro dos grupos `dp_rh`, `gestor`, `admin_ti`. Na semeadura padrão, DP tem Folha e TI tem ambas as permissões. Direitos efetivamente concedidos em produção [nao verificado]. `app/chamados/views.py:40,51-54`, `app/colaboradores/mixins.py:393-425`.
-
-## 3. A peça própria
-
-A divisão proposta preserva uma única implementação dos gestos da gaveta.
-
-| Parte | Destino e referência atual |
-|---|---|
-| POST, mensagens, travas, reenvio incerto, releitura | Peça compartilhada. `_js_resolver.html:261-289,513-725` |
-| Espelho, popovers, troca, GPS | Peça compartilhada. `_js_resolver.html:786-819,847-900,914-995` |
-| Filtros, histórico, atualização da lista | Coordenador exclusivo da Resolver. `_js_resolver.html:24-258` |
-| Próxima pessoa, antecipação, remoção de linha, diferenças de contadores | Coordenador da Resolver. `_js_resolver.html:291-511` |
-| Cobrança e validação em massa | Coordenador da Resolver. `_js_resolver.html:727-784` |
-
-Referências da tabela relativas a `app/templates/chamados/partials/`.
-
-- As dependências da lista incluem `#tela-resolver`, `data-pessoa`, `data-contados`, `data-abrir-pessoa`, `atualizarLista`, `avancar`, `antecipar`, `listaMudou` e `atualizarListaCompleta`. `app/templates/chamados/partials/_js_resolver.html:24-258,291-555`.
-- A Folha fornece sua abertura e sua reação à decisão. A Resolver conserva seu coordenador, incluindo as proteções contra concorrência entre POST, navegação e releitura. `app/templates/chamados/partials/_js_resolver.html:637-674`.
-- A peça nova deve ter `<script>` completo ou ser JS próprio, para continuar coberta pelo selo de fonte. `app/core/selo_js.py:46-59`.
-
-## 4. Sem caso
-
-Hoje `pessoa` devolve HTML com zero casos, `espelho_url` vazio, a mensagem de ausência de casos e o botão Próxima pessoa. Na abertura normal da Resolver, o JS avança quando confirma zero. `app/chamados/views_resolver.py:519-585`, `app/templates/chamados/partials/_resolver_pessoa.html:9-24,66-69,234-244`, `app/templates/chamados/partials/_js_resolver.html:353-378`.
-
-Proposta para a Folha:
-
-- Reutilizar a rota e o partial atuais. Em zero caso, carregar `calendario_ponto` com `modo=competencia`, mantendo a gaveta aberta. Ocultar Próxima pessoa e Atualizar a lista. `x_1_aval.txt:15`, `app/chamados/views_resolver.py:555-566`.
-- Gerar no servidor um envelope assinado com usuário, tenant, pessoa, mês, ano e motivo escolhido. Validá-lo junto das permissões. Há precedente de assinatura em `app/chamados/views_resolver.py:322-324,363-365`.
-- Propagar o envelope em `busca`, usado pelos endereços internos e pelas releituras. `app/templates/chamados/partials/_resolver_pessoa.html:9-15,48,58,75`.
-- Respeitar também o direito existente de abrir o calendário. `app/colaboradores/views.py:2263-2267`.
-
-## 5. Período e motivo
-
-O servidor usa `janela_fechamento(mes, ano, colab.empresa)` e entrega `de_data` e `ate_data` em ISO ao leitor da Resolver. Inclusive em Todas as empresas, vale o corte da pessoa. `app/ponto/janelas.py:22-34,66-69`, `app/chamados/views_resolver.py:119-145`.
-
-Com bloco escolhido, proponho passar seu rótulo ao filtro existente. Batida, Escala, Ausência e HE coincidem. Cadastro e Sem causa caem no filtro padrão pelo sanitizador existente. Sem bloco escolhido, a gaveta abre sem filtro de motivo. `app/folha/retrato_folha.py:1036-1043`, `app/chamados/catalogo/modulos.py:204-214`, `app/chamados/views_resolver.py:127`.
-
-## 6. Resolvido agora e direito
-
-- Após decisão confirmada e releitura com zero casos no recorte, marcar a linha **Resolvido agora**. A abertura inicial com zero casos, a cobrança, a conversa e o POST incerto não disparam essa marca. `app/templates/chamados/partials/_js_resolver.html:520-555,648-725`.
-- Guardar a marca em memória da página, por pessoa, competência e motivo, reaplicando-a após trocas HTMX da lista. Ao recarregar o documento, vale a foto. `x_1_aval.txt:15`, `app/templates/folha/gestao.html:58-95`.
-- Perguntar `pode_abrir_resolver` no servidor da Folha, inclusive na resposta parcial de colunas. Na tela, usar a resposta para escolher o link. A rota Resolver já repete a guarda. `app/folha/views_gestao.py:229-235,330-343`, `app/chamados/views_resolver.py:47-50,511`.
-- Oferecer o botão **Ficha**, pelo endereço atual do painel e com `ver_cadastro`. Quem não abre Resolver conserva o comportamento atual do nome. `app/templates/folha/_gestao_lista.html:34`, `app/templates/folha/_gestao_colunas.html:17`.
-
-## 7. Menor diff e apetite
-
-Estimativa de construção [nao verificado]:
-
-| Produto | Linhas funcionais |
-|---|---:|
-| Separação, abertura e coordenação do JS | 78 |
-| Origem assinada, período e zero caso no servidor | 55 |
-| Folha, dois modos, Ficha e marca temporária | 43 |
-| Ajustes no partial da gaveta | 16 |
-| **Total funcional** | **192/200** |
-| Testes de servidor, navegador e contratos | **275/300** | [nao verificado]
-
-A separação física movimenta aproximadamente outras 498 linhas da lista. São cerca de **690 entradas no diff**, antes de contar as saídas. `app/templates/chamados/partials/_js_resolver.html:24-258,291-346,380-511,727-784,820-826,903-912`.
-
-O aval não concede expressamente exclusão das linhas movimentadas. Adoto a contagem conservadora. `x_1_aval.txt:20`, `app/docs/CORTES.md:2873,2881`.
-
-**Uma volta.** Primeiro ficam fora as limpezas adicionais do JS, do mapa e dos demais componentes. A extração requerida continua acima do teto textual estimado. Se o movimento contar, devolver o diff previsto ao Ronald antes de ultrapassar o apetite. `CLAUDE.md:277-289`.
-
-## 8. RED — resposta do aval antes do código
-
-| Caso | Resposta esperada |
-|---|---|
-| Com caso | Mesma gaveta, mesma decisão e mesma porta. |
-| Sem caso | Zero caso, espelho da competência, gaveta aberta. |
-| Competência passada | Datas do corte da empresa naquela competência. |
-| Motivo escolhido | Filtro existente aplicado conforme o item 5. | [nao verificado]
-| Sem direito | Ficha atual ou nome simples. GET Resolver recusado. |
-| Decidiu | Último caso resolvido confirma a marca temporária na linha. Pilulas conservam os números da foto. |
-| Recarregou | Marca temporária desaparece. |
-| Celular estreito | Gaveta utilizável, comandos e calendário acessíveis. |
-| Esc | Fecha e devolve o foco ao nome. |
-| Resolver | Fluxo, avanço, contadores, GPS, troca e recusas iguais aos atuais. |
-
-Fonte do resultado esperado `x_1_aval.txt:15,17,20,22`. Acrescentar mutantes de origem adulterada, perda da permissão e resposta atrasada após fechar a gaveta. `CLAUDE.md:11-32,41-49`, `app/core/tests/test_smoke_drawer_resposta_atrasada.py:102-104,156-163`.
-
-## 9. Sonda do item (10)
-
-**RELATO:** quantidade de pessoas do Admin com zero caso, por motivo e empresa, [nao verificado]. O anexo traz somente os totais do exemplo de origem.
-
-Não chamar `_recorte_da_barra`, pois pode gravar preferência de empresa. Usar os próprios leitores que ela chama. `app/folha/views_retrato.py:155-167,199-209,240`.
-
-A sessão preenche o tenant e a conta autorizada. A sonda mede tanto a abertura padrão quanto a abertura pelo bloco do motivo. `app/folha/retrato_folha.py:135-145,751-779,1062-1065`, `app/chamados/services/resolver.py:302-335`.
-
-```bash
-SCHEMA=... USUARIO_ID=... MES=12 ANO=2026 python manage.py shell <<'PY'
-import os
-from collections import Counter
-from django.contrib.auth import get_user_model
-from django.db import connection, transaction
-from django.utils import timezone
-from django_tenants.utils import schema_context
-from colaboradores.mixins import pode_abrir_resolver, tem_acao
-from colaboradores.models import Colaborador
-from colaboradores.queries import empresas_visiveis
-from folha.models import RetratoFolha
-from folha.retrato_folha import linhas_do_retrato, recortar, motivo_da_gestao
-from ponto.janelas import janela_fechamento
-from chamados.views import _pendencia_de_he
-from chamados.views_resolver import _leitura_get
-from chamados.services import resolver
-with schema_context(os.environ['SCHEMA']), transaction.atomic():
-    with connection.cursor() as c:
-        c.execute('SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY')
-    u = get_user_model().objects.get(pk=int(os.environ['USUARIO_ID']))
-    assert pode_abrir_resolver(u) and tem_acao(u, 'ver_folha')
-    mes, ano = int(os.environ['MES']), int(os.environ['ANO'])
-    agora = timezone.now()
-    emps = list(empresas_visiveis())
-    he = _pendencia_de_he(u)
-    total, padrao, bloco, ausente = (Counter() for _ in range(4))
-    for foto in RetratoFolha.objects.filter(empresa__in=emps, mes=mes, ano=ano):
-        linhas = recortar(linhas_do_retrato(foto), {'f':['bloqueado'], 'dono':['admin']}, hoje=timezone.localdate(agora))
-        pessoas = Colaborador.objects.select_related('empresa','posto__praca').in_bulk([l['colab'] for l in linhas])
-        for l in linhas:
-            k = (foto.empresa_id, motivo_da_gestao(l))
-            total[k] += 1
-            p = pessoas.get(l['colab'])
-            if p is None:
-                ausente[k] += 1
-                continue
-            ini, fim = janela_fechamento(mes, ano, p.empresa)
-            for m, contador in (('', padrao), (k[1], bloco)):
-                leitura, *_ = _leitura_get(dict(empresa=str(p.empresa_id), de_data=ini.isoformat(), ate_data=fim.isoformat(), motivo=m), agora=agora, empresas=emps)
-                casos, _, _ = resolver.da_pessoa(p, he, agora, **leitura, user=u, julgadas={}, dias_batidas={})
-                contador[k] += int(not casos)
-    print('empresa_id motivo total zero_padrao zero_bloco cadastro_ausente')
-    for k in sorted(total):
-        print(*k, total[k], padrao[k], bloco[k], ausente[k])
-PY
-```
-
-Sonda proposta, execução [nao verificado]. Zero significa zero casos exibidos pela gaveta, cujo leitor exclui casos de folha paga e aplica o lado Resolver. `app/chamados/services/resolver.py:314-335`. A medida não segura a fatia. `x_1_aval.txt:16`.
-
-## 10. Leitores, escritores e selos vizinhos
-
-- Foto tem escritor único `lavrar_retrato_folha --apply`. Seus leitores permanecem `linhas_do_retrato`, `recortar`, `quadros_da_gestao`. `app/folha/models.py:389-410`, `app/folha/management/commands/lavrar_retrato_folha.py:65-77`.
-- A decisão continua em `processar_post_fio` e nas portas da HE e do espelho. Nenhuma migration ou rota nova é necessária. `app/chamados/views_resolver.py:638-690`, `app/chamados/urls.py:36-39`.
-- **Fonte JS:** adaptar o teste que lê o arquivo cru; preservar os testes de gaveta sem lista. `app/chamados/tests/test_resolver_decide.py:1306-1311,1478-1514,1598-1635`.
-- **Posição e lápide:** seletores por nome, comentários de template válidos. `app/core/tests/test_selo_js_por_posicao.py:15-27`, `app/holerite/tests/test_contract_lapide_nao_vaza.py:65-92,167-183`.
-- **Consultas:** não acrescentar consultas por pessoa à abertura da Folha. Preservar os tetos existentes. `app/folha/tests/test_gestao_folha.py:461-490`, `app/chamados/tests/test_resolver_lista.py:395-428`, `app/chamados/tests/test_resolver_gaveta.py:68-85`.
-- **Mapa:** engine única em `app/static/js/geo-colab-map.js:112-152`, já carregada nas duas cascas. `app/colaboradores/tests/test_geo_painel.py:20-42`.
-- **Vizinhos:** `app/folha/tests/test_gestao_folha.py:327-335`, `app/folha/tests/test_smoke_gestao_folha.py:682-724`, `app/core/tests/test_smoke_resolver_portas.py:427,468,1019`.
-
-**Padrão:** Single Source of Truth, Single Writer, CQRS e Policy Enforcement Point. `app/docs/GLOSSARIO.md:11-15,25-26,33`.
-
-**Perguntas de lei: 0.** O achado é de tamanho da extração, com o teto expresso no aval. `x_1_aval.txt:20`.
-
-## 30/12 13:30 · sessao 81be6b665e09 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão rodar pista e mutantes | onde: app/chamados/tests/test_n1_perguntas_do_app.py:70
-
-**E-1 a E-4 entregues na cópia, sem commit.** [nao verificado]
-
-| Decisão | Implementação |
-|---|---|
-| E-1 | `tranca_viva` e `periodo_trancado` restaurado. `app/ponto/services/fechamento.py:1849` |
-| E-2 | União em uma consulta, com import local. `app/chamados/juizes.py:1249` |
-| E-3 | Memo financeiro sob trava, seleção e leitura separada do arquivo. `app/chamados/services/competencia_trancada.py:253` e `app/chamados/juizes.py:2754` |
-| E-4 | Dublê corrigido, dezembro no chamado próprio, resposta `17:00` e montagem consolidada. `app/ponto/tests/test_resolver_passa_na_frente.py:151` e `app/chamados/tests/test_arquivo_competencia.py:153` |
-
-**Teto**, medido por `git diff --numstat 700c4a2ca1365a372f717dfe747ce18a5e57a088`, contando somente inserções.
-
-- Produto **400/400**.
-- Testes **500/500**. [nao verificado]
-
-Sintaxe dos cinco arquivos conferida por AST. Suíte e mutantes [nao verificado]. [nao verificado]
-
-### C-1 a C-8
-
-| Decisão | Onde está |
-|---|---|
-| C-1 | `app/chamados/models.py:46`, `app/chamados/migrations/0066_competencia_arquivada.py:12` |
-| C-2 | `app/chamados/services/competencia_trancada.py:243` e `:283` |
-| C-3 | `app/chamados/services/competencia_trancada.py:298`, `app/chamados/models.py:1887` |
-| C-4 | `app/chamados/services/competencia_trancada.py:388`, `:401` e `:422` |
-| C-5 | `app/chamados/services/competencia_trancada.py:213` e `:446` |
-| C-6 | `app/chamados/juizes.py:2700` e `:1230`, `app/chamados/views_arquivar.py:81` |
-| C-7 | `app/ponto/services/fechamento.py:1849`, `app/chamados/juizes.py:1249` |
-| C-8 | `app/chamados/juizes.py:1153`, `app/ponto/services/fechamento.py:1849` |
-
-### Seis mutantes propostos
-
-1. `app/chamados/juizes.py:2705` — substituir a atribuição completa de `estados` por `estados = []`. Deve cair `test_RED_mes_do_chamado_guardado_antes_do_silencio` (`test_arquivo_competencia.py:107`).
-
-2. `app/chamados/services/competencia_trancada.py:423` — trocar `d.motivo_fechamento not in ('admin_encerra', 'desligamento')` por `d.motivo_fechamento == 'competencia_arquivo'`. Deve cair o teste da disputa mista (`test_arquivo_competencia.py:146`).
-
-3. `app/chamados/services/competencia_trancada.py:402` — acrescentar `colaborador__empresa_id=empresa_id` ao `Q(pk__in=alcance.get('chamados', {}), via_encerramento='competencia_arquivo')`. Deve cair o teste da transferência (`test_arquivo_competencia.py:167`).
-
-4. `app/chamados/management/commands/encerrar_por_competencia_trancada.py:30` — na chamada `r = encerrar(o['empresa'], mes, ano, aplicar=o['apply'], autor=autor, arquivo=o['arquivo'])`, substituir o instante recebido pelo `arquivado_em.isoformat()` do arquivo atualmente ativo. Deve cair o teste da geração anterior (`test_arquivo_competencia.py:179`).
-
-5. `app/chamados/services/competencia_trancada.py:422` — apagar `d.refresh_from_db()` imediatamente após a trava. Deve cair o teste da reconferência do motivo (`test_arquivo_competencia.py:198`).
-
-6. `app/chamados/views_arquivar.py:81` — retirar o bloco `if ch.via_encerramento == motor.VIA_COMPETENCIA_ARQUIVO:` e incluir essa via em `_pela_tranca`. Deve cair a asserção da recusa do resgate individual (`test_arquivo_competencia.py:219`).
-
-Morte efetiva dos seis mutantes [nao verificado].
-
-### Achado fora de E-5
-
-Há selos antigos que ainda dublam ou contam chamadas a `periodo_trancado`, agora desviadas para `_marcos_do_periodo` no C20. `app/chamados/tests/test_n1_perguntas_do_app.py:70`, `app/chamados/tests/test_f5_v3_guarda_sob_trava.py:349` e `app/chamados/tests/test_e4b_c4v14_memoria.py:76`.
-
-Quedas efetivas [nao verificado].
-
-_8812 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8815 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
