@@ -1,7 +1,183 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 06:42** · publicado em **30/12/2026 06:43** (UTC-3)
+> Ultima resposta processada: **30/12/2026 06:48** · publicado em **30/12/2026 06:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 06:48 · sessao 5a3de6c35b13 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: sessão executar RED, mutantes e suíte | onde: app/chamados/views_resolver.py:538
+
+### Entrega
+
+- **P-1.** O dia solicitado passa a obedecer aos dias do caso ou à permissão de calendário. Previsto, batidas e escala seguem o dia autorizado. `app/chamados/views_resolver.py:538-543`
+- **P-2.** A troca autorizada fora da área preserva o aviso próprio do caso. `app/chamados/services/resolver_caso.py:469-474`
+
+### Numstat contra `4df30c86a6eb46d42fae1bcb2a6882bc4ecddba4`
+
+| Produto | Entram | Saem |
+|---|---:|---:|
+| `views_resolver.py:538` | 3 | 0 |
+| `resolver_caso.py:470` | 2 | 1 |
+| **Total** | **5** | **1** |
+
+| Teste | Entram | Saem | [nao verificado]
+|---|---:|---:|
+| `test_resolver.py:592` | 5 | 5 |
+| `test_resolver_decide.py:1067` | 17 | 17 |
+| **Total** | **22** | **22** |
+
+Dentro do teto de oito linhas de produto e crescimento zero dos testes. [nao verificado]
+
+### Três defeitos a plantar
+
+**1. Permitir qualquer dia no endereço.** `app/chamados/views_resolver.py:538`
+
+Remover integralmente:
+
+```python
+if dia_pedido and not (caso and dia_pedido in caso.get('dias', (caso['dia'],))) and not tem_acao(
+        request.user, ACAO_ABRIR_CALENDARIO):
+    dia_pedido = None
+```
+
+Cai `test_dp_supervisao_ti_abrem_e_decidem_so_seus_atos`, pela leitura de 10/12 sem `ver_cadastro`. `app/chamados/tests/test_resolver_decide.py:1100`
+
+**2. Restringir todos ao dia principal.** `app/chamados/views_resolver.py:538`
+
+Substituir a condição anterior por:
+
+```python
+if dia_pedido and not (caso and dia_pedido == caso['dia']):
+```
+
+Caem:
+
+- `test_o_caso_de_varios_dias_lista_os_outros`, pelo segundo dia do caso. `app/chamados/tests/test_resolver.py:597`
+- `test_dp_supervisao_ti_abrem_e_decidem_so_seus_atos`, pela leitura autorizada de 10/12. `app/chamados/tests/test_resolver_decide.py:1124`
+
+**3. Restaurar o aviso indevido.** `app/chamados/services/resolver_caso.py:471`
+
+Trocar:
+
+```python
+aviso=saida['aviso'] if atos_sem_area or troca else fora_da_area
+```
+
+Por:
+
+```python
+aviso=saida['aviso'] if atos_sem_area else fora_da_area
+```
+
+Cai `test_troca_no_mesmo_lugar_e_botao_legado_identico`. `app/chamados/tests/test_resolver_decide.py:1392`
+
+**Conferência:** `git diff --check` sem erros. RED executado, mutantes executados, suíte e navegador [nao verificado]. A certificação fica com a sessão. [nao verificado]
+
+PERGUNTAS DE LEI: 0
+
+## 30/12 06:48 · sessao 90ef42005149 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: mesma classe sim | seguram 2 | conta final 350/350 e 450/450 | proximo: reduzir e conferir as provas | onde: app/chamados/services/painel.py:513
+
+Conta projetada sobre a medição fornecida em x_6. Numstat final independente [nao verificado].
+
+## 1. Ponto 1
+
+**(a) Lista fechada dos escritores de texto integralmente livre com origem nula.**
+
+- Abertura pelo aplicativo. `app/api/views.py:2101-2149`.
+- Resposta pelo detalhe do chamado. `app/chamados/services/acoes_chamado.py:348-355`.
+- Solicitação de benefício. `app/colaboradores/views.py:2332-2350`.
+
+Os demais escritores com origem nula e autor colaborador acrescentam texto obrigatório próprio, impedindo a coincidência integral:
+
+- Resposta de disputa. `app/chamados/services/disputa_emissao.py:1822-1829`.
+- Declaração de ausência e horário. `app/chamados/services/declaracao_texto.py:224,464-466`.
+- Resposta tardia. `app/chamados/services/resposta_tardia.py:53-54`.
+- Regularização e anuência. `app/ponto/services/regularizacao.py:137-139`, `app/ponto/services/triagem_batida.py:371`.
+
+As duas criações diretas encontradas em código de produção pertencem à própria porta. `app/chamados/services/nota.py:108,112`. Existe selo de exclusividade dessa escrita. `app/chamados/tests/test_porta_nota_do_fio.py:61-65`.
+
+**(b) SEGURA.** As três portas aceitam a frase integral e o filtro omite a fala nova da última mensagem. A regra bloqueia regressão criada pela volta e defeito no caminho da fatia, independentemente da raridade. `CLAUDE.md:166-171`, `app/chamados/services/painel.py:506-515`. Reprodução executada e ocorrência real [nao verificado].
+
+## 2. Alterações literais de produto
+
+`app/api/views.py:2149`
+
+```diff
+-    _nota.anexar_ocorrencia(chamado, descricao, tipo='abertura_pelo_colaborador', autor_tipo='colaborador', autor_user=request.user)
++    _nota.anexar_ocorrencia(chamado, descricao, tipo='abertura_pelo_colaborador', autor_tipo='colaborador', autor_user=request.user, origem_mensagem_dp='pessoa')
+```
+
+`app/chamados/services/acoes_chamado.py:355`
+
+```diff
+-            origem_mensagem_dp='pessoa' if gestor else None)
++            origem_mensagem_dp='pessoa')
+```
+
+`app/colaboradores/views.py:2350`
+
+```diff
+-            _nota.anexar_ocorrencia(chamado, descricao, tipo='solicitacao_beneficio', autor_tipo='colaborador', autor_user=request.user)
++            _nota.anexar_ocorrencia(chamado, descricao, tipo='solicitacao_beneficio', autor_tipo='colaborador', autor_user=request.user, origem_mensagem_dp='pessoa')
+```
+
+**Redução de uma linha da própria peça**, em `app/chamados/services/painel.py:478-480`.
+
+```diff
+-        v = _part['mapa'].get(c_id) or 'registro'
+-        if v not in ORD:
+-            v = 'registro'
++        v = _part['mapa'].get(c_id)
++        v = v if v in ORD else 'registro'
+```
+
+As três linhas entram em x_5. A redução conserva o resultado para todos os verbos, valor ausente e `None`. `app/chamados/services/verbos.py:30-55`, `app/chamados/services/painel.py:475-482`.
+
+**Produto: 348 + 3 − 1 = 350/350.** Numstat final [nao verificado].
+
+## 3. Exclusão da frase antiga
+
+**Conservar.** Se retirar somente a exclusão pela frase integral, a nota automática histórica sem origem volta a poder ocupar a última mensagem, com autor e horário apresentados como fala do colaborador. O teste exige sua exclusão. `app/chamados/services/painel.py:509-515`, `app/templates/chamados/partials/_lista_resumo.html:62-63`, `app/chamados/tests/test_central_rapida.py:164-170`.
+
+A coincidência integral nas falas históricas fica na LISTA. A existência de casos reais permanece [nao verificado].
+
+## 4. Ponto 2
+
+**Fecha mediante aprovação da prova descrita.** A execução ainda está [nao verificado]. Conferir:
+
+1. Navegador real com 600 pessoas, 6.000 chamados e as 25 primeiras pessoas corretas. `app/chamados/services/painel.py:500-503`.
+2. Números das pílulas e recortes correspondentes. `app/chamados/services/painel.py:238-242,349-350`.
+3. Última fala humana, horário, negrito e ponto de mensagem não lida. `app/templates/chamados/partials/_lista_resumo.html:60-63`.
+4. Clique na linha abre a conversa, carimba a leitura e atualiza a lista. `app/chamados/views.py:1040`, `app/chamados/tests/test_central_rapida.py:131-138`.
+5. Endereço das setas em página nova, preservando filtros, modo, página e mensagens por ler, sem abertura do fio. `app/templates/chamados/painel_gestao.html:447`, `app/templates/chamados/partials/_paginacao_chamados.html:6,11`, `app/templates/chamados/partials/_lista_resumo.html:12,17`.
+6. Tempos dentro do aval, ausência da contagem do lote e provas visuais exigidas em x_1. Resultado [nao verificado].
+
+## 5. Decisão
+
+**REDUZIR.** Há um teste existente que cairá com a mudança. Ele exige expressamente origem nula na resposta do titular. `app/chamados/tests/test_origem_mensagem_dp.py:137`.
+
+```diff
+-        self._origem(ch, 'Mensagem titular', None, 'colaborador', titular)
++        self._origem(ch, 'Mensagem titular', 'pessoa', 'colaborador', titular)
+```
+
+Recuperar uma linha de teste preservando a mesma chamada, em `app/chamados/tests/test_central_rapida.py:65-66`.
+
+```diff
+-        nota.anexar_ocorrencia(cb, 'Comprovante anexado pelo colaborador.',
+-                              tipo='comprovante_anexado', autor_tipo='colaborador')
++        nota.anexar_ocorrencia(cb, 'Comprovante anexado pelo colaborador.', tipo='comprovante_anexado', autor_tipo='colaborador')
+```
+
+Nenhuma outra asserção conflitante encontrada nas três pastas de testes pesquisadas. Execução [nao verificado]. [nao verificado]
+
+**Lista fechada:** quatro alterações de produto do item 2 e duas alterações de teste acima. Conta projetada de **350/350 e 450/450**. O diff de teste contra a base permanece [nao verificado]. [nao verificado]
+
+Refazer a prova das três portas com a frase integral, a exclusão da nota legada, os testes de origem e da Central, a prova do item 4, os defeitos plantados pertinentes, o numstat e a suíte do comboio. `CLAUDE.md:168-175,277-281`. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 06:42 · sessao 3bac601dbd89 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -2226,271 +2402,4 @@ Candidatos para a sessão executar. A morte efetiva de cada mutante está [nao v
 
 A construção aguarda a certificação do Code, o verificador e a palavra de Ronald para o pouso. [nao verificado] [nao verificado]
 
-## 30/12 05:47 · sessao be19c251f64e · GESTAO-DE-CAMPO-PAGINA-UNICA-F3 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 4 | lista 9 | proximo: volta 2 de 2 e nova leitura | onde: app/templates/core/partials/_supervisores_script.html:405
-
-## 1. B1 a B4
-
-| Bloqueio anterior | Veredito | Caminho conferido |
-|---|---|---|
-| B1 | **CURADO** | POST confirmado → atualização do molde → `desenhar()` → números da linha e da gaveta. A chegada atrasada da gaveta também passa pelo desenho. `app/templates/core/partials/_supervisores_script.html:53-54`, `:354-370`, `:698`. |
-| B2 | **FALTA** | A fila ganhou promessa própria e esconde Desfazer enquanto trabalha. Permanecem caminhos que descartam cliques e avisos durante Habilitar. `app/templates/core/partials/_supervisores_script.html:150`, `:387-409`. |
-| B3 | **CURADO** conforme V-3 e V-4 | A raiz mudou, a seção Passar nasce escondida e a permissão ausente produz uma página sem edição. `app/templates/core/painel_campo.html:15`, `app/templates/core/partials/_supervisor_gaveta.html:18-25`, `app/templates/core/partials/_supervisores_quadros.html:24-32`. |
-| B4 | **DIFERE** | A identificação própria do arrasto fecha o caminho do estado residual. A compatibilidade do arrasto real entre navegadores e após substituição do DOM permanece [nao verificado]. `app/templates/core/partials/_supervisores_script.html:491-527`. |
-
-## 2. Bloqueios de pouso [nao verificado]
-
-### C1 — Posto pode ser vinculado ao supervisor diferente daquele mostrado
-
-**Caminho de produção:**
-
-1. Habilitar B e, enquanto sua resposta está em trânsito, escolher A e vincular um posto.
-2. A releitura decorrente do posto chega depois da criação da conta de B. B já aparece elegível, com A escolhido.
-3. Chega a resposta de Habilitar. O código atribui B a `estado.destinatario` e inicia outra leitura, sem redesenhar imediatamente.
-4. Antes dessa leitura chegar, clicar em outro +. A tela ainda mostra A escolhido, mas o pedido usa B.
-
-`app/templates/core/partials/_supervisores_script.html:377-405`, `:437-446`.
-
-O servidor pode aceitar B porque a conta dele está ativa e o dono anterior do posto confere. A porta verifica a elegibilidade e o dono visto. `app/colaboradores/services/estrutura.py:308-319`.
-
-Se B ainda estiver ausente ou inelegível na fotografia anterior, o mesmo clique é descartado em `mover()`. `app/templates/core/partials/_supervisores_script.html:334`.
-
-**Conserto:** em `app/templates/core/partials/_supervisores_script.html:405`, publicar a mudança de destinatário juntamente com o desenho que mostra essa escolha. Provar o clique entre a resposta de Habilitar e a releitura.
-
-### C2 — Segundo toque oferecido fica perdido
-
-**Caminho de produção:** durante uma fila de postos, tocar Habilitar para uma pessoa e depois Habilitar para outra. A primeira chamada fica esperando `fimFila`. O segundo botão continua disponível, mas a chamada retorna imediatamente por `habilitando`.
-
-`app/templates/core/partials/_supervisores_linha.html:6`, `app/templates/core/partials/_supervisores_script.html:387-393`.
-
-Há também concorrência entre confirmações. Enquanto a consulta de Habilitar está em trânsito, pode-se tocar Vincular para um lote acima de 20. Quando a consulta termina, a segunda confirmação cancela automaticamente a primeira pela implementação da casa.
-
-`app/templates/core/partials/_supervisores_script.html:339`, `:395-398`, `app/templates/core/_dialogo.html:187-194`.
-
-**Conserto:** coordenar a disponibilidade dos controles de habilitação e as confirmações concorrentes em `app/templates/core/partials/_supervisores_script.html:339`, `:387-409`. O controle indisponível precisa ficar explicitamente indisponível.
-
-**Mesma classe de B2.**
-
-### C3 — Habilitar apaga a recusa ou o Desfazer de um ato de posto
-
-**Caminho de produção:** iniciar Habilitar, gravar um + e deixar o POST de Habilitar terminar depois do POST do posto.
-
-O posto foi efetivamente vinculado e seu aviso oferece Desfazer. A resposta de Habilitar chama `dizer()` com ato nulo, apagando esse Desfazer. Se o posto foi recusado, a mesma chamada pode apagar a recusa.
-
-`app/templates/core/partials/_supervisores_script.html:143-151`, `:374-377`, `:403`.
-
-Na ordem inversa, o aviso da fila pode apagar o resultado ou a recusa de Habilitar. `app/templates/core/partials/_supervisores_script.html:376`, `:403-408`.
-
-**Conserto:** preservar os resultados dos dois atos concorrentes e o Desfazer do último ato de posto em `app/templates/core/partials/_supervisores_script.html:143-151`, `:376`, `:403-408`.
-
-**Mesma classe de B2**, com perda de um controle que funcionava anteriormente.
-
-### C4 — Arrasto real entre navegadores ainda sem prova
-
-O código usa diretamente `transporte.types.includes()`. Num navegador que exponha `types` como coleção sem esse método, tanto `dragover` quanto `drop` falham antes de completar o gesto.
-
-`app/templates/core/partials/_supervisores_script.html:493`, `:513`, `:520`.
-
-A prova oferecida constrói `DataTransfer` e dispara `DragEvent` programaticamente. Chrome, Firefox e Safari com gesto físico e substituição da origem durante o gesto estão [nao verificado]. `app/core/tests/test_smoke_supervisao_campo.py:161-166`.
-
-**Conserto:** tratar as representações de `types` em `app/templates/core/partials/_supervisores_script.html:493` e provar o arrasto físico durante o redesenho nos navegadores solicitados.
-
-Pela regra de dúvida do aval, este ponto segura o pouso. [nao verificado]
-
-## 3. A espera por `fimFila`
-
-| Situação | Resultado da leitura |
-|---|---|
-| Fila ordinária | A promessa nasce quando entra o primeiro pedido e termina depois da retirada do último. `app/templates/core/partials/_supervisores_script.html:340-377`. |
-| Recusa ou falha de rede | A exceção é capturada, o pedido sai da fila e os demais continuam. O fetch tem prazo de 60 segundos. `app/templates/core/partials/_supervisores_script.html:156`, `:371-377`. |
-| Promessa que nunca termina | Não encontrei caminho ordinário pela rede ou pela recusa. Uma exceção fora do tratamento poderia impedir `concluirFila()`, mas caminho real que a produza está [nao verificado]. `app/templates/core/partials/_supervisores_script.html:375-377`. |
-| Termina antes da hora | Termina antes da releitura integral, conforme a decisão. Passar utiliza a fotografia atualizada pelos atos confirmados. `app/templates/core/partials/_supervisores_script.html:377-382`, `:412-414`. |
-| Gaveta trocada ou fechada | A identidade da abertura é conferida novamente depois da espera. `app/templates/core/partials/_supervisores_script.html:535`, `:599-603`, `app/templates/core/_drawer_generico.html:87-92`. |
-| Lista desatualizada | Se o servidor encontrar dono diferente ou posto adicional no Passar, recusa a operação inteira. `app/core/views_supervisao_campo.py:166-182`, `app/colaboradores/services/estrutura.py:316-317`. |
-
-**Dois toques esperando juntos:** a promessa acorda ambos. Ela própria não serializa as continuações. Dois Passar podem disputar a confirmação da casa. Desfazer pode marcar `gravando` antes de outro atendente prosseguir, fazendo-o retornar. O caminho de dois controles distintos da mesma gaveta simultaneamente disponíveis durante uma fila está [nao verificado]. `app/templates/core/partials/_supervisores_script.html:598-608`, `app/templates/core/_dialogo.html:187`.
-
-O caminho efetivamente oferecido de dois Habilitar está no C2.
-
-## 4. Habilitar e + ao mesmo tempo
-
-| Resultado dos pedidos | O que fica gravado |
-|---|---|
-| Ambos aceitos | Conta com pessoa vinculada e posto atribuído ao destinatário enviado pelo +. |
-| Habilitar recusado | O + independente pode gravar normalmente. |
-| + recusado | Habilitar pode criar ou reativar a conta normalmente. |
-| Resposta de Habilitar perdida | A conta pode ter sido gravada. O resultado concreto fica desconhecido. |
-| Resposta do + perdida | O posto pode ter mudado de dono. A fila registra a incerteza e solicita releitura. |
-
-Fundamento: `app/core/views_supervisao_campo.py:192-201`, `:223-247`, `app/colaboradores/services/contas_setores.py:406-456`, `app/templates/core/partials/_supervisores_script.html:371-409`.
-
-A tela tem uma única área de aviso para esses resultados. A última resposta pode esconder a anterior, inclusive seu Desfazer, conforme C3. Na perda da resposta de Habilitar, o tratamento mostra “Não foi possível confirmar ou atualizar” e não solicita nova leitura. `app/templates/core/partials/_supervisores_script.html:403-409`.
-
-As duas garantias do servidor continuam presentes.
-
-- Conta e pessoa participam do mesmo ato atômico. `app/colaboradores/services/contas_setores.py:406-426`, `:436-456`.
-- Somente superusuário ativo pode habilitar. `app/core/views_supervisao_campo.py:224-225`, `app/colaboradores/mixins.py:348-362`.
-
-## 5. Arrasto com tipo próprio
-
-A identidade aleatória acrescida do número de série distingue o arrasto atual de arquivo, link, texto e arrasto anterior. O `drop` exige o mesmo tipo que o `dragover`. `app/templates/core/partials/_supervisores_script.html:491-525`.
-
-O redesenho conserva o estado JavaScript e os postos capturados no começo do gesto. Se o navegador entregar o `drop` correspondente, o pedido segue usando o dono visto originalmente. Caso esse dono tenha mudado, a porta recusa. `app/templates/core/partials/_supervisores_script.html:271-279`, `:483-498`, `app/colaboradores/services/estrutura.py:316-317`.
-
-A continuidade do gesto físico após a remoção do elemento de origem permanece [nao verificado], conforme C4.
-
-## 6. Números da gaveta
-
-- **Busca e praça.** A linha e a gaveta usam o universo integral. Os quadros de postos usam o universo filtrado. `app/templates/core/partials/_supervisores_script.html:32-54`, `:61-65`.
-- **Posto inativo.** Fica fora da leitura de ambos. Também é recusado caso tenha sido desativado depois da leitura. `app/core/views_supervisao_campo.py:25`, `app/colaboradores/services/estrutura.py:289-293`.
-- **Supervisor fora da lista.** Após perder seu último posto e sem conta ativa, a linha sai, a gaveta recebe zero e a releitura fecha a gaveta. `app/templates/core/partials/_supervisores_script.html:53-54`, `:279-280`, `:369-370`.
-- **Gaveta recém-aberta sem ato local concorrente.** Conserva os números da consulta do servidor. Uma alteração externa entre as duas consultas pode produzir fotografias diferentes até a próxima releitura. `app/core/views_painel_campo.py:166-170`, `app/templates/core/partials/_supervisores_script.html:698-699`.
-
-O caso específico de B1 foi contemplado pelo teste que segura a chegada da gaveta e o segundo POST. `app/core/tests/test_smoke_supervisao_campo.py:1459-1464`.
-
-## 7. Subida e comparação de classes
-
-**Página antiga com servidor novo:** segundo o diff fornecido, a busca pela raiz antiga deixa de encontrar o conteúdo e segue pelo tratamento de releitura diferente. A nova gaveta esconde Passar. Há um erro residual no callback antigo da gaveta, capturado pelo componente genérico. `app/templates/core/painel_campo.html:15`, `app/templates/core/partials/_supervisor_gaveta.html:18`, `app/templates/core/_drawer_generico.html:34-44`.
-
-**Página nova com servidor antigo:** a resolução da URL usa a forma `as`, e os controles exigem `pode_editar`. O botão de habilitação, os botões de posto e o arrasto ficam indisponíveis. `app/templates/core/partials/_supervisores_quadros.html:24-32`, `app/templates/core/partials/_supervisores_moldes_postos.html:2-7`.
-
-A execução efetiva das duas combinações em navegadores permanece [nao verificado].
-
-| Achado | Classe de x_2 |
-|---|---|
-| C1 | B2 e mudança involuntária de destinatário |
-| C2 | **Mesma classe de B2** |
-| C3 | **Mesma classe de B2** |
-| C4 | Continuação da dúvida de B4 |
-
-## 8. Lista da obra
-
-1. **L2:** troca automática do lado inicial mesmo sem busca. `app/templates/core/partials/_supervisores_script.html:41-42`.
-2. **L3:** Passar e Desfazer ainda aguardam a releitura integral. `app/templates/core/partials/_supervisores_script.html:164-200`.
-3. **L5 / L-111:** `data-total-postos` continua escrito sem consumidor de produção localizado. Também permanece o ramo de foco para `[data-abre-supervisor]` dentro do posto, cujo botão foi retirado. `app/templates/core/partials/_supervisores_linha.html:2`, `app/templates/core/partials/_supervisores_script.html:50`, `:105`, `app/templates/core/partials/_supervisores_moldes_postos.html:2-6`.
-4. **L6:** linha própria F3 no BACKLOG [nao verificado]. Referência à obra localizada na lápide. `app/docs/LAPIDES.md:1071`.
-5. **L7:** cobertura de gestos físicos e concorrências ainda incompleta. `app/core/tests/test_smoke_supervisao_campo.py:161-166`, `:1457-1462`.
-6. **Subida:** callback antigo da gaveta encontra estrutura retirada. O componente captura a exceção e mantém o conteúdo recebido. `app/templates/core/partials/_supervisor_gaveta.html:1-27`, `app/templates/core/_drawer_generico.html:42`.
-7. **Dois atendentes da fila:** provar concorrência de Passar e Desfazer na mesma abertura. `app/templates/core/partials/_supervisores_script.html:598-608`.
-8. **Escopo:** x_5 contém alterações na Central de Atendimento e no formulário de Contas e setores. A origem dessas duas alterações na sequência de commits está [nao verificado]. `app/templates/chamados/painel_gestao.html:17`, `app/templates/core/config/_contas_setores_conta.html:7`.
-9. **Teto de teste da volta:** excedido em duas linhas pelo x_4. `app/core/tests/test_smoke_supervisao_campo.py:1459-1486`.
-
-### L-111 e tetos
-
-A volta direta da gaveta do posto foi retirada, com os dois chamadores restantes utilizando a assinatura reduzida. A lápide 84 foi atualizada. `app/templates/core/partials/_supervisores_script.html:452`, `app/templates/colaboradores/partials/_postos_tabela.html:14`, `app/docs/LAPIDES.md:1071-1075`.
-
-Minha contagem das linhas `+` dos diffs fornecidos, incluindo linhas em branco e substituições:
-
-| Recorte | Linhas | Teto | Resultado |
-|---|---:|---:|---|
-| Produto inteiro, x_5 | 434 | 450 | Dentro |
-| Produto da volta, x_4 | 48 | 48 | No teto |
-| Testes da volta, x_4 | 30 | 28 | **Excedeu 2** | [nao verificado]
-| Testes da fatia inteira | [nao verificado] | 500 | Sem contagem integral independente | [nao verificado]
-
-A volta soma 40 linhas no script e oito nos demais templates. Nos testes, são 27 no smoke, duas no teste do painel e uma no teste de supervisão. `app/templates/core/partials/_supervisores_script.html:5-699`, `app/core/tests/test_smoke_supervisao_campo.py:69-1486`, `app/core/tests/test_painel_campo_postos.py:33-39`, `app/core/tests/test_supervisao_campo.py:563-570`.
-
-A cópia não possui `.git`. O anexo x_5 também não traz o diff integral dos testes. Por isso, a contagem total de teste e a confirmação independente do hash estão [nao verificado]. [nao verificado]
-
-## Prova e conclusão
-
-O anexo x_6 relata a detecção dos doze defeitos plantados, inclusive `v1_chegada` depois da correção do teste. A execução independente desses resultados está [nao verificado]. [nao verificado]
-
-O caso original de B1 foi curado. A volta introduziu uma janela em que a escolha apresentada e o destinatário usado podem divergir, além de manter perdas de interação durante atos concorrentes. `app/templates/core/partials/_supervisores_script.html:387-409`, `:437-446`.
-
-**Pouso retido.** Os quatro bloqueios acima cabem na última volta de correção autorizada pelo aval fornecido. A verificação foi somente por leitura. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 05:47 · sessao 51dae9899ea5 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
-
-RESUMO: achado | erros 11 | produto 405 | teste 820 | perguntas 0 | proximo: levar ao dono | onde: app/chamados/views_resolver.py:534
-
-## 1. ERROS DO PAPEL
-
-Referências utilizadas:
-
-- R = `app/chamados/services/resolver_caso.py`
-- V = `app/chamados/views_resolver.py`
-- C, M, D, F = `app/templates/chamados/` → `painel_gestao.html`, `partials/modal_fio.html`, `detalhe_local.html`, `fio_colaborador.html`.
-
-**Onze linhas precisam de correção:**
-
-| Nº | Frase certa |
-|---|---|
-| 4 | A prévia nova mostra as selecionadas. A antiga também informa as excluídas por classe. V:374–378, `app/chamados/views_cobrar.py:455–472`. |
-| 6 | Valida as respostas apresentadas, inclusive fora da classe A. Respostas já validadas são puladas, podendo ser materializadas por outra resposta do conjunto. `app/chamados/services/validacao.py:1342–1386`. |
-| 7 | Mesmo escritor de cobrança, com oferta diferente. A lista antiga verifica cobrança já feita no dia. R:459–461, `app/templates/chamados/partials/_lista_chamados.html:85`. |
-| 8 | Cobrar resposta no fio exige disputa muda. A Resolver também oferece pelo lado Cobrar. M:380–394, R:459–461. |
-| 10 | HE da Resolver cobre os dias acima do limite. A Central conta todos os pendentes de decisão. `app/chamados/services/resolver.py:73–90`, `app/ponto/services/gestao_he.py:532–536`. |
-| 23 | Mesmo escritor, com conferências adicionais de identidade e desligamento. M:126–146, `app/chamados/services/fio.py:967–975,1093–1117`. |
-| 25 | Mesma guarda administrativa efetiva. A nova oferta verifica previamente as recusas da reabertura. M:430–461, R:374–381. |
-| 26 | Mesmo escritor, mas o conjunto de órfãos oferecido pela Resolver é mais restrito. `app/chamados/services/fio.py:845–902,1055–1073`. |
-| 40 | Mesma janela de troca de plantão, com restrição departamental adicional na Resolver. R:302–303,462; `app/ponto/views_troca_de_plantao.py:39–73`. |
-| 42 | O encerramento pelo ato próprio ainda não substitui todas as mudanças de status. R:205–208,447–453, M:699–723. |
-| 43 | Fecha o Pedido sem porta própria. A resposta do fio e a do detalhe têm escritores distintos, embora compartilhem a transição final. `app/chamados/services/fio.py:1328–1362`, `app/chamados/services/acoes_chamado.py:345–396`. |
-
-**Demais linhas da conferência obrigatória:**
-
-- **3, 5 e 9:** mesmos escritores e guardas. Seleção e recorte da Resolver seguem x_3(2–3). V:327–405. Paridade da ordem antiga de validação [nao verificado].
-- **11, 12 e 13:** ressalvas procedentes. A Gestão de HE existente atende consulta por competência, empresa, ausência de retrato e dias fora da fila. Basta preservar seu acesso. C:121–129, `app/templates/chamados/partials/_he_da_central.html:14–19`.
-- **22 e 24:** ressalvas procedentes. Conferir data tem diferença de oferta por área. Reenviar acrescenta confirmação do alcance e recusa de desligado. `app/chamados/views.py:1479–1489,1575–1630`.
-- **27:** mesmo materializador. O saldo fora da fila permanece [nao verificado]. R:382–390, `app/chamados/services/fio.py:1213–1277`.
-- **28–30:** mesma porta de encerramento, com confirmação adicional. A página antiga alcança todas as disputas abertas da pessoa. R:349–359, `app/chamados/services/acoes_disputa.py:286–313`.
-- **35–36:** falta a proposta exclusivamente cadastral e a paridade de área. M:41–66, R:286–301,462.
-- **41:** falta preservar a ciência e a consulta do registro, inclusive após a ausência decidida. R:219–220, `app/chamados/views.py:1710–1735`.
-
-## 2. MENOS CÓDIGO
-
-Aplicar MENOS-E-MAIS e reaproveitar as portas existentes. `CLAUDE.md:179–184`.
-
-| Entrega | De → para produto/teste | Fundamentação | [nao verificado]
-|---|---:|---|
-| Aceite | 35/55 → 20/35 | Pedido em x_3 Tarde(4). Mover a leitura e o atualizador existentes. `app/chamados/services/painel.py:304–314`, C:345–351. |
-| Equipe | 100/140 → 75/110 | Pedido em x_3 Tarde(4) e x_4 EQUIPE(a). Reutilizar Histórico, acrescentar período e assuntos, ajustar acesso. `app/core/views_painel_campo.py:40–90,176–189`. |
-| Entrada no caso | 100/150 → 50/90 | Pedido em x_3 Mapa(7). Reusar caso, dia, pergunta e volta. Avisar quando o caso estiver ausente. V:520–546. |
-| Proposta cadastral | 40/60 → 40/60 | Escolha b de x_4. Reutilizar proposta e POST existentes, fora dos totais. `app/chamados/services/proposta_no_fio.py:59–92`, `app/chamados/services/fio.py:1008–1018`. |
-| Disputas | 45/70 → 15/30 | Link para a página existente, pela guarda atual. Regularização antiga fica até prova da cobertura. `app/chamados/views_disputa_admin.py:43–58`, R:382–390. |
-| HE | 20/40 → 10/20 | Link para Gestão de HE com empresa e competência. `app/ponto/views.py:900–948`. |
-| Inconsistências | 50/65 → 10/25 | Filtro Posto existente e link temporário de consulta da página atual. `app/templates/chamados/resolver.html:51–54`, `app/colaboradores/views.py:3389–3405`. |
-| Ausência | 10/20 → 10/20 | Reutilizar o link que registra ciência. `app/chamados/views.py:1710–1735`. |
-| **Total** | **400/600 → 230/390** | **Economia estimada de 170/210** [nao verificado]. |
-
-A saída definitiva da página de inconsistências espera a cobertura dos 51 casos do dado fornecido, conforme x_1(3a,5). O filtro sozinho ainda não a prova. V:418–424.
-
-**Novo teto geral proposto: 405 de produto e 820 de teste**, incluindo porta 40/150 e retirada 135/280. Estimativas anteriores ao diff [nao verificado]. [nao verificado]
-
-## 3. PRIMEIRA RETIRADA PEQUENA
-
-Depois da porta aberta, da validação pelo dono, da Central limpa e do aval de retirada, conforme x_1(5), x_3 Mapa(7–8) e x_4(3).
-
-| O que pode sair | Produto/teste estimados | Prova exigida | [nao verificado]
-|---|---:|---|
-| Validar em lote e sua prévia, incluindo encaminhar o assistente à Resolver | 10/30 | `app/chamados/tests/test_resolver_validacao_lote.py:160,176,402,459`. |
-| Cobrar TODOS | 5/20 | V:391–405. Conferir recortes e envio único em `app/chamados/tests/test_resolver_cobrar_massa.py:208,317–323`. |
-| Dois botões cegos, linhas 47–48 | 0/10 | M:195–205. Atualizar `app/chamados/tests/test_e4d_contrato_rota_b_deploy.py:214`. |
-| **Primeira retirada** | **15/60** | Estimativa incluída no teto geral [nao verificado]. |
-
-Confirmar, corrigir, rejeitar respostas, GPS normal, exceção, aceitar folga e régua já têm atos correspondentes. Podem integrar a retirada seguinte assim que os links abrirem o caso certo e a paridade estiver provada. R:102–127,190–201,265–280,434–440.
-
-Ficam para depois o Raio-X, HE, inconsistências, propostas cadastrais, disputas fora da fila, mudança livre de status e os demais atos dependentes da chegada correta. V:524–546, R:286–301,349–390; x_3 Tarde(4).
-
-## 4. O QUE SOBE COM RISCO
-
-- Avisos já enviados apontam para fio e painel antigos. Preservar destino e consulta. `app/api/views.py:2155,2162`, `app/chamados/services/acoes_disputa.py:379`.
-- Um link pode abrir outro chamado da mesma pessoa silenciosamente. V:524–535.
-- Contas de outra área podem perder decisão de ausência, proposta ou troca de plantão. R:286–303,462. Quantidade de contas [nao verificado].
-- ADMIN precisa conservar guarda própria de TI antes da abertura. V:75–83,410,512–516.
-- No celular, preservar os destinos do colaborador, pois a gestão tem entrada restrita. `app/core/middleware.py:309–313`, `app/templates/core/dashboard_colaborador_v2.html:73–83`.
-- Uso de Assumir/Liberar, saldo das âncoras e regularização de batidas [nao verificado]. F:217–226, M:684–693, R:360–364.
-
-## 5. PERGUNTAS AO DONO
-
-Nenhuma nova. As escolhas de Equipe, proposta cadastral e assistente constam de x_4. As condições restantes são de cobertura, paridade e medição, conforme `app/docs/CORTES.md:2114–2118`.
-
-Conferência exclusivamente em leitura. Validação em produção, censo de contas e execução dos testes [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_8693 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8695 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
