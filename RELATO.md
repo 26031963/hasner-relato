@@ -30250,3 +30250,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:55 Trem de sete: leituras finais dos elos 1 e 2 largadas, bateria de selos e pouso armados desde 10:55; o pouso só abre com suíte, bateria, montagem e leituras verdes
 - 10:55 DESPACHO CONSTRUTOR-FORA-DA-VPS-1012-0352: conferência do corte PRODUCAO-SO-RECEBE-3012-0915 -> Codex, na vaga livre; depois a leitura dos selos da bateria
 - 10:56 PUXA CENTRAL-DE-ACAO-LISTA-F5 -> sombra: a segunda metade da prova do dinheiro do O280 (começou às 10:50, perto de uma hora) seguraria a bateria do trem; com a suíte e as leituras verdes ela cede a vez e recomeça depois do pouso (logs/O280/dinheiro_sombra/lanca_corte2.sh, resultado em toda2c)
+- 10:59 colhido PRODUCAO-SO-RECEBE-3012-0915 r.rc (10:57 rc=1): uma omissão minha no registro, a ressalva da sombra até o passo 3; linha do BACKLOG corrigida, reconferência largada -> logs/avais/PRODUCAO-SO-RECEBE-3012-0915/r.rc
+- 10:59 colhido PRODUCAO-SO-RECEBE-3012-0915 volta1/r.rc (10:57 rc=1): é o mesmo resultado, guardado -> segunda conferência
+- 10:59 Leitura final da Rescisão, elo 1 do trem: APROVADA (logs/UI-RESCISAO-V2/final/laudo_c56v_rescisao.md)
+- 10:59 DESPACHO CONSTRUTOR-FORA-DA-VPS-1012-0352: as duas leituras dos selos (74 e 74 arquivos) -> Codex, até 11:03 ou depois da bateria do trem
+- 11:00 colhido UNIFORMES r_k3/r.rc (10:59 rc=1): os quatro defeitos pegos e a casa verde; a queda do navegador é processo morto que sobrou na pista 2, não é da tela; essa linha se refaz na pista3 -> r_k3b
+- 11:00 colhido PRODUCAO-SO-RECEBE-3012-0915 r.rc (10:59 rc=0): conferência verde, divergências 0 -> leitura_1 e leitura_2
+- 11:00 O arquivo por mês em dois elos, primeiro quem aceita e depois quem usa, zera as quebras de processo antigo nas três memórias (c57/tres/s_4a e s_4b); o medidor passou a ver constante nova, e os sete elos do trem deram o mesmo quadro já decidido
