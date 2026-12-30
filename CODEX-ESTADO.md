@@ -1,7 +1,298 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 17:23** · publicado em **30/12/2026 17:22** (UTC-3)
+> Ultima resposta processada: **30/12/2026 17:31** · publicado em **30/12/2026 17:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 17:31 · sessao 52e7a6915d7d · ESPERA-O-ATESTADO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code confirmar RED, mutantes e suíte, seguido de Opus final | onde: app/chamados/services/tarefa_do_dia.py:814
+
+Diff entregue na cópia, sem commit. AST dos nove arquivos e `git diff --check` passaram. Execução dos testes e mutantes [nao verificado]. [nao verificado]
+
+### A-1 a A-6
+
+- **A-1.** Dono colaborador no último degrau, com prazo vigente, inclusive no vencimento. Usa `_hoje(self.agora)`. `app/chamados/services/tarefa_do_dia.py:814`
+- **A-2.** Prazo transportado até a foto em ISO, com leitura opcional. `app/chamados/services/tarefa_do_dia.py:1249`, `app/folha/portas_retencao.py:154`, `app/folha/retrato_folha.py:1479`
+- **A-3.** Frase única **Espera o documento até DD/MM**, publicada na linha, gaveta e consulta individual. `app/folha/portas_retencao.py:480`, `app/folha/retrato_folha.py:643`, `app/folha/retrato_folha.py:1245`, `app/folha/fora_da_folha.py:361`
+- **A-4.** Precedências, retenção e exclusão de Cobrar todos preservadas. `app/chamados/services/tarefa_do_dia.py:241`, `:309`, `:339`, `:805`, `app/chamados/views_cobrar.py:176`
+- **A-5.** L10 e C10 renomeados para documento sem prazo, com as expectativas originais. `app/chamados/tests/test_e3_degrau_dono_e_porta.py:95`, `:156`
+- **A-6.** Variante de absorção preservada. Limitação do botão de anexar registrada conforme o aval, tela nativa [nao verificado]. `app/chamados/services/tarefa_do_dia.py:204`, `app/api/views.py:1046`
+
+### Teto contra a BASE
+
+| Produto | Linhas adicionadas |
+|---|---:|
+| `tarefa_do_dia.py` | 11 |
+| `portas_retencao.py` | 11 |
+| `fora_da_folha.py` | 4 |
+| `retrato_folha.py` | 16 |
+| **Total** | **42/60** |
+
+| Testes | Linhas adicionadas | [nao verificado]
+|---|---:|
+| `test_e2_tarefa_do_dia.py` | 42 |
+| `test_e3_degrau_dono_e_porta.py` | 2 |
+| `test_e5b_cobrar_massa.py` | 27 |
+| `test_dono_cadastral_do_dia.py` | 32 |
+| `test_retrato_porta_pelo_motivo.py` | 27 |
+| **Total** | **130/130** |
+
+Contagem de adições por `git diff --numstat HEAD`.
+
+### RED-CERTO
+
+Motivos do RED identificados pela leitura da BASE.
+
+| Teste | Falha esperada na BASE | [nao verificado]
+|---|---|
+| `test_RED_espera_documento_so_no_degrau_final` | Prazo vigente ainda devolve `nada`. `app/chamados/tests/test_e2_tarefa_do_dia.py:1113` |
+| `test_RED_atestado_respondido_espera_documento_na_folha` | A publicação do dia retido tem fio `nada`. `app/folha/tests/test_dono_cadastral_do_dia.py:147` |
+| `test_RED_prazo_publicado_na_foto_unica_e_mista` | O prazo ISO está ausente da ação publicada. `app/folha/tests/test_retrato_porta_pelo_motivo.py:423` |
+| `test_RED_espera_documento_fica_fora_de_cobrar_todos` | O juiz ainda devolve `nada` para o dia. `app/chamados/tests/test_e5b_cobrar_massa.py:73` |
+
+RED executado e confirmação do motivo [nao verificado].
+
+### Oito defeitos para plantar
+
+| Nº | Troca literal proposta | Teste que deve pegar | [nao verificado]
+|---|---|---|
+| 1 | Mover o bloco `prazo = next(...)` até `return dict(...)` para antes da consulta ao Resolver, com `tarefa = tarefas[dia]`. `tarefa_do_dia.py:814` | `test_RED_espera_documento_so_no_degrau_final` |
+| 2 | Mover o mesmo bloco para antes da consulta `acao_dp_da_retencao`. `tarefa_do_dia.py:811` | Mesmo teste | [nao verificado]
+| 3 | Trocar o retorno do dono existente por `return dict(tarefa, fio='colab', rota='porta_app')` quando houver prazo nas instâncias. `tarefa_do_dia.py:806` | Mesmo teste | [nao verificado]
+| 4 | Trocar a condição da promoção por `if tarefa['fio'] == 'nada' and (prazo is None or prazo >= _hoje(self.agora)):`. `tarefa_do_dia.py:816` | Mesmo teste | [nao verificado]
+| 5 | Trocar `prazo >= _hoje(self.agora)` por `True`. `tarefa_do_dia.py:816` | Mesmo teste | [nao verificado]
+| 6 | Trocar `>=` por `>` na comparação do prazo, ou substituir `self.agora` por `timezone.now()`. `tarefa_do_dia.py:816` | Mesmo teste | [nao verificado]
+| 7 | Trocar `if porta.get('prazo_documento'):` por `if False:` na publicação, ou `if esperas:` por `if esperas and len(por_dono) > 1:`. `portas_retencao.py:154`, `retrato_folha.py:649` | `test_RED_prazo_publicado_na_foto_unica_e_mista` |
+| 8 | Trocar `if verbo == 'cobrar'` por `if verbo == 'cobrar' or qs.filter(pk=cid, ausencias_geradas__status='aguardando_documento').exists()`. `app/chamados/views_cobrar.py:176` | `test_RED_espera_documento_fica_fora_de_cobrar_todos` |
+
+### Contadores
+
+Efeito previsto pelo dado raspado fornecido, condicionado ao universo de cada leitor.
+
+- Folha — `dias_por_fio.nada` −6, `dias_por_fio.colab` +6 e `dias_sem_porta` −6. `app/folha/fora_da_folha.py:280`
+- Barra, PDF e Raio-X — redistribuição de responsáveis por pessoa. `app/folha/retrato_folha.py:688`, `:970`
+- Vigia — aumento de `fio_vivo` e `alcance_porta_app`, com redução dos respectivos baldes sem porta. `app/chamados/services/vigia_fio.py:407`, `:652`
+- Furo sem canal — redução de `total`, aumento de `com_porta_app`. `app/chamados/services/furo_sem_canal.py:110`
+- Retido calado — possível redução de `calados` ou `roteados` após nova lavra. `app/folha/vigia_retido_calado.py:78`
+- Pauta dos discordantes e C11 — exclusão dos dias que ganharem fio dentro dos respectivos universos. `app/ponto/services/pautas_dos_discordantes.py:95`, `app/escala/services/cadastro_realidade.py:558`
+
+Dos sete dias sem responsável enumerados no anexo, seis devem migrar e um permanecer. Confirmação em produção [nao verificado].
+
+**LEI-AKITA:** origem=app/chamados/services/tarefa_do_dia.py:814, testemunha=prazo_documento (app/ponto/models.py:792), RED=test_RED_espera_documento_so_no_degrau_final, quem-mais-le=Folha, foto e vigias do fio, juizes novos=0, padrao=Single Source of Truth.
+
+PERGUNTAS DE LEI: 0.
+
+## 30/12 17:30 · sessao 09c738635566 · HAIKU-OPERADOR-FAZ · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 3 | proximo: liberar a peça e registrar as contraprovas | onde: app/core/views_ia.py:945
+
+**Os dois bloqueios anteriores fecharam.** A confirmação identificada é recusada pelo processo antigo e o consumo concorrente ganhou prova com duas conexões. `app/core/views_ia.py:891,958`, `app/core/tests/test_ia_botoes_da_proposta.py:167`.
+
+### 1. Convivência e concorrência
+
+| Situação | Resposta | Gravação |
+|---|---|---|
+| Página nova, processo antigo | HTTP 400, proposta vencida na tela | Nenhuma ação |
+| Página antiga, processo novo, proposta legada | `proposta_vencida` ao digitar sim | Nenhuma ação |
+| Página antiga, processo novo, proposta identificada | Confirmação digitada funciona | Uma ação, se autorizada |
+| Dois Confirmar simultâneos | `escrita_aplicada` e `proposta_vencida` | Uma troca, um `ia_sim`, um `ia_trocou_escala` |
+
+Fontes — `app/templates/core/_copiloto.html:176,186`, `app/core/views_ia.py:891,951,960`, `app/core/tests/test_ia_botoes_da_proposta.py:187`.
+
+### 2. O campo `confirmacao`
+
+Não identifiquei ampliação de permissão. O campo reutiliza o despachante anterior e exige a identidade da proposta da sessão. `app/core/views_ia.py:945,954,960`.
+
+- Sem `proposta` e sem `pergunta`, devolve 400.
+- Identidade alheia ou vencida devolve `proposta_vencida`, preservando a proposta válida existente.
+- Confirmar sem `respondeu=1` consome a proposta, registra `ia_sim` e devolve `proposta_nao_mostrada`, sem executar a ação.
+- Cancelar dispensa `respondeu`, consome a proposta e encerra o intake.
+- Com os dois campos presentes, `confirmacao` válida prevalece sobre `pergunta`. A página produz somente um deles.
+
+`app/core/views_ia.py:263,945,954,961,980`, `app/templates/core/_copiloto.html:176`.
+
+### 3. Tratamento dos erros
+
+- **400 no clique:** mostra “Essa proposta não vale mais. Peça de novo.” e reabilita o envio. Há cobertura no navegador. `app/templates/core/_copiloto.html:186`, `app/core/tests/test_smoke_operador_botoes.py:52`.
+- **400 na digitação:** conserva a mensagem genérica com `http 400`.
+- **403:** conserva a mensagem genérica com `http 403`.
+- **Queda de rede:** mostra o erro de comunicação e reabilita o envio. Se a resposta se perdeu após a gravação, o resultado do ato fica [nao verificado].
+
+`app/templates/core/_copiloto.html:187,191,192`.
+
+### 4. Travas
+
+A sessão usa o backend de banco do Django. O modelo nomeado `Session` trava pela mesma `session_key`, confere o conteúdo persistido e registra o consumo dentro do bloco atômico. `app/config/settings/base.py:144`, `app/core/views_ia.py:257`.
+
+A trava é liberada antes do escritor da ação. A ordem Colaborador → Disputa → Chamado → Pergunta permanece preservada. `app/core/views_ia.py:267,964`, `app/chamados/models.py:3264`.
+
+### 5. Fila de contraprovas
+
+O anexo informa 32 e 198 testes verdes e 23 defeitos derrubados pelo teste esperado. `x_4_prova.txt:1` — execução independente [nao verificado]. [nao verificado]
+
+Restam três lacunas de cobertura, sem defeito correspondente demonstrado na versão atual.
+
+1. **Protocolo incompleto.** Retirar a exigência da presença de `proposta` na leitura de `confirmacao` escaparia dos casos novos apresentados. Cobrir também os dois campos juntos e `respondeu` ausente. `app/core/views_ia.py:945`.
+2. **Separação dos erros HTTP.** Retirar `&&acao` ou ampliar o tratamento para qualquer erro HTTP escaparia da sonda atual. `app/templates/core/_copiloto.html:186`, `app/core/tests/test_smoke_operador_botoes.py:46`.
+3. **Confirmar concorrendo com Cancelar.** A prova concorrente exercita dois Confirmar. Vale provar também que Cancelar participa da mesma exclusão mútua. `app/core/tests/test_ia_botoes_da_proposta.py:181`.
+
+### 6. Escopo e teto
+
+| | Linhas acrescentadas | Teto | Saldo |
+|---|---:|---:|---:|
+| Produto | 115 | 115 | 0 |
+| Testes | 266 | 270 | 4 | [nao verificado]
+
+Contagem pelo diff integral fornecido. Escopo limitado aos seis arquivos de teste e produto do chat mais o arquivo de teste de intake. A cura da ausência ficou fora da peça, conforme `x_5_aval.txt:1`. [nao verificado]
+
+Os anexos estavam no texto recebido. A comparação direta com o commit `6829204f66` ficou [nao verificado], pois a cópia não contém histórico Git.
+
+PERGUNTAS DE LEI: 0
+
+## 30/12 17:30 · sessao 555a2c43db81 · ESMERIL-DA-FABRICA · leitura · origem=Code
+
+RESUMO: achado | constroi nao | minutos ganhos 12,87 | cabe nao | proximo: recuperar as bases dos vermelhos e refazer a conta | onde: x_1_aval.txt:7-13
+
+A escolha por dependências alcançaria 23min58s. Entretanto, oito selos ainda carecem da prova histórica da letra g. Mantendo-os obrigatórios, o ganho máximo medido cai para 12min52s. A autorização para construir depende dessa conta. (x_3_tempos.txt:152; x_1_aval.txt:7,13)
+
+## 1. O caminho do pouso [nao verificado]
+
+- A porta da bateria é `bin/suite_impacto_host.sh <cópia>`. Ela percorre `bin/tests/test_*.sh` da candidata, serialmente. (bin/suite_impacto_host.sh:16-28,305,456-463)
+- `bin/volta_intermediaria.sh --somente-host <cópia>` chama essa porta e propaga seu resultado. A chamada também ocorre na volta com motivo `pre-opus` ou `pouso`. (bin/volta_intermediaria.sh:16-34,74-83)
+- Na volta do meio, `bin/suite.sh --volta <base>` chama `vizinhos_da_volta.py`, que passa `host=True` e a base ao seletor. Ele decide se roda a bateria inteira ou a dispensa inteira. (bin/suite.sh:271-275; bin/vizinhos_da_volta.py:27-33; bin/suite_impacto.py:199-215,290-307)
+- Somente na volta do meio o censo recebe `--volta-intermediaria` e pode aproveitar a prova dos mutantes. (bin/suite_impacto_host.sh:49-54)
+- O lançador c58 espera `host/r.rc`, exige o SHA do topo, rc=0, os 168 mutantes do censo e pelo menos 140 selos verdes. Depois lê a certificação da suíte e abre os merges. (x_5_lancador_do_pouso.sh:20-24,47,81-89)
+- A chamada que produziu aquele `host/r.rc` está fora do lançador anexado. Seu comando literal de largada é [nao verificado].
+- Há outro leitor importante. `host_integral` exige o número exato de selos da árvore e o usa para certificar a prova anterior do censo. (bin/tests/test_censo_antes_da_vaga.sh:252-267,325-331)
+
+| Local da cobrança | Avaliação |
+|---|---|
+| `bin/commit_msg.sh` | **Recomendado.** Recebe a árvore efetiva do índice e já julga o merge pela revisão aprovada. Pode recusar antes do commit. (21-28,36-53) |
+| `bin/disjuntor.py` | Recebe a árvore, mas é o juiz do B3 e da aprovação de alterações guardadas. (2472-2505) |
+| `bin/pista_certifica.sh` | Certifica as três provas da suíte Django da pista. O contrato atual limita seu julgamento a essas provas. (2-13,25-31) |
+| `bin/pre-push.sh` | O push ocorre depois do merge e pode ter o arsenal dispensado pela régua. (5,15-19,69-72) |
+
+A cobrança no `commit_msg.sh` deve ocorrer no merge de pouso da main, usando o juiz extraído do HEAD aprovado. O recibo deve vincular o topo certificado do comboio e a sequência exata das árvores dos elos. (bin/commit_msg.sh:41-48; app/docs/PISTA.md:32-44; x_5_lancador_do_pouso.sh:34-41)
+
+Os três primeiros candidatos e o pre-push estão na lista pétrea. Nesta fatia nova, a construção deles é do Codex, com mão única, opus final e APROVA-DIFF. (bin/codex_pergunta.sh:345; CLAUDE.md:344-357; x_1_aval.txt:19)
+
+## 2. Os 81 selos
+
+Em cada linha, **S** é o próprio selo, incluindo seu caminho `bin/tests/`. Na coluna execução, os nomes abreviados pertencem a `bin/`. Dublês são arquivos e processos criados pelo próprio teste. Oito candidatos foram mantidos no grupo obrigatório pela ausência da prova g. [nao verificado]
+
+**Selo e referência | Caminhos lidos | Código de bin/ executado | Mundo vivo | Entra | Motivo**
+
+bin/tests/test_acorda.sh:68,119,723-794 | S, bin/{acorda.py,rc_sem_colher.py,pausar.sh,suite.sh,codex_vagas.conf,codex_pergunta.sh,codex_health.sh,codex_admissao.py,mao_unica.py,hook_stop_fila1.py,disjuntor.py,orcamento_contexto.py}, app/core/juizes.py | mesmos scripts, wrapper parcial | não, processos próprios | sim | dependências delimitadas (bin/mao_unica.py:37,257).
+bin/tests/test_apagar_residuo_tudo_ou_nada.sh:53-56 | S, bin/esteira_classes.py, app/core/esteira_vigia.py, .git | esteira_classes.py | sim, HEAD real | não | mensagem do HEAD.
+bin/tests/test_avais_na_mesa.sh:43,73-89 | S, app/docs/{PENDENTES_RONALD.json,AVAIS.md} | — | sim, avais atuais | não | estado vivo.
+bin/tests/test_bloco_repoe_a_lavra.sh:18-33 | S, bin/sombra.sh | — | não | sim | leitura textual.
+bin/tests/test_claude_md_regras_preservadas.sh:43-47,131-145 | S, CLAUDE.md, .claude/skills/, app/docs/{LAPIDES.md,PISTA.md}, bin/tests/{claude_md_regras.ref,claude_md_linhas.ref,pista_blocos.ref} | — | não | não | falta prova g (x_6_vermelhos.md:85-90).
+bin/tests/test_codex_estado.sh:49,55,94-100 | S, bin/{gerar_codex_estado.py,codex_limite_estado.py,raspar_publico.py,nome_no_texto.py,relato.sh,codex_estado.sh}, logs/codex/ | gerador, limite e raspadores | sim, chamadas.log | não | gerador lê raiz real (bin/gerar_codex_estado.py:167-176).
+bin/tests/test_codex_estado_evento.sh:18-46,60-108 | S, bin/{codex_estado.sh,gerar_codex_estado.py,codex_limite_estado.py,raspar_publico.py,nome_no_texto.py,relato.sh,relato_nomes.sh,recursos.sh,hasner-codex-estado.service,hasner-codex-estado.path} | estado, gerador, raspadores, recursos | sim, data e systemd | não | ambiente atual.
+bin/tests/test_codex_limite.sh:13,21,53,68-80 | S, bin/{codex_pergunta.sh,recursos.sh,raspar_publico.py,nome_no_texto.py,codex_limite_estado.py,gerar_estado.py}, .git | wrapper, recursos, raspadores, limite | sim | não | HEAD real.
+bin/tests/test_codex_n_vagas.sh:136-168,249,330-348,667-676 | S, bin/{codex_pergunta.sh,disjuntor.py,codex_admissao.py,pausar.sh,codex_health.sh,codex_vagas_estado.py} | mesmos, disjuntor parcial | não, dublês | não | falta prova g (x_6_vermelhos.md:106-116).
+bin/tests/test_codex_papel_estado.sh:9-28,39-46 | S, bin/{codex_limite_estado.py,gerar_codex_estado.py,gerar_estado.py} | limite e gerador Codex | não | sim | sessão e data fixas.
+bin/tests/test_codex_pergunta.sh:22-25,94-140,999,1336-1341 | S, bin/{codex_pergunta.sh,codex_admissao.py,recursos.sh,acorda.py,mao_unica.py,tests/test_codex_pergunta_mutantes.sh,tests/prova_codex_pergunta_real.sh} | wrapper, admissão, recursos, acorda, mão única e prova em cópia | não, dublês | não | falta prova g (x_6_vermelhos.md:122-130).
+bin/tests/test_codex_pergunta_mutantes.sh:5 | S, caminhos da linha codex_pergunta | mesmos, mais test_codex_pergunta.sh | não | sim | executa o modo mutantes (bin/tests/test_codex_pergunta.sh:1732-1765).
+bin/tests/test_codex_sonda.sh:27-37,73-88,312-315 | S, bin/{codex_pergunta.sh,recursos.sh,raspar_publico.py,nome_no_texto.py,tests/prova_codex_pergunta_real.sh} | mesmos | possível prova real | não | opção de ambiente não fixada.
+bin/tests/test_colher_rc.sh:23-29,52-68,94-163 | S, bin/{colher_rc.py,acorda.py,rc_sem_colher.py,mao_unica.py,codex_admissao.py,hook_stop_fila1.py,codex_pergunta.sh,codex_health.sh} | mesmos, wrapper parcial | não | sim | raiz sintética.
+bin/tests/test_copias_por_obra.sh:12,87-95,158 | S, .claude/skills/raias-e-pouso/SKILL.md | — | não | sim | regra textual.
+bin/tests/test_crons_na_documentacao.sh:8-22 | S, bin/{trava.sh,sombra.sh,sombra_db.sh,simular_folha.sh} | — | não | sim | procura referências e horários.
+bin/tests/test_crons_sh_nao_passa_o_crontab_do_host.sh:18-52,57-126 | S, bin/crons.sh | crons.sh | não, crontab/Docker simulados | sim | fixture.
+bin/tests/test_deploy_portoes_antes_do_migrate.sh:58,65-114 | S, bin/deploy.sh | deploy.sh | não, Docker e demais portas simulados | sim | fixture.
+bin/tests/test_deploy_reload_gracioso.sh:26,33-42,85-95 | S, bin/deploy.sh | deploy.sh | não | sim | Docker simulado.
+bin/tests/test_disjuntor_agentes_em_fluxo.sh:24-28,76-157 | S, bin/{disjuntor.py,orcamento_contexto.py,hook_stop_fila1.py} | mesmos | não, transcripts sintéticos | sim | fixture.
+bin/tests/test_ensaio_de_dinheiro_sincroniza_lavra.sh:10-25 | S, bin/sombra.sh | — | não | sim | leitura textual.
+bin/tests/test_fabricante_backlog.sh:13-21,35,53-54 | S, app/docs/{BACKLOG.md,CORTES.json}, bin/fabricante_alvo.py | fabricante_alvo.py | sim | não | fila atual.
+bin/tests/test_fabricante_le_a_ordem.sh:20-33,58-62 | S, app/docs/{BACKLOG.md,CORTES.json}, bin/fabricante_alvo.py | fabricante_alvo.py | sim | não | fila atual.
+bin/tests/test_fonte_unica_antes_do_uso.sh:22-26,54,74 | S, bin/*.sh, bin/molde_fatia/*.sh | — | não | sim | varredura delimitada a bin/.
+bin/tests/test_git_b3_direto.sh:28-41,175-180 | S, bin/*.py | disjuntor.py | não, Git sintético | sim | varredura de bin/.
+bin/tests/test_grep_q_sem_sigpipe.sh:19-26 | S, bin/*.sh, bin/tests/*.sh | — | não | sim | varredura de bin/.
+bin/tests/test_hook_esperando_com_prova.sh:25-27,53-61,160,199-228 | S, bin/{hook_stop_fila1.py,disjuntor.py,handoff_sessao.sh,orcamento_contexto.py,relato_afirma_com_prova.py,codex_limite_estado.py,disco_estado.py,tests/_saida_do_stop.sh} | mesmos | sim, PID1 e ps | não | dependência do ambiente.
+bin/tests/test_hook_estado_e_a_coluna.sh:26-36,80 | S, bin/hook_stop_fila1.py, app/docs/BACKLOG.md | hook_stop_fila1.py | sim | não | BACKLOG real.
+bin/tests/test_hook_le_o_marcador.sh:31-54 | S, bin/{hook_stop_fila1.py,disjuntor.py,orcamento_contexto.py,relato_afirma_com_prova.py,tests/_saida_do_stop.sh,tests/afirma_sem_prova_base.txt} | quatro módulos e helper | não | sim | raiz sintética.
+bin/tests/test_hook_nao_cobra_congelado.sh:67,117,178 | S, caminhos da linha anterior, app/docs/BACKLOG.md | hook e auxiliares | sim | não | BACKLOG real.
+bin/tests/test_hook_nao_escreve_parei.sh:11-14 | S, bin/hook_stop_fila1.py | — | não | sim | leitura textual.
+bin/tests/test_hook_nao_para_por_processo.sh:21-50,76 | S, caminhos de hook_le_o_marcador | mesmos | não, ps simulado | sim | raiz sintética.
+bin/tests/test_hook_parei_casa_id_inteiro.sh:33-52 | S, bin/{hook_stop_fila1.py,disjuntor.py} | ambos | não | sim | BACKLOG/RELATO sintéticos.
+bin/tests/test_hook_parei_com_andavel.sh:17-36 | S, bin/{hook_stop_fila1.py,disjuntor.py} | ambos | não | sim | fixture.
+bin/tests/test_hook_parei_so_lei.sh:23-44,54-74 | S, caminhos de hook_le_o_marcador | mesmos | não | sim | fixture.
+bin/tests/test_hook_parei_trava_o_item_em_curso.sh:31-48 | S, bin/{hook_stop_fila1.py,disjuntor.py} | ambos | não | sim | fixture.
+bin/tests/test_hook_stop_borda.sh:41-49,169-174,352-360,615-616 | S, bin/ | hook, disjuntor, orcamento_contexto, relato_afirma_com_prova, backlog_estado, handoff_sessao, disco_estado, gerar_avais | não | sim | cópia de bin/ e dados sintéticos.
+bin/tests/test_hook_stop_saida_valida.sh:14-34,46-53 | S, bin/{hook_stop_fila1.py,disjuntor.py,orcamento_contexto.py,relato_afirma_com_prova.py,tests/afirma_sem_prova_base.txt} | quatro módulos | não | sim | fixture.
+bin/tests/test_hora_da_secao_nao_e_futura.sh:17,34-54,118,174 | S, app/docs/RELATO.md, .git | — | sim, relógio e Git blame | não | data real.
+bin/tests/test_instrumento_so_com_efeito.sh:11,24-39 | S, .claude/skills/raias-e-pouso/SKILL.md | — | não | sim | texto.
+bin/tests/test_interrompidas_estado.sh:22-35,91-93 | S, bin/{interrompidas_estado.py,gerar_estado.py}, app/docs/BACKLOG.md | interrompidas_estado.py | sim, fila e data | não | estado atual.
+bin/tests/test_inventario_gerador.sh:6-9 | S, bin/{gerar_inventario.py,placar_grade.py,nome_no_texto.py,relato.sh,tests/test_grade_fonte_em_dados.py,tests/test_grade_publicada.py,tests/test_leis_indice.sh}, app/docs/, app/{folha,ponto}/tests/, app/folha/export.py | gerador, testes, placar, raspador | sim, BACKLOG/RELATO reais | não | demais caminhos [nao verificado] (bin/gerar_inventario.py:378-395).
+bin/tests/test_leis_indice.sh:18-35,68-85 | S, app/docs/{CORTES.json,LEIS.md} | — | não | não | falta prova g (x_6_vermelhos.md:459-466).
+bin/tests/test_medicao_de_cron_nao_expira.sh:35-75 | S, bin/crons_duracao.py, app/config/{crons.py,orcamento_cron.py,crons_duracao.json} | crons_duracao.py | não, data e crontab simulados | sim | fixture.
+bin/tests/test_nome_numa_varredura.sh:5-11,26-42 | S, bin/nome_no_texto.py | nome_no_texto.py | não | sim | textos sintéticos.
+bin/tests/test_orcamento_contexto.sh:24-42,73-76,112-115,816 | S, bin/ | hook, _saida_do_stop, orcamento_contexto, marco_de_clear, disjuntor, relato_afirma_com_prova | não | sim | copia bin/ e simula registros.
+bin/tests/test_painel_e_do_code.sh:8-26 | S, bin/gerar_estado.py | importar gerar_estado.py | não, tmux simulado | sim | constante do alvo.
+bin/tests/test_parei_estaciona_so_a_obra.sh:18-38,160-180,216-306,438-446 | S, bin/ | hook, disjuntor, rc_sem_colher, admissão, acorda, mão única, disco_estado, orçamento, relato_afirma | não | sim | AST e processos próprios.
+bin/tests/test_pista_admissao.sh:145-180,724,847,1048,1087-1088 | S, bin/{pista.sh,pista_roda.sh,pista_retorno.sh,suite.sh} | pista, roda e retorno | não, processos próprios | não | falta prova g (x_6_vermelhos.md:524-529).
+bin/tests/test_pista_certifica.sh:15-30,58-69 | S, bin/{pista_certifica.sh,recursos.sh,regua.sh,suite.sh} | certificador e recursos | não, Docker e recibo simulados | sim | entradas delimitadas.
+bin/tests/test_placar_grade.sh:6-21 | S, bin/{tests/test_grade_fonte_em_dados.py,placar_grade.py,relato.sh,raspar_publico.py}, app/docs/GRADE-MESTRA.{json,md} | teste, placar, trechos de relato | não | sim | grade versionada.
+bin/tests/test_pos_push_fecha_o_topo.sh:14-48 | S, bin/{pos_push.sh,push.sh,pre-push.sh} | — | não | sim | leitura textual.
+bin/tests/test_prepush_veredito_e_o_rc.sh:24-69 | S, bin/pre-push.sh | — | não, processos simulados | sim | contrato de retorno.
+bin/tests/test_prompt_virou_item.sh:17-18,60-61,124 | S, app/docs/{PROMPTS.md,BACKLOG.md}, bin/{gerar_backlog.py,hook_stop_fila1.py} | ambos | sim | não | fila real.
+bin/tests/test_raia_declarada_no_estado.sh:17-41,46-77 | S, CLAUDE.md, bin/ | raias_estado.py | não, worktree fictícia | sim | varredura de bin/.
+bin/tests/test_raias_viva.sh:19-23,57-84 | S, app/docs/BACKLOG.md, bin/{rc_sem_colher.py,hook_stop_fila1.py,codex_admissao.py,acorda.py,mao_unica.py} | mesmos | sim, HEAD e BACKLOG | não | estado real.
+bin/tests/test_rc_sem_colher.sh:96-105,810-820,1169,1599-1608 | S, bin/{rc_sem_colher.py,hook_stop_fila1.py,codex_admissao.py,disjuntor.py,acorda.py,mao_unica.py,orcamento_contexto.py} | mesmos | não, processos da fixture | sim | raiz temporária (bin/rc_sem_colher.py:465-484).
+bin/tests/test_rc_sem_colher_trava_vencida.sh:40-70,83-100,124-146 | S, bin/{rc_sem_colher.py,hook_stop_fila1.py,codex_admissao.py,disjuntor.py,acorda.py,mao_unica.py,orcamento_contexto.py,relato_afirma_com_prova.py,codex_limite_estado.py} | mesmos | não | sim | processo próprio.
+bin/tests/test_regua_tickets_padrao_de_fatia.sh:16-31 | S, bin/regua_tickets.sh | regua_tickets.sh | não, Git e TICKETS sintéticos | sim | fixture.
+bin/tests/test_relato_afirma_com_prova.sh:20-45,54-63 | S, bin/{relato_afirma_com_prova.py,relato.sh,tests/afirma_sem_prova_base.txt} | relato_afirma_com_prova.py | não | sim | textos sintéticos.
+bin/tests/test_relato_prova_no_stop.sh:15-41 | S, bin/{hook_stop_fila1.py,relato_afirma_com_prova.py,relato_prova_no_commit.sh,tests/afirma_sem_prova_base.txt,disjuntor.py,orcamento_contexto.py} | mesmos | fixture | não | fechamento transitivo [nao verificado].
+bin/tests/test_relato_publica_claude_md.sh:7-29 | S, bin/{relato.sh,raspar_publico.py} | — | não | sim | texto e existência.
+bin/tests/test_rito.sh:20-50,90-106,184-214 | S, bin/{rito.py,colher_rc.py,rc_sem_colher.py,disjuntor.py,acorda.py,mao_unica.py,codex_admissao.py,hook_stop_fila1.py} | mesmos | não | sim | Git e logs sintéticos.
+bin/tests/test_selo_proporcao.sh:188-190 | S, bin/selo_proporcao.sh, .git | selo_proporcao.sh | sim, HEAD~1 | não | histórico real.
+bin/tests/test_sombra_bloco_falhou_rc.sh:5-16,25-49,60-85 | S, bin/sombra.sh | funções extraídas de sombra.sh | não | sim | fixture.
+bin/tests/test_sombra_guarda_num_sitio.sh:21-29 | S, bin/sombra.sh | — | não | sim | leitura textual.
+bin/tests/test_sombra_texto_todo.sh:3-16,18-57 | S, bin/sombra_regras_pessoais.py | mesmo | não | sim | textos sintéticos.
+bin/tests/test_sondas_rollback.sh:8-13,41-72 | S, bin/{sondas_rollback.py,sondas.sh} | — | não | sim | AST/texto.
+bin/tests/test_suite_impacto.sh:4 | S, bin/{tests/test_suite_impacto.py,suite_impacto*,volta_intermediaria.sh,vizinhos_da_volta.py,suite.sh,gerar_estado.py}, app/ | testes e instrumentos citados | fixtures | não | fechamento dos imports [nao verificado] (bin/tests/test_suite_impacto.py:110-119,428-434,1283-1300).
+bin/tests/test_suite_motivo.sh:19-38,52-75,225-245 | S, bin/{suite.sh,recursos.sh} | ambos | não | não | falta prova g (x_6_vermelhos.md:715-722).
+bin/tests/test_suite_pista_c16.sh:17-33,64-75,286-324 | S, bin/{suite.sh,pista_certifica.sh} | ambos | não, Git real só no RED opcional | sim | execução padrão por fixture.
+bin/tests/test_suite_pouso_na_pista.sh:61-79,126-150,184-217,1003-1114 | S, bin/{suite.sh,pista_certifica.sh} | ambos | não | não | falta prova g (x_6_vermelhos.md:728-733).
+bin/tests/test_suite_rota_pista.sh:37-50,158-172,459-462 | S, bin/{suite.sh,pista_certifica.sh,arvore_do_push.sh} | os três | não | sim | SSH, Git e Docker simulados.
+bin/tests/test_suite_sh.sh:20-22,64-96,145-173 | S, CLAUDE.md, .claude/skills/, bin/{suite.sh,recursos.sh} | suite.sh e recursos.sh | não | sim | comando canônico.
+bin/tests/test_suite_uma_vez_por_arvore.sh:22-58,63-78,230-233 | S, bin/{arvore_hash.sh,pre-push.sh,regua.sh} | arvore_hash.sh | não | sim | histórico sintético.
+bin/tests/test_teto_construtores_fonte_unica.sh:11-15 | S, bin/{codex_admissao.py,codex_vagas.conf}, CLAUDE.md, .claude/skills/ | — | não | não | falta prova g (x_6_vermelhos.md:754-761).
+bin/tests/test_trava_teste.sh:41,70,103-107,262-270 | S, bin/, app/docs/{CORTES.json,BACKLOG.md} | trava_teste.sh, demais [nao verificado] | sim | não | BACKLOG real.
+bin/tests/test_verificador_grava_so_laudo.sh:23-56,90-95,145-185 | S, bin/, .claude/agents/verificador.md, app/core/esteira_vigia.py | disjuntor, wrapper parcial, orçamento, hook, relato_afirma | não | sim | cópia de bin/ e transcripts sintéticos.
+bin/tests/test_vigia_logins_sem_sobreposicao.sh:23-54,66-67 | S, bin/{vigia_logins.sh,vigia_logins_conta.py} | ambos | não | sim | Git, Docker e deploy simulados.
+bin/tests/test_vigia_sem_veredito.sh:5-13 | S, bin/vigia_veredito.sh | mesmo | não | sim | logs sintéticos.
+bin/tests/test_volta_intermediaria_rc.sh:16-23,63-97,142-145 | S, bin/volta_intermediaria.sh | mesmo | não | sim | ferramentas simuladas.
+
+## 3. A conta
+
+Dos 81, 61 são candidatos pela leitura de arquivos. Deles, 26 têm medida, somando 1.438s. Retiradas as oito provas históricas inconclusivas, sobram 53 elegíveis, 21 com medida, somando 772s. (x_3_tempos.txt:4-152; classificação acima)
+
+Usei o maior dos dois tempos e zero para selo sem medida. Para as varreduras delimitadas a bin/, usei a pasta como dependência, incluindo arquivos novos nela. (x_3_tempos.txt:1-2; x_1_aval.txt:8-9)
+
+R/D = rodados/dispensados entre os elegíveis. SM = rodados/dispensados sem medida.
+
+| Comboio e fonte | R/D, 61 candidatos | SM | Ganho s | R/D, 53 elegíveis | SM | Ganho s |
+|---|---:|---:|---:|---:|---:|---:|
+| c58, x_4_comboios.txt:1 | 1/60 | 0/35 | 1379 | 1/52 | 0/32 | 713 |
+| c57, x_4_comboios.txt:25 | 11/50 | 3/32 | 1158 | 10/43 | 3/29 | 503 |
+| 30/12 13:04, x_4_comboios.txt:113 | 3/58 | 2/33 | 1427 | 1/52 | 1/31 | 772 |
+| 30/12 03:53, x_4_comboios.txt:228 | 9/52 | 3/32 | 1228 | 9/44 | 3/29 | 562 |
+| 29/12 22:18, x_4_comboios.txt:249 | 1/60 | 1/34 | 1438 | 1/52 | 1/31 | 772 |
+| 29/12 19:35, x_4_comboios.txt:284 | 0/61 | 0/35 | 1438 | 0/53 | 0/32 | 772 |
+| 29/12 14:25, x_4_comboios.txt:364 | 12/49 | 5/30 | 1217 | 9/44 | 3/29 | 562 |
+| 29/12 12:33, x_4_comboios.txt:378 | 10/51 | 3/32 | 1169 | 10/43 | 3/29 | 503 |
+| 29/12 10:08, x_4_comboios.txt:538 | 1/60 | 0/35 | 1379 | 1/52 | 0/32 | 713 |
+| 29/12 02:48, x_4_comboios.txt:611 | 0/61 | 0/35 | 1438 | 0/53 | 0/32 | 772 |
+| 28/12 23:47, x_4_comboios.txt:628 | 0/61 | 0/35 | 1438 | 0/53 | 0/32 | 772 |
+
+São onze comboios no anexo, contando o c58 inteiro. A conta considera os intervalos base..topo fornecidos. (x_4_comboios.txt:1-647)
+
+`MAPA.md` sozinho não aciona nenhum dos 53. No comboio de 29/12 22:18, é `app/config/crons.py` que aciona `medicao_de_cron_nao_expira`. (bin/tests/test_medicao_de_cron_nao_expira.sh:35-75; x_4_comboios.txt:249-283)
+
+O
+
+[truncado em 20000 de 29633 caracteres]
 
 ## 30/12 17:23 · sessao 3c02ac6b3f2c · FOLHA-GESTAO-ETAPA-4 · verificador · origem=Code
 
@@ -1233,123 +1524,4 @@ O corte anterior consta em app/docs/CORTES.md:3322,3353. Usei o novo aval fornec
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 17:10 · sessao c13988753b3f · - · - · origem=Ronald (tmux)
-
-**Folha**. O prazo opcional pode ser guardado em `porta['prazo_documento']`, convertido para ISO em `_acao_publicada`, e viajar dentro de `tarefas_retencao[].acao`. As fotos já persistem o dicionário inteiro, sem migration. `tarefa_do_dia.py:1234-1244`, `portas_retencao.py:149-153,405-411`, `fora_da_folha.py:255-293`, `retrato_folha.py:1448-1470`, `models.py:455-459`.
-
-- Frase única em `texto_das_portas_gravadas`, reaproveitando símbolo existente e evitando importações incompatíveis com processos antigos. `portas_retencao.py:477-480`.
-- Linha Folha, Retrato, PDF e raio-X compartilham `_rotulo_do_dono_publicado`. Acrescentar frase do prazo mesmo com dono único, preservando quantidades e cores. `retrato_folha.py:640-645,680-682,1056-1059`, `_gestao_lista.html:38`.
-- Gaveta necessita liberar as guardas de dono único quando existir prazo gravado, conservar a leitura vigente do app e publicar a frase no lugar de Responder no app apenas enquanto a porta vigente ainda representa espera. `retrato_folha.py:587-608,1228-1243,1293-1320`. A consulta individual também apresenta a frase, `fora_da_folha.py:358-364`.
-- Foto velha sem prazo mantém apresentação anterior. Campos opcionais com `.get` permitem coexistência entre processos e fotos; relavrar logo após publicação. `models.py:419-427`, `lavrar_retrato_folha.py:65-79`.
-- O dia com documento pendente permanece sem verbo administrativo e fora da contagem de botões faltantes. `portas_retencao.py:211-221,249-275`, `retrato_folha.py:1215-1216`.
-
-Estimativa de 29–33 linhas de produto para a Folha, além do juiz. Testes propostos, aproximadamente 119 linhas no conjunto, conforme referências enviadas ao agente principal. Contagens finais dependem da construção [nao verificado]. [nao verificado]
-
-Duas janelas de testes excederam a dieta de aproximadamente 120 linhas. Nenhum arquivo foi alterado. [nao verificado]
-
-## 30/12 17:10 · sessao 791e008a956b · - · - · origem=Ronald (tmux)
-
-O juiz perde o dono em `app/chamados/services/tarefa_do_dia.py:839-841`, pois só reconhece o colaborador com ação `RESPONDER` e pergunta pendente. A entrega de documento já existe nas linhas 332-333. O fio fica `nada` nas linhas 862-863.
-
-A cura pode entrar imediatamente antes do retorno da linha 810, após os retornos do Resolver dia e da ação DP. O prazo vem da ausência carregada, com comparação inclusiva por `_hoje(self.agora)` (`app/chamados/veredito_lavrado.py:95-104`; `app/ponto/services/ausencia.py:1452-1457`). Publicar o prazo exclusivamente na nova rota evita alterar as frases existentes.
-
-Os testes de degrau L10 e C10 continuam afirmando ausência de dono sem prazo (`app/chamados/tests/test_e3_degrau_dono_e_porta.py:95-98`, `:156-159`). O RED necessário exercita a carga completa com prazo válido.
-
-Os seis dias da sonda correspondem ao aval. Col284 permanece sem dono, pois não apresenta ação de entrega. O total observado passa de sete para um sem responsável. O universo completo permanece [nao verificado].
-
-## 30/12 17:09 · sessao eded7207fb33 · FOLHA-GESTAO-ETAPA-4 · leitura · origem=Code
-
-RESUMO: achado | bloqueia 1 | saldo 3 | cabe sim | saida redesenhar | proximo: distinguir o recorte do ato | onde: app/templates/folha/gestao.html:58
-
-### 1. mesma classe? sim
-
-- x_3: «a releitura conserva a competência original e pode marcá-la como resolvida» após decisão na competência vizinha. `app/templates/chamados/partials/_js_resolver_gaveta.html:61`.
-- x_1: «a correção elimina uma marca legítima» após decisão na própria competência. `app/templates/folha/gestao.html:58`.
-- A mesma classe é a atribuição da decisão à competência errada. A volta criou uma regressão bloqueante. `CLAUDE.md:166,222`.
-- **Impacto:** 35 das 360 pessoas examinadas têm zero caso e ao menos um dia oferecido. Aproximadamente 55 de 566 por extrapolação. Decisões efetivamente realizadas e minutos afetados [nao verificado]. Fonte: anexo x_2.
-- Há margem de 49 linhas de produto e zero de teste, conforme o teto informado. `app/docs/CORTES.md:3791`.
-
-### 2. Atos e avisos atuais
-
-`G` abaixo significa `app/templates/chamados/partials/_js_resolver_gaveta.html`. Em todos os atos, perda da resposta produz `erro`, `incerto=true`. G:105,116,151.
-
-| Ato | `tipo` / `decisao` na Folha | Alcance |
-|---|---|---|
-| Decisão de caso | sucesso ou recusa / true | Caso do recorte; pergunta pode ter dia próprio. `app/chamados/views_resolver.py:527,656,691` |
-| Coletivo | sucesso, aviso ou erro / true, salvo envio de perguntas | Caso, perguntas escolhidas ou escala inteira. `app/chamados/services/resolver_caso.py:274,332,356,389` |
-| HE | sucesso, aviso, info ou erro / true | Dia ou lote de `dias`, limitado pelo recorte oferecido. `app/chamados/services/resolver_he.py:78,86,92` |
-| Resolver dia | sucesso, aviso ou erro / true | `data` ou `datas` efetivamente julgadas. `app/ponto/views.py:3609,3660,3692` |
-| Cobrança | sucesso ou aviso / false | Dia cobrado ou chamado. G:233-235; `app/chamados/views_cobrar.py:438` |
-| Validação integral | sucesso ou aviso / true | Perguntas aceitas e materializadas, inclusive pares. G:128-135; `app/chamados/services/validacao.py:1418` |
-| Troca de plantão | sucesso ou erro / true | Dois dias da permuta, inclusive ao desfazer. G:388-409; `app/ponto/services/troca_de_plantao.py:90` |
-| Conversa ou só responder | sucesso / false | Chamado. G:125,233-235 |
-
-### 3. Regra
-
-Após decisão confirmada na competência da Folha, com zero casos na releitura, mostrar a marca até recarregar a página. `app/docs/CORTES.md:3785`; `app/templates/folha/gestao.html:48-61`.
-
-| Ato | Zero antes | Zero depois | Nova marca |
-|---|---|---|---|
-| Decisão própria | Sim ou não | Sim | Sim |
-| Decisão própria | Sim ou não | Não | Não |
-| Decisão vizinha | Sim ou não | Sim ou não | Não |
-| Cobrança ou conversa | Sim ou não | Sim ou não | Não |
-| Resposta incerta | Sim ou não | Sim ou não | Não |
-
-### 4. Menor desenho
-
-Hoje `aviso.decisao` identifica o gênero do ato; `showToast` traz apenas `tipo` e `msg`. Falta identificar o alcance. G:233; `app/core/respostas.py:179`.
-
-A janela correta já vem de `janela_fechamento`, pela empresa da pessoa. Basta transportar suas duas datas e as datas do ato. `app/chamados/views_resolver.py:527,602`.
-
-**Trocas propostas, sem recalcular competência:**
-
-- `app/templates/chamados/partials/_resolver_pessoa.html:10` — acrescentar junto a `data-folha`:
-  `data-periodo-de="{{ periodo_de|date:'Y-m-d' }}" data-periodo-ate="{{ periodo_ate|date:'Y-m-d' }}"`.
-- No mesmo arquivo, :170,187, acrescentar `data-dias-ato="{{ aberto.pergunta.data_evento|date:'Y-m-d' }}"` quando `ato.ocultos.pergunta_id` existir.
-- Em :199, registrar em `data-dias-ato` os dias de `ato.dias`, `ato.conferencia` ou `ato.proposta`, quando presentes.
-- `app/templates/ponto/partials/_troca_de_plantao.html:13` — acrescentar `data-dias-ato="{{ feita.dias|join:' ' }}"` ao formulário de desfazer.
-- G:156 — acrescentar a leitura do alvo antes de gravar:
-
-```js
-function diasDoAto(form, espelho) {
-  const dados = new FormData(form);
-  if (dados.has('dias')) return dados.get('dias').split(',').map(d => d.split(':')[0]);
-  if (form.hasAttribute('data-dias-ato')) return form.dataset.diasAto.split(' ').filter(Boolean);
-  if (!espelho) return null; // Ato sobre o caso do recorte.
-  const origem = form.closest('[data-popover-painel]')?.popoverOrigem || form;
-  return [...dados.getAll('datas'), dados.get('data'), dados.get('dia'),
-    dados.get('outro_dia'), origem.closest('[data-celula-dia]')?.id.slice(-10)].filter(Boolean);
-}
-```
-
-- G:229,232 — antes do POST, `const dias = diasDoAto(form, espelho);`; depois da resposta, `if (!Object.hasOwn(aviso, 'dias')) aviso.dias = dias;`.
-- G:405 — capturar `diasDoAto(form, true)` antes do `loadend` e incluí-lo no aviso da troca.
-- `app/chamados/views_resolver.py:384` e G:135 — devolver `dias` das referências em `aceitas` e `materializadas`, preservando esse campo no aviso JSON. A resposta já identifica essas referências em `app/chamados/services/validacao.py:1418`.
-- `app/chamados/services/acoes_disputa.py:294-308` e `app/core/respostas.py:123,179` — permitir `dias` opcional no toast e preenchê-lo pelos `carimbadas_do_ato`, pois a seleção pode ter recusas.
-- `app/templates/folha/gestao.html:58` — retirar `secao.dataset.totalCasos !== '0'` e substituir a condição pela seguinte:
-
-```js
-const dentro = aviso.dias === null || aviso.dias?.some(d =>
-  d >= secao.dataset.periodoDe && d <= secao.dataset.periodoAte);
-if (nova.dataset.folha && nova.dataset.totalCasos === '0' &&
-    aviso.tipo === 'sucesso' && aviso.decisao && !aviso.incerto && dentro) {
-```
-
-### 5. Testes e teto [nao verificado]
-
-Em `app/folha/tests/test_smoke_gestao_folha.py`:
-
-- :639,687-699 — antes, uma HE. Depois, duas HEs e um laço pelos resultados `['1','0']`. Conferir ausência da marca na primeira decisão e sua presença antes do espelho na última. Acréscimo de duas linhas do laço.
-- :724-731 — mudar o corte da Sul para 10, congelar os pedidos em 09/12 e criar células em 09/11 e 10/11. Acréscimo de três linhas.
-- :747-765 — substituir `semMarca` por `conferirMarca(..., marca=false)`, com igualdade entre visibilidade e `marca`. Repetir o laço existente para ambos os dias, navegando à competência anterior somente para 09/11.
-- Cobrar nos dois dias deve dar falso. Decidir 09/11 deve dar falso; decidir 10/11 deve dar verdadeiro, ambos partindo de zero. Preservar conversa, resposta perdida, foto e releitura. :675-782.
-- **Saem cinco linhas:** os dois `return;` finais dos ramos (:673,708), `tela = reverse(...)` (:646) e as duas variáveis de rota (:735-736). Incorporar as três expressões nos respectivos usos.
-
-O desenho cabe nas 49 linhas restantes de produto por estimativa. Contagem do diff final, RED, defeitos plantados e navegador [nao verificado].
-
-**Saldo:** guarda individual de visibilidade, espelho semanal de HE e demais provas pendentes dos laudos. Revalidação [nao verificado].
-
-PERGUNTAS DE LEI: 0
-
-_8881 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8884 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
