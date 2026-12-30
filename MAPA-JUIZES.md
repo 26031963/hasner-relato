@@ -178,7 +178,7 @@ esperam migrar -- a lista so encolhe).
 
 - **numero de tela sem autoridade declarada (score, faixa de horario, atraso de sincronizacao)?** -- score (produtor inteiro por conta propria, pendentes A1/C1), faixa manha/tarde/noite e atraso de sincronizacao -- pergunta de negocio de cada tela, vem na fatia dela
 
-**PENDENTES nesta familia**: 106 leitor(es) com regra propria, esperando migrar.
+**PENDENTES nesta familia**: 105 leitor(es) com regra propria, esperando migrar.
 
 ## Familia `portas`
 
@@ -200,6 +200,6 @@ esperam migrar -- a lista so encolhe).
 | `chamado` | 24 | 0 | 0 |
 | `fechamento` | 10 | 0 | 0 |
 | `feriado/prazo` | 6 | 2 | 11 |
-| `tela` | 14 | 1 | 106 |
+| `tela` | 14 | 1 | 105 |
 | `portas` | 1 | 0 | 122 |
-| **total** | **107** | **5** | **239** |
+| **total** | **107** | **5** | **238** |
