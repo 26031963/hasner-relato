@@ -1,7 +1,63 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 13:59** · publicado em **30/12/2026 14:03** (UTC-3)
+> Ultima resposta processada: **30/12/2026 14:07** · publicado em **30/12/2026 14:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 14:07 · sessao a07486acee99 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: bloqueia 5 | fila 4 | proximo: corrigir os cinco achados e repetir a pista | onde: app/chamados/services/competencia_trancada.py:338
+
+**1. Cura anterior**
+
+- B1 fechou no percurso original. O encerramento consulta o dia guardado antes do silêncio. `app/chamados/juizes.py:2703`, `app/chamados/models.py:1886`.
+- B2 fechou. A devolução relê o motivo da disputa sob trava e reabre pelo C6. `app/chamados/services/competencia_trancada.py:419`.
+- B3 fechou na porta pedida, com a frase literal “Este chamado saiu com o mês inteiro. Devolva o mês.” `app/chamados/views_arquivar.py:82`.
+- Fila 1 fechou para o chamado transferido. A devolução usa o PK guardado, independentemente da empresa atual. `app/chamados/services/competencia_trancada.py:399`.
+- B4 permanece aberto, conforme o item 6.
+
+**2. Alcance**
+
+- Arquivar novamente soma os registros. Devolver desativa o instante. Novo arquivamento substitui o alcance anterior. `app/chamados/services/competencia_trancada.py:279`.
+- Nascimentos ordinários encontram a guarda do arquivo. `app/chamados/models.py:1019`, `:1257`, `:3595`.
+- **Bloqueio 1.** Após transferência, a pergunta guardada pode voltar a viver antes da devolução. O C20 usa a empresa atual e ignora o argumento `perguntas`. A consulta do app volta a apresentá-la. `app/chamados/juizes.py:1153`, `:1224`, `app/chamados/services/pergunta_no_app.py:70`.
+- **Bloqueio 2.** Entre calar novembro e encerrar seus chamados, arquivar outubro pode capturar o mesmo chamado. A listagem recalcula sua competência após calar novembro. O chamado fica preso a dois arquivos. `app/chamados/services/competencia_trancada.py:197`, `:204`, `app/chamados/juizes.py:2703`.
+- **Bloqueio 3.** [nome] ainda consegue devolver um chamado individual pelo seletor de status do detalhe. A transição consulta a recusa de reabertura somente para desligados. `app/templates/chamados/detalhe_local.html:393`, `app/chamados/services/acoes_chamado.py:381`, `app/chamados/models.py:167`, `app/chamados/catalogo/motor.py:151`.
+
+**3. Corridas**
+
+- Processo de geração antiga recusa pelo instante, inclusive sob a trava do chamado e da disputa. `app/chamados/services/competencia_trancada.py:212`, `app/chamados/models.py:1886`, `:2300`.
+- Dois administradores serializam o estado pela trava da empresa. A janela entre confirmação e encerramento permanece, conforme bloqueio 2. `app/chamados/services/competencia_trancada.py:243`, `:290`.
+- Resposta ordinária relê o C6 sob trava e recusa após o silêncio. `app/chamados/services/disputa_emissao.py:1663`, `:1694`.
+- Batida pode resolver o chamado nesse intervalo. O encerramento relê o status e confere as perguntas vivas. `app/ponto/signals.py:246`, `app/chamados/models.py:1881`, `:1892`.
+- **Fila 1.** A declaração de horário pode reutilizar pergunta calada sem carimbo e aceitar resposta que ficará escondida até a devolução. `app/chamados/services/declaracao_texto.py:268`, `:460`, `app/chamados/juizes.py:1737`.
+
+**4. Consultas**
+
+- `periodo_trancado` preserva o filtro financeiro. `dias_trancados` conserva uma consulta por empresa e competência, mediante UNION. `app/ponto/services/fechamento.py:1849`, `app/chamados/juizes.py:1249`.
+- `carga_da_vida` conserva a tranca dos fatos e corrige a conversa que compartilha seu dia civil. `app/chamados/services/carga_pergunta_viva.py:146`.
+- **Fila 2.** A Central ganha um EXISTS correlacionado por pergunta. Consultas adicionais por linha na tela [nao verificado]. `app/chamados/services/raiox.py:168`.
+
+**5. Dinheiro**
+
+- **Bloqueio 4.** Arquivar fecha disputa e dispara, após o commit, a retomada de regularização externa confirmada. A porta pode gravar batidas mesmo em competência trancada, recompor turnos e disparar recálculo financeiro. `app/chamados/services/competencia_trancada.py:338`, `app/chamados/signals.py:135`, `app/chamados/services/regularizacao_ext.py:67`, `:228`, `app/ponto/nucleo.py:62`, `app/ponto/registro_batida.py:282`. Alteração efetiva de exportação [nao verificado].
+
+**6. Subida**
+
+- **Bloqueio 5 (B4).** Worker antigo da UI pode importar tarde `competencia_trancada`, cujo topo exige `CompetenciaArquivada` ausente da memória antiga. Aprovar ou reabrir período engole o erro e informa sucesso, deixando a fila sem tratamento. `app/chamados/services/competencia_trancada.py:37`, `app/ponto/services/fechamento.py:1812`, `:1832`, `app/ponto/views.py:1402`, `:1596`.
+- O processo avulso também importa esse módulo dentro de `handle`. `app/chamados/management/commands/encerrar_por_competencia_trancada.py:21`.
+- A gaveta nova com resolvedor antigo produz `NoReverseMatch` e exibe HTTP 500. `app/templates/chamados/partials/_busca_arquivados.html:9`, `app/chamados/urls.py:44`, `app/templates/core/_drawer_generico.html:29`.
+- `raiox` já carrega no início das três cascas, pela cadeia de signals. Outra queda específica do core ou cron periódico [nao verificado]. `app/chamados/apps.py:8`, `app/chamados/signals.py:16`, `app/chamados/services/lista_resolver_lavrada.py:23`, `app/chamados/services/resolver.py:20`.
+
+**7. Testes** [nao verificado]
+
+- Os cinco dublês citados preservam as verificações de comportamento ou contagem. `app/chamados/tests/test_e1_v9.py:428`, `test_n1_perguntas_do_app.py:68`, `test_f5_v3_guarda_sob_trava.py:348`, `test_e4b_c4_tranca_memoria.py:42`, `app/ponto/tests/test_resolver_passa_na_frente.py:151`.
+- **Fila 3.** O ORM ainda espiona `periodo_trancado` em duas portas desviadas para `_marcos_do_periodo`. A asserção de diferença de uma consulta tende a falhar. `app/chamados/tests/test_e4b_c4_orm.py:95`, `:136`, `:187`. Execução [nao verificado].
+
+**8. Frases**
+
+- **Fila 4.** A prévia promete devolução mesmo sob tranca financeira. A busca continua rotulando o arquivo mensal como “Historico”. `app/chamados/views_arquivar.py:275`, `app/chamados/services/competencia_trancada.py:385`, `app/templates/chamados/partials/_busca_arquivados.html:58`.
+
+Resultado da pista, sete mutantes e reprodução executada dos achados [nao verificado].
 
 ## 30/12 13:59 · sessao 372d1d735e75 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -656,53 +712,4 @@ O ponto crítico da sonda é que `_recorte_da_barra` pode gravar preferência de
 
 A contagem de produção permanece [nao verificado].
 
-## 30/12 13:10 · sessao e7fdbaae1dbf · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão certificar os oito selos | onde: app/chamados/services/painel.py:240
-
-Diff pronto na cópia, sem commit. [nao verificado]
-
-| Decisão | Entrega |
-|---|---|
-| C-1 | Subconsulta de followups em `painel.py:240`. |
-| C-2 | Leitura das notas em `views.py:1035` e das aberturas em `views.py:1045`. |
-| C-3 | `fio-carregando` e guardas `isConnected` em `painel_gestao.html:499`, `:508` e `:527`. |
-| C-4 | Espaço no CSS em `painel_gestao.html:27`. |
-| C-5 | Pendência substituída pelo comentário datado em `core/juizes.py:823`. |
-| C-6 | Legado curado retirado de `core/selo_js.py:40`. |
-| C-7 | Nove números atualizados, conferidos por `grep -n`, em `e4b_c12_ast.py:20`. |
-| C-8 | Nove linhas compensadas conforme abaixo. |
-| C-9 | O diff contém exclusivamente os oito arquivos autorizados. |
-
-**Compensação C-8**
-
-| Arquivo | Linhas na BASE | Montagem reunida | Economia |
-|---|---|---|---:|
-| `test_central_rapida.py` | 27–28 | Empresas | 1 |
-| | 58–59 | Mensagens | 1 |
-| | 63–64 | Silenciamentos | 1 |
-| | 84–85 | Janelas do placar | 1 |
-| `test_smoke_central_limpa.py` | 45–47 | Envio de entrada | 2 |
-| | 48–50 | Laço de teclado | 2 |
-| | 200–201 | Laço das recusas | 1 |
-| | | **Total** | **9** |
-
-Maior linha nova da compensação tem 175 caracteres.
-
-**Contas conferidas por `git diff --numstat`**
-
-- Produto contra `b02e680`: **10 inserções / 13 permitidas**.
-- Testes contra `be8ea43`: **471 + 9 − 9 = 471 / 471 permitidas**.
-
-**Mutantes para certificação**
-
-- C-1: restaurar filtro reverso em `painel.py:240`.
-- C-2: restaurar `aberturas` na chamada inicial e retirar a chamada de `views.py:1045`.
-- C-3: restaurar os três acessos posicionais em `painel_gestao.html:499`.
-- C-4: retirar o espaço em `painel_gestao.html:27`.
-- C-5/C-6: recolocar as entradas antigas em `juizes.py:823` e `selo_js.py:40`.
-- C-7: restaurar os nove números anteriores em `e4b_c12_ast.py:20`.
-
-RED de origem documentado no anexo x_1. Suíte, mutantes, teto de consultas e equivalência da tela após a cura [nao verificado], conforme o rito solicitado. [nao verificado]
-
-_8808 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8809 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

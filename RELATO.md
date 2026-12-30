@@ -1,4 +1,4 @@
-ESPERANDO: a suíte inteira do comboio c57, de quatro peças, na pista3; os defeitos plantados na pista 2 e a conferência peça a peça na VM | pid=3252602 | arquivo=logs/CENTRAL-DE-ACAO-LISTA-F5/volta_c57b/r.rc
+ESPERANDO: a suíte inteira do comboio c57, de quatro peças, na pista3; os defeitos plantados na pista 2 e a conferência peça a peça na VM | pid=3295766 | arquivo=logs/CENTRAL-DE-ACAO-LISTA-F5/volta_c57c/r.rc
 AVISO: CLEAR devido desde 11:49
 AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 76% depois; detalhe na secao Disco do ESTADO
 RETIRADA pela sessão (13:24 30/12), a trava da quarta peça, que é a Central abrindo sem contar o lote (a lista da Resolver já estava no ar desde a madrugada; o nome que eu usava estava errado): a peça subiu às 13:12 sem o rearme. Com o merge aberto o disjuntor a leu como mão dupla (não toca folha nem ponto) e a leitura final já estava aprovada. Eu pedi a trava sem precisar.
@@ -30409,3 +30409,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 14:04 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_c57c/r.rc (13:59 rc=0): verde, fila 0; o bloqueio anterior fechou e nenhuma linha de produto mudou
 - 14:04 leituras finais da Gestão de Campo (elo 1) e dos Uniformes (elo 4) largadas às 13:59; Central e degrau do arquivo esperam a prova r_c57e
 - 14:04 leitura final da Gestão de Campo, elo 1 do c57: APROVADO (final/laudo_c57_1.md, 14:04); a mensagem do merge foi acertada como a leitura pediu e três pontos foram à lista da GESTAO-DE-CAMPO-PAGINA-UNICA-F4
+- 14:10 colhido O280 dinheiro_sombra/toda2d/r.rc (14:04 rc=0): folha de quatro meses comparada antes e depois na cópia do banco, 16 pares, zero diferença
+- 14:10 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_arq12/r.rc (14:07 rc=0): a leitura do arquivo por mês inteiro bloqueia 5 e põe 4 na fila; vai à decisão do laço, com medida em produção
+- 14:10 comboio c57 remontado sobre a pasta principal de agora: o corte do juiz novo dos Uniformes morava só no CORTES.md da principal; código igual ao lido, suíte refeita em volta_c57c
+- 14:10 colhido UNIFORMES-PARTE-1: leitura final aprovada (final/laudo_c57_4.md), com o recibo da árvore
