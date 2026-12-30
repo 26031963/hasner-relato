@@ -30798,3 +30798,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 19:48 colhido CENTRAL-DE-ACAO-LISTA-F5 confere_txt6/r.rc (19:31 rc=0) -- 6 de 6 conferências
 - 19:58 colhido CENTRAL-DE-ACAO-LISTA-F5 volta_c60/r.rc (19:58 rc=0) -- c60: suíte inteira verde, 23.608 testes em 27 min 31 s na pista3; a bateria larga depois do c59 no ar
 - 19:59 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: leitura final do elo 2 do c59 -> opus (o juiz de mão única acusa app/ponto por um teste trocado; o comboio espera por ela)
+- 20:06 colhido CENTRAL-DE-ACAO-LISTA-F5 final/laudo_c59_2.md (20:04): APROVADO, nada segura; mensagem do merge corrigida (mão única por uma linha de teste); saldos em saldos_c59.md
+- 20:06 medida SMOKE-NAVEGADOR-ZUMBI-PISTA2: na pista 2 com carga 65 a 73, 92 grupos do navegador somem em 0,14 s na mediana, 1,46 s no p95 e 3,45 s no pior; o que sobra são threads presas em gravação de disco, já com o encerramento pedido
