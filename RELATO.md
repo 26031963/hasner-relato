@@ -20084,6 +20084,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 02:58:52 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8d96766f7f (413 car., na trilha privada)
+
 **30/12 02:11:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:dd01892bf7 (5184 car., na trilha privada)
 
 **30/12 01:47:19 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:40719f5eb1 (1560 car., na trilha privada)
@@ -29725,3 +29727,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:52 colhido PWA-FILA-OFFLINE-400 verif_b1/r.rc (02:51 rc=0): primeira leitura da fatia 1 da batida sem rede, 3 pontos seguram e 4 vão à lista. (1) aba aberta com o programa antigo manda a batida guardada pelo novo sem dizer de quem é; (2) toque sem rede numa página de A depois que B entrou em outra aba sai com o nome de A; (3) se a chave do servidor trocar, a batida guardada não sai mais. Volta 1, depois da fatia 3, porque as duas mexem no mesmo arquivo
 - 02:54 colhido HAIKU-OPERADOR-FAZ construtor_1/r.rc (02:53 rc=0): primeira metade do core pronta, 290 de 290 linhas de produto e 375 de 380 de teste; lida pela sessão, um defeito curado (resposta torta na segunda volta perdia o que as buscas acharam). A ponta da mensageria também está escrita: 9 testes e 13 defeitos plantados, todos pegos. As duas juntas em prova (r_h1), com os testes do chat antigo
 - 02:56 PUXADA HAIKU-OPERADOR-FAZ -> vaga de leitura: o Codex escreve os 100 pedidos da prova, com um elenco inventado de 24 pessoas e 9 escalas (logs/HAIKU-OPERADOR-FAZ/exame); a sessão faz o gabarito dela sem ver o dele
+- 02:58 colhido HAIKU-OPERADOR-FAZ r_h1_parada/r.rc (02:56 rc=9): cancelada por mim, um grupo tinha ido para a fila da pista3 atrás da suíte inteira; relançada só na pista 2 como r_h1b
