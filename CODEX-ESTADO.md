@@ -1,7 +1,65 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 07:48** · publicado em **30/12/2026 07:52** (UTC-3)
+> Ultima resposta processada: **30/12/2026 08:04** · publicado em **30/12/2026 08:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 08:04 · sessao 316a500be93b · - · - · origem=Ronald (tmux)
+
+RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/ponto/tests/test_o280_bateria_da_lei.py:6481
+
+Diff entregue na cópia, sem commit. Numstat contra a BASE: [nao verificado]
+
+```text
+59  13  app/ponto/turnos.py
+40   2  app/ponto/tests/test_o280_bateria_da_lei.py
+```
+
+Sintaxe e `git diff --check` conferidos. Suíte e certificação formal [nao verificado]. [nao verificado]
+
+## Decisões V-1 a V-6
+
+- **V-1.** Ensaio incorporado a partir do texto do anexo, com quatro correções descritas abaixo. `app/ponto/turnos.py:393`
+- **V-2.** Separação, herança do início e propagação da dúvida pelo mesmo juiz. `app/ponto/turnos.py:398`, `:1345`
+- **V-3.** Disputa localizada por minuto, preservando a recusa e a prioridade da primeira ata. `app/ponto/turnos.py:1736`, `:1779`, `:1931`
+- **V-4.** Ata aberta confirma somente entrada também gravada como entrada. `app/ponto/turnos.py:1809`
+- **V-5.** Saída recuperada provoca nova consulta ao juiz, em ordem. `app/ponto/turnos.py:1562`
+- **V-6.** Caso 11 fecha os 180 minutos adicionais e conserva a pendência. Caso 29 fecha 300 minutos. As demais expectativas existentes foram preservadas. `app/ponto/tests/test_o280_bateria_da_lei.py:6498`, `:6523`
+
+## Correções sobre x_2
+
+| Caso | Achado e cura |
+|---|---|
+| 42 | A saída física de um bloco com dia ainda incerto podia resolver indevidamente a dúvida do seguinte. A prova agora exige dia resolvido e saída sem disputa. `app/ponto/turnos.py:1593` |
+| 45 | O ensaio registrava somente o primeiro minuto duplicado dentro do vão. Agora registra todos. `app/ponto/turnos.py:1870` |
+| 47 | Entrada disputada antes da pausa podia fechar indevidamente a manhã e deixar aberta a tarde. A separação física dos pares preserva os 240 minutos da tarde. `app/ponto/turnos.py:1349` |
+| 48 | Saída recuperada às 02:00 altera o julgamento da volta às 08:00. O vão de seis horas exatas mantém os 120 minutos no dia 0. `app/ponto/turnos.py:1575` |
+
+## Mutantes a plantar
+
+Trechos e substituições propostos para o RED-CERTO. Resultado formal dos mutantes [nao verificado].
+
+| Arquivo e linha | Trecho literal | Troca | Caso que deve cair |
+|---|---|---|---|
+| `app/ponto/turnos.py:1809` | `if any(_minuto(b.timestamp) == _m and (b.tipo or '').upper()[:1] == 'E' for b in batidas):` | `if True:` | 37 e 29 |
+| `app/ponto/turnos.py:402` | `separa or dia == dia_novo` | `separa` | 38 |
+| `app/ponto/turnos.py:1779` | `out.disputadas.update(_m for _m in _luzes if _bats_min.get(_m, 0) > 1)` | `pass` | 39 |
+| `app/ponto/turnos.py:1776` | `p.get('borda_externa') and _minuto(p['instante_luz']) not in _bats_min` | `_minuto(p['instante_luz']) not in _bats_min` | 40 |
+| `app/ponto/turnos.py:399` | `> ENVELOPE_FECHO_SEGUNDOS` | `> float('inf')` | 41 |
+| `app/ponto/turnos.py:1593` | `ant = t if not dia_incerto and t.saida and minutos[t.saida.pk] not in disputadas else None` | Retirar `not dia_incerto and` | 42 |
+| `app/ponto/turnos.py:1575` | `if ant and (motivo == 'aberto' or ant.entrada.pk in rever_apos):` | `if False:` | 43 |
+| `app/ponto/turnos.py:1589` | `if dia_incerto or any(` | Inserir `dias[minutos[t.entrada.pk]] in papel_por_minuto.atas_recusadas or` antes de `any(` | 44 e 11 |
+| `app/ponto/turnos.py:1870` | `out.disputadas.add(_m)` seguido de `continue` | Trocar esse `continue` por `break` | 45 |
+| `app/ponto/turnos.py:1748` | `p.get('borda_externa') and estado_da_lampada(p) is None` | `estado_da_lampada(p) is None` | 46 |
+| `app/ponto/turnos.py:1349` | `bordas_disputadas.update((b.pk, volta.pk))` | `pass` | 47 |
+| `app/ponto/turnos.py:1575` | `if ant and (motivo == 'aberto' or ant.entrada.pk in rever_apos):` | `if ant and motivo == 'aberto':` | 48 |
+
+Os casos 37–48 estão na mesma tabela da bateria. `app/ponto/tests/test_o280_bateria_da_lei.py:6531`
+
+A contagem fornecida para x_2 registra zero sobras e 144 dúvidas. A recontagem após as quatro correções permanece [nao verificado].
+
+LEI-AKITA: origem=app/ponto/turnos.py:393, testemunha=ata do dia e tipo gravado, RED=test_casos_da_lei, quem-mais-le=dia_e_pares_dos_juizes, juizes novos=0, padrao=Single Source of Truth.
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 07:48 · sessao cfabb1f10202 · HAIKU-OPERADOR-FAZ · verificador · origem=Code
 
@@ -2159,192 +2217,4 @@ O quantitativo de contas fora da TI que satisfazem a regra legada de encerrament
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 07:06 · sessao 291ff091d4df · GESTAO-DE-CAMPO-PAGINA-UNICA-F3 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 2 | lista 10 | proximo: reter o pouso e levar os dois achados ao Ronald, com as voltas esgotadas | onde: app/templates/core/partials/_supervisores_script.html:611
-
-Referências abreviadas:
-
-- S = `app/templates/core/partials/_supervisores_script.html`
-- Q = `app/templates/core/partials/_supervisores_quadros.html`
-- G = `app/templates/core/partials/_supervisor_gaveta.html`
-- T = `app/core/tests/test_smoke_supervisao_campo.py`
-- V = `app/core/views_supervisao_campo.py`
-- E = `app/colaboradores/services/estrutura.py`
-- C = `app/colaboradores/services/contas_setores.py`
-
-## 1. D1 a D3
-
-| Achado | Veredito | Caminho conferido |
-|---|---|---|
-| D1 | **DIFERE** | Curada a republicação do identificador errado. Uma releitura solicitada pela gaveta do posto ainda pode apagar o resultado de uma fila posterior. S:378-383,721-728. |
-| D2 | **CURADO** | Fila → Passar → `ocupar(true)` → gaveta inerte e apagada. S:164,607-611, Q:10. |
-| D3 | **DIFERE** | Curados os casos ordinários do +, Vincular e fechamento durante a espera. Há caminhos em que o destino do foco está escondido ou o foco é retirado de outro campo. S:68,97,428,611. |
-
-### Bloqueio B1 — O aviso confirmado pode desaparecer
-
-Caminho de produção:
-
-1. Vincular um posto e receber «1 posto agora com Ana Campo.».
-2. Abrir a gaveta de outro posto, alterar sua equipe e fechar. A gaveta dispara `postos:mudaram`, que guarda aquela mensagem e solicita uma releitura.
-3. Enquanto a releitura está em trânsito, vincular outro posto a Ana. A nova gravação produz a mesma mensagem.
-4. A última releitura falha. O tratador de `postos:mudaram`, registrado primeiro, encontra a mensagem idêntica e a substitui pelo aviso genérico de falha.
-5. O tratador da fila encontra a mensagem alterada e deixa de publicar seu resultado.
-
-O segundo posto ficou gravado, mas a confirmação correspondente desapareceu. S:238-259,342-383,721-728, `app/templates/colaboradores/partials/_gaveta_posto_script.html`:152-174,251-255,274-277.
-
-A guarda por texto continua insuficiente nesse encontro de tratadores.
-
-**Conserto literal em S:726:**
-
-```javascript
-if (!duranteGravacao && !gravando && mensagem === aviso.querySelector('[data-texto]').textContent) dizer([mensagem, `A tela não atualizou: ${causa(falha)}. Recarregue a página (F5).`].filter(Boolean).join('\n'), null, true);
-```
-
-### Bloqueio B2 — Devolução do foco ainda incompleta
-
-**Primeiro caminho:** iniciar uma fila, abrir a gaveta, tocar Passar e fechar a gaveta durante a espera. Abrir o Copiloto e começar a digitar. Ao terminar a fila, S:611 devolve o foco à seta do supervisor, retirando-o do campo em uso. O Copiloto fica fora da raiz inerte e não altera `numeroAberturaDrawer`. S:164,312-318,611, `app/templates/base.html`:291-302,408, `app/templates/core/_copiloto.html`:122,183-193.
-
-**Segundo caminho:** tirar o último posto de um supervisor que conserva conta ativa. Enquanto o POST está pendente, abrir sua gaveta e solicitar Passar. Quando a fila confirma a retirada, `cargaGaveta` esconde Passar. O tratador prossegue e pergunta sobre zero postos. Cancelar tenta focalizar o botão escondido. S:52-53,369,419-428,548-551,607-618.
-
-**Conserto literal em S:611:**
-
-```javascript
-try { if (fila.length) await fimFila; } finally { ocupar(false); if (!drawerVisivel() && numeroAberturaDrawer === contexto.abertura + 1 && (document.activeElement === document.body || drawer.contains(document.activeElement))) devolverFoco(contexto.origem); }
-```
-
-**Conserto literal em S:428:**
-
-```javascript
-try { if (!await hxConfirmar({texto: frases.join('\n'), verbo: 'Passar'})) return; } finally { ocupar(false); if (emCena(contexto)) { const botao = linha.querySelector('[data-excluir]'); botao?.focus({preventScroll: true}); if (document.activeElement !== botao) titulo.focus({preventScroll: true}); } }
-```
-
-O segundo conserto deve também preservar um campo externo que já esteja com foco, pela mesma guarda aplicada em S:611. A execução dos dois caminhos no navegador permanece [nao verificado]. [nao verificado]
-
-## 2. As seis trocas
-
-Todas coincidem literalmente com a redução de x_3 e x_4.
-
-| Troca | Cópia | Resultado |
-|---|---|---|
-| Retirar o ato do aviso de falha | S:382 | Igual |
-| Apagar a gaveta inerte | Q:10 | Igual |
-| Devolver foco após fechar durante a espera | S:611 | Igual |
-| Foco alternativo ao desaparecer o posto | S:97 | Igual |
-| Foco alternativo ao desaparecer Vincular | S:68 | Igual |
-| Foco após cancelar Passar | S:428 | Igual |
-
-O dado x_6 registra 450 testes aprovados nos grupos de cura e falha dos seis defeitos plantados. A correspondência dos testes com aqueles resultados está indicada em T:200,226,298-304,1018-1028,1466. A suíte integral permanece [nao verificado]. [nao verificado]
-
-## 3. O foco
-
-| Troca | Alvo existe e aceita foco? | Pode roubar foco? |
-|---|---|---|
-| S:68 | Sim, o quadro Postos tem `tabindex="-1"`. Q:46. | Somente atua quando Vincular tem foco. S:68. |
-| S:97 | Sim, os quadros Dele e Postos são focalizáveis. Q:40,46. | A procura começa pelo foco pertencente à própria lista. Busca, data e outra gaveta ficam fora dela. S:83,100-106. |
-| S:428 | Normalmente sim. Pode estar escondido pelo desaparecimento da carga. S:548-551, G:18-24. | A identidade da abertura protege outra gaveta. Falta proteger um foco externo já adquirido. S:428,543. |
-| S:611 | Sim. A origem é a seta registrada, com alternativa no quadro Supervisores. S:312-318,579-581, Q:31. | **Sim**, conforme B2. |
-
-Nos atos com mais de 20 postos, a confirmação também pode deixar o controle original sem foco, porque a raiz fica inerte antes de `hxConfirmar`. A ocorrência efetiva com teclado físico está [nao verificado]. S:336-339, `app/templates/core/_dialogo.html`:149-154,189-195.
-
-## 4. O aviso sem Desfazer
-
-- Na falha ordinária da releitura, permanecem a confirmação, as recusas acumuladas, a indicação de que gravou e a instrução de F5. O identificador de Desfazer é esvaziado. S:142-151,376-382.
-- Depois de F5, a pessoa pode tirar ou passar o posto manualmente ao antigo dono, respeitando as permissões da porta. Recuperar automaticamente o Desfazer anterior pelo F5 está [nao verificado]. S:446-451,419-430, E:300-319.
-- Na concorrência descrita em B1, a própria confirmação pode desaparecer. S:380-382,726.
-- Uma recusa anterior também pode ser substituída quando a pessoa confirma Passar, conforme a decisão de lista de x_3. S:172,377,428-430.
-
-## 5. A tela apagada
-
-A gaveta recebe opacidade de 50%, conservando seu conteúdo montado. Nome, conta, cargas e atividade continuam presentes. Q:10, G:1-16.
-
-A legibilidade visual efetiva está [nao verificado]. O teste indicado verifica opacidade inferior a um, em T:1466. [nao verificado]
-
-A busca na cópia localizou uma única declaração desse marcador, em G:1, servido por `app/core/views_painel_campo.py`:171. Outra gaveta de produção com `data-supervisor-gaveta` está [nao verificado].
-
-## 6. As portas de gravação
-
-### Gravar posto
-
-O +, ×, Vincular e arrasto chegam a `mover`, que guarda destinatário e fotografia dos donos. A fila envia os pedidos em ordem. Passar e Desfazer usam `gravar`. S:331-377,419-463,499-535,607-618.
-
-A porta exige permissão, valida os identificadores e executa a operação em transação. V:116-132,148-201.
-
-O escritor trava os postos e as ligações, confere elegibilidade e donos vistos, grava e relê os donos antes de concluir. Desfazer ainda exige o último ato sobre cada posto. E:245-339,344-397.
-
-**Novo caminho que altere dono sem pedido ou aceite destinatário recusado pela porta antiga:** nenhum localizado. V:148-201, E:267-323.
-
-Os números são recompostos a partir dos postos do molde, atualizado após confirmação, com releitura posterior. A barra global usa o universo inteiro. S:31-61,356-369. Número incorreto persistente por esse caminho está [nao verificado].
-
-### Habilitar
-
-- O clique consulta pessoa, código e revisão, pede confirmação e só então envia o POST. S:388-416.
-- GET e POST exigem superusuário ativo. V:219-243, `app/colaboradores/mixins.py`:348-359.
-- O escritor confere revisão e código antes de consumir número. C:137-148,214-235,437-455.
-- Usuário, conta, ligação da pessoa, situação final e trilha ficam dentro das transações do escritor. C:223-235,406-455,515-529, E:522-542.
-- A reativação conserva o titular existente e exige o código daquela conta. C:448-455.
-
-Conta criada sem pessoa, não superusuário criando conta ou consumo do código diferente do confirmado estão [nao verificado] como ocorrências. As guardas desses três casos estão nos trechos acima.
-
-A atividade do Dia a dia recebe nova leitura depois da fila e descarta respostas ultrapassadas. S:355,383,653-681,693-710. O caso pendente de F2 tem tratamento no código. A validação no ar está [nao verificado].
-
-## 7. A subida
-
-| Combinação | Resultado da leitura |
-|---|---|
-| Página antiga e servidor novo | As portas de postos conservam o contrato. A releitura antiga procura a raiz que foi substituída. A gaveta nova também perde elementos esperados pelo script antigo. Pode haver controles indisponíveis até F5. V:148-201, `app/templates/core/painel_campo.html`:15, G:14-26, anexo x_5 [nao verificado]. |
-| Página nova e servidor antigo | A ausência de `pode_editar` e da URL de Habilitar retira os controles correspondentes na renderização mista. Uma página nova já aberta pode receber 404 ao habilitar e falhar na releitura da raiz. Q:25-33, S:155-159,250,415-416. |
-
-Gravação indevida nessa combinação está [nao verificado]. A degradação permanece na lista, conforme x_3.
-
-## 8. Mesma classe
-
-| Bloqueio atual | Mesma classe? | Trechos |
-|---|---|---|
-| B1 | **Mesma classe sim** | x_2: «Desfazer pode devolver o posto errado». Agora um tratador de falha pode apagar o resultado mais novo. S:380-382,726. |
-| B2 | **Mesma classe sim** | x_2: «Regressão do foco do teclado». Agora a devolução pode alcançar um botão escondido ou retirar o foco de uma digitação posterior. S:428,611. |
-
-## 9. L-111 e tetos
-
-A volta direta da gaveta do posto foi removida, incluindo `mostrarVolta` e o terceiro parâmetro de `abrirPainelPosto`. Restaram os dois chamadores válidos. `app/templates/colaboradores/partials/_gaveta_posto_script.html`:26, `app/templates/colaboradores/partials/_postos_tabela.html`:14, S:460.
-
-A lápide 84 foi atualizada. `app/docs/LAPIDES.md`:1071-1075.
-
-A lista de supervisores e `em_turno` continuam com leitores de produção. `app/templates/colaboradores/partials/painel_posto.html`:10, `app/templates/core/gestao_campo.html`:41.
-
-O marcador `data-equipe-numero` conserva leitores de teste, sem leitor de produção localizado. `app/templates/core/partials/_supervisores_moldes_postos.html`:5, `app/core/tests/test_smoke_gaveta_do_posto.py`:107-122.
-
-| Teto | Resultado |
-|---|---|
-| Produto | **450 linhas**. As 449 da leitura anterior mais uma entrada em S:97, conforme x_3 e x_5. |
-| Produto incluindo lápide | 456 linhas, incluindo as seis entradas documentais. `app/docs/LAPIDES.md`:1070-1075. |
-| Teste | Limite informado de 500. O diff integral contra a base permanece [nao verificado]. | [nao verificado]
-
-## D4 — Ensaio físico
-
-Prender a resposta de um +, iniciar com o mouse o arrasto de outro posto, liberar a resposta sem soltar o botão e comprovar:
-
-- A origem foi substituída no DOM.
-- O destino elegível acende.
-- Soltar produz exatamente um POST com o segundo posto e destinatário correto.
-- Os números finais correspondem aos dois atos.
-- Cancelar o gesto não produz POST e retira o destaque.
-
-S:84-89,369,491-535, E:316-319, T:667-675. Ensaio físico [nao verificado], excluído da contagem de bloqueios conforme solicitado.
-
-## Lista da obra — 10 itens
-
-1. Troca automática de lado sem busca. S:40-42.
-2. Passar e Desfazer aguardam releitura integral. S:190-213.
-3. Alcance parcial do `finally` de `gravar`, sem caminho ordinário de trava permanente demonstrado. S:167-229.
-4. Critério prematuro de espera no teste de número. T:54,98,296-305. [nao verificado]
-5. Combinação de versões durante a subida. S:250.
-6. Linha própria F3 ausente no BACKLOG. `app/docs/BACKLOG.md`:3085-3086.
-7. Marcador `data-equipe-numero` sem leitor de produção localizado. `app/templates/core/partials/_supervisores_moldes_postos.html`:5.
-8. Busca de pessoas apagada pela releitura. S:271-280,469-486.
-9. Contagem integral independente dos testes [nao verificado]. [nao verificado]
-10. Recusa substituída pelo ato posterior de Passar confirmado, conforme x_3. S:172,377,428.
-
-PERGUNTAS DE LEI: 0
-
-_8717 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8718 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
