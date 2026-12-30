@@ -1,7 +1,224 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 18:57** · publicado em **30/12/2026 19:00** (UTC-3)
+> Ultima resposta processada: **30/12/2026 19:06** · publicado em **30/12/2026 19:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 19:06 · sessao 435ff246e81d · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED, mutantes e suíte | onde: app/chamados/tests/test_resolver_texto_em_portugues.py:12
+
+**Construção entregue na cópia, sem commit.** [nao verificado]
+
+### X-1 a X-5
+
+- **X-1.** Fonte única para os dois textos autorizados nas quatro apresentações, preservando o texto da disputa. `resolver.py:270,288`, `resolver_caso.py:177`, `resolver_lavrado.py:176`.
+- **X-2.** Aviso restrito ao crivo do relógio, com menção a Outro horário condicionada ao ato disponível. `resolver_caso.py:131-136`.
+- **X-3.** `resolver.py` não pede nomes novos. `resolver_caso.py` e `resolver_lavrado.py` consultam opcionalmente `resolver.texto_do_chamado`, preservando o fallback caso o módulo carregado seja da versão anterior. `resolver_caso.py:25,177`, `resolver_lavrado.py:176`.
+- **X-4.** `subcategoria` incluída na consulta existente. `resolver_lavrado.py:70`.
+- **X-5.** Testes com `Cena`, cobrindo as quatro apresentações, disputa, acervo, 07:00, 00:00, disputa fechada e outros avisos. `test_resolver_texto_em_portugues.py:12,53`. [nao verificado]
+
+### Conta de linhas
+
+| Arquivo | Entram | Saem |
+|---|---:|---:|
+| `resolver.py:270` | 11 | 1 |
+| `resolver_caso.py:131` | 11 | 4 |
+| `resolver_lavrado.py:70` | 4 | 2 |
+| `test_resolver_texto_em_portugues.py:1` | 80 | 0 |
+
+**Produto: 26/40. Testes: 80/90.** Arquivo novo contabilizado com `git diff --no-index --numstat`. [nao verificado]
+
+### RED e cinco mutantes para o Code
+
+| Defeito a plantar | Asserção que deve cair |
+|---|---|
+| Apagar a tradução de `nunca_bateu` | Teste das quatro apresentações, linhas 36, 40 e 45 | [nao verificado]
+| Apagar a tradução de `turno_aberto_24h` | Mesmo teste, linhas 36, 40 e 45 | [nao verificado]
+| Retirar `subcategoria` da consulta | Teste do campo diferido, linha 50 | [nao verificado]
+| Apagar a tradução do crivo | Comparação do aviso, linha 70 |
+| Mencionar Outro horário incondicionalmente | Comparação do aviso com disputa fechada, linha 70 |
+
+Na BASE, os RED esperados são as comparações das frases antigas com as autorizadas e do detalhe técnico com o aviso em português. `test_resolver_texto_em_portugues.py:36,40,45,70`.
+
+Sintaxe dos quatro arquivos conferida por AST. RED, mutantes e suíte **[nao verificado]**, conforme o rito. [nao verificado]
+
+## 30/12 19:05 · sessao 15c87fc9c8e6 · CONSTRUTOR-FORA-DA-VPS-1012-0352 · leitura · origem=Code
+
+RESUMO: achado | bloqueia 4 | proximo: corrigir e reconferir | onde: x_5_ensaio.sh:52-70
+
+### Conferência dos comandos Docker
+
+| x_5_ensaio.sh | Comando | Veredito |
+|---|---|---|
+| :13-14 | `ps`, `container inspect`, `image ls` | Seguro, somente leitura. A fotografia das imagens perde as etiquetas. |
+| :23,25 | `inspect` | Seguro, confere o proprietário. |
+| :26 | `container rm -f` | Protegido pela etiqueta, mas consulta e remoção são operações separadas. |
+| :26 | `image rm --no-prune` | Preserva imagens-pai e camadas compartilhadas referenciadas pela casa. |
+| :26 | `network rm`, `volume rm` | Protegidos pela etiqueta; mesma ressalva de concorrência. |
+| :42,44 | `info`, `container inspect` | Somente leitura. |
+| :45 | `ps`, `image ls`, `network ls`, `volume ls` | Somente leitura; detecta nomes anteriores. |
+| :47-50 | `image inspect` | Preserva as três imagens de origem; falha de inspeção pode passar nas linhas 49-50. |
+| :55 | `inspect` | Verifica ausência, mas não reserva o nome. |
+| :57 | `run` | Nome próprio, etiqueta, sem download, sem porta publicada. Depende da propriedade da rede e dos volumes. | [nao verificado]
+| :65-66 | `ps`, `stats` | Somente leitura, limitado pela etiqueta. |
+| :101 | `build` | Etiquetas `pele/a` e `pele/b`; pode sobrescrever etiqueta concorrente. Rede do RUN desabilitada. |
+| :102 | `image inspect` | Somente leitura. |
+| :107-108 | `network create`, `inspect` | Criação própria pretendida. `Internal` sozinho não comprova isolamento do host. |
+| :109 | `volume create` | **Risco.** Docker pode devolver volume preexistente com o mesmo nome. |
+| :111,114-117 | `exec` | Alvos do ensaio, sujeitos à propriedade dos nomes. |
+| :118 | `exec`, `cp`, `cp` | Cópia de estáticos entre contêineres do ensaio. |
+| :122-125 | `cp`, `exec`, `exec`, `exec` | Configuração e recarga exclusivamente no `pele-caddy`, se próprio. |
+| :130,132,135 | `exec` | Inicialização, cliente e morte de worker dentro do ensaio. |
+| :138-139,141-142 | `exec` | Comando longo e verificações dentro do ensaio. |
+| :143 | `stop` | Para os dois nomes A, sem conferir novamente a propriedade. |
+| :144 | `exec` | Cliente do ensaio. |
+| :145 | `start` | Religa os dois nomes A, sem conferir novamente a propriedade. |
+| :146 | `stop` | Para os dois nomes B, mesma ressalva. |
+| :148,150-151,153 | `exec` | Defeitos plantados dentro dos contêineres próprios, condicionados à propriedade. |
+| :154 | `cp`, `cp` | Copia arquivos da área do ensaio. |
+| :155-157 | `exec`, `exec`, `exec` | Encerramento e contagem dentro do ensaio. |
+
+### Quatro bloqueantes
+
+1. **Propriedade e interrupção.** Os nomes diferem dos da produção e variáveis vazias são barradas em parte por `set -u` e `reg`. Porém, a trava é por diretório, os nomes são fixos e existe intervalo entre inspeção e criação. SIGKILL ou queda pode deixar recursos e operações do daemon em andamento. A próxima rodada recusa os nomes restantes. A limpeza pode devolver 75 mesmo com erro. (x_5_ensaio.sh:2,6,19-40,45-57,101,107-109)
+2. **Isolamento e credenciais.** Os containers recebem senhas inventadas, sem bind da casa. O banco publicado da produção está no loopback, mas o Caddy publica 80/443 no host. Alcance pelo gateway da rede interna [nao verificado]. O cliente Docker pode ler sua configuração habitual, inclusive proxies. A imagem-base usa `COPY . .` e seu ambiente e conteúdo reais [nao verificado]. O `.dockerignore` de `app/` não governa o contexto `$p`. (x_4_compose.txt:16-17,60-62; x_5_ensaio.sh:10-11,73-77,99-109; app/Dockerfile:40; app/.dockerignore:11-22) [nao verificado]
+3. **Prioridade da máquina.** O monitor pede saída 75 quando encontra ocupação. `pgrep` não casa normalmente com o próprio roteiro, mas pode casar com o lançador local de uma suíte remota. Pode perder chamadas locais por outro caminho. A casa já identifica ocupação por trava, inclusive fila. A reserva `vm_reservada` e a coordenação com todos os lançadores [nao verificado]. Falta garantir a entrega da máquina após a limpeza. (x_5_ensaio.sh:52-69; bin/trava_teste.sh:11-22,235-275; bin/suite.sh:827,888; bin/sombra_trava.sh:2-14; bin/suite_impacto_host.sh:16-55; eval/noturno.py:56-83)
+4. **Recursos.** Os limites simultâneos dos contêineres somam **4.288 MiB**, nos processadores 4-7, corretamente separados de 0-3. Trabalho do host e daemon pode consumir outros processadores. O disco raspado mostra 241G usados e 74G disponíveis: a fórmula considera 315G, permitindo aproximadamente 11G adicionais, contra 21G pelo total bruto de 328G. É conservadora pelo total bruto e a reserva inicial de 8 GiB cabe. Porém, é previsão sem teto de escrita. O intervalo de amostragem e uma operação longa permitem ultrapassar 80%. (x_2_maquina.txt:39-45,53-56; bin/recursos.sh:39-41; x_5_ensaio.sh:53-70,101,110-149)
+
+### TROCAS
+
+- **x_5_ensaio.sh:5** — antigo `cd "$(dirname "$0")"` → novo `cd -P -- "$(dirname "$0")"; [[ $PWD == /home/ronald/saas-hasner/logs/CONSTRUTOR-FORA-DA-VPS/pele ]] || exit 2`. Evita rodar em outra pasta e perder a exclusão mútua.
+- **x_5_ensaio.sh:11** — antigo `unset DOCKER_CONTEXT` → novo `unset DOCKER_CONTEXT DOCKER_TLS_VERIFY DOCKER_CERT_PATH; mkdir -m 700 "$d/docker"; export DOCKER_CONFIG="$d/docker"`. Evita usar configuração Docker habitual.
+- **x_5_ensaio.sh:14** — antigo `snapi() { docker image ls -aq --no-trunc | sort -u; }` → novo `snapi() { docker image ls -a --no-trunc --format '{{.Repository}}:{{.Tag}} {{.ID}}' | sort -u; }`. Detecta perda ou troca de etiqueta.
+- **x_5_ensaio.sh:13** — antigo `{{.Id}} {{.Name}} {{.State.StartedAt}}` → novo `{{.Id}} {{.Name}} {{.Image}} {{.State.Status}} {{.State.StartedAt}}`. Detecta parada e troca de imagem.
+- **x_5_ensaio.sh:49** — antigo `[[ -z $(docker image inspect "$base" --format '{{range $k,$v := .Config.Volumes}}{{$k}}{{end}}') ]]` → novo `vols=$(docker image inspect "$base" --format '{{range $k,$v := .Config.Volumes}}{{$k}}{{end}}'); [[ -z $vols ]]`. Impede aceitar inspeção que falhou.
+- **x_5_ensaio.sh:109** — antigo `docker volume create --label "$owner" "$n"` → novo `docker volume create --label "$owner" "$n"; [[ $(docker volume inspect "$n" --format '{{index .Labels "pele.run"}}') == "${d##*/}" ]]`. Recusa reutilização de volume alheio.
+- **x_5_ensaio.sh:34** — antigo `if ((erro && rc!=75));` → novo `if ((erro));`. Impede apresentar limpeza defeituosa como saída normal 75.
+- **x_5_ensaio.sh:35** — antigo `rm -rf -- "$d"` → novo `((erro)) || rm -rf -- "$d"`. Preserva o inventário para recuperação.
+- **x_5_ensaio.sh:70** — antigo `guard 8388608` → novo `taskset -pc 4-7 "$$" >/dev/null; guard 8388608`. Restringe o trabalho do lançador e seus filhos; o daemon permanece separado.
+
+As trocas reduzem o risco, mas ainda é necessário fechar a propriedade por identidade, a recuperação após queda, o isolamento do host, a prioridade da fábrica e o limite de disco. **Ensaio ainda sem verde.** (x_5_ensaio.sh:16-70,99-109) [nao verificado]
+
+## 30/12 19:05 · sessao b81562477e9b · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: achado | proximo: encaminhar a implementação dos controles de pouso para revisão autorizada | onde: bin/suite_impacto_host.sh:68
+
+Posso ajudar a especificar e revisar os contratos de execução, contagem e recibo. Nesta rodada, nenhuma alteração foi aplicada aos scripts ou testes [nao verificado]. [nao verificado]
+
+H-1 a H-9 permanecem pendentes. Não executei testes nem alterei a cópia. [nao verificado]
+
+## 30/12 19:04 · sessao 601423e51a81 · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: achado | proximo: construir e verificar os tres arquivos | onde: bin/selos_pouso.py [nao verificado]
+
+A construção e os testes permanecem pendentes. Nenhuma alteração foi realizada. [nao verificado]
+
+## 30/12 19:04 · sessao 3a338d97c71c · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO e opus verificar | onde: app/chamados/services/acoes_chamado.py:35
+
+Cura escrita na cópia, sem commit. Execução da suíte e dos mutantes [nao verificado]. [nao verificado]
+
+## G-1 a G-6
+
+- **G-1.** Assinatura única do quadro inteiro, construída com os objetos apresentados na gaveta. `app/chamados/services/acoes_chamado.py:341`, `app/chamados/services/resolver_caso.py:425`.
+- **G-2.** Posto, colaborador e alertas protegidos até a decisão. Uma transferência durante a espera exige nova abertura. `app/chamados/services/acoes_chamado.py:55`, `app/chamados/services/fio.py:978`.
+- **G-3.** Frase histórica compartilhada pela tela, nota e duas auditorias. `app/chamados/services/acoes_chamado.py:335`, `app/chamados/services/acoes_chamado.py:405`.
+- **G-4.** Sem batidas de pé, sobra Responder e encerrar. Aceite direto é recusado e o encerramento reconfere a ausência. `app/chamados/services/resolver_caso.py:439`, `app/chamados/services/fio.py:989`, `app/chamados/services/fio.py:1294`.
+- **G-5.** `resolver_caso` e `fio` acessam `_quadro_gps` pelo módulo já importado. Os demais imports usam símbolos existentes de `colaboradores.models` e `ponto.services.geofence`. `app/chamados/services/acoes_chamado.py:60`, `app/chamados/services/acoes_chamado.py:343`.
+- **G-6.** Testes escritos com controle do quadro intacto, relógio fixo e segunda conexão. `app/chamados/tests/test_resolver_atos.py:225`, `app/chamados/tests/test_resolver_atos.py:529`.
+
+## Ordem das travas
+
+Posto → Colaborador → Disputa → Chamado → Alertas por PK → Batida na recusa.
+
+A porta global reserva também a etapa Pergunta quando solicitada. `app/chamados/models.py:3264`, `app/chamados/services/acoes_chamado.py:62`, `app/chamados/services/acoes_chamado.py:351`, `app/ponto/registro_batida.py:354`.
+
+Nos escritores examinados, a edição do posto precede a atuação sobre o colaborador, e a edição da batida trava primeiro o colaborador. O reconciliador de alertas escreve somente o carimbo do alerta. A ordem interna das linhas do seu UPDATE em lote permanece [nao verificado]. `app/colaboradores/services/feriado_do_posto.py:348`, `app/ponto/services/flip_batida.py:30`, `app/ponto/management/commands/reconciliar_alertas_geofence.py:52`.
+
+## Seis defeitos a plantar
+
+| Mutante | Teste e RED esperado | [nao verificado]
+|---|---|
+| 1. Voltar à assinatura dos IDs de pé | `test_resolver_atos.py:225` — o ato sobre quadro alterado retorna sucesso. |
+| 2. Omitir a frase histórica na tela ou na trilha | `test_resolver_atos.py:305` — falha a conferência da frase. |
+| 3. Oferecer aceite com zero batidas | `test_resolver_decide.py:619` — falha a lista de atos esperados. |
+| 4. Remover a guarda do aceite direto | `test_resolver_atos.py:246` — o POST vazio retorna sucesso. |
+| 5. Remover a reconferência ao encerrar | `test_resolver_atos.py:246` — encerra após a devolução da batida. |
+| 6. Retirar a trava do posto ou do alerta | `test_resolver_atos.py:529` — a segunda conexão consegue alterar a linha. |
+
+## Apetite
+
+Contagem conferida por `git diff --numstat` contra `03d1f1b5b8bbbac66e43c0db2fc2432d75bb15b2`.
+
+| | Entradas | Teto | Saldo |
+|---|---:|---:|---:|
+| Produto | 156 | 165 | 9 |
+| Testes | 220 | 220 | 0 | [nao verificado]
+
+`git diff --check` e análise sintática dos cinco arquivos Python passaram. Certificação funcional pelo Code e pelo opus [nao verificado].
+
+**PERGUNTAS DE LEI: 0**
+
+## 30/12 19:02 · sessao bd5cab36f1c1 · RESOLVER-CONFIRMAR-DIZ-QUANTAS · leitura · origem=Code
+
+RESUMO: verde | proximo: construir aviso das outras respostas prontas | onde: app/chamados/services/resolver_caso.py:124
+
+**1. MEDIDA — produção, 30/12**
+
+- 85 de 2.033 perguntas com Confirmar em caso aberto (4,18%), distribuídas por 52 chamados, 11 disputas e 11 colaboradores. Denominador de chamados distintos [nao verificado].
+- Respostas adicionais por clique: 24 levam 1, 25 levam 2, 14 levam 3, 8 levam 4 e 14 levam 13. Fonte: `CONTA` da sonda anexada.
+- Motivos do Confirmar: `orfao_14h` 27, `batida_fora_escala_grave` 18, `intervalo_saida` 16, `saida_sem_entrada` 13, `intervalo_volta` 11. Fonte: linhas `LEVA` anexadas.
+- As outras respostas estão validadas há 21–110 dias: órfão 50–110, saída sem entrada 83–93, intervalo 84–93, foto ausente 46–48, batida fora da escala 21–37. Fonte: sonda anexada. Tentativas anteriores de gravação [nao verificado].
+- Há ainda 28 de 822 Confirmar fora de caso aberto. A sonda terminou com ERROS 0.
+- O resultado é compatível com `perguntas_prontas_da_disputa` (app/chamados/services/materializacao.py:2450). O fonte `s.py` não está na cópia. Sua chamada efetiva [nao verificado].
+- A sonda mede candidatas, sem demonstrar gravações realizadas, efeitos do par ou do fecho. Nas linhas com total 13, somente 12 outras aparecem discriminadas.
+
+**2. CONJUNTO**
+
+- O Confirmar da gaveta chama a validação integral da disputa (app/chamados/services/fio.py:1112; app/chamados/services/acoes_disputa.py:37; app/chamados/services/validacao.py:914).
+- A fila canônica contém perguntas da mesma disputa, respondidas com ou sem texto, validadas e ainda sem materialização (app/chamados/services/materializacao.py:2445–2458).
+- Para horários, a principal passa primeiro pela porta. `_validar_o_par` pode validar e gravar a outra metade ainda não validada, atomicamente (app/chamados/services/validacao.py:682–709,884–890).
+- As irmãs confirmadas são a eleição reconferida sob trava, usada pelo plantio (app/chamados/services/materializacao.py:2421–2442,221–223).
+- Uma pronta pode sofrer recusa, bloqueio de competência ou já ter sido gravada pela irmã durante o laço (app/chamados/services/materializacao.py:2197–2250,2558–2565).
+- Ao final, a disputa pode fechar e alcançar outras pendências aprovadas pelo juiz (app/chamados/services/materializacao.py:2360–2381,2578–2594).
+- Frase proposta: **“Confirmar também pode tentar gravar 2 respostas já validadas desta disputa: 21/12 e 23/12.”** O “pode” é necessário. A fila pode mudar entre tela e escrita (app/chamados/services/validacao.py:858–914).
+- Excluir a pergunta principal pelo PK. Contar perguntas; apresentar dias distintos. Usar `_dia_de_turno_da_pergunta`, que devolve `None` inclusive para conversa (app/chamados/juizes.py:373–377).
+
+**3. ONDE**
+
+- Inserir dentro do `if pode_validar_pergunta_no_fio`, imediatamente após os dois ramos, antes da linha 124. Acrescentar ao `aviso` existente (app/chamados/services/resolver_caso.py:112–124).
+- Excluir eventual aceite de folga pela guarda existente: esse ramo retorna antes do plantio coletivo (app/chamados/services/validacao.py:515–517,817–819).
+- A gaveta já renderiza `aberto.aviso` antes dos botões (app/templates/chamados/partials/_resolver_pessoa.html:138).
+- Regularizar disputa já informa quantidade e dias, usando o mesmo inventário de prontas (app/chamados/services/resolver_caso.py:383–390; app/templates/chamados/partials/_resolver_pessoa.html:201).
+- Aplicar hora da conversa também chega à validação coletiva, mas mostra apenas a proposta (app/chamados/services/declaracao_texto.py:770; app/templates/chamados/partials/_resolver_pessoa.html:202).
+- Confirmar todas as respostas apresentadas já traz aviso genérico sobre gravações adicionais (app/templates/chamados/partials/_resolver_pessoa.html:163–164).
+
+**4. LEITORES E TESTES** [nao verificado]
+
+- `_da_pergunta` tem um chamador, `do_caso`, na abertura da gaveta (app/chamados/services/resolver_caso.py:426; app/chamados/views_resolver.py:544).
+- A lista lavrada persiste `frase_calculada` e referências, sem o `aviso` da gaveta (app/chamados/services/lista_resolver_lavrada.py:158–181).
+- `test_selo_performance` não mede essa gaveta. Uma consulta adicional constante afeta a leitura da pergunta escolhida. Conferir igualdade 1×9 casos e teto de 75 consultas (app/chamados/tests/test_resolver.py:629–652; app/chamados/tests/test_resolver_decide.py:458–478). Contagem executada [nao verificado].
+- Textos atuais protegidos: aviso sem resposta, rótulo Confirmar e confirmação implausível (app/chamados/tests/test_resolver_decide.py:554,581,602–604). Frases compartilhadas de horário (app/chamados/tests/test_ui_resposta_diz_o_que_e.py:130–186).
+- A quantidade da regularização já tem teste próprio (app/chamados/tests/test_resolver_mais_fio.py:119–134).
+
+**5. ENTRADA-DE-OBRA**
+
+- A escrita já existe. Falta o aviso, que cabe na saída existente e reutiliza o seletor canônico. Nenhum juiz novo necessário (CLAUDE.md:260–275; app/chamados/services/materializacao.py:2450–2458).
+- Cabe no teto de 20 linhas de produto, 40 de teste e uma volta, por estimativa. Implementação [nao verificado]. [nao verificado]
+
+**6. CASOS DE TESTE PROPOSTOS** (app/chamados/services/materializacao.py:2450–2458; app/chamados/services/resolver_caso.py:112–124)
+
+- Nenhuma outra: aviso atual.
+- Uma: “Confirmar também pode tentar gravar 1 resposta já validada desta disputa: 21/12.”
+- Duas em dias diferentes: “Confirmar também pode tentar gravar 2 respostas já validadas desta disputa: 21/12 e 23/12.”
+- Duas no mesmo dia: mesma frase, terminando em “21/12.”
+- Uma sem dia: frase singular, terminando em “sem dia identificado.”
+- Outra disputa da mesma pessoa: aviso atual.
+- Outra já materializada: aviso atual.
+- Repetir com Confirmar assim mesmo e verificar ausência do acréscimo quando não há formulário de validação.
+
+**7. PERGUNTAS DE LEI: 0.** O aviso descreve as candidatas presentes na leitura, conforme o seletor existente (app/chamados/services/materializacao.py:2450–2458). Nenhuma alteração de escrita requerida.
 
 ## 30/12 18:57 · sessao 553cbdf26f53 · FOLHA-GESTAO-ETAPA-4 · construtor · origem=Code
 
@@ -735,132 +952,4 @@ AST conferida, argumentos anteriores das 28 chamadas preservados e `git diff --c
 
 **PERGUNTAS DE LEI: 0**
 
-## 30/12 18:18 · sessao 29095687a352 · - · - · origem=Ronald (tmux)
-
-- Criação de schema prevista em `app/tenants/models.py:20-21`, confirmada pelo provisionador em `app/tenants/services.py:11-13`. Duração e consumo de memória [nao verificado].
-- Campos da semente válidos. Acrescentar `cidade` e `estado` à praça (`app/colaboradores/models.py:179-181`).
-- Login textual válido, senha obrigatória desativada pelo campo existente, token em `tokens.access` (`app/core/identifiers.py:81-94`, `app/colaboradores/mixins.py:274-283`, `app/api/views_core.py:22-31,218-233`).
-- Batidas de 45 horas atrás aceitas dentro das 48 horas. Espaçamento de seis minutos supera ambas as janelas de deduplicação (`app/api/hora_do_aparelho.py:62-63,141-153`, `app/api/views_core.py:531-549`, `app/ponto/registro_batida.py:54-62`). Conferir IDs e timestamps efetivamente gravados.
-- `/health/` devolve schema; `/manual/` requer autenticação (`app/config/urls_core.py:5`, `app/core/views.py:348-350,1303-1307`).
-- Os estáticos incluem caminhos absolutos no próprio manifesto (`app/static/manifest.json:12,18`). A prova deve verificar URLs e hashes, inclusive após a volta.
-- Sobrescrever também configurações externas de GLPI, VAPID, Maps e IA (`app/config/settings/base.py:119-132,172-174`).
-
-## 30/12 18:17 · sessao 29e1c618b8a7 · - · - · origem=Ronald (tmux)
-
-- A rota de teste replica a divisão core/UI do `Caddyfile:8-10`. `/manual/` exige login (`app/core/views.py:348-350`) e `/health/` devolve o schema (`app/core/views.py:1303-1307`).
-- O Caddy deve carimbar a geração planejada em cabeçalho próprio. O cliente compara este carimbo, os dois cabeçalhos da aplicação, a marca HTML e os prefixos dos estáticos. A fase transitória aceita A e B, mas cada resposta precisa ser internamente coerente.
-- As falhas de troca precisam ser contabilizadas por fase antes/depois do pedido, preservando o resultado mesmo quando uma transição falhar.
-- O gate estático do anexo tem erro de sintaxe. Deve exigir a existência do CSS original e dos arquivos indicados pelo manifesto. `app/config/settings/saas.py:101-104`; `app/config/settings/base.py:99-102`.
-- O comando longo pode aguardar um sinal dentro de seu contêiner, com prazo máximo, e receber o sinal após a troca. Isso elimina a corrida do `sleep(90)`.
-- O caso de origem precisa confirmar a ausência da tela plantada, a geração A e os mesmos hashes dos estáticos, inclusive depois da substituição do worker.
-- A página contém dependência CDN e chave Maps literal. `app/templates/base.html:19,87`. A rede interna restringe saída do contêiner.
-- O funcionamento efetivo do `docker cp` por cano e o comportamento de drenagem do Caddy permanecem [nao verificado]. O caminho via diretório temporário exclusivo evita depender da transferência direta por cano.
-
-## 30/12 18:16 · sessao 47e6940004d5 · AUSENCIA-UMA-VIGENTE · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED, mutantes e suite | onde: app/core/views_gestao_campo.py:105
-
-**Cura entregue na cópia, dentro do teto.**
-
-- **C-1.** Meu dia consulta `parcial_sem_falta` pelo dia do caso, preservando o comportamento sem data. `app/core/views_gestao_campo.py:102-106`.
-- **C-2.** Import no topo, com dependência já existente via calendário. `app/core/views_gestao_campo.py:38`, `app/colaboradores/services/calendario.py:27`.
-- **C-3.** Preservado o formato de Pessoa, exigido pelo teste em `app/core/tests/test_gestao_campo.py:400`. Retiradas duas linhas do cartão e duas de `dia_decidido`, com expressões equivalentes conferidas por AST. `app/relatorios/cartao_pela_celula.py:442-446`, `app/ponto/services/dia_decidido.py:486-488`.
-- **C-4.** Teste novo percorre `_casos_meu_dia` com chamados reais da fixture e os três tipos em novembro e dezembro. `app/folha/tests/test_parcial_nao_e_dia.py:73-80`.
-- **C-5.** Diff restrito aos quatro arquivos autorizados. Sintaxe conferida estaticamente. Execução dos testes [não verificado]. [nao verificado]
-
-**Conta da peça inteira**
-
-Linhas acrescentadas contra `ac81ae080b`, antes pelo x_3 e depois pelo `git diff --numstat`.
-
-| Arquivo | Antes | Depois |
-|---|---:|---:|
-| app/colaboradores/services/calendario.py | 4 | 4 |
-| app/core/views_gestao_campo.py | 3 | 7 |
-| app/folha/export.py | 10 | 10 |
-| app/ponto/services/dia_decidido.py | 8 | 6 |
-| app/ponto/status_dia.py | 7 | 7 |
-| app/relatorios/cartao_pela_celula.py | 10 | 8 |
-| app/templates/core/_gestao_campo_pessoa.html | 3 | 3 |
-| **Produto** | **45** | **45** |
-| app/folha/tests/test_falta_coberta_por_abono.py | 2 | 2 |
-| app/folha/tests/test_parcial_nao_e_dia.py | 123 | 123 |
-| **Teste** | **125** | **125** | [nao verificado]
-
-**Prova conservada.** `test_parcial_com_falta_e_abono` foi incorporado a `test_outros_descontos_iguais`, mantendo todos os tipos, datas e minutos esperados, inclusive a falta isolada de 440 minutos. `app/folha/tests/test_parcial_nao_e_dia.py:66-71`.
-
-**Consultas adicionais previstas: zero.** Empresa e colaborador vêm no lote existente de ausências. `app/core/views_gestao_campo.py:86`, `app/folha/export.py:135-146`. Medição SQL [não verificado].
-
-**RED e defeitos a plantar**
-
-Todos devem cair em `test_parcial_meu_dia`, `app/folha/tests/test_parcial_nao_e_dia.py:73-80`.
-
-| Mutante em `views_gestao_campo.py:105` | Falha esperada |
-|---|---|
-| Restaurar o ramo da BASE que devolve sempre `Falta` | Saída antecipada de dezembro |
-| Consultar o juiz com `agora.date()` | Saída antecipada de novembro |
-| Retirar a condição `parcial_sem_falta` e devolver o tipo diretamente | Falta verdadeira vira `Falta injustificada` |
-
-O primeiro mutante corresponde ao RED da BASE. RED, mutantes e suíte permanecem para certificação pelo Code [não verificado]. [nao verificado]
-
-## 30/12 18:14 · sessao 0c3bef4a47f5 · CONSTRUTOR-FORA-DA-VPS-1012-0352 · leitura · origem=Code
-
-RESUMO: achado | linhas [nao verificado] | proximo: revisar isolamento e preflight em ambiente dedicado | onde: x_1_aval.txt [nao verificado]
-
-O roteiro fornecido pressupõe acesso ao daemon Docker de uma máquina que atende produção. Uma conferência textual não confirma as propriedades de isolamento exigidas pelo aval. [nao verificado]
-
-Os pontos prioritários são:
-
-- Confirmar o conteúdo das camadas da imagem de base.
-- Validar a limpeza após interrupção durante a criação de recursos.
-- Confirmar a compatibilidade das migrations e os campos da semente.
-- Verificar a medição de falhas e versões durante as duas trocas.
-- Confirmar o orçamento de disco e o tempo total.
-
-Todos esses pontos permanecem [nao verificado]. Não tenho uma versão corrigida dos três arquivos validada dentro do teto de 200 linhas.
-
-## 30/12 18:12 · sessao 82a0ccb335c6 · CONSTRUTOR-FORA-DA-VPS-1012-0352 · leitura · origem=Code
-
-[resposta retida: senha_atribuida -- nao se publica credencial nem caminho de segredo]
-
-## 30/12 18:06 · sessao 6d78af684d63 · FOLHA-GESTAO-ETAPA-4 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 4 | proximo: concluir a prova na pista e subir sem a marca | onde: app/folha/tests/test_smoke_gestao_folha.py:695
-
-**1. Retirada da marca**
-
-- Saiu inteira. A busca pelos rótulos, atributos, variáveis e ouvintes encontrou somente o teste que exige sua ausência. `app/folha/tests/test_gestao_folha.py:353`
-- A Resolver conserva sua releitura, atualização dos contadores e avanço de pessoa. `app/templates/chamados/partials/_js_resolver.html:403,559`
-- Conversa, trava de gravação, troca de plantão, espelho e devolução do foco permanecem. `app/templates/chamados/partials/_js_resolver_gaveta.html:165,230,269,390`, `app/templates/folha/gestao.html:51-62`
-
-**2. Os três arquivos**
-
-- Os hashes atuais correspondem exatamente aos hashes finais de x_2. `app/core/respostas.py:123`, `app/chamados/services/acoes_disputa.py:305`, `app/templates/ponto/partials/_troca_de_plantao.html:12`
-- A resposta voltou a conter `msg` e `tipo`. `app/core/respostas.py:179`
-- A igualdade com `HEAD~1`, relatada em x_4, ficou [nao verificado]. A cópia não contém o histórico Git.
-
-**3. A foto e o caso vivo**
-
-- A Folha conserva as linhas e informa a hora da foto. A gaveta relê o estado atual pela porta original. `app/templates/folha/_gestao_barra.html:6`, `app/templates/chamados/partials/_js_resolver_gaveta.html:57-78`
-- Clicar novamente mostra **0 casos**, “Nenhum caso em aberto neste filtro”, o período e, havendo permissão, o espelho da competência. A mensagem é verdadeira dentro daquele recorte. `app/templates/chamados/partials/_resolver_pessoa.html:19,23,58,224`, `app/chamados/views_resolver.py:593`
-
-**4. Testes** [nao verificado]
-
-- As provas da marca deram lugar à igualdade das linhas, números e foto, inclusive após recusa, decisões e reabertura do bloco. `app/folha/tests/test_smoke_gestao_folha.py:677-704`
-- Saiu também a prova dos dias da resposta de encerramento parcial. O contrato do toast e a prova de encerramento seletivo continuam cobertos. `app/core/tests/test_volta_ao_contexto.py:107`, `app/chamados/tests/test_resolver_mais_portas.py:249-264`
-- Não identifiquei afrouxamento das provas exigidas para a gaveta. `app/chamados/tests/test_resolver_decide.py:1306-1328`
-
-**5. Recortes e permissões**
-
-- Cada pessoa usa o corte da própria empresa. Há provas escritas para cortes 10 e 21, releitura e zero caso. `app/chamados/views_resolver.py:550`, `app/chamados/tests/test_resolver_gaveta.py:179-233`
-- Quem só tem Ficha continua abrindo a Ficha pelo nome. A porta da Resolver conserva o mesmo juiz de acesso. `app/templates/folha/_gestao_lista.html:35-36`, `app/templates/folha/_gestao_colunas.html:17-18`, `app/chamados/views_resolver.py:49-52`
-
-**Fila anterior preservada**
-
-1. Alcance de Regularizar disputa. `app/chamados/services/materializacao.py:2480-2485`
-2. Guarda individual de visibilidade [nao verificado].
-3. Espelho semanal de HE [nao verificado].
-4. Navegador, RED, mutantes, suíte, mistura de versões e teto integral [nao verificado]. [nao verificado]
-
-Nenhum bloqueio novo pelo PRINCÍPIO. `CLAUDE.md:166-172`. Aval de retirada recebido no enunciado, registro do aval na cópia [nao verificado].
-
-_8918 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8924 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

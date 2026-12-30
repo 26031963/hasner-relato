@@ -20133,6 +20133,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 19:05:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:477e6d5cb8 (317 car., na trilha privada)
+
 **30/12 19:00:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5a5944b157 (6105 car., na trilha privada)
 
 **30/12 18:52:29 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0ebf3a34c8 (9220 car., na trilha privada)
@@ -30729,3 +30731,13 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:59 colhido RESOLVER-TEXTO-A-3012-1850 r.rc (18:55 rc=0) -- conferência verde, 0 divergência
 - 18:59 RECEBIDO aval RESOLVER-TEXTO-A-3012-1850. DESPACHO RESOLVER-TEXTO-A-3012-1850: conferência -> Codex verificador | medida do Confirmar em produção e leitura curta -> Codex leitura | corte do texto da Resolver -> Codex construtor | RESOLVER-CONFIRMAR-DIZ-QUANTAS, depois da medida -> Codex construtor
 - 18:59 c60 remontado sobre o c59 novo: 07dd177e2a, árvore 45acd8706e; os três diffs iguais aos lidos, menos a linha do relógio. Duas leituras finais novas (AUSENCIA laudo_c60_1c, FOLHA laudo_c60_3b), montagem, suíte, bateria e pouso encadeados. No pouso do c59 a conferência de montagem apontava para uma pasta que não existia; corrigido antes de largar
+- 19:03 colhido FOLHA-GESTAO-ETAPA-4 r_f7e/r.rc (19:00 rc=1) -- o módulo inteiro verde com o relógio em 10/12 (15 testes); o rc=1 é do nome da variante, que o placar lê como defeito não pego. A prova que vale é a r_f8
+- 19:03 superado VINCULAR-UI construtor_p1c/parada_1846/r.rc (18:46 rc=2) -- caiu junto com o c59; relançado às 18:59, espera o c59 no ar
+- 19:03 O280 2B: r_2c verde, 277 testes e os 12 defeitos pegos. A recontagem de antes fechou nos quatro meses (29.729 dias); a de depois caiu por falta de duas pastas vazias na cópia e foi relançada às 19:01
+- 19:03 CONTRATO-DE-INSTRUMENTO ESMERIL-DA-FABRICA alívio (dossie sec. 1 a 9; avais ALIVIO-MEDE-E-ESMERIL-3012-1440 e CINCO-RESPOSTAS-3012-1850 (2)): (1) quem chama = o lançador do pouso, por `bin/volta_intermediaria.sh --somente-host <cópia> --pouso`; (2) quem espera = `bin/commit_msg.sh` no merge da main, que pede o recibo da árvore; (3) falha/limite = sem arquivo de dados, sem diff, selo novo ou mudado, peça da escolha mudada ou inteira com mais de 7 dias: roda tudo; recibo faltando, velho ou de outra árvore: merge recusado; tetos de tempo iguais; (4) medida = minutos da bateria num comboio só de telas, antes e depois, e a soma rodados + dispensados = selos da pasta; (5) quem desliga = Ronald, ou revert do commit; apagar `bin/selos_pouso.json` volta a rodar tudo
+- 19:03 AUSENCIA-UMA-VIGENTE: leitura final do c60 aprovada na árvore 656a17a620, 0 bloqueio (final/laudo_c60_1c.md). Depois do pouso, conferir se o recálculo mexeu só no colab 558, na 12/2026
+- 19:03 PUXADA ESMERIL-DA-FABRICA alívio -> as duas próximas vagas de construtor (construtor_a1: escolha, recibo e cobrança; construtor_b1: bateria até o fim, merge e texto)
+- 19:03 superado O280 recontagem_2c/parada_1903/r.rc (19:03 rc=3) -- a cópia não tinha as pastas vazias que a sonda monta; criadas e relançada, a metade de antes não se repete
+- 19:03 colhido RESOLVER-CONFIRMAR-DIZ-QUANTAS DOSSIE/r.rc (19:02 rc=0) -- medida em produção, só leitura: 85 das 2.033 respostas com Confirmar em caso aberto levam mais de uma (24 levam 1, 25 levam 2, 14 levam 3, 8 levam 4, 14 levam 13), em 52 chamados, 11 disputas e 11 pessoas; fora de caso aberto, mais 28 de 822. ENTRADA-DE-OBRA: (1) o sistema grava certo e a tela não avisa; (2) 11 pessoas, acima do corte de 10, 0 minuto; (3) cabe no aviso que a gaveta já mostra; (4) nenhum juiz muda, lê perguntas_prontas_da_disputa; (5) 20 e 40, 1 volta. Constrói
+- 19:04 FOLHA-GESTAO-ETAPA-4: leitura final do c60 aprovada na árvore 45acd8706e, 0 bloqueio (final/laudo_c60_3b.md). O teste estava errado e a regra do botão, certa. Fila nova: teste de navegador que decida pela Folha um dia do mês corrente com pergunta aberta
+- 19:04 PUXADA RESOLVER-CONFIRMAR-DIZ-QUANTAS -> vaga de construtor, atrás do corte do texto (mesmo arquivo) e do alívio da bateria
