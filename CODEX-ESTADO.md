@@ -1,7 +1,129 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 14:51** · publicado em **30/12/2026 14:52** (UTC-3)
+> Ultima resposta processada: **30/12/2026 15:46** · publicado em **30/12/2026 15:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 15:46 · sessao daf9c4f1259b · - · - · origem=Ronald (tmux)
+
+- Painel fixo concentrado em `app/templates/colaboradores/vincular.html:128-172`, chamado pela linha `partials/vinculo_row.html:2-4`. Remover `carregarPainel` e seu ouvinte exclusivo, preservando `abrirModalAgenda` (`vincular.html:175-203`), pela L-111 (`app/docs/LEIS.md:139`).
+- Gaveta existente suporta largura responsiva, processamento HTMX e cancelamento de aberturas antigas (`app/templates/core/_drawer_generico.html:13-52`). Fechamento dispara `drawer:fechou`, sem confirmação de alterações (`:87-101`). Data digitada fica na lista da obra conforme aval.
+- Camadas atuais: agenda 9000, editor 9500, backdrop 10998, gaveta 10999 (`agenda_modal.html:8`, `agenda_edit_dia.html:8`, `_drawer_generico.html:3-4`). Proposta agenda 11000, editor 11001. Esc em captura, com checagem do modal superior e interrupção da propagação, evita três fechamentos (`agenda_modal.html:184-194`, `agenda_edit_dia.html:143-161`).
+- Posto e escala substituem `#row-cid`; folga usa `hx-swap="none"` (`painel_vinculo.html:127-130,151-154,200-202`). Folga retorna somente toast no HTMX (`app/colaboradores/views.py:315-323`). Ouvinte deve tratar também `htmx:afterRequest`, mantendo atualização da barra e gaveta, e reconsultar lista no fechamento. Recusa HTTP 200 também merece releitura do gravado (`views.py:285-286,449-469,561-566`).
+- Preservar os testes do calendário (`test_ui_vinculo_mostra_calendario.py:369,389-404,438-460`) e teclado/data (`test_smoke_data_digitada.py:51,89-120`), mudando carregador da página Vincular para clique real da gaveta. Censo dos outros carregadores permanece (`test_ui_vinculo_mostra_calendario.py:466-499`). [nao verificado]
+- Estimativa passo 2: 81 linhas produto, 166 teste [não verificado]. Arquivos propostos `vincular.html`, `vinculo_row.html`, `views.py`, `agenda_modal.html`, `agenda_edit_dia.html`, os dois testes existentes e novo `test_ui_vinculo_gaveta.py`. [nao verificado]
+- RED propostos: abertura e largura 375, três gravações com atualização da linha/gaveta/números e estado APP, recusa preservada, linha excluída somente ao fechar, empilhamento/Esc e resposta tardia sem reabrir gaveta [não verificado].
+- Oito mutantes propostos: painel fixo persiste, HTMX não processado, APP omitido, folga sem atualização, números velhos, linha some cedo, modal atrás da gaveta, Esc fecha todas as camadas [não verificado].
+
+## 30/12 15:46 · sessao a4c4cb6614ca · - · - · origem=Ronald (tmux)
+
+- Sete endereços antigos lidos em `app/colaboradores/views.py:51-70`. Montadores em `app/templates/colaboradores/vincular.html:39-44,54-58,65,71,77,83,117`; paginação em `app/templates/colaboradores/partials/vinculos_tabela.html:11,16`.
+- Entradas externas pelo menu (`app/templates/base.html:152`), ficha (`app/templates/colaboradores/partials/painel_colaborador.html:170`), Cadastro x Realidade (`app/escala/services/cadastro_realidade.py:13,810-876,922,1165`) e Resolver (`app/chamados/views_resolver.py:107-112`).
+- Posto e escala devolvem HTML de `#row-CID` com toast, inclusive recusas (`app/colaboradores/views.py:447-486,515-573`). Nos três construtores dessa resposta falta `app_status`, fazendo a linha mostrar Pendente (`app/templates/colaboradores/partials/vinculo_row.html:39-45`).
+- Folga responde HTMX 200 vazio com toast, sem linha (`app/colaboradores/views.py:315-323`). Agenda devolve JSON, recarrega os modais e não devolve linha (`app/colaboradores/views.py:2639-2768`; `app/templates/colaboradores/partials/agenda_edit_dia.html:154-236`).
+- A linha precisa permanecer enquanto a gaveta estiver aberta, pois os formulários de posto e escala usam seu ID como alvo HTMX (`app/templates/colaboradores/partials/painel_vinculo.html:127-130,151-154`).
+- HTML novo vale imediatamente, Python velho até HUP. A barra nova pode perder contexto e filtros novos serão ignorados pelas views antigas. Conservar contrato de URL e função de abertura para abas antigas. Deploy único, HUP nas três cascas, espera dos workers antigos e uma rota por casca (`app/docs/INFRA.md:50-55,74-95`; `bin/deploy.sh:331-351,388-397`). Falha real em produção [nao verificado].
+
+## 30/12 15:45 · sessao 534c38ca3dea · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 2 | proximo: colher prova na pista e seguir pouso | onde: app/chamados/views_resolver.py:614
+
+**PEÇA 1 — Aviso da escala**
+
+1. Na gaveta comum, somente HE, Batida e Escala pedem o quadro. O mesmo juiz decide se acende. O ADMIN conserva sua entrada própria. app/chamados/views_resolver.py:95,547,614
+
+2. Conta refeita à mão em dias elegíveis. app/escala/services/escala_descreve.py:40-66; app/ponto/janela_he.py:41-70
+   - Origem, 10–22 contra 07–19: ambos −180 min, 12/12 deslocados conforme o dado fornecido.
+   - Noturno, 19–07 contra 22–10: ambos +180 min, incluindo a virada da data.
+   - Sem saída ou folga trabalhada: dia excluído.
+   - Exatamente 60 minutos nas duas pontas: dia bom.
+   - Dois deslocados entre quatro ruins: metade exata, frase comum. app/chamados/views_resolver.py:98-103
+
+3. Os seis campos anteriores conservam suas fórmulas. Acrescentou-se `deslocado`. app/escala/services/escala_descreve.py:22,45-69
+   - Leitores de produto: botão ADMIN, quadro ADMIN e novo quadro comum. app/chamados/views_resolver.py:80,95,126,547
+   - Demais referências: registro do juiz e testes. app/core/juizes.py:1350; app/escala/tests/test_escala_descreve.py:28; app/chamados/tests/test_escala_botao_admin.py:38
+
+4. Consulta separada pelo `hx-trigger="load"`. Exceção de leitura devolve vazio. Autorizar segue pela porta existente. app/templates/chamados/partials/_resolver_pessoa.html:29; app/chamados/views_resolver.py:122-133,719
+   - A rota exige login, acesso à Resolver e pessoa visível. app/chamados/views_resolver.py:49-64,119-125
+
+5. Aplicar, Vincular e Folgas conservam os predicados anteriores. Aplicar exige gestor sem recorte por posto. app/chamados/views_resolver.py:109-115; app/escala/views.py:828
+   - Sem os três botões, sai a frase literal do aval. app/templates/chamados/partials/_resolver_quadro_escala.html:10
+   - O DP padrão ainda depende da obra da porta da Resolver. Nesta cópia exige-se `ver_saude_sistema`. app/colaboradores/mixins.py:368,402; app/docs/CORTES.md:3847. Conta real do DP [nao verificado].
+
+6. Pela Folha vale a mesma condição. Zero casos na abertura normal dispensa o aviso. app/chamados/views_resolver.py:548-552,574,614
+   - **Fila 1:** conferir zero casos vivos ao revisitar HE já decidida. `olhar` pode preencher `caso` mesmo com `casos` vazio. app/chamados/views_resolver.py:564-574; app/chamados/services/resolver_he.py:45-52 [nao verificado].
+
+**PEÇA 2 — Duas linhas no alto**
+
+7. Os ganchos de atualização, total e plural foram preservados. A reconciliação continua substituindo o conteúdo da lista e decrementando a contagem. app/templates/chamados/resolver.html:29,89; app/templates/chamados/partials/_js_resolver.html:94-98,152,443-445
+   - Flex com quebra de linha nos dois lados, inclusive sem botão. Prova visual em 1366 e 375 [nao verificado]. app/templates/chamados/resolver.html:27-33,75-92; app/core/tests/test_smoke_resolver.py:29-57
+
+8. Processo antigo sem `carregar_quadro_escala` pula a resolução do endereço novo. A gaveta comum abre. app/templates/chamados/partials/_resolver_pessoa.html:26-30
+   - **Fila 2:** no ADMIN antigo, o título pode ficar vazio durante a troca, pois o template novo espera `frase`. app/templates/chamados/partials/_resolver_quadro_escala.html:2 [nao verificado].
+
+9. Contraexemplo calculado: oito dias previstos 10–22, observados 12–20. Acende 8/8, deslocados 0, frase comum. app/escala/tests/test_escala_descreve.py:53-61
+   - Outro consumidor afetado pela frase: quadro aberto pelo botão roxo do Espelho. app/colaboradores/views.py:2301-2303; app/chamados/views_resolver.py:77-116
+
+Nenhum bloqueio demonstrado pelo princípio do CLAUDE.md:167-172. Testes, tempos reais, navegador e transição entre processos [nao verificado]. Diffs fornecidos no pedido usados para comparação, histórico Git indisponível [nao verificado]. [nao verificado]
+
+## 30/12 15:44 · sessao e34904291f4d · PLANO-DE-ESCALAS-ETAPAS-3-E-4 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 7 | proximo: dossie do Codex | onde: app/docs/LEIS-UI.md:12
+
+(1) Verde. Barra e unidades corretas. Obs. 1: continua exigida a prova de estilo calculado de cada pilula e atalho novo (app/docs/CORTES.md:676).
+(2) Verde. Filtros cumulativos e contadores pela mesma fonte (app/docs/LEIS-UI.md:12,68).
+(3) Verde. Obs. 2: distinguir escala sem pessoa no posto de escala sem resultado na busca (app/escala/views.py:261,303).
+(4) Verde. Obs. 3: o wizard HTMX hoje recarrega a pagina. Acertar a volta pela porta existente (app/templates/escala/tipos_lista.html:168, app/core/respostas.py:180).
+(5) Verde. Obs. 4: as cinco travas existem. As anotacoes atuais usam o universo visivel, enquanto a exclusao consulta o global (app/escala/views.py:147,493).
+(6) Verde. SVG, currentColor e ajuda pelo mapa correspondente (app/docs/LEIS-UI.md:77,121).
+(7) Verde. L-111 respeitada. Obs. 5: distinguir raizes das escalas sem caminho ate uma raiz (app/docs/LEIS.md:139, app/templates/escala/_tipos_resultado.html:81).
+(8) Verde. A mesma gaveta pode consumir o recorte inteiro (app/escala/views.py:214,316).
+(9) Verde. PDF pelo componente previsto e pela mesma fonte (app/templates/core/_btn_pdf.html:34, CLAUDE.md:14).
+
+Obs. 6: manter a conferencia final do Codex em mao dupla e os selos por elo na montagem do comboio (.claude/skills/cura-e-selos/SKILL.md:55, app/docs/CORTES.md:4061).
+Obs. 7: aval em arquivo, hash Git, registro das duas ideias no BACKLOG e entrada da VINCULAR-UI [nao verificado].
+
+Os nove itens podem seguir. O corte explicito sobre impacto zero vale nos limites desta obra (CLAUDE.md:214).
+
+## 30/12 15:44 · sessao 07eaf1f66757 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 7 | proximo: registrar o aval e abrir construtor da gaveta | onde: CLAUDE.md:277 [nao verificado]
+
+- O recorte da gaveta, o teto de 165/220 e a volta adicional são compatíveis com a saída prevista pelo LACO. (CLAUDE.md:277–281; anexo x_1_aval.txt:1; anexo x_3_teto_de_hoje.txt:1)
+- Registrar a reavaliação automática e o estoque em peça própria respeita o novo escopo. (CLAUDE.md:31; anexo x_1_aval.txt:1)
+- A segunda resposta libera expressamente o aviso da escala e o arquivo por mês. (anexo x_1_aval.txt:1)
+
+**Observações**
+1. Os avais mais recentes foram conferidos pelos anexos. Registro deles na cópia [nao verificado].
+2. A conta de 115/145 linhas permanece estimativa. Diff definitivo [nao verificado].
+3. B1 deve provar a recusa do quadro desatualizado pelos três atos de GPS. (app/chamados/services/fio.py:984–990)
+4. Preservar o Pronto da gaveta com 33 batidas, duas larguras e recusa da vigésima. (app/docs/CORTES.md:4030)
+5. Registrar o destino dos dois textos do item (6) e dos saldos restantes. (app/docs/CORTES.md:4022; CLAUDE.md:171–174)
+6. A concorrência exige leitura final por opus, com APROVA-DIFF conforme o aval original. (CLAUDE.md:176–178; app/docs/CORTES.md:4027)
+7. Antes da suíte do comboio, conferir cada elo com os testes de importação tardia e censos existentes. (app/docs/LEIS.md:880)
+
+## 30/12 15:44 · sessao c3d8bb0853a8 · VINCULAR-UI · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 6 | proximo: dossie | onde: app/docs/LEIS-UI.md:68
+
+(1) **Segue.** A barra existente admite os quadros e atalhos. Preservar a permissão e o carregamento sob demanda do Painel Situacional. app/templates/core/_barra_gestao.html:13; app/templates/colaboradores/partials/botao_painel_situacional.html:2,30.
+
+(2) **Segue.** L1 e L6 atendidas. Observação 1 — preservar os seis campos atuais de busca e incluir os campos opcionais no Limpar. app/colaboradores/views.py:63; app/core/filtro.py:214,299.
+
+(3) **Segue.** Os sete parâmetros conferem. Observação 2 — considerar no dossiê as combinações antigas e o retorno pelo parâmetro `next`. app/colaboradores/views.py:50-56,119-132; app/templates/core/_drawer_generico.html:105.
+
+(4) **Segue.** Observação 3 — os SVG devem trazer título e a espera deve atender à L5. app/docs/LEIS-UI.md:56,121-140.
+
+(5) **Segue.** A retirada do painel fixo atende à L-111. Ambas as provas nomeadas usam o carregador antigo. app/docs/LEIS.md:139; app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:369; app/colaboradores/tests/test_smoke_data_digitada.py:51.
+
+(6) **Segue.** Defeito do APP confirmado também na resposta de recusa do posto. app/colaboradores/views.py:457-485,514-527.
+Observação 4 — a gaveta atualmente fecha sem perguntar sobre data digitada. Cabe à lista da obra, conforme o aval. app/templates/core/_drawer_generico.html:87-100.
+Observação 5 — agenda e edição precisam superar a camada 10999 e preservar a ordem do Esc. app/templates/colaboradores/partials/agenda_modal.html:8,187; app/templates/colaboradores/partials/agenda_edit_dia.html:8,146.
+
+(7) **Segue.** A barra admite quebra e a gaveta tem largura limitada à janela. app/templates/core/_barra_gestao.html:63; app/templates/core/_drawer_generico.html:4,21.
+
+**Rito:** compatível com construção em cópia, RED, verificação proporcional, suíte certificada e pouso no mesmo ato. CLAUDE.md:151-153,175-179; .claude/skills/suite-e-pistas/SKILL.md:46; .claude/skills/raias-e-pouso/SKILL.md:18-19.
+
+Observação 6 — aval conferido pelo anexo fornecido. Registro no commit, impacto em produção e pouso da PEÇA 1 do RESOLVER [nao verificado]. [nao verificado]
 
 ## 30/12 14:51 · sessao 0dcffe845354 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -716,231 +838,4 @@ LEI-AKITA: origem=app/templates/chamados/partials/_js_resolver_gaveta.html, test
 
 Item 3 concluído e encaminhado ao agente principal, com referências das portas, efeitos, frases, formulários intermediários e tratamento de GPS. A leitura de `estado_aplicacao_pergunta` já existe e pode ser reaproveitada com zero consultas adicionais. Nenhum arquivo foi alterado e nenhuma medição de banco foi executada.
 
-## 30/12 14:32 · sessao 406ab7adadde · - · - · origem=Ronald (tmux)
-
-Item (4) investigado e entregue ao agente principal, incluindo a lista de 16 motivos, fontes de apresentação, diferença entre lista viva e lavrada, risco de consulta por pessoa e preservação das notas gravadas. Também entreguei a análise estática do crivo de 07:00. Contagens de produção e testes executados [nao verificado]. [nao verificado]
-
-## 30/12 14:29 · sessao db58c61a40fb · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 7 | proximo: dossiê das duas peças | onde: CLAUDE.md:175 [nao verificado]
-
-**1. Regra viva**
-
-- Itens (1) e (2) compatíveis com as emendas expressas sobre o quadro da escala, preservando as permissões dos botões. app/docs/CORTES.md:3671,3848.
-- Itens (3) a (6) podem seguir nos limites do aval. O rito atende ao CLAUDE.md:175-178 e à .claude/skills/cura-e-selos/SKILL.md:53.
-
-**2. Registro do juiz**
-
-- A autoridade já está declarada e selada. Não precisa de novo registro de juiz. app/core/juizes.py:1348, app/escala/tests/test_contract_juiz_escala.py:168.
-- **Observação 1:** registrar no dossiê fonte, unidade, universo e exclusões da nova contagem, conforme .claude/skills/cura-e-selos/SKILL.md:15.
-- **Observação 2:** a maioria é sobre os dias ruins, enquanto M é o total contado. A direção do deslocamento precisa respeitar a distância circular. app/escala/services/escala_descreve.py:43-58, app/escala/regua_defesa.py:393-414.
-
-**3. Textos dos botões**
-
-- **Observação 3:** Confirmar pode apenas encerrar uma pendência quando a batida já existe, ou gravar duas batidas do intervalo. app/chamados/services/materializacao.py:1047-1079.
-- **Observação 4:** Outro horário pode sofrer recusa, inclusive pelo crivo dos horários padrão. A porta guarda a resposta original na trilha quando a correção é efetivada. app/chamados/services/acoes_disputa.py:513-546, app/chamados/services/materializacao.py:725-734.
-- Autorizar, Dar ciência, Não aceitar e os três atos de GPS estão coerentes com os efeitos descritos. app/chamados/services/resolver_he.py:143-181, app/chamados/services/validacao.py:1087-1130, app/chamados/services/acoes_chamado.py:222-342.
-
-**4. Motivos da disputa**
-
-O catálogo declarado em `DisputaSupervisao.MOTIVOS_CHOICES` contém 16 valores (app/chamados/models.py:1963-1980):
-
-- `orfao_14h`, `saida_sem_entrada`, `colisao_escala`, `ordem_substituicao_invalida`
-- `posto_desativado`, `sem_posto`, `em_ferias`, `batida_fora_escala_grave`
-- `gps_ausente`, `foto_ausente`, `gps_mock`, `device_comprometido`
-- `liveness_indisponivel`, `ancora_ausente`, `intervalo_saida`, `intervalo_volta`
-
-**Demais observações**
-
-- **Observação 5:** preservar a distinção entre horário recebido e resposta considerada válida pelo crivo. app/chamados/services/materializacao.py:717-734.
-- **Observação 6:** os selos de apresentação devem cobrir as duas cascas. .claude/skills/front-ui/SKILL.md:16.
-- **Observação 7:** medidas de produção, origem das 63 respostas, tempos e situação efetiva do GPS no ar [nao verificado].
-
-## 30/12 14:27 · sessao 0ec2341dda37 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir REDs, mutantes e suíte | onde: app/ponto/services/geofence.py:459
-
-- **H-1** — Releitura integral sob a trava, novo julgamento pelo mesmo juiz e registro de `recusados_mudou`. `app/ponto/services/geofence.py:459–478`
-- **H-2** — Cadastro antigo preserva o posto vigente. `app/colaboradores/services/colaborador.py:169`
-- **H-3** — Token GPS inclui os IDs ordenados das batidas de pé. `app/chamados/services/acoes_chamado.py:35–41`
-- **H-4** — Três cenários RED escritos, com os mutantes descritos abaixo.
-- **H-5** — Variável intermediária eliminada e asserções agrupadas preservando as verificações. `app/chamados/services/resolver_caso.py:224`, `app/chamados/tests/test_resolver_atos.py:257–268`
-- **H-6** — Nenhuma expectativa conflitante encontrada nas chamadas examinadas. `app/colaboradores/tests/test_empresa_corte_com_arquivo.py:73–74`, `app/core/tests/test_chave_contas.py:671–678`, `app/chamados/tests/test_resolver_decide.py:1801–1802`
-
-### RED-CERTO
-
-| Teste | Falha esperada na BASE e mutante | [nao verificado]
-|---|---|
-| `test_reconciliar_geofence.py:174` | Fechamento indevido após entrada da nova ocorrência. Restaurar o encerramento pelo julgamento anterior. |
-| `test_reconciliar_geofence.py:159` | Cadastro antigo devolve o posto. Remover a inclusão de `posto` nos reservados. |
-| `test_resolver_atos.py:206` | Troca de batidas com quantidade igual permite decisão pela gaveta antiga. Remover os IDs de pé do token. |
-
-Execução dos REDs e mutantes **[nao verificado]**, conforme o rito solicitado.
-
-### Teto medido contra `06e2a58b`
-
-| | Entradas | Teto |
-|---|---:|---:|
-| Produto | 165 | 165 |
-| Testes | 220 | 220 | [nao verificado]
-
-Diff pronto na cópia, sem commit. Sintaxe conferida por AST nos seis arquivos alterados e `git diff --check` sem ocorrências. Suíte pendente de certificação. [nao verificado]
-
-**PERGUNTAS DE LEI: 0.**
-
-## 30/12 14:21 · sessao 240a1c9cceb7 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
-
-RESUMO: achado | bloqueia 4 | saldo 1 | cabe nao | proximo: encerrar pelo item (3) | onde: CLAUDE.md:277-281
-
-**1. B1 — Pergunta ressuscitada após transferência**
-
-- **Antigo:** o C20 já consulta a empresa atual. A novidade é o arquivo guardar uma pergunta cujo silêncio pode desaparecer antes da devolução. `app/chamados/juizes.py:1224,1232`.
-- **Produtor:** editar cadastro permite mudar empresa mesmo com disputa aberta. Transferir posto tem guarda de disputa. A medida encontrou zero vínculos cruzados e zero trilhas recentes. `app/colaboradores/views.py:1517-1524,1598,1634,1692`; `x_2_medida.txt:5-6`.
-- **Estrago:** pergunta de disputa mista reaparece como pendente no aplicativo. Pode voltar a receber resposta. Dinheiro alterado [nao verificado]. `app/chamados/services/pergunta_no_app.py:127`.
-- **BLOQUEIA:** existe porta de produção pertinente. Aplica-se também “Duvida bloqueia”. `CLAUDE.md:169-171`.
-
-**Cura proposta — 18 linhas de produto:**
-
-Em `app/chamados/juizes.py:1208`, inserir seis linhas:
-
-```python
-    guardados = {}
-    ids = {getattr(p, 'pk', None) for p in perguntas or ()} - {None}
-    if ids and not acervo:
-        for em, pks in CompetenciaArquivada.objects.filter(arquivado_em__isnull=False).values_list('arquivado_em', 'alcance__perguntas'):
-            for pk in ids.intersection(pks or ()):
-                guardados[pk] = max(em, guardados.get(pk, em))
-```
-
-- `:1232` inserir `guardado = guardados.get(getattr(perguntas[i], 'pk', None)) if perguntas else None` e trocar `(fechado, arquivado)` por `(fechado, arquivado, guardado)`. **2 linhas.**
-- `:1368` trocar `dias_trancados(pares)` por `dias_trancados(pares, perguntas=perguntas)`. **1 linha.**
-- `app/chamados/services/carga_pergunta_viva.py:78` acrescentar os imports `dias_trancados, _dia_de_turno_da_pergunta`. Em `:88` trocar a atribuição por `self._dias_trancados = dict(zip((p.pk for p in perguntas), dias_trancados(` e a continuação `[(p.disputa.colaborador, _dia_de_turno_da_pergunta(p)) for p in perguntas], perguntas=perguntas)))`. Em `:146` trocar o retorno por `return self._dias_trancados[p.pk]`. **4 linhas.**
-- `app/chamados/services/raiox.py:165` importar `JSONArray` de `django.db.models.functions`. Em `:168-170`, substituir o EXISTS por:
-
-```python
-        arquivo = Exists(CompetenciaArquivada.objects.filter(arquivado_em__isnull=False).alias(mes_absoluto=F('ano') * 12 + F('mes')).filter(
-            Q(empresa_id=OuterRef('disputa__colaborador__empresa_id'), mes_absoluto__gte=mes_civil, mes_absoluto__lte=mes_civil + 1) |
-            Q(alcance__perguntas__contains=JSONArray(OuterRef('pk')))))
-```
-
-- `:175` acrescentar `perguntas=candidatas` à chamada. **5 linhas em raiox.**
-- RED: no cenário misto de `app/chamados/tests/test_arquivo_competencia.py:142-162`, trocar empresa pelo POST de cadastro, conferir empresa gravada, C6 avulso, lote, aplicativo e créditos, retornar à empresa original e continuar a prova. **13 linhas propostas.** Execução, dublês e custo adicional [nao verificado]. A cura isolada já excede as sete linhas disponíveis.
-
-**2. B2 — Dois arquivos capturam o mesmo chamado**
-
-- **Novo:** o fechamento antigo recalcula a competência, mas a duplicação de alcance gravado nasce nesta peça. `app/chamados/services/competencia_trancada.py:107,197,281`.
-- **Produtor:** arquivar novembro enquanto outro administrador confirma outubro antes de terminar o encerramento. A medida encontrou 19 chamados com perguntas vivas em mais de um mês arquivável. Frequência da corrida [nao verificado]. `x_2_medida.txt:3`; `app/chamados/services/competencia_trancada.py:242,290`.
-- **Estrago:** dois alcances guardam o mesmo PK. Devolver um mês pode deixar o chamado retido pelo outro. Há trilha dos atos. `app/chamados/juizes.py:2703-2706`; `app/chamados/services/competencia_trancada.py:286,405`.
-- **BLOQUEIA:** “mistura dado em silencio”. `CLAUDE.md:166-167`.
-
-Cura na origem, `app/chamados/services/competencia_trancada.py`, **2 linhas que entram**.
-
-- `:196` trocar a atribuição de `ativos` por `ativos = {(a, m): al.get('chamados', {}) for a, m, al in CompetenciaArquivada.objects.filter(empresa_id=empresa_id, arquivado_em__isnull=False).values_list('ano', 'mes', 'alcance')}`.
-- `:204` trocar `if chave not in ativos or calado:` por `if (chave not in ativos or calado) and not any(str(ch.pk) in ids for outra, ids in ativos.items() if outra != chave):`.
-- RED: em `app/chamados/tests/test_arquivo_competencia.py:110`, acrescentar pergunta de outubro à disputa. Substituir `:114` por seis linhas que suspendem o disparo, arquivam novembro e outubro, conferem ausência do PK no alcance de outubro e executam o encerramento da geração de novembro. Preservar a prova de devolução em `:124-126`. **7 entram, 1 sai.** Execução [nao verificado].
-
-**3. B3 — Seletor de status devolve chamado individual**
-
-- **Antigo:** a transição humana permite reabrir chamado. A regressão é permitir furar a devolução mensal obrigatória. `app/chamados/models.py:158-174`; `app/chamados/views_arquivar.py:82-83`.
-- **Produtor:** seletor do detalhe pelo [nome]. Há 18 trocas históricas, três para aberto. Quantas envolveriam arquivados [nao verificado]. `app/templates/chamados/detalhe_local.html:393`; `app/chamados/catalogo/motor.py:151-157`; `x_2_medida.txt:10`.
-- **Estrago:** apaga via e carimbo de encerramento, deixando o estado incompatível com o arquivo. Há trilha. `app/chamados/models.py:290-296,340-347`.
-- **BLOQUEIA:** “entrega obrigatoria [...] da fatia nao cumpridos”. `CLAUDE.md:168`.
-
-Inserir após `app/chamados/models.py:162`, **2 linhas**:
-
-```python
-            if self.via_encerramento == 'competencia_arquivo':
-                raise ValueError('Este chamado saiu com o mês inteiro. Devolva o mês.')
-```
-
-RED: em `app/chamados/tests/test_arquivo_competencia.py:214`, acrescentar quatro linhas, login de superusuário, POST em `chamados:detalhe_local` com `novo_status='aberto'`, conferência da recusa no `HX-Trigger` e da via preservada. Execução [nao verificado].
-
-**4. B4 — Arquivar produz escrita financeira**
-
-- **Antigo:** o encerramento pela tranca já dispara o mesmo ouvinte. `app/chamados/services/competencia_trancada.py:338`; `app/chamados/signals.py:143-158`.
-- **Produtor:** duas regularizações confirmadas sem batida, ambas de pessoas com disputa aberta. Arquivar a última disputa aberta pode liberar a materialização. `x_2_medida.txt:7-8`; `app/chamados/services/regularizacao_ext.py:117-125,214-228`.
-- **Estrago:** cria, corrige ou remove batidas, recompõe turnos e pode recalcular competência exportada. A devolução do arquivo não desfaz isso. `app/chamados/services/regularizacao_ext.py:67-94,133-156`; `app/ponto/registro_batida.py:201-236`; `app/ponto/services/fechamento.py:707-713`; `app/chamados/services/competencia_trancada.py:389-423`.
-- **BLOQUEIA:** entrega obrigatória da regra (b) do contrato. Alteração monetária efetiva [nao verificado]. `x_4_contrato.md`, seção 6; `CLAUDE.md:166-168`.
-
-**Cura direta — duas linhas:**
-
-- `app/chamados/signals.py:143` trocar `if raw or created or not instance.fechada_em:` por `if raw or created or not instance.fechada_em or getattr(instance, 'motivo_fechamento', '') == 'competencia_arquivo':`.
-- `app/chamados/services/becos.py:22` acrescentar `and getattr(ch, 'via_encerramento', '') != 'competencia_arquivo'` ao retorno. O beco pode fechar ordinariamente antes do encerramento da disputa pelo arquivo. `app/chamados/models.py:358`; `app/chamados/services/becos.py:58-63`.
-
-**Ao devolver:** C6 vivo reabre a disputa e o futuro fechamento ordinário retoma a regularização. Se C6 deixou de estar vivo, a regularização pode ficar confirmada sem novo gatilho. As portas de confirmação procuram estado `aguardando`. Incidência [nao verificado]. `app/chamados/services/competencia_trancada.py:420`; `app/chamados/views_regularizacao.py:201-205`.
-
-**Há outros caminhos**, que exigem fechar mais quatro linhas:
-
-- `app/chamados/signals.py:167` aplicar a mesma guarda de motivo do `:143`. S144 pode materializar carimbos e emitir evento indireto. `app/chamados/services/materializacao.py:2610-2637`.
-- `app/chamados/signals.py:388` trocar `if raw or created:` por `if raw or created or instance.via_encerramento == 'competencia_arquivo':`. O filho encerrado pode acordar reconciliação financeira. `app/chamados/reconciliador.py:647-668`.
-- `app/chamados/signals.py:202` trocar a leitura por `instance._b5_status_antes, instance._b5_via_antes = ChamadoColaborador.objects.filter(pk=instance.pk).values_list('status_local', 'via_encerramento').first() or (None, None)`.
-- `:224` trocar `if candidato:` por `if candidato and getattr(instance, '_b5_via_antes', '') != 'competencia_arquivo':`. O evento da devolução pode chegar ao reconciliador depois do cartório calado. `app/chamados/reconciliador.py:1698-1712,1780-1804`.
-
-RED direto: ampliar `app/chamados/tests/test_arquivo_competencia.py:241-257` com regularização confirmada e item de batida. Confirmar arquivo, executar callbacks entre encerramento do chamado e disputa, conferir motivo, zero batidas, regularização confirmada e disputa reaberta ao devolver. **16 entram, 2 saem.** Provas adicionais das demais cascatas [nao verificado].
-
-**5. B5 — Mistura de versões no pouso** [nao verificado]
-
-- **Novo:** importação tardia antiga passa a exigir modelo novo e a gaveta exige rota nova. `app/chamados/services/competencia_trancada.py:37`; `app/ponto/services/fechamento.py:1812,1832`; `app/chamados/urls.py:44`.
-- **SALDO de código, zero linhas.** Falta recibo do degrau 1 nas três cascas já aquecidas, inclusive saída dos avulsos sobreviventes. O protocolo informado cobre essa necessidade. Resultado efetivo [nao verificado]. `bin/deploy.sh:302-307,330-351`; `CLAUDE.md:167-168`.
-
-**6. Fila 3 — O teste cai** [nao verificado]
-
-A diferença exigida de uma chamada fica zero, pois as portas chamam `_marcos_do_periodo`. Execução [nao verificado]. `app/chamados/tests/test_e4b_c4_orm.py:135-138`; `app/chamados/juizes.py:1227`.
-
-Trocar em `app/chamados/tests/test_e4b_c4_orm.py`, **6 linhas**:
-
-- `:48,158` — `from ponto.services import fechamento` → `from chamados import juizes`.
-- `:57,174` — `fechamento.periodo_trancado` → `juizes._marcos_do_periodo`.
-- `:95,187` — `mock.patch.object(fechamento, 'periodo_trancado', side_effect=periodo)` → `mock.patch.object(juizes, '_marcos_do_periodo', side_effect=periodo)`.
-
-**Conta e decisão**
-
-Em `app/chamados/tests/test_arquivo_competencia.py`, identifiquei 16 linhas recuperáveis sem retirar asserções:
-
-- B2 — quatro linhas vazias `:4,10,21,25` e reunir as asserções `:100-101,118-119`. Economiza 6.
-- B3 — reunir as asserções de `:115-117,125-126,155-156`. Economiza 4.
-- Fila 3 — reunir em tuplas as asserções de `:169-170,233-234,387-388,401-402,404-406`. Economiza 6.
-- B1 e B4 — cortes equivalentes restantes, preservando todas as provas, [nao verificado].
-
-**Produto:** 393 + 18 + 2 + 2 + 6 = **421/400**.  
-**Teste:** 500 + 46 − 3 − 16 = **527/500**, antes das provas adicionais de B4. Certificação final [nao verificado]. [nao verificado]
-
-**DECISÃO:** encerrar esta peça pela saída do item (3). Usar a gaveta existente e a lista ao DP. A operação dos 166 chamados pela tranca antiga já tem aval próprio. `CLAUDE.md:270-281`; `app/chamados/views_arquivar.py:60,185`; `x_3_aval.txt:1`.
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 14:20 · sessao 6bd093bdaab5 · - · - · origem=Ronald (tmux)
-
-**B4 bloqueia.** Arquivar fecha disputa e dispara a materialização de regularizações confirmadas. A via antiga da tranca já tinha esse efeito. Há duas regularizações potencialmente alcançáveis na medida fornecida. O cruzamento efetivo com os meses arquiváveis permanece [nao verificado]. `app/chamados/services/competencia_trancada.py:338`, `app/chamados/signals.py:135-158`, `app/chamados/services/regularizacao_ext.py:214-232`.
-
-O conserto direto exige duas linhas de produto.
-
-- `signals.py:143`: acrescentar `or getattr(instance, 'motivo_fechamento', '') == 'competencia_arquivo'` à guarda.
-- `services/becos.py:22`: acrescentar `and getattr(ch, 'via_encerramento', '') != 'competencia_arquivo'` ao predicado `_resolv`.
-
-A segunda linha impede que a relavra S2 feche a disputa por `veredito` entre o encerramento do chamado e o da disputa, escapando da primeira guarda. `app/chamados/models.py:357-366`, `app/chamados/veredito_lavrado.py:288`, `app/chamados/signals.py:255-266`, `app/chamados/services/becos.py:58-63`.
-
-Ao devolver, a disputa reabre se houver pergunta viva. O posterior fechamento ordinário retoma a regularização. Se nenhuma pergunta continuar viva, existe risco de regularização confirmada permanecer sem gatilho. As três portas de confirmação exigem estado `aguardando`. `app/chamados/services/competencia_trancada.py:419`, `app/chamados/models.py:2738-2745`, `app/chamados/views_regularizacao.py:201`, `app/api/views.py:2997`, `app/api/views_core.py:1302`.
-
-Outras cadeias condicionais incluem reconciliação do pai, carimbos S144 e evento da célula emitido na devolução. Sua incidência real está [nao verificado]. Suprimir também essas cadeias exigiria pelo menos quatro entradas adicionais. `app/chamados/signals.py:162-181,219-243,386-405`, `app/chamados/reconciliador.py:647-668,1698-1712`.
-
-O RED pelas portas existentes, incluindo captura dos callbacks entre fechamento do chamado e disputa, foi entregue ao agente principal. Execução [nao verificado].
-
-## 30/12 14:18 · sessao 2e2905379fd7 · - · - · origem=Ronald (tmux)
-
-**B1 — BLOQUEIA.** A tranca antiga já julgava pela empresa atual, mas o novo arquivo guarda perguntas que deveriam continuar caladas até a devolução. O cadastro permite trocar empresa inclusive com disputa aberta (`app/colaboradores/views.py:1517-1524,1598,1634`). A pergunta de disputa mista pode retornar como pendente (`app/chamados/juizes.py:1224,1644,1717-1718`, `app/chamados/services/pergunta_no_app.py:127`). Zero casos observados no dado fornecido não demonstra ausência do produtor. Aplica-se `CLAUDE.md:167-171`.
-
-A correção proposta ao pai alcança o C20 avulso e em lote, a carga C6 e o crédito da Central, com 18 linhas de produto e 13 de teste. Execução e custo [nao verificado]. [nao verificado]
-
-**B3 — BLOQUEIA.** A transição antiga permite reabrir chamado fechado pelo [nome]. O arquivo novo exige a devolução do mês inteiro (`app/chamados/catalogo/motor.py:151-157`, `app/chamados/views_arquivar.py:82-83`). A porta do detalhe apaga a via e o carimbo de encerramento (`app/chamados/models.py:158-174,290-296`), com trilha (`:340-347`). A regra aplicável é a entrega obrigatória da fatia (`CLAUDE.md:168`).
-
-Inserir duas linhas em `app/chamados/models.py` após a linha 162:
-
-```python
-            if self.via_encerramento == 'competencia_arquivo':
-                raise ValueError('Este chamado saiu com o mês inteiro. Devolva o mês.')
-```
-
-O teste pelo POST real, com superusuário, exige quatro linhas e foi entregue ao pai. A devolução mensal continua usando `reabrir`, porta distinta. Execução [nao verificado]. [nao verificado]
-
-_8832 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8838 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

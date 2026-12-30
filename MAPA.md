@@ -100,7 +100,7 @@ core/tests/test_selo_diagrama_do_codigo.py regenera os dois e compara.
 | chamado | 24/0 | 0 | 0 | 0 | 0 | 3 | 13 |
 | feriado/prazo | 6/2 | 11 | 8 | 2 | 1 | 4 | 1 |
 | fechamento | 10/0 | 0 | 0 | 0 | 0 | 5 | 1 |
-| tela | 13/1 | 106 + sitio novo: nao sei (sem varredor) | 66 | 4 | 36 + sitio novo: nao sei (sem varredor) | 0 | 2 |
+| tela | 13/1 | 105 + sitio novo: nao sei (sem varredor) | 66 | 4 | 35 + sitio novo: nao sei (sem varredor) | 0 | 2 |
 | portas | 1/0 | 122 + sitio novo: nao sei (sem varredor) | 0 | 0 | 122 + sitio novo: nao sei (sem varredor) | 0 | 26 |
 | batida | 5/2 | 0 + sitio novo: nao sei (sem varredor) | 0 | 0 | 0 + sitio novo: nao sei (sem varredor) | 0 | 2 |
 | escala | 4/0 | 0 + sitio novo: nao sei (sem varredor) | 0 | 0 | 0 + sitio novo: nao sei (sem varredor) | 0 | 1 |
@@ -226,8 +226,8 @@ core/tests/test_selo_diagrama_do_codigo.py regenera os dois e compara.
   - a competencia esta fechada para a celula deste colaborador (TXT vigente ou holerite publicado)? -> `folha/export.py::competencia_fechada_para_celula` · registro 0
   - a competencia ja foi paga (TXT vigente ou marca externa ativa)? -> `folha/services/competencia_paga.py::competencia_ja_paga` · registro 0
 
-### tela -- fora_de_autoridade('tela') = 106
-- pendentes: sem chamar 66 · chama e deriva 4 · nao sei 36 + sitio novo: nao sei (sem varredor) · [nao e python (template/js): 35] · [pergunta sem juiz declarado (nao ha quem chamar): 1]
+### tela -- fora_de_autoridade('tela') = 105
+- pendentes: sem chamar 66 · chama e deriva 4 · nao sei 35 + sitio novo: nao sei (sem varredor) · [nao e python (template/js): 34] · [pergunta sem juiz declarado (nao ha quem chamar): 1]
 - padroes proibidos: 0 -- sem varredor de sitio novo: nao sei
 - selos: core/tests/test_badge_navbar_consome_particao.py, core/tests/test_contract_juiz_tela.py
 - perguntas:
@@ -238,7 +238,7 @@ core/tests/test_selo_diagrama_do_codigo.py regenera os dois e compara.
   - quais os totais da competencia (horas, HE, noturno, faltas)? -> `folha/export.py::eventos_do_fechamento` · registro 3 (sem chamar 3, chama e deriva 0, nao sei 0)
   - o colaborador entra na folha (e por que nao)? -> `folha/export.py::classificar_export` · registro 7 (sem chamar 3, chama e deriva 0, nao sei 4)
   - qual competencia a tela mostra? -> `ponto/janelas.py::janela_atual` · registro 17 (sem chamar 14, chama e deriva 3, nao sei 0)
-  - o chamado ou a pergunta esta vivo na fila? -> `chamados/juizes.py::pergunta_viva` · registro 9 (sem chamar 4, chama e deriva 0, nao sei 5)
+  - o chamado ou a pergunta esta vivo na fila? -> `chamados/juizes.py::pergunta_viva` · registro 8 (sem chamar 4, chama e deriva 0, nao sei 4)
   - a ausencia vale no dia (e quanto)? -> `ponto/catalogo/ausencias.py::efeito_vigente` · registro 7 (sem chamar 5, chama e deriva 0, nao sei 2)
   - o periodo de ferias esta vencido ou vencendo? -> `ferias/models.py::status_de_periodo` · registro 5 (sem chamar 2, chama e deriva 1, nao sei 2)
   - o dia oferece "Resolver dia" (a decisao do dia esta pendente na celula)? -> `colaboradores/services/calendario.py::resolver_dia_oferecido` · registro 0
@@ -249,7 +249,7 @@ core/tests/test_selo_diagrama_do_codigo.py regenera os dois e compara.
 ### portas -- fora_de_autoridade('portas') = 122
 - pendentes: sem chamar 0 · chama e deriva 0 · nao sei 122 + sitio novo: nao sei (sem varredor) · [juiz = censo dos proprios sitios (NAO_SE_CHAMA): 122]
 - nao sei, por desenho: o juiz e o CENSO que mede a porta (core/portas_da_tela.py::censo) e a porta nao o chama por desenho; ela sai do registro pelo smoke de clique. A TRILHA vem da metade estatica do censo (logo abaixo); uso 14d e quem pode leem o banco e o log de acesso -- nao sei aqui
-- portas de escrita no codigo: 219 · portas sem trilha (sem registrar_log no fonte da view): 196 -- core/portas_da_tela.py::portas_do_codigo (a metade estatica do censo), urlconf config.urls_ci
+- portas de escrita no codigo: 220 · portas sem trilha (sem registrar_log no fonte da view): 197 -- core/portas_da_tela.py::portas_do_codigo (a metade estatica do censo), urlconf config.urls_ci
 - padroes proibidos: 0 -- sem varredor de sitio novo: nao sei
 - selos: chamados/tests/test_smoke_clique_regularizacao_add_item.py, chamados/tests/test_smoke_clique_regularizacao_criar.py, chamados/tests/test_smoke_clique_regularizacao_del_item.py, core/tests/test_contract_portas.py, core/tests/test_smoke_clique_comunicado_confirmar.py, core/tests/test_smoke_clique_comunicado_criar.py, core/tests/test_smoke_clique_comunicado_encerrar.py, core/tests/test_smoke_clique_console_sininho.py, core/tests/test_smoke_clique_criar_setor_ad.py, core/tests/test_smoke_clique_criar_usuario_ad.py, core/tests/test_smoke_clique_excluir_feriado.py, core/tests/test_smoke_clique_feriado_form.py, core/tests/test_smoke_clique_ficha_setor_acao.py, core/tests/test_smoke_clique_ficha_usuario_acao.py, core/tests/test_smoke_clique_grupo_criar.py, core/tests/test_smoke_clique_grupo_salvar.py, core/tests/test_smoke_clique_ia_perguntar.py, core/tests/test_smoke_clique_quadro_setores_api.py, core/tests/test_smoke_clique_vincular_setor_usuario.py, core/tests/test_smoke_gaveta_do_posto.py, escala/tests/test_smoke_clique_folga_calendario.py, escala/tests/test_smoke_clique_wizard_preview.py, pautas/tests/test_smoke_clique_pauta_cancelar.py, pautas/tests/test_smoke_clique_pauta_escrever.py, pautas/tests/test_smoke_clique_pauta_feita.py, ponto/tests/test_smoke_clique_tipo_ausencia.py
 - perguntas:

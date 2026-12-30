@@ -1,6 +1,7 @@
 ESPERANDO: pouso do comboio c57 | pid=3541784 | arquivo=logs/CENTRAL-DE-ACAO-LISTA-F5/c57/pouso/r.rc | quatro peças; a suíte volta_c57f e a bateria c57/host correm antes dele
+AVISO: CLEAR devido desde 15:15
+AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
 RETIRADA pela sessão (13:24 30/12), a trava da quarta peça, que é a Central abrindo sem contar o lote (a lista da Resolver já estava no ar desde a madrugada; o nome que eu usava estava errado): a peça subiu às 13:12 sem o rearme. Com o merge aberto o disjuntor a leu como mão dupla (não toca folha nem ponto) e a leitura final já estava aprovada. Eu pedi a trava sem precisar.
-AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
 RETIRADA pela sessão (13:24 30/12), a trava da página única da Gestão de Campo: também é mão dupla (21 arquivos, nenhum de folha nem ponto), então não depende do rearme; sobe no comboio c57 com leitura final nova.
 RESPONDIDA por REARMA B3 UNIFORMES-PARTE-1 (30/12 14:04:04 por ronald, trilha logs/sessao/disjuntor.log): antes: PAREI: ! UNIFORMES-PARTE-1 B3 | espera Ronald, só a tela Uniformes; as outras seguem -- (11:20 30/12) a leitura final reprovou de manhã, antes do clear das 09:35: os dois pontos da leitura já foram consertados, com prova. A trava só solta sozinha com aprovação da mesma sessão, e aquela acabou. Falta o rearme no seu terminal; sem ele esta peça não sobe. A leitura final nova acontece do mesmo jeito.
 RETIRADA pela sessão (13:24 30/12), a trava dos botões do chat: também é mão dupla (4 arquivos); sobe no comboio c58 com leitura final nova.
@@ -20116,6 +20117,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 15:44:39 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9d0396d459 (560 car., na trilha privada)
+
+**30/12 15:42:26 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:93e3b88217 (280 car., na trilha privada)
+
 **30/12 15:13:35 disjuntor (NEGOU LAUDO)** -- agente a01408260ee44f99f -- Write -- alvo sha1:2b9c053bcd (55 car., na trilha privada)
 
 **30/12 14:51:18 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:52257f6c99 (2128 car., na trilha privada)
@@ -30490,3 +30495,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 15:15 (30/12) DESPACHO O280: conserto da 2B -> Codex construtor_2b3 | prova com defeitos, prova do dinheiro e recontagem das 32 -> pista e sombra, depois | leitura final nova -> opus
 - 15:15 (30/12) a trava recusou o laudo do agente em final/laudo_c58_5.md, porque leu o pedido errado no registro dele; o texto está em leitura_c58_5, sem valer como recibo
 - 15:24 colhido CENTRAL-DE-ACAO-LISTA-F5 volta_c57f/r.rc (15:24 rc=0) -- suíte inteira do comboio c57 verde na árvore 3a5bab4d9: 23.560 testes; falta a bateria de selos, e o pouso anda sozinho atrás dela
+- 15:43 colhido FOLHA-GESTAO-ETAPA-4 r_p2/r.rc (15:43 rc=1) -- 15 dos 16 defeitos pegos; três pontos, todos de teste: o ajuste de estáticos engolido pela classe nova, a marca sem teste para quem não abre o calendário (m09) e a trava do chat, que é da HAIKU; uma volta só, com o verif_f3
+- 15:43 colhido CENTRAL-DE-ACAO-LISTA-F5 c57/host/r.rc (15:41 rc=0) -- 148 selos verdes na árvore 3a5bab4d9; pouso do c57 em curso, elo 1 no ar às 15:42
+- 15:44 superado FOLHA-GESTAO-ETAPA-4 r_p1/r.rc (15:44 rc=1) -- prova da árvore velha b796d8971; vale a r_p2
+- 15:44 colhido VINCULAR-NO-PADRAO-3012-1505 r.rc (15:44 rc=0) -- conferência verde, zero divergência; o dossiê da VINCULAR-UI largou atrás dela
+- 15:44 colhido GPS-SO-A-GAVETA-B-3012-1504 r.rc (15:44 rc=0) -- conferência verde; o construtor da gaveta (construtor_gpsg1) largou atrás dela
+- 15:45 colhido PLANO-DE-ESCALAS-FECHA-3012-1515 r.rc (15:44 rc=0) -- conferência verde, zero divergência; o dossiê largou atrás dela
