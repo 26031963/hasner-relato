@@ -30182,3 +30182,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 09:49 DESPACHO O280: fatia 2B, as 32 sobras com B5 e B8 (construtor_f2b1, base 2dd355ec4) -> Codex construtor, na fila da vaga; sobe só depois da fatia 2
 - 09:51 colhido UNIFORMES construtor_7/r.rc (09:51 rc=0): pedido encerrado para de contar no dia do último passo, 4 linhas de produto e 15 por 15 no teste; prova com quatro defeitos em r_k1 -> pista
 - 09:51 O280 fatia 2: primeiro resultado do dinheiro na sombra, empresas 1 e 4 em 01/2027: 22 pessoas, 52.950 campos (conta que paga, fechamento, espelho e TXT), zero diferença entre o código do ar e o do ar mais a fatia (dinheiro_sombra/diag2.txt). As quatro empresas nas quatro competências saem em seguida (toda2), depois da medida de tempo
+- 09:53 colhido PWA-FILA-OFFLINE-400 r_a4/r.rc (09:52 rc=1): código certo verde (164 testes) e 16 de 17 defeitos pegos; o que escapou, v_m6_foto, não muda nada no programa e já tinha sido trocado pelo m6b_foto, que roda em r_a5
+- 09:53 DESPACHO PWA-FILA-OFFLINE-400: leitura de fecho da batida recusada (verif_a4), atrás da r_a5 -> Codex
+- 09:55 colhido CENTRAL-DE-ACAO-LISTA-F5 laco_nomes_l111/r.rc (09:53 rc=0): os nomes não podem subir antes de quem os chama (L-111) e declarar no selo seria instrumento junto com produto (RAIAS item 5); DECIDIDO PELA LEI L-111: um elo só, com os imports no topo | contestável
+- 09:55 colhido O280 dinheiro_sombra/diag2/r.rc (09:53 rc=0): empresas 1 e 4 em 01/2027 iguais; tempo da batida 688, 667, 709 e 670 ms e do recálculo 1172, 1119, 1227 e 1113 ms, nas quatro medidas da empresa 1
+- 09:55 colhido HAIKU-OPERADOR-FAZ laco_b1/r.rc (09:53 rc=124): estourou o tempo lendo, sem resposta; volta com pergunta menor (laco_b2)

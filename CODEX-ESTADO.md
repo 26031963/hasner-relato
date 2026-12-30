@@ -1,7 +1,307 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 09:51** · publicado em **30/12/2026 09:51** (UTC-3)
+> Ultima resposta processada: **30/12/2026 09:55** · publicado em **30/12/2026 09:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 09:55 · sessao f67d6d754b5d · PWA-FILA-OFFLINE-400 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 10 | proximo: seguir para o pouso | onde: CLAUDE.md:166-175 [nao verificado]
+
+### 1. Os três bloqueios
+
+| Ponto | Veredito | Evidência |
+|---|---|---|
+| B1 — Ordem de bater novamente | **Fechado** | O motivo de proximidade agora é explicativo. O teste exige a ausência de “Aguarde um instante”. `app/static/pwa.js:182`, `app/ponto/tests/test_fila_offline_recusa.py:71,77` |
+| B2 — Aviso no painel inicial | **Fechado** | O indicador recebe a ligação para a tela da batida quando existem recusadas. O teste confere endereço e texto. `app/static/pwa.js:210`, `app/ponto/tests/test_fila_offline_recusa.py:58,68-69` |
+| B3 — Exclusão dos dados | **Fechado** | A confirmação informa expressamente a exclusão dos dados locais, inclusive da foto. O teste confere a pergunta, o cancelamento e a exclusão individual. `app/static/pwa.js:229-231`, `app/ponto/tests/test_fila_offline_recusa.py:96-100` |
+
+O anexo relata 164 testes verdes nas quatro baterias e os três mutantes correspondentes abatidos. `x_6_prova.txt:1-7`. [nao verificado]
+
+### 2. Regressões das três trocas
+
+- **Painel inicial:** os dois modelos de painel possuem o indicador necessário para receber a ligação. `app/templates/core/dashboard_colaborador.html:17`, `app/templates/core/dashboard_colaborador_v2.html:17`.
+- **Tela da batida:** a v2 e a triagem exibem o quadro completo. A ligação alternativa alcança também a tela antiga que possui somente o indicador. `app/templates/ponto/bater_ponto_v2.html:38-39`, `app/templates/ponto/triagem/base_triagem.html:15-16`, `app/templates/ponto/bater_ponto.html:41`.
+- **Duas cascas:** ambas carregam o mesmo PWA e incluem o mesmo diálogo. As duas portas da API devolvem `ignorada_intervalo`, tratado pelo novo motivo. `app/templates/base.html:20,395`, `app/templates/base_app.html:20,145`, `app/api/views_core.py:682-687`, `app/api/views.py:698-703`.
+- **Chamadores e repetição:** cada atualização substitui o conteúdo do indicador antes de acrescentar a ligação. Portanto, as ligações não se acumulam. A ausência dos dois elementos também está protegida. `app/static/pwa.js:123,189,192-210,231,356-364`.
+- **Online:** recusadas deixam de contar como pendentes de sincronização e permanecem visíveis pelo aviso ou pela ligação. `app/static/pwa.js:200-214`.
+- **Sem rede:** a ligação também aparece, pois sua criação independe de `navigator.onLine`. A navegação offline até a tela continua sujeita à limitação anterior do service worker. `app/static/pwa.js:206-210`, `app/static/sw.js:29-30,45-50`, `app/docs/BACKLOG.md:3500`.
+
+Nenhuma regressão bloqueante identificada nas três substituições. Aparência no celular e navegação real sem rede [nao verificado].
+
+### 3. Integridade e confirmação
+
+- O motivo continua entrando por `textContent`. O teste exige que `<b>Tipo inválido</b>` apareça literalmente, sem criar elemento HTML. `app/static/pwa.js:220-221`, `app/ponto/tests/test_fila_offline_recusa.py:67`.
+- A marcação da recusa preserva o registro existente, inclusive a foto. `app/static/pwa.js:135-143`.
+- O descarte manual exige confirmação positiva. Cancelar preserva a fila e a ausência do diálogo impede o descarte. `app/static/pwa.js:222-230`, `app/templates/core/_dialogo.html:158-188`, `app/ponto/tests/test_fila_offline_recusa.py:96-102`.
+- A exclusão automática por `ok` ou `ja_registrada` continua permitida. As duas ordens concorrentes são exercitadas pelo teste, impedindo a ressurreição de uma batida confirmada. `app/static/pwa.js:175-183`, `app/ponto/tests/test_fila_offline_recusa.py:83-86`.
+
+O resultado de `m6b_foto` ainda não consta da prova fornecida. O teste de integridade compara o conteúdo da foto antes e depois da recusa. `app/ponto/tests/test_fila_offline_recusa.py:51,65`, `x_6_prova.txt:18`. Resultado do substituto [nao verificado].
+
+### 4. PRINCÍPIO
+
+**Zero bloqueios.** Os três impedimentos anteriores foram corrigidos. A entrega autorizada de conservar a batida recusada e avisar o colaborador está implementada. Não identifiquei novo achado bloqueante pelos critérios do PRINCÍPIO. `CLAUDE.md:166-175`, `x_5_aval.txt:1`, `app/static/pwa.js:175-236`.
+
+### Fila (10)
+
+Donos propostos abaixo. Atribuição efetiva [nao verificado].
+
+| # | Saldo | Dono proposto | Referência |
+|---|---|---|---|
+| 1 | Deduplicação de toques distintos | Admin/DP | `app/api/views_core.py:533-549` |
+| 2 | Idempotência fora das 48 horas | Backend Ponto | `app/api/hora_do_aparelho.py:139-153` |
+| 3 | Clientes com JS legado | PWA | `x_2_recusada_inteira.diff` [nao verificado em produção] |
+| 4 | Identidade do colaborador na fila | Segunda fatia | `app/static/pwa.js:113-119` |
+| 5 | Barreiras cadastrais anteriores | Admin/DP | `app/api/views_core.py:406-416` |
+| 6 | Câmera obrigatória na triagem offline | Front Ponto | `app/templates/ponto/triagem/apto.html:239-258` |
+| 7 | Prova do mutante de foto e cobertura integral das cascas | Construtor | `app/ponto/tests/test_fila_offline_recusa.py:115-120` |
+| 8 | Retentativa dependente de novo gatilho | PWA | `app/static/pwa.js:16,356-364` |
+| 9 | Aviso desatualizado em outra aba | PWA | `app/static/pwa.js:229-231,356-364` |
+| 10 | Navegação sem rede até o detalhe | PWA | `app/static/sw.js:45-50`, `app/docs/BACKLOG.md:3500` |
+
+**Fecho favorável da peça.** Execução independente dos testes, certificação do hash Git, comparação integral do teto e efeitos em produção [nao verificado]. [nao verificado]
+
+## 30/12 09:53 · sessao 0c08f2900c22 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
+
+RESUMO: achado | escolha: b | proximo: reunir os tres elos e resolver os ciclos de importacao | onde: bin/import_tardio_contra_o_ar.py:64
+
+## 1. O que o selo de importação mede
+
+O selo compara os `from módulo_local import símbolo` escritos dentro de funções com os símbolos existentes no commit registrado em `logs/deploy.stamp`. Usa AST e `git show`. Também cobra que o caso histórico de `previstas_do_periodo` continue sendo detectado. [bin/import_tardio_contra_o_ar.py:45](bin/import_tardio_contra_o_ar.py:45), [bin/import_tardio_contra_o_ar.py:64](bin/import_tardio_contra_o_ar.py:64), [bin/import_tardio_contra_o_ar.py:141](bin/import_tardio_contra_o_ar.py:141), [bin/tests/test_import_tardio_contra_o_ar.sh:32](bin/tests/test_import_tardio_contra_o_ar.sh:32).
+
+- **Importação no topo:** fica fora da medição.
+- **Chamada por atributo de módulo:** também fica fora da medição.
+- **Importação tardia de símbolo novo:** fica vermelha enquanto o símbolo estiver ausente do commit no ar. [nao verificado]
+
+Fonte comum aos três casos: `bin/import_tardio_contra_o_ar.py:64-81`.
+
+O import de topo elimina essa classe de falha para módulos já carregados pelo worker velho. O worker novo importa a árvore nova durante o reload. `bin/import_tardio_contra_o_ar.py:15-18`, `bin/deploy.sh:302-307`.
+
+Quanto ao template, há uma proteção concreta nesta obra. Os novos formulários dependem de variáveis de contexto introduzidas pelas novas views, como `url_cobrar_massa`, `url_validacao`, `url_conversa`, `validacao_integral` e `aberto.mais`. O contexto antigo não oferece esses formulários. `app/templates/chamados/resolver.html:75-94`, `app/templates/chamados/partials/_resolver_pessoa.html:129`, `:155`, `:192`.
+
+A ausência de qualquer outro 500 durante a janela de publicação permanece **[nao verificado]**.
+
+## 2. Censo dos chamadores
+
+Há uma diferença na contagem da pergunta. Os anexos apresentam 11 nomes sem dono no primeiro elo e 13 no segundo, com oito em comum. São **16 nomes distintos** na união dos dois censos. Incluí todos abaixo, usando a classificação implementada em `bin/esmeril_chamado_censo.py:212-254`.
+
+Nos caminhos da tabela, a raiz é `app/chamados/`.
+
+| Nome | Chamadores em 9a3b2aab0 | Forma |
+|---|---|---|
+| `_confirmacao_mais` | `services/fio.py:909,934,964,974` | Direta, mesmo módulo |
+| | `services/validacao.py:1156,1186` | Tardia |
+| | `services/resolver_caso.py:344` | Atributo |
+| `disputa_da_reabertura_no_chamado` | `services/acoes_disputa.py:335,336,351` | Tardia |
+| | `services/resolver_caso.py:374` | Atributo |
+| `disputa_do_inline` | `views_cobrar.py:258,259,315` | Tardia |
+| | `services/validacao.py:1251` | Direta |
+| | `views_resolver.py:550` | Atributo |
+| `disputa_tem_pergunta_muda` | `services/fio.py:1242` | Direta |
+| | `services/resolver_caso.py:382` | Atributo |
+| `identidade_confirmada` | `services/fio.py:933-934` | Tardia |
+| | `services/validacao.py:1260` | Direta |
+| | `views_resolver.py:351,554` | Atributo |
+| `orfaos_com_marcos_a_perguntar` | `services/fio.py:893,902` | Tardia |
+| `origem_resolver` | `views.py:1460,1466,1468,1556` | Direta |
+| | `views_disputa_admin.py:12,52` | Topo |
+| `pendentes_do_questionario` | `services/disputa_emissao.py:2052-2053`, `views.py:1553,1603` | Tardia |
+| | `services/resolver_caso.py:325` | Atributo |
+| `pendentes_inline` | `views_cobrar.py:258,265,316` | Tardia |
+| | `services/validacao.py:1255` | Direta |
+| | `views_resolver.py:551` | Atributo |
+| `perguntas_para_conferir_data` | `services/validacao.py:1156,1185` | Tardia |
+| | `services/resolver_caso.py:339` | Atributo |
+| `pode_reenviar_questionario` | `views.py:1575,1606` | Direta |
+| | `services/resolver_caso.py:316,323` | Tardia |
+| `orfaos_para_perguntar` | `services/fio.py:1063,1067`, `services/resolver_caso.py:364` | Direta e atributo |
+| `previa_da_regularizacao` | `services/fio.py:1230`, `services/resolver_caso.py:385` | Direta e atributo |
+| `previa_dos_orfaos` | `services/fio.py:1068`, `services/resolver_caso.py:366` | Direta e atributo |
+| `previa_perguntas` | `services/acoes_disputa.py:279,290`, `views.py:1553,1609` | Tardia |
+| | `services/resolver_caso.py:330,355` | Atributo |
+| `propostas_aceitas_no_fio` | `services/fio.py:1114`, `services/resolver_caso.py:391` | Direta e atributo |
+
+Há outros três nomes novos relevantes para reunir os elos. Eles já tinham chamador nos degraus e por isso não apareceram entre os sem dono.
+
+| Nome | Chamadores |
+|---|---|
+| `disputa_do_colaborador` | `services/fio.py:229`, `services/resolver_caso.py:321`, imports tardios em `services/acoes_disputa.py:125` e `views.py:1582` |
+| `aberta_do_container` | `services/fio.py:226,662`, chamadas diretas |
+| `perguntas_mudas_vivas` | `services/fio.py:920`, `services/resolver_caso.py:349`, import tardio em `services/acoes_disputa.py:279` |
+
+### Ciclos que precisam ser resolvidos
+
+Subir mecanicamente todos os imports nominais ao topo cria quatro problemas.
+
+- `fio → acoes_disputa → fio`. `app/chamados/services/fio.py:258`, `app/chamados/services/acoes_disputa.py:125`.
+- `fio → validacao → lista_resolver_lavrada → resolver_caso → fio`. `app/chamados/services/fio.py:933`, `app/chamados/services/validacao.py:52`, `app/chamados/services/lista_resolver_lavrada.py:23`, `app/chamados/services/resolver_caso.py:25`.
+- `models → disputa_emissao → fio`. Essa antecipação pode carregar dependências antes de terminar a definição dos modelos. `app/chamados/models.py:5623`, `:5647`, `:5717`, `app/chamados/services/disputa_emissao.py:2052`.
+- `views → lista_resolver_lavrada → resolver_caso → views`. `app/chamados/views.py:33`, `app/chamados/services/lista_resolver_lavrada.py:23`, `app/chamados/services/resolver_caso.py:316`.
+
+## 3. O que o censo aceita
+
+**Mecanicamente, aceita um dono temporário.** A declaração é identificada pelo par `(arquivo, nome qualificado)`. `bin/esmeril_chamado_censo.py:159-176`.
+
+| Situação posterior | Resultado |
+|---|---|
+| Ganhou chamador | Vermelho, `ganhou chamador de producao` |
+| Foi apagado | Vermelho, `sumiu dos candidatos` |
+| Mudou de arquivo ou escopo | Vermelho pela chave antiga |
+| Mudou somente de linha | Continua válido |
+| Duplicou a definição | Vermelho, `tem mais de uma definicao` |
+
+Fonte: `bin/esmeril_chamado_censo.py:198-235`. O selo comprova remoção, novo chamador e duplicação em `bin/tests/test_esmeril_chamado_censo.sh:219-231`.
+
+Importante: o contador considera também menções AST, atributos, aliases e determinados literais. Sua pergunta é mais ampla que contar chamadas efetivamente executadas. `bin/esmeril_comum.py:49-70`.
+
+## 4. A saída (a) é permitida?
+
+**Não no mesmo pouso do produto.** [nao verificado]
+
+A L-111 determina:
+
+> Ela se APAGA no ato (lapide no sitio), os testes que a sustentavam vao com ela, e o pendente da familia sai no MESMO commit, pela funcao real. [nao verificado]
+
+`app/docs/LEIS.md:139`.
+
+O selo admite a declaração quando existe necessidade medida:
+
+> se PRECISA ficar, ganha dono em _SEM_CHAMADOR_DECLARADO com o motivo MEDIDO.
+
+`bin/tests/test_esmeril_chamado_censo.sh:48-49`.
+
+Contudo, a RAIAS item 5 determina expressamente:
+
+> INSTRUMENTO (`bin/`, selo de host, portao do push) nao pousa com PRODUTO: pouso proprio, depois. [nao verificado]
+
+`.claude/skills/raias-e-pouso/SKILL.md:46-49`.
+
+Além disso, os merges que tocam `bin/` exigem recibo `APROVA-DIFF` correspondente ao diff que pousa. `.claude/skills/codex-e-agentes/SKILL.md:28-33`.
+
+## 5. Escolha (b) — um único elo de produto
+
+Reunir os três elos e deslocar quatro funções para resolver as dependências de importação. O objetivo é certificar uma árvore única, conforme `.claude/skills/raias-e-pouso/SKILL.md:41-45`.
+
+### Trocas literais propostas
+
+Todos os caminhos abaixo são relativos a `app/chamados/`. A contagem considera linhas não vazias alteradas sobre 9a3b2aab0.
+
+**`utils.py` — +7 linhas**
+
+Mover para junto de `pode_agir_chamado` as duas guardas de autorização. `utils.py:76`, `views.py:65-67`, `services/acoes_disputa.py:272-273`.
+
+```python
+def pode_admin_disputa(user):
+    return user.is_staff or user.groups.filter(name='admin_ti').exists()
+
+
+def pode_reenviar_questionario(user, chamado, *, resolver=False):
+    from colaboradores.mixins import tem_acao
+    from colaboradores.services.desligamento import esta_desligado
+    return (tem_acao(user, 'gerir_chamados') or pode_agir_chamado(user, chamado)) and (
+        not resolver or not esta_desligado(chamado.colaborador))
+```
+
+**`services/disputa_emissao.py` — +5/-1**
+
+Mover integralmente `pendentes_do_questionario` de `services/fio.py:923-928` para antes de `recobrar_questionario`. Remover o import tardio em `services/disputa_emissao.py:2052`.
+
+**`services/fio.py` — +8/-8**
+
+Substituir o import de `pode_admin_disputa` e acrescentar os imports de emissão ao topo. `services/fio.py:258,893`.
+
+```python
+from chamados.utils import pode_admin_disputa
+from chamados.services.disputa_emissao import (
+    dia_na_lista_do_admin, orfaos_com_marcos_a_perguntar,
+    pendentes_do_questionario as pendentes_do_questionario,
+)
+```
+
+Remover o import tardio de emissão e a definição transferida de `pendentes_do_questionario`. Mover `identidade_confirmada` de `services/validacao.py:1220-1225` para antes de `previa_perguntas`, aproveitando os nomes já disponíveis no fio. `services/fio.py:98,257,931-934`.
+
+```python
+def identidade_confirmada(tela):
+    return [tela.disputa_id, chamado_que_lista(tela.pergunta), tela.disputa.colaborador_id,
+            str(tela.respondida_em), resposta_vista(tela), str(tela.data_evento)]
+```
+
+Remover o import tardio de `identidade_confirmada` na linha 933.
+
+**`services/validacao.py` — +3/-6**
+
+Acrescentar ao topo:
+
+```python
+from chamados.services.fio import (
+    _confirmacao_mais, data_do_fato_de, identidade_confirmada, perguntas_para_conferir_data,
+)
+```
+
+Remover o import tardio da linha 1156 e a definição transferida das linhas 1220-1225. O nome `validacao.identidade_confirmada` continua disponível aos chamadores.
+
+**`services/acoes_disputa.py` — +6/-5**
+
+Acrescentar ao topo:
+
+```python
+from chamados.services.fio import (
+    disputa_da_reabertura_no_chamado, disputa_do_colaborador, perguntas_mudas_vivas, previa_perguntas,
+)
+from chamados.utils import pode_admin_disputa
+```
+
+Nas linhas 125 e 279, deixar somente o import preexistente de `_disputa_do_chamado`. Remover o import da linha 335 e a definição transferida das linhas 272-273.
+
+**`views.py` — +7/-10**
+
+Consolidar os imports de topo:
+
+```python
+from colaboradores.mixins import pode_abrir_resolver
+from chamados.services.fio import (
+    disputa_do_colaborador, pendentes_do_questionario, prepara_formulario_da_pergunta, previa_perguntas,
+)
+from chamados.utils import pode_admin_disputa, pode_reenviar_questionario
+```
+
+Remover os imports substituídos das linhas 13, 30-31, 35-36 e a definição transferida das linhas 65-67. Deixar somente `contexto_parcial_fio` no import da linha 1553 e `_disputa_do_chamado` no da linha 1582.
+
+**`views_cobrar.py` — +1/-1**
+
+Subir literalmente o import da linha 258 ao topo do módulo.
+
+```python
+from chamados.services.validacao import disputa_do_inline, pendentes_inline
+```
+
+**`services/resolver_caso.py` — +1/-3**
+
+Substituir os imports das linhas 26, 31 e 316 por um único import de topo.
+
+```python
+from chamados.utils import pode_admin_disputa, pode_reenviar_questionario, recusa_de_area
+```
+
+**Ajuste obrigatório no teste sem banco — estimativa +10/-7** [nao verificado]
+
+O teste extrai funções isoladamente por AST. É preciso atualizar os caminhos das funções transferidas e fornecer aos ambientes de `reabrir_disputa_supervisao` e `corrigiveis_sob_a_trava` as dependências que passaram ao topo. Preservar os dublês e as verificações existentes. `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:348-381`, `app/chamados/tests/e4_apoio.py:14-19`.
+
+### Custo por elo
+
+| Elo | Troca proposta |
+|---|---|
+| `ad51d96be` | Integrado ao elo único |
+| `16f4fff0a` | Integrado ao elo único |
+| `9a3b2aab0` recomposto | +38/-34 linhas de produto e aproximadamente +10/-7 de teste |
+| Instrumentos | Zero linhas |
+
+Contagem proposta pelas trocas acima. O diff resultante e a execução permanecem **[nao verificado]**.
+
+O custo esperado é **uma suíte inteira, uma leitura final e um pouso de produto**, com os dois selos originais. A árvore recomposta precisa receber o verde efetivo antes do pouso. `.claude/skills/raias-e-pouso/SKILL.md:41-49`.
+
+## 6. Elos posteriores
+
+**[nao verificado]**. A cópia disponível não contém o histórico Git nem foram fornecidos diffs posteriores a `9a3b2aab0`. O zero informado para esse elo não certifica seus sucessores.
 
 ## 30/12 09:51 · sessao e8bd49944c33 · UNIFORMES · construtor · origem=Code
 
@@ -1204,43 +1504,4 @@ Nenhum teste ou mutante foi executado nesta volta, conforme solicitado. [nao ver
 
 **PERGUNTAS DE LEI: 0**
 
-## 30/12 08:50 · sessao 18c2992ce11d · CRON-NAO-CABE-SOMBRA-155-MIN · verificador · origem=Code
-
-[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
-
-## 30/12 08:48 · sessao a3a3746ba86b · PWA-FILA-OFFLINE-400 · verificador · origem=Code
-
-RESUMO: mesma classe sim | fecha sim | continuar | bloqueia 1 | proximo: corrigir a sonda e conferir RED/VERDE | onde: app/ponto/tests/test_camera_alternativa_previa.py:198
-
-**(1) Mesma classe — SIM.** Concorrência assíncrona que descarta estado válido durante a batida.
-
-- x_1: «O pedido de recarga é descartado» e «a nova recarga pode descartar a foto».
-- x_2: «O novo `else` apaga inclusive essa posição válida».
-- A recarga já foi retirada. Resta a concorrência do GPS. `app/templates/ponto/bater_ponto_v2.html:201–223,338–342,367–372`
-
-**(2) O conserto fecha — SIM, pela leitura do código.**
-
-- Antes das tentativas: posição válida dispensa renovação.
-- Entre as tentativas: posição aceita atualiza `gpsCapturedAt`; duas falhas posteriores preservam a posição.
-- Depois das tentativas: se aceita antes da decisão final, é preservada. Se chegar após o POST, fica disponível para o próximo toque.
-- Posição vencida há mais de 60 segundos, sem renovação aceita, continua sendo limpa. `app/templates/ponto/bater_ponto_v2.html:201–223,338–342,381–394`
-
-**(3) O teste novo tem um defeito.** `app/ponto/tests/test_camera_alternativa_previa.py:198`
-
-1. O GPS inicial é chamado imediatamente pelo template. `app/templates/ponto/bater_ponto_v2.html:223`
-2. A sonda instala o GPS falso posteriormente, antes de `</body>`. `app/core/tests/test_smoke_chromium.py:127`
-3. Na sequência pretendida, `tarde` guarda o callback da primeira renovação do toque, cuja promessa já foi resolvida. `app/ponto/tests/test_camera_alternativa_previa.py:198,211` e `app/templates/ponto/bater_ponto_v2.html:322–330`
-4. Chamá-lo novamente não executa `aceitarFix`. A terceira batida pode continuar sem GPS mesmo com o conserto, contrariando a expectativa da linha 280.
-5. Portanto, a sonda pode cair com ambos os códigos. É necessário capturar um callback periódico verdadeiro e entregá-lo durante a renovação. Resultado da execução [nao verificado].
-
-**(4) Outro caminho aberto pelo conserto — NÃO identificado.** A condição apenas restringe a limpeza do GPS, sem acrescentar espera ou retorno antecipado. `app/templates/ponto/bater_ponto_v2.html:338–342,381–394`
-
-**(5) DECIDIDO PELA LEI CLAUDE.md:167–173,231–235: CONTINUAR | contestavel.**
-
-- Impacto potencial registrado de 55 colaboradores. Afetados efetivos, dias e minutos por competência [nao verificado]. `app/docs/BACKLOG.md:2835`
-- O conserto de produto pode permanecer. O bloqueio restante é a prova da concorrência, obrigatória pelo `CLAUDE.md:176–178`.
-- Teto registrado de três voltas. Consumo efetivo [nao verificado]. `app/docs/BACKLOG.md:2835`
-
-PERGUNTAS DE LEI: 0
-
-_8756 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8758 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
