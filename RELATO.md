@@ -20077,6 +20077,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 23:46:20 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a9d8747347 (516 car., na trilha privada)
+
 **29/12 23:42:34 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:53fd4763c4 (430 car., na trilha privada)
 
 **29/12 22:35:24 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:531f01cece (7909 car., na trilha privada)
@@ -29529,3 +29531,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:42 colhido O280 r_f2c/r.rc (23:37 rc=1): o lançador não chegou à pista, cópia superada pela volta 1; a prova nova sai do commit da volta
 - 23:42 colhido HAIKU-OPERADOR-FAZ medida/r.rc (23:40 rc=0): 30 frases, duas rodadas, mediana 2,11 s e 2,29 s, nenhuma acima de 8 s; a obra segue
 - 23:42 colhido ESCOPO-POR-BASE construtor_contasb1/r.rc (23:40 rc=0): escritor das contas entregue, 129 de 130 e 190 de 190 linhas
+- 23:46 colhido RESCISAO-A-2912-2338 r.rc (23:43 rc=1): 0 divergências e 4 observações, cor "achado" pelo campo de histórico de 400 letras; medido em produção, o maior nome de conta tem 23 letras e não estoura, vai para a lista; reconfere com o número escrito
+- 23:46 colhido UI-RESCISAO-V2 construtor_200/r.rc (23:43 rc=2): parou porque a conferência não estava verde; religado atrás da reconferência
+- 23:46 colhido UNIFORMES construtor_3/r.rc (23:42 rc=0): entregue, 656 de 700 e 600 de 600 linhas; lido
+- 23:48 colhido CENTRAL-DE-ACAO-LISTA-F5 r_j5c/r.rc (23:47 rc=0): botões da Resolver, 842 testes verdes e os defeitos plantados pegos no teste certo; vai à junção por cima do c52d e ao verificador

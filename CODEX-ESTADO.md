@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 23:43** · publicado em **29/12/2026 23:43** (UTC-3)
+> Ultima resposta processada: **29/12/2026 23:48** · publicado em **29/12/2026 23:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 23:48 · sessao 3c3fd1a0f683 · UI-RESCISAO-V2 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 3 | proximo: abrir a ultima volta | onde: app/colaboradores/services/desligamento.py:91
+
+**1. Regras vivas**
+
+- O rito proposto está conforme construção em cópia, RED, mutantes, volta intermediária, suíte inteira e opus final. `CLAUDE.md:151-177` [nao verificado]
+- A revisão limitada, o destino do ponto (2) e a ordem do comboio têm autorização literal. `x_1_aval.txt:1`
+- Merge e deploy no mesmo ato respeitam a L-107. `app/docs/LEIS.md:135`
+
+**2. Conferência técnica**
+
+- A recusa acima de 200 caracteres no juiz alcança todos os chamadores do executor. `app/colaboradores/services/desligamento.py:91-93,171-173`
+- **Observação 1.** O formulário compartilhado consta de `x_2_leitura.md`, item 3. A cópia disponível ainda contém o formulário antigo. O fechamento nas duas telas depende da confirmação no c52d. `app/templates/colaboradores/editar.html:274-278`, `app/templates/folha/_rescisao_posicao.html:101`
+- **Observação 2.** O histórico de 400 caracteres continua sendo um risco futuro. Os máximos informados de 15 e 23 caracteres dão margem, mas o limiar de 110 depende também do autor e do resumo de perguntas. `app/colaboradores/services/desligamento.py:270-279`
+- Eventual estouro desfaz o ato pela transação. Registrar essa pendência com dono cumpre o aval. `app/colaboradores/services/desligamento.py:158`, `x_1_aval.txt:1`
+- O agendamento, a decisão de pergunta e a auditoria comportam 200 caracteres. `app/colaboradores/services/desligamento.py:211-219`, `app/chamados/models.py:4868`, `app/core/models.py:363-365`
+- **Observação 3.** Registro dos avais de 29/12, medição independente em produção e diff das cinco linhas [nao verificado].
+
+As duas respostas da sessão cumprem o aval. Pode abrir a última volta dentro do limite autorizado. `x_1_aval.txt:1`
 
 ## 29/12 23:43 · sessao ad3732d155b7 · UI-RESCISAO-V2 · verificador · origem=Code
 
@@ -1272,61 +1293,4 @@ RESUMO: bloqueia 2 | fila 3 | proximo: corrigir os dois bloqueios e rodar a suit
 - O x_4 informa a queda dos 14 defeitos, incluindo m9 e m13 na segunda rodada. O motivo exato de cada falha, sem os erros completos, permanece [nao verificado].
 - O x_9 informa 178 testes da Folha e 121 de fonte verdes. Suite inteira do novo topo ainda pendente [nao verificado]. [nao verificado]
 
-## 29/12 22:59 · sessao 50719966a313 · UI-RESCISAO-V2 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 8 | proximo: voltar ao dono, suíte inteira no topo novo, bateria de selos e leitura final | onde: app/colaboradores/services/desligamento.py:213,268
-
-### 1. Data envelhecida
-
-- O conserto fecha o ponto 1 de x_6 com o servidor atualizado. Qualquer data preenchida em página de ontem provoca recusa, mesmo quando ainda seria futura. Vale nas duas telas. `app/colaboradores/services/desligamento.py:213-215`
-- Data vazia no cadastro também provoca recusa após a virada. Na gaveta, continua obrigatória. `app/folha/views_rescisao.py:211`
-
-### 2. Confirmação ausente
-
-- Página nova com JavaScript funciona. Sem JavaScript, envia `confirmado` vazio e recebe recusa. Com o script antigo em memória, a função ausente impede o envio. `app/templates/colaboradores/_desligar_form.html:6-8`
-- **Fila 1.** Pedido sem o campo permanece aceito. Conserva a compatibilidade com o cadastro antigo, inclusive sua falha anterior de confirmação, e alcança a porta nova. Nenhuma página nova normal omite esse campo. `app/colaboradores/services/desligamento.py:212-217`, `x_6_laudo_final.md`, item 3.
-
-### 3. Correspondência entre aviso e ato
-
-- Espaços comuns nas extremidades, barra vertical e acentos conferem. A comparação é do texto inteiro. Data vazia no cadastro representa hoje. `app/templates/core/_dialogo.html:229-235`, `app/colaboradores/services/desligamento.py:65,91,214`
-- **Fila 2.** JavaScript `trim()` e Python `strip()` diferem para alguns caracteres Unicode. A divergência provoca recusa. `app/templates/core/_dialogo.html:230`, `app/colaboradores/services/desligamento.py:214`
-- **Bloqueio 1.** Motivo com 201 letras passa pelo formulário, pela confirmação e pelo juiz, mas ultrapassa o campo de 200 caracteres do PostgreSQL. A gravação falha sem tratamento dessa exceção. Defeito herdado do cadastro que agora alcança a gaveta. `app/templates/colaboradores/_desligar_form.html:10`, `app/colaboradores/models.py:351`, `app/colaboradores/services/desligamento.py:91,217-219,240,268`, `app/config/settings/saas.py:85`
-
-### 4. Recuperação após recusa
-
-- A gaveta devolve a posição atualizada com a mensagem de recusa e formulário vazio. O cadastro retorna à edição com mensagem de erro. Basta preencher novamente e confirmar. `app/folha/views_rescisao.py:218-222`, `app/templates/folha/_rescisao_previa.html:10`, `app/colaboradores/views.py:1750`, `app/core/respostas.py:173-195`
-- **Fila 3.** Alterar campos por Tab continua possível. Mudança da data ou do motivo conferido provoca recusa. `app/templates/core/_dialogo.html:159,231,276`, `app/colaboradores/services/desligamento.py:213`
-
-### 5. Clique duplo
-
-- **Fila 4.** A sonda nas duas larguras é inconclusiva na gaveta. Todos os retângulos do botão começam fora da área visível. A gaveta nasce deslocada horizontalmente e tem transição de abertura. As medidas não comprovam a posição final. `x_4_prova.txt:13-18`, `app/templates/core/_drawer_generico.html:4,22`
-- No servidor, repetição de desligamento efetivado é recusada e agendamento idêntico não grava novamente. `app/colaboradores/services/desligamento.py:64,164-181,237-239`
-- **Fila 5.** Enter segurado continua podendo responder à confirmação, cujo foco nasce no Sim. `app/templates/core/_dialogo.html:195`
-
-### 6. Confirmação da casa
-
-- A caixa desconectada do documento passa a cancelar em todas as telas. Bater ponto conserva sua exceção. As demais mudanças específicas dependem de `data-desligamento`. `app/templates/core/_dialogo.html:184,249-252,272-276`, `app/templates/ponto/bater_ponto_v2.html:359`
-
-### 7. Comboio e permissões
-
-- O encaixe está coerente. A Folha abre a rota existente de rescisão, e o novo POST devolve a posição ao mesmo conteúdo da gaveta. `app/templates/base.html:141`, `app/folha/views_gestao.py:243`, `app/folha/urls.py:13-24`, `app/templates/colaboradores/_desligar_form.html:5`
-- Visibilidade e permissões são conferidas novamente sob trava. TXT continua exigindo `editar_folha`. O executor permanece único. `app/folha/views_rescisao.py:184-215,289-298`, `app/colaboradores/services/desligamento.py:161-181`
-- A regra de TXT e HE permanece conforme o diff fornecido. Sem TXT usa a saída vigente e a consulta em lote. `app/folha/services/rescisao.py:49-82`, `app/folha/services/rescisao_veredito.py:112,151-154`
-- A comparação independente com a base pelo Git ficou [nao verificado]. A cópia não contém metadados Git.
-
-### 8. Testes [nao verificado]
-
-- Os seis defeitos foram capturados por R3 e R6 segundo o placar. A alteração individual plantada e sua mensagem de falha estão [nao verificado]. `x_4_prova.txt:3-9`
-- Navegador e banco usam o mesmo formato de confirmação. R3 também confere que a recusa preserva o registro. `app/folha/tests/test_rescisao_ato_unico.py:72,164-166,244,257`
-- **Fila 6.** R6 intercepta o envio. Continua faltando prova integral de navegador até banco. `app/folha/tests/test_rescisao_ato_unico.py:228-231`
-- **Fila 7.** Linha de aviso ao DP pendente. `x_6_laudo_final.md`, item 6.
-
-### 9. Merge, recarga e volta atrás
-
-- A rota ausente esconde o formulário da gaveta antes da recarga. `app/templates/folha/_rescisao_posicao.html:102-105`
-- **Bloqueio 2.** Cadastro com template novo e servidor antigo, inclusive após reversão, pode apresentar ontem no aviso e gravar hoje. O servidor anterior ignora `confirmado`. O conserto depende do código Python atualizado. `app/templates/core/_dialogo.html:229-235`, `app/colaboradores/views.py:1750-1752` (base, x_1).
-- **Fila 8.** Página antiga recebendo a gaveta nova impede o envio silenciosamente. `app/templates/colaboradores/_desligar_form.html:6`
-
-Suíte inteira do topo novo, bateria de selos e leitura final ainda pendentes. `x_9_suite.txt:5` e [nao verificado]. [nao verificado]
-
-_8591 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8592 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
