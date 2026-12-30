@@ -29944,3 +29944,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:50 colhido CENTRAL-DE-ACAO-LISTA-F5 laco_f3v4/r.rc (06:48 rc=0): reduzir; seis trocas de linha, feitas em fa48aa085, com 350 de 350 e 450 de 450; prova r_f3v5 nas pistas
 - 06:50 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_porta3/r.rc (06:48 rc=0): a volta única da porta da Resolver, 32 de 40 linhas de produto e 150 de 150 de teste; vai à prova
 - 06:54 colhido HAIKU-OPERADOR-FAZ prova_100/d8/r.rc (06:53 rc=6): não mediu nada, o nome do arquivo da prova saiu vazio no meu comando; repetido como d8b
+- 06:59 colhido HAIKU-OPERADOR-FAZ prova_100/d8b/r.rc (06:59 rc=0): 97 de 100 certos e nenhum erro grave nos pedidos conhecidos; versão congelada e entregue ao construtor para a volta 2, a última
+- 06:59 colhido PWA-FILA-OFFLINE-400 r_v4b/r.rc (06:58 rc=0): o teste esperava pelo elemento errado; consertado, 11 de 11, e o defeito plantado de prender o toque cai; a volta 3 vai à quarta leitura do Codex
