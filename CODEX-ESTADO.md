@@ -1,7 +1,157 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 11:01** · publicado em **30/12/2026 11:01** (UTC-3)
+> Ultima resposta processada: **30/12/2026 11:05** · publicado em **30/12/2026 11:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 11:05 · sessao 7d22b55ab65d · CONSTRUTOR-FORA-DA-VPS-1012-0352 · leitura · origem=Code
+
+RESUMO: verde | arquivos 74 | PISTA 22 | FABRICA 51 | MADRUGADA 0 | MAQUINA 1 | sem medida 40 | onde: tabela [nao verificado]
+
+Os arquivos citados na tabela ficam em `bin/tests/`. As referências a `x_2_registro.md` correspondem às linhas do anexo enviado no chat. As curas da coluna g são propostas cuja capacidade de aposentar o selo ainda é [nao verificado].
+
+arquivo | a) defeito e origem | b) o que lê | c) protege | d) tempo | e) vermelhos | f) onde | g) cura na origem
+--- | --- | --- | --- | --- | --- | --- | ---
+test_interrompidas_estado.sh | Obra interrompida permanece esquecida. O261, L-119. | ARQUIVO — BACKLOG e contador (test_interrompidas_estado.sh:2-14) | FABRICA | 2 s (22/12 09:48) | sem registro (x_2_registro.md:3-7) | FABRICA | Retomada automática vinculada ao encerramento da obra interruptora.
+test_inventario_gerador.sh | Divergência na geração e retenção do inventário. GRADE-FONTE-EM-DADOS. | ARQUIVO — JSON, histórico sintético (test_inventario_gerador.sh:2-9) | FABRICA | 25 s (22/12 09:48), 24 s (22/12 11:23) | sem registro (x_2_registro.md:8-12) | FABRICA | Inventário e apresentação gerados integralmente da mesma fonte.
+test_inventario_pessoal_no_commit.sh | Colunas pessoais sem inventário cegaram o portão do deploy em 01/10. | DOCKER — modelos Django e regras de máscara (test_inventario_pessoal_no_commit.sh:4-35) | SUBIDA | sem medida | vermelho sem motivo escrito (26/12, x_2_registro.md:13-18) | PISTA | Classificação obrigatória de dado pessoal na própria declaração do campo. [nao verificado]
+test_juiz_novo_tem_corte.sh | Autoridade concorrente nasceu sem corte em 24/09, divergindo em 650 batidas. | ARQUIVO — juizes.py, CORTES e base histórica (test_juiz_novo_tem_corte.sh:2-38) | PRODUTO | sem medida | sem registro (x_2_registro.md:19-23) | PISTA | Registro de autoridade nova condicionado ao corte correspondente.
+test_labels_fonte_unica.sh | Aplicativo omitido da suite deixou defeito invisível por 58 minutos em 24/09. | ARQUIVO — aplicativos, testes e chamadas da suite (test_labels_fonte_unica.sh:2-14) | FABRICA | sem medida | sem registro (x_2_registro.md:24-28) | PISTA | Descoberta automática dos aplicativos testáveis por uma única porta. [nao verificado]
+test_lei_akita.sh | Violações das regras estruturais da LEI-AKITA, instituída em 23/09. | ARQUIVO — CLAUDE.md, código do produto e Git (test_lei_akita.sh:2-14) | PRODUTO | 132 s (22/12 09:48), 134 s (22/12 11:23) | sem registro (x_2_registro.md:29-33) | PISTA | nenhuma
+test_lei_protege_sitio.sh | Alteração de função protegida sem citar sua lei. Tentativa de apagar minutos realizados em 04/10. | ARQUIVO — LEIS.md, diff e commits (test_lei_protege_sitio.sh:8-14,180) | PRODUTO | 2 s (22/12 11:25) | sem registro (x_2_registro.md:34-38) | PISTA | Autorização da alteração vinculada à declaração do sítio protegido. [nao verificado]
+test_leis_indice.sh | Corte sem classificação no índice das leis. LEIS-INDICE de 25/09. | ARQUIVO — CORTES.json e LEIS.md (test_leis_indice.sh:2-14) | FABRICA | sem medida | vermelho sem motivo escrito (21/12 e 22/12, x_2_registro.md:39-46; demais datas [nao verificado]) | FABRICA | Gerar índice e classificação dos cortes da mesma fonte estruturada.
+test_leitor_dia_estado.sh | Contador omite leitores com derivação própria do dia. PROGRAMA-CELULA-E-O-DIA. | ARQUIVO — código Python e medidor AST (test_leitor_dia_estado.sh:2-12) | PRODUTO | 2 s (22/12 09:50), 2 s (22/12 11:25) | sem registro (x_2_registro.md:47-51) | PISTA | Todos os leitores consumirem exclusivamente o dia decidido pelo juiz.
+test_leitores_de_chave.sh | Inventário incompleto de acessos às chaves de ata e DNA. TIPO-NA-FONTE. | ARQUIVO — AST do código Python (test_leitores_de_chave.sh:2-14) | PRODUTO | 140 s (22/12 09:50), 142 s (22/12 11:25) | sem registro (x_2_registro.md:52-56) | PISTA | Acessores tipados obrigatórios para todas as chaves.
+test_mao_unica.sh | Classificação incorreta de concorrência entre obras. CUSTO-DE-COORDENACAO-F1. | ARQUIVO — juiz de caminhos, diff e repositório de ensaio (test_mao_unica.sh:2-14) | FABRICA | 46 s (22/12 09:53), 53 s (22/12 11:28) | sem registro (x_2_registro.md:57-61) | FABRICA | nenhuma
+test_mapa_juizes.sh | Juiz declarado sem entrada no mapa. LEIS-INDICE de 25/09. | ARQUIVO — juizes.py e MAPA-JUIZES.md (test_mapa_juizes.sh:2-14) | PRODUTO | sem medida | sem registro (x_2_registro.md:62-66) | PISTA | Mapa gerado diretamente do registro de juízes.
+test_medicao_de_cron_nao_expira.sh | Medida da sombra desaparecia e podia ressuscitar colisão O107. O112. | ARQUIVO — medidas, placar e crontab simulados (test_medicao_de_cron_nao_expira.sh:2,42-73) | FABRICA | sem medida | sem registro (x_2_registro.md:67-71) | FABRICA | Conservar medida válida até mudança efetiva do comando medido.
+test_montagem_vem_do_arvore_do_push.sh | Montagem incompleta derrubou smokes e deixou 2,1 GB de cópias em 03/10. | ARQUIVO — scripts, montagem declarada e staticfiles (test_montagem_vem_do_arvore_do_push.sh:2-14,92-124) | SUBIDA | sem medida | vermelho sem motivo escrito (21/12 e 24/12, x_2_registro.md:72-78) | FABRICA | Pacote fechado com arquivos estáticos e áreas temporárias próprias.
+test_nome_numa_varredura.sh | Raspagem repetida ou incompleta de nomes. PUBLICADOR-NUMA-PASSADA. | ARQUIVO — módulo de raspagem e textos sintéticos (test_nome_numa_varredura.sh:11,29-94) | FABRICA | sem medida | sem registro (x_2_registro.md:79-83) | FABRICA | nenhuma [nao verificado]
+test_orcamento_contexto.sh | Gatilhos e contagem incorretos de contexto. ORCAMENTO-DE-CONTEXTO. | ARQUIVO — transcript de ensaio, contadores e hooks (test_orcamento_contexto.sh:2-14) | FABRICA | 39 s (22/12 09:54), 39 s (22/12 11:29) | sem registro (x_2_registro.md:84-88) | FABRICA | nenhuma
+test_painel_e_do_code.sh | ESTADO confundiu painel do Code com Codex em 29/10. | ARQUIVO — gerador e tmux simulado (test_painel_e_do_code.sh:2-14) | FABRICA | sem medida | sem registro (x_2_registro.md:89-93) | FABRICA | Identificação inequívoca da sessão por identificador próprio.
+test_papel_prazo_nao_deriva.sh | Cron renomeado para prazo conservava derivação própria. L-101, O221. | ARQUIVO — crons.py, autoridade e código dos leitores (test_papel_prazo_nao_deriva.sh:2-23) | PRODUTO | sem medida | sem registro (x_2_registro.md:94-98) | PISTA | Cron de prazo receber exclusivamente prazo decidido pela autoridade.
+test_parei_estaciona_so_a_obra.sh | Parada individual pode paralisar toda a fábrica. DUAS-PARADAS. | ARQUIVO — hooks e RELATO de ensaio (test_parei_estaciona_so_a_obra.sh:2-14) | FABRICA | 2 s (22/12 09:54), 2 s (22/12 11:29) | sem registro (x_2_registro.md:99-103) | FABRICA | Estado de paralisação individualizado por obra na fonte.
+test_pista_admissao.sh | Erros na admissão, exclusão e concorrência das pistas. PISTA-PESO. | MAQUINA — processos de ensaio em `/proc`, infraestrutura simulada (test_pista_admissao.sh:2,247-258) | FABRICA | sem medida | vermelho sem motivo escrito (23/12, x_2_registro.md:104-109) | FABRICA | nenhuma
+test_pista_certifica.sh | Aceite de suite com ambiente ou execução incompatíveis. SIMPLIFICA-V3. | ARQUIVO — recibos, logs sintéticos e Docker simulado (test_pista_certifica.sh:2-14) | SUBIDA | 4 s (22/12 09:54), 4 s (22/12 11:29) | sem registro (x_2_registro.md:110-114) | FABRICA | Certificação vinculada ao identificador imutável do pacote ensaiado. [nao verificado]
+test_placar_conta_o_retido_do_lastro.sh | Quatro chamados retidos sumiram do total em 05/11. | ARQUIVO — formato do comando, placar e Docker simulado (test_placar_conta_o_retido_do_lastro.sh:2-16) | FABRICA | sem medida | sem registro (x_2_registro.md:115-119) | PISTA | Comando emitir total estruturado diretamente ao placar.
+test_placar_grade.sh | Placar diverge da grade e dos recibos. PLACAR-DA-GRADE. | ARQUIVO — GRADE-MESTRA.json e publicador (test_placar_grade.sh:2-14) | FABRICA | 2 s (22/12 09:54), 2 s (22/12 11:29) | sem registro (x_2_registro.md:120-124) | FABRICA | Placar publicado exclusivamente como projeção do JSON. [nao verificado]
+test_placar_nao_afirma_fora_do_ar.sh | O130 permaneceu declarada fora do ar cinco dias após pousar. | ARQUIVO — placar e ancestralidade Git (test_placar_nao_afirma_fora_do_ar.sh:2-14,29) | FABRICA | sem medida | sem registro (x_2_registro.md:125-129) | PISTA | Gerar situação de entrega do recibo efetivo de publicação.
+test_pos_push_fecha_o_topo.sh | Derivado do topo desatualizado após push. O112. | ARQUIVO — scripts de push, pós-push e TICKETS (test_pos_push_fecha_o_topo.sh:2-14) | FABRICA | sem medida | sem registro (x_2_registro.md:130-134) | FABRICA | Atualização do derivado na mesma transação lógica do push. [nao verificado]
+test_prepush_testa_o_commit.sh | Suite testava árvore de trabalho diferente do commit e podia liberar código não ensaiado. O56. | DOCKER — commit extraído, montagem e staticfiles (test_prepush_testa_o_commit.sh:2-8,104-125) | SUBIDA | sem medida | sem registro (x_2_registro.md:135-139) | PISTA | Ensaiar e publicar o mesmo pacote imutável. [nao verificado]
+test_prepush_veredito_e_o_rc.sh | Filtro de saída confundiu veredito e ocultou causa da recusa em 25/09. | ARQUIVO — script e resultados de processos simulados (test_prepush_veredito_e_o_rc.sh:2-14) | FABRICA | sem medida | sem registro (x_2_registro.md:140-144) | FABRICA | Veredito estruturado emitido pelo executor da suite. [nao verificado]
+test_prompt_virou_item.sh | Cinco ordens registradas como recebidas não existiam no BACKLOG. ESTEIRA-SECA. | ARQUIVO — PROMPTS.md e BACKLOG (test_prompt_virou_item.sh:2-14) | FABRICA | sem medida | sem registro (x_2_registro.md:145-149) | FABRICA | Recebimento criar diretamente item identificado na fila.
+test_publicacao_sem_nome.sh | Nomes pessoais chegaram ao repositório público em 26/09 e 16/10. | BANCO — lista atual de nomes e arquivos rastreados no repositório público (test_publicacao_sem_nome.sh:23-44,66-79) | FABRICA | 4 s (22/12 09:54), 4 s (22/12 11:29) | sem registro (x_2_registro.md:150-154) | MAQUINA | Publicação exclusivamente por uma porta de raspagem obrigatória, antes de disponibilizar qualquer documento.
+test_raia_declarada_no_estado.sh | ESTADO omitia raias ou confundia declaração com existência de processo. RAIAS-ANDAM-JA. | ARQUIVO — declarações, gerador e worktree de ensaio (test_raia_declarada_no_estado.sh:2-14) | FABRICA | sem medida | sem registro (x_2_registro.md:155-159) | FABRICA | Gerar ESTADO diretamente do registro único de raias.
+test_raias_viva.sh | Bloco de raias ausente ou desatualizado ao mover ordem viva. ACORDA. | ARQUIVO — BACKLOG atual, ponteiro e HEAD (test_raias_viva.sh:2-17,65-84) | FABRICA | sem medida | vermelho sem motivo escrito (22/12, x_2_registro.md:160-166) | FABRICA | Ponteiro e raias mantidos numa única estrutura atualizada conjuntamente.
+test_rc_sem_colher.sh | Resultado órfão não acorda a espera ou desaparece da lista. V6-LISTA-ORFAS. | MAQUINA — processos de ensaio, logs e RELATO sintéticos (test_rc_sem_colher.sh:2-14,810,1616) | FABRICA | 207 s (22/12 09:54), 207 s (22/12 11:30) | sem registro (x_2_registro.md:167-171) | FABRICA | Resultado entregue por fila persistente com confirmação explícita de colheita.
+test_rc_sem_colher_trava_vencida.sh | Trava vencida não reconhecida como obra parada. TRAVA-VENCIDA. | MAQUINA — processo de ensaio e arquivos temporários (test_rc_sem_colher_trava_vencida.sh:2-3,140-146) | FABRICA | 2 s (22/12 11:33) | sem registro (x_2_registro.md:172-176) | FABRICA | Trava vinculada ao ciclo de vida do trabalho e sua validade.
+test_recursos_sourced.sh | Suite disputava CPU com clientes em produção antes de 22/09. | ARQUIVO — recursos.sh e chamadas de containers (test_recursos_sourced.sh:2-14) | SUBIDA | 2 s (22/12 09:58) | sem registro (x_2_registro.md:177-181) | FABRICA | Separação física entre máquinas de produção e testes. [nao verificado]
+test_recusa_estado.sh | Recusas do Resolver dia invisíveis ou mal contadas. BO-RESOLVER-DIA-MUDO. | ARQUIVO — leitor, gerador e log sintético (test_recusa_estado.sh:2-9) | PRODUTO | 18 s (22/12 09:58), 21 s (22/12 11:33) | sem registro (x_2_registro.md:182-186) | PISTA | Evento estruturado de recusa consumido diretamente pelo contador.
+test_regua_tickets_padrao_de_fatia.sh | Literais entre colchetes barraram push indevidamente em 25/11. | ARQUIVO — régua e repositório descartável (test_regua_tickets_padrao_de_fatia.sh:2-11) | FABRICA | sem medida | sem registro (x_2_registro.md:187-191) | FABRICA | Identificador de fatia em campo estruturado do commit. [nao verificado]
+test_relato_afirma_com_prova.sh | RELATO afirmou aplicação em 17 colaboradores sem executar o recálculo. 26/09. | ARQUIVO — checador e textos de ensaio (test_relato_afirma_com_prova.sh:2-14) | FABRICA | sem medida | sem registro (x_2_registro.md:192-196) | FABRICA | Publicar atos executados exclusivamente a partir de recibos de execução.
+test_relato_guarda_pedido_de_patch.sh | Arquivamento levou contratos de pedidos ainda abertos em 02/10 e 05/10. | ARQUIVO — RELATO e testes que o consultam (test_relato_guarda_pedido_de_patch.sh:2-17) | FABRICA | 43 s (22/12 09:58), 40 s (22/12 11:33) | sem registro (x_2_registro.md:197-201) | PISTA | Contratos de pedidos abertos armazenados separadamente do relato histórico. [nao verificado]
+test_relato_prova_no_stop.sh | Afirmação de publicação sem prova passou pelo Stop em 24/10. | ARQUIVO — hook e RELATO sintético (test_relato_prova_no_stop.sh:2-14) | FABRICA | sem medida | sem registro (x_2_registro.md:202-206) | FABRICA | Afirmações de publicação geradas pelos recibos correspondentes. [nao verificado]
+test_relato_publica_claude_md.sh | Publicação incompleta da lei da fábrica. CLAUDE-MD-NO-RELATO. | ARQUIVO — relato.sh e raspador (test_relato_publica_claude_md.sh:2-14) | FABRICA | sem medida | sem registro (x_2_registro.md:207-211) | FABRICA | Manifesto único de documentos a publicar e raspar.
+test_reversao_o263.sh | Reversão com fotografia, escopo ou restauração incorretos. INTERVALO-PRE-ASSINALADO-CONTRATO. | ARQUIVO — instrumentos e modelos Django simulados (test_reversao_o263.sh:2-3,221-307) | PRODUTO | sem medida | sem registro (x_2_registro.md:212-216) | PISTA | nenhuma
+test_rito.sh | Ritos podem perder resultados, executar portas indevidas ou abrir trabalho sem cópia. CUSTO-DE-COORDENACAO-TURNOS. | ARQUIVO — rito.py e ensaios temporários (test_rito.sh:90-129,162-214) | FABRICA | sem medida | sem registro (x_2_registro.md:217-221) | FABRICA | nenhuma
+test_rm_com_guarda.sh | Remoção recursiva com variável desprotegida e limpeza incorreta de montagens. RMDIR-COM-GUARDA. | ARQUIVO — scripts e montagens sintéticas (test_rm_com_guarda.sh:2-14) | FABRICA | 90 s (22/12 09:59), 90 s (22/12 11:34) | vermelho sem motivo escrito (22/12 e 26/12, x_2_registro.md:222-229; demais datas [nao verificado]) | FABRICA | Ciclo de vida das cópias administrado por uma única porta de limpeza.
+test_segredo_fora_do_argv.sh | Credencial apareceu em transcript de chat em 25/09. | ARQUIVO — comandos de bin/, CLAUDE.md e skills (test_segredo_fora_do_argv.sh:2-14,32-34) | FABRICA | sem medida | sem registro (x_2_registro.md:230-234) | FABRICA | Injeção de credenciais exclusivamente pelo executor responsável.
+test_selo_espera_processo_morde.sh | Comentário disparava selo e parava esteira em 25/09. PRONTA-QUE-NAO-POUSA. | ARQUIVO — selo, scripts e censo_codigo.py (test_selo_espera_processo_morde.sh:2-19) | FABRICA | 2 s (22/12 10:00) | sem registro (x_2_registro.md:235-239) | PISTA | Espera por resultados oferecida por uma única porta obrigatória.
+test_selo_nao_nasce_vazio.sh | Arquivo de teste rastreado vazio por três meses. O97 e resync de 30/06. | ARQUIVO — testes rastreados pelo Git (test_selo_nao_nasce_vazio.sh:2-19) | FABRICA | 4 s (22/12 10:00) | sem registro (x_2_registro.md:240-244) | PISTA | Aceite de novo módulo de teste condicionado à execução de seus casos. [nao verificado]
+test_selo_proporcao.sh | Alteração de risco classificada indevidamente como B. PROPORCAO-POR-RISCO. | ARQUIVO — diffs sintéticos e regras de classificação (test_selo_proporcao.sh:2-8,39-43) | FABRICA | 8 s (22/12 10:01) | sem registro (x_2_registro.md:245-249) | FABRICA | nenhuma
+test_sem_arquivo_de_mount.sh | Docker criou arquivo fantasma que entrou no Git em 28/09. | ARQUIVO — tamanho e proprietário dos arquivos na pasta de trabalho (test_sem_arquivo_de_mount.sh:2-16,23-26) | FABRICA | sem medida | sem registro (x_2_registro.md:250-254) | PISTA | Montagens exclusivamente sobre cópias descartáveis fora da árvore versionada.
+test_smoke_lancadores.sh | Lançamento ou encerramento incorreto de smoke. SMOKE-CHROMIUM-ENCERRA-0. | ARQUIVO — lançadores e esteira_vigia.py com processos simulados (test_smoke_lancadores.sh:16-62) | FABRICA | sem medida | sem registro (x_2_registro.md:255-259) | PISTA | Lançamento e encerramento pelo mesmo gerenciador de execução.
+test_sombra_bloco_falhou_rc.sh | Resultado de bloco da sombra diverge do retorno e carimbo. CRON-NAO-CABE-SOMBRA-87-MIN. | ARQUIVO — sombra.sh, comandos e carimbos de ensaio (test_sombra_bloco_falhou_rc.sh:2,60-85) | SUBIDA | sem medida | sem registro (x_2_registro.md:260-264) | FABRICA | Carimbo produzido pelo resultado efetivo do bloco.
+test_sombra_captura_teste.sh | Máscara perde identidade de colaborador de teste antes da captura. INTERVALO-PRE-ASSINALADO-CONTRATO. | ARQUIVO — sombra.sh e sombra_cobertura.py (test_sombra_captura_teste.sh:14-16,67-97) | FABRICA | sem medida | sem registro (x_2_registro.md:265-269) | PISTA | Identificação de registros de teste independente dos campos mascarados. [nao verificado]
+test_sombra_guarda_num_sitio.sh | Guarda da sombra duplicada durante abertura da porta de execução em 10/10. | ARQUIVO — código de sombra.sh (test_sombra_guarda_num_sitio.sh:2-19) | SUBIDA | sem medida | sem registro (x_2_registro.md:270-274) | FABRICA | Banco de ensaio inacessível pelas credenciais e conexões de produção.
+test_sombra_texto_todo.sh | Texto pessoal livre chega legível à cópia de testes. Obra de 29/12. | ARQUIVO — regras de máscara e textos sintéticos (test_sombra_texto_todo.sh:12-57) | FABRICA | sem medida | sem registro (x_2_registro.md:275-279) | FABRICA | Tratamento obrigatório de texto pessoal pela classificação do campo na fonte. [nao verificado]
+test_sondas_rollback.sh | Sonda de leitura pode gravar dados. SONDA-PARA-O-RONALD. | ARQUIVO — envelope transacional e script de sondas (test_sondas_rollback.sh:2-12) | PRODUTO | sem medida | sem registro (x_2_registro.md:280-284) | FABRICA | Sondas executadas com conexão de banco estritamente somente leitura.
+test_suite_impacto.sh | Seleção omite testes afetados ou aceita recorte quando exige inteira. SUITE-POR-IMPACTO. | ARQUIVO — mapa e repositórios de ensaio (test_suite_impacto.sh:4; test_suite_impacto.py:797-855) | FABRICA | 16 s (22/12 10:01) | sem registro (x_2_registro.md:285-289) | FABRICA | nenhuma [nao verificado]
+test_suite_impacto_host_mundo.sh | Selos de host escapam do isolamento ou ensaiam árvore errada. SELOS-LENTOS-CENSO-300. | ARQUIVO — Git, configuração da sombra, isolamento e Docker simulado (test_suite_impacto_host_mundo.sh:2-8,169-172) | FABRICA | 2 s (22/12 10:01) | sem registro (x_2_registro.md:290-294) | PISTA | Executor isolado receber exclusivamente pacote identificado e seus insumos.
+test_suite_motivo.sh | Suite inteira sem motivo válido causa fila e disputa. TRAVA-MENOS-FILA-COM-SELO. | ARQUIVO — suite real, trava e régua simuladas (test_suite_motivo.sh:2-10) | FABRICA | 96 s (22/12 10:01) | FORMA 17/12, fora da lista com zero vermelhos vivos; vermelho sem motivo escrito 19/12 (x_2_registro.md:295-302) | FABRICA | Solicitação de suite criada com finalidade obrigatória e estruturada. [nao verificado]
+test_suite_pista_c16.sh | Rota aceita pode devolver retorno errado ou cair indevidamente na VM. PISTA3-NA-ESTEIRA c16. | ARQUIVO — instrumentos copiados, relógio fixo e efeitos simulados (test_suite_pista_c16.sh:2-14) | FABRICA | 22 s (22/12 10:03) | sem registro (x_2_registro.md:303-307) | FABRICA | Roteamento e resultados gove
+
+[truncado em 20000 de 27289 caracteres]
+
+## 30/12 11:05 · sessao db92e6643bb8 · CONSTRUTOR-FORA-DA-VPS-1012-0352 · leitura · origem=Code
+
+RESUMO: verde | arquivos 74 | PISTA 23 | FABRICA 41 | MADRUGADA 7 | MAQUINA 3 | sem medida 30 | onde: tabela [nao verificado]
+
+```text
+arquivo | a) defeito e origem | b) o que le | c) protege | d) tempo | e) vermelhos | f) onde | g) cura na origem
+
+bin/tests/test_achado_por.sh:2 | Commit de cura sem autoria do achado. QUEM-ACHA-O-BUG, 26/10 | ARQUIVO (git) | FABRICA | sem medida | vermelho sem motivo escrito 18/12 e 19/12 (x_2_registro.md:3) | PISTA | Gerar o trailer na porta unica de registro da cura.
+bin/tests/test_acorda.sh:2 | Coordenacao que nao acorda a obra. ACORDA FATIA 2 | ARQUIVO (raiz sintetica) | FABRICA | 59/57 s (22/12) | sem registro (x_2_registro.md:10) | FABRICA | Orquestrador unico com transicoes e retomadas garantidas.
+bin/tests/test_agente_no_modelo.sh:3,482 | Agente aberto com papel, modelo ou escopo indevido. AGENTE-NO-MODELO | ARQUIVO | FABRICA | 18/21 s (22/12) | sem registro (x_2_registro.md:15) | PISTA | Admissao por uma unica porta com papel e escopo tipados.
+bin/tests/test_apagar_residuo_tudo_ou_nada.sh:2 | Limpeza parcial fez quatro residuos mudarem de classe em 01/10 | ARQUIVO (pacotes e git sinteticos) | FABRICA | sem medida | sem registro (x_2_registro.md:20) | FABRICA | Retirada atomica do pacote e classificacao independente dos arquivos internos.
+bin/tests/test_artefato_de_estado.sh:2,21 | Carimbo obsoleto tomado como prova boa. O3, cinco casos em 22/09 | ARQUIVO (censo e leitores) | FABRICA | 2 s (22/12) | sem registro (x_2_registro.md:25) | PISTA | Estado tipado, com dono, validade e leitor unico obrigatorio.
+bin/tests/test_atomicidade_da_porta.sh:2 | Select_for_update sem transacao. Dois erros 500 na porta HE, 22/10 | ARQUIVO (AST) | PRODUTO | 8/10 s (22/12) | vermelho sem motivo escrito 28/12 (x_2_registro.md:30) | PISTA | Toda escrita passar por porta transacional obrigatoria.
+bin/tests/test_avais_na_mesa.sh:2,44 | Aval aberto sem frase pronta ou estado valido. AVAIS NA MESA | ARQUIVO (JSON e Markdown) | FABRICA | sem medida | sem registro (x_2_registro.md:38) | FABRICA | Registro tipado de aval que exija frase e estado na criacao.
+bin/tests/test_b3_solta_sozinho.sh:2,2201 | B3 continua travado depois da cura. B3-POR-EFEITO | ARQUIVO (raiz sintetica) | FABRICA | 92/98 s (22/12) | FORMA 17/12 (fora da lista); vermelho sem motivo escrito 17–18/12; PRAZO 19 e 21/12 (x_2_registro.md:43) | PISTA | Maquina de estados unica para reprovacao, cura e rearme.
+bin/tests/test_backup_recusa_lista_vazia.sh:2,27 | Copia termina verde sem cliente ou sem arquivo. DOIS-SIMS, 29/12 | ARQUIVO (Docker e banco simulados) | PRODUTO | sem medida | sem registro (x_2_registro.md:54) | PISTA | Manifesto obrigatorio com copia confirmada de cada cliente.
+bin/tests/test_baixa_diferida_host.sh:2,47 | Fatias concorrentes editam diretamente o registro quente. BAIXA-DIFERIDA, 23/09 | ARQUIVO (.esteira e pacotes sinteticos) | FABRICA | sem medida | sem registro (x_2_registro.md:59) | MADRUGADA | Integrador como unico escritor do registro.
+bin/tests/test_bloco_repoe_a_lavra.sh:2 | Dois blocos perdidos em 29/09 por lavra trocada e apostrofo quebrado | ARQUIVO (script da sombra) | FABRICA | sem medida | sem registro (x_2_registro.md:64) | FABRICA | Lavra imutavel por ensaio e chamada estruturada dos comandos.
+bin/tests/test_catalogo_le_o_vivo.sh:2 | Catalogo congelado produziu rotulo e efeito errados em 24/09 | ARQUIVO (chamadores no app) | PRODUTO | sem medida | sem registro (x_2_registro.md:69) | PISTA | Eliminar as portas concorrentes de consulta ao catalogo.
+bin/tests/test_censo_antes_da_vaga.sh:2,1368 | Construtor admitido sem censo, decisoes ou lei conferida. SELOS-CANON-I1 | ARQUIVO (briefs, git e casos sinteticos) | FABRICA | 210/270 s (22/12) | FORMA 24 e 28/12 (entrada diferente/sem recibo em mutante); PRAZO 28/12 (x_2_registro.md:74) | PISTA | Admissao unica vinculada a recibo estruturado do censo e das decisoes.
+bin/tests/test_claude_md_regras_preservadas.sh:2 | Regra ou lapide desaparece durante a dieta do CLAUDE.md. CLAUDE-MD-ENXUTO | ARQUIVO | FABRICA | 11/10 s (22/12) | vermelho sem motivo escrito 20/12 (x_2_registro.md:85) | FABRICA | Regras em fonte canonica versionada, com historico gerado.
+bin/tests/test_codex_estado.sh:2 | Publicacao de dado privado ou afirmacao sem prova. CODEX-ESTADO-NO-RELATO | ARQUIVO (JSONL sintetico) | FABRICA | 2 s (22/12) | sem registro (x_2_registro.md:91) | FABRICA | Publicador que aceite exclusivamente campos publicaveis por contrato.
+bin/tests/test_codex_estado_evento.sh:2 | Resposta final deixa de ser publicada por evento. PUBLICA-NO-EVENTO | ARQUIVO (repositorio sintetico; unit transitoria opcional) | FABRICA | 10/8 s (22/12) | sem registro (x_2_registro.md:96) | FABRICA | nenhuma
+bin/tests/test_codex_limite.sh:2 | Limite do Codex confundido com outro erro. CODE-CHAMA-CODEX-LIMITE | ARQUIVO (Codex simulado) | FABRICA | 2/2 s (22/12) | sem registro (x_2_registro.md:101) | FABRICA | Resultado tipado de chamada compartilhado pelo wrapper e painel.
+bin/tests/test_codex_n_vagas.sh:2 | Admissao desrespeita vagas, exclusividade ou portao de saude. WRAPPER-N-VAGAS | ARQUIVO (Codex, curl e repositorio simulados) | FABRICA | 171/156 s (22/12) | vermelho sem motivo escrito 18/12; PRAZO 20, 21 e 23/12 (x_2_registro.md:106) | FABRICA | Gerenciador central de vagas e leases.
+bin/tests/test_codex_papel_estado.sh:2 | Painel atribui papel, origem ou consumo incorretos. CODEX-PADRAO-PRO e PROCEDENCIA | ARQUIVO (trilhas sinteticas) | FABRICA | sem medida | sem registro (x_2_registro.md:117) | FABRICA | Papel, origem e consumo registrados na propria chamada.
+bin/tests/test_codex_pergunta.sh:2 | Wrapper aceita escrita fora do escopo ou retorno invalido. CODE-CHAMA-CODEX | ARQUIVO (Codex e git simulados) | FABRICA | 149/141 s (22/12) | FORMA 17/12 (fora da lista); vermelho sem motivo escrito 17/12; PRAZO 16/12 (x_2_registro.md:122) | FABRICA | Isolamento por capacidade e retorno tipado na porta unica.
+bin/tests/test_codex_pergunta_mutantes.sh:2 | Guarda do wrapper neutralizada sem deteccao. ORFAOS dos censos, 17/12 | ARQUIVO | FABRICA | 86/84 s (22/12) | sem registro (x_2_registro.md:131) | FABRICA | nenhuma
+bin/tests/test_codex_sonda.sh:2 | Sonda entrega dado sem raspagem ou permite escrita. CODEX-SONDA-LEITURA | ARQUIVO (sonda e Codex simulados) | FABRICA | 2/4 s (22/12) | sem registro (x_2_registro.md:136) | FABRICA | Envelope de entrada que somente aceite dados ja raspados.
+bin/tests/test_colher_rc.sh:25 | Retorno colhido sem publicar o proximo estado. ACORDA-FATIA2 | ARQUIVO (casos sinteticos) | FABRICA | 2/2 s (22/12) | sem registro (x_2_registro.md:141) | FABRICA | Colheita e transicao do estado no mesmo ato transacional.
+bin/tests/test_commit_so_o_declarado.sh:2 | Commit carregou delecao alheia do indice. O57, 26/09 | ARQUIVO (indice simulado) | FABRICA | sem medida | sem registro (x_2_registro.md:146) | FABRICA | Indice isolado por construtor e commit de escopo explicito.
+bin/tests/test_copias_por_obra.sh:2 | Regra de retencao das copias desaparece da skill. LIMPEZA-3-ORIGEM | ARQUIVO (skill) | FABRICA | sem medida | sem registro (x_2_registro.md:151) | FABRICA | nenhuma
+bin/tests/test_cortes_registrados.sh:2,35 | Corte sem fatia, sem registro ou envelhecido. CORTES-DO-RONALD | ARQUIVO (CORTES, RELATO e prazo) | FABRICA | sem medida | vermelho sem motivo escrito 12 e 19/12 (x_2_registro.md:156) | MADRUGADA | Registro unico com encaminhamento obrigatorio e alarme de prazo.
+bin/tests/test_cpuset_de_teste.sh:2,61 | Suite pode disputar nucleos do cliente. Container observado em 25/09 | DOCKER (cpuset dos containers de teste vivos) | FABRICA | 2 s (22/12) | vermelho sem motivo escrito 18/12 (x_2_registro.md:164) | MAQUINA | Separacao fisica da capacidade de teste e da producao.
+bin/tests/test_crons_na_documentacao.sh:3,18 | Horarios duplicados nos scripts. Obra CRON-NAO-CABE-SOMBRA-87-MIN | ARQUIVO | FABRICA | sem medida | sem registro (x_2_registro.md:170) | FABRICA | Horario declarado exclusivamente no render canonico.
+bin/tests/test_crons_sh_nao_passa_o_crontab_do_host.sh:2 | Check e install divergem ou modo seco escreve. CRON-NAO-CABE-SOMBRA-87-MIN | ARQUIVO (Docker e crontab simulados) | SUBIDA | sem medida | sem registro (x_2_registro.md:175) | FABRICA | Render unico consumido pelas duas portas.
+bin/tests/test_deck_tamanho.sh:2,15 | Grafico mistura criterios de tamanho. G1 em 29/08 e G2 em 01/10 | ARQUIVO (deck externo e git) | FABRICA | 6/8 s (22/12) | sem registro (x_2_registro.md:180) | MADRUGADA | Gerar a serie automaticamente pela receita versionada.
+bin/tests/test_deploy_portoes_antes_do_migrate.sh:2 | Migration aplicada antes de portao recusar. Quatorze erros 500 em 08/11 | ARQUIVO (deploy e comandos simulados) | SUBIDA | 4/2 s (22/12) | sem registro (x_2_registro.md:185) | FABRICA | Preflight indivisivel antes da primeira alteracao irreversivel.
+bin/tests/test_deploy_recusa_conflito.sh:2 | Conflito Git chegou ao bind-mount e derrubou workers em 03/10 | ARQUIVO (arvore, indice e scripts) | SUBIDA | 2 s (22/12) | sem registro (x_2_registro.md:190) | PISTA | Pacote fechado produzido exclusivamente de arvore limpa e validada.
+bin/tests/test_deploy_reload_gracioso.sh:2 | Restart de deploy matou cron em andamento e sete elos em 02/11 | ARQUIVO (Docker simulado) | SUBIDA | 34/34 s (22/12) | sem registro (x_2_registro.md:195) | FABRICA | Separar workers de execucao dos processos recarregados no deploy.
+bin/tests/test_dinheiro_nao_le_jornada_lixo.sh:2 | Dinheiro le jornada contraditoria aos marcos. 127 templates em 26/09 | ARQUIVO (leitores de dinheiro) | PRODUTO | sem medida | sem registro (x_2_registro.md:200) | PISTA | Retirar o campo obsoleto apos migrar todos os leitores ao juiz.
+bin/tests/test_disco_estado.sh:2,31 | Retencao perde arquivo protegido ou painel mente sobre disco. VIGIA-DISCO-V2 | ARQUIVO (git, disco e medicoes sinteticos) | FABRICA | 91/94 s (22/12) | sem registro (x_2_registro.md:205) | PISTA | nenhuma
+bin/tests/test_disjuntor.sh:2,1991 | Disjuntores disparam ou liberam fora das condicoes. DISJUNTOR-E-CLEAR-RAPIDO | ARQUIVO (raiz e processos simulados) | FABRICA | 115/114 s (22/12) | FORMA 17/12 (fora da lista); vermelho sem motivo escrito 12–13/12; sem prazo (x_2_registro.md:210) | PISTA | Orquestrador unico com transicoes explicitamente definidas.
+bin/tests/test_disjuntor_agentes_em_fluxo.sh:2 | Leitura do transcript excede memoria ou perde estado do agente. HOOK-STOP-9G | ARQUIVO (transcripts sinteticos) | FABRICA | sem medida | sem registro (x_2_registro.md:218) | FABRICA | Estado dos agentes mantido incrementalmente em fonte propria.
+bin/tests/test_disjuntor_b3cx.sh:2 | B3 e triagem Codex perdem guardas. ORFAOS dos censos | ARQUIVO (segunda parte do disjuntor) | FABRICA | 50/52 s (22/12) | sem registro (x_2_registro.md:223) | PISTA | Orquestrador unico com transicoes de reprovacao e admissibilidade.
+bin/tests/test_ensaio_de_dinheiro_sincroniza_lavra.sh:2 | Ensaio financeiro inicia sem lavra da producao. Ordem de 27/09 | ARQUIVO (script da sombra) | FABRICA | sem medida | sem registro (x_2_registro.md:228) | FABRICA | Lavra de origem obrigatoria e imutavel por ensaio.
+bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:2,42 | Banco de ensaio consumia CPU do cliente. Medido em 15/10 | BANCO (pg_database da producao) | FABRICA | 2 s (22/12) | vermelho sem motivo escrito 18/12 (x_2_registro.md:233) | MAQUINA | Isolamento fisico dos bancos e das credenciais de ensaio.
+bin/tests/test_esmeril_batida_censo.sh:2 | Escrita fora da porta ou leitura de batida retratada. B5-F1 | ARQUIVO (AST e censo) | PRODUTO | 10/10 s (22/12) | vermelho sem motivo escrito 29/12 (x_2_registro.md:241) | PISTA | Repositorio unico de batidas com leitura e escrita obrigatoriamente mediadas.
+bin/tests/test_esmeril_celula_censo.sh:2 | Sitio da familia celula fica sem chamador nem dono. O228 | ARQUIVO (AST e censo) | PRODUTO | 38/39 s (22/12) | FORMA 17/12 (fora da lista) (x_2_registro.md:249) | PISTA | Consumidores e portas declarados como dependencias estruturais.
+bin/tests/test_esmeril_chamado_censo.sh:2 | Chamado ou disputa escritos fora das portas. Censo confundiu leitura com escrita em 30/09 | ARQUIVO (AST e censo) | PRODUTO | 49/48 s (22/12) | FORMA 17/12 (fora da lista) (x_2_registro.md:255) | PISTA | Transicoes de chamado e disputa acessiveis exclusivamente por suas portas.
+bin/tests/test_esmeril_familias.sh:2 | Contador de familias diverge das fontes declaradas. O137 | ARQUIVO (contratos e censos) | FABRICA | sem medida | sem registro (x_2_registro.md:261) | PISTA | Declaracao unica das familias e do seu estado estrutural.
+bin/tests/test_esmeril_turno_censo.sh:2 | Leitores orfaos ou juizes de turno sem uso. O228 | ARQUIVO (AST e censo) | PRODUTO | 37/39 s (22/12) | FORMA 17/12 (fora da lista) (x_2_registro.md:266) | PISTA | Concentrar calculo de turno e marcos em portas com consumidores declarados.
+bin/tests/test_esmeril_vinculo_censo.sh:2 | Vinte e quatro leitores escolhiam vinculo pela ordem das vigencias. ESMERIL-MECANICO | ARQUIVO (AST e censo) | PRODUTO | sem medida | sem registro (x_2_registro.md:272) | PISTA | Resolver vinculo exclusivamente pelo juiz do dia.
+bin/tests/test_fabricante_backlog.sh:2,17 | Fabricante seco com cortes e obras livres. FABRICANTE-LE-O-BACKLOG, 23/09 | ARQUIVO (BACKLOG e CORTES) | FABRICA | sem medida | sem registro (x_2_registro.md:277) | FABRICA | Fila unica de trabalhos elegiveis com classificacao explicita.
+bin/tests/test_fabricante_le_a_ordem.sh:2 | Escalonador sorteia item que espera Ronald. ESTEIRA-SECA, 25/09 | ARQUIVO (BACKLOG e leitor) | FABRICA | 2 s (22/12) | sem registro (x_2_registro.md:282) | FABRICA | Elegibilidade calculada por uma maquina de estados unica.
+bin/tests/test_fabricante_seco.sh:2,240 | Cem pacotes residuais ocupavam alvos livres. BO de 23/09 | MAQUINA (crontab instalado; tambem fila e render) | FABRICA | 2 s (22/12) | sem registro (x_2_registro.md:287) | MADRUGADA | Fila persistente com liberacao de alvos ao confirmar o commit.
+bin/tests/test_fio_estado.sh:2,117 | Painel interpreta errado limiar, idade ou ausencia de carimbo. O261 | ARQUIVO (carimbos sinteticos e comando) | PRODUTO | 2/2 s (22/12) | sem registro (x_2_registro.md:292) | PISTA | Carimbo tipado com veredito emitido pelo proprio vigia.
+bin/tests/test_fonte_unica_antes_do_uso.sh:2 | Regua usava funcao antes do source e ficou 36 horas muda. 27/09 | ARQUIVO (scripts) | FABRICA | 4/4 s (22/12) | sem registro (x_2_registro.md:297) | FABRICA | Entrada unica que carregue dependencias antes de executar.
+bin/tests/test_furo_encadeado_ao_cartorio.sh:2,15 | Furo perde encadeamento ou ganha minuto proprio; origem nao escrita | ARQUIVO (grade e runner simulados) | PRODUTO | 4/4 s (22/12) | sem registro (x_2_registro.md:302) | PISTA | Agendador que expresse a dependencia diretamente no grafo de tarefas.
+bin/tests/test_git_b3_direto.sh:2 | Git do B3 custa processos desnecessarios ou altera retorno. A/B de 13/12 | ARQUIVO (git e codigo) | FABRICA | 20/21 s (22/12) | sem registro (x_2_registro.md:307) | FABRICA | nenhuma
+bin/tests/test_grep_q_sem_sigpipe.sh:2 | SIGPIPE inverte veredito de pipeline. Selo de import tardio em 08/11 | ARQUIVO (scripts bin/) | FABRICA | sem medida | sem registro (x_2_registro.md:312) | FABRICA | Busca por conteudo em API unica que preserve o resultado correto.
+bin/tests/test_handoff_sessao.sh:2,177 | Handoff truncava texto, contava esperadores ou dependia de Django. HIGIENE-DE-CONTEXTO | ARQUIVO (scripts e raizes sinteticas) | FABRICA | 6/4 s (22/12) | sem registro (x_2_registro.md:317) | PISTA | Handoff gerado diretamente do estado estruturado da sessao.
+bin/tests/test_hook_esperando_com_prova.sh:2,110 | Stop libera espera sem produtor ou prende espera comprovada. ESPERA-SEM-TURNO | ARQUIVO (raiz e processos de ensaio) | FABRICA | 14/14 s (22/12) | sem registro (x_2_registro.md:322) | FABRICA | Espera registrada pelo proprio gerenciador do trabalho assincromo.
+bin/tests/test_hook_estado_e_a_coluna.sh:2 | Descricao contendo fechado encerrava item aberto. BUG-SOBRA-TIPO-TROCADO, 14/10 | ARQUIVO (BACKLOG e hook) | FABRICA | sem medida | sem registro (x_2_registro.md:327) | FABRICA | Estado tipado em registro independente da descricao.
+bin/tests/test_hook_le_o_marcador.sh:2 | Hook recalculava ordem diferente da autoridade. O158 e PLACAR-ESTRUTURAL | ARQUIVO (marcador e hook) | FABRICA | 2 s (22/12) | sem registro (x_2_registro.md:332) | FABRICA | Consumidores obrigados a consultar o juiz unico da ordem.
+bin/tests/test_hook_mensagem_em_toda_copia.sh:2,30 | Commit-msg ausente ou desviado em worktree. HOOKMSG, 14/11 | ARQUIVO (git e hooks instalados) | FABRICA | 6/6 s (22/12) | vermelho sem motivo escrito 17–18/12 (x_2_registro.md:337) | MADRUGADA | Imagem de fabrica com hook unico e configuracao comum obrigatoria.
+bin/tests/test_hook_nao_cobra_congelado.sh:2 | Hook cobrava obra congelada pela L-096 em 28/09 | ARQUIVO (hook e fila sintetica) | FABRICA | 2 s (22/12) | sem registro (x_2_registro.md:344) | FABRICA | Fila com elegibilidade definida pelo mesmo juiz do estado.
+bin/tests/test_hook_nao_e_copia.sh:2,27 | Hook copiado usava senha antiga; tres pushes perdidos em 25/09 | ARQUIVO (git e hook instalado) | FABRICA | sem medida | sem registro (x_2_registro.md:349) | MADRUGADA | Instalar delegador unico por configuracao central da fabrica.
+bin/tests/test_hook_nao_escreve_parei.sh:2 | Hook escreveu PAREI obsoleto e tomou voz do dono em 28/09 | ARQUIVO (codigo do hook) | FABRICA | sem medida | sem registro (x_2_registro.md:354) | FABRICA | Permissoes distintas para vigia e escritor do registro de decisoes.
+bin/tests/test_hook_nao_para_por_processo.sh:2,27 | Esperar processo encerrava turno com fila andavel. Ordem de 02/10 | ARQUIVO (processos simulados) | FABRICA | sem medida | sem registro (x_2_registro.md:359) | FABRICA | Orquestrador decide proximos trabalhos independentemente de tarefas assincronas.
+bin/tests/test_hook_parei_casa_id_inteiro.sh:2 | O1 casava O142 por substring. O30, 04/10 | ARQUIVO (hook e casos sinteticos) | FABRICA | sem medida | sem registro (x_2_registro.md:364) | FABRICA | Identificador de obra armazenado em campo proprio e comparado por igualdade.
+bin/tests/test_hook_parei_com_andavel.sh:2 | Stop liberou turno apesar de duas obras livres em 23–24/10 | ARQUIVO (fila sintetica) | FABRICA | sem medida | sem registro (x_2_registro.md:369) | FABRICA | Encerramento condicionado ao estado agregado da fila pelo juiz unico.
+bin/tests/test_hook_parei_so_lei.sh:2 | Pergunta de lei parava todo turno. PAREI-SO-LEI, 29–30/09 | ARQUIVO (hook e fila sintetica) | FABRICA | sem medida | sem registro (x_2_registro.md:374) | FABRICA | Bloqueios tipados por motivo e dependencia de obra.
+bin/tests/test_hook_parei_trava_o_item_em_curso.sh:2 | PAREI de outro assunto parava O261 em 23/10 | ARQUIVO (hook e casos sinteticos) | FABRICA | sem medida | sem registro (x_2_registro.md:379) | FABRICA | Trava vinculada estruturalmente ao identificador do trabalho bloqueado.
+bin/tests/test_hook_stop_borda.sh:2 | Aviso se repete sem mudanca de estado. CUSTO-DE-COORDENACAO-F1 | ARQUIVO (raiz e trilha sinteticas) | FABRICA | 81/79 s (22/12) | PRAZO 20/12 (x_2_registro.md:384) | FABRICA | Emissao de avisos pelo evento de transicao do estado.
+bin/tests/test_hook_stop_saida_valida.sh:2 | JSON invalido do Stop despejava schema no tmux em 28/09 | ARQUIVO (hook e arvore sintetica) | FABRICA | 2 s (22/12) | sem registro (x_2_registro.md:390) | FABRICA | Serializador unico das saidas permitidas pelo schema.
+bin/tests/test_hook_stop_vivo.sh:2,66 | Hook instalado durante sessao nunca executou. Achado em 28/09 | MAQUINA (settings instalados, decisao atual e trilha do hook) | FABRICA | 2 s (22/12) | sem registro (x_2_registro.md:395) | MADRUGADA | Inicializacao de sessao com confirmacao efetiva dos hooks carregados.
+bin/tests/test_hora_da_secao_nao_e_futura.sh:2 | Horas do RELATO publicadas adiantadas em 24/10 | ARQUIVO (git blame, RELATO e relogio) | FABRICA | 10/13 s (22/
+
+[truncado em 20000 de 22766 caracteres]
 
 ## 30/12 11:01 · sessao 4d3dfb48a212 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -828,270 +978,4 @@ Donos propostos abaixo. Atribuição efetiva [nao verificado].
 
 **Fecho favorável da peça.** Execução independente dos testes, certificação do hash Git, comparação integral do teto e efeitos em produção [nao verificado]. [nao verificado]
 
-## 30/12 09:53 · sessao 0c08f2900c22 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
-
-RESUMO: achado | escolha: b | proximo: reunir os tres elos e resolver os ciclos de importacao | onde: bin/import_tardio_contra_o_ar.py:64
-
-## 1. O que o selo de importação mede
-
-O selo compara os `from módulo_local import símbolo` escritos dentro de funções com os símbolos existentes no commit registrado em `logs/deploy.stamp`. Usa AST e `git show`. Também cobra que o caso histórico de `previstas_do_periodo` continue sendo detectado. [bin/import_tardio_contra_o_ar.py:45](bin/import_tardio_contra_o_ar.py:45), [bin/import_tardio_contra_o_ar.py:64](bin/import_tardio_contra_o_ar.py:64), [bin/import_tardio_contra_o_ar.py:141](bin/import_tardio_contra_o_ar.py:141), [bin/tests/test_import_tardio_contra_o_ar.sh:32](bin/tests/test_import_tardio_contra_o_ar.sh:32).
-
-- **Importação no topo:** fica fora da medição.
-- **Chamada por atributo de módulo:** também fica fora da medição.
-- **Importação tardia de símbolo novo:** fica vermelha enquanto o símbolo estiver ausente do commit no ar. [nao verificado]
-
-Fonte comum aos três casos: `bin/import_tardio_contra_o_ar.py:64-81`.
-
-O import de topo elimina essa classe de falha para módulos já carregados pelo worker velho. O worker novo importa a árvore nova durante o reload. `bin/import_tardio_contra_o_ar.py:15-18`, `bin/deploy.sh:302-307`.
-
-Quanto ao template, há uma proteção concreta nesta obra. Os novos formulários dependem de variáveis de contexto introduzidas pelas novas views, como `url_cobrar_massa`, `url_validacao`, `url_conversa`, `validacao_integral` e `aberto.mais`. O contexto antigo não oferece esses formulários. `app/templates/chamados/resolver.html:75-94`, `app/templates/chamados/partials/_resolver_pessoa.html:129`, `:155`, `:192`.
-
-A ausência de qualquer outro 500 durante a janela de publicação permanece **[nao verificado]**.
-
-## 2. Censo dos chamadores
-
-Há uma diferença na contagem da pergunta. Os anexos apresentam 11 nomes sem dono no primeiro elo e 13 no segundo, com oito em comum. São **16 nomes distintos** na união dos dois censos. Incluí todos abaixo, usando a classificação implementada em `bin/esmeril_chamado_censo.py:212-254`.
-
-Nos caminhos da tabela, a raiz é `app/chamados/`.
-
-| Nome | Chamadores em 9a3b2aab0 | Forma |
-|---|---|---|
-| `_confirmacao_mais` | `services/fio.py:909,934,964,974` | Direta, mesmo módulo |
-| | `services/validacao.py:1156,1186` | Tardia |
-| | `services/resolver_caso.py:344` | Atributo |
-| `disputa_da_reabertura_no_chamado` | `services/acoes_disputa.py:335,336,351` | Tardia |
-| | `services/resolver_caso.py:374` | Atributo |
-| `disputa_do_inline` | `views_cobrar.py:258,259,315` | Tardia |
-| | `services/validacao.py:1251` | Direta |
-| | `views_resolver.py:550` | Atributo |
-| `disputa_tem_pergunta_muda` | `services/fio.py:1242` | Direta |
-| | `services/resolver_caso.py:382` | Atributo |
-| `identidade_confirmada` | `services/fio.py:933-934` | Tardia |
-| | `services/validacao.py:1260` | Direta |
-| | `views_resolver.py:351,554` | Atributo |
-| `orfaos_com_marcos_a_perguntar` | `services/fio.py:893,902` | Tardia |
-| `origem_resolver` | `views.py:1460,1466,1468,1556` | Direta |
-| | `views_disputa_admin.py:12,52` | Topo |
-| `pendentes_do_questionario` | `services/disputa_emissao.py:2052-2053`, `views.py:1553,1603` | Tardia |
-| | `services/resolver_caso.py:325` | Atributo |
-| `pendentes_inline` | `views_cobrar.py:258,265,316` | Tardia |
-| | `services/validacao.py:1255` | Direta |
-| | `views_resolver.py:551` | Atributo |
-| `perguntas_para_conferir_data` | `services/validacao.py:1156,1185` | Tardia |
-| | `services/resolver_caso.py:339` | Atributo |
-| `pode_reenviar_questionario` | `views.py:1575,1606` | Direta |
-| | `services/resolver_caso.py:316,323` | Tardia |
-| `orfaos_para_perguntar` | `services/fio.py:1063,1067`, `services/resolver_caso.py:364` | Direta e atributo |
-| `previa_da_regularizacao` | `services/fio.py:1230`, `services/resolver_caso.py:385` | Direta e atributo |
-| `previa_dos_orfaos` | `services/fio.py:1068`, `services/resolver_caso.py:366` | Direta e atributo |
-| `previa_perguntas` | `services/acoes_disputa.py:279,290`, `views.py:1553,1609` | Tardia |
-| | `services/resolver_caso.py:330,355` | Atributo |
-| `propostas_aceitas_no_fio` | `services/fio.py:1114`, `services/resolver_caso.py:391` | Direta e atributo |
-
-Há outros três nomes novos relevantes para reunir os elos. Eles já tinham chamador nos degraus e por isso não apareceram entre os sem dono.
-
-| Nome | Chamadores |
-|---|---|
-| `disputa_do_colaborador` | `services/fio.py:229`, `services/resolver_caso.py:321`, imports tardios em `services/acoes_disputa.py:125` e `views.py:1582` |
-| `aberta_do_container` | `services/fio.py:226,662`, chamadas diretas |
-| `perguntas_mudas_vivas` | `services/fio.py:920`, `services/resolver_caso.py:349`, import tardio em `services/acoes_disputa.py:279` |
-
-### Ciclos que precisam ser resolvidos
-
-Subir mecanicamente todos os imports nominais ao topo cria quatro problemas.
-
-- `fio → acoes_disputa → fio`. `app/chamados/services/fio.py:258`, `app/chamados/services/acoes_disputa.py:125`.
-- `fio → validacao → lista_resolver_lavrada → resolver_caso → fio`. `app/chamados/services/fio.py:933`, `app/chamados/services/validacao.py:52`, `app/chamados/services/lista_resolver_lavrada.py:23`, `app/chamados/services/resolver_caso.py:25`.
-- `models → disputa_emissao → fio`. Essa antecipação pode carregar dependências antes de terminar a definição dos modelos. `app/chamados/models.py:5623`, `:5647`, `:5717`, `app/chamados/services/disputa_emissao.py:2052`.
-- `views → lista_resolver_lavrada → resolver_caso → views`. `app/chamados/views.py:33`, `app/chamados/services/lista_resolver_lavrada.py:23`, `app/chamados/services/resolver_caso.py:316`.
-
-## 3. O que o censo aceita
-
-**Mecanicamente, aceita um dono temporário.** A declaração é identificada pelo par `(arquivo, nome qualificado)`. `bin/esmeril_chamado_censo.py:159-176`.
-
-| Situação posterior | Resultado |
-|---|---|
-| Ganhou chamador | Vermelho, `ganhou chamador de producao` |
-| Foi apagado | Vermelho, `sumiu dos candidatos` |
-| Mudou de arquivo ou escopo | Vermelho pela chave antiga |
-| Mudou somente de linha | Continua válido |
-| Duplicou a definição | Vermelho, `tem mais de uma definicao` |
-
-Fonte: `bin/esmeril_chamado_censo.py:198-235`. O selo comprova remoção, novo chamador e duplicação em `bin/tests/test_esmeril_chamado_censo.sh:219-231`.
-
-Importante: o contador considera também menções AST, atributos, aliases e determinados literais. Sua pergunta é mais ampla que contar chamadas efetivamente executadas. `bin/esmeril_comum.py:49-70`.
-
-## 4. A saída (a) é permitida?
-
-**Não no mesmo pouso do produto.** [nao verificado]
-
-A L-111 determina:
-
-> Ela se APAGA no ato (lapide no sitio), os testes que a sustentavam vao com ela, e o pendente da familia sai no MESMO commit, pela funcao real. [nao verificado]
-
-`app/docs/LEIS.md:139`.
-
-O selo admite a declaração quando existe necessidade medida:
-
-> se PRECISA ficar, ganha dono em _SEM_CHAMADOR_DECLARADO com o motivo MEDIDO.
-
-`bin/tests/test_esmeril_chamado_censo.sh:48-49`.
-
-Contudo, a RAIAS item 5 determina expressamente:
-
-> INSTRUMENTO (`bin/`, selo de host, portao do push) nao pousa com PRODUTO: pouso proprio, depois. [nao verificado]
-
-`.claude/skills/raias-e-pouso/SKILL.md:46-49`.
-
-Além disso, os merges que tocam `bin/` exigem recibo `APROVA-DIFF` correspondente ao diff que pousa. `.claude/skills/codex-e-agentes/SKILL.md:28-33`.
-
-## 5. Escolha (b) — um único elo de produto
-
-Reunir os três elos e deslocar quatro funções para resolver as dependências de importação. O objetivo é certificar uma árvore única, conforme `.claude/skills/raias-e-pouso/SKILL.md:41-45`.
-
-### Trocas literais propostas
-
-Todos os caminhos abaixo são relativos a `app/chamados/`. A contagem considera linhas não vazias alteradas sobre 9a3b2aab0.
-
-**`utils.py` — +7 linhas**
-
-Mover para junto de `pode_agir_chamado` as duas guardas de autorização. `utils.py:76`, `views.py:65-67`, `services/acoes_disputa.py:272-273`.
-
-```python
-def pode_admin_disputa(user):
-    return user.is_staff or user.groups.filter(name='admin_ti').exists()
-
-
-def pode_reenviar_questionario(user, chamado, *, resolver=False):
-    from colaboradores.mixins import tem_acao
-    from colaboradores.services.desligamento import esta_desligado
-    return (tem_acao(user, 'gerir_chamados') or pode_agir_chamado(user, chamado)) and (
-        not resolver or not esta_desligado(chamado.colaborador))
-```
-
-**`services/disputa_emissao.py` — +5/-1**
-
-Mover integralmente `pendentes_do_questionario` de `services/fio.py:923-928` para antes de `recobrar_questionario`. Remover o import tardio em `services/disputa_emissao.py:2052`.
-
-**`services/fio.py` — +8/-8**
-
-Substituir o import de `pode_admin_disputa` e acrescentar os imports de emissão ao topo. `services/fio.py:258,893`.
-
-```python
-from chamados.utils import pode_admin_disputa
-from chamados.services.disputa_emissao import (
-    dia_na_lista_do_admin, orfaos_com_marcos_a_perguntar,
-    pendentes_do_questionario as pendentes_do_questionario,
-)
-```
-
-Remover o import tardio de emissão e a definição transferida de `pendentes_do_questionario`. Mover `identidade_confirmada` de `services/validacao.py:1220-1225` para antes de `previa_perguntas`, aproveitando os nomes já disponíveis no fio. `services/fio.py:98,257,931-934`.
-
-```python
-def identidade_confirmada(tela):
-    return [tela.disputa_id, chamado_que_lista(tela.pergunta), tela.disputa.colaborador_id,
-            str(tela.respondida_em), resposta_vista(tela), str(tela.data_evento)]
-```
-
-Remover o import tardio de `identidade_confirmada` na linha 933.
-
-**`services/validacao.py` — +3/-6**
-
-Acrescentar ao topo:
-
-```python
-from chamados.services.fio import (
-    _confirmacao_mais, data_do_fato_de, identidade_confirmada, perguntas_para_conferir_data,
-)
-```
-
-Remover o import tardio da linha 1156 e a definição transferida das linhas 1220-1225. O nome `validacao.identidade_confirmada` continua disponível aos chamadores.
-
-**`services/acoes_disputa.py` — +6/-5**
-
-Acrescentar ao topo:
-
-```python
-from chamados.services.fio import (
-    disputa_da_reabertura_no_chamado, disputa_do_colaborador, perguntas_mudas_vivas, previa_perguntas,
-)
-from chamados.utils import pode_admin_disputa
-```
-
-Nas linhas 125 e 279, deixar somente o import preexistente de `_disputa_do_chamado`. Remover o import da linha 335 e a definição transferida das linhas 272-273.
-
-**`views.py` — +7/-10**
-
-Consolidar os imports de topo:
-
-```python
-from colaboradores.mixins import pode_abrir_resolver
-from chamados.services.fio import (
-    disputa_do_colaborador, pendentes_do_questionario, prepara_formulario_da_pergunta, previa_perguntas,
-)
-from chamados.utils import pode_admin_disputa, pode_reenviar_questionario
-```
-
-Remover os imports substituídos das linhas 13, 30-31, 35-36 e a definição transferida das linhas 65-67. Deixar somente `contexto_parcial_fio` no import da linha 1553 e `_disputa_do_chamado` no da linha 1582.
-
-**`views_cobrar.py` — +1/-1**
-
-Subir literalmente o import da linha 258 ao topo do módulo.
-
-```python
-from chamados.services.validacao import disputa_do_inline, pendentes_inline
-```
-
-**`services/resolver_caso.py` — +1/-3**
-
-Substituir os imports das linhas 26, 31 e 316 por um único import de topo.
-
-```python
-from chamados.utils import pode_admin_disputa, pode_reenviar_questionario, recusa_de_area
-```
-
-**Ajuste obrigatório no teste sem banco — estimativa +10/-7** [nao verificado]
-
-O teste extrai funções isoladamente por AST. É preciso atualizar os caminhos das funções transferidas e fornecer aos ambientes de `reabrir_disputa_supervisao` e `corrigiveis_sob_a_trava` as dependências que passaram ao topo. Preservar os dublês e as verificações existentes. `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:348-381`, `app/chamados/tests/e4_apoio.py:14-19`.
-
-### Custo por elo
-
-| Elo | Troca proposta |
-|---|---|
-| `ad51d96be` | Integrado ao elo único |
-| `16f4fff0a` | Integrado ao elo único |
-| `9a3b2aab0` recomposto | +38/-34 linhas de produto e aproximadamente +10/-7 de teste |
-| Instrumentos | Zero linhas |
-
-Contagem proposta pelas trocas acima. O diff resultante e a execução permanecem **[nao verificado]**.
-
-O custo esperado é **uma suíte inteira, uma leitura final e um pouso de produto**, com os dois selos originais. A árvore recomposta precisa receber o verde efetivo antes do pouso. `.claude/skills/raias-e-pouso/SKILL.md:41-49`.
-
-## 6. Elos posteriores
-
-**[nao verificado]**. A cópia disponível não contém o histórico Git nem foram fornecidos diffs posteriores a `9a3b2aab0`. O zero informado para esse elo não certifica seus sucessores.
-
-## 30/12 09:51 · sessao e8bd49944c33 · UNIFORMES · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED e mutantes | onde: app/colaboradores/services/uniformes.py:155
-
-Cura entregue na cópia. O prazo dos pedidos encerrados termina na data local do último passo gravado.
-
-**Numstat** — entradas e saídas, respectivamente. Teto cumprido.
-
-```text
-4   3   app/colaboradores/services/uniformes.py
-15  15  app/colaboradores/tests/test_uniformes.py
-```
-
-**Mutantes para certificação**
-
-Todos atingem `test_prazo_posto_congelado` (app/colaboradores/tests/test_uniformes.py:117).
-
-- **R1** — `uniformes.py:155`. Trocar a atribuição de `fim` por `fim = hoje`. A entrega no prazo deve falhar na asserção da linha 136.
-- **R2** — `uniformes.py:155`. Trocar `('entregue', 'recusado')` por `('entregue',)`. A recusa no prazo deve falhar na linha 136.
-- **R3** — `uniformes.py:157`. Trocar `p.atrasado = p.dias_uteis > p.peca.prazo_dias_uteis` por `p.atrasado = p.estado in ABERTOS and p.dias_uteis > p.peca.prazo_dias_uteis`. A entrega atrasada deve falhar na linha 136.
-
-Sintaxe Python e `git diff --check` passaram. Execução da suíte e dos mutantes [nao verificado], conforme o rito solicitado. [nao verificado]
-
-_8775 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8777 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
