@@ -1,7 +1,48 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 01:25** · publicado em **30/12/2026 01:25** (UTC-3)
+> Ultima resposta processada: **30/12/2026 01:44** · publicado em **30/12/2026 01:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 01:44 · sessao 348c2cd93632 · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: verde | bloqueia 0 | lista 9 | proximo: suíte inteira | onde: app/colaboradores/services/contas_setores.py:211
+
+**Peça B**
+
+- **(4) CUMPRE.** Sem pessoa conta somente classificadas vagas. Integrais, superusuários ativos. Provisórias, troca obrigatória sem bloqueio. Paradas, ativas sem acesso há 60 dias ou nunca acessadas. Bloqueadas, inativas. As duas últimas excluem Campo e preparação. `app/core/views_contas_setores.py:268`
+- **(4) CUMPRE.** Pílulas filtram faixa e quadros, busca e praça são cumulativas, `setor=CAMPO` direciona o foco e a guarda exige superusuário ativo. `app/core/views_contas_setores.py:103`, `:421`, `:439`; `app/static/js/contas-setores.js:180`.
+- **(5) CUMPRE.** Faixa, conversão obrigatória em lote, exclusão da própria conta com motivo no clique, protegidas apagadas ao final e bloqueadas sem código somente na pílula correspondente. `app/core/views_contas_setores.py:159`, `:439`; `app/colaboradores/services/contas_setores.py:358`; `app/core/credenciais.py:288`.
+- **(5) DIFERE — LISTA 1.** Arrastar e escolher pelo quadro confirmam o código previsto. Entretanto, o formulário de classificação na gaveta permite gravar sem essa confirmação. O mesmo vale para a antiga porta de criação. `app/static/js/contas-setores.js:163`; `app/templates/core/config/_contas_setores_conta.html:64`; `app/core/views_contas_setores.py:655`.
+- **(6) CUMPRE.** Cinco quadros, totais, Criar, código, pessoa, alias, etiquetas, gaveta, busca limitada a oito resultados e De fora. Campo exige pessoa cadastrada e exclui alias e De fora. `app/templates/core/config/_contas_setores_contas.html:25`; `app/core/views_contas_setores.py:611`; `app/colaboradores/services/estrutura.py:550`.
+- **(7) DIFERE — LISTA 2.** Gaveta organizada e atos inadmissíveis omitidos. Cobrir e Encerrar são acrescentados separadamente em `_contexto_gaveta`, fora de `atos_da_conta`. `app/core/views_contas_setores.py:508`, `:520`; `app/templates/core/config/_contas_setores_conta.html:52`.
+- **(8) CUMPRE.** Classificar, criar e retirar a última praça aceitam lista vazia. A gravação afeta somente `ContaPraca`. `app/colaboradores/services/contas_setores.py:148`, `:161`, `:339`, `:399`, `:455`.
+- **(9) CUMPRE** quanto aos inversos, revisão, cobertura encerrada, pessoa inativa a restaurar e exclusão de código, criação, senha e bloqueio. `app/colaboradores/services/contas_setores.py:513`, `:521`, `:528`; `app/colaboradores/services/estrutura.py:521`.
+- **(9) DIFERE — LISTA 3.** Desfazer compara a revisão, mas alterações externas ao escritor podem conservar essa revisão. Um bloqueio pelo desligamento, por exemplo, não invalida necessariamente o Desfazer anterior de alias. `app/colaboradores/services/contas_setores.py:521`; `app/core/credenciais.py:423`.
+- **(10) CUMPRE.** Setores conserva arrastar, Desfazer, Restaurar e Só vê. As três limpezas, frases dos novos atos e busca por alias estão presentes. `app/templates/core/config/_contas_setores_setores.html:3`, `:36`, `:41`; `app/core/views_contas_setores.py:318`, `:394`; `app/core/atos_de_gestao.py:403`.
+- **(11) DIFERE — LISTA 4.** Usa as peças da casa, porém introduz regras locais de apresentação, inclusive sobrescrita de aparência dos botões. A etiqueta superior foi corrigida. `app/templates/core/config/contas_setores.html:15`, `:23`, `:45`. Validação visual nas três larguras consta da prova fornecida. `app/core/tests/test_smoke_contas_setores.py:302`; `x_6_prova.txt:5`.
+
+**Junção e segurança da gravação**
+
+- **(a) DIFERE — LISTA 5.** A consulta aceita `True` e `NULL`, rejeita `False` e exclui código, como na peça A. A entrada conserva uma expressão equivalente própria, sem chamar a definição compartilhada. `app/colaboradores/services/contas_setores.py:173`; `app/core/signals.py:108`.
+- **(b) CUMPRE.** O `atomic(savepoint=False)` interno propaga a falha ao bloco atômico de `_ato`, que desfaz o lote inteiro, incluindo trilha e revisão, mesmo dentro de uma transação do chamador. `app/colaboradores/services/contas_setores.py:211`, `:366`; `app/colaboradores/tests/test_contas_setores_escritor.py:325`.
+- **(c) CUMPRE.** Converter, vincular, alterar alias, praça e seus inversos não escrevem grupos, permissões, `is_staff`, `is_superuser` ou `is_active`. `app/colaboradores/services/contas_setores.py:339`, `:418`, `:445`, `:455`, `:473`, `:528`.
+- A vinculação de Campo conserva o comportamento autorizado de conceder `gestao_campo` ao login pessoal por meio da ligação viva. `app/colaboradores/mixins.py:348`; `app/colaboradores/services/estrutura.py:521`.
+- **(d) CUMPRE.** A trava de revisão serializa as gravações. Revisão velha é recusada, e o JavaScript impede cliques repetidos durante o ato. `app/colaboradores/services/contas_setores.py:46`, `:211`; `app/static/js/contas-setores.js:158`.
+- **(d) DIFERE — LISTA 6.** Converter envia somente identificadores. Uma renomeação externa permitida, conservando os mesmos identificadores, pode alterar o código previsto entre a confirmação e a gravação. `app/static/js/contas-setores.js:186`; `app/colaboradores/services/contas_setores.py:368`; `app/core/admin.py:208`.
+- **(e) DIFERE — LISTA 7.** Na janela merge–recarga, o template novo depende de `faixa` e `quadros_contas`, ausentes no contexto antigo. Também chama `configurarContas`, ausente no JavaScript antigo. As rotas já existentes tornam insuficiente a guarda atual. `app/templates/core/config/_contas_setores_contas.html:10`, `:25`; `app/templates/core/config/contas_setores.html:77`; `app/core/urls.py:52`.
+- **Ordem de subida proposta.** Primeiro `contas-setores.js` e `views_contas_setores.py` com compatibilidade com os templates anteriores, seguido da recarga. Depois os templates novos juntos. O ensaio fornecido simula ausência de rota, sem reproduzir integralmente a mistura de versões acima. `app/core/tests/test_contas_setores_sombra.py:268`.
+- **(f) CUMPRE.** Identidades, praças, titulares, coberturas, aliases e motivos são carregados em lote. O cálculo individual dos 33 direitos saiu da lista. Número fixo por tentativa de leitura, inclusive com a faixa. `app/core/views_contas_setores.py:123`, `:331`; `app/colaboradores/services/contas_setores.py:230`; `app/core/tests/test_contas_setores_sombra.py:184`.
+- **(g) DIFERE — LISTA 8.** A busca devolve HTML com identificador, nome, cargo e posto, sem campo CPF. Entretanto, a página imprime `username` de contas pessoais protegidas que integrem a gestão, podendo exibir CPF usado como login. `app/core/views_contas_setores.py:126`, `:611`; `app/templates/core/config/_contas_setores_contas.html:2`, `:15`; `app/colaboradores/views.py:1442`. Ocorrência em produção [nao verificado].
+
+**Teto, Proibido e prova**
+
+- **Teto B:** contagem manual aproximada dos anexos, 478 linhas de produto e 499 de teste, ante 500/500. Conferência exata [nao verificado]. [nao verificado]
+- **Proibido:** os diffs fornecidos preservam `tem_acao`, a restrição de um alias e os arquivos de ponto, folha, escala e holerite. `x_2_peca_b_produto.patch`; `app/colaboradores/models.py:770`.
+- **FALTA — LISTA 9.** Registro individual dos três pedidos de BACKLOG [nao verificado].
+- **Prova:** o anexo informa 30 defeitos detectados na rodada anterior e a detecção do restante na rodada final, com 44 e 177 testes verdes no código certo. `x_6_prova.txt:5`, `:39`. [nao verificado]
+- **Pouso:** zero regressões bloqueantes identificadas na peça B. A decisão da peça A permanece fechada. A comparação efetiva dos 33 direitos e das entradas em produção continua [nao verificado]. `x_5_decisao_da_peca_a.md:24`. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 01:25 · sessao 9ebe6b8531eb · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -1730,98 +1771,4 @@ def rodar():
 
 [truncado em 20000 de 32646 caracteres]
 
-## 30/12 00:18 · sessao 7ecddcccb1e8 · ESCOPO-POR-BASE · construtor · origem=Code
-
-**ESCOPO-POR-BASE — Peça B, passada 2 de 3.** Diff escrito na cópia, sem commit, dentro dos dois tetos. [nao verificado]
-
-### Numstat contra a base `8b06afe5fd1e17320988da8f02dcde7dbf221f6d`
-
-| Arquivo | Entram | Saem |
-|---|---:|---:|
-| `app/colaboradores/services/contas_setores.py` | 6 | 1 |
-| `app/core/views_contas_setores.py` | 98 | 52 |
-| `app/static/js/contas-setores.js` | 70 | 17 |
-| `app/templates/core/config/_contas_setores_contas.html` | 34 | 43 |
-| `app/templates/core/config/contas_setores.html` | 12 | 12 |
-| **Produto** | **220/220** | **125** |
-| `app/core/tests/test_contas_setores_sombra.py` | 58 | 70 |
-| `app/core/tests/test_contas_setores_tela.py` | 71 | 20 |
-| `app/core/tests/test_smoke_contas_setores.py` | 41 | 32 |
-| **Testes** | **170/170** | **122** | [nao verificado]
-
-### Cura construída
-
-- Fotografia compartilhada pelo alto, faixa e quadros, com aliases em lote. `app/core/views_contas_setores.py:331`, `app/colaboradores/services/contas_setores.py:173`.
-- Cinco pílulas, busca e praça, compatibilidade dos endereços antigos. `app/core/views_contas_setores.py:34`, `:411`.
-- Conversão coletiva, previsão e classificação com `esperado`, inclusive por arraste. `app/core/views_contas_setores.py:590`, `:642`, `app/static/js/contas-setores.js:150`.
-- Cinco quadros, criação pelo +, Vincular na linha e aviso com Desfazer conforme a trilha. `app/templates/core/config/_contas_setores_contas.html:5`, `:25`, `:29`, `app/core/views_contas_setores.py:674`.
-
-### REDs e mutantes para a sessão
-
-Todos os resultados de execução permanecem **[nao verificado]**.
-
-| RED | Teste e defeito a plantar | [nao verificado]
-|---|---|
-| R1 | `test_contas_setores_tela.py:58` — converter criando outro User, perdendo a identidade original. |
-| R2 | `test_contas_setores_sombra.py:360` — duplicar a conta ligada a duas praças. |
-| R3 | `test_contas_setores_tela.py:184` — incluir conta em preparação nas Bloqueadas. |
-| R4 | `test_contas_setores_sombra.py:184` — substituir a leitura em lote por consultas individuais de alias. |
-| R5 | `test_contas_setores_tela.py:244` — suprimir o motivo das contas impedidas. |
-| R6 | `test_contas_setores_tela.py:244` — deixar de repassar `esperado` ao escritor. |
-| R7 | `test_contas_setores_tela.py:275` — aumentar o limite da busca para 50. |
-| R8 | `test_contas_setores_tela.py:58`, `:275` — oferecer Desfazer sempre, inclusive depois do inverso ou do encerramento de cobertura. |
-| R9 | `test_contas_setores_sombra.py:160`, `:360` e `test_smoke_contas_setores.py:139`, `:278` — perder `app=1` nos endereços. |
-| R10 | `test_contas_setores_tela.py:128` — retirar a guarda de superusuário. |
-| R11 | `test_smoke_contas_setores.py:278` — ultrapassar a largura disponível em 375 px. O roteiro cobre as duas cascas nas três larguras e o clique duplo. |
-
-### Testes antigos ajustados [nao verificado]
-
-**`app/core/tests/test_contas_setores_tela.py`**
-
-- R1_R40 (`:58`) — conversão coletiva, identidade, alias e direitos.
-- R4_R5_R28_R29_R30_R31_R32_R37 (`:154`) — novos filtros e contadores.
-- R33_R34_R35_R36 (`:184`) — Paradas, Bloqueadas e preparação.
-- R38 (`:224`) — comparação na gaveta.
-- R41_R44 (`:244`) — motivos das recusas e previsão do código.
-
-**`app/core/tests/test_contas_setores_sombra.py`**
-
-- R2 (`:122`) — identidade na linha e último acesso na gaveta.
-- R5_R6 (`:160`) — destino Campo e compatibilidade dos filtros.
-- R6 (`:184`) — consultas reais com 3 e 30 contas adicionais completas.
-- U1 (`:307`) — código e comparação na gaveta.
-- U2 (`:330`) — fechamento dos módulos.
-- U3 (`:360`) — cinco pílulas, partição e unicidade das contas.
-- U4 (`:394`) — código definitivo e alias.
-- U5 (`:420`) — comparação Em parte na gaveta.
-- U6 (`:433`) — apresentação de integrais e indefinidas.
-- U7 (`:449`) — ganhos e perdas conferidos na gaveta.
-
-**`app/core/tests/test_smoke_contas_setores.py`**
-
-- R9_U9 (`:139`) — quadros, gaveta e três larguras.
-- R41_R45 desktop e aplicativo (`:278`) — reunidos no percurso das duas cascas em 1920, 1366 e 375 px.
-- `test_desktop` (`:444`) — novo seletor da abertura da gaveta.
-- `test_app_mobile` (`:447`) — novo seletor da abertura da gaveta.
-
-### O que ficou de fora
-
-- **RED específico do arraste da faixa no navegador.** O gesto compartilhado está construído, mas faltou esse percurso adicional dentro das 170 linhas de testes. `app/static/js/contas-setores.js:7`, `:178`.
-- Gaveta e limpezas do item 10 reservadas à passada 3. A gaveta atual ainda atualiza a lista por GET depois dos seus atos. `app/templates/core/config/contas_setores.html:100`.
-
-### Para a passada 3
-
-| Ponto de continuidade | Onde |
-|---|---|
-| Fotografia e contexto da listagem | `app/core/views_contas_setores.py:331`, `:411` |
-| Gaveta atual | `app/core/views_contas_setores.py:484` |
-| Porta única e resposta inline | `app/core/views_contas_setores.py:615`, `:674` |
-| Aviso com Desfazer | `app/templates/core/config/_contas_setores_contas.html:6` |
-| Quadro e linha Vincular | `app/templates/core/config/_contas_setores_contas.html:25`, `:29` |
-| Gesto compartilhado | `app/static/js/contas-setores.js:7` |
-
-A análise sintática Python passou nos cinco arquivos Python alterados e `git diff --check` passou. Sem suíte, navegador ou mutantes executados. Sintaxe JavaScript e renderização Django **[nao verificado]**, por indisponibilidade dos respectivos executáveis no ambiente de construção. [nao verificado]
-
-**Entregue ao Code para RED-CERTO e verificação.**
-
-_8628 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8629 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
