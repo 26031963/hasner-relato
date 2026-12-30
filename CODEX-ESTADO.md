@@ -1,7 +1,67 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 14:46** · publicado em **30/12/2026 14:47** (UTC-3)
+> Ultima resposta processada: **30/12/2026 14:51** · publicado em **30/12/2026 14:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 14:51 · sessao 0dcffe845354 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: registrar a conferencia e abrir o construtor | onde: CLAUDE.md:277 [nao verificado]
+
+- O novo teto e a volta adicional resolvem o impedimento do laço anterior. x_1_aval.txt:1 (anexo); CLAUDE.md:277-281.
+- Os quatro consertos respeitam o contrato do arquivo mensal. app/docs/CORTES.md:3991.
+- A devolução individual permanece reservada à peça posterior. app/docs/CORTES.md:4063.
+
+**Observações**
+
+1. Registrar a conferência verde pelo escritor existente. CLAUDE.md:239-242. [nao verificado]
+2. Manter o censo de leitores e escritores obrigatório. CLAUDE.md:177.
+3. Conferir importações tardias antes da volta e os censos de cada elo antes da suite. app/docs/CORTES.md:2443-2445,4061.
+4. Na leitura de produção, conferir se são as mesmas duas regularizações que continuam esperando. x_1_aval.txt:1 (anexo).
+5. Contrato das 01:02, migration 0066, peça pronta e estado atual do GPS ausentes da conferência local [nao verificado].
+
+## 30/12 14:48 · sessao 1c00be35de88 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO e mutantes | onde: app/escala/services/escala_descreve.py:57
+
+Diff pronto na cópia, incluindo o parcial novo.
+
+**H-1 a H-7**
+
+| H | Entrega | Referência |
+|---|---|---|
+| 1 | Quadro ADMIN extraído para parcial reutilizável. | `_resolver_pessoa.html:26`, `_resolver_quadro_escala.html:1` |
+| 2 | Rota GET protegida, com resposta vazia em falha de leitura. | `views_resolver.py:119`, `urls.py:34` |
+| 3 | Carga assíncrona acima dos casos HE, Batida e Escala. | `views_resolver.py:614`, `_resolver_pessoa.html:29` |
+| 4 | Aviso para quem não dispõe dos três botões. | `_resolver_quadro_escala.html:10` |
+| 5 | Contagem do deslocamento das duas pontas, respeitando o dia do turno. | `escala_descreve.py:57` |
+| 6 | Frase escolhida no servidor pela maioria estrita. | `views_resolver.py:98` |
+| 7 | Testes dos casos solicitados, incluindo navegador em 1366 e 375. | `test_smoke_resolver_portas.py:250` | [nao verificado]
+
+**RED e mutantes previstos**
+
+| Caso | Defeito que o teste deve pegar | Referência | [nao verificado]
+|---|---|---|
+| a | Suprimir a contagem dos 12 dias deslocados. | `test_escala_descreve.py:43` |
+| b | Acender o quadro com escala correta. | `test_escala_botao_admin.py:124` |
+| c | Trocar `>` por `>=` na maioria. | `test_escala_botao_admin.py:133` |
+| d | Desancorar os marcos do dia do turno. | `test_escala_descreve.py:43,63` |
+| e | Trocar o limite de 60 minutos por `>= 60`. | `test_escala_descreve.py:43` |
+| f | Suprimir a comparação dos sentidos. | `test_escala_descreve.py:43` |
+| g | Omitir o aviso ao DP ou liberar botão indevido. | `test_escala_botao_admin.py:144` |
+| h | Consultar o juiz dentro da abertura ou da decisão, ou propagar falha de leitura. | `test_resolver_gaveta.py:134` |
+| i | Carregar o quadro para GPS ou Ausência. | `test_resolver_gaveta.py:58,165` |
+| j | Suprimir o quadro, colocá-lo abaixo dos casos ou impedir Autorizar. | `test_smoke_resolver_portas.py:250` |
+
+**Apetite medido pelo numstat**
+
+- Produto: **53/60**, incluindo 12 linhas do parcial novo.
+- Testes: **110/110**. [nao verificado]
+- Sintaxe Python conferida por AST e `git diff --check` limpo.
+- Execução do RED, mutantes, suíte e navegador: **[nao verificado]**. Certificação a cargo do Code. [nao verificado]
+
+LEI-AKITA: origem=escala/services/escala_descreve.py:19, testemunha=escala_descreve_a_pessoa, RED=test_escala_descreve e test_escala_botao_admin, quem-mais-le=gaveta e ADMIN, juizes novos=0, padrao=Single Source of Truth
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 14:46 · sessao 45b1431181db · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -883,37 +943,4 @@ Inserir duas linhas em `app/chamados/models.py` após a linha 162:
 
 O teste pelo POST real, com superusuário, exige quatro linhas e foi entregue ao pai. A devolução mensal continua usando `reabrir`, porta distinta. Execução [nao verificado]. [nao verificado]
 
-## 30/12 14:16 · sessao 8661b8c6ab32 · - · - · origem=Ronald (tmux)
-
-**B5 — Medida de pouso, zero linhas adicionais.** O caminho de importação tardia já existia (`app/ponto/services/fechamento.py:1812,1832`; `app/chamados/management/commands/encerrar_por_competencia_trancada.py:21`). A incompatibilidade com o modelo novo é desta peça (`app/chamados/services/competencia_trancada.py:37`). O degrau 1 precisa estar carregado nas três cascas e a rota mensal disponível antes da publicação do template (`app/chamados/urls.py:44`; `app/templates/chamados/partials/_busca_arquivados.html:9`). Avulsos sobrevivem ao HUP (`bin/deploy.sh:302-307`). O recibo que comprova o aquecimento e saída dos avulsos está [nao verificado]. A prova do deploy em shell novo (`bin/deploy.sh:375-381`) não basta para atestar a memória de todos os workers.
-
-**Fila 3 — Cai por leitura estática.** O seletor `dias_trancados` passou a executar `_marcos_do_periodo`, inclusive o SQL UNION (`app/chamados/juizes.py:1227,1249-1257`). A diferença exigida de uma chamada ao antigo `periodo_trancado` fica zero (`app/chamados/tests/test_e4b_c4_orm.py:135-138`). Execução [nao verificado].
-
-Trocas mínimas em `test_e4b_c4_orm.py`, seis linhas que entram:
-
-- 48 e 158: `from ponto.services import fechamento` → `from chamados import juizes`
-- 57 e 174: `periodo_real = fechamento.periodo_trancado` → `periodo_real = juizes._marcos_do_periodo`
-- 95 e 187: `mock.patch.object(fechamento, 'periodo_trancado', side_effect=periodo)` → `mock.patch.object(juizes, '_marcos_do_periodo', side_effect=periodo)`
-
-Conservam-se as asserções de contagem e SQL. Espionar `tranca_viva` seria inadequado, pois ela retorna um QuerySet e o SQL ocorre posteriormente (`app/ponto/services/fechamento.py:1855-1859`).
-
-## 30/12 14:14 · sessao aa3f2e421ac9 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 6 | proximo: abrir a volta dos tres consertos | onde: CLAUDE.md:277 [nao verificado]
-
-O aumento do teto e a volta adicional estão expressamente autorizados. A regra de APETITE fica atendida (x_1_aval.txt:1, anexo; CLAUDE.md:277–281).
-
-Os três consertos respeitam a origem, o juiz único e o escritor único (CLAUDE.md:11–28; app/docs/CORTES.md:4024–4029).
-
-**Observações**
-
-1. Os anexos foram lidos pelo texto fornecido. Registro do novo aval na cópia: [nao verificado].
-2. A previsão de 165/218 cabe no novo teto. Contagem efetiva após construção: [nao verificado].
-3. Registrar a conferência verde pelo rito vigente (CLAUDE.md:239–241). [nao verificado]
-4. Preservar o PRONTO original, a sonda do caso de origem e o censo proporcional dos escritores (CLAUDE.md:46–49,176–178; app/docs/CORTES.md:4030).
-5. Antes da suite do c58, cumprir a conferência de importação tardia e os censos de cada elo (app/docs/CORTES.md:4061).
-6. O estoque permanece para depois do deploy, primeiro sem gravar, com as recusas contabilizadas (app/docs/CORTES.md:4018).
-
-Nenhuma nova pergunta de lei identificada (CLAUDE.md:203–209).
-
-_8830 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8832 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
