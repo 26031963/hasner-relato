@@ -29495,3 +29495,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:10 colhido UNIFORMES conf_1/r.rc (23:07 rc=0): falta 5 acertos (duas travas fora da porta única, pedido aberto depois das validações, busca pelo posto do cadastro, estilo próprio) e 5 testes fracos; a catraca das travas confirmou vermelha sem banco
 - 23:10 DESPACHO UNIFORMES construtor_3: os 5 acertos, os testes e os 16 defeitos revistos -> Codex construtor, atrás da primeira prova r_u1
 - 23:10 ESMERIL-V2: espera pela primeira conversa real de IA rearmada por 20 horas (confere_img4)
+- 23:14 colhido ESCOPO-POR-BASE construtor_alias/r.rc (23:11 rc=0): peça (A) das contas inteira, 128 de 150 e 300 de 300; dois testes antigos de migration acertados pela sessão; conferências locais verdes; commit 9b978bf04 na cópia (refs/rescaldo/contas-peca-a). Em produção nenhuma conta tem setor ainda, então nenhum nome de 11 algarismos fica preso
+- 23:14 DESPACHO ESCOPO-POR-BASE r_al1: código certo e 16 defeitos na pista, atrás da prova da Uniformes -> sessão | censo da peça (B) -> Codex leitura | verificador da peça (A) -> Codex, atrás da r_al1
