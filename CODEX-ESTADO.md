@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 09:48** · publicado em **30/12/2026 09:49** (UTC-3)
+> Ultima resposta processada: **30/12/2026 09:51** · publicado em **30/12/2026 09:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 09:51 · sessao e8bd49944c33 · UNIFORMES · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED e mutantes | onde: app/colaboradores/services/uniformes.py:155
+
+Cura entregue na cópia. O prazo dos pedidos encerrados termina na data local do último passo gravado.
+
+**Numstat** — entradas e saídas, respectivamente. Teto cumprido.
+
+```text
+4   3   app/colaboradores/services/uniformes.py
+15  15  app/colaboradores/tests/test_uniformes.py
+```
+
+**Mutantes para certificação**
+
+Todos atingem `test_prazo_posto_congelado` (app/colaboradores/tests/test_uniformes.py:117).
+
+- **R1** — `uniformes.py:155`. Trocar a atribuição de `fim` por `fim = hoje`. A entrega no prazo deve falhar na asserção da linha 136.
+- **R2** — `uniformes.py:155`. Trocar `('entregue', 'recusado')` por `('entregue',)`. A recusa no prazo deve falhar na linha 136.
+- **R3** — `uniformes.py:157`. Trocar `p.atrasado = p.dias_uteis > p.peca.prazo_dias_uteis` por `p.atrasado = p.estado in ABERTOS and p.dias_uteis > p.peca.prazo_dias_uteis`. A entrega atrasada deve falhar na linha 136.
+
+Sintaxe Python e `git diff --check` passaram. Execução da suíte e dos mutantes [nao verificado], conforme o rito solicitado. [nao verificado]
 
 ## 30/12 09:48 · sessao 689894812cf0 · O280 · verificador · origem=Code
 
@@ -1220,58 +1243,4 @@ RESUMO: mesma classe sim | fecha sim | continuar | bloqueia 1 | proximo: corrigi
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 08:43 · sessao d0f59e8e82d7 · PWA-FILA-OFFLINE-400 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 9 | proximo: preservar GPS renovado durante a espera e repetir a prova | onde: app/templates/ponto/bater_ponto_v2.html:342
-
-**1. Corte da recarga**
-
-- Os dois bloqueios anteriores perderam o caminho introduzido pela peça. As recargas imediatas foram restauradas. `app/static/pwa.js:42–44,431`, `app/templates/ponto/bater_ponto_v2.html:367–372`
-- Nenhuma dependência executável restante identificada. Sobrou a docstring que promete testar o retorno da página da memória, embora essa prova tenha sido retirada. `app/ponto/tests/test_camera_alternativa_previa.py:24–25,175–183`
-- Identidade integral com produção [nao verificado].
-
-**2. Caminhos da batida**
-
-- Câmera negada ou ausente: segue sem selfie. `app/templates/ponto/bater_ponto_v2.html:265–272,337,389`
-- Câmera demorada: espera até 3 segundos, limita a captura e desliga a câmera tardia. `app/templates/ponto/bater_ponto_v2.html:266,333–337`
-- GPS negado ou demorado: tenta novamente e segue após falha, com prazos de 10 e 12 segundos. `app/templates/ponto/bater_ponto_v2.html:322–342`
-- Galeria: conserva a selfie escolhida, desliga o vídeo e permite substituição. `app/templates/ponto/bater_ponto_v2.html:298–310`
-
-**BLOQUEIO — GPS válido apagado durante a renovação.** A captura periódica continua paralela à captura do toque. Se a periódica obtiver uma posição nova enquanto as duas tentativas do toque falham, o novo `else` apaga inclusive essa posição válida. Antes, ela permanecia disponível para o POST. A batida pode nascer indevidamente sem localização. `app/templates/ponto/bater_ponto_v2.html:201–223,339–342`, `x_1_diff.patch`
-- Conserto: antes de limpar, conferir novamente a validade de `gpsCapturedAt`. Exercitar a chegada de uma posição periódica entre as duas tentativas. Reprodução em aparelho [nao verificado]. `CLAUDE.md:167–171`
-- Servidor recusando: mostra erro e libera o botão. `app/templates/ponto/bater_ponto_v2.html:397–399,424`
-- Sem resposta: rejeição do fetch enfileira. Uma promessa perpetuamente pendente conserva o botão preso, defeito anterior. `app/templates/ponto/bater_ponto_v2.html:391–424`
-- Dois toques: botão desabilitado e guarda `_enviando`; após recusa, novo toque permitido. `app/templates/ponto/bater_ponto_v2.html:375–380,399,424`
-- Batida nova sem foto: ambos os endpoints encaminham `foto_ausente` à disputa. `app/api/views.py:462–478,768–779`, `app/api/views_core.py:441–457,752–763`, `app/ponto/registro_batida.py:91,102,116–121`
-
-**3. Batida de chão**
-
-Foto e GPS deixaram de ser barreiras nessa tela. A porta aceita coordenadas vazias. Persistem as recusas antigas por situação cadastral e colisão de tipo oposto. `app/templates/ponto/bater_ponto_v2.html:381–394`, `app/ponto/registro_batida.py:10–23,220–227`, `app/api/views.py:427–437`
-
-**4. Prova**
-
-- Os nove mutantes informados ficaram vermelhos. São quatro grupos verdes, totalizando 163 testes. `x_4_prova.txt:1–13` [nao verificado]
-- DIRETA prova dois POSTs, ausência de selfie, recusa HTTP, retorno do botão e desligamento tardio. O GPS simulado lança exceção imediatamente. `app/ponto/tests/test_camera_alternativa_previa.py:156–183,274–276`
-- Um defeito que retirasse somente o prazo do GPS poderia sobreviver a essas sondas. A guarda interna também não é isoladamente provada pelos dois `hero.click()`, pois o botão desabilitado já suprime o segundo. `app/ponto/tests/test_camera_alternativa_previa.py:159,176,198`
-- SELFIE prova seleção, desligamento do vídeo e descarte da posição vencida. Falta a renovação periódica concorrente. `app/ponto/tests/test_camera_alternativa_previa.py:198–211,280–285`
-- Âncoras exatas dos nove mutantes de x_4 e execução da suíte integral [nao verificado]. [nao verificado]
-
-**5. Tamanho**
-
-Cinco arquivos, +170/−65 linhas, conforme x_4, sem alteração contabilizada em `pwa.js`. O corte reduziu a volta anterior em código e sondas de recarga. Tamanho anterior exato e contagem independente do diff [nao verificado]. `x_4_prova.txt:14–18`, `app/templates/ponto/bater_ponto_v2.html:367–372`
-
-**Fila — nove saldos antigos identificados**
-
-1. Recarga imediata e ativação forçada do SW. `app/static/pwa.js:42–44,431`, `app/static/sw.js:14,23`
-2. Dedup anterior à autoridade do tipo. `app/api/views.py:554–602`
-3. Envio sem prazo de resposta. `app/templates/ponto/bater_ponto_v2.html:391–394`
-4. HTTP 5xx online sem enfileiramento. `app/templates/ponto/bater_ponto_v2.html:397–402`
-5. HTTP 400 apaga batida pendente. `app/static/pwa.js:166–175`
-6. Sincronizações concorrentes da fila. `app/static/pwa.js:126–179,320,328`
-7. Precisão e instante do GPS guardados localmente, omitidos na sincronização. `app/static/pwa.js:117,143–152`
-8. Recusas cadastrais e colisões de tipo oposto. `app/api/views.py:427–437`, `app/ponto/registro_batida.py:220–227`
-9. GPS ausente sem posto não gera alerta geofence. `app/ponto/services/geofence.py:269–280`
-
-Correspondência nominal com todos os saldos do laudo anterior [nao verificado].
-
-_8755 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8756 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
