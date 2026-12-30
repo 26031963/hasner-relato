@@ -29838,3 +29838,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 05:01 colhido PWA-FILA-OFFLINE-400 verif_b2/r.rc (04:58 rc=0): bloqueia 9, lista 6
 - 05:01 colhido HAIKU-OPERADOR-FAZ verif_1/r.rc (04:57 rc=0): bloqueia 11, lista 6
 - 05:01 colhido HAIKU-OPERADOR-FAZ sonda_100/r.rc (04:57 rc=0): roteiro dos 100 pedidos escrito; cinco pedidos conflitam com o leitor de hoje
+- 05:03 DESPACHO PWA-FILA-OFFLINE-400: laço da segunda leitura barrada, laco_b2 -> Codex leitura
+- 05:03 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: laço da fatia 3, laco_f3, com o teto esgotado -> Codex leitura
+- 05:03 DESPACHO HAIKU-OPERADOR-FAZ: volta 1 de 2 dos onze pontos -> Codex construtor
+- 05:06 recebido RETOMA-VAGA e COLHE-AUTO, mesmo texto das outras vezes, em curso: construtores vivos GESTAO-DE-CAMPO-PAGINA-UNICA-F3 construtor_v1 e HAIKU-OPERADOR-FAZ construtor_v1; leituras laco_b2 e laco_f3; suítes volta_c56n1 e volta_c56r1
+- 05:06 colhido ESMERIL-V2 confere_img4/r.rc (05:03 rc=1): a imagem nova da mensageria responde; as 60 linhas de erro no log são avisos de troca de processo do gunicorn, nas horas dos deploys, sem queda nem reinício
+- 05:06 PUXADA HAIKU-OPERADOR-FAZ -> vaga 2, volta 1 de 2
+- 05:06 colhido CENTRAL-DE-ACAO-LISTA-F5 mede_modal/r.rc (04:55 rc=1): parou no prazo próprio com 25 das 40 conversas, 75 aberturas. As 13 mais pesadas levam 2,84 s cada, as 12 comuns 0,82 s. Nas pesadas, 0,79 s vai em turnos_do_colab, 0,84 s em montar a página, e pergunta_viva roda 1.172 vezes por abertura. Serve para o contrato, que só abre depois da fatia 3
+- 05:08 Comboio refeito em três pousos armados, com o mesmo diff por peça: c56a (nomes 1 da Resolver), c56b (nomes 2 e os nomes da Rescisão), c56c (tela da Rescisão, botões, Folha, Central, teste) e, na mesma bateria do c56c, c56d (Contas). O c56a não depende da liberação; larga com a suíte verde e a VM livre depois das 09:20
