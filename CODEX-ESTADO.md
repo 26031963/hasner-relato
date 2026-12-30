@@ -1,7 +1,92 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 18:39** · publicado em **30/12/2026 18:38** (UTC-3)
+> Ultima resposta processada: **30/12/2026 18:43** · publicado em **30/12/2026 18:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 18:43 · sessao 22d75345366e · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 0 | proximo: encerrar a peça neste teto | onde: app/chamados/services/resolver_caso.py:43-51
+
+## 1. Bloqueio do laço
+
+**Fechou.** A disputa manual de agrupamento conserva os textos anteriores nas quatro apresentações.
+
+| Tela | Texto conservado | Prova |
+|---|---|---|
+| Lista viva | Assunto | `resolver_caso.py:252-266,621` |
+| Lista lavrada | Assunto | `resolver_lavrado.py:174-175` |
+| Gaveta | Assunto | `resolver_caso.py:522` |
+| Botão | Título | `resolver.py:280`, `_resolver_pessoa.html:55` |
+
+Arquivos de serviço em `app/chamados/services/`. Template em `app/templates/chamados/partials/`.
+
+## 2. Quatro bloqueios novos
+
+- **B1 — `orfao_14h`.** A API emprega esse motivo também para saída sem entrada. A fábrica das perguntas emprega-o para qualquer saída final faltante cujo prazo venceu. Nenhum desses caminhos exige 14 horas. `app/api/views.py:646-669`, `app/chamados/services/fabrica_da_celula.py:62-74,174`, `app/chamados/services/declaracao_texto.py:49`.
+- **B2 — `saida_sem_entrada`.** A fábrica usa esse motivo para qualquer entrada faltante, inclusive quando ainda não houve saída. O botão pode anunciar uma saída inexistente. `app/chamados/services/declaracao_texto.py:48,133-145`, `app/chamados/services/fabrica_da_celula.py:62-74`, `app/chamados/services/resolver.py:280`.
+- **B3 — `batida_fora_escala_grave`.** Bater em dia de folga também produz esse motivo, independentemente de desvio de horário. A frase inventa os 30 minutos nesses casos. `app/chamados/detector_anomalias.py:157-165,229-230`, `app/api/views.py:719-722`.
+- **B4 — `device_comprometido`.** Uma falha na verificação de presença ou na assinatura também produz esse motivo. A frase «Aparelho diferente do registrado» pode atribuir uma ocorrência falsa à pessoa. `app/api/views.py:148-181,500-513`, `app/chamados/models.py:1980`.
+
+### Conferência integral do mapa
+
+O escritor comum grava a subcategoria recebida. A varredura escolhe o primeiro motivo em ordem alfabética. `app/chamados/services/disputa_emissao.py:623-633,746-754`.
+
+As frases abaixo vêm de `app/chamados/services/resolver_caso.py:43-51` e `app/chamados/models.py:1968-1985`.
+
+| Subcategoria | Quem emite | Frase | Verdadeira? |
+|---|---|---|---|
+| `orfao_14h` | Detector, API e fábrica | Turno aberto há mais de 14 horas | **Não — B1** |
+| `saida_sem_entrada` | Triagem e fábrica (`app/ponto/services/triagem_batida.py:753-760`) | Saída sem entrada registrada | **Não — B2** |
+| `colisao_escala` | `app/chamados/detector_anomalias.py:58-68` | Escalas conflitantes ativas | Sim |
+| `ordem_substituicao_invalida` | `app/chamados/detector_anomalias.py:80-98` | Ordem de substituição inválida | Sim |
+| `posto_desativado` | `app/chamados/detector_anomalias.py:101-106` | Posto inativo | Sim |
+| `sem_posto` | `app/chamados/detector_anomalias.py:109-111` | Sem posto atribuído | Sim |
+| `em_ferias` | `app/chamados/detector_anomalias.py:114-119` | Período de férias vigente | Sim |
+| `batida_fora_escala_grave` | API | Batida mais de 30 minutos fora da escala | **Não — B3** |
+| `gps_ausente` | Emissor atual [nao verificado] | GPS ausente na batida | [nao verificado] |
+| `foto_ausente` | `app/api/views.py:475-478`, `app/ponto/management/commands/marcar_foto_ausente_retro.py:96-102` | Foto ausente na batida | Sim |
+| `gps_mock` | `app/api/views.py:482-489` | GPS de localização alternativa detectado | Sim |
+| `device_comprometido` | API | Aparelho diferente do registrado | **Não — B4** |
+| `liveness_indisponivel` | `app/api/views.py:514-521` | Verificação de presença indisponível | Sim |
+| `ancora_ausente` | Emissor encontrado é manual (`app/chamados/services/disputa_emissao.py:1521-1527`) | Âncora do ciclo ausente, falta a primeira entrada | Fora da tradução desse emissor. Acervo automático [nao verificado] |
+| `intervalo_saida` | `app/chamados/services/declaracao_texto.py:50`, `app/chamados/services/fabrica_da_celula.py:71,174` | Saída para intervalo não registrada | Sim |
+| `intervalo_volta` | `app/chamados/services/declaracao_texto.py:51`, `app/chamados/services/fabrica_da_celula.py:71,174` | Volta do intervalo não registrada | Sim |
+| `declaracao_colab` | `app/chamados/services/declaracao_texto.py:397-399` | Declaração de horário | Sim |
+| `declaracao_texto` | `app/chamados/services/declaracao_texto.py:716-718` | Declaração de horário | Sim |
+| `batida_ausente` | O mapa de categorias deriva `orfao_14h` (`app/chamados/models.py:4661`). Emissor direto dessa subcategoria [nao verificado] | Disputa de supervisão | Genérica |
+| Reserva | `grade` em `app/ponto/management/commands/reconciliar_grade.py:423-426`, `smoke` em `app/chamados/management/commands/smoke_chamados.py:100-102` | Disputa de supervisão | Verdadeira, genérica |
+
+As duas outras origens traduzidas conferem com seus emissores. `app/chamados/services/adesao.py:62-78`, `app/ponto/management/commands/emitir_turno_aberto_retroativo.py:48,101,152-165`.
+
+## 3. Testes [nao verificado]
+
+- O RED por comparação de texto é legítimo. A versão anterior devolveria o assunto cru onde o teste exige a frase traduzida. O teste do relógio também exige a frase correta. `app/chamados/tests/test_resolver_texto_em_portugues.py:16-19,36,64-66`, `x_1_o_diff.diff`.
+- Os testes que chamam diretamente `_aviso_da_pergunta` ficariam vermelhos na versão anterior também pela inexistência da função. `app/chamados/tests/test_resolver_texto_em_portugues.py:75,109,128`.
+- Uma cura errada que descartasse o impedimento e conservasse somente o alerta de horário incompatível passaria pelo teste das linhas 89-93. Uma tradução com os quatro bloqueios acima também escapa dos exemplos escolhidos nas linhas 15-22. [nao verificado]
+- A execução dos testes e o navegador [nao verificado]. [nao verificado]
+
+## 4. Subida
+
+Existe referência circular entre módulos, mas as chamadas aos atributos acontecem dentro das funções. `resolver.horas` já existia e `hora_local` também. Pelos imports examinados, nenhum erro de subida demonstrado. `app/chamados/services/resolver.py:20,38,280`, `app/chamados/services/resolver_caso.py:30,33,250`, `app/core/fmt.py:10`.
+
+Subida efetiva e convivência de processos com versões distintas [nao verificado].
+
+## 5. Teto
+
+| | Acrescentadas | Teto |
+|---|---:|---:|
+| Produto | 92 | 150 |
+| Teste | 147 | 260 | [nao verificado]
+
+Dentro do teto informado. `x_1_o_diff.diff:1-5`, `x_4_avais.txt:26`.
+
+## 6. Proibido
+
+Nenhuma alteração proibida identificada no diff fornecido. As mudanças estão na apresentação da Resolver e nos testes. `x_1_o_diff.diff`, `x_4_avais.txt:19`. [nao verificado]
+
+**Conclusão:** o corte manual fechou o bloqueio anterior, mas quatro frases novas ainda podem induzir decisões erradas. `app/chamados/services/resolver_caso.py:43-51`.
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 18:39 · sessao 14563f79f460 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -1081,8 +1166,4 @@ Banco, logs, execução dos testes e ocorrência desses defeitos em produção [
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 17:43 · sessao ebf00042e131 · CONSTRUTOR-FORA-DA-VPS-1012-0352 · leitura · origem=Code
-
-[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
-
-_8911 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8912 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
