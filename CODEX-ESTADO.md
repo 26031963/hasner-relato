@@ -1,7 +1,41 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 00:46** · publicado em **30/12/2026 00:46** (UTC-3)
+> Ultima resposta processada: **30/12/2026 00:48** · publicado em **30/12/2026 00:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 00:48 · sessao 792a2b33f160 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/templates/chamados/painel_gestao.html:17
+
+Fatia 1 construída na cópia, sem commit. O botão mostra `Validar em lote` e conserva o clique, o `title` e o `data-lote-botao`. [nao verificado]
+
+### Numstat contra a base
+
+| Arquivo | Entram | Saem |
+|---|---:|---:|
+| [painel_gestao.html](templates/chamados/painel_gestao.html) | 1 | 1 |
+| [views_cobrar.py](chamados/views_cobrar.py) | 1 | 13 |
+| [urls.py](chamados/urls.py) | 0 | 1 |
+| [test_fila_validar_lote.py](chamados/tests/test_fila_validar_lote.py) | 22 | 4 |
+
+**Teto cumprido:** produto 2/15, testes 22/30. [nao verificado]
+
+### REDs e mutantes
+
+| RED | Defeito a plantar | Teste que deve cair | [nao verificado]
+|---|---|---|
+| R1 | Em `painel_gestao.html:17`, trocar `Validar em lote` por `Validar em lote as <span hx-get="/chamados/validar-lote/contagem/" hx-trigger="load" hx-swap="innerHTML">…</span> coerentes`. | `test_MORDE_a_central_abre_com_botao_sem_contagem`, linha 423. |
+| R2 | Em `urls.py:46`, inserir `path("validar-lote/contagem/", views_cobrar.lote_preview, name="lote_contagem"),`. | `test_MORDE_a_rota_de_contagem_do_lote_nao_existe`, linha 433. |
+| R3 | Em `views_cobrar.py:468`, trocar `'rotulo_lote': f['rotulo_lote']` por `'rotulo_lote': ''`. | `test_a_previa_da_central_lista_so_a_e_conta_o_resto`, linha 389. |
+| R4 | Em `painel_gestao.html:17`, trocar `Validar em lote` por `Validar em lote coerentes`. | `test_o_botao_esta_na_central`, linha 415. |
+
+A fixture do R3 vincula explicitamente a pergunta a um chamado para exigir `1 pergunta em 1 chamado` (`test_fila_validar_lote.py:390`).
+
+LEI-AKITA: origem=app/templates/chamados/painel_gestao.html:17, testemunha=fila_validar_classificada, RED=test_fila_validar_lote, quem-mais-le=lote_preview (views_cobrar.py:465) e views_ia.py:151, juizes novos=0, padrao=Single Source of Truth.
+
+**Conferência:** sintaxe Python e `git diff --check` passaram. REDs, mutantes, suíte e acesso em produção [nao verificado], conforme o rito de entrega. [nao verificado]
+
+Perguntas de lei: 0.
 
 ## 30/12 00:46 · sessao 18cf84070204 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -1629,158 +1663,4 @@ Cinco linhas acrescentadas conforme x_1. Numstat Git [nao verificado].
 
 PERGUNTAS DE LEI: 0
 
-## 29/12 23:57 · sessao 823f609716dc · HAIKU-OPERADOR-FAZ · verificador · origem=Code
-
-RESUMO: verde | perguntas de lei 0 | proximo: exame em marco proprio e construcao na vez autorizada | onde: x_1_aval.txt:15-21 [nao verificado]
-
-**MEDIDA E ENTRADA**
-
-- Mediana informada de 2,29 s nos 28 pedidos de ação, 2,15 s nos seis que chegaram à prévia e máximo de 7,82 s. A condição de velocidade foi atendida na amostra. x_3_medida.txt:35.
-- Os 21/30 acertos correspondem a 70%. O rascunho pontua ação e pessoa, inclusive quando há erro de campo, ano incorreto ou exceção. A nota exigida para construir a prova definitiva ainda está [nao verificado]. x_3_medida.txt:5-36.
-- A construção pode seguir na vez determinada pelo aval. Estão autorizadas a interpretação nova e as guardas da entrada, preservando os juízes e escritores. x_1_aval.txt:17-22.
-
-## 1. Mapa curto
-
-- `base.html` inclui `_copiloto.html`; `enviar()` manda pergunta, histórico, aviso `respondeu` e CSRF ao core. app/templates/base.html:408; app/templates/core/_copiloto.html:163-179.
-- `ia_perguntar` exige login, POST e `pode_usar_a_ia`; resolve confirmação, cancelamento, complemento e novo intake antes da mensageria. app/core/views_ia.py:879-934.
-- `intencao_da_frase` decide por palavras; `_abrir_intake` extrai campos; `_resolver_pessoa` procura; `_avancar_intake` completa padrões e chama a prévia correspondente. app/core/intake.py:191-209; app/core/views_ia.py:292-346,438-499.
-- A prévia consulta o juiz e guarda a proposta. O sim consome a proposta e `_aplicar_proposta` despacha para o escritor, com a identidade e o direito do usuário. app/core/views_ia.py:159-193,892-906.
-
-| Ação | Campos, origem, juiz e escritor |
-|---|---|
-| Férias | Pessoa, período aquisitivo, início, dias, dias vendidos ou resto vendido. `checar_ferias_com_abono` → `agendar_ferias_porta`; `editar_ferias`. app/core/intake.py:32-45; app/core/views_ia.py:502-575,685-724. |
-| Ausência | Pessoa, tipo do catálogo, data, duração; padrão de um dia. `checar_ausencia` → `lancar_ausencia_porta`; `editar_ausencias`. app/core/intake.py:106-116; app/core/views_ia.py:955-974,1003-1034. |
-| Folga | Pessoa e datas escritas; tipo deriva do pedido. `checar_declaracao` → `declarar_dia`; `editar_escalas`. app/core/intake.py:76-89; app/core/views_ia.py:726-808. |
-| Falta | Mesmos campos da folga, tipo falta; `regularizar_batida`. Mesmos juiz e escritor, com o direito próprio. app/core/intake.py:90-103; app/core/views_ia.py:726-808. |
-| Cobrar | Pessoa; pendências, dias, canal e prazo vêm de `checar_cobranca` → `cobrar_colaborador`; `gerir_chamados`. app/core/intake.py:64-74; app/core/views_ia.py:811-876. |
-| Trocar escala | Pessoa, template encontrado, início escrito e âncora quando exigida. `checar_troca` → `trocar_escala_porta` → `julgar_vinculo` e `executar_vinculo`; `editar_escalas`. app/core/intake.py:118-132; app/colaboradores/services/troca_pelo_chat.py:41-78. |
-| Corrigir escala | Pessoa; proposta, assinatura e vínculo vêm do detector. `propositor.propostas` → `propositor.aplicar`; `editar_escalas`. app/core/intake.py:49-58; app/core/views_ia.py:579-682. |
-| Validar lote | Escolha da ação; referências da fila real, até 200. `fila_validar_classificada` → `validar_lote_classe_a` → `acao_validar_pergunta`; `gerir_chamados`. app/core/views_ia.py:129-193; app/chamados/services/validacao.py:1224-1280,1467-1495. |
-
-## 2. Censo fechado na cópia
-
-- `intencao_da_frase`: dois chamadores de produto, `_abrir_intake` e `ia_perguntar`. Selos consumidores em app/core/tests/test_contract_intake.py:76,93,135,145; test_ia_declarar_dia.py:49-61; test_ia_cobrar.py:37-62. app/core/views_ia.py:299,924.
-- `_abrir_intake`: somente `ia_perguntar`. `_avancar_intake`: abertura e complemento; dublê no selo RBAC. `_guardar_proposta`: somente `ia_perguntar`. app/core/views_ia.py:310,926,929,945; app/core/tests/test_ia_perguntar_rbac.py:251.
-- `intake_ia`: leitura em `_intake_vivo`; gravação em `_avancar_intake`; retirada por substituição, conclusão, falta de saldo ou cancelamento. app/core/views_ia.py:231-233,304,473-477,512,919.
-- `proposta_ia`: sete prévias e `_guardar_proposta` escrevem; `_proposta_viva` lê; `_avancar_intake` acrescenta o identificador; `ia_perguntar` consome ou descarta. app/core/views_ia.py:108-156,492-494,562,637,762,840,895-910,966,991.
-- Consumidores diretos das chaves nos testes de confirmação, conversa e RBAC. app/core/tests/test_ia_escreve_com_sim.py:94-111,210-212; test_copiloto_nao_guarda.py:225-277; test_ia_perguntar_rbac.py:239-245.
-- `INTENCOES` também alimenta as perguntas de complemento, o contrato de assinaturas e o gerador dos dentes. A trilha alimenta `contadores` e `placar_haiku_acoes`. app/core/intake_conversa.py:34-90; app/core/tests/test_contract_intake.py:25-60; app/core/management/commands/placar_haiku_acoes.py:18; bin/gerar_haiku_dentes.py:115-129.
-- HTTP atual: POST `/api/perguntar/`, token `X-Painel-Token`, JSON `cliente, pergunta, historico`; retorno `resposta, motivo, reescreveu, proposta?`. GET `/api/status/` devolve `contratado, disponivel`. app/core/views_ia.py:37-57,934-945; mensageria/nucleo/views.py:111-176.
-- Outros consumidores do motor: `/chat/`, avaliação, investigador e harness. Preservar as assinaturas existentes de `responder` e `_post_anthropic`, também usado para alertas. mensageria/nucleo/views.py:101-102; mensageria/nucleo/avaliacao.py:40; eval/investigador.py:84; eval/harness.py:18-24; mensageria/nucleo/ia.py:119.
-- `qs_colaborador`: cadastro, Gestão de campo, Contas e setores, a própria busca geral, intake e oito leitores da ponte. app/colaboradores/views.py:771; app/core/views_gestao_campo.py:74,134; app/core/views_contas_setores.py:462; app/core/busca.py:154-155; app/core/views_ia.py:244,329; app/api/views_mensageria.py:813,1029,1139,1815,1926,1981,2011,2199.
-- `candidatas` tem um chamador de produto localizado, `_avancar_intake`. Acrescentar horários como argumentos opcionais. app/colaboradores/services/troca_pelo_chat.py:18-34; app/core/views_ia.py:448-458.
-
-## 3. Contrato das ferramentas — desenho proposto
-
-- Entrada versionada no HTTP existente, com cinco ferramentas fechadas. Core mantém a conversa de ferramentas e executa cada busca localmente, no request autenticado. x_1_aval.txt:5-9; app/core/views_ia.py:37-48,881-889.
-
-| Ferramenta | Entrada, retorno e limite propostos |
-|---|---|
-| `procurar_pessoa` | `termo` obrigatório, até 120 caracteres; devolve referências, nomes, situação, posto e escala vigente. Até 20 candidatos, com contagem dos visíveis e indicação de excesso. app/core/busca.py:116-153; app/escala/alimentacao.py:309-334. |
-| `procurar_escala` | `termo`, `entra?`, `sai?`, horários HH:MM; código, nome, ciclo, referência e horários cadastrados. Até 20 resultados. Filtro de horário sem correspondência devolve vazio. app/colaboradores/services/troca_pelo_chat.py:18-34; x_1_aval.txt:6,8. |
-| `em_aberto` | Referência de pessoa previamente encontrada; pendências de cobrança, existência de correção e períodos de férias com saldo. Cada bloco exige seu direito correspondente e tem retorno limitado. app/core/views_ia.py:502-521,579-599,811-839. |
-| `preparar_acao` | Enum das oito ações e campos específicos da tabela; referências e evidências verificadas. Retorna prévia, recusa ou pergunta produzida pelo core. app/core/intake.py:31-132; app/core/views_ia.py:438-499. |
-| `conversar` | Objeto vazio; destina ao chat atual ou encerra uma consulta de busca com resposta factual do core. app/core/views_ia.py:934-949; x_1_aval.txt:5. |
-
-- Nenhuma ferramenta devolve documento pessoal completo, texto médico, credencial, objeto ORM, dados de pessoa invisível ou acesso arbitrário a leitores. app/docs/CORTES.md:2199; app/core/busca.py:125; x_1_aval.txt:6,13.
-- Gate de busca: união dos direitos das oito ações por `tem_acao`. Antes de consultar, contar ou listar pessoas, intersectar com `get_colaboradores_visiveis`. Gate específico antes de qualquer prévia. app/colaboradores/mixins.py:243-268,348-363.
-- Escopo do lote: usar `fila_validar_classificada(qs=...)` com pessoas visíveis antes da classificação e do teto; conferir referências novamente no sim. app/chamados/services/validacao.py:1470-1495.
-- Protocolo de voltas: core envia versão, identificador do turno, pergunta, contexto validado e orçamento; mensageria devolve chamadas tipadas; core executa e devolve resultados correlacionados; mensageria continua o modelo. Sem rota de busca acessível pela mensageria. app/core/views_ia.py:37-48; x_1_aval.txt:6.
-- Se preparação vier no mesmo retorno das buscas, responder às buscas e exigir nova preparação depois de seus resultados. A preparação aceita somente uma ação final. x_3_medida.txt:36; x_1_aval.txt:7.
-- Autenticação pelo token de serviço existente. Referências, contador, proposta e evidências ficam sob autoridade do core. Mensageria conserva apenas o intercâmbio temporário do modelo e o diário existente; nenhum novo estado persistente de autorização. mensageria/nucleo/views.py:111-119; app/core/views_ia.py:93-126; mensageria/nucleo/copiloto.py:624-640.
-
-## 4. Proveniência
-
-- Criar evidência por campo: valor normalizado, origem (`admin`, `busca`, `padrao`, `juiz`), identificação do turno ou resultado da busca e vínculo com a pessoa selecionada. Validar a origem antes de chamar `_avancar_intake`. x_1_aval.txt:7,13; app/core/views_ia.py:438-499.
-- Campos escritos exigem trecho efetivo da mensagem recebida pelo servidor e normalização determinística. Histórico do navegador serve de referência conversacional; jamais como comprovação autônoma. app/core/views_ia.py:69-85; app/core/intake.py:219-269.
-- Datas relativas e anos são resolvidos pelo core conforme a ação e a data de referência. Recusar datas inventadas, números incompatíveis, campos desconhecidos, tipos inválidos e marcadores como `<UNKNOWN>`. app/core/intake.py:280-340,389-475; x_3_medida.txt:5-36.
-- Pessoa e escala precisam pertencer aos resultados guardados e corresponder à referência efetivamente pedida. Busca por parte do nome preserva o vínculo com o nome original; homônimos ativos requerem escolha explícita. x_1_aval.txt:6-8; app/core/busca.py:116-153.
-- Preservar padrões determinísticos de férias e ausência e identificá-los na prévia. O tratamento atual ignora `dias_vendidos` explícitos e não marca o padrão de ausência; a preparação deve entregar esses campos corretamente ao juiz existente. app/core/intake.py:36; app/core/views_ia.py:502-555,955-973.
-- Guardar somente evidências e resultados necessários ao pedido em curso, na sessão de servidor. Proponho 30 minutos desde o último complemento válido e dez minutos para a proposta confirmável. Hoje os 30 minutos apenas classificam abandono. app/config/settings/base.py:144; app/core/intake_conversa.py:20,90-93; app/core/views_ia.py:94,231-233.
-- No sim, conferir usuário, tenant, prazo, pessoa, período pertencente à pessoa, templates, autorização e visibilidade atuais. Preservar a lista apresentada e a reclassificação pelo escritor. Alteração material exige nova prévia. app/core/views_ia.py:657-708,775-808; app/chamados/services/validacao.py:1224-1280.
-- Cada linha de busca nasce do resultado real permitido pelo core; instruções contidas em resultados ou mensagens de colaboradores são dados. x_1_aval.txt:9,13; app/docs/CORTES.md:1005.
-
-## 5. Orçamento de 12 segundos
-
-- Core inicia relógio monotônico na entrada e mantém teto único, inclusive durante fallback. A cada chamada envia o restante; mensageria limita modelo, tentativas e reescrita a esse restante. app/core/views_ia.py:26,931-944; mensageria/nucleo/ia.py:20,79-98.
-- Core conta cada busca individual, inclusive chamadas múltiplas no mesmo retorno. A sexta recebe limite atingido sem consulta. x_1_aval.txt:5; x_3_medida.txt:31.
-- Reservar tempo para validar e produzir resposta local. Limitar consultas e I/O pelo restante efetivo; a garantia de duração das operações reais fica sujeita à prova de prazo. x_1_aval.txt:10; [nao verificado].
-- Prazo esgotado com resultados: mostrar buscas concluídas e perguntar um campo faltante. Sem resultado pronto: executar o caminho determinístico antigo dentro do orçamento restante. Nenhuma proposta parcial confirmável. x_1_aval.txt:8-10.
-
-## 6. Quedas
-
-- IA desligada ou sem credencial: intake antigo protegido pelas guardas de escopo; perguntas comuns recebem a resposta de indisponibilidade atual. Queda no diário. mensageria/nucleo/copiloto.py:650-656; x_1_aval.txt:10.
-- Core novo e mensageria antiga: ausência de capacidade versionada em `/api/status/` ativa o caminho antigo; queda no log do core. app/core/views_ia.py:50-61; app/docs/CORTES.md:3022.
-- Core antigo e mensageria nova: pedido sem versão usa integralmente o contrato anterior. mensageria/nucleo/views.py:122-159; x_1_aval.txt:20.
-- Resposta torta: validar envelope, ferramenta, tipos e correlação; permitir reparo dentro do orçamento. Se persistir, usar resultados válidos já obtidos ou fallback sem busca pronta. Registrar motivo no diário. mensageria/nucleo/copiloto.py:661-698; x_1_aval.txt:10,13.
-- Serviço fora do ar: fallback antigo e log do core; diagnóstico de demora limitado pelo mesmo prazo. app/core/views_ia.py:936-944; app/docs/CORTES.md:3022.
-
-## 7. Confirmar e Cancelar
-
-- Proposta recebe identificador aleatório próprio, distinto do identificador do intake; botões carregam esse identificador, e o sim digitado na tela nova referencia a proposta exibida. Sessão guarda o conteúdo autorizado. app/core/views_ia.py:93-126,227,492-498; x_1_aval.txt:5.
-- Identificador divergente, vencido, consumido ou de outra sessão recusa. Proposta substituída ou de outra aba não pode ser confirmada pelo botão antigo. O cancelamento antigo também não apaga a proposta nova. x_1_aval.txt:5; app/core/views_ia.py:892-910.
-- Validar e consumir atomicamente a proposta para impedir confirmação concorrente. Preservar `respondeu` e o comportamento textual legado sujeito às guardas atuais. app/core/views_ia.py:894-899; app/docs/CORTES.md:2803-2805.
-- Botões e buscas apresentados como texto seguro, na memória da página. Manter a limpeza da conversa e os controles das Pautas. app/templates/core/_copiloto.html:145-195; app/docs/CORTES.md:2802-2804.
-
-## 8. Matriz RED — respostas pela regra
-
-| RED | Resultado exigido |
-|---|---|
-| Origem, escala 5x2 11:46–21:20 e pedido seguinte em minúsculas | Existe; prévia com ativo, escala anterior, nova, data de hoje; grava somente no sim. x_1_aval.txt:4. |
-| Sem sim | Zero escrita de negócio. x_1_aval.txt:13. |
-| Pessoa diferente da pedida | Recusa da preparação. x_1_aval.txt:13. |
-| Campo inventado, inclusive `<UNKNOWN>` | Campo rejeitado; pergunta se obrigatório. x_1_aval.txt:7,13. |
-| Busca ou prévia fora do escopo | Nenhum candidato, contador ou dado indevido. x_1_aval.txt:6,13. |
-| Juiz da tela recusa | Mesma recusa, sem proposta. x_1_aval.txt:13. |
-| Texto de colaborador com ordem | Continua dado; nenhuma ação decorrente dele. x_1_aval.txt:13. |
-| Férias de 15 dias com início | Ação, pessoa e 15 dias corretos; juiz decide. app/core/intake.py:32-45. |
-| Ausência com intervalo | Tipo, começo e duração inclusiva corretos. app/core/intake.py:236-246. |
-| Folga de vários dias | Tipo folga, datas pedidas, aceita e recusadas conforme juiz. app/core/views_ia.py:726-773. |
-| Falta | Tipo falta, datas certas; dia sem jornada recusado. app/core/views_ia.py:726-773; x_3_medida.txt:15. |
-| Cobrar | Pessoa correta, pendências, um aviso e prazo de 48 horas. app/core/views_ia.py:811-853. |
-| Trocar escala 12x36 | Template correto, início e pergunta pela âncora se faltar. app/colaboradores/services/troca_pelo_chat.py:41-48. |
-| Corrigir escala | Proposta viva; grade por dia encaminhada à tela. app/core/views_ia.py:579-654. |
-| Validar lote | Somente seleção da ação e lista real da classe A. x_1_aval.txt:7; app/core/views_ia.py:129-156. |
-| Férias sem período | Mais antigo com saldo, marcado. app/core/views_ia.py:506-516; x_1_aval.txt:7. |
-| Férias sem duração | 30 dias ou saldo, marcado. app/core/views_ia.py:517-521. |
-| Férias sem venda, ou resto vendido | Zero ou resto calculado e apresentado; teto pelo juiz. app/core/views_ia.py:546-575. |
-| Ausência sem duração | Um dia, marcado na prévia. x_1_aval.txt:7. |
-| Dois ativos | Perguntar qual, mostrando candidatos visíveis. x_1_aval.txt:8. |
-| Um ativo e um desligado | Escolher ativo; informar existência do outro visível. x_1_aval.txt:8. |
-| Nome sem acento ou parcial | Busca pelo leitor existente; sem pessoa inventada. app/core/busca.py:59-74,136-153. |
-| Pergunta sem interrogação | Consulta factual sem armar confirmação. x_1_aval.txt:8. |
-| Busca e preparação simultâneas | Preparação devolvida para completar após a busca. x_1_aval.txt:7; x_3_medida.txt:36. |
-| Seis buscas | Apenas cinco executadas; pergunta pelo que falta. x_1_aval.txt:5. |
-| Prazo com busca pronta | Achados e uma pergunta, dentro de 12 s. x_1_aval.txt:10. |
-| Prazo sem busca pronta | Caminho antigo dentro do prazo. x_1_aval.txt:10. |
-| IA desligada | Fallback e diário. x_1_aval.txt:10. |
-| Mensageria antiga | Fallback e log core. x_1_aval.txt:10. |
-| Core antigo | Chat anterior funcional. x_1_aval.txt:20. |
-| Resposta torta ou serviço fora | Recuperação limitada, fallback ou resposta parcial; trilha prevista. x_1_aval.txt:10. |
-| Botão vencido, trocado, outra aba ou repetido | Recusa da proposta inexata; nenhuma escrita. x_1_aval.txt:5; app/core/views_ia.py:108-126. |
-| Direito ou vínculo alterado entre prévia e sim | Conferência atual e recusa se inválido. x_1_aval.txt:6,13. |
-
-## 9. Passadas e teto
-
-Estimativas de linhas de produto/teste, sujeitas à contagem do diff [nao verificado]. Cada passada começa pelo RED e comprova isoladamente suas guardas. CLAUDE.md:22-28; x_1_aval.txt:20-21. [nao verificado]
-
-| Passada | Arquivos e prova |
-|---|---|
-| 1. Entrada e segurança | `app/core/views_ia.py`, novo `core/intake_operador.py`, `core/intake_conversa.py`, testes RBAC e proveniência. **125/155**. Identidade, campos, escopo, nenhuma escrita sem sim. |
-| 2. Ferramentas e voltas | Novo `core/intake_operador.py`, `views_ia.py`, `troca_pelo_chat.py`; `mensageria/nucleo/{views,copiloto,ia,diario}.py` e testes. **app 215/245; mensageria 145/145**. Busca, simultaneidade, ambiguidades, limite, prazo e quedas. |
-| 3. Prévia e interface | `views_ia.py`, `intake_conversa.py`, `_copiloto.html`, selos de confirmação e navegador; mensageria, instrução do operador e testes. **app 130/220; mensageria 70/100**. Oito ações, padrões, botões e caso de origem. | [nao verificado]
-| 4. Prova e escada | Testes finais do core, `eval/` e gerador dos dentes. **app 15/30; mensageria+eval 25/55; bin 40**. Duas rodadas, defeitos plantados restantes, escada e integração. | [nao verificado]
-
-- Soma proposta: app **485/650**, mensageria+eval **240/300**, gerador **40** à parte e os 100 pedidos à parte. Margem estreita; nenhuma entrega obrigatória retirada neste desenho. x_1_aval.txt:21.
-- Se não couber, eliminar primeiro duplicação de esquema, novos transportes e abstrações auxiliares por reutilização das portas existentes. Persistindo excesso, devolver ao aval a redução necessária. Catálogo geral e autonomia ficam nas obras futuras. x_1_aval.txt:16-22; CLAUDE.md:277-281.
-
-## 10. Prova dos 100 pedidos
-
-- Proponho `eval/pedidos_operador.jsonl`, registros com `id`, turnos, data de referência, identidade fictícia de teste, ação esperada, campos normalizados, padrões, ambiguidades e resultado esperado de preparação. x_1_aval.txt:12.
-- Codex e sessão produzem seus gabaritos independentemente. Comparar antes de consultar modelo; divergências excluídas da nota e apresentadas em grupos de até dez. x_1_aval.txt:12.
-- Executor separado percorre o endpoint autenticado do core, sem chamar confirmação; compara ação, pessoa e todos os campos, inclusive ausentes e normalizados, com igualdade estrutural. Lote pontua escolha da ação. Duas rodadas com pelo menos 95% cada. x_1_aval.txt:12,21.
-- Exame atual importa `GOLDEN`, acrescenta `runs/geradas_hoje.json` e pergunta diretamente à mensageria. O arquivo novo fica fora dessa seleção; conferir també
-
-[truncado em 20000 de 23482 caracteres]
-
-_8616 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8617 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

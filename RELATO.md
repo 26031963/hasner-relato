@@ -20078,6 +20078,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 00:51:50 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:97f208d262 (1814 car., na trilha privada)
+
 **30/12 00:30:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fe2aaa88ed (696 car., na trilha privada)
 
 **29/12 23:56:59 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b6836139c4 (440 car., na trilha privada)
@@ -29600,3 +29602,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:45 medida CENTRAL-DE-ACAO-LISTA-F5, lista detalhada: de 23 a 29/12 a Central foi aberta 121 vezes e a lista detalhada nenhuma; o registro de acesso só guarda 7 dias, então a conta se repete em 06, 13 e 20/01 e a resposta de 30 dias sai em 22/01 (logs/CENTRAL-DE-ACAO-LISTA-F5/lista_detalhada/conta.sh)
 - 00:45 colhido UNIFORMES r_u4/r.rc (00:45 rc=1): a tela passou a carregar inteira e o teste chegou ao "limpar", que colava a página toda dentro da lista; consertado em 274bf9d51, prova r_u5 rodando e verificador armado atrás dela
 - 00:46 colhido ESCOPO-POR-BASE construtor_contasb3/r.rc (00:45 rc=0): a gaveta das contas ficou pronta, 139 de 150 de tela e 140 de 140 de teste; a sessão confere a praça inativa e monta a prova
+- 00:50 colhido FOLHA-GESTAO-ETAPA-4 leitura final do comboio seguinte: aprovada, nada segura; lista de 4 itens registrada no laudo
+- 00:50 colhido CENTRAL-DE-ACAO-LISTA-F5 leitura final dos botões da Resolver: aprovados os três elos; a frase "nenhuma regra muda" da mensagem era falsa e foi trocada pelas cinco mudanças que valem também para a Central
+- 00:50 ESCOPO-POR-BASE: contas, peças (A) e (B) juntas sobre o comboio seguinte (a6258e36a), leitura do alias numa definição só; tela 478 de 500 e teste 493 de 500; prova com 30 defeitos plantados largada
+- 00:52 colhido UNIFORMES r_u5/r.rc (00:51 rc=0): a tela dos uniformes passa inteira, e os cinco defeitos plantados foram pegos; o verificador lê agora
+- 00:52 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_f1/r.rc (00:51 rc=0): o botão Validar em lote fica só com o nome, 2 de 15 linhas de tela e 24 de 30 de teste; prova com 4 defeitos plantados largada, como quinto elo do comboio seguinte (26e187c65)
