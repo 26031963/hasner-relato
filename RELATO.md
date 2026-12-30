@@ -1,6 +1,7 @@
 ESPERANDO: a bateria de selos do comboio c56v, na VM; os dois construtores do Codex andam depois dela | pid=1208903 | arquivo=logs/CENTRAL-DE-ACAO-LISTA-F5/c56v/host/r.rc
-PAREI: ! CENTRAL-DE-ACAO-LISTA-F5 B3 | espera Ronald, só a lista da Resolver e as três peças de Contas atrás dela -- (11:06 30/12) o trem de sete leva duas peças da Central: os botões (elo 2) e a lista (elo 4). A leitura final reprovou os botões hoje cedo, por erro de poucos segundos entre o merge e a recarga; a cura foi feita e a leitura final nova APROVOU (final/laudo_c56v_botoes.md); a lista já estava aprovada (final/laudo_c56u_f5.md). A trava solta para uma árvore só, a dos botões, e recusaria a lista no meio do pouso. Falta só o seu gesto no terminal; o comando está na conversa. Sem ele sobem Rescisão, botões e Folha, e a lista espera com as Contas
+AVISO: CLEAR devido desde 11:19
 AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 75% depois; detalhe na secao Disco do ESTADO
+PAREI: ! CENTRAL-DE-ACAO-LISTA-F5 B3 | espera Ronald, só a lista da Resolver e as três peças de Contas atrás dela -- (11:06 30/12) o trem de sete leva duas peças da Central: os botões (elo 2) e a lista (elo 4). A leitura final reprovou os botões hoje cedo, por erro de poucos segundos entre o merge e a recarga; a cura foi feita e a leitura final nova APROVOU (final/laudo_c56v_botoes.md); a lista já estava aprovada (final/laudo_c56u_f5.md). A trava solta para uma árvore só, a dos botões, e recusaria a lista no meio do pouso. Falta só o seu gesto no terminal; o comando está na conversa. Sem ele sobem Rescisão, botões e Folha, e a lista espera com as Contas
 PAREI: ! GESTAO-DE-CAMPO-PAGINA-UNICA-F3 B3 | espera Ronald, só a página única da Gestão de Campo; as outras seguem -- (11:20 30/12) a leitura final reprovou de manhã, antes do clear das 09:35: soltar no próprio quadro tirava o supervisor; já recusa, com prova. A trava só solta sozinha com aprovação da mesma sessão, e aquela acabou. Falta o rearme no seu terminal; sem ele esta peça não sobe. A leitura final nova acontece do mesmo jeito.
 PAREI: ! UNIFORMES-PARTE-1 B3 | espera Ronald, só a tela Uniformes; as outras seguem -- (11:20 30/12) a leitura final reprovou de manhã, antes do clear das 09:35: os dois pontos da leitura já foram consertados, com prova. A trava só solta sozinha com aprovação da mesma sessão, e aquela acabou. Falta o rearme no seu terminal; sem ele esta peça não sobe. A leitura final nova acontece do mesmo jeito.
 PAREI: ! HAIKU-OPERADOR-FAZ B3 | espera Ronald, só os botões do chat; as outras seguem -- (11:20 30/12) a leitura final reprovou de manhã, antes do clear das 09:35: conta só do DP confirmava pelo chat o que a tela recusa; consertado, com prova. A trava só solta sozinha com aprovação da mesma sessão, e aquela acabou. Falta o rearme no seu terminal; sem ele esta peça não sobe. A leitura final nova acontece do mesmo jeito.
@@ -20107,6 +20108,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 11:31:59 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:df9ff6ab57 (616 car., na trilha privada)
+
 **30/12 11:07:13 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:31420cc0e2 (763 car., na trilha privada)
 
 **30/12 11:06:44 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:c5d8f12354 (1735 car., na trilha privada)
@@ -30296,3 +30299,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 11:27 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_gps3/r.rc (11:27 rc=9): parado por mim antes de começar, trocado pelo construtor_gps4, que leva junto o teste do mapa
 - 11:27 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: sinal da troca de posto e teste do mapa com o posto de hoje, dentro de 145 e 190 -> Codex construtor (construtor_gps4), anda quando a máquina soltar
 - 11:28 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 r_x1/r.rc (11:28 rc=0): 6 de 6 curas verdes sobre a tela Uniformes, 74 testes -> elo 5 do c57 provado
+- 11:32 colhido UNIFORMES r_x1m/r.rc (11:31 rc=0): 36 testes do mapa do código e das portas verdes na tela sem a pílula -> elo 4 do c57 pronto, menos leitura final
+- 11:33 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 r_x1m/r.rc (11:32 rc=0): 36 testes do mapa do código e das portas verdes na página única -> elo 5 do c57 pronto, menos leitura final
+- 11:33 c58 em rascunho: larguei na pista a prova da pílula dos Uniformes (UNIFORMES/r_y1) e a do conjunto motor novo, 2B, chat e batida (O280/r_c58r), para o trem não achar defeito só na suíte
+- 11:33 três linhas novas no BACKLOG: premissa do conferente de imports, devolver um só do mês arquivado, palavras da prévia
+- 11:34 colhido CENTRAL-DE-ACAO-LISTA-F5 r_gps2/r.rc (11:33 rc=1): os nove defeitos da gaveta pegos; caíram o teste antigo do mapa (vai no construtor_gps4) e um de navegador que lê a tela em 300 ms, por lentidão da pista 2 -> tudo se refaz na r_gps4
