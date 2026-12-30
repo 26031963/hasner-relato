@@ -1,3 +1,5 @@
+PAREI: censo-CENTRAL-DE-ACAO-LISTA-F5 | espera Codex
+
 AVISO: CLEAR devido desde 23:08
 AVISO AO RONALD (01:02 30/12): o arquivo por mês da folha está desenhado e espera a sua palavra; nada foi construído. Recomendo construir, com teto de 400 linhas de produto e 500 de teste, em duas partes: o servidor (260 e 320) e a gaveta com o Ver (140 e 180). Arquivar até 11/2026 tira da fila 3.165 dos 7.568 chamados vivos: 4 em 07/2026, 164 em 08/2026, 646 em 09/2026, 923 em 10/2026 e 1.428 em 11/2026. Desses, 48 têm mensagem que ninguém leu e 25 têm resposta sem decisão. Os 323 sem dia ficam de fora. Os 166 que sobraram: 164 nasceram na manhã de 22/10, por um defeito já consertado em 23/10 (app/chamados/reconciliador.py:1025); o comando que os encerra já existe e só roda com a sua palavra. Mês trancado e arquivado: devolver o mês tira só o arquivo, a tranca fica. Pessoa que mudou de empresa conta na empresa de hoje. Contrato: logs/CENTRAL-DE-ACAO-LISTA-F5/arquivo_mes/contrato/r.md e conferencia/r.md
 PAREI: ! UI-RESCISAO-V2 B3 | espera Ronald -- (01:36 30/12) a leitura final reprovou a Rescisão de 20:39 (a página aberta na véspera desligava com a data velha); você deu mais uma volta às 23:38, ela foi feita, e a leitura final nova APROVOU as duas partes (final/laudo_c53_nomes.md e laudo_c53_rescisao.md). A trava do pouso não abre sozinha porque a reprovação é da sessão anterior e a peça sobe em dois passos. Falta só o seu rearme; ela é a primeira de um comboio de sete (Rescisão, botões da Resolver, Folha e o lote da Central), que sobe assim que você rearmar e a bateria fechar
@@ -20080,6 +20082,22 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 01:42:17 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:18251b57c3 (1326 car., na trilha privada)
+
+**30/12 01:40:27 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:cd6cf6eca7 (651 car., na trilha privada)
+
+**30/12 01:38:18 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:84f02a3d4c (50 car., na trilha privada)
+
+**30/12 01:38:12 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:84f02a3d4c (50 car., na trilha privada)
+
+**30/12 01:38:06 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:84f02a3d4c (50 car., na trilha privada)
+
+**30/12 01:37:29 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:84f02a3d4c (50 car., na trilha privada)
+
+**30/12 01:37:23 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:84f02a3d4c (50 car., na trilha privada)
+
+**30/12 01:37:17 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:84f02a3d4c (50 car., na trilha privada)
+
 **30/12 01:34:24 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fc64ec79fe (347 car., na trilha privada)
 
 **30/12 01:14:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:43ecfec28d (1390 car., na trilha privada)
@@ -29653,3 +29671,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:33 colhido ESCOPO-POR-BASE r_ab1/r.rc (01:18 rc=1): superada por r_ab3 e r_ab4
 - 01:36 colhido PWA-FILA-OFFLINE-400 r_b1/r.rc (01:36 rc=9): parada por mim: a regra de rede do navegador do ensaio bloqueava 127.0.0.1; corrigido, e r_b2 roda só o ensaio no código certo antes dos defeitos
 - 01:36 colhido GERAL leitura final de b492c41eb: APROVADA, nada segura; 4 itens de lista para o passo 2 do htmx (CENTRAL-DE-ACAO-LISTA-F5/final/laudo_c54_f5.md)
+- 01:41 colhido PWA-FILA-OFFLINE-400 r_b2/r.rc (01:38 rc=1): o navegador agora entra; três quedas por envio a mais, que é o da segunda carga da página depois que o aplicativo se instala: defeito do ensaio, corrigido em 1 linha; r_b3 roda o ensaio e, verde, r_b4 roda os onze defeitos
