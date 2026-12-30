@@ -1,7 +1,205 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 23:18** · publicado em **29/12/2026 23:21** (UTC-3)
+> Ultima resposta processada: **29/12/2026 23:26** · publicado em **29/12/2026 23:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 23:26 · sessao 65138ee59aff · ESCOPO-POR-BASE · construtor · origem=Code
+
+Não construí o diff nesta passada. Nenhuma alteração ou execução de testes foi realizada. [nao verificado]
+
+**Entrega pendente:** D-1 a D-7 e RED R1 a R11. Numstat e certificação [nao verificado].
+
+## 29/12 23:22 · sessao 0b46b64eb162 · ESCOPO-POR-BASE · leitura · origem=Code
+
+RESUMO: achado | rotas 13 | casos 26 | proximo: fechar os RED e o teto da peça B | onde: app/core/views_contas_setores.py:264
+
+O escritor do miolo e os três atos de alias já existem. Os maiores trabalhos da peça B são a conversão coletiva, a leitura dos quadros, a reorganização da gaveta e o Desfazer. (`app/colaboradores/services/contas_setores.py:304`, `:343`, `:368`, `app/core/views_contas_setores.py:332`, `:466`)
+
+O dado fornecido informa 32 contas da equipe. A distribuição real por setor, estado e pessoa está [nao verificado]. O hash da cópia também está [nao verificado], pois a pasta não contém o repositório Git.
+
+## mapa
+
+| Item | Existe | Muda, sai ou falta |
+|---|---|---|
+| (4) Alto | Barra, atalhos, filtro universal | Cinco pílulas, busca com alias, praça e destino Campo. Saem os filtros visíveis de setor e estado e as três pílulas antigas. `app/core/views_contas_setores.py:33`, `:163`, `:406` |
+| (5) Faixa | Conversão individual e sugestão de código | Faixa sem código, conversão coletiva atômica, confirmação, classificação por clique ou arraste e motivo das recusas. `app/colaboradores/services/contas_setores.py:95`, `:316` |
+| (6) Quadros | Setores, códigos, ligações e criação | Cinco quadros de contas, criação por setor, busca de oito pessoas na linha, alias e etiquetas. `app/core/views_contas_setores.py:459`, `:466`, `app/colaboradores/services/contas_setores.py:324` |
+| (7) Gaveta | Gaveta genérica, atos, histórico e comparação | Blocos Pessoa, Entra com, Praça, Acesso, Cobertura, Senha e Histórico. Alias ainda sem formulário. `app/core/views_contas_setores.py:466`, `app/templates/core/config/_contas_setores_conta.html:24` |
+| (8) Praça | Seleção de praças elegíveis | Aceitar conjunto vazio na criação, classificação e edição. `app/colaboradores/services/contas_setores.py:132` |
+| (9) Desfazer | Revisão, trilha e Desfazer do quadro de módulos | Falta Desfazer de pessoa, alias e praça. Faltam confirmações de classificação e criação. `app/colaboradores/services/contas_setores.py:183`, `:579`, `app/core/respostas.py:195` |
+| (10) Setores e Atividades | Arraste, restauração, empréstimos, leitor de atos | Retirar duas notas, corrigir cor, acrescentar as frases dos novos atos e busca por alias. `app/core/views_contas_setores.py:305`, `:379`, `app/core/atos_de_gestao.py:399` |
+| (11) UI | Classes da casa, confirmação, filtro e gaveta | Reduzir botões azuis, prosa e listas extensas. Atualizar etiqueta do alto e testar as três larguras. `app/static/css/hasner-ponto.css:342`, `:368`, `app/templates/core/config/contas_setores.html:39` |
+
+O desenho x_5 serve para a disposição dos elementos. O aval x_1 prevalece nos contadores, conversão coletiva, limite de oito resultados, Desfazer e restrições de Campo. [nao verificado quanto à execução do desenho]
+
+## rotas — itens (4), (6), (7), (10)
+
+São seis rotas declaradas, com 13 formas de entrada e uso abaixo. `app/core/urls.py:52–57`
+
+Nos endereços abaixo, `P` significa `/configuracoes/contas-setores/`.
+
+| Endereço atual | Abre depois |
+|---|---|
+| 1. `P`, inclusive pelo hub, ou `?aba=contas` | Contas, com faixa e cinco quadros. `app/templates/core/config/hub.html:14` |
+| 2. `P?grupo=integrais`, `provisorias`, `paradas`, `bloqueadas` | Pílula correspondente, com a definição nova. `app/core/views_contas_setores.py:33` |
+| 3. `P?grupo=indefinidas`, `alteradas`, `sem_registro` | Indefinidas leva à faixa. As outras duas abrem Contas sem a pílula retirada. Recomendação de compatibilidade. `app/core/views_contas_setores.py:410` |
+| 4. `P?q=...&praca=...&estado=...` | Busca e praça cumulativas. Estado antigo pode continuar aceito pelo endereço, sem seletor visível. `app/core/views_contas_setores.py:415` |
+| 5. `P?setor=DP`, `SUP`, `GER`, `TI` ou `A decidir` | Quadro correspondente ou faixa sem código. Recomendação para os endereços antigos. `app/core/views_contas_setores.py:437` |
+| 6. `P?setor=CAMPO` | Quadro Campo, inclusive vindo de + Supervisor. `app/templates/core/partials/_supervisores_quadros.html:28` |
+| 7. `P?conta=<uid>&ver_como=SUP` | Contas com a gaveta aberta e comparação dentro de Acesso. `app/core/views_contas_setores.py:451` |
+| 8. `Pconta/<uid>/?ver_como=...` | Parcial da nova gaveta, preservando o identificador User. `app/core/views_contas_setores.py:564` |
+| 9. `Pconta/nova/` | Confirmação de criação. O + informa o setor correspondente. `app/core/views_contas_setores.py:572` |
+| 10. `P?aba=setores` | Aba Setores existente. `app/core/views_contas_setores.py:422` |
+| 11. `Pmodulo/<codigo>/` | Gaveta do módulo existente. `app/core/views_contas_setores.py:526` |
+| 12. `P?aba=atividades&dia=...&conta=...&q=...&estado=...` | Atividades com filtros atuais e busca adicional por alias. `app/core/views_contas_setores.py:379` |
+| 13. `Ppessoas/?q=...&especie=campo` e `Pacao/` | Busca inline e porta de gravação, respectivamente. `app/core/views_contas_setores.py:577`, `:585` |
+
+Todas as formas conservam `app=1` quando presente. A guarda atual serve às novas telas. `app/core/views_contas_setores.py:104`, `:408`, `app/templates/core/config/contas_setores.html:194`
+
+## leitores — itens (4), (5), (6), (7)
+
+### Definição dos conjuntos
+
+| Número ou etiqueta | Definição pelo aval x_1 | Fonte na cópia |
+|---|---|---|
+| Sem pessoa | Conta com código e sem ligação viva | `app/colaboradores/services/estrutura.py:413` |
+| Integrais | Conta com acesso integral, observadas as exclusões de bloqueio | `app/core/views_contas_setores.py:273` |
+| Provisórias | Marca de troca obrigatória, fora Campo e bloqueadas | `app/core/views_contas_setores.py:270–281` |
+| Paradas | Conta ativa cujo último acesso tem pelo menos 60 dias ou nunca entrou, fora Campo e preparação | `app/core/views_contas_setores.py:127`, `:278`, `app/core/credenciais.py:313` |
+| Bloqueadas | Conta inativa por bloqueio, fora Campo e preparação | `app/core/views_contas_setores.py:280`, `app/core/credenciais.py:313` |
+| Sem código | Conta ativa sem `ContaEquipe`. A bloqueada sem código aparece apenas na seleção Bloqueadas | `app/core/views_contas_setores.py:134`, `:273` |
+| Cinco quadros | Uma conta com código pertence ao quadro de seu setor gravado | `app/colaboradores/models.py:755` |
+| Pessoa desligada | Titular vivo cuja situação é desligado | `app/colaboradores/services/desligamento.py:29` |
+| Cobrindo | Cobertura vigente sobre a ligação viva | `app/colaboradores/queries.py:107` |
+| Na virada | Conta interna criada em preparação | `app/core/credenciais.py:313` |
+| Alias | Reserva ativa daquela conta | `app/colaboradores/services/contas_setores.py:155` |
+
+**Achado.** Hoje toda conta inativa vira Bloqueada na lista, inclusive a criada para a virada. Nunca ter entrado também ainda não caracteriza Parada. Ambas as condições precisam mudar. Campo bloqueada conserva sua etiqueta no quadro, embora fique fora do contador Bloqueadas. `app/core/views_contas_setores.py:273–281`, aval x_1 (4).
+
+### Uma leitura para a tela
+
+- Aproveitar `_fotografia`: contas, setores, ligações, coberturas, praças e revisão já são carregados juntos. Acrescentar reservas de nomes em lote, inclusive a existência de reserva anterior, e o posto da pessoa. `app/core/views_contas_setores.py:124`, `:332`
+- Formar um universo único em memória, aplicar `q` e praça com o filtro universal e depois selecionar a pílula, a faixa e os cinco quadros. `app/core/filtro.py:19–30`, `app/docs/LEIS-UI.md:12`
+- A admissibilidade da classificação deve sair da regra do escritor, com os fatos carregados em lote. Chamar `atos_da_conta` para cada linha produz consultas por conta. `app/colaboradores/services/contas_setores.py:202`
+- Usar `alias_da_conta` como está na gaveta e nos atos. Na lista, carregar de uma vez o mesmo fato, `NomeReservadoConta.alias_ativo`. `app/colaboradores/services/contas_setores.py:155`, `app/colaboradores/models.py:770`
+- A lista de Contas pode deixar de chamar `acesso_hoje` 33 vezes por conta. A comparação fica em Acesso na gaveta, como manda o item (7). Conservar `acesso_hoje` para a gaveta, a sonda e seus testes. `app/core/views_contas_setores.py:192`, `:264`, `:482`
+- Busca inline pela porta `qs_colaborador`, com pessoas ativas e livres da espécie correspondente, cargo, posto e limite de oito. Hoje retorna até 50 nomes. `app/core/busca.py:116`, `app/colaboradores/services/estrutura.py:516`, `app/core/views_contas_setores.py:459`, `app/colaboradores/models.py:323`
+
+### Fechamentos obrigatórios
+
+- O tamanho da faixa mais os cinco totais dos quadros fecha com o total visível. Cada conta aparece uma vez. `app/docs/LEIS-UI.md:12`
+- O número da pílula fecha com a soma das linhas que ela mostra, considerando busca e praça. As pílulas podem se cruzar entre si. `app/core/views_contas_setores.py:159`, `app/core/filtro.py:19`
+- Uma conta com várias praças continua contando uma vez. `app/colaboradores/models.py:785`
+- Cada módulo aparece uma vez nos blocos de comparação, totalizando 14. As 33 respostas continuam saindo de `tem_acao`. `app/core/views_contas_setores.py:192`, `:228`, `:251`
+- O número de consultas precisa permanecer fixo com mais contas e mais pessoas ligadas. O teste atual isola o custo das consultas internas ao juiz por um mock. A constância real precisa ser provada. `app/core/tests/test_contas_setores_sombra.py:185`
+
+## escritores — itens (5) a (9)
+
+A porta HTTP existente é `Pacao/`. A regra de admissibilidade está em `atos_da_conta`, e a gravação passa pelo escritor de contas. `app/core/views_contas_setores.py:585`, `app/colaboradores/services/contas_setores.py:202`
+
+| Ato | Escritor existente ou necessário |
+|---|---|
+| Dar código | `classificar_conta`, existente. `app/colaboradores/services/contas_setores.py:316` |
+| Converter coletivamente | Falta entrada coletiva no mesmo escritor, reutilizando `_classificar` e `_conversao`. `app/colaboradores/services/contas_setores.py:95`, `:304` |
+| Criar | `criar_conta`, existente. `app/colaboradores/services/contas_setores.py:324` |
+| Vincular | `definir_pessoa`, ação interna `atribuir`. `app/colaboradores/services/contas_setores.py:415` |
+| Trocar | `definir_pessoa`, ação `trocar`. Mesmo período histórico e mesmas travas. `app/colaboradores/services/contas_setores.py:396` |
+| Liberar | `definir_pessoa`, ação `liberar`. `app/colaboradores/services/contas_setores.py:415` |
+| Praça | `definir_pracas`, existente. `app/colaboradores/services/contas_setores.py:378` |
+| Dar alias | `dar_alias`, existente. Falta ligá-lo à tela. `app/colaboradores/services/contas_setores.py:343` |
+| Tirar alias | `tirar_alias`, existente. Falta ligá-lo à tela. `app/colaboradores/services/contas_setores.py:368` |
+| Redefinir e Exigir | `agir_credencial`, existente. `app/colaboradores/services/contas_setores.py:442` |
+| Bloquear e Reativar | `agir_credencial`, inclusive troca obrigatória de titular desligado. `app/colaboradores/services/contas_setores.py:451` |
+| Promover e Rebaixar | `agir_credencial`, existente. `app/colaboradores/services/contas_setores.py:467` |
+| Cobrir e Encerrar | Portas existentes. `app/colaboradores/services/contas_setores.py:611`, `:635` |
+
+### Revisão, conversão e trilha
+
+O decorador `_ato` abre transação, trava a revisão e grava antes e depois com trilha estrita. Uma falha reverte a gravação. `app/colaboradores/services/contas_setores.py:176–199`
+
+A conversão coletiva deve mostrar a lista de códigos previstos, reler as contas sob a trava, aplicar `_classificar` para todos os alvos admissíveis e registrar o conjunto convertido na mesma transação. A revisão avança uma vez. Nenhuma classificação parcial permanece se houver recusa. `app/colaboradores/services/contas_setores.py:95`, `:183`, `:304`, `app/docs/LEIS.md:65`
+
+### Desfazer
+
+O modelo da casa é buscar a fotografia na trilha, conferir a revisão e executar o inverso. `app/colaboradores/services/contas_setores.py:579`
+
+| Ato original | Ato contrário |
+|---|---|
+| Vincular | `definir_pessoa`, Liberar |
+| Trocar | `definir_pessoa`, Trocar para o titular anterior |
+| Liberar | `definir_pessoa`, Vincular o titular anterior |
+| Dar alias | `tirar_alias` |
+| Tirar alias | `dar_alias`, com a grafia registrada antes |
+| Alterar praça | `definir_pracas`, com o conjunto anterior |
+
+Fontes dos atos inversos: `app/colaboradores/services/contas_setores.py:343`, `:368`, `:378`, `:415`.
+
+O servidor recebe a referência ao ato da trilha e a revisão. O inverso passa pela porta original, inclusive suas travas. A confirmação não pode substituir a fotografia registrada. `app/colaboradores/services/contas_setores.py:159`, `:183`, `:579`
+
+**Dois achados.**
+
+- A fotografia atual de `definir_pessoa` não registra se uma cobertura foi encerrada. É necessário obter esse fato na transação original para suprimir Desfazer, inclusive quando a cobertura aberta já chegou à data final. `app/colaboradores/services/contas_setores.py:159`, `app/colaboradores/services/estrutura.py:628`, `app/colaboradores/services/cobertura_setor.py:46`
+- Um nome legado convertido pode ter formato que `dar_alias` hoje recusaria ao restaurá-lo. O aval x_1 (2) permite restaurar a reserva própria. A eventual existência desses nomes nas 32 contas está [nao verificado]. O conflito pertence à peça A, pois B recebeu a determinação de reutilizar seus atos como estão. `app/colaboradores/services/contas_setores.py:308`, `:343–364`
+
+Código, criação, senha, bloqueio, reativação e mudança de acesso integral ficam sem Desfazer. A confirmação de Trocar e Liberar deve conservar as condições existentes e as travas de estrutura. `app/colaboradores/services/contas_setores.py:242`, `:396`, `app/colaboradores/services/estrutura.py:583`
+
+### Praça opcional
+
+Alterar `_pracas` para aceitar o conjunto vazio e conservar a validação de cada identificador informado. `_gravar_pracas` já consegue gravar zero praças. O modelo também admite conta sem linha em `ContaPraca`. `app/colaboradores/services/contas_setores.py:132–146`, `app/colaboradores/models.py:785`
+
+A ausência de `pracas` no formulário precisa ter significado explícito em `acao`, pois hoje `None` também representa operação que não informou praça. `app/core/views_contas_setores.py:600`, `app/colaboradores/services/contas_setores.py:427`
+
+## para a obra de trás — itens (6), (8)
+
+A porta compartilhada deve continuar sendo `criar_conta`, recebendo opcionalmente a pessoa do cadastro. O + atual pode criar uma conta vaga. A F3 chama a mesma função com a pessoa escolhida.
+
+Na criação composta, a reserva do nome, a conta, as praças, a credencial e a ligação são gravadas na mesma transação e revisão, reutilizando o escritor de ligação. `app/colaboradores/services/contas_setores.py:183`, `:324`, `:396`, `app/colaboradores/services/estrutura.py:521`
+
+A previsão deve compartilhar o cálculo de `_codigo`. Hoje essa função também adianta `proximo_numero`. Separar o cálculo do próximo código da gravação do avanço permite apresentar a previsão sem consumir o número. Na confirmação, a revisão e a disponibilidade são conferidas novamente sob a trava. `app/colaboradores/services/contas_setores.py:105–129`
+
+Essa extensão deve conservar o único ponto de criação de usuário da equipe declarado no censo de privilégios. `app/core/portas.py:568`
+
+## transições — 26 casos RED
+
+| Caso | Resposta certa pelo aval |
+|---|---|
+| R01 — JSP04 ativa | Converter em SUP04, com alias JSP04, mesma conta. `app/colaboradores/services/contas_setores.py:95`, `:304` |
+| R02 — conversão DP e Gerência | Preservar número obrigatório e gerar GER01 no caso previsto. `app/colaboradores/services/contas_setores.py:95` |
+| R03 — conta do próprio dono | Fica fora da conversão, com motivo visível. `app/core/credenciais.py:287` |
+| R04 — conta protegida ou login pessoal | Aparece ao fim da faixa com motivo, sem ação de dar código. `app/colaboradores/services/contas_setores.py:202` |
+| R05 — recusa no meio da conversão | Zero contas convertidas, reservas e revisão conservadas. `app/colaboradores/services/contas_setores.py:183` |
+| R06 — código obrigatório ocupado | Recusa integral. `app/colaboradores/services/contas_setores.py:105` |
+| R07 — classificação por clique | Confirmação antes de gravar o código definitivo. `app/colaboradores/services/contas_setores.py:316` |
+| R08 — classificação por arraste | Mesmo ato e confirmação de R07. Campo recusa classificação de conta existente. `app/colaboradores/services/contas_setores.py:86` |
+| R09 — + interno | Cria próximo código, provisória exibida uma vez e etiqueta Na virada. `app/colaboradores/services/contas_setores.py:324`, `app/core/credenciais.py:313` |
+| R10 — + Campo | Conta de Campo, sem senha e sem alias. O vínculo com pessoa do cadastro habilita Campo. `app/colaboradores/services/estrutura.py:521`, `app/core/credenciais.py:345` |
+| R11 — criar ou classificar sem praça | Sucesso. Aval x_1 (8), alteração em `app/colaboradores/services/contas_setores.py:132` |
+| R12 — retirar última praça | Sucesso e possibilidade de Desfazer. Aval x_1 (8), `app/colaboradores/services/contas_setores.py:378` |
+| R13 — procurar e vincular | Até oito resultados elegíveis, com cargo e posto. Aval x_1 (6), `app/core/views_contas_setores.py:459` |
+| R14 — De fora em conta interna | Usa o nome digitado. `app/colaboradores/services/estrutura.py:545` |
+| R15 — De fora em Campo | Ação ausente e recusa do escritor. `app/colaboradores/services/estrutura.py:552` |
+| R16 — pessoa já ligada à mesma espécie | Recusa. `app/colaboradores/services/estrutura.py:568` |
+| R17 — pessoa com interna e Campo | As duas ligações convivem. `app/colaboradores/services/estrutura.py:568` |
+| R18 — trocar ou liberar Campo com posto | Recusa com motivo. `app/colaboradores/services/estrutura.py:583` |
+| R19 — revisão velha | Recusa para atualizar a tela, sem perda de alteração. `app/colaboradores/services/contas_setores.py:189` |
+| R20 — pessoa saiu depois do ato | Desfazer recusa. `app/colaboradores/services/estrutura.py:521`, aval x_1 (9) |
+| R21 — ato encerrou cobertura | Aviso sem Desfazer. `app/colaboradores/services/estrutura.py:628`, aval x_1 (9) |
+| R22 — alias dado, retirado e restaurado | Usa os mesmos escritores, conserva revisão e reserva própria. `app/colaboradores/services/contas_setores.py:343`, `:368` |
+| R23 — clique duplo | Uma gravação e uma revisão. Segundo pedido obsoleto recusado. `app/colaboradores/services/contas_setores.py:183`, `app/docs/LEIS-UI.md:56` |
+| R24 — pílulas | Conta nunca usada é Parada, preparação e Campo saem das duas pílulas determinadas pelo aval. `app/core/views_contas_setores.py:264`, aval x_1 (4) |
+| R25 — 375 px | Quadros, busca, confirmação e gaveta sem rolagem lateral. `app/core/tests/test_smoke_contas_setores.py:141`, aval x_1 (11) |
+| R26 — duas cascas | Percurso completo em `base.html` e `base_app.html`, também em 1920 e 1366 px. `app/core/tests/test_smoke_contas_setores.py:141`, aval x_1 Pronto |
+
+## restos — itens (4), (7), (10), (11)
+
+- Tabela antiga, cabeçalhos, barra de quadrinhos, legenda, coluna de acesso pelo nome antigo e textos repetidos de praça. `app/templates/core/config/_contas_setores_contas.html:1–44`
+- Busca de 50 opções, campo separado para nome externo e todos os formulários empilhados. `app/core/views_contas_setores.py:459`, `app/templates/core/config/_contas_setores_conta.html:24–53`
+- `GRUPOS` antigos, seletor de setor, estados visíveis, `linha.antigo` e lógica de comparação da lista. Verificar os consumidores antes de retirar `_resumo`, `ganha`, `perde` e `_codigo_novo`. `_codigo_novo` também é usado em Atividades. `app/core/views_contas_setores.py:33`, `:149`, `:251`, `:379`
+- CSS de tabela que só atende Contas, lembrando que Atividades ainda usa tabela. `app/templates/core/config/contas_setores.html:8–34`
+- Frases “Só deste setor” e “Configuração para a virada” nos cartões e gaveta de módulo. `app/core/views_contas_setores.py:321`, `app/templates/core/config/_contas_setores_setores.html:2`, `app/templates/core/config/_contas_setores_modulo.html:8`
+- Ajustar a etiqueta do alto para informar que os setores ainda não mudam o acesso. `app/templates/core/confi
+
+[truncado em 20000 de 27922 caracteres]
 
 ## 29/12 23:18 · sessao 7215b8454002 · FOLHA-GESTAO-ETAPA-4 · construtor · origem=Code
 
@@ -1548,451 +1746,4 @@ RESUMO: bloqueia 1 | fila 3 | proximo: registrar etapa 3 e rodar a suite inteira
 - Tetos respeitados pelo diff fornecido, com 26 linhas de produto e 80 de teste. `app/templates/chamados/painel_gestao.html:254`, `app/chamados/views.py:858`, `app/chamados/tests/test_resolver.py:147`, `app/chamados/tests/test_smoke_central_abre_resolver.py:1`
 - Suite inteira do topo novo ainda pendente, conforme x_9. Resultado final [nao verificado]. [nao verificado]
 
-## 29/12 22:41 · sessao 9eae77826a3a · O280 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 2 | proximo: rodar suite inteira do topo novo | onde: x_9_suite.txt:4 [nao verificado]
-
-**1. Contas pela regra**
-
-- **Regra 25:** L-035 manda respeitar a prorrogação cadastrada. L-036 fixa a hora em 60 minutos. `app/docs/LEIS.md:85-86`.
-- Trabalhado = 780 − 60 = 720 min. Previsto = 720 − 60 = 660 min. HE50 = 60 min.
-- Noturno com prorrogação = 600 − 60 = 540 min. A extra das 07h às 08h é inteiramente noturna: 60 min. Sem prorrogação, o noturno cai para 360 min e a extra noturna para zero. `test_o280_bateria_da_lei.py:4509-4552`.
-- **Regra 51:** segunda tem 540 − 480 = 60 min de HE. Terça tem 570 − 480 = 90 min. Sexta tem 300 min de dobra, excluídos pelo aval. Reflexo = 150 ÷ 5 × 2 = **60 min**, inclusive no controle sem feriado. `test_o280_bateria_da_lei.py:1562-1615`, `x_3_regra51.txt:1`.
-- Os dois resultados legais são constantes calculadas previamente. `test_o280_bateria_da_lei.py:1598,4523`.
-
-**2. Pino e gêmeo**
-
-- Correto. O pino exige (60, 60) e o gêmeo exige (0, 0), nas duas portas. Se houver cura, o pino dará sucesso inesperado e o gêmeo falhará. `test_o280_bateria_da_lei.py:50-61,4507-4538`.
-- O defeito está no recorte isolado da extra, que perde a passagem anterior às 05h. As duas portas usam a mesma função. `motor_calculo_v2.py:107-116,473-480`, `calculador/regras.py:956-970`.
-
-**3. Cadastro, batidas e calendário**
-
-- F4d cadastra CCT vigente, ativa a régua, afasta a hora reduzida, confere a fonte e exercita o N12 real em dia de trabalho. `test_o280_bateria_da_lei.py:1182-1186,4554-4596`.
-- F12 usa COM 5x2, confirma cinco dias trabalhados, uma semana com DSR válido e 300 minutos trabalhados na sexta, com a dobra efetivamente presente. `test_o280_bateria_da_lei.py:1173-1177,1562-1597`.
-- Datas fixas, feriados explícitos e relógios congelados nos cinco testes. `test_o280_bateria_da_lei.py:1562-1615,4507-4583`. [nao verificado]
-
-**4. Defeitos plantados**
-
-- Regra 51 confirmada: inclusão da dobra dá 180 min, um repouso dá 30 min e divisão por sete dá 42,857 min. O controle sem feriado resistiu ao primeiro defeito. `x_4_prova.txt:4-15`.
-- Regra 25: M1 inverteu o pino e derrubou o gêmeo. M2 derrubou o gêmeo e M3 derrubou o controle sem prorrogação. `x_4_prova.txt:2`.
-- **Fila 1:** faltam as asserções numéricas dos defeitos F4d para confirmar o motivo exato de cada queda. [nao verificado].
-- As curas fornecidas registram 183 e 185 testes verdes, com 14 falhas esperadas. `x_4_prova.txt:1,3`. [nao verificado]
-
-**5. Cobertura da regra 51**
-
-- **Fila 2:** F12 cobre a conta comercial, que sobrescreve a geral. Falta nesta fatia um caso que cobre a exclusão da dobra diretamente na conta geral. `motor_calculo_v2.py:3096-3118,3944-3989`.
-
-**6. Integridade da fatia**
-
-- Pelo diff fornecido, nenhum teste antigo saiu ou afrouxou e nenhum produto mudou. Foram acrescentadas 2 + 10 + 55 + 91 = 158 linhas, dentro do teto de 180. `x_1_diff.patch:1-4`, `x_2_aval.txt:1`. [nao verificado]
-- A comparação independente pelo Git ficou indisponível porque a base indicada não está acessível. [nao verificado].
-- O pouso segue condicionado à suite inteira do topo novo. `x_9_suite.txt:4`. [nao verificado]
-
-## 29/12 22:41 · sessao 6f9a4133f0d9 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
-
-RESUMO: achado | proximo: rodar a sonda em producao | onde: app/chamados/services/regularizacao_ext.py:351
-
-```python
-# CENTRAL-DE-ACAO-LISTA-F5
-# Executar com bash bin/sonda_leitura.sh <arquivo.py>
-# Entrada pelo shell Django: bin/sonda_leitura.sh:239.
-# Resultados de producao, tempo de execucao e identidade Git:
-# [nao verificado].
-
-import signal
-from datetime import timedelta
-from time import monotonic
-from types import SimpleNamespace
-
-inicio = monotonic()
-
-from django.contrib.auth import get_user_model
-from django.db import connection, transaction, OperationalError
-from django.db.models import Q, F, Count
-from django.utils import timezone
-
-from core.models import LogAuditoria
-from chamados.models import (
-    ChamadoColaborador,
-    FollowupChamado,
-    RegularizacaoExterna,
-    PerguntaDisputa,
-)
-from chamados.views import GRUPOS_GESTOR, _is_gestor
-from chamados.utils import pode_agir_chamado
-from chamados.services.materializacao import perguntas_prontas_da_disputa
-from chamados.services.painel import qs_vivos
-from chamados.services import resolver, resolver_lavrado
-from chamados.views_resolver import _leitura_get
-from chamados.catalogo.modulos import MOTIVO_BATIDA
-from colaboradores.mixins import tem_acao
-from colaboradores.models import Posto
-from colaboradores.queries import empresas_visiveis
-from ponto.worklist import coletar_gaps_dp, agrupar_por_posto
-from ponto.management.commands.reconciliar_fantasmas import MODULOS_ALVO
-
-
-class PrazoE(BaseException):
-    pass
-
-
-def limite_e(signum, frame):
-    raise PrazoE("Prazo da comparacao integral atingido")
-
-
-def limite_total(signum, frame):
-    raise SystemExit("Prazo total atingido. Sonda incompleta.")
-
-
-agora = timezone.now()
-corte30 = agora - timedelta(days=30)
-corte90 = agora - timedelta(days=90)
-User = get_user_model()
-
-signal.signal(signal.SIGALRM, limite_total)
-signal.setitimer(
-    signal.ITIMER_REAL, max(0.001, 52 - (monotonic() - inicio))
-)
-
-with transaction.atomic():
-    with connection.cursor() as cursor:
-        cursor.execute(
-            "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
-        )
-        cursor.execute("SET LOCAL statement_timeout = '5s'")
-
-    # A — Eventos efetivos de atribuicao.
-    # A nota e a auditoria nascem quando mudou o responsavel.
-    # app/chamados/views.py:1152-1163
-    # A auditoria pode falhar: app/core/auditoria.py:22.
-    # Conferir as duas trilhas sem somar uma a outra.
-
-    auditoria = LogAuditoria.objects.filter(
-        modelo="ChamadoColaborador",
-        criado_em__range=(corte30, agora),
-    )
-
-    notas = FollowupChamado.objects.filter(
-        autor_tipo="sistema",
-        criado_em__range=(corte30, agora),
-    )
-
-    print(
-        "A ultimos_30_dias"
-        f" assumir_auditoria={auditoria.filter(acao='assumir').count()}"
-        f" liberar_auditoria={auditoria.filter(acao='liberar').count()}"
-        f" assumir_notas={notas.filter(conteudo__startswith='👤 Chamado assumido por ').count()}"
-        f" liberar_notas={notas.filter(conteudo__startswith='🔓 Chamado liberado por ').count()}"
-        " app/chamados/views.py:1152-1163",
-        flush=True,
-    )
-
-    # B — Regularizacao externa.
-    # Existe data de criacao.
-    # app/chamados/models.py:5476-5498
-    # O envio altera o status e dispara push, sem trilha datada [nao verificado]
-    # vinculada ao lote.
-    # app/chamados/services/regularizacao_ext.py:351-356
-    # app/chamados/views_regularizacao.py:158-188
-
-    criados = RegularizacaoExterna.objects.filter(
-        criada_em__range=(corte90, agora)
-    ).count()
-
-    print(
-        f"B lotes_criados_90_dias={criados}"
-        " lotes_enviados_90_dias=[nao verificado: sem trilha datada]"
-        " app/chamados/models.py:5496"
-        " app/chamados/services/regularizacao_ext.py:351",
-        flush=True,
-    )
-
-    # C — Mesmo teste do botao, inclusive a permissao contextual. [nao verificado]
-    # Universo: chamados de ancora abertos nos quais pelo menos
-    # um gestor ativo pode agir.
-    # app/templates/chamados/partials/modal_fio.html:684
-    # app/chamados/views.py:47-50
-    # app/chamados/utils.py:76-80
-
-    gestores = User.objects.filter(is_active=True).filter(
-        Q(is_staff=True) | Q(groups__name__in=GRUPOS_GESTOR)
-    ).distinct().order_by("-is_superuser", "-is_staff", "pk")
-
-    gestores = [u for u in gestores if _is_gestor(u)]
-
-    ancoras = list(ChamadoColaborador.objects.filter(
-        categoria="ancora_limbo",
-        status_local="aberto",
-    ))
-
-    com_botao = sum(
-        any(pode_agir_chamado(u, ch) for u in gestores)
-        for ch in ancoras
-    )
-
-    print(
-        f"C ancoras_abertas={len(ancoras)}"
-        f" com_botao_para_algum_gestor_ativo={com_botao}"
-        " app/templates/chamados/partials/modal_fio.html:684"
-        " app/chamados/utils.py:76",
-        flush=True,
-    )
-
-    # D — Inventario real do materializador.
-    # O seletor recebe .perguntas e aplica a regra inteira.
-    # Passar o queryset de todas as perguntas permite contar em lote.
-    # app/chamados/services/materializacao.py:2445-2458
-    # app/chamados/services/materializacao.py:2539
-    # Sao entradas do materializador. O ato ainda possui guardas
-    # e pode recusar a gravacao:
-    # app/chamados/services/acoes_disputa.py:174
-    # app/chamados/services/materializacao.py:2559-2565
-
-    prontas = perguntas_prontas_da_disputa(
-        SimpleNamespace(perguntas=PerguntaDisputa.objects.all())
-    )
-
-    abertas = Q(disputa__fechada_em__isnull=True)
-
-    saldo = prontas.aggregate(
-        perguntas=Count("pk"),
-        perguntas_abertas=Count("pk", filter=abertas),
-        disputas_abertas=Count(
-            "disputa_id", filter=abertas, distinct=True
-        ),
-    )
-
-    print(
-        f"D perguntas_prontas_total={saldo['perguntas']}"
-        f" em_disputas_abertas={saldo['perguntas_abertas']}"
-        f" em_disputas_fechadas={saldo['perguntas'] - saldo['perguntas_abertas']}"
-        f" disputas_abertas_com_saldo={saldo['disputas_abertas']}"
-        " app/chamados/services/materializacao.py:2450"
-        " app/chamados/services/materializacao.py:2539",
-        flush=True,
-    )
-
-    # F — Preparada antes de E para preservar a contagem se E
-    # atingir seu limite.
-    # Porta administrativa:
-    # app/chamados/views_disputa_admin.py:38
-    # app/chamados/services/acoes_disputa.py:275
-    # Permissao efetiva: app/colaboradores/mixins.py:348-371.
-    # Entradas: last_login e trilha de login da propria casa.
-    # app/core/views.py:62-73
-    # app/core/views_contas_setores.py:124-130
-
-    admins = list(
-        User.objects.filter(is_active=True).filter(
-            Q(is_staff=True) | Q(groups__name="admin_ti")
-        ).distinct()
-    )
-
-    sem_saude = [
-        u for u in admins
-        if not tem_acao(u, "ver_saude_sistema")
-    ]
-
-    entraram = {
-        u.pk for u in sem_saude
-        if u.last_login and corte30 <= u.last_login <= agora
-    }
-
-    entraram.update(
-        LogAuditoria.objects.filter(
-            modelo="User",
-            acao="login",
-            usuario_id__in=[u.pk for u in sem_saude],
-            objeto_id=F("usuario_id"),
-            criado_em__range=(corte30, agora),
-        ).order_by().values_list("usuario_id", flat=True).distinct()
-    )
-
-    linha_f = (
-        f"F contas_ativas_staff_ou_admin_ti={len(admins)}"
-        f" sem_ver_saude_sistema={len(sem_saude)}"
-        f" dessas_entraram_30_dias={len(entraram)}"
-        " app/chamados/views_disputa_admin.py:38"
-        " app/chamados/services/acoes_disputa.py:275"
-        " app/colaboradores/mixins.py:348"
-        " app/core/views.py:73"
-    )
-
-    # E — Cobertura da pagina de inconsistencias.
-    # O juiz da pagina consulta a ata por chamado e dia.
-    # app/ponto/worklist.py:38-78
-    # app/escala/services/leitor_celula.py:494
-    # O custo integral em producao esta [nao verificado].
-    #
-    # Comecar pelo universo candidato e pela particao real.
-    # Se houver tempo, chegar a comparacao integral das duas telas.
-
-    candidatos = set(
-        qs_vivos().filter(
-            modulo_origem__in=MODULOS_ALVO
-        ).order_by().values_list("pk", flat=True)
-    )
-
-    linha_e = (
-        f"E chamados_vivos_candidatos_a_worklist={len(candidatos)}"
-        " app/ponto/worklist.py:38-48"
-        " app/chamados/services/painel.py:135"
-    )
-
-    sinal_anterior = signal.signal(signal.SIGALRM, limite_e)
-    signal.setitimer(
-        signal.ITIMER_REAL,
-        max(0.001, 44 - (monotonic() - inicio)),
-    )
-
-    try:
-        with transaction.atomic():
-            lados = resolver.chamados_por_lado(agora)
-
-            linha_e = (
-                f"E chamados_vivos_candidatos_a_worklist={len(candidatos)}"
-                f" candidatos_sem_lado_na_resolver={len(candidatos - lados.keys())}"
-                " app/ponto/worklist.py:38-48"
-                " app/chamados/services/resolver.py:42"
-            )
-
-            gaps, sem_class = coletar_gaps_dp()
-            agrupado = agrupar_por_posto(gaps)
-
-            total_gaps = sum(b["total"] for b in agrupado)
-            ids_gaps = {
-                pk for _, _, _, _, pks in gaps for pk in pks
-            }
-
-            linha_e = (
-                f"E gaps_reais_da_worklist={total_gaps}"
-                f" chamados_dos_gaps={len(ids_gaps)}"
-                f" chamados_dos_gaps_sem_lado={len(ids_gaps - lados.keys())}"
-                f" entradas_sem_classificar={len(sem_class)}"
-                " app/ponto/worklist.py:38"
-                " app/chamados/services/resolver.py:42"
-            )
-
-            # Mesma escolha da tela entre fotografia e leitura viva.
-            # app/chamados/views_resolver.py:324-329
-            # Ver todos remove o periodo inicial: :125-139.
-            # HE nao integra a comparacao de chamados de Batida.
-
-            empresas = list(empresas_visiveis())
-
-            leitura, _, _, _ = _leitura_get(
-                {"ver_todos": "1"},
-                agora=agora,
-                empresas=empresas,
-                legado=True,
-            )
-
-            dados, integral = resolver_lavrado.fila(
-                leitura["entradas"],
-                leitura["empresa"],
-                None,
-                agora,
-                user=None,
-                empresas=empresas,
-            )
-
-            if dados is None:
-                dados = resolver.fila(
-                    leitura["entradas"],
-                    leitura["empresa"],
-                    None,
-                    agora,
-                    user=None,
-                )
-
-            # Considerar Batida nos dois lados e todas as paginas.
-            # app/chamados/services/resolver.py:112
-            # app/chamados/services/resolver.py:191
-
-            casos = [
-                c for lado in resolver.LADOS
-                for c in resolver.do_quadro(
-                    dados["vivos"], lado, MOTIVO_BATIDA
-                )
-                if c["chamado"] is not None
-            ]
-
-            ids_lista = {c["chamado"].pk for c in casos}
-            ids_resolver = {
-                c["chamado"].pk for c in casos
-                if c["lado"] == resolver.RESOLVER
-            }
-
-            # A worklist devolve o rotulo do posto.
-            # Comparar chamado, dia e esse mesmo rotulo.
-            # app/ponto/worklist.py:55-76
-            # app/colaboradores/models.py:277
-
-            postos = Posto.objects.filter(
-                pk__in={c["posto"].pk for c in casos if c["posto"]}
-            ).select_related("empresa")
-
-            rotulos = {p.pk: str(p) for p in postos}
-
-            chaves = {
-                (
-                    c["chamado"].pk,
-                    c["dia"],
-                    rotulos[c["posto"].pk] if c["posto"] else None,
-                )
-                for c in casos
-            }
-
-            gaps_sem_equivalente = sum(
-                not chaves.intersection(
-                    (pk, dia, posto) for pk in pks
-                )
-                for posto, _, dia, _, pks in gaps
-            )
-
-            linha_e = (
-                f"E gaps_reais_da_worklist={total_gaps}"
-                f" chamados_dos_gaps={len(ids_gaps)}"
-                f" chamados_ausentes_do_lado_resolver={len(ids_gaps - ids_resolver)}"
-                f" chamados_ausentes_dos_dois_lados={len(ids_gaps - ids_lista)}"
-                f" gaps_sem_caso_no_mesmo_dia_e_posto={gaps_sem_equivalente}"
-                f" entradas_sem_classificar={len(sem_class)}"
-                f" leitura_lavrada={int(integral is not None)}"
-                " app/ponto/worklist.py:38"
-                " app/colaboradores/views.py:3405-3411"
-                " app/chamados/views_resolver.py:324-329"
-            )
-
-    except PrazoE:
-        linha_e += (
-            " comparacao_integral=[nao verificado: prazo atingido]"
-        )
-
-    except OperationalError as erro:
-        causa = erro.__cause__
-        codigo = (
-            getattr(causa, "sqlstate", None)
-            or getattr(causa, "pgcode", None)
-        )
-        if codigo != "57014":
-            raise
-        linha_e += (
-            " comparacao_integral=[nao verificado: consulta cancelada 57014]"
-        )
-
-    finally:
-        signal.setitimer(signal.ITIMER_REAL, 0)
-        signal.signal(signal.SIGALRM, sinal_anterior)
-        signal.setitimer(
-            signal.ITIMER_REAL,
-            max(0.001, 52 - (monotonic() - inicio)),
-        )
-
-    print(linha_e, flush=True)
-    print(linha_f, flush=True)
-
-signal.setitimer(signal.ITIMER_REAL, 0)
-print("FIM", flush=True)
-```
-
-_8581 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8583 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

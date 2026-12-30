@@ -29503,3 +29503,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:21 colhido FOLHA-GESTAO-ETAPA-4 construtor_c52d/r.rc (23:19 rc=0): a lista do TXT avisa quando não se atualiza; 201 de 220 e 350 de 350; comboio de cinco peças montado, topo 2ac40879c; recorte, prova, leitura, suíte, bateria e pouso em cadeia
 - 23:21 superado FOLHA-GESTAO-ETAPA-4 c52c/host/r.rc e c52c/pouso/r.rc: o c52d toma o lugar, sem a Rescisão
 - 23:21 as provas da Uniformes, dos botões, do motor e das contas pediam só a pista 3, ocupada pela suíte, com a pista 2 livre; pedido refeito para as duas pistas às 23:20
+- 23:26 colhido ESCOPO-POR-BASE censo_contasb/r.rc (23:22 rc=0): 13 entradas da tela, 26 casos, 490 de 500 linhas estimadas; em produção 32 contas da equipe, 27 ativas, 14 com conversão certa, 0 ativa com nome fora da forma do alias
+- 23:26 colhido FOLHA-GESTAO-ETAPA-4 volta_c52c/r.rc (23:23 rc=0): 23.398 testes, OK; vale para as peças 2, 3 e 4 do comboio
+- 23:26 DESPACHO O280, CENTRAL-DE-ACAO-LISTA-F4, CENTRAL-DE-ACAO-LISTA-F5: leitura final das peças 2, 3 e 4 -> opus (três, juntas)
+- 23:26 DESPACHO ESCOPO-POR-BASE: contas, peça (B), passada 1 de 2 (converter, desfazer, praça opcional, frases) -> Codex construtor; PUXADA ESCOPO-POR-BASE -> vaga 1, sobre 9b978bf04; teto da passada 130 e 190, dentro dos 500 e 500 do aval
+- 23:26 DECISÃO TÉCNICA (PARADA 5) ESCOPO-POR-BASE: a busca de Atividades usa o código e o alias de hoje da conta; achar por alias já retirado fica na lista da obra | contestável
