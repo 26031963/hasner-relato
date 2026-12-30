@@ -1,7 +1,135 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 03:04** · publicado em **30/12/2026 03:06** (UTC-3)
+> Ultima resposta processada: **30/12/2026 03:57** · publicado em **30/12/2026 03:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 03:57 · sessao 86320a6d25d8 · HAIKU-OPERADOR-FAZ · leitura · origem=Code
+
+RESUMO: verde | proximo: comparar os dois gabaritos | onde: x_1_elenco.json:1 [nao verificado]
+```jsonl
+{"n":1,"frase":"põe o do cpf {CPF:P07} das 11:46 as 21:20 começando hj","acao":"trocar_escala","pessoa":"P07","campos":{"escala":"E6","data_inicio":"2026-12-29"},"falta":[],"nota":"CPF e horário identificam ambos, x_1_elenco.json:21 e x_1_elenco.json:9"}
+{"n":2,"frase":"preciso programar os 20 dias de descanso anual da debora esteves","acao":"agendar_ferias","pessoa":"P04","campos":{"dias":20},"falta":["data_inicio"],"nota":"Débora identificada, início omitido, x_1_elenco.json:18"}
+{"n":3,"frase":"o adao furou ontem pode descontar esse dia","acao":"declarar_falta","pessoa":"P01","campos":{"dias":["2026-12-28"]},"falta":[],"nota":"Ontem foi segunda, x_1_elenco.json:2 e x_1_elenco.json:15"}
+{"n":4,"frase":"fatima guedes trouxe papel do medico de 3 dias cadastra pra mim","acao":"lancar_ausencia","pessoa":"P06","campos":{"tipo":"atestado","dias_corridos":3},"falta":["data"],"nota":"Documento médico sem início informado, x_1_elenco.json:20"}
+{"n":5,"frase":"manda outro zap pra neide q ela nao deu retorno ainda","acao":"cobrar_colaborador","pessoa":"P15","campos":{},"falta":[],"nota":"Neide tem três respostas pendentes, x_1_elenco.json:29"}
+{"n":6,"frase":"otavio do hospital fica no 12 por 36 de dia agora","acao":"trocar_escala","pessoa":"P16","campos":{"data_inicio":"2026-12-29"},"falta":["escala"],"nota":"Dois horários diurnos possíveis, x_1_elenco.json:4 e x_1_elenco.json:6"}
+{"n":7,"frase":"pode dar ok de uma vez nas respostas que ja conferi","acao":"validar_lote","pessoa":null,"campos":{},"falta":[],"nota":"Validação conjunta das respostas, x_2_aval.txt:12"}
+{"n":8,"frase":"domingo a zelia tava liberada pelo posto deixa o dia de descanso","acao":"declarar_folga","pessoa":"P24","campos":{"dias":["2026-12-27"]},"falta":[],"nota":"Domingo anterior dia 27, x_1_elenco.json:2 e x_1_elenco.json:38"}
+{"n":9,"frase":"o horario da debora do hospital ta desencontrado com os registros aceita o acerto sugerido","acao":"aplicar_proposta_escala","pessoa":"P04","campos":{},"falta":[],"nota":"Débora tem correção proposta, x_1_elenco.json:18"}
+{"n":10,"frase":"deixa marcado pro bittencourt tirar 20 dias e vender 10 começando dia 18","acao":"agendar_ferias","pessoa":"P01","campos":{"data_inicio":"2027-01-18","dias":20,"dias_vendidos":10},"falta":[],"nota":"Próximo dia 18 em janeiro, x_1_elenco.json:2 e x_1_elenco.json:15"}
+{"n":11,"frase":"a joana klein perdeu o pai dia 26 ficou fora por 2 dias registra por falecimento","acao":"lancar_ausencia","pessoa":"P10","campos":{"tipo":"licenca_luto","data":"2026-12-26","dias_corridos":2},"falta":[],"nota":"Falecimento e período explícitos, x_1_elenco.json:24"}
+{"n":12,"frase":"ivo vai pra noite 19h as 7 a contar de 1/1 primeiro plantao dia 2","acao":"trocar_escala","pessoa":"P09","campos":{"escala":"E2","data_inicio":"2027-01-01","data_ancora":"2027-01-02"},"falta":[],"nota":"Vigência e primeiro plantão distintos, x_1_elenco.json:5 e x_1_elenco.json:23"}
+{"n":13,"frase":"agenda as feras do inacio da escola pra proxima segunda","acao":"agendar_ferias","pessoa":"P08","campos":{"data_inicio":"2027-01-04"},"falta":[],"nota":"Segunda próxima dia 4, x_1_elenco.json:2 e x_1_elenco.json:22"}
+{"n":14,"frase":"aquele dia que deu problema no ponto da quitéria ela tava de descanso pode acertar","acao":"declarar_folga","pessoa":"P18","campos":{},"falta":["dias"],"nota":"Descanso confirmado sem data, x_1_elenco.json:32"}
+{"n":15,"frase":"aprove o ajuste de jornada que apareceu para rogério do fórum","acao":"aplicar_proposta_escala","pessoa":"P19","campos":{},"falta":[],"nota":"Rogério tem correção proposta, x_1_elenco.json:33"}
+{"n":16,"frase":"tadeu sumiu do posto sem justificativa coloca como dia perdido","acao":"declarar_falta","pessoa":"P21","campos":{},"falta":["dias"],"nota":"Dia do não comparecimento omitido, x_1_elenco.json:35"}
+{"n":17,"frase":"{CPF:P03} foi na consulta ontem e trouxe comprovante de comparecimento bota la","acao":"lancar_ausencia","pessoa":"P03","campos":{"tipo":"declaracao","data":"2026-12-28"},"falta":[],"nota":"CPF e comprovante de comparecimento, x_1_elenco.json:17"}
+{"n":18,"frase":"da baixa em todas as respostas que estao certinhas","acao":"validar_lote","pessoa":null,"campos":{},"falta":[],"nota":"Lote de respostas corretas, x_2_aval.txt:12"}
+{"n":19,"frase":"passa a sonia esteves pro comercial das 8 as 17:48","acao":"trocar_escala","pessoa":"P20","campos":{"escala":"E4"},"falta":["data_inicio"],"nota":"Horário inequívoco sem vigência, x_1_elenco.json:7 e x_1_elenco.json:34"}
+{"n":20,"frase":"a tavares do shopping ta me devendo duas explicações cutuca ela pelo chat","acao":"cobrar_colaborador","pessoa":"P05","campos":{},"falta":[],"nota":"Tavares tem duas pendências, x_1_elenco.json:19"}
+{"n":21,"frase":"marcio abreu não apareceu dia 24 marca q nao trabalhou","acao":"declarar_falta","pessoa":null,"campos":{"dias":["2026-12-24"]},"falta":["pessoa"],"nota":"Dois Márcios ativos, x_1_elenco.json:27 e x_1_elenco.json:28"}
+{"n":22,"frase":"recebi o papel da médica da ursula junqueira desde dia 21 por 5 dias lança","acao":"lancar_ausencia","pessoa":null,"campos":{"tipo":"atestado","data":"2026-12-21","dias_corridos":5},"falta":["pessoa"],"nota":"Úrsula está afastada, x_1_elenco.json:36"}
+{"n":23,"frase":"o marcio que entra as seis no terminal muda ele pras 7 ate as 19 dia 4","acao":"trocar_escala","pessoa":"P13","campos":{"escala":"E1","data_inicio":"2027-01-04"},"falta":[],"nota":"Márcio do turno cedo identificado, x_1_elenco.json:27 e x_1_elenco.json:4"}
+{"n":24,"frase":"pega aquele conserto que o programa achou no turno do ivo jardim e efetiva","acao":"aplicar_proposta_escala","pessoa":"P09","campos":{},"falta":[],"nota":"Ivo tem ajuste proposto, x_1_elenco.json:23"}
+{"n":25,"frase":"quero deixar as férias do adao encaminhadas vai tirar 15","acao":"agendar_ferias","pessoa":"P01","campos":{"dias":15},"falta":["data_inicio"],"nota":"Quantidade informada, início ausente, x_1_elenco.json:15"}
+{"n":26,"frase":"lembra a fatima do shopping que ela tem q responder o negocio do ponto","acao":"cobrar_colaborador","pessoa":"P06","campos":{},"falta":[],"nota":"Fátima tem resposta pendente, x_1_elenco.json:20"}
+{"n":27,"frase":"joao da silva ficou em casa na sexta por ordem nossa assinala descanso","acao":"declarar_folga","pessoa":"P11","campos":{"dias":["2026-12-25"]},"falta":[],"nota":"Único João ativo, x_1_elenco.json:25 e x_1_elenco.json:26"}
+{"n":28,"frase":"a zelia, que ta na limpeza da tarde, passa pro 5x2 das 7 em diante a contar de amanha","acao":"trocar_escala","pessoa":"P24","campos":{"escala":"E5","data_inicio":"2026-12-30"},"falta":[],"nota":"Ciclo e entrada exclusivos, x_1_elenco.json:8 e x_1_elenco.json:38"}
+{"n":29,"frase":"edmilson ferrari nao pisou no posto segunda passada registra a perda","acao":"declarar_falta","pessoa":null,"campos":{"dias":["2026-12-28"]},"falta":["pessoa"],"nota":"Edmilson ausente do elenco fornecido, x_1_elenco.json:14"}
+{"n":30,"frase":"fecha em bloco as justificativas respondidas que batem com a conferência","acao":"validar_lote","pessoa":null,"campos":{},"falta":[],"nota":"Fechamento conjunto das respostas corretas, x_2_aval.txt:12"}
+{"n":31,"frase":"Solicito programar as férias de Neide Ornelas com início em 11 de janeiro.","acao":"agendar_ferias","pessoa":"P15","campos":{"data_inicio":"2027-01-11"},"falta":[],"nota":"Início explícito e duração padrão, x_1_elenco.json:29"}
+{"n":32,"frase":"lança pra mim o descanso semanal da tavares que ficou errado","acao":"declarar_folga","pessoa":"P05","campos":{},"falta":["dias"],"nota":"Descanso semanal sem dia indicado, x_1_elenco.json:19"}
+{"n":33,"frase":"abate a ausencia justificada da joana colombo de ontem o motivo ainda nao me passaram","acao":"lancar_ausencia","pessoa":"P10","campos":{"data":"2026-12-28"},"falta":["tipo"],"nota":"Motivo da ausência não informado, x_1_elenco.json:24"}
+{"n":34,"frase":"as respostas q tao ok pode confirmar tudo junto","acao":"validar_lote","pessoa":null,"campos":{},"falta":[],"nota":"Confirmação coletiva de respostas, x_2_aval.txt:12"}
+{"n":35,"frase":"coloca o adao no horario de limpeza seis por um valendo dia 5","acao":"trocar_escala","pessoa":"P01","campos":{"data_inicio":"2027-01-05"},"falta":["escala"],"nota":"Limpeza tem dois horários, x_1_elenco.json:10 e x_1_elenco.json:11"}
+{"n":36,"frase":"pro cpf {CPF:P02} reserva ferias a partir de 25/01 quinze dias, sem venda","acao":"agendar_ferias","pessoa":"P02","campos":{"data_inicio":"2027-01-25","dias":15,"dias_vendidos":0},"falta":[],"nota":"CPF, quinze dias e venda zero explícitos, x_1_elenco.json:16"}
+{"n":37,"frase":"arruma o turno cadastrado da debora com base no que o sistema sugeriu","acao":"aplicar_proposta_escala","pessoa":"P04","campos":{},"falta":[],"nota":"Correção sugerida disponível, x_1_elenco.json:18"}
+{"n":38,"frase":"sonia do banco nao respondeu o pedido de esclarecimento insiste com ela por favor","acao":"cobrar_colaborador","pessoa":"P20","campos":{},"falta":[],"nota":"Sônia tem resposta pendente, x_1_elenco.json:34"}
+{"n":39,"frase":"neide aquela do terminal nao veio ontem nem anteontem deixa os dois dias sem abono","acao":"declarar_falta","pessoa":"P15","campos":{"dias":["2026-12-27","2026-12-28"]},"falta":[],"nota":"Dois dias anteriores, x_1_elenco.json:2 e x_1_elenco.json:29"}
+{"n":40,"frase":"pro rogerio faz 12x36 das seis da manha ja hoje mas estreia no plantao dia 30","acao":"trocar_escala","pessoa":"P19","campos":{"escala":"E3","data_inicio":"2026-12-29","data_ancora":"2026-12-30"},"falta":[],"nota":"Entrada, início e âncora explícitos, x_1_elenco.json:6 e x_1_elenco.json:33"}
+{"n":41,"frase":"preciso que mande um lembrete individual pra responder a pendencia do ponto","acao":"cobrar_colaborador","pessoa":null,"campos":{},"falta":["pessoa"],"nota":"Destinatário não indicado, app/core/intake.py:31"}
+{"n":42,"frase":"filho do otavio nasceu dia 23 coloca os 5 dias de direito dele como pai","acao":"lancar_ausencia","pessoa":"P16","campos":{"tipo":"licenca_paternidade","data":"2026-12-23","dias_corridos":5},"falta":[],"nota":"Nascimento e cinco dias explícitos, x_1_elenco.json:30"}
+{"n":43,"frase":"tavares vai pegar o da limpeza das duas da tarde ate 22h20 de janeiro em diante desde dia primeiro","acao":"trocar_escala","pessoa":"P05","campos":{"escala":"E8","data_inicio":"2027-01-01"},"falta":[],"nota":"Horário da limpeza tarde, x_1_elenco.json:11 e x_1_elenco.json:19"}
+{"n":44,"frase":"desconta da quiteria os dias 22 e 24 ela nem deu as caras","acao":"declarar_falta","pessoa":"P18","campos":{"dias":["2026-12-22","2026-12-24"]},"falta":[],"nota":"Dias distintos de dezembro, x_1_elenco.json:2 e x_1_elenco.json:32"}
+{"n":45,"frase":"usa a sugestão do sistema pra regularizar o horario do rogerio","acao":"aplicar_proposta_escala","pessoa":"P19","campos":{},"falta":[],"nota":"Proposta existente para Rogério, x_1_elenco.json:33"}
+{"n":46,"frase":"joana teve nenem preciso cadastrar a licença de mãe dela","acao":"lancar_ausencia","pessoa":"P10","campos":{"tipo":"licenca_maternidade"},"falta":["data"],"nota":"Maternidade sem início informado, x_1_elenco.json:24"}
+{"n":47,"frase":"inacio pediu pra sair de feras dia 12 20 dias e vender os outros dez deixa agendado","acao":"agendar_ferias","pessoa":"P08","campos":{"data_inicio":"2027-01-12","dias":20,"dias_vendidos":10},"falta":[],"nota":"Início próximo e abono explícitos, x_1_elenco.json:2 e x_1_elenco.json:22"}
+{"n":48,"frase":"valide em conjunto as respostas já conferidas e corretas","acao":"validar_lote","pessoa":null,"campos":{},"falta":[],"nota":"Validação de todas as corretas, x_2_aval.txt:12"}
+{"n":49,"frase":"fatima uchoa volta pra limpeza 6x1 de 6 as 14:20 a partir da segunda q vem","acao":"trocar_escala","pessoa":"P06","campos":{"escala":"E7","data_inicio":"2027-01-04"},"falta":[],"nota":"Horário exato e segunda próxima, x_1_elenco.json:10 e x_1_elenco.json:20"}
+{"n":50,"frase":"ivo não era pra vir nem sabado nem domingo poe os dois de descanso","acao":"declarar_folga","pessoa":"P09","campos":{"dias":["2026-12-26","2026-12-27"]},"falta":[],"nota":"Último fim de semana, x_1_elenco.json:2 e x_1_elenco.json:23"}
+{"n":51,"frase":"no dia 24 o posto fechou pra sonia gouveia registra que era dia livre","acao":"declarar_folga","pessoa":"P20","campos":{"dias":["2026-12-24"]},"falta":[],"nota":"Dia livre explicitado, x_1_elenco.json:34"}
+{"n":52,"frase":"tadeu vai ficar fixo na portaria 6 por 1 das 8 as 16:20 desde dia 6","acao":"trocar_escala","pessoa":"P21","campos":{"escala":"E9","data_inicio":"2027-01-06"},"falta":[],"nota":"Portaria seis por um, x_1_elenco.json:12 e x_1_elenco.json:35"}
+{"n":53,"frase":"da mais um toque na neide orn que to esperando ela responder","acao":"cobrar_colaborador","pessoa":"P15","campos":{},"falta":[],"nota":"Nome parcial e pendências confirmados, x_1_elenco.json:29"}
+{"n":54,"frase":"deixa pronto o descanso anual do marcio do terminal que trabalha 7h as 19h","acao":"agendar_ferias","pessoa":"P14","campos":{},"falta":["data_inicio"],"nota":"Horário distingue Márcio, início ausente, x_1_elenco.json:28"}
+{"n":55,"frase":"ja olhei as respostas certas pode aprovar elas todas juntas","acao":"validar_lote","pessoa":null,"campos":{},"falta":[],"nota":"Respostas conferidas em lote, x_2_aval.txt:12"}
+{"n":56,"frase":"adão ficou no curso da empresa de 21 a 23 tira esses dias do apontamento normal como curso","acao":"lancar_ausencia","pessoa":"P01","campos":{"tipo":"treinamento","data":"2026-12-21","dias_corridos":3},"falta":[],"nota":"Curso durante três dias inclusivos, x_1_elenco.json:15"}
+{"n":57,"frase":"manda aceitar a correçao automatica pro jardim do forum a grade dele ta errda","acao":"aplicar_proposta_escala","pessoa":"P09","campos":{},"falta":[],"nota":"Jardim do Fórum tem proposta, x_1_elenco.json:23"}
+{"n":58,"frase":"põe como dia livre da debora o de natal e o de ontem","acao":"declarar_folga","pessoa":"P04","campos":{"dias":["2026-12-25","2026-12-28"]},"falta":[],"nota":"Natal e ontem, x_1_elenco.json:2 e x_1_elenco.json:18"}
+{"n":59,"frase":"a partir de 4 de janeiro a debora vai mudar de turno pode preparar","acao":"trocar_escala","pessoa":"P04","campos":{"data_inicio":"2027-01-04"},"falta":["escala"],"nota":"Novo horário omitido, x_1_elenco.json:18"}
+{"n":60,"frase":"joao da silva do banco furou do dia 21 ao 23 sem dar noticia registra todos","acao":"declarar_falta","pessoa":"P11","campos":{"dias":["2026-12-21","2026-12-22","2026-12-23"]},"falta":[],"nota":"João ativo e intervalo inclusivo, x_1_elenco.json:25 e x_1_elenco.json:26"}
+{"n":61,"frase":"zelia tomou gancho de dois dias a partir de segunda passada coloca no ponto","acao":"lancar_ausencia","pessoa":"P24","campos":{"tipo":"suspensao","data":"2026-12-28","dias_corridos":2},"falta":[],"nota":"Gancho disciplinar de dois dias, x_1_elenco.json:38"}
+{"n":62,"frase":"muda a esteves pro plantao 12x36 das 19h dia 7","acao":"trocar_escala","pessoa":null,"campos":{"escala":"E2","data_inicio":"2027-01-07"},"falta":["pessoa"],"nota":"Duas Esteves ativas, x_1_elenco.json:18 e x_1_elenco.json:34"}
+{"n":63,"frase":"a pessoa do {CPF:P17} vai descansar 30 dias de férias começando em 1 fevereiro","acao":"agendar_ferias","pessoa":"P17","campos":{"data_inicio":"2027-02-01","dias":30},"falta":[],"nota":"Identificação por CPF e período expresso, x_1_elenco.json:31"}
+{"n":64,"frase":"a guedes do shopping precisa receber aviso de novo da pergunta que ficou sem retorno","acao":"cobrar_colaborador","pessoa":"P06","campos":{},"falta":[],"nota":"Guedes do Shopping é Fátima, x_1_elenco.json:20"}
+{"n":65,"frase":"inacio nao trabalhou quarta passada e nada de justificativa registra isso","acao":"declarar_falta","pessoa":"P08","campos":{"dias":["2026-12-23"]},"falta":[],"nota":"Quarta anterior dia 23, x_1_elenco.json:2 e x_1_elenco.json:22"}
+{"n":66,"frase":"coloca a sonia de ferias a partir da outra segunda dia 11","acao":"agendar_ferias","pessoa":"P20","campos":{"data_inicio":"2027-01-11"},"falta":[],"nota":"Dia 11 futuro, x_1_elenco.json:2 e x_1_elenco.json:34"}
+{"n":67,"frase":"autoriza aquele reparo de horario que apareceu pro rogerio do forum","acao":"aplicar_proposta_escala","pessoa":"P19","campos":{},"falta":[],"nota":"Reparo sugerido existente, x_1_elenco.json:33"}
+{"n":68,"frase":"joao da silva sai da portaria e fica das 8 as 17h48 no 5x2 dia 11","acao":"trocar_escala","pessoa":"P11","campos":{"escala":"E4","data_inicio":"2027-01-11"},"falta":[],"nota":"João ativo e horário comercial, x_1_elenco.json:25 e x_1_elenco.json:7"}
+{"n":69,"frase":"otavio foi dispensado de vir nos dias 23 24 e 25 deixa esses dias livres","acao":"declarar_folga","pessoa":"P16","campos":{"dias":["2026-12-23","2026-12-24","2026-12-25"]},"falta":[],"nota":"Três dias de descanso explícitos, x_1_elenco.json:30"}
+{"n":70,"frase":"regulariza a ausencia abonada da neide nos dias 21 e 22 ainda vou ver o motivo","acao":"lancar_ausencia","pessoa":"P15","campos":{"data":"2026-12-21","dias_corridos":2},"falta":["tipo"],"nota":"Dois dias consecutivos, motivo pendente, x_1_elenco.json:29"}
+{"n":71,"frase":"quiteria evangelista começa dia 8 no horario de sete até quatro e vinte e quatro","acao":"trocar_escala","pessoa":"P18","campos":{"escala":"E5","data_inicio":"2027-01-08"},"falta":[],"nota":"Entrada e saída exclusivas, x_1_elenco.json:8 e x_1_elenco.json:32"}
+{"n":72,"frase":"ivo não compareceu nos dias 18 e 19 deste mês sem apresentar justificativa registre","acao":"declarar_falta","pessoa":"P09","campos":{"dias":["2026-12-18","2026-12-19"]},"falta":[],"nota":"Dezembro de 2026, x_1_elenco.json:2 e x_1_elenco.json:23"}
+{"n":73,"frase":"programa pro adao 30 dias de ferias com saida dia 4 de janeiro","acao":"agendar_ferias","pessoa":"P01","campos":{"data_inicio":"2027-01-04","dias":30},"falta":[],"nota":"Duração e início informados, x_1_elenco.json:15"}
+{"n":74,"frase":"a fatima compensou hora extra na quinta passada lança como compensação de banco de horas","acao":"lancar_ausencia","pessoa":"P06","campos":{"tipo":"folga_compensatoria","data":"2026-12-24"},"falta":[],"nota":"Compensação explícita, x_1_elenco.json:2 e x_1_elenco.json:20"}
+{"n":75,"frase":"tira o tadeu das seis e bota no 12 por 36 de 7 a 19 valendo a partir de 2/1 primeiro dia que trabalha é o 3","acao":"trocar_escala","pessoa":"P21","campos":{"escala":"E1","data_inicio":"2027-01-02","data_ancora":"2027-01-03"},"falta":[],"nota":"Vigência e plantão informados, x_1_elenco.json:4 e x_1_elenco.json:35"}
+{"n":76,"frase":"a sonia esteves ficou de responder e nada manda refazer o pedido pra ela","acao":"cobrar_colaborador","pessoa":"P20","campos":{},"falta":[],"nota":"Sônia tem pendência, x_1_elenco.json:34"}
+{"n":77,"frase":"zelia jardim descansou hj eu liberei ela pode anotar","acao":"declarar_folga","pessoa":"P24","campos":{"dias":["2026-12-29"]},"falta":[],"nota":"Descanso autorizado hoje, x_1_elenco.json:2 e x_1_elenco.json:38"}
+{"n":78,"frase":"o zanetti tá com a jornada errada de novo confirma a correção encontrada","acao":"aplicar_proposta_escala","pessoa":"P09","campos":{},"falta":[],"nota":"Zanetti possui proposta, x_1_elenco.json:23"}
+{"n":79,"frase":"marca 20 dias de férias pro marcio abreu começando dia 18","acao":"agendar_ferias","pessoa":null,"campos":{"data_inicio":"2027-01-18","dias":20},"falta":["pessoa"],"nota":"Homônimos ativos, x_1_elenco.json:27 e x_1_elenco.json:28"}
+{"n":80,"frase":"no sabado a tavares largou o posto vazio nem foi trabalhar marca o dia sem pagamento","acao":"declarar_falta","pessoa":"P05","campos":{"dias":["2026-12-26"]},"falta":[],"nota":"Sábado anterior, x_1_elenco.json:2 e x_1_elenco.json:19"}
+{"n":81,"frase":"o kowalski da escola quer aqueles dez dias de férias que sobraram prepara ai","acao":"agendar_ferias","pessoa":"P23","campos":{"dias":10},"falta":["data_inicio"],"nota":"Saldo mencionado, início não informado, x_1_elenco.json:37"}
+{"n":82,"frase":"o rogerio do forum não apareceu de 19 ate 20 pode registrar a fa
+
+[truncado em 20000 de 24861 caracteres]
+
+## 30/12 03:55 · sessao bdc798f1045c · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: verde | bloqueia 0 | lista 2 | proximo: leitura final | onde: app/core/signals.py:121, app/core/admin.py:124
+
+**1. Autenticação com nome vazio.** Não encontrei backend adicional, middleware ou sinal da casa que diferencie esse caso de um nome inexistente. O site e as APIs continuam devolvendo a recusa de senha incorreta. `app/config/settings/base.py:54`, `app/api/login_helpers.py:151-154`, `app/core/signals.py:53-98`.
+
+A substituição do nome ocorre apenas no argumento local do backend. O chamador conserva o nome original ou sua forma normalizada. A casa registra o login bem-sucedido, e não encontrei registro de tentativa falhada nem contador por nome. O comportamento interno do sinal de falha do Django e eventuais limites externos são [nao verificado]. `app/core/signals.py:116-122`, `app/core/views.py:58-82`.
+
+**2. Criação de conta vazia.** Nenhuma porta de criação encontrada admite expressamente esse nome.
+
+- Cadastro de equipe exige nome preenchido. `app/core/views_usuarios.py:290-311`.
+- Admissão exige CPF. `app/colaboradores/services/cadastro.py:22`, `app/colaboradores/services/cadastro.py:63-74`.
+- Contas por setor recebem código gerado. `app/colaboradores/services/contas_setores.py:119-121,408`.
+- O admin e o bootstrap delegam a validação aos formulários e ao gerenciador do Django. `app/core/admin.py:135`, `app/tenants/bootstrap.py:35-39`. A implementação dessas dependências e a inexistência de contas vazias em produção são [nao verificado].
+
+**3. Equivalência do `hasattr`.** A relação é `OneToOneField`, com acesso reverso `contaequipe`. `app/colaboradores/models.py:755-756`.
+
+| Caso | Resultado |
+|---|---|
+| Conta nova | A condição para no `pk`. |
+| Sem código | Relação ausente, condição falsa. |
+| Com código | Relação presente, condição verdadeira. |
+| Esquema público | A condição para antes de acessar a relação. |
+
+`app/core/admin.py:122-127`. A edição no público tem cobertura específica em `app/colaboradores/tests/test_contas_setores_escritor.py:577-586`.
+
+**4. Import e chamadores.** Nenhuma referência restante ao import removido em `admin.py`. O único chamador de produção encontrado para `_username_da_entrada` é o backend alterado. `app/core/admin.py:52-54`, `app/core/signals.py:101-125`.
+
+**5. Defeitos plantados.** Os três são pertinentes. A1 cobre a recusa do alias retirado, A2 cobre a proteção do nome da conta classificada e A3 cobre a execução do hash na recusa. `app/api/tests/test_login_campos.py:135-173`, `app/colaboradores/tests/test_contas_setores_escritor.py:186-192`.
+
+**LISTA, sem bloquear**
+
+1. Prova explícita da invariância de nome vazio. A bateria de alias não cobre esse dado preexistente. `app/api/tests/test_login_campos.py:110-159`.
+2. Contraprova da mutação inversa de A2, que recusaria indevidamente a edição de conta sem código. `app/core/admin.py:122-127`.
+
+O anexo x_3 informa 23.520 testes verdes e os três defeitos detectados. Execução independente [nao verificado]. A cópia veio sem metadados Git acessíveis, portanto a confirmação do HEAD também é [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 03:04 · sessao 94ec42bc299d · PWA-FILA-OFFLINE-400 · construtor · origem=Code
 
@@ -1267,76 +1395,4 @@ Caber em 45 minutos por passada [nao verificado]. Cortar primeiro acabamento vis
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 01:07 · sessao 50909a99e59b · GESTAO-DE-CAMPO-PAGINA-UNICA-F3 · construtor · origem=Code
-
-RESUMO: achado | proximo: executar RED, mutantes e suite pelo Code | onde: app/core/views_supervisao_campo.py:223
-
-Servidor construído na cópia, com criação atômica da conta e vínculo, reativação, busca e situação dos supervisores. `app/colaboradores/services/contas_setores.py:407,437`, `app/core/views_supervisao_campo.py:73,204,223`.
-
-### Numstat contra a base
-
-| Arquivo | Entram | Saem |
-|---|---:|---:|
-| colaboradores/services/contas_setores.py | 48 | 6 |
-| core/views_supervisao_campo.py | 61 | 5 |
-| core/urls.py | 1 | 0 |
-| colaboradores/tests/test_contas_setores_escritor.py | 11 | 0 |
-| core/tests/test_supervisao_campo.py | 149 | 1 |
-| **Produto** | **110/110** | 11 |
-| **Testes** | **160/160** | 1 | [nao verificado]
-
-### RED-CERTO — mutantes propostos
-
-| RED | Trecho literal e troca do mutante | Teste que deve pegar | [nao verificado]
-|---|---|---|
-| R1 | Trocar `_codigo` por `_consumir_codigo` em `codigo_previsto`. `app/colaboradores/services/contas_setores.py:137` | `app/core/tests/test_supervisao_campo.py:718` |
-| R2 | Retirar `_definir_pessoa(...)` do corpo decorado por `@_ato` e executá-la numa transação posterior à criação. `app/colaboradores/services/contas_setores.py:425` | `app/colaboradores/tests/test_contas_setores_escritor.py:71` |
-| R3 | Trocar `tem_acao(request.user)` por `tem_acao(request.user, 'editar_gestao_de_campo')`. `app/core/views_supervisao_campo.py:224` | `app/core/tests/test_supervisao_campo.py:740` |
-| R4 | Remover `linha.revisao != revisao` ou trocar `esperado=esperado or ''` por `esperado=None`, em mutantes separados. `app/colaboradores/services/contas_setores.py:218,445` | `app/core/tests/test_supervisao_campo.py:747` |
-| R5 | Trocar `if viva is None:` por `if True:`, forçando a criação. `app/colaboradores/services/contas_setores.py:444` | `app/core/tests/test_supervisao_campo.py:756` |
-| R6 | Trocar `situacao_exibida.palavra(pessoa, dia=timezone.localdate(agora))` por `pessoa.situacao`. `app/colaboradores/services/contas_setores.py:431` | `app/core/tests/test_supervisao_campo.py:769` |
-| R7 | Acrescentar `cpf` ao `values_list` e ao dicionário devolvido. `app/core/views_supervisao_campo.py:216` | `app/core/tests/test_supervisao_campo.py:781` |
-| R8 | Sobrescrever `carga['motivo']` com `carga['situacao']` quando preenchida. `app/core/views_supervisao_campo.py:75-80` | `app/core/tests/test_supervisao_campo.py:791` |
-| R9 | Retirar `afastados=afastados` da chamada a `palavra`, provocando consulta individual. `app/core/views_supervisao_campo.py:77` | `app/core/tests/test_supervisao_campo.py:806` |
-| R10 | Remover a comparação da revisão e, em mutante separado, a recusa explícita da conta ativa. `app/colaboradores/services/contas_setores.py:218,449` | `app/core/tests/test_supervisao_campo.py:822` |
-
-### Conferência e saldo
-
-- A consulta acrescentada à página é `afastados_hoje`, coletiva. A lista de destinos dispensa essa consulta. O teto de 16 permanece no teste. `app/core/views_supervisao_campo.py:73,109`, `app/core/tests/test_supervisao_campo.py:441`.
-- Contrato escolhido para a tela seguinte: `supervisor` no POST é o PK da pessoa. `app/core/views_supervisao_campo.py:243`.
-- **Achado fora da lista:** o classificador estático de portas ainda precisa reconhecer `tem_acao(request.user)` sem argumentos como guarda de superusuário. `app/core/portas_da_tela.py:85`.
-- Asserções dos testes antigos preservadas. Os dez RED foram acrescentados nos dois arquivos autorizados. `app/core/tests/test_supervisao_campo.py:686`, `app/colaboradores/tests/test_contas_setores_escritor.py:71`.
-
-AST dos cinco arquivos e `git diff --check` conferidos. Execução dos RED, mutantes, contagem real de consultas e suíte **[nao verificado]**, conforme o rito solicitado. [nao verificado]
-
-Tela, templates e interação dos três quadros ficam para as passadas seguintes.
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 01:00 · sessao 5c98e60480bc · UNIFORMES · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão certificar RED e suíte | onde: app/templates/colaboradores/uniformes/lista.html:7
-
-Cura aplicada. `hx-push-url="true"` → `hx-replace-url="true"`. [nao verificado]
-
-**Numstat**
-
-```text
-7  7  app/colaboradores/tests/test_smoke_uniformes.py
-1  1  app/templates/colaboradores/uniformes/lista.html
-```
-
-Teto respeitado. Saldo de linhas de teste zero. [nao verificado]
-
-**Mutantes RED**
-
-- **R1** — Trocar `hx-replace-url="true"` por `hx-push-url="true"` em `lista.html:7`. Teste acusa `Filtro empilhou histórico` (`test_smoke_uniformes.py:166`). [nao verificado]
-- **R2** — Remover `hx-replace-url="true"` de `lista.html:7`. Teste acusa `Endereço sem a peça` (`test_smoke_uniformes.py:167`). [nao verificado]
-
-O teste também confere histórico e endereço após limpar (`test_smoke_uniformes.py:170`). [nao verificado]
-
-Sintaxe Python e `git diff --check` conferidos. Execução da suíte e dos mutantes [nao verificado], reservada à sessão. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_8641 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8643 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
