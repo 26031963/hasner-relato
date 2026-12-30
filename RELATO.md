@@ -20084,6 +20084,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 05:45:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0a55d52562 (685 car., na trilha privada)
+
+**30/12 05:44:01 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:260c9b33de (455 car., na trilha privada)
+
+**30/12 05:43:09 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5f8e65dd73 (3190 car., na trilha privada)
+
 **30/12 05:20:39 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5c22c12981 (477 car., na trilha privada)
 
 **30/12 04:42:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5bbbffadbf (732 car., na trilha privada)
@@ -29866,3 +29872,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 05:33 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 r_v1/r.rc (05:33 rc=1): os sete grupos do código certo verdes e onze dos doze defeitos pegos; o décimo segundo (v1_chegada) é o que a r_v1b prova de novo com o teste corrigido; a leitura verif_v1 sai com ela
 - 05:34 DESPACHO CENTRAL-DE-ACAO-LISTA-F5 item (5) do CENTRAL-LIMPA-E-LEVE-3012-0030: a lista da limpeza refeita sobre a árvore com os botões novos, com pousos e teto -> Codex leitura (limpeza_teto); nada se constrói antes da palavra do Ronald
 - 05:36 colhido HAIKU-OPERADOR-FAZ prova_100/r1/r.rc (05:35 rc=5): a prova dos 100 pedidos não começou, a senha lida do contêiner de teste é a antiga; passou a usar teste_envfile, a porta da suíte, e foi relargada em prova_100/r2; roda sobre 189d11900 para os erros entrarem na volta 2 junto com a leitura
+- 05:41 colhido PWA-FILA-OFFLINE-400 construtor_v2/r.rc (05:39 rc=0): volta 2 de 3 dentro do teto (produto 65 de 90, teste 88 de 88); nove decisões construídas; o teste vizinho da pergunta repetida voltou às linhas da main; prova r_v2 largada com o código certo e 17 defeitos
+- 05:41 colhido CENTRAL-DE-ACAO-LISTA-F5 limpeza_teto/r.rc (05:39 rc=0): limpeza em 3 pousos, porta 40/150 (teto já dado), destinos que faltam 400/600 e retirada 135/280; nenhuma pergunta nova; falta a conferência antes de ir ao Ronald
+- 05:42 PUXADA CENTRAL-DE-ACAO-LISTA-F5 (porta da Resolver, aval PORTA-DA-RESOLVER-E-LIMPEZA-2912-2120) -> vaga de construtor: o brief das 22:28 tinha parado porque a prova dos botões não era verde naquela hora; hoje os botões estão no comboio, então sai sobre ee5639f36, teto 40/150, uma volta; o pouso segue esperando os botões no ar e a palavra do Ronald
+- 05:43 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: conferência do papel da limpeza, com corte do que é código a mais e um primeiro pouso pequeno -> Codex leitura (limpeza_teto_confere)
+- 05:44 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 r_v1b/r.rc (05:41 rc=0): prova inteira verde em 96cf2277d e o último defeito pego; a segunda leitura do Codex saiu sozinha em verif_v1
+- 05:45 recebido RETOMA-VAGA e COLHE-AUTO, mesmo texto das outras vezes, em curso: construtor vivo na porta da Resolver (CENTRAL-DE-ACAO-LISTA-F5 construtor_porta2, desde 05:42); a outra vaga vai para a volta 2 do HAIKU-OPERADOR-FAZ; leituras vivas verif_v1 da Gestão e limpeza_teto_confere
+- 05:45 colhido HAIKU-OPERADOR-FAZ prova_100/r2/r.rc (05:44 rc=0): 100 pedidos com o Haiku de verdade, 38 e 43 certos nas duas rodadas, 0 erro grave, 0 queda, mediana 2,24 s e 2,29 s; a nota pedida é 95; o diagnóstico em prova_100/d1 separa erro do modelo de recusa do nosso código
