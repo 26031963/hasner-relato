@@ -20085,6 +20085,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 06:35:49 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e24764bcd0 (3728 car., na trilha privada)
+
 **30/12 06:15:38 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:4734f4a7bd (1131 car., na trilha privada)
 
 **30/12 05:45:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0a55d52562 (685 car., na trilha privada)
@@ -29916,3 +29918,13 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:25 colhido PWA-FILA-OFFLINE-400 laco_v3/r.rc (06:24 rc=0): mesma classe, seguram seis, cabe na última volta; a decisão sobre a batida repetida sai com o desenho
 - 06:25 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 r_v2b/r.rc (06:24 rc=0): o grupo de tela que caiu na pista pesada passou inteiro na pista3, e o teste do número velho passou quatro vezes seguidas; queda de carga, não da tela
 - 06:25 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_porta2/r.rc (06:22 rc=0): a leitura voltou em cinco segundos sem abrir o código; não vale, relançada com os comandos escritos
+- 06:30 DECIDIDO PELA LEI PARADA 3 e contrato da batida sem rede (item 3, reenviar sem duplicar), com a lei de que batida de chão nunca é barrada: a dúvida não fica parada no celular esperando alguém conferir; o toque leva uma marca, e quem grava a batida devolve a que já existe com a mesma marca | contestável
+- 06:30 DESPACHO PWA-FILA-OFFLINE-400: volta 3 de 3, teto 80 de produto e 45 de teste -> Codex construtor | leitura e prova -> depois da entrega
+- 06:30 PUXADA PWA-FILA-OFFLINE-400 -> vaga 1
+- 06:30 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 r_v2/r.rc (06:25 rc=1): 18 de 18 defeitos pegos e 6 de 7 grupos verdes; o que caiu passou inteiro na outra pista
+- 06:30 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 verif_v2/r.rc (06:25 rc=2): a leitura não saiu sozinha por causa da queda de carga; relançada em verif_v3 com as duas rodadas
+- 06:34 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_porta3/r.rc (06:33 rc=0): nenhum botão deixa decidir o que a Central nega, e o ADMIN segue só da TI; segura um furo de leitura: trocar o dia no endereço mostra batidas de um dia sem caso; a volta única conserta, em até 8 linhas; as quatro contas no navegador vêm depois da suíte
+- 06:34 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: porta da Resolver, volta única -> Codex construtor
+- 06:34 PUXADA CENTRAL-DE-ACAO-LISTA-F5 -> vaga 2
+- 06:36 colhido HAIKU-OPERADOR-FAZ exame/reserva2/r.rc (06:35 rc=0): cinquenta pedidos novos com gabarito, guardados sem eu ler as frases; outro Codex faz o segundo gabarito, os dois se comparam por programa e a prova se usa uma vez só, no fim
+- 06:36 DESPACHO HAIKU-OPERADOR-FAZ: segundo gabarito da reserva nova -> Codex leitura

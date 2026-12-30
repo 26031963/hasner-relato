@@ -1,7 +1,433 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 06:24** · publicado em **30/12/2026 06:27** (UTC-3)
+> Ultima resposta processada: **30/12/2026 06:36** · publicado em **30/12/2026 06:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 06:36 · sessao d2a0246625dd · GESTAO-DE-CAMPO-PAGINA-UNICA-F3 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 4 | lista 9 | proximo: reduzir a fatia | onde: app/templates/core/partials/_supervisores_script.html:380
+
+## 1. C1 a C4
+
+Nas referências abaixo, `script` designa `app/templates/core/partials/_supervisores_script.html`.
+
+| Achado | Veredito | Caminho conferido |
+|---|---|---|
+| C1 | **CURADO** | Habilitar → ocupa a tela → espera a fila → grava → escolhe o habilitado → relê → libera. Se a releitura falhar, restaura o destinatário anterior. `script:388-416`. |
+| C2 | **FALTA** | Os três quadros ficam visivelmente indisponíveis. A gaveta fica inerte, porém seus botões conservam a aparência de disponíveis. `script:164`, `:610-611`, `_supervisores_quadros.html:10`. |
+| C3 | **DIFERE** | Habilitar passou a preservar o aviso da fila. Entretanto, duas filas sucessivas podem publicar o Desfazer do ato errado quando a releitura falha. `script:378-383`, `:392-393`. | [nao verificado]
+| C4 | **DIFERE** | A conversão de `types` foi corrigida. A prova do arrasto físico durante a substituição do elemento de origem continua [nao verificado]. `script:499-508`, `test_smoke_supervisao_campo.py:108-119`, `:185`. |
+
+## 2. Os quatro bloqueios
+
+### D1 — Desfazer pode devolver o posto errado
+
+**Caminho de produção**
+
+1. Vincular um posto a Ana. O servidor confirma o ato A e começa a releitura.
+2. Antes dessa releitura terminar, vincular outro posto a Ana. O servidor confirma o ato B.
+3. Os dois avisos têm exatamente o mesmo texto, «1 posto agora com Ana Campo.»
+4. A segunda releitura falha. Ambas as filas aguardavam a mesma promessa de releitura.
+5. O primeiro tratador de falha encontra o texto esperado e republica o ato A. O segundo encontra o texto já modificado e deixa de publicar B.
+6. A pessoa aperta Desfazer e devolve o primeiro posto, embora a última mudança tenha sido no segundo.
+
+`script:238-259`, `:356-383`, `:463`; `app/core/views_supervisao_campo.py:148-152`.
+
+A porta aceita desfazer A se ele ainda for o último ato sobre aquele posto. Os dois atos atingiram postos diferentes. `app/colaboradores/services/estrutura.py:327-339`.
+
+**Conserto:** em `script:378-383`, identificar a fila que possui o aviso por uma geração própria do ato, além do texto. A mesma proteção deve alcançar `script:721-728`. Aproximadamente quatro linhas de produto [nao verificado].
+
+### D2 — A gaveta ocupada conserva botões aparentemente disponíveis
+
+**Caminho de produção:** iniciar uma fila de postos, abrir a gaveta do supervisor e tocar Passar. Enquanto espera `fimFila`, a gaveta fica inerte. O botão Passar continua com sua aparência habitual. Um segundo toque não produz ação. `script:164`, `:607-619`, `_supervisor_gaveta.html:18-25`.
+
+A regra de opacidade cobre exclusivamente os três quadros. A classe da casa que apresenta botões desabilitados depende de `:disabled`. `_supervisores_quadros.html:10`, `app/static/css/hasner-ponto.css:550-565`.
+
+**Conserto:** estender a regra de opacidade de `_supervisores_quadros.html:10` a `[data-supervisor-gaveta][inert]`. Uma linha.
+
+### D3 — Regressão do foco do teclado
+
+**Caminho de produção:** tocar Passar durante uma fila e fechar a gaveta antes de a fila terminar. O fechamento tenta devolver o foco, mas `devolverFoco()` retorna porque a raiz está inerte. Quando a espera termina, a trava é liberada e o tratador abandona a operação porque a gaveta já fechou. Ninguém devolve o foco dessa abertura. `script:312-318`, `:607-613`, `:712-718`.
+
+Também se perde o foco do botão + que desaparece do quadro após uma vinculação confirmada. O redesenho procura o controle apenas no quadro anterior e a releitura pode começar com o foco já perdido. `script:84-98`, `:271-280`, `:369-383`.
+
+**Conserto:** restaurar a origem após liberar uma espera cancelada pelo fechamento e estabelecer um destino de foco quando o posto muda de quadro. `script:611-613`, `:96-98`, `:369-377`.
+
+### D4 — Arrasto físico ainda sem a prova exigida
+
+**Caminho de produção:** começar a arrastar um posto enquanto uma gravação anterior está em trânsito. A confirmação anterior substitui os elementos das listas. A fonte física do arrasto pode desaparecer antes de o usuário soltar. `script:84-89`, `:369`, `:512-535`.
+
+A correção de `Array.from()` resolve a representação de `types`. O comportamento do navegador diante da remoção da origem do gesto físico continua [nao verificado].
+
+**Conserto:** provar o gesto físico com uma resposta de gravação retida e liberada durante o arrasto. Local da prova em `test_smoke_supervisao_campo.py:667`. A simulação existente usa `DragEvent` e `DataTransfer`, nas linhas 108-119.
+
+Este ponto permanece bloqueado pela regra de dúvida do aval.
+
+## 3. A trava que não solta
+
+| Saída | Resultado |
+|---|---|
+| Erro de rede | `pedir()` tem prazo de 60 segundos. A fila captura o erro, retira o pedido e termina. `script:155-159`, `:371-378`. |
+| Recusa do servidor | O 409 chega ao tratamento do ato. A fila continua e Habilitar alcança seu `finally`. `script:355-378`, `:403-416`. |
+| Resposta sem JSON | A leitura de JSON lança exceção, capturada nos tratadores. `script:178-188`, `:354-374`, `:395-416`. |
+| Cancelar a pergunta | Lote, Passar e Habilitar alcançam a liberação. `script:338-339`, `:398-416`, `:427-428`. |
+| Fechar a gaveta durante a espera | A identidade da abertura muda. Depois da fila, a trava libera e a operação é abandonada. `script:610-613`, `_drawer_generico.html:87-92`. |
+| Trocar de gaveta | A abertura anterior deixa de valer. `script:543-545`, `:590`, `:613`. |
+| Gaveta que chega depois | Nasce com `local.inert = gravando`. A liberação atua sobre a gaveta atualmente presente. `script:164`, `:554-556`, `:704-709`. |
+| Releitura que falha | Habilitar restaura a escolha e libera. Passar e Desfazer passam pelo tratamento de falha. `script:190-198`, `:215-229`, `:405-416`. |
+| Sessão vencida | Redirecionamento ou HTTP recusado vira exceção. `script:155-159`. |
+
+**Não encontrei uma saída ordinária de rede, recusa ou cancelamento que deixe os três quadros permanentemente inertes.** Há uma fragilidade em `gravar()`: sua trava começa na linha 167, enquanto o `finally` que garante a liberação pertence ao bloco iniciado na linha 205. Uma exceção síncrona fora dos tratamentos anteriores poderia deixar a trava ligada. Um caminho de produção que provoque essa exceção está [nao verificado].
+
+## 4. A trava que solta cedo
+
+| Encaixe | Resultado |
+|---|---|
+| Habilitar com fila andando | Habilitar mantém a trava durante toda a espera. A fila comum não chama `ocupar(false)`. `script:331-416`. |
+| Passar → `gravar` | A liberação e a aquisição seguinte ocorrem na mesma continuação síncrona, sem outro `await` entre elas. `script:427-430`. |
+| Clique da gaveta → Passar | A espera libera e chama Passar na mesma continuação. `script:610-619`. |
+| Lote grande → fila | Libera depois da confirmação e imediatamente coloca o pedido na fila. A partir daí, outros atos de posto podem entrar na ordem normal. `script:338-345`. |
+
+Nos caminhos acima, não encontrei um intervalo navegável em que um clique físico consiga alterar o destinatário antes de o seguinte ato assumir a trava. O lote já guarda `pk` e `visto`, e a porta confere ambos. `script:331-341`, `app/colaboradores/services/estrutura.py:300-319`.
+
+## 5. O aviso
+
+- **Habilitar com fila em andamento:** reúne a frase da fila, o resultado da conta e a cor de erro. Preserva o Desfazer ainda visível. `script:392-393`, `:413-416`.
+
+- **Habilitar sem fila:** substitui o aviso pelo resultado próprio, conforme X-4. `script:392-393`.
+
+- **Dois resultados iguais:** podem associar o aviso ao ato errado, conforme D1. `script:378-383`.
+
+- **Recusa que desaparece:** uma recusa da fila seguida de Passar, já solicitado enquanto a fila trabalhava, pode ser substituída por «Gravando…» quando a pessoa confirma Passar. `script:377-378`, `:607-619`, `:427-430`, `:171-172`. É outra manifestação da classe D1.
+
+- **Desfazer vencido:** a porta continua conferindo o último registro de cada posto e o dono atual. Recusa a reversão vencida. Isso não impede o D1, pois o ato errado pode continuar válido. `app/colaboradores/services/estrutura.py:327-339`.
+
+## 6. O número “1 e 0” de x_7
+
+**Pode sair do código por ordem de resposta. A máquina cheia pode ampliar a janela.**
+
+O teste tem esta sequência. [nao verificado]
+
+1. Bruno começa com um posto e zero pessoas.
+2. O preparo do cenário dá outro posto a Bruno.
+3. O POST da tela é recusado.
+4. A releitura é responsável por trazer a nova carga `2 e 1`.
+
+`test_smoke_supervisao_campo.py:1429-1450`.
+
+O problema está no critério de espera. `lendoPagina` diminui quando o `fetch` simulado devolve a resposta. `gravou()` já pode considerar o ato concluído nesse momento. A aplicação ainda precisa consumir `resposta.text()`, interpretar o HTML e redesenhar os quadros. `test_smoke_supervisao_campo.py:42-54`, `:98`, `script:246-255`.
+
+Portanto, há uma janela em que a recusa já apareceu e Bruno ainda mostra `1 e 0`. A prova fornecida permite essa observação prematura.
+
+A atribuição causal exata da ocorrência na primeira rodada está [nao verificado]. A segunda rodada verde não elimina a janela. O ajuste é fazer o teste aguardar a aplicação do HTML, em `test_smoke_supervisao_campo.py:296-305`. [nao verificado]
+
+## 7. O que saiu e o foco
+
+| Item | Resultado |
+|---|---|
+| `data-total-postos` | Retirado do molde e da atualização. O teste passou a ler `data-carga-postos`. `_supervisores_linha.html:2`, `script:50`, `test_smoke_supervisao_campo.py:904`. | [nao verificado]
+| `habilitando` | Retirado. Habilitar usa `gravando` e `ocupar()`. `script:9`, `:388-390`, `:416`. |
+| Ramo de foco do supervisor dentro do posto | Sua retirada corresponde ao molde atual. O botão de abrir supervisor mora na linha própria. `_supervisores_moldes_postos.html:2-5`, `_supervisores_linha.html:9`, `script:100-109`. |
+
+A releitura conserva o foco quando o controle permanece identificável no quadro. A perda de foco quando o posto muda de quadro ou quando a gaveta fecha durante a espera permanece no D3. `script:288-318`.
+
+## 8. A subida
+
+**Página antiga aberta com servidor novo.** As portas de gravar posto conservam os mesmos campos e as mesmas conferências. A raiz nova não é encontrada pela releitura antiga, e a nova gaveta tem estrutura diferente. A página antiga pode continuar mostrando informações desatualizadas e perder controles da gaveta até ser recarregada. Não identifiquei uma gravação indevida por essa combinação. `painel_campo.html:15`, `_supervisor_gaveta.html:14-25`, `app/core/views_supervisao_campo.py:148-201`, `_drawer_generico.html:34-44`.
+
+**Página nova com servidor antigo.** Se o HTML novo for renderizado pelo contexto antigo, `pode_editar` ausente retira os controles de gravação e a URL opcional de Habilitar não derruba o template. Se a página nova já estava aberta durante uma reversão do servidor, Habilitar pode receber 404 e a releitura pode falhar pela diferença da raiz. `_supervisores_quadros.html:24-32`, `_supervisores_moldes_postos.html:2-7`, `script:155-159`, `:250`, `:415-416`.
+
+A execução efetiva das duas combinações está [nao verificado].
+
+## 9. Mesma classe
+
+| Bloqueio | Mesma classe? | Comparação |
+|---|---|---|
+| D1 | **Sim** | x_2, C3, «Habilitar apaga a recusa ou o Desfazer de um ato de posto». Agora a releitura de uma fila pode recolocar um Desfazer anterior. `script:380-383`. |
+| D2 | **Sim** | x_2, C2, «Segundo toque oferecido fica perdido». Agora o controle continua com aparência disponível enquanto a gaveta está inerte. `script:164`, `:610-611`. |
+| D3 | **Não** | x_2 verificava a identidade da abertura depois da espera. O caminho atual conserva essa identidade, porém suprime a devolução do foco durante a trava. `script:312-318`, `:712-718`. |
+| D4 | **Sim** | x_2, C4, «Arrasto real entre navegadores ainda sem prova». A representação de `types` foi curada, mas resta a prova física. `script:499-508`, `test_smoke_supervisao_campo.py:108-119`. |
+
+## 10. L-111 e tetos
+
+A volta direta da gaveta do posto saiu. Os dois chamadores restantes utilizam a assinatura reduzida. A lápide 84 registra a retirada. `app/templates/colaboradores/partials/_gaveta_posto_script.html:26`, `_postos_tabela.html:14`, `script:460`, `app/docs/LAPIDES.md:1071-1075`.
+
+A lista de supervisores ainda atende a gaveta do posto. O campo `em_turno` ainda atende à gestão de campo no webview. Ambos conservam leitores de produção. `app/templates/colaboradores/partials/painel_posto.html:10`, `app/templates/core/gestao_campo.html:41`.
+
+### Contagem independente das linhas que entram no x_6
+
+| Arquivo | Linhas |
+|---|---:|
+| `contas_setores.py` | 48 |
+| `urls.py` | 1 |
+| `views_painel_campo.py` | 14 |
+| `views_supervisao_campo.py` | 62 |
+| `_gaveta_posto_script.html` | 5 |
+| `painel_campo.html` | 1 |
+| `_supervisor_gaveta.html` | 5 |
+| `_supervisores_linha.html` | 10 |
+| `_supervisores_moldes_postos.html` | 5 |
+| `_supervisores_quadros.html` | 28 |
+| `_supervisores_script.html` | 270 |
+| **Código de produto** | **449** |
+| `LAPIDES.md` | 6 |
+| **Total de linhas fora dos testes** | **455** | [nao verificado]
+
+Contagem realizada sobre o diff x_6 fornecido. O código cabe por uma linha no teto de 450. Incluindo a lápide, excede em cinco.
+
+No x_5, contei **17 linhas de teste que entram nesta volta**. O diff integral dos testes contra `e5ee05243` não foi fornecido. O `git show` confirmou que a cópia não é um repositório Git. A contagem integral contra o teto de 500 permanece [nao verificado].
+
+## 11. Lista da obra — 9 itens
+
+1. Troca automática de lado mesmo sem busca, preservada por X-8. `script:40-42`.
+2. Passar e Desfazer aguardam a releitura completa, conforme X-8. `script:190-213`.
+3. A proteção de `gravar()` possui um `finally` de alcance parcial. Caminho ordinário de produção que deixe a raiz permanentemente inerte [nao verificado]. `script:167-229`.
+4. Critério prematuro de conclusão no teste do número intermitente. `test_smoke_supervisao_campo.py:54`, `:98`, `:296-305`. [nao verificado]
+5. Degradação visual e de controles durante a combinação de versões. `painel_campo.html:15`, `script:250`, `_supervisor_gaveta.html:18-25`.
+6. Linha própria F3 no BACKLOG [nao verificado]. Localizei a referência em `app/docs/LAPIDES.md:1071`.
+7. `data-equipe-numero` conserva leitores de teste, sem leitor de produção localizado. Marcador preexistente. `_supervisores_moldes_postos.html:5`, `test_smoke_gaveta_do_posto.py:107-122`. [nao verificado]
+8. Uma releitura da fila pode apagar a busca de pessoas em andamento. `script:271-279`, `:469-486`.
+9. Contagem integral dos testes e confirmação independente da base `e5ee05243` [nao verificado].
+
+## 12. O que pode subir sozinho
+
+A redução proposta em x_3, retirando Habilitar, já não basta. D1, D2, D3 e D4 alcançam a própria movimentação de postos. `script:331-383`, `:499-535`, `:607-619`.
+
+O menor recorte independente que identifiquei é a inclusão da empresa na busca de postos, aproveitando a página anterior. O campo da empresa já existe na leitura e a alteração acrescenta uma linha ao texto pesquisável. `app/core/views_supervisao_campo.py:33-40`.
+
+A entrega conjunta dos três quadros deve permanecer retida. Os portões finais desse recorte isolado estão [nao verificado].
+
+PERGUNTAS DE LEI: 0
+
+## 30/12 06:35 · sessao 751b9ea191d2 · HAIKU-OPERADOR-FAZ · leitura · origem=Code
+
+RESUMO: verde | proximo: comparar os dois gabaritos | onde: x_1_elenco.json:1 [nao verificado]
+```jsonl
+{"n":1,"frase":"kowalski conseguiu cobertura na escola pra julho, deixa as ferias dele de 6 dias começando 5/7","acao":"agendar_ferias","pessoa":"P23","campos":{"data_inicio":"2027-07-05","dias":6},"falta":[],"nota":"Sobrenome único, julho seguinte. x_1_elenco.json:37"}
+{"n":2,"frase":"o do {CPF:P02} trouxe do dentista um papel dando 2 dias de repouso desde a vespera do natal","acao":"lancar_ausencia","pessoa":"P02","campos":{"tipo":"atestado","data":"2026-12-24","dias_corridos":2},"falta":[],"nota":"Repouso prescrito, início em 24/12. x_1_elenco.json:16"}
+{"n":3,"frase":"neide vai receber mercadoria no fim da tarde agora, coloca ela no 6x1 das 14 até 22:20 na virada do mes","acao":"trocar_escala","pessoa":"P15","campos":{"escala":"E8","data_inicio":"2027-01-01"},"falta":[],"nota":"Horário único, virada para janeiro. x_1_elenco.json:29 x_1_elenco.json:11"}
+{"n":4,"frase":"fatima guedes confirmou q vinha trabalhar no feriado de 15/11 mas nem apareceu, desconta o dia","acao":"declarar_falta","pessoa":"P06","campos":{"dias":["2026-11-15"]},"falta":[],"nota":"Dia de trabalho perdido, desconto solicitado. x_1_elenco.json:20"}
+{"n":5,"frase":"a tavares mandou audio no grupo mas continua devendo as respostas no ponto, pede pra ela responder por la","acao":"cobrar_colaborador","pessoa":"P05","campos":{},"falta":[],"nota":"Respostas pendentes da Tavares. x_1_elenco.json:19"}
+{"n":6,"frase":"dia 4 e dia 6 de dezembro o zanetti ficou de descanso por causa duma permuta autorizada, acerta esses dias","acao":"declarar_folga","pessoa":"P09","campos":{"dias":["2026-12-04","2026-12-06"]},"falta":[],"nota":"Dois repousos autorizados. x_1_elenco.json:23"}
+{"n":7,"frase":"a escola quer q o inacio tire 10 dias de ferias antes da volta das aulas, adianta isso que a diretora ainda vai definir a saida","acao":"agendar_ferias","pessoa":"P08","campos":{"dias":10},"falta":["data_inicio"],"nota":"Duração informada, início pendente. x_1_elenco.json:22"}
+{"n":8,"frase":"a gouveia participou da integração obrigatoria dos dias 7 e 8/12, inclui esses dias como capacitaçao dela","acao":"lancar_ausencia","pessoa":"P20","campos":{"tipo":"treinamento","data":"2026-12-07","dias_corridos":2},"falta":[],"nota":"Capacitação em dois dias consecutivos. x_1_elenco.json:34"}
+{"n":9,"frase":"a klein vai pro plantao das seis da manha as seis da tarde, trabalha um descansa um. vale 22/2 mas começa a trabalhar dia 23","acao":"trocar_escala","pessoa":"P10","campos":{"escala":"E3","data_inicio":"2027-02-22","data_ancora":"2027-02-23"},"falta":[],"nota":"Horário e primeiro plantão explícitos. x_1_elenco.json:24 x_1_elenco.json:6"}
+{"n":10,"frase":"tem retorno de ponto ja conferido pelo dp, confirma em massa só os que ficaram certos pra liberar o fechamento","acao":"validar_lote","pessoa":null,"campos":{},"falta":[],"nota":"Aceite coletivo das respostas corretas. x_2_aval.txt:12"}
+{"n":11,"frase":"evangelista constava na lista de serviço dos dias 2 e 3, nao apareceu em nenhum e recusou justificar. deixa sem pagto","acao":"declarar_falta","pessoa":"P18","campos":{"dias":["2026-12-02","2026-12-03"]},"falta":[],"nota":"Dois expedientes perdidos sem justificativa. x_1_elenco.json:32"}
+{"n":12,"frase":"depois da troca do relogio o calendario da debora ficou errado, pode salvar o acerto que apareceu calculado pro horario dela","acao":"aplicar_proposta_escala","pessoa":"P04","campos":{},"falta":[],"nota":"Correção proposta disponível. x_1_elenco.json:18"}
+{"n":13,"frase":"faleceu o irmao do joao da silva, ele ficou afastado desde dia 13 por dois dias, registra pelo falecimento","acao":"lancar_ausencia","pessoa":"P11","campos":{"tipo":"licenca_luto","data":"2026-12-13","dias_corridos":2},"falta":[],"nota":"Homônimo ativo, outro desligado. x_1_elenco.json:25 x_1_elenco.json:26"}
+{"n":14,"frase":"autorizadas as ferias da debora esteves por 15 dias na primeira quarta de fevereiro, o restante ela usa depois","acao":"agendar_ferias","pessoa":"P04","campos":{"data_inicio":"2027-02-03","dias":15},"falta":[],"nota":"Primeira quarta-feira de fevereiro. x_1_elenco.json:18"}
+{"n":15,"frase":"na dedetizaçao do dia 3/12 a gente liberou o {CPF:P07} de trabalhar, deixa o dia de descanso pra ele","acao":"declarar_folga","pessoa":"P07","campos":{"dias":["2026-12-03"]},"falta":[],"nota":"Repouso autorizado, identificação por CPF. x_1_elenco.json:21"}
+{"n":16,"frase":"lustosa vai pra equipe dos plantões diurnos de 12 horas por 36 de descanso na segunda que vem","acao":"trocar_escala","pessoa":"P24","campos":{"data_inicio":"2027-01-04"},"falta":["escala"],"nota":"Dois horários diurnos possíveis. x_1_elenco.json:4 x_1_elenco.json:6 x_1_elenco.json:38"}
+{"n":17,"frase":"tadeu gastou o credito do banco de horas pra ficar em casa dia 27, lança essa compensação","acao":"lancar_ausencia","pessoa":"P21","campos":{"tipo":"folga_compensatoria","data":"2026-12-27"},"falta":[],"nota":"Descanso mediante crédito de horas. x_1_elenco.json:35"}
+{"n":18,"frase":"a esteves perdeu o expediente da vespera do natal sem abono, pode descontar","acao":"declarar_falta","pessoa":null,"campos":{"dias":["2026-12-24"]},"falta":["pessoa"],"nota":"Duas Esteves ativas. x_1_elenco.json:18 x_1_elenco.json:34"}
+{"n":19,"frase":"fatima uchoa trocou de aparelho, dispara novamente pra ela a cobrança da resposta que ficou pendurada no ponto","acao":"cobrar_colaborador","pessoa":"P06","campos":{},"falta":[],"nota":"Solicitação de cobrança individual. x_1_elenco.json:20"}
+{"n":20,"frase":"o marcio abreu q pega as seis no terminal vai casar, encaixa 18 dias de ferias começando dois dias depois do ano novo","acao":"agendar_ferias","pessoa":"P13","campos":{"data_inicio":"2027-01-03","dias":18},"falta":[],"nota":"Entrada às seis distingue Márcio. x_1_elenco.json:27 x_1_elenco.json:28"}
+{"n":21,"frase":"joao da silva vai ajudar no escritorio. deixa ele de segunda a sexta das 7 as 16:24 começando dia 9","acao":"trocar_escala","pessoa":"P11","campos":{"escala":"E5","data_inicio":"2027-01-09"},"falta":[],"nota":"Ativo identificado, horário único. x_1_elenco.json:25 x_1_elenco.json:8"}
+{"n":22,"frase":"a festa do shopping foi dia 19/12 e a zelia tava liberada o expediente todo pra participar, deixa como descanso","acao":"declarar_folga","pessoa":"P24","campos":{"dias":["2026-12-19"]},"falta":[],"nota":"Dispensa expressamente classificada como descanso. x_1_elenco.json:38"}
+{"n":23,"frase":"ornelas fez exame na segunda depois do natal, entregou só o comprovante do horario q esteve na clinica, cadastra o documento","acao":"lancar_ausencia","pessoa":"P15","campos":{"tipo":"declaracao","data":"2026-12-28"},"falta":[],"nota":"Comprovante de comparecimento em 28/12. x_1_elenco.json:29"}
+{"n":24,"frase":"pra nao virar janeiro com os plantoes do ivo trocados usa o calendario certo que o sistema calculou pra corrigir o cadastro dele","acao":"aplicar_proposta_escala","pessoa":"P09","campos":{},"falta":[],"nota":"Aproveitamento do calendário de correção. x_1_elenco.json:23"}
+{"n":25,"frase":"o adao assinou ciencia do desconto pelos dias 8 e 10 que nao assumiu o posto, registra os dois","acao":"declarar_falta","pessoa":"P01","campos":{"dias":["2026-12-08","2026-12-10"]},"falta":[],"nota":"Dois dias sem comparecimento. x_1_elenco.json:15"}
+{"n":26,"frase":"antes de exportar dezembro da o aceite conjunto pras devolutivas do ponto que ficaram sem ressalva na revisão","acao":"validar_lote","pessoa":null,"campos":{},"falta":[],"nota":"Aceite em conjunto das devolutivas conferidas. x_2_aval.txt:12"}
+{"n":27,"frase":"a fatima uchoa conseguiu acertar com a creche, pode reservar 12 dias de ferias dela saindo no primeiro dia de março","acao":"agendar_ferias","pessoa":"P06","campos":{"data_inicio":"2027-03-01","dias":12},"falta":[],"nota":"Primeiro dia de março seguinte. x_1_elenco.json:20"}
+{"n":28,"frase":"quiteria vai cobrir o pessoal da recepçao no 5x2 da tarde, prepara a mudança q falta o gerente confirmar qdo","acao":"trocar_escala","pessoa":"P18","campos":{"escala":"E6"},"falta":["data_inicio"],"nota":"Turno identificado, vigência indefinida. x_1_elenco.json:32 x_1_elenco.json:9"}
+{"n":29,"frase":"recebi a lista do curso de segurança do dia 19/12 com a ursula guedes, inclui o dia como curso da firma pra ela","acao":"lancar_ausencia","pessoa":null,"campos":{"tipo":"treinamento","data":"2026-12-19"},"falta":["pessoa"],"nota":"Ursula consta como afastada. x_1_elenco.json:36"}
+{"n":30,"frase":"o plantao de sabado dia 5 ficou de descanso pro otavio, fizeram ajuste na equipe por minha ordem. acerta la","acao":"declarar_folga","pessoa":"P16","campos":{"dias":["2026-12-05"]},"falta":[],"nota":"Descanso autorizado no sábado. x_1_elenco.json:30"}
+{"n":31,"frase":"a sonia gouveia voltou pro banco hj, aproveita e manda a cobrança do esclarecimento dela que ja venceu","acao":"cobrar_colaborador","pessoa":"P20","campos":{},"falta":[],"nota":"Esclarecimento pendente identificado. x_1_elenco.json:34"}
+{"n":32,"frase":"bittencourt vai assumir o balcao da portaria, seis dias por semana das 8 ate 16 e 20. começa na quarta depois do ano novo","acao":"trocar_escala","pessoa":"P01","campos":{"escala":"E9","data_inicio":"2027-01-06"},"falta":[],"nota":"Horário único, quarta-feira 06/01. x_1_elenco.json:15 x_1_elenco.json:12"}
+{"n":33,"frase":"pra quiteria evangelista registra aquele combinado de ferias, 10 dias pra tirar desde 1/4 e 10 pra receber em dinheiro","acao":"agendar_ferias","pessoa":"P18","campos":{"data_inicio":"2027-04-01","dias":10,"dias_vendidos":10},"falta":[],"nota":"Gozo e venda explicitamente informados. x_1_elenco.json:32"}
+{"n":34,"frase":"o {CPF:P17} ficou na lista dos que nao vieram e nao abonaram, preciso descontar mas to catando a data ainda","acao":"declarar_falta","pessoa":"P17","campos":{},"falta":["dias"],"nota":"Desconto solicitado sem data. x_1_elenco.json:31"}
+{"n":35,"frase":"zelia perdeu a mae, preciso por os dias de luto dela no ponto, ainda nao me confirmaram de qdo começou","acao":"lancar_ausencia","pessoa":"P24","campos":{"tipo":"licenca_luto"},"falta":["data"],"nota":"Motivo conhecido, início pendente. x_1_elenco.json:38"}
+{"n":36,"frase":"rogerio do forum trouxe foto do calendario dele e bateu com o acerto de jornada que apareceu no sistema, pode efetivar aquele","acao":"aplicar_proposta_escala","pessoa":"P19","campos":{},"falta":[],"nota":"Acerto existente expressamente autorizado. x_1_elenco.json:33"}
+{"n":37,"frase":"no banco em 17/12 era a vez do reserva trabalhar, o joao da silva tava de descanso mesmo, corrige o dia dele","acao":"declarar_folga","pessoa":"P11","campos":{"dias":["2026-12-17"]},"falta":[],"nota":"Repouso confirmado do João ativo. x_1_elenco.json:25 x_1_elenco.json:26"}
+{"n":38,"frase":"a guedes do shopping vai auxiliar nas compras de seg a sexta das 8 as 17:48, fica nesse horario desde a primeira segunda de fevereiro","acao":"trocar_escala","pessoa":"P06","campos":{"escala":"E4","data_inicio":"2027-02-01"},"falta":[],"nota":"Expediente único, segunda-feira 01/02. x_1_elenco.json:20 x_1_elenco.json:7"}
+{"n":39,"frase":"o adao acertou com a chefia 25 dias de ferias e vender 5, fecha pra sair na ultima segunda de janeiro","acao":"agendar_ferias","pessoa":"P01","campos":{"data_inicio":"2027-01-25","dias":25,"dias_vendidos":5},"falta":[],"nota":"Última segunda-feira de janeiro. x_1_elenco.json:15"}
+{"n":40,"frase":"a klein cumpriu um dia de suspensao disciplinar na primeira terça de dezembro, faz constar na frequencia dela","acao":"lancar_ausencia","pessoa":"P10","campos":{"tipo":"suspensao","data":"2026-12-01","dias_corridos":1},"falta":[],"nota":"Primeira terça-feira de dezembro. x_1_elenco.json:24"}
+{"n":41,"frase":"a bianca pires da lavanderia nao compareceu dia 12 e nao trouxe justificativa, pode descontar","acao":"declarar_falta","pessoa":null,"campos":{"dias":["2026-12-12"]},"falta":["pessoa"],"nota":"Nenhum candidato no elenco informado. x_1_elenco.json:14"}
+{"n":42,"frase":"na reuniao de hj ficou decidido q a neide precisa devolver as explicaçoes pendentes, solicita o retorno dela pelo ponto","acao":"cobrar_colaborador","pessoa":"P15","campos":{},"falta":[],"nota":"Neide possui perguntas pendentes. x_1_elenco.json:29"}
+{"n":43,"frase":"hoffmann vai pegar a ronda da noite 12 por 36, vigencia 15/2 e a primeira noite dele de serviço fica dia 16","acao":"trocar_escala","pessoa":"P21","campos":{"escala":"E2","data_inicio":"2027-02-15","data_ancora":"2027-02-16"},"falta":[],"nota":"Noturno único, primeiro plantão informado. x_1_elenco.json:35 x_1_elenco.json:5"}
+{"n":44,"frase":"debora foi dispensada pq nao ia ter ambulatorio, foi descanso dado pela chefia. acerta no ponto, vou ver qual foi o dia","acao":"declarar_folga","pessoa":"P04","campos":{},"falta":["dias"],"nota":"Repouso confirmado sem data. x_1_elenco.json:18"}
+{"n":45,"frase":"inacio ficou afastado com justificativa dia 26/12, prepara o lançamento q o pessoal ainda ta vendo qual documento vale","acao":"lancar_ausencia","pessoa":"P08","campos":{"data":"2026-12-26"},"falta":["tipo"],"nota":"Data definida, natureza do afastamento pendente. x_1_elenco.json:22"}
+{"n":46,"frase":"a klein vai acompanhar o marido na mudança, pode colocar ela de ferias a partir do dia 2","acao":"agendar_ferias","pessoa":"P10","campos":{"data_inicio":"2027-01-02"},"falta":[],"nota":"Próximo dia dois, duração omitida. x_1_elenco.json:24"}
+{"n":47,"frase":"pra encerrar o mutirao de acertos transforma em aceitas todas as respostas já julgadas corretas pelo dp numa operação só","acao":"validar_lote","pessoa":null,"campos":{},"falta":[],"nota":"Validação coletiva após conferência. x_2_aval.txt:12"}
+{"n":48,"frase":"a sonia do banco confirmou q perdeu o serviço no domingo 6/12 e ficou sem justificativa, deixa registrado pra desconto","acao":"declarar_falta","pessoa":"P20","campos":{"dias":["2026-12-06"]},"falta":[],"nota":"Domingo com ausência injustificada. x_1_elenco.json:34"}
+{"n":49,"frase":"marcio abreu reclamou q aparece dia de serviço no descanso dele, pode usar o conserto de horario sugerido pra regularizar","acao":"aplicar_proposta_escala","pessoa":null,"campos":{},"falta":["pessoa"],"nota":"Dois Márcios Abreu ativos. x_1_elenco.json:27 x_1_elenco.json:28"}
+{"n":50,"frase":"ja adianta a mudança de turno do inacio pro dia 12, o horario novo a direção vai me mandar","acao":"trocar_escala","pessoa":"P08","campos":{"data_inicio":"2027-01-12"},"falta":["escala"],"nota":"Vigência informada, novo horário pendente. x_1_elenco.json:22"}
+```
+
+## 30/12 06:33 · sessao 7eb5bb8b9735 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 2 | lista 3 | proximo: corrigir alcance da leitura do dia e completar o Pronto | onde: app/chamados/views_resolver.py:536
+
+## Bloqueios
+
+**B1 — A abertura da gaveta permite consultar batidas de um dia sem caso, sem `ver_cadastro`.**
+
+A conta que acaba de ganhar acesso à Resolver pode ler o previsto, as batidas e os horários de um dia que não pertence a nenhum atendimento. A view aceita um dia indicado no endereço, chama `dia_da_pessoa` mesmo sem caso e entrega o resultado ao template. O calendário da Central exige `ver_cadastro`. Discordância com a equivalência de leitura da linha 4 de x_2. `app/chamados/views_resolver.py:535-539`, `app/chamados/services/resolver.py:369`, `app/templates/chamados/partials/_resolver_pessoa.html:139-150`, `app/colaboradores/views.py:2263`.
+
+**Conserto:** restringir a leitura sem `ver_cadastro` aos dias pertencentes ao caso selecionado. A consulta fora desse conjunto deve obedecer à porta do calendário. `app/chamados/views_resolver.py:535-539`.
+
+**B2 — O Pronto ainda carece de comprovação obrigatória.**
+
+O código contém testes das quatro contas, das recusas e do caso de origem. O navegador real com as quatro contas e a certificação integral do hash final estão [nao verificado]. `app/chamados/tests/test_resolver.py:157`, `app/chamados/tests/test_resolver_decide.py:1067`, `CLAUDE.md:166-175`.
+
+## 1. Quem entra
+
+Para a tabela:
+
+- **G** = staff ou membro de `dp_rh`, `gestor` ou `admin_ti`. `app/chamados/views.py:40-54`.
+- **H** = `ver_saude_sistema`. `app/colaboradores/mixins.py:374-375`.
+- **A** = autorização da área do chamado. `app/chamados/utils.py:55-76`.
+- **C** = `gerir_chamados`.
+- **S** = autorização contextual da Supervisão. `app/chamados/views_cobrar.py:446-451`.
+
+| Rota | Antes, pelo diff fornecido | Com a peça | Guarda adicional e alcance |
+|---|---|---|---|
+| `resolver` | G+H | G | Lista geral sem recorte por pessoa. `app/chamados/views_resolver.py:410-424` |
+| `resolver_escala_admin` | G+H | G+H | Pessoa visível e empresa visível. `app/chamados/views_resolver.py:53-63,77-80` |
+| `resolver_pessoa` | G+H | G | Consulta geral por pessoa. G+H e recorte quando ADMIN. `app/chamados/views_resolver.py:513-522` |
+| `resolver_conversa` | G+H | G | Assinatura da conta, cliente, pessoa e chamado. `app/chamados/views_resolver.py:595-610` |
+| `resolver_decidir` | G+H | G | Autoridade conferida pelo serviço do ato. `app/chamados/views_resolver.py:640-666` |
+| `resolver_he` | G+H | G | `autorizar_he` no serviço e na porta. `app/chamados/views_resolver.py:679-695`, `app/ponto/portas/he.py:206` |
+| `resolver_validar` | G+H | G | C+S no lote ou C+A no chamado, com confirmação assinada. `app/chamados/views_resolver.py:361-385` |
+| `resolver_cobrar_massa` | G+H | G | C e A por chamado, na porta compartilhada. `app/chamados/views_resolver.py:393-407`, `app/chamados/views_cobrar.py:155,189` |
+
+São oito rotas registradas. `app/chamados/urls.py:31-38`.
+
+O recorte de `get_colaboradores_visiveis` **não vale em todas**. A Central também permite a consulta geral por pessoa, conforme autorizado pelo item (1). As exceções relevantes são ADMIN e troca de plantão, que conservam seus recortes próprios. `app/chamados/views.py:792-796,1013-1017`, `app/chamados/views_resolver.py:62,515-516`, `app/ponto/views_troca_de_plantao.py:48-49`.
+
+As rotas de escrita conservam guardas dos atos. O problema encontrado na porta geral é de leitura, descrito em B1. `app/chamados/views_resolver.py:361-385,393-407,640-695`.
+
+## 2. Ato por ato
+
+Considerei as duas contas definidas pelo teste da peça, DP com `ver_ausencias` e `editar_ausencias`, e Supervisão com `gerir_chamados`. Ambas sem staff. Direitos adicionais de contas reais estão [nao verificado]. `app/chamados/tests/test_resolver_decide.py:1067`.
+
+Os números correspondem às linhas de atos de x_2.
+
+| Atos | DP restrito | Supervisão restrita | Conferência do servidor |
+|---|---|---|---|
+| 1–3, abrir, ligar e conversar | Sim | Sim | G e identidade da conversa. `app/chamados/views_resolver.py:49,578,595-610` |
+| 4–5, dia e GPS | Sim | Sim | Leitura geral. Ressalva B1. `app/chamados/views_resolver.py:539`, `app/templates/chamados/partials/_resolver_pessoa.html:82-150` |
+| 6–7, espelho e HE | Não | Não | Cadastro e direitos de HE específicos. `app/chamados/views_resolver.py:520,556`, `app/chamados/views.py:895-897` |
+| 8–10, documento, aprovar e rejeitar ausência | Sim | Não | Leitura e edição na oferta, edição nas duas decisões. `app/chamados/services/resolver_caso.py:218-262`, `app/ponto/views.py:2153,2806,2911` |
+| 11–16, validar, recusar, corrigir e decidir GPS | Se A | Se A | Mesma autorização contextual do fio. `app/chamados/services/fio.py:1042,1108` |
+| 17, exceção de batida | Não | Se A | Exige também `_pode_aprovar`. `app/chamados/views_resolver.py:625-630`, `app/chamados/views.py:70-74` |
+| 18–19, responder e encerrar | Se A | Se A | Autorização contextual conferida novamente na escrita. `app/chamados/services/fio.py:1328-1351` |
+| 20–23, cobranças e validações coletivas | Não | Sim, conforme área | C, A ou S conforme a modalidade. `app/chamados/views_cobrar.py:80,139,155,253,448`, `app/chamados/views_resolver.py:374-385` |
+| 24, reenviar questionário | Se A | Sim | C ou A, com conferência do estado. `app/chamados/views.py:65-68,1575,1606` |
+| 25, conferir data | Não | Sim | C. `app/chamados/views.py:1463` |
+| 26–27, encerrar perguntas e reabrir pela TI | Não | Não | Staff ou `admin_ti`, com A na reabertura pelo fio. `app/chamados/views_disputa_admin.py:36-38`, `app/chamados/services/acoes_disputa.py:272,325` |
+| 28, perguntar aos órfãos | Sim | Sim | Serviço compartilhado, condicionado aos órfãos existentes. `app/chamados/services/acoes_disputa.py:248-268` |
+| 29–30, regularizar disputa e aplicar hora da conversa | Se A | Se A | Serviço compartilhado do fio. `app/chamados/services/fio.py:1108-1117,1213` |
+| 31, regularizar batidas | Não | Sim | G+S. `app/chamados/views_regularizacao.py:19-28` |
+| 32–34, folga, cadastro errado e realocação | Se A | Se A | Porta de detalhe com autorização contextual. `app/chamados/views.py:474-519` |
+| 35–36, aplicar e recusar proposta | Não | Não | Gate de escala, assinatura e recálculo da proposta. `app/chamados/services/proposta_no_fio.py:136-172` |
+| 37–38, trocar e desfazer plantão | Não | Não | Edição de escalas e ausências, além do alcance das pessoas. `app/ponto/services/troca_de_plantao.py:23-35`, `app/ponto/views_troca_de_plantao.py:38-49,92-118` |
+| 39–41, autorização e ciência HE | Não | Não | `autorizar_he`. `app/chamados/services/resolver_he.py:76-87,147`, `app/ponto/portas/he.py:206` |
+| 42–54, decisões do calendário | Não | Não nessas contas | Dependem de cadastro, regularização ou edição de escala conforme o ato. `app/colaboradores/views.py:2263-2307`, `app/ponto/views.py:3516,3533,3545,3604,3737` |
+| 55, abrir ausência ou desfazer abono | Não pelo calendário | Não nessas contas | Ressalva L2 abaixo para contas com regularização sem leitura de ausências. `app/ponto/views.py:2217` |
+| 56–59, ADMIN e seus três destinos | Não | Não | Porta própria do ADMIN. `app/chamados/views_resolver.py:53-63,103-109` |
+
+Não encontrei decisão concedida ao DP ou à Supervisão pela Resolver que a porta correspondente da Central negue, nas autoridades examinadas acima. A diferença de leitura da linha 4 permanece em B1.
+
+## 3. O que a tela mostra
+
+O **telefone** está correto. O fio e o modal da Central incluem a ficha com contato habilitado, e seu cabeçalho oferece o telefone sem exigir `ver_cadastro`. `app/chamados/views.py:818,1074`, `app/colaboradores/services/ficha.py:215-238,267-271`, `app/templates/colaboradores/partials/_cabecalho_ficha.html:9`.
+
+| Dado | Resultado |
+|---|---|
+| CPF e valores monetários | Não identifiquei campos próprios desses dados na apresentação examinada. Conteúdo livre de conversas reais [nao verificado]. `app/templates/chamados/partials/_resolver_pessoa.html:18-150` |
+| Documento de atestado | Protegido na oferta e no servidor por `ver_ausencias`. `app/chamados/services/resolver_caso.py:229-232`, `app/ponto/views.py:2153` |
+| Tipo e motivo de ausência | A Central já exibe título e descrição do chamado, produzidos a partir do tipo e da descrição da ausência. `app/ponto/services/ausencia.py:981-1008`, `app/templates/chamados/detalhe_local.html:38,75-78` |
+| HE | Leitura exige `ver_folha` ou `autorizar_he`, pela mesma fonte da Central. `app/chamados/views.py:895-904`, `app/chamados/services/resolver_he.py:22-37` |
+| Batidas e previsto de dia alheio ao caso | Bloqueio B1. `app/chamados/views_resolver.py:536-539` |
+
+## 4. Fora da área
+
+| Situação | Resultado |
+|---|---|
+| Ausência aberta, com ver e editar | Conserva aprovação, rejeição e aviso próprio da ausência. `app/chamados/services/resolver_caso.py:218-262,428,470` |
+| Ausência aberta, sem os dois direitos | Oculta decisões. Mantém a leitura permitida e o aviso contextual. `app/chamados/services/resolver_caso.py:218,229,470` |
+| Proposta aberta, com edição de escala | Conserva Aplicar e Recusar. Grade por dia oferece somente Recusar. `app/chamados/services/resolver_caso.py:297-302,455-456` |
+| Proposta aberta, sem edição de escala | Oculta as duas decisões. `app/chamados/services/resolver_caso.py:297,469-471` |
+| Troca fora da área | Conserva a oferta quando satisfeitos os direitos e o alcance próprio da troca. `app/chamados/services/resolver_caso.py:303-304,469-471` |
+| Encerrado, dentro ou fora da área | Limpa atos principais, troca, resolver dia e espera de resposta. `app/chamados/services/resolver_caso.py:472-473` |
+
+A troca de `elif` por `if` está correta. O filtro de encerrados alcança também o caso fora da área. As ações de **Mais** continuam sujeitas às suas condições próprias. `app/chamados/services/resolver_caso.py:316-397,469-474`.
+
+A fila viva exclui encerrados. Uma mudança concorrente entre a seleção de IDs e a leitura dos chamados pode alcançar a guarda final. Ocorrências reais [nao verificado]. `app/chamados/services/painel.py:156`, `app/chamados/services/resolver.py:42-69`.
+
+Há uma ressalva de aviso, registrada em L1.
+
+## 5. ADMIN
+
+| Lugar | Conta G sem H | TI com G+H |
+|---|---|---|
+| Botão no calendário | Ausente | Oferecido nas condições anteriores. `app/colaboradores/views.py:2298-2300` |
+| Rota do fragmento | 404 antes de descrever escala | Consulta autorizada. `app/chamados/views_resolver.py:53-63,77-80` |
+| Pessoa no endereço da lista | 404 antes de montar a lista | Abre a pessoa especial. `app/chamados/views_resolver.py:411-414,496-497` |
+| `escala_admin` na gaveta | 404 antes de `_quadro_escala` | Quadro autorizado conforme alcance. `app/chamados/views_resolver.py:513-518` |
+
+O calendário comum continua lendo a escala normal antes de decidir se oferece o botão. A leitura específica do ADMIN vem depois da sua própria autorização. `app/colaboradores/views.py:2270-2298`, `app/chamados/views_resolver.py:53-80`.
+
+Os quatro lugares conservam a autoridade anterior. O teste confere inclusive que `_descricao_escala` não foi chamada na recusa. `app/chamados/tests/test_escala_botao_admin.py:58-67`.
+
+**ADMIN aprovado na leitura estática.**
+
+## 6. HE e competência entregue
+
+**HE:** a autorização individual confere `autorizar_he`, estado e minutos vistos. Ciência em lote chama a mesma porta dia a dia. A porta repete o direito antes de gravar `DecisaoHE` e chamar a relavra. `app/chamados/services/resolver_he.py:100-166`, `app/ponto/portas/he.py:206-260,293-295`.
+
+**Competência entregue:** há três comportamentos distintos.
+
+- A lista e a gaveta retiram os chamados classificados como folha paga ou entregue. `app/chamados/services/resolver.py:192-195,316-320`, `app/folha/services/competencia_paga.py:30-64`.
+- A validação pelo fio chega ao veto de competência entregue antes da materialização. `app/chamados/services/validacao.py:217-232,820-822`.
+- O calendário conserva a autorização já existente para ato humano individual, sujeita à tranca, holerite publicado e guarda da competência. `app/ponto/services/veredito_celula.py:280-300,342-350`, `app/ponto/services/fechamento.py:2044-2093`.
+
+A decisão de HE pode relavrar competência exportada conforme a regra existente da Gestão de HE. O serviço de HE da Resolver usa essa mesma porta. `app/ponto/portas/he.py:247-261`.
+
+Não identifiquei decisão automática ao abrir a tela. Os formulários de decisão seguem pelo evento de submissão, e a carga automática do espelho é leitura. `app/templates/chamados/partials/_js_resolver.html:786-817`, `app/templates/chamados/partials/_resolver_pessoa.html:231-235`.
+
+## 7. Avisos de x_3
+
+As duas classes existem no código compartilhado pela Central:
+
+- **Encerrar e reabrir disputa:** staff ou `admin_ti`, incluindo a autorização contextual na reabertura pelo fio. Quantidade de contas fora da TI em produção [nao verificado]. `app/chamados/views_disputa_admin.py:36-38`, `app/chamados/services/acoes_disputa.py:272,325`, `app/chamados/services/fio.py:1108`.
+- **Validar hora:** o fio cobra autorização da área. O calendário cobra `regularizar_batida`. A diferença já está nas duas portas compartilhadas. `app/chamados/services/fio.py:1108`, `app/ponto/views.py:3604`, `app/ponto/services/veredito_celula.py:342`.
+
+Correspondência exata com a versão atualmente no ar [nao verificado].
+
+## 8. L-111 e teto
+
+Nenhuma função ficou órfã pela substituição da porta. `pode_abrir_resolver` continua chamada pela Central, pela Resolver e pela nova pergunta do ADMIN. `app/chamados/views.py:60,874`, `app/chamados/views_resolver.py:49`, `app/colaboradores/mixins.py:375`.
+
+Recontagem das linhas acrescentadas no diff fornecido:
+
+| Arquivo | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| `resolver_caso.py` | 15 | |
+| `views_resolver.py` | 5 | |
+| `mixins.py` | 6 | |
+| `colaboradores/views.py` | 2 | |
+| `test_escala_botao_admin.py` | | 9 |
+| `test_resolver.py` | | 35 |
+| `test_resolver_conversa.py` | | 3 |
+| `test_resolver_decide.py` | | 100 |
+| `test_resolver_mais_portas.py` | | 1 |
+| `test_resolver_validacao_lote.py` | | 2 |
+| **Total** | **28/40** | **150/150** |
+
+Fonte da contagem: x_5 fornecido. Comparação independente com Git [nao verificado].
+
+**Sobram 12 linhas de produto e nenhuma de teste.** [nao verificado]
+
+## LISTA — três achados sem bloqueio próprio
+
+- **L1 — Aviso da área na troca.** Fora da área, havendo apenas a troca autorizada, o aviso continua dizendo que somente a área dona pode agir. A troca permanece corretamente disponível. Ajuste de aviso em `app/chamados/services/resolver_caso.py:469-473`.
+- **L2 — Linha 55 de x_2.** O calendário pode oferecer o link da ausência a quem possui `regularizar_batida` sem `ver_ausencias`. O destino recusa. É uma inconsistência de oferta já existente no calendário compartilhado. `app/templates/colaboradores/partials/_calendario_grade.html:155-156`, `app/ponto/views.py:2217`.
+- **L3 — Linhas 37–38 de x_2.** A troca na gaveta principal confere o alcance da pessoa. No calendário embutido, o botão consulta as permissões de edição e pode aparecer para pessoa fora do alcance. A porta recusa antes da troca. `app/templates/ponto/partials/_troca_de_plantao_botao.html:3`, `app/ponto/views_troca_de_plantao.py:48-49`, `app/chamados/services/resolver_caso.py:303-304`.
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 06:24 · sessao 5f07c4e87bf1 · PWA-FILA-OFFLINE-400 · verificador · origem=Code
 
@@ -1838,181 +2264,4 @@ A cena de origem verifica a pergunta com **30/12/2026, 07:02**, seguida de Sim. 
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 05:39 · sessao 848e4f3216bb · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
-
-RESUMO: substitutos construídos, cobertura e permissões ainda incompletas | pousos 3 | produto 575 | teste 1030 | perguntas 0 | proximo: conferencia | onde: app/chamados/views_resolver.py:505
-
-## 1. Tabela atualizada
-
-Referências abreviadas: **R** = `app/chamados/services/resolver_caso.py`; **V** = `app/chamados/views_resolver.py`; **C, M, D, F** = `app/templates/chamados/{painel_gestao.html,partials/modal_fio.html,detalhe_local.html,fio_colaborador.html}`.
-
-| Nº de x_2 | Substituto atual | Faz igual? |
-|---|---|---|
-| 1 | Filtro Posto, `app/templates/chamados/resolver.html:51` | Em parte. O botão antigo já saiu. |
-| 3 | Validar várias, `V:474` | Sim, mesma guarda e escritor por resposta. |
-| 4 | Prévia da validação, `V:327–386` | Sim, dentro da seleção oferecida. |
-| 5 | Confirmação das selecionadas, `app/chamados/services/validacao.py:1276–1383` | Sim. A marcação por página é a mudança aprovada em x_3(2). |
-| 6 | Validar todas as respostas do chamado, `V:547–555` | Sim, inclusive respostas fora da classe A. Mesma guarda e materialização. `app/chamados/tests/test_resolver_validacao_lote.py:310`. |
-| 9 | Cobrar todos, `V:391–405` | Mesmo escritor e permissão. O resultado depende do recorte da Resolver, inclusive seu período. |
-| 11 | Gestão de HE alternativa, `V:205–258` | Em parte. Já sinaliza retrato ausente, falta o acesso correspondente à Gestão de HE. |
-| 12 | Calendário HE, `app/chamados/services/resolver_he.py:21–38` | Em parte. É individual. Falta a visão por empresa e competência. |
-| 13 | Autorizar/Dar ciência, `app/chamados/services/resolver_he.py:79–92` | Mesma decisão. Falta o destino de consulta da gaveta antiga. |
-| 14 | Botão Resolver, `C:244–249` | Construído. Retirada do Raio-X ainda condicionada. |
-| 15 | Lista Resolver, `V:426–479` | Em parte. Faltam aceite nas pílulas e histórico em Equipe. |
-| 16 | Abrir pessoa, `V:520–546` | Em parte. Um chamado fora do filtro pode abrir outro caso. |
-| 22 | Conferir data, `R:338–347` | Mesmo escritor e guarda POST. Diverge a oferta para outra área, conforme seção 3. |
-| 23 | Aplicar hora da conversa, `R:391–395` | Sim. Mesmo escritor e área, com conferência da oferta. |
-| 24 | Reenviar questionário, `R:323–337` | Mesma porta. A Resolver acrescenta conferência do alcance e recusa desligado. `app/chamados/views.py:1575–1633`. |
-| 25 | Reabrir pela TI, `R:373–381` | Sim, inclusive a guarda administrativa efetivamente praticada. |
-| 26 | Perguntar ao colaborador, `R:365–371` | Sim. Mesmo escritor de perguntas órfãs da pessoa. |
-| 27 | Regularizar disputa, `R:382–390` | Mesmo escritor, inclusive materialização de resposta validada. Cobertura fora da fila pendente. `app/chamados/services/fio.py:1213–1277`. |
-| 28 | Mais, `R:349–359` | Em parte. Falta alcançar todas as disputas acessíveis no link antigo. |
-| 29 | Encerrar perguntas sem resposta, `app/chamados/views_disputa_admin.py:36–78` | Mesmo escritor e guarda. A página antiga alcança disputas da pessoa fora do caso escolhido. |
-| 30 | Selecionar perguntas e justificar, `app/templates/chamados/partials/_resolver_pessoa.html:211–213` | Sim, dentro da disputa oferecida. |
-| 35 | Aplicar proposta, `R:286–298` | Em parte. Falta proposta exclusivamente cadastral e paridade de área. |
-| 36 | Recusar proposta, `R:295–301` | Mesma ressalva da 35. |
-| 41 | Aprovar/Rejeitar ausência, `R:210–263` | Em parte. A abertura antiga também registra ciência e existem diferenças de área. |
-| 42 | Responder e encerrar, `R:205` | Em parte. Falta comprovar que todos os encerramentos necessários acontecem pelo ato próprio. `app/chamados/services/fio.py:1328–1362`. |
-
-Seguem cumpridas as linhas **7, 8, 10, 17–21, 31–34, 37–40, 43, 47 e 48**, ressalvada a abertura da Resolver. Os dois botões cegos continuam sem tratador: `M:195,202`; `R:110,190–301,362`.
-
-**Linhas condicionadas da lista anterior:**
-
-- **2:** a página de inconsistências usa a ata do dia e o posto da escala ativa. A Resolver usa seu próprio recorte de chamados. O dado fornecido aponta 449 casos, dos quais 47 entregues e 4 arquivados ficam fora. A cobertura integral ainda falta. `app/ponto/worklist.py:38–83`; `app/chamados/services/resolver.py:192–197`; x_1(3a).
-- **44–45:** Assumir/Liberar. Uso individual nos últimos 30 dias [nao verificado]. `F:217–226`.
-- **46:** resolução das duas âncoras legadas [nao verificado]. `M:684–693`.
-- **49–50:** Regularizar batidas já tem link no Mais para a página existente. Uso em 90 dias [nao verificado]. `R:360–364`; `app/chamados/urls.py:62–68`.
-- **51–52:** permanecem no detalhe, conforme a exceção aprovada. `D:255–268`; `app/docs/LEIS.md:760`.
-
-## 2. Pousos e tetos
-
-Tetos propostos de linhas **adicionadas**, incluindo linhas substitutas. São estimativas anteriores ao diff [nao verificado].
-
-| Pouso | Produto | Teste | Entrega | [nao verificado]
-|---|---:|---:|---|
-| 1. Porta | 40 | 150 | Resolver aberta ao DP e à Supervisão. |
-| 2. Completar destinos | 400 | 600 | Tudo que ainda precisa receber o trabalho da Central. |
-| 3. Retirada | 135 | 280 | Limpeza simultânea e troca dos caminhos externos. |
-| **Total** | **575** | **1030** | Porta incluída. |
-
-**Pouso 1 — porta, teto já aprovado em x_4.** [nao verificado]
-
-- Abrir pela mesma guarda da Central, igualar as permissões dos atos e separar a guarda TI do ADMIN. `app/colaboradores/mixins.py:368`; `R:462–465`.
-- Conta do teto: 10 linhas de porta, 10 de ADMIN, 20 de paridade; testes 60 de quatro perfis, 40 de ADMIN, 50 de atos. [nao verificado]
-- Depende dos botões F5 no ar e da palavra do dono. Reversível pela restauração da guarda anterior enquanto a Central oferece os atos antigos. x_4(1–3).
-
-**Pouso 2 — completar destinos, sem retirar controles.** [nao verificado]
-
-| Entrega | Produto/teste | [nao verificado]
-|---|---:|
-| Aceite das cobranças nas pílulas, reutilizando `app/chamados/services/painel.py:314` | 35/55 |
-| Equipe, mesma leitura do Histórico, sete dias e assuntos. `app/core/atos_de_gestao.py:687–726` | 100/140 |
-| Endereço de entrada na Resolver com pessoa, chamado, dia, pergunta e volta. `V:491–546` | 100/150 |
-| Proposta cadastral fora da fila, opção b. `R:286–301` | 40/60 |
-| Disputas e regularização alcançáveis fora da fila. `R:349–390` | 45/70 |
-| Consulta HE por competência/empresa e retrato ausente. `V:205–258` | 20/40 |
-| Cobertura das inconsistências por posto, inclusive consulta dos entregues e arquivados. `app/ponto/worklist.py:38–83` | 50/65 |
-| Preservar ciência e acesso ao registro de ausência. `app/chamados/views.py:1710–1735` | 10/20 |
-
-Depende da porta, do Chegou e Viu e da Central limpa. A volta retira as novas entradas enquanto os controles antigos seguem disponíveis. `app/docs/BACKLOG.md:3074,3087`; x_1(5), x_3 Mapa(5).
-
-**Pouso 3 — retirada, depois do novo aval.** [nao verificado]
-
-- Saem Raio-X, HE, lote, Cobrar todos, página de inconsistências e atos repetidos no modal, fio, detalhe e turno, após satisfeitas suas condições individuais. `C:15,107,121,250`; `M:125–693`; `D:225–406`; x_3 Mapa(7).
-- Entram os links **Resolver** no caso certo, preservando as portas POST compartilhadas e os endereços antigos de consulta. `app/chamados/urls.py:16–68`.
-- Produto: 34 locais de chegada previstos × 2 linhas + 22 de adaptação de endereços gravados + 24 de abertura do caso nas quatro telas + 21 de compatibilidade = **135**.
-- Teste: seis grupos de links × 20 + quatro percursos de volta × 15 + dez verificações de retirada × 5 + cinco percursos de consulta/recusa × 10 = **280**. [nao verificado]
-- A reversão restaura as interfaces e os links antigos com os mesmos escritores. A ordem de volta dos pousos dependentes é 3, 2, 1. `app/chamados/urls.py:21–68`.
-
-## 3. O que trava de verdade
-
-A Central aceita staff ou membros dos grupos `dp_rh`, `gestor`, `admin_ti`. A Resolver ainda exige também `ver_saude_sistema`. `app/chamados/views.py:51–54,853`; `app/colaboradores/mixins.py:368–371`.
-
-| Papel | Perda ou diferença encontrada |
-|---|---|
-| DP | Sem saúde do sistema perde todos os atos transferidos pela porta atual. Com a abertura, mantém atos da sua área. A validação em lote já recusa DP puro na Central. `app/chamados/views_cobrar.py:446–452`. |
-| Supervisão | Mesmo bloqueio de entrada. Pode ter direito de ausência e perder a oferta na Resolver por ser outra área. `app/colaboradores/mixins.py:395–402`; `R:462`; `app/ponto/views.py:2806,2911`. |
-| DP/Gerência com direito de escala | A proposta cadastral era decidida por pessoa, com `editar_escalas`. A Resolver exige ainda caso e área compatível. `app/chamados/services/fio.py:1008–1018`; `R:287–299,462`. |
-| TI | Entra quando satisfaz ambas as guardas. Reabrir e encerrar administrativamente aceitam também qualquer staff, inclusive DP/Supervisão. `app/chamados/services/acoes_disputa.py:272–273`; `app/chamados/views_disputa_admin.py:36–39`. |
-| Demais gestores/staff | A abertura deve seguir a Central. Direitos efetivos e departamento continuam determinados pelas portas existentes. `app/chamados/utils.py:55–91`. |
-
-Número de contas em cada situação [nao verificado].
-
-Há ainda uma divergência inversa: Conferir data aparece na Resolver para quem tem `gerir_chamados`, mesmo de outra área. O modal antigo oculta esse botão por área, embora sua porta POST já aceite aquele direito. `M:126,177–182`; `R:337–350`; `app/chamados/views.py:1481`.
-
-O ADMIN precisa continuar exclusivo da TI nos quatro lugares. `app/colaboradores/views.py:2298`; `V:75,410,512–515`. A diferença administrativa encontrada deve ser comunicada com o número de contas [nao verificado], conforme x_4(2).
-
-Equipe tem acesso decidido por **EQUIPE(a)**. A guarda da Central deve valer também na gaveta histórica e no detalhe dos atos, hoje sujeitos a `ver_gestao_de_campo`. `C:134–140`; `app/core/views_painel_campo.py:90,176–189`.
-
-Outras travas:
-
-- Aceite das cobranças e Equipe precisam estar no ar antes do Raio-X sair. A Folha continua consumindo `placar_aceite`. `app/folha/views_retrato.py:580`; `app/docs/CORTES.md:2291`.
-- Cobertura das validadas sem materialização, casos sem ato próprio, âncoras e uso de regularização/atribuição. Saldos atuais [nao verificado]. `app/docs/CORTES.md:2114,2985–2987`.
-- Botões F5 validados pelo dono em produção, porta aberta, Central limpa e novo aval da retirada. Estado efetivo em produção [nao verificado]. x_1(5), x_4(3–4).
-
-### Caminhos externos do pouso 3 [nao verificado]
-
-- Folha, célula e retrato: `app/chamados/services/tarefa_do_dia.py:919,944`; `app/folha/views.py:788`; `app/folha/retrato_folha.py:1154`.
-- Espelho, calendário e Cadastro x Realidade: `app/templates/ponto/espelho.html:251`; `app/templates/colaboradores/partials/_calendario_grade.html:121`; `app/escala/services/cadastro_realidade.py:857,893`.
-- Assistente e pautas: abrir a Resolver para revisar o lote, opção b. `app/templates/core/_copiloto.html:77,200,239,555`; `app/pautas/semanal.py:137`.
-- Justificativa, turno e diagnóstico: `app/templates/ponto/partials/painel_justificativa.html:86`; `app/templates/chamados/partials/painel_chamado_turno.html:69,92`; `app/colaboradores/services/drawer.py:147`.
-- Avisos de equipe: `app/chamados/services/acoes_disputa.py:379`; `app/api/views.py:2155,2162`; `app/chamados/services/cobranca.py:275,282`; `app/ponto/utils.py:73,152`; `app/ponto/management/commands/escalonar_chamados_supervisao.py:102,118,176,192`.
-- Endereços já gravados: adaptar na leitura, preservando identidade e origem. `app/chamados/services/tarefa_do_dia.py:1128–1156,1189–1202`.
-- Barra, conversa, benefícios, relatórios, aceite do colaborador e arquivados mantêm acesso de consulta. `app/templates/base.html:163`; `app/templates/colaboradores/fila_solicitacoes_beneficio.html:119`; `app/relatorios/views.py:1046`; `D:133–199`.
-
-## 4. Testes que prendem a retirada [nao verificado]
-
-Caminhos abaixo relativos a `app/chamados/tests/`, salvo indicação.
-
-| Testes | Mudança | [nao verificado]
-|---|---|
-| `test_resolver.py:132,147`; `test_resolver_decide.py:812`; `test_resolver_validacao_lote.py:132`; `test_resolver_mais_portas.py:353` | Atualizar a antiga porta TI, mantendo as recusas por ato. |
-| `app/colaboradores/tests/test_escala_botao_admin.py:46,61,108` | Preservar exclusividade TI do ADMIN. |
-| `test_fila_validar_lote.py:417–448`; `test_ui_fatia0.py:6–30` | Trocar verificações dos botões antigos. Preservar classe A, irmã do intervalo e ordem. |
-| `test_central_rapida.py:203–212`; `test_selo_painel_oferece_cobrar.py:176–296` | Retirar expectativa de Cobrar na Central. Preservar filtros e regra de recobrança. |
-| `test_atalho_he_na_central.py:340–595` | Mudar a localização. Preservar acesso, competência e retrato ausente. |
-| `test_aceite_placar_vivo.py:16–30`; `test_central_rapida.py:108–128` | Mover aceite e Equipe para os novos leitores. |
-| `test_c7_tela_admin_encerra.py:197–245`; `test_reabertura_que_a_porta_recusa.py:126–177` | Mudar oferta e tela. Preservar seleção, motivo e recusas. |
-| `test_bo_rotulo_encerrado.py:416`; `test_e4d_contrato_rota_b_reabrir.py:121–147` | Rever seletor de status e oferta antiga, conservando as regras demonstradas. |
-| `test_resolver_validacao_lote.py:310–473`; `test_resolver_cobrar_massa.py:116–229,317–366` | Preservar validação integral, filtros, prévia, trava e envio único. |
-| `test_resolver_mais_fio.py:119–149,246–381`; `test_resolver_mais_portas.py:139–325` | Preservar materialização, hora, reabertura, data, encerramento e regularização. |
-| `app/folha/tests/test_retrato_destinos_no_core.py:66–279`; `app/core/tests/test_selo_volta_ao_contexto.py:347–621` | Trocar destino esperado, provando o mesmo caso e a volta. |
-
-Suíte, testes de navegador, medidas e censo produtivo não executados [nao verificado]. [nao verificado]
-
-## 5. Perguntas ao dono
-
-Nenhuma nova. As opções de Equipe, proposta cadastral e assistente já foram decididas em x_4. A exceção de GPS também está escrita em `app/docs/LEIS.md:760`. As lacunas restantes exigem cobertura, conferência ou medida, conforme `app/docs/CORTES.md:2114–2118` e `CLAUDE.md:203–207`.
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 05:37 · sessao 18e6d8bc4746 · - · - · origem=Ronald (tmux)
-
-**Porta e regressões de acesso**
-
-- Central abre por `is_staff` ou grupo `dp_rh`, `gestor`, `admin_ti`. Resolver exige também `ver_saude_sistema`. DP e SUP que abrem a Central sem esse direito perderiam todos os atos retirados antes do pouso da porta. `app/chamados/views.py:40,51,853`; `app/colaboradores/mixins.py:368`.
-- SUP com `ver_ausencias` e `editar_ausencias` atualmente abre, dá ciência e decide ausência. Resolver suprime os atos no chamado DP pela área, mesmo com direito de decidir. O padrão semeado SUP possui ambos os direitos. `app/colaboradores/mixins.py:395–402`; `app/chamados/views.py:1710–1735`; `app/ponto/views.py:2099,2806,2911`; `app/chamados/services/resolver_caso.py:250–263,462`; `app/chamados/catalogo/modulos.py:120`.
-- DP, GER ou outra competência com `editar_escalas` pode aplicar/recusar proposta via fio, cuja porta não cobra área. Resolver exige caso associado e suprime atos fora da área. `app/chamados/services/fio.py:1008–1018`; `app/chamados/services/proposta_no_fio.py:136,168`; `app/chamados/services/resolver_caso.py:287–299,462`.
-- Cobrar, conferir data e validar integral exigem `gerir_chamados` em ambas as portas. Lote exige também Supervisão. Confirmar individualmente, GPS, responder/encerrar e os atos de folga/régua usam gestor e área. `app/chamados/views_cobrar.py:139,155,245,446`; `app/chamados/views.py:472–612,1481`; `app/chamados/views_resolver.py:370,425,549`; `app/chamados/services/fio.py:1033–1052,1080–1110,1328–1356`.
-- Conferir data ganha oferta fora da área na Resolver, apesar de o modal ocultá-la. A porta antiga já permite a quem tem `gerir_chamados`, sem área. `app/templates/chamados/partials/modal_fio.html:126,177`; `app/chamados/services/resolver_caso.py:337–350,371`; `app/chamados/services/validacao.py:1163–1191`.
-- DP/SUP staff também passam na guarda de reabrir/encerrar disputa administrativa, que aceita staff ou grupo `admin_ti`. X4 pede relatar a divergência com a regra textual “só TI”, mantendo a porta atual. `app/chamados/services/acoes_disputa.py:272–273,325`; `app/chamados/views_disputa_admin.py:36–39`. Quantidade [nao verificado].
-- Equipe hoje é incondicional para quem abre a Central. EQUIPE (a) exige que a entrada e o detalhe compartilhado do Histórico admitam esse público. Gestão de Campo inteira continua com sua guarda própria. `app/templates/chamados/painel_gestao.html:134–140`; `app/core/views_painel_campo.py:77–105,176–189`; `app/colaboradores/mixins.py:332`.
-
-**Testes da porta** [nao verificado]
-
-- Ajustar `app/chamados/tests/test_resolver.py:132,147`, `test_resolver_decide.py:812`, `test_resolver_validacao_lote.py:132–159` e `test_resolver_mais_portas.py:352–365`.
-- Preservar recusa para quem não abre a Central, para ação sem direito, fora da área e lote sem Supervisão. Preservar identidade da guarda em `test_resolver_mais_portas.py:325–335`.
-- ADMIN continua TI nos quatro pontos `app/colaboradores/views.py:2298`; `app/chamados/views_resolver.py:75,408,505`. Ajustar o nome da guarda nos testes `app/chamados/tests/test_escala_botao_admin.py:46,61,108–115`.
-- Teto da porta já aprovado em x4: produto 40, teste 150, uma volta. As diferenças de cobertura devem receber o tratamento de paridade antes da retirada. [nao verificado]
-
-Nenhuma execução de testes ou alteração de arquivos. [nao verificado]
-
-## 30/12 05:36 · sessao bbcee7968707 · - · - · origem=Ronald (tmux)
-
-- A abertura externa exige uma entrada própria para a Resolver. Hoje `?pessoa=` abre o quadro ADMIN, e uma chave de chamado ausente na gaveta pode abrir outro caso. `app/chamados/views_resolver.py:410,491–493,520–546`.
-- Deve preservar os endereços antigos do Retrato, inclusive aqueles armazenados como `href`, e converter os destinos de decisão na leitura. `app/chamados/services/tarefa_do_dia.py:1128–1156,1189–1210`.
-- O Assistente ainda confirma lotes diretamente. A opção b aprovada leva essa confirmação à Resolver. `app/templates/core/_copiloto.html:17,76–77,218–250`.
-- Teto estimado da retirada e troca dos links, excluídas as linhas removidas, de 135 linhas de produto e 280 de testes. A entrada canônica na Resolver representa cerca de 100/150 linhas adicionais em pouso anterior [nao verificado]. [nao verificado]
-- As referências completas dos links e testes afetados foram encaminhadas ao agente principal. Nenhum arquivo alterado e nenhuma suíte executada. [nao verificado]
-
-_8686 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8689 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
