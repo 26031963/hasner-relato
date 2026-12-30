@@ -30304,3 +30304,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 11:33 c58 em rascunho: larguei na pista a prova da pílula dos Uniformes (UNIFORMES/r_y1) e a do conjunto motor novo, 2B, chat e batida (O280/r_c58r), para o trem não achar defeito só na suíte
 - 11:33 três linhas novas no BACKLOG: premissa do conferente de imports, devolver um só do mês arquivado, palavras da prévia
 - 11:34 colhido CENTRAL-DE-ACAO-LISTA-F5 r_gps2/r.rc (11:33 rc=1): os nove defeitos da gaveta pegos; caíram o teste antigo do mapa (vai no construtor_gps4) e um de navegador que lê a tela em 300 ms, por lentidão da pista 2 -> tudo se refaz na r_gps4
+- 11:37 colhido O280 r_c58r/r.rc (11:36 rc=1): no conjunto do c58, 575 testes verdes (ponto e chat); cai só a catraca do turno do par, que a fatia 2B não registrou -> construtor_2b2
+- 11:37 DESPACHO O280: registrar na catraca que o leitor dos pares entrou no pareador -> Codex construtor (construtor_2b2), anda quando a máquina soltar
+- 11:39 colhido UNIFORMES r_y1/r.rc (11:39 rc=0): 5 de 5, a pílula do painel provada com 127 testes e três defeitos pegos -> primeira peça do c58
