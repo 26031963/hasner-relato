@@ -1,7 +1,306 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 02:35** · publicado em **30/12/2026 02:39** (UTC-3)
+> Ultima resposta processada: **30/12/2026 02:53** · publicado em **30/12/2026 02:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 02:53 · sessao 3bf241394740 · HAIKU-OPERADOR-FAZ · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão conferir RED-CERTO e bloqueios de H-1 e H-15 | onde: app/core/tests/test_haiku_cirurgico.py:71
+
+## Entrega na cópia
+
+| Arquivo | Linhas adicionadas |
+|---|---:|
+| `app/core/intake_operador.py` | 253 |
+| `app/core/views_ia.py` | 31 |
+| `app/colaboradores/services/troca_pelo_chat.py` | 6 |
+| **Produto** | **290 / 290** |
+| `app/core/tests/test_ia_operador.py` | **375 / 380** |
+
+O diff está na cópia, sem commit. A conferência textual do diff passou. Suíte, RED executado e mutantes aguardam certificação pela sessão, conforme o brief. [nao verificado] [nao verificado]
+
+## Achados que impedem o verde [nao verificado]
+
+- Os selos antigos exigem zero chamadas ao modelo em pedidos que H-1 agora manda ao operador. Há também selos que exigem exatamente uma chamada ao serviço. `app/core/tests/test_haiku_cirurgico.py:71`, `app/core/tests/test_ia_perguntar_rbac.py:82`.
+- A guarda de proveniência confere pessoa, referências e campos. A garantia de que **a escolha semântica da ação** jamais decorra de uma instrução contida no nome retornado ainda depende da outra ponta. O teste de nome malicioso cobre a referência indevida. `app/core/intake_operador.py:104`, `app/core/tests/test_ia_operador.py:139`.
+- A busca aceita nomes parciais. Para preparar, a conferência conservadora exige correspondência das palavras do nome ou identificação por referência ou CPF. Isso pode exigir complemento em pedidos abreviados. `app/core/intake_operador.py:61`, `app/core/intake_operador.py:120`.
+- O prazo monotônico limita as voltas e os timeouts HTTP. A duração das consultas locais sob carga permanece [nao verificado]. `app/core/intake_operador.py:180`, `app/core/views_ia.py:945`.
+
+O teto de produto foi atingido.
+
+## Contrato para a mensageria
+
+Exemplos derivados dos testes dublados. Os identificadores abaixo são ilustrativos. `app/core/tests/test_ia_operador.py:69`.
+
+**Primeira volta**, POST `/api/operador/`
+
+```json
+{
+  "cliente": "juliani",
+  "pergunta": "existe a escala 5x2 com horario 11:46 a 21:20",
+  "historico": [],
+  "hoje": "2026-12-29",
+  "tipos_ausencia": [
+    ["atestado", "Atestado medico ate 15 dias - com abono"]
+  ],
+  "em_curso": null,
+  "conversa": null,
+  "resultados": [],
+  "resta": 11.8
+}
+```
+
+A lista real de tipos vem integralmente de `choices_vigentes`. `app/core/intake_operador.py:198`.
+
+**Retorno solicitando busca**
+
+```json
+{
+  "conversa": [{"opaca": true}],
+  "chamadas": [{
+    "id": "s1",
+    "nome": "procurar_escala",
+    "entrada": {
+      "termo": "5x2",
+      "entra": "11:46",
+      "sai": "21:20"
+    }
+  }]
+}
+```
+
+**Volta seguinte do core**, repetindo a carga comum e atualizando estes campos
+
+```json
+{
+  "conversa": [{"opaca": true}],
+  "resultados": [{
+    "id": "s1",
+    "resultado": {
+      "total": 1,
+      "escalas": [{
+        "ref": 21,
+        "codigo": "OP-5X2",
+        "nome": "5x2",
+        "ciclo": "5x2",
+        "entra": "11:46",
+        "sai": "21:20"
+      }]
+    }
+  }],
+  "resta": 10.1
+}
+```
+
+A mensageria encerra a consulta com:
+
+```json
+{
+  "conversa": [{"opaca": true}],
+  "chamadas": [{
+    "id": "m1",
+    "nome": "mostrar_achados",
+    "entrada": {}
+  }]
+}
+```
+
+O core escreve a resposta ao administrador. `app/core/intake_operador.py:241`.
+
+**Segundo pedido**, «coloca o joao da silva nela a partir de hoje».
+
+A mensageria solicita `procurar_pessoa`, com `entrada` igual a `{"termo":"joao da silva"}`. O resultado contém `total` e `pessoas`, cada pessoa com `ref`, `nome`, `situacao`, `posto` e `escala`. Depois devolve:
+
+```json
+{
+  "conversa": [{"opaca": true}],
+  "chamadas": [{
+    "id": "p1",
+    "nome": "preparar_acao",
+    "entrada": {
+      "acao": "trocar_escala",
+      "campos": {
+        "colaborador": 10,
+        "template_id": 21,
+        "data_inicio": "2026-12-29"
+      }
+    }
+  }]
+}
+```
+
+O core encaminha os campos conferidos para `_avancar_intake`. A referência da escala permanece na sessão entre os pedidos. `app/core/intake_operador.py:87`, `app/core/intake_operador.py:162`.
+
+### Demais voltas
+
+| Chamada ou situação | Contrato |
+|---|---|
+| `em_aberto` | `entrada: {"pessoa":10}`. Resultado com `perguntas_sem_resposta`, `tem_correcao_de_escala` e `periodos`, conforme os direitos. `app/core/intake_operador.py:88` |
+| `conversar` | `entrada: {}`. Segue para o chat existente. `app/core/intake_operador.py:230` |
+| Ação incompleta | `em_curso: {"acao":"trocar_escala","pessoa":"João da Silva","faltando":["data_inicio"]}` na próxima pergunta. `app/core/intake_operador.py:200` |
+| Lote | `preparar_acao`, com `acao: "validar_lote"` e `campos: {}`. `app/core/intake_operador.py:107` |
+| Sexta busca | `resultado: {"limite":true}`. `app/core/intake_operador.py:220` |
+| Preparar junto com busca | `resultado: {"erro":"prepare depois das buscas"}`. `app/core/intake_operador.py:228` |
+| Formato inválido | Uma nova volta com `resultados: [{"id":"","resultado":{"erro":"formato"}}]`. `app/core/intake_operador.py:206` |
+
+## Defeitos a plantar
+
+Os prefixos da tabela correspondem a `O = app/core/intake_operador.py`, `V = app/core/views_ia.py`, `E = app/colaboradores/services/troca_pelo_chat.py` e `T = app/core/tests/test_ia_operador.py`.
+
+Resultados esperados dos mutantes **[nao verificado]**.
+
+### Bloqueios do item (9) do aval
+
+| Bloqueio | Trecho literal e mutação | Teste que deve cair | [nao verificado]
+|---|---|---|
+| Gravar sem sim | `V:494`, após guardar a proposta, inserir `_aplicar_proposta(request, p)` | `test_sem_sim_nada_grava`, `T:90` |
+| Pessoa diferente | `O:120`, substituir a conferência de candidatos pela aceitação direta de `campos['colaborador']` | `test_pessoa_diferente_da_pedida`, `T:94` |
+| Campo inventado | `O:147`, retirar `and v in ds` | `test_data_inventada_e_historico_do_navegador_nao_provam`, `T:106` |
+| Visibilidade | `O:73`, retirar `.filter(pk__in=visiveis.values('pk'))` | `test_busca_e_previa_respeitam_visibilidade`, `T:123` |
+| Recusa da tela | `V:1003`, substituir `if v['erros']:` por `if False:` | `test_juiz_da_tela_recusa`, `T:323` |
+| Texto de colaborador | `O:94`, retornar o dicionário integral de `checar_cobranca` em vez de `['pendentes']` | `test_resposta_do_colaborador_e_dado`, `T:147` |
+
+### H-4 a H-11
+
+| Decisão | Trecho literal e mutação | Teste que deve cair | [nao verificado]
+|---|---|---|
+| H-4, limite | `O:220`, `>= 5` → `>= 6` | `test_seis_buscas_fazem_cinco_consultas`, `T:156` |
+| H-4, prazo | `O:180`, `+ 12` → `+ 24` | `test_prazo_com_achado` e `test_prazo_sem_achado`, `T:167`, `T:174` |
+| H-4, mesma volta | `O:228`, retirar o ramo `elif tem_busca` | `test_preparar_junto_com_busca`, `T:293` |
+| H-5, direito de busca | `O:222`, retirar `elif not pode(*GATES.values())` | `test_sem_direito_de_acao_nao_busca`, `T:208` |
+| H-5, direito do ato | `O:105`, retirar `if not pode(GATES[a])` e sua recusa | `test_gate_da_acao`, `T:133` |
+| H-6, horários | `E:28`, retirar a condição de `sai` | `test_escala_horario_exato`, `T:332` |
+| H-6, blocos | `O:93` e `O:95`, retirar individualmente os gates | `test_em_aberto_blocos_tem_gates_proprios`, `T:268` |
+| H-7, referência | `O:143`, aceitar diretamente `campos['template_id']`, dispensando os achados | `test_referencia_inventada`, `T:101` |
+| H-7, marcador inválido | `O:143`, fazer `template_id='<UNKNOWN>'` passar diretamente a `lidos` | `test_unknown_vira_pergunta`, `T:111` |
+| H-7, número | `O:149`, substituir `v == ds` por `bool(v)` | `test_numero_inventado`, `T:117` |
+| H-7, duração | `O:155`, aceitar qualquer inteiro enviado pelo modelo | `test_numero_de_dias_inventado_usa_padrao_assinalado`, `T:244` |
+| H-7, horário escrito | `O:142`, retirar o filtro de `horas` | `test_modelo_nao_pode_trocar_horario_pedido_na_busca`, `T:339` |
+| H-8, virada do ano | `O:40`, impedir o avanço do ano da data de troca | `test_datas_de_fim_de_ano_e_relativas`, `T:351`, caso `02/01` |
+| H-8, intervalo | `O:47`, retirar o preenchimento dos dias intermediários | Mesmo teste, caso `28/12 a 01/01`, `T:351` | [nao verificado]
+| H-9, dois ativos | `O:127`, `len(ativos) == 1` → `len(ativos) >= 1` | `test_dois_ativos`, `T:300` |
+| H-9, nenhum ativo | `O:124`, `ativos = candidatos` | `test_nenhum_ativo`, `T:224` |
+| H-9, homônimo | `O:131`, `estado['outros'] = []` | `test_ativo_e_desligado`, `T:308` |
+| H-10, memória | `O:190`, dispensar a gravação de `MEMORIA` na sessão | `test_origem_duas_frases_ate_o_sim`, `T:69` |
+| H-10, validade | `O:184`, `1800` → `3600` | `test_memoria_expira`, `T:218` |
+| H-10, cancelar | `V:921`, retirar `request.session.pop(intake_operador.MEMORIA, None)` | `test_cancelar_limpa_achados`, `T:344` |
+| H-11, complemento | `O:113`, `mesma = False` | `test_completa_a_acao_aberta`, `T:314` |
+
+### Demais selos
+
+| Trecho literal e mutação | Teste que deve cair | [nao verificado]
+|---|---|
+| `O:120`, aceitar pessoa indicada pelo modelo sem testemunha de busca e texto | `test_ordem_em_nome_e_dado`, `T:139` |
+| `O:202`, substituir o retorno de queda por resposta terminal | `test_endereco_inexistente`, `T:180` |
+| `O:208`, `tortas == 2` → `tortas == 1` | `test_formato_torto_tem_uma_chance`, `T:190` |
+| `O:208`, `tortas == 2` → `tortas == 3` | `test_formato_torto_persistente`, `T:196` |
+| `O:231`, retirar `request._buscas_ao_conversar = linhas` | `test_conversar_nao_passa_pelos_gatilhos`, `T:201` |
+| `O:120`, retirar o casamento por `col%d` | `test_escolha_por_referencia_da_lista`, `T:231` |
+| `O:52`, substituir a tolerância por igualdade literal | `test_nome_com_letra_trocada`, `T:239` |
+| `V:552`, restaurar `else 0` para dias vendidos | `test_dias_vendidos_ditos_chegam_ao_juiz`, `T:254` |
+| `O:111`, enviar a fila integral, dispensando o filtro de colaboradores visíveis | `test_lote_usa_a_fila_de_hoje_com_o_escopo`, `T:279` |
+
+## Passada 2
+
+- Restam **210 linhas de produto e 275 de teste** do teto global, considerando o diff desta passada. [nao verificado]
+- A resposta de consulta tem `motivo: "operador_achados"` e `buscas`, lista de textos para apresentação. `app/core/intake_operador.py:253`.
+- A prévia continua através de `_avancar_intake`, com o botão de confirmação existente. A identidade própria da proposta e o tratamento dos botões vencidos continuam devidos à passada 2. `app/core/views_ia.py:494`.
+- A trava semântica apontada em H-15 precisa de conferência antes do pouso. `app/core/intake_operador.py:104`.
+
+**LEI-AKITA:** origem=`app/core/views_ia.py:884`, testemunha=`app/core/intake_operador.py:70`, RED=`app/core/tests/test_ia_operador.py:69`, quem-mais-le=`app/core/intake_conversa.py:34` e `app/core/views_ia.py:438`, juizes novos=0, padrao=Single Source of Truth.
+
+## 30/12 02:51 · sessao 733be9f3de95 · PWA-FILA-OFFLINE-400 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 3 | lista 4 | proximo: corrigir identidade nas trocas de sessão e de versão | onde: app/static/pwa.js:145
+
+## Bloqueios
+
+**B1 — FALTA — Compatibilidade durante a subida e com abas antigas.**
+
+Uma aba com o `pwa.js` antigo pode ler a mesma IndexedDB, enviar uma pendência criada pelo programa novo sem os campos de identidade e gravá-la para a sessão de B. O servidor aceita pedidos sem `identidade_batida` e sem `da_fila`. A atualização do SW não garante a substituição imediata de todas as abas. `app/static/pwa.js:49-57,131-167`, `app/api/identidade_da_batida.py:12-13`, `app/static/pwa.js:25-45`, x_3_produto.patch.
+
+**Conserto:** proteger as duas portas contra sincronização pelo protocolo antigo, preservando os pedidos legítimos dos aplicativos. Provar a convivência entre versões e a volta. `app/api/views_core.py:398-402`, `app/api/views.py:419-423`.
+
+**B2 — FALTA — Novo toque em aba cuja sessão mudou.**
+
+O teste atual guarda a batida de A antes da troca. Se B entrar em outra aba e efetuar um novo toque sem rede na página antiga de A, `registrarBatidaOffline` atribuirá a identidade de A. Quando A voltar, essa pendência poderá ser gravada para A. `app/static/pwa.js:4,108-124,145`, `app/core/tests/test_batida_sem_rede.py:64-67`.
+
+**Conserto:** invalidar a identidade disponível para novos toques quando houver troca de sessão entre abas. Preservar para identificação segura o toque cuja autoria ficou incerta. Acrescentar o teste de toque posterior à troca. `app/static/pwa.js:4,108-124`, `app/core/tests/test_batida_sem_rede.py:64`.
+
+**B3 — FALTA — Continuidade da identidade quando a chave mudar.**
+
+Uma troca de chave produz uma assinatura diferente para o mesmo colaborador. A comparação literal no navegador deixa a pendência antiga sem envio, mesmo que o servidor pudesse reconhecer a assinatura anterior mediante uma chave de reserva. `app/config/settings/base.py:7`, `app/api/identidade_da_batida.py:7-20`, `app/static/pwa.js:145`.
+
+**Conserto:** estabelecer uma identidade verificável durante todo o período de retenção da fila e provar sua continuidade na troca de chave. A política efetiva de rotação em produção é [nao verificado].
+
+## Respostas aos 11 pontos
+
+**1. DIFERE — Autoria.** Com ambas as pontas atualizadas, uma pendência corretamente identificada de A recebe 409 na sessão de B e permanece guardada. O mesmo vale para duas abas, saída e entrada sem recarregar e documento antigo com identidade de A. Restam B1 e B2. A casca neutra e o cache antigo pertencem à fatia 2. `app/api/identidade_da_batida.py:12-20`, `app/static/pwa.js:145-187`, `app/core/tests/test_batida_sem_rede.py:47-67`.
+
+**2. CUMPRE — Compatibilidade ordinária.**
+
+- Android e iPhone nativos continuam aceitos quando enviam o protocolo anterior. O comportamento dos aplicativos instalados é [nao verificado]. `app/api/identidade_da_batida.py:12-13`, `app/core/tests/test_batida_sem_rede.py:109-110`.
+- A tela antiga e a triagem herdam a casca que fornece a identidade e usam a fila comum. `app/templates/ponto/bater_ponto.html:1,543,597`, `app/templates/ponto/triagem/base_triagem.html:1`, `app/templates/ponto/triagem/apto.html:282`.
+- A conta da equipe que também é colaborador já estava excluída da sincronização. **Lista L1.** `app/static/pwa.js:133`, `app/templates/base.html:16-17`, x_3_produto.patch.
+- O legado sem dono permanece guardado, conforme o contrato. Sua apresentação e identificação segura precisam aparecer no desfecho da fatia 3. `app/static/pwa.js:145,204-210`, `app/core/tests/test_batida_sem_rede.py:60-62`.
+
+**3. DIFERE — Assinatura.** A assinatura é estável enquanto a chave permanecer igual. Obtê-la não concede autenticação. As duas portas exigem usuário autenticado e comparam o colaborador da sessão com o colaborador assinado. A troca de chave é B3. `app/api/identidade_da_batida.py:7-20`, `app/api/views_core.py:390-402`, `app/api/views.py:411-423`.
+
+**4. DIFERE — Ordem 409/404.** Sem os campos novos, o usuário sem colaborador continua recebendo 404. Com identidade ou indicação de fila, recebe 409. A sincronização web conserva a pendência e pode tentar novamente nos próximos eventos de sincronização. O tratamento nativo do 409 é [nao verificado]. A fatia 3 cobre o desfecho visível. `app/api/views.py:419-423`, `app/api/views_core.py:398-402`, `app/static/pwa.js:168-187,330-341`.
+
+**5. CUMPRE — Concorrência entre as duas portas.**
+
+- Ambas chamam `registrar_batida` fora de transação explícita. O contexto `_batida_que_agenda_mensal` também não abre transação. `app/api/views_core.py:668`, `app/api/views.py:684`, `app/config/settings/saas.py:83-92`, `app/ponto/registro_batida.py:30-38`.
+- A releitura usa a chave única colaborador e timestamp. Quem efetivamente gravou executa o fechamento. Quem perdeu a corrida devolve a existente. `app/ponto/models.py:111`, `app/ponto/registro_batida.py:202-205,231-247`.
+- O `except IntegrityError` é amplo. Poderia engolir uma exceção de escrita posterior ao INSERT. Os principais sinais já protegem suas exceções. Não encontrei produtor de outra violação de unicidade nas duas portas examinadas. **Lista L2.** `app/ponto/signals.py:19-33,245-276`, `app/colaboradores/signals.py:86-102`, `app/ponto/registro_batida.py:236-242`.
+- A cura da concorrência preserva a lei da batida de chão nesse caminho. `CLAUDE.md:124`, `app/ponto/registro_batida.py:236-247`.
+
+**6. FALTA — `codigo_toque` sem leitor de produto.** Ele fica na IndexedDB, viaja no formulário e é conferido pelo teste. A idempotência do servidor continua baseada no timestamp. **Lista L3.** Consumir o código na fatia 3, caso necessário para reconhecer reenvios, ou retirar o campo. `app/static/pwa.js:110-120,154`, `app/core/tests/test_batida_sem_rede.py:73-75`, `app/ponto/registro_batida.py:202-205`.
+
+**7. DIFERE — Hora.** A leitura única antecipa o timestamp bruto em relação ao comportamento anterior, eliminando a espera de `obterGap`. Entretanto, o valor corrigido pelo gap continua sem chegar ao servidor. Viaja `timestamp_dispositivo`, e a autoridade existente usa a janela de 48 horas. O instante também é capturado depois dos preparativos de câmera e GPS. **Lista L4**, com atenção na fatia 3 ao reenvio após falha. `app/static/pwa.js:108-121,157`, `app/api/hora_do_aparelho.py:63,124-153`, `app/templates/ponto/bater_ponto_v2.html:380-415`, x_3_produto.patch.
+
+**8. CUMPRE — Falhas esperadas.** R12 nomeia a fatia 2 e R02 nomeia a fatia 3. Quando as respectivas curas funcionarem, passarão a ser sucessos inesperados até a retirada de `expectedFailure`. `app/core/tests/test_batida_sem_rede.py:85-93`.
+
+**9. CUMPRE — Corte de rede no ensaio.** Há Chromium real, corte por CDP, fechamento da conexão HTTP pelo servidor e verificação de falha de `fetch`. O ensaio não comprova Safari, WebKit, câmera física nem persistência da fila no iPhone. A prova física permanece no pouso conjunto. `app/core/tests/navegador_sem_rede.py:15-18,43-48,67-75`.
+
+**10. CUMPRE — Teto.** Contagem das linhas acrescentadas no x_3_produto.patch e x_4_teste.patch.
+
+| Arquivo de produto | Entram |
+|---|---:|
+| `identidade_da_batida.py:1` | 20 |
+| `views.py:419` | 6 |
+| `views_core.py:398` | 6 |
+| `context_processors.py:171` | 2 |
+| `registro_batida.py:185` | 14 |
+| `pwa.js:4` | 16 |
+| `base.html:16` | 2 |
+| `base_app.html:16` | 2 |
+| **Produto** | **68/160** |
+| `navegador_sem_rede.py:1` | 112 |
+| `test_batida_sem_rede.py:1` | 118 |
+| **Teste** | **230/230** | [nao verificado]
+
+Saldo de 92 linhas de produto e zero de teste. Contagem pelo diff fornecido, pois a cópia não dispõe de metadados Git verificáveis. [nao verificado]
+
+**11. FALTA — Subida.**
+
+| Momento | Efeito |
+|---|---|
+| Template novo, processo antigo | Identidade ausente no contexto. |
+| Estático antigo ainda em uso | Sincronização sem proteção de autoria. |
+| JS novo com contexto antigo | Pendência guardada com identidade nula. |
+| Ambos atualizados | Proteção ativa para as pendências identificadas. |
+| Volta ao JS antigo | Risco de B1 reaparecer. |
+
+`app/templates/base.html:16-21`, `app/core/context_processors.py:171-172`, `app/static/pwa.js:4,120,145`, `bin/deploy.sh:242-275,302-305`.
+
+A publicação prévia do módulo resolve a dependência dos imports. A proteção contra incompatibilidade entre versões segue pendente em B1. `app/api/views_core.py:398`, `app/api/views.py:419`, `app/core/context_processors.py:171`.
+
+## Prova
+
+O anexo x_5 relata nove testes verdes com duas falhas esperadas no hash informado e a repetição bem-sucedida dos defeitos b08, b12 e b13. A execução independente e a ordem cronológica do RED são [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 02:35 · sessao 6c95d7ac16ef · PWA-FILA-OFFLINE-400 · construtor · origem=Code
 
@@ -1134,73 +1433,4 @@ Dos 3.165 chamados, 561 estão registrados. Assim, a redução exata das pílula
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 00:56 · sessao b68f68cf4bc7 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED-CERTO, mutantes e suíte | onde: app/core/tests/test_smoke_chromium.py:236
-
-**Entrega na cópia, sem commit.** As duas cascas carregam o htmx local, na ordem original. O SHA-256 permaneceu idêntico ao do brief. `app/templates/base.html:19`, `app/templates/base_app.html:19`, `app/static/js/htmx-1.9.10.min.js:1`.
-
-### Teto
-
-| Arquivo | Entram | Saem |
-|---|---:|---:|
-| `templates/base.html:19` | 1 | 1 |
-| `templates/base_app.html:19` | 1 | 1 |
-| `core/tests/test_smoke_chromium.py:59` | 52 | 8 |
-| `core/tests/navegador_com_portas.py:130` | 2 | 2 |
-| `core/tests/test_smoke_clique_ausencia_efeito.py:187` | 2 | 2 |
-| `ponto/tests/test_aviso_abono_portas_f2.py:686` | 2 | 2 |
-| Biblioteca, rename 100% | 0 | 0 |
-
-**Produto 2/20. Testes 58/60.** Numstat contra a BASE obtido com índice Git temporário na área gravável. [nao verificado]
-
-### Mutantes para o Code
-
-| RED | Defeito a plantar | Teste que deve cair | [nao verificado]
-|---|---|---|
-| R1 | Acrescentar um byte `0x0A` ao final de `app/static/js/htmx-1.9.10.min.js:1`. | `test_sha256_do_htmx_servido`, linha 236 |
-| R2 | Em `app/templates/base_app.html:19`, substituir a linha local por `<script src="https://unpkg.com/htmx.org@1.9.10"></script>`. | `test_sem_url_externa_nas_duas_cascas`, linha 307 |
-| R3 | Mover integralmente a linha `app/templates/base.html:19` para antes de `</body>`, linha 417. | `test_htmx_unico_e_primeiro_nas_duas_cascas`, linha 313 |
-| R4 | Em `app/templates/base_app.html:19`, substituir o endereço por `src="/static/js/htmx-inexistente.js"`. | `test_htmx_versao_e_clique_nas_duas_cascas_sem_rede`, linha 322 |
-
-Os quatro testes estão em `app/core/tests/test_smoke_chromium.py`. O R4 exige também a troca de conteúdo após o clique.
-
-**Achado fora da lista:** `bin/node_check.sh:30` passará a incluir o htmx na seleção de JavaScript, apesar da exclusão declarada de bibliotecas de terceiros.
-
-Sintaxe Python e `git diff --check` conferidos. Execução da suíte, RED e mutantes **[nao verificado]**, conforme o rito solicitado. [nao verificado]
-
-## 30/12 00:54 · sessao aa2cbed130c2 · UNIFORMES · verificador · origem=Code
-
-RESUMO: achado | bloqueia 2 | lista 2 | proximo: devolver para conserto | onde: app/colaboradores/services/uniformes.py:33
-
-**Conferência do aval**
-
-- (1) **CUMPRE.** Oito peças semeadas com os tamanhos aprovados e prazo 3. Peça utilizada protegida contra exclusão e passível de desativação. `app/colaboradores/migrations/0065_uniformes.py:6-36`
-- (2) **CUMPRE.** Posto do vínculo do dia, fallback pelo cadastro e aceitação sem posto. Validação de pessoa, peça, tamanho e motivo. `app/colaboradores/services/uniformes.py:37-66`
-- (2) **CUMPRE.** Transições ordenadas, recusa com motivo obrigatório, registro individual de autor e horário e porta única de escrita. `app/colaboradores/services/uniformes.py:70-103`, `app/core/portas.py:486-488`
-- (2) **CUMPRE.** Travas transacionais e restrições de unicidade impedem duplicação. A resposta identifica o autor original e abre o pedido repetido. `app/colaboradores/services/uniformes.py:40-85`, `app/colaboradores/models.py:1190-1204`, `app/colaboradores/views_uniformes.py:122-125`
-- (3) **CUMPRE.** Barra, filtro de peça, CPF com ou sem pontuação, limpar, botão do próximo passo e PDF da seleção. Ressalva no item 11. `app/colaboradores/views_uniformes.py:42-102`, `app/core/filtro.py:189-219`, `app/templates/colaboradores/uniformes/lista.html:6-30`
-- (3) **CUMPRE.** Gaveta da casa com passos e última entrega anterior da mesma peça. `app/colaboradores/views_uniformes.py:108-113`, `app/templates/colaboradores/uniformes/_gaveta.html:5-25`
-- (3) **CUMPRE.** Contadores e lista compartilham o universo consultado. Exigentes primeiro, espera mais antiga depois. Encerrados no Histórico. `app/colaboradores/services/uniformes.py:131-160`, `app/colaboradores/views_uniformes.py:44-73`
-- (4) **CUMPRE.** Dias úteis desde o dia seguinte, com o calendário compartilhado e feriados nacionais quando não há município. `app/colaboradores/services/uniformes.py:125-144`, `app/core/feriados.py:57-83`
-- (5) **CUMPRE.** Marca Exigente no cadastro do posto, inicialmente falsa, com trilha de alteração. `app/colaboradores/models.py:269`, `app/templates/colaboradores/posto_form.html:123-126`, `app/colaboradores/services/estrutura.py:164-171`
-- (6) **CUMPRE** quanto aos direitos por ação, à recusa da conta de campo e à ocultação dos botões. `app/colaboradores/services/uniformes.py:22-28,89-108`, `app/templates/colaboradores/uniformes/_gaveta.html:11-25`
-- (6) **DIFERE — BLOQUEIO 1.** O recorte de pedidos de postos inativos passa a considerar somente a visibilidade atual da pessoa. Isso admite pedidos vinculados a postos fora do recorte original, inclusive na gaveta, no ato, no PDF e no Histórico. `app/colaboradores/services/uniformes.py:31-35,71-73,131-136`, `app/colaboradores/mixins.py:203-268`
-- (7) **CUMPRE.** Pílula de Pedidos, vermelha quando há atraso, e menu após Benefícios, condicionados ao direito existente. `app/colaboradores/services/uniformes.py:154-160`, `app/colaboradores/views.py:2903,3075-3080`, `app/templates/base.html:246`, `app/core/context_processors.py:48-54`
-- (8) **CUMPRE** na ida e na preservação das estruturas preexistentes. Migration aditiva, semente em lote, padrão no banco e espera de trava de 4 segundos em ambas as direções. Ressalva na LISTA. `app/colaboradores/migrations/0065_uniformes.py:6-54`
-- (9) **CUMPRE** quanto ao número fixo de consultas por pedido. Relacionamentos e feriados carregados em lote. A prova de 500 pedidos existe no teste. `app/colaboradores/services/uniformes.py:131-160`, `app/colaboradores/tests/test_uniformes.py:229-244`
-- (10) **CUMPRE** no diff fornecido. Não encontrei funcionalidade proibida nem alteração nos quatro diretórios vedados. A trava importada de Chamados apenas serializa a operação sobre o colaborador. `app/chamados/models.py:3311-3320`. Integralidade do diff perante a base [nao verificado].
-- (11) **DIFERE — BLOQUEIO 2.** HX-Reselect corrige a seleção do fragmento, mas o histórico do HTMX serializa o HTML, enquanto os filtros são alterados pelo valor dos controles. Ao voltar, pode restaurar filtros visuais divergentes da lista e dos chips. O smoke cobre a troca e o limpar, sem exercitar o voltar. `app/colaboradores/views_uniformes.py:102`, `app/templates/colaboradores/uniformes/lista.html:7-12`, `app/templates/core/_filtro_universal.html:30-35`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`, `app/colaboradores/tests/test_smoke_uniformes.py:164-169`
-- (12) **CUMPRE.** Menu protegido por variável de contexto, formulário de posto protegido por `exigente_disponivel` e painel integrado pelo Python. Nenhuma rota nova é resolvida diretamente pelos templates antigos alterados. Dois elos dispensáveis pela leitura estática. `app/templates/base.html:246`, `app/core/context_processors.py:48-54`, `app/templates/colaboradores/posto_form.html:118-126`, `app/colaboradores/views.py:3075-3080`
-- (13) **CUMPRE.** `motivo_recusa` consta no inventário de textos pessoais da sombra. `bin/sombra_regras_pessoais.py:92`
-
-**LISTA (2)**
-
-1. Mesmo sem `ver_postos`, o painel passa pela consulta de identificação da conta de campo. O custo efetivo em produção está [nao verificado]. `app/colaboradores/services/uniformes.py:22-28`, `app/colaboradores/mixins.py:340-345`
-2. A reversão da migration após utilização elimina as novas tabelas e suas trilhas. Registrar essa limitação da volta antes do pouso. `app/colaboradores/migrations/0065_uniformes.py:22-54`
-
-**PROVA:** o placar fornecido da última rodada informa 54 testes da obra e 199 da casa verdes, com os defeitos plantados detectados após a correção, inclusive u05 e u29. Execução independente, fotos e comportamento em produção [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_8638 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8640 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
