@@ -1,7 +1,203 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 05:47** · publicado em **30/12/2026 05:49** (UTC-3)
+> Ultima resposta processada: **30/12/2026 05:54** · publicado em **30/12/2026 05:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 05:54 · sessao 343ca65087af · GESTAO-DE-CAMPO-PAGINA-UNICA-F3 · verificador · origem=Code
+
+RESUMO: mesma classe sim | seguram 4 | entram 36 de produto e 34 de teste, cabem sim | proximo: reduzir a fatia | onde: app/templates/core/partials/_supervisores_script.html:387
+
+As quantidades propostas são orçamento da redução. A contagem integral final dos testes está [nao verificado]. [nao verificado]
+
+## 1. Mesma classe
+
+**Sim.** x_2, B2, diz «Clique recebido e descartado». x_4, C2, diz «Segundo toque oferecido fica perdido» e C3 identifica a perda do Desfazer. A causa comum é compartilhar controles e avisos entre atos concorrentes. `_supervisores_script.html:143-151`, `:333-409`.
+
+O impacto informado pelo aval é zero colaboradores e zero minutos de folha. Ocorrências efetivas desses defeitos em produção estão [nao verificado].
+
+## 2. C1 a C4
+
+| Achado | Caminho pela porta de produção | Origem | Decisão |
+|---|---|---|---|
+| C1 | Habilitar B → escolher A → gravar posto → releitura torna B elegível → resposta de Habilitar troca destinatário → outro + envia B enquanto A continua destacado. `_supervisores_script.html:377-405`, `:437-445` | Volta 1, que permitiu a concorrência | Segura por destinatário involuntário. `estrutura.py:308-319` |
+| C2 | Habilitar durante fila → segundo Habilitar retorna imediatamente. Outra possibilidade é Vincular 21 abrir confirmação enquanto o GET de Habilitar aguarda resposta. `_supervisores_script.html:339-342`, `:387-398` | Volta 1 manteve o defeito B2 sob outra forma | Segura por clique perdido. `_dialogo.html:187-194` |
+| C3 | Habilitar e + gravam → + publica aviso com Desfazer → Habilitar publica aviso com ato nulo. Ordem inversa também perde resultado. `_supervisores_script.html:149-151`, `:375`, `:403` | Volta 1 | Segura por perda do aviso ou Desfazer |
+| C4 | Arrasto começa → `dragover` e `drop` consultam `types.includes()` → representação incompatível interromperia ambos. `_supervisores_script.html:493`, `:513-525` | A chamada a `includes` nasceu na volta 1 | Segura a prova do arrasto real exigida pelo aval. Incompatibilidade efetiva no computador atual [nao verificado] |
+
+**Menores trocas locais, caso Habilitar permaneça:**
+
+- C1, trocar a linha 405 por `if (!feito.erro) await reler().catch(falha => dizer(feito.aviso + '\nA tela não atualizou: ' + causa(falha), null, true));` — entra 1, sai 1. `_supervisores_script.html:405`.
+- C2, aproveitar a trava existente com `gravando = raiz.inert = aviso.inert = true;` e, no `finally`, `gravando = raiz.inert = aviso.inert = false;`. Acrescentar apresentação visual da indisponibilidade e retirar `habilitando` do guard e da declaração. Entram 5, saem 4. `_supervisores_script.html:9`, `:388-409`, `_supervisores_quadros.html:12`.
+- C3, reunir o texto anterior ao resultado de Habilitar e conservar o `dataset.desfazer` enquanto válido. O núcleo literal é `dizer([aviso.querySelector('[data-texto]').textContent, texto].filter(Boolean).join('\n'), desfazer.hidden ? null : desfazer.dataset.desfazer, erro);`. Exige também conservar a indicação de recusa e adaptar os chamadores de Habilitar. Orçamento de 8 entradas e 6 saídas. `_supervisores_script.html:143-151`, `:396-408`.
+- C4, trocar `!transporte?.types.includes(arrastado.tipo)` por `!Array.from(transporte?.types || []).includes(arrastado.tipo)` — entra 1, sai 1. `_supervisores_script.html:493`.
+
+## 3. C4 — Arrasto
+
+| Navegador | Primeira versão com `types` como lista com `includes` |
+|---|---|
+| Chrome | [nao verificado] |
+| Edge | [nao verificado] |
+| Firefox | [nao verificado] |
+| Safari | [nao verificado] |
+
+A definição normativa atual também está [nao verificado]. O dado e a cópia fornecidos não trazem essas referências.
+
+A representação de `types` resolve-se com a troca de uma linha acima. A prova física durante o redesenho continua pendente, pois o teste usa eventos construídos pelo JavaScript. `_supervisores_script.html:493`, `test_smoke_supervisao_campo.py:161-166`. [nao verificado]
+
+## 4. A raiz de B2, C2 e C3
+
+| Saída | Entram / saem | Julgamento |
+|---|---|---|
+| A. Fila única | Reserva de 30 / 15 linhas, total exato [nao verificado] | Exige colocar também a consulta, confirmação e releitura de Habilitar sob a disciplina da fila. A espera atual pela própria fila teria de sair. `_supervisores_script.html:333-409` |
+| B. Indisponibilidade visível | Reserva de 16 / 12 linhas para Habilitar, C1–C4 e aviso | Aproveita `gravando`, `inert` e a confirmação existente. Elimina a concorrência entre Habilitar e atos de posto, preservando a fila ordinária. `_supervisores_script.html:164-166`, `:333-409` |
+| C. Remendos separados | Pelo menos 15 entradas propostas na seção 2. Total das saídas [nao verificado] | Conserva a necessidade de coordenar redesenhos, esperas, confirmações e avisos. `_supervisores_script.html:265-279`, `:387-409` |
+
+**B é o desenho menor para uma futura entrega de Habilitar.** A indisponibilidade precisa começar antes do primeiro `await` e terminar depois de publicar o resultado. A lei favorece a trava na origem e o aviso simples. `CLAUDE.md:179-184`.
+
+As outras concorrências descritas abaixo ainda consumiriam linhas dessa volta. O teto integral da entrega atual continua sem margem demonstrada. `CLAUDE.md:231-235`.
+
+## 5. O escolhido
+
+**Não deve trocar automaticamente quando outro supervisor foi escolhido.** O aval estabelece que clicar escolhe a pessoa. A habilitação altera a conta. A mudança automática da escolha está na linha 405, enquanto o desenho da escolha está nas linhas 34 e 49. `_supervisores_script.html:34-49`, `:405`.
+
+Retirar apenas a atribuição a `estado.destinatario` conserva a escolha atual. Se Dora estava escolhida, continua escolhida após habilitar. Se Ana foi escolhida, continua Ana. O teste atual exige a troca automática para Dora e precisa ser corrigido. `test_smoke_supervisao_campo.py:189-190`, `:694-695`. [nao verificado]
+
+## 6. Demais pares
+
+M representa + ou × individual, + ou × da praça, Vincular N e arrasto. Todos chegam à mesma função `mover`. `_supervisores_script.html:440-445`, `:499`.
+
+| Pares | Comportamento atual |
+|---|---|
+| M × M, quaisquer combinações | Pedidos distintos entram em ordem. Duplicatas são eliminadas. Dono vencido provoca recusa. `_supervisores_script.html:333-375`, `estrutura.py:316-317` |
+| M × M, ambos exigindo confirmação | As confirmações antecedem a fila. Uma segunda pode cancelar a primeira se alcançar o diálogo. Caminho por gesto físico simultâneo [nao verificado]. `_supervisores_script.html:339-340`, `_dialogo.html:187` |
+| M × Passar | Passar espera a fila. Se a gaveta mudar, cancela. `_supervisores_script.html:598-608` |
+| M × Desfazer da página | Desfazer fica escondido durante a fila. `_supervisores_script.html:150` |
+| M × Desfazer da gaveta | Espera a fila e depois lê o ato da gaveta. Disponibilidade simultânea real [nao verificado]. `_supervisores_script.html:601-605` |
+| Passar × Passar | Dois toques durante a fila esperam a mesma promessa e podem abrir duas confirmações concorrentes. **Mais um caminho de C2.** `_supervisores_script.html:420`, `:598-608` |
+| Passar × Desfazer | Ambos podem despertar com `fimFila`. `gravando` pode descartar um. Disponibilidade simultânea dos dois controles [nao verificado]. `_supervisores_script.html:601-608` |
+| Desfazer × Desfazer | O segundo retorna por `gravando`. O aviso da página fica fora da raiz inerte. Se a gaveta for fechada durante sua atualização, Desfazer pode estar visível antes da liberação. `_supervisores_script.html:165-166`, `:203-228`, `:455`, `painel_campo.html:11-15` |
+| Habilitar × Passar ou Desfazer | Trabalham com travas diferentes. Podem disputar aviso e confirmação. `_supervisores_script.html:164-173`, `:387-422` |
+| Habilitar × qualquer M | C1, C2 e C3. `_supervisores_script.html:333-409` |
+| + Supervisores × M, Passar, Desfazer ou Habilitar | Abrir busca não grava. Uma releitura pode destruir o campo e os achados. Uma resposta de erro da busca pode substituir o aviso de gravação. **Outro caminho de C3.** `_supervisores_script.html:271`, `:447-478` |
+| + Supervisores × + Supervisores | Alterna a abertura. Cada resultado escolhido chama Habilitar, sujeito a C2. `_supervisores_script.html:446-452`, `:474` |
+
+O escritor continua conferindo elegibilidade, dono visto e último ato de cada posto. `estrutura.py:289-339`. A porta protege a consistência do banco, mas aceita destinatário elegível diferente daquele apresentado em C1.
+
+## 7. Desenho menor para a última volta
+
+1. Retirar Habilitar e a busca de pessoas desta fatia. Preservar acesso por Contas e setores. `_supervisores_script.html:386-410`, `:446-478`.
+2. Retirar a rota e o escritor introduzidos exclusivamente para Habilitar. `urls.py:64`, `views_supervisao_campo.py:204-247`, `contas_setores.py:407-456`.
+3. Conservar o destinatário durante releituras ordinárias. `_supervisores_script.html:34-35`, `:265-279`.
+4. Usar a confirmação existente sob a mesma trava visual para Passar e lotes acima de 20. `_supervisores_script.html:339`, `:420`.
+5. Tornar o aviso inerte juntamente com a raiz durante `gravar`. `_supervisores_script.html:166`, `:228`.
+6. Tornar a gaveta inerte desde o primeiro toque em Passar ou Desfazer, liberando em `finally`. Aguardar efetivamente a operação e usar o ato clicado. `_supervisores_script.html:422`, `:598-609`.
+7. Aplicar a troca de uma linha de C4. `_supervisores_script.html:493`.
+8. **Produto:** orçamento de 23 linhas no script, 3 em `_supervisores_quadros.html`, 1 em `_supervisores_linha.html`, 3 em `views_supervisao_campo.py` e 6 em `contas_setores.py`, incluindo restaurações do código anterior.
+9. **Teste:** reservar 30 linhas em `test_smoke_supervisao_campo.py` e 4 em `test_supervisao_campo.py`. Retirar as provas exclusivas da funcionalidade adiada, incluindo `test_contas_setores_escritor.py:71-81`. [nao verificado]
+10. Só a retirada do endpoint novo libera aproximadamente 45 linhas de produto. A retirada de sua classe de testes e dos cenários exclusivos de Habilitar abre margem adicional. `views_supervisao_campo.py:204-247`, `test_supervisao_campo.py:685-824`. Contagem final [nao verificado]. [nao verificado]
+
+### RED no navegador
+
+| Cena | O que deve aparecer |
+|---|---|
+| Supervisor sem acesso | Motivo, + de postos apagado e acesso a Contas e setores. `_supervisores_linha.html:5-6` |
+| Três + consecutivos com segundo retido | Três gravações em ordem. Desfazer surge no final. `test_smoke_supervisao_campo.py:1451-1486` |
+| Dois toques em Passar durante a fila | Segundo controle visivelmente indisponível. Uma confirmação e um POST. `_supervisores_script.html:598-608` |
+| Fechar gaveta durante atualização de Passar | Desfazer indisponível enquanto ocupado e disponível ao concluir, se válido. `_supervisores_script.html:203-228` |
+| Arrasto físico de posto e praça | Destino iluminado, dono correto e números atualizados. Soltar conteúdo externo não grava. `_supervisores_script.html:491-527` |
+| Escolher A, depois B e vincular | Nome destacado, quadro do meio e destinatário do POST correspondem a B. `_supervisores_script.html:437-445` |
+
+Reaproveitar as duas cascas e as três larguras do caso de origem. `test_smoke_supervisao_campo.py:698`.
+
+## 8. O que sobe sozinho
+
+Os três quadros, escolha direta, +, ×, praça, Vincular N, arrasto, Passar, Desfazer, filtros e contadores já constituem uma entrega independente da criação de contas. `_supervisores_quadros.html:30-55`, `_supervisores_script.html:333-382`, `:412-422`.
+
+**O adiamento de Habilitar é permitido como redução de escopo pelo LAÇO.** O aval anterior já determina o acesso por Contas e setores. O item 8 do novo aval deve ficar registrado para uma subida seguinte, sem ser considerado entregue nesta. `CLAUDE.md:231-235`, `:277-281`, `app/docs/CORTES.md:3575`.
+
+## 9. Decisão
+
+**DECIDIDO PELA LEI DO PRINCÍPIO E DO APETITE — reduzir a fatia.** A entrega de três quadros resolve o caminho excessivo para dar e tirar postos. A criação de contas concentra as três falhas de concorrência identificadas na segunda leitura. `_supervisores_script.html:333-409`, `CLAUDE.md:162-184`, `:277-281`.
+
+Usar a última volta para fechar os atos de posto restantes e provar a redução pelo navegador. Pouso condicionado à leitura final e aos portões do aval, ainda [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0
+
+## 30/12 05:51 · sessao 26818d6c243e · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/colaboradores/mixins.py:368
+
+## Entrega
+
+Diff construído na cópia, sobre a base indicada.
+
+| Categoria | Linhas acrescentadas | Teto |
+|---|---:|---:|
+| Produto | 28 | 40 |
+| Testes | 148 | 150 | [nao verificado]
+
+Contagem obtida por `git diff --numstat ee5639f369640ef23f1931de8bfd9356b14dc2bc`. Produto em `app/colaboradores/mixins.py:368`, `app/colaboradores/views.py:2298`, `app/chamados/views_resolver.py:53` e `app/chamados/services/resolver_caso.py:218`.
+
+`git diff --check` passou. Suíte, RED, mutantes e navegador real [nao verificado]. [nao verificado]
+
+## Tabela x_2 — linhas alteradas
+
+| Linha | Ato | Regra após a cura | Onde |
+|---|---|---|---|
+| 1 | Abrir Resolver | `_is_gestor` | `app/colaboradores/mixins.py:368` |
+| 2 | Ligar | Telefone cadastrado, pela porta da Central | `app/chamados/views_resolver.py:578` |
+| 9 | Aprovar ausência | Ver e editar ausências, independentemente da área | `app/chamados/services/resolver_caso.py:218,428,470` |
+| 10 | Rejeitar ausência | Mesma guarda da aprovação | `app/chamados/services/resolver_caso.py:261,428,470` |
+| 35 | Aplicar proposta | Gate de `INTENCOES`, inclusive fora da área. Oculta aplicação de grade por dia | `app/chamados/services/resolver_caso.py:297`, `app/chamados/services/proposta_no_fio.py:136,142` |
+| 36 | Recusar proposta | Gate de `INTENCOES`, inclusive fora da área | `app/chamados/services/resolver_caso.py:301,455` |
+| 37–38 | Trocar e desfazer troca | Conserva o botão fora da área quando a conta satisfaz a porta própria da troca | `app/chamados/services/resolver_caso.py:303,470`, `app/ponto/views_troca_de_plantao.py:38,92,114` |
+| 56 | ADMIN | Porta da Central mais `ver_saude_sistema` | `app/colaboradores/mixins.py:374`, `app/colaboradores/views.py:2298`, `app/chamados/views_resolver.py:53,79,412,515` |
+
+A escolha para os endereços especiais do ADMIN sem a permissão foi devolver **404**, antes da leitura da escala, conforme `app/chamados/views_resolver.py:53`.
+
+### Conferências solicitadas
+
+- Atos 17, 20–23, 31 e 52 conservam as respectivas guardas de servidor. `app/chamados/services/resolver_caso.py:443,467,362`, `app/chamados/views_resolver.py:427,469,551`, `app/colaboradores/views.py:2307`.
+- Ato 24 compartilha `pode_reenviar_questionario`, que aceita `gerir_chamados` ou autorização da área. `app/chamados/views.py:65,1568`, `app/chamados/services/resolver_caso.py:326`.
+- Ato 25 exige `gerir_chamados`. `app/chamados/views.py:1462`, `app/chamados/services/resolver_caso.py:340`.
+
+## RED entregue
+
+| RED | Cobertura |
+|---|---|
+| R1 | DP, Supervisão e TI, com relógio em 29/12/2026, permissões diferentes, decisões e recusas de servidor. Conta sem Central nas portas próprias da Resolver. `app/chamados/tests/test_resolver_decide.py:1067`, `app/chamados/tests/test_resolver.py:157` |
+| R2 | Quatro entradas do ADMIN, acesso autorizado e recusado. `app/chamados/tests/test_escala_botao_admin.py:58,77` |
+| R3 | Ausência com edição sem leitura, leitura sem edição e ambas fora da área. `app/chamados/tests/test_resolver_decide.py:1028` |
+| R4 | Botão Resolver na Central. `app/chamados/tests/test_resolver.py:148` |
+| R5 | Atualização dos testes da porta geral, da HE e dos atos compartilhados. `app/chamados/tests/test_resolver.py:133`, `app/chamados/tests/test_resolver_decide.py:661,814`, `app/chamados/tests/test_resolver_mais_portas.py:353` |
+
+Foi necessário incluir `app/chamados/tests/test_resolver_conversa.py:100,166`, pois havia expectativas da porta antiga e da exigência de cadastro para o telefone.
+
+## 12 defeitos a plantar
+
+Candidatos para a sessão executar. A morte efetiva de cada mutante está [nao verificado].
+
+| Nº | Arquivo e linha | Trecho literal → substituição | Teste que deve derrubar | [nao verificado]
+|---|---|---|---|
+| 1 | `app/colaboradores/mixins.py:371` | `return _is_gestor(user)` → `return _is_gestor(user) and tem_acao(user, 'ver_saude_sistema')` | `test_resolver.py:133,148` |
+| 2 | `app/colaboradores/mixins.py:375` | `return pode_abrir_resolver(user) and tem_acao(user, 'ver_saude_sistema')` → `return pode_abrir_resolver(user)` | `test_escala_botao_admin.py:58` |
+| 3 | `app/chamados/views_resolver.py:54` | `if not pode_abrir_escala_admin(request.user):` → `if not pode_abrir_resolver(request.user):` | `test_escala_botao_admin.py:58` |
+| 4 | `app/colaboradores/views.py:2298` | `if not ctx['na_gaveta'] and pode_abrir_escala_admin(request.user):` → `if not ctx['na_gaveta']:` | `test_escala_botao_admin.py:58` |
+| 5 | `app/chamados/services/resolver_caso.py:218` | Apagar `pode_decidir = pode_decidir and tem_acao(usuario, 'ver_ausencias')` | `test_resolver_decide.py:1028` |
+| 6 | `app/chamados/services/resolver_caso.py:428` | `atos_sem_area = saida['atos'][:]` → `atos_sem_area = []` | `test_resolver_decide.py:1028` |
+| 7 | `app/chamados/services/resolver_caso.py:455` | Substituir a compreensão de `atos_sem_area` das propostas por `atos_sem_area = []` | `test_resolver_decide.py:1317` |
+| 8 | `app/chamados/services/resolver_caso.py:299` | `if proposta['tipo'] != 'grade_por_dia':` → `if proposta:` | `test_resolver_decide.py:1317` |
+| 9 | `app/chamados/views_resolver.py:578` | `'telefone': colab.telefone,` → `'telefone': colab.telefone if tem_acao(request.user, 'ver_cadastro') else '',` | `test_resolver_conversa.py:166` |
+| 10 | `app/chamados/views_resolver.py:643` | `_exige_acesso(request)` → `pass` | `test_resolver.py:157` |
+| 11 | `app/chamados/services/resolver_he.py:147` | `if not tem_acao(autor, 'autorizar_he'):` → `if False:` | `test_resolver_decide.py:1067` |
+| 12 | `app/chamados/services/resolver_caso.py:471` | `resolver_dia=False, espera_resposta=False)` → `troca=False, resolver_dia=False, espera_resposta=False)` | `test_resolver_decide.py:1365` |
+
+## AVISO AO RONALD
+
+- Encerrar e reabrir disputa continuam aceitando `is_staff` ou grupo `admin_ti`, conforme as portas atuais. Quantidade de contas nessa condição em produção [nao verificado]. `app/chamados/views_disputa_admin.py:36`, `app/chamados/services/acoes_disputa.py:272`.
+- Validar hora pelo fio exige autorização da área. Pelo calendário, exige `regularizar_batida`. A diferença permanece. `app/chamados/services/fio.py:1108`, `app/ponto/views.py:3604`.
+
+A construção aguarda a certificação do Code, o verificador e a palavra de Ronald para o pouso. [nao verificado] [nao verificado]
 
 ## 30/12 05:47 · sessao be19c251f64e · GESTAO-DE-CAMPO-PAGINA-UNICA-F3 · verificador · origem=Code
 
@@ -1621,547 +1817,4 @@ Há duas flexibilizações adicionais de `assert_called_once()` para `assert_cal
 
 [truncado em 20000 de 22288 caracteres]
 
-## 30/12 04:57 · sessao 77b83ff112dd · HAIKU-OPERADOR-FAZ · leitura · origem=Code
-
-RESUMO: achado | proximo: completar o elenco, conferir as incompatibilidades do gabarito e rodar a prova | onde: app/core/intake_operador.py:21
-
-O roteiro mantém os dois prazos. São 12 segundos na entrada do produto e 60 segundos para cada pedido da prova, incluindo eventual repetição. A execução é sequencial para utilizar a mesma conexão do `TestCase` e enxergar as fixtures criadas em `setUpTestData`. [app/core/intake_operador.py:232] [não verificado quanto ao tempo efetivo]
-
-**Há cinco pedidos de x_2 cujo gabarito conflita com o leitor atual, independentemente da qualidade do Haiku.**
-
-| Pedido | Impedimento | Onde |
-|---|---|---|
-| 1 | `hj` não é reconhecido. A escala identificada somente pelo horário também não passa pela conferência do campo. | app/core/intake_operador.py:21,192-198 |
-| 4 | `papel do medico` não identifica um tipo de ausência do catálogo. | app/core/intake.py:359-373 |
-| 6 | `agora` não é reconhecido como data. | app/core/intake_operador.py:21 |
-| 8 | Para declarar folga, `domingo` é interpretado como 03/01/2027. | app/core/intake_operador.py:27 |
-| 11 | `falecimento` não corresponde ao código ou rótulo de licença-luto. | app/core/intake.py:359-373; app/ponto/catalogo/ausencias.py:98 |
-
-Esses pedidos devem continuar na prova. A comparação precisa registrar a divergência efetivamente produzida pelo core. [x_6, item 8]
-
-## 1. `prova100_core.py`
-
-```python
-# prova100_core.py
-import datetime as dt
-import json
-import re
-import socket
-import threading
-import time
-from http.server import BaseHTTPRequestHandler, HTTPServer
-from pathlib import Path
-from queue import Queue, Empty
-from types import SimpleNamespace
-from unittest.mock import patch
-from zoneinfo import ZoneInfo
-
-from django.contrib.auth import get_user_model
-from django.db import connection, transaction
-from django.test import Client, TestCase
-from django.urls import reverse
-from django.utils import timezone
-from freezegun import freeze_time
-
-# app/core/tests/test_ia_operador.py:22-48
-from colaboradores.models import Empresa, Praca, Posto, Colaborador
-from escala.models import TipoEscala, EscalaColaborador
-from ferias.models import PeriodoAquisitivo
-from chamados.models import ChamadoColaborador, DisputaSupervisao, PerguntaDisputa
-from chamados.models import perguntas_respondidas_a_validar
-from chamados.services.cobranca import checar_cobranca
-from ponto.models import Batida
-from core import intake_operador as op, views_ia as via
-
-HOJE = dt.date(2026, 12, 29)
-D = dt.timedelta
-TZ = ZoneInfo('America/Sao_Paulo')
-
-
-def cpf_ficticio(ref):
-    # Algoritmo: app/colaboradores/models.py:12-37
-    s = f'{700000000 + int(ref[1:]):09d}'
-    for peso in (10, 11):
-        r = sum(int(n) * (peso-i) for i, n in enumerate(s)) % 11
-        s += str(0 if r < 2 else 11-r)
-    return s
-
-
-def vazio(v):
-    return v is None or v == '' or v == []
-
-
-class Ponte(HTTPServer):
-    ativo = None
-
-
-class Porta(BaseHTTPRequestHandler):
-    def log_message(self, *args):
-        pass
-
-    def responder(self, dados):
-        b = json.dumps(dados, default=str).encode()
-        self.send_response(200)
-        self.send_header('Content-Type', 'application/json')
-        self.send_header('Content-Length', str(len(b)))
-        self.end_headers()
-        self.wfile.write(b)
-
-    def do_POST(self):
-        srv = self.server
-        arg = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
-
-        if self.path == '/fim' and srv.ativo is None:
-            srv.pedidos.put(None)
-            return self.responder({'ok': True})
-
-        if self.path == '/pedido' and srv.ativo is None:
-            srv.ativo = SimpleNamespace(
-                id=arg['id'], frase=arg['frase'], saida=Queue(), entrada=Queue()
-            )
-            srv.pedidos.put(srv.ativo)
-        elif (self.path == '/volta' and srv.ativo is not None
-              and arg['id'] == srv.ativo.id):
-            srv.ativo.entrada.put(arg)
-        else:
-            return self.responder({'erro': 'protocolo'})
-
-        evento = srv.ativo.saida.get(timeout=60)
-        if 'fim' in evento:
-            srv.ativo = None
-        self.responder(evento)
-
-
-# 10h de Londrina = 13h UTC.
-# app/config/settings/base.py:95
-# app/core/tests/test_selo_performance.py:293
-# app/core/tests/test_replay_credenciais.py:29
-@freeze_time('2026-12-29 13:00:00', real_asyncio=True, tick=True)
-class Prova100(TestCase):
-    @classmethod
-    def setUpTestData(cls):
-        # app/config/settings/ci.py:5-17
-        assert connection.settings_dict['HOST'] == 'juliani_db_test'
-        assert connection.settings_dict['NAME'] == 'test_juliani'
-
-        elenco = json.loads(Path('/troca/elenco.json').read_text())
-        pessoas, escalas = elenco['pessoas'], elenco['escalas']
-
-        # Exige o x_1 íntegro, pois o raspado contém apenas P01-P24.
-        assert len(pessoas) == 32 and len(escalas) == 9
-        assert len({p['ref'] for p in pessoas}) == 32
-        assert all('[nome]' not in p['nome'] for p in pessoas)
-
-        cls.user = get_user_model().objects.create_user(
-            'prova100', is_staff=True, is_superuser=True
-        )
-        # app/core/tests/test_ia_operador.py:25-41
-        emp = Empresa.objects.create(
-            razao_social='Empresa ficticia prova100',
-            cnpj='11222333000196', ativa=True
-        )
-        praca = Praca.objects.create(
-            nome='Londrina', cidade='Londrina', estado='PR'
-        )
-        postos = {
-            nome: Posto.objects.create(nome=nome, empresa=emp, praca=praca)
-            for nome in sorted({p['posto'] for p in pessoas})
-        }
-
-        cls.escalas, cls.pessoas, cls.periodos = {}, {}, {}
-        cls.cpfs = {}
-        for e in escalas:
-            # app/escala/models.py:103-113,173-200,955-991
-            te = TipoEscala.objects.create(
-                codigo=e['codigo'], descricao=e['nome'],
-                template_nome=e['nome'], tipo_ciclo=e['ciclo'],
-                tipo_base='12x36' if e['ciclo'] == '12x36' else 'comercial',
-                hora_inicio=dt.time.fromisoformat(e['entra']),
-                hora_fim=dt.time.fromisoformat(e['sai']),
-                noturno=e['entra'] > e['sai'],
-                intervalo_duracao_min=60,
-                folga_dia_semana='6' if e['ciclo'] == '6x1' else '',
-                is_template=True, editavel=True,
-            )
-            cls.escalas[e['ref']] = te
-
-        for p in pessoas:
-            ref = p['ref']
-            cpf = cpf_ficticio(ref)
-            cls.cpfs[ref] = cpf
-            c = Colaborador.objects.create(
-                cpf=cpf, nome=p['nome'], empresa=emp,
-                posto=postos[p['posto']], situacao=p['situacao'],
-                data_admissao=dt.date(2024, 1, 1)
-            )
-            cls.pessoas[ref] = c
-            if p['escala']:
-                te = cls.escalas[p['escala']]
-                ciclo12 = te.tipo_ciclo == '12x36'
-                # app/escala/models.py:1241-1257
-                # Fase e início: hipótese do ensaio [não verificado].
-                inicio = dt.date(2026, 8, 1)
-                EscalaColaborador.objects.create(
-                    colaborador=c, posto=c.posto, tipo_escala=te,
-                    ativa=True, data_inicio=inicio,
-                    data_ancora_colaborador=inicio if ciclo12 else None,
-                    origem_ancora='declarada' if ciclo12 else ''
-                )
-
-            for f in p.get('ferias', []):
-                # app/ferias/models.py:120-133,206-222
-                di = dt.date.fromisoformat(f['inicio'])
-                pa = PeriodoAquisitivo(
-                    colaborador=c, data_inicio=di,
-                    data_fim=di.replace(year=di.year+1)-D(days=1),
-                    data_limite_concessao=di.replace(year=di.year+2)-D(days=1),
-                    dias_direito=30, dias_concedidos=30-f['saldo']
-                )
-                pa.aplicar_status(HOJE)
-                pa.save()
-                assert pa.dias_saldo == f['saldo']
-                cls.periodos[pa.pk] = str(di)
-
-            cls.preparar_pendencias(c, p.get('perguntas_sem_resposta', 0))
-
-            if p.get('correcao_de_escala_proposta'):
-                cls.preparar_correcao(c, p['escala'])
-
-        cls.preparar_lote()
-        # app/core/ia_acoes.py:69
-        from core.ia_acoes import pode_usar_a_ia
-        assert pode_usar_a_ia(cls.user)
-
-    @classmethod
-    def preparar_pendencias(cls, c, n):
-        if not n:
-            return
-        # app/core/tests/test_ia_cobrar.py:80-97
-        pai = ChamadoColaborador.criar(
-            colaborador=c, modulo_origem='disputa_supervisao',
-            categoria='disputa_supervisao', subcategoria='orfao_14h',
-            titulo='Prova100', descricao='Pendencia ficticia',
-            area='supervisao'
-        )
-        disp = DisputaSupervisao.objects.create(
-            colaborador=c, motivos=['orfao_14h'], contexto={}, chamado=pai
-        )
-        for i in range(n):
-            PerguntaDisputa.objects.create(
-                disputa=disp, motivo='orfao_14h', pergunta=f'Pergunta {i}',
-                tipo_resposta='hora', chamado_destino=pai,
-                data_evento=HOJE-D(days=4+i)
-            )
-        assert checar_cobranca(colaborador=c)['pendentes'] == n
-
-    @classmethod
-    def preparar_correcao(cls, c, ref_escala):
-        # app/escala/tests/test_propositor_escala.py:84-125
-        # app/ponto/models.py:26-35,48,68
-        # app/escala/services/propositor.py:121-187,498-527
-        te = cls.escalas[ref_escala]
-        alvo = te if te.tipo_ciclo == '12x36' else cls.escalas['E1']
-        batidas = []
-        for i in range(2, 29, 2):
-            dia = HOJE-D(days=i)
-            # Fase alternativa ao vínculo [não verificado].
-            if te.tipo_ciclo == '12x36':
-                dia += D(days=1)
-            fim = dia + D(days=int(alvo.hora_fim <= alvo.hora_inicio))
-            for data, hora, tipo in (
-                (dia, alvo.hora_inicio, 'E'),
-                (fim, alvo.hora_fim, 'S')
-            ):
-                batidas.append(Batida(
-                    colaborador=c,
-                    timestamp=dt.datetime.combine(data, hora, TZ),
-                    tipo=tipo, origem='app', aprovada=True
-                ))
-        Batida.objects.bulk_create(batidas)
-
-        # app/core/views_ia.py:600-649
-        p, _ = via._proposta_de_escala(c.pk)
-        assert p and p.get('tipo') != 'grade_por_dia', (
-            'Fixture de proposta indisponivel [não verificado]'
-        )
-
-    @classmethod
-    def preparar_lote(cls):
-        # app/chamados/tests/test_fila_validar_lote.py:266-296
-        # P24, 6x1, escolhido para a resposta coerente do lote.
-        c = cls.pessoas['P24']
-        te = cls.escalas['E8']
-        disp = DisputaSupervisao.objects.create(
-            colaborador=c, motivos=['orfao_14h'], contexto={}
-        )
-        q = PerguntaDisputa.objects.create(
-            disputa=disp, motivo='orfao_14h', pergunta='Que horas saiu?',
-            tipo_resposta='hora', opcoes=[],
-            resposta_colab=te.hora_fim.strftime('%H:%M'),
-            data_evento=HOJE-D(days=3), respondida_em=timezone.now()
-        )
-        from chamados.services.validacao import fila_validar_classificada
-        assert q.pk in {p.pk for p in perguntas_respondidas_a_validar()}
-        # app/core/views_ia.py:140-157
-        assert fila_validar_classificada(qs=[q], agora=timezone.now())['refs_lote']
-
-    def contagens(self):
-        # Todas as tabelas, inclusive intermediárias.
-        # Sessão DB: app/config/settings/base.py:144.
-        with connection.cursor() as cur:
-            r = {}
-            for tabela in connection.introspection.table_names(cur):
-                if tabela == 'django_session':
-                    continue
-                cur.execute('SELECT COUNT(*) FROM ' + connection.ops.quote_name(tabela))
-                r[tabela] = cur.fetchone()[0]
-            return r
-
-    def executar(self, job):
-        frase = re.sub(
-            r'\{CPF:(P\d+)\}', lambda m: self.cpfs[m[1]], job.frase
-        )
-        assert not via._e_um_sim(frase)
-        client = Client()
-        client.force_login(self.user)
-        pessoa_ref = {c.pk: r for r, c in self.pessoas.items()}
-        escala_ref = {e.pk: r for r, e in self.escalas.items()}
-        estados, escolhas = [], []
-        servico_falhou = False
-        fallback = False
-
-        def ponte(caminho, corpo=None, metodo='POST', timeout=12):
-            nonlocal servico_falhou, fallback
-            # app/core/intake_operador.py:252-263
-            # app/core/views_ia.py:970-981
-            if caminho != '/api/operador/':
-                fallback = True
-                return {'motivo': 'servico_fora', 'resposta': ''}
-
-            job.saida.put({'corpo': corpo})
-            try:
-                r = job.entrada.get(timeout=max(0.01, timeout))
-            except Empty:
-                servico_falhou = True
-                raise TimeoutError('prazo operador')
-            if r.get('erro'):
-                servico_falhou = True
-                raise RuntimeError('operador indisponivel')
-            return r['dados']
-
-        preparar = op._preparar
-        avancar = via._avancar_intake
-
-        def observa_preparar(request, entrada, *args):
-            escolhas.append(entrada['acao'])
-            return preparar(request, entrada, *args)
-
-        def observa_avancar(request, estado):
-            estados.append(estado)
-            return avancar(request, estado)
-
-        antes = self.contagens()
-        with (
-            patch('core.views_ia._chamar_servico', side_effect=ponte),
-            patch.object(op, '_preparar', side_effect=observa_preparar),
-            patch.object(via, '_avancar_intake', side_effect=observa_avancar),
-            patch('core.intake_conversa.trilha'),
-            patch.object(via, '_aplicar_proposta',
-                         side_effect=AssertionError('escrita proibida'))
-        ):
-            # app/core/tests/test_ia_operador.py:46-48
-            r = client.post(reverse('core:ia_perguntar'), {
-                'pergunta': frase, 'respondeu': '1'
-            }).json()
-
-        sessao = client.session
-        p = sessao.get(via.PROPOSTA_NA_SESSAO) or {}
-        est = sessao.get(via.INTAKE_NA_SESSAO) or (
-            estados[-1] if estados else {}
-        )
-        # app/core/views_ia.py:448-520,554-595,658-660,
-        # 783-788,861-864,1007-1010,1034-1037
-        acao = p.get('acao') or est.get('intencao')
-        if acao == 'validar_classe_a':
-            acao = 'validar_lote'
-        if escolhas == ['validar_lote']:
-            acao = 'validar_lote'
-
-        campos = dict(est.get('lidos', {}))
-        campos.update(p)
-        colab = p.get('colab') or est.get('colab')
-        chaves = op.ik.INTENCOES.get(acao, {}).get('campos_do_admin', ())
-        campos = {k: v for k, v in campos.items()
-                  if k in chaves and k != 'colaborador' and not vazio(v)}
-
-        if 'template_id' in campos:
-            campos['escala'] = escala_ref.get(campos.pop('template_id'), '?')
-        if 'periodo' in campos:
-            campos['periodo'] = self.periodos.get(campos['periodo'], '?')
-        if acao in ('declarar_falta', 'declarar_folga'):
-            campos.pop('tipo', None)
-
-        # Defaults permitidos pelo aval e pelo core.
-        # app/core/views_ia.py:522-551,568-585
-        defaults = []
-        if est.get('periodo_padrao'):
-            defaults.append('periodo')
-        if est.get('dias_padrao'):
-            defaults.append('dias_corridos' if acao == 'lancar_ausencia' else 'dias')
-        if acao == 'agendar_ferias' and campos.get('dias_vendidos') == 0:
-            defaults.append('dias_vendidos')
-
-        falta = [
-            {'template_id': 'escala', 'colaborador': 'pessoa'}.get(k, k)
-            for k in r.get('faltando', [])
-        ]
-
-        depois = self.contagens()
-        mudou = [t for t in antes if antes[t] != depois.get(t)]
-
-        return {
-            'acao': acao, 'escolhas': escolhas,
-            'pessoa': pessoa_ref.get(colab, None if colab is None else '?'),
-            'campos': campos, 'defaults': defaults,
-            'falta': falta, 'resposta': r.get('resposta', ''),
-            'previa': bool(p), 'motivo': r.get('motivo'),
-            'mudou': mudou, 'falhou': servico_falhou, 'fallback': fallback
-        }
-
-    def test_prova100(self):
-        srv = Ponte(('0.0.0.0', 0), Porta)
-        srv.pedidos = Queue()
-        th = threading.Thread(target=srv.serve_forever, daemon=True)
-        th.start()
-        host = socket.gethostbyname(socket.gethostname())
-        Path('/troca/endereco.txt').write_text(
-            f'http://{host}:{srv.server_port}'
-        )
-        limite = time.monotonic()+12600
-        terminou = False
-        try:
-            while time.monotonic() < limite:
-                try:
-                    job = srv.pedidos.get(timeout=5)
-                except Empty:
-                    continue
-                if job is None:
-                    terminou = True
-                    break
-
-                # Mantém a fixture estável inclusive entre tentativas.
-                with transaction.atomic():
-                    resultado = self.executar(job)
-                    transaction.set_rollback(True)
-                job.saida.put({'fim': resultado})
-                if resultado['mudou']:
-                    self.fail('Contagem de negocio mudou')
-        finally:
-            srv.shutdown()
-            srv.server_close()
-            th.join()
-        self.assertTrue(terminou)
-```
-
-## 2. `prova100_msg.py`
-
-```python
-# prova100_msg.py
-# BASE, SOURCE e JSONL são fornecidos pelo lançador pelo stdin.
-
-import json
-import statistics
-import sys
-import time
-import types
-import uuid
-from collections import Counter
-from unittest.mock import patch
-
-import httpx
-from django.db import connection, transaction
-from nucleo import diario
-from nucleo.models import AtivacaoCliente
-
-# mensageria/nucleo/operador.py:7-12,118-141
-operador = types.ModuleType('nucleo.operador')
-sys.modules[operador.__name__] = operador
-exec(compile(SOURCE, 'operador.py', 'exec'), operador.__dict__)
-
-assert connection.vendor == 'postgresql'
-# mensageria/config/settings.py:30-34
-# mensageria/nucleo/models.py:4-39
-with transaction.atomic():
-    with connection.cursor() as cur:
-        cur.execute('SET TRANSACTION READ ONLY')
-    cli = AtivacaoCliente.objects.only(
-        'slug', 'ativo', 'ia_ativa', 'ia_token', 'ia_modelo'
-    ).get(slug='juliani')
-
-# mensageria/nucleo/views.py:177-185
-assert cli.ativo and cli.ia_ativa and cli.ia_token
-
-diario_mem = []
-modelo_real = operador._modelo
-
-LINHAS = [json.loads(s) for s in JSONL.splitlines() if s.strip()]
-assert len(LINHAS) == 100
-assert {l['n'] for l in LINHAS} == set(range(1, 101))
-
-for l in LINHAS:
-    assert set(l) >= {'n', 'frase', 'acao', 'pessoa', 'campos', 'falta'}
-    assert not set(l['campos']) & set(l['falta'])
-
-core = httpx.Client(base_url=BASE, trust_env=False, timeout=60)
-
-
-def post(rota, corpo, limite):
-    resta = limite-time.monotonic()
-    if resta <= 0:
-        raise TimeoutError('prazo pedido')
-    r = core.post(rota, json=corpo, timeout=resta)
-    r.raise_for_status()
-    j = r.json()
-    assert 'erro' not in j
-    return j
-
-
-def pedido(frase, limite, medida):
-    ident = uuid.uuid4().hex
-    queda = False
-    torta = False
-
-    # A resposta pública de volta descarta usage.
-    # mensageria/nucleo/operador.py:118-141
-    def mede_modelo(*args, **kwargs):
-        medida['voltas'] += 1
-        j = modelo_real(*args, **kwargs)
-        u = j.get('usage') or {}
-        medida['tokens'].update({
-            k: v for k, v in u.items()
-            if isinstance(v, int) and k.endswith('_tokens')
-        })
-        return j
-
-    evento = post('/pedido', {'id': ident, 'frase': frase}, limite)
-    while 'fim' not in evento:
-        corpo = evento['corpo']
-        corpo['resta'] = min(corpo['resta'], limite-time.monotonic())
-        resposta = {'id': ident}
-
-        try:
-            if corpo['resta'] <= 0:
-                ra
-
-[truncado em 20000 de 28783 caracteres]
-
-## 30/12 04:54 · sessao 7b80cec53374 · - · - · origem=Ronald (tmux)
-
-- Mensageria usa exclusivamente `nucleo.ia` e `httpx` para chamar o Haiku. Instrumentar `_modelo` permite obter tokens sem modificar a resposta de `volta`. `mensageria/nucleo/operador.py:118-141`.
-- O diário pode ficar em memória. `volta` não grava, e a view registra as quedas HTTP. `mensageria/nucleo/views.py:185-189`.
-- A execução deve ficar integralmente sob `bin/trava_teste.sh`, mantendo o descritor da trava aberto até terminar o contêiner. `bin/trava_teste.sh:14-30`, `326-340`.
-- Os exemplos 1, 4, 8 e 11 têm incompatibilidades determinísticas com o reconhecimento de campos da cópia. `app/core/intake_operador.py:21`, `27`, `191-198`, `app/core/intake.py:359-373`.
-
-Os detalhes e as alternativas de implementação foram encaminhados ao agente principal.
-
-_8675 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8677 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
