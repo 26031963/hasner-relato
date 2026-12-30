@@ -1,7 +1,42 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 17:15** · publicado em **30/12/2026 17:15** (UTC-3)
+> Ultima resposta processada: **30/12/2026 17:16** · publicado em **30/12/2026 17:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 17:16 · sessao d0f97323c4e9 · HAIKU-OPERADOR-FAZ · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED e mutantes | onde: app/core/views_ia.py:945
+
+Diff entregue na cópia, sem commit. [nao verificado]
+
+- **B-1.** Campo `confirmacao` e mensagem HTTP 400 conforme o laço. `app/core/views_ia.py:945`, `app/templates/core/_copiloto.html:176,186`.
+- **B-2.** Ausência fora desta volta.
+- **B-3.** Corrida com fixture própria, barreira, dois PIDs, fechamento das conexões e conferência de escrita única. `app/core/tests/test_ia_botoes_da_proposta.py:166`.
+- **B-4.** Import de `Session` no topo e trava pelo modelo nominal. Motor confirmado como `django.contrib.sessions.backends.db`. `app/core/views_ia.py:21,258`, `app/config/settings/base.py:144`.
+- **B-5.** Confirmação pela página antiga preservada. `app/core/tests/test_ia_escala_com_sim.py:86`.
+
+**Teto acumulado conferido pelo diff contra o pai da BASE**
+
+| | Base | Acréscimo | Total | Teto |
+|---|---:|---:|---:|---:|
+| Produto | 110 | 5 | 115 | 115 |
+| Teste | 230 | 35 | 265 | 270 | [nao verificado]
+
+Contra a BASE, são 6 linhas de produto inseridas e 2 removidas, além de 40 linhas de teste inseridas e 4 removidas. A substituição da trava já integrava a contagem original. [nao verificado]
+
+**Cinco mutantes para o Code plantar**
+
+| Defeito | Teste que deve acusar | [nao verificado]
+|---|---|
+| Voltar a enviar clique em `pergunta` | `test_smoke_operador_botoes.py:54` |
+| Remover a leitura de `confirmacao` | `test_ia_botoes_da_proposta.py:167` |
+| Remover o tratamento do HTTP 400 | `test_smoke_operador_botoes.py:52` |
+| Restaurar `request.session.model` | `test_e1_v7_catracas.py:387` |
+| Remover `select_for_update` | `test_ia_botoes_da_proposta.py:74` |
+
+`git diff --check` passou. Suíte, RED e mutantes [nao verificado], conforme o rito solicitado. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 17:15 · sessao a937f5833727 · ESPERA-O-ATESTADO · leitura · origem=Code
 
@@ -1204,35 +1239,4 @@ RESUMO: bloqueia 6 | fila 2 | proximo: corrigir os seis contra-exemplos | onde: 
 
 Os dois arquivos iniciais não existem na cópia [nao verificado]. Usei os anexos fornecidos e conferi o código presente. Execução dos testes e incidência dos novos contra-exemplos em produção [nao verificado]. [nao verificado]
 
-## 30/12 16:05 · sessao 2df882257750 · FOLHA-GESTAO-ETAPA-4 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 3 | proximo: distinguir decisão na própria competência | onde: app/templates/folha/gestao.html:58
-
-**1. O ponto anterior está fechado.**
-
-- Duas decisões seguidas recebem seções distintas, com a contagem atualizada após cada releitura. `app/templates/chamados/partials/_js_resolver_gaveta.html:75`, `:219`.
-- Releitura que falha preserva a seção e a contagem original para a nova tentativa. `app/templates/chamados/partials/_js_resolver_gaveta.html:82`, `:99`.
-- Gaveta trocada durante a gravação preserva a referência antiga. A marca é aplicada antes da verificação de visibilidade. `app/templates/chamados/partials/_js_resolver_gaveta.html:72`, `:252`.
-- O coletivo também conserva a seção original, inclusive na troca de plantão. `app/templates/chamados/partials/_js_resolver_gaveta.html:230`, `:378`, `:405`.
-
-**2. BLOQUEIO 1. A correção elimina uma marca legítima.**
-
-Contraexemplo pela porta de produção:
-- Abrir dezembro com zero casos e um dia pendente no próprio espelho. O calendário oferece decisões independentemente da contagem da Resolver. `app/chamados/views_resolver.py:571`, `app/colaboradores/services/calendario.py:100`.
-- Decidir «Não trabalhou (falta)» em 16/12. A porta grava a ausência e devolve sucesso. `app/templates/ponto/partials/_veredito_dia.html:61`, `app/ponto/services/veredito_celula.py:654`, `app/ponto/views.py:3692`.
-- Se a releitura continua com zero casos, a condição nova impede a marca. O item 9 do aval exige a marca após decidir. `app/templates/folha/gestao.html:58`, `app/docs/CORTES.md:3785`.
-
-É uma regressão da volta, conforme `CLAUDE.md:166`. Execução no navegador [nao verificado].
-
-**3. Outros pontos da tela.** Os blocos e as colunas compartilham a mesma marca, identificada por pessoa e competência. Não encontrei outra implementação independente. `app/templates/folha/gestao.html:51`, `app/templates/folha/_gestao_colunas.html:18`, `app/templates/folha/_gestao_lista.html:36`.
-
-**4. Comparação dos testes.** [nao verificado]
-
-- Sul no lugar de Norte fortalece a prova contra o uso de `empresas[0]`, preservando as verificações anteriores. `app/chamados/tests/test_resolver_gaveta.py:153`, `app/colaboradores/queries.py:92`.
-- A marca imediatamente após a releitura ganhou uma verificação temporal. As verificações de erro e console foram preservadas no método extraído. `app/folha/tests/test_smoke_gestao_folha.py:627`, `:694`.
-- **FILA 1:** saiu a cobrança na própria competência. Entraram cobrança e decisão na competência anterior, ambas partindo de zero. A condição nova mascara uma eventual falha específica na classificação da cobrança. `app/folha/tests/test_smoke_gestao_folha.py:727`, `:755`.
-- Filas 2 e 3 da leitura anterior permanecem registradas. Revalidação nesta volta [nao verificado].
-
-Suíte e defeitos plantados [nao verificado]. [nao verificado]
-
-_8872 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8873 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
