@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 30/12/2026 12:01:36.** Transcript: `b13959d5-96d3-4a40-aeda-0779b09f7f3f.jsonl` (19.3 MB). Acoes na janela: **554**.
+**Medido em 30/12/2026 12:07:06.** Transcript: `b13959d5-96d3-4a40-aeda-0779b09f7f3f.jsonl` (19.3 MB). Acoes na janela: **556**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 12:05:46 | Bash | Espera única pelo próximo resultado das obras | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]` |
+| 12:05:40 | Bash |  | `cd /home/ronald/saas-hasner; L=logs/CENTRAL-DE-ACAO-LISTA-F5; echo "== espera"; tail -3 /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/b31su79bb.output \| cut -c1-260; echo "== juiz"; python3 bin/rc_sem_colher.py \| cut -c1-260; echo "== suite $(cat $L/volta_c56w/r.rc 2>/dev/null \|\| echo rodando)"; echo "== r_gps4d $(cat $L/r_gps4d/r.rc 2>/dev/null \|\| echo ...` |
 | 12:00:41 | Bash | Grava a correção da contagem no diário | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/552679002879/scratchpad; python3 $S/dl.py < $S/corr.txt; date +%H:%M` |
 | 12:00:39 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/552679002879/scratchpad; Q=logs/CENTRAL-DE-ACAO-LISTA-F5/r_gps4; grep -lE 'Ran [0-9]+' $Q/*.v \| while read f; do cut -c1-300 $f; done; echo "CORREÇÃO da colheita da r_gps4: 21 caíram ao carregar, não 22; o outro é o defeito plantado que tira o ouvinte (s1_surdo), que por isso carregou" > /tmp/claude-1001/s/552679002879/scratchpad/corr.txt; date +% ...` |
 | 12:00:35 | Bash |  | `cd /home/ronald/saas-hasner; Q=logs/CENTRAL-DE-ACAO-LISTA-F5/r_gps4; echo "vereditos $(ls $Q/*.v \| wc -l); sem Ran $(grep -LE 'Ran [0-9]+' $Q/*.v \| wc -l); com a frase do Django $(grep -laE 'Signal receivers must accept' $Q/*.log \| wc -l)"; date +%H:%M` |
