@@ -1,6 +1,6 @@
-PAREI: censo-CENTRAL-DE-ACAO-LISTA-F5 | espera Codex
+ESPERANDO: suíte inteira do c59 com quatro peças (17:58 30/12), depois a bateria de selos e o pouso; o texto em português saiu do comboio com 4 pontos da leitura e volta junto com a linha dos botões, na segunda e última volta | arquivo=logs/CENTRAL-DE-ACAO-LISTA-F5/c59z/pouso/r.rc
 
-ESPERANDO: conserto de uma linha na cena de teste que deixou a suíte do c59 vermelha (17:37 30/12); depois o c59 sobe junto com o c60, uma suíte e uma bateria para as cinco peças
+RETIRADA pela sessão (17:58 30/12): o pedido do construtor tinha o cabeçalho das decisões fora da forma; refeito, o censo fechou às 17:53 e o construtor abriu. Antes: censo-CENTRAL-DE-ACAO-LISTA-F5
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (16:22 30/12) | espera Ronald
 PAREI: ! O280 fatia 2B | espera Ronald, só o motor novo; as outras seguem -- (17:25 30/12) em dado real a 2B leva as sobras de 32 para 12, mas não limpa: 28 sumiram, 4 ficaram e 8 são novas. Medi as 8 com o código de antes: os oito dias eram certos, e a 2B os deixou em dúvida (01/2027 um, 11/2026 dois, 12/2026 cinco). Ninguém recebe nada errado, porque folha, tela e TXT seguem no motor de hoje, mas é piora criada pela fatia e ela não sobe assim. O conserto vale por 9 das 12; as outras 3 são dúvida de verdade, falta uma saída. A fatia está em 30 de 30 e 37 de 37, e o conserto pede perto de 11 de produto e 6 de teste, por estimativa. (a) teto de 45 e 48 e mais uma volta; (b) a 2B fica guardada e o motor novo segue com a fatia 2 e as 32. Recomendo (a).
 PAREI: ! ESMERIL-DA-FABRICA | espera Ronald, só a bateria do pouso; as outras seguem -- (17:32 30/12) o dossiê do item (2) deu 12min52s de ganho num comboio só de telas, abaixo dos 15 minutos que você fixou: NÃO construí. A conta: dos 81, 20 leem coisa viva (fila, histórico, data) e rodam sempre; dos 61 que sobram, 8 já ficaram vermelhos no passado e o registro não diz em qual árvore, então a prova da letra g) não se refaz para eles e eles seguem rodando. Ficam 53 para dispensar. Com os 8 seriam 23min58s. Os selos sem tempo medido pesam quase nada: os 78 medidos já somam a bateria inteira (3.055 s contra 2.980 s). E não cabe: 195 linhas de ferramenta contra 150, por estimativa; teste 195 de 200. (a) não construir, a bateria do pouso fica como está; (b) teto de 200 de ferramenta, e os 8 entram provados só pelos dois comboios que anotam, sem a repetição do passado, para ganhar perto de 24 minutos por comboio de tela. Recomendo (b) se a bateria de 50 minutos incomoda no dia a dia; se não, (a).
@@ -30625,3 +30625,21 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 17:37 HAIKU-OPERADOR-FAZ: leitura final da ausência pelo chat APROVADA, segura 0; o c59 e o c60 passam a ser um comboio só
 - 17:37 colhido CENTRAL-DE-ACAO-LISTA-F5 c60/mont_a/r.rc (17:35 rc=0) -- montagem dos três elos: 18 de 18 conferências verdes; refaz quando o conserto da cena entrar embaixo
 - 17:39 colhido AUSENCIA-UMA-VIGENTE construtor_par2/r.rc (17:37 rc=0) -- atraso e saída antecipada fora do dia de falta, 45 de 45 e 125 de 125; prova r_par2 na pista com 12 defeitos
+- 17:58 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: volta 2 do texto e linha dos botões (construtor_txt2) -> Codex | leitura final não precisa, mão dupla
+- 17:58 DESPACHO FOLHA-GESTAO-ETAPA-4: tirar a marca, pelo aval QUATRO-RESPOSTAS (construtor_f6) -> Codex | leitura final -> opus
+- 17:58 DESPACHO AUSENCIA-UMA-VIGENTE: leitura da parcial (verif_par1) -> Codex | leitura final -> opus
+- 17:58 DESPACHO ESPERA-O-ATESTADO: leitura (verif_2) -> Codex | leitura final -> opus
+- 17:58 DESPACHO CONSTRUTOR-FORA-DA-VPS-1012-0352: roteiro do ensaio da pele, leitura 2 de 2 -> Codex | ensaio depois das 20h -> sessão
+- 17:58 PUXADA CENTRAL-DE-ACAO-LISTA-F5 -> vaga 1; PUXADA FOLHA-GESTAO-ETAPA-4 -> vaga 2
+- 17:58 colhido FOLHA-GESTAO-ETAPA-4 construtor_f5/r.rc (17:39 rc=0) -- a volta da marca, lida em verif_f5: gaveta sem bloqueio, marca com 1; sobe sem ela
+- 17:58 colhido FOLHA-GESTAO-ETAPA-4 verif_f5/r.rc (17:52 rc=0) -- bloqueia 1 só pela marca
+- 17:58 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_cena59/r.rc (17:39 rc=0) -- a cena usa empresa que as telas mostram
+- 17:58 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_txt2/r.rc (17:45 rc=0) -- bloqueia 4; o texto saiu do c59 e vai à volta 2
+- 17:58 colhido AUSENCIA-UMA-VIGENTE r_par2/r.rc (17:50 rc=0) -- 2.265 testes verdes e 12 de 12 defeitos pegos
+- 17:58 colhido AUSENCIA-UMA-VIGENTE medida_par/r.rc (17:57 rc=0) -- de 541 dias de falta da 09/2026 à 01/2027 muda 1: col 558, 21/11/2026, comp 12, sai da 8792; as 553 palavras do dia não mudam
+- 17:58 colhido ESPERA-O-ATESTADO r_1/r.rc (17:45 rc=1) -- 1 vermelho só de cena; refeita em r_2
+- 17:58 colhido ESPERA-O-ATESTADO r_2/r.rc (17:55 rc=0) -- o grupo da cobrança em massa verde e o defeito 8 pego pelo motivo certo
+- 17:58 superado ESPERA-O-ATESTADO verif_1/r.rc (17:45 rc=2) -- refeito em verif_2
+- 17:59 colhido AUSENCIA-UMA-VIGENTE verif_par1/r.rc (17:58 rc=0) -- bloqueia 1: empresa que já tivesse entregue a 12; medido em produção às 18:00, nenhuma entregou (portao/3012_1800.txt); a mesma pergunta se repete antes do merge e, se alguma entregar, ela entra no mapa por empresa
+- 18:00 DESPACHO AUSENCIA-UMA-VIGENTE: leitura final da parcial, elo 1 do c60 (2c97fa5d05, base ac81ae080b) -> opus
+- 18:00 c60 montado com duas peças em cima do c59: parcial (2c97fa5d05) e atestado (25c81aaeab), mesmo diff dos commits provados; a Folha sem a marca e o texto com a linha dos botões entram como elos 3 e 4 quando voltarem
