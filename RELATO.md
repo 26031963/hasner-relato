@@ -1,6 +1,6 @@
-ESPERANDO: conserto da prova do aviso da escala | pid=381135 | arquivo=logs/CENTRAL-DE-ACAO-LISTA-F5/construtor_causa5/r.rc | o comboio c57 subiu inteiro às 15:49
+ESPERANDO: suíte inteira do comboio c58 (três peças: pílula de Uniformes, batida, motor novo fatia 2) | pid=392479 | arquivo=logs/CENTRAL-DE-ACAO-LISTA-F5/volta_c58t/r.rc | o comboio c57 subiu inteiro às 15:49
 AVISO: CLEAR devido desde 15:15
-AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
+AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
 PAREI: ! O280 fatia 2B, teto de teste | espera Ronald, só o motor novo; as outras seguem -- (15:53 30/12) o conserto da dúvida que sumia está pronto e cabe no produto (30 de 30), mas o teste ficou em 37 linhas e o teto é 30. As 7 a mais são três casos que hoje dão hora certa onde há dúvida, e o registro da conta que desceu. (a) aceito 37, e sigo para a prova e a leitura final; (b) corto casos até 30, e um dos três desenhos fica sem prova. Recomendo (a).
 PAREI: ! HAIKU-OPERADOR-FAZ botões do chat, teto e mais uma volta | espera Ronald, só os botões Confirmar e Cancelar do chat; as outras seguem -- (15:53 30/12) o comboio c58 vai sem eles. A leitura achou dois pontos: durante a troca de versão, um botão novo lido pelo programa antigo pode gravar outra proposta; e o chat deixa lançar ausência de pessoa desligada, o que a tela recusa (isso já é assim hoje no ar). Falta também o teste de dois cliques ao mesmo tempo. O pedaço passa de 110 para 114 linhas de produto e de 230 para 266 de teste, e precisa de mais uma volta. (a) aceito 115 e 270, mais uma volta, e a ausência de desligado vira peça própria antes, com 10 de produto e 15 de teste, em app/ponto/services/ausencia.py; (b) guardo os botões e faço só a peça da ausência; (c) guardo tudo. Recomendo (a).
 RETIRADA pela sessão (13:24 30/12), a trava da quarta peça, que é a Central abrindo sem contar o lote (a lista da Resolver já estava no ar desde a madrugada; o nome que eu usava estava errado): a peça subiu às 13:12 sem o rearme. Com o merge aberto o disjuntor a leu como mão dupla (não toca folha nem ponto) e a leitura final já estava aprovada. Eu pedi a trava sem precisar.
@@ -20119,6 +20119,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 16:08:52 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1bd402876f (1003 car., na trilha privada)
+
 **30/12 16:02:35 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5fef13d07f (723 car., na trilha privada)
 
 **30/12 15:49:46 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3242ec139a (669 car., na trilha privada)
@@ -30527,3 +30529,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 16:02 CORREÇÃO: às 15:53 escrevi no BACKLOG que Ronald já tinha aceitado a perda da batida pelo programa antigo do celular. Não há aval disso; a frase saiu. O ponto não segura pelo PRINCÍPIO (laudo_c58_2, item 3): a página nova pede sempre o programa novo
 - 16:02 PWA-FILA-OFFLINE-400 leitura final APROVADA (final/laudo_c58_2.md, segura 0, fila 6); a mensagem do merge diz o defeito certo, que era a página recusar a batida sem selfie
 - 16:02 colhido UNIFORMES-PARTE-1 r_pilula/r.rc (16:01 rc=0) -- pílula do painel: 81 testes verdes e 3 defeitos pegos
+- 16:04 colhido O280 r_2b4/r.rc (16:02 rc=0) -- fatia 2B: código certo verde e 9 defeitos pegos; espera a palavra do Ronald sobre 37 linhas de teste contra 30
+- 16:04 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_causa5/r.rc (15:59 rc=0) -- a gaveta sem caso vivo não pede o quadro da escala; 2 de 3 e 20 de 20; gravado em causa-5 e repilhado no c59
+- 16:06 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_gpsg/r.rc (16:05 rc=0) -- a gaveta do GPS segura 3 (troca de posto entre a leitura e o clique; frase velha na recusa; aceite com zero batida); LACO laco_gps3 com medida
+- 16:06 colhido FOLHA-GESTAO-ETAPA-4 verif_f4/r.rc (16:05 rc=0) -- o ponto anterior fechou; a volta tirou a marca de quem decide um dia pelo espelho com zero caso; LACO laco_f4 com medida
+- 16:10 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_arq13/r.rc (16:08 rc=0) -- teste da falha na trilha roda fora de transação, zero linha a mais; gravado em arq13
+- 16:10 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_arq13/r.rc (16:07 rc=0) -- os quatro pontos fecharam na origem e nasceram 6 contra-exemplos; LACO laco_arq13 com medida
