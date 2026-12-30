@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 23:14** · publicado em **29/12/2026 23:16** (UTC-3)
+> Ultima resposta processada: **29/12/2026 23:18** · publicado em **29/12/2026 23:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 23:18 · sessao 7215b8454002 · FOLHA-GESTAO-ETAPA-4 · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão executar RED, mutantes e suíte | onde: app/templates/folha/gestao.html:194
+
+**Cura entregue na cópia.** A falha da releitura substitui a lista antiga pela frase aprovada e preserva a guarda da gaveta aberta. `app/templates/folha/gestao.html:191`
+
+O teste cobre a segunda geração, HTTP 503, falha de transporte, ausência da lista antiga e os dois downloads. `app/folha/tests/test_smoke_gestao_folha.py:1233,1474`
+
+**Teto medido pelo `git diff --numstat` da fatia**
+
+| Categoria | Antes | Depois | Teto |
+|---|---:|---:|---:|
+| Produto | 198 | 201 | 220 |
+| Testes | 350 | 350 | 350 | [nao verificado]
+
+Compactei linhas já introduzidas pela fatia para acomodar as novas conferências.
+
+**Defeitos a plantar**
+
+1. `app/templates/folha/gestao.html:194`
+   - Literal: `if (corpo.contains(form) &&`
+   - Troca: `if (html && corpo.contains(form) &&`
+   - Queda esperada na conferência da ausência do histórico antigo. `app/folha/tests/test_smoke_gestao_folha.py:1244`
+
+2. `app/templates/folha/gestao.html:193`
+   - Literal: `.then(r => r.ok ? r.text() : '').catch(() => '');`
+   - Troca: `.then(r => r.ok ? r.text() : '');`
+   - Queda esperada na conferência de geração sem erro de download, no caso de falha de transporte. `app/folha/tests/test_smoke_gestao_folha.py:1243`
+
+`git diff --check` passou. RED, mutantes e suíte [nao verificado], reservados à sessão conforme solicitado. [nao verificado]
 
 ## 29/12 23:14 · sessao 772ab2205d4b · O280 · construtor · origem=Code
 
@@ -1964,23 +1995,4 @@ signal.setitimer(signal.ITIMER_REAL, 0)
 print("FIM", flush=True)
 ```
 
-## 29/12 22:37 · sessao c520ec97c235 · ESCOPO-POR-BASE · sonda · origem=Code
-
-RESUMO: verde | 0 divergem | proximo: semear o nome atual sob trava | onde: app/colaboradores/services/contas_setores.py:46
-
-1. A sonda perguntou a coisa certa. A classificação guarda o nome vigente naquele momento, enquanto a entrada usa o username atual. (app/colaboradores/services/contas_setores.py:295, app/api/login_helpers.py:151)
-
-   Falta garantir a cobertura das contas criadas pelo botão + cujo username tenha mudado. Elas nascem sem reserva anterior. (app/colaboradores/services/contas_setores.py:324) Cobertura efetiva desse caso pela sonda [nao verificado].
-
-2. **0 contas com código e 0 divergências**, segundo o TOTAL anexado. Outras bases [nao verificado].
-
-3. Antes da subida, o username ainda pode mudar por duas portas.
-
-   - Edição de usuário pelo admin, exceto conta de campo. (app/core/admin.py:118,147,167)
-   - Alteração do CPF na ficha do colaborador vinculado. (app/colaboradores/views.py:1632)
-
-**Regra segura:** semear como alias o username vigente na migration, mantendo o nome antigo reservado. Isso cumpre o item (2) e preserva a entrada atual. Recusar a subida identificando a conta se houver colisão de nomes. (app/colaboradores/services/contas_setores.py:56,78, app/api/login_helpers.py:151)
-
-Repetir a conferência sob a trava de nomes no momento da migration. (app/colaboradores/services/contas_setores.py:46)
-
-_8580 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8581 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

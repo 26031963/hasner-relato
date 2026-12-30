@@ -29497,3 +29497,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:10 ESMERIL-V2: espera pela primeira conversa real de IA rearmada por 20 horas (confere_img4)
 - 23:14 colhido ESCOPO-POR-BASE construtor_alias/r.rc (23:11 rc=0): peça (A) das contas inteira, 128 de 150 e 300 de 300; dois testes antigos de migration acertados pela sessão; conferências locais verdes; commit 9b978bf04 na cópia (refs/rescaldo/contas-peca-a). Em produção nenhuma conta tem setor ainda, então nenhum nome de 11 algarismos fica preso
 - 23:14 DESPACHO ESCOPO-POR-BASE r_al1: código certo e 16 defeitos na pista, atrás da prova da Uniformes -> sessão | censo da peça (B) -> Codex leitura | verificador da peça (A) -> Codex, atrás da r_al1
+- 23:18 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 DOSSIE/r.rc (23:14 rc=0): plano com 15 endereços e 24 casos, 0 perguntas de lei; nenhum escritor novo de dono de posto; a conta de campo com pessoa entra ampliando criar_conta, na mesma transação; espera a peça (B) das contas construída
+- 23:18 colhido O280 construtor_f2b/r.rc (23:14 rc=0): fatia 2 inteira, 219 de 220 e 160 de 160; 29 casos da lei passam, catraca do turno de volta a 45, 28 defeitos caem cada um no seu caso sem banco; commit 8dcaacf2a na cópia (refs/rescaldo/o280-f2); prova na pista em r_f2
+- 23:18 DESPACHO ESCOPO-POR-BASE censo_contasb: levantamento da peça (B) com o desenho do Ronald em anexo -> Codex leitura
+- 23:21 colhido FOLHA-GESTAO-ETAPA-4 construtor_c52d/r.rc (23:19 rc=0): a lista do TXT avisa quando não se atualiza; 201 de 220 e 350 de 350; comboio de cinco peças montado, topo 2ac40879c; recorte, prova, leitura, suíte, bateria e pouso em cadeia
+- 23:21 superado FOLHA-GESTAO-ETAPA-4 c52c/host/r.rc e c52c/pouso/r.rc: o c52d toma o lugar, sem a Rescisão
+- 23:21 as provas da Uniformes, dos botões, do motor e das contas pediam só a pista 3, ocupada pela suíte, com a pista 2 livre; pedido refeito para as duas pistas às 23:20
