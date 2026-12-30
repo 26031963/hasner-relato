@@ -29765,3 +29765,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:34 GESTAO-DE-CAMPO-PAGINA-UNICA-F3: censo pelos arquivos mudados achou 12 módulos de teste fora dos grupos (contas_setores.py é tocado pela F3); rodam em r_p3f
 - 03:34 colhido PWA-FILA-OFFLINE-400 r_b6/r.rc (03:34 rc=1): ponto (196) e casa (111) verdes; obra1, obra2 e obra3 com nove quedas, todas no mesmo ponto (banco local preso), curado pela V-8 da volta 1 já armada
 - 03:35 colhido CENTRAL-DE-ACAO-LISTA-F5 r_f3be/r.rc (03:35 rc=0): casa (556) e tela limpa (4) verdes no 3204feaa5; da r_f3y, m2 (455) verde
+- 03:39 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 r_p3e/r.rc (03:36 rc=0): os cinco grupos do código certo verdes no 4c9e3f52f
+- 03:39 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 r_p3f/r.rc (03:39 rc=0): os 12 módulos da tela Contas verdes (44+149); seguem os 27 defeitos plantados na r_p3b
+- 03:40 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 r_p3b/r.rc (03:39 rc=9): parada por mim sem veredito nenhum, só entrava na pista 2; os mesmos 27 defeitos rodam em r_p3g nas duas pistas
+- 03:40 colhido CENTRAL-DE-ACAO-LISTA-F5 r_f3y/r.rc (03:40 rc=0): cinco grupos verdes no f10e3098a (337+56+365+326+455); os 74 módulos que estavam fora não acharam nada novo
+- 03:40 colhido CENTRAL-DE-ACAO-LISTA-F5 r_f3z/r.rc (03:40 rc=1): c3, p04, p10, p13 e p18 pegos; o rc=1 é só do ch2, refeito verde em r_f3y. Prova da fatia 3 completa: código certo verde e todos os defeitos plantados pegos
+- 03:40 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: primeira leitura da fatia 3 (f10e3098a) -> Codex verificador (verif_f3c), armado atrás da bateria do c52e
+- 03:41 GESTAO-DE-CAMPO-PAGINA-UNICA-F3: os 13 defeitos da passada 1 e os grupos resto e posto refeitos no commit da leitura (r_p3h), para a prova inteira ser do 4c9e3f52f
