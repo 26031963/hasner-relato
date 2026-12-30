@@ -30096,3 +30096,15 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 09:07 colhido PWA-FILA-OFFLINE-400 laco_a1/r.rc (09:04 rc=0): continuar dentro do teto, três consertos por troca de linha; feitos, em prova (r_a2)
 - 09:07 colhido HAIKU-OPERADOR-FAZ r_b1/r.rc (09:05 rc=0): botões do chat: 207 testes verdes com o código certo e 10 de 10 defeitos pegos
 - 09:07 DESPACHO PWA-FILA-OFFLINE-400: prova da recusada com 17 linhas, três defeitos novos (r_a2) -> pista
+- 09:09 colhido HAIKU-OPERADOR-FAZ verif_b1/r.rc (09:07 rc=0): bloqueia 3, regressões do sim solto, do cancela solto e do nome; três trocas de linha feitas, em prova (r_b2); 4 itens na fila
+- 09:09 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 leitura final (laudo_c57_campo.md): reprovada por um achado, soltar o posto no próprio quadro tirava o supervisor; consertado em 13b6a67b0, em prova (r_v6)
+- 09:09 DESPACHO HAIKU-OPERADOR-FAZ: prova da volta com 17 linhas (r_b2) -> pista
+- 09:09 DESPACHO GESTAO-DE-CAMPO-PAGINA-UNICA-F3: prova curta com 8 linhas (r_v6) -> pista; depois releitura final -> opus
+- 09:10 superado UNIFORMES volta_j3/r.rc (09:11 rc=9): a cópia estava sem os arquivos estáticos e a suíte foi recusada sem rodar; refeita na cópia da Gestão de Campo consertada (volta_j4)
+- 09:10 DESPACHO UNIFORMES: suíte inteira do comboio c57 em 13b6a67b0 (volta_j4) -> pista
+- 09:12 superado UNIFORMES volta_j3/r.rc (09:11 rc=9): a cópia estava sem os arquivos estáticos e a suíte foi recusada sem rodar
+- 09:12 colhido UNIFORMES-PARTE-1 leitura final (laudo_c57_uniformes.md): reprovada por dois pontos; a trava do posto no salvamento passou ao modo da casa (e85583dd5) e as fotos da lista, gaveta, Peças e pílula estão na pista (fotos_c57)
+- 09:12 DESPACHO UNIFORMES: suíte inteira do comboio c57 em 7c4c103e5 (volta_j5) e prova da trava (r_j5) -> pista; releituras finais dos dois elos -> opus
+- 09:13 colhido CRON-NAO-CABE-SOMBRA-155-MIN verif_e2/r.rc (09:12 rc=0): os cinco consertos fecham; bloqueia 3 (B1 critério de alarme dos dois comandos, B2 a primeira corrida à parte sem a base, B3 incremental que falha no meio); 4 itens na fila
+- 09:13 DESPACHO CRON-NAO-CABE-SOMBRA-155-MIN: laço por classe, com B1 e B3 como hipótese de comportamento antigo (laco_e2) -> Codex
+- 09:13 PUXADA nenhuma obra nova para a vaga livre: fatias 3 e 4 do motor esperam a palavra na fatia 2; partes 2 a 4 da limpeza esperam os botões no ar e a palavra; as demais do topo estão fechadas

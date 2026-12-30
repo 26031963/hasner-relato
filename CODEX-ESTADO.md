@@ -1,7 +1,201 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 09:07** · publicado em **30/12/2026 09:07** (UTC-3)
+> Ultima resposta processada: **30/12/2026 09:13** · publicado em **30/12/2026 09:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 09:13 · sessao e9eb06929b53 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar suíte e mutantes | onde: app/chamados/services/raiox.py:171
+
+Diff entregue na cópia, sem commit. Os 13 arquivos alterados passaram pela análise sintática. Suíte e mutantes [nao verificado], conforme o rito solicitado. [nao verificado]
+
+## Apetite da obra
+
+`git diff --numstat af5ba51c5332ac08d0a4441f19547f51f2ff2c0b`
+
+**Produto: 395/400. Testes: 500/500.** [nao verificado]
+
+```text
+2    1   app/chamados/catalogo/motor.py
+42   9   app/chamados/juizes.py
+5    1   app/chamados/management/commands/encerrar_por_competencia_trancada.py
+21   0   app/chamados/migrations/0065_competencia_arquivada.py
+54   12  app/chamados/models.py
+5    2   app/chamados/services/carga_pergunta_viva.py
+132  26  app/chamados/services/competencia_trancada.py
+4    4   app/chamados/services/disputa_emissao.py
+1    1   app/chamados/services/janela_colab.py
+16   4   app/chamados/services/raiox.py
+1    1   app/chamados/tests/e3_c8b_apoio.py
+424  0   app/chamados/tests/test_arquivo_competencia.py
+1    0   app/chamados/tests/test_e1_v9.py
+1    1   app/chamados/tests/test_e2_tarefa_do_dia.py
+1    1   app/chamados/tests/test_e3_r3_c7_sem_banco.py
+1    1   app/chamados/tests/test_e4_backfill_porta_c3.py
+9    7   app/chamados/tests/test_e4b_classe_e_memoria.py
+6    4   app/chamados/tests/test_o44_tranca_nao_barra_o_toque.py
+2    2   app/chamados/tests/test_porta_confere_trava_entrega.py
+54   0   app/chamados/tests/test_smoke_central_limpa.py
+1    0   app/chamados/urls.py
+59   7   app/chamados/views_arquivar.py
+2    1   app/core/portas.py
+21   0   app/templates/chamados/partials/_arquivo_meses.html
+30   2   app/templates/chamados/partials/_busca_arquivados.html
+```
+
+## Decisões
+
+| Item | Cura por leitura |
+|---|---|
+| A-1 | `Exists` integra a consulta das candidatas. Somente perguntas com possibilidade de arquivo são carregadas com `only`. `app/chamados/services/raiox.py:166` |
+| A-2 | Uma consulta em lote para as competências ausentes do memo. A diferença de duas consultas entre cinco casos e um caso continua aplicável. `app/chamados/juizes.py:1250`, `app/chamados/tests/test_resolver_lista_autoridades.py:930` |
+| A-3 | A reabertura usa `fio_vivo`. `app/chamados/services/competencia_trancada.py:404` |
+| A-4 | Quatro leitores declarados no selo. `app/chamados/tests/test_o44_tranca_nao_barra_o_toque.py:370`, `:380`, `:381`, `:404` |
+| A-5 | Dublês aceitam os argumentos adicionais. Modelo de arquivo substituído nos testes sem banco. `app/chamados/tests/e3_c8b_apoio.py:124`, `app/chamados/tests/test_e4b_classe_e_memoria.py:344` |
+| A-6 | `dias_trancados` resolve o chamado da pergunta quando precisa julgar o resgate. Os quatro leitores usam essa porta. `app/chamados/juizes.py:1261` |
+| A-7 | Intervenção restrita aos leitores, ao uso de `fio_vivo` e aos testes. Porta de escrita em `app/chamados/services/competencia_trancada.py:231` preservada. |
+
+## Falhas de x_2
+
+Correspondência conferida por leitura. Resultado executado [nao verificado].
+
+| Falha | Linha que trata a causa |
+|---|---|
+| `test_B_complemento_textual_real_C6_com_e_sem_carga` | `app/chamados/tests/e3_c8b_apoio.py:124` |
+| `test_ausencia_alimentada_nao_pode_sumir_ou_ser_de_outro_colab` | `app/chamados/services/carga_pergunta_viva.py:91` |
+| `test_carga_da_tarefa_pergunta_ao_c6_avulso_lote_e_idempotencia` | `app/chamados/tests/e3_c8b_apoio.py:124` |
+| `test_memo_avulso_nao_contamina_nem_e_contaminado_pela_carga` | `app/chamados/services/carga_pergunta_viva.py:91` |
+| `test_recorte_exato_de_ausencias_inclusive_sobreposicao_e_range_malformado` (2 subcasos) | `app/chamados/services/carga_pergunta_viva.py:91` |
+| `test_slot_hora_noturno_alimenta_grade_vinculo_e_plantio_reais` | `app/chamados/services/carga_pergunta_viva.py:91` |
+| `test_testemunha_N1_N4_leituras_constantes_e_mesmo_veredito` | `app/chamados/services/carga_pergunta_viva.py:91` |
+| `test_testemunhas_de_materializacao_com_e_sem_carga` (5 subcasos) | `app/chamados/services/carga_pergunta_viva.py:91` |
+| `test_tranca_carregada_e_mesmo_c6` | `app/chamados/services/carga_pergunta_viva.py:91` |
+| `test_turno_textual_fechado_e_trilha_com_e_sem_carga` (3 subcasos) | `app/chamados/services/carga_pergunta_viva.py:91` |
+| `test_RED_CF_recebe_instante_e_avulso_conserva_borda` | `app/chamados/services/carga_pergunta_viva.py:91` |
+| `test_RED_geradora_estrangeira_mesmo_carregador` | `app/chamados/services/carga_pergunta_viva.py:91` |
+| `test_BR1_RED_plano_le_so_perguntas_candidatas` | `app/chamados/services/raiox.py:171` |
+| `test_R1_RED_plano_todos_le_cada_pergunta_no_maximo_uma_vez` | `app/chamados/services/raiox.py:171` |
+| `test_BR5_MORDE_dois_instantes_de_selecao` | `app/chamados/services/raiox.py:173` |
+| `test_BR5_MORDE_universo_inicialmente_vazio` | `app/chamados/services/raiox.py:173` |
+| `test_RED_tranca_nao_le_o_dia_civil_da_conversa` | `app/chamados/tests/test_e1_v9.py:426` |
+| `test_RED_S143_retira_avulso_com_memo_do_ato_sem_aquecer_cargas` | `app/chamados/tests/test_e4b_classe_e_memoria.py:344` |
+| `test_RED_snapshot_e_copia_nao_aquece_fonte_e_app_segue_fresco` | `app/chamados/tests/test_e4b_classe_e_memoria.py:344` |
+| `test_RED_snapshot_restaura_contexto_no_erro` | `app/chamados/tests/test_e4b_classe_e_memoria.py:344` |
+| `test_RED_C7_nao_herda_consulta_externa` | `app/chamados/tests/test_e4b_classe_e_memoria.py:344` |
+| `test_RED_C7_rele_reabertura_apos_cargas` | `app/chamados/tests/test_e4b_classe_e_memoria.py:344` |
+| `test_RED_C7_rele_tranca_apos_cargas` | `app/chamados/tests/test_e4b_classe_e_memoria.py:344` |
+| `test_RED_sem_mudanca_duas_leituras_para_tres_perguntas` | `app/chamados/tests/test_e4b_classe_e_memoria.py:344` |
+| `test_RED_tranca_restaura_contexto_na_recusa_e_no_erro` | `app/chamados/tests/test_e4b_classe_e_memoria.py:490` |
+| `test_RED_tranca_unica_cobre_duas_cargas_sem_colapsar_instancias` | `app/chamados/tests/test_e4b_classe_e_memoria.py:490` |
+| `test_mutantes_mordem_no_assert_pretendido` (`tranca_volta_avulsa`, `tranca_so_ancoradas`) | `app/chamados/tests/test_e4b_classe_e_memoria.py:490` |
+| `test_RED_costura_rele_o_dono_sob_a_trava` | `app/chamados/tests/test_porta_confere_trava_entrega.py:37` |
+| `test_RED_fechar_rele_o_dono_sob_a_trava` | `app/chamados/tests/test_porta_confere_trava_entrega.py:37` |
+| `test_RED_plantio_rele_o_dono_sob_a_trava` | `app/chamados/tests/test_porta_confere_trava_entrega.py:37` |
+| `test_RED_orfas_rele_o_dono_sob_cada_trava` | `app/chamados/tests/test_porta_confere_trava_entrega.py:37` |
+| `test_veredito_entrega_ao_c20_o_dono_carregado_sob_a_trava` | `app/chamados/tests/test_porta_confere_trava_entrega.py:46` |
+| `test_nenhuma_reducao_de_pergunta_viva_fora_de_fio_vivo` | `app/chamados/services/competencia_trancada.py:404` |
+| `test_quem_le_a_tranca_em_producao` | `app/chamados/tests/test_o44_tranca_nao_barra_o_toque.py:370–404` |
+| `test_TETO_json_loads_por_pergunta` | `app/chamados/services/raiox.py:174` |
+| `test_custo_motivos_mistos_empresas_e_competencias` | `app/chamados/juizes.py:1250` |
+
+O RED novo exige duas consultas sem arquivo, igualdade de custo entre 5 e 50 perguntas com arquivo e os conjuntos corretos de créditos. `app/chamados/tests/test_arquivo_competencia.py:225`.
+
+A asserção do avulso passou a conferir também o novo argumento exato `perguntas=[p]`, em `app/chamados/tests/test_e2_tarefa_do_dia.py:1222`.
+
+## Seis defeitos a plantar
+
+| Arquivo e linha | Trecho literal → troca | Caso que deve cair |
+|---|---|---|
+| `app/chamados/services/raiox.py:173` | `pk__in=[p[5] for p in linhas if p[6]]` → `pk__in=[p[5] for p in linhas]` | RED novo, teto de duas consultas |
+| `app/chamados/services/raiox.py:178` | `_vivas = [p[:6] for p in linhas if p[5] not in excluidas]` → `_vivas = [p[:6] for p in linhas]` | RED novo, crédito arquivado indevido |
+| `app/chamados/services/raiox.py:170` | `mes_absoluto__lte=mes_civil + 1` → `mes_absoluto__lte=mes_civil` | RED novo, corte que atravessa mês civil |
+| `app/chamados/juizes.py:1253` | Bloco `da_vez.update({('arquivo', e, m, a): em ...})` → consulta individual por chave de `faltam_arquivo`, conforme abaixo | `test_custo_motivos_mistos_empresas_e_competencias` |
+| `app/chamados/juizes.py:1380` | `dias_trancados(pares, perguntas=perguntas)` → `dias_trancados(pares)` | `test_RED_05_resgate_individual_e_segunda_passada` |
+| `app/chamados/services/competencia_trancada.py:404` | `fio_vivo(d.perguntas.all())` → `any(pergunta_viva(q) for q in d.perguntas.all())`, ajustando o import correspondente | `test_nenhuma_reducao_de_pergunta_viva_fora_de_fio_vivo` |
+
+Troca literal do quarto mutante:
+
+```python
+        da_vez.update({('arquivo', e, m, a): em for e, m, a, em in CompetenciaArquivada.objects.filter(
+            empresa_id__in={k[1] for k in faltam_arquivo}, mes__in={k[2] for k in faltam_arquivo}, ano__in={k[3] for k in faltam_arquivo}
+        ).values_list('empresa_id', 'mes', 'ano', 'arquivado_em')})
+```
+
+Por:
+
+```python
+        for ka in faltam_arquivo:
+            da_vez[ka] = CompetenciaArquivada.objects.filter(
+                empresa_id=ka[1], mes=ka[2], ano=ka[3]).values_list(
+                    'arquivado_em', flat=True).first()
+```
+
+Morte dos seis mutantes [nao verificado]. Certificação pendente do Code e do opus verificador.
+
+## 30/12 09:12 · sessao 0e6860bfe8bc · CRON-NAO-CABE-SOMBRA-155-MIN · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 4 | proximo: corrigir a quitacao dos pendentes | onde: bin/sombra.sh:215,555,587
+
+### 1. Os cinco consertos
+
+- **V1 — Fecha.** Arquivos soltos na raiz deixam de contar. Caddyfile e JSON são inertes. O leitor direto do JSON encontrado é `app/config/crons.py:155-169`. Dependências transitivas exaustivas [nao verificado]. `bin/sombra.sh:633-658`.
+- **V2 — Fecha o defeito original.** A completa conserva OK durante a execução e carimba FALHOU se o bloco devolver erro. `bin/sombra.sh:476-481,703-713`.
+- **V3 — Fecha o caso do candidato igual ao ar.** Os dois diffs são obrigatórios. Base ausente ou desconhecida reprova. Há uma regressão descrita abaixo. `bin/sombra.sh:648-668`.
+- **V4 — Fecha.** Ambos os modos recusam árvore alternativa antes de alterar banco ou carimbo. `bin/sombra.sh:674-678`.
+- **V5 — Fecha por leitura.** `bash` e `-n` pertencem à lista permitida pelo selo. Execução desse selo [nao verificado]. `bin/placar_code.sh:155-156`, `bin/tests/test_placar_conta_o_retido_do_lastro.sh:463-485,630`.
+
+### 2. Bloqueios novos e trocas literais
+
+**B1 — A completa pode quitar uma medição tecnicamente fracassada.**
+- O selo dos leitores termina com rc 2 quando uma medição levanta exceção, ou rc 0 quando retorna sem veredito. A auditoria registra exceções como `ERR`, podendo terminar com rc 0. Ambos quitam a pendência. `app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:266-285,383-407`, `app/chamados/management/commands/auditar_invariantes_chamados.py:566-575,1870-1897`, `bin/sombra.sh:555-589`.
+- Inserir após `bin/sombra.sh:555`, preservando os alarmes de negócio.
+
+```bash
+case "$cmd:$rc" in
+  selo_leitores_no_mesmo_numero:0)
+    grep -q "^SELO VERDE:" "$log" || rc=1 ;; [nao verificado]
+  selo_leitores_no_mesmo_numero:2)
+    { grep -q "^SELO VERMELHO: [0-9][0-9]* divergencia(s)" "$log" &&
+      ! grep -q "sem medicao valida" "$log"; } || rc=1 ;;
+  auditar_invariantes_chamados:0|auditar_invariantes_chamados:2)
+    grep -q "^ERR " "$log" && rc=1 ;;
+esac
+```
+
+**B2 — O primeiro carimbo quitado continua sem base.**
+- Após a primeira completa, um incremental bem-sucedido recoloca os pendentes. Todos os pousos, inclusive inertes, passam a ser recusados por ausência de base. `bin/sombra.sh:215,476-481,587-589,648-650`.
+- Mover `local base` e `base="$(git rev-parse HEAD)" || falhou "commit da arvore ensaiada"` para imediatamente após o `fi` da linha 481. Eliminar o carimbo isolado da linha 480 e acrescentar `"SOMBRA_BASE_COMMIT=$base"` ao carimbo final da linha 587. [nao verificado]
+
+**B3 — Incremental fracassado pode receber certificação inteira.**
+- A cópia altera o banco antes da máscara e do selo pessoal. Se estes falharem, permanece o OK anterior. A completa aceita esse estado e pode quitar os pendentes. `bin/sombra_incremental.sh:68-77`, `bin/sombra.sh:215-230,707-713`.
+- Mover `local st_ant; st_ant="$(sed -n 's/^SOMBRA_STATUS=//p' "$STAMP")"` da linha 227 para antes da 215. Trocar a linha 215 por `carimbar "SOMBRA_PENDENTES=\"$SOMBRA_PENDENCIAS\"" "SOMBRA_STATUS=FALHOU" || falhou "carimbo do incremental"`. O carimbo final restaura o status anterior após o selo.
+
+### 3. Primeiro dia
+
+- **Aceita o formato antigo**, desde que seja de hoje, OK e o banco responda. Campo ausente significa pendência. A base só é exigida pelo portão de pouso. `bin/sombra.sh:133-138,605-630,648-650,707-708`.
+- Regenera a lista vigente, encontra o primeiro dos dois comandos, conserva o prefixo do TSV anterior e roda todo o restante. Se o prefixo divergir da lista vigente, reprova. `bin/sombra.sh:497-518,579-585`.
+- Terminando com sucesso, grava pendentes vazios, republica a captura e libera `--conferir`, ressalvados B1 e B2. Existência do TSV correto de hoje [nao verificado]. `bin/sombra.sh:584-592,643-644`.
+- A madrugada seguinte refaz a cópia, rearma os pendentes e registra HEAD no bloco reduzido. Término antes das 04:45 [nao verificado]. `app/config/crons.py:403-404`, `bin/sombra.sh:361,476-481`.
+- Falha técnica impede repetir diretamente `--completa`. A recuperação prevista é `--refazer && --bloco && --completa`, ou restaurar o instrumento anterior se a janela acabou. `bin/sombra.sh:678-713`.
+
+### 4–5. Horário e interrupção
+
+- Trava exclusiva, espera padrão de 1.800 segundos. A hora é conferida depois de adquirir a trava. Com estimativa de 55 minutos, começar até 22:25, ou solicitar a trava até 21:55 considerando a espera máxima. Prazo real [nao verificado]. `bin/sombra_trava.sh:18-35`, `bin/sombra.sh:704-706`.
+- Carimbo atômico e prefixo recuperável. O teste de interrupção comprova ambos no dublê. Não há restauração do banco ao ponto anterior ao sufixo. Repetibilidade de todas as escritas e encerramento do container sob `kill` real [nao verificado]. `bin/sombra.sh:90-104,195-205,510-511`, `bin/tests/test_sombra_pendentes.sh:100-105`.
+
+### 6–8. Leitores, testes e tamanho [nao verificado]
+
+- O parser Python aceita campos adicionais. Os consumidores de dinheiro exigem inteiro. `app/core/sombra_cobertura.py:15-23`, `bin/trava.sh:52`, `bin/simular_folha.sh:68`, `bin/diff_janela_he_total.sh:19`.
+- As asserções antigas de status, retorno e publicação continuam presentes. Os selos de captura e guarda única são compatíveis por leitura. `bin/tests/test_sombra_bloco_falhou_rc.sh:75-87`, `bin/tests/test_sombra_captura_teste.sh:44-63,85-99`, `bin/tests/test_sombra_guarda_num_sitio.sh:25-33`.
+- A prova fornecida registra 20 mutantes detectados e um sobrevivente explicado pelo tratamento externo. Faltam casos para B1–B3. O teste usa comandos e banco simulados. `x_5_prova.txt:2-24` (anexo), `bin/tests/test_sombra_pendentes.sh:16-53,109-117`.
+- **Teto respeitado.** 147 linhas adicionadas ao instrumento e 120 aos testes, contando as duas adicionadas ao selo antigo. `x_5_prova.txt:31-38` (anexo). [nao verificado]
+
+### Fila
+
+- **Q1 — Esteiras históricas:** corrigir leitores antigos se reativados. Atividade atual [nao verificado]. `fatias_agendadas/o135-teto20/esteira.sh:81`, `fatias_agendadas/abono-no-ar/esteira.sh:30`.
+- **Q2 — Prazo:** impedir que a completa iniciada antes das 23:20 atravesse a janela noturna. `bin/sombra.sh:704-706`.
+- **Q3 — Medição:** confirmar redução efetiva da duração noturna. `bin/crons_duracao.py:96-116`.
+- **Q4 — Interrupção real:** provar repetibilidade do banco e republicação da captura após interrupção entre carimbo e publicação. `bin/sombra.sh:587-592,713`.
 
 ## 30/12 09:07 · sessao e89894140e5d · HAIKU-OPERADOR-FAZ · verificador · origem=Code
 
@@ -1582,132 +1776,4 @@ Faltam tipos gravados, demais batidas, atas, marcos e vínculos para julgar defi
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 08:22 · sessao 84a23d2a6569 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: mesma classe sim | seguram 3 | reduzir | entram 0 de produto e 0 de teste (saldo) | proximo: separar 3f | onde: app/chamados/services/painel.py:238
-
-**DECIDIDO PELA LEI — PRINCÍPIO e ENTRADA-DE-OBRA (5): reduzir | contestável.** Repetem-se a ausência de fala humana e o Pronto incompleto. `CLAUDE.md:166-171,222-233,277-281`.
-
-### 1. Abertura pela equipe — SEGURA
-
-O POST `para=colaborador` recebe a descrição digitada e passa `request.user` como autor. A abertura grava descrição, `aberto_por_user_id` e `pendente_glpi=False`. É escrita humana abrangida por 3c. `app/chamados/views.py:117,157-161,191-192`, `app/chamados/services/abertura.py:182-195`.
-
-A consulta atual exclui justamente essa autoria. `app/chamados/services/painel.py:504-506`.
-
-**Conserto que cabe no teto.** Em `painel.py:505-506`, saem as duas linhas atuais e entram:
-
-```python
-        ).filter(Q(contexto_json__aberto_por_user_id__isnull=True) | Q(contexto_json__aberto_por_user_id__gt=0)).exclude(descricao='').order_by('colaborador_id', '-criado_em', '-pk').distinct('colaborador_id')
-        .values('criado_em', 'pk', conteudo=F('descricao'), autor_tipo=Case(When(contexto_json__aberto_por_user_id__isnull=True, then=Value('colaborador')), default=Value('dp_rh')), cid=F('colaborador_id'), fonte=Value(0)))
-```
-
-O R6 usa autor nulo para representar abertura da equipe. Trocar `None` por `self.gestor.pk` nessa abertura, na linha 156, e trocar o `None` esperado na posição de b por `('Aberto pela equipe', 'dp_rh')`, na linha 165. Saem duas linhas, entram duas. `app/chamados/tests/test_central_rapida.py:156,165`.
-
-Saldo físico zero. Execução da consulta, RED e numstat dos testes [nao verificado]. Na redução para 3f, esse conserto fica na LISTA. [nao verificado]
-
-### 2. Abertura pelo colaborador no site — SEGURA
-
-A descrição digitada nasce em `ChamadoColaborador.descricao`. O modal a exibe como mensagem, com autor e hora. A pílula consulta exclusivamente followups. `app/chamados/services/abertura.py:47-66`, `app/templates/chamados/partials/modal_fio.html:500-509`, `app/chamados/services/painel.py:238-242`.
-
-**Censo da prova de leitura existente:**
-
-| Campo ou trilha | O que efetivamente prova |
-|---|---|
-| `lido_dp_em` | Leitura do followup existente. `app/chamados/models.py:1902`, `app/chamados/services/nota.py:131-138` |
-| Modal aberto | Carimba somente followups. `app/chamados/views.py:1038-1040` |
-| Resolver | Recibo dos IDs dos followups exibidos. `app/chamados/views_resolver.py:608-615` |
-| Atribuição | Ato de assumir ou liberar responsabilidade. `app/chamados/views.py:1188-1199` |
-| Resposta da equipe | Envio de resposta. `app/chamados/services/acoes_chamado.py:349-359` |
-| Situação | Transição de estado. `app/chamados/models.py:330-333` |
-| `fio_aberto` | Abertura pelo próprio colaborador. `app/chamados/views.py:626-652` |
-| Log de acesso | Registro de requisição, com retenção prevista de sete dias. `app/gunicorn.conf.py:48-56` |
-
-**Não existe carimbo persistente da leitura da descrição demonstrado pelas portas examinadas.** Um chamado web sem followup pode passar pelo modal e conservar exatamente o mesmo estado de leitura. `app/chamados/views.py:1040`, `app/chamados/services/nota.py:131-138`.
-
-Eventuais acessos históricos da equipe no log [nao verificado]. Não há consulta existente capaz de distinguir integralmente as descrições lidas das não lidas.
-
-O aval 3c/3d exige a marca de leitura dessa fala. O número menor que 274 decorre das exclusões autorizadas pelo próprio aval, conforme o recorte implementado em `app/chamados/services/painel.py:239-240`.
-
-**Decisão — LISTA.** É necessária uma marca no contexto da abertura, pela porta canônica `renovar_contexto`, consumida pela mesma consulta que alimenta pílula, recorte e ponto. `app/chamados/services/contexto.py:82-104`, `app/chamados/services/painel.py:242,350,518`. Tratamento histórico correto e encaixe integral no teto [nao verificado].
-
-A sonda citada em x_3 informa 137 pessoas afetadas e 38 sem outra fala viva. Quantas tiveram a descrição efetivamente lida [nao verificado].
-
-### 3. Ensaio descartável — SEGURA pelo Pronto
-
-As três correções de x_1 são necessárias, mas insuficientes. No x_6 fornecido:
-
-- A seta precisa comparar `dois['msg']` com o valor esperado independente.
-- O ensaio da abertura web deve consultar `verbo='mensagens'` e exigir `True` para `nao_lido`.
-- A fotografia precisa produzir e conferir `alvo_visivel` na captura efetiva. A asserção isolada carece desse produtor.
-
-As seis fotos efetivas, seus conteúdos e os tempos comparáveis anteriores [nao verificado]. O PRINCÍPIO segura entrega obrigatória sem Pronto cumprido. `CLAUDE.md:166-171`.
-
-**Decisão — LISTA para a fatia completa.** Correções no ensaio descartável consomem zero linhas do teste que sobe. Para 3f, aproveitar a conferência browser de abertura explícita e ausência de abertura automática. `app/chamados/tests/test_smoke_central_limpa.py:111-134,161`.
-
-### 4. Números e leitores
-
-- A correção de autoria muda a última mensagem exibida. A leitura da abertura web muda Mensagens, seu recorte e o ponto da linha, todos derivados de `pessoas_nao_lidas`. `app/chamados/services/painel.py:238-242,349-350,518-519`.
-- O JSON do placar e a lavra também recebem Mensagens. `app/chamados/views.py:1003-1023`, `app/core/management/commands/lavrar_badge_navbar.py:40-42,93-94`.
-- O balão administrativo continua derivado de Validar + Decidir. A Inteligência lê `na_fila`. O aplicativo do titular lê mensagens DP/RH em followups. `app/chamados/services/verbos.py:20-26`, `app/inteligencia/views.py:119-121`, `app/chamados/services/pergunta_no_app.py:134-149`.
-- A retirada da abertura automática preserva mensagens ainda não lidas, evitando o carimbo involuntário. `app/chamados/views.py:1038-1040`.
-
-### 5. Menor pouso independente [nao verificado]
-
-| Recorte | O que Ronald perde |
-|---|---|
-| Sem Última mensagem | Texto, autoria, hora, negrito e ponto. Mensagens continua com o bloqueio 2. `app/chamados/services/painel.py:238-242,519` |
-| Sem pílula Mensagens | Contagem e seleção dos colaboradores por ler. O negrito da abertura web continua incorreto. `app/chamados/services/painel.py:518` |
-| **Somente 3f** | Adia 3a–3e e 3g. Entrega a proteção contra leitura involuntária. `app/templates/chamados/painel_gestao.html:437-453` |
-
-**Escolho 3f.** Retirar o fallback da primeira linha e preservar os destinos explícitos e a guarda `so_filtro`. Certificação isolada [nao verificado]. `app/templates/chamados/painel_gestao.html:437-453`, `CLAUDE.md:277-281`.
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 08:21 · sessao e1173f1f73d3 · PWA-FILA-OFFLINE-400 · verificador · origem=Code
-
-RESUMO: mesma classe sim | A | seguram 2 | proximo: reduzir a peça e repetir a prova | onde: app/templates/ponto/bater_ponto_v2.html:370
-
-**1. Julgamento pelo LAÇO**
-
-- x_2: «A página vencida pode absorver um toque verdadeiro». x_1: «O pedido de recarga é descartado». Mesma classe de regressão, com risco à integridade da batida. `app/static/pwa.js:42,431`, `app/api/views.py:554–603`.
-- Impacto potencial de 55 colaboradores, 43 exclusivamente pelo site, conforme anexo x_4. Afetados efetivos, dias e minutos por competência [nao verificado]. `app/docs/BACKLOG.md:2835`.
-- **DECIDIDO PELA LEI CLAUDE.md:166–174,231–233: REDUZIR (A) | contestavel.** As três primeiras curas são independentes da coordenação da recarga.
-
-**2. Regressões eliminadas pelo corte**
-
-- Desaparece o descarte deliberado da recarga durante o envio, que permitia conservar o tipo vencido após uma recusa. `app/templates/ponto/bater_ponto_v2.html:370–378,427`.
-- Desaparece a recarga adiada até `online`, concorrente com a sincronização da fila e capaz de perder a selfie escolhida. `app/static/pwa.js:127–179,320,431`.
-- B ainda descartaria eventos durante `_enviando`, conservando o primeiro bloqueio mesmo com rede. C exigiria coordenar fila, foto e atualização do tipo. `app/static/pwa.js:42,431`, `app/api/views.py:554–603`.
-- Volta o comportamento anterior de recarga imediata, inclusive o risco de interromper envio ou perder selfie. `app/static/pwa.js:42,431`, `app/templates/ponto/bater_ponto_v2.html:370–374`, lados removidos do anexo x_5. Esse defeito antigo segue para a lista.
-
-**3. Corte literal de produto**
-
-- `app/static/pwa.js:42` restaura `if (_recarregou) return;`.
-- `app/static/pwa.js:431` restaura `window.addEventListener('pageshow', function(e){ if(e.persisted){ location.reload(); } });`.
-- São as únicas duas alterações desse arquivo no anexo x_5. Identidade byte a byte com produção [nao verificado].
-- `app/templates/ponto/bater_ponto_v2.html:147` apaga `window.batidaEmCurso = () => _enviando;`.
-- Na linha 370 apaga integralmente `function recarregarComRede(){if(_enviando)return; if(navigator.onLine)location.reload(); else window.addEventListener('online',recarregarComRede,{once:true});}`.
-- Na linha 371 restaura `window.addEventListener('pageshow',function(e){if(e.persisted)location.reload();});`.
-- Na linha 373 restaura `if(document.visibilityState==='visible'){if(Date.now()-_vistoEm>300000)location.reload();}`.
-
-**4. Corte literal dos testes** — `app/ponto/tests/test_camera_alternativa_previa.py`
-
-- DIRETA: apagar `function volta(){...}` (171–174), `volta(); await new Promise(function (r) { setTimeout(r, 150); });` (187) e o adiantamento de relógio (182).
-- Trocar `R.em_curso = [hero.disabled, window.batidaEmCurso()]; soltar();` por `R.em_curso = hero.disabled; soltar();` (188).
-- Trocar `R.avisos = avisos; R.livre = [hero.disabled, window.batidaEmCurso()]; guarda(); volta();` por `R.avisos = avisos; R.livre = hero.disabled; fim();` (193).
-- Retirar `sessionStorage`, `cargas`, `guarda()` e a condição de segunda carga. Iniciar `R = {envios:[]}` e esperar `'em_curso': True, 'livre': False`, conservando os dois POSTs e avisos (151–152,168,180,293–294).
-- VOLTA: apagar a sequência de desconexão/reconexão das linhas 226–227 e concluir com `fim();`. Retirar `sessionStorage`, `cargas`, `guarda()`, `sem_rede` e `so_pwa`. Conservar os dois POSTs com a selfie e o relógio adiantado para vencer o GPS (204–224,296–303).
-- Renomear o segundo teste para `test_o_toque_leva_a_selfie_escolhida_e_descarta_o_gps_vencido`. Retirar `FALSO` e usar `renderiza(html, ...)` nos dois testes (233,290,302). O renderizador já desativa o SW real. `app/core/tests/test_smoke_chromium.py:62,128–129`.
-- Retirar as menções à recarga das docstrings e os mutantes exclusivos dessa parte, B3–B6 e B14–B15 conforme os laudos. Âncoras individuais dos mutantes [nao verificado].
-
-**5. Independência e L-111**
-
-- **(1) Sem selfie:** o POST segue com foto opcional, a API marca `foto_ausente` e encaminha à disputa de supervisão. `app/templates/ponto/bater_ponto_v2.html:384–393`, `app/api/views.py:462–478,768–779`, `app/chamados/services/disputa_emissao.py:622–647`.
-- **(2) Câmera e GPS:** permanecem os limites de 3 s, 1,5 s, 10 s e 12 s. A selfie escolhida conserva prioridade pelo encerramento do vídeo e pelo retorno de `_fotoBlob`. A posição vencida é limpa quando a renovação falha. `app/templates/ponto/bater_ponto_v2.html:267,299–344`.
-- **(3) Botão:** permanece a guarda interna `_enviando`, com liberação no `finally` e reabilitação nos erros concluídos. Promessas que nunca resolvem continuam no saldo. `app/templates/ponto/bater_ponto_v2.html:378–427`.
-- Botão e foto independem de `window.batidaEmCurso`. Retirados seus consumidores e `recarregarComRede`, nenhum auxiliar de produção desse corte fica órfão. Retirar também o dispensável `return true;` de `garantirRequisitos` (345). `app/docs/LEIS.md:139`.
-- Os dois bloqueios perdem seu caminho introduzido pela peça reduzida. Prova do recorte, suíte integral, leitura final e igualdade com o ar [nao verificado]. `CLAUDE.md:175–177`. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_8744 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8746 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
