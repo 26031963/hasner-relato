@@ -20098,6 +20098,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 10:25:59 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:582ec301bb (1048 car., na trilha privada)
+
 **30/12 09:44:51 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7ae86cf095 (345 car., na trilha privada)
 
 **30/12 09:37:02 disjuntor (NEGOU LAUDO)** -- agente adfef3f4b9a6582bc -- Write -- alvo sha1:97fd70225a (51 car., na trilha privada)
@@ -30211,3 +30213,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:15 DESPACHO MONTAGEM-DE-COMBOIO-3012-1014: conferência elo a elo do c56u -> sessão, em shell; vale para todo comboio seguinte antes da suíte
 - 10:15 O recibo das leituras antigas não batia no pouso novo: o git abrevia os códigos em 10 letras hoje e em 9 ontem; a conferência passou a aceitar qualquer abreviação do mesmo diff
 - 10:15 A prova do dinheiro (toda2) cede a máquina à bateria no fim da primeira metade; a segunda metade roda depois do pouso, em toda2b
+- 10:25 Leitura final do trem de oito (10:19): o elo 4 (F5) aprovado, o elo 2 (botões da Resolver) REPROVADO por 1 ponto: nos segundos entre o merge e a recarga, um processo que ainda não leu fio.py ou acoes_disputa.py pega o arquivo novo e pede um nome que a memória velha não tem; na batida com anomalia, a batida grava, mas a resposta dá erro e a pergunta não nasce. Nada no ar
+- 10:25 Medida da classe nos oito elos: só os elos 1 e 2 têm nome novo pedido a módulo velho; no elo 1 só um cron que leia as rotas naquele segundo. Cura: os nomes novos num arquivo novo, que vem sempre do disco
+- 10:25 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: decide_janela, o desenho da cura -> Codex leitura; troca por script -> sessão; prova das três memórias -> sessão, em contêiner sem rede; leitura final nova -> opus verificador
+- 10:25 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_lida1/r.rc (10:19 rc=0): 31 e 21, com a coluna; commit em refs/rescaldo/central-lida1; prova com oito defeitos em r_lida1 -> pista
+- 10:25 PUXADA CENTRAL-DE-ACAO-LISTA-F5 -> vaga 1

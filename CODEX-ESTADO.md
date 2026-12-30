@@ -1,7 +1,57 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 10:19** · publicado em **30/12/2026 10:22** (UTC-3)
+> Ultima resposta processada: **30/12/2026 10:29** · publicado em **30/12/2026 10:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 10:29 · sessao 40ea49509271 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir RED-CERTO, mutantes e suíte | onde: app/chamados/tests/test_resolver_gaveta.py:68
+
+Construção entregue na cópia, sem commit. Os itens (3), (4), (5)a e (6) couberam integralmente no teto. [nao verificado]
+
+- Quadro de batidas com julgamento pelo posto atual e frase individual do alerta. `app/chamados/services/resolver_caso.py:191`
+- Seleção da batida, atualização do mapa e do formulário Recusar. `app/templates/chamados/partials/_js_resolver.html:848`
+- Exibição dos dois postos quando os nomes divergem. `app/templates/chamados/partials/_resolver_pessoa.html:85`
+- Correção dos dois textos. `app/templates/chamados/painel_gestao.html:3`, `app/templates/chamados/resolver.html:74`
+
+### Numstat
+
+```text
+36  11  app/chamados/services/resolver_caso.py
+24   1  app/chamados/tests/test_resolver_gaveta.py
+24   8  app/core/tests/test_smoke_resolver_portas.py
+ 5   3  app/static/js/geo-colab-map.js
+ 1   2  app/templates/chamados/painel_gestao.html
+13   0  app/templates/chamados/partials/_js_resolver.html
+12   8  app/templates/chamados/partials/_resolver_pessoa.html
+ 1   0  app/templates/chamados/resolver.html
+```
+
+**Produto 68/68. Testes 48/48.** [nao verificado]
+
+### Defeitos plantados para RED-CERTO
+
+| Decisão | Arquivo e mutação literal | Teste que deve cair | [nao verificado]
+|---|---|---|
+| V-1 | `resolver_caso.py:199` — `reverse=True` → `reverse=False` | R1, ordem das 33 batidas |
+| V-2 | `resolver_caso.py:208` — `== 'dentro'` → `== 'fora'` | R1, 24 marcas de dentro |
+| V-3 | `_resolver_pessoa.html:94,96` — `{% if l.batida.retratada_em %}` → `{% if False %}` | R1, retirada vira botão |
+| V-4 | `geo-colab-map.js:147` — `!carregou && elemento._desenhoGps === desenho` → `!carregou` | R3, relógio anterior esconde mapa novo |
+| V-5 | `_js_resolver.html:856` — `linhaGps.dataset.gpsLinha` → `recusa.elements.batida_id.defaultValue` | R3, formulário conserva o primeiro ID |
+| V-6 | `_resolver_pessoa.html:93` — `max-height:25rem` → `max-height:none` | R3, quadro perde rolagem |
+| V-7 | `_resolver_pessoa.html:85` — `nascimento != colab.posto.nome` → `nascimento == colab.posto.nome` | R2, divergência dos postos |
+| V-8 | `resolver.html:74` — remover a frase `Os números dos botões contam casos; a lista conta pessoas.` | R4, texto ausente |
+
+Mutante adicional de V-8 em `painel_gestao.html:3` — restaurar o include dentro do bloco `title`. R4 exige o título exato.
+
+**Endereços dos REDs**
+
+- R1, R2 e R4 — `app/chamados/tests/test_resolver_gaveta.py:68`.
+- R3 — smoke existente adaptado para recusar a vigésima, em 1366 e 375 pixels. `app/core/tests/test_smoke_resolver_portas.py:312`
+
+**Validação:** `ast.parse` dos três arquivos Python e `git diff --check` concluídos. Sintaxe dos templates, navegador, resultados dos REDs, mutantes e suíte [nao verificado]. [nao verificado]
+
+**Perguntas de lei:** 0.
 
 ## 30/12 10:19 · sessao 82259075811d · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -1267,65 +1317,4 @@ if (!await hxConfirmar('O DP já conferiu e acertou a batida das ' + hora + ' ('
 
 Produção e execução independente das provas [nao verificado].
 
-## 30/12 09:16 · sessao 39eefe372d0e · CRON-NAO-CABE-SOMBRA-155-MIN · verificador · origem=Code
-
-RESUMO: B1 e B3 antigos na origem, B2 novo | continuar | segura 2 | proximo: trocas de linha | onde: bin/sombra.sh:478-480,555,589
-
-**1. Mesma classe? Sim.** A primeira leitura encontrou um carimbo que bloqueia pouso indevidamente (x_2_leitura_um.md:13-18). A segunda encontrou outro caso de bloqueio indevido por ausência de base (x_3_leitura_dois.md:29-31). [nao verificado]
-
-**2. Origem e julgamento pelo princípio**
-
-- **B1 — Antigo na origem.** Os dois comandos já pertencem ao bloco e os retornos 0 e 2 já são aceitos. Sua leitura procede. Contudo, E-4 exige expressamente que erro técnico conserve a pendência. A quitação introduzida nesta obra descumpre essa entrega obrigatória. **Segura.** (app/config/crons.py:608,1959,2075-2120; x_5_sombra_no_ar.sh:510-518; x_4_decisoes.md:6; x_7_principio.md:8-10).
-- **B2 — Novo.** O primeiro `--completa` pode terminar sem base, e o incremental seguinte rearma a pendência, bloqueando inclusive pousos inertes. **Segura.** (bin/sombra.sh:215,476-481,648-650).
-- **B3 — Antigo.** O incremental anterior já preservava o OK quando falhava antes do carimbo final. O portão anterior já aceitava esse OK. Regressão efetiva ou ocorrência em produção [nao verificado]. **Fila ESMERIL — SOMBRA-INCREMENTAL-FALHA-CONSERVA-OK.** (x_5_sombra_no_ar.sh:196-217,545-568; x_7_principio.md:11-15).
-
-**3. Trocas literais**
-
-B1 — Inserir após `bin/sombra.sh:555` conforme a segunda leitura.
-
-```sh
-case "$cmd:$rc" in
-  selo_leitores_no_mesmo_numero:0)
-    grep -q "^SELO VERDE:" "$log" || rc=1 ;; [nao verificado]
-  selo_leitores_no_mesmo_numero:2)
-    { grep -q "^SELO VERMELHO: [0-9][0-9]* divergencia(s)" "$log" &&
-      ! grep -q "sem medicao valida" "$log"; } || rc=1 ;;
-  auditar_invariantes_chamados:0|auditar_invariantes_chamados:2)
-    grep -q "^ERR " "$log" && rc=1 ;;
-esac
-```
-
-Prova por troca em `bin/tests/test_sombra_pendentes.sh`:
-
-- L45 → `selo_leitores_no_mesmo_numero) touch "$FIXTURE/logs/relavrou"; [ "${FALHA_SELO:-0}" = 0 ] || { echo 'SELO VERMELHO: 1 empresa sem medicao valida'; exit 2; }; echo 'SELO VERDE:';;`
-- L49 → `auditar_invariantes_chamados) [ "${FALHA_AUDITORIA:-0}" = 0 ] || echo 'ERR I1';; fim) exit "${RC_FIM:-0}";;`
-- L109 → `for falha in lista erro falta carimbo selo auditoria; do`
-- L111 → conservar os casos existentes e acrescentar `selo) FALHA_SELO=1 recusa --completa;; auditoria) FALHA_AUDITORIA=1 recusa --completa;;`
-- L113 → conservar a condição e acrescentar `\|selo_leitores_no_mesmo_numero\|auditar_invariantes_chamados` ao padrão do `grep`.
-
-B2 — Confirmo a troca proposta.
-
-- Retirar L478-480 de `bin/sombra.sh`.
-- Após L481, inserir:
-
-```bash
-  local base
-  base="$(git rev-parse HEAD)" || falhou "commit da arvore ensaiada" [nao verificado]
-```
-
-- L589 → `"SOMBRA_BASE_COMMIT=$base" "SOMBRA_PENDENTES=\"$pendentes_final\"" "SOMBRA_STATUS=$status"; then`
-
-Prova por troca em `bin/tests/test_sombra_pendentes.sh`:
-
-- L115 → `cp logs/reduzido .sombra_stamp; cp logs/noite "$tsv"; sed -i '/^SOMBRA_BASE_COMMIT=/d' .sombra_stamp; sombra --completa; grep -qx "SOMBRA_BASE_COMMIT=$ar" .sombra_stamp`
-- L116 → `sombra --refazer --incremental; grep -qxF "$pend" .sombra_stamp; recusa --conferir --inteiro; sombra --conferir --sobe "$inert"`
-
-**4. Sentido da base**
-
-Após a quitação, a base deve representar a árvore em que os **dois comandos pendentes rodaram**. O prefixo do bloco conserva seu resultado anterior. A correspondência exata entre HEAD e a árvore viva ensaiada é [nao verificado]. (bin/sombra.sh:203,510-518,648-656).
-
-Uma completa fracassada pode gravar base nova com pendência aberta e `STATUS=FALHOU`. Isso não libera pouso, pois a conferência exige OK antes de examinar qualquer diff. (bin/sombra.sh:578-589,628,639,709-712).
-
-**5. Decisão — continuar.** As trocas propostas acrescentam 11 linhas de instrumento, retiram duas e preservam a quantidade de linhas de teste. Execução dos testes e contagem final [nao verificado]. Nenhum arquivo alterado. [nao verificado]
-
-_8766 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8767 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
