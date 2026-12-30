@@ -30614,3 +30614,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 17:37 superado VINCULAR-UI construtor_p1/r.rc (17:35 rc=2) -- esperava o c59 no ar; relança depois
 - 17:37 HAIKU-OPERADOR-FAZ: leitura final da ausência pelo chat APROVADA, segura 0; o c59 e o c60 passam a ser um comboio só
 - 17:37 colhido CENTRAL-DE-ACAO-LISTA-F5 c60/mont_a/r.rc (17:35 rc=0) -- montagem dos três elos: 18 de 18 conferências verdes; refaz quando o conserto da cena entrar embaixo
+- 17:39 colhido AUSENCIA-UMA-VIGENTE construtor_par2/r.rc (17:37 rc=0) -- atraso e saída antecipada fora do dia de falta, 45 de 45 e 125 de 125; prova r_par2 na pista com 12 defeitos
