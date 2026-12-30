@@ -1,7 +1,289 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 06:48** · publicado em **30/12/2026 06:48** (UTC-3)
+> Ultima resposta processada: **30/12/2026 07:05** · publicado em **30/12/2026 07:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 07:05 · sessao 123b57b1249b · - · - · origem=Ronald (tmux)
+
+RESUMO: achado | bloqueia 6 | lista 9 | proximo: reduzir a entrega ou encerrar a obra | onde: app/ponto/registro_batida.py:207
+
+## 1. E-1 a E-8
+
+| Decisão | Veredito | Caminho conferido |
+|---|---|---|
+| E-1 — Marca do toque | **DIFERE** | A marca chega à escrita, mas não identifica de maneira durável todos os desfechos nem impede gravações concorrentes. `app/ponto/registro_batida.py:203-246` |
+| E-2 — Hora depois da pergunta | **CURADO** | `app/templates/ponto/bater_ponto_v2.html:381-383` |
+| E-3 — Autoria | **CURADO** | Igualdade da identidade local e conferência antes do Sim. `app/static/pwa.js:122,253` |
+| E-4 — Pergunta na tela | **CURADO** | Elementos presentes nas duas telas, sem duplicação nas bases. `app/templates/ponto/bater_ponto_v2.html:131-132`, `app/templates/ponto/triagem/apto.html:3-4` |
+| E-5 — Toque nunca preso | **DIFERE** | Tratamento das exceções restaurado. Nasceu uma espera sem prazo antes do POST. `app/templates/ponto/bater_ponto_v2.html:383,413-414` |
+| E-6 — Colaborador staff | **CURADO** | Identidade pelo vínculo, independente do perfil. `app/core/context_processors.py:48`, `app/templates/base.html:17`, `app/templates/base_app.html:17`, `app/static/pwa.js:6` |
+| E-7 — Casca desligada | **CURADO** | `app/config/settings/base.py:168` |
+| E-8 — Órfão | **CURADO** | Escrita removida e sondas lendo `ntp_gap`. `app/static/pwa.js:108`, `app/core/tests/navegador_sem_rede.py:61`, `app/core/tests/test_batida_sem_rede.py:28` |
+
+### Os oito bloqueios anteriores
+
+| Bloqueio de x_3 | Veredito |
+|---|---|
+| B4 — Autoria | **CURADO** no caminho de logout e confirmação descrito em x_3. `app/static/pwa.js:122,253` |
+| B5 — Repetição | **DIFERE**. A marca resolve o reenvio sequencial de uma gravação existente, com limites examinados abaixo. `app/ponto/registro_batida.py:203-208` |
+| B6 — Toque preso | **DIFERE**. Novo ponto de espera sem prazo. `app/templates/ponto/bater_ponto_v2.html:383` |
+| B9 — Subida | **DIFERE**. A publicação precisa dos dois elos estipulados. Execução e ensaio [nao verificado]. `bin/deploy.sh:252-255,338-351` |
+| B10 — Staff | **CURADO**. `app/core/context_processors.py:48` |
+| B11 — Órfão | **CURADO**. `app/static/pwa.js:108` |
+| B12 — Prova | **FALTA** comprovação integral no material recebido. O anexo x_8 não chegou no texto fornecido [nao verificado]. |
+| B13 — Teto | **CURADO**. Contagem pelo x_6, detalhada na seção 9 [nao verificado quanto ao Git]. |
+
+## 2. A marca do toque
+
+O caminho completo pela API core é:
+
+`bater_ponto_v2.html:382-409` → `app/static/pwa.js:115-129,205-206` → `app/api/views_core.py:517-519,668-681` → `app/ponto/registro_batida.py:203-208,237-239`.
+
+A outra porta repete a mesma regra em `app/api/views.py:538-540,684-697`.
+
+### Resposta perdida depois da escrita
+
+Considerando o caso de origem, Entrada gravada às 11h30, marca de 11h40 e nenhuma outra batida interferindo nas consultas anteriores:
+
+| Retorno da fila | Resultado |
+|---|---|
+| 1 minuto | A janela de cinco minutos encontra a Entrada das 11h30. `app/api/views_core.py:539-546` |
+| 6 minutos | A hora efetiva passa a 11h36, mas a consulta pela marca encontra a Entrada das 11h30. `app/api/hora_do_aparelho.py:147-153`, `app/ponto/registro_batida.py:203-208` |
+| 40 minutos | A hora efetiva seria 11h40. A mesma marca encontra a Entrada original. `app/api/hora_do_aparelho.py:141-145`, `app/ponto/registro_batida.py:203-208` |
+
+Nos três casos, o caminho sequencial termina com uma batida às 11h30 e a fila é esvaziada mediante `ja_registrada`. `app/ponto/services/resposta_batida.py:7-25`, `app/static/pwa.js:218-222`.
+
+### Demais casos
+
+| Caso | Resultado |
+|---|---|
+| Muda Entrada para Saída e toca novamente | Calcula outra marca. A regra anterior de colisão pode recusar a Saída. `app/templates/ponto/bater_ponto_v2.html:379-393`, `app/ponto/registro_batida.py:222-233` |
+| Dois toques reais no mesmo minuto | A marca contém milissegundos. Ainda existe deduplicação por tipo e colisão de tipos opostos, anteriores à obra. Uma segunda batida verdadeira pode ser descartada. **Lista 1.** `app/api/views_core.py:539-546`, `app/ponto/registro_batida.py:188-197,222-233` |
+| Duas pessoas no mesmo aparelho | As consultas da marca são separadas pelo colaborador e a API confere a autoria. `app/api/views_core.py:398-402`, `app/ponto/registro_batida.py:202-206` |
+| Relógio errado, envio direto | A hora efetiva continua sendo a do servidor. `app/api/hora_do_aparelho.py:135-139` |
+| Relógio errado, primeiro envio sem gravação | Pode gravar hora incorreta quando a marca entra na janela de 48 horas. **Bloqueio 3.** `app/api/hora_do_aparelho.py:141-145` |
+| Marca de batida retratada pelo DP | A busca pela marca inclui a retratada. Pode devolver seu ID, reconhecer o toque histórico e esvaziar a fila sem ressuscitá-la. `app/ponto/registro_batida.py:202-208`, `app/static/pwa.js:218-222` |
+
+Coincidência exata de marcas entre dois toques distintos da mesma pessoa, após acerto do relógio ou em dois aparelhos, permanece possível pelo desenho da chave. Frequência real [nao verificado]. `app/templates/ponto/bater_ponto_v2.html:393`, `app/ponto/registro_batida.py:206`.
+
+## 3. Quem lê `timestamp_dispositivo`
+
+| Leitor | Efeito da volta |
+|---|---|
+| Tela de revisão offline | Exibe o campo quando preenchido, mas seleciona a fila por `origem='offline_pendente'` e `aprovada=False`. `app/templates/ponto/batidas_offline_pendentes.html:71-72`, `app/ponto/views.py:453-456` |
+| Contador `descartadas()` | **Muda de resposta.** Uma batida online com marca dez minutos adiantada entra no contador de divergências. `app/api/hora_do_aparelho.py:156-187` |
+| Relatório | Usa as batidas apuráveis e sua hora efetiva. `app/relatorios/views.py:568`, `app/ponto/turnos.py:2997-3030` |
+| Disputa | Localiza a batida pela hora efetiva. `app/chamados/detector_anomalias.py:141` |
+| Exportação | Usa `timestamp` das batidas apuráveis. `app/folha/export.py:571-573` |
+| Motor | Consome `timestamp`. `app/ponto/motor_calculo_v2.py:639-670` |
+
+O contador `descartadas()` já estava catalogado como sem leitor de produção. O efeito hoje é **Lista 2**, incluindo a divergência entre o contador e a trilha, pois o envio online sem `timestamp_dispositivo` não emite essa trilha. `bin/esmeril_batida_censo_de_hoje.txt:15`, `app/api/hora_do_aparelho.py:135-139`.
+
+## 4. A escrita
+
+Fora das duas APIs, há uma terceira porta PWA, a triagem. Ela chama `registrar_batida` sem `marca_toque`, portanto conserva a busca anterior. `app/ponto/services/triagem_batida.py:719-737`.
+
+Os chamadores administrativos e materializadores também não fornecem `marca_toque`. A consulta nova é condicionada ao argumento e ao canal PWA. `app/chamados/services/regularizacao_ext.py:67`, `app/chamados/services/materializacao.py:1753,1880`, `app/ponto/services/veredito_celula.py:618`, `app/ponto/registro_batida.py:203-206`.
+
+**Custo por batida:** nenhuma consulta adicional de chave, porém a consulta existente passa a conter um OR. Há unicidade em `(colaborador, timestamp)` e índice de `timestamp`. Não há índice da marca. O banco pode precisar percorrer o histórico daquele colaborador até localizar a marca. Plano efetivo e custo em milissegundos [nao verificado]. `app/ponto/models.py:80,111-114`, `app/ponto/registro_batida.py:202-207`.
+
+Um `retratada_em` preenchido exclui a batida da primeira procura temporal, mas não da busca pela chave. `app/ponto/registro_batida.py:188-208`.
+
+## 5. Os dois limites conhecidos
+
+### Bloqueio 1 — Dois envios concorrentes fabricam batida
+
+Há produtor no navegador real:
+
+1. Duas abas leem a mesma pendência. Cada aba possui seu próprio `syncEmCurso`.
+2. A marca está no futuro por erro do relógio.
+3. Cada pedido recebe um `agora` diferente.
+4. As duas consultas podem terminar antes da primeira inserção.
+5. A unicidade existente protege horas iguais, enquanto ambas as horas efetivas são diferentes.
+
+`app/static/pwa.js:176-206`, `app/api/hora_do_aparelho.py:147-153`, `app/ponto/registro_batida.py:207-246`, `app/ponto/models.py:111`.
+
+O teste concorrente existente provoca a passagem das duas requisições pela consulta anterior à escrita. Ele não demonstra a proteção de horas efetivas diferentes. `app/core/tests/test_batida_sem_rede.py:119-123`.
+
+**Segura.** A frequência em produção é [nao verificado]. Existe, contudo, caminho pelas portas de produção, como exige `CLAUDE.md:167-171`.
+
+### Bloqueio 2 — Primeiro desfecho sem gravação da marca
+
+Exemplo pela porta real:
+
+- Às 11h30 existe uma Entrada.
+- Às 11h31 ocorre outro toque de Entrada, com relógio dez minutos adiantado.
+- A API responde `ja_registrada` pela janela temporal, sem gravar a marca das 11h41.
+- A resposta se perde. Depois das 11h41, a fila retorna.
+- A janela original deixou de encontrar a Entrada das 11h30. A busca pela marca também não encontra registro. Pode nascer outra batida.
+
+`app/api/views_core.py:539-546`, `app/templates/ponto/bater_ponto_v2.html:397-409`, `app/static/pwa.js:205-206`, `app/ponto/registro_batida.py:203-239`.
+
+O mesmo problema existe quando o primeiro desfecho é `ignorada_intervalo`. A porta retorna sem criar uma linha associada à nova marca. `app/ponto/registro_batida.py:226-233`, `app/api/views_core.py:684-697`.
+
+**Segura.** Repetição de toque e resposta inconclusiva têm caminhos normais na tela. Ocorrência efetiva no dado de produção [nao verificado].
+
+### Bloqueio 3 — Hora incorreta após falha anterior à escrita
+
+A própria expectativa do teste de origem registra a diferença. Para A, cujo primeiro pedido falhou antes da escrita, o teste espera `HORA.replace(minute=40)`. Para B, cuja escrita precedeu o 500, espera `HORA`. `app/core/tests/test_batida_sem_rede_desfecho.py:101-115`.
+
+O toque ocorreu às 11h30 e, no primeiro caso, a batida nasce às 11h40. A fila transforma a marca errada em hora efetiva. `app/static/pwa.js:121,205`, `app/api/hora_do_aparelho.py:141-145`.
+
+O problema do relógio antecede a volta. O novo reenvio automático de 500 antes da escrita acrescenta esse caminho à v2. `app/templates/ponto/bater_ponto_v2.html:401-409`.
+
+### Redução literal dos bloqueios 1, 2 e 3
+
+Sai da entrega o reenvio automático. A guarda local e a identificação podem permanecer para conferência humana. É a redução anteriormente discutida em x_4 e altera o contrato de E-1 [nao verificado quanto ao aval dessa redução].
+
+Para isso, saem os disparos:
+
+```javascript
+if (navigator.onLine) Promise.resolve(syncEmCurso).then(sincronizarBatidas);
+if (paginaColaborador) setInterval(sincronizarBatidas, 60000);
+if (navigator.onLine) sincronizarBatidas();
+```
+
+Também saem os disparos de sincronização por mensagem, reconexão e Sim, e o corpo de envio automático. `app/static/pwa.js:20,142,176-228,255,404-417`.
+
+O aviso correspondente passa a informar:
+
+```javascript
+const motivo = 'Batida guardada. Confira o espelho e procure o DP.';
+```
+
+`app/static/pwa.js:269`. A retirada deve alcançar os símbolos que ficarem sem chamador, conforme `CLAUDE.md:172`.
+
+## 6. O toque nunca prende
+
+| Condição | Resultado |
+|---|---|
+| Câmera negada ou pendente | Segue sem foto, com prazo de espera. `app/templates/ponto/bater_ponto_v2.html:334-338` |
+| GPS mudo | Duas esperas limitadas, de 10 e 12 segundos. `app/templates/ponto/bater_ponto_v2.html:323-342` |
+| GPS rejeita a promessa | A exceção é tratada e o envio prossegue sem requisitos. `app/templates/ponto/bater_ponto_v2.html:384` |
+| IndexedDB recusa abertura | A abertura possui prazo de cinco segundos. Com rede, a rejeição do gap permite prosseguir. Sem rede, pode falhar a guarda, com aviso e liberação do botão. `app/static/pwa.js:52-70`, `app/templates/ponto/bater_ponto_v2.html:383,413-414` |
+| `lerConfig` fica pendente | **Bloqueio 4.** Não há prazo para a leitura após a abertura do banco. |
+| iPhone congela a página | As quatro guardas evitam recargas enquanto o toque está em curso. Retomada física das promessas [nao verificado]. `app/static/pwa.js:46,519`, `app/templates/ponto/bater_ponto_v2.html:369-372` |
+
+### Bloqueio 4 — IndexedDB entrou no caminho da batida online
+
+O botão é desabilitado e depois espera `lerConfig('ntp_gap')` antes de qualquer POST. Essa promessa responde apenas por `onsuccess` ou `onerror`, sem prazo próprio. Enquanto ela estiver pendente, o `finally` permanece inalcançável. `app/templates/ponto/bater_ponto_v2.html:377-383,414`, `app/static/pwa.js:83-90`.
+
+Ocorrência física no iPhone [nao verificado]. A dúvida segura pelo `CLAUDE.md:171`.
+
+**Redução literal:** sai da entrega a leitura obrigatória do gap antes do POST, removendo:
+
+```javascript
+var gap=typeof identidadeDaPagina!=='undefined' && identidadeDaPagina ? (await lerConfig('ntp_gap').catch(()=>0) || 0) : 0;
+fd.set('marca_toque', new Date(instante+gap).toISOString());
+```
+
+A chamada de guarda volta à assinatura sem `gap` antecipado. `app/templates/ponto/bater_ponto_v2.html:383,393,409`. Essa redução acompanha a retirada de E-1 e do reenvio automático descrita acima.
+
+## 7. A subida
+
+| Combinação | Resultado |
+|---|---|
+| Página antiga, servidor novo | Pedidos sem identidade e sem `da_fila` continuam aceitos. A proteção de autoria depende do protocolo novo. `app/api/identidade_da_batida.py:8-14` |
+| Página nova, servidor antigo | Pode ignorar a marca e a identidade, permitindo repetição ou mistura de autoria. Caminho histórico descrito em x_3, B9 [nao verificado na versão anterior executável]. |
+| SW novo, página antiga | O SW não intercepta POST. A casca fica desligada pelo padrão novo. `app/static/sw.js:2,38,50-53`, `app/config/settings/base.py:168` |
+
+### Bloqueio 5 — Ordem de publicação
+
+O deploy existente coleta os estáticos antes de recarregar os processos, e o Caddy encaminha a API para o core e as páginas para a UI. `bin/deploy.sh:252-255,338-351`, `Caddyfile:8-10`.
+
+A retirada desse bloqueio exige excluir a publicação conjunta e cumprir literalmente:
+
+1. Publicar as duas portas da API e aguardar a saída dos workers anteriores.
+2. Publicar as telas e o JS.
+
+Ensaio dessa passagem [nao verificado].
+
+Para desligar a casca, aplicar `PWA_TELA_SEM_REDE=False` ao ambiente dos processos. A alteração participa da versão do SW. A chave governa a casca, enquanto a fila continua ativa. `app/config/settings/base.py:168`, `app/core/views.py:564,576,592`, `app/static/sw.js:50-53`.
+
+Desligamento operacional ensaiado [nao verificado].
+
+## 8. Android e prova
+
+O código do Android não está demonstrado na cópia examinada [nao verificado]. O servidor documenta o envio de `device_id` pelo aplicativo e com isso determina o canal APK. `app/ponto/registro_batida.py:83-91`.
+
+As duas portas recebem `marca_toque`, mas a escrita descarta esse argumento quando o canal é diferente de PWA. `app/api/views.py:697`, `app/api/views_core.py:681`, `app/ponto/registro_batida.py:203`.
+
+O teste usa `device_id='android-teste'` sem enviar simultaneamente a marca. Portanto, não detectaria o mutante que elimina a restrição de canal. **Falta essa cobertura de isolamento**, Lista 3. A existência de um produtor Android que envie a marca permanece [nao verificado]. `app/core/tests/test_batida_sem_rede.py:152-158`.
+
+### Bloqueio 6 — Prova obrigatória
+
+Há código de teste para o caso de origem, autoria, staff, concorrência, confirmação e chave desligada. `app/core/tests/test_batida_sem_rede_desfecho.py:101-115`, `app/core/tests/test_batida_sem_rede.py:75-85,119-123`, `app/core/tests/test_batida_sem_rede_casca.py:38-55`, `app/core/tests/test_sw_offline_fallback.py:121-124`.
+
+O material recebido termina dentro do x_7. Resultados de RED, mutantes, suíte inteira, ensaio da subida e iPhone físico do x_8 permanecem [nao verificado]. [nao verificado]
+
+A dependência da folha está restaurada. `app/folha/tests/test_os6_botao_do_dia_c5.py:113`, `app/chamados/services/fio.py:662`.
+
+A suíte verde e a prova exigida pelo rito permanecem portões de pouso. A redução funcional diminui o que precisa ser provado. A prova da entrega restante continua obrigatória. `CLAUDE.md:175-177`. [nao verificado]
+
+## 9. L-111 e tetos
+
+### Linhas que entram na última volta
+
+Contagem manual das linhas acrescentadas no anexo x_6, incluindo substituições.
+
+| Produto | Entram |
+|---|---:|
+| Duas APIs | 4 |
+| Settings | 1 |
+| Context processor | 2 |
+| Registro da batida | 5 |
+| PWA JS | 6 |
+| Casca neutra | 1 |
+| Duas bases | 4 |
+| V2 | 36 |
+| Triagem | 2 |
+| **Total** | **61/80** |
+
+| Testes | Entram | [nao verificado]
+|---|---:|
+| `navegador_sem_rede.py` | 1 |
+| `test_batida_sem_rede.py` | 13 |
+| `test_batida_sem_rede_casca.py` | 5 |
+| `test_batida_sem_rede_desfecho.py` | 11 |
+| `test_sw_offline_fallback.py` | 5 |
+| `test_l030_forma_js.py` | 5 |
+| `test_pergunta_da_batida_repetida.py` | 5 |
+| **Total** | **45/45** |
+
+Fonte das contagens, anexo x_6. Correspondência com Git [nao verificado]. O teto agregado da peça não é recontável integralmente porque o x_7 fornecido está interrompido [nao verificado].
+
+A escrita órfã de `ntp_calculado_em` saiu. `app/static/pwa.js:108`, `app/core/tests/navegador_sem_rede.py:61`.
+
+### Lista consolidada — 9 achados
+
+1. Dois toques verdadeiros próximos podem ser absorvidos pelo dedup anterior. `app/api/views_core.py:541`, `app/ponto/registro_batida.py:231-233`.
+2. Contador de horas descartadas ganha divergências de batidas online. `app/api/hora_do_aparelho.py:156-187`.
+3. Falta teste específico de isolamento da marca no APK. `app/core/tests/test_batida_sem_rede.py:152-158`.
+4. Evento `sync-batidas` permanece sem produtor de registro encontrado. `app/static/sw.js:102-121`.
+5. Template antigo `bater_ponto.html` permanece sem renderizador encontrado. `app/ponto/views.py:248-256,377`.
+6. Triagem online mantém envio direto por formulário, sujeito à falha de rede durante o POST. `app/templates/ponto/triagem/apto.html:247`.
+7. Idade da pendência e hora mostrada podem divergir da hora corrigida enviada. `app/static/pwa.js:146,205,244`.
+8. Conta de gestão sem colaborador ainda pode abrir o banco de configuração para limpar a identidade. `app/static/pwa.js:93-97`.
+9. Recusas persistentes voltam a cada minuto. `app/static/pwa.js:192,218-227,406`.
+
+## 10. Mesma classe
+
+- **Bloqueios 1, 2 e 3 — mesma classe de B5.** A repetição pode fabricar batida e a hora de uma tentativa pode divergir da hora real. `app/api/hora_do_aparelho.py:141-153`, `app/ponto/registro_batida.py:203-246`.
+- **Bloqueio 4 — mesma classe de B6.** O toque pode ficar impedido de terminar. `app/templates/ponto/bater_ponto_v2.html:383`.
+- **Bloqueio 5 — mesma classe de B9.** Convivência de versões incompatíveis. `bin/deploy.sh:252-255,338-351`.
+- **Bloqueio 6 — mesma classe de B12.** Prova obrigatória integral [nao verificado].
+
+**Veredito:** a marca melhora o caso sequencial de resposta perdida após gravação. A promessa de que o mesmo toque nunca fabrica outra batida continua aberta nos bloqueios 1 e 2. A última volta terminou. Pela lei da casa, cabe ao Ronald decidir se aceita reduzir a entrega à guarda local com conferência humana ou encerrar a obra. `CLAUDE.md:124-125,167-179`.
+
+PERGUNTAS DE LEI: 1
+
+## 30/12 07:00 · sessao e546427eb7e3 · HAIKU-OPERADOR-FAZ · construtor · origem=Code
+
+RESUMO: achado | proximo: revisão e implementação das guardas | onde: app/core/intake_operador.py:198
+
+Nenhuma alteração realizada. Numstat, implementação e RED [nao verificado].
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 06:48 · sessao 5a3de6c35b13 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -2206,200 +2488,4 @@ A prova fornecida de x_6 registra testes verdes e defeitos plantados detectados.
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 05:54 · sessao 343ca65087af · GESTAO-DE-CAMPO-PAGINA-UNICA-F3 · verificador · origem=Code
-
-RESUMO: mesma classe sim | seguram 4 | entram 36 de produto e 34 de teste, cabem sim | proximo: reduzir a fatia | onde: app/templates/core/partials/_supervisores_script.html:387
-
-As quantidades propostas são orçamento da redução. A contagem integral final dos testes está [nao verificado]. [nao verificado]
-
-## 1. Mesma classe
-
-**Sim.** x_2, B2, diz «Clique recebido e descartado». x_4, C2, diz «Segundo toque oferecido fica perdido» e C3 identifica a perda do Desfazer. A causa comum é compartilhar controles e avisos entre atos concorrentes. `_supervisores_script.html:143-151`, `:333-409`.
-
-O impacto informado pelo aval é zero colaboradores e zero minutos de folha. Ocorrências efetivas desses defeitos em produção estão [nao verificado].
-
-## 2. C1 a C4
-
-| Achado | Caminho pela porta de produção | Origem | Decisão |
-|---|---|---|---|
-| C1 | Habilitar B → escolher A → gravar posto → releitura torna B elegível → resposta de Habilitar troca destinatário → outro + envia B enquanto A continua destacado. `_supervisores_script.html:377-405`, `:437-445` | Volta 1, que permitiu a concorrência | Segura por destinatário involuntário. `estrutura.py:308-319` |
-| C2 | Habilitar durante fila → segundo Habilitar retorna imediatamente. Outra possibilidade é Vincular 21 abrir confirmação enquanto o GET de Habilitar aguarda resposta. `_supervisores_script.html:339-342`, `:387-398` | Volta 1 manteve o defeito B2 sob outra forma | Segura por clique perdido. `_dialogo.html:187-194` |
-| C3 | Habilitar e + gravam → + publica aviso com Desfazer → Habilitar publica aviso com ato nulo. Ordem inversa também perde resultado. `_supervisores_script.html:149-151`, `:375`, `:403` | Volta 1 | Segura por perda do aviso ou Desfazer |
-| C4 | Arrasto começa → `dragover` e `drop` consultam `types.includes()` → representação incompatível interromperia ambos. `_supervisores_script.html:493`, `:513-525` | A chamada a `includes` nasceu na volta 1 | Segura a prova do arrasto real exigida pelo aval. Incompatibilidade efetiva no computador atual [nao verificado] |
-
-**Menores trocas locais, caso Habilitar permaneça:**
-
-- C1, trocar a linha 405 por `if (!feito.erro) await reler().catch(falha => dizer(feito.aviso + '\nA tela não atualizou: ' + causa(falha), null, true));` — entra 1, sai 1. `_supervisores_script.html:405`.
-- C2, aproveitar a trava existente com `gravando = raiz.inert = aviso.inert = true;` e, no `finally`, `gravando = raiz.inert = aviso.inert = false;`. Acrescentar apresentação visual da indisponibilidade e retirar `habilitando` do guard e da declaração. Entram 5, saem 4. `_supervisores_script.html:9`, `:388-409`, `_supervisores_quadros.html:12`.
-- C3, reunir o texto anterior ao resultado de Habilitar e conservar o `dataset.desfazer` enquanto válido. O núcleo literal é `dizer([aviso.querySelector('[data-texto]').textContent, texto].filter(Boolean).join('\n'), desfazer.hidden ? null : desfazer.dataset.desfazer, erro);`. Exige também conservar a indicação de recusa e adaptar os chamadores de Habilitar. Orçamento de 8 entradas e 6 saídas. `_supervisores_script.html:143-151`, `:396-408`.
-- C4, trocar `!transporte?.types.includes(arrastado.tipo)` por `!Array.from(transporte?.types || []).includes(arrastado.tipo)` — entra 1, sai 1. `_supervisores_script.html:493`.
-
-## 3. C4 — Arrasto
-
-| Navegador | Primeira versão com `types` como lista com `includes` |
-|---|---|
-| Chrome | [nao verificado] |
-| Edge | [nao verificado] |
-| Firefox | [nao verificado] |
-| Safari | [nao verificado] |
-
-A definição normativa atual também está [nao verificado]. O dado e a cópia fornecidos não trazem essas referências.
-
-A representação de `types` resolve-se com a troca de uma linha acima. A prova física durante o redesenho continua pendente, pois o teste usa eventos construídos pelo JavaScript. `_supervisores_script.html:493`, `test_smoke_supervisao_campo.py:161-166`. [nao verificado]
-
-## 4. A raiz de B2, C2 e C3
-
-| Saída | Entram / saem | Julgamento |
-|---|---|---|
-| A. Fila única | Reserva de 30 / 15 linhas, total exato [nao verificado] | Exige colocar também a consulta, confirmação e releitura de Habilitar sob a disciplina da fila. A espera atual pela própria fila teria de sair. `_supervisores_script.html:333-409` |
-| B. Indisponibilidade visível | Reserva de 16 / 12 linhas para Habilitar, C1–C4 e aviso | Aproveita `gravando`, `inert` e a confirmação existente. Elimina a concorrência entre Habilitar e atos de posto, preservando a fila ordinária. `_supervisores_script.html:164-166`, `:333-409` |
-| C. Remendos separados | Pelo menos 15 entradas propostas na seção 2. Total das saídas [nao verificado] | Conserva a necessidade de coordenar redesenhos, esperas, confirmações e avisos. `_supervisores_script.html:265-279`, `:387-409` |
-
-**B é o desenho menor para uma futura entrega de Habilitar.** A indisponibilidade precisa começar antes do primeiro `await` e terminar depois de publicar o resultado. A lei favorece a trava na origem e o aviso simples. `CLAUDE.md:179-184`.
-
-As outras concorrências descritas abaixo ainda consumiriam linhas dessa volta. O teto integral da entrega atual continua sem margem demonstrada. `CLAUDE.md:231-235`.
-
-## 5. O escolhido
-
-**Não deve trocar automaticamente quando outro supervisor foi escolhido.** O aval estabelece que clicar escolhe a pessoa. A habilitação altera a conta. A mudança automática da escolha está na linha 405, enquanto o desenho da escolha está nas linhas 34 e 49. `_supervisores_script.html:34-49`, `:405`.
-
-Retirar apenas a atribuição a `estado.destinatario` conserva a escolha atual. Se Dora estava escolhida, continua escolhida após habilitar. Se Ana foi escolhida, continua Ana. O teste atual exige a troca automática para Dora e precisa ser corrigido. `test_smoke_supervisao_campo.py:189-190`, `:694-695`. [nao verificado]
-
-## 6. Demais pares
-
-M representa + ou × individual, + ou × da praça, Vincular N e arrasto. Todos chegam à mesma função `mover`. `_supervisores_script.html:440-445`, `:499`.
-
-| Pares | Comportamento atual |
-|---|---|
-| M × M, quaisquer combinações | Pedidos distintos entram em ordem. Duplicatas são eliminadas. Dono vencido provoca recusa. `_supervisores_script.html:333-375`, `estrutura.py:316-317` |
-| M × M, ambos exigindo confirmação | As confirmações antecedem a fila. Uma segunda pode cancelar a primeira se alcançar o diálogo. Caminho por gesto físico simultâneo [nao verificado]. `_supervisores_script.html:339-340`, `_dialogo.html:187` |
-| M × Passar | Passar espera a fila. Se a gaveta mudar, cancela. `_supervisores_script.html:598-608` |
-| M × Desfazer da página | Desfazer fica escondido durante a fila. `_supervisores_script.html:150` |
-| M × Desfazer da gaveta | Espera a fila e depois lê o ato da gaveta. Disponibilidade simultânea real [nao verificado]. `_supervisores_script.html:601-605` |
-| Passar × Passar | Dois toques durante a fila esperam a mesma promessa e podem abrir duas confirmações concorrentes. **Mais um caminho de C2.** `_supervisores_script.html:420`, `:598-608` |
-| Passar × Desfazer | Ambos podem despertar com `fimFila`. `gravando` pode descartar um. Disponibilidade simultânea dos dois controles [nao verificado]. `_supervisores_script.html:601-608` |
-| Desfazer × Desfazer | O segundo retorna por `gravando`. O aviso da página fica fora da raiz inerte. Se a gaveta for fechada durante sua atualização, Desfazer pode estar visível antes da liberação. `_supervisores_script.html:165-166`, `:203-228`, `:455`, `painel_campo.html:11-15` |
-| Habilitar × Passar ou Desfazer | Trabalham com travas diferentes. Podem disputar aviso e confirmação. `_supervisores_script.html:164-173`, `:387-422` |
-| Habilitar × qualquer M | C1, C2 e C3. `_supervisores_script.html:333-409` |
-| + Supervisores × M, Passar, Desfazer ou Habilitar | Abrir busca não grava. Uma releitura pode destruir o campo e os achados. Uma resposta de erro da busca pode substituir o aviso de gravação. **Outro caminho de C3.** `_supervisores_script.html:271`, `:447-478` |
-| + Supervisores × + Supervisores | Alterna a abertura. Cada resultado escolhido chama Habilitar, sujeito a C2. `_supervisores_script.html:446-452`, `:474` |
-
-O escritor continua conferindo elegibilidade, dono visto e último ato de cada posto. `estrutura.py:289-339`. A porta protege a consistência do banco, mas aceita destinatário elegível diferente daquele apresentado em C1.
-
-## 7. Desenho menor para a última volta
-
-1. Retirar Habilitar e a busca de pessoas desta fatia. Preservar acesso por Contas e setores. `_supervisores_script.html:386-410`, `:446-478`.
-2. Retirar a rota e o escritor introduzidos exclusivamente para Habilitar. `urls.py:64`, `views_supervisao_campo.py:204-247`, `contas_setores.py:407-456`.
-3. Conservar o destinatário durante releituras ordinárias. `_supervisores_script.html:34-35`, `:265-279`.
-4. Usar a confirmação existente sob a mesma trava visual para Passar e lotes acima de 20. `_supervisores_script.html:339`, `:420`.
-5. Tornar o aviso inerte juntamente com a raiz durante `gravar`. `_supervisores_script.html:166`, `:228`.
-6. Tornar a gaveta inerte desde o primeiro toque em Passar ou Desfazer, liberando em `finally`. Aguardar efetivamente a operação e usar o ato clicado. `_supervisores_script.html:422`, `:598-609`.
-7. Aplicar a troca de uma linha de C4. `_supervisores_script.html:493`.
-8. **Produto:** orçamento de 23 linhas no script, 3 em `_supervisores_quadros.html`, 1 em `_supervisores_linha.html`, 3 em `views_supervisao_campo.py` e 6 em `contas_setores.py`, incluindo restaurações do código anterior.
-9. **Teste:** reservar 30 linhas em `test_smoke_supervisao_campo.py` e 4 em `test_supervisao_campo.py`. Retirar as provas exclusivas da funcionalidade adiada, incluindo `test_contas_setores_escritor.py:71-81`. [nao verificado]
-10. Só a retirada do endpoint novo libera aproximadamente 45 linhas de produto. A retirada de sua classe de testes e dos cenários exclusivos de Habilitar abre margem adicional. `views_supervisao_campo.py:204-247`, `test_supervisao_campo.py:685-824`. Contagem final [nao verificado]. [nao verificado]
-
-### RED no navegador
-
-| Cena | O que deve aparecer |
-|---|---|
-| Supervisor sem acesso | Motivo, + de postos apagado e acesso a Contas e setores. `_supervisores_linha.html:5-6` |
-| Três + consecutivos com segundo retido | Três gravações em ordem. Desfazer surge no final. `test_smoke_supervisao_campo.py:1451-1486` |
-| Dois toques em Passar durante a fila | Segundo controle visivelmente indisponível. Uma confirmação e um POST. `_supervisores_script.html:598-608` |
-| Fechar gaveta durante atualização de Passar | Desfazer indisponível enquanto ocupado e disponível ao concluir, se válido. `_supervisores_script.html:203-228` |
-| Arrasto físico de posto e praça | Destino iluminado, dono correto e números atualizados. Soltar conteúdo externo não grava. `_supervisores_script.html:491-527` |
-| Escolher A, depois B e vincular | Nome destacado, quadro do meio e destinatário do POST correspondem a B. `_supervisores_script.html:437-445` |
-
-Reaproveitar as duas cascas e as três larguras do caso de origem. `test_smoke_supervisao_campo.py:698`.
-
-## 8. O que sobe sozinho
-
-Os três quadros, escolha direta, +, ×, praça, Vincular N, arrasto, Passar, Desfazer, filtros e contadores já constituem uma entrega independente da criação de contas. `_supervisores_quadros.html:30-55`, `_supervisores_script.html:333-382`, `:412-422`.
-
-**O adiamento de Habilitar é permitido como redução de escopo pelo LAÇO.** O aval anterior já determina o acesso por Contas e setores. O item 8 do novo aval deve ficar registrado para uma subida seguinte, sem ser considerado entregue nesta. `CLAUDE.md:231-235`, `:277-281`, `app/docs/CORTES.md:3575`.
-
-## 9. Decisão
-
-**DECIDIDO PELA LEI DO PRINCÍPIO E DO APETITE — reduzir a fatia.** A entrega de três quadros resolve o caminho excessivo para dar e tirar postos. A criação de contas concentra as três falhas de concorrência identificadas na segunda leitura. `_supervisores_script.html:333-409`, `CLAUDE.md:162-184`, `:277-281`.
-
-Usar a última volta para fechar os atos de posto restantes e provar a redução pelo navegador. Pouso condicionado à leitura final e aos portões do aval, ainda [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 05:51 · sessao 26818d6c243e · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/colaboradores/mixins.py:368
-
-## Entrega
-
-Diff construído na cópia, sobre a base indicada.
-
-| Categoria | Linhas acrescentadas | Teto |
-|---|---:|---:|
-| Produto | 28 | 40 |
-| Testes | 148 | 150 | [nao verificado]
-
-Contagem obtida por `git diff --numstat ee5639f369640ef23f1931de8bfd9356b14dc2bc`. Produto em `app/colaboradores/mixins.py:368`, `app/colaboradores/views.py:2298`, `app/chamados/views_resolver.py:53` e `app/chamados/services/resolver_caso.py:218`.
-
-`git diff --check` passou. Suíte, RED, mutantes e navegador real [nao verificado]. [nao verificado]
-
-## Tabela x_2 — linhas alteradas
-
-| Linha | Ato | Regra após a cura | Onde |
-|---|---|---|---|
-| 1 | Abrir Resolver | `_is_gestor` | `app/colaboradores/mixins.py:368` |
-| 2 | Ligar | Telefone cadastrado, pela porta da Central | `app/chamados/views_resolver.py:578` |
-| 9 | Aprovar ausência | Ver e editar ausências, independentemente da área | `app/chamados/services/resolver_caso.py:218,428,470` |
-| 10 | Rejeitar ausência | Mesma guarda da aprovação | `app/chamados/services/resolver_caso.py:261,428,470` |
-| 35 | Aplicar proposta | Gate de `INTENCOES`, inclusive fora da área. Oculta aplicação de grade por dia | `app/chamados/services/resolver_caso.py:297`, `app/chamados/services/proposta_no_fio.py:136,142` |
-| 36 | Recusar proposta | Gate de `INTENCOES`, inclusive fora da área | `app/chamados/services/resolver_caso.py:301,455` |
-| 37–38 | Trocar e desfazer troca | Conserva o botão fora da área quando a conta satisfaz a porta própria da troca | `app/chamados/services/resolver_caso.py:303,470`, `app/ponto/views_troca_de_plantao.py:38,92,114` |
-| 56 | ADMIN | Porta da Central mais `ver_saude_sistema` | `app/colaboradores/mixins.py:374`, `app/colaboradores/views.py:2298`, `app/chamados/views_resolver.py:53,79,412,515` |
-
-A escolha para os endereços especiais do ADMIN sem a permissão foi devolver **404**, antes da leitura da escala, conforme `app/chamados/views_resolver.py:53`.
-
-### Conferências solicitadas
-
-- Atos 17, 20–23, 31 e 52 conservam as respectivas guardas de servidor. `app/chamados/services/resolver_caso.py:443,467,362`, `app/chamados/views_resolver.py:427,469,551`, `app/colaboradores/views.py:2307`.
-- Ato 24 compartilha `pode_reenviar_questionario`, que aceita `gerir_chamados` ou autorização da área. `app/chamados/views.py:65,1568`, `app/chamados/services/resolver_caso.py:326`.
-- Ato 25 exige `gerir_chamados`. `app/chamados/views.py:1462`, `app/chamados/services/resolver_caso.py:340`.
-
-## RED entregue
-
-| RED | Cobertura |
-|---|---|
-| R1 | DP, Supervisão e TI, com relógio em 29/12/2026, permissões diferentes, decisões e recusas de servidor. Conta sem Central nas portas próprias da Resolver. `app/chamados/tests/test_resolver_decide.py:1067`, `app/chamados/tests/test_resolver.py:157` |
-| R2 | Quatro entradas do ADMIN, acesso autorizado e recusado. `app/chamados/tests/test_escala_botao_admin.py:58,77` |
-| R3 | Ausência com edição sem leitura, leitura sem edição e ambas fora da área. `app/chamados/tests/test_resolver_decide.py:1028` |
-| R4 | Botão Resolver na Central. `app/chamados/tests/test_resolver.py:148` |
-| R5 | Atualização dos testes da porta geral, da HE e dos atos compartilhados. `app/chamados/tests/test_resolver.py:133`, `app/chamados/tests/test_resolver_decide.py:661,814`, `app/chamados/tests/test_resolver_mais_portas.py:353` |
-
-Foi necessário incluir `app/chamados/tests/test_resolver_conversa.py:100,166`, pois havia expectativas da porta antiga e da exigência de cadastro para o telefone.
-
-## 12 defeitos a plantar
-
-Candidatos para a sessão executar. A morte efetiva de cada mutante está [nao verificado].
-
-| Nº | Arquivo e linha | Trecho literal → substituição | Teste que deve derrubar | [nao verificado]
-|---|---|---|---|
-| 1 | `app/colaboradores/mixins.py:371` | `return _is_gestor(user)` → `return _is_gestor(user) and tem_acao(user, 'ver_saude_sistema')` | `test_resolver.py:133,148` |
-| 2 | `app/colaboradores/mixins.py:375` | `return pode_abrir_resolver(user) and tem_acao(user, 'ver_saude_sistema')` → `return pode_abrir_resolver(user)` | `test_escala_botao_admin.py:58` |
-| 3 | `app/chamados/views_resolver.py:54` | `if not pode_abrir_escala_admin(request.user):` → `if not pode_abrir_resolver(request.user):` | `test_escala_botao_admin.py:58` |
-| 4 | `app/colaboradores/views.py:2298` | `if not ctx['na_gaveta'] and pode_abrir_escala_admin(request.user):` → `if not ctx['na_gaveta']:` | `test_escala_botao_admin.py:58` |
-| 5 | `app/chamados/services/resolver_caso.py:218` | Apagar `pode_decidir = pode_decidir and tem_acao(usuario, 'ver_ausencias')` | `test_resolver_decide.py:1028` |
-| 6 | `app/chamados/services/resolver_caso.py:428` | `atos_sem_area = saida['atos'][:]` → `atos_sem_area = []` | `test_resolver_decide.py:1028` |
-| 7 | `app/chamados/services/resolver_caso.py:455` | Substituir a compreensão de `atos_sem_area` das propostas por `atos_sem_area = []` | `test_resolver_decide.py:1317` |
-| 8 | `app/chamados/services/resolver_caso.py:299` | `if proposta['tipo'] != 'grade_por_dia':` → `if proposta:` | `test_resolver_decide.py:1317` |
-| 9 | `app/chamados/views_resolver.py:578` | `'telefone': colab.telefone,` → `'telefone': colab.telefone if tem_acao(request.user, 'ver_cadastro') else '',` | `test_resolver_conversa.py:166` |
-| 10 | `app/chamados/views_resolver.py:643` | `_exige_acesso(request)` → `pass` | `test_resolver.py:157` |
-| 11 | `app/chamados/services/resolver_he.py:147` | `if not tem_acao(autor, 'autorizar_he'):` → `if False:` | `test_resolver_decide.py:1067` |
-| 12 | `app/chamados/services/resolver_caso.py:471` | `resolver_dia=False, espera_resposta=False)` → `troca=False, resolver_dia=False, espera_resposta=False)` | `test_resolver_decide.py:1365` |
-
-## AVISO AO RONALD
-
-- Encerrar e reabrir disputa continuam aceitando `is_staff` ou grupo `admin_ti`, conforme as portas atuais. Quantidade de contas nessa condição em produção [nao verificado]. `app/chamados/views_disputa_admin.py:36`, `app/chamados/services/acoes_disputa.py:272`.
-- Validar hora pelo fio exige autorização da área. Pelo calendário, exige `regularizar_batida`. A diferença permanece. `app/chamados/services/fio.py:1108`, `app/ponto/views.py:3604`.
-
-A construção aguarda a certificação do Code, o verificador e a palavra de Ronald para o pouso. [nao verificado] [nao verificado]
-
-_8695 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8697 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

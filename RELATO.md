@@ -29946,3 +29946,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:54 colhido HAIKU-OPERADOR-FAZ prova_100/d8/r.rc (06:53 rc=6): não mediu nada, o nome do arquivo da prova saiu vazio no meu comando; repetido como d8b
 - 06:59 colhido HAIKU-OPERADOR-FAZ prova_100/d8b/r.rc (06:59 rc=0): 97 de 100 certos e nenhum erro grave nos pedidos conhecidos; versão congelada e entregue ao construtor para a volta 2, a última
 - 06:59 colhido PWA-FILA-OFFLINE-400 r_v4b/r.rc (06:58 rc=0): o teste esperava pelo elemento errado; consertado, 11 de 11, e o defeito plantado de prender o toque cai; a volta 3 vai à quarta leitura do Codex
+- 07:00 superado PWA-FILA-OFFLINE-400 verif_v4/r.rc (07:00 rc=143): eu parei, o anexo com o produto inteiro saiu com a base errada; refeita em verif_v4b
+- 07:00 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 r_v3/r.rc (07:00 rc=0): os sete grupos do código certo passam e os seis defeitos plantados caem
+- 07:00 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 r_v3g/r.rc (07:00 rc=0): o teste do Habilitar voltou a 500 linhas de 500, verde; vai à leitura do Codex com o ensaio do mouse
+- 07:05 colhido CENTRAL-DE-ACAO-LISTA-F5 ensaio_f3i/r.rc (07:01 rc=1): ensaio de 600 pessoas; o ensaio leu a conversa antes de ela chegar, a tela está certa
+- 07:05 colhido CENTRAL-DE-ACAO-LISTA-F5 ensaio_f3h/r.rc (07:02 rc=1): os tempos passam com folga, 0,19 s no comum e 0,26 s no pior caso, contra 0,5 e 1 s; as fotos saíram; volume e seta caíram por espera errada do ensaio
+- 07:05 colhido CENTRAL-DE-ACAO-LISTA-F5 ensaio_f3j/r.rc (07:04 rc=1): a seta aberta em página nova guarda filtro, pílula e página e não abre conversa; o volume caiu por ler a lista velha, relançado em ensaio_f3k
