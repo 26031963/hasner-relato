@@ -1,3 +1,4 @@
+PAREI: ! CLEAR | espera Ronald -- PRONTO PARA CLEAR (30/12 12:43): os trabalhos soltos seguem sozinhos (bateria c56w/host e pouso c56w/pouso; suíte de medida volta_c57d; fila do Codex gps5, mig1, 2B do O280, arq7 e a conferência ARQUIVO-DEVOLVER-UM-3012-1242; prova do dinheiro toda2d depois do pouso). Retomada pelo topo de logs/CENTRAL-DE-ACAO-LISTA-F5/PROXIMO.md e por logs/CENTRAL-DE-ACAO-LISTA-F5/c57/PLANO.md
 ESPERANDO: a bateria de selos do comboio c56w, na VM, e a suíte na pista3; os construtores do Codex em voo acabam antes | pid=2034747 | arquivo=logs/CENTRAL-DE-ACAO-LISTA-F5/c56w/host/r.rc
 AVISO: CLEAR devido desde 11:49
 AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
@@ -30338,3 +30339,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 12:25 fila do Codex depois da bateria: gps5 e mig1 (trem c57), depois 2B do O280 e arq7 (arquivo por mês); o lançador da 2B foi largado de novo, por engano meu tinha ficado em dobro
 - 12:25 colhido CENTRAL-DE-ACAO-LISTA-F5 r_arq6f/r.rc (12:25 rc=0): arquivo por mês, 24 de 24 com o cenário certo; a disputa que junta novembro e dezembro volta para o aplicativo ao devolver o mês -> o construtor_arq7 já leva esse ajuste escrito
 - 12:31 suíte inteira de medida do trem c57 (refs/rescaldo/c57-diag, cinco peças com os dois consertos provisórios) largada na pista3 (volta_c57d): serve para achar queda escondida agora; não certifica pouso
+- 12:42 DESPACHO ARQUIVO-DEVOLVER-UM-3012-1242: conferência e dossiê -> Codex | construção -> Codex construtor, depois do mês inteiro no ar | leitura final -> opus
+- 12:42 aval ARQUIVO-DEVOLVER-UM-3012-1242: devolver um chamado só vira peça separada (25 e 20 linhas), com a validação no calendário; o mês inteiro segue sem esperar, com a recusa que já tem
