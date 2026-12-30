@@ -1,7 +1,131 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 19:35** · publicado em **30/12/2026 19:37** (UTC-3)
+> Ultima resposta processada: **30/12/2026 20:30** · publicado em **30/12/2026 20:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 20:30 · sessao 2b0c66eaf634 · RESOLVER-CONFIRMAR-DIZ-QUANTAS · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED-CERTO, mutantes e tetos | onde: app/chamados/services/resolver_caso.py:124
+
+Diff entregue na cópia. O aviso do caso de origem ficou assim:
+
+> Confirmar também pode tentar gravar 2 respostas desta disputa já aceitas e ainda não gravadas: 21/12 e 23/12.
+
+## Decisões
+
+| Corte | Implementação |
+|---|---|
+| C-1 | Seletor canônico, excluindo a própria pergunta. `resolver_caso.py:125`, `materializacao.py:2539`. |
+| C-2 | Dentro da guarda do Confirmar, acrescentando ao aviso existente. `resolver_caso.py:112` e `:134`. |
+| C-3 | Conta respostas, ordena e elimina dias repetidos, incluindo respostas sem dia. `resolver_caso.py:125–133`. |
+| C-4 | A expressão “pode tentar gravar” contempla eventuais recusas. `resolver_caso.py:134`. |
+| C-5 | Uma consulta adicional por gaveta elegível, zero na lista. `resolver_caso.py:125` e `:443`. Os tetos de 75 consultas permanecem nos testes existentes. Eventual estouro [nao verificado]. | [nao verificado]
+| C-6 | Reutiliza `_e_aceite_de_folga`, a guarda que retorna antes da gravação coletiva. `validacao.py:515` e `:818`. |
+| C-7 | Dois símbolos existentes reutilizados. `_dia_de_turno_da_pergunta` em `resolver_caso.py:23` e `_e_aceite_de_folga` em `:103`. O segundo tem import local devido ao ciclo `validacao.py:53` → `lista_resolver_lavrada.py:23` → `resolver_caso.py`. |
+
+## RED-CERTO
+
+Arquivo `app/chamados/tests/test_resolver_confirmar_diz_quantas.py`.
+
+- `test_aviso_e_gravacao` deve cair na BASE por ausência do texto nas linhas 15 e 18. Confere a gravação efetiva na linha 23.
+- `test_dias_repetidos_conversa_implausivel_e_folga` deve cair na linha 31, por ausência do acréscimo ao aviso existente.
+
+O mutante que remove `resolver_caso.py:124–134` deve derrubar ambos. Execução [nao verificado].
+
+### Cinco defeitos a plantar
+
+| Mutante | Asserção que deve derrubá-lo |
+|---|---|
+| Incluir outra disputa da mesma pessoa | Linha 21 |
+| Incluir resposta já gravada | Linha 21 |
+| Contar dias distintos em vez de respostas | Linha 36 |
+| Usar `data_evento` diretamente, atribuindo dia de turno à conversa | Linha 31 |
+| Retirar a guarda de folga | Linha 40 |
+
+## Teto da entrega
+
+| Arquivo | Linhas modificadas | Teto |
+|---|---:|---:|
+| `resolver_caso.py` | 13 adicionadas + 1 removida | 20 |
+| `test_resolver_confirmar_diz_quantas.py` | 40 adicionadas | 40 |
+
+Sintaxe conferida por AST e diff sem erros de espaços. O teste novo foi contado separadamente por `git diff --no-index`, pois está fora do índice. [nao verificado]
+
+Suíte, RED executado, mutantes executados e desempenho [nao verificado], conforme o brief. [nao verificado]
+
+LEI-AKITA: origem=resolver_caso.py:100, testemunha=materializacao.py:2450, RED=test_resolver_confirmar_diz_quantas.py:8, quem-mais-le=gaveta da Resolver (resolver_caso.py:443), juizes novos=0, padrao=Single Source of Truth.
+
+PERGUNTAS DE LEI: 0.
+
+## 30/12 20:25 · sessao c4a10409991a · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED-CERTO e opus conferir | onde: app/chamados/services/acoes_chamado.py:353
+
+**Pontos entregues**
+
+- P-1. Consulta travada e montagem de `alertas` dentro do `atomic`. Leitura comum sem abertura de transação adicional. (`acoes_chamado.py:353`)
+- P-2. Batida de pé criada, com as duas conferências preservadas. (`test_resolver_decide.py:1481`)
+- P-3. Transferência simulada durante a busca travada do posto. Conferências de recusa, nota, baixa e auditoria preservadas. (`test_resolver_atos.py:233`, `:296`)
+- P-4. Frases e ordem das travas preservadas no diff. (`acoes_chamado.py:353`)
+
+**Mutante m8.** Se o `raise ValueError` virar `pass`, o posto antigo retorna e sua assinatura coincide com a da gaveta. A autorização prossegue e falha na conferência de retorno `erro`. (`acoes_chamado.py:71`, `fio.py:987`, `test_resolver_atos.py:302`). Execução do mutante [nao verificado].
+
+**Medições**
+
+| Controle | Antes | Depois | Teto |
+|---|---:|---:|---:|
+| Linhas de produto | 161 | 163 | 165 |
+| Linhas de teste | 220 | 220 | 220 | [nao verificado]
+| Violações de atomicidade | 0 | 0 | 0 |
+| Achados de `varrer_travas` | 1 | 0 | 0 |
+
+Contagem pelo `git diff --numstat` contra `07dd177e2ad`. Atomicidade medida por `bin/atomicidade_da_porta.py:97`.
+
+O import direto da catraca falhou por ausência de `django.test`. A função original foi executada em Python puro, retornando `[]` após a cura. (`test_e1_v7_catracas.py:158`)
+
+Suíte pendente de certificação. [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=acoes_chamado.py:353, testemunha=varrer_travas e reler_chamado_vivo, RED=catraca + m8_transfere, quem-mais-le=fio.py:978 e resolver_caso.py:425, juizes novos=0, padrao=Single Source of Truth.
+
+## 30/12 20:24 · sessao 3cfadec4de66 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 0 | proximo: corrigir aviso e proteger subida | onde: app/chamados/services/resolver_caso.py:131
+
+1. **Corte correto.** Entraram somente as três traduções autorizadas. Lista viva, lavrada, gaveta e botão preservam os demais textos e seus fallbacks. `app/chamados/services/resolver.py:270-289`, `resolver_caso.py:171-190`, `resolver_lavrado.py:174-179`.
+
+2. **Emissores conferidos.**
+   - Nunca bateu ponto: `sincronizar_adesao` exige veredito correspondente e ausência de batidas não retratadas. `app/chamados/services/adesao.py:28-77`.
+   - Turno aberto: `processar_alertas_avancados` e `emitir_turno_aberto_retroativo` exigem turno aberto com pelo menos 24 horas. `app/ponto/turnos.py:3673-3695`, `app/ponto/management/commands/processar_alertas_avancados.py:94-145`, `app/ponto/management/commands/emitir_turno_aberto_retroativo.py:88-165`.
+
+3. **B1 — Aviso perde uma informação decisiva.** O disparo e a hora apresentada estão corretos. Porém, o crivo classifica o relógio intocado como ausência de resposta. A frase nova atribui essa resposta à pessoa. `app/chamados/services/materializacao.py:718-733`, `app/chamados/services/resolver_caso.py:131-136`.
+   - A presença de Outro horário acompanha o formulário de correção. `app/chamados/services/resolver_caso.py:122-136`.
+
+4. **B2 — Subida.** O risco está no atributo novo. O `ready()` importa os sinais, que carregam `resolver` na memória. Se um processo antigo carregar `resolver_lavrado` novo antes do reload, a chamada poderá levantar `AttributeError`. `app/chamados/apps.py:8-10`, `app/chamados/signals.py:16`, `app/chamados/services/lista_resolver_lavrada.py:23`, `app/chamados/services/resolver_lavrado.py:175`. Ocorrência efetiva em produção [nao verificado].
+
+5. **RED correto.** A versão anterior falharia pelas comparações das frases e do aviso. Os testes também cobrem preservação do acervo e presença do botão. `app/chamados/tests/test_resolver_texto_em_portugues.py:32-51,63-80`.
+
+6. **Os quatro bloqueios anteriores ficaram sem lugar.** Nenhuma das quatro subcategorias da disputa recebe tradução nova. `app/chamados/services/resolver.py:270-276`.
+
+Identidade do HEAD [nao verificado]. A cópia disponível está sem metadados Git.
+
+PERGUNTAS DE LEI: 0
+
+## 30/12 20:23 · sessao 998619d6f792 · RETRATO-POR-EVENTO · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 4 | proximo: seguir os dois itens | onde: CLAUDE.md:214 [nao verificado]
+
+**1. RETRATO-POR-EVENTO — VERDE.** [nao verificado]
+- Consumidor existente, escritor único e gatilho por fato respeitam CLAUDE.md:26 e app/config/crons.py:454.
+- As restrições anteriores de ordem e aprovação foram expressamente emendadas (app/docs/PROMPTS.md:1341 e app/docs/CORTES.md:3052).
+- Rito de mão única, certificação e pouso compatível com CLAUDE.md:163 e .claude/skills/raias-e-pouso/SKILL.md:43.
+- Observação 1: medida do dossiê, custo diário e cobertura dos fatos [nao verificado].
+- Observação 2: preservar a hora da manhã e o frescor correto exige atenção ao único campo `lavrado_em` existente (app/folha/models.py:462).
+
+**2. PELE — VERDE.** [nao verificado]
+- As exceções ao 20/20, Docker e abertura do passo 2 estão expressamente dadas no aval, emendando app/docs/CORTES.md:4049-4056.
+- A pista recebe a imagem e possui banco de teste (bin/pista_roda.sh:49 e :54).
+- Observação 3: disponibilidade, capacidade e isolamento efetivo da pista [nao verificado].
+- Observação 4: os sete consertos, as duas perguntas e o registro dos avais mais recentes na cópia [nao verificado].
 
 ## 30/12 19:35 · sessao dab341f2ca49 · O280 · construtor · origem=Code
 
@@ -594,87 +718,4 @@ RESUMO: verde | divergencias 0 | observacoes 6 | proximo: dossie Codex | onde: .
 12. Observação 5. O consumidor já tem teto de 45 segundos. Custo atual, volume diário e cumprimento dos 15 minutos [nao verificado]. app/chamados/reconciliador.py:1544
 13. Observação 6. A ordem entre recálculo gravado e nova foto precisa ser provada no dossiê. app/chamados/reconciliador.py:1700; app/folha/retrato_folha.py:1665
 
-## 30/12 19:10 · sessao 7f7a2d5df50e · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: verificação pelo Code e Opus | onde: app/chamados/services/acoes_chamado.py:63
-
-**RED — BASE (rc 1)**
-
-```text
-select_for_update: total=95 sob_atomic=93 arquivos=39 VIOLACAO=2
-  VIOLA chamados/services/acoes_chamado.py:351::_quadro_gps
-  VIOLA chamados/services/acoes_chamado.py:62::reler_chamado_vivo
-```
-
-**Depois (rc 0)**
-
-```text
-select_for_update: total=95 sob_atomic=95 arquivos=39 VIOLACAO=0
-```
-
-Verificador executado nos dois estados (`bin/atomicidade_da_porta.py:97`).
-
-- Posto travado dentro do `atomic` (`app/chamados/services/acoes_chamado.py:63`).
-- Alertas materializados dentro do `atomic` (`app/chamados/services/acoes_chamado.py:354`).
-- Transação externa do ato preservada (`app/chamados/views_resolver.py:697`). Duração efetiva das travas em banco [nao verificado].
-
-**Mutante:** remover os dois blocos `atomic`, mantendo suas leituras. A BASE demonstra o RED correspondente.
-
-**Conta do diff:** 7 adições + 2 remoções = **9 linhas de produto, 0 de teste** (`app/chamados/services/acoes_chamado.py:62` e `:353`). Diff entregue na cópia, sem commit.
-
-## 30/12 19:06 · sessao 26695a7f6261 · CONSTRUTOR-FORA-DA-VPS-1012-0352 · leitura · origem=Code
-
-RESUMO: achado | bloqueia 3 | proximo: completar as medidas das viradas | onde: x_5_cliente.py:39-43, x_5_ensaio.sh:64-67,144-158
-
-**CAMINHO, EM ORDEM**
-
-1. Montagem por ID com builder clássico e bibliotecas da imagem de três meses atrás: funcionamento [nao verificado]. x_5_ensaio.sh:47,99-104.
-2. O healthcheck do Postgres pode passar durante a inicialização temporária pelo socket local, antes de aceitar TCP. x_5_ensaio.sh:110-112.
-3. A criação do cliente prevê criação automática do schema e suas migrations. Os limites são 832 MiB para a semente e 640 MiB para o banco. Duração e consumo real [nao verificado]. app/tenants/models.py:21, app/tenants/test_isolamento.py:20, x_5_ensaio.sh:110-112.
-4. Os campos da semente conferem, inclusive a senha sem troca obrigatória e o login textual. app/colaboradores/models.py:265-267,353-355,1034-1074, app/core/identifiers.py:81-94.
-5. O login do aplicativo aceita os campos enviados e retorna `tokens.access`. app/api/views_core.py:199-245.
-6. A batida de 45 horas atrás cabe na janela de 48 horas. Os seis minutos entre pedidos superam a trava de repetição. app/api/hora_do_aparelho.py:138-146, app/api/views_core.py:534-548, app/ponto/registro_batida.py:56-62.
-7. `/health/` devolve o schema esperado. A versão é carimbada pelo middleware do ensaio. app/core/views.py:1303-1306, x_5_semente.py:4-9.
-8. Caddy em `:80` com `auto_https off`, DNS interno e cópia dos estáticos por tar: funcionamento efetivo [nao verificado]. x_5_ensaio.sh:107-108,118-128.
-9. O comando longo pode terminar enquanto B ainda está subindo. Nesse caso a linha 141 encerra o ensaio antes da troca. x_5_ensaio.sh:138-143.
-10. Apenas A roda migrations. Uma B com migrations pendentes pode passar pelo portão sem ter seu banco preparado. x_5_ensaio.sh:112-113,140, x_5_semente.py:15-20.
-
-**OS TRÊS BLOQUEIOS DA MEDIDA**
-
-- **1. Medidas das viradas.** Falhas e misturas são somadas pelo ensaio inteiro. Memória e disco também têm um pico geral. Os segundos incluem preparação, recarga e confirmação. Faltam os números separados de ida e volta. x_5_cliente.py:39-43, x_5_ensaio.sh:31,65-67,139-146.
-- **2. Estáticos.** Só A é conferida depois de sair. O manifesto ainda contém referências sem versão que escapam da expressão de captura da página. app/static/manifest.json:12,18, x_5_cliente.py:47-49, x_5_ensaio.sh:144-146.
-- **3. Resultado interrompido.** Falha em `probe`, `ack`, `wait` ou timeout encerra pelo `set -e`. O resultado recebe o código e a etapa, mas perde a consolidação dos pedidos já feitos. x_5_ensaio.sh:2,16-37,60,141-157.
-
-O contador de mistura aceita A ou B durante a transição, evitando falso positivo pela chegada de uma resposta iniciada antes da troca. Contudo, também aceita tela servida por A e batida por B durante toda essa janela. Divergências entre os dois cabeçalhos e o marcador HTML são detectadas. x_5_cliente.py:56-63.
-
-Os três defeitos plantados têm as recusas previstas por leitura, códigos 32, 33 e 31. Resultado efetivo [nao verificado]. x_5_semente.py:12-20, x_5_ensaio.sh:148-154.
-
-**TROCAS PONTUAIS**
-
-- x_5_ensaio.sh:111 — `again docker exec pele-db pg_isready -U pele -d pele` → `again docker exec pele-db pg_isready -h pele-db -U pele -d pele`. Confere prontidão TCP.
-- x_5_ensaio.sh:138 — `time.sleep(90); assert` → `time.sleep(90); exec("while not Path(\"/tmp/trocou\").exists(): time.sleep(1)"); assert`. Mantém o comando longo vivo até a troca.
-- x_5_ensaio.sh:141 — `route b reload; phase b "$vb"` → `route b reload; docker exec pele-core-a touch /tmp/trocou; phase b "$vb"`. Libera o comando após a recarga.
-- x_5_ensaio.sh:140 — `probe pele-ui-b:8000 pele-core-b:8000 "$vb" >/dev/null` → `probe pele-ui-b:8000 pele-core-b:8000 "$vb" > "$d/estaticos-b"`. Guarda os estáticos da página B.
-- x_5_ensaio.sh:146 — após `heavy docker stop -t 40 pele-core-b pele-ui-b`, inserir `docker exec -i pele-cliente python cliente.py old < "$d/estaticos-b" || bad=1`. Confere a retenção na volta.
-- x_5_ensaio.sh:113 — antes de `exec gunicorn` na casca core, inserir `python manage.py migrate_schemas --tenant --check;`. Barra candidata com migration pendente, conforme a porta existente em bin/deploy.sh:166.
-
-**TEMPO E TETO**
-
-- Há pelo menos 98 segundos de esperas explícitas, além das duas montagens, migrations, inicializações e requisições. Duração total [nao verificado]. x_5_ensaio.sh:104,112,135,138.
-- O corte é de 23 minutos e inclui as montagens. Pode interromper antes das medidas finais. x_5_ensaio.sh:64,71.
-- Com os dois pares de cascas ativos, o teto conjunto é **4.288 MiB**, incluídos banco, Caddy e cliente. Consumo efetivo [nao verificado]. x_5_ensaio.sh:110,113,128-129.
-- Os anexos somam 261 linhas. Restam nove até o teto autorizado. As trocas pontuais ajudam, mas ainda é preciso resolver os três bloqueios de medição. x_5_ensaio.sh:158, x_5_cliente.py:64, x_5_semente.py:39, x_7_aval_novo.txt.
-
-## 30/12 19:06 · sessao 6e6749c4c967 · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: achado | proximo: revisão do contrato de execução e recibos | onde: bin/suite_impacto_host.sh:49
-
-Nenhum arquivo foi alterado e nenhum teste foi executado. A implementação e a certificação de H-1 a H-9 permanecem pendentes [nao verificado]. [nao verificado]
-
-## 30/12 19:06 · sessao 6ae7d8b3f5ea · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: achado | proximo: revisar a implementação autorizada | onde: bin/suite_impacto_host.sh:49-68
-
-Nenhuma alteração foi realizada. Implementação, RED, testes e contagem do diff permanecem [nao verificado]. [nao verificado]
-
-_8944 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8948 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
