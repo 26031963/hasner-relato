@@ -1,7 +1,87 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 11:49** · publicado em **30/12/2026 11:54** (UTC-3)
+> Ultima resposta processada: **30/12/2026 13:05** · publicado em **30/12/2026 13:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 13:05 · sessao b75dd02d3a51 · O280 · construtor · origem=Code
+
+RESUMO: verde | proximo: certificação pelo Code | onde: app/core/tests/test_medida_turno_do_par.py:40
+
+- **R-1.** Histórico, números, critérios, composição, registro e contagens atualizados (`app/core/tests/test_medida_turno_do_par.py:40,143,144,185,206,261`).
+- **R-2.** A1 caiu de 6 para 5 e A2 de 16 para 15, pela absorção do mesmo leitor. B2 já media 182 antes da fatia (`app/core/medida_turno_do_par.py:228,393`).
+- **R-3.** Confirmada a chamada a `_pares_marcados` dentro de `parear_turnos`, sem novo pareador externo (`app/ponto/turnos.py:1578`).
+- **R-4.** Diff local de 6 inserções e 4 exclusões, exclusivamente no registro do teste (`app/core/tests/test_medida_turno_do_par.py:40`).
+
+**Instrumento em memória** (`app/core/medida_turno_do_par.py:447`)
+
+```text
+A1=5, A2=15, B1=42, B2=182
+Nomeados=3
+Pareadores=8, derivações_de_dia=45
+Ocorrências=8/95
+Arquivos=839, ilegíveis=0
+Todos os registros coincidem.
+```
+
+**Defeito a plantar.** Introduzir um pareador externo que percorra batidas com `range(..., 2)`. Mutante executado em memória, rejeitado com `pareadores SUBIU` (9 > 8), conforme `app/core/tests/test_medida_turno_do_par.py:805`.
+
+Os sete RED do anexo aguardam certificação pelo Code [não verificado].
+
+## 30/12 13:03 · sessao 9d08f428b0f2 · ARQUIVO-DO-MES-DEVOLVE-UM-NO-CALENDARIO · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 6 | proximo: pousar o mes inteiro e preparar o dossie da peca | onde: app/docs/LEIS.md:133
+
+O pouso separado respeita a L-105. A ordem, o calendário e o teto da peça estão expressos no aval (anexo x_1_aval.txt:1). [nao verificado]
+
+1. O atendimento às perguntas de entrada, incluindo colaboradores, dias e minutos afetados, permanece [nao verificado]. CLAUDE.md:259.
+2. O calendário e a tarefa do dia devem continuar lendo o mesmo juiz. app/colaboradores/services/calendario.py:233 e app/chamados/services/tarefa_do_dia.py:239.
+3. Preservar os resgates existentes, o direito atual e as guardas financeiras. app/chamados/views_arquivar.py:62 e app/ponto/services/fechamento.py:2044.
+4. O rito prevê RED primeiro. A aprovação do RED e do mutante também é exigida. .claude/skills/codex-e-agentes/SKILL.md:22.
+5. O comboio mantém o limite de espera de 30 minutos e a identidade da árvore certificada. .claude/skills/raias-e-pouso/SKILL.md:41.
+6. Os dois anexos foram lidos pelo texto fornecido. Seus originais na cópia e o registro do aval de 30/12 ficaram [nao verificado].
+
+## 30/12 13:02 · sessao 34da2537f1a7 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: validar a sequência RED na sessão | onde: app/chamados/tests/test_origem_mensagem_dp.py:33
+
+- **M-1** — Restauração pelas folhas do grafo, com ida mantida na 0063. `app/chamados/tests/test_origem_mensagem_dp.py:31-52`
+- **M-2** — Estoque e comparação preservados. `app/chamados/tests/test_origem_mensagem_dp.py:36-54`
+- **M-3** — Linhas 159 e 160 originais reunidas, preservando a conferência. `app/chamados/tests/test_central_rapida.py:159`
+- **M-4** — Diff restrito aos dois arquivos autorizados.
+
+**Teto contra `be8ea4308245309974a8528a22d8cabef7775b49`**
+
+| Testes | Antes | Depois | [nao verificado]
+|---|---:|---:|
+| Central rápida | 227 | 226 |
+| Origem mensagem DP | 5 | 6 |
+| Demais | 239 | 239 |
+| **Total** | **471** | **471** |
+
+**Mutante** — Restaurar o alvo fixo 0064 na linha 33. A sequência com `test_resolver_lavrado` deverá reproduzir o erro de coluna ausente do anexo x_2 [nao verificado por execução].
+
+Diff entregue na cópia, sem commit. `git diff --check` passou. Suíte pendente de validação pela sessão. [nao verificado]
+
+## 30/12 13:02 · sessao bb451a7e4ddb · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: validar na sessão | onde: app/ponto/signals.py:338
+
+- D-1. Ouvinte próprio criado com `**kwargs`. `app/ponto/signals.py:338-340`.
+- D-2. Assinatura restaurada e corpo preservado. `app/ponto/signals.py:343`.
+- D-3. Import preservado. `app/ponto/signals.py:11`.
+- D-4. Nenhuma outra alteração. `app/ponto/signals.py:338`.
+
+`git diff --numstat`:
+
+```text
+5	1	app/ponto/signals.py
+```
+
+Saldo de +4 linhas. `git diff --check` passou. [nao verificado]
+
+Mutante RED: restaurar o decorador diretamente sobre a função sem `**kwargs`, reproduzindo a queda descrita em x_2. `app/ponto/signals.py:338`.
+
+Suíte e mutante [não verificado]. Sem commit. [nao verificado]
 
 ## 30/12 11:49 · sessao a9113e860a0f · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -847,267 +927,4 @@ Usaria `import chamados.services.disputa_vista as disputa_vista` no topo dos cha
 
 **Parecer:** aprovar o desenho para construção. A cópia está sem histórico Git, e a suíte, o selo de importação e a reprodução das três memórias permanecem [nao verificado]. [nao verificado]
 
-## 30/12 10:29 · sessao 40ea49509271 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code conferir RED-CERTO, mutantes e suíte | onde: app/chamados/tests/test_resolver_gaveta.py:68
-
-Construção entregue na cópia, sem commit. Os itens (3), (4), (5)a e (6) couberam integralmente no teto. [nao verificado]
-
-- Quadro de batidas com julgamento pelo posto atual e frase individual do alerta. `app/chamados/services/resolver_caso.py:191`
-- Seleção da batida, atualização do mapa e do formulário Recusar. `app/templates/chamados/partials/_js_resolver.html:848`
-- Exibição dos dois postos quando os nomes divergem. `app/templates/chamados/partials/_resolver_pessoa.html:85`
-- Correção dos dois textos. `app/templates/chamados/painel_gestao.html:3`, `app/templates/chamados/resolver.html:74`
-
-### Numstat
-
-```text
-36  11  app/chamados/services/resolver_caso.py
-24   1  app/chamados/tests/test_resolver_gaveta.py
-24   8  app/core/tests/test_smoke_resolver_portas.py
- 5   3  app/static/js/geo-colab-map.js
- 1   2  app/templates/chamados/painel_gestao.html
-13   0  app/templates/chamados/partials/_js_resolver.html
-12   8  app/templates/chamados/partials/_resolver_pessoa.html
- 1   0  app/templates/chamados/resolver.html
-```
-
-**Produto 68/68. Testes 48/48.** [nao verificado]
-
-### Defeitos plantados para RED-CERTO
-
-| Decisão | Arquivo e mutação literal | Teste que deve cair | [nao verificado]
-|---|---|---|
-| V-1 | `resolver_caso.py:199` — `reverse=True` → `reverse=False` | R1, ordem das 33 batidas |
-| V-2 | `resolver_caso.py:208` — `== 'dentro'` → `== 'fora'` | R1, 24 marcas de dentro |
-| V-3 | `_resolver_pessoa.html:94,96` — `{% if l.batida.retratada_em %}` → `{% if False %}` | R1, retirada vira botão |
-| V-4 | `geo-colab-map.js:147` — `!carregou && elemento._desenhoGps === desenho` → `!carregou` | R3, relógio anterior esconde mapa novo |
-| V-5 | `_js_resolver.html:856` — `linhaGps.dataset.gpsLinha` → `recusa.elements.batida_id.defaultValue` | R3, formulário conserva o primeiro ID |
-| V-6 | `_resolver_pessoa.html:93` — `max-height:25rem` → `max-height:none` | R3, quadro perde rolagem |
-| V-7 | `_resolver_pessoa.html:85` — `nascimento != colab.posto.nome` → `nascimento == colab.posto.nome` | R2, divergência dos postos |
-| V-8 | `resolver.html:74` — remover a frase `Os números dos botões contam casos; a lista conta pessoas.` | R4, texto ausente |
-
-Mutante adicional de V-8 em `painel_gestao.html:3` — restaurar o include dentro do bloco `title`. R4 exige o título exato.
-
-**Endereços dos REDs**
-
-- R1, R2 e R4 — `app/chamados/tests/test_resolver_gaveta.py:68`.
-- R3 — smoke existente adaptado para recusar a vigésima, em 1366 e 375 pixels. `app/core/tests/test_smoke_resolver_portas.py:312`
-
-**Validação:** `ast.parse` dos três arquivos Python e `git diff --check` concluídos. Sintaxe dos templates, navegador, resultados dos REDs, mutantes e suíte [nao verificado]. [nao verificado]
-
-**Perguntas de lei:** 0.
-
-## 30/12 10:19 · sessao 82259075811d · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar RED-CERTO e opus verificar | onde: app/chamados/services/abertura.py:53
-
-Diff entregue na cópia, com **31 linhas de produto e 21 de teste**. Sintaxe Python conferida. Suíte, migration e mutantes [nao verificado]. [nao verificado]
-
-### Numstat
-
-| Arquivo | + | − |
-|---|---:|---:|
-| app/chamados/models.py:57 | 5 | 0 |
-| app/chamados/migrations/0065_abertura_lida_dp.py:1 | 7 | 0 |
-| app/chamados/services/abertura.py:53 | 1 | 0 |
-| app/chamados/services/nota.py:133 | 7 | 4 |
-| app/chamados/services/painel.py:238 | 6 | 9 |
-| app/chamados/services/resolver_caso.py:305 | 3 | 1 |
-| app/chamados/views.py:1040 | 2 | 1 |
-| app/chamados/tests/test_central_rapida.py:154 | 14 | 0 |
-| app/chamados/tests/test_resolver_conversa.py:61 | 6 | 0 |
-| app/chamados/tests/test_abrir_chamado_caracterizacao.py:85 | 1 | 0 |
-| **Total** | **52** | **15** |
-
-A API do celular já cria o followup da abertura por uma porta própria (`app/api/views.py:2133-2149`).
-
-### Mutantes propostos para o RED-CERTO
-
-| Decisão | Arquivo e troca literal | Teste que deve cair | [nao verificado]
-|---|---|---|
-| V-1 | `models.py:57` — acrescentar `default=False` a `models.BooleanField(null=True, blank=True)` | Central, linha 154 |
-| V-2 | `services/abertura.py:53` — trocar `abertura_lida_dp=False if descricao.strip() else None` por `abertura_lida_dp=None` | Caracterização, linha 81 |
-| V-3 | `services/nota.py:139` — trocar `lado == 'dp' and aberturas is not None` por `aberturas is not None` | Central, linha 154 |
-| V-4 | `services/painel.py:242` — após `mensagens = len(pessoas_nao_lidas)`, inserir `ChamadoColaborador.marcar_aberturas_lidas(colaborador_id__in=pessoas_nao_lidas)` | Central, linha 154 |
-| V-5 | `services/painel.py:240` — retirar `Q(abertura_lida_dp=False) \|` | Central, linha 154 |
-| V-6 | `services/resolver_caso.py:308` — trocar `if recibo is None and chamado.abertura_lida_dp is not None:` por `if False:` | Resolver, linha 61 |
-
-Resultado dos seis mutantes [nao verificado].
-
-**PERGUNTAS DE LEI: 0**
-
-## 30/12 10:13 · sessao cb6a6ca9a100 · HAIKU-OPERADOR-FAZ · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED, mutantes e suíte | onde: app/core/views_ia.py:147
-
-Cura aplicada na cópia, com os quatro pontos de autorização. [nao verificado]
-
-- Lote consulta `_pode_validar_lote` na prévia e na confirmação. `app/core/views_ia.py:147` e `:192`.
-- Cobrança consulta `recusa_de_area` pelos chamados pais que o escritor utiliza. `app/core/views_ia.py:858`, `app/chamados/services/cobranca.py:164` e `app/chamados/views_cobrar.py:80`.
-- A asserção antiga de recusa do “sim” foi preservada. `app/core/tests/test_ia_escreve_com_sim.py:236`.
-
-### Numstat contra ee5639f369640ef23f1931de8bfd9356b14dc2bc
-
-```text
-160  0  app/core/tests/test_ia_botoes_da_proposta.py
-1    1  app/core/tests/test_ia_escala_com_sim.py
-9    3  app/core/tests/test_ia_escreve_com_sim.py
-1    1  app/core/tests/test_ia_intake.py
-59   0  app/core/tests/test_smoke_operador_botoes.py
-94  33  app/core/views_ia.py
-16   6  app/templates/core/_copiloto.html
-```
-
-**Produto 110/110. Testes 230/230.** Máximo de 148 colunas nas linhas acrescentadas nesta intervenção. [nao verificado]
-
-### Quatro defeitos a plantar
-
-Teste comum aos quatro `test_lote_recortado_e_cancelavel`, em `app/core/tests/test_ia_botoes_da_proposta.py:102`.
-
-| Defeito | Trecho literal a retirar integralmente | Asserção que deve cair |
-|---|---|---|
-| Prévia do lote — `views_ia.py:147` | `if recusa := _pode_validar_lote(request):`<br>`    return dados.update(resposta=recusa, motivo='sem_permissao')` | `:143`, DP/lote |
-| Gravação do lote — `views_ia.py:192` | `if recusa := _pode_validar_lote(request):`<br>`    return JsonResponse({'resposta': recusa, 'motivo': 'sem_permissao'})` | `:147`, DP/lote |
-| Prévia da cobrança — `views_ia.py:876` | `if recusa := _recusa_cobranca(request, colab):`<br>`    return JsonResponse({'resposta': recusa, 'motivo': 'sem_permissao'})` | `:143`, DP/cobrança |
-| Gravação da cobrança — `views_ia.py:924` | `if recusa := _recusa_cobranca(request, colab):`<br>`    return JsonResponse({'resposta': recusa, 'motivo': 'sem_permissao'})` | `:147`, DP/cobrança |
-
-LEI-AKITA: origem=app/core/views_ia.py:147, testemunha=_pode_validar_lote e recusa_de_area, RED=test_ia_botoes_da_proposta:102, quem-mais-le=app/chamados/views_cobrar.py:80 e :458, juizes novos=0, padrao=Single Source of Truth.
-
-Validação estática de sintaxe e `git diff --check` concluídas. RED, mutantes, suíte e equivalência para pendências órfãs [nao verificado]. [nao verificado]
-
-## 30/12 10:13 · sessao 63f87a2f2daa · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | proximo: prova da sessão e liberação da A-4 | onde: app/ponto/services/cluster_espurio.py:144
-
-Diff gravado na cópia. Sintaxe Python e `git diff --check` conferidos. Resultado da suíte [nao verificado]. [nao verificado]
-
-### Numstat desde `af5ba51c5332ac08d0a4441f19547f51f2ff2c0b`
-
-| Categoria | Entradas | Teto |
-|---|---:|---:|
-| Produto | 400 | 400 |
-| Testes | 500 | 500 | [nao verificado]
-
-### A-1 a A-7
-
-| Decisão | Resultado |
-|---|---|
-| A-1 | Tranca e arquivo lidos em um `UNION ALL`, compartilhando o memo existente. `ponto/services/fechamento.py:1849`, `chamados/juizes.py:1229`. Tetos de 56, 148 e 225 [nao verificado]. |
-| A-2 | `medir_arquivo` consulta `qs_na_fila`. `chamados/services/competencia_trancada.py:224`. |
-| A-3 | Leitura financeira declarada no selo O44. `chamados/tests/test_o44_tranca_nao_barra_o_toque.py:370`. |
-| A-4 | **Bloqueada pelo brief.** O rótulo pertence ao produto em `ponto/services/cluster_espurio.py:144`, fora da lista. A via merece exclusão por arquivamento administrativo. |
-| A-5 | Dublês corrigidos na matriz Resolver, OS6, juiz de eventos e sinal da âncora. |
-| A-6 | O verdadeiro causador restaura a migration 0064. Corrigido para 0065 em `chamados/tests/test_origem_mensagem_dp.py:32`. |
-| A-7 | Diff desta volta restrito à leitura, aos contratos e aos testes. | [nao verificado]
-
-A-1 e A-6 exigiram editar dois arquivos além dos enumerados no brief, respectivamente a autoridade existente da tranca e o teste responsável pela restauração do schema. [nao verificado]
-
-### Conferência das falhas de x_2 por leitura
-
-Todas as previsões de aprovação abaixo aguardam a suíte [nao verificado]. [nao verificado]
-
-**Restauração do schema — `chamados/tests/test_origem_mensagem_dp.py:32`**
-
-- `test_frota_repetida_so_avanca_controle`
-- `test_mesma_fotografia_mesmas_linhas_e_controle`
-- `test_foto_permanece_quando_callback_posterior_ao_commit_falha`
-
-**Selo O44 — `chamados/tests/test_o44_tranca_nao_barra_o_toque.py:370`**
-
-- `test_quem_le_a_tranca_em_producao`
-- `test_r6_o44_registra_a_porta_e_rejeita_recorte_do_cartorio`
-
-**Argumento `perguntas` — `escala/tests/test_signal_ancora.py:146-150`**
-
-- `test_MORDE_dia_civil_da_conversa`
-- `test_RED_avulso_em_lote_preserva_conversa_da_E1`
-
-**Nomes ausentes — `ponto/tests/test_juiz_unico_eventos.py:140-141`**
-
-- `test_f4n_c6_em_lote_respeita_o_instante_inclusivo`
-- `test_rf4_5_c6_e_leitura_singular_concordam_nas_tres_janelas`
-- `test_rf4_7_c6_reusa_o_cache_da_entrada_publica_turnos`
-
-**OS6 — `chamados/juizes.py:1229` e `ponto/tests/test_os6_turno_aberto_saida.py:517`**
-
-- `test_RED_e2_retem_setembro_entregue_e_processa_novembro`
-- `test_RED_k6_falha_no_insert_da_retencao_de_setembro_impede_baixa`
-
-**Constante de fechamento — `ponto/tests/test_resolver_f1a.py:1308`**
-
-- `test_r10_silencio_selecionado_pela_c7_sem_lavra_humana`
-
-**Família ResolverHora — `chamados/juizes.py:1229` e `ponto/tests/test_resolver_passa_na_frente.py:218`**
-
-- `test_corrigir_hora_exportada_relavra_o_dia`
-- `test_devolver_hora_exportada_relavra_o_dia`
-- `test_encerrar_silencio_exportado_relavra_o_dia`
-- `test_f6_da_outra_competencia_sem_txt_recusa_o_plantio_overnight`
-- `test_r2_saida_declarada`
-- `test_r3_correcao_implausivel_desfaz_resposta_nota_e_log`
-- `test_r5_volta_declarada_no_marco_oposto_tem_as_duas_horas_na_recusa`
-- `test_r6_overnight_respeita_competencia_do_turno`
-- `test_r8_reenvio_da_validacao_nao_repete_batida_carimbo_ou_log`
-
-**Família MatrizResolver — mesma correção em `ponto/tests/test_resolver_passa_na_frente.py:218`**
-
-- `test_c1_abertas_encerradas_com_celula_e_tres_trilhas`
-- `test_c2_resposta_posterior_preserva_o_silencio_do_resolver`
-- `test_c3_viva_com_resposta_segue_sem_oferta`
-- `test_c4_branco_recusa_abertas_avulso_e_lote_e_dia_sem_pergunta_passa`
-- `test_c6_competencia_corrente_segue_sem_oferta`
-- `test_c7_historico_ate_o_fim_da_competencia_com_celula_admin`
-- `test_c7_historico_publica_o_estado_da_pergunta`
-- `test_r1_tranca_do_acervo_recusada_pelo_c20_antes_da_escrita`
-- `test_r2_pergunta_aberta_na_competencia_corrente_oferece_e_resolve`
-- `test_r3_historico_do_dia_passado_ate_o_fim_da_competencia_da_decisao`
-
-**Família SaidaNoturnaC48 — herda o dublê corrigido em `ponto/tests/test_resolver_f1a.py:65-68`**
-
-- `test_RED_resolver_desfaz_correcao_plausivel_recusada_pela_data`
-- `test_RED_resolver_recusa_hora_implausivel_antes_da_data` (23:15 e 25:99)
-- `test_resolver_corrige_com_pedido_completo_e_sem_disputa_de_data`
-- `test_resolver_desfaz_correcao_implausivel_e_sua_trilha`
-- `test_resolver_recusa_cartao_trocado_sob_a_trava_da_correcao`
-- `test_resolver_recusa_hora_fora_do_formato_antes_de_gravar_data`
-- `test_resolver_recusa_sem_declaracao_antes_de_gravar_data`
-- `test_resolver_recusa_sem_motivo_antes_de_gravar_data`
-
-**Família ResolverGrade — herda o mesmo dublê em `ponto/tests/test_resolver_f1a_grade.py:113-116`**
-
-- `test_RED_resolver_dia_oculta_validar_com_pendencia_admin`
-- `test_g1_entrada_oferecida_mostra_a_hora_declarada_e_a_acao_do_juiz`
-- `test_g2_pergunta_muda_mostra_a_espera_sem_acao`
-- `test_g3_c20_barra_o_dia_mesmo_depois_de_toque_humano`
-- `test_g4_post_do_formulario_chega_ao_escritor_da_c1`
-- `test_g5_a_grade_segue_a_resposta_de_c19_e_da_testemunha`
-
-**Desempenho — `chamados/juizes.py:1227-1230`**
-
-- `test_calendario`
-- `test_registrar_batida_com_1_furo_vivo_que_fica`
-- `test_registrar_batida_com_3_furos_vivos_que_ficam`
-
-A consulta separada saiu. A redução efetiva nos três caminhos permanece [nao verificado].
-
-**Contagem — `chamados/services/competencia_trancada.py:224`**
-
-- `test_toda_contagem_por_status_de_pendencia_le_o_juiz_ou_esta_declarada`
-
-**Pendentes da A-4 — `ponto/services/cluster_espurio.py:144`**
-
-- `test_RED_rotulo_fiel_por_via_exata`
-- `test_contrato_declara_universo_e_excluidos_com_motivo`
-
-### Mutantes para a sessão
-
-| Arquivo e linha | Trecho literal → troca | RED esperado |
-|---|---|---|
-| `chamados/juizes.py:1227` | `if chave not in memo:` → `if chave not in memo or so_arquivo:` | `test_RED_tranca_e_arquivo_compartilham_uma_consulta` |
-| `chamados/juizes.py:1229` | `com_arquivo=True` → `com_arquivo=False` | `test_RED_03_excecoes_e_silencio_nas_listas` |
-| `chamados/services/competencia_trancada.py:224` | `qs_na_fila(_base=ChamadoColaborador.objects.filter(pk__in=ids))` → `ChamadoColaborador.objects.filter(pk__in=ids)` | `test_RED_02_previa_sem_escrita` |
-| `chamados/tests/test_origem_mensagem_dp.py:32` | `0065_competencia_arquivada` → `0064_origem_mensagem_dp` | Três erros de schema de x_2 |
-
-Certificação RED e mutantes pela sessão [nao verificado].
-
-_8783 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8787 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
