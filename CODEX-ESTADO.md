@@ -1,7 +1,158 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 09:13** · publicado em **30/12/2026 09:13** (UTC-3)
+> Ultima resposta processada: **30/12/2026 09:19** · publicado em **30/12/2026 09:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 09:19 · sessao 32ec5070388a · O280 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 3 | proximo: juntar a fatia 2 e cumprir os portões de pouso | onde: CLAUDE.md:166-178 [nao verificado]
+
+**1. Nenhuma divergência encontrada.**
+
+- Ronald autorizou expressamente a subida com as 32 sobras, destinando-as a uma fatia própria da O280. x_1_aval.txt:1; CLAUDE.md:173-174.
+- O rito proposto respeita a suíte certificada, a leitura final independente e o merge com deploy no mesmo ato. .claude/skills/suite-e-pistas/SKILL.md:18-24; app/docs/LEIS.md:135.
+- O teto de 30 linhas de produto e 30 de teste, o dossiê, o censo e o RED anterior à construção estão de acordo com o aval e as regras. x_1_aval.txt:1; CLAUDE.md:23-30,277-281. [nao verificado]
+- A sombra do motor pagador comprova a conservação dos valores. A certificação do motor novo continua pela bateria da regra e pelas propriedades fixas. CLAUDE.md:39-57.
+
+**2. As 32 sobras precisam estar no ar antes da primeira utilização do motor novo por folha, tela ou TXT.** As fatias 3 e 4 podem seguir após a subida da fatia 2, respeitada essa condição. x_1_aval.txt:1; CLAUDE.md:29.
+
+**Observações**
+
+1. O corte V3-PRIMEIRO-BLOCO-2912-2135 e a autorização anterior das fatias 3 e 4 estão [nao verificado].
+2. O código da nova volta, suas provas, desempenho e ausência de consumidores em produção estão [nao verificado].
+3. Os 18 casos indeterminados devem conservar destino registrado. A distribuição das 32 sobras por colaborador e competência está [nao verificado]. x_3_pergunta.md:1; CLAUDE.md:263-270.
+
+## 30/12 09:17 · sessao e3cb2b29d31e · PWA-FILA-OFFLINE-400 · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 9 | proximo: corrigir aviso, motivo e confirmação | onde: app/static/pwa.js:182,210,229
+
+**1. Os quatro pontos anteriores**
+
+- P1 — Fechado. A frase admite que a batida pode já estar no espelho, inclusive após resposta perdida e posterior recusa cadastral. `app/static/pwa.js:220`, `app/api/views_core.py:406-416,533-549`
+- P2 — Fechado. A recusa relê o item dentro da transação e jamais recria um item apagado. `app/static/pwa.js:135-143`
+- P3 — Parcial. Celular, horário e tipo individualizam a batida. A confirmação ainda omite a destruição dos dados locais. `app/static/pwa.js:220-231`
+- P4 — As duas ordens concorrentes estão exercitadas. O anexo relata testes verdes, mas a prova de `m6b_foto` permanece pendente. `app/ponto/tests/test_fila_offline_recusa.py:83-86`, `x_5_prova.txt:2-19`
+
+**2. Concorrência**
+
+- Confirmação primeiro: apaga, depois a recusa encontra o item ausente. Recusa primeiro: marca, depois a confirmação apaga. Nenhuma ressurreição. `app/static/pwa.js:135-143,175-183`
+- Podem ocorrer dois POSTs. A mesma chave colaborador/instante tem restrição única. Fora das 48 horas, os horários efetivos podem divergir e permitir duplicação, risco anterior à obra. `app/static/pwa.js:150-174`, `app/ponto/models.py:111`, `app/api/hora_do_aparelho.py:139-153`, `app/ponto/registro_batida.py:187-203,229-232`
+
+**3. Aviso**
+
+- **BLOQUEIO 1 — Instrução enganosa.** A recusa por proximidade exibe a mensagem do servidor mandando aguardar e bater novamente, inclusive para uma batida de ontem. O aviso manda procurar o DP. `app/api/views_core.py:681-691`, `app/api/views.py:697-707`, `app/static/pwa.js:182,220-221`
+- Substituir `app/static/pwa.js:182` por:
+```js
+const motivo = data?.status === 'ignorada_intervalo' ? 'Batida muito próxima de outra de tipo diferente já registrada.' : data?.erro || data?.mensagem || data?.detail || (data ? JSON.stringify(data) : 'HTTP ' + resp.status);
+```
+- Atualizar o motivo esperado em `app/ponto/tests/test_fila_offline_recusa.py:77` e simular a mensagem real na linha 71.
+- **BLOQUEIO 2 — Recusa invisível no painel.** O indicador fica verde quando restam apenas recusadas. O painel padrão não contém o aviso, e a triagem redireciona automaticamente para ele. `app/static/pwa.js:200-210`, `app/templates/core/dashboard_colaborador_v2.html:17`, `app/core/views.py:278`, `app/templates/ponto/triagem/apto.html:291-298`
+- Substituir `app/static/pwa.js:210` por:
+```js
+if (!aviso) { if (el && fila.some(b => b.recusa)) el.insertAdjacentHTML('beforeend', ' <a href="/ponto/bater-v2/">Batida recusada — conferir com o DP</a>'); return; }
+```
+
+**4. Confirmação**
+
+- **BLOQUEIO 3 — Exclusão disfarçada de retirada de aviso.** A pergunta diz que o aviso sai, mas executa `delete` do registro inteiro, inclusive da foto guardada. Conferir com o DP também pode significar que o acerto ainda está pendente. `app/static/pwa.js:119,139,229-230`
+- Substituir `app/static/pwa.js:229` por:
+```js
+if (!await hxConfirmar('O DP já conferiu e acertou a batida das ' + hora + ' (' + (b.tipo === 'E' ? 'Entrada' : 'Saída') + ')' + ' — ' + dia.toLocaleDateString('pt-BR') + ', feita neste celular? Ao confirmar, os dados locais desta batida serão apagados.', 'Já acertei com o DP')) return;
+```
+- Atualizar a asserção da pergunta para exigir também a informação sobre a exclusão dos dados. `app/ponto/tests/test_fila_offline_recusa.py:96`
+
+**5. Retentativa**
+
+- Batidas ainda não enviadas, falhas de rede, 401, 403 de sessão e redirecionamentos permanecem pendentes. Retentam na próxima sincronização disparada. `app/static/pwa.js:146-186,356-364`
+
+**6. Atualização**
+
+- A fila antiga é compatível com o JS novo. O banco continua na versão 2 e itens sem `recusa` continuam elegíveis para envio. `app/static/pwa.js:50-56,154`
+- Ocorrência de versões misturadas em aparelhos reais [nao verificado].
+
+**7. Prova concorrente**
+
+- Sim. O primeiro fetch aguarda `espera`, o segundo recebe `cedo` e termina antes de `solta()`. A inversão dos retornos exercita ambas as ordens. `vez === 2` conta efetivamente os dois envios simulados. `app/ponto/tests/test_fila_offline_recusa.py:24-25,83-86`
+- Efeitos concorrentes no servidor real [nao verificado].
+
+**8. Teto**
+
+- O anexo informa 74 linhas adicionadas de produto e 120 de teste. A cópia confirma as 120 de teste. As correções propostas substituem linhas existentes. Comparação independente contra a base integral [nao verificado]. `x_5_prova.txt:20-24` [nao verificado]
+
+**Fila (9)**
+
+1. Deduplicação de toques distintos. `app/api/views_core.py:533-549`
+2. Idempotência fora das 48 horas. `app/api/hora_do_aparelho.py:139-153`
+3. Cliente legado ainda capaz de apagar recusadas. `x_1_recusada.diff` (trecho removido)
+4. Autoria da fila por colaborador, reservada ao segundo defeito. `x_4_aval.txt:1`
+5. Barreiras cadastrais e colisões anteriores. `app/api/views_core.py:406-416,677-691`
+6. Câmera obrigatória na triagem offline. `app/templates/ponto/triagem/apto.html:239-258`
+7. Provas pendentes de foto e triagem. `x_5_prova.txt:12-19`, `app/ponto/tests/test_fila_offline_recusa.py:115-120`
+8. Retentativa dependente de novo gatilho. `app/static/pwa.js:16,356-364`
+9. Aviso desatualizado em outra aba aberta após exclusão. `app/static/pwa.js:229-231,356-364`
+
+Produção e execução independente das provas [nao verificado].
+
+## 30/12 09:16 · sessao 39eefe372d0e · CRON-NAO-CABE-SOMBRA-155-MIN · verificador · origem=Code
+
+RESUMO: B1 e B3 antigos na origem, B2 novo | continuar | segura 2 | proximo: trocas de linha | onde: bin/sombra.sh:478-480,555,589
+
+**1. Mesma classe? Sim.** A primeira leitura encontrou um carimbo que bloqueia pouso indevidamente (x_2_leitura_um.md:13-18). A segunda encontrou outro caso de bloqueio indevido por ausência de base (x_3_leitura_dois.md:29-31). [nao verificado]
+
+**2. Origem e julgamento pelo princípio**
+
+- **B1 — Antigo na origem.** Os dois comandos já pertencem ao bloco e os retornos 0 e 2 já são aceitos. Sua leitura procede. Contudo, E-4 exige expressamente que erro técnico conserve a pendência. A quitação introduzida nesta obra descumpre essa entrega obrigatória. **Segura.** (app/config/crons.py:608,1959,2075-2120; x_5_sombra_no_ar.sh:510-518; x_4_decisoes.md:6; x_7_principio.md:8-10).
+- **B2 — Novo.** O primeiro `--completa` pode terminar sem base, e o incremental seguinte rearma a pendência, bloqueando inclusive pousos inertes. **Segura.** (bin/sombra.sh:215,476-481,648-650).
+- **B3 — Antigo.** O incremental anterior já preservava o OK quando falhava antes do carimbo final. O portão anterior já aceitava esse OK. Regressão efetiva ou ocorrência em produção [nao verificado]. **Fila ESMERIL — SOMBRA-INCREMENTAL-FALHA-CONSERVA-OK.** (x_5_sombra_no_ar.sh:196-217,545-568; x_7_principio.md:11-15).
+
+**3. Trocas literais**
+
+B1 — Inserir após `bin/sombra.sh:555` conforme a segunda leitura.
+
+```sh
+case "$cmd:$rc" in
+  selo_leitores_no_mesmo_numero:0)
+    grep -q "^SELO VERDE:" "$log" || rc=1 ;; [nao verificado]
+  selo_leitores_no_mesmo_numero:2)
+    { grep -q "^SELO VERMELHO: [0-9][0-9]* divergencia(s)" "$log" &&
+      ! grep -q "sem medicao valida" "$log"; } || rc=1 ;;
+  auditar_invariantes_chamados:0|auditar_invariantes_chamados:2)
+    grep -q "^ERR " "$log" && rc=1 ;;
+esac
+```
+
+Prova por troca em `bin/tests/test_sombra_pendentes.sh`:
+
+- L45 → `selo_leitores_no_mesmo_numero) touch "$FIXTURE/logs/relavrou"; [ "${FALHA_SELO:-0}" = 0 ] || { echo 'SELO VERMELHO: 1 empresa sem medicao valida'; exit 2; }; echo 'SELO VERDE:';;`
+- L49 → `auditar_invariantes_chamados) [ "${FALHA_AUDITORIA:-0}" = 0 ] || echo 'ERR I1';; fim) exit "${RC_FIM:-0}";;`
+- L109 → `for falha in lista erro falta carimbo selo auditoria; do`
+- L111 → conservar os casos existentes e acrescentar `selo) FALHA_SELO=1 recusa --completa;; auditoria) FALHA_AUDITORIA=1 recusa --completa;;`
+- L113 → conservar a condição e acrescentar `\|selo_leitores_no_mesmo_numero\|auditar_invariantes_chamados` ao padrão do `grep`.
+
+B2 — Confirmo a troca proposta.
+
+- Retirar L478-480 de `bin/sombra.sh`.
+- Após L481, inserir:
+
+```bash
+  local base
+  base="$(git rev-parse HEAD)" || falhou "commit da arvore ensaiada" [nao verificado]
+```
+
+- L589 → `"SOMBRA_BASE_COMMIT=$base" "SOMBRA_PENDENTES=\"$pendentes_final\"" "SOMBRA_STATUS=$status"; then`
+
+Prova por troca em `bin/tests/test_sombra_pendentes.sh`:
+
+- L115 → `cp logs/reduzido .sombra_stamp; cp logs/noite "$tsv"; sed -i '/^SOMBRA_BASE_COMMIT=/d' .sombra_stamp; sombra --completa; grep -qx "SOMBRA_BASE_COMMIT=$ar" .sombra_stamp`
+- L116 → `sombra --refazer --incremental; grep -qxF "$pend" .sombra_stamp; recusa --conferir --inteiro; sombra --conferir --sobe "$inert"`
+
+**4. Sentido da base**
+
+Após a quitação, a base deve representar a árvore em que os **dois comandos pendentes rodaram**. O prefixo do bloco conserva seu resultado anterior. A correspondência exata entre HEAD e a árvore viva ensaiada é [nao verificado]. (bin/sombra.sh:203,510-518,648-656).
+
+Uma completa fracassada pode gravar base nova com pendência aberta e `STATUS=FALHOU`. Isso não libera pouso, pois a conferência exige OK antes de examinar qualquer diff. (bin/sombra.sh:578-589,628,639,709-712).
+
+**5. Decisão — continuar.** As trocas propostas acrescentam 11 linhas de instrumento, retiram duas e preservam a quantidade de linhas de teste. Execução dos testes e contagem final [nao verificado]. Nenhum arquivo alterado. [nao verificado]
 
 ## 30/12 09:13 · sessao e9eb06929b53 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -1601,179 +1752,4 @@ A porta do TXT tem carimbo próprio por empresa e competência. (app/folha/porta
 4. Incluir o ensaio completo sob demanda, a leitura dos alarmes pelo Code e os seis casos obrigatórios do contrato. (x_2_contrato.md:16,33,82-87)
 5. A economia efetiva e a recuperação da folga na grade permanecem [nao verificado]. O p95 conserva medições anteriores. (bin/crons_duracao.py:69-101)
 
-## 30/12 08:26 · sessao 59f693f8a553 · PWA-FILA-OFFLINE-400 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 5 | proximo: abrir construtor sobre a peça reduzida | onde: app/static/pwa.js:158
-
-**1. Regra viva:** o aval x_1 autoriza expressamente a construção que aguardava decisão de Ronald. `app/docs/CORTES.md:3710`
-O defeito existe. A fila apaga tanto o HTTP 400 quanto o HTTP 200 `ignorada_intervalo`. `app/static/pwa.js:158-175; app/api/views_core.py:677-691`
-A cura respeita a L-030, conservando a batida recusada e preservando o envio direto. `app/docs/LEIS.md:78; CLAUDE.md:124-125`
-
-**2. Escopo:** a sessão atende ao aval, inclusive o teto de 74/120 linhas, uma volta e o segundo defeito guardado no BACKLOG. `CLAUDE.md:277-281; app/docs/BACKLOG.md:2835`
-O rito previsto está correto. RED primeiro, mutantes, verificação Codex, inteira certificada, opus final e pouso num ato só. `CLAUDE.md:21-22,176-177; .claude/skills/cura-e-selos/SKILL.md:38-51; .claude/skills/raias-e-pouso/SKILL.md:46-49`
-
-**Observações**
-1. As 55 pessoas expostas superam o mínimo de 10 em risco. Perdas efetivas, dias e minutos [nao verificado]. `app/docs/BACKLOG.md:2835; app/docs/CORTES.md:3710`
-2. Registro do novo aval e do segundo defeito guardado [nao verificado]. A linha encontrada ainda aguarda Ronald. `app/docs/BACKLOG.md:2835`
-3. A recarga original aparece na cópia. A integração completa da peça vizinha reduzida [nao verificado]. `app/static/pwa.js:42,431; app/templates/ponto/bater_ponto_v2.html:369-373`
-4. Distinguir 403 cadastral de falha de autenticação e conservar respostas inconclusivas. `app/api/views_core.py:390-416; app/static/pwa.js:158-180`
-5. O aviso persistente exige inserir o indicador na tela v2 e comprovar sua volta após reabertura. `app/templates/ponto/bater_ponto_v2.html:122-131; app/static/pwa.js:184-203`
-
-## 30/12 08:25 · sessao a646cb8e97eb · HAIKU-OPERADOR-FAZ · verificador · origem=Code
-
-RESUMO: mesma classe sim | seguram 2 | reduzir | saldo 0 de produto e 0 de teste | proximo: isolar a confirmacao do fluxo anterior | onde: app/core/intake_operador.py:233
-
-**DECIDIDO PELA LEI — PARADA 3(c): reduzir | contestavel.** B1 repete a mistura de pessoas do laudo x_2. Há consertos locais que cabem no teto, mas a preservação das demais respostas não está demonstrada. `CLAUDE.md:224-235`; `app/core/intake_operador.py:225-243`.
-
-### 1. Julgamento pelo item (9)
-
-| Achado | Decisão | Precisa de erro do modelo? | A prévia revela o erro? |
-|---|---|---|---|
-| B1 | **SEGURA.** Pessoa diferente da pedida. | Não. O modelo pode corretamente omitir o colaborador que não encontrou, e o core conservar Ana. | Sim, mostra Ana. |
-| B5 | **SEGURA.** 30/12 não foi escrito nem veio de busca. | Não. Mesmo recebendo 30/01 corretamente, o core produz 30/12. | Sim, mostra 30/12/2026. |
-| B6 | **LISTA.** O `template_id` efetivamente veio de busca, embora incompatível com a ordem dos horários pedidos. | Sim, na cena descrita. O modelo precisa preparar com a candidata incompatível. | Não na fixture. O rótulo contém código e descrição, sem horários. |
-
-- B1 — `mensageria/nucleo/operador.py:25`; `app/core/intake_operador.py:122-140,225-243`.
-- B5 — `app/core/intake_operador.py:31-49,59-91,265`.
-- B6 — `app/core/intake_operador.py:142-150,180-188`; `app/core/tests/test_ia_operador.py:33`; `app/colaboradores/services/troca_pelo_chat.py:39-40`.
-- A apresentação dos três passa por `app/core/views_ia.py:1045-1047`. Ocorrência com Haiku real [nao verificado].
-
-### 2. Consertos locais dentro do teto
-
-**B1 — candidato de conserto.** Substituir integralmente a linha 233 de `app/core/intake_operador.py` por:
-
-```python
-        elif set(re.findall(r'\b(?:da|de|do|pra|pro) ([a-z]+)\b', sobra) + re.findall(r'^\s*([a-z]+)\s*[,.;!?]?\s*$', sobra)) - COMUNS - PRONOMES - set(RELATIVOS) - set(SEMANA) - set(ik._MES_POR_NOME) - set(NUMEROS) - set(FESTAS) - set(busca.palavras_do_nome(anterior.get('nome'))):
-```
-
-Conserva a linha 234. Saldo zero. Conferência estática com Ana Prado em curso (`app/core/intake_operador.py:23-24,225-243`):
-
-| Pedido | Resultado previsto |
-|---|---|
-| da joana amanha | Pergunta a pessoa. |
-| joana amanha | Pergunta a pessoa, inclusive se o modelo omitir o colaborador. |
-| ela amanha | Conserva Ana. |
-| troca pra 5x2 amanha | Conserva Ana, recebidos os trechos de escala e data. |
-| anaa amanha | Pergunta a pessoa. Hoje pode aceitar Ana por semelhança. |
-
-Há ainda uma regressão concreta nessa solução. «comeca amanha» deixa `comeca` na sobra e passa a perguntar a pessoa. Portanto, o candidato **não satisfaz a condição de preservar as demais respostas**. `app/core/intake_operador.py:23-24,138,227-234`.
-
-**B5 — recusar o trecho incompletamente interpretado.** Após `app/core/intake_operador.py:74`, inserir:
-
-```python
-    if re.search(r'\bmes (?:passado|que vem)\b', t) and any(isinstance(x, tuple) and len(x) == 3 and x[1] is None for x in ditos):
-        return []
-```
-
-Para alcançar também o trecho abreviado pelo modelo, substituir a linha 104 por:
-
-```python
-    sufixo = re.search(r'\b' + re.escape(t) + r'( do mes (?:passado|que vem))\b', _plano(frase)) if t else None
-    return (m[1] if m else '') + t + (sufixo[1] if sufixo else '')
-```
-
-Saem as linhas vazias 86, 141 e 151. Saldo zero. Os ordinais de mês que já são interpretados conservam suas tuplas de quatro elementos. `app/core/intake_operador.py:39-41,51-58`. Preservação integral das demais respostas [nao verificado].
-
-### 3. Testes dos consertos candidatos [nao verificado]
-
-Em `app/core/tests/test_ia_operador.py:253-263`, acrescentar à tabela `test_completa_ou_substitui_acao_aberta`:
-
-```python
-            ('joana amanha', self.joao.pk, 'joana', None, '2026-12-30'),
-            ('joana amanha', None, None, None, '2026-12-30'),
-            ('ela amanha', self.joao.pk, 'ela', self.joao.pk, '2026-12-30'),
-            ('troca pra 5x2 amanha', None, None, self.joao.pk, '2026-12-30'),
-            ('anaa amanha', self.joao.pk, 'anaa', None, '2026-12-30'),
-```
-
-Em `test_datas_soltas_e_ancora`, após `app/core/tests/test_ia_operador.py:296`:
-
-```python
-            ('dia 30 do mes que vem', ('2027-01-30', 'dia 30 do mes que vem'), None, ['data_inicio']),
-            ('dia 30 do mes que vem', ('2027-01-30', 'dia 30'), None, ['data_inicio']),
-```
-
-Na linha 298, trocar `return_value=True` por `return_value='plant' in frase`, permitindo alcançar a prévia indevida do B5 antes da cura.
-
-Retirar as sete linhas vazias 12, 13, 16, 19, 35, 38 e 63. Saldo zero. Nenhuma asserção retirada. Execução e contagem Git contra a base [nao verificado].
-
-### 4. Regra única
-
-**Não cabe com a semântica atual e a garantia de preservar respostas.** A mesma palavra desconhecida pode ser um nome alheio, um erro de digitação do nome anterior ou parte de uma instrução legítima. `app/core/intake_operador.py:122-140,225-243`.
-
-Uma regra literal de rejeição de toda palavra sem testemunha recusaria três das quatro continuações válidas da tabela existente: «pode ser amanha», «nela, amanha» e «comeca na segunda». `app/core/tests/test_ia_operador.py:258-261`.
-
-Além disso, retirar simplesmente os trechos fornecidos pelo modelo permite esconder a palavra problemática dentro de um trecho de data que o interpretador aceita parcialmente. `app/core/intake_operador.py:31-49,227-229,265`.
-
-Quantidade de recusas indevidas nos 100 pedidos [nao verificado].
-
-### 5. Menor pedaço independente
-
-- Botões Confirmar e Cancelar, com identidade da proposta. `app/templates/core/_copiloto.html:171-192`.
-- Consumo sob trava, recusa de proposta vencida e guarda de visibilidade no sim. `app/core/views_ia.py:916-934,166-167`.
-- Conservar a preparação anterior por `_completar_intake` e `_abrir_intake`, retirando a entrada do operador. `app/core/views_ia.py:948-976`.
-
-Esse recorte ainda precisa da prova integrada independente. Seu tamanho definitivo, impacto em produção e resultado das duas rodadas de 100 pedidos [nao verificado]. Os saldos zero acima referem-se aos consertos candidatos.
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 08:24 · sessao 8d0ec02314c4 · O280 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 4 | lista 2 | proximo: devolver ao dono com a sobra real por apurar | onde: app/ponto/turnos.py:1575
-
-**1. Bloqueios anteriores**
-
-- **B4 fechado.** Às 13:00, o mesmo dia permite separar o bloco. O fechamento posterior recupera 08:49–12:30 e a revisão preserva 13:00–16:46. São 221 + 226 = **447 minutos**. `app/ponto/turnos.py:402,1179,1575`
-- **B5 continua bloqueando.** 01:00–22:00 = 1.260 min. A saída provisória das 02:00:30 faz o juiz aceitar a continuidade. Ela vira órfã e 04:00 fecha o segundo bloco. Como ambos já estão fechados antes de `rever_apos`, resultam **1.380/0**, quando deveriam resultar **1.260/120**. A variante 02:30 Si permanece vulnerável. `app/ponto/turnos.py:1339,1547,1562,1575`
-- **Conserto B5:** consultar o juiz com a saída efetiva de cada bloco, incluindo os fechados antes das passagens posteriores. `app/ponto/turnos.py:1575-1587`
-
-**2. Sobra zero**
-
-- A recontagem reporta 192 dúvidas, distribuídas em 70 + 74 + 42 + 6, contra 1.822 abertos anteriormente. A sobra real está [nao verificado]. `x_6_medida_e_prova.txt:2-7`
-- A sonda possui verificações próprias e consegue retornar `SOBRA`. Entretanto, utiliza as batidas, papéis, dias, início da jornada e recusas produzidos pelo próprio código examinado. Também restringe o histórico a 12 dias anteriores à competência. `x_7_sonda.py:17-21,31-42,90-99,115-117`
-- **B7 — Falso zero.** Caso reproduzível por leitura: D 07:00 E, 10:00 S, 18:00 E, D+1 06:00 S. Ata de 18:00–06:00 com luz da saída incerta. O código disputa todas as marcas de D e abre também os 180 minutos claros da manhã. A sonda encontra `borda` na recusa e classifica a manhã como V1. `app/ponto/turnos.py:1748-1749,1589`, `x_7_sonda.py:84-85`
-- **Conserto B7:** circunscrever a incerteza às marcas efetivamente afetadas e recontar pelo fato bruto, com o histórico integral da porta. `app/ponto/turnos.py:1743,1749,1778`, `app/ponto/calculador/dia_e_pares.py:74`
-
-**3. Cinco pares de x_8**
-
-| Colaborador | Par que deixou de fechar | Julgamento pela regra |
-|---|---|---|
-| col302 | 28/09 01:04–06:00 | Herança da véspera depende do bloco anterior [nao verificado]. |
-| col382 | 26/09 21:25–23:05 | Dúvida na marca ou na ata [nao verificado]. |
-| col788 | 30/09 08:05–21:59 | Dúvida nas pontas [nao verificado]. |
-| col788 | 01/10 03:48–04:46 | Vão de 5h49min37s e envelope inferior a 26h favorecem a continuidade em 30/09. Exceções [nao verificado]. |
-| col868 | 02/10 19:01–03/10 01:08 | Virada compatível com L-085. Disputa efetiva [nao verificado]. |
-
-Faltam tipos gravados, demais batidas, atas, marcos e vínculos para julgar definitivamente os cinco. `app/docs/LEIS.md:119,121,122,155`
-
-**4. Revisão depois do fecho**
-
-- Uma passada em ordem basta se os pares físicos estiverem definitivos e cada dependência for recalculada. A propagação por `rever_apos` alcança o sucessor, inclusive quando este tinha motivo `continua` ou `separa`. Pode mudar seu dia. A seleção atual deixa escapar B5. `app/ponto/turnos.py:1575-1587`
-- **B8 — Perda da incerteza do início.** Sem marcos ou ata, D 01:00 E, 20:00 E, 21:00 S, D+1 02:00 E, 04:00 S. O mesmo dia permite fechar 20:00–21:00, mas o código fixa início às 20:00 e atribui os 120 minutos seguintes a D. Se a saída faltante fosse 19:00, o envelope alcançaria 27h e cortaria. Se fosse 05:00, a jornada das 20:00 seria nova. O dia dos 120 minutos permanece incerto. `app/ponto/turnos.py:398-402,1345-1347,1575`
-- **Conserto B8:** preservar a incerteza do início mesmo quando o dia do bloco já está determinado, propagando-a quando puder alterar o julgamento seguinte. `app/ponto/turnos.py:1345-1347`
-
-**5. Leitores atuais e prova**
-
-- Por leitura do patch, as mudanças ficam sob `jornada_v3` ou `separadores_v3`. Os parâmetros padrão preservam as respostas. O juiz do vão tem chamadas somente da porta nova e da bateria. `app/ponto/turnos.py:1193,1313,1562,1569,1735`
-- A porta nova consulta e imprime. Gravação em banco por essa porta não foi identificada. `app/ponto/calculador/dia_e_pares.py:69-83`, `app/ponto/management/commands/diff_calculador.py:63-75`
-- **B9 — Prova obrigatória incompleta.** O dado registra `cura_par1` com falha em `test_registro_por_sitio`. Há correção na allowlist, mas resultado posterior, suíte inteira, desempenho e igualdade da sombra nas quatro competências estão [nao verificado]. Completar a prova exigida no corte. `x_6_medida_e_prova.txt:15`, `app/ponto/tests/test_contract_no_batida_date.py:365`, `x_3_corte.txt:9,15`
-
-**6. Invariantes**
-
-- Repetições idênticas e embaralhamento são neutralizados por PK e ordenação. Recortar o universo de batidas pode mudar o resultado. `app/ponto/calculador/dia_e_pares.py:16-21,37-39`
-- O consumo das pontas e a remoção do turno incorporado protegem contra reutilização da mesma marca. Prova universal [nao verificado]. `app/ponto/turnos.py:801-880,1092-1101`
-
-**7. Casos 11 e 29**
-
-- **11 correto.** A saída das 06:00 e a entrada das 12:00 distam seis horas exatas. Os 180 minutos adicionais pertencem a D, preservada a recusa da segunda ata. `app/ponto/tests/test_o280_bateria_da_lei.py:6498`, `app/docs/CORTES.md:3554`
-- **29 correto.** A ata incompleta se abstém diante da saída gravada às 04:00. O par 23:00–04:00 fecha 300 minutos em D. `app/ponto/turnos.py:1805-1811`, `app/ponto/tests/test_o280_bateria_da_lei.py:6523`
-
-**8. Tetos e lista**
-
-- Pelo patch fornecido, entram **59 linhas de produto e 40 de teste** (39 da bateria + 1 da allowlist). Dentro do teto. `x_1_volta.patch:1`, `x_4_aval_da_volta.txt:1` [nao verificado]
-- Lista 1 — B6: registro literal do corte no pouso, conforme instrução recebida. `app/docs/CORTES.md:3553`, `app/docs/MAPA-JUIZES.md:45`
-- Lista 2 — Ampliar a verificação das pontas exatas nos demais casos da bateria. `app/ponto/tests/test_o280_bateria_da_lei.py:6581-6587`
-
-PERGUNTAS DE LEI: 0
-
-_8746 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8749 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
