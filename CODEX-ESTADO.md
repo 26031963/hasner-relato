@@ -1,7 +1,171 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 19:26** · publicado em **30/12/2026 19:26** (UTC-3)
+> Ultima resposta processada: **30/12/2026 19:30** · publicado em **30/12/2026 19:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 19:30 · sessao 8f1ca259fa27 · ACABAMENTO-DO-LAUDO-3012 · leitura · origem=Code
+
+RESUMO: achado | itens que cabem: 1, 2, 3, 4 (estimativa) | causa do None: confirmada | proximo: medir o caso e preparar RED | onde: app/escala/utils.py:1207,1377
+
+A causa está demonstrada no código. O caso individual do laudo e a quantidade em produção estão [nao verificado]. O anexo contém o aval, sem a sonda do colaborador.
+
+### 1. Busca e praça
+
+- A Central usa `#busca`, campo `q`, variável `f_q`, e `#f-praca`, campo `praca_id`, variável `f_praca`. A praça é um único ID. `app/templates/chamados/painel_gestao.html:147,199`; `app/chamados/views.py:852`.
+- A Resolver aceita o mesmo ID em `praca` e a busca em `q`. A Central busca também assunto e título, enquanto a Resolver procura nome ou CPF. `app/chamados/services/painel.py:118`; `app/chamados/views_resolver.py:141`; `app/core/filtro.py:153`.
+- O botão já nasce na abertura, mas seu endereço é montado a cada clique. O htmx troca somente `#lista-chamados`. `app/templates/chamados/painel_gestao.html:150,245,613`.
+- Alterar `abrirResolver`, depois da linha 625, acrescentando `q` e `praca`, lidos de `volta.searchParams.get('q')` e `volta.searchParams.get('praca_id')`. O endereço antigo está nas linhas 622–626. A volta já guarda os dois filtros. `app/templates/chamados/painel_gestao.html:615`.
+
+### 2. Vazio
+
+- A data efetiva já está em `filtros['de_data']`. `periodo_abertura` contém somente o início do período automático. `app/chamados/views_resolver.py:482,510`.
+- Início escolhido ou automático, sem fim: mostrar a frase nova. Com fim, inclusive início e fim juntos, ou sem período usando `ver_todos=1`: frase antiga. Praça ou busca sem correspondência seguem essa mesma regra. `app/chamados/views_resolver.py:151,482`; `app/templates/chamados/resolver.html:130`.
+- Data inválida é descartada e pode ativar o período automático. Praça inexistente ou fora do acesso é retirada do filtro. `app/chamados/views_resolver.py:133`; `app/chamados/services/resolver.py:119`.
+- O link superior está agora na linha 72. `ver_todos_url` retira os campos de data, acrescenta `ver_todos=1` e conserva `q`, `praca`, posto, empresa, lado e motivo. Reutilizá-lo no vazio com `data-navegar-lista`. `app/chamados/views_resolver.py:208,490`.
+- Preparar a data efetiva com `_dia(filtros['de_data'])` no contexto e apresentar com `date:"d/m/Y"`. `app/chamados/views_resolver.py:133,505`.
+- A Folha abre a gaveta da pessoa com os dois limites da competência. Usa outro vazio, “Nenhum caso em aberto neste filtro”. `app/templates/folha/_gestao_colunas.html:17`; `app/templates/folha/_gestao_lista.html:35`; `app/chamados/views_resolver.py:551`; `app/templates/chamados/partials/_resolver_pessoa.html:58`.
+
+### 3. O None
+
+- A cobertura parcial nasce com `missing=False`, `hora=None` e `dispensada`. O cartório conserva a marca na ata e o leitor a recupera. `app/escala/utils.py:1377`; `app/ponto/services/cartorio.py:633`; `app/escala/services/leitor_celula.py:185,208`.
+- `montar_realizado_grade(gd, marcos, chamados_dia=None)` perde `dispensada`. O previsto está em `hm = marcos[i].get('hora')`, já devolvido em `hora_marco`. `app/escala/utils.py:1178,1191,1207`.
+
+| Leitor | Apresentação atual |
+|---|---|
+| Calendário do Espelho | `None` — `app/templates/ponto/espelho.html:158` |
+| Cartões do Espelho | `None` — `app/templates/ponto/espelho.html:251` |
+| Calendário do colaborador | Omite o marco coberto, desenha batidas reais — `app/colaboradores/services/calendario.py:638,987`; `app/templates/colaboradores/partials/_calendario_grade.html:137` |
+| PDF do Espelho | Omite o marco coberto — `app/relatorios/pdf_espelho.py:581` |
+| Aplicativo, Espelho v2 | Devolve batidas reais, sem o marco coberto — `app/api/views.py:1470,1538,1606` |
+| Resolver e gaveta da Folha | Previsto correto, com “não bateu” — `app/chamados/services/resolver.py:360`; `app/templates/chamados/partials/_resolver_pessoa.html:135` |
+
+- **Cura:** transportar `dispensada` no adaptador e apresentar `hora_marco` seguido de “coberto” nos dois desenhos do Espelho. Preservar também a célula coberta na reconstrução da lista por conflito com sobras. `app/escala/utils.py:1207`; `app/ponto/services/espelho.py:792`; `app/templates/ponto/espelho.html:158,251`.
+- Manter `hora=None`, `missing=False` e `delta=None` preserva a ausência de batida real. O cartório grava `hora` como luz, o supra_juiz e os turnos a interpretam como batida. Alterar a hora na origem mudaria esse significado. `app/ponto/services/cartorio.py:753,1701`; `app/ponto/supra_juiz.py:104`; `app/ponto/turnos.py:2923`.
+- Contadores preservados: faltantes leem `missing`, hora extra lê `delta`, inteligência exclui dispensadas, bordas leem `n_ok` e Folha lê minutos. `app/ponto/views.py:172`; `app/ponto/janela_he.py:267`; `app/relatorios/furos.py:34`; `app/escala/services/leitor_celula.py:168`; `app/ponto/services/bordas_realizado.py:51`; `app/ponto/services/dia_pago.py:386`.
+- **Achado adicional:** uma lâmpada desconhecida, sem luz e sem `dispensada`, também pode produzir `None`. Esse caso exige identificação própria. `app/ponto/services/cartorio.py:715,980`; `app/escala/services/leitor_celula.py:185`.
+
+**Contagem em produção, somente leitura**, pela função efetivamente chamada pela tela (`app/ponto/views.py:160–165`; `app/ponto/services/espelho.py:1267`):
+
+```python
+agora = timezone.now()
+hoje = timezone.localtime(agora).date()
+for mes, ano in [(12, 2026), (1, 2027)]:
+    ini, fim = janela_fechamento(mes, ano, c.empresa)
+    dias = espelho_do_colab(c, hoje, ini, fim, ano=ano,
+                          modo_gestor=True, agora=agora)['dias']
+    total = sum(ini <= d['data'] <= min(fim, hoje)
+                and any(m.get('hora') is None
+                        for m in d['realizado_grade']) for d in dias)
+```
+
+Repetir para cada colaborador do universo escolhido e somar por competência. Unidade: pessoa-dia. Resultado real [nao verificado].
+
+### 4. As palavras
+
+- **Decidir/Validar no fio:** produzido em `app/chamados/services/tarefa_do_dia.py:951`, publicado em `app/folha/portas_retencao.py:404` e gravado em `RetratoFolha.linhas`, `app/folha/retrato_folha.py:1479`. Cobrar/Abrir estão no mapa histórico sem consumidor encontrado, na linha 1158.
+- Leitores: `link_do_endereco`, `texto_das_portas_gravadas`, Folha, bloco O que fazer e destrava. `app/chamados/services/tarefa_do_dia.py:1214`; `app/folha/portas_retencao.py:480`; `app/folha/views_gestao.py:60`; `app/folha/retrato_folha.py:610,1309`; `app/folha/fora_da_folha.py:362`.
+- Usar um formatador de apresentação pelo `acao` do endereço, preservando o rótulo dos demais atos. Aplicá-lo aos dois leitores citados. A busca textual encontrou comparação dos rótulos antigos nos testes e deduplicação por rótulo no produto. `app/folha/portas_retencao.py:477`. Igualdade em outros leitores [nao verificado].
+- Testes antigos: `app/chamados/tests/test_e3_leitores_c17_chamadores.py:131`; `app/folha/tests/test_os6_botao_do_dia_c2.py:291,346`; `test_os6_botao_do_dia_c3.py:277`; `test_dono_cadastral_do_dia.py:393,460`; `test_haiku_fora_da_folha.py:615`. Preservar os testes do gravado: `app/folha/tests/test_retrato_destinos_no_core.py:93,187`.
+- **Datas (ISO):** título e datas em `app/templates/folha/_retrato_o_que_fazer.html:44,47,61,87,94`. Gravadas em `app/folha/retrato_folha.py:1487`. Também aparecem em motivos diários e destrava (`:122,1323`), na Gestão, Retrato, Raio-X e PDF (`app/folha/views_gestao.py:50`; `app/folha/views_retrato.py:335,474,569`).
+- Reutilizar `core.filtro.br`, que já transforma ISO em DD/MM, na apresentação, inclusive como filtro de template. Manter as datas usadas nos recortes e endereços. Atualizar o comentário antigo do template, linha 20. `app/core/filtro.py:294`; `app/folha/retrato_folha.py:114,1323`.
+- Testes das datas: `app/folha/tests/test_retrato_folha_drawer.py:286,501`; `test_retrato_por_que_por_dia.py:401,416,482,517`.
+- **Do retrato lavrado:** literal de apresentação em `app/templates/folha/_retrato_o_que_fazer.html:29`, incluído por `app/templates/colaboradores/partials/painel_colaborador.html:26`. Teste específico do texto antigo [nao verificado].
+- **Nenhuma celula missing:** nasce em `app/folha/causas.py:113`, grava em `FechamentoMensal.causa_espelho`, `app/ponto/services/fechamento.py:1359,1451`. Exibição efetiva em `app/templates/folha/_gestao_pessoa.html:30`. Os leitores da coluna ocultam `sem_furo` (`:16`; `app/templates/ponto/_fech_linha.html:36`). Traduzir a evidência na apresentação, inclusive a antiga. Testes do gravado: `app/folha/tests/test_causas.py:124,254,1093,1196`.
+- **Relavra individual sem data registrada:** depende da ausência de `relavrado_em`, gravado em `app/ponto/services/he_pendente_lavrado.py:309`. Dois literais: `app/templates/ponto/gestao_he.html:56` e `app/ponto/views.py:844`. Teste antigo: `app/ponto/tests/test_tela_gestao_he.py:114,146`.
+
+### 5. julgamento_celula
+
+Nasce em `app/chamados/services/fabrica_da_celula.py:211,221` e passa à descrição e nota do chamado em `app/chamados/services/disputa_emissao.py:630,643,751`. Pode aparecer no detalhe do chamado, Fio, Atendimento, Histórico e gaveta da Resolver. `app/templates/chamados/detalhe.html:70`; `fio_colaborador.html:235`; `partials/modal_fio.html:504`; `partials/_resolver_pessoa.html:74`; `app/templates/relatorios/historico_chamados.html:135`. Ocorrência no caso do laudo [nao verificado].
+
+### 6. Testes vermelhos [nao verificado]
+
+- **1:** ampliar o navegador existente, trocando busca, praça e empresa com a lista ainda carregando. Conferir destino e volta. `app/chamados/tests/test_smoke_central_abre_resolver.py:44–70`. A permissão já tem teste em `app/chamados/tests/test_resolver.py:147`.
+- **2:** caso antigo encontrado por nome e praça após clicar em ver todos. Testar início automático, explícito, fim e ausência de período. `app/chamados/tests/test_resolver_lista.py:108–176`; navegador em `app/core/tests/test_smoke_resolver_lista.py:101,146`.
+- **3:** célula coberta, faltante e batida real juntas. Exigir marca preservada, previsto correto, hora real nula e “coberto” nos dois desenhos. Incluir sobra sobreposta. `app/escala/tests/test_realizado_grade.py:8`; `app/ponto/tests/test_impar_tela.py:58`; `test_cobparc_marco_no_periodo.py:177`.
+- **4:** foto antiga renderizada com os rótulos novos, datas corretas e endereço preservado. Evidência antiga mostra frase nova. HE testa tela e PDF. `app/folha/tests/test_retrato_folha_drawer.py:501`; `test_gestao_atos.py:102`; `app/ponto/tests/test_tela_gestao_he.py:114,146`.
+
+### 7. Arquivos e teto
+
+| Item | Arquivos de produto | Produto/teste, estimativa | [nao verificado]
+|---|---|---:|
+| 1 | `painel_gestao.html:625` | 4/15 |
+| 2 | `views_resolver.py:510`, `resolver.html:130` | 6/20 |
+| 3 | `escala/utils.py:1207`, `ponto/services/espelho.py:799`, `ponto/espelho.html:158,251` | 8/40 |
+| 4 | Leitores e templates listados acima | 32/50 |
+
+Total estimado: **50 de produto e 125 de teste**, dentro do teto [nao verificado]. O item 3 pode subir separado dos demais, pois os seus sítios de alteração são próprios. [nao verificado]
+
+### 8. Obras vivas e conferência
+
+- Folha: gaveta compartilhada já presente na cópia. Conferir integração com `app/docs/CORTES.md:3785,4070`. Situação do c60 no ar [nao verificado].
+- Resolver Mostra a Causa: mexe na apresentação da lista e da gaveta, inclusive `resolver_caso.py` e `resolver_lavrado.py`. `app/docs/CORTES.md:4074–4084`.
+- Central fatia 3: altera barra e lista do mesmo painel, preservado o transporte de filtros aprovado em `app/docs/CORTES.md:3831,3988`.
+- O aval é compatível com fonte única, apresentação sem recálculo e RED primeiro. `CLAUDE.md:11–25,128`; `app/docs/LEIS.md:60`; `.claude/skills/cura-e-selos/SKILL.md:13`.
+- Registros do aval: painel inicial, pessoas em Sem causa com descrição, 42 chamados e volta da HE para Folha. Dados quantitativos [nao verificado].
+
+### 9. Perguntas de lei
+
+**0.** O formato DD/MM foi autorizado no aval atual. Falta a sonda do caso individual para fechar o item 3, conforme `CLAUDE.md:49`.
+
+## 30/12 19:28 · sessao 373d394cd695 · - · - · origem=Ronald (tmux)
+
+- Rótulos dos atos gravados nas fotos nascem em `app/chamados/services/tarefa_do_dia.py:951`, chegam a `app/folha/portas_retencao.py:404` e `app/folha/retrato_folha.py:1479`. Formatar pela ação em `link_do_endereco` e `texto_das_portas_gravadas` cobre os leitores vivos e antigos, preservando a foto e a URL. O mapa de Cobrar/Abrir está sem consumidor atual (`retrato_folha.py:1158`). Não encontrei comparações de igualdade com os quatro textos em produto.
+- Datas aparecem no mapa `retrato_folha.py:103`, gaveta `app/templates/folha/_retrato_o_que_fazer.html:44,47,61,87,94`, destrava `retrato_folha.py:1323`, tabela, Raio X e PDF `app/folha/views_retrato.py:335,474,569`, Gestão `app/folha/views_gestao.py:50`. Formatar DD/MM após recortar e antes de desenhar.
+- Evidência nasce em `app/folha/causas.py:113`, grava em `app/ponto/services/fechamento.py:1359,1451`, aparece em `app/templates/folha/_gestao_pessoa.html:30`. Os demais leitores ocultam `sem_furo` (`_gestao_pessoa.html:16`, `app/templates/ponto/_fech_linha.html:36`). Traduzir a evidência na exibição atende também fotos antigas.
+- Cabeçalho da foto `app/templates/folha/_retrato_o_que_fazer.html:29`. Texto HE literal `app/templates/ponto/gestao_he.html:56` e `app/ponto/views.py:844`; depende da ausência de `relavrado_em`, lido de `app/ponto/services/he_pendente_lavrado.py:326`.
+- `julgamento_celula` nasce em `app/chamados/services/fabrica_da_celula.py:211,221`, entra na descrição e nota em `app/chamados/services/disputa_emissao.py:751,630,643`. Pode aparecer nos detalhes, Fio, Atendimento, Histórico e gaveta da Resolver (`app/templates/chamados/partials/_resolver_pessoa.html:74,129`). Exibição efetiva no caso raspado [nao verificado].
+- Para RED, fotos antigas sem alteração do JSON, rótulos e URLs, datas em HTML/PDF e associação motivo/dia (`app/folha/tests/test_dono_cadastral_do_dia.py:452`, `test_retrato_por_que_por_dia.py:401,416,482,517`, `test_retrato_folha_drawer.py:286,501`), evidência (`test_gestao_atos.py:102`), atualização literal HE (`app/ponto/tests/test_tela_gestao_he.py:114,146`). Estimativa do item 4 de 20–32 linhas de produto e 30–50 de teste [nao verificado].
+- Obra viva Resolver MOSTRA A CAUSA trata frases e posição do cabeçalho (`app/docs/CORTES.md:4074-4084`). Item 4 não depende dela.
+
+## 30/12 19:28 · sessao 23212860e4c2 · - · - · origem=Ronald (tmux)
+
+- A causa é confirmada no código: `escala/utils.py:1377-1382` cria a marca dispensada sem hora real. `ponto/services/cartorio.py:633-634,751-764` lavra a marca sem luz, e `escala/services/leitor_celula.py:185-209` a recupera. `montar_realizado_grade`, em `escala/utils.py:1178-1209`, descarta `dispensada`. O previsto já está em `hm` e `hora_marco`.
+- Calendário e cartões do Espelho mostram `None` em `templates/ponto/espelho.html:158,251`. PDF omite o marco coberto, pois desenha batidas reais, sobras e isenção (`relatorios/pdf_espelho.py:581-613`). Aplicativo também usa batidas reais (`api/views.py:1470-1485,1538,1606`). Calendário do colaborador extrai apenas faltantes da grade (`colaboradores/services/calendario.py:638-640,987-1006`) e desenha batidas (`templates/colaboradores/partials/_calendario_grade.html:137-142`). Resolver exibe “não bateu” e a hora prevista (`chamados/services/resolver.py:360-388`, `templates/chamados/partials/_resolver_pessoa.html:135-136`).
+- Cura: transportar `dispensada` no adaptador, conservar `hora=None` e usar `hora_marco` com “coberto” no desenho. Preservar cobertas na reconstrução por conflito com sobras (`ponto/services/espelho.py:792-799`). Alterar a hora real na origem inventaria luz na ata (`cartorio.py:751-764`) e batida para `ponto/supra_juiz.py:104-111` e `ponto/turnos.py:2923-2930`.
+- A cura preserva valores, tipos, faltas e deltas. O contador da ata exclui dispensadas (`escala/services/leitor_celula.py:168`), inteligência exclui pelo leitor de marcos (`inteligencia/calculadores.py:57-70`, `relatorios/furos.py:34-36`), folha lê minutos (`ponto/services/dia_pago.py:386-419`), bordas lê `n_ok` (`ponto/services/bordas_realizado.py:51-52`).
+- Contagem em produção: `ini,fim=janela_fechamento(mes,ano,c.empresa)` e `dias=espelho_do_colab(c,hoje,ini,fim,ano=ano,modo_gestor=True,agora=agora)['dias']`. Somar, para cada colaborador e competência, os dias no intervalo `ini <= d['data'] <= min(fim,hoje)` com `any(m.get('hora') is None for m in d['realizado_grade'])`. Mesma chamada da tela (`ponto/views.py:160-165`), mesmo recorte (`ponto/janelas.py:66-70`). Quantidade [não verificado].
+- Outra origem possível de `None` é lâmpada desconhecida, sem luz e sem dispensada (`ponto/services/cartorio.py:715-716,980-989`, `escala/services/leitor_celula.py:185-187`). Causa do caso particular do laudo [não verificado].
+- RED: extensão de `escala/tests/test_realizado_grade.py:8-35`, marcando dispensada, hora prevista, hora real nula e mantendo os demais campos. Renderizar as duas cascas do Espelho no molde `ponto/tests/test_impar_tela.py:58-73`; testar também o conflito com sobra. Contagens já seladas em `ponto/tests/test_cobparc_marco_no_periodo.py:177,188,311,400,405,461`.
+
+## 30/12 19:28 · sessao cba3050bfe0e · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: verde | proximo: certificação pelo Code e opus final | onde: bin/commit_msg.sh:52
+
+**Decisões entregues**
+
+- H-7 — cobrança após o B3, na main da casa, usando o juiz do HEAD aprovado e a árvore do índice. Sem recibo verde, o merge é recusado com a razão. `bin/commit_msg.sh:51-60`
+- H-9 — ocasião da bateria, dispensa escrita, inteira a cada sete dias e cobrança no merge documentadas. `.claude/skills/suite-e-pistas/SKILL.md:23-24`
+
+**RED e cinco defeitos plantados**
+
+| Defeito | Caso que o pegou |
+|---|---|
+| Suprimir a cobrança | Sem recibo, linha 151 |
+| Cobrar outra árvore | Recibo válido, linha 153 |
+| Cobrar em cópia | Linha 152 |
+| Cobrar em outro ramo | Linha 152 |
+| Usar juiz da candidata | HEAD sem juiz, linha 154 |
+
+Todos devolveram rc 1 no bloco isolado de `bin/tests/test_hook_mensagem_em_toda_copia.sh:126-154`. O RED original também devolveu rc 1. Após a cura, rc 0. Certificação oficial e integração com o juiz real [nao verificado].
+
+O selo integral ficou pendente por executar `git commit` e consultar hooks instalados (`bin/tests/test_hook_mensagem_em_toda_copia.sh:28,61,99`). As asserções anteriores foram preservadas. `bash -n` e `git diff --check` passaram.
+
+**Teto**
+
+| Grupo | Linhas |
+|---|---:|
+| Ferramenta e texto | 12/17 |
+| Teste | 30/30 | [nao verificado]
+
+**Cabeçalho proposto para `bin/volta_intermediaria.sh:6`**
+
+```bash
+# Pre-opus roda a bateria e a suite inteira com motivo. No pouso, suite inteira e bateria por selo, ate o fim. [nao verificado]
+# Inteira na fatia inicial, se mudar a porta, diff ilegivel ou ultima inteira verde ausente ou com mais de 7 dias. [nao verificado]
+# Dispensa com nome e motivo no recibo da arvore, cobrado no merge da main da casa. O tempo sai na ultima linha do log.
+```
+
+Diff entregue na cópia, sujeito ao rito de mão única e APROVA-DIFF (`CLAUDE.md:352-354`).
 
 ## 30/12 19:26 · sessao 1c37225c0f97 · - · - · origem=Ronald (tmux)
 
@@ -489,122 +653,4 @@ Na BASE, os RED esperados são as comparações das frases antigas com as autori
 
 Sintaxe dos quatro arquivos conferida por AST. RED, mutantes e suíte **[nao verificado]**, conforme o rito. [nao verificado]
 
-## 30/12 19:05 · sessao 15c87fc9c8e6 · CONSTRUTOR-FORA-DA-VPS-1012-0352 · leitura · origem=Code
-
-RESUMO: achado | bloqueia 4 | proximo: corrigir e reconferir | onde: x_5_ensaio.sh:52-70
-
-### Conferência dos comandos Docker
-
-| x_5_ensaio.sh | Comando | Veredito |
-|---|---|---|
-| :13-14 | `ps`, `container inspect`, `image ls` | Seguro, somente leitura. A fotografia das imagens perde as etiquetas. |
-| :23,25 | `inspect` | Seguro, confere o proprietário. |
-| :26 | `container rm -f` | Protegido pela etiqueta, mas consulta e remoção são operações separadas. |
-| :26 | `image rm --no-prune` | Preserva imagens-pai e camadas compartilhadas referenciadas pela casa. |
-| :26 | `network rm`, `volume rm` | Protegidos pela etiqueta; mesma ressalva de concorrência. |
-| :42,44 | `info`, `container inspect` | Somente leitura. |
-| :45 | `ps`, `image ls`, `network ls`, `volume ls` | Somente leitura; detecta nomes anteriores. |
-| :47-50 | `image inspect` | Preserva as três imagens de origem; falha de inspeção pode passar nas linhas 49-50. |
-| :55 | `inspect` | Verifica ausência, mas não reserva o nome. |
-| :57 | `run` | Nome próprio, etiqueta, sem download, sem porta publicada. Depende da propriedade da rede e dos volumes. | [nao verificado]
-| :65-66 | `ps`, `stats` | Somente leitura, limitado pela etiqueta. |
-| :101 | `build` | Etiquetas `pele/a` e `pele/b`; pode sobrescrever etiqueta concorrente. Rede do RUN desabilitada. |
-| :102 | `image inspect` | Somente leitura. |
-| :107-108 | `network create`, `inspect` | Criação própria pretendida. `Internal` sozinho não comprova isolamento do host. |
-| :109 | `volume create` | **Risco.** Docker pode devolver volume preexistente com o mesmo nome. |
-| :111,114-117 | `exec` | Alvos do ensaio, sujeitos à propriedade dos nomes. |
-| :118 | `exec`, `cp`, `cp` | Cópia de estáticos entre contêineres do ensaio. |
-| :122-125 | `cp`, `exec`, `exec`, `exec` | Configuração e recarga exclusivamente no `pele-caddy`, se próprio. |
-| :130,132,135 | `exec` | Inicialização, cliente e morte de worker dentro do ensaio. |
-| :138-139,141-142 | `exec` | Comando longo e verificações dentro do ensaio. |
-| :143 | `stop` | Para os dois nomes A, sem conferir novamente a propriedade. |
-| :144 | `exec` | Cliente do ensaio. |
-| :145 | `start` | Religa os dois nomes A, sem conferir novamente a propriedade. |
-| :146 | `stop` | Para os dois nomes B, mesma ressalva. |
-| :148,150-151,153 | `exec` | Defeitos plantados dentro dos contêineres próprios, condicionados à propriedade. |
-| :154 | `cp`, `cp` | Copia arquivos da área do ensaio. |
-| :155-157 | `exec`, `exec`, `exec` | Encerramento e contagem dentro do ensaio. |
-
-### Quatro bloqueantes
-
-1. **Propriedade e interrupção.** Os nomes diferem dos da produção e variáveis vazias são barradas em parte por `set -u` e `reg`. Porém, a trava é por diretório, os nomes são fixos e existe intervalo entre inspeção e criação. SIGKILL ou queda pode deixar recursos e operações do daemon em andamento. A próxima rodada recusa os nomes restantes. A limpeza pode devolver 75 mesmo com erro. (x_5_ensaio.sh:2,6,19-40,45-57,101,107-109)
-2. **Isolamento e credenciais.** Os containers recebem senhas inventadas, sem bind da casa. O banco publicado da produção está no loopback, mas o Caddy publica 80/443 no host. Alcance pelo gateway da rede interna [nao verificado]. O cliente Docker pode ler sua configuração habitual, inclusive proxies. A imagem-base usa `COPY . .` e seu ambiente e conteúdo reais [nao verificado]. O `.dockerignore` de `app/` não governa o contexto `$p`. (x_4_compose.txt:16-17,60-62; x_5_ensaio.sh:10-11,73-77,99-109; app/Dockerfile:40; app/.dockerignore:11-22) [nao verificado]
-3. **Prioridade da máquina.** O monitor pede saída 75 quando encontra ocupação. `pgrep` não casa normalmente com o próprio roteiro, mas pode casar com o lançador local de uma suíte remota. Pode perder chamadas locais por outro caminho. A casa já identifica ocupação por trava, inclusive fila. A reserva `vm_reservada` e a coordenação com todos os lançadores [nao verificado]. Falta garantir a entrega da máquina após a limpeza. (x_5_ensaio.sh:52-69; bin/trava_teste.sh:11-22,235-275; bin/suite.sh:827,888; bin/sombra_trava.sh:2-14; bin/suite_impacto_host.sh:16-55; eval/noturno.py:56-83)
-4. **Recursos.** Os limites simultâneos dos contêineres somam **4.288 MiB**, nos processadores 4-7, corretamente separados de 0-3. Trabalho do host e daemon pode consumir outros processadores. O disco raspado mostra 241G usados e 74G disponíveis: a fórmula considera 315G, permitindo aproximadamente 11G adicionais, contra 21G pelo total bruto de 328G. É conservadora pelo total bruto e a reserva inicial de 8 GiB cabe. Porém, é previsão sem teto de escrita. O intervalo de amostragem e uma operação longa permitem ultrapassar 80%. (x_2_maquina.txt:39-45,53-56; bin/recursos.sh:39-41; x_5_ensaio.sh:53-70,101,110-149)
-
-### TROCAS
-
-- **x_5_ensaio.sh:5** — antigo `cd "$(dirname "$0")"` → novo `cd -P -- "$(dirname "$0")"; [[ $PWD == /home/ronald/saas-hasner/logs/CONSTRUTOR-FORA-DA-VPS/pele ]] || exit 2`. Evita rodar em outra pasta e perder a exclusão mútua.
-- **x_5_ensaio.sh:11** — antigo `unset DOCKER_CONTEXT` → novo `unset DOCKER_CONTEXT DOCKER_TLS_VERIFY DOCKER_CERT_PATH; mkdir -m 700 "$d/docker"; export DOCKER_CONFIG="$d/docker"`. Evita usar configuração Docker habitual.
-- **x_5_ensaio.sh:14** — antigo `snapi() { docker image ls -aq --no-trunc | sort -u; }` → novo `snapi() { docker image ls -a --no-trunc --format '{{.Repository}}:{{.Tag}} {{.ID}}' | sort -u; }`. Detecta perda ou troca de etiqueta.
-- **x_5_ensaio.sh:13** — antigo `{{.Id}} {{.Name}} {{.State.StartedAt}}` → novo `{{.Id}} {{.Name}} {{.Image}} {{.State.Status}} {{.State.StartedAt}}`. Detecta parada e troca de imagem.
-- **x_5_ensaio.sh:49** — antigo `[[ -z $(docker image inspect "$base" --format '{{range $k,$v := .Config.Volumes}}{{$k}}{{end}}') ]]` → novo `vols=$(docker image inspect "$base" --format '{{range $k,$v := .Config.Volumes}}{{$k}}{{end}}'); [[ -z $vols ]]`. Impede aceitar inspeção que falhou.
-- **x_5_ensaio.sh:109** — antigo `docker volume create --label "$owner" "$n"` → novo `docker volume create --label "$owner" "$n"; [[ $(docker volume inspect "$n" --format '{{index .Labels "pele.run"}}') == "${d##*/}" ]]`. Recusa reutilização de volume alheio.
-- **x_5_ensaio.sh:34** — antigo `if ((erro && rc!=75));` → novo `if ((erro));`. Impede apresentar limpeza defeituosa como saída normal 75.
-- **x_5_ensaio.sh:35** — antigo `rm -rf -- "$d"` → novo `((erro)) || rm -rf -- "$d"`. Preserva o inventário para recuperação.
-- **x_5_ensaio.sh:70** — antigo `guard 8388608` → novo `taskset -pc 4-7 "$$" >/dev/null; guard 8388608`. Restringe o trabalho do lançador e seus filhos; o daemon permanece separado.
-
-As trocas reduzem o risco, mas ainda é necessário fechar a propriedade por identidade, a recuperação após queda, o isolamento do host, a prioridade da fábrica e o limite de disco. **Ensaio ainda sem verde.** (x_5_ensaio.sh:16-70,99-109) [nao verificado]
-
-## 30/12 19:05 · sessao b81562477e9b · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: achado | proximo: encaminhar a implementação dos controles de pouso para revisão autorizada | onde: bin/suite_impacto_host.sh:68
-
-Posso ajudar a especificar e revisar os contratos de execução, contagem e recibo. Nesta rodada, nenhuma alteração foi aplicada aos scripts ou testes [nao verificado]. [nao verificado]
-
-H-1 a H-9 permanecem pendentes. Não executei testes nem alterei a cópia. [nao verificado]
-
-## 30/12 19:04 · sessao 601423e51a81 · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: achado | proximo: construir e verificar os tres arquivos | onde: bin/selos_pouso.py [nao verificado]
-
-A construção e os testes permanecem pendentes. Nenhuma alteração foi realizada. [nao verificado]
-
-## 30/12 19:04 · sessao 3a338d97c71c · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO e opus verificar | onde: app/chamados/services/acoes_chamado.py:35
-
-Cura escrita na cópia, sem commit. Execução da suíte e dos mutantes [nao verificado]. [nao verificado]
-
-## G-1 a G-6
-
-- **G-1.** Assinatura única do quadro inteiro, construída com os objetos apresentados na gaveta. `app/chamados/services/acoes_chamado.py:341`, `app/chamados/services/resolver_caso.py:425`.
-- **G-2.** Posto, colaborador e alertas protegidos até a decisão. Uma transferência durante a espera exige nova abertura. `app/chamados/services/acoes_chamado.py:55`, `app/chamados/services/fio.py:978`.
-- **G-3.** Frase histórica compartilhada pela tela, nota e duas auditorias. `app/chamados/services/acoes_chamado.py:335`, `app/chamados/services/acoes_chamado.py:405`.
-- **G-4.** Sem batidas de pé, sobra Responder e encerrar. Aceite direto é recusado e o encerramento reconfere a ausência. `app/chamados/services/resolver_caso.py:439`, `app/chamados/services/fio.py:989`, `app/chamados/services/fio.py:1294`.
-- **G-5.** `resolver_caso` e `fio` acessam `_quadro_gps` pelo módulo já importado. Os demais imports usam símbolos existentes de `colaboradores.models` e `ponto.services.geofence`. `app/chamados/services/acoes_chamado.py:60`, `app/chamados/services/acoes_chamado.py:343`.
-- **G-6.** Testes escritos com controle do quadro intacto, relógio fixo e segunda conexão. `app/chamados/tests/test_resolver_atos.py:225`, `app/chamados/tests/test_resolver_atos.py:529`.
-
-## Ordem das travas
-
-Posto → Colaborador → Disputa → Chamado → Alertas por PK → Batida na recusa.
-
-A porta global reserva também a etapa Pergunta quando solicitada. `app/chamados/models.py:3264`, `app/chamados/services/acoes_chamado.py:62`, `app/chamados/services/acoes_chamado.py:351`, `app/ponto/registro_batida.py:354`.
-
-Nos escritores examinados, a edição do posto precede a atuação sobre o colaborador, e a edição da batida trava primeiro o colaborador. O reconciliador de alertas escreve somente o carimbo do alerta. A ordem interna das linhas do seu UPDATE em lote permanece [nao verificado]. `app/colaboradores/services/feriado_do_posto.py:348`, `app/ponto/services/flip_batida.py:30`, `app/ponto/management/commands/reconciliar_alertas_geofence.py:52`.
-
-## Seis defeitos a plantar
-
-| Mutante | Teste e RED esperado | [nao verificado]
-|---|---|
-| 1. Voltar à assinatura dos IDs de pé | `test_resolver_atos.py:225` — o ato sobre quadro alterado retorna sucesso. |
-| 2. Omitir a frase histórica na tela ou na trilha | `test_resolver_atos.py:305` — falha a conferência da frase. |
-| 3. Oferecer aceite com zero batidas | `test_resolver_decide.py:619` — falha a lista de atos esperados. |
-| 4. Remover a guarda do aceite direto | `test_resolver_atos.py:246` — o POST vazio retorna sucesso. |
-| 5. Remover a reconferência ao encerrar | `test_resolver_atos.py:246` — encerra após a devolução da batida. |
-| 6. Retirar a trava do posto ou do alerta | `test_resolver_atos.py:529` — a segunda conexão consegue alterar a linha. |
-
-## Apetite
-
-Contagem conferida por `git diff --numstat` contra `03d1f1b5b8bbbac66e43c0db2fc2432d75bb15b2`.
-
-| | Entradas | Teto | Saldo |
-|---|---:|---:|---:|
-| Produto | 156 | 165 | 9 |
-| Testes | 220 | 220 | 0 | [nao verificado]
-
-`git diff --check` e análise sintática dos cinco arquivos Python passaram. Certificação funcional pelo Code e pelo opus [nao verificado].
-
-**PERGUNTAS DE LEI: 0**
-
-_8939 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8943 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
