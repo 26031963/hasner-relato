@@ -1,7 +1,71 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 10:29** · publicado em **30/12/2026 10:28** (UTC-3)
+> Ultima resposta processada: **30/12/2026 10:31** · publicado em **30/12/2026 10:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 10:31 · sessao d4a685b37384 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
+
+RESUMO: achado | proximo: mover os 12 nomes e provar as tres memorias | onde: app/chamados/services/fio.py:258
+
+**1. Decisão**
+
+- A proposta elimina todas as linhas `RISCO-x-carregado` do elo 2 por construção. `x_2_medida.txt` (anexo).
+- Manteria os 12 nomes juntos. `aberta_do_container`, `_confirmacao_mais` e `identidade_confirmada` são dependências das funções deslocadas. `fio.py:226,931`.
+- `perguntas_para_conferir_data` também precisa sair. O core pode carregar validação posteriormente pelo upload de foto. `app/api/foto_recebida.py:62`, `app/chamados/services/validacao.py:52`.
+- Sobram três riscos condicionais em `views_disputa_admin.py:11-12`. As rotas do core não passam por essa view. `app/api/urls_core.py:7-20`. Alcance por cron [nao verificado].
+
+**2. Assinaturas durante a publicação**
+
+- A batida chega a `contrato_de_saida`, às guardas, ao dedup e à costura. Nenhuma dessas funções pertence às 12 deslocadas. `app/api/views_core.py:759-762`, `app/chamados/models.py:3487,3510,3514,3548,3584,3632,3646`.
+- O upload de foto chama `validar_pergunta` sem os novos argumentos da Resolver. `app/api/foto_recebida.py:96`.
+- Não encontrei incompatibilidade demonstrável nesses caminhos. A comparação das assinaturas com o commit no ar permanece [nao verificado]. [nao verificado]
+
+**3. Imports de `disputa_vista.py`**  
+Caminhos abaixo relativos a `app/chamados/services/`. `Topo` e `local` indicam onde importar.
+
+- `disputa_do_colaborador` — nenhum import. `fio.py:213`.
+- `aberta_do_container` — nenhum import. `fio.py:217`.
+- `disputa_da_reabertura_no_chamado` — local: `models.DisputaSupervisao`, `fio._disputa_do_chamado`, `fio.disputa_fechada_da_reabertura_admin`. `fio.py:221-229`.
+- `perguntas_mudas_vivas` — local: `models.DecisaoPergunta`, `models.perguntas_vivas_de`, `juizes.pergunta_respondida`. `fio.py:913-917`.
+- `_confirmacao_mais` — topo: `json`, `hashlib.sha256`. `fio.py:885-889`.
+- `identidade_confirmada` — local: `fio.chamado_que_lista`, `acoes_chamado.resposta_vista`. `fio.py:924-926`.
+- `previa_perguntas` — local: `apresentacao_resposta.RespostaParaTela`. `fio.py:929-931`.
+- `perguntas_para_conferir_data` — local: `django.db.models.Q`, `juizes.pergunta_viva`, `fio._perguntas_das_disputas_do_fio`, `fio.data_do_fato_de`. `fio.py:934-946`.
+- `orfaos_com_marcos_a_perguntar` — topo: `models.PerguntaDisputa`, `juizes.dia_do_fato`. Local: `defaultdict`, `LinhasLidas`, `_MOTIVO_POR_MARCO`, `ponto.marcos.marco_sem_par_do_chamado`, `disputa_emissao.cobra_marcos_da_ata`, `_ja_perguntou`, `_ata_do_dia`. `disputa_emissao.py:1609-1645`.
+- `pendentes_do_questionario` — local: `models.PerguntaDisputa`, `models.pergunta_viva`, `juizes.q_nao_respondida`. `disputa_emissao.py:2031-2036`.
+- `pode_admin_disputa` — nenhum import. `app/chamados/utils.py:90-91`.
+- `pode_reenviar_questionario` — local: `colaboradores.mixins.tem_acao`, `colaboradores.services.desligamento.esta_desligado`, `chamados.utils.pode_agir_chamado`. `app/chamados/utils.py:76-87`.
+
+Atenção à carga de `disputa_emissao` durante os models. `app/chamados/models.py:5613-5625`. Manter `ponto.marcos` local é obrigatório pelo selo de direção. `app/core/tests/test_contract_direcao_a16.py:112-121`.
+
+**4. Trocas de produção e testes** [nao verificado]
+
+Usaria `import chamados.services.disputa_vista as disputa_vista` no topo dos chamadores e `disputa_vista.<nome>` nas chamadas, evitando reexportações dos nomes antigos.
+
+- `fio.py:247,249,258,261` — substituir imports deslocados. Qualificar chamadas em `663,870,903,910,921,961,971`.
+- `acoes_disputa.py:15-18` — substituir imports. Qualificar chamadas em `132,289,290,325,335,350`.
+- `resolver_caso.py:27,31` — substituir imports deslocados, conservar `recusa_de_area`. Trocar `fio.<nome>` e chamadas diretas em `320-373`.
+- `disputa_emissao.py:2060` — `pendentes_do_questionario` → `disputa_vista.pendentes_do_questionario`.
+- `validacao.py:52,1186,1187,1253` — substituir import e qualificar as três chamadas.
+- `app/chamados/views.py:30,31,35,831,1072,1569,1578,1597,1600,1603` — redirecionar os cinco nomes deslocados, conservar `prepara_formulario_da_pergunta`.
+- `app/chamados/views_resolver.py:351,554` — `validacao.identidade_confirmada` → `disputa_vista.identidade_confirmada`.
+- `app/chamados/tests/test_resolver_validacao_lote.py:16,36` — acrescentar import e fazer a mesma troca.
+- `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:348,349,355,357` — trocar os quatro caminhos de `funcao()` por `chamados/services/disputa_vista.py`. Injetar namespace `disputa_vista` nos ambientes de `353-359,380-382`.
+- `app/folha/tests/test_os6_botao_do_dia_c2.py:183-184` — carregar `aberta_do_container` do arquivo novo, no namespace injetado de `disputa_vista`.
+- `app/folha/tests/test_os6_botao_do_dia_c5.py:113-130` — injetar o mesmo namespace no `ambiente`. O extrator AST ignora imports de topo. `app/chamados/tests/e4_apoio.py:14-20`.
+
+**Registros**
+
+- Mapa: inscrever `@bolha chamado`, `@entra`, `@sai`, `@invariante`. Declarar `@chama` para as dependências inscritas e para o novo módulo nos consumidores inscritos. `app/core/mapa/contrato.py:15-24`, `bin/gerar_mapa.py:28-45,65-79`.
+- Juízes e portas: nenhum dos 12 nomes consta nos registros pesquisados. Novas entradas necessárias [nao verificado].
+- `CLASSIFICAR`: nenhuma troca literal dos nomes deslocados encontrada. Recenso [nao verificado]. `app/core/tests/test_medida_turno_do_par.py:312,636`.
+- Allowlists: nenhuma entrada necessária identificada. Selos [nao verificado].
+
+**5. Nome**
+
+`disputa_vista.py` serve. Representa leitura, seleção e guardas da apresentação da disputa, coerente com `resolver_caso.py:3-7` e `apresentacao_resposta.py:8-9`. O glossário adota o conceito de projeção de leitura. `app/docs/GLOSSARIO.md:23`.
+
+**Parecer:** aprovar o desenho para construção. A cópia está sem histórico Git, e a suíte, o selo de importação e a reprodução das três memórias permanecem [nao verificado]. [nao verificado]
 
 ## 30/12 10:29 · sessao 40ea49509271 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -1246,75 +1310,4 @@ RESUMO: verde | divergencias 0 | observacoes 3 | proximo: juntar a fatia 2 e cum
 2. O código da nova volta, suas provas, desempenho e ausência de consumidores em produção estão [nao verificado].
 3. Os 18 casos indeterminados devem conservar destino registrado. A distribuição das 32 sobras por colaborador e competência está [nao verificado]. x_3_pergunta.md:1; CLAUDE.md:263-270.
 
-## 30/12 09:17 · sessao e3cb2b29d31e · PWA-FILA-OFFLINE-400 · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 9 | proximo: corrigir aviso, motivo e confirmação | onde: app/static/pwa.js:182,210,229
-
-**1. Os quatro pontos anteriores**
-
-- P1 — Fechado. A frase admite que a batida pode já estar no espelho, inclusive após resposta perdida e posterior recusa cadastral. `app/static/pwa.js:220`, `app/api/views_core.py:406-416,533-549`
-- P2 — Fechado. A recusa relê o item dentro da transação e jamais recria um item apagado. `app/static/pwa.js:135-143`
-- P3 — Parcial. Celular, horário e tipo individualizam a batida. A confirmação ainda omite a destruição dos dados locais. `app/static/pwa.js:220-231`
-- P4 — As duas ordens concorrentes estão exercitadas. O anexo relata testes verdes, mas a prova de `m6b_foto` permanece pendente. `app/ponto/tests/test_fila_offline_recusa.py:83-86`, `x_5_prova.txt:2-19`
-
-**2. Concorrência**
-
-- Confirmação primeiro: apaga, depois a recusa encontra o item ausente. Recusa primeiro: marca, depois a confirmação apaga. Nenhuma ressurreição. `app/static/pwa.js:135-143,175-183`
-- Podem ocorrer dois POSTs. A mesma chave colaborador/instante tem restrição única. Fora das 48 horas, os horários efetivos podem divergir e permitir duplicação, risco anterior à obra. `app/static/pwa.js:150-174`, `app/ponto/models.py:111`, `app/api/hora_do_aparelho.py:139-153`, `app/ponto/registro_batida.py:187-203,229-232`
-
-**3. Aviso**
-
-- **BLOQUEIO 1 — Instrução enganosa.** A recusa por proximidade exibe a mensagem do servidor mandando aguardar e bater novamente, inclusive para uma batida de ontem. O aviso manda procurar o DP. `app/api/views_core.py:681-691`, `app/api/views.py:697-707`, `app/static/pwa.js:182,220-221`
-- Substituir `app/static/pwa.js:182` por:
-```js
-const motivo = data?.status === 'ignorada_intervalo' ? 'Batida muito próxima de outra de tipo diferente já registrada.' : data?.erro || data?.mensagem || data?.detail || (data ? JSON.stringify(data) : 'HTTP ' + resp.status);
-```
-- Atualizar o motivo esperado em `app/ponto/tests/test_fila_offline_recusa.py:77` e simular a mensagem real na linha 71.
-- **BLOQUEIO 2 — Recusa invisível no painel.** O indicador fica verde quando restam apenas recusadas. O painel padrão não contém o aviso, e a triagem redireciona automaticamente para ele. `app/static/pwa.js:200-210`, `app/templates/core/dashboard_colaborador_v2.html:17`, `app/core/views.py:278`, `app/templates/ponto/triagem/apto.html:291-298`
-- Substituir `app/static/pwa.js:210` por:
-```js
-if (!aviso) { if (el && fila.some(b => b.recusa)) el.insertAdjacentHTML('beforeend', ' <a href="/ponto/bater-v2/">Batida recusada — conferir com o DP</a>'); return; }
-```
-
-**4. Confirmação**
-
-- **BLOQUEIO 3 — Exclusão disfarçada de retirada de aviso.** A pergunta diz que o aviso sai, mas executa `delete` do registro inteiro, inclusive da foto guardada. Conferir com o DP também pode significar que o acerto ainda está pendente. `app/static/pwa.js:119,139,229-230`
-- Substituir `app/static/pwa.js:229` por:
-```js
-if (!await hxConfirmar('O DP já conferiu e acertou a batida das ' + hora + ' (' + (b.tipo === 'E' ? 'Entrada' : 'Saída') + ')' + ' — ' + dia.toLocaleDateString('pt-BR') + ', feita neste celular? Ao confirmar, os dados locais desta batida serão apagados.', 'Já acertei com o DP')) return;
-```
-- Atualizar a asserção da pergunta para exigir também a informação sobre a exclusão dos dados. `app/ponto/tests/test_fila_offline_recusa.py:96`
-
-**5. Retentativa**
-
-- Batidas ainda não enviadas, falhas de rede, 401, 403 de sessão e redirecionamentos permanecem pendentes. Retentam na próxima sincronização disparada. `app/static/pwa.js:146-186,356-364`
-
-**6. Atualização**
-
-- A fila antiga é compatível com o JS novo. O banco continua na versão 2 e itens sem `recusa` continuam elegíveis para envio. `app/static/pwa.js:50-56,154`
-- Ocorrência de versões misturadas em aparelhos reais [nao verificado].
-
-**7. Prova concorrente**
-
-- Sim. O primeiro fetch aguarda `espera`, o segundo recebe `cedo` e termina antes de `solta()`. A inversão dos retornos exercita ambas as ordens. `vez === 2` conta efetivamente os dois envios simulados. `app/ponto/tests/test_fila_offline_recusa.py:24-25,83-86`
-- Efeitos concorrentes no servidor real [nao verificado].
-
-**8. Teto**
-
-- O anexo informa 74 linhas adicionadas de produto e 120 de teste. A cópia confirma as 120 de teste. As correções propostas substituem linhas existentes. Comparação independente contra a base integral [nao verificado]. `x_5_prova.txt:20-24` [nao verificado]
-
-**Fila (9)**
-
-1. Deduplicação de toques distintos. `app/api/views_core.py:533-549`
-2. Idempotência fora das 48 horas. `app/api/hora_do_aparelho.py:139-153`
-3. Cliente legado ainda capaz de apagar recusadas. `x_1_recusada.diff` (trecho removido)
-4. Autoria da fila por colaborador, reservada ao segundo defeito. `x_4_aval.txt:1`
-5. Barreiras cadastrais e colisões anteriores. `app/api/views_core.py:406-416,677-691`
-6. Câmera obrigatória na triagem offline. `app/templates/ponto/triagem/apto.html:239-258`
-7. Provas pendentes de foto e triagem. `x_5_prova.txt:12-19`, `app/ponto/tests/test_fila_offline_recusa.py:115-120`
-8. Retentativa dependente de novo gatilho. `app/static/pwa.js:16,356-364`
-9. Aviso desatualizado em outra aba aberta após exclusão. `app/static/pwa.js:229-231,356-364`
-
-Produção e execução independente das provas [nao verificado].
-
-_8767 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8768 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
