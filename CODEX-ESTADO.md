@@ -1,7 +1,492 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 22:50** · publicado em **29/12/2026 22:49** (UTC-3)
+> Ultima resposta processada: **29/12/2026 22:54** · publicado em **29/12/2026 22:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 22:54 · sessao b4989bc59b4f · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
+
+RESUMO: achado | proximo: rodar a sonda de classificação abaixo | onde: app/chamados/services/resolver.py:191 e app/chamados/juizes.py:1628
+
+## A. De onde podem sair os 51
+
+Inconsistências por posto conta **furos de batida na ata**. A Resolver conta **chamados com ação atribuída**, descontando competências já entregues. São universos diferentes. `app/ponto/worklist.py:11-76`, `app/chamados/services/resolver.py:42-56`, `app/chamados/services/resolver.py:191-196`.
+
+Pelo anexo x_2, os 449 chamados se repartem em 238 para Resolver, 160 para Cobrar e 51 ausentes dos dois lados. A composição dos 51 permanece [nao verificado].
+
+| Diferença | Exemplo hipotético | Código |
+|---|---|---|
+| Chamado arquivado | Turno incompleto silenciado até uma data futura. | `app/chamados/services/verbos.py:48-51` |
+| Chamado histórico | Turno incompleto cujo prazo de arquivamento venceu. | `app/chamados/services/verbos.py:13-15` |
+| Competência entregue | Saída faltante em competência com TXT vigente ou marcada como paga fora do sistema. | `app/chamados/juizes.py:2798-2837`, `app/folha/services/competencia_paga.py:58-62` |
+| Fotografia desatualizada | Chamado acionável ausente da fotografia, enquanto a ata já mostra o furo. | `app/chamados/services/resolver_lavrado.py:20-46`, `:109-136` |
+| Período | Furo anterior ao período inicial da Resolver. | `app/chamados/views_resolver.py:125-139` |
+| Dia desconhecido | A worklist encontrou a data em `pendentes`, mas o juiz da data devolveu `None`. | `app/ponto/worklist.py:59-65`, `app/core/filtro.py:206-212` |
+| Posto diferente | Escala ativa aponta para posto A e cadastro atual aponta para posto B. | `app/ponto/worklist.py:55-57`, `app/chamados/services/resolver.py:59-70` |
+| Empresa selecionada | Furo de uma pessoa da empresa B quando a Resolver está filtrada pela empresa A. | `app/chamados/services/resolver.py:105-109` |
+
+**Eliminações importantes para a contagem específica dos 51:**
+
+- Período, busca, empresa selecionada e posto selecionado foram retirados na sonda anterior. Portanto, esses filtros não explicam os 51 daquela execução. `app/chamados/views_resolver.py:114-139`, anexo x_1.
+- Os dois módulos da worklist, `turno_aberto` e `entrada_bloqueada_turno_aberto`, pertencem ao motivo Batida e são acionáveis. `app/chamados/catalogo/premissa.py:22`, `app/chamados/catalogo/modulos.py:207-210`, `app/chamados/catalogo/natureza.py:18-38`.
+- Ambas as fontes usam os estados `aberto`, `em_analise` e `registrado`. O estado `registrado`, isoladamente, não exclui um chamado da Resolver. `app/chamados/catalogo/motor.py:24`, `app/ponto/worklist.py:46-48`, `app/chamados/services/painel.py:153-155`, `app/chamados/services/verbos.py:44-52`.
+- Não existe exclusão automática de empresas inativas nem de pessoas sem posto na montagem integral da lista Resolver. `empresas_visiveis()` limita as opções do filtro. A worklist também aceita posto vazio. `app/chamados/views_resolver.py:114-123`, `app/chamados/services/resolver.py:59-70`, `app/colaboradores/queries.py:83-92`, `app/ponto/worklist.py:96`.
+- O vínculo fora da vigência é examinado pelo leitor da célula utilizado pela worklist. `app/escala/services/leitor_celula.py:524-530`, `app/ponto/worklist.py:23-25`.
+
+Os **104 sem correspondência no mesmo dia e posto** constituem outra comparação do anexo x_2. A divergência de posto ou de dia pode explicar parte desse número, mesmo quando o chamado aparece na Resolver. `app/ponto/worklist.py:55-76`, `app/chamados/services/resolver.py:59-70`, `:95-102`.
+
+## B. Quando a ausência seria defeito
+
+O juiz que responde se alguém precisa agir sobre determinado dia é `tarefa_do_dia`, C19. Ele identifica a ação, o responsável e a porta disponível. `app/chamados/services/tarefa_do_dia.py:1-27`, `:45-58`, `:1300-1311`.
+
+| Causa | Julgamento pelo código |
+|---|---|
+| Fotografia omite chamado que a leitura viva considera acionável e cuja competência não foi entregue | Candidato direto a defeito da Resolver. `app/chamados/services/lista_resolver_lavrada.py:138-155` |
+| Arquivado ou histórico | Exclusão prevista, mas pode esconder um problema ainda pendente. O arquivamento preserva o furo e a apuração. `app/chamados/management/commands/arquivar_prescritos.py:1-7` |
+| Competência entregue | Exclusão prevista da lista. Ainda pode existir uma correção que dependa do DP. A própria Resolver encaminha o contador à Central. `app/chamados/views_resolver.py:38-40`, `:288-291` |
+| Isenção de ponto, competência trancada sem toque posterior ou marco ainda não vencido | Nenhuma ação exigível segundo o C19. `app/chamados/services/tarefa_do_dia.py:229-257`, `:325-327` |
+| Ausência aguardando documento ou decisão | Existe ação do colaborador ou do administrador, respectivamente. `app/chamados/services/tarefa_do_dia.py:328-336` |
+
+Uma diferença importante é a resposta validada cujo efeito ainda falta. O C19 prevê a tarefa `materializar`, atribuída ao **sistema**. Mandar o colaborador responder novamente seria inadequado. `app/chamados/services/tarefa_do_dia.py:184-192`.
+
+Quantos dos 51 ainda exigem ação humana ou do sistema? [nao verificado].
+
+## C. As 35 perguntas nas disputas fechadas
+
+### O caminho que permite fechar antes de gravar
+
+**Encontrei a condição que permite esse estado.**
+
+1. O materializador seleciona perguntas com validação, instante de resposta e sem carimbo de materialização. `app/chamados/services/materializacao.py:2445-2458`.
+2. O C6 considera a pergunta morta assim que encontra a validação vigente. `app/chamados/juizes.py:1626-1629`.
+3. O C7 permite fechar a disputa quando nenhuma pergunta está viva e nenhuma resposta aguarda veredito. `app/chamados/models.py:2149-2158`.
+4. A própria cauda do materializador utiliza o C7 para fechar a disputa. `app/chamados/services/materializacao.py:2348-2379`.
+5. O fechamento dispara o S144, que tenta carimbar as perguntas restantes somente quando o juiz confirma a materialização de fato. Uma reprovação deixa a pergunta sem carimbo. `app/chamados/signals.py:162-183`, `app/chamados/services/materializacao.py:2621-2634`.
+
+Portanto, uma disputa pode fechar por **veredito** mesmo quando a validação ainda não produziu o efeito esperado. `app/chamados/juizes.py:1628`, `app/chamados/models.py:2313`.
+
+Existe uma proteção posterior para a resposta de hora cuja gravação foi recusada com motivo registrado. Ela devolve a validação ao administrador e pode reabrir a disputa. Isso tem escopo específico. `app/chamados/services/validacao.py:199-208`, `:248-270`, `:874-897`.
+
+### Motivos de fechamento registrados
+
+| Motivo | Significado |
+|---|---|
+| `veredito` | C6 e C7 liberaram o fechamento. |
+| `vazia` | A disputa não tinha perguntas ao fechar. |
+| `admin_encerra` | Administrador encerrou perguntas com motivo registrado. |
+| `desligamento` | Encerramento pela cascata do desligamento. |
+| `competencia_trancada` | Fechamento autorizado pela competência trancada. |
+| Vazio | Fechamento legado sem motivo estruturado registrado. |
+
+Fonte dos seis estados: `app/chamados/models.py:2024-2056`. A migração admite o legado vazio. `app/chamados/migrations/0049_disputa_motivo_fechamento.py:15`.
+
+### Pode ter dinheiro em jogo?
+
+**Pode.** Uma validação que não gerou a batida esperada pode deixar o turno incompleto. O catálogo de recusas reconhece inclusive situações em que o turno incompleto deixa de contar horas ou abonos. `app/chamados/catalogo/recusa.py:78-84`.
+
+Há também situações em que:
+
+- A batida esperada já existe e a validação não precisa criar outra. `app/chamados/juizes.py:830-865`.
+- A resposta é uma escolha que resolve sem produzir batida. `app/chamados/services/materializacao.py:2514-2517`.
+- A gravação foi recusada para preservar a marcação existente. `app/chamados/services/materializacao.py:969-980`.
+- Falta conferir a data ou o tipo da marcação, corrigir o cadastro ou aguardar a solução de Declarado × Gravado. `app/chamados/services/materializacao.py:2218-2250`, `app/chamados/services/explicador.py:113-148`.
+
+Quantas das 35 efetivamente provocaram pagamento a menor? [nao verificado].
+
+### Onde aparece hoje
+
+- **Central, modal do fio do colaborador, detalhes do chamado.** O explicador exibe “Já validada”, “Não gravado”, a causa e quem resolve. `app/chamados/services/fio.py:685-711`, `app/templates/chamados/partials/modal_fio.html:483-491`.
+- **Histórico do fio.** Mostra a informação de disputa fechada. `app/templates/chamados/partials/modal_fio.html:422-428`.
+- **Painel situacional, aba Falta materializar.** O relatório seleciona disputas abertas, portanto exclui as 35 perguntas em disputas fechadas. `app/colaboradores/views.py:3378-3387`, `app/chamados/relatorios_disputa.py:47-50`.
+- **Administração de disputas.** Também lista somente as abertas. `app/chamados/views_disputa_admin.py:43-50`.
+
+Uma tela que reúna exatamente o estoque das 35 perguntas fechadas sem materialização [nao verificado].
+
+## D. Sonda de classificação
+
+Para E, a ordem exclusiva será competência paga na fonte da tela, outro motivo, fora do universo vivo, sem verbo, arquivado, histórico, divergências entre a fotografia e a leitura viva. O saldo entra em `sem_causa`. As regras vêm de `app/chamados/services/resolver.py:42-56`, `:112-115`, `:182-196`.
+
+Para D, a sonda usa o motivo de fechamento registrado, a competência do dia da pergunta e o juiz oficial de exportação K6. O mês corresponde à janela da competência da empresa atual. `app/chamados/models.py:2053-2056`, `app/chamados/juizes.py:373-377`, `app/ponto/services/fechamento.py:2011-2018`, `app/folha/export.py:724-762`.
+
+Ela também conta testemunhas de materialização e recusas registradas, usando os leitores da casa. `app/chamados/juizes.py:765-768`, `app/chamados/services/materializacao.py:921-934`, `:2627-2633`.
+
+O prazo máximo programado é de 52 segundos. O tempo efetivo em produção está [nao verificado]. O invólucro `wraps` apenas captura os argumentos entregues à função real que separa os casos pagos.
+
+```python
+# CENTRAL-DE-ACAO-LISTA-F5
+# bash bin/sonda_leitura.sh <arquivo.py>
+# Entrada: bin/sonda_leitura.sh:239
+# Leitura executada pelo shell Django.
+
+import signal
+from collections import Counter
+from functools import lru_cache
+from time import monotonic
+from types import SimpleNamespace
+from unittest.mock import patch
+
+inicio = monotonic()
+
+
+def limite(signum, frame):
+    raise SystemExit("Prazo atingido. Sonda incompleta.")
+
+
+signal.signal(signal.SIGALRM, limite)
+signal.setitimer(
+    signal.ITIMER_REAL,
+    max(0.001, 52 - (monotonic() - inicio)),
+)
+
+from django.db import connection, transaction
+from django.db.models import Count, Q
+from django.utils import timezone
+
+from chamados.catalogo.modulos import (
+    MOTIVO_BATIDA,
+    motivo_do_modulo,
+)
+from chamados.catalogo.recusa import traduzir_recusa
+from chamados.juizes import (
+    _dia_de_turno_da_pergunta,
+    _pergunta_materializada_de_fato,
+    chamados_de_folha_paga,
+    pergunta_respondida,
+)
+from chamados.models import (
+    DecisaoPergunta,
+    DisputaSupervisao,
+    PerguntaDisputa,
+)
+from chamados.services import resolver, resolver_lavrado
+from chamados.services.materializacao import (
+    ACAO_PAR_RECUSADO_NO_FECHO,
+    perguntas_prontas_da_disputa,
+)
+from chamados.services.verbos import ARQUIVADO, HISTORICO
+from chamados.views_resolver import _leitura_get
+from colaboradores.queries import empresas_visiveis
+from core.models import LogAuditoria
+from folha.export import competencia_entregue
+from ponto.services.fechamento import competencia_do_fato
+from ponto.worklist import coletar_gaps_dp, agrupar_por_posto
+
+
+@lru_cache(maxsize=None)
+def exportada(empresa_id, mes, ano):
+    # app/folha/export.py:724
+    return int(competencia_entregue(empresa_id, mes, ano))
+
+
+def contar_d(agora):
+    # Mesmo universo da sonda anterior.
+    # app/chamados/services/materializacao.py:2450
+    prontas = perguntas_prontas_da_disputa(
+        SimpleNamespace(perguntas=PerguntaDisputa.objects.all())
+    )
+
+    abertas = Q(disputa__fechada_em__isnull=True)
+    saldo = prontas.aggregate(
+        total=Count("pk"),
+        abertas=Count("pk", filter=abertas),
+        disputas_abertas=Count(
+            "disputa_id", filter=abertas, distinct=True
+        ),
+    )
+
+    fechadas = list(
+        prontas.filter(disputa__fechada_em__isnull=False)
+        .select_related(
+            "disputa__colaborador__empresa",
+            "disputa__chamado",
+            "chamado_destino",
+            "celula",
+        )
+        .prefetch_related("decisoes")
+    )
+
+    assert len(fechadas) == saldo["total"] - saldo["abertas"]
+
+    print(
+        f"D universo_total={saldo['total']}"
+        f" abertas={saldo['abertas']}"
+        f" disputas_abertas={saldo['disputas_abertas']}"
+        f" fechadas={len(fechadas)}"
+        f" disputas_fechadas={len({p.disputa_id for p in fechadas})}",
+        flush=True,
+    )
+
+    motivos = dict(DisputaSupervisao.MOTIVOS_FECHAMENTO)
+    grupos = Counter()
+    evidencias = Counter()
+    recusas = Counter()
+
+    for p in fechadas:
+        d = p.disputa
+        motivo = d.motivo_fechamento
+
+        # app/chamados/models.py:2053-2056
+        if not motivo:
+            motivo = "legado_sem_motivo"
+        elif motivo not in motivos:
+            motivo = "motivo_desconhecido"
+
+        # Conversa nao tem competencia de turno.
+        # app/chamados/juizes.py:373
+        dia = _dia_de_turno_da_pergunta(p)
+
+        if dia is None:
+            mes, ano, entregue = 0, 0, -1
+        else:
+            mes, ano = competencia_do_fato(d.colaborador, dia)
+            entregue = (
+                exportada(d.colaborador.empresa_id, mes, ano)
+                if d.colaborador.empresa_id is not None
+                else -1
+            )
+
+        grupos[motivo, ano, mes, entregue] += 1
+
+        # Valida a leitura atual do ato e a testemunha real.
+        # app/chamados/models.py:5161
+        # app/chamados/juizes.py:765
+        leitura = DecisaoPergunta.composta(p, agora=agora)
+
+        evidencias["validacao_vigente"] += int(
+            leitura.validada_em is not None
+        )
+        evidencias["resposta_com_texto_vigente"] += int(
+            pergunta_respondida(leitura)
+        )
+        evidencias["juiz_confirma_materializacao"] += int(
+            _pergunta_materializada_de_fato(p, agora=agora)
+        )
+        evidencias["pendencia_admin_registrada"] += int(
+            bool(p.pendencia_admin)
+        )
+
+        # app/chamados/catalogo/recusa.py:96
+        if p.recusa_motivo.strip():
+            codigo, _, _ = traduzir_recusa(p.recusa_motivo)
+            recusas[codigo] += 1
+        else:
+            recusas["SEM_MOTIVO_REGISTRADO"] += 1
+
+    ids = [p.pk for p in fechadas]
+
+    # Trilhas existentes. Conta perguntas distintas.
+    # app/chamados/services/materializacao.py:921-934
+    # app/chamados/services/materializacao.py:2627-2633
+    auditoria = LogAuditoria.objects.filter(
+        modelo="PerguntaDisputa",
+        objeto_id__in=ids,
+    )
+
+    for acao in (
+        "veto_competencia_do_fato",
+        ACAO_PAR_RECUSADO_NO_FECHO,
+    ):
+        n = (
+            auditoria.filter(acao=acao)
+            .order_by()
+            .values("objeto_id")
+            .distinct()
+            .count()
+        )
+        print(f"D trilha_{acao}={n}", flush=True)
+
+    for (motivo, ano, mes, entregue), n in sorted(grupos.items()):
+        print(
+            f"D motivo={motivo} ano={ano} mes={mes}"
+            f" exportada={entregue} n={n}",
+            flush=True,
+        )
+
+    for chave, n in sorted(evidencias.items()):
+        print(f"D {chave}={n}", flush=True)
+
+    for codigo, n in sorted(recusas.items()):
+        print(f"D recusa={codigo} n={n}", flush=True)
+
+    assert sum(grupos.values()) == len(fechadas)
+
+
+def contar_e(agora):
+    # Worklist real.
+    # app/ponto/worklist.py:38-76
+    gaps, sem_class = coletar_gaps_dp()
+    agrupado = agrupar_por_posto(gaps)
+
+    ids_gaps = {
+        pk for _, _, _, _, pks in gaps for pk in pks
+    }
+
+    empresas = list(empresas_visiveis())
+    leitura, _, _, _ = _leitura_get(
+        {"ver_todos": "1"},
+        agora=agora,
+        empresas=empresas,
+        legado=True,
+    )
+
+    # Mesmo recorte da sonda anterior.
+    assert not leitura["entradas"]
+    assert not leitura["empresa"]
+
+    # Captura os casos ANTES da separacao dos entregues.
+    # A funcao original continua executando normalmente.
+    # app/chamados/services/resolver.py:191
+    with patch.object(
+        resolver,
+        "separar_entregues",
+        wraps=resolver.separar_entregues,
+    ) as separacao:
+        dados, integral = resolver_lavrado.fila(
+            leitura["entradas"],
+            leitura["empresa"],
+            None,
+            agora,
+            user=None,
+            empresas=empresas,
+        )
+
+        if dados is None:
+            dados = resolver.fila(
+                leitura["entradas"],
+                leitura["empresa"],
+                None,
+                agora,
+                user=None,
+            )
+
+        assert separacao.call_count == 1
+        fonte = separacao.call_args.args[1]
+
+    casos = {
+        c["chamado"].pk: c
+        for c in fonte
+        if c["chamado"] is not None
+    }
+
+    por_lado = {
+        lado: {
+            c["chamado"].pk
+            for c in resolver.do_quadro(
+                dados["vivos"], lado, MOTIVO_BATIDA
+            )
+            if c["chamado"] is not None
+        }
+        for lado in resolver.LADOS
+    }
+
+    ids_resolver = por_lado[resolver.RESOLVER]
+    ids_cobrar = por_lado[resolver.COBRAR]
+    ausentes = ids_gaps - (ids_resolver | ids_cobrar)
+
+    print(
+        f"E gaps={sum(b['total'] for b in agrupado)}"
+        f" chamados={len(ids_gaps)}"
+        f" resolver={len(ids_gaps & ids_resolver)}"
+        f" cobrar={len(ids_gaps & ids_cobrar)}"
+        f" ausentes={len(ausentes)}"
+        f" sem_classificar={len(sem_class)}"
+        f" leitura_lavrada={int(integral is not None)}",
+        flush=True,
+    )
+
+    # Consulta integral da particao viva.
+    # Preserva os creditos entre pai e chamado-destino.
+    # app/chamados/services/resolver.py:42-56
+    verbos = {}
+    lados_vivos = resolver.chamados_por_lado(
+        agora, verbos=verbos
+    )
+
+    # Somente ausentes que o juiz vivo considera acionaveis.
+    candidatos = ausentes - casos.keys()
+    candidatos_vivos = resolver.casos_de_chamado({
+        pk: lados_vivos[pk]
+        for pk in candidatos
+        if pk in lados_vivos
+    })
+
+    vivos_por_id = {
+        c["chamado"].pk: c for c in candidatos_vivos
+    }
+
+    # Mesmo juiz do dia e K10 da montagem original.
+    # app/chamados/services/resolver.py:95-102, 172-179
+    if candidatos_vivos:
+        dias = resolver._com_dia(candidatos_vivos)
+        pagos_vivos = chamados_de_folha_paga(
+            [c["chamado"] for c in candidatos_vivos],
+            agora=agora,
+            dias=dias,
+        )
+    else:
+        pagos_vivos = set()
+
+    ordem = (
+        "folha_paga_na_fonte",
+        "outro_motivo_na_fonte",
+        "fora_do_universo_vivo",
+        "sem_verbo",
+        "arquivado",
+        "historico",
+        "lavra_ausente_outro_motivo_vivo",
+        "lavra_ausente_folha_paga_viva",
+        "lavra_ausente_acionavel_vivo",
+        "sem_causa",
+    )
+
+    contagem = Counter()
+
+    for pk in ausentes:
+        caso = casos.get(pk)
+        vivo = vivos_por_id.get(pk)
+
+        if caso is not None:
+            if caso["folha_paga"]:
+                causa = "folha_paga_na_fonte"
+            elif caso["motivo"] != MOTIVO_BATIDA:
+                causa = "outro_motivo_na_fonte"
+            else:
+                causa = "sem_causa"
+
+        elif pk not in verbos:
+            causa = "fora_do_universo_vivo"
+
+        elif verbos[pk] is None:
+            causa = "sem_verbo"
+
+        elif verbos[pk] == ARQUIVADO:
+            causa = "arquivado"
+
+        elif verbos[pk] == HISTORICO:
+            causa = "historico"
+
+        elif integral is not None and vivo is not None:
+            if motivo_do_modulo(
+                vivo["chamado"].modulo_origem
+            ) != MOTIVO_BATIDA
+
+[truncado em 20000 de 21426 caracteres]
+
+## 29/12 22:51 · sessao 8bdafc2317ba · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO e mutantes | onde: app/chamados/tests/test_resolver_conversa.py:104
+
+**Diff entregue:** 19 linhas inseridas, 2 removidas, zero linhas de produto. Teto de 20 respeitado. Apenas os dois testes solicitados foram alterados. `git diff --numstat` conferido. [nao verificado]
+
+**RED esperado [não verificado por execução]:**
+
+- **G03** — remover `_exige_acesso` (`app/chamados/views_resolver.py:594`). O envelope agora pertence à conta autenticada. A linha 104 do teste receberá 200 em vez de 404.
+- **G12** — substituir `transaction.atomic()` por `if True` (`app/chamados/views_resolver.py:603`). A linha 221 confirma a leitura dentro da falha. A linha 227 deverá cair porque o carimbo persiste.
+
+A prova anterior de falha na renderização foi preservada (`app/chamados/tests/test_resolver_conversa.py:203`).
+
+**Outros testes:** nenhum identificado como obsoleto na classe. Os testes de leitura efetiva já confirmam o recibo (`app/chamados/tests/test_resolver_conversa.py:74`, `:133`, `:195`, `:238`).
+
+Certificação dos REDs e da suíte pendente pelo Code. [nao verificado]
 
 ## 29/12 22:50 · sessao a3b3d45e9d72 · FOLHA-GESTAO-ETAPA-4 · construtor · origem=Code
 
@@ -1720,29 +2205,4 @@ RESUMO: verde | divergencias 0 | observacoes 6 | proximo: sonda so leitura da Eq
 
 **NAO VERIFICADO:** contas atingidas, medidas pendentes de produção, registro dos avais de 29/12 na cópia e hash efetivo da árvore.
 
-## 29/12 22:23 · sessao 906d9516ed12 · - · - · origem=Ronald (tmux)
-
-- Porta nova em `app/ponto/calculador/`, chamada por modo explícito do DIFF, preservando a alimentação lateral atual. Chamadores existentes da porta antiga são `app/ponto/services/fechamento.py:1527-1556` e `app/ponto/management/commands/diff_calculador.py:345-460`.
-- Carregamento em lote disponível em `app/ponto/turnos.py:3309-3387`, com células, vínculos, histórico e turnos. A filtragem por competência deve acontecer depois da herança.
-- Atenção à diferença de separadores por classe. A regra escrita está em `app/docs/PROMPTS.md:2852`, confirmada por `app/docs/CORTES.md:956,3108,3554`. Base 3 h, partido 0, plantão 8 h, pausa expressa pela ata sem esse teto.
-- O previsto mais 4 h virou aviso. A autoridade `pares_separados_pelo_teto`, em `app/ponto/turnos.py:190-220`, entrega o par separado exclusivamente pelo teto diário. A porta nova pode aplicar a lei vigente a esse fato, preservando o corte de 26 h, sem alterar o juiz compartilhado.
-- Apoio ao caso de origem adicional da DIA em `app/docs/CORTES.md:3439,3550`, com 525 min. Cadastro real e segundos [nao verificado].
-- Censo, referências dos leitores, isolamento e demais detalhes enviados ao agente principal. Nenhum arquivo editado nem teste executado. [nao verificado]
-
-## 29/12 22:23 · sessao ef2c598c3ff6 · - · - · origem=Ronald (tmux)
-
-- **Lei do vão:** `CORTES.md:3554,3557` estabelece 0–21.600 segundos inclusive, dia da primeira entrada, separação por nova entrada provada ou troca de vínculo, marca duvidosa em aberto. A jornada anterior precisa ter saída real. `LEIS.md:119,121,122,155`, `motor_calculo_v2.py:2865-2868`.
-- **Teto:** a regra mais recente converte previsto + 4 horas em aviso e mantém 26 horas como limite de fechamento. `CORTES.md:956,3108`, `PROMPTS.md:2852`. O código compartilhado ainda corta pelo teto antigo. `turnos.py:1431-1461`. O caminho exclusivo precisa exercer a regra recente sem alterar respostas dos leitores existentes.
-- **Separadores:** Base 3 h, Partido 0, Plantão 8 h. A pausa da ata não tem esse teto. A herança do dia mantém os blocos separados. `PROMPTS.md:2852`, `CORTES.md:3554`.
-- **Autoridades:** `periodos_do_dia` responde papéis, bordas, abertura, ambiguidades e órfãs pela ata. O relógio da ata tem precisão de minuto. A aritmética usa os timestamps reais. `juiz_batida.py:89-120,225-240,293-357`, `turnos.py:873-895`.
-- **Alimentação:** `papel_por_minuto_da_ata` recebe células, marcas e escalas carregadas. Preservar mapa e `atas_recusadas` separadamente, pois a apresentação dos turnos perde o subtipo ao recortar a janela. `turnos.py:1562-1619,1748-1845,3237-3247`.
-- **Ausência de resposta:** distinguir ausência de célula de ata aberta, desalinhada, impossível de identificar ou concorrente. O mapa atual fica silencioso nessas situações. `turnos.py:1640-1708`. A marca duvidosa precisa aparecer como ocorrência em aberto. `CORTES.md:3439,3554`.
-- **Marco:** `marcos_turno` fornece instantes previstos, `_match_marcos` faz o alinhamento temporal registrado. Uma entrada externa confirmada de outro dia prova jornada nova. O papel cru do botão é insuficiente. `escala/servico_jornada.py:69-94`, `escala/utils.py:617-696`, `core/juizes.py:223`.
-- **Lote:** `batidas_apuraveis(None)` filtra retratadas, preservando pendentes de aprovação. `celulas_do_periodo`, `escalas_do_periodo_por_colab` e `marcos_dna_periodo` alimentam os juízes sem consultas nos laços. `turnos.py:2997-3030`, `escala/alimentacao.py:54-83,111-171,248-305`, `escala/utils.py:85-110`.
-- **Registro:** adicionar a pergunta `o vao entre dois pares pertence a mesma jornada?` na família `turno/marcos`. `core/juizes.py:217-225`, `docs/MAPA-JUIZES.md:44`, `docs/PROMPTS.md:3497`, `docs/BACKLOG.md:2443`.
-- **Guarda antiga:** o único predicado explícito de seis horas localizado está em `motor_calculo_v2.py:2838-2839`. A guarda `_vespera` trata bordas e envelope. `turnos.py:1241-1288`. A localização da segunda cópia de seis horas permanece [nao verificado].
-- **DIA:** col922 tem 389 + 136 = 525 min no dia 20. `CORTES.md:3438,3550`. Col923, com escala corrigida 19:30–05:10, tem 350 + 173 = 523 min no dia 19. `CORTES.md:3608`. Os cadastros individuais dos demais casos guardados da sombra permanecem [nao verificado].
-
-As fontes consultadas resolvem as perguntas de lei da fatia. A prova de código e as medidas permanecem [nao verificado].
-
-_8569 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8571 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
