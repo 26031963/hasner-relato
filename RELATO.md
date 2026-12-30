@@ -20084,6 +20084,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 04:42:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5bbbffadbf (732 car., na trilha privada)
+
+**30/12 04:38:53 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:642fc01973 (548 car., na trilha privada)
+
 **30/12 04:09:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:90f02dfcdb (702 car., na trilha privada)
 
 **30/12 03:54:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7e58d86f9c (1077 car., na trilha privada)
@@ -29818,3 +29822,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:28 superado CENTRAL-DE-ACAO-LISTA-F5 ensaio_f3c/r.rc (04:28 rc=9): parado por mim, porque a versão mudou e o relógio do ensaio estava parado; refeito em ensaio_f3d no commit 08d4cb65d
 - 04:30 DESPACHO HAIKU-OPERADOR-FAZ: roteiro da prova dos 100 pedidos -> Codex leitura (sonda_100) | rodar e conferir -> sessão
 - 04:30 colhido CENTRAL-DE-ACAO-LISTA-F5 r_g3/r.rc (04:29 rc=0): o teste da Detalhada verde três vezes sozinho e os 14 da Central juntos em 08d4cb65d; os 48 defeitos em r_g4
+- 04:37 colhido CENTRAL-DE-ACAO-LISTA-F5 r_g1/r.rc (04:37 rc=1): sete grupos de vizinhos verdes; cura_limpa era o texto antigo do teste, já refeito; cura_nav caiu porque sobrou um processo morto do navegador numa tela do Resolver, e o arquivo dela roda de novo em r_g7
+- 04:37 colhido CENTRAL-DE-ACAO-LISTA-F5 r_g5/r.rc (04:36 rc=0): o defeito d2b, que tinha escapado, agora cai
+- 04:37 colhido CENTRAL-DE-ACAO-LISTA-F5 ensaio_f3d/r.rc (04:36 rc=0): 600 pessoas e 6.000 chamados nas duas larguras, com as oito fotos; o tempo de servidor saiu zerado pelo relógio parado e se mede de novo em ensaio_f3e
+- 04:39 colhido CENTRAL-DE-ACAO-LISTA-F5 r_g6/r.rc (04:38 rc=0): as cinco notas antigas do sistema presas uma por uma; c7c, que tinha escapado, agora cai
+- 04:40 colhido ESCOPO-POR-BASE foto_c55d/r.rc (04:39 rc=0): o Histórico aparece no celular com a data, na versão que sobe (d154e13fe); o bloco vazio da foto antiga era da própria foto
