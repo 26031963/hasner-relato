@@ -1,7 +1,77 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 13:05** · publicado em **30/12/2026 13:05** (UTC-3)
+> Ultima resposta processada: **30/12/2026 13:10** · publicado em **30/12/2026 13:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 13:10 · sessao e7fdbaae1dbf · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão certificar os oito selos | onde: app/chamados/services/painel.py:240
+
+Diff pronto na cópia, sem commit. [nao verificado]
+
+| Decisão | Entrega |
+|---|---|
+| C-1 | Subconsulta de followups em `painel.py:240`. |
+| C-2 | Leitura das notas em `views.py:1035` e das aberturas em `views.py:1045`. |
+| C-3 | `fio-carregando` e guardas `isConnected` em `painel_gestao.html:499`, `:508` e `:527`. |
+| C-4 | Espaço no CSS em `painel_gestao.html:27`. |
+| C-5 | Pendência substituída pelo comentário datado em `core/juizes.py:823`. |
+| C-6 | Legado curado retirado de `core/selo_js.py:40`. |
+| C-7 | Nove números atualizados, conferidos por `grep -n`, em `e4b_c12_ast.py:20`. |
+| C-8 | Nove linhas compensadas conforme abaixo. |
+| C-9 | O diff contém exclusivamente os oito arquivos autorizados. |
+
+**Compensação C-8**
+
+| Arquivo | Linhas na BASE | Montagem reunida | Economia |
+|---|---|---|---:|
+| `test_central_rapida.py` | 27–28 | Empresas | 1 |
+| | 58–59 | Mensagens | 1 |
+| | 63–64 | Silenciamentos | 1 |
+| | 84–85 | Janelas do placar | 1 |
+| `test_smoke_central_limpa.py` | 45–47 | Envio de entrada | 2 |
+| | 48–50 | Laço de teclado | 2 |
+| | 200–201 | Laço das recusas | 1 |
+| | | **Total** | **9** |
+
+Maior linha nova da compensação tem 175 caracteres.
+
+**Contas conferidas por `git diff --numstat`**
+
+- Produto contra `b02e680`: **10 inserções / 13 permitidas**.
+- Testes contra `be8ea43`: **471 + 9 − 9 = 471 / 471 permitidas**.
+
+**Mutantes para certificação**
+
+- C-1: restaurar filtro reverso em `painel.py:240`.
+- C-2: restaurar `aberturas` na chamada inicial e retirar a chamada de `views.py:1045`.
+- C-3: restaurar os três acessos posicionais em `painel_gestao.html:499`.
+- C-4: retirar o espaço em `painel_gestao.html:27`.
+- C-5/C-6: recolocar as entradas antigas em `juizes.py:823` e `selo_js.py:40`.
+- C-7: restaurar os nove números anteriores em `e4b_c12_ast.py:20`.
+
+RED de origem documentado no anexo x_1. Suíte, mutantes, teto de consultas e equivalência da tela após a cura [nao verificado], conforme o rito solicitado. [nao verificado]
+
+## 30/12 13:09 · sessao e420c48b31ed · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code validar x_1 | onde: app/ponto/apps.py:7
+
+- **G-1:** import e decorator removidos. Assinatura restaurada em `app/ponto/signals.py:337`.
+- **G-2:** ouvinte registrado no `ready`, com `**kwargs`, `weak=False` e `dispatch_uid`. Reavaliação agendada após o commit. `app/ponto/apps.py:7`, `app/ponto/signals.py:350`.
+- **G-3:** imports de `ponto` transferidos para as respectivas funções. `app/chamados/services/resolver_caso.py:189`, `:443`, `:534`.
+- **G-4:** filtro `obsoleto_em__isnull=True` aplicado, preservando a distância da ocorrência. `app/chamados/services/resolver_caso.py:196`, `:205`.
+- **G-5:** diff restrito aos três arquivos autorizados. Zero linhas de teste alteradas. [nao verificado]
+
+**Teto de produto:** contra `d18bbaaa19622fdb437472677d6df897f5201648`, a contagem medida por `git diff --numstat` passou de 140 para **143/145 linhas adicionadas**.
+
+**Mutantes para o Code:**
+
+- Restaurar o import de topo do sinal. `app/ponto/tests/test_juiz_unico_eventos.py:163`.
+- Retirar `**kwargs` do ouvinte. `app/ponto/apps.py:10`.
+- Recolocar os imports de `ponto` no topo da gaveta. `app/core/tests/test_contract_direcao_a16.py:112`.
+- Retirar o filtro de obsolescência. `app/ponto/tests/test_contract_alerta_vivo.py:31`.
+
+Diff pronto, sem commit e com `git diff --check` limpo. Suíte, mutantes e funcionamento em DEBUG [nao verificado]. [nao verificado]
 
 ## 30/12 13:05 · sessao b75dd02d3a51 · O280 · construtor · origem=Code
 
@@ -829,102 +899,4 @@ O numstat literal registra 379 linhas de produto, acrescidas das 21 da migration
 
 Sintaxe e `git diff --check` conferidos. RED, mutantes e suíte [nao verificado]. [nao verificado]
 
-## 30/12 10:46 · sessao 47c1c5bd068d · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: bloqueia 7 | fila 1 | proximo: corrigir compatibilidade entre memorias | onde: app/colaboradores/services/desligamento_tela.py:16
-
-**Bloqueios encontrados por leitura**
-
-1. Elo 1. `executar_desligamento` antigo não aceita `conferir_acesso`, enviado inclusive quando vale `None`. As duas telas podem devolver TypeError. `app/colaboradores/services/desligamento_tela.py:16`, `app/colaboradores/views.py:1749`, `app/folha/views_rescisao.py:215`.
-
-2. Elo 2. `_ja_perguntou` antigo não aceita `perguntas=`. Havendo perguntas anteriores, o POST de iniciar disputa quebra. Caminho em `app/chamados/views_resolver.py:659` → `app/chamados/services/fio.py:1001` → `app/chamados/services/disputa_vista.py:77`.
-
-3. Elo 2. O `ready()` carrega `resolver_caso` antes das rotas. A rota nova de conversa pode encontrar esse módulo velho sem `conversa_integral`. `app/chamados/apps.py:8`, `app/chamados/signals.py:16`, `app/chamados/services/lista_resolver_lavrada.py:23`, `app/chamados/views_resolver.py:608`.
-
-4. Elo 2. A lista antiga de portas ignora `resolver_validar` e `resolver_cobrar_massa`. A validação e a cobrança podem gravar sem os respectivos avisos. `app/chamados/services/lista_resolver_lavrada.py:301`, `app/chamados/signals.py:424`, `app/chamados/views_cobrar.py:130`.
-
-**Outras ordens de carga que quebram se a troca ocorrer durante o carregamento**
-
-5. Elo 1. `views_gestao` carrega `rescisao` antes de `views_rescisao`. Se a árvore trocar nesse intervalo, falta `participante_vigente_da_saida`. `app/folha/urls.py:2`, `app/folha/views_gestao.py:25`, `app/folha/services/rescisao_veredito.py:17`.
-
-6. Elo 2. `chamados.urls` carrega `views` antes de `views_disputa_admin`. A segunda pode pedir `origem_resolver` à primeira ainda velha. `app/chamados/urls.py:2`, `app/chamados/views_disputa_admin.py:12`.
-
-7. Elo 2. Se a troca ocorrer entre a carga dos modelos e o `ready()`, a gaveta nova pode chamar `recusa_reabertura_admin` sobre a classe velha. `app/chamados/models.py:2640`, `app/chamados/services/resolver_caso.py:373`, `app/chamados/views_resolver.py:544`.
-
-**Conferências**
-
-- Os doze corpos preservam a lógica do delta, com alteração dos imports. `app/chamados/services/disputa_vista.py:14-128`.
-- O corpo de desligamento também foi preservado. `app/colaboradores/services/desligamento_tela.py:9-26`.
-- O ciclo apontado não aparece na ordem normal de carga. Os juízes já foram importados antes de `disputa_emissao`. `app/chamados/models.py:5613-5623`.
-- Os extratores dos testes foram corrigidos. `app/folha/tests/test_os6_botao_do_dia_c5.py:113`, `app/folha/tests/test_os6_botao_do_dia_c2.py:183`, `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:348-357`.
-- A garantia de compatibilidade entre memórias é falsa pelos bloqueios acima. A sonda fornecida mede imports e atributos, conforme `x_5_tres.py:15-22`.
-
-**Fila 1.** Continua incorreta a premissa do instrumento sobre imports de topo. `bin/import_tardio_contra_o_ar.py:15-18`.
-
-Execução dos caminhos, suíte, selo, produção e ocorrência efetiva dessas misturas de memória [nao verificado]. [nao verificado]
-
-## 30/12 10:31 · sessao d4a685b37384 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
-
-RESUMO: achado | proximo: mover os 12 nomes e provar as tres memorias | onde: app/chamados/services/fio.py:258
-
-**1. Decisão**
-
-- A proposta elimina todas as linhas `RISCO-x-carregado` do elo 2 por construção. `x_2_medida.txt` (anexo).
-- Manteria os 12 nomes juntos. `aberta_do_container`, `_confirmacao_mais` e `identidade_confirmada` são dependências das funções deslocadas. `fio.py:226,931`.
-- `perguntas_para_conferir_data` também precisa sair. O core pode carregar validação posteriormente pelo upload de foto. `app/api/foto_recebida.py:62`, `app/chamados/services/validacao.py:52`.
-- Sobram três riscos condicionais em `views_disputa_admin.py:11-12`. As rotas do core não passam por essa view. `app/api/urls_core.py:7-20`. Alcance por cron [nao verificado].
-
-**2. Assinaturas durante a publicação**
-
-- A batida chega a `contrato_de_saida`, às guardas, ao dedup e à costura. Nenhuma dessas funções pertence às 12 deslocadas. `app/api/views_core.py:759-762`, `app/chamados/models.py:3487,3510,3514,3548,3584,3632,3646`.
-- O upload de foto chama `validar_pergunta` sem os novos argumentos da Resolver. `app/api/foto_recebida.py:96`.
-- Não encontrei incompatibilidade demonstrável nesses caminhos. A comparação das assinaturas com o commit no ar permanece [nao verificado]. [nao verificado]
-
-**3. Imports de `disputa_vista.py`**  
-Caminhos abaixo relativos a `app/chamados/services/`. `Topo` e `local` indicam onde importar.
-
-- `disputa_do_colaborador` — nenhum import. `fio.py:213`.
-- `aberta_do_container` — nenhum import. `fio.py:217`.
-- `disputa_da_reabertura_no_chamado` — local: `models.DisputaSupervisao`, `fio._disputa_do_chamado`, `fio.disputa_fechada_da_reabertura_admin`. `fio.py:221-229`.
-- `perguntas_mudas_vivas` — local: `models.DecisaoPergunta`, `models.perguntas_vivas_de`, `juizes.pergunta_respondida`. `fio.py:913-917`.
-- `_confirmacao_mais` — topo: `json`, `hashlib.sha256`. `fio.py:885-889`.
-- `identidade_confirmada` — local: `fio.chamado_que_lista`, `acoes_chamado.resposta_vista`. `fio.py:924-926`.
-- `previa_perguntas` — local: `apresentacao_resposta.RespostaParaTela`. `fio.py:929-931`.
-- `perguntas_para_conferir_data` — local: `django.db.models.Q`, `juizes.pergunta_viva`, `fio._perguntas_das_disputas_do_fio`, `fio.data_do_fato_de`. `fio.py:934-946`.
-- `orfaos_com_marcos_a_perguntar` — topo: `models.PerguntaDisputa`, `juizes.dia_do_fato`. Local: `defaultdict`, `LinhasLidas`, `_MOTIVO_POR_MARCO`, `ponto.marcos.marco_sem_par_do_chamado`, `disputa_emissao.cobra_marcos_da_ata`, `_ja_perguntou`, `_ata_do_dia`. `disputa_emissao.py:1609-1645`.
-- `pendentes_do_questionario` — local: `models.PerguntaDisputa`, `models.pergunta_viva`, `juizes.q_nao_respondida`. `disputa_emissao.py:2031-2036`.
-- `pode_admin_disputa` — nenhum import. `app/chamados/utils.py:90-91`.
-- `pode_reenviar_questionario` — local: `colaboradores.mixins.tem_acao`, `colaboradores.services.desligamento.esta_desligado`, `chamados.utils.pode_agir_chamado`. `app/chamados/utils.py:76-87`.
-
-Atenção à carga de `disputa_emissao` durante os models. `app/chamados/models.py:5613-5625`. Manter `ponto.marcos` local é obrigatório pelo selo de direção. `app/core/tests/test_contract_direcao_a16.py:112-121`.
-
-**4. Trocas de produção e testes** [nao verificado]
-
-Usaria `import chamados.services.disputa_vista as disputa_vista` no topo dos chamadores e `disputa_vista.<nome>` nas chamadas, evitando reexportações dos nomes antigos.
-
-- `fio.py:247,249,258,261` — substituir imports deslocados. Qualificar chamadas em `663,870,903,910,921,961,971`.
-- `acoes_disputa.py:15-18` — substituir imports. Qualificar chamadas em `132,289,290,325,335,350`.
-- `resolver_caso.py:27,31` — substituir imports deslocados, conservar `recusa_de_area`. Trocar `fio.<nome>` e chamadas diretas em `320-373`.
-- `disputa_emissao.py:2060` — `pendentes_do_questionario` → `disputa_vista.pendentes_do_questionario`.
-- `validacao.py:52,1186,1187,1253` — substituir import e qualificar as três chamadas.
-- `app/chamados/views.py:30,31,35,831,1072,1569,1578,1597,1600,1603` — redirecionar os cinco nomes deslocados, conservar `prepara_formulario_da_pergunta`.
-- `app/chamados/views_resolver.py:351,554` — `validacao.identidade_confirmada` → `disputa_vista.identidade_confirmada`.
-- `app/chamados/tests/test_resolver_validacao_lote.py:16,36` — acrescentar import e fazer a mesma troca.
-- `app/chamados/tests/test_saida_noturna_c45_sem_banco.py:348,349,355,357` — trocar os quatro caminhos de `funcao()` por `chamados/services/disputa_vista.py`. Injetar namespace `disputa_vista` nos ambientes de `353-359,380-382`.
-- `app/folha/tests/test_os6_botao_do_dia_c2.py:183-184` — carregar `aberta_do_container` do arquivo novo, no namespace injetado de `disputa_vista`.
-- `app/folha/tests/test_os6_botao_do_dia_c5.py:113-130` — injetar o mesmo namespace no `ambiente`. O extrator AST ignora imports de topo. `app/chamados/tests/e4_apoio.py:14-20`.
-
-**Registros**
-
-- Mapa: inscrever `@bolha chamado`, `@entra`, `@sai`, `@invariante`. Declarar `@chama` para as dependências inscritas e para o novo módulo nos consumidores inscritos. `app/core/mapa/contrato.py:15-24`, `bin/gerar_mapa.py:28-45,65-79`.
-- Juízes e portas: nenhum dos 12 nomes consta nos registros pesquisados. Novas entradas necessárias [nao verificado].
-- `CLASSIFICAR`: nenhuma troca literal dos nomes deslocados encontrada. Recenso [nao verificado]. `app/core/tests/test_medida_turno_do_par.py:312,636`.
-- Allowlists: nenhuma entrada necessária identificada. Selos [nao verificado].
-
-**5. Nome**
-
-`disputa_vista.py` serve. Representa leitura, seleção e guardas da apresentação da disputa, coerente com `resolver_caso.py:3-7` e `apresentacao_resposta.py:8-9`. O glossário adota o conceito de projeção de leitura. `app/docs/GLOSSARIO.md:23`.
-
-**Parecer:** aprovar o desenho para construção. A cópia está sem histórico Git, e a suíte, o selo de importação e a reprodução das três memórias permanecem [nao verificado]. [nao verificado]
-
-_8787 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8789 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

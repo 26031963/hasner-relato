@@ -1,4 +1,4 @@
-ESPERANDO: o pouso do comboio c56w, peças 1 a 3 (a 4 espera a trava) | pid=3026214 | arquivo=logs/CENTRAL-DE-ACAO-LISTA-F5/c56w/pouso/r.rc
+ESPERANDO: o pouso do comboio c56w, peças 2 e 3 (a 1 está no ar desde 13:04; a 4 espera a trava) | pid=3049010 | arquivo=logs/CENTRAL-DE-ACAO-LISTA-F5/c56w/pouso/r.rc
 AVISO: CLEAR devido desde 11:49
 AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
 PAREI: ! CENTRAL-DE-ACAO-LISTA-F5 B3 | espera Ronald, só a lista da Resolver e as três peças de Contas atrás dela -- (11:06 30/12) o trem de sete leva duas peças da Central: os botões (elo 2) e a lista (elo 4). A leitura final reprovou os botões hoje cedo, por erro de poucos segundos entre o merge e a recarga; a cura foi feita e a leitura final nova APROVOU (final/laudo_c56v_botoes.md); a lista já estava aprovada (final/laudo_c56u_f5.md). A trava solta para uma árvore só, a dos botões, e recusaria a lista no meio do pouso. Falta só o seu gesto no terminal; o comando está na conversa. Sem ele sobem Rescisão, botões e Folha, e a lista espera com as Contas
@@ -20109,6 +20109,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 13:07:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a041e9affe (595 car., na trilha privada)
+
 **30/12 12:59:20 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5d21755e71 (720 car., na trilha privada)
 
 **30/12 12:23:43 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:ba5556da3e (2193 car., na trilha privada)
@@ -30352,3 +30354,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 13:04 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_mig1/r.rc (13:02 rc=0): o teste que desfaz a migration volta às folhas do grafo; 471 linhas de teste antes e depois
 - 13:06 colhido ARQUIVO-DEVOLVER-UM-3012-1242 logs/avais/ARQUIVO-DEVOLVER-UM-3012-1242/r.rc (13:03 rc=0): conferência verde, 0 divergências, 6 observações, recibo gravado; a peça espera o mês inteiro no ar
 - 13:06 colhido O280 construtor_2b2/r.rc (13:05 rc=0): catraca de pareadores de 9 para 8, RESUMO verde; falta a sessão certificar e juntar à 2B
+- 13:10 no ar às 13:04: UI-RESCISAO-V2 (366198335), peça 1 de 7 do c56w; sonda de acesso igual antes e depois
+- 13:10 o pouso parou às 13:07 na peça 2, sem abrir merge: o aquecimento dos processos nunca mandava pedido (</dev/null no fim tirava a lista do xargs); corrigido e provado, 40 respostas 200; retomado às 13:10. Os pousos anteriores com esse script passaram pelo uso das pessoas, não pelo aquecimento
+- 13:10 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: selos da Central limpa (construtor_cen6) e do GPS (construtor_gps6) -> Codex construtor | prova na pista -> sessão | leitura final -> opus
