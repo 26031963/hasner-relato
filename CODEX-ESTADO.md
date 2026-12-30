@@ -1,7 +1,132 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 08:55** · publicado em **30/12/2026 08:57** (UTC-3)
+> Ultima resposta processada: **30/12/2026 09:01** · publicado em **30/12/2026 09:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 09:01 · sessao 45c033533db0 · HAIKU-OPERADOR-FAZ · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED, mutantes e suite | onde: app/docs/CORTES.md:2802
+
+Construção entregue na cópia, sem commit. Há uma divergência em B-6 sobre recuperar a conversa ao recarregar. A base estabelece que a página nova começa vazia. [nao verificado]
+
+## Numstat
+
+| Arquivo | Entram | Saem |
+|---|---:|---:|
+| app/core/views_ia.py | 90 | 30 |
+| app/templates/core/_copiloto.html | 20 | 6 |
+| app/core/tests/test_ia_botoes_da_proposta.py | 164 | 0 |
+| app/core/tests/test_smoke_operador_botoes.py | 59 | 0 |
+| app/core/tests/test_ia_escala_com_sim.py | 1 | 1 |
+| app/core/tests/test_ia_escreve_com_sim.py | 5 | 1 |
+| app/core/tests/test_ia_intake.py | 1 | 1 |
+
+**Produto 110/110. Testes 230/230.** Os dois arquivos novos foram contabilizados pelo `git diff --no-index`. [nao verificado]
+
+## Decisões
+
+| Item | Implementação |
+|---|---|
+| B-1 | Identidade nova e dois botões nos dois caminhos. `views_ia.py:159`, `:243`, `:544`. |
+| B-2 | Identidade divergente recebe a frase de proposta vencida. Sim digitado continua aceitando a proposta viva. `views_ia.py:943`. |
+| B-3 | Trava da sessão, releitura, trilha estrita e consumo transacional. Guarda `respondeu` preservada. `views_ia.py:250`, `:954`. |
+| B-4 | Cancelamento da proposta e da ação em curso, com trilha. `views_ia.py:267`, `:973`. |
+| B-5 | Visibilidade na busca, prévia e confirmação, inclusive lote. Período aquisitivo vinculado à pessoa. `views_ia.py:148`, `:167`, `:193`, `:375`, `:505`, `:591`, `:746`. |
+| B-6 | Botões na bolha, altura mínima de 36 px, envio da identidade, texto seguro e remoção dos botões anteriores. `_copiloto.html:151`, `:165`, `:178`, `:181`. |
+| B-7 | Confirmação sem identidade recebe proposta vencida. `views_ia.py:947`. |
+| B-8 | Entrada permanece em `_abrir_intake` e `_completar_intake`. `views_ia.py:393`, `:984`, `:988`. |
+
+**Divergência B-6.** Preservei a página vazia ao recarregar, conforme o corte COPILOTO-NAO-GUARDA-2712-1055 (`app/docs/CORTES.md:2802`).
+
+Para alcançar a frase literal do caso de origem, acrescentei a extração do nome em minúsculas no resolvedor existente (`views_ia.py:363`).
+
+## Testes existentes alterados [nao verificado]
+
+- `test_ia_escala_com_sim.py:124` — perfil com visibilidade para continuar exercitando a falta da permissão de escrita.
+- `test_ia_intake.py:135` — mesma adequação para férias.
+- `test_ia_escreve_com_sim.py:146` — importação dos modelos da fixture.
+- `:147` — os três IDs esperados pelo teste existente. [nao verificado]
+- `:148` — criação da disputa correspondente.
+- `:149` — criação da pergunta para permitir a conferência real de visibilidade.
+- `:229` — perfil com visibilidade para exercitar o gate do lote.
+
+## Recorte de x_2
+
+Ficaram fora o operador, a mensageria, a apresentação das buscas, os avisos de homônimos, os preenchimentos automáticos, `dias_vendidos`, `sem_operador` e a alteração do gate do lote. Foram conservados o intake existente e `tem_acao` (`views_ia.py:190`, `:393`, `:988`).
+
+## Defeitos a plantar
+
+Nos casos abaixo, o arquivo de produto é `app/core/views_ia.py`, salvo indicação contrária. Os resultados esperados dos mutantes estão **[nao verificado]**.
+
+| Nº | Sítio e trecho literal | Troca | Caso que deve cair |
+|---|---|---|---|
+| 1 | `:247` — `{'rotulo': 'Cancelar', 'enviar': 'cancela', 'proposta': identidade}` | Retirar o segundo botão | `test_origem_e_sim_gasto` |
+| 2 | `:947` — `if (('proposta' in request.POST and (not identidade or request.POST['proposta'] != identidade)) or (sim and not identidade)):` | `if False:` | `test_velha_ou_de_outra_conta_preserva_a_viva`, `test_legada_expirada_e_pagina_sem_resposta` |
+| 3 | `:259` — `sessao.get_decoded().get(PROPOSTA_NA_SESSAO) != proposta` | `False` | `test_sessao_mudou_entre_leitura_e_trava` |
+| 4 | `:261` — `or LogAuditoria.objects.filter(acao__in=('ia_sim', 'ia_cancelou_proposta'), usuario=request.user, descricao=identidade).exists()` | `or False` | `test_trava_trilha_estrita_e_reenvio_da_sessao` |
+| 5 | `:265` — `descricao=identidade, ator=request.user, estrito=True` | `estrito=False` | `test_trava_trilha_estrita_e_reenvio_da_sessao` |
+| 6 | `:973` — `if cancelar:` imediatamente antes de `request.session.pop(INTAKE_NA_SESSAO, None)` no corpo de `ia_perguntar` | `if cancelar and not proposta:` | `test_lote_recortado_e_cancelavel` |
+| 7 | `:167` — `if proposta.get('colab') and not get_colaboradores_visiveis(request.user).filter(pk=proposta['colab']).exists():` | `if False:` | `test_visibilidade_na_previa_e_no_sim` |
+| 8 | `:150` — `if p.colaborador_id in visiveis` | `if True` | `test_lote_recortado_e_cancelavel` |
+| 9 | `:746` — `colaborador_id=proposta['colab']` | Retirar esse filtro | `test_periodo_de_outra_pessoa` |
+| 10 | `app/templates/core/_copiloto.html:178` — `fio.querySelectorAll('.hx-ia-proposta').forEach(function(el){el.remove();});` | Retirar a linha | `test_cliques_e_recarregar` |
+
+Os oito testes de servidor e o smoke estão escritos com relógio controlado (`test_ia_botoes_da_proposta.py:52`, `test_smoke_operador_botoes.py:35`). [nao verificado]
+
+**RED, mutantes, navegador e suíte não executados**, conforme o brief. Certificação pendente do Code e do opus [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0
+
+## 30/12 08:59 · sessao 26283d2442c8 · PWA-FILA-OFFLINE-400 · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 6 | proximo: corrigir regressões e completar prova | onde: app/static/pwa.js:135-183
+
+**1. Batida gravada com aviso falso**
+
+- As duas APIs devolvem HTTP 200 com `ok` para criação e `ja_registrada` para reaproveitamento. Ambos são aceitos pelo celular. `app/api/views_core.py:539,694,805; app/api/views.py:560,710,821; app/ponto/services/resposta_batida.py:21; app/static/pwa.js:176`
+- **BLOQUEIO 1 — recusa falsa após resposta perdida.** Se a primeira tentativa gravar e a resposta se perder, uma tentativa posterior durante férias pode receber 403 antes de alcançar a deduplicação. A novidade é marcar definitivamente uma batida já gravada como recusada. `app/api/views_core.py:406-416,533-540; app/static/pwa.js:179-183`
+
+**2. Batida que não entrou e ainda é apagada**
+
+- As recusas explícitas estão cobertas, inclusive `ignorada_intervalo`. `app/api/views_core.py:396-431,677-691; app/api/views.py:417-452,693-707; app/static/pwa.js:176-183`
+- **FILA 1 — deduplicação de toques distintos.** Uma nova batida do mesmo tipo dentro de cinco minutos pode receber `ja_registrada` e ser apagada sem registro próprio. Comportamento anterior à peça. `app/api/views_core.py:533-549`
+
+**3. Estado desconhecido e repetição**
+
+- Nenhuma das duas APIs produz atualmente outro `status` de sucesso. `app/api/views_core.py:539,681,694,805; app/api/views.py:560,697,710,821`
+- **FILA 2 — idempotência fora da janela temporal.** O servidor reconhece a mesma chave e batidas próximas. Fora das 48 horas aceitas, usa a hora da chegada, permitindo duplicação em tentativas suficientemente afastadas. Defeito anterior. `app/ponto/registro_batida.py:187-203; app/api/hora_do_aparelho.py:139-153`
+
+**4. Concorrência**
+
+- **BLOQUEIO 2 — ressurreição de batida.** Duas sincronizações leem a mesma pendência. Uma recebe `ok` e apaga. A outra recebe recusa e executa `put` sobre sua cópia antiga, recriando o item. Na ordem inversa, a confirmação apaga a recusa recém-marcada. `app/static/pwa.js:125-154,176-183`
+- Os gatilhos existentes permitem sobreposição inclusive na mesma aba. O novo `put` introduz a ressurreição. `app/static/pwa.js:16,356-364`
+
+**5. Compatibilidade**
+
+- Item antigo funciona com JS novo. O IndexedDB permanece na versão 2 e a ausência de `recusa` permite envio. HTML antigo com JS novo pode conservar a recusa sem apresentar aviso. `app/static/pwa.js:50-56,154,193-212`
+- **FILA 3 — cliente legado.** JS antigo continua podendo apagar uma recusada por 400 ou `ignorada_intervalo`, inclusive uma já marcada pela versão nova. `app/static/pwa.js:155-179` (versão anterior, anexo x_1).
+- Há armazenamento estático versionado e renovação do cache pelo SW. Ocorrência real da combinação incompatível [nao verificado]. `app/config/settings/saas.py:111; app/core/views.py:542-593; app/static/sw.js:1-20,53-63`
+
+**6. Aviso e autoria**
+
+- Motivo inserido por `textContent`. Exclusão pelo botão exige confirmação. `app/static/pwa.js:220-234; app/templates/core/_dialogo.html:172-197`
+- **BLOQUEIO 3 — exclusão por terceiro.** A conta B pode visualizar horário, tipo e motivo da recusada de A e apagá-la mediante sua própria confirmação. A peça cria essa possibilidade. `app/static/pwa.js:113-119,213-234`
+- **FILA 4 — autoria da fila offline.** O envio pela sessão de outro colaborador já existia e permanece fora do escopo autorizado. `app/static/pwa.js:148-173; app/api/views_core.py:394`
+
+**7. Batida de chão**
+
+- A peça conserva os caminhos de envio direto e guarda offline da v2, independentemente da leitura do aviso. `app/templates/ponto/bater_ponto_v2.html:376-425; app/static/pwa.js:107-123,191-199`
+- **FILA 5 — barreiras cadastrais e de colisão existentes.** As APIs ainda recusam determinados estados cadastrais e colisões de tipo oposto. `app/api/views_core.py:406-416,677-691`
+- **FILA 6 — câmera obrigatória na triagem offline.** Se a câmera falhar, a triagem esconde o botão de captura. Defeito anterior. `app/templates/ponto/triagem/apto.html:239-258`
+
+**8. Provas**
+
+- O teste exercita IndexedDB, classificação das respostas, persistência, cancelamento e confirmação. As respostas do servidor são simuladas. `app/ponto/tests/test_fila_offline_recusa.py:20-102`
+- Um mutante que troque todos os motivos dos 403 por texto genérico passaria. O teste verifica especificamente os motivos apenas do primeiro 400 e do `ignorada_intervalo`. `app/ponto/tests/test_fila_offline_recusa.py:65,80`
+- Remover o aviso da triagem também passaria. O teste renderiza somente a v2 nas duas cascas. `app/ponto/tests/test_camera_alternativa_previa.py:220-235; app/ponto/tests/test_fila_offline_recusa.py:116-120`
+- **BLOQUEIO 4 — prova incompleta.** O anexo declara `faltando: cura_pergunta`. Aprovação da cura e suíte verde [nao verificado]. `x_4_prova.txt:2; CLAUDE.md:168-176` [nao verificado]
+
+Ocorrências e perdas efetivas em produção [nao verificado].
 
 ## 30/12 08:55 · sessao 476864f79c53 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -1732,107 +1857,4 @@ Faltam as seis fotos efetivas e as medidas de antes na mesma cena [nao verificad
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 08:15 · sessao 5ba797e61005 · HAIKU-OPERADOR-FAZ · verificador · origem=Code
-
-RESUMO: achado | bloqueia 3 | lista 2 | proximo: reduzir a fatia ao que está seguro | onde: app/core/intake_operador.py:225
-
-### 1. Fechamento dos quatro bloqueios
-
-- **B1 — FALTA.** A condição prescrita entrou e cobre o RED com «da joana amanhã». Sem a preposição, a pessoa anterior ainda pode vencer. `app/core/intake_operador.py:225-243`.
-- **B2 — CURADO.** `ia_perguntar` → `atender` → recusa por perda de visibilidade antes da mensageria e do lembrete. `app/core/views_ia.py:961`; `app/core/intake_operador.py:319-331`.
-- **B3 — CURADO.** O sim compara a proposta persistida sob trava, registra o consumo e depois retira a proposta da sessão. `app/core/views_ia.py:925-934`.
-- **B4 — CURADO quanto ao truncamento.** Todas as candidatas da busca entram na memória. Somente vinte são apresentadas. `app/core/intake_operador.py:185-188,255`.
-
-### 2. Portões no sim
-
-- **Sim.** A guarda de visibilidade antecede o despacho. Os portões próprios continuam julgando férias, correção de escala, declaração, cobrança, ausência e troca. `app/core/views_ia.py:166,685,716,808,886,1067,1096`.
-- O lote é a proposta sem `colab`. Tem o portão da tela e o recorte das referências pela visibilidade corrente. `app/core/views_ia.py:156,190-195`; `app/chamados/views_cobrar.py:446`.
-
-### 3. Teste do portão [nao verificado]
-
-- **Morde pelo motivo certo.** A visão integral permite alcançar `_aplicar_escala`. O usuário continua sem `editar_escalas`. O teste exige `sem_permissao` e escritor sem chamada. `app/core/tests/test_ia_escala_com_sim.py:120-131`; `app/core/views_ia.py:685`.
-- O anexo x_6 registra 50 testes verdes e a queda do n19 após retirar o portão. Execução independente [nao verificado]. [nao verificado]
-
-### 4. Bloqueios remanescentes pelo item (9)
-
-**B1 — Pessoa anterior indevida.**
-
-Na cena do RED existente, substituir «da joana amanha» por «joana amanha», mantendo Joana invisível. Se o modelo devolver Ana com trecho «joana», `_quem` aceita a semelhança de 0,75. A guarda seguinte procura nomes visíveis ou nomes precedidos de preposição. Conserva Ana e completa a troca. `app/core/tests/test_ia_operador.py:250-279`; `app/core/intake_operador.py:138,225-243`; `app/core/views_ia.py:505,1045`.
-
-Conserto literal, acrescentar após a guarda da linha 234, antes da escolha dos ativos:
-
-```python
-        elif set(busca.palavras_do_nome(trechos.get('colaborador'))) - PRONOMES - set(busca.palavras_do_nome(anterior.get('nome'))):
-            candidatos = []
-```
-
-**B5 — Data diferente da expressamente pedida.**
-
-«troca joao da silva pra 5x2 dia 30 do mês que vem», em 29/12/2026. Mesmo recebendo o trecho inteiro e 30/01/2027 do modelo, `_ditos` extrai somente 30. `_dia` escolhe 30/12/2026. `_lido` devolve essa data à prévia. `app/core/intake_operador.py:31-49,59-64,87-91,265`; `app/core/views_ia.py:1045-1047`.
-
-Conserto literal em `_dias`, antes da linha 66:
-
-```python
-    if m := re.fullmatch(r'(?:dia )?(\d{1,2}) do mes que vem', t):
-        mes = (hoje.replace(day=28) + dt.timedelta(days=4)).replace(day=1)
-        d = mes + dt.timedelta(days=int(m[1]) - 1)
-        return [d] if int(m[1]) and d.month == mes.month else []
-```
-
-**B6 — Horários invertidos aceitos como a escala pedida.**
-
-«troca joao da silva pra 5x2 das 21:20 a 11:46 hoje». Com busca pelo ciclo, a escala da fixture das 11:46 às 21:20 passa em `_serve`, que confere a presença dos horários sem conferir sua ordem. Chega à prévia de troca. `app/core/tests/test_ia_operador.py:33`; `app/core/intake_operador.py:142-150,183-188,255`; `app/core/views_ia.py:1038-1047`.
-
-Conserto literal em `_serve`, após a linha 143:
-
-```python
-    if len(horas) == 2 and horas != [e['entra'], e['sai']]:
-        return False
-```
-
-Os três caminhos são contraprovas estáticas com respostas de ferramenta determinísticas. Ocorrência com Haiku real e impacto em produção [nao verificado].
-
-### 5. Classe
-
-**mesma classe sim.** B1 repete «mistura de pessoa» de x_2, pela conservação da pessoa anterior em `app/core/intake_operador.py:241-243`. B5 e B6 são falhas adicionais de conferência dos campos.
-
-### 6. Tetos e L-111
-
-- Pelo diff fornecido em x_5, entram **500 linhas de produto e 650 de teste**. Comparação Git direta com `e5ee05243` [nao verificado], pois a cópia não contém metadados Git.
-- **Lista 2.** Contagem Git pendente e cobertura da data de início anterior ao primeiro plantão substituída por outra direção no teste. `app/core/tests/test_ia_operador.py:296`.
-- Nenhum órfão identificado. A entrada antiga conserva seus chamadores pelo recuo previsto. `app/core/views_ia.py:971-976,992`; `app/docs/LEIS.md:139`.
-
-### 7. Menor pedaço independente
-
-Botões de confirmação e cancelamento, identidade da proposta, consumo sob trava e guardas do sim sobre o fluxo anterior. A preparação pelo operador permanece fora do pouso. `app/templates/core/_copiloto.html:151-192`; `app/core/views_ia.py:916-934,971-976`. A prova dessa composição isolada [nao verificado].
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 08:11 · sessao ab232d560d7c · UNIFORMES · verificador · origem=Code
-
-RESUMO: verde | bloqueia 0 | lista 3 | proximo: montar os dois pousos | onde: app/colaboradores/services/uniformes.py:34
-
-**(1) Mesma classe? SIM.**
-
-- x_2: «Uma conta da empresa B pode receber um pedido de posto desativado da empresa A». `x_2_leitura_anterior.md:11`
-- x_3: «alcance integral confundido com cobertura circunstancial». `x_3_leitura_nova.md:9`
-
-**(2) QUANTO AFETA?** 26 contas cobrem todos os postos ativos, incluindo as cinco de supervisão. As cinco estão **dentro** da frase do aval. Zero contas medidas fora dessa condição. `x_5_alcance.txt:3-6`, `app/colaboradores/mixins.py:215-224`. Quantidade de pedidos e colaboradores afetados [nao verificado].
-
-**(3) DECIDIDO PELA LEI CLAUDE.md:166-174 e 14-16: A | contestavel.**
-
-- PRINCÍPIO: nenhum bug contrário à condição literal foi demonstrado pela medida fornecida. `CLAUDE.md:166-174`, `x_5_alcance.txt:3-6`
-- LEI-AKITA 2: `recorte` consulta a autoridade existente, `get_postos_visiveis`. Um filtro próprio por papel acrescentaria outra regra de alcance. `app/colaboradores/services/uniformes.py:31-37`
-- Mantém-se x_4 dentro do teto autorizado. `x_1_aval.txt:1`
-
-**(4) Cria porta para alguém que não pode? NÃO**, pela condição literal fornecida. Continuam exigidos o direito de acesso, o recorte aplicável e as permissões de edição para os atos. `app/colaboradores/services/uniformes.py:22-37,74-106`
-
-**LISTA (3)**
-
-- Cobertura circunstancial e universo vazio, apontados em x_3. `app/colaboradores/services/uniformes.py:34`
-- Consulta adicional de identificação da conta de campo. `app/colaboradores/mixins.py:340-345`
-- Reversão da migration elimina as novas tabelas e trilhas. `app/colaboradores/migrations/0065_uniformes.py:22-54`
-
-PERGUNTAS DE LEI: 0
-
-_8739 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8741 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

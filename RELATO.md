@@ -30078,3 +30078,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:52 colhido PWA-FILA-OFFLINE-400 laco_d4/r.rc (08:48 rc=0): o conserto da posição fecha; o teste guardava a chamada errada; acertado, prova curta r_d6
 - 08:52 colhido UNIFORMES volta_j2/r.rc (08:48 rc=1): 6 de 23.546, todos contratos que contam coisas (pílula nova, campo Exigente, diagrama, mapa, um número sem hxEsc); acerto na cópia e a suíte de novo
 - 08:52 DESPACHO CRON-NAO-CABE-SOMBRA-155-MIN: volta 2, cinco consertos (construtor_e2) -> Codex construtor, na primeira vaga que soltar
+- 09:02 colhido PWA-FILA-OFFLINE-400 verif_a1/r.rc (08:59 rc=0): segura 4 na batida recusada; o maior é duas sincronizações juntas recriarem a que já entrou; laço no Codex (laco_a1) para dizer o que cabe nas 74 linhas
+- 09:02 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_arq2/r.rc (08:56 rc=0): gaveta do arquivo pronta, 140 de 140 e 180 de 180, lint limpo; falta a prova
+- 09:02 colhido PWA-FILA-OFFLINE-400 r_d6/r.rc (08:54 rc=0): a batida direta com o código certo verde e os defeitos pegos, entre eles a posição nova que se perdia
+- 09:02 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: conserto do servidor do arquivo, sete decisões (construtor_arq3) -> Codex construtor
+- 09:02 DESPACHO UNIFORMES: contratos acertados, suíte inteira de novo com a Gestão de Campo (volta_j3)
+- 09:02 a sobra lateral da Resolver no celular é antiga e só aparece para a TI, que vê o calendário de 7 colunas fixas; vai à fila, não segura a porta
+- 09:03 colhido HAIKU-OPERADOR-FAZ construtor_b1/r.rc (09:01 rc=0): botões Confirmar e Cancelar prontos, 110 de 110 e 230 de 230, lint limpo; prova com dez defeitos (r_b1) e leitura no Codex (verif_b1)
+- 09:03 colhido PWA-FILA-OFFLINE-400 r_a1/r.rc (09:02 rc=0): batida recusada: quatro grupos verdes com o código certo e 11 de 11 defeitos pegos
+- 09:03 DESPACHO HAIKU-OPERADOR-FAZ: leitura dos botões, nove perguntas (verif_b1) -> Codex
