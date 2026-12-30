@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 23:48** · publicado em **29/12/2026 23:49** (UTC-3)
+> Ultima resposta processada: **29/12/2026 23:54** · publicado em **29/12/2026 23:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 23:54 · sessao efa0d2fd00e9 · O280 · construtor · origem=Code
+
+RESUMO: verde | proximo: sessão executar RED-CERTO, mutantes e suíte | onde: app/ponto/turnos.py:1356
+
+### Cura entregue
+
+- O pareador consulta `vao_da_jornada` antes de absorver a pausa sem marcos, com vínculo, início e fim do bloco. `app/ponto/turnos.py:1354`
+- A carga fornece a última batida apurável de cada pessoa em uma consulta adicional por lote. `app/ponto/calculador/dia_e_pares.py:108`
+
+### Teto acumulado
+
+Medido por `git diff --numstat 67e3ea0f44ff08a0d84239beccbd2398be19fb62`.
+
+| Categoria | Linhas inseridas | Teto |
+|---|---:|---:|
+| Produto | 220 | 220 |
+| Testes | 160 | 160 | [nao verificado]
+
+`git diff --check` sem apontamentos.
+
+### Casos pela lei
+
+| Caso | Dia 20 | Dia 21 | Referência |
+|---|---:|---:|---|
+| 01 — origem | 654 min | — | `test_o280_bateria_da_lei.py:6490` |
+| 31 — troca de vínculo | 240 min | 240 min | `test_o280_bateria_da_lei.py:6528` |
+| 32 — teto de 26 h | 1.320 min | 180 min | `test_o280_bateria_da_lei.py:6529` |
+| 33 — fato posterior | 540 min | — | `test_o280_bateria_da_lei.py:6530` |
+
+O caso 33 compara os recortes até 20 e 24 pela carga real. O teste de lote exige quatro consultas para uma e para 30 pessoas. `app/ponto/tests/test_o280_bateria_da_lei.py:6544` e `:6571`.
+
+### Mutantes a plantar
+
+| Arquivo e linha | Troca literal | Caso que deve cair |
+|---|---|---|
+| `app/ponto/turnos.py:1356` | `donos[dia_volta]` → `donos[dia_ref]` | 31 |
+| `app/ponto/turnos.py:1357` | `fim_bloco=saida.timestamp` → `fim_bloco=volta.timestamp` | 32 |
+| `app/ponto/turnos.py:1358` | `if not jornada_v3 or motivo == 'continua':` → `if True:` | 31 e 32 |
+| `app/ponto/calculador/dia_e_pares.py:108` | `ultimas_batidas_apuraveis(ids)` → `{}` | 33 e contagem de consultas |
+| `app/ponto/calculador/dia_e_pares.py:109` | `ultima_batida=ultimas.get(cid)` → `ultima_batida=None` | 33 |
+| `app/ponto/calculador/dia_e_pares.py:38` | `ultima_batida=ultima_batida` → `ultima_batida=None` | 33 |
+
+**Evidência de execução:** RED, verde dos testes, mutantes, suíte inteira e equivalência da folha atual [nao verificado]. A certificação cabe à sessão e ao opus verificador. [nao verificado]
+
+Perguntas de lei — 0.
 
 ## 29/12 23:48 · sessao 3c3fd1a0f683 · UI-RESCISAO-V2 · verificador · origem=Code
 
@@ -1223,74 +1269,4 @@ Nenhuma regra viva contrariada sem emenda identificada. O escritor único perman
 
 **NAO VERIFICADO:** situação atual da produção, medida de latência, desenho externo, código futuro da peça B e registro local dos dois cortes mais recentes. Os 216 postos ativos e cinco com dono são os números informados no anexo.
 
-## 29/12 23:00 · sessao 5bf6147511cb · FOLHA-GESTAO-ETAPA-4 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 3 | proximo: corrigir os dois bloqueios e rodar a suite inteira | onde: app/templates/folha/gestao.html:191
-
-### 1. Aval, item por item
-
-- **(1) Cumprido.** Hora cinza, data e ano quando necessários, avisos no title e uso da foto mais antiga. `app/folha/views_gestao.py:319`
-- **(2) Cumprido.** Saíram os dois Raio-X, Mais, legenda e os três quadros. Motivo, Situação e Dias permanecem como informações da pessoa. O endereço com saldo conserva uma etiqueta removível. `app/folha/views_gestao.py:337`, `app/templates/folha/_gestao_barra.html:7`
-- **(3) Cumprido.** Seis blocos ordenados, grade de larguras iguais, zeros inertes e tabela abaixo. `app/templates/folha/_gestao_lista.html:7`
-- **(4) Cumprido.** Ver em colunas à direita e Situação somente em colunas. `app/templates/folha/_gestao_empresa.html:9`, `app/folha/views_gestao.py:304`
-- **(5) Cumprido.** PDF de 128 × 30 px acompanha o bloco e desaparece em colunas. `app/templates/core/_filtro_campos.html:138`
-- **(6) Cumprido pelo código.** As três formas recebem a classe e a L9 foi emendada. `app/templates/core/_btn_pdf.html:34`, `app/docs/LEIS-UI.md:118`
-- **(7) Parcial — bloqueio 1.** Se a geração termina e a releitura do histórico falha, o erro é silenciado. A versão anterior pode continuar aparecendo como vigente na gaveta após a geração da nova. `app/templates/folha/gestao.html:191`
-- **(8) Parcial — bloqueio 2.** Quem edita e vê Folha, mas não acessa Configurações, perde o caminho direto que tinha para Rubricas. As portas antigas existem, mas perderam a entrada pela Folha habitual. `app/folha/views_gestao.py:239`, `app/core/views_config.py:35`, `app/templates/core/config/hub.html:58`
-
-### 2. Os seis blocos
-
-- Somam Falta resolver em cada empresa e em Todas, sem Responsável escolhido. Com Responsável escolhido, somam a pílula dele, conforme D-3. A conta é a mesma de `recortar`. `app/folha/retrato_folha.py:1078`, `app/folha/tests/test_gestao_folha.py:149`
-- Os números informados no caso de origem somam 336. A conferência com a foto real permanece [nao verificado].
-- `tipo` antigo abre o primeiro bloco correspondente e desaparece dos filtros. `aberto` explícito prevalece. Bloco vazio fica recolhido. Busca, Entram e Rescisão mostram a lista direta. `app/folha/views_gestao.py:79`, `app/folha/views_gestao.py:266`
-- `saldo` continua restringindo pessoas e pode ser retirado pela etiqueta Dias. `app/folha/retrato_folha.py:552`, `app/templates/folha/_gestao_barra.html:7`
-
-### 3. PDF
-
-- Bloco aberto leva todos os tipos dele e todas as páginas. Recolhido leva o recorte integral. O endereço antigo é normalizado pela tela antes de construir o PDF. `app/folha/views_gestao.py:309`, `app/folha/tests/test_gestao_folha.py:839`
-- O papel lê os mesmos filtros e identifica o motivo correto. `app/folha/views_retrato.py:418`, `app/folha/views_retrato.py:443`
-
-### 4. Histórico
-
-- O juiz continua sendo `anotar_vigencia` e `so_vigentes`. O segundo SELECT busca todas as tentativas das competências representadas, inclusive fora das 200 primeiras. Nenhuma versão antiga é eleita por causa do corte. `app/folha/services/exportacoes.py:17`, `app/folha/models.py:305`
-- As palavras vale, substituída e invalidada seguem D-7b. Sem cópia aparece sem link. `app/folha/services/exportacoes.py:29`, `app/templates/folha/_gestao_txts.html:25`
-- **Fila 1.** No histórico geral falta desempate por PK antes do limite. Num empate na fronteira das 200, a competência pode desaparecer da lista se a vigente ficar fora da primeira consulta. `app/folha/services/exportacoes.py:14`, `app/folha/models.py:322`
-
-### 5. Permissão
-
-- Histórico exige `ver_folha`. Empresa inexistente, inativa ou de diagnóstico recebe 404 na consulta individual. O seletor de empresas é geral. `app/folha/views_gestao.py:375`, `app/colaboradores/queries.py:83`
-- As duas rotas de download continuam exigindo `ver_folha`. A exposição das tentativas anteriores é a autorizada no item 7. `app/folha/views.py:668`, `app/folha/views.py:961`
-
-### 6. Trocas parciais
-
-- A troca comum preserva o campo de busca. Pedidos cruzados são protegidos por `hx-sync` e pela comparação do XHR. `app/templates/folha/gestao.html:7`, `app/templates/folha/gestao.html:85`
-- **Fila 2.** Quando PDF ou Situação entra ou sai por troca parcial, `replaceWith` destrói os campos, podendo perder foco, digitação pendente e clique. A troca de modo pelo link normal faz navegação inteira. `app/templates/folha/gestao.html:100`, `app/templates/folha/_gestao_empresa.html:9`
-
-### 7. Botão PDF
-
-- A regra vence a azul, inclusive no hover, preserva o estado desligado e não altera padding, altura ou tamanho de fonte. Afeta somente a classe PDF. `app/static/css/hasner-ponto.css:368`, `app/static/css/hasner-ponto.css:389`, `app/static/css/hasner-ponto.css:554`
-- Medição em todas as telas, barra escura, impressão e celular [nao verificado].
-
-### 8. Rubricas
-
-- O Voltar funciona para Configurações ou Folha, conforme o direito existente. `app/templates/folha/rubricas_quadro.html:4`
-- A combinação de direitos que causa o bloqueio 2 é possível e consta do teste. Quantas contas reais a possuem [nao verificado]. `app/folha/tests/test_gestao_atalhos.py:149`
-
-### 9. Entre merge e recarga
-
-- As chaves novas dos templates são opcionais e as rotas já existem. Não identifiquei quebra por variável ou rota ausente nessa combinação. Execução dessa transição [nao verificado]. `app/templates/core/_filtro_campos.html:117`, `app/folha/urls.py:24`
-
-### 10. Conta e teto
-
-- Pela alteração fornecida, o cálculo, a classificação, a gravação e o nome canônico do TXT foram preservados. `app/folha/views.py:269`, `app/folha/views.py:341`, `app/folha/export.py:590`
-- Histórico sem consulta por linha. O teste exige duas consultas tanto para uma quanto para cinco competências. `app/folha/tests/test_gestao_folha.py:422`
-- Teto informado de 198/220 linhas de produto e 349/350 de teste. A cópia não contém metadados Git para conferência independente [nao verificado]. [nao verificado]
-
-### 11. Testes e prova [nao verificado]
-
-- Os três testes acertados acompanham a mudança de interface e conservam as verificações centrais de aprovação, reabertura e PDF. `app/folha/tests/test_gestao_atos.py:148`, `app/folha/tests/test_smoke_gestao_atos.py:49`, `app/folha/tests/test_retrato_pdf.py:363`
-- **Fila 3.** O teste auxiliar de Situação passou a recalcular as contagens diretamente, e a sonda de clique passou a ler o href. Houve redução pontual de cobertura da interface. `app/folha/tests/test_gestao_situacao.py:74`, `app/folha/tests/test_smoke_gestao_folha.py:206`
-- O x_4 informa a queda dos 14 defeitos, incluindo m9 e m13 na segunda rodada. O motivo exato de cada falha, sem os erros completos, permanece [nao verificado].
-- O x_9 informa 178 testes da Folha e 121 de fonte verdes. Suite inteira do novo topo ainda pendente [nao verificado]. [nao verificado]
-
-_8592 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8593 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
