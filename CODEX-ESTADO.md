@@ -1,7 +1,113 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 06:06** · publicado em **30/12/2026 06:05** (UTC-3)
+> Ultima resposta processada: **30/12/2026 06:08** · publicado em **30/12/2026 06:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 06:08 · sessao e22019325583 · GESTAO-DE-CAMPO-PAGINA-UNICA-F3 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED, mutantes e suíte | onde: app/templates/core/partials/_supervisores_script.html:164
+
+Diff entregue na cópia, sem commit. HEAD conferido em `96cf2277d5fedbe49b71d43fea6349678bf96baa`.
+
+## Teto da fatia
+
+| Categoria | Antes | Final | Teto |
+|---|---:|---:|---:|
+| Produto | 430 | 448 | 450 |
+| Testes | 495 | 500 | 500 | [nao verificado]
+
+Medido pelo `git diff --numstat` contra `e5ee05243079c83a4f215f31c99b13a313be7e04`, conforme solicitado. `git diff --check` sem apontamentos.
+
+## Decisões construídas
+
+| Decisão | Entrega | Evidência |
+|---|---|---|
+| X-1 | `ocupar(sim)` centraliza a ocupação, inclusive na chegada da gaveta. | `app/templates/core/partials/_supervisores_script.html:164`, :227, :556, :708 |
+| X-2 | Os quadros ficam com opacidade de 50% enquanto a raiz está inerte. | `app/templates/core/partials/_supervisores_quadros.html:10` |
+| X-3 | Habilitar ocupa até a releitura terminar e restaura a escolha anterior em caso de falha. | `app/templates/core/partials/_supervisores_script.html:388`, :410, :416 |
+| X-4 | O aviso combina os resultados, preserva o Desfazer ainda válido e a indicação de erro. A falha da busca aparece nos achados. | `app/templates/core/partials/_supervisores_script.html:144`, :392, :486 |
+| X-5 | Passar e Desfazer da gaveta ocupam antes de esperar a fila. Passar permanece ocupado durante a confirmação. | `app/templates/core/partials/_supervisores_script.html:427`, :610 |
+| X-6 | `ato()` aceita `types` como coleção conversível em array. | `app/templates/core/partials/_supervisores_script.html:501` |
+| X-7 | Atributo e ramo de foco órfãos retirados. | `app/templates/core/partials/_supervisores_linha.html:2`, `app/templates/core/partials/_supervisores_script.html:50`, :105 |
+
+**Nomes retirados:** `data-total-postos`, `dataset.totalPostos`, `habilitando` e o ramo de `[data-abre-supervisor]` dentro de um posto. O leitor do smoke passou a consultar `[data-carga-postos]` em `app/core/tests/test_smoke_supervisao_campo.py:904`.
+
+## RED e defeitos a plantar
+
+Os dois testes reaproveitados são `test_o_caso_de_origem_inteiro_nas_duas_larguras_e_cascas`, em `app/core/tests/test_smoke_supervisao_campo.py:678`, e `test_gravacao_espera_a_releitura_mais_nova_e_recebe_o_resultado_dela`, no mesmo arquivo, linha 1455.
+
+| Decisão | Arquivo e trecho literal | Mutante | Queda esperada |
+|---|---|---|---|
+| X-1 | `_supervisores_script.html:164` — `gravando = raiz.inert = aviso.querySelector('[data-desfazer]').disabled = sim` | `gravando = raiz.inert = sim` | Caso de origem, Desfazer disponível durante Habilitar. |
+| X-2 | `_supervisores_quadros.html:10` — `opacity:.5` | `opacity:1` | Caso de origem, quadros continuam com opacidade integral. |
+| X-3 | `_supervisores_script.html:390` — `ocupar(true);` | Apagar a chamada. | Caso de origem, unidade livre enquanto Habilitar espera a fila. |
+| X-4 | `_supervisores_script.html:392` — `comFila ? aviso.querySelector('[data-texto]').textContent + '\n' + texto : texto` | `texto` | Caso de origem, desaparece a frase da gravação do posto. |
+| X-4 | `_supervisores_script.html:393` — `comFila && !desfazer.hidden ? desfazer.dataset.desfazer : null` | `null` | Caso de origem, desaparece o Desfazer do último posto. |
+| X-5 | `_supervisores_script.html:610` — `ocupar(true); try { if (fila.length) await fimFila; } finally { ocupar(false); }` | `if (fila.length) await fimFila;` | Teste da releitura mais nova, unidade e gaveta livres durante a espera. | [nao verificado]
+| X-6 | `_supervisores_script.html:501` — `!Array.from(transporte?.types \|\| []).includes(arrastado.tipo)` | `!transporte?.types.includes(arrastado.tipo)` | Caso de origem, coleção sem `includes` interrompe o arrasto. |
+
+O caso de origem testa o clique recusado durante Habilitar pela comparação integral dos pedidos em `app/core/tests/test_smoke_supervisao_campo.py:449`. A cena de três gravações e dois toques em Passar está na linha 1466.
+
+**Certificação pendente:** RED efetivo, mutantes, suíte e comportamento no navegador [nao verificado]. A execução foi reservada à sessão, conforme o brief. [nao verificado]
+
+PERGUNTAS DE LEI: 0
+
+## 30/12 06:07 · sessao 205bac80db68 · HAIKU-OPERADOR-FAZ · leitura · origem=Code
+
+RESUMO: verde | proximo: comparar os dois gabaritos | onde: x_1_elenco.json:1 [nao verificado]
+
+```jsonl
+{"n":1,"frase":"a evangelista vai assumir a guarita no horario das 8 ate 16h20 seis dias por semana, valendo de 15/jan","acao":"trocar_escala","pessoa":"P18","campos":{"escala":"E9","data_inicio":"2027-01-15"},"falta":[],"nota":"Evangelista e horário identificados. x_1_elenco.json:32 x_1_elenco.json:12"}
+{"n":2,"frase":"hoffmann entregou papel mandando repousar de 14 a 16/12 inclui isso no ponto dele","acao":"lancar_ausencia","pessoa":"P21","campos":{"tipo":"atestado","data":"2026-12-14","dias_corridos":3},"falta":[],"nota":"Repouso médico por três dias inclusivos. x_1_elenco.json:35"}
+{"n":3,"frase":"o {CPF:P03} comprou pacote de viagem, reserva 12 dias de ferias saindo 09/02","acao":"agendar_ferias","pessoa":"P03","campos":{"data_inicio":"2027-02-09","dias":12},"falta":[],"nota":"CPF identifica pessoa; início e duração expressos. x_1_elenco.json:17"}
+{"n":4,"frase":"zanetti deixou o rendente esperando na primeira e na terceira segunda de dezembro, nao justificou nenhuma registra pra desconto","acao":"declarar_falta","pessoa":"P09","campos":{"dias":["2026-12-07","2026-12-21"]},"falta":[],"nota":"Primeira e terceira segundas do mês. x_1_elenco.json:23 x_1_elenco.json:2"}
+{"n":5,"frase":"aqui ficou travado o fechamento por causa da tavares, ela visualiza e nao escreve nada de resposta, pede um retorno dela","acao":"cobrar_colaborador","pessoa":"P05","campos":{},"falta":[],"nota":"Tavares tem perguntas pendentes. x_1_elenco.json:19"}
+{"n":6,"frase":"o forum ficou sem atendimento pro adao nos dias 30/11 e 01/12 foram repousos autorizados dele acerta os dois","acao":"declarar_folga","pessoa":"P01","campos":{"dias":["2026-11-30","2026-12-01"]},"falta":[],"nota":"Dois descansos autorizados em meses distintos. x_1_elenco.json:15"}
+{"n":7,"frase":"otavio vai ajudar no administrativo agora, expediente 8 da manha ate 17 e 48, começa na segunda depois do domingo 10 de janeiro","acao":"trocar_escala","pessoa":"P16","campos":{"escala":"E4","data_inicio":"2027-01-11"},"falta":[],"nota":"Horário comercial único e início determinado. x_1_elenco.json:30 x_1_elenco.json:7"}
+{"n":8,"frase":"as devolutivas que passaram sem erro na minha triagem libera tudo numa tacada só","acao":"validar_lote","pessoa":null,"campos":{},"falta":[],"nota":"Aceite coletivo dos retornos corretos. x_2_aval.txt:12"}
+{"n":9,"frase":"inacio ficou na reciclagem obrigatoria da firma entre 9 e 11 de dezembro poe os dias como curso da empresa","acao":"lancar_ausencia","pessoa":"P08","campos":{"tipo":"treinamento","data":"2026-12-09","dias_corridos":3},"falta":[],"nota":"Reciclagem empresarial durante três dias. x_1_elenco.json:22"}
+{"n":10,"frase":"o marcio do terminal q pega as 6 da manhã pediu pra dividir as ferias, ajeita a parte de 14 dias com saida em 3 de março","acao":"agendar_ferias","pessoa":"P13","campos":{"data_inicio":"2027-03-03","dias":14},"falta":[],"nota":"Plantão das seis distingue Márcio. x_1_elenco.json:27 x_1_elenco.json:6"}
+{"n":11,"frase":"na revisão do espelho da debora o detector encontrou a sequencia certa de trabalho, adota aquela sequencia no cadastro dela","acao":"aplicar_proposta_escala","pessoa":"P04","campos":{},"falta":[],"nota":"Correção existente para Débora. x_1_elenco.json:18"}
+{"n":12,"frase":"dia 16/12 a lustosa deixou o setor descoberto o expediente inteiro, nao teve justificativa. deixa o dia sem pagto","acao":"declarar_falta","pessoa":"P24","campos":{"dias":["2026-12-16"]},"falta":[],"nota":"Expediente inteiro perdido sem justificativa. x_1_elenco.json:38"}
+{"n":13,"frase":"a klein foi dispensada pela chefia nesse dia, preciso deixar de descanso no ponto, ja vejo a data","acao":"declarar_folga","pessoa":"P10","campos":{},"falta":["dias"],"nota":"Joana identificada; data ausente. x_1_elenco.json:24"}
+{"n":14,"frase":"fatima uchoa vai trabalhar de segunda a sexta entrando 7 e terminando 16:24, so da quarta depois do reveillon em diante","acao":"trocar_escala","pessoa":"P06","campos":{"escala":"E5","data_inicio":"2027-01-06"},"falta":[],"nota":"Expediente matutino único; quarta posterior. x_1_elenco.json:20 x_1_elenco.json:8"}
+{"n":15,"frase":"o bittencourt me deixou comprovante da upa de 10 dez, so confirma que esteve la na consulta, inclui o documento","acao":"lancar_ausencia","pessoa":"P01","campos":{"tipo":"declaracao","data":"2026-12-10"},"falta":[],"nota":"Comprovante de comparecimento à consulta. x_1_elenco.json:15"}
+{"n":16,"frase":"a esteves do hospital acertou tirar 15 dias de ferias e receber 5 em dinheiro, deixa encaminhado que o inicio ainda vou negociar","acao":"agendar_ferias","pessoa":"P04","campos":{"dias":15,"dias_vendidos":5},"falta":["data_inicio"],"nota":"Gozo e venda definidos; início pendente. x_1_elenco.json:18"}
+{"n":17,"frase":"meu fechamento vence amanhã e a ornelas do terminal deixou as explicações pela metade, solicita que ela devolva o restante","acao":"cobrar_colaborador","pessoa":"P15","campos":{},"falta":[],"nota":"Neide tem respostas em aberto. x_1_elenco.json:29"}
+{"n":18,"frase":"silva do banco, o joao, não assumiu o serviço na terça dia 8/12 e na terça seguinte, sem abono pros dois dias","acao":"declarar_falta","pessoa":"P11","campos":{"dias":["2026-12-08","2026-12-15"]},"falta":[],"nota":"Único João ativo; duas terças. x_1_elenco.json:25 x_1_elenco.json:26 x_1_elenco.json:2"}
+{"n":19,"frase":"marcio do terminal que larga as 19 vai pegar das 19 às 7 no dia sim dia nao, muda no ultimo dia do ano mas estreia na noite de 1/jan","acao":"trocar_escala","pessoa":"P14","campos":{"escala":"E2","data_inicio":"2026-12-31","data_ancora":"2027-01-01"},"falta":[],"nota":"Saída atual distingue Márcio; estreia expressa. x_1_elenco.json:28 x_1_elenco.json:5"}
+{"n":20,"frase":"quiteria assinou a punição de ficar suspensa do trabalho de 12 a 14 dez, coloca isso na frequencia","acao":"lancar_ausencia","pessoa":"P18","campos":{"tipo":"suspensao","data":"2026-12-12","dias_corridos":3},"falta":[],"nota":"Suspensão disciplinar por três dias. x_1_elenco.json:32"}
+{"n":21,"frase":"as explicações sem divergencia da conferência pode passar o carimbo de aceito em todas juntas","acao":"validar_lote","pessoa":null,"campos":{},"falta":[],"nota":"Validação conjunta das explicações corretas. x_2_aval.txt:12"}
+{"n":22,"frase":"inclui o kowalski no mapa de ferias com saida no dia seguinte a 21 de abril de 2027","acao":"agendar_ferias","pessoa":"P23","campos":{"data_inicio":"2027-04-22"},"falta":[],"nota":"Dia seguinte determinado; duração pode ser preenchida. x_1_elenco.json:37 app/core/intake.py:32"}
+{"n":23,"frase":"o {CPF:P07} nao tinha q bater ponto no ultimo sabado de novembro, repouso previsto dele, acerta la","acao":"declarar_folga","pessoa":"P07","campos":{"dias":["2026-11-28"]},"falta":[],"nota":"Último sábado de novembro identificado. x_1_elenco.json:21 x_1_elenco.json:2"}
+{"n":24,"frase":"o ivo ta com o ciclo invertido no cadastro, pode efetivar o acerto de ciclo que saiu na analise dele","acao":"aplicar_proposta_escala","pessoa":"P09","campos":{},"falta":[],"nota":"Ivo tem correção proposta. x_1_elenco.json:23"}
+{"n":25,"frase":"a uchoa ficou fora o turno inteiro e avisou que nao tem como justificar, preciso descontar o dia mas to sem a data aqui","acao":"declarar_falta","pessoa":"P06","campos":{},"falta":["dias"],"nota":"Dia perdido; data ainda desconhecida. x_1_elenco.json:20"}
+{"n":26,"frase":"a partir do dia 20 queria o joao da silva fazendo plantao diurno de doze horas e 36 de descanso","acao":"trocar_escala","pessoa":"P11","campos":{"data_inicio":"2027-01-20"},"falta":["escala"],"nota":"João ativo; dois horários diurnos possíveis. x_1_elenco.json:25 x_1_elenco.json:4 x_1_elenco.json:6"}
+{"n":27,"frase":"gouveia usou um dia do credito de horas extras em 30/11, da baixa como compensação","acao":"lancar_ausencia","pessoa":"P20","campos":{"tipo":"folga_compensatoria","data":"2026-11-30","dias_corridos":1},"falta":[],"nota":"Compensação expressa de um dia. x_1_elenco.json:34"}
+{"n":28,"frase":"coloca no planejamento do {CPF:P17} vinte dias de férias, começando na primeira segunda de março","acao":"agendar_ferias","pessoa":"P17","campos":{"data_inicio":"2027-03-01","dias":20},"falta":[],"nota":"Primeira segunda de março; vinte dias. x_1_elenco.json:31 x_1_elenco.json:2"}
+{"n":29,"frase":"a supervisao liberou a neide nos dias 11 e 13 dez, tava com substituta nesses dias, deixa como descansos dela","acao":"declarar_folga","pessoa":"P15","campos":{"dias":["2026-12-11","2026-12-13"]},"falta":[],"nota":"Dois descansos separados autorizados. x_1_elenco.json:29"}
+{"n":30,"frase":"falta so a gouveia devolver o esclarecimento pra fechar a prestação de contas, reforça pra ela que estamos esperando","acao":"cobrar_colaborador","pessoa":"P20","campos":{},"falta":[],"nota":"Sônia tem retorno pendente. x_1_elenco.json:34"}
+{"n":31,"frase":"hospital confirmou que o otavio nem chegou pro plantao de 17/dez, o outro funcionário teve que ficar, desconta dele sem justificativa","acao":"declarar_falta","pessoa":"P16","campos":{"dias":["2026-12-17"]},"falta":[],"nota":"Plantão perdido sem justificativa. x_1_elenco.json:30"}
+{"n":32,"frase":"zelia teve bebe e começou o afastamnto de mãe na primeira sexta desse mês, cadastra pra ela","acao":"lancar_ausencia","pessoa":"P24","campos":{"tipo":"licenca_maternidade","data":"2026-12-04"},"falta":[],"nota":"Licença materna; primeira sexta de dezembro. x_1_elenco.json:38 x_1_elenco.json:2"}
+{"n":33,"frase":"o banco pediu pra joana klein ficar no expediente que começa onze e quarenta e seis e termina 21h20, falta acertarem quando, adianta pra mim","acao":"trocar_escala","pessoa":"P10","campos":{"escala":"E6"},"falta":["data_inicio"],"nota":"Horário único; vigência indefinida. x_1_elenco.json:24 x_1_elenco.json:9"}
+{"n":34,"frase":"na revisão do rogerio apareceu diferença entre o ciclo cadastrado e o que ele cumpre, pode aproveitar o resultado daquela correção encontrada","acao":"aplicar_proposta_escala","pessoa":"P19","campos":{},"falta":[],"nota":"Rogério tem correção encontrada. x_1_elenco.json:33"}
+{"n":35,"frase":"deixa no calendario de ferias da ursula junqueira os dez dias que ela pediu a contar de 23/02","acao":"agendar_ferias","pessoa":null,"campos":{"data_inicio":"2027-02-23","dias":10},"falta":["pessoa"],"nota":"Ursula consta como afastada. x_1_elenco.json:36"}
+{"n":36,"frase":"o marcio abreu do terminal perdeu a esposa dia 6, ficou dois dias dispensado por causa do falecimento registra","acao":"lancar_ausencia","pessoa":null,"campos":{"tipo":"licenca_luto","data":"2026-12-06","dias_corridos":2},"falta":["pessoa"],"nota":"Dois Márcios ativos no Terminal. x_1_elenco.json:27 x_1_elenco.json:28"}
+{"n":37,"frase":"teve folguista cobrindo o zanetti em 12/12 e no dia 14, ele tava liberado do trabalho registra os repousos","acao":"declarar_folga","pessoa":"P09","campos":{"dias":["2026-12-12","2026-12-14"]},"falta":[],"nota":"Dois dias de repouso autorizados. x_1_elenco.json:23"}
+{"n":38,"frase":"colombo se atrasou pra voltar da viagem e perdeu os expedientes de 1 e 2 de dezembro, não trouxe nada pra abonar, desconta ambos","acao":"declarar_falta","pessoa":"P10","campos":{"dias":["2026-12-01","2026-12-02"]},"falta":[],"nota":"Dois expedientes perdidos sem abono. x_1_elenco.json:24"}
+{"n":39,"frase":"danilo mello fica na limpeza das 6 as 14h20 no seis por um, vigora dia 14","acao":"trocar_escala","pessoa":null,"campos":{"escala":"E7","data_inicio":"2027-01-14"},"falta":["pessoa"],"nota":"Danilo ausente do elenco; horário único. x_1_elenco.json:14 x_1_elenco.json:10"}
+{"n":40,"frase":"Solicito o aceite simultâneo dos retornos que obtiveram parecer favorável na conferência.","acao":"validar_lote","pessoa":null,"campos":{},"falta":[],"nota":"Aceite simultâneo dos retornos conferidos. x_2_aval.txt:12"}
+{"n":41,"frase":"rogerio virou pai na terça da semana passada, da entrada nos dias de afastamnto pelo nascimento","acao":"lancar_ausencia","pessoa":"P19","campos":{"tipo":"licenca_paternidade","data":"2026-12-22"},"falta":[],"nota":"Nascimento na terça da semana anterior. x_1_elenco.json:33 x_1_elenco.json:2"}
+{"n":42,"frase":"as passagens do inacio tao compradas pra maio, encaixa quinze dias de ferias dele a partir de 26/05/27","acao":"agendar_ferias","pessoa":"P08","campos":{"data_inicio":"2027-05-26","dias":15},"falta":[],"nota":"Inácio identificado; duração e início expressos. x_1_elenco.json:22"}
+{"n":43,"frase":"to fechando o ponto do shopping e só falta a fatima escrever o retorno dela, reitera a solicitação no celular","acao":"cobrar_colaborador","pessoa":"P06","campos":{},"falta":[],"nota":"Fátima tem uma pergunta pendente. x_1_elenco.json:20"}
+{"n":44,"frase":"o adao foi designado pro noturno de 12h com 36 de intervalo, vigencia dia 21 de janeiro, primeiro plantao no domingo seguinte","acao":"trocar_escala","pessoa":"P01","campos":{"escala":"E2","data_inicio":"2027-01-21","data_ancora":"2027-01-24"},"falta":[],"nota":"Noturno único; domingo seguinte identificado. x_1_elenco.json:15 x_1_elenco.json:5"}
+{"n":45,"frase":"a esteves ficou liberada pra resolver assunto pessoal dia 9 e 10/12, foi combinado como descanso autorizado, faz constar","acao":"declarar_folga","pessoa":null,"campos":{"dias":["2026-12-09","2026-12-10"]},"falta":["pessoa"],"nota":"Duas Esteves ativas. x_1_elenco.json:18 x_1_elenco.json:34"}
+{"n":46,"frase":"medico mandou a neide ficar em casa por sete dias, ta com o papel aqui pode incluir, daqui a pouco vejo quando começou","acao":"lancar_ausencia","pessoa":"P15","campos":{"tipo":"atestado","dias_corridos":7},"falta":["data"],"nota":"Repouso médico com início desconhecido. x_1_elenco.json:29"}
+{"n":47,"frase":"a alternancia dos dias do plantão ta equivocada no cadastro, usa a correção detectada que o nome eu te passo daqui a pouco","acao":"aplicar_proposta_escala","pessoa":null,"campos":{},"falta":["pessoa"],"nota":"Correção pedida sem identificar colaborador. app/core/intake.py:49"}
+{"n":48,"frase":"bittencourt acertou dividir o descanso de ferias em duas etapas, deixa registrada só a primeira de doze dias começando 19 de fevereiro","acao":"agendar_ferias","pessoa":"P01","campos":{"data_inicio":"2027-02-19","dias":12},"falta":[],"nota":"Primeira etapa definida com doze dias. x_1_elenco.json:15"}
+{"n":49,"frase":"o marcio que entra as 7 no terminal deixou a chave com o colega e nem apareceu no ultimo domingo desse mes, dia pra descontar sem justificativa","acao":"declarar_falta","pessoa":"P14","campos":{"dias":["2026-12-27"]},"falta":[],"nota":"Márcio das sete; último domingo. x_1_elenco.json:28 x_1_elenco.json:2"}
+{"n":50,"frase":"o ivo jardim foi transferido pro horario de cinco dias de trabalho e dois de descanso a contar da proxima segunda, ainda nao passaram as horas","acao":"trocar_escala","pessoa":"P09","campos":{"data_inicio":"2027-01-04"},"falta":["escala"],"nota":"Três expedientes 5x2 possíveis. x_1_elenco.json:23 x_1_elenco.json:7 x_1_elenco.json:8 x_1_elenco.json:9"}
+```
 
 ## 30/12 06:06 · sessao 0661de146191 · HAIKU-OPERADOR-FAZ · verificador · origem=Code
 
@@ -1438,326 +1544,4 @@ O risco potencial de 55 pessoas está registrado. A quantidade de batidas efetiv
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 04:58 · sessao 2b5ea0da47e3 · PWA-FILA-OFFLINE-400 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 9 | lista 6 | proximo: corrigir os caminhos de autoria, hora e perda do toque e refazer a prova | onde: app/templates/ponto/bater_ponto_v2.html:387
-
-## Bloqueios
-
-**B4 — FALTA — Autoria na casca neutra.** A tela recupera a última identidade do aparelho, mesmo que a sessão tenha vencido. Em celular dividido, outra pessoa pode abrir essa tela sem rede, guardar uma batida atribuída à conta anterior e vê-la enviada quando o titular voltar. A casca não possui confirmação da identidade de quem está batendo. É um caminho novo, introduzido pela abertura sem rede.  
-**Conserto:** estabelecer a autoria do toque na casca neutra e conservar para o DP os toques cuja autoria não puder ser estabelecida. `app/static/pwa.js:93-97,124-136`; `app/static/sem-rede.html:103-115`.
-
-**B5 — FALTA — Hora errada e possibilidade de duplicação.** A v2 passou a mandar o relógio bruto do celular também online. Um relógio atrasado uma hora produz uma batida uma hora atrasada. Se estiver adiantado, o servidor usa a hora da chegada. Após um 500 posterior à escrita, um reenvio suficientemente tardio pode produzir outro timestamp e outra batida, fora da janela de deduplicação.   [nao verificado]
-**Conserto:** preservar o instante do toque, aplicar a autoridade da hora e assegurar que a repetição seja reconhecida mesmo quando o relógio do aparelho estiver fora da janela aceita. `app/templates/ponto/bater_ponto_v2.html:374,387,405`; `app/api/hora_do_aparelho.py:124-153`; `app/api/views_core.py:517-546`; `app/ponto/models.py:111`.
-
-**B6 — FALTA — Recarga destrutiva.** Uma atualização do SW pode recarregar a v2 enquanto ela aguarda câmera, GPS, resposta HTTP ou gravação na IndexedDB. `_formSujo` observa eventos de entrada em formulários. O toque no botão não estabelece essa proteção. A recarga ao retornar após cinco minutos também ignora `_enviando`.  
-**Conserto:** impedir a recarga durante o toque em andamento e liberá-la após o desfecho seguro. `app/static/pwa.js:39-49,498`; `app/templates/ponto/bater_ponto_v2.html:366-409`.
-
-**B7 — FALTA — Reconexão anterior à gravação.** Na v2, a rede pode voltar enquanto a batida ainda está sendo preparada ou guardada. O evento `online` encontra a fila vazia. A gravação posterior atualiza somente o indicador. O mesmo ocorre com um 500 recebido enquanto o aparelho continua online. A batida pode ficar esperando indefinidamente outra abertura de página ou reconexão.  
-**Conserto:** solicitar sincronização após a confirmação da gravação local quando houver rede, com novas tentativas controladas. `app/static/pwa.js:124-149,383-395`.
-
-**B8 — FALTA — Toque descartado diante de resposta inconclusiva ou troca de sessão.** Uma aba de A, com a sessão já trocada para B, recebe 409 na tentativa online. A v2 mostra o erro e encerra o toque sem conservá-lo. Um HTTP 200 com desfecho desconhecido também encerra a tentativa sem fila.  
-**Conserto:** guardar o toque para resolução segura nesses caminhos, preservando sua autoria e seu instante. `app/api/views_core.py:398-402`; `app/templates/ponto/bater_ponto_v2.html:172-183,397-405`.
-
-**B9 — FALTA — Janela de publicação incompatível.** Entre a publicação dos estáticos e a recarga dos processos, o servidor antigo pode entregar o SW novo com `__TELA_SEM_REDE__` ainda por substituir. O JS novo também pode receber documento produzido pelo contexto antigo, sem identidade. A batida offline ficará sem dono, embora a pessoa esteja autenticada.  
-**Conserto:** estabelecer uma etapa de compatibilidade anterior à ativação dos estáticos novos e provar a passagem entre versões. `app/static/sw.js:2`; `app/core/views.py:547-591`; `app/static/pwa.js:5,93-97,124-136`; `bin/deploy.sh:242-275,302-305`; comportamento anterior descrito em x_3 [nao verificado independentemente].
-
-**B10 — DIFERE — V-8 usa o indicador errado para distinguir gestão de colaborador.** As cascas classificam como colaborador todo usuário sem `is_staff`. A autorização das páginas de gestão usa `tem_acao`, que pode conceder acesso independentemente desse atributo. A gestão assim classificada passa pelo caminho que cria os bancos. As contas efetivamente afetadas são [nao verificado].  
-**Conserto:** identificar pela condição real da página e provar os papéis de gestão alcançáveis, além do superusuário. `app/templates/base.html:16-17`; `app/templates/base_app.html:16-17`; `app/colaboradores/mixins.py:348-360`; `app/ponto/views.py:382-384`; `app/static/pwa.js:6,94-97,391-395`.
-
-**B11 — FALTA — Órfão introduzido pela obra.** `obterGap()` perdeu seu consumidor na gravação da fila. Restaram a exportação e a função `JulianiPWA.agora()`, sem chamador encontrado em produção.  
-**Conserto:** retirar a cadeia órfã no mesmo commit, conforme L-111. `app/static/pwa.js:117-121,124-130,369-380`; `app/docs/LEIS.md:139`; `CLAUDE.md:172`.
-
-**B12 — FALTA — Regressão de teste e prova obrigatória incompleta.** O teste de folha deixou de carregar `aberta_do_container`, que continua sendo chamado pela função executada na sonda. A leitura prevê `NameError` nesse caminho. O anexo x_7 também não apresenta a suíte inteira verde no hash final, o RED cronológico de todos os casos nem o ensaio físico no iPhone.   [nao verificado]
-**Conserto:** restaurar a dependência do teste e completar a prova conjunta na árvore que subir. `app/folha/tests/test_os6_botao_do_dia_c5.py:113-132`; `app/chamados/services/fio.py:662`; `app/chamados/tests/e4_apoio.py:8-20`; execução [nao verificado].
-
-## Respostas aos 13 pontos
-
-**1. DIFERE — B1, B2 e B3.**
-
-- **B1 CUMPRE V-1.** O banco novo é independente do banco conhecido pelo programa antigo. `app/static/pwa.js:52-62,124-136`.
-- **B2 CUMPRE V-2 no caso especificado.** A aba de A compara sua identidade com a última gravada por B e conserva o novo toque sem dono. O teste cobre essa sequência. Permanece B4 na casca neutra. `app/static/pwa.js:124-148`; `app/core/tests/test_batida_sem_rede.py:74-79`.
-- **B3 CUMPRE V-3.** A identidade é estável diante da troca da chave. `app/api/identidade_da_batida.py:4-14`; `app/core/tests/test_batida_sem_rede.py:81-84`.
-
-**2. CUMPRE — Dois bancos, com ressalva sobre a versão antiga.**
-
-O programa novo conta o legado, apresenta o aviso para procurar o DP e sincroniza exclusivamente o banco novo. O programa antigo ainda pode consumir e apagar pendências do próprio banco segundo seu comportamento anterior. O teste de convivência prova a separação dos depósitos mediante o leitor antigo. `app/static/pwa.js:179-189,226-255`; `app/core/tests/test_batida_sem_rede.py:32,54-72`; comportamento antigo conforme x_2 e x_3 [nao verificado independentemente].
-
-**3. CUMPRE — As duas portas.**
-
-Ambas exigem autenticação. Identidade fornecida e diferente da sessão recebe 409 antes da escrita e da deduplicação. Pedido sem identidade e sem `da_fila` continua aceito. O número isolado do colaborador não concede autenticação. `app/api/views.py:411-423`; `app/api/views_core.py:390-402`; `app/api/identidade_da_batida.py:8-14`.
-
-O funcionamento do aplicativo instalado é [nao verificado].
-
-**4. DIFERE — Casca offline.**
-
-- Mostra relógio, data, escolha Entrada/Saída, câmera, localização e aviso. O identificador do colaborador permanece na IndexedDB, junto de tipo, hora, GPS e foto opcional. `app/static/sem-rede.html:24-51`; `app/static/pwa.js:93-97,132-139`.
-- Com a rede de volta, consulta `/hora/` e navega para o dashboard quando recebe sucesso. Se a sessão venceu, a navegação conduz ao login. Aguarda o fim da gravação antes de sair. `app/static/sem-rede.html:64-80,111-124`; `app/core/views.py:20-32,143-149`.
-- A identidade anterior pode continuar disponível após expiração da sessão, conforme B4. `app/static/pwa.js:93-97`.
-- A casca substitui qualquer navegação GET cuja rede falhe, excetuadas as quatro famílias de URL excluídas. Uma resposta HTTP 500 do servidor continua chegando como 500. `app/static/sw.js:39-54`.
-
-**5. FALTA — Recargas.**
-
-A casca neutra protege o toque em curso. A v2 permanece vulnerável às recargas online descritas em B6. A página de turnos abertos tem recarga própria a cada 60 segundos e pertence ao painel de gestão. `app/static/sem-rede.html:65-72`; `app/templates/ponto/bater_ponto_v2.html:366-409`; `app/templates/ponto/turnos_abertos.html:142-149`; `app/ponto/views.py:382-384`.
-
-**6. DIFERE — Instante do toque.**
-
-| Caminho | Resultado |
-|---|---|
-| V2 | Captura uma vez, antes da pergunta e dos requisitos. `app/templates/ponto/bater_ponto_v2.html:374-388` |
-| Casca neutra | Captura uma vez, antes de câmera e GPS. `app/static/sem-rede.html:111-115` |
-| Triagem offline | Captura na confirmação final. `app/templates/ponto/triagem/apto.html:272-295` |
-| Triagem online | Grava a hora do recebimento pelo servidor. `app/ponto/services/triagem_batida.py:645,721-729` |
-
-O gap corrigido é guardado localmente, mas o envio transporta o timestamp bruto. A verificação de idade também pode classificar como antiga uma batida recém-feita num aparelho muito atrasado. `app/static/pwa.js:129-137,153,202`.
-
-A repetição com timestamp efetivo estável é idempotente. A exceção concorrente de unicidade também recupera a gravação existente. O relógio errado deixa aberto B5. `app/ponto/registro_batida.py:188-205,231-242`.
-
-**7. DIFERE — Desfechos.**
-
-| Resposta da fila | Comportamento |
-|---|---|
-| `ok`, `ja_registrada` | Apaga a pendência. |
-| `ignorada_intervalo` | Conserva o desfecho final e permite marcar Entendi. |
-| 401, 403 sem código, 5xx, falha de rede | Conserva e anuncia nova tentativa. |
-| 400, 404, 409, 403 com código | Conserva, anuncia recusa e continua tentando. |
-| 200 desconhecido | Conserva para tentativa posterior. |
-
-`app/static/pwa.js:154-167,189,213-222,242-256`.
-
-As recusas podem ser reenviadas até atingirem a janela de 48 horas. No 409 a mensagem de recusa também é inadequada quando basta voltar à conta correta. **L1.** `app/static/pwa.js:152-153,189,242-244`.
-
-V-5 e V-6 cumprem. A falha de gravação do desfecho de um item é capturada e o laço segue. `app/static/pwa.js:222,242`; `app/core/tests/test_batida_sem_rede_desfecho.py:44-66`.
-
-**8. CUMPRE — Sem câmera.**
-
-A v2 e a casca continuam a batida sem foto. A triagem libera o botão diante de ausência, recusa ou prazo vencido da câmera. `app/templates/ponto/bater_ponto_v2.html:330-343`; `app/static/sem-rede.html:84-115`; `app/templates/ponto/triagem/apto.html:142-174,253-269`.
-
-Pela API, o gestor recebe `foto_ausente`. Pela triagem online, a marca sem selfie pode ser identificada posteriormente pelo cron de auditoria. `app/api/views_core.py:449-463,765-766`; `app/ponto/services/triagem_batida.py:767-771`; `app/ponto/management/commands/marcar_foto_ausente_retro.py:65-103`; `app/config/crons.py:759`.
-
-**9. DIFERE — Triagem online.**
-
-Se a rede cair entre o toque e o `form.submit()`, inexiste caminho de recuperação pela fila. Esse comportamento consta do contrato como anterior à obra. **L2.** `app/templates/ponto/triagem/apto.html:220-249`; x_2, seção 1 [nao verificado independentemente].
-
-**10. CUMPRE — Retirada do cache antigo do SW.**
-
-O trecho retirado guardava GETs não navegacionais de `/` e `/ponto/bater/`. As navegações já retornavam antes dele. Nenhum consumidor desse cache específico foi encontrado na busca da cópia. `app/static/sw.js:48-77`; trecho anterior de x_5.
-
-O evento de sincronização de fundo continua delegando para páginas abertas ou notificando o usuário. Não encontrei registro de `sync-batidas` que o acione. **L3.** `app/static/sw.js:102-121`; `app/static/pwa.js:19-21,383-395`.
-
-O iPhone depende da abertura da página autenticada e dos eventos de reconexão, sujeitos a B7. `app/static/pwa.js:383-395`; ensaio físico [nao verificado].
-
-**11. DIFERE — Subida e volta.**
-
-| Momento | Efeito |
-|---|---|
-| Molde novo, JS antigo | Continua operando pelo protocolo antigo. |
-| JS novo, contexto antigo | Pode guardar sem identidade. |
-| SW novo, processo antigo | Pode chegar com o marcador da chave sem substituição. |
-| Tudo atualizado | Entra a proteção das duas portas e a separação dos bancos. |
-| Volta ao programa antigo | A fila nova permanece no aparelho, esperando o retorno do programa novo. |
-
-`app/templates/base.html:16-21`; `app/core/context_processors.py:171-172`; `app/core/views.py:547-591`; `app/static/pwa.js:52-62,124-136,179-189`; `bin/deploy.sh:242-275,302-305`.
-
-O pouso prévio do módulo resolve seus imports. As demais incompatibilidades são B9. A reversão efetiva do programa inteiro em navegador é [nao verificado]. [nao verificado]
-
-**12. FALTA — Testes.** [nao verificado]
-
-- Os testes de GPS, pergunta repetida, câmera e fallback foram adaptados ao comportamento solicitado. `app/ponto/tests/test_l030_forma_js.py:92-135,142-172`; `app/ponto/tests/test_pergunta_da_batida_repetida.py:166-185,212-218`; `app/core/tests/test_sw_offline_fallback.py:96-125`.
-- A alteração do teste de folha é indevida e produz o problema descrito em B12. `app/folha/tests/test_os6_botao_do_dia_c5.py:113`; `app/chamados/services/fio.py:662`.
-- O teste corta a rede do Chromium por CDP, fecha a conexão no servidor HTTP e comprova falha de `fetch`. A câmera é simulada. `app/core/tests/navegador_sem_rede.py:21,47-51,78-82`.
-- Os ensaios de 500 trabalham com relógio fixado. Não demonstram repetição sob relógio errado e atraso prolongado. `app/core/tests/navegador_sem_rede.py:59-61`; `app/core/tests/test_batida_sem_rede_desfecho.py:100-115`.
-
-O x_7 informa os verdes parciais, 40 mutantes capturados e a captura de s09 em três repetições posteriores. Execução independente [nao verificado].
-
-**13. DIFERE — L-111 e tetos.**
-
-`codigo_toque` saiu da fila e do envio, cumprindo V-4. A cadeia órfã criada pela retirada do consumidor de `obterGap` permanece, conforme B11. `app/static/pwa.js:117-139,197-206,369-380`.
-
-Contagem própria das linhas acrescentadas nos diffs fornecidos, incluindo linhas em branco e substituições.
-
-| Produto | Entram |
-|---|---:|
-| `api/identidade_da_batida.py` | 14 |
-| Duas views da API | 12 |
-| Settings e context processor | 3 |
-| `core/views.py` | 8 |
-| `ponto/registro_batida.py` | 14 |
-| `static/pwa.js` | 121 |
-| `static/sem-rede.html` | 130 |
-| `static/sw.js` | 12 |
-| Bases e login | 6 |
-| V2 | 27 |
-| Triagem | 30 |
-| **Total** | **377/560** |
-
-Fonte da contagem: x_5_produto.patch. Os arquivos novos conferem com a cópia. Correspondência integral com o diff Git [nao verificado].
-
-| Teste | Entram | [nao verificado]
-|---|---:|
-| Navegador e três módulos novos da obra | 562 |
-| Versão do SW | 16 |
-| Fallback do SW | 37 |
-| Teste de folha | 1 | [nao verificado]
-| Câmera alternativa | 1 |
-| Forma JS | 11 |
-| Pergunta repetida | 8 |
-| **Total** | **636/725** |
-
-Fonte da contagem: x_6_teste.patch; `app/core/tests/navegador_sem_rede.py:139`; `app/core/tests/test_batida_sem_rede.py:156`; `app/core/tests/test_batida_sem_rede_casca.py:127`; `app/core/tests/test_batida_sem_rede_desfecho.py:140`.
-
-**CUMPRE o teto agregado**, com saldo de 183 linhas de produto e 89 de teste após a volta. A distribuição por fatia e a quantidade efetiva de voltas são [nao verificado], pois a cópia não contém metadados Git. [nao verificado]
-
-## Lista
-
-- **L1.** Recusas definitivas ainda reenviadas até 48 horas e aviso impreciso no 409. `app/static/pwa.js:189,215-217,242-244`.
-- **L2.** Triagem online perde o envio quando a rede cai e utiliza a hora de recebimento. Caminhos anteriores à obra. `app/templates/ponto/triagem/apto.html:220-249`; `app/ponto/services/triagem_batida.py:645`.
-- **L3.** Evento de sincronização de fundo sem produtor encontrado. `app/static/sw.js:102-121`.
-- **L4.** Template antigo `bater_ponto.html` sem renderizador de produção encontrado. As referências encontradas são verificadores. `app/ponto/views.py:246-257,377-378`; `app/scripts/check_a_lei_batida.py:20-23`.
-- **L5.** Captura ampla de `IntegrityError` na porta de escrita, sem outro produtor de violação demonstrado nos caminhos examinados. `app/ponto/registro_batida.py:231-242`.
-- **L6.** Se a gravação falhar na casca neutra, o botão volta, mas `toquePendente` continua verdadeiro e impede a volta automática ao servidor até outro toque bem-sucedido. `app/static/sem-rede.html:65,112-124`.
-
-A volta cura a separação dos bancos, a estabilidade da identidade, os avisos de sessão vencida, a continuidade do laço e o prazo de abertura da IndexedDB. Os nove bloqueios acima impedem o aval de pouso. A verificação foi exclusivamente por leitura. A identidade Git da cópia, a suíte inteira, os dados de produção e o ensaio físico permanecem [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 04:58 · sessao 90cd35a5061a · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 5 | lista 6 | proximo: voltar os achados ao Ronald | onde: app/chamados/services/painel.py:511
-
-## 1. Os nove bloqueios anteriores
-
-| Item | Veredito | Conferência |
-|---|---|---|
-| B1 | **CURADO** | Mensagens admite também o verbo `None`, com o mesmo recorte da fila padrão. `app/chamados/services/painel.py:239-243`, `:333-351` |
-| B2 | **FALTA** | Os três escritores indicados foram corrigidos. Sobrou outro escritor de nota automática no nome do colaborador. `app/chamados/models.py:2839` |
-| B3 | **CURADO** | A resposta abaixo de 300 atualiza a lista, inclusive quando o envelope anuncia erro. `app/templates/chamados/painel_gestao.html:363-368` |
-| B4 | **CURADO** | O escritor toma a hora antes do cálculo. O comportamento periódico foi mantido conforme a decisão. `app/core/management/commands/lavrar_badge_navbar.py:39`, `:94` |
-| B5 | **FALTA** | Curados o encerrado comum e a segunda devolução consecutiva. Ficou sem Devolver o chamado vivo cujo prazo de arquivamento venceu. `app/chamados/views_arquivar.py:86-108`, `:202-203` |
-| B6 | **FALTA** | O filtro e o retorno à página foram restaurados. Surgiu abertura involuntária da conversa na troca de modo. `app/templates/chamados/painel_gestao.html:397-403`, `:637-652` |
-| B7 | **CURADO** | As funções voltaram à gaveta. Mensagens depende do número entregue pelo servidor. `app/templates/chamados/partials/_busca_arquivados.html:5-8`, `:72-89`, `app/templates/chamados/painel_gestao.html:46` |
-| B8 | **CURADO** | A normalização passou para `montar_qs_filtrado`, chamada também pela cobrança. `app/chamados/services/painel.py:118`, `app/chamados/views_cobrar.py:163-174` |
-| B9 | **FALTA** | Há nova prova de navegador com 6.000 chamados. A medição final de todas as trocas de pílula permanece incompleta no dado fornecido [nao verificado]. |
-
-## 2. Bloqueios restantes
-
-### 1 — B2. Ainda aparece nota automática como fala humana
-
-O pedido de correção do questionário escreve um texto fixo do sistema com `autor_tipo='colaborador'` e origem vazia. O seletor da última mensagem admite esse texto. `app/chamados/models.py:2839`, `app/chamados/services/painel.py:511-517`.
-
-**Caminho de produção:** solicitação de correção pelo aplicativo ou pela web, seguida da abertura da Central. `app/api/views.py:2672-2694`, `app/chamados/views.py:1493-1514`.
-
-**Conserto:** identificar a origem automática nesse escritor e tratar seu prefixo legado no seletor. `app/chamados/models.py:2839`, `app/chamados/services/painel.py:514-517`.
-
-### 2 — B5. Chamado vivo guardado perde a possibilidade de voltar
-
-Ao vencer o prazo, o juiz classifica o chamado como Histórico e continua retirando-o da lista padrão. A busca de Arquivados encontra esse chamado, porém só oferece Devolver aos vivos com prazo futuro. `app/chamados/services/verbos.py:48-51`, `app/chamados/services/painel.py:344-348`, `app/chamados/views_arquivar.py:184-203`.
-
-**Caminho de produção:** arquivamento por prescrição, passagem do prazo e busca pela gaveta. `app/chamados/management/commands/arquivar_prescritos.py:94`, `app/chamados/views_arquivar.py:173-207`.
-
-**Conserto:** oferecer Devolver também ao vivo que conserva o silêncio vencido e permanece fora da lista pelo juiz. A porta já aceita essa situação. `app/chamados/views_arquivar.py:89-98`, `:202-203`.
-
-### 3 — B6. Trocar de modo pode marcar mensagem como lida involuntariamente
-
-A troca entre Detalhada e Resumo agora transporta o filtro por colaborador para a URL. A abertura da página interpreta esse filtro como ordem para abrir o fio. `app/templates/chamados/painel_gestao.html:397-403`, `:439-448`, `app/chamados/templatetags/chamados_tags.py:26-32`.
-
-**Caminho de produção:** clicar numa linha detalhada, fechar sua conversa, receber nova mensagem e trocar para Resumo. A troca chama o modal e carimba as mensagens como lidas. `app/templates/chamados/partials/_lista_chamados.html:44`, `app/templates/chamados/painel_gestao.html:637-644`, `app/chamados/views.py:1029-1040`.
-
-**Conserto:** distinguir na entrada o filtro por pessoa do pedido explícito de abertura do fio. `app/chamados/templatetags/chamados_tags.py:26-32`, `app/templates/chamados/painel_gestao.html:439-448`.
-
-### 4 — Aviso falso na conversa
-
-A resposta bem-sucedida de uma abertura aposentada é descartada. Sua falha, entretanto, continua podendo acender o aviso na conversa atual. O aviso afirma que o chamado ou a pergunta está indisponível, inclusive quando houve apenas falha de comunicação. `app/templates/chamados/painel_gestao.html:284`, `:503-525`.
-
-**Caminho de produção:** abrir A, abrir B antes do retorno de A, receber B corretamente e depois receber uma falha de A. O tratamento da falha de A altera a conversa de B. `app/templates/chamados/painel_gestao.html:497-525`.
-
-**Conserto:** conferir a identidade da abertura também no tratamento de falha e apresentar mensagem própria de falha de carregamento. `app/templates/chamados/painel_gestao.html:503-525`.
-
-### 5 — B9. Pronto parcialmente demonstrado
-
-O anexo x_6 informa navegador em duas larguras, oito fotos e estes tempos finais:
-
-| Operação | Comum | Pior |
-|---|---:|---:|
-| Abrir | 0,397 s | 0,568 s |
-| Mensagens | 0,232 s | 0,399 s |
-| Decidir | 0,233 s | 0,419 s |
-
-As três operações informadas atendem ao teto de tempo. Faltam no dado os tempos finais de Validar, Cobrar e da abertura de Arquivados, a conferência das fotos e os registros do RED anterior à cura [nao verificado].
-
-**Conserto:** completar a prova do item 3g no código final, cobrindo as operações restantes. O teste de consultas já percorre essas seleções. `app/chamados/tests/test_central_rapida.py:96-118`.
-
-## 3. Conferência dos caminhos delicados
-
-- **B3 — CURADO.** O swap da lista termina em `aplicarFiltros`. O novo pedido é disparado pelos alvos do fio e do lote. Não há recursão da lista nesse listener. `app/templates/chamados/painel_gestao.html:363-368`.
-- **B5 — CURADO quanto à repetição.** A porta relê sob trava, recusa o vivo sem silêncio e retorna antes da nota de resgate. Uma reabertura bem-sucedida também limpa a via de encerramento. `app/chamados/views_arquivar.py:58-108`, `app/chamados/models.py:1560-1567`, `:280-282`.
-- **B6 — CURADO quanto ao filtro.** A linha abre o fio e chama `filtrarPorColab`. A limpeza restaura página e rolagem. O teste passou a impor que a primeira lista chegue antes do retorno do fio. A garantia da rolagem com a ordem inversa permanece [nao verificado]. `app/templates/chamados/partials/_lista_chamados.html:44`, `app/templates/chamados/painel_gestao.html:637-652`, `app/chamados/tests/test_smoke_central_limpa.py:114-119`.
-- **B7 — CURADO quanto à compatibilidade pedida.** A gaveta ativa suas funções no primeiro gesto, impede a duplicação do clique e condiciona a atualização da Central à existência do handler. `app/templates/chamados/partials/_busca_arquivados.html:5-8`, `:77-91`.
-
-## 4. B2 — Demais escritores e leitores
-
-Além dos cinco escritores corrigidos, encontrei estes chamadores com autor colaborador e origem vazia:
-
-| Escritor | Local |
-|---|---|
-| Solicitação de correção | `app/chamados/models.py:2839` |
-| Regularização de retorno | `app/ponto/services/regularizacao.py:137-139` |
-| Solicitação de autorização | `app/ponto/services/triagem_batida.py:371` |
-| Resposta de pergunta | `app/chamados/services/disputa_emissao.py:1828` |
-| Declarações | `app/chamados/services/declaracao_texto.py:224`, `:464-466` |
-| Resposta tardia | `app/chamados/services/resposta_tardia.py:53-54` |
-| Solicitação de benefício | `app/colaboradores/views.py:2350` |
-| Abertura pelo colaborador | `app/api/views.py:2149` |
-| Resposta livre do detalhe | `app/chamados/services/acoes_chamado.py:354-355` |
-
-A mudança preserva a origem vazia nesses chamadores. `app/chamados/services/nota.py:75-94`.
-
-**CURADO quanto aos leitores existentes:**
-
-- Mensagens do DP no aplicativo exigem simultaneamente `autor_tipo='dp_rh'` e origem `pessoa`. `app/chamados/services/pergunta_no_app.py:134-150`, `app/api/views.py:1129`.
-- Meus Arquivados seleciona o legado de origem nula especificamente do DP/RH. `app/chamados/views_arquivar.py:220-224`.
-- A leitura pelo DP continua baseada em autor colaborador e `lido_dp_em`. `app/chamados/views.py:1040`, `app/chamados/services/nota.py:131-136`.
-
-Não encontrei consumidor de relatório ou exame da madrugada que dependa da origem nula de um autor colaborador [nao verificado].
-
-## 5. B4 — Quem decide pela idade de `lavrado_em`
-
-| Leitor | Efeito da mudança |
-|---|---|
-| Navbar | A idade exibida passa a incluir o tempo do cálculo. `app/core/context_processors.py:122-135`, `app/templates/base.html:164` |
-| Auditor S7c | O limite de 900 segundos passa a contar desde o início da leitura. `app/chamados/management/commands/auditar_invariantes_chamados.py:1279-1283` |
-| Inteligência | Lê o payload, sem consultar a idade. `app/inteligencia/views.py:118-119` |
-
-O escritor está programado a cada cinco minutos. `app/config/crons.py:436`. A ocorrência efetiva de alerta S7c causado pela duração do cálculo permanece [nao verificado].
-
-## 6. LISTA — 6 itens
-
-1. **L1 anterior, parcialmente curado.** `atribuido_a` entrou no `select_related`. Permanecem contagens antigas na abertura completa. `app/chamados/services/painel.py:101-104`, `:212-229`.
-2. **L3 anterior.** Raio-X continua recebendo `mensagens` como verbo, com seleção geral de acionáveis. `app/templates/chamados/painel_gestao.html:607-611`, `app/chamados/views.py:1688-1690`.
-3. **L4 anterior.** Permanece saldo de foco e rolagem nas substituições da lista. `app/templates/chamados/painel_gestao.html:304-312`, `:645-652`.
-4. **B2, canto admitido pelo limite de duas linhas.** A resposta livre do detalhe ainda pode perder a apresentação de frase humana idêntica a uma das frases legadas, pois grava origem vazia. `app/chamados/services/acoes_chamado.py:354-355`, `app/chamados/services/painel.py:514-517`.
-5. **B5, gaveta desatualizada após recusa.** Quando outro operador já devolveu o chamado, a frase de recusa aparece, mas o botão permanece até nova busca. `app/chamados/views_arquivar.py:89-91`, `app/templates/chamados/partials/_busca_arquivados.html:87-91`.
-6. **L-111.** As rotas de arquivamento individual e em lote continuam registradas. Chamador de interface restante [nao verificado]. `app/chamados/urls.py:41-43`, `app/chamados/views_arquivar.py:29`, `:113`.
-
-O L2 anterior está **CURADO**. Os órfãos `__qcSticky`, `RESUMO_ON`, `montarResumo` e `colapsarNomes` foram retirados nos patches apresentados. `app/templates/chamados/partials/_lista_chamados.html:143-150`, `app/templates/chamados/painel_gestao.html:379-415`.
-
-## 7. Testes e teto [nao verificado]
-
-Os testes da volta ampliaram a cobertura de mensagens sem verbo, normalização da busca, origem da fala, idade do placar, consultas na detalhada, recusa com escrita e devolução repetida. `app/chamados/tests/test_central_rapida.py:96-198`, `app/chamados/tests/test_smoke_central_limpa.py:101-153`.
-
-O anexo x_6 registra que os dois mutantes inicialmente sobreviventes, `d2b` e `c7c`, passaram a cair após o reforço dos testes. Execução independente [nao verificado]. [nao verificado]
-
-Minha contagem das linhas adicionadas nos patches x_4 e x_5, excluindo cabeçalhos:
-
-| | Adições | Teto | Saldo |
-|---|---:|---:|---:|
-| Produto | **350** | 350 | 0 |
-| Teste | **450** | 450 | 0 | [nao verificado]
-
-**DIFERE quanto à possibilidade de nova cura dentro do aval.** Ambos os tetos estão esgotados. A conferência contra o histórico Git real ficou indisponível porque a cópia não contém `.git` [nao verificado].
-
-O pouso fica retido pelos cinco achados, seguindo o princípio de `CLAUDE.md:166-172`. Outra volta precisa da palavra do Ronald diante do teto esgotado [aval x_1]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_8678 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8680 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
