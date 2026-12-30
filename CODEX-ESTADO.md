@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 00:58** · publicado em **30/12/2026 00:57** (UTC-3)
+> Ultima resposta processada: **30/12/2026 01:00** · publicado em **30/12/2026 01:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 01:00 · sessao 5c98e60480bc · UNIFORMES · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão certificar RED e suíte | onde: app/templates/colaboradores/uniformes/lista.html:7
+
+Cura aplicada. `hx-push-url="true"` → `hx-replace-url="true"`. [nao verificado]
+
+**Numstat**
+
+```text
+7  7  app/colaboradores/tests/test_smoke_uniformes.py
+1  1  app/templates/colaboradores/uniformes/lista.html
+```
+
+Teto respeitado. Saldo de linhas de teste zero. [nao verificado]
+
+**Mutantes RED**
+
+- **R1** — Trocar `hx-replace-url="true"` por `hx-push-url="true"` em `lista.html:7`. Teste acusa `Filtro empilhou histórico` (`test_smoke_uniformes.py:166`). [nao verificado]
+- **R2** — Remover `hx-replace-url="true"` de `lista.html:7`. Teste acusa `Endereço sem a peça` (`test_smoke_uniformes.py:167`). [nao verificado]
+
+O teste também confere histórico e endereço após limpar (`test_smoke_uniformes.py:170`). [nao verificado]
+
+Sintaxe Python e `git diff --check` conferidos. Execução da suíte e dos mutantes [nao verificado], reservada à sessão. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 00:58 · sessao 15eb51bafc19 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -1779,36 +1805,4 @@ PERGUNTAS DE LEI: 2
 
 **Verificação local:** sintaxe dos cinco arquivos e `git diff --check` passaram. Suíte, RED executado, mutantes e equivalência visual ficam para a sessão e o verificador [nao verificado]. [nao verificado]
 
-## 30/12 00:03 · sessao e35192bbb58e · PWA-FILA-OFFLINE-400 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 7 | proximo: dossiê e fechamento da ENTRADA-DE-OBRA | onde: CLAUDE.md:255 [nao verificado]
-
-**1. Conferência do aval**
-
-- O aval x_1 autoriza a construção e supera a restrição anterior de somente medir e contratar (app/docs/CORTES.md:3710).
-- A obra é classe A e mão única. O rito proposto está de acordo com CLAUDE.md:163–177 e app/docs/CORTES.md:788–792.
-- O dossiê deve incluir leis herdadas, censo fechado, matriz de casos RED e confronto com obras em voo (.claude/skills/fila-e-dossie/SKILL.md:34).
-- A porta única de escrita e a proibição de barrar batidas estão preservadas (app/docs/LEIS.md:78).
-
-**2. ENTRADA-DE-OBRA**
-
-- (1) SIM. Há defeitos no sistema, comprovados em app/static/pwa.js:107–179 e app/static/sw.js:45–74.
-- (2) PARCIAL. As 55 pessoas expostas superam o limite de 10 (app/docs/BACKLOG.md:2835). **Obs. 1:** dias e minutos efetivamente afetados por competência [nao verificado].
-- (3) SIM. Aviso ou cadastro não resolvem a perda silenciosa nem a autoria incorreta (app/static/pwa.js:113–179).
-- (4) PENDENTE. **Obs. 2:** conferir no dossiê a dependência da PILHA-DA-BATIDA-RECALCULO-INLINE, ainda em voo na cópia (app/docs/BACKLOG.md:827; CLAUDE.md:273–276).
-- (5) SIM. Três fatias, 500 linhas de produto, 650 de teste e três voltas (app/docs/BACKLOG.md:2835).
-
-**3. Batida antiga sem dono**
-
-- Nenhuma lei localizada determina a pessoa proprietária dessa marca. A L-030 protege a batida, a L-007 exige autoria verdadeira e a L-099 encaminha problemas do dado ao admin (app/docs/LEIS.md:65,78,124).
-- O contrato aprovado manda preservar a pendência para identificação segura. A sessão atual, sozinha, não comprova autoria (app/static/pwa.js:113–155; app/api/views_core.py:394). Se for necessário atribuir autoria sem evidência, há lacuna de lei (CLAUDE.md:203–206).
-
-**Demais observações**
-
-- **Obs. 3:** o desfecho do 500 afirmado em x_4 permanece [nao verificado].
-- **Obs. 4:** a classe C1 da reversão está documentada. A causa específica do travamento no iPhone permanece [nao verificado] (app/docs/RELATO-ARQUIVO.md:46621,46629).
-- **Obs. 5:** exigir clique do Ronald nas duas cascas. Prova em iPhone real [nao verificado] (.claude/skills/front-ui/SKILL.md:15).
-- **Obs. 6:** o desligamento alcança o aparelho isolado quando ele reconectar (app/static/pwa.js:20–26).
-- **Obs. 7:** registro do aval de 30/12 nos documentos da cópia [nao verificado].
-
-_8621 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8622 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
