@@ -1,6 +1,6 @@
-ESPERANDO: a bateria de selos do comboio c56v, na VM; os dois construtores do Codex andam depois dela | pid=1208903 | arquivo=logs/CENTRAL-DE-ACAO-LISTA-F5/c56v/host/r.rc
-AVISO: CLEAR devido desde 11:19
-AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 75% depois; detalhe na secao Disco do ESTADO
+ESPERANDO: a bateria de selos do comboio c56w, na VM, e a suíte na pista3; os construtores do Codex em voo acabam antes | pid=2034747 | arquivo=logs/CENTRAL-DE-ACAO-LISTA-F5/c56w/host/r.rc
+AVISO: CLEAR devido desde 11:49
+AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
 PAREI: ! CENTRAL-DE-ACAO-LISTA-F5 B3 | espera Ronald, só a lista da Resolver e as três peças de Contas atrás dela -- (11:06 30/12) o trem de sete leva duas peças da Central: os botões (elo 2) e a lista (elo 4). A leitura final reprovou os botões hoje cedo, por erro de poucos segundos entre o merge e a recarga; a cura foi feita e a leitura final nova APROVOU (final/laudo_c56v_botoes.md); a lista já estava aprovada (final/laudo_c56u_f5.md). A trava solta para uma árvore só, a dos botões, e recusaria a lista no meio do pouso. Falta só o seu gesto no terminal; o comando está na conversa. Sem ele sobem Rescisão, botões e Folha, e a lista espera com as Contas
 PAREI: ! GESTAO-DE-CAMPO-PAGINA-UNICA-F3 B3 | espera Ronald, só a página única da Gestão de Campo; as outras seguem -- (11:20 30/12) a leitura final reprovou de manhã, antes do clear das 09:35: soltar no próprio quadro tirava o supervisor; já recusa, com prova. A trava só solta sozinha com aprovação da mesma sessão, e aquela acabou. Falta o rearme no seu terminal; sem ele esta peça não sobe. A leitura final nova acontece do mesmo jeito.
 PAREI: ! UNIFORMES-PARTE-1 B3 | espera Ronald, só a tela Uniformes; as outras seguem -- (11:20 30/12) a leitura final reprovou de manhã, antes do clear das 09:35: os dois pontos da leitura já foram consertados, com prova. A trava só solta sozinha com aprovação da mesma sessão, e aquela acabou. Falta o rearme no seu terminal; sem ele esta peça não sobe. A leitura final nova acontece do mesmo jeito.
@@ -20108,6 +20108,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 11:48:26 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:54e9718dfe (2072 car., na trilha privada)
+
 **30/12 11:45:44 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f7bb296c3a (524 car., na trilha privada)
 
 **30/12 11:31:59 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:df9ff6ab57 (616 car., na trilha privada)
@@ -30309,3 +30311,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 11:37 colhido O280 r_c58r/r.rc (11:36 rc=1): no conjunto do c58, 575 testes verdes (ponto e chat); cai só a catraca do turno do par, que a fatia 2B não registrou -> construtor_2b2
 - 11:37 DESPACHO O280: registrar na catraca que o leitor dos pares entrou no pareador -> Codex construtor (construtor_2b2), anda quando a máquina soltar
 - 11:39 colhido UNIFORMES r_y1/r.rc (11:39 rc=0): 5 de 5, a pílula do painel provada com 127 testes e três defeitos pegos -> primeira peça do c58
+- 11:46 colhido CENTRAL-DE-ACAO-LISTA-F5 c56v/host/r.rc (11:42 rc=1): bateria inteira em 28 minutos, caiu só o test_lei_akita: dois commits com código diziam padrao=n/a (instrumento) -> c56w, mesmas árvores e mensagens certas
+- 11:46 colhido CENTRAL-DE-ACAO-LISTA-F5 c56v/pouso/r.rc (11:42 rc=2): o pouso parou antes do primeiro merge, como manda; nada no ar
+- 11:46 c56w largado: suíte inteira na pista3 e bateria na VM ao mesmo tempo, sobre be8ea4308; a árvore é a mesma que a suíte das 11:09 deixou verde
+- 11:47 colhido O280 dinheiro_sombra/toda2c/r.rc (11:47 rc=9): parada por mim aos 5 minutos, porque tomava a sombra que a bateria do comboio espera; recomeça sozinha depois do c56w (dinheiro_sombra/toda2d)
+- 11:49 CORREÇÃO da colheita do c56v/host: a bateria não rodou inteira; ela para no primeiro vermelho, e parou no test_lei_akita aos 28 minutos (as verdes levam 46 a 48). Os selos depois dele ainda não julgaram o comboio de sete; quem julga é a rodada do c56w
+- 11:49 c56w: o test_lei_akita passou sozinho na árvore nova (be8ea4308, rc=0), antes da bateria
+- 11:49 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_gps4/r.rc (11:49 rc=0): GPS fora do posto, o cadastro anuncia a troca por um sinal e o teste antigo do mapa cobra o posto de hoje -> remontar os elos 2 a 5 do c57 e a prova r_gps4
+- 11:52 GPS fora do posto: a prova r_gps4 caiu ao carregar, antes de rodar teste (o Django recusa ouvinte de sinal sem argumentos livres; o erro veio do meu pedido ao construtor). Conserto de 5 linhas no construtor_gps5, armado para depois da bateria; a mesma mudança roda já em árvore de diagnóstico, r_gps4d
+- 11:52 trem c57 remontado sobre o c56w: produto 140 e teste 190 no GPS, dentro do teto; memória antiga sem quebra nova (Uniformes 8, só na tela nova; Gestão 2, só na tela dela)

@@ -1,7 +1,51 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 11:14** · publicado em **30/12/2026 11:17** (UTC-3)
+> Ultima resposta processada: **30/12/2026 11:49** · publicado em **30/12/2026 11:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 11:49 · sessao a9113e860a0f · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: sessão rodar RED, mutantes e suíte | onde: app/colaboradores/models.py:453
+
+### S-1 a S-7
+
+- **S-1.** Sinal declarado e emitido dentro da transação existente. Import tardio retirado. `app/colaboradores/models.py:6` e `:453`.
+- **S-2.** Receiver registrado, aceitando `sender` e `signal`, com reavaliação após commit. `app/ponto/signals.py:338` e `:352`.
+- **S-3.** Trava, comparação e saídas antecipadas preservadas. `app/colaboradores/models.py:440`.
+- **S-4.** Import de `PerguntaDisputa` preservado. `app/colaboradores/models.py:446`.
+- **S-5.** Teste cobra raio atual de 250 m, distância atual de 149 m, distância histórica de 405 m, mapa oculto sem coordenadas e botão Aceitar. `app/chamados/tests/test_resolver_decide.py:1363`.
+- **S-6.** Montagens repetidas reunidas, preservando as conferências. `app/ponto/tests/test_reconciliar_geofence.py:133` e `app/chamados/tests/test_resolver_gaveta.py:76`.
+- **S-7.** Diff restrito aos cinco arquivos autorizados. Nenhum defeito adicional identificado na leitura da gaveta. `app/chamados/services/resolver_caso.py:190`.
+
+### Contagem contra `0c62ce892e4a`
+
+Medida pelo `git diff --numstat` solicitado.
+
+| Categoria | Antes | Depois | Teto |
+|---|---:|---:|---:|
+| Produto | 139 | **140** | 145 |
+| Testes | 190 | **190** | 190 | [nao verificado]
+
+A contagem efetiva de produto na base foi 139, ante os 144 informados no brief. O crescimento foi de uma linha.
+
+### Ciclo de imports
+
+- `ponto.signals` é carregado pelo `ready`, após os modelos. `app/ponto/apps.py:8`.
+- Seus demais importadores de produção são `app/ponto/services/par_relampago_na_lista.py:318`, `:517` e `app/chamados/management/commands/backfill_fio_morto_e4b.py:197`, todos com imports locais.
+- Entre os importadores de `colaboradores.models` estão `app/ponto/models.py:6`, `app/chamados/models.py:9`, `app/escala/models.py:6` e `app/core/signals.py:14`. A leitura desses caminhos indica ausência de ciclo novo.
+
+### Quatro defeitos a plantar
+
+| Arquivo e linha | Trecho literal | Troca | Caso que deve cair |
+|---|---|---|---|
+| `app/colaboradores/models.py:453` | `posto_da_pessoa_trocado.send(sender=Colaborador, colaborador_id=self.pk)` | Restaurar o import tardio e a chamada direta | `test_import_tardio_contra_o_ar.sh` |
+| `app/ponto/signals.py:338` | `@receiver(posto_da_pessoa_trocado)` | Apagar a linha | `test_evento_so_para_posto_gravado_e_commit` |
+| `app/templates/chamados/partials/_resolver_pessoa.html:87` | `{{ colab.posto.latitude\|default_if_none:''\|unlocalize }}` | Usar `caso.chamado.contexto_json.posto_lat` | `test_mapa_com_coordenadas_e_texto_sem_os_pontos` |
+| `app/chamados/services/resolver_caso.py:204` | `blat=lat, blon=lon, dist=dist,` | Trocar `dist=dist` por `dist=occ.get('distancia_metros')` | Mesmo teste do mapa |
+
+AST dos cinco arquivos e `git diff --check` passaram. Diff entregue na cópia, sem commit. [nao verificado]
+
+RED, mutantes e suíte pela sessão **[nao verificado]**. [nao verificado]
 
 ## 30/12 11:14 · sessao 704317ef5b55 · CONSTRUTOR-FORA-DA-VPS-1012-0352 · leitura · origem=Code
 
@@ -1066,20 +1110,4 @@ A consulta separada saiu. A redução efetiva nos três caminhos permanece [nao 
 
 Certificação RED e mutantes pela sessão [nao verificado].
 
-## 30/12 10:11 · sessao ae7b4c342e8c · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 6 | proximo: RED e construção da parte 2 | onde: CLAUDE.md:276 [nao verificado]
-
-- A emenda do teto respeita a ENTRADA-DE-OBRA e as três alterações expressas no aval original. CLAUDE.md:276; app/docs/CORTES.md:703,2136,2633.
-- O rito proposto respeita as regras de construção, certificação e pouso. CLAUDE.md:150-178; app/docs/LEIS.md:135.
-
-**Observações**
-
-1. Saldo correto de 68 linhas de produto e 48 de teste. O orçamento por item do dossiê sugere risco de exceder ambos. [nao verificado] [nao verificado]
-2. Registrar o recibo desta conferência antes de abrir o construtor. CLAUDE.md:239-242.
-3. Se tocar Python de produto, cumprir a verificação de imports tardios, inclusive a regra para obras empilhadas. app/docs/CORTES.md:2419-2420.
-4. Preservar as permissões, os vetos da porta e a apresentação quando faltarem coordenadas. app/docs/CORTES.md:2134-2136; app/chamados/reconciliador.py:562-605.
-5. Respeitar o limite de 30 minutos do comboio e a árvore certificada. .claude/skills/raias-e-pouso/SKILL.md:41-47.
-6. Os três anexos estão ausentes da cópia. Usei os textos fornecidos. Medidas de produção, diff da parte 1 e registros posteriores ausentes [nao verificado].
-
-_8782 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8783 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
