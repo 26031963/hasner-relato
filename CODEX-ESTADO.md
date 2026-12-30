@@ -1,7 +1,244 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 01:44** · publicado em **30/12/2026 01:46** (UTC-3)
+> Ultima resposta processada: **30/12/2026 01:51** · publicado em **30/12/2026 01:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 01:51 · sessao 90acb1f9543b · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutantes e medir consultas | onde: app/chamados/services/painel.py:197
+
+Construção entregue na cópia, sem commit. Certificação da suíte e dos mutantes [nao verificado]. [nao verificado]
+
+### Teto da passada
+
+| Arquivo | Linhas entrando |
+|---|---:|
+| `services/painel.py` | 93 |
+| `views.py` | 17 |
+| `urls.py` | 1 |
+| `_lista_resumo.html` | 56 |
+| **Produto** | **167/175** |
+| `test_central_rapida.py` | 207 |
+| Demais testes alterados | 13 | [nao verificado]
+| **Testes** | **220/220** | [nao verificado]
+
+Numstat conferido contra a BASE, incluindo o arquivo novo separadamente. `git diff --check` passou. [nao verificado]
+
+### Consultas
+
+- Página inteira sem filtro e com Equipe lavrada elimina as doze consultas das janelas, mediante uma leitura do placar. `app/chamados/services/painel.py:244`
+- Lista HTMX elimina sete contagens de status e urgência e doze contagens das janelas. `app/chamados/services/painel.py:211,247`
+- O resumo elimina a materialização dos chamados e retira o propositor do pedido principal. `app/chamados/services/painel.py:470`, `app/chamados/views.py:890`
+
+| Pedido | Antes, medido | Depois, medido | Teto do R2 |
+|---|---|---|---:|
+| Página inteira | [nao verificado] | [nao verificado] | 85 |
+| Lista | [nao verificado] | [nao verificado] | 65 |
+| Mensagens | [nao verificado] | [nao verificado] | 65 |
+| Validar | [nao verificado] | [nao verificado] | 65 |
+| Cobrar | [nao verificado] | [nao verificado] | 65 |
+| Decidir | [nao verificado] | [nao verificado] | 65 |
+| Arquivados | [nao verificado] | [nao verificado] | 65 |
+
+O R2 registra as consultas para 3, 30, 60 e 600 pessoas, chegando a 6.000 chamados. A execução foi reservada à sessão conforme o brief. `app/chamados/tests/test_central_rapida.py:93`
+
+### Testes alterados [nao verificado]
+
+- `test_central_rapida.py:77` — R1 a R9, com relógio fixo.
+- `test_resumo_so_a_pagina.py:23` — exige 25 linhas por página e zero objetos Chamado materializados.
+- `test_contract_origem_do_catalogo.py:86` — conserva o contrato de origem da lista detalhada.
+- `test_proposta_faixa_na_tela.py:117` — verifica a etiqueta carregada pela nova rota.
+
+O aviso automático de comprovante continua contando como mensagem por ler, mas é excluído da última fala humana pelo texto fixo gravado na sua origem. `app/api/views.py:3150`, `app/chamados/tests/test_central_rapida.py:164`
+
+### Defeitos a plantar
+
+Referências aos arquivos sob `app/`. Resultado dos mutantes [nao verificado].
+
+| Decisão | Arquivo e trecho literal | Troca | Teste que deve cair | [nao verificado]
+|---|---|---|---|
+| C-1 | `chamados/services/painel.py:211` — `if so_lista:` | `if False:` | R3 |
+| C-2 | `chamados/services/painel.py:247` — `calcular_equipe = not so_lista and not (...)` | `calcular_equipe = not so_lista` | R3 |
+| C-3 | `templates/chamados/partials/_lista_resumo.html:6` — `{{ verbos_contagens.validar.n\|unlocalize }}` | `0` | R1 |
+| C-4 | `chamados/services/painel.py:199` — `leve=True` | `leve=False` | R1 |
+| C-5 | `chamados/services/painel.py:482` — `chave_fio = (ORD[v], criado_em, urg, c_id)` | `chave_fio = (criado_em, ORD[v], urg, c_id)` | R5 |
+| C-6 | `chamados/views.py:894` — `len(ids) > 25 or` | Remover essa condição | R7 |
+| C-7 | `chamados/services/painel.py:513` — `.exclude(conteudo='Comprovante anexado pelo colaborador.', autor_tipo='colaborador')` | Remover a exclusão | R6 |
+| C-8 | `chamados/services/painel.py:350` — `chamados_qs.filter(colaborador_id__in=pessoas_nao_lidas)` | `chamados_qs` | R5 |
+| C-9 | `templates/chamados/partials/_lista_resumo.html:48` — `<button type="button" class="hx-grp hx-resumo-grid"` | Trocar o botão por `div` | `test_o_cartao_segue_com_nome_e_chamado` |
+
+Mutantes complementares para os demais RED:
+
+- R2 — retirar a junção de posto em `painel.py:508` para provocar consultas por pessoa.
+- R4 — remover `lido_dp_em__isnull=True` em `painel.py:240`.
+- R8 — remover a guarda `_is_gestor` em `views.py:891`.
+- R9 — retirar `'mensagens': mensagens` em `painel.py:309`.
+
+### Passada 2
+
+O resumo publica em `#filtros-efetivos` os cinco atributos `data-n-mensagens`, `data-n-validar`, `data-n-cobrar`, `data-n-decidir`, `data-n-arquivado` e o carimbo ISO `data-lido-em`. O filtro é `verbo=mensagens`. `app/templates/chamados/partials/_lista_resumo.html:6`, `app/chamados/services/painel.py:349`
+
+Mensagens é um inteiro separado no payload de `so_placar`, pois conta pessoas. A segunda passada precisa ligar as pílulas aos números frescos do fragmento e ajustar a atualização periódica, que ainda lê o placar lavrado. `app/chamados/services/painel.py:309`, `app/templates/chamados/painel_gestao.html:342`
+
+A linha usa botão nativo para teclado, foco visível e grade responsiva. A abertura a 375 px, a compatibilidade de subida e o clique real no navegador permanecem [nao verificado]. `app/templates/chamados/partials/_lista_resumo.html:29`
+
+**LEI-AKITA:** origem=app/chamados/services/painel.py:197, testemunha=app/chamados/services/verbos.py:30, RED=app/chamados/tests/test_central_rapida.py:77, quem-mais-le=placar_json, lavrar_badge_navbar e pílulas, juizes novos=0, padrao=Single Source of Truth.
+
+PERGUNTAS DE LEI: 0
+
+## 30/12 01:50 · sessao 72c2594c04b7 · GESTAO-DE-CAMPO-PAGINA-UNICA-F3 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED, mutantes e suíte | onde: app/templates/core/partials/_supervisores_script.html:351
+
+Construção entregue no diff da cópia, com os três quadros, seleção, fila de cliques, atualização local, arraste e Habilitar. `app/templates/core/partials/_supervisores_script.html:32,351,402,503`
+
+## Numstat contra a base
+
+| Arquivo | Entram | Saem |
+|---|---:|---:|
+| `core/views_painel_campo.py:49` | 12 | 6 |
+| `core/views_supervisao_campo.py:40` | 1 | 1 |
+| `_supervisores_linha.html:2` | 9 | 9 |
+| `_supervisores_moldes_postos.html:1` | 5 | 5 |
+| `_supervisores_quadros.html:9` | 24 | 21 |
+| `_supervisores_script.html:32` | 189 | 85 |
+| **Produto** | **240/240** | **127** |
+| `test_painel_campo.py:169` | 5 | 5 |
+| `test_painel_campo_postos.py:79` | 5 | 4 |
+| `test_smoke_gaveta_do_posto.py:103` | 1 | 1 |
+| `test_smoke_painel_campo.py:108` | 1 | 1 |
+| `test_smoke_supervisao_campo.py:480` | 210 | 381 |
+| `test_supervisao_campo.py:146` | 8 | 8 |
+| **Testes** | **230/230** | **400** | [nao verificado]
+
+## RED-CERTO — defeitos a plantar
+
+Os testes abaixo são os candidatos à certificação pelo Code. Execução e morte dos mutantes [nao verificado]. [nao verificado]
+
+| Decisão | Trecho literal e troca | Teste que deve cair | [nao verificado]
+|---|---|---|
+| T-2 | `linhas.find(elegivel)` → `linhas[0]`. `_supervisores_script.html:33` | `test_smoke_supervisao_campo.py:507` |
+| T-3 | `carga.situacao\|default:carga.motivo` → `carga.motivo`. `_supervisores_linha.html:5` | `test_smoke_supervisao_campo.py:507,1688` |
+| T-4 | `preencher(raiz, estado, 'dele', dele, true)` → passar `[]` no lugar de `dele`. `_supervisores_script.html:62` | `test_smoke_supervisao_campo.py:662` |
+| T-5 | Retirar `linha['empresa']` da busca. `views_supervisao_campo.py:40` | `test_smoke_supervisao_campo.py:662` |
+| T-5 | Retirar a comparação de equipe zero da ordenação. `_supervisores_script.html:38` | `test_smoke_supervisao_campo.py:507` |
+| T-6 | `universo.filter` → `postos.filter` na contagem da barra de soltos. `_supervisores_script.html:57` | `test_smoke_supervisao_campo.py:507` |
+| T-7 | Retirar o filtro `!fila.some(...)` que elimina pedidos repetidos. `_supervisores_script.html:354` | `test_smoke_supervisao_campo.py:1660` |
+| T-7 | Retirar `esta !== leitura` da guarda de resposta atrasada. `_supervisores_script.html:266` | `test_smoke_supervisao_campo.py:1660` |
+| T-7 | Retirar a recusa por `recusados.has(...)`. `_supervisores_script.html:365` | `test_smoke_supervisao_campo.py:798` |
+| T-8 | Trocar `linhaDe(estado.destinatario)` por `null` no destino central. `_supervisores_script.html:506` | `test_smoke_supervisao_campo.py:1620` |
+| T-9 | `visto.length > 20` → `visto.length > 21`. `_supervisores_script.html:357` | `test_smoke_supervisao_campo.py:1660` |
+| T-10 | `pessoa.codigo \|\| leitura.codigo` → `leitura.codigo`. `_supervisores_script.html:409` | `test_smoke_supervisao_campo.py:687` |
+| T-10 | `continue` → `break` na recusa de revisão ou código. `_supervisores_script.html:414` | `test_smoke_supervisao_campo.py:662` |
+| T-11 | Trocar a contagem da pílula Sem acesso por `0`. `_supervisores_script.html:56` | `test_smoke_supervisao_campo.py:687` |
+| T-12 | `{% elif pode_editar %}` → `{% else %}` no botão do posto. `_supervisores_moldes_postos.html:3` | `test_smoke_supervisao_campo.py:687` |
+
+## Testes alterados [nao verificado]
+
+**Servidor e templates**
+
+| Arquivo:linha | Motivo |
+|---|---|
+| `test_supervisao_campo.py:146` | Apresentação do dono do posto. |
+| `test_supervisao_campo.py:189,201` | Precedência da situação apresentada. |
+| `test_supervisao_campo.py:240,256` | Três quadros, lado inicial e barra. |
+| `test_painel_campo_postos.py:79,104` | Retirada do turno da linha, preservando a equipe. |
+| `test_painel_campo_postos.py:169` | Empresa pesquisável. |
+| `test_painel_campo_postos.py:232` | Seta para a gaveta. |
+| `test_painel_campo.py:169,274,349,441` | Última atividade consultada na gaveta. |
+| `test_painel_campo.py:651` | Pílula Sem acesso. |
+| `test_smoke_gaveta_do_posto.py:231` | Abertura pela seta. |
+| `test_smoke_painel_campo.py:133` | Abertura pela seta. Este leitor adicional foi encontrado durante a conferência, fora da lista inicial de arquivos. |
+
+**Navegador — `app/core/tests/test_smoke_supervisao_campo.py`**
+
+| Linha | Motivo |
+|---|---|
+| 480 | Três colunas em 1920 e 1366, uma em 375, nas duas cascas. |
+| 507 | Seleção inicial, carga proporcional, busca, partição, situação e vazios no fim. |
+| 530,553 | Endereços antigos e filtro de praça. |
+| 607 | Botão de praça limitado ao recorte. |
+| 624 | Soltar pela gaveta, incluindo cancelamento. |
+| 651 | Arraste, botão de praça e Desfazer. |
+| 662 | Caso de origem e nova confirmação após revisão vencida. |
+| 687 | Conta bloqueada, busca por CPF e permissões separadas por dublê. |
+| 714 | Seleção por mouse e teclado reais. |
+| 798 | Recusa, cancelamento do pedido dependente e continuação do independente. |
+| 852 | Dia a dia pela seta. |
+| 1411 | Seleção, filtros, rolagem e foco atravessando a releitura. |
+| 1477 | Três listas na página e as listas da gaveta. |
+| 1492 | Transferência, retirada por arraste e Desfazer. |
+| 1513 | Retorno da gaveta do posto e preservação da escolha. |
+| 1594 | Foco na seta após troca do dono. |
+| 1620 | Vincular e arrastar limitados à busca. |
+| 1631 | Falha de gravação, recusa e falha de releitura. |
+| 1660 | Três cliques ordenados, duplicata, leitura atrasada e confirmação de 21 postos. |
+| 1688 | Afastado e desligado. |
+| 1705 | Abertura da gaveta e atribuição sem regressão por leitura atrasada. |
+
+## Passada 3
+
+Emagrecer a gaveta, retirar Dar postos, transformar Soltar em Passar e tratar a atualização do Dia a dia e a volta da gaveta do posto. `app/templates/core/partials/_supervisor_gaveta.html:14,22,30,37`
+
+**Verificação pendente:** execução dos smokes, RED, mutantes, suíte, consulta e latência real [nao verificado]. Conforme o rito solicitado, executei a conferência textual do diff, com `git diff --check` sem apontamentos. [nao verificado]
+
+PERGUNTAS DE LEI: 0
+
+## 30/12 01:50 · sessao 6f4d844e58e6 · O280 · verificador · origem=Code
+
+RESUMO: mesma classe sim | desenho em 56 linhas de produto e 18 de teste | proximo: devolver ao Ronald para novo aval | onde: app/ponto/turnos.py:1320-1337
+
+**1. MESMA CLASSE? SIM.**
+
+- Primeira volta, B2: «O juiz posterior recebe o bloco inteiro». O pareamento permitia ultrapassar as 26 horas. `app/ponto/turnos.py:398-400`
+- Segunda volta, B5: «O juiz considera 02:00:30 como fim». A decisão passou a acontecer antes de conhecer a saída efetiva. `app/ponto/turnos.py:1334`
+- B4 tem a mesma raiz. O juiz recebe um turno provisoriamente aberto e sua resposta impede o próprio pareador de completá-lo. `app/ponto/turnos.py:1325-1337`
+- B3 e B6 são bloqueios documentais, de outra natureza. `x_1_aval.txt:17`, `app/docs/BACKLOG.md:2443`
+
+**2. ONDE NASCEM AS DÚVIDAS**
+
+Uma distinção necessária para interpretar x_3. O carimbo final `E` pode representar tanto uma entrada externa quanto um `Ei` interno. A sonda não preserva essa distinção. `app/ponto/turnos.py:902-904,1342`
+
+- **(a) 06:58–19:03.** Às 13:03, o papel `E` impede reconhecer a sequência S/E em **1322**. Às 13:56, com o turno anterior ainda aberto e sem prova de entrada nova, o juiz devolve `aberto` em **397**. A saída das 19:03 pode fechar fisicamente o turno, mas **1561** a elimina. `app/ponto/turnos.py:1324-1337,1538-1561`. A origem exata do papel das 13:03 está [nao verificado].
+- **(b) 09:53–22:07.** Às 12:51, `X` não satisfaz `ida` em **1322** e é absorvido em **1418-1423**. A volta das 13:52 encontra o turno aberto. Se seu papel original for `Ei`, falta a prova exigida em **1328**, sobrevindo `aberto` em **397** e `duvida` em **1559**. A confirmação do papel original está [nao verificado].
+- **(c) 06:58–19:00.** Aqui o S/E pode ser reconhecido corretamente em **1322**. Entretanto, se a entrada da manhã herdou `aberto`, **1331** descarta até a saída das 13:01 que acabou de receber. A dúvida passa à volta em **397**. O histórico anterior necessário para confirmar essa propagação está [nao verificado].
+- **(d) 04/12–07/12.** São 61h50 entre 04/12 19:01 e 07/12 08:51. O retorno antecipado em **396-397** pode produzir `aberto` antes mesmo de examinar o teto de 26h em **399**. Às 15:06, **1331** pode perpetuar essa dúvida, seguida da supressão da saída em **1561**. Se ambas as entradas forem externas e comprovadas, esse percurso não explica o resultado. A ata original está [nao verificado].
+
+**3. O QUE A LEI MANDA**
+
+L-085 fixa o dia de início, L-087 dá autoridade aos marcos e à ata, L-088 mantém furos reais em aberto, L-132 separa vínculos. O aval acrescenta as seis horas inclusivas e o teto de 26 horas. `app/docs/LEIS.md:119,121-122,155`, `x_1_aval.txt:5`
+
+Para os dias comuns descritos, confirmados os papéis e o vínculo:
+
+- **(a)** Fecha 365 + 307 = **672 min**. A divergência das 13:03 precisa ser resolvida pela autoridade da L-087. `app/docs/LEIS.md:119,121`
+- **(b)** Fecha 178 + 495 = **673 min**. Uma perna de pausa deduzida tem tratamento previsto pelo próprio juiz. `app/ponto/turnos.py:1836-1854`
+- **(c)** Fecha 363 + 302 = **665 min**. A dúvida anterior não invalida um par efetivamente resolvido. `app/docs/LEIS.md:119,122`
+- **(d)** A saída esquecida de 04/12 permanece pendente. O dia 07 deve ser julgado independentemente. Seus registros mostram E/E/S, portanto o fechamento integral depende de conhecer o papel das 15:06. O par de 57 minutos fecha se essa volta estiver comprovada. Eventual saída realmente faltante fica com o DP. `app/docs/LEIS.md:121-122`
+
+**4. DESENHO MENOR**
+
+- Em `parear_turnos`, conservar a autoridade dos papéis e as rotinas de fechamento existentes. `app/ponto/turnos.py:883-904,1548-1549`
+- Retirar de `aberto` provisório o poder de impedir o reconhecimento de uma pausa comprovada. `app/ponto/turnos.py:1336-1337`
+- Preservar os cortes obrigatórios de vínculo, entrada nova e envelope durante o consumo das marcas. `app/ponto/turnos.py:398-399`
+- Consolidar os pares efetivos, inclusive os recuperados, antes da decisão definitiva sobre a ligação entre blocos. Reutilizar `_pares_marcados` e `vao_da_jornada`. `app/ponto/turnos.py:791,393,1548-1561`
+- No juiz do vão, considerar os cortes comprovados mesmo quando falta a saída anterior. Preservar a dúvida quando houver sobreposição ou faltar prova da separação. `app/ponto/turnos.py:396-400`
+- Estimativa por função: `parear_turnos` 48 linhas, `vao_da_jornada` 8, `test_casos_da_lei` 18. Total **56/18**, contagem efetiva [nao verificado].
+- Casos em risco: origem, seis horas inclusivas, plantão, jornada partida, aberto sem prova, fechos recuperados e casos 31–36. `app/ponto/tests/test_o280_bateria_da_lei.py:6485-6528`
+
+**5. A MEDIDA DE ENCERRAMENTO**
+
+- B4 soma **679** blocos. `aberto sem ida perto` soma **1.068**. B5 soma **zero**. `x_3_medida.txt:6,18,31,74`
+- O alvo é **zero dúvidas inventadas** nas duas primeiras categorias e B5 permanecendo zero, inclusive nos casos sintéticos.
+- Dos 679 B4, 483 têm saída posterior e 196 não têm saída na janela da sonda. Entre os 1.068 sem ida próxima, 839 têm saída posterior. São candidatos à conferência. `x_3_medida.txt:6-44,74-86`
+- Devem sobrar furos reais, papéis disputados e atas efetivamente recusadas. O número exato de dúvidas legítimas restantes está [nao verificado]. Exigir zero na contagem bruta apagaria dúvidas protegidas pela L-088. `app/docs/LEIS.md:122`
+
+**6. FATIAS 3 E 4**
+
+Não podem avançar. O aval condiciona ambas à prova verde da fatia 2 e manda devolver ao Ronald após duas voltas esgotadas. O teto original é 220/160. `x_1_aval.txt:10,16` [nao verificado]
+
+A fatia 3 depende dos pares fechados, seus intervalos e extremos. A fatia 4 depende do dia atribuído para selecionar vínculo, convenção e feriado. A porta já entrega esses dias e pares. `app/ponto/calculador/dia_e_pares.py:12,37-60`, `x_1_aval.txt:6-7`
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 01:44 · sessao 348c2cd93632 · ESCOPO-POR-BASE · verificador · origem=Code
 
@@ -1124,651 +1361,4 @@ Compatível. As exceções de testes em ponto e folha cobrem os dois arquivos id
 
 Identidade byte a byte com a distribuição original, CSP da infraestrutura de produção, medidas e uso efetivos, causa dos 166, contas de Equipe, cortes posteriores ausentes da cópia e cumprimento real da ordem da fila. [nao verificado].
 
-## 30/12 00:24 · sessao c0390af35571 · O280 · verificador · origem=Code
-
-RESUMO: achado | mesma classe: sim | decisao: continuar | onde: app/ponto/turnos.py:1356
-
-**A. Mesma classe**
-
-- Sim, ponto 1. Antes, “absorve o vão de 2 h como intervalo antes de consultar o juiz do vínculo”. Agora, B1: “mesmo após o juiz mandar separar, `is_intervalo` absorve ambas as marcas”. `x_2_leitura_anterior.md:5`, `x_3_leitura_de_agora.md:12`.
-- Sim, ponto 2. Antes, “teto de 26 h aplicado tarde”. Agora, B1 repete a falha com carimbo e B2 “absorve a segunda pausa contando desde 12:00”. `x_2_leitura_anterior.md:6`, `x_3_leitura_de_agora.md:13-14`. [nao verificado]
-- Não, ponto 3. A dependência dos 180 minutos do v2 pertence ao cadastro. `x_2_leitura_anterior.md:7`, `x_3_leitura_de_agora.md:7`.
-- Não, ponto 4. A dependência da competência consultada pertence ao fato encerrado. `x_2_leitura_anterior.md:8`, `x_3_leitura_de_agora.md:8`.
-
-**B. Os dois bloqueios são reais**
-
-A jornada pertence ao dia inicial. Marco ou ata que prove entrada nova separa. Troca de vínculo separa. Dúvida fica em aberto. Seis horas exatas permitem continuidade, respeitado o teto de 26 h. `app/docs/LEIS.md:119,121-122,155`, `app/docs/CORTES.md:3554,956`.
-
-- **B1, vínculo.** Dia 20, 22:00–02:00 = 240 min. Dia 21, 04:00–08:00 = 240 min. O vão de 2 h separa pela L-132.
-- O juiz devolve `separa` em `turnos.py:401-403`. O ramo de duração respeita a resposta em `turnos.py:1358-1359`.
-- O carimbo reabre a absorção em `turnos.py:1360`. As marcas entram no mesmo turno em `turnos.py:1407-1411`.
-- A porta recebe um único bloco e extrai ambos os pares no dia 20. Resultado atual **480/0**, esperado **240/240**. `app/ponto/calculador/dia_e_pares.py:43-65,78-87`.
-
-- **B1, teto.** Dia 20, 01:00–23:00 = 1.320 min. Dia 21, 01:00–04:00 = 180 min. A extensão chegaria a 27 h, portanto separa. `app/docs/CORTES.md:956`.
-- O juiz veta em `turnos.py:402-403`, mas o carimbo absorve as duas marcas internas em `turnos.py:1360,1407-1411`.
-- A saída final excede o teto e vira órfã. Sobram 1.320 min fechados no dia 20 e o par iniciado às 01:00 em aberto. `turnos.py:1483-1493`, `app/ponto/calculador/dia_e_pares.py:74-87`.
-
-- **B2.** Dia 20, 01:00–08:00 = 420 min, 12:00–00:00 = 720 min. Dia 21, 02:00–04:00 = 120 min. Os primeiros blocos pertencem à jornada inicial. O último elevaria sua extensão a 27 h. Esperado **1.140/120**. `app/docs/CORTES.md:3554,956`.
-- O primeiro vão de 4 h excede o separador de duração de 3 h. O primeiro bloco fecha. `turnos.py:389,1348-1349,1528-1530`.
-- O segundo vão, de 2 h, é julgado desde 12:00. O juiz enxerga somente 16 h e permite absorção. `turnos.py:1356-1359`.
-- O juiz posterior recebe o bloco já reunido, percebe as 27 h e devolve `separa`, mas a entrada desse bloco pertence ao próprio dia 20. A separação interna foi perdida. Resultado **1.260/0**. `app/ponto/calculador/dia_e_pares.py:51-65,78-87`.
-
-Nos casos B1, o carimbo não torna o vão um intervalo legal. A troca de vínculo e o teto prevalecem. `app/docs/LEIS.md:155`, `app/docs/CORTES.md:956`.
-
-**C. Impacto**
-
-- Hoje, **0 colaboradores, 0 minutos pagos alterados, nenhuma competência**, conforme o aval. A porta nova apenas consulta e imprime. `x_1_aval.txt:3,14`, `app/ponto/management/commands/diff_calculador.py:63-79`.
-- Quantidade de pessoas que apresentariam B1 ou B2 na troca futura: [nao verificado].
-- O corte específico da O280 registra impacto zero e autoriza expressamente a construção. O limite de dez não barra esta fatia. A prova pela regra exige corrigir os casos antes de aprová-la. `x_1_aval.txt:14`, `CLAUDE.md:250-268`, `app/docs/LEIS.md:138`.
-
-**D. Desenho para a volta 2**
-
-- A decisão mora no pareador, imediatamente antes dos carimbos e da absorção, sob `jornada_v3`. `app/ponto/turnos.py:1327-1363`.
-- Manter o início, dia e vínculo da jornada inteira entre blocos. Levar ao juiz as pontas candidatas, a saída final e a prova existente de entrada nova. A mesma resposta governa duração e carimbo. Se separar, ambas as marcas seguem como bordas. Se houver dúvida, segue aberta. `app/ponto/turnos.py:393-404`, `app/ponto/calculador/dia_e_pares.py:51-65`.
-- Preservar o separador por classe e a pausa provada pela ata, inclusive o plantão de 7 h de pausa do caso 12. O teto de 26 h permanece. `app/docs/PROMPTS.md:2852`, `app/ponto/tests/test_o280_bateria_da_lei.py:6502`.
-- Retirar a consulta tardia e o estado duplicado de `dia_e_pares.py:39,41,46-65`, transferindo a prova existente para o pareador. Substituir o ramo particular de `turnos.py:1353-1359` pela decisão comum. A porta consome o dia já julgado.
-- RED B1 vínculo: caso 31 com `Si/Ei`, **240/240**, dois pares fechados. RED B1 teto: caso 32 com `Si/Ei`, **1320/180**, dois pares fechados. RED B2: seis marcas acima, **1140/120**, três pares fechados. `app/ponto/tests/test_o280_bateria_da_lei.py:6527-6528,6548-6550`.
-- Manter os casos originais. Recuperar espaço no resumo repetido de `test_o280_bateria_da_lei.py:6482-6486` e ajustar o selo existente em `test_s5b_porta_unica.py:55-56` para o novo local da chamada.
-- Teto obrigatório de 220/160. O saldo final do redesenho ainda está [nao verificado]. Preservar integralmente o ramo `jornada_v3=False`. Igualdade financeira nas quatro competências [nao verificado]. `x_1_aval.txt:9,16`, `app/ponto/turnos.py:1193`.
-
-**E. Decisão**
-
-DECIDIDO PELA LEI L-085, L-087, L-088, L-110 e L-132 — **continuar com a volta 2**, dentro do teto. Os dois defeitos pertencem ao dia e aos pares, entrega obrigatória desta fatia. `CLAUDE.md:223-233,277-280`, `x_1_aval.txt:5,16`.
-
-B3 cumprido pelo documento vivo fornecido, com migração na fatia 13. A cópia conserva o texto anterior. `x_5_linha_da_divida.txt:1`, `app/docs/BACKLOG.md:2443`. Commit [nao verificado].
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 00:23 · sessao f1d8052f043a · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: verde | mesma classe: sim | decisao: seguir | onde: CLAUDE.md:231 [nao verificado]
-
-**A. MESMA CLASSE — sim.**
-
-- x_2: “passa a ser recusado em `/login/`, embora ninguém tenha retirado seu alias”. (x_2_leitura_anterior.md:6)
-- x_3: “Após o reload, [...] é recusado, embora ninguém tenha retirado o alias”. (x_3_leitura_de_agora.md:9)
-- Ambos tratam da perda involuntária de entrada durante a transição entre versões. (app/core/signals.py:108)
-
-**B. PRODUÇÃO**
-
-- O contraexemplo é possível pelo admin antigo, que permitia usar uma reserva da própria conta. (x_4_diff.patch, app/colaboradores/services/contas_setores.py:56)
-- A medição fornecida de 29/12 às 23:23 indica zero contas com nome em formato de código. Nenhum caso já reúne a condição inicial de x_3. Ocorrência efetiva [nao verificado].
-- Uma classificação isolada durante a subida é atendida pelo `NULL`. Uma renomeação isolada para o código preserva a entrada pelo código. Identifiquei zero variantes de um único ato que produzam a regressão descrita. (app/colaboradores/migrations/0065_alias_da_conta.py:29, app/core/signals.py:108)
-
-**C. IMPACTO**
-
-- Universo de 32 contas, 27 ativas, conforme dado fornecido. Zero casos identificados na medição. Impacto efetivo [nao verificado].
-- Cada ocorrência retira a entrada pelo nome anterior de uma conta. O código continua aceito. (app/core/signals.py:108)
-- Impacto na folha de 0 colaboradores, 0 minutos, nenhuma competência. (x_1_aval.txt:3)
-
-**D. DECISÃO — seguir.**
-
-- DECIDIDO PELA LEI ENTRADA-DE-OBRA (3) e (5). Reduzir o tratamento do caso residual ao aviso simples e à sonda já prevista no aval. (CLAUDE.md:270, CLAUDE.md:277, app/docs/CORTES.md:1122, app/docs/LEIS.md:593)
-- Avisar para evitar renomeações durante a subida. Se necessário, a porta `dar_alias` permite reativar a reserva anterior válida. (app/colaboradores/services/contas_setores.py:349)
-- A sonda deve confirmar zero perdas involuntárias de entrada, conforme o critério de pouso do aval. (x_1_aval.txt:24) [nao verificado]
-
-**E. SONDA ANTES E DEPOIS**
-
-- Identidade estável por conta anonimizada, `is_active`, `is_staff`, `is_superuser`, setor e código. (app/api/login_helpers.py:95, app/core/admin.py:145)
-- Comparar o `username` anterior e o vigente, a dona da reserva, `nome_normalizado`, `tipo` e `alias_ativo`, distinguindo `NULL`, `True` e `False`. (app/core/signals.py:101)
-- Para cada identificador anteriormente aceito, conferir se ainda resolve para a mesma conta. Conferir também o identificador vigente após a recarga. (app/core/signals.py:108)
-- Comparar a validade da credencial, `_em_preparacao` e cada um dos 33 direitos. Publicar somente identificadores anonimizados e resultados das comparações. (app/core/credenciais.py:313, app/core/views_contas_setores.py:192)
-- Zero diferenças ainda precisa ser confirmado [nao verificado].
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 00:19 · sessao 4d7a10b02285 · O280 · verificador · origem=Code
-
-RESUMO: verde | proximo: rodar na sombra | onde: app/ponto/services/fechamento.py:654
-
-Verde para encaminhar o roteiro. A igualdade do dinheiro e os tempos ainda precisam ser medidos. [nao verificado] [nao verificado]
-
-## 1. As quatro peças
-
-| Peça | Porta real | Como colher |
-|---|---|---|
-| Conta que paga | `recalcular_fechamento_mes` → `apurar_por_fatia` → `DiaPago` com `versao='motor'` | `somente_leitura=True`, `retornar_objeto=True` e captura em memória da lavratura. `app/ponto/services/fechamento.py:654`, `app/ponto/services/fechamento.py:1470` |
-| Fechamento gravado | `FechamentoMensal` | Ler todos os campos pela consulta de `ler_fechamentos_export`. `app/folha/export.py:858` |
-| Espelho | `_coletar_dados_espelho_mes` | Colher os dias, totais, marcações e anomalias que alimentam o PDF. `app/relatorios/pdf_espelho.py:314`, `app/relatorios/pdf_espelho.py:831` |
-| TXT | `classificar_export` → `montar_linhas_export` → `conteudo_do_txt` | Usar os mesmos objetos apurados que a porta de emissão usa. `app/folha/views.py:262`, `app/folha/views.py:271`, `app/folha/views.py:314`, `app/folha/views.py:339` |
-
-Dois cuidados importantes:
-
-- O retorno simples da apuração perde campos. É necessário pedir `retornar_objeto=True`. `app/ponto/services/fechamento.py:663-669`
-- Colher somente o `FechamentoMensal` deixaria escapar uma mudança na distribuição do dinheiro por dia. A lavratura diária tem campos próprios e distingue `motor` de `oraculo`. `app/ponto/models.py:286-402`
-
-As três funções compartilhadas pela fatia 2 continuam tendo leitores no motor atual e nas autoridades de turno. Isso justifica medir todas as quatro peças. `app/ponto/motor_calculo_v2.py:560-563`, `app/ponto/turnos.py:1955-2018`, `app/ponto/turnos.py:2364-2370`
-
-## 2. Roteiro Python
-
-Proposta para a sessão salvar como `logs/sombra/o280_prova.py`. A porta da sombra monta esse diretório em `/sombra`. `bin/sombra.sh:190`, `bin/sombra.sh:618-627`
-
-O roteiro usa a função real de lavratura até a fronteira de persistência, recolhendo as linhas que seriam inseridas. A transação PostgreSQL fica em modo somente leitura durante toda a prova monetária. A fronteira interceptada corresponde a `app/ponto/services/dia_pago.py:381-383`.
-
-O mesmo arquivo contém o comparador, o defeito plantado e a medição de tempo. Sua execução ainda precisa ser validada pela sessão. [nao verificado]
-
-```python
-import copy
-import datetime as dt
-import hashlib
-import hmac
-import json
-import math
-import os
-import statistics
-import sys
-import time
-import uuid
-from collections import Counter, defaultdict
-from dataclasses import fields, is_dataclass
-from decimal import Decimal
-from unittest.mock import patch
-
-PREFIXO = "O280 "
-PECAS = ("conta", "fechamento", "espelho", "txt")
-
-
-def json_canonico(valor):
-    return json.dumps(
-        valor, ensure_ascii=True, sort_keys=True,
-        separators=(",", ":"), allow_nan=False
-    )
-
-
-def codigo(valor):
-    return hmac.new(
-        os.environ["O280_CHAVE"].encode(),
-        json_canonico(valor).encode(),
-        hashlib.sha256,
-    ).hexdigest()
-
-
-def emitir(tipo, **dados):
-    print(PREFIXO + json_canonico({"tipo": tipo, **dados}), flush=True)
-
-
-def ler_env():
-    # bin/sombra.sh:182-191 não encaminha variáveis arbitrárias.
-    # A sessão transporta somente as variáveis O280 pelo arquivo auxiliar.
-    if os.path.isfile("/sombra/o280_env.json"):
-        with open("/sombra/o280_env.json", encoding="utf-8") as f:
-            os.environ.update(json.load(f))
-
-
-def campos_modelo(objeto):
-    return {
-        f.attname: getattr(objeto, f.attname)
-        for f in objeto._meta.concrete_fields
-    }
-
-
-def normalizar(x):
-    from django.db.models import Model
-    from django.db.models.fields.files import FieldFile
-
-    if x is None or isinstance(x, (str, bool, int)):
-        return x
-    if isinstance(x, Decimal):
-        return {"decimal": str(x)}
-    if isinstance(x, float):
-        return {"float": x.hex()}
-    if isinstance(x, (dt.date, dt.time, dt.datetime)):
-        return {type(x).__name__: x.isoformat()}
-    if isinstance(x, dt.timedelta):
-        return {"micros": x // dt.timedelta(microseconds=1)}
-    if isinstance(x, uuid.UUID):
-        return {"uuid": str(x)}
-    if isinstance(x, bytes):
-        return {"bytes": x.hex()}
-    if isinstance(x, FieldFile):
-        return {"arquivo": x.name}
-    if isinstance(x, Model):
-        dados = campos_modelo(x)
-        # app/ponto/services/espelho.py:777-782
-        for atributo in ("procedencia", "orfa", "razao_orfa"):
-            if atributo in vars(x):
-                dados[atributo] = getattr(x, atributo)
-        return normalizar(dados)
-    if hasattr(x, "_asdict"):
-        return normalizar(x._asdict())
-    if is_dataclass(x):
-        return normalizar({
-            f.name: getattr(x, f.name) for f in fields(x)
-        })
-    if isinstance(x, dict):
-        return {
-            k if isinstance(k, str) else "@" + codigo(normalizar(k)):
-            normalizar(v)
-            for k, v in x.items()
-        }
-    if isinstance(x, (list, tuple)):
-        return [normalizar(v) for v in x]
-    if isinstance(x, (set, frozenset)):
-        return sorted(
-            (normalizar(v) for v in x), key=json_canonico
-        )
-    raise TypeError(type(x).__name__)
-
-
-def mapa_de_campos(valor, permitidos, caminho="$"):
-    """Cada folha recebe um código próprio; contêiner vazio também."""
-    plano = {}
-
-    def visitar(x, p):
-        if isinstance(x, dict) and x:
-            for k, v in sorted(x.items()):
-                chave = k if k in permitidos else "@" + codigo(k)
-                visitar(v, p + "/" + chave)
-        elif isinstance(x, list) and x:
-            for indice, v in enumerate(x):
-                visitar(v, p + "/" + str(indice))
-        else:
-            plano[p] = codigo(x)
-
-    visitar(normalizar(valor), caminho)
-    return dict(sorted(plano.items()))
-
-
-def diferencas(a, b):
-    resultado = []
-    for cid in sorted(set(a) | set(b)):
-        if cid not in a:
-            resultado.append((cid, "PESSOA_A_MAIS"))
-            continue
-        if cid not in b:
-            resultado.append((cid, "PESSOA_A_MENOS"))
-            continue
-
-        for peca in sorted(set(a[cid]) | set(b[cid])):
-            antes = a[cid].get(peca, {})
-            depois = b[cid].get(peca, {})
-            for campo in sorted(set(antes) | set(depois)):
-                if antes.get(campo) != depois.get(campo):
-                    resultado.append((cid, peca, campo))
-    return resultado
-
-
-def morde(valor, permitidos):
-    # Usa um campo em minutos realmente devolvido pela apuração.
-    original = copy.deepcopy(valor)
-    alterado = copy.deepcopy(valor)
-    alterado["mensal"]["minutos_previstos"] += 1
-
-    a = {1: {"conta": mapa_de_campos(original, permitidos)}}
-    b = {1: {"conta": mapa_de_campos(alterado, permitidos)}}
-
-    esperado = [(1, "conta", "$/mensal/minutos_previstos")]
-    if diferencas(a, b) != esperado:
-        raise RuntimeError("comparador_nao_morde")
-
-    assert diferencas(a, {}) == [(1, "PESSOA_A_MENOS")]
-    assert diferencas({}, a) == [(1, "PESSOA_A_MAIS")]
-
-
-def comparar(arq_a, arq_b):
-    def carregar(arquivo):
-        pessoas = {}
-        meta = None
-        fim = 0
-
-        with open(arquivo, encoding="utf-8") as f:
-            for linha in f:
-                if not linha.startswith(PREFIXO):
-                    continue
-                r = json.loads(linha[len(PREFIXO):])
-                if r["tipo"] == "META":
-                    assert meta is None
-                    meta = r
-                elif r["tipo"] == "PESSOA":
-                    cid = r["id"]
-                    assert cid not in pessoas
-                    assert set(r["pecas"]) == set(PECAS)
-                    pessoas[cid] = {}
-                    for p, d in r["pecas"].items():
-                        pessoas[cid][p] = d["campos"]
-                elif r["tipo"] == "FIM":
-                    fim += 1
-
-        assert fim == 1 and meta is not None
-        assert meta["pessoas"] == len(pessoas)
-        assert meta["campos"] == sum(
-            len(campos)
-            for pecas in pessoas.values()
-            for campos in pecas.values()
-        )
-        assert meta["rollback_ok"] and meta["morde"]
-        return meta, pessoas
-
-    ma, a = carregar(arq_a)
-    mb, b = carregar(arq_b)
-
-    for campo in (
-        "empresa", "competencia", "hora", "banco_entrada",
-        "universo", "chave_verificacao"
-    ):
-        if ma[campo] != mb[campo]:
-            print("VERMELHO BASE_DIFERENTE", campo)
-            return 1
-
-    diffs = diferencas(a, b)
-    for d in diffs:
-        print(*d)
-
-    iguais = (
-        not diffs
-        and ma["txt_global"] == mb["txt_global"]
-        and ma["erros"] == mb["erros"]
-        and not ma["erros"]
-    )
-
-    print("PESSOAS", len(a), len(b))
-    print("DIFERENCAS", len(diffs))
-    print("TXT_GLOBAL_IGUAL", ma["txt_global"] == mb["txt_global"])
-    print("ERROS_ANTES", ma["erros"])
-    print("ERROS_DEPOIS", mb["erros"])
-    print("VERDE" if iguais else "VERMELHO") [nao verificado]
-    return 0 if iguais else 1
-
-
-def fotografia_banco(connection):
-    """
-    Contagem e impressão do conteúdo das tabelas.
-    Somente hashes e contagens saem da consulta.
-
-    A impressão de entrada normaliza exclusivamente o carimbo
-    calculado_em dos dois snapshots que sombra.sh repõe.
-    bin/sombra.sh:151-164
-    app/inteligencia/models.py:81-103
-    """
-    exata = {}
-    entrada = {}
-
-    with connection.cursor() as c:
-        c.execute("""
-            SELECT schemaname, tablename
-            FROM pg_tables
-            WHERE schemaname IN ('juliani', 'public')
-            ORDER BY 1, 2
-        """)
-        tabelas = c.fetchall()
-
-        for schema, tabela in tabelas:
-            q = ".".join(
-                connection.ops.quote_name(n) for n in (schema, tabela)
-            )
-
-            expr = "to_jsonb(t)"
-            if schema == "juliani" and tabela == "inteligencia_metricasnapshot":
-                expr = """
-                    CASE WHEN t.chave IN
-                        ('esmeril_espelho', 'esmeril_lavra_de_prod')
-                    THEN to_jsonb(t) - 'calculado_em'
-                    ELSE to_jsonb(t) END
-                """
-
-            c.execute(f"""
-                SELECT count(*),
-                       md5(coalesce(string_agg(a, '' ORDER BY a), '')),
-                       md5(coalesce(string_agg(b, '' ORDER BY b), ''))
-                FROM (
-                    SELECT md5(to_jsonb(t)::text) a,
-                           md5(({expr})::text) b
-                    FROM {q} t
-                ) s
-            """)
-            n, exato, normalizado = c.fetchone()
-            nome = schema + "." + tabela
-            exata[nome] = [n, exato]
-            entrada[nome] = [n, normalizado]
-
-    return exata, entrada
-
-
-def medir_tempo(empresa, mes, ano, agora):
-    from colaboradores.models import Colaborador
-    from django.db import transaction
-    from folha.export import competencia_fechada_para_celula
-    from ponto.janelas import janela_atual, janela_fechamento
-    from ponto.models import Batida
-    from ponto.registro_batida import registrar_batida, canal_da_batida
-    from ponto.services.fechamento import (
-        competencia_trancada, recalcular_fechamento_mes
-    )
-    from django.utils import timezone
-
-    cid = int(os.environ["O280_PESSOA_TEMPO"])
-    colab = Colaborador.objects.get(pk=cid, empresa=empresa)
-
-    dia = timezone.localdate(agora)
-    assert janela_atual(dia, empresa) == janela_fechamento(
-        mes, ano, empresa
-    )
-    assert not competencia_fechada_para_celula(
-        empresa.pk, mes, ano, cid
-    )
-    assert not competencia_trancada(empresa.pk, mes, ano)
-
-    ini, fim = janela_fechamento(mes, ano, empresa)
-    assert ini + dt.timedelta(days=3) <= dia
-    assert dia <= fim - dt.timedelta(days=3)
-    assert not Batida.objects.filter(
-        colaborador_id=cid,
-        timestamp__gte=agora - dt.timedelta(minutes=6)
-    ).exists()
-
-    def batida():
-        registro, conflito = registrar_batida(
-            Colaborador.objects.get(pk=cid),
-            agora, "E", "app", canal=canal_da_batida(None)
-        )
-        assert registro is not None and not conflito
-        assert registro.criada_neste_toque
-
-    def recalculo():
-        n = recalcular_fechamento_mes(
-            mes, ano, empresa_id=empresa.pk,
-            colaborador_ids=[cid], propagar_falha=True,
-            agora=agora
-        )
-        assert n == 1
-
-    tempos = defaultdict(list)
-    funcoes = {"batida": batida, "recalculo": recalculo}
-
-    for repeticao in range(12):
-        ordem = (
-            ("batida", "recalculo") if repeticao % 2 == 0
-            else ("recalculo", "batida")
-        )
-        for nome in ordem:
-            with transaction.atomic():
-                inicio = time.clock_gettime(time.CLOCK_MONOTONIC)
-                funcoes[nome]()
-                duracao = time.clock_gettime(time.CLOCK_MONOTONIC) - inicio
-                assert duracao > 0
-                transaction.set_rollback(True)
-            if repeticao >= 2:
-                tempos[nome].append(duracao * 1000)
-
-    for nome, valores in tempos.items():
-        emitir("TEMPO", porta=nome, id=cid, ms=valores,
-               mediana=statistics.median(valores),
-               p95=sorted(valores)[math.ceil(.95 * len(valores)) - 1])
-
-
-def rodar():
-    ler_env()
-
-    import logging
-    from django.apps import apps
-    from django.conf import settings
-    from django.db import connection, transaction
-    from django.db.models import QuerySet
-    from freezegun import freeze_time
-    from colaboradores.models import Colaborador, Empresa
-    from folha.export import (
-        classificar_export, competencia_entregue,
-        conteudo_do_txt, ler_fechamentos_export,
-        montar_linhas_export, partes_da_linha, validar_layout_dominio
-    )
-    from ponto.models import DiaPago, FechamentoMensal
-    from ponto.services.fechamento import (
-        GUARDA_COMPETENCIA, recalcular_fechamento_mes,
-        universo_da_competencia
-    )
-    from relatorios.pdf_espelho import _coletar_dados_espelho_mes
-
-    assert settings.SETTINGS_MODULE == "config.settings.sombra"
-    assert connection.schema_name == "juliani"
-
-    with connection.cursor() as c:
-        c.execute("SELECT current_database()")
-        assert c.fetchone()[0] == "sombra"
-
-    ano, mes = map(int, os.environ["O280_COMP"].split("-"))
-    eid = int(os.environ["O280_EMPRESA"])
-    hora = os.environ["O280_HORA"]
-    assert (ano, mes) in (
-        (2026, 10), (2026, 11), (2026, 12), (2027, 1)
-    )
-    assert os.environ["O280_CHAVE"]
-
-    erros = Counter()
-    permitidos = {
-        "mensal", "motor", "oraculo", "universo", "furos",
-        "gravado", "resumo", "dias", "tipo_escala", "escala",
-        "anomalias_mes", "entradas_turno_aberto", "carimbo_convencao",
-        "veredito", "linhas", "partes", "linha", "entra",
-        "status", "motivo", "detalhe", "travas_aprovacao",
-        "reg", "rubrica", "valor", "competencia", "decimal", "float",
-        "data", "batidas", "turnos", "rubricas", "pago_h",
-        "minutos_realizados", "he_fora_da_janela",
-        "precedencia", "orfa", "razao_orfa", "procedencia"
-    }
-    for modelo in apps.get_models():
-        permitidos.update(f.attname for f in modelo._meta.concrete_fields)
-
-    # Registra erros por tipo, sem publicar conteúdo das mensagens.
-    class ContadorLog(logging.Handler):
-        def emit(self, record):
-            if record.levelno >= logging.ERROR:
-                if record.exc_info:
-                    tipo = record.exc_info[0].__name__
-                elif isinstance(record.msg, str) and record.msg.startswith(
-                    "dia_pago oraculo:"
-                ):
-                    tipo = "lavra_oraculo"
-                elif isinstance(record.msg, str) and record.msg.startswith(
-                    "dia_pago:"
-                ):
-                    tipo = "lavra_motor"
-                else:
-                    tipo = "erro_registrado"
-                erros[tipo] += 1
-
-    raiz = logging.getLogger()
-    raiz.handlers[:] = [ContadorLog()]
-    for logger in logging.Logger.manager.loggerDict.values():
-        if isinstance(logger, logging.Logger):
-            logger.handlers[:] = []
-            logger.propagate = True
-
-    with freeze_time(hora):
-        from django.utils import timezone
-        agora = timezone.now()
-        empresa = Empresa.objects.get(pk=eid)
-        antes, entrada = fotografia_banco(connection)
-
-        if os.environ.get("O280_MODO") == "tempo":
-            medir_tempo(empresa, mes, ano, agora)
-            depois, _ = fotografia_banco(connection)
-            assert antes == depois
-            emitir("FIM")
-            return
-
-        pessoas = {}
-        lavras = defaultdict(lambda: defaultdict(list))
-        furos = {}
-        mordeu = False
-
-        with transaction.atomic():
-            with connection.cursor() as c:
-                c.execute(
-                    "SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY"
-                )
-
-            entregue = competencia_entregue(eid, mes, ano)
-            universo = set(universo_da_competencia(
-                mes, ano, eid
-            ).values_list("pk", flat=True))
-
-            gravados = {
-                f.colaborador_id: campos_modelo(f)
-                for f in ler_fechamentos_export(empresa, mes, ano)
-            }
-
-            # Porta efetivamente usada pelo TXT.
-            lidos = recalcular_fechamento_mes(
-                mes, ano, empresa_id=eid,
-                somente_leitura=True, retornar_objeto=True,
-                coletar_furos=furos, agora=agora,
-                propagar_falha=True
-            )
-
-            # A guarda desta cópia só enumera 09/2026.
-            # app/ponto/services/fechamento.py:39-40
-            assert (mes, ano) not in GUARDA_COMPETENCIA
-
-            # Captura SOMENTE a última fronteira de escrita do DiaPago.
-            # app/ponto/services/dia_pago.py:381-383
-            def capturar_delete(qs):
-                if qs.model is not DiaPago:
-                    raise RuntimeError("delete_inesperado")
-                return 0, {}
-
-            def capturar_insert(qs, objetos, *args, **kwargs):
-                if qs.model is not DiaPago:
-                    raise RuntimeError("insert_inesperado")
-                objetos = list(objetos)
-                for obj in objetos:
-                    assert obj.colaborador_id in universo
-                    assert (obj.mes, obj.ano) == (mes, ano)
-                    assert obj.versao in ("motor", "oraculo")
-
-                    dados = campos_modelo(obj)
-                    dados["lavrado_em"] = agora
-                    gaveta = lavras[obj.colaborador_id][obj.versao]
-                    gaveta.append(dados)
-                return objetos
-
-            with patch.object(QuerySet, "delete", capturar_delete):
-                with patch.object(QuerySet, "bulk_create", capturar_insert):
-                    apurados = recalcular_fechamento_mes(
-                        mes, ano, empresa_id=eid,
-                        somente_leitura=True, retornar_objeto=True,
-                        lavrar_dias_pagos=True, agora=agora,
-                        propagar_falha=False
-                    )
-
-            if set(lidos) != universo:
-                erros["universo_leitura"] += len(set(lidos) ^ universo)
-
-            if set(apurados) != universo:
-                erros["universo_lavra"] += len(set(apurados) ^ universo)
-
-            # TXT: reproduz as entradas da porta de emissão.
-            # app/folha/views.py:262-314
-            abertos = {
-                cid: f["turnos_abertos"] for cid, f in gravados.items()
-            }
-            objetos = list(lidos.values())
-            itens = classificar_export(
-                empresa, mes, ano, fechamentos=objetos,
-                abertos_gravados=abertos
-            )
-            vereditos = {item["colaborador_id"]: item for item in itens}
-            diag
-
-[truncado em 20000 de 32646 caracteres]
-
-_8629 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8632 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
