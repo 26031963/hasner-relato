@@ -1,7 +1,78 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 07:18** · publicado em **30/12/2026 07:20** (UTC-3)
+> Ultima resposta processada: **30/12/2026 07:26** · publicado em **30/12/2026 07:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 07:26 · sessao f8504adfe4ae · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: achado | divergencias 1 | observacoes 4 | proximo: conferir a retomada de regularizacoes antes do apply | onde: app/chamados/signals.py:158
+
+**1. Divergência**
+- O fechamento da disputa pode disparar regularizações confirmadas, criando, corrigindo ou apagando batidas e acionando o recálculo mensal. Isso impede garantir antecipadamente que o gravado ficará intacto. `app/chamados/signals.py:158`, `app/chamados/services/regularizacao_ext.py:67`, `:139`, `:157`, `app/ponto/registro_batida.py:283`.
+- A existência dessas regularizações na disputa indicada pelo dado está [nao verificado]. Conferir antes do apply, conforme `CLAUDE.md:193`.
+
+**2. Comando dos 166**
+- Sem `--apply`, somente mede. Exige tranca vigente. `app/chamados/services/competencia_trancada.py:95`, `:192`.
+- O fechamento direto do chamado roda com o cartório calado. `app/chamados/services/competencia_trancada.py:202`.
+- Fecha também disputa quando o juiz permite. `app/chamados/services/competencia_trancada.py:232`.
+- A retirada da aprovação mensal pertence à reabertura financeira, que o comando não chama. `app/ponto/services/fechamento.py:1837`.
+
+**3. Reversão**
+- A lista proposta é insuficiente para reversão integral. Faltam `via_encerramento`, `resolvido_em`, urgência anterior e identificação da disputa atingida. `app/chamados/models.py:262`, `:524`, `:2401`.
+- Reabrir devolve para `em_analise`, independentemente da situação original. `app/chamados/catalogo/motor.py:113`.
+
+**4. Observações**
+- O dado fornecido prevê 166 chamados, uma disputa e quatro respostas destinadas ao DP. Medida atual [nao verificado].
+- Arquivo mensal: contrato reduzido e rito compatíveis. Preservar o horizonte de emissão existente. `app/chamados/reconciliador.py:1056`, `.claude/skills/raias-e-pouso/SKILL.md:45`.
+- Limpeza: manter também as condições individuais de retirada e a dependência do Chegou e Viu. `app/docs/CORTES.md:2114`.
+- Haiku: comparação em cópia autorizada pelo aval fornecido. A proibição anterior de trocar o modelo em produção permanece respeitada. `app/docs/CORTES.md:2953`. Papel atualizado dos dias 29 e 30 [nao verificado].
+
+## 30/12 07:25 · sessao 087e0f936d2f · UNIFORMES · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: abrir a ultima volta do construtor | onde: CLAUDE.md:162 [nao verificado]
+
+**1. Aval e rito**
+
+- O ponto 1, o novo teto e os dois pousos estão expressamente autorizados. `x_1_aval.txt:1`
+- O rito proposto respeita a mão única, a certificação e a publicação. `CLAUDE.md:163-178`, `.claude/skills/raias-e-pouso/SKILL.md:20-21`
+
+**2. Tela sem menu**
+
+- Há precedentes expressos para publicar telas fora do menu antes da validação. `app/docs/CORTES.md:2031-2035,3360-3365`
+- Uma rota acessível tem chamador de produção. A L-111 trata de funções sem chamador. `app/docs/LEIS.md:139`
+- A autorização é conferida pelo servidor, independentemente do menu. `app/colaboradores/mixins.py:348-388`
+
+**Observações**
+
+1. O recorte deve abranger também a supervisão por empresa. `recortado_por_posto` sozinho cobre apenas `supervisor_posto`. `app/colaboradores/mixins.py:197-199,218-233`
+2. O MAPA.md deve ser regenerado quando entram novas portas de escrita. Seu selo independe do menu. `app/core/management/commands/gerar_diagrama.py:861-865`
+3. O clique antes do segundo pouso deve contemplar as duas cascas, pela L-072. `app/docs/LEIS.md:101`
+4. Permanecem obrigatórios o censo da mão única e os bloqueios por regressão, entrega obrigatória e dúvida. A lista recebe o saldo fora do marco. `CLAUDE.md:166-178`
+5. Aval de origem, código de Uniformes, permissões efetivas e selos da árvore candidata [nao verificado].
+
+Nenhuma pergunta de lei nova identificada. `CLAUDE.md:197-207`
+
+## 30/12 07:25 · sessao a623a4016a3c · O280 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 3 | proximo: sonda de separacao antes de construir | onde: app/docs/LEIS.md:122
+
+**1. Conferência do aval**
+
+- Ronald autorizou expressamente mais uma volta, com teto de 60 linhas de produto e 40 de teste. A emenda resolve o limite anterior. `x_1_aval.txt:1` [nao verificado]
+- A condição de sobra zero é expressa no aval. A certificação pela bateria e pelas propriedades fixas continua obrigatória. `app/docs/LEIS.md:138,159`
+- O rito proposto respeita a mão única, a volta intermediária, a verificação independente e o pouso da árvore certificada. `CLAUDE.md:150-177` [nao verificado]
+
+**2. Convivência com a L-088**
+
+- Sim. A L-088 protege o furo verdadeiro. A L-133 confirma que uma entrada pode permanecer aberta enquanto outro par comprovado fecha normalmente. `app/docs/LEIS.md:122,156`
+- Saída realmente ausente, papel disputado ou ata efetivamente recusada com dúvida ainda sem solução ficam em aberto. `app/docs/LEIS.md:121-122`
+- No exemplo de 04/12, a entrada das 19:01 sem saída demonstrada deve permanecer pendente. O dia 07/12 merece julgamento próprio. `x_4_medida.txt:61` e `app/docs/LEIS.md:119-122`
+
+**3. Observações**
+
+1. A medida soma 1.852 blocos em dúvida, sendo 679 B4, 1.068 sem ida próxima e 105 com ata recusada. A separação definitiva entre sobra e dúvida legítima está [nao verificado]. `x_4_medida.txt:6,18,31,74`
+2. A recontagem deve respeitar a autoridade da ata, os cortes de vínculo e as propriedades fixas. Uma saída posterior, sozinha, é insuficiente. `app/docs/LEIS.md:121,138,155`
+3. O registro posterior do nascimento do juiz e o código efetivo da fatia 2 estão [nao verificado]. A obrigação de registro permanece. `.claude/skills/paradas-e-avais/SKILL.md:63-65`
 
 ## 30/12 07:18 · sessao 263543171c2c · CENTRAL-DE-ACAO-LISTA-F5 · sonda · origem=Code
 
@@ -2135,495 +2206,4 @@ RESUMO: verde | proximo: comparar os dois gabaritos | onde: x_1_elenco.json:1 [n
 {"n":50,"frase":"ja adianta a mudança de turno do inacio pro dia 12, o horario novo a direção vai me mandar","acao":"trocar_escala","pessoa":"P08","campos":{"data_inicio":"2027-01-12"},"falta":["escala"],"nota":"Vigência informada, novo horário pendente. x_1_elenco.json:22"}
 ```
 
-## 30/12 06:33 · sessao 7eb5bb8b9735 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 2 | lista 3 | proximo: corrigir alcance da leitura do dia e completar o Pronto | onde: app/chamados/views_resolver.py:536
-
-## Bloqueios
-
-**B1 — A abertura da gaveta permite consultar batidas de um dia sem caso, sem `ver_cadastro`.**
-
-A conta que acaba de ganhar acesso à Resolver pode ler o previsto, as batidas e os horários de um dia que não pertence a nenhum atendimento. A view aceita um dia indicado no endereço, chama `dia_da_pessoa` mesmo sem caso e entrega o resultado ao template. O calendário da Central exige `ver_cadastro`. Discordância com a equivalência de leitura da linha 4 de x_2. `app/chamados/views_resolver.py:535-539`, `app/chamados/services/resolver.py:369`, `app/templates/chamados/partials/_resolver_pessoa.html:139-150`, `app/colaboradores/views.py:2263`.
-
-**Conserto:** restringir a leitura sem `ver_cadastro` aos dias pertencentes ao caso selecionado. A consulta fora desse conjunto deve obedecer à porta do calendário. `app/chamados/views_resolver.py:535-539`.
-
-**B2 — O Pronto ainda carece de comprovação obrigatória.**
-
-O código contém testes das quatro contas, das recusas e do caso de origem. O navegador real com as quatro contas e a certificação integral do hash final estão [nao verificado]. `app/chamados/tests/test_resolver.py:157`, `app/chamados/tests/test_resolver_decide.py:1067`, `CLAUDE.md:166-175`.
-
-## 1. Quem entra
-
-Para a tabela:
-
-- **G** = staff ou membro de `dp_rh`, `gestor` ou `admin_ti`. `app/chamados/views.py:40-54`.
-- **H** = `ver_saude_sistema`. `app/colaboradores/mixins.py:374-375`.
-- **A** = autorização da área do chamado. `app/chamados/utils.py:55-76`.
-- **C** = `gerir_chamados`.
-- **S** = autorização contextual da Supervisão. `app/chamados/views_cobrar.py:446-451`.
-
-| Rota | Antes, pelo diff fornecido | Com a peça | Guarda adicional e alcance |
-|---|---|---|---|
-| `resolver` | G+H | G | Lista geral sem recorte por pessoa. `app/chamados/views_resolver.py:410-424` |
-| `resolver_escala_admin` | G+H | G+H | Pessoa visível e empresa visível. `app/chamados/views_resolver.py:53-63,77-80` |
-| `resolver_pessoa` | G+H | G | Consulta geral por pessoa. G+H e recorte quando ADMIN. `app/chamados/views_resolver.py:513-522` |
-| `resolver_conversa` | G+H | G | Assinatura da conta, cliente, pessoa e chamado. `app/chamados/views_resolver.py:595-610` |
-| `resolver_decidir` | G+H | G | Autoridade conferida pelo serviço do ato. `app/chamados/views_resolver.py:640-666` |
-| `resolver_he` | G+H | G | `autorizar_he` no serviço e na porta. `app/chamados/views_resolver.py:679-695`, `app/ponto/portas/he.py:206` |
-| `resolver_validar` | G+H | G | C+S no lote ou C+A no chamado, com confirmação assinada. `app/chamados/views_resolver.py:361-385` |
-| `resolver_cobrar_massa` | G+H | G | C e A por chamado, na porta compartilhada. `app/chamados/views_resolver.py:393-407`, `app/chamados/views_cobrar.py:155,189` |
-
-São oito rotas registradas. `app/chamados/urls.py:31-38`.
-
-O recorte de `get_colaboradores_visiveis` **não vale em todas**. A Central também permite a consulta geral por pessoa, conforme autorizado pelo item (1). As exceções relevantes são ADMIN e troca de plantão, que conservam seus recortes próprios. `app/chamados/views.py:792-796,1013-1017`, `app/chamados/views_resolver.py:62,515-516`, `app/ponto/views_troca_de_plantao.py:48-49`.
-
-As rotas de escrita conservam guardas dos atos. O problema encontrado na porta geral é de leitura, descrito em B1. `app/chamados/views_resolver.py:361-385,393-407,640-695`.
-
-## 2. Ato por ato
-
-Considerei as duas contas definidas pelo teste da peça, DP com `ver_ausencias` e `editar_ausencias`, e Supervisão com `gerir_chamados`. Ambas sem staff. Direitos adicionais de contas reais estão [nao verificado]. `app/chamados/tests/test_resolver_decide.py:1067`.
-
-Os números correspondem às linhas de atos de x_2.
-
-| Atos | DP restrito | Supervisão restrita | Conferência do servidor |
-|---|---|---|---|
-| 1–3, abrir, ligar e conversar | Sim | Sim | G e identidade da conversa. `app/chamados/views_resolver.py:49,578,595-610` |
-| 4–5, dia e GPS | Sim | Sim | Leitura geral. Ressalva B1. `app/chamados/views_resolver.py:539`, `app/templates/chamados/partials/_resolver_pessoa.html:82-150` |
-| 6–7, espelho e HE | Não | Não | Cadastro e direitos de HE específicos. `app/chamados/views_resolver.py:520,556`, `app/chamados/views.py:895-897` |
-| 8–10, documento, aprovar e rejeitar ausência | Sim | Não | Leitura e edição na oferta, edição nas duas decisões. `app/chamados/services/resolver_caso.py:218-262`, `app/ponto/views.py:2153,2806,2911` |
-| 11–16, validar, recusar, corrigir e decidir GPS | Se A | Se A | Mesma autorização contextual do fio. `app/chamados/services/fio.py:1042,1108` |
-| 17, exceção de batida | Não | Se A | Exige também `_pode_aprovar`. `app/chamados/views_resolver.py:625-630`, `app/chamados/views.py:70-74` |
-| 18–19, responder e encerrar | Se A | Se A | Autorização contextual conferida novamente na escrita. `app/chamados/services/fio.py:1328-1351` |
-| 20–23, cobranças e validações coletivas | Não | Sim, conforme área | C, A ou S conforme a modalidade. `app/chamados/views_cobrar.py:80,139,155,253,448`, `app/chamados/views_resolver.py:374-385` |
-| 24, reenviar questionário | Se A | Sim | C ou A, com conferência do estado. `app/chamados/views.py:65-68,1575,1606` |
-| 25, conferir data | Não | Sim | C. `app/chamados/views.py:1463` |
-| 26–27, encerrar perguntas e reabrir pela TI | Não | Não | Staff ou `admin_ti`, com A na reabertura pelo fio. `app/chamados/views_disputa_admin.py:36-38`, `app/chamados/services/acoes_disputa.py:272,325` |
-| 28, perguntar aos órfãos | Sim | Sim | Serviço compartilhado, condicionado aos órfãos existentes. `app/chamados/services/acoes_disputa.py:248-268` |
-| 29–30, regularizar disputa e aplicar hora da conversa | Se A | Se A | Serviço compartilhado do fio. `app/chamados/services/fio.py:1108-1117,1213` |
-| 31, regularizar batidas | Não | Sim | G+S. `app/chamados/views_regularizacao.py:19-28` |
-| 32–34, folga, cadastro errado e realocação | Se A | Se A | Porta de detalhe com autorização contextual. `app/chamados/views.py:474-519` |
-| 35–36, aplicar e recusar proposta | Não | Não | Gate de escala, assinatura e recálculo da proposta. `app/chamados/services/proposta_no_fio.py:136-172` |
-| 37–38, trocar e desfazer plantão | Não | Não | Edição de escalas e ausências, além do alcance das pessoas. `app/ponto/services/troca_de_plantao.py:23-35`, `app/ponto/views_troca_de_plantao.py:38-49,92-118` |
-| 39–41, autorização e ciência HE | Não | Não | `autorizar_he`. `app/chamados/services/resolver_he.py:76-87,147`, `app/ponto/portas/he.py:206` |
-| 42–54, decisões do calendário | Não | Não nessas contas | Dependem de cadastro, regularização ou edição de escala conforme o ato. `app/colaboradores/views.py:2263-2307`, `app/ponto/views.py:3516,3533,3545,3604,3737` |
-| 55, abrir ausência ou desfazer abono | Não pelo calendário | Não nessas contas | Ressalva L2 abaixo para contas com regularização sem leitura de ausências. `app/ponto/views.py:2217` |
-| 56–59, ADMIN e seus três destinos | Não | Não | Porta própria do ADMIN. `app/chamados/views_resolver.py:53-63,103-109` |
-
-Não encontrei decisão concedida ao DP ou à Supervisão pela Resolver que a porta correspondente da Central negue, nas autoridades examinadas acima. A diferença de leitura da linha 4 permanece em B1.
-
-## 3. O que a tela mostra
-
-O **telefone** está correto. O fio e o modal da Central incluem a ficha com contato habilitado, e seu cabeçalho oferece o telefone sem exigir `ver_cadastro`. `app/chamados/views.py:818,1074`, `app/colaboradores/services/ficha.py:215-238,267-271`, `app/templates/colaboradores/partials/_cabecalho_ficha.html:9`.
-
-| Dado | Resultado |
-|---|---|
-| CPF e valores monetários | Não identifiquei campos próprios desses dados na apresentação examinada. Conteúdo livre de conversas reais [nao verificado]. `app/templates/chamados/partials/_resolver_pessoa.html:18-150` |
-| Documento de atestado | Protegido na oferta e no servidor por `ver_ausencias`. `app/chamados/services/resolver_caso.py:229-232`, `app/ponto/views.py:2153` |
-| Tipo e motivo de ausência | A Central já exibe título e descrição do chamado, produzidos a partir do tipo e da descrição da ausência. `app/ponto/services/ausencia.py:981-1008`, `app/templates/chamados/detalhe_local.html:38,75-78` |
-| HE | Leitura exige `ver_folha` ou `autorizar_he`, pela mesma fonte da Central. `app/chamados/views.py:895-904`, `app/chamados/services/resolver_he.py:22-37` |
-| Batidas e previsto de dia alheio ao caso | Bloqueio B1. `app/chamados/views_resolver.py:536-539` |
-
-## 4. Fora da área
-
-| Situação | Resultado |
-|---|---|
-| Ausência aberta, com ver e editar | Conserva aprovação, rejeição e aviso próprio da ausência. `app/chamados/services/resolver_caso.py:218-262,428,470` |
-| Ausência aberta, sem os dois direitos | Oculta decisões. Mantém a leitura permitida e o aviso contextual. `app/chamados/services/resolver_caso.py:218,229,470` |
-| Proposta aberta, com edição de escala | Conserva Aplicar e Recusar. Grade por dia oferece somente Recusar. `app/chamados/services/resolver_caso.py:297-302,455-456` |
-| Proposta aberta, sem edição de escala | Oculta as duas decisões. `app/chamados/services/resolver_caso.py:297,469-471` |
-| Troca fora da área | Conserva a oferta quando satisfeitos os direitos e o alcance próprio da troca. `app/chamados/services/resolver_caso.py:303-304,469-471` |
-| Encerrado, dentro ou fora da área | Limpa atos principais, troca, resolver dia e espera de resposta. `app/chamados/services/resolver_caso.py:472-473` |
-
-A troca de `elif` por `if` está correta. O filtro de encerrados alcança também o caso fora da área. As ações de **Mais** continuam sujeitas às suas condições próprias. `app/chamados/services/resolver_caso.py:316-397,469-474`.
-
-A fila viva exclui encerrados. Uma mudança concorrente entre a seleção de IDs e a leitura dos chamados pode alcançar a guarda final. Ocorrências reais [nao verificado]. `app/chamados/services/painel.py:156`, `app/chamados/services/resolver.py:42-69`.
-
-Há uma ressalva de aviso, registrada em L1.
-
-## 5. ADMIN
-
-| Lugar | Conta G sem H | TI com G+H |
-|---|---|---|
-| Botão no calendário | Ausente | Oferecido nas condições anteriores. `app/colaboradores/views.py:2298-2300` |
-| Rota do fragmento | 404 antes de descrever escala | Consulta autorizada. `app/chamados/views_resolver.py:53-63,77-80` |
-| Pessoa no endereço da lista | 404 antes de montar a lista | Abre a pessoa especial. `app/chamados/views_resolver.py:411-414,496-497` |
-| `escala_admin` na gaveta | 404 antes de `_quadro_escala` | Quadro autorizado conforme alcance. `app/chamados/views_resolver.py:513-518` |
-
-O calendário comum continua lendo a escala normal antes de decidir se oferece o botão. A leitura específica do ADMIN vem depois da sua própria autorização. `app/colaboradores/views.py:2270-2298`, `app/chamados/views_resolver.py:53-80`.
-
-Os quatro lugares conservam a autoridade anterior. O teste confere inclusive que `_descricao_escala` não foi chamada na recusa. `app/chamados/tests/test_escala_botao_admin.py:58-67`.
-
-**ADMIN aprovado na leitura estática.**
-
-## 6. HE e competência entregue
-
-**HE:** a autorização individual confere `autorizar_he`, estado e minutos vistos. Ciência em lote chama a mesma porta dia a dia. A porta repete o direito antes de gravar `DecisaoHE` e chamar a relavra. `app/chamados/services/resolver_he.py:100-166`, `app/ponto/portas/he.py:206-260,293-295`.
-
-**Competência entregue:** há três comportamentos distintos.
-
-- A lista e a gaveta retiram os chamados classificados como folha paga ou entregue. `app/chamados/services/resolver.py:192-195,316-320`, `app/folha/services/competencia_paga.py:30-64`.
-- A validação pelo fio chega ao veto de competência entregue antes da materialização. `app/chamados/services/validacao.py:217-232,820-822`.
-- O calendário conserva a autorização já existente para ato humano individual, sujeita à tranca, holerite publicado e guarda da competência. `app/ponto/services/veredito_celula.py:280-300,342-350`, `app/ponto/services/fechamento.py:2044-2093`.
-
-A decisão de HE pode relavrar competência exportada conforme a regra existente da Gestão de HE. O serviço de HE da Resolver usa essa mesma porta. `app/ponto/portas/he.py:247-261`.
-
-Não identifiquei decisão automática ao abrir a tela. Os formulários de decisão seguem pelo evento de submissão, e a carga automática do espelho é leitura. `app/templates/chamados/partials/_js_resolver.html:786-817`, `app/templates/chamados/partials/_resolver_pessoa.html:231-235`.
-
-## 7. Avisos de x_3
-
-As duas classes existem no código compartilhado pela Central:
-
-- **Encerrar e reabrir disputa:** staff ou `admin_ti`, incluindo a autorização contextual na reabertura pelo fio. Quantidade de contas fora da TI em produção [nao verificado]. `app/chamados/views_disputa_admin.py:36-38`, `app/chamados/services/acoes_disputa.py:272,325`, `app/chamados/services/fio.py:1108`.
-- **Validar hora:** o fio cobra autorização da área. O calendário cobra `regularizar_batida`. A diferença já está nas duas portas compartilhadas. `app/chamados/services/fio.py:1108`, `app/ponto/views.py:3604`, `app/ponto/services/veredito_celula.py:342`.
-
-Correspondência exata com a versão atualmente no ar [nao verificado].
-
-## 8. L-111 e teto
-
-Nenhuma função ficou órfã pela substituição da porta. `pode_abrir_resolver` continua chamada pela Central, pela Resolver e pela nova pergunta do ADMIN. `app/chamados/views.py:60,874`, `app/chamados/views_resolver.py:49`, `app/colaboradores/mixins.py:375`.
-
-Recontagem das linhas acrescentadas no diff fornecido:
-
-| Arquivo | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| `resolver_caso.py` | 15 | |
-| `views_resolver.py` | 5 | |
-| `mixins.py` | 6 | |
-| `colaboradores/views.py` | 2 | |
-| `test_escala_botao_admin.py` | | 9 |
-| `test_resolver.py` | | 35 |
-| `test_resolver_conversa.py` | | 3 |
-| `test_resolver_decide.py` | | 100 |
-| `test_resolver_mais_portas.py` | | 1 |
-| `test_resolver_validacao_lote.py` | | 2 |
-| **Total** | **28/40** | **150/150** |
-
-Fonte da contagem: x_5 fornecido. Comparação independente com Git [nao verificado].
-
-**Sobram 12 linhas de produto e nenhuma de teste.** [nao verificado]
-
-## LISTA — três achados sem bloqueio próprio
-
-- **L1 — Aviso da área na troca.** Fora da área, havendo apenas a troca autorizada, o aviso continua dizendo que somente a área dona pode agir. A troca permanece corretamente disponível. Ajuste de aviso em `app/chamados/services/resolver_caso.py:469-473`.
-- **L2 — Linha 55 de x_2.** O calendário pode oferecer o link da ausência a quem possui `regularizar_batida` sem `ver_ausencias`. O destino recusa. É uma inconsistência de oferta já existente no calendário compartilhado. `app/templates/colaboradores/partials/_calendario_grade.html:155-156`, `app/ponto/views.py:2217`.
-- **L3 — Linhas 37–38 de x_2.** A troca na gaveta principal confere o alcance da pessoa. No calendário embutido, o botão consulta as permissões de edição e pode aparecer para pessoa fora do alcance. A porta recusa antes da troca. `app/templates/ponto/partials/_troca_de_plantao_botao.html:3`, `app/ponto/views_troca_de_plantao.py:48-49`, `app/chamados/services/resolver_caso.py:303-304`.
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 06:24 · sessao 5f07c4e87bf1 · PWA-FILA-OFFLINE-400 · verificador · origem=Code
-
-RESUMO: mesma classe sim | seguram 6 | entram 69 de produto e 46 de teste, cabem sim | proximo: reduzir a entrega e provar na última volta | onde: CLAUDE.md:167 [nao verificado]
-
-A conta é um orçamento para a entrega reduzida. O fechamento integral do contrato dentro desse saldo é [nao verificado].
-
-## 1. As duas leituras
-
-| Ponto | Mesma classe? | x_4 → x_3 | Veredito |
-|---|---|---|---|
-| B4 | Sim | «Autoria na casca neutra» → «a aba antiga ainda pode atribuir autoria indevida» | Segura |
-| B5 | Sim | «possibilidade de duplicação» → «deduplicação ainda permite fabricar batida» | Segura |
-| B6 | Sim | «Recarga destrutiva» → «pode deixar a guarda presa» | Segura |
-| B9 | Sim | «Janela de publicação incompatível» → «convivência entre API antiga e fila nova» | Segura |
-| B10 | Sim | «indicador errado» → «colaborador vinculado a usuário staff também perde» | Segura |
-| B11 | Sim | «Órfão introduzido pela obra» → «último leitor de produção saiu» | Lista, retirada obrigatória |
-| B12 | Sim, quanto à prova | «prova obrigatória incompleta» → «prova obrigatória integral permanece» | Segura o portão |
-| B13 | Não | «CUMPRE o teto agregado» → «89 linhas de teste para um teto de 88» | Lista | [nao verificado]
-
-Fonte das citações, anexos x_4 e x_3. B12 repete a insuficiência de prova, embora tenha curado o teste quebrado. São cinco bloqueios de produto e um de homologação. `CLAUDE.md:167-177`. [nao verificado]
-
-B7 e B8 estão curados na leitura do código. `app/static/pwa.js:139-143,405`, `app/templates/ponto/bater_ponto_v2.html:396-405`.
-
-## 2. Caminhos e menores consertos
-
-**B4 — Autoria. SEGURA.**
-
-- A abre a v2 → sai por outra aba → login limpa a identidade local → alguém toca na aba antiga → `ultima` é nula → fila conserva A → sessão posterior de A envia a batida. `app/static/pwa.js:93-129,193-203`.
-- A mistura de autoria antecede a peça. A atribuição residual pela aba antiga pertence à implementação nova. Anexos x_2 e x_7.
-- **1 linha entra**, em `app/static/pwa.js:123`:
-
-```javascript
-const identidadeDoToque = ultima === identidade ? identidade : null;
-```
-
-- Conferir também a autoria antes de aceitar a confirmação e apresentar a pergunta nas páginas de bater. `app/static/pwa.js:156-158,251-255`.
-
-**B5 — Repetição. SEGURA.**
-
-- Colaborador toca → servidor grava às 07:00 → resposta perdida → fila conserva outro instante, por exemplo 07:10 → reenvio fora da janela → pode nascer outra batida. `app/templates/ponto/bater_ponto_v2.html:375-405`, `app/api/hora_do_aparelho.py:141-153`, `app/api/views_core.py:539-546,668`.
-- A fragilidade temporal já existia. O reenvio automático do 500 da v2 foi acrescentado pela peça. Anexo x_7.
-- **1 linha deslocada**, como mitigação parcial, depois de responder à pergunta repetida. `app/templates/ponto/bater_ponto_v2.html:375-380`.
-
-```javascript
-var instante=Date.now();
-```
-
-O fechamento da classe exige a decisão da seção 3.
-
-**B6 — Toque preso. SEGURA.**
-
-- Colaborador toca → `_enviando=true` → GPS ou outra preparação rejeita a promessa → função termina → botão permanece desabilitado e recargas ficam impedidas. `app/templates/ponto/bater_ponto_v2.html:321-340,366-390`.
-- A exceção anterior ao POST já era possível. A peça acrescentou a guarda das recargas.
-- **5 linhas estruturais entram**, envolvendo a preparação e a conclusão, com remoção das liberações redundantes. Ver seção 5. `app/templates/ponto/bater_ponto_v2.html:374-409`.
-
-**B9 — Subida. SEGURA enquanto não houver ordem de publicação.**
-
-- Processo UI novo entrega a página → processo core anterior atende `/api/ponto/bater/` → ignora a identidade transmitida. `Caddyfile:8-10`, `bin/deploy.sh:302-305`, anexo x_7, lado menos da API.
-- A convivência de processos antecede a peça. A incompatibilidade de autoria é nova.
-- **0 linhas de produto.** Dois pousos ordenados, conforme seção 6.
-
-**B10 — Colaborador staff. SEGURA.**
-
-- Superusuário altera perfil do colaborador → conta ganha `is_staff` → colaborador abre a tela de bater → identidade omitida → fila deixa de sincronizar. `app/core/credenciais.py:212-229`, `app/ponto/views.py:263-273`, `app/core/context_processors.py:48,163-172`, `app/static/pwa.js:179`.
-- O atributo staff antecede a peça. A dependência da fila em relação a ele é nova.
-- **4 linhas entram**, conforme seção 7.
-
-**B11 — Órfão. LISTA de produto, retirada obrigatória nesta volta.**
-
-- Colaborador abre página → PWA mede gap → grava `ntp_calculado_em` → somente as sondas encontradas ainda leem esse estado. `app/static/pwa.js:99-109`, `app/core/tests/navegador_sem_rede.py:61`, `app/core/tests/test_batida_sem_rede.py:28`.
-- Órfão produzido pela obra. **0 linhas de produto entram**, sai a escrita abaixo. Duas linhas de teste são substituídas para observar `ntp_gap`. `CLAUDE.md:172`. [nao verificado]
-
-```javascript
-await salvarConfig('ntp_calculado_em', Date.now());
-```
-
-**B12 — Prova. SEGURA o portão.**
-
-- Caminho exclusivamente de teste. A dependência `aberta_do_container` está restaurada. `app/folha/tests/test_os6_botao_do_dia_c5.py:113`.
-- **0 linhas entram** para essa restauração. Suíte inteira no hash final, RED cronológico integral e iPhone físico permanecem [nao verificado]. O anexo x_8 registra verdes parciais. `CLAUDE.md:175-177`. [nao verificado]
-
-**B13 — Teto. LISTA.**
-
-- A diferença 89/88 foi apontada na leitura da volta. O teto agregado informado permanece 679/725. Correspondência independente com o diff da volta [nao verificado].
-- **0 linhas entram** para retirar o comentário dispensável em `app/core/tests/test_batida_sem_rede.py:32-33`. Vale o saldo agregado de 46 linhas informado no enunciado.
-
-## 3. B5 — A raiz e a coluna existente
-
-**Sim, a coluna já existe.** Chama-se `Batida.timestamp_dispositivo`. `ts_aparelho` é a variável que transporta seu valor. `app/ponto/models.py:80`, `app/api/views_core.py:517-519,680`.
-
-É possível transmitir uma marca estável separada da hora que vale, aproveitando essa coluna. Exemplo de interface:
-
-```javascript
-fd.set('marca_toque', new Date(instante).toISOString());
-form.append('marca_toque', b.timestamp_dispositivo);
-```
-
-São duas linhas, respectivamente em `app/templates/ponto/bater_ponto_v2.html:385-390` e `app/static/pwa.js:201-206`.
-
-O servidor pode ler a marca com `hora_lida()`, procurar igualdade de colaborador, canal PWA e `timestamp_dispositivo` antes da comparação temporal, e conservar o resultado em `ts_aparelho`. A hora efetiva continua pela regra existente. `app/api/hora_do_aparelho.py:98-153`, `app/api/views_core.py:517-546,668-682`.
-
-**Limites dessa solução:**
-
-- A gravação do campo já ocorre no mesmo `Batida.objects.create`. A consulta de igualdade ainda precisaria ser protegida contra concorrência. Existe uma trava de colaborador reutilizável que exige transação aberta. `app/ponto/registro_batida.py:231-242`, `app/colaboradores/services/colaborador.py:72-83`.
-- Quando a primeira resposta for `ja_registrada` ou `ignorada_intervalo`, pode inexistir uma linha com a nova marca. Igualdade exata, sozinha, deixa esse caso aberto. `app/api/views_core.py:541-546,683-697`.
-- A unicidade existente protege colaborador e hora efetiva. A marca do relógio também pode coincidir depois de um acerto manual ou entre aparelhos. `app/ponto/models.py:80,111`. Ocorrência real [nao verificado].
-- Android preservaria sua semântica se o tratamento fosse exclusivo dos pedidos PWA com a nova marca. Ambas as APIs precisam da mesma regra. `app/api/views.py:538-539,696`, `app/api/views_core.py:517-519,680`, `app/ponto/registro_batida.py:78-85`.
-
-**A saída menor é conservar a dúvida sem reenvio automático.** Reutilizar o desfecho persistido da fila, mostrar a hora e pedir conferência do espelho e do DP diante de resultado inconclusivo. Isso precisa valer também para a resposta perdida durante um envio da própria fila. `app/static/pwa.js:149-163,193-226,265-278`.
-
-Capturar o instante depois da pergunta reduz uma divergência. Relógio errado, resposta perdida e demora do servidor continuam possíveis. `app/templates/ponto/bater_ponto_v2.html:347-390`.
-
-## 4. B4 — Autoria
-
-A igualdade proposta fecha o erro de aceitar `ultima == null`. Na primeira abertura normal, a página grava sua identidade e espera essa operação ao guardar a batida. `app/static/pwa.js:93-97,116-123`.
-
-Se a configuração do banco falhar, a leitura resulta em `null`. Se o próprio banco da fila falhar, inexiste gravação local e a tela avisa o colaborador. `app/static/pwa.js:119-123`, `app/templates/ponto/bater_ponto_v2.html:409`.
-
-**Quem limpa no logout é o JS da página de login.** A porta do servidor encerra a sessão e redireciona. Um logout efetuado por `fetch`, sem carregar o documento, não executa essa limpeza. A operação também pode falhar no IndexedDB. `app/core/views.py:86-91`, `app/templates/login.html:8`, `app/static/pwa.js:93-97`.
-
-A regra da igualdade fecha a comparação local, mas a identidade física de quem toca continua incerta. A confirmação precisa conferir a sessão corrente. `/api/me/` já devolve o identificador do colaborador autenticado. `app/api/views_core.py:284-288,338-340`.
-
-A pergunta precisa chegar à própria tela de bater, inclusive porque colaboradores staff podem receber painel de gestão. Inserir os dois elementos existentes dentro da área visível, em ambas as telas de bater. **4 linhas entram.** `app/templates/ponto/bater_ponto_v2.html:36-37,152`, `app/templates/ponto/triagem/apto.html:2-3`.
-
-```html
-<div id="indicador-conexao"></div>
-<div id="indicador-pendentes" style="display:none"></div>
-```
-
-## 5. B6 — O toque preso
-
-O `finally` libera `_enviando`, mas sozinho deixa o botão desabilitado diante de exceção. O sucesso normal já libera `_enviando` e esconde ou cobre o botão. Nenhum desses sucessos depende de manter a variável verdadeira. `app/templates/ponto/bater_ponto_v2.html:155-171,397-409`.
-
-O menor tratamento estrutural é envolver o corpo inteiro e tratar separadamente a falha dos requisitos:
-
-```javascript
-try {
-  // corpo existente
-} catch (e) { hero?.removeAttribute('disabled'); showToast('Erro ao registrar.', 'erro'); }
-finally { _enviando=false; }
-```
-
-Substituir a barreira de requisitos por uma tentativa que permita prosseguir:
-
-```javascript
-try { await garantirRequisitos(); } catch (_) { _fotoBlob=null; gpsLat=gpsLng=null; window._gpsAccuracy=window._gpsCapturedAt=null; }
-```
-
-Trazer a montagem do formulário para dentro do `try` do envio, de modo que sua falha alcance a fila. Hoje a preparação pode encerrar o toque antes de qualquer POST. `app/templates/ponto/bater_ponto_v2.html:380-405`, `CLAUDE.md:124-125`.
-
-## 6. B9 — A subida
-
-Mesmo com a casca desligada, UI nova e core antigo podem coexistir. A chave governa o fallback do SW, enquanto o POST segue para outro processo. `app/static/sw.js:50-53`, `Caddyfile:8-10`.
-
-O intervalo normal previsto de drenagem é de **30 segundos**. O deploy ainda espera até 90 segundos por contêiner. A duração real da convivência é [nao verificado]. `bin/deploy.sh:330-351`. O TTL de 30 segundos do SW é outro prazo. `app/core/views.py:540,563`.
-
-Dois pousos resolvem essa combinação sem linha nova:
-
-1. Publicar ambas as portas compatíveis e verificar que todos os workers antigos saíram.
-2. Publicar telas e JS novos, conservando a casca desligada até o aval.
-
-A reversão deve conservar as portas compatíveis. `bin/deploy.sh:338-351`, `app/api/identidade_da_batida.py:8-14`. Abas antigas ainda podem durar além desses prazos. `app/static/sw.js:59-65`.
-
-## 7. B10 — Duas portas administrativas demonstradas
-
-1. Alteração de perfil do colaborador. `app/colaboradores/views.py:1774-1783`, `app/core/credenciais.py:212-229`.
-2. Edição de usuário pelo Django Admin, que permite alterar `is_staff` ao superusuário. `app/core/admin.py:163-183,213-236,290`.
-
-O menor ajuste é obter a identidade pelo vínculo antes da ramificação staff, usando a avaliação preguiçosa já adotada pelo context processor. **1 linha entra**, em `app/core/context_processors.py:46-48`.
-
-```python
-ctx['identidade_batida'] = SimpleLazyObject(lambda: str(c.pk) if (c := getattr(request.user, 'colaborador', None)) else '')
-```
-
-Retirar o escritor posterior. Emitir o meta independentemente de `is_staff` nas duas bases e substituir o predicado do PWA por `const paginaColaborador = !!identidadeDaPagina;`. **3 linhas entram.** `app/core/context_processors.py:171-172`, `app/templates/base.html:16-17`, `app/templates/base_app.html:16-17`, `app/static/pwa.js:6`.
-
-## 8. Desenho menor — última volta
-
-**Entrega reduzida, condicionada à prova.** Orçamento de construção [nao verificado].
-
-| Arquivo de produto | Entram |
-|---|---:|
-| `app/static/pwa.js` — autoria, confirmação, desfecho incerto persistido antes do envio e aviso | 36 |
-| `app/templates/ponto/bater_ponto_v2.html` — preparação, liberação, dúvida e indicadores | 26 |
-| `app/templates/ponto/triagem/apto.html` — indicadores | 2 |
-| `app/core/context_processors.py` e as duas bases | 3 |
-| `app/config/settings/base.py` — chave desligada por padrão | 1 |
-| `app/static/sem-rede.html` — liberar guarda após falha | 1 |
-| **Total** | **69/150** |
-
-Aproveitar os testes existentes, contando substituições como linhas novas: [nao verificado]
-
-| Teste | Entram | Caso e resultado | [nao verificado]
-|---|---:|---|
-| `test_batida_sem_rede.py:75,106,124,152` | 12 | Logout em outra aba, staff vinculado, concorrência. Autoria correta e nenhuma segunda escrita. |
-| `test_batida_sem_rede_desfecho.py:101,144,151,161` | 16 | 500 antes/depois da escrita, relógio errado, GPS rejeitado, 409 e reconexão. Guarda íntegra, botão liberado, dúvida visível. |
-| `test_batida_sem_rede_casca.py:38,55,74,138` | 6 | Unir origem com recusa, segunda pessoa e logout. Preservar teste da chave desligada. | [nao verificado]
-| `navegador_sem_rede.py:61` e `test_batida_sem_rede.py:28` | 2 | Observar `ntp_gap`, retirar dependência órfã. |
-| `test_l030_forma_js.py:92-172` | 4 | Manter a prova de envio sem requisitos. |
-| `test_pergunta_da_batida_repetida.py:176-218` | 4 | Sim demorado e Não. Hora online do servidor e nenhuma escrita após Não. |
-| `test_sw_offline_fallback.py:109-125` | 2 | Chave desligada e passagem compatível. |
-| **Total** | **46/46** | |
-
-Saem as expectativas de reenvio automático em resultado inconclusivo, a exigência do timestamp órfão e a ativação imediata da casca. `app/core/tests/test_batida_sem_rede.py:28,124-125`, `app/core/tests/test_batida_sem_rede_desfecho.py:101-115`, `app/config/settings/base.py:168`.
-
-## 9. Decisão
-
-**Reduzir.** Publicar a fila protegida para quem já abriu a página com internet, com retenção do 400, autoria conferida e batida sem câmera/GPS. Manter a casca neutra desligada. A dúvida de escrita permanece guardada para conferência humana. `app/static/pwa.js:116-163,193-226`, `app/templates/ponto/bater_ponto_v2.html:331-340`.
-
-Isso atende parte relevante das 55 pessoas potencialmente expostas, conforme x_2. Quantas efetivamente perderam batidas [nao verificado].
-
-A única pergunta de lei ao Ronald é se autoriza substituir, nesta entrega, o reenvio automático da dúvida de escrita por conferência humana. É uma redução de D-3 e D-6 do anexo x_6. Sem esse corte, a repetição continua sendo bloqueio e exige redesenho. `CLAUDE.md:124-125,167-179`.
-
-PERGUNTAS DE LEI: 1
-
-## 30/12 06:22 · sessao 68b99c25941d · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: mesma classe sim | seguram 4 | conta final 348/350 e 450/450 [nao verificado] | proximo: reduzir e conferir as provas | onde: CLAUDE.md:277-281
-
-## 1. Mesma classe?
-
-| Bloqueio | Veredito | Trechos das leituras fornecidas |
-|---|---|---|
-| 1 | SIM | x_3: “Ainda aparece nota automática como fala humana”. x_2: “Fala humana omitida da última mensagem”. Mesma classificação da última fala. `app/chamados/services/painel.py:509-515` |
-| 2 | SIM | x_3: “Trocar de modo pode marcar mensagem como lida involuntariamente”. x_2: “A paginação ainda pode marcar mensagens como lidas”. `app/templates/chamados/painel_gestao.html:447-449` |
-| 3 | SIM | x_3: “Pronto parcialmente demonstrado”. x_2: “Pronto integral”. `CLAUDE.md:168` |
-| 4 | NÃO | x_3: “450” linhas de teste. x_2: “451”. Excesso novo, conforme as contagens fornecidas [nao verificado]. | [nao verificado]
-
-## 2. Bloqueio 1
-
-**(a) Não encontrei produtor que monte esse prefixo numa fala humana.** O escritor automático monta a frase inteira e agora declara `sistema`. As três portas citadas recebem texto livre da pessoa. `app/chamados/models.py:2839`, `app/api/views.py:2099-2149`, `app/chamados/services/acoes_chamado.py:348-355`, `app/colaboradores/views.py:2332-2350`.
-
-**(b) Segura enquanto subsistir a exclusão ampla.** A entrada de texto livre pela porta real é possível. A ausência de produtor automático não demonstra ausência de produtor pelas portas pertinentes. A reprodução efetivamente executada e a ocorrência em produção permanecem [nao verificado]. `CLAUDE.md:166-171`.
-
-**(c) Estreitar fecha a exclusão indevida pelo simples prefixo.** A coincidência integral de texto humano legado permanece como o saldo já identificado em x_3. `app/chamados/services/painel.py:513`.
-
-Substituir a linha 513 literalmente por:
-
-```python
-        Q(conteudo__startswith='Escala recusada pelo colaborador.') | Q(conteudo__in=[f'[Solicitacao de correcao - {n}/2 usadas]\nColab solicitou reabrir o questionario para corrigir respostas.' for n in (1, 2)]))
-```
-
-Conta pela composição de x_5: uma linha adicionada substitui outra já adicionada. Acréscimo líquido zero [nao verificado].
-
-## 3. Bloqueio 2
-
-**(a) Na produção atual, não existe esse caminho pelas setas**, conforme o dado fornecido [nao verificado]. Na peça, existe para o gestor que navega pela URL da seta com filtro por colaborador. A abertura do fio carimba a leitura. `app/templates/chamados/partials/_paginacao_chamados.html:6`, `app/templates/chamados/painel_gestao.html:447-449`, `app/chamados/views.py:1029-1040`.
-
-**(b) Duas reduções possíveis.** Retirar o `href` elimina a navegação adicional. Restringir seu endereço com `so_filtro=1` elimina a abertura involuntária e preserva a navegação por teclado. Ambas conservam quatro linhas adicionadas contra a base [nao verificado].
-
-**Opção A — retirar o href.** Linhas 6 e 11 de `_paginacao_chamados.html` e 12 e 17 de `_lista_resumo.html`:
-
-```html
-  <a hx-get="?pagina={{ page_obj.previous_page_number }}&status={{ f_status }}&urgencia={{ f_urgencia }}&q={{ f_q|urlencode }}&empresa_id={{ f_empresa }}&praca_id={{ f_praca }}&verbo={{ f_verbo }}&colab_id={{ f_colab }}&modo=lista" hx-target="#lista-chamados" hx-swap="innerHTML"
-  <a hx-get="?pagina={{ page_obj.next_page_number }}&status={{ f_status }}&urgencia={{ f_urgencia }}&q={{ f_q|urlencode }}&empresa_id={{ f_empresa }}&praca_id={{ f_praca }}&verbo={{ f_verbo }}&colab_id={{ f_colab }}&modo=lista" hx-target="#lista-chamados" hx-swap="innerHTML"
-  <a aria-label="Página anterior" hx-get="?pagina={{ page_obj.previous_page_number }}&status={{ f_status }}&urgencia={{ f_urgencia }}&q={{ f_q|urlencode }}&empresa_id={{ f_empresa }}&praca_id={{ f_praca }}&colab_id={{ f_colab }}&verbo={{ f_verbo }}&modo=resumo" hx-target="#lista-chamados" hx-swap="innerHTML"
-  <a aria-label="Próxima página" hx-get="?pagina={{ page_obj.next_page_number }}&status={{ f_status }}&urgencia={{ f_urgencia }}&q={{ f_q|urlencode }}&empresa_id={{ f_empresa }}&praca_id={{ f_praca }}&colab_id={{ f_colab }}&verbo={{ f_verbo }}&modo=resumo" hx-target="#lista-chamados" hx-swap="innerHTML"
-```
-
-**Opção B — recomendada.** Mesmas quatro linhas, com `so_filtro=1` no endereço navegável:
-
-```html
-  <a href="?pagina={{ page_obj.previous_page_number }}&status={{ f_status }}&urgencia={{ f_urgencia }}&q={{ f_q|urlencode }}&empresa_id={{ f_empresa }}&praca_id={{ f_praca }}&verbo={{ f_verbo }}&colab_id={{ f_colab }}&modo=lista&so_filtro=1" hx-get="?pagina={{ page_obj.previous_page_number }}&status={{ f_status }}&urgencia={{ f_urgencia }}&q={{ f_q|urlencode }}&empresa_id={{ f_empresa }}&praca_id={{ f_praca }}&verbo={{ f_verbo }}&colab_id={{ f_colab }}&modo=lista" hx-target="#lista-chamados" hx-swap="innerHTML"
-  <a href="?pagina={{ page_obj.next_page_number }}&status={{ f_status }}&urgencia={{ f_urgencia }}&q={{ f_q|urlencode }}&empresa_id={{ f_empresa }}&praca_id={{ f_praca }}&verbo={{ f_verbo }}&colab_id={{ f_colab }}&modo=lista&so_filtro=1" hx-get="?pagina={{ page_obj.next_page_number }}&status={{ f_status }}&urgencia={{ f_urgencia }}&q={{ f_q|urlencode }}&empresa_id={{ f_empresa }}&praca_id={{ f_praca }}&verbo={{ f_verbo }}&colab_id={{ f_colab }}&modo=lista" hx-target="#lista-chamados" hx-swap="innerHTML"
-  <a href="?pagina={{ page_obj.previous_page_number }}&status={{ f_status }}&urgencia={{ f_urgencia }}&q={{ f_q|urlencode }}&empresa_id={{ f_empresa }}&praca_id={{ f_praca }}&colab_id={{ f_colab }}&verbo={{ f_verbo }}&modo=resumo&so_filtro=1" aria-label="Página anterior" hx-get="?pagina={{ page_obj.previous_page_number }}&status={{ f_status }}&urgencia={{ f_urgencia }}&q={{ f_q|urlencode }}&empresa_id={{ f_empresa }}&praca_id={{ f_praca }}&colab_id={{ f_colab }}&verbo={{ f_verbo }}&modo=resumo" hx-target="#lista-chamados" hx-swap="innerHTML"
-  <a href="?pagina={{ page_obj.next_page_number }}&status={{ f_status }}&urgencia={{ f_urgencia }}&q={{ f_q|urlencode }}&empresa_id={{ f_empresa }}&praca_id={{ f_praca }}&colab_id={{ f_colab }}&verbo={{ f_verbo }}&modo=resumo&so_filtro=1" aria-label="Próxima página" hx-get="?pagina={{ page_obj.next_page_number }}&status={{ f_status }}&urgencia={{ f_urgencia }}&q={{ f_q|urlencode }}&empresa_id={{ f_empresa }}&praca_id={{ f_praca }}&colab_id={{ f_colab }}&verbo={{ f_verbo }}&modo=resumo" hx-target="#lista-chamados" hx-swap="innerHTML"
-```
-
-A guarda existente já interpreta `so_filtro`. `app/templates/chamados/painel_gestao.html:447`.
-
-**Testes:** o ensaio de teclado percorre os botões do caso de origem, e o de paginação confere o retorno à página 2. Nenhum deles exige o `href` das setas. `app/chamados/tests/test_smoke_central_limpa.py:52-55,64-94,114-119`, `app/chamados/tests/test_painel_gestao_caracterizacao.py:189-196`. Outra exigência específica de teste ou leitor de tela [nao verificado].
-
-## 4. Bloqueio 3
-
-- Medida anterior — x_7 inventaria `antes.log` e `antes.v`. Falta anexar os resultados. Conteúdo [nao verificado].
-- Fotos — x_7 inventaria as quatro telas em três larguras. Falta anexar e conferir o conteúdo [nao verificado].
-- Primeiro defeito — existe a asserção pelo escritor real em `app/chamados/tests/test_b8_smoke_reabertura.py:58`. O respectivo RED não consta de x_7 [nao verificado].
-- Caso de origem — o teste de volume cria 6.000 chamados e o teste de navegador comprova os gestos separadamente. A execução conjunta exigida pelo aval permanece [nao verificado]. `app/chamados/tests/test_central_rapida.py:86-106`, `app/chamados/tests/test_smoke_central_limpa.py:96-108`.
-
-A ausência dessas provas no relato ainda segura o Pronto. Não está demonstrado que falte executar as medidas ou produzir as fotos. `CLAUDE.md:168-171`.
-
-## 5. Bloqueio 4
-
-Juntar as linhas 168 e 169 de `app/chamados/tests/test_central_rapida.py`, conservando ambas as operações e todas as asserções:
-
-```python
-        r = self.get(); grupos = {g['colab'].pk: g for g in r.context['grupos']}
-```
-
-Saldo de uma linha. Conta projetada 450/450 [nao verificado].
-
-## 6. L-111
-
-**Fatia própria.** A retirada das duas funções e rotas pode caber numericamente. São portas antigas registradas, com uso zero no inventário, cuja remoção exige tratar os testes que ainda exercitam arquivamento, permissões, auditoria e devolução. `app/chamados/urls.py:41-43`, `app/core/juizes.py:1086-1087`, `app/chamados/tests/test_f3_arquivar_porta.py:38-75`, `app/chamados/tests/test_porta_arquivo_silencio.py:171,280,289`, `app/chamados/tests/test_agir_por_dono.py:46-61`.
-
-Os órfãos anteriores seguem a limpeza pela L-111. A segurança e a conta integral dessa retirada ainda estão [nao verificado]. `app/docs/LEIS.md:139`, `CLAUDE.md:172`.
-
-## 7. Decisão
-
-**REDUZIR**, mediante a lista fechada:
-
-| Alteração literal acima | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| `painel.py:513` — estreitar exclusão | 0 | 0 |
-| `_paginacao_chamados.html:6,11` — opção B | 0 | 0 |
-| `_lista_resumo.html:12,17` — opção B | 0 | 0 |
-| `test_central_rapida.py:168-169` — juntar | 0 | −1 |
-| **Total projetado** | **348/350** | **450/450** |
-
-Contagem contra `e5ee05243` baseada em x_5, x_6 e na medição fornecida [nao verificado].
-
-A sessão aplica as substituições e o verificador confere. O teto impede abrir uma terceira volta de construção. `CLAUDE.md:218-225,277-281`.
-
-Antes do pouso, conferir o numstat, anexar as provas faltantes, demonstrar a frase antiga inteira excluída e o prefixo humano preservado, reabrir os endereços de paginação sem carimbar leitura e refazer a bateria pertinente e a suíte do comboio. `CLAUDE.md:168-175`, `app/chamados/tests/test_central_rapida.py:158-179`, `app/chamados/tests/test_smoke_central_limpa.py:136-161`.
-
-PERGUNTAS DE LEI: 0
-
-_8704 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8707 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
