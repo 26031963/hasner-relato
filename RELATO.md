@@ -29830,3 +29830,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:42 colhido CENTRAL-DE-ACAO-LISTA-F5 ensaio_f3e/r.rc (04:42 rc=0): servidor com 600 pessoas e 6.000 chamados em segundos: abrir: comum 0.397 pior 0.568;mensagens: comum 0.232 pior 0.399;decidir: comum 0.233 pior 0.419;
 - 04:43 colhido CENTRAL-DE-ACAO-LISTA-F5 r_g7/r.rc (04:42 rc=0): as 27 telas do Resolver e os 14 testes da Central verdes em a14deadcf; falta um defeito, p04, para a segunda leitura
 - 04:44 colhido CENTRAL-DE-ACAO-LISTA-F5 r_g4/r.rc (04:43 rc=1): 46 de 48 defeitos pegos; os dois que escaparam (d2b e c7c) caem em r_g5 e r_g6; segunda leitura largada em a14deadcf (verif_f3d)
+- 05:00 colhido CENTRAL-DE-ACAO-LISTA-F5 c54v/host/r.rc (04:51 rc=1): só o test_import_tardio_contra_o_ar.sh, que compara o topo do comboio com o que está no ar; a bateria para no primeiro vermelho, então os selos depois dele não rodaram
+- 05:00 colhido CENTRAL-DE-ACAO-LISTA-F5 c54v/pouso/r.rc (04:51 rc=2): nada subiu, 0 de 8, por causa da bateria
+- 05:00 colhido ESCOPO-POR-BASE c55d/pouso/r.rc (04:51 rc=2): nada subiu, 0 de 3; esperava o c54v
+- 05:00 DECIDIDO PELA LEI (cabeçalho do test_import_tardio_contra_o_ar.sh, "o selo não se ajusta", e PARADA 5): os nomes novos sobem antes, em pousos próprios. Medido elo a elo, os 8 passos dão zero acusações; nomes da Resolver direto sobre o ar também dão zero e não dependem da Rescisão | contestável
+- 05:01 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_f3d/r.rc (04:58 rc=0): bloqueia 5, lista 6; quatro dos nove de antes curados
+- 05:01 colhido PWA-FILA-OFFLINE-400 verif_b2/r.rc (04:58 rc=0): bloqueia 9, lista 6
+- 05:01 colhido HAIKU-OPERADOR-FAZ verif_1/r.rc (04:57 rc=0): bloqueia 11, lista 6
+- 05:01 colhido HAIKU-OPERADOR-FAZ sonda_100/r.rc (04:57 rc=0): roteiro dos 100 pedidos escrito; cinco pedidos conflitam com o leitor de hoje
