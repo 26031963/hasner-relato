@@ -1,7 +1,118 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 11:11** · publicado em **30/12/2026 11:12** (UTC-3)
+> Ultima resposta processada: **30/12/2026 11:14** · publicado em **30/12/2026 11:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 11:14 · sessao 704317ef5b55 · CONSTRUTOR-FORA-DA-VPS-1012-0352 · leitura · origem=Code
+
+RESUMO: achado | correcoes 12 | PISTA 51 | FABRICA 81 | MADRUGADA 12 | MAQUINA 4 | proximo: AVISO | onde: bin/tests/test_tentativa.sh:125
+
+## 1. Conferência da soma
+
+**148 de 148. Nenhuma repetição, falta ou sobra.** Comparei os nomes da tabela fornecida com os arquivos da árvore. A contagem coincide com a bateria verde. (x_2_tabela.md:5-152; x_4_bateria_verde.txt:3; bin/suite_impacto_host.sh:21)
+
+A bateria verde dispensou 14 casos do selo `test_tentativa.sh` por falta do systemd de usuário. (x_4_bateria_verde.txt:2) [nao verificado]
+
+O hash informado coincide com o do anexo. A cópia local não contém o repositório Git necessário para confirmar seu HEAD. [nao verificado]
+
+## 2. Os 11 selos originalmente em MAQUINA e MADRUGADA
+
+| Selo | Fato vivo que consulta | Lugar mantido |
+|---|---|---|
+| cpuset_de_teste | Containers ativos e seus cpusets. `bin/tests/test_cpuset_de_teste.sh:48-76` | MAQUINA |
+| ensaio_fora_do_postgres_de_prod | Catálogo de bancos do PostgreSQL de produção. `bin/tests/test_ensaio_fora_do_postgres_de_prod.sh:34-52` | MAQUINA |
+| import_tardio_contra_o_ar | Commit registrado no carimbo do deploy. `bin/import_tardio_contra_o_ar.py:45-55` | MAQUINA |
+| publicacao_sem_nome | Nomes atuais do banco e arquivos do repositório público. `bin/tests/test_publicacao_sem_nome.sh:30-79` | MAQUINA |
+| baixa_diferida_host | Pacotes existentes na `.esteira`. `bin/tests/test_baixa_diferida_host.sh:47-63` | MADRUGADA |
+| cortes_registrados | Cortes, idade dos registros e pausa local. `bin/tests/test_cortes_registrados.sh:11-69` | MADRUGADA |
+| deck_tamanho | Arquivo externo do deck e histórico Git. `bin/tests/test_deck_tamanho.sh:15-45` | MADRUGADA |
+| fabricante_seco | Crontab efetivamente instalado. `bin/tests/test_fabricante_seco.sh:233-256` | MADRUGADA |
+| hook_mensagem_em_toda_copia | Worktrees e hooks instalados. `bin/tests/test_hook_mensagem_em_toda_copia.sh:28-53` | MADRUGADA |
+| hook_nao_e_copia | Arquivo efetivo do hook pre-push. `bin/tests/test_hook_nao_e_copia.sh:28-55` | MADRUGADA |
+| hook_stop_vivo | Configuração instalada, execução do hook e idade da trilha. `bin/tests/test_hook_stop_vivo.sh:21-74` | MADRUGADA |
+
+O estado atual dessas dependências é [nao verificado].
+
+## 3. Selos com dependência viva esquecida
+
+Cinco correções de lugar.
+
+- `test_handoff_sessao.sh`: de PISTA para MADRUGADA, porque confere o hook instalado na máquina. (bin/tests/test_handoff_sessao.sh:15-19)
+- `test_commit_so_o_declarado.sh`: de FABRICA para MADRUGADA, porque confere o pre-commit efetivamente instalado. (bin/tests/test_commit_so_o_declarado.sh:57-61)
+- `test_vigia_logins.sh`: de FABRICA para MADRUGADA, porque chama o vigia que consulta os logs recentes do container. (bin/tests/test_vigia_logins.sh:43-47; bin/vigia_logins.sh:45)
+- `test_trava_a_vazia_le_a_pausa.sh`: de FABRICA para MADRUGADA, porque consulta a pausa real e o contador que lê o log do fabricante. (bin/tests/test_trava_a_vazia_le_a_pausa.sh:19-34; bin/trava_a_vazia.sh:21-48)
+- `test_segredo_fora_do_argv.sh`: de FABRICA para MADRUGADA, porque verifica a permissão do arquivo de ambiente existente em `logs/`. (bin/tests/test_segredo_fora_do_argv.sh:49-55)
+
+O caminho fixo `/home/ronald/saas-hasner` recebe a montagem da candidata durante a bateria. Isso permite manter `test_sem_arquivo_de_mount.sh` na PISTA. (bin/suite_impacto_host.sh:340-369; bin/tests/test_sem_arquivo_de_mount.sh:23-26)
+
+## 4. Conferência da FABRICA
+
+Dos 15 sorteados, dois precisam mudar, `test_tentativa.sh` e `test_trava_a_vazia_le_a_pausa.sh`. (bin/tests/test_tentativa.sh:125-143; bin/tests/test_trava_a_vazia_le_a_pausa.sh:19-34)
+
+Os outros 13 passaram pelo critério.
+
+| Selo sorteado | Evidência |
+|---|---|
+| rc_sem_colher_trava_vencida | Processo de ensaio. `bin/tests/test_rc_sem_colher_trava_vencida.sh:36-68` |
+| disjuntor_agentes_em_fluxo | Ensaio temporário. `bin/tests/test_disjuntor_agentes_em_fluxo.sh:23-35` |
+| suite_pouso_na_pista | Aplicativos sintéticos. `bin/tests/test_suite_pouso_na_pista.sh:114-139` |
+| codex_pergunta | Executor simulado. `bin/tests/test_codex_pergunta.sh:2-16` |
+| parei_estaciona_so_a_obra | Registro sintético. `bin/tests/test_parei_estaciona_so_a_obra.sh:13-26` |
+| sondas_rollback | AST do instrumento. `bin/tests/test_sondas_rollback.sh:8-13` |
+| selo_proporcao | Repositório sintético. `bin/tests/test_selo_proporcao.sh:12-34` |
+| medicao_de_cron_nao_expira | Cron e relógio simulados. `bin/tests/test_medicao_de_cron_nao_expira.sh:43-73` |
+| codex_estado_evento | Ensaio temporário. `bin/tests/test_codex_estado_evento.sh:2-8` |
+| pista_certifica | Docker simulado. `bin/tests/test_pista_certifica.sh:8-31` |
+| deploy_reload_gracioso | Docker simulado. `bin/tests/test_deploy_reload_gracioso.sh:9-15` |
+| raia_declarada_no_estado | Git temporário. `bin/tests/test_raia_declarada_no_estado.sh:39-55` |
+| crons_sh_nao_passa_o_crontab_do_host | Crontab simulado. `bin/tests/test_crons_sh_nao_passa_o_crontab_do_host.sh:45-67` |
+
+A busca por dependências reais de `app/`, fora de `app/docs/`, revelou sete correções adicionais.
+
+- `test_tentativa.sh`: de FABRICA para PISTA, porque varre código real de `bin/` e `app/`. (bin/tests/test_tentativa.sh:125-143)
+- `test_mao_unica.sh`: de FABRICA para PISTA, porque copia código real dos juízes e da esteira. (bin/tests/test_mao_unica.sh:285-298)
+- `test_wrapper2_lista_fechada.sh`: de FABRICA para PISTA, porque copia código do produto para o ensaio. (bin/tests/test_wrapper2_lista_fechada.sh:245-266)
+- `test_recursos_sourced.sh`: de FABRICA para PISTA, porque varre `app/` real. (bin/tests/test_recursos_sourced.sh:26-35)
+- `test_montagem_vem_do_arvore_do_push.sh`: de FABRICA para PISTA, porque consulta os arquivos estáticos reais. (bin/tests/test_montagem_vem_do_arvore_do_push.sh:92-98)
+- `test_vigia_arvore_delega_no_relato.sh`: de FABRICA para PISTA, porque exige a existência de código em `app/core/`. (bin/tests/test_vigia_arvore_delega_no_relato.sh:25-35)
+- `test_rm_com_guarda.sh`: de FABRICA para PISTA, porque consulta diretórios e metadados de `app/`. (bin/tests/test_rm_com_guarda.sh:176-191)
+
+**As duas leituras aplicaram o critério de forma diferente.** A primeira colocou o censo na PISTA pela dependência de `app/core/`. A segunda conservou na FABRICA selos com essa mesma dependência. (bin/tests/test_censo_antes_da_vaga.sh:1368; bin/tests/test_mao_unica.sh:286; bin/tests/test_wrapper2_lista_fechada.sh:245)
+
+## 5. Incidente de origem e data
+
+Dez selos sorteados.
+
+| Selo | Conferência |
+|---|---|
+| grep_q_sem_sigpipe | SIGPIPE, 08/11. Confirmado no cabeçalho. `bin/tests/test_grep_q_sem_sigpipe.sh:2-8` |
+| hook_stop_vivo | Hook mudo, 28/09. Confirmado no cabeçalho. `bin/tests/test_hook_stop_vivo.sh:2-10` |
+| crons_sh_nao_passa_o_crontab_do_host | Obra confirmada no cabeçalho. Data [nao verificado]. `bin/tests/test_crons_sh_nao_passa_o_crontab_do_host.sh:2-5` |
+| disco_estado | VIGIA-DISCO-V2, 26/11. Confirmado no cabeçalho. `bin/tests/test_disco_estado.sh:2-4` |
+| atomicidade_da_porta | Dois erros 500, 22/10. Confirmado no cabeçalho. `bin/tests/test_atomicidade_da_porta.sh:2-12` |
+| pista_admissao | Registro de criação em 19/12. Data do incidente [nao verificado]. `x_6_registro.md:526` |
+| furo_encadeado_ao_cartorio | Finalidade confirmada. Incidente e data de origem [nao verificado]. `bin/tests/test_furo_encadeado_ao_cartorio.sh:2-12` |
+| handoff_sessao | HIGIENE-DE-CONTEXTO, 01/10. Confirmado no cabeçalho. `bin/tests/test_handoff_sessao.sh:2-9` |
+| hook_mensagem_em_toda_copia | HOOKMSG, 14/11. Confirmado no cabeçalho. `bin/tests/test_hook_mensagem_em_toda_copia.sh:2-10` |
+| selo_proporcao | PROPORCAO-POR-RISCO, 11/11. Confirmado no cabeçalho. `bin/tests/test_selo_proporcao.sh:2-8` |
+
+## 6. Contagem corrigida
+
+Reconstituí exatamente a contagem original de x_5 usando a maior medida disponível de cada selo em 22/12. Apliquei as 12 mudanças pelo mesmo critério. (x_5_contagem.txt:2; x_2_tabela.md:5-152) [nao verificado]
+
+| Lugar | Selos | Segundos medidos | Sem medida |
+|---|---:|---:|---:|
+| PISTA | 51 | 1.394 | 22 |
+| FABRICA | 81 | 1.548 | 42 |
+| MADRUGADA | 12 | 26 | 6 |
+| MAQUINA | 4 | 87 | 0 |
+| **Total** | **148** | **3.055** | **70** |
+
+**MAQUINA fica com 1 minuto e 27 segundos medidos.** O tempo efetivo após a mudança permanece [nao verificado].
+
+### AVISO AO RONALD
+
+Quando abrir o passo 1, comece por provar os selos no ambiente de destino, garantindo a execução dos 14 casos hoje dispensados do `test_tentativa.sh`. Assim, o alívio preservará todas as provas obrigatórias. (x_4_bateria_verde.txt:2; bin/tests/test_tentativa.sh:301-309)
 
 ## 30/12 11:11 · sessao f938c2d8f049 · - · - · origem=Ronald (tmux)
 
@@ -971,20 +1082,4 @@ RESUMO: verde | divergencias 0 | observacoes 6 | proximo: RED e construção da 
 5. Respeitar o limite de 30 minutos do comboio e a árvore certificada. .claude/skills/raias-e-pouso/SKILL.md:41-47.
 6. Os três anexos estão ausentes da cópia. Usei os textos fornecidos. Medidas de produção, diff da parte 1 e registros posteriores ausentes [nao verificado].
 
-## 30/12 10:11 · sessao 3a525db5762a · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 4 | proximo: registrar aval e abrir construtor | onde: app/docs/CORTES.md:2990
-
-- O aval autoriza expressamente os novos tetos de 31/21 e a migration vazia. `x_1_aval.txt:1` (anexo).
-- O desenho respeita a porta de leitura e o recorte por chamado da Resolver. `app/docs/CORTES.md:3024`.
-- Construção em cópia, mão única, suite certificada, opus final e APROVA-DIFF seguem o rito vigente. `CLAUDE.md:163-178`, `.claude/skills/codex-e-agentes/SKILL.md:24-33`.
-- A saída no comboio seguinte está expressamente autorizada. `x_1_aval.txt:1` (anexo).
-
-**Observações**
-
-1. Os dois cortes de 30/12 não foram encontrados na cópia. [nao verificado]
-2. Conferir o censo de escritores e leitores antes da construção. `.claude/skills/fila-e-dossie/SKILL.md:34`.
-3. Rodar os defeitos plantados na cadeia que abre o opus final. `app/docs/CORTES.md:955`.
-4. As contagens do diff, os testes e o comportamento da migration ainda dependem da construção e da prova. [nao verificado] [nao verificado]
-
-_8781 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8782 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
