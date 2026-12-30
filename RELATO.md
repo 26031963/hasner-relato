@@ -30406,3 +30406,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 13:56 c57 na árvore final f5673c628: suíte volta_c57b, prova r_c57e, montagem, releitura verif_c57c e bateria c57/host largadas
 - 13:56 o gerador do mapa rodou na pasta principal por engano meu às 13:51 e gravou o mesmo conteúdo, sem diferença; o certo é c57/ferramentas/mapa_elos.sh, em contêiner sem rede
 - 13:58 PUXADA CENTRAL-DE-ACAO-LISTA-F5 arquivo por mês, degrau 2 -> leitura do Codex (verif_arq12); imports contra o degrau 1 com zero acusados e carga a frio certa; sete defeitos plantados na fila da pista (r_arq12)
+- 14:04 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_c57c/r.rc (13:59 rc=0): verde, fila 0; o bloqueio anterior fechou e nenhuma linha de produto mudou
+- 14:04 leituras finais da Gestão de Campo (elo 1) e dos Uniformes (elo 4) largadas às 13:59; Central e degrau do arquivo esperam a prova r_c57e
+- 14:04 leitura final da Gestão de Campo, elo 1 do c57: APROVADO (final/laudo_c57_1.md, 14:04); a mensagem do merge foi acertada como a leitura pediu e três pontos foram à lista da GESTAO-DE-CAMPO-PAGINA-UNICA-F4
