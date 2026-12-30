@@ -1,7 +1,46 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 10:13** · publicado em **30/12/2026 10:17** (UTC-3)
+> Ultima resposta processada: **30/12/2026 10:19** · publicado em **30/12/2026 10:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 10:19 · sessao 82259075811d · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar RED-CERTO e opus verificar | onde: app/chamados/services/abertura.py:53
+
+Diff entregue na cópia, com **31 linhas de produto e 21 de teste**. Sintaxe Python conferida. Suíte, migration e mutantes [nao verificado]. [nao verificado]
+
+### Numstat
+
+| Arquivo | + | − |
+|---|---:|---:|
+| app/chamados/models.py:57 | 5 | 0 |
+| app/chamados/migrations/0065_abertura_lida_dp.py:1 | 7 | 0 |
+| app/chamados/services/abertura.py:53 | 1 | 0 |
+| app/chamados/services/nota.py:133 | 7 | 4 |
+| app/chamados/services/painel.py:238 | 6 | 9 |
+| app/chamados/services/resolver_caso.py:305 | 3 | 1 |
+| app/chamados/views.py:1040 | 2 | 1 |
+| app/chamados/tests/test_central_rapida.py:154 | 14 | 0 |
+| app/chamados/tests/test_resolver_conversa.py:61 | 6 | 0 |
+| app/chamados/tests/test_abrir_chamado_caracterizacao.py:85 | 1 | 0 |
+| **Total** | **52** | **15** |
+
+A API do celular já cria o followup da abertura por uma porta própria (`app/api/views.py:2133-2149`).
+
+### Mutantes propostos para o RED-CERTO
+
+| Decisão | Arquivo e troca literal | Teste que deve cair | [nao verificado]
+|---|---|---|
+| V-1 | `models.py:57` — acrescentar `default=False` a `models.BooleanField(null=True, blank=True)` | Central, linha 154 |
+| V-2 | `services/abertura.py:53` — trocar `abertura_lida_dp=False if descricao.strip() else None` por `abertura_lida_dp=None` | Caracterização, linha 81 |
+| V-3 | `services/nota.py:139` — trocar `lado == 'dp' and aberturas is not None` por `aberturas is not None` | Central, linha 154 |
+| V-4 | `services/painel.py:242` — após `mensagens = len(pessoas_nao_lidas)`, inserir `ChamadoColaborador.marcar_aberturas_lidas(colaborador_id__in=pessoas_nao_lidas)` | Central, linha 154 |
+| V-5 | `services/painel.py:240` — retirar `Q(abertura_lida_dp=False) \|` | Central, linha 154 |
+| V-6 | `services/resolver_caso.py:308` — trocar `if recibo is None and chamado.abertura_lida_dp is not None:` por `if False:` | Resolver, linha 61 |
+
+Resultado dos seis mutantes [nao verificado].
+
+**PERGUNTAS DE LEI: 0**
 
 ## 30/12 10:13 · sessao cb6a6ca9a100 · HAIKU-OPERADOR-FAZ · construtor · origem=Code
 
@@ -1289,133 +1328,4 @@ Uma completa fracassada pode gravar base nova com pendência aberta e `STATUS=FA
 
 **5. Decisão — continuar.** As trocas propostas acrescentam 11 linhas de instrumento, retiram duas e preservam a quantidade de linhas de teste. Execução dos testes e contagem final [nao verificado]. Nenhum arquivo alterado. [nao verificado]
 
-## 30/12 09:13 · sessao e9eb06929b53 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar suíte e mutantes | onde: app/chamados/services/raiox.py:171
-
-Diff entregue na cópia, sem commit. Os 13 arquivos alterados passaram pela análise sintática. Suíte e mutantes [nao verificado], conforme o rito solicitado. [nao verificado]
-
-## Apetite da obra
-
-`git diff --numstat af5ba51c5332ac08d0a4441f19547f51f2ff2c0b`
-
-**Produto: 395/400. Testes: 500/500.** [nao verificado]
-
-```text
-2    1   app/chamados/catalogo/motor.py
-42   9   app/chamados/juizes.py
-5    1   app/chamados/management/commands/encerrar_por_competencia_trancada.py
-21   0   app/chamados/migrations/0065_competencia_arquivada.py
-54   12  app/chamados/models.py
-5    2   app/chamados/services/carga_pergunta_viva.py
-132  26  app/chamados/services/competencia_trancada.py
-4    4   app/chamados/services/disputa_emissao.py
-1    1   app/chamados/services/janela_colab.py
-16   4   app/chamados/services/raiox.py
-1    1   app/chamados/tests/e3_c8b_apoio.py
-424  0   app/chamados/tests/test_arquivo_competencia.py
-1    0   app/chamados/tests/test_e1_v9.py
-1    1   app/chamados/tests/test_e2_tarefa_do_dia.py
-1    1   app/chamados/tests/test_e3_r3_c7_sem_banco.py
-1    1   app/chamados/tests/test_e4_backfill_porta_c3.py
-9    7   app/chamados/tests/test_e4b_classe_e_memoria.py
-6    4   app/chamados/tests/test_o44_tranca_nao_barra_o_toque.py
-2    2   app/chamados/tests/test_porta_confere_trava_entrega.py
-54   0   app/chamados/tests/test_smoke_central_limpa.py
-1    0   app/chamados/urls.py
-59   7   app/chamados/views_arquivar.py
-2    1   app/core/portas.py
-21   0   app/templates/chamados/partials/_arquivo_meses.html
-30   2   app/templates/chamados/partials/_busca_arquivados.html
-```
-
-## Decisões
-
-| Item | Cura por leitura |
-|---|---|
-| A-1 | `Exists` integra a consulta das candidatas. Somente perguntas com possibilidade de arquivo são carregadas com `only`. `app/chamados/services/raiox.py:166` |
-| A-2 | Uma consulta em lote para as competências ausentes do memo. A diferença de duas consultas entre cinco casos e um caso continua aplicável. `app/chamados/juizes.py:1250`, `app/chamados/tests/test_resolver_lista_autoridades.py:930` |
-| A-3 | A reabertura usa `fio_vivo`. `app/chamados/services/competencia_trancada.py:404` |
-| A-4 | Quatro leitores declarados no selo. `app/chamados/tests/test_o44_tranca_nao_barra_o_toque.py:370`, `:380`, `:381`, `:404` |
-| A-5 | Dublês aceitam os argumentos adicionais. Modelo de arquivo substituído nos testes sem banco. `app/chamados/tests/e3_c8b_apoio.py:124`, `app/chamados/tests/test_e4b_classe_e_memoria.py:344` |
-| A-6 | `dias_trancados` resolve o chamado da pergunta quando precisa julgar o resgate. Os quatro leitores usam essa porta. `app/chamados/juizes.py:1261` |
-| A-7 | Intervenção restrita aos leitores, ao uso de `fio_vivo` e aos testes. Porta de escrita em `app/chamados/services/competencia_trancada.py:231` preservada. |
-
-## Falhas de x_2
-
-Correspondência conferida por leitura. Resultado executado [nao verificado].
-
-| Falha | Linha que trata a causa |
-|---|---|
-| `test_B_complemento_textual_real_C6_com_e_sem_carga` | `app/chamados/tests/e3_c8b_apoio.py:124` |
-| `test_ausencia_alimentada_nao_pode_sumir_ou_ser_de_outro_colab` | `app/chamados/services/carga_pergunta_viva.py:91` |
-| `test_carga_da_tarefa_pergunta_ao_c6_avulso_lote_e_idempotencia` | `app/chamados/tests/e3_c8b_apoio.py:124` |
-| `test_memo_avulso_nao_contamina_nem_e_contaminado_pela_carga` | `app/chamados/services/carga_pergunta_viva.py:91` |
-| `test_recorte_exato_de_ausencias_inclusive_sobreposicao_e_range_malformado` (2 subcasos) | `app/chamados/services/carga_pergunta_viva.py:91` |
-| `test_slot_hora_noturno_alimenta_grade_vinculo_e_plantio_reais` | `app/chamados/services/carga_pergunta_viva.py:91` |
-| `test_testemunha_N1_N4_leituras_constantes_e_mesmo_veredito` | `app/chamados/services/carga_pergunta_viva.py:91` |
-| `test_testemunhas_de_materializacao_com_e_sem_carga` (5 subcasos) | `app/chamados/services/carga_pergunta_viva.py:91` |
-| `test_tranca_carregada_e_mesmo_c6` | `app/chamados/services/carga_pergunta_viva.py:91` |
-| `test_turno_textual_fechado_e_trilha_com_e_sem_carga` (3 subcasos) | `app/chamados/services/carga_pergunta_viva.py:91` |
-| `test_RED_CF_recebe_instante_e_avulso_conserva_borda` | `app/chamados/services/carga_pergunta_viva.py:91` |
-| `test_RED_geradora_estrangeira_mesmo_carregador` | `app/chamados/services/carga_pergunta_viva.py:91` |
-| `test_BR1_RED_plano_le_so_perguntas_candidatas` | `app/chamados/services/raiox.py:171` |
-| `test_R1_RED_plano_todos_le_cada_pergunta_no_maximo_uma_vez` | `app/chamados/services/raiox.py:171` |
-| `test_BR5_MORDE_dois_instantes_de_selecao` | `app/chamados/services/raiox.py:173` |
-| `test_BR5_MORDE_universo_inicialmente_vazio` | `app/chamados/services/raiox.py:173` |
-| `test_RED_tranca_nao_le_o_dia_civil_da_conversa` | `app/chamados/tests/test_e1_v9.py:426` |
-| `test_RED_S143_retira_avulso_com_memo_do_ato_sem_aquecer_cargas` | `app/chamados/tests/test_e4b_classe_e_memoria.py:344` |
-| `test_RED_snapshot_e_copia_nao_aquece_fonte_e_app_segue_fresco` | `app/chamados/tests/test_e4b_classe_e_memoria.py:344` |
-| `test_RED_snapshot_restaura_contexto_no_erro` | `app/chamados/tests/test_e4b_classe_e_memoria.py:344` |
-| `test_RED_C7_nao_herda_consulta_externa` | `app/chamados/tests/test_e4b_classe_e_memoria.py:344` |
-| `test_RED_C7_rele_reabertura_apos_cargas` | `app/chamados/tests/test_e4b_classe_e_memoria.py:344` |
-| `test_RED_C7_rele_tranca_apos_cargas` | `app/chamados/tests/test_e4b_classe_e_memoria.py:344` |
-| `test_RED_sem_mudanca_duas_leituras_para_tres_perguntas` | `app/chamados/tests/test_e4b_classe_e_memoria.py:344` |
-| `test_RED_tranca_restaura_contexto_na_recusa_e_no_erro` | `app/chamados/tests/test_e4b_classe_e_memoria.py:490` |
-| `test_RED_tranca_unica_cobre_duas_cargas_sem_colapsar_instancias` | `app/chamados/tests/test_e4b_classe_e_memoria.py:490` |
-| `test_mutantes_mordem_no_assert_pretendido` (`tranca_volta_avulsa`, `tranca_so_ancoradas`) | `app/chamados/tests/test_e4b_classe_e_memoria.py:490` |
-| `test_RED_costura_rele_o_dono_sob_a_trava` | `app/chamados/tests/test_porta_confere_trava_entrega.py:37` |
-| `test_RED_fechar_rele_o_dono_sob_a_trava` | `app/chamados/tests/test_porta_confere_trava_entrega.py:37` |
-| `test_RED_plantio_rele_o_dono_sob_a_trava` | `app/chamados/tests/test_porta_confere_trava_entrega.py:37` |
-| `test_RED_orfas_rele_o_dono_sob_cada_trava` | `app/chamados/tests/test_porta_confere_trava_entrega.py:37` |
-| `test_veredito_entrega_ao_c20_o_dono_carregado_sob_a_trava` | `app/chamados/tests/test_porta_confere_trava_entrega.py:46` |
-| `test_nenhuma_reducao_de_pergunta_viva_fora_de_fio_vivo` | `app/chamados/services/competencia_trancada.py:404` |
-| `test_quem_le_a_tranca_em_producao` | `app/chamados/tests/test_o44_tranca_nao_barra_o_toque.py:370–404` |
-| `test_TETO_json_loads_por_pergunta` | `app/chamados/services/raiox.py:174` |
-| `test_custo_motivos_mistos_empresas_e_competencias` | `app/chamados/juizes.py:1250` |
-
-O RED novo exige duas consultas sem arquivo, igualdade de custo entre 5 e 50 perguntas com arquivo e os conjuntos corretos de créditos. `app/chamados/tests/test_arquivo_competencia.py:225`.
-
-A asserção do avulso passou a conferir também o novo argumento exato `perguntas=[p]`, em `app/chamados/tests/test_e2_tarefa_do_dia.py:1222`.
-
-## Seis defeitos a plantar
-
-| Arquivo e linha | Trecho literal → troca | Caso que deve cair |
-|---|---|---|
-| `app/chamados/services/raiox.py:173` | `pk__in=[p[5] for p in linhas if p[6]]` → `pk__in=[p[5] for p in linhas]` | RED novo, teto de duas consultas |
-| `app/chamados/services/raiox.py:178` | `_vivas = [p[:6] for p in linhas if p[5] not in excluidas]` → `_vivas = [p[:6] for p in linhas]` | RED novo, crédito arquivado indevido |
-| `app/chamados/services/raiox.py:170` | `mes_absoluto__lte=mes_civil + 1` → `mes_absoluto__lte=mes_civil` | RED novo, corte que atravessa mês civil |
-| `app/chamados/juizes.py:1253` | Bloco `da_vez.update({('arquivo', e, m, a): em ...})` → consulta individual por chave de `faltam_arquivo`, conforme abaixo | `test_custo_motivos_mistos_empresas_e_competencias` |
-| `app/chamados/juizes.py:1380` | `dias_trancados(pares, perguntas=perguntas)` → `dias_trancados(pares)` | `test_RED_05_resgate_individual_e_segunda_passada` |
-| `app/chamados/services/competencia_trancada.py:404` | `fio_vivo(d.perguntas.all())` → `any(pergunta_viva(q) for q in d.perguntas.all())`, ajustando o import correspondente | `test_nenhuma_reducao_de_pergunta_viva_fora_de_fio_vivo` |
-
-Troca literal do quarto mutante:
-
-```python
-        da_vez.update({('arquivo', e, m, a): em for e, m, a, em in CompetenciaArquivada.objects.filter(
-            empresa_id__in={k[1] for k in faltam_arquivo}, mes__in={k[2] for k in faltam_arquivo}, ano__in={k[3] for k in faltam_arquivo}
-        ).values_list('empresa_id', 'mes', 'ano', 'arquivado_em')})
-```
-
-Por:
-
-```python
-        for ka in faltam_arquivo:
-            da_vez[ka] = CompetenciaArquivada.objects.filter(
-                empresa_id=ka[1], mes=ka[2], ano=ka[3]).values_list(
-                    'arquivado_em', flat=True).first()
-```
-
-Morte dos seis mutantes [nao verificado]. Certificação pendente do Code e do opus verificador.
-
-_8765 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8766 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
