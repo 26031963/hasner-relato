@@ -1,7 +1,79 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 16:08** · publicado em **30/12/2026 16:11** (UTC-3)
+> Ultima resposta processada: **30/12/2026 17:05** · publicado em **30/12/2026 17:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 17:05 · sessao 4024a9f91f98 · ESPERA-O-ATESTADO · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 6 | proximo: dossie Codex | onde: app/chamados/services/tarefa_do_dia.py:815
+
+(1) DONO — Segue. O corte emenda expressamente o criterio anterior de dono por acao alcancavel. A L-129 continua respeitada. app/docs/CORTES.md:841; app/docs/LEIS.md:151.
+
+(2) FRASE — Segue. Publicar o prazo pelo juiz atende a regra do leitor unico. app/docs/LEIS.md:60; app/folha/retrato_folha.py:606.
+
+(3) NADA SE PERDE — Segue. As prioridades existentes e a retencao podem ser conservadas. app/chamados/services/tarefa_do_dia.py:785; app/folha/fora_da_folha.py:119.
+
+(4) COBRANCA — Segue. Cobrar todos seleciona pelo verbo `cobrar` do chamado. app/chamados/views_cobrar.py:175.
+
+OBS 1 — Distinguir dono de porta alcancavel. O vigia conta as rotas publicadas pelo juiz. app/chamados/services/vigia_fio.py:644.
+OBS 2 — O proprio dia do vencimento ainda vale. O escalonamento ocorre depois do prazo, na rotina das 08:41. app/ponto/services/ausencia.py:1456; app/config/crons.py:791.
+OBS 3 — O dossie deve cobrir a frase nos dias mistos e quando ha somente esse dono. app/folha/retrato_folha.py:581; app/folha/retrato_folha.py:1293.
+OBS 4 — Conferir a gaveta compartilhada com a Resolver, prevista na FOLHA-GESTAO-ETAPA-4, sem duplicar regra. app/docs/CORTES.md:3785.
+OBS 5 — A abertura abaixo de 10 foi autorizada expressamente. A estratificacao, os 6 dias, os 3 colabs e os 0 minutos constam do aval, sem conferencia independente [nao verificado]. CLAUDE.md:214; CLAUDE.md:264.
+OBS 6 — A vez da PARCIAL-NAO-E-DIA e o registro do botao de anexar no BACKLOG [nao verificado].
+
+Rito compativel com mao unica, incluindo RED-CERTO, censos, suite certificada e leitura final. CLAUDE.md:163; .claude/skills/codex-e-agentes/SKILL.md:22; .claude/skills/suite-e-pistas/SKILL.md:46.
+
+## 30/12 17:04 · sessao 686ecbef91cc · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 6 | proximo: prova da 2B e brief da ausencia; causa em paralelo | onde: CLAUDE.md:175 [nao verificado]
+
+**1. O280 — VERDE.** Teto de 37 testes expressamente liberado. A prova do dinheiro antes e depois respeita a L-110 e o aval de origem. app/docs/CORTES.md:3876-3877,4014.
+
+- Obs. 1 — Usar o mesmo banco e horário nas duas rodadas e medir também o tempo da batida e do recálculo. Resultado financeiro e recontagem das 32 sobras [nao verificado]. app/docs/CORTES.md:3877.
+
+**2. Ausência — VERDE.** A lista única atende à LEI-AKITA 2. A recusa no pedido do chat preserva o escritor comum às demais portas. CLAUDE.md:14-16, app/ponto/views.py:2525-2527, app/ponto/services/checar_ausencia.py:46.
+
+- Obs. 2 — Reconsultar a situação gravada sob a ordem de travas existente, antes da escrita. Impacto em colaboradores e minutos [nao verificado]. app/ponto/services/ausencia.py:118-128,505.
+
+**3. Botões — VERDE.** Os novos tetos e a volta adicional estão liberados pelo aval fornecido. O programa antigo recusa pedido sem `pergunta`. app/core/views_ia.py:889-891.
+
+- Obs. 3 — A confirmação do botão deve viajar sem `pergunta=sim`, inclusive durante a troca de versões. app/core/views_ia.py:889-895.
+- Obs. 4 — Exigir opus final com APROVA-DIFF, prova de concorrência e smoke nas duas cascas. app/docs/CORTES.md:3973, CLAUDE.md:177, .claude/skills/front-ui/SKILL.md:15-16.
+
+**4. Causa, itens (3) e (4) — VERDE.** A separação, os tetos e a prioridade do português seguem o aval fornecido e preservam o escopo original. app/docs/CORTES.md:4081-4082.
+
+- Obs. 5 — Traduzir somente na apresentação, preservando inclusive a frase lavrada e as notas de recusa. app/chamados/services/lista_resolver_lavrada.py:176-177, app/chamados/services/materializacao.py:1998-2007. Manter a prova de navegador em 1366 e 375. app/docs/CORTES.md:4093.
+
+**Rito comum — Conforme.** Suite certificada, conferência elo a elo e merge com deploy no mesmo ato. app/docs/CORTES.md:4066, app/docs/LEIS.md:135, .claude/skills/suite-e-pistas/SKILL.md:18-27.
+
+- Obs. 6 — Registro do aval novo na cópia, identidade Git e provas executadas nas árvores candidatas [nao verificado].
+
+## 30/12 17:03 · sessao 5264ed22d84e · AUSENCIA-UMA-VIGENTE · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: dossie | onde: app/folha/export.py:143
+
+(1) **Sem divergência.** A regra é coerente com a definição de falta da L-088 e com o desconto de pontualidade da L-093. A rubrica 8069 já soma atraso e saída antecipada. app/docs/LEIS.md:122, app/docs/LEIS.md:113, app/folha/export.py:470.
+
+(2) **Sem divergência.** A autoridade compartilhada atende à L-002. O censo deve incluir os leitores que classificam pelo tipo. app/docs/LEIS.md:60, app/ponto/status_dia.py:325.
+
+(3) **Sem divergência.** A emenda é restrita aos dois tipos autorizados. app/folha/tests/test_falta_coberta_por_abono.py:127.
+
+(4) **Sem divergência.** Vigência por competência da empresa e preservação da guardada são coerentes com a regra anterior. app/docs/LEIS.md:839, app/folha/export.py:134.
+
+(5) **Sem divergência.** A lista ao DP para casos sem par fechado respeita a L-099. app/docs/LEIS.md:124.
+
+(6) **Sem divergência.** A porta existente permite recalcular por colaborador. app/ponto/services/fechamento.py:654, app/ponto/services/fechamento.py:761.
+
+**O157:** sim. O literal diz: “para o art.130 contam falta + suspensao; atraso e saida antecipada sao parciais e NAO entram”. app/docs/BACKLOG.md:1628.
+
+**Observações**
+
+1. A abertura abaixo de dez pessoas está expressamente autorizada no corte fornecido. CLAUDE.md:214. Registro do novo aval na cópia [nao verificado].
+2. Preservar a palavra “Sem turno pareado” onde a L-102 se aplica. app/docs/LEIS.md:130.
+3. Conferir o horizonte por empresa antes do pouso. Situação efetiva das competências [nao verificado]. app/folha/export.py:129.
+4. O dado fornecido informa presença de batidas. Quantidade de dias sem par fechado [nao verificado].
+5. Recalcular somente em competência aberta, com reversão prévia, integridade da exportada, prova de frota e medida da porta após a regravação. .claude/skills/dinheiro-e-exportacao/SKILL.md:20, .claude/skills/dinheiro-e-exportacao/SKILL.md:30.
 
 ## 30/12 16:08 · sessao 14037555f9ef · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -955,66 +1027,4 @@ Resultados da suíte, mutantes, navegador e contagem de pessoas reais com zero c
 
 **Plano estimado:** 208 linhas de testes no passo 1 e 193 no passo 2 [nao verificado]. Nomes dos RED, oito mutantes por passo e divisão de custos encaminhados ao agente principal. [nao verificado]
 
-## 30/12 15:46 · sessao daf9c4f1259b · - · - · origem=Ronald (tmux)
-
-- Painel fixo concentrado em `app/templates/colaboradores/vincular.html:128-172`, chamado pela linha `partials/vinculo_row.html:2-4`. Remover `carregarPainel` e seu ouvinte exclusivo, preservando `abrirModalAgenda` (`vincular.html:175-203`), pela L-111 (`app/docs/LEIS.md:139`).
-- Gaveta existente suporta largura responsiva, processamento HTMX e cancelamento de aberturas antigas (`app/templates/core/_drawer_generico.html:13-52`). Fechamento dispara `drawer:fechou`, sem confirmação de alterações (`:87-101`). Data digitada fica na lista da obra conforme aval.
-- Camadas atuais: agenda 9000, editor 9500, backdrop 10998, gaveta 10999 (`agenda_modal.html:8`, `agenda_edit_dia.html:8`, `_drawer_generico.html:3-4`). Proposta agenda 11000, editor 11001. Esc em captura, com checagem do modal superior e interrupção da propagação, evita três fechamentos (`agenda_modal.html:184-194`, `agenda_edit_dia.html:143-161`).
-- Posto e escala substituem `#row-cid`; folga usa `hx-swap="none"` (`painel_vinculo.html:127-130,151-154,200-202`). Folga retorna somente toast no HTMX (`app/colaboradores/views.py:315-323`). Ouvinte deve tratar também `htmx:afterRequest`, mantendo atualização da barra e gaveta, e reconsultar lista no fechamento. Recusa HTTP 200 também merece releitura do gravado (`views.py:285-286,449-469,561-566`).
-- Preservar os testes do calendário (`test_ui_vinculo_mostra_calendario.py:369,389-404,438-460`) e teclado/data (`test_smoke_data_digitada.py:51,89-120`), mudando carregador da página Vincular para clique real da gaveta. Censo dos outros carregadores permanece (`test_ui_vinculo_mostra_calendario.py:466-499`). [nao verificado]
-- Estimativa passo 2: 81 linhas produto, 166 teste [não verificado]. Arquivos propostos `vincular.html`, `vinculo_row.html`, `views.py`, `agenda_modal.html`, `agenda_edit_dia.html`, os dois testes existentes e novo `test_ui_vinculo_gaveta.py`. [nao verificado]
-- RED propostos: abertura e largura 375, três gravações com atualização da linha/gaveta/números e estado APP, recusa preservada, linha excluída somente ao fechar, empilhamento/Esc e resposta tardia sem reabrir gaveta [não verificado].
-- Oito mutantes propostos: painel fixo persiste, HTMX não processado, APP omitido, folga sem atualização, números velhos, linha some cedo, modal atrás da gaveta, Esc fecha todas as camadas [não verificado].
-
-## 30/12 15:46 · sessao a4c4cb6614ca · - · - · origem=Ronald (tmux)
-
-- Sete endereços antigos lidos em `app/colaboradores/views.py:51-70`. Montadores em `app/templates/colaboradores/vincular.html:39-44,54-58,65,71,77,83,117`; paginação em `app/templates/colaboradores/partials/vinculos_tabela.html:11,16`.
-- Entradas externas pelo menu (`app/templates/base.html:152`), ficha (`app/templates/colaboradores/partials/painel_colaborador.html:170`), Cadastro x Realidade (`app/escala/services/cadastro_realidade.py:13,810-876,922,1165`) e Resolver (`app/chamados/views_resolver.py:107-112`).
-- Posto e escala devolvem HTML de `#row-CID` com toast, inclusive recusas (`app/colaboradores/views.py:447-486,515-573`). Nos três construtores dessa resposta falta `app_status`, fazendo a linha mostrar Pendente (`app/templates/colaboradores/partials/vinculo_row.html:39-45`).
-- Folga responde HTMX 200 vazio com toast, sem linha (`app/colaboradores/views.py:315-323`). Agenda devolve JSON, recarrega os modais e não devolve linha (`app/colaboradores/views.py:2639-2768`; `app/templates/colaboradores/partials/agenda_edit_dia.html:154-236`).
-- A linha precisa permanecer enquanto a gaveta estiver aberta, pois os formulários de posto e escala usam seu ID como alvo HTMX (`app/templates/colaboradores/partials/painel_vinculo.html:127-130,151-154`).
-- HTML novo vale imediatamente, Python velho até HUP. A barra nova pode perder contexto e filtros novos serão ignorados pelas views antigas. Conservar contrato de URL e função de abertura para abas antigas. Deploy único, HUP nas três cascas, espera dos workers antigos e uma rota por casca (`app/docs/INFRA.md:50-55,74-95`; `bin/deploy.sh:331-351,388-397`). Falha real em produção [nao verificado].
-
-## 30/12 15:45 · sessao 534c38ca3dea · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 2 | proximo: colher prova na pista e seguir pouso | onde: app/chamados/views_resolver.py:614
-
-**PEÇA 1 — Aviso da escala**
-
-1. Na gaveta comum, somente HE, Batida e Escala pedem o quadro. O mesmo juiz decide se acende. O ADMIN conserva sua entrada própria. app/chamados/views_resolver.py:95,547,614
-
-2. Conta refeita à mão em dias elegíveis. app/escala/services/escala_descreve.py:40-66; app/ponto/janela_he.py:41-70
-   - Origem, 10–22 contra 07–19: ambos −180 min, 12/12 deslocados conforme o dado fornecido.
-   - Noturno, 19–07 contra 22–10: ambos +180 min, incluindo a virada da data.
-   - Sem saída ou folga trabalhada: dia excluído.
-   - Exatamente 60 minutos nas duas pontas: dia bom.
-   - Dois deslocados entre quatro ruins: metade exata, frase comum. app/chamados/views_resolver.py:98-103
-
-3. Os seis campos anteriores conservam suas fórmulas. Acrescentou-se `deslocado`. app/escala/services/escala_descreve.py:22,45-69
-   - Leitores de produto: botão ADMIN, quadro ADMIN e novo quadro comum. app/chamados/views_resolver.py:80,95,126,547
-   - Demais referências: registro do juiz e testes. app/core/juizes.py:1350; app/escala/tests/test_escala_descreve.py:28; app/chamados/tests/test_escala_botao_admin.py:38
-
-4. Consulta separada pelo `hx-trigger="load"`. Exceção de leitura devolve vazio. Autorizar segue pela porta existente. app/templates/chamados/partials/_resolver_pessoa.html:29; app/chamados/views_resolver.py:122-133,719
-   - A rota exige login, acesso à Resolver e pessoa visível. app/chamados/views_resolver.py:49-64,119-125
-
-5. Aplicar, Vincular e Folgas conservam os predicados anteriores. Aplicar exige gestor sem recorte por posto. app/chamados/views_resolver.py:109-115; app/escala/views.py:828
-   - Sem os três botões, sai a frase literal do aval. app/templates/chamados/partials/_resolver_quadro_escala.html:10
-   - O DP padrão ainda depende da obra da porta da Resolver. Nesta cópia exige-se `ver_saude_sistema`. app/colaboradores/mixins.py:368,402; app/docs/CORTES.md:3847. Conta real do DP [nao verificado].
-
-6. Pela Folha vale a mesma condição. Zero casos na abertura normal dispensa o aviso. app/chamados/views_resolver.py:548-552,574,614
-   - **Fila 1:** conferir zero casos vivos ao revisitar HE já decidida. `olhar` pode preencher `caso` mesmo com `casos` vazio. app/chamados/views_resolver.py:564-574; app/chamados/services/resolver_he.py:45-52 [nao verificado].
-
-**PEÇA 2 — Duas linhas no alto**
-
-7. Os ganchos de atualização, total e plural foram preservados. A reconciliação continua substituindo o conteúdo da lista e decrementando a contagem. app/templates/chamados/resolver.html:29,89; app/templates/chamados/partials/_js_resolver.html:94-98,152,443-445
-   - Flex com quebra de linha nos dois lados, inclusive sem botão. Prova visual em 1366 e 375 [nao verificado]. app/templates/chamados/resolver.html:27-33,75-92; app/core/tests/test_smoke_resolver.py:29-57
-
-8. Processo antigo sem `carregar_quadro_escala` pula a resolução do endereço novo. A gaveta comum abre. app/templates/chamados/partials/_resolver_pessoa.html:26-30
-   - **Fila 2:** no ADMIN antigo, o título pode ficar vazio durante a troca, pois o template novo espera `frase`. app/templates/chamados/partials/_resolver_quadro_escala.html:2 [nao verificado].
-
-9. Contraexemplo calculado: oito dias previstos 10–22, observados 12–20. Acende 8/8, deslocados 0, frase comum. app/escala/tests/test_escala_descreve.py:53-61
-   - Outro consumidor afetado pela frase: quadro aberto pelo botão roxo do Espelho. app/colaboradores/views.py:2301-2303; app/chamados/views_resolver.py:77-116
-
-Nenhum bloqueio demonstrado pelo princípio do CLAUDE.md:167-172. Testes, tempos reais, navegador e transição entre processos [nao verificado]. Diffs fornecidos no pedido usados para comparação, histórico Git indisponível [nao verificado]. [nao verificado]
-
-_8855 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8858 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

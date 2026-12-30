@@ -95,7 +95,7 @@ core/tests/test_selo_diagrama_do_codigo.py regenera os dois e compara.
 | familia | perguntas juiz/sem | fora_de_autoridade | sem chamar | chama e deriva | nao sei | proibidos | selos |
 |---|---|---|---|---|---|---|---|
 | celula/precedencia | 10/0 | 0 | 0 | 0 | 0 | 3 | 2 |
-| turno/marcos | 16/0 | 0 | 0 | 0 | 0 | 3 | 1 |
+| turno/marcos | 17/0 | 0 | 0 | 0 | 0 | 3 | 1 |
 | ausencia/ferias | 17/0 | 0 | 0 | 0 | 0 | 6 | 4 |
 | chamado | 24/0 | 0 | 0 | 0 | 0 | 3 | 13 |
 | feriado/prazo | 6/2 | 11 | 8 | 2 | 1 | 4 | 1 |
@@ -126,6 +126,7 @@ core/tests/test_selo_diagrama_do_codigo.py regenera os dois e compara.
 - padroes proibidos: 3, varridos pelo selo da familia
 - selos: ponto/tests/test_contract_juiz_turno.py
 - perguntas:
+  - o vao entre dois blocos continua a mesma jornada? -> `ponto/turnos.py::vao_da_jornada` · registro 0
   - a que turno (data_turno) pertence a batida? -> `ponto/turnos.py::turnos_do_colab` · registro 0
   - a proxima batida e entrada ou saida? -> `ponto/turnos.py::proximo_tipo_de` · registro 0
   - o tipo gravado deve virar (flip)? -> `ponto/turnos.py::decidir_tipo_estrito` · registro 0

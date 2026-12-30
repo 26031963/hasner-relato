@@ -42,6 +42,7 @@ esperam migrar -- a lista so encolhe).
 | o tipo gravado deve virar (flip)? | `ponto/turnos.py::decidir_tipo_estrito` |
 | o turno previsto cruza a meia-noite? | `escala/servico_jornada.py::turno_cruza_meia_noite` |
 | o vao entre batidas foi intervalo? | `ponto/turnos.py::intervalos_do_turno` |
+| o vao entre dois blocos continua a mesma jornada? | `ponto/turnos.py::vao_da_jornada` |
 | quais sao os marcos previstos do dia? | `escala/models.py::EscalaColaborador.marcos_do_dia` |
 | que lembrete de fim de turno esta na hora? | `ponto/turnos.py::lembrete_fim_turno` |
 | que marco previsto a batida ocupa? | `escala/utils.py::_match_marcos` |
@@ -193,7 +194,7 @@ esperam migrar -- a lista so encolhe).
 | familia | juizes | sem juiz | pendentes |
 |---|---|---|---|
 | `batida` | 5 | 2 | 0 |
-| `turno/marcos` | 16 | 0 | 0 |
+| `turno/marcos` | 17 | 0 | 0 |
 | `celula/precedencia` | 10 | 0 | 0 |
 | `escala` | 4 | 0 | 0 |
 | `ausencia/ferias` | 17 | 0 | 0 |
@@ -202,4 +203,4 @@ esperam migrar -- a lista so encolhe).
 | `feriado/prazo` | 6 | 2 | 11 |
 | `tela` | 14 | 1 | 105 |
 | `portas` | 1 | 0 | 122 |
-| **total** | **107** | **5** | **238** |
+| **total** | **108** | **5** | **238** |
