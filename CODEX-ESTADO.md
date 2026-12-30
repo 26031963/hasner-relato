@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 01:00** · publicado em **30/12/2026 01:03** (UTC-3)
+> Ultima resposta processada: **30/12/2026 01:07** · publicado em **30/12/2026 01:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 01:07 · sessao 50909a99e59b · GESTAO-DE-CAMPO-PAGINA-UNICA-F3 · construtor · origem=Code
+
+RESUMO: achado | proximo: executar RED, mutantes e suite pelo Code | onde: app/core/views_supervisao_campo.py:223
+
+Servidor construído na cópia, com criação atômica da conta e vínculo, reativação, busca e situação dos supervisores. `app/colaboradores/services/contas_setores.py:407,437`, `app/core/views_supervisao_campo.py:73,204,223`.
+
+### Numstat contra a base
+
+| Arquivo | Entram | Saem |
+|---|---:|---:|
+| colaboradores/services/contas_setores.py | 48 | 6 |
+| core/views_supervisao_campo.py | 61 | 5 |
+| core/urls.py | 1 | 0 |
+| colaboradores/tests/test_contas_setores_escritor.py | 11 | 0 |
+| core/tests/test_supervisao_campo.py | 149 | 1 |
+| **Produto** | **110/110** | 11 |
+| **Testes** | **160/160** | 1 | [nao verificado]
+
+### RED-CERTO — mutantes propostos
+
+| RED | Trecho literal e troca do mutante | Teste que deve pegar | [nao verificado]
+|---|---|---|
+| R1 | Trocar `_codigo` por `_consumir_codigo` em `codigo_previsto`. `app/colaboradores/services/contas_setores.py:137` | `app/core/tests/test_supervisao_campo.py:718` |
+| R2 | Retirar `_definir_pessoa(...)` do corpo decorado por `@_ato` e executá-la numa transação posterior à criação. `app/colaboradores/services/contas_setores.py:425` | `app/colaboradores/tests/test_contas_setores_escritor.py:71` |
+| R3 | Trocar `tem_acao(request.user)` por `tem_acao(request.user, 'editar_gestao_de_campo')`. `app/core/views_supervisao_campo.py:224` | `app/core/tests/test_supervisao_campo.py:740` |
+| R4 | Remover `linha.revisao != revisao` ou trocar `esperado=esperado or ''` por `esperado=None`, em mutantes separados. `app/colaboradores/services/contas_setores.py:218,445` | `app/core/tests/test_supervisao_campo.py:747` |
+| R5 | Trocar `if viva is None:` por `if True:`, forçando a criação. `app/colaboradores/services/contas_setores.py:444` | `app/core/tests/test_supervisao_campo.py:756` |
+| R6 | Trocar `situacao_exibida.palavra(pessoa, dia=timezone.localdate(agora))` por `pessoa.situacao`. `app/colaboradores/services/contas_setores.py:431` | `app/core/tests/test_supervisao_campo.py:769` |
+| R7 | Acrescentar `cpf` ao `values_list` e ao dicionário devolvido. `app/core/views_supervisao_campo.py:216` | `app/core/tests/test_supervisao_campo.py:781` |
+| R8 | Sobrescrever `carga['motivo']` com `carga['situacao']` quando preenchida. `app/core/views_supervisao_campo.py:75-80` | `app/core/tests/test_supervisao_campo.py:791` |
+| R9 | Retirar `afastados=afastados` da chamada a `palavra`, provocando consulta individual. `app/core/views_supervisao_campo.py:77` | `app/core/tests/test_supervisao_campo.py:806` |
+| R10 | Remover a comparação da revisão e, em mutante separado, a recusa explícita da conta ativa. `app/colaboradores/services/contas_setores.py:218,449` | `app/core/tests/test_supervisao_campo.py:822` |
+
+### Conferência e saldo
+
+- A consulta acrescentada à página é `afastados_hoje`, coletiva. A lista de destinos dispensa essa consulta. O teto de 16 permanece no teste. `app/core/views_supervisao_campo.py:73,109`, `app/core/tests/test_supervisao_campo.py:441`.
+- Contrato escolhido para a tela seguinte: `supervisor` no POST é o PK da pessoa. `app/core/views_supervisao_campo.py:243`.
+- **Achado fora da lista:** o classificador estático de portas ainda precisa reconhecer `tem_acao(request.user)` sem argumentos como guarda de superusuário. `app/core/portas_da_tela.py:85`.
+- Asserções dos testes antigos preservadas. Os dez RED foram acrescentados nos dois arquivos autorizados. `app/core/tests/test_supervisao_campo.py:686`, `app/colaboradores/tests/test_contas_setores_escritor.py:71`.
+
+AST dos cinco arquivos e `git diff --check` conferidos. Execução dos RED, mutantes, contagem real de consultas e suíte **[nao verificado]**, conforme o rito solicitado. [nao verificado]
+
+Tela, templates e interação dos três quadros ficam para as passadas seguintes.
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 01:00 · sessao 5c98e60480bc · UNIFORMES · construtor · origem=Code
 
@@ -1761,48 +1807,4 @@ O anexo x_4 não veio separado no dado fornecido. A causa C1 e a reversão foram
 
 PERGUNTAS DE LEI: 2
 
-## 30/12 00:05 · sessao af6881db8c3e · FOLHA-GESTAO-ETAPA-4 · construtor · origem=Code
-
-**Construção entregue na cópia, dentro dos dois tetos.**
-
-### Numstat contra a base `7868c024`
-
-| Arquivo | Entram | Saem |
-|---|---:|---:|
-| `views.py:480` | 1 | 1 |
-| `views_gestao.py:286` | 5 | 4 |
-| `gestao_fechamento.py:53` | 4 | 11 |
-| `test_gestao_situacao.py:85` | 24 | 37 |
-| `test_k6_competencia_entregue.py:123` | 6 | 3 |
-| **Produto** | **10/15** | **16** |
-| **Teste** | **30/30** | **40** | [nao verificado]
-
-### RED-CERTO
-
-- **R1** — A prévia exige `25/09/2026 22:00` tanto na faixa quanto na lista. Mutante: restaurar o `strftime` cru, que exibiria `26/09/2026 01:00`. `test_k6_competencia_entregue.py:123`, `views.py:480`.
-- **R2** — A abertura normal e por motivo exige zero chamadas ao serviço. Em colunas, exige uma. Mutante: recolocar a chamada antes do `if colunas`. `test_gestao_situacao.py:189`, `views_gestao.py:286`.
-
-### Perguntas antigas preservadas
-
-| Teste em `test_gestao_situacao.py` | Pergunta substituta | [nao verificado]
-|---|---|
-| R1_3, linha 85 | As sete pessoas das colunas. |
-| R1_4, linha 90 | Um pendente. |
-| R1_5, linha 99 | Três com turno aberto e dois aprovados. |
-| R1_7, linha 127 | Âncora ausente na tela normal, uma e depois zero nas colunas. |
-| R1_8, linha 145 | Ausência de âncora em Todas. |
-| R1_9, linha 155 | Zero aprovados nas colunas. |
-| R1_12, linha 189 | Números da tela e chamadas ao serviço. |
-| R4_5, linha 224 | Total, pendentes e ausência de pessoas sem escala. |
-| R1_14, linha 308 | Sete pessoas, com partição 5/1/1. |
-| Sem escala, linha 406 | Seis pessoas sem escala e ausência da consulta descartada. |
-
-### Leitores restantes
-
-- Removidos `PARTICAO`, `somente_vigencia` e os contadores órfãos. Permanece o contador `universo`, consumido pelo filtro. `gestao_fechamento.py:53`, `:92`, `views_gestao.py:306`.
-- Preservada a leitura individual. `views_gestao.py:215`.
-- Fora do corte, permanece `somente_vigencia` no carregador de escalas e seu teste próprio. `escala/alimentacao.py:111`, `escala/tests/test_carregadores_contrato.py:164`. Os demais achados do anexo x_2 continuam na fila [nao verificado].
-
-**Verificação local:** sintaxe dos cinco arquivos e `git diff --check` passaram. Suíte, RED executado, mutantes e equivalência visual ficam para a sessão e o verificador [nao verificado]. [nao verificado]
-
-_8622 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8623 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

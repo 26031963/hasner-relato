@@ -29616,3 +29616,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:01 colhido UNIFORMES construtor_5/r.rc (01:00 rc=0): o filtro deixa de empilhar páginas; 1 linha de produto (660 de 700) e teste em 600 de 600
 - 01:01 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_f2/r.rc (00:56 rc=0): htmx do nosso servidor nas duas molduras, 2 de 20 e 58 de 60
 - 01:01 colhido CENTRAL-DE-ACAO-LISTA-F5 arquivo_mes/conferencia/r.rc (00:58 rc=0): contrato do arquivo por mês reduzido de 710 e 920 para 400 e 500; a causa dos 164 foi curada em 23/10 (app/chamados/reconciliador.py:1025) e o comando que limpa os 166 já existe
+- 01:05 DESPACHO PWA-FILA-OFFLINE-400: pedido da fatia 1 (teste sem rede e identidade) -> sessão, pronto | construção -> Codex, na vaga que abrir depois da passada em curso da F3
+- 01:05 DESPACHO O280: pedido da fatia 3 (pausa e janela) -> sessão, pronto | construção -> Codex, assim que a prova da fatia 2 sair verde (V3-PRIMEIRO-BLOCO-2912-2135, item (6))
+- 01:05 CENTRAL-DE-ACAO-LISTA-F5: a fatia 2 sobe em dois pousos: primeiro o arquivo do htmx (c95538870, elo do c54), depois as duas molduras (9b13d213f), porque a página só pode citar arquivo já publicado
+- 01:05 CENTRAL-DE-ACAO-LISTA-F5: dois testes do Mais e a lista do dia civil derrubariam a suíte do c54; acertados em 09eabd625, só teste
+- 01:06 DESPACHO CENTRAL-DE-ACAO-LISTA-F5 fatia 3: dossiê -> Codex leitura | construção -> Codex, depois das contas e da F3
+- 01:07 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 construtor_p1/r.rc (01:07 rc=0): o servidor do Habilitar ficou pronto, 110 de 110 e 160 de 160 linhas; falta a sessão provar
+- 01:08 colhido CENTRAL-DE-ACAO-LISTA-F5 r_f1/r.rc (01:08 rc=1): o lote sem contagem está certo e os 4 defeitos foram pegos; os 2 vermelhos eram testes dos botões da Resolver, já curados no topo do comboio, e a prova desse grupo foi refeita lá em r_f1b
+- 01:08 colhido CENTRAL-DE-ACAO-LISTA-F5 volta_c54/r.rc (01:08 rc=2): só esperava a prova acima; rearmada atrás de r_f1b
