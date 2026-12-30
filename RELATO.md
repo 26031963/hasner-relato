@@ -20079,6 +20079,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 01:14:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:43ecfec28d (1390 car., na trilha privada)
+
 **30/12 00:51:50 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:97f208d262 (1814 car., na trilha privada)
 
 **30/12 00:30:19 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fe2aaa88ed (696 car., na trilha privada)
@@ -29624,3 +29626,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:07 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 construtor_p1/r.rc (01:07 rc=0): o servidor do Habilitar ficou pronto, 110 de 110 e 160 de 160 linhas; falta a sessão provar
 - 01:08 colhido CENTRAL-DE-ACAO-LISTA-F5 r_f1/r.rc (01:08 rc=1): o lote sem contagem está certo e os 4 defeitos foram pegos; os 2 vermelhos eram testes dos botões da Resolver, já curados no topo do comboio, e a prova desse grupo foi refeita lá em r_f1b
 - 01:08 colhido CENTRAL-DE-ACAO-LISTA-F5 volta_c54/r.rc (01:08 rc=2): só esperava a prova acima; rearmada atrás de r_f1b
+- 01:12 PUXADA PWA-FILA-OFFLINE-400 fatia 1 -> vaga 2, sobre as contas (BATIDA-SEM-REDE-3012-0000)
+- 01:12 ESCOPO-POR-BASE: na prova das contas o código certo saiu vermelho em 9 pontos: a busca de pessoa dentro da gaveta morria no navegador (erro nosso, curado em 3095ea7e0) e três testes estavam desatualizados; prova inteira refeita em r_ab3, com o defeito novo junto
+- 01:12 GESTAO-DE-CAMPO-PAGINA-UNICA-F3: passada 1 gravada em 4fb4bd2e3 sobre as contas; prova r_p1 com 13 defeitos largada
+- 01:12 O280: pedido da fatia 4 escrito em construtor_f4
+- 01:15 colhido O280 r_f2v2/r.rc (01:12 rc=0): prova da volta 2 da fatia 2 VERDE, código certo em três grupos (453, 264 e 293 testes) e os 17 defeitos plantados pegos no teste certo; releitura do verificador largada em verif_f2v2
+- 01:15 PUXADA O280 fatia 3 -> vaga do motor, sobre 8ffe2b0bd (V3-PRIMEIRO-BLOCO-2912-2135 item 6: abre assim que a anterior tem prova verde)
+- 01:15 colhido CENTRAL-DE-ACAO-LISTA-F5 DOSSIE_f3/r.rc (01:11 rc=0): dossiê da Central limpa e rápida VERDE, 0 pergunta de lei, 345 de 350 e 440 de 450 em duas passadas; espera a vaga depois da F3

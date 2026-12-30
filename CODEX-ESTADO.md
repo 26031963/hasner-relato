@@ -1,7 +1,181 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 01:07** · publicado em **30/12/2026 01:08** (UTC-3)
+> Ultima resposta processada: **30/12/2026 01:11** · publicado em **30/12/2026 01:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 01:11 · sessao ccfedd00be02 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | produto 345 | teste 440 | passadas 2 | proximo: brief | onde: app/chamados/views.py:851
+
+Verde para o brief. Tetos estimados e velocidade ainda [nao verificado]. [nao verificado]
+
+## 1. MAPA CURTO
+
+- Entrada pelas rotas `lista` e `painel_gestao`, ambas na mesma view. `app/chamados/urls.py:11,27`
+- A view entrega a montagem dos dados a `montar_contexto_painel`. `app/chamados/views.py:851-873`
+- Tela inteira: `app/templates/chamados/painel_gestao.html:273`.
+- Lista que abre: 25 pessoas agrupadas, com chamados escondidos dentro de cada cartão. `app/chamados/services/painel.py:449-508`, `app/templates/chamados/partials/_lista_resumo.html:27-65`
+- Detalhada: 25 chamados individuais, com mensagens, telefone, SLA e ações. `app/chamados/services/painel.py:342-399`
+- Troca de pílula: altera `f-verbo`, limpa o status e pede outro HTML pelo HTMX. Hoje esse pedido perde o parâmetro `modo`. `app/templates/chamados/painel_gestao.html:461-485`
+- Custo comum: sete contagens SQL, doze contagens das janelas de trabalho e a classificação de todos os vivos, antes da paginação. `app/chamados/services/painel.py:213-280`
+- Classificação: consultas agrupadas de chamados e perguntas, seguidas de laços Python sobre ambos os acervos. `app/chamados/services/raiox.py:72-183`, `app/chamados/services/verbos.py:30-62`
+- Resumo: percorre todos os chamados filtrados, ordena grupos, pagina e materializa objetos da página. Propostas são consultadas em lote. `app/chamados/services/painel.py:464-528`
+- Detalhada: pagina antes de percorrer mensagens. A leitura de `atribuido_a` pode acrescentar consultas individuais. `app/chamados/services/painel.py:98-100,342-399`, `app/templates/chamados/partials/_lista_chamados.html:97-101`
+
+## 2. CENSO
+
+leitores:
+
+- app/chamados/views.py:986 — placar JSON sem filtros.
+- app/core/context_processors.py:108 — placar da barra superior.
+- app/inteligencia/views.py:119 — placar da inteligência.
+- app/chamados/management/commands/auditar_invariantes_chamados.py:1276 — conferência do placar.
+- app/chamados/services/painel.py:230 — classificação da Central.
+- app/chamados/services/resolver.py:51 — classificação da Resolver.
+- app/chamados/services/fila.py:55 — classificação da fila.
+- app/chamados/services/na_fila.py:19 — classificação para inteligência.
+- app/chamados/services/verbos.py:205 — classificação do Raio-X.
+- app/chamados/views_cobrar.py:78,174 — classificação para cobrança.
+- app/chamados/views_arquivar.py:141 — classificação para arquivo em lote.
+- app/chamados/juizes.py:1840 — alcance da ação.
+- app/chamados/management/commands/arquivar_prescritos.py:50 — classificação para arquivo automático.
+- app/api/views_mensageria.py:408,466,1168 — classificação para mensageria.
+- app/colaboradores/services/ficha.py:155 — classificação na ficha.
+- app/core/views_gestao_campo.py:184 — classificação na Gestão de Campo.
+- app/chamados/services/painel.py:365 — mensagens não lidas pelo DP.
+- app/chamados/services/pergunta_no_app.py:134 — mensagens não lidas pelo colaborador.
+- app/chamados/services/verbos.py:48 — classificação do arquivado.
+- app/chamados/views_arquivar.py:182 — universo da gaveta de arquivo.
+- app/chamados/services/janela_colab.py:76 — silêncio na lista do colaborador.
+- app/chamados/models.py:562 — leitura do silêncio vigente.
+
+escritores:
+
+- app/core/management/commands/lavrar_badge_navbar.py:91 — escritor único do PlacarNavbar, executado a cada cinco minutos (`app/config/crons.py:436`).
+- app/chamados/services/verbos.py:30 — produtor da classificação, delegando ao catálogo.
+- app/chamados/catalogo/natureza.py:72 — juiz do verbo.
+- app/chamados/models.py:143 — transição do chamado.
+- app/chamados/models.py:3822 — carimbo da pergunta.
+- app/chamados/services/validacao.py:711,988 — validação e recusa.
+- app/chamados/services/nota.py:75 — criação de mensagens e notas.
+- app/chamados/services/nota.py:132 — carimbo de leitura dos dois lados.
+- app/chamados/views.py:1022 — marca leitura na abertura do fio.
+- app/chamados/views.py:270,1287,1299 — marca leitura pelas demais portas.
+- app/chamados/services/resolver_caso.py:308 — marca leitura na Resolver.
+- app/api/views.py:1188 — marca leitura pelo aplicativo.
+- app/chamados/services/arquivo.py:141 — escritor do silêncio.
+- app/chamados/services/arquivo.py:177 — escritor da retirada do silêncio.
+- app/chamados/views_arquivar.py:29,110 — entradas de arquivamento individual e em lote.
+- app/chamados/views_arquivar.py:60 — entrada para desarquivar.
+
+**Outros consumidores do serviço que devem conservar seu comportamento**
+
+- Resolver, cobrança, arquivo automático, SLA e fila por causa. `app/chamados/services/resolver.py:19`, `app/chamados/views_cobrar.py:157`, `app/chamados/management/commands/arquivar_prescritos.py:38`, `app/chamados/services/sla.py:59`, `app/chamados/services/fila_por_causa.py:150`
+- Navbar, dashboard, Gestão de Campo, ficha e painel operacional. `app/core/context_processors.py:94,155,192`, `app/core/views.py:14`, `app/core/views_gestao_campo.py:19`, `app/colaboradores/services/ficha.py:107`, `app/core/services/painel_op.py:45`
+- Propositor, furos diários, tarefa do dia, cartório, lastro, feriado e mensageria. `app/escala/services/propositor.py:628`, `app/escala/services/furos_diarios.py:195`, `app/chamados/services/tarefa_do_dia.py:396`, `app/ponto/services/cartorio.py:2558`, `app/ponto/services/lastro.py:278,473`, `app/colaboradores/services/feriado_do_posto.py:246`, `app/api/views_mensageria.py:17`
+- A própria lavra e o comando de backfill também chamam o montador. `app/core/management/commands/lavrar_badge_navbar.py:39`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:73`
+
+## 3. ITENS DO CORTE
+
+- **3a — Limpeza.** Retirar legenda, Inconsistências, manchete, contador de pessoas, Abrir fio e expansão escondida. Preservar contador detalhado. Risco de exceção JavaScript ao retirar `contador` sem adaptar `aplicarFiltros`. `app/templates/chamados/painel_gestao.html:15,17,208-219,425`, `app/templates/chamados/partials/_lista_resumo.html:55-65`
+- A página de Inconsistências tem rota própria. A barra superior tem seu próprio leitor de placar. Ambas continuam disponíveis. `app/colaboradores/urls.py:84`, `app/core/context_processors.py:108`
+- **3b — Mudança de lugar.** Situacional vai para Atalhos, preservando a guarda staff/superusuário. Outros consumidores do componente são painel operacional e vínculos. `app/templates/chamados/painel_gestao.html:17,102`, `app/templates/colaboradores/partials/botao_painel_situacional.html:2`, `app/templates/core/painel_operacional.html:139`, `app/templates/colaboradores/vincular.html:27`
+- Colunas somente na detalhada. O `addEventListener` direto sobre `btn-colunas` lançaria exceção quando o botão faltar. Proteger também o menu. `app/templates/chamados/painel_gestao.html:513-525`
+- `hasner-table.js` continua responsável pelos controles de coluna. Histórico sai de Atalhos, Arquivados chama a gaveta e Nova conserva a rota atual. `app/static/js/hasner-table.js:222`, `app/templates/chamados/painel_gestao.html:17,94,108,449`
+- **3c — Lista.** Trocar cartão expansível pela linha clicável com empresa, posto, casos, mensagem e idade. Aproveitar `mais_antigo`, urgência e proposta. Risco de perder ordenação, foco e retorno. `app/chamados/services/painel.py:474-528`, `app/templates/chamados/partials/_lista_resumo.html:27-65`
+- Telefone já existe no cabeçalho da conversa. Usar a porta de fio existente e manter abertura explícita por endereço. `app/templates/colaboradores/partials/_cabecalho_ficha.html:9`, `app/templates/chamados/painel_gestao.html:489-502`
+- **3d — Mensagens.** Acrescentar primeira pílula, com unidade pessoa e filtro pelo mesmo universo. Risco de contar mensagens ou somente a página visível. `app/chamados/services/painel.py:320-340,365-370`
+- **3e — Devolver.** Confirmado: Resgatar está dentro do ramo `item.verbo == "cobrar"`. Arquivado recebe outro verbo e rótulo. `app/templates/chamados/partials/_lista_chamados.html:84-88`, `app/chamados/services/verbos.py:48-51,149`
+- A gaveta já busca cada chamado individualmente. Acrescentar Devolver por POST à porta existente, com recusa visível e motivo no formulário quando exigido. `app/templates/chamados/partials/_busca_arquivados.html:41-58`, `app/chamados/views_arquivar.py:60-106`
+- A porta exige `gerir_chamados`, verifica departamento e exige assinatura do desligado quando há reabertura coberta pela condição atual. Preservar precisamente essas guardas. `app/chamados/views_arquivar.py:62-89`
+- Usar diálogo da casa. O `window.prompt` do Resgatar atual contraria L8. `app/templates/chamados/partials/_lista_chamados.html:120`, `app/docs/LEIS-UI.md:91`
+- **3f — Abertura involuntária.** A linha 509 chama `abrirFio` para a primeira linha detalhada. Retirar esse fallback, preservando abertura explícita por URL. `app/templates/chamados/painel_gestao.html:489-511`
+- **3g — Velocidade.** Retirar a classificação global do caminho de abertura e troca de pílula. A abertura ainda a executa mesmo com o placar pronto disponível. `app/chamados/services/painel.py:230`, `app/chamados/views.py:982-1002`
+
+## 4. VELOCIDADE
+
+- **Opção A:** placar pronto e consulta dos dados das 25 pessoas. Exige guardar também o mapa de chamados classificados para selecionar e ordenar as pessoas antes da página. Os totais atuais são insuficientes. `app/chamados/services/painel.py:290-300,464-498`
+- **Opção B — recomendada:** guardar no JSON existente também o mapa por pessoa, IDs de chamados, verbos e campos mínimos de ordenação. Consultar posto, proposta e mensagem depois de paginar. A economia precisa ser medida. `app/core/models.py:540`, `app/chamados/services/painel.py:474-528`
+- Nenhuma migration. O JSON existente comporta os dados adicionais. Reaproveitar a mesma passada de `particionar_verbos`. A lavra já chama esse juiz novamente por `na_fila`, duplicação que pode ser eliminada passando o mapa produzido. `app/core/management/commands/lavrar_badge_navbar.py:39,81`, `app/chamados/services/na_fila.py:19`
+- Recortes precisam de cuidado especial: a atribuição da pergunta ao chamado depende dos IDs vivos do próprio recorte. Conservar o juiz existente para filtros que alterem esse crédito. `app/chamados/services/raiox.py:78-90,176-183`
+- Para decisão, validação, recusa, resposta, abertura e devolução, proposta de contrato: as portas atuais sinalizam as pessoas afetadas ao mesmo escritor do placar. Ele reclassifica essas pessoas e substitui suas contribuições. Cobertura integral desses eventos [nao verificado]. `app/chamados/models.py:143,3822`, `app/chamados/services/validacao.py:711,988`, `app/chamados/services/disputa_emissao.py:1680`, `app/chamados/services/arquivo.py:177`
+- O escritor deve serializar publicação parcial e lavra integral, relendo os dados após obter a trava. Dois atos simultâneos precisam produzir a soma de ambos, inclusive quando atingem a mesma pessoa. Implementação e latência [nao verificado]. `app/chamados/models.py:3263-3358`, `CLAUDE.md:26`
+- A Resolver possui mecanismo próprio de avisos, limitado às requisições reconhecidas por ela. Ele não cobre automaticamente todos os atos da Central e do colaborador. `app/chamados/services/lista_resolver_lavrada.py:312-339`
+- Mensagem e leitura podem ser consultadas diretamente em lote, garantindo atualização sem esperar a lavra dos verbos. O JavaScript deve atualizar linha e pílula após confirmação do servidor. `app/chamados/services/nota.py:132`, `app/templates/chamados/painel_gestao.html:559-586`
+- O placar atual desconhece Mensagens, composição por pessoa e última fala. O ETag atual também desconhece carimbo de leitura. `app/chamados/services/painel.py:50-68,290-300`
+- Custos adicionais da abertura: HE, navbar e propositor. Devem entrar na medida real dos 6.000 chamados. `app/chamados/views.py:878-900`, `app/core/context_processors.py:108`, `app/chamados/services/painel.py:520-528`
+- Alvo de 0,5 s e pior de 20 até 1 s, inclusive nos recortes: [nao verificado].
+
+## 5. PÍLULA MENSAGENS
+
+- `autor_tipo='colaborador'` e `lido_dp_em IS NULL`. O outro carimbo pertence ao colaborador. `app/chamados/models.py:1887-1903`
+- Contar pessoas distintas com mensagem não lida nos chamados elegíveis da lista inicial, antes da paginação. Excluir registrado, arquivado e histórico pela partição existente. `app/chamados/services/painel.py:317-340`, `app/chamados/services/verbos.py:19`
+- O clique deve selecionar exatamente essas pessoas. Uma pessoa com várias mensagens conta uma vez. `app/docs/LEIS-UI.md:12-19`
+- Os 274 do anexo são a referência fornecida. Quantas pessoas efetivamente permanecerão nessa pílula [nao verificado].
+
+## 6. ÚLTIMA MENSAGEM
+
+- `nota.py` já distingue DP/RH pessoa de DP/RH sistema e exige essa declaração na escrita. `app/chamados/services/nota.py:75-92`
+- Selecionar fala do colaborador ou DP/RH de origem `pessoa`. Cobrança tem origem `sistema`. `app/chamados/views_cobrar.py:123-126`, `app/chamados/services/fio.py:1299-1300`
+- O estoque antigo com origem nula foi preservado deliberadamente. Sua autoria humana não está comprovada. Há também registro automático de comprovante com autor_tipo colaborador, exigindo atenção ao selecionar falas. `app/chamados/tests/test_origem_mensagem_dp.py:26-54`, `app/api/views.py:3150`
+- Proposta: excluir origem DP desconhecida e notas reconhecidamente automáticas, ordenar por data e ID, buscar última fala e existência de não lida em uma consulta agrupada para os 25. Custo real [nao verificado]. `app/chamados/models.py:1897-1903,1926`
+
+## 7. CASOS RED
+
+Testes propostos, ainda não executados [nao verificado]. [nao verificado]
+
+- `test_pilulas_iguais` — Validar, Cobrar, Decidir e Arquivados com números esperados antes/depois — mutante troca um verbo ou inclui histórico. `app/chamados/services/verbos.py:30`
+- `test_consultas_constantes` — 25/600 pessoas, 6.000 chamados, abrir e trocar — mutante consulta por pessoa. `app/core/tests/test_selo_central_escala.py:74`
+- `test_dois_decidem` — duas conexões reais, mesma pessoa e pessoas diferentes — mutante perde atualização. `app/chamados/models.py:3263`
+- `test_linha_some_ao_decidir` — último caso encerrado desaparece e contagem cai — mutante conserva linha antiga. `app/chamados/services/painel.py:317`
+- `test_mensagem_lida_na_hora` — abre fio, ponto e contador desaparecem — mutante conserva ETag anterior. `app/chamados/views.py:1022`
+- `test_mensagens_distintas` — mensagens repetidas, arquivo e registro — mutante conta notas em vez de pessoas. `app/chamados/services/painel.py:365`
+- `test_ultima_fala` — fala humana seguida de nota, cobrança e comprovante automático — mutante seleciona último followup indiscriminadamente. `app/chamados/services/nota.py:75`
+- `test_recortes` — empresa, praça, urgência, busca e departamento — mutante serve total global ou permite ato de outro departamento. `app/chamados/services/painel.py:120-133`, `app/chamados/utils.py:76-92`
+- `test_sem_cada_direito` — acesso à Central, arquivo, HE, Resolver e Situcional — mutante remove uma guarda por vez. `app/chamados/views.py:51,854,898`, `app/chamados/views_arquivar.py:62`, `app/colaboradores/mixins.py:368`, `app/templates/colaboradores/partials/botao_painel_situacional.html:2`
+- `test_devolver` — arquivo, histórico, recusa de área e motivo exigido — mutante levanta silêncio apesar da recusa. `app/chamados/views_arquivar.py:60-106`
+- `test_detalhada_sem_abertura` — GET detalhado conserva mensagem não lida — mutante restaura fallback. `app/templates/chamados/painel_gestao.html:509`
+- `test_colunas_ausentes` — resumo sem Colunas, restante do JavaScript funcionando — mutante acessa elemento nulo. `app/templates/chamados/painel_gestao.html:513`
+- `test_tres_larguras` — 1920, 1366 e 375 px, linha e gavetas utilizáveis — mutante provoca transbordamento da página. `app/templates/chamados/painel_gestao.html:270,550`
+- `test_teclado` — Tab, Enter, Espaço, Escape e retorno do foco — mutante remove acionamento por teclado. `app/templates/chamados/partials/_lista_resumo.html:30`
+- `test_voltar` — filtros, modo, página e destino explícito — mutante descarta um parâmetro. `app/core/tests/test_selo_volta_ao_contexto.py:687`, `app/chamados/tests/test_smoke_central_abre_resolver.py:44`
+
+## 8. TESTES QUE PRENDEM A TELA ANTIGA [nao verificado]
+
+- `test_MORDE_o_painel_tem_headline_de_TOQUES` e `test_MORDE_o_contador_da_lista_diz_o_que_conta`. `app/core/tests/test_ui12_nenhum_numero_sem_rotulo.py:39,45`
+- `test_templates_distinguem_falha_zero_e_soma_dos_verbos` — adaptar a parte da Central e preservar a prova da navbar. `app/chamados/tests/test_badge_topo_coerente.py:61`
+- `test_MORDE_o_contador_conhece_o_modo_resumo` e `test_MORDE_o_numero_diz_de_que_unidade_fala`. `app/chamados/tests/test_ui45_a_gaveta_nao_engole_a_acao.py:195,202`
+- `test_MORDE_40_colabs_25_cartoes_25_chamados_materializados` e `test_o_cartao_segue_com_nome_e_chamado`. `app/chamados/tests/test_resumo_so_a_pagina.py:23,39`
+- `test_MORDE_COM_FILTRO_recomputa_e_NAO_serve_o_lavrado` — preservar resultado do recorte, flexibilizar mecanismo caso passe a ler partição pronta. `app/core/tests/test_selo_placar_lavrado.py:99`
+- `test_MORDE_o_produtor_poe_o_rotulo_na_linha` — fixa duas chamadas ao produtor de origem. `app/chamados/tests/test_contract_origem_do_catalogo.py:86-94`
+
+## 9. PASSADAS
+
+| Passada | Produto | Teste | Conteúdo | [nao verificado]
+|---|---:|---:|---|
+| 1 | 175 | 220 | Partição pronta, recortes, atualização concorrente, mensagens |
+| 2 | 170 | 220 | Lista, pílulas, arquivo, detalhada, navegador |
+| Total | 345 | 440 | Estimativa [nao verificado] |
+
+Caber em 45 minutos por passada [nao verificado]. Cortar primeiro acabamento visual adicional e abstrações novas. Manter os sete itens e os RED. `CLAUDE.md:22,33`
+
+## 10. SUBIDA
+
+- Preparar primeiro o produtor do JSON ampliado e sua leitura compatível com o formato anterior. Publicar a nova tela após existir uma lavra completa. `app/core/management/commands/lavrar_badge_navbar.py:91`
+- As rotas da gaveta e Devolver já existem. O HTMX local também consta nas duas cascas da cópia. `app/chamados/urls.py:41,43`, `app/templates/base.html:19`, `app/templates/base_app.html:19`
+- Preferir aproveitar o JavaScript atual da Central. Se houver alteração em arquivo estático compartilhado, aplicar smoke das duas cascas. `.claude/skills/front-ui/SKILL.md:15`
+- Merge e recarga no mesmo ato, conforme a regra existente. `.claude/skills/raias-e-pouso/SKILL.md:19`
+- Estado efetivamente publicado, tempos e três fotografias: [nao verificado]. [nao verificado]
+
+## 11. LEI E PENDÊNCIAS
+
+- Um juiz para o verbo, um escritor para o placar, contador igual ao universo e permissões das portas atuais. `CLAUDE.md:14,26`, `app/docs/LEIS-UI.md:12-44`
+- O arquivo tem dois universos hoje: a pílula conta o silêncio vigente e a gaveta inclui histórico e encerramentos pela tranca. Conservar o número atual da pílula e identificar o total da busca na gaveta. `app/chamados/services/verbos.py:48-51`, `app/chamados/views_arquivar.py:182-199`
+- Departamento restringe ação na Central atual. O filtro visual por praça é explícito. Preservar essas regras ao recortar o placar. `app/chamados/utils.py:76-83`, `app/chamados/services/painel.py:131-132`
+- A atualização concorrente, a identificação segura das falas legadas e o tempo de abertura são pontos técnicos a provar no RED e na construção. [nao verificado]
+- Os limites e as exclusões da fatia estão decididos pelo aval fornecido. Nenhuma decisão adicional de produto identificada. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 01:07 · sessao 50909a99e59b · GESTAO-DE-CAMPO-PAGINA-UNICA-F3 · construtor · origem=Code
 
@@ -1625,186 +1799,4 @@ RESUMO: verde | bloqueia 0 | lista 1 | proximo: suíte inteira | onde: app/folha
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 00:06 · sessao ca9b66a0a796 · PWA-FILA-OFFLINE-400 · verificador · origem=Code
-
-RESUMO: verde | perguntas de lei 2 | proximo: RED da fatia 1, depois das contas | onde: app/docs/BACKLOG.md:2835
-
-### 1. MAPA CURTO — comportamento atual
-
-**Entrada comum**
-
-- Os dois dashboards apontam para `/ponto/bater-v2/`. A rota `/ponto/bater/` usa a triagem. Não encontrei chamada de produção que renderize diretamente `bater_ponto.html`. `app/templates/core/dashboard_colaborador.html:39`, `app/templates/core/dashboard_colaborador_v2.html:31`, `app/ponto/urls.py:12-13`, `app/ponto/views.py:376-378`.
-- As três telas herdam `base.html`, a triagem por intermédio de `base_triagem.html`. Ambas as cascas carregam `pwa.js`. `app/templates/ponto/bater_ponto_v2.html:1`, `app/templates/ponto/bater_ponto.html:1`, `app/templates/ponto/triagem/base_triagem.html:1`, `app/templates/base.html:20`, `app/templates/base_app.html:20`.
-- A API existe em dois kernels. A construção precisa cobrir ambos, inclusive porque a configuração de teste usa `api.urls`. `app/api/urls_core.py:14`, `app/api/urls.py:67`, `app/config/urls_ci.py:18`.
-
-| Tela | Situação | Destino e resultado visível hoje |
-|---|---|---|
-| V2 | Rede | API → `registrar_batida` → banco. Mostra mensagem do servidor. `app/templates/ponto/bater_ponto_v2.html:391-397`, `app/api/views_core.py:662-669` |
-| V2 | Sem rede | IndexedDB, após obter selfie. Mostra salva no celular. `app/templates/ponto/bater_ponto_v2.html:415-422` |
-| V2 | 400/500 | Toast de erro, botão liberado, nenhuma pendência criada. `app/templates/ponto/bater_ponto_v2.html:397-400` |
-| V2 | Sessão trocada | API usa colaborador autenticado no envio. A autoria original não acompanha o toque. `app/api/views_core.py:392-395` |
-| V2 | Sem câmera | `garantirRequisitos` interrompe o fluxo e pede selfie. `app/templates/ponto/bater_ponto_v2.html:332-337` |
-| Antiga | Rede | POST para formulário, via fetch, chegando ao ramo web de registro. `app/templates/ponto/bater_ponto.html:529-538`, `app/ponto/views.py:369-375` |
-| Antiga | Sem rede | Abre câmera offline, confirmação guarda no IndexedDB. `app/templates/ponto/bater_ponto.html:565-604` |
-| Antiga | 400/500 | Falha HTTP entra na fila, com feedback local. `app/templates/ponto/bater_ponto.html:539-554` |
-| Antiga | Sessão trocada | Formulário e fila usam identidade da sessão receptora. `app/ponto/views.py:266-269`, `app/static/pwa.js:140-155` |
-| Antiga | Sem câmera | Mostra câmera indisponível. A confirmação ainda depende de `canvas.toBlob`. `app/templates/ponto/bater_ponto.html:571-597` |
-| Triagem | Rede | `form.submit()` → `ramo_registrar_es` → porta única, usando hora do servidor. `app/templates/ponto/triagem/apto.html:213-235`, `app/ponto/services/triagem_batida.py:645,721-734` |
-| Triagem | Sem rede | Confirmação da foto → IndexedDB → mensagem local → dashboard após três segundos. `app/templates/ponto/triagem/apto.html:282-298` |
-| Triagem | 400/500 | Navegação recebe a resposta HTTP, sem recuperação pela fila. `app/templates/ponto/triagem/apto.html:235` |
-| Triagem | Sessão trocada | POST resolve o colaborador atual. `app/ponto/views.py:266-289` |
-| Triagem | Sem câmera | Online libera a batida. Offline esconde a confirmação. `app/templates/ponto/triagem/apto.html:161-164,252-256` |
-
-- Nas três telas, o sincronizador apaga a marca ao receber 2xx com JSON ou 400. A interface mostra quantidade pendente e estado da conexão. `app/static/pwa.js:158-201`.
-- O risco informado é de 55 pessoas, com 46 usuários do navegador do iPhone. O desfecho do 500 observado e perdas efetivas são [nao verificado]. `app/docs/BACKLOG.md:2835`, anexo x_2.
-
-### 2. CENSO FECHADO na cópia
-
-| Recurso | Leitores e escritores encontrados |
-|---|---|
-| IndexedDB | `abrirDB`, banco `juliani-offline`, versão 2, stores `batidas_pendentes` e `config`. `app/static/pwa.js:48-60` |
-| Escrita da fila | Somente `registrarBatidaOffline`. Cinco chamadas distribuídas pelas três telas. `app/static/pwa.js:107-124`, `app/templates/ponto/bater_ponto_v2.html:402,415`, `app/templates/ponto/bater_ponto.html:543,597`, `app/templates/ponto/triagem/apto.html:282` |
-| Leitura | `sincronizarBatidas` faz `getAll`; `atualizarIndicadorOffline` faz `count`. `app/static/pwa.js:126-136,185-194` |
-| Exclusão | Duas chamadas `delete(b.id)`, nos ramos 2xx e 400. `app/static/pwa.js:158-175` |
-| Gatilhos | Inicialização, evento `online`, mensagem do SW. `app/static/pwa.js:16,320-328` |
-| SW sync | Delega às páginas abertas ou emite notificação. Nenhum agendamento de `sync-batidas` encontrado na cópia. `app/static/sw.js:112-132` |
-| Cache | Instalação preenche quatro estáticos. Ativação elimina caches de versão diferente. `app/static/sw.js:1-24` |
-| Exclusões HTTP | POST, PUT, PATCH, DELETE passam direto. Login, logout, admin e onboarding usam rede. `app/static/sw.js:33-43` |
-| Navegações GET | Rede primeiro, fallback sem escrita no cache. `app/static/sw.js:45-51` |
-| Outros GET | `/static/` cache-first. `/` e `/ponto/bater/` network-first com escrita quando não são navegações. Demais GET usam fallback sem escrita. `app/static/sw.js:54-85` |
-| Registro do SW | Produção em `pwa.js`. Registro adicional no teste Chromium. `app/static/pwa.js:14`, `app/core/tests/test_smoke_chromium.py:307` |
-| Versão | Hash dos arquivos governados, TTL de 30 segundos, ETag. `app/core/views.py:538-595` |
-
-**Identificador atual.** O `id` autoincremental do IndexedDB fica no aparelho. O servidor não o recebe. A deduplicação usa colaborador, tipo e janela temporal, seguida da chave única colaborador/timestamp. `app/static/pwa.js:54,140-162`, `app/api/views_core.py:532-548`, `app/ponto/registro_batida.py:188-205`, `app/ponto/models.py:111`.
-
-### 3. IDENTIDADE NA FILA — proposta
-
-- Gravar o identificador opaco e estável da origem autenticada, assinado pelo servidor, mais UUID do toque, instante original, gap, tipo, foto opcional e GPS. Reaproveitar a store existente. `app/static/pwa.js:50-58,107-124`, `app/docs/PROMPTS.md:1876`.
-- O servidor confere assinatura e correspondência com o colaborador autenticado antes de qualquer dedup ou escrita. A identidade continua válida após novo login da mesma pessoa. Acrescentar a conferência aos dois kernels. `app/api/views_core.py:392-395`, `app/api/views.py:413`.
-- A pendência de A permanece quando B entra. B recebe aviso genérico de pendência de outra conta, sem acesso à foto, hora ou identidade de A. `app/static/pwa.js:126-155`, `app/docs/BACKLOG.md:2125`.
-- Marca antiga sem dono fica retida para identificação comprovada. A sessão atual jamais preenche o dono retroativamente. `app/static/pwa.js:113-119`, `app/docs/PROMPTS.md:1876`.
-- Se A nunca voltar, a marca permanece retida e a situação fica visível. A autoridade para encerrar esse caso exige a pergunta de lei 1. `app/docs/BACKLOG.md:2125`, `CLAUDE.md:124-125`.
-- Persistência absoluta contra limpeza do navegador ou descarte pelo iOS é [nao verificado]. O pedido de armazenamento durável atual é best-effort. `app/static/pwa.js:420-430`.
-
-### 4. CASCA SEM REDE
-
-- Guardar documento neutro, JS, CSS e dependências locais necessárias ao toque. Dados do posto, histórico, nome e HTML autenticado vêm da rede ou ficam ausentes. `app/docs/PROMPTS.md:1876`, `app/static/sw.js:1-8`.
-- Instalar a casca neutra previamente. Usar nos fallbacks das navegações `/`, `/ponto/bater-v2/` e `/ponto/bater/`, preservando o botão e os endereços das telas. `app/static/sw.js:45-79`, `app/ponto/urls.py:12-13`.
-- Eliminar a recarga destrutiva sem rede nos três gatilhos: cinco minutos, `pageshow` e `controllerchange`. `app/templates/ponto/bater_ponto_v2.html:368-373`, `app/static/pwa.js:32-45,418`.
-- O achado documentado de 12/11 foi C1: a navegação retorna antes de guardar o documento. Já existia antes da v6. `app/docs/RELATO-ARQUIVO.md:46621`.
-- `redirected=true` integra os casos investigados no iPhone. Sua responsabilidade específica pelo travamento é [nao verificado]. `app/docs/PROMPTS.md:2148`.
-- RED com navegação redirecionada e sessão expirada. Servir o fallback neutro como resposta própria, impedindo o armazenamento de resposta pessoal ou redirecionada. `app/static/sw.js:45-79`.
-- Usar a chave versionada `juliani-<build>`, incluindo os novos recursos em `STATIC_CACHE` e `GOVERNADOS_PELO_SW`. Eliminar as cópias legadas de HTML e testar a migração. `app/static/sw.js:1-24`, `app/core/views.py:542-575`, `app/core/tests/test_sw_casca_versao.py:43-44`.
-
-### 5. DESFECHO — contrato proposto
-
-Persistir o toque confirmado antes do primeiro envio, preservando o UUID e o instante em todos os retries. Só anunciar registro local após sucesso da transação IndexedDB. `app/static/pwa.js:107-124`, `CLAUDE.md:124-125`.
-
-| Resposta | Destino da marca | Frase proposta |
-|---|---|---|
-| 200 `ok`, recibo correspondente | Sai | Registro confirmado. |
-| 200 `ja_registrada`, recibo correspondente | Sai | Este registro já foi confirmado. |
-| 200 `ignorada_intervalo` | Fica, requer revisão | Este toque não foi registrado. Aguarda revisão. |
-| 400 | Fica, com motivo | Batida guardada. O servidor recusou o envio. |
-| 401 | Fica | Entre novamente na sua conta para enviar. |
-| 403 | Fica | Batida guardada. Envio recusado. |
-| 409 | Fica | Batida guardada. Aguarda identificação ou revisão. |
-| 5xx | Fica | Batida guardada. Tentaremos enviar novamente. |
-| Tempo esgotado | Fica | Batida guardada. Confirmação pendente. |
-| JSON inválido, redirect ou resposta inesperada | Fica | Batida guardada. Confirmação pendente. |
-
-Fundamento da matriz: `app/static/pwa.js:158-179`, `app/api/views_core.py:404-426,539-548,678-690,805-816`, `app/templates/ponto/bater_ponto_v2.html:192-205`, `app/docs/BACKLOG.md:2677`.
-
-**Idempotência.** Proposta de recibo persistente com chave única `(colaborador, UUID do toque)`, associado à batida efetivamente registrada ou reutilizada. Conferência anterior à deduplicação temporal e à autoridade de tipo, sob transação serializada. O recibo e a escrita da batida precisam sobreviver juntos à perda da resposta. `app/api/views_core.py:511-605`, `app/ponto/registro_batida.py:171-235`.
-
-O recibo também cobre uma batida reutilizada pela deduplicação existente. Isso evita reapuração de um mesmo pedido em outro dia. Nenhum modelo de recibo dessa espécie foi identificado na cópia. `app/ponto/models.py:12-111`, `app/ponto/services/resposta_batida.py` [nao verificado].
-
-### 6. CHAVE QUE DESLIGA
-
-- Proposta de chave em settings, seguindo o mecanismo existente de configuração. `app/config/settings/base.py:160-167`.
-- `service_worker` incorpora seu estado à versão servida. O SW desativa a nova navegação offline. A página conserva sincronização, recibos, conferência de autoria e IndexedDB. `app/core/views.py:551-595`.
-- Ensaiar ligado → desligado → ligado, com pendências em cada passagem e confirmação posterior pelo dono. `app/static/pwa.js:107-179`, `app/docs/RELATO-ARQUIVO.md:46629`.
-- Uma mudança no servidor só chega ao aparelho isolado quando ele reconectar. `app/static/pwa.js:17-26`.
-
-### 7. TESTE SEM REDE — risco maior [nao verificado]
-
-**Dá para construir a prova na pista, pela arquitetura da cópia. A execução efetiva na pista é [nao verificado].**
-
-- A imagem declara Node e Chromium. A pista executa a suíte Django dentro do contêiner ligado à `pista_net`. `app/Dockerfile:21-33`, `bin/pista_roda.sh:83-91`.
-- Já existe HTTP local real com porta efêmera em `127.0.0.1`, usando `NavegadorComPortas`. O teste encaminha as requisições ao Django. `app/core/tests/navegador_com_portas.py:97-116,141-147`.
-- O instrumento atual injeta `SEM_SERVICE_WORKER`, desativando justamente o recurso em questão. O teste de fallback roda o SW real em Node com rede e cache simulados. `app/core/tests/navegador_com_portas.py:124-129`, `app/core/tests/test_smoke_chromium.py:60`, `app/core/tests/test_sw_offline_fallback.py:11-14,33-44`.
-- Adaptar o instrumento para permitir SW ativo, sessão real do navegador e atendimento HTTP pela porta de teste. O helper atual omite o cabeçalho Cookie do navegador. `app/core/tests/navegador_com_portas.py:101-105,124-147`.
-- Cortar as conexões HTTP da origem de teste sem simular a resposta do SW. Esperar `controller` ativo, tocar, recarregar, verificar IndexedDB, restaurar rede e contar batidas no banco de teste. Reutilizar o driver Chromium. `app/core/tests/smoke_feriado_chromium.js:338-367`, `app/core/tests/navegador_com_portas.py:46-77`.
-- Prova inicial obrigatória: clique morto e recarga branca reproduzidos no Chromium. Aceite final adicional em iPhone, modo avião, nas duas cascas, pois Chromium não comprova comportamento Safari. `app/docs/RELATO-ARQUIVO.md:46621`, `app/docs/LEIS.md:101`.
-- Não há necessidade demonstrada de publicar porta externa nem mudar a infraestrutura da pista. A permissão efetiva de abrir socket no executor remoto é [nao verificado]. `bin/pista_roda.sh:83-91`, `app/core/tests/navegador_com_portas.py:141`.
-
-### 8. MATRIZ RED — antes da cura
-
-| RED | Resposta exigida | Testemunha |
-|---|---|---|
-| R01 — Marca sem rede | Permanece atribuída à origem | `app/static/pwa.js:113-119` |
-| R02 — HTTP 400 | Permanece com motivo visível | `app/static/pwa.js:166-175` |
-| R03 — HTTP 500 antes da escrita | Permanece e reenvia | `app/templates/ponto/bater_ponto_v2.html:397-400` |
-| R04 — Câmera negada, ausente ou sem resposta | Marca guardada, foto ausente | `app/api/views_core.py:436-452` |
-| R05 — A sai, B entra | Nenhuma escrita para B | `app/api/views_core.py:392-395` |
-| R06 — Pendência antiga sem dono | Retida, sem atribuição automática | `app/static/pwa.js:113-119` |
-| R07 — Duplo envio concorrente | Uma batida e o mesmo recibo | `app/ponto/models.py:111` |
-| R08 — 500 depois da escrita | Retry devolve recibo sem nova batida | `app/ponto/registro_batida.py:188-205` |
-| R09 — Virada do dia | Instante do toque e jornada correspondente | `app/api/views_core.py:552-557` |
-| R10 — Relógio errado | Guardar original e aplicar autoridade de hora com trilha | `app/api/hora_do_aparelho.py:124-154` |
-| R11 — 200 ignorada | Marca retida e desfecho explícito | `app/api/views_core.py:678-690` |
-| R12 — Clique offline e reload | Documento neutro utilizável | `app/static/sw.js:45-51` |
-| R13 — Cache pessoal legado | Nenhum HTML de A apresentado a B | `app/static/sw.js:67-79` |
-| R14 — Volta atrás | Casca desligada, fila preservada, autoria protegida | `app/docs/RELATO-ARQUIVO.md:46629` |
-| R15 — 401/403/409, timeout e resposta torta | Pendência conservada, estado explícito | `app/static/pwa.js:158-179` |
-| R16 — Versão antiga reconecta | Pendência legada protegida e atualização recebida | `app/static/pwa.js:17-26,158-175` |
-
-### 9. TRÊS FATIAS — estimativa proposta
-
-| Fatia | Arquivos previstos | Produto/teste/volta | Prova independente | [nao verificado]
-|---|---|---:|---|
-| F1 identidade e RED real | `app/static/pwa.js`, `app/api/views{,_core}.py`, porta `app/ponto/registro_batida.py`, modelo/recibo e migration, helper de navegador e testes | 160/230/1 | Autoria, legado, retry concorrente e RED da navegação |
-| F2 casca | `app/static/sw.js`, `app/core/views.py`, estático neutro, v2, dashboards e testes de versão/fallback | 200/220/1 | Abrir offline, reload, privacidade, atualização e desligamento |
-| F3 desfecho e câmera | `app/static/pwa.js`, três templates de ponto, testes de API e navegador | 140/200/1 | Matriz HTTP, ausência de câmera e confirmação após reconexão |
-| **Total** | | **500/650/3** | **Pouso conjunto** | [nao verificado]
-
-Estimativa baseada nos pontos de intervenção. Contagem real após implementação [nao verificado]. `app/docs/BACKLOG.md:2835`, anexo x_2.
-
-- **MÃO ÚNICA:** F1, pela migration, modelo e porta de escrita, além da dependência entre os kernels. `.claude/skills/codex-e-agentes/SKILL.md:24-29`, `CLAUDE.md:124-125`.
-- Fora do teto ficam novos painéis administrativos, associação presumida de pendências antigas, alterações no motor, aplicativo e política de deduplicação temporal existente. `app/docs/BACKLOG.md:2835`, anexo x_3, item 5.
-- Se exceder o teto, preservar os quatro furos, autoria, casca e prova real. Solicitar novo corte para o excedente. `app/docs/BACKLOG.md:2835`, anexo x_2.
-
-### 10. PASSO DE SUBIDA
-
-- Preparar schema e proteção de autoria compatíveis com a versão anterior. Uma fila antiga recusada precisa receber 409, pois versões antigas apagam ao receber 400 ou 2xx. `app/static/pwa.js:158-179`.
-- Publicar templates e estáticos, executar `collectstatic`, conferir a versão servida e então fazer HUP gracioso, pela sequência existente. `bin/deploy.sh:248-268,303-338`.
-- O novo build chega pelo update inicial, foco, reconexão ou intervalo de quinze minutos. `app/static/pwa.js:14-26`, `app/core/views.py:551-595`.
-- A página antiga pode continuar mostrando apenas “Sincronizando...” ou erro. Seu JS já carregado não ganha retroativamente as garantias da nova fila. Esta lacuna de transição exige a pergunta de lei 2. `app/static/pwa.js:158-201`, `app/templates/ponto/bater_ponto_v2.html:397-400`.
-
-### 11. ARQUIVOS EM COMUM
-
-- **Contas e setores:** cascas, sessão e instrumento HTTP de teste. Coordenar principalmente `app/templates/base.html`, `app/templates/base_app.html`, `app/core/tests/navegador_com_portas.py`. O uso desse helper pelas contas está comprovado. `app/core/tests/test_smoke_contas_setores.py:12,133`, `app/docs/BACKLOG.md:2957`.
-- **Senha e login:** `app/core/views.py` contém login/logout e serviço do SW. A outra obra tem construção pendente de aval no registro da cópia. `app/core/views.py:49,85,578`, `app/docs/BACKLOG.md:2958`.
-- **Uniformes:** arquivos em comum e estado da obra [nao verificado].
-- **Gestão de campo:** a cobertura planejada usa o instante da batida. A sobreposição potencial está nos kernels e na porta de registro. Diff da obra viva [nao verificado]. `app/docs/BACKLOG.md:3063`, `app/api/views_core.py:662-675`.
-
-### 12. LEIS HERDADAS E PERGUNTAS DE LEI
-
-- L-030: batida de chão sempre admitida, escritor único, nenhuma fabricação. `CLAUDE.md:124-125`, `app/docs/LEIS.md:78`.
-- UTC no banco, UTC-3 na apresentação. `CLAUDE.md:127`, `app/docs/LEIS.md:109`.
-- RED primeiro, prova adversarial e classe A para o front que grava. `CLAUDE.md:22`, `app/docs/CORTES.md:788-790`.
-- Smoke de clique nas duas cascas, incluindo iPhone em modo avião para esta obra. `app/docs/LEIS.md:101`, `app/docs/BACKLOG.md:2125`.
-- Casca neutra e identidade na mesma obra. `app/docs/PROMPTS.md:1876`.
-- Prova HTTP somente com dados de ensaio. `app/docs/LEIS.md:106`, `app/ponto/registro_batida.py:480-493`.
-- Preservar o botão e a pergunta da batida repetida. `app/docs/LEIS.md:745`, `app/docs/PROMPTS.md:4388`, anexo x_3.
-
-**Perguntas de lei**
-
-1. Quem pode reconhecer a autoria e dar desfecho definitivo à pendência sem dono comprovado, inclusive quando a conta de origem nunca mais entra naquele aparelho? A L-030 exige preservar o fato e o contrato determina retenção, mas não define autoridade nem prova suficiente para esse ato. `app/docs/LEIS.md:78`, `app/docs/PROMPTS.md:1876`.
-2. Na transição, qual desfecho é autorizado para o toque de uma página antiga, ainda aberta, sem prova de autoria, diante de sessão trocada? A retenção por 409 protege a fila legada, mas a página v2 antiga descarta o toque imediato diante de falha HTTP. A L-030 e a exigência de autoria não definem esse caso. `app/docs/LEIS.md:78`, `app/templates/ponto/bater_ponto_v2.html:391-400`, `app/static/pwa.js:158-179`.
-
-O anexo x_4 não veio separado no dado fornecido. A causa C1 e a reversão foram conferidas pelo registro escrito da cópia. A reprodução específica no iPhone permanece [nao verificado]. `app/docs/RELATO-ARQUIVO.md:46621,46629`.
-
-PERGUNTAS DE LEI: 2
-
-_8623 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8624 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
