@@ -29693,3 +29693,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:00 colhido PWA-FILA-OFFLINE-400 construtor_1c/r.rc (01:56 rc=0): o segundo envio do mesmo toque recebe a batida que já existe, 14 linhas, sem transação; junto da fatia 1; r_b4a prova o código certo e r_b4b treze defeitos
 - 02:00 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_t8/r.rc (01:57 rc=0): leitura do Codex da parte 8 do comboio, verde, 0 e 0; leitura final aprovada na árvore 91aa1172 (laudo_c54_teste.md)
 - 02:00 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_f3a/r.rc (01:51 rc=0): fatia 3, passada 1, 167 e 220 linhas, em e472cce9c sobre as contas; r_f3aa prova o código certo e r_f3ab quinze defeitos
+- 02:06 colhido PWA-FILA-OFFLINE-400 r_b4a/r.rc (02:04 rc=0): código certo da batida sem rede verde, 253 e 73 testes; os 13 defeitos correm em r_b4b
