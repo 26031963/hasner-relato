@@ -20071,6 +20071,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**29/12 22:35:24 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:531f01cece (7909 car., na trilha privada)
+
 **29/12 22:26:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:05af2ea7e9 (830 car., na trilha privada)
 
 **29/12 22:22:41 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:163b5b6b7b (35 car., na trilha privada)
@@ -29443,3 +29445,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 22:33 superado FOLHA-GESTAO-ETAPA-4 c52b/pouso/r.rc (22:30 rc=2): refaz no topo novo
 - 22:33 colhido ESCOPO-POR-BASE censo_alias/r.rc (22:29 rc=0): peça (A) das contas, 4 portas, 18 casos, 145 de 150 de produto e 285 de 300 de teste; uma dúvida, conta com código cujo nome de hoje difere do nome antigo guardado, a medir em produção antes de virar pergunta
 - 22:33 DESPACHO FOLHA-GESTAO-ETAPA-4 conserto do c52: três acertos pequenos -> Codex construtor | remontagem dos elos, prova na pista e suíte -> sessão | cinco leituras -> Codex | cinco leituras finais -> opus
+- 22:36 DESPACHO ESCOPO-POR-BASE peça (A) das contas: conta com código e nome de hoje diferente do antigo (alias_diverge) -> Codex sonda, em produção, só leitura
+- 22:36 DESPACHO CENTRAL-DE-ACAO-LISTA-F5 limpeza: roteiro das seis contagens prometidas no aviso das 21:34 (roteiro_contagem) -> Codex leitura | rodar em produção, só leitura -> sessão
+- 22:36 c52 em conserto: teste da Resolver acertado pela sessão (f0ee92519), botão c26f1a7e8 e Folha 8ed47889f remontados na cópia wt-c52c-2912; as poucas linhas de produto da Folha com o Codex construtor (construtor_c52c), na fila da vaga
+- 22:38 colhido EQUIPE-E-LEITURA-2912-2230 r.rc (22:35 rc=0): conferência verde, 0 divergências, recibo gravado
+- 22:38 c52c armado para montar sozinho quando o Codex entregar o conserto da Folha (arma_c52c): confere arquivos, linhas e os dois padrões, monta os elos e larga recorte, suíte, leituras, bateria e pouso
+- 22:39 colhido ESCOPO-POR-BASE alias_diverge/r.rc (22:37 rc=0): em produção, nenhuma conta com código tem nome de hoje diferente do antigo guardado; a dúvida do censo não vira pergunta de lei, e a migration semeia o nome que entra hoje e para se achar divergência
+- 22:39 DESPACHO ESCOPO-POR-BASE peça (A) das contas: construção -> Codex construtor (construtor_alias), armada atrás do construtor da Uniformes e da montagem do c52c, base no topo dele

@@ -1,7 +1,51 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 22:29** · publicado em **29/12/2026 22:33** (UTC-3)
+> Ultima resposta processada: **29/12/2026 22:37** · publicado em **29/12/2026 22:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 22:37 · sessao c520ec97c235 · ESCOPO-POR-BASE · sonda · origem=Code
+
+RESUMO: verde | 0 divergem | proximo: semear o nome atual sob trava | onde: app/colaboradores/services/contas_setores.py:46
+
+1. A sonda perguntou a coisa certa. A classificação guarda o nome vigente naquele momento, enquanto a entrada usa o username atual. (app/colaboradores/services/contas_setores.py:295, app/api/login_helpers.py:151)
+
+   Falta garantir a cobertura das contas criadas pelo botão + cujo username tenha mudado. Elas nascem sem reserva anterior. (app/colaboradores/services/contas_setores.py:324) Cobertura efetiva desse caso pela sonda [nao verificado].
+
+2. **0 contas com código e 0 divergências**, segundo o TOTAL anexado. Outras bases [nao verificado].
+
+3. Antes da subida, o username ainda pode mudar por duas portas.
+
+   - Edição de usuário pelo admin, exceto conta de campo. (app/core/admin.py:118,147,167)
+   - Alteração do CPF na ficha do colaborador vinculado. (app/colaboradores/views.py:1632)
+
+**Regra segura:** semear como alias o username vigente na migration, mantendo o nome antigo reservado. Isso cumpre o item (2) e preserva a entrada atual. Recusar a subida identificando a conta se houver colisão de nomes. (app/colaboradores/services/contas_setores.py:56,78, app/api/login_helpers.py:151)
+
+Repetir a conferência sob a trava de nomes no momento da migration. (app/colaboradores/services/contas_setores.py:46)
+
+## 29/12 22:35 · sessao 26c3fb25f4cd · ESCOPO-POR-BASE · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: religar espera unica e colher | onde: CLAUDE.md:302 [nao verificado]
+
+**Conferencia item por item**
+
+1. Correto. Os quatro numeros permanecem. So o detalhe novo exige Gestao de campo. x_1:1, x_2:3, app/templates/chamados/painel_gestao.html:132-137.
+2. Correto manter a retirada parada. x_4:1.
+3. Correto. LEITURA (a) aceita a verificacao ja feita. x_1:1.
+4. Correto. A emenda abrange exclusivamente os arquivos desta obra. x_1:1.
+5. Correto. Outro opus, independente, com APROVA-DIFF. x_3:7.
+6. Correto. Prova na arvore que sobe e pouso num ato. CORTES.md:3710, LEIS.md:135. [nao verificado]
+
+**DIVERGENCIA:** nenhuma encontrada. A excecao de leitura foi expressamente concedida. CORTES.md:1756-1762, x_1:1.
+
+**OBSERVACAO**
+
+- A espera para construir o detalhe e decisao de ordem da sessao. A retirada exige nova palavra expressamente. x_4:1.
+- Limite ou queda do Codex continuam esperando. Recusa de construcao da fatia 3 continua voltando ao chat. x_3:7-9.
+- Refazer a lista antes da virada. Esta exige a 12/2026 entregue nas tres empresas, tabela e novo sim. x_2:3, app/docs/CORTES.md:2927.
+- Antes do pouso dos arquivos, registrar quantas contas perdem acesso, por pasta, numero e setor. app/docs/CORTES.md:3710.
+- Conferir e registrar a triagem antes da leitura final. .claude/skills/cura-e-selos/SKILL.md:40-50.
+
+**NAO VERIFICADO:** registro dos avais de tarde e noite na copia, laudos, suite executada, retomada efetiva e contagens de producao. [nao verificado] [nao verificado]
 
 ## 29/12 22:29 · sessao 04fb63660053 · ESCOPO-POR-BASE · leitura · origem=Code
 
@@ -1096,22 +1140,4 @@ PERGUNTAS DE LEI DA FATIA 3: 0.
 - Não reconstruir históricos de regime empresarial ou alterações de convenção que o cadastro não preserva. Essa informação no período de produção está [nao verificado].
 - Não houve alteração de arquivo, execução de teste nem consulta a produção. [nao verificado]
 
-## 29/12 22:21 · sessao 4d6cf8331f77 · - · - · origem=Ronald (tmux)
-
-- A regra do cadastro diário está decidida pelas L-020, L-021, L-034–036, L-085, L-086 e L-132. A L-086 foi parcialmente revogada quanto à dobra do feriado previsto. `app/docs/LEIS.md:71,72,84–86,119–120,155`.
-- O caso S4 fixa 420 minutos noturnos no 12x36 e 411,428571 no 6x1. A prova atual passa pela lavra lateral, que permanece isolada. Escrever o caso equivalente pela porta nova. `app/ponto/tests/test_v3_fator_noturno_vinculo.py:19–62`.
-- A ausência de vigência própria em `AplicacaoConvencao` impede recuperar historicamente a ativação da aplicação. A obra específica está registrada sem vez. A F4 pode resolver por dia a vigência da convenção e do vínculo com o cadastro existente. `app/core/models.py:146–166`, `app/docs/BACKLOG.md:1864`.
-- O caso col922 tem 525 minutos, com cadastro exato [nao verificado]. `app/docs/CORTES.md:3438`. Os demais casos guardados pela DIA não foram individualizados integralmente no dado fornecido. `app/docs/CORTES.md:3661–3666`.
-- Os casos e mutantes sugeridos foram encaminhados ao agente principal. Nenhum arquivo alterado ou teste executado. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 29/12 22:20 · sessao 2120ccd87aa1 · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila [nao verificado] | proximo: conferir a copia | onde: app/relatorios/views.py:1373
-
-Os comandos exigidos ainda não foram executados. [nao verificado]
-
-Não há laudo válido nesta resposta.
-
-_8559 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8561 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
