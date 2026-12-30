@@ -1,7 +1,179 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 07:26** · publicado em **30/12/2026 07:25** (UTC-3)
+> Ultima resposta processada: **30/12/2026 07:30** · publicado em **30/12/2026 07:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 07:30 · sessao 785c3eaf5626 · O280 · verificador · origem=Code
+
+RESUMO: sobra 1072 | duvida 750 | cabe não em 60/40 | proximo: completar o corte da sonda | onde: app/ponto/turnos.py:1331
+
+Os números acima são os da classificação original de x_4. A separação definitiva ainda exige informação que x_5 não preserva. [x_4_medida.txt:139; x_5_sonda.py:24-49]
+
+## 1. A REGRA
+
+| Classe | Veredito | Fundamento |
+|---|---|---|
+| SOBRA | **SOBRA**, quando o par e seu dia estão comprovados | L-085, L-088, L-133 — LEIS.md:119,122,156 |
+| V2 | **DÚVIDA DE VERDADE**, quando efetivamente falta a saída | L-088 — LEIS.md:122 |
+| V8 | **MISTURADA**. Depende da autoridade que resolveu ou deixou disputado o papel | L-087, L-088 — LEIS.md:121-122 |
+| V4 | **MISTURADA**. Depende de haver prova independente do dia | L-085, L-088 — LEIS.md:119,122 |
+| V1 | **MISTURADA**. Depende de quais marcas motivaram a recusa | L-087, L-088 — LEIS.md:121-122 |
+| V6 | **DÚVIDA DE VERDADE** enquanto a atribuição do par atravessar vínculo | L-132 — LEIS.md:155 |
+
+**a) V8.** Existe autoridade anterior para o caso da ata incompleta. O pareador tradicional recebe a geometria quando a ata não descreve o turno inteiro. Essa cobertura está expressamente registrada na L-087 e implementada em `papel_por_minuto_da_ata`. A fatia 2 passou a publicar a entrada isolada dessa ata. [app/docs/LEIS.md:184; app/ponto/turnos.py:1754-1759]
+
+- O juiz da batida informa o período incompleto e os marcos faltantes. [app/ponto/juiz_batida.py:351-360]
+- A L-114 exige certificação pela regra. A L-115 resolve especificamente a saída posterior à pausa fechada, com condições próprias. [app/docs/LEIS.md:158-159; app/ponto/turnos.py:631-698,938-1022]
+- No exemplo proposto, se a geometria existente comprova ambos os pares e a ata apenas descrevia parcialmente outro horário, fecham **365 + 305 = 670 min**. No exemplo efetivamente raspado, a volta é 13:57, portanto **669 min**. [x_4_medida.txt:94; app/ponto/turnos.py:1515-1541]
+- Se existe disputa efetiva pela saída, permanece com o DP. O corte já existe. [app/docs/CORTES.md:3439; L-088]
+- **Frase de separação:** ata incompleta cuja abstenção permite pareamento inequívoco pela autoridade existente é sobra. Papel efetivamente disputado é dúvida.
+
+**b) V4.** A ausência anterior pertence inicialmente ao bloco anterior. Se também impede determinar o dia do segundo, a dúvida alcança ambos. O caso `15 aberto sem prova` exige expressamente essa resposta. [app/ponto/tests/test_o280_bateria_da_lei.py:6501-6502; L-085/L-088]
+
+**c) V1.** A recusa deve alcançar as marcas cuja decisão comprometeu. Uma reivindicação concorrente, uma luz sem batida e uma lâmpada incerta são causas distintas. Havendo par independente comprovado, ele fecha. [app/ponto/turnos.py:1713,1735-1738,1884-1888; L-087/L-133]
+
+**d) V2.** Sim. Entrada realmente nova deixa aberta a primeira. A segunda fecha quando possui saída própria e dia resolvido. [app/ponto/turnos.py:1466-1468; app/docs/LEIS.md:156; L-133]
+
+**e) Ei/S.** Sim. No exemplo 07:00 E, 15:10 Ei, 19:02 S, a manhã fica aberta e a tarde fecha **232 minutos**, confirmados vínculo e dia. [x_4_medida.txt:57; app/docs/LEIS.md:122,156; L-088/L-133]
+
+## 2. OS NÚMEROS
+
+A contagem disponível, antes dos cortes adicionais, é esta. [x_4_medida.txt:4-139]
+
+| Competência | Sobra na sonda | Dúvida na sonda | Total |
+|---|---:|---:|---:|
+| 10/2026 | 276 | 220 | 496 |
+| 11/2026 | 283 | 173 | 456 |
+| 12/2026 | 313 | 195 | 508 |
+| 01/2027 | 200 | 162 | 362 |
+| **Total** | **1.072** | **750** | **1.822** |
+
+Dentro dos 750 estão 396 V2, 191 V8, 102 V4, 60 V1 e 1 V6. Dos V8, 151 são `E, dia alternado completo, recusada False`. São candidatos à sobra, cujo veredito individual está [nao verificado]. [x_4_medida.txt:19-24,42-45,92-105,129-139]
+
+**Cortes que faltam em x_5:**
+
+- `fis = [b for b in t.batidas if b.pk != e.pk]; s = fis[-1] if fis else None` — capturar a saída efetivamente julgada antes de 1561. A última marca pode ser interna. [x_5_sonda.py:25; app/ponto/turnos.py:1548-1561]
+- `if (prox.tipo or '').upper()[:1] != 'S':` — distinguir entrada efetiva, eco e marca carimbada pela ata. [x_5_sonda.py:31; app/ponto/turnos.py:1445-1468]
+- `do_dia = [b for b in cru if papel.dias.get(minuto(b)) == de]` — registrar todos os papéis, reivindicantes, condição de ata incompleta, resultado geométrico e piso do par. Alternância gravada isoladamente é insuficiente. [x_5_sonda.py:32; L-087]
+- `if de in recus: return 'V1 ata recusada no dia', '', s` — registrar motivo da recusa e PKs atingidas. [x_5_sonda.py:34]
+- `if da != de and not prova and not longe and papel.vinculos.get(da) == papel.vinculos.get(de):` — distinguir dia civil de dia efetivamente julgado e registrar a saída anterior antes da supressão. [x_5_sonda.py:46]
+
+A tabela definitiva de dúvida verdadeira e sobra está [nao verificado].
+
+## 3. A CAUSA
+
+- Anterior sem saída, mesmo dia (616): retorno antecipado `aberto` em 397, seguido da supressão em 1561. [app/ponto/turnos.py:396-397,1561]
+- Anterior sem saída, acima de 26h (96): o retorno em 397 antecede o teto de 399. [app/ponto/turnos.py:396-400]
+- Anterior sem saída, outro vínculo (2): o mesmo retorno antecede o corte de vínculo. [app/ponto/turnos.py:396-400]
+- Anterior fechado, Ei/S (82): `Ei` perde a distinção de papel interno, `X` pode esconder a ida e `aberto` força borda. [app/ponto/turnos.py:902-904,1321-1337,1422]
+- Anterior fechado, None/None (265): `fim_ant` desaparece quando o motivo anterior é `aberto`, mesmo existindo saída. [app/ponto/turnos.py:1331]
+- Anterior fechado, dia anterior recusado (11): a interseção em 1331 invalida o fim anterior por inteiro. [app/ponto/turnos.py:1331]
+- V8 recuperável: publicação parcial de entrada em ata aberta, que o consumo trata como borda externa. [app/ponto/turnos.py:1754-1759,1315-1319]
+- V1 recuperável: a data recusada inteira transforma cada bloco em dúvida. [app/ponto/turnos.py:1558-1561]
+- A recuperação posterior de saídas não corrige o motivo já gravado. [app/ponto/turnos.py:1548-1561]
+
+## 4. O DESENHO
+
+Primeiro degrau, restrito à propagação de dúvidas, com estimativa de **44 linhas de produto e 28 de teste** [nao verificado]. [nao verificado]
+
+| Trecho | Alteração | P estimado |
+|---|---|---:|
+| `vao_da_jornada`, 393-400 | Examinar cortes comprovados de vínculo, entrada nova e envelope mesmo sem fim anterior. Preservar sobreposição e dia indeterminado. | 8 |
+| `parear_turnos`, 1321-1337 | Preservar a saída efetiva e distinguir dúvida provisória. Permitir que a autoridade existente reconheça a pausa comprovada durante o consumo. | 12 |
+| `parear_turnos`, 1548-1561 | Após os dois fechos existentes, consolidar as ligações com as saídas efetivas, usando `vao_da_jornada`. Preservar a dúvida localizada. | 24 |
+
+O restante envolve autoria e recusa da ata, em `papel_por_minuto_da_ata:1713-1888`. Sua correção dentro das 16 linhas restantes está [nao verificado].
+
+A proteção dos leitores tradicionais cabe nas guardas `jornada_v3` e `separadores_v3`. O único chamador produtivo encontrado de `vao_da_jornada` está dentro do ramo V3. [app/ponto/turnos.py:1316-1334,1553,1755; app/ponto/calculador/dia_e_pares.py:35]
+
+**Casos da bateria em risco:**
+
+- 01–03, 11, 12, 14, 21, 22, 24 — pausas, papéis e virada. [app/ponto/tests/test_o280_bateria_da_lei.py:6485-6516]
+- 05–10, 15, 18, 20, 30–32, 34–36 — herança, prova de entrada, vínculo e envelope. [app/ponto/tests/test_o280_bateria_da_lei.py:6489-6528]
+- 13, 15 sem prova, 17, 23, 26–29, 33 — dúvidas legítimas, piso e fechos recuperados. [app/ponto/tests/test_o280_bateria_da_lei.py:6499-6525]
+
+## 5. OS CASOS
+
+Minutos dos pares pelas horas raspadas, supondo confirmação do vínculo. Segundos e cadastro integral estão [nao verificado]. Aplicam-se L-085, L-087, L-088 e L-133.
+
+| Cadastro: entrada/saída/pausa | Batidas | Resposta esperada |
+|---|---|---|
+| 07–19 / 14–15 | 07:00 E, 15:10 Ei, 19:02 S | 232; manhã aberta |
+| 07–19 / 12–13 | 06:57 E, 13:35 S(Ei), 18:56 S | 321; manhã aberta |
+| 11–23 / 16–17 | 06:58 E, 13:01 S, 13:58 E, 19:00 S | 363 + 302 |
+| 10–22 / 16–17 | 09:53 E, 12:51 S(X), 13:52 Ei, 22:07 S | 178 + 495, pausa confirmada |
+| 10–22 / 16–17 | 15/12 22:08 S; 16/12 09:56 E, 12:05 S | 129 no dia 16 |
+| 10:20–19:29 / 14:40–15:40 | 14/12 07:00 E; 18/12 06:55 E, 13:01 S | 366 no dia 18; anterior aberto |
+
+Fontes dos seis casos e de sua dúvida atual: x_4_medida.txt:54-73. Aprovação após alteração [nao verificado].
+
+**Dois que continuam em dúvida:**
+
+- Sem marcos nem ata: D 23:00 E, D+1 04:00 E, 08:00 S → dois abertos, nenhum minuto fechado até resolver o dia. [app/ponto/tests/test_o280_bateria_da_lei.py:6502]
+- Cadastro 18–06, ata com saída incerta: 18:00 E, 06:00 S → zero minutos fechados, uma pendência. [app/ponto/tests/test_o280_bateria_da_lei.py:6499]
+
+## 6. CABE NO TETO?
+
+**Não é possível certificar sobra zero em 60/40 com o dado disponível.** O primeiro degrau ataca a propagação que fundamenta os 1.072 candidatos já classificados como sobra. Seu alcance efetivo permanece [nao verificado]. [app/ponto/turnos.py:1331-1337,1553-1561]
+
+**Recomendação única:** completar a sonda com os cortes acima antes de autorizar a construção. As leis existentes permitem decidir os casos quando os fatos necessários estão disponíveis. [app/docs/LEIS.md:119-122,155-159; app/docs/CORTES.md:3439]
+
+PERGUNTAS DE LEI: 0
+
+## 30/12 07:30 · sessao 7444add69259 · GESTAO-DE-CAMPO-PAGINA-UNICA-F3 · verificador · origem=Code
+
+RESUMO: verde | bloqueia 0 | lista 12 | proximo: leitura final APROVA-DIFF | onde: app/templates/core/partials/_supervisores_script.html:611
+
+**Referências:** S = `app/templates/core/partials/_supervisores_script.html`, T = `app/core/tests/test_smoke_supervisao_campo.py`, Q = `app/templates/core/partials/_supervisores_quadros.html`, D = `app/templates/core/_drawer_generico.html`, V = `app/core/views_supervisao_campo.py`.
+
+### 1. B2 — CURADO
+
+A linha S:611 coincide literalmente com a decisão de x_3 e a aplicação de x_4. A devolução agora exige que o foco esteja no corpo da página ou dentro da gaveta fechada.
+
+### 2. Os três estados do foco
+
+| Foco ao terminar a fila | Resultado |
+|---|---|
+| Corpo da página | Devolve à seta do supervisor. S:312-318,611. |
+| Dentro da gaveta fechada | Devolve à seta, com alternativa no quadro Supervisores. S:312-318,611. |
+| Controle externo | Conserva o foco, inclusive durante a releitura. S:269-289,611. |
+
+Escape fecha a gaveta e incrementa sua identidade. A primeira tentativa de devolver o foco encontra a raiz inerte. Ao terminar a fila, S:611 libera a raiz e devolve o foco. D:87-99, S:164,712-718.
+
+Nenhum caminho impeditivo novo identificado na troca. Outra abertura continua protegida pela identidade da gaveta. S:611.
+
+### 3. O teste — PROVA OS DOIS LADOS [nao verificado]
+
+- Casca comum: exige foco na seta depois de Escape. T:1023-1024.
+- Casca aplicativo: cria um campo externo, focaliza, escreve e exige a conservação do foco e do texto. T:1023-1024,455-465.
+- `y7_rouba` retira precisamente a guarda acrescentada. O dado x_6 registra uma falha no teste correspondente. T:1018-1035. [nao verificado]
+- Os dois estados restantes, corpo e interior da gaveta, são cobertos pela condição do código. Sua execução isolada está [nao verificado].
+
+### 4. D4 — PROVADO pelo ensaio fornecido
+
+O `cura_mouse` de x_6 passou nas duas cascas. O ensaio inicia o arrasto pelo mouse do Chromium, comprova a retirada da origem do DOM, verifica o destaque, os pedidos exatos, os números, o cancelamento sem POST e um novo arrasto bem-sucedido. S:491-535, T:400-465. [nao verificado]
+
+A execução manual em produção está [nao verificado].
+
+### 5. Tetos e L-111
+
+- **Produto: 449/450.** Recontagem das entradas de x_5, incluindo S:611. A redução acrescentou zero linhas.
+- **Teste: 500/500 informado.** As duas substituições conferem com x_4 em T:1023-1024. Contagem integral contra a base [nao verificado]. [nao verificado]
+- A volta direta foi eliminada, inclusive `mostrarVolta` e o terceiro parâmetro. Restam os chamadores válidos em S:460 e `app/templates/colaboradores/partials/_postos_tabela.html`:14.
+- Lápide 84 acertada. `app/docs/LAPIDES.md`:1071-1075.
+- Permanece na lista o marcador `data-equipe-numero`, com leitores somente de teste localizados. `app/templates/core/partials/_supervisores_moldes_postos.html`:5, `app/core/tests/test_smoke_gaveta_do_posto.py`:107-122.
+
+### 6. Subida
+
+- **Página antiga + servidor novo:** as portas de gravação conservam o contrato. A releitura procura a raiz antiga e a gaveta perdeu elementos esperados pelo script antigo. Pode exigir F5. V:148-201, `app/templates/core/painel_campo.html`:15.
+- **Página nova + servidor antigo:** a renderização mista omite controles sem `pode_editar` e sem URL de Habilitar. Uma página nova já aberta pode receber 404 ou falhar na releitura. Q:25-33, S:250,415-416.
+- Execução das combinações em produção [nao verificado]. Permanece na lista decidida em x_3.
+
+**Lista:** os dez itens de x_2 mais B1 (aviso concorrente, S:380-382,726) e B2 segundo caminho (Passar com zero postos, S:428,548-551). Sem novo bloqueio demonstrado.
+
+Suíte integral e conferência dos donos em produção [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 07:26 · sessao f8504adfe4ae · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -1954,256 +2126,4 @@ RESUMO: verde | proximo: comparar os dois gabaritos | onde: x_1_elenco.json:1 [n
 {"n":50,"acao":"trocar_escala","pessoa":"P08","campos":{"data_inicio":"2027-01-12"},"falta":["escala"],"nota":"Próximo dia doze, novo horário indefinido. x_1_elenco.json:22 x_3_frases.txt:50"}
 ```
 
-## 30/12 06:36 · sessao d2a0246625dd · GESTAO-DE-CAMPO-PAGINA-UNICA-F3 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 4 | lista 9 | proximo: reduzir a fatia | onde: app/templates/core/partials/_supervisores_script.html:380
-
-## 1. C1 a C4
-
-Nas referências abaixo, `script` designa `app/templates/core/partials/_supervisores_script.html`.
-
-| Achado | Veredito | Caminho conferido |
-|---|---|---|
-| C1 | **CURADO** | Habilitar → ocupa a tela → espera a fila → grava → escolhe o habilitado → relê → libera. Se a releitura falhar, restaura o destinatário anterior. `script:388-416`. |
-| C2 | **FALTA** | Os três quadros ficam visivelmente indisponíveis. A gaveta fica inerte, porém seus botões conservam a aparência de disponíveis. `script:164`, `:610-611`, `_supervisores_quadros.html:10`. |
-| C3 | **DIFERE** | Habilitar passou a preservar o aviso da fila. Entretanto, duas filas sucessivas podem publicar o Desfazer do ato errado quando a releitura falha. `script:378-383`, `:392-393`. | [nao verificado]
-| C4 | **DIFERE** | A conversão de `types` foi corrigida. A prova do arrasto físico durante a substituição do elemento de origem continua [nao verificado]. `script:499-508`, `test_smoke_supervisao_campo.py:108-119`, `:185`. |
-
-## 2. Os quatro bloqueios
-
-### D1 — Desfazer pode devolver o posto errado
-
-**Caminho de produção**
-
-1. Vincular um posto a Ana. O servidor confirma o ato A e começa a releitura.
-2. Antes dessa releitura terminar, vincular outro posto a Ana. O servidor confirma o ato B.
-3. Os dois avisos têm exatamente o mesmo texto, «1 posto agora com Ana Campo.»
-4. A segunda releitura falha. Ambas as filas aguardavam a mesma promessa de releitura.
-5. O primeiro tratador de falha encontra o texto esperado e republica o ato A. O segundo encontra o texto já modificado e deixa de publicar B.
-6. A pessoa aperta Desfazer e devolve o primeiro posto, embora a última mudança tenha sido no segundo.
-
-`script:238-259`, `:356-383`, `:463`; `app/core/views_supervisao_campo.py:148-152`.
-
-A porta aceita desfazer A se ele ainda for o último ato sobre aquele posto. Os dois atos atingiram postos diferentes. `app/colaboradores/services/estrutura.py:327-339`.
-
-**Conserto:** em `script:378-383`, identificar a fila que possui o aviso por uma geração própria do ato, além do texto. A mesma proteção deve alcançar `script:721-728`. Aproximadamente quatro linhas de produto [nao verificado].
-
-### D2 — A gaveta ocupada conserva botões aparentemente disponíveis
-
-**Caminho de produção:** iniciar uma fila de postos, abrir a gaveta do supervisor e tocar Passar. Enquanto espera `fimFila`, a gaveta fica inerte. O botão Passar continua com sua aparência habitual. Um segundo toque não produz ação. `script:164`, `:607-619`, `_supervisor_gaveta.html:18-25`.
-
-A regra de opacidade cobre exclusivamente os três quadros. A classe da casa que apresenta botões desabilitados depende de `:disabled`. `_supervisores_quadros.html:10`, `app/static/css/hasner-ponto.css:550-565`.
-
-**Conserto:** estender a regra de opacidade de `_supervisores_quadros.html:10` a `[data-supervisor-gaveta][inert]`. Uma linha.
-
-### D3 — Regressão do foco do teclado
-
-**Caminho de produção:** tocar Passar durante uma fila e fechar a gaveta antes de a fila terminar. O fechamento tenta devolver o foco, mas `devolverFoco()` retorna porque a raiz está inerte. Quando a espera termina, a trava é liberada e o tratador abandona a operação porque a gaveta já fechou. Ninguém devolve o foco dessa abertura. `script:312-318`, `:607-613`, `:712-718`.
-
-Também se perde o foco do botão + que desaparece do quadro após uma vinculação confirmada. O redesenho procura o controle apenas no quadro anterior e a releitura pode começar com o foco já perdido. `script:84-98`, `:271-280`, `:369-383`.
-
-**Conserto:** restaurar a origem após liberar uma espera cancelada pelo fechamento e estabelecer um destino de foco quando o posto muda de quadro. `script:611-613`, `:96-98`, `:369-377`.
-
-### D4 — Arrasto físico ainda sem a prova exigida
-
-**Caminho de produção:** começar a arrastar um posto enquanto uma gravação anterior está em trânsito. A confirmação anterior substitui os elementos das listas. A fonte física do arrasto pode desaparecer antes de o usuário soltar. `script:84-89`, `:369`, `:512-535`.
-
-A correção de `Array.from()` resolve a representação de `types`. O comportamento do navegador diante da remoção da origem do gesto físico continua [nao verificado].
-
-**Conserto:** provar o gesto físico com uma resposta de gravação retida e liberada durante o arrasto. Local da prova em `test_smoke_supervisao_campo.py:667`. A simulação existente usa `DragEvent` e `DataTransfer`, nas linhas 108-119.
-
-Este ponto permanece bloqueado pela regra de dúvida do aval.
-
-## 3. A trava que não solta
-
-| Saída | Resultado |
-|---|---|
-| Erro de rede | `pedir()` tem prazo de 60 segundos. A fila captura o erro, retira o pedido e termina. `script:155-159`, `:371-378`. |
-| Recusa do servidor | O 409 chega ao tratamento do ato. A fila continua e Habilitar alcança seu `finally`. `script:355-378`, `:403-416`. |
-| Resposta sem JSON | A leitura de JSON lança exceção, capturada nos tratadores. `script:178-188`, `:354-374`, `:395-416`. |
-| Cancelar a pergunta | Lote, Passar e Habilitar alcançam a liberação. `script:338-339`, `:398-416`, `:427-428`. |
-| Fechar a gaveta durante a espera | A identidade da abertura muda. Depois da fila, a trava libera e a operação é abandonada. `script:610-613`, `_drawer_generico.html:87-92`. |
-| Trocar de gaveta | A abertura anterior deixa de valer. `script:543-545`, `:590`, `:613`. |
-| Gaveta que chega depois | Nasce com `local.inert = gravando`. A liberação atua sobre a gaveta atualmente presente. `script:164`, `:554-556`, `:704-709`. |
-| Releitura que falha | Habilitar restaura a escolha e libera. Passar e Desfazer passam pelo tratamento de falha. `script:190-198`, `:215-229`, `:405-416`. |
-| Sessão vencida | Redirecionamento ou HTTP recusado vira exceção. `script:155-159`. |
-
-**Não encontrei uma saída ordinária de rede, recusa ou cancelamento que deixe os três quadros permanentemente inertes.** Há uma fragilidade em `gravar()`: sua trava começa na linha 167, enquanto o `finally` que garante a liberação pertence ao bloco iniciado na linha 205. Uma exceção síncrona fora dos tratamentos anteriores poderia deixar a trava ligada. Um caminho de produção que provoque essa exceção está [nao verificado].
-
-## 4. A trava que solta cedo
-
-| Encaixe | Resultado |
-|---|---|
-| Habilitar com fila andando | Habilitar mantém a trava durante toda a espera. A fila comum não chama `ocupar(false)`. `script:331-416`. |
-| Passar → `gravar` | A liberação e a aquisição seguinte ocorrem na mesma continuação síncrona, sem outro `await` entre elas. `script:427-430`. |
-| Clique da gaveta → Passar | A espera libera e chama Passar na mesma continuação. `script:610-619`. |
-| Lote grande → fila | Libera depois da confirmação e imediatamente coloca o pedido na fila. A partir daí, outros atos de posto podem entrar na ordem normal. `script:338-345`. |
-
-Nos caminhos acima, não encontrei um intervalo navegável em que um clique físico consiga alterar o destinatário antes de o seguinte ato assumir a trava. O lote já guarda `pk` e `visto`, e a porta confere ambos. `script:331-341`, `app/colaboradores/services/estrutura.py:300-319`.
-
-## 5. O aviso
-
-- **Habilitar com fila em andamento:** reúne a frase da fila, o resultado da conta e a cor de erro. Preserva o Desfazer ainda visível. `script:392-393`, `:413-416`.
-
-- **Habilitar sem fila:** substitui o aviso pelo resultado próprio, conforme X-4. `script:392-393`.
-
-- **Dois resultados iguais:** podem associar o aviso ao ato errado, conforme D1. `script:378-383`.
-
-- **Recusa que desaparece:** uma recusa da fila seguida de Passar, já solicitado enquanto a fila trabalhava, pode ser substituída por «Gravando…» quando a pessoa confirma Passar. `script:377-378`, `:607-619`, `:427-430`, `:171-172`. É outra manifestação da classe D1.
-
-- **Desfazer vencido:** a porta continua conferindo o último registro de cada posto e o dono atual. Recusa a reversão vencida. Isso não impede o D1, pois o ato errado pode continuar válido. `app/colaboradores/services/estrutura.py:327-339`.
-
-## 6. O número “1 e 0” de x_7
-
-**Pode sair do código por ordem de resposta. A máquina cheia pode ampliar a janela.**
-
-O teste tem esta sequência. [nao verificado]
-
-1. Bruno começa com um posto e zero pessoas.
-2. O preparo do cenário dá outro posto a Bruno.
-3. O POST da tela é recusado.
-4. A releitura é responsável por trazer a nova carga `2 e 1`.
-
-`test_smoke_supervisao_campo.py:1429-1450`.
-
-O problema está no critério de espera. `lendoPagina` diminui quando o `fetch` simulado devolve a resposta. `gravou()` já pode considerar o ato concluído nesse momento. A aplicação ainda precisa consumir `resposta.text()`, interpretar o HTML e redesenhar os quadros. `test_smoke_supervisao_campo.py:42-54`, `:98`, `script:246-255`.
-
-Portanto, há uma janela em que a recusa já apareceu e Bruno ainda mostra `1 e 0`. A prova fornecida permite essa observação prematura.
-
-A atribuição causal exata da ocorrência na primeira rodada está [nao verificado]. A segunda rodada verde não elimina a janela. O ajuste é fazer o teste aguardar a aplicação do HTML, em `test_smoke_supervisao_campo.py:296-305`. [nao verificado]
-
-## 7. O que saiu e o foco
-
-| Item | Resultado |
-|---|---|
-| `data-total-postos` | Retirado do molde e da atualização. O teste passou a ler `data-carga-postos`. `_supervisores_linha.html:2`, `script:50`, `test_smoke_supervisao_campo.py:904`. | [nao verificado]
-| `habilitando` | Retirado. Habilitar usa `gravando` e `ocupar()`. `script:9`, `:388-390`, `:416`. |
-| Ramo de foco do supervisor dentro do posto | Sua retirada corresponde ao molde atual. O botão de abrir supervisor mora na linha própria. `_supervisores_moldes_postos.html:2-5`, `_supervisores_linha.html:9`, `script:100-109`. |
-
-A releitura conserva o foco quando o controle permanece identificável no quadro. A perda de foco quando o posto muda de quadro ou quando a gaveta fecha durante a espera permanece no D3. `script:288-318`.
-
-## 8. A subida
-
-**Página antiga aberta com servidor novo.** As portas de gravar posto conservam os mesmos campos e as mesmas conferências. A raiz nova não é encontrada pela releitura antiga, e a nova gaveta tem estrutura diferente. A página antiga pode continuar mostrando informações desatualizadas e perder controles da gaveta até ser recarregada. Não identifiquei uma gravação indevida por essa combinação. `painel_campo.html:15`, `_supervisor_gaveta.html:14-25`, `app/core/views_supervisao_campo.py:148-201`, `_drawer_generico.html:34-44`.
-
-**Página nova com servidor antigo.** Se o HTML novo for renderizado pelo contexto antigo, `pode_editar` ausente retira os controles de gravação e a URL opcional de Habilitar não derruba o template. Se a página nova já estava aberta durante uma reversão do servidor, Habilitar pode receber 404 e a releitura pode falhar pela diferença da raiz. `_supervisores_quadros.html:24-32`, `_supervisores_moldes_postos.html:2-7`, `script:155-159`, `:250`, `:415-416`.
-
-A execução efetiva das duas combinações está [nao verificado].
-
-## 9. Mesma classe
-
-| Bloqueio | Mesma classe? | Comparação |
-|---|---|---|
-| D1 | **Sim** | x_2, C3, «Habilitar apaga a recusa ou o Desfazer de um ato de posto». Agora a releitura de uma fila pode recolocar um Desfazer anterior. `script:380-383`. |
-| D2 | **Sim** | x_2, C2, «Segundo toque oferecido fica perdido». Agora o controle continua com aparência disponível enquanto a gaveta está inerte. `script:164`, `:610-611`. |
-| D3 | **Não** | x_2 verificava a identidade da abertura depois da espera. O caminho atual conserva essa identidade, porém suprime a devolução do foco durante a trava. `script:312-318`, `:712-718`. |
-| D4 | **Sim** | x_2, C4, «Arrasto real entre navegadores ainda sem prova». A representação de `types` foi curada, mas resta a prova física. `script:499-508`, `test_smoke_supervisao_campo.py:108-119`. |
-
-## 10. L-111 e tetos
-
-A volta direta da gaveta do posto saiu. Os dois chamadores restantes utilizam a assinatura reduzida. A lápide 84 registra a retirada. `app/templates/colaboradores/partials/_gaveta_posto_script.html:26`, `_postos_tabela.html:14`, `script:460`, `app/docs/LAPIDES.md:1071-1075`.
-
-A lista de supervisores ainda atende a gaveta do posto. O campo `em_turno` ainda atende à gestão de campo no webview. Ambos conservam leitores de produção. `app/templates/colaboradores/partials/painel_posto.html:10`, `app/templates/core/gestao_campo.html:41`.
-
-### Contagem independente das linhas que entram no x_6
-
-| Arquivo | Linhas |
-|---|---:|
-| `contas_setores.py` | 48 |
-| `urls.py` | 1 |
-| `views_painel_campo.py` | 14 |
-| `views_supervisao_campo.py` | 62 |
-| `_gaveta_posto_script.html` | 5 |
-| `painel_campo.html` | 1 |
-| `_supervisor_gaveta.html` | 5 |
-| `_supervisores_linha.html` | 10 |
-| `_supervisores_moldes_postos.html` | 5 |
-| `_supervisores_quadros.html` | 28 |
-| `_supervisores_script.html` | 270 |
-| **Código de produto** | **449** |
-| `LAPIDES.md` | 6 |
-| **Total de linhas fora dos testes** | **455** | [nao verificado]
-
-Contagem realizada sobre o diff x_6 fornecido. O código cabe por uma linha no teto de 450. Incluindo a lápide, excede em cinco.
-
-No x_5, contei **17 linhas de teste que entram nesta volta**. O diff integral dos testes contra `e5ee05243` não foi fornecido. O `git show` confirmou que a cópia não é um repositório Git. A contagem integral contra o teto de 500 permanece [nao verificado].
-
-## 11. Lista da obra — 9 itens
-
-1. Troca automática de lado mesmo sem busca, preservada por X-8. `script:40-42`.
-2. Passar e Desfazer aguardam a releitura completa, conforme X-8. `script:190-213`.
-3. A proteção de `gravar()` possui um `finally` de alcance parcial. Caminho ordinário de produção que deixe a raiz permanentemente inerte [nao verificado]. `script:167-229`.
-4. Critério prematuro de conclusão no teste do número intermitente. `test_smoke_supervisao_campo.py:54`, `:98`, `:296-305`. [nao verificado]
-5. Degradação visual e de controles durante a combinação de versões. `painel_campo.html:15`, `script:250`, `_supervisor_gaveta.html:18-25`.
-6. Linha própria F3 no BACKLOG [nao verificado]. Localizei a referência em `app/docs/LAPIDES.md:1071`.
-7. `data-equipe-numero` conserva leitores de teste, sem leitor de produção localizado. Marcador preexistente. `_supervisores_moldes_postos.html:5`, `test_smoke_gaveta_do_posto.py:107-122`. [nao verificado]
-8. Uma releitura da fila pode apagar a busca de pessoas em andamento. `script:271-279`, `:469-486`.
-9. Contagem integral dos testes e confirmação independente da base `e5ee05243` [nao verificado].
-
-## 12. O que pode subir sozinho
-
-A redução proposta em x_3, retirando Habilitar, já não basta. D1, D2, D3 e D4 alcançam a própria movimentação de postos. `script:331-383`, `:499-535`, `:607-619`.
-
-O menor recorte independente que identifiquei é a inclusão da empresa na busca de postos, aproveitando a página anterior. O campo da empresa já existe na leitura e a alteração acrescenta uma linha ao texto pesquisável. `app/core/views_supervisao_campo.py:33-40`.
-
-A entrega conjunta dos três quadros deve permanecer retida. Os portões finais desse recorte isolado estão [nao verificado].
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 06:35 · sessao 751b9ea191d2 · HAIKU-OPERADOR-FAZ · leitura · origem=Code
-
-RESUMO: verde | proximo: comparar os dois gabaritos | onde: x_1_elenco.json:1 [nao verificado]
-```jsonl
-{"n":1,"frase":"kowalski conseguiu cobertura na escola pra julho, deixa as ferias dele de 6 dias começando 5/7","acao":"agendar_ferias","pessoa":"P23","campos":{"data_inicio":"2027-07-05","dias":6},"falta":[],"nota":"Sobrenome único, julho seguinte. x_1_elenco.json:37"}
-{"n":2,"frase":"o do {CPF:P02} trouxe do dentista um papel dando 2 dias de repouso desde a vespera do natal","acao":"lancar_ausencia","pessoa":"P02","campos":{"tipo":"atestado","data":"2026-12-24","dias_corridos":2},"falta":[],"nota":"Repouso prescrito, início em 24/12. x_1_elenco.json:16"}
-{"n":3,"frase":"neide vai receber mercadoria no fim da tarde agora, coloca ela no 6x1 das 14 até 22:20 na virada do mes","acao":"trocar_escala","pessoa":"P15","campos":{"escala":"E8","data_inicio":"2027-01-01"},"falta":[],"nota":"Horário único, virada para janeiro. x_1_elenco.json:29 x_1_elenco.json:11"}
-{"n":4,"frase":"fatima guedes confirmou q vinha trabalhar no feriado de 15/11 mas nem apareceu, desconta o dia","acao":"declarar_falta","pessoa":"P06","campos":{"dias":["2026-11-15"]},"falta":[],"nota":"Dia de trabalho perdido, desconto solicitado. x_1_elenco.json:20"}
-{"n":5,"frase":"a tavares mandou audio no grupo mas continua devendo as respostas no ponto, pede pra ela responder por la","acao":"cobrar_colaborador","pessoa":"P05","campos":{},"falta":[],"nota":"Respostas pendentes da Tavares. x_1_elenco.json:19"}
-{"n":6,"frase":"dia 4 e dia 6 de dezembro o zanetti ficou de descanso por causa duma permuta autorizada, acerta esses dias","acao":"declarar_folga","pessoa":"P09","campos":{"dias":["2026-12-04","2026-12-06"]},"falta":[],"nota":"Dois repousos autorizados. x_1_elenco.json:23"}
-{"n":7,"frase":"a escola quer q o inacio tire 10 dias de ferias antes da volta das aulas, adianta isso que a diretora ainda vai definir a saida","acao":"agendar_ferias","pessoa":"P08","campos":{"dias":10},"falta":["data_inicio"],"nota":"Duração informada, início pendente. x_1_elenco.json:22"}
-{"n":8,"frase":"a gouveia participou da integração obrigatoria dos dias 7 e 8/12, inclui esses dias como capacitaçao dela","acao":"lancar_ausencia","pessoa":"P20","campos":{"tipo":"treinamento","data":"2026-12-07","dias_corridos":2},"falta":[],"nota":"Capacitação em dois dias consecutivos. x_1_elenco.json:34"}
-{"n":9,"frase":"a klein vai pro plantao das seis da manha as seis da tarde, trabalha um descansa um. vale 22/2 mas começa a trabalhar dia 23","acao":"trocar_escala","pessoa":"P10","campos":{"escala":"E3","data_inicio":"2027-02-22","data_ancora":"2027-02-23"},"falta":[],"nota":"Horário e primeiro plantão explícitos. x_1_elenco.json:24 x_1_elenco.json:6"}
-{"n":10,"frase":"tem retorno de ponto ja conferido pelo dp, confirma em massa só os que ficaram certos pra liberar o fechamento","acao":"validar_lote","pessoa":null,"campos":{},"falta":[],"nota":"Aceite coletivo das respostas corretas. x_2_aval.txt:12"}
-{"n":11,"frase":"evangelista constava na lista de serviço dos dias 2 e 3, nao apareceu em nenhum e recusou justificar. deixa sem pagto","acao":"declarar_falta","pessoa":"P18","campos":{"dias":["2026-12-02","2026-12-03"]},"falta":[],"nota":"Dois expedientes perdidos sem justificativa. x_1_elenco.json:32"}
-{"n":12,"frase":"depois da troca do relogio o calendario da debora ficou errado, pode salvar o acerto que apareceu calculado pro horario dela","acao":"aplicar_proposta_escala","pessoa":"P04","campos":{},"falta":[],"nota":"Correção proposta disponível. x_1_elenco.json:18"}
-{"n":13,"frase":"faleceu o irmao do joao da silva, ele ficou afastado desde dia 13 por dois dias, registra pelo falecimento","acao":"lancar_ausencia","pessoa":"P11","campos":{"tipo":"licenca_luto","data":"2026-12-13","dias_corridos":2},"falta":[],"nota":"Homônimo ativo, outro desligado. x_1_elenco.json:25 x_1_elenco.json:26"}
-{"n":14,"frase":"autorizadas as ferias da debora esteves por 15 dias na primeira quarta de fevereiro, o restante ela usa depois","acao":"agendar_ferias","pessoa":"P04","campos":{"data_inicio":"2027-02-03","dias":15},"falta":[],"nota":"Primeira quarta-feira de fevereiro. x_1_elenco.json:18"}
-{"n":15,"frase":"na dedetizaçao do dia 3/12 a gente liberou o {CPF:P07} de trabalhar, deixa o dia de descanso pra ele","acao":"declarar_folga","pessoa":"P07","campos":{"dias":["2026-12-03"]},"falta":[],"nota":"Repouso autorizado, identificação por CPF. x_1_elenco.json:21"}
-{"n":16,"frase":"lustosa vai pra equipe dos plantões diurnos de 12 horas por 36 de descanso na segunda que vem","acao":"trocar_escala","pessoa":"P24","campos":{"data_inicio":"2027-01-04"},"falta":["escala"],"nota":"Dois horários diurnos possíveis. x_1_elenco.json:4 x_1_elenco.json:6 x_1_elenco.json:38"}
-{"n":17,"frase":"tadeu gastou o credito do banco de horas pra ficar em casa dia 27, lança essa compensação","acao":"lancar_ausencia","pessoa":"P21","campos":{"tipo":"folga_compensatoria","data":"2026-12-27"},"falta":[],"nota":"Descanso mediante crédito de horas. x_1_elenco.json:35"}
-{"n":18,"frase":"a esteves perdeu o expediente da vespera do natal sem abono, pode descontar","acao":"declarar_falta","pessoa":null,"campos":{"dias":["2026-12-24"]},"falta":["pessoa"],"nota":"Duas Esteves ativas. x_1_elenco.json:18 x_1_elenco.json:34"}
-{"n":19,"frase":"fatima uchoa trocou de aparelho, dispara novamente pra ela a cobrança da resposta que ficou pendurada no ponto","acao":"cobrar_colaborador","pessoa":"P06","campos":{},"falta":[],"nota":"Solicitação de cobrança individual. x_1_elenco.json:20"}
-{"n":20,"frase":"o marcio abreu q pega as seis no terminal vai casar, encaixa 18 dias de ferias começando dois dias depois do ano novo","acao":"agendar_ferias","pessoa":"P13","campos":{"data_inicio":"2027-01-03","dias":18},"falta":[],"nota":"Entrada às seis distingue Márcio. x_1_elenco.json:27 x_1_elenco.json:28"}
-{"n":21,"frase":"joao da silva vai ajudar no escritorio. deixa ele de segunda a sexta das 7 as 16:24 começando dia 9","acao":"trocar_escala","pessoa":"P11","campos":{"escala":"E5","data_inicio":"2027-01-09"},"falta":[],"nota":"Ativo identificado, horário único. x_1_elenco.json:25 x_1_elenco.json:8"}
-{"n":22,"frase":"a festa do shopping foi dia 19/12 e a zelia tava liberada o expediente todo pra participar, deixa como descanso","acao":"declarar_folga","pessoa":"P24","campos":{"dias":["2026-12-19"]},"falta":[],"nota":"Dispensa expressamente classificada como descanso. x_1_elenco.json:38"}
-{"n":23,"frase":"ornelas fez exame na segunda depois do natal, entregou só o comprovante do horario q esteve na clinica, cadastra o documento","acao":"lancar_ausencia","pessoa":"P15","campos":{"tipo":"declaracao","data":"2026-12-28"},"falta":[],"nota":"Comprovante de comparecimento em 28/12. x_1_elenco.json:29"}
-{"n":24,"frase":"pra nao virar janeiro com os plantoes do ivo trocados usa o calendario certo que o sistema calculou pra corrigir o cadastro dele","acao":"aplicar_proposta_escala","pessoa":"P09","campos":{},"falta":[],"nota":"Aproveitamento do calendário de correção. x_1_elenco.json:23"}
-{"n":25,"frase":"o adao assinou ciencia do desconto pelos dias 8 e 10 que nao assumiu o posto, registra os dois","acao":"declarar_falta","pessoa":"P01","campos":{"dias":["2026-12-08","2026-12-10"]},"falta":[],"nota":"Dois dias sem comparecimento. x_1_elenco.json:15"}
-{"n":26,"frase":"antes de exportar dezembro da o aceite conjunto pras devolutivas do ponto que ficaram sem ressalva na revisão","acao":"validar_lote","pessoa":null,"campos":{},"falta":[],"nota":"Aceite em conjunto das devolutivas conferidas. x_2_aval.txt:12"}
-{"n":27,"frase":"a fatima uchoa conseguiu acertar com a creche, pode reservar 12 dias de ferias dela saindo no primeiro dia de março","acao":"agendar_ferias","pessoa":"P06","campos":{"data_inicio":"2027-03-01","dias":12},"falta":[],"nota":"Primeiro dia de março seguinte. x_1_elenco.json:20"}
-{"n":28,"frase":"quiteria vai cobrir o pessoal da recepçao no 5x2 da tarde, prepara a mudança q falta o gerente confirmar qdo","acao":"trocar_escala","pessoa":"P18","campos":{"escala":"E6"},"falta":["data_inicio"],"nota":"Turno identificado, vigência indefinida. x_1_elenco.json:32 x_1_elenco.json:9"}
-{"n":29,"frase":"recebi a lista do curso de segurança do dia 19/12 com a ursula guedes, inclui o dia como curso da firma pra ela","acao":"lancar_ausencia","pessoa":null,"campos":{"tipo":"treinamento","data":"2026-12-19"},"falta":["pessoa"],"nota":"Ursula consta como afastada. x_1_elenco.json:36"}
-{"n":30,"frase":"o plantao de sabado dia 5 ficou de descanso pro otavio, fizeram ajuste na equipe por minha ordem. acerta la","acao":"declarar_folga","pessoa":"P16","campos":{"dias":["2026-12-05"]},"falta":[],"nota":"Descanso autorizado no sábado. x_1_elenco.json:30"}
-{"n":31,"frase":"a sonia gouveia voltou pro banco hj, aproveita e manda a cobrança do esclarecimento dela que ja venceu","acao":"cobrar_colaborador","pessoa":"P20","campos":{},"falta":[],"nota":"Esclarecimento pendente identificado. x_1_elenco.json:34"}
-{"n":32,"frase":"bittencourt vai assumir o balcao da portaria, seis dias por semana das 8 ate 16 e 20. começa na quarta depois do ano novo","acao":"trocar_escala","pessoa":"P01","campos":{"escala":"E9","data_inicio":"2027-01-06"},"falta":[],"nota":"Horário único, quarta-feira 06/01. x_1_elenco.json:15 x_1_elenco.json:12"}
-{"n":33,"frase":"pra quiteria evangelista registra aquele combinado de ferias, 10 dias pra tirar desde 1/4 e 10 pra receber em dinheiro","acao":"agendar_ferias","pessoa":"P18","campos":{"data_inicio":"2027-04-01","dias":10,"dias_vendidos":10},"falta":[],"nota":"Gozo e venda explicitamente informados. x_1_elenco.json:32"}
-{"n":34,"frase":"o {CPF:P17} ficou na lista dos que nao vieram e nao abonaram, preciso descontar mas to catando a data ainda","acao":"declarar_falta","pessoa":"P17","campos":{},"falta":["dias"],"nota":"Desconto solicitado sem data. x_1_elenco.json:31"}
-{"n":35,"frase":"zelia perdeu a mae, preciso por os dias de luto dela no ponto, ainda nao me confirmaram de qdo começou","acao":"lancar_ausencia","pessoa":"P24","campos":{"tipo":"licenca_luto"},"falta":["data"],"nota":"Motivo conhecido, início pendente. x_1_elenco.json:38"}
-{"n":36,"frase":"rogerio do forum trouxe foto do calendario dele e bateu com o acerto de jornada que apareceu no sistema, pode efetivar aquele","acao":"aplicar_proposta_escala","pessoa":"P19","campos":{},"falta":[],"nota":"Acerto existente expressamente autorizado. x_1_elenco.json:33"}
-{"n":37,"frase":"no banco em 17/12 era a vez do reserva trabalhar, o joao da silva tava de descanso mesmo, corrige o dia dele","acao":"declarar_folga","pessoa":"P11","campos":{"dias":["2026-12-17"]},"falta":[],"nota":"Repouso confirmado do João ativo. x_1_elenco.json:25 x_1_elenco.json:26"}
-{"n":38,"frase":"a guedes do shopping vai auxiliar nas compras de seg a sexta das 8 as 17:48, fica nesse horario desde a primeira segunda de fevereiro","acao":"trocar_escala","pessoa":"P06","campos":{"escala":"E4","data_inicio":"2027-02-01"},"falta":[],"nota":"Expediente único, segunda-feira 01/02. x_1_elenco.json:20 x_1_elenco.json:7"}
-{"n":39,"frase":"o adao acertou com a chefia 25 dias de ferias e vender 5, fecha pra sair na ultima segunda de janeiro","acao":"agendar_ferias","pessoa":"P01","campos":{"data_inicio":"2027-01-25","dias":25,"dias_vendidos":5},"falta":[],"nota":"Última segunda-feira de janeiro. x_1_elenco.json:15"}
-{"n":40,"frase":"a klein cumpriu um dia de suspensao disciplinar na primeira terça de dezembro, faz constar na frequencia dela","acao":"lancar_ausencia","pessoa":"P10","campos":{"tipo":"suspensao","data":"2026-12-01","dias_corridos":1},"falta":[],"nota":"Primeira terça-feira de dezembro. x_1_elenco.json:24"}
-{"n":41,"frase":"a bianca pires da lavanderia nao compareceu dia 12 e nao trouxe justificativa, pode descontar","acao":"declarar_falta","pessoa":null,"campos":{"dias":["2026-12-12"]},"falta":["pessoa"],"nota":"Nenhum candidato no elenco informado. x_1_elenco.json:14"}
-{"n":42,"frase":"na reuniao de hj ficou decidido q a neide precisa devolver as explicaçoes pendentes, solicita o retorno dela pelo ponto","acao":"cobrar_colaborador","pessoa":"P15","campos":{},"falta":[],"nota":"Neide possui perguntas pendentes. x_1_elenco.json:29"}
-{"n":43,"frase":"hoffmann vai pegar a ronda da noite 12 por 36, vigencia 15/2 e a primeira noite dele de serviço fica dia 16","acao":"trocar_escala","pessoa":"P21","campos":{"escala":"E2","data_inicio":"2027-02-15","data_ancora":"2027-02-16"},"falta":[],"nota":"Noturno único, primeiro plantão informado. x_1_elenco.json:35 x_1_elenco.json:5"}
-{"n":44,"frase":"debora foi dispensada pq nao ia ter ambulatorio, foi descanso dado pela chefia. acerta no ponto, vou ver qual foi o dia","acao":"declarar_folga","pessoa":"P04","campos":{},"falta":["dias"],"nota":"Repouso confirmado sem data. x_1_elenco.json:18"}
-{"n":45,"frase":"inacio ficou afastado com justificativa dia 26/12, prepara o lançamento q o pessoal ainda ta vendo qual documento vale","acao":"lancar_ausencia","pessoa":"P08","campos":{"data":"2026-12-26"},"falta":["tipo"],"nota":"Data definida, natureza do afastamento pendente. x_1_elenco.json:22"}
-{"n":46,"frase":"a klein vai acompanhar o marido na mudança, pode colocar ela de ferias a partir do dia 2","acao":"agendar_ferias","pessoa":"P10","campos":{"data_inicio":"2027-01-02"},"falta":[],"nota":"Próximo dia dois, duração omitida. x_1_elenco.json:24"}
-{"n":47,"frase":"pra encerrar o mutirao de acertos transforma em aceitas todas as respostas já julgadas corretas pelo dp numa operação só","acao":"validar_lote","pessoa":null,"campos":{},"falta":[],"nota":"Validação coletiva após conferência. x_2_aval.txt:12"}
-{"n":48,"frase":"a sonia do banco confirmou q perdeu o serviço no domingo 6/12 e ficou sem justificativa, deixa registrado pra desconto","acao":"declarar_falta","pessoa":"P20","campos":{"dias":["2026-12-06"]},"falta":[],"nota":"Domingo com ausência injustificada. x_1_elenco.json:34"}
-{"n":49,"frase":"marcio abreu reclamou q aparece dia de serviço no descanso dele, pode usar o conserto de horario sugerido pra regularizar","acao":"aplicar_proposta_escala","pessoa":null,"campos":{},"falta":["pessoa"],"nota":"Dois Márcios Abreu ativos. x_1_elenco.json:27 x_1_elenco.json:28"}
-{"n":50,"frase":"ja adianta a mudança de turno do inacio pro dia 12, o horario novo a direção vai me mandar","acao":"trocar_escala","pessoa":"P08","campos":{"data_inicio":"2027-01-12"},"falta":["escala"],"nota":"Vigência informada, novo horário pendente. x_1_elenco.json:22"}
-```
-
-_8707 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8709 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
