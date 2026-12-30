@@ -29986,3 +29986,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 07:26 colhido O280-F2-A-3012-0721 r.rc (07:25 rc=0): conferência verde, 0 divergências; separação dúvida x sobra medida nos quatro meses e em julgamento no Codex (logs/O280/separa_f2)
 - 07:26 colhido UNIFORMES-A-3012-0721 r.rc (07:25 rc=0): conferência verde, 0 divergências; o recorte cobre também a supervisão por empresa
 - 07:26 colhido ARQUIVO-LIMPEZA-HAIKU55-3012-0722 r.rc (07:26 rc=1): 1 divergência, a disputa que o comando fecha pode disparar regularização confirmada; entra portão antes do apply e a conferência refaz
+- 07:32 colhido PWA-FILA-OFFLINE-400 r_d1/r.rc (07:27 rc=1): o meu teste cobrava campo de foto ausente e a página manda campo vazio, que o servidor ignora; corrigido em b63880d8d, verde aqui sem banco, prova refeita em r_d2
+- 07:32 colhido CENTRAL-DE-ACAO-LISTA-F5 arquivo_mes/encerra_166/r.rc (07:29 rc=1): três leituras largadas juntas brigaram pelo mesmo arquivo de senha da sonda; relargo em fila
+- 07:32 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F3 verif_v5/r.rc (07:30 rc=0): verde, bloqueia 0, lista 12; próximo: junção sobre o comboio, suíte e leitura final
+- 07:32 colhido O280 separa_f2/r.rc (07:30 rc=0): 1.072 sobras certas e 750 em dúvida pela minha conta, mas 191 com saída batida e 60 de ata recusada estão misturadas; falta um corte na sonda, sem pergunta de lei; construção só depois da conta fechada
+- 07:35 colhido HAIKU-OPERADOR-FAZ construtor_v2/r.rc (07:32 rc=124): o prazo de 33 min venceu na hora da resposta; o diff está inteiro (500 de produto e 650 de teste), lint limpo e importa; próximo: prova com defeitos e os 100 pedidos
+- 07:36 colhido CENTRAL-DE-ACAO-LISTA-F5 r_f3v6/r.rc (07:35 rc=0): fatia 3 da Central com o código certo verde e os defeitos pegos sobre 5d3736960; última leitura do Codex largada (verif_f3v6)
+- 07:40 colhido PWA-FILA-OFFLINE-400 r_d2/r.rc (07:38 rc=0): a peça da batida direta com o código certo verde nos 4 grupos e os 10 defeitos pegos, sobre b63880d8d; leitura do Codex largada (verif_d1)
+- 07:40 colhido CENTRAL-DE-ACAO-LISTA-F5 arquivo_mes/encerra_166/r.rc (07:36 rc=0): 166 chamados na lista de antes (164 da empresa 2 em 08/2026 e 2 da empresa 3), guardada em logs/CENTRAL-DE-ACAO-LISTA-F5/arquivo_mes/encerra_166
