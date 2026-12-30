@@ -1,7 +1,194 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 08:19** · publicado em **30/12/2026 08:19** (UTC-3)
+> Ultima resposta processada: **30/12/2026 08:24** · publicado em **30/12/2026 08:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 08:24 · sessao 8d0ec02314c4 · O280 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 4 | lista 2 | proximo: devolver ao dono com a sobra real por apurar | onde: app/ponto/turnos.py:1575
+
+**1. Bloqueios anteriores**
+
+- **B4 fechado.** Às 13:00, o mesmo dia permite separar o bloco. O fechamento posterior recupera 08:49–12:30 e a revisão preserva 13:00–16:46. São 221 + 226 = **447 minutos**. `app/ponto/turnos.py:402,1179,1575`
+- **B5 continua bloqueando.** 01:00–22:00 = 1.260 min. A saída provisória das 02:00:30 faz o juiz aceitar a continuidade. Ela vira órfã e 04:00 fecha o segundo bloco. Como ambos já estão fechados antes de `rever_apos`, resultam **1.380/0**, quando deveriam resultar **1.260/120**. A variante 02:30 Si permanece vulnerável. `app/ponto/turnos.py:1339,1547,1562,1575`
+- **Conserto B5:** consultar o juiz com a saída efetiva de cada bloco, incluindo os fechados antes das passagens posteriores. `app/ponto/turnos.py:1575-1587`
+
+**2. Sobra zero**
+
+- A recontagem reporta 192 dúvidas, distribuídas em 70 + 74 + 42 + 6, contra 1.822 abertos anteriormente. A sobra real está [nao verificado]. `x_6_medida_e_prova.txt:2-7`
+- A sonda possui verificações próprias e consegue retornar `SOBRA`. Entretanto, utiliza as batidas, papéis, dias, início da jornada e recusas produzidos pelo próprio código examinado. Também restringe o histórico a 12 dias anteriores à competência. `x_7_sonda.py:17-21,31-42,90-99,115-117`
+- **B7 — Falso zero.** Caso reproduzível por leitura: D 07:00 E, 10:00 S, 18:00 E, D+1 06:00 S. Ata de 18:00–06:00 com luz da saída incerta. O código disputa todas as marcas de D e abre também os 180 minutos claros da manhã. A sonda encontra `borda` na recusa e classifica a manhã como V1. `app/ponto/turnos.py:1748-1749,1589`, `x_7_sonda.py:84-85`
+- **Conserto B7:** circunscrever a incerteza às marcas efetivamente afetadas e recontar pelo fato bruto, com o histórico integral da porta. `app/ponto/turnos.py:1743,1749,1778`, `app/ponto/calculador/dia_e_pares.py:74`
+
+**3. Cinco pares de x_8**
+
+| Colaborador | Par que deixou de fechar | Julgamento pela regra |
+|---|---|---|
+| col302 | 28/09 01:04–06:00 | Herança da véspera depende do bloco anterior [nao verificado]. |
+| col382 | 26/09 21:25–23:05 | Dúvida na marca ou na ata [nao verificado]. |
+| col788 | 30/09 08:05–21:59 | Dúvida nas pontas [nao verificado]. |
+| col788 | 01/10 03:48–04:46 | Vão de 5h49min37s e envelope inferior a 26h favorecem a continuidade em 30/09. Exceções [nao verificado]. |
+| col868 | 02/10 19:01–03/10 01:08 | Virada compatível com L-085. Disputa efetiva [nao verificado]. |
+
+Faltam tipos gravados, demais batidas, atas, marcos e vínculos para julgar definitivamente os cinco. `app/docs/LEIS.md:119,121,122,155`
+
+**4. Revisão depois do fecho**
+
+- Uma passada em ordem basta se os pares físicos estiverem definitivos e cada dependência for recalculada. A propagação por `rever_apos` alcança o sucessor, inclusive quando este tinha motivo `continua` ou `separa`. Pode mudar seu dia. A seleção atual deixa escapar B5. `app/ponto/turnos.py:1575-1587`
+- **B8 — Perda da incerteza do início.** Sem marcos ou ata, D 01:00 E, 20:00 E, 21:00 S, D+1 02:00 E, 04:00 S. O mesmo dia permite fechar 20:00–21:00, mas o código fixa início às 20:00 e atribui os 120 minutos seguintes a D. Se a saída faltante fosse 19:00, o envelope alcançaria 27h e cortaria. Se fosse 05:00, a jornada das 20:00 seria nova. O dia dos 120 minutos permanece incerto. `app/ponto/turnos.py:398-402,1345-1347,1575`
+- **Conserto B8:** preservar a incerteza do início mesmo quando o dia do bloco já está determinado, propagando-a quando puder alterar o julgamento seguinte. `app/ponto/turnos.py:1345-1347`
+
+**5. Leitores atuais e prova**
+
+- Por leitura do patch, as mudanças ficam sob `jornada_v3` ou `separadores_v3`. Os parâmetros padrão preservam as respostas. O juiz do vão tem chamadas somente da porta nova e da bateria. `app/ponto/turnos.py:1193,1313,1562,1569,1735`
+- A porta nova consulta e imprime. Gravação em banco por essa porta não foi identificada. `app/ponto/calculador/dia_e_pares.py:69-83`, `app/ponto/management/commands/diff_calculador.py:63-75`
+- **B9 — Prova obrigatória incompleta.** O dado registra `cura_par1` com falha em `test_registro_por_sitio`. Há correção na allowlist, mas resultado posterior, suíte inteira, desempenho e igualdade da sombra nas quatro competências estão [nao verificado]. Completar a prova exigida no corte. `x_6_medida_e_prova.txt:15`, `app/ponto/tests/test_contract_no_batida_date.py:365`, `x_3_corte.txt:9,15`
+
+**6. Invariantes**
+
+- Repetições idênticas e embaralhamento são neutralizados por PK e ordenação. Recortar o universo de batidas pode mudar o resultado. `app/ponto/calculador/dia_e_pares.py:16-21,37-39`
+- O consumo das pontas e a remoção do turno incorporado protegem contra reutilização da mesma marca. Prova universal [nao verificado]. `app/ponto/turnos.py:801-880,1092-1101`
+
+**7. Casos 11 e 29**
+
+- **11 correto.** A saída das 06:00 e a entrada das 12:00 distam seis horas exatas. Os 180 minutos adicionais pertencem a D, preservada a recusa da segunda ata. `app/ponto/tests/test_o280_bateria_da_lei.py:6498`, `app/docs/CORTES.md:3554`
+- **29 correto.** A ata incompleta se abstém diante da saída gravada às 04:00. O par 23:00–04:00 fecha 300 minutos em D. `app/ponto/turnos.py:1805-1811`, `app/ponto/tests/test_o280_bateria_da_lei.py:6523`
+
+**8. Tetos e lista**
+
+- Pelo patch fornecido, entram **59 linhas de produto e 40 de teste** (39 da bateria + 1 da allowlist). Dentro do teto. `x_1_volta.patch:1`, `x_4_aval_da_volta.txt:1` [nao verificado]
+- Lista 1 — B6: registro literal do corte no pouso, conforme instrução recebida. `app/docs/CORTES.md:3553`, `app/docs/MAPA-JUIZES.md:45`
+- Lista 2 — Ampliar a verificação das pontas exatas nos demais casos da bateria. `app/ponto/tests/test_o280_bateria_da_lei.py:6581-6587`
+
+PERGUNTAS DE LEI: 0
+
+## 30/12 08:22 · sessao 84a23d2a6569 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: mesma classe sim | seguram 3 | reduzir | entram 0 de produto e 0 de teste (saldo) | proximo: separar 3f | onde: app/chamados/services/painel.py:238
+
+**DECIDIDO PELA LEI — PRINCÍPIO e ENTRADA-DE-OBRA (5): reduzir | contestável.** Repetem-se a ausência de fala humana e o Pronto incompleto. `CLAUDE.md:166-171,222-233,277-281`.
+
+### 1. Abertura pela equipe — SEGURA
+
+O POST `para=colaborador` recebe a descrição digitada e passa `request.user` como autor. A abertura grava descrição, `aberto_por_user_id` e `pendente_glpi=False`. É escrita humana abrangida por 3c. `app/chamados/views.py:117,157-161,191-192`, `app/chamados/services/abertura.py:182-195`.
+
+A consulta atual exclui justamente essa autoria. `app/chamados/services/painel.py:504-506`.
+
+**Conserto que cabe no teto.** Em `painel.py:505-506`, saem as duas linhas atuais e entram:
+
+```python
+        ).filter(Q(contexto_json__aberto_por_user_id__isnull=True) | Q(contexto_json__aberto_por_user_id__gt=0)).exclude(descricao='').order_by('colaborador_id', '-criado_em', '-pk').distinct('colaborador_id')
+        .values('criado_em', 'pk', conteudo=F('descricao'), autor_tipo=Case(When(contexto_json__aberto_por_user_id__isnull=True, then=Value('colaborador')), default=Value('dp_rh')), cid=F('colaborador_id'), fonte=Value(0)))
+```
+
+O R6 usa autor nulo para representar abertura da equipe. Trocar `None` por `self.gestor.pk` nessa abertura, na linha 156, e trocar o `None` esperado na posição de b por `('Aberto pela equipe', 'dp_rh')`, na linha 165. Saem duas linhas, entram duas. `app/chamados/tests/test_central_rapida.py:156,165`.
+
+Saldo físico zero. Execução da consulta, RED e numstat dos testes [nao verificado]. Na redução para 3f, esse conserto fica na LISTA. [nao verificado]
+
+### 2. Abertura pelo colaborador no site — SEGURA
+
+A descrição digitada nasce em `ChamadoColaborador.descricao`. O modal a exibe como mensagem, com autor e hora. A pílula consulta exclusivamente followups. `app/chamados/services/abertura.py:47-66`, `app/templates/chamados/partials/modal_fio.html:500-509`, `app/chamados/services/painel.py:238-242`.
+
+**Censo da prova de leitura existente:**
+
+| Campo ou trilha | O que efetivamente prova |
+|---|---|
+| `lido_dp_em` | Leitura do followup existente. `app/chamados/models.py:1902`, `app/chamados/services/nota.py:131-138` |
+| Modal aberto | Carimba somente followups. `app/chamados/views.py:1038-1040` |
+| Resolver | Recibo dos IDs dos followups exibidos. `app/chamados/views_resolver.py:608-615` |
+| Atribuição | Ato de assumir ou liberar responsabilidade. `app/chamados/views.py:1188-1199` |
+| Resposta da equipe | Envio de resposta. `app/chamados/services/acoes_chamado.py:349-359` |
+| Situação | Transição de estado. `app/chamados/models.py:330-333` |
+| `fio_aberto` | Abertura pelo próprio colaborador. `app/chamados/views.py:626-652` |
+| Log de acesso | Registro de requisição, com retenção prevista de sete dias. `app/gunicorn.conf.py:48-56` |
+
+**Não existe carimbo persistente da leitura da descrição demonstrado pelas portas examinadas.** Um chamado web sem followup pode passar pelo modal e conservar exatamente o mesmo estado de leitura. `app/chamados/views.py:1040`, `app/chamados/services/nota.py:131-138`.
+
+Eventuais acessos históricos da equipe no log [nao verificado]. Não há consulta existente capaz de distinguir integralmente as descrições lidas das não lidas.
+
+O aval 3c/3d exige a marca de leitura dessa fala. O número menor que 274 decorre das exclusões autorizadas pelo próprio aval, conforme o recorte implementado em `app/chamados/services/painel.py:239-240`.
+
+**Decisão — LISTA.** É necessária uma marca no contexto da abertura, pela porta canônica `renovar_contexto`, consumida pela mesma consulta que alimenta pílula, recorte e ponto. `app/chamados/services/contexto.py:82-104`, `app/chamados/services/painel.py:242,350,518`. Tratamento histórico correto e encaixe integral no teto [nao verificado].
+
+A sonda citada em x_3 informa 137 pessoas afetadas e 38 sem outra fala viva. Quantas tiveram a descrição efetivamente lida [nao verificado].
+
+### 3. Ensaio descartável — SEGURA pelo Pronto
+
+As três correções de x_1 são necessárias, mas insuficientes. No x_6 fornecido:
+
+- A seta precisa comparar `dois['msg']` com o valor esperado independente.
+- O ensaio da abertura web deve consultar `verbo='mensagens'` e exigir `True` para `nao_lido`.
+- A fotografia precisa produzir e conferir `alvo_visivel` na captura efetiva. A asserção isolada carece desse produtor.
+
+As seis fotos efetivas, seus conteúdos e os tempos comparáveis anteriores [nao verificado]. O PRINCÍPIO segura entrega obrigatória sem Pronto cumprido. `CLAUDE.md:166-171`.
+
+**Decisão — LISTA para a fatia completa.** Correções no ensaio descartável consomem zero linhas do teste que sobe. Para 3f, aproveitar a conferência browser de abertura explícita e ausência de abertura automática. `app/chamados/tests/test_smoke_central_limpa.py:111-134,161`.
+
+### 4. Números e leitores
+
+- A correção de autoria muda a última mensagem exibida. A leitura da abertura web muda Mensagens, seu recorte e o ponto da linha, todos derivados de `pessoas_nao_lidas`. `app/chamados/services/painel.py:238-242,349-350,518-519`.
+- O JSON do placar e a lavra também recebem Mensagens. `app/chamados/views.py:1003-1023`, `app/core/management/commands/lavrar_badge_navbar.py:40-42,93-94`.
+- O balão administrativo continua derivado de Validar + Decidir. A Inteligência lê `na_fila`. O aplicativo do titular lê mensagens DP/RH em followups. `app/chamados/services/verbos.py:20-26`, `app/inteligencia/views.py:119-121`, `app/chamados/services/pergunta_no_app.py:134-149`.
+- A retirada da abertura automática preserva mensagens ainda não lidas, evitando o carimbo involuntário. `app/chamados/views.py:1038-1040`.
+
+### 5. Menor pouso independente [nao verificado]
+
+| Recorte | O que Ronald perde |
+|---|---|
+| Sem Última mensagem | Texto, autoria, hora, negrito e ponto. Mensagens continua com o bloqueio 2. `app/chamados/services/painel.py:238-242,519` |
+| Sem pílula Mensagens | Contagem e seleção dos colaboradores por ler. O negrito da abertura web continua incorreto. `app/chamados/services/painel.py:518` |
+| **Somente 3f** | Adia 3a–3e e 3g. Entrega a proteção contra leitura involuntária. `app/templates/chamados/painel_gestao.html:437-453` |
+
+**Escolho 3f.** Retirar o fallback da primeira linha e preservar os destinos explícitos e a guarda `so_filtro`. Certificação isolada [nao verificado]. `app/templates/chamados/painel_gestao.html:437-453`, `CLAUDE.md:277-281`.
+
+PERGUNTAS DE LEI: 0
+
+## 30/12 08:21 · sessao e1173f1f73d3 · PWA-FILA-OFFLINE-400 · verificador · origem=Code
+
+RESUMO: mesma classe sim | A | seguram 2 | proximo: reduzir a peça e repetir a prova | onde: app/templates/ponto/bater_ponto_v2.html:370
+
+**1. Julgamento pelo LAÇO**
+
+- x_2: «A página vencida pode absorver um toque verdadeiro». x_1: «O pedido de recarga é descartado». Mesma classe de regressão, com risco à integridade da batida. `app/static/pwa.js:42,431`, `app/api/views.py:554–603`.
+- Impacto potencial de 55 colaboradores, 43 exclusivamente pelo site, conforme anexo x_4. Afetados efetivos, dias e minutos por competência [nao verificado]. `app/docs/BACKLOG.md:2835`.
+- **DECIDIDO PELA LEI CLAUDE.md:166–174,231–233: REDUZIR (A) | contestavel.** As três primeiras curas são independentes da coordenação da recarga.
+
+**2. Regressões eliminadas pelo corte**
+
+- Desaparece o descarte deliberado da recarga durante o envio, que permitia conservar o tipo vencido após uma recusa. `app/templates/ponto/bater_ponto_v2.html:370–378,427`.
+- Desaparece a recarga adiada até `online`, concorrente com a sincronização da fila e capaz de perder a selfie escolhida. `app/static/pwa.js:127–179,320,431`.
+- B ainda descartaria eventos durante `_enviando`, conservando o primeiro bloqueio mesmo com rede. C exigiria coordenar fila, foto e atualização do tipo. `app/static/pwa.js:42,431`, `app/api/views.py:554–603`.
+- Volta o comportamento anterior de recarga imediata, inclusive o risco de interromper envio ou perder selfie. `app/static/pwa.js:42,431`, `app/templates/ponto/bater_ponto_v2.html:370–374`, lados removidos do anexo x_5. Esse defeito antigo segue para a lista.
+
+**3. Corte literal de produto**
+
+- `app/static/pwa.js:42` restaura `if (_recarregou) return;`.
+- `app/static/pwa.js:431` restaura `window.addEventListener('pageshow', function(e){ if(e.persisted){ location.reload(); } });`.
+- São as únicas duas alterações desse arquivo no anexo x_5. Identidade byte a byte com produção [nao verificado].
+- `app/templates/ponto/bater_ponto_v2.html:147` apaga `window.batidaEmCurso = () => _enviando;`.
+- Na linha 370 apaga integralmente `function recarregarComRede(){if(_enviando)return; if(navigator.onLine)location.reload(); else window.addEventListener('online',recarregarComRede,{once:true});}`.
+- Na linha 371 restaura `window.addEventListener('pageshow',function(e){if(e.persisted)location.reload();});`.
+- Na linha 373 restaura `if(document.visibilityState==='visible'){if(Date.now()-_vistoEm>300000)location.reload();}`.
+
+**4. Corte literal dos testes** — `app/ponto/tests/test_camera_alternativa_previa.py`
+
+- DIRETA: apagar `function volta(){...}` (171–174), `volta(); await new Promise(function (r) { setTimeout(r, 150); });` (187) e o adiantamento de relógio (182).
+- Trocar `R.em_curso = [hero.disabled, window.batidaEmCurso()]; soltar();` por `R.em_curso = hero.disabled; soltar();` (188).
+- Trocar `R.avisos = avisos; R.livre = [hero.disabled, window.batidaEmCurso()]; guarda(); volta();` por `R.avisos = avisos; R.livre = hero.disabled; fim();` (193).
+- Retirar `sessionStorage`, `cargas`, `guarda()` e a condição de segunda carga. Iniciar `R = {envios:[]}` e esperar `'em_curso': True, 'livre': False`, conservando os dois POSTs e avisos (151–152,168,180,293–294).
+- VOLTA: apagar a sequência de desconexão/reconexão das linhas 226–227 e concluir com `fim();`. Retirar `sessionStorage`, `cargas`, `guarda()`, `sem_rede` e `so_pwa`. Conservar os dois POSTs com a selfie e o relógio adiantado para vencer o GPS (204–224,296–303).
+- Renomear o segundo teste para `test_o_toque_leva_a_selfie_escolhida_e_descarta_o_gps_vencido`. Retirar `FALSO` e usar `renderiza(html, ...)` nos dois testes (233,290,302). O renderizador já desativa o SW real. `app/core/tests/test_smoke_chromium.py:62,128–129`.
+- Retirar as menções à recarga das docstrings e os mutantes exclusivos dessa parte, B3–B6 e B14–B15 conforme os laudos. Âncoras individuais dos mutantes [nao verificado].
+
+**5. Independência e L-111**
+
+- **(1) Sem selfie:** o POST segue com foto opcional, a API marca `foto_ausente` e encaminha à disputa de supervisão. `app/templates/ponto/bater_ponto_v2.html:384–393`, `app/api/views.py:462–478,768–779`, `app/chamados/services/disputa_emissao.py:622–647`.
+- **(2) Câmera e GPS:** permanecem os limites de 3 s, 1,5 s, 10 s e 12 s. A selfie escolhida conserva prioridade pelo encerramento do vídeo e pelo retorno de `_fotoBlob`. A posição vencida é limpa quando a renovação falha. `app/templates/ponto/bater_ponto_v2.html:267,299–344`.
+- **(3) Botão:** permanece a guarda interna `_enviando`, com liberação no `finally` e reabilitação nos erros concluídos. Promessas que nunca resolvem continuam no saldo. `app/templates/ponto/bater_ponto_v2.html:378–427`.
+- Botão e foto independem de `window.batidaEmCurso`. Retirados seus consumidores e `recarregarComRede`, nenhum auxiliar de produção desse corte fica órfão. Retirar também o dispensável `return true;` de `garantirRequisitos` (345). `app/docs/LEIS.md:139`.
+- Os dois bloqueios perdem seu caminho introduzido pela peça reduzida. Prova do recorte, suíte integral, leitura final e igualdade com o ar [nao verificado]. `CLAUDE.md:175–177`. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 08:19 · sessao 4a90c16b011f · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -1723,75 +1910,4 @@ Suíte integral e conferência dos donos em produção [nao verificado]. [nao ve
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 07:26 · sessao f8504adfe4ae · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: achado | divergencias 1 | observacoes 4 | proximo: conferir a retomada de regularizacoes antes do apply | onde: app/chamados/signals.py:158
-
-**1. Divergência**
-- O fechamento da disputa pode disparar regularizações confirmadas, criando, corrigindo ou apagando batidas e acionando o recálculo mensal. Isso impede garantir antecipadamente que o gravado ficará intacto. `app/chamados/signals.py:158`, `app/chamados/services/regularizacao_ext.py:67`, `:139`, `:157`, `app/ponto/registro_batida.py:283`.
-- A existência dessas regularizações na disputa indicada pelo dado está [nao verificado]. Conferir antes do apply, conforme `CLAUDE.md:193`.
-
-**2. Comando dos 166**
-- Sem `--apply`, somente mede. Exige tranca vigente. `app/chamados/services/competencia_trancada.py:95`, `:192`.
-- O fechamento direto do chamado roda com o cartório calado. `app/chamados/services/competencia_trancada.py:202`.
-- Fecha também disputa quando o juiz permite. `app/chamados/services/competencia_trancada.py:232`.
-- A retirada da aprovação mensal pertence à reabertura financeira, que o comando não chama. `app/ponto/services/fechamento.py:1837`.
-
-**3. Reversão**
-- A lista proposta é insuficiente para reversão integral. Faltam `via_encerramento`, `resolvido_em`, urgência anterior e identificação da disputa atingida. `app/chamados/models.py:262`, `:524`, `:2401`.
-- Reabrir devolve para `em_analise`, independentemente da situação original. `app/chamados/catalogo/motor.py:113`.
-
-**4. Observações**
-- O dado fornecido prevê 166 chamados, uma disputa e quatro respostas destinadas ao DP. Medida atual [nao verificado].
-- Arquivo mensal: contrato reduzido e rito compatíveis. Preservar o horizonte de emissão existente. `app/chamados/reconciliador.py:1056`, `.claude/skills/raias-e-pouso/SKILL.md:45`.
-- Limpeza: manter também as condições individuais de retirada e a dependência do Chegou e Viu. `app/docs/CORTES.md:2114`.
-- Haiku: comparação em cópia autorizada pelo aval fornecido. A proibição anterior de trocar o modelo em produção permanece respeitada. `app/docs/CORTES.md:2953`. Papel atualizado dos dias 29 e 30 [nao verificado].
-
-## 30/12 07:25 · sessao 087e0f936d2f · UNIFORMES · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 5 | proximo: abrir a ultima volta do construtor | onde: CLAUDE.md:162 [nao verificado]
-
-**1. Aval e rito**
-
-- O ponto 1, o novo teto e os dois pousos estão expressamente autorizados. `x_1_aval.txt:1`
-- O rito proposto respeita a mão única, a certificação e a publicação. `CLAUDE.md:163-178`, `.claude/skills/raias-e-pouso/SKILL.md:20-21`
-
-**2. Tela sem menu**
-
-- Há precedentes expressos para publicar telas fora do menu antes da validação. `app/docs/CORTES.md:2031-2035,3360-3365`
-- Uma rota acessível tem chamador de produção. A L-111 trata de funções sem chamador. `app/docs/LEIS.md:139`
-- A autorização é conferida pelo servidor, independentemente do menu. `app/colaboradores/mixins.py:348-388`
-
-**Observações**
-
-1. O recorte deve abranger também a supervisão por empresa. `recortado_por_posto` sozinho cobre apenas `supervisor_posto`. `app/colaboradores/mixins.py:197-199,218-233`
-2. O MAPA.md deve ser regenerado quando entram novas portas de escrita. Seu selo independe do menu. `app/core/management/commands/gerar_diagrama.py:861-865`
-3. O clique antes do segundo pouso deve contemplar as duas cascas, pela L-072. `app/docs/LEIS.md:101`
-4. Permanecem obrigatórios o censo da mão única e os bloqueios por regressão, entrega obrigatória e dúvida. A lista recebe o saldo fora do marco. `CLAUDE.md:166-178`
-5. Aval de origem, código de Uniformes, permissões efetivas e selos da árvore candidata [nao verificado].
-
-Nenhuma pergunta de lei nova identificada. `CLAUDE.md:197-207`
-
-## 30/12 07:25 · sessao a623a4016a3c · O280 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 3 | proximo: sonda de separacao antes de construir | onde: app/docs/LEIS.md:122
-
-**1. Conferência do aval**
-
-- Ronald autorizou expressamente mais uma volta, com teto de 60 linhas de produto e 40 de teste. A emenda resolve o limite anterior. `x_1_aval.txt:1` [nao verificado]
-- A condição de sobra zero é expressa no aval. A certificação pela bateria e pelas propriedades fixas continua obrigatória. `app/docs/LEIS.md:138,159`
-- O rito proposto respeita a mão única, a volta intermediária, a verificação independente e o pouso da árvore certificada. `CLAUDE.md:150-177` [nao verificado]
-
-**2. Convivência com a L-088**
-
-- Sim. A L-088 protege o furo verdadeiro. A L-133 confirma que uma entrada pode permanecer aberta enquanto outro par comprovado fecha normalmente. `app/docs/LEIS.md:122,156`
-- Saída realmente ausente, papel disputado ou ata efetivamente recusada com dúvida ainda sem solução ficam em aberto. `app/docs/LEIS.md:121-122`
-- No exemplo de 04/12, a entrada das 19:01 sem saída demonstrada deve permanecer pendente. O dia 07/12 merece julgamento próprio. `x_4_medida.txt:61` e `app/docs/LEIS.md:119-122`
-
-**3. Observações**
-
-1. A medida soma 1.852 blocos em dúvida, sendo 679 B4, 1.068 sem ida próxima e 105 com ata recusada. A separação definitiva entre sobra e dúvida legítima está [nao verificado]. `x_4_medida.txt:6,18,31,74`
-2. A recontagem deve respeitar a autoridade da ata, os cortes de vínculo e as propriedades fixas. Uma saída posterior, sozinha, é insuficiente. `app/docs/LEIS.md:121,138,155`
-3. O registro posterior do nascimento do juiz e o código efetivo da fatia 2 estão [nao verificado]. A obrigação de registro permanece. `.claude/skills/paradas-e-avais/SKILL.md:63-65`
-
-_8724 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8727 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
