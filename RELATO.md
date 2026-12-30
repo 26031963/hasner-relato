@@ -20133,6 +20133,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 19:00:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5a5944b157 (6105 car., na trilha privada)
+
 **30/12 18:52:29 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0ebf3a34c8 (9220 car., na trilha privada)
 
 **30/12 18:47:00 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:bdcb69001c (10585 car., na trilha privada)
@@ -30719,3 +30721,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:44 c60 rearmado 18:44 com três peças: parcial, atestado e gaveta na Folha, topo 03d1f1b5b8
 - 18:47 RECEBIDO aval CINCO-RESPOSTAS-3012-1850. DESPACHO CINCO-RESPOSTAS-3012-1850: conferência -> Codex verificador | O280 2B, última volta (construtor_2c) -> Codex construtor | gaveta do GPS, última volta (construtor_gpsg2) -> Codex construtor | pele, proteção da produção e o que quebra -> duas leituras do Codex | alívio da bateria: contrato aqui e construtor na vaga seguinte -> Codex construtor | fechamento que cala: só a linha no BACKLOG
 - 18:47 O280 e gaveta do GPS repilhados sobre o topo do c60 (03d1f1b5b8): o280-2c0, 30 e 37 de 45 e 48; gpsg-2-0, 111 e 134 de 165 e 220
+- 18:59 colhido CENTRAL-DE-ACAO-LISTA-F5 volta_c59z/velha_1846/r.rc (18:46 rc=1) -- a suíte do c59 caiu num teste só (23.587, 3 erros no mesmo teste): o lote de 200 usava perguntas inventadas e o chat agora confere no banco quem a conta enxerga. Conserto só do teste, 8 linhas (construtor_dub59b, r_dub59 51 verdes); elo 4 refeito em 1b4f4c7a91; suíte de novo na pista3 desde 18:57, bateria e pouso atrás
+- 18:59 colhido FOLHA-GESTAO-ETAPA-4 r_f6/r.rc (18:56 rc=1) -- 16 defeitos pegos; faltou a cura_navf: o teste pedia Resolver dia em 10/11 com o relógio em 09/12, e a tela só oferece em competência anterior à corrente. Relógio do teste em 10/12 (construtor_dia), prova na r_f8
+- 18:59 colhido FOLHA-GESTAO-ETAPA-4 r_f7d/r.rc (18:57 rc=0) -- a tela mostrou 10/11 em aberto e sem o botão: a regra está certa, o teste é que estava errado
+- 18:59 colhido HAIKU-OPERADOR-FAZ r_dub59/r.rc (18:55 rc=0) -- 51 testes verdes na árvore do elo 4 novo
+- 18:59 colhido CINCO-RESPOSTAS-3012-1850 r.rc (18:48 rc=0) -- conferência verde, 0 divergência; O280 2B e gaveta do GPS nas vagas
+- 18:59 colhido RESOLVER-TEXTO-A-3012-1850 r.rc (18:55 rc=0) -- conferência verde, 0 divergência
+- 18:59 RECEBIDO aval RESOLVER-TEXTO-A-3012-1850. DESPACHO RESOLVER-TEXTO-A-3012-1850: conferência -> Codex verificador | medida do Confirmar em produção e leitura curta -> Codex leitura | corte do texto da Resolver -> Codex construtor | RESOLVER-CONFIRMAR-DIZ-QUANTAS, depois da medida -> Codex construtor
+- 18:59 c60 remontado sobre o c59 novo: 07dd177e2a, árvore 45acd8706e; os três diffs iguais aos lidos, menos a linha do relógio. Duas leituras finais novas (AUSENCIA laudo_c60_1c, FOLHA laudo_c60_3b), montagem, suíte, bateria e pouso encadeados. No pouso do c59 a conferência de montagem apontava para uma pasta que não existia; corrigido antes de largar
