@@ -1,7 +1,146 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 01:19** · publicado em **30/12/2026 01:19** (UTC-3)
+> Ultima resposta processada: **30/12/2026 01:25** · publicado em **30/12/2026 01:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 01:25 · sessao 9ebe6b8531eb · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | bloqueia 0 | lista 2 | proximo: suíte inteira | onde: app/templates/chamados/painel_gestao.html:17
+
+**(1) CUMPRE.** O botão mostra apenas Validar em lote, abre a prévia e perdeu a consulta automática. A rota e a função saíram. A única referência restante é o teste que exige sua ausência. Nenhuma outra chamada encontrada na cópia. `painel_gestao.html:17`, `app/chamados/urls.py:48-50`, `app/chamados/views_cobrar.py:446-455`, `app/chamados/tests/test_fila_validar_lote.py:433-437`.
+
+**(2) Mesma regra.** A prévia continua classificando perguntas, selecionando a classe A, respeitando o teto de 200 e contando chamados distintos. Saiu somente a classificação antecipada da abertura. `app/chamados/services/validacao.py:1587-1615`, `app/chamados/views_cobrar.py:463-472`, `app/templates/chamados/partials/_lote_preview.html:13-14`.
+
+**(3) Subida.** O template novo funciona com as rotas antigas. A prévia permanece disponível antes e depois da recarga. Uma página antiga já aberta conserva o número que recebeu. `app/templates/chamados/painel_gestao.html:17`, `app/chamados/urls.py:48-50`.
+
+- **LISTA 1:** se o GET antigo ainda estiver pendente quando a rota desaparecer, poderá receber 404 e mostrar “Não deu: Endereço não existe mais.” O botão continua abrindo a prévia. F5 atualiza o rótulo. `app/templates/core/_dialogo.html:61-73`, `app/templates/chamados/painel_gestao.html:17`. Ocorrência real [nao verificado].
+
+**(4) HTMX.** Identidade byte a byte confirmada por `cmp` e SHA-256 dos dois arquivos. O hash coincide com o selo em `app/core/tests/test_smoke_chromium.py:237-241`.
+
+- Nenhuma tela referencia o arquivo novo. `app/templates/base.html:19`, `app/templates/base_app.html:19`.
+- Service worker não o inclui no pré-cache nem no cálculo da versão. `app/static/sw.js:3-12`, `app/core/views.py:542-566`.
+- O deploy prevê collectstatic antes da recarga e da prova de casca. `bin/deploy.sh:242-276`.
+- O `node_check.sh` incluirá o arquivo na checagem sintática. `bin/node_check.sh:30-37`. Resultado [nao verificado], Node indisponível na cópia.
+- Os selos de posição e navegação excluem arquivos `.min.js`. `app/core/selo_js.py:79`, `app/core/tests/test_selo_volta_ao_contexto.py:417`.
+
+**(5) Correto.** Publicar primeiro o arquivo evita citar um caminho ausente do manifesto. As duas molduras e o mapa continuam com seus endereços atuais. `bin/deploy.sh:262-276`, `app/templates/base.html:19`, `app/templates/base_app.html:19`, `app/templates/chamados/fio_colaborador.html:304`.
+
+**(6) Testes.** As duas classes herdam o relógio congelado da cena. A data explícita equivale à data anterior do teste, e a comparação do SLA usa o mesmo instante. `app/chamados/tests/test_resolver.py:28-44`, `app/chamados/tests/test_resolver_decide.py:42`, `app/chamados/tests/test_resolver_mais_fio.py:55`, `app/chamados/tests/test_resolver_mais_portas.py:80`.
+
+- O selo de diálogo exclui o caminho exato do HTMX. `app/core/tests/test_contract_l8_dialogo.py:64`.
+- **LISTA 2:** o selo de interpolação exclui por substring. Atualmente alcança somente o fornecedor pretendido, mas poderá excluir outro arquivo próprio cujo caminho contenha esse nome. `app/core/tests/test_contract_template_bem_formado.py:127-137`.
+- A troca na lista do dia civil conserva ambas as funções, alterando apenas a ordem. `app/core/tests/test_medida_turno_do_par.py:403-404`.
+- O anexo de prova registra 179 testes verdes, quatro defeitos plantados detectados e 235 testes da casa verdes após as correções. `x_3_prova.txt:2-10`. [nao verificado]
+
+**(7) Teto.** Pelo recorte fornecido da fatia 1, produto +2/-15 e teste +22/-4. Cabe contando as linhas que entram, conforme o precedente de `app/docs/CORTES.md:2881` e `app/docs/RELATO.md:83`. Fonte do recorte: `x_2_diff.patch`.
+
+A cópia está sem metadados Git. O `git show --numstat` e a atribuição exata por commit ficaram [nao verificado]. Produção e suíte inteira [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0
+
+## 30/12 01:23 · sessao e5611ad30db7 · PWA-FILA-OFFLINE-400 · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão executar RED-CERTO e conferir concorrência R07 | onde: app/core/tests/test_batida_sem_rede.py:79
+
+### Entrega
+
+Cura e testes escritos na cópia, com o teste construído primeiro. [nao verificado]
+
+- Identidade assinada pelo servidor, contendo somente o número do colaborador. `app/api/identidade_da_batida.py:7`
+- Fila com identidade, código do toque e instante original, preservando o IndexedDB existente. `app/static/pwa.js:109–123`
+- Conferência de autoria nas duas APIs antes da escrita e da deduplicação. `app/api/views_core.py:398`, `app/api/views.py:419`
+- Chromium com HTTP local, service worker ativo, cookies reais e corte efetivo da conexão. `app/core/tests/navegador_sem_rede.py:43–98`
+
+### Teto
+
+| Arquivo | Linhas novas |
+|---|---:|
+| `api/identidade_da_batida.py` | 20 |
+| `api/views.py` | 6 |
+| `api/views_core.py` | 6 |
+| `core/context_processors.py` | 2 |
+| `static/pwa.js` | 16 |
+| `templates/base.html` | 2 |
+| `templates/base_app.html` | 2 |
+| **Produto** | **54/160** |
+| `core/tests/navegador_sem_rede.py` | 112 |
+| `core/tests/test_batida_sem_rede.py` | 118 |
+| **Teste** | **230/230** | [nao verificado]
+
+Contagem pelo `git diff --numstat` contra a BASE, acrescida dos três arquivos novos ainda sem registro no índice.
+
+### RED escritos
+
+| Caso | Testemunha |
+|---|---|
+| R05 — Troca A → B → A, com recuperação da hora original | `test_batida_sem_rede.py:48` |
+| R06 — Pendência antiga sem dono | `test_batida_sem_rede.py:62` |
+| 409 — Sessão trocada em aba aberta | `test_batida_sem_rede.py:66` |
+| R07 — Dois envios concorrentes | `test_batida_sem_rede.py:79` |
+| R08 — HTTP 500 depois da escrita | `test_batida_sem_rede.py:82` |
+| R12 — Recarga sem rede, `expectedFailure` da fatia 2 | `test_batida_sem_rede.py:86` |
+| R02 — HTTP 400 apaga a pendência, `expectedFailure` da fatia 3 | `test_batida_sem_rede.py:91` |
+| Assinatura adulterada, autoria, compatibilidade Android e paridade das APIs | `test_batida_sem_rede.py:95` |
+| Meta restrita ao colaborador nas duas cascas | `test_batida_sem_rede.py:112` |
+
+Reprodução efetiva dos defeitos e resultado dos testes **[nao verificado]**, conforme a execução reservada à sessão. [nao verificado]
+
+### Mutantes para o Code
+
+| Arquivo e linha | Trecho literal e troca | Teste que deve morrer | [nao verificado]
+|---|---|---|
+| `app/static/pwa.js:145` | Trocar a guarda por `if (!b.identidade_batida) continue;` | R05 |
+| `app/api/identidade_da_batida.py:18` | Retirar `== str(colaborador_id)`, aceitando qualquer assinatura válida | Duas portas |
+| `app/api/views_core.py:399`, `app/api/views.py:420` | Mover `if not identidade_confere(...)` para depois de `registrar_batida(...)` | Duas portas |
+| `app/static/pwa.js:176` | Trocar `resp.status === 400` por `resp.status === 400 \|\| resp.status === 409` | Retenção 409 |
+| `app/static/pwa.js:145` | Trocar a guarda por `if (b.identidade_batida && b.identidade_batida !== identidadeDaPagina) continue;` | R06 |
+| `app/static/pwa.js:337` | Retirar `salvarConfig('identidade_batida', identidadeDaPagina)` | R05 |
+| `app/static/pwa.js:154` | Retirar `form.append('codigo_toque', b.codigo_toque)` | R07 e R08 |
+| `app/api/identidade_da_batida.py:13` | Trocar `return 'da_fila' not in dados` por `return True` | Duas portas |
+| `app/templates/base.html:17`, `app/templates/base_app.html:17` | Retirar a `meta` de identidade de qualquer casca | Meta nas duas cascas |
+
+### Achado B-7
+
+Existe uma janela de corrida entre a consulta da batida existente e sua criação. A chave única impede duas linhas com o mesmo colaborador e instante, mas o segundo pedido concorrente pode receber erro em vez do mesmo recibo. `app/ponto/registro_batida.py:201–205,229–232`, `app/ponto/models.py:111`
+
+O R07 exige dois HTTP 200 com o mesmo ID. Sua reprodução está **[nao verificado]**. O escritor permanece fora do diff, conforme B-7.
+
+### Conferência e saldo
+
+- AST Python, sintaxe JavaScript em V8 e `git diff --check` conferidos.
+- Suíte, mutantes e teste existente do SW pendentes de execução pela sessão. `app/core/tests/test_sw_offline_fallback.py:79`
+- Fatia 2 conserva o RED da recarga. Fatia 3 conserva o RED do HTTP 400 e recebe câmera e desfechos restantes.
+- HEAD preservado em `1a5294c403ccdb9cf510faf4661412f35e564777`.
+
+**PERGUNTAS DE LEI: 0**
+
+## 30/12 01:22 · sessao 77e44c9a826e · UNIFORMES · verificador · origem=Code
+
+RESUMO: achado | bloqueia 1 | lista 2 | proximo: devolver para conserto | onde: app/colaboradores/services/uniformes.py:33
+
+**(1) BLOQUEIO 2 — FECHADO.**
+
+- Chips, limpar e campos herdam `hx-replace-url` do formulário. O HTMX resolve o atributo pelos ancestrais e usa o endereço da requisição com os filtros. `app/core/tests/vendor/htmx-1.9.10.min.js:1`, `app/templates/colaboradores/uniformes/lista.html:7`
+- As mudanças substituem a entrada corrente do histórico. O caminho anterior de voltar entre filtros foi eliminado. Histórico e paginação fazem navegação normal. `app/colaboradores/views_uniformes.py:72-83`, `app/templates/colaboradores/uniformes/lista.html:35-40`
+- O smoke confirma endereço, quantidade de entradas e limpar. O Voltar efetivo no navegador permanece [nao verificado]. `app/colaboradores/tests/test_smoke_uniformes.py:165-170`
+
+**(2) BLOQUEIO 1 — MANTIDO pela leitura literal do aval.**
+
+- A frase ferida é «Quem tem recorte de postos so ve e so pede para os dele». Uma conta da empresa B pode receber um pedido de posto desativado da empresa A quando a pessoa é transferida para B. `app/colaboradores/services/uniformes.py:31-35`, `app/colaboradores/mixins.py:218-224,249-260`
+- A ficha já mostra o histórico de postos. Uniformes acrescenta a marca Exigente daquele posto, os motivos do pedido e da recusa, os autores e os horários dos passos. `app/templates/chamados/fio_colaborador.html:85-98`, `app/templates/colaboradores/uniformes/_gaveta.html:2-10`
+- O DP, cujo alcance é integral, pode atender esses pedidos. A exceção para contas com recorte exige respaldo no aval. `app/colaboradores/mixins.py:215-217,249-251`
+
+**(3) REGRESSÕES — Nenhuma identificada no diff fornecido.**
+
+- PDF e Histórico continuam usando a consulta filtrada comum. A gaveta permanece fora do formulário alterado. `app/colaboradores/views_uniformes.py:42-64,108-113`, `app/templates/core/_drawer_generico.html:13-42`
+- Prova fornecida: 54 testes da obra e 199 da casa verdes, ambos os defeitos plantados detectados. `x_4_prova.txt:3-6`. O `git show HEAD` falhou por ausência do repositório Git na cópia. Integridade do commit [nao verificado]. [nao verificado]
+
+**LISTA (2), mantida da leitura anterior**
+
+- Consulta adicional de identificação da conta de campo. `app/colaboradores/services/uniformes.py:22-28`
+- Reversão da migration elimina as novas tabelas e suas trilhas. `app/colaboradores/migrations/0065_uniformes.py:22-54`
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 01:19 · sessao cd04b5032caf · O280 · verificador · origem=Code
 
@@ -1685,140 +1824,4 @@ A análise sintática Python passou nos cinco arquivos Python alterados e `git d
 
 **Entregue ao Code para RED-CERTO e verificação.**
 
-## 30/12 00:16 · sessao 0bff29c55bdb · O280 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 3 | fila 4 | proximo: segunda volta do construtor | onde: app/ponto/turnos.py:1359
-
-**1. Os quatro pontos anteriores**
-
-- **31 — vínculo:** fechado no caso original. O vão de 2 h chega ao juiz, que encontra vínculos diferentes. Resultam 240 min em cada dia. `app/ponto/turnos.py:1356,401`
-- **32 — teto:** fechado no caso original. De 01:00 do dia 20 até 04:00 do dia 21 são 27 h. O juiz separa antes da absorção. Resultam 1.320 e 180 min. `app/ponto/turnos.py:1357,402`
-- **Cadastro:** permanece a leitura dos 180 minutos. No caso 14, os desvios externos são de 1 minuto cada, preservando os papéis da ata e os pares de 359 e 60 min. `app/ponto/turnos.py:1753`, `app/ponto/tests/test_o280_bateria_da_lei.py:6504`
-- **33 — competência:** fechado nesse caso. A última batida global no dia 24 confirma a saída das 10:00 do dia 20, mesmo consultando até dia 20. Ambas as consultas dão 540 min naquele dia. `app/ponto/calculador/dia_e_pares.py:108`, `app/ponto/turnos.py:1172`
-
-**Bloqueios remanescentes**
-
-- **B1 — O280.** Repetir o caso 31 com `Si` às 02:00 e `Ei` às 04:00. Mesmo após o juiz mandar separar, `is_intervalo` absorve ambas as marcas. Saem 480 min no dia 20, contra 240/240. `app/ponto/turnos.py:1359-1363,1406-1411`
-- O mesmo defeito no caso 32, marcando a saída das 23:00 e a volta das 01:00 como intervalo, deixa o segundo par aberto. `app/ponto/turnos.py:1486-1492`
-- **B2 — O280.** Sem marcos, dia 20 `01:00 E, 08:00 S, 12:00 E`; dia 21 `00:00 S, 02:00 E, 04:00 S`. A regra dá 1.140/120 min. O pareador absorve a segunda pausa contando desde 12:00. O juiz posterior recebe o bloco inteiro e atribui seus 840 min ao dia 20, totalizando 1.260/0. `app/ponto/turnos.py:1356`, `app/ponto/calculador/dia_e_pares.py:59-87`
-- **B3 — entrega obrigatória.** A linha da dívida ainda conserva a espera anterior, sem registrar a migração dos leitores para a fatia 13, exigida pelo aval. `app/docs/BACKLOG.md:2443`, `x_3_aval.txt:5`
-
-**2. Dependência dos 180 minutos**
-
-O aval exige independência da conta do v2 e reserva o cadastro à fatia 4. A leitura da constante pode esperar essa fatia. A decisão específica da sessão consta do relato fornecido. `x_3_aval.txt:5-7`
-
-**3. Leitores atuais**
-
-- `cont_max_s` preserva o argumento recebido quando `jornada_v3=False`. `app/ponto/turnos.py:1219`
-- O prazo mantém a entrada mais 26 h e as mesmas comparações. A atribuição encadeada marca os dois objetos igualmente. `app/ponto/turnos.py:1351-1359`
-- Com `separadores_v3=None`, cada iteração conserva o `intra_max_s` recebido, inclusive zero. `app/ponto/turnos.py:1788`
-- Os leitores antigos conservam o caminho padrão por leitura do código. `app/ponto/turnos.py:1467,1537-1540,1915`
-
-**4. Mapas**
-
-A porta preenche todos os minutos das batidas e todos os dias das células e marcas, inclusive dias sem vínculo, cujo dono é `None`. `app/ponto/turnos.py:1866,1894-1896`, `app/ponto/calculador/dia_e_pares.py:26-35`
-
-Entrada real que provoque chave ausente [nao verificado]. Uma alimentação incompleta desses mapas provocaria exceção e interromperia o lote inteiro antes da impressão. `app/ponto/turnos.py:1354-1356`, `app/ponto/calculador/dia_e_pares.py:109`, `app/ponto/management/commands/diff_calculador.py:74`
-
-**5. Invariantes**
-
-- Repetição idêntica por PK e embaralhamento são neutralizados pela deduplicação e ordenação. `app/ponto/calculador/dia_e_pares.py:18-23`
-- A recuperação de saída remove o turno consumido e o pareador de pausas reserva as marcas utilizadas. `app/ponto/turnos.py:1097-1101,795-884`
-- A soma entre recortes com alimentação idêntica decorre do filtro pelo dia julgado. Invariância geral com históricos diferentes [nao verificado]. `app/ponto/calculador/dia_e_pares.py:66-87`
-
-**6. Prova e fila**
-
-- Os 14 mutantes caíram com `certo=sim`. O subcaso exato de cada queda está [nao verificado]. `x_5_prova.txt:4-17`
-- F1 — O280, fatia 4. Retirar a dependência indireta do cadastro do v2. `app/ponto/turnos.py:1753`
-- F2 — O280. Cobrir a consulta adicional por geradoras ausentes. `app/escala/alimentacao.py:164-168`
-- F3 — O280. Conferir pontas exatas e ausência de pendências indevidas. O teste atual aceita qualquer pendência quando a esperada é vazia. `app/ponto/tests/test_o280_bateria_da_lei.py:6548-6550`
-- F4 — Sessão. Suíte final, RED-CERTO, dinheiro na sombra e desempenho [nao verificado]. [nao verificado]
-
-A porta nova consulta e imprime, sem caminho de gravação identificado. `app/ponto/management/commands/diff_calculador.py:63-79`  
-Hash, ordem dos commits e teto acumulado [nao verificado]. A cópia não contém metadados Git [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 00:16 · sessao 1285d55842cf · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: achado | bloqueia 1 | lista 7 | proximo: resolver a renomeação durante a subida | onde: app/core/signals.py:108
-
-**1. O bloqueio anterior fechou na classificação, mas permanece na renomeação.**
-
-- Classificar pelo programa antigo após a migration grava `NULL`. Após o reload, código e nome anterior autenticam na mesma conta. app/colaboradores/migrations/0065_alias_da_conta.py:29, app/core/signals.py:108
-- Vincular com classificação usa o mesmo escritor. Vincular conta já classificada não grava reserva. app/colaboradores/services/contas_setores.py:393, app/colaboradores/services/contas_setores.py:434
-- **Contraexemplo bloqueante:** antes da migration, classificar JSP04 e renomear para SUP04 pelo admin antigo. A reserva própria permite essa mudança, conforme o lado anterior de x_3. app/core/admin.py:120, app/colaboradores/services/contas_setores.py:62
-- A migration encontra SUP04 como código vigente e deixa JSP04 com `False`. app/colaboradores/migrations/0065_alias_da_conta.py:13
-- Antes do reload, o admin antigo permite voltar para JSP04. A entrada antiga funciona. Após o reload, JSP04 é recusado, embora ninguém tenha retirado o alias. app/core/admin.py:120, bin/deploy.sh:295, app/core/signals.py:108
-- Ocorrência em produção [nao verificado].
-
-**2.** As linhas anteriores à migration recebem `False`. Somente a reserva não oficial correspondente ao username vigente de conta legada fora do Campo recebe `True`. Códigos, nomes históricos desatualizados, reservas órfãs e contas de campo permanecem `False`. app/colaboradores/migrations/0065_alias_da_conta.py:5, app/colaboradores/migrations/0065_alias_da_conta.py:29
-
-**3.** O banco admite um alias `True` e outro `NULL`. A entrada aceita ambos, enquanto a projeção para a tela devolve apenas o primeiro. O escritor recusa adicionar outro alias enquanto qualquer um vigorar. Caminho regular que produza essa duplicidade [nao verificado]. app/colaboradores/models.py:780, app/core/signals.py:108, app/colaboradores/services/contas_setores.py:155, app/colaboradores/services/contas_setores.py:234
-
-**4.** Tirar desativa ambos em uma atualização. No programa novo, a reativação da reserva existente exige `dar_alias`. O backend antigo ainda aceita o username original durante a coexistência ou após reversão do programa. app/colaboradores/services/contas_setores.py:368, app/colaboradores/services/contas_setores.py:379, app/core/signals.py:115
-
-**5.** A autenticação segue a dona da reserva e sua senha. A atribuição de nome já reservado por outra conta é recusada, mesmo após retirada. A troca de titular conserva a identidade da conta. app/core/signals.py:104, app/colaboradores/services/contas_setores.py:56, app/colaboradores/services/contas_setores.py:401
-
-**6.** Reverter somente o programa conserva a entrada pelo username real, mas perde a entrada pelos códigos e aliases distintos dele. O nome anterior retirado pode voltar a autenticar. app/core/signals.py:101, app/colaboradores/services/contas_setores.py:310, app/colaboradores/services/contas_setores.py:379
-
-**7.** O teste da volta usa `/login/` real, com o INSERT antigo imitado. A migration é testada separadamente. O contraexemplo da renomeação passaria despercebido, assim como uma falha exclusiva da coexistência pelo admin ou API. app/api/tests/test_login_campos.py:165, app/colaboradores/tests/test_contas_setores_escritor.py:31, app/colaboradores/tests/test_contas_setores_escritor.py:794
-
-**Lista da obra — 7 itens**
-
-- 1. Alias legado com onze algarismos e restauração de nomes fora do formato. app/core/signals.py:102, app/colaboradores/services/contas_setores.py:351
-- 2. Edição de CPF ainda pode alterar username de conta classificada com associação pessoal direta. app/colaboradores/views.py:1633
-- 3. Reversão perde os novos nomes. Migration aborta diante de username vigente sem reserva própria. Estado das 32 contas [nao verificado]. app/colaboradores/migrations/0065_alias_da_conta.py:15
-- 4. Prova integrada da migration, programa antigo e reload pelas três portas ainda falta. app/api/tests/test_login_campos.py:165
-- 5. Hash, resultados da suíte e mutantes desta volta [nao verificado]. [nao verificado]
-- 6. Equivalência do tempo de recusa [nao verificado]. app/core/signals.py:122
-- 7. Restrição do banco não abrange alias `NULL` vigente. app/colaboradores/models.py:780
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 00:10 · sessao a135f91529fb · PWA-FILA-OFFLINE-400 · verificador · origem=Code
-
-RESUMO: verde | respondidas pela lei 2 | sobem 0 | onde: CLAUDE.md:270 [nao verificado]
-
-**1. Marca guardada sem dono**
-
-- L-030 — «A BATIDA DE CHAO NUNCA E BARRADA EM RUNTIME». Exige preservar o fato e usar o escritor único. Não concede autoria por presunção. app/docs/LEIS.md:78.
-- L-007 — «acao critica grava usuario, antes/depois e motivo». Fundamenta a regularização humana com trilha. app/docs/LEIS.md:65.
-- L-080 — disciplina a chave de identificação e os horários. Não comprova quem realizou o toque. app/docs/LEIS.md:109.
-- L-099 — «CADASTRO e BATIDA sao lista de admin, nao codigo». Responde pelo encaminhamento ao DP. app/docs/LEIS.md:124.
-- Corte PWA — «fila offline com identidade dentro da mesma obra». app/docs/PROMPTS.md:1876.
-- ENTRADA-DE-OBRA (3) — «CABE EM SAIDA QUE JA EXISTE? Lista ao DP, porta do admin [...] aviso simples». CLAUDE.md:270–272.
-- Contrato aprovado — «Pendência antiga sem dono comprovado permanece para identificação segura». x_2_contrato_0800.md:36.
-
-**DECIDIDO PELA LEI L-099 e ENTRADA-DE-OBRA (3) | contestável.** O DP trata o ponto faltante pelos mecanismos existentes. A pendência original permanece guardada, com orientação para procurar o DP. x_2_contrato_0800.md:36; CLAUDE.md:270–272.
-
-- Porta existente — **Regularizar batidas — registro manual**, `colab_regularizar`, com permissão `regularizar_batida`, causa obrigatória, data e horários. app/colaboradores/urls.py:87; app/colaboradores/views.py:3329–3369.
-- Serve mediante identificação da pessoa e confirmação do colaborador. A materialização passa pelo escritor único e conserva a justificativa. app/chamados/services/regularizacao_ext.py:37–75.
-- Existe também **Resolver dia**, para fatos conhecidos pelo DP, dentro das condições próprias dessa porta. app/ponto/views.py:3600–3664; app/ponto/services/veredito_celula.py:618–621.
-- Nenhuma dessas portas associa retroativamente o item anônimo do IndexedDB. Essa operação fica fora do contrato aprovado. x_2_contrato_0800.md:36.
-- **RED R06 ampliado:** A nunca retorna ao aparelho, B entra, sincroniza e recarrega. Marca anônima permanece, aviso visível, nenhuma atribuição automática a B. app/static/pwa.js:113–175. Execução [nao verificado].
-
-**2. Página antiga aberta com sessão trocada**
-
-- L-030 e CLAUDE.md:124–125 determinam a admissão da batida de chão pela porta única. app/docs/LEIS.md:78.
-- L-007 fundamenta a trilha da ausência de identidade. app/docs/LEIS.md:65.
-- Corte PWA e contrato exigem conferir a identidade da fila, inclusive no servidor. app/docs/PROMPTS.md:1876; x_2_contrato_0800.md:36–37.
-
-**DECIDIDO PELA LEI L-030 | contestável.** A hipótese procede para o toque direto cuja requisição seja autenticada e admitida. A API utiliza o colaborador da sessão vigente. A ausência da identidade deve entrar na trilha proposta. app/api/views_core.py:392–394,662–675; app/docs/LEIS.md:65.
-
-A fila legada pode ser distinguida pelo marcador de liveness enviado pelo sincronizador, inclusive quando faltar o timestamp. Deve receber 409 e permanecer guardada enquanto a autoria estiver sem comprovação. app/static/pwa.js:143–175; x_2_contrato_0800.md:36–37.
-
-**Comportamento da página v2 antiga:**
-
-- 200 `ok` mostra sucesso. `ja_registrada` mostra aviso. `ignorada_intervalo` informa que o toque não foi registrado. app/templates/ponto/bater_ponto_v2.html:172–184.
-- 400, 401, 403, 409 e 5xx mostram erro e liberam o botão, sem enfileirar. app/templates/ponto/bater_ponto_v2.html:397–400.
-- Exceção de rede enfileira. Redirect abre o destino. JSON inesperado em 2xx mostra confirmação inconclusiva. app/templates/ponto/bater_ponto_v2.html:172–184,395–412.
-- O sincronizador antigo apaga diante de 2xx com JSON ou 400. Conserva diante de 409, demais erros HTTP e falha de rede. app/static/pwa.js:158–179.
-- Ressalva: a página antiga também contém token CSRF. A aceitação após troca de sessão efetiva é [nao verificado]. app/templates/ponto/bater_ponto_v2.html:102–103; app/config/settings/base.py:34–40.
-- **RED R16 ampliado:** página antiga com sessão B, testar toque direto admitido com trilha de identidade ausente, fila legada retida por 409, recarga e proteção da página nova. app/api/views_core.py:392–394; app/static/pwa.js:143–179. Execução [nao verificado].
-
-O contrato permite esse encaixe de transição. A página antiga ainda carregada tem as limitações acima. A quantidade de pessoas que efetivamente trocaram de sessão no mesmo aparelho é [nao verificado]. O risco potencial é de 55 pessoas, app/docs/BACKLOG.md:2835.
-
-PERGUNTAS DE LEI: 0
-
-_8625 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8628 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
