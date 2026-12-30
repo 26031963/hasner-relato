@@ -1,7 +1,116 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **29/12/2026 21:01** · publicado em **29/12/2026 21:01** (UTC-3)
+> Ultima resposta processada: **29/12/2026 21:08** · publicado em **29/12/2026 21:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 29/12 21:08 · sessao ac1ebddb5e91 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: abrir construtor na vez aprovada | onde: CLAUDE.md:255 [nao verificado]
+
+**DIVERGENCIA**
+
+Nenhuma contra as regras vivas encontradas, consideradas as emendas expressas do aval.
+
+**1. ENTRADA-DE-OBRA**
+
+- (a) Falta o botão. O teste atual inclusive proíbe o endereço da Resolver na Central. app/chamados/tests/test_resolver.py:147.
+- (b) Zero alteração em folha, ponto ou batida. Exceção expressa à entrada por impacto. x_1_aval.txt:3,11.
+- (c) Nenhuma saída existente atende à navegação pedida. CLAUDE.md:271, app/templates/chamados/painel_gestao.html:665.
+- (d) Nenhum juiz em unificação é alterado pelo botão. A permissão já tem função própria. app/colaboradores/mixins.py:368.
+- (e) Teto escrito de 30 linhas de produto, 80 de teste e uma volta. x_1_aval.txt:14, CLAUDE.md:277. [nao verificado]
+
+**2. CONFERÊNCIA DO AVAL**
+
+- (1) Local previsto existe. Ícone existente atende à L10 de UI. app/templates/chamados/painel_gestao.html:227-258, app/docs/LEIS-UI.md:120.
+- (2) O Raio-X já lê os controles diretamente. Lado e empresa têm contrato próprio na Resolver. app/templates/chamados/painel_gestao.html:665-669, app/chamados/views_resolver.py:114-122.
+- (3) Preservar os filtros pelo endereço atende ao contrato existente e à L6. app/chamados/views.py:841-851, app/docs/LEIS-UI.md:68.
+- (4) A permissão única atende às L2 e L4. app/colaboradores/mixins.py:368, app/chamados/views_resolver.py:42-45, app/docs/LEIS-UI.md:23,39.
+- REGISTRAR e EMENDA conferem com mapa, etapa 3 e exceção anterior para o botão. app/docs/CORTES.md:2108-2119,2291,2980-2981, app/docs/BACKLOG.md:3074.
+- VEZ e QUEM E COMO conferem. F4 consta no ar. app/docs/BACKLOG.md:3073,1784,2957, app/docs/CORTES.md:1753-1759.
+
+**3. PLANO DA SESSÃO E OBSERVAÇÃO**
+
+- Plano 1 e 2 conferem quanto à entrada, teto, cópia e RED. CLAUDE.md:175,255-280.
+- Plano 3 é compatível com a substituição do link. Existência dele na outra cópia [nao verificado]. x_1_aval.txt:10.
+- Plano 4 confere quanto ao rito, volta, certificação e deploy. CLAUDE.md:151, .claude/skills/suite-e-pistas/SKILL.md:46, .claude/skills/raias-e-pouso/SKILL.md:47.
+- Planos 5, 6 e 7 conferem com a vez, registro e limites. x_1_aval.txt:9,12,15.
+- O1. Plano 4 precisa explicitar a prova das duas trocas rápidas de empresa e a prova sem rede. x_1_aval.txt:16.
+- O2. O aval pede APROVA-DIFF na leitura final. O plano condiciona o recibo à porta. Cumprir o aval literal. x_1_aval.txt:13.
+- O3. Falta explicitar a linha de aviso ao solicitante após o pouso. x_1_aval.txt:16. [nao verificado]
+- O4. A retirada dos parâmetros de pessoa e chamado deve abranger também os nomes alternativos de abertura do fio. app/templates/chamados/painel_gestao.html:483-493.
+- O5. Conferir a junção dos documentos no marco e respeitar o limite de espera do comboio. .claude/skills/raias-e-pouso/SKILL.md:41-54.
+
+**4. PROIBIDO E NÃO VERIFICADO**
+
+- O Proibido é compatível com os quatro itens. x_1_aval.txt:5-8,15.
+- Regras específicas sobre botão que navega e filtro no endereço [nao verificado]. A cópia contém L1 a L11. app/docs/LEIS-UI.md:12-200.
+- Encerramento do link às 02:34, estado das outras cópias e disponibilidade efetiva do comboio [nao verificado].
+
+**5. NOMES NO ENDEREÇO**
+
+- Central: `verbo`, `status`, `urgencia`, `empresa_id`, `praca_id`, `q`, `modo`. app/chamados/views.py:841-851.
+- Pessoa e chamado: `colab_id`, `chamado_id`; também `_abrir_volta`, `foco` e `pergunta_id`. app/templates/chamados/painel_gestao.html:481-493.
+- Resolver: `lado=resolver|cobrar`, `empresa` (vazio para todas). app/chamados/views_resolver.py:114-122, app/chamados/services/resolver.py:27-31.
+
+**6. SEGURAM O POUSO** [nao verificado]
+
+- Empresa diferente da escolhida. x_1_aval.txt:14.
+- Lado diferente do escolhido. x_1_aval.txt:14.
+- Botão visível sem permissão. x_1_aval.txt:14.
+- Qualquer alteração indevida na Central, inclusive perda dos filtros na volta. x_1_aval.txt:7,14.
+- Pronto obrigatório ou portão do rito pendente, inclusive as provas de navegador. CLAUDE.md:167-168,175, x_1_aval.txt:16.
+
+## 29/12 21:05 · sessao 902140b282c7 · CENTRAL-DE-ACAO-LISTA-F4 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 3 | proximo: bateria | onde: app/chamados/services/resolver_lavrado.py:148
+
+**1. Busca, filtros, números e ordem**
+
+- O catálogo usa posto e praça, pelos campos `pk` e `nome`. Ambos permanecem disponíveis. `app/chamados/services/resolver.py:111-142`
+- O recorte usa `empresa_id`, `dia`, nome, CPF e identificadores dos locais. O caso leve contém todos. `app/chamados/services/resolver.py:99-103`, `app/core/filtro.py:153-157,181-218`
+- A separação das folhas entregues usa `folha_paga` e `lado`. As pílulas acrescentam `motivo`. `app/chamados/services/resolver.py:185-189`, `app/chamados/views_resolver.py:234-297`
+- O principal e a ordem dependem de `dia`, `abertura`, chamado, PK do chamado, nome e PK da pessoa. Todos preservados. `app/chamados/services/resolver.py:192-208`
+- A paginação e os marcadores usam PKs, busca e geração. O corte acontece antes da montagem completa. `app/chamados/views_resolver.py:330-355`
+- `contados` percorre todos os vivos. `chave_contada` usa chamado, chave, competência HE, empresa e PK da pessoa. Nenhum campo falta. `app/chamados/views_resolver.py:364-370`, `app/chamados/services/resolver.py:228-232`
+
+**2. Fotografia e referência desaparecida**
+
+- A porta de produção abre uma transação `REPEATABLE READ, READ ONLY` envolvendo as duas adaptações e a renderização. `app/chamados/urls.py:31`, `app/chamados/views_resolver.py:303-311`
+- O ramo `in_atomic_block` herda a transação existente. As configurações examinadas não ativam `ATOMIC_REQUESTS`. `app/config/settings/prod.py:9-18`, `app/config/settings/saas.py:83-92`
+- Os testes novos usam `TransactionTestCase` e GET real. A comparação direta também abre `REPEATABLE READ`. Os testes comuns com `TestCase` herdam sua transação. `app/chamados/tests/test_resolver_lavrado_leitura_pagina.py:22`, `app/chamados/tests/test_resolver_lavrado.py:97-111`, `app/chamados/tests/test_resolver.py:35,100-103`
+- Referência ausente na primeira adaptação provoca leitura viva. **Fila 1:** se a segunda devolver `None`, `zip` lança `TypeError`. Não encontrei porta de produção exposta a essa corrida, pela transação única. `app/chamados/services/resolver_lavrado.py:75-77,134-149`, `app/chamados/views_resolver.py:303-329`
+
+**3. Respostas**
+
+- Permanecem a conferência da pergunta, o carimbo, o juiz da resposta e o corte histórico. A conferência antecede lado, motivo e página. `app/chamados/services/resolver_lavrado.py:94-111,137-141`
+- O texto nasce posteriormente, usando a resposta já conferida e as mesmas funções de apresentação. Nenhuma mudança de julgamento identificada. `app/chamados/services/resolver_lavrado.py:148-155`, `app/chamados/services/resolver.py:221-225,260-269`
+
+**4. Outros leitores**
+
+- A tela é o único chamador de produção da fila lavrada e de `apresentar`. A comparação dos testes também chama `apresentar` para todos os casos. `app/chamados/views_resolver.py:324,349`, `app/chamados/tests/test_resolver_lavrado.py:53-62`
+- Cobrança usa casos da fonte viva. A reconciliação dos avisos usa `fonte_lista_resolver`, que monta seus próprios casos completos. `app/chamados/views_cobrar.py:55-63`, `app/chamados/services/lista_resolver_lavrada.py:138-156`
+
+**5. Consultas**
+
+- São oito consultas nas adaptações de uma página de chamados com as quatro referências presentes, contra quatro anteriormente. Para 500 pessoas, continuam oito por página, com 80 ao percorrer as dez páginas. Contagem derivada do código. `app/chamados/services/resolver_lavrado.py:59-72,134,148`
+- **Fila 2:** posto e praça são carregados novamente sem mudança dos campos. O custo total do GET varia com avisos, HE e apresentação, inclusive consultas de respostas dropdown. O teste mede somente as adaptações com 52 pessoas. `app/chamados/tests/test_resolver_lavrado_leitura_pagina.py:57-82`, `app/chamados/models.py:4488-4511`
+
+**6. Provas**
+
+- M1–M4, M6, M8 e M10 têm falhas coerentes com as expectativas. M5, M7 e M9 também caíram. A causa exata dos erros de execução dos mutantes carece dos respectivos tracebacks. `x_4_prova.txt:2-12` [nao verificado]
+- Falta testar especificamente o desaparecimento de referência entre as duas adaptações. O teste existente planta a ausência antes do GET. Incluído na fila 1. `app/chamados/tests/test_resolver_lavrado_leitura_pagina.py:183-199`
+
+**7. Merge e recarga**
+
+- As linhas entregues ao template voltam a conter os campos completos antes da renderização. Os formatos dos marcadores e tokens permanecem compatíveis. `app/chamados/views_resolver.py:146-185,348-370`, `app/templates/chamados/resolver.html:85-110`
+- A recarga real dos processos está [nao verificado].
+
+**8. Sobras e fechamento**
+
+- **Fila 3:** a documentação do módulo ainda anuncia o contrato do leitor vivo, embora `fila` agora devolva casos leves. O argumento `empresas` continua sem uso, já presente na base. `app/chamados/services/resolver_lavrado.py:1-6,114-141`
+- Tetos cumpridos pelo diff fornecido: 37 linhas adicionadas e 18 removidas de produto, 199 de teste. `x_1_diff.patch:1`, `app/chamados/tests/test_resolver_lavrado_leitura_pagina.py:199`
+- Igualdade informada: 223 páginas, 5.593 pessoas, zero diferenças. Suite informada: 23.364 testes, OK. `x_8_igualdade.txt:1-11`, `x_9_suite.txt:1` [nao verificado]
+- Hash independente, cobertura integral dos campos na sonda de sombra e tempos de clique em produção [nao verificado]. A cópia examinada não contém `.git` [nao verificado].
 
 ## 29/12 21:01 · sessao 98cb3a1aff0d · CENTRAL-DE-ACAO-LISTA-F4 · construtor · origem=Code
 
@@ -1157,109 +1266,4 @@ Três arquivos de testes ainda contêm expectativas incompatíveis com o corte. 
 
 Suíte, navegador, RED e mutantes ficam pendentes da execução e certificação pela sessão [nao verificado]. [nao verificado]
 
-## 29/12 20:16 · sessao a497c765606a · ESCOPO-POR-BASE · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 4 | proximo: comprovar isolamento dos registros antigos | onde: app/core/media_protegida.py:119
-
-**1. Cinco escritores**
-
-Todos usam o mesmo caminho no disco e na descrição do evento, incluindo o schema, e preservam o modo de acréscimo.
-
-- Envios — `app/holerite/views.py:662-678`
-- Lotes — `app/holerite/views.py:1657-1673`
-- Cartões — `app/relatorios/lote_espelho.py:125-147`
-- Exportação — `app/folha/porta_export.py:1495-1516`
-- Competência trancada — `app/chamados/services/competencia_trancada.py:318-334`
-
-**Fila 1.** Os cinco emitem o evento autorizado após o `Popen`. Se o disparo falhar, pode sobrar arquivo sem origem. A exportação registra outra ação na falha, que não autoriza a abertura. A própria gravação da auditoria também pode falhar silenciosamente. `app/folha/porta_export.py:1503-1511`, `app/core/observ.py:94-110`.
-
-**2. Outros consumidores**
-
-- O PDF dos cartões continua sendo gravado pelo FileField e baixado pelo caminho armazenado no registro. `app/relatorios/models.py:135`, `app/relatorios/lote_espelho.py:254-257`, `app/relatorios/views.py:1376-1381`.
-- A retenção de disco preserva a pasta de mídia. Nenhum consumidor adicional dependente dos nomes antigos foi encontrado nas buscas solicitadas. `bin/retencao_disco.py:35-36`.
-- Scripts externos à cópia [nao verificado].
-
-**3. Consulta da origem**
-
-- Usa `re.escape`, exige `.log` e delimita o final do caminho. Filtra modelo e ação. `app/core/media_protegida.py:119-121`.
-- A descrição é `TextField`. O corte visual da tabela não elimina seu conteúdo. `app/core/models.py:363`, `app/templates/core/log_auditoria.html:73`.
-- Os cinco pares de modelo e ação correspondem aos escritores encontrados. `app/core/media_protegida.py:68-72`.
-- **Fila 2.** O índice começa por modelo, mas a expressão regular ainda precisa examinar descrições candidatas. Faltam medida em trilha grande e teste específico de caracteres especiais. `app/core/models.py:378`, `app/core/tests/test_media_protegida.py:234-248`.
-
-**4. Legado e PDF**
-
-**BLOQUEIO 1.** O registro antigo pode conter dados de clientes diferentes, pois os escritores anteriores acrescentavam conteúdo ao mesmo caminho sem schema. A mídia é compartilhada na configuração da cópia. Um evento local comprova a referência ao arquivo, mas não comprova a exclusividade dos seus bytes. `app/config/settings/base.py:104`, `Caddyfile:15`, `app/core/media_protegida.py:119-122`, diff apresentado em x_1.
-
-Colisões efetivamente existentes em produção [nao verificado].
-
-Os registros novos exigem origem e direito. O PDF dos cartões exige os direitos e o alcance das pessoas. `app/core/media_protegida.py:65-78`, `app/core/media_protegida.py:111-131`.
-
-**5. Plano e raiz**
-
-A porta `/media/` recusa e anota ambos, inclusive para superusuário. `app/core/media_protegida.py:73`, `app/core/media_protegida.py:101-124`.
-
-**Fila 3.** O cron ainda gera um relatório HTML na raiz, com link para outro HTML da mídia. Existe também uma rota própria de `/plano/` no Caddy, fora da porta alterada. `app/config/crons.py:605`, `app/chamados/management/commands/auditar_invariantes_chamados.py:1888-1892`, `Caddyfile:34-37`.
-
-**6. Quadro neutro**
-
-- Captura erros de imagens inseridas posteriormente e respeita tratamentos próprios. `app/templates/core/_quadro_neutro.html:7-17`.
-- A janela de ampliar reutiliza a imagem. O observador restaura o texto alternativo ao trocar o endereço. `app/templates/core/_drawer_generico.html:78-85`, `app/templates/core/_quadro_neutro.html:18-28`.
-- O SVG embutido e a guarda contra repetição evitam novo pedido e laço no tratamento. `app/templates/core/_quadro_neutro.html:3-16`.
-- A entrada tem casca própria e usa imagem estática. `app/templates/login.html:1-3`, `app/templates/login.html:118`.
-- **Fila 4.** O observador acompanha somente alterações de `src`, sem percorrer todas as fotos. Custo real e política CSP efetivamente entregue pelo servidor [nao verificado]. `app/templates/core/_quadro_neutro.html:18-28`.
-
-**7. Merge antes da recarga**
-
-Nenhuma dependência nova de contexto Python ou arquivo estático no parcial. Não identifiquei causa de queda nessa combinação. `app/templates/base.html:89`, `app/templates/base_app.html:81`, `app/templates/core/_quadro_neutro.html:1-30`.
-
-**8. Provas**
-
-- Os erros dos mutantes dos cinco escritores são compatíveis com a verificação do arquivo no caminho esperado. `app/core/tests/test_media_protegida.py:23-35`.
-- Falta prova com dois schemas reais e arquivo legado compartilhado. O teste atual simula o caminho alheio dentro da mesma trilha. `app/core/tests/test_media_protegida.py:250-259`.
-- As duas cascas, imagem dinâmica, tratamento próprio, troca de endereço e ausência de pedidos repetidos estão cobertos. `app/core/tests/test_smoke_quadro_neutro.py:26-48`.
-- A ficha do holerite contém a empresa nesta cópia. `app/core/tests/test_media_portas_diretas.py:80`.
-- x_9 informa 23.384 testes e `rc=0`. Execução independente e identificação Git do hash [nao verificado]. [nao verificado]
-
-## 29/12 20:16 · sessao 2e95c9f6ed3d · ESCOPO-POR-BASE · leitura · origem=Code
-
-RESUMO: achado | mesma classe sim | segura o pouso nao | proximo: seguir com a fatia 1/3 e registrar o achado | onde: app/core/media_protegida.py:85-91
-
-**1. Mesma classe? Sim.** Alcance documental histórico inferido pelo cadastro atual.
-
-- x_1: “a empresa histórica é conferida pelos colaboradores atualmente visíveis”. (`app/core/media_protegida.py:85-91`)
-- x_2: “alcance integral é inferido pela visibilidade dos colaboradores atuais”. (`app/core/media_protegida.py:81-90`, conforme laudo anterior)
-
-**2. Existe em produção? Não, pelo universo da sonda fornecida.**
-
-- 7 empresas, 2 sem colaboradores cadastrados. Dos 1.699 holerites, nenhum pertence a essas duas empresas.
-- 27 contas de equipe, 5 de supervisão com `ver_folha`, nenhuma com setor em empresa sem colaboradores.
-- Existem 10 holerites de empresa diferente da atual do titular, envolvendo 6 pessoas. Isso sozinho não caracteriza o bloqueio. (`app/core/media_protegida.py:85-91`, sonda fornecida)
-- O erro seria **para menos**, uma recusa indevida. O colaborador comum conserva o acesso ao próprio holerite pelas portas específicas. (`app/holerite/views.py:1237-1251`, `app/api/views.py:1238-1275`)
-
-**3. PRINCIPIO — julgamento deste achado** (`CLAUDE.md:166-174`)
-
-- Dinheiro errado: não.
-- Competência exportada alterada: não.
-- Dado corrompido ou misturado em silêncio: não.
-- Sem volta: não. A guarda decide acesso ao arquivo. (`app/core/media_protegida.py:75-91`)
-- Regressão criada pela volta: [nao verificado].
-- Bug provado por porta de produção ou dado real: não, pela contagem fornecida.
-- Entrega obrigatória descumprida por este achado: não demonstrada. x_4 exige respeitar a empresa histórica e define o alcance geral da supervisão pelos setores. A conferência histórica direta pelos setores não está prescrita literalmente. (`app/holerite/models.py:115-126`, `app/colaboradores/mixins.py:262-268`, x_4 §2)
-
-**4. Impacto do bloqueio:** 0 colaboradores, 0 minutos, 0 contas atingidas em qualquer competência abrangida pela sonda. Distribuição dos 10 holerites históricos por competência: [nao verificado]. (`app/core/media_protegida.py:85-91`)
-
-**5. DECIDIDO PELA LEI LACO-MEDE-IMPACTO — opção (a), contestável.**
-
-“Abaixo de 10 colabs e sem dinheiro errado ja exportado, reduz o escopo a lista ao DP ou aviso”. (`CLAUDE.md:250-253`)
-
-Registrar na lista com o nome canônico proposto `HOLERITE-EMPRESA-HISTORICA-SEM-CADASTRO`. Seguir para a fatia 2/3. (`CLAUDE.md:173-174,277-283`)
-
-**6. As três filas de x_1**
-
-- Fila 1, consultas: não bloqueia. Latência real [nao verificado].
-- Fila 2, E4: o laudo informa falha pelo motivo esperado. Prova independente [nao verificado].
-- Fila 3, testes faltantes: exige atenção no pouso final. Isolamento entre clientes e concorrência têm provas obrigatórias. (`CLAUDE.md:176-178`, `app/core/tests/test_media_protegida.py:180-264`)
-
-O pouso final continua condicionado à prova obrigatória e à suíte verde da árvore que subir. (`CLAUDE.md:175-178`) [nao verificado]
-
-_8528 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8530 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
