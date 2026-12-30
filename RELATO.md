@@ -30683,3 +30683,13 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:24 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_txt4/r.rc (18:23 rc=0) -- círculo de importação desfeito; 20 módulos sobem em qualquer ordem, mypy e ruff verdes, 149 de 150 e 260 de 260; prova relançada em r_txt4
 - 18:28 c60 armado com quatro peças (parcial, atestado, gaveta na Folha, texto e botões): suíte depois da do c59, bateria e pouso depois do c59 no ar; o primeiro merge espera batida e espelho usados em todos os processos, nenhuma rotina em andamento e nenhuma empresa com a 12/2026 entregue
 - 18:28 medida da janela entre merge e recarga no c60 (medidores/janela3.py): só a parcial tem risco, dois módulos lidos tarde pedem nome novo de folha/export.py; subir em dois passos pediria rearme do B3, então o portão de aquecimento cobre e o pouso conta os erros 5xx
+- 18:29 colhido AUSENCIA-UMA-VIGENTE regrava_par/ensaio/r.rc (18:29 rc=0) -- ensaio do recálculo da 558 na 12/2026, sem gravar; a lista de hoje é só ela; o de verdade está preso ao pouso do c60, com foto, conferência, antes e depois e a volta escrita
+- 18:33 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_txt3/r.rc (18:26 rc=0) -- bloqueia 5, todos da frase sob o botão (ela diz menos do que o botão grava) mais o círculo já curado; os 4 pontos anteriores do texto fecharam
+- 18:33 superado CENTRAL-DE-ACAO-LISTA-F5 r_txt4/r.rc (18:31 rc=9) -- cancelada por mim: a peça com a frase dos botões não sobe agora
+- 18:33 colhido CENTRAL-DE-ACAO-LISTA-F5 c60/montagem_1a3/r.rc (18:27 rc=0) -- 18 de 18
+- 18:33 colhido CENTRAL-DE-ACAO-LISTA-F5 c60/montagem_4/r.rc (18:30 rc=0) -- 6 de 6, da peça que saiu; a reduzida roda em montagem_4b
+- 18:33 LAÇO CENTRAL-DE-ACAO-LISTA-F5 (18:32), por arquivo e classe: duas leituras seguidas seguraram em resolver_caso.py, 4 e depois 5; teto de 2 voltas gasto; Codex decide em laco_txt entre reduzir e encerrar, e confere a peça só com o item (4), 92 de produto e 146 de teste
+- 18:33 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: decidir o laço e conferir a peça reduzida -> Codex leitura
+- 18:34 PUXADA SMOKE-NAVEGADOR-ZUMBI-PISTA2 -> entrada e dossiê no Codex: é a única obra aberta que não toca arquivo do c59 nem do c60; 9 registros de 28 a 30/12 com o navegador já encerrado, em Z com threads ou em D, reprovando prova certa. A linha do BACKLOG dizia menos: Z de uma thread só o código já ignora
+- 18:34 DESPACHO SMOKE-NAVEGADOR-ZUMBI-PISTA2: entrada, causa e brief -> Codex leitura
+- 18:34 travadas: VINCULAR-UI por c59 no ar; PLANO-DE-ESCALAS por VINCULAR-UI; RESOLVER-CALENDARIO-SOBRA-NO-CELULAR por c60, mesmo arquivo da gaveta; ARQUIVO POR MÊS guardado; O280 2B, ESMERIL-DA-FABRICA e GPS pela palavra do Ronald
