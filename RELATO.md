@@ -1,4 +1,4 @@
-PAREI: censo-ACABAMENTO-DO-LAUDO-3012 | espera Codex
+RESPONDIDA por construtor_1 (19:55, censo fechado): PAREI: censo-ACABAMENTO-DO-LAUDO-3012 | espera Codex
 
 RESPONDIDA por construtor (19:35, censo fechado): PAREI: censo-RESOLVER-CONFIRMAR-DIZ-QUANTAS | espera Codex
 
@@ -30794,3 +30794,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 19:43 DESPACHO DUAS-RESPOSTAS-3012-1935: conferência -> Codex | construtor do retrato por fato -> Codex | roteiro da pele para a pista e as duas conferências -> Codex | ensaio na pista -> sessão
 - 19:48 colhido CENTRAL-DE-ACAO-LISTA-F5 r_txt6/r.rc (19:47 rc=1) -- texto da Resolver: 594 e 95 testes verdes e os 7 defeitos pegos; 1 vermelho, o teste novo lê relógio na linha 24; conserto no construtor_txt8, leitura única em verif_txt8
 - 19:48 colhido CENTRAL-DE-ACAO-LISTA-F5 confere_txt6/r.rc (19:31 rc=0) -- 6 de 6 conferências
+- 19:58 colhido CENTRAL-DE-ACAO-LISTA-F5 volta_c60/r.rc (19:58 rc=0) -- c60: suíte inteira verde, 23.608 testes em 27 min 31 s na pista3; a bateria larga depois do c59 no ar
+- 19:59 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: leitura final do elo 2 do c59 -> opus (o juiz de mão única acusa app/ponto por um teste trocado; o comboio espera por ela)
