@@ -29592,3 +29592,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:31 colhido O280 r_f2v1b/r.rc (00:25 rc=0): prova da volta 1 verde em 374bf144b; a volta 2 está em construção
 - 00:31 colhido CENTRAL-LIMPA-E-LEVE-3012-0030 r.rc (00:30 rc=0): conferência verde, zero divergência, 12 observações; recibo gravado
 - 00:31 PUXADA ESCOPO-POR-BASE contas, passada 3 de 3 -> vaga 2 | CENTRAL-DE-ACAO-LISTA-F5 fatia 1 armada, entra na primeira vaga curta
+- 00:36 colhido FOLHA-GESTAO-ETAPA-4 r_v3/r.rc (00:33 rc=1): 483 de 484 e os 2 defeitos pegos; caiu um caso do navegador porque o teste lia o arquivo antes de o navegador gravar; espera acertada, ainda em 30 de 30 linhas; prova r_v4 largada
