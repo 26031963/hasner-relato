@@ -1,4 +1,4 @@
-ESPERANDO: suíte inteira do c59 com quatro peças (17:58 30/12), depois a bateria de selos e o pouso; o texto em português saiu do comboio com 4 pontos da leitura e volta junto com a linha dos botões, na segunda e última volta | arquivo=logs/CENTRAL-DE-ACAO-LISTA-F5/c59z/pouso/r.rc
+ESPERANDO: suíte inteira do c59 de novo (18:13 30/12), porque o banco de teste da pista3 caiu no meio da primeira; depois a bateria de selos e o pouso das quatro peças | arquivo=logs/CENTRAL-DE-ACAO-LISTA-F5/c59z/pouso/r.rc
 
 RETIRADA pela sessão (17:58 30/12): o pedido do construtor tinha o cabeçalho das decisões fora da forma; refeito, o censo fechou às 17:53 e o construtor abriu. Antes: censo-CENTRAL-DE-ACAO-LISTA-F5
 PAREI: ! CLEAR | RESPONDIDA por clear_auto (16:22 30/12) | espera Ronald
@@ -20131,6 +20131,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 18:12:31 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:19456a2a8d (1590 car., na trilha privada)
+
 **30/12 18:12:01 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:b964da5803 (786 car., na trilha privada)
 
 **30/12 17:52:40 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:161bc11b77 (3620 car., na trilha privada)
@@ -30658,3 +30660,21 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:10 DECIDIDO PELA LEI (ENTRADA-DE-OBRA item (5) e PARADA 4, como em 29/12 05:19 nesta obra): cura dentro dos mesmos 45 e 125 da peça inteira, e leitura final nova; se não couber, volta ao Ronald com o número | contestável
 - 18:10 DESPACHO AUSENCIA-UMA-VIGENTE: cura da tela Meu dia (construtor_par3) -> Codex | leitura final nova -> opus; PUXADA AUSENCIA-UMA-VIGENTE -> vaga 2
 - 18:10 colhido ESPERA-O-ATESTADO leitura final (laudo_c60_2.md): APROVADO, 42 de 60 e 128 de 130; saldo: frase velha por horas na foto até a rodada da manhã, prova do caminho da pergunta de falta, texto velho de porta_app, coluna estreita no PDF; falta o comboio e o AVISO com os seis dias
+- 18:13 colhido CENTRAL-DE-ACAO-LISTA-F5 volta_c59z/velha_1812/r.rc (18:12 rc=1) -- o banco de teste da pista3 caiu no meio (1.872 erros de conexão recusada, modo de recuperação, oom=0); não é código; suíte, bateria e pouso relançados
+- 18:13 superado VINCULAR-UI construtor_p1b/r.rc (18:12 rc=2) -- espera o c59 de novo em construtor_p1c
+- 18:13 superado CENTRAL-DE-ACAO-LISTA-F5 c59z/host/velha_1812/r.rc (18:12 rc=2) -- espera a suíte nova
+- 18:13 superado CENTRAL-DE-ACAO-LISTA-F5 c59z/pouso/velha_1812/r.rc (18:12 rc=2) -- espera a suíte nova
+- 18:13 colhido CONSTRUTOR-FORA-DA-VPS-1012-0352 pele/roteiro/r.rc (18:12 rc=0) -- roteiro do ensaio com 200 linhas; falta a conferência e o ensaio depois das 20h
+- 18:13 RETOMA-VAGA de novo (18:13): dois construtores vivos, a linha dos botões (18:06) e a tela Meu dia (18:09); comboio c59 relançado
+- 18:14 retomada pelo HANDOFF-SESSAO.md (18:15): o PAREI ! CLEAR do topo já estava RESPONDIDA por clear_auto; nada novo a marcar
+- 18:14 colhido FOLHA-GESTAO-ETAPA-4 leitura final (laudo_c60_3.md): APROVADO, bloqueia 0 e fila 4; avisou que a suíte cairia por uma linha da peça do atestado
+- 18:14 ESPERA-O-ATESTADO: tirada a linha de test_e5b_cobrar_massa.py em core/tests/testes_sem_relogio.txt (o relógio do teste já é fixo); o selo passa; atestado-4
+- 18:16 colhido CONSTRUTOR-FORA-DA-VPS-1012-0352 pele/conferencia/r.rc (18:14 rc=0) -- a chamada voltou em segundos com 0 comandos e nenhum arquivo aberto: falha de chamada, não conta como a conferência do aval; refeita em pele/conferencia2, e isso vai escrito no AVISO
+- 18:16 CONSTRUTOR-FORA-DA-VPS-1012-0352: o roteiro soma 261 linhas e o teto é 200; a conferência devolve os três arquivos dentro do teto, senão o ensaio não roda e volta ao Ronald com o número
+- 18:17 colhido AUSENCIA-UMA-VIGENTE construtor_par3/r.rc (18:16 rc=0) -- Meu dia responde pela mesma conta; a peça inteira segue em 45 de 45 e 125 de 125; seis defeitos em r_par4 e leitura final nova largada (q_c60_1b)
+- 18:17 c60 remontado: parcial embaixo (1ba022fc7d), atestado (37bbf04823), Folha (03d1f1b5b8); a parcial vai primeiro porque a aprovação dela vale só para a árvore exata
+- 18:20 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_txt3/r.rc (18:18 rc=0) -- a frase sob cada botão; a peça inteira (texto e botões) tem 149 de 150 de produto e 260 de 260 de teste; ruff e atomicidade verdes; prova em r_txt3 (12 defeitos novos) e leitura do Codex em verif_txt3
+- 18:21 superado CENTRAL-DE-ACAO-LISTA-F5 r_txt3/r.rc (18:21 rc=9) -- prova cancelada por mim: o mypy pegou importação em círculo na frase dos botões (o programa não subia); cura de uma linha no construtor txt4, mesma volta
+- 18:21 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: tirar o círculo de importação da frase dos botões -> Codex construtor (construtor_txt4)
+- 18:21 PUXADA CENTRAL-DE-ACAO-LISTA-F5 -> vaga 1
+- 18:22 colhido AUSENCIA-UMA-VIGENTE r_par4/r.rc (18:21 rc=0) -- código certo verde e os seis defeitos pegos, inclusive os três da tela Meu dia
