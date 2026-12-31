@@ -1,7 +1,69 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 14:52** · publicado em **31/12/2026 14:55** (UTC-3)
+> Ultima resposta processada: **31/12/2026 15:04** · publicado em **31/12/2026 15:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 15:04 · sessao 9b9c34e3fefe · O280 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 4 | proximo: registrar conferencia e abrir a volta da fatia 6 | onde: CLAUDE.md:239 [nao verificado]
+
+**(1) O280 — VERDE.** [nao verificado]
+
+- Uma volta adicional, nos tetos 94 e 170, com subida conjunta das três fatias, está expressamente autorizada (anexo x_1_aval.txt:2).
+- Refazer a fatia 7 sobre a 6, preservando seu conteúdo, é encaixe técnico permitido (.claude/skills/paradas-e-avais/SKILL.md:40).
+- A saída pela opção (b) está autorizada. A fatia 8 recebe o achado como saldo, respeitando a autorização futura de construção (anexo x_1_aval.txt:2; app/docs/CORTES.md:4629).
+- O piso zero até quatro horas está confirmado (app/escala/models.py:10-24).
+
+**(2) SDF-CADASTRO — VERDE.** [nao verificado]
+
+- A volta adicional, nos tetos 90 e 170, e a subida atrás do motor estão autorizadas (anexo x_1_aval.txt:3).
+- A cura descrita atende à L-031. A saída pela opção (b), pela mesma causa, foi expressamente autorizada (app/docs/LEIS.md:81; anexo x_1_aval.txt:3).
+
+**Observações**
+
+1. Originais dos anexos, registro local do aval da tarde, código candidato, contagem efetiva de linhas e dados de produção [nao verificado].
+2. A liberação automática do B3 exige classificação pertinente, opus independente e aprovação da árvore que efetivamente sobe, inclusive se a fatia 5 subir sozinha (.claude/skills/paradas-e-avais/SKILL.md:20-34).
+3. Na saída excepcional da SDF, o rearme pelo Ronald continua obrigatório. Se houver migration ou outro caminho guardado, também será exigido o recibo APROVA-DIFF (bin/disjuntor.py:2576-2601,2651-2693). Presença desses caminhos [nao verificado].
+4. A prova do dinheiro deve cobrir as competências 10/2026 a 01/2027, campo a campo, no mesmo banco e horário (app/docs/CORTES.md:3913). Resultado futuro [nao verificado].
+
+
+
+## 31/12 15:04 · sessao 68b9e22de33e · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 4 | proximo: registro e dossie, aguardar peca 2 no ar | onde: app/docs/CORTES.md:4594
+
+(1) Verde. Componente unico, campo opcional e mudanca de aparencia expressamente autorizada. app/docs/LEIS-UI.md:68,216.
+
+(2) Verde. A funcao existente inclui donos de postos e titulares de contas de Campo ativas, ordenados por nome. app/core/views_supervisao_campo.py:56-89.
+
+(3) Verde. A fonte existente considera postos ativos e exclui donos desligados. app/colaboradores/services/estrutura.py:242-255.
+
+(4) Verde. O recorte unico atende L1 e L2. Censo inicial da copia: [nao verificado]
+
+- Lista, pilulas, Mensagens e Equipe: app/chamados/services/painel.py:113,198,238,244,280,350,454,536.
+- Placar, ETag e lavrado: app/chamados/views.py:860,971,973,994,1012.
+- Filtros, pedidos e retorno: app/templates/chamados/painel_gestao.html:62,151,328,425,627.
+- Paginacao e recorte publicado: app/templates/chamados/partials/_lista_resumo.html:2,12,17; app/templates/chamados/partials/_lista_chamados.html:2; app/templates/chamados/partials/_paginacao_chamados.html:6,11.
+- Cobrar TODOS e arquivar: app/chamados/views_cobrar.py:163,174; app/chamados/views_arquivar.py:135.
+
+(5) Verde. Recorte vazio para valor invalido preserva a coerencia exigida pela L1. app/docs/LEIS-UI.md:12.
+
+(6) Verde. Resolver ja separa endereco de volta e destino. app/templates/chamados/painel_gestao.html:625-642.
+
+EMENDA: verde. As excecoes e alteracoes nomeadas sao suficientes. A busca e a praca continuam seguindo para Resolver. app/docs/CORTES.md:3871,4327,4594-4595.
+
+ENTRADA: verde. Excecao de impacto expressa pelo Ronald, com precedente na mesma obra. CLAUDE.md:256-288; app/docs/CORTES.md:4602.
+
+TETO: verde. As 70/130 linhas e duas voltas atendem ao requisito de apetite. CLAUDE.md:281-285. [nao verificado]
+
+RITO: verde, sujeito à classificacao efetiva do diff e aos selos de front. CLAUDE.md:163-178; .claude/skills/front-ui/SKILL.md:15-17.
+
+Nenhuma contradicao interna identificada no aval fornecido. [nao verificado]
+
+Observacao 1. O ETag deve considerar mudanca de dono do posto durante o mesmo intervalo de atualizacao. app/chamados/services/painel.py:64-92.
+Observacao 2. Provar tambem arquivamento com supervisor e a passagem da previa assinada ao envio. app/chamados/views_arquivar.py:135-145; app/chamados/views_cobrar.py:164-174.
+Observacao 3. Preservar a emenda posterior do quadro Equipe, com seis numeros visiveis. app/docs/CORTES.md:4739-4748.
+Observacao 4. Aval novo ainda ausente dos documentos da copia. Contagem de postos, impacto em producao e subida da peca 2 [nao verificado].
 
 ## 31/12 14:52 · sessao 7926a06aaec3 · O280 · leitura · origem=Code
 
@@ -1780,64 +1842,4 @@ B02 apresenta 480 minutos em dúvida, zero falta decidida e assiduidade semanal 
 
 **PERGUNTAS DE LEI NA FATIA 10: 0**
 
-## 31/12 14:17 · sessao e9d300ed2732 · - · - · origem=Ronald (tmux)
-
-### F9-1 — DECIDIDO PELA LEI EC141-PA9-PA10-1112-1250
-
-“o conhecido apos dia 20 vai uma vez na folha seguinte marcado origem dezembro” (`app/docs/PROMPTS.md:3751`). L-026 fornece o corte da empresa e L-085 conserva o dia da jornada (`app/docs/LEIS.md:77,119`).
-
-B09 resulta em `2.700 − 2.520 = 180` minutos, conhecidos no fechamento da semana, atribuídos uma vez à competência seguinte. A aplicação geral além do precedente de dezembro é a única ressalva interpretativa [nao verificado].
-
-### F9-2 — DECIDIDO PELA LEI EC141-PELO-CADASTRO-2612-1715
-
-O corte determina “a lista por pessoa […] minutos a pagar, descontado o que ja saiu como HE, folga trabalhada ou feriado” (`app/docs/CORTES.md:2446`). L-132 estabelece que “jornada nao atravessa troca de vinculo” (`app/docs/LEIS.md:155`).
-
-A unidade semanal é a pessoa. Cada jornada lê seu vínculo vigente. B11 resulta em `2 × 540 + 3 × 510 − 2.520 = 90` minutos.
-
-### F9-3 — DECIDIDO PELA LEI EC141
-
-O teto estabelecido é “42 h de 16/12/2026 a 15/12/2027” (`app/docs/CORTES.md:2442`). B12 resulta em `max(0, 1.584 − 2.520) = 0`. A proporcionalidade proposta para a admissão acrescentaria 72 minutos sem fundamento localizado na lei.
-
-A lacuna citada pelo estudo em `app/docs/RELATO-ARQUIVO.md:45652` pergunta expressamente pelo **banco de horas**, e a do primeiro DSR do horista encontra-se em `app/docs/FILA.md:34–36`.
-
-### F9-4 — DECIDIDO PELA LEI EC141-SOLTA-E-MEDE-2112-0155
-
-O corte fala em “teto da semana mista (42h34, C1 do DOSSIE_v2)” (`app/docs/CORTES.md:1186`).
-
-- Segunda e terça: `2 × 2.640`.
-- Quarta a domingo: `5 × 2.520`.
-- Média: `17.880 ÷ 7 = 2.554,285714`.
-- Teto escrito: 2.554 minutos.
-- HE semanal: `2.700 − 2.554 = 146`.
-
-A fração pode ser preservada até a conversão para minuto inteiro. Com a carga em minutos inteiros, divisor sete e trabalho em minuto inteiro, arredondar o teto ou o excedente dá o mesmo minuto. O corte de arredondamento do PDF (`app/docs/CORTES.md:693`) é específico da apresentação.
-
-### F9-5 — DECIDIDO PELA LEI TOLERANCIA-PELO-CADASTRO-0712-1445
-
-“atraso e HE leem a MESMA regra do cadastro Sindicato.tolerancia_marcacao_min e tolerancia_dia_min (Art.58 par.1); Sindicato sem valor = lei (5/10), nunca zero nem 10/20” (`app/docs/PROMPTS.md:3636`). O motor novo deve respeitar o julgamento diário dos minutos tolerados, com B02 e B04 produzindo zero HE semanal. B03 e B05 produzem 6 e 11 minutos de HE diária respectivamente, sem excedente semanal residual.
-
-O corte EC141 reconhece a tolerância como uma das causas do excesso de trabalho observado (`app/docs/CORTES.md:2439`) e determina sua medida. Isso não cria outra franquia semanal nem alteração da tolerância já decidida.
-
-**Correções de referências.** Nesta cópia, EC141 encontra-se em `app/docs/CORTES.md:1186,1188,2438–2447`. As linhas 1178 e 2434 citadas no estudo pertencem a outros cortes. L-113, em `app/docs/LEIS.md:160`, também modifica a leitura da L-092 sobre competências exportadas.
-
-## 31/12 14:17 · sessao 275500958d15 · - · - · origem=Ronald (tmux)
-
-**F9-14 — DECIDIDO PELA LEI BUG-HE-INTRA-DOBRADA e L-031 para a HE.** O corte determina que “o suprimido nao entra no excedente da HE (limite = previsto liquido + suprimido indenizado), em TODOS os motores que indenizam” e estabelece “nenhum minuto do dia pago em duas rubricas” (`app/docs/PROMPTS.md:215–216`). A pausa mantém-se no trabalhado e é indenizada (`app/docs/CORTES.md:4571`). B16 resulta em 2.580 minutos trabalhados, 60 indenizados e HE semanal residual de `max(0,2580−2520−60)=0`. A recomendação A do estudo duplica a remuneração.
-
-Para o banco em dia comum, há lacuna expressamente registrada: “banco congela no dia em dobra (suprimido no dia comum vai a fila como pergunta)” (`app/docs/PROMPTS.md:2956`). Com acordo comprovado, as alternativas seriam creditar 60 ou zero minutos neste exemplo. Recomendo manter a questão na fila do banco, medir pessoas com acordo vigente e pausa indenizada em dia comum. Ocorrências [nao verificado].
-
-**F9-15 — CADASTRO OU AVISO.** A nova conta deve declarar o banco indeterminado na ausência de acordo comprovado. As CCTs exigem acordo homologado e condições específicas (`app/docs/LEIS.md:971,1012–1013,1074–1075`). O cadastro sindical prevê a compensação, mas exige acordo escrito (`app/core/models.py:68–72`). O v2 declara os parâmetros sem efeito (`app/core/regua_cct.py:83–84`).
-
-O saldo informativo tem destino escrito:
-
-- “Banco de horas segue como esta (sem lei; nao exportado)” (`app/docs/PROMPTS.md:1223`).
-- “o banco de horas FICA como no main” (`app/docs/PROMPTS.md:3635`).
-- A rescisão lê o saldo gravado do último fechamento fechado e proíbe recalculá-lo até a data (`app/docs/PROMPTS.md:3527`, `app/folha/services/rescisao.py:108–123`).
-
-Em B19, 60 minutos de HE, saldo aritmético pela carga contratual zero e saldo antigo pela referência fixa −240 minutos (`app/ponto/motor_calculo_v2.py:3910–3942`). Sem acordo, esse saldo não demonstra dívida. Recomendo deixar a regra 52 aberta, preservar o valor gravado nos leitores e medir quantos têm saldo diferente de zero e acordo comprovado (`app/docs/CORTES.md:1186`). Uma nova fórmula do saldo informativo exigiria decisão própria.
-
-**Leitores:** fechamento e lavratura (`app/ponto/services/fechamento.py:1384,1478,1544`), DiaPago (`app/ponto/services/dia_pago.py:42,371,578–591,613`), rescisão (`app/folha/services/rescisao.py:108–123`), PDF (`app/relatorios/pdf_espelho.py:254,518–521`), cartão (`app/relatorios/cartao_pela_celula.py:111,187–188`), painel (`app/templates/ponto/partials/painel_fechamento.html:37–38`) e gestão da Folha (`app/templates/folha/_gestao_pessoa.html:43`). Uso efetivo em produção [nao verificado].
-
-**Erros adicionais:** referências LEIS:963,1004,1066 do estudo apontam para assuntos diferentes do banco. A fonte de falta proposta é compartilhada com o escritor pago, que já invoca `minutos_de_falta_por_dia` (`app/folha/export.py:196–213`, `app/ponto/services/fechamento.py:1181–1184`). O corpo de encerramento também é compartilhado, inclusive com a rescisão (`app/ponto/turnos.py:2256–2277,3529–3533`, `app/folha/services/rescisao_txt.py:130`). A alimentação nova deve reutilizar essas autoridades pela porta exclusiva de leitura do DIFF (`app/ponto/management/commands/diff_calculador.py:69–101`).
-
-_2570 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2572 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
