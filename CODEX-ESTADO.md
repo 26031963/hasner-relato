@@ -1,7 +1,44 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 18:23** · publicado em **31/12/2026 18:24** (UTC-3)
+> Ultima resposta processada: **31/12/2026 18:28** · publicado em **31/12/2026 18:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 18:28 · sessao 769210a6b45d · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: verde | fila 4 | proximo: sessão conferir mutantes e suíte, depois opus final | onde: app/templates/core/_drawer_generico.html:15
+
+**Os dois casos fecharam na leitura estática.**
+
+- **A — Ausência lenta → GPS:** o GPS incrementa o contador e a resposta atrasada perde autorização para trocar o conteúdo. `app/static/js/geo-colab-map.js:35`, `app/templates/core/_drawer_generico.html:28-36`.
+- **GPS → ausência:** a abertura comum substitui o conteúdo e assume o contador. O callback antigo do mapa conserva um risco preexistente de erro nos botões. `app/static/js/geo-colab-map.js:52-78`, `app/templates/core/_drawer_generico.html:14-36`.
+- **Ausência → fechar → GPS:** o fechamento aposenta a resposta pendente e o GPS substitui o conteúdo. `app/templates/core/_drawer_generico.html:96-101`, `app/static/js/geo-colab-map.js:35-49`.
+- **B — Folha → ficha → ausência:** conserva o link externo como origem. Esc, X e fundo convergem no fechamento que devolve o foco. `app/templates/folha/_retrato_lista.html:60-62`, `app/templates/core/_drawer_generico.html:3-7,16,41,96-115`.
+- **Conversa → ausência:** o link navega para a lista pelo registro e a abertura automática foca a linha correspondente. `app/templates/chamados/detalhe_local.html:214`, `app/chamados/views.py:1763`, `app/templates/ponto/ausencias.html:191-206`.
+
+**Outras gavetas**
+
+- Ficha, conversa, Vincular, Folha e Raio-X conservam o contador comum. O retorno adicional de foco exige um painel de ausência. `app/templates/core/_drawer_generico.html:14-18,103-108`.
+- As duas cascas que carregam GPS incluem a declaração de `numeroAberturaDrawer`. `app/templates/base.html:88,406`, `app/templates/base_app.html:80,154`.
+
+**Teto refeito pelo x_1**
+
+- Produto **57/57** = CSS 20 + GPS 1 + drawer 16 + lista 3 + painel 43 − 26 realocações literais. `app/static/css/hasner-ponto.css:407-426`, `app/static/js/geo-colab-map.js:35`, `app/templates/core/_drawer_generico.html:15-108`, `app/templates/ponto/ausencias.html:119-206`, `app/templates/ponto/partials/painel_ausencia.html:23-321`.
+- Teste **144/144** = 141 + 3 inserções. `app/ponto/tests/test_smoke_gaveta_ausencia.py:141`, `app/ponto/tests/test_drawer_ausencia_no_molde.py:223-229`.
+
+**Proibido**
+
+- No diff fornecido, nenhuma alteração em conta, gravação de ponto, folha, célula, exportação, login, migration, hook, wrapper, CLAUDE.md ou B3. `x_1_peca.patch` e `x_4_aval.txt:12`. Conferência independente contra o commit-base, sem `.git` [nao verificado]. [nao verificado]
+- Teste existente reforçado e asserções anteriores preservadas na volta. `app/ponto/tests/test_drawer_ausencia_no_molde.py:223-229`, `app/ponto/tests/test_smoke_gaveta_ausencia.py:41-98`.
+- A volta corresponde aos dois casos autorizados. Opus final e APROVA-DIFF continuam pendentes [nao verificado].
+
+**Fila 4**
+
+1. Tab real e foco após POST. `app/ponto/tests/test_smoke_gaveta_ausencia.py:78,98`.
+2. Caminho natural pela Gestão da Folha no aplicativo. `app/templates/folha/_gestao_lista.html:36`.
+3. Callback preexistente dos arquivados. `app/templates/chamados/partials/_meus_arquivados.html:59-62`.
+4. Provar GPS → ausência com carregamento pendente e fechamento pela Folha usando X e fundo com cliques reais. `app/static/js/geo-colab-map.js:52-78`, `app/ponto/tests/test_smoke_gaveta_ausencia.py:42-73`.
+
+Resultados da pista e comportamento em produção [nao verificado].
 
 ## 31/12 18:23 · sessao f2b4a6fd9097 · PILULA-UMA-MEDIDA · construtor · origem=Code
 
@@ -525,43 +562,4 @@ Nenhuma perda de cobertura demonstrada para conteúdo legível. Os oito MORDE pe
 
 Selo integral não executado, pois cria arquivos temporários. `bin/tests/test_claude_md_regras_preservadas.sh:137`. Usei os anexos fornecidos no enunciado, pois o `cat` não os encontrou na cópia.
 
-## 31/12 17:45 · sessao 2dfa9231f065 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 4 | proximo: fechar a brecha restante do contrato 01 | onde: app/chamados/tests/test_contract_filtros_painel.py:29
-
-**Bloqueios anteriores**
-
-- **BACKLOG — fechado no código.** A resposta atrasada preserva a conversa atual e a compensação mantém o cartão no lugar. A sessão pode retirar os dois pontos. `app/templates/chamados/painel_gestao.html:480`, `:434`.
-- **Contrato 01 — parcialmente fechado.** Um quinto disparador com `hx-get` relativo, `hx-target` herdado e `hx-include` incompleto ainda escapa. A expressão anterior examinava todos os `hx-include`. Perda de alcance demonstrável pela leitura. `app/chamados/tests/test_contract_filtros_painel.py:29`, `app/templates/chamados/painel_gestao.html:148`.
-
-**Altura e posição**
-
-- Sem leitura, na Detalhada, o `ResizeObserver` recalcula a altura quando o painel estreita. `app/templates/chamados/painel_gestao.html:428`, `:436`, `:464`.
-- Com leitura, a medida acontece antes da compensação da rolagem e do foco. `app/templates/chamados/painel_gestao.html:431-434`.
-- Fechar captura a posição antes de restaurar a largura e medir. Trocar de pessoa repete a compensação para a nova origem. `app/templates/chamados/painel_gestao.html:439`, `:517-522`.
-- Paginar recalcula a altura, reinicia a memória do recorte e reaplica a marca quando a pessoa permanece visível. `app/templates/chamados/painel_gestao.html:302-308`, `:330-331`.
-- Nenhuma regressão de posição identificada nesses caminhos. A prova existente mede abertura e fechamento com tolerância de 2 px. `app/chamados/tests/test_smoke_central_limpa.py:53-59`.
-
-**Isolamento e provas**
-
-- `hx-filtro-uma-linha` está exclusivamente no ramo opcional e sua regra alcança apenas os rótulos filhos diretos. Só a Central ativa a opção em produção. `app/templates/core/_filtro_campos.html:31`, `app/static/css/hasner-ponto.css:349`, `app/chamados/views.py:876`.
-- Alinhamento endurecido de 3 para 1 px. Contratos 02 e 05 reforçados, 03 preservado e 04 ampliado aos dois modos. Medidas novas da Central autorizadas pelo aval. `app/chamados/tests/test_central_filtro.py:127`, `app/chamados/tests/test_contract_filtros_painel.py:43-77`, `app/docs/CORTES.md:4601`.
-- Placar registra 14 grupos verdes e 12 mutantes com falha. Dois ainda trazem `certo=NAO`. `x_6_placar.txt:1-26`.
-
-**Proibido, item a item**
-
-- Desenho novo, filtro ou conta nova — nenhuma infração identificada. `app/templates/core/_filtro_campos.html:26`, `app/chamados/views.py:855-884`.
-- Ordem, direito e composição das pílulas — nenhuma alteração identificada. `app/chamados/services/painel.py:110`, `:239`, `app/chamados/views.py:850`, `:886`.
-- Pedido da lista na abertura por pessoa — continua ausente. `app/templates/chamados/painel_gestao.html:480`.
-- Detalhada — conserva abertura seguida de filtragem da pessoa. `app/templates/chamados/partials/_lista_chamados.html:44`.
-- Outras telas — alterações de Situacional e Comunicados correspondem às exceções autorizadas. `app/colaboradores/views.py:138`, `app/templates/core/_icone_barra.html:8`.
-- Menu superior, JS compartilhado, ponto, folha e migrations — nenhuma alteração nos patches fornecidos. Comparação independente do commit [nao verificado]. [nao verificado]
-
-**Fila**
-
-1. Identidade dos bytes com contextos reais dos consumidores. `app/chamados/tests/test_central_filtro.py:16`.
-2. Conciliar os dois `certo=NAO` e anexar tabela antes/depois e fotos [nao verificado]. `x_6_placar.txt:24-25`.
-3. Medir ausência de rolagem adicional da página. `app/chamados/tests/test_central_filtro.py:125`.
-4. Medir geometria com Colunas, etiqueta ativa, encerrados e números de três dígitos. `app/chamados/tests/test_central_filtro.py:126-132`.
-
-_2661 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2662 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

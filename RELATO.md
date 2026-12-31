@@ -20235,6 +20235,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 18:29:59 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:d0e4e0a1ca (1272 car., na trilha privada)
+
 **31/12 18:18:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9c54bc34aa (382 car., na trilha privada)
 
 **31/12 17:58:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:025efe3a02 (1703 car., na trilha privada)
@@ -32202,3 +32204,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:18 colhido CENTRAL-DE-ACAO-LISTA-F5 c68/selos_antes6/r.rc (18:17 rc=0): os selos que a bateria roda passaram na árvore de oito elos
 - 18:19 colhido PILULA-UMA-MEDIDA logs/avais/TELA-SO-DEFEITO-SEGURA-3112-1825/r.rc (18:19 rc=0): conferência verde, 0 divergências; o construtor da gaveta largou, tetos 57 e 144. As oito observações entram no rito: na dúvida, o passo a passo no navegador; achado do item (3) entra na volta aberta; AVISO nas duas saídas
 - 18:23 colhido O280 r_f7j2/r.rc (18:23 rc=0): os três defeitos da fatia 7 nova foram pegos; a do código certo segue na pista
+- 18:25 colhido PILULA-UMA-MEDIDA construtor_gaveta_v4/r.rc (18:23 rc=0): os dois casos curados, 57 de produto (sem as linhas que só mudaram de lugar) e 144 de teste; commit f5e820e173, quatro checagens da cópia verdes; prova r_gaveta5 na pista 2 com os 16 defeitos de antes e quatro novos; a leitura sai junto
+- 18:26 colhido CENTRAL-DE-ACAO-LISTA-F5 c68/elos_6/r.rc (18:25 rc=0): 18 de 18 conferências nos elos 6 a 8
+- 18:27 SMOKE-CONTAS-SETORES-INTERMITENTE: a cura não pegou, 8 de 12 rodadas ainda caem, com o mesmo pedido cortado na saída da página; sai do comboio c69 até a causa aparecer. diag_2 na pista 2: seis rodadas que dizem qual pedido foi cortado, em que página e o que veio antes dele
+- 18:27 colhido O280 r_f7j/r.rc (18:26 rc=1): código certo verde nos quatro grupos do motor e da marca SDF, em cima da árvore de oito elos (336 testes); o rc=1 vem de duas coisas fora do motor: os três defeitos sem arquivo, refeitos e pegos em r_f7j2, e o teste de Contas que cai sozinho, tirado do comboio
+- 18:30 colhido CENTRAL-DE-ACAO-LISTA-F5 c68/volta_4/r.rc (18:29 rc=0): a árvore de seis elos fechou com 23.744 testes verdes; a reserva está garantida, e a de oito elos largou às 18:29
+- 18:30 colhido PILULA-UMA-MEDIDA verif_gaveta3/r.rc (18:28 rc=0): verde, fila de 4; os dois casos fecharam e o teto confere, 57 e 144
+- 18:30 comboio c69 montado sobre a árvore de oito elos: fatias 5, 6 e 7 do motor novo, a marca SDF e a gaveta da ausência (topo a41908546a); a suíte larga quando a escolha do c68 sair, e as leituras finais vêm depois dela verde
