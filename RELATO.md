@@ -20173,6 +20173,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 05:01:28 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:12be3b098f (433 car., na trilha privada)
+
 **31/12 04:57:05 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0e07de48a8 (379 car., na trilha privada)
 
 **31/12 03:56:06 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fd0f435232 (1835 car., na trilha privada)
@@ -31314,3 +31316,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:57 DESPACHO PILULA-UMA-MEDIDA: volta 2 das telas-modelo (construtor_m3) -> Codex | prova, fotos e leitura final -> sessão e opus
 - 04:59 colhido VINCULAR-UI construtor_p2b/r.rc (04:57 rc=0) -- a volta única da gaveta: os quatro bloqueios curados, commit a08746668f, produto 92 de 120 e teste 200 de 200; prova na pista com 22 defeitos (r_p3) e releitura do Codex (verif_p2b) em curso
 - 04:59 DESPACHO VINCULAR-UI: releitura da volta -> Codex | prova, fotos -> sessão e pista
+- 05:01 colhido VINCULAR-UI foto_p2/r.rc (05:00 rc=0) -- seis fotos da gaveta, antes e depois, a 1920, 1366 e 375 (logs/VINCULAR-UI/foto_p2/junta/): no celular o painel deixa de ficar espremido ao lado da lista

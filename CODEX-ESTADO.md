@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 04:57** · publicado em **31/12/2026 04:59** (UTC-3)
+> Ultima resposta processada: **31/12/2026 05:01** · publicado em **31/12/2026 05:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 05:01 · sessao 04dfa7a5303a · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED e mutantes | onde: app/core/tests/test_modelo_da_casa.py:90
+
+| Item | Cura | Defeito a plantar e teste que deve cair | [nao verificado]
+|---|---|---|
+| W-1 | Primeira linha restaurada literalmente. `painel_situacional.html:83` | Remover `parseFloat(getComputedStyle(linha.querySelector('td')).height)\|\|` da linha 86. Cai `test_paginacao_e_lote:128`. |
+| W-2 | Empresa com largura de 30%. `hasner-ponto.css:468` | Trocar `width: 30%` por `width: 100%`. Cai `test_titulo_e_gaveta:138`. |
+| W-3 | Última capacidade visível guardada, inicialmente 20. `painel_situacional.html:78` | Remover `if(!tab.getClientRects().length)return ultimaPorPagina;`. Cai `test_paginacao_e_lote:131`. |
+| W-4 | L13 determina as provas, sem duplicatas. `test_modelo_da_casa.py:90` | Com `Telas aprovadas: ["Central"]` na lista temporária, trocar `class="hx-campo-filtro"` por `class=""` no campo `id="busca"` (`painel_gestao.html:147`). Cai `test_telas_do_modelo`, na medida da linha 74. |
+
+**Teto da fatia inteira**, conferido pelo `git diff --numstat` contra a base indicada.
+
+- Produto **88/100**.
+- Teste **160/160**. [nao verificado]
+
+Diff restrito aos três arquivos autorizados, sem commit. `git diff --check` limpo. [nao verificado]
+
+RED, mutantes e execução no navegador **[nao verificado]**, reservados à sessão.
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 04:57 · sessao e88ab9900357 · VINCULAR-UI · construtor · origem=Code
 
@@ -1238,146 +1260,4 @@ Correções entregues na cópia.
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 01:47 · sessao a8f57de7e6ff · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: bloqueia 5 | fila 3 | proximo: devolver ao construtor os cinco achados | onde: app/static/css/hasner-ponto.css:538
-
-## Achados que bloqueiam
-
-1. **P-1 e P-5 — mudança de forma.** A regra transforma elementos anteriormente inline em flex, inclusive o atalho Limpar de Vínculos e as pílulas de praça da gaveta de Contas e setores, que contêm outro botão. Muda o modelo de disposição dos elementos, contrariando a preservação de forma. `app/static/css/hasner-ponto.css:538`, `app/templates/colaboradores/partials/_vinculo_barra.html:3`, `app/templates/core/config/_contas_setores_conta.html:21`.
-
-2. **P-15 — testemunha em janela diferente da origem.** O teste dos 1.900 px usa a janela de Vínculos, limitada a 1.400 px. O painel aninhado do Dashboard tem outro contêiner. A prova exigida para os 1.826 px disponíveis fica sem testemunha correspondente. `app/core/tests/test_pilula_uma_medida.py:103`, `app/templates/colaboradores/partials/botao_painel_situacional.html:24`, `app/templates/core/dashboard2.html:95`.
-
-3. **P-11 — guarda incompleta.** Há maneiras diretas de escrever novamente medida própria sem que a guarda acuse. Cinco exemplos estão no item 8. `app/core/tests/test_pilula_uma_medida.py:18`, `:29`, `:46`, `:50`, `:54`.
-
-4. **P-12 — falta a prova de letra do próprio Situacional.** O teste de família percorre quinze rotas, mas nenhuma contém o Situacional aberto. O teste específico dele mede altura, fileira e integridade, sem verificar família, tamanho ou peso. `app/core/tests/test_pilula_uma_medida.py:106`, `:135`.
-
-5. **L10 — emoji permanece no título da janela aberta pelas três telas.** O botão recebeu SVG, mas o título continua imprimindo `&#x1F4CA;`. A violação está no próprio caminho visual da obra. `app/templates/colaboradores/partials/botao_painel_situacional.html:26`, `app/docs/LEIS-UI.md:121`.
-
-## 1. A regra e a forma
-
-A especificidade de todos os ramos de `:is()` é **(0,1,1)**. A regra supera seletores simples como `.hx-btn` e empata com `button[type="submit"]`, vencendo pela posição posterior. Ela não declara canto, cor ou borda. As declarações importantes dos submits continuam prevalecendo. `app/static/css/hasner-ponto.css:344`, `:370`, `:538`.
-
-Inventário dos pontos de uso encontrados em `app/templates/`:
-
-| Peças | Efeito sobre a forma | Local |
-|---|---|---|
-| Barra comum, links, botões e contadores | Conservam inline-flex, alinhamento e canto. Nova quebra e largura máxima. | `core/_barra_gestao.html:68` |
-| Central, Mensagens | Passa a inline-flex. | `chamados/painel_gestao.html:46` |
-| Central, Validar, Cobrar, Decidir, Arquivados, Cobrar TODOS, Comunicados e HE | Conservam disposição e canto. Nova quebra e largura máxima. | `chamados/painel_gestao.html:48`, `:94`, `:107`, `:122` |
-| Painel Situacional | Conserva inline-flex e canto. | `colaboradores/partials/botao_painel_situacional.html:3` |
-| Dashboard e TV | Conservam inline-flex e canto. | `core/painel_operacional.html:120`, `:140` |
-| Sem supervisor e De outro | Conservam flex e canto de `.hx-btn`. | `core/partials/_supervisores_quadros.html:48` |
-| Todos e filtros por estado | Conservam inline-flex e canto. | `core/_filtro_estados.html:17`, `:21` |
-| Holerite, Sem dono | Conserva inline-flex e canto. | `holerite/_drawer_celula.html:36` |
-| Fechamento, sete contadores e cinco atalhos | Conservam inline-flex e canto. | `ponto/fechamento.html:67`, `:75`, `:86`, `:95`, `:106` |
-| Furos, nove contadores | Conservam inline-flex e canto. | `relatorios/ranking_furos.html:35`, `:42` |
-| Vínculos, Limpar | Muda de inline para inline-flex. | `colaboradores/partials/_vinculo_barra.html:3` |
-| Contas, filtros de atividades e retirada de filtro | Mudam para inline-flex. | `core/config/_contas_setores_atividades.html:5` |
-| Contas, estados, praça e acesso integral | Passam a ter disposição interna flex. Praça possui botão interno. | `core/config/_contas_setores_conta.html:21`, `:44`, `_contas_setores_contas.html:19`, `:31`, `_contas_setores_modulo.html:30` |
-| Contas, aviso superior | Preserva altura mínima de 30 px, canto e quebra. Ganha alinhamento central. | `core/config/contas_setores.html:45` |
-
-A gaveta de Contas conserva `height:auto` e `line-height:normal` pela maior especificidade. A nova altura mínima e disposição flex continuam aplicáveis. `app/templates/core/config/contas_setores.html:19`, `:20`.
-
-A regra de tela estreita, a ocultação de impressão e as regras de scrollbar examinadas continuam independentes. `app/static/css/hasner-ponto.css:510`, `app/templates/holerite/comprovante.html:19`, `app/templates/ponto/espelho.html:101`.
-
-## 2. CSS retirado e largura
-
-As duas cascas carregam apenas `hasner-ponto.css`. O login carrega `hasner-ui.css`. A retirada da duplicação é coerente com essas cargas. `app/templates/base.html:17`, `app/templates/base_app.html:17`, `app/templates/login.html:8`.
-
-`max-width:100%` limita a largura, enquanto `overflow-wrap:anywhere` reduz a largura mínima intrínseca do texto. Podem, portanto, modificar o refluxo de elementos em caixas flex. O resultado em células estreitas e a existência de cortes visuais permanecem [nao verificado]. `app/static/css/hasner-ponto.css:428`, `:538`.
-
-## 3. Família dos botões e campos
-
-O seletor de tipo tem especificidade baixa. As regras posteriores para texto, email, senha, data, número, busca, select, textarea e submit já declaram `font-family:inherit`. `app/static/css/hasner-ponto.css:307`, `:322`, `:334`, `:381`.
-
-Há campos de hora com largura de 90 px e campos de arquivo com largura definida. São candidatos à comparação visual, porque passam a receber a família explicitamente. `app/templates/colaboradores/partials/_form_regularizar.html:19`, `app/templates/holerite/_drawer_modo_lote.html:30`.
-
-No botão de bater ponto, os 132 px, canto circular, tamanho, cor e clique continuam declarados no mesmo lugar. A igualdade efetiva da caixa permanece [nao verificado]. `app/templates/ponto/bater_ponto_v2.html:26`, `:111`.
-
-Nenhuma quebra efetiva de data, hora, número, teclado de senha, código, calendário ou campo de arquivo foi demonstrada [nao verificado]. A quantidade de exceções de select e textarea também fica [nao verificado].
-
-## 4. Situacional
-
-**Conferência estática favorável.**
-
-- Uniformes permanece com o dicionário do serviço, acrescentando somente o ícone e mudando para o fim dos Atalhos. O serviço conserva número, atraso, destino e tratamento da permissão. `app/colaboradores/views.py:2909`, `app/colaboradores/services/uniformes.py:251`.
-- APK legado e PWA-A são os dois únicos produtores de `hx-stat-zero`, condicionados a zero. As demais pílulas continuam presentes. `app/colaboradores/views.py:2874`, `:2890`, `:2893`.
-- Barra e legenda recebem os mesmos contadores. A comparação anterior continua exigida. `app/colaboradores/views.py:3067`, `app/colaboradores/tests/test_situacional_um_montador.py:251`.
-- O JavaScript utiliza os atributos `data-*`. A legenda pode desligar o filtro mesmo quando a pílula correspondente está oculta. `app/templates/colaboradores/partials/painel_situacional.html:70`, `:209`, `:269`.
-
-A igualdade dos números em produção permanece [nao verificado].
-
-## 5. Botão Painel Situacional
-
-Central e Painel Operacional consomem o mesmo partial. Vínculos produz o botão pelo montador da barra, com o mesmo ícone e `abrirPainelSit()`. A cor, a borda e o canto coincidem. `app/templates/chamados/painel_gestao.html:111`, `app/templates/core/painel_operacional.html:139`, `app/colaboradores/views.py:135`, `app/templates/core/_barra_gestao.html:68`.
-
-O modal e suas funções de abertura e fechamento continuam presentes. O emoji remanescente no título é o bloqueio 5. `app/templates/colaboradores/partials/botao_painel_situacional.html:23`, `:26`, `:39`.
-
-## 6. Fechamento
-
-Os dois formulários preservam ação, método POST, CSRF, competência, empresa, texto e confirmação. A rotina de confirmação continua chamando o envio após aceite. `app/templates/ponto/fechamento.html:89`, `:100`, `app/templates/core/_dialogo.html:237`.
-
-A execução pelo navegador permanece [nao verificado].
-
-## 7. Testes recalibrados [nao verificado]
-
-O122 conserva comparações de bytes, DOM, atributos de filtro e estilo calculado. A comparação continua usando uma origem congelada independente. `app/colaboradores/tests/test_o122_etapa0_barra_e_a_mesma.py:79`, `:84`, `:239`, `:262`, `:404`.
-
-O defeito plantado em Tipos passou a alterar a altura mínima e exige que a comparação acuse `height`. `app/escala/tests/test_o122_etapa1_barra_em_tipos.py:203`, `:210`.
-
-**Fila 1.** No Retrato da Folha, a prova de estrangulamento aceita que apenas a altura da barra aumente. Com a altura mínima nova, esse caso pode deixar de demonstrar a sensibilidade de `amassadas`. A asserção continua existente, mas sua mordida isolada permanece [nao verificado]. `app/folha/tests/test_retrato_folha_smoke_chromium.py:361`, `:454`.
-
-## 8. Teste novo [nao verificado]
-
-A guarda percorre os HTML de `templates` e os CSS de `static/css`. As duas exceções declaradas são identificadas nominalmente. `app/core/tests/test_pilula_uma_medida.py:20`, `:21`, `:42`, `:54`.
-
-Cinco defeitos que passariam pela guarda, por leitura do código:
-
-| Defeito plantado | Brecha |
-|---|---|
-| `FONT-SIZE:12px` numa pílula | Regex sensível a maiúsculas. |
-| `/* comentário */ padding:20px` em estilo inline | Regex exige início ou ponto e vírgula seguido de espaços. |
-| `font-size:12px` no `span.rot-parado` interno | Leitor verifica a peça e descendentes `b`, mas não esse descendente. |
-| `.rot-parado{font-size:12px}` | Seletor sem uma das classes procuradas. |
-| `elemento.style.setProperty('padding','20px')` | Busca JavaScript restrita a atribuições `.style.propriedade =`. |
-
-`app/core/tests/test_pilula_uma_medida.py:17`, `:18`, `:29`, `:46`, `:50`.
-
-As cinco telas exigidas estão na lista. A prova exige pelo menos um botão visível em cada uma e informa os botões divergentes. `app/core/tests/test_pilula_uma_medida.py:135`, `:140`, `:143`.
-
-**Fila 2.** O teste do input acrescenta um campo sem tipo explícito, que já recebia a família pela regra anterior de texto. Falta uma testemunha para a ampliação efetiva a tipos como hora e arquivo. `app/core/tests/test_pilula_uma_medida.py:140`, `app/static/css/hasner-ponto.css:307`.
-
-## 9. Subida
-
-- HTML antigo com CSS novo mantém as medidas inline que tinham precedência.
-- HTML novo com CSS antigo mantém destinos e manipuladores. APK legado e PWA-A em zero ficam temporariamente visíveis.
-- O novo ícone é um ramo de comparação de string em template Django. Nenhuma tag, filtro ou URL nova foi acrescentada por ele.
-
-`app/static/css/hasner-ponto.css:538`, `:543`, `app/templates/core/_barra_gestao.html:68`, `app/templates/core/_icone_barra.html:8`, `app/colaboradores/views.py:2890`.
-
-**Fila 3.** A compatibilidade visual das combinações temporárias, especialmente em largura estreita, ainda precisa da medição prevista. [nao verificado]
-
-## 10. Proibido dos três avais
-
-Transcrição literal das proibições do anexo `x_2`, com conferência do código:
-
-| Proibição | Verificação |
-|---|---|
-| mudar numero, cor, filtro, destino ou direito | Preservados nos caminhos examinados. `app/colaboradores/views.py:2874`, `:2909`. |
-| mexer em botao comum, tabela, menu do alto ou no aplicativo do colab | A herança geral de família é autorizada pelo terceiro aval. Há mudança de forma nas peças apontadas no bloqueio 1. `app/static/css/hasner-ponto.css:56`, `:538`. |
-| tamanho proprio por tela | Há as duas exceções autorizadas em Contas. `app/templates/core/config/contas_setores.html:20`, `:45`. |
-| migration | Ausente do diff fornecido. |
-| voltar botao a span, porque o teclado precisa dele | Botões preservados. `app/templates/chamados/painel_gestao.html:46`, `app/templates/chamados/partials/_lista_resumo.html:62`. |
-| mudar cor, numero, filtro ou direito | Preservados nos caminhos examinados. `app/colaboradores/services/uniformes.py:251`, `app/templates/ponto/fechamento.html:67`. |
-| trocar botao tela por tela | Família centralizada. `app/static/css/hasner-ponto.css:56`. |
-| mudar o botao de bater ponto alem da letra | Declarações próprias preservadas. Medição [nao verificado]. `app/templates/ponto/bater_ponto_v2.html:26`. |
-| mexer no app nativo | Ausente do diff fornecido. |
-
-**L12 cumprida.** O texto contém precisamente a regra de preservação de letra, tamanho e cor e a exigência de foto de antes e depois quando a troca obriga mudança de aparência. `app/docs/LEIS-UI.md:203`.
-
-A cópia não possui metadados Git acessíveis. A certificação independente do hash e da contagem de linhas permanece [nao verificado]. Pista, fotografias e suíte inteira permanecem pendências de certificação, sem integrar os cinco bloqueios. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_9086 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9087 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
