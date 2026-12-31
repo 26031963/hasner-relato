@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 06:12** · publicado em **31/12/2026 06:12** (UTC-3)
+> Ultima resposta processada: **31/12/2026 06:16** · publicado em **31/12/2026 06:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 06:16 · sessao bd7052456ad4 · O280 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 4 | proximo: fechar os briefs e seguir o rito | onde: CLAUDE.md:214 [nao verificado]
+
+1. O280 fatia 3 — verde. B1 confere com a L-031 e com o motor vigente. app/docs/LEIS.md:79; app/ponto/motor_calculo_v2.py:2216.
+   B2 tem produtor possível no código. A volta autorizada cabe no escopo e a fatia 4 pode subir sozinha. app/colaboradores/services/vinculo.py:1135; app/docs/CORTES.md:3903.
+2. VINCULAR-UI — verde. A opção escolhida emenda o desenho e o teto anteriores. app/docs/CORTES.md:4136; app/docs/CORTES.md:4141.
+3. PILULA fatia 2 — verde. Restaurar a rolagem cumpre o desenho original da gaveta. app/docs/CORTES.md:4545.
+4. PILULA fatia 1 — verde. A emenda expressa resolve a restrição do aviso, permitindo seguir separadamente. app/docs/CORTES.md:4360.
+5. Rito — compatível, inclusive certificação, leitura final, B3 e pouso. .claude/skills/suite-e-pistas/SKILL.md:17; .claude/skills/paradas-e-avais/SKILL.md:24; app/docs/LEIS.md:135.
+
+Observações:
+
+- O1. O registro antigo do intervalo ainda consta sem a revogação informada no laudo. app/docs/CORTES.md:1072; app/docs/LEIS.md:566. Literal de 21/12 [nao verificado].
+- O2. Vincular deve preservar o campo digitado e comparar a gravação com a TROCA-DE-POSTO-S­EM-VINCULO. app/docs/CORTES.md:4431; anexo x_2_as_paradas.txt:3.
+- O3. A prova da gaveta do Painel precisa comparar com a caixa anterior à regressão. anexo x_4_laudo_pilula.md:7.
+- O4. Execução das provas, situação do B3 e dados de produção independentes dos anexos [nao verificado].
 
 ## 31/12 06:12 · sessao 25c0771f15d5 · GESTAO-DE-CAMPO-PAGINA-UNICA-F4 · construtor · origem=Code
 
@@ -1714,44 +1732,4 @@ O teto informado em x_4 é de 86 linhas de produto e 151 de teste, dentro do ava
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 03:58 · sessao dc14338e830d · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar Django, 7h e mutantes | onde: app/folha/tests/test_retrato_por_fato.py:270, bin/tests/test_wrapper2_lista_fechada.sh:247
-
-**Apetite respeitado**
-
-| Arquivo | Entraram | Saíram | Saldo |
-|---|---:|---:|---:|
-| app/folha/tests/test_retrato_por_fato.py:270 | 11 | 8 | +3 |
-| bin/tests/test_wrapper2_lista_fechada.sh:247 | 1 | 1 | 0 |
-
-**S-1 e S-2 — Folha**
-
-- Os 13 corpos de teste permanecem idênticos, conferidos por AST. O teste movido reutiliza o cenário e os quatro ajudantes. `app/folha/tests/test_retrato_por_fato.py:270-279`.
-- Mutante proposto para o Code: retirar o `transaction.atomic()` e desindentar seu bloco. O `select_for_update()` deverá levantar `TransactionManagementError` em PostgreSQL, agora fora da transação que o `TestCase` fornecia. `app/folha/management/commands/lavrar_retrato_folha.py:115-116`, `app/config/settings_test.py:4`. [nao verificado]
-- Cadastros semeados identificados na leitura: `RubricaDominio`, cujo mapa admite vazio, e `TipoAusencia`, que tem fallback para o catálogo congelado. `app/folha/export.py:1231-1247`, `app/ponto/catalogo/ausencias.py:240-283`. Independência das migrations em execução [nao verificado].
-
-**S-3 — Caso 7h**
-
-A casa K exclui o juiz de selos durante sua montagem. A cobrança continua coberta pelo caso 4. `bin/tests/test_wrapper2_lista_fechada.sh:247`, `bin/tests/test_hook_mensagem_em_toda_copia.sh:149-155`.
-
-Resultados esperados dos cinco casos:
-
-- Transição com aprovação volta a passar (`:272-274`).
-- Os mutantes de raiz e SHA voltam a ser detectáveis pelos seus resultados (`:288-304`).
-- O mutante do gatilho volta a ser detectável (`:314-317`).
-- O controle de `LEIA.txt` volta a passar (`:319-324`).
-
-Referências acima em `bin/tests/test_wrapper2_lista_fechada.sh`. Execução [nao verificado].
-
-Mutante da cura do fixture: desfazer a exclusão acrescentada na linha 247, reproduzindo a interferência registrada no anexo.
-
-**Verificações**
-
-- RED observado na base: dívida **6 > 5**.
-- Após a cura, `test_atomicidade_da_porta.sh` retornou **0**, com 96 travas sob `atomic` e dívida **5 = 5**. `bin/tests/test_atomicidade_da_porta.sh:106-127`.
-- Sintaxe de `bin/tests/test_wrapper2_lista_fechada.sh` e `git diff --check` verdes.
-
-Django e execução do selo 7h aguardam certificação pelo Code.
-
-_9102 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9103 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
