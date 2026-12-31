@@ -31462,3 +31462,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 07:14 c65e: suíte inteira dos 8 elos pedida na pista3, topo 4814582428
 - 07:16 colhido O280 bloco_2/estudo_6/r.rc (07:15 rc=0) -- 20 casos pela regra; a conta inteira dá 154 e 192, acima de 120 e 170: por isso a fatia 6 volta ao Ronald antes de construir; 6 perguntas a conferir contra a lei escrita
 - 07:16 colhido O280 bloco_2/estudo_5/r.rc (07:16 rc=0) -- cabe no teto (175 de 180 e 194 de 200), 1 pergunta: saldo de compensação de outro dia, que o mapa já põe na fatia 9
+- 07:19 colhido O280 bloco_2/estudo_7/r.rc (07:18 rc=0) -- 20 casos pela regra; 170 de produto contra o teto de 150, então a fatia 7 também volta ao Ronald antes de construir; 3 perguntas a conferir
+- 07:19 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F4 r_2/r.rc (07:18 rc=1) -- os três grupos do código certo verdes (718 testes); dois defeitos não pegos, g2 e n3, que ficam na fila
+- 07:19 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F4 laco_1/r.rc (07:17 rc=0) -- mesma classe; DECIDIDO PELA LEI (CLAUDE.md, PRINCIPIO): CONTINUAR numa volta curta | contestável: a guarda passa a valer só para repetir o mesmo botão coletivo, e o Enter segurado não grava
+- 07:19 DESPACHO O280 bloco 2: conferência única dos três estudos -> Codex
+- 07:19 DESPACHO GESTAO-DE-CAMPO-PAGINA-UNICA-F4: volta curta -> Codex construtor
