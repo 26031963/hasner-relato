@@ -1,3 +1,5 @@
+PAREI: censo-SMOKE-CONTAS-SETORES-INTERMITENTE | espera Codex
+
 PAREI: ! SENHA-ERRADA-MEDE-O-LIMITE, uma volta a mais | RESPONDIDA por RESPOSTA-LOGIN-MAIS-UMA-VOLTA-3112-1745 (17:39 31/12, opção (a), teto 190 e 265, última volta) | espera Ronald, só a medida de senha errada por conta; as outras obras seguem -- (17:22 31/12) A medida está pronta e provada (código certo verde, 17 defeitos pegos), em 180 e 250 linhas, e a única volta acabou. A segunda leitura e o laço seguraram três pontos: (1) refazer a conta de um período antigo troca um número certo por um incompleto, porque as tentativas de mais de 30 dias já foram apagadas; (2) o admin deixa de achar pelo nome de usuário as entradas novas no registro de ações; (3) falta a prova da senha errada que vem pelo aplicativo. Nada foi ao ar e ninguém é recusado. OPÇÃO (a), que recomendo: mais uma volta, só essas três trocas, nos mesmos 180 e 250. OPÇÃO (b): encerra com o que o AVISO de 29/12 já mediu, 174 entradas recusadas em 41 redes, sem saber por conta. FRASE: LOGIN, (a), mais uma volta.
 RESPONDIDA por DUAS-RESPOSTAS-3112-1617 (a) às 16:17: antes: PAREI: ! INTERVALO-PELO-ADMIN, o teto | espera Ronald, só o botão do intervalo; as outras obras seguem -- (15:51 31/12) Nada foi construído. Três leituras do Codex mediram a obra, e com uma peça que o contrato não previa ela passa do teto: 365 linhas de produto e 290 de teste, e você deu 340 e 260. O que falta é este caso: você confirma que 12:00 e 13:00 foram o intervalo, e depois chega do celular, atrasada, uma batida das 12:30. Ela entra, como manda a lei, e a pausa cai de 60 para 30 minutos sem aviso nenhum. **(a), que eu recomendo:** teto de 370 e 290, 2 voltas; de um em um minuto o sistema confere os intervalos confirmados, e se entrou batida no meio as duas marcas caem, com registro, e o caso volta para a Resolver. **(b)** fica nos 340 e 260, sem essa conferência, e esse caso muda a conta calado. **(c)** não constrói, e os 17 dias da competência 12 vão em lista ao DP. Se for (a), responda: INTERVALO, (a). Prova: logs/INTERVALO-PELO-ADMIN/dossie_2/r.md e dossie_3/r.md
 AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 77% antes, 77% depois; detalhe na secao Disco do ESTADO
@@ -20230,6 +20232,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 17:48:06 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:0f89da147a (59 car., na trilha privada)
+
 **31/12 17:23:18 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d7382d3824 (267 car., na trilha privada)
 
 **31/12 17:20:21 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:69bea626f5 (983 car., na trilha privada)
@@ -32129,3 +32133,13 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 17:36 colhido VINCULAR-UI r41_diag2/r.rc (17:31 rc=1)
 - 17:36 colhido UNIFORMES r_arruma3/r.rc (17:28 rc=1)
 - 17:39 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_selo/r.rc (17:39 rc=0)
+- 17:42 colhido CENTRAL-DE-ACAO-LISTA-F5 r_filtro3/r.rc (17:40 rc=1): 14 grupos verdes no código certo e os 12 defeitos pegos; o rc=1 é a soma dos defeitos
+- 17:42 colhido SENHA-ERRADA-MEDE-O-LIMITE construtor_2/r.rc (16:11 rc=0): a conferência do aval 17:45 fechou verde
+- 17:45 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_selo2/r.rc (17:42 rc=0): elo 5 novo em 7678292c38
+- 17:45 colhido CENTRAL-DE-ACAO-LISTA-F5 r_selo2/r.rc (17:45 rc=0): oito casos de 60 rodadas, todos como tinham de ser
+- 17:45 colhido UNIFORMES diag_consultas/r.rc (17:41 rc=1): as duas consultas a mais são o contador de pautas do menu, só na primeira visita
+- 17:45 colhido RESPOSTA-LOGIN-MAIS-UMA-VOLTA-3112-1745 r.rc (17:41 rc=0): verde
+- 17:46 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_filtro3/r.rc (17:45 rc=0): bloqueia 1, o alcance do contrato 01
+- 17:47 LACO CENTRAL-DE-ACAO-LISTA-F5: a segunda leitura da peça 2 segurou de novo, 1 ponto só de teste (contrato 01); o Codex decide em laco_filtro3 antes de qualquer construtor
+- 17:47 colhido PILULA-UMA-MEDIDA r_gaveta4/r.rc (17:46 rc=1): no site tudo verde e os 16 defeitos pegos; na casca do aplicativo o teste cai por um programa da lista que essa casca não carrega
+- 17:47 colhido PILULA-UMA-MEDIDA r_gaveta4b/r.rc (17:46 rc=0)

@@ -1,7 +1,80 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 17:41** · publicado em **31/12/2026 17:41** (UTC-3)
+> Ultima resposta processada: **31/12/2026 17:47** · publicado em **31/12/2026 17:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 17:47 · sessao 9946e71075a3 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | fila 1 | proximo: encerrar a volta | onde: bin/tests/test_claude_md_regras_preservadas.sh:110
+
+1. **Fechou.** Ambas as consultas preservam os bytes e os padrões originais. A sonda em memória confirmou a reprovação do NUL no nome e na descrição. `bin/tests/test_claude_md_regras_preservadas.sh:110–111`. O placar confirma 60/60 vermelhos no caso do nome. `x_6_placar.txt:7–8`.
+
+2. **Pipefail:** a sonda com 3.000 linhas confirmou `awk=141`, `grep=0` e resultado novo `0` nas duas consultas. O produtor encerrou normalmente por SIGPIPE, sem ficar preso. `bin/tests/test_claude_md_regras_preservadas.sh:40,110–111`.
+
+3. **Fila 1:** falhas reais do produtor após emitir resultado parcial também podem ter seu status ignorado. Confirmei essa diferença com saída de erro simulada. Regressão efetiva do selo nesse cenário [nao verificado]. `bin/tests/test_claude_md_regras_preservadas.sh:77–83,110–111`.
+
+Nenhuma perda de cobertura demonstrada para conteúdo legível. Os oito MORDE permanecem presentes. `bin/tests/test_claude_md_regras_preservadas.sh:154–225`.
+
+Selo integral não executado, pois cria arquivos temporários. `bin/tests/test_claude_md_regras_preservadas.sh:137`. Usei os anexos fornecidos no enunciado, pois o `cat` não os encontrou na cópia.
+
+## 31/12 17:45 · sessao 2dfa9231f065 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 4 | proximo: fechar a brecha restante do contrato 01 | onde: app/chamados/tests/test_contract_filtros_painel.py:29
+
+**Bloqueios anteriores**
+
+- **BACKLOG — fechado no código.** A resposta atrasada preserva a conversa atual e a compensação mantém o cartão no lugar. A sessão pode retirar os dois pontos. `app/templates/chamados/painel_gestao.html:480`, `:434`.
+- **Contrato 01 — parcialmente fechado.** Um quinto disparador com `hx-get` relativo, `hx-target` herdado e `hx-include` incompleto ainda escapa. A expressão anterior examinava todos os `hx-include`. Perda de alcance demonstrável pela leitura. `app/chamados/tests/test_contract_filtros_painel.py:29`, `app/templates/chamados/painel_gestao.html:148`.
+
+**Altura e posição**
+
+- Sem leitura, na Detalhada, o `ResizeObserver` recalcula a altura quando o painel estreita. `app/templates/chamados/painel_gestao.html:428`, `:436`, `:464`.
+- Com leitura, a medida acontece antes da compensação da rolagem e do foco. `app/templates/chamados/painel_gestao.html:431-434`.
+- Fechar captura a posição antes de restaurar a largura e medir. Trocar de pessoa repete a compensação para a nova origem. `app/templates/chamados/painel_gestao.html:439`, `:517-522`.
+- Paginar recalcula a altura, reinicia a memória do recorte e reaplica a marca quando a pessoa permanece visível. `app/templates/chamados/painel_gestao.html:302-308`, `:330-331`.
+- Nenhuma regressão de posição identificada nesses caminhos. A prova existente mede abertura e fechamento com tolerância de 2 px. `app/chamados/tests/test_smoke_central_limpa.py:53-59`.
+
+**Isolamento e provas**
+
+- `hx-filtro-uma-linha` está exclusivamente no ramo opcional e sua regra alcança apenas os rótulos filhos diretos. Só a Central ativa a opção em produção. `app/templates/core/_filtro_campos.html:31`, `app/static/css/hasner-ponto.css:349`, `app/chamados/views.py:876`.
+- Alinhamento endurecido de 3 para 1 px. Contratos 02 e 05 reforçados, 03 preservado e 04 ampliado aos dois modos. Medidas novas da Central autorizadas pelo aval. `app/chamados/tests/test_central_filtro.py:127`, `app/chamados/tests/test_contract_filtros_painel.py:43-77`, `app/docs/CORTES.md:4601`.
+- Placar registra 14 grupos verdes e 12 mutantes com falha. Dois ainda trazem `certo=NAO`. `x_6_placar.txt:1-26`.
+
+**Proibido, item a item**
+
+- Desenho novo, filtro ou conta nova — nenhuma infração identificada. `app/templates/core/_filtro_campos.html:26`, `app/chamados/views.py:855-884`.
+- Ordem, direito e composição das pílulas — nenhuma alteração identificada. `app/chamados/services/painel.py:110`, `:239`, `app/chamados/views.py:850`, `:886`.
+- Pedido da lista na abertura por pessoa — continua ausente. `app/templates/chamados/painel_gestao.html:480`.
+- Detalhada — conserva abertura seguida de filtragem da pessoa. `app/templates/chamados/partials/_lista_chamados.html:44`.
+- Outras telas — alterações de Situacional e Comunicados correspondem às exceções autorizadas. `app/colaboradores/views.py:138`, `app/templates/core/_icone_barra.html:8`.
+- Menu superior, JS compartilhado, ponto, folha e migrations — nenhuma alteração nos patches fornecidos. Comparação independente do commit [nao verificado]. [nao verificado]
+
+**Fila**
+
+1. Identidade dos bytes com contextos reais dos consumidores. `app/chamados/tests/test_central_filtro.py:16`.
+2. Conciliar os dois `certo=NAO` e anexar tabela antes/depois e fotos [nao verificado]. `x_6_placar.txt:24-25`.
+3. Medir ausência de rolagem adicional da página. `app/chamados/tests/test_central_filtro.py:125`.
+4. Medir geometria com Colunas, etiqueta ativa, encerrados e números de três dígitos. `app/chamados/tests/test_central_filtro.py:126-132`.
+
+## 31/12 17:42 · sessao a51fe7871303 · SENHA-ERRADA-MEDE-O-LIMITE · construtor · origem=Code
+
+RESUMO: achado | proximo: revisão local das três correções | onde: app/core/credenciais.py:100
+
+Nenhum arquivo foi alterado. Os pontos W-1 a W-5, os mutantes e a contagem final do teto permanecem [nao verificado].
+
+## 31/12 17:42 · sessao 92f0cc3a01d8 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: verificação Code e opus | onde: bin/tests/test_claude_md_regras_preservadas.sh:110
+
+- **S-5:** variável removida e ambas as consultas usam `< <(awk ...)`. `:103,110–111`
+- **S-6:** listas `nomes_doc` e `nomes_pis` preservadas. `:77–78`
+- **Teto:** 7 inclusões de 12 permitidas, num único arquivo.
+- **Byte NUL:** `rc=1`, mensagem `SKILL SEM name: codex-e-agentes`. `:110`
+- **Cabeçalho de 3.000 linhas:** 60/60 verdes. `:110–111`
+- **Mutantes:** restaurar a variável aceita indevidamente o NUL. Restaurar os canos produz 60/60 vermelhos. `:110–111`
+- **Selo integral:** `rc=0`, oito MORDE vermelhos. `:225` Houve aviso `Broken pipe`, de origem [nao verificado].
+
+Diff entregue na cópia, sem commit. [nao verificado]
 
 ## 31/12 17:41 · sessao a3e81c4fe97b · SENHA-ERRADA-MEDE-O-LIMITE · verificador · origem=Code
 
@@ -739,133 +812,4 @@ PERGUNTAS DE LEI: 0
 - O selo de existência dos símbolos verifica referências, sem fixar a quantidade total. `app/ponto/tests/test_contract_espelho_sem_emoji.py:117–141`. Não identifiquei selo genérico que reprove acrescentar o SVG ou a cor laranja [nao verificado].
 - Estimativa visual de produto, sem a integração da gaveta: 13 linhas. Testes visuais e de foco: aproximadamente 20 linhas [nao verificado]. [nao verificado]
 
-## 31/12 16:14 · sessao 44add8da09e9 · - · - · origem=Ronald (tmux)
-
-**Aceite** — 6 linhas de produto estimadas, ou 9 incluindo compatibilidade com placar gravado antigo [nao verificado].
-
-- O cron grava o contexto de `so_placar=True`, incluindo os seis números. `app/core/management/commands/lavrar_badge_navbar.py:40–42,93`; `app/chamados/services/painel.py:307–316`.
-- A página inteira já lê o gravado sem filtros, mas aproveita somente Equipe. Acrescentar aceite ao contexto detalhado e ao resumo, aproveitando `lavrado.get('aceite')` ou chamando `placar_aceite` uma vez. Respeitar o retorno antecipado de Mensagens e `so_lista`. `app/chamados/services/painel.py:240–249,451,540`.
-- A função custa quatro consultas fixas, mais uma quando existem cobranças recentes e outra quando há usuários vinculados às cobranças. `app/chamados/services/verbos.py:309–362`. Página com gravado completo +0, sem gravado ou com filtro +4–6, troca de lista +0.
-- A pílula Cobrar ainda carece de `title`. Acrescentar os seis valores no atributo e substituir o mapa dos IDs antigos por atualização desse atributo no poll. `app/templates/chamados/painel_gestao.html:51–53,283–290`.
-- O poll atualmente aceita payload antigo sem `aceite`. Há fixtures reais desse formato, por exemplo `app/chamados/tests/test_central_filtro.py:101–103`. Fallback isolado custa três linhas e +4–6 consultas apenas quando faltar a chave. `app/chamados/views.py:1013–1019`.
-- Normalizar empresa malformada preserva a tolerância atual da Central e da lente, evitando introduzir erro na página cheia. `app/chamados/services/painel.py:127`; `app/chamados/views.py:1720`.
-
-**Retirada** — apagar `btn-raiox` em `app/templates/chamados/partials/_acoes_filtro.html:54–58` e callbacks em `app/templates/chamados/painel_gestao.html:573–587`. Preservar a rota `app/chamados/urls.py:28`, o partial `app/templates/chamados/partials/_raiox_lente.html:5,34–36,47` e suas contas em `app/chamados/views.py:1707–1732` para a limpeza futura.
-
-O Raio-X da Folha conserva largura 920 e leitor de aceite. `app/templates/folha/_retrato_barra.html:73–76`; `app/folha/views_retrato.py:587–588`.
-
-**Testes** — `app/chamados/tests/test_central_rapida.py:256–259` exige Raio-X, `test_central_filtro.py:128–129` menciona seletor mas aceita ausência, `test_aceite_placar_vivo.py:13–30` exige os IDs antigos. Acrescentar prova de leitura gravada, empresa, ausência de recálculo HTMX e atualização dos seis números na dica. Estimativa de 30–45 linhas [nao verificado].
-
-Os tetos existentes permanecem sujeitos à verificação de suíte, em especial `app/chamados/tests/test_central_rapida.py:101` (85/65), `app/core/tests/test_selo_performance.py:118,145` (36/54) e `app/chamados/tests/test_selo_teto_placar.py:46` (45). Nenhuma medida executada [nao verificado].
-
-**Integração com peça 3** — preservar supervisor no gate de leitura gravada e na requisição do placar, mas não o repassar a `placar_aceite`. Pontos compartilhados `app/chamados/services/painel.py:198,245–248,451,540`; `app/chamados/views.py:856–884,981–1031`; `app/templates/chamados/painel_gestao.html:260,591`. Backlog a ajustar em `app/docs/BACKLOG.md:3096`.
-
-## 31/12 16:13 · sessao b285764cbba9 · - · - · origem=Ronald (tmux)
-
-**A. Histórico**
-
-- Endereço `/gestao-de-campo/?aba=historico&parcial=1&dia=2026-12-31&q=`. O servidor usa a data local na ausência de `dia` e limita datas futuras. Na casca app acrescenta `app=1`. `app/config/urls.py:41`, `app/core/urls.py:58–61`, `app/core/views_painel_campo.py:27–46`.
-- Atalho chama `abrirDrawer('Histórico', this.dataset.abreHistorico, 760)`, sem callback específico. `app/core/views_painel_campo.py:49–63`. Largura efetiva de 1100 px nas duas resoluções pedidas, pelo mínimo aplicado pelo drawer comum. `app/templates/core/_drawer_generico.html:4,21`.
-- O drawer busca HTML, insere no corpo, processa HTMX, executa callback quando fornecido e emite `contexto-volta:conteudo`. O listener Campo trata gaveta de supervisor e atualização pendente. `app/templates/core/_drawer_generico.html:25–46`, `app/templates/core/partials/_supervisores_script.html:714–720`.
-- Data e busca da lista submetem o formulário e chamam diretamente `abrirDrawer`. Pessoa abre diretamente o detalhe, carregando `dia_lista` e `q_lista`. Voltar abre diretamente o Histórico com esses parâmetros. PDF usa link direto com a data do detalhe. Todos funcionam pela API comum já incluída na Central. `app/templates/core/partials/_painel_campo_historico.html:2–14`, `_painel_campo_abrir.html:1`, `_painel_campo_dia.html:6–12`, `app/core/views_painel_campo.py:45–46,186–192`, `app/templates/core/_btn_pdf.html:34–37`, `app/templates/base.html:406`.
-- Só o seletor de data no detalhe chama `campoTrocarDia`, existente exclusivamente na Gestão de campo. Extrair `urlDia` e o ramo geral para include compartilhado, incluído nas duas páginas. Campo conserva o ramo supervisor e delega o `else` ao handler geral capturado antes da redefinição. `app/templates/core/partials/_supervisores_script.html:651,694–701`, `app/templates/core/painel_campo.html:21`.
-
-**B. Foco e conversa**
-
-- O quadro atual contém vários `div` internos. A solução menor preserva a estrutura e acrescenta condicionalmente `role=button`, `tabindex=0`, clique e Enter/Espaço. `app/templates/chamados/painel_gestao.html:133–145`.
-- A Central pode marcar a abertura originada no quadro, focar o título com `tabIndex=-1`, acompanhar `contexto-volta:conteudo` e devolver foco em `drawer:fechou`. A marca precisa sobreviver às navegações internas e ao carregamento. Há precedente local em Arquivados. O drawer comum já emite os eventos. `app/templates/chamados/painel_gestao.html:355–363`, `app/templates/core/_drawer_generico.html:44,87–100`.
-- O drawer sobrepõe a conversa aberta pelo z-index 10999, contra 500 do fio. O fundo tem z-index 10998. O fio permanece aberto e sua margem de 472 px permanece aplicada até `fecharFio`. `app/templates/core/_drawer_generico.html:3–4`, `app/templates/chamados/painel_gestao.html:176,462,516–520`.
-
-**C. Direito**
-
-- Acrescentar `tem_acao` ao import existente em `app/chamados/views.py:13` e o booleano `tem_acao(request.user, 'ver_gestao_de_campo')` após o retorno HTMX, junto de `pode_abrir_resolver`. `app/chamados/views.py:870–886`.
-- As três rotas já perguntam esse direito. Ele equivale atualmente a `gerir_usuarios`. Superusuário ativo passa, usuário ativo comum depende da permissão Django. Staff sozinho ou vínculo Campo sozinho não satisfaz esse codename. `app/core/views_painel_campo.py:94,183,198`, `app/colaboradores/mixins.py:330,348–364`. Direitos reais da conta 911 [nao verificado].
-- Provas existentes de navegação, busca, dia, PDF e dia do supervisor em `app/core/tests/test_smoke_painel_campo.py:65–114,133–207`. Provas das portas em `app/core/tests/test_painel_campo.py:634–644`.
-
-## 31/12 16:13 · sessao f51ac6528063 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 7 | proximo: registro e dossie | onde: app/templates/chamados/painel_gestao.html:133
-
-(1) VERDE. Reutiliza a rota, o título e a largura solicitada de 760 px do Histórico. app/core/views_painel_campo.py:40; app/templates/core/painel_campo.html:27.
-- Obs. 1. A largura efetiva é regulada pela gaveta comum. Preservar essa medida e conferir o foco. app/templates/core/_drawer_generico.html:13.
-(2) VERDE. A diferença entre os universos está expressamente autorizada pelo aval. A conta atual permanece. app/chamados/services/painel.py:293; app/docs/LEIS-UI.md:12.
-(3) VERDE. O ramo geral de campoTrocarDia pode ser compartilhado. [nao verificado]
-- Obs. 2. Preservar o ramo próprio do supervisor, a busca, a volta e o PDF. app/templates/core/partials/_supervisores_script.html:694; app/templates/core/partials/_painel_campo_dia.html:6.
-(4) VERDE. O direito exigido é ver_gestao_de_campo, conforme a decisão EQUIPE (a). app/core/views_painel_campo.py:94; app/docs/PROMPTS.md:4651.
-- Obs. 3. A situação atual da conta 911 em produção fica [nao verificado].
-(5) VERDE. A retirada do botão está autorizada e a função do aceite permanece compartilhada com a Folha. app/folha/views_retrato.py:588.
-- Obs. 4. Aproveitar o placar gravado quando disponível e preservar o recorte por empresa na atualização. app/chamados/services/painel.py:314; app/templates/chamados/painel_gestao.html:351.
-- Obs. 5. A página antiga ainda referencia o callback do Raio-X. Sua retirada completa fica abrangida pela emenda à L-111. app/templates/chamados/partials/_raiox_lente.html:5; app/docs/LEIS.md:139.
-(6) VERDE. A mudança de aparência foi expressamente autorizada. app/docs/LEIS-UI.md:203; app/docs/LEIS-UI.md:216.
-- Obs. 6. Preservar a exigência de título do SVG e o currentColor da engrenagem. A exceção de cor é somente da seta. app/docs/LEIS-UI.md:121.
-
-SÓ REGISTRADO — As futuras contas do Histórico e a retirada definitiva da gaveta antiga ficam nas letras (c) e (d). app/docs/BACKLOG.md:3096.
-EMENDA — Os cortes anteriores conferidos são compatíveis com as alterações pontuais autorizadas. app/docs/CORTES.md:2357,3864,3885,3961,4035,4491,4580,4739.
-- Obs. 7. Os anexos foram fornecidos no pedido, mas não existem como arquivos na cópia. O registro local do aval da peça 3 e do novo aval fica [nao verificado].
-ENTRADA — Compatível com as cinco perguntas, considerada a autorização expressa para a mudança de tela. CLAUDE.md:255.
-VEZ — Compatível com a construção dependente e o pouso sem segurar comboio. .claude/skills/raias-e-pouso/SKILL.md:42.
-TETO — 50 linhas de produto, 100 de teste e uma volta, conforme x_1_aval.txt:16, no anexo. Compatível com CLAUDE.md:277. [nao verificado]
-RITO — RED, provas nas duas cascas, suite certificada e merge/deploy num ato respeitam as regras. .claude/skills/front-ui/SKILL.md:15; .claude/skills/raias-e-pouso/SKILL.md:42.
-CONTRADIÇÃO INTERNA — Nenhuma encontrada entre os seis itens do aval fornecido. x_1_aval.txt:6-11, no anexo.
-
-## 31/12 16:12 · sessao ad5971ec40a4 · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED, suíte e mutantes | onde: app/ponto/tests/test_smoke_gaveta_ausencia.py:108
-
-Diff entregue na cópia, sem commit. A cura e as provas estão escritas. A certificação permanece pendente. [nao verificado]
-
-### G-1 a G-13
-
-| Item | Entrega | Onde |
-|---|---|---|
-| G-1 | Moldura exclusiva da ausência, sem padding e com cantos esquerdos de 12 px. | `app/static/css/hasner-ponto.css:408` |
-| G-2 | Título Ausência nas duas origens. | `app/templates/core/_drawer_generico.html:35`, `app/templates/ponto/ausencias.html:205` |
-| G-3 | Raiz contém as três guias e o pé. Descrição longa passa a rolar dentro de Esta ausência. | `app/templates/ponto/partials/painel_ausencia.html:23`, `:93`, `:216`, `:301` |
-| G-4 | Cabeçalho compartilhado com decisões à direita e quebra de linha. | `app/static/css/hasner-ponto.css:416` |
-| G-5 | Botões `hx-btn`, letra 13 e cores autorizadas. | `app/static/css/hasner-ponto.css:419` |
-| G-6 | Aguardando o documento ocupa o lugar do Aprovar. | `app/templates/ponto/partials/painel_ausencia.html:37` |
-| G-7 | Horas na parte presa, associadas ao formulário de aprovação. | `app/templates/ponto/partials/painel_ausencia.html:52` |
-| G-8 | Pé condicionado a Reverter ou Salvar periodo. | `app/templates/ponto/partials/painel_ausencia.html:320` |
-| G-9 | Âncora de volta na raiz. | `app/templates/ponto/partials/painel_ausencia.html:23` |
-| G-10 | Linha recebe foco e abre com Enter. | `app/templates/ponto/ausencias.html:119` |
-| G-11 | Guardas, destinos e campos preservados por inspeção do diff. | `app/templates/ponto/partials/painel_ausencia.html:26`, `:52`, `:328`, `:345` |
-| G-12 | Provas escritas para as duas cascas, duas resoluções e POSTs reais. | `app/ponto/tests/test_smoke_gaveta_ausencia.py:23`, `:43`, `:108` |
-| G-13 | Posição dos botões e SHA-256 dos dois partials compartilhados. | `app/ponto/tests/test_drawer_ausencia_no_molde.py:224` |
-
-### Teto
-
-| Grupo | Inserções brutas | Remoções | Realocadas sem alteração | Entradas computadas |
-|---|---:|---:|---:|---:|
-| Produto | 62 | 42 | 26 | **36/55** |
-| Testes | 120 | 4 | 0 | **120/120** | [nao verificado]
-
-O teste novo contém 111 linhas. O teto considera somente entradas, conforme o brief. Contagem obtida por `git diff --numstat HEAD` e pelo arquivo novo. [nao verificado]
-
-### Oito defeitos para plantar
-
-Todos têm como alvo `SmokeGavetaAusenciaTest.test_base_grande`, em `app/ponto/tests/test_smoke_gaveta_ausencia.py:108`.
-
-| Nº | Trecho literal e troca | Asserção que deve cair |
-|---|---|---|
-| 1 | `padding: 0 !important` → `padding: 16px !important` (`app/static/css/hasner-ponto.css:413`) | Moldura, linha 26 |
-| 2 | Retirar `#drawer-geral-backdrop[style*="display: block"] +` do seletor da linha 408 (`app/static/css/hasner-ponto.css:408`) | Forma desligada após X, linha 56 |
-| 3 | Mover o fechamento final da raiz para antes de `<div id="aba-historico"` (`app/templates/ponto/partials/painel_ausencia.html:216`) | Ancestralidade das guias, linha 37 |
-| 4 | `background: var(--hx-success-text)` → `background: var(--hp-blue)` (`app/static/css/hasner-ponto.css:420`) | Cor do Aprovar, linha 31 |
-| 5 | `{% if a.pode_aprovar %}` → `{% if a.esta_aberta %}` (`app/templates/ponto/partials/painel_ausencia.html:28`) | Ausência sem documento, linha 67 |
-| 6 | Retirar `form="ausencia-aprovar-{{ a.pk }}"` da hora inicial (`app/templates/ponto/partials/painel_ausencia.html:55`) | Associação das horas, linha 64 |
-| 7 | Retirar o `if` externo do pé e seu fechamento correspondente (`app/templates/ponto/partials/painel_ausencia.html:320`) | Pé vazio, linha 41 |
-| 8 | Retirar `data-volta-ancora` da raiz (`app/templates/ponto/partials/painel_ausencia.html:23`) | Âncora de Reverter, linha 69 |
-
-Queda efetiva dos oito mutantes [nao verificado].
-
-### Verificações pendentes
-
-- RED, suíte, navegador, POSTs efetivamente gravados e mutantes [nao verificado]. [nao verificado]
-- Hover real, ordem completa de Tab e abertura direta pelo GPS [nao verificado].
-- Sintaxe JS pelo Node, indisponível na cópia, e fotos de antes/depois [nao verificado].
-
-A análise sintática Python passou nos dois arquivos de teste. O recorte C6 continua encontrando os dois formulários em `app/folha/tests/test_os6_botao_do_dia_c6.py:349`.
-
-**PERGUNTAS DE LEI: 0**
-
-_2639 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2643 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
