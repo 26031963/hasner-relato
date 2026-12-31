@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 22:51** · publicado em **30/12/2026 22:52** (UTC-3)
+> Ultima resposta processada: **30/12/2026 22:58** · publicado em **30/12/2026 22:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 22:58 · sessao 31dcab495488 · - · - · origem=Ronald (tmux)
+
+RESUMO: mesma classe sim | seguram 3 | continuar última volta | proximo: corrigir composição e pendência | onde: app/ponto/calculador/pausa_janela.py:88
+
+### 1. Comparação dos laudos
+
+- **B1, mesma classe.** x_2 dizia “parte fechada perdida”; x_1 diz “recomposição pode ressuscitar pares degenerados”. A volta 1 recuperou o trabalho fechado, mas introduziu uma regressão na sua valorização. `pausa_janela.py:86-88`
+- **B2, preexistente.** O recorte defeituoso já estava no patch x_3, em `_medir`. `pausa_janela.py:23-25`
+- **B3, preexistente.** A exigência de confirmação da ata e o silêncio quando ela falha já estavam no patch x_3. `pausa_janela.py:76-81`
+
+### 2. Prova dos três bloqueios
+
+**B1 — Parte fechada do bloco aberto.**
+
+- E08, S10, E11, S11:00:30, E12, S15, E16. A fatia 2 conserva 120 + 180 = **300 min**; descarta os 30 segundos pelo limite de 60 segundos e mantém E16 aberto. `dia_e_pares.py:49-59`; `turnos.py:124-137`; `detectar_par_relampago.py:13`
+- A fatia 3 encontra S15 pelo `max`, recompõe 420 minutos e desconta 60 + 59,5. Resultado **300,5 min**. `pausa_janela.py:86-88,106`
+- Há caminho pelo pareador: uma escala plantão com marcos 08–19 e intervalo 11:30–14:30 permite absorver as seis marcas internas pela tolerância de 90 minutos. `dia_e_pares.py:32`; `turnos.py:1420-1437,1558`
+- Correto: **300 min e pendência de aberto**, conforme recomposição da parte fechada e L-088. `app/docs/CORTES.md:1044`; `app/docs/LEIS.md:122`
+- **Segura.** Regressão introduzida pela volta 1. `CLAUDE.md:167`
+
+**B2 — Pausas sobrepostas.**
+
+- O juiz pode publicar 10–13 como `Xi` e 11–12 como `X`. O pareador carimba ambos e `_pares_marcados` aceita os dois pares. `turnos.py:1881-1938,1962-1965,1357-1366,808-880`
+- No total 08–17, a pausa maior prevalece: 540 − 180 = **360 min**. No recorte 11:15–17, ambas começam às 11:15; a menor termina primeiro, fazendo o segmentador ignorar a maior. `pausa_janela.py:23`; `periodo.py:295-304`
+- Hoje: trabalho **360**, base **300**, fora da entrada **120**. Soma indevida de 420. Correto: **360 = 240 + 120**, pela exclusão do descanso e pela L-097. `app/docs/LEIS.md:82,117`; `pausa_janela.py:106-108`
+- A porta aceita essa configuração de lâmpadas e marcas. A produção da ata exata pelo escritor [nao verificado]. `juiz_batida.py:109-123`; `turnos.py:1824-1838`
+- **Segura por dúvida.** A ausência de produtor não foi demonstrada. `CLAUDE.md:169-171`
+
+**B3 — Ata vazia.**
+
+- Com `ata={}`, o juiz responde desalinhado, sem papéis. O pareador exige lâmpadas para registrar essa recusa e passa adiante. `juiz_batida.py:294-302`; `turnos.py:1745-1752`
+- Para E08–S12:01, duração cadastrada 60 e DNA de intervalo livre, `_ata_fecha` é falsa, `duracao=0`. Saem **241 min sem pendência da pausa**. `pausa_janela.py:27-34,71-81,92`
+- Há produtor equivalente: a geração cria célula sem ata, o campo aceita NULL e o juiz o normaliza para `{}`. `app/ponto/portas/celula.py:1691-1694`; `app/escala/models.py:2061`; `juiz_batida.py:237`
+- Correto provisório: **241 min com pendência**. Confirmado o fechamento, **181 min**, pela L-032, CLT art. 71 e corte de jornada acima de quatro horas. `app/docs/LEIS.md:82,122`; `app/docs/CORTES.md:983`
+- **Segura.** Incerteza alcançável pela porta de leitura e omitida no resultado. `CLAUDE.md:167-171`
+
+### 3. Direção dos consertos e teto
+
+- **B1:** recompor pelos pares fechados válidos, valorizando pausas abaixo do piso entre segmentos válidos. Substituir `86-88` e `106-108`; fundir imports `10-11`. Reaproveitar o caso `24` em `test_o280_bateria_da_lei.py:6668`, preservando os 240 min originais.
+- **B2:** unir pausas sobrepostas antes de recortar em `pausa_janela.py:23`. Recuperar linhas das separações em branco `18-19,35-36`. Acrescentar variante à tabela existente, fundindo as assertivas de envelope e base `test_o280_bateria_da_lei.py:6714-6715`.
+- **B3:** publicar pendência quando a falta de confirmação impedir o desconto, em `pausa_janela.py:78-81`. Reutilizar a parametrização do caso 28 e seu construtor de célula em `test_o280_bateria_da_lei.py:6673,6699`. O valor provisório permanece 241.
+- Cabimento efetivo em 150/140 e preservação dos demais resultados [nao verificado].
+
+### 4. Decisão
+
+**Continuar com a última volta.** Os três ajustes têm direção localizada e ainda há uma volta autorizada. O motor novo é exercitado pela comparação e pela bateria. O aval exige devolver ao Ronald se ultrapassar o teto ou permanecer bloqueado após essa volta. `app/docs/CORTES.md:3877-3878,3884`; `diff_calculador.py:75-77`
+
+**Pergunta 1.** E/S fechadas bastam para descontar a duração quando existe célula com ata vazia? [nao verificado]. Recomendo conservar o valor factual com pendência até confirmação, conforme L-088. `app/docs/LEIS.md:122`
+
+PERGUNTAS DE LEI: 1
 
 ## 30/12 22:51 · sessao 5e44fdcd3c33 · RETRATO-POR-EVENTO · verificador · origem=Code
 
@@ -1434,136 +1485,4 @@ O RED contra a BASE caiu pelo merge documental. As 12 variantes isoladas dos set
 
 Diff entregue na cópia, restrito aos quatro arquivos pedidos, com HEAD na BASE original. Certificação oficial pelo Code e aprovação final pelo opus [nao verificado].
 
-## 30/12 22:10 · sessao d7b1dcfce434 · NUNCA-BATEU-NA-FOLHA · leitura · origem=Code
-
-RESUMO: achado | proximo: marcar C5 na carga da Folha, antes do filtro | onde: app/folha/views_retrato.py:209
-
-## 1. Caminho do dado
-
-- **Escritor único:** `lavrar_retrato_folha` chama `montar_linhas` e grava a foto por `update_or_create`. app/folha/management/commands/lavrar_retrato_folha.py:65-77.
-- A foto guarda o fio em `dono`. `fio_da_linha` o lê e `dono_da_linha` consulta `dono_e_acao_do_fio`. O fio `ninguem` produz `sem_acao_disponivel`. app/folha/retrato_folha.py:233-240,479-540; app/chamados/services/tarefa_do_dia.py:1258-1263.
-- **Pílula:** `quadros_da_gestao` chama `_pilula`, que conta pelo mesmo `recortar` da lista. app/folha/retrato_folha.py:938-966,1074-1104.
-- **Filtro:** o eixo `dono` lê `dono_da_linha`. app/folha/retrato_folha.py:710,751-784.
-- **Responsável:** `responsavel_da_gestao` alimenta `_linha`, que entrega o texto ao HTML. app/folha/retrato_folha.py:1062-1065; app/folha/views_gestao.py:37-45; app/templates/folha/_gestao_lista.html:41.
-- **PDF:** usa `_recorte_da_barra`, os mesmos quadros e `desenho_do_led` para texto, cor e ordenação. app/folha/views_retrato.py:418-491.
-- **Gaveta:** relê a foto da competência e extrai a linha da pessoa. app/colaboradores/views.py:1230-1255.
-- **Ponto único da carga principal:** imediatamente depois de `_linhas = _cadastro(_linhas)`. Ali os dicionários são cópias da foto. A marca chega ao filtro universal, ao recorte, à Folha, ao Retrato, ao PDF e ao Raio-X. app/folha/views_retrato.py:96-125,202-240,306,418,552.
-
-## 2. Dias sem porta
-
-- `dias_sem_porta` é uma lista de datas ISO (`AAAA-MM-DD`), formada pelas publicações cujo fio é `nada`. `nao_sei` alimenta `dias_sem_leitura`. app/folha/fora_da_folha.py:263-291; app/folha/portas_retencao.py:370-414.
-- O lavrador copia essas listas para cada linha da foto. app/folha/retrato_folha.py:1467-1478.
-- Passado significa data menor que `hoje`, recebido da borda da carga. Hoje e futuro ficam fora dessa seleção. app/folha/views_retrato.py:185-192; app/folha/retrato_folha.py:495-540.
-- Linha sem datas gravadas tem `datas` ausente, `None` ou vazia. A marca exige pelo menos um dia passado em `dias_sem_porta`, evitando aprovação por conjunto vazio. app/folha/retrato_folha.py:1539-1591; x_1_aval.txt:5.
-
-## 3. C5 e custo
-
-- `colabs_nunca_bateu(empresas=None, hoje=None)` recebe IDs de empresas e uma data. Devolve `{colab_id: [date, ...]}` de células lavradas com veredito `nunca_bateu`. app/escala/services/cadastro_realidade.py:140-176.
-- A janela começa na competência anterior e termina ontem. O desligado efetivado é excluído pelo juiz em lote. O afastado depende do veredito gravado, pois a C5 carece de uma exclusão própria por afastamento. app/escala/services/cadastro_realidade.py:140-176; app/colaboradores/services/desligamento.py:29-56.
-- Custo de até **1 + 2E consultas**, sendo E o número de empresas consultadas. Uma empresa com candidatos custa três consultas. A busca é em lote por empresa. app/escala/services/cadastro_realidade.py:166-176.
-- `acao('C5', {'colab_id': cid}, hoje)` devolve dois valores, sem consulta adicional. app/escala/services/cadastro_realidade.py:19,807-831.
-  - Frase `Fazer a adesao ao app ou lancar a ausencia do dia`.
-  - Endereço `/colaboradores/<id>/detalhe/`.
-- O papel vem separadamente do juiz, em `dono_do_dia`. A apresentação como Admin está determinada pelo aval. app/escala/services/cadastro_realidade.py:243,1196-1215; x_1_aval.txt:5.
-
-## 4. Leitura em lote proposta
-
-- Selecionar as linhas atualmente em `sem_acao_disponivel`. Chamar C5 uma vez com as empresas da carga e o mesmo `hoje`. Comparar em memória os dias passados de cada linha com os dias devolvidos para seu ID. app/folha/views_retrato.py:174,188,209; app/escala/services/cadastro_realidade.py:140-176.
-- Exigir conjunto passado não vazio e integralmente contido na C5. Aproveitar `acao` para guardar frase e endereço na marca transitória. x_1_aval.txt:5; app/escala/services/cadastro_realidade.py:829-831.
-- A competência aberta já delimita as datas da foto. Competências anteriores à janela da C5 ficam sem cobertura pela lista existente. app/folha/views_retrato.py:202-209; app/escala/services/cadastro_realidade.py:140-176.
-- Custo adicional proposto de até três consultas em uma empresa, independentemente da quantidade de pessoas. Sem candidatos, pode-se dispensar a chamada. app/escala/services/cadastro_realidade.py:166-176.
-
-## 5. Vigia e contadores
-
-- O vigia lê as fotos bloqueadas, seleciona `sem_acao_disponivel` e cruza os IDs com `colabs_nunca_bateu`. Basta a presença do ID na C5 para contar como roteado. app/folha/vigia_retido_calado.py:71-80.
-- Com a marca restrita à carga visual, seguem iguais `bloqueados`, `calados`, `roteados`, `cego`, dias sem leitura, linhas sem campo e totais por empresa/competência. app/folha/vigia_retido_calado.py:84-118.
-- Para N linhas marcadas, no universo sem filtro de responsável, Admin ganha N e Sem ação disponível perde N. A cor passa de vermelho para amarelo. app/folha/retrato_folha.py:352-358,1103-1104.
-- A pílula Sem ação disponível pode desaparecer quando zerada e inativa. app/folha/retrato_folha.py:1103-1104.
-- Com filtro de responsável ativo, mudam também os números condicionados ao recorte, incluindo Motivo, Dias, quantidade de linhas, paginação, Raio-X e cabeçalho do PDF. app/folha/retrato_folha.py:757-784,938-966,1074-1105; app/folha/views_gestao.py:103,182-194; app/folha/views_retrato.py:454-483,565-572.
-- Permanecem os totais gerais de entradas, bloqueados, rescisões, dias e valores da folha. app/folha/retrato_folha.py:126-158,552-560.
-
-## 6. Censo de leitores e escritores
-
-| Leitor da foto | Efeito da proposta e referência |
-|---|---|
-| Folha, Retrato, PDF e Raio-X | Recebem a marca. app/folha/views_retrato.py:209,306,418,552 |
-| Colunas da Folha | Recebem as pessoas do recorte. A causa e os valores continuam vindo do fechamento. app/folha/services/gestao_fechamento.py:53-98; app/templates/folha/_gestao_colunas.html:25-50 |
-| Gaveta | Recebe a marca na própria carga. app/colaboradores/views.py:1237-1254 |
-| Vigia | Lê a foto gravada. app/folha/vigia_retido_calado.py:77-98 |
-| Cadastro x Realidade, A11 | Lê avisos da foto gravada. app/escala/services/cadastro_realidade.py:644-693 |
-| Sonda de botões | Lê as linhas gravadas. app/folha/management/commands/sondar_botoes_do_retrato.py:54-69 |
-| Frescor e placar ontem/hoje | Leem metadados ou existência da foto. app/folha/retrato_folha.py:842-849,1629-1662 |
-
-Os demais caminhos pesquisados possuem fontes próprias e ficam fora da mudança:
-
-- Central e Gestão de Campo leem chamados e verbos. app/chamados/views.py:846-880; app/core/views_gestao_campo.py:90-107.
-- Resolver lê sua publicação e fila viva. app/chamados/views_resolver.py:433-448.
-- Aplicativo lê `projecao_do_app`. app/chamados/services/pergunta_no_app.py:154-172; app/api/views.py:334-335.
-- Chat e métricas leem snapshots e `classificar_export`. app/api/views_mensageria.py:166-181,262-292; app/inteligencia/calculadores.py:181-208.
-- Exportação TXT e PDF de exportação têm caminho próprio. app/folha/views.py:170-271,961-1013.
-- O único escritor de produção da foto encontrado é `lavrar_retrato_folha`. app/folha/models.py:398-399; app/folha/management/commands/lavrar_retrato_folha.py:77.
-
-**Permissão:** quem possui `ver_folha` sem `ver_cadastro` vê a classificação Admin e a frase, mas deve receber a apresentação sem link para ficha. A ficha e a gaveta exigem `ver_cadastro`. app/folha/views_retrato.py:303; app/colaboradores/views.py:579-589,1132-1142,1174.
-
-## 7. Gaveta
-
-- Existem duas apresentações de Sem porta: junto às datas ISO e nos estados diários montados por `portas_e_dias_da_linha`. Ambas precisam respeitar a marca. app/templates/folha/_retrato_o_que_fazer.html:47,92-95; app/folha/retrato_folha.py:1214-1220.
-- A abertura atual é outro GET, com mês e ano. A marca da página anterior não viaja nesse endereço. app/templates/folha/_gestao_lista.html:36; app/colaboradores/views.py:1230-1243.
-- Reusar a mesma função de marcação uma vez na carga independente da gaveta, antes de montar `retrato_fazer` e os estados visíveis. A apresentação recebe os dias, frase e endereço prontos. É a emenda de tela autorizada em x_1_aval.txt:6.
-- Eliminar também eventual texto contraditório de `O que destrava`, preservando os estados e botões publicados do juiz. app/folha/retrato_folha.py:1301-1344.
-
-## 8. Testes e fábrica [nao verificado]
-
-- Fábrica C5 pronta, com colaborador ativo e células por data. app/escala/tests/test_classe_d_c5_por_dia.py:53-58,97-109.
-- Bancada Folha com login, foto e relógio controlável. Acrescentar os casos ali. app/folha/tests/test_gestao_folha.py:44-86,527-554.
-- Já existem exemplos de teste de PDF, gaveta, consultas e foto intacta. app/folha/tests/test_gestao_folha.py:625-652,871-896,919-965.
-- Regressões a preservar: vigia e desligado, LU-05 residual, Sem porta e Sem leitura dos demais casos. app/folha/tests/test_vigia_retido_calado.py:80-136; app/folha/tests/test_retrato_folha_dono_sao_tres.py:62-113; app/folha/tests/test_dono_cadastral_do_dia.py:1259-1273.
-
-## 9. Arquivos e teto estimado
-
-| Arquivo de produto | Linhas estimadas |
-|---|---:|
-| app/folha/retrato_folha.py | 18–25 |
-| app/folha/views_retrato.py | 2 |
-| app/folha/views_gestao.py | 3–4 |
-| app/colaboradores/views.py | 3–5 |
-| app/templates/folha/_gestao_lista.html | 3–4 |
-| app/templates/folha/_retrato_o_que_fazer.html | 3–5 |
-
-Produto estimado em **32–45 linhas**, teste em **65–85 linhas** em `app/folha/tests/test_gestao_folha.py`. Cabe em princípio. [nao verificado] em implementação. Para respeitar o teto, aproveitar a classificação e os quadros existentes, sem criar lista, rota ou botão do Resolver.
-
-## 10. Decisões prontas
-
-- **D-1** — Anotar somente cópias de linhas da tela. app/folha/views_retrato.py:96-125,209.
-- **D-2** — Elegibilidade inicial pelo balde `sem_acao_disponivel`. app/folha/retrato_folha.py:511-540.
-- **D-3** — Exigir dias passados gravados e cobertura integral pela C5. x_1_aval.txt:5.
-- **D-4** — Usar o `hoje` da carga e ignorar hoje/futuro na conferência. app/folha/views_retrato.py:188.
-- **D-5** — Uma chamada C5 por carga com candidatos. app/escala/services/cadastro_realidade.py:140-176.
-- **D-6** — Frase e endereço exclusivamente de `acao`. app/escala/services/cadastro_realidade.py:829-831.
-- **D-7** — A marca faz o leitor de dono visual devolver Admin. app/folha/retrato_folha.py:511,710.
-- **D-8** — Endereço condicionado a `ver_cadastro`. app/colaboradores/views.py:581.
-- **D-9** — A gaveta usa a marca preparada para sua carga e substitui Sem porta apenas nos dias marcados. x_1_aval.txt:6.
-- **D-10** — Preservar foto, vigia, juiz, retenção, TXT e oferta do Resolver dia. x_1_aval.txt:7-12.
-
-**Casos vermelhos, na ordem do aval**
-
-1. Ativo, quatro dias passados na C5 → Admin, frase, endereço, gaveta, filtro, pílula e PDF. x_1_aval.txt:9.
-2. Um dia passado fora da C5 → Sem ação disponível. x_1_aval.txt:9.
-3. Linha sem dia gravado → Sem ação disponível. x_1_aval.txt:9.
-4. Dias passados na C5 mais hoje → Admin, marca apenas nos passados. x_1_aval.txt:9.
-5. Desligado → excluído da marca. x_1_aval.txt:9.
-6. Várias pessoas elegíveis → uma chamada C5 por carga. x_1_aval.txt:9.
-
-## 11. Obras em voo e produção
-
-- VINCULAR-UI toca `app/colaboradores/views.py`, também necessário para a gaveta. app/docs/BACKLOG.md:3030.
-- RETRATO-POR-EVENTO trata lavra e frescor da foto. Sobreposição efetiva de arquivos [nao verificado]. app/docs/BACKLOG.md:2845; app/docs/CORTES.md:3052.
-- UNIFORMES e O280 constam no backlog. Sobreposição efetiva [nao verificado]. app/docs/BACKLOG.md:3129,1784.
-- ACABAMENTO-DO-LAUDO-3012 e PILULA-UMA-MEDIDA — arquivos em voo [nao verificado].
-- Produção fornecida: 19 colaboradores, zero minutos, competência 01/2027. Dos 13 abertos, 12 nunca bateram e o cadastro 304 pertence a outra obra. x_1_aval.txt:3.
-- Quantos satisfazem a cobertura integral, quantos migrarão e os motivos individuais dos remanescentes [nao verificado]. O anexo não contém as listas de datas por cadastro.
-- Suíte e confirmação independente do hash [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_9006 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9007 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
