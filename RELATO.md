@@ -30998,3 +30998,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 22:55 DESPACHO CENTRAL-ABRE-NA-HORA-V2-3012-2252: conferência, construtor e verificador -> Codex | leitura final da fatia 2 -> opus
 - 22:55 colhido RETRATO-POR-EVENTO r_1b/r.rc (22:54 rc=1) -- as duas partes verdes: 118 testes da peça e 14 da base; o rc=1 é da minha conferência do placar, não de teste. O selo da batida passou nas duas árvores
 - 23:00 colhido CENTRAL-ABRE-NA-HORA-V2-3012-2252 r.rc (23:00 rc=0) -- conferência verde, 0 divergência, 10 observações, já no pedido do construtor
+- 23:04 CENTRAL-TUDO-DE-ANTES-3012-2300 recebido às 23:04 e registrado: telefone na linha, "mais antigo DD/MM/AA" e o salto até o chamado. O construtor não tinha começado; o pedido dele já leva os três pontos, e a conferência corre
+- 23:04 colhido ACABAMENTO-DO-LAUDO-3012 construtor_1/r.rc (23:01 rc=0) -- 52 de 60 e 150 de 150; commit 2801d4b46, que é a base da fatia 1 da Central; ruff, atomicidade e import tardio limpos
+- 23:04 DESPACHO ACABAMENTO-DO-LAUDO-3012: prova com 12 defeitos -> pista | leitura adversarial -> Codex (verif_1)
+- 23:08 colhido O280 laco_f3a/r.rc (23:03 rc=0) -- mesma classe, os três seguram (motor não paga ninguém, mas o caso está no caminho da fatia); última volta em construtor_f3e
+- 23:08 colhido RETRATO-POR-EVENTO laco_v2/r.rc (23:04 rc=0) -- só o frescor bloqueia; DECIDIDO PELA LEI 7b PRINCÍPIO: B4, B6 e B7 são espera que a manhã fecha, saldo da obra | contestável; última volta em construtor_3 com a troca escrita
