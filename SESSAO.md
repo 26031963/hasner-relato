@@ -6,7 +6,7 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 31/12/2026 10:15:39.** Transcript: `dba740bd-ea99-45fe-bbee-3bd2ce21be48.jsonl` (175.5 MB). Acoes na janela: **2049**.
+**Medido em 31/12/2026 10:17:25.** Transcript: `dba740bd-ea99-45fe-bbee-3bd2ce21be48.jsonl` (175.5 MB). Acoes na janela: **2047**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
@@ -2057,5 +2057,3 @@ porque comando do Code ja carregou nome real numa sonda._
 | 22:18:05 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date +%H:%M:%S; [ $r = 0 -o $ ...` |
 | 22:18:03 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/194553122598/scratchpad; date +%H:%M:%S; E=logs/ESMERIL-DA-FABRICA; F=5f189fcf6cf8850e7e488df2f0584c467193f6ba; V=$E/laco_alivio; mkdir -p $V; cp $E/verif_alivio/r.md $V/x_1_leitura_1.md; cp $E/verif_alivio2/r.md $V/x_2_leitura_2.md; cp $E/verif_alivio/x_1_aval.txt $V/x_3_aval.txt; cp $E/verif_alivio/x_2_respostas.txt $V/x_4_respostas.txt; cp $E/ve ...` |
 | 22:17:41 | Bash |  | `cd /home/ronald/saas-hasner; cut -c1-800 logs/ESMERIL-DA-FABRICA/verif_alivio2/r.md; date +%H:%M:%S; ls logs/VINCULAR-UI/r_1/r.rc logs/RETRATO-POR-EVENTO/r_1/r.rc logs/SMOKE-NAVEGADOR-ZUMBI-PISTA2/r_1/r.rc 2>&1 \| cut -c1-90` |
-| 22:15:54 | Bash |  | `cd /home/ronald/saas-hasner; for d in UNIFORMES/construtor_f2 O280/construtor_f3d RETRATO-POR-EVENTO/construtor_2 VINCULAR-UI/construtor_p1d TROCA-DE-POSTO-SEM-VINCULO/DOSSIE ../logs/avais/POSTO-LEVA-A-ESCALA-3012-2215 ESMERIL-DA-FABRICA/verif_alivio2; do echo "$d $(cat logs/$d/r.rc 2>/dev/null) $(tail -1 logs/$d/codex.out 2>/dev/null\| cut -c1-60)"; done; ls logs/CENTRAL-DE-ACAO-LISTA-F5/c60/pous ...` |
-| 22:15:47 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/194553122598/scratchpad; date +%H:%M:%S; I=POSTO-LEVA-A-ESCALA-3012-2215; A=logs/avais/$I; OB=TROCA-DE-POSTO-SEM-VINCULO; V=logs/$OB/DOSSIE; mkdir -p $V cp logs/avais/VINCULAR-NO-PADRAO-3012-1505/x_1_aval.txt $A/x_2_aval_vincular.txt; cp logs/avais/GESTAO-POSTO-ABRE-A-GAVETA-2512-1750/x_1_aval.txt $A/x_3_aval_gaveta_do_posto.txt 2>/dev/null \|\| ls ...` |
