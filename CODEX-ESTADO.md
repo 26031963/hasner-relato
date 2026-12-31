@@ -1,7 +1,47 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 08:07** · publicado em **31/12/2026 08:07** (UTC-3)
+> Ultima resposta processada: **31/12/2026 08:08** · publicado em **31/12/2026 08:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 08:08 · sessao b16ddce79f52 · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar suíte e RED-CERTO | onde: app/ponto/calculador/cadastro.py:57
+
+### Entrega
+
+- **T-1:** causa única `sem vinculo no dia`, conforme o retorno da juíza. (`app/ponto/calculador/cadastro.py:57`)
+- **T-2:** casos 13 e 19 ajustados, preservada a exigência de exatamente uma causa. (`app/ponto/tests/test_v3_cadastro_por_dia.py:36`, `:41`, `:70`)
+- **T-3:** duas permissões nominais com predicado literal e cardinalidade exata por carregador. Docstring ajustado. (`app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:511`, `:519`, `:554-562`)
+
+### Teto
+
+Conferido por `git diff --numstat HEAD`.
+
+| Arquivo | Entram | Saem |
+|---|---:|---:|
+| cadastro.py | 1 | 6 |
+| test_v3_cadastro_por_dia.py | 2 | 2 |
+| test_o273_recusa_do_sistema_envelhece.py | 15 | 10 |
+| **Produto** | **1/5** | 6 |
+| **Testes** | **17/20** | 12 | [nao verificado]
+
+`git diff --check HEAD` passou. Diff restrito aos três arquivos autorizados. [nao verificado]
+
+### Cinco defeitos para plantar
+
+| Plantio | Troca literal | RED esperado |
+|---|---|---|
+| 1 | Restaurar `ger = getattr(cel, 'escala_geradora_id', None)` e o ramo `if ger` original. | `test_o_censo_que_IMPEDE_a_declaracao_e_MEDIDO_a_cada_run` (`app/escala/tests/test_contract_juiz_escala.py:223`) |
+| 2 | Restaurar `buraco = any(v.data_fim and v.data_fim < dia for v in vs) and any(v.data_inicio and v.data_inicio > dia for v in vs)` no cadastro. | `test_o_censo_e_a_lista_congelada_nos_dois_sentidos` (`app/escala/tests/test_contract_juiz_escala.py:373`) |
+| 3 | `estado=DecisaoHE.NAO` → `estado=DecisaoHE.AUTORIZADO` | `test_MORDE_todo_leitor_de_decisao_passa_por_vigentes` (`app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:561`) |
+| 4 | Retirar `\| DecisaoHE.objects.filter(origem=DecisaoHE.ORIGEM_SISTEMA, estado=DecisaoHE.NAO)` | Mesmo selo, pela entrada ausente (`app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:562`) |
+| 5 | Retirar `DecisaoHE.objects.vigentes() \|` | `test_carga_lote_um_e_trinta` (`app/ponto/tests/test_o280_bateria_da_lei.py:6604-6613`) |
+
+### Dinheiro
+
+Os dois carregadores preservam o predicado da recusa envelhecida da L-097. (`app/ponto/motor_calculo_v2.py:1672`, `app/ponto/calculador/dia_e_pares.py:88`)
+
+Suíte, RED dos cinco plantios e igualdade dos valores pagos nas quatro competências **[nao verificado]**. Certificação reservada ao Code e ao opus verificador. [nao verificado]
 
 ## 31/12 08:07 · sessao f815981f3b65 · VINCULAR-UI · construtor · origem=Code
 
@@ -936,178 +976,4 @@ Diff entregue na cópia, sem commit. [nao verificado]
 
 **PERGUNTAS DE LEI: 0**
 
-## 31/12 07:51 · sessao 4183be6950c3 · VINCULAR-UI · leitura · origem=Code
-
-RESUMO: a gaveta da casa já oferece a abertura, a aposentadoria de respostas antigas e o evento de fechamento | proximo: brief do construtor | onde: app/templates/core/_drawer_generico.html:13-53,87-101
-
-**Veredito da leitura:** a peça 3 tem desenho viável dentro dos componentes existentes. A confirmação positiva do posto precisa de um cabeçalho próprio. As demais portas já oferecem confirmação positiva identificável. `app/colaboradores/views.py:463,518,540,303-309,2646-2652,2677,2737-2742`
-
-A dependência POSTO-LEVA-A-ESCALA está presente na cópia. As peças 1 e 2 ainda devem ser consideradas dependências conforme o aval fornecido. O pouso efetivo em produção, o hash Git e a execução das provas estão [nao verificado]. `app/colaboradores/views.py:429-438`, `app/templates/colaboradores/vincular.html:5-15`, `app/colaboradores/views.py:96`
-
-## A. MAPA
-
-### A.1. Da linha ao painel
-
-| Passo | Caminho atual |
-|---|---|
-| Entrada | `vincular_colaboradores` exige `editar_cadastro`, monta ativos, escala, posto, APP, filtros, contadores e paginação. `app/colaboradores/views.py:91-156` |
-| Linha | `vinculo_row.html` chama `abrirPainelVinculo(cid, this)`. `app/templates/colaboradores/partials/vinculo_row.html:2-5` |
-| Seleção | Retira a classe `ativo` da linha anterior, marca a escolhida e guarda `_painelAtualCid`. `app/templates/colaboradores/vincular.html:103-110` |
-| Leitura | `carregarPainel` pede `/colaboradores/vincular/<cid>/painel/`, injeta HTML, executa scripts e chama `htmx.process`. `app/templates/colaboradores/vincular.html:112-132` |
-| Conteúdo | A porta exige `ver_cadastro`, lê posto, escala ativa, histórico, estado do aplicativo, calendários e agenda. `app/colaboradores/views.py:314-394` |
-| Releitura | Após troca HTMX da linha selecionada, agenda outro GET do painel para 200 ms depois. `app/templates/colaboradores/vincular.html:134-139` |
-
-O laço atual é particularmente importante. O formulário grava mirando a linha da lista e a troca da linha provoca a releitura do painel. A peça 3 deve retirar essa ligação. `app/templates/colaboradores/partials/painel_vinculo.html:127-130,151-154`, `app/templates/colaboradores/vincular.html:134-139`
-
-### A.2. Portas e respostas atuais
-
-Na tabela abaixo, **toast** significa o objeto `showToast` dentro de `HX-Trigger`. O código da casa também interpreta esse cabeçalho em `htmx:afterRequest`. `app/templates/core/_dialogo.html:78-88`
-
-| Porta | Gravou | Recusou | Perguntou |
-|---|---|---|---|
-| POST `vincular_posto` | HTTP 200, HTML da linha. Toast `info` quando existe aviso. Quando o aviso é vazio, nenhum `HX-Trigger`. | HTTP 200, HTML da linha relida do banco e toast `erro`, com `Erro: ...`. Exceções técnicas específicas da transferência propagam. | Nenhuma confirmação intermediária encontrada. `app/colaboradores/views.py:396-468`, `app/core/respostas.py:204-207` |
-| POST `vincular_escala` | HTTP 200, HTML da linha e toast `sucesso`. | HTTP 200, HTML da linha e toast `erro`. Defeito técnico propaga. | `modo=aceite` grava a escala e cria a confirmação para o colaborador, retornando `sucesso`. A própria pergunta integra a gravação. `app/colaboradores/views.py:499-543`, `app/colaboradores/services/vinculo.py:428-484` |
-| Escala sem alteração | HTTP 200, HTML da linha e toast `info`, com “Escala ja estava configurada (sem alteracoes).” | — | — `app/colaboradores/views.py:506-511` |
-| POST `vincular_folga` | HTTP 200, corpo vazio, toast `sucesso` ou `aviso` quando há dias preservados. | HTTP 204, corpo vazio, toast `erro` para recusa de negócio. HTTP 400 com texto para ausência de vínculo ou calendário inexistente. | Nenhuma confirmação intermediária encontrada. `app/colaboradores/views.py:245-311`, `app/core/respostas.py:176-181` |
-| POST `agenda_enviar_aceite` | HTTP 200, JSON `ok: true`, `chamado_id`, IDs dos dias e período. | HTTP 400, JSON `erro` se não há rascunhos. HTTP 409, JSON `ok: false` e `erro` quando a confirmação não pode ser criada. | `hxConfirm` antes do POST. Cancelar não envia pedido. `app/templates/colaboradores/partials/agenda_modal.html:195-218`, `app/colaboradores/views.py:2680-2742` |
-| POST `agenda_bloco_criar` | HTTP 200, JSON `ok: true`, ID do dia, ID do bloco e horários. | HTTP 400 para data, hora ou intervalo inválidos. HTTP 409 se o dia está em situação não editável. JSON `erro`. | Nenhum diálogo intermediário encontrado. `app/colaboradores/views.py:2601-2652` |
-| DELETE `agenda_bloco_deletar` | HTTP 200, JSON `ok: true`. | HTTP 400 para bloco de outra pessoa, 409 para agenda não editável, 404 para objeto inexistente. | Nenhum diálogo intermediário encontrado. `app/colaboradores/views.py:2655-2677` |
-
-A escala usa ainda uma confirmação textual destinada à trilha, montada no botão Salvar. A declaração de data e a projeção de fase precedem o POST e devem continuar funcionando. `app/templates/colaboradores/partials/_salvar_vinculo.html:4-8`, `app/templates/colaboradores/partials/_fase_12x36.html:58-99`
-
-### A.3. Sem direito e sessão vencida
-
-| Porta | Sem direito | Sessão vencida |
-|---|---|---|
-| Posto | HTTP 302, `Location` para dashboard. | Decorador de autenticação encaminha ao login. `app/colaboradores/views.py:396-402`, `app/config/settings/base.py:108` |
-| Escala | HTTP 302 para Vincular, com mensagem Django de permissão. | Encaminhamento ao login. `app/colaboradores/views.py:471-484`, `app/config/settings/base.py:108` |
-| Folga | HTTP 403, corpo textual `Sem permissão para editar escalas.` | A mesma guarda recusa usuário anônimo com 403, ressalvada recusa anterior de CSRF. `app/colaboradores/views.py:226-244`, `app/colaboradores/mixins.py:348-354`, `app/config/settings/base.py:59` |
-| Agenda e dia, gravações | HTTP 403, JSON `erro: Acesso restrito.` | Encaminhamento ao login pelas três portas autenticadas. `app/colaboradores/views.py:2601-2614,2655-2662,2680-2692` |
-| GET do painel | HTTP 404 se não tem `ver_cadastro`. | A mesma guarda devolve 404 ao usuário anônimo. `app/colaboradores/views.py:314-319`, `app/colaboradores/mixins.py:348-354` |
-| GET agenda completa | HTTP 403, texto de acesso restrito. | Encaminhamento ao login. `app/colaboradores/views.py:2526-2539` |
-| GET editor do dia | HTTP 403, texto de acesso restrito. | Encaminhamento ao login. `app/colaboradores/views.py:2746-2763` |
-
-Um redirecionamento seguido pelo navegador pode terminar em HTTP 200 com HTML de login ou de outra tela. O 200 final, portanto, é insuficiente. O código também admite respostas de troca obrigatória de senha e acrescenta `mensagem` às recusas JSON. `app/core/views.py:50-83`, `app/core/middleware.py:7-26,52-74`
-
-Posto e escala também oferecem respostas não HTMX por `resposta_acao`, normalmente HTTP 302 com mensagem Django. A folga não HTMX devolve JSON positivo ou HTTP 400 com JSON/texto negativo. Esses contratos podem continuar intactos. `app/colaboradores/views.py:456-468,535-543,275-311`, `app/core/respostas.py:183-192`
-
-### A.4. O que muda na tela hoje
-
-| Ato | Atualização atual |
-|---|---|
-| Posto | Substitui a linha com `outerHTML` e provoca releitura do painel. `app/templates/colaboradores/partials/painel_vinculo.html:127-130`, `app/templates/colaboradores/vincular.html:134-139` |
-| Escala | Mesmo mecanismo do posto. `app/templates/colaboradores/partials/painel_vinculo.html:151-154` |
-| Folga | `hx-swap="none"`. A caixa alterna localmente a projeção escolhida e o resultado aparece em toast. Histórico e agenda compacta permanecem como estavam. `app/templates/colaboradores/partials/painel_vinculo.html:200-230` |
-| Enviar agenda | Mostra toast e fecha a agenda completa. `app/templates/colaboradores/partials/agenda_modal.html:201-218` |
-| Adicionar/remover bloco | Pede novamente o editor do dia. Ao fechar o editor, pede novamente a semana da agenda. `app/templates/colaboradores/partials/agenda_edit_dia.html:154-160,163-235` |
-| Colar intervalo | Executa uma sequência de DELETEs e POSTs e relê o editor. Hoje cada resposta intermediária é descartada pelo chamador. `app/templates/colaboradores/partials/agenda_edit_dia.html:257-287` |
-
-**Acréscimo mínimo:** em `vincular_posto`, atribuir `X-Vinculo-Gravado: 1` exclusivamente à resposta HTMX do ramo positivo, depois do `atomic`. Conservar o corpo da linha e o `HX-Trigger` existente. O teste de mesmo posto exige expressamente ausência de `HX-Trigger`, razão para usar cabeçalho separado. `app/colaboradores/views.py:429-463`, `app/colaboradores/tests/test_troca_de_posto_avisa_o_vinculo.py:138-147`
-
-## B. CENSO
-
-### B.1. Quem abre especificamente o painel do vínculo
-
-| Leitor | Abertura |
-|---|---|
-| Vincular Colaboradores | Painel fixo pela função `carregarPainel`. `app/templates/colaboradores/vincular.html:105-132` |
-| Retrato da Folha, inclusive na ficha de colaborador aberta pela Gestão | Gaveta genérica pelo botão do motivo de retenção. `app/folha/portas_retencao.py:41,53-55,69`, `app/templates/folha/_retrato_o_que_fazer.html:77-85` |
-| Destinos históricos do Retrato | Tipos `escala`, `folga`, `sem_escala` apontam para a mesma porta. `app/folha/retrato_folha.py:1192-1195` |
-| Tarefa publicada por dia | Publica a rota `painel_vinculo` quando a ação é `vinculo`. `app/chamados/services/tarefa_do_dia.py:974-978` |
-| Desligamento | Publica o endereço em notificação. É um leitor do endereço. A abertura efetiva em produção está [nao verificado]. `app/colaboradores/services/desligamento.py:294` |
-
-Existe prova que enumera os seis arquivos produtores da rota, incluindo `urls.py`, e outra que exige a abertura pelo drawer da Folha. Convém conservar esse censo. `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:466-498`
-
-### B.2. Quem usa a gaveta genérica
-
-| Chamadores | Contrato de fechamento existente |
-|---|---|
-| Resolver, inclusive abertura administrativa e troca de caso | Descarta abertura antecipada e limpa o dono local. `app/templates/chamados/partials/_js_resolver.html:311-330`, `app/templates/chamados/partials/_resolver_pessoa.html:41,51,68,121`, `app/templates/chamados/partials/_js_resolver_gaveta.html:330`, `app/templates/chamados/resolver.html:148` |
-| Central, Arquivados, Raio-X, lote de validação e HE | Arquivados devolve foco e retira `aria-pressed` da pílula. `app/templates/chamados/painel_gestao.html:15,122,416-424,622`, `app/templates/chamados/partials/_busca_arquivados.html:75`, `app/templates/chamados/partials/_raiox_lente.html:5` |
-| Meu atendimento, Arquivados | Fechamento da casa. Efeito adicional específico [nao verificado]. `app/templates/chamados/meu_atendimento.html:45` |
-| Plano de Escalas, Quem usa | Devolve foco ao acionador, conferindo o número da abertura. `app/templates/escala/tipos_lista.html:102-125` |
-| Supervisores, Gestão de Campo | Limpa histórico pendente, devolve foco e descarta supervisor aberto. `app/templates/core/partials/_supervisores_script.html:575,691,713-719` |
-| Histórico e dia a dia de campo | Abertura e navegação na gaveta existente. Efeito adicional específico no fechamento [nao verificado]. `app/templates/core/painel_campo.html:27`, `app/templates/core/partials/_painel_campo_abrir.html:1`, `app/templates/core/partials/_painel_campo_dia.html:6`, `app/templates/core/partials/_painel_campo_historico.html:3` |
-| Contas e Setores | Limpa conteúdo, restaura largura, endereço e foco. `app/templates/core/config/contas_setores.html:220,245-257` |
-| Gaveta do posto | Cancela espera e refaz tabela quando houve mudança. `app/templates/colaboradores/partials/_gaveta_posto_script.html:31,277-280` |
-| Ficha de colaborador, lista, postos e benefícios | Usa a abertura da casa, inclusive retorno ao calendário. `app/templates/colaboradores/partials/_lista_tabela.html:17`, `app/templates/colaboradores/partials/painel_posto.html:61`, `app/templates/colaboradores/beneficios_lista.html:86`, `app/templates/core/_drawer_generico.html:109-136` |
-| Folha, Gestão, Retrato, Raio-X e Rescisão | A Gestão devolve foco ao link da Resolver; os demais usam o fechamento da casa. `app/templates/folha/gestao.html:50-63`, `app/templates/folha/_gestao_lista.html:36`, `app/templates/folha/_gestao_colunas.html:18`, `app/templates/folha/_retrato_lista.html:61`, `app/templates/folha/_retrato_barra.html:75`, `app/templates/folha/_retrato_raiox.html:70`, `app/templates/folha/index.html:16,37` |
-| Holerites, férias, ausências, troca de plantão, uniformes e diagnóstico | Fechamento da casa. Efeitos particulares adicionais [nao verificado]. `app/templates/holerite/historico_lotes.html:7`, `app/templates/holerite/lista_dp.html:12`, `app/templates/holerite/_quadrinho_celula.html:17`, `app/templates/ferias/lista.html:81`, `app/templates/ponto/ausencias.html:205`, `app/templates/ponto/partials/_troca_de_plantao_botao.html:3`, `app/templates/colaboradores/uniformes/lista.html:20,44`, `app/colaboradores/views_uniformes.py:84`, `app/templates/colaboradores/partials/_ps_linha.html:4`, `app/templates/colaboradores/partials/pendencias_disputa.html:10` |
-
-Há também consumidor transversal do fechamento que recolhe popovers de ação pertencentes à gaveta. `app/static/js/popover-acao.js:174-176`
-
-O contrato comum é aposentar a abertura, esconder o backdrop, recolher a gaveta e emitir `drawer:fechou`. A promessa da abertura aposentada fica pendente de propósito. Qualquer proteção local precisa conservar esse contrato. `app/templates/core/_drawer_generico.html:13-17,41-52,87-92`
-
-### B.3. Agenda e editor do dia
-
-| Leitor | Contrato |
-|---|---|
-| Vincular | Botão “Ver agenda completa”, com `abrirModalAgenda` definido na tela Vincular. `app/templates/colaboradores/partials/painel_vinculo.html:263-267`, `app/templates/colaboradores/vincular.html:142-170` |
-| Agenda completa | Navega por semana, abre editor por dia e oferece envio dos rascunhos. `app/templates/colaboradores/partials/agenda_modal.html:60-68,138-143,165-177,247-277` |
-| Folha e Retrato | Abrem diretamente o editor dentro da gaveta genérica e ativam seu script irmão pelo callback. `app/folha/portas_retencao.py:55`, `app/templates/folha/_retrato_o_que_fazer.html:78-85` |
-| Tarefa por dia | Publica o destino `agenda_edit_dia`, com `abrir='editor'`. `app/chamados/services/tarefa_do_dia.py:976-978` |
-
-O botão de agenda completa também está no painel compartilhado com a Folha. A definição de `abrirModalAgenda` encontrada pertence a Vincular. O funcionamento desse botão no hospedeiro da Folha está [nao verificado]. `app/templates/colaboradores/partials/painel_vinculo.html:264`, `app/templates/colaboradores/vincular.html:142`
-
-## C. DESENHO PARA O CONSTRUTOR
-
-As contagens abaixo são orçamento de implementação, incluindo linhas substituídas como adições. O diff efetivo e o cabimento definitivo estão [nao verificado].
-
-### (3.1) Abrir pela gaveta e parar a lista
-
-**Estimativa: +32 / −53 linhas.**
-
-Em `app/templates/colaboradores/vincular.html`:
-
-1. Retirar CSS do painel lateral, seus dois hospedeiros e o HTML de seleção vazia. Deixar a tabela ocupar a área disponível. Linhas de origem 5-11,48-73.
-2. Conservar `abrirPainelVinculo` como entrada da linha. Substituir o carregador fixo e o ouvinte de `afterSwap` por `abrirDrawer(nome, urlPainel, 1100, callback)`. Linhas de origem 103-139.
-3. Usar o callback para ativar scripts inline do painel. A casa já chama `htmx.process(corpo)`. `app/templates/core/_drawer_generico.html:32-44`
-4. Guardar a pessoa, o acionador e `numeroAberturaDrawer`. A casa já aposenta GETs de aberturas anteriores. `app/templates/core/_drawer_generico.html:14-17,27-52`
-5. Enquanto a gaveta estiver aberta, tornar a região da lista e do filtro `inert`, preservando a linha marcada. Restaurar o foco no acionador quando fechar sem navegação. A região está delimitada em `app/templates/colaboradores/vincular.html:18-74`.
-
-**Cancelamento da busca.** Registrar o XHR originado de `#vinculo-form` em `htmx:beforeRequest`. Ao abrir, marcar esse pedido como aposentado e chamar `xhr.abort()`. Bloquear também pedidos do filtro disparados pelo debounce enquanto a gaveta estiver aberta, registrando que existe busca a refazer. `app/templates/colaboradores/vincular.html:28-34`, `app/templates/core/_filtro_campos.html:141-144`
-
-A proteção principal deve ocorrer em `htmx:beforeOnLoad`, cancelando integralmente o processamento de resposta aposentada. Esse evento precede o processamento de cabeçalhos e swaps pelo HTMX. Proteger apenas `tbody` deixa a barra OOB e o endereço expostos. `app/static/js/htmx-1.9.10.min.js:1`, `app/templates/colaboradores/partials/vinculos_tabela.html:24`, `app/templates/colaboradores/partials/_vinculo_barra.html:1`, `app/colaboradores/views.py:151-155`
-
-Quando fechar sem gravação, disparar `htmx.trigger('#fu-q', 'search')` uma vez se houve cancelamento ou edição pendente do filtro. A mesma entrada já existe no submit atual. `app/templates/colaboradores/vincular.html:84-87`
-
-A abertura por teclado depende da linha da peça 1. Nesta cópia, o acionador ainda é `onclick` no `<tr>`. Não refazer a peça 1 dentro da peça 3. `app/templates/colaboradores/partials/vinculo_row.html:2-5`
-
-### (3.2) Trava de gravação e 60 segundos
-
-**Estimativa: +27 / −0 linhas.**
-
-Manter um único pedido de gravação em curso por gaveta. A trava começa antes de enviar a mutação e inclui os três formulários, as operações da agenda e a sequência completa de colar intervalo. `app/templates/colaboradores/partials/painel_vinculo.html:127-230`, `app/templates/colaboradores/partials/agenda_modal.html:201-218`, `app/templates/colaboradores/partials/agenda_edit_dia.html:163-215,268-287`
-
-| Fechamento | Proteção local |
-|---|---|
-| X da gaveta | Interceptação de `fecharDrawer` instalada localmente quando abrir Vincular. `app/templates/core/_drawer_generico.html:7,87` |
-| Clique fora | A mesma função interceptada. `app/templates/core/_drawer_generico.html:3,87` |
-| Esc | A mesma função, chamada pelo ouvinte comum. Modal superior exige precedência própria, descrita em 3.5. `app/templates/core/_drawer_generico.html:94-101` |
-
-Guardar a função original e restaurá-la quando terminar o ciclo daquela gaveta. Instalar a proteção depois de a casa ter definido a função, pois o partial é incluído após o bloco da página. `app/templates/base.html:330,406`
-
-Durante a gravação, inibir novos envios no evento anterior ao POST, bloquear os controles pertinentes e escrever “Gravando…” em região visível com `role="status"`. O bloqueio de interação complementa a proteção contra envio repetido por teclado ou script. `app/docs/LEIS-UI.md:56-66`
-
-O relógio de 60 segundos pertence ao ato corrente:
-
-- Resposta válida recebida dentro do prazo: cancelar o temporizador.
-- Sem resposta após 60 segundos: escrever “Não foi possível saber se gravou. Feche para recarregar a página.” Aposentar o pedido, liberar o fechamento e marcar recarga obrigatória.
-- Impedir novas mutações nessa gaveta até recarregar. O usuário pode fechar imediatamente.
-- Se o servidor responder depois, o identificador aposentado impede alteração de mensagem, DOM ou dívida de recarga.
-
-Esse é o desenho proposto para eliminar a espera ilimitada registrada em x_4, usando os pontos de entrada atuais. `app/templates/colaboradores/vincular.html:105-139`, `app/static/js/htmx-1.9.10.min.js:1`, `app/templates/core/_drawer_generico.html:87-92`
-
-A interrupção de transporte não fornece prova de rollback. O resultado efetivo de pedido abandonado está [nao verificado].
-
-### (3.3) Resposta escrita e painel relido
-
-**Estimativa: +61 / −4 linhas.**
-
-Criar uma região de resultado dentro de `#drawer-geral-corpo`, exterior ao fragmento substituível do painel. Escrever com `textContent`, mantendo o conteúdo durante as releituras. A casa hoje oferece toasts transitórios de dez segundos. `app/templates/core/_drawer_generico.html:9,23-24`, `app/templates/core/_dialogo.html:26-43`
-
-Para os três formulários, configurar localmente o alvo HTMX dentro da gaveta e `hx-swap="none"`. Consumir a resposta em `htmx:beforeOnLoad` e impedir seu processamento automático, inclusive eventuais `HX-Redirect` e swaps. Usar o contrato original da porta para interpretar o resultado. `app/templates/
-
-[truncado em 20000 de 48086 caracteres]
-
-_2453 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2454 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

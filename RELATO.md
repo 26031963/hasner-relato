@@ -31546,3 +31546,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:06 colhido TROCA-DE-POSTO-SEM-VINCULO lista_71/r.rc (08:05 rc=0) -- os dois programas da lista dos 71 escritos; a sessão confere e roda só leitura
 - 08:07 medida TROCA-DE-POSTO-SEM-VINCULO, ensaio da lista dos 71, produção, só leitura, 08:07: 71 pessoas, 43 entram (34 a escala vai para o posto da ficha, 3 a ficha vai para o da escala, 6 os dois) e 28 ficam fora com o motivo; 25 mudam de feriado; a lista que vale sai depois do pouso
 - 08:07 colhido CENTRAL-DE-ACAO-LISTA-F5 fio40/perfil_ml1/r.rc (08:06 rc=0) -- perfil por função de 14 conversas pesadas, para escolher o próximo corte
+- 08:08 colhido VINCULAR-UI construtor_linha/r.rc (08:07 rc=0) -- a linha do Vincular construída, 65 de 88 e 126 de 126; vai para o commit, a prova e as fotos
+- 08:08 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: cortes 2, 3 e 4 da conversa em 1 segundo -> Codex construtor (construtor_ml2)
