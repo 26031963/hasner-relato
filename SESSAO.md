@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 31/12/2026 03:41:18.** Transcript: `dba740bd-ea99-45fe-bbee-3bd2ce21be48.jsonl` (91.6 MB). Acoes na janela: **1843**.
+**Medido em 31/12/2026 03:46:12.** Transcript: `dba740bd-ea99-45fe-bbee-3bd2ce21be48.jsonl` (91.6 MB). Acoes na janela: **1844**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 03:44:35 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date +%H:%M:%S; tail -3 logs/ ...` |
 | 03:34:29 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date +%H:%M:%S; tail -1 logs/ ...` |
 | 03:34:27 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date +%H:%M:%S; tail -1 logs/ ...` |
 | 03:34:21 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M:%S; wc logs/O280/mapa_2912/r.md; cat logs/O280/mapa_2912/r.md \| cut -c1-1500; sed -n 2,16p logs/avais/V3-PRIMEIRO-BLOCO-2912-2135/x_1_aval.txt \| cut -c1-1300` |
