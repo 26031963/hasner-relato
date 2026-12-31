@@ -1,7 +1,74 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 01:23** · publicado em **31/12/2026 01:22** (UTC-3)
+> Ultima resposta processada: **31/12/2026 01:28** · publicado em **31/12/2026 01:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 01:28 · sessao dcbd191fa989 · NUNCA-BATEU-NA-FOLHA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/folha/retrato_folha.py:513
+
+**Cura escrita na cópia, sem commit.** Conferência estática concluída. RED, mutantes e suíte [nao verificado], conforme o rito solicitado. [nao verificado]
+
+## Entrega N-1 a N-10
+
+| Decisão | Implementação |
+|---|---|
+| N-1 | `marcar_c5` anota `_c5` em cópias das linhas. `app/folha/retrato_folha.py:513-529` |
+| N-2 | Exige dias passados, dono sem ação disponível e cobertura integral pela C5. `app/folha/retrato_folha.py:519-526` |
+| N-3 | Uma leitura por carga quando existem candidatas, com empresas e dia recebidos da borda. `app/folha/retrato_folha.py:523-524` |
+| N-4 | Frase e endereço retornados por `acao('C5', ...)`. `app/folha/retrato_folha.py:527-528` |
+| N-5 | Marca aplicada antes do filtro. Admin passa pelo leitor comum do responsável, LED, pílulas, PDF e Raio-X. `app/folha/views_retrato.py:210`, `app/folha/retrato_folha.py:552` |
+| N-6 | Frase abaixo do responsável, com link condicionado a `ver_cadastro`. `app/templates/folha/_gestao_lista.html:41` |
+| N-7 | Gaveta reutiliza a função. Os dois rótulos diários recebem a frase nos dias cobertos, com um link C5 no bloco O que destrava. `app/colaboradores/views.py:1224`, `app/folha/retrato_folha.py:1285-1290,1362`, `app/templates/folha/_retrato_o_que_fazer.html:37,46` |
+| N-8 | Lavra, vigia, retenção, TXT, oferta do Resolver dia, juiz diário e legenda preservados. `app/folha/management/commands/lavrar_retrato_folha.py:188`, `app/folha/vigia_retido_calado.py:71-91`, `app/colaboradores/services/calendario.py:101`, `app/chamados/services/tarefa_do_dia.py:1317`, `app/folha/retrato_folha.py:1385` |
+| N-9 | Import no topo. A C5 importa somente `BytesIO` no escopo do módulo. As referências de retorno à Folha são locais a uma função, portanto não fecham ciclo durante o import. `app/folha/retrato_folha.py:26`, `app/escala/services/cadastro_realidade.py:9,650-652`. Verificação em execução [nao verificado]. |
+| N-10 | Templates condicionam a apresentação à presença da marca. Compatibilidade estática com o processo anterior. `app/templates/folha/_gestao_lista.html:41`, `app/templates/folha/_retrato_o_que_fazer.html:37,46`. HTTP 200 [nao verificado]. |
+
+## Teto
+
+Medido por `git diff --numstat` contra `b3ceaa677c88de6fbe2fd4979fe822ad67e1a34d`.
+
+| Categoria | Linhas acrescentadas | Teto |
+|---|---:|---:|
+| Produto | 41 | 50 |
+| Testes | 100 | 100 | [nao verificado]
+
+`git diff --check` sem apontamentos. HEAD conferido na base solicitada.
+
+## Contadores da N-8
+
+| Contador | Efeito |
+|---|---|
+| Responsável / Depende de | Admin ganha N. Sem ação disponível perde N. `app/folha/retrato_folha.py:1053-1059,1128-1129` |
+| Pílulas condicionadas ao responsável | Números do recorte de Falta resolver, Motivo e Dias podem mudar. `app/folha/retrato_folha.py:1099-1137` |
+| Lista, paginação e filtro universal | Quantidade de pessoas do recorte por responsável pode mudar. `app/folha/views_gestao.py:103-138`, `app/folha/views_retrato.py:289` |
+| Colunas da Folha | Quantidade de pessoas no recorte por responsável. `app/folha/services/gestao_fechamento.py:65-76`, `app/folha/views_gestao.py:184-195` |
+| PDF e Raio-X | Contadores de responsável, quantidade de pessoas e grupos do recorte. `app/folha/views_retrato.py:461-474,571-594` |
+
+**Medida fornecida em produção**
+
+18 pessoas sairiam de Sem ação disponível. Uma permaneceria, `col304`, com quatro de quatro dias fora da C5, motivo `furo_espelho`. `x_3_medida.txt:8-29`.
+
+Resultado após pouso [nao verificado]. [nao verificado]
+
+## Oito defeitos a plantar
+
+Todos os testes estão em `app/folha/tests/test_gestao_folha.py:92-185`, com relógio congelado.
+
+| # | Sítio e trecho literal | Troca | Teste que deve cair | [nao verificado]
+|---|---|---|---|
+| 1 | `retrato_folha.py:552` — `return 'admin'` na condição da marca | `return 'sem_acao_disponivel'` | `test_a_origem_linha_pilula_filtro_gaveta_pdf` |
+| 2 | `retrato_folha.py:526` — `passados <= {d.isoformat() for d in cobertura.get(linha['colab'], ())}` | Trocar `<=` por `&` | `test_b_c_fora_da_lista_e_sem_dias` |
+| 3 | `retrato_folha.py:521` — `if passados:` | `if True:` | `test_b_c_fora_da_lista_e_sem_dias` |
+| 4 | `retrato_folha.py:520` — `d < hoje_iso` | `d <= hoje_iso` | `test_d_e_passados_mais_hoje_so_hoje_e_desligado` |
+| 5 | `retrato_folha.py:526` — `if passados <= ...` | Aceitar também `linha['colab'] not in cobertura` por `or` | `test_d_e_passados_mais_hoje_so_hoje_e_desligado` |
+| 6 | `retrato_folha.py:524` — `cobertura = cadastro_realidade.colabs_nunca_bateu(empresas, hoje)` | Mover a chamada para dentro do laço de candidatas | `test_f_leitura_unica_por_carga_e_zero_sem_candidatas` |
+| 7 | `retrato_folha.py:515` — `linhas = [dict(linha) for linha in linhas]` | `linhas = list(linhas)` | `test_g_h_vigia_e_foto_intactos` |
+| 8 | `templates/folha/_gestao_lista.html:41` — `{% if abre_pessoa %}` dentro do bloco C5 | `{% if l.c5 %}` | `test_i_sem_ver_cadastro_frase_sem_endereco` |
+
+Mordida efetiva dos oito mutantes [nao verificado].
+
+**PERGUNTAS DE LEI: 0**
 
 ## 31/12 01:23 · sessao 17ee2626e2fb · PILULA-UMA-MEDIDA · leitura · origem=Code
 
@@ -1987,57 +2054,4 @@ A troca de nome mantém a guarda contra novas consultas diretas ao modelo. O sel
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 00:23 · sessao 4a3b18cfcbbf · O280 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/ponto/calculador/pausa_janela.py:121
-
-Cura construída na cópia, pendente de certificação.
-
-### Decisões
-
-- **P-1:** pendência e desconto consultam o mesmo limiar legal. `app/ponto/calculador/pausa_janela.py:121-127`
-- **P-2:** pausa fixa sem confirmação gera pendência na célula do vínculo vigente, preservando os controles sem célula e com célula alheia. `app/ponto/calculador/pausa_janela.py:87-88`
-- **P-3:** os trechos trabalhados são somados em `timedelta`, com conversão única para minutos. `app/ponto/calculador/pausa_janela.py:121`
-- **P-4:** somente os dois arquivos autorizados aparecem no diff.
-
-### REDs pela regra
-
-Casos acrescentados a `V3PausaJanelaTest.test_casos_da_lei`.
-
-| RED | Motivo do vermelho na BASE | Resposta esperada e controle |
-|---|---|---|
-| B1 | Pendência sem consultar o piso legal. `pausa_janela.py:85` | 210 sem pendência. 300 com pendência. `test_o280_bateria_da_lei.py:6668-6670` |
-| B2 | Pendência restrita à duração declarada. `pausa_janela.py:85` | 540 com pendência. Ata confirmada, 480 sem pendência. `test_o280_bateria_da_lei.py:6671-6676` |
-| B3 | Soma de 240,00000000000003 aciona desconto indevido. `pausa_janela.py:116` na BASE | 240 sem desconto. Um segundo adicional, 180 + 1/60. `test_o280_bateria_da_lei.py:6677-6678` |
-
-### Quatro defeitos a plantar
-
-Todos em `app/ponto/calculador/pausa_janela.py`.
-
-| Linha | Trecho literal | Troca | Subcaso que deve cair |
-|---|---|---|---|
-| 123 | `if pausa_pendente and exige_pausa:` | `if pausa_pendente:` | B1 curta |
-| 88 | `(fonte_cadastro == 'duracao declarada' or cel.escala_geradora_id == ec.pk)` | `(fonte_cadastro == 'duracao declarada')` | B2 vazia pendente |
-| 121 | `sum((z-a for i in parte for a, z, _ in resultado[i].trabalho), timedelta()) / timedelta(minutes=1)` | `sum(resultado[i].minutos_trabalho for i in parte)` | B3 exatas |
-| 127 | `if duracao and exige_pausa:` | `if duracao and exige_pausa == 60:` | B3 acima |
-
-### Teto medido
-
-`git diff --numstat HEAD`
-
-```text
-14  3  app/ponto/calculador/pausa_janela.py
-16  0  app/ponto/tests/test_o280_bateria_da_lei.py
-```
-
-**Produto 14/15. Teste 16/30.** `git diff --check HEAD` passou. [nao verificado]
-
-Caso de origem preservado na tabela, com 654 minutos e pausa batida de 60 minutos. `app/ponto/tests/test_o280_bateria_da_lei.py:6627`
-
-A BASE já prevê uma pendência de HE pelos três minutos fora da janela. `app/ponto/calculador/pausa_janela.py:114`. Ausência de qualquer pendência na origem [nao verificado].
-
-Suíte, RED executado, morte dos mutantes e igualdade dos valores pagos [nao verificado]. [nao verificado]
-
-**PERGUNTAS DE LEI: 0**
-
-_9061 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9062 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

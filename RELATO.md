@@ -1,7 +1,9 @@
 AVISO: CLEAR devido desde 23:35
+PAREI: ! UNIFORMES-PARTE-2 B3 | espera Ronald -- (01:34 31/12) só esta obra para; as outras seguem. A leitura final aprovou a volta que você deu (final/laudo_f4.md, bloqueia 0). A trava não solta sozinha porque dois commits meus, antigos, da árvore reprovada dizem `OBRA: UNIFORMES`, sem o PARTE-2, e na dúvida ela manda para você. Só você solta, no terminal: `bin/disjuntor.py --rearma-b3 UNIFORMES-PARTE-2 "leitura final aprovada na arvore 853134bdd"`. Sem os dois comandos (este e o da linha de baixo), sobem os elos 1 a 7 do comboio, e esperam Uniformes, Retrato, o marco de hoje no espelho e a lista da Central, que estão por cima deles.
+PAREI: ! RETRATO-POR-EVENTO B3 | espera Ronald -- (01:34 31/12) só esta obra para; as outras seguem. A leitura final aprovou a peça duas vezes (final/laudo_2.md e final/laudo_3.md, bloqueia 0). A trava soltou a árvore da primeira leitura, e cinco arquivos de peças de baixo mudaram depois; o diff da obra é o mesmo, byte a byte. Só você solta a árvore nova, no terminal: `bin/disjuntor.py --rearma-b3 RETRATO-POR-EVENTO "leitura final aprovada na arvore f0a462704, mesmo diff"`.
+AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 74% antes, 74% depois; detalhe na secao Disco do ESTADO
 
 RESPONDIDA por RESPOSTA-TROCA-DE-POSTO-3112-0055 (a) às 01:10: TROCA-DE-POSTO-SEM-VINCULO | espera Ronald, só a troca de posto que leva a escala; as outras seguem -- (00:49 31/12) a leitura final achou um erro de tela, e a volta da noite já foi usada, com 14 de 20 e 39 de 40: na gaveta do posto, quando vão juntas duas pessoas de mesmo nome, uma com escala e outra sem, as duas trocas gravam certo, mas a tela diz que não gravou. Medi em produção: dos 566 ativos, um nome se repete, em duas pessoas, e hoje elas não estão nessa situação. (a) recomendo: uma linha trocada no programa e uma no teste, dentro dos mesmos 20 e 40; a peça volta às provas e à leitura final, e sobe no comboio seguinte. (b) subir como está, com esse erro na fila. Junto, para você saber: o seu texto diz que a folga lançada à mão segue a pessoa; hoje a troca é recusada, com uma frase, quando há folga à mão a 31 dias ou menos (1 pessoa em 561), porque mudar essa folga de escala mudaria a sequência dos dias. Se preferir de outro jeito, me diga.
-AVISO: DISCO-VIGIA / em 75%, volume do Postgres de prod em 75% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 74% antes, 74% depois; detalhe na secao Disco do ESTADO
 
 RESPONDIDA por REARMA B3 ESMERIL-DA-FABRICA (31/12 00:14:07 por ronald, trilha logs/sessao/disjuntor.log): antes: PAREI: ! ESMERIL-DA-FABRICA B3 | espera Ronald, só o comboio c62; as outras seguem -- (23:32 30/12) o alívio da bateria foi aprovado na leitura final (0 bloqueios, 7 de fila), com 20 de 20 defeitos pegos e 200 de 200 linhas. A trava continua fechada porque conta também três leituras antigas do Codex, de 16, 19 e 23/12, de outras fatias da mesma obra, e com três dessas só o rearme do Ronald abre. A suíte e a bateria do c62 já andam; a subida espera o rearme.
 
@@ -20169,6 +20171,14 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 01:33:53 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:114dce6eed (1854 car., na trilha privada)
+
+**31/12 01:32:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:94fbd65b25 (1388 car., na trilha privada)
+
+**31/12 01:31:29 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b9ce12d62d (816 car., na trilha privada)
+
+**31/12 01:30:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:10cf2123a3 (978 car., na trilha privada)
+
 **31/12 01:01:20 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d6492e6c43 (641 car., na trilha privada)
 
 **31/12 01:00:41 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f6c3865228 (3508 car., na trilha privada)
@@ -31177,3 +31187,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:19 COMBOIO ÚNICO c61u: onze peças do c61, c63c e c64, uma suíte e uma bateria; a bateria larga quando o ensaio da madrugada acabar, perto de 02:50, e, se o topo não estiver verde até 03:20, sobe o maior trecho que estiver
 - 01:23 colhido PILULA-UMA-MEDIDA dossie_modelo/r.rc (01:23 rc=0) -- zero pergunta de lei; cabe em 96 de 100 e 147 de 160; duas classes novas (campo e tabela), porque mudar a `hx-table` mexeria em 60 telas; o item (6), a lista das outras 20 telas com o que cada uma tem fora do modelo, está na seção 11 do dossiê
 - 01:25 colhido CENTRAL-DE-ACAO-LISTA-F5 c64/montagem/r.rc (01:25 rc=0) -- montagem das quatro peças de cima, 24 de 24 conferências verdes; a suíte do topo do comboio único entra na pista3
+- 01:29 RETRATO-POR-EVENTO: leitura final curta aprovou a árvore nova (laudo_3, bloqueia 0, fila 1); a mensagem do merge dizia dezoito defeitos e são dezessete, corrigida; a trava só conhece a árvore antiga, então pedi o rearme ao Ronald
+- 01:33 colhido VINCULAR-UI c63c/volta/r.rc (01:30 rc=0) -- suíte inteira do comboio de sete elos verde: 23.640 testes em 1.695 s; é o recuo garantido do comboio único
+- 01:33 colhido O280 r_f4e/r.rc (01:30 rc=1) -- código certo verde (892 e 1.059 testes) e 31 de 32 defeitos pegos; o d31 é equivalente (o previsto de dia trabalhado com marcos nunca é zero, app/escala/utils.py:2505-2515), razão em r_f4e/equivalente_por_que.md; a prova do dinheiro segue armada para depois das 04:32
+- 01:33 UNIFORMES-PARTE-2: leitura final curta aprovou a árvore nova (laudo_f4, bloqueia 0, fila 2); acertei na mensagem do merge a conta de defeitos (16 de 17) e a receita de volta, que derrubaria a cópia da noite
+- 01:34 UNIFORMES-PARTE-2: a trava B3 não solta com o laudo aprovado, porque a árvore reprovada f01765ea também está em 1834d397d e cb5903271, commits meus que dizem OBRA: UNIFORMES; não mexi nas referências, pedi ao Ronald
