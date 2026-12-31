@@ -1,7 +1,50 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 17:58** · publicado em **31/12/2026 17:58** (UTC-3)
+> Ultima resposta processada: **31/12/2026 17:59** · publicado em **31/12/2026 18:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 17:59 · sessao fae02d9c10cc · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED | onde: app/chamados/tests/test_contract_filtros_painel.py:29
+
+```python
+        disparos = [t for t in re.findall(r'<[a-z][^<]*>', self._html()) if 'hx-include=' in t or (re.search(r'hx-(get|post)=', t) and re.search(rf'hx-target="#lista-chamados"|hx-\w+="{reverse("chamados:painel_gestao")}[?"]', t))]
+```
+
+- Diff: uma linha substituída, conforme o teto (`:29`).
+- Contagem exigida: quatro disparadores (`:41`).
+- Prova isolada: botão plantado detectado, com sete filtros faltantes (`:29-35`).
+- Mutante: remover `'hx-include=' in t or` faz o quinto botão escapar (`:29`).
+
+Teste com página renderizada [nao verificado]. [nao verificado]
+
+## 31/12 17:59 · sessao def2acd5e27c · UNIFORMES · leitura · origem=Code
+
+RESUMO: duas lacunas de teste guardado, com provas executadas verdes | proximo: seguir | onde: CLAUDE.md:166-174 [nao verificado]
+
+**1. MESMA CLASSE? SIM.**
+
+- Anterior: “Prova dos 60 pedidos perdida” e “Prova de compatibilidade retirada”. (x_2_leitura_anterior.md:5-6)
+- Nova: “A prova dos 60 pedidos continua ausente” e “A prova do endereço legado continua ausente”. (x_1_leitura_nova.md:5-6)
+
+**2. Os itens (2) e (6) estão cumpridos e provados? SIM.**
+
+- Item (2): abertos sem paginação no servidor e fora do paginador do navegador. A suíte conserva a conferência de 502 pedidos, ordem, agrupamento e consultas constantes. (views_uniformes.py:101-108; lista.html:17; hasner-table.js:360-365; test_uniformes.py:254-286) [nao verificado]
+- Item (6): o endereço legado é adaptado, e o contexto segue pelas pílulas e gavetas. A suíte conserva a conferência do Referer, formulário, filtros e Separar. (respostas.py:32-48; views_uniformes.py:33-36,77-90; lista.html:5-11,23-26; test_uniformes.py:353-369; test_smoke_uniformes_pessoa.py:36-46) [nao verificado]
+- Os 21 testes antigos passaram sobre o produto de hoje. O placar atual registra 251 testes verdes e três mutantes detectados. (x_4_prova_executada.txt:1-11; x_5_placar_de_hoje.txt:1-4) [nao verificado]
+- Ficam sem teste guardado a visibilidade dos 60 pedidos, a travessia da posição 50, a soma dos rowspan, a autoria nesse cenário e a propagação específica de `next=/` pelas pílulas e gaveta. (x_1_leitura_nova.md:5-6) [nao verificado]
+
+**3. Risco hoje?** Nenhum erro demonstrado por essas ausências. Uma alteração futura poderia voltar a cortar blocos ou perder a origem legada sem ser detectada. (hasner-table.js:287-304; respostas.py:38-48; x_4_prova_executada.txt:1-11). Ocorrência em produção [nao verificado].
+
+**4. DECISÃO (i).** Sobe como está, com os dois testes na fila `UNIFORMES-P2-FILA`. (app/docs/BACKLOG.md:3593; CLAUDE.md:166-174)
+
+O impacto informado é de quatro colaboradores, zero minutos e nenhuma competência, com abertura expressamente autorizada pelo dono. (x_3_aval.txt:3)
+
+Teto respeitado segundo os anexos, 54/70 e 120/120. (x_1_leitura_nova.md:14). Fotos, preservação dos nove pedidos reais e demais portões do comboio [nao verificado].
+
+**DECIDIDO PELA LEI 7b, PRINCIPIO**, CLAUDE.md:162-178. Os dois achados seguem para a fila, satisfeitos os demais portões de pouso. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 17:58 · sessao ebe42b309c16 · PILULA-UMA-MEDIDA · verificador · origem=Code
 
@@ -471,83 +514,4 @@ Outros candidatos com tamanho dependente do conteúdo [nao verificado]:
 
 Diff entregue na cópia, conforme `git status --short`, restrito ao selo solicitado.
 
-## 31/12 17:18 · sessao dee2d150aabf · SENHA-ERRADA-MEDE-O-LIMITE · verificador · origem=Code
-
-RESUMO: encerra | mesma classe: sim | proximo: registrar a medida existente em aviso | onde: CLAUDE.md:279
-
-**A — Comparação dos laudos**
-
-1. Sim. «A medida pode segurar a entrada» → «Os 300 ms não limitam a medida inteira». app/core/credenciais.py:78–92.
-2. Sim. «Expurgo mesmo quando a métrica falha» e «Repetição do cálculo perde dados» → «Expurgo ainda pode destruir dados necessários». app/inteligencia/management/commands/calcular_metricas.py:39–69.
-3. Sim, classe de sigilo. «Sigilo previsto no contrato incompleto» → «IP em claro na auditoria». app/core/auditoria.py:18–22.
-4. Não. «Username literal na auditoria» → «Regressão na busca livre da auditoria». A primeira falha é de sigilo, a segunda é de busca. app/core/views.py:74,735.
-5. Não. «Conta bloqueada pode entrar na medida durante reativação concorrente» → «Prova perdida entre cascas». São problemas distintos. app/core/credenciais.py:80; app/core/tests/test_medida_login.py:128–131.
-
-**B/C — Impacto e decisão por achado (CLAUDE.md:166–171)**
-
-1. **Fila.** Na amostra, 174 recusas e 413 acertos em oito dias, aproximadamente 73 entradas por dia potencialmente sujeitas ao acréscimo de tempo. Pessoas efetivamente afetadas [nao verificado]. app/docs/RELATO.md:344.
-   Os 600 ms estimam duas instruções. O custo transacional não está limitado por essa soma. A hipótese de recusa adicional perante os 30 segundos do servidor permanece [nao verificado]. app/core/credenciais.py:78–92; app/gunicorn.conf.py:21.
-
-2. **Bloqueia.** O cron previsto roda diariamente, sem janela explícita. Quantidade de passadas manuais [nao verificado]. app/config/crons.py:460.
-   A hipótese falha porque repetir uma janela antiga pode sobrescrever um snapshot correto com contagem incompleta, silenciosamente. O expurgo autorizado não autoriza publicar uma contagem incorreta. app/inteligencia/tests/test_command_metricas.py:80–94; app/inteligencia/metricas.py:47–57.
-
-3. **Improcedente.** A amostra contém 349 entradas pelo site e 12 trocas concluídas. A frequência de consulta desses registros [nao verificado]. x_3_contrato.md:7–16.
-   O administrador autorizado vê o IP na coluna própria. E5 exige sua gravação e a tabela nova pseudonimiza a origem. A hipótese procede. app/templates/core/log_auditoria.html:74; app/core/tests/test_trilha_com_contexto.py:55–57; app/core/credenciais.py:81–92.
-
-4. **Bloqueia.** O administrador perde a busca por username nas novas descrições. Frequência de buscas e pessoas atingidas [nao verificado]. app/core/views.py:74,728–735.
-   Desligados ficam fora do seletor porque ele exige `is_active=True`. A busca local ainda encontra registros entre os 500 carregados. Perde-se a pesquisa completa por username de contas inativas. É regressão da volta. app/core/views.py:748–751; app/colaboradores/services/desligamento.py:251; app/static/js/hasner-table.js:233–245.
-
-5. **Bloqueia pela prova faltante.** São 140 recusas pelo aplicativo na amostra, em média 17,5 por dia. Quantas correspondem a contas conhecidas [nao verificado]. x_3_contrato.md:7–14.
-   O denominador dois passa mesmo se a tentativa pelo aplicativo estiver ausente, pois admin e site já fornecem duas contas. app/core/tests/test_medida_login.py:127–131.
-   **A troca proposta também remove o próprio POST.** O `get` ficaria sem registro. A troca que preserva ambas as provas na mesma linha é esta. app/core/tests/test_medida_login.py:128.
-
-   ```python
-   self.assertEqual((self.post('/api/auth/login/').status_code, TentativaEntrada.objects.values_list('conta_id', 'empresa_id', 'resultado').get(porta='app')), (401, (self.usuario.pk, self.empresa.pk, 'errada')))
-   ```
-
-**D — Destino**
-
-A escolha técnica cabe à PARADA 5. Corrigir um bloqueio confirmado exige cura e nova verificação. A lei não dispensa esse rito por ser uma linha de teste. .claude/skills/paradas-e-avais/SKILL.md:40–45; .claude/skills/cura-e-selos/SKILL.md:44–50.
-
-Com o teto de uma volta consumido, permanecem os bloqueios 2, 4 e 5. Encerrar pela saída existente do aviso, preservando a medida de 174 recusas em 41 redes. CLAUDE.md:273–284; app/docs/RELATO.md:344.
-
-Execução dos testes e contagem independente do diff [nao verificado]. [nao verificado]
-
-## 31/12 17:17 · sessao c59e0e098e03 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar os REDs e conferir o teto | onde: app/chamados/tests/test_central_filtro.py:127
-
-**Construção entregue**
-
-- **F-1** — Classe `hx-filtro-uma-linha` aplicada à grade, com uma única regra CSS zerando a margem dos rótulos filhos diretos. `app/templates/core/_filtro_campos.html:31`, `app/static/css/hasner-ponto.css:349`.
-- **F-2** — Regra geral e grade antiga preservadas. `app/static/css/hasner-ponto.css:303`, `app/templates/core/_filtro_campos.html:42`.
-- **F-3** — Exigência alterada de `<3` para `<1`, na mesma linha. `app/chamados/tests/test_central_filtro.py:127`.
-- **F-4** — `medirLista()` centralizada em `marcarFio`. O painel perdeu uma linha. `app/templates/chamados/painel_gestao.html:431-434`.
-
-**Ordem do fio**
-
-- Abertura com leitura: abre o painel, ajusta a margem, mede e recompõe a posição da lista. Sem leitura, o `ResizeObserver` cuida da medida. `painel_gestao.html:428-434,459-464`.
-- Fechamento: captura a origem, fecha o painel, restaura a margem, limpa o destaque, mede e recompõe a posição. `painel_gestao.html:517-522,431-434`.
-
-**Consumidores**
-
-A Central ativa `uma_linha` em produção (`app/chamados/views.py:876`). O Vincular exercita esse modo no teste de identidade (`app/chamados/tests/test_central_filtro.py:52`). Sua view utiliza a grade antiga (`app/colaboradores/views.py:147-149`).
-
-**Teto**
-
-| Contagem por linhas adicionadas | Produto | Testes | [nao verificado]
-|---|---:|---:|
-| BASE | 170 | 188 |
-| Entrega | 170 | 188 |
-| Teto informado | 124 | 188 |
-
-O comando indicado apurou 170 linhas de produto já na BASE, divergindo das 74 informadas. A volta acrescentou saldo zero à contagem acumulada.
-
-**Mutantes para o RED-CERTO**
-
-1. Trocar `margin-bottom: 0` por `margin-bottom: 3px` em `app/static/css/hasner-ponto.css:349`. Deve cair `test_linha_tab_foco_e_equipe` nas duas larguras, pela diferença de 3 px observada no anexo.
-2. Trocar `if (leitura) marcarFio(origem, leitura.topo);` por `medirLista(); if (leitura) marcarFio(origem, leitura.topo);` em `app/templates/chamados/painel_gestao.html:464`. Deve cair `CentralEmJavascriptTest` com `ReferenceError`, pois o recorte exclui a definição de `medirLista` (`app/folha/tests/test_os6_botao_do_dia_c6.py:207`).
-
-Diff entregue na cópia, sem commit. `git diff --check` limpo. Suíte e execução dos mutantes [nao verificado]. [nao verificado]
-
-_2652 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2654 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

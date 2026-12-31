@@ -32169,3 +32169,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 17:57 colhido UNIFORMES verif_arruma3/r.rc (17:56 rc=0): segurou os mesmos dois pontos de teste; faltou eu mandar a prova r_antigas3, que passou nos dois; o laço decide em laco_arruma
 - 17:57 LACO UNIFORMES: segunda leitura seguida que segura; Codex compara as duas e decide, agora com a prova executada
 - 17:57 colhido VINCULAR-UI r_filtro3/r.rc (17:56 rc=1): 16 grupos do código certo verdes e os 12 defeitos pegos; o rc=1 é o rótulo de v9 e v10, em que a minha lista só tem o começo do nome (test_); os dois caem em test_posto_sai_do_recorte_ao_fechar, que é o teste deles
+- 17:59 colhido RESPOSTA-CENTRAL-PECA-2-3112-1800 r.rc (17:58 rc=0): conferência feita; construtor_filtro4 larga com ela
+- 17:59 colhido VINCULAR-UI r_filtro3/r_julgada.rc (17:58 rc=0): os 28 grupos relidos com o nome inteiro do teste, nenhum fora
+- 17:59 colhido PILULA-UMA-MEDIDA verif_gaveta2/r.rc (17:58 rc=0)
+- 17:59 LACO PILULA-UMA-MEDIDA: a segunda leitura da gaveta da ausência fechou 2 dos 4 e segura 2 (resposta atrasada por cima do GPS; foco ao fechar pela Folha); Codex decide em laco_gaveta
