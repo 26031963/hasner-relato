@@ -20191,6 +20191,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 07:27:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6621b4ed31 (747 car., na trilha privada)
+
 **31/12 07:08:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a0c551a5d0 (337 car., na trilha privada)
 
 **31/12 06:16:28 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9c39ee43eb (1074 car., na trilha privada)
@@ -31471,3 +31473,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 07:19 DESPACHO GESTAO-DE-CAMPO-PAGINA-UNICA-F4: volta curta -> Codex construtor
 - 07:24 medido PILHA-DA-BATIDA-RECALCULO-INLINE, manhã de 31/12: 20 de 130 acima de 4 s das 06:50 às 07:10, pior 14,0 s; ontem 14 de 111 e 9,3 s; aviso no topo; repetir em 01/01
 - 07:24 medido RESOLVER-MOSTRA-A-CAUSA, depois da subida: abrir a pessoa 0,82 s no meio (14), quadro da escala 0,26 s (6); aviso no topo
+- 07:28 colhido O280 bloco_2/confere/r.rc (07:27 rc=0) -- de dez perguntas sobra UMA (onde se desconta a pausa sem horário quando há hora extra à noite); a 5 abre; a 6 cabe em 93 de 120 com o dia misto adiado; a 7 pede 170 de produto contra 150
+- 07:28 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_lugar1/r.rc (07:27 rc=0) -- peça 1 construída, 75 de 75 e 150 de 150; vai para a árvore do c65e, prova, releitura e fotos
+- 07:28 PUXADA O280 fatia 5 -> vaga de construtor; PUXADA CENTRAL-DE-ACAO-LISTA-F5 conversa em 1 segundo -> vaga de construtor
+- 07:29 DESPACHO CENTRAL-DE-ACAO-LISTA-F5 peça 1: leitura -> Codex | prova com 14 defeitos -> pista (r_lugar1) | fotos -> depois da prova
