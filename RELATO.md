@@ -20229,6 +20229,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 17:15:06 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:14e2f7d139 (43 car., na trilha privada)
+
+**31/12 17:14:59 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:14e2f7d139 (43 car., na trilha privada)
+
+**31/12 17:14:53 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:14e2f7d139 (43 car., na trilha privada)
+
 **31/12 16:34:12 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:688ada58e4 (255 car., na trilha privada)
 
 **31/12 16:29:23 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:130082c204 (970 car., na trilha privada)
@@ -32087,3 +32093,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 17:06 colhido PILULA-UMA-MEDIDA r_gaveta2/r.rc (17:05 rc=1): cinco defeitos pegos por conferência própria (g1, g3, g4, g7, g9); o código certo para na espera do painel nas quatro telas, então g2, g5, g6 e g8 não valem; diagnóstico em diag_gaveta
 - 17:07 colhido VINCULAR-UI r_filtro1s/r.rc (17:06 rc=1): os dois caem de novo sozinhos; o R41_R45 cai numa largura diferente a cada vez, medindo com e sem as peças (r41_com e r41_sem, 3 vezes cada); o posto que sai do recorte tem diagnóstico em diag_posto
 - 17:10 colhido PILULA-UMA-MEDIDA diag_gaveta/r.rc (17:09 rc=1): a gaveta está certa; o teste mede a borda contra a largura com a barra de rolagem; segue em diag_gaveta2
+- 17:11 colhido VINCULAR-UI r41_com/r.rc (17:11 rc=1): com as peças, 1 queda em 3
+- 17:13 colhido PILULA-UMA-MEDIDA diag_gaveta2/r.rc (17:13 rc=0): o caminho inteiro da gaveta verde a 1920 e a 1366, nas duas cascas
+- 17:13 PUXADA PILULA-UMA-MEDIDA -> construtor_gaveta_v na fila do Codex, volta única, com V-1 a V-8
+- 17:14 colhido VINCULAR-UI r41_sem/r.rc (17:14 rc=1): sem as peças cai igual; não é efeito delas, é corrida do próprio teste
+- 17:15 colhido VINCULAR-UI diag_posto/r.rc (17:14 rc=1)
