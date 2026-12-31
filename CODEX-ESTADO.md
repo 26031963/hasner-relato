@@ -1,7 +1,134 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 09:04** · publicado em **31/12/2026 09:12** (UTC-3)
+> Ultima resposta processada: **31/12/2026 09:16** · publicado em **31/12/2026 09:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 09:16 · sessao 39a9a6803194 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar REDs e mutantes | onde: app/chamados/services/fio.py:734
+
+- **V-1:** carga preguiçosa dentro da proteção existente, com registro de exceção. `fio.py:734-747`.
+- **V-2:** órfãos inicializados como falsos e calculados dentro do `try` do desenlace. `fio.py:803-835`.
+- **V-3:** prova às 17:59:59 e 18:00:01, atravessando o horário de encerramento durante a montagem. Prevista verde na BASE pela passagem do instante em `explicador.py:209`. Execução [nao verificado]. `test_conversa_em_lote.py:188-205`. [nao verificado]
+- **V-4:** GET com três chamados, mensagem e três botões, sob cada falha injetada. Preserva a seção não afetada. `test_conversa_em_lote.py:260-269`.
+
+**Teto conferido por `git diff --numstat HEAD`**
+
+- Produto: 12/20 entradas.
+- Teste: 26/26 entradas. Arquivo de 285 para 289 linhas (+4). [nao verificado]
+
+**Defeitos para plantar**
+
+1. **V-1** — `fio.py:668`: trocar `batidas_explicador = None` por `batidas_explicador = explicador.carga_batidas_do_explicador(_disputa_por_pk, perguntas_por_disputa) if com_explicacao else {}`.
+2. **V-2** — `fio.py:805`: mover o `try:` para depois de `ch.orfao_regularizavel = _orf(ch, turnos_por_dia=turnos_por_dia)`, desindentando o cálculo.
+   - Ambos devem derrubar o respectivo subteste de `test_RED_orfao_uma_vez_por_cartao_e_turnos_uma_vez_por_dia`, linha 262, pela propagação da exceção no GET.
+3. **V-3** — `fio.py:742`: trocar `cargas=cargas` por `cargas=None`.
+   - Deve derrubar `test_RED_explicador_turnos_do_mes_e_paridade`, linha 204, pela leitura após as 18h.
+
+Diff entregue na cópia, sem commit. Sintaxe e `git diff --check` conferidos. Suíte, REDs e mutantes [nao verificado]. [nao verificado]
+
+## 31/12 09:13 · sessao c8b03e4c3525 · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED, suíte e mutantes | onde: app/ponto/calculador/noturno.py:110
+
+Construção entregue na cópia da O280, sobre a BASE `091fe8f7fbea643c541566f44f3d22ccb86c5476`, com a porta nova ligada ao DIFF. Certificação dos resultados [nao verificado].
+
+O caso de origem exige **480 minutos trabalhados, 480 noturnos, 548,571428 legais e 60 de HE50 noturna**. A resposta está escrita no RED `test_v3_noturno_dos_julgados.py:89`.
+
+## Teto
+
+Contagem das linhas acrescentadas, incluindo os dois arquivos novos.
+
+| Arquivo | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| `noturno.py` | 162 | |
+| `dia_e_pares.py` | 3 | |
+| `diff_calculador.py` | 5 | |
+| `test_v3_noturno_dos_julgados.py` | | 167 |
+| `test_s5b_porta_unica.py` | | 1 |
+| `test_v3_cadastro_por_dia.py` | | 4 |
+| `test_o280_bateria_da_lei.py` | | 8 |
+| **Total** | **170/170** | **180/180** |
+
+Os sete arquivos passaram pela leitura sintática AST. Execução da suíte, RED e mutantes [nao verificado], conforme o rito solicitado. [nao verificado]
+
+## N-1 a N-13
+
+| Decisão | Implementação |
+|---|---|
+| N-1 | Porta exclusiva em `noturno.py:110`, chamada em `diff_calculador.py:95`. |
+| N-2 | Janela unificada por jornada, com prorrogação e interseção temporal. `noturno.py:27-39,142-144`. |
+| N-3 | Transporte da identidade publicada pelo juiz. `dia_e_pares.py:51`, `noturno.py:127-129`. | [nao verificado]
+| N-4 | Trabalho admitido e base autorizada tratados pelas respectivas geometrias. `noturno.py:53-61`. |
+| N-5 | Conversão única de 8/7 e tratamento da lacuna convencional fora do 12x36. `noturno.py:145-149`. |
+| N-6 | Recuo pelos trechos trabalhados, com transbordo e classes separadas. `noturno.py:87-107`. |
+| N-7 | Pausa por duração descontada primeiro do diurno mais antigo. `noturno.py:42-50`. |
+| N-8 | Consumo da decisão de tolerância da fatia 5 para valorar a volta da pausa. `noturno.py:133-141`. |
+| N-9 | Cota dos casos determinados e causas para as demais situações. `noturno.py:64-84,150-153`. |
+| N-10 | Consumo do julgamento existente da pausa indenizável. `pausa_janela.py:82`, `test_v3_noturno_dos_julgados.py:111`. |
+| N-11 | Aviso de cadastro para folga-feriado no 12x36 com dobra. `noturno.py:154-155`. |
+| N-12 | Grandezas indeterminadas acompanhadas de causa. `noturno.py:114-137,156-161`. |
+| N-13 | Inclusão da porta no selo de exclusividade. `test_s5b_porta_unica.py:66-84`. |
+
+## RED-CERTO
+
+O motivo comum do vermelho na BASE é a ausência da porta importada por `test_v3_noturno_dos_julgados.py:14`. A execução desse vermelho permanece [nao verificado].
+
+| Caso | Regra que o RED exige | Onde |
+|---|---|---|
+| B01 | HE noturna prorrogada de 60 min | `test_v3_noturno_dos_julgados.py:89` |
+| B02 | Pausa anterior às 05h preserva a prorrogação | `test_v3_noturno_dos_julgados.py:90` |
+| B03 | Retorno tolerado, 360 min noturnos | `test_v3_noturno_dos_julgados.py:91` |
+| B04 | Cinco minutos tolerados, HE zero | `test_v3_noturno_dos_julgados.py:92` |
+| B05 | Seis minutos extraordinários integrais | `test_v3_noturno_dos_julgados.py:93` |
+| B06 | Dez minutos tolerados no dia | `test_v3_noturno_dos_julgados.py:94` |
+| B07 | Onze minutos extraordinários integrais | `test_v3_noturno_dos_julgados.py:95` |
+| B08 | Entrada e cauda preservadas no noturno | `test_v3_noturno_dos_julgados.py:96` |
+| B09 | HE de 180 min distribuída pelo trabalho | `test_v3_noturno_dos_julgados.py:97` |
+| B10 | Janela estrita no 12x36 CLT | `test_v3_noturno_dos_julgados.py:106` |
+| B11 | 420 min legais e 420 de HE100 noturna | `test_v3_noturno_dos_julgados.py:107` |
+| B12 | Prorrogação convencional e hora simples | `test_v3_noturno_dos_julgados.py:108` |
+| B13 | Dúvida cadastral no fator legal | `test_v3_noturno_dos_julgados.py:109` |
+| B14 | União sem duplicação, 1.380 min noturnos | `test_v3_noturno_dos_julgados.py:110` |
+| B15 | Pausa indenizável preserva 540 min | `test_v3_noturno_dos_julgados.py:111` |
+| B16 | Pausa diurna mais antiga, HE noturna zero | `test_v3_noturno_dos_julgados.py:112` |
+| B17 | Aberto, par relâmpago e cadastro indeterminado | `test_v3_noturno_dos_julgados.py:124` |
+| B18 | Fator e identidade por dia do vínculo | `test_v3_noturno_dos_julgados.py:128`, `test_v3_cadastro_por_dia.py:78` |
+| B19 | Ausência de trabalho entre 00h e 05h | `test_v3_noturno_dos_julgados.py:132` |
+| B20 | Dobra indeterminada com aviso cadastral | `test_v3_noturno_dos_julgados.py:137` |
+| F4d | HE50 noturna de 60 min pela nova porta | `test_o280_bateria_da_lei.py:4521` |
+
+As provas de repetibilidade, limites, ordem das marcas, independência do previsto, consultas para 1 e 30 pessoas, identidade e transbordo estão em `test_v3_noturno_dos_julgados.py:82,141,151,157,164`.
+
+## Dez defeitos a plantar
+
+Mutantes especificados para execução pelo verificador.
+
+| G | Trecho literal | Troca do mutante | RED que deve cair |
+|---|---|---|---|
+| 1 | `noturna = _medida(_dentro(cortes,janela))` — `noturno.py:103` | Usar `_janela(_unir(cortes), True)` como janela da HE. | B01 e B12 |
+| 2 | `for a,z in reversed((*anteriores,*_dentro(base,((e,s),)))):` — `noturno.py:94` | Substituir o recuo por interseção com `(s-timedelta(minutes=x50+x100), s)`, prescindindo do transbordo. | B01 e B09 |
+| 3 | `janela = _janela(trabalho,c.cct.prorrogacao_pos5h)` — `noturno.py:57` | Calcular por trecho, conservando a prorrogação somente no primeiro. | B02 e B09 |
+| 4 | `if p.tolerada and extra <= sum(abs(d) for _,d in p.variacoes):` — `noturno.py:78` | Trocar a condição por `sum(abs(d) for _,d in p.variacoes) <= 10`. | B05 |
+| 5 | `extra = max(0,_medida(base)-previsto-intra.devolucao)` — `noturno.py:77` | Subtrair ainda 10 minutos. | B07 |
+| 6 | `n = _medida(_dentro(trabalho,janela))` — `noturno.py:144` | Trocar `trabalho` por `base`. | B08 |
+| 7 | `legais = n if c.cct.hora_reduzida_afastada else n*8/7` — `noturno.py:145` | Aplicar sempre `n*8/7` e retirar a guarda de lacuna cadastral da linha 147. | B11 e B13 |
+| 8 | `return _dentro(((inicio,fim),), _unir(janelas))` — `noturno.py:39` | Retornar janelas individuais recortadas, retirar sua união na linha 143 e somar suas interseções individualmente na linha 144. | B14 |
+| 9 | `and not getattr(te, 'intervalo_indenizavel', False)` — `pausa_janela.py:82` | Remover essa guarda. | B15 |
+| 10 | `_dentro(trabalho, ((zero,cinco),))` — `noturno.py:36` | Trocar por `inicio < cinco and fim > zero`. Adicionalmente, agrupar por `dia` na linha 127 reproduz a perda da identidade. | B19 e prova de identidade da linha 157 |
+
+A captura efetiva dos dez mutantes permanece [nao verificado].
+
+## Limites cadastrais e de composição
+
+- A hora simples fora do 12x36 permanece sem representação geral no cadastro. A porta declara a grandeza legal indeterminada quando recebe essa lacuna convencional. `core/regua_cct.py:501-503`, `noturno.py:147-149`.
+- B16 usa a premissa sintética de redução mantida. A aplicabilidade dessa combinação em cadastro real [nao verificado]. `test_v3_noturno_dos_julgados.py:112`.
+- Feriados, folgas, crédito, compensação, classes acima de 120 minutos e cotas ainda indeterminadas ficam para a fatia 8. B09, B10 e B11 provam a interseção quando recebem as cotas expressas. `noturno.py:64-84`, `test_v3_noturno_dos_julgados.py:101,106-107,116`.
+- A autorização do trabalho de construção encontra-se refletida na porta exclusiva e no seu selo. Impacto nos valores pagos em produção [nao verificado]. `diff_calculador.py:95`, `test_s5b_porta_unica.py:66-84`.
+
+**LEI-AKITA:** origem `noturno.py:110`, testemunhas `dia_e_pares.py:51`, `pausa_janela.py:121`, `pontualidade.py:123` e `cadastro.py:91`, RED `test_v3_noturno_dos_julgados.py:87`, leitor `diff_calculador.py:95`. Juízes novos, zero. Padrão Single Source of Truth.
+
+**PERGUNTAS DE LEI: 0.**
 
 ## 31/12 09:04 · sessao beb97411c8a2 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -818,59 +945,4 @@ Peço **uma última volta autorizada** para B. Estimativa do esboço: 28 linhas 
 
 Não encontrei seis linhas de produto e treze de teste demonstravelmente dispensáveis. Eliminar espaçamento para cumprir o teto seria economia artificial. As demais reduções seguras dependem da troca de desenho. Execução das provas e teto do novo diff [nao verificado]. [nao verificado]
 
-## 31/12 08:26 · sessao 1a950ea1fa2a · - · - · origem=Ronald (tmux)
-
-- **HL27:** destino e explicação corretos. O botão bloqueia inicialmente, embora a prova de entrega possa existir. A assinatura impede substituição do documento, mas alteração de minutos ou TXT permanece [nao verificado]. `app/templates/holerite/meus.html:22–35,49–55`, `app/holerite/views.py:1491–1554,1169–1183`.
-- **HL31:** divergência do CSV confirmada. Retirar a afirmação sobre ninguém ter acessado, pois os registros de acesso não foram fornecidos. Consumo externo [nao verificado]. `app/holerite/views.py:1077–1100`, `app/holerite/matriz.py:379–380`.
-- **HL07:** ambos corretos. A matriz conta qualquer recibo sem assinatura, enquanto gaveta e barra usam o primeiro recibo. `app/holerite/matriz.py:154–160,252–265`, `app/holerite/views.py:262–307`.
-- **AP12/AP13:** duplicam perguntas já cobertas, mas as coordenadas da API apontam para documentação. Substituir pelas escritas reais em `app/api/views.py:1272–1273,1307–1323`, comparadas a `app/holerite/views.py:1296–1302,1525–1542`.
-- **Contas:** 526 e 334 em outubro conferem. Os zeros de dezembro, janeiro e novembro são universos sem documentos na sonda. `x_5_contas.txt:3–11,35–43`, numeração reconstruída do anexo.
-
-## 31/12 08:21 · sessao 34932d27aa48 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO e medir as 40 conversas | onde: app/chamados/services/fio.py:709
-
-Diff entregue na cópia, sem commit. **73/125 linhas de produto e 102/105 de teste**, contando as 12 linhas do novo `_explicacao.html`. [nao verificado]
-
-## Decisões
-
-| Decisão | Entrega |
-|---|---|
-| M-1 | Pendente. A carga da vida nasce em `juizes.py:2882`, mas o lote devolve somente perguntas e booleanos em `:2894` e `:2734`. Expor essa carga exige alteração fora dos arquivos autorizados. |
-| M-2 | Reutiliza mensagens carregadas, marcos por dia, recusas por fato e o chamado já carregado. `app/chamados/services/declaracao_texto.py:655`, `:666`, `:690`, `app/chamados/services/fio.py:83`. |
-| M-3 | Julga cada órfão uma vez por abertura e compartilha a consulta avulsa de seis dias por data. O reaproveitamento da carga do C6 depende de M-1. `app/chamados/services/fio.py:787`, `app/chamados/services/disputa_emissao.py:806`. |
-| M-4 | Renderiza a explicação uma vez por disputa na abertura. `app/chamados/views.py:1049`. |
-| M-5 | Selo do HTML inteiro com relógio congelado e os casos solicitados. `app/chamados/tests/test_conversa_em_lote.py:152`. |
-| M-6 | Selo de consultas e renderizações com 27 e 54 chamados na mesma disputa. `app/chamados/tests/test_conversa_em_lote.py:249`. |
-
-A retirada de `marcos_do_lote` está fundamentada em `app/chamados/services/raiox.py:213-225`. O corpo de `pergunta_sem_acao_possivel` lê o veredito lavrado ou chama o juiz de fato, sem acessar o parâmetro `marcos`.
-
-## Mutantes para RED-CERTO
-
-Os testes abaixo pertencem a `app/chamados/tests/test_conversa_em_lote.py`. A execução permanece [nao verificado].
-
-| Decisão | Trecho literal → troca | RED |
-|---|---|---|
-| M-1 | Pendente, sem mutante entregue. | [nao verificado] |
-| M-2 | `followups=ch.followups.all()` → `followups=None` | Linha 195 |
-| M-2 | Em `_insumos318`, `marcos_por_dia=marcos_por_dia` → `marcos_por_dia=None` | Linha 195 |
-| M-2 | `aceita_por_fato=aceita_por_fato` → `aceita_por_fato=None` | Linha 195 |
-| M-2 | Retirar o `elif` que reutiliza `p.disputa.chamado` em `fio.py:83`. | Linha 222 |
-| M-3 | `(ch.orfao_regularizavel if com_explicacao else _orf(ch))` → `_orf(ch)` | Linha 230 |
-| M-3 | Em `fio.py:789`, `turnos_por_dia=turnos_por_dia` → `turnos_por_dia=None` | Linha 230 |
-| M-3 | Restaurar `marcos_do_lote([colaborador.pk])` no montador. | Linha 230 |
-| M-4 | `if pk not in explicacoes_html:` → `if True:` | Linha 249 |
-| M-5 | `pk = ch.disputa_obj.pk` → `pk = 0` | Linha 152 |
-| M-6 | `pk = ch.disputa_obj.pk` → `pk = ch.pk` | Linha 249 |
-
-## Conferência
-
-AST, `git diff --check` e recomposição literal do template contra o HEAD passaram. A prova estática preserva integralmente o molde de `app/templates/chamados/partials/modal_fio.html:484`.
-
-Igualdade do HTML recebido, REDs, mutantes, suíte e alcance da meta de 1 s/2 s [nao verificado]. A certificação cabe ao Code e ao opus verificador. [nao verificado]
-
-**LEI-AKITA:** origem em `app/chamados/services/fio.py:709`, mesmos juízes, zero juiz novo. Leitores em `app/chamados/views.py:1045` e `app/chamados/services/fio.py:850`.
-
-**PERGUNTAS DE LEI: 0.**
-
-_2479 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2481 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
