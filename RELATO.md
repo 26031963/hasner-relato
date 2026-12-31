@@ -31071,3 +31071,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:44 c63 largado (suíte, bateria com --pouso e pouso), atrás do c62; a bateria dele não espera o rearme do c62, só a subida
 - 23:47 colhido ACABAMENTO-DO-LAUDO-3012 construtor_2/r.rc (23:45 rc=0) -- última volta em 60 de 60 e 150 de 150, fora 52 trocas de texto; commit e694147b2; prova com 16 defeitos (r_3) e releitura (verif_2) largadas
 - 23:47 DESPACHO ACABAMENTO-DO-LAUDO-3012: releitura da volta -> Codex verificador | leitura final com APROVA-DIFF -> opus, depois da prova verde
+- 23:54 colhido CENTRAL-DE-ACAO-LISTA-F5 r_abre1/r.rc (23:51 rc=0) -- 818 testes verdes e 10 de 10 defeitos pegos em b50528b0d
+- 23:54 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_abre1/r.rc (23:39 rc=0) -- bloqueia 4: contagem e chamados em duas leituras, toque morto no celular, subgrid sem alternativa, teste de estilo curto; a casca do aplicativo não vale, a tela só existe no site
+- 23:54 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: volta 1 de 2 da fatia 1 com os 4 pontos -> Codex construtor (construtor_abre2)
+- 23:55 colhido ACABAMENTO-DO-LAUDO-3012 r_3/r.rc (23:54 rc=0) -- 513 testes verdes e 16 de 16 defeitos pegos em e694147b2
+- 23:55 colhido ACABAMENTO-DO-LAUDO-3012 verif_2/r.rc (23:52 rc=0) -- bloqueia 3, todos do marco de hoje que ainda não chegou e do teste dele; a volta única acabou
+- 23:55 DECIDIDO PELA LEI 7b, ENTRADA-DE-OBRA (5): volta gasta, reduz ao que cabe; saiu só o marco que ainda não chegou, que segue como no ar, e o resto da peça vai à leitura final em 3bd1c8372, com 52 de 60 e 150 de 150 | contestável
+- 23:55 DESPACHO ACABAMENTO-DO-LAUDO-3012: leitura final com APROVA-DIFF -> opus verificador; prova r_4 com 14 defeitos -> pista
+- 23:56 colhido O280 construtor_f4/r.rc (23:51 rc=0) -- fatia 4 em 140 de 140 e 100 de 100, passada para cima da produção sem a fatia 3 (d60a2b3ed); mão única, porque mexe na régua da convenção
+- 23:56 DESPACHO O280: prova da fatia 4 com 20 defeitos e 135 módulos (r_f4) -> pista | leitura da fatia 4 (verif_f4) -> Codex verificador

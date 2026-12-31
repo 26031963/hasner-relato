@@ -1,7 +1,159 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 23:51** · publicado em **30/12/2026 23:51** (UTC-3)
+> Ultima resposta processada: **30/12/2026 23:52** · publicado em **30/12/2026 23:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 23:52 · sessao 63feeebf65c2 · ACABAMENTO-DO-LAUDO-3012 · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 5 | proximo: separar o item 3 da subida e certificar os demais | onde: app/ponto/services/espelho.py:817
+
+## Bloqueios
+
+**B1. O novo leitor viola o contrato do teto temporal.** Sem régua, sem hora ou sem uma das extremidades da jornada, `marco_vencido` devolve `True`. O espelho transforma essa resposta em interrogação, inclusive no dia corrente. O teste existente `test_todo_consumidor_de_marco_vencido_guarda_com_escala_ok` necessariamente reprova o novo chamador pela ausência da guarda. [nao verificado]
+
+`app/ponto/marcos.py:117-153`, `app/ponto/services/espelho.py:813-817`, `app/ponto/tests/test_contract_teto_temporal.py:154-163,197-218`.
+
+**B2. Jornada de 24 horas acusa saída antes do vencimento.** Numa escala 15:00–15:00, às 16:00 do primeiro dia, a saída ainda é prevista para amanhã. Como `alvo < hi` é falso quando os horários coincidem, o espelho mostra `S 15:00?` prematuramente. A casa suporta expressamente jornadas de 24 horas.
+
+`app/ponto/marcos.py:146-149`, `app/escala/servico_jornada.py:104-112`, `app/escala/tests/test_turno_cruza_meia_noite.py:53-58`, `app/templates/ponto/espelho.html:158,250`.
+
+**B3. Regressão em dois testes existentes da Gestão de HE.** `_funcoes` extrai funções por AST, sem os imports do módulo. O ambiente de `montar_dias` não fornece `parciais_vigentes` nem `descontam_vigentes`. A chamada incondicional introduzida na linha 685 provoca `NameError`, mesmo em dia sem escala. [nao verificado]
+
+`app/ponto/tests/test_feriado_l097_c11.py:21-29,237-244,277-310`, `app/ponto/services/espelho.py:685`.
+
+Os três bloqueios são demonstrados por leitura. Execução da suíte [nao verificado]. [nao verificado]
+
+## 1. Os quatro pontos de x_4
+
+| Ponto | Veredito | Origem |
+|---|---|---|
+| Atraso aprovado apresentado como falta | Curado conforme o catálogo-semente | `app/ponto/services/espelho.py:422` |
+| Marco ainda não vencido com interrogação | Curado para jornada comum e 12x36 com régua válida. Restam B1 e B2 | `app/ponto/services/espelho.py:817` |
+| Expectativa errada da busca em maiúsculas | Curado | `app/chamados/tests/test_resolver_lista.py:132-139` |
+| Página restante vazia produz aviso do período inteiro | Curado | `app/chamados/views_resolver.py:511` |
+
+## 2. A palavra
+
+Para marco existente, sem batida e dispensado, considerando o catálogo-semente:
+
+| Tipo | Palavra |
+|---|---|
+| Atraso | coberto |
+| Saída antecipada | coberto |
+| Falta | falta |
+| Suspensão | coberto |
+| Atestado | coberto |
+| Abono | coberto |
+| Declaração parcial | coberto somente no marco dispensado |
+
+`app/ponto/catalogo/ausencias.py:93-110`, `app/ponto/services/espelho.py:415-422`, `app/ponto/turnos.py:2807-2823`.
+
+A cobertura integral aprovada prevalece sobre a marca da célula. A parcial conserva a dispensa individual. Os demais marcos continuam sujeitos ao vencimento. `app/ponto/services/espelho.py:417-419,622,816-820`.
+
+O cadastro da tela alimenta os dois conjuntos vivos, pelo efeito e pela flag parcial. Ambos consultam o mesmo catálogo em cache, invalidado ao salvar o tipo. Em outros processos, a atualização pode aguardar o TTL de 60 segundos. `app/ponto/views_tipos_ausencia.py:64-85`, `app/ponto/catalogo/ausencias.py:240-285,336-362`, `app/ponto/models.py:1285-1289`.
+
+Catálogo efetivamente vigente em produção [nao verificado].
+
+## 3. O marco que não chegou
+
+Considerando marcos sem batida, em turno iniciado no dia D, com régua válida:
+
+| Instante | Calendário | Cartão |
+|---|---|---|
+| D, 23:00 | E 19:00? / 07:00 | Entrada com ?, saída neutra |
+| D+1, 03:00 | E 19:00? / 07:00 | Entrada com ?, saída neutra |
+| D+1, 07:30 | E 19:00? / S 07:00? | Ambos com ?, links quando houver chamado |
+| Intervalo 02:00–03:00, antes das 02:00 | Horários neutros | Horários neutros |
+| Mesmo intervalo, às 03:00 | Ambos vencidos | Ambos com ? |
+
+`app/ponto/marcos.py:117-149`, `app/ponto/services/espelho.py:817`, `app/templates/ponto/espelho.html:158,250-254`.
+
+- **Sem escala ou vínculo encerrado ontem:** sem vínculo vigente no fim da janela, não se monta a grade realizada. `app/ponto/services/espelho.py:528-532,1147-1148`.
+- **Escala sem hora:** sem marcos não aparece interrogação. Se uma célula conservar marco faltante e a régua estiver incompleta, alcança B1. `app/escala/utils.py:1184-1198`, `app/ponto/marcos.py:139-143`.
+- **Futuro:** a grade é neutralizada e descartada. `app/escala/utils.py:1007-1024`, `app/ponto/services/espelho.py:714-715`.
+- **Isento:** a origem credita os horários previstos e elimina `missing`. O cartão indica isenção. `app/escala/utils.py:899-917`, `app/templates/ponto/espelho.html:203,239-242`.
+
+A interrogação para marco de hoje **já vencido** é compatível com x_5. O aval manda apresentar somente a hora quando o marco ainda não chegou. `app/templates/ponto/espelho.html:158,250-254`.
+
+## 4. Leitores
+
+| Leitor | Resultado |
+|---|---|
+| `palavra_do_marco` | Único chamador de produto atualizado. `app/ponto/services/espelho.py:415,819` |
+| `ainda_nao` | Consumido nos dois desenhos. `app/templates/ponto/espelho.html:158,250,254` |
+| PDF | Desenha batidas efetivas, sobras e isenções. `app/relatorios/pdf_espelho.py:581-613` |
+| Aplicativo | Recebe a palavra do dia separadamente das batidas. `app/api/views.py:1380,1407-1423` |
+| Calendário do colaborador e gaveta | Continuam consumindo os marcos `missing`. `app/colaboradores/services/calendario.py:638-640`, `app/ponto/tests/test_e3_badge_chamado.py:98-109` |
+| Espelho do gestor | `tem_furo` continua incluindo todo `missing`. `app/ponto/views.py:172` |
+
+Nenhum chamador de produto com a assinatura antiga foi identificado. Há a regressão de ambiente de teste descrita em B3. [nao verificado]
+
+## 5. Consultas
+
+**Não há consulta adicional por dia nesse caminho.**
+
+- `vinculo_do_dia` trabalha sobre lista e dicionário carregados. `app/escala/alimentacao.py:290-305`.
+- `marcos_do_dia` recebe o mapa completo, mesmo quando a chave do dia está ausente. `app/escala/models.py:1384-1398`.
+- O fallback lê `tipo_escala`, previamente carregado por `select_related`. `app/escala/alimentacao.py:154-167`, `app/escala/models.py:392-411`.
+
+Contagem executada de queries [nao verificado].
+
+## 6. Vazio da Resolver
+
+| Situação | Resultado |
+|---|---|
+| Lista vazia, somente início automático ou escolhido | Nada desde… + ver todos |
+| Página 2 vazia, 50 pessoas na primeira | Nada encontrado com os filtros aplicados | [nao verificado]
+| Quadro selecionado vazio | Aviso referente ao quadro selecionado |
+| Lado Cobrar vazio | Mesma regra, preservando o lado |
+| Ambos os limites, somente fim ou ver todos | Frase anterior |
+
+`app/chamados/views_resolver.py:155-170,450-466,491-511`, `app/chamados/services/resolver.py:112-114`, `app/templates/chamados/resolver.html:130`.
+
+O link conserva empresa, busca, praça, posto, motivo e lado, retirando os limites temporais. `app/chamados/views_resolver.py:208-211,491`.
+
+## 7. Subida
+
+Com Python antigo e template novo:
+
+- Calendário conserva o comportamento anterior para marcos `missing`, pois a chave ausente não satisfaz `c.ainda_nao == False`. `app/templates/ponto/espelho.html:158`.
+- Cartão continua mostrando interrogação nesses marcos. Marcos dispensados mostram a hora prevista, ainda sem a palavra nova. `app/templates/ponto/espelho.html:250-254`.
+- Resolver conserva a frase anterior até receber `inicio_do_vazio`. `app/templates/chamados/resolver.html:130`.
+
+Ensaio de subida [nao verificado].
+
+## 8. Testes [nao verificado]
+
+A tabela melhorou. Ela confere as duas cascas, ambos os desenhos, as palavras, a cor neutra e a presença ou ausência do link de chamado. Entretanto, injeta a régua, as células, a cobertura e os identificadores dos chamados. `app/ponto/tests/test_impar_tela.py:80-115`, `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:201-218,249-285`.
+
+Quatro defeitos que escapariam de toda a tabela:
+
+1. Tratar tipos parciais por lista fixa, ignorando alterações do catálogo vivo. `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:215-218`.
+2. Manter a saída noturna pendente mesmo depois das 07:00. `app/ponto/tests/test_impar_tela.py:88`.
+3. Produzir resultado incorreto nos intervalos após a meia-noite. `app/ponto/tests/test_impar_tela.py:79-98`.
+4. Acusar a saída de uma jornada de 24 horas no primeiro dia, conforme B2. `app/ponto/tests/test_impar_tela.py:79-88`.
+
+Sobrevivência desses defeitos à suíte inteira [nao verificado]. [nao verificado]
+
+## Fila
+
+1. **Ausências integrais no builder.** Ele elimina as células previstas, inclusive nas faltas aprovadas. A palavra nova só alcança os marcos que chegam à grade realizada. `app/escala/utils.py:1340-1385`.
+2. **Frase do dia em aberto.** `falta_marcos` continua incluindo marcos ainda não vencidos. A frase do cabeçalho pode nomeá-los como faltantes, apesar da apresentação neutra no cartão. `app/ponto/services/espelho.py:799,899`, `app/templates/ponto/espelho.html:202`.
+3. **Datas históricas inválidas.** Elemento vazio apresentado por `slice` produz `/`. Ocorrência no acervo [nao verificado]. `app/templates/folha/_retrato_o_que_fazer.html:46,59,86,93`.
+4. **Rótulos históricos sem ação.** Conservam o texto antigo. Existência dessas fotos [nao verificado]. `app/chamados/services/tarefa_do_dia.py:1214-1218`.
+5. **Cobertura dos testes.** Faltam os casos-limite acima, o marco com régua incompleta, o dia isento e o vazio do lado Cobrar. `app/ponto/tests/test_impar_tela.py:79-115`, `app/chamados/tests/test_resolver_lista.py:130-148`.
+
+## Entrega e produção
+
+Não identifiquei mudança de cálculo financeiro no trecho alterado. A classificação visual acontece depois do cálculo do realizado e das pendências de HE. `app/ponto/services/espelho.py:712-724,760-831`.
+
+Impacto efetivo em minutos, competências, caso original do laudo, quantidade de pessoas em Sem causa com descrição, os 42 chamados, REDs, mutantes, suíte e conferência independente do hash e do teto [nao verificado]. [nao verificado]
+
+O registro dos quatro assuntos pedidos consta do backlog. `app/docs/BACKLOG.md:3120`.
+
+O aval permite que os outros itens subam quando um deles trava. `app/docs/CORTES.md:4304`.
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 23:51 · sessao 6314358b676c · O280 · construtor · origem=Code
 
@@ -1601,12 +1753,4 @@ RESUMO: mesma classe sim | seguram 3 | continuar última volta | proximo: corrig
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 23:01 · sessao 1bf81d1312dd · - · - · origem=Ronald (tmux)
-
-**Frescor:** a troca proposta mantém o teto de 160 linhas de produto por contagem do x_4. O agregado com filtro é compatível com Django 5.2.14, conforme `app/requirements.txt:13` e o uso de `Max(..., filter=Q(...))` em `app/escala/services/furos_diarios.py:187-188`. Execução [nao verificado].
-
-**Teste:** substituir as 12 linhas de `app/folha/tests/test_frescor_do_retrato.py:164-175` pelo teste de 12 linhas comunicado ao agente principal, aproveitando a fixture de duas pessoas em `app/folha/tests/test_retrato_por_fato.py:32-48`. O teste cobre a colisão dos vistos e a preservação dos microssegundos, mantendo 260 linhas por contagem do x_4.
-
-O comando `git diff --numstat 07dd177e2a` retornou que a cópia não possui repositório Git. Contagem efetiva pelo Git [nao verificado].
-
-_9032 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9033 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
