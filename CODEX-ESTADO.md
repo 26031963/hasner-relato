@@ -1,7 +1,101 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 12:57** · publicado em **31/12/2026 12:57** (UTC-3)
+> Ultima resposta processada: **31/12/2026 13:02** · publicado em **31/12/2026 13:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 13:02 · sessao 280f557818e4 · VINCULAR-UI · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão conferir RED e mutantes | onde: app/colaboradores/tests/test_vincular_gaveta.py:138
+
+As cinco trocas de produto estão no diff da cópia.
+
+| Troca | Alteração | Mutante a plantar |
+|---|---|---|
+| V-1 | Resposta incerta exige recarga e interrompe colagem. `vincular.html:153,221,238` | Substituir o quinto argumento da chamada na linha 221 por `false`. Cai `test_origem_mouse_e_teclado:198`. |
+| V-2 | Cancelamento da projeção, retirada do conteúdo e retorno do foco. `vincular.html:143` | Retirar `,#drawer-geral-corpo > *` do seletor da linha 147. Cai `test_fechamento:234`. |
+| V-3 | Cancela a confirmação e protege a identidade da abertura e da pessoa. `vincular.html:121,230` | Retirar `v.cid === args[0] &&` da linha 230. Cai `test_agenda_dia_e_folha:238` pelo POST adicional. |
+| V-4 | Limpeza das horas restaurada e falha da releitura informada. `agenda_edit_dia.html:187,219,225` | Apagar as duas linhas que atribuem `value = ''`. Cai `test_agenda_dia_e_folha:238`. |
+| V-5 | Recarregar aparece em toda recusa. `vincular.html:156` | Trocar `if (erro \|\| !gravou)` por `if (erro \|\| (!gravou && !motivo))`. Cai `test_sem_direito_e_sessao_vencida:220`. |
+
+**Teto conferido contra `HEAD~2`**
+
+| Categoria | Entrada | Limite |
+|---|---:|---:|
+| Produto | 190 | 190 |
+| Teste | 260 | 260 | [nao verificado]
+
+Medição pelo `git diff --numstat HEAD~2`.
+
+**Provas que ficaram incompletas pelo teto**
+
+- V-2 — coube verificar a retirada do conteúdo e o foco. A sequência completa com projeção retida pede mais 10 linhas. `test_vincular_gaveta.py:138`
+- V-3 — coube verificar o envio com CID errado. A sequência completa de confirmação de A, fechamento e abertura de B pede mais 16 linhas. `test_vincular_gaveta.py:155`
+
+`git diff --check` e análise sintática Python concluídos. Suíte, RED efetivo e mutantes [nao verificado]. [nao verificado]
+
+Entrega na cópia, sem commit. [nao verificado]
+
+**PERGUNTAS DE LEI: 0**
+
+## 31/12 12:58 · sessao 70fb7a2095c4 · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 13 | proximo: submeter o zero indevido ao Ronald | onde: app/ponto/calculador/noturno.py:61-86
+
+**1. Extra declarada na escala — bloqueio remanescente**
+
+Escala 22h–06h, pausa 02h–03h, previsto 420 min, declaração de 60 min em uma ponta. Z = quatro zeros de HE; D = quatro campos indeterminados. `noturno.py:56-86`
+
+| Trabalho dentro da declaração | Ausente | Negada | Autorizada |
+|---|---:|---:|---:|
+| Antes, 21h–22h: 480 min trabalhados | D | D | HE50 60 |
+| Antes, 21h30–22h: 450 min | D | D | HE50 30 |
+| Depois, 06h–07h: 480 min | D | D | HE50 60 |
+| Depois, 06h–06h30: 450 min | D | D | HE50 30 |
+| Nenhuma extra: 420 min | Z | Z | Z |
+| Extra 60, atraso compensando 60: 420 min | D | D | **Z indevido** |
+
+- As seis contas decorrem de `noturno.py:57-86` e `pausa_janela.py:107-126`.
+- **Contraexemplo:** 23h–02h e 03h–07h, decisão autorizada. 180+240=420. A guarda da declaração é dispensada e a conta resulta em `420−420−0=0`. Há 60 minutos de HE autorizada pela própria escala. A regra exige reconhecê-los ou reservar a cota. `noturno.py:61,74-86`; `DOSSIES.md:180-187`.
+- O mesmo ocorre na entrada antecipada de 60 min com atraso de 60 min na volta da pausa. A resposta continua zero. `noturno.py:61-86`.
+- Variação tolerada de 3 min, sem outras diferenças: zero correto. `pontualidade.py:132-136`; `noturno.py:61,78-81`.
+- Sem marcos, a guarda interna reserva a cota. Pela porta real, cadastro normal sem marcos já torna os sete campos indeterminados. `noturno.py:57-63,124-140`; `cadastro.py:68-70`.
+
+**2. Prorrogação — fechada**
+
+- 22h–00h + 05h–07h = 240 min noturnos, 274,285714 legais.
+- Sem trabalho após 05h = 120 min noturnos, 137,142857 legais, considerando trabalho já julgado.
+- Convenção sem prorrogação = 120 min noturnos, 137,142857 legais se mantida a hora reduzida. `noturno.py:23-34,145-146`; `LEIS.md:85-86`.
+
+**3. Par relâmpago — fechado na porta real**
+
+- A intrajornada publica a causa inclusive diante de outras dúvidas. Os dois calculadores percorrem o mesmo conjunto de dias. `intrajornada.py:53-65,87-89`; `noturno.py:114-123`.
+- Se faltar artificialmente a resposta da intrajornada, um par de três minutos pode passar de sete campos indeterminados para trabalho 3, noturno 3 e legal 3,428571. A porta real entrega o mapa completo. Saldo em memória. `noturno.py:123-159`; `diff_calculador.py:93-96`.
+
+**4–5. Testes e regressões** [nao verificado]
+
+- B18/B19 corrigido: 270+120=390 trabalhados, 90+120=210 noturnos, 240 legais. Correto. `test_v3_noturno_dos_julgados.py:134`.
+- B03: retorno tolerado de 5 min recompõe 355 para 360, sem HE. B15: 540−480−60=0. Ambas as expectativas conferem. `test_v3_noturno_dos_julgados.py:89,102`; `noturno.py:74,142-146`.
+- Comparação específica antes/depois das fatias 5 e 6 [nao verificado]. Nenhuma mudança indevida adicional nos casos existentes identificada no patch fornecido.
+
+**6. Teto:** 160/160 produto e 166/166 teste. Confirmados. Houve compressão em `test_v3_noturno_dos_julgados.py:71,139` e retirada de linhas em branco.  [nao verificado]
+
+**7. Para a fatia 8 — 13 itens**
+
+1. Cobertura da entrada antecipada sem decisão. `noturno.py:77`.
+2. Negativa diante de feriado, folga e crédito. `noturno.py:60-65`.
+3. Régua legal do partido com decisão ausente. `noturno.py:153`.
+4. Cobertura do limite de 120 min. `noturno.py:82`.
+5. Cota incompatível com a base. `noturno.py:101-102`.
+6. Asserção da HE100 total. `test_v3_noturno_dos_julgados.py:99`.
+7. Pausa residual. `noturno.py:36-54`.
+8. Empate de cotas. `noturno.py:90-107`.
+9. Apelido indireto no selo. `test_s5b_porta_unica.py:38-44`.
+10. Crédito parcial no dia anterior. `diff_calculador.py:96`.
+11. Hora simples fora do 12x36. `regua_cct.py:501-503`.
+12. Juízo duplicado do par relâmpago na pontualidade. `pontualidade.py:104-105`.
+13. Resposta numérica na ausência artificial da intrajornada. `noturno.py:123-159`.
+
+Pagamento errado efetivamente realizado em produção, REDs, mutantes e suíte desta volta [nao verificado]. [nao verificado]
 
 ## 31/12 12:57 · sessao baed2c9e006e · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
 
@@ -1041,111 +1135,4 @@ Prioridades independentes propostas e respectivas medidas, testes e tetos foram 
 
 **Candidato GESTAO clique tardio.** A releitura troca o DOM (`app/templates/core/partials/_supervisores_script.html:247–280`), um segundo clique contado como novo passa a guarda e seleciona o posto novo (`:457–462`), com dono novo, portanto passa a validação (`app/colaboradores/services/estrutura.py:311–336`) e efetivamente grava `PostoSupervisor` (`:371–393`). Prejudica gestores, supervisores e equipe do posto. Ocorrência real [nao verificado]. Correção proposta de 12–20 linhas e 30–45 de teste [nao verificado], uma fatia, guardar a posição do gesto entre redesenhos e impedir repetição involuntária. Testar teclado/mouse real no smoke que hoje simula `detail=2` (`app/core/tests/test_smoke_supervisao_campo.py:548–551`). Quantificar candidatos a partir dos atos de `_trilhar_supervisao` (`app/colaboradores/services/estrutura.py:401–410`), conferir `donos_dos_postos` (`:249–257`) e reproduzir pela porta `gravar` (`app/core/views_supervisao_campo.py:198`). Intenção do gestor [nao verificado]. Q1 risco de gravação errada, Q3 corrigir guarda existente, Q4 sem colisão conhecida [nao verificado], Q5 uma fatia.
 
-## 31/12 12:22 · sessao 25b5dfacbfc0 · - · - · origem=Ronald (tmux)
-
-- CENTRAL-CONVERSA-FILA — b recorte de posto ausente (app/chamados/views.py:1024-1032), c custo do Reabrir por disputa (app/chamados/templatetags/chamados_tags.py:253-266), a teste libera pelo placar (app/chamados/tests/test_smoke_central_limpa.py:279), demais custos/frescor [nao verificado]. Reservada à CENTRAL.
-- TROCA-POSTO-FILA — reservada; laudos citados indisponíveis [nao verificado].
-- ALIVIO-BATERIA-FILA — c infraestrutura; pendências permanecem em bin/selos_pouso.py:68-112, bin/tests/test_censo_antes_da_vaga.sh:267 e bin/volta_intermediaria.sh:68-72. Comboios [nao verificado].
-- ACABAMENTO-LAUDO-FILA-2 — b cartão acusa antes da hora e frase acusa marco futuro (app/ponto/services/espelho.py:799-821,904); c testes incompletos (app/ponto/tests/test_impar_tela.py:95).
-- RETRATO-EVENTO-FILA-2 — c foto matinal apaga visto (app/folha/management/commands/lavrar_retrato_folha.py:190), regra duplicada (:58, app/chamados/reconciliador.py:1700). Juntar à primeira fila.
-- TROCA-POSTO-FILA-2 — b restauração, recusa sem nome e aviso incompleto (app/colaboradores/services/vinculo.py:1113-1153, app/colaboradores/views.py:824,867); c consulta e diagrama (vinculo.py:1276, app/docs/ARQUITETURA.mmd:181). Reservada.
-- NUNCA-BATEU-FILA — c textos, sonda e acentos (app/folha/retrato_folha.py:532,1466; app/folha/management/commands/sondar_botoes_do_retrato.py:69; app/escala/services/cadastro_realidade.py:831); tempo [nao verificado].
-
-**Candidato** — ESPELHO-MARCO-ANTES-DA-HORA. Corrigir os dois sintomas na mesma peça, usando `marcos_turno` (app/escala/servico_jornada.py:69-94) para identificar o instante por ocorrência e excluir marcos futuros da frase. Medir com `espelho_do_colab` (app/ponto/services/espelho.py:1293). Uma fatia, estimados 12–20 linhas de produto e 25–40 de testes [nao verificado]. Cruzamento com obra reservada [nao verificado].
-
-## 31/12 12:19 · sessao e0c34c0370b4 · VINCULAR-UI · leitura · origem=Code
-
-RESUMO: 5 pontos seguram, 2 vão para a fila | proximo: reduzir | onde: app/templates/colaboradores/vincular.html:148
-
-**DECIDIDO PELA LEI PRINCIPIO, LEI-PELO-CODEX (c) e ENTRADA-DE-OBRA (5).** A redução exige autorização de Ronald para mais uma volta. `CLAUDE.md:166-174,231-235,277-281`, `app/docs/CORTES.md:4656`.
-
-### 1. Os sete pontos
-
-1. **SEGURA — resposta perdida.** No ar, a lista acompanha a gravação pelo HTMX. A peça assume essa responsabilidade e deixa de recarregar quando perde a confirmação, mesmo após o commit. Regressão e lista desatualizada. `x_4/vincular.html:134-138`, `vincular.html:148-151,210-217`, `views.py:429-465`, `CORTES.md:4657`.
-2. **SEGURA — escala gravada depois de fechar.** O painel antigo era substituído ao trocar de pessoa. A gaveta recolhida conserva o formulário conectado. Regressão da volta e descumprimento da trava. `x_4/vincular.html:111-130`, `_drawer_generico.html:87-92`, `_fase_12x36.html:82-97`, `CORTES.md:4647`.
-3. **SEGURA — aceite de A durante B.** A confirmação antiga já conservava o CID de A. A peça acrescentou a possibilidade de atribuir o resultado e a recarga à gaveta de B. Mistura silenciosa de informação. `x_4/agenda_modal.html:195-217`, `vincular.html:227-239`, `CLAUDE.md:166-168`.
-4. **FILA — horas não salvas desaparecem ao remover outro bloco.** O editor inteiro já era substituído no ar. A peça conserva esse comportamento. `x_4/agenda_edit_dia.html:194-240`, `agenda_edit_dia.html:194-225`.
-5. **SEGURA — inclusão confirmada seguida de releitura frustrada.** O código antigo limpava as horas. A peça retirou essa limpeza, inclusive no componente compartilhado com a Folha. Regressão. `x_4/agenda_edit_dia.html:187-190`, `agenda_edit_dia.html:163-193`, `CLAUDE.md:167`.
-6. **FILA — HTML do login inserido na agenda.** Os três carregadores já aceitavam esse conteúdo no ar. `x_4/vincular.html:141-168`, `x_4/agenda_modal.html:220-280`, `vincular.html:253-282`, `agenda_modal.html:220-280`.
-7. **SEGURA — recusa com motivo sem Recarregar.** A obrigação nasceu no aval da peça. O código esconde o botão precisamente quando recebe determinados motivos. Entrega obrigatória incompleta. `vincular.html:148-151,214-217,237-239`, `CORTES.md:4648`.
-
-### 2. O que x_5 erra
-
-- Ponto 1: marcar recarga por ausência de motivo também atingiria a recusa de acesso por redirecionamento, contrariando o fechamento sem gravação. É preciso distinguir recusa de resposta incerta. `views.py:397-402`, `test_vincular_gaveta.py:124-131`.
-- Ponto 3: o resultado atribuído à pessoa errada é uma regressão da peça e segura. `vincular.html:227-239`, `CLAUDE.md:166-168`.
-- Ponto 2: retirar o formulário resolve o caminho principal, mas convém cancelar também a intenção de salvar e a projeção pendente. `_fase_12x36.html:82-97`.
-
-### 3. Repetir a inclusão de bloco
-
-A porta **aceita blocos iguais e sobrepostos**. Confere horário válido e status rascunho, depois cria o bloco diretamente. O modelo tem índice, sem restrição de unicidade desses horários. `views.py:2624-2654`, `app/escala/services/agenda.py:11-22`, `app/escala/models.py:1759-1782`.
-
-Na peça, se a releitura falhar, repetir o clique cria outro bloco e recebe nova confirmação. Uma releitura bem-sucedida mostrará ambos. Com a limpeza restaurada, repetir imediatamente mostra “Informe inicio e fim.” `agenda_edit_dia.html:163-187`, `views.py:2646-2654`. Execução no navegador [nao verificado].
-
-### 4. Trocas fechadas e teto
-
-**Pontos 1 e 7 — `app/templates/colaboradores/vincular.html`:**
-
-- L148: acrescentar o parâmetro `incerto = false`.
-- L149: `if (incerto) v.incerto = v.recarregar = true; else v.recarregar ||= gravou;`
-- L150: quando `incerto`, escrever “Não foi possível saber se gravou. Feche para recarregar a página.”
-- L151: substituir a condição por `if (erro || !gravou)`.
-- L217: passar como quinto argumento `xhr.status === 0 || xhr.status >= 500 || (mesmaPorta && xhr.status >= 200 && xhr.status < 300 && !gravou && !motivo)`.
-- L238: passar como quinto argumento `!r || r.status >= 500 || (mesmaPorta && r.ok && !gravou && !motivo)`.
-- Antes da L239: acrescentar `if (v.incerto) throw new Error('Não foi possível saber se gravou.');` para interromper também a colagem.
-
-**Ponto 2 — `app/templates/colaboradores/vincular.html`:**
-
-- Antes da L142: acrescentar `for (const f of htmx.find('#drawer-geral-corpo').querySelectorAll('form')) { f.dataParaSalvar = null; f.projecaoData?.xhr.abort(); }`.
-- L142: incluir `#drawer-geral-corpo > *` no seletor dos elementos removidos.
-
-**Ponto 3 — `app/templates/colaboradores/vincular.html`:**
-
-- L122: cancelar pelo botão `#hx-confirma-nao` antes de chamar `fecharOriginal()`, respeitando a trava existente.
-- L227: usar `window.vinculoAgenda = (executar, v = vinculo) => async (...args) => {`.
-- L228: usar `if (!v) return executar(...args);`.
-- L229: retirar `const v = vinculo;`.
-- L230: iniciar com `return vinculo === v && v.cid === args[0] && atuarVinculo(...)`, conservando o restante da chamada.
-
-**Ponto 5 — `app/templates/colaboradores/partials/agenda_edit_dia.html`:**
-
-- Antes da L187: restaurar literalmente as duas linhas de limpeza de `edit-hora-inicio` e `edit-hora-fim` do código anterior.
-- L217 e L223: substituir os retornos silenciosos por `throw new Error('Não foi possível reler o editor.');`. Os chamadores já tratam a exceção. `agenda_edit_dia.html:188-213,280`.
-
-**Conta proposta:** 188 + 3 − 1 = **190 linhas de produto**. A limpeza restaurada já pertence ao pai da peça. O teto fica em 260 linhas de teste pelas extensões abaixo. A cópia não contém `.git`, portanto a medição por `git diff --numstat` contra o pai está [nao verificado]. [nao verificado]
-
-O esvaziamento fica no evento exclusivo de Vincular, após a guarda `if (!vinculo) return`. A abertura seguinte preenche novamente o corpo, o foco volta pela referência à linha e a recarga usa a lista externa à gaveta. Os outros consumidores conservam o fechamento genérico. `_drawer_generico.html:13-52,87-92`, `vincular.html:128-147`, `base.html:406`, `base_app.html:154`.
-
-### 5. Provas sem aumentar o arquivo de teste [nao verificado]
-
-Em `app/colaboradores/tests/test_vincular_gaveta.py`, estender as linhas existentes:
-
-| Ponto | Linha e afirmação |
-|---|---|
-| 1 | L225,227,234: acrescentar subcaso de erro 500 após gravar posto, retornando erro na renderização. L128-131: conferir incerteza, botão e recarga única com posto B. Pega confirmação perdida após commit. | [nao verificado]
-| 2 | L135,237-238: no primeiro fechamento, reter a projeção solicitada por Salvar, fechar, liberar e conferir formulário desconectado, nenhum POST de escala e foco restaurado. Manter as duas gravações posteriores. Pega envio tardio. |
-| 3 | L144-145,240-242: com rascunho preparado antes das gravações, perguntar em A, fechar, abrir B e conferir confirmação cancelada, nenhum aceite enviado e resultado de B vazio. Pega troca de pessoa. |
-| 5 | L146-147,164-165: frustrar o GET após POST positivo, conferir horas vazias e aviso, repetir o clique e conferir ausência de segundo POST. Restaurar o GET e conferir um bloco e o mesmo pai do editor. Pega a regressão também na Folha. |
-| 7 | L130: retirar `if (f.campo==='posto_id')`. Conferir o botão também nas recusas de folga. L131 mantém a ausência de recarga automática nas recusas certas. |
-
-São extensões propostas. Contagem final e resultado dos testes [nao verificado]. [nao verificado]
-
-### 6. Fila e decisão
-
-- «Horas não salvas desaparecem ao remover outro bloco.» `agenda_edit_dia.html:209-225`.
-- «Sessão vencida pode inserir o login ao carregar agenda, editor ou semana.» `agenda_modal.html:223-279`.
-- Os cinco itens de fila de x_1 permanecem registrados. `painel_vinculo.html:127-154,193-230`, `_drawer_generico.html:4-24`, `vincular.html:161-169,175-177,280-282`.
-
-**REDUZIR às cinco trocas acima.** O dono precisa autorizar a terceira volta, pois as duas concedidas acabaram. A classificação dos achados e o encaminhamento dos demais à fila já estão decididos pela lei. `CORTES.md:4656-4658`, `CLAUDE.md:231-235`. Impacto declarado no aval: zero colabs e minutos; medição real [nao verificado].
-
-### 7. Última conferência — lista fechada
-
-- Mouse, teclado, foco, A→B, A→A, abertura aposentada, filtro, página, rolagem e busca atrasada. `test_vincular_gaveta.py:42-81,133-139`.
-- Posto, escala, folga, aviso, recusa, nenhuma alteração, 403, redirecionamento, 500 pós-gravação, queda de transporte e resposta após 60 segundos. `vincular.html:148-239`.
-- Projeção antes de salvar, fechamento durante projeção, trava pelos três meios, segunda gravação e preservação de escala, fase e data. `_fase_12x36.html:82-97`, `test_vincular_gaveta.py:82-122`.
-- Agenda: abrir, navegar, editar, incluir, remover, colar nos dois modos, sucesso parcial, confirmação, cancelamento e Esc por camada. `agenda_modal.html:184-281`, `agenda_edit_dia.html:144-281`.
-- Releitura falha após gravação, repetição do bloco, Folha, aplicativo e outras utilizações da gaveta. `test_vincular_gaveta.py:140-167`, `_drawer_generico.html:13-104`.
-- RED dos cinco bloqueios, teto medido contra o pai e Pronto completo do aval. `CORTES.md:4655-4661`.
-
-PERGUNTAS DE LEI: 0
-
-_2520 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2522 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
