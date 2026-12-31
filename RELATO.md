@@ -32047,3 +32047,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 16:20 colhido CENTRAL-DE-ACAO-LISTA-F5 dossie_equipe/r.rc (16:18 rc=0): peça 4 cabe em 47 de 50 e 96 de 100, zero pergunta de lei; constrói sobre a peça 3 verde
 - 16:21 colhido DUAS-RESPOSTAS-3112-1617 r.rc (16:20 rc=1): vermelho com uma divergência só, a ordem do rito (suíte inteira antes da leitura final); corrigido e reconferência na fila
 - 16:21 colhido PILULA-UMA-MEDIDA verif_gaveta/r.rc (16:20 rc=0): segura quatro (resposta atrasada sobre o mapa, nome comprido cortado sem dica, foco do teclado, prova da volta); a volta única abre depois da prova e das fotos, tudo de uma vez
+- 16:22 parei a prova antiga da Central (r_filtro1, commit 5048f5a8ad, substituído por aba7f2bf69): 9 grupos lidos, o código certo cai só em test_linha_tab_foco_e_equipe e numa tela de setores; a vaga foi para a suíte do c69
+- 16:22 montado c69 com quatro elos sobre 6a41a8ed76: O280 fatias 5, 6 e 7 e a SDF, topo e31741e47d, conteúdo igual ao provado (patch-id); suíte inteira largada na pista3, antes das leituras finais
+- 16:22 superado CENTRAL-DE-ACAO-LISTA-F5 r_filtro1/r.rc (16:22 rc=9): parada por mim, commit substituído
+- 16:22 colhido PILULA-UMA-MEDIDA foto_gaveta/r.rc (16:22 rc=0): fotos de antes e depois da gaveta da ausência prontas
+- 16:24 colhido UNIFORMES foto_arruma/r.rc (16:23 rc=0): seis fotos, antes e depois a 375, 1366 e 1920
+- 16:25 colhido O280 dinheiro_sombra/c5/r.rc (16:24 rc=0): dinheiro das fatias 5, 6 e 7 igual nas quatro competências, 10/2026 a 01/2027
+- 16:25 INTERVALO-PELO-ADMIN: pedido do construtor pronto (construtor_1, 18 decisões, 370 e 290); larga com a conferência do aval verde
+- 16:26 prova do dinheiro da SDF armada (dinheiro_sombra/sdf1), larga quando a bateria do c68 soltar a VM; a coluna nova entra na sombra só enquanto a prova roda
