@@ -20209,6 +20209,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 12:03:26 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e36bcfdf6d (486 car., na trilha privada)
+
 **31/12 10:55:40 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b2ed1f0fd1 (642 car., na trilha privada)
 
 **31/12 10:39:34 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:d4663d723c (4025 car., na trilha privada)
@@ -31720,3 +31722,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 11:23 VINCULAR-UI peça 3: a prova achou uma causa no produto, a tela liga o conteúdo da gaveta duas vezes e o calendário de plantões é buscado duas vezes; volta curta armada em construtor_gaveta2, com quatro acertos de teste
 - 11:26 colhido O280 r_f7d/r.rc (11:26 rc=1): 26 defeitos de 26 pegos e 1.223 testes verdes nos dois grupos; o rc 1 é um nome de teste que não existe, pedido por mim (test_contract_ruff); a prova final leva os nomes certos e quatro grupos
 - 11:32 colhido VINCULAR-UI r_gaveta/r.rc (11:31 rc=1): produto velho vermelho nos 7 testes, 13 defeitos de 14 pegos, 599 testes vizinhos verdes; as três causas de falha do código certo estão na volta curta armada
+- 12:03 colhido CENTRAL-DE-ACAO-LISTA-F5 c66/host/r.rc (12:03 rc=0): bateria de 149 selos verde na árvore de cima, 006af708b8; pouso em seguida
