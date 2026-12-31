@@ -1,7 +1,119 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 07:02** · publicado em **31/12/2026 07:02** (UTC-3)
+> Ultima resposta processada: **31/12/2026 07:07** · publicado em **31/12/2026 07:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 07:07 · sessao 90f1ebcaacd5 · GESTAO-DE-CAMPO-PAGINA-UNICA-F4 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 2 | proximo: proteger a identidade dos postos entre ativações sem perder cliques legítimos | onde: app/templates/core/partials/_supervisores_script.html:459
+
+## Bloqueios
+
+**B1 — Cura parcial do clique tardio.**
+- A sequência anterior fica protegida quando o segundo clique chega com `detail=2`. Durante a lista vazia, nenhum posto é recolhido. Depois da releitura, um clique com `detail=1` ou `0` ainda recolhe a lista nova. `_supervisores_script.html:459–463`.
+- Pelo teclado, no caso anterior de gravação bem-sucedida, o botão desaparece e o foco passa ao quadro. A releitura preserva esse foco. `_supervisores_script.html:76,298–325`.
+- Há outro caminho com Enter segurado. Outro operador vincula P primeiro e libera Q. A tentativa local recebe recusa por dono divergente. O botão continua focado, a releitura apresenta Q e devolve o foco ao novo Vincular. A repetição do Enter pode então vincular Q. `_supervisores_script.html:363,380–389,307–325,459–463`; `estrutura.py:330`.
+- Espaço e leitor de tela também atravessam a guarda caso produzam uma ativação com `detail=0`. Reprodução com teclado real e leitor de tela [nao verificado].
+- A possibilidade de gravar posto diferente do pretendido mantém B1 pelo `CLAUDE.md:166–171`.
+
+**B2 — A volta pode perder um clique legítimo.**
+- Dois postos em posições distintas, com `detail=1`, entram normalmente na fila. Porém, após o primeiro posto sair, o seguinte pode ocupar a mesma posição. Se o clique legítimo seguinte chegar com `detail=2`, será descartado. `_supervisores_script.html:97,345–355,379,459`.
+- Tirar e depois Vincular funciona com contagens independentes. A guarda também descartaria o segundo ato caso chegasse com `detail>1`, independentemente da operação. `_supervisores_script.html:457–463`.
+- O descarte é silencioso. Permanecem os números e o aviso do primeiro ato. A pessoa pode perceber o posto que ficou na lista. `_supervisores_script.html:459,385`; confirmação no navegador [nao verificado].
+- Bloqueio por regressão introduzida pela volta e pelo requisito explícito de não perder cliques seguidos do aval, item 6. `CLAUDE.md:166–171`.
+
+## Praça e arrasto
+
+- **C-5 preservada.** A releitura só autoriza troca automática quando desaparece a praça selecionada. O recorte também precisa efetivamente mudar. A opção vazia sempre existe. `_supervisores_script.html:39–50,282–287`; `_supervisores_quadros.html:51`.
+- A abertura inicial, a escolha manual da pílula e o atalho da barra continuam com suas respectivas mudanças de lado. `_supervisores_script.html:34,456,744–748`.
+- **Arrasto curado.** Sem escolhido, o quadro direito recusa o destino visual e o drop. Com escolhido, tirar do quadro dele continua permitido, inclusive quando ele não pode receber. `_supervisores_script.html:340,510–517,532–543`.
+
+## Testes da volta [nao verificado]
+
+- `Posto Sul` restringe melhor a busca e preserva a afirmação sobre Desfazer. `test_smoke_supervisao_campo.py:546–562`.
+- O caso novo falha pelo motivo certo sem a guarda. O `detail=2` inicia imediatamente outro POST, incrementando `pedidos`. O teste exige ausência desse pedido e depois exige o vínculo com `detail=1`. `test_smoke_supervisao_campo.py:39,549,559`. [nao verificado]
+- A prova exercita contagens sintéticas. A origem dessas contagens em cliques reais e por teclado permanece [nao verificado].
+- Férias terminadas ontem passam a ser exercitadas pela linha de Ana. Nenhuma afirmação retirada nessa volta. `test_supervisao_campo.py:51–57,813–829`.
+- Censo atualizado na função que ganhou a consulta do dia civil. `test_medida_turno_do_par.py:370,645–647`.
+
+## Proibido do aval
+
+- Segunda gravação de dono ausente no diff fornecido. Escritor existente em `estrutura.py:359`.
+- Gaveta do posto preservada. `views_supervisao_campo.py:115`.
+- Elegibilidade para receber preservada. `estrutura.py:452–472`.
+- Migration, estilo novo, mudanças em ponto, folha, escala ou aplicativo ausentes do diff integral fornecido. Conferência Git [nao verificado].
+- Criação de conta ou alteração de posto em produção [nao verificado].
+
+## Pronto do aval
+
+- Caso de origem previsto em três larguras. Arrasto exercitado separadamente. Cobertura integral com teclado real e resultado verde da volta [nao verificado]. `test_smoke_supervisao_campo.py:724–759,795–854`. [nao verificado]
+- Endereços antigos e desaparecimento da praça têm prova específica. `test_smoke_supervisao_campo.py:587–662`. Resultado da volta [nao verificado].
+- Consultas constantes e consulta de férias em lote exigidas. `test_supervisao_campo.py:456,487–492,831–851`. Resultado da volta [nao verificado].
+- Igualdade dos donos antes/depois do pouso e AVISO AO RONALD [nao verificado]. [nao verificado]
+- **Teto:** 35 adições de produto e 120 de testes pelo anexo `x_5_obra_inteira.diff`. `git diff --numstat HEAD^ HEAD` falhou porque `HEAD^` está indisponível. Medição Git [nao verificado]. [nao verificado]
+- Órfão ou função sem uso introduzidos pela volta: nenhum identificado. `pracaSumiu` é consumida em `_supervisores_script.html:287`. O comentário da guarda descreve uma possibilidade, mas a guarda não verifica a identidade da lista. `_supervisores_script.html:459`.
+
+## Fila
+
+1. Exercitar início e término hoje nas três portas, além da sobreposição de férias e afastamento. `ferias/services.py:53`; `test_supervisao_campo.py:804–851`.
+2. Exigir na prova de arrasto sem escolhido também a ausência do realce de destino. Hoje a prova exercita o drop. `test_smoke_supervisao_campo.py:565–585`; `_supervisores_script.html:532–538`.
+
+## 31/12 07:06 · sessao 5fc111a3d8d3 · O280 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: estudo da fatia 5 | onde: app/docs/CORTES.md:3901
+1. Estudo antes da construção, com censo fechado e casos pela regra, conforme CLAUDE.md:39 e .claude/skills/fila-e-dossie/SKILL.md:32.
+2. Perguntas de lei reunidas, com decisão pela lei escrita e números nas lacunas, conforme CLAUDE.md:197.
+3. Construção encadeada e vaga exclusiva do motor, conforme app/docs/CORTES.md:3903 e app/docs/CORTES.md:3904.
+4. Fatia 5 — tolerância legal de 5/10 confirmada; o teto de 20 do O316 foi expressamente emendado. app/core/regua_cct.py:51, app/docs/BACKLOG.md:1825.
+5. Fatia 6 — pausa julgada pelo cadastro e supressão conforme app/docs/LEIS.md:79 e app/docs/LEIS.md:154.
+6. Fatia 7 — caso de origem dos 60 minutos noturnos confirmado pela regra e pelo registro anterior. app/docs/LEIS.md:85, app/docs/BACKLOG.md:1136.
+7. Proteção do v2, do dinheiro e da versão lateral preservada. app/docs/CORTES.md:3902.
+8. Rito de prova, certificação, leitura final, B3 e pouso compatível com CLAUDE.md:175, .claude/skills/suite-e-pistas/SKILL.md:47 e .claude/skills/paradas-e-avais/SKILL.md:21.
+9. Tetos, abertura das fatias e aviso final expressamente autorizados no novo aval fornecido. [nao verificado] na cópia.
+
+**Observações**
+- Manter o brief na pasta canônica DOSSIE, com contrato de entrada, padrão e matriz de casos. .claude/skills/fila-e-dossie/SKILL.md:32.
+- Preservar a precedência do regime CLT na tolerância. O literal do corte de 07/12 está [nao verificado]. app/docs/LEIS.md:84.
+- A prova do dinheiro também é exigida depois de cada pouso. app/docs/CORTES.md:3902.
+- A fatia 2B guardada continua sendo condição da futura troca de autoridade. app/docs/BACKLOG.md:1785.
+- Anexos foram conferidos pelo texto fornecido. Hash da cópia, impacto real e aprovação final das fatias 3 e 4 permanecem [nao verificado].
+
+## 31/12 07:04 · sessao c76ff22fce6e · PLANO-DE-ESCALAS-ETAPAS-3-E-4 · leitura · origem=Code
+
+RESUMO: verde | proximo: seguir como está e registrar B2 remanescente em fila | onde: app/docs/LEIS.md:135
+
+**1. Mesma classe? SIM.**
+
+- Leitura 1, B2: “Incompatibilidade entre template novo e processo Python antigo.” (app/templates/escala/_tipos_resultado.html:106)
+- Leitura 2, B2: “Se o segundo GET ainda for atendido pelo processo antigo, a navegação chega ao endereço correto, mas a gaveta continua sem abrir.” (app/templates/escala/tipos_lista.html:106)
+
+O LAÇO dispara por classe, mesmo com arquivo diferente e redução dos bloqueios. (CLAUDE.md:222-227)
+
+**2. Quanto afeta?**
+
+- Quem: operadores autorizados que clicarem no contador durante a coexistência das versões. Quantidade de operadores efetivamente atingidos [nao verificado]. (app/escala/views.py:439)
+- Duração: 14 a 49 segundos nos 13 pousos informados pela sessão. Medição independente [nao verificado].
+- Dano: necessidade de repetir o clique depois da recarga. Pelo dado fornecido, zero colaboradores com dados alterados, zero minutos de folha, nenhuma competência atingida e nenhum erro 500. (app/docs/CORTES.md:4152; app/templates/escala/tipos_lista.html:106)
+
+**3. SEGURA o pouso? NÃO. É fila.** [nao verificado]
+
+A frase decisiva do PRINCÍPIO é “Satisfeitos os demais portoes, a obra pousa com a lista do que falta.” (CLAUDE.md:174)
+
+O caso remanescente está restrito à transição da publicação, cuja coexistência de versões é expressamente reconhecida pela casa. A L-012 reconhece que o template muda imediatamente. A L-107 determina merge e recarga no mesmo ato. (app/docs/LEIS.md:70,135)
+
+O próprio deploy verifica a substituição dos trabalhadores antigos e prova as rotas depois da recarga. Nenhuma exigência de compatibilidade integral durante esses segundos foi encontrada nas regras consultadas. (bin/deploy.sh:330-351,386-407)
+
+**4. DECIDIDO PELA LEI L-107: seguir como está | contestável.**
+
+Com 121/130 linhas de produto, 200/200 de testes e a volta consumida, nenhuma cura integral dentro das condições restantes foi demonstrada [nao verificado]. A view antiga sequer oferece o novo contrato da gaveta e do PDF. (app/escala/views.py:475-488)
+
+Registrar B2 como saldo, com a janela medida e o efeito observado. Sem novo construtor. Pouso condicionado aos demais portões vigentes. (CLAUDE.md:174,250-253,277-283) [nao verificado]
+
+**5. B1 segue dispensado? SIM.**
+
+O item 7 determina expressamente a retirada do painel fixo e a abertura da gaveta pelo endereço antigo. A implementação cumpre essa abertura por `DOMContentLoaded`, com JavaScript. O aval não exige funcionamento sem JavaScript. (app/docs/CORTES.md:4162; app/templates/escala/tipos_lista.html:126-136)
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 07:02 · sessao 0ba0fee80932 · GESTAO-DE-CAMPO-PAGINA-UNICA-F4 · construtor · origem=Code
 
@@ -1076,124 +1188,4 @@ RED, mutante e suíte [nao verificado]. [nao verificado]
 
 **Perguntas de lei: 0.**
 
-## 31/12 06:26 · sessao 0747882a6d1b · PLANO-DE-ESCALAS-ETAPAS-3-E-4 · construtor · origem=Code
-
-RESUMO: verde | proximo: RED-CERTO pelo Code e verificador | onde: app/escala/tests/test_o122_etapa4_quem_usa.py:40
-
-Diff entregue na cópia, sem commit. Base conferida em `3506a4a3cd3a433f932eefcca33e78f4c2c6b85e`.
-
-## Entrega e mutantes para o RED-CERTO
-
-Na tabela, os cinco testes RED pertencem a `app/escala/tests/test_o122_etapa4_quem_usa.py`.
-
-| Item | Implementação | Defeito a plantar | Teste que deve cair | [nao verificado]
-|---|---|---|---|
-| G-1 | Leitura única, com escopo e filtro. `views.py:448` | Na chamada `_pessoas_por_tipo`, trocar `filtro` por `{k: v for k, v in filtro.items() if k != 'posto'}`. | `test_RED_origem_gaveta_pdf_mesma_leitura_e_ordem:40` |
-| G-2 | Gaveta e PDF na rota existente. `views.py:474-485` | Trocar `if quem_usa and request.GET.get('formato') == 'gaveta':` por `if False:`. | RED da origem:47-48 |
-| G-3 | Grupos por posto ou escala, título e campos completos. `views.py:411-428`, `_quem_usa.html:7-14` | Trocar `por_escala = painel in ('todos', 'busca')` por `por_escala = True`. | RED da origem:50 |
-| G-4 | Ficha pela permissão `ver_cadastro`. `views.py:433`, `_quem_usa.html:12` | Trocar `tem_acao(request.user, 'ver_cadastro')` por `True`. | `test_RED_supervisor_e_porta_da_ficha:87` |
-| G-5 | Painel retirado, memória dos grupos e endereço legado preservados. `tipos_lista.html:84-136` | Apagar `document.addEventListener('DOMContentLoaded', abrirLegado);`. | `test_RED_mouse_tab_enter_esc_foco:116`, endereço legado:146 |
-| G-6 | Contador das escalas sem mãe abre a gaveta. `_tipos_resultado.html:98` | Retirar o atributo `href` de `id="uso-{{ grupo.tipo.pk }}"`. | `test_RED_todos_sem_mae_busca_e_atalho:75` |
-| G-7 | Atalho Quem usa. `views.py:522-524` | Trocar `extra={'painel': 'todos'}` por `extra={'painel': 'busca'}`. | RED de todos:78 |
-| G-8 | PDF com a ordem dos grupos, filtros por extenso e download. `views.py:427-485`, `_quem_usa.html:3` | Trocar `linhas = quem_usa['linhas']` por `linhas = list(reversed(quem_usa['linhas']))`. | RED da origem:59,65 |
-| G-9 | Clique, Tab, Enter, Esc e retorno do foco. `tipos_lista.html:103-122` | Apagar `origem.focus()` da condição de fechamento. | RED do navegador:116 |
-| G-10 | Provas do recorte, agrupamento, permissão, endereço direto e três larguras. `test_o122_etapa4_quem_usa.py:40-147` | Trocar `selecionadas = dados['encontrados'] if painel == 'busca' else pessoas` por `selecionadas = pessoas`. | RED de todos:85 |
-
-## Afirmações antigas alteradas
-
-- `test_o122_etapa2_filtro_em_tipos.py:247,301,339-340,380,410,934-940` — grupos da gaveta, seleção vazia, ausência de nomes soltos e abertura pelo contador.
-- `test_o122_etapa2_clique.py:209,211-218,221-227,237` — carregamento da gaveta, conservação dos grupos, resposta mais recente e ausência de abertura espontânea.
-- `test_o122_etapa3_barra_e_lista.py:68,129-131` — busca sem abertura automática e clique que abre a gaveta.
-- `test_o122_etapa1_barra_em_tipos.py:65,69,153` — ajuste adicional necessário pelo G-7. Três atalhos, três ícones e dez elementos medidos. A comparação de estilo do wizard permanece.
-
-## Teto conferido
-
-| Categoria | Entradas | Teto |
-|---|---:|---:|
-| Produto, quatro arquivos | 117 | 150 |
-| Testes existentes | 53 | | [nao verificado]
-| Teste G-10 novo | 147 | | [nao verificado]
-| **Testes, total** | **200** | **200** | [nao verificado]
-
-Contagem por `git diff --numstat` contra a base, incluindo os dois arquivos novos.
-
-**Pendente de certificação:** RED, mutantes, execução em Chromium, PDF efetivamente extraído e suíte [nao verificado]. Conferência estática do Python e `git diff --check` concluída. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 31/12 06:16 · sessao bd7052456ad4 · O280 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 4 | proximo: fechar os briefs e seguir o rito | onde: CLAUDE.md:214 [nao verificado]
-
-1. O280 fatia 3 — verde. B1 confere com a L-031 e com o motor vigente. app/docs/LEIS.md:79; app/ponto/motor_calculo_v2.py:2216.
-   B2 tem produtor possível no código. A volta autorizada cabe no escopo e a fatia 4 pode subir sozinha. app/colaboradores/services/vinculo.py:1135; app/docs/CORTES.md:3903.
-2. VINCULAR-UI — verde. A opção escolhida emenda o desenho e o teto anteriores. app/docs/CORTES.md:4136; app/docs/CORTES.md:4141.
-3. PILULA fatia 2 — verde. Restaurar a rolagem cumpre o desenho original da gaveta. app/docs/CORTES.md:4545.
-4. PILULA fatia 1 — verde. A emenda expressa resolve a restrição do aviso, permitindo seguir separadamente. app/docs/CORTES.md:4360.
-5. Rito — compatível, inclusive certificação, leitura final, B3 e pouso. .claude/skills/suite-e-pistas/SKILL.md:17; .claude/skills/paradas-e-avais/SKILL.md:24; app/docs/LEIS.md:135.
-
-Observações:
-
-- O1. O registro antigo do intervalo ainda consta sem a revogação informada no laudo. app/docs/CORTES.md:1072; app/docs/LEIS.md:566. Literal de 21/12 [nao verificado].
-- O2. Vincular deve preservar o campo digitado e comparar a gravação com a TROCA-DE-POSTO-S­EM-VINCULO. app/docs/CORTES.md:4431; anexo x_2_as_paradas.txt:3.
-- O3. A prova da gaveta do Painel precisa comparar com a caixa anterior à regressão. anexo x_4_laudo_pilula.md:7.
-- O4. Execução das provas, situação do B3 e dados de produção independentes dos anexos [nao verificado].
-
-## 31/12 06:12 · sessao 25c0771f15d5 · GESTAO-DE-CAMPO-PAGINA-UNICA-F4 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/core/views_supervisao_campo.py:74
-
-Diff entregue na cópia, com HEAD em `8bb6170c14be067ce69b4715021de43d280e3e95`. `git diff --check HEAD` passou.
-
-## Entrega
-
-| Item | Cura | Referência |
-|---|---|---|
-| F-1 | Férias consultadas em lote. Desligamento e afastamento conservam a precedência. | `app/core/views_supervisao_campo.py:74` |
-| F-2 | Exclusão das férias vigentes antes do limite de oito resultados. | `app/core/views_supervisao_campo.py:221` |
-| F-3 | Recusa de habilitação pela data do ato, antes da criação ou reativação. | `app/colaboradores/services/contas_setores.py:445` |
-| F-4 | Busca e praça controlam a troca automática de lado. Gravações e releituras preservam o lado escolhido. | `app/templates/core/partials/_supervisores_script.html:39` |
-| F-5 | Seleção automática na abertura. Supervisor desaparecido deixa a seleção vazia. A guarda de `mover` impede a retirada indevida. Habilitar preserva a escolha. | `app/templates/core/partials/_supervisores_script.html:34`, `:340`, `:414` |
-| F-6 | Provas de férias reais, recusas, consultas constantes e cliques atrasados nas duas cascas, com conferência dos donos nas portas reais. | `app/core/tests/test_supervisao_campo.py:774`, `app/core/tests/test_smoke_supervisao_campo.py:534` |
-
-## Afirmações alteradas
-
-- Férias cadastrais artificiais substituídas por agendamento vigente com cadastro ativo. A prova conserva o dono do posto e verifica a situação exibida. `app/core/tests/test_supervisao_campo.py:198`
-- Teto de consultas da página passa de 16 para 17. A contagem constante e uma consulta envolvendo agendamentos são verificadas. `app/core/tests/test_supervisao_campo.py:456`, `:831`
-- A recusa de transferência por situação cadastral passa a usar afastamento. `app/core/tests/test_supervisao_campo.py:632`
-- A recusa de habilitação verifica a mensagem completa e conserva conta, contador e revisão. Acrescentada prova específica de reativação. `app/core/tests/test_supervisao_campo.py:719`, `:774`, `:787`
-- Férias vigentes suprimem Habilitar nos três estados de conta. Canceladas e futuras conservam o botão e a presença na busca. `app/core/tests/test_supervisao_campo.py:804`
-- Smoke da busca passa a usar agendamento real. `app/core/tests/test_smoke_supervisao_campo.py:510`
-- Habilitar conserva o supervisor escolhido. O roteiro seleciona explicitamente a pessoa habilitada antes de vincular postos. `app/core/tests/test_smoke_supervisao_campo.py:194`
-- Releitura após transferência mantém o lado vazio e apresenta a contagem do outro lado. `app/core/tests/test_smoke_supervisao_campo.py:273`
-- Desaparecimento do escolhido deixa a seleção vazia. `app/core/tests/test_smoke_supervisao_campo.py:1349`
-
-## Defeitos para plantar
-
-| Item | Trecho literal e mutação | Teste que deve cair | [nao verificado]
-|---|---|---|
-| F-1 | `if chave == 'ativo' and pk in ferias:` → `if False:` | `test_r8_linha_situacao_habilitar_e_motivo` (`test_supervisao_campo.py:804`) |
-| F-2 | Remover `.exclude(pk__in=ferias)` | `test_r6_situacoes_fora_da_busca_e_recusa_direta` (`test_supervisao_campo.py:774`) |
-| F-3 | Remover o `if em_gozo_hoje(timezone.localdate(agora), colaborador=pessoa).exists():` e seu `raise` | `test_ferias_recusam_reativacao_sem_mudar_conta_contador_ou_revisao` (`test_supervisao_campo.py:787`) e R6 |
-| F-4 | `if (mudouBusca) {` → `if (true) {` | `test_vincular_tardio_nao_transfere_posto_de_outro` (`test_smoke_supervisao_campo.py:534`) |
-| F-5 | `if (inicial) estado.destinatario` → `if (!linhaDe(estado.destinatario)) estado.destinatario` | `test_sumiu_escolhido_clique_e_arrasto_tardios_nao_tiram_de_outro` (`test_smoke_supervisao_campo.py:564`) |
-| F-5, guarda | Remover `|| (!pk && !estado.destinatario)` | Mesmo teste, pela tentativa de clique ou arrasto atrasado | [nao verificado]
-| F-5, habilitação | Reinserir `estado.destinatario = String(feito.supervisor);` antes da releitura | `test_o_caso_de_origem_inteiro_nas_duas_larguras_e_cascas` (`test_smoke_supervisao_campo.py:734`) |
-| F-6 | Trocar a consulta em lote de `ferias` por `{pk for pk in cargas if ferias_na_janela(hoje, hoje, colaborador_ids=[pk]).exists()}` | `test_r9_consultas_busca_e_pagina_constantes` (`test_supervisao_campo.py:831`) |
-
-Execução dos REDs, mutantes e suíte [nao verificado]. Certificação a cargo do Code e do opus verificador. [nao verificado]
-
-## Teto conferido
-
-Medição por `git diff --numstat HEAD`.
-
-| Categoria | Linhas adicionadas | Teto |
-|---|---:|---:|
-| Produto | **31** | 45 |
-| Testes | **120** | 120 | [nao verificado]
-
-LEI-AKITA: origem=app/core/views_supervisao_campo.py, testemunha=ferias.services.ferias_na_janela, RED=app/core/tests/test_supervisao_campo.py, quem-mais-le=a página e a gaveta do supervisor, juizes novos=0, padrao=Single Source of Truth
-
-**Perguntas de lei: 0.**
-
-_9121 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9124 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
