@@ -1,7 +1,253 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 21:37** · publicado em **30/12/2026 21:37** (UTC-3)
+> Ultima resposta processada: **30/12/2026 21:43** · publicado em **30/12/2026 21:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 21:43 · sessao bbd07e33733b · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: verde | proximo: conferencia do Code e APROVA-DIFF do opus | onde: bin/volta_intermediaria.sh:67
+
+### Decisões cumpridas
+
+- **V-1** — Conferente em paralelo com a suíte, condicionado à volta do meio e a `.py` tocado. `bin/volta_intermediaria.sh:68-95`
+- **V-2** — Retorno 1 vence a infra, demais retornos não zero dão 71, com `tardio_rc` no log. `bin/volta_intermediaria.sh:95-103`
+- **V-3** — Conferente ausente gera aviso e preserva o retorno da volta. `bin/volta_intermediaria.sh:67-69`
+- **V-4** — A acompanha a decisão. B e C preservados. `bin/tests/test_volta_intermediaria_rc.sh:116,165,171`
+- **V-5** — Cabeçalho atualizado. `bin/volta_intermediaria.sh:3`
+- **S-1** — Comparação da impressão removida. Existência dos caminhos, 61 registros e anotação preservadas. `bin/tests/test_selos_pouso.sh:105-107`
+- **S-2** — SHA256 atualizado e conferido. `bin/selos_pouso.json:756`
+
+### Teto
+
+| Arquivo | Linhas acrescentadas |
+|---|---:|
+| `bin/volta_intermediaria.sh:3` | 14 |
+| `bin/selos_pouso.json:756` | 1 |
+| `bin/tests/test_volta_intermediaria_rc.sh:116` | 3 |
+| `bin/tests/test_selos_pouso.sh:107` | 1 |
+
+**Ferramenta 15/15. Testes 4/4.** [nao verificado]
+
+### Execuções locais
+
+- RED na base, rc 1. Os três casos novos falharam pela ausência da chamada ao conferente. `bin/tests/test_volta_intermediaria_rc.sh:164`
+- Após a cura, os dois selos retornaram 0. `bin/tests/test_volta_intermediaria_rc.sh:177`, `bin/tests/test_selos_pouso.sh:108`
+
+### Quatro defeitos plantados em cópias temporárias
+
+| Defeito | Caso que caiu |
+|---|---|
+| Pular o conferente | 0:0, pela ausência da chamada |
+| Descartar seu retorno | 1:1 e 2:71 |
+| Classificar infra como vermelho | 2:71 |
+| Restaurar a comparação da impressão | Registro com SHA256 divergente |
+
+Os quatro testes mutantados retornaram 1. `bin/tests/test_volta_intermediaria_rc.sh:164`, `bin/tests/test_selos_pouso.sh:107`
+
+Diff entregue na cópia, com HEAD na base solicitada. Certificação pelo Code, bateria inteira e revisão final do opus pendentes [nao verificado].
+
+## 30/12 21:41 · sessao dab3091bd52a · O280 · construtor · origem=Code
+
+RESUMO: verde | proximo: sessão rodar Ruff, RED-CERTO e suíte | onde: app/ponto/tests/test_o280_bateria_da_lei.py:6664
+
+- **A-1.** Variáveis vinculadas por argumentos padrão em `instante` e `julgar` (linhas 6670 e 6699).
+- **A-2.** Caso 27 incluído, com 540 minutos trabalhados, 540 na base e nenhuma pausa (linha 6664).
+- **A-3.** Juntei as duas linhas do comentário explicativo da tabela (linha 6625).
+- **A-4.** Os três hashes de produto conferem exatamente com x_2 (`dia_e_pares.py:97`, `pausa_janela.py:78`, `diff_calculador.py:75`).
+
+**Teto medido**
+
+| Categoria | Inserções | Teto |
+|---|---:|---:|
+| Produto | 150 (19+129+2) | 150 |
+| Teste | 140 (130+3+2+5) | 140 | [nao verificado]
+
+Contagem por `git diff --numstat`, incluindo o arquivo novo medido separadamente (`app/ponto/calculador/pausa_janela.py:1`).
+
+**Mutante d25.** Substituir a chamada de `_ata_fecha` por `fechada = True` em `app/ponto/calculador/pausa_janela.py:78`. RED esperado por descontar indevidamente 60 minutos, contrariando a asserção de pausas em `app/ponto/tests/test_o280_bateria_da_lei.py:6709`. Execução [nao verificado].
+
+Diff entregue na cópia. Perguntas de lei 0.
+
+## 30/12 21:38 · sessao 2ada1e6a4734 · UNIFORMES · leitura · origem=Code
+
+RESUMO: verde | proximo: brief do construtor | onde: app/colaboradores/services/uniformes.py:53
+
+Aval e desenho lidos dos anexos reproduzidos no pedido. A construção cabe, em estimativa, no teto de 380 linhas de produto e 340 de teste [nao verificado]. Nenhum arquivo alterado. [nao verificado]
+
+## 1. AS DUAS CASCAS
+
+- App 35: recebe o endereço da página em `/api/me/`, pede um token WebView autenticado por JWT e entra por `/webview/entrar/`. A entrada consome o token, cria sessão Django e redireciona. `app/api/painel_do_app.py:1-6`, `app/api/views.py:3020-3056`, `app/core/views.py:1253-1295`.
+- PWA: usa a sessão Django do login normal. `app/core/views.py:49-77`.
+- A escolha entre `base.html` e `base_app.html` vem de `base_tpl`. O carimbo do app persiste na sessão e no cookie, inclusive quando desaparece `?app=1`. `app/core/context_processors.py:200-216`, `app/core/utils.py:46-92`.
+- A PWA tem cabeçalho da casa e menu. A casca do app tem espaçador e conteúdo. O cabeçalho nativo do aparelho [nao verificado]. `app/templates/base.html:112-132`, `app/templates/base_app.html:83-95`.
+- Holerite é o melhor molde para titular, página única, estado vazio e ausência de ficha. `app/holerite/views.py:1218-1234`, `app/templates/holerite/meus.html:1-45`.
+- Escala oferece outro molde para conteúdo ausente. Avisos oferece formulário na própria página e guarda do titular. `app/escala/views.py:28-41`, `app/templates/escala/minha_escala.html:1-15`, `app/chamados/views.py:660-698`.
+- Atenção ao Voltar: o partial atual consulta `GET.app`. Na página nova, usar a decisão de casca existente para a volta principal e links internos para Pedir/Meus pedidos. `app/templates/core/_voltar.html:6-11`.
+- `/api/me/` é servido pelo `saas_core`. A página e o handshake WebView são servidos pelo `saas_ui`. `Caddyfile:8-18`, `bin/deploy.sh:388-396`.
+- Conta pessoal com vínculo de supervisão continua titular. Conta de gestão real sofre as restrições atuais de acesso móvel. Sem ficha, `/api/me/` responde 404 e a página pessoal deve seguir a guarda do Holerite. `app/api/login_helpers.py:95-106,156-183`, `app/api/views_core.py:282-288`, `app/holerite/views.py:1218-1234`.
+
+## 2. ROTAS
+
+- Proposta de entrada `/colaboradores/uniformes/meus/`, com POST próprio para Pedir e Recebi e porta de foto por ID. Registrar em `app/colaboradores/urls.py:8-15`.
+- O aplicativo `colaboradores` já está incluído nas rotas da UI real e de teste. O core conhece somente API e saúde. `app/config/urls.py:28-41`, `app/config/urls_ci.py:5-20`, `app/config/urls_core.py:4-7`.
+- No painel Android, escrever literalmente o caminho, pois `reverse` da página falharia no core. Usar desenho `pessoas`, já aceito pelo app. `app/api/painel_do_app.py:3-6,53-61`, `app/api/tests/test_painel_do_app.py:43-44`.
+- Atualizar as enumerações `QUADROS` e `VIEWS` do painel e `TELAS` do teste das cascas. `app/api/tests/test_painel_do_app.py:29-44`, `app/core/tests/test_casca_telas_colab.py:13-20`.
+- As portas privadas entram automaticamente no censo de sessão e de escrita. A prova de navegador deve identificar seus nomes de rota. `app/core/tests/test_rota_pede_sessao.py:235-268`, `app/core/portas_da_tela.py:130-153`.
+- A autorização pessoal deve aproveitar a identidade da sessão. A autorização da central continua pelo recorte existente de postos e ações. `app/holerite/views.py:1218-1234`, `app/colaboradores/services/uniformes.py:30-45`.
+
+## 3. DIVERSOS NA PWA
+
+- Mudar o quadro Financeiro para Diversos, inserir Uniforme antes de Holerites, ocupando o espaço livre. A PWA hoje tem somente Holerites nesse quadro. `app/templates/core/dashboard_colaborador_v2.html:94-104`.
+- Copiar o badge de Avisos/Chamados: posição relativa no desenho, número vermelho no canto superior direito, borda branca e exibição quando positivo. `app/templates/core/dashboard_colaborador_v2.html:76,81`.
+- Hoje ambos os números chegam de `projecao_do_app`, por meio da view do dashboard. `app/chamados/services/pergunta_no_app.py:154-172`, `app/core/views.py:240-259,269-282`.
+- Uniforme terá uma função compartilhada de contagem dos pedidos próprios em `separado`. Usar `.count()`, com falha isolada e retorno zero. O `try` atual de montagem do painel inteiro derrubaria os quadros se a contagem falhasse dentro dele. `app/colaboradores/models.py:1186-1197`, `app/api/painel_do_app.py:84-95`.
+- Chamar essa função dentro de `tela_do_app` e no dashboard, preservando a assinatura dos dois kernels. `app/api/views.py:394`, `app/api/views_core.py:373`, `app/core/views.py:255-282`.
+
+## 4. A PÁGINA DE PEDIR
+
+- Uma página com `extends base_tpl`, escolhas grandes e Meus pedidos acessível. Molde das cascas em `app/templates/holerite/meus.html:1-7`.
+- Grade com seleção única por radio, rótulos clicáveis e indicação da escolha. A casa já usa `required` e `checked`. `app/templates/chamados/partials/_formulario_pergunta.html:39-61`.
+- Mostrar peças ativas, nomes e tamanhos do cadastro. Excluir Primeira entrega da escolha pessoal e da validação do POST pessoal. `app/colaboradores/views_uniformes.py:165-168`, `app/colaboradores/models.py:1167-1184`.
+- Associar os oito SVGs aprovados pelo nome normalizado da peça: Camisa, Jaqueta, Calça, Calçado, Crachá, Lanterna, Óculos e Capacete. Para nomes novos, desenho comum. As sementes coincidem com esses nomes. `app/colaboradores/migrations/0066_uniformes.py:8-14`.
+- Último tamanho vem da última entrega da pessoa daquela peça. Pré-marcar se ainda existir no cadastro. Para peça sem tamanhos, omitir a escolha. `app/colaboradores/views_uniformes.py:110-112`, `app/colaboradores/services/uniformes.py:71-72`.
+- Formulário multipart com CSRF. Trava HTMX `hx-disabled-elt="find button"` e indicador Enviando, ou trava de formulário normal já existente. `app/templates/colaboradores/uniformes/_pedir.html:9-21`, `app/templates/chamados/partials/_script_formulario_pergunta.html:145-183`.
+- O servidor obtém a pessoa da sessão e chama a porta existente. Preservar trava, regra de atividade, tamanho, motivo e unicidade de pedido aberto. `app/colaboradores/services/uniformes.py:53-78`, `app/colaboradores/models.py:1195-1197`.
+- Pedido repetido mostra o existente, com acesso a Meus pedidos. Sem peça ativa, mensagem explícita e ausência do botão Pedir. `app/colaboradores/services/uniformes.py:62-70`, `app/docs/LEIS-UI.md:39-54`.
+- Internet indisponível: sinalizar na tela, impedir envio naquele instante e tratar falha da requisição. A casa já ouve `online/offline`. Pedido de uniforme não entra na fila offline de batidas, conforme aval. `app/static/pwa.js:356-357`, `app/templates/ponto/bater_ponto_v2.html:376-426`.
+
+## 5. FOTO NO CELULAR
+
+- Atestado usa formulário multipart e seletor de imagens/arquivo do aparelho, sem compressão nessa página. `app/templates/ponto/submeter_ausencia.html:16,52`.
+- Bater ponto usa `getUserMedia`, alternativa pelo seletor do sistema com `capture` e prévia da imagem. `app/templates/ponto/bater_ponto_v2.html:89-93,263-305`.
+- O canvas existente comprime para JPEG 0,7, com alternativa `toDataURL` e limite de espera. Mantém as dimensões originais. `app/templates/ponto/bater_ponto_v2.html:311-321`.
+- Uniforme deve permitir câmera traseira e galeria. Aplicar redução de dimensões no canvas antes da compressão, inclusive ao arquivo escolhido da galeria. Molde de compressão em `app/templates/core/onboarding.html:190-206`.
+- O aplicativo antigo tem redução nativa documentada. A abertura de câmera dentro da WebView 35 [nao verificado]. `app/docs/APP-ATESTADO.md:168-172`, `app/docs/CORTES.md:1913`.
+- No servidor, aplicar `tipo_real_documento`, restringindo o resultado a JPG/PNG e verificando tamanho máximo de 8 MB, conforme aval. A função reconhece outros formatos e reposiciona o arquivo para leitura. `app/ponto/services/ausencia.py:893-925`.
+- Gravar o pedido pela porta existente. Isolar a gravação opcional da foto, informar falha e limpar eventual arquivo órfão. Moldes em `app/api/views.py:780-788`, `app/ponto/services/ausencia.py:349-386`.
+- Porta de foto por ID, autorizada pelo próprio titular ou pelo recorte da central. Molde de entrega de arquivo e MIME em `app/ponto/views.py:2148-2172`.
+- Recusar a pasta de fotos de Uniformes na porta geral antes da autorização `is_staff`. `app/core/media_protegida.py:7-17`.
+- Acrescentar o campo da foto ao mapa `MARCADOR` da sombra, junto aos outros caminhos pessoais. `bin/sombra_regras_pessoais.py:76-84`.
+
+## 6. MEUS PEDIDOS E RECEBI
+
+- Ler somente pedidos do titular. Abertos primeiro, depois encerrados. Usar `select_related` e prefetch dos passos, seguindo `app/colaboradores/services/uniformes.py:142-164`.
+- Exibir Pedido, Separado e Entregue, com datas dos passos efetivamente registrados. Os dados já estão em `app/colaboradores/models.py:1199-1209`.
+- **Atenção à recusa antiga:** hoje ela já guarda motivo obrigatório. Para cumprir o aval, acrescentar marcador de publicação com padrão falso, verdadeiro nas recusas novas. As antigas aparecem apenas como Recusado. `app/colaboradores/services/uniformes.py:90-95`, `app/colaboradores/tests/test_uniformes.py:76-85`.
+- Recebi aparece em Separado ou Entregue sem confirmação. Proposta de campos aditivos `confirmado_por` e `confirmado_em` no pedido. `app/colaboradores/models.py:1181-1204`.
+- No Separado, registrar Entregue pela porta canônica e a confirmação sob a mesma transação/trava. No Entregue pela central, gravar somente a confirmação. Dois toques retornam o resultado já registrado. `app/colaboradores/services/uniformes.py:81-114`.
+- Os passos novos da central disparam aviso após commit e somente quando `novo=True`. O `on_commit` deve despachar trabalho em segundo plano. Moldes em `app/chamados/services/acoes_chamado.py:125`, `app/holerite/views.py:653-676`.
+- Usar `push_fcm_colaborador` com o endereço em `data` e `push_web_colaborador` com `url`, seguindo a preferência de canais do holerite. Registrar a falha. `app/holerite/servicos.py:24-49`, `app/chamados/fcm_utils.py:108-113`, `app/ponto/webpush.py:24-45`.
+- Texto termina com “toque em Uniforme”. O clique da notificação conserva o destino atual. `app/docs/CORTES.md:2009`, `app/static/sw.js:102-110`.
+
+## 7. GAVETA DA CENTRAL
+
+- Inserir a foto com endereço da porta própria ao lado dos dados da peça. `app/templates/colaboradores/uniformes/_gaveta.html:1-4`.
+- Após o histórico e a última entrega, mostrar autor e data/hora da confirmação, ou informação de que ainda não houve confirmação. `app/templates/colaboradores/uniformes/_gaveta.html:5-10`.
+- Acrescentar “A pessoa vai ler isto” junto ao campo Motivo da recusa. `app/templates/colaboradores/uniformes/_gaveta.html:20-22`.
+- A gaveta e a foto devem respeitar a mesma autorização de leitura. `app/colaboradores/views_uniformes.py:108-113`, `app/colaboradores/services/uniformes.py:30-45`.
+
+## 8. LEIS DE TELA
+
+- Contador e lista pela mesma autoridade, botão e ato pela mesma regra, apresentação do estado mais avançado. `app/docs/LEIS-UI.md:12-37`.
+- Botão somente com ação possível, trava e feedback durante envio lento. `app/docs/LEIS-UI.md:39-66`.
+- Ajuda de origem única, sem diálogos nativos, SVG com `currentColor` e título. `app/docs/LEIS-UI.md:77-93,121-145`.
+- Título da página pelo bloco `title` e título visível como no Avisos. `app/templates/base.html:7`, `app/templates/base_app.html:7`, `app/templates/chamados/avisos.html:2-5`.
+- Em 375 px, seguir o desenho aprovado: letras de 17–20 px nas escolhas, voltar de 44 px e Pedir/Recebi de 60 px, sem rolagem lateral. São medidas específicas da tela [nao verificado em arquivo]. O CSS padrão é compacto. `app/static/css/hasner-ponto.css:49-50,296-301,342-379`.
+- Usar as cores escuras e fundos aprovados, indicando seleção também pela borda e pelo estado do controle. Régua numérica de contraste [nao verificado].
+- HTMX herda atributos do ancestral. Declarar alvo e troca onde necessário para evitar substituir outra região. `app/templates/colaboradores/partials/_fase_12x36.html:1-3`, `app/templates/colaboradores/uniformes/_pedir.html:9,15`.
+- CSP efetiva de produção [nao verificado]. O smoke local com política de conteúdo tem molde em `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:38-42`.
+- Renderizar as duas cascas e conferir JS próprio com `bin/node_check.sh`. `.claude/skills/front-ui/SKILL.md:14-17`.
+
+## 9. TESTE NO NAVEGADOR [nao verificado]
+
+- Reaproveitar o cenário e as verificações de geometria do smoke de Uniformes. Ele hoje testa 1920/1366 e simula respostas HTMX. `app/colaboradores/tests/test_smoke_uniformes.py:73-150`.
+- Para este percurso, usar Chromium com HTTP local ligado ao Client Django e POST multipart real. `app/core/tests/navegador_com_portas.py:111-179`.
+- App 35: percorrer o handshake, inclusive o redirecionamento sem `?app=1`. PWA: login normal e clique no dashboard. `app/core/tests/test_app_35.py:18-24,66-93`, `app/core/tests/test_casca_telas_colab.py:36-61`.
+- Executar ambos em 375 px: Uniforme, Camisa, Rasgou, G, foto, Pedir, Meus pedidos, Separar na central, Recebi, confirmação na gaveta.
+- O teste já tem molde de arquivo injetado pelo navegador com `DataTransfer` e `File`. `app/core/tests/test_smoke_resolver_lista.py:665-668`.
+- Guardar evidências em `logs/UNIFORMES/`, conforme aval e `app/docs/CORTES.md:3831`. O smoke atual usa pasta temporária descartável. `app/colaboradores/tests/test_smoke_uniformes.py:101-105`.
+- Medir `/api/me/` antes/depois e exigir uma consulta adicional de contagem, sem crescimento pelo número de pedidos. Molde em `app/api/tests/test_painel_do_app.py:250-253`. Tempos reais [nao verificado].
+
+## 10. CENSO DOS LEITORES E ESCRITORES
+
+- `app/api/painel_do_app.py:41,84` — montagem dos quadros do Android.
+- `app/api/views.py:394` — leitor do painel, kernel UI.
+- `app/api/views_core.py:373` — leitor do painel, kernel core.
+- `app/core/views.py:234-282` — contexto do dashboard PWA.
+- `app/templates/core/dashboard_colaborador_v2.html:76-104` — números, ícones e quadro.
+- `app/colaboradores/models.py:1167-1209` — cadastro, pedido, estado e passos.
+- `app/colaboradores/services/uniformes.py:39` — recorte de leitura.
+- `app/colaboradores/services/uniformes.py:53` — escritor de pedido.
+- `app/colaboradores/services/uniformes.py:81-114` — escritor de passos.
+- `app/colaboradores/services/uniformes.py:118-134` — escritor de catálogo.
+- `app/colaboradores/services/uniformes.py:142-164` — leitor da lista, gaveta e histórico.
+- `app/colaboradores/services/uniformes.py:166-172` — leitor da pílula central.
+- `app/colaboradores/views.py:3069` — consumidor da pílula.
+- `app/colaboradores/views_uniformes.py:42-102` — lista e PDF.
+- `app/colaboradores/views_uniformes.py:108-113` — gaveta.
+- `app/colaboradores/views_uniformes.py:130-139` — atos da central.
+- `app/colaboradores/views_uniformes.py:144-168` — Pedir da central.
+- `app/colaboradores/views_uniformes.py:174-197` — catálogo.
+- `app/templates/colaboradores/uniformes/lista.html:20-28` — abre gaveta e oferece próximo ato.
+- `app/templates/colaboradores/uniformes/_gaveta.html:1-24` — histórico e formulários.
+- `app/core/portas.py:94,486-488` — registro dos três modelos e escritor canônico.
+- `app/core/media_protegida.py:7-49` — porta geral de arquivos.
+- `bin/sombra_regras_pessoais.py:79-111` — inventário dos dados pessoais.
+
+**Testes atuais que enumeram esses comportamentos:** [nao verificado]
+
+- `app/api/tests/test_painel_do_app.py:29-44,90-126,146-179` — FINANCEIRO, desenhos aceitos, caminhos, formato e números.
+- `app/core/tests/test_dashboard_badge.py:36-81,83-138` — Mensagens, textos e números.
+- `app/core/tests/test_dashboard_colab_sem_ferias_beneficios.py:37-56` — Holerites, Atestados e ausência de links antigos.
+- `app/core/tests/test_tela_do_colab_navegador.py:35-55` — ícones de ponto e escala.
+- `app/chamados/tests/test_avisos.py:62-92` — Avisos nas duas cascas.
+- `app/chamados/tests/test_chamado_interno_fatia2.py:328-356` — comparação do painel.
+- `app/colaboradores/tests/test_ui_painel_mostra_o_app.py:163-188` — chamada e paridade dos kernels.
+- `app/ponto/tests/test_envio_justificativa_unico.py:666-684,728-731` — percurso Avisos e dashboard antigo.
+- `app/colaboradores/tests/test_uniformes.py:55-110,138-276,343-424` — estados, permissões, recorte, consultas e concorrência.
+- `app/colaboradores/tests/test_chokepoint_cadastro_gate.py:93` — escritor único.
+
+## 11. DEFEITOS A PLANTAR
+
+1. Contador inclui Pedido ou pessoa alheia → teste de paridade PWA/dois kernels com estados mistos. [nao verificado]
+2. Porta de pedido/foto ignora titular ou posto → teste de acessos próprios, alheios, central fora do recorte e media geral. [nao verificado]
+3. Pedir permite duplicação → teste concorrente, uma linha de pedido e um passo. [nao verificado]
+4. Recebi regrava Entregue → teste concorrente, confirmação única e preservação do passo da central. [nao verificado]
+5. Falha da foto cancela pedido → teste com arquivo inválido e falha de armazenamento, pedido persistente. [nao verificado]
+6. Falha do aviso derruba passo ou gera reenvio no Recebi → teste com os dois canais falhando e confirmação pessoal. [nao verificado]
+
+São testes propostos [nao verificado]. Moldes de concorrência e rollback em `app/colaboradores/tests/test_uniformes.py:110-115,361-424`.
+
+## 12. ORÇAMENTO
+
+Estimativa de linhas novas ou alteradas, incluindo servidor [nao verificado].
+
+| Produto — arquivo | Linhas |
+|---|---:|
+| `dashboard_colaborador_v2.html` | 8 |
+| `_gaveta.html` | 7 |
+| Novo `uniforme_colab.html` | 90 |
+| Novo JS da página | 32 |
+| `services/uniformes.py` | 78 |
+| `views_uniformes.py` | 75 |
+| `models.py` e migration nova | 23 |
+| `colaboradores/urls.py` | 4 |
+| `media_protegida.py` | 3 |
+| `sombra_regras_pessoais.py` | 1 |
+| `painel_do_app.py` | 10 |
+| `core/views.py` | 5 |
+| Command de aviso em segundo plano | 35 |
+| **Total** | **371/380** |
+
+Testes [nao verificado]: smoke 70, cascas 2, dashboard 15, painel atual 3, novo `test_uniformes_colab.py` 140, concorrência 45, aviso 35 e paridade/contagem 25. **Total 335/340.** [nao verificado]
+
+O que mais pesa é a autenticação das fotos, a confirmação concorrente e o envio em segundo plano com isolamento de tenant. A folga estimada é de nove linhas de produto e cinco de teste [nao verificado]. [nao verificado]
+
+## 13. PERGUNTAS DE LEI
+
+Nenhuma encontrada. O aval resolve as mudanças de direito pessoal, recusa antiga, foto opcional, confirmação, canais de aviso e câmera não comprovada. A fatia anterior permanece como autoridade nos demais pontos. `app/docs/CORTES.md:3817-3831`, `CLAUDE.md:10-33`.
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 21:37 · sessao cd6c978812f6 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -612,99 +858,4 @@ Observação 1 — Incluir no censo Uniformes e Vincular. app/templates/colabora
 Observação 2 — O selo de front deve renderizar as duas cascas ou provar os respectivos includes. .claude/skills/front-ui/SKILL.md:16.
 Observação 3 — Aval lido pelo anexo textual fornecido. Arquivo avulso, print original e medidas de produção [nao verificado].
 
-## 30/12 21:33 · sessao b5a90c6f8b81 · ACABAMENTO-DO-LAUDO-3012 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 5 | proximo: dossiê e construtor após c60 | onde: app/docs/CORTES.md:4303
-O corte mantém o teto de 60/150, uma volta e o escopo de apresentação (app/docs/CORTES.md:4305).
-1. Falta deve significar ausência lançada que desconta, conforme L-039 (app/docs/LEIS.md:89).
-2. O marco pendente tem marca própria na ata. Há também estados desconhecidos que precisam ser preservados (app/ponto/services/cartorio.py:716,989).
-3. Usar a hora prevista nos marcos sem batida, preservando as horas realmente batidas (CLAUDE.md:144).
-4. Conferir os leitores da grade, inclusive calendário, PDF e aplicativo, conforme o aval original (app/docs/CORTES.md:4292).
-5. Registro do novo aval na cópia, hash e caso individual de produção [nao verificado].
-O rito permanece de mão única, com censo, RED, mutantes, certificação e opus final (CLAUDE.md:163-178).
-
-## 30/12 20:30 · sessao 2b0c66eaf634 · RESOLVER-CONFIRMAR-DIZ-QUANTAS · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED-CERTO, mutantes e tetos | onde: app/chamados/services/resolver_caso.py:124
-
-Diff entregue na cópia. O aviso do caso de origem ficou assim:
-
-> Confirmar também pode tentar gravar 2 respostas desta disputa já aceitas e ainda não gravadas: 21/12 e 23/12.
-
-## Decisões
-
-| Corte | Implementação |
-|---|---|
-| C-1 | Seletor canônico, excluindo a própria pergunta. `resolver_caso.py:125`, `materializacao.py:2539`. |
-| C-2 | Dentro da guarda do Confirmar, acrescentando ao aviso existente. `resolver_caso.py:112` e `:134`. |
-| C-3 | Conta respostas, ordena e elimina dias repetidos, incluindo respostas sem dia. `resolver_caso.py:125–133`. |
-| C-4 | A expressão “pode tentar gravar” contempla eventuais recusas. `resolver_caso.py:134`. |
-| C-5 | Uma consulta adicional por gaveta elegível, zero na lista. `resolver_caso.py:125` e `:443`. Os tetos de 75 consultas permanecem nos testes existentes. Eventual estouro [nao verificado]. | [nao verificado]
-| C-6 | Reutiliza `_e_aceite_de_folga`, a guarda que retorna antes da gravação coletiva. `validacao.py:515` e `:818`. |
-| C-7 | Dois símbolos existentes reutilizados. `_dia_de_turno_da_pergunta` em `resolver_caso.py:23` e `_e_aceite_de_folga` em `:103`. O segundo tem import local devido ao ciclo `validacao.py:53` → `lista_resolver_lavrada.py:23` → `resolver_caso.py`. |
-
-## RED-CERTO
-
-Arquivo `app/chamados/tests/test_resolver_confirmar_diz_quantas.py`.
-
-- `test_aviso_e_gravacao` deve cair na BASE por ausência do texto nas linhas 15 e 18. Confere a gravação efetiva na linha 23.
-- `test_dias_repetidos_conversa_implausivel_e_folga` deve cair na linha 31, por ausência do acréscimo ao aviso existente.
-
-O mutante que remove `resolver_caso.py:124–134` deve derrubar ambos. Execução [nao verificado].
-
-### Cinco defeitos a plantar
-
-| Mutante | Asserção que deve derrubá-lo |
-|---|---|
-| Incluir outra disputa da mesma pessoa | Linha 21 |
-| Incluir resposta já gravada | Linha 21 |
-| Contar dias distintos em vez de respostas | Linha 36 |
-| Usar `data_evento` diretamente, atribuindo dia de turno à conversa | Linha 31 |
-| Retirar a guarda de folga | Linha 40 |
-
-## Teto da entrega
-
-| Arquivo | Linhas modificadas | Teto |
-|---|---:|---:|
-| `resolver_caso.py` | 13 adicionadas + 1 removida | 20 |
-| `test_resolver_confirmar_diz_quantas.py` | 40 adicionadas | 40 |
-
-Sintaxe conferida por AST e diff sem erros de espaços. O teste novo foi contado separadamente por `git diff --no-index`, pois está fora do índice. [nao verificado]
-
-Suíte, RED executado, mutantes executados e desempenho [nao verificado], conforme o brief. [nao verificado]
-
-LEI-AKITA: origem=resolver_caso.py:100, testemunha=materializacao.py:2450, RED=test_resolver_confirmar_diz_quantas.py:8, quem-mais-le=gaveta da Resolver (resolver_caso.py:443), juizes novos=0, padrao=Single Source of Truth.
-
-PERGUNTAS DE LEI: 0.
-
-## 30/12 20:25 · sessao c4a10409991a · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED-CERTO e opus conferir | onde: app/chamados/services/acoes_chamado.py:353
-
-**Pontos entregues**
-
-- P-1. Consulta travada e montagem de `alertas` dentro do `atomic`. Leitura comum sem abertura de transação adicional. (`acoes_chamado.py:353`)
-- P-2. Batida de pé criada, com as duas conferências preservadas. (`test_resolver_decide.py:1481`)
-- P-3. Transferência simulada durante a busca travada do posto. Conferências de recusa, nota, baixa e auditoria preservadas. (`test_resolver_atos.py:233`, `:296`)
-- P-4. Frases e ordem das travas preservadas no diff. (`acoes_chamado.py:353`)
-
-**Mutante m8.** Se o `raise ValueError` virar `pass`, o posto antigo retorna e sua assinatura coincide com a da gaveta. A autorização prossegue e falha na conferência de retorno `erro`. (`acoes_chamado.py:71`, `fio.py:987`, `test_resolver_atos.py:302`). Execução do mutante [nao verificado].
-
-**Medições**
-
-| Controle | Antes | Depois | Teto |
-|---|---:|---:|---:|
-| Linhas de produto | 161 | 163 | 165 |
-| Linhas de teste | 220 | 220 | 220 | [nao verificado]
-| Violações de atomicidade | 0 | 0 | 0 |
-| Achados de `varrer_travas` | 1 | 0 | 0 |
-
-Contagem pelo `git diff --numstat` contra `07dd177e2ad`. Atomicidade medida por `bin/atomicidade_da_porta.py:97`.
-
-O import direto da catraca falhou por ausência de `django.test`. A função original foi executada em Python puro, retornando `[]` após a cura. (`test_e1_v7_catracas.py:158`)
-
-Suíte pendente de certificação. [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=acoes_chamado.py:353, testemunha=varrer_travas e reler_chamado_vivo, RED=catraca + m8_transfere, quem-mais-le=fio.py:978 e resolver_caso.py:425, juizes novos=0, padrao=Single Source of Truth.
-
-_8966 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8969 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

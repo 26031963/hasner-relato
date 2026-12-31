@@ -1,4 +1,6 @@
-PAREI: ! AUSENCIA-UMA-VIGENTE B3 | espera Ronald, só o comboio c60; as outras seguem -- (21:34 30/12) as três peças do c60 estão prontas: suíte com 23.608 testes, bateria com 148 selos, leituras finais aprovadas. A trava soltou a peça 1 às 18:25 para a árvore daquela hora. Depois o c59 subiu e trouxe a mudança de um arquivo de teste (test_fila_validar_lote.py), a peça foi lida de novo e aprovada às 19:02 (final/laudo_c60_1c.md), mas a trava não aceita uma segunda aprovação sozinha. As peças 2 e 3 estão livres. O pouso está armado e pergunta a cada minuto: com o rearme dele no terminal, sobe sozinho.
+PAREI: ! CENTRAL-DE-ACAO-LISTA-F5 gaveta do GPS, clique | espera Ronald, só esta peça; as outras seguem -- (21:41 30/12) a gaveta do GPS passou na última leitura, sem bloqueio, dentro do teto (163 de 165 e 220 de 220), e vai por último no comboio c61. Ela mexe num arquivo de app/static/js (o mapa da gaveta, 7 linhas), e a regra da casa (skill front-ui, BUG 73) pede o clique de teste dele nas duas cascas antes de subir. (a) o clique fica para logo depois do pouso e não segura, como ele deu em 26/12 para a primeira gaveta (CENTRAL-DE-ACAO-GAVETA-SOBE-2612-2230); (b) espera o clique num ensaio antes de subir
+
+RESPONDIDA por REARMA B3 AUSENCIA-UMA-VIGENTE (30/12 21:39:55 por ronald, trilha logs/sessao/disjuntor.log): antes: PAREI: ! AUSENCIA-UMA-VIGENTE B3 | espera Ronald, só o comboio c60; as outras seguem -- (21:34 30/12) as três peças do c60 estão prontas: suíte com 23.608 testes, bateria com 148 selos, leituras finais aprovadas. A trava soltou a peça 1 às 18:25 para a árvore daquela hora. Depois o c59 subiu e trouxe a mudança de um arquivo de teste (test_fila_validar_lote.py), a peça foi lida de novo e aprovada às 19:02 (final/laudo_c60_1c.md), mas a trava não aceita uma segunda aprovação sozinha. As peças 2 e 3 estão livres. O pouso está armado e pergunta a cada minuto: com o rearme dele no terminal, sobe sozinho.
 
 RESPONDIDA por construtor_p1c (21:34 30/12, pedido corrigido com arquivo e linha): PAREI: censo-VINCULAR-UI | espera Codex
 
@@ -20149,6 +20151,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 21:41:26 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:726494f1a2 (509 car., na trilha privada)
+
 **30/12 21:34:25 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:8e62f25ce9 (44 car., na trilha privada)
 
 **30/12 21:33:41 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:aa8efd691b (1777 car., na trilha privada)
@@ -30864,3 +30868,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 21:37 colhido UNIFORMES DOSSIE_2/servidor/r.rc (21:37 rc=0) -- metade do servidor pronta e sem achado; espera a metade das telas para fechar o pedido
 - 21:37 colhido RESOLVER-CONFIRMAR-DIZ-QUANTAS verif_1/r.rc (21:37 rc=0) -- 0 bloqueio, 1 na fila; entra no c61, falta o txt8 embaixo
 - 21:37 colhido PILULA-UMA-MEDIDA DOSSIE/r.rc (21:37 rc=0) -- dossiê curto pronto; fechar o pedido do construtor
+- 21:38 pedido da PILULA-UMA-MEDIDA fechado (construtor_1): 11 decisões, 8 casos vermelhos; abre depois do ACABAMENTO construído e do UNIFORMES 2/3 aberto. Entram na lista, pela regra, Uniformes, Vínculos e o Dashboard
+- 21:41 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_txt8/r.rc (21:37 rc=0) -- hora escrita no teste do texto, 1 linha
+- 21:41 COMBOIO c61 montado sobre o c60: texto da Resolver edef4dff92, Confirmar diz quantas 08dd38c4ba, gaveta do GPS 91c2fd28a7; os três diffs iguais aos lidos. Encadeados sozinhos: r_c61 (código certo e 7 defeitos do texto), montagem (18 conferências), volta_c61, c61/host e c61/pouso
+- 21:41 a gaveta do GPS mexe em app/static/js/geo-colab-map.js: pela skill front-ui (BUG 73), só sobe com a palavra do Ronald sobre o clique de teste. O elo 3 do c61 espera c61/clique_gps.ok; os elos 1 e 2 não esperam
+- 21:41 colhido UNIFORMES DOSSIE_2/telas/r.rc (21:38 rc=0) -- metade das telas pronta, sem achado; fechar o pedido do construtor
+- 21:43 Ronald rearmou o B3 da AUSENCIA-UMA-VIGENTE às 21:39; o pouso do c60 segue sozinho
+- 21:43 pedido do UNIFORMES 2/3 fechado (construtor_f2): 12 decisões, 10 casos vermelhos, 380 e 340; na fila das vagas atrás do RETRATO, do alívio e do VINCULAR
+- 21:43 DECIDIDO PELA LEI UNIFORMES-PARTE-2-3012-1955: a confirmação guarda só a hora, sem coluna de quem confirmou, porque o aval só deixa a própria pessoa confirmar; o autor vai à trilha. Evita trava na tabela de usuários na migration | contestável
