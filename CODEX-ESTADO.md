@@ -1,7 +1,74 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 11:02** · publicado em **31/12/2026 11:06** (UTC-3)
+> Ultima resposta processada: **31/12/2026 11:15** · publicado em **31/12/2026 11:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 11:15 · sessao 54d375ee0cd1 · O280 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED, mutantes e suíte | onde: app/ponto/calculador/noturno.py:153
+
+Diff entregue na cópia, sem commit. **Teto respeitado em 170/180.** A análise sintática passou. Suíte, REDs e mutantes executados [nao verificado]. [nao verificado]
+
+## S-1 a S-5
+
+| Decisão | Entrega |
+|---|---|
+| S-1 | Régua legal restrita ao turno partido pelo juiz existente. `noturno.py:153`, `escala/servico_jornada.py:130` |
+| S-2 | Pausa devida sem julgamento cala os sete campos, inclusive fora da L-084. Preservada a exceção indenizável. `noturno.py:126-140` |
+| S-3 | Declaração transportada em `PausaJanela.extras`, com padrão `(0, 0)`. Excedente com decisão vazia ou negada recebe a causa específica. `pausa_janela.py:19,75,126`, `noturno.py:58-63` |
+| S-4 | Guardas mantidas. A saída órfã pode ter entrada ausente, enquanto a intrajornada verifica a saída ausente. A substituição mudaria a causa publicada. `noturno.py:120`, `intrajornada.py:63`, `dia_e_pares.py:47` | [nao verificado]
+| S-5 | Ordem dos descontos preservada. `noturno.py:37-55` |
+
+## Os oito casos
+
+Valores esperados escritos à mão, em minutos. HE na ordem 50%, 100%, 50% noturna e 100% noturna. `None` representa dúvida.
+
+| Caso | Trabalho | Noturno | Legal | HE | Prova |
+|---|---:|---:|---:|---|---|
+| 1. Origem CCT | 420 | 360 | 411,428571 | (60, 0, 0, 0) | `test_v3_noturno_dos_julgados.py:112` |
+| 2. CCT exata | 360 | 360 | 411,428571 | (0, 0, 0, 0) | `:113` |
+| 3. Partido | 360 | 240 | 274,285714 | (None,)*4 | `:114` |
+| 4. Pausa sem confirmação | None | None | None | (None,)*4 | `:115` |
+| 5. Indenizável | 480 | 480 | 548,571429 | (0, 0, 0, 0) | `:116` |
+| 6. Extra declarada, decisão vazia | 480 | 480 | 548,571429 | (None,)*4 | `:117` |
+| 7. Extra declarada, decisão não | 490 | 490 | 560 | (None,)*4 | `:118` |
+| 8. Declaração sem excedente | 420 | 420 | 480 | (0, 0, 0, 0) | `:119` |
+
+**Motivos dos REDs por leitura da base:**
+
+- Casos 1 e 2: a guarda anterior calava a HE convencional autorizada.
+- Caso 4: a guarda anterior exigia L-084.
+- Caso 6: a causa anterior era `falta decisão da HE`.
+- Caso 7: a negativa devolvia quatro zeros.
+
+Casos 3, 5 e 8 são controles de preservação. O caso 8 detecta também a retirada da comparação entre base e previsto. As causas exatas são cobradas em `test_v3_noturno_dos_julgados.py:82-83,112-124`. Execução dos REDs [nao verificado].
+
+## Teto
+
+Conferido por `git diff --numstat HEAD~2`.
+
+| Categoria | Linhas que entram | Teto |
+|---|---:|---:|
+| Produto | 160 + 2 + 3 + 5 = **170** | 170 |
+| Testes | 166 + 1 + 1 + 4 + 8 = **180** | 180 | [nao verificado]
+
+As quatro linhas de produto foram recuperadas na simplificação de `_janela`, na atribuição de `retorno` e em uma linha em branco redundante. `noturno.py:29-34,107-109,142`.
+
+## Cinco defeitos para plantar
+
+| Onde | Trecho literal | Troca | Caso que deve cair |
+|---|---|---|---|
+| `noturno.py:59` | `r.decisao!='autorizado'` | `r.decisao is None` | 7 |
+| `noturno.py:153` | `not (c.parametros.get('regua_excedente')=='legais' and any(eh_turno_partido(*pausa) for pausa in c.pausas))` | Restaurar `(legais==n or c.parametros.get('regua_excedente')!='legais' or all(r.decisao in (None,'nao') for r in rs))` | 1 e 2 |
+| `noturno.py:153` | `any(eh_turno_partido(*pausa) for pausa in c.pausas)` | `False` | 3 |
+| `noturno.py:126` | `(c.trabalha or l084 in pendencias_he)` | `l084 in pendencias_he` | 4 |
+| `noturno.py:126` | `and not c.vinculo.tipo_escala.intervalo_indenizavel` | Remover a condição | 5 |
+
+Mutantes descritos para certificação pelo Code [nao verificado].
+
+**LEI-AKITA:** origem=app/ponto/calculador/noturno.py, testemunha=pausa_janela.py:19,75,126, RED=test_v3_noturno_dos_julgados.py:112-119, quem-mais-le=diff_calculador.py:95, juizes novos=0, padrao=Single Source of Truth.
+
+PERGUNTAS DE LEI: 0.
 
 ## 31/12 11:02 · sessao ce9684324b80 · O280 · leitura · origem=Code
 
@@ -928,40 +995,4 @@ AST e `git diff --check` passaram. Paridade do HTML, REDs, mutantes, suíte e me
 
 **PERGUNTAS DE LEI: 0.**
 
-## 31/12 08:54 · sessao 8732c4cfa443 · O280 · construtor · origem=Code
-
-RESUMO: achado | proximo: certificar RED-CERTO na sessão | onde: app/ponto/calculador/intrajornada.py:65
-
-**Entregue na cópia**
-
-- R-1. Relâmpago pelo envelope completo, preservando o teto de 360 segundos. `pontualidade.py:96`, `intrajornada.py:65`.
-- R-2. Real = 120 + 5 = 125; atraso = 0; antecipada = 95. `test_o280_bateria_da_lei.py:6864`.
-- R-3. Trabalho = 240 + 5 = 245; devido = 60; gozado = 20; suprimido, indenizado e devolução = 40. `test_v3_intrajornada_julgada.py:67`.
-- R-4. SDF desconhecido com supressão zero permite julgamento. `intrajornada.py:39`.
-- R-5. Dúvida do ajuste condicionada ao cadastro e ao gozo inferiores ao piso. `intrajornada.py:30`.
-- R-6. Trabalho zero implica devido e indenizado zero. `intrajornada.py:34`.
-- R-7. Quatro casos adicionais, incluindo ambas as condições da R-5. `test_v3_intrajornada_julgada.py:68-71`.
-
-**Teto conferido por `git diff --numstat HEAD`**
-
-| Fatia | Arquivo | Entra/sai | Saldo |
-|---|---|---:|---:|
-| 5 | pontualidade.py | 1/1 | 0 |
-| 5 | test_o280_bateria_da_lei.py | 2/2 | 0 |
-| 6 | intrajornada.py | 4/4 | 0 |
-| 6 | test_v3_intrajornada_julgada.py | 13/7 | +6 |
-
-**Quatro mutantes para plantar**
-
-1. R-1, `pontualidade.py:96`. Trocar `any(None not in r.envelope and (r.envelope[1]-r.envelope[0]).total_seconds() <= TETO_RETRATACAO_SEG for r in rs)` por `any((z-a).total_seconds() <= TETO_RETRATACAO_SEG for a, z in pares)`. Cai B08, linha 6864, por dúvida indevida.
-2. R-1, `intrajornada.py:65`. Trocar a mesma expressão por `any(d == dia and z is not None and (z-a).total_seconds() <= TETO_RETRATACAO_SEG for a, z, d in julgado.pares)`. Cai o caso de origem, linha 67.
-3. R-4, `intrajornada.py:39`. Trocar `if fatos.sdf is None and suprimido:` por `if fatos.sdf is None:`. Cai a linha 68.
-4. R-5, `intrajornada.py:30`. Trocar `if fatos.ajuste_individual is None and c.regua.intra_cadastrada_min < piso and gozo < piso*60:` por `if fatos.ajuste_individual is None:`. Caem as linhas 69 e 70.
-
-R-6 tem RED previsto na linha 71 ao retirar `if trabalho else 0` da linha 34, retornando 60 devidos e indenizados.
-
-RED, mutantes e suíte [nao verificado]. Diff sem commit. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_2494 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2495 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

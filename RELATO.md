@@ -31711,3 +31711,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 11:05 PUXADA O280 -> vaga 2: construtor_f7d, a terceira e última volta da fatia 7
 - 11:06 colhido CENTRAL-DE-ACAO-LISTA-F5 c66/volta/r.rc (11:06 rc=0): suíte inteira do comboio das telas verde na pista3, topo 006af708b8
 - 11:06 colhido CENTRAL-DE-ACAO-LISTA-F5 c66/arma.rc (11:06 rc=0): bateria de selos e pouso do c66 largados; pouso sozinho se os selos passarem
+- 11:15 colhido VINCULAR-UI construtor_gaveta/r.rc (11:11 rc=124): o construtor bateu no teto de 32 min do programa relendo o próprio trabalho; produto inteiro, 190 de 190 e 260 de 260, inventário limpo; guardado em ea02e4ffdc. O pedido dava 50 min, e o teto do papel é 1929 s: pedido novo leva no máximo 30
+- 11:15 VINCULAR-UI peça 3: prova largada nas duas pistas, código certo em três grupos, produto velho e 14 defeitos; ruff acusou B023 em test_vincular_gaveta.py:237, entra na volta
+- 11:16 colhido O280 construtor_f7d/r.rc (11:15 rc=0): cinco decisões cumpridas, 170 de 170 e 180 de 180; a conferência achou um ponto, a hora extra negada no turno partido virou dúvida e é zero certo; ninguém tem turno partido hoje
+- 11:16 O280 fatia 7: prova da volta 3 largada nas duas pistas (r_f7d, dois grupos e 26 defeitos); acabamento armado (construtor_f7e)
