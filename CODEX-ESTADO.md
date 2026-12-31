@@ -1,7 +1,81 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 01:28** · publicado em **31/12/2026 01:33** (UTC-3)
+> Ultima resposta processada: **31/12/2026 01:36** · publicado em **31/12/2026 01:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 01:36 · sessao 5f20f0384bd2 · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO e medir no Chromium | onde: app/core/tests/test_pilula_uma_medida.py:105
+
+Diff entregue na cópia, sem commit. A execução isolada da guarda encontrou 45 violações na BASE e nenhuma após a cura. Seis mutações em memória provocaram falhas na guarda. A certificação permanece com o Code. `app/core/tests/test_pilula_uma_medida.py:40`
+
+## Decisões
+
+| Decisão | Implementação |
+|---|---|
+| P-1, P-2 | Medida única de 26 px, altura mínima, letra 11, folga lateral 10 e 30 px com ponteiro principal de toque. `app/static/css/hasner-ponto.css:538` |
+| P-3 | Especificidade suficiente para os dois submits do Fechamento. `app/templates/ponto/fechamento.html:95`, `:106` |
+| P-4 | Retirada da duplicação. As duas cascas carregam o CSS ponto na linha 17. O login carrega somente o CSS UI e não usa as classes examinadas. `app/templates/login.html:8` |
+| P-5 | Medidas locais retiradas. Preservadas as exceções de quebra em Contas e setores. `app/templates/core/config/contas_setores.html:19`, `:20`, `:45` |
+| P-6 | Uniformes no fim de Atalhos, com o dicionário do serviço acrescido do ícone. `app/colaboradores/views.py:2909`, `app/templates/core/_icone_barra.html:8` |
+| P-7 | APK legado e PWA-A permanecem no HTML, com classe condicional. A igualdade com a legenda continua exigida. `app/colaboradores/views.py:2890`, `:2893`, `app/colaboradores/tests/test_situacional_um_montador.py:251` |
+| P-8, P-9 | Quebra exterior permitida e classe de ocultação definida no CSS. Compatibilidade visual no navegador [nao verificado]. `app/templates/colaboradores/partials/painel_situacional.html:228`, `app/static/css/hasner-ponto.css:543` |
+| P-10 | Retratos O122 recalibrados nos dois lados. Novo defeito de altura mínima de 27 px. `app/escala/tests/test_o122_etapa1_barra_em_tipos.py:203` |
+| P-11, P-12 | Guarda de medida, família e peso. Regra central com peso 600 no rótulo e 700 no número. `app/core/tests/test_pilula_uma_medida.py:40`, `app/static/css/hasner-ponto.css:538` |
+| P-13 | A BASE já apresentava 12 px no nome e 10 px na empresa. Retirada a família duplicada do botão de linha. `app/templates/chamados/partials/_lista_resumo.html:31`, `:33`, `:66` |
+| P-14, P-18 | Botão situacional com SVG e classe de atalho nas três superfícies. `app/templates/colaboradores/partials/botao_painel_situacional.html:3`, `app/colaboradores/views.py:135` |
+| P-15 | Estimativa de 1.802 px para os 1.826 disponíveis, incluindo o acréscimo de aproximadamente 18 px das Últimas batidas. Medição real [nao verificado]. |
+| P-16 | Seletor de tipo `button, input`, somente com `font-family: inherit`. As declarações posteriores examinadas também usam `inherit`. `app/static/css/hasner-ponto.css:56`, `:322`, `:334`, `:381` |
+| P-17, P-19 | Provas das cinco telas, da precedência da classe e da caixa do botão de bater ponto escritas. Execução [nao verificado]. `app/core/tests/test_pilula_uma_medida.py:133`, `:136` |
+| P-20 | Cascas próprias relacionadas abaixo. |
+| P-21 | `app/docs/LEIS-UI.md` reservado à sessão. |
+
+## Conta de linhas
+
+|  | Acrescentadas | Teto |
+|---|---:|---:|
+| Produto | 61 | 95 |
+| Testes, bruto | 197 | | [nao verificado]
+| Testes, descontando 22 substituições exclusivamente de medida, números do retrato e comentários antigos | **175** | 175 | [nao verificado]
+
+Contagem pelo `git diff --numstat` da BASE e pelas 162 linhas do novo arquivo `app/core/tests/test_pilula_uma_medida.py:1`.
+
+Os testes antigos recalibrados foram os retratos O122, seus números de bytes e os comentários da prova do Retrato da Folha. `app/colaboradores/tests/o122_antes/painel_barra_bloco.html:6`, `app/colaboradores/tests/o122_antes/core/_barra_gestao.html:38`, `app/colaboradores/tests/test_o122_etapa0_barra_e_a_mesma.py:242`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:84`
+
+## Nove defeitos a plantar
+
+| Defeito | Caso que deve acusar |
+|---|---|
+| 1. Repetir padding ou peso correto dentro da peça | Guarda, `app/core/tests/test_pilula_uma_medida.py:40` |
+| 2. Escrever `min-height:27px` no atalho | O122, `app/escala/tests/test_o122_etapa1_barra_em_tipos.py:203` |
+| 3. Voltar à altura fixa de 30 px | Fileira e texto longo, `app/core/tests/test_pilula_uma_medida.py:105`, `:127` |
+| 4. Trocar `pointer` por `any-pointer` | Guarda e toque, `app/core/tests/test_pilula_uma_medida.py:66`, `:127` |
+| 5. Retirar a especificidade dos submits | Envios do Fechamento, `app/core/tests/test_pilula_uma_medida.py:157` |
+| 6. Recolocar Uniformes em Operação | `app/colaboradores/tests/test_uniformes.py:339` |
+| 7. Ocultar APK legado mesmo quando positivo | Ciclo 0→1→0, `app/core/tests/test_pilula_uma_medida.py:119` |
+| 8. Apagar a herança geral de família | Cinco telas, `app/core/tests/test_pilula_uma_medida.py:136` |
+| 9. Voltar a linha da Central para 13 px | Prova de estilo, `app/chamados/tests/test_smoke_central_limpa.py:197` |
+
+## Cascas próprias
+
+- `app/templates/login.html:2`
+- `app/templates/core/painel_tv.html:2`
+- `app/templates/core/gate_admin_mobile.html:2`
+- `app/templates/core/gate_android.html:2`
+- `app/templates/core/gate_apk.html:2`
+- `app/templates/core/csrf_failure.html:2`
+- `app/templates/core/landing.html:2`
+- `app/templates/core/onboarding.html:2`
+- `app/templates/core/privacidade.html:2`
+- `app/templates/tenants/painel.html:2`
+- `app/templates/chamados/verificar_pdf.html:2`
+- `app/templates/holerite/verificar.html:7`
+- `app/templates/holerite/comprovante.html:9`
+- `app/templates/holerite/lista_entrega.html:9`
+
+**Pendência de certificação:** Chromium e `django.template` indisponíveis neste ambiente. Medições, fotografias, RED de navegador e quantidade de eventuais exceções de `select` e `textarea` ficam [nao verificado]. A lista da Central já declarava os tamanhos solicitados na BASE, portanto seu RED dimensional anterior não pode ser afirmado. `app/templates/chamados/partials/_lista_resumo.html:33`, `:66`
+
+A suíte não foi executada. O Fechamento exige a leitura final pelo rito de mão única, conforme o brief. [nao verificado]
 
 ## 31/12 01:28 · sessao dcbd191fa989 · NUNCA-BATEU-NA-FOLHA · construtor · origem=Code
 
@@ -1881,177 +1955,4 @@ LEI-AKITA: origem=`lavrar_retrato_folha.py:58`, testemunha=`EventoCelula.pedido_
 
 **[nao verificado]** Execução dos REDs, mutantes e suíte. A certificação cabe ao Code e ao opus verificador. [nao verificado]
 
-## 31/12 00:25 · sessao 64b987ed8bfb · O280 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 6 | proximo: devolver ao dono após a volta | onde: app/ponto/calculador/cadastro.py:36,79
-
-## 0. Os três bloqueios da leitura anterior
-
-### B1 — Continua bloqueando. Fevereiro quebra a correção.
-
-A volta carrega integralmente o mês anterior e o seguinte. O juiz diário procura a folga mais próxima em todo o histórico do vínculo. As janelas ainda podem produzir respostas diferentes. `app/ponto/calculador/cadastro.py:36-37`, `app/escala/alimentacao.py:97-108`, `app/escala/models.py:1624-1638`.
-
-Contraexemplo sintético, sem célula, em um vínculo 12x36 com folgas em **31/01/2026 e 31/03/2026** e jornada de 720 minutos.
-
-| Consulta de 01/03/2026 | Folga escolhida | Distância | Previsto |
-|---|---|---:|---:|
-| Juiz diário | 31/01 | 29 dias | 720 |
-| Lote restrito a 01/03 | 31/03 | 30 dias | 0 |
-| Lote abrangendo janeiro e março | 31/01 | 29 dias | 720 |
-
-Esses resultados decorrem da paridade aplicada pelo juiz. A janela do lote restrito começa em fevereiro e exclui janeiro. A propriedade de invariância ao recorte continua violada. `app/escala/models.py:1624-1638`, `app/escala/utils.py:2463-2472`.
-
-Uma referência pertencente ao próprio mês está a, no máximo, 30 dias da data julgada. Carregar essa margem em ambas as extremidades permite preservar inclusive o desempate pela folga anterior. `app/escala/models.py:1626-1638`.
-
-### B2 — Curado nos casos apontados.
-
-| Caso | Resposta | Onde |
-|---|---|---|
-| Somente vínculo encerrado | Sem vínculo no dia | `app/ponto/calculador/cadastro.py:61-62` |
-| Somente vínculo futuro | Sem vínculo no dia | `app/ponto/calculador/cadastro.py:61-62` |
-| Encerrado e outro futuro | Buraco entre vínculos | `app/ponto/calculador/cadastro.py:61-62` |
-| Vínculo sem posto | A causa de município ausente aparece. A FK posto é obrigatória no cadastro persistido | `app/ponto/calculador/cadastro.py:65-66`, `app/escala/models.py:1129` |
-| Posto sem município | Causa explícita | `app/ponto/calculador/cadastro.py:65-66` |
-| 6x1 sem folga semanal, com FolgaDia no mês | O juiz reconhece a folga cadastrada e dispensa a causa de ausência | `app/escala/models.py:1508-1521,1551-1584` |
-
-### B3 — Continua bloqueando. A correção introduziu uma resposta incorreta em dia de folga.
-
-| Caso | Previsto | Declarado | Cadastrado |
-|---|---:|---:|---:|
-| Jornada de 720 min, uma pausa de 60 | 660 | 60 | 60 |
-| Jornada de 720 min, duas pausas de 85 | 550 | 170 | 170 |
-| Jornada de 720 min, duração livre de 60 | 720 | 0 | 60 |
-| **Folga sem célula, template com duas pausas de 85** | **0** | **170** | **170** |
-
-As três primeiras respostas seguem os leitores para um dia de trabalho com cadastro correspondente. A quarta viola o contrato do intervalo declarado. `app/ponto/calculador/cadastro.py:72-79`, `app/escala/utils.py:2405-2424,2463-2468,2501-2517`, `app/ponto/juiz_batida.py:154-160`.
-
-Na folga, o template continua fornecendo as duas pausas. O previsto desconta zero, mas a nova condição `len(pausas) > 1` devolve diretamente 170. O resultado correto para **intervalo já descontado do previsto** é zero. `app/escala/models.py:1469-1475`, `app/ponto/calculador/cadastro.py:79`, `app/escala/utils.py:2394-2414`.
-
-A origem compartilhada também continua lendo somente a primeira pausa. Seus leitores incluem:
-
-- Motor que paga — `app/ponto/motor_calculo_v2.py:1570-1592`.
-- Espelho — `app/ponto/services/espelho.py:1214-1219`.
-- Exportação — `app/folha/porta_export.py:595`.
-- Calculador anterior — `app/ponto/calculador/alimentacao.py:643`, `app/ponto/calculador/periodo.py:518-522`.
-
-A correção de 170 minutos no dia trabalhado funciona localmente. A autoridade compartilhada permanece divergente. `app/ponto/calculador/cadastro.py:79`, `app/escala/utils.py:2415-2424`.
-
-## 1. Motor de hoje
-
-A volta preservou o código de produção da régua apresentado em x_1. A comparação estática mantém os seguintes comportamentos.
-
-| Ramo | Resultado | Onde |
-|---|---|---|
-| Praça nula, objeto ou PK inteiro | Preservado | `app/core/regua_cct.py:243-283` |
-| Empate, inclusive com aplicação geral disponível | Preservado | `app/core/regua_cct.py:284-294` |
-| Vigência inclusiva e precedência praça/empresa | Preservadas | `app/core/regua_cct.py:280-294` |
-| Empresa nula | Sem aplicação. FK empresa obrigatória | `app/core/models.py:149-152`, `app/core/regua_cct.py:274` |
-| Empresa CLT ou sem regime | Preservado | `app/core/regua_cct.py:419-432` |
-| Kwargs explícitos | Mantida a sobrescrita da prorrogação e os demais `setdefault` | `app/core/regua_cct.py:495-508` |
-| Interruptor desligado | Preservado | `app/core/regua_cct.py:525-540` |
-| Impressão da régua | Preservada | `app/core/regua_cct.py:450-492` |
-
-O teste dos três regimes verifica fonte e impressão com prorrogação explícita passada pelo chamador. `app/core/tests/test_regua_pela_empresa.py:148-153`.
-
-Pessoa efetivamente recebendo parâmetro financeiro diferente, igualdade da folha, espelho e TXT nas quatro competências e desempenho individual **[nao verificado]**.
-
-## 2. Lote contra consulta diária
-
-A seleção continua delegada aos mesmos juízes.
-
-| Situação | Veredito | Onde |
-|---|---|---|
-| Vínculo encerrado, futuro ou ausente | Preserva vigência e seleção | `app/escala/alimentacao.py:221-232,286-308` |
-| Sobreposição de vínculos | Geradora válida vence, depois atividade e início | `app/escala/alimentacao.py:286-308` |
-| Célula apagada | Usa o fallback aritmético | `app/escala/models.py:1354-1363` |
-| Geradora vencida ou ausente | Devolve ausência | `app/escala/alimentacao.py:286-305` |
-| Troca de posto, praça e município | Usa o vínculo do dia | `app/ponto/calculador/cadastro.py:40-54`, `app/core/feriados.py:161-168` |
-| Convenção vencendo naquele dia | Inclui o último dia | `app/core/regua_cct.py:280-282` |
-| Feriado municipal durante troca | Respeita o município diário | `app/core/feriados.py:57-67,161-168` |
-| Foto de folgas do mês inteiro | Preservada | `app/escala/alimentacao.py:97-108` |
-| Referência de fase fora dos meses carregados | **Diverge, B1** | `app/escala/models.py:1624-1638` |
-
-## 3. Causas
-
-- Entrada sem pessoas devolve mapa vazio, conforme o contrato da porta. `app/ponto/calculador/cadastro.py:27-33`.
-- Pessoa sintética sem empresa recebe a causa genérica de regime ausente. A ausência de empresa é indistinguível nessa resposta e a FK persistida é obrigatória. `app/colaboradores/models.py:323`, `app/core/regua_cct.py:419-432`.
-- Dia trabalhado sem hora inicial ou final recebe causa de escala indeterminada e previsto zero. `app/ponto/calculador/cadastro.py:74-75`, `app/escala/utils.py:2466-2468`.
-- Ausência de carga semanal recebe fonte explícita em `parametros`, com minutos indeterminados. `app/core/regua_cct.py:344-348`, `app/ponto/calculador/cadastro.py:53-54`.
-
-## 4. Madrugada
-
-O cadastro é indexado por pessoa e dia da jornada. Os pares carregam a data julgada pela fatia 2, e a bateria usa essa mesma data para selecionar o cadastro. `app/ponto/calculador/cadastro.py:46-52,84`, `app/ponto/calculador/dia_e_pares.py:39-62`, `app/ponto/tests/test_v3_cadastro_por_dia.py:65-75`.
-
-O caso de origem contém a expectativa de 654 minutos, pausa de 60 e indenização zero. `app/ponto/tests/test_v3_cadastro_por_dia.py:24,75`.
-
-Execução do caso e cálculo dos segundos originais **[nao verificado]**.
-
-## 5. Consultas
-
-Seis carregamentos coletivos por empresa, com as pessoas previamente carregadas.
-
-| Carga | Onde |
-|---|---|
-| Células | `app/escala/alimentacao.py:78-84` |
-| Vínculos | `app/ponto/calculador/cadastro.py:21-22` |
-| Folgas | `app/escala/alimentacao.py:104-108` |
-| Feriados | `app/core/feriados.py:96-98` |
-| Aplicações e sindicatos | `app/core/regua_cct.py:243-248` |
-| Carga semanal | `app/core/regua_cct.py:327-332` |
-
-Posto, praça, município, tipo de escala, empresa e sindicato são carregados por `select_related`. A seleção inicial das pessoas acrescenta uma consulta por empresa no comando. `app/ponto/calculador/cadastro.py:21-22`, `app/core/regua_cct.py:243`, `app/ponto/management/commands/diff_calculador.py:74`.
-
-O teto de consultas é constante com o número de pessoas e dias. A confirmação executada das seis consultas e da ausência de N+1 **[nao verificado]**.
-
-## 6. Decisões do pedido e aval
-
-| Decisão | Veredito | Onde |
-|---|---|---|
-| C-1 | Incompleta, B1 e B3 | `app/ponto/calculador/cadastro.py:36-79` |
-| C-2 | Carregamento coletivo implementado | `app/ponto/calculador/cadastro.py:34-41` |
-| C-3 e C-4 | Preservadas por comparação estática | `app/core/regua_cct.py:272-294,392,495-553` |
-| C-5 | Alimentação de feriados implementada | `app/escala/utils.py:2394,2412,2427,2462` |
-| C-6 | Implementada, inclusive intermitente | `app/ponto/calculador/cadastro.py:80-83` |
-| C-7 | Casos de B2 corrigidos | `app/ponto/calculador/cadastro.py:55-75` |
-| C-8 | Mesmo modo do DIFF | `app/ponto/management/commands/diff_calculador.py:66-85` |
-| C-9 | Respeitada conforme o diff fornecido. Conferência independente pelo Git [nao verificado] | |
-| C-10 | Guarda direta preservada. Nova possibilidade de desvio descrita na fila | `app/core/tests/test_regua_pela_empresa.py:324-420` |
-
-O item 3 do aval permanece incompleto devido à divergência temporal de B1 e à inconsistência da régua diária de B3. `app/ponto/calculador/cadastro.py:36-37,79`.
-
-Teto informado de 140 linhas de produto e 100 de teste, RED anterior à implementação, mutantes executados, suíte inteira e provas de preservação exigidas pelo dono **[nao verificado]**. [nao verificado]
-
-## 7. Testes [nao verificado]
-
-As expectativas numéricas da tabela são explícitas. A volta acrescentou casos de virada de mês, causas, duas pausas e verificação dos quatro marcos da célula. `app/ponto/tests/test_v3_cadastro_por_dia.py:24-41,68-85`.
-
-Cinco defeitos que escapam às novas asserções por inspeção:
-
-1. Janela insuficiente quando fevereiro separa a data da folga mais próxima. `app/ponto/tests/test_v3_cadastro_por_dia.py:81-85`.
-2. Declarar 170 minutos descontados em folga com duas pausas no template. O caso 20 verifica os dias trabalhados. `app/ponto/tests/test_v3_cadastro_por_dia.py:41,65-71`.
-3. Zerar o intervalo cadastrado por duração livre. A tabela fixa o modo de intervalo e a propriedade coletiva compara a saída consigo mesma em outras janelas. `app/ponto/tests/test_v3_cadastro_por_dia.py:51,86-89`.
-4. Apagar o ciclo devolvido em `CadastroDia`, mantendo os parâmetros calculados internamente. `app/ponto/tests/test_v3_cadastro_por_dia.py:68-75`.
-5. Acusar folga indefinida num 6x1 que possui FolgaDia no mês. As folgas lançadas da propriedade pertencem a vínculos 12x36. `app/ponto/tests/test_v3_cadastro_por_dia.py:56,81-85`, `app/ponto/tests/test_selo_lotes_fechamento.py:42-45`.
-
-Sobrevivência à suíte inteira **[nao verificado]**. [nao verificado]
-
-## 8. Selos
-
-A troca de nome mantém a guarda contra novas consultas diretas ao modelo. O selo da árvore continua exigindo os quatro arquivos declarados, e o controle positivo ainda cobra que `regua_para` leia `_aplicacao_vigente`. `app/core/tests/test_regua_pela_empresa.py:316-340,369-420`.
-
-**A guarda semântica ficou mais fraca.** Um quinto arquivo pode usar `carregar_aplicacoes` e decidir pelas linhas brutas sem mencionar `AplicacaoConvencao`. A varredura atual deixa esse leitor passar. `app/core/regua_cct.py:240-249`, `app/core/tests/test_regua_pela_empresa.py:402-420`.
-
-## Fila — 6 itens
-
-1. Fechar a passagem de leitores paralelos por `carregar_aplicacoes`. `app/core/tests/test_regua_pela_empresa.py:402-420`.
-2. Histórico dos parâmetros vivos, inclusive duração do intervalo livre. `app/core/models.py:149-166`, `app/ponto/juiz_batida.py:156-158`.
-3. Desempate idêntico de vínculos continua sem critério final. `app/escala/alimentacao.py:308`.
-4. Compatibilidade residual de identificadores numéricos em texto. `app/core/regua_cct.py:245,274-278`.
-5. Completar a cobertura dos casos adversariais e isolar as propriedades de repetição, ordem e independência da batida. `app/ponto/tests/test_v3_cadastro_por_dia.py:81-89`.
-6. Distinguir explicitamente ausência de empresa de ausência de regime na entrada sintética. `app/core/regua_cct.py:419-432`.
-
-**Veredito:** a volta resolve B2 e o exemplo trabalhado de B3. Permanecem dois bloqueios demonstráveis por leitura. Ambos decorrem de contratos já escritos nos juízes. `app/escala/models.py:1624-1638`, `app/escala/utils.py:2394-2414`.
-
-PERGUNTAS DE LEI: 0
-
-_9062 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9063 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
