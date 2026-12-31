@@ -1,7 +1,526 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 01:36** · publicado em **31/12/2026 01:38** (UTC-3)
+> Ultima resposta processada: **31/12/2026 01:47** · publicado em **31/12/2026 01:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 01:47 · sessao 08e91f30ed6f · NUNCA-BATEU-NA-FOLHA · construtor · origem=Code
+
+RESUMO: achado | proximo: certificar suíte, RED e mutantes | onde: app/folha/views_retrato.py:210
+
+Correções entregues na cópia.
+
+- **V-1.** A C5 consulta todas as empresas visíveis. `app/folha/views_retrato.py:210`
+- **V-2.** `abrir_gaveta` recebe `rf.marcar_c5`. O C6 reutiliza esse auxiliar. Nenhum outro auxiliar que precise da correção foi encontrado. `app/folha/tests/test_os6_botao_do_dia_c5.py:31`, `app/folha/tests/test_os6_botao_do_dia_c6.py:128`
+- **V-3.** O teste cobre transferência de A para B, seleção de A e Todas, responsável Admin e leitura única. `app/folha/tests/test_gestao_folha.py:151`
+- **V-4.** O resumo dos avisos cadastrais permanece na fila. `app/folha/retrato_folha.py:1362`
+
+**Teto da obra inteira**, conferido pelo `git diff --numstat` contra a base indicada.
+
+| Categoria | Linhas | Teto |
+|---|---:|---:|
+| Produto | 41 | 50 |
+| Testes | 100 | 100 | [nao verificado]
+
+**Defeitos a plantar**
+
+1. `app/folha/views_retrato.py:210`
+   - Trecho: `[e.pk for e in _emps]`
+   - Troca: `[r.empresa_id for r in _retratos if r.linhas]`
+   - Cai `test_f_leitura_unica_por_carga_e_zero_sem_candidatas`, pelo responsável incorreto após a transferência. `app/folha/tests/test_gestao_folha.py:157`
+
+2. `app/folha/tests/test_os6_botao_do_dia_c5.py:31`
+   - Trecho: `marcar_c5=rf.marcar_c5,`
+   - Troca: remover o trecho.
+   - Cai `test_RED_o_que_destrava_le_o_mesmo_cartao_da_lista_vigente`, por `NameError`. `app/folha/tests/test_os6_botao_do_dia_c5.py:59`
+
+`git diff --check` passou. Suíte, RED e morte dos mutantes [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0
+
+## 31/12 01:47 · sessao a8f57de7e6ff · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: bloqueia 5 | fila 3 | proximo: devolver ao construtor os cinco achados | onde: app/static/css/hasner-ponto.css:538
+
+## Achados que bloqueiam
+
+1. **P-1 e P-5 — mudança de forma.** A regra transforma elementos anteriormente inline em flex, inclusive o atalho Limpar de Vínculos e as pílulas de praça da gaveta de Contas e setores, que contêm outro botão. Muda o modelo de disposição dos elementos, contrariando a preservação de forma. `app/static/css/hasner-ponto.css:538`, `app/templates/colaboradores/partials/_vinculo_barra.html:3`, `app/templates/core/config/_contas_setores_conta.html:21`.
+
+2. **P-15 — testemunha em janela diferente da origem.** O teste dos 1.900 px usa a janela de Vínculos, limitada a 1.400 px. O painel aninhado do Dashboard tem outro contêiner. A prova exigida para os 1.826 px disponíveis fica sem testemunha correspondente. `app/core/tests/test_pilula_uma_medida.py:103`, `app/templates/colaboradores/partials/botao_painel_situacional.html:24`, `app/templates/core/dashboard2.html:95`.
+
+3. **P-11 — guarda incompleta.** Há maneiras diretas de escrever novamente medida própria sem que a guarda acuse. Cinco exemplos estão no item 8. `app/core/tests/test_pilula_uma_medida.py:18`, `:29`, `:46`, `:50`, `:54`.
+
+4. **P-12 — falta a prova de letra do próprio Situacional.** O teste de família percorre quinze rotas, mas nenhuma contém o Situacional aberto. O teste específico dele mede altura, fileira e integridade, sem verificar família, tamanho ou peso. `app/core/tests/test_pilula_uma_medida.py:106`, `:135`.
+
+5. **L10 — emoji permanece no título da janela aberta pelas três telas.** O botão recebeu SVG, mas o título continua imprimindo `&#x1F4CA;`. A violação está no próprio caminho visual da obra. `app/templates/colaboradores/partials/botao_painel_situacional.html:26`, `app/docs/LEIS-UI.md:121`.
+
+## 1. A regra e a forma
+
+A especificidade de todos os ramos de `:is()` é **(0,1,1)**. A regra supera seletores simples como `.hx-btn` e empata com `button[type="submit"]`, vencendo pela posição posterior. Ela não declara canto, cor ou borda. As declarações importantes dos submits continuam prevalecendo. `app/static/css/hasner-ponto.css:344`, `:370`, `:538`.
+
+Inventário dos pontos de uso encontrados em `app/templates/`:
+
+| Peças | Efeito sobre a forma | Local |
+|---|---|---|
+| Barra comum, links, botões e contadores | Conservam inline-flex, alinhamento e canto. Nova quebra e largura máxima. | `core/_barra_gestao.html:68` |
+| Central, Mensagens | Passa a inline-flex. | `chamados/painel_gestao.html:46` |
+| Central, Validar, Cobrar, Decidir, Arquivados, Cobrar TODOS, Comunicados e HE | Conservam disposição e canto. Nova quebra e largura máxima. | `chamados/painel_gestao.html:48`, `:94`, `:107`, `:122` |
+| Painel Situacional | Conserva inline-flex e canto. | `colaboradores/partials/botao_painel_situacional.html:3` |
+| Dashboard e TV | Conservam inline-flex e canto. | `core/painel_operacional.html:120`, `:140` |
+| Sem supervisor e De outro | Conservam flex e canto de `.hx-btn`. | `core/partials/_supervisores_quadros.html:48` |
+| Todos e filtros por estado | Conservam inline-flex e canto. | `core/_filtro_estados.html:17`, `:21` |
+| Holerite, Sem dono | Conserva inline-flex e canto. | `holerite/_drawer_celula.html:36` |
+| Fechamento, sete contadores e cinco atalhos | Conservam inline-flex e canto. | `ponto/fechamento.html:67`, `:75`, `:86`, `:95`, `:106` |
+| Furos, nove contadores | Conservam inline-flex e canto. | `relatorios/ranking_furos.html:35`, `:42` |
+| Vínculos, Limpar | Muda de inline para inline-flex. | `colaboradores/partials/_vinculo_barra.html:3` |
+| Contas, filtros de atividades e retirada de filtro | Mudam para inline-flex. | `core/config/_contas_setores_atividades.html:5` |
+| Contas, estados, praça e acesso integral | Passam a ter disposição interna flex. Praça possui botão interno. | `core/config/_contas_setores_conta.html:21`, `:44`, `_contas_setores_contas.html:19`, `:31`, `_contas_setores_modulo.html:30` |
+| Contas, aviso superior | Preserva altura mínima de 30 px, canto e quebra. Ganha alinhamento central. | `core/config/contas_setores.html:45` |
+
+A gaveta de Contas conserva `height:auto` e `line-height:normal` pela maior especificidade. A nova altura mínima e disposição flex continuam aplicáveis. `app/templates/core/config/contas_setores.html:19`, `:20`.
+
+A regra de tela estreita, a ocultação de impressão e as regras de scrollbar examinadas continuam independentes. `app/static/css/hasner-ponto.css:510`, `app/templates/holerite/comprovante.html:19`, `app/templates/ponto/espelho.html:101`.
+
+## 2. CSS retirado e largura
+
+As duas cascas carregam apenas `hasner-ponto.css`. O login carrega `hasner-ui.css`. A retirada da duplicação é coerente com essas cargas. `app/templates/base.html:17`, `app/templates/base_app.html:17`, `app/templates/login.html:8`.
+
+`max-width:100%` limita a largura, enquanto `overflow-wrap:anywhere` reduz a largura mínima intrínseca do texto. Podem, portanto, modificar o refluxo de elementos em caixas flex. O resultado em células estreitas e a existência de cortes visuais permanecem [nao verificado]. `app/static/css/hasner-ponto.css:428`, `:538`.
+
+## 3. Família dos botões e campos
+
+O seletor de tipo tem especificidade baixa. As regras posteriores para texto, email, senha, data, número, busca, select, textarea e submit já declaram `font-family:inherit`. `app/static/css/hasner-ponto.css:307`, `:322`, `:334`, `:381`.
+
+Há campos de hora com largura de 90 px e campos de arquivo com largura definida. São candidatos à comparação visual, porque passam a receber a família explicitamente. `app/templates/colaboradores/partials/_form_regularizar.html:19`, `app/templates/holerite/_drawer_modo_lote.html:30`.
+
+No botão de bater ponto, os 132 px, canto circular, tamanho, cor e clique continuam declarados no mesmo lugar. A igualdade efetiva da caixa permanece [nao verificado]. `app/templates/ponto/bater_ponto_v2.html:26`, `:111`.
+
+Nenhuma quebra efetiva de data, hora, número, teclado de senha, código, calendário ou campo de arquivo foi demonstrada [nao verificado]. A quantidade de exceções de select e textarea também fica [nao verificado].
+
+## 4. Situacional
+
+**Conferência estática favorável.**
+
+- Uniformes permanece com o dicionário do serviço, acrescentando somente o ícone e mudando para o fim dos Atalhos. O serviço conserva número, atraso, destino e tratamento da permissão. `app/colaboradores/views.py:2909`, `app/colaboradores/services/uniformes.py:251`.
+- APK legado e PWA-A são os dois únicos produtores de `hx-stat-zero`, condicionados a zero. As demais pílulas continuam presentes. `app/colaboradores/views.py:2874`, `:2890`, `:2893`.
+- Barra e legenda recebem os mesmos contadores. A comparação anterior continua exigida. `app/colaboradores/views.py:3067`, `app/colaboradores/tests/test_situacional_um_montador.py:251`.
+- O JavaScript utiliza os atributos `data-*`. A legenda pode desligar o filtro mesmo quando a pílula correspondente está oculta. `app/templates/colaboradores/partials/painel_situacional.html:70`, `:209`, `:269`.
+
+A igualdade dos números em produção permanece [nao verificado].
+
+## 5. Botão Painel Situacional
+
+Central e Painel Operacional consomem o mesmo partial. Vínculos produz o botão pelo montador da barra, com o mesmo ícone e `abrirPainelSit()`. A cor, a borda e o canto coincidem. `app/templates/chamados/painel_gestao.html:111`, `app/templates/core/painel_operacional.html:139`, `app/colaboradores/views.py:135`, `app/templates/core/_barra_gestao.html:68`.
+
+O modal e suas funções de abertura e fechamento continuam presentes. O emoji remanescente no título é o bloqueio 5. `app/templates/colaboradores/partials/botao_painel_situacional.html:23`, `:26`, `:39`.
+
+## 6. Fechamento
+
+Os dois formulários preservam ação, método POST, CSRF, competência, empresa, texto e confirmação. A rotina de confirmação continua chamando o envio após aceite. `app/templates/ponto/fechamento.html:89`, `:100`, `app/templates/core/_dialogo.html:237`.
+
+A execução pelo navegador permanece [nao verificado].
+
+## 7. Testes recalibrados [nao verificado]
+
+O122 conserva comparações de bytes, DOM, atributos de filtro e estilo calculado. A comparação continua usando uma origem congelada independente. `app/colaboradores/tests/test_o122_etapa0_barra_e_a_mesma.py:79`, `:84`, `:239`, `:262`, `:404`.
+
+O defeito plantado em Tipos passou a alterar a altura mínima e exige que a comparação acuse `height`. `app/escala/tests/test_o122_etapa1_barra_em_tipos.py:203`, `:210`.
+
+**Fila 1.** No Retrato da Folha, a prova de estrangulamento aceita que apenas a altura da barra aumente. Com a altura mínima nova, esse caso pode deixar de demonstrar a sensibilidade de `amassadas`. A asserção continua existente, mas sua mordida isolada permanece [nao verificado]. `app/folha/tests/test_retrato_folha_smoke_chromium.py:361`, `:454`.
+
+## 8. Teste novo [nao verificado]
+
+A guarda percorre os HTML de `templates` e os CSS de `static/css`. As duas exceções declaradas são identificadas nominalmente. `app/core/tests/test_pilula_uma_medida.py:20`, `:21`, `:42`, `:54`.
+
+Cinco defeitos que passariam pela guarda, por leitura do código:
+
+| Defeito plantado | Brecha |
+|---|---|
+| `FONT-SIZE:12px` numa pílula | Regex sensível a maiúsculas. |
+| `/* comentário */ padding:20px` em estilo inline | Regex exige início ou ponto e vírgula seguido de espaços. |
+| `font-size:12px` no `span.rot-parado` interno | Leitor verifica a peça e descendentes `b`, mas não esse descendente. |
+| `.rot-parado{font-size:12px}` | Seletor sem uma das classes procuradas. |
+| `elemento.style.setProperty('padding','20px')` | Busca JavaScript restrita a atribuições `.style.propriedade =`. |
+
+`app/core/tests/test_pilula_uma_medida.py:17`, `:18`, `:29`, `:46`, `:50`.
+
+As cinco telas exigidas estão na lista. A prova exige pelo menos um botão visível em cada uma e informa os botões divergentes. `app/core/tests/test_pilula_uma_medida.py:135`, `:140`, `:143`.
+
+**Fila 2.** O teste do input acrescenta um campo sem tipo explícito, que já recebia a família pela regra anterior de texto. Falta uma testemunha para a ampliação efetiva a tipos como hora e arquivo. `app/core/tests/test_pilula_uma_medida.py:140`, `app/static/css/hasner-ponto.css:307`.
+
+## 9. Subida
+
+- HTML antigo com CSS novo mantém as medidas inline que tinham precedência.
+- HTML novo com CSS antigo mantém destinos e manipuladores. APK legado e PWA-A em zero ficam temporariamente visíveis.
+- O novo ícone é um ramo de comparação de string em template Django. Nenhuma tag, filtro ou URL nova foi acrescentada por ele.
+
+`app/static/css/hasner-ponto.css:538`, `:543`, `app/templates/core/_barra_gestao.html:68`, `app/templates/core/_icone_barra.html:8`, `app/colaboradores/views.py:2890`.
+
+**Fila 3.** A compatibilidade visual das combinações temporárias, especialmente em largura estreita, ainda precisa da medição prevista. [nao verificado]
+
+## 10. Proibido dos três avais
+
+Transcrição literal das proibições do anexo `x_2`, com conferência do código:
+
+| Proibição | Verificação |
+|---|---|
+| mudar numero, cor, filtro, destino ou direito | Preservados nos caminhos examinados. `app/colaboradores/views.py:2874`, `:2909`. |
+| mexer em botao comum, tabela, menu do alto ou no aplicativo do colab | A herança geral de família é autorizada pelo terceiro aval. Há mudança de forma nas peças apontadas no bloqueio 1. `app/static/css/hasner-ponto.css:56`, `:538`. |
+| tamanho proprio por tela | Há as duas exceções autorizadas em Contas. `app/templates/core/config/contas_setores.html:20`, `:45`. |
+| migration | Ausente do diff fornecido. |
+| voltar botao a span, porque o teclado precisa dele | Botões preservados. `app/templates/chamados/painel_gestao.html:46`, `app/templates/chamados/partials/_lista_resumo.html:62`. |
+| mudar cor, numero, filtro ou direito | Preservados nos caminhos examinados. `app/colaboradores/services/uniformes.py:251`, `app/templates/ponto/fechamento.html:67`. |
+| trocar botao tela por tela | Família centralizada. `app/static/css/hasner-ponto.css:56`. |
+| mudar o botao de bater ponto alem da letra | Declarações próprias preservadas. Medição [nao verificado]. `app/templates/ponto/bater_ponto_v2.html:26`. |
+| mexer no app nativo | Ausente do diff fornecido. |
+
+**L12 cumprida.** O texto contém precisamente a regra de preservação de letra, tamanho e cor e a exigência de foto de antes e depois quando a troca obriga mudança de aparência. `app/docs/LEIS-UI.md:203`.
+
+A cópia não possui metadados Git acessíveis. A certificação independente do hash e da contagem de linhas permanece [nao verificado]. Pista, fotografias e suíte inteira permanecem pendências de certificação, sem integrar os cinco bloqueios. [nao verificado]
+
+PERGUNTAS DE LEI: 0
+
+## 31/12 01:45 · sessao a8d9673b7ba9 · TROCA-DE-POSTO-SEM-VINCULO · leitura · origem=Code
+
+RESUMO: achado | proximo: C — decidir com o dono a preservação da fase além dos 31 dias | onde: app/escala/folgas.py:767
+
+## 1. Mesma classe?
+
+**Não, quanto aos achados que bloquearam as três leituras.**
+
+| Laudo | Trecho |
+|---|---|
+| x_1 | “O bloqueio é de aderência à borda expressamente aprovada.” `app/escala/folgas.py:767-769` |
+| x_2 | “B2 — Manual — Curado pela recusa conservadora autorizada na opção 1.” `app/escala/folgas.py:765-769` |
+| x_3 | “B1 [...] classe ESTRUTURA; regressão criada pela volta 2.” Refere-se aos homônimos na gaveta. `app/colaboradores/services/vinculo.py:1252` |
+
+O F1 de x_3 e o bloqueio de x_1 tratam **da mesma condição**. A divergência passou de fila a bloqueio após a emenda do dono. `app/escala/folgas.py:767-769`
+
+## 2. O que protege a segunda condição?
+
+Protege contra a migração de uma referência manual para fora do sucessor recém-criado, inclusive para outro vínculo futuro que tenha sua própria fase. `app/escala/folgas.py:767-777`
+
+Retirada somente essa condição, para uma folga distante e sem outros vetos:
+
+| Cenário | Resultado |
+|---|---|
+| Futuro existente cobre o dia | Migra o mesmo PK para esse futuro, se o destino estiver livre. `app/escala/folgas.py:725-748` |
+| Nenhum vínculo cobre | Recusa com “Folga sem vínculo de destino disponível.” `app/escala/folgas.py:731-742,776-777` |
+| `novo` é `None` e futuro cobre | Migra igualmente para o futuro existente. `app/colaboradores/services/vinculo.py:1257-1267`, `app/escala/folgas.py:775-777` |
+| Destino já possui folga | Recusa por destino ocupado, desfazendo o ato. `app/escala/folgas.py:729-742,776-777` |
+
+A folga conserva data, tipo e PK. A recusa desfaz inclusive a mudança da ficha. `app/escala/folgas.py:746-755`, `app/colaboradores/views.py:444-457,842-875,1702-1725`
+
+### A sequência de dias pode mudar
+
+**Sim.** Existe um contraexemplo aritmético à retirada isolada da condição.
+
+Considere o início da troca em 29/12, manual em 15/02 e vínculo futuro 12x36 cobrindo fevereiro, com âncora em 27/12 e sem fotografia própria em fevereiro.
+
+| Dia | Futuro antes da migração | Futuro após receber a manual |
+|---|---|---|
+| 14/02 | Folga | Trabalho |
+| 15/02 | Trabalho | Folga |
+| 16/02 | Folga | Trabalho |
+
+A derivação decorre da fotografia mensal vencer a âncora. A regeneração utiliza essa resposta para gravar as células geradas. `app/escala/models.py:1553-1568,1624-1637`, `app/ponto/portas/celula.py:362-383`
+
+Isso independe de nascer um sucessor. O futuro pode receber diretamente a folga quando `novo` é `None`. `app/escala/folgas.py:770-777`
+
+O contraexemplo é de leitura estática. Execução do cenário e ocorrência em produção [nao verificado].
+
+## 3. A lei responde?
+
+### Primeiro aval, borda (2) integral
+
+> a) O vinculo novo herda a data de fim do atual, se houver. b) Vinculo que ja comeca amanha ou depois so troca o posto, e o novo termina na vespera dele; duas trocas no mesmo dia dao um vinculo so. c) Dia editado a mao, de amanha em diante, guarda o conteudo e passa a apontar para o vinculo novo; folga lancada a mao tambem segue a pessoa. d) Falhou um lado, nada grava, nem a ficha. e) Sem vinculo, grava so a ficha, como hoje. f) Tirar a pessoa do posto nao mexe no vinculo e mantem o aviso de hoje. g) Um relogio so, o dia local, para a ficha, o vinculo e o historico.
+
+Fonte: `x_4_avais.txt:6`, anexo fornecido. Registro desse aval na cópia [nao verificado].
+
+| Lei | Responde à decisão? |
+|---|---|
+| Primeiro aval, itens (1) e (2) | **Não.** Exige preservar a fase, transportar a manual e conservar os futuros declarados. O contraexemplo mostra conflito entre essas exigências. `x_4_avais.txt:5-6`, `app/escala/models.py:1553-1637` |
+| Emenda — “quando ha folga a mao a 31 dias ou menos” | **Não resolve o conflito de fase.** Autoriza expressamente a recusa dentro dos 31 dias. `x_4_avais.txt:22` |
+| LEI-AKITA 9 — “ESCOPO DO AVAL E' LITERAL” | **Sim, quanto ao limite da autorização.** A segunda condição ultrapassa a emenda. `CLAUDE.md:31-32` |
+| PRINCÍPIO — “Bloqueiam a regressao criada pela volta [...] Duvida bloqueia.” | **Sim, quanto ao pouso.** Retirar a condição sem preservar a fase pode introduzir outra regressão. `CLAUDE.md:166-171` | [nao verificado]
+| PARADA 2 — “regra de negocio fora do pedido” | **Sim, quanto à necessidade de palavra nova.** Estender a recusa ou aceitar mudança de fase exige decidir qual obrigação prevalece. `CLAUDE.md:193-196` |
+| PARADA 5 — “Bug PROVADO com mais de uma cura: aplica a mais RESTRITIVA [...] `!` so se cair no item 2.” | **Não.** A autonomia técnica tem o limite expresso da PARADA 2. `.claude/skills/paradas-e-avais/SKILL.md:33-39`, `app/docs/LEIS.md:110` |
+| Folga da pessoa-dia — “A folga lancada A MAO [...] vale sempre -- e da pessoa” | **Não.** Determina a titularidade da folga, mas não resolve a preservação da sequência do vínculo que a recebe. `app/ponto/precedencia.py:254-269` |
+| L-020, célula soberana | **Não.** Protege o dia e seus marcos gravados. A própria troca regenera células futuras pela fotografia alterada. `app/docs/LEIS.md:71`, `app/ponto/portas/celula.py:362-383` |
+| L-022 — “a PARIDADE DA FOTO vence a ancora” | **Não.** Confirma precisamente o risco de mudança de fase. `app/docs/LEIS.md:73` |
+| LACO-MEDE-IMPACTO — “Abaixo de 10 colabs e sem dinheiro errado ja exportado [...] respeitados [...] os bloqueios e portoes vigentes” | **Não.** Permite reduzir alcance pelo impacto, subordinado aos bloqueios e ao escopo literal. `CLAUDE.md:250-253` |
+
+## 4. Decisão C
+
+Nenhuma das leis examinadas decide qual das duas obrigações deve prevalecer quando transportar a folga distante altera a fase do futuro. Manter a condição excede o corte literal. Retirá-la isoladamente pode alterar a sequência já declarada. `CLAUDE.md:31-32,166-171`, `app/escala/models.py:1553-1637`
+
+A medida fornecida é de **0 em 561 pessoas** hoje. Impacto financeiro efetivo [nao verificado]. `x_6_medida_de_hoje.txt:3-4`
+
+**Pergunta ao dono**
+
+> Hoje são 0 de 561 pessoas atingidas.  
+> Mantemos a recusa distante, ao custo de impedir uma troca que poderia seguir?  
+> Ou retiramos a recusa, aceitando que a folga migrada possa mudar a sequência de trabalho do vínculo futuro?  
+> A segunda opção exige nova volta e prova da fase. `app/escala/folgas.py:767-777`, `app/escala/models.py:1624-1637`
+
+PERGUNTAS DE LEI: 1
+
+## 31/12 01:41 · sessao 3198dfaf2fcf · NUNCA-BATEU-NA-FOLHA · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 3 | proximo: corrigir o recorte empresarial da C5 | onde: app/folha/views_retrato.py:169
+
+## Achados que bloqueiam
+
+**B1 — A lista pode publicar a C5 de empresa excluída do universo visível.**
+
+A empresa escolhida é consultada diretamente por `Empresa.objects.filter(pk=_eid)`, sem passar por `empresas_visiveis()`. Se possuir foto anterior, suas linhas e sua C5 entram no recorte. A gaveta, por sua vez, exige empresa visível. A nova informação pode aparecer na lista sem aparecer na gaveta da mesma pessoa. `app/folha/views_retrato.py:155,169,203,210`; `app/colaboradores/views.py:1127,1221`; `app/colaboradores/queries.py:83`.
+
+Existe produtor para esse estado. Uma empresa pode ser desativada pelo cadastro depois da lavra da foto. Ocorrência em produção [nao verificado]. `app/colaboradores/views.py:600,640`; `app/colaboradores/services/estrutura.py:88-103`.
+
+**B2 — Após transferência, o responsável da mesma linha pode mudar conforme a seleção de empresas.**
+
+A transferência modifica a empresa atual do colaborador. A foto anterior continua pertencendo à empresa de origem até ser refeita. A C5 consulta a empresa atual, e a marca procura cobertura somente pelo identificador da pessoa. `app/colaboradores/views.py:1681-1682`; `app/folha/management/commands/lavrar_retrato_folha.py:85-110`; `app/escala/services/cadastro_realidade.py:166-176`; `app/folha/retrato_folha.py:526`.
+
+Consequência demonstrável pelo caminho de produção, considerando uma transferência de A para B com foto ainda em A:
+
+- Recorte A: Sem ação disponível.
+- Recorte Todas, incluindo B com linhas: Admin.
+- Gaveta: procura exclusivamente a foto de B.
+
+A responsabilidade da mesma linha passa a depender da presença de outra empresa no recorte. O caso de transferência antes da relavra já é contemplado por teste existente. `app/folha/views_retrato.py:203-210`; `app/colaboradores/views.py:1220-1224`; `app/folha/tests/test_retrato_por_fato.py:243-251`. Ocorrência no dado raspado [nao verificado].
+
+## 1. O predicado
+
+Cumpre literalmente o item (1) para a foto regularmente produzida.
+
+| Caso | Resultado |
+|---|---|
+| Sem ação disponível, com dias passados integralmente cobertos | Admin. `app/folha/retrato_folha.py:519-528` |
+| Um dia passado fora da cobertura | Sem ação disponível. `app/folha/retrato_folha.py:526` |
+| Sem datas ou sem dias passados em `dias_sem_porta` | Sem marca. `app/folha/retrato_folha.py:519-522` |
+| Parte dos dias com o colaborador | Fica no grupo da ação publicada. `app/folha/fora_da_folha.py:100-117` |
+| Sem porta e com dias sem leitura | Grupo E, Sem leitura (sistema), portanto sem marca. `app/folha/fora_da_folha.py:117`; `app/folha/retrato_folha.py:235-236,519` |
+| Desligado | Excluído pela C5. `app/escala/services/cadastro_realidade.py:171-176` |
+
+A comparação das datas é textual. Uma data não ISO pode ser ignorada ou impedir indevidamente a cobertura. O produtor usa ISO, inclusive na documentação do formato gravado. Dado antigo fora desse formato [nao verificado]. `app/folha/retrato_folha.py:500-520`; `app/folha/portas_retencao.py:411`; `app/folha/models.py:439`.
+
+## 2. O dono gravado
+
+| Consumidor | Resultado da conferência |
+|---|---|
+| Lavra da noite | Produz o fio original. `app/folha/retrato_folha.py:1489-1513` |
+| Vigia | Lê linha sem marca e continua reconhecendo o encaminhamento pela C5. `app/folha/vigia_retido_calado.py:71-91` |
+| Fechamento mensal antigo | Lê o fechamento e seu juiz próprio. `app/ponto/views.py:993-1030` |
+| Central | Lê o contexto dos chamados. `app/chamados/views.py:846-875` |
+| Resolver | Lê sua fila lavrada ou viva. `app/chamados/views_resolver.py:433-449` |
+| Folha | Admin, com frase e endereço autorizado. `app/folha/views_gestao.py:38-44`; `app/templates/folha/_gestao_lista.html:41` |
+| Retrato antigo | LED Admin pela carga marcada. `app/folha/views_retrato.py:313-344` |
+| PDF do Retrato | Admin na ordenação e na coluna do responsável. `app/folha/views_retrato.py:435-439,479-490` |
+| Raio-X | LED Admin e recorte comum. `app/folha/views_retrato.py:559-579` |
+| Cartões da Gestão de Campo | Continuam lendo o fio dos chamados e suas exigências. `app/core/views_gestao_campo.py:95-107,203-205` |
+| Gaveta | Admin pela marca recalculada, sujeito aos achados B1 e B2. `app/colaboradores/views.py:1224-1229` |
+
+A divergência entre Admin na lista e fio `ninguem` na foto é a emenda expressamente autorizada. O juiz diário conserva sua resposta. `x_2_aval.txt:5-8`; `app/folha/retrato_folha.py:481-495,552-562`.
+
+## 3. O vazamento
+
+A marca é escrita em um novo dicionário e contém lista de dias também nova. As estruturas internas da foto são somente lidas no caminho acrescentado. `app/folha/retrato_folha.py:515,520,528`.
+
+Os rótulos da gaveta modificam o dicionário `dias` recém-montado. `app/folha/retrato_folha.py:1233-1245,1285-1290`.
+
+Os escritores da foto continuam recebendo linhas de `montar_linhas`. A projeção marcada segue para contextos HTML e PDF. O PDF persiste sua trilha de emissão, com filtros e contagens, sem gravar `_c5`. `app/folha/management/commands/lavrar_retrato_folha.py:110,173-190`; `app/folha/views_retrato.py:515-519`; `app/relatorios/pdf_base.py:162-175`.
+
+Não identifiquei reaproveitamento da marca entre pedidos pelos consumidores examinados. `app/folha/views_retrato.py:203-210`; `app/colaboradores/views.py:1220-1224`.
+
+## 4. As empresas
+
+O recorte Todas passa as empresas com fotos contendo linhas. A gaveta passa a empresa atual da pessoa. `app/folha/views_retrato.py:210`; `app/colaboradores/views.py:1224`.
+
+Essa diferença produz os bloqueios B1 e B2. O dado fornecido não informa empresas invisíveis nem transferências [nao verificado].
+
+## 5. A leitura única
+
+- Uma chamada à autoridade C5 quando existe candidata, zero quando não existe. `app/folha/retrato_folha.py:518-524`.
+- Zero consultas adicionais por chamada de `dono_da_linha`. Ela lê o fio e consulta mapas em memória. `app/folha/retrato_folha.py:552-562`; `app/chamados/services/tarefa_do_dia.py:1264-1269`.
+- Para 750 linhas, há 750 avaliações no máximo, mais o custo de copiar e comparar as datas. A leitura da C5 custa até `1 + 2 × empresas`: empresas, células por empresa e desligados em lote por empresa. `app/folha/retrato_folha.py:515-528`; `app/escala/services/cadastro_realidade.py:166-176`; `app/colaboradores/services/desligamento.py:48-52`.
+
+Com quatro empresas, o limite estrutural é de nove consultas adicionais. Latência e quantidade efetiva de consultas [nao verificado].
+
+## 6. A gaveta
+
+A frase substitui Sem porta nos dois lugares dos dias marcados. Hoje fica fora da marca. O link C5 é publicado uma vez, em O que destrava. `app/folha/retrato_folha.py:520,1285-1290,1362-1363`; `app/templates/folha/_retrato_o_que_fazer.html:37,46,91-95`.
+
+Para linhas sem marca, os ramos anteriores conservam a ordem e os textos. `app/folha/retrato_folha.py:1278-1291`; `app/templates/folha/_retrato_o_que_fazer.html:46`.
+
+Com aviso cadastral no mesmo dia, o texto detalhado do aviso permanece depois da frase C5. Entretanto, o resumo **O que destrava** perde a discriminação anterior dos avisos e das datas. É o item F1 da fila. `app/folha/retrato_folha.py:1282-1290,1346-1363`.
+
+## 7. O direito
+
+A lista condiciona o endereço a `ver_cadastro`. A frase permanece visível com `ver_folha`. `app/folha/views_gestao.py:31-33,342`; `app/templates/folha/_gestao_lista.html:41`.
+
+A gaveta exige `ver_cadastro` para entrar e exige também `ver_folha` para apresentar o Retrato. A ficha cobra a mesma permissão cadastral. Portanto, o caminho normal autorizado não entrega um link proibido ao leitor. `app/colaboradores/views.py:1118-1127,1157-1162,564-568`.
+
+A recusa dessas duas portas é, respectivamente, HTTP 404 e redirecionamento ao painel. `app/colaboradores/views.py:1160,567`.
+
+## 8. O ciclo de import
+
+A cadeia acrescentada termina em `cadastro_realidade.py`, cujo único import de topo é `BytesIO`. As dependências da C5 de modelos e janelas são locais às funções. `app/colaboradores/views.py:30`; `app/folha/retrato_folha.py:26-27`; `app/escala/services/cadastro_realidade.py:9,156-165`.
+
+Não encontrei ciclo novo de importação estática pelos pontos de entrada examinados. Inicialização efetiva de `manage.py`, cron, saas_ui e saas_core [nao verificado].
+
+Os templates verificam a presença de `c5` e `retrato_c5` antes de acessar seus campos. O processo Python anterior é compatível estaticamente com o template novo. HTTP 200 durante a troca [nao verificado]. `app/templates/folha/_gestao_lista.html:41`; `app/templates/folha/_retrato_o_que_fazer.html:37,46`.
+
+## 9. Os contadores
+
+A entrega enumera corretamente os grupos afetados. A precisão necessária é a seguinte:
+
+- Admin ganha pessoas e Sem ação disponível perde as mesmas pessoas. A pílula Sem ação disponível pode desaparecer da Folha se zerar e estiver desligada. `app/folha/retrato_folha.py:1128-1133`.
+- Falta resolver, Motivo, Dias, paginação e total filtrado podem mudar quando condicionados ao responsável. O universo total da competência permanece. `app/folha/retrato_folha.py:987-989,1118-1137`; `app/folha/views_gestao.py:103-138`.
+- PDF, Raio-X e modo Colunas acompanham a composição do recorte. `app/folha/views_retrato.py:461-474,571-594`; `app/folha/services/gestao_fechamento.py:65-76`.
+- A ordenação comum da Folha utiliza balde, saldo e identificador. A ordenação por responsável é a do PDF. `app/folha/retrato_folha.py:914-919`; `app/folha/views_retrato.py:432-439`.
+- O vigia continua usando presença da pessoa na C5, com sua regra anterior de encaminhamento. `app/folha/vigia_retido_calado.py:71-91`.
+
+**Medida fornecida:** 18 sairiam de Sem ação disponível, sendo 17 da emp2 e uma da emp3. Ficaria `col304`, com quatro dias fora da cobertura e motivo `furo_espelho`. A referência correta do anexo é `x_5_medida.txt:8-29`. Resultado depois do pouso [nao verificado]. [nao verificado]
+
+## 10. O proibido e os testes [nao verificado]
+
+| Proibido do aval | Conferência |
+|---|---|
+| Gravar decisão | Marca transitória. `app/folha/retrato_folha.py:515-529` |
+| Criar pergunta para quem nunca usou o app | A mudança somente consulta a C5. `app/escala/services/cadastro_realidade.py:166-177` |
+| Mexer em `resolver_dia_oferecido` | Função fora do diff. `app/colaboradores/services/calendario.py:101` |
+| Motor | A C5 consulta vereditos lavrados. `app/escala/services/cadastro_realidade.py:169-170` |
+
+**Cinco defeitos que escapariam dos testes novos, por inspeção estática:** [nao verificado]
+
+| Defeito | Sítio |
+|---|---|
+| Admitir linha com dono Colab ou Sem leitura | `app/folha/retrato_folha.py:519` |
+| Cruzar cobertura entre empresas após transferência | `app/folha/retrato_folha.py:526` |
+| Remover a marca na projeção do Retrato antigo | `app/folha/views_retrato.py:337` |
+| Remover a marca na projeção do Raio-X | `app/folha/views_retrato.py:571` |
+| Consultar a C5 duas vezes na gaveta | `app/colaboradores/views.py:1224` |
+
+Os testes acrescentados usam candidatas de uma única empresa, com fio `ninguem`, sem cobrir essas situações. `app/folha/tests/test_gestao_folha.py:98-185`. Mordida efetiva [nao verificado].
+
+## Fila — 3 itens
+
+1. Preservar a discriminação de avisos cadastrais no resumo O que destrava quando houver marca C5. `app/folha/retrato_folha.py:1346-1363`.
+2. Corrigir a incompatibilidade do auxiliar de testes `abrir_gaveta`. Ele executa somente o bloco da view em um ambiente sem `marcar_c5`, produzindo um `NameError` previsível pela leitura. `app/folha/tests/test_os6_botao_do_dia_c5.py:24-35,64`; `app/folha/tests/test_os6_botao_do_dia_c6.py:128`; `app/colaboradores/views.py:1224`. Execução [nao verificado].
+3. Ampliar a cobertura dos testes pelos cinco defeitos identificados acima. `app/folha/tests/test_gestao_folha.py:92-185`.
+
+A pista, as fotos, a medida após o pouso e a suíte inteira continuam pendentes [nao verificado]. A cópia não contém metadados Git acessíveis para confirmar o HEAD [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0
+
+## 31/12 01:39 · sessao a4b972b7d248 · TROCA-DE-POSTO-SEM-VINCULO · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 9 | proximo: devolver a divergencia da emenda ao chat | onde: app/escala/folgas.py:767
+
+## 1. B1 de x_4 — CURADO
+
+As duas saídas normais de `levar_vinculo_para_posto` devolvem texto. As recusas levantam exceção. `app/colaboradores/services/vinculo.py:1238-1294`, `app/colaboradores/services/aviso_posto.py:27-29`.
+
+| Entrada | Tratamento do texto vazio |
+|---|---|
+| Ficha/Vínculos | `app/colaboradores/views.py:494-499` |
+| Gaveta individual e coletiva | `sorted(avisos)` seguido de `if aviso`, em `app/colaboradores/views.py:876` |
+| Admissão inicial | Tem gravação e confirmação próprias, sem consumir esse retorno, em `app/colaboradores/views.py:1464-1510` |
+| Transferência | `if aviso`, em `app/colaboradores/views.py:1727-1730` |
+
+Nenhum dos consumidores compara o retorno com `None`. O envelope também só emite aviso quando existe mensagem. `app/core/respostas.py:195-206`.
+
+## 2. O teste novo — MORDE [nao verificado]
+
+Por leitura, cai pelo motivo certo ao restaurar o `None`.
+
+- Dora tem escala no Sul e precisa levá-la ao Norte.
+- Elis já tem escala no Norte. Tem vínculo, porém nenhum vínculo a levar.
+- O `update(nome=dora.nome)` cria o empate real no banco. `app/colaboradores/tests/test_gaveta_do_posto.py:225-235`.
+
+Sem a cura, a ordenação compara texto com `None` no segundo elemento dos pares e produz `TypeError`. `app/colaboradores/services/vinculo.py:1252`, `app/colaboradores/views.py:876`.
+
+Execução do RED nesta árvore [nao verificado].
+
+## 3. Homônimos com dois avisos — FILA 1
+
+As duas frases aparecem, ambas com o mesmo nome. Mesmo quando os textos são diferentes, falta matrícula ou outro identificador que associe cada aviso à pessoa. A tabela possui matrícula, mas os avisos usam somente o nome. `app/colaboradores/views.py:861,876`, `app/templates/colaboradores/partials/painel_posto.html:57`.
+
+É fila. Incidência em produção [nao verificado].
+
+## 4. Emenda da folga à mão — BLOQUEIO 1
+
+A recusa autorizada funciona para as folgas manuais da fotografia do vínculo atual, inclusive nos limites de 31 dias contados da data de início da troca. A guarda antecede as gravações. `app/escala/folgas.py:764-770`.
+
+A exceção desfaz o ato inteiro nas três portas, inclusive a ficha e as pessoas anteriores do lote. `app/colaboradores/views.py:444-457,842-875,1702-1725`.
+
+A frase orienta corrigir lançamento errado no Plano de folgas e preservar a folga verdadeira, aguardando o prazo. `app/escala/folgas.py:769`.
+
+**Divergência comprovada.** Existe uma segunda condição:
+
+```python
+(f.data >= inicio and (not novo or not vinculo_cobre_a_data(novo, f.data)))
+```
+
+Ela recusa mesmo além de 31 dias. Pode inclusive recusar quando existe vínculo futuro apto, pois `novo` pode ser `None`. `app/escala/folgas.py:767-769`, `app/colaboradores/services/vinculo.py:1260-1267`.
+
+O próprio teste exige a recusa de uma folga em 15/02/2027, a 48 dias do início da troca. `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:212-227`.
+
+A emenda autorizou somente a recusa a 31 dias ou menos. A segunda condição permanece fora desse corte. Além disso, a guarda examina somente folgas do vínculo atual, deixando de examinar aquelas vinculadas exclusivamente aos futuros. `app/escala/folgas.py:765-768`.
+
+**Impacto:** x_4 informa uma pessoa em 561 para os vetos combinados. Para o veto excedente, entre zero e uma pessoa nesse universo. A incidência individualizada [nao verificado].
+
+O aval manda devolver divergência ao chat. O bloqueio é de aderência à borda expressamente aprovada.
+
+## 5. Escopo da última volta — CONFERIDO
+
+Os oito hashes dos arquivos de x_1 coincidem com a cópia. Reverter em memória exclusivamente as linhas de `vinculo.py:1252` e `test_gaveta_do_posto.py:230` reproduz os dois hashes anteriores informados em x_2.
+
+Alterações adicionais fora dos oito arquivos [nao verificado], pois a cópia não contém metadados Git.
+
+## 6. Proibido de x_5
+
+| Proibição literal | Veredito |
+|---|---|
+| gravar qualquer um dos 71 sem o meu ! | Nenhum tratamento coletivo dos 71 no diff. Gravação em produção [nao verificado]. |
+| mexer em dia anterior a troca pelas tres portas | O corte é amanhã e a seleção de células começa nele. `app/colaboradores/services/vinculo.py:1253,1272,1285-1289` |
+| juiz novo | Reutiliza o juiz de vigência e a chave de feriado. `app/colaboradores/services/vinculo.py:1243-1247,1279,1286` |
+| lista nova | Ausente nos oito arquivos conferidos de x_1. |
+| migration | Ausente nos oito arquivos conferidos de x_1. |
+| motor | Ausente nos oito arquivos conferidos de x_1. |
+| mensagem a colaborador ou ao DP | As frases são respostas ao administrador que executou o ato. `app/colaboradores/views.py:494,876,1730` |
+
+## 7. Testes — lacunas [nao verificado]
+
+As provas cobrem vigências, fotografia, fase, células, atomicidade, competência entregue e navegador. `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:97-267`.
+
+Cinco defeitos candidatos a passar pelas provas lidas:
+
+1. Deduplicar pares idênticos de homônimos, deixando apenas um aviso. `app/colaboradores/views.py:876`.
+2. Exibir também o prefixo de nome quando o aviso é vazio. `app/colaboradores/tests/test_gaveta_do_posto.py:231-235`.
+3. Recusar somente até 30 dias no lado passado da janela. A prova cobre ontem e +31, mas não −31. `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:212`.
+4. Perder o tipo da folga de calendário durante a cópia. A prova compara datas. `app/escala/folgas.py:771-774`, `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:159-160`.
+5. Omitir o identificador do vínculo fechado na trilha. A prova confere autor, vínculo anterior e início. `app/colaboradores/services/vinculo.py:1282-1284`, `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:241`.
+
+Sobrevivência efetiva à suíte inteira [nao verificado]. [nao verificado]
+
+## Saldo
+
+Além dos homônimos, permanecem os oito itens herdados de x_4, F2–F9, sem nova alteração nos arquivos conferidos.
+
+- Cisão desnecessária — `app/colaboradores/services/vinculo.py:1246-1267`.
+- Recusas técnicas — `app/colaboradores/services/vinculo.py:1249,1292`.
+- Ponto dobrado — `app/colaboradores/views.py:818`.
+- Geradora fechada em dia editado — `app/ponto/portas/celula.py:330-358`.
+- Ordem de travas — `app/colaboradores/services/vinculo.py:216`.
+- Trilha incompleta do fechamento — `app/colaboradores/services/vinculo.py:1272,1282-1284`.
+- Custo dos recálculos — `app/ponto/portas/celula.py:383-386`.
+- Prova retirada de vínculo sem posto — `app/colaboradores/services/aviso_posto.py:7`.
+
+Pista, suíte do comboio e leitura final do opus [nao verificado], sem bloqueio adicional nesta releitura. [nao verificado]
+
+**Ao dono:** mantém-se a recusa fora dos 31 dias, estendendo expressamente a emenda, ou prevalece seu limite literal? `app/escala/folgas.py:767-769`.
+
+PERGUNTAS DE LEI: 1
 
 ## 31/12 01:36 · sessao 5f20f0384bd2 · PILULA-UMA-MEDIDA · construtor · origem=Code
 
@@ -1149,810 +1668,4 @@ Ambos os arquivos são novos no diff de x_3. Mesmo pela contagem bruta conservad
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 00:34 · sessao e94643f1d0ee · TROCA-DE-POSTO-SEM-VINCULO · construtor · origem=Code
-
-RESUMO: achado | proximo: certificar RED, mutantes e suite | onde: app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:122
-
-Patch aplicado na cópia, sem commit. [nao verificado]
-
-## Decisões
-
-- **T-1:** recusa de vigências sobrepostas antes do retorno antecipado. `app/colaboradores/services/vinculo.py:1248`
-- **T-2:** recusa do vínculo absorvido antes da criação do sucessor. `app/colaboradores/services/vinculo.py:1262`
-- **T-3:** propagação de defeitos e preservação do rollback. `app/colaboradores/views.py:455,862,1721`
-- **T-4:** frase substituída literalmente, com a condição preservada. `app/escala/folgas.py:769`
-- **T-5:** publicação concorrente permanece como saldo. `app/holerite/management/commands/processar_lote_holerite.py:124`
-
-## Teto
-
-Contagem por `git diff --numstat HEAD`.
-
-| Arquivo | Entram | Saem |
-|---|---:|---:|
-| `services/vinculo.py:1247` | 7 | 1 |
-| `views.py:434` | 6 | 1 |
-| `escala/folgas.py:769` | 1 | 1 |
-| **Produto — teto 20** | **14** | **3** |
-| `test_troca_de_posto_leva_a_escala.py:122` | 25 | 1 |
-| `test_troca_de_posto_avisa_o_vinculo.py:203` | 5 | 6 |
-| `test_gaveta_do_posto.py:243` | 9 | 3 |
-| **Teste — teto 39** | **39** | **10** | [nao verificado]
-
-## Quatro defeitos a plantar
-
-1. `app/colaboradores/services/vinculo.py:1248`
-
-   `if any(ec != atual` → `if cinde and any(ec != atual`
-
-   Teste esperado: `test_vigencias_recusam_sem_gravar`, caso `fim=HOJE`, pela ausência da recusa. [nao verificado]
-
-2. `app/colaboradores/services/vinculo.py:1262`
-
-   `and not tem_vigencia_declarada(ec)` → `and tem_vigencia_declarada(ec)`
-
-   Teste esperado: `test_vigencias_recusam_sem_gravar`, caso `fim=None`, pela colisão com o absorvido. [nao verificado]
-
-3. `app/colaboradores/views.py:862`
-
-   `except (ValueError, EntregaNaoTravada) as e:` → `except Exception as e:`
-
-   Teste esperado: `test_uma_recusa_no_meio_nao_grava_nenhuma`, pela captura indevida do `RuntimeError`. [nao verificado]
-
-4. `app/colaboradores/views.py:455`
-
-   `if levando_escala and not isinstance(e, (ValueError, EntregaNaoTravada)):` → `if False and levando_escala and not isinstance(e, (ValueError, EntregaNaoTravada)):`
-
-   Teste esperado: `test_falha_do_carregador_propaga_sem_gravar_posto_nem_historico`, na porta individual. [nao verificado]
-
-**Certificação pendente:** RED, quatro mutantes, navegador e suíte [nao verificado]. A execução fica com a sessão, conforme o brief. O caso do absorvido sozinho é o controle positivo previsto em x_1. [nao verificado]
-
-LEI-AKITA: origem=app/colaboradores/services/vinculo.py:1239, testemunha=app/escala/alimentacao.py::vinculo_do_dia, RED=test_troca_de_posto_leva_a_escala, quem-mais-le=juíza do dia, feriado e fechamento, juizes novos=0, padrao=Single Source of Truth
-
-PERGUNTAS DE LEI: 0
-
-## 31/12 00:33 · sessao 03832142b0d8 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
-
-RESUMO: mesma classe, cinco correções | bloqueia 5 | fila 4 | proximo: cabe no teto | onde: app/chamados/services/painel.py:506
-
-## 1. Mesma classe?
-
-**Sim.**
-
-- x_1, B1: “Contagem e conteúdo podem divergir.”
-- x_2, B1: “O expandido apresenta informação internamente contraditória.”
-
-A primeira volta fixou o conjunto de IDs, porém deixou o estado sujeito à segunda leitura. Continua sendo uma mistura silenciosa de informações de instantes diferentes. A classificação permanece a mesma. `app/chamados/services/painel.py:474-513`, `CLAUDE.md:166-173`.
-
-## 2. Os cinco achados
-
-| Achado | Verdade no código? | Decisão |
-|---|---|---|
-| B1 — palavra e estado | Sim. O verbo vem da partição anterior e o estado de outra consulta. | **Bloqueia.** `painel.py:475,506-513` |
-| B2 — títulos encobertos | Sim. O pseudo-elemento ocupa o cartão inteiro e intercepta os textos. | **Bloqueia.** ` _lista_resumo.html:34,67,79` |
-| B4 — prova visual incompleta | Sim, quanto aos valores ainda ausentes. | **Bloqueia.** `test_smoke_central_limpa.py:50-77` |
-| (i) — nome partido | Sim. A primeira coluna perde espaço para a seta e o círculo, enquanto permite quebra entre quaisquer letras. | **Bloqueia.** `_lista_resumo.html:35-36,47,60-63` |
-| (ii) — altura menor | Sim. O botão recebe a família tipográfica, mas deixa de herdar a altura de linha. | **Bloqueia.** `_lista_resumo.html:31-33,45`, `app/static/css/hasner-ponto.css:48-53` |
-
-Os cinco enquadram-se no PRINCÍPIO como regressão ou entrega obrigatória incompleta. `CLAUDE.md:166-173`.
-
-### B1 — Uma leitura para agrupar e detalhar
-
-A consulta de agrupamento já traz ID, colaborador, urgência e data. Faltam assunto, título e estado. `app/chamados/services/painel.py:474`.
-
-Os dois campos de texto têm limite de 200 caracteres cada. `app/chamados/models.py:54-55`.
-
-| Em 6.000 chamados | Limite teórico |
-|---|---:|
-| Assunto e título | 2,4 milhões de caracteres |
-| Texto ASCII | 2,4 MB |
-| Texto UTF-8 de quatro bytes por caractere | 9,6 MB |
-| Consumo efetivo e tempo adicional | [nao verificado] |
-
-**Escolho completar a consulta de agrupamento e eliminar a consulta posterior de detalhes.** O juiz continua sendo chamado somente para os cartões da página. `app/chamados/services/painel.py:474-513,527`.
-
-Existe ainda uma sutileza. A própria partição dos verbos acontece antes do agrupamento. Convém guardar o estado naquela partição para obter palavra e estado do mesmo instante. Quando uma mudança de estado já retirou o chamado do recorte, ele não entra no agrupamento. Os contadores existentes continuam sendo produzidos uma única vez. `app/chamados/services/painel.py:234-237,319-357`, `app/chamados/services/verbos.py:30-62`.
-
-O custo adicional precisa passar pela medição obrigatória do item f) de x_4. [nao verificado]
-
-### B2 — Retirar a camada
-
-Subir os títulos acima do pseudo-elemento funcionaria para os respectivos alvos. Há uma cura menor em comportamento. Retirar o pseudo-elemento e tratar o clique diretamente no espaço livre do cartão externo, mantendo o botão nativo do cabeçalho. `_lista_resumo.html:30-44,58-83`.
-
-O desenho antigo utilizava elementos comuns com clique no ancestral, permitindo seleção textual pela estrutura do HTML. No atual, o botão nativo e a camada sobreposta prejudicam essa seleção. O gesto efetivo ainda está [nao verificado]. `x_5_desenho_antigo.html.txt`, `_lista_resumo.html:34,59-63`.
-
-A correção inclui seleção explícita do texto e evita que terminar uma seleção abra o cartão.
-
-### B4 — A segunda casca sai da exigência
-
-A Central declara literalmente `base.html`. A resposta HTMX entrega diretamente o fragmento. `app/templates/chamados/painel_gestao.html:1`, `app/chamados/views.py:867-880`.
-
-O Pronto de x_4 exige três larguras, mouse, teclado e os valores visuais do cartão. A segunda casca não consta dessa exigência.
-
-Ainda faltam conferências como:
-
-- Peso da seta, tamanho e peso da inicial, formato do círculo.
-- Posto, mensagem e hora da mensagem.
-- Peso do número do chamado e larguras mínimas das colunas internas.
-- Contorno de foco, sua cor, espessura e deslocamento.
-
-`app/chamados/tests/test_smoke_central_limpa.py:50-77`, `app/templates/chamados/partials/_lista_resumo.html:32,61-63,74-77,86-93`.
-
-### (i) e (ii) — Recuperar a composição anterior
-
-Em tela estreita, deixar a composição interna do nome ocupar a largura inteira de sua coluna quando a seta e a inicial disputarem espaço. As palavras passam a quebrar prioritariamente nos espaços. Mantêm-se as posições de nome, posto, espera, casos e mensagem de x_7. `_lista_resumo.html:35-36,47-49`.
-
-Para a altura, restaurar `line-height:inherit` no cabeçalho e nos chamados, com nome e empresa em blocos separados, conforme x_5. As medidas de 46/41 e 28/24 px são as fornecidas pelo solicitante. Sua reprodução no navegador da cópia está [nao verificado].
-
-## 3. Diff proposto
-
-Patch em texto contra a cópia atual. A base Git está indisponível nesta cópia, portanto a conta contra `6bbaa7a6d` utiliza os totais fornecidos e as linhas identificáveis em x_3. [nao verificado]
-
-### Produto — Leitura coerente
-
-`app/chamados/services/verbos.py:30-62`
-
-```diff
--def particionar_verbos(vivo_qs, *, agora=None, lidas=None, perguntas_ids=None):
-+def particionar_verbos(vivo_qs, *, agora=None, lidas=None, perguntas_ids=None, estados=None):
-@@
-     _linhas = vivo_qs.prefetch_related(None).values_list(
--        'id', 'modulo_origem', 'silenciado_ate', 'criado_em', 'urgencia')
--    for ch_id, modulo_origem, silenciado_ate, criado_em, urgencia in _linhas:
-+        'id', 'modulo_origem', 'silenciado_ate', 'criado_em', 'urgencia',
-+        *(['status_local'] if estados is not None else []))
-+    for ch_id, modulo_origem, silenciado_ate, criado_em, urgencia, *estado in _linhas:
-+        if estados is not None:
-+            estados[ch_id] = estado[0]
-```
-
-`app/chamados/services/painel.py:235,474-527`
-
-```diff
--    _part = particionar_verbos(qs_vivos(_base=chamados_qs), agora=lido_em)
-+    estados = {} if f_modo == 'resumo' and not so_placar else None
-+    _part = particionar_verbos(qs_vivos(_base=chamados_qs), agora=lido_em, estados=estados)
-@@
--    for c_id, cid, urgencia, criado_em in chamados_qs.values_list('id', 'colaborador_id', 'urgencia', 'criado_em'):
--        v = v if (v := _part['mapa'].get(c_id)) in ORD else 'registro'
-+    for c_id, cid, urgencia, criado_em, status, assunto, titulo in chamados_qs.values_list(
-+            'id', 'colaborador_id', 'urgencia', 'criado_em', 'status_local', 'assunto', 'titulo'):
-+        verbo = _part['mapa'].get(c_id)
-+        estado = base['estados'].get(c_id, status)
-+        if (status in VIVOS and c_id not in _part['mapa']) or (
-+                estado != status and (base['f_status'] or estado not in COBRANCA or status not in COBRANCA)):
-+            continue
-+        v = verbo if verbo in ORD else 'registro'
-@@
--                'chave_fio': chave_fio, 'urgencia_ord': urg, 'recente': criado_em, 'ids_chamados': [],
-+                'chave_fio': chave_fio, 'urgencia_ord': urg, 'recente': criado_em, 'linhas': [],
-             }
--        g['ids_chamados'].append(c_id)
-+        g['linhas'].append((c_id, assunto or titulo, criado_em, estado, verbo))
-@@
--    for cid in ids:
--        grupos[cid]['chamados'] = []
--    # A pagina detalha exatamente os IDs que a primeira leitura contou.
--    por_chamado = {c_id: g for g in page_obj for c_id in g['ids_chamados']}
--    for c_id, assunto, titulo, criado_em, status in ChamadoColaborador.objects.filter(pk__in=por_chamado).values_list(
--            'id', 'assunto', 'titulo', 'criado_em', 'status_local'):
--        verbo = _part['mapa'].get(c_id)
--        rotulo, estado_title = _rotulo_de_linha(status, verbo)
--        por_chamado[c_id]['chamados'].append({
--            'id': c_id, 'assunto': assunto or titulo, 'criado_em': criado_em,
--            'verbo': verbo, 'rotulo_linha': rotulo, 'estado_title': estado_title,
--        })
-@@
-         g['fio_id'] = g['chave_fio'][-1]
-+        g['chamados'] = []
-+        for c_id, assunto, criado_em, estado, verbo in g.pop('linhas'):
-+            rotulo, estado_title = _rotulo_de_linha(estado, verbo)
-+            g['chamados'].append({
-+                'id': c_id, 'assunto': assunto, 'criado_em': criado_em,
-+                'verbo': verbo, 'rotulo_linha': rotulo, 'estado_title': estado_title,
-+            })
-         g['chamados'].sort(key=lambda it: (ORD.get(it['verbo'], ORD['registro']), it['criado_em']))
-```
-
-### Produto — Cartão
-
-`app/templates/chamados/partials/_lista_resumo.html:29-63`
-
-```diff
--  /* Duas grades com a mesma largura util; o botao cobre tambem a linha do telefone. */
-@@
--  .hx-resumo-grid::after { content:""; position:absolute; inset:0; }
-+  .hx-resumo-grid, .hx-resumo-chamado { line-height:inherit; }
-+  .hx-resumo-grid { user-select:text; }
-@@
-   .hx-resumo-nome { grid-column:1; display:flex; align-items:center; gap:8px; }
-+  .hx-resumo-nome b, .hx-resumo-nome small { display:block; }
-@@
-   @media(max-width:600px) {
-     #lista-resumo .hx-grp { --resumo-colunas:minmax(0,1fr) minmax(0,1fr) 80px; }
-+    .hx-resumo-grid > .hx-resumo-nome { flex-wrap:wrap; overflow-wrap:break-word; }
-+    .hx-resumo-nome > span:last-child { flex:1 1 min-content; }
-@@
--  <div class="hx-grp" data-colab="{{ g.colab.pk|unlocalize }}" data-nome="{{ g.colab.nome }}" style="border-left-color:{% if g.urgente %}#dc2626{% elif g.acao %}#0078d4{% else %}#e2e8f0{% endif %};">
--  <button type="button" class="hx-resumo-grid" id="resumo-colab-{{ g.colab.pk|unlocalize }}" aria-expanded="false" aria-controls="resumo-corpo-{{ g.colab.pk|unlocalize }}" onclick="toggleGrp(this)">
-+  <div class="hx-grp" data-colab="{{ g.colab.pk|unlocalize }}" data-nome="{{ g.colab.nome }}" style="border-left-color:{% if g.urgente %}#dc2626{% elif g.acao %}#0078d4{% else %}#e2e8f0{% endif %};" onclick="if(event.target===this || event.target.matches('span.hx-resumo-tel')) toggleGrp(this.firstElementChild)">
-+  <button type="button" class="hx-resumo-grid" id="resumo-colab-{{ g.colab.pk|unlocalize }}" aria-expanded="false" aria-controls="resumo-corpo-{{ g.colab.pk|unlocalize }}" onclick="if(event.detail===0 || getSelection().isCollapsed || !this.contains(getSelection().anchorNode)) toggleGrp(this)">
-@@
--      <span style="min-width:0;"><b style="font-size:12px;font-weight:600;color:#0f172a;">{{ g.colab.nome }}</b><br><small style="font-size:10px;color:#94a3b8;">{{ g.colab.empresa }}</small></span>
-+      <span style="min-width:0;"><b style="font-size:12px;font-weight:600;color:#0f172a;">{{ g.colab.nome }}</b><small style="font-size:10px;color:#94a3b8;">{{ g.colab.empresa }}</small></span>
-```
-
-A guarda do clique externo preserva a independência do telefone, do Abrir fio e dos chamados. `_lista_resumo.html:81-95`.
-
-### Teste — Intercalação das leituras [nao verificado]
-
-`app/chamados/tests/test_resumo_so_a_pagina.py:25-55`
-
-```diff
-         r = self.client.get(url := reverse('chamados:painel_gestao'))
-+        esperado = r.context['grupos'][0]['chamados'][0]
-+        alvo = esperado['id']
-@@
-             if '."assunto"' in sql and '."titulo"' in sql:
--                detalhes.append(params)
--                if novo.pk is None: ChamadoColaborador.objects.bulk_create([novo])
-+                detalhes.append(sql)
-+            if novo.pk is None and 'FROM "colaboradores_colaborador"' in sql and 'JOIN "colaboradores_posto"' in sql:
-+                ChamadoColaborador.objects.bulk_create([novo])
-+                ChamadoColaborador.objects.filter(pk=alvo).update(status_local='resolvido')
-@@
--        self.assertEqual([sorted(p) for p in detalhes], [sorted(it['id'] for g in r.context['grupos'] for it in g['chamados'])])
-+        self.assertEqual(len(detalhes), 1)
-+        self.assertEqual(g['chamados'], [esperado])
-@@
--        self.assertCountEqual([(grupo['cid'], it['id']) for grupo, it in pares], ChamadoColaborador.objects.values_list('colaborador_id', 'pk'))
--        self.assertEqual(next((grupo['n'], sum(grupo['cont'].values()), it['rotulo_linha']) for grupo, it in pares if it['id'] == novo.pk), (2, 2, 'Decidir'))
-+        self.assertCountEqual([(grupo['cid'], it['id']) for grupo, it in pares], ChamadoColaborador.objects.exclude(pk=alvo).values_list('colaborador_id', 'pk'))
-+        self.assertEqual(next((grupo['n'], sum(grupo['cont'].values()), it['rotulo_linha']) for grupo, it in pares if it['id'] == novo.pk), (1, 1, 'Decidir'))
-+
-+    def test_fecho_entre_particao_e_resumo_historico(self):
-+        self.client.force_login(self.adm)
-+        url = reverse('chamados:painel_gestao')
-+        alvo = ChamadoColaborador.objects.values_list('pk', flat=True).first()
-+        mudou = False
-+        def fechar(execute, sql, params, many, context):
-+            nonlocal mudou
-+            if not mudou and '."assunto"' in sql and '."titulo"' in sql:
-+                mudou = True
-+                ChamadoColaborador.objects.filter(pk=alvo).update(status_local='resolvido')
-+            return execute(sql, params, many, context)
-+        with connection.execute_wrapper(fechar):
-+            r = self.client.get(url, {'status': 'historico'})
-+        self.assertTrue(mudou)
-+        self.assertEqual(r.context['total'], 0)
-+        it = self.client.get(url, {'status': 'historico'}).context['grupos'][0]['chamados'][0]
-+        self.assertEqual((it['rotulo_linha'], it['estado_title']), ('Registro', 'Resolvido'))
-```
-
-### Teste — Navegador [nao verificado]
-
-Aproveitar `ESTILO`, `ATIVAR` e as três larguras já disponíveis. `app/chamados/tests/test_smoke_central_limpa.py:50-77,95-118,190-216`.
-
-```diff
-@@ ESTILO
--        mede(cab, {padding:'7px 10px'}); mede(seta, {width:'12px',fontSize:'12px',color:rgb('#0078d4')});
--        mede(q('.hx-resumo-inicial'), {width:'24px',height:'24px',backgroundColor:rgb('#0078d4'),color:rgb('#ffffff')});
-+        mede(cab, {padding:'7px 10px'}); mede(seta, {width:'12px',fontSize:'12px',fontWeight:'700',color:rgb('#0078d4')});
-+        mede(q('.hx-resumo-inicial'), {width:'24px',height:'24px',borderRadius:'50%',fontSize:'11px',fontWeight:'700',backgroundColor:rgb('#0078d4'),color:rgb('#ffffff')});
-@@
-+        mede(q('.hx-resumo-posto'), {fontSize:'12px'});
-+        mede(q('.hx-resumo-fala .hx-resumo-texto'), {fontSize:'12px',fontWeight:'700',color:rgb('#374151')});
-+        mede(q('.hx-resumo-fala small'), {fontSize:'10px',color:rgb('#94a3b8')});
-+        mede(q('.hx-resumo-casos'), {gap:'4px',flexWrap:'wrap'});
-+        await esperar('Proposta visível', () => q('[data-proposta]').checkVisibility());
-+        for (const el of [q('[data-proposta]'), q('.hx-resumo-dias')]) {
-+          el.scrollIntoView({block:'center'}); const r=el.getBoundingClientRect();
-+          confere(el.title && el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)), 'Título alcançável pelo mouse');
-+          await ativar(el); confere(!q('.hx-grp-corpo').hidden, 'Título abre pessoa');
-+          await ativar(el); confere(q('.hx-grp-corpo').hidden, 'Título fecha pessoa');
-+        }
-+        const nome=q('.hx-resumo-nome b'), texto=nome.firstChild;
-+        for (const palavra of texto.data.matchAll(/\S+/g)) {
-+          const r=document.createRange(); r.setStart(texto,palavra.index); r.setEnd(texto,palavra.index+palavra[0].length);
-+          confere(r.getClientRects().length===1, 'Palavra inteira: '+palavra[0]);
-+        }
-         confere(q('.hx-grp-corpo').hidden && seta.textContent === '▸', 'Seta fechada'); clique(cab,'Abrir'); confere(!q('.hx-grp-corpo').hidden && seta.textContent === '▾', 'Seta aberta');
-+        cab.focus(); await tecla('Tab',9);
-+        for (const el of [cab,q('a[href^="tel:"]'),q('.hx-abrir-fio'),q('.hx-resumo-chamado')]) {
-+          el.focus(); mede(el,{outlineStyle:'solid',outlineWidth:'2px',outlineColor:rgb('#0078d4'),outlineOffset:'-2px'});
-+        }
-@@
--          mede(linha.children[0], {fontSize:'11px',color:rgb('#0078d4')}); mede(linha.children[1], {fontSize:'12px',color:rgb('#374151')}); mede(linha.children[2], {fontSize:'10px',color:rgb('#94a3b8')});
-+          mede(linha.children[0], {minWidth:'52px',fontSize:'11px',fontWeight:'600',color:rgb('#0078d4')}); mede(linha.children[1], {fontSize:'12px',color:rgb('#374151')}); mede(linha.children[2], {minWidth:'60px',fontSize:'10px',color:rgb('#94a3b8')});
-@@
-+        if (innerWidth===1920) {
-+          const ref=document.createElement('div'); ref.style.cssText='position:absolute;visibility:hidden;border:1px solid #e2e8f0;padding:7px 10px';
-+          ref.innerHTML='<div style="font-size:12px">Bia Resolver</div><div style="font-size:10px">Resolver Sul</div>'; document.body.append(ref);
-+          confere(Math.abs(grupos[1].getBoundingClientRect().height-ref.getBoundingClientRect().height)<1,'Altura do cartão antigo');
-+          ref.style.cssText='position:absolute;visibility:hidden;font-size:12px;padding:5px 10px 5px 44px;border-bottom:1px solid #f8fafc'; ref.textContent='Assunto';
-+          confere(Math.abs(q('.hx-resumo-chamado').getBoundingClientRect().height-ref.getBoundingClientRect().height)<1,'Altura do chamado antigo'); ref.remove();
-+        }
-         clique(cab,'Fechar'); confere(q('.hx-grp-corpo').hidden && seta.textContent === '▸', 'Seta fechou');
-+        if (innerWidth===1920) {
-+          nome.scrollIntoView({block:'center'}); const r=document.createRange(); r.setStart(texto,0); r.setEnd(texto,7); const p=r.getBoundingClientRect();
-+          for (const [type,x,buttons] of [['mousePressed',p.left+1,1],['mouseMoved',p.right-1,1],['mouseReleased',p.right-1,0]])
-+            await enviar('Input.dispatchMouseEvent',{type,x,y:p.top+p.height/2,button:'left',buttons,clickCount:1});
-+          confere(getSelection().toString().includes('Gustav') && q('.hx-grp-corpo').hidden,'Nome selecionável'); getSelection().removeAllRanges();
-+        }
-@@
--    def test_estilo_do_cartao_de_antes(self):
--        self.chamado(self.ana, 'chamados', urgencia='urgente')
-+    @patch('escala.services.propositor.propostas')
-+    def test_estilo_do_cartao_de_antes(self, propostas):
-+        propostas.return_value = {'propostas': [{'colaborador_id': self.ana.pk}]}
-+        self.chamado(self.ana, 'chamados', urgencia='urgente').followups.create(conteudo='Por ler', autor_tipo='colaborador')
-@@
--        type(self.ana).objects.filter(pk=self.ana.pk).update(telefone='(00) 0000-0000 ramal')
-+        type(self.ana).objects.filter(pk=self.ana.pk).update(nome='Gustavo Lima de Albuquerque Neto', telefone='(00) 0000-0000 ramal')
-@@
--            self.navegar(ESTILO, dados, largura)
--        self.navegar(ESTILO + r"""
-+            self.navegar(self.ATIVAR + ESTILO, dados, largura)
-+        self.navegar(self.ATIVAR + ESTILO + r"""
-```
-
-A referência de altura reproduz as propriedades do desenho antigo no próprio navegador. Assim, alterações de métricas da fonte do ambiente não tornam a prova dependente de uma altura arbitrariamente fixada. `x_5_desenho_antigo.html.txt`, `app/static/css/hasner-ponto.css:48-53`.
-
-### Conta do teto
-
-| | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| Peça atual, informado | 82 | 160 |
-| Acréscimo líquido estimado pelo patch e x_3 | Até 34 | Até 58 |
-| **Limite superior proposto** | **116** | **218** |
-| Teto autorizado | 130 | 220 |
-
-A conferência definitiva de linhas contra a base, a aplicação do patch e a execução permanecem [nao verificado]. Há espaço dentro do teto autorizado por x_6 para este desenho.
-
-## 4. Casos e defeitos plantados
-
-| Dados | Ação | Resposta certa |
-|---|---|---|
-| 40 pessoas, uma criação e um encerramento concorrentes | Intercalar após agrupamento | Cartão mantém palavra, estado e contagem da leitura original. `painel.py:474-513` |
-| Chamado vivo durante a partição | Encerrar antes da consulta histórica | Entrada íntegra no histórico na leitura seguinte, com Registro e Resolvido. `painel.py:319-357`, `verbos.py:149-159` |
-| Proposta e data completa | Mouse sobre os títulos, abrir e fechar | Alvo alcançável, expansão local. `_lista_resumo.html:67,79` |
-| Nome longo, largura de 375 
-
-[truncado em 20000 de 22015 caracteres]
-
-## 31/12 00:32 · sessao 572f6c468d6c · O280 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 8 | proximo: devolver ao dono com a volta extra esgotada | onde: app/ponto/calculador/pausa_janela.py:88
-
-## 1. B1, B2 e B3
-
-**Os três casos específicos foram curados. B2 ainda tem uma situação de cadastro em que a dúvida fica calada.** `app/ponto/calculador/pausa_janela.py:79-88,121-127`
-
-| Caso | Conta refeita | Resultado |
-|---|---|---|
-| B1 curta | 210 min, piso 0 | Sem pendência |
-| B1 exatas | 240 min, piso 0 | Sem pendência |
-| B1 controle | 300 min, piso 15 | 300 provisórios, com pendência |
-| B2 ata vazia, nula ou incompleta | 540 min, piso 60 | 540 provisórios, com pendência |
-| B2 ata confirmada | 540 − 60 | 480 min, sem pendência |
-| B3 exatas | (3000,014 + 11399,986) / 60 | 240 min, sem desconto |
-| B3 acima | (3000,014 + 11400,986) / 60 − 60 | 180,0166667 min |
-
-`app/escala/models.py:20-24`, `app/ponto/calculador/pausa_janela.py:34-41,79-88,121-137`, `app/ponto/tests/test_o280_bateria_da_lei.py:6668-6678`.
-
-## 2. Bloqueio remanescente de B2 — célula sem geradora
-
-A célula sem geradora é admitida pelo modelo. Quando existe vínculo vigente, o juiz resolve seu dono pelo fallback. O produtor de papéis também admite essa célula pelo próprio DNA. `app/escala/models.py:1973-1977`, `app/escala/alimentacao.py:289-306`, `app/ponto/turnos.py:1665`.
-
-Reprodução pela leitura:
-
-- Escala 08–17, DNA com pausa 12–13, célula `trabalha=True`, geradora nula, ata nula.
-- Batidas E08–S17, total de 540 minutos.
-- `_ata_fecha` devolve `False`.
-- `devida=60`, mas a comparação `None == ec.pk` devolve `False`. A pendência desaparece.
-
-`app/ponto/calculador/pausa_janela.py:34-36,74-88`.
-
-O pareador também deixa passar a ata vazia sem publicar recusa. O vínculo foi resolvido, portanto não aparece `sem vinculo`. `app/ponto/turnos.py:1745-1752`, `app/ponto/calculador/dia_e_pares.py:44-45`.
-
-**Resultado:** 540 minutos provisórios sem aviso sobre a pausa. A mesma dúvida de B2 continua calada nessa configuração. Existe precedente de teste com célula de trabalho, DNA com marcos e geradora nula. `app/escala/tests/test_e4_parte5_copias.py:150-169`.
-
-Ocorrência individual em produção e execução desse caso pela porta completa [nao verificado].
-
-## 3. Situações de fronteira
-
-| Situação | Resultado pela leitura |
-|---|---|
-| Dois blocos fechados, 120 + 180 min, ata vazia | Piso 15. Pendência em ambos os blocos. `pausa_janela.py:121-126` |
-| Um bloco aberto | Impede desconto cadastral e preserva a pendência de aberto. `pausa_janela.py:64,80-81,95,97` |
-| Folga trabalhada | Excluída da confirmação de pausa. Continua submetida à classificação da HE. `pausa_janela.py:70-72,80,110-114` |
-| Célula de outra geradora | Controle da pausa fixa preservado. Pela porta real, a geradora vigente determina o vínculo. `pausa_janela.py:88`, `app/escala/alimentacao.py:289-306` |
-| Hoje com turno aberto | A ausência de saída impede a confirmação prematura. `pausa_janela.py:64,80` |
-| Pausa livre com horário declarado | A janela declarada tem precedência e a duração não se soma. `pausa_janela.py:75-76`, `app/ponto/juiz_batida.py:153-160` |
-| `devida=0` | Sem nova pendência nem desconto. `pausa_janela.py:85-88,119-120` |
-| Vínculo em memória sem posto | A composição utiliza o tipo de escala, o DNA e os marcos. `pausa_janela.py:52-76` |
-| Ausência de vínculo | `devida=0`, com indicação de cadastro indisponível e pendência de vínculo. `app/ponto/juiz_batida.py:151-152`, `pausa_janela.py:60`, `dia_e_pares.py:44-45` |
-
-## 4. Precisão e `continue`
-
-O núcleo divide cada trecho por 60 antes da soma. O limiar novo soma os mesmos trechos em `timedelta` e divide uma vez. A diferença é de arredondamento, suficiente para corrigir B3. Os minutos publicados continuam vindo do núcleo. `app/ponto/calculador/nucleo.py:126-128`, `app/ponto/calculador/pausa_janela.py:27-32,121-122`.
-
-O `continue` acontece depois de todos os resultados e pendências dos blocos serem publicados. A única operação restante seria o tratamento da pausa cadastral. `app/ponto/calculador/pausa_janela.py:116-138`.
-
-## 5. Bateria e isolamento
-
-Os novos valores esperados são escritos pela regra. B1 passa pelo juiz de turnos. B2 e B3 recebem blocos sintéticos, exercitando diretamente a composição. `app/ponto/tests/test_o280_bateria_da_lei.py:6668-6678,6717-6727`.
-
-Os casos antigos mantêm seus valores esperados no diff fornecido. A execução fornecida relata 46 de 48 defeitos derrubados. `x_2_volta.patch`, `x_4_defeitos.txt:1-51`. Execução independente [nao verificado].
-
-O caso de origem continua em 364 + 290 = **654 minutos**, com 60 de pausa batida e 651 de base. Os três minutos anteriores ao marco geram pendência de HE no cenário de teste, conforme L-097. `app/ponto/tests/test_o280_bateria_da_lei.py:6627,6741`, `app/ponto/calculador/pausa_janela.py:114`.
-
-O diff fornecido respeita os dois arquivos autorizados. A busca dos chamadores encontrou a composição em `dia_e_pares.py:99` e a carga no comando de leitura em `app/ponto/management/commands/diff_calculador.py:75-81`. O selo também verifica a exclusividade da porta. `app/ponto/tests/test_s5b_porta_unica.py:49-75`.
-
-Hash e teto independentes [nao verificado]. A cópia disponível não contém metadados Git. Identidade dos valores pagos, desempenho e suíte inteira [nao verificado]. [nao verificado]
-
-## 6. Fila — oito itens
-
-**Cinco lacunas de teste:** [nao verificado]
-
-1. H7, pendência contaminada pelo dia vizinho. Sobrevivente informado. `pausa_janela.py:58,123-126`, `x_4_defeitos.txt:34`.
-2. Suprimir a pendência de classificação indisponível. `pausa_janela.py:60`.
-3. Suprimir o aviso de pausa abaixo do piso, preservando seus minutos. `pausa_janela.py:98`.
-4. Corromper os campos `fonte` e `pausa_devida` da pausa fixa. `pausa_janela.py:99,117`.
-5. Suprimir a pendência de HE quando existir exclusivamente `fora_dia`. `pausa_janela.py:113-114`.
-
-Sobrevivência dos quatro últimos inferida pelas assertivas existentes. Execução [nao verificado]. `app/ponto/tests/test_o280_bateria_da_lei.py:6730-6752`.
-
-**Outros três itens:**
-
-6. G2 e B3 precisam de cobertura pela porta completa. `app/ponto/tests/test_o280_bateria_da_lei.py:6717-6721`.
-7. G1 exige compensação de 0,5 minuto escrita no teste, sem campo próprio para o tempo degenerado descartado. `app/ponto/tests/test_o280_bateria_da_lei.py:6732`.
-8. Pendências do dia aparecem repetidas em todos os blocos. `pausa_janela.py:97,126`.
-
-D14 permanece sem efeito conhecido, conforme o dado fornecido. `x_4_defeitos.txt:6`.
-
-PERGUNTAS DE LEI: 0
-
-## 31/12 00:31 · sessao 8811c82d362f · TROCA-DE-POSTO-SEM-VINCULO · leitura · origem=Code
-
-RESUMO: mesma classe, três correções de código e uma pendência de entrega | bloqueia 4 | fila 11 | proximo: cabe em 20 e 40 | onde: app/colaboradores/services/vinculo.py:1246
-
-## 1. MESMA CLASSE? SIM
-
-- **x_1, B4:** “Célula futura pode sobreviver sem vínculo que a cubra.” `app/colaboradores/services/vinculo.py:1273-1280`.
-- **x_2, B1:** “Após seu término, o vínculo aberto volta a responder em A. A ficha permanece em B.” `app/colaboradores/services/vinculo.py:1244-1266`.
-
-Ambos descrevem perda de coerência da vigência a partir do corte. Cabe a volta adicional autorizada em x_5, conforme `CLAUDE.md:230-254`.
-
-## 2. Os cinco achados
-
-| Achado | Procede? | Produtor | Incidência fornecida em x_6 | Decisão |
-|---|---|---|---|---|
-| 1. Sobreposição | Sim | `corrigir_escala_retroativa --novo-trecho`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:195` | Uma pessoa com sobreposição hoje, zero com duas vigências amanhã, zero com célula de hoje apontando para o trecho finito | **Segura** |
-| 2. Absorvido | Sim | Vinculação normal, `app/colaboradores/services/vinculo.py:300` e `:907` | 40 vínculos de 32 pessoas, um com início futuro. Colisão exatamente amanhã [nao verificado] | **Segura** |
-| 3. Holerite concorrente | Sim | Publicação pelo DP, `app/holerite/views.py:1705-1717` | Quantidade e competência dos publicados [nao verificado] | **Saldo anterior à peça** |
-| 4. Exceção engolida | Sim | Gaveta do posto, `app/colaboradores/views.py:857` | Ocorrências reais [nao verificado] | **Segura** |
-| 5. PRONTO | Parcialmente cumprido | `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:219` | x_6 apresenta 1.603 testes e 19 mutantes detectados | **Segura o encerramento da obra** |
-
-Os achados 1, 2 e 4 têm produtor existente e atingem diretamente o caminho alterado. A incidência pequena favorece trava e aviso simples, conforme `CLAUDE.md:166-180,250-273`.
-
-### 1 — Vigências sobrepostas
-
-A condição exata é existir outro vínculo iniciado antes do corte, diferente daquele selecionado para a cisão, que satisfaça `vinculo_cobre_a_data(ec, inicio)`. Deve ser conferida também quando o vínculo selecionado termina hoje, pois o retorno antecipado poderia deixar o outro vínculo em A. `app/escala/alimentacao.py:221-232`, `app/colaboradores/services/vinculo.py:1246-1248`.
-
-A recusa deve preservar operações em que todos os vínculos relevantes já estão no destino. A correção do cadastro sobreposto exige decidir qual vigência preservar. A troca de posto pode recusar o ato por inteiro, conforme a borda 2(d) de x_4 e `CLAUDE.md:176-180`.
-
-**Quem passa a ser recusado hoje:** zero pessoas no contraexemplo específico da célula apontando para o trecho finito, segundo x_6. A única pessoa com sobreposição hoje ainda precisaria ser examinada pelo juiz, inclusive pelo desempate quando inexiste célula. A identidade e a incidência exata da guarda proposta estão [nao verificado]. `app/escala/alimentacao.py:289-307`.
-
-### 2 — Absorvido iniciado amanhã
-
-O absorvido inativo sem fim não declara vigência. Mesmo assim, ocupa a chave única `(colaborador, data_inicio)`. `app/escala/alimentacao.py:205-211`, `app/escala/models.py:1271`.
-
-A condição exata, dentro do ramo que precisa criar o sucessor, é:
-
-```python
-any(ec.data_inicio == inicio and not tem_vigencia_declarada(ec)
-    for ec in vinculos)
-```
-
-A recusa preserva as bordas autorizadas, inclusive a pessoa sem vínculo declarado e o futuro válido que já começa amanhã. Reativar o absorvido significaria alterar um registro que nunca vigeu. `app/colaboradores/services/vinculo.py:876-881,1257-1264`.
-
-**Quem passa a ser recusado hoje:** entre zero e uma pessoa, conforme o único início futuro de x_6. O dia exato desse início e a necessidade de cisão estão [nao verificado].
-
-### 3 — Publicação concorrente
-
-A corrida existe. O publicador trava o lote e carimba sua publicação, enquanto a troca trava empresas, pessoa e vínculos. Esses dois caminhos carecem de uma trava compartilhada com o publicador. `app/holerite/management/commands/processar_lote_holerite.py:124-147`, `app/colaboradores/views.py:795-802`.
-
-- Existe holerite publicado alcançando amanhã? **[nao verificado]**. x_6 apresenta os campos dos modelos, sem contagem de holerites publicados por competência. [nao verificado]
-- Quem publica? Usuário autorizado a editar folha, mediante confirmação manual da publicação. `app/holerite/views.py:1678-1717`.
-- Em que dia? A competência 01/2027, pelo corte 21, termina em 20/01/2027. O código de publicação não exige que esse encerramento tenha ocorrido. O dia efetivo da publicação pelo DP está [nao verificado]. `app/ponto/janelas.py:23-35`, `app/holerite/views.py:1686-1733`.
-- A mesma deficiência antecede a peça. A vinculação normal grava o vínculo e depois regenera as células. O suplemento futuro percorre somente as células existentes. `app/colaboradores/services/vinculo.py:307-350,370-385`, `app/ponto/services/cadastro_futuro.py:50-67`.
-
-**Saldo do publicador compartilhado**, pelo limite de escopo do PRINCÍPIO. A troca nova já acrescenta a conferência antecipada mesmo sem célula. Resolver a serialização de todos os publicadores e escritores excede esse conserto pequeno. `app/colaboradores/services/vinculo.py:1249-1255`, `CLAUDE.md:170-180`.
-
-### 4 — Exceção verdadeira engolida
-
-A gaveta deve capturar a mesma tupla da transferência:
-
-```python
-except (ValueError, EntregaNaoTravada) as e:
-```
-
-`EntregaNaoTravada` deriva de `RuntimeError`. Precisa ser incluída expressamente por representar uma recusa da guarda existente. `app/folha/export.py:708-727`, `app/colaboradores/views.py:1716`.
-
-O `_tx.set_rollback(True)` permanece indispensável. Ao capturar uma recusa no meio do lote, ele desfaz também as pessoas anteriores. Uma exceção verdadeira que escapa do `atomic` já provoca rollback. `app/colaboradores/views.py:837-870`.
-
-A catraca estrutural não apanha o novo `break` seguido de retorno porque procura o retorno dentro do próprio handler. `app/core/tests/test_contract_excecoes_engolidas.py:25-70`.
-
-**Atenção à porta individual.** `vincular_posto` já tinha captura ampla e consta do passivo permitido. Contudo, x_3 mostra que o carregador anteriormente ficava fora dessa captura. Proponho restaurar a propagação de defeitos do serviço novo, preservando o toast histórico da gravação da ficha e da trilha. `app/core/tests/test_contract_excecoes_engolidas.py:78-84`, `app/colaboradores/views.py:429-474`, `app/colaboradores/tests/test_lote3_c6_recusa_nada_gravado.py:230-264`.
-
-O teste da linha 203 passa a exigir propagação de `RuntimeError` nas três portas de troca e recupera a mesma prova na retirada. Em todas, conserva a conferência de posto e histórico intactos. `app/colaboradores/tests/test_troca_de_posto_avisa_o_vinculo.py:198-212`.
-
-### 5 — Certificação
-
-Confirmado pelo dado fornecido em x_6:
-
-- 373 + 841 + 389 = **1.603 testes**, sem falhas inesperadas, incluindo 23 falhas esperadas. [nao verificado]
-- **19 de 19 mutantes detectados**.
-- O teste de navegador existe para as três portas. O mutante d2 acusa especificamente essa prova. `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:219-243`.
-
-Ainda faltam evidências:
-
-- RED na base, certificação individual do navegador e suíte após a volta adicional [nao verificado]. `CLAUDE.md:174-178`. [nao verificado]
-- A lista individual dos 71 com valores financeiros antes e depois, no **AVISO AO RONALD** exigido pelo Pronto de x_4, item (4) [nao verificado].
-- Leitura final e APROVA-DIFF [nao verificado].
-
-A lista é exigência do encerramento integral. O próprio aval coloca seu tratamento depois de (1) estar no ar e reserva a gravação ao `!` do dono.
-
-A medida original é de 71 pessoas, com 18 diferenças de cidade, praça ou marca de feriado, conforme x_4. A estratificação financeira exigida por `CLAUDE.md:264-270` permanece [nao verificado].
-
-## 3. Diff proposto
-
-Texto somente. **14 linhas adicionais de produto e 39 de teste**, contando conservadoramente todas as linhas acrescentadas, inclusive substituições. [nao verificado]
-
-### Produto
-
-```diff
---- a/app/colaboradores/services/vinculo.py
-+++ b/app/colaboradores/services/vinculo.py
-@@ -1246,3 +1246,7 @@
-     cinde = atual is not None and vinculo_cobre_a_data(atual, inicio)
--    if (not cinde or atual.posto_id == posto.pk) and all(ec.posto_id == posto.pk for ec in futuros):
-+    sem_troca = (not cinde or atual.posto_id == posto.pk) and all(ec.posto_id == posto.pk for ec in futuros)
-+    if any(ec != atual and vinculo_cobre_a_data(ec, inicio) and ec.data_inicio < inicio
-+           and (not sem_troca or ec.posto_id != posto.pk) for ec in vinculos):
-+        raise ValueError('Há outro vínculo de escala vigente no início da troca. Revise as vigências de escala antes de trocar o posto.')
-+    if sem_troca:
-         return aviso_troca_posto(atual, posto, anterior, futuros[0].data_inicio) if futuros and atual and atual.posto_id != posto.pk else None
-@@ -1256,3 +1260,5 @@
-     novo, barrados = None, []
-     if cinde and (not futuros or futuros[0].data_inicio > inicio):
-+        if any(ec.data_inicio == inicio and not tem_vigencia_declarada(ec) for ec in vinculos):
-+            raise ValueError('A data de início está ocupada por vínculo sem vigência. Revise o cadastro de escala antes de trocar o posto.')
-         fim = min((d for d in (atual.data_fim, futuros[0].data_inicio - datetime.timedelta(days=1)
---- a/app/colaboradores/views.py
-+++ b/app/colaboradores/views.py
-@@ -432,3 +432,4 @@
-         nome_posto = posto.nome
-
-+    levando_escala = False
-     try:
-@@ -443,5 +444,7 @@
-         with _tx.atomic():
-+            levando_escala = True
-             colaborador = _travar_para_o_posto([cid], posto)[cid]
-             _posto_antes = colaborador.posto
-             aviso = levar_vinculo_para_posto(colaborador, posto, hoje + timedelta(days=1), hoje=hoje, autor=request.user)
-+            levando_escala = False
-             colaborador.posto = posto
-@@ -450,3 +453,5 @@
-                               autor=request.user, posto=posto, motivo='transferencia')
-     except Exception as e:
-+        if levando_escala and not isinstance(e, (ValueError, EntregaNaoTravada)):
-+            raise
-         if is_htmx:
-@@ -856,3 +861,3 @@
-                     avisos.append((colab.nome, levar_vinculo_para_posto(colab, posto, hoje + timedelta(days=1), hoje=hoje, autor=request.user)))
--                except Exception as e:
-+                except (ValueError, EntregaNaoTravada) as e:
-                     _tx.set_rollback(True)
---- a/app/escala/folgas.py
-+++ b/app/escala/folgas.py
-@@ -767,4 +767,4 @@
-     if any(abs((f.data - inicio).days) <= 31 or
-            (f.data >= inicio and (not novo or not vinculo_cobre_a_data(novo, f.data))) for f in manuais):
--        raise ValueError('Há folga lançada à mão perto da troca. Tire a folga no Plano de folgas e troque o posto de novo.')
-+        raise ValueError('Há folga lançada à mão que impede a troca. Confira o Plano de folgas e corrija somente lançamentos incorretos. Se a folga passada foi real, preserve-a e tente novamente quando estiver a mais de 31 dias do início da troca.')
-     yield
-```
-
-### Testes [nao verificado]
-
-```diff
---- a/app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py
-+++ b/app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py
-@@ -121,2 +121,26 @@
-
-+    def test_vigencias_recusam_sem_gravar(self):
-+        for fim in (HOJE, FIM, None):
-+            with self.subTest(fim=fim), transaction.atomic():
-+                self.ec()
-+                if fim is None:
-+                    self.ec(AMANHA, ativa=False)
-+                    frase = 'vínculo sem vigência'
-+                else:
-+                    finito = self.ec(HOJE, data_fim=fim, ativa=False)
-+                    self.celula(finito, HOJE)
-+                    frase = 'outro vínculo de escala vigente'
-+                antes = self.retrato()
-+                for porta in PORTAS:
-+                    self.assertIn(frase, self.texto(self.trocar(porta)))
-+                    self.assertEqual(self.retrato(), antes)
-+                transaction.set_rollback(True)
-+
-+    def test_absorvido_sozinho_nao_cria_vinculo(self):
-+        self.ec(AMANHA, ativa=False)
-+        antes = list(EscalaColaborador.objects.values())
-+        self.trocar()
-+        self.assertEqual(Colaborador.objects.get(pk=self.pessoa.pk).posto_id, self.B.pk)
-+        self.assertEqual(list(EscalaColaborador.objects.values()), antes)
-+
-     def test_foto_integral_conserva_fase(self):
-@@ -196,3 +220,3 @@
-                     self.ec(JANEIRO, data_fim=JANEIRO + timedelta(days=4))
--                frase = 'competência entregue' if empresa else 'Há folga lançada à mão perto da troca. Tire a folga no Plano de folgas e troque o posto de novo.'
-+                frase = 'competência entregue' if empresa else 'Há folga lançada à mão que impede a troca. Confira o Plano de folgas e corrija somente lançamentos incorretos. Se a folga passada foi real, preserve-a e tente novamente quando estiver a mais de 31 dias do início da troca.'
-                 if empresa:
---- a/app/colaboradores/tests/test_troca_de_posto_avisa_o_vinculo.py
-+++ b/app/colaboradores/tests/test_troca_de_posto_avisa_o_vinculo.py
-@@ -203,10 +203,9 @@
--    def test_falha_do_carregador_recusa_sem_gravar_posto_nem_historico(self):
-+    def test_falha_do_carregador_propaga_sem_gravar_posto_nem_historico(self):
-         for porta in ('vincular_posto', 'posto_add_colab', 'transferir_posto'):
-             with self.subTest(porta=porta), patch('colaboradores.services.vinculo.vinculo_do_dia_carregado',
-                                                  side_effect=RuntimeError('leitura falhou')):
--                if porta == 'transferir_posto':
--                    self.assertRaisesMessage(RuntimeError, 'leitura falhou', self._post, porta, self.posto_b, htmx=True)
--                else:
--                    resposta = self._post(porta, self.posto_b, htmx=True)
--                    self.assertIn('leitura falhou', resposta.content.decode() + resposta.get('HX-Trigger', ''))
-+                self.assertRaisesMessage(RuntimeError, 'leitura falhou', self._post, porta, self.posto_b, htmx=True)
-                 self._assert_posto_e_historico_intactos()
-+        with patch.object(alimentacao, 'vinculo_do_dia_carregado', side_effect=RuntimeError('leitura falhou')):
-+            self.assertRaisesMessage(RuntimeError, 'leitura falhou', self._post, 'posto_remove_colab', self.posto_a, htmx=True)
-+        self._assert_posto_e_historico_intactos()
---- a/app/colaboradores/tests/test_gaveta_do_posto.py
-+++ b/app/colaboradores/tests/test_gaveta_do_posto.py
-@@ -20,2 +20,3 @@
- from escala.services.semana_do_posto import grade_do_posto
-+from folha.export import EntregaNaoTravada
- from ponto.models import Batida
-@@ -244,4 +245,9 @@
-         antes = self.lugares()
--        with patch('colaboradores.views.levar_vinculo_para_posto', side_effect=['', ValueError('recusa do vínculo')]):
--            self.recusa(self.por(dora, elis), 'recusa do vínculo', elis, lugares=antes)
--        self.assertFalse(HistoricoVinculo.objects.filter(colaborador=dora).exists())
-+        for erro in (ValueError, EntregaNaoTravada, RuntimeError):
-+            with self.subTest(erro=erro), patch('colaboradores.views.levar_vinculo_para_posto', side_effect=['', erro('recusa do vínculo')]):
-+                if erro is RuntimeError:
-+                    self.assertRaisesMessage(RuntimeError, 'recusa do vínculo', self.por, dora, elis)
-+                else:
-+                    self.recusa(self.por(dora, elis), 'recusa do vínculo', elis, lugares=antes)
-+            self.assertEqual(self.lugares(), antes)
-+            self.assertFalse(HistoricoVinculo.objects.filter(colaborador=dora).exists())
-```
-
-### Conta do teto
-
-| | Atual, informado | Adições | Limite superior proposto | Teto |
-|---|---:|---:|---:|---:|
-| Produto | 130 | 14 | **144** | 150 |
-| Teste | 280 | 39 | **319** | 320 | [nao verificado]
-
-A conta é conservadora. O total efetivo contra `890db2ce38` está [nao verificado], pois a cópia não disponibiliza metadados Git. Aplicação do patch e execução dos testes [nao verificado].
-
-## 4. Casos de teste [nao verificado]
-
-| Dados | Ação | Resposta certa |
-|---|---|---|
-| A aberto e trecho finito até 31/12, célula de hoje do finito | Trocar nas três portas | Recusa explícita e retrato integral intacto |
-| A aberto e trecho finito terminando hoje, célula de hoje do finito | Trocar nas três portas | Mesma recusa, inclusive antes do retorno antecipado |
-| A aberto e absorvido iniciando amanhã | Trocar nas três portas | Recusa de cadastro, sem colisão SQL |
-| Somente absorvido iniciando amanhã | Trocar | Ficha B, vínculo absorvido integralmente preservado |
-| Carregador lança `RuntimeError` | Três portas e retirada | Exceção propaga, ficha e histórico intactos |
-| Segunda pessoa do lote lança `ValueError` ou `EntregaNaoTravada` | Adicionar lote | 409 e rollback integral |
-| Segunda pessoa do lote lança `RuntimeError` | Adicionar lote | Exceção propaga e rollback integral |
-| Folga manual passada verdadeira | Trocar | Recusa com orientação de preservar o fato |
-
-Os casos reutilizam os auxiliares e provas existentes em `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:71-121,186-204`, `app/colaboradores/tests/test_troca_de_posto_avisa_o_vinculo.py:198-212` e `app/colaboradores/tests/test_gaveta_do_posto.py:235-247`.
-
-### Quatro defeitos a plantar
-
-| Mutante | Trecho literal defeituoso |
-|---|---|
-| Ignora a sobreposição quando o selecionado termina hoje | `if cinde and any(ec != atual and vinculo_cobre_a_data(ec, inicio) and ec.data_inicio < inicio` |
-| Deixa passar a colisão com absorvido | `if any(ec.data_inicio == inicio and tem_vigencia_declarada(ec) for ec in vinculos):` |
-| Volta a engolir defeito na gaveta | `except Exception as e:` |
-| Volta a engolir defeito do serviço novo na porta individual | `if False and levando_escala and not isinstance(e, (ValueError, EntregaNaoTravada)):` |
-
-Sítios de mutação em `app/colaboradores/services/vinculo.py:1246-1258` e `app/colaboradores/views.py:451,857`. Resultado dos quatro mutantes propostos [nao verificado].
-
-## 5. Frase da folga passada
-
-Cabe trocar somente a frase.
-
-> Há folga lançada à mão que impede a troca. Confira o Plano de folgas e corrija somente lançamentos incorretos. Se a folga passada foi real, preserve-a e tente novamente quando estiver a mais de 31 dias do início da troca.
-
-Mantém a condição existente e evita orientar a eliminação de um fato histórico. `app/escala/folgas.py:765-769`.
-
-## 6. Saldo após a volta proposta
-
-1. Serialização do publicador de holerites com os escritores de vínculo. `app/holerite/management/commands/processar_lote_holerite.py:124-147`.
-2. Contador C5 duplicado pela fotografia. `app/chamados/management/commands/auditar_invariantes_chamados.py:1564-1584`.
-3. Corrida com o gerador de células. `app/ponto/portas/celula.py:1666-1696`.
-4. Invalidação abrangente do previsto. `app/ponto/services/fechamento.py:2118-2135`.
-5. Painel operacional antecipa o posto da ficha. `app/core/services/painel_op.py:250-255`.
-6. Semana pode duplicar pessoa-dia entre postos. `app/escala/services/semana_do_posto.py:135-143`.
-7. Supervisão, API e gaveta individual antecipam posto ou vínculo futuro. `app/colaboradores/mixins.py:263-265`, `app/api/views.py:917-929`, `app/colaboradores/services/drawer.py:28-38`.
-8. Empresa relida divergente em outros escritores. `app/escala/views_plano_folgas.py:132-141`.
-9. Trilha auxiliar tolerante a falha. `app/ponto/portas/celula.py:466-490`.
-10. Resposta técnica da falha de ficha ou histórico no lote. `app/colaboradores/views.py:861-868`.
-11. Captura ampla histórica da gravação individual, registrada no passivo. `app/core/tests/test_contract_excecoes_engolidas.py:84`.
-
-**DECIDIDO PELA LEI:** prosseguir com a volta pequena, condicionada aos portões de certificação e ao Pronto de x_4. As recusas propostas aplicam a vigência existente, a unicidade do b
-
-[truncado em 20000 de 20082 caracteres]
-
-## 31/12 00:27 · sessao 7f67d0c2ab87 · RETRATO-POR-EVENTO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/folha/management/commands/lavrar_retrato_folha.py:58
-
-Cura entregue na cópia, sem commit. [nao verificado]
-
-### Decisões
-
-- **E-1:** espera somente evento vivo com pedido de recálculo aberto. Seleção e releitura sob trava usam a mesma condição. `lavrar_retrato_folha.py:58,99,119`
-- **E-2:** fechamento com `derivado_em` vazio continua bloqueando. `lavrar_retrato_folha.py:66`
-- **E-3:** assinatura do fato preservada, inclusive na baixa posterior. `lavrar_retrato_folha.py:63-65`
-- **E-4:** limite de tentativas preservado. Os dois campos adicionais vêm na consulta existente. `chamados/reconciliador.py:1582`, `lavrar_retrato_folha.py:52-59`
-
-### Teto
-
-Medido por `git diff --numstat HEAD`.
-
-| Arquivo | Entram | Saem | Teto |
-|---|---:|---:|---:|
-| [lavrar_retrato_folha.py](folha/management/commands/lavrar_retrato_folha.py) | 6 | 4 | 10 |
-| [test_retrato_por_fato.py](folha/tests/test_retrato_por_fato.py) | 20 | 3 | 20 |
-
-`git diff --check HEAD` passou. [nao verificado]
-
-### RED-CERTO
-
-Motivos previstos do vermelho na BASE, por leitura.
-
-| Teste | Motivo | [nao verificado]
-|---|---|
-| `test_origem_da_manha_ate_as_duas_barras` | Fato antigo sem pedido bloqueia a atualização das 09:25. `test_retrato_por_fato.py:86-89` |
-| `test_pedido_baixado_na_fila_libera_retrato` | A baixa financeira ocorre e o fato ainda impede a atualização. `test_retrato_por_fato.py:219-220` |
-
-Os controles de pedido aberto, tentativas esgotadas e `derivado_em` vazio estão em `test_retrato_por_fato.py:181-227`.
-
-### Três defeitos a plantar
-
-Todos em `app/folha/management/commands/lavrar_retrato_folha.py:58`, substituindo o trecho literal:
-
-```python
-conta_pendente = pendente and pedido is not None and recalculado is None
-```
-
-| Troca | Teste que deve cair | [nao verificado]
-|---|---|
-| `conta_pendente = pendente and recalculado is None` | `test_origem_da_manha_ate_as_duas_barras` |
-| `conta_pendente = pendente and pedido is not None` | `test_pedido_baixado_na_fila_libera_retrato` |
-| `conta_pendente = False` | `test_evento_na_fila_morto_e_antigo_processado_tarde` |
-
-LEI-AKITA: origem=`lavrar_retrato_folha.py:58`, testemunha=`EventoCelula.pedido_recalculo` e `recalculado_em`, RED=`test_retrato_por_fato.py:89,220`, quem-mais-le=telas da Folha e frescor (`views_retrato.py:202,225`), juizes novos=0, padrao=Transactional Outbox.
-
-**[nao verificado]** Execução dos REDs, mutantes e suíte. A certificação cabe ao Code e ao opus verificador. [nao verificado]
-
-_9063 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9068 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
