@@ -1,7 +1,152 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 21:49** · publicado em **30/12/2026 21:53** (UTC-3)
+> Ultima resposta processada: **30/12/2026 21:56** · publicado em **30/12/2026 21:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 21:56 · sessao 5b961b50c2f4 · RETRATO-POR-EVENTO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir RED-CERTO e opus verificar | onde: app/folha/management/commands/lavrar_retrato_folha.py:33
+
+**Entrega na cópia, sem commit.** Teto conferido pelo `git diff --numstat`, incluindo o arquivo novo. [nao verificado]
+
+| | Entraram | Teto |
+|---|---:|---:|
+| Produto | 156 | 160 |
+| Testes | 260 | 260 | [nao verificado]
+
+Leitura estática dos oito arquivos Python concluída. Suite, RED e mutantes aguardam certificação pelo Code. [nao verificado] [nao verificado]
+
+## R-1 a R-14
+
+| Regra | Entrega |
+|---|---|
+| R-1 | Recorte por `colaborador_ids` antes de `classificar_export`. RED com três situações. `app/folha/fora_da_folha.py:158`, `app/folha/tests/test_retrato_por_fato.py:106` |
+| R-2 | Rodada por fato no escritor original. Lavra matinal preservada. `app/folha/management/commands/lavrar_retrato_folha.py:33` e `:183` |
+| R-3 | `refeita_em` e `visto` gravados na linha. `app/folha/management/commands/lavrar_retrato_folha.py:89` e `:117` |
+| R-4 | Comparação por contagem e carimbo do fechamento, lidos antes da montagem. `app/folha/management/commands/lavrar_retrato_folha.py:63` e `:91` |
+| R-5 | Fila viva ou conta vencida adiam a pessoa. `app/folha/management/commands/lavrar_retrato_folha.py:94` |
+| R-6 | Descoberta em lote, uma consulta por fonte. A montagem conserva as leituras do juiz existente. `app/folha/management/commands/lavrar_retrato_folha.py:63` e `:71` |
+| R-7 | Rodada dentro da trava, nos múltiplos de cinco minutos, com teto de 150 e prioridade por antiguidade. Erros propagam ao consumidor. `app/chamados/management/commands/consumir_eventos_celula.py:21` e `:41`, `app/folha/management/commands/lavrar_retrato_folha.py:111` |
+| R-8 | Empresas visíveis, competências da manhã e fotos existentes. `app/folha/management/commands/lavrar_retrato_folha.py:54` |
+| R-9 | Montagem fora da transação. Releitura travada, proteção contra a manhã concorrente e substituição seletiva. `app/folha/management/commands/lavrar_retrato_folha.py:117` a `:131` |
+| R-10 | Frescor por pessoa, com projeção dos carimbos diretamente do JSON. Mantidas as três consultas previstas. `app/folha/retrato_folha.py:1665` e `:1680` |
+| R-11 | Carimbo adicional nas duas barras. Os números continuam derivados das linhas gravadas. `app/templates/folha/_gestao_barra.html:7`, `app/templates/folha/_retrato_barra.html:24`, `app/folha/views_gestao.py:285`, `app/folha/views_retrato.py:354` |
+| R-12 | Uma linha de saída com pessoas, fotos, espera e duração. `app/folha/management/commands/lavrar_retrato_folha.py:135` |
+| R-13 | Os três fatos sem registro seguem aguardando a manhã. Fontes autorizadas em `app/folha/management/commands/lavrar_retrato_folha.py:63` e `:71`. |
+| R-14 | Quarto fato identificado no código — publicação da foto de pendências de HE, detalhada abaixo. `app/ponto/services/he_pendente_lavrado.py:253` |
+
+## R-14 — mudança sem fato
+
+A retenção encontrada no anexo x_5 decorre do portão de HE. Ele combina os minutos da foto de pendências com as decisões vigentes e publica `he_sem_decisao`. `app/folha/export.py:1204`, `:1212` e `:1222`.
+
+**Quarto fato sem gatilho:** a publicação integral da foto de pendências de HE grava `MetricaSnapshot` independentemente do fechamento mensal. `app/ponto/services/he_pendente_lavrado.py:235` e `:253`.
+
+A execução específica que alterou a pendência de 364 minutos não consta do anexo. [nao verificado]
+
+## Oito defeitos a plantar
+
+Todos os resultados abaixo são REDs esperados, pendentes de execução.
+
+| Nº | Arquivo e trecho literal | Troca | Teste que deve cair | [nao verificado]
+|---|---|---|---|
+| 1 | `app/folha/fora_da_folha.py:158` — `if f.colaborador_id in ids` | Retirar o filtro | `test_recorte_igual_a_foto_com_tres_situacoes`:106 |
+| 2 | `app/folha/management/commands/lavrar_retrato_folha.py:92` — `if not mudou and not (cid in linhas and cid not in fechos):` | `if False:` | `test_sem_fato_nao_monta_nem_grava`:116 |
+| 3 | Mesmo escritor, `:91` — `visto != anterior` | `visto['fechamento'] != anterior['fechamento']` | `test_fato_confirmado_depois_da_leitura_com_hora_anterior`:159 |
+| 4 | Mesmo escritor, `:94` — guarda de fila e conta vencida | `if False:` | `test_conta_vencida_e_frescor_por_pessoa`:132, `test_evento_na_fila_espera_e_morto_nao_espera`:148 |
+| 5 | Mesmo escritor, `:123` — `if atual.lavrado_em != foto.lavrado_em:` | `if False:` | `test_manha_no_meio_descarta_e_pendente_volta`:171 |
+| 6 | Mesmo escritor, `:128` — cálculo de `pos` | `pos = len(linhas)` | `test_universo_pessoa_nova_e_pessoa_que_saiu`:185 |
+| 7 | `app/folha/retrato_folha.py:1681` — comparação com o fechamento visto | Comparar apenas com `_lav` | `test_refeita_em_nao_substitui_o_fechamento_visto`, `app/folha/tests/test_frescor_do_retrato.py:165` |
+| 8 | `app/chamados/management/commands/consumir_eventos_celula.py:41` — `if timezone.localtime(agora).minute % 5 == 0:` | `if True:` | `test_consumidor_aciona_na_borda_de_cinco_minutos`:228 |
+
+Os demais REDs estão em `app/folha/tests/test_retrato_por_fato.py`. Suas mutações pontuais são retirar `[:150]` do escritor (`:111`), trocar `max` por `min` na hora das mudanças (`app/folha/views_retrato.py:215`), alargar a janela dos eventos ou introduzir leitura de fechamento por pessoa (`escritor:67` e `:86`).
+
+**Perguntas de lei — 0.**
+
+## 30/12 21:55 · sessao 5e07cbea2b9d · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: bloqueia 9 | fila 3 | proximo: corrigir a cobranca e integrar os lancadores | onde: bin/selos_pouso.py:104
+
+**1. Itens do aval**
+
+- **b)** Parcial. Há 61 registros, todos com `anota: true`. Selos ausentes do mapa rodam sempre. Dependências incompletas, conforme item 10. `bin/selos_pouso.json:1-760`, `bin/selos_pouso.py:59-75`.
+- **c)** Parcial. Compara o topo com o ar, incluindo exclusões e renomeações. Falta considerar alterações intermediárias dos elos e todas as peças da porta. `bin/selos_pouso.py:6,40-48`.
+- **d)** Cumprido no seletor. Inteira obrigatória quando ausente ou vencida há mais de sete dias. `bin/selos_pouso.py:53-56`.
+- **e)** Parcial. Grava resultados e motivos, mas a cobrança aceita recibos incompletos em relação ao elo efetivo. `bin/selos_pouso.py:78-114`.
+- **f)** Cumprido para vermelhos dos selos no pouso. O laço continua após cada falha. `bin/suite_impacto_host.sh:481-503`.
+- **g)** Os 61 necessariamente rodam na primeira subida, pois `anota: true` obriga `roda=True`, mesmo quando `dispensaria=True`. Os dois e cinco comboios efetivamente verdes estão [nao verificado]. `bin/selos_pouso.py:74`, `bin/selos_pouso.json:1-760`.
+
+**2. Comboio de três elos**
+
+- Base original no ar, árvores dos elos na cadeia registrada, recibo verde do topo: elo 1 = 0, elo 2 = 0, elo 3 = 0. `bin/selos_pouso.py:44,111-113`.
+- Documentos intercalados, mantendo igualdade fora de `app/docs/`: os três devolvem 0. `bin/selos_pouso.py:108-113`.
+- Elo 1 já no ar, inclusive com SHA de merge diferente: elo 2 e elo 3 devolvem 0 pela equivalência da árvore da base. A cobrança também aceitaria o elo 1 novamente. `bin/selos_pouso.py:111-113`.
+
+**3. Bloqueios**
+
+- **B1 — Primeira subida sem cobrança.** O wrapper executa o juiz do HEAD anterior. Sem o seletor naquele HEAD, a cobrança simplesmente não acontece. Exigir o recibo da primeira subida no lançador antes de abrir o merge. `bin/hooks.sh:87-88`, `bin/commit_msg.sh:51-60`.
+- **B2 — Lançadores incompatíveis.** x_6 roda a ocasião antiga e x_7 exige pelo menos 140 verdes. Depois da instalação do juiz, o primeiro caso fica sem recibo. Quando houver dispensas suficientes, o segundo recusa uma bateria legítima. Corrigir ambos e a chamada de `suite.sh`. `x_6_lancador_da_bateria.sh:25-27`, `x_7_lancador_do_pouso.sh:27-28`, `bin/suite.sh:269`.
+- **B3 — Documentos.** Alterar um documento efetivamente vigiado depois da bateria conserva o recibo verde. Um merge exclusivamente documental sem recibo equivalente também é recusado. Exigir igualdade nos documentos vigiados e escrever a saída mediante nova prova da árvore documental. `bin/selos_pouso.py:108-114`.
+- **B4 — Prova dos elos.** Se um elo altera uma dependência e o seguinte desfaz a alteração, o diff final pode dispensar seu selo. Um selo apagado no topo também desaparece da prova dos elos inferiores. Considerar as alterações e os selos de cada elo certificado. `bin/selos_pouso.py:32-34,43-44,70,111`.
+- **B5 — Recibo velho.** Um recibo verde antigo continua aceito enquanto a base e a árvore coincidirem, inclusive após tentativa posterior cuja gravação falhou. Fixar validade e registrar tentativa sem certificação que invalide a anterior. `bin/selos_pouso.py:112`, `bin/suite_impacto_host.sh:494-498`.
+- **B6 — Conferência insuficiente.** `verde()` aceita nomes excedentes, motivo composto apenas de espaços e ignora o tipo Git do selo. Exigir conjunto exato, motivo após `strip()` e entradas regulares. `bin/selos_pouso.py:31-34`.
+- **B7 — Mapa envelhecido.** A impressão cobre somente o selo. Alterar um módulo que ele executa para importar outra dependência faz o selo rodar nessa ocasião, mas a dependência nova pode ser dispensada no comboio seguinte. Vincular também as fontes transitivas e incluir as portas omitidas. `bin/selos_pouso.py:6,63-74`.
+- **B8 — Vermelho em anotação esquecido.** Uma mudança na impressão permite liberar novamente um selo anteriormente vermelho. O próprio teste exige isso. Manter a obrigação até nova prova expressamente aprovada. `bin/selos_pouso.py:68`, `bin/tests/test_selos_pouso.sh:89-93`.
+- **B9 — Import tardio com base errada.** Uma obra inferior acrescenta símbolo ainda ausente no ar e a superior o importa tardiamente. A volta pode ficar verde. Usar o commit efetivamente implantado. `bin/volta_intermediaria.sh:71`, `bin/import_tardio_contra_o_ar.py:45-56,169-198`.
+
+**4. Emergência e documentos**
+
+- `git revert -m 1` comum passa pela nova guarda sem cobrança, pois ela exige `MERGE_HEAD`. Os demais juízes continuam aplicáveis. `bin/commit_msg.sh:25-36,52-60`.
+- Merge de documentos depende de recibo equivalente. Quando falta, `cobra` devolve 1. A saída própria para esse caso está [nao verificado]. `bin/selos_pouso.py:108-114`.
+
+**5. Chamadas e leitores**
+
+- `--somente-host <cópia>` conserva a execução antiga e sai antes de gravar recibo. x_6 precisa encaminhar `--pouso`. `bin/suite_impacto_host.sh:479`, `x_6_lancador_da_bateria.sh:25`.
+- `suite.sh --volta ... --motivo "pouso OBRA"` precisa encaminhar a mesma ocasião. A volta completa com motivo pouso já o faz. `bin/suite.sh:266-269`, `bin/volta_intermediaria.sh:83`.
+- x_6 procura qualquer contagem positiva e grava o retorno real. A linha verde pode aparecer em `r.rc` vermelho, mas o rc permanece vermelho. `x_6_lancador_da_bateria.sh:25-27`. [nao verificado]
+- x_7 exige rc 0, censo integral e 140 verdes. Recusa dispensas legítimas abaixo desse mínimo. `x_7_lancador_do_pouso.sh:27-28`.
+- `host_integral` exige rc verde da etapa, censo e total integral. Dispensas impedem renovar aquela prova, corretamente. `bin/tests/test_censo_antes_da_vaga.sh:242-267,325`.
+- Os testes da porta antiga verificam a contagem e o diagnóstico. O pouso possui teste separado com o novo resumo. `bin/tests/test_suite_impacto.py:791-802,1118`, `bin/tests/test_suite_impacto_host_mundo.sh:454-456`.
+- A última linha do pouso agora é `SELOS POUSO`. Outros leitores externos estão [nao verificado]. `bin/suite_impacto_host.sh:501-503`.
+
+**6. Isolamento e tempo**
+
+- **F1:** O MUNDO continua coletado uma vez e montado somente para leitura. Os tetos de 300/420 segundos e descontos permanecem. Cada selo ganha `/tmp`, `/run`, processos e montagem próprios. Resíduos desses espaços deixam de atravessar selos. O acréscimo de tempo por selo e dependências reais entre selos estão [nao verificado]. `bin/suite_impacto_host.sh:23-42,214-246,420-483`.
+
+**7. Selos entre elos**
+
+- Selo novo no topo tem execução obrigatória. Selo apagado no topo pode faltar na prova do elo inferior. Atalho no topo dá vermelho, mas atalho existente apenas num elo inferior pode escapar da conferência feita sobre o topo. `bin/selos_pouso.py:31-34,63-75,111`, `bin/suite_impacto_host.sh:24-27`.
+
+**8. Import tardio**
+
+- A base empilhada também pode produzir falso vermelho se removeu um símbolo que ainda existe no ar. O conferente examina todos os imports tardios da candidata. `bin/import_tardio_contra_o_ar.py:141-198`.
+- Rc 1 dá `VOLTA_VERMELHA`. Rc 2 ou outro não zero dá `VOLTA_INFRA`, rc 71, salvo vermelho de outra etapa. Conferente ausente gera aviso. `bin/volta_intermediaria.sh:68-74,95-103`.
+- **F2:** Exclusão isolada de `.py` pode pular o conferente porque `PY` inclui somente arquivos ainda existentes. `bin/volta_intermediaria.sh:50-55,68`.
+
+**9. Recibos e falhas**
+
+- JSON ilegível ou pasta com acesso recusado produzem rc 1 na cobrança. Pasta ausente também termina em recusa. `bin/selos_pouso.py:22-27,114,124-125`.
+- Relógio atrasado pode fazer o recibo mais recente parecer futuro e recusar. Após acertar o relógio, uma tentativa vermelha com horário inferior ao verde anterior pode perder a precedência. `bin/selos_pouso.py:27,112`.
+- Dois recibos no mesmo segundo têm nomes distintos por microssegundos e arquivo temporário. Empate de horário exato carece de desempate definido. `bin/selos_pouso.py:27,98-101`.
+
+**10. Cinco selos examinados**
+
+- `medicao_de_cron_nao_expira` importa o pacote `config`, cujo `__init__.py` falta no mapa. `bin/tests/test_medicao_de_cron_nao_expira.sh:117-118`, `bin/selos_pouso.json:414-423`.
+- `pista_admissao` lê também `/proc`, incluindo identidade do boot e dos processos. São dependências do ambiente. `bin/tests/test_pista_admissao.sh:247-275`, `bin/selos_pouso.json:458-469`.
+- `suite_pista_c16` lê histórico Git nos modos RED opcionais. Essa dependência não está representada. `bin/tests/test_suite_pista_c16.sh:286-311`, `bin/selos_pouso.json:661-669`.
+- `suite_pouso_na_pista` também lê objetos históricos nos RED opcionais. `bin/tests/test_suite_pouso_na_pista.sh:1003-1110`, `bin/selos_pouso.json:671-679`.
+- `placar_grade` admite fonte externa pelo ambiente `GRADE_MESTRA`. Dependência versionada adicional na execução padrão [nao verificado]. `bin/tests/test_placar_grade.sh:6-11`, `bin/selos_pouso.json:482-494`.
+
+**11. Seis defeitos silenciosos fora das provas entregues**
+
+- Primeira subida sem juiz, B1. Docs vigiados alterados após a bateria, B3. Dependência desfeita entre elos, B4. Recibo antigo após tentativa sem gravação, B5. Motivo só com espaços, B6. Import disponível somente no elo inferior, B9. Os testes usam casos mais estreitos e dublês da cobrança e do conferente. `bin/tests/test_selos_pouso.sh:72-93`, `bin/tests/test_hook_mensagem_em_toda_copia.sh:149-154`, `bin/tests/test_volta_intermediaria_rc.sh:145-164`.
+
+**12. Tetos e entregas**
+
+- Pelo patch raspado, ferramenta **199/200** e teste **199/200**, contando somente acréscimos e excluindo o mapa. A conferência contra o diff Git real está [nao verificado], pois a cópia não dispõe dos metadados Git. [nao verificado]
+- **F3:** Falha na preparação do MUNDO pode encerrar a bateria antes do laço. Falha de gravação também pode trocar vermelho por infra. Preservar o diagnóstico agregado. `bin/suite_impacto_host.sh:422-425,496`.
+- O patch fornecido não mostra alteração de produto, deploy, pista, Docker ou rotina nova. Bateria integral, certificação oficial e aprovação final estão [nao verificado]. `x_5_mudanca.patch`, `x_4_entregas.md`. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 21:49 · sessao 1014941a6bad · O280 · verificador · origem=Code
 
@@ -876,38 +1021,4 @@ Censo concluído, referências enviadas ao agente principal. Entram também Unif
 - Obra de arquivos concorrente prevista no `app/docs/CORTES.md:3750`, item 2. Reconciliar mudanças na porta de mídia.
 - Orçamento isolado da foto estimado em 40–60 linhas de produto e 55–75 de teste [nao verificado]. [nao verificado]
 
-## 30/12 21:34 · sessao 3c46b8bd47e4 · UNIFORMES · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 7 | proximo: dossie e censo | onde: app/docs/CORTES.md:3813
-(1) Verde. Desenho existente, endereço escrito e paridade dos servidores (app/api/painel_do_app.py:3, app/api/tests/test_painel_do_app.py:43).
-Obs. 1. A falha da contagem deve preservar os quadros. Contador e lista devem compartilhar a fonte (app/docs/LEIS-UI.md:12).
-(2) Verde. A emenda permite pedido próprio pela porta existente, preservando validação e deduplicação (app/colaboradores/services/uniformes.py:53).
-(3) Verde. A fotografia terá autorização própria, preservado o recorte da central (app/colaboradores/services/uniformes.py:39).
-Obs. 2. O validador existente também reconhece PDF e HEIC. Aceitar somente JPG e PNG nesta fatia (app/ponto/services/ausencia.py:893).
-(4) Verde. Preservar o histórico gravado e a ordem dos passos (app/docs/CORTES.md:3818).
-(5) Verde. A emenda autoriza a entrega própria, preservando escritor único, trava e idempotência (app/colaboradores/services/uniformes.py:82, app/docs/LEIS.md:65).
-(6) Verde. Reutilizar os dois emissores. A PWA mantém o destino atual do toque (app/holerite/servicos.py:38, app/static/sw.js:102).
-Obs. 3. O envio precisa ocorrer fora do tempo do clique. O comportamento do toque no aplicativo nativo está [nao verificado].
-(7) Verde. Cadastro de peças preservado (app/colaboradores/services/uniformes.py:118).
-VEZ. Verde. Prioridade do RETRATO-POR-EVENTO respeitada (app/docs/CORTES.md:4276).
-Obs. 4. Posição da PILULA-UMA-MEDIDA e ocupação efetiva das vagas [nao verificado].
-QUEM E COMO. Verde. Mão única, dossiê, RED, mutantes, suite certificada e APROVA-DIFF compatíveis (CLAUDE.md:163, .claude/skills/codex-e-agentes/SKILL.md:30).
-Obs. 5. O deploy recarrega três cascas, incluindo mensageria (bin/deploy.sh:338).
-TETO. Verde. Limites explícitos atendem à regra de entrada (CLAUDE.md:280). [nao verificado]
-Proibido. Verde. As exceções de push, ícone e escrita própria estão expressamente autorizadas pelo novo aval (app/docs/CORTES.md:3830).
-Pronto. Verde. Provas adversariais e renderização nas duas cascas compatíveis (CLAUDE.md:19, .claude/skills/front-ui/SKILL.md:16).
-2. O clique prévio do Ronald não é exigido pelas alterações previstas, desde que também sejam preservados `static/js/` e os includes dos templates base (.claude/skills/front-ui/SKILL.md:15).
-Obs. 6. O item do menu da fatia 1 continua aguardando seu clique (app/docs/BACKLOG.md:3133).
-3. Nenhuma leitura existente identificada para uma pasta exclusiva nova. O pedido atual sequer possui campo de foto (app/colaboradores/models.py:1181, app/core/media_protegida.py:15).
-Obs. 7. Os números de produção e a existência de arquivos antigos nessa pasta estão [nao verificado].
-Leis de tela localizadas em app/docs/LEIS-UI.md:1, incluindo contador, botões, feedback e SVG.
-
-## 30/12 21:34 · sessao 0021d416ba6d · - · - · origem=Ronald (tmux)
-
-Porta e estado conferidos. A implementação pode preservar o escritor único e a trava atual, acrescentando autorização explícita para os atos próprios, confirmação independente do passo Entregue e publicação apenas das recusas novas. `app/colaboradores/services/uniformes.py:30–115`; `app/colaboradores/models.py:1181–1208`.
-
-Migration candidata `0067_uniformes_recebi`, dependente de `0066_uniformes`, com trava de 4 segundos e valores padrão no banco. `app/colaboradores/migrations/0066_uniformes.py:20–53`. Conflitos com cópias em voo [nao verificado].
-
-Censo, referências dos testes, matriz de concorrência e orçamento parcial enviados ao consolidante. Nenhuma pergunta de lei identificada nesta parte. [nao verificado]
-
-_8971 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8973 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
