@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 31/12/2026 02:31:21.** Transcript: `dba740bd-ea99-45fe-bbee-3bd2ce21be48.jsonl` (86.4 MB). Acoes na janela: **1726**.
+**Medido em 31/12/2026 02:36:32.** Transcript: `dba740bd-ea99-45fe-bbee-3bd2ce21be48.jsonl` (86.5 MB). Acoes na janela: **1728**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 02:31:49 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M:%S; python3 - <<'E' import time h=time.strftime('%H:%M') p='app/docs/RELATO.md'; t=open(p).read().split('\n'); assert t[0].startswith('AVISO: CLEAR') l=("PAREI: ! PILULA-UMA-MEDIDA aviso do alto de Contas e setores \| espera Ronald, só a subida da pílula de 26 px; as outras seguem -- (%s 31/12) a peça está pronta e a volta única foi usada. " "No alto de Con ...` |
+| 02:31:26 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M:%S; W=$(cat logs/PILULA-UMA-MEDIDA/construtor_2b/wt.txt); sed -n 134,165p $W/app/core/tests/test_pilula_uma_medida.py \| cut -c1-900; cat logs/PILULA-UMA-MEDIDA/r_2/mut/p11*.patch \| grep '^[-+]'; sed -n 50,62p $W/app/static/css/hasner-ponto.css; grep -n "p11\\|herda_o_tamanho" logs/PILULA-UMA-MEDIDA/construtor_1/r.md \| cut -c1-400` |
 | 02:31:18 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M:%S; grep -nE "VEZ\|QUEM\|TETO\|fatia 1" logs/avais/MODELO-DA-CASA-3112-0110/x_1_aval.txt \| cut -c1-900; grep -h "MEDE" logs/PILULA-UMA-MEDIDA/mede_segoe/*.log 2>/dev/null \| cut -c1-330; cat logs/PILULA-UMA-MEDIDA/r_2/*.v \| grep -v "certo=sim" \| cut -c1-200; ls logs/PILULA-UMA-MEDIDA/r_2/*.v \| wc -l; cat logs/NUNCA-BATEU-NA-FOLHA/r_2/*.v \| grep -v "cer ...` |
 | 02:31:05 | Read |  | `/home/ronald/saas-hasner/logs/PILULA-UMA-MEDIDA/foto_3/junta/painel_1900.png` |
 | 02:31:05 | Read |  | `/home/ronald/saas-hasner/logs/PILULA-UMA-MEDIDA/foto_3/junta/zoom_aviso.png` |
