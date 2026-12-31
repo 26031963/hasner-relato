@@ -1,7 +1,33 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 14:32** · publicado em **31/12/2026 14:33** (UTC-3)
+> Ultima resposta processada: **31/12/2026 14:36** · publicado em **31/12/2026 14:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 14:36 · sessao 829e38fc1f7a · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED, mutante e suíte | onde: app/templates/chamados/partials/_lista_resumo.html:113
+
+Cura entregue na cópia.
+
+- **P-1.** Pedidos em lotes de 25, com respostas reunidas antes da atualização dos sinais. O aviso de falha foi preservado. `_lista_resumo.html:113-126`
+- **P-2.** Uma instrução por linha acrescentada. `_lista_resumo.html:113-126`
+- **P-3.** O smoke aguarda `aria-busy="false"` ou o aviso visível. Sem a cura, o HTTP 400 torna o aviso visível e derruba a asserção, pois a espera impede a navegação prematura. `test_smoke_central_limpa.py:295-296`, `views.py:891-892`
+- **P-4.** Todas as asserções anteriores foram preservadas. `test_smoke_central_limpa.py:294-316`
+
+**Numstat conferido**
+
+| Arquivo | Entraram | Saíram |
+|---|---:|---:|
+| `_lista_resumo.html:113` | 9 | 4 |
+| `test_smoke_central_limpa.py:295` | 2 | 0 |
+
+**Mutante:** substituir a divisão em lotes por um único lote contendo os 26 IDs. A view devolverá 400 e `test_decisoes_restauram_retencao_e_marca`, no caso `lotado`, deverá falhar na linha 296.
+
+**CASO-DE-ORIGEM:** 26 pessoas → dois pedidos de 25 e 1, sem aviso de falha. Execução [nao verificado].
+
+LEI-AKITA: origem=app/templates/chamados/partials/_lista_resumo.html:113, testemunha=app/chamados/views.py:887, RED=app/chamados/tests/test_smoke_central_limpa.py:295, quem-mais-le=lista Resumo da Central, juizes novos=0, padrao=Single Source of Truth.
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 14:32 · sessao ed54ef536bb2 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -2495,61 +2521,4 @@ RESUMO: verde | fila 6 | proximo: executar RED-CERTO e suíte | onde: app/chamad
 
 Nenhum arquivo alterado. Uma janela excedeu a dieta solicitada (`painel_gestao.html:351-493`).
 
-## 31/12 14:05 · sessao f7df8a1ab199 · VINCULAR-UI · leitura · origem=Code
-
-RESUMO: 0 bloqueios, 2 provas pendentes | proximo: seguir | onde: app/docs/CORTES.md:4657
-
-**1. Mesma classe? Não.**
-
-- Leitura anterior: «Salvar escala depois de fechar» e «Aceite de A durante B». Eram defeitos de comportamento. `x_2_leitura_anterior.md:60-61`.
-- Leitura nova: «não encontrei sequência que produza POST tardio» e «O teste atual verifica somente CID divergente». São lacunas de prova. `x_1_leitura_nova.md:25,35`. [nao verificado]
-
-**2. Qual lei manda?**
-
-- O aval manda subir com a lista do que falta quando o achado estiver fora dos bloqueios expressamente enumerados. As duas lacunas entram nessa fila. `app/docs/CORTES.md:4657`.
-- O PRINCIPIO exige defeito provado pela porta de produção ou pelo dado real. `CLAUDE.md:166-174`.
-- A LEI-AKITA 5 continua valendo. A pista registra RED para conteúdo mantido após fechar e confirmação de outra pessoa. `CLAUDE.md:22-23`, `x_5_prova.txt:23-24`.
-- O aval específico decide o bloqueio desta peça. As duas provas adicionais ficam devidas, sem impedir o comboio. `app/docs/CORTES.md:4657`.
-
-**3. Defeito v7**
-
-Não encontrei sequência de cliques que grave depois de fechar com esse mutante isolado. A linha 147 retira o formulário, e o HTMX impede requisição iniciada por elemento desconectado. `_fase_12x36.html:82-87`, `vincular.html:143-147`, `app/static/js/htmx-1.9.10.min.js:1`.
-
-As duas linhas devem ficar. Cancelam explicitamente a intenção e a requisição pendente. São precauções válidas, já autorizadas. `vincular.html:143-146`.
-
-**4. Pergunta de A durante B**
-
-Há dois lugares de proteção, com três condições.
-
-- Cancelamento da pergunta ao fechar. `vincular.html:120-123`, `_dialogo.html:149-158,223-226`.
-- Conferência da mesma abertura e do mesmo CID antes de gravar. `vincular.html:229-230`.
-
-O teste atual prova apenas a condição do CID divergente. `test_vincular_gaveta.py:155-157`. [nao verificado]
-
-**5. Teto e legibilidade**
-
-Não encontrei substituição legível de até seis linhas que preserve as provas existentes. Uma divisão concreta dos roteiros propostos, com instruções separadas, pede:
-
-| Linha substituída | Linhas legíveis | Acréscimo |
-|---|---:|---:|
-| 109 | 20 | 19 |
-| 216 | 7 | 6 |
-| 147 | 20 | 19 |
-| 239 | 2 | 1 |
-| Total | 49 | 45 |
-
-Referência: `x_1_leitura_nova.md:26-38`, `test_vincular_gaveta.py:109,147,216,239`. Estimativa de uma implementação, execução [nao verificado].
-
-**6. DECISÃO — (i) Seguir para o comboio como está, com as duas provas na fila.**
-
-A autorização das 12:35 limita a volta às cinco trocas. Nenhuma nova autorização é necessária para seguir conforme o aval. Ampliar o teto posteriormente exige o dono. `x_4_avais.txt:40,51`, `app/docs/CORTES.md:4656-4657`.
-
-A certificação do comboio continua devida. `CLAUDE.md:175-177`.
-
-Os anexos foram lidos pelo texto fornecido. Seus arquivos avulsos estão ausentes na cópia. Execução independente das provas [nao verificado].
-
-DECIDIDO PELA LEI seção 7b, PRINCIPIO, e pelo aval específico da peça 3 (`app/docs/CORTES.md:4657`).
-
-PERGUNTAS DE LEI: 0
-
-_2559 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2560 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
