@@ -8,6 +8,8 @@ PAREI: ! O280 fatia 3, a pausa | espera Ronald, só o motor novo, que não paga 
 
 PAREI: ! RETRATO-POR-EVENTO | espera Ronald, só a lista da Folha que muda durante o dia; as outras seguem -- (23:37 30/12) a leitura final achou um ponto, e as duas voltas já foram usadas, com 160 de 160 e 260 de 260: a rotina deixa a pessoa esperando enquanto existir qualquer fato pendente dela, mesmo com a conta já refeita. Medi em produção, em leitura (logs/RETRATO-POR-EVENTO/medida_final/saida.txt): 358 pessoas mudaram hoje depois da foto da manhã, e 15 delas ficariam esperando sem motivo, com fatos presos desde 21/12. (a) recomendo: mais uma volta, de até 10 linhas de produto e 20 de teste, para esperar só quem tem conta por refazer. (b) sobe assim, e essas 15 mudam só na foto da manhã.
 
+PAREI: ! ACABAMENTO-DO-LAUDO-3012 marco de hoje | espera Ronald, só um pedaço da peça; o resto dela sobe no c63 -- (00:05 31/12) no cartão do dia de hoje, o horário que ainda não chegou continua com interrogação, como já é no ar. Mostrar só a hora abriu três pontos na leitura, e a volta única já foi usada, com 52 de 60 e 150 de 150. (a) recomendo: mais uma volta, de até 12 linhas de produto e 20 de teste, só para isso. (b) fica como está.
+
 RESPONDIDA por GAVETA-GPS-SOBE-3012-2158 (21:58 30/12, aval Ronald, opção (a)): antes: PAREI: ! CENTRAL-DE-ACAO-LISTA-F5 gaveta do GPS, clique | espera Ronald, só esta peça; as outras seguem -- (21:41 30/12) a gaveta do GPS passou na última leitura, sem bloqueio, dentro do teto (163 de 165 e 220 de 220), e vai por último no comboio c61. Ela mexe num arquivo de app/static/js (o mapa da gaveta, 7 linhas), e a regra da casa (skill front-ui, BUG 73) pede o clique de teste dele nas duas cascas antes de subir. (a) o clique fica para logo depois do pouso e não segura, como ele deu em 26/12 para a primeira gaveta (CENTRAL-DE-ACAO-GAVETA-SOBE-2612-2230); (b) espera o clique num ensaio antes de subir
 
 RESPONDIDA por REARMA B3 AUSENCIA-UMA-VIGENTE (30/12 21:39:55 por ronald, trilha logs/sessao/disjuntor.log): antes: PAREI: ! AUSENCIA-UMA-VIGENTE B3 | espera Ronald, só o comboio c60; as outras seguem -- (21:34 30/12) as três peças do c60 estão prontas: suíte com 23.608 testes, bateria com 148 selos, leituras finais aprovadas. A trava soltou a peça 1 às 18:25 para a árvore daquela hora. Depois o c59 subiu e trouxe a mudança de um arquivo de teste (test_fila_validar_lote.py), a peça foi lida de novo e aprovada às 19:02 (final/laudo_c60_1c.md), mas a trava não aceita uma segunda aprovação sozinha. As peças 2 e 3 estão livres. O pouso está armado e pergunta a cada minuto: com o rearme dele no terminal, sobe sozinho.
@@ -20164,6 +20166,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 00:07:32 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d65e4dae99 (611 car., na trilha privada)
+
 **31/12 00:03:12 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2463229d9f (3266 car., na trilha privada)
 
 **30/12 23:31:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:80c7e525f2 (809 car., na trilha privada)
@@ -31084,3 +31088,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:56 DESPACHO O280: prova da fatia 4 com 20 defeitos e 135 módulos (r_f4) -> pista | leitura da fatia 4 (verif_f4) -> Codex verificador
 - 00:01 colhido O280 verif_f4/r.rc (00:00 rc=0) -- bloqueia 3: fase do 12x36 na virada do mês, causas de cadastro incompletas, régua com duas pausas; 5 de fila; o motor de hoje sem parâmetro mudado por leitura
 - 00:01 DESPACHO O280: volta única da fatia 4 com os 3 pontos -> Codex construtor (construtor_f4b), na fila da vaga
+- 00:05 colhido ESMERIL-DA-FABRICA volta_c62/r.rc (00:00 rc=0) -- 23.619 testes verdes na árvore do c62 antigo
+- 00:05 superado ESMERIL-DA-FABRICA c62/host/r.rc (00:02 rc=9) -- parei eu, para o c63 passar na frente
+- 00:05 PARADA 5: o c63 passa na frente do c62, porque o c62 espera o rearme do B3; c63 agora tem três peças sobre o c61 (teste de navegador, Vincular e Laudo), em logs/VINCULAR-UI/c63b; o alívio foi remontado por cima (c658f1169), com o mesmo diff que a leitura final aprovou, em logs/ESMERIL-DA-FABRICA/c62b
+- 00:05 leitura final do ACABAMENTO-DO-LAUDO-3012: APROVADO, 0 bloqueios e 8 de fila (final/laudo_1.md)
+- 00:07 colhido TROCA-DE-POSTO-SEM-VINCULO construtor_2/r.rc (00:04 rc=0) -- volta única em 130 de 130 e 280 de 280; commit 0055adb4d sobre 890db2ce38; prova com 19 defeitos (r_2) e releitura (verif_2) largadas
+- 00:09 colhido ACABAMENTO-DO-LAUDO-3012 r_4/r.rc (00:05 rc=0) -- 1.077 testes verdes no código certo e 14 de 14 defeitos pegos
+- 00:09 colhido O280 r_f4/r.rc (00:06 rc=1) -- 20 de 20 defeitos derrubam o teste, mas três casos (7, 15 e 18) já caem no código certo: o teste não passa a última batida, e a saída no minuto da pausa fica aberta; vai como D-5 na volta
+- 00:09 superado O280 construtor_f4b/r.rc (00:08 rc=9) -- parei eu: o lançador trazia fixa a base antiga (b7769296d, sem cadastro.py); nada escrito na cópia; relançado em construtor_f4c sobre d60a2b3ed
+- 00:09 colhido ESMERIL-DA-FABRICA c62b/montagem/r.rc (00:08 rc=0) -- 6 de 6 conferências verdes

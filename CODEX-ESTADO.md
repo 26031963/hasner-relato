@@ -1,7 +1,79 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 00:00** · publicado em **31/12/2026 00:02** (UTC-3)
+> Ultima resposta processada: **31/12/2026 00:04** · publicado em **31/12/2026 00:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 00:04 · sessao 6b397df30888 · TROCA-DE-POSTO-SEM-VINCULO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED, mutantes e suíte | onde: app/colaboradores/services/vinculo.py:1238
+
+**Opção 1 construída na cópia, dentro do teto.**
+
+### Contagem contra `5bf8319ff246780924a1ec248ceeaf1e6b0e8596~1`
+
+| Arquivo | Entradas |
+|---|---:|
+| `colaboradores/services/vinculo.py` | 65 |
+| `colaboradores/services/aviso_posto.py` | 5 |
+| `colaboradores/views.py` | 29 |
+| `escala/folgas.py` | 26 |
+| `ponto/portas/celula.py` | 5 |
+| **Produto** | **130/130** |
+| `test_gaveta_do_posto.py` | 9 |
+| `test_troca_de_posto_avisa_o_vinculo.py` | 28 |
+| `test_troca_de_posto_leva_a_escala.py` | 243 |
+| **Testes** | **280/280** | [nao verificado]
+
+Contagem confirmada por `git diff --numstat`. `git diff --check` sem ocorrências.
+
+### Os sete bloqueios
+
+| Ponto | Cura e prova |
+|---|---|
+| B1 | Fotografia integral do calendário preservada nos dois vínculos. `app/escala/folgas.py:771`. RED em `test_troca_de_posto_leva_a_escala.py:122`. |
+| B2 | Guarda da manual próxima ou sem sucessor antes da primeira escrita. `app/escala/folgas.py:767`. RED em `test_troca_de_posto_leva_a_escala.py:186`. |
+| B3 | Recuperação da chave original de cada vínculo pela primeira trilha da troca. `app/colaboradores/services/vinculo.py:1272`. RED em `test_troca_de_posto_leva_a_escala.py:166`. |
+| B4 | Regeneração original de `fechar_vigencia` restaurada e tratamento da geradora vencida. `app/colaboradores/services/vinculo.py:767`, `:1281`. RED em `test_troca_de_posto_leva_a_escala.py:97`. |
+| B5 | Guarda da competência entregue na origem e no destino, inclusive sem célula. `app/colaboradores/services/vinculo.py:1251`, `app/colaboradores/views.py:1700`. RED em `test_troca_de_posto_leva_a_escala.py:186`. |
+| B10 | Confirmação usa o início efetivo do primeiro vínculo futuro. `app/colaboradores/services/vinculo.py:1288`, `app/colaboradores/services/aviso_posto.py:27`. RED em `test_troca_de_posto_leva_a_escala.py:97`. |
+| B11 | Caso de origem ampliado no navegador pelas três portas. `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:219`. Certificação e lista financeira individual [nao verificado]. |
+
+### Os quatro vermelhos da pista
+
+| Vermelho | Cura |
+|---|---|
+| Desligamento durante o ato | Guarda aplicada ao cadastro relido sob trava. `app/colaboradores/services/vinculo.py:1239`, `app/colaboradores/views.py:795`. |
+| Exceção engolida na transferência | Captura restrita às exceções de recusa. `app/colaboradores/views.py:1716`. |
+| Texto da falha de trilha | Restaurado exatamente `Erro: trilha fora` para aquele caso. `app/colaboradores/views.py:472`. |
+| Cópia do juiz da folga | Classificação pelo `folga_lancada_do_dia`. `app/escala/folgas.py:766`. |
+
+Os quatro testes indicados pela pista foram preservados. Resultado de execução [nao verificado]. [nao verificado]
+
+### Oito defeitos a plantar
+
+Os resultados abaixo são os vermelhos esperados, sujeitos à certificação do Code.
+
+| # | Arquivo e trecho literal | Troca do mutante | Teste que deve cair | [nao verificado]
+|---|---|---|---|
+| 1 | `app/escala/folgas.py:771` — `f not in manuais` | `f not in manuais and f.data >= inicio` | `test_foto_integral_conserva_fase:122` |
+| 2 | `app/escala/folgas.py:767` — `abs((f.data - inicio).days) <= 31 or` | Retirar essa condição, mantendo o predicado de cobertura. | `test_vetos_da_manual_e_da_entrega_sem_celula_no_intervalo:186` |
+| 3 | `app/escala/folgas.py:768` — `(f.data >= inicio and (not novo or not vinculo_cobre_a_data(novo, f.data)))` | Retirar essa condição, mantendo somente a distância de 31 dias. | Mesmo teste, caso de 15/02 sem sucessor. |
+| 4 | `app/colaboradores/services/vinculo.py:1272` — `primeira.valor_antes['trabalha_em_feriado'] if primeira else ec.trabalha_em_feriado` | `ec.trabalha_em_feriado` | `test_trocas_repetidas_recuperam_chaves_e_preservam_administrativo:166` |
+| 5 | `app/colaboradores/services/vinculo.py:1281` — `or cel.escala_geradora` | Retirar esse fallback. | `test_limites_futuros_lacunas_e_aviso:97` |
+| 6 | `app/colaboradores/services/vinculo.py:1250` — `{colaborador.empresa_id, empresa_destino} - {None}` | `{empresa_destino} - {None}` | `test_vetos_da_manual_e_da_entrega_sem_celula_no_intervalo:186`, entrega na origem. |
+| 7 | Mesmo trecho do mutante 6. | `{colaborador.empresa_id} - {None}` | Mesmo teste, entrega no destino. | [nao verificado]
+| 8 | `app/colaboradores/services/vinculo.py:1288` — `futuros[0].data_inicio` | `inicio` | `test_limites_futuros_lacunas_e_aviso:97`, efeito incorreto em 29/12. |
+
+### LEI-AKITA
+
+- Origem em `app/colaboradores/services/vinculo.py:1238`.
+- Testemunha em `app/escala/alimentacao.py:248`.
+- Juízes novos = 0. `app/escala/folgas.py:766`, `app/colaboradores/services/vinculo.py:1253`.
+- A recusa da fotografia é feita antes da escrita, pelo contexto aberto em `app/colaboradores/services/vinculo.py:1262`.
+
+**Pendência:** suíte, navegador executado, RED, mutantes e aprovação final [nao verificado]. A relação individual dos 71 e seus valores financeiros também permanece [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 00:00 · sessao a439ca9a4f71 · O280 · verificador · origem=Code
 
@@ -1607,249 +1679,4 @@ RESUMO: verde | divergencias 0 | observacoes 2 | proximo: censo curto da fatia 1
 - Obs. 1. O teste atual verifica a existência do destino. A nova prova deve conferir também a rolagem e o destaque do chamado do meio (app/chamados/tests/test_smoke_central_limpa.py:157; x_1_aval.txt:5).
 - Obs. 2. Anexos conferidos pelo texto fornecido. Registro local dos dois avais novos [nao verificado].
 
-## 30/12 23:04 · sessao c1b2b90c26c3 · RETRATO-POR-EVENTO · leitura · origem=Code
-
-RESUMO: bloqueia 1 | proximo: corrigir o frescor agrupado e testar a colisão entre pessoas na última volta | onde: app/folha/retrato_folha.py:1670
-
-## 1. Mesma classe?
-
-**Sim para a espera e a recuperação. Não para o frescor.**
-
-| Caso | Laudo anterior — x_2 | Laudo novo — x_1 |
-|---|---|---|
-| B4 | “Espera permanente” | “pode esperar indefinidamente” |
-| B6 | “a relavra pode falhar” | “o lavrador ignora essa fonte” |
-| B7 | “sem tentar novamente a foto” | “outro múltiplo de cinco” |
-| Frescor | “Conforme à comparação pedida” | “regressão dos dois testes de frescor” | [nao verificado]
-
-Os trechos estão no dado raspado fornecido. Os arquivos originais dos laudos estão [nao verificado].
-
-O laço por classe procede para B4, B6 e B7, conforme `CLAUDE.md:221-230`. O frescor constitui um bloqueio distinto, demonstrado pelas duas quedas relatadas em x_5 e pela consulta individual introduzida em `app/folha/retrato_folha.py:1670-1673`.
-
-## 2. Quanto afeta e o que a pessoa vê
-
-O PRINCÍPIO estabelece três critérios decisivos:
-
-- “Bloqueia o achado que grava dinheiro errado, mexe em competencia exportada, corrompe ou mistura dado em silencio ou nao tem volta.” `CLAUDE.md:166-167`
-- “Bloqueiam a regressao criada pela volta, o bug provado no caminho da fatia e a entrega obrigatoria ou o PRONTO da fatia nao cumpridos”. `CLAUDE.md:167-168`
-- “Para este portao, o corte define a prova da LEI-AKITA 6 como reproducao por porta de producao ou por dado real.” `CLAUDE.md:169`
-
-Os 603 colaboradores e zero minutos do aval correspondem ao impacto declarado da obra inteira. O dado fornecido não quantifica a incidência de B4, B6 ou B7 por competência. Essa estratificação permanece [nao verificado].
-
-### A manhã fecha a espera?
-
-**Fecha a espera pela montagem da foto.** A manhã chama `montar_linhas` sem recorte individual e substitui todo o JSON, independentemente das guardas da rotina por fato. `app/folha/management/commands/lavrar_retrato_folha.py:174-188`
-
-A recuperação da própria conta depende da derivação. A manhã pode fotografar um fechamento ainda vencido. `app/folha/management/commands/lavrar_retrato_folha.py:64`, `app/ponto/services/fechamento.py:2233-2252`.
-
-### B4 — SALDO
-
-A pessoa conserva sua linha anterior enquanto `derivado_em` estiver nulo. O código documenta quatro fechamentos de desligados fora do universo da derivação, numa medição histórica em sombra de 18/10. A incidência atual está [nao verificado]. `app/folha/management/commands/lavrar_retrato_folha.py:64,97-99`, `app/ponto/services/fechamento.py:2239-2250`.
-
-O usuário poderá continuar vendo a retenção anterior até a manhã. A manhã publica novamente a classificação disponível. Se a conta continuar vencida, a nova foto pode conservar a retenção. `app/folha/management/commands/lavrar_retrato_folha.py:174-188`.
-
-**Decide o aval x_3:** “Se a conta da pessoa ainda nao se refez, a linha espera por ela”. O próprio código classifica a aposentadoria desses fechamentos como problema de outra família, o ciclo de vida do fechamento. Aplica-se “Achado fora do marco segue o ESMERIL”. `app/ponto/services/fechamento.py:2246-2250`, `CLAUDE.md:172-174`.
-
-### B6 — SALDO
-
-A decisão de HE fica gravada e pode produzir `AvisoResolver`. A relavra do fechamento ocorre depois do commit. A descoberta da foto consulta eventos e fechamentos, deixando o aviso fora de suas fontes. `app/chamados/services/resolver_he.py:166-168`, `app/ponto/portas/he.py:235-259`, `app/folha/management/commands/lavrar_retrato_folha.py:43-66`.
-
-A pessoa pode ver sua decisão na Resolver enquanto permanece retida na Folha. Se nenhum fechamento mudou depois da manhã, o indicador de frescor pode continuar verde. `app/chamados/services/resolver_he.py:169-175`, `app/folha/retrato_folha.py:1677-1691`.
-
-A manhã consulta novamente a classificação, incluindo o estado das decisões de HE. Uma decisão concluída pode eliminar aquela retenção, respeitadas as demais condições de entrada. `app/folha/export.py:1186-1222`.
-
-**Decide o mesmo trecho do aval sobre aguardar a conta.** B6 possui registro do ato, mas a conta pode não ter sido refeita. A incidência de decisões com relavra mal-sucedida está [nao verificado]. A reprodução exigida pelo PRINCÍPIO permanece ausente. `CLAUDE.md:169-174`.
-
-### B7-A — Próxima tentativa em cinco minutos — SALDO
-
-Uma montagem que falha às 09:25 encontra a próxima oportunidade nominal às 09:30. O consumidor roda a cada minuto, mas chama o lavrador somente nos múltiplos de cinco. `app/config/crons.py:454`, `app/chamados/management/commands/consumir_eventos_celula.py:40-42`.
-
-A espera nominal para nova tentativa cabe nos quinze minutos do aval. O tempo efetivo de recuperação, considerando trava, volume e duração do processamento, está [nao verificado].
-
-Há um saldo adicional. O sucesso do consumidor às 09:26 pode encerrar seu alarme sem uma nova tentativa de montagem. `bin/cron_run.sh:27-35`.
-
-**Decide a entrega obrigatória do aval de quinze minutos**, combinada com a exigência de prova do PRINCÍPIO. O laudo anterior exigiu recuperação no minuto seguinte, requisito que o aval não estabelece literalmente. `CLAUDE.md:167-169`.
-
-### B7-B — Uma foto impede as seguintes — SALDO, por falta de margem
-
-Aqui existe um defeito estrutural mais relevante. Uma exceção em `montar_linhas` interrompe o laço das fotos. A ordenação por ano, mês e empresa permite repetir a interrupção nas rodadas seguintes, enquanto a foto defeituosa continuar candidata. `app/folha/management/commands/lavrar_retrato_folha.py:83,107-133`, `app/folha/models.py:467-473`.
-
-Uma rodada seleciona até 150 pares pessoa/foto. Uma falha na primeira foto pode impedir todo o restante desse lote. As fotos gravadas anteriormente conservam seus commits. `app/folha/management/commands/lavrar_retrato_folha.py:103-133`.
-
-O DP continua vendo as linhas antigas das fotos impedidas. A manhã tem execução, carimbo e alarme próprios. `app/config/crons.py:1800-1802`, `bin/cron_run.sh:22-35`.
-
-A dependência entre fotos foi criada no caminho incremental. Sua ocorrência real e eventual impedimento da manhã estão [nao verificado]. Pelo item 5 do próprio pedido, fica como SALDO se faltar espaço, sujeito à regra de reprodução do `CLAUDE.md:169-174`.
-
-### Dinheiro
-
-B4, B6 e B7 afetam diretamente a atualização da lista, seus contadores e o PDF da lista. O TXT, a aprovação do fechamento e o PDF de validação continuam consultando a classificação canônica. `app/folha/views_retrato.py:202-209,424-440`, `app/folha/views.py:271,314`, `app/ponto/views.py:1318-1325`, `app/folha/validacao_pdf.py:65-67`.
-
-Ocorrências de dinheiro errado, competência exportada alterada ou dado misturado nos três casos estão [nao verificado].
-
-## 3. Frescor — BLOQUEIA
-
-O dado x_5 registra as duas quedas. A causa está na mudança da cardinalidade da consulta. Cada fechamento passou a produzir uma linha devolvida ao Python. `app/folha/retrato_folha.py:1670-1673`.
-
-### Diff exato proposto
-
-Em `app/folha/retrato_folha.py:1645-1681`:
-
-```diff
-@@ -1645,5 +1645,4 @@
--    from collections import defaultdict
--    from django.db.models import JSONField, Q
-+    from django.db.models import DateTimeField, Func, JSONField, Max, Q, TextField, Value
-     from django.db.models.expressions import RawSQL
-+    from django.db.models.functions import Cast, Coalesce
-     from django.utils import timezone
--    from django.utils.dateparse import parse_datetime
-@@ -1670,4 +1669,9 @@
--    _fechamentos = defaultdict(dict)
--    for _eid, _m, _an, _cid, _hora in FechamentoMensal.objects.filter(_filtro_fechamentos).order_by().values_list(
--            'colaborador__empresa_id', 'mes', 'ano', 'colaborador_id', 'atualizado_em'):
--        _fechamentos[_eid, _m, _an][_cid] = _hora
-+    _pendentes = Q(pk__isnull=True)
-+    for (_eid, _m, _an), (_lav, _vistos) in _lavras.items():
-+        _visto = Func(Value(_vistos, output_field=JSONField()), Cast('colaborador_id', TextField()),
-+                      function='jsonb_extract_path_text', output_field=TextField())
-+        _pendentes |= Q(colaborador__empresa_id=_eid, mes=_m, ano=_an, atualizado_em__gt=_lav) & Q(
-+            atualizado_em__gt=Coalesce(Cast(_visto, DateTimeField()), Value(_lav)))
-+    _fechamentos = {(_eid, _m, _an): (_novo, _atrasado) for _eid, _m, _an, _novo, _atrasado in
-+                    FechamentoMensal.objects.filter(_filtro_fechamentos).order_by()
-+                    .values_list('colaborador__empresa_id', 'mes', 'ano').annotate(_x=Max('atualizado_em'), _y=Max('atualizado_em', filter=_pendentes))}
-@@ -1677,5 +1681,2 @@
--            _lav, _vistos = _lavras.get((_eid, _m, _an), (None, {}))
--            _fechos = _fechamentos[_eid, _m, _an]
--            _novo = max(_fechos.values(), default=None)
--            _atrasado = max((_hora for _cid, _hora in _fechos.items() if _lav and _hora > _lav and
--                             _hora > (parse_datetime(_vistos[str(_cid)]) if _vistos.get(str(_cid)) else _lav)), default=None)
-+            _lav, _ = _lavras.get((_eid, _m, _an), (None, {}))
-+            _novo, _atrasado = _fechamentos.get((_eid, _m, _an), (None, None))
-```
-
-A consulta continua devolvendo o maior fechamento do grupo em `_novo`. O segundo `MAX` considera exclusivamente os fechamentos posteriores à manhã e ao visto da própria pessoa. Ausência de visto ou visto nulo utiliza o carimbo da manhã. A classificação `nunca lavrado` continua sendo decidida pelo laço existente. `app/folha/retrato_folha.py:1664-1691`.
-
-### Compatibilidade e precisão
-
-| Pergunta | Resposta |
-|---|---|
-| O Django aceita `filter=` no agregado? | Sim, por API. A versão é 5.2.14 e a casa já usa `Max` com `filter=Q(...)`. `app/requirements.txt:13`, `app/escala/services/furos_diarios.py:187-188`. |
-| Aceita expressão do lado direito do lookup? | Sim. Há uso de `Coalesce` nessa posição. `app/core/atos_de_gestao.py:737`. |
-| Tipo do visto no JSON | String ISO 8601 produzida por `isoformat()`, ou `null`. `app/folha/management/commands/lavrar_retrato_folha.py:62-63`, `app/folha/models.py:455`. |
-| Fuso | UTC por padrão da leitura Django com `USE_TZ=True`. O fuso de apresentação é `America/Sao_Paulo`. `app/config/settings/base.py:95-97`. |
-| Fração | Seis casas de microssegundos quando presentes, omitidas quando zero, pelo `isoformat()`. `app/folha/management/commands/lavrar_retrato_folha.py:63`. |
-| Perda de precisão | A conversão proposta de texto para timestamp com fuso preserva os microssegundos e o instante de `atualizado_em`. `app/ponto/models.py:484`, `app/config/settings/prod.py:11`. Execução e SQL compilado [nao verificado]. |
-
-### Os dois testes da pista [nao verificado]
-
-- **A2-R9** procura literalmente `MAX("ponto_fechamentomensal"."atualizado_em")`. Conta consultas que contêm a expressão, permitindo até uma, e exclui essa consulta das outras leituras mensais. Dois agregados no mesmo `SELECT` satisfazem esse contrato. `app/folha/tests/test_gestao_folha.py:1146-1148,1194-1206`.
-- **V10** identifica consultas por `sql.lstrip().upper().startswith('SELECT')` e soma `cursor.rowcount`. Acrescentar 299 fechamentos ao mesmo grupo conserva uma linha no resultado agrupado. `app/folha/tests/test_gestao_volta1.py:301-316`.
-
-A previsão é corrigir ambas as quedas sem alterar esses testes. Passagem efetiva [nao verificado]. [nao verificado]
-
-## 4. Teste da colisão A/B [nao verificado]
-
-Aproveitar a fixture de dois colaboradores já existente na suíte da obra permite preservar as provas anteriores dentro das 260 linhas. `app/folha/tests/test_retrato_por_fato.py:24-58,76-78`.
-
-Sai integralmente o teste individual de `app/folha/tests/test_frescor_do_retrato.py:164-175`, incluindo sua linha em branco final. São 12 adições da obra removidas.
-
-Entra, imediatamente antes de `app/folha/tests/test_retrato_por_fato.py:168`, este teste de 12 linhas:
-
-```diff
-@@ -167,0 +168,12 @@
-+    def test_refeita_em_nao_substitui_o_fechamento_visto(self):
-+        a, b = FATO.replace(microsecond=123456), RODADA.replace(microsecond=123456)
-+        self.fecho(0).update(atualizado_em=a)
-+        self.fecho(1).update(atualizado_em=b)
-+        self.foto.linhas = [{'colab': self.colabs[i].pk, 'refeita_em': b.isoformat(),
-+                             'visto': {'eventos': None, 'fechamento': visto.isoformat()}} for i, visto in enumerate((a, b))]
-+        self.foto.save(update_fields=['linhas'])
-+        self.fecho(0).update(atualizado_em=b)
-+        self.assertEqual('desatualizado', self.frescor())
-+        self.foto.linhas[0]['visto']['fechamento'] = b.isoformat()
-+        self.foto.save(update_fields=['linhas'])
-+        self.assertEqual('atualizado', self.frescor())
-```
-
-A primeira asserção exige detectar A às 09:25 apesar de B já ter visto exatamente aquele instante. A segunda exige reconhecer a igualdade dos carimbos individuais, incluindo os microssegundos. O teste também conserva a prova de que `refeita_em` não substitui o fechamento visto. Referência do teste substituído `app/folha/tests/test_frescor_do_retrato.py:165-174`.
-
-**Conta: −12 +12 = 0.** Execução [nao verificado].
-
-## 5. Isolamento da montagem defeituosa
-
-**Não coube. SALDO.**
-
-A menor variante legível que examinei acrescentaria oito linhas de produto, capturando as exceções de montagem, acumulando-as e levantando `ExceptionGroup` depois de tentar as demais fotos selecionadas. A imagem utiliza Python 3.13. `app/Dockerfile:1`, `app/folha/management/commands/lavrar_retrato_folha.py:106-112,138`.
-
-O total passaria a 168/160, antes de acrescentar a prova específica. Essa variante fica fora da última volta.
-
-## 6. Escopo final e teto
-
-**DECIDIDO PELA LEI §7b: reduzir o escopo da última volta à correção do frescor e à prova da colisão individual.** `CLAUDE.md:231-235,278-281`.
-
-O `git diff --numstat 07dd177e2a` retornou que a cópia não contém repositório Git. A conta abaixo é reconstituída pelo x_4 fornecido. Numstat efetivo [nao verificado].
-
-| Produto | Adições finais previstas |
-|---|---:|
-| Lavrador | 109 |
-| Consumidor | 5 |
-| Fora da Folha | 11 |
-| Retrato | 25 |
-| Views | 8 |
-| Templates | 2 |
-| **Total** | **160/160** |
-
-No frescor, as importações economizam uma adição, a consulta agrupada acrescenta quatro e a leitura do resultado economiza três. Uma linha da consulta coincide literalmente com a base reproduzida em x_4. Saldo líquido zero. `app/folha/retrato_folha.py:1645-1681`.
-
-| Testes | Adições finais previstas | [nao verificado]
-|---|---:|
-| Retrato por fato, incluindo o teste A/B | 259 | [nao verificado]
-| Classificação temporal | 1 |
-| **Total** | **260/260** |
-
-Conta pelo x_4 e pela substituição descrita no item 4. Numstat efetivo [nao verificado].
-
-### Entra
-
-- Agregação do frescor por empresa, mês e ano, com comparação individual. `app/folha/retrato_folha.py:1670-1681`.
-- Teste da colisão A/B, preservando a prova de precisão e igualdade. `app/folha/tests/test_retrato_por_fato.py:168` — inserção proposta.
-- Correções anteriores de descoberta, transferência, revalidação e teto do lote. `app/folha/management/commands/lavrar_retrato_folha.py:48-133`.
-
-### Saldos — texto pronto para registro
-
-| Saldo | Texto |
-|---|---|
-| B4 | Fechamento vencido de desligado fora da derivação pode permanecer aguardando recálculo. A manhã refaz a foto. Resolver o ciclo de vida desses fechamentos na família responsável. `app/ponto/services/fechamento.py:2239-2250`. |
-| B6 | Decisão de HE com relavra mal-sucedida pode conservar a foto antiga até a manhã. Aval permite aguardar a conta. Incidência [nao verificado]. `app/chamados/services/resolver_he.py:166-168`. |
-| B7-A | Nova tentativa nominal no múltiplo de cinco seguinte. O alarme do consumidor pode fechar antes dessa tentativa. `bin/cron_run.sh:27-35`, `app/chamados/management/commands/consumir_eventos_celula.py:41-42`. |
-| B7-B | Isolar exceções de montagem entre fotos e devolver erro ao fim da rodada. Oito linhas adicionais de produto. Sem margem nesta obra. `app/folha/management/commands/lavrar_retrato_folha.py:107-138`. |
-
-### Fila secundária dos laudos
-
-Além dos quatro saldos acima, ficam registrados os achados já levantados, cuja ocorrência ou impacto real estão [nao verificado]:
-
-- Hora da última remoção isolada pode desaparecer com a linha. `app/folha/management/commands/lavrar_retrato_folha.py:128-129`, `app/folha/views_retrato.py:215-218`.
-- Renomeação pode conservar a posição anterior da linha. `app/folha/management/commands/lavrar_retrato_folha.py:126-131`.
-- Limpeza de eventos antigos pode alterar a impressão. `app/chamados/reconciliador.py:1740`, `app/folha/management/commands/lavrar_retrato_folha.py:61-63`.
-- Alteração concorrente entre a segunda leitura e o save. `app/folha/management/commands/lavrar_retrato_folha.py:117-133`.
-- Custo real sob trava e cumprimento dos vinte minutos diários. `app/chamados/reconciliador.py:1544,1570-1576`.
-- Causa individual da publicação independente de HE. `app/ponto/services/he_pendente_lavrado.py:249-257`.
-
-## 7. Seis defeitos a plantar
-
-As quedas abaixo são previstas pela leitura das asserções. Execução dos mutantes [nao verificado].
-
-| Nº | Arquivo e trecho literal | Troca | Teste que deve cair | [nao verificado]
-|---:|---|---|---|
-| 1 | `app/folha/retrato_folha.py:1670-1673` — agregação proposta `.values_list(...).annotate(...)` | Inverter para `.annotate(_x=Max('atualizado_em'), _y=Max('atualizado_em', filter=_pendentes)).values_list('colaborador__empresa_id', 'mes', 'ano', '_x', '_y')` | `test_V10_custo_clique` — `app/folha/tests/test_gestao_volta1.py:301-316`. |
-| 2 | `app/folha/retrato_folha.py:1670` — `Cast('colaborador_id', TextField())` proposto | `Value(max(_vistos, key=lambda cid: _vistos[cid] or '', default=''))` | Novo teste A/B, primeira asserção `desatualizado`. Inserção proposta em `app/folha/tests/test_retrato_por_fato.py:168`. |
-| 3 | `app/folha/management/commands/lavrar_retrato_folha.py:54` — `\| Q(processado_em__gte=corte)` | Suprimir o trecho | `test_evento_na_fila_morto_e_antigo_processado_tarde`, `app/folha/tests/test_retrato_por_fato.py:194-197`. |
-| 4 | `app/folha/management/commands/lavrar_retrato_folha.py:120` — `and not depois[cid][1]` | Suprimir a guarda | `test_contas_vencidas_antes_e_durante_montagem_e_frescor`, `app/folha/tests/test_retrato_por_fato.py:175-178`. |
-| 5 | `app/folha/management/commands/lavrar_retrato_folha.py:121` — `and depois[cid][0] == leitura[cid][0]` | Suprimir a comparação | `test_fato_confirmado_depois_da_leitura_com_hora_anterior`, `app/folha/tests/test_retrato_por_fato.py:200-205`. |
-| 6 | `app/folha/management/commands/lavrar_retrato_folha.py:104` — `sorted(candidatos)[:150]` | `sorted(candidatos)` | `test_teto_da_rodada_prioriza_o_fato_mais_velho`, `app/folha/tests/test_retrato_por_fato.py:239-241`. |
-
-**Conclusão:** a última volta tem uma correção delimitada, com previsão de caber exatamente no teto. O pouso continua condicionado à prova do frescor, ao caso de origem e aos portões de mão única previstos no `CLAUDE.md:175-179`. Suíte, custo real, mutantes e execução do diff permanecem [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_9034 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9035 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
