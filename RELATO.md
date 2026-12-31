@@ -32067,3 +32067,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 16:34 colhido CENTRAL-DE-ACAO-LISTA-F5 diag_quadro2/r.rc (16:34 rc=1): achado: a margem de 3 px que a regra geral dá a todo rótulo deixa os campos 3 px acima dos botões, nas duas larguras; volta 2 da peça 2 corrige só no quadro de uma linha
 - 16:37 CENTRAL-DE-ACAO-LISTA-F5: pedidos das peças 3 (construtor_supervisor1) e 4 (construtor_equipe1) escritos e armados; a 3 recebe a base com a peça 2 no ar, a 4 com a 3 verde no verificador
 - 16:37 colhido UNIFORMES r_antigas/r.rc (16:37 rc=1): testes antigos sobre o código novo, 15 verdes e 6 quedas; lendo quais são mudança pedida e qual é prova perdida
+- 16:44 superado SENHA-ERRADA-MEDE-O-LIMITE r_1/r.rc (16:44 rc=1): prova do commit velho, trocada pela r_2 no commit da volta
+- 16:45 UNIFORMES: a prova da volta caiu no código certo; dois erros do próprio teste (rótulo em duas partes e a espera da pílula do Painel), diagnóstico em diag_smoke
