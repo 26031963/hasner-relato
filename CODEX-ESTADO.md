@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 12:24** · publicado em **31/12/2026 12:25** (UTC-3)
+> Ultima resposta processada: **31/12/2026 12:30** · publicado em **31/12/2026 12:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 12:30 · sessao ca4daf6bddba · SDF-CADASTRO · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | proximo: corrigir o pedido do construtor e reconferir | onde: app/escala/models.py:656
+
+**Divergência**
+
+- O aval posterior x_2 exclui expressamente o SDF da recusa de intervalo abaixo do mínimo. O pedido mantém a validação atual, que só reconhece `intervalo_indenizavel`. Uma escala SDF marcada, com intervalo abaixo de 60 minutos e sem essa flag, continuaria recusada e apareceria na lista do DP. corrigir pelo mesmo juiz existente. `app/docs/PROMPTS.md:3758`, `app/escala/models.py:656`, `app/relatorios/pendencias.py:141`.
+
+**Conforme**
+
+- Cadastro explícito, com nome, leitor e ausência de reconhecimento por texto ou empresa, atende ao x_1 e à L-031 (SDF). `app/docs/PROMPTS.md:3744`, `app/docs/LEIS.md:81`.
+- A marca congelada segue a soberania da célula e o precedente da extra declarada. `app/escala/models.py:1477`, `app/docs/LEIS.md:71`.
+- Os casos de 40 e 11 minutos respeitam a tolerância vigente. `app/docs/LEIS.md:80`.
+- O rito de mão única, RED, mutantes, censo, suíte e opus final está correto. `CLAUDE.md:163`, `CLAUDE.md:175-178`. [nao verificado]
+
+**Observações**
+
+- A cadeia O280 exige prova do dinheiro nas quatro competências e pousos separados entre suas fatias. Confirmar o encaixe do pouso conjunto. `app/docs/CORTES.md:3910-3911`, `app/docs/CORTES.md:4618`.
+- Os arquivos do leitor da O280 estão ausentes nesta cópia. Seu funcionamento, isolamento e número de consultas ficam [nao verificado].
+- A medida fornecida identifica 12 pessoas potencialmente SDF. O total efetivamente afetado e os minutos por competência ficam [nao verificado].
 
 ## 31/12 12:24 · sessao 0c5051d3c5bb · ENTRADA-DE-OBRA-1112-1620 · leitura · origem=Code
 
@@ -1019,41 +1040,4 @@ Cabe novo aval para teto, volta adicional e adiamento da fila indicada. (x_2_res
 
 PERGUNTAS DE LEI: 1
 
-## 31/12 10:32 · sessao be47590072cb · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED e mutantes; opus verificar com APROVA-DIFF | onde: bin/tests/test_selos_pouso.sh:104
-
-**Construção entregue na cópia.**
-
-- 8 selos em anotação e 53 fora de anotação. Os demais bytes do JSON foram preservados. `bin/selos_pouso.json:2`
-- Teste exige os 61 registros, a leitura do próprio selo e exatamente os oito nomes de L-1. Três linhas adicionadas, dentro do teto. `bin/tests/test_selos_pouso.sh:102`
-
-**L-3 — Impressões desatualizadas**
-
-| Selo | Arquivo alterado |
-|---|---|
-| `test_medicao_de_cron_nao_expira.sh` | `app/config/crons.py` (`bin/selos_pouso.json:414`) |
-| `test_sombra_texto_todo.sh` | `bin/sombra_regras_pessoais.py` (`bin/selos_pouso.json:636`) |
-
-Ambos continuam obrigatórios pelo motivo `impressao mudou`. `bin/selos_pouso.py:72`
-
-**Execução local**
-
-`bash bin/tests/test_selos_pouso.sh` apresentou:
-
-- JSON da BASE: rc 1, `VERMELHO: 61 registros, 8 em anotacao`.
-- JSON novo: rc 0, `test_selos_pouso: OK`.
-
-**Três defeitos plantados e revertidos**
-
-| Onde | Troca literal | Caso que caiu |
-|---|---|---|
-| `bin/selos_pouso.json:48` | `"anota": true` → `"anota": false` | Faltou um dos oito |
-| `bin/selos_pouso.json:26` | `"anota": false` → `"anota": true` | Sobrou um dos 53 |
-| `bin/selos_pouso.json:48` e `:26` | Ambas as trocas simultâneas | Oito anotando, com nomes errados |
-
-Os três retornaram rc 1 pelo caso de `bin/tests/test_selos_pouso.sh:104`. JSON restaurado ao resultado pretendido.
-
-Diff restrito aos dois arquivos autorizados, `git diff --check` limpo e HEAD na BASE. Certificação final pendente do Code e do opus. Tempo e recibo do próximo pouso [nao verificado]. [nao verificado]
-
-_2506 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2507 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
