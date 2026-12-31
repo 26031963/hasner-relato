@@ -1,7 +1,86 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 02:25** · publicado em **31/12/2026 02:26** (UTC-3)
+> Ultima resposta processada: **31/12/2026 02:51** · publicado em **31/12/2026 02:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 02:51 · sessao 755adcbea0e9 · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão executar RED, mutantes, suíte e verificação opus | onde: app/core/tests/test_modelo_da_casa.py:81
+
+Construção entregue na cópia, sem commit. **Produto 87/88 linhas. Testes 150/150 linhas.** Teto conferido pelo `git diff --numstat` e pela contagem do arquivo novo. [nao verificado]
+
+## M-1 a M-9
+
+| Decisão | Implementação |
+|---|---|
+| M-1 | Âncora opcional com paleta compartilhada. `app/templates/core/_barra_gestao.html:69` |
+| M-2 | Campo de filtro comum às três telas. `app/static/css/hasner-ponto.css:342` |
+| M-3 | Tabela modelo com medidas compartilhadas. `app/static/css/hasner-ponto.css:427` |
+| M-4 | Sete contadores em dois quadros, com endereços e seleção preservados. `app/ponto/views.py:2363`, `app/templates/ponto/ausencias.html:40` |
+| M-5 | Tabela do Painel, medição da linha visível, GPS e empresa com reticências. `app/templates/colaboradores/partials/painel_situacional.html:80`, `:286`, `app/templates/colaboradores/partials/_ps_linha.html:9` |
+| M-6 | Título na inicial da equipe. `app/templates/core/dashboard2.html:99` |
+| M-7 | Quatro filtros da Central. `app/templates/chamados/painel_gestao.html:147`, `:176`, `:189`, `:199` |
+| M-8 | Guarda da L13 e provas das três candidatas. `app/core/tests/test_modelo_da_casa.py:27`, `:81`, `:140` |
+| M-9 | Métodos de prova próprios para cada tela. `app/core/tests/test_modelo_da_casa.py:81-88` |
+
+## Teto por arquivo
+
+| Arquivo | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| `app/static/css/hasner-ponto.css:342` | 18 | |
+| `app/templates/core/_barra_gestao.html:17` | 3 | |
+| `app/ponto/views.py:2363` | 19 | |
+| `app/templates/ponto/ausencias.html:31` | 8 | |
+| `app/templates/colaboradores/partials/painel_situacional.html:80` | 20 | |
+| `app/templates/colaboradores/partials/_ps_linha.html:5` | 10 | |
+| `app/templates/core/dashboard2.html:99` | 1 | |
+| `app/templates/chamados/painel_gestao.html:147` | 8 | |
+| `app/core/tests/test_modelo_da_casa.py:1` | | 145 |
+| `app/core/tests/test_smoke_clique_ausencia_efeito.py:48` | | 3 |
+| `app/ponto/tests/test_ausencia_efeito_pelo_estado.py:42` | | 2 |
+| **Total** | **87** | **150** |
+
+## Dez defeitos a plantar
+
+Os resultados abaixo são os RED esperados. A execução está [nao verificado].
+
+| Nº | Arquivo e troca literal | Teste que deve cair | [nao verificado]
+|---:|---|---|
+| 1 | `_barra_gestao.html:69` — `elif it.pilula_link and it.href` → `elif False` | `test_teclado_e_destinos`, `test_barra_opt_in` |
+| 2 | `_barra_gestao.html:69` — no ramo `span`, `{{ it.rotulo }} <b` → `{{ it.rotulo }}  <b` | `test_barra_opt_in` |
+| 3 | `hasner-ponto.css:344` — `padding: 5px 8px;` → `padding: 4px 8px;` | `test_painel`, `test_ausencias`, `test_central` |
+| 4 | `ponto/views.py:2370` — apagar `+ q_efeito` | `test_enderecos_com_universo` |
+| 5 | `ponto/views.py:2375` — apagar `+ q_status` | `test_enderecos_com_universo` |
+| 6 | `painel_situacional.html:286` — `class="hx-table-modelo"` → `class="hx-table"` | `test_titulo_e_gaveta` |
+| 7 | `_ps_linha.html:15` — restaurar `padding:8px 10px;` na célula GPS | `test_paginacao_e_lote` |
+| 8 | `painel_situacional.html:121` — `window.__psResetPage=false;` → `window.__psResetPage=true;` no recebimento do lote | `test_paginacao_e_lote` |
+| 9 | `dashboard2.html:99` — `<h1>Painel Situacional</h1>` → `<h2>Painel Situacional</h2>` | `test_painel`, `test_titulo_e_gaveta` |
+| 10 | `test_modelo_da_casa.py:31` — acrescentar `if nome in PROVAS` à compreensão da lista | `test_guarda_da_lei` |
+
+Todos os métodos acima estão em `app/core/tests/test_modelo_da_casa.py:81-145`.
+
+**Conferência pendente:** dimensões efetivas no Chromium, RED, mutantes, retrato O122 e suíte [nao verificado]. A prova de teclado captura a ativação real por Enter e confere o destino com GET do Django. A navegação integral no navegador permanece [nao verificado]. `app/core/tests/test_modelo_da_casa.py:90-98`
+
+LEI-AKITA: origem=`app/static/css/hasner-ponto.css:342`, testemunha=`app/templates/core/_barra_gestao.html:69`, RED=`app/core/tests/test_modelo_da_casa.py:81`, quem-mais-le=onze telas da barra e três gavetas conforme dossiê fornecido, juizes novos=0, padrao=Single Source of Truth.
+
+PERGUNTAS DE LEI: 0
+
+## 31/12 02:48 · sessao a2f8f74f0df1 · NUNCA-BATEU-NA-FOLHA · construtor · origem=Code
+
+RESUMO: achado | proximo: validar o censo na sessão | onde: app/folha/views_retrato.py:210
+
+N-1 aplicada. `emp` está livre como variável na função. [nao verificado]
+
+```diff
+-    _linhas = marcar_c5(_linhas, [e.pk for e in _emps], _hoje)
++    _linhas = marcar_c5(_linhas, [emp.pk for emp in _emps], _hoje)
+```
+
+- Diff conferido, somente uma linha alterada.
+- Mutante: restaurar `e` na linha 210, nome reconhecido pelo censo em `app/core/medida_turno_do_par.py:28`.
+- RED e suíte reservados à sessão. Resultado [nao verificado]. [nao verificado]
+
+Diff entregue sem commit. [nao verificado]
 
 ## 31/12 02:25 · sessao cdc80627ac92 · PILULA-UMA-MEDIDA · leitura · origem=Code
 
@@ -1497,49 +1576,4 @@ A última lei da cópia é **L11**, sobre a medida única dos ícones de estado 
 
 Nenhum arquivo alterado.
 
-## 31/12 01:18 · sessao d95442597147 · - · - · origem=Ronald (tmux)
-
-**Painel Situacional**
-
-- Barra compartilhada incluída em `app/templates/colaboradores/partials/painel_situacional.html:228`. As listas de período, empresa e praça já atendem integralmente ao item (c), assim como a busca com folga lateral de 10 px. `app/templates/colaboradores/partials/painel_situacional.html:233,238,244,250-251`.
-- Tabela sem classe, fonte 12 px, bordas colapsadas, cabeçalho cinza `#f1f5f9`, texto `#475569`, peso 600 e padding 5×10. Corpo com padding 8×10, ícones GPS de até 20 px e sem altura fixa. Altura real [nao verificado]. `app/templates/colaboradores/partials/painel_situacional.html:285-299`, `app/templates/colaboradores/partials/_ps_linha.html:5-20`.
-- Proposta de classe `.hx-table-situacional` para compartilhar as medidas visuais da `.hx-table`, excluindo os seletores de cursor e realce interativo dos cabeçalhos. Remover medidas inline dos `td` e `th`, mantendo alinhamentos, cores e eventos particulares. `app/static/css/hasner-ponto.css:418-461`.
-- `.hx-table` dispararia a inicialização genérica no carregamento. `app/static/js/hasner-table.js:359-367`.
-- A paginação existente mede primeira linha, cabeçalho, `clientHeight` e posição da tabela, divide o espaço pela altura da linha e arredonda para baixo, com mínimo de cinco. O rótulo acompanha os índices e informa o total disponível, incluindo o universo do servidor durante a chegada dos lotes. `app/templates/colaboradores/partials/painel_situacional.html:78-92,125-155`.
-- A tabela reaparece nos lotes pelo mesmo partial `_ps_linha.html`, com reaplicação do filtro e conservação da página. `app/templates/colaboradores/partials/painel_situacional.html:114-123,302`, `app/templates/colaboradores/partials/_ps_lote.html:11`.
-- Central, Vincular e Painel Operacional incluem o mesmo botão/modal, cujo corpo busca a mesma rota do Painel. `app/templates/chamados/painel_gestao.html:111`, `app/templates/colaboradores/vincular.html:25`, `app/templates/core/painel_operacional.html:139`, `app/templates/colaboradores/partials/botao_painel_situacional.html:23-32`, `app/colaboradores/views.py:3054`.
-- O `h1` cabe dentro de `#painel-aninhado`, antes de `#painel-aninhado-corpo`, no ramo staff. O grid mantém sua altura e o título consome espaço interno do corpo flexível, medido pelo paginador. A gaveta carrega apenas o partial, e o colaborador tem template próprio. Ausência efetiva de rolagem nova [nao verificado]. `app/templates/core/dashboard2.html:76,94-106`, `app/core/views.py:281-282`.
-- Preservar literalmente `class="ps-row"` exigida pelos testes de lote, usando a classe nova na tabela. `app/colaboradores/tests/test_selo_lotes_x_paginador.py:79-103`.
-
-**Central**
-
-- `h1.hx-title` recebe efetivamente a regra geral de 18 px, peso 600 e margem inferior 4 px. A classe `.hx-title` está em outro CSS, que esta casca não carrega. `app/templates/chamados/painel_gestao.html:13`, `app/static/css/hasner-ponto.css:7,35,296`, `app/static/css/hasner-ui.css:1386`, `app/templates/base.html:17`.
-- Busca `q` com 12 px, 6×12, canto 8, borda `#e2e8f0`. Urgência, empresa e praça com 12 px, 6×10, canto 8 e mesma borda. Todos requerem correção de folga, canto e borda. `app/templates/chamados/painel_gestao.html:147-153,176-182,189-195,199-205`.
-- Os filtros hidden conservam estado e os demais botões da toolbar são controles de ação. `app/templates/chamados/painel_gestao.html:154-175,209-255`.
-- Barra com quadros copiados de padding 6×10, canto 8 e gap 5. Pílulas recebem `.hx-stat` de 30 px/11 px/600 e padding horizontal 12, com gap 5 particular. `app/templates/chamados/painel_gestao.html:41-53,94-110,104-105,122-142`, `app/static/css/hasner-ponto.css:535`.
-- Resumo por pessoa é grid, com nome 12 e empresa 10 nesta cópia. A lista detalhada é `.hx-table`, porém sobrescreve o cabeçalho com 11 px, peso 600, cor `#64748b` e padding 4×8, salvo Msgs 5×10. Altura real [nao verificado]. Ambas ficam fora dessa intervenção conforme aval (4). `app/templates/chamados/partials/_lista_resumo.html:30-46,66`, `app/templates/chamados/partials/_lista_chamados.html:15-27,45-69`, `app/templates/chamados/painel_gestao.html:263`.
-- Azul principal `+ Nova` usa `--hp-blue`, `#0078d4`. Links genéricos seguem a regra `a` da folha. `app/templates/chamados/painel_gestao.html:15`, `app/static/css/hasner-ponto.css:18,302,368-382`.
-
-**Cascas**
-
-As três telas têm `base.html`, pelas declarações explícitas em `app/templates/core/dashboard2.html:1`, `app/templates/ponto/ausencias.html:1` e `app/templates/chamados/painel_gestao.html:1`. Os demais hospedeiros da gaveta também estendem `base.html` nas linhas 1 de `app/templates/core/painel_operacional.html` e `app/templates/colaboradores/vincular.html`. A rota do Painel retorna fragmento independente. `app/colaboradores/views.py:3054`.
-
-Ambas as cascas carregam o CSS comum na linha 17 e o JS de tabela em `app/templates/base.html:84`, `app/templates/base_app.html:78`. A escolha dinâmica pelo `base_tpl` existe em `app/core/context_processors.py:216`, porém essas telas não a usam. Prova de navegador nas duas cascas [nao verificado].
-
-## 31/12 01:18 · sessao b5e2fe1bcf72 · - · - · origem=Ronald (tmux)
-
-**Ausências** — os sete contadores permanecem links reais, com universo e filtros cumulativos já calculados em `app/ponto/views.py:2250–2265,2280–2330`. A alteração proposta usa os mesmos números, destinos e condições de seleção em dois quadros da peça compartilhada. `app/templates/ponto/ausencias.html:50–69`.
-
-**Peça compartilhada** — acrescentar opção booleana `pilula_link` condicionada a `href`, com elemento `<a>` completo, preservando o HTML emitido pelos ramos existentes. `app/templates/core/_barra_gestao.html:42–49,68`.
-
-**Achado de CSS** — o cabeçalho de Ausências tem fundo branco e `z-index:5`, definidos pelo estilo local, que vence o fundo `#f4f7fc` e `z-index:2` da classe comum. O hover global ainda é mais específico. `app/templates/ponto/ausencias.html:13`, `app/static/css/hasner-ponto.css:440–456`.
-
-**Testes afetados** — localizadores dos três números de efeito, número aprovado e efeito ativo em `app/core/tests/test_smoke_clique_ausencia_efeito.py:48–50`; identificação das âncoras pelo parser em `app/ponto/tests/test_ausencia_efeito_pelo_estado.py:57–79`. As asserções de contagem e identidade do universo permanecem pertinentes. `app/ponto/tests/test_ausencia_efeito_pelo_estado.py:432–449`.
-
-**O122** — igualdade exata nos contextos Holerite e exaustivo, mais caracterização histórica dos bytes e comparação de estilo computado no Painel. A opção de link exige caso positivo próprio, pois os contextos existentes não a exercitam. `app/colaboradores/tests/test_o122_etapa0_barra_e_a_mesma.py:225–289,404–441,475–535`.
-
-Estimativa de 23–28 linhas de produto em Ausências, 4–8 na opção da peça e cinco alterações de localizador nos testes existentes [nao verificado]. Medidas reais do navegador e dados de produção [nao verificado]. [nao verificado]
-
-Relatório detalhado, incluindo referências individuais dos sete contadores e dos testes, enviado à sessão principal. [nao verificado]
-
-_9077 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9079 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
