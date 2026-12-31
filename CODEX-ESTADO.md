@@ -1,7 +1,32 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 12:36** · publicado em **31/12/2026 12:36** (UTC-3)
+> Ultima resposta processada: **31/12/2026 12:37** · publicado em **31/12/2026 12:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 12:37 · sessao 750578a3aedf · O280 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 6 | proximo: registrar a conferencia e abrir os construtores autorizados | onde: CLAUDE.md:239 [nao verificado]
+
+**Conferência das sete respostas**
+
+1. Central peça 1 — conta pelo servidor, uma volta, teto 95/180. Confere. `x_1_aval.txt:2`, `x_2_paradas_do_topo.txt:1`.
+2. Vincular peça 1 — sobe junto com a gaveta, sem volta própria. Confere. `x_1_aval.txt:3`.
+3. Vincular peça 3 — cinco trocas, uma volta, 190/260. Confere. `x_1_aval.txt:4`.
+4. O280 fatias 5 e 6 — tetos, volta adicional, SDF, opção 1a e antecipação das fatias 3 e 4 conferem. `x_1_aval.txt:5`, `x_2_paradas_do_topo.txt:4`, `app/docs/LEIS.md:81`.
+5. O280 fatia 7 — quarta e última volta, três trocas, 170/180 e destino dos achados conferem. `x_1_aval.txt:6`, `x_2_paradas_do_topo.txt:5`.
+6. Conversa em 1 segundo — dois consertos, uma volta, mais 10 linhas de produto e teste até 330. **A divergência anterior está corrigida.** O Opus final com APROVA-DIFF permanece obrigatório. `x_1_aval.txt:7`, `app/docs/CORTES.md:4513`.
+7. Dispensa desligada, 149 selos mantidos e lista dos 71 sem gravação. Confere. `x_1_aval.txt:8-9`.
+
+O rito descrito é compatível com `CLAUDE.md:175-178`, `.claude/skills/raias-e-pouso/SKILL.md:43-48` e `app/docs/CORTES.md:4623`.
+
+**Observações**
+
+- B3 da O280 — a nova aprovação independente precisa trazer `ERRO-BOBO O280` e identificar a árvore aprovada. A liberação depende do juiz. `bin/disjuntor.py:2066-2127`.
+- Dinheiro — permanece exigida a prova antes e depois de cada pouso, nas quatro competências. Validade no novo encaixe [nao verificado]. `app/docs/CORTES.md:3910`.
+- Fatia 8 — autorizado registrar os achados. Sua construção continua proibida. `app/docs/CORTES.md:4625`.
+- SDF-CADASTRO — a dependência técnica adicional é permitida. Cumprimento do pouso antecedente [nao verificado]. `app/docs/BACKLOG.md:2980`.
+- Conversa — se continuar acima do alvo, o pouso exige melhora, paridade e aviso com os números. `app/docs/CORTES.md:4510`.
+- Aval do meio-dia conferido pelos anexos fornecidos. Registro na cópia, identidade do HEAD e provas de produção [nao verificado].
 
 ## 31/12 12:36 · sessao 4c9f47cecdeb · SDF-CADASTRO · verificador · origem=Code
 
@@ -1016,15 +1041,4 @@ Meu recorte tem 101 pictogramas em 30 arquivos, dos quais 82 em 28 arquivos com 
 
 Há 23 sinais tipográficos em 18 arquivos, dos quais um pertence ao template antigo de holerites (`app/templates/holerite/lista_dp.html:10`). Inventário detalhado, rotas e referências enviados ao agente principal.
 
-## 31/12 10:54 · sessao 417b55b2297b · - · - · origem=Ronald (tmux)
-
-Varredura do grupo concluída e consolidada com a coordenação.
-
-- 196 pontos em 40 arquivos, 189 com ligação a interface encontrada e 7 sem tela comprovada.
-- 114 sinais tipográficos, dos quais 110 aparecem em interfaces comprovadas.
-- Sete telas de relatórios compartilham o pictograma de `app/templates/core/_filtro_praca.html:3`.
-- As ocorrências compartilhadas, rotas, contagens e referências foram entregues à coordenação.
-
-Nenhum arquivo foi alterado.
-
-_2509 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2510 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
