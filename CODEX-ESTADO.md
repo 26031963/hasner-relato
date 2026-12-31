@@ -1,7 +1,232 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 05:03** · publicado em **31/12/2026 05:06** (UTC-3)
+> Ultima resposta processada: **31/12/2026 05:07** · publicado em **31/12/2026 05:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 05:07 · sessao 57b5593cf2df · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 2 | proximo: devolver ao Ronald para decisão após a segunda volta | onde: app/templates/colaboradores/partials/painel_situacional.html:78
+
+## 1. Os três bloqueios anteriores
+
+- **B1 — Parcialmente curado.** A paginação conserva a capacidade quando Saúde é escondida depois de uma medição válida. Continua errada quando a primeira medição acontece com a aba escondida. `app/templates/colaboradores/partials/painel_situacional.html:78-94`
+- **B2 — Curado para a lista atual.** O teste de navegador lê a L13 e executa as provas correspondentes. As três telas atuais continuam obrigatórias. `app/core/tests/test_modelo_da_casa.py:90-95`
+- **B3 — Curado.** O registro entregue em x_5 cobre os 20 destinos restantes dos 23 do menu e as seis medidas solicitadas. O universo confere com `app/templates/base.html:129-269`.
+
+## 2. Bloqueios remanescentes
+
+**B1 — Capacidade da página antes da primeira medição visível.**
+
+Refiz o caminho por leitura do código.
+
+1. Na página 2, existe uma capacidade anteriormente calculada.
+2. Disponibilidade esconde Saúde.
+3. O lote chega, o listener reaplica os filtros conservando a página e utiliza `ultimaPorPagina`.
+4. Ao retornar à Saúde, permanecem a página e a capacidade anteriores.
+
+Esse caminho está curado. `app/templates/colaboradores/partials/painel_situacional.html:81,117-147,258-259`
+
+Entretanto, se a primeira medição acontecer enquanto Saúde estiver escondida, a capacidade será o valor inicial **20**, independentemente da altura disponível. O botão Saúde apenas mostra a aba, sem recalcular a paginação. A mesma situação pode ocorrer quando a gaveta é fechada durante o carregamento. `app/templates/colaboradores/partials/painel_situacional.html:78-81,258`, `app/templates/colaboradores/partials/botao_painel_situacional.html:38-45`
+
+O teste novo dispara novamente o evento de troca com Saúde escondida, mas o lote já foi inserido e a capacidade já foi medida anteriormente. O caso inicial permanece descoberto. `app/core/tests/test_modelo_da_casa.py:120-131`
+
+**B2 — O universo publicado no rótulo pode ficar desatualizado após recarregar o trecho.** [nao verificado]
+
+O `__pfWired` impede uma segunda instalação do script. Portanto, a função antiga e sua variável `ultimaPorPagina` continuam vivas. Uma nova medição visível atualiza corretamente essa variável. `app/templates/colaboradores/partials/painel_situacional.html:24-25,78-94,220`
+
+Porém, o mesmo mecanismo conserva `__psTotalServidor` da primeira resposta. Se o gestor mudar para outro universo enquanto ainda existem lotes a carregar, o rótulo utiliza o total anterior. O novo total vem no HTML, mas sua atribuição fica dentro do script que deixou de executar. É um defeito preexistente, demonstrável no caminho do recarregamento e diretamente relacionado ao rótulo exigido pelo aval. `app/colaboradores/views.py:3059-3076`, `app/templates/colaboradores/partials/painel_situacional.html:99,152-155,183-187,220`
+
+Ambos se enquadram no princípio de bloqueio por bug no caminho e dado incorreto. `CLAUDE.md:166-169`
+
+## 3. Altura e largura da tabela
+
+- **Primeira linha escondida pela paginação.** A alternativa lê a altura declarada da célula, 28 px, com `box-sizing: border-box`. O cabeçalho também declara 28 px e sua altura efetiva é medida separadamente. A solução é coerente nas duas larguras. A igualdade efetivamente renderizada [nao verificado]. `app/static/css/hasner-ponto.css:435-460`, `app/templates/colaboradores/partials/painel_situacional.html:83-94`
+- **Empresa a 30%.** A tabela usa distribuição automática, com reticências e título contendo o nome completo da empresa. A prova a 1366 verifica largura da tabela e dos contêineres na inicial e em Vincular. A prova a 1920 verifica somente o limite superior de 35% para Empresa. `app/static/css/hasner-ponto.css:427-468`, `app/templates/colaboradores/partials/_ps_linha.html:9`, `app/core/tests/test_modelo_da_casa.py:133-138`
+- Eventuais cortes nas demais células e ausência efetiva de nova rolagem nas três gavetas [nao verificado]. O teste existente cobre somente a inicial e Vincular. `app/core/tests/test_modelo_da_casa.py:134-136`
+
+## 4. Trava da L13
+
+A inclusão direta de uma tela desconhecida na lista provoca `KeyError`. A lista vazia mantém as três provas obrigatórias. Nenhuma das três desaparece com qualquer combinação dos nomes atualmente aceitos. `app/docs/LEIS-UI.md:222`, `app/core/tests/test_modelo_da_casa.py:21,27-31,90-95,153-155`
+
+Existe uma ressalva para a expansão futura, registrada na fila abaixo.
+
+## 5. Proibido e Pronto
+
+### Proibido
+
+| Cláusula do aval | Conferência |
+|---|---|
+| Desenho novo | As alterações correspondem às peças autorizadas. `app/templates/ponto/ausencias.html:31-68`, `app/templates/colaboradores/partials/painel_situacional.html:231-254,288-301` |
+| Número, filtro, ordem, endereço, texto ou direito | Os contadores mantêm universo, valores, destinos e rótulos. Há os dois bloqueios relativos à paginação e ao rótulo do Painel. `app/ponto/views.py:2255-2265,2320-2329,2363-2378` |
+| PDF, menu do alto, aplicativo, motor ou migration | Nenhuma alteração nesses componentes consta do x_2. Conferência independente do diff completo [nao verificado]. |
+| Aparência de outra tela | As classes novas estão empregadas nas três telas autorizadas. A gaveta compartilha o trecho do Painel. `app/static/css/hasner-ponto.css:342-348,427-468`, `app/templates/colaboradores/partials/botao_painel_situacional.html:29-30` |
+
+### Pronto
+
+| Entrega | Situação |
+|---|---|
+| Caso de origem a 1920 e 1366 | Medidas previstas nas duas larguras. A comparação da paginação antes e depois está restrita a 1920. `app/core/tests/test_modelo_da_casa.py:65-79,118-131` |
+| Tab e Enter pelos sete contadores | Teste entregue, com conferência de destino e número. `app/core/tests/test_modelo_da_casa.py:97-105` |
+| Barra das outras telas byte a byte | Retrato O122 preservado no diff fornecido. Provas existentes e nova prova da opção de link. `app/colaboradores/tests/test_o122_etapa0_barra_e_a_mesma.py:522-535`, `app/core/tests/test_modelo_da_casa.py:143-151` |
+| Dois testes antigos de Ausências | Alterações restritas à localização dos contadores. `app/core/tests/test_smoke_clique_ausencia_efeito.py:48-50`, `app/ponto/tests/test_ausencia_efeito_pelo_estado.py:42,57-58` |
+
+Fora das pendências expressamente excluídas, falta cobrir a primeira paginação escondida, o recarregamento com outro universo e completar o caso da paginação a 1366. `app/core/tests/test_modelo_da_casa.py:118-131`
+
+A subida prévia da fatia da Central e a separação dos commits exigida pelo aval [nao verificado]. [nao verificado]
+
+## 6. Teto
+
+Recontagem das linhas acrescentadas no x_2, incluindo a segunda volta.
+
+| Produto | Linhas | Referência |
+|---|---:|---|
+| View de Ausências | 19 | `app/ponto/views.py:2363-2396` |
+| CSS | 17 | `app/static/css/hasner-ponto.css:342-468` |
+| Central | 8 | `app/templates/chamados/painel_gestao.html:147-205` |
+| Linha do Painel | 10 | `app/templates/colaboradores/partials/_ps_linha.html:5-20` |
+| Painel | 22 | `app/templates/colaboradores/partials/painel_situacional.html:78-301` |
+| Barra | 3 | `app/templates/core/_barra_gestao.html:17-69` |
+| Inicial | 1 | `app/templates/core/dashboard2.html:99` |
+| Ausências | 8 | `app/templates/ponto/ausencias.html:31-68` |
+| **Total** | **88** | |
+
+- **Teste:** 155 + 3 + 2 = **160 linhas**. `app/core/tests/test_modelo_da_casa.py:155`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:48-50`, `app/ponto/tests/test_ausencia_efeito_pelo_estado.py:42,57`
+- **Lei:** 13 linhas acrescentadas, incluindo a linha em branco. `app/docs/LEIS-UI.md:215-227`
+
+A conta entregue confere com o material fornecido. Restam 12 linhas de produto e nenhuma de teste. A correspondência independente com o hash [nao verificado]. [nao verificado]
+
+## 7. Fila
+
+- **F1 — Medidas locais preexistentes.** Permanecem nas peças das três telas que ficaram fora desta fatia. `app/templates/ponto/ausencias.html:33`, `app/templates/chamados/painel_gestao.html:281`, `app/templates/core/dashboard2.html:254`
+- **F2 — Expansão da guarda da L13.** Uma futura tela cadastrada equivocadamente com o método de outra seria aceita, pois a união usa o método como chave e elimina duplicidades. A lista atual tem três provas distintas e apenas um alias legítimo de Ausências. `app/core/tests/test_modelo_da_casa.py:21,31,92-95`
+
+PERGUNTAS DE LEI: 0
+
+## 31/12 05:07 · sessao 53fb604bdb27 · VINCULAR-UI · leitura · origem=Code
+
+RESUMO: mesma classe nas duas leituras, teto de voltas esgotado | proximo: encerrar o passo 2 pela saída existente e devolver a decisão ao Ronald | onde: CLAUDE.md:231
+
+## 1. MESMA CLASSE?
+
+**Sim, nas três classes.** O LAÇO por classe está acionado. As duas leituras também apontam o mesmo arquivo e mantêm quatro bloqueios. `CLAUDE.md:216-228`
+
+| Classe | Trecho de x_1 | Trecho de x_2 |
+|---|---|---|
+| Lista relida pela página | “A releitura do fechamento anterior pode atingir a nova gaveta.” `app/templates/colaboradores/vincular.html:110-123` | “Um segundo POST pode perder seu alvo” e “A página canônica fica desatualizada.” `app/templates/colaboradores/vincular.html:119-158` |
+| Folga | “A releitura da folga introduz perda de edição.” `app/templates/colaboradores/vincular.html:129-141` | “A gaveta mostra informação anterior à gravação.” `app/templates/colaboradores/vincular.html:145-149` |
+| Esc | “Fica uma gaveta vazia.” `app/templates/colaboradores/partials/agenda_edit_dia.html:144-160` | “Esc volta a deixar gaveta vazia após editar.” `app/templates/colaboradores/partials/agenda_edit_dia.html:217-233` |
+
+A volta corrigiu manifestações particulares das três classes. As classes sobreviveram. `x_2_leitura_2.md`, seção 1.
+
+## 2. IMPACTO
+
+**0 colaboradores afetados no cálculo, 0 minutos, nenhuma competência, nenhum dinheiro.** É uma intervenção de apresentação pedida expressamente pelo dono. `app/docs/CORTES.md:4102,4113`
+
+O público informado é RH e supervisão. A entrada efetiva exige a permissão de editar cadastro. A quantidade de usuários atingidos em produção é [nao verificado]. `app/colaboradores/views.py:91-95`
+
+| Bloqueio de x_2 | Consequência |
+|---|---|
+| 1. Segundo POST perde o alvo | A gravação pode terminar corretamente e a atualização visual falhar. `app/colaboradores/views.py:429-463` |
+| 2. Página canônica | Lista e endereço divergem. `app/colaboradores/views.py:120,140-156` |
+| 3. Folga | Histórico, agenda e apresentação da recusa podem mostrar informação desatualizada. `app/colaboradores/views.py:269-309,328-346` |
+| 4. Esc | A gaveta permanece vazia após fechar o editor. `app/templates/colaboradores/partials/agenda_edit_dia.html:144-160,217-235` |
+
+Nenhum dos quatro demonstra gravação incorreta. Recarregar a página recupera a apresentação a partir do banco. Uma eventual decisão humana equivocada por informação desatualizada é [nao verificado].
+
+O impacto permite reduzir o escopo, mas os bloqueios de regressão continuam valendo pelo PRINCÍPIO. `CLAUDE.md:166-174,250-253`
+
+## 3. CONTRADIÇÃO NA FOLGA
+
+Antes do passo 2, a folga atualizava localmente o calendário escolhido, enviava a gravação e recebia o aviso. O painel fixo permanecia montado, inclusive quando havia uma data digitada. Seu carregador reagia à troca da linha, e a folga não trocava a linha. `x_4_passo2_produto.diff`, trecho retirado de `app/templates/colaboradores/vincular.html` e `app/templates/colaboradores/partials/painel_vinculo.html:200-226`
+
+O item (5) exige preservar datas, perguntas, gravações e recusas. O item (6) acrescenta a obrigação de mostrar o gravado depois de salvar. `app/docs/CORTES.md:4110-4111`
+
+O comportamento mínimo que atende aos dois é:
+
+- Sem edição pendente, reler toda a gaveta após a gravação.
+- Com edição pendente, conservar os campos digitados e atualizar somente as informações gravadas, especialmente histórico e agenda compacta.
+- Na recusa, manter o aviso e preservar as demais edições, distinguindo o calendário tentado daquele efetivamente gravado.
+
+Essas informações já são produzidas pela porta do painel. `app/colaboradores/views.py:314-346`, `app/templates/colaboradores/partials/painel_vinculo.html:51-85,200-259`
+
+Deixar histórico e agenda para a próxima abertura preserva o comportamento anterior, mas atende apenas parcialmente ao novo item (6). `app/docs/CORTES.md:4111`
+
+## 4. O DESENHO MENOR
+
+### a. Recarregar a página
+
+É uma simplificação adequada para o fechamento da gaveta. A página já reconstrói lista, barra e endereço canônico a partir do mesmo conjunto de dados. `app/colaboradores/views.py:117-156`
+
+| Caso | Resultado da hipótese |
+|---|---|
+| Página 2 deixa de existir | **Resolve.** A view entrega a página válida e o documento completo corrige o endereço. `app/colaboradores/views.py:120,140-156`, `app/templates/colaboradores/vincular.html:63-68` |
+| Busca atrasada | **Resolve parcialmente.** A resposta antiga perde o documento onde faria a troca, mas a busca pode interferir antes da recarga. O texto digitado cujo endereço ainda não foi atualizado também pode se perder. `app/templates/core/_filtro_campos.html:141-144`, `app/templates/colaboradores/vincular.html:23-24` |
+| Dois POSTs seguidos | **Resolve ao esperar os dois terminarem.** É necessário contar os pedidos pendentes, inclusive quando o formulário emissor já saiu da gaveta. `app/templates/colaboradores/vincular.html:133-151` |
+| Pessoa deixou de caber no filtro | **Resolve.** O filtro é aplicado novamente sobre o dado gravado após o fechamento. `app/colaboradores/views.py:117-120` |
+
+A troca manual do `tbody` pode sair. Ainda é necessário lembrar que houve gravação enquanto outra gaveta está aberta. Essa informação é indispensável para decidir pela recarga no último fechamento. A barra também continua precisando de proteção contra respostas antigas. `app/templates/colaboradores/vincular.html:111-158`
+
+Há uma corrida restante antes da recarga. A busca possui uma troca independente do `tbody` e pode remover a linha que um POST usa como alvo. `app/templates/colaboradores/vincular.html:23-24`, `app/templates/colaboradores/partials/painel_vinculo.html:128-130,152-154`
+
+**O que se perde na recarga**
+
+| Elemento | Efeito |
+|---|---|
+| Foco | A restauração existente trata posição e âncora. Foco exato do campo restaurado é [nao verificado]. `app/templates/core/_posicao_volta.html:116-142` |
+| Posição da lista | A caixa atual carece de `id` e `data-volta-scroll`. É preciso identificá-la e passar suas coordenadas ao mecanismo existente. `app/templates/colaboradores/vincular.html:44`, `app/templates/core/_posicao_volta.html:40-44,90-95,124-130` |
+| Aviso | O aviso é um elemento transitório do documento e desaparece na recarga. Isso importa especialmente se houver uma gravação recusada depois de outra bem-sucedida. `app/templates/core/_dialogo.html:23-42` |
+| Filtro no endereço | Permanece, com correção da página quando necessária. Busca ainda digitada e não incorporada ao endereço pode se perder. `app/templates/colaboradores/vincular.html:63-82` |
+
+A casa já restaura a posição quando recebe `_posicao_volta`. Uma recarga simples, sozinha, não aciona essa captura. `app/templates/core/_posicao_volta.html:8-21,40,144-162`
+
+### b. Folga
+
+A hipótese resolve o caso sem rascunho. Com rascunho, sobra a exigência de atualização imediata do histórico e da agenda, além da apresentação da recusa. `app/docs/CORTES.md:4111`, `app/templates/colaboradores/partials/painel_vinculo.html:51-85,233-259`
+
+Detectar apenas a data digitada também seria insuficiente. Existem seleção de posto, escala, fase e data declarada. `app/templates/colaboradores/partials/painel_vinculo.html:132-184`, `app/templates/colaboradores/partials/_fase_12x36.html:34-57`
+
+### c. Esc
+
+**Resolve a causa identificada.** O editor deve ser substituído no mesmo pai e na mesma posição, preservando a distinção entre editor dentro da gaveta e editor sobre a agenda. Convém também conferir se aquele editor ainda existe quando a resposta chega. `app/templates/colaboradores/partials/agenda_edit_dia.html:144-151,217-235`
+
+**Veredito do desenho:** menor que o atual, porém ainda incompleto para a classe inteira. Restam a busca concorrente, a apresentação da folga com rascunho e a confirmação das gravações em trânsito. A L-110 exige casos com os resultados determinados pelo aval antes da construção. `app/docs/LEIS.md:138`, `app/docs/CORTES.md:4110-4111`
+
+## 5. CONTA
+
+Estimativa de linhas para a hipótese do item 4, sem construir.
+
+| Arquivo | Entram | Saem |
+|---|---:|---:|
+| `app/templates/colaboradores/vincular.html:88-159` — recarga, posição, pedidos pendentes, barra e rascunho | 30–36 | 17–20 |
+| `app/templates/colaboradores/partials/agenda_edit_dia.html:217-235` — posição do editor | 4–6 | 2–3 |
+| `app/templates/core/_posicao_volta.html:116-162` — reutilização | 0 | 0 |
+| `app/colaboradores/views.py:117-156` — reutilização | 0 | 0 |
+| **Produto** | **34–42** | **19–23** |
+| `app/colaboradores/tests/test_vincular_ui_gaveta.py:19-109,148-196` — adaptação à recarga e cobertura dos bloqueios | **40–55** | **20–25** |
+
+Considerando as linhas retiradas que haviam entrado no próprio passo 2:
+
+- **Produto:** estimados 106–117 de 120 para a hipótese. A atualização seletiva da folga com rascunho ainda consumiria parte desse espaço.
+- **Testes:** estimados 215–235 de 200. A sonda precisa inclusive distinguir a primeira abertura da página recarregada, pois é injetada novamente em cada GET completo. `app/core/tests/navegador_com_portas.py:129-134`
+
+O saldo informado é 92/120 e 200/200. A medição definitiva do novo desenho permanece [nao verificado].
+
+**O conjunto não tem cabimento demonstrado no teto**, sobretudo pelas provas necessárias. `app/docs/CORTES.md:4115-4118`
+
+## 6. DECISÃO
+
+**DECIDIDO PELA LEI — CLAUDE.md:231-234,270-281. Encerrar o passo 2 pela saída existente, sujeito à decisão do dono.**
+
+O painel fixo é a saída anterior disponível, e o passo 1 tem pouso separado. A volta autorizada foi consumida. A MENOS-E-MAIS favorece conservar a saída funcional diante desse custo de coordenação e do impacto exclusivamente visual. `CLAUDE.md:179-183`, `app/docs/CORTES.md:4100,4116`
+
+**Pergunta ao Ronald**
+
+A gaveta já consumiu sua única volta e ainda tem quatro bloqueios de tela. `app/docs/CORTES.md:4116`  
+A) Reduzir o passo 2 à correção do estado do aplicativo, conservando o painel fixo. Custo de adiar a gaveta e validar o recorte. `app/docs/CORTES.md:4110-4111`  
+B) Encerrar o passo 2 e orientar o RH a recarregar a tela quando necessário. Custo de conviver com os defeitos visuais anteriores. `CLAUDE.md:270-272`  
+Recomendo B. A retomada da gaveta pode receber outro aval, com teto próprio. `CLAUDE.md:277-281`
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 05:03 · sessao b66a727dd902 · VINCULAR-UI · verificador · origem=Code
 
@@ -1223,163 +1448,4 @@ A certificação dos REDs e mutantes pelo Code e a medição dos 1900 px permane
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 01:57 · sessao f5e9dac5dca8 · NUNCA-BATEU-NA-FOLHA · leitura · origem=Code
-
-RESUMO: achado | proximo: A — encerrar B1 e conferir os demais portões | onde: app/folha/views_retrato.py:171
-
-## 1. MESMA CLASSE? Sim.
-
-- **Primeiro laudo:** “A lista pode publicar a C5 de empresa excluída do universo visível.” `x_2_leitura_1.md:5`
-- **Segundo laudo:** “A volta fechou a consulta da C5 às empresas invisíveis, mas deixou um caminho para publicar a marca numa foto de empresa invisível.” `x_1_leitura_2.md:5`
-
-A classe permanece a mesma, embora a cobertura C5 agora venha da empresa visível. O LACO foi corretamente disparado pela regra “sim = mesmo rito antes de qualquer construtor novo, mesmo com arquivo diferente”. `CLAUDE.md:222-227`
-
-## 2. O que a pessoa vê?
-
-**A linha de A já aparecia antes da obra.** A seleção por URL ou preferência consulta diretamente a empresa pelo identificador. A foto é buscada pela empresa selecionada. A obra acrescenta a marca C5 depois da leitura das linhas. `app/folha/views_retrato.py:163-174,202-210`
-
-Há uma inconsistência anterior no seletor. A foto de A pode aparecer enquanto A está ausente das opções do menu, cuja primeira opção é Todas as empresas. `app/templates/folha/_gestao_empresa.html:6-7`
-
-**Admin é o responsável verdadeiro**, nas condições de cobertura do caso descrito. A C5 encontra os dias da pessoa pelo cadastro atual em B. A marca exige que todos os dias passados sem porta estejam cobertos e utiliza a ação da própria C5. `app/escala/services/cadastro_realidade.py:166-176`; `app/folha/retrato_folha.py:519-528`
-
-A frase é literalmente “Fazer a adesao ao app ou lancar a ausencia do dia”, com endereço `/colaboradores/%d/detalhe/` da própria pessoa. `app/escala/services/cadastro_realidade.py:19,829-831`
-
-A função `empresas_visiveis` declara literalmente:
-
-> Fonte unica de UI: dropdowns/filtros de empresa.
->
-> Esconde empresas de diagnostico (CNPJ 11222333*) e inativas.
-> Export, integracoes e logica interna NAO usam isto de proposito.
-
-`app/colaboradores/queries.py:83-88`
-
-É um filtro de apresentação. O direito de acesso à Folha é `ver_folha`, e o endereço da ficha exige `ver_cadastro`. `app/folha/views_gestao.py:31-34,342`; `app/colaboradores/views.py:566-571`
-
-A ausência do bloco **O que fazer** na gaveta quando a linha existe exclusivamente na foto de A também precede a obra. A gaveta procura a foto da empresa atual da pessoa. `app/colaboradores/views.py:1217-1224`; `app/colaboradores/tests/test_retrato_no_drawer.py:240-254`
-
-## 3. O PRINCÍPIO segura a subida?
-
-A lei determina literalmente:
-
-> O bloqueio do pouso se julga por achado. Bloqueia o achado que grava dinheiro errado, mexe em competencia exportada, corrompe ou mistura dado em silencio ou nao tem volta. Bloqueiam a regressao criada pela volta, o bug provado no caminho da fatia e a entrega obrigatoria ou o PRONTO da fatia nao cumpridos [nao verificado]
-
-`CLAUDE.md:166-168`
-
-| Critério | B1 residual |
-|---|---|
-| Dinheiro errado | **Não.** Marca transitória de apresentação. `app/folha/retrato_folha.py:513-529` |
-| Competência exportada | **Não.** O trecho lê células e fotos. `app/escala/services/cadastro_realidade.py:166-176` |
-| Dado corrompido ou misturado em silêncio | **Não.** A cobertura pertence à própria pessoa e as linhas são copiadas. `app/folha/retrato_folha.py:515,526-528` |
-| Regressão criada pela volta | **Não.** A seleção de A já existia. A mudança de responsável é expressamente autorizada. `app/folha/views_retrato.py:163-210`; `x_3_aval.txt:5-6` |
-| Bug provado no caminho | **Não.** As portas demonstram a possibilidade de transferência, desativação e leitura da foto antiga. O responsável publicado continua correto. `app/colaboradores/views.py:600,640,1681-1682`; `app/folha/retrato_folha.py:526-528` |
-| Entrega obrigatória descumprida por B1 | **Não.** O predicado autorizado está implementado e o caso de origem tem teste escrito. `x_3_aval.txt:4-6`; `app/folha/tests/test_gestao_folha.py:120-134` |
-
-A exigência de “reproducao por porta de producao ou por dado real” pressupõe a demonstração de um bug. A existência do caminho, por si, não demonstra erro da nova classificação. `CLAUDE.md:169-171`
-
-Suite verde, fotografias do aceite e PRONTO após o pouso [nao verificado]. [nao verificado]
-
-## 4. DECISÃO A — Não segura
-
-**DECIDIDO PELA LEI CLAUDE.md:166-174 — encerrar B1 | contestavel**
-
-Nada a corrigir nesta obra quanto a B1. O aval manda publicar Admin quando a C5 cobre os dias da pessoa. `x_3_aval.txt:5`
-
-Restringir a seleção à empresa visível faria a tela abrir outra empresa quando A estivesse guardada na preferência. O próprio fallback escolheria `_emps[0]`. Essa alteração extrapola a entrega autorizada. `app/folha/views_retrato.py:171-174`; `x_3_aval.txt:5-8`
-
-Aplica-se “ESCOPO DO AVAL E' LITERAL” (`CLAUDE.md:31`) e, para eventual correção independente do seletor, “Achado fora do marco segue o ESMERIL” (`CLAUDE.md:172`).
-
-## 5. LACO-MEDE-IMPACTO
-
-A medida de hoje demonstra ausência do caso residual no universo observado:
-
-| Competência | Linhas | Transferidos | Transferidos na C5 |
-|---|---:|---:|---:|
-| 01/2027 | 606 | 0 | 0 |
-| 12/2026 | 625 | 0 | 0 |
-
-`x_5_medida_de_hoje.txt:7-14`
-
-Além disso, existem **zero fotos de empresas invisíveis em todas as competências**. Portanto, zero pessoas atingidas pelo B1 residual no dado fornecido. `x_5_medida_de_hoje.txt:3-5`
-
-**A medida basta para dimensionar o residual, mas não certifica integralmente a LACO-MEDE-IMPACTO.** A lei exige “pela funcao real, em colabs e minutos por competencia” (`CLAUDE.md:250-253`) e “Colabs e dias medidos pela funcao real, e minutos por comp” (`CLAUDE.md:263`).
-
-As 26 pessoas na C5 não representam necessariamente 26 mudanças de responsável. A execução do predicado completo, os dias e minutos por competência [nao verificado]. O impacto original de 19 colaboradores e zero minutos consta do aval anterior. `x_3_aval.txt:3`
-
-PERGUNTAS DE LEI: 0
-
-## 31/12 01:53 · sessao 8764378c6f20 · NUNCA-BATEU-NA-FOLHA · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 2 | proximo: restringir a empresa escolhida ao universo visível | onde: app/folha/views_retrato.py:169
-
-## 1. B1 e B2
-
-**B1 — Ainda bloqueia.** A volta fechou a consulta da C5 às empresas invisíveis, mas deixou um caminho para publicar a marca numa foto de empresa invisível.
-
-- A pessoa foi transferida de A para B, conservando temporariamente sua linha na foto de A. `app/colaboradores/views.py:1681-1682`
-- A torna-se inativa. `app/colaboradores/views.py:600,640`
-- A URL ou preferência ainda seleciona A diretamente, fora de `empresas_visiveis()`. `app/folha/views_retrato.py:162-174`
-- A foto de A entra na lista e recebe a cobertura C5 da empresa B, que continua visível. A marca cruza pelo identificador da pessoa. `app/folha/views_retrato.py:203-210`; `app/folha/retrato_folha.py:524-528`
-
-Esse caminho permanece aberto pela volta. Ocorrência em produção [nao verificado].
-
-**B2 — Curado.** Com A escolhida ou Todas, a mesma linha coberta pela C5 diz Admin. O teste passou a exigir precisamente isso. `app/folha/views_retrato.py:210`; `app/folha/tests/test_gestao_folha.py:151-159`
-
-A gaveta procura a foto de B. Se a pessoa ainda consta exclusivamente na foto de A, o bloco **O que fazer** não aparece. Não publica um responsável contraditório. É comportamento anterior, expressamente coberto pelo contrato da gaveta. `app/colaboradores/views.py:1217-1224`; `app/templates/colaboradores/partials/painel_colaborador.html:26`; `app/colaboradores/tests/test_retrato_no_drawer.py:239-256`
-
-## 2. Custo da leitura
-
-Com quatro empresas visíveis e pelo menos uma candidata:
-
-| Operação | Consultas adicionais |
-|---|---:|
-| Empresas | 1 |
-| Células | 4 |
-| Desligados em lote | Até 4 |
-| **Total C5** | **Até 9** |
-
-São até **6 consultas a mais** em relação à leitura de uma única empresa. O aumento pesa especialmente na Folha com empresa individual selecionada, inclusive nas cargas dos fragmentos. `app/escala/services/cadastro_realidade.py:166-176`; `app/colaboradores/services/desligamento.py:48-56`; `app/folha/views_gestao.py:260-262,355-373`
-
-`linhas_do_retrato` permanece com uma leitura por foto, e `marcar_c5` com uma chamada por carga. A C5 é consultada uma vez quando há candidatas e zero quando não há. `app/folha/views_retrato.py:204-210`; `app/folha/retrato_folha.py:513-529`
-
-Quantidade efetiva de consultas e latência [nao verificado].
-
-## 3. A volta
-
-Além da mudança do recorte, houve três alterações nos testes. [nao verificado]
-
-- Condensação das asserções do teste B/C, preservando os resultados esperados. `app/folha/tests/test_gestao_folha.py:136-140`
-- Teste de transferência com A e Todas, conferindo responsáveis e leitura única. `app/folha/tests/test_gestao_folha.py:151-162`
-- Correção de `abrir_gaveta`, que recebe `rf.marcar_c5`. `app/folha/tests/test_os6_botao_do_dia_c5.py:31`
-
-A função é verdadeira. `rf` é construído executando a fonte de `retrato_folha.py`. O teste C6 reutiliza o auxiliar corrigido. `app/folha/tests/test_os6_botao_do_dia_c2.py:54`; `app/chamados/tests/test_e3_r3_c4_sem_banco.py:27-30`; `app/folha/tests/test_os6_botao_do_dia_c6.py:128`
-
-## 4. Fila
-
-| Item anterior | Situação |
-|---|---|
-| F1 — Discriminação dos avisos cadastrais no resumo | Fila. Os avisos permanecem no detalhamento diário. `app/folha/retrato_folha.py:1282-1290,1346-1363` |
-| F2 — Auxiliar sem `marcar_c5` | Curado. `app/folha/tests/test_os6_botao_do_dia_c5.py:31` |
-| F3 — Cobertura insuficiente dos testes | Fila. A transferência ganhou cobertura, restando os demais defeitos apontados. `app/folha/tests/test_gestao_folha.py:92-185` |
-
-A medida fornecida indica **18 saem, 1 fica**. Fica `col304`, com quatro dias fora da cobertura e motivo `furo_espelho`. `x_6_medida.txt:8-29`
-
-Pista, fotos, suíte e resultado após o pouso [nao verificado]. [nao verificado]
-
-## 5. Proibido do aval, literalmente
-
-> Proibido: gravar decisao; criar pergunta para quem nunca usou o app; mexer em resolver_dia_oferecido; motor.
-
-`x_2_aval.txt:12`
-
-- **Gravar decisao:** marca transitória em cópia. `app/folha/retrato_folha.py:515-529`
-- **Criar pergunta para quem nunca usou o app:** somente leitura da C5. `app/escala/services/cadastro_realidade.py:166-176`
-- **Mexer em resolver_dia_oferecido:** fora do diff fornecido. `app/colaboradores/services/calendario.py:101`
-- **Motor:** leitura dos vereditos lavrados. `app/escala/services/cadastro_realidade.py:169-171`
-
-O bloqueio residual de B1 enquadra-se no bug pelo caminho da fatia, conforme `CLAUDE.md:166-171`.
-
-Nota de leitura — excedi a janela solicitada em `app/folha/tests/test_gestao_folha.py:28-180`, sem justificativa prévia.
-
-PERGUNTAS DE LEI: 0
-
-_9088 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9090 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
