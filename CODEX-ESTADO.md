@@ -1,7 +1,121 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 02:13** · publicado em **31/12/2026 02:15** (UTC-3)
+> Ultima resposta processada: **31/12/2026 02:25** · publicado em **31/12/2026 02:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 02:25 · sessao cdc80627ac92 · PILULA-UMA-MEDIDA · leitura · origem=Code
+
+RESUMO: bloqueia 2 | proximo: B1 B devolver ao dono pela volta esgotada; B2 B completar a prova sem nova construção; B3 A registrar na fila | onde: app/templates/core/config/contas_setores.html:45
+
+## 1. MESMA CLASSE? SIM.
+
+| Classe | Primeiro laudo | Segundo laudo |
+|---|---|---|
+| Forma | “Mudança de forma.” `x_2_leitura_1.md:5` | “Mudança de forma — parcialmente curado.” `x_1_leitura_2.md:5` |
+| Medida | “testemunha em janela diferente da origem.” `x_2_leitura_1.md:7` | “Janela errada — curado na origem da janela.” `x_1_leitura_2.md:9` |
+| Guarda | “guarda incompleta.” `x_2_leitura_1.md:9` | “Guarda incompleta — parcialmente curado.” `x_1_leitura_2.md:11` |
+
+Dispara o LACO por CLASSE, mesmo com a queda de cinco para três bloqueios e a mudança do arquivo indicado no resumo. A lei diz “sim = mesmo rito antes de qualquer construtor novo, mesmo com arquivo diferente”. `CLAUDE.md:222-226`
+
+O impacto declarado pelo dono é de **0 colabs, 0 minutos, nenhuma competência**, com mudança de aparência expressamente solicitada. A medição independente do impacto em produção permanece [nao verificado]. `x_3_avais.txt:3`, `x_3_avais.txt:10`
+
+## 2. B1 — Contas e setores
+
+**(a) Folga lateral: autorizada.** O item (1) manda literalmente “folga lateral de 10 px”. A passagem de 12 para 10 px cumpre a medida única. A exceção do item (2) preserva o comportamento dos textos que precisam quebrar linha. `x_3_avais.txt:5-6`, `x_6_trechos.txt:2`, `app/static/css/hasner-ponto.css:538`
+
+**(b) Gaveta de módulo: autorizada.** Bloqueada e Acesso integral são pílulas comuns naquele contexto. Estavam fora do seletor da exceção anterior e recebem a medida geral. Em largura insuficiente, continuam podendo quebrar linha e crescer pela regra central. `x_6_trechos.txt:6`, `app/templates/core/config/_contas_setores_modulo.html:4`, `:30-31`, `app/static/css/hasner-ponto.css:538`
+
+**(c) Aviso superior: há mudança de alinhamento.** A regra nova acrescenta `align-items:center` ao aviso, que já era `inline-flex` com altura mínima de 30 px. `app/templates/core/config/contas_setores.html:45`, `app/static/css/hasner-ponto.css:538`
+
+- Uma linha de 11 px com `line-height:1.3` ocupa 14,3 px. Descontada a borda, a centralização pode deslocar verticalmente a linha em aproximadamente 6,85 px.
+- Duas linhas ocupam 28,6 px. A altura automática absorve o conteúdo e praticamente elimina a diferença de alinhamento.
+
+São consequências calculadas das declarações CSS. A diferença efetivamente renderizada permanece [nao verificado]. `x_6_trechos.txt:2-8`, `app/templates/core/config/contas_setores.html:45`
+
+**Decisão B1 — B, restrito ao alinhamento do aviso.** O aval determinou que aquele texto “segue como esta”. A L12 também determina “Obra que nao pediu mudanca de aparencia nao muda letra, tamanho nem cor”. A preservação específica do aviso prevalece nesse ponto. `x_3_avais.txt:6`, `app/docs/LEIS-UI.md:203-206`
+
+Cura mínima proposta:
+
+- `app/templates/core/config/contas_setores.html:45` — acrescentar `align-items:stretch;` ao estilo existente. Uma linha de produto substituída.
+- `app/core/tests/test_pilula_uma_medida.py:23` — acrescentar a mesma declaração ao literal `EXCECAO_AVISO`. Uma linha de teste substituída.
+
+A cura exige nova volta, portanto depende do dono. `x_3_avais.txt:13`
+
+## 3. B2 — Medida a 1.900 px
+
+A conta fornecida é consistente:
+
+| Medida | Resultado |
+|---|---:|
+| Razão antes da obra, dono/máquina | 1.866 / 2.002 = 0,9321 |
+| Estimativa depois, na tela do dono | 1.826 × 0,9321 ≈ 1.702 px |
+| Espaço disponível na tela do dono | 1.826 px |
+| Folga estimada | 124 px |
+| Folga medida com Liberation Sans na máquina | 119 px |
+| Déficit medido com a pilha original na máquina | 5 px |
+
+Fonte: `x_5_medida.txt:2-11`.
+
+A substituição tipográfica está declarada expressamente no teste. Ela produz uma aproximação coerente com a medida do dono. A alegação de ocultação do verificador fica afastada por essa transparência e pela conta apresentada. `app/core/tests/test_pilula_uma_medida.py:109`, `x_5_medida.txt:11`
+
+**A tela do dono depois da obra ainda está [nao verificado].** A proporção obtida antes da obra estima o resultado depois dela. A confirmação com Segoe UI e a geometria efetiva exige sua própria medição. `x_5_medida.txt:11`
+
+**Decisão B2 — B, exclusivamente de certificação.** O aval exige “o caso de origem no navegador”. A LEI-AKITA estabelece que o caso de origem é “portao ate o pouso”, e o PRINCÍPIO determina “Duvida bloqueia”. `x_3_avais.txt:15`, `CLAUDE.md:46-49`, `CLAUDE.md:171` [nao verificado]
+
+Cura mínima: repetir a medição do anexo `x_5_medida.txt:6-9` em navegador com Segoe UI, usando a pilha original da aplicação. Conferir as 14 peças, três quadros, 26 px e uma fileira a 1.900 px. A 1.366 px, conferir a integridade das peças. **Zero linhas de produto e zero de teste.** As condições já estão escritas no instrumento. `app/core/tests/test_pilula_uma_medida.py:110-118`
+
+Cabe sem nova volta de construção. Se a medição falhar, o achado volta ao dono pelo teto consumido. `x_3_avais.txt:13`
+
+## 4. B3 — Guarda de medida
+
+As três limitações apontadas são reais por inspeção do teste. [nao verificado]
+
+| Forma | O que existe na cópia |
+|---|---|
+| Seletor pelo ID | Os IDs das pílulas existem. A Central os usa para atualizar `aria-pressed`. Não localizei regra de medida própria pelos IDs pesquisados. `app/templates/chamados/painel_gestao.html:46-51`, `:443` |
+| `style.cssText` | Existe, inclusive na criação de botões de busca e no painel de popover. Nos sítios encontrados, as atribuições dizem respeito a outros elementos. `app/templates/chamados/form_abertura.html:285`, `app/static/js/popover-acao.js:120`, `:156` |
+| Variável arbitrária | A Resolver obtém a pílula pela variável `pilula` e atualiza número, texto e atributos. No trecho examinado, não escreve medida. `app/templates/chamados/partials/_js_resolver.html:408-440` |
+
+A busca foi feita em `app/templates` e `app/static`. A ausência semântica exaustiva em todos os caminhos de execução permanece [nao verificado].
+
+A guarda entregue examina estilos inline, descendentes, regras CSS e atribuições JavaScript, além de conferir a existência da regra única. As cinco limitações do primeiro laudo receberam tratamento na volta. `app/core/tests/test_pilula_uma_medida.py:17-66`, `x_4_so_a_volta.patch:5-58`
+
+**Decisão B3 — A, fila da mesma obra.** O aval pede literalmente “um teste que fica vermelho se alguem escrever de novo medida propria numa pilula ou num atalho”. Existe essa guarda, com cobertura das formas examinadas na primeira volta. O alcance sobre expressões JavaScript arbitrárias permanece limitado. `x_3_avais.txt:15`, `app/core/tests/test_pilula_uma_medida.py:37-66`
+
+O PRINCÍPIO dispõe que “Reproducao so em memoria, com ausencia de produtor nas portas de producao pertinentes demonstrada, segue o destino do saldo”. As três novas escritas são mutações propostas, sem ocorrência identificada como medida própria de pílula na cópia. A execução dessas mutações permanece [nao verificado]. `CLAUDE.md:170-171`, `x_1_leitura_2.md:56-65`
+
+## 5. Aplicação do PRINCÍPIO
+
+A lei determina literalmente:
+
+> “Bloqueia o achado que grava dinheiro errado, mexe em competencia exportada, corrompe ou mistura dado em silencio ou nao tem volta. Bloqueiam a regressao criada pela volta, o bug provado no caminho da fatia e a entrega obrigatoria ou o PRONTO da fatia nao cumpridos”.
+
+`CLAUDE.md:166-168`
+
+| Causa de bloqueio | B1 | B2 | B3 |
+|---|---|---|---|
+| Dinheiro errado, exportada, corrupção silenciosa | Não demonstrada | Não demonstrada | Não demonstrada |
+| Regressão criada pela própria volta | Não | Não demonstrada | Não demonstrada |
+| Bug provado por porta de produção ou dado real | [nao verificado] | [nao verificado] na tela do dono | [nao verificado] |
+| Entrega obrigatória ou PRONTO pendente | Sim, alinhamento | Sim, certificação | Limitação residual da guarda |
+
+Fundamentos: `x_3_avais.txt:3-15`, `x_4_so_a_volta.patch`, `x_5_medida.txt:6-11`, `app/core/tests/test_pilula_uma_medida.py:37-66`.
+
+## 6. Decisão e teto
+
+**DECIDIDO PELA LEI CLAUDE.md 7b — B1 B, B2 B, B3 A | contestável.**
+
+O teto dos três avais soma 95 linhas de produto e 175 de teste. Com a contagem informada de 62 e 175, há saldo de 33 linhas de produto e zero de teste. A contagem independente permanece [nao verificado]. `x_3_avais.txt:13`, `:27`, `:40` [nao verificado]
+
+O aval diz “Estourou, volta a mim”. O LACO também determina que, com o teto esgotado, se decide “so entre reduzir ao que cabe no teto ou encerrar pela saida do item (3) da ENTRADA-DE-OBRA”. `CLAUDE.md:231-233`, `x_3_avais.txt:13`
+
+- **B1:** devolver ao dono a cura de uma linha de produto e uma de teste. A volta está consumida. [nao verificado]
+- **B2:** completar a prova do caso de origem, sem alteração de código.
+- **B3:** registrar o saldo da guarda, sem abrir outra volta.
+
+A autorização de nova volta é decisão de escopo e teto. A lei que rege os achados está escrita. `CLAUDE.md:201-207`, `:278-282`
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 02:13 · sessao db683add316a · PILULA-UMA-MEDIDA · verificador · origem=Code
 
@@ -1428,93 +1542,4 @@ Estimativa de 23–28 linhas de produto em Ausências, 4–8 na opção da peça
 
 Relatório detalhado, incluindo referências individuais dos sete contadores e dos testes, enviado à sessão principal. [nao verificado]
 
-## 31/12 01:17 · sessao e86b8ef7d3bf · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 4 | proximo: registrar saldo e seguir os portoes do PRONTO | onde: app/chamados/services/painel.py:235
-
-## 1. MESMA CLASSE? Sim.
-
-- **x_1, B1:** “O resultado combina o verbo anterior, por exemplo Validar, com o estado novo, Resolvido.” A divergência acontecia dentro do cartão. `app/chamados/services/painel.py:506-513` (versão anterior).
-- **x_2, B1:** “A resposta entrega a contagem anterior na pílula e a lista posterior.” A divergência acontece entre o placar e os cartões. `app/chamados/services/painel.py:235-236,474-491,530-540`.
-
-A classe é a inconsistência temporal entre leituras. Dispara o LAÇO por classe, mesmo com a redução de três bloqueios para um. `CLAUDE.md:222-225`.
-
-## 2. O ACHADO É VERDADE? Sim.
-
-| Instante | O que acontece | Código |
-|---|---|---|
-| T1 | A partição contabiliza o chamado em Decidir. | `painel.py:235-237`, `verbos.py:44-62` |
-| T2 | Outro gestor encerra o chamado pela conversa, com autorização. | `views.py:1107-1110`, `fio.py:1269-1300` |
-| T3 | A consulta dos cartões exclui o chamado encerrado, pois exige estado de cobrança. | `painel.py:332,474-475` |
-| T4 | A resposta conserva a contagem de T1 e entrega a lista de T3. | `painel.py:530-540` |
-
-Se era o único chamado, a pílula mostra **Decidir 1** e a lista mostra **Nenhum chamado nos filtros atuais**. `app/templates/chamados/painel_gestao.html:94-96,391-393`, `app/templates/chamados/partials/_lista_resumo.html:7,103`.
-
-No histórico, o mesmo encerramento aparece corretamente como Registro, com estado Resolvido. `app/chamados/services/painel.py:318-319,478,520-525`.
-
-Ocorrência efetiva dessa corrida em produção [nao verificado].
-
-## 3. É REGRESSÃO DESTA PEÇA? Não.
-
-| Comparação | Código no ar, x_5 | Código da peça |
-|---|---|---|
-| Partição | `painel.py:235` | `painel.py:235` |
-| Consulta dos grupos | `painel.py:474`, quatro colunas | `painel.py:474-475`, sete colunas |
-| Tratamento de nascimento concorrente | Entrava como Registro | Aguarda a próxima leitura, `painel.py:476-477` |
-
-O intervalo lógico entre partição e agrupamento **foi mantido**. A volta eliminou a terceira leitura que buscava os detalhes separadamente e passou a usar os mesmos dados para contador individual e expandido. `x_3_diff.patch`, trecho de `painel.py:471-526`. [nao verificado]
-
-A duração do intervalo em milissegundos [nao verificado].
-
-A lista detalhada também lê a partição antes de contar e materializar os chamados. Conserva, inclusive, a possibilidade de combinar o verbo anterior com o estado posteriormente lido. `app/chamados/services/painel.py:235,359-380,399-400`.
-
-## 4. O QUE A PESSOA VÊ E POR QUANTO TEMPO?
-
-**A pílula pode se corrigir sozinha.** O navegador consulta o placar a cada 120 segundos, quando a aba está visível, e aceita as contagens de uma leitura mais recente. `app/templates/chamados/painel_gestao.html:332-363,376-382`.
-
-- Com filtro que exige recálculo, a correção pode chegar no próximo ciclo de **120 segundos**. `app/chamados/views.py:993-1016`.
-- Sem esses filtros, pode depender também da lavra periódica de **300 segundos**. A espera nominal é de até 420 segundos, desconsiderando atrasos de execução ou comunicação. `app/config/crons.py:436-437`, `app/chamados/views.py:995-1004`.
-
-A lista é refeita por uma solicitação própria. No cenário específico do encerramento, ela já está correta. `app/templates/chamados/painel_gestao.html:430-445`.
-
-Nenhum número errado é gravado pela montagem dessa resposta. A inconsistência fica no contexto renderizado. `app/chamados/services/painel.py:530-545`.
-
-## 5. PELO PRINCÍPIO, SEGURA?
-
-| Critério de `CLAUDE.md:166-170` | Veredito |
-|---|---|
-| Grava dinheiro errado | **Não.** A alteração monta dados de apresentação. `painel.py:474-545` |
-| Mexe em competência exportada | **Não.** O caminho examinado é de consulta. `painel.py:474-545` |
-| Corrompe ou mistura dado em silêncio | **Não.** Há uma contagem temporalmente defasada na tela. Contador individual, titular e detalhes provêm da mesma consulta. `painel.py:474-526` |
-| Não tem volta | **Não.** Nova leitura atualiza a indicação. `painel_gestao.html:332-363,430-445` |
-| Regressão criada pela volta | **Não.** As duas consultas já existiam em x_5. `painel.py:235,474` |
-| Bug provado no caminho da fatia | **Prova insuficiente.** Existe escritor em porta de produção (`fio.py:1297-1300`), mas o teste apresentado injeta diretamente um UPDATE e verifica o histórico, sem verificar a divergência da pílula. `test_resumo_so_a_pagina.py:63-75`. Reprodução do achado pela porta ou por dado real [nao verificado]. | [nao verificado]
-| Entrega obrigatória não cumprida | **Nenhum descumprimento demonstrado.** Existem provas escritas para o caso dos 47 chamados, gestos, estilos e foco. `test_smoke_central_limpa.py:23-79,176-219,226-258`. Execução, fotos, medidas de desempenho e suíte verde [nao verificado]. | [nao verificado]
-
-O achado é procedente como possibilidade demonstrada pelo código. Sua classificação como bloqueio, feita em x_2, não satisfaz a prova exigida pelo corte. `CLAUDE.md:169-174`.
-
-Colaboradores efetivamente atingidos pela corrida em produção [nao verificado]. O caminho examinado não altera minutos de folha. `app/chamados/services/painel.py:474-545`.
-
-## 6. DESTINO
-
-**DECIDIDO PELA LEI CLAUDE.md:166-174: opção (a), saldo na fila e a peça segue pelos portões obrigatórios | contestável.**
-
-Nenhuma nova volta de produto ou teste é necessária por este achado. `CLAUDE.md:231-235`. [nao verificado]
-
-**Linha de fila:** Unificar temporalmente a partição das pílulas e a leitura da lista, cobrindo encerramento concorrente nos modos resumo e detalhado. `app/chamados/services/painel.py:235,359-380,474`.
-
-Os outros três itens de fila permanecem:
-
-- F1 — Arquivado contado como Registro no cartão. `painel.py:478-491,521`.
-- F2 — Resposta obsoleta do fio solicita atualização da lista. `painel_gestao.html:519-520`.
-- F3 — Preservação do `scrollTop` numérico pode deslocar o cartão visível. `painel_gestao.html:308-318`.
-
-## 7. ALGUM BLOQUEIO NOVO?
-
-**Nenhum identificado na leitura.** A expansão é local, o juiz é reutilizado e a interceptação dos títulos foi removida. `app/templates/chamados/painel_gestao.html:385-389`, `app/chamados/services/painel.py:520-526`, `app/templates/chamados/partials/_lista_resumo.html:61-98`.
-
-Os portões de desempenho, prova visual e suíte continuam exigíveis antes do pouso. Seu cumprimento efetivo está [nao verificado]. `CLAUDE.md:168,174-176`. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_9076 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9077 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
