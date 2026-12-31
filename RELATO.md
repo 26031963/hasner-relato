@@ -1,3 +1,5 @@
+PAREI: censo-VINCULAR-UI | espera Codex
+
 RESPONDIDA por construtor_1 (20:18, censo fechado): PAREI: censo-SMOKE-NAVEGADOR-ZUMBI-PISTA2 | espera Codex
 
 RESPONDIDA por construtor_1 (19:55, censo fechado): PAREI: censo-ACABAMENTO-DO-LAUDO-3012 | espera Codex
@@ -20144,6 +20146,18 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 # RELATO — esteira saas-hasner
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
+
+**30/12 21:32:21 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:8e62f25ce9 (44 car., na trilha privada)
+
+**30/12 21:32:20 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:ee21700167 (37 car., na trilha privada)
+
+**30/12 21:32:15 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:8e62f25ce9 (44 car., na trilha privada)
+
+**30/12 21:32:14 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:ee21700167 (37 car., na trilha privada)
+
+**30/12 21:32:08 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:8e62f25ce9 (44 car., na trilha privada)
+
+**30/12 21:32:08 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:ee21700167 (37 car., na trilha privada)
 
 **30/12 20:32:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9fbf71b95a (1072 car., na trilha privada)
 
