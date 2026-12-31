@@ -1,7 +1,147 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 10:54** · publicado em **31/12/2026 10:55** (UTC-3)
+> Ultima resposta processada: **31/12/2026 10:57** · publicado em **31/12/2026 11:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 10:57 · sessao 8e1f45d7c923 · EMOJI-VIRA-ICONE · leitura · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 57 | proximo: registrar a lista | onde: app/docs/BACKLOG.md:3044
+
+**57 telas identificadas, 285 pontos de emoji em 71 arquivos.** Contagem por ocorrência no código, incluindo seletores U+FE0F e sem multiplicar partials compartilhados. Uso efetivo em produção [nao verificado]. C = computador/web, A = aplicativo, C+A = ambas as cascas (`app/core/context_processors.py:200-216`). Os caminhos da tabela são relativos a `app/templates/`, salvo indicação.
+
+| Pontos | Tela e rota | Aparelho | Arquivo:linha e emojis | Tipográficos |
+|---:|---|---|---|---:|
+| 27 | Manual do Administrador `/manual/` | C | `core/manual.html:36,93,108,121,138,150,159,208,212,219,265-282,362` ☐⚠️📊✅✏️💬📋⚡🚨📖 | 61 |
+| 23 | Chamado local `/chamados/local/<id>/` | C+A | `chamados/detalhe_local.html:24-378`, `partials/_pergunta_card.html:29` 👁👤🚨⚡🏢🤖📋📅✅❌⚠️🔥🔧📎✏️💬 | 4 |
+| 21 | Central de Atendimento e Solicitações VA/VT — conversa compartilhada | C | `chamados/partials/modal_fio.html:29-729` 📭🚨⚡⚠️⛓️🔔🔧👤🏢🤖✅⚓👁 | 6 |
+| 14 | Férias `/ferias/` e aba Férias da ficha de Colaboradores, Postos, Benefícios, Folha e Retrato | C+A | `ferias/_secao_colab.html:16,77,83,95,103,106,129,140,141,162,165,202-204` ⚠💰🗑✎ | 0 |
+| 14 | Chamados, Central, Meu Atendimento, Turnos abertos, Justificativas e Resolver `/chamados/resolver/` — notas gravadas | C+A | `app/chamados/views.py:1187,1191`, `services/acoes_chamado.py:132,171`, `utils.py:19-23`, `management/commands/alertar_chamados_sla.py:44`, `app/ponto/management/commands/detectar_ausencias.py:868,880` 🔓👤✅❌📎💬⚠️ | 0 |
+| 13 | Bater Ponto `/ponto/bater/`, `/ponto/bater-v2/` | C | `ponto/bater_ponto_v2.html:68,91,99,126,220,293`, `triagem/fora_horario.html:5`, `triagem/turno_regularizar.html:5,8,25,37` ⚠️📷📍✅📋📅 | 1 |
+| 10 | Chamado GLPI `/chamados/<id>/` | C | `chamados/detalhe.html:34-129` 👤🚨⚡🏢🤖📋✏️💬 | 0 |
+| 10 | Glossário Trabalhista `/glossario/` | C | `core/glossario.html:118,123,128,133,154` ⚠️ | 1 |
+| 10 | Painel Operacional `/painel/` | C | `core/painel_operacional.html:128,130,131,140`, `core/_painel_card.html:35,42,45,67,69,70` 🔴📍🔍📺⚠📋⚡ | 5 |
+| 8 | Atendimento por pessoa `/chamados/colaborador/<id>/` | C | `chamados/fio_colaborador.html:119-286` 📍📭👤🔓🏢👁 | 1 |
+| 8 | Turnos em Aberto `/ponto/turnos-abertos/` | C | `ponto/turnos_abertos.html:115,129`, `chamados/partials/painel_chamado_turno.html:11,15,17,53` 📋👤🚨⚡🏢🤖 | 1 |
+| 8 | Painel Situacional inicial `/` | C | `core/dashboard2.html:81,264`, `core/_d2_feed.html:7,17-19` 🔨⚠️👤📍 | 1 |
+| 8 | Vincular Colaboradores `/colaboradores/vincular/` | C | `colaboradores/partials/painel_vinculo.html:21,266`, `agenda_modal.html:142,170`, `agenda_edit_dia.html:35,115,123,128` 📞📅✎📤⚠📋 | 12 |
+| 7 | Central de Atendimento `/chamados/`, `/chamados/painel/` | C | `chamados/painel_gestao.html:147,159,184,185`, `partials/_lista_chamados.html:85,97,99` 🔍👤🚨⚡🔔🔓 | 4 |
+| 7 | Inteligência Operacional `/inteligencia/` | C | `inteligencia/index.html:49,55,72,154,204` ⚡🔴🟡🔵👤📍💰 | 2 |
+| 7 | Bem-vindo `/onboarding/` | C+A | `core/onboarding.html:55,60,68,77,85,97,110` 📷📸🔔📍📱📋✅ | 0 |
+| 7 | Fechamento `/ponto/fechamento/` | C | `ponto/fechamento.html:183,214,217,235,288`, `partials/painel_fechamento.html:84,109` 🔍⚠🔒📊✅ | 3 |
+| 6 | Usuários e Permissões `/configuracoes/usuarios-ad/` | C | `core/config/usuarios_ad.html:53,62,78,88`, `_ficha_setor.html:4`, `_ficha_usuario.html:42` 📁💤👤 | 0 |
+| 6 | Painel do Supervisor `/supervisor/` | C | `core/dashboard_supervisor.html:51,57,71,80,105` ✅⚠️📍📋 | 0 |
+| 6 | Batidas Offline Pendentes `/ponto/offline-pendentes/` | C | `ponto/batidas_offline_pendentes.html:33,80,98,100` ✅⚠️📍 | 0 |
+| 5 | Dados do colaborador `/colaboradores/<id>/detalhe/` | C | `colaboradores/detalhe.html:17,18,19,102,188` 🎯📍🔴 | 0 |
+| 5 | Configurações `/configuracoes/` | C | `core/config/hub.html:11,25,33,65` 🏢📅📋⚙️ | 0 |
+| 5 | Ausências `/ponto/ausencias/` | C | `ponto/ausencias.html:67,81,167`, `partials/painel_ausencia.html:98` 🔍⚠🗂️ | 1 |
+| 4 | Central de Justificativas `/ponto/justificativa/fila/` | C | `ponto/fila_justificativas.html:64,77,129`, `partials/painel_justificativa.html:15` 🔍✗📋🔗 | 3 |
+| 3 | Postos `/colaboradores/postos/` | C | `colaboradores/postos.html:42,56`, `partials/_postos_tabela.html:24` 🔍📍 | 2 |
+| 3 | QR Code — App Hasner WK `/qrcode-app/` | C | `core/qrcode_empresa.html:6,12` 📱🖨️ | 0 |
+| 3 | Meu Atendimento `/chamados/meu-atendimento/` | C+A | `chamados/meu_atendimento.html:87,123,140` 📋📭 | 0 |
+| 3 | Regularizar retorno `/ponto/regularizar-retorno/` | C | `ponto/regularizar_retorno.html:17,51` 🚨⚠️ | 0 |
+| 3 | Justificar Ponto `/ponto/justificativa/abrir/` | C+A | `ponto/justificativa_form.html:19,74` ✅⚠️ | 0 |
+| 3 | Materializar Saída Retroativa `/ponto/justificativa/<id>/materializar-saida/` | C | `ponto/materializar_saida_retroativa.html:17,32` ⚠️⛔ | 0 |
+| 2 | Mapa do Painel Operacional, Painel Situacional `/colaboradores/painel-situacional/`, Ficha, Dados do colaborador e Furos `/relatorios/furos/` | C+A | `ponto/partials/geo_detalhe_turno.html:10,34` ⚠🚩 | 0 |
+| 2 | Verificação de PDF Auditável `/chamados/verificar/<hash>/` | C | `chamados/verificar_pdf.html:31,53` ⚠✗ | 1 |
+| 2 | Histórico de chamados `/relatorios/historico-chamados/` | C | `relatorios/historico_chamados.html:77,89` 🔍ℹ️ | 1 |
+| 2 | Feriados `/configuracoes/feriados/` | C | `core/config/feriados.html:20,28` 🌐 | 1 |
+| 2 | Solicitações VA/VT `/colaboradores/beneficios/solicitacoes/` | C | `colaboradores/painel_solicitacao_beneficio.html:23,24` ✅❌ | 1 |
+| 2 | Meus Holerites `/holerite/meus/` | C+A | `holerite/meus.html:16,24` ✅📄 | 0 |
+| 1 | Login `/login/` | C | `login.html:143` ⚠ | 0 |
+| 1 | Comunicados `/comunicados/console/` | C | `comunicados/console.html:13` 🔔 | 0 |
+| 1 | Lançar ausência `/ponto/ausencias/lancar/` | C | `ponto/lancar_ausencia.html:16` 🔍 | 0 |
+| 1 | Verificação de comprovante/documento `/holerite/verificar/<id>/`, `/holerite/verificar-documento/<id>/` | C | `holerite/verificar.html:43` ✗ | 1 |
+| 1 | Confirmação de leitura `/holerite/confirmacao/` | C | `holerite/confirmacao.html:28` ✅ | 0 |
+| 1 | Histórico de atestados `/ponto/ausencias/<id>/atestados/` | C | `ponto/historico_atestados.html:12` 🚨 | 0 |
+| 1 | Exportar Domínio `/folha/exportar/` | C | `folha/exportar.html:56` 🔎 | 1 |
+| 1 | Folha de Pagamento anterior `/folha/` | C | `folha/index.html:26` 🔎 | 0 |
+| 1 | Exclusão de Dados Pessoais `/exclusao-dados/` | A | `core/exclusao_dados.html:14`, `app/core/views.py:962-966` 📄 | 0 |
+| 1 | Novo/Editar posto `/colaboradores/postos/novo/`, `/postos/<id>/editar/` | C | `colaboradores/posto_form.html:81` 📍 | 0 |
+| 1 | Colaboradores `/colaboradores/` | C | `colaboradores/lista.html:34` 🔍 | 1 |
+| 1 | Menu Ajuda — compartilhado pelas telas autenticadas da casca web | C | `base.html:112,268` 📖 | 0 |
+| 1 | Filtro Praça — Colaboradores, Postos e relatórios Horas `/relatorios/horas/`, Inconsistências `/inconsistencias/`, Absenteísmo `/absenteismo/`, Atestados `/atestados/`, Férias vencendo `/ferias-vencendo/`, Afastados `/afastados/`, Benefícios `/beneficios/` | C | `core/_filtro_praca.html:3` 🔍, `app/relatorios/urls.py:11-19` | 0 |
+| 1 | Ficha — Colaboradores, Postos, Benefícios VA/VT `/colaboradores/beneficios/`, Folha `/folha/gestao/` e Retrato `/folha/exportar/retrato/` | C+A | `colaboradores/partials/painel_colaborador.html:95` ⚠ | 3 |
+| 1 | Calendário da ficha, Dados do colaborador e diagnóstico do Painel Situacional | C+A | `ponto/partials/_veredito_lote_barra.html:6` ☑ | 4 |
+| 1 | Botão compartilhado da Central, Vincular e Painel Operacional | C | `colaboradores/partials/botao_painel_situacional.html:26` 📊 | 0 |
+
+**Fora das telas:** comentários 9 (`app/static/css/hasner-ui.css:1180`, `app/static/js/dropdown.js:2`); docstrings 13 (`app/chamados/models.py:4277`, `app/core/services/painel_op.py:4`); comandos 16 (`app/ponto/management/commands/checklist_golive.py:151`, `app/tools/check_frontend_urls.py:118`); log 1 (`app/static/js/hasner-icons.js:29`); notificações 34 (`app/api/views.py:2406`, `app/chamados/services/acoes_chamado.py:139`); WhatsApp 0; outros internos 8 (`app/chamados/services/painel.py:513`, `app/ponto/services/triagem_batida.py:67`).
+**Renderização [nao verificado]:** outros 26 pontos em `ponto/bater_ponto.html:50-272` (17), `holerite/lista_dp.html:32,58` (2), `chamados/partials/tabela_chamados.html:34-61` (5), `core/_d2_alertas.html:6,36` (2).
+
+**Tipográficos:** 169 no código, 135 com caminho de tela identificado. Além da tabela, Contas e setores 3 (`core/config/_contas_setores_contas.html:12,16`, `app/static/js/contas-setores.js:168`); Plano de Escalas 1 (`escala/_tipos_resultado.html:51`); Folha 4 (`folha/gestao.html:93`, `_gestao_lista.html:31`, `_gestao_colunas.html:16,29`); Fila de flip 2 (`ponto/flip_fila.html:15,17`); Histórico de lançamentos 1 (`holerite/historico_lotes.html:35`); Espelho PDF 1 (`relatorios/espelho_pdf_avulso.html:80`); paginação compartilhada 1 (`app/static/js/hasner-table.js:322`). A L10 libera expressamente as setas e ▶◀. Não menciona ✓✕★▾ expressamente (`app/docs/LEIS-UI.md:121-146`).
+
+**Carona no quadro:** Absenteísmo, Atestados, Afastados e painel de Ausências → AUSENCIAS-UI; relatórios restantes → RELATORIOS-UI, respeitando as exclusões registradas; Resolver → RESOLVER-CALENDARIO-SOBRA-NO-CELULAR; menu e casca do colaborador → TELA-DO-COLAB-VISUAL (`app/docs/BACKLOG.md:3036,3043,3138,3590,2745`). Vincular → VINCULAR-UI (`:3034`); Central → CENTRAL-DE-ACAO-LISTA-F5 (`:3122`). Plano de Escalas tem somente seta tipográfica (`:3037`, `escala/_tipos_resultado.html:51`).
+**Conferência:** Python e `rg`, com enumeração independente dos 1.252 arquivos, encontraram exatamente 432 pontos brutos em 112 arquivos e 169 tipográficos em 65 arquivos. Diferenças: zero. Retirados os 40 tipográficos sobrepostos, restam 392 pontos = 285 de tela + 81 fora de tela + 26 sem render comprovado. As 57 telas são as identificadas nominalmente, sem multiplicar o menu geral por todas as páginas herdeiras. Total adicional dessas páginas e renderização nativa [nao verificado].
+
+PERGUNTAS DE LEI: 0
+
+## 31/12 10:55 · sessao a7765e560b72 · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 11 | proximo: terceira volta da fatia 7 | onde: app/ponto/calculador/noturno.py:61
+
+**1. Os três pontos de x_3**
+
+- Pausa sem horário: **aberto com o dono**. Precedência da base preservada. `noturno.py:47-55`.
+- Hora reduzida convencional: **fechado**. Publica 411,428571 minutos legais sobre 360 de relógio. `noturno.py:148`.
+- Zero sem decisão em dia normal: **fechado** nos casos originais CLT e 12x36. `noturno.py:72-79`.
+
+**2. As quatro grandezas de HE**
+
+Dia comum, cadastro certo, régua de relógio. `Z` = quatro zeros, `D` = quatro campos sem número, `H` = (sobra, 0, interseção noturna, 0). Cada casa mostra código → regra. `noturno.py:57-106`.
+
+| Decisão | Sobra zero | Tolerada | Acima da tolerância |
+|---|---|---|---|
+| Sim | Z → Z | Z → Z | H → H até 120; depois D → D |
+| Não | Z → Z | Z → Z | Z → Z |
+| Vazia | Z → Z | Z → Z | D → D |
+| Consulta falhou | D → D | D → D | D → D |
+
+O zero da negativa sai **depois** das guardas de feriado, folga, crédito e compensação. Nos quatro casos retorna D, corretamente reservados à fatia 8. `noturno.py:58-62,151-156`; contrato N-9.
+
+**Bloqueios**
+
+1. **HE declarada pela escala desaparece.** Escala 22–06, pausa de 60, extra declarada de 60 após a saída, saída às 07h. Consulta vazia produz D; negativa sobre eventual ponta adicional produz Z. A regra já autoriza os 60 minutos declarados. `app/docs/DOSSIES.md:180-187`.
+   Porta de produção: `pausa_janela.py:75,107-116` lê a autorização do cadastro; `diff_calculador.py:95` entrega o julgado. Conserto: transportar a autorização já julgada e consumi-la em `noturno.py:61,73-79`.
+2. **CCT autorizada perde até o zero certo.** B13 com decisão `autorizado` devolve D mesmo com jornada exata. Com saída às 06h, numa escala contínua de base 12x36 e ciclo 6x1, deveria formar HE (60,0,0,0). A régua legal tem efeito reservado ao turno partido. `app/core/regua_cct.py:98-114`.
+   Porta de produção: `cadastro.py:84-88` e `app/core/regua_cct.py:445`. Conserto: restringir a guarda de `noturno.py:155` à família que efetivamente usa essa régua.
+3. **Pausa fixa sem confirmação fora da L-084.** Escala 22–06, pausa cadastrada 02–03, marcas 22–06, sem célula, intervalo não indenizável. Publica 480 trabalhados e noturnos apesar da pausa indeterminada. `app/docs/LEIS.md:79`; `intrajornada.py:44-45`.
+   Porta de produção: `dia_e_pares.py:99-106`, `pausa_janela.py:36-38,91-103`. Conserto: aproveitar a dúvida da pausa já julgada em `noturno.py:126-127`, também fora da L-084.
+
+**3. L-084**
+
+Com pausa batida, publica trabalho e noturno normalmente. Cala as sete grandezas diante de turno aberto, par relâmpago, cadastro indeterminado, outras pendências, identidade ausente ou pausa por duração sem atribuição. A pausa devida sem julgamento e não indenizável está coberta dentro da L-084. `noturno.py:117-141`. Fora dela, permanece o bloqueio 3.
+
+**4. Dupla contagem**
+
+Dentro de cada bloco, base e pontas são disjuntas. `fora_dia` substitui as outras pontas, e os descontos por duração atualizam os respectivos campos. `pausa_janela.py:108-126,138-148`. Não encontrei dupla contagem no caminho normal. Sobreposição artificial entre blocos [nao verificado] em produção.
+
+**5. Provas anteriores**
+
+- B01–B12 e B14–B20 preservam os valores visíveis no patch. Os valores antigos raspados como `[cpf]` impedem certificar igualdade numérica integral. `test_v3_noturno_dos_julgados.py:90-137`; [nao verificado].
+- B13 é o caso convencional pedido, com 360/360/411,428571 e quatro zeros para consulta vazia. `test_v3_noturno_dos_julgados.py:102`.
+- B17 ganhou o caso de pausa sem julgamento. `test_v3_noturno_dos_julgados.py:124`.
+
+**6. Legibilidade**
+
+Pior linha: `noturno.py:155`. Reúne três condições de entrada e três exceções de régua, escondendo o bloqueio 2.
+
+**7. Seis mutações silenciosas para acrescentar às provas**
+
+Sobrevivência por leitura, execução [nao verificado].
+
+- `noturno.py:58-62` — antecipar a negativa aos impedimentos. Produção: feriado com recusa.
+- `noturno.py:75` — retirar `fora_entrada`. Produção: entrada antecipada não tolerada, sem decisão.
+- `noturno.py:126` — retirar a exceção indenizável. Produção: L-084 com intervalo indenizável.
+- `noturno.py:132` — retirar a guarda de múltiplas jornadas com pausa por duração. Produtor dessa combinação [nao verificado].
+- `noturno.py:99` — aceitar cota superior à base. Em memória, pois a porta atual não fornece cotas externas.
+- `noturno.py:103` — somar um minuto a HE100 positiva. B11 confere apenas a parcela noturna. Em memória. `test_v3_noturno_dos_julgados.py:74-85,100`.
+
+Fila anterior preservada: pausa residual (`noturno.py:37-45`), empate de cotas (`noturno.py:88-105`), apelido indireto no selo (`test_s5b_porta_unica.py:38-44`), crédito parcial no dia anterior (`diff_calculador.py:96`) e cadastro da hora simples fora do 12x36 (`app/core/regua_cct.py:501-503`).
+
+**8. Teto**
+
+Pelo patch fornecido, produto **170/170** (162+3+5) e testes **180/180** (166+1+1+4+8). `git diff --numstat HEAD~2` falhou por ausência de repositório Git na cópia. Conferência independente [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 10:54 · sessao 1e7755ac91e7 · - · - · origem=Ronald (tmux)
 
@@ -812,110 +952,4 @@ RED na base, mutantes, suíte, bateria e prova do dinheiro [nao verificado]. [na
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 08:46 · sessao 3ffb3bacc2ea · O280 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar REDs, mutantes e suíte | onde: app/ponto/calculador/pontualidade.py:100
-
-**Entregue na cópia, sem commit.** [nao verificado]
-
-- V-1. A dispensa exige que todas as pausas sejam vãos partidos. Gabarito de 591 minutos reais, desconto indeterminado e causa explícita. `app/ponto/calculador/pausa_janela.py:84`
-- V-2. Pontas unidas antes do bruto e da cobertura. Gabarito de 480, 10, 210, 270 e 270 minutos. `app/ponto/calculador/pontualidade.py:71`
-- V-3. Ausência integral com turno aberto conserva desconto zero, teto `None` e ambas as causas. B15 conserva teto 30. `app/ponto/calculador/pontualidade.py:100-107`
-- V-4. As quatro ausências recebem `self.admin`. Demais campos obrigatórios conferidos. `app/ponto/tests/test_o280_bateria_da_lei.py:6632` e `app/ponto/models.py:756-837`
-- V-5. Variável `dna` eliminada, B01–B20 preservados e varreduras do selo reunidas, incluindo apelidos, calculador antigo e classificação. `app/ponto/calculador/cadastro.py:86`, `app/ponto/tests/test_o280_bateria_da_lei.py:6837`, `app/ponto/tests/test_s5b_porta_unica.py:66`
-
-**Teto medido contra `2a34fcc9f1`**
-
-| Categoria | Adições | Teto |
-|---|---:|---:|
-| Produto | 180 | 180 |
-| Testes | 200 | 200 | [nao verificado]
-
-**Três mutantes para plantar**
-
-1. `pausa_janela.py:84` — trocar `(len(blocos)>1 and declaradas and all(eh_turno_partido(*p) for p in declaradas))` por `(len(blocos)>1 and eh_turno_partido(*marcos[2:]))`. Cai o subcaso da segunda pausa em `test_o280_bateria_da_lei.py:6893`, pela perda da causa e da indeterminação.
-2. `pontualidade.py:71` — trocar `return variacoes, _unir(atrasos), _unir(antecipadas)` por `return variacoes, atrasos, antecipadas`. Cai `test_o280_bateria_da_lei.py:6879`: bruto 490 e cobertura 20, contra 480 e 10.
-3. `pontualidade.py:103` — trocar `base._replace(teto=None, causa=('ausência integral', *causa) if base is zeros else causa)` por `base._replace(teto=max(0,c.regua.previsto_min-real), causa='ausência integral') if base is zeros else pendente._replace(causa=causa)`. Cai o subcaso de ausência integral aberta em `test_o280_bateria_da_lei.py:6894`: teto 240 e dúvida omitida.
-
-Usei o plano anexado e reuni os casos V-1 e V-3 em subtestes independentes, cobrando também o desconto final.
-
-REDs executados, mutantes e suíte [nao verificado]. Certificação a cargo do Code e do opus. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 31/12 08:41 · sessao 1a6cb9068a49 · O280 · leitura · origem=Code
-
-RESUMO: três bloqueios de conta confirmados, consulta com cura de outro dono | proximo: volta de 180 linhas de produto e 200 de teste | onde: app/ponto/calculador/pontualidade.py:90-129
-
-### 1. Julgamento dos quatro bloqueios
-
-- **B1 — Consulta.** A fatia 5 introduziu o chamador. O custo já existia no juiz: consulta de vínculo por dia, colaborador por pessoa e assinaturas por competência. O cache evita repetir assinaturas, mas conserva a consulta diária. `app/ponto/calculador/dia_e_pares.py:95-105`, `app/escala/services/escala_certa.py:31-47`.
-- Para 30 pessoas com uma folga trabalhada cada, são pelo menos 30 consultas de vínculo, contra uma para uma pessoa. O teste substitui justamente essa autoridade por um mock. `app/escala/servico_jornada.py:41-64`, `app/ponto/tests/test_o280_bateria_da_lei.py:6625-6628`.
-- **Fila pelo critério de desempenho do aval.** O chamador exclusivo é o comando de comparação. O aval protege a velocidade da batida e do recálculo. Entretanto, o RED de `x_3_decisoes.md:16` exige carga em lote por fonte. Essa exigência precisa de ressalva expressa para o pouso com a consulta em fila. `app/docs/CORTES.md:3902`, `CLAUDE.md:166-171`, `app/ponto/management/commands/diff_calculador.py:67-94`.
-- **B2 — Verdadeiro.** Vão 12h–16h = 240 min, segunda pausa 18h–19h = 60 min. A guarda reconhece o primeiro vão como partido e pula a confirmação inteira. Real = 231 + 360 = 591. A segunda pausa fica sem causa de dúvida. `app/ponto/calculador/pausa_janela.py:78-92,130-135`.
-- **B3 — Verdadeiro.** O alinhamento ocupa as entradas de 08h e 15h com 15h10 e 16h. Pontas de atraso de 430 e 60 min, cuja união mede 480. A parcial de 15h–15h10 cobre atualmente 20 min, embora tenha apenas 10. `app/escala/utils.py:556-605`, `app/ponto/calculador/pontualidade.py:46-75`.
-- Nesse exemplo, real = 210 e teto = 270. A conta atual e a corrigida chegam ao mesmo desconto final de 270, mas publicam brutos e cobertura diferentes. O RED precisa cobrar esses campos. `app/ponto/calculador/pontualidade.py:128-142`.
-- **B4 — Verdadeiro.** Previsto 480, fechado 240 e entrada ainda aberta. O retorno antecipado escreve teto 240 e esconde a dúvida. A dispensa do desconto continua determinada pela ausência integral. `app/ponto/calculador/pontualidade.py:87-106`, `app/docs/CORTES.md:890`.
-
-### 2. Menor cura em produto
-
-**B2 — substituir a linha 84 de `app/ponto/calculador/pausa_janela.py`:**
-
-```python
-(len(blocos)>1 and eh_turno_partido(*marcos[2:])) or
-```
-
-por:
-
-```python
-(len(blocos)>1 and declaradas and all(eh_turno_partido(*p) for p in declaradas)) or
-```
-
-A dispensa da confirmação fica restrita ao cadastro composto por vãos partidos. Com pausa comum adicional, a guarda da ata volta a funcionar. Real 591, causa de pausa não confirmada, desconto indeterminado. **+0 linha.** `app/ponto/calculador/pausa_janela.py:84-92,132-135`.
-
-**B3 — substituir** `return variacoes, atrasos, antecipadas` **por** `return variacoes, _unir(atrasos), _unir(antecipadas)`. Reutiliza a união existente, antes dos brutos e da cobertura. **+0 linha.** `app/ponto/calculador/pontualidade.py:71,128-129`, `app/ponto/calculador/pausa_janela.py:22-27`.
-
-**B4 — retirar o retorno integral das linhas 90–93 e substituir as linhas 104–106 de `app/ponto/calculador/pontualidade.py` pelo trecho:**
-
-```python
-if causas or not rs or not pares:
-    causa = tuple(dict.fromkeys(causas)) or ('sem par ou pausa julgada',)
-    base = zeros if dia in ausencias_inteiras_por_dia else pendente
-    resposta[dia] = base._replace(teto=None, causa=('ausência integral', *causa) if base is zeros else causa)
-    continue
-if dia in ausencias_inteiras_por_dia:
-    resposta[dia] = zeros._replace(causa='ausência integral', teto=max(0, c.regua.previsto_min-real))
-    continue
-```
-
-**+1 linha líquida.** No aberto, desconto zero, teto `None` e ambas as causas. No B15 fechado, permanece teto 30. `app/ponto/tests/test_o280_bateria_da_lei.py:6900-6903`.
-
-### 3. O que entra e o que sai
-
-| Alteração proposta | Linhas |
-|---|---:|
-| Eliminar a variável `dna` e usar `(cel.dna or {}).get('marcos')` diretamente, pois `cel.dna` já é lido anteriormente. `app/ponto/calculador/cadastro.py:72,86-88` | −1 produto |
-| B2, inserir caso `B2 partido segunda pausa pendente`, real 591, aproveitando o verificador de pendência existente. `app/ponto/tests/test_o280_bateria_da_lei.py:6704-6710,6788-6789` | +1 teste |
-| B3, acrescentar cenário, parcial, chamada e afirmação de brutos 480, cobertura 10, real 210, atraso 270 e teto 270. `app/ponto/tests/test_o280_bateria_da_lei.py:6873-6878` | +4 testes |
-| B4, parametrizar B12/B13 com terceiro caso, ausência integral, teto `None`, desconto zero e ambas as causas. Duas linhas de tabela e uma de iteração das causas. `app/ponto/tests/test_o280_bateria_da_lei.py:6888-6893` | +3 testes |
-| Eliminar `setUp` que apenas cria o apelido `self.porta`. Usar a função diretamente nos quatro sítios. `app/ponto/tests/test_o280_bateria_da_lei.py:6797-6798,6834-6836,6859` | −2 testes |
-| Unificar as duas varreduras do selo. Preservar a exclusão antiga para o teste antigo e aplicar o teste de pontualidade a toda a árvore. São 15 adições contra as atuais 21, incluindo a prova de apelido e classificação. `app/ponto/tests/test_s5b_porta_unica.py:66-96` | −6 testes |
-
-Não retiraria nenhum B01–B20. B02 e B06 têm gabarito de seis minutos em comum, mas provam respectivamente a régua padrão e a vigência da régua. `app/ponto/tests/test_o280_bateria_da_lei.py:6842,6854-6860`.
-
-### 4. Conta contra a base
-
-- **Produto:** 180 + 1 − 1 = **180/180**.
-- **Teste:** 200 + 8 − 8 = **200/200**. [nao verificado]
-- As três curas cabem. A cura do carregamento do juiz permanece na fila indicada no B1. Teto adicional para essa obra [nao verificado].
-- Contagem projetada sobre o patch fornecido. A cópia está sem metadados Git, portanto identidade do commit, `numstat` final e execução dos REDs [nao verificado]. [nao verificado]
-
-### 5. Fatia 6
-
-- Reaplicar a guarda corrigida de `pausa_janela.py:84` na árvore da fatia 6 e rever os casos de turno partido com segunda pausa. Os 591 minutos de pares fechados continuam disponíveis, agora acompanhados da pendência.
-- Se a fatia 6 consumir pontualidade, deve considerar teto `None` mesmo com desconto zero por ausência integral e os brutos unidos. `app/ponto/calculador/pontualidade.py:71,90-106`.
-- Nenhuma alteração proposta em `dia_e_pares.py`. A construção efetiva da fatia 6 [nao verificado].
-
-PERGUNTAS DE LEI: 0
-
-_2491 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2493 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

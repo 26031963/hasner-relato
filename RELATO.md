@@ -20208,6 +20208,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 10:55:40 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b2ed1f0fd1 (642 car., na trilha privada)
+
 **31/12 10:39:34 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:d4663d723c (4025 car., na trilha privada)
 
 **31/12 10:38:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:83ae335954 (645 car., na trilha privada)
@@ -31701,3 +31703,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:51 DESPACHO EMOJI-VIRA-ICONE: lista das telas que ainda imprimem emoji, só registro -> Codex leitura (lista)
 - 10:51 PUXA CENTRAL-DE-ACAO-LISTA-F5 peça 2 -> peça 1: as duas escrevem a pílula Mensagens, e a resposta do Ronald muda essa função; a segunda vaga de construtor fica livre por falta de obra andável
 - 10:52 clear nao dado, seguiu
+- 10:56 colhido O280 verif_f7b/r.rc (10:55 rc=0): fatia 7, três pontos: a hora extra declarada na escala some, a convenção com hora autorizada responde "não sei" onde a conta dá zero, e a pausa fixa sem confirmação sai com número
+- 10:56 LACO O280 fatia 7: mesmo arquivo e mesma contagem da leitura das 10:11 (3 e 3); DESPACHO O280: decidir pela lei antes da terceira volta -> Codex leitura (laco_f7b)
+- 10:57 colhido EMOJI-VIRA-ICONE lista/r.rc (10:57 rc=0): 57 telas ainda imprimem emoji, 285 pontos em 71 arquivos; registrada no BACKLOG, sem construir
