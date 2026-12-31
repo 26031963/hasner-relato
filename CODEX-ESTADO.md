@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 17:30** · publicado em **31/12/2026 17:31** (UTC-3)
+> Ultima resposta processada: **31/12/2026 17:39** · publicado em **31/12/2026 17:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 17:39 · sessao 18fd4bf6ab7e · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 0 | proximo: preservar os bytes do cabecalho | onde: bin/tests/test_claude_md_regras_preservadas.sh:110
+
+1. **Perguntas preservadas para texto comum.** Mesmos padrões, mensagens e `ruins=1`. Lista vazia continua reprovando nome exigido. `for nome in $nomes` não gera nomes vazios, e os padrões de frontmatter não aceitam linha vazia. `bin/tests/test_claude_md_regras_preservadas.sh:77–83,109–112`.
+
+2. **Sem o mesmo defeito.** `comm` consome as listas até o fim. Os laços de ponteiros consomem a saída completa de `sort`, e seus `grep -q` consultam arquivos diretamente. `bin/tests/test_claude_md_regras_preservadas.sh:68,74–75,89–90`.
+
+3. **Os oito MORDE estão presentes**, sem alteração indicada pelo diff fornecido. `bin/tests/test_claude_md_regras_preservadas.sh:155–226`.
+
+4. **Nenhum cano restante termina em `grep -q`** no arquivo inspecionado. `bin/tests/test_claude_md_regras_preservadas.sh:1–227`.
+
+5. **Bloqueante — perda de byte NUL no cabeçalho.** Caso exato reproduzido em memória, com `name: codex-e-\x00agentes`, sendo `\x00` um byte NUL real:
+   - Consulta antiga: rc 1.
+   - Consulta nova: Bash descarta o NUL na substituição de comando, e o `grep` retorna rc 0.
+
+   A pergunta de `name` ficou mais fraca. O MORDE 6 testa exclusivamente a retirada do índice. `bin/tests/test_claude_md_regras_preservadas.sh:110–111,192–197`. Efeito sobre o selo integral nesse caso [nao verificado].
+
+**Placar:** a cura eliminou os vermelhos falsos em 60/60 rodadas e preservou a reprovação por regra ausente em 60/60. Ambos os mutantes evidenciaram o defeito original. `x_6_placar.txt:1–6`.
+
+**Limite da verificação:** inspeção integral da cópia concluída. O `git show` falhou porque a cópia não contém repositório Git. A identidade dos oito MORDE com o hash-base permanece [nao verificado].
 
 ## 31/12 17:30 · sessao 16028ba8894c · VINCULAR-UI · construtor · origem=Code
 
@@ -850,45 +872,4 @@ Sintaxe dos seis arquivos conferida e `git diff --check` limpo. Suíte, RED e mu
 
 Diff entregue na cópia, sem commit. [nao verificado]
 
-## 31/12 16:08 · sessao d946a719d9e8 · UNIFORMES · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 5 | proximo: restaurar as provas retiradas | onde: app/colaboradores/tests/test_smoke_uniformes.py:160
-
-**Bloqueios**
-
-1. **Prova dos 60 pedidos perdida.** O navegador conferia 60 linhas visíveis, bloco atravessando a posição 50, soma dos `rowspan` igual a 120 e autoria. Agora recebe dois pedidos. A prova de 502 pedidos verifica consultas, ordem e HTML no servidor. O paginador do navegador ficou sem essa testemunha, embora o aval prometa preservar os blocos acima de 50 pedidos. app/colaboradores/tests/test_smoke_uniformes.py:160-179; app/colaboradores/tests/test_uniformes.py:254-286; app/static/js/hasner-table.js:287-304; x_4_aval.txt:6.
-2. **Prova de compatibilidade retirada.** O teste excluído em x_2 conferia a entrada pelo endereço legado e a propagação do contexto pelas pílulas e pela gaveta. O novo smoke cobre o formulário e Separar, deixando essas verificações descobertas. app/colaboradores/tests/test_uniformes.py:350-369; app/colaboradores/tests/test_smoke_uniformes_pessoa.py:36-46; x_2_so_a_volta.patch.
-
-**Conferência da volta**
-
-- **Central:** origem preservada no formulário, filtros, limpar, redirecionamento de Separar e recarga. app/templates/colaboradores/uniformes/lista.html:9-11; app/colaboradores/views_uniformes.py:33-36,127-130.
-- **Outras telas:** Painel Operacional, Vincular e Central utilizam a origem da página pai. app/templates/core/painel_operacional.html:139; app/templates/colaboradores/vincular.html:29; app/templates/chamados/painel_gestao.html:111; app/colaboradores/views.py:3046.
-- **Menu e endereço direto:** sem contexto, sem Voltar. O menu permanece guardado nesta cópia. app/core/templatetags/nav_extras.py:49-51; app/templates/colaboradores/uniformes/lista.html:5-6; app/colaboradores/tests/test_uniformes.py:371-385.
-- **Destino externo:** a validação comum rejeita origem externa e utiliza o destino padrão. O redirecionamento de Separar aponta para Uniformes. app/core/respostas.py:51-95,185-192; app/colaboradores/views_uniformes.py:127-130.
-- **Consumidores:** único chamador produtivo de `pilula` encontrado em app/colaboradores/views.py:3046. Outros consumidores são testes em app/colaboradores/tests/test_uniformes.py:336,365; app/core/tests/test_pilula_uma_medida.py:100; app/core/tests/test_modelo_da_casa.py:53.
-- **Endereço legado:** `?estado=pedido&next=/` continua filtrando pedidos e produzindo Voltar para Início pelo adaptador comum. App/core/respostas.py:32-48; app/colaboradores/views_uniformes.py:33-49. Uso por favoritos externos [nao verificado].
-
-**Os três pontos anteriores**
-
-- W1 corrigido. Retirar `data-volta-repassar` deve derrubar `conferirVolta()` no smoke. app/templates/core/_posicao_volta.html:58-99; app/colaboradores/tests/test_smoke_uniformes_pessoa.py:37.
-- W2 corrigido. Fixar novamente a origem em `/` deve derrubar o teste dos diferentes Referers. app/colaboradores/tests/test_uniformes.py:367-369.
-- W3 corrigido. O cenário roda a 1366 e 1920 e confere as três peças após Separar, incluindo os botões e o bloco. app/colaboradores/tests/test_smoke_uniformes.py:115; app/colaboradores/tests/test_smoke_uniformes_pessoa.py:40,106-111.
-- **375:** conserva app/PWA, foto JPEG redimensionada, ausência de rolagem lateral, botão de 60px, Meus pedidos, confirmação, trilha e aviso único. A classe intermediária herda `Pessoa`. app/colaboradores/tests/test_smoke_uniformes_pessoa.py:48-65,71-119. Execução e mutantes [nao verificado].
-
-**Teto e proibidos**
-
-- Contagem de x_1: produto **54 adições/24 exclusões**, testes **120 adições/31 exclusões**. Dentro do teto de adições. `git diff --numstat` indisponível nesta cópia sem `.git`; conferência contra a base [nao verificado]. [nao verificado]
-- Migration, passo, prazo, direito e aviso: nenhuma alteração nesses mecanismos em x_1. app/colaboradores/models.py:1183; app/colaboradores/services/uniformes.py:134-215.
-- Separação em massa: ausente; cada formulário aciona seu pedido. app/templates/colaboradores/uniformes/lista.html:29-33.
-- Template base, app nativo, service worker, `ponto/`, `folha/` e `escala/`: nenhuma alteração em x_1; confirmação contra a base [nao verificado].
-- RED, suíte, fotos antes/depois, nove pedidos reais e aviso de publicação [nao verificado]. [nao verificado]
-
-**Fila (5)**
-
-- Recuperar zebra e hover dos abertos. app/static/css/hasner-ponto.css:478-480.
-- Preservar filtros da lista após Separar. app/colaboradores/views_uniformes.py:127-130.
-- Eliminar duplicação do envelope nos GETs HTMX. app/templates/core/_filtro_ativos.html:26; app/templates/colaboradores/uniformes/lista.html:11.
-- Conferir a reabertura do Painel ao voltar; o smoke remove deliberadamente `painelSitAberto`. app/colaboradores/tests/test_smoke_uniformes_pessoa.py:40.
-- Conferir o limite de dois testes pessoais do aval: dois existentes foram alterados e um terceiro foi acrescentado. app/colaboradores/tests/test_uniformes_pessoa.py:52,94,105.
-
-_2637 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2638 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
