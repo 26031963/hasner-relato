@@ -32344,3 +32344,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 20:32 c70 montado sobre o c69 com cinco elos (topo 1665fcd073): contas, Central peça 2, Vincular peça 2, gaveta da ausência e textos da AEJ; elos_1 espera a bateria do c69, e volta_cinco (suíte inteira na pista3) espera elos_1 e r_gaveta6
 - 20:33 colhido O280 construtor_f8/r.rc (20:30 rc=0): a hora extra diária do motor novo, 222 de 222 e 190 de 190, commit 37fa1a2d1e (refs/rescaldo/o280-f8a); prova r_f8 nas pistas com quatro grupos e 17 defeitos; tipos, trava e import tardio quando a bateria soltar a máquina
 - 20:33 DESPACHO O280 fatia 9a: pedido do construtor fechado sobre a 8 -> Codex construtor, depois da leitura da 8
+- 20:36 O280: a fatia 8 junta com o topo do c69 sem conflito e com o mesmo conteúdo (75e5c15464); leitura verif_f8 armada atrás da prova r_f8, e o construtor da 9a (extra da semana, 175 e 124) armado atrás da leitura
+- 20:41 colhido O280 r_f8/r.rc (20:40 rc=1): 17 de 17 defeitos pegos, e duas quedas no código certo: um import sem uso e um caso cujo número esperado estava errado pela regra (noturno da extra em turno partido, 30 no lugar de zero); a conta do produto está certa; acerto curto no Codex (construtor_f8b)
+- 20:41 colhido O280 verif_f8/r.rc (20:40 rc=2): não abriu, porque a prova não fechou verde; refaz depois do acerto
