@@ -1,7 +1,87 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 12:09** · publicado em **31/12/2026 12:09** (UTC-3)
+> Ultima resposta processada: **31/12/2026 12:12** · publicado em **31/12/2026 12:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 12:12 · sessao d9ec35d17813 · VINCULAR-UI · verificador · origem=Code
+
+RESUMO: bloqueia 7 | fila 5 | proximo: devolver ao Ronald pelo teto de duas voltas | onde: app/templates/colaboradores/vincular.html:157
+
+**1. Aval e desenho da parte C**
+
+- **3.1 Cumprido.** Gaveta da casa, tabela inteira, lista inerte, aborto da busca e descarte da resposta antes dos cabeçalhos HTMX. `vincular.html:53,110-126,193-223`.
+- **3.2 Reduzido.** Trava, mensagem e temporizador existem. A gravação de escala precedida pela projeção da data escapa da trava. `vincular.html:157-169,199-206`, `_fase_12x36.html:82-97`.
+- **3.3 Reduzido.** Resultado persistente, confirmação positiva e preservação por formulário. Faltam tratamento da incerteza de transporte e proteção completa das escolhas. `vincular.html:148-239`.
+- **3.4 Cumprido no caminho normal.** Dívida de recarga, endereço, página e posições da rolagem. `vincular.html:128-147`.
+- **3.5 Reduzido.** Camadas, Esc e gravações da agenda integrados, com as corridas descritas abaixo. `vincular.html:227-283`, `agenda_edit_dia.html:163-281`.
+- **3.6 Reduzido.** Reuso dos componentes demonstrado. Estado do APP presente nas respostas de posto e escala. Subida anterior em produção [nao verificado]. `views.py:458-465,494-499`.
+- **3.7 Não existe no aval.** A numeração termina em 3.6. `app/docs/CORTES.md:4651-4652`.
+
+**2. Troca de pessoa A → B**
+
+- Painel inicial, protegido pelo número da abertura. `_drawer_generico.html:13-52`.
+- Plantões, alvos específicos por pessoa. O formulário de A permanece conectado depois de fechar, permitindo gravação tardia enquanto a gaveta está recolhida. `_fase_12x36.html:3-5,82-87`, `_drawer_generico.html:87-92`.
+- Agenda inicial, semana e editor, protegidos pela identidade da abertura ou do nó original. Erros tardios ainda podem produzir avisos sobre B. `vincular.html:253-282`, `agenda_modal.html:220-280`.
+- Gravação iniciada normalmente em A, protegida pela trava e identidade do ato. A confirmação de aceite ainda pendente pode gravar A quando B está aberta, conforme bloqueio 3. `vincular.html:199-206,227-239`.
+
+**3. O que conta como gravado**
+
+| Porta | Condição positiva |
+|---|---|
+| Posto | 200, endereço da porta, linha da pessoa e `X-Vinculo-Gravado: 1`. `vincular.html:210-213`, `views.py:429-465`. |
+| Escala | 200, endereço, linha e toast `sucesso`. Sem alterações recebe `info`, sem recarga. `vincular.html:210-217`, `views.py:508-542`. |
+| Folga | 200, corpo vazio, endereço e toast `sucesso` ou `aviso`. `vincular.html:211-215`, `views.py:288-309`. |
+| Adicionar bloco | 200, endereço, JSON e `ok:true`. `vincular.html:232-239`, `views.py:2646-2654`. |
+| Remover | Mesma condição JSON. `views.py:2669-2679`, `vincular.html:232-239`. |
+| Colar | Confirmação individual por DELETE e POST. Sucesso parcial constitui dívida de recarga. `agenda_edit_dia.html:268-279`, `vincular.html:148-150,238`. |
+| Aceite | JSON positivo, com mensagem do chamado criado. `views.py:2702-2744`, `vincular.html:236-239`. |
+
+Nos contratos válidos das portas, falso positivo de gravação não encontrado. Sessão vencida com redirect seguido de 200 é rejeitada pelo endereço final. Perda de resposta após gravação gera falso negativo, conforme bloqueio 1. `vincular.html:210-217,232-239`.
+
+**4. Prazo e releitura**
+
+- Posto, escala e folga tardios são descartados. Agenda, remoção, aceite e cada operação da colagem também. A colagem deixa de enviar as operações seguintes. `vincular.html:161-169,205-206,231-234`.
+- Releitura principal tem outro prazo de 60 segundos. Falha mantém a confirmação anterior e oferece recarga. Releitura do editor pode falhar silenciosamente. `vincular.html:170-185`, `agenda_edit_dia.html:215-225`.
+- Resposta de gravação confirmada seguida de releitura lenta do editor pode receber indevidamente a mensagem de incerteza. `vincular.html:161-169`, `agenda_edit_dia.html:187,209,279`.
+
+**5. Folha e aplicativo**
+
+- `adicionarBlocoAgenda`, `removerBlocoAgenda`, `colarAgenda` e `enviarAgendaAceiteGo` usam diretamente a função original quando `vinculoAgenda` não existe. Os auxiliares de POST e DELETE recebem o fetch correspondente. `agenda_edit_dia.html:163,194,248-279`, `agenda_modal.html:201`.
+- Adicionar deixou de limpar as horas antes da releitura. Os três escritores do editor passaram a aguardar a releitura, que substitui o editor no mesmo pai. Existe regressão quando essa releitura falha. `agenda_edit_dia.html:187-225,279`.
+- Abrir editor e navegar semana passaram a conferir o nó anterior. `vinculoOcupado?.()` ausente permite a navegação normalmente. `agenda_modal.html:220-280`.
+- Cada semana atribui uma função recém-criada ao nome global. Os embrulhos não se acumulam. Os ouvintes de Esc têm guardas de instalação única. `agenda_modal.html:184-218,271-275`, `agenda_edit_dia.html:144-151`.
+
+**6. Posições dos blocos**
+
+Os oito blocos diretos permanecem na mesma ordem, inclusive sem escala, histórico ou agenda. A falta de permissão de leitura devolve 404. Não encontrei desencontro posicional produzido por essas condições. `painel_vinculo.html:5,31,52,88,125,144,193,234,264`, `views.py:314-319`.
+
+**7. Teclado e leitor de tela**
+
+Lista e filtro ficam `inert`. Ao fechar sem recarga, o foco retorna ao nome. Ao abrir e após recarregar falta direcionamento explícito de foco. Esc tem precedência confirmação → editor → agenda → gaveta, e fica bloqueado durante o ato. `vincular.html:114,135-145,242-250`, `_drawer_generico.html:4-24,94-101`.
+
+**8. Bloqueios e defeitos silenciosos**
+
+Os cinco primeiros são reproduções deduzidas por gesto ou resposta de servidor, fora das corridas específicas das provas entregues. Execução no navegador [nao verificado].
+
+1. **Gravou e perdeu a resposta.** Salvar posto, servidor concluir a transação e falhar ao renderizar a linha. A gaveta informa sessão/permissão, sem dívida de recarga. Fechar deixa a lista velha. Troca: tratar falha de transporte ou resposta técnica incerta com recarga obrigatória. `views.py:429-465`, `vincular.html:210-217,232-239`.
+2. **Salvar escala depois de fechar.** Digitar data declarada, salvar e fechar antes da projeção responder. O `afterSettle` pode disparar POST no painel recolhido, fora da proteção de Vincular. Troca: aposentar o formulário e sua gravação pendente ao fechar, ou incluir a projeção na trava. `_fase_12x36.html:82-97`, `_drawer_generico.html:87-92`, `vincular.html:199`.
+3. **Aceite de A durante B.** Abrir confirmação de A, alcançar o X por Tab, fechar e abrir B pelo teclado, confirmar a pergunta antiga. O callback conserva A, mas o embrulho usa B. Troca: cancelar confirmação ao fechar e conferir a abertura e o CID antes de enviar. `_dialogo.html:149-161,188-196,223-226`, `vincular.html:135-147,227-238`, `agenda_modal.html:195-199`.
+4. **Perda de escolha no editor.** Digitar horas sem adicionar, remover outro bloco. A releitura substitui o editor inteiro e apaga as horas. Troca: preservar os campos não enviados. `agenda_edit_dia.html:194-225`.
+5. **Gravação com editor velho.** Adicionar bloco e receber falha no GET seguinte. As horas permanecem preenchidas, inclusive na Folha e no app, permitindo repetir a inclusão. Troca: limpar somente os campos enviados após confirmação e informar a falha da releitura. `agenda_edit_dia.html:181-225`, `app/escala/services/agenda.py:21`.
+6. **Login injetado na tela.** Sessão vencer ao abrir agenda, editor ou mudar de semana. O HTML do login com 200 é anexado ao corpo, inclusive CSS global. Troca: validar endereço, redirecionamento e marcador do fragmento antes de inserir. `vincular.html:255-278`, `agenda_modal.html:223-243,260-279`, `login.html:10-14`.
+7. **Entrega obrigatória incompleta.** Folga ou agenda devolve 403 com motivo. A mensagem aparece, mas falta o botão Recarregar exigido pelo aval. Troca: marcar explicitamente recusas de autorização para exibir o botão. `vincular.html:148-151,214-217,237-239`, `app/docs/CORTES.md:4648`.
+
+**Fila 5**
+
+- Alvo HTMX dos formulários continua sendo a linha, apesar do desenho local da gaveta. `painel_vinculo.html:127-154`.
+- Foco inicial, isolamento das camadas e nome acessível da gaveta incompletos. `_drawer_generico.html:4-9,18-24`, `vincular.html:114-125`.
+- Avisos de erro de abertura aposentada podem aparecer sobre outra pessoa. `vincular.html:280-282`, `agenda_modal.html:224-245`.
+- Temporizador da agenda mistura prazo de gravação e de releitura. `vincular.html:161-169`, `agenda_edit_dia.html:187`.
+- Formulário preservado conserva também projeções e impedimentos anteriores à troca de escala. `vincular.html:175-177`, `painel_vinculo.html:193-230`.
+
+As provas anteriores e a entrega foram consideradas pelo texto fornecido. Resultado da nova pista, produção e teto medido independentemente [nao verificado].
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 12:09 · sessao 7b9799a0ae2c · O280 · verificador · origem=Code
 
@@ -930,69 +1010,4 @@ A captura efetiva dos dez mutantes permanece [nao verificado].
 
 **PERGUNTAS DE LEI: 0.**
 
-## 31/12 09:04 · sessao beb97411c8a2 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 5 | proximo: corrigir a fronteira temporal, restaurar o isolamento de falhas e completar a medida | onde: app/chamados/services/fio.py:455
-
-**Bloqueios** — critérios de CLAUDE.md:166-174.
-
-- **B1. Relógio congelado muda a explicação.** Turno previsto até 18h, somente entrada registrada, pergunta anteriormente validada e carimbada por `completude_turno`. Carga às 17:59:59 e explicador depois das 18h. A carga absolve pelo teto temporal, enquanto o avulso acusa a saída faltante. Nenhuma batida futura é necessária. O filtro atual deixa passar esse caso. Contraexemplo pelo código, execução [nao verificado]. `fio.py:468-479`, `explicador.py:122,209`, `juizes.py:799-824`, `app/escala/servico_jornada.py:385-390,462-469`.
-- **B2. Perda do isolamento de falhas.** A leitura das batidas do explicador saiu do bloco protegido por disputa. Uma exceção nessa consulta interrompe o montador inteiro e, consequentemente, o modal. Antes a explicação afetada podia desaparecer e os demais cartões sobreviver. `fio.py:668,730-743`, `explicador.py:179,205-207`, `app/chamados/views.py:1045`.
-- **B3. Entrega da medida incompleta.** O anexo informa pesadas de 2.543/7.991 ms para 1.364/5.566 ms e comuns de 943/2.643 ms para 766/2.538 ms, antes do último corte. A tabela individual das 40 conversas e a medida final estão [nao verificado]. `x_4_medida.txt:1-7` (anexo), `x_2_aval.txt:23,30` (anexo).
-
-**1. Continência das cargas**
-
-- Abertas próprias eleitas pelo container trazem todas as perguntas. Fechadas próprias trazem todas para C7/explicador, mas somente candidatas de `q_vivas` confirmadas pelo C6 entram nos cartões. `fio.py:295-307,414-420,447-451,480-499`.
-- Externa eleita pelo destino, inclusive sem container, traz a disputa inteira para explicação. Externas não eleitas ficam fora. Pergunta de outra disputa própria eleita entra pelo destino, ou pelo container quando não tem destino. `fio.py:100-120,167-201,439-451,485-499`.
-- Sem dia, conversa e retratada permanecem no universo da explicação. Retratação é julgada pelo C6, e conversa datada civilmente fica fora do lote temporal. `fio.py:449-470`, `juizes.py:373-377,1632-1641`.
-- Batidas cruas incluem retratadas, com recorte individual por disputa de D−1 a D+2. A prova de turno usa batidas apuráveis. Disputas inteiramente sem data conservam a leitura avulsa. `explicador.py:152-181,204-210`, `app/ponto/turnos.py:3126-3158`.
-- Órfãos recebem todas as perguntas vinculadas ao destino, inclusive fora das disputas listadas. Propostas recebem todos os followups, filtrados por autor colaborador, prefixo e hora extraível. `fio.py:653-657,722-723`, `disputa_emissao.py:867-870`, `declaracao_texto.py:655-695`.
-
-**2. Instante do lote**
-
-- Ato posterior. Validação às 01h com instante às 23:59 do dia anterior produz projeções diferentes e conserva o avulso. Há teste específico. `fio.py:465-470`, `app/chamados/tests/test_conversa_em_lote.py:112-121`.
-- Carimbo posterior. Materialização às 18:01 para carga às 18h é removida na projeção temporal. A diferença exclui a pergunta do lote. `juizes.py:1599-1620`, `fio.py:468-470`.
-- Batida posterior. Entrada às 22h e saída às 06h futuras em relação à carga impedem o lote da pergunta carimbada. Para explicação, também se descarta a carga quando existe batida futura ligada pela origem da pergunta. `fio.py:455-479`.
-- Conversa com dia civil preenchido fica fora. Pergunta sem data entra pelo ramo avulso de `perguntas_vivas_em_lote`, sem receber carga mensal. `juizes.py:373-377,2729-2737`.
-- Quem saiu cedo pela validação continua com seus turnos disponíveis ao explicador. A carga agrupa por mês, acrescenta um dia em cada borda e consulta todo o histórico apurável, recortando posteriormente os turnos pedidos. `juizes.py:2873-2901`, `app/chamados/services/carga_pergunta_viva.py:82-85,163-183`.
-- Resta a divergência de relógio do B1. Também é possível atravessar a virada da competência durante o render, reutilizando o C6 calculado sob a janela anterior. `juizes.py:676-712,987-1003`, `fio.py:475`.
-
-**3. Memória e gravações**
-
-- `_pv_memo` depende dos campos mutáveis e da estampa da trava. `DecisaoPergunta.registrar` descarta o memo e o prefetch da decisão na instância recebida. `juizes.py:921-1003`, `app/chamados/models.py:5372-5381`.
-- Validar e reabrir chamam suas portas antes do render parcial. Recobrar também grava antes de reconstruir o contexto. Cada reconstrução cria novos objetos e dicionários de carga. Não identifiquei reutilização posterior à gravação nesses caminhos. `fio.py:863,968,1110,1151`, `app/chamados/services/acoes_disputa.py:37,91,396`, `app/chamados/views.py:1594,1633-1649`.
-- Cobrança direta devolve JSON. A carga emprestada permanece local ao montador. `app/chamados/views_cobrar.py:139-150`, `fio.py:658-668`.
-
-**4. Demais chamadores**
-
-- `montar_chamados_fio` — atendimento do colaborador, página administrativa, modal, render parcial e Gestão de Campo. `app/chamados/views.py:713,803,1045`, `fio.py:863`, `app/core/views_gestao_campo.py:175`.
-- `carga_dos_cartoes_do_fio` — detalhe do colaborador, modelo da disputa, disponibilidade das portas, montador e aplicativo. `app/chamados/views.py:256`, `app/chamados/models.py:2750`, `fio.py:574,660`, `app/chamados/services/janela_colab.py:98`.
-- `perguntas_vivas_em_lote` — juiz dos containers/dias, Resolver, Gestão de Campo e nova conversa. Os chamadores anteriores conservam `cargas=None`. `juizes.py:2786,2868,2895`, `app/chamados/services/resolver_caso.py:512-516`, `app/core/views_gestao_campo.py:188`, `fio.py:473`.
-- `por_que_nao_fecha` tem o montador como chamador de produção localizado. `explicar_pergunta` é seu leitor interno. `fio.py:739`, `explicador.py:209`.
-- Aplicativo, Resolver, Gestão de Campo e página comum conservam seus caminhos anteriores. Copiloto utiliza os serviços de fila e histórico; paridade integral das respostas [nao verificado]. `app/api/views.py:1018`, `app/chamados/services/fila.py:4-15`, `app/chamados/services/historico.py:3`, `fio.py:647-648,658-663`.
-
-**5–6. Cartões, direitos e posto**
-
-- O HTML compartilhado contém somente resumo e itens da disputa. Validação, propostas e demais botões continuam calculados por cartão e condicionados a `pode_agir_map`. `app/templates/chamados/partials/_explicacao.html:1-12`, `modal_fio.html:126-173,287-302`.
-- A carga maior conserva o filtro original dos cartões. A explicação das disputas externas já lia a disputa inteira. Não identifiquei ampliação do conteúdo exibido por posto. `fio.py:447-451,480-499`, `explicador.py:196-200`.
-- **Fila 1.** A porta do modal verifica gestor e busca diretamente o colaborador, sem recorte explícito por posto nesse ponto. Condição anterior à fatia. `app/chamados/views.py:1025-1032`.
-
-**7–8. Falhas e consultas**
-
-- Além do B2, a apuração antecipada dos órfãos ocorre fora da proteção do desenlace. O erro ali também pode interromper a montagem. `fio.py:797-805`.
-- **Fila 2.** Ainda há consultas por pergunta nas testemunhas de aplicação, materialização avulsa e preparação de formulário. O pior caso cresce com perguntas excepcionadas, dias, fatos distintos, meses e volume do histórico de batidas. A explicação repetida no HTML também cresce com perguntas vezes cartões da disputa. `fio.py:625,746-750`, `materializacao.py:1016-1050`, `carga_pergunta_viva.py:174-183`, `test_conversa_em_lote.py:282-284`. Custo exato dos 98/460 [nao verificado].
-
-**9. Testes** [nao verificado]
-
-- Teto de 1.238 para 100 ficou mais rigoroso, com medida declarada de 88. O teste da folha conserva as asserções que retiram Validar quando a testemunha falha, adequando os dublês à assinatura nova. `app/chamados/tests/test_selo_teto_modal.py:155-188`, `app/folha/tests/test_os6_botao_do_dia_c2.py:155-185,306-335`.
-- **Fila 3.** O smoke libera a resposta antiga assim que chega `decidir`, dispensando a espera anterior pelo placar. Enfraquece a garantia da ordem de entrega das respostas. `app/chamados/tests/test_smoke_central_limpa.py:269-282`, `app/core/tests/navegador_com_portas.py:167-175`.
-- **Fila 4.** Faltam provas da virada real do relógio, da falha da carga compartilhada no GET, de direitos distintos em cartões da mesma disputa e de batida futura ligada a pergunta de outro colaborador. Os testes novos congelam o relógio e usam superusuário. `test_conversa_em_lote.py:21,152-211,267-284`. [nao verificado]
-- **Fila 5.** O reaproveitamento do container em `data_do_fato_de` alcança também leitores da validação e materialização. Frescor após alteração por outra instância ainda precisa de prova. `fio.py:83-95`, `app/chamados/services/validacao.py:1176`, `materializacao.py:191,656,2219`.
-
-**10. Proibido do aval e teto**
-
-- Validar, cobrar e decidir conservam as portas. O B1 viola a paridade exigida da leitura. Segunda conta das pílulas, alteração da aparência da lista, retirada de informação e direito novo não aparecem no diff fornecido. `fio.py:533-538,574,1110-1151`, `x_1_fatia_2.patch` (anexo).
-- Nenhuma entrada em `app/static/js`, produto de `ponto/`, produto de `folha/` ou migrations no patch. A alteração em teste da folha é da categoria autorizada. `app/folha/tests/test_os6_botao_do_dia_c2.py:155-185`.
-- Contagem manual das linhas acrescentadas no anexo, **194/250 de produto e 296/300 de teste**. Dentro do teto. Conferência por Git [nao verificado], pois a cópia não contém o repositório. [nao verificado]
-
-_2498 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2499 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
