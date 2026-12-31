@@ -1,9 +1,79 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 08:46** · publicado em **31/12/2026 08:46** (UTC-3)
+> Ultima resposta processada: **31/12/2026 08:48** · publicado em **31/12/2026 08:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
-## 31/12 08:46 · sessao 3ffb3bacc2ea · - · - · origem=Ronald (tmux)
+## 31/12 08:48 · sessao 241720d36191 · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 7 | proximo: corrigir a identificação do par relâmpago na intrajornada | onde: app/ponto/calculador/intrajornada.py:65
+
+**BLOQUEIO**
+
+- **B1. Período curto legítimo confundido com turno relâmpago.** A nova guarda examina cada período trabalhado, inclusive dentro de jornada longa. Exemplo, 08:00–12:00 e 12:20–12:25, com pausa cadastrada de 60: trabalho 245, gozado 20, indenização devida 40. O código devolve dúvida pelo último período de cinco minutos. O detector existente julga o turno completo. O produtor admite períodos superiores a 60 segundos. `intrajornada.py:65-74`, `dia_e_pares.py:50-60`, `detectar_par_relampago.py:27-34,65-73`, `LEIS.md:80`. Bloqueia pela entrega incorreta de caso abrangido pela fatia, `CLAUDE.md:166-170`.
+
+**1. Contas à mão**
+
+Ordem das parcelas: trabalho, devido, gozado, suprimido, indenizado, devolvido. Minutos de relógio. Assumo regime CLT, trabalho autorizado e cadastro confirmado, salvo indicação contrária. `LEIS.md:79-82`, `PROMPTS.md:215,1221-1222`.
+
+- **(a)** 360, 15, 0, 15, 15, 0. Código igual. `escala/models.py:20-24`, `intrajornada.py:25-47,84-85`.
+- **(b)** 360min01s, 60, 0, 60, 60, 0. Código igual. Se o segundo excedente estiver cortado pela janela, devido 15. `LEIS.md:117`, `intrajornada.py:25-35`.
+- **(c)** 540, 60, 0, 60, 60, 60. Código igual. `LEIS.md:79-80`, `pausa_janela.py:80-89`, `intrajornada.py:34-47,84-85`.
+- **(d)** No envelope 08:00–17:00, 540 − 25 − 24 = 491. Resultado 491, 60, 49, 11, 11, 11. Código igual. `LEIS.md:80,154`, `intrajornada.py:25-35,75-85`.
+- **(e)** Primeiro bloco 365, 60, 55, 5, 5, 5. Segundo 396, 30, 24, 6, 6, 6. Total 761, 90, 79, 11, 11, 11. Código igual com identidades, cadastros e ajuste comprovados. A porta real ainda declara dúvida. `LEIS.md:80,961`, `intrajornada.py:28-35,60-85`, `diff_calculador.py:92`.
+- **(f)** Duração declarada de 60, elegível e não indenizável: 720 − 60 = 660. Resultado 660, 60, 60, 0, 0, 0. Código igual. `CORTES.md:1069`, `pausa_janela.py:135-149`, `intrajornada.py:25-43`.
+
+**2. Tolerância**
+
+- Pelo dia inteiro. O corte diz expressamente que interessa o dia com mais de dez minutos. O código soma os candidatos de todas as jornadas identificadas do colaborador e indeniza integralmente acima de 600 segundos. Sem atribuição dos vínculos ou blocos, propaga a dúvida. `CORTES.md:1209`, `LEIS.md:80`, `intrajornada.py:60-85`.
+
+**3. AVISOS**
+
+- `HE fora da janela`: pode ignorar na conta da pausa, cuja duração autorizada vem de `trabalho_base`. `LEIS.md:117`, `intrajornada.py:25`.
+- `teto da janela de HE`: idem, com a base já recortada. `pausa_janela.py:104-114`.
+- `pausa por duração sem instante`: pode ignorar para esta quantidade, pois o desconto escalar está disponível. `pausa_janela.py:135-149`, `intrajornada.py:25-26`.
+- `pausa abaixo do piso`: pode ignorar financeiramente. O juiz já excluiu esse gozo. `turnos.py:499-545`.
+- As demais causas impedem a conta e ficam escritas. A exceção legítima é SDF comprovado com ajuste individual desconhecido, cuja indenização continua zero pela isenção. `intrajornada.py:17-24,29-31,69,78-89`, `LEIS.md:81`.
+
+**4–7. Período, dúvidas, cadastro e consultas**
+
+- `max` compara a tupla pelo instante inicial, incluindo a data após meia-noite. Sem segmento, devolve `None`. `intrajornada.py:14`, `periodo.py:288-304`.
+- Só pendência sem bloco: seis campos `None`, causa escrita. Aberto: conserva trabalho fechado, demais campos indeterminados. Relâmpago de seis minutos: trabalho 6, indenização indeterminada, ressalvado B1. `intrajornada.py:55-90`, `test_v3_intrajornada_julgada.py:135-148`.
+- CCT sem SDF: conserva trabalho, devido, gozado e suprimido quando determinados. Indenização e devolução ficam `None`. `intrajornada.py:36-40,73`.
+- **F1.** A guarda SDF alcança todo `regime_trabalhista != 'clt'`, inclusive CCT com supressão zero. É dúvida explícita, excessivamente abrangente nesses casos. Quantidade de pessoas e proporção da casa [nao verificado]. O anexo carece do efetivo por regime. `intrajornada.py:39-40,71-73`.
+- L-034 determina piso legal para empresa CLT. A isenção SDF vem da cláusula 25 da CCT. Isso fundamenta a inaplicabilidade da isenção convencional nesse regime. Inexistência da modalidade SDF em empresa CLT [nao verificado]. `LEIS.md:81,84,954`.
+- **F2.** `ajuste_individual` hoje chega exclusivamente por argumento explícito. O mínimo sindical existe, mas a prova individual exigida pela cláusula 35 não está demonstrada. Mesmo quando o cadastrado já é 60, a guarda do ajuste produz dúvida desnecessária. `core/models.py:66-67`, `LEIS.md:961`, `intrajornada.py:7,28-34,72-73`.
+- **F3.** A identidade e a atribuição por jornada seguem pendentes na alimentação real, dentro do adiamento autorizado. `dia_e_pares.py:41-49`, `cadastro.py:40-48`, `diff_calculador.py:92`.
+- **F4.** Trabalho vazio com cadastro de 60 e marca indenizável pode produzir indenização de 60 com `periodo=None`. Falta provar o tratamento dessa fronteira. Ocorrência real [nao verificado]. `intrajornada.py:13-14,25-47,84-85`.
+- Consultas adicionais esperadas no DIFF: **zero**. O cadastro carrega antecipadamente `tipo_escala` e `colaborador__empresa`, e o juiz devolve objetos da lista carregada. Tempo em segundos [nao verificado]. `cadastro.py:18-24,40-48`, `escala/alimentacao.py:300-306`.
+
+**8. Decisões de x_5**
+
+- I-1 cumprida. Porta exclusiva e relações carregadas. `diff_calculador.py:92-97`, `cadastro.py:21-22`.
+- I-2 cumprida. Piso, segundos, máximo cadastral e ajuste. `intrajornada.py:25-35`.
+- I-3 cumprida. Agrupa pela identidade e declara falta dela. `intrajornada.py:17-18,56-61`.
+- I-4 cumprida. Tolerância diária. `intrajornada.py:75-85`.
+- I-5 cumprida. Marca, pausa batida e pré-assinalação. `intrajornada.py:37-47`.
+- I-6 cumprida. Devolução limitada. `intrajornada.py:47,85`.
+- I-7 em parte. Último período e SDF implementados, com F1 e F4. `intrajornada.py:14,39-43`.
+- I-8 cumprida no recorte autorizado, com F3. `intrajornada.py:60-89`.
+- I-9 em parte. Causas expressas, mas B1 classifica indevidamente período legítimo. `intrajornada.py:62-74`.
+- I-10 cumprida. Lacunas explicitadas no código e no anexo do construtor. `intrajornada.py:17-24,30-40`.
+- I-11 cumprida. Selo inclui apelidos e varre o calculador. `test_s5b_porta_unica.py:77-95`.
+- I-12 em parte. Reutiliza o piso existente, porém B1 cria classificação inadequada do relâmpago. `intrajornada.py:4-5,27,65`.
+
+**Proibido dos avais:** v2, fechamento, espelho, folha, migrations, DIA e fatias futuras sem alterações no patch fornecido. Porta sem escrita, sem troca de pagador, sem exceção por pessoa, nome ou CPF. A ressalva de autoridade é B1. `intrajornada.py:1-90`, `diff_calculador.py:92-97`. Teto informado 93/120 e 164/170, dentro do autorizado. Identidade Git da cópia [nao verificado].
+
+**9. Provas**
+
+- **F5.** Faltam SDF com pausa batida e o caso exato 12x36 noturno por duração. B16 usa 6x1 e oito horas brutas. `test_v3_intrajornada_julgada.py:126-128,150-154`.
+- **F6.** Faltam pendência sem bloco, jornada sem trabalho e exercício explícito dos avisos da janela. `test_v3_intrajornada_julgada.py:47-59,135-148`.
+- **F7.** As respostas principais são literais da regra. A soma das parcelas repete a agregação como propriedade autorizada. O teto da devolução está fixado em 60 e as consultas são testadas em objetos construídos em memória, não na carga real. `test_v3_intrajornada_julgada.py:155-163`.
+
+RED na base, mutantes, suíte, bateria e prova do dinheiro [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0
+
+## 31/12 08:46 · sessao 3ffb3bacc2ea · O280 · construtor · origem=Code
 
 RESUMO: verde | proximo: Code executar REDs, mutantes e suíte | onde: app/ponto/calculador/pontualidade.py:100
 
@@ -1075,44 +1145,4 @@ A prova simples R4 foi substituída pelos casos de duas abas e reabertura. A pro
 
 **PERGUNTAS DE LEI: 0.**
 
-## 31/12 08:08 · sessao b16ddce79f52 · O280 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar suíte e RED-CERTO | onde: app/ponto/calculador/cadastro.py:57
-
-### Entrega
-
-- **T-1:** causa única `sem vinculo no dia`, conforme o retorno da juíza. (`app/ponto/calculador/cadastro.py:57`)
-- **T-2:** casos 13 e 19 ajustados, preservada a exigência de exatamente uma causa. (`app/ponto/tests/test_v3_cadastro_por_dia.py:36`, `:41`, `:70`)
-- **T-3:** duas permissões nominais com predicado literal e cardinalidade exata por carregador. Docstring ajustado. (`app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:511`, `:519`, `:554-562`)
-
-### Teto
-
-Conferido por `git diff --numstat HEAD`.
-
-| Arquivo | Entram | Saem |
-|---|---:|---:|
-| cadastro.py | 1 | 6 |
-| test_v3_cadastro_por_dia.py | 2 | 2 |
-| test_o273_recusa_do_sistema_envelhece.py | 15 | 10 |
-| **Produto** | **1/5** | 6 |
-| **Testes** | **17/20** | 12 | [nao verificado]
-
-`git diff --check HEAD` passou. Diff restrito aos três arquivos autorizados. [nao verificado]
-
-### Cinco defeitos para plantar
-
-| Plantio | Troca literal | RED esperado |
-|---|---|---|
-| 1 | Restaurar `ger = getattr(cel, 'escala_geradora_id', None)` e o ramo `if ger` original. | `test_o_censo_que_IMPEDE_a_declaracao_e_MEDIDO_a_cada_run` (`app/escala/tests/test_contract_juiz_escala.py:223`) |
-| 2 | Restaurar `buraco = any(v.data_fim and v.data_fim < dia for v in vs) and any(v.data_inicio and v.data_inicio > dia for v in vs)` no cadastro. | `test_o_censo_e_a_lista_congelada_nos_dois_sentidos` (`app/escala/tests/test_contract_juiz_escala.py:373`) |
-| 3 | `estado=DecisaoHE.NAO` → `estado=DecisaoHE.AUTORIZADO` | `test_MORDE_todo_leitor_de_decisao_passa_por_vigentes` (`app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:561`) |
-| 4 | Retirar `\| DecisaoHE.objects.filter(origem=DecisaoHE.ORIGEM_SISTEMA, estado=DecisaoHE.NAO)` | Mesmo selo, pela entrada ausente (`app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:562`) |
-| 5 | Retirar `DecisaoHE.objects.vigentes() \|` | `test_carga_lote_um_e_trinta` (`app/ponto/tests/test_o280_bateria_da_lei.py:6604-6613`) |
-
-### Dinheiro
-
-Os dois carregadores preservam o predicado da recusa envelhecida da L-097. (`app/ponto/motor_calculo_v2.py:1672`, `app/ponto/calculador/dia_e_pares.py:88`)
-
-Suíte, RED dos cinco plantios e igualdade dos valores pagos nas quatro competências **[nao verificado]**. Certificação reservada ao Code e ao opus verificador. [nao verificado]
-
-_2473 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2474 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
