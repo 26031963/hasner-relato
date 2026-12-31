@@ -31709,3 +31709,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 11:05 colhido O280 laco_f7b/r.rc (11:02 rc=0): DECIDIDO PELA LEI L-036, O316, L-031 e DOSSIES §7: reduzir | contestável; a conta da extra declarada na escala fica para a fatia 8, com a causa escrita
 - 11:05 colhido O280 alcance_f7b/r.rc (11:04 rc=0): em 12/2026, extra declarada 116 dias, régua da convenção 12 dias de 3 pessoas, pausa sem confirmação em dia de trabalho 22 dias; ninguém recebe por este motor
 - 11:05 PUXADA O280 -> vaga 2: construtor_f7d, a terceira e última volta da fatia 7
+- 11:06 colhido CENTRAL-DE-ACAO-LISTA-F5 c66/volta/r.rc (11:06 rc=0): suíte inteira do comboio das telas verde na pista3, topo 006af708b8
+- 11:06 colhido CENTRAL-DE-ACAO-LISTA-F5 c66/arma.rc (11:06 rc=0): bateria de selos e pouso do c66 largados; pouso sozinho se os selos passarem
