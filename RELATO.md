@@ -1,6 +1,6 @@
 AVISO: CLEAR devido desde 23:35
 
-PAREI: ! ESMERIL-DA-FABRICA B3 | espera Ronald, só o comboio c62; as outras seguem -- (23:32 30/12) o alívio da bateria foi aprovado na leitura final (0 bloqueios, 7 de fila), com 20 de 20 defeitos pegos e 200 de 200 linhas. A trava continua fechada porque conta também três leituras antigas do Codex, de 16, 19 e 23/12, de outras fatias da mesma obra, e com três dessas só o rearme do Ronald abre. A suíte e a bateria do c62 já andam; a subida espera o rearme.
+RESPONDIDA por REARMA B3 ESMERIL-DA-FABRICA (31/12 00:14:07 por ronald, trilha logs/sessao/disjuntor.log): antes: PAREI: ! ESMERIL-DA-FABRICA B3 | espera Ronald, só o comboio c62; as outras seguem -- (23:32 30/12) o alívio da bateria foi aprovado na leitura final (0 bloqueios, 7 de fila), com 20 de 20 defeitos pegos e 200 de 200 linhas. A trava continua fechada porque conta também três leituras antigas do Codex, de 16, 19 e 23/12, de outras fatias da mesma obra, e com três dessas só o rearme do Ronald abre. A suíte e a bateria do c62 já andam; a subida espera o rearme.
 
 PAREI: ! UNIFORMES-PARTE-2 | espera Ronald, só o Pedir uniforme pelo celular; as outras seguem -- (23:32 30/12) a leitura final achou um erro de tela e a única volta já foi usada, com 380 de 380 e 340 de 340: no pedido feito pelo celular, a central mostra o CPF da pessoa no lugar do nome, em Quem pediu, no PDF, no Histórico e no aviso Já registrado. (a) recomendo: mais uma volta, de até 15 linhas de produto e 25 de teste, só para mostrar o nome. (b) guarda a fatia como está. O tempo de /api/me/ de depois só se mede no ar e vai no aviso da subida.
 
@@ -31097,3 +31097,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:09 colhido O280 r_f4/r.rc (00:06 rc=1) -- 20 de 20 defeitos derrubam o teste, mas três casos (7, 15 e 18) já caem no código certo: o teste não passa a última batida, e a saída no minuto da pausa fica aberta; vai como D-5 na volta
 - 00:09 superado O280 construtor_f4b/r.rc (00:08 rc=9) -- parei eu: o lançador trazia fixa a base antiga (b7769296d, sem cadastro.py); nada escrito na cópia; relançado em construtor_f4c sobre d60a2b3ed
 - 00:09 colhido ESMERIL-DA-FABRICA c62b/montagem/r.rc (00:08 rc=0) -- 6 de 6 conferências verdes
+- 00:09 colhido VINCULAR-UI c63b/montagem/r.rc (00:09 rc=0) -- 18 de 18 conferências verdes; a suíte do c63 foi pedida
