@@ -1,7 +1,48 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 16:02** · publicado em **31/12/2026 16:04** (UTC-3)
+> Ultima resposta processada: **31/12/2026 16:08** · publicado em **31/12/2026 16:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 16:08 · sessao d946a719d9e8 · UNIFORMES · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 5 | proximo: restaurar as provas retiradas | onde: app/colaboradores/tests/test_smoke_uniformes.py:160
+
+**Bloqueios**
+
+1. **Prova dos 60 pedidos perdida.** O navegador conferia 60 linhas visíveis, bloco atravessando a posição 50, soma dos `rowspan` igual a 120 e autoria. Agora recebe dois pedidos. A prova de 502 pedidos verifica consultas, ordem e HTML no servidor. O paginador do navegador ficou sem essa testemunha, embora o aval prometa preservar os blocos acima de 50 pedidos. app/colaboradores/tests/test_smoke_uniformes.py:160-179; app/colaboradores/tests/test_uniformes.py:254-286; app/static/js/hasner-table.js:287-304; x_4_aval.txt:6.
+2. **Prova de compatibilidade retirada.** O teste excluído em x_2 conferia a entrada pelo endereço legado e a propagação do contexto pelas pílulas e pela gaveta. O novo smoke cobre o formulário e Separar, deixando essas verificações descobertas. app/colaboradores/tests/test_uniformes.py:350-369; app/colaboradores/tests/test_smoke_uniformes_pessoa.py:36-46; x_2_so_a_volta.patch.
+
+**Conferência da volta**
+
+- **Central:** origem preservada no formulário, filtros, limpar, redirecionamento de Separar e recarga. app/templates/colaboradores/uniformes/lista.html:9-11; app/colaboradores/views_uniformes.py:33-36,127-130.
+- **Outras telas:** Painel Operacional, Vincular e Central utilizam a origem da página pai. app/templates/core/painel_operacional.html:139; app/templates/colaboradores/vincular.html:29; app/templates/chamados/painel_gestao.html:111; app/colaboradores/views.py:3046.
+- **Menu e endereço direto:** sem contexto, sem Voltar. O menu permanece guardado nesta cópia. app/core/templatetags/nav_extras.py:49-51; app/templates/colaboradores/uniformes/lista.html:5-6; app/colaboradores/tests/test_uniformes.py:371-385.
+- **Destino externo:** a validação comum rejeita origem externa e utiliza o destino padrão. O redirecionamento de Separar aponta para Uniformes. app/core/respostas.py:51-95,185-192; app/colaboradores/views_uniformes.py:127-130.
+- **Consumidores:** único chamador produtivo de `pilula` encontrado em app/colaboradores/views.py:3046. Outros consumidores são testes em app/colaboradores/tests/test_uniformes.py:336,365; app/core/tests/test_pilula_uma_medida.py:100; app/core/tests/test_modelo_da_casa.py:53.
+- **Endereço legado:** `?estado=pedido&next=/` continua filtrando pedidos e produzindo Voltar para Início pelo adaptador comum. App/core/respostas.py:32-48; app/colaboradores/views_uniformes.py:33-49. Uso por favoritos externos [nao verificado].
+
+**Os três pontos anteriores**
+
+- W1 corrigido. Retirar `data-volta-repassar` deve derrubar `conferirVolta()` no smoke. app/templates/core/_posicao_volta.html:58-99; app/colaboradores/tests/test_smoke_uniformes_pessoa.py:37.
+- W2 corrigido. Fixar novamente a origem em `/` deve derrubar o teste dos diferentes Referers. app/colaboradores/tests/test_uniformes.py:367-369.
+- W3 corrigido. O cenário roda a 1366 e 1920 e confere as três peças após Separar, incluindo os botões e o bloco. app/colaboradores/tests/test_smoke_uniformes.py:115; app/colaboradores/tests/test_smoke_uniformes_pessoa.py:40,106-111.
+- **375:** conserva app/PWA, foto JPEG redimensionada, ausência de rolagem lateral, botão de 60px, Meus pedidos, confirmação, trilha e aviso único. A classe intermediária herda `Pessoa`. app/colaboradores/tests/test_smoke_uniformes_pessoa.py:48-65,71-119. Execução e mutantes [nao verificado].
+
+**Teto e proibidos**
+
+- Contagem de x_1: produto **54 adições/24 exclusões**, testes **120 adições/31 exclusões**. Dentro do teto de adições. `git diff --numstat` indisponível nesta cópia sem `.git`; conferência contra a base [nao verificado]. [nao verificado]
+- Migration, passo, prazo, direito e aviso: nenhuma alteração nesses mecanismos em x_1. app/colaboradores/models.py:1183; app/colaboradores/services/uniformes.py:134-215.
+- Separação em massa: ausente; cada formulário aciona seu pedido. app/templates/colaboradores/uniformes/lista.html:29-33.
+- Template base, app nativo, service worker, `ponto/`, `folha/` e `escala/`: nenhuma alteração em x_1; confirmação contra a base [nao verificado].
+- RED, suíte, fotos antes/depois, nove pedidos reais e aviso de publicação [nao verificado]. [nao verificado]
+
+**Fila (5)**
+
+- Recuperar zebra e hover dos abertos. app/static/css/hasner-ponto.css:478-480.
+- Preservar filtros da lista após Separar. app/colaboradores/views_uniformes.py:127-130.
+- Eliminar duplicação do envelope nos GETs HTMX. app/templates/core/_filtro_ativos.html:26; app/templates/colaboradores/uniformes/lista.html:11.
+- Conferir a reabertura do Painel ao voltar; o smoke remove deliberadamente `painelSitAberto`. app/colaboradores/tests/test_smoke_uniformes_pessoa.py:40.
+- Conferir o limite de dois testes pessoais do aval: dois existentes foram alterados e um terceiro foi acrescentado. app/colaboradores/tests/test_uniformes_pessoa.py:52,94,105.
 
 ## 31/12 16:02 · sessao 026ab3664811 · SDF-CADASTRO · verificador · origem=Code
 
@@ -949,164 +990,4 @@ LEI-AKITA: origem=app/colaboradores/services/uniformes.py, testemunha=ler_pedido
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 15:35 · sessao f16ebce4b500 · INTERVALO-PELO-ADMIN · leitura · origem=Code
-
-RESUMO: nao cabe | estimativa 390/340 e 300/260 [nao verificado] | proximo: devolver o recorte P2 e encaminhar a lista ao DP | onde: app/ponto/turnos.py:865-883
-
-**P1 é viável. P2 falha como garantia da conta.** O recorte alcança nominalmente 332 linhas de produto e 260 de teste, mas deixa o pareador substituir uma das pontas confirmadas pelo administrador. (`app/ponto/turnos.py:865-883`)
-
-## 1. Batida nova entre as duas marcadas
-
-Executei `parear_turnos`, `intervalos_do_turno` e `realizado_dos_turnos` em memória, com Python3 `-B`, sem banco. Como o Django estava indisponível, adaptei em memória as funções de fuso horário necessárias. (`app/ponto/turnos.py:499-544,704-769,1191-1594`)
-
-Resultados com intervalo livre, bordas previstas às 08:00 e 17:00, sem alimentação da ata:
-
-| Batida nova | Pausa reconhecida | Trabalhado |
-|---|---|---:|
-| Nenhuma | 12:00–13:00 | 480 min |
-| 12:30 E | 12:00–12:30 | 510 min |
-| 12:30 S | 12:30–13:00 | 510 min |
-| 12:01 E | Zero, par de 1 min recusado | 540 min |
-| 12:01 S | 12:01–13:00 | 481 min |
-| 12:58 E | 12:00–12:58 | 482 min |
-| 12:58 S | Zero, par de 2 min recusado | 540 min |
-
-Nos seis ensaios saiu **um turno fechado, sem indicação de turno aberto ou longo**. A pausa confirmada mudou silenciosamente dentro do pareador. (`app/ponto/turnos.py:541-544,745-769,865-883`)
-
-O mecanismo é:
-
-- A flag absorve a batida como interna ao turno. (`app/ponto/turnos.py:1385-1388,1431-1437`)
-- O pareamento da pausa admite uma saída marcada seguida de entrada adjacente, mesmo quando essa entrada não tem a flag. (`app/ponto/turnos.py:865-883`)
-- O piso de 15 minutos elimina os pares curtos da valorização da pausa. (`app/ponto/turnos.py:496-544`)
-
-Duas ressalvas foram também ensaiadas:
-
-- Com intervalo fixo declarado, os casos de 1 e 2 minutos retornam 480 minutos pelo desconto da janela cadastrada. (`app/ponto/turnos.py:745-768`)
-- Com a ata atribuindo `Xi` às duas pontas originais, o pareador preserva os 60 minutos nos seis casos. Essa resposta depende da alimentação da ata. (`app/ponto/turnos.py:808-814,1961-1964`)
-
-**A Resolver não oferece garantia de recuperação.** A grade descarta marcas consecutivas do mesmo tipo distantes menos de dez minutos. O suprajuiz acusa a sobra por `BATIDA_ORFA_FORA_TOLERANCIA` quando o realizado é zero. A lista da Resolver parte dos chamados e das HE. (`app/escala/utils.py:1476-1490,1556-1557`, `app/ponto/supra_juiz.py:595-616`, `app/chamados/services/resolver.py:151-176`)
-
-O resultado integrado de cada caso na Resolver e na folha está [nao verificado].
-
-Algumas das batidas ensaiadas podem ser absorvidas pelas guardas de duplicidade e colisão da criação real. O caso das 12:30 já demonstra o defeito independentemente dessas guardas. (`app/ponto/registro_batida.py:124-155,187-235`)
-
-## 2. Uma ponta órfã
-
-Executei novamente o dia, marcando apenas uma ponta. [nao verificado]
-
-| Flags presentes | Turnos | Pausa | Trabalhado |
-|---|---|---:|---:|
-| Apenas 12:00 S | 1 fechado | 60 min | 480 min |
-| Apenas 13:00 E | 1 fechado | 60 min | 480 min |
-
-A marca órfã passa despercebida. (`app/ponto/turnos.py:407-495,865-883,1463-1471`)
-
-Acrescentando a quinta batida, com as bordas previstas e intervalo livre:
-
-- Só a saída marcada e nova entrada. O dia passa a ter um turno aberto.
-- Só a saída marcada e nova saída. Repete os valores da tabela anterior.
-- Só o retorno marcado. Repete os seis resultados obtidos com ambas as flags.
-
-Resultados do ensaio em memória. (`app/ponto/turnos.py:407-495,1367-1386,1457-1480`)
-
-Com marcos fixos de intervalo, ambas as variantes órfãs também reproduzem os resultados das duas flags. (`app/ponto/turnos.py:1417-1437`)
-
-**A integridade das duas pontas precisa ser garantida pelo escritor.** (`app/ponto/registro_batida.py:337-397`)
-
-## 3. Portas humanas
-
-| Operação | Caminho existente |
-|---|---|
-| Inverter pelo Espelho | `app/ponto/views.py:3528-3536` |
-| Inverter pelo Trabalhou | `app/ponto/services/veredito_celula.py:600-606` |
-| Escritor da inversão | `app/ponto/services/flip_batida.py:77-83` |
-| Retratar pelo Espelho | `app/ponto/services/retratar_humano.py:185-195` |
-| Recusar batida fora do posto | `app/chamados/services/acoes_chamado.py:416` |
-| Ajustar horário ou tipo | `app/chamados/services/regularizacao_ext.py:149-164` |
-| Apagar por regularização externa | `app/chamados/services/regularizacao_ext.py:139-145` |
-| Aprovar ou rejeitar batida offline | `app/ponto/views.py:485-494` |
-| Restaurar retratação | `app/ponto/registro_batida.py:415-427` |
-| Restaurar pela revisão do cron | `app/ponto/services/par_relampago_na_lista.py:524-534` |
-
-P1 comporta uma função compartilhada, com **dois pontos de chamada**:
-
-- `anotar`, depois de identificar os campos efetivamente alterados. (`app/ponto/registro_batida.py:355-377`)
-- `apagar`, antes da exclusão. (`app/ponto/registro_batida.py:442-450`)
-
-A função deve tratar também inversões e retratações automáticas que passam pela mesma porta, pois igualmente podem deixar uma ponta órfã. (`app/ponto/management/commands/flip_automatico.py:72`, `app/ponto/management/commands/passivo_disputa_retro.py:161`)
-
-Foto e metadados precisam ficar fora desse gatilho. O APK pode anexar foto posteriormente pelo próprio caminho de `anotar`. (`app/api/views_core.py:822-835`, `app/ponto/registro_batida.py:460-475`)
-
-A restauração não reativa a confirmação anterior. (`app/ponto/registro_batida.py:415-427`)
-
-O custo adicional zero no chão permanece sujeito ao selo existente. (`app/ponto/tests/test_selo_chokepoint_escrita.py:380-387`) [nao verificado].
-
-## 4. Confirmação vigente sem campo novo
-
-A solução é uma ação específica em `LogAuditoria`, identificada pelo colaborador, contendo as duas PKs, horários, tipos, motivo e estados anterior e posterior. O modelo já comporta esses dados. (`app/core/models.py:349-379`)
-
-Desfazer e invalidar devem referenciar a PK da confirmação original. O leitor consulta o histórico em ordem de `criado_em, pk`, seguindo o precedente da revisão de pares-relâmpago. (`app/ponto/services/par_relampago_na_lista.py:39-69,543-560`)
-
-A trilha deve ser estrita, aproveitando `evento(estrito=True)`. (`app/core/observ.py:94-153`)
-
-Origem manual, aprovador e `is_intervalo=True` são insuficientes para estabelecer a proveniência. O Trabalhou já produz essa combinação. (`app/ponto/services/veredito_celula.py:618-619`)
-
-A retenção permanente desse histórico está [nao verificado].
-
-## 5. P3 e as perguntas de lei
-
-**(1) Última entrada. Resolvida.** O aviso x_1 permite confirmar a pausa mantendo a pendência final. O ensaio verifica a pausa e preserva os vizinhos. O juiz continua responsável pelo fechamento posicional, conforme a L-115. (`app/docs/LEIS.md:158`, `app/ponto/turnos.py:942-1104`)
-
-**(2) Competência entregue. Resolvida pelo recorte do contrato.** Marcar, desfazer e a invalidação específica ficam restritos à competência aberta. O conflito posterior em entregue segue ao DP. A guarda específica utiliza K10, pois a L-113 permite determinadas intervenções pelas outras portas existentes. (`app/folha/services/competencia_paga.py:23-63`, `app/docs/LEIS.md:160-161`, `app/docs/CORTES.md:3754`)
-
-**(3) Trilha no chão. Continua condicionada à solução de P2.** A L-030 protege a entrada do fato e a L-007 exige trilha do ato crítico. Como P2 não garante a conta, permanece a pergunta sobre como recuperar uma invalidação automática cuja trilha falhe, caso esse caminho volte ao escopo. (`app/docs/LEIS.md:65,78`)
-
-## 6. Teto com P1 e P2
-
-Estimativa revisada a partir do x_3, retirando a invalidação pela chegada de nova batida. Todos os números são [nao verificado].
-
-| Arquivo | P |
-|---|---:|
-| `app/ponto/registro_batida.py` | 92 |
-| `app/ponto/signals.py` | 10 |
-| `app/ponto/nucleo.py` | 0 |
-| `app/ponto/services/intervalo_admin.py` — novo | 150 |
-| `app/ponto/services/fechamento.py` | 10 |
-| `app/colaboradores/services/calendario.py` | 18 |
-| `app/templates/colaboradores/partials/_calendario_grade.html` | 22 |
-| `app/ponto/views.py` | 16 |
-| `app/ponto/urls.py` | 2 |
-| `app/chamados/services/lista_resolver_lavrada.py` | 8 |
-| `app/chamados/signals.py` | 4 |
-| **Total** | **332/340** |
-
-| Arquivo de teste proposto | T | [nao verificado]
-|---|---:|
-| `test_intervalo_admin.py` | 180 |
-| `test_intervalo_admin_eventos.py` | 40 |
-| `test_intervalo_admin_calendario.py` | 40 |
-| **Total** | **260/260** |
-
-A reserva nos signals é necessária porque os consumidores reagem a cada gravação. Devem receber o estado final das duas pontas. (`app/ponto/registro_batida.py:301-302`, `app/ponto/signals.py:245-258`)
-
-Também é indispensável certificar a lavra diária. O mensal pode ser atualizado mesmo com recusa da lavra pelo motor. (`app/ponto/services/fechamento.py:1573-1586`)
-
-**O recorte cabe nominalmente, mas entrega P2 com o defeito demonstrado.** A solução integral segura dentro do teto permanece [nao verificado].
-
-## 7. O que ainda pode sair
-
-Há três economias legítimas:
-
-- Oferecer apenas uma dupla elegível inequívoca por dia.
-- Usar a Pauta DP existente para os vãos superiores a 120 minutos.
-- Emitir o aviso imediato pelo próprio POST da Resolver, mantendo os atos externos no relógio já aprovado de dez minutos.
-
-(`app/docs/CORTES.md:3750,3655-3659`, `app/templates/colaboradores/partials/_calendario_grade.html:161`, `app/chamados/services/lista_resolver_lavrada.py:303-338`)
-
-Essas economias preservam o caso de origem, col990 em 11/12, com pausa de 60 minutos. (`app/docs/CORTES.md:3745`) Entretanto, mesmo restringir o botão a esse caso não impede uma quinta batida posterior. (`app/ponto/turnos.py:865-883`)
-
-**Recomendação:** encerrar este recorte pela lista ao DP. A entrada de obra permite essa saída quando o teto se esgota, e o corte vigente protege expressamente o motor e o juiz do turno. (`CLAUDE.md:269-283`, `app/docs/CORTES.md:3754`)
-
-PERGUNTAS DE LEI: 1
-
-_2617 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2618 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
