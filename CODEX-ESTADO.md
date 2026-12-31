@@ -1,7 +1,144 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 08:21** · publicado em **31/12/2026 08:25** (UTC-3)
+> Ultima resposta processada: **31/12/2026 08:29** · publicado em **31/12/2026 08:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 08:29 · sessao 8c7b310404e5 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
+
+RESUMO: vermelho | bloqueia 7 | fila 1 | proximo: corrigir a lista e o AVISO AO RONALD | onde: app/chamados/management/commands/validar_classe_a.py:124
+
+**A conta fecha. A conclusão sobre pagamento precisa mudar.** As referências aos anexos usam a numeração reconstruída do texto fornecido, pois os arquivos físicos estão ausentes [nao verificado].
+
+**1. A conta**
+
+- 35 fichas, sendo 22 com recálculo, 9 integralmente curadas e 4 duplicadas. Conferi os identificadores e suas multiplicidades. São 52 registros históricos mais dois achados AP28 e um FE08. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:11-12`, `x_1_lista.md:81-83`.
+- As cinco seções somam 5 + 13 + 16 + 14 + 7 = **55**. Nenhuma ficha histórica falta. FE08 e IN08 têm destinos mistos. `x_1_lista.md:12-78`.
+
+**2. Os sete bloqueios e suas correções**
+
+1. **NC4 1/3 paga.** O comando manual pode materializar batidas, recalcular o fechamento e alterar minutos que chegam ao TXT. A ausência de cron não elimina esse caminho. Correção do resumo: «Existe um lugar divergente com efeito financeiro possível, NC4 1/3. Alteração efetiva em produção não medida». `app/chamados/management/commands/validar_classe_a.py:124-133`, `app/chamados/services/validacao.py:858-890`, `app/ponto/services/fechamento.py:1424-1449,2413-2435`, `app/folha/export.py:915-938`.
+2. **NK25 tem alcance maior.** Aparece também na prévia de rescisão que oferece Gerar TXT. A descrição errada não altera automaticamente as linhas monetárias. Correção: «Descrição ambígua de rubrica sem associação inequívoca, no PDF e na prévia da rescisão. Sonda sem TXT utilizável. Prévias não medidas». `app/folha/rubricas.py:11-14`, `app/folha/pdf_export.py:86-125`, `app/folha/views_rescisao.py:161-180`, `app/folha/services/rescisao_emissao.py:94-105`.
+3. **Zero não demonstra ausência de holerites publicados.** HL27, HL31 e HL07 medem conjuntos específicos de titulares. Todos os documentos assinados também poderiam produzir zero. Retirar «nenhum holerite no ar» e «última comp com holerite no ar». `app/holerite/matriz.py:154-160`, `app/holerite/views.py:1491-1508`, `x_5_contas.txt:3-11,35-43`.
+4. **HL31 afirma conhecer registros de acesso.** O dado fornecido não contém esses registros. Correção: «CSV sem botão localizado na cópia. Frequência de acesso [nao verificado]». `app/holerite/urls.py:26-27`, `app/holerite/views.py:1077-1100`.
+5. **Duplicados com coordenadas antigas.** CO18 e CO48 apontam para linhas deslocadas. Atualizar os recálculos de VT para `app/inteligencia/views.py:168,475` e a função de referência para `app/colaboradores/models.py:980-985`. Descrever os sete registros como duplicidades de perguntas herdadas do censo.
+6. **Competência da sonda.** Os recortes foram fixados de 21 a 20, enquanto a competência real pode variar por empresa. Acrescentar essa ressalva aos números de NC4 e AP20. Configuração produtiva [nao verificado]. `app/ponto/janelas.py:22-32,48-75`.
+7. **Faltam campos exigidos pelo aval.** A lista deve identificar expressamente o juiz e o caso de divergência de cada lugar ainda aberto. Preencher esses campos pelas leituras anteriores e incluir a coordenada de NK30. `x_6_aval.txt:7-9`, `app/ponto/services/fechamento.py:991-994`.
+
+**3. Restante da amostra no código**
+
+- NC4 2/3 correto. Escolhe o lote por outra ordem, mas a porta recompõe a seleção antes da confirmação. `mensageria/nucleo/ferramentas.py:198-218`, `app/core/views_ia.py:137-162,195-200`.
+- NC4 3/3 correto. O dado enviado ao chat conta todos os elegíveis, enquanto o lote tem teto de 200. Mensagens efetivamente vistas [nao verificado]. `mensageria/nucleo/ferramentas.py:1533-1545`, `app/chamados/services/validacao.py:1580-1608`.
+- HL27 correto. O botão começa desabilitado e o servidor aceita entrega previamente comprovada. A ciência protege a assinatura do documento. Efeito em valores do TXT [nao verificado]. `app/templates/holerite/meus.html:22-55`, `app/holerite/views.py:1491-1554,1169-1183`.
+- HL31 correto quanto ao destino. O CSV compara um estado literal com o nome de um grupo de estados. Consumo financeiro externo [nao verificado]. `app/holerite/views.py:1079-1100`, `app/holerite/matriz.py:379-380`.
+- **FE09 tem risco financeiro não medido.** O cancelamento concorrente pode devolver saldo, rejeitar ausências, invalidar fechamento e retirar retenção do TXT. Manter como divergência latente e explicitar esse efeito. `app/ferias/services.py:695-706,724-746`, `app/ponto/services/ausencia.py:1782-1799`, `app/folha/export.py:1076-1087`.
+- HL07, ambos corretos. A matriz considera qualquer recibo sem assinatura. Gaveta e barra usam o primeiro recibo. `app/holerite/matriz.py:154-160,262-265`, `app/holerite/views.py:299-307`.
+- H15, ambos corretos. Repetem exatamente os minutos fixos anteriores e posteriores da escala ao gerar a célula. `app/ponto/management/commands/gerar_celulas.py:128-131`, `app/escala/models.py:376-390`.
+- IN08, destinos amostrados corretos para a mesma fotografia e recorte. **Fila 1:** ampliar a descrição do painel e PDF para os demais indicadores de jornada agregados ali. `app/inteligencia/views.py:132-142,403-428,536-553`.
+- NK28 curado confirmado. Consulta a autoridade do estado vigente da porta. `app/folha/porta_export.py:1377-1443`.
+- PA03, ambos curados quanto ao recálculo. Os universos são distintos e usam a mesma autoridade do devido. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:97-142`, `app/escala/folgas.py:1004-1058`, `app/ponto/services/fechamento.py:654-679`.
+
+**4. A ordem do aval**
+
+NC4 1/3 pertence ao primeiro grupo, mesmo sendo manual. Os cinco lugares com divergência medida permanecem os mesmos. Minha ordem proposta é NC4 1/3, HL31, HL27, NC4 3/3 e NC4 2/3. O aval não fixa desempate dentro do grupo informativo. `x_6_aval.txt:9`, `x_5_contas.txt:19-24,35-38`.
+
+**5. Contas de produção**
+
+Todos os números de incidência transcritos conferem com x_5. NC4 mede pessoas e dias divergentes, não minutos alterados. NK31 tem conjuntos de resposta vazios e IN07 não teve linhas ativas abrangidas. Nenhum desses zeros comprova equivalência geral. `x_5_contas.txt:3-29,35-44`.
+
+**6. Proibido**
+
+Não encontrei nome de colaborador, CPF, conserto executado, lei nova ou juiz novo na lista fornecida. `x_1_lista.md:3-83`. Esta conferência permaneceu em leitura exclusiva.
+
+## 31/12 08:28 · sessao 5dbbd93d548f · - · - · origem=Ronald (tmux)
+
+- NC4 1/3 é bloqueio. O comando assinado pode materializar batidas e recalcular o fechamento, com reflexo no TXT. A falta de cron não reduz esse efeito. Corrigir a descrição e classificar como primeiro risco financeiro. `app/chamados/management/commands/validar_classe_a.py:100-132`, `app/chamados/services/validacao.py:858-890`, `app/ponto/services/fechamento.py:1424-1449,2413-2435`, `app/folha/export.py:915-938`.
+- NC4 2/3 permanece como divergência intermediária. O core substitui a lista e o texto antes da confirmação. `mensageria/nucleo/ferramentas.py:194-218`, `app/core/views_ia.py:137-162,195-200`.
+- NC4 3/3 permanece informativo. O contexto denomina lote todos os elegíveis, embora a execução limite a 200. O próprio prompt manda informar esse total como lote. `mensageria/nucleo/ferramentas.py:1526-1545`, `mensageria/nucleo/copiloto.py:216-218`, `app/chamados/services/validacao.py:1580-1608`.
+- As sondas NC4 2/3 e 3/3 reproduzem a ordenação e classificação reais. Medem pessoas e dias presentes em conjuntos divergentes, não minutos alterados nem mensagens efetivamente exibidas. `app/api/views_mensageria.py:552-566`, `app/chamados/services/ordem_perguntas.py:1-3`, `app/chamados/juizes.py:1998-2003,2722-2736,2870-2894`.
+- Os recortes fixos 21→20 da sonda merecem ressalva. A competência real respeita o corte de cada empresa, cuja configuração produtiva permanece [nao verificado]. `app/ponto/janelas.py:22-32,48-75`.
+
+## 31/12 08:27 · sessao 1a950ea1fa2a · - · - · origem=Ronald (tmux)
+
+Concordo. O resultado 0/0 indica conjun­tos medidos vazios. Pode haver holerites assinados ou titulares fora do recorte da sonda. A existência de documentos publicados permanece [nao verificado]. Corrigir a afirmação de que não havia holerites no ar. [nao verificado]
+
+## 31/12 08:27 · sessao c29ef752254b · - · - · origem=Ronald (tmux)
+
+- FE09 — destino certo, frase imprecisa. A porta exige férias concluídas antes da trava, mas aceita status agendado ou em gozo se uma correção concorrente o alterou. Pode devolver saldo, rejeitar ausências, invalidar fechamento e retirar retenção do TXT. Correção proposta: consultar a autorização da porta específica sob a trava. `app/ferias/views.py:439-452`, `app/ferias/models.py:346-357`, `app/ferias/services.py:695-706,724-746`, `app/ponto/services/ausencia.py:1782-1799`, `app/folha/export.py:1076-1087`.
+- NK25 — destino certo, descrição incompleta. A divergência exige descrições distintas para código sem vínculo inequívoco. Aparece também na prévia de rescisão que oferece Gerar TXT. A emissão conserva as linhas brutas. `app/folha/rubricas.py:11-14`, `app/folha/pdf_export.py:86-125`, `app/templates/folha/_rescisao_previa.html:35,77`, `app/folha/services/rescisao_emissao.py:94-105`.
+- NK25 — corrigir motivo da ausência de medição para «sonda sem TXT utilizável; prévias de validação e rescisão não medidas». SemTXT pode significar registro com conteúdo vazio. A prévia produz linhas antes de gravar TXT. `app/folha/validacao_pdf.py:61-76`; números relativos à prévia [nao verificado].
+- NK28 — curado confirmado. Resultado de uma tentativa e estado vigente da porta são perguntas distintas. O bloco já consulta `estado_da_porta`. `app/folha/porta_export.py:1247-1264,1377-1417,1438-1443`.
+- PA03 — ambos curados quanto ao recálculo. Comando recebe IDs explícitos; ato de correção recorta dias modificados. Ambos reutilizam a apuração e comparação comuns. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:97-142`, `app/escala/folgas.py:1004-1058`, `app/pautas/services.py:113-123`, `app/ponto/services/fechamento.py:654-679`.
+
+Nenhuma incidência financeira realizada em produção foi demonstrada pelo material fornecido [nao verificado].
+
+## 31/12 08:27 · sessao 546358f04972 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
+
+RESUMO: mesma classe, regressão de tela e teto esgotado | proximo: pedir corte Ronald para uma última volta pelo desenho B | onde: app/templates/chamados/painel_gestao.html:319
+
+**1. MESMA CLASSE? SIM.**
+
+- Leitura 1, B1 — «desconta novamente: mostra 0, certo 1». `painel_gestao.html:318-319`.
+- Leitura 2 — «a escrita efetiva de mensagem não prova que aquela pessoa integrava a contagem exibida». `views.py:1047`, `painel_gestao.html:317-319`.
+- Ambas confundem a confirmação de leitura com a participação da pessoa na contagem anteriormente exibida.
+
+**2. JÁ ERRA HOJE?**
+
+Pelo código anterior, recuperado do diff fornecido:
+
+| Caso | Antes da peça | Peça atual |
+|---|---|---|
+| Abrir A, entre duas não lidas | 2 → 1 após refazer a lista | 2 → 1 |
+| Reabrir A após mensagem nova | 1 → 1 após refazer a lista | 1 → 0, errado |
+| Outra aba já leu A | 1 → 1 após refazer a lista | 1 → 1 |
+
+Fonte: `painel_gestao.html:519,393` (antes), `painel_gestao.html:317-319,568` (atual).
+Antes, A desaparecia da lista de Mensagens quando lida. A pílula também podia receber uma fotografia atrasada. O desconto duplicado é uma regressão. `services/painel.py:350` (antes), `painel_gestao.html:393` (antes).
+O placar consulta a cada **120 segundos**, com página visível. A correção depende de fotografia fresca. Sem filtros, o lavrado tem ciclo de 300 segundos, podendo prolongar a espera. `painel_gestao.html:405-411`, `views.py:994-1017`, `config/crons.py:436`. Duração efetiva em produção [nao verificado].
+
+**3. QUANTO AFETA**
+
+- Exige leitura de A, mensagem nova de A e reabertura antes de fotografia atualizada. Com B ainda não lida, produz falso zero. `painel_gestao.html:313-319`.
+- A conta errada não retira B da lista, nem altera decisões ou gravações. A seleção continua no servidor. `services/painel.py:338-350`, `painel_gestao.html:467-477`.
+- As gravações de leitura já existiam. `views.py:1036,1046`. O falso zero pode induzir o DP a ignorar uma mensagem. Ocorrências reais [nao verificado].
+
+**4. OS TRÊS DESENHOS**
+
+- **A — Memória dos descontos.** Reiniciar um `Set` em `painel_gestao.html:306`, consultar em `:318` e registrar em `:319`. Esboço de 6 linhas entrando e 3 saindo, peça com 84 de produto.
+- Cura a dupla leitura entre fotografias. Continua sem saber se A pertencia à fotografia, inclusive sob urgência filtrada ou mensagem nascida depois dela. `services/painel.py:116-130`, `painel_gestao.html:316-319`. Rejeito A pela incompletude.
+- **B — Total na resposta do fio.** Criar saída antecipada `so_mensagens` de `montar_contexto_painel`, reaproveitando integralmente a conta de `services/painel.py:234-242`. Enviar os cinco filtros efetivos e devolver total e carimbo após a leitura.
+- Custo adicional estimado pelo código de **4 consultas**: duas em `creditos_perguntas`, uma na partição e uma nas pessoas distintas. `services/raiox.py:84,165`, `services/verbos.py:44-46`, `services/painel.py:238-241`. Caber em meio segundo [nao verificado].
+- Saem `X-Fio-Leu`, as capturas dos retornos das escritas e a subtração local. Ficam os carimbos para impedir respostas antigas de restaurarem o número ou o negrito. `views.py:1036,1046-1047`, `painel_gestao.html:310,316-319,566-568`.
+- Cura os casos dos dois laudos. Em respostas invertidas, prevalece o total mais recente do servidor, inclusive quando duas leituras já foram gravadas. `painel_gestao.html:303-306`, `views.py:1036-1047`.
+- **C — Pedir o placar existente.** `GET /chamados/placar/`, `urls.py:29`, `painel_gestao.html:358`. Custa duas consultas no marcador e uma adicional ao ler o lavrado. O recorte filtrado custa aproximadamente 29–31 consultas, pela contagem estática de `views.py:974-1017`, `services/painel.py:217-314`, `services/verbos.py:287-362`.
+- C sozinho não garante a cura: pode receber lavrado anterior à leitura ou resposta 304. `views.py:976-1004`. Para curar, precisa forçar contagem fresca. Retiram-se os mesmos descontos locais de B.
+- C respeita o proibido de pedir a lista. Acrescenta uma viagem ao servidor depois de chegar a conversa, contrariando o desconto na hora exigido pelo aval (1.1). `painel_gestao.html:358,565-568`.
+- Orçamento estimado de C: 78 linhas de produto com a rota atual, 86 com contagem fresca obrigatória [nao verificado].
+
+**5. DECISÃO PELA LEI**
+
+**Não pousar como está.** O PRINCÍPIO bloqueia regressão, bug provado no caminho e entrega obrigatória incompleta. `CLAUDE.md:166-171`. O baixo impacto não derruba esses portões. `CLAUDE.md:250-253`.
+B é o menor desenho dos três que satisfaz integralmente a conta imediata pela autoridade existente, conforme LEI-AKITA 1 e 2. `CLAUDE.md:11-16`.
+O LAÇO esgotado só permite reduzir ao teto ou encerrar. Reduzir retirando o desconto imediato exige emendar o aval. `CLAUDE.md:231-233,277-281`.
+Peço **uma última volta autorizada** para B. Estimativa do esboço: 28 linhas de produto entrando, 14 saindo, com total de **94 de produto e 177 de teste**, contado contra a árvore anterior [nao verificado]. Acrescentar uma linha de documentação para cumprir a emenda pendente de `app/docs/BACKLOG.md:3595`.
+
+**6. O QUE SAI SEM PERDA**
+
+- `painel_gestao.html:548` — retirar `typeof iniciarLeitura === 'function' &&`. Simplifica, economiza zero linhas.
+- `test_smoke_central_limpa.py:396` — restaurar o liberador original após o placar. Economiza uma linha do diff e recupera a prova mais forte.
+- `test_central_rapida.py:182` — linha vazia.
+- `test_smoke_central_limpa.py:271` — linha vazia.
+- `test_smoke_central_limpa.py:313` — linha vazia.
+- `app/core/tests/test_selo_volta_ao_contexto.py:16` — linha vazia.
+
+Não encontrei seis linhas de produto e treze de teste demonstravelmente dispensáveis. Eliminar espaçamento para cumprir o teto seria economia artificial. As demais reduções seguras dependem da troca de desenho. Execução das provas e teto do novo diff [nao verificado]. [nao verificado]
+
+## 31/12 08:26 · sessao 1a950ea1fa2a · - · - · origem=Ronald (tmux)
+
+- **HL27:** destino e explicação corretos. O botão bloqueia inicialmente, embora a prova de entrega possa existir. A assinatura impede substituição do documento, mas alteração de minutos ou TXT permanece [nao verificado]. `app/templates/holerite/meus.html:22–35,49–55`, `app/holerite/views.py:1491–1554,1169–1183`.
+- **HL31:** divergência do CSV confirmada. Retirar a afirmação sobre ninguém ter acessado, pois os registros de acesso não foram fornecidos. Consumo externo [nao verificado]. `app/holerite/views.py:1077–1100`, `app/holerite/matriz.py:379–380`.
+- **HL07:** ambos corretos. A matriz conta qualquer recibo sem assinatura, enquanto gaveta e barra usam o primeiro recibo. `app/holerite/matriz.py:154–160,252–265`, `app/holerite/views.py:262–307`.
+- **AP12/AP13:** duplicam perguntas já cobertas, mas as coordenadas da API apontam para documentação. Substituir pelas escritas reais em `app/api/views.py:1272–1273,1307–1323`, comparadas a `app/holerite/views.py:1296–1302,1525–1542`.
+- **Contas:** 526 e 334 em outubro conferem. Os zeros de dezembro, janeiro e novembro são universos sem documentos na sonda. `x_5_contas.txt:3–11,35–43`, numeração reconstruída do anexo.
 
 ## 31/12 08:21 · sessao 34932d27aa48 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -1076,173 +1213,4 @@ Fonte da soma histórica e dos destinos: linhas individualizadas na tabela, `x_4
 
 Nenhuma cura executada. Medição produtiva de pessoas, dias e valores das duas competências [nao verificado].
 
-## 31/12 07:59 · sessao 52f31023b9b2 · GESTAO-DE-CAMPO-PAGINA-UNICA-F4 · verificador · origem=Code
-
-RESUMO: verde | fila 5 | proximo: executar as provas de pouso | onde: app/docs/CORTES.md:3970
-
-**1. Sim.** Identidade coletiva retirada, guarda geral aplicada aos três botões e cancelamento do Enter repetido preservado. `app/templates/core/partials/_supervisores_script.html:8,457–462,758–761`.
-
-**2. Sim, pela guarda.** `detail=1` e `detail=0` passam nos três botões, respeitando as condições normais de gravação. Mouse, toque e teclado reais [nao verificado]. `app/templates/core/partials/_supervisores_script.html:341–344,457–462`.
-
-**3. Sim.** Arrasto, Desfazer, escolha do supervisor e escolha do lado têm caminhos independentes da guarda. `app/templates/core/partials/_supervisores_script.html:453–456,472,508–539`.
-
-**4. O teste morde.** Abre Curitiba, vincula Norte e, após liberar a releitura, dispara `detail=2` no primeiro botão de posto restante, Sul. Exige ausência de novo pedido e os dois donos corretos. Mesma posição na lista comprovada pelo código. Mesmas coordenadas físicas [nao verificado]. `app/core/tests/test_smoke_supervisao_campo.py:865–877,901–902`.
-
-**5. Sim, quanto às expectativas anteriores.** A negativa da praça migrou para o teste dos três botões. Permanecem as três gravações ordenadas, a deduplicação de Sul e as expectativas da fila. `app/core/tests/test_smoke_supervisao_campo.py:282–297,548–563,1521–1550`.
-
-**6. Obra inteira.**
-
-- Férias pelo juiz das datas, excluindo canceladas. Linha sem Habilitar, busca filtrada e recusa antes de criar ou reativar. `app/ferias/services.py:49–69`, `app/core/views_supervisao_campo.py:74–86,219–224`, `app/colaboradores/services/contas_setores.py:445–456`.
-- Quem some deixa a escolha vazia. Clique e arrasto sem escolhido ficam protegidos. `app/templates/core/partials/_supervisores_script.html:34–36,341,513`, `app/core/tests/test_smoke_supervisao_campo.py:567–587`.
-- A porta de postos conserva a conferência de elegibilidade e do dono anterior. `app/colaboradores/services/estrutura.py:320–331`.
-- Criação com pessoa na mesma transação, superusuário obrigatório e conferência de código e revisão preservadas. `app/colaboradores/services/contas_setores.py:142–149,215–235,408–459`, `app/colaboradores/mixins.py:348–358`.
-
-**7. Bloqueios encontrados na leitura: zero.** Regressão efetiva no ar, execução dos testes e comparação Git integral [nao verificado]. [nao verificado]
-
-**Fila**
-
-1. Cliques intencionais rápidos em botões vizinhos contados como repetidos. `app/templates/core/partials/_supervisores_script.html:458`.
-2. Ativação involuntária com `detail=1` ou `0` sobre lista relida. `app/templates/core/partials/_supervisores_script.html:457–462`.
-3. Enter segurado após recusa de pedido concorrente. `app/templates/core/partials/_supervisores_script.html:383–394,758–761`.
-4. Cobertura dos limites civis de férias e sobreposição com afastamento. `app/core/tests/test_supervisao_campo.py:804–828`.
-5. Prova do realce visual do arrasto sem escolhido. `app/core/tests/test_smoke_supervisao_campo.py:567–587`.
-
-## 31/12 07:59 · sessao 57f2e5ef34ed · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
-
-RESUMO: achado | proximo: sondas de 12/2026 e 01/2027 | onde: app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:61
-
-**PIRAMIDE-VOLTA-3112-0750 — passo 1, leitura 31/12**
-
-As 15 fichas atribuídas somam **19 lugares R históricos**. O censo de 21/12 acrescenta três lugares nas mesmas fichas, AP28 e FE08. As cinco fichas cuja disposição deve ser copiada somam outros oito lugares. `x_4_p0_c15.md:57,89,92-93,107,116,124-127,138-141,14,37,60,84-85,102`, `x_2_censo_c03b.md:32,54`.
-
-Os números de linha dos anexos seguem a numeração do texto fornecido no pedido, pois os arquivos dos anexos estão ausentes na cópia.
-
-## Mapa dos lugares
-
-**Sonda:** as contagens produtivas de pessoas e dias nas competências 12/2026 e 01/2027 permanecem **não medidas**, pois o material fornecido não contém os registros cadastrais necessários. As identidades de predicados e os contraexemplos abaixo são provas de código.
-
-Os tamanhos de conserto são estimativas de linhas de produto, todos [nao verificado] até eventual construção.
-
-| Ficha / lugar histórico | Lugar de hoje / destino | Juiz, saída e pagamento | Caso para sonda e condição literal | Dona e tamanho |
-|---|---|---|---|---|
-| HL31 — 1/1. `x_4_p0_c15.md:14` | **AINDA REFAZ**. `exportar_filtro`, `app/holerite/views.py:1079-1080` | `_filtrar_universal`, `app/holerite/views.py:398-411`, consulta `aplicar`, `app/core/filtro.py:187-206`. CSV da célula de holerites, `views.py:1083-1100`. Pagamento pelo CSV [nao verificado]. | Recibo visto e não assinado, estado `lido`, filtro `sem_ciencia`: gaveta inclui 1, CSV inclui 0. Literal `alvo = [x for x in linhas if chip in ('todos', x['estado'])]`, `views.py:1080`. Unidade pessoas. Juiz de estado em `matriz.py:472-475`; conjunto em `matriz.py:379-380`. | Sem dona. `app/docs/BACKLOG.md:2600,3334-3341`. 2–4 linhas. |
-| HL07 — 1/2. `x_4_p0_c15.md:116` | **AINDA REFAZ**. `_pessoas_da_celula`, `app/holerite/views.py:262-307` | `matriz_holerites`, juiz histórico, `app/holerite/matriz.py:138-210`. Gaveta da célula, `app/holerite/views.py:435,501,510,534-545`. Saída informativa. | Pessoa com dois recibos na mesma empresa e competência, sequência 1 assinada e sequência 2 sem assinatura. Matriz conta 1 sem ciência, gaveta conta 0. Literais `h = desta[0] if desta else None`, `estado = mtz.estado_da_pessoa(empresa_id, desta, outras, h)` e `contagem[estado] += 1`, `views.py:299,306-307`. Unidade pessoas. Autoridade definitiva sobre múltiplas sequências [nao verificado]. | Sem dona. `app/docs/BACKLOG.md:2600,3334-3341`. 10–20 linhas. |
-| HL07 — 2/2. `x_4_p0_c15.md:116` | **AINDA REFAZ**. `resumo_entrega`, `app/holerite/matriz.py:262-265` | `matriz_holerites`, `matriz.py:154-160,203-207`. Barra Sem ciência, `app/holerite/views.py:75-78,152-154`. Saída informativa. | Mesmo cadastro do lugar anterior. Barra 0, matriz 1 sem ciência. Literais `estado = estado_da_pessoa(emp, meus, [], meus[0])` e `if estado in BADGE_ESTADOS[chave]:`, `matriz.py:262,265`. Unidade pessoas. Contar a pessoa uma única vez na união dos dois lugares. | Sem dona. `app/docs/BACKLOG.md:1829,3255`. 8–20 linhas. |
-| HL27 — 1/1. `x_4_p0_c15.md:126` | **AINDA REFAZ**. `app/templates/holerite/meus.html:22-35,52-55` | `entrega_comprovada`, `app/holerite/views.py:1491-1508`. Botão Confirmar ciência, porta em `views.py:1531-1534`. Saída informativa e de oferta de ação. | Holerite sem assinatura, com visto já preenchido. O juiz permite ciência, mas a página abre com botão desabilitado. Literal `onclick="liberarCiencia({{ h.pk }})"` e `if (b) { b.disabled = false; b.title = ''; }`, `meus.html:22-23,32,52-54`. Unidade pessoas. O caso adicional de clique sem entrega efetiva exige registros de sessão e navegação, ausentes. | Sem dona [nao verificado]. 8–15 linhas. |
-| FE08 — adicional do censo. `x_2_censo_c03b.md:54` | **AINDA REFAZ**. `app/templates/ferias/saldo.html:70-76` | `AgendamentoFerias.pode_cancelar_em(hoje)`, `app/ferias/models.py:336-343`. Saldo de Férias, botão Cancelar. POST em `app/ferias/views.py:349-368`. Não é arquivo pagador. | Agendamento `agendado` com início igual ou anterior ao dia da consulta. Tela oferece Cancelar, juiz nega. Literal `{% if ag.status == 'agendado' %}`, `saldo.html:70`. Unidades pessoas e dias reservados (`ag.dias`). | Sem dona [nao verificado]. 3 linhas. Já há leitura do juiz em `app/ferias/views.py:846`, `app/templates/ferias/_secao_colab.html:159`. |
-| FE07 — 1/1. `x_4_p0_c15.md:140` | **AINDA REFAZ**. `app/ferias/services.py:889-890` | `PeriodoAquisitivo.pode_excluir`, `app/ferias/models.py:247-248`. Botão Excluir e resultado da porta, `app/templates/ferias/_secao_colab.html:100-101`, `app/ferias/views.py:915-933`. Ato sobre ciclo de férias. | Ciclo com único agendamento em estado irregular `status=''`. Juiz impede exclusão, porta admite. Literais `ativos = vivo.agendamentos.filter(status__in=['agendado', 'em_gozo', 'concluido']).count()` e `if ativos:`. Para os quatro estados válidos, hoje dá igual sempre, `models.py:298-303`. Existência de cadastro irregular em produção [nao verificado]. Unidade pessoas. | FERIAS-2X-FILA, arquivo de serviço comum, `app/docs/BACKLOG.md:2584`. 2–4 linhas. |
-| AP20 — 1/1. `x_4_p0_c15.md:89` | **AINDA REFAZ**. `_opcoes_servidas`, `app/api/views.py:2518-2519` | `_resposta_invalida_para`, `app/chamados/services/disputa_emissao.py:1610-1639`. Opções da pergunta no aplicativo, JSON em `app/api/views.py:2533`. Consumo no cliente nativo e pagamento [nao verificado]. | Literal `if p.tipo_resposta == 'hora':` seguido de `return [o for o in ops if not (isinstance(o, dict) and o.get('valor') == 'OUTRO_MOTIVO')]`. Hoje dá igual quanto a retirar `OUTRO_MOTIVO` nas opções produzidas pelo catálogo, `app/chamados/catalogo/perguntas.py:47-62,123-139`. JSON legado irregular `opcoes=['OUTRO_MOTIVO']` passa pelo leitor, mas a porta recusa a resposta, `disputa_emissao.py:1624-1627`. Unidades pessoas e dias da pergunta. | APP-MENSAGENS-MSG-0, obra aberta com arquivo comum, `app/docs/BACKLOG.md:2742`. 3–6 linhas. |
-| HL26 — 1/2. `x_4_p0_c15.md:125` | **AINDA REFAZ**. `download_holerite`, `app/holerite/views.py:1475-1477` | `_carimbar_entrega`, `app/holerite/views.py:1281-1302`. Download e prova de entrega na tela do holerite. Saída de ciência, sem arquivo pagador demonstrado. | **Hoje dá igual sempre quanto ao carimbo de sessão.** Mesmas operações `_entregues = request.session.get(SESSAO_ENTREGUES) or []`, `if holerite.pk not in _entregues:` e `request.session[SESSAO_ENTREGUES] = _entregues + [holerite.pk]`, `views.py:1293-1295,1475-1477`. Equivalência de visto entre visualizar e baixar [nao verificado]. | Sem dona. `app/docs/BACKLOG.md:2600,3334-3341`. 3–5 linhas. |
-| HL26 — 2/2. `x_4_p0_c15.md:125` | **AINDA REFAZ**. `api_holerite_download`, `app/api/views.py:1269-1273` | `_carimbar_entrega`, `app/holerite/views.py:1296-1302`. Visto na matriz e no CSV, `app/holerite/matriz.py:472-492`, `app/holerite/views.py:1094`. Saídas informativas. | **Hoje dá igual sempre quanto à condição de primeiro visto do titular.** Literal `Holerite.objects.filter(pk=h.pk, visto_em__isnull=True).update(visto_em=_tz.now())`, `api/views.py:1272-1273`. Os dois escritores gravam somente visto antes nulo. | APP-MENSAGENS-MSG-0, arquivo comum, `app/docs/BACKLOG.md:2742`. 3–6 linhas. |
-| HL28 — 1/1. `x_4_p0_c15.md:127` | **AINDA REFAZ**. `api_holerite_ciencia`, `app/api/views.py:1307-1323` | `confirmar_ciencia`, `app/holerite/views.py:1513-1554`. Ciência na gaveta e CSV, `app/templates/holerite/_celula_lista.html:138`, `app/holerite/views.py:1095`. Saída de comprovação. | **Hoje dá igual sempre** quanto à aceitação e assinatura para a mesma titularidade, prova e dados da requisição. Ambos fazem `AssinaturaHolerite.objects.get_or_create(...)`. Mesmos critérios de IP e agente, `api/views.py:1317-1323`, `holerite/views.py:1535-1542`. Unicidade da assinatura em `app/holerite/models.py:193-196`. | APP-MENSAGENS-MSG-0, arquivo comum, `app/docs/BACKLOG.md:2742`. 15–30 linhas. |
-| FE05 — 1/1. `x_4_p0_c15.md:138` | **AINDA REFAZ**. `app/templates/ferias/saldo.html:46` | `PeriodoAquisitivo.pode_agendar`, `app/ferias/models.py:235-236`. Botão Agendar férias, `saldo.html:46-50`, `app/ferias/views.py:108-129`. Oferta de ação. | **Hoje dá igual sempre.** Literal `{% if p.status == 'adquirido' and p.dias_saldo > 0 %}`. O juiz retorna exatamente a mesma conjunção. Diferença lógica zero para o mesmo cadastro. | Sem dona. `app/docs/BACKLOG.md:2349`. 1 linha. |
-| AP28 — adicional do censo. `x_2_censo_c03b.md:32` | **AINDA REFAZ**. `faltas_de_hoje_sem_cobranca`, `app/ponto/services/faltas_de_hoje.py:55` | `ids_com_adesao`, `app/ponto/services/adesao.py:32-49`. Placar de faltas sem cobrança, `bin/placar_code.sh:414-416`. Saída informativa. | **Hoje dá igual sempre na mesma fotografia.** Literal `if not _B.objects.filter(colaborador=c, retratada_em__isnull=True).exists():`. O juiz retorna os IDs com batida não retratada e sem janela quando chamado sem datas. Unidades pessoas e dia da apuração. | VINCULO-DE-HOJE-FORA-DO-CENSO, `app/docs/BACKLOG.md:1977`. 3–4 linhas. |
-| AP28 — adicional do censo. `x_2_censo_c03b.md:32` | **AINDA REFAZ**. `apurar`, `app/ponto/services/deslogados.py:161` | `ids_com_adesao`, `app/ponto/services/adesao.py:32-49`. Métrica e pauta de deslogados, `app/ponto/management/commands/lavrar_deslogados.py:38,57-82`. Pagamento direto [nao verificado]. | **Hoje dá igual sempre na mesma fotografia.** Literal `if not Batida.objects.filter(colaborador=c, retratada_em__isnull=True).exists():`. Mesmo predicado de adesão. Unidades pessoas e dias do recorte, `deslogados.py:146-195`. | VINCULO-DE-HOJE-FORA-DO-CENSO, `app/docs/BACKLOG.md:1977`. 3–4 linhas. |
-| CO45 — 1/2. `x_4_p0_c15.md:57` | **NAO DEU PARA DIZER**. `exportar_beneficios_csv`, `app/colaboradores/views.py:2202,2210-2212` | CSV por competência e ativos. A lista possui ainda recortes por empresa, posto e tipo, `views.py:1991-2000,2044-2057`. | Equivalência dos universos e destino monetário do CSV [nao verificado]. O botão transmite mês e ano, `app/templates/colaboradores/beneficios_lista.html:59`. | — |
-| CO45 — 2/2. `x_4_p0_c15.md:57` | **NAO DEU PARA DIZER**. `beneficios_colaborador`, `app/colaboradores/views.py:2233-2242` | Consulta pessoal dos benefícios ativos de todas as competências. | Identidade da pergunta com o CSV mensal [nao verificado]. | — |
-| AP24 — 1/2. `x_4_p0_c15.md:92` | **NAO DEU PARA DIZER**. Leitura do snapshot, `app/api/views_mensageria.py:262-285` | `prontidao_folha`, `app/inteligencia/calculadores.py:208-235`. | `den - num - modulo_proprio`, `views_mensageria.py:280`. Igualdade aritmética com a classificação na mesma fotografia demonstrada; equivalência temporal e de universo com o cálculo ao vivo [nao verificado]. | — |
-| AP24 — 2/2. `x_4_p0_c15.md:92` | **NAO DEU PARA DIZER**. Ramo ao vivo, `app/api/views_mensageria.py:292-315` | Consulta `classificar_export`, `app/folha/export.py:960`, e agrega suas respostas. | Identidade com o universo do snapshot encerrado [nao verificado]. A seleção da fonte é explícita em `views_mensageria.py:257-261`. | — |
-| AP28 — 1/1. `x_4_p0_c15.md:93` | **NAO DEU PARA DIZER**. `app/api/views_mensageria.py:1289-1302` | Contador de código ausente literal em `:1297`. `codigo_dominio_e_numerico`, `app/colaboradores/services/cadastro.py:53-60`, responde validade. | Código `ABC` escapa do contador de ausência e falha no juiz de validade. Identidade das duas perguntas [nao verificado]. A componente de adesão da API já chama a autoridade, `views_mensageria.py:1254`. | — |
-| RL18 — 1/1. `x_4_p0_c15.md:107` | **NAO DEU PARA DIZER**. `app/relatorios/views.py:1270-1275` | Seleção explícita de IDs. `colaboradores_do_lote`, `app/relatorios/services.py:124-130`, seleciona por empresa e situação. | Os dois recortes são preservados pelo job, `app/relatorios/lote_espelho.py:191-208`, `app/relatorios/services.py:247-249`. Equivalência da pergunta [nao verificado]. | — |
-| HL23 — 1/1. `x_4_p0_c15.md:124` | **NAO DEU PARA DIZER**. `_gravar`, `app/holerite/motor.py:434-448` | Guarda de ciência na publicação incremental. Avulso em `app/holerite/views.py:1169-1203`. | Incremental cria documentos faltantes; avulso pode substituir sequências. Identidade das guardas sobre o mesmo ato [nao verificado]. O arquivo é motor de publicação de holerites, `motor.py:490-510`. | — |
-| FE06 — 1/1. `x_4_p0_c15.md:139` | **NAO DEU PARA DIZER**. `_preview_ferias`, `app/core/views_ia.py:594-601` | Prévia de quantidade de venda. `pode_vender`, `app/ferias/models.py:243-244`, e `checar_ferias_com_abono`, `app/ferias/services.py:337-357`. | A prévia calcula a quantidade solicitada, consulta o teto e entrega a quantidade ao escritor, `app/core/views_ia.py:746-750`. Equivalência integral entre oferta, quantidade e validade [nao verificado]. | — |
-| FE08 — 1/1. `x_4_p0_c15.md:141` | **NAO DEU PARA DIZER**. `cancelar_agendamento_dp`, `app/ferias/services.py:661-676` | Porta consulta `RECUSA_CANCELAMENTO`, `app/ferias/models.py:308-310`, sob trava, `services.py:647,669`. | A porta aceita `em_gozo`, enquanto o juiz de oferta temporal recusa. Identidade da pergunta de oferta com a guarda documentada do escritor [nao verificado]. O lugar adicional da tela foi classificado acima. | — |
-| CO18 — 1/2. `x_4_p0_c15.md:37` | **DUPLICADO DE IN07**. `app/inteligencia/views.py:152` | Recálculo de custo VT. Copiado do `x_2_censo_c03b.md:25`. | — | — |
-| CO18 — 2/2. `x_4_p0_c15.md:37` | **DUPLICADO DE IN07**. `app/inteligencia/views.py:460` | Recálculo de custo VT. Copiado do `x_2_censo_c03b.md:25`. | — | — |
-| CO48 — 1/3. `x_4_p0_c15.md:60` | **DUPLICADO DE IN07**. `app/colaboradores/models.py:826` | Fórmula de custo VT. Copiado do `x_2_censo_c03b.md:27`. | — | — |
-| CO48 — 2/3. `x_4_p0_c15.md:60` | **DUPLICADO DE IN07**. `app/inteligencia/views.py:152` | Copiado do `x_2_censo_c03b.md:27`. | — | — |
-| CO48 — 3/3. `x_4_p0_c15.md:60` | **DUPLICADO DE IN07**. `app/inteligencia/views.py:460` | Copiado do `x_2_censo_c03b.md:27`. | — | — |
-| AP12 — 1/1. `x_4_p0_c15.md:84` | **DUPLICADO DE HL26**. `app/holerite/views.py:1296`, `app/api/views.py:1239-1240` | Primeiro visto. Copiado do `x_2_censo_c03b.md:28`. | — | — |
-| AP13 — 1/1. `x_4_p0_c15.md:85` | **DUPLICADO DE HL28**. `app/holerite/views.py:1533-1537`, `app/api/views.py:1287-1291` | Ato de ciência. Copiado do `x_2_censo_c03b.md:29`. | — | — |
-| RL09 — 1/1. `x_4_p0_c15.md:102` | **JA CURADO**. Antigo `bin/gate_cobranca.sh:63` | Retirado pela LIMPEZA-1. Leitores preservam ausência de medição em `app/folha/porta_export.py:691-700`, `bin/placar_code.sh:330-332`. Copiado do `x_2_censo_c03b.md:38`. | — | — |
-
-## AVISO AO RONALD
-
-Os cinco primeiros lugares pela divergência demonstrável na saída são:
-
-1. **HL31** — CSV omite pessoa incluída pela gaveta. `app/holerite/views.py:1079-1080`
-2. **HL07** — gaveta indica zero sem ciência para o caso de dois recibos. `app/holerite/views.py:299-307`
-3. **HL07** — resumo repete a divergência de ciência. `app/holerite/matriz.py:262-265`
-4. **HL27** — botão de ciência diverge da prova de entrega. `app/templates/holerite/meus.html:22-35`
-5. **FE08** — botão de cancelamento diverge do juiz temporal. `app/templates/ferias/saldo.html:70`
-
-Pagamento efetivamente incorreto em produção e ordenação por quantidade de pessoas atingidas [nao verificado].
-
-## Total por destino
-
-| Destino | 15 fichas, R históricos | Adicionais do x_2 | Fichas copiadas | Total |
-|---|---:|---:|---:|---:|
-| JA CURADO | 0 | 0 | 1 | 1 |
-| AINDA REFAZ | 10 | 3 | 0 | 13 |
-| SAI COM O MOTOR NOVO | 0 | 0 | 0 | 0 |
-| DUPLICADO | 0 | 0 | 7 | 7 |
-| FONTE PERDIDA | 0 | 0 | 0 | 0 |
-| NAO DEU PARA DIZER | 9 | 0 | 0 | 9 |
-| **Soma** | **19** | **3** | **8** | **30** |
-
-**Conta histórica da lista atribuída: 10 + 9 = 19 lugares.** Com as cópias do censo, 19 + 8 = 27 lugares históricos. Os três adicionais elevam o inventário apresentado a 30. A conta deriva das linhas individualizadas dos anexos citados na tabela.
-
-**Ressalva da DIETA:** na leitura delegada, duas janelas ultrapassaram o limite sem justificativa prévia, `app/holerite/matriz.py:138-270` e `app/holerite/views.py:104-250`. Houve também sobreposição em `app/holerite/views.py:445-449`.
-
-Nenhum arquivo foi criado, editado ou apagado.
-
-## 31/12 07:56 · sessao bd1581f7f16a · - · - · origem=Ronald (tmux)
-
-**7 lugares históricos:** CO45 2, AP20 1, AP24 2, AP28 1, RL18 1. AP20 permanece **AINDA REFAZ**, os outros 6 permanecem **NAO DEU PARA DIZER** pelas diferenças de universo e de pergunta. Fontes: anexo x_5, §3, linhas respectivas das fichas.
-
-As duas cópias adicionais de adesão identificadas pelo x_2 continuam **AINDA REFAZ**, com equivalência lógica comprovada na mesma fotografia. `app/ponto/services/faltas_de_hoje.py:55`, `app/ponto/services/deslogados.py:161`, `app/ponto/services/adesao.py:32-49`. Permanecem fora da soma histórica.
-
-Nenhuma ocorrência produtiva foi medida [nao verificado].
-
-## 31/12 07:56 · sessao 2ab612907a69 · - · - · origem=Ronald (tmux)
-
-**NC4, NK25, NK28 e NK31 — 6 lugares históricos** (`x_4_p0_c15.md:182-183,186,189`).
-
-| Ficha | Lugar atual | Destino |
-|---|---|---|
-| NC4 | `app/chamados/management/commands/validar_classe_a.py:41` | AINDA REFAZ |
-| NC4 | `mensageria/nucleo/ferramentas.py:198` | AINDA REFAZ. A proposta intermediária recompõe a seleção, embora a porta atual reconstrua o lote canônico em `app/core/views_ia.py:137-162`. |
-| NC4 | `mensageria/nucleo/ferramentas.py:1533` | AINDA REFAZ. A contagem do lote pode superar as 200 perguntas da prévia (`app/chamados/services/validacao.py:1603-1608`). |
-| NK25 | `app/folha/pdf_export.py:93` | AINDA REFAZ |
-| NK28 | `app/folha/porta_export.py:1413-1417,1438-1443` | NAO DEU PARA DIZER. O leitor atual consulta o estado publicado. A identidade da recomposição histórica permanece [nao verificado]. |
-| NK31 | `app/core/services/aplicacao_convencao.py:64` | AINDA REFAZ |
-
-**Total:** 5 AINDA REFAZ + 1 NAO DEU PARA DIZER = 6 lugares.
-
-Os casos, condições literais, autoridades, consumidores e estimativas foram encaminhados ao agente principal. Contagens produtivas para 12/2026 e 01/2027 [nao verificado]. Nenhum arquivo criado, editado ou apagado.
-
-## 31/12 07:55 · sessao 955cab8e66ea · - · - · origem=Ronald (tmux)
-
-| Ficha / R histórico | Lugar atual e destino | Complemento |
-|---|---|---|
-| FE05 — 1, anexo x_4, linha FE05, `saldo.html:46` | **AINDA REFAZ** — `app/templates/ferias/saldo.html:46` | O botão Agendar férias repete literalmente `{% if p.status == 'adquirido' and p.dias_saldo > 0 %}`. Juiz `PeriodoAquisitivo.pode_agendar`, `app/ferias/models.py:235-236`. Hoje dá igual sempre sobre o mesmo período. Tela Saldo de Férias, sem arquivo pagador (`app/ferias/views.py:108-129`). Sem dona. Estimativa de 1 linha. |
-| FE06 — 1, anexo x_4, linha FE06, `core/views_ia.py:544` | **NAO DEU PARA DIZER** — `app/core/views_ia.py:594-601` | A quantidade solicitada de abono é calculada pela prévia. O teto vem de `dias_vendaveis`; o juiz `checar_ferias_com_abono` valida a quantidade recebida (`app/ferias/models.py:239-244`, `app/ferias/services.py:337-357`). O escritor recebe a mesma quantidade da proposta (`app/core/views_ia.py:746-750`). Identidade da pergunta de oferta com a quantidade solicitada [nao verificado]. |
-| FE07 — 1, anexo x_4, linha FE07, `services.py:872` | **AINDA REFAZ** — `app/ferias/services.py:889-890` | `ativos = vivo.agendamentos.filter(status__in=['agendado', 'em_gozo', 'concluido']).count()` seguido por `if ativos:`. Juiz `PeriodoAquisitivo.pode_excluir`, `app/ferias/models.py:247-248`. Iguais para os quatro estados válidos do catálogo (`:298-303`). Cadastro irregular com único filho `status=''` distingue os predicados. Existência produtiva desse cadastro [nao verificado]. Tela de férias, ação Excluir (`app/templates/ferias/_secao_colab.html:100-101`, `app/ferias/views.py:915-933`), sem arquivo pagador. Sem dona. Estimativa de 2–4 linhas. |
-| FE08 — 1, anexo x_4, linha FE08, `services.py:652` | **NAO DEU PARA DIZER** — `app/ferias/services.py:669` | Lê `RECUSA_CANCELAMENTO`, `app/ferias/models.py:308-310`, pela guarda sob trava `app/ferias/services.py:647`. O serviço aceita `em_gozo`; a oferta temporal `AgendamentoFerias.pode_cancelar_em` recusa. Equivalência entre a oferta e a guarda documentada do escritor [nao verificado]. |
-
-**FE08, sítio adicional registrado no x_2:** **AINDA REFAZ**, `app/templates/ferias/saldo.html:70`, literalmente `{% if ag.status == 'agendado' %}`. Juiz `AgendamentoFerias.pode_cancelar_em`, `app/ferias/models.py:336-343`. Cadastro com estado `agendado` e início igual ou anterior ao dia da consulta mostra Cancelar, embora o juiz negue. A tela é acessível ao próprio colaborador ou perfil autorizado (`app/ferias/views.py:108-129`). O POST exige permissão de edição (`:349-351`). Sem arquivo pagador, sem dona da tela. Estimativa de 3 linhas envolvendo a oferta e seu contexto, que já possui precedente em `app/ferias/views.py:846` e `app/templates/ferias/_secao_colab.html:159`.
-
-**Sonda:** FE05 diferença zero por identidade dos predicados. FE07 contar pessoas com ciclo sem filhos nos três estados vivos e com filho em estado diferente de `cancelado`. FE08 contar pessoas e dias reservados nos agendamentos de estado `agendado` cujo início seja igual ou anterior ao dia de consulta. Quantidades produtivas nas duas competências [nao verificado], por ausência dos registros de cadastro.
-
-**Subtotal histórico:** 4 lugares, 2 AINDA REFAZ e 2 NAO DEU PARA DIZER. FE08 possui também o lugar adicional de oferta identificado no x_2. Nenhum arquivo alterado.
-
-## 31/12 07:55 · sessao 2885c5a01c88 · - · - · origem=Ronald (tmux)
-
-Lote HL concluído com **8 lugares históricos, 7 AINDA REFAZ e 1 NAO DEU PARA DIZER**. Coordenadas históricas do anexo x_4_p0_c15.md:14,116,124–127.
-
-| Ficha | Lugar atual | Destino |
-|---|---|---|
-| HL07 | `app/holerite/views.py:262–307` | AINDA REFAZ |
-| HL07 | `app/holerite/matriz.py:262–265` | AINDA REFAZ |
-| HL23 | `app/holerite/motor.py:439–448` | NAO DEU PARA DIZER. Atos e universos distintos, conforme `app/holerite/views.py:1169–1203`. |
-| HL26 | `app/holerite/views.py:1475–1477` | AINDA REFAZ |
-| HL26 | `app/api/views.py:1272–1273` | AINDA REFAZ |
-| HL27 | `app/templates/holerite/meus.html:22–35,52–55` | AINDA REFAZ |
-| HL28 | `app/api/views.py:1307–1323` | AINDA REFAZ |
-| HL31 | `app/holerite/views.py:1079–1080` | AINDA REFAZ |
-
-Casos, funções dos juízes, predicados literais, referências de telas, estimativas e lacunas de medição encaminhados ao agente principal. Sem dona comprovada para os oito lugares. Os dados produtivos das competências solicitadas permanecem [nao verificado].
-
-Nota de método. Duas janelas ultrapassaram 120 linhas sem justificativa prévia, `app/holerite/matriz.py:138–270` e `app/holerite/views.py:104–250`. Houve sobreposição de cinco linhas em `app/holerite/views.py:445–449`. Nenhum arquivo foi criado, editado ou apagado.
-
-_2460 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2466 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
