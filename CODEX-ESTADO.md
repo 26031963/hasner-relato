@@ -1,7 +1,855 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 14:17** · publicado em **31/12/2026 14:17** (UTC-3)
+> Ultima resposta processada: **31/12/2026 14:22** · publicado em **31/12/2026 14:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 14:22 · sessao 146aadb3e9c9 · O280 · leitura · origem=Code
+
+RESUMO: achado | proximo: corrigir os casos, responder as lacunas restantes e aprovar a divisão da fatia 9 | onde: app/docs/CORTES.md:2446,3859; app/docs/PROMPTS.md:215
+
+O estudo tem um erro importante na pausa indenizada, perguntas que a lei já respondeu e referências deslocadas. Recomendo dividir a construção entre excedente semanal e descanso, mantendo a regra 52 aberta. `app/docs/PROMPTS.md:215–216,2956` e `app/docs/CORTES.md:2446,3859`.
+
+Os anexos foram examinados pelo texto fornecido. Não houve alteração de arquivos. A identidade do hash e a execução dos testes ficaram [nao verificado]. [nao verificado]
+
+# A. As quinze perguntas
+
+## F9-1 — Competência da semana cortada
+
+**DECIDIDO PELA LEI EC141-PA9-PA10-1112-1250.**
+
+> “o conhecido apos dia 20 vai uma vez na folha seguinte marcado origem dezembro”
+
+`app/docs/PROMPTS.md:3751`.
+
+L-026 determina a janela da empresa e L-085 conserva o dia da jornada para a contagem semanal. A aplicação conjunta dessas regras responde ao B09.
+
+A semana de 18 a 24/01 tem 2.700 minutos trabalhados e limite de 2.520. Os 180 minutos adicionais são conhecidos após o fechamento da primeira competência e entram uma vez na competência 02/2027, com sua origem identificada. O rateio de 108 e 72 minutos é dispensável. `app/docs/LEIS.md:77,119,125` e `app/docs/PROMPTS.md:3751`.
+
+## F9-2 — Troca de vínculo ou escala dentro da semana
+
+**DECIDIDO PELA LEI EC141-PELO-CADASTRO-2612-1715 e L-132.**
+
+> “a lista por pessoa, com nome, empresa e minutos a pagar, descontado o que ja saiu como HE, folga trabalhada ou feriado”
+
+`app/docs/CORTES.md:2446`.
+
+> “jornada nao atravessa troca de vinculo”
+
+`app/docs/LEIS.md:155`.
+
+A separação das jornadas preserva o cadastro vigente de cada dia. A apuração semanal acompanha a mesma pessoa no emprego contínuo.
+
+B11:
+
+- Primeiro vínculo: `2 × 540 = 1.080`.
+- Segundo vínculo: `3 × 510 = 1.530`.
+- Excedente: `1.080 + 1.530 − 2.520 = 90 minutos`.
+
+Criar dois tetos integrais eliminaria os 90 minutos. `app/docs/CORTES.md:2442,2446`.
+
+## F9-3 — Admissão ou desligamento no meio da semana
+
+**DECIDIDO PELA LEI EC141.**
+
+> “42 h de 16/12/2026 a 15/12/2027”
+
+`app/docs/CORTES.md:2442`.
+
+O limite estabelecido é semanal. No B12, os três dias efetivamente trabalhados totalizam 1.584 minutos.
+
+`max(0, 1.584 − 2.520) = 0 minuto de HE semanal.`
+
+O documento citado pelo estudo em `app/docs/RELATO-ARQUIVO.md:45652` pergunta pela proporcionalidade dos dias previstos **no banco de horas**. A referência não fundamenta a criação de 72 minutos de HE semanal.
+
+O recorte posterior ao desligamento tem zero semanas de DSR preservado ou perdido. `app/docs/FILA.md:21`.
+
+## F9-4 — Fração da carga semanal mista
+
+**DECIDIDO PELA LEI EC141-SOLTA-E-MEDE-2112-0155.**
+
+> “teto da semana mista (42h34, C1 do DOSSIE_v2)”
+
+`app/docs/CORTES.md:1186`.
+
+O limite daquela semana é expressamente 2.554 minutos. No B10, o excedente é de **146 minutos**.
+
+A composição da carga pelas vigências deve usar os sete dias da semana. Conservar a fração durante a conta e convertê-la uma única vez evita arredondamentos acumulados. A referência de dezembro já estabelece o resultado inteiro. `app/docs/CORTES.md:1186,2442`.
+
+A carga própria do posto vem de `cargas_nas_datas`. A eventual diferença de arredondamento em outros postos precisa ser demonstrada antes de justificar outra decisão financeira. `app/core/regua_cct.py:316–349`.
+
+## F9-5 — Tolerância na semana
+
+**DECIDIDO PELA LEI TOLERANCIA-PELO-CADASTRO-0712-1445.**
+
+> “atraso e HE leem a MESMA regra do cadastro Sindicato.tolerancia_marcacao_min e tolerancia_dia_min (Art.58 par.1); Sindicato sem valor = lei (5/10), nunca zero nem 10/20”
+
+`app/docs/PROMPTS.md:3636`.
+
+O resultado da tolerância diária precisa ser respeitado na composição dos minutos candidatos a HE semanal. A soma do trabalho físico permanece conhecida.
+
+| Caso | HE diária | HE semanal adicional |
+|---|---:|---:|
+| B02 — 5 minutos tolerados | 0 | 0 |
+| B03 — 6 minutos | 6 | 0 |
+| B04 — 10 minutos tolerados | 0 | 0 |
+| B05 — 11 minutos | 11 | 0 |
+
+O corte de 31/12 reafirma esses limites para o motor novo. O multiplicador semanal do motor antigo não constitui uma segunda tolerância autorizada. `app/docs/CORTES.md:4616` e `app/ponto/motor_calculo_v2.py:3625–3653`.
+
+## F9-6 — Unidade da HE semanal noturna
+
+**PERGUNTA DE LEI.**
+
+Candidatas lidas:
+
+- L-035 e L-036 definem a prorrogação e a hora noturna reduzida ou simples. Não fixam a unidade do excedente semanal. `app/docs/LEIS.md:85–86`.
+- L-034 seleciona o regime aplicável. `app/docs/LEIS.md:84`.
+- As convenções definem a conversão noturna conforme o regime. `app/docs/LEIS.md:998,1042`.
+- EC141 fixa a carga e determina as deduções, sem explicitar a comparação semanal entre minutos legais e físicos. `app/docs/CORTES.md:2442,2446`.
+
+**Situação:** quando alguém trabalha de noite, o limite da semana conta as horas do relógio ou as horas noturnas reduzidas?
+
+- A. Relógio. B17 gera 120 minutos de HE.
+- B. Minutos legais. B17 gera 222,857 minutos de HE.
+
+**Recomendação:** B, quando incidir a hora reduzida. Todas as parcelas deduzidas precisam estar na mesma unidade. `app/docs/LEIS.md:85–86`.
+
+**Medida:** pessoas e semanas elegíveis cujo excedente muda entre as duas contas, com a diferença em minutos. Resultado [nao verificado].
+
+## F9-7 — Atribuição da HE semanal aos períodos
+
+**PERGUNTA DE LEI.**
+
+Candidatas lidas:
+
+- L-085 identifica o dia da jornada. `app/docs/LEIS.md:119`.
+- L-035 identifica o noturno. `app/docs/LEIS.md:85`.
+- O corte de ancoramento determina “no fim da jornada de CADA PERIODO”, mas pressupõe que se conheça o período de origem da HE. `app/docs/PROMPTS.md:344`.
+- EC141 impede pagar novamente as parcelas remuneradas, sem escolher o período do excedente residual. `app/docs/CORTES.md:2446`.
+
+**Situação:** quando sobram horas extras da semana, elas pertencem ao trabalho adicional do fim da semana ou são distribuídas entre os horários trabalhados?
+
+- A. Atribuição cronológica aos últimos trechos elegíveis. B17 teria 120 minutos de HE, dos quais zero noturno.
+- B. Distribuição proporcional. B17 teria os mesmos 120 minutos de HE, dos quais `120 × 720 ÷ 2.640 = 32,727` noturnos.
+
+**Recomendação:** A, preservando os trechos de origem e excluindo os minutos já remunerados. `app/docs/CORTES.md:2446`.
+
+**Medida:** pessoas com excedente semanal residual e combinação de trabalho diurno e noturno. Resultado [nao verificado].
+
+## F9-8 — Falta em semana com dois repousos
+
+**PERGUNTA DE LEI.**
+
+Candidatas lidas:
+
+- L-039 define “FALTA TEM UM SIGNIFICADO = decidida”. `app/docs/LEIS.md:89`.
+- L-088 exige dia previsto sem trabalho e sem justificativa. O furo permanece em aberto. `app/docs/LEIS.md:122`.
+- L-091 determina o regime pelo desenho da escala. `app/docs/LEIS.md:126`.
+- A suspensão “desconta a jornada prevista do dia + perde o DSR da semana”. `app/docs/CORTES.md:692`.
+- EC141 estabelece dois repousos desde 16/12, sem determinar quantos deles uma falta elimina. `app/docs/CORTES.md:2442`.
+
+**Situação:** quando uma pessoa tem dois descansos na semana e falta injustificadamente um dia, perde a remuneração dos dois descansos ou só de um?
+
+- A. Perde ambos. Na referência ilustrativa de B13, 1.008 minutos de repouso e zero reflexo.
+- B. Perde um. Na mesma referência, 504 minutos de repouso e conserva 15 minutos de reflexo.
+
+**Recomendação:** B, enquanto falta fundamento expresso para retirar ambos. O valor efetivo do repouso depende do regime remuneratório. `app/docs/FILA.md:34–36,53`.
+
+**Medida:** pessoas com dois repousos e falta ou suspensão decidida, encerrada e sem cobertura. Resultado [nao verificado].
+
+## F9-9 — Juiz dos repousos remunerados
+
+**PERGUNTA DE LEI.**
+
+A identificação das datas já tem autoridade:
+
+- `EscalaColaborador.eh_dia_trabalho` responde pelo dia conforme célula e escala. `app/core/juizes.py:193` e `app/escala/models.py:1336–1363`.
+- `folga_lancada_do_dia` responde pela folga vigente da pessoa. `app/core/juizes.py:213` e `app/ponto/precedencia.py:244–271`.
+- EC141 informa a quantidade geral de repousos. `app/docs/CORTES.md:2442`.
+
+L-024, L-086 e REGRA-51-A disciplinam previsto, folga trabalhada e exclusão da dobra de feriado. Nenhuma dessas disposições define o multiplicador do reflexo quando um repouso previsto foi trabalhado. `app/docs/LEIS.md:75,120` e `app/docs/CORTES.md:3859`.
+
+**Situação:** se a pessoa trabalha em um dos dois descansos previstos, sem outro descanso comprovado, o reflexo das extras considera um ou dois repousos?
+
+- A. Um repouso. `120 ÷ 6 × 1 = 20 minutos`.
+- B. Dois repousos. `120 ÷ 6 × 2 = 40 minutos`.
+
+**Recomendação:** A. Quando faltar informação da compensação, o motor deve declarar a dúvida e encaminhar o cadastro ao DP, conservando os fatos conhecidos. `app/docs/LEIS.md:124`.
+
+**Medida:** pessoas com dois repousos previstos, trabalho em um deles e situação da compensação identificada. Resultado [nao verificado].
+
+## F9-10 — Divisor do reflexo com abono inteiro
+
+**PERGUNTA DE LEI.**
+
+Candidatas lidas:
+
+- FALTA-COM-ABONO determina “O descanso semanal ja segue a cobertura”. Resolve a perda do descanso. `app/docs/CORTES.md:3359`.
+- O catálogo considera o dia abonado cumprido. `app/ponto/catalogo/ausencias.py:9–19`.
+- REGRA-51-A exclui a dobra de feriado da base. `app/docs/CORTES.md:3859`.
+- F12 prova o divisor por dias trabalhados, sem caso equivalente de abono inteiro. `app/ponto/tests/test_o280_bateria_da_lei.py:1596–1628`.
+
+**Situação:** um dia totalmente abonado entra na divisão das horas extras usadas para calcular o reflexo do descanso?
+
+- A. Quatro dias efetivamente trabalhados. `60 ÷ 4 × 2 = 30 minutos`.
+- B. Cinco dias cumpridos, incluindo o abonado. `60 ÷ 5 × 2 = 24 minutos`.
+
+**Recomendação:** A, pelo critério de dias trabalhados da regra 51. `app/ponto/tests/test_o280_bateria_da_lei.py:1602`.
+
+**Medida:** pessoas e semanas com HE, abono integral e repousos preservados. Resultado [nao verificado].
+
+## F9-11 — Primeiro DSR do horista
+
+**PERGUNTA DE LEI.**
+
+Candidatas lidas:
+
+- L-026 define a competência. `app/docs/LEIS.md:77`.
+- L-095 define a autoridade da lavra. `app/docs/LEIS.md:115`.
+- CMP-09, CMP-10 e CMP-11 registram expressamente a lacuna de base, divisor e arredondamento. `app/docs/FILA.md:34–36`.
+- INVENTARIO-LEIS-2711-1935 destina esses casos para fora do TXT. `app/docs/PROMPTS.md:3170`.
+
+**Situação:** como calcular o primeiro descanso remunerado de quem recebe por hora e começa a trabalhar na quarta-feira?
+
+- A. Dividir pelos três dias do vínculo: `1.584 ÷ 3 × 2 = 1.056 minutos`.
+- B. Dividir pelos cinco dias úteis da escala: `1.584 ÷ 5 × 2 = 633,6 minutos`.
+
+**Recomendação:** A, confirmando o regime horista e a base remunerável. Esta questão pode permanecer aberta sem impedir a conta do excedente semanal. `app/docs/FILA.md:34–36`.
+
+**Medida:** admissões de horistas no decorrer da semana, com diferença entre as duas bases. Resultado [nao verificado].
+
+## F9-12 — Atraso parcial injustificado
+
+**DECIDIDO PELA LEI PARCIAL-NAO-E-DIA-3012-1645, L-039 e L-088.**
+
+> “ausencia aprovada de tipo atraso ou saida_antecipada nunca vira dia de falta nem minuto de falta”
+
+> “As horas que faltaram saem pela pontualidade que o motor ja apura”
+
+`app/docs/CORTES.md:4190`.
+
+B20 tem seis minutos descontáveis de pontualidade, zero minuto de falta e zero perda de DSR **por falta**. O catálogo associa a perda à ausência que desconta como falta. `app/docs/LEIS.md:89,122` e `app/ponto/catalogo/ausencias.py:9–19`.
+
+A L-091 trata da definição do regime pela geometria da escala e não estabelece consequência remuneratória para o atraso. `app/docs/LEIS.md:126`.
+
+## F9-13 — Folga trabalhada na base do reflexo
+
+**DECIDIDO PELA LEI REGRA-51-A-2912-2104 e L-095.**
+
+> “A dobra do feriado nao entra na base do reflexo das extras no repouso”
+
+`app/docs/CORTES.md:3859`.
+
+A L-095 enumera HE50, HE100, HE de feriado e folga trabalhada como rubricas próprias. A EC141 também distingue expressamente “HE, folga trabalhada ou feriado”. `app/docs/LEIS.md:115` e `app/docs/CORTES.md:2446`.
+
+Assim, o reflexo **das extras** usa os 120 minutos de HE comum do B07. A folga trabalhada conserva sua remuneração própria. O TXT confirma essa classificação no contrato de rubricas. `app/folha/export.py:519–523`.
+
+Com um repouso reconhecido, o reflexo é `120 ÷ 6 = 20 minutos`. A quantidade de repousos continua sujeita à F9-9.
+
+## F9-14 — Pausa indenizada, HE semanal e banco
+
+**PERGUNTA DE LEI, exclusivamente quanto ao banco em dia comum.**
+
+A parte da HE já está resolvida pelo corte BUG-HE-INTRA-DOBRADA:
+
+> “no dia com intra suprimida indenizada o suprimido nao entra no excedente da HE”
+
+> “nenhum minuto do dia pago em duas rubricas”
+
+`app/docs/PROMPTS.md:215–216`.
+
+A L-031 mantém a indenização e o corte de 31/12 conserva o intervalo indenizável no trabalho efetivo. `app/docs/LEIS.md:79–80` e `app/docs/CORTES.md:4571`.
+
+A conta correta do B16 é:
+
+- Trabalho: 2.580 minutos.
+- Carga: 2.520 minutos.
+- Indenização: 60 minutos.
+- HE semanal residual: `max(0, 2.580 − 2.520 − 60) = 0`.
+
+A recomendação do estudo de pagar outros 60 minutos de HE contraria o corte.
+
+Quanto ao banco, FERIADO-C1-LEIS-2511 determina literalmente:
+
+> “banco congela no dia em dobra (suprimido no dia comum vai a fila como pergunta)”
+
+`app/docs/PROMPTS.md:2956`.
+
+**Situação:** quando existe acordo de compensação, a hora da pausa trabalhada e já indenizada também gera crédito no banco de horas?
+
+- A. Crédito adicional de 60 minutos.
+- B. Crédito zero para essa parcela.
+
+**Recomendação:** B. Manter a pergunta para quando a regra do banco for construída. `app/docs/PROMPTS.md:215–216,2956`.
+
+**Medida:** pessoas com acordo comprovado, pausa indenizada em dia comum e diferença no saldo pelas duas opções. Resultado [nao verificado].
+
+## F9-15 — Que banco de horas a fatia encerra?
+
+**CADASTRO OU AVISO.**
+
+A compensação convencional exige acordo e condições comprovadas. O simples cadastro da permissão sindical é insuficiente. `app/docs/LEIS.md:971,1012–1013,1074–1075` e `app/core/models.py:68–72`.
+
+O destino do saldo atualmente exibido já tem decisões escritas:
+
+> “Banco de horas segue como esta (sem lei; nao exportado)”
+
+`app/docs/PROMPTS.md:1223`.
+
+> “o banco de horas FICA como no main”
+
+`app/docs/PROMPTS.md:3635`.
+
+A rescisão deve ler o saldo gravado do último fechamento fechado, com indicação da competência. `app/docs/PROMPTS.md:3527`.
+
+**Resposta do motor novo:** banco indeterminado, com a causa correspondente ao acordo ou às condições indisponíveis. A regra 52 fica aberta.
+
+No B19, os 60 minutos de HE são devidos. O saldo aritmético pela carga contratual é zero, enquanto a referência fixa antiga produz −240 minutos. Sem acordo comprovado, esse último número não demonstra dívida do empregado. `app/ponto/motor_calculo_v2.py:3910–3942`.
+
+O saldo ainda possui leitores:
+
+| Leitor | Fonte |
+|---|---|
+| Fechamento | `app/ponto/services/fechamento.py:1384,1478,1544` |
+| DiaPago e ajuste mensal | `app/ponto/services/dia_pago.py:42,371,578–591,613` |
+| Rescisão | `app/folha/services/rescisao.py:108–123` |
+| PDF e cartão | `app/relatorios/pdf_espelho.py:254,518–521` e `app/relatorios/cartao_pela_celula.py:111,187–188` |
+| Painel e Gestão da Folha | `app/templates/ponto/partials/painel_fechamento.html:37–38` e `app/templates/folha/_gestao_pessoa.html:43` |
+
+O uso efetivo desses leitores em produção está [nao verificado].
+
+# B. O teto
+
+## B.1. O menor recorte inteiro
+
+O mapa fornecido, seção 6.1, prevê **220 linhas de produto, 150 de teste e duas voltas**. O estudo estima 295 e 210, uma diferença de 75 e 60 linhas. A contagem física da construção está [nao verificado]. [nao verificado]
+
+Recomendo começar pela **regra 17 inteira**, o excedente semanal, condicionada às respostas F9-6 e F9-7.
+
+Minha estimativa para esse recorte é:
+
+| Entrega | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| Conta semanal, unidade, deduções e origem | 95 | 90 |
+| Alimentação e semanas completas | 45 | 30 |
+| Porta de leitura e selo | 35 | 4 |
+| **Total** | **175** | **124** |
+
+Estimativa [nao verificado], apoiada nos corpos existentes de `app/ponto/calculador/dia_e_pares.py:73–107`, `app/ponto/calculador/noturno.py:88–159` e `app/ponto/management/commands/diff_calculador.py:69–101`.
+
+Enquanto isso:
+
+- Regra 50: perda de DSR ainda indeterminada.
+- Regra 51: reflexo ainda indeterminado.
+- Regra 52: banco indeterminado, conforme F9-15.
+
+Esses ajustes continuam fora da nova conta até suas respectivas entregas. `app/ponto/calculador/regras.py:550–564`.
+
+## B.2. O tamanho da fatia inteira
+
+O código confirma que o problema ultrapassa a escrita de três fórmulas:
+
+- A conta semanal antiga ocupa `app/ponto/motor_calculo_v2.py:3625–3653`.
+- DSR e reflexo ocupam dois corpos, `app/ponto/motor_calculo_v2.py:3032–3120,3944–3990`.
+- O saldo comercial tem outro corpo, `app/ponto/motor_calculo_v2.py:3910–3942`.
+- A porta nova ainda precisa receber semanas completas e encerramento com horizonte uniforme. `app/ponto/calculador/dia_e_pares.py:73–86` e `app/ponto/turnos.py:2228–2277`.
+
+Esses tamanhos sustentam a necessidade de um teto superior ao mapa, embora não comprovem a contagem exata proposta.
+
+| Recorte | Regras | Produto | Teste | [nao verificado]
+|---|---|---:|---:|
+| Excedente semanal | 17 | 175 | 124 |
+| Descanso e reflexo | 50 e 51 | 75 | 66 |
+| Saldo informativo, sujeito à decisão própria | 52 | 45 | 20 |
+| **Total** | | **295** | **210** |
+
+Distribuição estimada [nao verificado]. O banco convencional completo exige outros cadastros e condições, portanto sua implementação integral não cabe asseguradamente nessas 45 linhas. `app/docs/LEIS.md:1012,1074`.
+
+**Recomendação:** aprovar dois recortes de construção, totalizando provisoriamente 250 linhas de produto e 190 de teste. Deixar a regra 52 aberta. A separação permite provar a HE semanal antes de usá-la na base do reflexo. `app/docs/CORTES.md:2446,3859,3911`.
+
+# C. O que depende da fatia 8
+
+A fatia 9 precisa receber da 8:
+
+- HE50 e HE100 definitivas, com o degrau aplicável, incluindo as extras declaradas. `app/ponto/calculador/noturno.py:56–86`.
+- Separação entre HE comum, dobra de feriado e folga trabalhada, com os respectivos trechos. `app/ponto/calculador/noturno.py:58–63,110–111`.
+- Unidade remuneratória e extensão física de cada parcela, para realizar as deduções sem misturar relógio e minutos legais. `app/ponto/calculador/noturno.py:88–108,144–159`.
+- Identificação dos minutos já consumidos pelas cotas diárias. O distribuidor atual devolve totais e partes noturnas, porém não devolve os trechos consumidos necessários ao fechamento semanal independente. `app/ponto/calculador/noturno.py:88–108`.
+
+Pode ser preparado antes da 8:
+
+- Agrupamento de segunda a domingo pelo juiz existente e ampliação da janela de leitura. `app/escala/services/semana_do_posto.py:51–56` e `app/ponto/janelas.py:66–75`.
+- Carga semanal por vigência e identificação do emprego contínuo. `app/core/regua_cct.py:316–349` e `app/colaboradores/models.py:326–327`.
+- Alimentação das faltas decididas, coberturas e dias encerrados. `app/folha/export.py:149–213` e `app/ponto/turnos.py:2228–2277`.
+- Casos da regra 50 que dependem somente dos dias obrigatórios, da falta decidida e da cobertura. `app/docs/LEIS.md:89,122` e `app/docs/CORTES.md:3359`.
+
+A abertura antecipada da construção exige o corte do terceiro bloco. O corte anterior autoriza somente as fatias 5, 6 e 7 e mantém a corrente de dependências. `app/docs/CORTES.md:4611–4625`.
+
+# D. Quatro contas refeitas à mão
+
+## D.1. Semana mista de 14 a 20/12/2026 — B10
+
+| Parcela | Minutos |
+|---|---:|
+| Dois dias pela carga de 44h | `2 × 2.640 = 5.280` |
+| Cinco dias pela carga de 42h | `5 × 2.520 = 12.600` |
+| Média pelos sete dias | `17.880 ÷ 7 = 2.554,2857` |
+| Limite expressamente escrito | 2.554 |
+| Trabalho | `5 × 540 = 2.700` |
+| HE semanal | **146** |
+
+**O estudo está certo.** A lei fixa expressamente 42h34 naquela semana. `app/docs/CORTES.md:1186,2442`.
+
+## D.2. HE diária e semanal — B06
+
+- Trabalho normal cadastrado: `5 × 528 = 2.640`.
+- HE diária autorizada: 60.
+
+[truncado em 20000 de 24418 caracteres]
+
+## 31/12 14:20 · sessao dc2189630f1e · O280 · leitura · origem=Code
+
+RESUMO: achado | proximo: dividir a fatia 8, acertar o teto da 10 e resolver duas perguntas de lei | onde: app/docs/BACKLOG.md:2976,3608; app/docs/PROMPTS.md:344,4215
+
+**O280 — Conferência do bloco 3**
+
+As dez perguntas dos estudos se reduzem a duas perguntas de lei. As demais têm resposta escrita, saída administrativa ou autoridade já existente.
+
+Neste relatório, `D/` significa `app/docs/` e `C/` significa `app/ponto/calculador/`.
+
+Os anexos foram lidos do pedido, pois os arquivos não existem na cópia. A confirmação independente do hash e a execução dos testes ficaram [nao verificado]. [nao verificado]
+
+## A. As dez perguntas
+
+### F8-1 — CADASTRO OU AVISO
+
+O degrau da HE100 pertence ao cadastro da convenção. Já existe ordem expressa: “DEGRAU_HE_100_MIN vira cadastro por convencao, fila, nao trava a v3”. `D/PROMPTS.md:1702`.
+
+Com 180 minutos de excedente e cláusula desconhecida, o motor novo informa os 180 minutos de HE devida, reserva a divisão entre HE50 e HE100 e encaminha a lacuna ao DP. A solução cadastral já está na fila. `D/BACKLOG.md:1056`; `D/LEIS.md:64`; `D/PROMPTS.md:1360`.
+
+### F8-2 — PERGUNTA DE LEI
+
+A folga trabalhada entra no teto da pontualidade do dia misto?
+
+Candidatas lidas:
+
+- L-093 usa “trabalhado do dia”, sem esclarecer a inclusão da folga trabalhada. `D/LEIS.md:113`.
+- FOLGA-TRABALHADA-NAO-APAGA-RUBRICA preserva noturno e intrajornada e elimina a saída antecipada da própria folga. `D/PROMPTS.md:299`.
+- Ronald retirou expressamente a afirmação de que 30 minutos eram a resposta da lei e encaminhou a pergunta ao BACKLOG. `D/PROMPTS.md:4215`.
+- A decisão de 31/12 conserva o dia misto como dúvida até as fatias 8 e 11. `D/CORTES.md:4668`; `D/LEIS.md:896`.
+
+**Situação:** uma pessoa chega meia hora atrasada ao plantão normal, mas trabalha sete horas adicionais durante sua folga no mesmo dia.
+
+- **A:** contar todo o trabalho. `max(660 − 1.050, 0) = 0`. Desconto zero.
+- **B:** contar somente o trabalho do plantão normal. `660 − 630 = 30`. Desconto de 30 minutos.
+
+Recomendo A, pela redação diária da L-093. A pergunta permanece aberta em `D/BACKLOG.md:2976`.
+
+**Medida:** contar pessoas com jornada normal incompleta, folga trabalhada no mesmo dia e desconto bruto positivo. Comparar os dois tetos. O BACKLOG registra zero mistos em 950 dias carimbados nas competências 11 e 12. A quantidade atual está [nao verificado].
+
+### F8-3 — CADASTRO OU AVISO
+
+Já existe resposta para a falta de classificação das jornadas: “o dia que mistura jornada normal e folga trabalhada como dúvida até as fatias 8 e 11”. `D/LEIS.md:896`.
+
+A identidade da jornada já é fornecida. A classificação normal/folga ainda chega por dia. O motor conserva o trabalho conhecido e declara indeterminadas as rubricas dependentes da classificação por jornada. `C/dia_e_pares.py:41-49,98-106`; `C/pontualidade.py:123-126`.
+
+Assim, B14 pode servir de teste com a classificação fornecida expressamente. A atribuição ausente fica em dúvida, sem presumir que os 420 minutos adicionais sejam HE ordinária. [nao verificado]
+
+### F8-4 — CADASTRO OU AVISO
+
+A L-097 manda pagar o feriado elegível pelo ciclo e preserva o tratamento específico do 12x36. A L-086 emendada condiciona a dobra à regra do ciclo. `D/LEIS.md:117,120`.
+
+O caso excepcional já tem destino escrito: “aviso no cadastro do sindicato ao ligar a clausula, e so ai a pergunta vai ao Ronald”. `D/BACKLOG.md:3468`.
+
+Enquanto isso, o motor novo conserva trabalho e noturno comprovados e reserva a classificação da folga-feriado. A fatia 7 já possui essa causa explícita. `C/noturno.py:151-159`.
+
+### F8-5 — PERGUNTA DE LEI
+
+Restrita ao empate genuíno entre cotas de **períodos independentes, válidos e comprovados**.
+
+Candidatas lidas:
+
+- O corte de 02/10 ancora a HE no fim de cada período e determina o uso da função `he_noturna`. `D/PROMPTS.md:344`.
+- V3-HE-ANCORA determina o transbordo em ordem reversa dos períodos. `D/PROMPTS.md:1744,1754`.
+- A L-110 exige resultado pela regra e independente da ordem dos dados. `D/LEIS.md:138`.
+
+Essas regras não estabelecem prioridade entre dois períodos realmente simultâneos.
+
+**Situação:** duas horas extras de percentuais diferentes disputam a mesma meia hora noturna.
+
+- **A:** HE50 noturna de 30 minutos, HE100 noturna zero.
+- **B:** HE50 noturna zero, HE100 noturna de 30 minutos.
+
+Recomendo B, caso seja comprovada a existência das duas origens válidas. Até a resposta, a partição conflitante fica indeterminada.
+
+**Atenção:** B20, como escrito, tem apenas um período físico. Nesse exemplo, o rateio já autorizado resolve tecnicamente a conta: `30 × 60/120 = 15` minutos para cada classe. `app/ponto/motor_calculo_v2.py:442-449,468-484`.
+
+**Medida:** contar pessoas com duas identidades válidas de períodos autorizados, mesma saída, concorrência pelos mesmos minutos noturnos e diferença entre as duas prioridades. Ocorrência desse caso em produção [nao verificado].
+
+### F10-1 — DECIDIDO PELA LEI ABONO-MOTOR-TETO-2611
+
+“Parcial aprovada abate a ponta coberta; B = minutos do periodo declarado na ponta”. `D/PROMPTS.md:3031`.
+
+O abono parcial é “limitado ao periodo parcial cadastrado”. A L-032 determina que “o intervalo CADASTRADO sempre sai da jornada”. `D/PROMPTS.md:3086`; `D/LEIS.md:82`.
+
+- B14: abono de 60 minutos e atraso remanescente de 30.
+- B15, variante 11h–13h: somente 60 minutos correspondem à jornada exigível. Restam 420 minutos descobertos.
+
+O corte de 17/09 trata do crédito solto, sem período. Ele abate o atraso do próprio dia. O excedente continua registrado como abono, sem transferir crédito para outro dia. `app/ponto/services/credito_parcial.py:1-5,38-43,86-96`.
+
+### F10-2 — DECIDIDO PELA LEI L-088
+
+“Falta e dia previsto sem trabalho e sem justificativa (e custa o previsto DAQUELE dia)”. `D/LEIS.md:122`.
+
+B18 custa 480 minutos no primeiro dia e 240 no segundo. A L-024 dá autoridade à grade e a L-091 manda ler o desenho efetivo da escala. `D/LEIS.md:75,126`.
+
+O aval H06-FALTA-PELA-GRADE determina expressamente que a falta seja derivada da grade, inclusive em registros de vários dias. `D/PROMPTS.md:1861`.
+
+O corte posterior que conserva a divisão dos minutos trata da retirada de uma parcela coberta por abono. Em B18, o abono do segundo dia deixa 480 minutos de falta. `D/CORTES.md:3359`.
+
+### F10-3 — CADASTRO OU AVISO
+
+O dia da parcial já tem autoridade: “parcial = instantes pela data civil, dia pelo _data_do_turno”. `D/PROMPTS.md:3074`.
+
+Quando a jornada está identificada, o crédito pertence ao dia de início, inclusive atravessando competência. `D/LEIS.md:119,155`.
+
+Se duas jornadas previstas disputarem os 120 minutos sem batidas que permitam identificar a jornada coberta, o motor conserva os 120 aprovados, declara o destino indeterminado e encaminha o caso ao DP. `D/CORTES.md:3501,4194`.
+
+O registro CREDITO-PARCIAL-LE-O-DIA-DA-JORNADA confirma que o leitor deve consumir o dia publicado pelo juiz. Foi encerrado sem obra, com medida histórica de zero ocorrências. `D/BACKLOG.md:2401`.
+
+### F10-4 — DECIDIDO PELA LEI JUSTIFICATIVA-COMPLETA-ATE-O-PREVISTO
+
+“A justificativa aprovada paga o que FALTA para o trabalhado do dia chegar ao previsto”. `D/CORTES.md:898`.
+
+A pausa válida de 60 minutos sai da jornada pela L-032. Portanto, B20 apresenta:
+
+- Realizado factual: 420.
+- Trabalho financeiro: `420 − 60 = 360`.
+- Abono: `480 − 360 = 120`.
+
+As duas medidas já têm autoridades distintas. `D/LEIS.md:82`; `app/ponto/turnos.py:704-716`; `C/pausa_janela.py:127-149`.
+
+### F10-5 — DECIDIDO PELA LEI L-039 e L-088
+
+“FALTA TEM UM SIGNIFICADO = decidida” e “furo e marco nao cumprido, que e PERGUNTA em aberto e nao decisao”. `D/LEIS.md:89,122`.
+
+B02 tem zero falta decidida, 480 minutos em dúvida e assiduidade semanal indeterminada.
+
+Há precedente expresso da perda de cinco repousos decorrente de furos ainda sem decisão. Ronald determinou: “Primeiro o admin decide os 4 dias pela tela (Resolver dia); depois o FechamentoMensal [...] se recalcula”. `D/PROMPTS.md:1679`.
+
+## B. O teto
+
+Os números abaixo são estimativas de construção, conferidas contra os corpos existentes. A contagem efetiva permanece [nao verificado].
+
+### Fatia 8
+
+| | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| Teto do mapa | 180 | 130 |
+| Estudo integral | 278 | 218 |
+| Excesso | 98 | 88 |
+| Primeiro recorte proposto | 150 | 130 |
+
+**Menor recorte inteiro:** HE diária de uma jornada ordinária CLT, em minutos de relógio.
+
+Fecha as regras 13, 14 e 18 e a parte CLT das regras 15 e 24. Abrange extra declarada, autorização, negativa, consulta vazia ou falha, tolerância, devolução da pausa, HE acima de 120 minutos e atribuição noturna por período. `C/noturno.py:56-159`; `D/PROMPTS.md:1103,1360,1744`.
+
+Estimativa do recorte:
+
+- 90 linhas para completar as cotas de HE.
+- 35 para integração e distribuição noturna.
+- 10 para entrega dos fatos.
+- 15 para a costura do comando.
+- 130 de teste, aproveitando os cenários e o distribuidor existentes. [nao verificado]
+
+[nao verificado]
+
+Ficam para a segunda entrega o degrau CCT, o turno partido em minutos legais, folga, feriado, dia misto e partição definitiva do intermitente, abrangendo o restante das regras 15, 16, 24, 43–45 e 49. As rubricas afetadas permanecem indeterminadas com causa, preservando os valores já decididos. `C/noturno.py:56-65,140-159`.
+
+**Fatia inteira:** as 278 linhas incluem 56 destinadas especificamente ao cadastro do degrau. O campo remuneratório ainda falta no sindicato e na saída da régua. `app/core/models.py:37-91`; `app/core/regua_cct.py:46-95`; `D/BACKLOG.md:1056`.
+
+Recomendo **dividir a 8 em duas entregas**. A segunda tem saldo estimado de 128 linhas de produto e 88 de teste antes de recontar a integração. Caso se escolha construir tudo junto, o teto correspondente é 280/220. [nao verificado] [nao verificado]
+
+### Fatia 10
+
+| | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| Teto do mapa | 150 | 120 |
+| Estudo integral | 174 | 165 |
+| Excesso | 24 | 45 |
+| Primeiro recorte proposto | 150 | 120 |
+
+**Menor recorte inteiro:** dias vazios, sem crédito parcial, e transporte da pontualidade líquida já conhecida nos dias pareados.
+
+Fecha as regras 36, 37 e 42 e a parte administrativa das regras 38–41. Inclui falta decidida, abono integral vencedor, justificativa aprovada no dia vazio, dia encerrado sem decisão e respectiva causa. `C/pontualidade.py:86-151`; `app/folha/export.py:149-213`; `app/ponto/turnos.py:2208-2225`.
+
+Deixa para completar o abono com trabalho, crédito parcial sem jornada identificada, complemento com pausa por duração e composição final das rubricas das fatias 8 e 9. Os respectivos saldos ficam em dúvida quando faltar autoridade. `D/CORTES.md:898,4194`; `D/PROMPTS.md:3074`.
+
+Recomendo **uma única fatia 10**, com teto de **175/165**, aproveitando a carga e os juízes existentes. O acréscimo estimado é pequeno em relação ao custo de dividir novamente a lavratura diária. [nao verificado]
+
+### O que os estudos precisam descontar da construção nova
+
+| Proposta dos estudos | Já existente na cópia |
+|---|---|
+| F8, entrega da identidade da jornada | `C/dia_e_pares.py:41-49`. Falta transmitir a classificação individual. |
+| F8, 12 linhas de janela | Declaração, decisão, base e trabalho exterior já estão em `C/pausa_janela.py:59-126`. |
+| F8, 16 linhas de cadastro | Vínculo, previsto, régua e feriados já chegam por dia em `C/cadastro.py:51-88`. |
+| F8, preparação de tolerância e créditos | `C/pontualidade.py:132-151`. |
+| F8, partição da intrajornada | `C/intrajornada.py:49-89`. Falta ligar o cadastro por jornada no comando. |
+| F8, 115 linhas de HE diária e 49 de noturno | `_cotas`, `_he` e a janela noturna já existem. Completar esses corpos ou extrair a conta sem duplicá-la. `C/noturno.py:56-159`. |
+| F10, novo carregador de ausências | A fatia 5 já carrega ausências aprovadas, cobertura integral e parciais em lote. `C/pontualidade.py:20-41`. |
+| F10, juiz do encerramento e realizado | Já existem em `app/ponto/turnos.py:2208-2225,704-769`. |
+| F10, juiz da cobertura | `_cobertura_pura` em `app/ponto/turnos.py:3035-3053`. |
+
+A carga administrativa da 10 deve aproveitar a mesma leitura de ausências e entregar os registros aos juízes existentes. O filtro de registros aprovados e descontáveis precisa acompanhar a injeção em `app/folha/export.py:149-170`.
+
+## C. A ordem
+
+O mapa fornecido, seção 6.1, estabelece:
+
+| Fatia | Depende de | Entrega |
+|---|---|---|
+| 8 | 4, 6 e 7 | HE diária, folga, dobra, parcelas noturnas e suas causas. |
+| 9 | 4 e 8 | Excedente semanal, DSR, reflexo e banco. |
+| 10 | 2, 5, 8 e 9 | Composição diária completa, inclusive nos dias vazios. |
+
+Referências do mapa local [nao verificado]. Os contratos de entrada estão em `C/cadastro.py:51-88`, `C/intrajornada.py:49-89` e `C/noturno.py:110-159`.
+
+**A fatia 8 pode abrir primeiro.**
+
+Há um cuidado com a fatia 9. Ela precisa conhecer faltas decididas, coberturas e assiduidade indeterminada antes de fechar o DSR. A fatia 10 pode disponibilizar essa alimentação administrativa antecipadamente. Depois, recebe da 9 os ajustes concluídos. `D/LEIS.md:89,122`; `D/CORTES.md:3359`; `D/PROMPTS.md:1679`.
+
+A dobra do feriado precisa chegar identificada para que a 9 a exclua da base do reflexo, conforme a REGRA-51-A. `D/CORTES.md:3859`.
+
+Recomendo a sequência **8 → alimentação administrativa da 10 → 9 → conclusão da 10**.
+
+## D. Quatro casos refeitos à mão
+
+### 1. F8 B01 — Extra declarada com atraso
+
+- Ordinário: `180 + 180 = 360`.
+- Extra declarada: 60.
+- Trabalho total: `360 + 60 = 420`.
+- HE50: 60.
+- Noturno: 420.
+- Noturno legal: `420 × 8/7 = 480`.
+- Teto da pontualidade: `max(420 − 420, 0) = 0`.
+
+**O estudo está correto.** A extra declarada tem autorização própria. A pontualidade segue o teto diário. `D/PROMPTS.md:1103`; `D/LEIS.md:85,113`.
+
+A conta atual `420 − 420 − 0 = 0` para HE perde os 60 minutos declarados. `C/noturno.py:74-86`.
+
+### 2. F8 B15 — Feriado em dobra com pausa suprimida
+
+- Trabalho: 480.
+- Diurno: 240.
+- Noturno: 240.
+- Intervalo indenizado: 60.
+- HE100 de feriado: `480 − 60 = 420`.
+- HE100 noturna: 240.
+- Parcela diurna da dobra: `420 − 240 = 180`.
+
+**O estudo está correto.** A supressão sai primeiro do diurno da dobra, conservando os 480 minutos trabalhados. `D/PROMPTS.md:2956`; `D/LEIS.md:79-82`.
+
+Na variante integralmente noturna, restam 420 minutos de HE100 noturna e 480 minutos de adicional noturno sobre o trabalho.
+
+### 3. F10 B14 — Crédito que contém trabalho
+
+- Trabalho: `210 + 180 = 390`.
+- Descoberto: `480 − 390 = 90`.
+- Atraso bruto: 30.
+- Saída antecipada bruta: 60.
+- Parcial 15h30–17h: 90 minutos declarados.
+- Interseção com a ponta descoberta 16h–17h: 60.
+- Abono: 60.
+- Atraso líquido: 30.
+- Saída antecipada líquida: zero.
+
+**A conta das pontas no estudo está correta.** A quantidade de abono também já está decidida pela lei. Os 30 minutos trabalhados entre 15h30 e 16h não podem abonar o atraso da manhã. `D/PROMPTS.md:3031,3086`.
+
+### 4. F10 B18 — Falta em mudança de vínculo
+
+- Primeiro dia: 480 minutos previstos.
+- Segundo dia: 240 minutos previstos.
+- Total: `480 + 240 = 720`.
+
+Pela L-088, as parcelas são **480 e 240**. Com abono integral do segundo dia, restam 480 de falta.
+
+**O estudo identificou corretamente a divergência, mas deixou uma pergunta que a lei já responde.** `D/LEIS.md:75,122,126`; `D/PROMPTS.md:1861`.
+
+O rateio uniforme de 360/360 existente no código produziria a distribuição errada neste caso. `app/folha/export.py:99-128`.
+
+## E. Erros e correções nos estudos
+
+1. **F8 B20.** O teste fornece um único período físico. O resultado pela regra de rateio é 15/15. A prioridade entre períodos genuinamente independentes constitui outra situação, ainda sem caso válido demonstrado. `D/PROMPTS.md:344`; `app/ponto/motor_calculo_v2.py:442-449,468-484`.
+
+2. **F8 B10.** O estudo mudou o horário do caso original de 22h–07h para 22h–06h, mantendo a pausa 05h30–06h30. Isso coloca parte da pausa fora dos marcos declarados. Recuperar o cadastro do caso escrito no aval. `D/CORTES.md:4614`.
+
+3. **F8 B09.** A aritmética da HE legal confere sob a hipótese de limite diário de 480 minutos. A demonstração desse limite pela convenção aplicável ficou [nao verificado]. O estudo cita o corpo do motor antigo para fundamentar essa parte. A referência exigida é a regra da convenção. `D/LEIS.md:64,75,138`.
+
+4. **F8 B17.** A porta do comando ainda considera indiscriminadamente a data anterior de cada parcial como dia de crédito. Isso pode reservar HE de jornada que a parcial jamais cobriu. `app/ponto/management/commands/diff_calculador.py:96`. Aplicar a autoridade do dia da jornada e a interseção conhecida. `D/PROMPTS.md:3074`; `D/BACKLOG.md:2401`.
+
+5. **F10 B15 e B20.** As alternativas de 120 minutos abonados sobre apenas 60 exigíveis e de complemento de justificativa de apenas 60 devem ser corrigidas para 60 e 120, respectivamente. `D/LEIS.md:82`; `D/PROMPTS.md:3086`; `D/CORTES.md:898`.
+
+6. **Suspensão.** A divergência apontada existe. A semente contém `SUPRIME`, enquanto o corte manda descontar a jornada prevista e perder o DSR. `app/ponto/catalogo/ausencias.py:89`; `D/CORTES.md:692`. Cadastro vigente de produção [nao verificado].
+
+7. **Selo da porta única.** O selo das chamadas novas precisa cobrir atribuição indireta e captura de atributo. Há resolução existente que pode ser reaproveitada em `app/ponto/tests/test_s5b_porta_unica.py:627-660,1353-1393`. O saldo dessa deficiência está em `D/BACKLOG.md:3608`.
+
+8. **A porta do dinheiro.** As funções das fatias 8 e 10 devem ser exercitadas pelo ramo exclusivo do `diff_calculador`. A versão lateral gravada pelo fechamento possui outra porta, que já alcança `DiaPago`. Uma alteração compartilhada pode atingir a folha atual. `app/ponto/management/commands/diff_calculador.py:69-102`; `app/ponto/services/fechamento.py:1525-1556`; `D/CORTES.md:3909`.
+
+9. **Referências deslocadas.** Os estudos precisam acertar as seguintes linhas da cópia:
+
+| Assunto | Referência correta |
+|---|---|
+| Justificativa completa até o previsto | `D/CORTES.md:898` |
+| Parcial noturna | `D/CORTES.md:813` |
+| Suspensão desconta jornada | `D/CORTES.md:692` |
+| Noturno na folga recusada | `D/CORTES.md:1012` |
+| Intervalo, duas lacunas | `D/CORTES.md:1077` |
+| Falta coberta por abono | `D/CORTES.md:3355-3368` |
+| Parcial deixa de ser falta | `D/CORTES.md:4186-4196` |
+| Caso B17 da parcial na madrugada | `D/BACKLOG.md:1358` |
+
+O dado fornecido relata zero ocorrências da combinação de extra declarada, autorizada e trabalho julgado nas três competências. O impacto das demais regras, a aprovação da bateria e a contagem real das linhas permanecem [nao verificado].
+
+PERGUNTAS DE LEI: 2
+
+## 31/12 14:19 · sessao 3920d3025c0f · - · - · origem=Ronald (tmux)
+
+### F9-6 — PERGUNTA DE LEI
+
+A L-035 e a L-036 decidem a conversão do noturno conforme o regime. A carga semanal e suas deduções estão no corte da EC141. Nenhuma candidata determina expressamente a unidade do excedente semanal. `app/docs/LEIS.md:85–86,998,1042`, `app/docs/CORTES.md:2442,2446`.
+
+- Situação. Quem trabalha à noite ultrapassa o limite semanal pela duração do relógio ou pela duração legal da hora noturna?
+- Relógio: 2.640 − 2.520 = 120 minutos.
+- Legal: 2.640 − 720 + 720 × 8/7 − 2.520 = 222,857 minutos.
+- Recomendo a segunda opção onde incidir a redução legal. Medir pessoas e semanas com diferença entre as duas contas, descontando HE diária na mesma unidade. Ocorrências [nao verificado].
+
+### F9-7 — PERGUNTA DE LEI
+
+A L-085 fixa o dia da jornada. O corte de 02/10 diz que a HE conhecida se ancora “no fim da jornada de CADA PERIODO”. Não determina a distribuição do excedente semanal entre períodos. `app/docs/LEIS.md:119`, `app/docs/PROMPTS.md:344`, `app/docs/CORTES.md:2446`.
+
+- Situação. Quando sobra hora extra na semana, quais horas efetivamente trabalhadas recebem essa remuneração?
+- B17, atribuição cronológica: 120 minutos de HE, zero noturnos adicionais.
+- Proporcional: 120 minutos de HE, dos quais 120 × 720/2.640 = 32,727 noturnos.
+- Recomendo atribuição cronológica aos trechos elegíveis ainda sem pagamento. Medir semanas com excedente residual e mistura de trabalho diurno e noturno. Ocorrências [nao verificado].
+
+### F9-8 — PERGUNTA DE LEI
+
+A L-039 decide a falta. A L-088 distingue falta de furo. A L-091 decide o regime pela geometria da escala. O corte da suspensão diz “perde o DSR da semana”. A EC141 estabelece duas folgas semanais, sem fixar a quantidade de repousos remunerados perdidos em uma falta. `app/docs/LEIS.md:89,122,126`, `app/docs/CORTES.md:662,692,2442`.
+
+- Situação. Quando uma pessoa com dois dias de descanso falta injustificadamente, perde a remuneração de um ou dos dois?
+- B13, ambos: perda ilustrativa de 1.008 minutos e reflexo zero.
+- Um: perda ilustrativa de 504 minutos e reflexo de 60/4 = 15 minutos no restante.
+- Recomendo perder um até haver fundamento escrito para os dois. Medir pessoas com duas folgas na semana, falta decidida ou suspensão sem cobertura. Ocorrências [nao verificado].
+
+### F9-9 — PERGUNTA DE LEI
+
+As datas previstas já têm juiz, `EscalaColaborador.eh_dia_trabalho`, que lê a célula ou a aritmética do vínculo. A folga lançada possui juiz próprio. Nenhum deles determina se um repouso trabalhado continua contado no multiplicador do reflexo. `app/core/juizes.py:193,213`, `app/escala/models.py:1336–1363`, `app/docs/LEIS.md:74–75,120`, `app/docs/CORTES.md:2442,3859`.
+
+- Situação. Ao trabalhar em um dos dois dias de descanso, a pessoa recebe reflexo das extras por um ou pelos dois descansos?
+- B07, admitindo base de 120: 120/6 × 1 = 20 ou 120/6 × 2 = 40 minutos.
+- Recomendo contar repousos reconhecidos efetivamente gozados. Medir pessoas com trabalho em alguma das duas folgas e eventual compensação comprovada. Ocorrências [nao verificado]. Dúvida sobre a existência da compensação é cadastro.
+
+### F9-10 — PERGUNTA DE LEI
+
+O corte do abono diz “O descanso semanal ja segue a cobertura”. O catálogo informa que o dia abonado conta como cumprido. A regra 51-A decide a exclusão da dobra, enquanto F12 prova a conta com cinco dias trabalhados. Nenhum resolve expressamente o divisor com um dia abonado inteiro. `app/docs/CORTES.md:3359,3859`, `app/ponto/catalogo/ausencias.py:9–19`, `app/ponto/tests/test_o280_bateria_da_lei.py:1596–1628`.
+
+- Situação. Um dia abonado sem trabalho entra na divisão usada para calcular o reflexo das extras?
+- B14: 60/4 × 2 = 30 ou 60/5 × 2 = 24 minutos.
+- Recomendo quatro dias efetivamente trabalhados. Medir semanas com HE, abono integral e repousos preservados. Ocorrências [nao verificado].
+
+### F9-11 — PERGUNTA DE LEI
+
+A L-026 recorta a competência. A L-095 fixa a autoridade da lavra. A lacuna de base, divisor e arredondamento do primeiro DSR horista já está documentada. O aval posterior manda CMP-09/10/11 ficar fora do TXT. Isso resolve sua emissão, sem determinar o cálculo interno. `app/docs/LEIS.md:77,115`, `app/docs/FILA.md:34–36`, `app/docs/PROMPTS.md:3170`.
+
+- Situação. Quem começou a trabalhar no meio da semana recebe o primeiro repouso pela média dos dias desde a admissão ou pela semana inteira?
+- B12: 1.584/3 × 2 = 1.056 ou 1.584/5 × 2 = 633,6 minutos.
+- Recomendo dias do vínculo. Medir admissões de horistas no meio da semana e publicar ambas as contas. Ocorrências [nao verificado].
+
+### F9-12 — DECIDIDO PELA LEI PARCIAL-NAO-E-DIA, L-039 e L-088
+
+“ausencia aprovada de tipo atraso ou saida_antecipada nunca vira dia de falta nem minuto de falta”. O caso B20 registra seis minutos de pontualidade, zero falta e nenhuma perda **por falta**. A L-091 determina o regime pela geometria, sem alargar as hipóteses de falta. `app/docs/CORTES.md:4190–4194`, `app/docs/LEIS.md:89,122,126`, `app/ponto/catalogo/ausencias.py:9–19`.
+
+### F9-13 — PERGUNTA DE LEI
+
+A REGRA-51-A exclui expressamente a dobra do feriado. A L-095 enumera as rubricas separadas. O corte da folga trabalhada assegura adicional noturno e intra. Nenhuma dessas candidatas determina expressamente se a folga trabalhada própria integra a base do reflexo. `app/docs/CORTES.md:3859`, `app/docs/LEIS.md:115`, `app/docs/PROMPTS.md:299`.
+
+- Situação. As horas já pagas por trabalhar no dia de descanso também geram reflexo das extras no descanso restante?
+- B07: 120/6 = 20 ou 240/6 = 40 minutos.
+- Recomendo excluir a folga própria. Medir semanas com folga paga, HE comum e repouso reconhecido. Ocorrências [nao verificado].
+
+### Recontas e erros
+
+- B06 correto nas hipóteses do estudo: 2.700 − 2.520 = 180, menos 60 de HE diária = 120 semanal. Total de 180 e reflexo de 72 minutos. `app/docs/CORTES.md:2442,2446`, `app/ponto/tests/test_o280_bateria_da_lei.py:1596–1628`.
+- B13: 4 × 504 + 60 = 2.076 trabalhados. Falta 504, HE diária 60 e semanal zero. Perda de uma semana, quantidade de repousos remunerados afetados ainda aberta. `app/docs/CORTES.md:662,692,2442`.
+- B08 correto: 150 de HE comum, 300 de feriado em dobro. Reflexo 150/5 × 2 = 60. Incluir a dobra daria 180. `app/docs/CORTES.md:3859`, `app/ponto/tests/test_o280_bateria_da_lei.py:1596–1628`.
+- Referências do estudo deslocadas na cópia: regra 51-A está em `app/docs/CORTES.md:3859`, suspensão em `:692`, FALTA-UM-SIGNIFICADO em `:662`, PARCIAL-NAO-E-DIA em `:4186–4196` e `app/docs/LEIS.md:915`.
+- A referência do estudo ao precedente da última jornada em `app/docs/RELATO.md:17657` não contém decisão sobre HE semanal.
+- Na rescisão, o saldo bancário informativo já tem decisão de leitura do último fechamento gravado, rotulado. `app/docs/PROMPTS.md:3561`.
+
+## 31/12 14:18 · sessao e0b74ead9741 · - · - · origem=Ronald (tmux)
+
+**B — Recortes e tetos**
+
+- **Fatia 8:** dividir em duas entregas. A primeira fecha HE diária de jornada ordinária CLT em minutos de relógio, autorização, declaração, tolerância, devolução da pausa e cotas noturnas. Estimativa de 135–157 linhas de produto e 120–130 de testes [nao verificado]. A segunda fecha CCT, degrau cadastral, minutos legais do partido, folga, feriado e dia misto. Até lá, preservar trabalho e noturno conhecidos, declarando indeterminadas as rubricas afetadas. `app/ponto/calculador/noturno.py:56–159`. O teto integral de 278/218 permanece estimativo. Aceitar 280/220 se a construção inteira for autorizada em uma entrega [nao verificado].
+
+- **Fatia 10:** primeiro recorte fecha dias vazios sem parcial, falta decidida, abono integral vencedor, justificativa e furo, preservando pontualidade líquida já calculada. Estimativa 140–150/120 [nao verificado]. Complemento com trabalho, parcial sem jornada identificada e composição final ficam pendentes com causa. Recomendo manter uma fatia integral com teto de 175/165, dada a possibilidade de reaproveitar a carga e os juízes existentes. `app/ponto/calculador/pontualidade.py:20–41,86–151`; `app/folha/export.py:149–213`; `app/ponto/turnos.py:2208–2225,3035–3053`.
+
+Os estudos precisam descontar da construção nova a identidade de jornada, janela e declaração, cadastro por vigência, tolerância, crédito, cálculo de intra por parcela e distribuidor de cotas físicos já existentes. `app/ponto/calculador/dia_e_pares.py:41–49,99–107`; `pausa_janela.py:59–78,94–126`; `cadastro.py:51–88`; `pontualidade.py:132–151`; `intrajornada.py:49–89`; `noturno.py:88–159`.
+
+**C — Ordem**
+
+Abrir a 8 primeiro. A 8 entrega trabalho e HE por jornada, folga e subconjunto de dobra. A 9 calcula excedente semanal, banco e DSR, excluindo a dobra da base do reflexo (`app/docs/LEIS.md:869`). Antes de concluir a 9, disponibilizar os fatos administrativos da 10, incluindo ausência decidida, cobertura e dúvida. A 10 conclui a composição diária após receber os ajustes da 9. Dependências do mapa fornecido, seção 6.1, com arquivo local [nao verificado].
+
+O ramo novo permanece exclusivamente no diagnóstico `app/ponto/management/commands/diff_calculador.py:69–102`. A folha lateral chama a lavratura anterior em `app/ponto/services/fechamento.py:1525–1556`.
+
+Contagens efetivas de alteração e aprovação dos testes [nao verificado]. Nenhum arquivo alterado. [nao verificado]
+
+## 31/12 14:17 · sessao 1cd0f39071c1 · - · - · origem=Ronald (tmux)
+
+### F10-1 — DECIDIDO PELA LEI ABONO-MOTOR-TETO-2611 e L-032
+
+“Parcial aprovada abate a ponta coberta; B = minutos do periodo declarado na ponta”. `app/docs/PROMPTS.md:3031`. O abono fica “limitado ao periodo parcial cadastrado”. `app/docs/PROMPTS.md:3086`. A L-032 determina que “o intervalo CADASTRADO sempre sai da jornada”. `app/docs/LEIS.md:82`.
+
+- B14: 60 minutos de saída cobertos, 30 de atraso permanecem.
+- B15: 120 minutos declarados, dos quais 60 correspondem ao previsto exigível. Restam 420 minutos em dúvida.
+- O crédito sem período segue o corte de 17/09. O excedente do crédito permanece como abono, mas seu abatimento não atravessa dias. `app/ponto/services/credito_parcial.py:1-5,38-43,86-96`.
+
+### F10-2 — DECIDIDO PELA LEI L-088
+
+“Falta e dia previsto sem trabalho e sem justificativa (e custa o previsto DAQUELE dia)”. `app/docs/LEIS.md:122`.
+
+B18 custa 480 e 240 minutos, respectivamente. Abono posterior do segundo dia deixa 480 de falta. O corte de abono mantém a divisão original ao retirar o dia coberto, impedindo redistribuição. `app/docs/CORTES.md:3359`.
+
+A L-091 determina a geometria conforme o desenho efetivo da escala. `app/docs/LEIS.md:126`. O aval H06-FALTA-PELA-GRADE especifica a derivação pela grade, inclusive para registros abrangendo vários dias. `app/docs/PROMPTS.md:1861`. O rateio uniforme existente diverge da regra neste caso. `app/folha/export.py:99-128`.
+
+### F10-3 — CADASTRO OU AVISO
+
+O corte ABONO-ITEM3-RESPOSTA-2611-1615 determina “parcial = instantes pela data civil, dia pelo _data_do_turno”. `app/docs/PROMPTS.md:3074`. O juiz existente depende das pontas identificadas. `app/ponto/turnos.py:255-295`.
+
+Se duas jornadas esperadas disputam o mesmo período sem batidas, conservar os 120 minutos aprovados, reservar o destino e encaminhar a inconsistência ao DP. A atribuição segue L-085 e L-132 quando identificada. `app/docs/LEIS.md:119,155`. A lei já manda manter uma ponta disputada em aberto para o DP. `app/docs/CORTES.md:3501`.
+
+### F10-4 — DECIDIDO PELA LEI JUSTIFICATIVA-COMPLETA-ATE-O-PREVISTO
+
+“A justificativa aprovada paga o que FALTA para o trabalhado do dia chegar ao previsto [...] todo trabalho do dia entra na soma”. `app/docs/CORTES.md:898`.
+
+A L-032 retira a pausa cadastrada da jornada. B20 entrega realizado factual de 420, trabalho de 360 e complemento financeiro de `480 − 360 = 120`. `app/docs/LEIS.md:82`.
+
+### F10-5 — DECIDIDO PELA LEI L-039 e L-088
+
+“FALTA TEM UM SIGNIFICADO = decidida” e “furo e marco nao cumprido, que e PERGUNTA em aberto e nao decisao”. `app/docs/LEIS.md:89,122`.
+
+B02 apresenta 480 minutos em dúvida, zero falta decidida e assiduidade semanal indeterminada. Existe precedente explícito: uma perda de cinco repousos decorrente de furos ainda não decididos ficou aguardando decisão administrativa. “Primeiro o admin decide os 4 dias pela tela (Resolver dia); depois o FechamentoMensal [...] se recalcula”. `app/docs/PROMPTS.md:1679`.
+
+### Achados adicionais
+
+- `CORTES.md:890` citado pelo estudo corresponde efetivamente a `:898`, e a parcial noturna está em `:813`, não `:805`. O caso exato B17 consta em `app/docs/BACKLOG.md:1358`.
+- A carga de créditos e o abatimento temporal existem na fatia 5. `app/ponto/calculador/pontualidade.py:20-39,82-91,132-151`. A união dos períodos antes de separar os dias pede uma guarda de atribuição em jornadas concorrentes.
+- A regra de atraso ou saída antecipada sem par fechado manda encaminhar os dias ao DP, sem regra nova. `app/docs/CORTES.md:4190-4194`.
+- Quantidade de pessoas atingidas pelos cinco casos [nao verificado].
+
+**PERGUNTAS DE LEI NA FATIA 10: 0**
 
 ## 31/12 14:17 · sessao e9d300ed2732 · - · - · origem=Ronald (tmux)
 
@@ -1658,115 +2506,4 @@ Achado central: o realizado da grade tem juiz próprio, distinto dos minutos de 
 
 O censo de consumidores, os selos de fonte e contagem, contratos dos campos, proposta de carga e estimativa foram enviados ao agente principal. Estimativa de 148–174 linhas de produto e 150–180 de testes [nao verificado]. O teto de testes provavelmente exige revisão. [nao verificado]
 
-## 31/12 14:03 · sessao 52b28b1517db · - · - · origem=Ronald (tmux)
-
-**Fatia 8 recebe das anteriores**
-
-- **Fatia 2:** dia julgado, blocos, pares, abertos, pendências, identidade das jornadas e mapa de PK. `app/ponto/calculador/dia_e_pares.py:15-71`.
-- **Fatia 3:** envelope, base autorizada, trabalho real, pausas, minutos fora da janela, duração sem instante, decisão, declaração antes/depois e causas. `app/ponto/calculador/pausa_janela.py:16-19,59-78,115-149`.
-- **Fatia 4:** vínculo vigente, ciclo, marcos, dia trabalhado, previsto, intervalo declarado e cadastrado, CCT, calendário e causas. `app/ponto/calculador/cadastro.py:15,40-88`.
-- **Fatia 5:** pontualidade, variações por marcação, tolerância diária, crédito e cobertura por interseção temporal. `app/ponto/calculador/pontualidade.py:17,86-151` [confere na 5].
-- **Fatia 6:** indenização e devolução de pausa, por jornada e por dia, em minutos de relógio. `app/ponto/calculador/intrajornada.py:7-10,49-89` [confere na 6].
-- **Fatia 7:** janela noturna, trabalho, noturno legal e de relógio, cotas de HE50/100 e suas parcelas noturnas. `app/ponto/calculador/noturno.py:11-12,88-108,110-160` [confere na 7].
-
-**Lacunas determinantes**
-
-- Degrau remuneratório ausente do cadastro do Sindicato. O teto de prorrogação legal de 120 minutos responde a outra pergunta. `app/core/models.py:37-77,90-91`; `app/docs/BACKLOG.md:1056,1785`.
-- Juiz para atribuir normal/folga individualmente a duas jornadas no mesmo dia [nao verificado]. A autoridade localizada responde pelo dia do vínculo. `app/core/juizes.py:191-218,1345-1350`. A prova anterior injeta a classificação pronta. `app/ponto/tests/test_v3_intra_dia_misto.py:47-70`.
-- O crédito parcial precisa conservar sua extensão temporal e alcançar apenas as jornadas com interseção real, como já faz a pontualidade. `app/ponto/calculador/pontualidade.py:82-89,138-151` [confere na 5]. O comando atualmente abrange indiscriminadamente o dia anterior. `app/ponto/management/commands/diff_calculador.py:96`.
-- A HE declarada possui autorização própria e previsto inalterado. `app/docs/DOSSIES.md:180-189`; `app/docs/BACKLOG.md:1344`. No caso de trabalho real igual ao previsto, a HE declarada permanece devida. O desconto líquido da pontualidade segue a conta independente da L-093. `app/docs/LEIS.md:113`.
-- A régua legal do partido precisa distinguir minutos legais e relógio na atribuição das cotas. `app/core/regua_cct.py:443-445`; `app/ponto/motor_calculo_v2.py:3595-3607`; `app/ponto/calculador/noturno.py:110-111` [confere na 7].
-
-## 31/12 14:03 · sessao 31a951a1ebea · - · - · origem=Ronald (tmux)
-
-Leitura B/G concluída e encaminhada ao agente principal com 20 casos sintéticos, contas em minutos, fronteiras da pontualidade e dez defeitos a plantar.
-
-Achados decisivos:
-
-- A ausência parcial não abona o dia inteiro. O restante sem batida permanece em dúvida. `app/ponto/services/efeito_ausencia.py:19-24`, `app/escala/utils.py:1365-1385`.
-- Crédito com período declarado abate somente a ponta coberta. Crédito sem período abate somente o atraso do próprio dia. `app/ponto/services/credito_parcial.py:34-50,86-96`.
-- A suspensão desconta a jornada prevista e retira o descanso semanal. `app/docs/CORTES.md:684`.
-- Atraso e saída antecipada aprovados não geram falta desde a competência 12/2026, respeitadas as guardas. `app/docs/CORTES.md:4178-4188`.
-- A parcela de DSR do dia obrigatório ainda sem decisão permanece uma questão de lei, diante de `app/docs/LEIS.md:89,119,122` e do comportamento atual de `app/ponto/motor_calculo_v2.py:3058-3076`.
-
-Nenhuma alteração ou execução de testes. [nao verificado]
-
-## 31/12 14:03 · sessao 23b65c5984d0 · - · - · origem=Ronald (tmux)
-
-### C/D. Porta exclusiva e censo
-
-**Proposta:** ampliar `noturno_dos_julgados`, com a classificação por jornada, cadastro efetivo do dia, pontualidade e intrajornada completas. Manter `_cotas` como cálculo interno e `_he` como distribuidor das cotas. Se a complexidade exigir módulo `he_diaria.py`, seu único chamador será essa porta. `noturno.py:56-159`.
-
-- **Chamador de produção único:** `diff_calculador.py:29,95-97`, exclusivamente pelo ramo `--dia-e-pares-v3`, linhas 70,72-102.
-- **Testes diretos:** `test_v3_noturno_dos_julgados.py:14,64,148,151`. Indiretos por `cenario_noturno` e `conta_noturno`: `test_o280_bateria_da_lei.py:94,4531-4536`. [nao verificado]
-- **Funções privadas:** `_cotas` tem chamador em `noturno.py:154`; `_he`, em :155; `_jornada`, em :143; `_pausa`, em :51,53. Nenhum chamador externo localizado pelo censo literal dessas funções. `Noturno` é escrito em :140,159 e lido nos testes citados. [nao verificado]
-- **Selo de porta:** `test_s5b_porta_unica.py:48-87` exige as quatro portas no ramo exclusivo. Generalizar o resolvedor que o teste já possui em :627-690, incluindo captura de atributo e apelido transitivo, com mutante análogo a :1353-1393. [nao verificado]
-- **Selo de contagem:** `core/tests/test_medida_turno_do_par.py:314-319` registra `_he` em A2−A1, cuja ocorrência é `cortes.append((de,z))`. Registro por função/ocorrência em :257-310,509-590. Manter a classificação ou recontar caso a forma mude.
-- **Outros selos:** `test_o273_recusa_do_sistema_envelhece.py:509-545` limita os dois carregadores excepcionais de decisões, `test_contract_no_batida_date.py:430-452` protege o dia julgado, `test_v3_noturno_dos_julgados.py:67-79,143-158` protege invariantes e zero consultas.
-
-**Contrato:** fatos de `DiaEPares` e `PausaJanela`, por dia julgado e identidade, cadastro por vigência, períodos autorizados, pausa e devolução da intra, tolerância da pontualidade e créditos atribuídos. Resultado diário por rubrica em minutos, distinguindo relógio e legal, HE50, HE100, HE100-feriado como subconjunto, folha de folga, parcelas noturnas e mapa explícito de causas. `dia_e_pares.py:15,41-71,73-106`, `pausa_janela.py:16-20`, `cadastro.py:15,51-88`, `pontualidade.py:17,132-151`, `intrajornada.py:8-10,66-89`, `noturno.py:11-12,110-159` [confere na 5] [confere na 6] [confere na 7].
-
-**Reuso:** `_unir`, recorte por `segmentos_do_par`, janela noturna da jornada e trabalho já julgado. Para a dobra, `motor_calculo_v2.py:788-829` contém conta pura com a retirada diurna antes da noturna. `regras.py:390-396` contém partição pura da folga. Conservar as funções compartilhadas. A adaptação `dia_pago.py:126-145` lê `PeriodoCalculo` antigo. O juiz da escala certa existe em `escala/services/escala_certa.py:20-51`; `dia_e_pares.py:101-106` já consulta e precisa entregar sua resposta estruturada, hoje só refletida em pendências de `pausa_janela.py:57-64`.
-
-**Cadastro do degrau:** falta campo no modelo. `REGUA_LEGAL` tem o teto de prorrogação, que é outra grandeza (`regua_cct.py:45-60,85`, `core/models.py:73,90-91`). O corte `BACKLOG.md:1785` resolve 292 extras em CLT a 50%, enquanto CCT com degrau de 120 resulta em 120/172. Proponho campo opcional no cadastro de sindicato, com tratamento explícito de cláusula ausente e seleção pela mesma aplicação vigente. `core/regua_cct.py:357-447`. Uma opção kw-only exclusiva da v3 preserva o contrato dos outros leitores, `regua_cct.py:541` e `folha/export.py:429,441`. O único novo consumidor será `cadastro.py:51-52`.
-
-O cadastro demanda modelo/migração, formulário existente `core/views_config.py:264-343` e `templates/core/config/sindicato_form.html:49-85`, trilha de :223-259 e ajuste do contrato de efeito. O selo mantém **4 campos que chegam ao motor e 7 sem efeito**, `core/tests/test_contract_parametro_nao_mente.py:105-176`; `test_contract_configuracao_nao_mente.py:57-58` lê as declarações. Novo campo deve declarar efeito exclusivo na v3 e ter leitor provado. CCT vigente e conteúdo da cláusula em produção [nao verificado].
-
-**Teto estimado:** a porta privada, acomodando todos os cruzamentos, mais cadastro completo, selos de exclusividade e testes pela regra, excede 180/130 [nao verificado]. Recomendo submeter a extensão documental ao dono antes da construção. Nenhum arquivo foi alterado. [nao verificado]
-
-## 31/12 14:02 · sessao be345c6f2ab0 · - · - · origem=Ronald (tmux)
-
-### Porta e censo
-
-- A função nova `ajustes_semanais` (proposta) terá uma chamada de produto, dentro de `Command._dia_e_pares_v3`. Há hoje uma definição desse ramo, uma chamada em `handle` e três referências no selo estrutural. Seu acesso exige `--dia-e-pares-v3`. `app/ponto/management/commands/diff_calculador.py:67–101`, `app/ponto/tests/test_s5b_porta_unica.py:58,62,78`.
-- O selo já procura chamadas diretas, por atributo e apelidos de importação. Acrescentar a nova porta ao conjunto de quatro portas exclusivas da V3 e manter a exclusão de todas as demais chamadas de produto. `app/ponto/tests/test_s5b_porta_unica.py:38–44,66–87`.
-- O comando tem dois testes comportamentais no caminho anterior e dois mutantes associados ao `handle`. `app/ponto/tests/test_instrumentos_dia_do_turno.py:83–90`, `app/ponto/tests/test_feriado_um_juiz_porta.py:342–353`, `app/ponto/tests/feriado_um_juiz_mutantes.py:532,535`.
-- Selos adicionais de fonte e contagem em `app/ponto/tests/test_dia_da_jornada_e_legivel.py:52–86`, `app/ponto/tests/test_chamador_do_calculador_aplica_a_janela.py:61–119`, `app/ponto/tests/test_selo_l086_feriado_previsto_nao_dobra.py:180–193,385–412`, `app/core/tests/test_medida_turno_do_par.py:313–323,521–591`, `app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:508–540`.
-- A versão lateral usa `insumos_do_calculador`, `rubricas_por_dia` e recebe DSR/banco do fechamento. Manter essa cadeia intacta. `app/ponto/services/fechamento.py:1525–1556`.
-
-### Insumos e lacunas
-
-| Fatia | Entrega existente | Lacuna para calcular a semana |
-|---|---|---|
-| 2 | Dia, blocos, pares, abertos, pendências, mapa por PK e identidade da jornada. `app/ponto/calculador/dia_e_pares.py:15,42–70` | Expandir janela às semanas completas. |
-| 3 | Trabalho, base autorizada, pausas, minutos reais, fora de janela, decisão de HE e causas. `app/ponto/calculador/pausa_janela.py:16–19,115–149` | Classificação final das rubricas pela fatia 8. |
-| 4 | Cadastro completo por pessoa/dia, vínculo, ciclo, previsto, carga semanal, repousos, régua, feriados e causas. `app/ponto/calculador/cadastro.py:15,27–89` | Distinguir vigência trabalhista de vínculo de escala. `app/colaboradores/models.py:326–327` |
-| 5 | Pontualidade, trabalho real, créditos, tolerância conjunta por marca/dia. `app/ponto/calculador/pontualidade.py:17,86–152` [confere na 5] | A carga atual de créditos exclui falta e ausências sem abono. `app/ponto/calculador/pontualidade.py:20–40`, `app/ponto/turnos.py:2946–2958` |
-| 6 | Trabalho, devido, gozado, suprimido, indenizado, devolução e causas. `app/ponto/calculador/intrajornada.py:7–10,49–89` [confere na 6] | Devolução só ajusta limite diário, sem somá-la novamente como trabalho. |
-| 7 | Trabalho, noturno relógio/legal, HE50/100 e parcelas noturnas em relógio, causas por rubrica. `app/ponto/calculador/noturno.py:11–12,110–160` [confere na 7] | HE completa depende da fatia 8. O cálculo provisório já declara casos que não decide. `app/ponto/calculador/noturno.py:56–86,147–159` |
-
-Reusar `noturno_dos_julgados` com cotas definitivas por período, na mesma porta exclusiva. `app/ponto/calculador/noturno.py:88–111,147–159`.
-
-Reusar falta descontada pela fonte `app/folha/export.py:149–171,196–213` e encerramento pela autoridade registrada em `app/core/juizes.py:247`. O juiz aceita turnos já julgados com horizonte `agora` e células carregadas. `app/ponto/turnos.py:2228–2277`. A carga V3 atual busca batidas até três dias depois da janela e a última batida sem corte temporal. `app/ponto/calculador/dia_e_pares.py:73–86`, `app/ponto/turnos.py:3161–3167`. A adequação desse contrato para encerramento semanal precisa ser provada.
-
-### Contagem proposta
-
-- Módulo semanal novo: 165 linhas de produto.
-- Comando DIFF: 25.
-- Alimentação complementar exclusiva da V3: 40–55.
-- Testes dos casos e propriedades: 160–180. [nao verificado]
-- Selo de exclusividade: 1–6.
-
-Total estimado de **230–245 linhas de produto e 161–186 de teste**, acima do teto em 10–25 e 11–36 respectivamente, condicionado às decisões de lei e entrega da fatia 8. [nao verificado] [nao verificado]
-
-Não há execução de teste, escrita de arquivo ou consulta a produção. [nao verificado]
-
-## 31/12 14:02 · sessao 603dc7e08d45 · - · - · origem=Ronald (tmux)
-
-- **Falta decidida** custa o previsto do próprio dia, observados o rateio do registro e sua vigência. Furo sem decisão permanece em aberto. L-039 e L-088, `app/docs/LEIS.md:89,122`, `app/docs/CORTES.md:654`, `app/folha/export.py:103-170`.
-- **Suspensão** conserva a obrigação, desconta a jornada e perde o DSR. O cadastro precisa refletir o corte posterior à semente. `app/docs/CORTES.md:684`, `app/folha/tests/test_falta_coberta_por_abono.py:47`.
-- **Abono integral, férias e atestado aprovado** cobrem o previsto ainda descoberto pelo trabalho. Atestado aguardando documento ou decisão não paga. Aprovação sem documento pode decorrer de decisão humana explícita. `app/ponto/services/dia_pago.py:386-421`, `app/ponto/services/ausencia.py:946-964,1080-1130`.
-- **Folga trocada confirmada** altera a escala efetiva. Dia cedido tem previsto zero e nenhum desconto, dia assumido tem previsto normal. A permuta deve preservar o DSR. `app/docs/CORTES.md:662`, `app/docs/PROMPTS.md:2015`, `app/ponto/portas/celula.py:870-879`.
-- **Crédito parcial** sem período abate atraso no próprio dia. Com período, abate somente a ponta coberta, antes do teto L-093, sem reutilização do excedente. A madrugada segue o dia inicial. `app/ponto/services/credito_parcial.py:36-49,85-96`, `app/docs/PROMPTS.md:3031`, `app/docs/CORTES.md:794,805`.
-- **Falta coberta e parcial descontante** seguem os cortes de 28 e 30/12, por competência, desde 12/2026, respeitando guardadas. Atraso e antecipada aprovados não produzem falta. `app/docs/CORTES.md:3347-3355,4178-4188`.
-- **Justificativa aprovada** completa o previsto, descontando todo o trabalho realizado, sem perder DSR por essa regra. `app/docs/CORTES.md:890`.
-- **Dúvida** deve acompanhar o zero declarado do realizado sem turno. L-103 não autoriza concluir falta ou ausência de pendência. `app/docs/LEIS.md:122,131`.
-- **Achado adicional**. A grade converte dia de falta em `tipo_dia='falta'`, porém sua redução de minutos seleciona apenas trabalho e ausência. A mesma redução trata ausência parcial como cobertura integral. `app/escala/utils.py:1335-1386`, `app/ponto/services/dia_pago.py:397-418`.
-
-**Pergunta de lei proposta**. Qual valor abonar quando duração aprovada e período declarado divergem? A porta aceita ambos sem verificar equivalência. `app/ponto/services/ausencia.py:1244-1254`. As leis fixam o previsto, a abrangência da ausência e o abatimento da ponta, mas não solucionam expressamente a divergência da rubrica diária. `app/docs/LEIS.md:75,113,123`, `app/docs/CORTES.md:794,805,890`, `app/docs/PROMPTS.md:3031`.
-
-Exemplo sintético de jornada líquida de 480 minutos, pausa 12h–13h, ausência aprovada de 120 minutos entre 11h e 13h, sem batidas. Recomendo abonar os 60 minutos exigíveis contidos no período, preservando dúvida sobre 420. A alternativa abona os 120 declarados, deixando 360 em dúvida. [nao verificado]
-
-Nenhum arquivo alterado.
-
-_2552 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2557 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
