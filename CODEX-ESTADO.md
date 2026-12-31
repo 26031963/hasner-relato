@@ -1,7 +1,80 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 14:22** · publicado em **31/12/2026 14:22** (UTC-3)
+> Ultima resposta processada: **31/12/2026 14:32** · publicado em **31/12/2026 14:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 14:32 · sessao ed54ef536bb2 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED e mutante | onde: app/chamados/tests/test_conversa_em_lote.py:213
+
+- **N-1:** aplicado `pk__in` às dez perguntas. Todas têm data de turno, validação às 12h e ficam sem carimbo de materialização. Nenhuma outra condição as exclui do lote às 17h (`test_conversa_em_lote.py:193,213`, `fio.py:468`). [nao verificado]
+- **N-2:** afirmação final preservada integralmente (`test_conversa_em_lote.py:217`).
+
+**Mutante x_1:** substituir a condição de `fio.py:478` por `if False` mantém todas as cargas preenchidas. O `cargas.clear()` não dispara e a afirmação final deve falhar (`fio.py:479-481`, `test_conversa_em_lote.py:217`). Execução do mutante [nao verificado].
+
+**Tamanho final:** 319 linhas. Diff de +1/-1, saldo zero. Somente `app/chamados/tests/test_conversa_em_lote.py:213` alterado.
+
+Suíte e RED aguardam execução pela sessão [nao verificado]. [nao verificado]
+
+## 31/12 14:31 · sessao ad54f1b476dc · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
+
+RESUMO: achado | proximo: trocar | onde: app/templates/chamados/partials/_lista_resumo.html:113
+
+**1. A causa**
+
+- O servidor pagina as 25 pessoas e depois reúne as retidas à página. O navegador recebe os 26 cartões já montados. `app/chamados/services/painel.py:505-509`
+- O pedido de propostas recolhe todos os cartões e envia seus números. A view recusa acima de 25. `_lista_resumo.html:111-117`, `app/chamados/views.py:890-892`
+- O dono reproduz entrando em Mensagens, abrindo uma pessoa, decidindo um chamado e deixando outro ativo. Se houver 25 outras pessoas não lidas, a lista refeita terá 26. `app/chamados/tests/test_smoke_central_limpa.py:276-294`
+- Com somente 24 outras pessoas, cabem as 25. A troca de lista antes do `requestAnimationFrame` também pode impedir o pedido excedente. `_lista_resumo.html:114-115`. Motivo das aprovações anteriores [nao verificado].
+
+**2. Bloqueia a subida?**
+
+Sim. A retenção introduzida pela peça rompeu o limite que já existia no pedido de propostas. `x_1_peca.diff` (anexo), `app/chamados/services/painel.py:505-509`.
+
+A reprodução ocorreu pela porta HTTP usada pela tela. O PRINCIPIO e a LEI-AKITA 6 obrigam a cura. `CLAUDE.md:24-25,166-171`.
+
+**3. Cura na origem**
+
+A pessoa retida precisa participar da conferência. O servidor não preenche `tem_proposta` na montagem dos grupos. `app/chamados/services/painel.py:475-554`, `_lista_resumo.html:73`.
+
+Dividir o pedido em lotes de 25 preserva a retenção e o limite expressamente testado em `app/chamados/tests/test_central_rapida.py:231-241`.
+
+Em `_lista_resumo.html:113`, substituir por
+
+```javascript
+    const lotes = [];
+    for (let i = 0; i < linhas.length; i += 25) {
+      lotes.push(new URLSearchParams(linhas.slice(i, i + 25).map(l => ['colab_id', l.dataset.colab]))); [nao verificado]
+    }
+```
+
+Em `_lista_resumo.html:117-119`, substituir por
+
+```javascript
+        const respostas = await Promise.all(lotes.map(params => fetch(lista.dataset.propostasUrl + '?' + params)));
+        if (respostas.some(r => !r.ok)) throw new Error('propostas');
+        const dados = {propostas: (await Promise.all(respostas.map(r => r.json()))).flatMap(d => d.propostas)};
+```
+
+Sete linhas acrescentadas de produto. A atualização dos sinais e o aviso de falha continuam nas linhas 120-121. Total estimado de 93/95 pelo anexo x_3. Contagem independente por Git [nao verificado].
+
+**4. A prova**
+
+O teste atual depende do instante do pedido. Trocar a linha 292 de `app/chamados/tests/test_smoke_central_limpa.py` por uma espera que também exija a consulta de todos os cartões após o POST.
+
+```javascript
+await esperar('Lista e propostas refeitas', () => !g.isConnected && (f.lotado || pessoa(f.id)) && !um('#resumo-chamado-'+f.a) && (!f.lotado || [...document.querySelectorAll('.hx-grp')].every(l => performance.getEntriesByType('resource').some(e => e.startTime >= performance.getEntriesByName(new URL(f.href, location.href).href).at(-1)?.responseEnd && new URL(e.name).pathname === um('#lista-resumo').dataset.propostasUrl && new URL(e.name).searchParams.getAll('colab_id').includes(l.dataset.colab)))));
+```
+
+Zero linhas adicionais no teste da peça. O erro 400 derruba a conferência do console existente. `app/chamados/tests/test_smoke_central_limpa.py:114`. Execução da troca [nao verificado].
+
+**5. DECIDIDO PELA LEI-AKITA 6 — opção (i), trocar agora.**
+
+A cura pertence à mesma volta, ainda sem prova verde. O defeito provado no caminho deve ser corrigido imediatamente, dentro do aval vigente. `CLAUDE.md:24-25,166-176,231-234`. O teto continua 95/180 pelo anexo `x_4_aval_1235.txt:2`. [nao verificado]
+
+Nenhum arquivo alterado. Os três anexos solicitados estavam ausentes da cópia e foram consultados pelo texto fornecido.
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 14:22 · sessao 146aadb3e9c9 · O280 · leitura · origem=Code
 
@@ -2479,31 +2552,4 @@ DECIDIDO PELA LEI seção 7b, PRINCIPIO, e pelo aval específico da peça 3 (`ap
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 14:04 · sessao 6403dc4c4b46 · - · - · origem=Ronald (tmux)
-
-**DECIDIDO PELA LEI**
-
-- Extra declarada e efetivamente trabalhada é autorizada pela escala, ainda sem decisão do administrador. A ponta adicional segue L-097. Atraso equivalente não elimina os 60 minutos de HE declarada. `app/docs/DOSSIES.md:180–189`, `app/docs/LEIS.md:117`.
-- CLT paga os 292 minutos de HE integralmente a 50%. CCT com degrau cadastrado em 120 paga 120 a 50% e 172 a 100%. O cadastro ainda precisa nascer. `app/docs/BACKLOG.md:1056,1785`.
-- No feriado em dobra, o suprimido integral sai primeiro da parcela diurna, conservando o trabalho integral. `app/docs/PROMPTS.md:2956`, `app/ponto/motor_calculo_v2.py:788–828`.
-- Pausa por duração sem horário sai primeiro da base e do trecho diurno. Jornada aberta com crédito recompõe a parte fechada. `app/docs/CORTES.md:1069`.
-- Jornada não atravessa troca de vínculo. `app/docs/LEIS.md:155`.
-
-**Perguntas recomendadas**
-
-1. **Teto da pontualidade em dia misto.** L-093 diz trabalhado do dia, mas a inclusão da folga continua pendente. Com previsto 660, normal 630 e folga 420, incluir FT dá teto zero e excluir dá 30. Recomendo decisão explícita. `app/docs/BACKLOG.md:2976`, `app/docs/RELATO.md:2373`.
-2. **CCT vigente com degrau não informado.** L-006, L-034 e o corte O280 distinguem a aplicação da convenção e o degrau cadastrado, sem definir a ausência desse campo dentro de CCT válida. Para 180 minutos, piso legal produz HE50 180, HE100 zero, ou se reservam ambas as classes até esclarecer o cadastro. Recomendo distinguir ausência confirmada de cláusula e cláusula ainda não conferida. `app/docs/LEIS.md:64,84`, `app/docs/BACKLOG.md:1056,1785`.
-3. **Classificação por jornada em dia misto.** Há juiz do dia de trabalho, mas o contrato da porta nova não entrega a classificação normal/folga por bloco. Com 630 normais e segundo bloco de 420, tudo normal produz excedente 390 sobre previsto 660, enquanto classificação de folga preserva FT420 e normal630. Recomendo exigir atribuição da autoridade, sem derivação pelo calculador. `app/ponto/calculador/dia_e_pares.py:100–106`, `app/ponto/calculador/pontualidade.py:123–126`, `app/docs/LEIS.md:119`.
-4. **Cotas independentes que terminam juntas.** Súmula 264 e a regra proporcional do período não determinam qual cota independente consome primeiro a faixa noturna. Com duas cotas de 30 e apenas 30 noturnos, cada ordem dá respectivamente HE50N30 ou HE100N30. Recomendo conservar a origem física e pedir critério explícito para empate verdadeiramente indistinguível. `app/ponto/motor_calculo_v2.py:442–484`, `app/ponto/calculador/noturno.py:88–107`.
-
-A questão do desconto líquido do atraso na extra declarada deve ser conciliada com o teto L-093 e com os testes da fatia 5. Esses testes conservam atraso zero para excedente **não declarado** de igual duração. A HE declarada de 60 minutos já está decidida. `app/docs/LEIS.md:113,117`, `app/docs/DOSSIES.md:180–189`, `app/ponto/tests/test_o280_bateria_da_lei.py:6888–6902` [confere na 5].
-
-## 31/12 14:03 · sessao 0107d23a65c7 · - · - · origem=Ronald (tmux)
-
-A porta exclusiva é `diff_calculador.py:69-101`. A integração cabe nessa rota mediante uma carga em lote e uma função de lavratura em memória, preservando a versão lateral (`fechamento.py:1525-1556`).
-
-Achado central: o realizado da grade tem juiz próprio, distinto dos minutos de trabalho da fatia 3. O intervalo livre sem batida distingue os dois números (`ponto/turnos.py:704-799`, `escala/utils.py:2234-2252`, `ponto/calculador/pausa_janela.py:127-151`). A fatia 10 deve respeitar essa distinção.
-
-O censo de consumidores, os selos de fonte e contagem, contratos dos campos, proposta de carga e estimativa foram enviados ao agente principal. Estimativa de 148–174 linhas de produto e 150–180 de testes [nao verificado]. O teto de testes provavelmente exige revisão. [nao verificado]
-
-_2557 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2559 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
