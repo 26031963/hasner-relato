@@ -31619,3 +31619,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:55 DESPACHO O280: provas na pista com 14 defeitos na 5 e 16 na 6 (r_f5b, r_f6b); releitura das duas -> Codex verificador (verif_f56); fatia 7 -> Codex construtor, na vaga do motor (construtor_f7b)
 - 08:58 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_ml4/r.rc (08:56 rc=0) -- o último corte da conversa: os turnos do mês, já carregados pelo juiz, chegam ao explicador; 35 linhas de produto e 22 de teste; commit 1b8c4ed664
 - 08:58 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: prova com 19 defeitos na pista (r_ml4), leitura -> Codex verificador (verif_ml), medida das 40 conversas na fila da cópia de testes (fio40/ml4)
+- 09:01 colhido O280 r_f5b/r.rc (08:59 rc=0) -- fatia 5 provada: 1.207 testes verdes e catorze defeitos pegos em catorze
+- 09:01 colhido O280 verif_f56/r.rc (08:59 rc=0) -- fatia 5 sem bloqueio; fatia 6 com um: o intervalo devido sai 60 quando, sem a prova do ajuste individual, pode ser 30; a indenização é zero nas duas hipóteses
+- 09:01 DESPACHO O280: fatia 5 -> leitura final no opus (final/q_f5.md); fatia 6, segundo bloqueio seguido -> Codex leitura compara e decide pela lei (laco_f6); a 7 não fica em cima da 6 enquanto isso
