@@ -30888,3 +30888,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 21:48 colhido PILULA-UMA-MEDIDA logs/avais/LETRA-DA-CASA-3012-2145/r.rc (21:46 rc=0) -- conferência do complemento da letra: verde, sem divergência; o pedido do construtor já leva P-12 a P-15
 - 21:48 colhido CENTRAL-DE-ACAO-LISTA-F5 c61/montagem/r.rc (21:47 rc=0) -- c61: 18 de 18 conferências verdes, elo a elo; suíte, bateria e pouso seguem encadeados
 - 21:48 colhido ESMERIL-DA-FABRICA construtor_b4/r.rc (21:43 rc=0) -- alívio da bateria fechado num commit só (199 de 200 de ferramenta pela conta sem o arquivo de dados, 199 de 200 de teste): refs/rescaldo/alivio-1
+- 21:49 DESPACHO ESMERIL-DA-FABRICA alívio: leitura -> Codex (verif_alivio) | os nove selos que ele toca, na cópia -> sessão (roda_alivio) | leitura final -> opus
+- 21:52 colhido O280 verif_f3/r.rc (21:49 rc=0) -- leitura da fatia 3: segura 4, fila 8. É a volta 1 de 2
+- 21:52 DECIDIDO PELA LEI INTERVALO-DUAS-LACUNAS-1912-0015, INTERVALO-MARCA-SEM-TRILHA-1912-0855 e L-097: as quatro travas da O280 fatia 3 se consertam na volta 1, sem pergunta nova | contestável
+- 21:52 DECIDIDO PELA LEI L-032, INTERVALO-TURNO-CURTO-1712-1710 e L-088: duração declarada sem célula do dia sai acima de quatro horas, só sem marca em dúvida (a pergunta 1 da leitura) | contestável
+- 21:52 DESPACHO O280 fatia 3 volta 1: construtor -> Codex (construtor_f3d), na vaga do motor, à frente do Uniformes | prova sem banco, commit e pista -> sessão | releitura -> Codex | final -> opus
+- 21:52 colhido ESMERIL-DA-FABRICA roda_alivio/r.rc (21:50 rc=0) -- alívio: os nove selos que ele toca, verdes na cópia
+- 21:54 colhido CENTRAL-DE-ACAO-LISTA-F5 r_c61/r.rc (21:54 rc=0) -- c61: provas da junção verdes na pista; a suíte inteira larga sozinha

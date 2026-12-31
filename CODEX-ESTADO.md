@@ -1,7 +1,76 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 21:46** · publicado em **30/12/2026 21:48** (UTC-3)
+> Ultima resposta processada: **30/12/2026 21:49** · publicado em **30/12/2026 21:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 21:49 · sessao 1014941a6bad · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 8 | proximo: corrigir os quatro casos e acrescentar REDs | onde: app/ponto/calculador/pausa_janela.py:21
+
+### 1. Conferência dos números
+
+- **01:** 364 + 290 = 654 trabalhados; 654 − 3 = 651 na base. Correto. L-097, Art. 71 §2. `app/ponto/tests/test_o280_bateria_da_lei.py:6627`
+- **08:** 570 − 30 = 540 trabalhados; 540 − 20 = 520 na base. Correto para o contrato P-6, que distingue trabalho factual da base. `app/ponto/tests/test_o280_bateria_da_lei.py:6634`
+- **13:** 241 − 60 = 181. Correto. Acima de quatro horas desconta-se a duração declarada. `app/docs/CORTES.md:983`
+- **16:** 621 trabalhados, 20 de extra declarada, 61 fora da janela, base 560. Teto de 60 excedido. Correto. `app/ponto/tests/test_o280_bateria_da_lei.py:6648`
+- **19:** 733 + 11 = 744; base 720; fora 9 + 4 + 11 = 24. Correto. `app/ponto/tests/test_o280_bateria_da_lei.py:6652`
+- **20:** 60 trabalhados integralmente antes do marco, base zero. Correto. `app/ponto/tests/test_o280_bateria_da_lei.py:6653`
+- **21:** duas pontas distantes mais de 180 minutos, 500 min 50,412 s integralmente na base. Uma ponta distante, 780 factuais, 540 na base. Ambos corretos. `app/docs/LEIS.md:118` e `app/ponto/tests/test_o280_bateria_da_lei.py:6654`
+
+### 2. Decisões P-1 a P-11
+
+- P-1. Atendida. Porta em memória e decisão carregada em lote. `app/ponto/calculador/dia_e_pares.py:85`
+- P-2. Atendida. Soma delegada às duas autoridades. `app/ponto/calculador/pausa_janela.py:24`
+- P-3. Parcial. Perde trabalho fechado dentro de bloco aberto. `app/ponto/calculador/pausa_janela.py:21`
+- P-4. Parcial. Guarda da duração indenizável contraria corte posterior. `app/ponto/calculador/pausa_janela.py:77`
+- P-5. Atendida na aritmética. Falha transacional na fila. `app/ponto/calculador/dia_e_pares.py:90`
+- P-6. Atendida para blocos fechados. `app/ponto/calculador/pausa_janela.py:103`
+- P-7. Atendida quando ambas as pontas existem. `app/ponto/calculador/pausa_janela.py:62`
+- P-8. Parcial. Escala incerta pode liberar integralmente uma folga. `app/ponto/calculador/pausa_janela.py:68`
+- P-9. Atendida. `app/ponto/management/commands/diff_calculador.py:75`
+- P-10. Atendida no patch fornecido. `x_1_fatia.patch:1` [nao verificado] contra a base Git.
+- P-11. Nenhum juiz novo registrado. Execução do censo [nao verificado]. `app/core/medida_turno_do_par.py:197`
+
+### Bloqueios
+
+**B1. Parte fechada perdida.** Bloco aberto E08:00, S12:00, E13:00, com pausa marcada. A fatia 2 entrega 240 minutos fechados, mas `_medir` devolve zero pela ausência de saída. Usar os pares fechados já julgados, conservando a pendência. `app/ponto/calculador/dia_e_pares.py:51`, `app/ponto/calculador/pausa_janela.py:21`, `app/docs/CORTES.md:1044`.
+
+**B2. Duração com marca indenizável.** Repetir caso 13 com `intervalo_indenizavel=True`: devolve 241, deveria devolver 181 e registrar pergunta. Corrigir a guarda da duração. `app/ponto/calculador/pausa_janela.py:77`, `app/docs/CORTES.md:1047`.
+
+**B3. Desconto no bloco noturno.** Escala 03–10, blocos 03–05 e 06–10, duração declarada 60. O código devolve líquidos 60 e 240. Pelo corte, devem ser 120 e 180, descontando primeiro do trecho diurno da base. Corrigir a distribuição. `app/ponto/calculador/pausa_janela.py:116`, `app/docs/CORTES.md:1044`.
+
+**B4. Folga liberada silenciosamente.** Caso 22 com classificação `(False, False, False)` e decisão vazia entrega base 240 sem pendência. Registrar a incerteza e preservar o bloqueio da folga comum. `app/ponto/calculador/pausa_janela.py:56`, `app/ponto/calculador/pausa_janela.py:68`, `app/docs/LEIS.md:117`.
+
+### 3 a 10. Contratos e fronteiras
+
+- **3.** As somas fecham algebricamente. Exemplo, escala 12–15, blocos 07–10 e 10:30–12:30, duração 60. Inicialmente 300 = 30 base + 270 fora. Após desconto, 240 = 0 base + 240 fora. Cada desconto reduz igualmente o total e sua parcela. `app/ponto/calculador/pausa_janela.py:118`
+- **4.** L-032 e o corte de jornada acima de quatro horas sustentam a duração declarada. A dispensa específica da célula fechada carece de confirmação [nao verificado]. Havendo desconto, sai a pendência de duração sem instante. `app/docs/LEIS.md:82`, `app/docs/CORTES.md:983`, `app/ponto/calculador/pausa_janela.py:120`
+- **5.** ATA e DNA são lidos. Os papéis são dicionários novos. O cache da relação geradora é preenchido na cópia. Nenhuma alteração dos campos JSON identificada. Sem consulta por dia nesse caminho. `app/ponto/juiz_batida.py:109`, `app/ponto/juiz_batida.py:211`, `app/ponto/juiz_batida.py:261`
+- **6. Fila 1.** Uma falha SQL pode invalidar a transação externa. Isolar a consulta em `atomic()` com savepoint e capturar fora dele. `app/ponto/calculador/dia_e_pares.py:85`, `app/core/observ.py:130`
+- **6. Fila 2.** Pendências do dia reaparecem em cada bloco e na saída principal. Consolidar a apresentação pelo identificador da ocorrência. `app/ponto/calculador/pausa_janela.py:53`, `app/ponto/management/commands/diff_calculador.py:76`
+- **7.** Último bloco aberto deixa marco do dia vazio e L-084 sem confirmação. Pausa batida do primeiro bloco continua descontada; presumida fica suspensa. Correto para P-4 e L-088, ressalvado B1. `app/ponto/calculador/pausa_janela.py:60`
+- **8.** Pela L-085, bloco iniciado no último dia entra inteiro; iniciado na véspera do começo fica fora. O filtro usa `data_turno`, inclusive para decisões. `app/ponto/calculador/dia_e_pares.py:37`, `app/ponto/calculador/dia_e_pares.py:87`
+- **9.** Os cinco campos antigos permanecem nas mesmas posições e nomes. Desempacotamento em cinco variáveis quebraria, mas nenhum leitor assim foi encontrado. `app/ponto/calculador/dia_e_pares.py:12`
+- **10.** O modo V3 imprime PKs, instantes, valores e pendências. Nenhum nome ou CPF identificado. `app/ponto/management/commands/diff_calculador.py:76`
+
+### 11. Cinco mutantes silenciosos adicionais
+
+Morte dos cinco [nao verificado].
+
+- Fila 3. Zerar `pausa_devida` quando a fonte for duração declarada. `app/ponto/calculador/pausa_janela.py:111`
+- Fila 4. Trocar a fonte da duração por `sem pausa julgada`, mantendo os minutos. `app/ponto/calculador/pausa_janela.py:89`
+- Fila 5. Publicar `None` no campo decisão quando houver recusa. `app/ponto/calculador/pausa_janela.py:111`
+- Fila 6. Retirar a pendência `HE fora da janela`. `app/ponto/calculador/pausa_janela.py:108`
+- Fila 7. Retirar a pendência L-084, preservando seus efeitos numéricos. `app/ponto/calculador/pausa_janela.py:65`
+
+### 12. Teto e prova
+
+- Produto **150/150**. Teste **140/140**, pelas inserções do patch fornecido. Medição Git independente [nao verificado]. [nao verificado]
+- Fila 8. Falta identificar nominalmente os casos guardados da DIA omitidos por cadastro incompleto. `app/docs/CORTES.md:3876` [nao verificado] quanto ao cadastro desses casos.
+- Prova dos 26 mutantes relatada em x_4. Consultas reais, suíte e identidade dos valores pagos [nao verificado]. [nao verificado]
+- Pergunta 1. Duração sem célula pode dispensar a prova de fechamento? Recomendo exigir fechamento julgado e ausência de marca em dúvida antes do desconto. `app/ponto/calculador/pausa_janela.py:81`
+
+PERGUNTAS DE LEI: 1
 
 ## 30/12 21:46 · sessao 4f0fd41098e4 · PILULA-UMA-MEDIDA · verificador · origem=Code
 
@@ -841,12 +910,4 @@ Migration candidata `0067_uniformes_recebi`, dependente de `0066_uniformes`, com
 
 Censo, referências dos testes, matriz de concorrência e orçamento parcial enviados ao consolidante. Nenhuma pergunta de lei identificada nesta parte. [nao verificado]
 
-## 30/12 21:34 · sessao c772668c8a2e · - · - · origem=Ronald (tmux)
-
-- Uniformes deve sair de Operação e entrar no fim de Atalhos como pílula com `dict(uniformes, icone='uniformes')`, preservando número, cor, destino e permissão. O ramo de pílula já desenha ícone e número. `app/colaboradores/views.py:2893,2925,3069`, `app/templates/core/_barra_gestao.html:68`, `app/colaboradores/services/uniformes.py:166-172`.
-- O SVG do menu está [não verificado]. Nesta cópia, o menu foi deliberadamente adiado e o teste exige sua ausência. `app/docs/PROMPTS.md:4664`, `app/colaboradores/tests/test_uniformes.py:343-357`. O teste de posição muda de `[0]['itens'][-1]` para `[-1]['itens'][-1]`, comparando também o ícone. `app/colaboradores/tests/test_uniformes.py:339-341`.
-- APK legado e PWA-A continuam no contexto, com classe condicional de ocultação quando zero. CSS central com `display:none!important` vence o `display:inline-flex` existente. `app/colaboradores/views.py:2904-2907`, `app/templates/core/_barra_gestao.html:68`. A resposta HTML inteira é substituída no filtro, tornando a pílula visível novamente quando positiva. `app/templates/colaboradores/partials/painel_situacional.html:162-184`. Legenda, estado e clique compartilhado ficam como estão. `app/templates/colaboradores/partials/painel_situacional.html:42-72,209-214,269-271`.
-- O teste que confere barra e legenda nos quatro números permanece. Já existe cenário positivo e outro com APK/PWA-A em zero, além do navegador para os dois botões iOS. `app/colaboradores/tests/test_situacional_um_montador.py:251-283,324-341`.
-- Conta pela geometria em acesso integral. Hoje 66 px dos quadros + 20 entre eles + 78 de gaps internos + 10×32 de base das pílulas + 6×48 de base dos atalhos + textos = 772 + textos = 1.866 pelo aval. Depois 66+20+66+8×28+6×48+26 (novo ícone Uniformes) = 690 + textos restantes. Resultado ≤1.784 px, já descontando só as bases dos dois zeros, portanto cabe em 1.826. Fonte `app/templates/core/_barra_gestao.html:63-68`, `app/static/css/hasner-ponto.css:535`, `app/colaboradores/views.py:2888-2925`. A largura exata dos textos e a distribuição da quebra em 1.366 ficam [não verificado]. O painel deve permitir `barra_quebra=True`, previsto no partial, para os quadros caberem na janela menor. `app/templates/core/_barra_gestao.html:63-67`, `app/templates/colaboradores/partials/painel_situacional.html:228`.
-
-_8970 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8971 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
