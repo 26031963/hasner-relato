@@ -1,7 +1,76 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 23:45** · publicado em **30/12/2026 23:46** (UTC-3)
+> Ultima resposta processada: **30/12/2026 23:51** · publicado em **30/12/2026 23:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 23:51 · sessao 6314358b676c · O280 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code verificar RED-CERTO, mutantes e suite | onde: app/ponto/calculador/cadastro.py:27
+
+**Fatia 4 construída na cópia, dentro dos dois tetos.** O verde refere-se à entrega do diff. Resultado dos testes e impacto na folha [nao verificado]. [nao verificado]
+
+### Entrega
+
+- Cadastro diário em lote, com vínculo, escala, convenção, feriado e causas de cadastro indisponível. `app/ponto/calculador/cadastro.py:27`
+- Parâmetros efetivos compartilhados com a fábrica existente. `app/core/regua_cct.py:495`
+- DIFF apresenta o cadastro no modo já existente. `app/ponto/management/commands/diff_calculador.py:77`
+- Casos 1 a 16 e 18 escritos pela lei, incluindo a origem de 654 minutos e pausa de 60. `app/ponto/tests/test_v3_cadastro_por_dia.py:24`
+
+A carga integral dos vínculos ficou em `cadastro.py:18`, porque o carregador existente limita os candidatos à janela, enquanto o contrato do previsto exige a lista integral. `app/escala/alimentacao.py:160`, `app/escala/utils.py:2339`
+
+### Teto conferido
+
+| Arquivo | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| `cadastro.py:1` | 85 | |
+| `regua_cct.py:240` | 45 | |
+| `escala/utils.py:2394` | 4 | |
+| `diff_calculador.py:66` | 6 | |
+| `test_v3_cadastro_por_dia.py:1` | | 88 |
+| `test_regua_pela_empresa.py:148` | | 10 |
+| `test_s5b_porta_unica.py:58` | | 2 |
+| **Total** | **140/140** | **100/100** |
+
+Contagem por `git diff --numstat` da BASE, acrescida do `numstat --no-index` dos dois arquivos novos.
+
+### Defeitos a plantar
+
+Todos descritos para execução pela sessão. Resultado dos mutantes [nao verificado].
+
+| Local | Trecho literal → mutante | Caso esperado cair |
+|---|---|---|
+| `cadastro.py:54` | `regua_para(c, dia,` → `regua_para(c, inicio,` | 3 |
+| `cadastro.py:81` | `parametros_efetivos(r, ciclo, {})` → usar o ciclo de `donos[c.pk, inicio]` | 2 |
+| `regua_cct.py:281` | `<= competencia <=` → `< competencia <` | 3 |
+| `regua_cct.py:420` | Forçar `_regime = 'cct'` para empresa CLT | 4 |
+| `regua_cct.py:284` | `('praca', 'empresa')` → `('empresa', 'praca')` | 5 |
+| `regua_cct.py:286` | `if len(achados) == 1:` → `if achados:` | 5 |
+| `regua_cct.py:217` | `if regime_clt_declarado:` → `if True:` | 6 |
+| `cadastro.py:48` | `vinculos=vs` → `vinculos=vs[-1:]` | 7 |
+| `cadastro.py:80` | `frozenset({dia} & calendario)` → `frozenset({dia} if dia + timedelta(days=1) in calendario else ())` | 8 |
+| `regua_cct.py:506` | `if _ciclo == '12x36' and r.get('feriado_12x36_em_dobra'):` → `if _ciclo == '12x36':` | 9 |
+| `cadastro.py:43` | `vinculo_do_dia(cid, d,` → `vinculo_do_dia(cid, inicio,` | 10 |
+| `cadastro.py:71` | Trocar a consulta de trabalho por `cel.trabalha if cel else False` | 11 |
+| `cadastro.py:72` | `ec.marcos_do_dia(dia, celulas=celulas)` → `ec.marcos_do_dia(dia, celulas={})` | 12, 16 |
+| `cadastro.py:43` | Acrescentar `or next(iter(vinculos.get(cid, ())), None)` à resposta do juiz | 13 |
+| `dia_e_pares.py:62` | `r.pares.append((e, s, dia))` → `r.pares.append((e, s or e + dt.timedelta(minutes=60), dia))` | 14 |
+| `cadastro.py:80` | Retirar a condição `intermitente_do_tipo(te)` | 15 |
+| `cadastro.py:51` | `donos[chave]` → `donos[ids[0], dia]` | 18 |
+| `regua_cct.py:272` | `if aplicacoes is None:` → `if not aplicacoes:` | 11, consulta indevida |
+| `escala/utils.py:2412` e `:2462` | Retirar `('feriados', feriados)` de `_alim` | 7, 8, consulta indevida |
+| `regua_cct.py:392` | Tratar também `vinculo=None` como alimentação ausente | 13, consulta indevida |
+
+**Mutantes dos selos**
+
+- Inserir uma segunda consulta `AplicacaoConvencao.objects.filter(empresa=_emp).count()` em `regua_para`, antes da resolução em `regua_cct.py:433`. Deve cair o selo em `test_regua_pela_empresa.py:327`.
+- Substituir `cadastros = cadastro_dos_dias(pessoas, ini, fim)` por `cadastros = {}` em `diff_calculador.py:77`. Deve cair o selo em `test_s5b_porta_unica.py:49`.
+- Trocar a atribuição de `prorrogacao_noturna_pos5h` por `setdefault` em `regua_cct.py:499`. Deve cair a prova de compatibilidade em `test_regua_pela_empresa.py:153`.
+
+A prova de consultas constantes, recorte, ordem, repetição e independência da batida está escrita em `test_v3_cadastro_por_dia.py:78`.
+
+LEI-AKITA: origem=app/ponto/calculador/cadastro.py:27, testemunha=vinculo_do_dia, regua_para e feriados_do_colab, RED=app/ponto/tests/test_v3_cadastro_por_dia.py:17, quem-mais-le=diff_calculador.py:77, juizes novos=0, padrao=Single Source of Truth.
+
+**PERGUNTAS DE LEI: 0**
 
 ## 30/12 23:45 · sessao e15ed0db7679 · ACABAMENTO-DO-LAUDO-3012 · construtor · origem=Code
 
@@ -1540,84 +1609,4 @@ PERGUNTAS DE LEI: 0
 
 O comando `git diff --numstat 07dd177e2a` retornou que a cópia não possui repositório Git. Contagem efetiva pelo Git [nao verificado].
 
-## 30/12 23:01 · sessao 89ded0191c5e · ACABAMENTO-DO-LAUDO-3012 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED-CERTO e opus conferir APROVA-DIFF | onde: app/ponto/services/espelho.py:414
-
-Construção concluída na cópia, sobre a BASE solicitada.
-
-**Teto conferido pelo `git diff --numstat`**
-
-| | Acrescentadas | Teto |
-|---|---:|---:|
-| Produto | 52 | 60 |
-| Testes | 150 | 150 | [nao verificado]
-
-São 202 linhas brutas de teste, descontadas 52 atualizações de expectativas antigas. [nao verificado]
-
-Sintaxe Python e `git diff --check` conferidos. Execução dos REDs, mutantes e suíte [nao verificado]. [nao verificado]
-
-### Decisões implementadas
-
-| Decisão | Resultado | Onde |
-|---|---|---|
-| A-1 | Busca e praça acompanham a empresa. Filtros vazios são omitidos. | `app/templates/chamados/painel_gestao.html:613` |
-| A-2 | Vazio explica o início efetivo e oferece ver todos com os filtros conservados. | `app/chamados/views_resolver.py:511`, `app/templates/chamados/resolver.html:130` |
-| A-3 | Uma função apresenta a palavra da ação gravada, inclusive nas fotos antigas. | `app/chamados/services/tarefa_do_dia.py:1214`, `app/folha/portas_retencao.py:488` |
-| A-4 | A deduplicação conserva portas distintas. Caso conferido: **Decidir** e **Decidir ausência**. | `app/folha/portas_retencao.py:478`, `app/folha/tests/test_retrato_folha_drawer.py:124` |
-| A-5 | Dias em DD/MM nos motivos, destrava, datas, informativo e botões da gaveta. | `app/folha/retrato_folha.py:1324`, `app/templates/folha/_retrato_o_que_fazer.html:43` |
-| A-6 | Compatibilidade com a subida pelo uso dos filtros existentes e das condições sobre o contexto. | `app/templates/chamados/resolver.html:130`, `app/templates/ponto/espelho.html:158` |
-| A-7 | Textos da Folha, evidência antiga e carimbo da HE traduzidos. | `app/templates/folha/_gestao_pessoa.html:30`, `app/templates/ponto/gestao_he.html:56`, `app/ponto/views.py:844` |
-| A-8 | Novos imports no topo dos módulos. | `app/folha/portas_retencao.py:5`, `app/folha/retrato_folha.py:25`, `app/ponto/services/espelho.py:12` |
-| A-9 | Ausência integral aprovada prevalece sobre a marca antiga. Ausência parcial respeita a marca da célula. | `app/ponto/services/espelho.py:414` |
-| A-10 | Transporte de `dispensada` e preservação do marco durante a reconstrução por sobra. | `app/escala/utils.py:1208`, `app/ponto/services/espelho.py:811` |
-| A-11 | Calendário e cartão apresentam a hora prevista seguida da palavra, com as cores existentes. | `app/templates/ponto/espelho.html:158`, `app/templates/ponto/espelho.html:254` |
-| A-12 | Sem palavra publicada, aparece somente a hora prevista. | `app/ponto/services/espelho.py:814`, `app/templates/ponto/espelho.html:254` |
-
-O mapa histórico `PORTA_DO_FIO` de `app/folha/retrato_folha.py:1159` possui referências em testes, como `app/folha/tests/test_retrato_folha_drawer.py:138`, mas nenhum chamador de apresentação encontrado na cópia.
-
-### Os 11 defeitos a plantar
-
-| Nº | Mutante | RED que o pega |
-|---:|---|---|
-| 1 | Retirar `q` e `praca` do destino da Central. | (a) `app/chamados/tests/test_smoke_central_abre_resolver.py:44` |
-| 2 | Explicar o vazio somente no período automático. | (b) `app/chamados/tests/test_resolver_lista.py:130` |
-| 3 | Restaurar o rótulo gravado em `link_do_endereco`. | (c) `app/folha/tests/test_retrato_folha_drawer.py:114` |
-| 4 | Restaurar os rótulos gravados em `texto_das_portas_gravadas`. | (c) `app/folha/tests/test_retrato_folha_drawer.py:128` |
-| 5 | Restaurar a apresentação ISO dos dias. | (d) `app/folha/tests/test_retrato_folha_drawer.py:474` |
-| 6 | Restaurar a evidência `nenhuma celula missing`. | (e) `app/folha/tests/test_gestao_atos.py:107` |
-| 7 | Restaurar a frase antiga da HE na tela e no PDF. | (f) `app/ponto/tests/test_tela_gestao_he.py:114`, `:146` |
-| 8 | Descartar `dispensada` no adaptador da grade. | (j) `app/escala/tests/test_realizado_grade.py:9` |
-| 9 | Fazer a marca antiga vencer a ausência aprovada. | (i) `app/ponto/tests/test_impar_tela.py:91` |
-| 10 | Retornar `falta` quando não houver marca nem cobertura. | (k) `app/ponto/tests/test_impar_tela.py:95` |
-| 11 | Reconstruir a lista conservando somente os marcos faltantes. | (l) `app/ponto/tests/test_razao_sobra_c11_sem_banco.py:452` |
-
-Os casos (g), (h) e (j) também conferem a saída do montador real nos dois desenhos do espelho, em `app/ponto/tests/test_impar_tela.py:82`.
-
-### Testes antigos com atualização de texto esperado [nao verificado]
-
-- `app/chamados/tests/test_e3_leitores_c17_chamadores.py:131`
-- `app/chamados/tests/test_e3_r3_c14_sem_banco.py:162`
-- `app/colaboradores/tests/test_retrato_no_drawer.py:218`
-- `app/folha/tests/test_bo_deise_destrava.py:93`
-- `app/folha/tests/test_dono_cadastral_do_dia.py:200`
-- `app/folha/tests/test_haiku_fora_da_folha.py:615`
-- `app/folha/tests/test_lei_desligado_nao_trava.py:165`
-- `app/folha/tests/test_os6_botao_do_dia.py:101`
-- `app/folha/tests/test_os6_botao_do_dia_c2.py:291`
-- `app/folha/tests/test_os6_botao_do_dia_c3.py:277`
-- `app/folha/tests/test_os6_botao_do_dia_c5.py:66`
-- `app/folha/tests/test_os6_fio_unico_sem_banco.py:472`
-- `app/folha/tests/test_retrato_folha_drawer.py:83`
-- `app/folha/tests/test_retrato_porta_pelo_motivo.py:32`
-- `app/ponto/tests/test_tela_gestao_he.py:114`
-
-As expectativas sobre os rótulos efetivamente gravados foram preservadas em `app/folha/tests/test_retrato_destinos_no_core.py:93` e `:187`.
-
-**CASO-DE-ORIGEM:** o teste de navegador está fixado em 30/12/2026, com empresa, nome e praça, incluindo a conferência da volta à Central. `app/chamados/tests/test_smoke_central_abre_resolver.py:41`. Execução [nao verificado].
-
-**LEI-AKITA:** origem=app/chamados/services/tarefa_do_dia.py:1214, testemunha=ação gravada no endereço e cobertura aprovada da Folha, RED=casos a–l acima, quem-mais-le=gaveta da pessoa, lista da Folha, Gestão de HE e espelho, juizes novos=0, padrao=Single Source of Truth.
-
-Diff entregue na cópia, sem commit. [nao verificado]
-
-_9031 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9032 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

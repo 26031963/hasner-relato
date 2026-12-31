@@ -31069,3 +31069,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:39 DESPACHO TROCA-DE-POSTO-SEM-VINCULO: volta única com os 7 pontos e os 4 vermelhos -> Codex construtor, na fila da vaga
 - 23:44 colhido VINCULAR-UI r_3b/r.rc (23:43 rc=0) -- Contas e Setores e o clique do setor verdes na junção: os vermelhos da r_2 eram a máquina cheia
 - 23:44 c63 largado (suíte, bateria com --pouso e pouso), atrás do c62; a bateria dele não espera o rearme do c62, só a subida
+- 23:47 colhido ACABAMENTO-DO-LAUDO-3012 construtor_2/r.rc (23:45 rc=0) -- última volta em 60 de 60 e 150 de 150, fora 52 trocas de texto; commit e694147b2; prova com 16 defeitos (r_3) e releitura (verif_2) largadas
+- 23:47 DESPACHO ACABAMENTO-DO-LAUDO-3012: releitura da volta -> Codex verificador | leitura final com APROVA-DIFF -> opus, depois da prova verde
