@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 05:47** · publicado em **31/12/2026 05:48** (UTC-3)
+> Ultima resposta processada: **31/12/2026 05:51** · publicado em **31/12/2026 05:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 05:51 · sessao 6b6708238bc3 · PLANO-DE-ESCALAS-ETAPAS-3-E-4 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutantes e suíte | onde: app/escala/tests/test_o122_etapa3_barra_e_lista.py:71
+
+Diff entregue na cópia, nos três arquivos autorizados.
+
+- **F-1** — Motivo reduzido à palavra e consulta de permissão retirada. `app/escala/views.py:16,433`.
+- **F-2** — `title` retirado. Texto vazio permite a lixeira e motivo ausente continua impedindo sua exibição. `app/templates/escala/_tipos_resultado.html:8`.
+- **F-3** — Cinco palavras, recusas reais, precedência e ausência da contagem cobertas pelo teste. `app/escala/tests/test_o122_etapa3_barra_e_lista.py:81-96`.
+- **F-4** — Supervisor recebe ambas as permissões e a leitura exige 28 consultas. `app/escala/tests/test_o122_etapa3_barra_e_lista.py:91-95`.
+
+**Teto acumulado**, conferido pelo `git diff --numstat` contra `697332d136d4e8f35f452ac40735f934a6ea5c08`.
+
+| Categoria | Entram | Teto |
+|---|---:|---:|
+| Produto | 155 | 170 |
+| Testes | 220 | 220 | [nao verificado]
+
+**Defeitos a plantar**
+
+| Item | Troca literal | Teste que deve cair | [nao verificado]
+|---|---|---|
+| F-1 | Trocar `_trava_exclusao(tipo)[0]` por `_trava_exclusao(tipo)` e restaurar `title="{{ f.trava_exclusao.1 }}">{{ f.trava_exclusao.0 }}` no span. | `test_RED_travas_e_supervisor`, linha 84 |
+| F-2 | Trocar `f.trava_exclusao != None` por `f.trava_exclusao`. | `test_lixeira_depende_das_referencias_e_das_filhas`, linha 818 |
+| F-3 | Mover o bloco `if tipo.historico:` acima de `if tipo.ativos:` em `app/escala/views.py:169-172`. | `test_RED_travas_e_supervisor`, linha 83 |
+| F-4 | Restaurar o import de `tem_acao` e inserir `pode_editar = tem_acao(request.user, 'editar_escalas')` antes do laço. | `test_RED_travas_e_supervisor`, linha 94 |
+
+Execução dos REDs, mutantes, orçamento de consultas e suíte: [nao verificado]. A certificação cabe ao Code e ao opus verificador. [nao verificado]
+
+LEI-AKITA: origem=app/escala/views.py:433, testemunha=_trava_exclusao, RED=app/escala/tests/test_o122_etapa3_barra_e_lista.py:71, quem-mais-le=recusa do Excluir (views.py:545), juizes novos=0, padrao=Single Source of Truth.
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 05:47 · sessao 4cb457a2d06b · PLANO-DE-ESCALAS-ETAPAS-3-E-4 · leitura · origem=Code
 
@@ -1706,66 +1739,4 @@ Os testes indicados pertencem a `app/colaboradores/tests/test_vincular_ui_gaveta
 
 **Pendência de certificação:** execução dos RED, mutantes e suíte pela sessão. Resultado no navegador [nao verificado]. [nao verificado]
 
-## 31/12 02:51 · sessao 755adcbea0e9 · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão executar RED, mutantes, suíte e verificação opus | onde: app/core/tests/test_modelo_da_casa.py:81
-
-Construção entregue na cópia, sem commit. **Produto 87/88 linhas. Testes 150/150 linhas.** Teto conferido pelo `git diff --numstat` e pela contagem do arquivo novo. [nao verificado]
-
-## M-1 a M-9
-
-| Decisão | Implementação |
-|---|---|
-| M-1 | Âncora opcional com paleta compartilhada. `app/templates/core/_barra_gestao.html:69` |
-| M-2 | Campo de filtro comum às três telas. `app/static/css/hasner-ponto.css:342` |
-| M-3 | Tabela modelo com medidas compartilhadas. `app/static/css/hasner-ponto.css:427` |
-| M-4 | Sete contadores em dois quadros, com endereços e seleção preservados. `app/ponto/views.py:2363`, `app/templates/ponto/ausencias.html:40` |
-| M-5 | Tabela do Painel, medição da linha visível, GPS e empresa com reticências. `app/templates/colaboradores/partials/painel_situacional.html:80`, `:286`, `app/templates/colaboradores/partials/_ps_linha.html:9` |
-| M-6 | Título na inicial da equipe. `app/templates/core/dashboard2.html:99` |
-| M-7 | Quatro filtros da Central. `app/templates/chamados/painel_gestao.html:147`, `:176`, `:189`, `:199` |
-| M-8 | Guarda da L13 e provas das três candidatas. `app/core/tests/test_modelo_da_casa.py:27`, `:81`, `:140` |
-| M-9 | Métodos de prova próprios para cada tela. `app/core/tests/test_modelo_da_casa.py:81-88` |
-
-## Teto por arquivo
-
-| Arquivo | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| `app/static/css/hasner-ponto.css:342` | 18 | |
-| `app/templates/core/_barra_gestao.html:17` | 3 | |
-| `app/ponto/views.py:2363` | 19 | |
-| `app/templates/ponto/ausencias.html:31` | 8 | |
-| `app/templates/colaboradores/partials/painel_situacional.html:80` | 20 | |
-| `app/templates/colaboradores/partials/_ps_linha.html:5` | 10 | |
-| `app/templates/core/dashboard2.html:99` | 1 | |
-| `app/templates/chamados/painel_gestao.html:147` | 8 | |
-| `app/core/tests/test_modelo_da_casa.py:1` | | 145 |
-| `app/core/tests/test_smoke_clique_ausencia_efeito.py:48` | | 3 |
-| `app/ponto/tests/test_ausencia_efeito_pelo_estado.py:42` | | 2 |
-| **Total** | **87** | **150** |
-
-## Dez defeitos a plantar
-
-Os resultados abaixo são os RED esperados. A execução está [nao verificado].
-
-| Nº | Arquivo e troca literal | Teste que deve cair | [nao verificado]
-|---:|---|---|
-| 1 | `_barra_gestao.html:69` — `elif it.pilula_link and it.href` → `elif False` | `test_teclado_e_destinos`, `test_barra_opt_in` |
-| 2 | `_barra_gestao.html:69` — no ramo `span`, `{{ it.rotulo }} <b` → `{{ it.rotulo }}  <b` | `test_barra_opt_in` |
-| 3 | `hasner-ponto.css:344` — `padding: 5px 8px;` → `padding: 4px 8px;` | `test_painel`, `test_ausencias`, `test_central` |
-| 4 | `ponto/views.py:2370` — apagar `+ q_efeito` | `test_enderecos_com_universo` |
-| 5 | `ponto/views.py:2375` — apagar `+ q_status` | `test_enderecos_com_universo` |
-| 6 | `painel_situacional.html:286` — `class="hx-table-modelo"` → `class="hx-table"` | `test_titulo_e_gaveta` |
-| 7 | `_ps_linha.html:15` — restaurar `padding:8px 10px;` na célula GPS | `test_paginacao_e_lote` |
-| 8 | `painel_situacional.html:121` — `window.__psResetPage=false;` → `window.__psResetPage=true;` no recebimento do lote | `test_paginacao_e_lote` |
-| 9 | `dashboard2.html:99` — `<h1>Painel Situacional</h1>` → `<h2>Painel Situacional</h2>` | `test_painel`, `test_titulo_e_gaveta` |
-| 10 | `test_modelo_da_casa.py:31` — acrescentar `if nome in PROVAS` à compreensão da lista | `test_guarda_da_lei` |
-
-Todos os métodos acima estão em `app/core/tests/test_modelo_da_casa.py:81-145`.
-
-**Conferência pendente:** dimensões efetivas no Chromium, RED, mutantes, retrato O122 e suíte [nao verificado]. A prova de teclado captura a ativação real por Enter e confere o destino com GET do Django. A navegação integral no navegador permanece [nao verificado]. `app/core/tests/test_modelo_da_casa.py:90-98`
-
-LEI-AKITA: origem=`app/static/css/hasner-ponto.css:342`, testemunha=`app/templates/core/_barra_gestao.html:69`, RED=`app/core/tests/test_modelo_da_casa.py:81`, quem-mais-le=onze telas da barra e três gavetas conforme dossiê fornecido, juizes novos=0, padrao=Single Source of Truth.
-
-PERGUNTAS DE LEI: 0
-
-_9098 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9099 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
