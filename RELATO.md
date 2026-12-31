@@ -31106,3 +31106,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:14 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_abre2/r.rc (00:12 rc=0) -- volta 1 de 2 em 82 de 110 e 160 de 160; juntada por cima do Laudo em 7d09a3916; prova com 15 defeitos (r_abre2) e releitura (verif_abre2) largadas
 - 00:17 Ronald rearmou o B3 do ESMERIL-DA-FABRICA às 00:14: o c62 (c658f1169) sobe logo atrás do c63, sem esperar mais nada dele
 - 00:17 DESPACHO RESPOSTAS-DA-NOITE-3112-0015: conferência do aval -> Codex verificador | quatro voltas pequenas (UNIFORMES-PARTE-2, O280 fatia 3, RETRATO-POR-EVENTO, ACABAMENTO marco de hoje) -> Codex construtor, com o aval conferido | leituras finais de mão única -> opus
+- 00:21 colhido O280 construtor_f4c/r.rc (00:18 rc=0) -- última volta da fatia 4 em 140 de 140 e 100 de 100; commit e97e01db5; prova com 26 defeitos (r_f4b) e releitura (verif_f4b) largadas
+- 00:21 colhido RESPOSTAS-DA-NOITE-3112-0015 r.rc (00:19 rc=0) -- conferência verde, 0 divergências; Uniformes e O280 fatia 3 já construindo, lista da Folha e marco de hoje na fila da vaga
+- 00:21 colhido TROCA-DE-POSTO-SEM-VINCULO r_2/r.rc (00:19 rc=0) -- 1.603 testes verdes no código certo e 19 de 19 defeitos pegos
+- 00:21 colhido CENTRAL-DE-ACAO-LISTA-F5 foto_abre/r.rc (00:21 rc=0) -- 12 fotos, antes e depois; dois pontos para a volta 2: nome quebrado no meio da palavra a 375 e linha 5 px mais baixa que a antiga
+- 00:23 colhido TROCA-DE-POSTO-SEM-VINCULO verif_2/r.rc (00:13 rc=0) -- releitura bloqueia 5; medido em produção: 1 pessoa com vigências sobrepostas hoje, 0 amanhã, e 1 vínculo absorvido com início futuro; LACO por classe em decide_2, para a volta extra da noite (20 e 40)
+- 00:23 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_abre2/r.rc (00:20 rc=0) -- releitura bloqueia 3; LACO por classe em decide_abre, com os dois pontos das fotos, para a volta 2 (130 e 220 com o extra da noite)
