@@ -1,7 +1,24 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 18:05** · publicado em **31/12/2026 18:08** (UTC-3)
+> Ultima resposta processada: **31/12/2026 18:11** · publicado em **31/12/2026 18:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 18:11 · sessao fbef231f85f0 · INTERVALO-PELO-ADMIN · construtor · origem=Code
+
+RESUMO: verde | proximo: verificação pelo Code | onde: app/ponto/registro_batida.py:374
+
+- **J-1:** `@transaction.atomic` incondicional aplicado. [nao verificado]
+- **J-2:** Uma linha em branco retirada da própria função. Retornos preservados. `app/ponto/registro_batida.py:374–395`.
+- **J-3:** Varredor executado com rc 0, `VIOLACAO=0`, 99 de 99 travas cobertas. `bin/atomicidade_da_porta.py:97`.
+
+**RED:** `VIOLACAO=1` confirmado antes da alteração. Mutante consiste em retirar o decorador da linha 374.
+
+**Teto conferido** por `git diff --numstat 6a41a8ed76`.
+
+- Produto: **370/370**
+- Testes: **290/290** [nao verificado]
+
+Diff restrito a `app/ponto/registro_batida.py:374`, com uma inclusão e uma remoção. Entregue sem commit.
 
 ## 31/12 18:05 · sessao 51efd1fcc72b · PILULA-UMA-MEDIDA · leitura · origem=Code
 
@@ -509,40 +526,4 @@ RESUMO: bloqueia 1 | fila 0 | proximo: preservar os bytes do cabecalho | onde: b
 
 **Limite da verificação:** inspeção integral da cópia concluída. O `git show` falhou porque a cópia não contém repositório Git. A identidade dos oito MORDE com o hash-base permanece [nao verificado].
 
-## 31/12 17:30 · sessao 16028ba8894c · VINCULAR-UI · construtor · origem=Code
-
-RESUMO: achado | proximo: Code verificar veredito e mutantes | onde: app/colaboradores/tests/test_vincular_gaveta.py:73
-
-- **V-1 cumprida.** O ramo `f.local` termina normalmente e alcança `fim(null)` (`test_vincular_gaveta.py:73`, `test_smoke_resolver_portas.py:80`).
-- **V-2 cumprida.** As conferências originais e seus recuos foram preservados (`test_vincular_gaveta.py:74-77`).
-- **Teto conferido:** 100/100 linhas. Diff desta intervenção de +2/-2, exclusivamente no arquivo autorizado.
-
-**Dois mutantes de produto para o Code verificar**
-
-1. Pessoa permanece no recorte (`app/colaboradores/views.py:124`).
-
-   Trocar:
-   ```python
-   dados = cf.aplicar(todos, filtro, _VINCULO_LEITOR, estados)
-   ```
-   Por:
-   ```python
-   dados = cf.aplicar(todos, {k: v for k, v in filtro.items() if k != "posto"}, _VINCULO_LEITOR, estados)
-   ```
-
-2. Fechamento perde a página 2 (`app/templates/colaboradores/vincular.html:134`).
-
-   Trocar:
-   ```javascript
-   location.replace(url.href);
-   ```
-   Por:
-   ```javascript
-   url.searchParams.delete('page'); location.replace(url.href);
-   ```
-
-Ambos devem reprovar na conferência da linha 74 [nao verificado].
-
-`git diff --check` passou. Diff entregue na cópia, sem commit, alteração de produto ou execução de suíte e banco. Tempo real e RED pendentes de certificação pelo Code. [nao verificado]
-
-_2656 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2657 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

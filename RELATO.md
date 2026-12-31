@@ -32181,3 +32181,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:06 comboio c68, árvore maior com oito elos (Central peça 2, Vincular peça 2 e Uniformes, topo e3fbda73bd): suíte volta_6 na pista3; entra só se fechar verde antes das 19:10, senão sai a de seis elos (volta_4)
 - 18:07 colhido PILULA-UMA-MEDIDA laco_gaveta/r.rc (18:05 rc=0): mesma classe; regressão pequena nos dois casos, o teto está cheio; pedido ao Ronald no topo
 - 18:07 colhido INTERVALO-PELO-ADMIN construtor_1c/r.rc (18:04 rc=0): 370 de 370 e 290 de 290
+- 18:10 PUXADA INTERVALO-PELO-ADMIN -> construtor_1d: a trava das duas batidas dentro de transação declarada
+- 18:10 colhido CENTRAL-DE-ACAO-LISTA-F5 c68/selos_antes5/r.rc (18:09 rc=0)
+- 18:13 colhido UNIFORMES r_arruma5/r.rc (18:11 rc=0): 3 grupos verdes e os 3 defeitos que faltavam pegos
+- 18:13 colhido SENHA-ERRADA-MEDE-O-LIMITE r_3/r.rc (18:11 rc=1): código certo verde e os 23 defeitos pegos; o rc=1 é o nome do teste incompleto na minha lista, relido em r_julgada.rc (rc=0)
+- 18:13 colhido INTERVALO-PELO-ADMIN construtor_1d/r.rc (18:11 rc=0): transação declarada, 45c0a46064
+- 18:13 colhido CENTRAL-DE-ACAO-LISTA-F5 r_filtro4/r.rc (18:10 rc=0): verde no código certo e vermelho com o botão plantado; leitura em verif_filtro4
+- 18:13 superado SENHA-ERRADA-MEDE-O-LIMITE r_3/r_julgada.rc (18:13 rc=0): releitura da mesma prova
