@@ -1,7 +1,63 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 02:51** · publicado em **31/12/2026 02:51** (UTC-3)
+> Ultima resposta processada: **31/12/2026 03:05** · publicado em **31/12/2026 03:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 03:05 · sessao d0423579f3da · VINCULAR-UI · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO e verificador conferir o diff | onde: app/colaboradores/tests/test_vincular_ui_gaveta.py:156
+
+Cura e testes escritos na cópia. **Teto respeitado, 82/120 linhas de produto e 199/200 de teste.** [nao verificado]
+
+## Decisões atendidas
+
+| Decisão | Implementação | Onde |
+|---|---|---|
+| G-1 | Abertura pela gaveta da casa, nome por `data-col` e execução dos scripts do painel. | `app/templates/colaboradores/vincular.html:91` |
+| G-2 | Painel fixo retirado. Tabela em largura integral. | `app/templates/colaboradores/vincular.html:44` |
+| G-3 | Releitura da gaveta e da barra após os três POSTs. Descarte de respostas antigas. | `app/templates/colaboradores/vincular.html:110` e `:129` |
+| G-4 | Releitura das linhas ao fechar após gravação, com tratamento de falha de rede. | `app/templates/colaboradores/vincular.html:125` e `:144` |
+| G-5 | As três respostas usam `dados_vinculo` e consultam push ativo. | `app/colaboradores/views.py:450`, `:461`, `:495` |
+| G-6 | Camadas 11000 e 11001. | `app/templates/colaboradores/partials/agenda_modal.html:8` e `agenda_edit_dia.html:8` |
+| G-7 | Esc em captura, respeitando a ordem das camadas. Proteção contra reabertura da agenda por resposta atrasada. | `app/templates/colaboradores/vincular.html:152`, `agenda_modal.html:186`, `agenda_modal.html:263` e `agenda_edit_dia.html:145` |
+| G-8 | Rolagem interna da tabela e prova de geometria nas três larguras. | `app/templates/colaboradores/vincular.html:6` e `app/colaboradores/tests/test_vincular_ui_gaveta.py:186` |
+
+As provas antigas tiveram a abertura adaptada à gaveta em `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:369` e `app/colaboradores/tests/test_smoke_data_digitada.py:51`.
+
+## Contagem do teto
+
+| Arquivo | Linhas adicionadas |
+|---|---:|
+| `app/templates/colaboradores/vincular.html:91` | 62 |
+| `app/colaboradores/views.py:450` | 7 |
+| `app/templates/colaboradores/partials/agenda_modal.html:186` | 7 |
+| `app/templates/colaboradores/partials/agenda_edit_dia.html:145` | 6 |
+| **Produto** | **82/120** |
+| `app/colaboradores/tests/test_vincular_ui_gaveta.py:1` | 196 |
+| `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:298` | 2 |
+| `app/colaboradores/tests/test_smoke_data_digitada.py:51` | 1 |
+| **Testes** | **199/200** | [nao verificado]
+
+O arquivo novo foi contado pelo `git diff --no-index --numstat`.
+
+## Dez defeitos a plantar
+
+Os testes indicados pertencem a `app/colaboradores/tests/test_vincular_ui_gaveta.py`. A queda de cada mutante é prevista, **[nao verificado]**.
+
+| Nº | Arquivo e trecho literal | Troca | Teste que deve cair | [nao verificado]
+|---:|---|---|---|
+| 1 | `vincular.html:94` — `mostrarVinculo(vinculoAberto);` | Apagar a chamada. | `test_a_origem_posto_barra_linha_ate_fechar:156` |
+| 2 | `vincular.html:140` — `relerVinculos(false);` | `relerVinculos(true);` | `test_a_origem_posto_barra_linha_ate_fechar:156` |
+| 3 | `vincular.html:133` — `['posto', 'escala', 'folga']` | `['posto', 'escala']` | `test_b_escala_equivale_ao_post_folga_e_recusa:166` |
+| 4 | `vincular.html:147` — `if (vinculoAberto.gravou) relerVinculos(true);` | Apagar a linha. | `test_a_origem_posto_barra_linha_ate_fechar:156` |
+| 5 | `vincular.html:147` — `if (vinculoAberto.gravou) relerVinculos(true);` | `relerVinculos(true);` | `test_f_larguras_e_fechar_sem_gravar:186` |
+| 6 | `views.py:450` — `tem_push = PushSubscription.objects.filter(colaborador=colaborador, ativa=True).exists()` | `tem_push = False` | `test_b_escala_equivale_ao_post_folga_e_recusa:166` | [nao verificado]
+| 7 | `agenda_modal.html:8` — `z-index:11000` | `z-index:9000` | `test_e_camadas_e_escape:182` |
+| 8 | `agenda_edit_dia.html:149` — `e.stopImmediatePropagation();` | Apagar a chamada. | `test_e_camadas_e_escape:182` |
+| 9 | `vincular.html:6` — `overflow:auto` | `overflow:visible` | `test_f_larguras_e_fechar_sem_gravar:186` |
+| 10 | `vincular.html:116` — `leitura !== leituraVinculos \|\| url !== location.href` | `url !== location.href` | `test_h_resposta_antiga_nao_apaga_a_barra_nova:193` |
+
+**Pendência de certificação:** execução dos RED, mutantes e suíte pela sessão. Resultado no navegador [nao verificado]. [nao verificado]
 
 ## 31/12 02:51 · sessao 755adcbea0e9 · PILULA-UMA-MEDIDA · construtor · origem=Code
 
@@ -1566,14 +1622,4 @@ A última lei da cópia é **L11**, sobre a medida única dos ícones de estado 
 
 [truncado em 20000 de 30502 caracteres]
 
-## 31/12 01:20 · sessao 6652cac8c790 · - · - · origem=Ronald (tmux)
-
-**Item 2.** Censo da barra e dos leitores de `.hx-table` enviado ao agente principal. A proposta é `.hx-campo-filtro` e `.hx-table-modelo`, compartilhando as propriedades visuais da tabela e mantendo as regras interativas no seletor existente. O `h1` e `--hp-blue` já existem, enquanto `.hx-title` tem medidas próprias em `app/static/css/hasner-ui.css:1386`. Referências principais em `app/static/css/hasner-ponto.css:296-335,368-385,418-455`.
-
-**Item 10.** A sobreposição identificada da CENTRAL-DE-ACAO-LISTA-F5 está em `app/templates/chamados/painel_gestao.html`, conforme `app/docs/CORTES.md:3832-3835,3986-3993`. VINCULAR-UI usa a barra e a janela compartilhada, conforme `app/docs/CORTES.md:4105-4114` e `app/templates/colaboradores/vincular.html:24-33`. A fatia 1 lista quatro arquivos de produto em comum, o teste O122 e futura alteração em LEIS-UI.md no anexo x_4. Diffs concorrentes e cortes posteriores ao fim desta cópia [nao verificado].
-
-**Item 11.** Os 23 destinos do menu estão em `app/templates/base.html:129-199,220-223,238-251,268-269`. O registro das outras 20 telas, com as diferenças verificáveis e referências individuais, foi enviado ao agente principal. A rota de Holerites renderiza `app/templates/holerite/matriz_dp.html`, conforme `app/holerite/views.py:96`. Medidas computadas em navegador [nao verificado].
-
-Nenhum arquivo alterado.
-
-_9079 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9080 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
