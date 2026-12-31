@@ -1,7 +1,75 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 03:58** · publicado em **31/12/2026 04:02** (UTC-3)
+> Ultima resposta processada: **31/12/2026 04:49** · publicado em **31/12/2026 04:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 04:49 · sessao f0fdb5407e79 · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 1 | proximo: corrigir a paginacao e completar as entregas do aval | onde: app/templates/colaboradores/partials/painel_situacional.html:78
+
+## Bloqueios
+
+**B1 — A chegada de um lote com a aba Saúde escondida desregula a paginação.**
+
+Ao abrir Disponibilidade ou Pendências, Saúde fica com `display:none`. Se chegar um lote nesse momento, o paginador mede a aba e o cabeçalho com altura e posição zeradas, mas utiliza a altura do contêiner visível. Calcula uma capacidade incorreta, podendo alterar a página do gestor. Voltar à Saúde não dispara nova paginação. O teste novo só exercita a aba visível. [nao verificado]
+
+`app/templates/colaboradores/partials/painel_situacional.html:78`, `:118`, `:140`, `:256`, `app/core/tests/test_modelo_da_casa.py:111`.
+
+**B2 — A guarda da L13 não executa as provas a partir da lista.**
+
+A lista é lida por um `SimpleTestCase` que apenas verifica se os métodos indicados existem e são chamáveis. Os três testes de navegador rodam independentemente dela. A inclusão de uma tela com referência a um método de outra tela passaria pela guarda. [nao verificado]
+
+`app/core/tests/test_modelo_da_casa.py:21`, `:27`, `:81`, `:141`.
+
+**B3 — Falta a entrega do item (6) do aval.**
+
+O diff fornecido não entrega o registro das demais telas do menu e suas diferenças em relação às seis medidas. A L13 registra somente as três telas do modelo. Eventual entrega separada desse levantamento [nao verificado].
+
+`app/docs/LEIS-UI.md:216`, x_2, item (6).
+
+## Conferência dos nove itens
+
+**1. As seis medidas.** Barra, pílulas, campos, tabela principal, título e azul principal têm as origens determinadas pelo aval. A Central conserva sua cópia autorizada da barra. `app/templates/core/_barra_gestao.html:64`, `app/static/css/hasner-ponto.css:18`, `:298`, `:342`, `:427`, `:550`, `app/templates/chamados/painel_gestao.html:41`.
+
+**2. Ausências.** Comparação com a base fornecida, considerando `U` como a query do universo:
+
+| Contador | Destino preservado | Cor por sentido |
+|---|---|---|
+| Todos | U + efeito atual | Cinza |
+| Pendente | U + status=pendente + efeito atual | Amarelo |
+| Aprovada | U + status=aprovada + efeito atual | Verde | [nao verificado]
+| Rejeitada | U + status=rejeitada + efeito atual | Vermelho |
+| Abona | U + efeito=abona + status atual | Verde | [nao verificado]
+| Desconta | U + efeito=desconta + status atual | Vermelho |
+| Suprime | U + efeito=suprime + status atual | Cinza |
+
+Os sete preservam rótulos, números, seleção, ordem dos parâmetros e as três dicas. A contagem facetada permanece vinculada ao mesmo universo da lista. `app/ponto/views.py:2255`, `:2320`, `:2363`.
+
+Empresa e praça não integram o universo de Ausências na base. A busca textual continua local, sem participação no contador. Datas, registro, colaborador e tipo continuam preservados. `app/ponto/views.py:2255`, `app/templates/ponto/ausencias.html:43`, `:67`.
+
+As sete pílulas são âncoras nativas com `href`, permitindo teclado e abertura em nova aba. A execução no navegador [nao verificado]. `app/templates/core/_barra_gestao.html:69`.
+
+**3. Barra da casa.** Os ramos antigos preservam textualmente sua emissão, inclusive Resolver, ícones e cores bloqueio, neutro e roxo. A opção nova afeta a pílula comum quando solicitada com endereço. O retrato O122 não foi alterado no x_1. Igualdade byte a byte executada [nao verificado]. `app/templates/core/_barra_gestao.html:69`, `app/colaboradores/tests/test_o122_etapa0_barra_e_a_mesma.py:522`.
+
+**4. Painel.** A tabela divide as medidas da casa e não recebe `.hx-table`. A ordem do servidor, a carga inicial de 30, os lotes de 100 e o rótulo permanecem. Há correção da medição quando a primeira linha está escondida, porém permanece B1 quando toda a aba está escondida. `app/static/css/hasner-ponto.css:427`, `app/static/js/hasner-table.js:361`, `app/colaboradores/views.py:3052`, `:3125`, `:3146`, `app/templates/colaboradores/partials/painel_situacional.html:78`, `:151`, `:286`.
+
+**5. Título.** Entra somente no ramo `is_staff` da inicial. A inicial comum do colaborador usa outro template. As gavetas conservam seu cabeçalho anterior. Ausência de nova rolagem a 1366 [nao verificado]. `app/templates/core/dashboard2.html:75`, `:99`, `app/core/views.py:281`, `app/templates/colaboradores/partials/botao_painel_situacional.html:27`.
+
+**6. Central.** O diff modifica exclusivamente os quatro campos autorizados. O cartão por pessoa permanece intacto. A subida prévia da fatia exigida pelo aval [nao verificado]. `app/templates/chamados/painel_gestao.html:147`, `:176`, `:189`, `:199`, `:263`.
+
+**7. Trava.** L13 contém a frase exigida, lista vazia e referências às medidas sem copiar seus valores. Os testes detectam lista ausente e nome desconhecido. A ligação entre lista e execução da prova tem o bloqueio B2. `app/docs/LEIS-UI.md:216`, `app/core/tests/test_modelo_da_casa.py:141`.
+
+**8. Proibido e Pronto.** O x_1 não apresenta alterações no PDF, menu, aplicativo, motor, migrations ou arquivos JavaScript. Os dois testes antigos de Ausências tiveram suas formas de localizar os contadores adaptadas. Restam B1–B3, além das pendências expressamente excluídas desta verificação. `app/core/tests/test_smoke_clique_ausencia_efeito.py:48`, `app/ponto/tests/test_ausencia_efeito_pelo_estado.py:57`.
+
+O teto informado em x_4 é de 86 linhas de produto e 151 de teste, dentro do aval. A cópia não contém metadados Git acessíveis, portanto a contagem independente e o hash [nao verificado]. [nao verificado]
+
+**9. Quem mais lê.** Central, Vincular e Painel Operacional usam a mesma gaveta. Os lotes reutilizam o mesmo template de linha. As novas classes CSS aparecem somente nas telas autorizadas. Não identifiquei alteração adicional nas demais consumidoras da barra. `app/templates/chamados/painel_gestao.html:111`, `app/templates/colaboradores/vincular.html:25`, `app/templates/core/painel_operacional.html:139`, `app/templates/colaboradores/partials/_ps_lote.html:11`, `app/templates/core/_barra_gestao.html:69`.
+
+## Fila
+
+**F1 — Medidas locais preexistentes fora das peças autorizadas.** Permanecem o azul literal no mês de Ausências, no fio da Central e no link da antiga gaveta de batida, além das medidas próprias da lista detalhada da Central. Devem integrar o levantamento das próximas telas e peças, respeitando a limitação do aval atual. `app/templates/ponto/ausencias.html:33`, `app/templates/chamados/painel_gestao.html:281`, `app/templates/chamados/partials/_lista_chamados.html:18`, `app/templates/core/dashboard2.html:254`.
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 03:58 · sessao dc14338e830d · ESMERIL-DA-FABRICA · construtor · origem=Code
 
@@ -1314,114 +1382,4 @@ A pista, as fotos, a medida após o pouso e a suíte inteira continuam pendentes
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 01:39 · sessao a4b972b7d248 · TROCA-DE-POSTO-SEM-VINCULO · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 9 | proximo: devolver a divergencia da emenda ao chat | onde: app/escala/folgas.py:767
-
-## 1. B1 de x_4 — CURADO
-
-As duas saídas normais de `levar_vinculo_para_posto` devolvem texto. As recusas levantam exceção. `app/colaboradores/services/vinculo.py:1238-1294`, `app/colaboradores/services/aviso_posto.py:27-29`.
-
-| Entrada | Tratamento do texto vazio |
-|---|---|
-| Ficha/Vínculos | `app/colaboradores/views.py:494-499` |
-| Gaveta individual e coletiva | `sorted(avisos)` seguido de `if aviso`, em `app/colaboradores/views.py:876` |
-| Admissão inicial | Tem gravação e confirmação próprias, sem consumir esse retorno, em `app/colaboradores/views.py:1464-1510` |
-| Transferência | `if aviso`, em `app/colaboradores/views.py:1727-1730` |
-
-Nenhum dos consumidores compara o retorno com `None`. O envelope também só emite aviso quando existe mensagem. `app/core/respostas.py:195-206`.
-
-## 2. O teste novo — MORDE [nao verificado]
-
-Por leitura, cai pelo motivo certo ao restaurar o `None`.
-
-- Dora tem escala no Sul e precisa levá-la ao Norte.
-- Elis já tem escala no Norte. Tem vínculo, porém nenhum vínculo a levar.
-- O `update(nome=dora.nome)` cria o empate real no banco. `app/colaboradores/tests/test_gaveta_do_posto.py:225-235`.
-
-Sem a cura, a ordenação compara texto com `None` no segundo elemento dos pares e produz `TypeError`. `app/colaboradores/services/vinculo.py:1252`, `app/colaboradores/views.py:876`.
-
-Execução do RED nesta árvore [nao verificado].
-
-## 3. Homônimos com dois avisos — FILA 1
-
-As duas frases aparecem, ambas com o mesmo nome. Mesmo quando os textos são diferentes, falta matrícula ou outro identificador que associe cada aviso à pessoa. A tabela possui matrícula, mas os avisos usam somente o nome. `app/colaboradores/views.py:861,876`, `app/templates/colaboradores/partials/painel_posto.html:57`.
-
-É fila. Incidência em produção [nao verificado].
-
-## 4. Emenda da folga à mão — BLOQUEIO 1
-
-A recusa autorizada funciona para as folgas manuais da fotografia do vínculo atual, inclusive nos limites de 31 dias contados da data de início da troca. A guarda antecede as gravações. `app/escala/folgas.py:764-770`.
-
-A exceção desfaz o ato inteiro nas três portas, inclusive a ficha e as pessoas anteriores do lote. `app/colaboradores/views.py:444-457,842-875,1702-1725`.
-
-A frase orienta corrigir lançamento errado no Plano de folgas e preservar a folga verdadeira, aguardando o prazo. `app/escala/folgas.py:769`.
-
-**Divergência comprovada.** Existe uma segunda condição:
-
-```python
-(f.data >= inicio and (not novo or not vinculo_cobre_a_data(novo, f.data)))
-```
-
-Ela recusa mesmo além de 31 dias. Pode inclusive recusar quando existe vínculo futuro apto, pois `novo` pode ser `None`. `app/escala/folgas.py:767-769`, `app/colaboradores/services/vinculo.py:1260-1267`.
-
-O próprio teste exige a recusa de uma folga em 15/02/2027, a 48 dias do início da troca. `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:212-227`.
-
-A emenda autorizou somente a recusa a 31 dias ou menos. A segunda condição permanece fora desse corte. Além disso, a guarda examina somente folgas do vínculo atual, deixando de examinar aquelas vinculadas exclusivamente aos futuros. `app/escala/folgas.py:765-768`.
-
-**Impacto:** x_4 informa uma pessoa em 561 para os vetos combinados. Para o veto excedente, entre zero e uma pessoa nesse universo. A incidência individualizada [nao verificado].
-
-O aval manda devolver divergência ao chat. O bloqueio é de aderência à borda expressamente aprovada.
-
-## 5. Escopo da última volta — CONFERIDO
-
-Os oito hashes dos arquivos de x_1 coincidem com a cópia. Reverter em memória exclusivamente as linhas de `vinculo.py:1252` e `test_gaveta_do_posto.py:230` reproduz os dois hashes anteriores informados em x_2.
-
-Alterações adicionais fora dos oito arquivos [nao verificado], pois a cópia não contém metadados Git.
-
-## 6. Proibido de x_5
-
-| Proibição literal | Veredito |
-|---|---|
-| gravar qualquer um dos 71 sem o meu ! | Nenhum tratamento coletivo dos 71 no diff. Gravação em produção [nao verificado]. |
-| mexer em dia anterior a troca pelas tres portas | O corte é amanhã e a seleção de células começa nele. `app/colaboradores/services/vinculo.py:1253,1272,1285-1289` |
-| juiz novo | Reutiliza o juiz de vigência e a chave de feriado. `app/colaboradores/services/vinculo.py:1243-1247,1279,1286` |
-| lista nova | Ausente nos oito arquivos conferidos de x_1. |
-| migration | Ausente nos oito arquivos conferidos de x_1. |
-| motor | Ausente nos oito arquivos conferidos de x_1. |
-| mensagem a colaborador ou ao DP | As frases são respostas ao administrador que executou o ato. `app/colaboradores/views.py:494,876,1730` |
-
-## 7. Testes — lacunas [nao verificado]
-
-As provas cobrem vigências, fotografia, fase, células, atomicidade, competência entregue e navegador. `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:97-267`.
-
-Cinco defeitos candidatos a passar pelas provas lidas:
-
-1. Deduplicar pares idênticos de homônimos, deixando apenas um aviso. `app/colaboradores/views.py:876`.
-2. Exibir também o prefixo de nome quando o aviso é vazio. `app/colaboradores/tests/test_gaveta_do_posto.py:231-235`.
-3. Recusar somente até 30 dias no lado passado da janela. A prova cobre ontem e +31, mas não −31. `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:212`.
-4. Perder o tipo da folga de calendário durante a cópia. A prova compara datas. `app/escala/folgas.py:771-774`, `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:159-160`.
-5. Omitir o identificador do vínculo fechado na trilha. A prova confere autor, vínculo anterior e início. `app/colaboradores/services/vinculo.py:1282-1284`, `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:241`.
-
-Sobrevivência efetiva à suíte inteira [nao verificado]. [nao verificado]
-
-## Saldo
-
-Além dos homônimos, permanecem os oito itens herdados de x_4, F2–F9, sem nova alteração nos arquivos conferidos.
-
-- Cisão desnecessária — `app/colaboradores/services/vinculo.py:1246-1267`.
-- Recusas técnicas — `app/colaboradores/services/vinculo.py:1249,1292`.
-- Ponto dobrado — `app/colaboradores/views.py:818`.
-- Geradora fechada em dia editado — `app/ponto/portas/celula.py:330-358`.
-- Ordem de travas — `app/colaboradores/services/vinculo.py:216`.
-- Trilha incompleta do fechamento — `app/colaboradores/services/vinculo.py:1272,1282-1284`.
-- Custo dos recálculos — `app/ponto/portas/celula.py:383-386`.
-- Prova retirada de vínculo sem posto — `app/colaboradores/services/aviso_posto.py:7`.
-
-Pista, suíte do comboio e leitura final do opus [nao verificado], sem bloqueio adicional nesta releitura. [nao verificado]
-
-**Ao dono:** mantém-se a recusa fora dos 31 dias, estendendo expressamente a emenda, ou prevalece seu limite literal? `app/escala/folgas.py:767-769`.
-
-PERGUNTAS DE LEI: 1
-
-_9083 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9084 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
