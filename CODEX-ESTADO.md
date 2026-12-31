@@ -1,7 +1,46 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 06:28** · publicado em **31/12/2026 06:28** (UTC-3)
+> Ultima resposta processada: **31/12/2026 06:31** · publicado em **31/12/2026 06:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 06:31 · sessao 8e25ea17ffc1 · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir suíte, RED e mutantes | onde: app/templates/colaboradores/partials/painel_situacional.html:81
+
+### Entrega
+
+- **V-1.** Gaveta com todas as linhas carregadas em uma página, inclusive durante a chegada dos lotes, com filtro e rolagem. `painel_situacional.html:81`
+- **V-2.** Conta e guarda da página inicial preservadas. `painel_situacional.html:82-96`
+- **V-3.** Prova exige 30 de 30 antes do lote e 45 de 45 depois, nas duas larguras. As afirmações da inicial permanecem literais. `test_modelo_da_casa.py:132-142`
+
+### Teto conferido
+
+| Arquivo | Linhas adicionadas | Teto |
+|---|---:|---:|
+| `painel_situacional.html:81` | 1 | 3 |
+| `test_modelo_da_casa.py:124` | 15 | 15 |
+
+`git diff --check HEAD` sem ocorrências. Diff entregue na cópia, sem commit. [nao verificado]
+
+### Três defeitos a plantar
+
+Todos em `app/templates/colaboradores/partials/painel_situacional.html:81`. Teste julgador `ModeloDaCasaTest.test_paginacao_e_lote`.
+
+1. **Restaurar a regressão.** Apagar a linha literal:
+   ```js
+   if(tab.closest('#painel-sit-corpo'))return Math.max(1,tab.querySelectorAll('tr.ps-row').length);
+   ```
+   Cai a exigência de 30 linhas na gaveta. `test_modelo_da_casa.py:135`
+
+2. **Perder a atualização com a aba oculta.** Mover essa mesma linha para depois de:
+   ```js
+   if(!tab.getClientRects().length)return ultimaPorPagina;
+   ```
+   Cai a capacidade inicial com a gaveta fechada. `test_modelo_da_casa.py:135`
+
+3. **Contaminar a página inicial.** Trocar `'#painel-sit-corpo'` por `'#painel-sit-corpo,#painel-aninhado-corpo'`. Cai `self.assertGreater(n,velho)` na inicial. `test_modelo_da_casa.py:140`
+
+Suíte, RED, mutantes e resultado visual [nao verificado], reservados ao julgamento da sessão. [nao verificado]
 
 ## 31/12 06:28 · sessao 6c566784ad83 · GESTAO-DE-CAMPO-PAGINA-UNICA-F4 · construtor · origem=Code
 
@@ -1502,104 +1541,4 @@ RED, mutantes e execução no navegador **[nao verificado]**, reservados à sess
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 04:57 · sessao e88ab9900357 · VINCULAR-UI · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/templates/colaboradores/vincular.html:133
-
-Cura entregue nos quatro arquivos autorizados. Conferência de sintaxe Python e JavaScript concluída. Execução dos testes e certificação dos mutantes [nao verificado]. [nao verificado]
-
-## Cura e defeitos a plantar
-
-### V-1 — POST tardio
-
-O tratamento acompanha o XHR original e identifica a pessoa pelo endereço do pedido. (`app/templates/colaboradores/vincular.html:133-151`)
-
-Teste `test_a_origem_posto_barra_linha_ate_fechar`, nos subcasos de fechamento e troca de pessoa. (`app/colaboradores/tests/test_vincular_ui_gaveta.py:148`)
-
-Mutante para restaurar o abandono da resposta tardia.
-
-```diff
--      if (gravou) listaDeveReleitura = true;
-       const mesma = String(vinculoAberto?.cid) === cid;
-+      if (!mesma) return;
-+      if (gravou) listaDeveReleitura = true;
-```
-
-RED esperado na conferência `barra tardia`, linha 46. [nao verificado]
-
-### V-2 — Releitura durante nova abertura
-
-Uma gaveta aberta invalida a substituição do `tbody`. A dívida de releitura permanece até o fechamento seguinte. (`app/templates/colaboradores/vincular.html:119-127,158`)
-
-Teste `test_lista_tarde_preserva_nova_gaveta_e_rele_ao_fechar`, linha 195. [nao verificado]
-
-```diff
--    incluirLinhas = incluirLinhas && !vinculoAberto;
-+    incluirLinhas = incluirLinhas;
-```
-
-RED esperado em `lista intacta com nova gaveta`, linha 106. [nao verificado]
-
-### V-3 — Folga
-
-Posto e escala mantêm a reconstrução da gaveta. Folga preserva o formulário e marca a releitura quando gravada. (`app/templates/colaboradores/vincular.html:145-149`)
-
-Teste `test_b_escala_equivale_ao_post_folga_e_recusa`, linha 165. Confere a data digitada, a identidade do campo, o calendário gravado e a releitura no fechamento, linhas 62, 68 e 172. [nao verificado]
-
-```diff
--      if (tipo !== 'folga' && mesma) mostrarVinculo(vinculoAberto);
-+      if (mesma) mostrarVinculo(vinculoAberto);
-```
-
-RED esperado em `rascunho preservado`. [nao verificado]
-
-Mutante adicional para retirar a releitura da folga.
-
-```diff
--      if (gravou) listaDeveReleitura = true;
-+      if (gravou && tipo !== 'folga') listaDeveReleitura = true;
-```
-
-RED esperado em `folga releu a lista no fechamento`. [nao verificado]
-
-### V-4 — Esc dentro da gaveta
-
-Cura em `app/templates/colaboradores/partials/agenda_edit_dia.html:147`.
-
-Teste `test_e_camadas_e_escape`, linha 181. [nao verificado]
-
-```diff
--        !document.getElementById('agenda-edit-modal') || document.querySelector('#drawer-geral #agenda-edit-modal')) return;
-+        !document.getElementById('agenda-edit-modal')) return;
-```
-
-RED esperado em `Esc editor da gaveta`, linha 81. [nao verificado]
-
-### V-5 — Dublê
-
-Adicionada uma linha em `app/colaboradores/tests/test_fase_12x36_tela.py:589`.
-
-Mutante para o teste `test_MORDE_get_e_post_concordam_na_virada_local_com_processo_em_utc`, linha 579. [nao verificado]
-
-```diff
--        self.enterContext(patch('colaboradores.views.PushSubscription.objects.filter')) [nao verificado]
-```
-
-RED esperado por acesso ao banco pela consulta de push em `app/colaboradores/views.py:495`. [nao verificado]
-
-## Teto
-
-Medido com `git diff --numstat 2849407fa13ad60a2440803b71d16ee146ce4061`.
-
-| Categoria | Entram | Teto |
-|---|---:|---:|
-| Produto | 92 | 120 |
-| Testes | 200 | 200 | [nao verificado]
-
-O roteiro `test_vincular_ui_gaveta.py` ficou com 196 linhas e comprimento máximo de 145 colunas. Teto respeitado, no limite dos testes. [nao verificado]
-
-**PERGUNTAS DE LEI: 0**
-
-RED, mutantes executados, suite e navegador [nao verificado]. [nao verificado]
-
-_9105 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9106 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -31403,3 +31403,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:23 O280 fatia 4: laudo_f4s APROVOU a árvore 87cffebfd, com 141 linhas de teste num teto de 140; o encaixe foi refeito com 140 (813f3aceef) e a leitura final curta reabriu em q_f4t
 - 06:23 PILULA fatia 1 (fb6033a061, árvore e5b155812): mypy, import tardio, trava e ruff verdes; leitura final aberta em q_p1. Topo novo do c65: f8f9f838b8, cinco elos: NUNCA, PLANO passo 1, O280 fatia 4, PILULA fatia 1, TROCA
 - 06:26 O280 fatia 4: leitura final APROVADA (final/laudo_f4t.md, árvore 2b5600e1e, bloqueia 0, fila 1), 147 de 165 e 140 de 140; o pouso espera a prova do dinheiro f34 com 4 de 4 iguais e o tempo da batida medido
+- 06:31 colhido PLANO-DE-ESCALAS-ETAPAS-3-E-4 construtor_p2/r.rc (06:27 rc=0) -- passo 2 em 8dd7c8f1e9, 117 de 150 e 200 de 200; prova r_p2 com 13 defeitos e leitura verif_p2 largadas
+- 06:31 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F4 construtor_b/r.rc (06:28 rc=0) -- 0660a716f1, 30 de 45 e 117 de 120; prova r_1 com 10 defeitos e leitura verif_1 largadas
+- 06:32 PILULA fatia 1: leitura final REPROVADA só por entrega (final/laudo_p1.md): código certo, nenhuma linha a mudar; faltam as fotos de Gestão de campo, Tipos de escala, Furos e holerites. foto_4 largada na pista, antes e depois, a 1900 e 1366, na árvore do c65; depois, leitura nova das fotos
+- 06:32 colhido PILULA-UMA-MEDIDA construtor_m5/r.rc (06:31 rc=0) -- a gaveta volta a mostrar todos, 1 de 3 e 15 de 15
