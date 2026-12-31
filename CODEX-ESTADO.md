@@ -1,7 +1,63 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 08:13** · publicado em **31/12/2026 08:14** (UTC-3)
+> Ultima resposta processada: **31/12/2026 08:18** · publicado em **31/12/2026 08:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 08:18 · sessao 7b4fce057465 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 5 | proximo: rever a consistência do desconto de Mensagens | onde: app/templates/chamados/painel_gestao.html:313
+
+**1. Bloqueios anteriores**
+
+- B1 — Curado em parte. Outra aba lê A: 2 → 1 → 1, correto. B recebe mensagem nova: 0 → 1 → 0 ao reabrir, correto sem urgência filtrada. O cabeçalho passa a informar se houve escrita efetiva de leitura. `views.py:1036,1047`; `painel_gestao.html:317-319`.
+- B2 — Curado nos dois casos anteriores. Após decisão, 25 não lidas mais A retida resultam em 26 cartões e pílula 25. A 101ª abertura passa a integrar os 100 IDs enviados. `services/painel.py:503-506`; `painel_gestao.html:301,528`; `views.py:863`.
+- B3 — Curado nos escritores da Detalhada. A lista volta a escrever diretamente e o placar usa a guarda temporal anterior. `painel_gestao.html:371-378,422`.
+
+**2. Corridas e novos casos**
+
+- A e B não lidas, respostas invertidas, sem fotografia intermediária: 2 → 1 → 0. Correto. `painel_gestao.html:313-319`.
+- Fotografia posterior à leitura, entregue antes do fio: escreve 1, e o fio não desconta novamente. Correto. `painel_gestao.html:305-306,318`.
+- **Bloqueio 1 — Duas leituras da mesma pessoa entre fotografias.** A e B não lidas, pílula 2. Abro A: 1. A recebe outra mensagem e reabro antes de novo placar. O servidor confirma nova escrita e a tela desconta novamente: **0, certo 1**. A escrita efetiva de mensagem não prova que aquela pessoa integrava a contagem exibida. `views.py:1047`; `painel_gestao.html:317-319`. Corrige-se na próxima fotografia suficientemente recente, mas viola o desconto imediato correto.
+- Urgência filtrada: A recebe mensagem nova, placar mostra 1 e cartão permanece sem negrito. Reabrir A deixa **1, certo 0**, pois `limpou` é falso. Próxima fotografia corrige. Mesma deficiência do desconto. `painel_gestao.html:309-319,371`.
+- Pessoa ausente da lista: não desconta localmente, conforme aval. Próximo placar pode corrigir. `painel_gestao.html:319`.
+- Falha de rede ou login: 1 → 1, preservando o indicador. Se o servidor gravou antes da falha de transporte, o acerto depende da próxima fotografia. `painel_gestao.html:314,566,588`.
+- Carimbos iguais: fotografia com `em === ultimaLeitura` é rejeitada, inclusive se contiver alteração posterior. O acerto depende de fotografia com carimbo maior. `painel_gestao.html:305`.
+
+**3. Paginação**
+
+- IDs retidos e já lidos ficam fora do paginador e são acrescentados à página solicitada. Não retiram vaga das 25 não lidas. `services/painel.py:503-506`.
+- A troca explícita de página reinicia a memória. Não lidas seguem a paginação convencional. `painel_gestao.html:299-300,394`.
+- `total_colabs` e quantidade de páginas contam o universo não lido em Mensagens. As retidas podem elevar a quantidade de cartões acima de 25. `services/painel.py:504,544`.
+- Ausência de quebra visual nessa situação e travessia completa de páginas com dados concorrentes [nao verificado].
+
+**4. Cabeçalhos, direito e recorte**
+
+- `X-Fio-Lido-Em` e `X-Fio-Leu` são emitidos nas respostas completas fora do POST. No POST, o dicionário entregue a `headers.update` é vazio. `views.py:1047,1108`.
+- Outros consumidores da resposta [nao verificado].
+- Os IDs acrescentados passam pelo queryset existente e pela condição Mensagens/Resumo. A prova contempla empresa, praça, busca, colaborador, Detalhada e usuário sem direito. `services/painel.py:350`; `test_central_rapida.py:161-178`.
+
+**5. Testes** [nao verificado]
+
+- A perda de força na prova de entrega invertida da Detalhada permanece registrada na leitura anterior. `test_smoke_central_limpa.py:396`.
+- R4 foi parcialmente substituído por `test_leituras_em_ordem_inversa_e_fotografias` e `test_abertos_so_no_resumo_mensagens_e_no_recorte`. A leitura, o negrito e a contagem são cobertos. A antiga tupla completa das cinco pílulas após abrir o fio não foi reproduzida integralmente. `test_smoke_central_limpa.py:234-257`; `test_central_rapida.py:161-178`.
+- Resultado das provas e dos 21 defeitos plantados [nao verificado].
+
+**6. Proibido do aval**
+
+- Desenho novo — alterações correspondem ao cabeçalho preso, marca e barra autorizados. `_lista_resumo.html:47-48,63-87`; `painel_gestao.html:512-523`.
+- Filtro, conta, ordem, direito — união de retidos autorizada, ordenação original preservada. Desconto local tem o bloqueio acima. `services/painel.py:350,502-506`; `painel_gestao.html:319`.
+- Pedir lista na abertura do Resumo — retirado do caminho direto. `painel_gestao.html:568`.
+- Detalhada — escritores restaurados. `painel_gestao.html:371-378,422,568`.
+- Outra tela, menu superior, arquivos estáticos, ponto, folha e migrations — confirmação da cópia [nao verificado].
+- Regresso visual no celular [nao verificado].
+
+**Fila**
+
+1. Limitação do carimbo quando duas operações têm horário igual. `painel_gestao.html:305,318`.
+2. Recuperação de leitura gravada cuja resposta falhou no transporte. `painel_gestao.html:588`.
+3. Restaurar a força da prova de resposta invertida na Detalhada. `test_smoke_central_limpa.py:396`.
+4. Recuperar a afirmação integral das cinco pílulas de R4. `test_central_rapida.py:161-178`.
+5. Enxugamento: `typeof iniciarLeitura === 'function' &&` é redundante dentro do mesmo script, pois a função está declarada em `painel_gestao.html:525,548`. Outros candidatos e contagem independente do teto [nao verificado].
 
 ## 31/12 08:13 · sessao 4805013aa093 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
 
@@ -1135,34 +1191,4 @@ IN06, IN07 e IN08 somam **9 lugares históricos** (`x_4_p0_c15.md:166-168`).
 
 **Subtotal:** 8 AINDA REFAZ + 1 JA CURADO = 9. A autoridade exclusiva das composições de VA e dos totais de jornada permanece [nao verificado]. A prova detalhada, condições literais, casos, estimativas e referências foram encaminhados ao agente principal. Nenhuma quantidade produtiva medida [nao verificado].
 
-## 31/12 07:55 · sessao 9ba5ee4d8a93 · GESTAO-DE-CAMPO-PAGINA-UNICA-F4 · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão executar RED e mutantes | onde: app/templates/core/partials/_supervisores_script.html:458
-
-**E-1 a E-4 implementadas**
-
-- E-1. Guarda geral dos três botões e retirada de `ultimoColetivo`. `app/templates/core/partials/_supervisores_script.html:8,458`
-- E-2. Cancelamento do Enter repetido preservado. `app/templates/core/partials/_supervisores_script.html:758`
-- E-3. Vincular distinto e fila com `detail=1`. Os três botões são provados com `detail=2`, preservando a comparação do Enter. `app/core/tests/test_smoke_supervisao_campo.py:292,548–564,1521`
-- E-4. Após a gravação do Norte e a releitura, o clique repetido na primeira posição da praça deve deixar o Sul sem dono. `app/core/tests/test_smoke_supervisao_campo.py:865–877`
-
-**Contagem conferida**
-
-| Arquivo | Entra | Sai | Saldo |
-|---|---:|---:|---:|
-| `_supervisores_script.html:458` | 3 | 7 | −4 |
-| `test_smoke_supervisao_campo.py:548` | 10 | 10 | 0 |
-
-`git diff --check HEAD` sem apontamentos.
-
-**Três defeitos para plantar**
-
-1. Trocar `if (evento.detail > 1) return;` por `if (evento.detail > 1 && !alvo.matches('[data-acao-posto]')) return;`. Queda esperada em `test_historico_espera_a_gravacao_e_a_releitura_mesmo_quando_falha`, linha 877.
-2. Trocar a mesma guarda por `if (evento.detail > 1 && alvo.matches('[data-acao-posto]')) return;`. Queda esperada em `test_vincular_tardio_nao_transfere_posto_de_outro`, linha 549.
-3. Trocar `evento.preventDefault();` por `void 0;` no ramo do Enter repetido, linha 759 do produto. Queda esperada em `test_vincular_tardio_nao_transfere_posto_de_outro`, linha 564.
-
-Execução da suíte, RED e mutantes [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_2457 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2458 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
