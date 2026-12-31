@@ -1,7 +1,281 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 20:02** · publicado em **31/12/2026 20:03** (UTC-3)
+> Ultima resposta processada: **31/12/2026 20:07** · publicado em **31/12/2026 20:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 20:07 · sessao ca828010734e · INTERVALO-PELO-ADMIN · verificador · origem=Code
+
+RESUMO: bloqueia 5 | fila 6 | proximo: devolver ao construtor | onde: app/ponto/services/intervalo_admin.py:168
+
+**Bloqueios**
+
+- **B1 — Trava cruzada.** Recusar geofence na Resolver prende Empresa e espera Posto. Alterar feriado do mesmo posto prende Posto e, havendo cobrança viva, a regeneração espera Empresa. Ciclo demonstrável mesmo sem intervalo confirmado. `app/chamados/services/fio.py:1025`, `app/chamados/services/acoes_chamado.py:64`, `app/colaboradores/services/feriado_do_posto.py:366`, `app/ponto/portas/celula.py:299`.
+- **B2 — Porta entre empresas.** A supervisão recebe `regularizar_batida` por padrão, mas sua visibilidade é recortada por empresa. O POST do intervalo consulta a batida diretamente pela PK, sem conferir esse alcance. Uma dupla válida de outra empresa da mesma base passa. `app/colaboradores/mixins.py:197`, `:348`, `:397`, `app/ponto/views.py:3532`.
+- **B3 — Competência aprovada.** A confirmação ignora a F6, que exige reabertura da competência aprovada. O cartório consulta a guarda sem `conferir_f6`, e o fechamento permite reescrever os valores conservando a aprovação. `app/ponto/janelas.py:87`, `app/ponto/services/cartorio.py:1110`, `app/ponto/services/fechamento.py:728`.
+- **B4 — Regressão na regularização externa.** Alterar uma ponta confirmada em competência paga lança `Recusa`. O lote captura somente `IntegrityError`, após ter gravado seu estado confirmado. A porta de resposta exige estado aguardando. A recusa escapa do tratamento normal do lote. `app/ponto/registro_batida.py:388`, `app/chamados/services/regularizacao_ext.py:166`, `:362`, `app/chamados/views_regularizacao.py:202`.
+- **B5 — Aceite financeiro incompleto.** O ensaio verifica geometria e duração bruta. O motor indeniza pela pausa dentro da base efetiva, que pode ser menor que o vão bruto. A confirmação aceita a conclusão da lavratura sem conferir o valor resultante. O teste de origem também não confronta as rubricas do mensal. `app/ponto/services/intervalo_admin.py:98`, `:108`, `:157`, `app/ponto/motor_calculo_v2.py:3248`, `app/ponto/tests/test_intervalo_admin.py:68`. Um contraexemplo financeiro executado permanece [nao verificado].
+
+**Demais verificações**
+
+- **Conta.** Outra rubrica pode mudar pela regra existente. Com 380 minutos previstos, 440 trabalhados e 60 indenizados, retirar a indenização reduz o limite de HE de 440 para 380. A diferença passa a HE. `app/ponto/motor_calculo_v2.py:2126`, `:3894`.
+- **Dois serviços.** A união é admitida quando existe uma única dupla elegível. A confirmação humana decide o fato. Não há comparação dos postos ou vínculos das duas jornadas no ensaio. `app/ponto/services/intervalo_admin.py:83`, `:108`.
+- **Porta.** Exige usuário ativo com permissão e motivo de dez letras. Dupla de colaboradores diferentes é recusada. Dia diferente precisa satisfazer o julgamento ou corresponder à confirmação vigente. `app/colaboradores/mixins.py:348`, `app/ponto/services/intervalo_admin.py:168`, `app/ponto/services/par_relampago_na_lista.py:189`.
+- **Entrega.** TXT vigente e pagamento externo bloqueiam confirmação e desfazer. Na passada, preservam ambas as marcas e geram Pauta DP com trilha, conforme o encaminhamento autorizado. `app/folha/services/competencia_paga.py:30`, `app/ponto/services/intervalo_admin.py:173`, `:214`.
+- **Travas.** Confirmação e passada seguem Empresa → Colaborador → Batidas por PK. Anotar, apagar e flip automático condicionam a trava da empresa à marca lida inicialmente. Se a confirmação vencer a corrida, a releitura recusa a alteração sem trava, evitando sobrescrita silenciosa. `app/ponto/services/par_relampago_na_lista.py:176`, `app/ponto/registro_batida.py:388`, `:413`, `:506`, `app/ponto/services/flip_batida.py:29`.
+- **Antecipações.** `acoes_chamado`, `fio` e `regularizacao_ext` passam a adquirir Empresa mesmo para batidas comuns. A primeira evita aquisição repetida. A segunda introduz B1. A terceira serializa todo lote. `app/chamados/services/acoes_chamado.py:389`, `app/chamados/services/fio.py:1025`, `app/chamados/services/regularizacao_ext.py:106`.
+- **Batida nova.** O registrador não consulta a confirmação. A passada está ligada ao cron de um minuto. Queda, trilha e nascimento do chamado compartilham transação. Falha individual é capturada e a confirmação permanece vigente para nova tentativa. `app/ponto/registro_batida.py:175`, `app/config/crons.py:454`, `app/ponto/services/intervalo_admin.py:199`, `:239`.
+- **Alterações posteriores.** Tipo, hora, retratação, restauração e exclusão passam pelas portas examinadas. A derrubada atualiza ambas as marcas. O escritor de Trabalhou conserva suas marcas próprias, conforme teste explícito. `app/ponto/registro_batida.py:353`, `:436`, `:464`, `:476`, `:513`, `app/ponto/services/veredito_celula.py:619`, `app/ponto/tests/test_intervalo_admin.py:163`.
+- **Tela.** Oferta na saída, com retorno e duração. Após confirmar, aparece Desfazer na mesma marcação. `app/ponto/services/intervalo_admin.py:142`, `app/templates/colaboradores/partials/_calendario_grade.html:142`.
+
+**Provas e teto**
+
+- Placar fornecido registra suítes verdes e os doze mutantes mortos após substituição do m7 pelo m7b. Execuções independentes e RED anterior à construção [nao verificado].
+- Dublês acrescentam `is_intervalo=False`. O selo dos botões fortalece a verificação de localização dentro do painel. `app/ponto/tests/test_feriado_um_juiz.py:171`, `app/ponto/tests/test_resolver_f1a.py:217`, `app/core/tests/test_selo_espelho_sinais.py:118`.
+- **Produto** — 2+3+3+3+16+69+5+243+1+17+6 = **368/370**, recontado pelas adições do anexo x_1.
+- **Testes** — 1+35+3+2+178+69+1+1 = **290/290**, recontado pelas adições do anexo x_1. Comparação independente com a base Git [nao verificado]. [nao verificado]
+- **Proibido do corte** — construção autorizada pelo aval posterior. Cópia de dados pessoais para fora da máquina [nao verificado]. Motor e juiz do turno consumidos pela peça existente. Proteção das competências entregues exige completar B3 e a verificação das competências atingidas. `app/ponto/services/intervalo_admin.py:71`, `:93`, `:173`.
+
+**Fila**
+
+- F1 — Origem reproduz 440 minutos, pausa 1→0 e turnos 2→1, inclusive reversão. A montagem usa 13:20/14:20, enquanto o dado original informa 13:19/14:19. `app/ponto/tests/test_intervalo_admin.py:38`, `:68`.
+- F2 — Testar feriado, escala sem pausa cadastrada, todas as rubricas do vizinho e cruzamento do corte da competência. `app/ponto/tests/test_intervalo_admin.py:149`, `:167`.
+- F3 — Testar conflito pela porta real do celular. A montagem denominada `app` usa `autoridade_humana=True`. `app/ponto/tests/test_intervalo_admin_eventos.py:20`, `app/ponto/tests/test_intervalo_admin.py:40`.
+- F4 — Testar falha numa pessoa seguida de sucesso em outra e cardinalidade dos chamados após repetição. `app/ponto/tests/test_intervalo_admin_eventos.py:29`, `:54`.
+- F5 — Custo adicional de até duas consultas sobre a montagem que já contém a nova carga de trilhas. Comparação com o calendário anterior [nao verificado]. `app/colaboradores/tests/test_intervalo_admin_calendario.py:16`.
+- F6 — O impedimento conserva o último motivo encontrado entre as duplas rejeitadas, podendo ocultar o encaminhamento DP de uma dupla acima de 120 minutos. `app/ponto/services/intervalo_admin.py:95`.
+
+## 31/12 20:07 · sessao 449ab2b22bf9 · AEJ-GERADOR · leitura · origem=Code
+
+RESUMO: a ideia do livro fica de pé porque a Portaria exige armazenamento fiscal imutável, anterior ao tratamento | proximo: definir o NSR, a captura durável e a contingência | onde: app/ponto/registro_batida.py:171–238
+**Ressalva:** as duas cópias fornecidas são não oficiais, de 2021 e 2022. Texto compilado de 2026 e alterações posteriores a 2022 [não verificado].
+
+Os anexos foram consultados pelo texto colado no pedido. Banco, produção, execução dos testes e identidade do hash da cópia [não verificado]. [nao verificado]
+
+## 1. O que a Portaria resolve nos dois dossiês
+
+- **NSR:** Anexo IX, itens 6 e 8, e art. 79, II. A sequência é unitária, por estabelecimento, desde a primeira operação. A leitura conjugada favorece atribuição na gravação fiscal, antes da disponibilização do comprovante. Numeração posterior em lote carece de autorização expressa. `app/ponto/models.py:30`, `app/api/views_core.py:551–559`.
+- **Falha de armazenamento:** Anexo IX, itens 6, 7 e 13, exige redundância, confiabilidade e alta disponibilidade. O texto não estabelece procedimento especial para indisponibilidade total. A contingência durável é necessária ao desenho. A proteção existente cobre falha do fechamento depois da gravação. `app/ponto/registro_batida.py:230–259`.
+- **Offline:** Anexo IX, itens 4 e 5, admite excepcionalmente a marcação desconectada e exige transmissão na primeira reconexão. A FAQ 52 esclarece que oferecer offline é facultativo. O limite atual de 48 horas para aceitar a data do aparelho carece de fundamento nesses itens. `app/api/hora_do_aparelho.py:63,124–153`.
+- **Tipo 4 do AFD:** Anexo IX, item 6.2, exige registrar o ajuste do relógio, data e hora anteriores e posteriores e identificação do responsável. Abrangência dos ajustes automáticos de sincronização e leiaute aplicável do tipo 4 [não verificado]. `app/core/views.py:21–32`.
+- **Comprovante e espelho:** os requisitos faltantes estão integralmente enumerados nos arts. 79, 80 e 84, confrontados abaixo.
+- **Conformidade integral:** depende também dos arts. 86, 88, 89 e 91 e dos treze itens do novo Anexo IX. A arquitetura proposta é compatível. A implementação permanece incompleta. `app/docs/BACKLOG.md:2938`.
+
+## 2. Anexo IX de 2022, item por item
+
+| Item | Situação na cópia e requisito restante |
+|---|---|
+| 1 — Identificação | **Cumpre funcionalmente.** Empresa identificada por CNPJ e trabalhador por CPF/cadastro associado ao usuário. `app/colaboradores/models.py:40–43,321–327`, `app/api/views_core.py:390–397`. |
+| 2 — HLB ±30 segundos | **Parcial.** Existe relógio do servidor e compensação de defasagem no navegador. Sincronismo efetivo com a HLB e limite de 30 segundos [não verificado]. `app/core/views.py:21–32`, `app/static/pwa.js:83–105`. |
+| 3 — Relógio com segundos | **Cumpre na PWA.** Ambas as telas exibem HH:MM:SS e atualizam a cada segundo. Consultam `/hora/` com fallback local. Coletor Android nativo [não verificado]. `app/templates/ponto/bater_ponto.html:207,312–337`, `app/templates/ponto/bater_ponto_v2.html:80,188–200`. |
+| 4 — Marcação online | **Cumpre funcionalmente.** Envio à API quando conectado, captura local excepcional. `app/templates/ponto/bater_ponto_v2.html:387–423`. |
+| 5 — Sincronização offline | **Parcial.** IndexedDB, envio por ordem temporal, tentativa ao reconectar e abrir a página. Recusas definitivas deixam de ser reenviadas. Segurança e durabilidade completas [não verificado]. `app/static/pwa.js:108–184,356–364,470–478`. |
+| 6 — ARP | **Falta demonstrar.** PostgreSQL configurado e armazenamento de `Batida` existente. Redundância, disponibilidade e recuperação do armazenamento fiscal [não verificado]. `app/config/settings/saas.py:83–95`, `app/ponto/models.py:27–84`. |
+| 6.1 — Empregador | **Parcial.** Razão social, CNPJ e endereço do posto existem. A porta cadastral grava trilhas de configurações específicas. Falta histórico fiscal completo, responsável e identificação vigente em cada operação. `app/colaboradores/models.py:40–43,221–237`, `app/colaboradores/services/estrutura.py:64–106`. |
+| 6.2 — Ajuste de relógio | **Falta provar o registro fiscal.** A compensação de defasagem e a substituição de horários existem, porém não demonstram registro de antes, depois e responsável conforme o item. `app/static/pwa.js:83–105`, `app/api/hora_do_aparelho.py:124–153`. |
+| 6.3 — Empregado | **Parcial.** Existem criação, alteração de CPF/nome e desligamento. As portas não demonstram histórico ARP completo de inclusão, alteração e exclusão com responsável. `app/colaboradores/services/colaborador.py:126–224`, `app/colaboradores/views.py:1571–1616`. |
+| 6.4 — Eventos sensíveis | **Falta demonstrar.** O healthcheck conta registros. Não comprova armazenamento dos eventos fiscais codificados. `app/tenants/management/commands/cron_healthcheck.py:6–28`. |
+| 6.5 — Marcação | **Parcial.** CPF por relacionamento, hora da marcação, hora bruta quando disponível, criação e canal. Faltam NSR fiscal, SHA-256 da marcação, identidade histórica e comprovação dos fusos e coletor fiscal. `app/ponto/models.py:27–32,50–84`. |
+| 6, observação — NSR | **Falta.** `sequencia` representa posição na jornada. O NSR fiscal deve abranger todas as operações previstas no item 6. `app/api/views_core.py:551–559`. |
+| 7 — Imutabilidade | **Não cumpre usando `Batida` como ARP.** `anotar` modifica registros e `apagar` executa DELETE físico. `app/ponto/registro_batida.py:337–409,431–455`. |
+| 8.1 — Identificar trabalhador | **Parcial.** API autenticada e associação inequívoca ao cadastro. Disponibilidade permanente [não verificado]. `app/api/views_core.py:390–397`. |
+| 8.2 — Obter hora confiável | **Parcial.** Usa servidor ou hora interpretada do aparelho. A confiabilidade exigida pelo item 2 permanece [não verificado]. `app/api/hora_do_aparelho.py:124–153`. |
+| 8.3 — Gravar na ARP | **Não cumpre integralmente.** Descartes antecedem a criação e a tabela é mutável. `app/api/views_core.py:533–550`, `app/ponto/registro_batida.py:189–231`. |
+| 8.4 — Comprovante | **Falta.** A confirmação visual não contém os elementos fiscais dos arts. 79–80. `app/templates/ponto/bater_ponto_v2.html:174–185`. |
+| 9 — Impressão | Condicional à adoção do comprovante impresso. O desenho aprovado prevê PDF. Características da impressão regulamentar [não verificado]. |
+| 10.1–10.8 — Campos | **Parcial.** Falta NSR (10.1). CPF cadastral (10.2), instante (10.3–4) e criação (10.5–6) disponíveis, com ressalva dos fusos originais. Canal/terminal são candidatos a 10.7. SHA-256 fiscal (10.8) falta demonstrar. `app/ponto/models.py:27–32,50–84`. |
+| 11 — AFD | **Falta.** Gerador registrado como ausente. `app/docs/BACKLOG.md:2938`. |
+| 12 — AFD por intervalo | **Falta.** Depende do gerador e do livro. `app/docs/BACKLOG.md:2938`. |
+| 13 — Alta disponibilidade integral | **[Não verificado].** A configuração do banco e a fila local não demonstram disponibilidade de todas as etapas. `app/config/settings/saas.py:83–95`, `app/static/pwa.js:108–184`. |
+
+**Correção do dossiê do livro:** a PWA remove da fila os registros confirmados ou deduplicados. O toque ignorado por proximidade de tipo oposto permanece como recusa local e deixa de ser reenviado. `app/static/pwa.js:152–183`.
+
+## 3. Art. 74 contra o código
+
+- **Caput e inciso I — Mesmo tipo em ±5 minutos:** uma retransmissão comprovadamente idêntica pode reaproveitar o registro. Suprimir dois toques reais pela proximidade temporal contraria a fidelidade exigida. `app/api/views_core.py:533–550`, `app/api/views.py:554–571`.
+- **Inciso I — Tipo oposto em 60/300 segundos:** existe restrição temporal explícita, com perda da nova marcação. A exceção por marco próprio não elimina a incompatibilidade. `app/ponto/registro_batida.py:54–77,220–228`.
+- **Caput — Férias:** risco direto de impedir o registro de trabalho efetivamente prestado. A Portaria fornecida não cria exceção para férias. Decisão jurídica indispensável. `app/api/views_core.py:411–413`.
+- **Caput — Desligamento e situação inválida:** o texto não disciplina essas recusas cadastrais. É defensável exigir vínculo e identificação válidos. O tratamento de cadastro incorreto ou trabalho efetivamente prestado exige decisão jurídica. `app/api/views_core.py:406–416`.
+- **Inciso II — Marcação automática:** não identifiquei fabricação de marcação contratual original nas duas APIs. Há inclusões manuais por justificativa e tratamento de pausa pré-assinalada, admissíveis dentro dos limites do art. 82. `app/ponto/services/justificativa.py:424–442`, `app/ponto/motor_calculo_v2.py:2194–2256`.
+- **Inciso III — Autorização prévia:** exigir aprovação de HE para pagamento é compatível com registrar primeiro. A porta web ainda dispõe de fluxo de anuência e materialização posterior pelo DP. Se esse fluxo condicionar o registro original, colide com o artigo. `app/docs/LEIS.md:117`, `app/ponto/views.py:360–375`, `app/chamados/services/acoes_chamado.py:98–110`.
+- **Inciso IV — Alteração:** substituir tipo ou horário e perder o original, ou modificá-lo posteriormente, esbarra na vedação. Tipo inferido pelo juiz pode existir como tratamento separado. `app/api/views_core.py:511–513,574–604`, `app/ponto/registro_batida.py:337–455`.
+- **Geofence e desvio de escala:** registrar e sinalizar para revisão é compatível com o art. 74. `app/api/views_core.py:775–780`, `app/ponto/services/triagem_batida.py:488–507,721–733`.
+
+## 4. Arts. 79 e 80 — comprovante campo a campo
+
+| Exigência | Fonte atual ou lacuna |
+|---|---|
+| 79, I — Título regulamentar | Falta documento específico. `app/templates/ponto/bater_ponto_v2.html:174–185`. |
+| II — NSR | Falta NSR fiscal. `app/ponto/models.py:30`. |
+| III — Empregador | `Empresa.razao_social` e `cnpj`. Cadastro CEI/CAEPF/CNO, quando existente [não verificado]. `app/colaboradores/models.py:40–43`. |
+| IV — Local | `Posto.endereco`, número, complemento, bairro, cidade e CEP. Preservar o local histórico aplicável. `app/colaboradores/models.py:221–237`, `app/ponto/models.py:93–106`. |
+| V — Trabalhador | Nome e CPF cadastrais. Preservar a identificação no instante do registro. `app/colaboradores/models.py:321–322`. |
+| VI — Data e horário | `Batida.timestamp`, sujeito à interpretação atual da hora do aparelho. `app/ponto/models.py:28,80–84`, `app/api/hora_do_aparelho.py:124–153`. |
+| VII — INPI | Número do registro pendente segundo o aval x_6, item 5. Certificado efetivo [não verificado]. |
+| VIII — SHA-256 da marcação | Falta hash fiscal da marcação. `app/ponto/models.py:27–84`. |
+| IX — Assinatura do impresso | Obrigatória se adotado esse formato. Implementação [não verificado]. |
+| 80, I — PDF assinado | Falta comprovante PAdES conforme art. 88, §1º, de 2022. Existe infraestrutura de PDF auditável reutilizável. `app/relatorios/pdf_base.py:106–136`. |
+| II — Acesso após cada marcação | Falta acesso individual ao comprovante, sem solicitação ou autorização prévia. `app/templates/ponto/bater_ponto_v2.html:174–185`. |
+| III — Extração das últimas 48h | Falta consulta/download dos comprovantes pelo trabalhador. `app/ponto/urls.py:11–15`. |
+
+A FAQ 40 dispensa emissão física ou geração imediata se houver acesso eletrônico após cada marcação. A entrega durante desconexão e antes da chegada à ARP permanece questão operacional e jurídica [não verificado].
+
+## 5. Art. 84 — espelho
+
+| Inciso | Tela e PDF hoje / lacuna |
+|---|---|
+| I — Empregador | Tela sem identificação fiscal. PDF apresenta nome fantasia ou razão social, sem CNPJ nem cadastros complementares. `app/templates/ponto/espelho.html:24–33`, `app/relatorios/pdf_espelho.py:410–422`, `app/colaboradores/models.py:165–166`. |
+| II — Trabalhador | Tela mostra nome e matrícula. PDF contempla nome, CPF, admissão e cargo, quando preenchidos. `app/templates/ponto/espelho.html:27`, `app/relatorios/pdf_espelho.py:421–422`. |
+| III — Emissão e período | Tela mostra intervalo de apuração sem data de emissão. PDF apresenta emissão e período. `app/templates/ponto/espelho.html:24–33`, `app/relatorios/pdf_espelho.py:404,785–792`. |
+| IV — Horário e jornada contratual | Tela mostra escala e previsto diário. PDF ainda usa início/fim do tipo global de escala. Faltam jornada contratual diária completa e pausas correspondentes ao vínculo histórico no PDF. `app/templates/ponto/espelho.html:143–144,224–245`, `app/relatorios/pdf_espelho.py:413–416,621–627`. |
+| V — Originais e tratadas | Tela e PDF mostram marcas, sobras e retratadas. PDF também indica procedências em observações. Falta lastro de todas as originais, inclusões identificadas sistematicamente e pré-assinalação diária. `app/templates/ponto/espelho.html:248–271`, `app/relatorios/pdf_espelho.py:581–609,666–681`. FAQ 54. |
+| VI — Duração realizada | Tela e PDF apresentam horas pagas e rubricas noturnas legais. Falta demonstrar duração integral realizada de cada jornada, com redução noturna aplicável, distinguível do pagamento. `app/templates/ponto/espelho.html:39–60,290–314`, `app/relatorios/pdf_espelho.py:547,563–565,615–632,693`. |
+
+**Parágrafo único:** existe acesso autenticado ao próprio espelho por mês/ano na web e na API. Disponibilização efetiva mensal a todos os trabalhadores [não verificado]. `app/ponto/views.py:100–168`, `app/api/views.py:1350–1380`, `app/templates/core/dashboard_colaborador.html:52–58`.
+
+## 6. Responsabilidades legais
+
+| Dispositivo | Obrigação |
+|---|---|
+| Art. 81, §2º | Empresa cliente entrega prontamente o AFD quando solicitado pelo Auditor-Fiscal. Hasner deve prover sua geração. |
+| Art. 85 | Empresa cliente disponibiliza arquivos e relatórios do tratamento no prazo mínimo de dois dias, a critério do Auditor-Fiscal. |
+| Arts. 86 e 88 | Hasner, como desenvolvedora, assina AFD e AEJ em CAdES destacado `.p7s` e comprovante eletrônico em PAdES, com certificado válido ICP-Brasil. FAQs 28–34 e 44. A1 decidido no aval x_6, item 1c. |
+| Art. 89, §§1–4 | Hasner fornece Atestado Técnico e Termo de Responsabilidade em PDF/PAdES, conforme modelo do portal gov.br, assinado pelos responsáveis técnico e legal com certificados de pessoa física. Cliente guarda e possui o atestado como condição de utilização. FAQs 43, 45 e 46. |
+| Art. 91 | Hasner deve obter certificado de registro do REP-P no INPI e atender ao Anexo IX. Registro concedido [não verificado]. |
+
+A Portaria de 2022 remete os leiautes AFD e AEJ ao portal gov.br e revoga os Anexos V, VI e VII antigos. Especificações físicas atuais dos três documentos [não verificado]. Geradores ainda pendentes em `app/docs/BACKLOG.md:2938`.
+
+## 7. O que muda no desenho
+
+- **Livro:** entra a ARP imutável, com eventos cadastrais, ajustes de relógio, eventos sensíveis e marcações, identidade histórica, NSR e hash. Captura nas duas APIs e POST web antes dos filtros de apuração, depois da identificação do trabalhador. Anexo IX, 6–8. `app/api/views_core.py:392–416`, `app/ponto/views.py:368–375`.
+- **NSR:** cursor transacional por estabelecimento, gravação e atualização atômicas, trava curta encerrada antes dos juízes. No offline, atribuição ao ingressar duravelmente na ARP, preservando hora original. Custo de concorrência [não verificado]. Precedente `app/core/services/carga_semanal.py:35–40`. Tetos atuais de 26/62 consultas em `app/ponto/tests/test_selo_chokepoint_escrita.py:110–111`.
+- **Contingência:** identidade estável do toque transmitida pelo coletor, fila durável, recuperação idempotente e alerta. Eliminar descarte definitivo de marcação fiscal. `app/static/pwa.js:108–184`. Procedimento para falha de todos os armazenamentos depende do jurídico [não verificado].
+- **Tratamento:** preservar a L-025 na apuração. Espelho e AEJ passam a reconciliar originais do livro com tratamentos motivados, inclusive exclusões, inversões e inclusões. `app/docs/LEIS.md:76`, `app/relatorios/pdf_espelho.py:260–273`.
+- **AFD/comprovante:** ambos leem a ARP. AEJ lê os fatos originais correspondentes ao AFD e os juízes do tratamento, conforme art. 82. Cadeia SHA-256 e demais detalhes do leiaute indicados no dossiê x_1, §4, dependem da conferência do leiaute oficial [não verificado].
+- **Marco zero:** cadastro por empresa e eventos iniciais de identificação. O corte comercial aprovado no aval x_6, item 1b, precisa ser validado juridicamente quanto ao início das obrigações. `app/colaboradores/services/estrutura.py:64–106`.
+- **Assinatura:** `cryptography` e ReportLab disponíveis. PAdES/CAdES válidos precisam de prova específica. Certificado externo ao repositório e execução protegida conforme aval x_6, item 1c. `app/requirements.txt:28–32`. Implantação da chave [não verificado].
+
+## 8. Tamanho das fatias
+
+Estimativas de desenho em linhas novas ou alteradas de produto/teste [não verificado]. Contagens dos precedentes obtidas com `wc -l`. [nao verificado]
+
+| Fatia | Produto | Teste | Entrega e dependência | [nao verificado]
+|---|---:|---:|---|
+| Livro | 620–870 | 800–1.250 | ARP, captura, NSR, eventos e contingência. |
+| AFD | 240–380 | 320–500 | Leiaute, exportação, CRC, assinatura CAdES. Depende do livro, leiaute e INPI. |
+| Comprovante | 190–320 | 240–400 | PDF/PAdES, titularidade, acesso e 48h. Depende do livro, INPI e assinatura. |
+| AEJ | 320–450 | 450–650 | Gerador, fontes e motivos. Depende do livro e juízes concluídos. |
+| Complemento do espelho | 100–160 | 150–230 | Adequações do art. 84 junto à fatia AEJ. |
+| Arquivos fiscais | 130–220 | 180–300 | Geração e download por estabelecimento/período, com autorização. `app/relatorios/views.py:1215–1321`. |
+
+**Partição do livro:** L1 cadastro, vigência, estrutura ARP e eventos (190–260/200–330). L2 captura, NSR, hash e concorrência (210–280/280–420). L3 offline, relógio e recuperação de falha (220–330/320–500). Precedentes `app/ponto/registro_batida.py` (513 linhas), `app/core/services/carga_semanal.py` (133), `app/ponto/tests/test_f4e_ordem_batida.py` (546) e `app/ponto/tests/test_selo_chokepoint_escrita.py` (576).
+**AFD:** comparação com `app/folha/export.py` (1.580 linhas, especialmente 38–50, 327–369 e 614–642), `app/folha/tests/test_haiku_export.py` (175).
+**Comprovante:** comparação com `app/relatorios/pdf_base.py` (188 linhas), `app/holerite/comprovante.py` (128) e `app/holerite/tests/test_selo_comprovante.py` (183). Trabalho do cliente Android nativo excluído da estimativa [não verificado].
+**Ordem:** livro → AFD → comprovante → AEJ/espelho → Arquivos fiscais. Fundamento no Anexo IX, 8 e 11, e arts. 82–84.
+
+## 9. Juízes de que o AEJ depende
+
+- **DIA-DA-BATIDA-JUIZ-UNICO:** dia da jornada, pares E/S e sobras, inclusive virada de data. Contrato ainda 19/20. `app/docs/BACKLOG.md:1951`.
+- **Célula/vínculo diário:** horário contratual, pausas e DNA histórico. Restam dívidas de lastro e trilha. `app/escala/alimentacao.py:248–308`, `app/docs/BACKLOG.md:2998`.
+- **O280:** duração contratual/noturna, ausências, DSR e banco de horas datado. Migração ainda em curso segundo BACKLOG. `app/docs/BACKLOG.md:1785`, `app/core/regua_cct.py:511–517`.
+- **INTERVALO-PELO-ADMIN:** classificação da saída e retorno efetivamente marcados. Contrato aguardando autorização. `app/docs/BACKLOG.md:2954`.
+
+## 10. Conferência dos textos do glossário
+
+- **Primeiro texto:** revogação da Portaria 1.510/2009 [não verificado] nos artigos fornecidos. Os três tipos estão corretos (arts. 75–78). Precisar REP-C como modelo com certificado de conformidade segundo requisitos do INMETRO (art. 90), REP-A durante a vigência do instrumento coletivo (art. 77) e REP-P em servidor **dedicado** ou nuvem (art. 78).
+- O enquadramento pretendido do Hasner como REP-P corresponde ao aval x_6, item 1a. Recomenda-se escrever «O módulo registrador do Hasner WK foi concebido como REP-P e está em adequação aos requisitos legais». INPI pendente conforme aval x_6, item 5. `app/templates/core/glossario.html:144–156`.
+- **Segundo texto:** identificação, fidelidade, retenção pelo prazo legal, comprovante e AFD estão corretos em essência. A frase sobre alteração pelo empregado é insuficiente: a proibição alcança qualquer alteração dos originais pelo sistema (art. 74, IV e Anexo IX, 7). O comprovante pode ser d
+
+[truncado em 20000 de 20428 caracteres]
+
+## 31/12 20:05 · sessao c93020193ff4 · AEJ-GERADOR · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED e mutantes | onde: app/core/tests/test_glossario_rep_p.py:6
+
+Diff entregue na cópia, sem commit. [nao verificado]
+
+- **V-1** — Enquadramento como REP-P e registro no INPI pendente. `app/templates/core/glossario.html:144`
+- **V-2** — Obrigações atualizadas, preservando tolerância, selfie e GPS. `app/templates/core/glossario.html:149`
+- **V-3** — Cinco pendências explicitadas. `app/templates/core/glossario.html:156`
+- **V-4** — Conformidade somente com a CLT. `app/templates/core/landing.html:20`
+- **V-5** — Dois testes sobre respostas renderizadas, com imports no topo e sem leitura do relógio. `app/core/tests/test_glossario_rep_p.py:1`
+
+**Teto conferido por numstat**
+
+| Arquivo | Adições | Remoções |
+|---|---:|---:|
+| glossario.html | 5 | 5 |
+| landing.html | 1 | 1 |
+| test_glossario_rep_p.py (novo, no-index) | 20 | 0 |
+| Produto | **6** | **6** |
+
+**Três mutantes para o Code plantar**
+
+| Onde | Trecho literal | Troca | Assert que deve falhar |
+|---|---|---|---|
+| glossario.html:145 | `O Hasner WK se enquadra como REP-P.` | `O Hasner WK é legalmente válido como REP-C.` | test_glossario_rep_p.py:9 |
+| glossario.html:156 | `Pendente: registro no INPI, atestado técnico, AFD, AEJ e comprovante de marcação.` | `Pendente: implementar exportação AFD no formato Portaria 671/2021.` | test_glossario_rep_p.py:11 |
+| landing.html:20 | `em conformidade com a CLT.` | `em conformidade com a CLT e a Portaria 671/2021 do MTE.` | test_glossario_rep_p.py:19 |
+
+O RED esperado corresponde às mesmas frases ausentes na base. Execução e certificação de RED, mutantes e suíte [nao verificado]. [nao verificado]
+
+Perguntas de lei: 0.
+
+## 31/12 20:04 · sessao 8550b2c2aa81 · O280 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 7 | proximo: abrir fatia 8 | onde: app/docs/CORTES.md:3913
+
+**Conferência item por item**
+
+- (1) Confere. Vigência pelo cadastro, semana de segunda a domingo e exclusão da dobra do feriado. A semana mista resulta em 42h34min17s. app/core/regua_cct.py:316; app/docs/CORTES.md:1190 e 3863.
+- (2) Confere. F7-N, F5-S, F8-2 e F8-5 respeitam o corte. O cadastro do degrau permanece na obra própria. app/ponto/tests/test_o280_bateria_da_lei.py:1780; app/docs/LEIS.md:113; app/docs/BACKLOG.md:1056.
+- (3) Confere. Exclusões da 12x36 e SDF, conforme as cláusulas 38 e 25. HE decidida pela L-097. app/docs/LEIS.md:976,966,117.
+- (4) Confere. Medição somente leitura e pela função real. O número corrigido ainda está [nao verificado]. CLAUDE.md:25.
+- (5) Confere. A emenda expressa autoriza três voltas, folga de 15% e guarda da fatia. CLAUDE.md:275-280; x_1_aval.txt:21.
+- (6) Confere. Mantém prova pela regra, proteção do dinheiro, dependências, vaga e B3. app/docs/CORTES.md:3913-3916; .claude/skills/paradas-e-avais/SKILL.md:20.
+- (7) Confere. AVISO único deste bloco, com os cinco conteúdos pedidos. Preserva o AVISO do bloco anterior. x_1_aval.txt:23-24.
+
+**Observações**
+
+1. Art. 8 exige média no mês-calendário. Preservar também o tratamento mensal da 24x48 e demais ciclos previsto no corte anterior. app/docs/CORTES.md:1192,2448.
+2. Art. 11, §7, trata de um sexto do **valor** das extras e demais parcelas variáveis. Considerar percentuais diferentes e adicional noturno. O Domínio atualmente calcula esses reflexos. app/folha/export.py:528-534.
+3. Art. 11 também contempla repouso já remunerado do mensalista, incorporação de 16,667% para horistas e regimes especiais. Alcance desses regimes na frota [nao verificado].
+4. Art. 12 preserva ausências legalmente justificadas e veda acumular repouso e feriado coincidentes. Atraso aprovado convive com o corte da casa. Horário incompleto **injustificado** exige esclarecer a perda do repouso, pois o corte trata das ausências aprovadas. app/docs/CORTES.md:4194-4196.
+5. Na fatia 8, preservar também a obrigação da extra declarada, os casos pendentes de pausa e o destino do chamador de `he_por_periodo`. app/docs/RELATO.md:31873; x_4_perguntas_e_medida.md:29-34.
+6. Os tetos fecham aritmeticamente, 278−56=222 e 218−28=190. Estimativa original confirmada. A decomposição de 56 e 28 foi informada pela sessão. app/docs/RELATO.md:31876; documentação da decomposição [nao verificado].
+7. A condição das 19:42 foi informada como cumprida. Laudos, certificação dos 23.779 testes e commit 666ea50762 [nao verificado].
+
+**Casos de origem:** fecham ambos. 120÷6=20 min, fórmula atual 120÷5×2=48 min, e falta injustificada resulta em um repouso perdido e zero reflexo. x_2_portaria_2041_oficial.txt:5; app/ponto/motor_calculo_v2.py:3963-3990.
+
+
+
+## 31/12 20:04 · sessao 092b735a83d8 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: certificação pelo Code | onde: app/core/tests/test_o20_contrato_julga_codigo.py:223
+
+- `test_contract_filtros_painel.py:16,27,65` — importação e aplicação de `markup_sem_prosa`.
+- `test_central_filtro.py:9,73,75,98` — remoção do import de `timezone` e substituição das três leituras pelo instante congelado.
+
+**Contagem:** +6 / −6 linhas de teste. Saldo zero. Zero linhas de produto. [nao verificado]
+
+**Mutantes para o Code:** retirar a integração com `censo_fonte` ou restaurar as chamadas de `timezone` nos respectivos arquivos.
+
+Sintaxe conferida, chamadas de asserção idênticas e diff sem erros de whitespace. Censos e execução dos testes [nao verificado]. [nao verificado]
+
+Diff entregue na cópia, sem commit. [nao verificado]
+
+## 31/12 20:03 · sessao 3490a0ca5b99 · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: verde | proximo: certificação pelo Code | onde: app/ponto/tests/test_smoke_gaveta_ausencia.py:119
+
+- Linha 4: importados `UTC` e `datetime`.
+- Linha 11 original: removido o import de `timezone`.
+- Linha 119: `lavrado_em=datetime(2026, 12, 31, 12, tzinfo=UTC)`.
+
+**Contagem:** 2 adições, 3 remoções, saldo −1. Zero linhas de produto.
+
+Mutante para o RED: restaurar `timezone.now()` e seu import. O selo deve acusá-lo (app/core/tests/test_selo_teste_sem_relogio.py:67).
+
+Diff conferido. Suite e RED [nao verificado]. [nao verificado]
 
 ## 31/12 20:02 · sessao 5c60faf4747b · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -331,138 +605,4 @@ AFD:
 - PostgreSQL com schemas no SaaS, `BigAutoField`, trava transacional advisory já usada por empresa. `app/config/settings/saas.py:83-94`; `app/config/settings/base.py:106`; `app/ponto/services/he_pendente_lavrado.py:268-283`.
 - Fuso `America/Sao_Paulo`, `USE_TZ=True`. Guardar o offset original permanece requisito de desenho [não verificado]. `app/config/settings/base.py:95-97`.
 
-## 31/12 18:53 · sessao d6315e7ac8f5 · - · - · origem=Ronald (tmux)
-
-- L-030 (`app/docs/LEIS.md:78`) exige preservar a batida de chão, mas documenta as três barreiras restantes. L-007 (`:65`) exige escritor único e trilha. L-025 (`:76`) separa apuração e exibição crua. L-002 (`:60`) manda os arquivos lerem a autoridade existente.
-- O teto atual é 26 consultas sem pergunta, 62 com três perguntas (`app/ponto/tests/test_selo_chokepoint_escrita.py:110-111`). A cobrança do teto e de sua justificativa está em `:344-355`.
-- PostgreSQL com schemas de tenant (`app/config/settings/saas.py:83-95`) já comporta trava transacional por chave (`app/core/services/carga_semanal.py:35-40`). Proponho contador próprio por estabelecimento. A linha Empresa já disputa trava com entregas e revisões (`app/folha/export.py:662-683`).
-- Numeração síncrona com lock curto custa três operações de dados estimadas, mais transação [não verificado]. Captura imutável seguida de rotina única custa um INSERT estimado, mas a legalidade do NSR posterior depende de `[falta a portaria]`. Sequence pode produzir lacunas e não resolve o hash anterior [não verificado].
-- Provar concorrência, rollback, recuperação, preservação de toques descartados, isolamento entre estabelecimentos e teto de consultas. Há precedente de teste concorrente em `app/ponto/tests/test_f4e_ordem_batida.py:176,332,399`.
-- Falha do livro exige isolamento da batida, alerta e recuperação durável. O precedente post-commit existente (`app/ponto/services/fechamento.py:2425-2438`) é insuficiente sozinho para capturar toques descartados antes da gravação.
-
-## 31/12 18:52 · sessao 75dda50e6763 · - · - · origem=Ronald (tmux)
-
-- PWA e aplicativo nativo são clientes distintos. A PWA usa `/api/ponto/bater/`, mostra confirmação, mensagem da API e horário, ou informa armazenamento local para sincronização posterior. O aplicativo nativo possui código em outro repositório, portanto sua mensagem exata pós-batida é [não verificado]. `app/templates/ponto/bater_ponto_v2.html:157-185,376-423`, `app/docs/BACKLOG.md:2680`.
-- Android 35+ recebe menu e última batida do servidor, permitindo acrescentar uma página de comprovantes com visualização e extração das últimas 48 horas, sem recompilar pela arquitetura vigente. `app/api/painel_do_app.py:1-6,23-26,42-73`, `app/api/views_core.py:373`, `app/api/views.py:394`.
-- Já existe passagem autenticada para WebView e entrega PDF por `attachment`. Android 35+ recebe botão PDF, enquanto Android 34 e iOS usam visualizador PDF.js e link temporário para download em navegador. `app/api/views.py:3022-3056`, `app/holerite/views.py:1254-1277,1396-1412`, `app/templates/holerite/ver.html:35-56,161-176,206-250`.
-- Alterações na confirmação nativa imediatamente após bater exigem verificar o código do aplicativo. Distribuição, download efetivo nos aparelhos e aceitação do novo menu [não verificado]. Teste servidor existente em `app/core/tests/test_app_35.py:45-53`.
-- Comprovante PAdES disponível após cada marcação e extração de pelo menos 48 horas, conforme anexo fornecido `x_3_perguntas_oficiais.txt`, perguntas 30 e 40.
-
-## 31/12 18:40 · sessao f3397939fd27 · SMOKE-CONTAS-SETORES-INTERMITENTE · construtor · origem=Code
-
-RESUMO: achado | proximo: Code validar RED e 12 rodadas | onde: app/core/tests/test_smoke_contas_setores.py:179
-
-**S-1 — Pontos identificados**
-
-Todos em `app/core/tests/test_smoke_contas_setores.py`:
-
-- `gravando` — converter (`:219`), vincular e buscar (`:224–228`), desfazer (`:230`), criar (`:232`) e arrastar (`:243–245`).
-- `continua` — `gravar` (`:255`), chamadas de gravação e busca (`:257–266`), redefinir (`:270–274`), reabrir gaveta (`:279`) e exigir (`:286`).
-
-**S-2.** A espera central verifica `listaParada` por padrão (`:177–186`), inclusive na entrada de `gravar` (`:255`).
-
-**S-3.** Preservada a troca de gaveta antes da liberação da resposta atrasada (`:288–295`).
-
-**S-4.** Console, conferências e prazo preservados (`:178–180`, `:325–335`).
-
-**Teto verificado:** 6 inserções, 5 remoções, um arquivo de teste, zero linhas de produto. [nao verificado]
-
-**Mutante RED:** restaurar `if (f()) return` (`:179`) e retirar a espera inicial de `gravar` (`:255`). O aborto deve voltar a ser detectado pela conferência do console (`:325`). [nao verificado]
-
-`git diff --check` e análise sintática Python passaram. As 12 rodadas aguardam certificação. [nao verificado]
-
-## 31/12 18:28 · sessao 769210a6b45d · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: verde | fila 4 | proximo: sessão conferir mutantes e suíte, depois opus final | onde: app/templates/core/_drawer_generico.html:15
-
-**Os dois casos fecharam na leitura estática.**
-
-- **A — Ausência lenta → GPS:** o GPS incrementa o contador e a resposta atrasada perde autorização para trocar o conteúdo. `app/static/js/geo-colab-map.js:35`, `app/templates/core/_drawer_generico.html:28-36`.
-- **GPS → ausência:** a abertura comum substitui o conteúdo e assume o contador. O callback antigo do mapa conserva um risco preexistente de erro nos botões. `app/static/js/geo-colab-map.js:52-78`, `app/templates/core/_drawer_generico.html:14-36`.
-- **Ausência → fechar → GPS:** o fechamento aposenta a resposta pendente e o GPS substitui o conteúdo. `app/templates/core/_drawer_generico.html:96-101`, `app/static/js/geo-colab-map.js:35-49`.
-- **B — Folha → ficha → ausência:** conserva o link externo como origem. Esc, X e fundo convergem no fechamento que devolve o foco. `app/templates/folha/_retrato_lista.html:60-62`, `app/templates/core/_drawer_generico.html:3-7,16,41,96-115`.
-- **Conversa → ausência:** o link navega para a lista pelo registro e a abertura automática foca a linha correspondente. `app/templates/chamados/detalhe_local.html:214`, `app/chamados/views.py:1763`, `app/templates/ponto/ausencias.html:191-206`.
-
-**Outras gavetas**
-
-- Ficha, conversa, Vincular, Folha e Raio-X conservam o contador comum. O retorno adicional de foco exige um painel de ausência. `app/templates/core/_drawer_generico.html:14-18,103-108`.
-- As duas cascas que carregam GPS incluem a declaração de `numeroAberturaDrawer`. `app/templates/base.html:88,406`, `app/templates/base_app.html:80,154`.
-
-**Teto refeito pelo x_1**
-
-- Produto **57/57** = CSS 20 + GPS 1 + drawer 16 + lista 3 + painel 43 − 26 realocações literais. `app/static/css/hasner-ponto.css:407-426`, `app/static/js/geo-colab-map.js:35`, `app/templates/core/_drawer_generico.html:15-108`, `app/templates/ponto/ausencias.html:119-206`, `app/templates/ponto/partials/painel_ausencia.html:23-321`.
-- Teste **144/144** = 141 + 3 inserções. `app/ponto/tests/test_smoke_gaveta_ausencia.py:141`, `app/ponto/tests/test_drawer_ausencia_no_molde.py:223-229`.
-
-**Proibido**
-
-- No diff fornecido, nenhuma alteração em conta, gravação de ponto, folha, célula, exportação, login, migration, hook, wrapper, CLAUDE.md ou B3. `x_1_peca.patch` e `x_4_aval.txt:12`. Conferência independente contra o commit-base, sem `.git` [nao verificado]. [nao verificado]
-- Teste existente reforçado e asserções anteriores preservadas na volta. `app/ponto/tests/test_drawer_ausencia_no_molde.py:223-229`, `app/ponto/tests/test_smoke_gaveta_ausencia.py:41-98`.
-- A volta corresponde aos dois casos autorizados. Opus final e APROVA-DIFF continuam pendentes [nao verificado].
-
-**Fila 4**
-
-1. Tab real e foco após POST. `app/ponto/tests/test_smoke_gaveta_ausencia.py:78,98`.
-2. Caminho natural pela Gestão da Folha no aplicativo. `app/templates/folha/_gestao_lista.html:36`.
-3. Callback preexistente dos arquivados. `app/templates/chamados/partials/_meus_arquivados.html:59-62`.
-4. Provar GPS → ausência com carregamento pendente e fechamento pela Folha usando X e fundo com cliques reais. `app/static/js/geo-colab-map.js:52-78`, `app/ponto/tests/test_smoke_gaveta_ausencia.py:42-73`.
-
-Resultados da pista e comportamento em produção [nao verificado].
-
-## 31/12 18:23 · sessao f2b4a6fd9097 · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: verde | proximo: sessão conferir RED, mutantes e suíte | onde: app/templates/core/_drawer_generico.html:15
-
-**Diff entregue na cópia, sem commit.** [nao verificado]
-
-- **V-1** — GPS aposenta especificamente a abertura da ausência. Endereços com e sem `somente_decisao=1` e `app=1` conferidos estaticamente. `app/ponto/urls.py:77`, `app/templates/core/_drawer_generico.html:15`, `app/static/js/geo-colab-map.js:35`.
-- **V-2** — A moldura conserva a origem externa do foco durante a abertura pela ficha. `app/templates/core/_drawer_generico.html:16,41,106`.
-- **V-3** — GET real retido até a abertura do GPS, com conferência posterior de título, conteúdo e moldura. `app/ponto/tests/test_smoke_gaveta_ausencia.py:55`.
-- **V-4** — Esc pela Folha exige retorno do foco ao link original. `app/ponto/tests/test_smoke_gaveta_ausencia.py:42`.
-- **V-5** — Conferências anteriores preservadas no diff. `app/ponto/tests/test_smoke_gaveta_ausencia.py:74`.
-
-**Teto conferido por `git diff --numstat HEAD`**
-
-| | Acréscimo líquido | Total | Teto |
-|---|---:|---:|---:|
-| Produto | 4 − 2 = 2 | 57 | 57 |
-| Teste | 25 − 1 = 24 | 144 | 144 | [nao verificado]
-
-**Quatro defeitos para plantar**
-
-1. **A — perder a identificação da ausência.** Em `app/templates/core/_drawer_generico.html:15`, trocar `window.aberturaDrawerDeAusencia = /\/ponto\/ausencias\/\d+\/painel\/(?:[?#]|$)/.test(url || '');` por `window.aberturaDrawerDeAusencia = false;`. RED esperado em `GPS após resposta atrasada`, teste linha 71.
-2. **A — suprimir a aposentadoria.** Em `app/static/js/geo-colab-map.js:35`, excluir `if (window.aberturaDrawerDeAusencia) numeroAberturaDrawer++;`. Mesmo RED esperado, teste linha 71.
-3. **B — sobrescrever a origem externa.** Em `app/templates/core/_drawer_generico.html:16`, retirar `if (!document.activeElement.closest('#drawer-geral'))`. RED esperado em `fechamento e foco Folha`, teste linha 50.
-4. **B — perder a origem conservada.** Em `app/templates/core/_drawer_generico.html:41`, trocar `painelAusencia.origemFoco = document.getElementById('drawer-geral').origemFoco;` por `painelAusencia.origemFoco = document.activeElement;`. Mesmo RED esperado, teste linha 50.
-
-**Conferência:** `git diff --check` passou. RED, mutantes, navegador e suíte aguardam execução pela sessão [nao verificado]. Node indisponível para validação sintática do JavaScript [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 31/12 18:19 · sessao be38cc898e27 · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 8 | proximo: abrir a volta unica da gaveta | onde: x_1_aval.txt:4 [nao verificado]
-
-**(1) Segue.** Os tetos 57/144, os dois casos e a saída (b), inclusive na leitura final, estão expressamente autorizados. A gaveta já consome sua volta extra do (4). `x_1_aval.txt:4`
-
-- Obs. 1. A cura nomeada toca arquivos compartilhados. Interpreto a autorização específica como válida para esses dois casos. `x_3_laco_da_gaveta.md:21-31`
-- Obs. 2. Continua obrigatório o clique do Ronald nas duas cascas antes do pouso. Para dispensá-lo, falta palavra expressa dele. `app/docs/LEIS.md:101`
-
-**(2) Segue.** A classificação temporária está dentro do corte. `x_1_aval.txt:5,11`
-- Obs. 3. Na dúvida, executar o passo a passo no navegador.
-
-**(3) Segue.** O destino é o BACKLOG da mesma obra. `x_1_aval.txt:6`
-- Obs. 4. Se já houver volta aberta pelo (2), incluir o achado nela. Registrar a triagem como descartada e sem bloqueio para o LACO. `x_1_aval.txt:6`
-
-**(4) Segue.** A volta adicional de 20/30 está autorizada uma vez por peça. `x_1_aval.txt:7,11`
-- Obs. 5. Nas duas saídas, avisar o que ficou de fora e passar a vaga à peça seguinte. `x_1_aval.txt:7`
-
-**(5) Segue.** Preservadas as decisões reservadas ao Ronald e as portas vigentes do B3. `CLAUDE.md:193-196`, `.claude/skills/paradas-e-avais/SKILL.md:20-36`
-
-**(6) Segue.** Prazo até 03/01 às 21h, sem incorporação permanente. `x_1_aval.txt:9`
-- Obs. 6. O aviso de 04/01 deve discriminar voltas, paradas, fila, defeitos posteriores e turnos no intervalo definido, pela conta das acordadas de 30/12. `x_1_aval.txt:9`
-
-**Rito:** compatível com os portões vigentes. `app/docs/LEIS.md:133-135`
-- Obs. 7. Incluir o RED primeiro e a volta intermediária antes do verificador. `CLAUDE.md:19-20,150-154`
-- Obs. 8. Base `5b049ff69a`, estado do c68, classificação dos dois testes dos Uniformes e conteúdo da opção (b) da Central [nao verificado].
-
-_2679 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2685 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
