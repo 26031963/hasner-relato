@@ -20151,6 +20151,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 22:06:06 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:14e2f7d139 (43 car., na trilha privada)
+
 **30/12 22:04:25 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:cbbdb8c66f (4261 car., na trilha privada)
 
 **30/12 21:57:26 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1bdcabbc02 (769 car., na trilha privada)
@@ -30908,3 +30910,22 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 21:59 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: conferência do aval da gaveta do GPS -> Codex | suíte, bateria e pouso do c61 -> lançadores já armados
 - 22:00 colhido RETRATO-POR-EVENTO construtor_1/r.rc (21:56 rc=0) -- retrato por fato em commit (156 de 160 e 260 de 260; sintaxe, travas e imports limpos): refs/rescaldo/retrato-1
 - 22:00 DESPACHO RETRATO-POR-EVENTO: leitura -> Codex (verif_1) | prova na pista com 10 defeitos (r_1) -> sessão | leitura final -> opus
+- 22:06 colhido VINCULAR-UI construtor_p1c/r.rc (21:59 rc=0) -- entrega dentro do teto (188 de 190 e 240 de 240); commit 0d5acd58b sobre a árvore de cima do c61, mão dupla; prova com 10 defeitos (r_1) e leitura do Codex (verif_1) correndo
+- 22:06 colhido CENTRAL-DE-ACAO-LISTA-F5 logs/avais/GAVETA-GPS-SOBE-3012-2158/r.rc (22:01 rc=1) -- a conferência achou uma divergência certa: o contrato do GPS pede leitura final no opus, e o elo 3 do c61 estava sem ela; leitura aberta agora e o pouso passa a cobrar o laudo
+- 22:06 aval LETRA-NO-SISTEMA-3012-2202 (corte Ronald) registrado: segundo complemento da PILULA-UMA-MEDIDA, entra no construtor que ainda não abriu; teto somado 95 e 175
+- 22:06 aval NUNCA-BATEU-NA-FOLHA-3012-2205 (corte Ronald) registrado: obra nova NUNCA-BATEU-NA-FOLHA, depois do c61; a linha da Folha lê a lista C5 e diz Admin
+- 22:06 DESPACHO PILULA-UMA-MEDIDA: conferência do segundo complemento -> Codex | o resto como antes
+- 22:06 DESPACHO NUNCA-BATEU-NA-FOLHA: conferência do aval e dossiê curto -> Codex | construtor -> Codex, depois do c61 | leitura final -> opus, porque folha/ é mão única
+- 22:06 DESPACHO VINCULAR-UI: leitura do verificador -> Codex | prova com defeitos -> pista
+- 22:06 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: leitura final da gaveta do GPS, elo 3 do c61 -> opus
+- 22:08 colhido SMOKE-NAVEGADOR-ZUMBI-PISTA2 construtor_1/r.rc (22:02 rc=0) -- espera extra do navegador dentro do teto (29 de 30 e 89 de 90); commit 095c8473c, mão dupla; prova com 5 defeitos (r_1) e leitura do Codex (verif_1) correndo
+- 22:08 colhido RETRATO-POR-EVENTO verif_1/r.rc (22:05 rc=0) -- 7 pontos que seguram: 4 viram conserto na volta 1 de 2 (evento antigo processado tarde, contagem que colide, transferida de empresa, conta que vence no meio); 3 ficam por decisão técnica: conta que ninguém recalcula e hora extra com falha esperam a manhã, como hoje, e rodada que falha tenta de novo em 5 minutos
+- 22:08 DESPACHO RETRATO-POR-EVENTO: volta 1 de 2 -> Codex construtor | leitura de novo -> Codex | leitura final -> opus
+- 22:08 DESPACHO SMOKE-NAVEGADOR-ZUMBI-PISTA2: leitura do verificador -> Codex | prova com defeitos -> pista
+- 22:09 colhido PILULA-UMA-MEDIDA logs/avais/LETRA-NO-SISTEMA-3012-2202/r.rc (22:07 rc=0) -- conferência verde, 0 divergências; o pedido do construtor já leva a letra no sistema (P-16 a P-21)
+- 22:09 colhido NUNCA-BATEU-NA-FOLHA logs/avais/NUNCA-BATEU-NA-FOLHA-3012-2205/r.rc (22:07 rc=0) -- conferência verde, 0 divergências; falta o dossiê, que roda
+- 22:09 colhido VINCULAR-UI verif_1/r.rc (22:08 rc=0) -- 3 pontos que seguram: duas marcas antigas juntas acendem com número de cada uma, empresa inativa some ao clicar numa pílula, falta o caso de origem no navegador; entram na única volta (construtor_p1d)
+- 22:09 DESPACHO VINCULAR-UI: volta 1 de 1 do passo 1 -> Codex construtor | leitura de novo -> Codex
+- 22:09 colhido SMOKE-NAVEGADOR-ZUMBI-PISTA2 verif_1/r.rc (22:09 rc=0) -- RESUMO: bloqueia 1 | fila 3 | proximo: corrigir verificação do teto | onde: app/core/tests/smoke_processo.py:147
+- 22:10 DECIDIDO (técnica) SMOKE-NAVEGADOR-ZUMBI-PISTA2: o ponto da leitura não segura -- depois dos 15 segundos há uma única leitura do /proc, em milésimos, só para escrever o diagnóstico que o pedido manda; não prolonga a espera e é código de teste. task vazio vai à lista | contestável
+- 22:10 DECIDIDO (técnica) vagas de construtor: RETRATO e VINCULAR cedem a vez ao motor novo (O280 fatia 3), que tem vaga própria pelo V3-PRIMEIRO-BLOCO e já perdeu a vez duas vezes
