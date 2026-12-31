@@ -20193,6 +20193,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 07:52:25 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d74812838c (2331 car., na trilha privada)
+
 **31/12 07:27:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6621b4ed31 (747 car., na trilha privada)
 
 **31/12 07:08:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a0c551a5d0 (337 car., na trilha privada)
@@ -31504,3 +31506,18 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 07:43 superado GESTAO-DE-CAMPO-PAGINA-UNICA-F4 r_3/r.rc (07:43 rc=9) -- prova da volta que o laço reduziu; cancelei só os meus trabalhos na pista
 - 07:43 DESPACHO GESTAO-DE-CAMPO-PAGINA-UNICA-F4: a volta reduzida -> Codex construtor (construtor_e)
 - 07:43 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: peça 1, volta 2 -> Codex construtor (construtor_lugar2), com os três pontos da leitura e a prova que caiu na pista
+- 07:48 colhido CENTRAL-DE-ACAO-LISTA-F5 c65e/volta/r.rc (07:44 rc=1) -- suíte inteira do comboio de 8: 23.715 testes, 3 falhas, as três do motor novo (fatias 3 e 4 da O280): cadastro.py lê a geradora e a vigência por fora da juíza, dia_e_pares.py lê a decisão de hora extra fora da porta; nenhuma das seis obras de tela falhou
+- 07:48 superado CENTRAL-DE-ACAO-LISTA-F5 c65e/arma.rc (07:46 rc=9) -- parei o armador do comboio de 8; superado CENTRAL-DE-ACAO-LISTA-F5 c65e/elos/r.rc (07:46 rc=9) -- elos 3 a 6 já tinham 24 de 24 verdes
+- 07:48 DECISÃO TÉCNICA CENTRAL-DE-ACAO-LISTA-F5: o comboio sobe sem o motor, com as seis obras de tela (c65f, topo 6a2e9632af); suíte inteira nova na pista3 desde 07:46, bateria às 09:20; o motor vai no seguinte | contestável
+- 07:48 colhido VINCULAR-UI dossie_linha/r.rc (07:45 rc=0) -- peça 1, a linha: montador único, seis chaves de ordenação, ficha curta como opção
+- 07:48 DESPACHO O280: desenho da cura das três falhas -> Codex leitura (cura_c65e); f6 e f7 não abrem até as fatias 3 e 4 ficarem verdes (V3-PRIMEIRO-BLOCO, item 6)
+- 07:48 DESPACHO PIRAMIDE-DOS-JUIZES: conferência do aval PIRAMIDE-VOLTA-3112-0750 -> Codex verificador
+- 07:49 colhido VINCULAR-UI r_app/r.rc (07:48 rc=1) -- cinco defeitos caíram, 848 testes vizinhos, 1 vermelho: teste antigo sem banco cujo dublê não conhece a consulta do aplicativo; o acerto foi para a base sem o motor (d1d6ed7935)
+- 07:49 DESPACHO VINCULAR-UI: a linha do dublê -> Codex construtor (construtor_app2)
+- 07:50 colhido O280 dinheiro_sombra/f3n/r.rc (07:48 rc=1) -- 0 de 4 iguais, e a causa não é a fatia 3: as 32 mil diferenças por competência são só dois campos novos do espelho, dispensada e palavra_marco, que vieram do ACABAMENTO-DO-LAUDO (365cf86352, no ar desde 05:01), depois do retrato de antes; nenhum valor existente mudou e folha, fechamento e TXT saem iguais. A prova se refaz com a mesma base dos dois lados, já com a cura das três falhas
+- 07:50 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_ml1/r.rc (07:47 rc=0) -- a conversa julga as perguntas em lote; 92 de 150 linhas de produto e 170 de teste; medida das 40 conversas largada
+- 07:51 colhido PIRAMIDE-DOS-JUIZES ../avais/PIRAMIDE-VOLTA-3112-0750/r.rc (07:50 rc=0) -- conferência verde, 0 divergências
+- 07:51 colhido PIRAMIDE-VOLTA-3112-0750 r.rc (07:50 rc=0) -- conferência verde, 0 divergências, 4 observações
+- 07:51 DESPACHO PIRAMIDE-DOS-JUIZES: passo 1, 15 fichas em hoje_1 e 14 em hoje_2 -> Codex leitura
+- 07:52 colhido VINCULAR-UI dossie_gaveta/r.rc (07:51 rc=0) -- dossiê da peça 3 guardado; ela abre depois da peça 1 e da troca de posto no ar
+- 07:52 PUXADA VINCULAR-UI -> peça 1, a linha, na fila da vaga das telas (construtor_linha), atrás da peça 1 da Central
