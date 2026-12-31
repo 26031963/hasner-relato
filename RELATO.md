@@ -31112,3 +31112,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:21 colhido CENTRAL-DE-ACAO-LISTA-F5 foto_abre/r.rc (00:21 rc=0) -- 12 fotos, antes e depois; dois pontos para a volta 2: nome quebrado no meio da palavra a 375 e linha 5 px mais baixa que a antiga
 - 00:23 colhido TROCA-DE-POSTO-SEM-VINCULO verif_2/r.rc (00:13 rc=0) -- releitura bloqueia 5; medido em produção: 1 pessoa com vigências sobrepostas hoje, 0 amanhã, e 1 vínculo absorvido com início futuro; LACO por classe em decide_2, para a volta extra da noite (20 e 40)
 - 00:23 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_abre2/r.rc (00:20 rc=0) -- releitura bloqueia 3; LACO por classe em decide_abre, com os dois pontos das fotos, para a volta 2 (130 e 220 com o extra da noite)
+- 00:29 colhido UNIFORMES-PARTE-2 construtor_f2v2/r.rc (00:23 rc=0) -- 11 de 15 e 25 de 25, só o nome no lugar do CPF; reempilhado sobre o c62 em 7f853da83; prova r_1 (17 defeitos) e tempo do /api/me/ em mede_me
+- 00:29 colhido O280 construtor_f3f/r.rc (00:23 rc=0) -- fatia 3, volta extra em 14 de 15 e 16 de 30; commit 193c1d070; sem banco 46 de 48 defeitos caem; prova r_f3g e releitura verif_f3f
