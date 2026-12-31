@@ -36,6 +36,8 @@ RESPONDIDA por construtor (19:35, censo fechado): PAREI: censo-RESOLVER-CONFIRMA
 
 ESPERANDO: bateria de selos do c60 (20:26 30/12), com a suíte inteira já verde (23.608 testes); depois o pouso das três peças: atraso que não vira dia de falta, atestado que espera o documento e a gaveta da Resolver na Folha | arquivo=logs/CENTRAL-DE-ACAO-LISTA-F5/c60/pouso/r.rc
 
+AVISO AO RONALD (07:24 31/12 31/12): a troca de turno desta manhã, só leitura. Das 06:50 às 07:10, 20 de 130 batidas passaram de 4 segundos (15%), contra 14 de 111 ontem (13%); a pior levou 14 s, contra 9,3 s. A batida comum levou 1,5 s, igual a ontem. Nenhuma se perdeu. Nessa hora a máquina estava com 18% a 35% de folga, contra 60% ontem, por trabalho meu de conferência e pela prova do dinheiro do motor novo. Não provei que foi isso, mas é o que mudou de um dia para o outro. Por isso, das 06:45 às 07:15 e das 18:45 às 19:15, não rodo mais trabalho pesado nesta máquina. Meço de novo amanhã.
+AVISO AO RONALD (07:24 31/12 31/12): a gaveta da Resolver desde ontem às 20:22, com o quadro da escala no ar. Abrir uma pessoa leva 0,8 s no meio (14 aberturas), contra 1,1 s antes; o quadro da escala responde em 0,26 s (6 vezes). A tela inicial da Resolver abriu em 1,2 s nas 3 vezes, contra 14,8 s antes, mas 3 vezes é pouco para garantir. A validação em lote, que ainda é a antiga, segue levando minutos.
 AVISO AO RONALD (05:41 31/12): O MAPA DO GPS na gaveta está no ar, para o seu clique, no computador e no celular. Antes, F5 para a página pegar o programa novo.
 (1) Onde: Central, linha da pessoa, no botão Decidir de um chamado de batida fora do posto. A gaveta abre com o mapa: o círculo do posto e o ponto da batida, a distância escrita, e embaixo cada batida numa linha.
 (2) O que ver: tocar em outra linha move o ponto no mapa; "Aceitar a batida" ou "Aceitar as N batidas" vale para todas, e a recusa, só para a linha escolhida. Se posto, raio ou batida mudar enquanto a gaveta está aberta, o clique é recusado e a tela pede para abrir de novo.
@@ -31467,3 +31469,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 07:19 colhido GESTAO-DE-CAMPO-PAGINA-UNICA-F4 laco_1/r.rc (07:17 rc=0) -- mesma classe; DECIDIDO PELA LEI (CLAUDE.md, PRINCIPIO): CONTINUAR numa volta curta | contestável: a guarda passa a valer só para repetir o mesmo botão coletivo, e o Enter segurado não grava
 - 07:19 DESPACHO O280 bloco 2: conferência única dos três estudos -> Codex
 - 07:19 DESPACHO GESTAO-DE-CAMPO-PAGINA-UNICA-F4: volta curta -> Codex construtor
+- 07:24 medido PILHA-DA-BATIDA-RECALCULO-INLINE, manhã de 31/12: 20 de 130 acima de 4 s das 06:50 às 07:10, pior 14,0 s; ontem 14 de 111 e 9,3 s; aviso no topo; repetir em 01/01
+- 07:24 medido RESOLVER-MOSTRA-A-CAUSA, depois da subida: abrir a pessoa 0,82 s no meio (14), quadro da escala 0,26 s (6); aviso no topo

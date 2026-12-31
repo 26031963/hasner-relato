@@ -1,7 +1,48 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 07:18** · publicado em **31/12/2026 07:21** (UTC-3)
+> Ultima resposta processada: **31/12/2026 07:23** · publicado em **31/12/2026 07:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 07:23 · sessao 5b645bc3434b · - · - · origem=Ronald (tmux)
+
+**F5-1 — DECIDIDO PELA LEI O271.** “Banco de horas segue como esta (sem lei; nao exportado)” (`app/docs/PROMPTS.md:1223`). A L-093 limita as pontas pelo déficit daquele dia (`app/docs/LEIS.md:113`). B16 deve entregar 30 minutos de atraso. A compensação de banco pertence à fatia 9. As cláusulas convencionais exigem acordo ou ajuste e não autorizam consumo automático do saldo (`app/docs/LEIS.md:963,1004,1066`).
+
+**Abertura da fatia 5:** os totais estimados 175/180 e 194/200 deixam margens de 5 e 6 linhas, respectivamente [nao verificado]. Ainda é necessário fechar a entrada antecipada diurna, pois a pausa/janela publica trabalho anterior ao marco e a bateria conserva 540 trabalhados contra 520 de base (`app/ponto/calculador/pausa_janela.py:112-118`, `app/ponto/tests/test_o280_bateria_da_lei.py:6634`). É necessário passar a classificação do cadastro ao carregador (`app/ponto/management/commands/diff_calculador.py:77-82`, `app/ponto/calculador/dia_e_pares.py:71,99`). O juiz da escala certa já existe e usa vínculo e assinaturas por competência (`app/escala/services/escala_certa.py:19-51`).
+
+**Contas conferidas:**
+
+- B07: R = 231 + 210 = 441, teto 39, atraso 9. O mutante que duplica o par inteiro produz R = 672 e teto zero. Os 18 minutos alegados pelo estudo só ocorreriam se duplicasse exclusivamente o atraso (`app/docs/LEIS.md:113`).
+- B09: R = 415, teto 65, atraso após parcial = 25 − 15 = 10, antecipada = 40 − 30 = 10. Crédito solto de 8 reduz atraso a 2 (`app/docs/PROMPTS.md:3031`, `app/ponto/services/credito_parcial.py:86-97`).
+- B11: trabalho real 260 + 205 = 465, trabalho da rubrica 445, teto 480 − 465 = 15. Antecipada = 15 (`app/docs/LEIS.md:117`, `app/docs/PROMPTS.md:14`).
+- B14: R = 230 + 250 = 480, previsto elegível 540 − 60 = 480, teto zero. Deve explicitar geradora compatível ou nula com vínculo vigente, ausência de feriado e pausa efetivamente descontada (`app/docs/CORTES.md:1221-1222`, `app/ponto/tests/test_teto_pausa_batida.py:476-572`).
+
+**Saldo já registrado:** a questão da folga trabalhada no teto da L-093 permanece anotada em `app/docs/PROMPTS.md:4215` e `app/docs/BACKLOG.md:2976`. A diferença é teto zero ou 30 minutos. O dado histórico registra zero dias mistos em 950 examinados. Deve ser mencionada como dúvida anterior, fora da numeração das dez perguntas.
+
+## 31/12 07:23 · sessao 73b07aba2f13 · - · - · origem=Ronald (tmux)
+
+**F7-1 — DECIDIDO PELA LEI.** A volta dentro da tolerância conserva o adicional pelo marco previsto, aplicando-se a mesma tolerância ao realizado. B03 resulta em 360 minutos valorados, 360 noturnos e 411,428571 legais. As batidas físicas comprovam 355 minutos. `app/docs/PROMPTS.md:1205,2841,2846,3636`.
+
+**F7-2 — PERGUNTA DE LEI.** O desconto por duração sai primeiro da base e do diurno. A HE ancora na cauda dos períodos, com transbordo reverso. Nenhuma dessas regras escolhe entre dois trechos diurnos disponíveis. A faixa admitida pelo oráculo permite declarar a incerteza, mas não fixa o valor da futura rubrica definitiva. B16 conserva 420 minutos noturnos e 480 legais, com HE noturna entre 0 e 60 minutos. Recomendo a primeira opção, condicionada à decisão do dono. `app/docs/CORTES.md:1069`, `app/docs/PROMPTS.md:344,1744,1754,3629`.
+
+A combinação convencional usada em B16 exige cláusula cadastrada. A PR000573/2026 concede hora de 60 minutos junto à janela estrita, portanto não comprova a combinação sintética de redução mantida com prorrogação afastada. `app/docs/LEIS.md:85,990`, `app/docs/PROMPTS.md:1361`.
+
+**F7-3 — CADASTRO OU AVISO.** A própria fila determina aviso ao ligar a cláusula e encaminhamento da pergunta somente nesse momento. O levantamento registrado encontrou zero pessoas nas quatro datas. B20 conserva 660 trabalhados e 420 noturnos, com a eventual dobra e sua parcela noturna indeterminadas. `app/docs/BACKLOG.md:3468`, `app/docs/LEIS.md:117,120`.
+
+**Teto da fatia 7.** Recorte estimado em 140/176, retirando as 30 linhas de formação da cota de HE, entregues pela fatia 8. As regras 24–25 podem ser provadas com cotas sintéticas, mas o DIFF informa a ausência da cota real até a integração. A fatia inteira pede 170/176, sujeito à recontagem dos fatos já entregues pela 3 e 4 e das lacunas cadastrais. Recomendo o teto integral para cumprir o caso de origem pela porta real. Estimativas [nao verificado].
+
+Os campos de trabalho, pausa, base e pontas já existem. Faltam a identidade estável da jornada, o consumo da prorrogação efetiva para a pausa por duração, a classificação completa da escala e a representação convencional da hora de 60 minutos fora da 12x36. `app/ponto/calculador/pausa_janela.py:15-17,112-138`, `app/ponto/calculador/dia_e_pares.py:14,41,49`, `app/ponto/calculador/cadastro.py:15,40,72,88-91`, `app/ponto/management/commands/diff_calculador.py:77-82`, `app/core/regua_cct.py:495-507`.
+
+## 31/12 07:22 · sessao f69f2e546ea5 · - · - · origem=Ronald (tmux)
+
+F6-1, F6-2, F6-3 e F6-5 estão decididas pela lei escrita. F6-4 e F6-6 dependem de cadastro, dos juízes existentes e da declaração de dúvida quando a informação faltar. Nenhuma das seis exige lei nova. `app/docs/PROMPTS.md:1221-1222,3706,3759`; `app/docs/LEIS.md:80,84,154-155,961`; `app/docs/CORTES.md:1008,1209`.
+
+A fatia 6 pode ser recortada para uma estimativa de 93 linhas de produto e 164 de teste, deixando a composição do dia misto, regra 46, para a classificação da fatia 8 e a composição por vínculo da 11. A conta integral permanece estimada em 154/192. [nao verificado] [nao verificado]
+
+A fatia 3 já entrega os recortes da pausa, trabalho e base da HE. A 4 entrega previsto, pausa declarada, vínculo e convenção por dia. A atribuição por bloco permanece ausente. `app/ponto/calculador/pausa_janela.py:112-138`; `app/ponto/calculador/cadastro.py:40-48,76-91`.
+
+O estudo da 6 omitiu um caso específico da escala SDF, cuja indenização é zero quando seu cadastro estiver reconhecido. `app/docs/LEIS.md:81`.
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 07:18 · sessao 507d21e6adb5 · O280 · leitura · origem=Code
 
@@ -1604,307 +1645,4 @@ Diff entregue na cópia, sem commit. Execução do RED, mutante e suíte reserva
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 07:01 · sessao 78a9ae539fa1 · PLANO-DE-ESCALAS-ETAPAS-3-E-4 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 4 | proximo: devolver B2 remanescente ao dono | onde: app/templates/escala/tipos_lista.html:106
-
-## 1. Página antiga, processo novo
-
-**Esse sentido do B2 está curado.**
-
-- Contador e botão de busca antigos recebem `HX-Redirect`, preservando integralmente os parâmetros do pedido. (`app/escala/views.py:442-444`)
-- Filtros e busca comuns usam endereço explícito e campos do formulário. Mesmo que a barra de endereço contenha `painel`, esses pedidos continuam recebendo fragmentos. (`app/templates/escala/tipos_lista.html:52-57`, `app/templates/core/_filtro_campos.html:75-84,141-143`)
-- Na página nova, os contadores pedem `formato=gaveta`, ficando fora do desvio. (`app/templates/escala/tipos_lista.html:115-120`)
-- O redirecionamento passa pela autorização `ver_escalas`. O destino permanece na rota da casa, com o recorte reaplicado na segunda leitura. (`app/escala/views.py:438-450`, `app/escala/urls.py:12`)
-
-## 2. Processo antigo, template novo
-
-**Bloqueio 1 — B2 parcialmente curado.** Se o segundo GET ainda for atendido pelo processo antigo, a navegação chega ao endereço correto, mas a gaveta continua sem abrir. A view antiga fornece `grupos_painel`, enquanto o template novo exige `quem_usa` para disponibilizar o conteúdo. A prova nova simula a primeira resposta sem o conteúdo, porém usa o processo novo para atender a navegação seguinte. (`app/escala/views.py:425-430,455`, versão anterior em x_1; `app/templates/escala/_tipos_resultado.html:106`, `app/escala/tests/test_o122_etapa4_quem_usa.py:132-142`)
-
-A ocorrência efetiva durante a subida está [nao verificado]. A incompatibilidade permanece demonstrável pelo código nas condições do B2 anterior, enquadrando-se no `CLAUDE.md:166-168`.
-
-- Não há laço automático. A abertura pelo endereço inteiro depende de conteúdo já renderizado, sem novo fetch. (`app/templates/escala/tipos_lista.html:126-136`)
-- Login redirecionado, HTTP 403 e erro de rede são tratados pela gaveta antes da chamada ao callback. A recusa de permissão que redireciona também segue esse tratamento. (`app/templates/core/_drawer_generico.html:25-52`, `app/colaboradores/mixins.py:382-385`)
-
-## 3. Retirada de `abrirLegado()` do swap
-
-Nenhuma regressão adicional encontrada.
-
-- O endereço direto continua abrindo a gaveta no `DOMContentLoaded`. (`app/templates/escala/tipos_lista.html:126-136`)
-- Após mudar o filtro, o pedido deixa de carregar `painel`. A chamada retirada não teria conteúdo legado para abrir. (`app/templates/escala/tipos_lista.html:52-57`, `app/escala/views.py:475,495`)
-- A volta pelo navegador com página persistida recarrega o endereço. (`app/static/pwa.js:467`)
-
-## 4. Provas alteradas
-
-| Alteração | Conferência |
-|---|---|
-| Contagem de chamadas ao leitor | Equivalente. Uma chamada antes do PDF e duas acumuladas depois. `app/escala/tests/test_o122_etapa4_quem_usa.py:44,53` |
-| Rótulos, grupos e pessoas do supervisor | As afirmações consolidadas são equivalentes. `app/escala/tests/test_o122_etapa4_quem_usa.py:54,75,96` |
-| Endereço antigo | Acrescenta prova do cabeçalho, recorte e ausência de leitura antecipada. `app/escala/tests/test_o122_etapa4_quem_usa.py:102-110` |
-| Navegador | Preserva mouse, Tab, Enter, Esc, foco e largura. Acrescenta navegação pelo endereço antigo nas três larguras, com a limitação do B2 descrita acima. `app/escala/tests/test_o122_etapa4_quem_usa.py:124-142` |
-| Fragmento autorizado | Mantém a prova de fragmento normal e a recusa do pedido legado. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:916-925` |
-
-O teste do orçamento de consultas chamado `fragmento` agora mede o redirecionamento seguido da página inteira. A gaveta propriamente dita perdeu essa cobertura direta. (`app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:184-186,859`)
-
-## 5. Proibido e Pronto
-
-| Exigência | Resultado |
-|---|---|
-| Criar, mudar, arquivar ou excluir escala | Respeitada. `app/escala/views.py:410-487` |
-| Wizard e cópia | Respeitada nos diffs fornecidos. `app/templates/escala/_tipos_resultado.html:25,38,48,62` |
-| Recusas do Excluir | Preservadas. `app/escala/views.py:165,459,588` |
-| Recorte por posto | Preservado. `app/escala/escopo.py:8-25` |
-| Conta de pessoas | Mesmo leitor. `app/escala/views.py:448-450` |
-| Migration, ponto, folha e motor | Nenhuma alteração nos diffs fornecidos. |
-| Consulta por pessoa ou escala dentro de laço | Nenhuma introduzida pela volta. `app/escala/views.py:413-436` |
-| Item 7 | B2 remanescente. `app/templates/escala/tipos_lista.html:106` |
-| Item 8 | Atalho implementado, agrupado por escala. `app/escala/views.py:410-426,524-527` |
-| Item 9 | PDF pelo componente da casa, com as mesmas linhas e ordem. `app/templates/escala/_quem_usa.html:3`, `app/escala/views.py:427,478-487` |
-| Pronto | Provas escritas para origem, larguras, PDF e supervisor. Execução [nao verificado]. `app/escala/tests/test_o122_etapa4_quem_usa.py:38-100,112-142` |
-
-Nenhum órfão adicional encontrado. `abrirLegado()` conserva seu chamador. (`app/templates/escala/tipos_lista.html:136`)
-
-**Teto confere pelos anexos x_1 e x_2.**
-
-- Produto — 55 + 20 + 12 + 34 = **121/130**.
-- Testes — 3 + 37 + 14 + 4 + 142 = **200/200**. [nao verificado]
-
-O aval original registra 150/200. A entrega cabe também no teto mais estrito solicitado de 130/200. (`app/docs/CORTES.md:4170`) Comparação independente contra o commit-base [nao verificado].
-
-## Fila
-
-1. PDF com nomes compridos e 577 pessoas. (`app/core/relatorio_pdf.py:79-98`)
-2. Rótulo numérico de filtro ausente das opções. (`app/core/filtro.py:267`)
-3. Foco após fechamento nos endereços legados `todos` e `busca`. (`app/templates/escala/tipos_lista.html:123-130`)
-4. Medição direta do orçamento de consultas da gaveta. (`app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:859`)
-
-B1 acolhido conforme o aval do item 7. Suíte, fotos, bateria e provas em execução [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 31/12 07:00 · sessao 8ccc353f825f · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
-
-RESUMO: a abertura do fio pede novamente a lista antes mesmo de conferir se a conversa recebida ainda é a atual | proximo: brief do construtor | onde: app/templates/chamados/painel_gestao.html:519-520
-
-**CENTRAL-DE-ACAO-LISTA-F5 — Peça 1**
-
-O arquivo `x_1_aval.txt` foi lido pelo anexo fornecido. As referências a ele abaixo usam a numeração das linhas desse anexo. A identificação do commit pelo Git não pôde ser confirmada na cópia [nao verificado]. [nao verificado]
-
-## A. MAPA — O caminho atual
-
-| Passo | Comportamento | Onde |
-|---|---|---|
-| 1 | Clicar no cabeçalho expande os chamados já presentes na página. | `_lista_resumo.html:61-62`, `painel_gestao.html:385-389` |
-| 2 | Clicar em Abrir fio ou num chamado chama `abrirFio`, passando a pessoa, o chamado de destino e o endereço do modal. | `_lista_resumo.html:85-88` |
-| 3 | `abrirFio` abre a gaveta, reduz a largura da lista em 472 px e pede a conversa por `fetch`. | `painel_gestao.html:489-517` |
-| 4 | `modal_fio_colaborador` verifica o direito, marca as mensagens recebidas como lidas, monta a conversa e marca as aberturas como lidas. | `app/chamados/views.py:1023-1045` |
-| 5 | O HTML da conversa retorna. A primeira ação do cliente é chamar `atualizarListaCentral()`. | `app/chamados/views.py:1112`, `painel_gestao.html:518-519` |
-| 6 | Só depois o cliente verifica se a abertura ainda é a atual, injeta o HTML e leva a conversa ao chamado escolhido. | `painel_gestao.html:520-539` |
-| 7 | `atualizarListaCentral` chama `pedirLista`, que faz outro GET ao painel, com os filtros e a página atual. | `painel_gestao.html:425-434` |
-| 8 | O servidor devolve o partial correspondente ao modo. O HTMX substitui o conteúdo de `#lista-chamados`. | `app/chamados/views.py:844-880`, `painel_gestao.html:431` |
-| 9 | O cliente restaura os grupos expandidos, o foco, a rolagem e os números das pílulas. | `painel_gestao.html:303-318,372,391-405` |
-
-### De onde vem o desconto de Mensagens
-
-A escrita no banco acontece no pedido da **conversa**. `marcar_lidas` preenche `lido_dp_em` dos followups ainda não lidos, e `marcar_aberturas_lidas` altera `abertura_lida_dp` de falso para verdadeiro. (`app/chamados/services/nota.py:131-139`, `app/chamados/models.py:1205-1206`.)
-
-No pedido seguinte da lista, `pessoas_nao_lidas` é recalculado, contando pessoas distintas com abertura ou mensagem não lida. Mensagens recebe o tamanho desse conjunto. Ao selecionar essa pílula, a consulta também restringe a lista ao conjunto, razão pela qual a pessoa desaparece. (`app/chamados/services/painel.py:234-242,349-350`.)
-
-Há dois escritores posteriores do número:
-
-- `atualizarPlacar`, a cada 120 segundos, enquanto a página está visível. Para as pílulas, compara o carimbo do placar com o da última lista. (`painel_gestao.html:320-364,376-382`.)
-- `aplicarFiltros`, que copia os `data-n-*` do partial recém-recebido, atualmente sem verificar se o número envelheceu. (`painel_gestao.html:391-393`, `_lista_resumo.html:2-8`, `_lista_chamados.html:2-8`.)
-
-O `hx-swap-oob` existe no filtro universal da casa. Na Central desta cópia, o mecanismo correspondente é `aplicarFiltros`. O envelope das ações do fio publica `HX-Trigger` para o toast. (`app/templates/core/_filtro_estados.html:7-14`, `painel_gestao.html:372,391-393`, `app/core/respostas.py:195-207`.)
-
-## B. CENSO
-
-Os nomes abreviados abaixo correspondem aos arquivos em `app/templates/chamados/` e seus `partials/`.
-
-### Escritores
-
-| Estado | Sítios |
-|---|---|
-| Lista | Busca, urgência, empresa, praça — `painel_gestao.html:147-153,176-205`. |
-| Lista | Paginação Resumo — `_lista_resumo.html:12,17`. Paginação Detalhada — `_paginacao_chamados.html:6,11`. |
-| Lista | Pílulas, saída da aba de encerrados — `painel_gestao.html:172,435-445`. |
-| Lista | Troca de modo, por navegação da página inteira — `painel_gestao.html:407-415`. |
-| Lista | Atualização após cobrança em massa — `painel_gestao.html:85`. |
-| Lista | Re-render de ação no fio ou lote — `painel_gestao.html:369-375`. |
-| Lista | Entrada comum `pedirLista`/`atualizarListaCentral` — `painel_gestao.html:430-434`. |
-| Lista | Sucesso do GET do fio — `painel_gestao.html:519`. |
-| Lista | Filtrar pela pessoa e limpar esse filtro — `painel_gestao.html:655-669`. |
-| Lista | Cobrança individual, devolução e validação na Detalhada — `_js_cobranca.html:56`, `_busca_arquivados.html:88`, `_lista_chamados.html:132`. |
-| Pílulas | Render inicial da Fila de trabalho — `painel_gestao.html:46-53,94-100`. HE — `:121-129`. Equipe e robô — `:133-140`. |
-| Pílulas | Atualizador JSON e números do partial da lista — `painel_gestao.html:320-363,391-393`. |
-| Não lida no banco | Followups e aberturas — `app/chamados/services/nota.py:131-139`, `app/chamados/models.py:1205-1206`, `app/chamados/views.py:1032-1045`. |
-| Não lida na tela | Render do negrito, ponto azul e texto para leitor de tela — `_lista_resumo.html:77-80`. Classes, badge e cor de mensagens da Detalhada — `_lista_chamados.html:34,50,89`. |
-| Estado dos grupos | `toggleGrp` altera `hidden`, `aria-expanded` e a seta — `painel_gestao.html:385-389`. |
-| Gaveta da conversa | `abrirFio`, `fecharFio` e respectivos `_fioAberto`, visibilidade e margem — `painel_gestao.html:489-504,555-560`. |
-| Gaveta da conversa | HTML recebido, destino dentro do fio e cabeçalho — `painel_gestao.html:521-539,544-553`. |
-| Rolagem | Restauração depois de swap — `painel_gestao.html:311-318`. Retorno após limpar filtro de pessoa — `:667-669`. |
-| Rolagem | Restauração geral de contexto — `app/templates/core/_posicao_volta.html:116-131,144-170`. |
-| Nome preso | A barra de filtros já é sticky. O cabeçalho da pessoa atualmente pertence ao grid comum do cartão. — `painel_gestao.html:146`, `_lista_resumo.html:30-46,61-86`. |
-
-### Leitores e entradas
-
-| Estado | Sítios |
-|---|---|
-| Filtros efetivos | Metadados da lista consumidos pelo placar, paginação e volta de contexto — `_lista_resumo.html:2-8`, `_lista_chamados.html:2-8`, `painel_gestao.html:325-330,651-654`, `app/templates/core/_posicao_volta.html:65-66`. |
-| Filtros da tela | Os oito campos em `filtrosDaTela` — `painel_gestao.html:425-428`. |
-| Não lida | `pessoas_nao_lidas`, contagem individual e projeção para os grupos — `app/chamados/services/painel.py:238-242,383-387,415-416,529-530`. |
-| Gaveta | Abrir fio e chamado no Resumo — `_lista_resumo.html:85,88`. |
-| Gaveta | Clique na pessoa na Detalhada, acompanhado de `filtrarPorColab` — `_lista_chamados.html:44`. |
-| Gaveta | Endereço contendo `colab_id`, `chamado_id`, `pergunta_id`, `foco` ou `_abrir_volta`, respeitando `so_filtro` — `painel_gestao.html:447-465`. |
-| Gaveta | Raio-X fecha a gaveta genérica e chama `abrirFio` — `painel_gestao.html:609-622`. |
-| Gaveta | Botão de fechar — `painel_gestao.html:282`. |
-| Gaveta | Ficha completa lê `_fioAberto`. A guarda da requisição também o lê — `painel_gestao.html:484-487,520,539`. |
-| Rolagem da lista | `beforeSwap` guarda `scrollTop`, grupos e foco — `painel_gestao.html:303-309`. |
-| Rolagem da lista | `filtrarPorColab` guarda página e rolagem — `painel_gestao.html:655-657`. |
-| Rolagem da lista | Captura de todos os elementos `[data-volta-scroll][id]` — `app/templates/core/_posicao_volta.html:44,90-95`. |
-| Contexto do fio | A âncora publica `data-volta-painel="fio-…"` e a captura produz `_abrir_volta`. — `modal_fio.html:77`, `app/templates/core/_posicao_volta.html:72-89`. |
-
-O pedido de propostas após render altera apenas o indicador de proposta dos cartões existentes. Continua independente do fluxo de leitura. (`_lista_resumo.html:105-119`.)
-
-## C. DESENHO
-
-### 1.1 — Abrir sem refazer a lista
-
-**Previsão de 24 linhas de produto [nao verificado].**
-
-1. Condicionar o pedido da linha 519 ao modo Detalhada, identificável pelo `data-modo` da lista. Preservar o GET do fio e a guarda da abertura atual. (`painel_gestao.html:519-539`, `_lista_resumo.html:5`, `_lista_chamados.html:5`.)
-2. Publicar no retorno bem-sucedido do GET um carimbo de leitura do servidor, por exemplo `X-Fio-Lido-Em`, obtido após as duas escritas de leitura. (`app/chamados/views.py:1032-1045,1112`.)
-3. Quando a resposta chegar, procurar a `.hx-grp[data-colab]` correspondente. Retirar o peso 700 e os dois spans do indicador não lido, preservando mensagem, hora e demais informações. (`_lista_resumo.html:61,77-80`.)
-4. Descontar uma pessoa quando ela estava não lida e integrava a lista exibida. A operação deve ser idempotente por leitura da pessoa. (`painel_gestao.html:47,391-393`, `_lista_resumo.html:77-78`.)
-
-**Proteção temporal**
-
-Os carimbos existentes são:
-
-| Carimbo | Significado |
-|---|---|
-| `data-lido-em` | Instante inicial da leitura da lista. `app/chamados/services/painel.py:234`, `_lista_resumo.html:7`. |
-| `lido_em` do JSON | Instante inicial do placar calculado diretamente. `app/chamados/views.py:1005-1016`. |
-| `lavrado_em` | Instante inicial da fotografia lavrada utilizada pelo placar. `app/core/management/commands/lavrar_badge_navbar.py:39-42,92-94`. |
-| `data-placar-em` | Último carimbo aceito pelo atualizador periódico naquele elemento de metadados. `painel_gestao.html:345-349`. |
-
-O desenho deve guardar os carimbos das leituras locais por pessoa e o carimbo da última contagem absoluta aceita, fora de `#filtros-efetivos`, pois esse elemento é substituído. Ambas as fontes de atualização de Mensagens passam pela mesma verificação de frescor. (`painel_gestao.html:345-349,391-393`.)
-
-Enquanto houver abertura pendente de pessoa visível e não lida, preservar o número de Mensagens perante fotografias concorrentes. Uma fotografia pode já incorporar a leitura no banco antes de o HTML do fio chegar. No sucesso, aplicar o desconto uma vez e aceitar posteriormente fotografias comprovadamente posteriores. Essa precaução evita tanto o retorno do desconto quanto o desconto em dobro. (`app/chamados/services/painel.py:234-242`, `app/chamados/views.py:1032-1045`.)
-
-Quando chegar uma lista antiga, retirar novamente o indicador das pessoas cuja leitura confirmada é posterior à fotografia. Uma lista suficientemente recente pode apresentar uma mensagem nova e legitimamente voltar a indicar não lida. (`_lista_resumo.html:7,77-80`, `painel_gestao.html:372,391-393`.)
-
-O efeito de leitura da pessoa A ocorre antes da guarda visual da linha 520, mesmo que B já esteja aberta. A guarda continua impedindo que a conversa atrasada de A substitua B. Pessoa ausente da lista, inclusive a aberta pelo Raio-X, aguarda o próximo placar para ajustar o número. (`painel_gestao.html:519-539,609-617`, `x_1_aval.txt:9`.)
-
-Falha HTTP, rede interrompida ou redirecionamento para login preservam o estado local de leitura. Hoje o GET verifica apenas `r.ok`, insuficiente para distinguir um login retornado com HTTP 200 após redirecionamento. (`painel_gestao.html:517,539`, `app/config/settings/base.py:108`.)
-
-### 1.2 — Quem foi aberto permanece em Mensagens
-
-**Previsão de 16 linhas de produto [nao verificado].**
-
-**Contrato proposto:** parâmetro GET repetido `abertos`, contendo IDs das pessoas abertas durante a permanência naquele filtro e página.
-
-- Receber números decimais positivos de até 19 dígitos, dentro da faixa do identificador, deduplicados e limitados a 100 IDs. O teto de 100 é uma proposta para comportar mudanças de integrantes durante sucessivos refazimentos da página [nao verificado]. Reusar o padrão existente em `app/chamados/views.py:885-890`.
-- Parâmetro ausente significa conjunto vazio. A interpretação vale exclusivamente para Resumo em Mensagens. (`app/chamados/views.py:844-870`, `app/chamados/services/painel.py:349-350`.)
-- Aplicar a união `pessoas_nao_lidas | abertos` somente na restrição da lista. O conjunto original permanece sendo a fonte de `mensagens` e `g.nao_lido`. (`app/chamados/services/painel.py:238-242,350,530`.)
-
-O ponto correto da união é a linha 350. Ali o queryset já sofreu os recortes existentes de direito, busca, colaborador, empresa, praça, urgência e estado. Assim, um ID aberto ou fornecido manualmente continua sujeito ao universo autorizado. (`app/chamados/services/painel.py:113-132,318-350`, `app/chamados/views.py:844-880`.)
-
-Os grupos retidos recebem os chamados e as contagens recalculados pelo serviço atual. Entram na ordenação existente e depois na paginação de 25 pessoas. Caso uma ação retire todos os chamados daquela pessoa do recorte, ela sai. (`app/chamados/services/painel.py:474-504,518-543`.)
-
-**Memória no cliente**
-
-Reusar `htmx:configRequest`, que já intercepta os pedidos da lista e determina `paginaPedida`. A memória pertence à combinação normalizada dos oito filtros e página, considerando a equivalência entre o modo Resumo explícito e o padrão. (`painel_gestao.html:366-368,425-434`.)
-
-Registrar a intenção de abrir antes do GET, pois uma decisão em outro fio pode pedir a lista enquanto aquela leitura ainda está em andamento. Na falha, retirar a tentativa que jamais teve abertura bem-sucedida. (`painel_gestao.html:516-539,369-375`.)
-
-Trocar filtro, busca ou página limpa a memória de retenção. Respostas de um contexto anterior ficam impedidas de repovoá-la. Os carimbos da proteção contra fotografias antigas têm vida própria, pois trocar página não desfaz uma leitura confirmada. (`painel_gestao.html:366-368,425-445`, `x_1_aval.txt:9-10`.)
-
-**Caso-limite:** uma requisição da lista já enviada antes do clique pode omitir a pessoa que acabou de ser lida. O partial sozinho não permite saber se ela desapareceu pela leitura ou pela saída real do recorte. Se o mesmo pedido explícito continuar válido, o construtor deve reconciliá-lo com os IDs agora conhecidos, repetindo somente essa intenção de atualização. A abertura ordinária permanece sem pedido adicional da Central. (`_lista_resumo.html:2-8,59-103`, `painel_gestao.html:366-375,430-434`.)
-
-### 1.3 — Cartão e chamado marcados
-
-**Previsão de 9 linhas de produto [nao verificado].**
-
-Guardar a pessoa selecionada e, separadamente, o ID do chamado efetivamente clicado. O botão Abrir fio passa `g.fio_id` mesmo quando o usuário escolheu apenas a pessoa. Por isso, distinguir a origem do clique por um argumento opcional ou pelo ID do elemento de origem. (`_lista_resumo.html:85,88`.)
-
-Uma única rotina aplica `#eff6ff` ao cartão correspondente e ao chamado escolhido, quando presente. Chamá-la na abertura, no fechamento e depois de restaurar os grupos expandidos durante um swap. (`_lista_resumo.html:30,46`, `painel_gestao.html:311-315,489-504,555-560`.)
-
-Ao mudar de pessoa, a seleção anterior é retirada. Ao fechar, a seleção desaparece. Raio-X e endereço direto marcam os elementos encontrados. Uma busca por elemento inexistente termina sem erro. (`painel_gestao.html:447-465,609-617`, `x_1_aval.txt:11`.)
-
-A marca antiga da Detalhada usa `r.dataset.colab`, enquanto o atributo daquela tabela é `data-colaborador-id`. A correção segue na fila indicada no aval. (`painel_gestao.html:493`, `_lista_chamados.html:36`, `x_1_aval.txt:8`.)
-
-### 1.4 — Conservar a altura e o foco
-
-**Previsão de 8 linhas de produto [nao verificado].**
-
-A margem de 472 px altera a largura dos cartões e pode produzir quebras no nome, nos indicadores do cartão, nos três quadros superiores e na barra de filtros. Preservar apenas `scrollTop` deixa o elemento em outra altura da janela. (`painel_gestao.html:41,45,106,135,146,504`, `_lista_resumo.html:35,46,69`.)
-
-A correção proposta é:
-
-1. Guardar o ID do elemento clicado e seu `getBoundingClientRect().top` imediatamente antes da alteração de largura.
-2. Alterar a largura e ajustar a barra superior.
-3. Medir novamente a posição do mesmo elemento após o rearranjo.
-4. Somar a diferença entre as duas medidas a `#lista-scroller.scrollTop`. Confirmar a compensação no próximo frame quando necessário.
-5. Restaurar o foco com `preventScroll`, resolvendo o elemento pelo ID, inclusive depois de uma troca de HTML.
-
-O ajuste deve ocorrer tanto na abertura quanto no fechamento. Pode alcançar o limite natural da rolagem. Nesse caso, o restante da diferença é a limitação expressamente prevista no aval. (`painel_gestao.html:260,303-318,503-504,555-560`, `x_1_aval.txt:12`.)
-
-Caso o chamado tenha desaparecido numa decisão, reaproveitar a recuperação de foco pelo cabeçalho da pessoa e pelo alvo da lista. (`painel_gestao.html:314`.)
-
-### 1.5 — Cabeçalho preso no alto
-
-**Previsão de 7 linhas de produto [nao verificado].**
-
-O ancestral de rolagem adequado já existe em `#lista-scroller`, com `overflow:auto`. Entre ele e o cabeçalho, os contêineres atuais do Resumo não estabelecem outro ancestral de rolagem. (`painel_gestao.html:260-263`, `_lista_resumo.html:30,58-62`.)
-
-Hoje o botão do cabeçalho, telefone e Abrir fio são três irmãos do grid. Aplicar sticky somente ao botão deixaria os outros dois para trás. (`_lista_resumo.html:33,43-45,62-85`.)
-
-Reunir os três elementos em um cabeçalho comum com as mesmas colunas e folgas. Em desktop, esse cabeçalho recebe `position:sticky;top:0`, fundo opaco herdado do cartão e camada superior ao corpo, cujo `z-index` atual é 1. O limite do próprio cartão faz o cabeçalho sair quando acabam seus chamados. Preservar a borda da esquerda, a separação do corpo e o fundo azul quando selecionado. (`_lista_resumo.html:30-46,61-100`.)
-
-Reusar `toggleGrp` para o clique no espaço livre do novo cabeçalho, preservando telefone, botão Abrir fio e teclado. O arranjo de até 600 px pode conservar o grid atual mediante `display:contents` no wrapper. (`_lista_resumo.html:47-56,61-62,84-85`, `painel_gestao.html:385-389`.)
-
-### 1.6 — Os três quadros na mesma linha
-
-**Previsão de 11 linhas de produto [nao verificado].**
-
-A gaveta retira 472 px da largura do painel esquerdo. A largura nominal disponível a 1920 é aproximadamente 1422 px, considerando as medidas da casca. (`painel_gestao.html:504`, `app/static/css/hasner-ponto.css:277-295`.)
-
-**Quantos pixels faltam hoje:** [nao verificado]. O anexo não contém dimensões renderizadas, fonte efetivamente usada nem valores atuais dos contadores.
-
-O construtor deve medir a soma das larguras necessárias aos três quadros, mais os dois intervalos de 10 px, descontando a largura disponível do contêiner. Medir antes e depois de recolher o robô. (`painel_gestao.html:41,43,104,133-140`.)
-
-A parte cinza a recolher é o span que contém o ícone de robô, `#auto-hoje` e `#auto-7d`. Manter os dois números no DOM e usar a dica do quadro Equipe para apresentar seus valores e períodos enquanto estiver recolhido. (`painel_gestao.html:133-140`.)
-
-Reusar o atualizador periódico, que já escreve os dois números, e a mesma rotina de dimensionamento depois do swap de lista, da abertura e do fechamento. O dimensionamento deve terminar antes da compensação de altura do item 1.4. (`painel_gestao.html:343-363,372,503-504,555-560`.)
-
-Se ainda houver falta, preservar `flex-wrap:wrap` e registrar no AVISO AO RONALD o déficit medido à resolução de 1920. A 1366 a quebra está autorizada. (`painel_gestao.html:41`, `x_1_aval.txt:14,30`.)
-
-## D. CORRIDAS
-
-| Sequência | Resultado exigido do desenho | Referência |
-|---|---|---|
-| Abrir A e depois B, B responde primeiro | B continua sendo a conversa selecionada. Os sucessos de ambas retiram os respectivos indicadores e descontam cada pessoa uma vez. | `painel_gestao.html:519-539` |
-| A responde depois de fechar a gaveta | A leitura confirmada ainda produz seu efeito na linha existente. A gaveta permanece fechada. | `painel_gestao.html:520,555-560` |
-| Placar chega durante a abertura | Preservar Mensagens até ser possível aplicar o desconto sem duplicidade. | `painel_gestao.html:345-349`, `app/chamados/views.py:1032-1045` |
-| Lista antiga chega depois da leitura | Reaplicar o estado lido e conservar o número atual. Reconciliar a retenção se o pedido explícito saiu antes do clique. | `painel_gestao.html:372,391-393`, `_lista_resumo.html:7,77-80` |
-| Decisão em Mensagens | O pedido normal da ação inclui os abertos. A pessoa permanece se tiver chamados no recorte, com contagens atuais, sem contar a leitura antiga em Mensagens. | `painel_gestao.html:369-375`, `app/chamados/services/painel.py
-
-[truncado em 20000 de 31850 caracteres]
-
-## 31/12 06:57 · sessao ff79021c5284 · - · - · origem=Ronald (tmux)
-
-**Frontend — referências consolidadas**
-
-- O refazimento na abertura está em `app/templates/chamados/painel_gestao.html:519`, antes da guarda contra resposta atrasada na linha 520. A atualização por ações permanece nas linhas 369–374.
-- O placar compara `lavrado_em` ou `lido_em` com a fotografia da lista nas linhas 345–350. A troca da lista escreve os números novamente nas linhas 391–393. A proteção precisa abranger ambos os escritores e preservar o tempo da última contagem absoluta aceita.
-- O sinal não lido do resumo vem de `app/templates/chamados/partials/_lista_resumo.html:77–80`. O botão Abrir fio também passa um identificador de chamado na linha 85, portanto precisa distinguir a origem do clique para marcar apenas o cartão.
-- O cabeçalho sticky exige reunir os três elementos irmãos das linhas 62–85 do resumo num cabeçalho comum. A lista já tem o ancestral de rolagem adequado em `app/templates/chamados/painel_gestao.html:260`. O corpo possui `z-index:1` em `app/templates/chamados/partials/_lista_resumo.html:45`, portanto o cabeçalho necessita camada superior e fundo opaco.
-- A correção de altura deve medir o elemento clicado imediatamente antes de mudar `marginRight` e recalcular depois do rearranjo da barra e dos cartões. Restaurar foco por ID com `preventScroll`, reaproveitando as linhas 303–318 do painel.
-- A largura nominal disponível a 1920 com a gaveta aberta é aproximadamente 1422 px, antes de eventual barra de rolagem, conforme `app/static/css/hasner-ponto.css:277–295` e `app/templates/chamados/painel_gestao.html:504`. A falta efetiva em pixels permanece [não verificado].
-- O robô pode ser recolhido mantendo seus dois elementos numéricos no DOM, `app/templates/chamados/painel_gestao.html:140`. O atualizador periódico já escreve ambos nas linhas 343–363. A dica do quadro pode ler os mesmos valores.
-- A marca temporal da leitura precisa nascer no servidor depois das escritas de leitura em `app/chamados/views.py:1035` e `:1045`. Uma resposta redirecionada para login não pode provocar alteração local.
-- O envelope de ações pode devolver HTTP 200 também em recusas e publicar `HX-Trigger`, conforme `app/core/respostas.py:195–207`. O comportamento atual de refazer a lista após esse envelope está em `app/templates/chamados/painel_gestao.html:374`.
-- Estimativa de 56–76 linhas de produto, incluindo retenção e carimbo do backend. A contagem definitiva exige o diff do construtor [não verificado]. Todas as referências e os pormenores do censo foram enviados ao agente principal.
-
-_2416 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2419 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
