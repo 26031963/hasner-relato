@@ -1,4 +1,6 @@
-PAREI: censo-VINCULAR-UI | espera Codex
+PAREI: ! AUSENCIA-UMA-VIGENTE B3 | espera Ronald, só o comboio c60; as outras seguem -- (21:34 30/12) as três peças do c60 estão prontas: suíte com 23.608 testes, bateria com 148 selos, leituras finais aprovadas. A trava soltou a peça 1 às 18:25 para a árvore daquela hora. Depois o c59 subiu e trouxe a mudança de um arquivo de teste (test_fila_validar_lote.py), a peça foi lida de novo e aprovada às 19:02 (final/laudo_c60_1c.md), mas a trava não aceita uma segunda aprovação sozinha. As peças 2 e 3 estão livres. O pouso está armado e pergunta a cada minuto: com o rearme dele no terminal, sobe sozinho.
+
+RESPONDIDA por construtor_p1c (21:34 30/12, pedido corrigido com arquivo e linha): PAREI: censo-VINCULAR-UI | espera Codex
 
 RESPONDIDA por construtor_1 (20:18, censo fechado): PAREI: censo-SMOKE-NAVEGADOR-ZUMBI-PISTA2 | espera Codex
 
@@ -20147,6 +20149,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 21:34:25 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:8e62f25ce9 (44 car., na trilha privada)
+
+**30/12 21:33:41 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:aa8efd691b (1777 car., na trilha privada)
+
 **30/12 21:32:21 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:8e62f25ce9 (44 car., na trilha privada)
 
 **30/12 21:32:20 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:ee21700167 (37 car., na trilha privada)
@@ -30846,3 +30852,15 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 21:09 DESPACHO ACABAMENTO-DO-LAUDO-3012: conferência do aval -> Codex | que palavra em cada combinação medida (DOSSIE_item3) -> Codex | construtor -> Codex, com o c60 no ar | leitura final -> opus
 - 21:26 aval PILULA-26-UMA-MEDIDA-3012-1925 (corte Ronald) registrado: obra nova PILULA-UMA-MEDIDA, pílula e atalho com 26 px no sistema inteiro e o painel situacional de volta a uma fileira
 - 21:26 DESPACHO PILULA-UMA-MEDIDA: conferência do aval e dossiê curto -> Codex | construtor -> Codex, depois do ACABAMENTO | leitura final -> opus, se o juiz disser mão única
+- 21:34 bateria do c60 verde: 148 selos, 21:31. O pouso parou no elo 1 (AUSENCIA-UMA-VIGENTE): a trava soltou a árvore das 18:25 e o elo é o da leitura das 19:02; só o rearme do Ronald destrava. Elos 2 e 3 livres. PAREI no topo; o pouso pergunta a cada minuto
+- 21:34 conferências verdes: NONE-DO-ESPELHO-3012-2110 e PILULA-26-UMA-MEDIDA-3012-1925, 0 divergências
+- 21:34 VINCULAR construtor_p1c e RETRATO construtor_1 voltaram do portão do censo (falta de arquivo e linha; conferência do UNIFORMES ainda no Codex): pedidos corrigidos e rearmados
+- 21:34 colhido NONE-DO-ESPELHO-3012-2110 r.rc (21:33 rc=0) -- conferência verde, 0 divergências; o item (3) entra no construtor_1 do ACABAMENTO
+- 21:34 colhido PILULA-26-UMA-MEDIDA-3012-1925 r.rc (21:33 rc=0) -- conferência verde, 0 divergências; dossiê curto rodando
+- 21:34 colhido UNIFORMES-PARTE-2-3012-1955 r.rc (21:34 rc=0) -- conferência verde, 0 divergências; dossiê em duas metades rodando
+- 21:36 colhido ACABAMENTO-DO-LAUDO-3012 DOSSIE_item3/r.rc (21:35 rc=0) -- a palavra do marco em cada combinação medida; a reconstrução da lista em espelho.py:799 apagava o marco coberto e entra na cura
+- 21:36 DECIDIDO PELA LEI NONE-DO-ESPELHO-3012-2110: marco antigo sem cobertura e sem falta lançada mostra só a hora, como o de hoje, porque o aval manda a hora sempre e palavra só com cobertura ou falta lançada; ausência aprovada do dia inteiro vence a marca antiga da célula | contestável
+- 21:36 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_gpsg4/r.rc (21:36 rc=0) -- a gaveta com o GPS passou: 0 bloqueio, 3 na fila; entra no c61 com o texto da Resolver e o Confirmar
+- 21:37 colhido UNIFORMES DOSSIE_2/servidor/r.rc (21:37 rc=0) -- metade do servidor pronta e sem achado; espera a metade das telas para fechar o pedido
+- 21:37 colhido RESOLVER-CONFIRMAR-DIZ-QUANTAS verif_1/r.rc (21:37 rc=0) -- 0 bloqueio, 1 na fila; entra no c61, falta o txt8 embaixo
+- 21:37 colhido PILULA-UMA-MEDIDA DOSSIE/r.rc (21:37 rc=0) -- dossiê curto pronto; fechar o pedido do construtor
