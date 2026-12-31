@@ -1,7 +1,105 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 01:57** · publicado em **31/12/2026 02:00** (UTC-3)
+> Ultima resposta processada: **31/12/2026 02:04** · publicado em **31/12/2026 02:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 02:04 · sessao c0cb7733a2f9 · TROCA-DE-POSTO-SEM-VINCULO · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 3 | proximo: colher as provas na pista | onde: app/escala/folgas.py:767 (anexo x_5)
+
+1. **Aval:** não achei divergência com regra viva. O corte Ronald emenda expressamente a borda (2)c. `CLAUDE.md:31,214`, `app/docs/CORTES.md:4421`
+2. **Peça:** não achei caso em que a migração altere a sequência dos dias de um vínculo.
+   - Folga a 31 dias ou menos: recusa. Folga futura fora do sucessor: também recusa. `app/escala/folgas.py:767-769` (x_5)
+   - Nos demais casos, o sucessor herda a âncora e recebe a fotografia pertinente. `app/colaboradores/services/vinculo.py:1260-1267` (x_6), `app/escala/folgas.py:771-777` (x_5)
+   - Uma folga distante deixada do outro lado do corte não altera a fase: havendo fotografia no próprio mês, existe referência a no máximo 30 dias. Sem fotografia mensal, vale a âncora ou o ciclo. `app/escala/models.py:1553-1640`
+
+**Observações**
+- Registrar no BACKLOG o conselho dos 31 dias, sem construir, conforme x_1.
+- A peça foi conferida pelos anexos. O commit fd9459bac e o registro dos avais de 31/12 na cópia [nao verificado].
+- Resultado dos 24 defeitos, suite, selos e leitura final [nao verificado]. [nao verificado]
+
+O rito proposto confere com as regras. `app/docs/CORTES.md:4087,4428`, `.claude/skills/paradas-e-avais/SKILL.md:20-29`, `.claude/skills/raias-e-pouso/SKILL.md:42-48`
+
+Os 71 continuam protegidos pelo ! do Ronald. `app/docs/CORTES.md:4431-4432`
+
+## 31/12 02:03 · sessao 73e82845d875 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: sessão executar os dois censos | onde: app/chamados/services/painel.py:476
+
+- **Z-1.** O cartão localiza o mesmo botão por `.hx-resumo-grid`. O restante do atributo permanece idêntico. `app/templates/chamados/partials/_lista_resumo.html:61`
+- **Z-2.** A atribuição de `verbo` segue exatamente o código solicitado. `app/chamados/services/painel.py:476`
+- **Z-3.** Total, ordem e rótulos preservados. `app/chamados/services/painel.py:492`, `:502`, `:523`, `:539`
+
+**Prova de equivalência** (`painel.py:476–480`)
+
+| Caso | Verbo antes → depois | `continue` antes → depois |
+|---|---|---|
+| Vivo no mapa com verbo | valor → valor | não → não |
+| Vivo no mapa sem verbo | `None` → `None` | não → não |
+| Vivo fora do mapa | — | sim → sim |
+| Encerrado no mapa | `None` → `None` | não → não |
+| Encerrado fora do mapa | `None` → `None` | não → não |
+
+**Mutantes para o Code**
+
+- Restaurar `firstElementChild` em `_lista_resumo.html:61`. Deve reproduzir o primeiro RED de x_2.
+- Restaurar as três linhas originais de `painel.py:476`. Deve reproduzir o segundo RED de x_2.
+
+**Entrega:** 6 linhas adicionadas, 4 removidas, exclusivamente nos dois arquivos. `git diff --check` passou. Nenhum teste alterado. Sem commit. [nao verificado]
+
+Resultado dos censos e execução dos mutantes [nao verificado], conforme instrução de execução pela sessão.
+
+## 31/12 02:01 · sessao 25a3fe30ad10 · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão medir o painel no Chromium e certificar RED-CERTO | onde: app/core/tests/test_pilula_uma_medida.py:106
+
+### Entrega V-1 a V-7
+
+| Item | Resultado |
+|---|---|
+| V-1 | Gaveta com `display:inline;min-height:0;` e exceção literal correspondente. `app/templates/core/config/contas_setores.html:20`, `app/core/tests/test_pilula_uma_medida.py:22`. |
+| V-2 | Limpar e Mensagens conservam a caixa flexível, conforme aval PILULA-26, item (1). O emoji permanece conforme LETRA-DA-CASA, item (3), “A janela que ele abre nao muda.” |
+| V-3 | Inicial a 1900 e 1366 px, gaveta a 1366 px. A sonda informa largura necessária, disponível e faltante. `app/core/tests/test_pilula_uma_medida.py:106`. Medidas efetivas [nao verificado]. |
+| V-4 | Guarda ampliada. Leitura de 345 templates e três CSS retornou zero desvios. `app/core/tests/test_pilula_uma_medida.py:39`. |
+| V-5 | Situacional aberto incluído na prova tipográfica, exigindo pílula e atalho visíveis. `app/core/tests/test_pilula_uma_medida.py:136`. |
+| V-6 | Campos sem tipo explícito, `time` e `file` conferidos. `app/core/tests/test_pilula_uma_medida.py:143`. |
+| V-7 | Lastro aperta a largura das pílulas e a asserção exige aumento de `amassadas`. `app/folha/tests/test_retrato_folha_smoke_chromium.py:169`, `:369`. Mordida no Chromium [nao verificado]. |
+
+### Teto do diff
+
+| Arquivo | Entram | Saem |
+|---|---:|---:|
+| `app/templates/core/config/contas_setores.html` | 1 | 1 |
+| `app/core/tests/test_pilula_uma_medida.py` | 32 | 32 |
+| `app/folha/tests/test_retrato_folha_smoke_chromium.py` | 2 | 2 |
+
+Teto cumprido conforme `git diff --numstat` contra a base indicada. Saldo do teste principal igual a zero. [nao verificado]
+
+### Seis grupos de defeitos a plantar
+
+1. **V-1** — Em `app/templates/core/config/contas_setores.html:20`, retirar `display:inline;min-height:0;`. Cai `test_medida_e_letra_so_na_regra`.
+2. **V-3** — Em `app/templates/core/dashboard2.html:94`, trocar `data-cols-aberto="1fr"` por `data-cols-aberto="600px"`. Deve cair `test_fileira_e_caixas`.
+3. **V-4** — Cinco variantes independentes. Todas foram acusadas na leitura estática em memória por `test_medida_e_letra_so_na_regra`.
+
+   | Arquivo e linha | Trecho → troca |
+   |---|---|
+   | `app/templates/chamados/painel_gestao.html:46` | `style="border-radius` → `style="FONT-SIZE:12px;border-radius` |
+   | Mesmo local | `style="border-radius` → `style="/* comentário */ padding:20px;border-radius` |
+   | `app/templates/core/_barra_gestao.html:68` | `class="rot-parado">` → `class="rot-parado" style="font-size:12px">` |
+   | `app/templates/holerite/_drawer_celula.html:60` | `.rot-parado { display:` → `.rot-parado { font-size:12px; display:` |
+   | `app/templates/chamados/partials/_js_resolver.html:52` | Acrescentar `clicado.querySelector('.rot-parado').style.setProperty('padding','20px');` |
+
+   Foram acusadas também as variantes no botão interno da praça (`app/templates/core/config/_contas_setores_conta.html:21`) e no seletor `.rot-correndo` (`app/templates/holerite/_drawer_celula.html:59`).
+
+4. **V-5** — Em `app/templates/core/dashboard2.html:54`, antepor a `.atalho-item {` a regra `#painel-aninhado-corpo .hx-atalho-fx{font-weight:400!important;}`. Deve cair `test_familia_nas_telas`.
+5. **V-6** — Em `app/static/css/hasner-ponto.css:56`, trocar `button, input` por `button, input:not([type="time"]):not([type="file"])`. Deve cair `test_familia_nas_telas`.
+6. **V-7** — Em `app/folha/tests/test_retrato_folha_smoke_chromium.py:145`, retirar `e.scrollWidth > e.offsetWidth + 1 ||` da sonda. Deve cair `test_MORDE_o_instrumento_SABE_acusar_barra_ESTRANGULADA`.
+
+A certificação dos REDs e mutantes pelo Code e a medição dos 1900 px permanecem [nao verificado].
+
+**LEI-AKITA:** origem=app/static/css/hasner-ponto.css:538, testemunha=caixa medida no navegador, RED=V-1/V-3/V-4/V-5/V-6/V-7, quem-mais-le=telas da obra, juizes novos=0, padrao=Single Source of Truth.
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 01:57 · sessao f5e9dac5dca8 · NUNCA-BATEU-NA-FOLHA · leitura · origem=Code
 
@@ -1460,122 +1558,4 @@ Pista, medidas, fotos, suíte e confirmação independente do teto [nao verifica
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 01:12 · sessao 32f6276cb987 · TROCA-DE-POSTO-SEM-VINCULO · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 3 | proximo: abrir construtor Codex | onde: CLAUDE.md:214 [nao verificado]
-
-1. B1 — A cura na origem respeita a LEI-AKITA. RED dos homônimos antes da correção. CLAUDE.md:11-24.
-2. Teto — 15/20 de produto e 40/40 de teste cabem no aval fornecido. CLAUDE.md:277-281. [nao verificado]
-3. F1 — A emenda expressa da borda (2)c autoriza a recusa sem gravar, preservando a atomicidade. app/docs/CORTES.md:4421.
-4. Frase insuficiente — Registrar na fila está expressamente autorizado. A regra anterior sobre recusas trata de ausências. app/docs/CORTES.md:809.
-5. Rito — Cópia própria, mutantes e opus independente estão conformes. CLAUDE.md:175-178.
-6. B3 — Se armado, exige liberação pela porta própria. .claude/skills/paradas-e-avais/SKILL.md:20-31.
-7. Comboio — Conferência elo a elo, certificação, selos e merge com deploy no mesmo ato estão conformes. app/docs/CORTES.md:4087; .claude/skills/suite-e-pistas/SKILL.md:18-23; .claude/skills/raias-e-pouso/SKILL.md:46-49.
-8. Proibido e Pronto — Mantidos integralmente, inclusive o ! dos 71. app/docs/CORTES.md:4431-4432.
-9. Observação 1 — Aval de 31/12, teto da noite e árvore reprovada conferidos pelo texto fornecido. Presença deles na cópia [nao verificado].
-10. Observação 2 — F1 também menciona folga fora do vínculo novo. Alcance dessa recusa além dos 31 dias [nao verificado]. Vale o limite literal da emenda.
-11. Observação 3 — Manter a nova verificação Codex e a suíte inteira verde antes do opus final. .claude/skills/cura-e-selos/SKILL.md:38-51.
-
-## 31/12 00:44 · sessao 81ff2b8774d5 · O280 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/ponto/calculador/cadastro.py:37,79
-
-## Cura entregue
-
-- **F-1:** janela ampliada em 31 dias de cada lado, mantendo uma única carga de folgas. `app/ponto/calculador/cadastro.py:36-37`, `app/escala/alimentacao.py:98-108`.
-- **F-2:** intervalo declarado obtido pela diferença entre jornada bruta e previsto julgado, com as quatro guardas solicitadas. Reutiliza `_jornada_bruta_cadastro` e preserva a virada da meia-noite. `app/ponto/calculador/cadastro.py:79-86`, `app/escala/models.py:769-775`.
-- **F-3:** folga sem célula e fase indefinida recebem régua `(0,0,170)`. `app/ponto/tests/test_v3_cadastro_por_dia.py:90-102`.
-
-Diff restrito aos dois arquivos autorizados. `git diff --check` passou. [nao verificado]
-
-## Teto medido
-
-Por `git diff --numstat 890db2ce38`:
-
-| Categoria | BASE | Atual | Teto |
-|---|---:|---:|---:|
-| Produto | 140 | 147 | 165 |
-| Testes | 100 | 140 | 140 | [nao verificado]
-
-## Seis RED
-
-Resultados previstos por inspeção da BASE. Execução [nao verificado].
-
-| Caso | BASE → exigido | Motivo do RED | Teste | [nao verificado]
-|---|---|---|---|
-| 01/03 | `(False,0)` → `(True,720)` | Janeiro excluído da janela | `app/ponto/tests/test_v3_cadastro_por_dia.py:122` |
-| Folga sem célula | `(0,170,170)` → `(0,0,170)` | Soma indevida das pausas | `app/ponto/tests/test_v3_cadastro_por_dia.py:93` |
-| Fase indefinida | `(0,170,170)` → `(0,0,170)` | Soma indevida das pausas | `app/ponto/tests/test_v3_cadastro_por_dia.py:95` |
-| Trabalho sem saída | `(0,170,170)` → `(0,0,170)` | Intervalo declarado com previsto zero | `app/ponto/tests/test_v3_cadastro_por_dia.py:96` |
-| Segundo par no DNA | `(635,0,85)` → `(635,85,85)` | Leitura exclusiva do primeiro par | `app/ponto/tests/test_v3_cadastro_por_dia.py:104` |
-| Saldo insuficiente | `(30,75,75)` → `(30,30,75)` | Soma ignora a guarda do previsto | `app/ponto/tests/test_v3_cadastro_por_dia.py:105` |
-
-Fundamento dos RED: `app/ponto/calculador/cadastro.py:36-37,79` na BASE e `app/escala/utils.py:2413-2424,2463-2517`.
-
-## Quatro defeitos a plantar
-
-Todos em `app/ponto/calculador/cadastro.py`.
-
-| Linha | Trecho literal | Troca | Teste que deve cair | [nao verificado]
-|---|---|---|---|
-| 37 | `inicio - timedelta(days=31), fim + timedelta(days=31)` | `inicio.replace(day=1) - timedelta(days=1), fim.replace(day=28) + timedelta(days=4)` | 01/03 |
-| 86 | `regua = Regua(previsto, declarado, cad)` | `regua = Regua(previsto, cad if len(pausas) > 1 else declarado, cad)` | Folga, fase indefinida e saída ausente |
-| 83 | `declarado = bruto - previsto` | `declarado = cad` | Saldo insuficiente |
-| 80 | `and pausas and` | `and len(pausas) > 1 and` | Segundo par no DNA |
-
-Execução dos mutantes, suíte, preservação financeira e desempenho [nao verificado]. [nao verificado]
-
-**PERGUNTAS DE LEI: 0**
-
-## 31/12 00:42 · sessao ea2c05da18ba · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: sessão certificar RED-CERTO, mutantes e suíte | onde: app/chamados/services/painel.py:474
-
-## Entrega
-
-- **E-1:** consulta única para agrupamento e detalhes, com verbo condicionado ao estado vivo. Rótulos produzidos somente para a página. `app/chamados/services/painel.py:474-526`.
-- **E-2:** títulos acessíveis ao mouse e clique no espaço livre ou telefone vazio. `app/templates/chamados/partials/_lista_resumo.html:34-62`.
-- **E-3:** mantido o acionamento nativo do botão. `_lista_resumo.html:62`.
-- **E-4:** altura de linha herdada, nome e empresa em blocos. `_lista_resumo.html:34-37,66`.
-- **E-5:** nome desce quando seta e círculo disputam espaço, conforme a composição móvel de x_1. `_lista_resumo.html:48-54`.
-- **E-6:** conferência ampliada dos valores visuais e do contorno de foco. `app/chamados/tests/test_smoke_central_limpa.py:56-78`.
-
-## Teto conferido
-
-Contra `6bbaa7a6d9cac655c3d3cc1a542cac205c144e9e`, contando somente linhas que entram:
-
-| | Utilizado | Teto | Saldo |
-|---|---:|---:|---:|
-| Produto | 86 | 130 | 44 |
-| Teste | 220 | 220 | 0 | [nao verificado]
-
-`git diff --numstat` conferido. `git diff --check` sem apontamentos.
-
-## REDs — motivo esperado na BASE
-
-| Caso | Motivo do vermelho | Teste | [nao verificado]
-|---|---|---|
-| Nascimento concorrente | Cartão conta dois chamados antes de conhecer o verbo do novo. | `test_resumo_so_a_pagina.py:28` |
-| Encerramento concorrente | Verbo Decidir permanece associado ao estado Resolvido. | `test_resumo_so_a_pagina.py:63` |
-| Títulos | Pseudo-elemento intercepta o mouse. | `test_smoke_central_limpa.py:235` |
-| Alturas | Medidas divergem da referência construída com os valores antigos. | `test_smoke_central_limpa.py:243-245` |
-| Nome a 375 px | Palavra fragmentada entre linhas. | `test_smoke_central_limpa.py:248-254` |
-
-Execução dos REDs [nao verificado].
-
-## Seis defeitos a plantar
-
-| Arquivo e linha | Trecho literal | Troca | Teste que deve cair | [nao verificado]
-|---|---|---|---|
-| `painel.py:476` | `if status in VIVOS and c_id not in _part['mapa']:` | `if False:` | `test_MORDE_40_colabs_25_linhas_zero_chamados_materializados` |
-| `painel.py:478` | `_part['mapa'].get(c_id) if status in VIVOS else None` | `_part['mapa'].get(c_id)` | `test_fecho_entre_particao_e_resumo_historico` |
-| `_lista_resumo.html:34` | `.hx-resumo-grid, .hx-resumo-chamado { line-height:inherit; }` | Acrescentar após essa regra `.hx-resumo-grid::after { content:""; position:absolute; inset:0; }` | `test_titulos_alturas_e_palavras`, títulos |
-| `_lista_resumo.html:34` | `line-height:inherit` | `line-height:normal` | `test_titulos_alturas_e_palavras`, alturas |
-| `_lista_resumo.html:49` | `flex-wrap:wrap; overflow-wrap:break-word` | `flex-wrap:nowrap; overflow-wrap:anywhere` | `test_titulos_alturas_e_palavras`, palavras |
-| `_lista_resumo.html:32` | `outline:2px solid #0078d4` | `outline:none` | `test_estilo_do_cartao_de_antes` |
-
-Diff entregue na cópia, sem commit. Mutantes, suíte, fotos e medição de desempenho ficam para certificação da sessão [nao verificado]. [nao verificado]
-
-**PERGUNTAS DE LEI: 0**
-
-_9070 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9073 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
