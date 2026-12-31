@@ -1,7 +1,348 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 07:41** · publicado em **31/12/2026 07:41** (UTC-3)
+> Ultima resposta processada: **31/12/2026 07:47** · publicado em **31/12/2026 07:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 07:47 · sessao e1e232cf3c10 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO e medir as 40 conversas | onde: app/chamados/services/fio.py:464
+
+Diff entregue na cópia, sem commit. AST dos quatro arquivos e `git diff --check` passaram. Suite, mutantes, consultas efetivas e tempos [nao verificado]. [nao verificado]
+
+## Decisões
+
+| Decisão | Implementação |
+|---|---|
+| C-1 | Alimentação condicionada a `com_explicacao`. `app/chamados/services/fio.py:647` |
+| C-2 | Uma chamada ao C6 em lote, incluindo disputas fechadas e externas. As instâncias recebem o memo do juiz. `app/chamados/services/fio.py:436`, `:464`, `:466` |
+| C-3 | Memo com chave `(estado, None, None)`. Paridade individual preparada para os casos pedidos. `app/chamados/tests/test_conversa_em_lote.py:79` |
+| C-4 | Batidas cruas alimentam o explicador. A apuração conserva sua autoridade existente. `app/chamados/services/explicador.py:179`, `app/ponto/turnos.py:3126` |
+| C-5 | Eleição existente reaproveitada, com até duas consultas. `app/chamados/services/fio.py:137`, `:165`, `:437` |
+| C-6 | Teste do GET inteiro, comparando `response.content` sob relógio congelado. `app/chamados/tests/test_conversa_em_lote.py:149`. Comparação efetiva entre BASE e diff [nao verificado]. |
+
+**Achado C-2:** a contagem do botão Reabrir ainda consulta instâncias próprias pelo juiz `perguntas_corrigiveis`. Essa leitura pertence ao render e permanece fora dos arquivos autorizados neste corte. `app/chamados/templatetags/chamados_tags.py:253`, `app/chamados/juizes.py:1989`.
+
+Casos conservados no avulso, conforme C-3:
+
+- Projeção atual divergente da projeção no instante consultado.
+- Conversa com data civil.
+- Pergunta materializada cujo colaborador possui batida apurável posterior ao instante.
+
+`app/chamados/services/fio.py:451`, `:459`. A incidência desses casos na amostra fornecida é [nao verificado].
+
+## Teto
+
+| Arquivo | Adições | Exclusões |
+|---|---:|---:|
+| `fio.py` | 53 | 32 |
+| `explicador.py` | 39 | 8 |
+| `test_conversa_em_lote.py` | 169 | 0 |
+| `test_smoke_central_limpa.py` | 1 | 1 |
+
+**Produto: 92/150. Testes: 170/170.** [nao verificado]
+
+A correção da resposta atrasada está em `app/chamados/tests/test_smoke_central_limpa.py:279`.
+
+## Consultas por juiz
+
+Contagens anteriores das 20 conversas de cada grupo, fornecidas em `x_3_medida_de_antes.txt:9` e `:22`.
+
+| Juiz | Pesadas antes | Comuns antes | Depois |
+|---|---:|---:|---|
+| `pergunta_viva` | 5.143 | 1.073 | [nao verificado] |
+| `classificar_falta` | 476 | 405 | [nao verificado] |
+| `turnos_do_colab` | 971 | 683 | [nao verificado] |
+| `por_que_nao_fecha` | 2.541 | 1.310 | [nao verificado] |
+| `motivo_fora_da_fabrica` | 498 | 153 | [nao verificado] |
+| `estado_aplicacao_pergunta` | 818 | 237 | [nao verificado] |
+| `classificar_resposta_validacao` | 107 | 26 | [nao verificado] |
+
+Pela estrutura do diff, as batidas datadas do explicador passam a uma consulta conjunta, e a relação de perguntas usada pelo juiz de órfãos recebe uma carga compartilhada. `app/chamados/services/explicador.py:161`, `app/chamados/services/fio.py:643`.
+
+## Mutantes para o RED-CERTO
+
+Todos os testes abaixo estão em `app/chamados/tests/test_conversa_em_lote.py`. A execução dos mutantes cabe ao Code.
+
+| Decisão | Defeito a plantar | Teste que deve cair | [nao verificado]
+|---|---|---|
+| C-1 | Trocar `agora=timezone.now() if com_explicacao else None` por `agora=timezone.now()` | `test_RED_um_lote_inclui_fechada_e_externa_so_no_admin:45` |
+| C-2 | Trocar `juizes.perguntas_vivas_em_lote(lote, agora=agora, julgadas=julgadas)` por `julgadas.update({p.pk: juizes.pergunta_viva(p) for p in lote})` | Mesmo teste, linha 45 | [nao verificado]
+| C-3 | Retirar `atual != no_instante or` da guarda de elegibilidade | `test_RED_ato_posterior_conserva_o_avulso:109` |
+| C-3, memo | Trocar `(juizes._chave_memo_pv(p), None, None)` por `(juizes._chave_memo_pv(p), None, agora)` | `test_RED_paridade_pergunta_a_pergunta_no_relogio_local:79` |
+| C-4 | Trocar `Batida.objects.filter(alvo)` por `Batida.objects.filter(alvo, retratada_em__isnull=True)` | `test_RED_eleicao_e_batidas_cruas_em_lote:120` |
+| C-5 | Substituir a chamada única de `disputas_do_chamado_em_lote(chamado_ids, ...)` por chamadas individuais de `disputas_do_chamado_em_lote([cid], ...)` | Mesmo teste, linha 120 | [nao verificado]
+| C-6 | Trocar `perguntas=perguntas_por_disputa.get(d.pk)` por `perguntas=perguntas_por_disputa.get(d.pk) if d.aberta else []` | `test_RED_modal_inteiro_mesmo_html_do_avulso:149` |
+
+A certificação dos REDs, a igualdade byte a byte contra a BASE e o alcance da meta de 1 s/2 s permanecem [nao verificado].
+
+LEI-AKITA: origem=app/chamados/services/fio.py:436, testemunha=pergunta_viva pela carga da vida, RED=app/chamados/tests/test_conversa_em_lote.py:45, quem-mais-le=gaveta da conversa e Resolver, juizes novos=0, padrao=Single Source of Truth.
+
+PERGUNTAS DE LEI: 0.
+
+## 31/12 07:45 · sessao 90d2d1c72189 · VINCULAR-UI · leitura · origem=Code
+
+RESUMO: a linha tem montador único, seis chaves de ordenação preserváveis e ficha de escala extensível por opção | proximo: brief do construtor | onde: app/templates/colaboradores/partials/vinculo_row.html:2, app/colaboradores/views.py:65, app/core/templatetags/hasner_filters.py:76
+
+# A. MAPA
+
+## Quem monta a linha
+
+A fonte comum é `dados_vinculo`. Ela entrega o colaborador, posto, escala ativa, presença de geolocalização, estado do aplicativo e as duas marcas de vínculo incompleto. O HTML é produzido pelo mesmo partial em todas as respostas examinadas. (app/colaboradores/views.py:65-73,453-497)
+
+| Resposta | Montagem |
+|---|---|
+| Página inteira | `vincular_colaboradores` → `vincular.html` → `vinculos_tabela.html` → `vinculo_row.html`. (app/colaboradores/views.py:156, app/templates/colaboradores/vincular.html:62, app/templates/colaboradores/partials/vinculos_tabela.html:3) |
+| Busca HTMX | `vinculos_tabela.html`, com atualização da barra e endereço canônico. (app/colaboradores/views.py:151-155, app/templates/colaboradores/partials/vinculos_tabela.html:24) |
+| Posto gravado | `dados_vinculo` e `resposta_render`, com eventual aviso. (app/colaboradores/views.py:458-463) |
+| Posto recusado | Relê o colaborador gravado, monta a linha e devolve o toast de erro. (app/colaboradores/views.py:439-455) |
+| Escala gravada | `_render_row`, inclusive no aceite e no caso idempotente. (app/colaboradores/views.py:492-519,538-541) |
+| Escala recusada | Mesmo `_render_row`, com toast da recusa. (app/colaboradores/views.py:527-534) |
+| Folga gravada | Resposta com mensagem, sem substituição da linha. (app/colaboradores/views.py:288-311) |
+
+**Regra das marcas atuais:**
+
+- Sem posto significa posto inexistente ou nome contendo `definir`, em minúsculas.
+- Sem escala significa ausência de escala ativa.
+- App OK exige usuário, onboarding e push ativo. Parcial exige usuário ou onboarding, nos demais casos é Pendente. [nao verificado]
+
+Fonte única dessas três definições em app/colaboradores/views.py:65-73.
+
+## Consultas
+
+A lista carrega posto, empresa, praça e escalas antecipadamente. Há prefetch dos blocos de ciclo dos tipos de escala e duas consultas coletivas para geolocalização e push. Os recortes e contadores operam sobre `todos`. (app/colaboradores/views.py:110-134)
+
+Há uma prova específica do custo constante, incluindo tipos personalizados distintos, com no máximo uma consulta à tabela de blocos. (app/colaboradores/tests/test_vincular_ui_filtros.py:134-146)
+
+A forma curta pode ser feita **sem consulta adicional por linha**. Já estão disponíveis:
+
+- `nome_canonico_partes()`, que usa os blocos antecipadamente carregados.
+- `_estado_intervalo()` e `_horarios_pausas()`, que consultam atributos do tipo.
+- `desenho_do_turno()`, que delega ao leitor do desenho.
+- `data_inicio`, presente no objeto da escala.
+
+(app/escala/models.py:552-596, app/core/templatetags/hasner_filters.py:82-95,187-235, app/escala/servico_jornada.py:167-205, app/templates/colaboradores/partials/vinculo_row.html:29)
+
+Nas respostas individuais, escala e tipo são carregados sem prefetch de blocos. Hoje, um personalizado com horário pode consultar blocos em `nome_canonico()` e novamente em `nome_canonico_partes()`. A forma curta deve aproveitar essas mesmas leituras. (app/colaboradores/views.py:448-450,459-461,493-495, app/escala/models.py:507,572)
+
+Quantidade efetiva de consultas em execução e em produção [nao verificado].
+
+# B. CENSO
+
+## Escritores de `data-value`
+
+Todas as seis chaves são escritas por `vinculo_row.html`.
+
+| Coluna | Valor que deve permanecer |
+|---|---|
+| `matricula` | `d.colaborador.matricula_hasner`. Linha 6. |
+| `colab` | `d.colaborador.nome`. Linha 9. |
+| `posto` | `d.posto_atual.nome`, com `default:'zzz'`. Linha 16. |
+| `escala` | `d.escala_atual.tipo_escala.nome_canonico`, com `default:'zzz'`. Linha 24. |
+| `status` | `1` quando incompleto, `0` quando completo. Linha 32. |
+| `app` | `d.app_status`. Linha 39. |
+
+Arquivo das seis linhas: app/templates/colaboradores/partials/vinculo_row.html.
+
+Atenção ao posto denominado A DEFINIR. A célula mostra a pílula `A definir`, mas sua chave de ordenação continua sendo o nome do posto cadastrado. (app/templates/colaboradores/partials/vinculo_row.html:16-22)
+
+## Leitores de `data-value`
+
+- **Ordenação:** `getVal()` prefere `data-value` e converte texto para minúsculas. O clique ordena as linhas existentes no `tbody`. Matrícula, colaborador, posto e escala são ordenáveis como texto. Ok e App têm `data-fixed`. (app/static/js/hasner-table.js:193-218, app/templates/colaboradores/vincular.html:54-59)
+- **Ajuste de largura:** `fitContent()` também prefere `data-value`. É chamado no duplo clique do redimensionador, que existe nas quatro colunas ordenáveis. (app/static/js/hasner-table.js:24-42,131-147)
+- **Busca:** a desta tela é server-side. Lê nome, as duas matrículas, posto, CEP e razão social. O motor genérico só ativa sua busca quando encontra `#hx-search`, cuja ausência nesta tela é testada. (app/colaboradores/views.py:76-88,119, app/static/js/hasner-table.js:232-246, app/colaboradores/tests/test_vincular_ui_filtros.py:195)
+- **Exportação:** a página examinada oferece a tabela e o painel, sem controle de exportação. Não foi localizado consumidor de exportação das seis chaves nessa tela. (app/templates/colaboradores/vincular.html:48-74) Consumidor externo à cópia [nao verificado].
+- **Teste:** o leitor explícito de `data-value` da linha é `test_linha_htmx_preserva_estado_do_app_ao_vincular`, nas três respostas de posto gravado, posto recusado e escala gravada. (app/colaboradores/tests/test_troca_de_posto_avisa_o_vinculo.py:84-114)
+
+## Escritores e leitores das classes
+
+| Marca | Escritor | Leitores |
+|---|---|---|
+| `vinc-pendente` | Partial da linha | Regra local da tarja. (app/templates/colaboradores/partials/vinculo_row.html:3, app/templates/colaboradores/vincular.html:15) |
+| `vinc-row` | Partial da linha | CSS, remoção da seleção anterior e sonda da tabela. (app/templates/colaboradores/vincular.html:12-14,106, app/colaboradores/tests/test_vincular_ui_filtros.py:168) |
+| `ativo` | `abrirPainelVinculo` | CSS de seleção da linha. (app/templates/colaboradores/vincular.html:14,105-109) |
+| `row-<pk>` | Partial da linha | Alvo HTMX de posto e escala, recarga do painel, âncora de retorno e testes. (app/templates/colaboradores/partials/vinculo_row.html:2, app/templates/colaboradores/partials/painel_vinculo.html:129,153, app/templates/colaboradores/vincular.html:136, app/colaboradores/tests/test_vincular_ui_filtros.py:67,197, app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:31) |
+
+A marca `ativo` é visual. A condição `ativa=True` da escala pertence à leitura do vínculo no servidor. (app/templates/colaboradores/vincular.html:105-109, app/colaboradores/views.py:110,448,459,493)
+
+## Censo de `rotulo_escala`
+
+A forma curta deve ser pedida exclusivamente pelo partial da linha. Estas são todas as chamadas encontradas nos templates da cópia.
+
+| Arquivo | Linha | Argumentos atuais |
+|---|---:|---|
+| app/templates/colaboradores/partials/vinculo_row.html | 28 | `d.escala_atual.tipo_escala size='sm'` |
+| app/templates/colaboradores/partials/painel_vinculo.html | 44 | `escala_ativa.tipo_escala size='sm'` |
+| app/templates/colaboradores/partials/painel_colaborador.html | 73 | `escala_ativa.tipo_escala size='sm'` |
+| app/templates/colaboradores/partials/painel_posto.html | 58 | `c.escala_hoje size='sm'` |
+| app/templates/colaboradores/partials/agenda_modal.html | 25, 154 | `escala_ativa.tipo_escala size='sm'` |
+| app/templates/core/gestao_campo.html | 24 | `pessoa.escala_hoje "sm"` |
+| app/templates/escala/_tipos_resultado.html | 12 | `t linha=True as rotulo` |
+| app/templates/escala/_tipos_resultado.html | 43 | `f size="sm" linha=True as rotulo` |
+| app/templates/escala/_wizard_preview.html | 4 | `tipo` |
+| app/templates/escala/wizard_tipo_escala.html | 56, 61 | `pai` e `tipo` |
+| app/templates/escala/minha_escala.html | 24 | `escala.tipo_escala` |
+| app/templates/ponto/_fech_linha.html | 42 | `r.escala.tipo_escala size='sm'` |
+| app/templates/folha/_gestao_colunas.html | 38 | `r.escala.tipo_escala size='sm'` |
+
+O preview também usa a função irmã `rotulo_escala_texto`, que conserva seu contrato. (app/templates/escala/_wizard_preview.html:16, app/core/templatetags/hasner_filters.py:239-259)
+
+## Testes encontrados que alcançam os sítios da peça [nao verificado]
+
+**Vincular e sua casca**
+
+- Filtros, contadores, identificadores, paginação, custo e navegador. (app/colaboradores/tests/test_vincular_ui_filtros.py:67-220)
+- Posto, recusa e estado App. (app/colaboradores/tests/test_troca_de_posto_avisa_o_vinculo.py:74-114)
+- Clique da linha para trocar posto. (app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:29-45)
+- Ausência do calendário de fase na lista. (app/colaboradores/tests/test_fase_12x36_tela.py:320-325)
+- Hospedeira do painel e calendário de folgas. (app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:298-369,389-481)
+- Data digitada nas duas cascas. (app/colaboradores/tests/test_smoke_data_digitada.py:89-108)
+- Barra do Painel Situacional hospedada no Vincular. (app/colaboradores/tests/test_o122_etapa0_barra_e_a_mesma.py:354-374, app/escala/tests/test_o122_etapa1_barra_em_tipos.py:131-145)
+
+**Ficha da escala**
+
+- Uma e duas pausas. (app/escala/tests/test_leitores_segundo_intervalo.py:227-243)
+- Partes canônicas e texto do dropdown. (app/escala/tests/test_nome_canonico.py:74-108,137-161)
+- Personalizadas e horários por dia. (app/escala/tests/test_rotulo_hpd.py:14-36)
+- Desenho calculado na lista de tipos. (app/escala/tests/test_o74_pilula_le_desenho.py:59-72)
+- Busca pelo conteúdo da ficha, apelido e desenho, inclusive raízes e filhas. (app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:486-615)
+- Horário de sábado na Minha Escala, painel do vínculo e agenda. (app/escala/tests/test_horarios_por_dia.py:264-289)
+
+**CSS da casa**
+
+- Medida única das pílulas e família tipográfica. (app/core/tests/test_pilula_uma_medida.py:39-66,106-156)
+- Medidas do modelo, paginação e Painel Situacional hospedado no Vincular. (app/core/tests/test_modelo_da_casa.py:64-94,117-166)
+- Consumidores que examinam expressamente o CSS compartilhado, e cujas regras devem permanecer verdes: app/core/tests/test_relogio_riscado_tamanho.py:29,115; app/ponto/tests/test_contract_espelho_sem_emoji.py:194; app/ponto/tests/test_smoke_gestao_he_cascata.py:269; app/colaboradores/tests/test_chip_ausencia_duas_linhas.py:195; app/colaboradores/tests/test_feriado_botao_cortado.py:227.
+
+Execução e resultado desses testes [nao verificado]. [nao verificado]
+
+# C. DESENHO PARA O CONSTRUTOR
+
+## (1.1) Colaborador — 9 linhas de produto estimadas
+
+Alterar app/templates/colaboradores/partials/vinculo_row.html:9-15.
+
+- Bolinha azul de 24 × 24 px, letra branca 11 px, peso 700, primeira letra do nome e `aria-hidden="true"`.
+- Nome 12 px, peso 600, empresa 10 px, cinza `#94a3b8`, em duas linhas de altura controlada.
+- Alfinete SVG de 12 px ao lado do nome, conservando a condição `d.tem_geo` e a cor verde. Retirar o fundo e enchimento da pílula. [nao verificado]
+- Preservar `aria-label="Geolocalização"` e acrescentar `title="Geolocalização"` ao ícone.
+- Manter o texto completo do nome e da empresa nos respectivos `title`.
+
+O modelo exato da bolinha, peso do nome e medida da empresa está em app/templates/chamados/partials/_lista_resumo.html:63-66. O alfinete atual está em app/templates/colaboradores/partials/vinculo_row.html:12. SVG com título é exigido por app/docs/LEIS-UI.md:121-124.
+
+A empresa mostrada continua sendo a representação atual do objeto, que prefere nome fantasia à razão social. (app/colaboradores/models.py:165-166)
+
+## (1.2) Matrícula, Posto, Ok e App — 13 linhas estimadas
+
+Alterar app/templates/colaboradores/partials/vinculo_row.html:6-8,16-23,32-47.
+
+| Elemento | Desenho proposto |
+|---|---|
+| Matrícula | 11 px, peso normal, `#64748b`. |
+| Posto | 12 px, peso normal, `#0f172a`. Praça embaixo, 10 px e cinza. |
+| Posto indefinido | Pílula `A definir`, amarela. |
+| Ok completo | Ícone verde existente dentro da pílula pequena verde-clara. | [nao verificado]
+| Ok incompleto | Ícone de aviso existente dentro da pílula pequena amarela. |
+| App | Pílula pequena com OK, Parcial ou Pendente. |
+
+Espécies e cores existentes em app/templates/colaboradores/partials/vinculo_row.html:6-7,17-22,32-45. A medida da pílula pequena de referência é 10 px, peso 600, enchimento vertical de 1 px e horizontal de 8 px. (app/templates/chamados/partials/_lista_resumo.html:71-75)
+
+**Ok permanece visualmente um ícone.** Dentro da pílula, usar texto acessível `Vínculo completo` ou `Vínculo incompleto`, com `.sr-only`, SVG decorativo e `title` correspondente. Isso preserva a leitura da coluna de 50 px. A classe de texto acessível já existe. (app/static/css/hasner-ponto.css:507, app/templates/colaboradores/vincular.html:58)
+
+App conserva os pares de cores `#dcfce7/#166534`, `#fef3c7/#92400e` e `#fee2e2/#991b1b`, já disponíveis nos tokens da casa. (app/static/css/hasner-ponto.css:11-13, app/templates/colaboradores/partials/vinculo_row.html:41-45)
+
+## (1.3) Ficha curta da escala — 23 linhas estimadas
+
+Alterar app/core/templatetags/hasner_filters.py:76-98 e app/templates/colaboradores/partials/vinculo_row.html:24-30.
+
+Assinatura proposta:
+
+```python
+def rotulo_escala(tipo, size='md', linha=False, curta=False, desde=''):
+```
+
+A chamada exclusiva da linha será equivalente a:
+
+```django
+{% rotulo_escala d.escala_atual.tipo_escala size='sm' curta=True desde=d.escala_atual.data_inicio|date:"d/m/Y" %}
+```
+
+### Contrato da forma curta
+
+Reutilizar `partes`, `est`, `pausas` e `desenho`, calculados pela ficha existente. Introduzir o ramo curto antes da montagem do HTML longo, mantendo os ramos padrão e `linha=True` com suas saídas originais. (app/core/templatetags/hasner_filters.py:76-109)
+
+| Caso | Primeira linha | Segunda linha |
+|---|---|---|
+| 12x36 com pausa | `12x36 pausa 02:00-03:00` | `19:00-07:00` |
+| Duas pausas | Tipo e os dois pares, na ordem cadastrada | Horário |
+| INT | Tipo e `INT` | Horário |
+| Sem horário | Tipo, eventual estado existente | Vazia ou travessão |
+| Intermitente | `intermitente` | Vazia quando não há horário |
+| Autogerenciada | Tipo e eventual pausa/INT | Horário canônico |
+| Sem escala ativa | Pílula `A definir` | — |
+
+Essas são saídas propostas para o aval. As fontes dos valores são app/escala/models.py:462-488,552-596,627-649 e app/core/templatetags/hasner_filters.py:187-235. A condição da pílula sem escala permanece a de app/templates/colaboradores/partials/vinculo_row.html:25-27.
+
+A ficha curta deve colocar no `title` o tipo, apelido integral, dias, horário, pausas/INT, desenho e `desde DD/MM/AAAA`. Incluir também os pares completos quando houver reticências. O painel conserva a ficha longa e a data visível. (app/core/templatetags/hasner_filters.py:100-109,121-184, app/templates/colaboradores/partials/painel_vinculo.html:44-45)
+
+Casos que merecem tratamento explícito:
+
+- `_horarios_pausas()` reúne todos os pares com ` e `. Aproveitá-lo integralmente, com hífen simples na apresentação curta do caso de origem. (app/core/templatetags/hasner_filters.py:187-191)
+- Uma personalizada pode trazer horários por dia dentro de `p['dias']`, com `p['horario']` vazio. Conservar esses horários completos na dica. (app/escala/models.py:562-566,572-592)
+- Escala intermitente sem horário continua sendo escala vinculada. A representação canônica prevê o tipo intermitente e horário flexível. (app/escala/models.py:90-99,462-465,561-568)
+- `AUTO-GERENCIADA` vem das partes canônicas e passa à dica na forma curta. (app/escala/models.py:569-570)
+- Quando a leitura das partes lança exceção, o ramo atual usa `template_nome` ou `descricao` escapado. A opção curta deve apresentar esse texto em bloco truncável, com texto integral e data na dica. A saída padrão desse caso continua exatamente a do ramo existente. (app/core/templatetags/hasner_filters.py:81-87)
+- Escapar texto e atributos por `format_html`, seguindo o tratamento da ficha atual. (app/core/templatetags/hasner_filters.py:78,113-126)
+
+### Assinatura guardada literalmente
+
+Alterar somente a impressão textual da assinatura em **app/core/juizes.py:1032**. Preservar `_TT3`, classe C, descrição do pendente e demais registros. O aval permite acompanhar a assinatura.
+
+### Prova byte a byte
+
+Antes da alteração, capturar a saída da ficha real com os quatro contratos usados no censo:
+
+1. `size='md'`, padrão.
+2. `size='sm'`, inclusive argumento posicional.
+3. `linha=True`, tamanho padrão.
+4. `size='sm', linha=True`.
+
+A prova compara os bytes completos do HTML, inclusive espaços, estilos e atributos, e os três valores do dicionário `html`, `nome` e `desenho` nas chamadas do catálogo. Usar casos com uma e duas pausas, INT, apelido extenso, personalizada, autogerenciada, flexível e exceção das partes. Os quatro contratos cobrem todos os argumentos da tabela B. (app/core/templatetags/hasner_filters.py:76-109,112-184)
+
+A captura anterior à alteração é indispensável para que a prova compare com a representação existente. A igualdade efetiva ainda está [nao verificado].
+
+## (1.4) Tarja, seleção e teclado — 12 linhas estimadas
+
+### Por que a tarja atual desaparece
+
+A tarja é escrita duas vezes como borda esquerda do `tr`: inline e na classe `vinc-pendente`. A `.hx-table` utiliza `border-collapse: separate`, com espaçamento zero. Nesse modelo, as células recebem as bordas e os fundos desenhados individualmente, e a borda do grupo da linha não produz a tarja desejada. (app/templates/colaboradores/partials/vinculo_row.html:3-5, app/templates/colaboradores/vincular.html:15, app/static/css/hasner-ponto.css:427-449)
+
+**Cura proposta:** aplicar `box-shadow: inset 3px 0 #f59e0b` na primeira célula de `.vinc-pendente`. O sombreado fica acima do fundo da própria célula, inclusive quando selecionada, e preserva a largura da matrícula. Retirar as duas bordas antigas. (Sítios: app/templates/colaboradores/partials/vinculo_row.html:5, app/templates/colaboradores/vincular.html:15)
+
+### Precedência da seleção
+
+O CSS da casa coloca o fundo nas células das linhas pares e das linhas sob o mouse. Seus seletores têm especificidade superior à regra atual `.vinc-row.ativo td`. O CSS local vem depois da folha da casa, mas essa ordem resolve apenas empates de especificidade. (app/static/css/hasner-ponto.css:472-475, app/templates/base.html:17, app/templates/colaboradores/vincular.html:12-15)
+
+Usar seletor local de especificidade suficiente:
+
+```css
+#tbody-vinculos .vinc-row.ativo td { background:#eff6ff; }
+```
+
+A seleção deve vencer o fundo da linha par e o hover. Testar ambos e a coexistência da tarja. (Sítios: app/static/css/hasner-ponto.css:472-475, app/templates/colaboradores/vincular.html:14)
+
+### Teclado e clique único
+
+Colocar um botão nativo `type="button"` no nome, com fundo transparente, sem borda ou enchimento, fonte herdada e foco visível. Conservar o `onclick` existente no `tr`.
+
+O clique do botão, inclusive quando gerado por Enter ou Espaço, propaga ao mesmo `onclick` da linha. O botão dispensa segundo manipulador de abertura. O clique nas demais células continua passando pela mesma função. (app/templates/colaboradores/partials/vinculo_row.html:4, app/templates/colaboradores/vincular.html:105-116)
+
+Em `abrirPainelVinculo`, dar foco ao botão do nome, com `preventScroll`, antes de chamar `carregarPainel` uma única vez. Usar `type="button"` evita a regra global do botão de submit. (app/static/css/hasner-ponto.css:377-391)
+
+**Cuidado pós-swap:** a linha devolvida pelo servidor nasce sem `ativo`. O manipulador atual recarrega o painel após troca, porém não reaplica a classe à nova linha. Restaurar a marca usando `_painelAtualCid` e o id da linha, sem adicionar outro pedido de painel. (app/templates/colaboradores/partials/vinculo_row.html:2-3, app/templates/colaboradores/vincular.html:134-139)
+
+## (1.5) Colunas, reticências e vão branco — 12 linhas
+
+[truncado em 20000 de 38614 caracteres]
 
 ## 31/12 07:41 · sessao f24055602a55 · GESTAO-DE-CAMPO-PAGINA-UNICA-F4 · leitura · origem=Code
 
@@ -2038,34 +2379,4 @@ O selo da porta única recolhe nomes de funções e atributos em AST, mas não r
 
 Encaminhei ao agente principal 19 casos sintéticos, dez defeitos plantados, dependências, endereços dos juízes e detalhes da carga em lote. A leitura foi somente estática.
 
-## 31/12 07:11 · sessao e45c56d7c859 · - · - · origem=Ronald (tmux)
-
-Porta proposta em `app/ponto/calculador/noturno.py`, chamada pelo ramo exclusivo `diff_calculador.py:66-86` e pela bateria. Estimativa de 132 linhas de produto e 162 de teste [nao verificado].
-
-Os seguintes pontos precisam integrar o dossiê:
-
-- `app/docs/PROMPTS.md:1744,1754` determina o transbordo reverso da HE entre períodos.
-- `app/docs/PROMPTS.md:1205` determina que o retorno da pausa dentro da tolerância não reduz o adicional noturno.
-- `app/docs/PROMPTS.md:3636` substitui a tolerância anterior pela do Sindicato, com piso legal 5/10.
-- `app/ponto/calculador/cadastro.py:15,92` ainda não entrega certeza da escala.
-- `app/ponto/calculador/periodo.py:375-419` conserva o degrau fixo e a tolerância antiga. A nova porta precisa receber a quantidade de HE julgada ou calculá-la quando os insumos legais estiverem completos.
-- Os contratos das funções antigas ficam protegidos pelos selos `test_s5b_regra_noturnas.py:113-129`, `test_s5b_split_noturno_tem_um_dono.py:293-307` e `test_noturno_sitio_unico.py:107-155`.
-
-Censo dos leitores, unidades, comandos, selos e estimativa encaminhado ao agente principal. Nenhum arquivo alterado.
-
-## 31/12 07:10 · sessao 73c2d4b83f40 · - · - · origem=Ronald (tmux)
-
-### Achados da leitura
-
-- Os testes de dia misto já definem 60 minutos de indenização quando a parte normal tem pausa pré-assinalada e a folga trabalhada suprime 60. Com pausa normal batida de 20 minutos, a resposta é 40 + 60 = 100. Ambos os testes da lei estão marcados com `expectedFailure`. `app/ponto/tests/test_v3_intra_dia_misto.py:77-90`
-- A retirada ingênua do portão de seis horas transforma a indenização de 15 minutos em 60, devido ao valor padrão do modelo. O leitor cadastral novo diferencia janela declarada, duração e ausência de declaração. `app/ponto/tests/test_o280_bateria_da_lei.py:3751-3777`, `app/ponto/juiz_batida.py:136-160` [confere na 3] [confere na 4]
-- A faixa acima de quatro horas até seis horas foi expressamente decidida pela O270, respeitando cadastro, piso, CCT aplicável e tolerância de dez minutos. `app/docs/PROMPTS.md:1221`, `app/docs/BACKLOG.md:1775`
-- A devolução ao limite da HE considera apenas a parcela indenizada que o previsto efetivamente descontou. `app/docs/PROMPTS.md:215`, `app/ponto/motor_calculo_v2.py:2153-2164`
-- O cadastro atual da fatia 4 entrega um vínculo por pessoa e dia. A fatia 3 publica a pausa cadastrada por dia e a replica pelos blocos. Falta autoridade demonstrada para atribuir dois postos, escalas e convenções diferentes aos blocos da mesma data. `app/ponto/calculador/cadastro.py:15,40-48`, `app/ponto/calculador/pausa_janela.py:47-75,121-124`, `app/escala/alimentacao.py:248-307` [confere na 3] [confere na 4]
-- Vínculos intradiários distintos também não são representados pelas datas de vigência do modelo, que são `DateField`. `app/escala/models.py:1127-1132`
-- O arredondamento deve ocorrer após a decisão pela duração: uma pausa de 49min59s deixa 10min01s suprimidos. Arredondar para 50 antes da comparação elimina a indenização de 10min01s. `app/docs/LEIS.md:80`, `app/ponto/calculador/nucleo.py:126`
-- O caso já registrado sobre incluir folga trabalhada no teto da pontualidade do dia misto permanece pergunta da fatia 5. `app/docs/PROMPTS.md:4215`, `app/docs/BACKLOG.md:2976`
-
-Matriz proposta de 18 a 20 casos, referências e cálculos enviados ao agente principal. Execução dos testes, comportamento em produção e aprovação final das fatias 3 e 4 [nao verificado]. [nao verificado]
-
-_2429 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2431 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
