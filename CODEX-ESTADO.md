@@ -1,7 +1,109 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 05:27** · publicado em **31/12/2026 05:27** (UTC-3)
+> Ultima resposta processada: **31/12/2026 05:28** · publicado em **31/12/2026 05:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 05:28 · sessao 1c6ac59f0f8e · PILULA-UMA-MEDIDA · leitura · origem=Code
+
+RESUMO: mesma classe, B1 e B2 ficam na volta | proximo: segunda e última volta | onde: app/templates/colaboradores/partials/painel_situacional.html:78
+
+## 1. Mesma classe?
+
+**sim.**
+
+- **x_1:** “Voltar à Saúde não dispara nova paginação.” A chegada do lote provocava uma medição com a aba escondida. `app/templates/colaboradores/partials/painel_situacional.html:78`, `:117`, `:258`.
+- **x_2:** “Se a primeira medição acontecer enquanto Saúde estiver escondida, a capacidade será o valor inicial 20.” A volta anterior acrescentou uma memória da capacidade, mas continuou sem recalcular ao mostrar Saúde. `app/templates/colaboradores/partials/painel_situacional.html:78-94`, `:258`.
+
+A classe é a paginação que sobrevive a uma mudança de visibilidade sem conferir novamente o espaço disponível. Dispara o LAÇO por classe. `CLAUDE.md:222-228`.
+
+Executei o `git show 76a4fd313f8970b6c41116a4ffe02f49138b2268:app/templates/colaboradores/partials/painel_situacional.html`. A cópia não contém metadados Git acessíveis. A anterioridade do B2 consta de x_2, mas sua confirmação pelo commit solicitado fica [nao verificado].
+
+## 2. Caminho de cliques
+
+**B1 — Primeira medição escondida.**
+
+1. Na Central, em Vincular ou no Painel Operacional, clicar em Painel Situacional. `app/templates/chamados/painel_gestao.html:111`, `app/templates/colaboradores/vincular.html:25`, `app/templates/core/painel_operacional.html:139`.
+2. Fechar a gaveta enquanto aparece Carregando. O fechamento esconde o modal. `app/templates/colaboradores/partials/botao_painel_situacional.html:29-45`.
+3. A resposta chega com o modal fechado. O `onerror` instala o script e aplica os filtros, que chamam o paginador. A capacidade inicial fica em 20. `app/templates/colaboradores/partials/painel_situacional.html:73-81`, `:220`.
+4. Reabrir a gaveta. O conteúdo anterior aparece imediatamente, enquanto outro GET é disparado. Falta recalcular nesse momento. `app/templates/colaboradores/partials/botao_painel_situacional.html:38-42`.
+
+É um caminho alcançável pela interface. A ocorrência efetiva em produção [nao verificado].
+
+**B2 — Total velho.**
+
+Abrir o Painel, escolher outra empresa cujo universo supere 30 pessoas e aguardar a primeira resposta. O filtro substitui o HTML, mas `__pfWired` impede que o novo total seja atribuído. Enquanto houver lotes pendentes, o rótulo consulta o total anterior. `app/templates/colaboradores/partials/painel_situacional.html:24-25`, `:99`, `:152-155`, `:183-187`, `:220`, `:234`; `app/colaboradores/views.py:3069-3076`.
+
+O caminho existe pela interface. Quantas empresas e pessoas satisfazem a condição em produção [nao verificado].
+
+**Impacto — ENTRADA-DE-OBRA (2).** Os dois defeitos alteram exclusivamente a apresentação das linhas e do rótulo. Não modificam cálculo de folha, batidas ou registros dos colaboradores. `app/templates/colaboradores/partials/painel_situacional.html:128-163`.
+
+Há gravações preexistentes de preferência da interface, inclusive no `localStorage` e em `PreferenciaUI` ao recarregar filtros. `app/templates/colaboradores/partials/painel_situacional.html:28`, `:177`; `app/colaboradores/views.py:2945-2947`; `app/colaboradores/models.py:213-217`.
+
+Impacto na folha atribuível aos defeitos, zero. Quantidade de pessoas e dias afetados na visualização real [nao verificado].
+
+## 3. Desenho menor
+
+**a. Recalcular ao mostrar. Aprovo, mantendo `ultimaPorPagina`.**
+
+O botão Saúde deve chamar `__psPaginar` depois de mostrar a aba. A abertura da gaveta deve fazer o mesmo depois de mostrar o modal. A recepção de HTML novo já chama o paginador. `app/templates/colaboradores/partials/painel_situacional.html:220`, `:258`; `app/templates/colaboradores/partials/botao_painel_situacional.html:38-42`.
+
+A memória ainda tem função porque o rótulo e as setas ficam visíveis mesmo quando o gestor está em Disponibilidade ou Pendências. Os lotes podem continuar atualizando esses controles com a última capacidade válida. `app/templates/colaboradores/partials/painel_situacional.html:258-265`.
+
+O valor inicial 20 passa a ser provisório até a primeira medição visível. Toda volta à Saúde substitui essa capacidade pela medida efetiva. `app/templates/colaboradores/partials/painel_situacional.html:78-94`.
+
+**b. Total no HTML. Aprovo.**
+
+Publicar `data-ps-total="{{ total_linhas|default:0 }}"` em `#tab-saude` e ler `Number(tab.dataset.psTotal)` no paginador. Retirar `__psTotalServidor` e seu comentário. Cada resposta passa a carregar seu próprio total. `app/templates/colaboradores/partials/painel_situacional.html:97-99`, `:153`, `:278`.
+
+A guarda `__pfWired` continua necessária para instalar os listeners uma única vez. `app/templates/colaboradores/partials/painel_situacional.html:24-25`, `:117`, `:194`.
+
+Há também `__psPage` e `__psResetPage`, que sobrevivem à substituição do trecho. São estado da navegação e podem conservar o índice anterior em outro recorte. Uma obrigação de reiniciar a página a cada troca de universo [nao verificado]. Não há outro total interpolado pelo servidor dentro do script protegido. `app/templates/colaboradores/partials/painel_situacional.html:73-99`, `:168-219`.
+
+## 4. Conta
+
+Projeção do desenho, relativa à cópia atual.
+
+| Arquivo | Entram | Saem |
+|---|---:|---:|
+| `app/templates/colaboradores/partials/painel_situacional.html:97` | 3 | 6 |
+| `app/templates/colaboradores/partials/botao_painel_situacional.html:38` | 1 | 0 |
+| `app/templates/core/dashboard2.html:10` | 1 | 1 |
+| **Produto** | **5** | **7** |
+
+O teto projetado fica em **até 93/100**, partindo das 88 linhas do laudo x_2. A conta final contra a base Git [nao verificado].
+
+**Teste:** cabe mediante substituição de linhas. [nao verificado]
+
+| Arquivo | Entram | Saem |
+|---|---:|---:|
+| `app/core/tests/test_modelo_da_casa.py:50` — parametrizar a quantidade e devolver o fragmento | 4 | 4 |
+| `app/core/tests/test_modelo_da_casa.py:118` — reescrever o corpo da prova | 12 | 13 |
+| `app/colaboradores/tests/test_selo_lotes_x_paginador.py:66` — conferir o atributo novo | 1 | 1 |
+
+Esse último selo é obrigatório, pois atualmente exige literalmente `__psTotalServidor=45`. `app/colaboradores/tests/test_selo_lotes_x_paginador.py:62-67`.
+
+O orçamento de 13 linhas para a prova reescrita comporta a execução nas duas larguras, a chegada do lote realmente escondido, a abertura inicialmente escondida e a troca de universo, reaproveitando a preparação existente. `app/core/tests/test_modelo_da_casa.py:50-63`, `:118-131`.
+
+Projeção de **160/160**. A contagem executada e a capacidade dos testes de reprovar os defeitos plantados [nao verificado]. [nao verificado]
+
+## 5. Decisão
+
+**DECIDIDO PELA LEI CLAUDE.md, seção 7b: continuar com a segunda e última volta | contestavel.**
+
+O corte autoriza a mudança de aparência e exige expressamente que o rótulo acompanhe a paginação. O PRINCÍPIO bloqueia regressão, bug no caminho da fatia e PRONTO incompleto. Assim, B2 entra na volta apesar da anterioridade alegada e do impacto visual. `CLAUDE.md:166-174`, `:212-214`, `:231-235`.
+
+A redução a aviso ou cadastro não resolve a paginação. O desenho cabe no teto projetado e dispensa mecanismo novo. `CLAUDE.md:270-281`.
+
+**Itens da volta, com os defeitos a plantar:**
+
+- Lote recebido em Disponibilidade, preservando página e rótulo — plantar a medição com a aba escondida. `app/templates/colaboradores/partials/painel_situacional.html:81`, `:117-155`.
+- Retorno à Saúde após mudar o espaço disponível — retirar a chamada de paginação do botão Saúde. `app/templates/colaboradores/partials/painel_situacional.html:258`.
+- Primeira resposta recebida com gaveta fechada — retirar a chamada de paginação da abertura. `app/templates/colaboradores/partials/botao_painel_situacional.html:38`.
+- Troca de universo de 45 para 55 no mesmo navegador, ainda com lote pendente — voltar a capturar o total somente na primeira instalação do script. `app/templates/colaboradores/partials/painel_situacional.html:24-25`, `:99`, `:153`.
+
+As provas devem conservar as verificações existentes e rodar a 1920 e 1366. `app/core/tests/test_modelo_da_casa.py:118-138`.
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 05:27 · sessao 3b454e847d72 · PLANO-DE-ESCALAS-ETAPAS-3-E-4 · verificador · origem=Code
 
@@ -1548,23 +1650,4 @@ RESUMO: verde | proximo: Code verificar RED e mutante | onde: app/core/tests/tes
 
 Suíte e mutante [nao verificado], conforme solicitado. [nao verificado]
 
-## 31/12 02:04 · sessao c0cb7733a2f9 · TROCA-DE-POSTO-SEM-VINCULO · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 3 | proximo: colher as provas na pista | onde: app/escala/folgas.py:767 (anexo x_5)
-
-1. **Aval:** não achei divergência com regra viva. O corte Ronald emenda expressamente a borda (2)c. `CLAUDE.md:31,214`, `app/docs/CORTES.md:4421`
-2. **Peça:** não achei caso em que a migração altere a sequência dos dias de um vínculo.
-   - Folga a 31 dias ou menos: recusa. Folga futura fora do sucessor: também recusa. `app/escala/folgas.py:767-769` (x_5)
-   - Nos demais casos, o sucessor herda a âncora e recebe a fotografia pertinente. `app/colaboradores/services/vinculo.py:1260-1267` (x_6), `app/escala/folgas.py:771-777` (x_5)
-   - Uma folga distante deixada do outro lado do corte não altera a fase: havendo fotografia no próprio mês, existe referência a no máximo 30 dias. Sem fotografia mensal, vale a âncora ou o ciclo. `app/escala/models.py:1553-1640`
-
-**Observações**
-- Registrar no BACKLOG o conselho dos 31 dias, sem construir, conforme x_1.
-- A peça foi conferida pelos anexos. O commit fd9459bac e o registro dos avais de 31/12 na cópia [nao verificado].
-- Resultado dos 24 defeitos, suite, selos e leitura final [nao verificado]. [nao verificado]
-
-O rito proposto confere com as regras. `app/docs/CORTES.md:4087,4428`, `.claude/skills/paradas-e-avais/SKILL.md:20-29`, `.claude/skills/raias-e-pouso/SKILL.md:42-48`
-
-Os 71 continuam protegidos pelo ! do Ronald. `app/docs/CORTES.md:4431-4432`
-
-_9092 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9093 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
