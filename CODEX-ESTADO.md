@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 08:41** · publicado em **31/12/2026 08:41** (UTC-3)
+> Ultima resposta processada: **31/12/2026 08:46** · publicado em **31/12/2026 08:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 08:46 · sessao 3ffb3bacc2ea · - · - · origem=Ronald (tmux)
+
+RESUMO: verde | proximo: Code executar REDs, mutantes e suíte | onde: app/ponto/calculador/pontualidade.py:100
+
+**Entregue na cópia, sem commit.** [nao verificado]
+
+- V-1. A dispensa exige que todas as pausas sejam vãos partidos. Gabarito de 591 minutos reais, desconto indeterminado e causa explícita. `app/ponto/calculador/pausa_janela.py:84`
+- V-2. Pontas unidas antes do bruto e da cobertura. Gabarito de 480, 10, 210, 270 e 270 minutos. `app/ponto/calculador/pontualidade.py:71`
+- V-3. Ausência integral com turno aberto conserva desconto zero, teto `None` e ambas as causas. B15 conserva teto 30. `app/ponto/calculador/pontualidade.py:100-107`
+- V-4. As quatro ausências recebem `self.admin`. Demais campos obrigatórios conferidos. `app/ponto/tests/test_o280_bateria_da_lei.py:6632` e `app/ponto/models.py:756-837`
+- V-5. Variável `dna` eliminada, B01–B20 preservados e varreduras do selo reunidas, incluindo apelidos, calculador antigo e classificação. `app/ponto/calculador/cadastro.py:86`, `app/ponto/tests/test_o280_bateria_da_lei.py:6837`, `app/ponto/tests/test_s5b_porta_unica.py:66`
+
+**Teto medido contra `2a34fcc9f1`**
+
+| Categoria | Adições | Teto |
+|---|---:|---:|
+| Produto | 180 | 180 |
+| Testes | 200 | 200 | [nao verificado]
+
+**Três mutantes para plantar**
+
+1. `pausa_janela.py:84` — trocar `(len(blocos)>1 and declaradas and all(eh_turno_partido(*p) for p in declaradas))` por `(len(blocos)>1 and eh_turno_partido(*marcos[2:]))`. Cai o subcaso da segunda pausa em `test_o280_bateria_da_lei.py:6893`, pela perda da causa e da indeterminação.
+2. `pontualidade.py:71` — trocar `return variacoes, _unir(atrasos), _unir(antecipadas)` por `return variacoes, atrasos, antecipadas`. Cai `test_o280_bateria_da_lei.py:6879`: bruto 490 e cobertura 20, contra 480 e 10.
+3. `pontualidade.py:103` — trocar `base._replace(teto=None, causa=('ausência integral', *causa) if base is zeros else causa)` por `base._replace(teto=max(0,c.regua.previsto_min-real), causa='ausência integral') if base is zeros else pendente._replace(causa=causa)`. Cai o subcaso de ausência integral aberta em `test_o280_bateria_da_lei.py:6894`: teto 240 e dúvida omitida.
+
+Usei o plano anexado e reuni os casos V-1 e V-3 em subtestes independentes, cobrando também o desconto final.
+
+REDs executados, mutantes e suíte [nao verificado]. Certificação a cargo do Code e do opus. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 08:41 · sessao 1a6cb9068a49 · O280 · leitura · origem=Code
 
@@ -1084,53 +1115,4 @@ Os dois carregadores preservam o predicado da recusa envelhecida da L-097. (`app
 
 Suíte, RED dos cinco plantios e igualdade dos valores pagos nas quatro competências **[nao verificado]**. Certificação reservada ao Code e ao opus verificador. [nao verificado]
 
-## 31/12 08:07 · sessao f815981f3b65 · VINCULAR-UI · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED-CERTO, mutantes, suíte e fotos | onde: app/colaboradores/tests/test_vincular_linha.py:50
-
-Peça 1 entregue na cópia. A execução das provas e as medidas reais de navegador estão [nao verificado].
-
-### Entrega
-
-| Decisão | Implementação |
-|---|---|
-| L-1 | Inicial, nome, empresa e alfinete. `app/templates/colaboradores/partials/vinculo_row.html:10` |
-| L-2 | Matrícula, posto e pílulas compactas. `vinculo_row.html:6`, `:23`, `:38`, `:49` |
-| L-3 | Ficha curta opcional, pausas completas, horário, dica e fallback escapado. `app/core/templatetags/hasner_filters.py:77` |
-| L-4 | Assinatura atualizada. `app/core/juizes.py:1032` |
-| L-5 | Tarja na primeira célula e seleção azul. `app/templates/colaboradores/vincular.html:16` |
-| L-6 | Botão nativo, foco sem rolagem e restauração após swap. `vincular.html:117`, `:146` |
-| L-7 | Seis colunas, chaves históricas, reticências e largura inicial da escala. `vinculo_row.html:6`, `vincular.html:22`, `:63` |
-| L-8 | Vão removido e indicador de espera preservado. `vincular.html:9`, `:43` |
-| L-9 | Duas classes compartilhadas. `app/static/css/hasner-ponto.css:483` |
-| L-10 | Contrato da linha antiga preservado e prova de propagação do clique. `vinculo_row.html:2`, `app/colaboradores/tests/test_vincular_linha.py:80` |
-| L-11 | Provas de geometria, ordenação, teclado e quatro contratos da ficha longa. `test_vincular_linha.py:50`, `:80`, `:97` |
-| L-12 | Prova específica no Modelo da Casa, restrita a 1920 e 1366. `app/core/tests/test_modelo_da_casa.py:89` |
-
-### Teto
-
-| Categoria | Entradas | Limite |
-|---|---:|---:|
-| Produto | 65 | 88 |
-| Testes | 126 | 126 | [nao verificado]
-
-Contagem pelo `git diff --numstat HEAD`, incluindo as 118 linhas do arquivo novo medidas por `git diff --no-index`.
-
-### Oito defeitos para plantar
-
-| Nº | Sítio | Troca literal | Teste esperado | [nao verificado]
-|---|---|---|---|
-| 1 | `vincular.html:22` | `font-size:12px` → `font-size:13px` | `test_medidas_e_ordenacao` |
-| 2 | `vincular.html:22` | `white-space:nowrap` → `white-space:normal` | `test_medidas_e_ordenacao` |
-| 3 | `hasner_filters.py:100` | `pausas.replace('–', '-')` → `pausas.split(' e ')[0].replace('–', '-')` | `test_quatro_contratos_longos_e_forma_curta` |
-| 4 | `hasner_filters.py:77` | `curta=False` → `curta=True` | `test_quatro_contratos_longos_e_forma_curta` |
-| 5 | `vincular.html:17` | `.vinc-pendente>td:first-child{box-shadow:inset 3px 0 #f59e0b;}` → `.vinc-pendente{border-left:3px solid #f59e0b;}` | `test_medidas_e_ordenacao` |
-| 6 | `vincular.html:16` | `#tbody-vinculos .vinc-row.ativo td` → `.vinc-row.ativo td` | `test_mouse_teclado_e_swap` |
-| 7 | `vinculo_row.html:10` | Acrescentar ao botão `onclick="abrirPainelVinculo({{ d.colaborador.pk }}, this.closest('tr'))"` | `test_mouse_teclado_e_swap` |
-| 8 | `vinculo_row.html:23` | `data-value="{{ d.posto_atual.nome\|default:'zzz' }}"` → `data-value="{% if d.sem_posto %}A definir{% else %}{{ d.posto_atual.nome }}{% endif %}"` | `test_medidas_e_ordenacao` |
-
-Mordidas dos mutantes [nao verificado]. As provas correspondentes estão em `app/colaboradores/tests/test_vincular_linha.py:50`, `:80` e `:97`.
-
-Pendente para a sessão: RED-CERTO, execução dos mutantes, suíte e fotos antes/depois [nao verificado]. [nao verificado]
-
-_2472 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2473 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
