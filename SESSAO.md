@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 31/12/2026 04:39:59.** Transcript: `dba740bd-ea99-45fe-bbee-3bd2ce21be48.jsonl` (102.3 MB). Acoes na janela: **1953**.
+**Medido em 31/12/2026 04:45:32.** Transcript: `dba740bd-ea99-45fe-bbee-3bd2ce21be48.jsonl` (102.3 MB). Acoes na janela: **1954**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 04:42:37 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date +%H:%M:%S; cat logs/CENT ...` |
 | 04:32:30 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date +%H:%M:%S; cat logs/CENT ...` |
 | 04:32:28 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/PILULA-UMA-MEDIDA/construtor_m3; cp logs/PILULA-UMA-MEDIDA/construtor_m2/x_1_aval.txt $D/; cat > $D/brief.rascunho <<'E' PAPEL: construir # PILULA-UMA-MEDIDA, fatia 2: a última volta das telas-modelo OBRA: PILULA-UMA-MEDIDA CONTEXTO: sistema de ponto e folha da própria empresa. A fatia 2 (x_1 é o aval) está pronta no commit @H@; as fotos, a prova na pista e a le ...` |
 | 04:32:12 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M:%S; git show --stat 1fe29ef728 \| head -40; grep -n "^## " app/docs/RELATO.md \| head -8; L=$(grep -n "^## " app/docs/RELATO.md \| head -1 \| cut -d: -f1); sed -n "${L},$((L+26))p" app/docs/RELATO.md \| cut -c1-420; cat logs/CENTRAL-DE-ACAO-LISTA-F5/c61v/pouso/elos_13.txt \| cut -d'\|' -f2-6 \| cut -c1-200` |
