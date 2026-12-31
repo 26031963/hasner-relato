@@ -20215,6 +20215,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 12:34:20 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8389b19b16 (3462 car., na trilha privada)
+
+**31/12 12:32:12 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:096ed6a118 (736 car., na trilha privada)
+
+**31/12 12:31:51 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:ee21700167 (37 car., na trilha privada)
+
 **31/12 12:27:27 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:88d1806ac4 (38 car., na trilha privada)
 
 **31/12 12:27:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:68fcbf2f08 (2378 car., na trilha privada)
@@ -31758,3 +31764,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 12:28 colhido SDF-CADASTRO entrada/r.rc (12:24 rc=0): entrada e dossiê, 0 perguntas de lei; DECIDIDO PELA LEI L-031 (SDF): a marca é positiva, escala sem marca segue a regra comum; medido em produção, 14 das 426 escalas parecem SDF, 5 com gente, 12 pessoas
 - 12:28 colhido SDF-CADASTRO construtor_1/r.rc (12:26 rc=8): o portão do censo recusou o pedido sem linha nos escritores; refeito em construtor_1b, cópia limpa removida
 - 12:28 colhido ENTRADA-DE-OBRA-1112-1620 triagem_3112/r.rc (12:24 rc=0): 22 linhas de fila classificadas; cinco candidatos: clique depois da releitura na Gestão de campo, localização na foto do uniforme, rodada perdida do retrato, retrato fora das empresas da pessoa, marco cobrado antes da hora no espelho; todos precisam de medida
+- 12:35 aval RESPOSTAS-DO-MEIO-DIA-3112-1235 recebido e registrado: sete paradas respondidas; a lista dos 71 da TROCA-DE-POSTO-SEM-VINCULO segue no topo, sem gravar nada
+- 12:35 DESPACHO RESPOSTAS-DO-MEIO-DIA-3112-1235: conferência do aval -> Codex verificador | O280 fatias 5 e 6, depois a 7 -> Codex construtor, vaga do motor | CENTRAL-DE-ACAO-LISTA-F5 peça 1, VINCULAR-UI gaveta e a conversa em 1 segundo, nesta ordem -> Codex construtor, vaga das telas | O280 fatias 3 e 4 -> comboio c67, leitura final no opus
+- 12:35 O280 fatias 3 e 4 encaixadas na main de hoje sem conflito (a9eb6ef306); o texto de cada uma é igual, letra por letra, ao aprovado na leitura final e provado no dinheiro nas quatro competências
+- 12:35 colhido INTERVALO-ABAIXO-DO-MINIMO-1112-0912 r.rc (12:31 rc=1): conferência vermelha com um ponto certo: a validação do cadastro de escala não conhecia a marca SDF; o pedido da SDF-CADASTRO foi corrigido e a conferência refeita
+- 12:35 colhido RESPOSTAS-DO-MEIO-DIA-3112-1235 r.rc (12:34 rc=1): conferência com um ponto certo: a conversa em 1 segundo pede leitura final no opus mesmo sendo mão dupla; as sete respostas conferem; pedido corrigido e conferência refeita

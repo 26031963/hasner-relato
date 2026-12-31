@@ -1,7 +1,57 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 12:30** · publicado em **31/12/2026 12:31** (UTC-3)
+> Ultima resposta processada: **31/12/2026 12:36** · publicado em **31/12/2026 12:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 12:36 · sessao 4c9f47cecdeb · SDF-CADASTRO · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 3 | proximo: registrar conferencia e abrir construtor apos a volta da fatia 6 | onde: app/escala/models.py:656
+
+**Conforme**
+
+- S-8 corrige a divergência anterior. A exceção SDF entra no mesmo juiz do piso de 60 minutos, utilizado também pela lista ao DP. `app/docs/PROMPTS.md:3758`, `app/escala/models.py:656`, `app/escala/models.py:889`, `app/relatorios/pendencias.py:141`.
+- Cadastro explícito, desmarcado por padrão, com nome e leitor, atende ao aval x_1 e à L-031. `app/docs/PROMPTS.md:3744`, `app/docs/LEIS.md:81`.
+- A marca congelada segue a soberania da célula e o precedente da extra declarada. `app/docs/LEIS.md:71`, `app/escala/models.py:1477`.
+- Os casos de 40 e 11 minutos respeitam a tolerância vigente. `app/docs/LEIS.md:80`.
+- O escopo preserva o motor que paga e as competências exportadas. `CLAUDE.md:124`, `CLAUDE.md:193`.
+- O rito de mão única, RED, censo, mutantes, teto, suíte certificada e opus final está conforme. `CLAUDE.md:163-178`, `CLAUDE.md:277`, `.claude/skills/suite-e-pistas/SKILL.md:47`.
+- A ordem de pousos separados, com prova do dinheiro em cada elo, atende ao comboio O280. `app/docs/CORTES.md:3910-3911`, `app/docs/CORTES.md:4618`.
+
+**Observações**
+
+1. O aval de 12:35 e os arquivos do leitor novo estão ausentes nesta cópia. A implementação e a volta da fatia 6 ficam [nao verificado].
+2. As 12 pessoas são potencialmente SDF. O impacto efetivo por pessoa e os minutos por competência ficam [nao verificado]. `CLAUDE.md:263`.
+3. Os anexos foram conferidos pelo texto fornecido. A identidade Git da cópia e o dossiê integral ficam [nao verificado].
+
+
+
+## 31/12 12:34 · sessao 2817482941db · O280 · verificador · origem=Code
+
+RESUMO: vermelho | divergencias 1 | proximo: corrigir o rito da conversa e reconferir | onde: app/docs/CORTES.md:4513
+
+**Divergência**
+
+- A conversa em 1 segundo exige leitura final no Opus com APROVA-DIFF independentemente da classificação de mão única. O rito proposto restringe essa exigência à mão única. O aval do meio-dia não emenda esse ponto. `app/docs/CORTES.md:4513`, `x_1_aval.txt:7`.
+
+**Conferência das sete respostas**
+
+1. Central peça 1 — servidor conta Mensagens, uma volta, 95/180. Confere. `x_1_aval.txt:2`, `x_2_paradas_do_topo.txt:1`.
+2. Vincular peça 1 — sobe junto da gaveta, sem volta própria. Confere. `x_1_aval.txt:3`.
+3. Vincular peça 3 — cinco trocas, uma volta, 190/260. Confere. `x_1_aval.txt:4`.
+4. O280 fatias 5 e 6 — tetos, volta adicional, SDF, opção 1a e antecipação das fatias 3 e 4 conferem. `x_2_paradas_do_topo.txt:4`, `x_1_aval.txt:5`, `app/docs/LEIS.md:81`.
+5. O280 fatia 7 — quarta e última volta, três trocas, 170/180 e destino dos novos achados conferem. `x_1_aval.txt:6`, `x_2_paradas_do_topo.txt:5`.
+6. Conversa em 1 segundo — uma volta, dois pontos, mais 10 linhas de produto e teste até 330. Confere. `x_1_aval.txt:7`. [nao verificado]
+7. Dispensa dos 53 selos desligada e lista dos 71 sem gravação. Confere. `x_1_aval.txt:8-9`.
+
+**Observações**
+
+- B3 da O280 — a nova aprovação independente precisa trazer `ERRO-BOBO O280` no handback e identificar a árvore aprovada. A liberação efetiva depende do juiz. `.claude/skills/paradas-e-avais/SKILL.md:24-28`, `bin/disjuntor.py:2066-2113`.
+- A prova do dinheiro continua exigida antes e depois de cada pouso, nas quatro competências. Sua validade para o novo encaixe está [nao verificado]. `app/docs/CORTES.md:3910`.
+- O destino dos achados da fatia 7 autoriza seu registro para a fatia 8. A construção da fatia 8 ainda está proibida. `app/docs/CORTES.md:4625`.
+- SDF-CADASTRO — a dependência adicional da fatia 6 cabe na decisão técnica. O cumprimento do pouso antecedente está [nao verificado]. `app/docs/BACKLOG.md:2980`, `.claude/skills/paradas-e-avais/SKILL.md:42-46`.
+- O restante do rito descrito é compatível com `CLAUDE.md:175-178` e `.claude/skills/raias-e-pouso/SKILL.md:43-48`.
+
+O aval do meio-dia foi conferido pelo anexo fornecido. Sua presença na cópia, os recibos de execução e as provas de produção estão [nao verificado].
 
 ## 31/12 12:30 · sessao ca4daf6bddba · SDF-CADASTRO · verificador · origem=Code
 
@@ -977,67 +1027,4 @@ Varredura do grupo concluída e consolidada com a coordenação.
 
 Nenhum arquivo foi alterado.
 
-## 31/12 10:54 · sessao 7eb885ab499e · - · - · origem=Ronald (tmux)
-
-- Python/JS/CSS somam 95 pontos de emoji em 38 arquivos e 32 caracteres tipográficos.
-- 14 pontos aparecem em notas de chamados, em cinco arquivos: `chamados/views.py:1187,1191`, `chamados/services/acoes_chamado.py:132,171`, `chamados/utils.py:19–23`, `chamados/management/commands/alertar_chamados_sla.py:44`, `ponto/management/commands/detectar_ausencias.py:868,880`. Renderização compartilhada demonstrada em `templates/chamados/detalhe.html:108`, `detalhe_local.html:116`, `fio_colaborador.html:251`, `partials/modal_fio.html:521`, `partials/_card_atendimento.html:55`, `partials/_lista_resumo.html:79`, `partials/_lista_chamados.html:60`, `partials/_resolver_pessoa.html:5`, `partials/painel_chamado_turno.html:57`, `templates/ponto/partials/painel_justificativa.html:99`.
-- 81 pontos restantes: comentários 9 (`static/css/hasner-ui.css:1180`, `static/js/dropdown.js:2`); docstrings 13 (`chamados/models.py:4277`, `core/services/painel_op.py:4`); comandos 16 (`ponto/management/commands/checklist_golive.py:151`, `tools/check_frontend_urls.py:118`); console/log 1 (`static/js/hasner-icons.js:29`); notificações 34 (`api/views.py:2406`, `chamados/services/acoes_chamado.py:139`); internos 8 (`chamados/services/painel.py:513`, `ponto/services/triagem_batida.py:67`). Os títulos de notificações seguem WebPush/FCM (`chamados/push_utils.py:29`, `chamados/fcm_utils.py:76`), impressão em painel [nao verificado].
-- Tipográficos visíveis adicionais: `ponto/services/triagem_batida.py:278` → Bater ponto; `static/js/contas-setores.js:168` → Contas/setores; `static/js/hasner-table.js:322` → paginação compartilhada de 17 templates. `relatorios/pdf_espelho.py:576` ★ é documento PDF.
-
-## 31/12 10:41 · sessao 223d76b40392 · ESMERIL-DA-FABRICA · leitura · origem=Code
-
-RESUMO: achado | bloqueia 11 | fila 4 | proximo: aprovar novo teto | onde: bin/selos_pouso.py:68-112
-
-**Condições do x_4, parte 5**
-
-As estimativas abaixo são linhas que entram em ferramenta/teste, respectivamente. Ainda não foram implementadas. [nao verificado] [nao verificado]
-
-- **Anotação — cumprida para os 53.** Três recibos, dois inteiramente verdes, nenhum vermelho entre os que seriam dispensados. Para os oito, faltam pelo menos dois comboios em anotação. Custo 0/0. (x_6_recibos.txt:1-9)
-- **B3 — aberto, S.** Documento vigiado muda após a bateria e a cobrança aceita. Corrigir `igual` para preservar a comparação dos documentos vigiados, inclusive no merge exclusivamente documental. **5/8.** (bin/selos_pouso.py:11,105-110)
-- **B4 — aberto, S.** Elo intermediário quebra uma dependência que o topo restaura. A prova do topo pode cobrir código que não foi testado. Exigir prova própria dos elos cujas entradas divergem, incluindo a ordem de subida. **12/12**, estimativa conservadora, com eventual custo adicional nos lançadores [nao verificado]. (bin/selos_pouso.py:48-49,110-112)
-- **B5 — aberto, S.** Nova tentativa encontra vermelho, falha ao publicar e sobra recibo verde anterior. Registrar tentativa pendente antes da bateria e encerrá-la somente pela gravação válida. **10/10.** (bin/suite_impacto_host.sh:481-496; bin/selos_pouso.py:96-112)
-- **B6 — aberto, S potencial.** O leitor do recibo confere nomes, mas não o tipo regular das entradas certificadas. O executor já recusa links. Conferir também o modo Git em `verde`. **5/5.** Passagem indevida efetiva [nao verificado]. (bin/selos_pouso.py:36-39; bin/suite_impacto_host.sh:24-27)
-- **B7 — aberto, S.** Uma dependência transitiva omitida ou alteração ambiental pode deixar obrigatoriedade invisível. Fechar o mapa por selo e mandar rodar quando o ambiente não puder ser certificado. **8/10**, mais revisão dos dados. Censo completo das dependências [nao verificado]. (bin/selos_pouso.py:26-35,70-78)
-
-**Condições do x_3, itens 4 a 9**
-
-- **4 — aberto, R.** Carimbo avança durante a bateria por documento irrelevante e perde-se toda a rodada. Aceitar a equivalência segura da base em `grava`, preservando as demais conferências do plano. **3/6.** (bin/selos_pouso.py:80-82)
-- **5 — aberto, S.** Mesmo problema do B4, incluindo reutilização posterior da prova ao retornar a elo antigo. Incluído no B4. (bin/selos_pouso.py:110-112)
-- **6a — aberto, S.** Limpar os recibos apaga a lembrança do vermelho. A inteira seguinte pode renovar a possibilidade de dispensa. Guardar impedimento persistente, com ausência do registro tratada conservadoramente. **8/8.** (bin/selos_pouso.py:21-24,56-68)
-- **6b — aberto, R.** Impressões envelhecidas tornam selos permanentemente obrigatórios. Acrescentar comando explícito de atualização que reutilize `impressao` após revisão das entradas. **9/6.** (bin/selos_pouso.py:26-35,72,115-122)
-- **7 — aberto, R.** O censo rejeita como certificado a bateria parcialmente dispensada. Ler o recibo correspondente, reutilizar `verde` e preservar a exigência dos 168 defeitos executados pelo censo. **0/22.** (bin/tests/test_censo_antes_da_vaga.sh:238-267)
-- **8 — aberto, R.** Recibo vermelho de comboio maior pode invalidar prova verde do menor. Restringir a seleção à cobertura efetivamente certificada, aproveitando o B4. **3/4 adicionais.** Fila técnica. (bin/selos_pouso.py:106-112)
-- **9 — aberto, T.** A skill omite o import tardio da volta intermediária. Acrescentar a informação na linha 22. **0/0**, uma linha documental. (bin/volta_intermediaria.sh:3,68-73; .claude/skills/suite-e-pistas/SKILL.md:22)
-
-**As duas linhas do x_7**
-
-- **FILA, JSON — fechado.** A cópia tem 53 registros habilitados e oito em anotação. (bin/tests/test_selos_pouso.sh:101-104)
-- **FILA, volta intermediária — aberto, S.** Conferente ausente deixa `tardio_rc=0`. Além disso, a base da obra é passada como se fosse o commit em produção. Recusar conferente ausente e usar o carimbo real. **5/8.** (bin/volta_intermediaria.sh:40,51,67-71,99-111)
-- **FILA-2, hook — aberto, S potencial.** HEAD sem juiz deixa de cobrar recibo. Recusar essa ausência na main e testar a integração pelo hook real, inclusive a remoção do juiz na candidata. **4/14.** (bin/commit_msg.sh:53-60; bin/tests/test_hook_mensagem_em_toda_copia.sh:126-154)
-- **FILA-2, comentário — aberto, T.** Nomear `test_hook_mensagem_em_toda_copia.sh` na referência ao caso 4. **0/1.** (bin/tests/test_wrapper2_lista_fechada.sh:247)
-
-**O censo e o ganho**
-
-- No pouso, o censo já executa os 168 defeitos. Continua fazendo isso com a dispensa ligada, pois está fora do mapa. (bin/suite_impacto_host.sh:50-53; bin/tests/test_censo_antes_da_vaga.sh:336-346,917-952)
-- A perda acontece nas futuras voltas intermediárias. Sem certificado anterior aproveitável, executa novamente os 168. Pode ficar verde normalmente ou atingir o teto de 420 segundos. (bin/tests/test_censo_antes_da_vaga.sh:336-346,948-968; bin/suite_impacto_host.sh:29-30)
-- As medições integrais foram de 206 a 254 segundos, aproximadamente 3,4 a 4,2 minutos. O dossiê estimou economia de 12min52s. O custo adicional exato e se elimina todo o ganho [nao verificado]. (app/docs/RELATO.md:2354,28569,30851)
-
-**Teto e ordem**
-
-- Obrigatórios são B3–B7, os itens 4, 6a, 6b e 7, a correção do import tardio e a cobrança pelo hook. Estimativa total de **69 linhas de ferramenta e 109 de teste** [nao verificado]. [nao verificado]
-- Fila técnica de quatro pontos — completar anotação dos oito, item 8, skill e comentário. O adiamento dos pontos expressamente listados para antes da dispensa exige aval. (app/docs/BACKLOG.md:3599,3609)
-- A soma informada de 124+45+18+9+1 é 197. Não há repositório Git nesta cópia para conferir o `numstat`. Contagem independente do diff e excesso atual de teste [nao verificado]. [nao verificado]
-- Com a estimativa, chega-se a **266 linhas de ferramenta, 66 acima do teto**. Não identifiquei 66 linhas novas removíveis com segurança. Possibilidade de fechar em 200 [nao verificado].
-
-**Comboio de telas das 10:20**
-
-- **51 dos 53** seriam dispensados, mantendo as condições do terceiro recibo. Dos 58 candidatos, sete continuam em anotação. (x_6_recibos.txt:7-9; bin/tests/test_selos_pouso.sh:102-104)
-- Os dois habilitados restantes, `test_medicao_de_cron_nao_expira.sh` e `test_sombra_texto_todo.sh`, têm impressões divergentes na cópia, conferidas pelos bytes. (bin/selos_pouso.json:414-424,636-642)
-- No comboio que altera o próprio mapa, rodam os 149. (bin/selos_pouso.py:6,50,78)
-- Dos 61 registros, 18 dependem de `juizes.py`, sendo 16 habilitados. As impressões envelhecem até atualização explícita dos dados. Não existe comando próprio de renovação. (bin/selos_pouso.json:6-758; bin/selos_pouso.py:115)
-
-Cabe novo aval para teto, volta adicional e adiamento da fila indicada. (x_2_respostas.txt:3; app/docs/RELATO.md:31144)
-
-PERGUNTAS DE LEI: 1
-
-_2507 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2509 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
