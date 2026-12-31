@@ -32117,3 +32117,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 17:23 superado INTERVALO-PELO-ADMIN construtor_1/r.rc (17:22 rc=9): cedeu a vaga à cura do selo, que segura o comboio; espera em construtor_1c a bateria do c68
 - 17:23 superado INTERVALO-PELO-ADMIN construtor_1b/r.rc (17:23 rc=9): idem
 - 17:23 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_filtro3/r.rc (17:17 rc=0)
+- 17:29 superado VINCULAR-UI construtor_filtro3/r.rc (17:27 rc=8): nome da cópia não era o da obra; relançado em construtor_filtro3b
+- 17:29 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_selo/r.rc (17:28 rc=0): a cura do selo virou o quinto elo do c68, 176ca07e29

@@ -1,7 +1,135 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 17:18** · publicado em **31/12/2026 17:20** (UTC-3)
+> Ultima resposta processada: **31/12/2026 17:30** · publicado em **31/12/2026 17:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 17:30 · sessao 16028ba8894c · VINCULAR-UI · construtor · origem=Code
+
+RESUMO: achado | proximo: Code verificar veredito e mutantes | onde: app/colaboradores/tests/test_vincular_gaveta.py:73
+
+- **V-1 cumprida.** O ramo `f.local` termina normalmente e alcança `fim(null)` (`test_vincular_gaveta.py:73`, `test_smoke_resolver_portas.py:80`).
+- **V-2 cumprida.** As conferências originais e seus recuos foram preservados (`test_vincular_gaveta.py:74-77`).
+- **Teto conferido:** 100/100 linhas. Diff desta intervenção de +2/-2, exclusivamente no arquivo autorizado.
+
+**Dois mutantes de produto para o Code verificar**
+
+1. Pessoa permanece no recorte (`app/colaboradores/views.py:124`).
+
+   Trocar:
+   ```python
+   dados = cf.aplicar(todos, filtro, _VINCULO_LEITOR, estados)
+   ```
+   Por:
+   ```python
+   dados = cf.aplicar(todos, {k: v for k, v in filtro.items() if k != "posto"}, _VINCULO_LEITOR, estados)
+   ```
+
+2. Fechamento perde a página 2 (`app/templates/colaboradores/vincular.html:134`).
+
+   Trocar:
+   ```javascript
+   location.replace(url.href);
+   ```
+   Por:
+   ```javascript
+   url.searchParams.delete('page'); location.replace(url.href);
+   ```
+
+Ambos devem reprovar na conferência da linha 74 [nao verificado].
+
+`git diff --check` passou. Diff entregue na cópia, sem commit, alteração de produto ou execução de suíte e banco. Tempo real e RED pendentes de certificação pelo Code. [nao verificado]
+
+## 31/12 17:30 · sessao d21403daa6d3 · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED, mutantes e suíte | onde: app/ponto/tests/test_smoke_gaveta_ausencia.py:47
+
+Diff entregue na cópia, sem commit. O verde corresponde às verificações estáticas de sintaxe e `git diff --check`. A certificação dos testes permanece [nao verificado]. [nao verificado]
+
+### V-1 a V-8
+
+| Decisão | Entrega |
+|---|---|
+| V-1 | Nome inteiro, com quebra de linha restrita à gaveta da ausência. `app/static/css/hasner-ponto.css:418` |
+| V-2 | Foco no painel com `tabIndex=-1`, restaurado à linha ao fechar. `app/templates/core/_drawer_generico.html:36-41,102-107` |
+| V-3 | Cinco envios nativos, restauração automática após Reverter e conferência dos estados e horários gravados. `app/ponto/tests/test_smoke_gaveta_ausencia.py:47-74,109-112` |
+| V-4 | Hashes retirados. Preservada a conferência da ficha do colaborador. `app/ponto/tests/test_smoke_gaveta_ausencia.py:56-57` |
+| V-5 | `lavrado_em=timezone.now()` na fixture. `app/ponto/tests/test_smoke_gaveta_ausencia.py:96` |
+| V-6 | Exige Aprovar na cena com documento e ausência das decisões e do pé após aprovação integral. `app/ponto/tests/test_drawer_ausencia_no_molde.py:223-229` |
+| V-7 | GPS atrasado segue para a fila, por exceder o escopo autorizado. `app/static/js/geo-colab-map.js:33-44` |
+| V-8 | Borda medida contra `document.documentElement.clientWidth`. `app/ponto/tests/test_smoke_gaveta_ausencia.py:22` |
+
+### Teto contra `7d46f6bf32`
+
+| Peça | Inserções brutas | Realocadas | Conta |
+|---|---:|---:|---:|
+| Produto | 81 | 26 | **55/55** |
+| Teste | 120 | 0 | **120/120** | [nao verificado]
+
+A contagem das realocações vem de `app/templates/ponto/partials/painel_ausencia.html:23-355`. Nenhuma linha nova dos arquivos Python excede 160 colunas.
+
+### Seis defeitos para plantar
+
+As quedas abaixo são esperadas nos quatro casos de `SmokeGavetaAusenciaTest`, em `app/ponto/tests/test_smoke_gaveta_ausencia.py:114-117`. Execução dos mutantes [nao verificado].
+
+| Defeito | Trecho literal e troca | Asserção que deve cair |
+|---|---|---|
+| Nome cortado | `white-space: normal !important` → `white-space: nowrap !important`, restaurando `overflow: hidden` e `text-overflow: ellipsis`. CSS:419 | `nome inteiro`, teste:29 | [nao verificado]
+| Foco no botão | `painelAusencia.focus({preventScroll:true});` → `painelAusencia.querySelector('[data-aus-aprovar]').focus();`. Drawer:41 | `foco no painel`, teste:53 | [nao verificado]
+| Foco não volta | Suprimir `painel.origemFoco.focus({preventScroll:true});`. Drawer:105 | `fechamento e foco`, teste:52 | [nao verificado]
+| Âncora fora do painel | Mover `id="ausencia-acoes-{{ a.pk }}" data-volta-ancora` da raiz para o elemento `data-aus-pe`. Painel:23,321 | `pé e âncora`, teste:69 | [nao verificado]
+| Horas soltas | Acrescentar `form="periodo-inexistente"` aos inputs `name="hora_ini"` e `name="hora_fim"` do Salvar período. Painel:348,350 | `horas no formulário`, teste:62 | [nao verificado]
+| Ficha com forma da ausência | Retirar `:has(> #drawer-geral-corpo > [data-aus-painel])` do primeiro seletor de moldura. CSS:408 | `ficha no molde anterior`, teste:57 | [nao verificado]
+
+### O que ficou sem prova
+
+- Execução dos quatro casos no Chromium, RED, mutantes e suíte [nao verificado]. [nao verificado]
+- Tab físico. A sonda verifica o foco e a ordem dos botões pelo DOM. `app/ponto/tests/test_smoke_gaveta_ausencia.py:53-54`
+- Fotografias, aviso de subida e resultado em produção [nao verificado].
+
+**Perguntas de lei — 0.**
+
+## 31/12 17:27 · sessao 7785ea363291 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: verificacao do Code e opus | onde: bin/tests/test_claude_md_regras_preservadas.sh:77
+
+### Entrega
+
+| Decisão | Implementação |
+|---|---|
+| S-1 | Listas calculadas uma vez e consultadas com `<<<` (:77–83). |
+| S-2 | Cabeçalho da skill calculado uma vez (:110–112). |
+| S-3 | `pipefail` e `grep -q` preservados (:40, :82–83, :111–112). |
+| S-4 | Oito MORDE preservados integralmente (:155–226). |
+
+**Teto cumprido.** `git diff --numstat HEAD` registra 9 inserções e 6 remoções em um único arquivo.
+
+### RED e verificação local
+
+- Base com 4.126 bytes de nomes: 13 vermelhos falsos em 60 rodadas (:54–56).
+- Juiz corrigido: **60/60 verdes** (:65–94).
+- Remoção de `CODE-CHAMA-CODEX`: vermelho com rc 1 (:82–83).
+- Cabeçalho longo: verde após a cura e vermelho com o mutante que restaura os canos (:110–112). [nao verificado]
+- Selo integral: 9 execuções concluídas, todas verdes, com os oito MORDE vermelhos (:226). As 60 execuções integrais ficam [nao verificado].
+
+**Mutante S-1:** restaurar `_regras | grep -qxF` dentro do laço.
+
+**Mutante S-2:** restaurar `awk | grep -q` nas duas perguntas do cabeçalho.
+
+### Outros selos com risco equivalente
+
+Tamanho superior a 4.096 bytes medido na cópia:
+
+- `bin/tests/test_montagem_vem_do_arvore_do_push.sh:49` — corpo de `codex_pergunta.sh` com 66.266 bytes.
+- `bin/tests/test_vigia_arvore_delega_no_relato.sh:57` e `:67` — corpo de `vigia_arvore.sh` com 6.220 bytes.
+- `bin/tests/test_grep_q_sem_sigpipe.sh:40` — reprodução deliberada do defeito, com 1.288.900 bytes.
+
+Outros candidatos com tamanho dependente do conteúdo [nao verificado]:
+
+- `bin/tests/test_codex_estado_evento.sh:62`, `:71`, `:78`, `:91`
+- `bin/tests/test_segredo_fora_do_argv.sh:36`
+- `bin/tests/prova_codex_pergunta_real.sh:110`, `:147`, `:150`, `:155`
+
+Diff entregue na cópia, conforme `git status --short`, restrito ao selo solicitado.
 
 ## 31/12 17:18 · sessao dee2d150aabf · SENHA-ERRADA-MEDE-O-LIMITE · verificador · origem=Code
 
@@ -763,113 +891,4 @@ RESUMO: bloqueia 2 | fila 5 | proximo: restaurar as provas retiradas | onde: app
 - Conferir a reabertura do Painel ao voltar; o smoke remove deliberadamente `painelSitAberto`. app/colaboradores/tests/test_smoke_uniformes_pessoa.py:40.
 - Conferir o limite de dois testes pessoais do aval: dois existentes foram alterados e um terceiro foi acrescentado. app/colaboradores/tests/test_uniformes_pessoa.py:52,94,105.
 
-## 31/12 16:02 · sessao 026ab3664811 · SDF-CADASTRO · verificador · origem=Code
-
-RESUMO: verde | fila 9 | proximo: Code executar RED e mutantes, depois leitura final | onde: app/ponto/management/commands/gerar_celulas.py:132
-
-**1. Caminho da marca**
-
-- Trabalho previsto, folga trabalhada e intermitente recebem `sdf=True` quando a escala está marcada. A condição deixou de depender de `trabalha`. `gerar_celulas.py:132-134`
-- O leitor consulta o DNA congelado, o cadastro do dia transporta a marca e o motor novo zera a indenização em regime CCT. CLT conserva o cálculo comum. `app/escala/models.py:1511-1522`, `app/ponto/calculador/cadastro.py:88-89`, `app/ponto/calculador/intrajornada.py:40-46,72`
-- Geração e regeneração usam o mesmo produtor. `app/ponto/portas/celula.py:364-381,1691-1707`
-- Edição manual também. Troca de posto regenera as geradas e conserva o DNA das editadas. Restauração repõe o DNA anterior inteiro. `app/ponto/portas/celula.py:371-372,786-803,1572-1593`
-- Plantio registra batida, semeadura publica eventos ou cria batidas de ensaio. Nenhum desses caminhos monta outro DNA. `app/chamados/services/materializacao.py:1753,1880`, `app/chamados/reconciliador.py:1634`, `app/ponto/registro_batida.py:495-502`
-
-**2. Folha atual e divergência**
-
-- Comparações do DNA inteiro detectam a marca nova nas células geradas de hoje e futuras. `app/ponto/management/commands/tripwire_celulas.py:22-33`, `app/ponto/services/vigia_cadastro_futuro.py:88`
-- O cron não reescreve DNA existente preenchido. Salvar o cadastro provoca regeneração, carimbos e a cadeia usual de julgamento. `app/ponto/portas/celula.py:374-404,1703-1716`
-- A versão continua 2. A impressão dos insumos usa versão e marcos. O espelho lê a ata e o previsto. `gerar_celulas.py:16`, `app/ponto/services/cartorio.py:518`, `app/escala/services/leitor_celula.py:543-560`
-- Alteração efetiva nos valores da folha em produção [nao verificado].
-
-**3–5. Compatibilidade, testes e histórico** [nao verificado]
-
-- Escala desmarcada produz DNA idêntico por construção, inclusive na folga. `gerar_celulas.py:104-134`
-- Restaurar a condição antiga derruba a igualdade da folga e deixa 40 minutos indenizados nos casos marcados de folga e intermitente. Os seis resultados anteriores foram conservados em 18 subcasos. `app/escala/tests/test_sdf_cadastro.py:63-66`, `app/ponto/tests/test_v3_intrajornada_julgada.py:52-74`
-- Desmarcar pode reescrever dias gerados desde a competência anterior. Editados e competências lavradas são protegidos. `app/escala/services/cadastro_tipo.py:462-473`, `app/ponto/portas/celula.py:358-381`
-- O próprio teste exige que o dia gerado perca a marca e o editado a conserve. `app/escala/tests/test_sdf_cadastro.py:94-99`
-- Execução dos testes, RED e mutantes desta volta [nao verificado]. [nao verificado]
-
-**6. Teto e aval**
-
-- Contagem das adições do `x_1_peca.patch` fornecido: 49/90 de produto e 170/170 de teste. Numstat contra `9ad1e2ef99` [nao verificado], pois a cópia não contém repositório Git.
-- O aval limita a volta à troca descrita, mantém os tetos, condiciona a subida à entrada do motor novo e determina a opção (b) se a mesma causa bloquear novamente. Divergência volta ao chat. `x_4_aval.txt:3-4` (anexo).
-
-**Fila**
-
-1. Corrigir a afirmação de que o passado nunca muda. `app/escala/tests/test_sdf_cadastro.py:98`
-2. Janela entre subida e migration. `app/escala/migrations/0046_tipoescala_sdf.py:8-11`
-3. Migration sem `lock_timeout`. `app/colaboradores/migrations/0066_uniformes.py:21`
-4. Caixa ausente no formulário Django pode desmarcar. `app/escala/admin.py:24-27`
-5. Completar inventário dos leitores do piso e da lista DP. `app/escala/models.py:658`, `app/relatorios/pendencias.py:141`
-6. `DNA_CHAVES` omite `sdf`. `gerar_celulas.py:17`
-7. Atualizar ajuda quando entrar o motor novo. `app/templates/escala/wizard_tipo_escala.html:120`
-8. Sonda ainda devolve dúvida na folga por classificação incompleta, questão anterior à volta. `app/ponto/management/commands/diff_calculador.py:84`, `app/ponto/calculador/pausa_janela.py:62`
-9. Prova direta do DNA desmarcado na folga e da geração pela porta completa. Os testes atuais conferem o produtor e gravam por auxiliar próprio. `app/escala/tests/test_sdf_cadastro.py:42-44,63-66`
-
-## 31/12 16:02 · sessao 41ef4cefed21 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED, mutante e suíte | onde: app/chamados/tests/test_contract_filtros_painel.py:28
-
-- **V-1:** varredura da página inteira, exigindo os oito campos antes de conferir a contagem de quatro disparadores. `test_contract_filtros_painel.py:29-41`
-- **V-2:** seleção pelo alvo HTMX ou endereço da lista, independente da posição na página. `test_contract_filtros_painel.py:30`
-- **V-3:** contratos 02 a 05 preservados. `test_contract_filtros_painel.py:43-78`
-
-**Teto conferido:** 188/188 linhas de teste. Nesta volta, três inserções, três remoções e zero linhas de produto. `test_contract_filtros_painel.py:28-41` [nao verificado]
-
-**Mutante para o RED** em `app/templates/chamados/painel_gestao.html:147`.
-
-Trocar:
-
-```html
-<!-- Toolbar -->
-```
-
-Por:
-
-```html
-<button hx-get="{% url 'chamados:painel_gestao' %}"
-        hx-target="#lista-chamados"
-        hx-include="#busca,#f-status,#f-urgencia,#f-colab,#f-empresa,#f-praca,#f-verbo">RED</button>
-<!-- Toolbar -->
-```
-
-Resultado esperado em `test_01_todo_hx_include_carrega_o_conjunto_completo`:
-
-`hx-include divergente`, com `faltam: #f-modo`. A versão anterior deixa esse disparador escapar. [nao verificado]
-
-Sintaxe conferida. Execução do RED e da suíte reservada ao Code. [nao verificado]
-
-## 31/12 16:01 · sessao 325cdff4327e · UNIFORMES · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED, mutantes e suíte | onde: app/templates/colaboradores/uniformes/lista.html:11
-
-**W-1 a W-5**
-
-- **W-1:** origem preservada pelo filtro com `data-volta-repassar`. `app/templates/colaboradores/uniformes/lista.html:11`
-- **W-2:** pílula recebe a origem validada pela função comum. `app/colaboradores/views.py:3046`, `app/colaboradores/services/uniformes.py:257`
-- **W-3:** percurso pela Central, filtro, Separar, recarga e Voltar incluído nas larguras 1366 e 1920. `app/colaboradores/tests/test_smoke_uniformes.py:115`
-- **W-4:** conferência explícita do título Meus pedidos restaurada. `app/colaboradores/tests/test_smoke_uniformes_pessoa.py:60`
-- **W-5:** quatro origens cobertas em teste sem navegador. `app/colaboradores/tests/test_uniformes.py:367`
-
-**Teto do acerto inteiro**, medido pelo `git diff --numstat` solicitado.
-
-| Categoria | Linhas | Teto |
-|---|---:|---:|
-| Produto | 54 | 70 |
-| Testes | 120 | 120 | [nao verificado]
-
-Para caber no teto, consolidei a prova dos 60 pedidos na conferência server-side de 502 pedidos, incluindo o bloco na divisa de 50 e a igualdade de consultas. `app/colaboradores/tests/test_uniformes.py:254-286`
-
-**Quatro defeitos para plantar**
-
-| Trecho literal | Troca | Teste que deve cair | [nao verificado]
-|---|---|---|
-| `data-volta-repassar` (`lista.html:11`) | Remover atributo | `test_caso_origem_nas_duas_cascas_e_larguras` |
-| `destino_volta(request, '/', da_pagina_pai=True)` (`views.py:3046`) | `'/'` | `test_pilula_sem_direito_e_barra_igual` |
-| `bloco[0].rowspan = len(bloco)` (`views_uniformes.py:75`) | `bloco[0].rowspan = len(bloco) if all(p.estado == 'pedido' for p in bloco) else 1` | `test_caso_origem_nas_duas_cascas_e_larguras` |
-| `<h2 id="meus-pedidos">Meus pedidos</h2>` (`meus.html:58`) | `<h2 id="meus-pedidos">Pedidos</h2>` | `test_caso_origem_375_app_e_pwa` |
-
-Diff sem commit. Sintaxe Python conferida. Execução dos smokes, RED, mutantes, suíte e sintaxe JavaScript [nao verificado]. [nao verificado]
-
-_2634 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2637 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
