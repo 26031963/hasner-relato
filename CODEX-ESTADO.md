@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 20:13** · publicado em **31/12/2026 20:13** (UTC-3)
+> Ultima resposta processada: **31/12/2026 20:16** · publicado em **31/12/2026 20:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 20:16 · sessao 090fa9eb8cfb · AEJ-GERADOR · construtor · origem=Code
+
+RESUMO: quatro decisões aplicadas | proximo: Code conferir RED e mutantes | onde: app/templates/core/glossario.html:150
+
+- X-1 — AEJ como obrigação. `app/templates/core/glossario.html:150`
+- X-2 — Registro original imutável e acesso ao comprovante. `app/templates/core/glossario.html:150`
+- X-3 — Vigência do REP-A e servidor dedicado. `app/templates/core/glossario.html:145`
+- X-4 — Conferências ajustadas. `app/core/tests/test_glossario_rep_p.py:9`
+- Contagem — 2 linhas de produto substituídas; 3 de teste, totalizando 20 linhas no arquivo. [nao verificado]
+- Mutante 1 — Restaurar `gera o AEJ`. Cai `assertContains(resposta, 'deve gerar o AEJ')`. `app/core/tests/test_glossario_rep_p.py:10`
+- Mutante 2 — Restaurar `Portaria MTE 671/2021 — REP-C`. Cai `assertNotContains(resposta, '— REP-C')`. `app/core/tests/test_glossario_rep_p.py:13`
+- Diff entregue sem commit. RED, mutantes e suíte [nao verificado]. [nao verificado]
 
 ## 31/12 20:13 · sessao 5d404e04865b · AEJ-GERADOR · verificador · origem=Code
 
@@ -1305,13 +1318,4 @@ Numeração dos campos conforme anexo `x_2_leiaute_afd.txt`, páginas 2–6. O g
 
 **Dependência de ativação fiscal:** definir as regras de contingência, conferir a portaria compilada e obter o INPI. A arquitetura é viável, mas a conformidade integral permanece [falta a portaria].
 
-## 31/12 18:54 · sessao 88c819d7596c · - · - · origem=Ronald (tmux)
-
-- O turno permanece com dívida de unificação em `app/docs/BACKLOG.md:1951`, incluindo a sobra da grade. O programa da célula consta como pousado em `app/docs/BACKLOG.md:972`, mas há pendências de histórico e vínculo em `:2279`, `:2998` e `:3594`.
-- A folha ainda instancia o v2 por `app/core/regua_cct.py:517` e `app/ponto/services/fechamento.py:988`. A versão `motor` alimenta a lavra que paga, enquanto `oraculo` é lavrado separadamente (`fechamento.py:1497-1554`).
-- A inversão humana aceita motivo vazio (`app/ponto/views.py:3535`). A regularização externa altera tipo e hora e pode apagar registros (`app/chamados/services/regularizacao_ext.py:127-162`).
-- Correções automáticas de tipo anteriores à gravação ficam somente em warnings (`app/api/views_core.py:573-604`). Uma hora informada até três minutos no futuro é substituída pela hora atual sem emissão de trilha (`app/api/hora_do_aparelho.py:62-67,148-153,209-210`).
-- O modo de intervalo por duração entrega minutos sem horários de início e término (`app/ponto/juiz_batida.py:407-440`). A pré-assinalação fixa do motor é financeira e preserva as marcas (`app/ponto/motor_calculo_v2.py:2194-2255`).
-- Tela do colaborador e PDF mostram horários e rótulo das retratadas, mas omitem o motivo estruturado (`app/templates/ponto/espelho.html:269-271`, `app/relatorios/pdf_espelho.py:599-600`). A ficha administrativa exibe esse motivo em tooltip (`app/templates/colaboradores/partials/_calendario_grade.html:144-146`).
-
-_2688 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2689 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

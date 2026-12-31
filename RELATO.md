@@ -76,6 +76,7 @@ RESPONDIDA por construtor (19:35, censo fechado): PAREI: censo-RESOLVER-CONFIRMA
 
 ESPERANDO: bateria de selos do c60 (20:26 30/12), com a suíte inteira já verde (23.608 testes); depois o pouso das três peças: atraso que não vira dia de falta, atestado que espera o documento e a gaveta da Resolver na Folha | arquivo=logs/CENTRAL-DE-ACAO-LISTA-F5/c60/pouso/r.rc
 
+AVISO AO RONALD (20:19 31/12): PORTARIA 671, O DOSSIÊ ESTÁ FECHADO. A sua ideia do livro da marcação fica de pé: a Portaria manda guardar cada toque antes de qualquer julgamento, sem mudar depois. Tamanho estimado, em linhas de produto e de teste: livro 620 a 870 e 800 a 1.250, em três partes; AFD 240 a 380 e 320 a 500; comprovante 190 a 320 e 240 a 400; AEJ 320 a 450 e 450 a 650; o que falta no espelho 100 a 160 e 150 a 230; tela Arquivos fiscais 130 a 220 e 180 a 300. A ordem é essa. Três coisas para o jurídico: a recusa de batida em férias, que a Portaria não prevê; o toque repetido ou colado no de tipo oposto, que hoje se perde; e o que fazer se todo o armazenamento cair. O AEJ depende de quatro obras ainda abertas: dia da batida, célula do dia, motor novo e intervalo pelo admin. Ressalva: a conferência usou as cópias de 2021 e 2022, que não são o texto oficial compilado, e os leiautes oficiais não foram lidos; confere-se de novo antes do atestado. Os dois textos da tela estão em prova e sobem no comboio seguinte. Construir o livro só com outra palavra sua. Dossiê em logs/AEJ-GERADOR/DOSSIE.
 AVISO AO RONALD (18:17 31/12): SENHA ERRADA POR CONTA, encerrada sem subir, pela opção (b) da sua resposta das 17:39. A última leitura segurou de novo, em dois pontos da mesma causa: refazer a conta de um período antigo ainda pode trocar o número certo por um incompleto, porque as tentativas de mais de 30 dias já foram apagadas. Nada foi ao ar, ninguém é recusado e nenhum dado mudou. FICA VALENDO a medida de 22 a 29/12: 174 entradas recusadas contra 413 aceitas, vindas de 41 redes; a maior concentração foi de 29 recusas em um dia, numa rede só, que era um posto por onde entraram até 10 pessoas. Quantas pessoas um limite por conta prenderia continua sem medida. O código fica guardado e só volta com outra palavra sua.
 AVISO AO RONALD (15:14 31/12), TROCA-DE-POSTO-SEM-VINCULO, lista dos 71 gravada: 37 dos 39. Gravado em produção das 14:57 às 15:10, a partir de 21/12/2026. ANTES: 71 pessoas com um posto na ficha e outro na escala. DEPOIS: 34. Nos 37, a escala foi para o posto certo em 34 (29 só a escala e 5 a escala e a ficha) e a ficha foi para o posto da escala em 3. NADA DE FOLHA MUDOU nos 37: 1.054 dias de 21/12 a 20/01 foram refeitos com o posto novo, nenhum virou folga nem trabalho, e as competências anteriores ficaram iguais. As únicas mudanças de número no período vieram de três batidas feitas durante a gravação. FICARAM DE FORA DOIS, porque o número saiu diferente do ensaio da manhã: cadastro 1236, previsto da competência 01 de 203 para 210 horas; cadastro 1932, o mesmo no previsto, mais a hora extra de feriado, de 7:29 para 6:30, e trabalhadas, 6:30 a mais. O motivo é o feriado de 01/01, que entrou no cadastro às 14:36: o posto novo dos dois está marcado como posto que abre em feriado, então o dia 01/01 deixaria de ser folga e viraria trabalho para eles. SÃO OS DOIS DO DIA DE AMANHÃ: hoje a escala diz folga em 01/01 para eles. Se eles trabalham amanhã, a troca está certa e pode ser gravada; se folgam, o cadastro do posto é que precisa de acerto. FORA POR SUA ORDEM: 1709, 1725, 1781 e 1788. FORA PELA REGRA: os 28 da lista da manhã. A VOLTA está guardada, pessoa por pessoa, em logs/TROCA-DE-POSTO-SEM-VINCULO/lista_71/grava_39/prod.
 
@@ -20244,6 +20245,14 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 20:16:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d4d96d2883 (336 car., na trilha privada)
+
+**31/12 20:16:42 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9a3fe895ad (488 car., na trilha privada)
+
+**31/12 20:15:38 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:faf3b5fe9c (2788 car., na trilha privada)
+
+**31/12 20:14:08 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:04f2a9dfe4 (743 car., na trilha privada)
+
 **31/12 20:11:24 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5839c85595 (404 car., na trilha privada)
 
 **31/12 20:05:15 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:67024bf164 (241 car., na trilha privada)
@@ -32297,3 +32306,17 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 20:00 os três passos esperam a VM sair da reserva da rodada exclusiva da bateria do c68 (host4), como os outros que já estavam na fila
 - 20:01 colhido INTERVALO-PELO-ADMIN r_2/r.rc (19:45 rc=1): os 12 grupos do código certo verdes e 11 dos 12 defeitos pegos; o que passou é o defeito 7, mal escrito, já refeito e pego na r_2b (19:25 rc=0). A prova está completa; a leitura verif_1 larga sozinha quando a VM sair da reserva
 - 20:01 visto: o Ronald soltou o B3 da SDF-CADASTRO às 19:56 (logs/sessao/disjuntor.log); a marca SDF sobe no c69, junto das fatias 5, 6 e 7
+- 20:16 aval Ronald: RETOMA-VAGA, título repetido: já recebido 17:35; feito agora: dois construtores Codex vivos (O280 fatia 8 e a volta da AEJ-GERADOR); a peça 3 da Central, o Haiku e a Pirâmide esperam, por aval, as peças 2 no ar
+- 20:16 DESPACHO RETOMA-VAGA-3112-2013: O280 fatia 8 -> Codex construtor (construtor_f8) | AEJ-GERADOR volta única -> Codex construtor (construtor_2) | INTERVALO-PELO-ADMIN, as cinco travas da leitura -> Codex leitura (laco_2) | acertos de teste da Central e da gaveta -> Codex verificador (verif_filtro5, verif_gaveta4) | medida da semana -> sonda na cópia de testes
+- 20:16 o pouso do c68 recusou o primeiro elo às 20:01: a lista de elos trazia o código do commit no lugar do da árvore; a árvore, o recibo e o conteúdo conferem com o laudo_ml8. Lista corrigida e pouso relançado às 20:05, sem tirar conferência nenhuma
+- 20:16 colhido CENTRAL-DE-ACAO-LISTA-F5 c69/arma3.rc (20:04 rc=9): parado por mim, porque só conferia o pouso do c68 em vez de esperar; o arma4.sh espera
+- 20:16 colhido ESMERIL-V2 suite_img3/r.rc (20:14 rc=9): armador parado por mim antes das 20:15, porque a prova da imagem segura a porta de pouso; rearmado em suite_img4, com o c69 no ar, hoje até 23:30
+- 20:16 colhido AEJ-PORTARIA-671-DOSSIE-3112-1855 r.rc (20:02 rc=0): conferência do aval verde, zero divergência
+- 20:16 colhido RESPOSTA-TRES-TELAS-E-QUADRO-3112-1928 r.rc (20:02 rc=0): conferência do aval verde, zero divergência
+- 20:16 colhido V3-TERCEIRO-BLOCO-3112-1950 r.rc (20:04 rc=0): conferência do aval verde, zero divergência, sete observações para as fatias 8 e 9
+- 20:16 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_filtro5/r.rc (20:04 rc=0) e PILULA-UMA-MEDIDA construtor_gaveta_v5/r.rc (20:03 rc=0): só teste; commits 56b5a4bd9f e 1121593940; com a peça 2 do Vincular por cima (b57dce97b3) as quatro checagens e os cinco censos verdes; provas r_filtro5 e r_gaveta6 na pista
+- 20:16 colhido AEJ-GERADOR confere_dossie/r.rc (20:07 rc=0): a ideia do livro fica de pé; dossiê fechado em DOSSIE/3_conferencia_portaria.md, com a ressalva das cópias não oficiais
+- 20:16 colhido AEJ-GERADOR verif_1/r.rc (20:13 rc=0): bloqueia 1, "gera o AEJ" tem de ser "deve gerar"; volta única em construtor_2
+- 20:16 colhido INTERVALO-PELO-ADMIN verif_1/r.rc (20:07 rc=0): bloqueia 5; produto em 368 de 370 e teste em 290 de 290, então o laço decide antes de construtor
+- 20:16 colhido INTERVALO-PELO-ADMIN laco_1/r.rc (20:12 rc=0): sem valor, respondeu sem abrir arquivo; refeito em laco_2
+- 20:16 colhido O280 bloco_3/mede_semana/r.rc (20:11 rc=0): roteiro da medida da semana escrito e lido, só leitura; rodando na cópia de testes
