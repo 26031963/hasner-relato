@@ -1,7 +1,63 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 10:32** · publicado em **31/12/2026 10:33** (UTC-3)
+> Ultima resposta processada: **31/12/2026 10:41** · publicado em **31/12/2026 10:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 10:41 · sessao 223d76b40392 · ESMERIL-DA-FABRICA · leitura · origem=Code
+
+RESUMO: achado | bloqueia 11 | fila 4 | proximo: aprovar novo teto | onde: bin/selos_pouso.py:68-112
+
+**Condições do x_4, parte 5**
+
+As estimativas abaixo são linhas que entram em ferramenta/teste, respectivamente. Ainda não foram implementadas. [nao verificado] [nao verificado]
+
+- **Anotação — cumprida para os 53.** Três recibos, dois inteiramente verdes, nenhum vermelho entre os que seriam dispensados. Para os oito, faltam pelo menos dois comboios em anotação. Custo 0/0. (x_6_recibos.txt:1-9)
+- **B3 — aberto, S.** Documento vigiado muda após a bateria e a cobrança aceita. Corrigir `igual` para preservar a comparação dos documentos vigiados, inclusive no merge exclusivamente documental. **5/8.** (bin/selos_pouso.py:11,105-110)
+- **B4 — aberto, S.** Elo intermediário quebra uma dependência que o topo restaura. A prova do topo pode cobrir código que não foi testado. Exigir prova própria dos elos cujas entradas divergem, incluindo a ordem de subida. **12/12**, estimativa conservadora, com eventual custo adicional nos lançadores [nao verificado]. (bin/selos_pouso.py:48-49,110-112)
+- **B5 — aberto, S.** Nova tentativa encontra vermelho, falha ao publicar e sobra recibo verde anterior. Registrar tentativa pendente antes da bateria e encerrá-la somente pela gravação válida. **10/10.** (bin/suite_impacto_host.sh:481-496; bin/selos_pouso.py:96-112)
+- **B6 — aberto, S potencial.** O leitor do recibo confere nomes, mas não o tipo regular das entradas certificadas. O executor já recusa links. Conferir também o modo Git em `verde`. **5/5.** Passagem indevida efetiva [nao verificado]. (bin/selos_pouso.py:36-39; bin/suite_impacto_host.sh:24-27)
+- **B7 — aberto, S.** Uma dependência transitiva omitida ou alteração ambiental pode deixar obrigatoriedade invisível. Fechar o mapa por selo e mandar rodar quando o ambiente não puder ser certificado. **8/10**, mais revisão dos dados. Censo completo das dependências [nao verificado]. (bin/selos_pouso.py:26-35,70-78)
+
+**Condições do x_3, itens 4 a 9**
+
+- **4 — aberto, R.** Carimbo avança durante a bateria por documento irrelevante e perde-se toda a rodada. Aceitar a equivalência segura da base em `grava`, preservando as demais conferências do plano. **3/6.** (bin/selos_pouso.py:80-82)
+- **5 — aberto, S.** Mesmo problema do B4, incluindo reutilização posterior da prova ao retornar a elo antigo. Incluído no B4. (bin/selos_pouso.py:110-112)
+- **6a — aberto, S.** Limpar os recibos apaga a lembrança do vermelho. A inteira seguinte pode renovar a possibilidade de dispensa. Guardar impedimento persistente, com ausência do registro tratada conservadoramente. **8/8.** (bin/selos_pouso.py:21-24,56-68)
+- **6b — aberto, R.** Impressões envelhecidas tornam selos permanentemente obrigatórios. Acrescentar comando explícito de atualização que reutilize `impressao` após revisão das entradas. **9/6.** (bin/selos_pouso.py:26-35,72,115-122)
+- **7 — aberto, R.** O censo rejeita como certificado a bateria parcialmente dispensada. Ler o recibo correspondente, reutilizar `verde` e preservar a exigência dos 168 defeitos executados pelo censo. **0/22.** (bin/tests/test_censo_antes_da_vaga.sh:238-267)
+- **8 — aberto, R.** Recibo vermelho de comboio maior pode invalidar prova verde do menor. Restringir a seleção à cobertura efetivamente certificada, aproveitando o B4. **3/4 adicionais.** Fila técnica. (bin/selos_pouso.py:106-112)
+- **9 — aberto, T.** A skill omite o import tardio da volta intermediária. Acrescentar a informação na linha 22. **0/0**, uma linha documental. (bin/volta_intermediaria.sh:3,68-73; .claude/skills/suite-e-pistas/SKILL.md:22)
+
+**As duas linhas do x_7**
+
+- **FILA, JSON — fechado.** A cópia tem 53 registros habilitados e oito em anotação. (bin/tests/test_selos_pouso.sh:101-104)
+- **FILA, volta intermediária — aberto, S.** Conferente ausente deixa `tardio_rc=0`. Além disso, a base da obra é passada como se fosse o commit em produção. Recusar conferente ausente e usar o carimbo real. **5/8.** (bin/volta_intermediaria.sh:40,51,67-71,99-111)
+- **FILA-2, hook — aberto, S potencial.** HEAD sem juiz deixa de cobrar recibo. Recusar essa ausência na main e testar a integração pelo hook real, inclusive a remoção do juiz na candidata. **4/14.** (bin/commit_msg.sh:53-60; bin/tests/test_hook_mensagem_em_toda_copia.sh:126-154)
+- **FILA-2, comentário — aberto, T.** Nomear `test_hook_mensagem_em_toda_copia.sh` na referência ao caso 4. **0/1.** (bin/tests/test_wrapper2_lista_fechada.sh:247)
+
+**O censo e o ganho**
+
+- No pouso, o censo já executa os 168 defeitos. Continua fazendo isso com a dispensa ligada, pois está fora do mapa. (bin/suite_impacto_host.sh:50-53; bin/tests/test_censo_antes_da_vaga.sh:336-346,917-952)
+- A perda acontece nas futuras voltas intermediárias. Sem certificado anterior aproveitável, executa novamente os 168. Pode ficar verde normalmente ou atingir o teto de 420 segundos. (bin/tests/test_censo_antes_da_vaga.sh:336-346,948-968; bin/suite_impacto_host.sh:29-30)
+- As medições integrais foram de 206 a 254 segundos, aproximadamente 3,4 a 4,2 minutos. O dossiê estimou economia de 12min52s. O custo adicional exato e se elimina todo o ganho [nao verificado]. (app/docs/RELATO.md:2354,28569,30851)
+
+**Teto e ordem**
+
+- Obrigatórios são B3–B7, os itens 4, 6a, 6b e 7, a correção do import tardio e a cobrança pelo hook. Estimativa total de **69 linhas de ferramenta e 109 de teste** [nao verificado]. [nao verificado]
+- Fila técnica de quatro pontos — completar anotação dos oito, item 8, skill e comentário. O adiamento dos pontos expressamente listados para antes da dispensa exige aval. (app/docs/BACKLOG.md:3599,3609)
+- A soma informada de 124+45+18+9+1 é 197. Não há repositório Git nesta cópia para conferir o `numstat`. Contagem independente do diff e excesso atual de teste [nao verificado]. [nao verificado]
+- Com a estimativa, chega-se a **266 linhas de ferramenta, 66 acima do teto**. Não identifiquei 66 linhas novas removíveis com segurança. Possibilidade de fechar em 200 [nao verificado].
+
+**Comboio de telas das 10:20**
+
+- **51 dos 53** seriam dispensados, mantendo as condições do terceiro recibo. Dos 58 candidatos, sete continuam em anotação. (x_6_recibos.txt:7-9; bin/tests/test_selos_pouso.sh:102-104)
+- Os dois habilitados restantes, `test_medicao_de_cron_nao_expira.sh` e `test_sombra_texto_todo.sh`, têm impressões divergentes na cópia, conferidas pelos bytes. (bin/selos_pouso.json:414-424,636-642)
+- No comboio que altera o próprio mapa, rodam os 149. (bin/selos_pouso.py:6,50,78)
+- Dos 61 registros, 18 dependem de `juizes.py`, sendo 16 habilitados. As impressões envelhecem até atualização explícita dos dados. Não existe comando próprio de renovação. (bin/selos_pouso.json:6-758; bin/selos_pouso.py:115)
+
+Cabe novo aval para teto, volta adicional e adiamento da fila indicada. (x_2_respostas.txt:3; app/docs/RELATO.md:31144)
+
+PERGUNTAS DE LEI: 1
 
 ## 31/12 10:32 · sessao be47590072cb · ESMERIL-DA-FABRICA · construtor · origem=Code
 
@@ -1033,16 +1089,4 @@ Mutantes complementares para as demais guardas.
 
 Suíte, REDs executados, mutantes executados e impacto em produção [nao verificado]. A certificação permanece com o Code e o opus verificador. [nao verificado]
 
-## 31/12 08:34 · sessao 6ea8203d2008 · VINCULAR-UI · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED, mutante e suite | onde: app/templates/colaboradores/vincular.html:12
-
-- V-1: `position:relative` aplicado à caixa da tabela. [nao verificado]
-- V-2 a V-4: medida da página nas duas larguras, espera de até 5 segundos e diagnóstico por medida (`app/colaboradores/tests/test_vincular_linha.py:50`).
-- Mutante: remover `position:relative`. Esperado: falha na medida `pagina` (`app/colaboradores/tests/test_vincular_linha.py:69`).
-- Teto: produto **1/2**, teste **3/4**. `git diff --check` limpo. [nao verificado]
-- RED escrito antes da cura. Execução e certificação pela sessão [nao verificado].
-
-LEI-AKITA: origem=app/templates/colaboradores/vincular.html:12, testemunha=.vinc-table-wrap, RED=app/colaboradores/tests/test_vincular_linha.py:69, quem-mais-le=só esta tela, juizes novos=0, padrao=n/a (medida).
-
-_2487 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2488 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
