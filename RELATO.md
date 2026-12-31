@@ -1,6 +1,8 @@
+PAREI: censo-SENHA-ERRADA-MEDE-O-LIMITE | espera Codex
+
 RESPONDIDA por clear_auto às 13:01 (retomada pelo HANDOFF): antes: ! CLEAR | espera Ronald -- (12:57 31/12) tudo o que roda está destacado e o próximo passo está no PROXIMO.md de cada obra; nenhum agente nesta sessão; pode limpar
 RESPONDIDA por REARMA B3 O280 (31/12 14:15:44 por ronald, trilha logs/sessao/disjuntor.log): antes: PAREI: ! O280 B3 | espera Ronald -- (12:41 31/12) só o pouso das fatias 3 e 4 do motor novo. As duas foram aprovadas às 12:40 na leitura final, sem bloqueio, na árvore que sobe; o dinheiro deu igual nas quatro competências. A trava da obra fechou às 09:12 por causa da fatia 5, que não vai neste comboio, e quem leu não a solta: só você, no seu terminal. O comboio está pronto: suíte inteira verde às 13:02 (23.719 testes), bateria de 149 selos verde às 13:52. Falta só a sua soltura; com ela, ele sobe sozinho. O pouso espera até as 3 da madrugada. As outras obras seguem. Laudos em logs/O280/final/laudo_f4d.md e laudo_f3d.md
-AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 75% antes, 75% depois; detalhe na secao Disco do ESTADO
+AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
 AVISO: CLEAR devido desde 13:14
 RESPONDIDA por RESPOSTAS-DA-TARDE-3112-1455 (a) às 15:02: antes: PAREI: ! O280 fatia 6, uma volta a mais | espera Ronald, só a fatia 6 do motor novo e a 7, que sobe em cima dela; a 5 está aprovada e as outras obras seguem -- (14:44 31/12) Ninguém recebe por este motor. A leitura final achou um ponto: em escala marcada para indenizar a pausa, um dia de até quatro horas sai com 60 minutos indenizados, e a sua regra de 21/12 diz zero. São dois dias reais, um em setembro e um em outubro. O conserto troca uma linha do produto e três do teste, sem somar nenhuma; a volta que você deu às 12:35 já foi usada. (a) Mais uma volta, só essa troca, nos mesmos 94 e 170; depois prova, leitura final e subida das fatias 5, 6 e 7 juntas. (b) A fatia 5 sobe sozinha, e o ponto vai para a fatia 8, com a 6 e a 7 esperando. Recomendo a (a).
 RESPONDIDA por RESPOSTAS-DA-TARDE-3112-1455 (a) às 15:02: antes: PAREI: ! SDF-CADASTRO, uma volta a mais | espera Ronald, só a marca SDF no cadastro da escala; as outras obras seguem -- (14:44 31/12) A folha de hoje não lê essa marca. A leitura final achou um ponto: na escala de quem trabalha por chamada (intermitente), a marca é salva no cadastro e não chega ao dia, porque só entrava em dia de trabalho previsto; o motor novo indenizaria a pausa onde a regra manda zero. Três das cinco escalas SDF com gente são assim, com uma pessoa em cada. O conserto troca uma linha do produto e linhas do teste, sem somar nenhuma; as duas voltas da obra já foram usadas. (a) Mais uma volta, só essa troca, nos mesmos 90 e 170; sobe atrás do motor novo. (b) Sobe como está, e as três escalas ficam numa lista para o DP. Recomendo a (a).
@@ -20226,6 +20228,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 15:36:19 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:cf706c0122 (52 car., na trilha privada)
+
+**31/12 15:36:10 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:cf706c0122 (52 car., na trilha privada)
+
+**31/12 15:36:03 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:cf706c0122 (52 car., na trilha privada)
+
 **31/12 15:16:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5da1c682df (555 car., na trilha privada)
 
 **31/12 14:58:41 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b574e3e6fc (461 car., na trilha privada)
@@ -31971,3 +31979,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 15:23 SDF-CADASTRO: volta 3 em c81bdef280 (refs/rescaldo/sdf-3), 49 e 170 linhas, ruff, tipos, trava e import verdes; prova r_3 largada com 24 entradas
 - 15:25 colhido HAIKU-SEM-DATA-3112-1530 r.rc (15:24 rc=0): conferência verde, zero divergência; recibo gravado
 - 15:25 CENTRAL-DE-ACAO-LISTA-F5: peça 2 em 5048f5a8ad (refs/rescaldo/central-filtro1), em cima da cadeia nova do c68 (e5d83b725e); a prova larga depois da suíte do c68
+- 15:27 DESPACHO VINCULAR-UI: dossiê da peça 2, Praça e Posto no filtro -> Codex leitura, sobre a peça 2 da Central (5048f5a8ad); constrói atrás dela
+- 15:27 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_lugar7/r.rc (15:26 rc=0): verde, zero bloqueio, só duas linhas de teste mudaram
+- 15:27 CENTRAL-DE-ACAO-LISTA-F5: c68 remontado (topo e5d83b725e), conferências por elo e selos rodando; a suíte inteira larga sozinha com a prova r_lugar7 verde
+- 15:29 colhido INTERVALO-PELO-ADMIN dossie_1/r.rc (15:28 rc=0): não cabe como está, estimativa 390 de 340 e 300 de 260; recorte a decidir antes do brief
+- 15:30 DESPACHO INTERVALO-PELO-ADMIN: o recorte sem a batida nova do celular, e as três perguntas que o aviso já responde -> Codex leitura, para tentar derrubar (dossie_2)
+- 15:33 colhido SENHA-ERRADA-MEDE-O-LIMITE dossie_1/r.rc (15:33 rc=0): cabe, 176 de 180 e 247 de 250
+- 15:33 colhido VINCULAR-UI dossie_filtro/r.rc (15:33 rc=0): cabe, 28 de 60 e 92 de 100
