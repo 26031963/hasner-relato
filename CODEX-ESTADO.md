@@ -1,7 +1,47 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 19:10** · publicado em **31/12/2026 19:25** (UTC-3)
+> Ultima resposta processada: **31/12/2026 20:02** · publicado em **31/12/2026 20:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 20:02 · sessao 5c60faf4747b · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 4 | proximo: abrir o construtor do acerto | onde: CLAUDE.md:214 [nao verificado]
+
+**Não falta palavra do Ronald.**
+
+- O novo corte autoriza expressamente uma volta nos três arquivos de teste, superando a restrição dos avais anteriores apenas nesse ponto. Zero linha de produto e censos intactos. (x_1_aval.txt:4-6; app/docs/LEIS.md:62)
+- O comboio seguinte ao c69 respeita a autorização e a dependência do Vincular sobre a Central. (x_1_aval.txt:4; app/docs/CORTES.md:4658)
+- O acerto do quadro segue a fonte autorizada. O congelamento anterior foi revogado. (app/docs/GRADE-MESTRA.md:2; app/docs/PROMPTS.md:3495 e 3520)
+- A dispensa do leitor está expressa no aval. As verificações da obra continuam obrigatórias. (x_1_aval.txt:8; .claude/skills/cura-e-selos/SKILL.md:38-57)
+
+**Observações**
+
+1. Preservar o RED evidenciado, os defeitos plantados e a verificação final Codex nas peças de mão dupla. (.claude/skills/cura-e-selos/SKILL.md:50-57; CLAUDE.md:22)
+2. Certificar a inteira na árvore exata do pouso, com `pista_certifica.sh`, e manter o APROVA-DIFF da gaveta. (.claude/skills/suite-e-pistas/SKILL.md:47; x_5_aval_da_gaveta.txt:12)
+3. Os commits citados, os dois arquivos de teste ausentes na cópia e o resultado experimental do acerto estão [nao verificado]. [nao verificado]
+4. O registro atualizado do AEJ-GERADOR, o verde das 19:28, as 190 linhas e a retomada da publicação do RELATO estão [nao verificado]. [nao verificado]
+
+Pode começar dentro da volta concedida. Se ela falhar, vale novamente o limite literal do aval. (CLAUDE.md:31; x_1_aval.txt:4)
+
+## 31/12 20:02 · sessao 0263e1dfc3d5 · AEJ-GERADOR · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 4 | proximo: fechar brief dos textos e conferir dossie na janela autorizada | onde: app/templates/core/glossario.html:144
+
+**Não falta outra palavra do Ronald para os dois textos.** O item (5) os autoriza expressamente. A construção das cinco fatias fiscais exige novo aval (CLAUDE.md:29, conforme o anexo fornecido).
+
+- Glossário — corrigir REP-C para REP-P, retirar a declaração de validade legal e listar as cinco pendências (app/templates/core/glossario.html:144–156).
+- Entrada — retirar somente a referência à Portaria 671 da declaração de conformidade, preservando a CLT (app/templates/core/landing.html:20).
+- O rito e a classificação prevista como mão dupla são compatíveis com a regra viva, sujeitos à confirmação do diff (CLAUDE.md:163; bin/mao_unica.py:254).
+- A L-025 e a L-030 continuam aplicáveis (app/docs/LEIS.md:76 e 78).
+
+**Observações**
+
+1. As duas leituras anteriores e o horário de recebimento do aval estão [nao verificado]. Registrar a cronologia informada e respeitar o teto de uma conferência restante.
+2. Conferir as duas cópias da Portaria com a ressalva expressa e registrar os documentos oficiais faltantes. Disponibilidade dos arquivos [nao verificado].
+3. O BACKLOG e a GRADE-MESTRA ainda registram a espera pelo requisito legal. Cumprir também o registro das fatias e a abertura do PROXIMO previstos no aval (app/docs/BACKLOG.md:2938; app/docs/GRADE-MESTRA.md:266).
+4. Preservar a verificação final pelo Codex e a conferência pela sessão na árvore certificada, antes do pouso (.claude/skills/cura-e-selos/SKILL.md:50–57).
+
+O aval foi conferido pelo anexo raspado fornecido. Sua presença em arquivo na cópia está [nao verificado].
 
 ## 31/12 19:10 · sessao a71b7a0af9d7 · SMOKE-CONTAS-SETORES-INTERMITENTE · verificador · origem=Code
 
@@ -425,50 +465,4 @@ RESUMO: verde | divergencias 0 | observacoes 8 | proximo: abrir a volta unica da
 - Obs. 7. Incluir o RED primeiro e a volta intermediária antes do verificador. `CLAUDE.md:19-20,150-154`
 - Obs. 8. Base `5b049ff69a`, estado do c68, classificação dos dois testes dos Uniformes e conteúdo da opção (b) da Central [nao verificado].
 
-## 31/12 18:16 · sessao 550649f1a018 · SENHA-ERRADA-MEDE-O-LIMITE · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 2 | proximo: encerrar pela opção (b) do aval | onde: app/inteligencia/metricas.py:47
-
-**BLOQUEIOS**
-
-1. **Período antigo pode ser sobrescrito.** Em 02/02, grave a janela 03/01–01/02 com duas contas. Em 03/02, o expurgo elimina a tentativa de 03/01. Recalcule com início em 04/01 e o mesmo fim. A guarda aceita, mas a gravação substitui o snapshot anterior pelo resultado de uma conta, pois `data_ini` não integra a chave do snapshot. app/core/credenciais.py:96–102, app/inteligencia/calculadores.py:362, app/inteligencia/metricas.py:47–56.
-
-2. **Corrida na virada do dia.** Um cálculo passa pela guarda antes da meia-noite. Outra execução expurga as tentativas depois da meia-noite, antes de o primeiro cálculo executar seu SELECT. O primeiro prossegue e publica o número incompleto. Falta sincronização entre guarda, leitura e gravação. app/inteligencia/calculadores.py:362–369, app/core/credenciais.py:100–102, app/inteligencia/metricas.py:42–56.
-
-**DEMAIS CONFERÊNCIAS**
-
-- Período antigo com datas originais é recusado, inclusive fechado. O comando informa a falha e continua as outras métricas. app/inteligencia/management/commands/calcular_metricas.py:45–64.
-- O dia exatamente no corte é aceito. Cálculo e expurgo empregam meia-noite local, com fuso configurado em São Paulo. app/core/credenciais.py:96–102, app/inteligencia/calculadores.py:362–367, app/config/settings/base.py:95.
-- Busca cumprida para contas ativas e inativas. O ramo acrescentado alcança somente login e troca de senha pelo dono. A FK simples evita multiplicação de linhas. app/core/views.py:725–736, app/core/models.py:359, app/core/tests/test_medida_login.py:70–75.
-- A auditoria abrange o schema inteiro, incluindo suas empresas. Isolamento efetivo entre schemas [nao verificado]. app/core/views.py:709–736, app/config/settings/saas.py:34–50.
-- Aplicativo cumprido. A asserção exige simultaneamente 401, conta, empresa e resultado `errada`. Sem medição na porta, o `get()` falha. app/core/tests/test_medida_login.py:135.
-
-**PROIBIDOS DO AVAL**
-
-- Recusar entrada: resultado original da autenticação preservado. Falha da medida contida pelo bloco transacional e `engolir`. app/core/signals.py:133–136, app/core/credenciais.py:72–92.
-- Guardar senha ou nome digitado: descrição por PK, identificador desconhecido por HMAC, senha ausente da tabela. app/core/views.py:74, app/core/credenciais.py:67–92,587–590.
-- Mexer no limite: cálculo apenas simula a espera. app/inteligencia/calculadores.py:374–393.
-- Prazo: coleta encerra à meia-noite de 04/02/2027. app/core/credenciais.py:64,76–77.
-
-**TETO E PROVAS**
-
-- 190 linhas de produto e 265 de teste, somadas pelo anexo x_1. Comparação direta contra 88f321421b [nao verificado], pois a cópia não contém Git.
-- Placar registra os 17 mutantes anteriores com falha e os novos mutantes também com falha. x_6_placar.txt:38–60 (anexo).
-
-**FILA NOVA**
-
-- Timeout de 300 ms, conforme aval. app/core/credenciais.py:79.
-- Conferir os marcadores `certo=NAO` do placar, apesar das falhas registradas nos testes correspondentes. x_6_placar.txt:41,56–59 (anexo). [nao verificado]
-
-## 31/12 18:14 · sessao 2d936ca6e76b · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 4 | proximo: opção (b), encaminhar a linha à peça 3 | onde: app/chamados/tests/test_contract_filtros_painel.py:29
-
-1. O botão plantado anterior agora é capturado. Ainda escapa `<BUTTON hx-get="?" hx-include="#busca">Filtrar</BUTTON>`, pois a expressão exige início de tag minúsculo. A expressão original capturava esse atributo (`x_1_peca.patch`, versão anterior do teste:37; teste atual:29). [nao verificado]
-2. Os quatro disparadores estão confirmados no cenário ensaiado. Nenhum quinto nesse cenário. `app/chamados/tests/test_contract_filtros_painel.py:41`, `x_6_placar.txt:2`.
-3. Prova correta, vermelha com o botão plantado e verde após a cura. `x_6_placar.txt:1-2`. [nao verificado]
-4. O patch substitui exclusivamente uma linha de teste, preservando a contagem declarada de 188/74. Comparação independente dos totais [nao verificado]. `x_2_so_a_volta.patch:9-10`. [nao verificado]
-
-O aval autoriza seguir pela opção (b). `x_4_aval.txt:6`.
-
-_2677 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2679 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
