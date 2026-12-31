@@ -1,7 +1,130 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 17:59** · publicado em **31/12/2026 18:03** (UTC-3)
+> Ultima resposta processada: **31/12/2026 18:05** · publicado em **31/12/2026 18:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 18:05 · sessao 51efd1fcc72b · PILULA-UMA-MEDIDA · leitura · origem=Code
+
+RESUMO: dois bloqueios | proximo: pedir | onde: app/templates/core/_drawer_generico.html:34
+
+**1. Mesma classe**
+
+- A — **Sim.** Antes, “Resposta atrasada sobre GPS”. Agora, “Continua sem aposentar o GET anterior”. `x_2:5`, `x_1:5`.
+- B — **Sim.** Antes, “Teclado incompleto”. Agora, “foco permanece no painel recolhido”. Mesma classe de foco, agora no fechamento. `x_2:7`, `x_1:7`.
+
+**2. Produção**
+
+- A — O código de produção já permite sobrescrever o mapa. A peça acrescenta a troca do título, a moldura da ausência **e o roubo do foco**. Ocorrência real em produção [nao verificado]. `x_5`, `app/templates/core/_drawer_generico.html:34-41`.
+- B — Em produção, o link destruído deixa o foco no documento, normalmente no `body`. A peça passa a deixar o foco dentro da gaveta recolhida. Comportamento observado em navegador de produção [nao verificado]. `app/templates/core/_drawer_generico.html:25,39-41,95-107`.
+
+**3. Classificação**
+
+- A — Regressão e descumprimento do item (2) do aval. O defeito antigo de concorrência foi agravado. `x_3:7`, `CLAUDE.md:166-174`.
+- B — Regressão introduzida pela gestão nova do foco. O fechamento por teclado fica incompleto. `x_3:6,20`, `CLAUDE.md:166-171`.
+- O aval permite proteger o GPS da abertura atrasada da ausência, pois cita expressamente esse caso. A aposentadoria indiscriminada de outras gavetas ampliaria o escopo. `x_3:7,19`, `app/docs/LEIS.md:62`.
+
+**4. Cura**
+
+A — Aposentar especificamente a abertura da ausência. Duas linhas adicionais de produto, nos respectivos lugares.
+
+- Após `_drawer_generico.html:14` — `window.aberturaDrawerDeAusencia = /\/ponto\/ausencias\/\d+\/painel\/(?:[?#]|$)/.test(url || '');`
+- Após `geo-colab-map.js:34` — `if (window.aberturaDrawerDeAusencia) numeroAberturaDrawer++;`
+
+Prova proposta de A (+19 linhas de teste) com o GET real, entrega atrasada, abertura direta do GPS e conferência da moldura após a resposta. `app/ponto/tests/test_smoke_gaveta_ausencia.py:49-58`. Execução [nao verificado].
+
+B — Guardar a origem externa da primeira abertura, conservando-a quando a ficha chama a ausência. Duas substituições de linhas já acrescentadas.
+
+- `_drawer_generico.html:15` — `if (!document.activeElement.closest('#drawer-geral')) document.getElementById('drawer-geral').origemFoco = document.activeElement;`
+- `_drawer_generico.html:40` — `painelAusencia.origemFoco = document.getElementById('drawer-geral').origemFoco;`
+
+Produto +0. Teste +5 para focar a origem, abrir a ficha, focar Decidir ausência, fechar com Esc e conferir o retorno à origem. `app/ponto/tests/test_smoke_gaveta_ausencia.py:41-45`.
+
+**5. Decisão**
+
+- **A — (iii) Pedir +2 linhas de produto e +19 de teste.** `x_3:17`. [nao verificado]
+- **B — (iii) Pedir +0 de produto e +5 de teste.** `x_3:17`. [nao verificado]
+- Um único pedido ao dono, para **57 linhas de produto, 144 de teste e uma volta comum**. O aval atual está esgotado e manda devolver o excesso ao dono. `x_3:17`, `x_4:18-26`. [nao verificado]
+
+DECIDIDO PELA LEI seção 7b, PRINCÍPIO e ENTRADA-DE-OBRA (5), combinado com o teto literal do aval. `CLAUDE.md:166-174,277-281`, `x_3:17`.
+
+PERGUNTAS DE LEI: 0
+
+## 31/12 18:04 · sessao 5f2eff690b43 · INTERVALO-PELO-ADMIN · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO e conferir mutantes | onde: app/ponto/tests/test_intervalo_admin.py:67
+
+**INTERVALO-PELO-ADMIN construído na cópia.** Entrega sem commit, pendente de certificação. [nao verificado]
+
+### Teto
+
+| | Linhas adicionadas | Teto |
+|---|---:|---:|
+| Produto | 370 | 370 |
+| Testes | 290 | 290 | [nao verificado]
+
+Contagem por `git diff --numstat HEAD`, somados os arquivos novos. Há também 13 linhas removidas do produto. Verificação estática de sintaxe Python, comprimento das linhas adicionadas e `git diff --check` concluída.
+
+### Decisões I-1 a I-18
+
+| Decisão | Implementação |
+|---|---|
+| I-1 | Escrita conjunta e repetição idempotente. `app/ponto/registro_batida.py:342`, `app/ponto/services/intervalo_admin.py:175` |
+| I-2 | Proveniência e confirmação vigente pela auditoria. `app/ponto/services/intervalo_admin.py:35` |
+| I-3 | Auditoria estrita dentro da transação. `app/ponto/registro_batida.py:354` |
+| I-4 | Permissão, motivo e ordem das travas. `app/ponto/services/intervalo_admin.py:147`, `:165` |
+| I-5 | Guardas de pausa paga, duração, competência e pagamento. `app/ponto/services/intervalo_admin.py:55`, `:62`, `:80`, `:170` |
+| I-6 | Recusa de múltiplas duplas com encaminhamento ao DP. `app/ponto/services/intervalo_admin.py:137`, `:184` |
+| I-7 | Ensaio pelo histórico do juiz e comparação dos dias vizinhos. `app/ponto/services/intervalo_admin.py:70`, `:75`, `:111` |
+| I-8 | Sinais após gravação conjunta e exigência de lavra completa. `app/ponto/registro_batida.py:353`, `app/ponto/services/intervalo_admin.py:157`, `app/ponto/services/fechamento.py:2368` |
+| I-9 | Desfazer pela mesma porta e pelas mesmas guardas. `app/ponto/services/intervalo_admin.py:165` |
+| I-10 | Invalidação centralizada nas alterações e exclusões. `app/ponto/registro_batida.py:374`, `:437`, `:513` |
+| I-11 | Conferência independente do outbox, com transação por par e recuperação de falhas. `app/ponto/services/intervalo_admin.py:197`, `:229`, `app/chamados/management/commands/consumir_eventos_celula.py:33` |
+| I-12 | Pauta DP idempotente em competência paga. `app/ponto/services/intervalo_admin.py:211` |
+| I-13 | Chamado de esclarecimento do dia pela porta existente. `app/ponto/services/intervalo_admin.py:221` |
+| I-14 | Oferta em lote, confirmação e desfazer no partial compartilhado. `app/colaboradores/services/calendario.py:870`, `:1099`, `app/templates/colaboradores/partials/_calendario_grade.html:142` |
+| I-15 | Aviso à Resolver pelo POST. `app/ponto/views.py:3538` |
+| I-16 | Motor e juiz do turno preservados. `git diff --numstat HEAD` |
+| I-17 | Transações incondicionais e importação local do modelo de chamados conforme A16. `app/ponto/services/intervalo_admin.py:196`, `app/core/tests/test_contract_direcao_a16.py:123` |
+| I-18 | Casos escritos nos três arquivos de testes. Execução e mordida dos mutantes [nao verificado]. | [nao verificado]
+
+### Módulo escolhido para I-13
+
+`disputa_supervisao_manual`, cujo catálogo prevê **Esclarecimento de um dia**, de supervisão. Sem pergunta viva, o verbo é `decidir`. Sua premissa de fechamento automático exige a subcategoria `orfao_14h`, distinta da usada nesta obra.
+
+`app/chamados/catalogo/modulos.py:146`, `app/chamados/catalogo/natureza.py:44`, `app/chamados/catalogo/premissa.py:51`.
+
+O módulo `par_relampago` acusa vãos de até dez minutos. O cluster pode ser encerrado pelo próprio cartório quando perde sua assinatura. `app/ponto/management/commands/detectar_par_relampago.py:11`, `app/ponto/services/cluster_espurio.py:55`.
+
+### Doze mutantes para o Code plantar
+
+Os testes indicados são os destinados a morrer com cada mutante. Resultado efetivo [nao verificado]. [nao verificado]
+
+| Defeito | Trecho literal → troca | Teste | [nao verificado]
+|---|---|---|
+| 1. Gravar uma ponta | `pk__in=dados['pks']` → `pk=dados['pks'][0]` | `test_origem_par_repetir_desfazer`, `test_noturno_dia_da_entrada_e_vizinho` |
+| 2. Eliminar idempotência | `if bool(log) != desfazer:` → `if False:` | `test_origem_par_repetir_desfazer` |
+| 3. Desconsiderar as guardas de duração | Corpo de `validar_duracao` → `return ''` | `test_limites_da_pausa_devida` |
+| 4. Aceitar competência 11 | `< (2026, 12)` → `< (2026, 11)` | `test_competencia_11_e_permissao` |
+| 5. Ignorar pagamento | `if paga:` e `if competencia_ja_paga(*chave):` → `if False:` | `test_entregas_recusam_as_duas_acoes`, `test_entrega_entre_batida_e_passada` |
+| 6. Omitir invalidação | `if _derrubar_intervalo(gravada, acao, ator or getattr(request, 'user', None)):` → `if False:` | `test_alteracao_de_qualquer_ponta_e_foto` |
+| 7. Recusar jornada aberta | Guarda de abertura do ensaio → `or turnos[-1].aberto` | `test_termina_em_entrada_e_conserva_pendencia` |
+| 8. Aceitar dupla ambígua | `if len(pares) != 1 or ...` → `if not pares or ...` | `test_duas_duplas_e_marca_de_trabalhou` |
+| 9. Suprimir trilha | Apagar chamada `evento(acao, MODELO, colab.pk, ...)` | `test_trilha_e_lavra_falham_atomicamente`, `test_falha_da_passada_tem_retry` |
+| 10. Aceitar lavra incompleta | `if (colab.empresa_id, colab.pk, *competencia_do_fato(colab, dia)) not in completas:` → `if False:` | `test_trilha_e_lavra_falham_atomicamente`, `test_falha_da_passada_tem_retry` |
+| 11. Retirar conferência periódica | `conferir()` no consumidor → `pass` | `test_passada_celular_e_manual_entram_na_resolver` |
+| 12. Descartar alimentação em lote | Em `vigentes`, `if trilhas is None:` → `if True:` e acrescentar `list(qs)` antes da consulta final | `test_passada_sem_conflito_ate_duas_consultas`, `test_oferta_e_desfazer_mesma_saida_e_custo_do_mes` |
+
+Sítios dos mutantes: `app/ponto/registro_batida.py:353`, `:354`, `:438`, `app/ponto/services/intervalo_admin.py:35`, `:55`, `:62`, `:111`, `:160`, `:175`, `:184`, `:211`, `app/chamados/management/commands/consumir_eventos_celula.py:34`.
+
+### Pendências para certificação
+
+- Resultado integrado do caso col990, variante noturna, dinheiro, vizinhos, pendências, REDs e mutantes [nao verificado].
+- Custos SQL efetivos do calendário, consumidor e batida de chão [nao verificado].
+- Acrescentei a trava de entrega também nos caminhos existentes de inversão, recusa de geofence e regularização externa. Há custo adicional de trava por lote de regularização externa, inclusive quando o lote só insere batidas. A conformidade desse custo com I-11 precisa ser conferida. `app/ponto/services/flip_batida.py:24`, `app/chamados/services/acoes_chamado.py:389`, `app/chamados/services/fio.py:1026`, `app/chamados/services/regularizacao_ext.py:106`.
+
+O teto de adições está integralmente ocupado.
+
+**PERGUNTAS DE LEI: 0**
 
 ## 31/12 17:59 · sessao fae02d9c10cc · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -422,96 +545,4 @@ Ambos devem reprovar na conferência da linha 74 [nao verificado].
 
 `git diff --check` passou. Diff entregue na cópia, sem commit, alteração de produto ou execução de suíte e banco. Tempo real e RED pendentes de certificação pelo Code. [nao verificado]
 
-## 31/12 17:30 · sessao d21403daa6d3 · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED, mutantes e suíte | onde: app/ponto/tests/test_smoke_gaveta_ausencia.py:47
-
-Diff entregue na cópia, sem commit. O verde corresponde às verificações estáticas de sintaxe e `git diff --check`. A certificação dos testes permanece [nao verificado]. [nao verificado]
-
-### V-1 a V-8
-
-| Decisão | Entrega |
-|---|---|
-| V-1 | Nome inteiro, com quebra de linha restrita à gaveta da ausência. `app/static/css/hasner-ponto.css:418` |
-| V-2 | Foco no painel com `tabIndex=-1`, restaurado à linha ao fechar. `app/templates/core/_drawer_generico.html:36-41,102-107` |
-| V-3 | Cinco envios nativos, restauração automática após Reverter e conferência dos estados e horários gravados. `app/ponto/tests/test_smoke_gaveta_ausencia.py:47-74,109-112` |
-| V-4 | Hashes retirados. Preservada a conferência da ficha do colaborador. `app/ponto/tests/test_smoke_gaveta_ausencia.py:56-57` |
-| V-5 | `lavrado_em=timezone.now()` na fixture. `app/ponto/tests/test_smoke_gaveta_ausencia.py:96` |
-| V-6 | Exige Aprovar na cena com documento e ausência das decisões e do pé após aprovação integral. `app/ponto/tests/test_drawer_ausencia_no_molde.py:223-229` |
-| V-7 | GPS atrasado segue para a fila, por exceder o escopo autorizado. `app/static/js/geo-colab-map.js:33-44` |
-| V-8 | Borda medida contra `document.documentElement.clientWidth`. `app/ponto/tests/test_smoke_gaveta_ausencia.py:22` |
-
-### Teto contra `7d46f6bf32`
-
-| Peça | Inserções brutas | Realocadas | Conta |
-|---|---:|---:|---:|
-| Produto | 81 | 26 | **55/55** |
-| Teste | 120 | 0 | **120/120** | [nao verificado]
-
-A contagem das realocações vem de `app/templates/ponto/partials/painel_ausencia.html:23-355`. Nenhuma linha nova dos arquivos Python excede 160 colunas.
-
-### Seis defeitos para plantar
-
-As quedas abaixo são esperadas nos quatro casos de `SmokeGavetaAusenciaTest`, em `app/ponto/tests/test_smoke_gaveta_ausencia.py:114-117`. Execução dos mutantes [nao verificado].
-
-| Defeito | Trecho literal e troca | Asserção que deve cair |
-|---|---|---|
-| Nome cortado | `white-space: normal !important` → `white-space: nowrap !important`, restaurando `overflow: hidden` e `text-overflow: ellipsis`. CSS:419 | `nome inteiro`, teste:29 | [nao verificado]
-| Foco no botão | `painelAusencia.focus({preventScroll:true});` → `painelAusencia.querySelector('[data-aus-aprovar]').focus();`. Drawer:41 | `foco no painel`, teste:53 | [nao verificado]
-| Foco não volta | Suprimir `painel.origemFoco.focus({preventScroll:true});`. Drawer:105 | `fechamento e foco`, teste:52 | [nao verificado]
-| Âncora fora do painel | Mover `id="ausencia-acoes-{{ a.pk }}" data-volta-ancora` da raiz para o elemento `data-aus-pe`. Painel:23,321 | `pé e âncora`, teste:69 | [nao verificado]
-| Horas soltas | Acrescentar `form="periodo-inexistente"` aos inputs `name="hora_ini"` e `name="hora_fim"` do Salvar período. Painel:348,350 | `horas no formulário`, teste:62 | [nao verificado]
-| Ficha com forma da ausência | Retirar `:has(> #drawer-geral-corpo > [data-aus-painel])` do primeiro seletor de moldura. CSS:408 | `ficha no molde anterior`, teste:57 | [nao verificado]
-
-### O que ficou sem prova
-
-- Execução dos quatro casos no Chromium, RED, mutantes e suíte [nao verificado]. [nao verificado]
-- Tab físico. A sonda verifica o foco e a ordem dos botões pelo DOM. `app/ponto/tests/test_smoke_gaveta_ausencia.py:53-54`
-- Fotografias, aviso de subida e resultado em produção [nao verificado].
-
-**Perguntas de lei — 0.**
-
-## 31/12 17:27 · sessao 7785ea363291 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: verificacao do Code e opus | onde: bin/tests/test_claude_md_regras_preservadas.sh:77
-
-### Entrega
-
-| Decisão | Implementação |
-|---|---|
-| S-1 | Listas calculadas uma vez e consultadas com `<<<` (:77–83). |
-| S-2 | Cabeçalho da skill calculado uma vez (:110–112). |
-| S-3 | `pipefail` e `grep -q` preservados (:40, :82–83, :111–112). |
-| S-4 | Oito MORDE preservados integralmente (:155–226). |
-
-**Teto cumprido.** `git diff --numstat HEAD` registra 9 inserções e 6 remoções em um único arquivo.
-
-### RED e verificação local
-
-- Base com 4.126 bytes de nomes: 13 vermelhos falsos em 60 rodadas (:54–56).
-- Juiz corrigido: **60/60 verdes** (:65–94).
-- Remoção de `CODE-CHAMA-CODEX`: vermelho com rc 1 (:82–83).
-- Cabeçalho longo: verde após a cura e vermelho com o mutante que restaura os canos (:110–112). [nao verificado]
-- Selo integral: 9 execuções concluídas, todas verdes, com os oito MORDE vermelhos (:226). As 60 execuções integrais ficam [nao verificado].
-
-**Mutante S-1:** restaurar `_regras | grep -qxF` dentro do laço.
-
-**Mutante S-2:** restaurar `awk | grep -q` nas duas perguntas do cabeçalho.
-
-### Outros selos com risco equivalente
-
-Tamanho superior a 4.096 bytes medido na cópia:
-
-- `bin/tests/test_montagem_vem_do_arvore_do_push.sh:49` — corpo de `codex_pergunta.sh` com 66.266 bytes.
-- `bin/tests/test_vigia_arvore_delega_no_relato.sh:57` e `:67` — corpo de `vigia_arvore.sh` com 6.220 bytes.
-- `bin/tests/test_grep_q_sem_sigpipe.sh:40` — reprodução deliberada do defeito, com 1.288.900 bytes.
-
-Outros candidatos com tamanho dependente do conteúdo [nao verificado]:
-
-- `bin/tests/test_codex_estado_evento.sh:62`, `:71`, `:78`, `:91`
-- `bin/tests/test_segredo_fora_do_argv.sh:36`
-- `bin/tests/prova_codex_pergunta_real.sh:110`, `:147`, `:150`, `:155`
-
-Diff entregue na cópia, conforme `git status --short`, restrito ao selo solicitado.
-
-_2654 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2656 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
