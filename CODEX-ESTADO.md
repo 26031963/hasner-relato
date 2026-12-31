@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 18:11** · publicado em **31/12/2026 18:13** (UTC-3)
+> Ultima resposta processada: **31/12/2026 18:16** · publicado em **31/12/2026 18:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 18:16 · sessao 550649f1a018 · SENHA-ERRADA-MEDE-O-LIMITE · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 2 | proximo: encerrar pela opção (b) do aval | onde: app/inteligencia/metricas.py:47
+
+**BLOQUEIOS**
+
+1. **Período antigo pode ser sobrescrito.** Em 02/02, grave a janela 03/01–01/02 com duas contas. Em 03/02, o expurgo elimina a tentativa de 03/01. Recalcule com início em 04/01 e o mesmo fim. A guarda aceita, mas a gravação substitui o snapshot anterior pelo resultado de uma conta, pois `data_ini` não integra a chave do snapshot. app/core/credenciais.py:96–102, app/inteligencia/calculadores.py:362, app/inteligencia/metricas.py:47–56.
+
+2. **Corrida na virada do dia.** Um cálculo passa pela guarda antes da meia-noite. Outra execução expurga as tentativas depois da meia-noite, antes de o primeiro cálculo executar seu SELECT. O primeiro prossegue e publica o número incompleto. Falta sincronização entre guarda, leitura e gravação. app/inteligencia/calculadores.py:362–369, app/core/credenciais.py:100–102, app/inteligencia/metricas.py:42–56.
+
+**DEMAIS CONFERÊNCIAS**
+
+- Período antigo com datas originais é recusado, inclusive fechado. O comando informa a falha e continua as outras métricas. app/inteligencia/management/commands/calcular_metricas.py:45–64.
+- O dia exatamente no corte é aceito. Cálculo e expurgo empregam meia-noite local, com fuso configurado em São Paulo. app/core/credenciais.py:96–102, app/inteligencia/calculadores.py:362–367, app/config/settings/base.py:95.
+- Busca cumprida para contas ativas e inativas. O ramo acrescentado alcança somente login e troca de senha pelo dono. A FK simples evita multiplicação de linhas. app/core/views.py:725–736, app/core/models.py:359, app/core/tests/test_medida_login.py:70–75.
+- A auditoria abrange o schema inteiro, incluindo suas empresas. Isolamento efetivo entre schemas [nao verificado]. app/core/views.py:709–736, app/config/settings/saas.py:34–50.
+- Aplicativo cumprido. A asserção exige simultaneamente 401, conta, empresa e resultado `errada`. Sem medição na porta, o `get()` falha. app/core/tests/test_medida_login.py:135.
+
+**PROIBIDOS DO AVAL**
+
+- Recusar entrada: resultado original da autenticação preservado. Falha da medida contida pelo bloco transacional e `engolir`. app/core/signals.py:133–136, app/core/credenciais.py:72–92.
+- Guardar senha ou nome digitado: descrição por PK, identificador desconhecido por HMAC, senha ausente da tabela. app/core/views.py:74, app/core/credenciais.py:67–92,587–590.
+- Mexer no limite: cálculo apenas simula a espera. app/inteligencia/calculadores.py:374–393.
+- Prazo: coleta encerra à meia-noite de 04/02/2027. app/core/credenciais.py:64,76–77.
+
+**TETO E PROVAS**
+
+- 190 linhas de produto e 265 de teste, somadas pelo anexo x_1. Comparação direta contra 88f321421b [nao verificado], pois a cópia não contém Git.
+- Placar registra os 17 mutantes anteriores com falha e os novos mutantes também com falha. x_6_placar.txt:38–60 (anexo).
+
+**FILA NOVA**
+
+- Timeout de 300 ms, conforme aval. app/core/credenciais.py:79.
+- Conferir os marcadores `certo=NAO` do placar, apesar das falhas registradas nos testes correspondentes. x_6_placar.txt:41,56–59 (anexo). [nao verificado]
+
+## 31/12 18:14 · sessao 2d936ca6e76b · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 4 | proximo: opção (b), encaminhar a linha à peça 3 | onde: app/chamados/tests/test_contract_filtros_painel.py:29
+
+1. O botão plantado anterior agora é capturado. Ainda escapa `<BUTTON hx-get="?" hx-include="#busca">Filtrar</BUTTON>`, pois a expressão exige início de tag minúsculo. A expressão original capturava esse atributo (`x_1_peca.patch`, versão anterior do teste:37; teste atual:29). [nao verificado]
+2. Os quatro disparadores estão confirmados no cenário ensaiado. Nenhum quinto nesse cenário. `app/chamados/tests/test_contract_filtros_painel.py:41`, `x_6_placar.txt:2`.
+3. Prova correta, vermelha com o botão plantado e verde após a cura. `x_6_placar.txt:1-2`. [nao verificado]
+4. O patch substitui exclusivamente uma linha de teste, preservando a contagem declarada de 188/74. Comparação independente dos totais [nao verificado]. `x_2_so_a_volta.patch:9-10`. [nao verificado]
+
+O aval autoriza seguir pela opção (b). `x_4_aval.txt:6`.
 
 ## 31/12 18:11 · sessao fbef231f85f0 · INTERVALO-PELO-ADMIN · construtor · origem=Code
 
@@ -481,49 +527,4 @@ RESUMO: verde | proximo: verificação Code e opus | onde: bin/tests/test_claude
 
 Diff entregue na cópia, sem commit. [nao verificado]
 
-## 31/12 17:41 · sessao a3e81c4fe97b · SENHA-ERRADA-MEDE-O-LIMITE · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 5 | proximo: fechar o brief e aguardar a vaga | onde: CLAUDE.md:273–284 [nao verificado]
-
-**Conferência do aval**
-
-- Os três pontos correspondem literalmente ao autorizado, inclusive o POST do aplicativo com prova do HTTP 401 na mesma linha. Anexos x_1_aval.txt:5–7 e x_3_laco.md:25–31.
-- O teto de 190/265 vale para a obra inteira. A última volta e a saída pela opção (b) estão expressamente autorizadas. Anexo x_1_aval.txt:9.
-- A busca por usuário de conta desligada preserva a autorização existente da auditoria. app/core/views.py:708–735,748.
-- Os 300 ms ficam na fila. O endereço de rede permanece como está. O limite continua dependendo de outro aval. Anexo x_1_aval.txt:8–11.
-- A prioridade do comboio está autorizada. Anexo x_1_aval.txt:10.
-- O rito de mão única, suíte inteira, opus final com APROVA-DIFF e pouso num ato está correto. CLAUDE.md:175–179; .claude/skills/codex-e-agentes/SKILL.md:28–33; .claude/skills/raias-e-pouso/SKILL.md:49–53.
-
-**Observações**
-
-1. A janela de autenticação por horário saiu do portão de pouso em 06/12. Conferi-la pode ser rotina informativa. bin/deploy.sh:127–130.
-2. O replay na sombra deve abranger as 50 credenciais, antes e depois. app/docs/CORTES.md:665; app/docs/RELATO.md:28486.
-3. O brief deve conservar o censo de leitores e escritores. .claude/skills/fila-e-dossie/SKILL.md:32–35.
-4. O import tardio roda após o commit do construtor e antes da reserva da VM. app/docs/CORTES.md:2485–2487.
-5. Anexos examinados pelo texto fornecido. Registro de 31/12, commit 9b3a8332cc e execução dos 17 defeitos [nao verificado].
-
-**Conclusão:** nenhuma palavra adicional do Ronald é necessária para esta volta. Anexo x_1_aval.txt:1–13; CLAUDE.md:225–237.
-
-## 31/12 17:39 · sessao 18fd4bf6ab7e · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 0 | proximo: preservar os bytes do cabecalho | onde: bin/tests/test_claude_md_regras_preservadas.sh:110
-
-1. **Perguntas preservadas para texto comum.** Mesmos padrões, mensagens e `ruins=1`. Lista vazia continua reprovando nome exigido. `for nome in $nomes` não gera nomes vazios, e os padrões de frontmatter não aceitam linha vazia. `bin/tests/test_claude_md_regras_preservadas.sh:77–83,109–112`.
-
-2. **Sem o mesmo defeito.** `comm` consome as listas até o fim. Os laços de ponteiros consomem a saída completa de `sort`, e seus `grep -q` consultam arquivos diretamente. `bin/tests/test_claude_md_regras_preservadas.sh:68,74–75,89–90`.
-
-3. **Os oito MORDE estão presentes**, sem alteração indicada pelo diff fornecido. `bin/tests/test_claude_md_regras_preservadas.sh:155–226`.
-
-4. **Nenhum cano restante termina em `grep -q`** no arquivo inspecionado. `bin/tests/test_claude_md_regras_preservadas.sh:1–227`.
-
-5. **Bloqueante — perda de byte NUL no cabeçalho.** Caso exato reproduzido em memória, com `name: codex-e-\x00agentes`, sendo `\x00` um byte NUL real:
-   - Consulta antiga: rc 1.
-   - Consulta nova: Bash descarta o NUL na substituição de comando, e o `grep` retorna rc 0.
-
-   A pergunta de `name` ficou mais fraca. O MORDE 6 testa exclusivamente a retirada do índice. `bin/tests/test_claude_md_regras_preservadas.sh:110–111,192–197`. Efeito sobre o selo integral nesse caso [nao verificado].
-
-**Placar:** a cura eliminou os vermelhos falsos em 60/60 rodadas e preservou a reprovação por regra ausente em 60/60. Ambos os mutantes evidenciaram o defeito original. `x_6_placar.txt:1–6`.
-
-**Limite da verificação:** inspeção integral da cópia concluída. O `git show` falhou porque a cópia não contém repositório Git. A identidade dos oito MORDE com o hash-base permanece [nao verificado].
-
-_2657 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2659 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
