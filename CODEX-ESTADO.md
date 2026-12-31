@@ -1,7 +1,238 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 04:49** · publicado em **31/12/2026 04:50** (UTC-3)
+> Ultima resposta processada: **31/12/2026 04:57** · publicado em **31/12/2026 04:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 04:57 · sessao e88ab9900357 · VINCULAR-UI · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/templates/colaboradores/vincular.html:133
+
+Cura entregue nos quatro arquivos autorizados. Conferência de sintaxe Python e JavaScript concluída. Execução dos testes e certificação dos mutantes [nao verificado]. [nao verificado]
+
+## Cura e defeitos a plantar
+
+### V-1 — POST tardio
+
+O tratamento acompanha o XHR original e identifica a pessoa pelo endereço do pedido. (`app/templates/colaboradores/vincular.html:133-151`)
+
+Teste `test_a_origem_posto_barra_linha_ate_fechar`, nos subcasos de fechamento e troca de pessoa. (`app/colaboradores/tests/test_vincular_ui_gaveta.py:148`)
+
+Mutante para restaurar o abandono da resposta tardia.
+
+```diff
+-      if (gravou) listaDeveReleitura = true;
+       const mesma = String(vinculoAberto?.cid) === cid;
++      if (!mesma) return;
++      if (gravou) listaDeveReleitura = true;
+```
+
+RED esperado na conferência `barra tardia`, linha 46. [nao verificado]
+
+### V-2 — Releitura durante nova abertura
+
+Uma gaveta aberta invalida a substituição do `tbody`. A dívida de releitura permanece até o fechamento seguinte. (`app/templates/colaboradores/vincular.html:119-127,158`)
+
+Teste `test_lista_tarde_preserva_nova_gaveta_e_rele_ao_fechar`, linha 195. [nao verificado]
+
+```diff
+-    incluirLinhas = incluirLinhas && !vinculoAberto;
++    incluirLinhas = incluirLinhas;
+```
+
+RED esperado em `lista intacta com nova gaveta`, linha 106. [nao verificado]
+
+### V-3 — Folga
+
+Posto e escala mantêm a reconstrução da gaveta. Folga preserva o formulário e marca a releitura quando gravada. (`app/templates/colaboradores/vincular.html:145-149`)
+
+Teste `test_b_escala_equivale_ao_post_folga_e_recusa`, linha 165. Confere a data digitada, a identidade do campo, o calendário gravado e a releitura no fechamento, linhas 62, 68 e 172. [nao verificado]
+
+```diff
+-      if (tipo !== 'folga' && mesma) mostrarVinculo(vinculoAberto);
++      if (mesma) mostrarVinculo(vinculoAberto);
+```
+
+RED esperado em `rascunho preservado`. [nao verificado]
+
+Mutante adicional para retirar a releitura da folga.
+
+```diff
+-      if (gravou) listaDeveReleitura = true;
++      if (gravou && tipo !== 'folga') listaDeveReleitura = true;
+```
+
+RED esperado em `folga releu a lista no fechamento`. [nao verificado]
+
+### V-4 — Esc dentro da gaveta
+
+Cura em `app/templates/colaboradores/partials/agenda_edit_dia.html:147`.
+
+Teste `test_e_camadas_e_escape`, linha 181. [nao verificado]
+
+```diff
+-        !document.getElementById('agenda-edit-modal') || document.querySelector('#drawer-geral #agenda-edit-modal')) return;
++        !document.getElementById('agenda-edit-modal')) return;
+```
+
+RED esperado em `Esc editor da gaveta`, linha 81. [nao verificado]
+
+### V-5 — Dublê
+
+Adicionada uma linha em `app/colaboradores/tests/test_fase_12x36_tela.py:589`.
+
+Mutante para o teste `test_MORDE_get_e_post_concordam_na_virada_local_com_processo_em_utc`, linha 579. [nao verificado]
+
+```diff
+-        self.enterContext(patch('colaboradores.views.PushSubscription.objects.filter')) [nao verificado]
+```
+
+RED esperado por acesso ao banco pela consulta de push em `app/colaboradores/views.py:495`. [nao verificado]
+
+## Teto
+
+Medido com `git diff --numstat 2849407fa13ad60a2440803b71d16ee146ce4061`.
+
+| Categoria | Entram | Teto |
+|---|---:|---:|
+| Produto | 92 | 120 |
+| Testes | 200 | 200 | [nao verificado]
+
+O roteiro `test_vincular_ui_gaveta.py` ficou com 196 linhas e comprimento máximo de 145 colunas. Teto respeitado, no limite dos testes. [nao verificado]
+
+**PERGUNTAS DE LEI: 0**
+
+RED, mutantes executados, suite e navegador [nao verificado]. [nao verificado]
+
+## 31/12 04:52 · sessao dfcb5a8504e6 · PILULA-UMA-MEDIDA · censo · origem=Code
+
+RESUMO: verde | proximo: Ronald escolher o primeiro bloco | onde: app/templates/base.html:125
+
+## 1. Universo das telas
+
+Encontrei **23 destinos no menu central da equipe**, dos quais 20 entram neste censo.
+
+- Sete entradas diretas. `app/templates/base.html:126-209`
+- Quatro em Cadastros. `app/templates/base.html:220-223`
+- Dez em Gestão. `app/templates/base.html:238-251`
+- Duas em Ajuda. `app/templates/base.html:268-269`
+
+A contagem considera todos os destinos possíveis. Folha e Holerites dependem de permissão. Auditoria depende do perfil. `app/templates/base.html:137,196,247`
+
+As três telas modelo ficam fora dos blocos:
+
+| Nome no menu | Endereço | Template |
+|---|---|---|
+| Painel | `/` | `app/templates/core/dashboard2.html:99` |
+| Chamados | `/chamados/painel/` | Central de Atendimento, `app/templates/chamados/painel_gestao.html:13` |
+| Ausências | `/ponto/ausencias/` | `app/templates/ponto/ausencias.html:31` |
+
+Há ainda **Trocar senha**, em Minha conta. Registrei essa tela à parte. Pautas e o assistente abrem um painel sobre a página. Sair redireciona para a entrada do sistema. `app/templates/base.html:278-316`; `app/core/views.py:91`
+
+## 2. As seis medidas da casa
+
+| Medida | Referência |
+|---|---|
+| Barra | Quadros brancos, folga 6 por 10, canto 8, borda `#e2e8f0`. `app/templates/core/_barra_gestao.html:64-68` |
+| Pílula e atalho | Letra 11, peso 600, altura mínima 26, folga lateral 10. `app/static/css/hasner-ponto.css:550` |
+| Campo de filtro | Letra 12, folga 5 por 8, canto 6, borda `#cbd5e1`. `app/static/css/hasner-ponto.css:342-348` |
+| Tabela | Letra 11, linha 28, folga 2 por 6, cabeçalho `#f4f7fc`. `app/static/css/hasner-ponto.css:427-465` |
+| Título | Letra 18, peso 600, margem inferior 4, cor `#1a1a2e`. `app/static/css/hasner-ponto.css:35,298` |
+| Azul | `#0078d4`, pela regra comum. `app/static/css/hasner-ponto.css:18,304,380` |
+
+## 3. Censo das 20 telas
+
+Os números de tamanho estão em pixels. Uma medida escrita diretamente na tela também entra como divergência, mesmo quando coincide com a medida da casa, conforme a origem única exigida pela lei. `app/docs/LEIS-UI.md:224-228`
+
+**✦ Opus** indica uma tela cujo template pertence a Ponto, Folha ou Holerite, conforme o critério do pedido.
+
+### Entradas diretas
+
+| Tela, endereço e template | Barra | Pílula e atalho | Campo de filtro | Tabela | Título | Azul |
+|---|---|---|---|---|---|---|
+| **Folha ✦** `/folha/gestao/` — `app/templates/folha/gestao.html:14` | igual `folha/_gestao_barra.html:10` | Barra igual. Filtros ativos com folga 2 por 8. Contadores de motivos em botões comuns. `core/_filtro_ativos.html:13`; `folha/_gestao_lista.html:12-14` | Folga 4 por 8 ou 4 por 6, altura 30. `core/_filtro_campos.html:46,60,76,145`; `folha/_gestao_empresa.html:5` | Letra 12 nos dois modos. Cabeçalho do modo por motivos dentro do corpo da tabela. `folha/_gestao_lista.html:22-25`; `folha/_gestao_colunas.html:62` | Margem 8 acima e 12 abaixo. `folha/gestao.html:14` | Links dos nomes `#1e40af`. `folha/_gestao_lista.html:35-36` |
+| **Vínculos** `/colaboradores/vincular/` — `app/templates/colaboradores/vincular.html:24` | igual `colaboradores/partials/_vinculo_barra.html:2` | igual `colaboradores/partials/_vinculo_barra.html:2-3` | Busca e empresa com folga 4 por 8 e altura 30. `core/_filtro_campos.html:145,160` | Nome, posto e escala com letra 13. Cabeçalhos fixos ainda mudam de cor ao passar o mouse. `colaboradores/partials/vinculo_row.html:10,20,29`; `colaboradores/vincular.html:58-59`; `app/static/css/hasner-ponto.css:469` | igual `colaboradores/vincular.html:24` | Paginação com azul `#0078d4` escrito à mão. `colaboradores/partials/vinculos_tabela.html:13,18` |
+| **Relatórios** `/relatorios/` — `app/templates/relatorios/index.html:96` | não tem `relatorios/index.html:100` | Atalhos de navegação em cartões. Folga 18, canto 12, letra 13. `relatorios/index.html:102-110` | não tem `relatorios/index.html:100` | não tem `relatorios/index.html:100` | igual `relatorios/index.html:96` | não tem botão principal azul. Links de avisos em amarelo e cinza. `relatorios/index.html:130-131` |
+| **Inteligência Operacional** `/inteligencia/` — `app/templates/inteligencia/index.html:9` | Quadros próprios, canto 10, folga 5 por 10, borda superior 3. `inteligencia/index.html:73-85` | Contadores com número 15 e rótulo 9. `inteligencia/index.html:75-76` | Listas com folga 6 por 10. Datas 5 por 8. Canto 8, borda `#e2e8f0`. `inteligencia/index.html:18,24,31,34` | Na janela de detalhes, tabela própria, letra 11, cabeçalho `#f8fafc`, folga 4 por 12. `inteligencia/index.html:236-237,304` | Letra 17, peso 700, cor `#1a3a6b`, margem zero. `inteligencia/index.html:9` | Links com `#0078d4` escrito à mão. Botão Filtrar declara `#1a3a6b`, mas recebe o azul comum pela regra de envio. `inteligencia/index.html:36,62,315`; `app/static/css/hasner-ponto.css:380` |
+| **Auditoria do sistema** `/auditoria/` — `app/templates/core/log_auditoria.html:9` | não tem `core/log_auditoria.html:7-14` | não tem `core/log_auditoria.html:7-14` | Borda própria `rgba(0,90,160,0.14)`. `core/log_auditoria.html:16-36`; `app/static/css/hasner-ponto.css:31` | igual `core/log_auditoria.html:42` | Letra 16, peso 700, margem zero. `core/log_auditoria.html:9` | igual `core/log_auditoria.html:37` |
+
+### Cadastros
+
+| Tela, endereço e template | Barra | Pílula e atalho | Campo de filtro | Tabela | Título | Azul |
+|---|---|---|---|---|---|---|
+| **Colaboradores** `/colaboradores/` — `app/templates/colaboradores/lista.html:21` | não tem `colaboradores/lista.html:19-30` | não tem `colaboradores/lista.html:19-30` | Canto 8, borda `#e2e8f0`. `colaboradores/lista.html:35-43`; `core/_filtro_praca.html:6` | Nome, cargo, empresa, posto e admissão com letra 12. `colaboradores/partials/_lista_tabela.html:19-28,42` | Texto comum de letra 14, peso 700, cor `#0f172a`. `colaboradores/lista.html:21` | igual `colaboradores/lista.html:22,50` |
+| **Postos** `/colaboradores/postos/` — `app/templates/colaboradores/postos.html:25` | não tem `colaboradores/postos.html:23-30` | não tem `colaboradores/postos.html:23-30` | Borda `#e2e8f0`, busca com canto 999. `colaboradores/postos.html:32-44`; `core/_filtro_praca.html:6` | Letra 12 em várias colunas. Cabeçalho próprio `#fafbfc`. `colaboradores/partials/_postos_tabela.html:16-20`; `app/static/css/ui-table.css:27-34` | Texto comum de letra 14, peso 700. `colaboradores/postos.html:25` | igual `colaboradores/postos.html:26` |
+| **Empresas** `/colaboradores/empresas/` — `app/templates/colaboradores/empresas.html:7` | não tem `colaboradores/empresas.html:6-14` | não tem `colaboradores/empresas.html:6-14` | não tem `colaboradores/empresas.html:6-15` | Medidas comuns. Cabeçalho mostra mão e realce sem ordenar. `colaboradores/empresas.html:15-24`; `app/static/css/hasner-ponto.css:466-469`; `app/static/js/hasner-table.js:201-202` | igual `colaboradores/empresas.html:7` | Botão principal e Editar iguais. Voltar usa `#0C447C`. `colaboradores/empresas.html:8,42`; `core/_voltar.html:6` |
+| **Praças** `/colaboradores/pracas/` — `app/templates/colaboradores/pracas.html:7` | não tem `colaboradores/pracas.html:6-14` | não tem `colaboradores/pracas.html:6-14` | não tem `colaboradores/pracas.html:6-15` | Mesmo problema de cabeçalho de Empresas. `colaboradores/pracas.html:15-22`; `app/static/css/hasner-ponto.css:466-469`; `app/static/js/hasner-table.js:201-202` | igual `colaboradores/pracas.html:7` | Botão principal e Editar iguais. Voltar usa `#0C447C`. `colaboradores/pracas.html:8,32`; `core/_voltar.html:6` |
+
+### Gestão
+
+| Tela, endereço e template | Barra | Pílula e atalho | Campo de filtro | Tabela | Título | Azul |
+|---|---|---|---|---|---|---|
+| **Justificativas ✦** `/ponto/justificativa/fila/` — `app/templates/ponto/fila_justificativas.html:39` | Faixa própria com folga 6 por 12. `ponto/fila_justificativas.html:10` | Cinco cartões, folga 3 por 6, canto 8, número 15 e rótulo 10. `ponto/fila_justificativas.html:11-14,40-59` | Busca 6 por 12, canto 999. Lista com canto 8. Borda `#e2e8f0`. `ponto/fila_justificativas.html:67,69` | Medidas comuns. Coluna de seleção fixa ainda recebe realce ao passar o mouse. `ponto/fila_justificativas.html:86-88`; `app/static/css/hasner-ponto.css:469` | Falta título visível. Existe somente o título da aba do navegador. `ponto/fila_justificativas.html:2,34-40` | não tem botão principal azul. Ações de aprovação e rejeição com cores de sentido. `ponto/fila_justificativas.html:76-77` |
+| **Turnos Abertos ✦** `/ponto/turnos-abertos/` — `app/templates/ponto/turnos_abertos.html:31` | Faixa própria, sem os quadros da casa. `ponto/turnos_abertos.html:10,16` | Folga 4 por 14, borda 2. Contadores acima com folga 3 por 10. `ponto/turnos_abertos.html:17,36,40` | não tem campo de filtro. Filtra pelos contadores. `ponto/turnos_abertos.html:46-56` | Nome, empresa, posto, entrada e tempo com letra 12. `ponto/turnos_abertos.html:81-87` | Texto comum, letra 14, peso 700. `ponto/turnos_abertos.html:31` | não tem botão principal azul. `ponto/turnos_abertos.html:42-56` |
+| **Offline ✦** `/ponto/offline-pendentes/` — `app/templates/ponto/batidas_offline_pendentes.html:9` | Três cartões próprios, folga 10 por 14. `ponto/batidas_offline_pendentes.html:16-27` | Número 22, rótulo 10. `ponto/batidas_offline_pendentes.html:18-19` | não tem `ponto/batidas_offline_pendentes.html:15-31` | Folga das células 9 por 12, nome com letra 12. `ponto/batidas_offline_pendentes.html:55-59,66,103` | igual `ponto/batidas_offline_pendentes.html:9` | Aprovar igual. Link Ver no mapa usa `#2563eb`. `ponto/batidas_offline_pendentes.html:98,109` |
+| **Férias** `/ferias/` — `app/templates/ferias/lista.html:6` | Fileira própria de sete contadores. `ferias/lista.html:13-21` | Folga 4 por 10, número 15, rótulo 11. `ferias/_kpi_chip.html:2-4` | Folga 4 por 8. Datas 4 por 6. `ferias/lista.html:28-43` | Tabela própria. Cabeçalho `#f1f5f9`, folga 6 por 8. Células com folga 4 por 8. `ferias/_tabela_ferias.html:1-5,25-29` | Letra 15, peso 700, cor `#0f172a`, margem zero. `ferias/lista.html:6` | Férias em lote usa `#1a3a5c`. `ferias/lista.html:8` |
+| **Solicitações VA/VT** `/colaboradores/beneficios/solicitacoes/` — `app/templates/colaboradores/fila_solicitacoes_beneficio.html:9` | Fileira própria de quatro contadores. `colaboradores/fila_solicitacoes_beneficio.html:17-35` | Folga 6 por 14, canto 8, letra 12. `colaboradores/fila_solicitacoes_beneficio.html:20-32` | não tem campo de filtro. `colaboradores/fila_solicitacoes_beneficio.html:17-35` | Letra 12 no nome e na descrição. Cabeçalhos mostram mão e realce sem ordenar. `colaboradores/fila_solicitacoes_beneficio.html:39-45,55,65`; `app/static/js/hasner-table.js:201-202` | igual `colaboradores/fila_solicitacoes_beneficio.html:9` | Voltar usa `#0C447C`. `colaboradores/fila_solicitacoes_beneficio.html:4`; `core/_voltar.html:6` |
+| **Benefícios VA/VT** `/colaboradores/beneficios/` — `app/templates/colaboradores/beneficios_lista.html:6` | Fileira própria de cinco contadores. `colaboradores/beneficios_lista.html:16-22` | Folga 4 por 10, números com letra 13 ou 15. `colaboradores/beneficios_lista.html:17-21` | Folga 4 por 8. `colaboradores/beneficios_lista.html:29-56` | Tabela própria. Cabeçalho `#f1f5f9`, folga 6 por 8. Células com folga 4 por 8. `colaboradores/_tabela_beneficios.html:1-5,25-30` | Letra 15, peso 700, cor `#0f172a`, margem zero. `colaboradores/beneficios_lista.html:6` | igual `colaboradores/beneficios_lista.html:10` |
+| **Comunicados** `/comunicados/console/` — `app/templates/comunicados/console.html:9` | não tem `comunicados/console.html:4-12` | não tem `comunicados/console.html:4-12` | Busca de pessoas com letra 13, folga 8, canto 8. Seleção com folga 9. `comunicados/console.html:75-76,91-92`; `app/static/css/hasner-ponto.css:315` | Tabela própria, letra 13, folga do cabeçalho 6 e da primeira célula 8 por 6. `comunicados/console.html:116-120` | Título secundário, letra 20, margem inferior 14. `comunicados/console.html:9` | Link Voltar com `#0078d4` escrito à mão. Publicar declara `#2f57a4`, mas recebe o azul comum pela regra de envio. `comunicados/console.html:5,81`; `app/static/css/hasner-ponto.css:380` |
+| **Holerites ✦** `/holerite/` — `app/templates/holerite/matriz_dp.html:11` | igual `holerite/_barra_holerite.html:7` | igual `holerite/_barra_holerite.html:7` | Valores iguais, escritos diretamente na tela. `holerite/matriz_dp.html:31` | Matriz própria, sem cabeçalho, espaço vertical entre linhas 6, nome da empresa com letra 12. `holerite/matriz_dp.html:61-67` | Margem inferior 12. `holerite/matriz_dp.html:11` | não tem botão principal azul. `holerite/matriz_dp.html:43-45` |
+| **Configurações** `/configuracoes/` — `app/templates/core/config/hub.html:5` | não tem `core/config/hub.html:5-11` | Atalhos de navegação em botões comuns, letra 12,5, folga 6 por 14, canto 8. `core/config/hub.html:13-18`; `app/static/css/hasner-ponto.css:350-358` | não tem `core/config/hub.html:7-73` | não tem `core/config/hub.html:7-73` | Letra 16, peso 700, cor `#0f172a`, margem inferior de 1,5 vezes a letra-base. `core/config/hub.html:5` | não tem botão principal azul. `core/config/hub.html:13-18` |
+
+### Ajuda
+
+| Tela, endereço e template | Barra | Pílula e atalho | Campo de filtro | Tabela | Título | Azul |
+|---|---|---|---|---|---|---|
+| **Glossário Trabalhista** `/glossario/` — `app/templates/core/glossario.html:9` | não tem `core/glossario.html:5-15` | não tem `core/glossario.html:5-15` | não tem `core/glossario.html:9-18` | não tem `core/glossario.html:18-46` | Peso 700, pela classe de negrito. `core/glossario.html:9`; `app/static/css/hasner-ponto.css:535` | Voltar usa `#0C447C`. `core/glossario.html:5`; `core/_voltar.html:6` |
+| **Manual do Administrador** `/manual/` — `app/templates/core/manual.html:68` | não tem `core/manual.html:40-68` | Exemplos didáticos de pílulas com folga 2 por 8 e altura sem mínimo definido. `core/manual.html:279-282` | não tem `core/manual.html:40-62` | Tabelas próprias. Letra de 0,8 vez a letra-base. Cabeçalho `#f1f5f9`, borda `#cbd5e1`. `core/manual.html:26-29` | Letra de 1,6 vez a letra-base, peso 700, cor `#0f172a`. `core/manual.html:13` | Link do Glossário com `#0078d4` escrito à mão. `core/manual.html:362` |
+
+Nos quadros acima, os arquivos de aparência sem o prefixo `app/` são relativos a `app/templates/`.
+
+### Minha conta — registro adicional
+
+| Tela, endereço e template | Barra | Pílula e atalho | Campo de filtro | Tabela | Título | Azul |
+|---|---|---|---|---|---|---|
+| **Trocar senha** `/trocar-senha/` — `app/templates/core/trocar_senha.html:14` | não tem | não tem | não tem | não tem | Peso 700. `core/trocar_senha.html:14`; `app/static/css/hasner-ponto.css:535` | Botão principal igual. Voltar usa `#0C447C`. `core/trocar_senha.html:9,75`; `core/_voltar.html:6` |
+
+A mesma tela de troca de senha atende outras condições de acesso. Uma eventual mudança exige conferir esse compartilhamento. `app/core/views.py:333-342`
+
+## 4. Quantas telas estão fora por medida
+
+Contagem das divergências registradas nas **20 telas do menu central**, conforme os arquivos e linhas dos quadros anteriores.
+
+| Medida | Telas fora | Observação |
+|---|---:|---|
+| Barra | **7** | Fileiras e quadros próprios de contadores. |
+| Pílula e atalho | **11** | Oito telas de gestão, duas de navegação e uma com exemplos didáticos. |
+| Campo de filtro | **11** | Inclui Holerites, que repete os valores corretos diretamente no template. |
+| Tabela | **16** | Inclui diferenças pequenas em tabelas da casa e tabelas inteiramente próprias. |
+| Título | **14** | Inclui Justificativas, que precisa de título visível. |
+| Azul | **11** | Sete divergências nas próprias telas e quatro adicionais pelo componente Voltar. |
+
+Se o alcance das pílulas ficar restrito às peças de gestão, são oito telas. Se o componente Voltar conservar sua cor própria, são sete telas com divergência no azul. `core/_voltar.html:6`; `relatorios/index.html:102-110`; `core/config/hub.html:13-18`; `core/manual.html:279-282`
+
+## 5. Blocos propostos
+
+Estimativas de linhas de produto são preliminares e não foram verificadas por construção. `[nao verificado]`
+
+| Bloco | Telas | Razão | Linhas estimadas |
+|---|---|---|---:|
+| **1 — Mais simples** | Empresas, Praças, Glossário, Configurações, Relatórios | Predominam títulos e cabeçalhos. `colaboradores/empresas.html:7-24`; `core/config/hub.html:5`; `relatorios/index.html:96` | 15–35 |
+| **2 — Listas comuns** | Colaboradores, Postos, Auditoria, Vínculos, Solicitações VA/VT | Já usam a tabela da casa, com diferenças de letra, filtro e alguns contadores. `colaboradores/lista.html:33-57`; `core/log_auditoria.html:16-42`; `colaboradores/vincular.html:52` | 45–85 |
+| **3 — Filas com contadores** | Justificativas ✦, Turnos Abertos ✦, Offline ✦, Férias, Benefícios VA/VT | Há contadores próprios e tabelas que precisam receber as medidas comuns. `ponto/fila_justificativas.html:10-14`; `ponto/turnos_abertos.html:16-23`; `ferias/_kpi_chip.html:2` | 85–135 |
+| **4 — Estruturas especiais** | Folha ✦, Holerites ✦, Inteligência Operacional, Comunicados, Manual | Há duas apresentações da Folha, matriz de holerites, janela de detalhes e tabelas próprias. `folha/_gestao_lista.html:2-25`; `holerite/matriz_dp.html:61-67`; `inteligencia/index.html:236`; `core/manual.html:26` | 90–160 |
+
+**Minha escolha para começar seria o bloco 1.** Empresas e Praças exigem mudanças pequenas, e os títulos das outras telas têm origem fácil de localizar. Os blocos 3 e 4 podem ultrapassar o teto de 100 linhas do aval. `[nao verificado]`
+
+## 6. O que ficou sem verificação
+
+- Medidas efetivamente exibidas no navegador a 1920 e a 1366, inclusive alturas reais das linhas. `[nao verificado]`
+- Quais destinos aparecem para cada pessoa da equipe em produção. `[nao verificado]`
+- Telas secundárias abertas por gavetas, cartões e atalhos internos. O censo cobriu os destinos do menu e as peças diretamente usadas por eles. `[nao verificado]`
+- Correspondência independente da cópia com o hash informado, pois não há metadados Git acessíveis. `[nao verificado]`
+
+A lei já consta da cópia como L13, com a lista de telas aprovadas vazia. `app/docs/LEIS-UI.md:216-228`
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 04:49 · sessao f0fdb5407e79 · PILULA-UMA-MEDIDA · verificador · origem=Code
 
@@ -1149,237 +1380,4 @@ A cópia não possui metadados Git acessíveis. A certificação independente do
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 01:45 · sessao a8d9673b7ba9 · TROCA-DE-POSTO-SEM-VINCULO · leitura · origem=Code
-
-RESUMO: achado | proximo: C — decidir com o dono a preservação da fase além dos 31 dias | onde: app/escala/folgas.py:767
-
-## 1. Mesma classe?
-
-**Não, quanto aos achados que bloquearam as três leituras.**
-
-| Laudo | Trecho |
-|---|---|
-| x_1 | “O bloqueio é de aderência à borda expressamente aprovada.” `app/escala/folgas.py:767-769` |
-| x_2 | “B2 — Manual — Curado pela recusa conservadora autorizada na opção 1.” `app/escala/folgas.py:765-769` |
-| x_3 | “B1 [...] classe ESTRUTURA; regressão criada pela volta 2.” Refere-se aos homônimos na gaveta. `app/colaboradores/services/vinculo.py:1252` |
-
-O F1 de x_3 e o bloqueio de x_1 tratam **da mesma condição**. A divergência passou de fila a bloqueio após a emenda do dono. `app/escala/folgas.py:767-769`
-
-## 2. O que protege a segunda condição?
-
-Protege contra a migração de uma referência manual para fora do sucessor recém-criado, inclusive para outro vínculo futuro que tenha sua própria fase. `app/escala/folgas.py:767-777`
-
-Retirada somente essa condição, para uma folga distante e sem outros vetos:
-
-| Cenário | Resultado |
-|---|---|
-| Futuro existente cobre o dia | Migra o mesmo PK para esse futuro, se o destino estiver livre. `app/escala/folgas.py:725-748` |
-| Nenhum vínculo cobre | Recusa com “Folga sem vínculo de destino disponível.” `app/escala/folgas.py:731-742,776-777` |
-| `novo` é `None` e futuro cobre | Migra igualmente para o futuro existente. `app/colaboradores/services/vinculo.py:1257-1267`, `app/escala/folgas.py:775-777` |
-| Destino já possui folga | Recusa por destino ocupado, desfazendo o ato. `app/escala/folgas.py:729-742,776-777` |
-
-A folga conserva data, tipo e PK. A recusa desfaz inclusive a mudança da ficha. `app/escala/folgas.py:746-755`, `app/colaboradores/views.py:444-457,842-875,1702-1725`
-
-### A sequência de dias pode mudar
-
-**Sim.** Existe um contraexemplo aritmético à retirada isolada da condição.
-
-Considere o início da troca em 29/12, manual em 15/02 e vínculo futuro 12x36 cobrindo fevereiro, com âncora em 27/12 e sem fotografia própria em fevereiro.
-
-| Dia | Futuro antes da migração | Futuro após receber a manual |
-|---|---|---|
-| 14/02 | Folga | Trabalho |
-| 15/02 | Trabalho | Folga |
-| 16/02 | Folga | Trabalho |
-
-A derivação decorre da fotografia mensal vencer a âncora. A regeneração utiliza essa resposta para gravar as células geradas. `app/escala/models.py:1553-1568,1624-1637`, `app/ponto/portas/celula.py:362-383`
-
-Isso independe de nascer um sucessor. O futuro pode receber diretamente a folga quando `novo` é `None`. `app/escala/folgas.py:770-777`
-
-O contraexemplo é de leitura estática. Execução do cenário e ocorrência em produção [nao verificado].
-
-## 3. A lei responde?
-
-### Primeiro aval, borda (2) integral
-
-> a) O vinculo novo herda a data de fim do atual, se houver. b) Vinculo que ja comeca amanha ou depois so troca o posto, e o novo termina na vespera dele; duas trocas no mesmo dia dao um vinculo so. c) Dia editado a mao, de amanha em diante, guarda o conteudo e passa a apontar para o vinculo novo; folga lancada a mao tambem segue a pessoa. d) Falhou um lado, nada grava, nem a ficha. e) Sem vinculo, grava so a ficha, como hoje. f) Tirar a pessoa do posto nao mexe no vinculo e mantem o aviso de hoje. g) Um relogio so, o dia local, para a ficha, o vinculo e o historico.
-
-Fonte: `x_4_avais.txt:6`, anexo fornecido. Registro desse aval na cópia [nao verificado].
-
-| Lei | Responde à decisão? |
-|---|---|
-| Primeiro aval, itens (1) e (2) | **Não.** Exige preservar a fase, transportar a manual e conservar os futuros declarados. O contraexemplo mostra conflito entre essas exigências. `x_4_avais.txt:5-6`, `app/escala/models.py:1553-1637` |
-| Emenda — “quando ha folga a mao a 31 dias ou menos” | **Não resolve o conflito de fase.** Autoriza expressamente a recusa dentro dos 31 dias. `x_4_avais.txt:22` |
-| LEI-AKITA 9 — “ESCOPO DO AVAL E' LITERAL” | **Sim, quanto ao limite da autorização.** A segunda condição ultrapassa a emenda. `CLAUDE.md:31-32` |
-| PRINCÍPIO — “Bloqueiam a regressao criada pela volta [...] Duvida bloqueia.” | **Sim, quanto ao pouso.** Retirar a condição sem preservar a fase pode introduzir outra regressão. `CLAUDE.md:166-171` | [nao verificado]
-| PARADA 2 — “regra de negocio fora do pedido” | **Sim, quanto à necessidade de palavra nova.** Estender a recusa ou aceitar mudança de fase exige decidir qual obrigação prevalece. `CLAUDE.md:193-196` |
-| PARADA 5 — “Bug PROVADO com mais de uma cura: aplica a mais RESTRITIVA [...] `!` so se cair no item 2.” | **Não.** A autonomia técnica tem o limite expresso da PARADA 2. `.claude/skills/paradas-e-avais/SKILL.md:33-39`, `app/docs/LEIS.md:110` |
-| Folga da pessoa-dia — “A folga lancada A MAO [...] vale sempre -- e da pessoa” | **Não.** Determina a titularidade da folga, mas não resolve a preservação da sequência do vínculo que a recebe. `app/ponto/precedencia.py:254-269` |
-| L-020, célula soberana | **Não.** Protege o dia e seus marcos gravados. A própria troca regenera células futuras pela fotografia alterada. `app/docs/LEIS.md:71`, `app/ponto/portas/celula.py:362-383` |
-| L-022 — “a PARIDADE DA FOTO vence a ancora” | **Não.** Confirma precisamente o risco de mudança de fase. `app/docs/LEIS.md:73` |
-| LACO-MEDE-IMPACTO — “Abaixo de 10 colabs e sem dinheiro errado ja exportado [...] respeitados [...] os bloqueios e portoes vigentes” | **Não.** Permite reduzir alcance pelo impacto, subordinado aos bloqueios e ao escopo literal. `CLAUDE.md:250-253` |
-
-## 4. Decisão C
-
-Nenhuma das leis examinadas decide qual das duas obrigações deve prevalecer quando transportar a folga distante altera a fase do futuro. Manter a condição excede o corte literal. Retirá-la isoladamente pode alterar a sequência já declarada. `CLAUDE.md:31-32,166-171`, `app/escala/models.py:1553-1637`
-
-A medida fornecida é de **0 em 561 pessoas** hoje. Impacto financeiro efetivo [nao verificado]. `x_6_medida_de_hoje.txt:3-4`
-
-**Pergunta ao dono**
-
-> Hoje são 0 de 561 pessoas atingidas.  
-> Mantemos a recusa distante, ao custo de impedir uma troca que poderia seguir?  
-> Ou retiramos a recusa, aceitando que a folga migrada possa mudar a sequência de trabalho do vínculo futuro?  
-> A segunda opção exige nova volta e prova da fase. `app/escala/folgas.py:767-777`, `app/escala/models.py:1624-1637`
-
-PERGUNTAS DE LEI: 1
-
-## 31/12 01:41 · sessao 3198dfaf2fcf · NUNCA-BATEU-NA-FOLHA · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 3 | proximo: corrigir o recorte empresarial da C5 | onde: app/folha/views_retrato.py:169
-
-## Achados que bloqueiam
-
-**B1 — A lista pode publicar a C5 de empresa excluída do universo visível.**
-
-A empresa escolhida é consultada diretamente por `Empresa.objects.filter(pk=_eid)`, sem passar por `empresas_visiveis()`. Se possuir foto anterior, suas linhas e sua C5 entram no recorte. A gaveta, por sua vez, exige empresa visível. A nova informação pode aparecer na lista sem aparecer na gaveta da mesma pessoa. `app/folha/views_retrato.py:155,169,203,210`; `app/colaboradores/views.py:1127,1221`; `app/colaboradores/queries.py:83`.
-
-Existe produtor para esse estado. Uma empresa pode ser desativada pelo cadastro depois da lavra da foto. Ocorrência em produção [nao verificado]. `app/colaboradores/views.py:600,640`; `app/colaboradores/services/estrutura.py:88-103`.
-
-**B2 — Após transferência, o responsável da mesma linha pode mudar conforme a seleção de empresas.**
-
-A transferência modifica a empresa atual do colaborador. A foto anterior continua pertencendo à empresa de origem até ser refeita. A C5 consulta a empresa atual, e a marca procura cobertura somente pelo identificador da pessoa. `app/colaboradores/views.py:1681-1682`; `app/folha/management/commands/lavrar_retrato_folha.py:85-110`; `app/escala/services/cadastro_realidade.py:166-176`; `app/folha/retrato_folha.py:526`.
-
-Consequência demonstrável pelo caminho de produção, considerando uma transferência de A para B com foto ainda em A:
-
-- Recorte A: Sem ação disponível.
-- Recorte Todas, incluindo B com linhas: Admin.
-- Gaveta: procura exclusivamente a foto de B.
-
-A responsabilidade da mesma linha passa a depender da presença de outra empresa no recorte. O caso de transferência antes da relavra já é contemplado por teste existente. `app/folha/views_retrato.py:203-210`; `app/colaboradores/views.py:1220-1224`; `app/folha/tests/test_retrato_por_fato.py:243-251`. Ocorrência no dado raspado [nao verificado].
-
-## 1. O predicado
-
-Cumpre literalmente o item (1) para a foto regularmente produzida.
-
-| Caso | Resultado |
-|---|---|
-| Sem ação disponível, com dias passados integralmente cobertos | Admin. `app/folha/retrato_folha.py:519-528` |
-| Um dia passado fora da cobertura | Sem ação disponível. `app/folha/retrato_folha.py:526` |
-| Sem datas ou sem dias passados em `dias_sem_porta` | Sem marca. `app/folha/retrato_folha.py:519-522` |
-| Parte dos dias com o colaborador | Fica no grupo da ação publicada. `app/folha/fora_da_folha.py:100-117` |
-| Sem porta e com dias sem leitura | Grupo E, Sem leitura (sistema), portanto sem marca. `app/folha/fora_da_folha.py:117`; `app/folha/retrato_folha.py:235-236,519` |
-| Desligado | Excluído pela C5. `app/escala/services/cadastro_realidade.py:171-176` |
-
-A comparação das datas é textual. Uma data não ISO pode ser ignorada ou impedir indevidamente a cobertura. O produtor usa ISO, inclusive na documentação do formato gravado. Dado antigo fora desse formato [nao verificado]. `app/folha/retrato_folha.py:500-520`; `app/folha/portas_retencao.py:411`; `app/folha/models.py:439`.
-
-## 2. O dono gravado
-
-| Consumidor | Resultado da conferência |
-|---|---|
-| Lavra da noite | Produz o fio original. `app/folha/retrato_folha.py:1489-1513` |
-| Vigia | Lê linha sem marca e continua reconhecendo o encaminhamento pela C5. `app/folha/vigia_retido_calado.py:71-91` |
-| Fechamento mensal antigo | Lê o fechamento e seu juiz próprio. `app/ponto/views.py:993-1030` |
-| Central | Lê o contexto dos chamados. `app/chamados/views.py:846-875` |
-| Resolver | Lê sua fila lavrada ou viva. `app/chamados/views_resolver.py:433-449` |
-| Folha | Admin, com frase e endereço autorizado. `app/folha/views_gestao.py:38-44`; `app/templates/folha/_gestao_lista.html:41` |
-| Retrato antigo | LED Admin pela carga marcada. `app/folha/views_retrato.py:313-344` |
-| PDF do Retrato | Admin na ordenação e na coluna do responsável. `app/folha/views_retrato.py:435-439,479-490` |
-| Raio-X | LED Admin e recorte comum. `app/folha/views_retrato.py:559-579` |
-| Cartões da Gestão de Campo | Continuam lendo o fio dos chamados e suas exigências. `app/core/views_gestao_campo.py:95-107,203-205` |
-| Gaveta | Admin pela marca recalculada, sujeito aos achados B1 e B2. `app/colaboradores/views.py:1224-1229` |
-
-A divergência entre Admin na lista e fio `ninguem` na foto é a emenda expressamente autorizada. O juiz diário conserva sua resposta. `x_2_aval.txt:5-8`; `app/folha/retrato_folha.py:481-495,552-562`.
-
-## 3. O vazamento
-
-A marca é escrita em um novo dicionário e contém lista de dias também nova. As estruturas internas da foto são somente lidas no caminho acrescentado. `app/folha/retrato_folha.py:515,520,528`.
-
-Os rótulos da gaveta modificam o dicionário `dias` recém-montado. `app/folha/retrato_folha.py:1233-1245,1285-1290`.
-
-Os escritores da foto continuam recebendo linhas de `montar_linhas`. A projeção marcada segue para contextos HTML e PDF. O PDF persiste sua trilha de emissão, com filtros e contagens, sem gravar `_c5`. `app/folha/management/commands/lavrar_retrato_folha.py:110,173-190`; `app/folha/views_retrato.py:515-519`; `app/relatorios/pdf_base.py:162-175`.
-
-Não identifiquei reaproveitamento da marca entre pedidos pelos consumidores examinados. `app/folha/views_retrato.py:203-210`; `app/colaboradores/views.py:1220-1224`.
-
-## 4. As empresas
-
-O recorte Todas passa as empresas com fotos contendo linhas. A gaveta passa a empresa atual da pessoa. `app/folha/views_retrato.py:210`; `app/colaboradores/views.py:1224`.
-
-Essa diferença produz os bloqueios B1 e B2. O dado fornecido não informa empresas invisíveis nem transferências [nao verificado].
-
-## 5. A leitura única
-
-- Uma chamada à autoridade C5 quando existe candidata, zero quando não existe. `app/folha/retrato_folha.py:518-524`.
-- Zero consultas adicionais por chamada de `dono_da_linha`. Ela lê o fio e consulta mapas em memória. `app/folha/retrato_folha.py:552-562`; `app/chamados/services/tarefa_do_dia.py:1264-1269`.
-- Para 750 linhas, há 750 avaliações no máximo, mais o custo de copiar e comparar as datas. A leitura da C5 custa até `1 + 2 × empresas`: empresas, células por empresa e desligados em lote por empresa. `app/folha/retrato_folha.py:515-528`; `app/escala/services/cadastro_realidade.py:166-176`; `app/colaboradores/services/desligamento.py:48-52`.
-
-Com quatro empresas, o limite estrutural é de nove consultas adicionais. Latência e quantidade efetiva de consultas [nao verificado].
-
-## 6. A gaveta
-
-A frase substitui Sem porta nos dois lugares dos dias marcados. Hoje fica fora da marca. O link C5 é publicado uma vez, em O que destrava. `app/folha/retrato_folha.py:520,1285-1290,1362-1363`; `app/templates/folha/_retrato_o_que_fazer.html:37,46,91-95`.
-
-Para linhas sem marca, os ramos anteriores conservam a ordem e os textos. `app/folha/retrato_folha.py:1278-1291`; `app/templates/folha/_retrato_o_que_fazer.html:46`.
-
-Com aviso cadastral no mesmo dia, o texto detalhado do aviso permanece depois da frase C5. Entretanto, o resumo **O que destrava** perde a discriminação anterior dos avisos e das datas. É o item F1 da fila. `app/folha/retrato_folha.py:1282-1290,1346-1363`.
-
-## 7. O direito
-
-A lista condiciona o endereço a `ver_cadastro`. A frase permanece visível com `ver_folha`. `app/folha/views_gestao.py:31-33,342`; `app/templates/folha/_gestao_lista.html:41`.
-
-A gaveta exige `ver_cadastro` para entrar e exige também `ver_folha` para apresentar o Retrato. A ficha cobra a mesma permissão cadastral. Portanto, o caminho normal autorizado não entrega um link proibido ao leitor. `app/colaboradores/views.py:1118-1127,1157-1162,564-568`.
-
-A recusa dessas duas portas é, respectivamente, HTTP 404 e redirecionamento ao painel. `app/colaboradores/views.py:1160,567`.
-
-## 8. O ciclo de import
-
-A cadeia acrescentada termina em `cadastro_realidade.py`, cujo único import de topo é `BytesIO`. As dependências da C5 de modelos e janelas são locais às funções. `app/colaboradores/views.py:30`; `app/folha/retrato_folha.py:26-27`; `app/escala/services/cadastro_realidade.py:9,156-165`.
-
-Não encontrei ciclo novo de importação estática pelos pontos de entrada examinados. Inicialização efetiva de `manage.py`, cron, saas_ui e saas_core [nao verificado].
-
-Os templates verificam a presença de `c5` e `retrato_c5` antes de acessar seus campos. O processo Python anterior é compatível estaticamente com o template novo. HTTP 200 durante a troca [nao verificado]. `app/templates/folha/_gestao_lista.html:41`; `app/templates/folha/_retrato_o_que_fazer.html:37,46`.
-
-## 9. Os contadores
-
-A entrega enumera corretamente os grupos afetados. A precisão necessária é a seguinte:
-
-- Admin ganha pessoas e Sem ação disponível perde as mesmas pessoas. A pílula Sem ação disponível pode desaparecer da Folha se zerar e estiver desligada. `app/folha/retrato_folha.py:1128-1133`.
-- Falta resolver, Motivo, Dias, paginação e total filtrado podem mudar quando condicionados ao responsável. O universo total da competência permanece. `app/folha/retrato_folha.py:987-989,1118-1137`; `app/folha/views_gestao.py:103-138`.
-- PDF, Raio-X e modo Colunas acompanham a composição do recorte. `app/folha/views_retrato.py:461-474,571-594`; `app/folha/services/gestao_fechamento.py:65-76`.
-- A ordenação comum da Folha utiliza balde, saldo e identificador. A ordenação por responsável é a do PDF. `app/folha/retrato_folha.py:914-919`; `app/folha/views_retrato.py:432-439`.
-- O vigia continua usando presença da pessoa na C5, com sua regra anterior de encaminhamento. `app/folha/vigia_retido_calado.py:71-91`.
-
-**Medida fornecida:** 18 sairiam de Sem ação disponível, sendo 17 da emp2 e uma da emp3. Ficaria `col304`, com quatro dias fora da cobertura e motivo `furo_espelho`. A referência correta do anexo é `x_5_medida.txt:8-29`. Resultado depois do pouso [nao verificado]. [nao verificado]
-
-## 10. O proibido e os testes [nao verificado]
-
-| Proibido do aval | Conferência |
-|---|---|
-| Gravar decisão | Marca transitória. `app/folha/retrato_folha.py:515-529` |
-| Criar pergunta para quem nunca usou o app | A mudança somente consulta a C5. `app/escala/services/cadastro_realidade.py:166-177` |
-| Mexer em `resolver_dia_oferecido` | Função fora do diff. `app/colaboradores/services/calendario.py:101` |
-| Motor | A C5 consulta vereditos lavrados. `app/escala/services/cadastro_realidade.py:169-170` |
-
-**Cinco defeitos que escapariam dos testes novos, por inspeção estática:** [nao verificado]
-
-| Defeito | Sítio |
-|---|---|
-| Admitir linha com dono Colab ou Sem leitura | `app/folha/retrato_folha.py:519` |
-| Cruzar cobertura entre empresas após transferência | `app/folha/retrato_folha.py:526` |
-| Remover a marca na projeção do Retrato antigo | `app/folha/views_retrato.py:337` |
-| Remover a marca na projeção do Raio-X | `app/folha/views_retrato.py:571` |
-| Consultar a C5 duas vezes na gaveta | `app/colaboradores/views.py:1224` |
-
-Os testes acrescentados usam candidatas de uma única empresa, com fio `ninguem`, sem cobrir essas situações. `app/folha/tests/test_gestao_folha.py:98-185`. Mordida efetiva [nao verificado].
-
-## Fila — 3 itens
-
-1. Preservar a discriminação de avisos cadastrais no resumo O que destrava quando houver marca C5. `app/folha/retrato_folha.py:1346-1363`.
-2. Corrigir a incompatibilidade do auxiliar de testes `abrir_gaveta`. Ele executa somente o bloco da view em um ambiente sem `marcar_c5`, produzindo um `NameError` previsível pela leitura. `app/folha/tests/test_os6_botao_do_dia_c5.py:24-35,64`; `app/folha/tests/test_os6_botao_do_dia_c6.py:128`; `app/colaboradores/views.py:1224`. Execução [nao verificado].
-3. Ampliar a cobertura dos testes pelos cinco defeitos identificados acima. `app/folha/tests/test_gestao_folha.py:92-185`.
-
-A pista, as fotos, a medida após o pouso e a suíte inteira continuam pendentes [nao verificado]. A cópia não contém metadados Git acessíveis para confirmar o HEAD [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_9084 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9086 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
