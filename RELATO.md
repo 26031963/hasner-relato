@@ -32065,3 +32065,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 16:30 superado CENTRAL-DE-ACAO-LISTA-F5 diag_quadro/r.rc (16:30 rc=9): parado por mim antes de começar, esperava vaga desde 16:16; refeito em diag_quadro2, direto na fila da pista
 - 16:33 c69 armado (fatias 5, 6 e 7 do motor novo e a marca SDF): larga a bateria sozinho com a suíte, a montagem, o dinheiro da SDF e as duas leituras finais verdes; o B3 da O280 segue pedindo a palavra do Ronald
 - 16:34 colhido CENTRAL-DE-ACAO-LISTA-F5 diag_quadro2/r.rc (16:34 rc=1): achado: a margem de 3 px que a regra geral dá a todo rótulo deixa os campos 3 px acima dos botões, nas duas larguras; volta 2 da peça 2 corrige só no quadro de uma linha
+- 16:37 CENTRAL-DE-ACAO-LISTA-F5: pedidos das peças 3 (construtor_supervisor1) e 4 (construtor_equipe1) escritos e armados; a 3 recebe a base com a peça 2 no ar, a 4 com a 3 verde no verificador
+- 16:37 colhido UNIFORMES r_antigas/r.rc (16:37 rc=1): testes antigos sobre o código novo, 15 verdes e 6 quedas; lendo quais são mudança pedida e qual é prova perdida
