@@ -1,7 +1,39 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 23:39** · publicado em **30/12/2026 23:39** (UTC-3)
+> Ultima resposta processada: **30/12/2026 23:45** · publicado em **30/12/2026 23:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 23:45 · sessao e15ed0db7679 · ACABAMENTO-DO-LAUDO-3012 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar REDs, mutantes e suíte | onde: app/ponto/services/espelho.py:415
+
+**Volta 1/1 entregue na cópia.**
+
+- **V-1:** atraso e saída antecipada recebem `coberto`, conforme o catálogo vigente. `app/ponto/services/espelho.py:422,685`
+- **V-2:** marcos ainda não vencidos recebem `ainda_nao`, inclusive na madrugada. Os dois desenhos respeitam o sinal. `app/ponto/services/espelho.py:814,817` e `app/templates/ponto/espelho.html:158,250,254`
+- **V-3:** a frase do período exige a lista inteira vazia. `app/chamados/views_resolver.py:511`
+- **V-4:** preservada a apresentação quando o sinal estiver ausente. `app/templates/ponto/espelho.html:158,250`
+
+**Teto conferido por `git diff --numstat` contra `07dd177e2`.**
+
+| Categoria | Entrega | Teto |
+|---|---:|---:|
+| Produto | 60 | 60 |
+| Testes brutos | 202 | 202 | [nao verificado]
+| Testes descontadas as 52 trocas de texto | 150 | 150 | [nao verificado]
+
+**Quatro defeitos a plantar**
+
+| Onde | Troca literal | RED esperado |
+|---|---|---|
+| `app/ponto/services/espelho.py:422` | Remover `and tipo not in parciais` | Atraso e saída antecipada. `test_impar_tela.py:85` |
+| `app/templates/ponto/espelho.html:250` | Remover `and not c.ainda_nao` | Marcos posteriores às 10h aparecem com interrogação. `test_impar_tela.py:87` |
+| `app/ponto/services/espelho.py:817` | Trocar `not marco_vencido(` por `data == hoje and not marco_vencido(` | Saída do turno noturno recebe interrogação antes das 07h. `test_impar_tela.py:88` |
+| `app/chamados/views_resolver.py:511` | Trocar `not linhas` por `not restantes` | Página 2 vazia com 50 pessoas na página anterior recebe a frase errada. `test_resolver_lista.py:141,147,148` |
+
+Execução dos REDs, mutantes, suíte e ensaio de subida [nao verificado]. `git diff --check` sem apontamentos. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 23:39 · sessao b1c6eb557255 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -1588,17 +1620,4 @@ As expectativas sobre os rótulos efetivamente gravados foram preservadas em `ap
 
 Diff entregue na cópia, sem commit. [nao verificado]
 
-## 30/12 23:00 · sessao c38e610278b9 · - · - · origem=Ronald (tmux)
-
-**Mesma classe? Sim para B4, B6 e B7.** O laudo anterior apontou espera permanente, relavra mal-sucedida e recuperação incompleta. O novo conserva os três casos. Frescor é regressão distinta, com duas quedas registradas na pista pelo dado fornecido.
-
-- **B4 — SALDO.** A manhã remonta integralmente o retrato e substitui suas linhas, embora possa permanecer a conta vencida de desligados fora da derivação. O próprio código registra quatro casos históricos em sombra e classifica o problema como ciclo de vida do fechamento. Incidência atual [nao verificado]. `app/ponto/services/fechamento.py:2239-2250`, `app/folha/management/commands/lavrar_retrato_folha.py:64,174,186-188`.
-- **B6 — SALDO.** A decisão tem aviso gravado. A relavra pode falhar após o commit, situação para a qual o aval permite aguardar a conta. A manhã consulta novamente o estado vivo das decisões de HE e a pessoa pode sair da retenção correspondente, se os demais critérios permitirem. Incidência atual [nao verificado]. `app/chamados/services/resolver_he.py:166-175`, `app/ponto/portas/he.py:235-259`, `app/folha/export.py:1186-1222`.
-- **B7, nova tentativa — SALDO.** A tentativa seguinte ocorre nominalmente em cinco minutos, dentro dos quinze do aval. A execução comum intermediária pode encerrar o alarme mesmo sem tentar novamente a foto. `app/chamados/management/commands/consumir_eventos_celula.py:40-42`, `bin/cron_run.sh:27-35`.
-- **B7, exceção persistente — SALDO se não couber.** Uma montagem defeituosa impede as seguintes naquela rodada e pode fazê-lo nas seguintes. A manhã permanece independente, com carimbo e alarme próprios. Ocorrências, afetados e minutos reais [nao verificado]. `app/folha/management/commands/lavrar_retrato_folha.py:107-133`, `app/config/crons.py:1800-1802`, `bin/cron_run.sh:22-35`.
-
-A lei distingue regressão criada pela volta, bug provado no caminho e entrega obrigatória descumprida, exigindo reprodução por porta de produção ou dado real. Achados fora do marco seguem o ESMERIL. `CLAUDE.md:166-174`. Os 603 colaboradores do aval representam o universo declarado, sem estratificação dos três casos [nao verificado]. `CLAUDE.md:250-253,263-269`.
-
-PERGUNTAS DE LEI: 0
-
-_9030 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9031 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
