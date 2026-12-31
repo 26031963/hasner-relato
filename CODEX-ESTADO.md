@@ -1,7 +1,277 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 16:20** · publicado em **31/12/2026 16:21** (UTC-3)
+> Ultima resposta processada: **31/12/2026 17:18** · publicado em **31/12/2026 17:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 17:18 · sessao dee2d150aabf · SENHA-ERRADA-MEDE-O-LIMITE · verificador · origem=Code
+
+RESUMO: encerra | mesma classe: sim | proximo: registrar a medida existente em aviso | onde: CLAUDE.md:279
+
+**A — Comparação dos laudos**
+
+1. Sim. «A medida pode segurar a entrada» → «Os 300 ms não limitam a medida inteira». app/core/credenciais.py:78–92.
+2. Sim. «Expurgo mesmo quando a métrica falha» e «Repetição do cálculo perde dados» → «Expurgo ainda pode destruir dados necessários». app/inteligencia/management/commands/calcular_metricas.py:39–69.
+3. Sim, classe de sigilo. «Sigilo previsto no contrato incompleto» → «IP em claro na auditoria». app/core/auditoria.py:18–22.
+4. Não. «Username literal na auditoria» → «Regressão na busca livre da auditoria». A primeira falha é de sigilo, a segunda é de busca. app/core/views.py:74,735.
+5. Não. «Conta bloqueada pode entrar na medida durante reativação concorrente» → «Prova perdida entre cascas». São problemas distintos. app/core/credenciais.py:80; app/core/tests/test_medida_login.py:128–131.
+
+**B/C — Impacto e decisão por achado (CLAUDE.md:166–171)**
+
+1. **Fila.** Na amostra, 174 recusas e 413 acertos em oito dias, aproximadamente 73 entradas por dia potencialmente sujeitas ao acréscimo de tempo. Pessoas efetivamente afetadas [nao verificado]. app/docs/RELATO.md:344.
+   Os 600 ms estimam duas instruções. O custo transacional não está limitado por essa soma. A hipótese de recusa adicional perante os 30 segundos do servidor permanece [nao verificado]. app/core/credenciais.py:78–92; app/gunicorn.conf.py:21.
+
+2. **Bloqueia.** O cron previsto roda diariamente, sem janela explícita. Quantidade de passadas manuais [nao verificado]. app/config/crons.py:460.
+   A hipótese falha porque repetir uma janela antiga pode sobrescrever um snapshot correto com contagem incompleta, silenciosamente. O expurgo autorizado não autoriza publicar uma contagem incorreta. app/inteligencia/tests/test_command_metricas.py:80–94; app/inteligencia/metricas.py:47–57.
+
+3. **Improcedente.** A amostra contém 349 entradas pelo site e 12 trocas concluídas. A frequência de consulta desses registros [nao verificado]. x_3_contrato.md:7–16.
+   O administrador autorizado vê o IP na coluna própria. E5 exige sua gravação e a tabela nova pseudonimiza a origem. A hipótese procede. app/templates/core/log_auditoria.html:74; app/core/tests/test_trilha_com_contexto.py:55–57; app/core/credenciais.py:81–92.
+
+4. **Bloqueia.** O administrador perde a busca por username nas novas descrições. Frequência de buscas e pessoas atingidas [nao verificado]. app/core/views.py:74,728–735.
+   Desligados ficam fora do seletor porque ele exige `is_active=True`. A busca local ainda encontra registros entre os 500 carregados. Perde-se a pesquisa completa por username de contas inativas. É regressão da volta. app/core/views.py:748–751; app/colaboradores/services/desligamento.py:251; app/static/js/hasner-table.js:233–245.
+
+5. **Bloqueia pela prova faltante.** São 140 recusas pelo aplicativo na amostra, em média 17,5 por dia. Quantas correspondem a contas conhecidas [nao verificado]. x_3_contrato.md:7–14.
+   O denominador dois passa mesmo se a tentativa pelo aplicativo estiver ausente, pois admin e site já fornecem duas contas. app/core/tests/test_medida_login.py:127–131.
+   **A troca proposta também remove o próprio POST.** O `get` ficaria sem registro. A troca que preserva ambas as provas na mesma linha é esta. app/core/tests/test_medida_login.py:128.
+
+   ```python
+   self.assertEqual((self.post('/api/auth/login/').status_code, TentativaEntrada.objects.values_list('conta_id', 'empresa_id', 'resultado').get(porta='app')), (401, (self.usuario.pk, self.empresa.pk, 'errada')))
+   ```
+
+**D — Destino**
+
+A escolha técnica cabe à PARADA 5. Corrigir um bloqueio confirmado exige cura e nova verificação. A lei não dispensa esse rito por ser uma linha de teste. .claude/skills/paradas-e-avais/SKILL.md:40–45; .claude/skills/cura-e-selos/SKILL.md:44–50.
+
+Com o teto de uma volta consumido, permanecem os bloqueios 2, 4 e 5. Encerrar pela saída existente do aviso, preservando a medida de 174 recusas em 41 redes. CLAUDE.md:273–284; app/docs/RELATO.md:344.
+
+Execução dos testes e contagem independente do diff [nao verificado]. [nao verificado]
+
+## 31/12 17:17 · sessao c59e0e098e03 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar os REDs e conferir o teto | onde: app/chamados/tests/test_central_filtro.py:127
+
+**Construção entregue**
+
+- **F-1** — Classe `hx-filtro-uma-linha` aplicada à grade, com uma única regra CSS zerando a margem dos rótulos filhos diretos. `app/templates/core/_filtro_campos.html:31`, `app/static/css/hasner-ponto.css:349`.
+- **F-2** — Regra geral e grade antiga preservadas. `app/static/css/hasner-ponto.css:303`, `app/templates/core/_filtro_campos.html:42`.
+- **F-3** — Exigência alterada de `<3` para `<1`, na mesma linha. `app/chamados/tests/test_central_filtro.py:127`.
+- **F-4** — `medirLista()` centralizada em `marcarFio`. O painel perdeu uma linha. `app/templates/chamados/painel_gestao.html:431-434`.
+
+**Ordem do fio**
+
+- Abertura com leitura: abre o painel, ajusta a margem, mede e recompõe a posição da lista. Sem leitura, o `ResizeObserver` cuida da medida. `painel_gestao.html:428-434,459-464`.
+- Fechamento: captura a origem, fecha o painel, restaura a margem, limpa o destaque, mede e recompõe a posição. `painel_gestao.html:517-522,431-434`.
+
+**Consumidores**
+
+A Central ativa `uma_linha` em produção (`app/chamados/views.py:876`). O Vincular exercita esse modo no teste de identidade (`app/chamados/tests/test_central_filtro.py:52`). Sua view utiliza a grade antiga (`app/colaboradores/views.py:147-149`).
+
+**Teto**
+
+| Contagem por linhas adicionadas | Produto | Testes | [nao verificado]
+|---|---:|---:|
+| BASE | 170 | 188 |
+| Entrega | 170 | 188 |
+| Teto informado | 124 | 188 |
+
+O comando indicado apurou 170 linhas de produto já na BASE, divergindo das 74 informadas. A volta acrescentou saldo zero à contagem acumulada.
+
+**Mutantes para o RED-CERTO**
+
+1. Trocar `margin-bottom: 0` por `margin-bottom: 3px` em `app/static/css/hasner-ponto.css:349`. Deve cair `test_linha_tab_foco_e_equipe` nas duas larguras, pela diferença de 3 px observada no anexo.
+2. Trocar `if (leitura) marcarFio(origem, leitura.topo);` por `medirLista(); if (leitura) marcarFio(origem, leitura.topo);` em `app/templates/chamados/painel_gestao.html:464`. Deve cair `CentralEmJavascriptTest` com `ReferenceError`, pois o recorte exclui a definição de `medirLista` (`app/folha/tests/test_os6_botao_do_dia_c6.py:207`).
+
+Diff entregue na cópia, sem commit. `git diff --check` limpo. Suíte e execução dos mutantes [nao verificado]. [nao verificado]
+
+## 31/12 17:17 · sessao 9a0f10a793a9 · O280 · verificador · origem=Code
+
+RESUMO: verde | fila 7 | proximo: RED-CERTO e conferência da fatia 7 | onde: app/ponto/calculador/intrajornada.py:35
+
+**Contas à mão** na ordem trabalho/devido/gozado/suprimido/indenizado/devolução, com base integral autorizada e cadastro válido.
+
+1. **Bloqueio anterior curado.** Até 240 minutos o piso é zero e a linha alterada zera o devido independentemente do cadastro. app/escala/models.py:21; app/ponto/calculador/intrajornada.py:35.
+   - 08:00–11:00 = 180/0/0/0/0/0, causa vazia.
+   - 08:00–12:00 = 240/0/0/0/0/0, causa vazia.
+   - 08:00–12:01 = 241/60/0/60/60/60, causa vazia.
+   - 06:44–09:30 = 166/0/0/0/0/0, causa vazia.
+   - 09:03–12:40 = 217/0/0/0/0/0, causa vazia.
+   - Todas calculadas por app/ponto/calculador/intrajornada.py:25-46 e :74-88. Execução nos dois dias reais [nao verificado].
+
+2. **Escala não marcada.** Os quatro casos até 240 minutos têm os mesmos números e causa vazia. Aos 241, sem confirmação de pausa, dá 241/60/0/60/None/None, causa «pré-assinalação sem confirmação». app/ponto/calculador/intrajornada.py:35-44 e app/ponto/calculador/pausa_janela.py:130-135.
+
+3. **Demais contas preservadas**, com causa vazia nas hipóteses abaixo.
+   - 08:00–14:00, cadastro zero = 360/15/0/15/15/0. Cadastro 60 = 360/60/0/60/60/60. app/ponto/calculador/intrajornada.py:27-46 e :83-84.
+   - 08:00–17:00, pausa batida de 30 = 510/60/30/30/30/30. Sem pausa, marcada = 540/60/0/60/60/60. app/ponto/calculador/intrajornada.py:25-46 e :83-84.
+   - Pausa de 60 = 480/60/60/0/0/0. De 50 = 490/60/50/10/0/0. De 49 = 491/60/49/11/11/11. app/docs/LEIS.md:80 e app/ponto/calculador/intrajornada.py:83-84.
+   - Cadastro e declarado de 90, convenção de mínimo 60, sem pausa e marcada = 540/90/0/90/90/90. Com pausa batida de 30 = 510/90/30/60/60/60. app/ponto/calculador/intrajornada.py:28-46 e :84.
+   - SDF cadastrado, sem pausa = 540/60/0/60/0/0. Sem reconhecimento SDF, marcada = 540/60/0/60/60/60. app/docs/LEIS.md:81 e app/ponto/calculador/intrajornada.py:40-46.
+
+4. **Dia partido 08–11 e 15–18.** O piso é por identidade da jornada. Duas jornadas comprovadas dão 360/0/0/0/0/0. Uma única identidade, cadastro 60 e vão ausente das pausas julgadas dá 360/60/0/60/60/60 na marcada. Pela porta atual sai 360/None/None/None/None/None, causa «identidade da jornada indisponível». app/ponto/calculador/intrajornada.py:17-27 e :59-73, app/ponto/management/commands/diff_calculador.py:92.
+
+5. **Pausa batida em dia curto.** Exemplo 08–12, pausa reconhecida de 30 minutos = 210/0/30/0/0/0, causa vazia. O gozo permanece registrado e sai do trabalho. app/ponto/calculador/pausa_janela.py:29-34 e app/ponto/calculador/intrajornada.py:25-37.
+
+6. **Fatia 7.** A devolução recebida passa de 60 para zero na marcada e de indeterminada para zero na não marcada. Correto pela regra. app/ponto/calculador/intrajornada.py:35-44 e :84. `noturno.py` ausente nesta cópia. Resposta concreta da fatia 7 [nao verificado].
+
+7. **Testes.** B01 agora roda três configurações, todas com o esperado correto de 240/0/0/0/0/0. A resposta já estava escrita em app/docs/PROMPTS.md:4201. B02–B04 foram preservados. Há 240 exatos em app/ponto/tests/test_v3_intrajornada_julgada.py:49-59. Os 241 estão na bateria da fatia 3, app/ponto/tests/test_o280_bateria_da_lei.py:6672, mas faltam na fatia 6. Execução e mutantes [nao verificado].
+
+8. **Proibido e teto.** Pelos patches fornecidos, 92/94 linhas de produto e 170/170 de teste, saldo zero na volta. Motor v2, escala e folha fora dos patches. A única chamada extrateste encontrada é app/ponto/management/commands/diff_calculador.py:92, protegida por app/ponto/tests/test_s5b_porta_unica.py:66-82. Identidade do commit e comparação independente por Git [nao verificado], pois a cópia não contém `.git`.
+
+**Fila**
+
+- F1. Descanso entre blocos da mesma jornada ausente do gozo. Conferir obrigatoriamente na fatia 7. app/ponto/calculador/intrajornada.py:26 e app/ponto/tests/test_o280_bateria_da_lei.py:3959.
+- F2. Possível duplicação da devolução entre jornadas. app/ponto/calculador/intrajornada.py:84.
+- F3. Tolerância de 600 segundos duplicada. app/ponto/calculador/intrajornada.py:83 e app/ponto/motor_calculo_v2.py:69.
+- F4. Reconhecimento futuro do cadastro SDF. app/ponto/calculador/intrajornada.py:72.
+- F5. Composição e repetição das causas. app/ponto/calculador/intrajornada.py:61-87.
+- F6. Não marcada sem pausa cadastrada acima de seis horas indeniza sem aviso de cadastro. app/ponto/calculador/intrajornada.py:35-46.
+- F7. Cobrir 241 minutos na fatia 6 e afirmar explicitamente causa vazia no B01. app/ponto/tests/test_v3_intrajornada_julgada.py:49-57.
+
+Nenhum bloqueio demonstrado nesta volta da fatia 6 pelos critérios do CLAUDE.md:166-173.
+
+## 31/12 17:16 · sessao c9aa7dc7b883 · INTERVALO-PELO-ADMIN · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 3 | proximo: registrar a conferência verde e seguir para o RED | onde: app/docs/CORTES.md:3750
+
+**Item 1 — INTERVALO**
+
+- Construção autorizada pelo x_2:1. Opção (a), teto de 370/290 e duas voltas confirmados pelo x_1:1 e x_4:1, conforme os anexos raspados.
+- Botão, Desfazer, tolerância e limite de 120 minutos conferem. (app/docs/CORTES.md:3750; app/docs/LEIS.md:80)
+- A conferência por minuto cabe no comando existente. Competência entregue ou paga encaminha o conflito ao DP, conforme o contrato. (app/config/crons.py:454; app/folha/services/competencia_paga.py:23-63)
+- O rito corrigido respeita a inteira verde antes do opus final e o pouso num ato só. (.claude/skills/cura-e-selos/SKILL.md:50-54; app/docs/LEIS.md:135)
+
+**Item 2 — MODELO-DA-CASA**
+
+- As três decisões correspondem ao x_1 raspado. Registrar o Painel como aprovado atende à trava vigente. (app/docs/LEIS-UI.md:216-222)
+
+**Observações**
+
+1. O recorte da competência 12 em diante é compatível com a parada respondida. A vigência literal está [nao verificado].
+2. A conferência deve alcançar exclusivamente pares confirmados pelo admin. Já existem outros produtores de `is_intervalo`. (app/ponto/services/veredito_celula.py:470,619)
+3. Os avais posteriores e a conclusão dos dossiês na cópia estão [nao verificado]. Foram considerados os anexos raspados fornecidos.
+
+**Não falta nova palavra do Ronald para o item 1**, pelo aval literal fornecido e pelas competências técnicas da sessão. (.claude/skills/paradas-e-avais/SKILL.md:39-44; x_1:1; x_2:1)
+
+## 31/12 17:16 · sessao ef04d916d38f · UNIFORMES · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão validar os smokes | onde: app/colaboradores/tests/test_smoke_uniformes.py:23
+
+**Acertos entregues**
+
+- T-1 — seleção pelo rótulo `.rot-parado`. `test_smoke_uniformes.py:23`
+- T-2 — CSS da cópia via `override_settings`. `test_smoke_uniformes.py:76`
+- T-3 — normalização dos espaços e quebras do cartão. `test_smoke_uniformes_pessoa.py:27`
+- T-4 — filtro exclusivo da imagem falsa, preservando os demais erros. `test_smoke_uniformes_pessoa.py:104`
+- T-5 — `enviar` compactado de sete para três linhas. `test_smoke_uniformes.py:70`
+
+**Teto do acerto inteiro**
+
+| Arquivo de teste | Antes | Depois | [nao verificado]
+|---|---:|---:|
+| test_smoke_uniformes.py | 13 | 13 |
+| test_smoke_uniformes_pessoa.py | 57 | 57 |
+| test_uniformes.py | 26 | 26 |
+| test_uniformes_pessoa.py | 24 | 24 |
+| **Total** | **120** | **120** |
+
+Contagem conferida pelo `git diff --numstat` contra `6a41a8ed`. Produto nesta volta: zero linhas.
+
+**Conferências de `enviar`**
+
+| Conferência | Antes | Depois |
+|---|---|---|
+| Padding e tamanho da fonte | Sim | Sim |
+| Botão desabilitado | Sim | Sim |
+| Formulário em requisição HTMX | Sim | Sim |
+| Indicador presente | Sim | Sim |
+| Altura da linha preservada | Sim | Sim |
+| Indicador visível | Sim | Sim |
+| Redirecionamento aguardado | Sim | Sim |
+
+Equivalência textual confirmada, desconsiderando espaços e quebras de linha. `test_smoke_uniformes.py:70–72`
+
+**Mutantes para o Code**
+
+- T-1 — restaurar a busca pelo texto inteiro do botão.
+- T-2 — retirar o `override_settings`.
+- T-3 — restaurar a comparação sem normalização.
+- T-4 — restaurar a comparação da lista integral de erros.
+
+Sintaxe Python conferida nos dois arquivos. Diff entregue na cópia, sem commit. Resultado de navegador e RED dos mutantes [nao verificado]. [nao verificado]
+
+## 31/12 17:15 · sessao c53ad38d883b · O280 · construtor · origem=Code
+
+RESUMO: verde | proximo: certificação pelo Code e opus | onde: app/ponto/calculador/noturno.py:151
+
+### Decisões cumpridas
+
+- **J-1** — Consulta ao juiz com as demais condições na ordem original. `app/ponto/calculador/noturno.py:151`
+- **J-2** — Import em ordem alfabética. `app/ponto/calculador/noturno.py:10`
+- **J-3** — Removida a variável intermediária `identidade`. `app/ponto/calculador/noturno.py:131`
+- **J-4** — Preservada a causa literal `'cadastro: folga-feriado 12x36 com cláusula de dobra'`. `app/ponto/calculador/noturno.py:152`
+- **J-5** — Equivalência demonstrada pela tabela abaixo.
+
+### Equivalência ciclo a ciclo
+
+`CICLOS_FERIADO_SIMPLES = frozenset({'12x36'})`, conforme `app/ponto/motor_calculo_v2.py:4118`. O juiz consulta esse conjunto em `app/ponto/calculador/regras.py:340-341`.
+
+| Ciclo do cadastro | Pergunta anterior | Pergunta nova |
+|---|---|---|
+| `12x36` | True | True |
+| `semanal` | False | False |
+| `24x48` | False | False |
+| `5x2` | False | False |
+| `6x1` | False | False |
+| `personalizado` | False | False |
+| `intermitente` | False | False |
+| `''` | False | False |
+| `None` | False | False |
+
+Ciclos do cadastro conferidos em `app/escala/models.py:82-100`.
+
+### Teto
+
+| Medida | Antes | Depois |
+|---|---:|---:|
+| Linhas de `noturno.py` | 160 | 160 |
+| Inserções no diff | 0 | 3 |
+| Remoções no diff | 0 | 3 |
+
+`git diff --check` sem apontamentos. Único arquivo alterado: `app/ponto/calculador/noturno.py`.
+
+### Dois defeitos para plantar
+
+**1. Restaurar a pergunta fora da autoridade.**
+
+Em `app/ponto/calculador/noturno.py:151`, trocar:
+
+```python
+not feriado_em_dobra_do_ciclo(c.ciclo)
+```
+
+por:
+
+```python
+c.ciclo=='12x36'
+```
+
+RED esperado em `app/ponto/tests/test_contract_juiz_feriado.py:49`, pelo padrão de `app/core/juizes.py:1452`.
+
+**2. Inverter a polaridade do juiz.**
+
+Na mesma linha, trocar:
+
+```python
+not feriado_em_dobra_do_ciclo(c.ciclo)
+```
+
+por:
+
+```python
+feriado_em_dobra_do_ciclo(c.ciclo)
+```
+
+RED esperado em `app/ponto/tests/test_v3_noturno_dos_julgados.py:128-140`, pela perda da causa contendo `'cadastro'` no caso 12x36.
+
+**Entrega:** diff na cópia, sem commit. Zero testes novos. Suíte e mutantes [nao verificado], conforme execução reservada à sessão. [nao verificado]
 
 ## 31/12 16:20 · sessao b2c7d43d2554 · INTERVALO-PELO-ADMIN · verificador · origem=Code
 
@@ -602,320 +872,4 @@ Para caber no teto, consolidei a prova dos 60 pedidos na conferência server-sid
 
 Diff sem commit. Sintaxe Python conferida. Execução dos smokes, RED, mutantes, suíte e sintaxe JavaScript [nao verificado]. [nao verificado]
 
-## 31/12 16:01 · sessao dc7bb4afdbc4 · SENHA-ERRADA-MEDE-O-LIMITE · verificador · origem=Code
-
-RESUMO: bloqueia 5 | fila 5 | proximo: corrigir os bloqueios antes do pouso | onde: app/core/credenciais.py:78
-
-**BLOQUEIOS**
-
-1. **A medida pode segurar a entrada.** A escrita é síncrona, sem prazo próprio para desistir. Uma espera no banco pode atingir o timeout de 30 segundos do Gunicorn. Reprodução em ambiente de teste pela `/login/`, com indisponibilidade temporária da tabela durante uma entrada válida. app/core/credenciais.py:78–97; app/gunicorn.conf.py:21.
-
-2. **Expurgo mesmo quando a métrica falha.** O comando captura a falha e prossegue para a exclusão. Reprodução pelo cron diário, com falha controlada no cálculo e tentativas vencidas. app/inteligencia/management/commands/calcular_metricas.py:46–69.
-
-3. **Repetição do cálculo perde dados.** Em 04/02 às 04:32, a primeira passada calcula desde 05/01 à meia-noite e apaga registros anteriores às 04:32 daquele dia. Repetir o cron sobrescreve o snapshot com uma janela incompleta. app/core/credenciais.py:100–101; app/inteligencia/management/commands/calcular_metricas.py:39–43; app/inteligencia/metricas.py:47–57.
-
-4. **Sigilo previsto no contrato incompleto.** O site continua gravando o username literal na auditoria, inclusive quando corresponde ao CPF. A troca de senha também. Reprodução por entrada válida seguida de consulta à auditoria por usuário autorizado. app/core/views.py:74; app/core/credenciais.py:586–589; app/templates/core/log_auditoria.html:73.
-
-5. **Conta bloqueada pode entrar na medida durante reativação concorrente.** A autenticação pode recusar enquanto a conta está inativa, mas a consulta posterior encontrá-la ativa e registrar `errada`. Reprodução controlada alternando entrada pelo site e reativação pela ficha da conta. app/core/signals.py:133–135; app/core/credenciais.py:79–85,520–521; app/core/urls.py:109.
-
-**CONFERÊNCIA DAS PORTAS E DA MEDIDA**
-
-- Site preserva mensagem, código e criação da sessão. Aplicativo preserva HTTP 401, os quatro campos de erro e a emissão de tokens. app/core/views.py:61–83; app/api/login_helpers.py:30–35; app/api/views.py:227–247; app/api/views_core.py:206–226.
-- Admin mantém a validação anterior de conta de campo. Os ouvintes locais de `user_logged_in` continuam com o mesmo comportamento. app/core/admin.py:144–148; app/core/signals.py:51–90.
-- Nenhum receptor local de `user_login_failed` ou backend adicional identificado. Efeitos em dependências externas e delegação de atributos do pedido DRF [nao verificado].
-- Acerto acrescenta um INSERT SELECT. Erro acrescenta um SELECT e uma escrita. Há também custo transacional. Tempo efetivo [nao verificado]. app/core/credenciais.py:78–97.
-- Tabela ausente deve produzir exceção isolada pelo `atomic` e `engolir`. Schema public é excluído. Banco inteiramente indisponível e transação previamente quebrada [nao verificado]. app/core/credenciais.py:72–85; app/core/observ.py:86–91.
-- `engolir` captura `Exception`. A espera pela consulta e eventual falha do próprio registro de erro ficam fora dessa garantia. app/core/observ.py:73–91.
-- Caminho normal grava uma linha por autenticação elegível. Código e alias vigente convergem para a mesma conta. Alias desligado e campos vazios ficam fora. app/core/signals.py:101–136; app/api/login_helpers.py:145–152.
-- Conta de campo fica excluída pela reserva ou pelo filtro da escrita. Conta inativa fica excluída em execução sem concorrência. app/core/signals.py:108–112; app/core/credenciais.py:79–92.
-- Nome com exatamente 11 dígitos segue a normalização anterior do site e aplicativo. Admin conserva o tratamento anterior. app/core/identifiers.py:81–94; app/core/signals.py:101–103.
-- Senha certa seguida de recusa cadastral conta como credencial certa. A recusa permanece. app/api/login_helpers.py:152–178; app/core/tests/test_medida_login.py:103–107.
-- Troca de senha usa `check_password`. Diagnóstico de credencial chama `authenticate` sem pedido. Ambos ficam fora da medida. app/core/views.py:303; app/api/views_core.py:1209; app/colaboradores/management/commands/diagnostico_login.py:57.
-
-**MÉTRICA, PRAZO E MIGRATION**
-
-- Caso 1 — dez erros em 59 minutos, seguidos de acerto. Uma conta no numerador e um acerto posterior. app/inteligencia/calculadores.py:374–383.
-- Caso 2 — dez erros distribuídos por 61 minutos. Zero contas no numerador. app/inteligencia/calculadores.py:378–381.
-- Caso 3 — dez erros em 60 minutos atravessando meia-noite. Uma conta no numerador. Com outra conta por dia na mesma origem, máximo diário de duas contas. app/core/tests/test_medida_login.py:202–211; app/inteligencia/calculadores.py:373–383.
-- O número indica quantas contas atingiram o patamar. O impacto real nos dados históricos continua [nao verificado].
-- A partir de 04/02 não grava. Cron declarado diariamente às 04:32, inclusive para tenants inativos, com isolamento de exceções entre clientes. app/core/credenciais.py:64–77; app/config/crons.py:460; app/tenants/cron.py:19–31.
-- Migration exclusivamente `CreateModel`, reversível, índice de 28 caracteres, sem alteração de tabela antiga. app/core/migrations/0020_medida_de_entrada.py:4–21.
-- Inventário pessoal e escritor declarados. Execução dos selos [nao verificado]. bin/sombra_regras_pessoais.py:187–200; app/core/portas.py:89,477.
-
-**FILA**
-
-1. HMAC não tem inversão direta, mas permite conferir hipóteses com a chave. O `conta_id` identifica a pessoa por ligação. Chave efetiva e acesso aos dados [nao verificado]. app/core/credenciais.py:67–68; app/colaboradores/models.py:353.
-2. Não identifiquei tela específica da tabela. Backups incluem o schema inteiro e podem conservar registros após o expurgo. scripts/backup_tenant.sh:4–17.
-3. Acerto posterior pode ocorrer horas depois do décimo erro. A métrica ainda não distingue quem sofreria a espera proposta de 30 minutos. app/inteligencia/calculadores.py:380–383.
-4. Testes novos têm relógio congelado. O teste de tenants simula outro schema sobre o mesmo banco. Faltam provas de concorrência, empresas distintas, trava e ausência real da tabela. app/core/tests/test_medida_login.py:28,109–155; app/inteligencia/tests/test_command_metricas.py:78–95.
-5. **Teto:** pelo patch fornecido, 179 linhas de produto e 236 de teste, dentro de 180/250. A cópia não possui metadados Git acessíveis. Numstat contra o pai, quantidade de voltas, data efetiva de início e execução dos testes [nao verificado]. [nao verificado]
-
-## 31/12 15:56 · sessao 427c170deaaf · VINCULAR-UI · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED e navegador | onde: app/colaboradores/tests/test_vincular_ui_filtros.py:259
-
-**Decisões cumpridas**
-
-- V-1. Pessoas 32 a 36 incluídas na atualização para A DEFINIR. `app/colaboradores/tests/test_vincular_ui_filtros.py:259`
-- V-2. Expectativas ajustadas para **35, 35, 30, 30, 10, 30**. `app/colaboradores/tests/test_vincular_ui_filtros.py:289`
-- V-3. Fixture, demais testes, larguras e asserções preservados pelo diff de duas linhas. `app/colaboradores/tests/test_vincular_ui_filtros.py:29,259,283,289`
-
-**Conta à mão**
-
-| Passo | Sem posto | Pessoas exibidas |
-|---|---:|---|
-| Inicial | 35 | 00–24 |
-| Praça + Posto | 35 | 00–24 |
-| Empresa Alfa | 30 | 00–24 |
-| Página 2 | 30 | 25–29 |
-| Busca Pessoa 0 | 10 | 00–09 |
-| Voltar | 30 | 25–29 |
-
-Fundamento da conta em `app/colaboradores/tests/test_vincular_ui_filtros.py:37-43,242-246,259,288-290` e `app/colaboradores/views.py:124-139`.
-
-**Teto**
-
-Conferido com o `git diff --numstat` solicitado.
-
-- Testes acumulados: 2 + 9 + 84 + 5 = **100/100**. [nao verificado]
-- Nesta volta: 2 adições, 2 remoções, produto **0**. `app/colaboradores/tests/test_vincular_ui_filtros.py:259,289`
-
-**Mutante proposto para o RED**
-
-Em `app/core/filtro.py:198`, trocar:
-
-```python
-if filtro.get(campo) and not _pertence(ler_campo[campo](x), filtro[campo]):
-```
-
-por:
-
-```python
-if filtro.get(campo) and not (campo == 'empresa_id' and filtro.get('praca') and filtro.get('posto')) and not _pertence(ler_campo[campo](x), filtro[campo]):
-```
-
-RED previsto em `test_barra_e_tabela_no_navegador`, terceiro passo. A pílula apresentaria 35 em vez de 30. `app/colaboradores/tests/test_vincular_ui_filtros.py:258,290`
-
-Execução do RED, mutante, suíte e navegador [nao verificado]. [nao verificado]
-
-## 31/12 15:56 · sessao 7c193c9bf8d0 · PILULA-UMA-MEDIDA · leitura · origem=Code
-
-RESUMO: cabe | estimativa P45/55 e T116/120 | proximo: RED da gaveta e da rolagem | onde: app/templates/ponto/partials/painel_ausencia.html:23
-
-**1. Censo das aberturas**
-
-Referências desta seção relativas a `app/templates/`, salvo caminho explícito.
-
-- **Ausências:** clique na linha, endereço `?registro=`, retorno de edição e `_abrir_volta`. Todos chegam ao mesmo partial. Existe ainda a coluna antiga, quando falta a gaveta comum. `ponto/ausencias.html:116-119,173-219`.
-- **Folha:** Decidir ausência abre pela função comum, com `somente_decisao=1`. `folha/_retrato_o_que_fazer.html:78`, `app/chamados/services/tarefa_do_dia.py:964-966`.
-- **Resolver:** gaveta própria, com formulários de decisão próprios. Não entrega o partial de ausência. `chamados/partials/_resolver_pessoa.html:165-188`, `app/chamados/services/resolver_caso.py:275-278`.
-- **Histórico:** guia interna mostra anexos e leva à página anual. Esta volta à lista. `ponto/partials/painel_ausencia.html:182-265`, `ponto/historico_atestados.html:50-52`.
-- **Endereço direto:** `/ponto/ausencias/<id>/painel/` entrega o partial solto, sem moldura. Calendário e chamados também chegam pela lista com `registro`. `app/ponto/urls.py:77`, `app/ponto/views.py:2105-2143`, `colaboradores/partials/_calendario_grade.html:110,156`, `app/ponto/services/ausencia.py:1014`.
-
-**Demais chamadores de `abrirDrawer`, todos de outros conteúdos:**
-
-- Chamados: Raio-X, arquivados, lote e HE. `chamados/painel_gestao.html:15,122,357,586`, `chamados/partials/_raiox_lente.html:5`, `_busca_arquivados.html:75`, `chamados/meu_atendimento.html:45`.
-- Resolver pessoal: `chamados/resolver.html:148`, `chamados/partials/_resolver_pessoa.html:41,51,68,121`, `_js_resolver.html:318`, `_js_resolver_gaveta.html:330`.
-- Escalas, holerites e férias: `escala/tipos_lista.html:105`, `holerite/historico_lotes.html:7`, `holerite/lista_dp.html:12`, `holerite/_quadrinho_celula.html:17`, `ferias/lista.html:81`.
-- Ficha, posto, vínculo e diagnóstico: `core/_drawer_generico.html:128`, `colaboradores/partials/_lista_tabela.html:17`, `painel_posto.html:61`, `_gaveta_posto_script.html:31`, `_ps_linha.html:4`, `pendencias_disputa.html:10`, `colaboradores/vincular.html:124`, `beneficios_lista.html:86`.
-- Uniformes e plantão: `colaboradores/uniformes/lista.html:20,44`, `ponto/partials/_troca_de_plantao_botao.html:3`.
-- Supervisão, histórico e contas: `core/partials/_supervisores_script.html:584,700`, `_painel_campo_abrir.html:1`, `_painel_campo_dia.html:6`, `_painel_campo_historico.html:3`, `core/painel_campo.html:27`, `core/config/contas_setores.html:220`.
-- Folha, demais conteúdos: `folha/_gestao_lista.html:36`, `_gestao_colunas.html:18`, `_retrato_lista.html:61`, `_retrato_raiox.html:70`, `_retrato_barra.html:75`, `folha/index.html:16,37`, `folha/gestao.html:56`.
-
-**Escritores diretos da moldura:**
-
-- GPS abre, escreve título e substitui corpo sem chamar `abrirDrawer`. Três sítios: `app/static/js/geo-colab-map.js:33-50`, `chamados/fio_colaborador.html:311-318`, `chamados/painel_gestao.html:531-538`.
-- Título também é escrito por Quem usa e Contas e setores. `escala/tipos_lista.html:105-111`, `core/config/contas_setores.html:140-143`.
-- Corpo atualizado diretamente: `chamados/partials/_meus_arquivados.html:62`, `_js_resolver.html:56,181,351,360`, `core/partials/_supervisores_script.html:597-608`, `colaboradores/vincular.html:143,147,191`.
-- Corpo como alvo HTMX: `holerite/_lote_drawer.html:19`, `core/config/_contas_setores_conta.html:6`, `_contas_setores_modulo.html:14`, `ponto/partials/_troca_de_plantao.html:46`, `colaboradores/uniformes/_pecas.html:4,6,18`, `_pedir.html:4,9,15`. Nenhum desses é ausência.
-
-**2. Cabeçalho compartilhado**
-
-- Dois leitores: ficha passa `contador=total_batidas`, `contador_rotulo='batidas'` e contexto herdado. Ausência passa colaborador, escala e os quatro campos do distintivo. `app/templates/colaboradores/partials/painel_colaborador.html:8`, `app/templates/ponto/partials/painel_ausencia.html:24`.
-- Escolha: envolver o include atual e as decisões num contêiner flexível exclusivo da ausência. Ações à direita, com quebra de linha. Custo zero no cabeçalho comum e na ficha. Alternativa possível: include condicional dentro do cabeçalho, antes do fechamento da primeira linha. `app/templates/colaboradores/partials/_cabecalho_drawer.html:17-35`.
-
-**3. Forma nova desligada por padrão**
-
-- Escolho **CSS `:has()` para a forma**, condicionado à presença de `data-aus-painel` diretamente no corpo e ao backdrop aberto. A marca já existe. `app/templates/ponto/partials/painel_ausencia.html:23`, `app/static/css/hasner-ponto.css:295`.
-- Classe posta por JS exigiria retirada explícita no abrir, no fechar e nos escritores diretos. Há três aberturas GPS que escapam dessa função. `app/templates/core/_drawer_generico.html:13-34,87-93`, `app/static/js/geo-colab-map.js:33-44`.
-- Fechar desliga o seletor pelo backdrop oculto. Abrir novamente retira a marca ao substituir o conteúdo por Carregando. GPS substitui todo o corpo, retirando a marca. `_drawer_generico.html:19,24,34,89`, `app/static/js/geo-colab-map.js:36-44`.
-- Ressalva: `htmlPronto` conserva o corpo anterior até a microtarefa. Limpar sincronamente somente o conteúdo anterior de ausência. Proteger também contra resposta pendente de ausência que chegue depois de um GPS direto, verificando se o corpo de carregamento ainda pertence à abertura. `_drawer_generico.html:14-34`.
-- Título real: após inserir o HTML, detectar a marca e escrever **Ausência** no título. No clique ainda aparece o título recebido do chamador. CSS puro poderia trocar apenas sua apresentação visual. `_drawer_generico.html:18,34`.
-- Essa escolha altera o script comum e, portanto, os bytes da página que o inclui. A opção desligada autorizada pelo aval permite esse acréscimo. Comparar bytes dos partials alheios, marcação comum e comportamento efetivo. O diff do script deve conter somente a opção e suas guardas. `_drawer_generico.html:11-53`.
-
-**4. Preso no alto**
-
-- Hoje o aside tem `overflow-y:auto`, corpo tem `flex:1` com 16 px de padding e as guias têm overflow próprio. `_drawer_generico.html:4-9`, `app/templates/ponto/partials/painel_ausencia.html:23,61,182,267`.
-- **Achado:** o fechamento da linha 180 encerra a raiz antes de Histórico, Auditoria e pé. Esses três são irmãos da raiz. Mover esse fechamento para depois da linha 353 custa zero entradas. `app/templates/ponto/partials/painel_ausencia.html:178-182,267,286-353`.
-- Nas duas resoluções a largura calculada é 1100 px. Alturas externas 950 e 650. Descontando título estimado em 45–47 px e padding vertical de 32 px, sobram aproximadamente 871–873 e 571–573 px. Medidas efetivas [nao verificado]. `_drawer_generico.html:4-9,21-22`.
-- A raiz ocupa 100% desse corpo e os irmãos acrescentam altura. Portanto o aside pode rolar. No Histórico e Auditoria falta inclusive o pai flex correto. `painel_ausencia.html:23,180-182,267,286`.
-- Cura: aside com radius `12px 0 0 12px` e overflow oculto, título sem encolher, corpo sem padding e com `min-height:0`. Raiz contendo as três guias e pé. Cabeçalho sem encolher e guias com altura flexível. Sobram cerca de 903–905 e 603–605 px antes dos blocos fixos [nao verificado].
-- Nessa forma o cabeçalho fica preso pelo flex. O título conserva `sticky;top:0` e o pé `sticky;bottom:0`. Se fosse mantida a rolagem externa, o top do cabeçalho teria de ser a altura efetiva da barra, cerca de 47 px. `_drawer_generico.html:5`, `painel_ausencia.html:286`.
-
-**5. Decisões por estado**
-
-| Estado | Alto | Pé | Fonte |
-|---|---|---|---|
-| Aguardando decisão | Aprovar e Rejeitar | Some | `painel_ausencia.html:320-352` |
-| Aguardando documento | Aguardando o documento e Rejeitar | Some | `painel_ausencia.html:338-352` |
-| Parte do dia aberta | Duas horas, Aprovar e Rejeitar | Some | `painel_ausencia.html:325-350` |
-| Vários dias | Aprovar (N dias) e Rejeitar | Some | `painel_ausencia.html:335-350` |
-| Aprovada parcial | — | Salvar periodo, duas horas obrigatórias | `painel_ausencia.html:310-319` |
-| Rejeitada | — | Motivo obrigatório e Reverter rejeição | `painel_ausencia.html:293-308` |
-| Aprovada integral | — | Some | `painel_ausencia.html:293-320` |
-| Sem direito de decidir | — | Condições atuais por status | `painel_ausencia.html:293-320` |
-| somente_decisao | Mesmas decisões permitidas | Mesmas condições | `app/ponto/views.py:2125-2126` |
-
-A condição é o estado, não a simples existência do documento. `app/ponto/models.py:742-751`. Reverter e Salvar periodo hoje têm guardas de status no template e de permissão na porta. Preservar esse comportamento. `app/ponto/views.py:2792,2897`.
-
-**6. Parte do dia e volta**
-
-- Manter um único formulário de Aprovar, com CSRF, URL usando `raiz.pk` e ID próprio. Duas horas externas associadas pelo atributo `form=`, em linha de largura inteira. Colocar as horas antes dos botões na ordem do teclado. Rejeitar continua formulário irmão. `painel_ausencia.html:323-350`.
-- Subir `id="ausencia-acoes-{{ a.pk }}" data-volta-ancora` para a raiz permanente. Reverter precisa encontrar esse ancestral mesmo quando seu pé desaparecer após a decisão. `painel_ausencia.html:23,286,294-296`.
-- O leitor usa `closest`, ID, posições das guias e reabertura por `_abrir_volta`. Só Reverter possui hoje o campo explícito `contexto_volta` entre essas ações. `app/templates/core/_posicao_volta.html:54-95,109-132`, `app/templates/ponto/ausencias.html:189-193`.
-
-**7. Quem cobra o lugar e a forma**
-
-- `app/ponto/tests/test_drawer_ausencia_no_molde.py:79-113,156-232`: trocar a prova de rodapé, conferir pé condicional e ancestralidade das guias. Manter URLs, campos, cabeçalho compartilhado e allowlist quando usadas apenas classes existentes.
-- `app/folha/tests/test_os6_botao_do_dia_c6.py:349-364`: adaptar somente a extração do bloco se seu delimitador mudar. Preservar permissões e dois POSTs.
-- `app/chamados/tests/test_e3_r3_c11_sem_banco.py:338-374`: manter literais dos formulários e guarda de edição. `app/colaboradores/tests/test_volta_calendario_drawer.py:21-68`: manter três argumentos, processamento HTMX e retorno ao Espelho.
-- Outros contratos: edição `app/core/tests/test_smoke_clique_ausencia_efeito.py:33-65`, resposta atrasada `test_smoke_drawer_resposta_atrasada.py:61-98`, título sticky `test_smoke_clique_feriado_vira_trabalho.py:588-612`, ficha `app/colaboradores/tests/test_retrato_no_drawer.py:169-192`.
-- Retratos `_antes` são da barra, sem esta gaveta. `app/colaboradores/tests/test_o122_etapa0_barra_e_a_mesma.py:48,510-535`. Golden específico e teto individual por template [nao verificado]. Painel atual tem 353 linhas.
-
-**8. Estilo**
-
-- `.hx-btn` já oferece ícone lateral, gap e letra 12,5. Usar `--hx-fs-base` de 13. O submit global impõe azul inclusive no hover, exigindo sobrescrita escopada à ausência. `app/static/css/hasner-ponto.css:8-14,351-405`.
-- Branco sobre `--hx-success` (#16a34a) dá **3,30:1**, insuficiente. `--hx-success-text` (#166534) dá **7,13:1**. Vermelho `--hx-danger-text` (#991b1b) sobre branco dá **8,31:1**. Escolho esses tokens. `app/static/css/hasner-ponto.css:11-12`.
-
-**9. Teto estimado [nao verificado por diff]**
-
-- Produto: `_drawer_generico.html` +6, `hasner-ponto.css` +16, `painel_ausencia.html` +22, `ausencias.html` +1 para abrir por teclado. Cabeçalho comum +0. Total **45/55**. A linha atual abre somente por `onclick`. `app/templates/ponto/ausencias.html:116-119`.
-- Teste: `test_drawer_ausencia_no_molde.py` +34, C6 +4, C11 +0, volta calendário +0, prova de navegador nova +70, comparação da ficha +8. Total **116/120**. Sem necessidade estimada de corte. [nao verificado]
-
-**10. RED, navegador e oito defeitos**
-
-- Provar nas duas cascas HTML `base.html` e `base_app.html`, ambas com a moldura. Ausências fixa a primeira. Folha Gestão usa casca variável. `app/templates/base.html:406`, `base_app.html:154`, `ponto/ausencias.html:1`, `folha/gestao.html:1`, `app/core/context_processors.py:200-216`.
-- `saas_core` não serve esta tela: `app/config/urls_core.py:4-7`, `app/config/urls.py:28-36`. Usar o mecanismo de teste das duas cascas de `app/core/tests/test_smoke_drawer_resposta_atrasada.py:113-142`, em ambas as resoluções.
-- RED e defeitos plantados: (1) devolver padding/radius antigo, (2) vazar forma para ficha ou GPS, (3) deixar cabeçalho rolar, (4) letra 10 ou verde sem contraste, (5) Aprovar sem documento exigido, (6) desassociar as horas do formulário, (7) renderizar pé vazio, (8) quebrar somente_decisao, URL ou âncora. Coberturas propostas sobre `painel_ausencia.html:23,286-353` e `_drawer_generico.html:13-53`. [nao verificado]
-- Executar POSTs reais em dados de teste, Tab/Enter, X, Esc, clique fora e troca de guia. Fotos antes/depois e prova antes do pouso. `.claude/skills/front-ui/SKILL.md:15-17`. Execução [nao verificado].
-
-**11. Riscos em ordem**
-
-1. Horas perdidas no POST, ou formulário associado à ausência errada. `painel_ausencia.html:323-350`.
-2. Resposta atrasada sobre GPS ou ficha. `_drawer_generico.html:14-34`.
-3. Guia inacessível a 650 px, especialmente com descrição longa. `painel_ausencia.html:57,180,267`.
-4. Retorno de Reverter perdendo âncora. `_posicao_volta.html:87-93`.
-5. Regressão de contraste ou vazamento de CSS global. `app/static/css/hasner-ponto.css:377-397`.
-
-A emenda de aparência está autorizada. `app/docs/LEIS-UI.md:203-227`, `app/docs/CORTES.md:693,4545-4567`. O anexo foi lido pelo texto fornecido, pois não existe como arquivo na cópia. Nenhuma alteração ou teste executado.
-
-PERGUNTAS DE LEI: 0
-
-## 31/12 15:55 · sessao 5051e8c65144 · SENHA-ERRADA-MEDE-O-LIMITE · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suite | onde: app/core/signals.py:122
-
-Construção concluída na cópia, dentro do teto. A análise sintática dos 14 arquivos passou. A execução dos testes e a certificação permanecem [nao verificado]. [nao verificado]
-
-### L-1 a L-9
-
-| Lei | Implementação |
-|---|---|
-| L-1 | Pedido encaminhado pelas três portas ao autenticador comum. `app/api/login_helpers.py:137`, `app/core/views.py:61`, `app/api/views_core.py:207`, `app/api/views.py:228` |
-| L-2 | Tabela com referências escalares, HMACs e dois índices. Migration exclusivamente de criação. `app/core/models.py:386`, `app/core/migrations/0020_medida_de_entrada.py:4` |
-| L-3 | Classificação e exclusões implementadas. `app/core/signals.py:101`, `app/core/credenciais.py:71` |
-| L-4 | Medição posterior à autenticação, protegida por `engolir` e `atomic`. `app/core/signals.py:133`, `app/core/credenciais.py:72` |
-| L-5 | Encerramento em 03/02/2027. `app/core/credenciais.py:64` |
-| L-6 | Expurgo diário nos tenants, inclusive inativos, após o cálculo. `app/inteligencia/management/commands/calcular_metricas.py:60` |
-| L-7 | Métrica registrada, com janela corrida de 60 minutos e detalhe agregado. `app/inteligencia/calculadores.py:359` |
-| L-8 | Escritor declarado e marcas inventariadas. `app/core/portas.py:477`, `bin/sombra_regras_pessoais.py:187` |
-| L-9 | Dez testes novos com gabaritos explícitos. `app/core/tests/test_medida_login.py:53`, `app/inteligencia/tests/test_command_metricas.py:79` |
-
-A passada diária também calcula a métrica nova nos demais tenants antes do expurgo de cada um. `app/inteligencia/management/commands/calcular_metricas.py:60`
-
-### Teto
-
-Contagem de linhas acrescentadas por `git diff --numstat HEAD`, incluindo os arquivos novos mediante `git diff --no-index --numstat`.
-
-| Categoria | Realizado | Teto |
-|---|---:|---:|
-| Produto | 179 | 180 |
-| Testes | 236 | 250 | [nao verificado]
-
-### Consultas adicionais
-
-Contagem prevista pelo código em `app/core/credenciais.py:71`, com prova escrita em `app/core/tests/test_medida_login.py:166`.
-
-| Caminho | SELECT adicional | Gravação |
-|---|---:|---:|
-| Credencial certa | 0 | 1 INSERT SELECT |
-| Senha errada, conta ativa | 1 | 1 INSERT SELECT |
-| Conta desconhecida | 1 | 1 INSERT |
-| Conta bloqueada | 1 | 0 |
-| Conta de campo identificada pela reserva | 0 | 0 |
-| Conta de campo identificada pelo usuário | 0 no acerto, 1 no erro | INSERT SELECT sem linhas |
-| Alias desligado, campo vazio, public, período encerrado ou sem pedido | 0 | 0 |
-
-A contagem efetiva em execução, inclusive o custo transacional, permanece [nao verificado].
-
-### Afirmações dos testes existentes [nao verificado]
-
-Nenhuma afirmação foi substituída. A igualdade de consultas sem pedido continua exigida em `app/api/tests/test_login_campos.py:81`.
-
-O gabarito do caso de origem exige três erros, um acerto e uma única conta. `app/core/tests/test_medida_login.py:53`
-
-### Dez defeitos para plantar
-
-Os resultados abaixo são os RED esperados, sujeitos à execução pelo Code.
-
-| Trecho literal | Mutação | Testemunha que deve cair |
-|---|---|---|
-| `request=request` em `app/core/views.py:61` | Remover o argumento | `test_origem_tres_erros_um_acerto_mesma_conta`, `app/core/tests/test_medida_login.py:53` |
-| `username, medir = _resolver_entrada(username)` | `medir = True` | `test_codigo_alias_admin_e_os_dois_kernels`, `app/core/tests/test_medida_login.py:67` |
-| `elif conta[1]:` | `else:` | `test_excluidos_e_sem_pedido`, `app/core/tests/test_medida_login.py:81` |
-| `'certa' if user else 'errada'` | `'errada'` | `test_certa_antes_da_recusa_por_cadastro`, `app/core/tests/test_medida_login.py:103` |
-| `salted_hmac(f'medida-entrada:{schema}:{especie}', valor, algorithm='sha256').hexdigest()` | `valor` | `test_desconhecida_hmac_por_schema_e_sigilo`, `app/core/tests/test_medida_login.py:109` |
-| `with transaction.atomic():` em `app/core/credenciais.py:78` | `with transaction.atomic(savepoint=False):` | `test_falha_da_escrita_preserva_erro_sessao_e_transacao`, `app/core/tests/test_medida_login.py:138` |
-| `or timezone.localdate(instante) > MEDIDA_DE_ENTRADA_ATE` | Remover a condição | `test_prazo_encerrado`, `app/core/tests/test_medida_login.py:158` |
-| `(user.pk, user.is_active) if user else User.objects.filter(username=nome).values_list('pk', 'is_active').first()` | Executar sempre a consulta ao usuário | `test_custo_select_acerto_recusa_e_sem_request`, `app/core/tests/test_medida_login.py:166` |
-| `timedelta(hours=1)` em `app/inteligencia/calculadores.py:378` | `timedelta(hours=2)` | `test_janela_corrida_distribuicao_acerto_posterior_e_origem_por_dia`, `app/core/tests/test_medida_login.py:180` |
-| `for chave in chaves:` em `app/inteligencia/management/commands/calcular_metricas.py:46` | Inserir o expurgo da passada normal antes do laço | `test_medida_publicada_antes_do_expurgo_e_so_na_passada_normal`, `app/inteligencia/tests/test_command_metricas.py:79` |
-
-**LEI-AKITA** — origem em `app/core/signals.py:122`, testemunha em `app/inteligencia/metricas.py:36`, RED em `app/core/tests/test_medida_login.py:53`. Juízes novos: 0.
-
-PERGUNTAS DE LEI: 0
-
-## 31/12 15:54 · sessao 43c69a0f5c33 · - · - · origem=Ronald (tmux)
-
-**Achado de estrutura:** o terceiro `</div>` de `painel_ausencia.html:178-180` fecha a raiz `data-aus-painel` de `:23`. Histórico (`:182`), Auditoria (`:267`) e rodapé (`:286`) ficam irmãos da raiz. Mover esse fechamento para depois de `:353` custa zero linhas pelo aval. O teste de balanceamento em `test_drawer_ausencia_no_molde.py:208-222` precisa também verificar a hierarquia DOM. [nao verificado]
-
-**Alturas:** gaveta fixa em 950/650 px, largura 1100 px nas duas resoluções (`_drawer_generico.html:4,21-22`). Título aproximadamente 45–47 px, corpo nominal 871–873/571–573 px descontando padding vertical de 32 px. A raiz ocupa 100% e atualmente os irmãos excedem essa altura. Medidas finais de navegador [não verificado].
-
-Escolher CSS `:has()` escopado ao conteúdo e ao backdrop aberto. Ao fechar, o backdrop passa a `display:none` (`_drawer_generico.html:87-93`). Abrir normalmente substitui o conteúdo (`:24,34,50`), assim como GPS (`geo-colab-map.js:40,44`). Atenção à abertura com `htmlPronto`, que mantém o conteúdo anterior até a microtarefa (`:24-34`).
-
-No modo ausência, aplicar radius `12px 0 0 12px`, overflow hidden no aside, flex-shrink zero na barra, padding zero e min-height zero no corpo e guias. Após corrigir a hierarquia, as guias rolam e o cabeçalho fica fixo pelo flex. O pé mantém sticky bottom:0. O título mantém sticky top:0. Se o aside continuar rolando, o cabeçalho precisará de top igual à altura medida da barra.
-
-Título real pode ser atualizado após `corpo.innerHTML = html` (`_drawer_generico.html:34`), a partir da marca. Isso altera a peça comum em todas as páginas, como opção desligada para as demais. CSS-only via pseudo-elemento preserva o script byte a byte, mas mantém o nome textual no DOM. Testar igualdade do partial servido e DOM/comportamento das outras gavetas e limitar o diff da peça comum à opção.
-
-**Estilo:** ambas as cascas carregam `hasner-ponto.css` (`base.html:17,406`, `base_app.html:17,154`). `.hx-btn` é inline-flex, gap6 e 12,5px. `.hx-btn-primary`, `.hx-btn-sm`, `.hx-btn-pdf` existem (`hasner-ponto.css:351-405`). Submit global usa azul `!important` inclusive hover, exigindo cor/borda escopadas. `--hx-fs-base` é 13px. Branco sobre `--hx-success:#16a34a` dá 3,30:1; `--hx-success-text:#166534` dá 7,13:1, e `#15803d` usado em `_cabecalho_drawer.html:43` dá 5,02:1. Vermelho `--hx-danger-text:#991b1b` dá 8,31:1 sobre branco (`hasner-ponto.css:8-14`). 
-
-**Estimativa:** P26–39/55 [não verificado], com CSS 8–12, moldura 2–3, cabeçalho 2–3, painel 4–6, partial de decisão 10–15 entradas alteradas. O fechamento movido e demais linhas intactas não contam.
-
-## 31/12 15:53 · sessao 471a43b0bff0 · - · - · origem=Ronald (tmux)
-
-**Testes e limites** [nao verificado]
-
-- `app/ponto/tests/test_drawer_ausencia_no_molde.py:184-204,223-232`: atualizar a allowlist das variantes de botão e testar localização no alto, além das condições do rodapé. Preservar as provas das três guias e dos formulários.
-- `app/folha/tests/test_os6_botao_do_dia_c6.py:349-364`: adaptar a extração do bloco de decisão; manter a renderização das duas permissões e as URLs.
-- `app/chamados/tests/test_e3_r3_c11_sem_banco.py:338-374`: conservar `somente_decisao`, a expressão de permissão e os dois formulários. Pode ficar intacto.
-- `app/colaboradores/tests/test_volta_calendario_drawer.py:21-68`: preservar a abertura com três argumentos, HTMX e retorno ao Espelho. CSS puro dispensa alteração.
-- `app/templates/core/_posicao_volta.html:87-93,120-132`: mover a âncora para a raiz comum preserva o ID e a ancestralidade. `app/templates/ponto/ausencias.html:173-193` reabre o registro pelo contexto.
-- `app/core/tests/test_smoke_drawer_resposta_atrasada.py:61-98,111-142`: prova da resposta aposentada e modelo de teste das duas cascas.
-- `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:588-612`: protege a sobreposição do título sticky.
-- Retratos `_antes` existentes pertencem à barra (`app/colaboradores/tests/test_o122_etapa0_barra_e_a_mesma.py:48,510-535`). Manter intactos. Teto específico de linhas por template [não verificado].
-- `app/colaboradores/tests/test_retrato_no_drawer.py:97-103,169-192`: modelo de comparação da ficha com somente CSRF normalizado. Congelar referência anterior antes da cura.
-- CSS comum já emprega `:has()` (`app/static/css/hasner-ponto.css:295`). Alterá-lo pode modificar o endereço estático com hash (`app/config/settings/saas.py:109-111`). Comparar os bytes do parcial entregue, o script da moldura e o comportamento da gaveta alheia.
-
-Estimativa de teste **110/120** [não verificado]. Lei de aparência autorizada pela frase do aval (`app/docs/LEIS-UI.md:203-227`). Prova de navegador nas duas cascas (`.claude/skills/front-ui/SKILL.md:15-17`).
-
-_2628 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2634 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
