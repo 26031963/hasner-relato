@@ -31719,3 +31719,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 11:23 colhido VINCULAR-UI foto_gaveta/r.rc (11:20 rc=0): a gaveta aberta está boa em 1920 e 1366; as 16 fotos caíram no mesmo passo porque a tela limpa o endereço, ensaio corrigido e refeito depois da volta
 - 11:23 VINCULAR-UI peça 3: a prova achou uma causa no produto, a tela liga o conteúdo da gaveta duas vezes e o calendário de plantões é buscado duas vezes; volta curta armada em construtor_gaveta2, com quatro acertos de teste
 - 11:26 colhido O280 r_f7d/r.rc (11:26 rc=1): 26 defeitos de 26 pegos e 1.223 testes verdes nos dois grupos; o rc 1 é um nome de teste que não existe, pedido por mim (test_contract_ruff); a prova final leva os nomes certos e quatro grupos
+- 11:32 colhido VINCULAR-UI r_gaveta/r.rc (11:31 rc=1): produto velho vermelho nos 7 testes, 13 defeitos de 14 pegos, 599 testes vizinhos verdes; as três causas de falha do código certo estão na volta curta armada
