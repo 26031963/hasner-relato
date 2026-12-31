@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 18:16** · publicado em **31/12/2026 18:19** (UTC-3)
+> Ultima resposta processada: **31/12/2026 18:23** · publicado em **31/12/2026 18:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 18:23 · sessao f2b4a6fd9097 · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: verde | proximo: sessão conferir RED, mutantes e suíte | onde: app/templates/core/_drawer_generico.html:15
+
+**Diff entregue na cópia, sem commit.** [nao verificado]
+
+- **V-1** — GPS aposenta especificamente a abertura da ausência. Endereços com e sem `somente_decisao=1` e `app=1` conferidos estaticamente. `app/ponto/urls.py:77`, `app/templates/core/_drawer_generico.html:15`, `app/static/js/geo-colab-map.js:35`.
+- **V-2** — A moldura conserva a origem externa do foco durante a abertura pela ficha. `app/templates/core/_drawer_generico.html:16,41,106`.
+- **V-3** — GET real retido até a abertura do GPS, com conferência posterior de título, conteúdo e moldura. `app/ponto/tests/test_smoke_gaveta_ausencia.py:55`.
+- **V-4** — Esc pela Folha exige retorno do foco ao link original. `app/ponto/tests/test_smoke_gaveta_ausencia.py:42`.
+- **V-5** — Conferências anteriores preservadas no diff. `app/ponto/tests/test_smoke_gaveta_ausencia.py:74`.
+
+**Teto conferido por `git diff --numstat HEAD`**
+
+| | Acréscimo líquido | Total | Teto |
+|---|---:|---:|---:|
+| Produto | 4 − 2 = 2 | 57 | 57 |
+| Teste | 25 − 1 = 24 | 144 | 144 | [nao verificado]
+
+**Quatro defeitos para plantar**
+
+1. **A — perder a identificação da ausência.** Em `app/templates/core/_drawer_generico.html:15`, trocar `window.aberturaDrawerDeAusencia = /\/ponto\/ausencias\/\d+\/painel\/(?:[?#]|$)/.test(url || '');` por `window.aberturaDrawerDeAusencia = false;`. RED esperado em `GPS após resposta atrasada`, teste linha 71.
+2. **A — suprimir a aposentadoria.** Em `app/static/js/geo-colab-map.js:35`, excluir `if (window.aberturaDrawerDeAusencia) numeroAberturaDrawer++;`. Mesmo RED esperado, teste linha 71.
+3. **B — sobrescrever a origem externa.** Em `app/templates/core/_drawer_generico.html:16`, retirar `if (!document.activeElement.closest('#drawer-geral'))`. RED esperado em `fechamento e foco Folha`, teste linha 50.
+4. **B — perder a origem conservada.** Em `app/templates/core/_drawer_generico.html:41`, trocar `painelAusencia.origemFoco = document.getElementById('drawer-geral').origemFoco;` por `painelAusencia.origemFoco = document.activeElement;`. Mesmo RED esperado, teste linha 50.
+
+**Conferência:** `git diff --check` passou. RED, mutantes, navegador e suíte aguardam execução pela sessão [nao verificado]. Node indisponível para validação sintática do JavaScript [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0
+
+## 31/12 18:19 · sessao be38cc898e27 · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 8 | proximo: abrir a volta unica da gaveta | onde: x_1_aval.txt:4 [nao verificado]
+
+**(1) Segue.** Os tetos 57/144, os dois casos e a saída (b), inclusive na leitura final, estão expressamente autorizados. A gaveta já consome sua volta extra do (4). `x_1_aval.txt:4`
+
+- Obs. 1. A cura nomeada toca arquivos compartilhados. Interpreto a autorização específica como válida para esses dois casos. `x_3_laco_da_gaveta.md:21-31`
+- Obs. 2. Continua obrigatório o clique do Ronald nas duas cascas antes do pouso. Para dispensá-lo, falta palavra expressa dele. `app/docs/LEIS.md:101`
+
+**(2) Segue.** A classificação temporária está dentro do corte. `x_1_aval.txt:5,11`
+- Obs. 3. Na dúvida, executar o passo a passo no navegador.
+
+**(3) Segue.** O destino é o BACKLOG da mesma obra. `x_1_aval.txt:6`
+- Obs. 4. Se já houver volta aberta pelo (2), incluir o achado nela. Registrar a triagem como descartada e sem bloqueio para o LACO. `x_1_aval.txt:6`
+
+**(4) Segue.** A volta adicional de 20/30 está autorizada uma vez por peça. `x_1_aval.txt:7,11`
+- Obs. 5. Nas duas saídas, avisar o que ficou de fora e passar a vaga à peça seguinte. `x_1_aval.txt:7`
+
+**(5) Segue.** Preservadas as decisões reservadas ao Ronald e as portas vigentes do B3. `CLAUDE.md:193-196`, `.claude/skills/paradas-e-avais/SKILL.md:20-36`
+
+**(6) Segue.** Prazo até 03/01 às 21h, sem incorporação permanente. `x_1_aval.txt:9`
+- Obs. 6. O aviso de 04/01 deve discriminar voltas, paradas, fila, defeitos posteriores e turnos no intervalo definido, pela conta das acordadas de 30/12. `x_1_aval.txt:9`
+
+**Rito:** compatível com os portões vigentes. `app/docs/LEIS.md:133-135`
+- Obs. 7. Incluir o RED primeiro e a volta intermediária antes do verificador. `CLAUDE.md:19-20,150-154`
+- Obs. 8. Base `5b049ff69a`, estado do c68, classificação dos dois testes dos Uniformes e conteúdo da opção (b) da Central [nao verificado].
 
 ## 31/12 18:16 · sessao 550649f1a018 · SENHA-ERRADA-MEDE-O-LIMITE · verificador · origem=Code
 
@@ -507,24 +564,4 @@ RESUMO: bloqueia 1 | fila 4 | proximo: fechar a brecha restante do contrato 01 |
 3. Medir ausência de rolagem adicional da página. `app/chamados/tests/test_central_filtro.py:125`.
 4. Medir geometria com Colunas, etiqueta ativa, encerrados e números de três dígitos. `app/chamados/tests/test_central_filtro.py:126-132`.
 
-## 31/12 17:42 · sessao a51fe7871303 · SENHA-ERRADA-MEDE-O-LIMITE · construtor · origem=Code
-
-RESUMO: achado | proximo: revisão local das três correções | onde: app/core/credenciais.py:100
-
-Nenhum arquivo foi alterado. Os pontos W-1 a W-5, os mutantes e a contagem final do teto permanecem [nao verificado].
-
-## 31/12 17:42 · sessao 92f0cc3a01d8 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: verificação Code e opus | onde: bin/tests/test_claude_md_regras_preservadas.sh:110
-
-- **S-5:** variável removida e ambas as consultas usam `< <(awk ...)`. `:103,110–111`
-- **S-6:** listas `nomes_doc` e `nomes_pis` preservadas. `:77–78`
-- **Teto:** 7 inclusões de 12 permitidas, num único arquivo.
-- **Byte NUL:** `rc=1`, mensagem `SKILL SEM name: codex-e-agentes`. `:110`
-- **Cabeçalho de 3.000 linhas:** 60/60 verdes. `:110–111`
-- **Mutantes:** restaurar a variável aceita indevidamente o NUL. Restaurar os canos produz 60/60 vermelhos. `:110–111`
-- **Selo integral:** `rc=0`, oito MORDE vermelhos. `:225` Houve aviso `Broken pipe`, de origem [nao verificado].
-
-Diff entregue na cópia, sem commit. [nao verificado]
-
-_2659 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2661 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
