@@ -32017,3 +32017,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 15:51 DESPACHO CENTRAL-DE-ACAO-LISTA-F5 peça 2 e VINCULAR-UI peça 2: volta 1 de 2 de cada, só teste -> Codex construtor; as duas refeitas sobre o topo novo do c68
 - 15:51 INTERVALO-PELO-ADMIN estacionada no topo: 365 de 340 e 290 de 260 medidos, espera o Ronald
 - 15:53 colhido CENTRAL-DE-ACAO-LISTA-F5 c68/elos_2/r.rc (15:52 rc=0): importe tardio e cinco censos verdes em cada um dos quatro elos do c68
+- 15:55 colhido SENHA-ERRADA-MEDE-O-LIMITE construtor_1/r.rc (15:55 rc=0): a medida por conta construída; segue checagem, prova com defeitos e leitura
+- 15:55 colhido CENTRAL-DE-ACAO-LISTA-F5 c68/selos_antes/r.rc (15:55 rc=0): selos no topo novo do c68, verdes
+- 15:57 colhido PILULA-UMA-MEDIDA dossie_gaveta/r.rc (15:56 rc=0): cabe, 45 de 55 e 116 de 120; forma por CSS que só vale com a ausência dentro; brief a seguir
+- 15:57 colhido VINCULAR-UI construtor_filtro2/r.rc (15:56 rc=0): Empresa volta a baixar a conta de 35 para 30 no navegador; 100 de 100, produto 0
+- 15:57 SENHA-ERRADA-MEDE-O-LIMITE: commit 3e09b9bcd0 na cópia, prova r_1 (11 defeitos) e leitura verif_1 largadas
+- 15:59 PUXADA PILULA-UMA-MEDIDA fatia 3 (GAVETA-DA-AUSENCIA) -> vaga de construtor: os construtores das duas peças da Central e das três do Vincular já abriram
+- 15:59 colhido SDF-CADASTRO r_3/r.rc (15:58 rc=0): prova da volta a mais, verde; segue a leitura do Codex
