@@ -31986,3 +31986,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 15:30 DESPACHO INTERVALO-PELO-ADMIN: o recorte sem a batida nova do celular, e as três perguntas que o aviso já responde -> Codex leitura, para tentar derrubar (dossie_2)
 - 15:33 colhido SENHA-ERRADA-MEDE-O-LIMITE dossie_1/r.rc (15:33 rc=0): cabe, 176 de 180 e 247 de 250
 - 15:33 colhido VINCULAR-UI dossie_filtro/r.rc (15:33 rc=0): cabe, 28 de 60 e 92 de 100
+- 15:40 colhido UNIFORMES construtor_arruma/r.rc (15:35 rc=0): acerto pequeno pronto, 49 de 70 e 120 de 120; commit 838708ead4 na cópia, leitura do verificador largada
+- 15:40 colhido INTERVALO-PELO-ADMIN dossie_2/r.rc (15:35 rc=0): batida nova no meio do par muda a pausa sem aviso; terceira leitura olha o consumidor de um em um minuto (dossie_3)
+- 15:40 colhido CENTRAL-DE-ACAO-LISTA-F5 c68/volta/r.rc (15:34 rc=1): suíte inteira do topo antigo, 23.743 testes, 3 quedas de contrato, dois imports no topo e duas buscas de elemento por posição; cura num commit próprio em cima (construtor_ajuste), a suíte nova espera ela
+- 15:40 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: as três quedas da suíte do c68 -> Codex construtor (construtor_ajuste); a leitura do filtro -> Codex verificador (verif_filtro1)
+- 15:40 DESPACHO VINCULAR-UI: Praça e Posto no filtro -> Codex construtor (construtor_filtro)
+- 15:40 DESPACHO SENHA-ERRADA-MEDE-O-LIMITE: a medida por conta, 30 dias -> Codex construtor (construtor_1), espera vaga
+- 15:40 DESPACHO UNIFORMES: o acerto pequeno -> Codex verificador (verif_arruma1)
+- 15:40 DESPACHO INTERVALO-PELO-ADMIN: a batida nova no meio do par, pelo consumidor de um em um minuto -> Codex leitura (dossie_3)

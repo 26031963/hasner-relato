@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 15:35** · publicado em **31/12/2026 15:36** (UTC-3)
+> Ultima resposta processada: **31/12/2026 15:41** · publicado em **31/12/2026 15:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 15:41 · sessao 2d60888b0d11 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code rodar os três testes e os mutantes | onde: app/chamados/services/fio.py:357
+
+**Correções entregues**
+
+- **A-1.** Imports adiados para as funções consumidoras. `app/chamados/services/fio.py:357-358` e `app/chamados/services/explicador.py:51,163,188`.
+- **A-2.** Título localizado por `data-titulo-folga`, preservando o texto. `app/templates/colaboradores/partials/painel_vinculo.html:194` e `app/templates/colaboradores/vincular.html:180`.
+- **A-3.** Script removido pelo seletor `#agenda-edit-modal + script`, com encadeamento opcional. `app/templates/colaboradores/partials/agenda_edit_dia.html:226`.
+- **A-4.** Teto dos templates preservado, conforme a medição abaixo.
+
+| Linhas adicionadas | Medidas | Teto |
+|---|---:|---:|
+| Produto | 9 | 14 |
+| Testes | 0 | 4 | [nao verificado]
+| Templates desde `03d2f387` | 193 | 193 |
+
+Soma na BASE: 22 + 3 + 168 = **193**. Soma após a cura: 22 + 4 + 167 = **193**. Medição por `git diff --numstat`.
+
+**Três mutantes para o RED-CERTO**
+
+1. `app/chamados/services/fio.py:358` — mover `from ponto.turnos import batidas_apuraveis` novamente para o topo. Cai `test_chamados_NAO_importa_ponto_no_topo` (`app/core/tests/test_contract_direcao_a16.py:112`).
+2. `app/chamados/services/fio.py:237` — trocar por `from chamados.models import ChamadoColaborador, DecisaoPergunta, DisputaSupervisao, PerguntaDisputa`, retirando o import local da linha 357. Cai `test_RED_reapontar_ignora_validacao_da_concorrente_posterior_ao_corte` (`app/chamados/tests/test_os6_relogio_memoria.py:338`).
+3. `app/templates/colaboradores/partials/agenda_edit_dia.html:226` — trocar `old.parentElement.querySelector('#agenda-edit-modal + script')?.remove();` por `if (old.nextElementSibling?.tagName === 'SCRIPT') old.nextElementSibling.remove();`. Cai `test_MORDE_nenhum_js_novo_acha_elemento_por_posicao` (`app/core/tests/test_selo_js_por_posicao.py:14`).
+
+LEI-AKITA: origem=app/chamados/services/fio.py:357, testemunha=app/core/tests/test_contract_direcao_a16.py:112, RED=app/core/tests/test_selo_js_por_posicao.py:14, quem-mais-le=conversa da Central, painel do vínculo e editor da agenda, juizes novos=0, padrao=Policy Enforcement Point
+
+Diff entregue na cópia, sem commit. Sintaxe Python conferida e `git diff --check` limpo. Suíte, execução dos mutantes e comportamento das telas após a cura **[nao verificado]**. [nao verificado]
 
 ## 31/12 15:35 · sessao 43adde7881bd · UNIFORMES · construtor · origem=Code
 
@@ -1283,23 +1312,4 @@ O merge e o deploy no mesmo ato seguem a L-107. app/docs/LEIS.md:135.
 
 Pode seguir a fatia 1 dentro do aval recebido.
 
-## 31/12 15:17 · sessao 4bfcc4c090b9 · INTERVALO-PELO-ADMIN · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 6 | proximo: registrar aval e fechar dossie | onde: app/docs/BACKLOG.md:2954
-
-A resposta contém exatamente a autorização que faltava. Pode construir, sem outra palavra do Ronald. (x_1_aval.txt:1; app/docs/BACKLOG.md:2954)
-
-O ato administrativo, o recálculo, o Desfazer e o encaixe na RESOLVER-F1 respeitam o corte de origem. (app/docs/CORTES.md:3750; app/docs/BACKLOG.md:2599)
-
-**Observações para o brief**
-
-1. Preservar todas as condições de elegibilidade, inclusive a tolerância de 10 minutos e o ensaio dos dias vizinhos. (app/docs/LEIS.md:80; x_2, fornecido no prompt)
-2. A invalidação deve identificar o par confirmado pelo admin. Já existem outras batidas gravadas com `is_intervalo`. (app/ponto/services/veredito_celula.py:619)
-3. Usar a competência do fato, consultar K10 sob trava e manter as guardas existentes, inclusive no Desfazer. (app/ponto/services/fechamento.py:2015; app/folha/services/competencia_paga.py:23-63)
-4. A suíte inteira da obra deve estar verde antes do opus final. (.claude/skills/cura-e-selos/SKILL.md:51)
-5. A prova de dinheiro igual sem clique deve abranger a frota. Se houver alteração de conta no pouso, aplica-se POUSO-REGRAVA. (.claude/skills/dinheiro-e-exportacao/SKILL.md:22-35)
-6. O aval de 31/12 e os anexos foram fornecidos no prompt, mas não encontrados na cópia. Os números de produção, o estado atual das competências e as provas futuras permanecem [nao verificado].
-
-Nenhuma dessas observações exige novo aval para iniciar a construção. (CLAUDE.md:190-207; .claude/skills/paradas-e-avais/SKILL.md:39-45)
-
-_2599 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2600 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
