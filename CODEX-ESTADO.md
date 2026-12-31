@@ -1,7 +1,109 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 17:50** · publicado em **31/12/2026 17:52** (UTC-3)
+> Ultima resposta processada: **31/12/2026 17:58** · publicado em **31/12/2026 17:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 17:58 · sessao ebe42b309c16 · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 3 | proximo: corrigir concorrência e retorno do foco | onde: app/templates/core/_drawer_generico.html:34
+
+**Os quatro pontos da primeira leitura**
+
+1. **BLOQUEIA — GPS atrasado.** Continua sem aposentar o GET anterior. A resposta da ausência pode sobrescrever o mapa, o título e a moldura. `app/static/js/geo-colab-map.js:33-44`, `app/templates/core/_drawer_generico.html:34-41`.
+2. **FECHOU — nome comprido.** Reticências desativadas, quebra de linha permitida e mutante do corte do nome derrubado. `app/static/css/hasner-ponto.css:418-420`, `x_6_placar.txt:14`.
+3. **BLOQUEIA — teclado pela Folha.** O foco entra corretamente na ausência. Entretanto, o link Decidir ausência é destruído ao substituir o conteúdo da ficha. Ao fechar com Esc, o foco permanece no painel recolhido porque a origem foi desconectada. `app/templates/folha/_retrato_o_que_fazer.html:78`, `app/templates/core/_drawer_generico.html:15,35-41,95-107`.
+4. **FECHOU — volta de contexto.** Reverter dispara POST nativo e exige reabertura automática, âncora, guia e posição restauradas. `app/ponto/tests/test_smoke_gaveta_ausencia.py:68-74`.
+
+**Outras gavetas**
+
+- Ficha, conversa, Folha e Vincular conservam a abertura comum. O contador aposenta respostas anteriores e o CSS exige a presença da ausência. `app/templates/core/_drawer_generico.html:14-35`, `app/static/css/hasner-ponto.css:408-425`, `app/templates/colaboradores/vincular.html:124-127`.
+- A ficha tem conferência efetiva de título, padding, cantos e rolagem. `app/ponto/tests/test_smoke_gaveta_ausencia.py:56-57`.
+- GPS continua sendo a exceção à proteção contra respostas atrasadas. `app/static/js/geo-colab-map.js:33-44`.
+
+**Provas**
+
+- Os cinco POSTs são reais. Duas aprovações, Salvar período, Rejeitar e Reverter. A sonda exige quantidade de POSTs, estados finais e horários gravados. `app/ponto/tests/test_smoke_gaveta_ausencia.py:47-74,109-112`.
+- A posição 80 em Esta ausência exige restauração efetiva. Na Auditoria, posição zero por si só pode passar sempre, mas a visibilidade da guia precisa ser restaurada. `app/ponto/tests/test_smoke_gaveta_ausencia.py:47,70-74`.
+- Foco de entrada e fechamento pela lista têm asserções efetivas. Foco após POST e fechamento pela Folha escapam da sonda. `app/ponto/tests/test_smoke_gaveta_ausencia.py:41-58,73-74`.
+- O placar registra 16 mutantes derrubados e duas rodadas verdes dos quatro casos após a alteração final. `x_6_placar.txt:5-20,27-28`.
+
+**Casca do aplicativo**
+
+- A lista Ausências sempre estende `base.html`, inclusive com `?app=1`. O teste força artificialmente a outra casca. `app/templates/ponto/ausencias.html:1`, `app/ponto/views.py:2380`, `app/ponto/tests/test_smoke_gaveta_ausencia.py:97-105`.
+- A injeção de `hasner-filter.js` corrige uma dependência dessa montagem artificial. A lista real já recebe o programa. `app/templates/base.html:85`, `app/templates/ponto/ausencias.html:69`.
+- Existe caminho real para a **gaveta** no aplicativo pela Gestão da Folha, passando pela ficha. `app/templates/folha/gestao.html:1`, `app/templates/folha/_gestao_lista.html:36`, `app/templates/colaboradores/partials/painel_colaborador.html:26`.
+
+**Teto e proibido**
+
+- **Produto 55/55.** CSS 20 + drawer 15 + lista 3 + painel 43 − 26 realocações literais = 55. `app/static/css/hasner-ponto.css:407-426`, `app/templates/core/_drawer_generico.html:15,36-42,102-108`, `app/templates/ponto/ausencias.html:119,205-206`, `app/templates/ponto/partials/painel_ausencia.html:23-59,94-96,320-326`.
+- **Teste 120/120.** 117 linhas novas + 3 inserções no teste existente. `app/ponto/tests/test_smoke_gaveta_ausencia.py:117`, `app/ponto/tests/test_drawer_ausencia_no_molde.py:223-229`.
+- Gravações, migrations, menu superior, textos visíveis e `app/ponto` fora de teste respeitam o diff fornecido. A exclusividade da gaveta falha no bloqueio GPS. Conferência contra o commit-base sem `.git` [nao verificado]. [nao verificado]
+
+**Fila nova**
+
+1. Exercitar Tab real e conferir foco após POST. `app/ponto/tests/test_smoke_gaveta_ausencia.py:54,74`.
+2. Exercitar a gaveta pelo caminho natural da Gestão da Folha na casca do aplicativo. `app/templates/folha/_gestao_lista.html:36`.
+3. Aferir a busca de arquivados, cujo callback preexistente escreve no corpo global sem conferir abertura. `app/templates/chamados/partials/_meus_arquivados.html:59-62`.
+
+## 31/12 17:58 · sessao e8cf59de8ef0 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: abrir terceira volta | onde: CLAUDE.md:214 [nao verificado]
+
+- A terceira volta, limitada a uma linha de teste, está autorizada. O teto de linhas permanece (anexo x_1_aval.txt:4-8, CLAUDE.md:277-281). [nao verificado]
+- A prova isolada, a leitura e a opção (b) às 18:35 conferem com o aval (anexo x_1_aval.txt:5-6).
+- O prazo das 19:10, a ordem do c68 e a janela sem trabalho pesado na VM estão respeitados (anexo x_1_aval.txt:9-10).
+- O rito de mão dupla e o deploy em ato único conferem (.claude/skills/cura-e-selos/SKILL.md:55-57, app/docs/LEIS.md:135).
+
+**Observações**
+
+1. Na opção (b), registrar expressamente no RELATO que as cinco afirmações ficam inteiras na peça 3, sem gastar seu teto (anexo x_1_aval.txt:6-8,11).
+2. Os dois `certo=NAO` continuam sem crédito até a explicação no RELATO (anexo x_1_aval.txt:7).
+3. Exigir bateria verde, árvore certificada e conferência do laudo pela sessão (.claude/skills/suite-e-pistas/SKILL.md:22-27, .claude/skills/raias-e-pouso/SKILL.md:41-48).
+4. A tabela antes/depois e as fotos do PRONTO original estão [nao verificado] (app/docs/CORTES.md:4608).
+5. O commit `1a7b432bd0` e o registro dos dois avais mais recentes estão [nao verificado]. A cópia disponível já apresenta a busca geral de `hx-include` na linha 37 (app/chamados/tests/test_contract_filtros_painel.py:37).
+
+Segue a fila, nas condições do aval (anexo x_1_aval.txt:17).
+
+## 31/12 17:56 · sessao 50f69113b375 · UNIFORMES · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 0 | proximo: devolver a Ronald para restaurar as provas | onde: app/colaboradores/tests/test_smoke_uniformes.py:158
+
+**Bloqueios**
+
+1. A prova dos 60 pedidos continua ausente. O navegador recebe dois pedidos. Permanecem sem conferência as 60 linhas visíveis, o bloco atravessando a posição 50, a soma dos `rowspan` e a autoria. `app/colaboradores/tests/test_smoke_uniformes.py:158-177`.
+2. A prova do endereço legado continua ausente. O teste confere a origem pelo Referer e o smoke confere formulário, filtros e Separar. Falta conferir `next=/` e a propagação pelas pílulas e pela gaveta. `app/colaboradores/tests/test_uniformes.py:350-369` e `app/colaboradores/tests/test_smoke_uniformes_pessoa.py:36-44`.
+
+**Contagem e produto**
+
+- A visita adicional aquece o cache de pautas, cuja chave depende do usuário e cuja carga independe dos pedidos. Não esconde crescimento por pedido no caminho de leitura de Uniformes. `app/pautas/context_processors.py:23-33` e `app/colaboradores/services/uniformes.py:231-253`.
+- Continua exigida igualdade exata de consultas para 500 pedidos no serviço e 502 na tela. `app/colaboradores/tests/test_uniformes.py:257-276`.
+- A correção para `assertTemplateNotUsed` está presente. `app/colaboradores/tests/test_uniformes.py:353`.
+- O produto de Uniformes coincide com a peça anterior nos pontos conferidos. As duas correções são de teste. `app/colaboradores/tests/test_uniformes.py:257-258,353`.
+- Teto por adições de Uniformes **54/70 produto e 120/120 teste** (13+57+26+24). Contagem dos anexos. Comparação independente contra a base [nao verificado]. [nao verificado]
+- O placar corrigido ainda apresenta somente o resultado do mutante u2. Suíte corrigida completa [nao verificado]. [nao verificado]
+
+**Proibido** — conferência da peça fornecida.
+
+- Migration: nenhuma prevista. Motivo já existente. `app/colaboradores/models.py:1183`.
+- Passo, prazo, direito e aviso: mecanismos preservados. `app/colaboradores/services/uniformes.py:38-65,134-218`.
+- Separação coletiva: ausente. `app/templates/colaboradores/uniformes/lista.html:30-32`.
+- Template base, app nativo, service worker, `ponto/`, `folha/` e `escala/`: nenhuma alteração de Uniformes nos anexos. Comparação contra a base [nao verificado].
+- Fotos antes/depois, preservação dos nove pedidos reais e aviso de publicação [nao verificado].
+
+## 31/12 17:53 · sessao 93f692c0402f · SMOKE-CONTAS-SETORES-INTERMITENTE · construtor · origem=Code
+
+RESUMO: achado | proximo: Code verificar 12 rodadas e mutante | onde: app/core/tests/test_smoke_contas_setores.py:282
+
+- **R-1.** Os retornos de `redefinir` e `exigir` disparam GETs da lista (`app/templates/core/config/contas_setores.html:180`). O primeiro pode acender `listaAtualizada` prematuramente (`app/core/tests/test_smoke_contas_setores.py:284`).
+- **R-2.** A espera verifica `htmx-request` antes de instalar o listener e antes do logout, exigindo também a atualização da lista (`app/core/tests/test_smoke_contas_setores.py:282`, `:292`).
+- **R-3.** Prazo e conferências preservados (`app/core/tests/test_smoke_contas_setores.py:178`, `:293`, `:294`, `:324`).
+- **R-4.** A mesma espera protege o reload (`app/core/tests/test_smoke_contas_setores.py:247`). As demais navegações ocorrem em páginas distintas da configuração de contas (`:194`, `:199`, `:211`).
+
+**Teto:** 4 linhas inseridas, 1 removida, um arquivo. Zero alterações no produto.
+
+**Mutante proposto:** suprimir `atualizarLista` quando `aposentada` for verdadeira (`app/templates/core/config/contas_setores.html:180`). O teste deverá falhar pelo prazo da gravação (`app/core/tests/test_smoke_contas_setores.py:182`).
+
+Diff conferido. Resultado 12/12 e RED do mutante [nao verificado].
 
 ## 31/12 17:50 · sessao 7b66e0fdf9a8 · PILULA-UMA-MEDIDA · construtor · origem=Code
 
@@ -448,195 +550,4 @@ O comando indicado apurou 170 linhas de produto já na BASE, divergindo das 74 i
 
 Diff entregue na cópia, sem commit. `git diff --check` limpo. Suíte e execução dos mutantes [nao verificado]. [nao verificado]
 
-## 31/12 17:17 · sessao 9a0f10a793a9 · O280 · verificador · origem=Code
-
-RESUMO: verde | fila 7 | proximo: RED-CERTO e conferência da fatia 7 | onde: app/ponto/calculador/intrajornada.py:35
-
-**Contas à mão** na ordem trabalho/devido/gozado/suprimido/indenizado/devolução, com base integral autorizada e cadastro válido.
-
-1. **Bloqueio anterior curado.** Até 240 minutos o piso é zero e a linha alterada zera o devido independentemente do cadastro. app/escala/models.py:21; app/ponto/calculador/intrajornada.py:35.
-   - 08:00–11:00 = 180/0/0/0/0/0, causa vazia.
-   - 08:00–12:00 = 240/0/0/0/0/0, causa vazia.
-   - 08:00–12:01 = 241/60/0/60/60/60, causa vazia.
-   - 06:44–09:30 = 166/0/0/0/0/0, causa vazia.
-   - 09:03–12:40 = 217/0/0/0/0/0, causa vazia.
-   - Todas calculadas por app/ponto/calculador/intrajornada.py:25-46 e :74-88. Execução nos dois dias reais [nao verificado].
-
-2. **Escala não marcada.** Os quatro casos até 240 minutos têm os mesmos números e causa vazia. Aos 241, sem confirmação de pausa, dá 241/60/0/60/None/None, causa «pré-assinalação sem confirmação». app/ponto/calculador/intrajornada.py:35-44 e app/ponto/calculador/pausa_janela.py:130-135.
-
-3. **Demais contas preservadas**, com causa vazia nas hipóteses abaixo.
-   - 08:00–14:00, cadastro zero = 360/15/0/15/15/0. Cadastro 60 = 360/60/0/60/60/60. app/ponto/calculador/intrajornada.py:27-46 e :83-84.
-   - 08:00–17:00, pausa batida de 30 = 510/60/30/30/30/30. Sem pausa, marcada = 540/60/0/60/60/60. app/ponto/calculador/intrajornada.py:25-46 e :83-84.
-   - Pausa de 60 = 480/60/60/0/0/0. De 50 = 490/60/50/10/0/0. De 49 = 491/60/49/11/11/11. app/docs/LEIS.md:80 e app/ponto/calculador/intrajornada.py:83-84.
-   - Cadastro e declarado de 90, convenção de mínimo 60, sem pausa e marcada = 540/90/0/90/90/90. Com pausa batida de 30 = 510/90/30/60/60/60. app/ponto/calculador/intrajornada.py:28-46 e :84.
-   - SDF cadastrado, sem pausa = 540/60/0/60/0/0. Sem reconhecimento SDF, marcada = 540/60/0/60/60/60. app/docs/LEIS.md:81 e app/ponto/calculador/intrajornada.py:40-46.
-
-4. **Dia partido 08–11 e 15–18.** O piso é por identidade da jornada. Duas jornadas comprovadas dão 360/0/0/0/0/0. Uma única identidade, cadastro 60 e vão ausente das pausas julgadas dá 360/60/0/60/60/60 na marcada. Pela porta atual sai 360/None/None/None/None/None, causa «identidade da jornada indisponível». app/ponto/calculador/intrajornada.py:17-27 e :59-73, app/ponto/management/commands/diff_calculador.py:92.
-
-5. **Pausa batida em dia curto.** Exemplo 08–12, pausa reconhecida de 30 minutos = 210/0/30/0/0/0, causa vazia. O gozo permanece registrado e sai do trabalho. app/ponto/calculador/pausa_janela.py:29-34 e app/ponto/calculador/intrajornada.py:25-37.
-
-6. **Fatia 7.** A devolução recebida passa de 60 para zero na marcada e de indeterminada para zero na não marcada. Correto pela regra. app/ponto/calculador/intrajornada.py:35-44 e :84. `noturno.py` ausente nesta cópia. Resposta concreta da fatia 7 [nao verificado].
-
-7. **Testes.** B01 agora roda três configurações, todas com o esperado correto de 240/0/0/0/0/0. A resposta já estava escrita em app/docs/PROMPTS.md:4201. B02–B04 foram preservados. Há 240 exatos em app/ponto/tests/test_v3_intrajornada_julgada.py:49-59. Os 241 estão na bateria da fatia 3, app/ponto/tests/test_o280_bateria_da_lei.py:6672, mas faltam na fatia 6. Execução e mutantes [nao verificado].
-
-8. **Proibido e teto.** Pelos patches fornecidos, 92/94 linhas de produto e 170/170 de teste, saldo zero na volta. Motor v2, escala e folha fora dos patches. A única chamada extrateste encontrada é app/ponto/management/commands/diff_calculador.py:92, protegida por app/ponto/tests/test_s5b_porta_unica.py:66-82. Identidade do commit e comparação independente por Git [nao verificado], pois a cópia não contém `.git`.
-
-**Fila**
-
-- F1. Descanso entre blocos da mesma jornada ausente do gozo. Conferir obrigatoriamente na fatia 7. app/ponto/calculador/intrajornada.py:26 e app/ponto/tests/test_o280_bateria_da_lei.py:3959.
-- F2. Possível duplicação da devolução entre jornadas. app/ponto/calculador/intrajornada.py:84.
-- F3. Tolerância de 600 segundos duplicada. app/ponto/calculador/intrajornada.py:83 e app/ponto/motor_calculo_v2.py:69.
-- F4. Reconhecimento futuro do cadastro SDF. app/ponto/calculador/intrajornada.py:72.
-- F5. Composição e repetição das causas. app/ponto/calculador/intrajornada.py:61-87.
-- F6. Não marcada sem pausa cadastrada acima de seis horas indeniza sem aviso de cadastro. app/ponto/calculador/intrajornada.py:35-46.
-- F7. Cobrir 241 minutos na fatia 6 e afirmar explicitamente causa vazia no B01. app/ponto/tests/test_v3_intrajornada_julgada.py:49-57.
-
-Nenhum bloqueio demonstrado nesta volta da fatia 6 pelos critérios do CLAUDE.md:166-173.
-
-## 31/12 17:16 · sessao c9aa7dc7b883 · INTERVALO-PELO-ADMIN · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 3 | proximo: registrar a conferência verde e seguir para o RED | onde: app/docs/CORTES.md:3750
-
-**Item 1 — INTERVALO**
-
-- Construção autorizada pelo x_2:1. Opção (a), teto de 370/290 e duas voltas confirmados pelo x_1:1 e x_4:1, conforme os anexos raspados.
-- Botão, Desfazer, tolerância e limite de 120 minutos conferem. (app/docs/CORTES.md:3750; app/docs/LEIS.md:80)
-- A conferência por minuto cabe no comando existente. Competência entregue ou paga encaminha o conflito ao DP, conforme o contrato. (app/config/crons.py:454; app/folha/services/competencia_paga.py:23-63)
-- O rito corrigido respeita a inteira verde antes do opus final e o pouso num ato só. (.claude/skills/cura-e-selos/SKILL.md:50-54; app/docs/LEIS.md:135)
-
-**Item 2 — MODELO-DA-CASA**
-
-- As três decisões correspondem ao x_1 raspado. Registrar o Painel como aprovado atende à trava vigente. (app/docs/LEIS-UI.md:216-222)
-
-**Observações**
-
-1. O recorte da competência 12 em diante é compatível com a parada respondida. A vigência literal está [nao verificado].
-2. A conferência deve alcançar exclusivamente pares confirmados pelo admin. Já existem outros produtores de `is_intervalo`. (app/ponto/services/veredito_celula.py:470,619)
-3. Os avais posteriores e a conclusão dos dossiês na cópia estão [nao verificado]. Foram considerados os anexos raspados fornecidos.
-
-**Não falta nova palavra do Ronald para o item 1**, pelo aval literal fornecido e pelas competências técnicas da sessão. (.claude/skills/paradas-e-avais/SKILL.md:39-44; x_1:1; x_2:1)
-
-## 31/12 17:16 · sessao ef04d916d38f · UNIFORMES · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão validar os smokes | onde: app/colaboradores/tests/test_smoke_uniformes.py:23
-
-**Acertos entregues**
-
-- T-1 — seleção pelo rótulo `.rot-parado`. `test_smoke_uniformes.py:23`
-- T-2 — CSS da cópia via `override_settings`. `test_smoke_uniformes.py:76`
-- T-3 — normalização dos espaços e quebras do cartão. `test_smoke_uniformes_pessoa.py:27`
-- T-4 — filtro exclusivo da imagem falsa, preservando os demais erros. `test_smoke_uniformes_pessoa.py:104`
-- T-5 — `enviar` compactado de sete para três linhas. `test_smoke_uniformes.py:70`
-
-**Teto do acerto inteiro**
-
-| Arquivo de teste | Antes | Depois | [nao verificado]
-|---|---:|---:|
-| test_smoke_uniformes.py | 13 | 13 |
-| test_smoke_uniformes_pessoa.py | 57 | 57 |
-| test_uniformes.py | 26 | 26 |
-| test_uniformes_pessoa.py | 24 | 24 |
-| **Total** | **120** | **120** |
-
-Contagem conferida pelo `git diff --numstat` contra `6a41a8ed`. Produto nesta volta: zero linhas.
-
-**Conferências de `enviar`**
-
-| Conferência | Antes | Depois |
-|---|---|---|
-| Padding e tamanho da fonte | Sim | Sim |
-| Botão desabilitado | Sim | Sim |
-| Formulário em requisição HTMX | Sim | Sim |
-| Indicador presente | Sim | Sim |
-| Altura da linha preservada | Sim | Sim |
-| Indicador visível | Sim | Sim |
-| Redirecionamento aguardado | Sim | Sim |
-
-Equivalência textual confirmada, desconsiderando espaços e quebras de linha. `test_smoke_uniformes.py:70–72`
-
-**Mutantes para o Code**
-
-- T-1 — restaurar a busca pelo texto inteiro do botão.
-- T-2 — retirar o `override_settings`.
-- T-3 — restaurar a comparação sem normalização.
-- T-4 — restaurar a comparação da lista integral de erros.
-
-Sintaxe Python conferida nos dois arquivos. Diff entregue na cópia, sem commit. Resultado de navegador e RED dos mutantes [nao verificado]. [nao verificado]
-
-## 31/12 17:15 · sessao c53ad38d883b · O280 · construtor · origem=Code
-
-RESUMO: verde | proximo: certificação pelo Code e opus | onde: app/ponto/calculador/noturno.py:151
-
-### Decisões cumpridas
-
-- **J-1** — Consulta ao juiz com as demais condições na ordem original. `app/ponto/calculador/noturno.py:151`
-- **J-2** — Import em ordem alfabética. `app/ponto/calculador/noturno.py:10`
-- **J-3** — Removida a variável intermediária `identidade`. `app/ponto/calculador/noturno.py:131`
-- **J-4** — Preservada a causa literal `'cadastro: folga-feriado 12x36 com cláusula de dobra'`. `app/ponto/calculador/noturno.py:152`
-- **J-5** — Equivalência demonstrada pela tabela abaixo.
-
-### Equivalência ciclo a ciclo
-
-`CICLOS_FERIADO_SIMPLES = frozenset({'12x36'})`, conforme `app/ponto/motor_calculo_v2.py:4118`. O juiz consulta esse conjunto em `app/ponto/calculador/regras.py:340-341`.
-
-| Ciclo do cadastro | Pergunta anterior | Pergunta nova |
-|---|---|---|
-| `12x36` | True | True |
-| `semanal` | False | False |
-| `24x48` | False | False |
-| `5x2` | False | False |
-| `6x1` | False | False |
-| `personalizado` | False | False |
-| `intermitente` | False | False |
-| `''` | False | False |
-| `None` | False | False |
-
-Ciclos do cadastro conferidos em `app/escala/models.py:82-100`.
-
-### Teto
-
-| Medida | Antes | Depois |
-|---|---:|---:|
-| Linhas de `noturno.py` | 160 | 160 |
-| Inserções no diff | 0 | 3 |
-| Remoções no diff | 0 | 3 |
-
-`git diff --check` sem apontamentos. Único arquivo alterado: `app/ponto/calculador/noturno.py`.
-
-### Dois defeitos para plantar
-
-**1. Restaurar a pergunta fora da autoridade.**
-
-Em `app/ponto/calculador/noturno.py:151`, trocar:
-
-```python
-not feriado_em_dobra_do_ciclo(c.ciclo)
-```
-
-por:
-
-```python
-c.ciclo=='12x36'
-```
-
-RED esperado em `app/ponto/tests/test_contract_juiz_feriado.py:49`, pelo padrão de `app/core/juizes.py:1452`.
-
-**2. Inverter a polaridade do juiz.**
-
-Na mesma linha, trocar:
-
-```python
-not feriado_em_dobra_do_ciclo(c.ciclo)
-```
-
-por:
-
-```python
-feriado_em_dobra_do_ciclo(c.ciclo)
-```
-
-RED esperado em `app/ponto/tests/test_v3_noturno_dos_julgados.py:128-140`, pela perda da causa contendo `'cadastro'` no caso 12x36.
-
-**Entrega:** diff na cópia, sem commit. Zero testes novos. Suíte e mutantes [nao verificado], conforme execução reservada à sessão. [nao verificado]
-
-_2648 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2652 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
