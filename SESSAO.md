@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 30/12/2026 20:54:11.** Transcript: `dba740bd-ea99-45fe-bbee-3bd2ce21be48.jsonl` (29.7 MB). Acoes na janela: **705**.
+**Medido em 30/12/2026 20:59:32.** Transcript: `dba740bd-ea99-45fe-bbee-3bd2ce21be48.jsonl` (29.8 MB). Acoes na janela: **707**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 20:55:31 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 60 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date +%H:%M:%S; uptime` |
+| 20:55:30 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 60 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date +%H:%M:%S; uptime` |
 | 20:50:24 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 60 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date +%H:%M:%S; uptime; O=$(ls ...` |
 | 20:50:17 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M:%S; D=logs/CENTRAL-DE-ACAO-LISTA-F5/c61; for p in 2663741 2811345 1958294; do echo "$p $(tr '\0' ' ' < /proc/$p/cmdline) \| filhos: $(pgrep -P $p -a \| tr '\n' ';') \| fds: $(ls -l /proc/$p/fd 2>/dev/null \| grep -oE '[^ ]*(\.lock\|\.vez)$' \| tr '\n' ' ')"; done cat > $D/vez.sh <<'E' #!/bin/bash # vez das vagas depois da bateria do c60: o conserto do texto ...` |
 | 20:50:06 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M:%S; for f in RETRATO-POR-EVENTO/construtor_1 ESMERIL-DA-FABRICA/construtor_b4 VINCULAR-UI/construtor_p1c CENTRAL-DE-ACAO-LISTA-F5/construtor_txt8 O280/construtor_f3c; do echo "=== $f"; cut -c1-330 logs/$f/lanca.sh \| sed -n '5,40p'; done; cat logs/vagas/vaga.*.json \| cut -c1-300` |
