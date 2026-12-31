@@ -1,7 +1,92 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 08:29** · publicado em **31/12/2026 08:30** (UTC-3)
+> Ultima resposta processada: **31/12/2026 08:34** · publicado em **31/12/2026 08:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 08:34 · sessao 6ea8203d2008 · VINCULAR-UI · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED, mutante e suite | onde: app/templates/colaboradores/vincular.html:12
+
+- V-1: `position:relative` aplicado à caixa da tabela. [nao verificado]
+- V-2 a V-4: medida da página nas duas larguras, espera de até 5 segundos e diagnóstico por medida (`app/colaboradores/tests/test_vincular_linha.py:50`).
+- Mutante: remover `position:relative`. Esperado: falha na medida `pagina` (`app/colaboradores/tests/test_vincular_linha.py:69`).
+- Teto: produto **1/2**, teste **3/4**. `git diff --check` limpo. [nao verificado]
+- RED escrito antes da cura. Execução e certificação pela sessão [nao verificado].
+
+LEI-AKITA: origem=app/templates/colaboradores/vincular.html:12, testemunha=.vinc-table-wrap, RED=app/colaboradores/tests/test_vincular_linha.py:69, quem-mais-le=só esta tela, juizes novos=0, padrao=n/a (medida).
+
+## 31/12 08:34 · sessao 40db232db745 · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 3 | proximo: corrigir carga em lote, conservação das pausas, cobertura das pontas e propagação da dúvida | onde: app/ponto/calculador/dia_e_pares.py:104
+
+### Bloqueios — CLAUDE.md:166-171
+
+1. **Consultas crescem por pessoa e dia.** A certeza da escala consulta novamente o vínculo e carrega assinaturas por colaborador. O teste substitui essa autoridade por um mock. A propriedade obrigatória do lote não foi cumprida. `app/escala/services/escala_certa.py:31-47`, `app/ponto/tests/test_o280_bateria_da_lei.py:6625`
+2. **Regressão da fatia 3.** Cadastro 08h–22h, vão partido 12h–16h e segunda pausa 18h–19h. Pares 08h09–12h e 16h–22h, sem confirmação da segunda pausa. A guarda nova pula toda a verificação de pausa. Publica 591 minutos reais e desconto zero, embora a segunda pausa esteja indeterminada. `app/ponto/calculador/pausa_janela.py:82-92,132-135`
+3. **Cobertura repetida.** Cadastro partido 08h–12h/15h–19h, pares julgados 15h10–15h40 e 16h–19h. Surgem pontas de atraso 08h–15h10 e 15h–16h. Uma parcial 15h–15h10 cobre os mesmos dez minutos duas vezes. A união protege os períodos de abono, mas não as pontas sobrepostas. `app/ponto/calculador/pontualidade.py:46-75,80-81,129`
+4. **Dúvida escondida pela ausência integral.** Com ausência integral, previsto 480, 240 fechados e outra entrada aberta, a resposta publica teto 240 e causa exclusivamente de ausência integral. A dispensa do desconto é determinada, a parcela descoberta permanece incerta. O retorno antecede a guarda do aberto. `app/ponto/calculador/pontualidade.py:87-105`
+
+### 1. Seis contas pela regra
+
+Cadastro de referência com 480 minutos previstos e tolerância 5/10. `app/docs/LEIS.md:113`, `app/docs/PROMPTS.md:3636`
+
+| Caso | Conta manual | Resposta por leitura do código |
+|---|---|---|
+| Atraso 5min59s | 359/60 = 5,9833 min | Atraso integral de aproximadamente 5,9833. `pontualidade.py:42-43,123-140` |
+| Entrada +6, saída −5 | 6+5=11, teto 11 | Atraso 6, antecipada 5. `pontualidade.py:123-140` |
+| 11 numa ponta | 11 excede ambos os limites | Desconto integral de 11. `pontualidade.py:123-140` |
+| Par repetido, atraso 9 | 231+210=441, teto 39 | Atraso 9, antecipada zero. `pausa_janela.py:100`, `pontualidade.py:86,94,136` |
+| Abono com período e crédito solto | A25−15−8=2. S40−30=10 | Atraso 2, antecipada 10. `pontualidade.py:128-142` |
+| Entrada 20 antes, saída normal | Real 500, trabalho 480, fora 20, teto zero | Atraso e antecipada zero. `pausa_janela.py:115-126`, `pontualidade.py:136` |
+
+### 2–6. Fronteiras da conta
+
+- **Tolerância.** Zero, `None` e vazio usam 5/10. Maior, como 8/12, vale integralmente. Um positivo inferior ao piso também seria usado pelo cálculo, mas a porta de cadastro o rejeita. `pontualidade.py:123`, `app/core/models.py:84-87`, `app/core/views_config.py:319-339`
+- **Folga incerta.** Conserva os 240 minutos do exemplo, base HE zero com causa `escala incerta`, desconto indeterminado. O 100% ainda não é calculado por esta porta. `pausa_janela.py:63,73-74,114-126`, `pontualidade.py:86-105`
+- **Virada.** A entrada continua no trabalho do turno que cruza. No caso 08, real 540, publicado 520 e fora 20. O teto usa diretamente 540. A nova guarda das pausas, entretanto, cria o bloqueio 2. `pausa_janela.py:84,118-126,143-147`, `pontualidade.py:136` [nao verificado]
+- **Aberto, relâmpago e L-084.** As situações reconhecidas produzem desconto `None` com causa. Há as exceções dos bloqueios 2 e 4. `pontualidade.py:87-105`
+- **Dia misto.** O caso testado fica pendente. A classificação continua diária, e dois blocos internos ao envelope de um turno partido podem passar pela guarda sem atribuição individual comprovada. `diff_calculador.py:82`, `pontualidade.py:114-117`
+- **Créditos.** Dois créditos soltos de 3 e 5 somam 8 e abatem até o atraso residual. Abono que atravessa o marco cobre somente a interseção com a ponta. A exceção de sobreposição está no bloqueio 3. `pontualidade.py:31-37,74-75,141`, `app/ponto/services/credito_parcial.py:86-97`
+- **Ausência integral com dia fechado.** Real 450, desconto zero, parcela descoberta 30, conforme a regra. `app/docs/CORTES.md:890`, `pontualidade.py:90-93`
+
+### 7. Consultas e alcance
+
+Cadastro tem prova escrita de seis consultas, pares de sete, créditos de duas e cálculo puro de zero. A classificação real introduz o crescimento apontado no bloqueio 1. `app/ponto/tests/test_v3_cadastro_por_dia.py:130-131`, `app/ponto/tests/test_o280_bateria_da_lei.py:6619,6641,6833`
+
+A porta nova tem chamador exclusivo no ramo de comparação. A lavratura lateral continua usando `insumos_do_calculador` e `rubricas_por_dia`, sem campo novo. Folha, tela, PDF e TXT têm impacto estático zero pelo caminho novo. Impacto executado [nao verificado]. `diff_calculador.py:78-94`, `app/ponto/services/fechamento.py:1525-1554`
+
+### 8. Decisões
+
+| Decisão | Veredito |
+|---|---|
+| P-1 | Cumprida. `diff_calculador.py:80-94` |
+| P-2 | Cumprida para cadastro válido. `pontualidade.py:123-128` |
+| P-3 | Parcial, pela geometria do bloqueio 3. `pontualidade.py:46-71` |
+| P-4 | Não cumprida integralmente, bloqueio 3. `pontualidade.py:74-75,129` |
+| P-5 | Parcial, bloqueio 2. `pausa_janela.py:82-92,118-126` |
+| P-6 | Classificação repassada, carga em lote incompleta. `dia_e_pares.py:102-105` |
+| P-7 | Não cumprida integralmente, bloqueios 2 e 4. `pontualidade.py:90-105` |
+| P-8 | Cumprida. `app/ponto/services/credito_parcial.py:86-97` |
+| P-9 | Autoridades existentes reutilizadas. A classificação por bloco continua sem autoridade suficiente. `pontualidade.py:46-71,114-117` |
+| P-10 | Parcial. Guarda geométrica insuficiente para certificar todo dia misto. `pontualidade.py:114-117` |
+| P-11 | Cumprida nos gabaritos escritos B07, B14 e B15. `test_o280_bateria_da_lei.py:6861,6894,6900` |
+| P-12 | Cumprida para chamadas diretas e apelidos de importação. `test_s5b_porta_unica.py:38-44,76-95` |
+
+**Proibido do aval:** v2, fechamento, espelho e folha ausentes do diff fornecido; troca de pagador e gravação em competência entregue ausentes da porta nova; DIA e fatia 8 ausentes do diff; sem exceção por pessoa, nome de colaborador, CPF ou migration introduzidos. Lei nova não identificada, ressalvados os defeitos acima. `diff_calculador.py:67-94`. Identidade Git e impacto efetivo [nao verificado].
+
+### 9. Provas
+
+Gabaritos B01–B20 literais, com propriedades de idempotência, soma e independência de outro dia. Caso 08 corrigido pela L-097, com afirmação adicional dos 540 reais e 20 fora. Selo alcança inclusive o calculador antigo e `from ... import ... as ...`. `test_o280_bateria_da_lei.py:6664,6772,6830-6921`, `test_s5b_porta_unica.py:76-95`
+
+Tetos declarados no anexo de 180/180 e 200/200. RED executados, dez mutantes, suíte inteira e prova do dinheiro [nao verificado]. [nao verificado]
+
+### Fila
+
+1. Cobrir tolerância positiva inferior ao piso em cadastro legado. `pontualidade.py:123`
+2. Completar prova da recusa vencida pelo carregador real, pendente do laudo da fatia 3. `dia_e_pares.py:85-93`
+3. Acrescentar fronteiras de segundos, abono atravessando marco e duas parciais sem período aos testes. `test_o280_bateria_da_lei.py:6839-6878` [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 08:29 · sessao 8c7b310404e5 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
 
@@ -1141,76 +1226,4 @@ Com a classificação sugerida, são 35 fichas e 55 lugares, dos quais 34 ainda 
 
 Todas as provas e detalhes de implementação foram encaminhados ao agente principal. Nenhum arquivo foi alterado. [nao verificado] quanto ao hash Git.
 
-## 31/12 08:03 · sessao 4365a002e9ad · O280 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 3 | proximo: fechar brief e abrir construtor | onde: app/docs/LEIS.md:117
-
-- O corte Ronald escolhe exatamente a opção (a) oferecida na pergunta. (anexos x_1:1 e x_2:1)
-- Fatia 4: a causa única respeita a autoridade da juíza da escala. (app/escala/alimentacao.py:299-306)
-- Fatia 3: a segunda permissão nominal foi autorizada expressamente, preservando o predicado da L-097 e a rejeição de leitores adicionais. (anexo x_2:1; app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:549-557)
-- O teto conjunto de 5 linhas de produto, 20 de teste e uma volta corresponde ao aval. (anexo x_1:1) [nao verificado]
-- A sequência 5, 6 e 7 corresponde à opção escolhida, mantidas as condições de abertura do segundo bloco. (anexos x_1:1 e x_3:7)
-- O rito proposto respeita a L-110, a mão única e os portões de pouso. (app/docs/LEIS.md:138; app/docs/CORTES.md:3901-3908; .claude/skills/raias-e-pouso/SKILL.md:17-19)
-- Observação 1 — A prova do dinheiro inclui a mesma hora nas duas rodadas e a medida de desempenho da batida e do recálculo. (app/docs/CORTES.md:3902)
-- Observação 2 — Os avais mais recentes foram conferidos pelo texto fornecido. Seu registro na cópia está [nao verificado].
-- Observação 3 — Código final das fatias, contagem efetiva do diff, plantios, suíte e igualdade financeira [nao verificado]. [nao verificado]
-
-## 31/12 07:59 · sessao e5e50d000649 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
-
-RESUMO: achado | proximo: consolidar os destinos e medir os casos divergentes | onde: app/docs/RELATO.md:4523
-
-**24 lugares nas 14 fichas solicitadas, mais 1 da NK30.** A contagem considera os sítios R dos laudos antigos. `x_4_p0_c15.md:142,153,156,161,163,166-168,178,180,182-183,186,188-189`.
-
-Os anexos foram fornecidos no corpo do pedido. A numeração de suas linhas foi reconstruída pela sequência das tabelas [nao verificado] quanto à numeração física. As referências ao código correspondem à cópia examinada.
-
-**Sonda:** o material fornecido contém laudos anteriores, mas faltam os registros cadastrais necessários para contar pessoas e dias nas competências 12/2026 e 01/2027. As medidas produtivas permanecem [nao verificado]. Os casos abaixo são contraprovas sintéticas derivadas do código.
-
-## Mapa dos lugares
-
-| Ficha e quantidade histórica | Lugar atual e destino | Juiz, tela e pagamento | Caso e condição para a sonda | Dona e tamanho estimado |
-|---|---|---|---|---|
-| NC4 — 1/3. `x_4:182` | **AINDA REFAZ**. `app/chamados/management/commands/validar_classe_a.py:41` | `classe_do_lote`, `app/chamados/services/validacao.py:1502-1545`. Comando que valida respostas após trava e pode repercutir na apuração. `validar_classe_a.py:124-133` | Resposta do tipo escolha, afirmativa, com projeção de ato. O juiz genérico dá A e o específico do lote dá C. Condições `c = classificar_resposta_validacao(q)` e `if k == CLASSE_A:` em `validar_classe_a.py:41,81`. Pessoas e dias. Faltam perguntas, respostas e projeções. | Sem dona localizada [nao verificado]. 5–10 linhas estimadas. |
-| FE09 — 1/1. `x_4:142` | **AINDA REFAZ**. `app/ferias/services.py:695-696` | `AgendamentoFerias.pode_cancelar_admin` e `pode_corrigir_concluida`, `app/ferias/models.py:346-357`. Tela de férias, correção administrativa, com efeito sobre reserva e ausências. `app/templates/ferias/_secao_colab.html:161-163`, `app/ferias/services.py:697-706`. Efeito indireto na folha, `app/folha/export.py:268-275`. | Agendamento concluído de 01/12/2026 a 15/12/2026 passa pela guarda da tela. Antes da trava, uma correção concorrente muda as datas para janeiro e o estado para agendado. A porta ainda admite o cancelamento. `recusa = AgendamentoFerias.RECUSA_ESCRITA if permitir_concluido else AgendamentoFerias.RECUSA_CANCELAMENTO`, `services.py:695`. A união das duas guardas dá igual nos quatro estados válidos. A divergência está na rota específica sob concorrência. `app/ferias/views.py:439-452,533-542`, `app/ferias/services.py:724-746`. Pessoas e dias. Faltam estados e sequência dos atos. | FERIAS-2X-FILA, `app/docs/BACKLOG.md:2584`. 3–6 linhas estimadas [nao verificado]. |
-| NK25 — 1/1. `x_4:183` | **AINDA REFAZ**. `app/folha/pdf_export.py:86-101` | `_catalogo_inequivoco`, `app/folha/rubricas.py:11-14`. PDF do histórico de exportações e da folha. `app/folha/views.py:961-979`. PDF informativo. Utilização externa do TXT [nao verificado]. | Código 270 com descrições distintas A e B, rubrica ativa sem FK e uma linha no TXT com esse código. O juiz recusa a associação, mas o PDF escolhe uma descrição. `if r.catalogo_id:` e `return _cat.get(str(r.codigo_fopag).strip().lstrip('0') or '0', '')`, `pdf_export.py:91,93`. Pessoas. Faltam catálogo, associações e linhas do TXT. | Sem dona localizada [nao verificado]. 5–12 linhas estimadas. |
-| NK31 — 1/1. `x_4:189` | **AINDA REFAZ**. `app/core/services/aplicacao_convencao.py:51-64` | `_aplicacao_vigente`, `app/core/regua_cct.py:237-281`. Configurações de aplicações de convenção, `app/templates/core/config/aplicacoes.html:67-71,84`. Tela informativa de cadastro. A apuração utiliza a régua em `regua_cct.py:404-432`. | Duas aplicações ativas de convenções distintas na mesma empresa e praça. Uma vigente em dezembro e janeiro e outra vencida em 30/11/2026. A tela acusa empate e o juiz encontra uma aplicação vigente. `if not linha.ativo:` e `return {k: v for k, v in por_nivel.items() if len(v) > 1}`, `aplicacao_convencao.py:61,64`. Pessoas. Faltam aplicações e vínculos. A competência de referência da tela também está indefinida. | EMPATES-SEM-VIGENCIA, `app/docs/BACKLOG.md:1830`. 8–15 linhas após definição da referência [nao verificado]. |
-| FE25 — 1/1. `x_4:153` | **AINDA REFAZ**. `app/ferias/views.py:65-75` | `vencendo`, `app/ferias/models.py:257-263`, que consulta `status_de_periodo`, `:99-106`. Lista e PDF de férias. `app/relatorios/services.py:312-321`, `app/templates/ferias/lista.html:63-70`. Informativos. | Em 31/12/2026, período com estado gravado adquirido, saldo 30 e limite de concessão em 29/12/2026. A lista inclui, o juiz considera vencido. `qs = qs.filter(status='adquirido', data_limite_concessao__lte=hoje + timedelta(days=60))`, `views.py:65`. Há também diferença de posto entre lista e PDF, pois o botão encaminha empresa e situação. Pessoas. Faltam períodos, saldos, estados e postos. | Sem dona da lista localizada [nao verificado]. 3–5 linhas estimadas. |
-| IN06 — 1/1. `x_4:166` | **AINDA REFAZ**. `app/templates/inteligencia/index.html:255` | `_filtros`, `app/inteligencia/views.py:48-67`. Painel Inteligência, detalhes e PDF. `index.html:255-272`. Informativos. | Período personalizado de 01/12 a 10/12/2026, com ausência em 15/12/2026. Painel respeita a data final escolhida e o detalhe recebe 31/12. Condição literal `&data_fim={{ hoje\|date:"Y-m-d" }}`, `index.html:255`. O filtro de ausências usa `Ausencia.objects.filter(data__gte=data_inicio, data__lte=data_fim)`, `views.py:88,256`. Pessoas e dias. Faltam consultas realizadas e ausências. | Sem dona localizada [nao verificado]. 4 linhas estimadas entre contexto e template. |
-| NC4 — 2/3. `x_4:182` | **AINDA REFAZ**. `mensageria/nucleo/ferramentas.py:198-218` | `fila_validar_classificada`, `app/chamados/services/validacao.py:1583-1608`. Proposta intermediária da IA. A porta atual recompõe os refs canônicos antes de apresentar e assinar o lote. `app/core/views_ia.py:137-162,195-200`. | 201 perguntas A, com ordem de resposta diferente da ordem dos dias de evento. A seleção dos primeiros 200 pode diferir. `if classe == 'a_obvio':`, `if ref is not None and ref not in refs:` e `'refs': refs[:TETO_LOTE],`, `ferramentas.py:198,200,218`. Pessoas e dias. A divergência do JSON intermediário é demonstrável. Divergência efetiva após a porta atual [nao verificado]. | Sem dona localizada [nao verificado]. 10–25 linhas estimadas. |
-| NC4 — 3/3. `x_4:182` | **AINDA REFAZ**. `mensageria/nucleo/ferramentas.py:1533` | `fila_validar_classificada`, `app/chamados/services/validacao.py:1583-1608`. Chat informa quantidade validável, Central apresenta o lote limitado. `app/chamados/views_cobrar.py:397-414,464-472`. | 201 respostas A no mesmo universo. Chat informa 201 elegíveis e a prévia do lote contém 200. `a = [i for i in itens if i.get('classe') == 'a_obvio']` e `'elegiveis': len(a), 'lote': _rot(a),`, `ferramentas.py:1533,1542`. Pessoas e dias. Faltam respostas e recortes por operador. | Sem dona localizada [nao verificado]. 5–15 linhas estimadas. |
-| IN07 — 1/4. `x_4:167` | **AINDA REFAZ**. `app/inteligencia/views.py:168` | `LinhaTransporte.custo_mensal`, `app/colaboradores/models.py:979-985`. Cartão de custo VT, `app/templates/inteligencia/index.html:207`. Estimativa informativa. | Passagem R$ 0,10, três viagens e 22 dias úteis. Juiz Decimal = 6,60. Fórmula float = 6,600000000000001. `sum(float(lt.valor_passagem) * lt.viagens_dia * dias_uteis for lt in qs_lt)`, `views.py:168`. Pessoas. Faltam linhas de transporte e valores. Diferença monetária após formatação do cartão [nao verificado]. | Sem dona localizada [nao verificado]. 1 linha no sítio e limpeza compartilhada de até 4 linhas estimadas. |
-| IN07 — 2/4. `x_4:167` | **AINDA REFAZ**. `app/inteligencia/views.py:475` | `LinhaTransporte.custo_mensal`, `app/colaboradores/models.py:979-985`. Detalhe do custo VT, `app/inteligencia/views.py:475-481`. Informativo. | Mesmo cadastro da linha anterior. `custo = float(lt.valor_passagem) * lt.viagens_dia * dias_uteis`, `views.py:475`. Divergência numérica bruta. Exibição em duas casas decimais, `:481`. Pessoas. Faltam linhas e valores. | Sem dona localizada [nao verificado]. 1 linha no sítio, com limpeza compartilhada. |
-| H15 — 1/2. `x_4:178` | **AINDA REFAZ**. `app/ponto/management/commands/gerar_celulas.py:128` | `TipoEscala.extra_declarada_do_dia`, `app/escala/models.py:376-390`. Congela DNA da célula. Consumido pelo espelho, `app/ponto/services/espelho.py:750-763`, e pela apuração da HE, `app/ponto/motor_calculo_v2.py:1916-1923`. | **Hoje dá igual sempre**, para uma escala válida e o mesmo dia de trabalho. `_ex_a = int(getattr(te, 'he_extra_antes_min', 0) or 0)`, `gerar_celulas.py:128`, equivale à primeira posição do retorno em `escala/models.py:390`. Pessoas e dias. Nenhum caso divergente demonstrado. | TIPO-DNA-9-CHAVES, cruzamento pelo arquivo, `app/docs/BACKLOG.md:2900`. 2 linhas conjuntamente com o lugar seguinte, estimativa [nao verificado]. |
-| H15 — 2/2. `x_4:178` | **AINDA REFAZ**. `app/ponto/management/commands/gerar_celulas.py:129` | Mesmo juiz, `app/escala/models.py:376-390`. DNA gravado em `app/ponto/portas/celula.py:1691-1704`. Também consumido pelo calendário, `app/colaboradores/services/calendario.py:646-654`. | **Hoje dá igual sempre** para o mesmo domínio. `_ex_d = int(getattr(te, 'he_extra_depois_min', 0) or 0)`, `gerar_celulas.py:129`, equivale à segunda posição do retorno em `escala/models.py:390`. Pessoas e dias. Nenhum caso divergente demonstrado. | TIPO-DNA-9-CHAVES, `app/docs/BACKLOG.md:2900`. Mesmas 2 linhas conjuntas da H15. |
-| NE2 — 1/1. `x_4:180` | **AINDA REFAZ**. `app/escala/services/fase_na_tela.py:25` | `EscalaColaborador.recusa_ancora_futura`, `app/escala/models.py:1205,1229-1239`. Assistente de fase mostra início de turno proposto, `app/templates/colaboradores/partials/_fase_12x36.html:20,27-29`. Tela de cadastro. | **Hoje dá igual sempre** para as mesmas datas válidas. `return max(hoje, data_inicio) if data_inicio else hoje`, `fase_na_tela.py:25`, reproduz literalmente o teto em `escala/models.py:1233`. Pessoas e datas. Nenhum caso divergente demonstrado. | Sem dona. JUIZ-UNICO-DA-ANCORA fechada em `app/docs/BACKLOG.md:1168`. Wizard pousado, `app/docs/RELATO.md:16465`. Uma expressão duplicada. Tamanho integral [nao verificado]. |
-| PA10 — 1/1. `x_4:161` | **AINDA REFAZ**. `app/pautas/views.py:58` | `cancelar`, `app/pautas/services.py:322-339`. Botão de cancelar pauta, `app/templates/core/_copiloto.html:433-440`. Informativo quanto ao pagamento. | **Hoje dá igual sempre** no universo oferecido. `d['pode_cancelar'] = not p.feito_em`, `views.py:58`. A listagem já contém somente pautas próprias e não canceladas, `services.py:368-370`, `app/pautas/models.py:60-64`. Pessoas associadas às pautas [nao verificado]. | Sem dona localizada [nao verificado]. 2–4 linhas estimadas. |
-| IN07 — 3/4. `x_4:167` | **AINDA REFAZ**. `app/inteligencia/views.py:175-176` | Dois respondedores reais, `index` e `api_financeiro`, `views.py:71,460`. Cartão VA e detalhe informativos. `app/templates/inteligencia/index.html:210-216`. Autoridade exclusiva do custo VA [nao verificado]. | **Hoje dá igual sempre** para mesma empresa, mês e fotografia cadastral. `ativos = qs_colab.filter(situacao='ativo', empresa=va.empresa).count()` e `custo_va += float(va.valor_mensal) * ativos`, `views.py:175-176`. O outro lugar aplica os mesmos filtros. Pessoas. | Sem dona localizada [nao verificado]. 2 linhas de fórmula no lugar. Tamanho integral [nao verificado]. |
-| IN07 — 4/4. `x_4:167` | **AINDA REFAZ**. `app/inteligencia/views.py:495-496` | Respondedor correspondente `index`, `views.py:170-176`. Detalhe VA, `views.py:487-505`. Informativo. Autoridade exclusiva [nao verificado]. | **Hoje dá igual sempre** no mesmo universo. `ativos = Colaborador.objects.filter(situacao='ativo', empresa=va.empresa).count()` e `custo = float(va.valor_mensal) * ativos`, `views.py:495-496`. Ambos restringem situação ativa e empresa. Pessoas. | Sem dona localizada [nao verificado]. 2 linhas de fórmula. Tamanho integral [nao verificado]. |
-| IN08 — 1/4. `x_4:168` | **AINDA REFAZ**. `app/inteligencia/views.py:132-142` | `fechamentos_da_competencia_corrente`, `app/ponto/janelas.py:117-133`, responde pelo universo. `index` e `exportar_pdf` respondem pelos totais. Painel Jornada e PDF informativos. `app/inteligencia/views.py:536-553`. | **Hoje dá igual sempre** quanto à soma de inconsistências, na mesma janela e fotografia. Ambos usam `total_inconsistencias=Sum('inconsistencias')`. `views.py:132-137,536-553`. Pessoas. Autoridade exclusiva do total [nao verificado]. | Sem dona. Registros livres TELA-72 a TELA-74, `app/docs/BACKLOG.md:3232-3234`. Tamanho integral [nao verificado]. |
-| IN08 — 2/4. `x_4:168` | **AINDA REFAZ**. `app/inteligencia/views.py:403` | `index`, `views.py:142`, responde pelo alerta. Ambos consultam `fechamentos_da_competencia_corrente`. Cartão e modal Jornada, `app/templates/inteligencia/index.html:191-193`. Informativos. | **Hoje dá igual sempre** no mesmo recorte. `qs_fech = fechamentos_da_competencia_corrente(hoje, empresa_id, horas_extras__gt=10)`, `views.py:403`; painel usa `qs_fech.filter(horas_extras__gt=10).count()`, `:142`. Pessoas. Nenhum caso divergente demonstrado. | Sem dona, `app/docs/BACKLOG.md:3232-3234`. 2–6 linhas estimadas [nao verificado]. |
-| IN08 — 4/4. `x_4:168` | **AINDA REFAZ**. `app/inteligencia/views.py:536-553` | `index`, `views.py:132-141`, responde pelo mesmo total. PDF executivo, `views.py:602-606,656-659`. Informativo. | **Hoje dá igual sempre** para as inconsistências no mesmo recorte. Ambos somam o campo gravado com `Sum('inconsistencias')`, `views.py:132-137,536-553`. Pessoas. Autoridade exclusiva da composição [nao verificado]. | Sem dona, `app/docs/BACKLOG.md:3233`. Tamanho integral [nao verificado]. |
-| CF02 — 1/1. `x_4:163` | **AINDA REFAZ**. `app/config/crons.py:2106-2119` | `corrente`, `app/config/crons.py:1989-2033`. Ensaio da sombra, publicado em `/sombra/bloco.txt`, `bin/sombra.sh:472-480`. Arquivo de conferência. | **Hoje dá igual a ordem relativa** dos 16 elos declarados. `app/config/crons.py:1677-1960,2106-2119`. Um catálogo com descendente do primeiro irmão declarado antes do segundo irmão distinguiria as travessias. `_fim = [x['minuto'] for x in out if x['cmd'] == _enc['gatilho']]`, `crons.py:2110`. Unidade elos. Contagem por pessoa ou dia inaplicável. | Sem dona localizada [nao verificado]. 10–15 linhas estimadas. |
-| IN08 — 3/4. `x_4:168` | **JA CURADO**. `app/inteligencia/views.py:417-428` | Consulta diretamente o juiz da competência e seleciona o campo de DSR já lavrado. `app/ponto/janelas.py:117-133`, `app/ponto/services/fechamento.py:1382`, `app/ponto/models.py:471`. Commit específico da cura [nao verificado]. | — | — |
-| PA03 — 1/2. `x_4:156` | **NAO DEU PARA DIZER**. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:97-142` | Chama `recalcular_fechamento_mes`, `app/ponto/services/fechamento.py:654-658`, para IDs explícitos e competência entregue. A identidade da pergunta com o outro lugar permanece [nao verificado]. | — | — |
-| PA03 — 2/2. `x_4:156` | **NAO DEU PARA DIZER**. `app/escala/folgas.py:1004-1077` | Chama o mesmo recálculo em `:1049-1053`, com universo das folgas editadas e guardas próprias. Equivalência entre universos e cura histórica [nao verificado]. | — | — |
-| NK28 — 1/1. `x_4:186` | **NAO DEU PARA DIZER**. `app/folha/porta_export.py:1413-1417,1438-1443` | Hoje `bloco_do_estado` consulta `estado_da_porta`. O resultado de uma tentativa medida possui juiz próprio, `resultado_de`, `:1247-1264`. A identidade do R histórico permanece [nao verificado]. | — | — |
-| NK30 — 1/1, somente copiada do censo. `x_2_censo_c03b.md:78` | **JA CURADO** no censo de 21/12. | Ambos os caminhos consultavam `apurar_por_fatia`. `app/ponto/services/fechamento.py:167-209,991-994`, `app/ponto/services/espelho.py:1223-1246`. O ramo sem vigência preservava o universo de batidas da tela por corte explícito. | — | — |
-
-## Conta por destino
-
-| Destino | 14 fichas solicitadas | NK30 copiada | Total |
-|---|---:|---:|---:|
-| AINDA REFAZ | 20 | 0 | 20 |
-| JA CURADO | 1 | 1 | 2 |
-| SAI COM O MOTOR NOVO | 0 | 0 | 0 |
-| DUPLICADO DE outra ficha | 0 | 0 | 0 |
-| FONTE PERDIDA | 0 | 0 | 0 |
-| NAO DEU PARA DIZER | 3 | 0 | 3 |
-| **Soma** | **24** | **1** | **25** |
-
-Fonte da soma histórica e dos destinos: linhas individualizadas na tabela, `x_4_p0_c15.md:142-189` e `x_2_censo_c03b.md:78`.
-
-**AVISO — cinco primeiros:** NC4 (comando de validação), FE09 (correção administrativa), NK25 (descrição de rubrica), NK31 (empate de convenções) e FE25 (lista de vencendo). São os primeiros cinco lugares da tabela, com contraprovas documentadas.
-
-Nenhuma cura executada. Medição produtiva de pessoas, dias e valores das duas competências [nao verificado].
-
-_2466 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2468 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

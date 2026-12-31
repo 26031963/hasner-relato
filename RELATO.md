@@ -31586,3 +31586,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:28 colhido VINCULAR-UI r_linha/r.rc (08:28 rc=1) -- os oito defeitos da linha pegos nas duas larguras; no código certo, 779 de 780 verdes e uma medida vermelha a 1920 no teste novo; junta com a segunda barra de rolagem na volta 2, a última
 - 08:30 colhido PIRAMIDE-DOS-JUIZES hoje_conf/r.rc (08:29 rc=0) -- a conferência única do aval achou sete correções, as sete aplicadas na lista; a principal: o NC4 1/3 pode mexer no que se paga
 - 08:30 PIRAMIDE-DOS-JUIZES passo 1 fechado: 3 leituras, 1 conferência e 2 contas em produção, tudo dentro do teto do aval
+- 08:31 GESTAO-DE-CAMPO-PAGINA-UNICA-F4: montada no c66, atrás das fatias 4 e 3 do motor; sobe depois do c65f
+- 08:32 colhido VINCULAR-UI r_diag/r.rc (08:31 rc=0) -- três rodadas do mesmo teste: larguras e texto certos; quem cai é o aviso de espera, medido depois de 300 ms fixos com a pista cheia; a volta 2 passa a esperar o aviso aparecer
+- 08:33 colhido VINCULAR-UI r_diag2/r.rc (08:33 rc=0) -- a segunda barra medida: página com 1190 numa janela de 768 sem a cura, 768 em 768 com position:relative na caixa da tabela
+- 08:33 PUXADA VINCULAR-UI peça 1, volta 2 (a última) -> vaga livre: a barra, a espera do aviso e a mensagem do teste; teto 2 de produto e 4 de teste
+- 08:35 colhido O280 verif_f5/r.rc (08:34 rc=0) -- fatia 5: as seis contas à mão batem com a regra; 4 bloqueios (consulta por pessoa, segunda pausa do turno partido calada, ponta contada duas vezes sob abono, dúvida escondida pela ausência integral) e 3 de fila
+- 08:35 DESPACHO O280: plano da volta 1 da fatia 5 em linhas -> Codex leitura (plano_volta_f5); a fatia está em 180 de 180 e 200 de 200, e tem 3 voltas no aval; a fatia 6 segue construindo, porque o aval diz que uma não depende da outra
+- 08:35 colhido CENTRAL-DE-ACAO-LISTA-F5 r_ml2/r.rc (08:34 rc=1) -- conversa em 1 s: 15 de 15 defeitos pegos; três contratos vermelhos no código certo (teto de consultas folgado: 88 contra 1.238; teste da folha que recorta a função; regra do carimbo cru em fio.py)
+- 08:35 colhido VINCULAR-UI construtor_linha2/r.rc (08:34 rc=0) -- volta 2: uma linha de produto e três de teste; peça em 66 de 90 e 126 de 130; commit 7228fee379
+- 08:35 DESPACHO VINCULAR-UI: prova com nove defeitos na pista (r_linha2), fotos novas (foto_linha2), leitura -> Codex verificador (verif_linha)
