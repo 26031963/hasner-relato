@@ -178,8 +178,9 @@ flowchart TD
     x_chamados_services_materializacao_py["chamados/services/materializacao.py"] --> p_registrar_batida
     x_chamados_services_regularizacao_ext_py["chamados/services/regularizacao_ext.py"] --> p_registrar_batida
     mais_registrar_batida["... +5 chamadores"] --> p_registrar_batida
-    p_relavrar(["relavrar()<br/>via da pergunta<br/>1 chamador(es)"])
+    p_relavrar(["relavrar()<br/>via da pergunta<br/>2 chamador(es)"])
     x_chamados_management_commands_relavrar_via_i6_py["chamados/management/commands/relavrar_via_i6.py"] --> p_relavrar
+    x_escala_folgas_py["escala/folgas.py"] --> p_relavrar
     p_desfazer_carimbo_sem_lastro(["desfazer_carimbo_sem_lastro()<br/>carimbo desfeito<br/>1 chamador(es)"])
     x_chamados_services_fabrica_da_celula_py["chamados/services/fabrica_da_celula.py"] --> p_desfazer_carimbo_sem_lastro
     p_materializar_perguntas_validadas_da_disputa(["materializar_perguntas_validadas_da_disputa()<br/>materializacao<br/>5 chamador(es)"])

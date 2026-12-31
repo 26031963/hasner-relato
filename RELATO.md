@@ -20198,6 +20198,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 10:13:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:dc8af4271f (1466 car., na trilha privada)
+
 **31/12 08:28:45 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2bbdf267b2 (574 car., na trilha privada)
 
 **31/12 08:18:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2c5e19bc43 (336 car., na trilha privada)
@@ -31649,3 +31651,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 09:24 colhido CENTRAL-DE-ACAO-LISTA-F5 r_ml5/r.rc (09:24 rc=0) -- conversa em 1 segundo depois da volta: 1.971 testes verdes e 22 defeitos pegos em 22
 - 09:31 fila da leitura da conversa em 1 segundo registrada no BACKLOG (CENTRAL-CONVERSA-FILA, 5 itens); pedido da volta 3 da pílula Mensagens escrito em construtor_lugar3, sem largar, espera a palavra do Ronald
 - 09:51 TROCA-DE-POSTO: depois do pouso, a lista dos 71 (lista_71/lista.py e dinheiro.py na sombra) num aviso, sem gravar nada
+- 10:09 colhido CENTRAL-DE-ACAO-LISTA-F5 c65f/host/r.rc (10:07 rc=0) -- bateria do comboio das telas verde, 149 selos de 149
+- 10:09 colhido CENTRAL-DE-ACAO-LISTA-F5 c65f/pouso/r.rc (10:07 rc=2) -- nenhum elo subiu: o recibo da leitura final do elo 5 é do diff inteiro, com LEIS-UI.md, e o meu lançador só comparava o diff sem documentos; o recibo bate com o diff inteiro, código aprovado sem mudança; lançador corrigido em c65f/pouso2, largado
+- 10:09 superado CENTRAL-DE-ACAO-LISTA-F5 c65f/depois/r.rc (10:07 rc=1) -- as medidas saem em c65f/depois2, depois do pouso2
+- 10:14 colhido O280 verif_f7/r.rc (10:11 rc=0) -- fatia 7, primeira leitura: três pontos; dois pedem conferência na lei escrita porque o leitor não recebeu o corte de 19/12 da pausa sem horário, falta minha no anexo
+- 10:14 DESPACHO O280: decidir os três pontos da fatia 7 pela lei escrita -> Codex leitura (laco_f7)
+- 10:14 colhido CENTRAL-DE-ACAO-LISTA-F5 fio40/ml5/r.rc (10:12 rc=0) -- 40 conversas de 40, todas iguais byte a byte ao que está no ar; pesadas de 2,54 para 1,30 s no meio e de 7,99 para 5,75 s na pior; comuns de 0,94 para 0,52 e de 2,64 para 2,53; o alvo era 1 s no meio e 2 na pior, então sobe pelo item do aval (melhorou e nada mudou) e o aviso diz o número

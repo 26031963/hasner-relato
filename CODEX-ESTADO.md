@@ -1,7 +1,108 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 09:16** · publicado em **31/12/2026 09:18** (UTC-3)
+> Ultima resposta processada: **31/12/2026 10:12** · publicado em **31/12/2026 10:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 10:12 · sessao 37c41c6b2b55 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 1 | proximo: fechar o relógio dos avulsos e evitar contador parcial de órfãos | onde: app/chamados/services/fio.py:468
+
+**1. B1 — Relógio único**
+
+- A prova compara a explicação completa e o item individual dos dez cartões nos dois instantes, atravessando as 18h durante a montagem. Execução [nao verificado]. `test_conversa_em_lote.py:188-205`.
+- **Bloqueio 1:** acrescente ao cenário um cartão com carimbo posterior ao instante inicial. Ele fica fora do lote e será explicado depois das 18h, enquanto os demais conservam 17:59:59. A paridade fica quebrada. Contraexemplo pelo código, execução [nao verificado]. `fio.py:468-479`, `explicador.py:209`, `juizes.py:815-824`.
+- Também continuam avulsas a testemunha de aplicação, a consulta de materialização sem veredito lavrado e a data dos órfãos. `fio.py:710,750`, `raiox.py:220-226`, `disputa_emissao.py:849`.
+
+**2. B2 — Isolamento das falhas**
+
+- Batidas: desaparece a explicação afetada. Mensagens, formulários e desenlace sobrevivem. A main protegia cada explicação individualmente. A proteção voltou, mas agora a consulta compartilhada pode afetar todas as disputas. `fio.py:730-747`, `test_conversa_em_lote.py:262-269`, `x_1_fatia_2.patch` (anexo).
+- Órfãos: desaparece o desenlace de todos os cartões. A explicação permanece. A main ainda consultava os órfãos fora da proteção, podendo derrubar o GET. `fio.py:803-836`, `views.py:1048`, `x_1_fatia_2.patch` (anexo).
+- **Bloqueio 2:** se o primeiro dos três órfãos retorna verdadeiro e o segundo lança exceção, a conversa anuncia apenas um. O botão pode encaminhar os três quando a leitura voltar. O contador parcial é dado incorreto introduzido pela volta. `fio.py:803-809,833-836,899`, `views.py:1048`, `modal_fio.html:654-667`, `acoes_disputa.py:251-264`.
+- Ambos os erros são registrados em nível ERROR. O explicador registra a exceção, e o desenlace registra a operação e o traceback. `fio.py:746,834`, `app/core/observ.py:73-84`.
+- **Fila 1 nova:** falha persistente na carga compartilhada pode repetir a consulta inteira N vezes, sendo N o número de cartões com disputa, inclusive cartões da mesma disputa. Tempo em segundos [nao verificado]. `fio.py:734-747`, `explicador.py:161-181`.
+
+**3. Atributo dos órfãos**
+
+- Sem explicação, o desenlace continua consultando `_orf(ch)` diretamente. Os únicos leitores do atributo novo para contagem são os dois contextos administrativos com explicação. `fio.py:828-829,869,899`, `views.py:1045-1048`.
+- Aplicativo usa a fotografia da janela. Gestão de Campo retorna por `so_lista`. A página comum usa o montador sem explicação. Nenhum desses caminhos passou a consumir o falso inicial. `app/api/views.py:1018`, `janela_colab.py:98`, `app/core/views_gestao_campo.py:175`, `views.py:713,803`, `fio.py:646-647`.
+
+**4. Testes** [nao verificado]
+
+- Permanecem as provas anteriores de universo, identidade, paridade, HTML, propostas, órfãos e crescimento das consultas. `test_conversa_em_lote.py:48-149,152-239,242-289`.
+- O teste novo de falha não verifica o registro do erro nem a falha no segundo órfão. A comparação exata com o arquivo anterior está [nao verificado]. `test_conversa_em_lote.py:262-269`. [nao verificado]
+- A medida final foi expressamente adiada para depois do comboio. Sem bloqueio, conforme orientação desta releitura. [nao verificado].
+
+**5. Resposta atrasada**
+
+- Continua enfraquecida a prova da fila 3 anterior. A resposta velha é liberada logo após disponibilizar a nova ao servidor HTTP. O navegador pode recebê-la antes da nova. A asserção final continua válida, mas a ordem adversa de entrega deixou de ser garantida. `test_smoke_central_limpa.py:269-282`, `app/core/tests/navegador_com_portas.py:167-175`.
+
+**6. Teto e Proibido**
+
+- Contagem manual das entradas do patch anexado confirma **202/250 de produto e 300/300 de teste**. Conferência por Git [nao verificado]. [nao verificado]
+- Validar, cobrar e decidir: portas preservadas, com as divergências de apresentação apontadas nos bloqueios. `fio.py:533-538,1040-1056`, `views_cobrar.py:139,242`.
+- Pílulas, palavra da linha, direitos, informações e aparência da lista: nenhuma alteração identificada no patch anexado. Diff integral por Git [nao verificado].
+- JS, ponto, folha e migrations: única entrada nessas áreas é o teste autorizado da folha. `app/folha/tests/test_os6_botao_do_dia_c2.py:155-189,306-335`.
+- Resolver conserva a chamada sem `cargas`. Aplicativo, Gestão de Campo e página comum conservam os caminhos descritos no item 3. `resolver_caso.py:512-516`. Paridade integral do copiloto [nao verificado].
+
+Critério dos dois bloqueios aplicado conforme `CLAUDE.md:166-174`. [nao verificado]
+
+## 31/12 10:11 · sessao 838388bf4ae7 · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 4 | proximo: volta da fatia 7, RED dos tres achados | onde: app/ponto/calculador/noturno.py:58
+
+**Bloqueios** — conta pela regra e entrega obrigatória, conforme CLAUDE.md:166-171.
+
+1. **Pausa noturna com diurno ainda disponível.** Escala 22–05, marcas 21–06, pausa confirmada de 60 por duração, sem prorrogação e sem HE autorizada. A base é 22–05. A porta desconta 22–23 da noite, publicando 360 noturnos. Pela decisão N-7, deve descontar 21–22, preservando 420 noturnos. A precedência da base sobre todo o diurno produz a divergência. `app/ponto/calculador/pausa_janela.py:98-118`, `app/ponto/calculador/noturno.py:42-61`.
+2. **Dúvida indevida no adicional convencional.** Toda CCT recebe `regua_excedente='legais'`. A guarda da fatia transforma qualquer noturno fora do 12x36 em dúvida. Vigilante 6x1, 360 minutos noturnos, continua tendo direito a 411,43 legais pela L-036. O próprio teste cadastral anterior reconhece essa conta. `app/core/regua_cct.py:445`, `app/ponto/calculador/noturno.py:147`, `app/ponto/tests/test_v3_cadastro_por_dia.py:25`, `app/docs/LEIS.md:86`.
+3. **Zero certo vira dúvida nos dias normais.** CLT, escala e batidas 08–12/13–17, previsto 480, pausa integral, nenhuma decisão de HE necessária. A consulta bem-sucedida e vazia entrega `decisao=None`. A porta calcula excedente zero e depois recusa as quatro grandezas de HE. O mesmo problema alcança o plantão normal de 12x36. `app/ponto/calculador/dia_e_pares.py:91-96`, `app/ponto/calculador/pausa_janela.py:62`, `app/ponto/calculador/noturno.py:77-84`, `app/docs/LEIS.md:117`.
+
+**1. Quatro contas de papel**
+
+Premissas: jornadas fechadas, pausas batidas, cadastro certo e CLT comum, salvo indicação. Hora reduzida de 52min30s. `app/docs/LEIS.md:85-86`.
+
+| Jornada | Trabalho | Noturno relógio | Noturno legal |
+|---|---:|---:|---:|
+| 18–06, pausa 20–21 | 660 | 480 | 548,57 |
+| 04–12, pausa 08–09 | 420 | 420 | 480 |
+| 18–01, pausa 20–21, outra jornada 06–10 | 600 | 180 | 205,71 |
+| 12x36 CLT, 19–07, pausa 01–02 | 660 | 360 | 411,43 |
+| Mesmo 12x36, CCT com prorrogação e hora simples | 660 | 480 | 480 |
+
+As contas conferem com `app/ponto/calculador/noturno.py:27-39,127-145`. No terceiro caso, pressupõe-se identidade distinta já julgada e atribuição ao mesmo dia. Se atribuídas a dias diferentes, publicam-se separadamente. `app/ponto/calculador/dia_e_pares.py:51`.
+
+**2. Prorrogação:** exige concessão pelo cadastro e interseção positiva com trabalho entre 00–05. Trabalhar somente 22–24 ou tocar exatamente as 05h não dispara prorrogação. Trabalhar 04–05 e continuar dispara, conforme o entendimento implementado pela casa. `app/ponto/calculador/noturno.py:36`, `app/ponto/motor_calculo_v2.py:105-116`, `app/docs/LEIS.md:85`.
+
+**3. Pausa:** dentro da mesma base, a ordem cronológica está correta. O bloqueio 1 demonstra a precedência indevida quando resta diurno fora dela. `app/ponto/calculador/noturno.py:42-61`.
+
+**4. HE noturna:** recua pelos segmentos efetivamente trabalhados, pula pausas, transborda e retira os cortes da base antes da próxima cota. As parcelas fecham por construção. O adicional noturno total inclui a HE noturna, cumulatividade prevista pela regra. `app/ponto/calculador/noturno.py:87-107`, `app/ponto/motor_calculo_v2.py:442-451`.
+
+**5. Tolerância:** confere com a fatia 5. Com régua 5/10, 5+5 são tolerados, 5+6 geram 11 integrais. Uma marca isolada de 6 já excede a tolerância individual. A correção da chegada após o almoço repercute pela decisão `tolerada` e pelas variações entregues pela fatia 5. Alterar somente o valor do atraso não muda a HE nesta porta. `app/ponto/calculador/pontualidade.py:123-143`, `app/ponto/calculador/noturno.py:78,139-141`, `app/docs/PROMPTS.md:3636`.
+
+**6. Classes comuns:** além dos bloqueios 2 e 3, o 12x36 CLT e o comercial diurno têm fator corretamente representado. A hora simples convencional fora do 12x36 continua exigindo informação cadastral específica. Incidência dos achados na frota [nao verificado]. `app/ponto/calculador/noturno.py:145-153`, `app/docs/LEIS.md:990`.
+
+**7. Porta única:** incluída no selo, inclusive para importação com apelido. O único chamador em código de produto encontrado é `_dia_e_pares_v3`. `app/ponto/tests/test_s5b_porta_unica.py:66-84`, `app/ponto/management/commands/diff_calculador.py:95-101`.
+
+**8. Consultas:** nenhuma nova identificada. A porta recebe mapas previamente carregados e tem teste de zero consultas para uma e trinta pessoas. Execução independente [nao verificado]. `app/ponto/management/commands/diff_calculador.py:76-97`, `app/ponto/tests/test_v3_noturno_dos_julgados.py:151-155`.
+
+**9. Proibido dos avais**
+
+- Motor v2, fechamento, espelho e folha fora dos sete arquivos do patch fornecido. `app/ponto/tests/test_s5b_porta_unica.py:64-84`.
+- Troca de quem paga, escrita em competência entregue ou chamada pela tela/TXT ausentes do caminho novo. `app/ponto/management/commands/diff_calculador.py:95-101`.
+- DIA preservada. A alteração transporta a identidade já julgada. `app/ponto/calculador/dia_e_pares.py:50-52`.
+- Fatia 8: continua aguardando cotas nas classes reservadas. `app/ponto/calculador/noturno.py:64-84,150-155`.
+- Exceção por pessoa, nome, CPF e migration ausentes do patch fornecido. Lei aplicada com as divergências dos bloqueios acima. `app/ponto/calculador/noturno.py:110-162`.
+- Teto pelo patch fornecido: produto **162+3+5 = 170/170**. Teste **167+1+4+8 = 180/180**. Conferência independente por Git [nao verificado], pois a cópia não contém `.git`. [nao verificado]
+
+**Fila**
+
+1. `_pausa` pode terminar com quantidade residual sem publicar causa. Falta propriedade explícita da conservação da pausa. Caso alcançável pelo produtor real [nao verificado]. `app/ponto/calculador/noturno.py:42-50`.
+2. Cotas simultâneas com igual horário de saída podem distribuir HE50/HE100 noturnas conforme a ordem de entrada. Fixar contrato na alimentação futura. `app/ponto/calculador/noturno.py:89-106`.
+3. O selo não captura atribuição indireta da função a outra variável. Nenhum chamador indevido encontrado. `app/ponto/tests/test_s5b_porta_unica.py:37-44,75-84`.
+4. Crédito parcial sinaliza também o dia anterior indiscriminadamente, podendo suprimir uma cota daquele dia que esteja determinada. `app/ponto/management/commands/diff_calculador.py:96`.
+
+Prova campo a campo do dinheiro, espelho, TXT e desempenho antes/depois permanece [nao verificado]. É exigência do aval original para o pouso. `app/docs/CORTES.md:3901`.
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 09:16 · sessao 39a9a6803194 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -874,75 +975,4 @@ Não encontrei nome de colaborador, CPF, conserto executado, lei nova ou juiz no
 
 Concordo. O resultado 0/0 indica conjun­tos medidos vazios. Pode haver holerites assinados ou titulares fora do recorte da sonda. A existência de documentos publicados permanece [nao verificado]. Corrigir a afirmação de que não havia holerites no ar. [nao verificado]
 
-## 31/12 08:27 · sessao c29ef752254b · - · - · origem=Ronald (tmux)
-
-- FE09 — destino certo, frase imprecisa. A porta exige férias concluídas antes da trava, mas aceita status agendado ou em gozo se uma correção concorrente o alterou. Pode devolver saldo, rejeitar ausências, invalidar fechamento e retirar retenção do TXT. Correção proposta: consultar a autorização da porta específica sob a trava. `app/ferias/views.py:439-452`, `app/ferias/models.py:346-357`, `app/ferias/services.py:695-706,724-746`, `app/ponto/services/ausencia.py:1782-1799`, `app/folha/export.py:1076-1087`.
-- NK25 — destino certo, descrição incompleta. A divergência exige descrições distintas para código sem vínculo inequívoco. Aparece também na prévia de rescisão que oferece Gerar TXT. A emissão conserva as linhas brutas. `app/folha/rubricas.py:11-14`, `app/folha/pdf_export.py:86-125`, `app/templates/folha/_rescisao_previa.html:35,77`, `app/folha/services/rescisao_emissao.py:94-105`.
-- NK25 — corrigir motivo da ausência de medição para «sonda sem TXT utilizável; prévias de validação e rescisão não medidas». SemTXT pode significar registro com conteúdo vazio. A prévia produz linhas antes de gravar TXT. `app/folha/validacao_pdf.py:61-76`; números relativos à prévia [nao verificado].
-- NK28 — curado confirmado. Resultado de uma tentativa e estado vigente da porta são perguntas distintas. O bloco já consulta `estado_da_porta`. `app/folha/porta_export.py:1247-1264,1377-1417,1438-1443`.
-- PA03 — ambos curados quanto ao recálculo. Comando recebe IDs explícitos; ato de correção recorta dias modificados. Ambos reutilizam a apuração e comparação comuns. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:97-142`, `app/escala/folgas.py:1004-1058`, `app/pautas/services.py:113-123`, `app/ponto/services/fechamento.py:654-679`.
-
-Nenhuma incidência financeira realizada em produção foi demonstrada pelo material fornecido [nao verificado].
-
-## 31/12 08:27 · sessao 546358f04972 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
-
-RESUMO: mesma classe, regressão de tela e teto esgotado | proximo: pedir corte Ronald para uma última volta pelo desenho B | onde: app/templates/chamados/painel_gestao.html:319
-
-**1. MESMA CLASSE? SIM.**
-
-- Leitura 1, B1 — «desconta novamente: mostra 0, certo 1». `painel_gestao.html:318-319`.
-- Leitura 2 — «a escrita efetiva de mensagem não prova que aquela pessoa integrava a contagem exibida». `views.py:1047`, `painel_gestao.html:317-319`.
-- Ambas confundem a confirmação de leitura com a participação da pessoa na contagem anteriormente exibida.
-
-**2. JÁ ERRA HOJE?**
-
-Pelo código anterior, recuperado do diff fornecido:
-
-| Caso | Antes da peça | Peça atual |
-|---|---|---|
-| Abrir A, entre duas não lidas | 2 → 1 após refazer a lista | 2 → 1 |
-| Reabrir A após mensagem nova | 1 → 1 após refazer a lista | 1 → 0, errado |
-| Outra aba já leu A | 1 → 1 após refazer a lista | 1 → 1 |
-
-Fonte: `painel_gestao.html:519,393` (antes), `painel_gestao.html:317-319,568` (atual).
-Antes, A desaparecia da lista de Mensagens quando lida. A pílula também podia receber uma fotografia atrasada. O desconto duplicado é uma regressão. `services/painel.py:350` (antes), `painel_gestao.html:393` (antes).
-O placar consulta a cada **120 segundos**, com página visível. A correção depende de fotografia fresca. Sem filtros, o lavrado tem ciclo de 300 segundos, podendo prolongar a espera. `painel_gestao.html:405-411`, `views.py:994-1017`, `config/crons.py:436`. Duração efetiva em produção [nao verificado].
-
-**3. QUANTO AFETA**
-
-- Exige leitura de A, mensagem nova de A e reabertura antes de fotografia atualizada. Com B ainda não lida, produz falso zero. `painel_gestao.html:313-319`.
-- A conta errada não retira B da lista, nem altera decisões ou gravações. A seleção continua no servidor. `services/painel.py:338-350`, `painel_gestao.html:467-477`.
-- As gravações de leitura já existiam. `views.py:1036,1046`. O falso zero pode induzir o DP a ignorar uma mensagem. Ocorrências reais [nao verificado].
-
-**4. OS TRÊS DESENHOS**
-
-- **A — Memória dos descontos.** Reiniciar um `Set` em `painel_gestao.html:306`, consultar em `:318` e registrar em `:319`. Esboço de 6 linhas entrando e 3 saindo, peça com 84 de produto.
-- Cura a dupla leitura entre fotografias. Continua sem saber se A pertencia à fotografia, inclusive sob urgência filtrada ou mensagem nascida depois dela. `services/painel.py:116-130`, `painel_gestao.html:316-319`. Rejeito A pela incompletude.
-- **B — Total na resposta do fio.** Criar saída antecipada `so_mensagens` de `montar_contexto_painel`, reaproveitando integralmente a conta de `services/painel.py:234-242`. Enviar os cinco filtros efetivos e devolver total e carimbo após a leitura.
-- Custo adicional estimado pelo código de **4 consultas**: duas em `creditos_perguntas`, uma na partição e uma nas pessoas distintas. `services/raiox.py:84,165`, `services/verbos.py:44-46`, `services/painel.py:238-241`. Caber em meio segundo [nao verificado].
-- Saem `X-Fio-Leu`, as capturas dos retornos das escritas e a subtração local. Ficam os carimbos para impedir respostas antigas de restaurarem o número ou o negrito. `views.py:1036,1046-1047`, `painel_gestao.html:310,316-319,566-568`.
-- Cura os casos dos dois laudos. Em respostas invertidas, prevalece o total mais recente do servidor, inclusive quando duas leituras já foram gravadas. `painel_gestao.html:303-306`, `views.py:1036-1047`.
-- **C — Pedir o placar existente.** `GET /chamados/placar/`, `urls.py:29`, `painel_gestao.html:358`. Custa duas consultas no marcador e uma adicional ao ler o lavrado. O recorte filtrado custa aproximadamente 29–31 consultas, pela contagem estática de `views.py:974-1017`, `services/painel.py:217-314`, `services/verbos.py:287-362`.
-- C sozinho não garante a cura: pode receber lavrado anterior à leitura ou resposta 304. `views.py:976-1004`. Para curar, precisa forçar contagem fresca. Retiram-se os mesmos descontos locais de B.
-- C respeita o proibido de pedir a lista. Acrescenta uma viagem ao servidor depois de chegar a conversa, contrariando o desconto na hora exigido pelo aval (1.1). `painel_gestao.html:358,565-568`.
-- Orçamento estimado de C: 78 linhas de produto com a rota atual, 86 com contagem fresca obrigatória [nao verificado].
-
-**5. DECISÃO PELA LEI**
-
-**Não pousar como está.** O PRINCÍPIO bloqueia regressão, bug provado no caminho e entrega obrigatória incompleta. `CLAUDE.md:166-171`. O baixo impacto não derruba esses portões. `CLAUDE.md:250-253`.
-B é o menor desenho dos três que satisfaz integralmente a conta imediata pela autoridade existente, conforme LEI-AKITA 1 e 2. `CLAUDE.md:11-16`.
-O LAÇO esgotado só permite reduzir ao teto ou encerrar. Reduzir retirando o desconto imediato exige emendar o aval. `CLAUDE.md:231-233,277-281`.
-Peço **uma última volta autorizada** para B. Estimativa do esboço: 28 linhas de produto entrando, 14 saindo, com total de **94 de produto e 177 de teste**, contado contra a árvore anterior [nao verificado]. Acrescentar uma linha de documentação para cumprir a emenda pendente de `app/docs/BACKLOG.md:3595`.
-
-**6. O QUE SAI SEM PERDA**
-
-- `painel_gestao.html:548` — retirar `typeof iniciarLeitura === 'function' &&`. Simplifica, economiza zero linhas.
-- `test_smoke_central_limpa.py:396` — restaurar o liberador original após o placar. Economiza uma linha do diff e recupera a prova mais forte.
-- `test_central_rapida.py:182` — linha vazia.
-- `test_smoke_central_limpa.py:271` — linha vazia.
-- `test_smoke_central_limpa.py:313` — linha vazia.
-- `app/core/tests/test_selo_volta_ao_contexto.py:16` — linha vazia.
-
-Não encontrei seis linhas de produto e treze de teste demonstravelmente dispensáveis. Eliminar espaçamento para cumprir o teto seria economia artificial. As demais reduções seguras dependem da troca de desenho. Execução das provas e teto do novo diff [nao verificado]. [nao verificado]
-
-_2481 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2483 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
