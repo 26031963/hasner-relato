@@ -32071,3 +32071,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 16:45 UNIFORMES: a prova da volta caiu no código certo; dois erros do próprio teste (rótulo em duas partes e a espera da pílula do Painel), diagnóstico em diag_smoke
 - 16:49 colhido UNIFORMES diag_smoke/r.rc (16:49 rc=1)
 - 16:50 colhido UNIFORMES r_antigas2/r.rc (16:50 rc=1): o smoke antigo também lê o CSS publicado; refeito em r_antigas3 com o CSS da cópia
+- 16:54 colhido SENHA-ERRADA-MEDE-O-LIMITE r_2/r.rc (16:54 rc=1): código certo verde nos seis grupos e os 17 defeitos pegos; o rc=1 é só do m2, que caiu por outro teste, o que mede quem fica de fora
+- 16:56 colhido UNIFORMES diag_smoke2/r.rc (16:55 rc=1): a tela está certa; o teste procura "Uniformes 3" com espaço e o cartão escreve em duas linhas
+- 16:56 colhido CENTRAL-DE-ACAO-LISTA-F5 c69/volta/r.rc (16:53 rc=1): 23.778 testes, 1 falha: noturno.py:151 escreve o ciclo 12x36 na mão, e a dobra do feriado tem dono
+- 16:57 DESPACHO O280 fatia 7: a pergunta da dobra do feriado -> Codex construtor (logs/O280/construtor_f7j), na fila atrás da bateria do c68
+- 16:57 superado CENTRAL-DE-ACAO-LISTA-F5 c69/elos_2/r.rc (16:57 rc=9): montagem do topo antigo, parada por mim; refaz no topo novo
+- 16:57 superado CENTRAL-DE-ACAO-LISTA-F5 c69/selos_antes/r.rc (16:57 rc=9): idem
+- 16:57 superado CENTRAL-DE-ACAO-LISTA-F5 c69/arma.rc (16:57 rc=9): idem
+- 16:58 colhido UNIFORMES r_arruma2/r.rc (16:58 rc=1): servidor verde (354 testes), uma queda da base velha que some no rebase; o teste de clique da Central estava vermelho no código certo, então os defeitos u5, u7, w1, w2 e w3 não valem e se refazem depois do conserto do teste
+- 16:59 colhido UNIFORMES r_antigas3/r.rc (16:59 rc=0): os 21 testes antigos verdes sobre o código novo, com 60 pedidos no navegador e o endereço antigo; os dois bloqueios da leitura estão provados
