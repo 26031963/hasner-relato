@@ -20173,6 +20173,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 03:56:06 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:fd0f435232 (1835 car., na trilha privada)
+
 **31/12 03:21:52 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:cdd69728a4 (679 car., na trilha privada)
 
 **31/12 03:20:55 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:06c18a7075 (1592 car., na trilha privada)
@@ -31284,3 +31286,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:55 colhido CENTRAL-DE-ACAO-LISTA-F5 c61u/host/r.rc (03:52 rc=1) -- dois selos de teste, cura em construtor_selos13
 - 03:55 colhido CENTRAL-DE-ACAO-LISTA-F5 c61u/pouso/r.rc (03:52 rc=2) -- parou antes do primeiro merge, como devia
 - 03:55 DESPACHO ESMERIL-DA-FABRICA: duas curas de teste da bateria -> Codex | leitura final -> opus
+- 03:56 colhido PILULA-UMA-MEDIDA construtor_m2/r.rc (03:55 rc=0) -- quatro ajustes feitos; separar nos commits e provar de novo
