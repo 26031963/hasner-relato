@@ -20154,6 +20154,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 23:31:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:80c7e525f2 (809 car., na trilha privada)
+
+**30/12 23:25:51 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:108c65674f (1165 car., na trilha privada)
+
 **30/12 23:21:33 disjuntor (NEGOU B3-SEM-OBRA)** -- agente principal -- Agent verificador -- alvo sha1:1adb25ac7f (44 car., na trilha privada)
 
 **30/12 23:13:37 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c4f0b3d272 (1490 car., na trilha privada)
@@ -31031,3 +31035,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:25 DECIDIDO PELA LEI PARCIAL-NAO-E-DIA-3012-1645: no espelho, atraso e saída antecipada aprovados mostram "coberto", nunca "falta" | contestável
 - 23:25 DESPACHO ACABAMENTO-DO-LAUDO-3012: volta única (atraso não é falta, marco que ainda não chegou sem interrogação, vazio só com lista vazia) -> Codex construtor
 - 23:25 DESPACHO O280: fatia 4, o cadastro de cada dia -> Codex construtor, na vaga do motor, sobre b7769296d
+- 23:25 colhido SMOKE-NAVEGADOR-ZUMBI-PISTA2 r_2/r.rc (23:21 rc=0) -- 108 testes verdes, o do feriado passou, 5 de 5 defeitos caíram; pronta para o comboio c63 (mão dupla, 7764d564c)
+- 23:25 colhido ESMERIL-DA-FABRICA c62/montagem/r.rc (23:22 rc=0) -- conferência de montagem do c62: 6 de 6
+- 23:25 colhido RETRATO-POR-EVENTO verif_3/r.rc (23:23 rc=0) -- releitura sem bloqueio, 3 de fila: carimbo vazio na foto (ninguém grava assim), peso do parâmetro na consulta, e um caso A/B a mais no teste
+- 23:27 VINCULAR-UI r_2: 14 de 14 defeitos caíram; o grupo do cadastro deu 2 vermelhos em 1.300, os dois "navegador ainda morrendo" (chromium em Z), que é a causa da SMOKE-NAVEGADOR-ZUMBI-PISTA2. Junção das duas em pilha sobre o alívio (17b465b32), os três testes de navegador de novo em r_3, conferência de montagem do c63 largada
+- 23:27 DECIDIDO (PARADA 5): c63 = SMOKE-NAVEGADOR-ZUMBI-PISTA2 e VINCULAR-UI passo 1, as duas mão dupla, atrás do c62; UNIFORMES-PARTE-2 entra atrás delas se a leitura final aprovar antes da suíte
+- 23:27 TROCA-DE-POSTO-SEM-VINCULO r_1: código certo com 1 vermelho em 841 (a catraca acusa cópia nova do juiz da folga em levar_foto_do_posto) e 14 de 14 defeitos; o vermelho entra na volta única
+- 23:27 colhido O280 r_f3e/r.rc (23:26 rc=1) -- 1.138 testes com 1 vermelho nosso: o selo da saída procurava o import numa forma escrita, e a última volta juntou os imports numa linha; o selo agora aceita a linha junta. Defeito e6 caiu. Só o teste mudou (6d9110c80); prova de novo em r_f3f
+- 23:28 colhido RETRATO-POR-EVENTO r_2/r.rc (23:27 rc=0) -- 2.507 testes verdes e 12 de 12 defeitos; leitura final aberta no opus
+- 23:28 DESPACHO RETRATO-POR-EVENTO: leitura final com APROVA-DIFF -> opus verificador

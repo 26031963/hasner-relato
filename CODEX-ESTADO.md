@@ -1,7 +1,192 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 23:23** · publicado em **30/12/2026 23:24** (UTC-3)
+> Ultima resposta processada: **30/12/2026 23:30** · publicado em **30/12/2026 23:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 23:30 · sessao 4ec920f4f955 · - · - · origem=Ronald (tmux)
+
+## B1 e B2
+
+Ambos **seguram**. O Plano aceita folgas manuais em quaisquer datas cobertas pelo vínculo, incluindo 28 e 31/12, sem impor paridade. O editor de calendários também admite essa combinação. A folga futura pode ser declarada sem gerar uma célula ausente em 28/12. `app/escala/views_plano_folgas.py:162-191`, `app/escala/views.py:657-696`, `app/escala/folgas.py:594-600`.
+
+A produção individual desses casos permanece [nao verificado].
+
+### Comparação das alternativas
+
+| Exemplo | Antes | Foto integral nos dois vínculos | Nova âncora | Divisão curada |
+|---|---|---|---|---|
+| Foto 28 e 31/12, corte dia 29 | 29T, 30T, 31F | T, T, F | Sem foto, T, F, T. Mantendo apenas 31 na foto, F, T, F | Precisa preservar referência a 28 |
+| Foto 30/12, âncora 30, corte dia 31 | 31T, 01/01 T | T, T | Âncora 29 ou 31 dá 31T, 01/01 F | Precisa preservar referência a 30 |
+| Âncora 27, única manual 29, corte dia 29 | 28T, 29F, 30T, 31F, 01/01 F | Iguais | A migração altera 28 para F. Reancorar o novo em 28 ainda inverte janeiro | Precisa preservar a referência a 29 no antigo e manter a manual no novo |
+
+Cálculos demonstrados pela existência de foto no mês, pela escolha da referência mais próxima, pelo desempate na data anterior e pelo retorno à âncora nos meses sem foto. `app/escala/models.py:1553-1568`, `:1580-1587`, `:1624-1637`.
+
+**A fotografia integral é adequada para registros de calendário.** O escritor da casa materializa o mês inteiro, inclusive datas fora da vigência, e sua precedência depende do vínculo do dia. `app/escala/folgas.py:316-338`, `app/ponto/precedencia.py:266-269`.
+
+**Duplicar registros manuais cria outro bloqueio.** A precedência carrega as folgas de todos os vínculos da pessoa e aceita a manual independentemente da vigência. Escolhe uma candidata, portanto não demonstra dupla contagem monetária imediatamente. Entretanto, retirar a manual no vínculo novo deixa a cópia antiga como folga válida. O Plano não aceita editar a cópia fora da vigência. `app/ponto/precedencia.py:227-250`, `:266-269`, `app/escala/folgas.py:563-564`, `app/escala/views_plano_folgas.py:162-191`.
+
+No B2, mudar a âncora antiga também não resolve genericamente. Se o vínculo cobria novembro sem foto, a correção de dezembro inverte novembro. O modelo disponível não distingue referência aritmética histórica de folga manual factual. `app/escala/models.py:1559-1568`, `:1863-1884`.
+
+### Alteração mínima possível sob redução autorizada do escopo
+
+Substituir as 15 linhas de `levar_foto_do_posto` por nove:
+
+```diff
++def levar_foto_do_posto(atual, novo, vinculos, inicio, *, hoje, autor):
++    foto = list(atual.folgas_dia.order_by('data'))
++    if novo:
++        FolgaDia.objects.bulk_create([
++            FolgaDia(escala_colaborador=novo, data=f.data, calendario_origem_id=f.calendario_origem_id, tipo=f.tipo)
++            for f in foto if f.calendario_origem_id])
++    for fd in (f for f in foto if f.data >= inicio and not f.calendario_origem_id):
++        if reparentar_folga(fd, autor=autor, hoje=hoje, relavrar=False, vinculos=vinculos) not in ('migrada', 'ja_cobre'):
++            raise ValueError('Folga sem vínculo de destino disponível.')
+```
+
+Economia projetada de seis linhas contra `app/escala/folgas.py:763-777`. [nao verificado]
+
+Isso precisa de guarda adicional que compare as fases antes e depois, incluindo os recortes mensais dos leitores, recusando atomicamente trocas manuais cuja fase não seja representável. Recusar esses casos requer autorização do dono para reduzir o escopo. `app/escala/alimentacao.py:87-108`, `app/escala/models.py:1624-1637`.
+
+O teste existente deve exigir a referência verdadeira de 28/12, retirando a expectativa de inventar uma foto em 30/12. A fotografia sintética de calendário pode ser removida na reconciliação seguinte. `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:144-161`, `app/escala/folgas.py:171-209`, `:316-338`.
+
+O executor normal de vínculo não substitui a operação integral porque absorve futuros, usa criação com campos limitados e recalibra a âncora. `app/colaboradores/services/vinculo.py:242-301`, `:334-385`.
+
+A contagem final pelo Git permanece [nao verificado]. A cópia não dispõe de repositório Git reconhecido.
+
+## 30/12 23:30 · sessao 0e0c778398cc · - · - · origem=Ronald (tmux)
+
+- **B4 segura.** A edição normal permite produzir a sobreposição por sucessivas vigências em 21/12, 01/01 e 06/01, seguida da reedição do vínculo inicial. A absorção alcança somente posteriores ativos, preservando o vínculo inativo declarado de 01–05/01. A troca pode deixar a célula de 06/01 sem cobertura. `app/colaboradores/services/vinculo.py:259-345`, `:894-905`, `:1246-1280`.
+- **B5 segura.** Reutilizar `_competencias_exportadas` para verificar interseção com as vigências atingidas, mesmo sem célula, nas duas empresas quando a operação altera a empresa. `app/ponto/management/commands/gerar_celulas.py:135-189`. A proteção K9 abrange TXT ou holerite, enquanto `motivo_que_barra_ato_humano` aceita TXT isolado. `app/folha/export.py:772-803`, `app/ponto/services/fechamento.py:2058-2089`.
+- **B6 saldo.** Editar e encerrar vínculo já invalidam o previsto irrestritamente pelo signal. `app/escala/signals.py:138-154`.
+- **B7 saldo.** O gerador já permite a corrida com edição e encerramento, pois carrega o estado antes de gravar, sem releitura sob trava da pessoa. `app/ponto/portas/celula.py:1666-1696`.
+- **B8 saldo de classe**, porém convém corrigir junto ao veto B5 para assegurar as empresas protegidas. O Plano também adquire a trava usando a empresa inicialmente carregada, sem validação posterior. `app/escala/views_plano_folgas.py:132-141`.
+- **B9 saldo de classe.** O próprio Plano usa `ato_humano=True`, mas `evento_kw` não transmite `estrito=True`, de modo que a falha real da trilha pode continuar engolida. `app/core/observ.py:94-161`, `app/escala/folgas.py:437-455`. A trilha principal da peça já é estrita. `app/colaboradores/services/vinculo.py:1266`.
+
+A economia imediata para B4 é restaurar a regeneração padrão de `fechar_vigencia`, depois que o sucessor nasce e após o veto B5. O suplemento limpa as células geradas sem cobertura, conservando aquelas cobertas por outro vínculo. Recuperam-se duas linhas acrescentadas no diff. `app/colaboradores/services/vinculo.py:765-770`, `:1252-1256`, `app/ponto/portas/celula.py:328-356`.
+
+A duplicação integral da foto não é solução estável. A precedência aceita qualquer folga manual da pessoa independentemente da vigência, e o reparentador pode restaurar uma folga apagada no vínculo correto a partir da duplicata. `app/ponto/precedencia.py:238-273`, `app/escala/folgas.py:780-798`. O modelo não distingue referência de fase de folga manual ou de calendário. `app/escala/models.py:1863-1884`.
+
+## 30/12 23:28 · sessao 324eb61185d2 · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 8 | proximo: devolver ao dono após esgotadas as duas voltas | onde: app/ponto/calculador/pausa_janela.py:85
+
+## 1. G-1, G-2 e G-3
+
+Os três casos originais estão curados na composição.
+
+| Caso | Conta refeita | Resultado |
+|---|---|---|
+| G-1 fechado e aberto | 120 + 180 | 300 min, excluídos os 30 segundos degenerados. `pausa_janela.py:91-93` |
+| G-2 | 540 − 180 | 360 trabalhados = 240 base + 120 fora da entrada. `pausa_janela.py:19-31` |
+| G-3 ata vazia ou nula | 241 − 0 | 241 provisórios, com pendência. `pausa_janela.py:85` |
+| G-3 ata confirmada | 241 − 60 | 181 minutos. `pausa_janela.py:116-126` |
+
+No caso de origem, 364 + 290 = **654 minutos**, sendo 651 de base e 3 fora da entrada. Com os segundos sintéticos, 364,5 + 290,5 = 655. `app/ponto/tests/test_o280_bateria_da_lei.py:6627-6628`
+
+## 2. Bloqueios
+
+### B1 — Pendência indevida em jornada inferior a quatro horas
+
+Escala 08–17, duração cadastrada de 60 minutos, célula de trabalho com ata nula, batidas E08–S11:30.
+
+- Trabalho devido e calculado de 210 minutos.
+- A volta nova acrescenta `pausa não confirmada pela ata`, embora o corte dispense a pausa nesse dia.
+- A guarda da pendência precisa observar o mesmo limiar legal do desconto.
+
+`app/docs/CORTES.md:983`, `app/ponto/calculador/pausa_janela.py:79-85,116`.
+
+A regressão nasceu nesta última volta. A criação de célula com ata nula tem produtor real. `app/ponto/portas/celula.py:367`, `app/escala/models.py:2061`. Ocorrência individual em produção [nao verificado].
+
+### B2 — G-3 permanece para pausa cadastrada com horário
+
+Escala 08–17, intervalo fixo 12–13, célula com DNA vigente, `ata=None`, E08–S17.
+
+- O juiz da ata declara desalinhamento.
+- O pareador fica sem emitir a pendência correspondente.
+- A composição entrega 540 trabalhados e 540 de base, silenciosamente. Pela L-032, a pausa confirmada resultaria em 480. Enquanto faltar confirmação, os 540 precisam permanecer provisórios com pendência explícita.
+
+`app/ponto/juiz_batida.py:240,290-299`, `app/ponto/turnos.py:1745-1752`, `app/ponto/calculador/pausa_janela.py:81-85`, `app/docs/LEIS.md:82,122`.
+
+A mesma classe de indisponibilidade corrigida para duração permanece na pausa fixa. Ocorrência individual em produção [nao verificado].
+
+### B3 — Quatro horas exatas podem perder 60 minutos
+
+Escala comum 08–17, duração declarada de 60 minutos, sem célula, dois blocos sem pausa carimbada.
+
+| Par | Segundos | Minutos |
+|---|---:|---:|
+| 08:00–08:50:00.014 | 3000,014 | 50,000233333333334 |
+| 12:00–15:09:59.986 | 11399,986 | 189,9997666666667 |
+| Total | 14400 | 240,00000000000003 |
+
+A soma em ponto flutuante ultrapassa 240 e aciona indevidamente o desconto integral de 60 minutos. **Devido 240, calculado aproximadamente 180.** Conferi a aritmética em memória.
+
+`app/ponto/calculador/nucleo.py:126-128`, `app/ponto/calculador/pausa_janela.py:84,116-126`, `app/escala/models.py:20-24`, `app/docs/CORTES.md:983`.
+
+O vão superior a três horas admite blocos separados pelo pareador. A ausência de célula também é contemplada pelo cadastro. `app/ponto/turnos.py:389,403-404,450`, `app/escala/models.py:1336-1339`. Execução pela porta completa e ocorrência em produção [nao verificado].
+
+## 3. O que a volta abriu
+
+| Situação | Veredito pela leitura |
+|---|---|
+| Par sem ambas as marcas no bloco | Seria descartado. O produtor atual usa as bordas e marcas do próprio bloco. `dia_e_pares.py:43-62`, `turnos.py:319-331,1095-1099` |
+| Uma entrada e duas saídas, sem carimbo interno | A primeira saída fecha, a segunda fica órfã com pendência. `turnos.py:1552-1557`, `dia_e_pares.py:46-48` |
+| Par já recortado pela pausa | A interseção preserva somente o trabalho julgado. `pausa_janela.py:28-30` |
+| Par de outro dia | Excluído pelo dia julgado. `pausa_janela.py:91` |
+| Marcas iguais em blocos encostados | Nenhuma duplicação positiva no caso de fronteira compartilhada. `pausa_janela.py:90-93` |
+| Turno cruzando meia-noite | O dia do juiz continua determinando o marco de saída. `app/ponto/janela_he.py:41-58` |
+
+Sobreposição positiva entre blocos produzidos pela porta completa [nao verificado].
+
+## 4. Pausas abaixo do piso
+
+E08–S12–E12:14–S17 resulta em 240 + 14 + 286 = **540 minutos**. Correto pela valorização do piso de 15 minutos da casa. `app/ponto/turnos.py:534-543`, `app/ponto/calculador/pausa_janela.py:93`
+
+Uma pausa curta após a última saída julgada de um bloco aberto fica fora da medição, pois o recorte termina em `s`. `app/ponto/calculador/pausa_janela.py:28-30,92`
+
+## 5. Pendência nova
+
+- **Célula de outra escala:** a porta carregada resolve pela geradora ou devolve ausência de vínculo. `app/escala/alimentacao.py:289-306`
+- **Folga:** a guarda exclui `trabalho is False`. `pausa_janela.py:79`
+- **Até quatro horas:** defeito B1.
+- **Hoje com turno aberto:** a ausência de saída impede a nova pendência de confirmação. `pausa_janela.py:63,79`
+- **Pausa fixa:** defeito B2.
+
+## 6. Desconto e noturno
+
+A ordem continua correta. Para 03–05 e 06–10, os 360 minutos tornam-se 120 noturnos + 180 diurnos após o desconto de 60. A passagem diurna mede os segmentos efetivamente trabalhados da base. `app/ponto/calculador/pausa_janela.py:118-126`
+
+O desconto sem instante fica em campos próprios. Seu consumo na futura valorização noturna [nao verificado].
+
+## 7. Testes e defeitos sobreviventes [nao verificado]
+
+Os agrupamentos dos casos 13, 15, 16 e 22 preservaram entradas, opções e valores esperados. `app/ponto/tests/test_o280_bateria_da_lei.py:6641-6657`
+
+**Fila — cinco mutantes que sobreviveriam pelas assertivas presentes.** Execução [nao verificado].
+
+1. Suprimir `classificação do cadastro indisponível`. `pausa_janela.py:59`
+2. Suprimir a pendência `pausa abaixo do piso`. `pausa_janela.py:95`
+3. Alterar a fonte exclusivamente da pausa fixa. `pausa_janela.py:96`
+4. Zerar `pausa_devida` exclusivamente na pausa fixa. `pausa_janela.py:114`
+5. Suprimir a pendência `HE fora da janela` quando houver somente `fora_dia`. `pausa_janela.py:111`
+
+**Mais três itens de fila**
+
+6. G-2 usa pares julgados sintéticos. Falta exercitar sua formação pela porta inteira. `test_o280_bateria_da_lei.py:6705-6709`
+7. No G-1 fechado, a conservação depende do acréscimo de 0,5 minuto escrito no teste. O resultado permite inferir o tempo descartado pela diferença entre envelope, trabalho e pausa, mas não o publica diretamente. `test_o280_bateria_da_lei.py:6720`, `pausa_janela.py:113-114` [nao verificado]
+8. Pendências do dia repetidas por bloco. `pausa_janela.py:94,114`, `diff_calculador.py:76-77`
+
+## 8. Certificação
+
+O anexo x_4 relata 35 defeitos derrubados e um sobrevivente. Execução independente [nao verificado].
+
+A porta nova chega ao comando de comparação em leitura. `app/ponto/management/commands/diff_calculador.py:75-81`
+
+Hash, tetos medidos pelo Git, suíte inteira, cobertura integral dos casos reais da DIA e identidade dos valores pagos [nao verificado]. [nao verificado]
+
+Pelo corte do dono, a fatia volta com estes achados após consumir as duas voltas. `app/docs/CORTES.md:3878,3884`
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 23:23 · sessao 16635674be75 · RETRATO-POR-EVENTO · verificador · origem=Code
 
@@ -1274,518 +1459,4 @@ RESUMO: mesma classe sim | seguram 3 | continuar última volta | proximo: corrig
 
 PERGUNTAS DE LEI: 1
 
-## 30/12 22:51 · sessao 5e44fdcd3c33 · RETRATO-POR-EVENTO · verificador · origem=Code
-
-RESUMO: bloqueia 4 | fila 6 | proximo: restaurar MAX agrupado, tratar esperas e recuperar montagem | onde: app/folha/retrato_folha.py:1670
-
-**Ainda não aprovo a entrega.** Os anexos x_4, x_5 e x_6 foram lidos pelo texto fornecido. Os arquivos correspondentes estão ausentes da cópia. Suíte, mutantes e produção [nao verificado]. [nao verificado]
-
-## 1. Os sete bloqueios anteriores
-
-| Bloqueio | Estado | Caso |
-|---|---|---|
-| B1 — Evento antigo confirmado tarde | Fechado | A consulta passou a considerar `processado_em__gte=corte`. `app/folha/management/commands/lavrar_retrato_folha.py:54` |
-| B2 — Colisão da contagem | Fechado | A impressão considera PK e instante de processamento. Substituir um evento por outro altera a impressão. `app/folha/management/commands/lavrar_retrato_folha.py:61-63` |
-| B3 — Transferência | Fechado no caso anterior | A diferença entre o universo gravado e o atual gera candidatura mesmo com fechamento antigo. `app/folha/management/commands/lavrar_retrato_folha.py:95` |
-| B4 — Espera permanente | Aberto | Fechamento com `derivado_em=None` de desligado fora do universo da derivação pode esperar indefinidamente. `app/folha/management/commands/lavrar_retrato_folha.py:64`, `app/ponto/services/fechamento.py:2239-2250` |
-| B5 — Conta vencida durante montagem | Fechado no caso anterior | A segunda leitura descarta individualmente a conta invalidada. Resta a janela concorrente examinada no item 3. `app/folha/management/commands/lavrar_retrato_folha.py:117-125` |
-| B6 — HE decidida com relavra mal-sucedida | Aberto | Existe aviso gravado do ato, mas o lavrador ignora essa fonte. `app/chamados/services/resolver_he.py:166-168`, `app/folha/management/commands/lavrar_retrato_folha.py:43-66` |
-| B7 — Recuperação no minuto seguinte | Aberto | Uma exceção continua deixando a próxima tentativa para outro múltiplo de cinco. `app/chamados/management/commands/consumir_eventos_celula.py:40-42` |
-
-O quarto bloqueio é a regressão dos dois testes de frescor registrada em x_6. [nao verificado]
-
-### Conserto de B4
-
-A espera deve continuar enquanto a conta estiver vencida. Falta identificar quem ficou fora do alcance do recalculador e registrar essa causa.
-
-Em `lavrar_retrato_folha.py:74`, importar `universo_da_competencia`. Depois da primeira leitura, em `:85`, acrescentar:
-
-```python
-        vencidos = {cid for cid, f in fechos.items() if f.derivado_em is None}
-        if vencidos:
-            fora = vencidos - set(universo_da_competencia(foto.mes, foto.ano, foto.empresa_id)
-                                  .filter(pk__in=vencidos).values_list('pk', flat=True))
-            if fora:
-                logger.warning('Retrato %s: contas fora da derivacao: %s', foto.pk, sorted(fora))
-```
-
-`logger` deve ser o logger do módulo. O predicado já existe em `app/ponto/services/fechamento.py:511-572`. A saída definitiva dessas contas depende do ciclo de vida do fechamento existente [nao verificado].
-
-### Conserto de B6
-
-Em `lavrar_retrato_folha.py:43-66`, incorporar os avisos de HE à mesma impressão, usando identificadores negativos para distinguir os avisos dos eventos:
-
-```python
-    from chamados.models import AvisoResolver
-
-    for cid, pk, criado in AvisoResolver.objects.filter(
-            tipo_ato=AvisoResolver.TipoAto.DECIDIR_HE, criado_em__gte=corte,
-            colaborador_id__in=pessoas, dia__range=janela_fechamento(foto.mes, foto.ano, foto.empresa)
-    ).order_by('pk').values_list('colaborador_id', 'pk', 'criado_em'):
-        f = fechos.get(cid)
-        eventos[cid].append((-pk, criado, criado, f is not None and
-                            (f.derivado_em is None or f.derivado_em < criado)))
-```
-
-Inserir antes de `leitura = {}`. A segunda leitura passará pela mesma fonte. Uma decisão confirmada pela lista Resolver pode continuar esperando a conta da Folha. `app/chamados/models.py:5746,5784-5790`, `app/ponto/portas/he.py:235-259`, `app/ponto/services/fechamento.py:2424-2435`.
-
-### Conserto de B7
-
-Reutilizar o alarme persistente já criado pelo envelope do cron. Em `consumir_eventos_celula.py:40-42`:
-
-```python
-        from core.services.crons_quebrados import _vivas
-        agora = timezone.now()
-        if timezone.localtime(agora).minute % 5 == 0 or _vivas('consumir_eventos_celula', '-').exists():
-            self.stdout.write(refazer_por_fato(agora=agora))
-```
-
-A Pauta viva já identifica a quebra e é encerrada após recuperação. `app/core/services/crons_quebrados.py:51-83`, `bin/cron_run.sh:27-35`.
-
-Para uma montagem defeituosa permitir o avanço das outras fotos, envolver `lavrar_retrato_folha.py:111-112` em `try/except Exception`, registrar a exceção, acumular a falha e continuar. Antes do retorno em `:138`, levantar `CommandError` se houve falha, preservando o alarme e o retry. A acomodação conjunta desses consertos no teto permanece [nao verificado].
-
-## 2. Frescor — quarto bloqueio
-
-**Derrubo o filtro com dois `__in` independentes.** Ele forma um produto cartesiano entre pessoas e instantes vistos.
-
-| Caso | Resultado correto |
-|---|---|
-| A viu 09:20, B viu 09:25. A é recalculada às 09:25 | A está desatualizada. O filtro proposto a excluiria indevidamente. |
-| A e B têm o mesmo microssegundo, ambas efetivamente vistas | Ambas estão atualizadas. |
-| Fechamento visto nulo | Comparar com `lavrado_em`. |
-| Pessoa saiu da foto, mas ainda possui fechamento | Sem visto individual, vale a comparação com a manhã. |
-| Foto nunca lavrada | Conservar `nunca lavrado`. |
-| Muitas pessoas vistas | Evitar listas independentes e milhares de condições SQL por pessoa. |
-
-Esses resultados decorrem da comparação individual atual em `app/folha/retrato_folha.py:1677-1691`. O carimbo do fechamento é `auto_now`, sem unicidade entre pessoas. `app/ponto/models.py:484-490`.
-
-### Troca exata proposta
-
-Em `app/folha/retrato_folha.py:1645-1649`:
-
-```python
-    from json import dumps
-    from django.db.models import BooleanField, JSONField, Max, Q
-    from django.db.models.expressions import RawSQL
-    from django.utils import timezone
-```
-
-Substituir `:1670-1673` por:
-
-```python
-    _pendentes = Q(pk__isnull=True)
-    for (_eid, _m, _an), (_lav, _vistos) in _lavras.items():
-        _pendentes |= Q(colaborador__empresa_id=_eid, mes=_m, ano=_an, atualizado_em__gt=_lav) & Q(
-            RawSQL('"ponto_fechamentomensal"."atualizado_em" > COALESCE((%s::jsonb ->> '
-                   '"ponto_fechamentomensal"."colaborador_id"::text)::timestamptz, %s)',
-                   (dumps(_vistos), _lav), output_field=BooleanField()))
-    _fechamentos = {(_eid, _m, _an): (_novo, _atrasado) for _eid, _m, _an, _novo, _atrasado in
-                    FechamentoMensal.objects.filter(_filtro_fechamentos).order_by()
-                    .values_list('colaborador__empresa_id', 'mes', 'ano').annotate(_x=Max('atualizado_em'), _y=Max('atualizado_em', filter=_pendentes))}
-```
-
-Substituir `:1677-1681` por:
-
-```python
-            _lav, _ = _lavras.get((_eid, _m, _an), (None, {}))
-            _novo, _atrasado = _fechamentos.get((_eid, _m, _an), (None, None))
-```
-
-O JSON permite consultar o instante pela própria pessoa. O `COALESCE` resolve ausência e nulo. A comparação estrita preserva inclusive a semântica atual quando o carimbo corrente é anterior ao visto.
-
-A troca ocupa uma linha física adicional, mas recupera uma linha idêntica à base de x_1 na consulta de fechamentos. Assim, a previsão é conservar o teto de **160 adições**. Diff e execução [nao verificado].
-
-**Os dois testes de x_6 devem voltar a passar sem alteração:** [nao verificado]
-
-- A2-R9 identifica a consulta pela presença de `MAX(atualizado_em)` e conta consultas, ainda que contenham duas agregações. `app/folha/tests/test_gestao_folha.py:1146-1148,1195-1206`.
-- V10 mede quantidade de consultas e linhas devolvidas. Acrescentar 299 fechamentos a um grupo existente conserva a quantidade de linhas do resultado agrupado. `app/folha/tests/test_gestao_volta1.py:301-316`.
-
-Passagem efetiva e custo do SQL [nao verificado].
-
-## 3. Concorrência
-
-| Situação | Resultado por leitura |
-|---|---|
-| Manhã grava antes da segunda leitura | A rodada por fato descarta sua montagem pelo carimbo diferente. `lavrar_retrato_folha.py:114-116` |
-| Manhã grava depois da rodada por fato | A manhã substitui o JSON inteiro. Fatos posteriores ao início da manhã voltam a concorrer na próxima rodada. `lavrar_retrato_folha.py:48-64,158-188` |
-| Dois consumidores simultâneos | A trava consultiva permite uma execução por schema. O segundo retorna. `consumir_eventos_celula.py:20-25`, `app/chamados/reconciliador.py:1548-1576` |
-| Fechamento salvo após a segunda leitura | Uma linha provisoriamente velha pode ser gravada. O próximo confronto detecta o carimbo novo. `lavrar_retrato_folha.py:94,117-133` |
-| Pessoa sai durante montagem | A correspondência entre montagem e universo relido impede gravar resultado incompatível. `lavrar_retrato_folha.py:120-125` |
-| Pessoa volta depois da remoção | A ausência de linha volta a torná-la candidata. `lavrar_retrato_folha.py:90-95` |
-
-Os caminhos do lavrador nesta tabela são `app/folha/management/commands/lavrar_retrato_folha.py`.
-
-A foto fica trancada pelo `select_for_update()` na gravação por fato. A manhã usa `update_or_create()` para substituir a foto completa. `app/folha/management/commands/lavrar_retrato_folha.py:113-133,186-188`.
-
-A gravação por fato parte das linhas relidas da foto trancada. Uma atualização de outra pessoa feita anteriormente é preservada. `app/folha/management/commands/lavrar_retrato_folha.py:128-133`.
-
-Há casos de perda permanente de frescor:
-
-- B4, quando a conta nunca volta ao universo da derivação.
-- B6, quando o aviso é a única testemunha disponível e a relavra falha.
-- Uma manhã parada por mais de sete dias pode perder a testemunha de evento já processado devido à limpeza do outbox. `app/chamados/reconciliador.py:1740`.
-
-Não há teste de concorrência real entre transações no arquivo novo. O teste da manhã simula a troca do carimbo dentro da montagem. `app/folha/tests/test_retrato_por_fato.py:206-212`.
-
-## 4. Dinheiro e exportação
-
-| Leitor | Fonte verificada |
-|---|---|
-| TXT Domínio | Fechamentos gravados, classificados pelo export. `app/folha/views.py:271,314`, `app/folha/export.py:865-868` |
-| PDF de validação do TXT | Mesmo leitor e montador do export. `app/folha/validacao_pdf.py:65-67` |
-| PDF do TXT registrado | Registro da exportação. `app/folha/views.py:966-977` |
-| PDF de retidos | `dias_que_seguram`. `app/folha/views.py:1002-1005` |
-| Porta de exportação | `classificar_export`. `app/folha/porta_export.py:537,1449` |
-| Aprovação de fechamento | Fechamento e classificação canônica. `app/ponto/views.py:1299,1318-1325,1391` |
-| PDF da lista da Folha | **Lê o retrato**, pelo mesmo recorte da tela. `app/folha/views_retrato.py:202-209,424-440` |
-
-Atualizar uma linha altera a lista, os contadores e o PDF da lista. Os caminhos de dinheiro acima continuam decidindo pela fonte canônica.
-
-O recorte de pessoas mantém essa fonte e restaura a ordem original do leitor dos fechamentos. `app/folha/fora_da_folha.py:153-160`, `app/folha/retrato_folha.py:1440-1455`.
-
-Igualdade integral dos resultados de classificação em produção [nao verificado].
-
-## 5. Custo e falha
-
-Com quatro empresas, duas competências por empresa e oito fotos existentes:
-
-| Leitura sem fato | Consultas |
-|---|---:|
-| Empresas visíveis | 1 |
-| Fotos e empresas relacionadas | 1 |
-| Fechamentos completos, colaboradores e empresas | 8 |
-| Eventos de cada foto | 8 |
-| Montagem e gravação | 0 |
-| **Total da rotina por fato** | **18** |
-
-`app/colaboradores/queries.py:83-92`, `app/folha/management/commands/lavrar_retrato_folha.py:48-66,79-108`, `app/folha/export.py:865-868`.
-
-Com aproximadamente 750 pessoas presentes nas duas competências, podem ser materializados aproximadamente 1.500 fechamentos completos, mais as linhas JSON das fotos e os eventos encontrados desde o corte. O volume real [nao verificado].
-
-A volta aumentou o custo da descoberta para duas consultas por foto. O teste cobre duas fotos e substitui a montagem por uma função simulada. `app/folha/tests/test_retrato_por_fato.py:138-148`.
-
-**O consumidor pode ultrapassar um minuto.** Seus 45 segundos de prazo pertencem ao consumo do outbox. A montagem por fato ocorre posteriormente, ainda dentro da trava. `app/chamados/reconciliador.py:1544,1737-1741`, `app/chamados/management/commands/consumir_eventos_celula.py:21-42`.
-
-Se a montagem falhar:
-
-- A exceção encerra o comando inteiro e a trava é liberada pelo `finally`. `app/chamados/reconciliador.py:1570-1576`.
-- As baixas anteriores do outbox permanecem gravadas. `app/chamados/reconciliador.py:1723-1732`.
-- O envelope registra a quebra, mas a próxima execução comum pode encerrar o alarme sem ter tentado novamente a montagem. `bin/cron_run.sh:11-35`, `app/chamados/management/commands/consumir_eventos_celula.py:41`.
-- Uma exceção determinística pode repetir indefinidamente e atrasar as fotos seguintes. É B7. `app/folha/management/commands/lavrar_retrato_folha.py:107-112`.
-
-Tempo diário dentro dos 20 minutos e atraso real do consumidor [nao verificado].
-
-## 6. Defeitos plantados e fila
-
-Os dez mutantes de x_3 têm asserções capazes de detectá-los por leitura.
-
-| Mutante | Testemunha em `app/folha/tests/test_retrato_por_fato.py` |
-|---|---|
-| Omitir processamento tardio | :194-197 |
-| Voltar à contagem | :157-164 |
-| Trocar `ultima` por `corte` | :164 |
-| Omitir tempo de execução | :197 |
-| Omitir entrada por transferência | :218 |
-| Perder a ordem canônica | :117-127 |
-| Ignorar conta vencida | :175-178 |
-| Ignorar segunda impressão | :200-205 |
-| Retirar teto de 150 | :239 |
-| Retirar guarda da manhã | :210 |
-
-O x_6 informa dez de dez capturados **na volta anterior**. A execução destes dez mutantes na cópia atual [nao verificado].
-
-### Seis itens de fila
-
-Os primeiros cinco são defeitos que podem passar calados nos testes apresentados. [nao verificado]
-
-1. **Remoção isolada perde a hora da mudança.** Se a única pessoa refeita sai, a marca desaparece com sua linha. A barra pode voltar a mostrar somente a manhã. `app/folha/management/commands/lavrar_retrato_folha.py:128-129`, `app/folha/views_retrato.py:215-218`.
-2. **Colisão entre pares no frescor.** O teste acrescentado usa uma única pessoa. A cura proposta com dois `__in` passaria nele. `app/folha/tests/test_frescor_do_retrato.py:165-175`.
-3. **Renomeação com mudança de posição.** Linha já existente é substituída na posição anterior. A reinserção ordenada vale para linhas novas. `app/folha/management/commands/lavrar_retrato_folha.py:126-131`.
-4. **Limpeza de eventos antigos altera a impressão sem fato da pessoa.** Uma manhã parada permite esse cenário. `app/chamados/reconciliador.py:1740`, `app/folha/management/commands/lavrar_retrato_folha.py:61-63,93-94`.
-5. **Reentrada concorrente após a segunda leitura.** Os testes simulam mudanças antes dessa leitura, deixando a janela final descoberta. `app/folha/tests/test_retrato_por_fato.py:62-67`, `app/folha/management/commands/lavrar_retrato_folha.py:117-133`.
-6. **Custo real da montagem e publicação independente de HE.** Existe fonte de retenção publicada separadamente. A relação com o caso individual de produção [nao verificado]. `app/folha/export.py:1204-1222`, `app/ponto/services/he_pendente_lavrado.py:249-257`.
-
-## 7. Teto e aval
-
-Pelas adições do x_1 reproduzido no pedido:
-
-| Categoria | Adições |
-|---|---:|
-| Comando lavrador | 109 |
-| Consumidor | 5 |
-| Fora da Folha | 10 |
-| Retrato | 26 |
-| Views | 8 |
-| Templates | 2 |
-| **Produto** | **160/160** |
-| Teste por fato | 247 | [nao verificado]
-| Frescor | 12 |
-| Classificação temporal | 1 |
-| **Teste** | **260/260** | [nao verificado]
-
-A comparação Git com a base [nao verificado], pois a cópia está sem repositório Git.
-
-O x_1 preserva os arquivos proibidos pelo aval. As gravações da obra destinam-se ao JSON do retrato, no escritor existente. `app/folha/management/commands/lavrar_retrato_folha.py:132-133,186-188`.
-
-**A última volta precisa caber por substituição.** A troca de frescor tem margem por leitura do patch. A acomodação dos outros três bloqueios e de seus respectivos testes dentro do teto ainda está [nao verificado]. A passagem da suíte e a entrega do caso de origem também permanecem [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 22:48 · sessao 5e5943832052 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
-
-RESUMO: achado | proximo: medir o resumo com os chamados leves da pagina e construir o RED | onde: app/chamados/services/painel.py:467
-
-A cópia não contém histórico Git. O `git log --oneline -3` falhou e os três anexos não existem como arquivos locais. Usei os respectivos textos fornecidos na pergunta. A reconstrução anterior a `125f9e067` é parcial. [nao verificado]
-
-## 1. MAPA
-
-| Peça | Funcionamento atual | Onde |
-|---|---|---|
-| Entrada | `painel_gestao`, com controle de acesso de gestor | app/chamados/views.py:846 |
-| Serviço | `montar_contexto_painel`, recebe filtros, página e modo | app/chamados/services/painel.py:198 |
-| Universo | Filtros de urgência, busca, pessoa, empresa e praça | app/chamados/services/painel.py:113 |
-| Juiz | `particionar_verbos` produz mapa por chamado e contagens | app/chamados/services/painel.py:235 |
-| Recorte | Status, pílula escolhida e pessoas com mensagens por ler | app/chamados/services/painel.py:316 |
-| Paginação | Agrupa chamados filtrados e pagina 25 pessoas | app/chamados/services/painel.py:467 |
-| Página completa | `painel_gestao.html` | app/chamados/views.py:880 |
-| Fragmento HTMX | `_lista_resumo.html` ou `_lista_chamados.html` | app/chamados/views.py:867 |
-| Clique atual | A linha inteira chama `abrirFio`, com `fio_id` como destino | app/templates/chamados/partials/_lista_resumo.html:48 |
-
-### O que acontece quando se clica
-
-1. `abrirFio` mostra o painel direito e faz o `fetch` do modal. `app/templates/chamados/painel_gestao.html:477`
-2. O servidor marca as mensagens do colaborador como lidas e monta os chamados da conversa. Também marca as aberturas ainda não lidas. `app/chamados/views.py:1033`
-3. A escrita efetiva de `lido_dp_em` acontece em `marcar_lidas`. A de `abertura_lida_dp` acontece em `marcar_aberturas_lidas`. `app/chamados/services/nota.py:131`, `app/chamados/models.py:1205`
-4. A resposta dispara `atualizarListaCentral`, posiciona a conversa no cartão solicitado e destaca o destino. `app/templates/chamados/painel_gestao.html:507`
-
-`atualizarListaCentral` pede novamente o fragmento inteiro, com os filtros atuais e a página pedida. O swap substitui `#lista-chamados`, atualiza as pílulas e preserva foco e rolagem. Respostas e decisões dentro do fio também provocam essa releitura. `app/templates/chamados/painel_gestao.html:304`, `:363`, `:418`
-
-### O que a linha já tem
-
-| Dado | Disponibilidade atual |
-|---|---|
-| IDs dos chamados, urgência e criação | Lidos durante o agrupamento |
-| Número de casos e contagens por verbo | Mantidos no grupo |
-| Destino preferencial da conversa | `fio_id` |
-| Urgência e prioridade | `urgente`, `urgencia_ord`, `acao` |
-| Pessoa, empresa e posto | Carregados em lote para a página |
-| Última mensagem e situação de leitura | Já presentes no grupo |
-
-Fontes: `app/chamados/services/painel.py:474`, `:485`, `:494`, `:500`, `:512`.
-
-Falta entregar a coleção individual de chamados ao template, incluindo `assunto`, `titulo`, `status_local` e o resultado de `rotulo_de_linha`. O caminho detalhado já utiliza o juiz e exibe número, assunto, data e verbo. `app/chamados/services/painel.py:399`, `app/templates/chamados/partials/_lista_chamados.html:45`, `:58`, `:80`, `:97`
-
-**Reconstrução da forma anterior.** O teste exige expressamente a ausência de `g.chamados` e de `hx-grp-corpo`, enquanto o template ainda conserva uma referência a `g.chamados.0.obj.pk`. A Gestão de HE preserva o molde colapsável inspirado na Central, inclusive seta e corpo. `app/chamados/tests/test_resumo_so_a_pagina.py:44`, `app/templates/chamados/partials/_lista_resumo.html:49`, `app/templates/ponto/gestao_he.html:426`
-
-## 2. ESCOLHA DO ITEM B
-
-**Recomendo trazer os chamados com a própria página, condicionado à aprovação da medida do item f).** O serviço já dispõe do queryset filtrado, do mapa dos verbos e dos IDs das 25 pessoas. `app/chamados/services/painel.py:357`, `:474`, `:499`
-
-### Volume
-
-- A paginação limita pessoas. Uma pessoa pode ter dezenas de chamados, como já demonstra o teste com 30. `app/chamados/tests/test_painel_gestao_caracterizacao.py:213`
-- Na frota de teste do aval, 600 pessoas com 6.000 chamados, o máximo matemático em uma página de 25 é **5.425 chamados**, supondo que cada uma das outras 575 pessoas tenha pelo menos um. Sem essa condição, o limite é o universo filtrado. Distribuição real [nao verificado]. [nao verificado]
-- No caso de origem, os 47 chamados daquela pessoa devem aparecer integralmente. [nao verificado — requisito do anexo x_1]
-
-### Custo do juiz
-
-`rotulo_de_linha(status_local, verbo)` custa **zero consultas ao banco por invocação**. Trata duas entradas, consulta `ESTADO_TITLE` e devolve texto e tooltip. `app/chamados/services/verbos.py:149`
-
-O trabalho mais caro já ocorre antes, em lote:
-
-- `creditos_perguntas` lê perguntas vinculadas, vitalidade e respostas. `app/chamados/services/raiox.py:72`, `:161`
-- `particionar_verbos` lê cinco colunas dos chamados vivos e produz o mapa de verbos. `app/chamados/services/verbos.py:25`, `:38`
-- O resumo reutiliza esse mapa para produzir contagens, prioridade e destino da conversa. `app/chamados/services/painel.py:474`
-
-Logo, uma consulta adicional sobre o **mesmo queryset filtrado**, limitada aos colaboradores da página, pode trazer `id`, `colaborador_id`, `assunto`, `titulo`, `criado_em`, `urgencia` e `status_local` por `values_list`. O restante é organização e aplicação do juiz existente em memória. `app/chamados/services/painel.py:474`, `:499`, `app/chamados/services/verbos.py:149`
-
-Tempo dessa consulta, renderização e transferência [nao verificado].
-
-| Alternativa | Custo e consequência |
-|---|---|
-| Com a página | Uma consulta adicional e HTML maior. A lista e seus detalhes chegam no mesmo recorte. `app/chamados/services/painel.py:499` |
-| Pedido imediatamente posterior | HTML inicial menor. Exige transportar filtros e página, identificar a resposta vigente, tratar carregamento e evitar repetir a partição já calculada. O padrão assíncrono das propostas oferece referência. `app/templates/chamados/partials/_lista_resumo.html:73` |
-
-### Régua única
-
-Proposta de ensaio, ainda não executado. [nao verificado]
-
-- Mesmas 600 pessoas e 6.000 chamados, incluindo a pessoa com 47 e uma página concentrada.
-- Medir abertura e troca entre as pílulas, três séries de 20 operações por cenário.
-- Registrar mediana e máximo de cada série. Usar a série intermediária conforme o aval.
-- Exigir acréscimo de até 100 ms na mediana e no pior de 20, preservando também os limites anteriores de velocidade do corte. `app/docs/CORTES.md:4006`
-- Medir consultas, bytes, tempo de servidor e tempo até os chamados estarem disponíveis para expansão. Para o pedido posterior, contabilizar também sua latência e processamento.
-- Reaproveitar a instrumentação de consultas e medição de rota existente. `app/chamados/tests/test_central_rapida.py:79`, `app/core/tests/test_selo_performance.py:353`
-
-A escolha definitiva depende desse ensaio. [nao verificado]
-
-## 3. CENSO FECHADO
-
-### Produto
-
-| Arquivo e linha | Responsabilidade | Decisão |
-|---|---|---|
-| `app/chamados/services/painel.py:467` | Produtor dos grupos | Acrescentar chamados leves da página |
-| `app/templates/chamados/partials/_lista_resumo.html:48` | Renderização e clique da pessoa | Restaurar expansão e botão Conversa |
-| `app/templates/chamados/painel_gestao.html:304` | Preservação do estado durante swap | Restaurar pessoas abertas |
-| `app/chamados/views.py:846` | Entrada e seleção do fragmento | Preservar contrato |
-| `app/templates/chamados/partials/_lista_chamados.html:44` | Lista detalhada | Preservar |
-| `app/chamados/views.py:1024` | Conversa e marcação de leitura | Preservar |
-| `app/chamados/services/verbos.py:149` | Juiz do rótulo | Consumir |
-| `app/chamados/templatetags/chamados_tags.py:19` | URL da conversa | Reutilizar |
-
-### Testes que precisam mudar [nao verificado]
-
-| Arquivo e linha | Alteração |
-|---|---|
-| `app/chamados/tests/test_resumo_so_a_pagina.py:23` | Preservar a proteção contra materialização de objetos. Acrescentar prova de que os detalhes pertencem exclusivamente às 25 pessoas da página |
-| `app/chamados/tests/test_resumo_so_a_pagina.py:39` | Substituir as exigências de botão único, ausência do corpo e ausência de chamados |
-| `app/chamados/tests/test_smoke_central_limpa.py:39` | Abrir pessoa, conferir expansão sem pedido e sem leitura, depois abrir conversa |
-| `app/chamados/tests/test_smoke_central_limpa.py:104` | Conferir a contagem de pedidos após a mudança. Com detalhes na página, a expectativa de seis pedidos à Central pode permanecer |
-| `app/chamados/tests/test_smoke_central_limpa.py:169` | O clique que testa a conversa passa a acionar o botão Conversa |
-
-### Testes que ficam [nao verificado]
-
-| Arquivo e linha | Guarda preservada |
-|---|---|
-| `app/chamados/tests/test_central_rapida.py:65` | Pílulas e recortes |
-| `app/chamados/tests/test_central_rapida.py:79` | Consultas constantes |
-| `app/chamados/tests/test_central_rapida.py:122` | Leitura somente ao abrir fio |
-| `app/chamados/tests/test_central_rapida.py:132` | Mensagens seleciona pessoas e seus casos |
-| `app/chamados/tests/test_central_rapida.py:150` | Abertura não lida |
-| `app/chamados/tests/test_central_rapida.py:163` | Última fala humana |
-| `app/chamados/tests/test_central_rapida.py:186` | Propostas em lote |
-| `app/chamados/tests/test_central_rapida.py:198` | Contrato do placar e barra limpa |
-| `app/chamados/tests/test_painel_gestao_caracterizacao.py:207` | Agrupamento e modo detalhado |
-| `app/chamados/tests/test_contract_filtros_painel.py:35` | Contrato cumulativo dos filtros |
-| `app/chamados/tests/test_proposta_faixa_na_tela.py:117` | Badge proposta |
-| `app/chamados/tests/test_ui45_a_gaveta_nao_engole_a_acao.py:195` | Contagem por pessoa ou chamado |
-| `app/chamados/tests/test_ui_fatia2_taxonomia.py:113` | Palavra do juiz na lista detalhada |
-| `app/chamados/tests/test_ui_fio_cabecalho.py:72` | Cabeçalho e telefone do fio |
-| `app/chamados/tests/test_smoke_central_limpa.py:107` | Detalhada, destinos diretos, respostas atrasadas e recusa |
-| `app/core/tests/test_selo_central_escala.py:74` | Ausência de consultas proporcionais às pessoas |
-| `app/core/tests/test_selo_performance.py:412` | Teto de consultas da Central |
-
-### Folha e Ponto
-
-- **Folha:** `test_os6_botao_do_dia_c2.py:370` recorta o alerta de destino, URL publicada e chamada `fetch`. `test_os6_botao_do_dia_c6.py:202` extrai e executa o JS real de `DOMContentLoaded` e `abrirFio`, inclusive o seletor `.hx-grp[data-colab]`. Preservar esses contratos permite manter ambos. [nao verificado]
-- **Folha:** os testes do montador da conversa em `test_os6_botao_do_dia_c2.py:184`, `test_os6_botao_do_dia_c5.py:109` e `test_os6_botao_do_dia_c6.py:280` ficam para a verificação da fatia correspondente. [nao verificado]
-- **Ponto:** `app/ponto/tests/test_atalho_he_abre_o_que_anuncia.py:113` consome a Central para conferir o atalho HE.
-- **Ponto:** os seletores `hx-grp-corpo` em `app/ponto/tests/test_dstl1_espelho_le_a_decisao_de_he.py:280`, `test_tela_gestao_he_forma_b.py:231` e `test_smoke_gestao_he_cascata.py:174` pertencem à Gestão de HE. Seu molde é referência para a Central.
-
-Resultado do censo para a solução proposta: **zero alterações necessárias em testes de folha/ e ponto/**. Confirmação por execução [nao verificado]. [nao verificado]
-
-## 4. LETRAS D A H
-
-| Requisito | Caminho curto | Risco |
-|---|---|---|
-| Chamado abre nele | Botão com `abrirFio` e o PK daquele chamado, reutilizando `fio_url` | Abrir o destino preferencial da pessoa por engano. `app/templates/chamados/painel_gestao.html:511` |
-| Conversa | Botão irmão do expansor, com o `fio_id` atual | Botão dentro de botão ou propagação do clique. `app/templates/chamados/partials/_lista_resumo.html:48` |
-| Seta | `.hx-seta`, girada por `aria-expanded` | Estado visual divergente do corpo. `app/templates/ponto/gestao_he.html:429` |
-| Inicial | Reaproveitar o círculo da lista detalhada | Deslocamento das colunas. `app/templates/chamados/partials/_lista_chamados.html:49` |
-| Borda | `g.urgente` → vermelha, senão `g.acao` → azul, demais → cinza | Confundir prioridade com nova classificação. `app/chamados/services/painel.py:487`, `:494` |
-| Preservação | Capturar IDs abertos no `beforeSwap`, restaurar os ainda presentes no `afterSwap` | Perder expansão ou restaurar pessoa de resposta antiga. `app/templates/chamados/painel_gestao.html:304` |
-| Tab e Enter | Botões nativos `type="button"` com foco visível e `aria-expanded` no expansor | Foco perdido durante swap. `app/templates/chamados/partials/_lista_resumo.html:32` |
-| Celular | Conservar grid responsivo, acrescentar quebra do assunto e área para Conversa | Texto ou botão impondo largura mínima. `app/templates/chamados/partials/_lista_resumo.html:29`, `:37` |
-
-**Estrutura recomendada:** um grupo com expansor, botão Conversa e corpo oculto como irmãos. Um expansor nativo controla o `hidden` do corpo e seu `aria-expanded`. É a adaptação curta do `toggleHe` já existente. `app/templates/ponto/gestao_he.html:429`
-
-Usar IDs estáveis de grupo, expansor e chamado para preservar o foco. Restaurar a expansão antes da restauração de foco e rolagem. `app/templates/chamados/painel_gestao.html:309`
-
-O expansor opera localmente. Os dois tipos de abertura de conversa reutilizam `abrirFio`, sem chamar `filtrarPorColab`. A lista detalhada conserva seu gesto atual. `app/templates/chamados/partials/_lista_chamados.html:44`
-
-**HTMX:** a lista herda `hx-sync="#lista-chamados:replace"`. Um pedido adicional disparado pelo expansor introduziria disputa com a atualização da lista. O smoke atual já reproduz abandono de requisição e `htmx:sendAbort` na concorrência entre filtros. `app/templates/chamados/painel_gestao.html:261`, `app/chamados/tests/test_smoke_central_limpa.py:107`
-
-## 5. CRUZAMENTO COM AS OUTRAS OBRAS
-
-| Obra | Arquivo em comum |
-|---|---|
-| ACABAMENTO-DO-LAUDO-3012 | `app/templates/chamados/painel_gestao.html:613`, função `abrirResolver`. O aval manda incluir busca e praça. `app/docs/CORTES.md:4290` |
-| Teste do acabamento | `app/chamados/tests/test_smoke_central_abre_resolver.py:44`. A interseção com o diff futuro [nao verificado] |
-| PILULA-UMA-MEDIDA | `app/templates/chamados/painel_gestao.html:46`, pílulas e atalhos |
-| Letra da lista | `app/templates/chamados/partials/_lista_resumo.html:30` |
-| Família e medidas da casa | `app/static/css/hasner-ponto.css:49`, `:342`, `:396`, `:535` |
-
-A fatia 1 deve usar a família herdada da página e as medidas existentes, incluindo `.hx-btn-sm` para controles pequenos. A linha atual já utiliza `font:inherit`. `app/templates/chamados/partials/_lista_resumo.html:30`, `app/static/css/hasner-ponto.css:396`
-
-A regra global do anexo x_3 pertence à PILULA-UMA-MEDIDA. O aval LETRA-DA-CASA citado por ele não está disponível no material fornecido. Seu conteúdo integral e eventual diff em construção [nao verificado].
-
-Seguir a ordem estabelecida no x_1, ACABAMENTO → fatia 1 → PILULA, respeitando a exceção de construtor já aberto. Estado atual dessas construções [nao verificado].
-
-## 6. CASOS E RED
-
-Os nomes abaixo são propostas de testes. Os vermelhos foram previstos por leitura, sem execução. [nao verificado] [nao verificado]
-
-| Teste | Resposta exigida pelo aval | Vermelho esperado hoje | [nao verificado]
-|---|---|---|
-| `test_origem_25_pessoas_47_chamados` | 47 aparecem sem pedido, mensagem continua não lida, chamado escolhido abre nele | A pessoa abre o modal imediatamente. `app/templates/chamados/partials/_lista_resumo.html:48` |
-| `test_chamados_apenas_da_pagina` | 25 pessoas com todos os respectivos casos, nenhuma da página seguinte | Grupo não contém os casos. `app/chamados/services/painel.py:512` |
-| `test_expandidos_respeitam_filtro_e_juiz` | Validar, Cobrar, Decidir e demais recortes mostram os chamados e palavras corretos | Falta coleção individual. `app/chamados/services/painel.py:357` |
-| `test_mensagens_preserva_abertura_e_followup` | Expandir preserva as duas formas de não lido. Conversa marca ambas | O modal marca imediatamente. `app/chamados/views.py:1033` |
-| `test_varias_pessoas_abertas_apos_swap` | Duas pessoas abertas continuam assim após atualização. Pessoa removida desaparece | Swap só preserva foco e rolagem. `app/templates/chamados/painel_gestao.html:304` |
-| `test_conversa_e_chamado_tem_destinos_distintos` | Conversa abre como hoje. Chamado abre exatamente no PK clicado | Só existe o primeiro gesto. `app/templates/chamados/partials/_lista_resumo.html:49` |
-| `test_mouse_teclado_e_largura` | Pessoa, Conversa e chamados alcançáveis a 1920, 1366 e 375 | Faltam os controles da expansão. `app/templates/chamados/partials/_lista_resumo.html:48` |
-| `test_bordas_e_seta` | Urgente vermelha, ação azul, resto cinza. Seta acompanha expansão | Só há borda superior e badge urgente. `app/templates/chamados/partials/_lista_resumo.html:30`, `:57` |
-
-Para a ordem dos chamados, a melhor testemunha sobrevivente é `chave_fio`: Validar, Decidir, Cobrar, Registro; dentro do verbo, criação ascendente, urgência e PK. O teste R5 protege a escolha do destino mesmo quando outro chamado é mais antigo. `app/chamados/services/painel.py:472`, `:477`, `app/chamados/tests/test_central_rapida.py:132`
-
-A sequência integral do antigo expandido [nao verificado].
-
-### Dez defeitos para plantar
-
-Proposta de mutantes para o construtor, conforme o rito RED e adversarial de `CLAUDE.md:22`.
-
-| Nº | Defeito | Teste que deve cair | [nao verificado]
-|---|---|---|
-| 1 | Voltar a chamar `abrirFio` ao expandir | `test_origem_25_pessoas_47_chamados` |
-| 2 | Limitar a 25 chamados por pessoa | `test_origem_25_pessoas_47_chamados` |
-| 3 | Buscar chamados por pessoa, criando N+1 | `test_R2_consultas_constantes` |
-| 4 | Buscar casos fora do filtro efetivo | `test_expandidos_respeitam_filtro_e_juiz` |
-| 5 | Exibir `status_local` como palavra da linha | `test_expandidos_respeitam_filtro_e_juiz` |
-| 6 | Marcar abertura ou followup como lido ao expandir | `test_mensagens_preserva_abertura_e_followup` |
-| 7 | Usar `fio_id` em todos os botões de chamado | `test_conversa_e_chamado_tem_destinos_distintos` |
-| 8 | Fechar todas as expansões no swap | `test_varias_pessoas_abertas_apos_swap` |
-| 9 | Trocar a prioridade das bordas | `test_bordas_e_seta` |
-| 10 | Retirar o foco nativo do expansor ou do chamado | `test_mouse_teclado_e_largura` |
-
-Execução dos mutantes [nao verificado].
-
-## 7. DECISÕES PARA O CONSTRUTOR
-
-- **A-1.** Medir a base antes de construir. Usar a mesma frota e a mesma régua para as duas alternativas. `app/docs/CORTES.md:4006`
-- **A-2.** Preferir uma consulta leve por página, após selecionar suas 25 pessoas. `app/chamados/services/painel.py:499`
-- **A-3.** Reutilizar `_part['mapa']` e `_rotulo_de_linha`, com seu texto e tooltip. `app/chamados/services/painel.py:193`, `:399`
-- **A-4.** Preservar `fio_id` e usar a chave existente como referência para ordenar os detalhes, com a ressalva histórica registrada neste dossiê. `app/chamados/services/painel.py:477`
-- **A-5.** Restaurar expansão independente por pessoa, conservando as cinco colunas atuais. `app/templates/chamados/partials/_lista_resumo.html:44`
-- **A-6.** Fazer Conversa e cada chamado reutilizarem a porta existente do fio. `app/templates/chamados/painel_gestao.html:477`
-- **A-7.** Restaurar os grupos abertos no próprio ciclo de substituição da lista. `app/templates/chamados/painel_gestao.html:304`
-- **A-8.** Preservar o selo de consultas constantes, os contratos de Folha e a taxonomia. `app/chamados/tests/test_central_rapida.py:79`, `app/folha/tests/test_os6_botao_do_dia_c6.py:202`, `app/docs/LEIS-UI.md:25`
-- **A-9.** Fotografar antes e depois, conferir dimensões e teclado, executar RED e os dez mutantes conforme o aval. `CLAUDE.md:22`
-
-### Orçamento estimado de linhas que entram
-
-| Produto | Linhas |
-|---|---:|
-| `app/chamados/services/painel.py` | 24 |
-| `app/templates/chamados/partials/_lista_resumo.html` | 58 |
-| `app/templates/chamados/painel_gestao.html` | 
-
-[truncado em 20000 de 21022 caracteres]
-
-## 30/12 22:46 · sessao 4b23a720c094 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 6 | proximo: censo curto da fatia 1 | onde: app/docs/CORTES.md:4006
-- A volta da lista de chamados e do botão Conversa está coberta pela EMENDA (app/docs/CORTES.md:4000).
-- Obs. 1. Leis específicas sobre linha expansível, botão dentro da linha e teclado ausentes da cópia [nao verificado]. O botão atual envolve a linha inteira (app/templates/chamados/partials/_lista_resumo.html:48).
-- Obs. 2. A ação que passar de um segundo exige aviso e trava do controle acionado (app/docs/LEIS-UI.md:57).
-- A lista deve consumir `rotulo_de_linha` e a classificação existente, conforme o aval (app/chamados/services/painel.py:399; app/docs/LEIS.md:60).
-- A abertura da conversa carimba a leitura. Expandir a pessoa deve preservar o não lido (app/chamados/views.py:1035).
-- Obs. 3. Os tetos são cumulativos: 0,5 s no comum, 1 s no pior de 20 e acréscimo máximo de 0,1 s. O teto anterior permanece vigente (app/docs/CORTES.md:4006).
-- Obs. 4. BUG 73 exige clique do Ronald se tocar também template base ou seus includes. Todo selo de front cobre as duas cascas (.claude/skills/front-ui/SKILL.md:15).
-- Obs. 5. O x_3 fornecido exige preservar a letra e fotografar mudanças de elemento. Seu registro na cópia [nao verificado].
-- Obs. 6. O dossiê precisa atualizar suas referências. O modal atual também carimba aberturas lidas (app/chamados/views.py:1044).
-- Os dois testes expressamente emendados existem (app/chamados/tests/test_resumo_so_a_pagina.py:23; app/chamados/tests/test_smoke_central_limpa.py:65).
-- A fatia 2 corresponde ao MODAL-LOTE, com alvo registrado de 1 segundo (app/docs/TICKETS.md:1163).
-- O rito proposto atende aos portões de revisão, certificação e pouso (CLAUDE.md:175; .claude/skills/suite-e-pistas/SKILL.md:46; .claude/skills/raias-e-pouso/SKILL.md:46).
-
-_9023 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9026 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
