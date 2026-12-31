@@ -1,7 +1,644 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 14:47** · publicado em **31/12/2026 14:49** (UTC-3)
+> Ultima resposta processada: **31/12/2026 14:52** · publicado em **31/12/2026 14:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 14:52 · sessao 7926a06aaec3 · O280 · leitura · origem=Code
+
+RESUMO: carga semanal cadastrada e comparação diária disponíveis, com lacunas na atribuição de HE por período | proximo: rodar a sonda | onde: app/ponto/calculador/cadastro.py:54
+
+- **F8-2:** `pontualidade_dos_julgados` declara indeterminado o desconto do dia misto, inclusive seu bruto. NAO MEDIDO. `app/ponto/calculador/pontualidade.py:125`.
+- **F8-5:** `noturno_dos_julgados` exige cotas por período. A lavra agrega as extras por dia, perdendo essa atribuição. NAO MEDIDO. `app/ponto/calculador/noturno.py:110`, `app/ponto/services/dia_pago.py:187`.
+- **F7-N:** `_jornada` e `_janela` permitem comparar a extensão noturna após um vão dentro da mesma jornada. `app/ponto/calculador/noturno.py:23`, `:46`.
+- **F5-S:** `pontualidade_dos_julgados`, `_dia_encerrado_motivo_puro`, `perto_do_marco` e `DiaPago.horas_saida_antecipada`. Linha gravada ausente deixa a comparação indeterminada. `app/ponto/calculador/pontualidade.py:151`, `app/ponto/turnos.py:2208`, `app/escala/regua_defesa.py:440`, `app/ponto/models.py:340`.
+- **F9-6:** carga semanal vigente de `CadastroDia.parametros['carga_semanal_min']`. Compara relógio e hora legal após retirar HE diária decidida. `app/ponto/calculador/cadastro.py:54`, `app/ponto/calculador/noturno.py:142`.
+- **F9-7:** atribuição hipotética ao último dia trabalhado versus distribuição cronológica do excedente. As cotas diárias alimentam o cálculo. `app/ponto/calculador/noturno.py:88`, `app/ponto/motor_calculo_v2.py:3624`.
+- **F9-8:** `datas_falta_janela` e os dois repousos cadastrados permitem medir alcance e diferença em descansos. A conversão da perda do repouso regular em minutos permanece [nao verificado]. `app/folha/export.py:239`, `app/ponto/calculador/cadastro.py:54`.
+- **F9-9:** descanso trabalhado pela escala e trabalho julgado. Reflexo hipotético sobre a HE elegível gravada, condicionado à elegibilidade do DSR. `app/ponto/motor_calculo_v2.py:3094`.
+- **F9-10:** crédito integral decidido por `carga_creditos_v3`. Compara os divisores com e sem os dias abonados. `app/ponto/calculador/pontualidade.py:20`, `app/ponto/turnos.py:2946`.
+- **F9-11:** cadastro abrangente de remuneração horista ainda em aberto. NAO MEDIDO. `app/docs/FILA.md:52`, `app/folha/tests/test_inventario_folha.py:206`.
+- A sonda usa semanas de segunda a domingo inteiramente contidas na união das competências. Em F9, `dias=N` significa semanas. `app/ponto/motor_calculo_v2.py:3050`, `app/ponto/janelas.py:66`.
+- A alimentação em memória de `escala_vigente` evita a consulta individual por dia, preservando o juiz original. `app/escala/servico_jornada.py:39`, `app/escala/alimentacao.py:248`.
+- Feriado coincidente com descanso de escala pode impedir sua classificação para F9-8/9. `app/escala/models.py:1336`.
+- Os anexos foram utilizados conforme fornecidos no texto. Execução da sonda e números efetivos de produção [nao verificado].
+
+```python
+import datetime as dt
+import json
+from collections import defaultdict, Counter
+from unittest.mock import patch
+
+from django.utils import timezone
+
+from colaboradores.models import Colaborador, Empresa
+from escala import servico_jornada as SJ
+from escala.alimentacao import (
+    celulas_do_periodo,
+    escalas_do_periodo_por_colab,
+)
+from escala.regua_defesa import perto_do_marco, RAIO_DO_MARCO_MIN
+from escala.utils import cadeia_do_dia
+from folha.export import datas_falta_janela, minutos_de_falta_por_dia
+from ponto.calculador import noturno as N
+from ponto.calculador import pontualidade as P
+from ponto.calculador.cadastro import cadastro_dos_dias
+from ponto.calculador.dia_e_pares import carga_dia_e_pares
+from ponto.calculador.intrajornada import intrajornada_dos_julgados
+from ponto.calculador.regras import intermitente_do_tipo
+from ponto.catalogo.ausencias import descontam_vigentes
+from ponto.janelas import janela_fechamento
+from ponto.models import Ausencia, DiaPago
+from ponto.turnos import _q_cobertura, _dia_encerrado_motivo_puro
+
+ANO = 2026
+MESES = (11, 12)
+EPS = 1e-6
+UM = dt.timedelta(days=1)
+
+AGORA = timezone.localtime(timezone.now())
+print("INICIO|" + AGORA.isoformat())
+
+PERGUNTAS = (
+    "F8-2", "F8-5", "F7-N", "F5-S",
+    "F9-6", "F9-7", "F9-8", "F9-9",
+    "F9-10", "F9-11",
+)
+
+FIXOS = {
+    "F8-2": (
+        "classificacao normal/folga por bloco e bruto indisponiveis "
+        "(pontualidade.py:125)"
+    ),
+    "F8-5": (
+        "cotas HE por periodo indisponiveis; DiaPago agrega o dia "
+        "(noturno.py:110; dia_pago.py:187)"
+    ),
+    "F9-11": (
+        "sem cadastro abrangente de regime horista "
+        "(app/docs/FILA.md:52)"
+    ),
+}
+
+R = defaultdict(lambda: {
+    "pessoas": set(),
+    "casos": set(),
+    "exemplos": [],
+    "minutos": Counter(),
+})
+avaliados = Counter()
+indeterminados = Counter()
+sem_delta = Counter()
+sem_split = Counter()
+
+
+def soma(k, cid, dia, **numeros):
+    r = R[k]
+    chave = (cid, dia)
+    if chave in r["casos"]:
+        return
+    r["pessoas"].add(cid)
+    r["casos"].add(chave)
+    r["minutos"].update(numeros)
+    if len(r["exemplos"]) < 5:
+        r["exemplos"].append((cid, dia.isoformat()))
+
+
+def datas(ini, fim):
+    return [ini + n * UM for n in range((fim - ini).days + 1)]
+
+
+def semanas(ini, fim, competencia):
+    seg = ini + dt.timedelta(days=(-ini.weekday()) % 7)
+    while seg + 6 * UM <= fim:
+        ds = datas(seg, seg + 6 * UM)
+        if ds[-1] < AGORA.date() and all(d in competencia for d in ds):
+            yield ds
+        seg += 7 * UM
+
+
+def grupos_do_dia(r, d, rs):
+    grupos = defaultdict(list)
+    for q in rs:
+        identidade = (r.jornadas_por_bloco or {}).get((d, q.envelope[0]))
+        grupos[identidade].append(q)
+    return grupos
+
+
+def retornos(d, c, p):
+    internos = {
+        m for tp, m in cadeia_do_dia(d, c.marcos, c.pausas)[1:-1]
+        if tp == "E"
+    }
+    if p and p.tolerada:
+        return {
+            m + dt.timedelta(minutes=delta): m
+            for m, delta in p.variacoes if m in internos
+        }
+    return {}
+
+
+def cortes_de_vao(qs, pares):
+    # Somente saidas e novas entradas dos pares efetivamente julgados.
+    fechados = N._unir(
+        (timezone.localtime(a), timezone.localtime(z))
+        for a, z in pares
+        if any(
+            q.envelope[0] is not None
+            and q.envelope[1] is not None
+            and q.envelope[0] <= a < z <= q.envelope[1]
+            for q in qs
+        )
+    )
+    if len(fechados) < 2:
+        return ()
+
+    inicio, fim = fechados[0][0], fechados[-1][1]
+    cortes = []
+    for dia in datas(inicio.date(), fim.date() + UM):
+        zero = timezone.make_aware(dt.datetime.combine(dia, dt.time.min))
+        noite = zero - dt.timedelta(hours=2)
+        cinco = zero + dt.timedelta(hours=5)
+        sete = zero + dt.timedelta(hours=7)
+
+        for (_, sai), (entra, _) in zip(fechados, fechados[1:]):
+            if noite < sai < cinco and sai < entra < sete and cinco < fim:
+                a = max(cinco, entra)
+                if a < fim:
+                    cortes.append((a, fim))
+
+    return N._unir(cortes)
+
+
+def medir_vao(cid, d, r, c, p, n, rs, pares):
+    k = "F7-N"
+    if not c or not c.cct:
+        indeterminados[k] += 1
+        return
+    if not c.cct.prorrogacao_pos5h:
+        avaliados[k] += 1
+        return
+
+    grupos = grupos_do_dia(r, d, rs)
+    cortes = {
+        identidade: cortes_de_vao(qs, pares)
+        for identidade, qs in grupos.items()
+    }
+    if not any(cortes.values()):
+        avaliados[k] += 1
+        return
+
+    if None in grupos or n is None or n.noturno_relogio_min is None:
+        indeterminados[k] += 1
+        return
+
+    retorno = retornos(d, c, p)
+    trabalhos = []
+    janelas_com = []
+    janelas_sem = []
+
+    for identidade, qs in grupos.items():
+        trabalho, _, janela = N._jornada(qs, c, retorno)
+        trabalhos.extend(trabalho)
+        janelas_com.extend(janela)
+        janelas_sem.extend(N._fora(janela, cortes[identidade]))
+
+    trabalho = N._unir(trabalhos)
+    com = N._medida(N._dentro(trabalho, N._unir(janelas_com)))
+    sem = N._medida(N._dentro(trabalho, N._unir(janelas_sem)))
+
+    if abs(com - n.noturno_relogio_min) > EPS:
+        indeterminados[k] += 1
+        return
+
+    avaliados[k] += 1
+    fator = 1 if c.cct.hora_reduzida_afastada else 8 / 7
+    soma(k, cid, d,
+         com_relogio=com, sem_relogio=sem,
+         delta_relogio=com - sem,
+         com_legais=com * fator, sem_legais=sem * fator,
+         delta_legais=(com - sem) * fator)
+
+
+def linha_com_rubricas(x):
+    if x is None:
+        return False
+    # Retrato criado sem lavratura tem rubricas preenchidas com zero.
+    return (x.detalhe or {}).get("o_que") != (
+        "retrato da competencia exportada: dia da grade sem linha de lavratura"
+    )
+
+
+def medir_saida(cid, d, c, p, pares, blocos, abertos, celulas, gravado):
+    k = "F5-S"
+    if not c or not c.vinculo or c.trabalha is None:
+        indeterminados[k] += 1
+        return
+
+    cadeia = cadeia_do_dia(d, c.marcos, c.pausas)
+    if not c.trabalha or len(cadeia) < 4 or not pares or d in abertos:
+        avaliados[k] += 1
+        return
+
+    ultimo = timezone.localtime(max(z for _, z in pares))
+    hf = cadeia[-1][1]
+
+    ida = any(
+        tp == "S"
+        and perto_do_marco(marco, ultimo)
+        and abs((ultimo - marco).total_seconds()) <= RAIO_DO_MARCO_MIN * 60
+        for tp, marco in cadeia[1:-1]
+    )
+
+    if not ida or perto_do_marco(hf, ultimo):
+        avaliados[k] += 1
+        return
+
+    if _dia_encerrado_motivo_puro(
+        blocos, c.vinculo, d, AGORA, celulas=celulas
+    ) is not None:
+        avaliados[k] += 1
+        return
+
+    avaliados[k] += 1
+    if p is None or p.antecipada is None:
+        sem_delta[k] += 1
+        soma(k, cid, d)
+        return
+
+    if not linha_com_rubricas(gravado):
+        sem_delta[k] += 1
+        soma(k, cid, d, novo_sem_par_gravado=p.antecipada)
+        return
+
+    antigo = 60 * float(gravado.horas_saida_antecipada)
+    soma(k, cid, d,
+         novo=p.antecipada,
+         gravado=antigo,
+         delta=p.antecipada - antigo)
+
+
+def trabalho_do_dia(d, noturno):
+    n = noturno.get(d)
+    # A resposta N cobre os dias com pares, abertos ou pendencias.
+    if n is None:
+        return 0.0
+    return n.trabalho_min
+
+
+def saldo_do_dia(d, c, noturno):
+    n = noturno.get(d)
+    if n is None:
+        return (0.0, 0.0, 0.0, 0.0)
+
+    campos = (
+        n.trabalho_min,
+        n.noturno_relogio_min,
+        n.noturno_legais_min,
+        n.he50_min,
+        n.he100_min,
+        n.he50_noturna_min,
+        n.he100_noturna_min,
+    )
+    if any(x is None for x in campos):
+        return None
+
+    he = n.he50_min + n.he100_min
+    he_not = n.he50_noturna_min + n.he100_noturna_min
+    rel = n.trabalho_min - he
+    not_rel = n.noturno_relogio_min - he_not
+
+    if min(rel, not_rel) < -EPS or not_rel > rel + EPS:
+        return None
+
+    rel = max(0.0, rel)
+    not_rel = max(0.0, not_rel)
+    fator = 1 if c.cct.hora_reduzida_afastada else 8 / 7
+
+    return (
+        rel,
+        rel + not_rel * (fator - 1),
+        not_rel,
+        not_rel * fator,
+    )
+
+
+def plano_do_dia(d, r, c, p, intra, n, rs, creditado):
+    grupos = grupos_do_dia(r, d, rs)
+    if not grupos or None in grupos:
+        return None
+
+    retorno = retornos(d, c, p)
+    partes = [N._jornada(qs, c, retorno) for qs in grupos.values()]
+    trabalho, base, janela = (
+        N._unir(t for ps in componente for t in ps)
+        for componente in zip(*partes)
+    )
+    cotas = []
+
+    if n.he50_min + n.he100_min > EPS:
+        if len(grupos) != 1:
+            return None
+        cotas, _ = N._cotas(
+            rs, c, p, intra, base,
+            creditado or bool(p and (p.credito or any(p.cobertura or ())))
+        )
+        if cotas is None:
+            return None
+
+    he = N._he(base, janela, cotas)
+    esperado = (
+        n.he50_min, n.he100_min,
+        n.he50_noturna_min, n.he100_noturna_min,
+    )
+    if he is None or any(abs(a - b) > EPS for a, b in zip(he, esperado)):
+        return None
+
+    fator = 1 if c.cct.hora_reduzida_afastada else 8 / 7
+    return trabalho, base, janela, cotas, fator
+
+
+def saldo_prefixo(plano, ate):
+    trabalho, base, janela, cotas, fator = plano
+    prefixo = ((trabalho[0][0], ate),)
+    j_not = N._dentro(janela, prefixo)
+
+    he = N._he(base, prefixo, cotas)
+    he_not = N._he(base, j_not, cotas)
+
+    rel = (
+        N._medida(N._dentro(trabalho, prefixo))
+        - he[2] - he[3]
+    )
+    not_rel = (
+        N._medida(N._dentro(trabalho, j_not))
+        - he_not[2] - he_not[3]
+    )
+
+    return rel, rel + not_rel * (fator - 1), not_rel, not_rel * fator
+
+
+def prefixo_ate_carga(plano, alvo, unidade):
+    trabalho = plano[0]
+    lo, hi = trabalho[0][0], trabalho[-1][1]
+
+    # Encontra a fronteira dentro do trecho efetivamente trabalhado.
+    for _ in range(42):
+        meio = lo + (hi - lo) / 2
+        if meio == lo or meio == hi:
+            break
+        if saldo_prefixo(plano, meio)[unidade] < alvo:
+            lo = meio
+        else:
+            hi = meio
+
+    return saldo_prefixo(plano, hi)
+
+
+def extras_gravadas(cid, ds, competencia, trabalho, gravadas, ajustes):
+    if any((cid, competencia[d]) not in ajustes for d in ds):
+        return None
+
+    bruto = elegivel = 0.0
+    for d in ds:
+        x = gravadas.get((cid, competencia[d], d))
+        if x is None:
+            if trabalho[d] != 0:
+                return None
+            continue
+        if not linha_com_rubricas(x):
+            return None
+
+        total = 60 * (x.horas_extras_50 + x.horas_extras_100)
+        feriado = 60 * x.horas_extras_100_feriado
+        if total < -EPS or feriado < -EPS or feriado > total + EPS:
+            return None
+
+        bruto += total
+        elegivel += total - feriado
+
+    return bruto, elegivel
+
+
+def atribuicao(ds, saldos, carga, unidade, ultimo, obter_plano):
+    acumulado = movidos = excedente_noturno = 0.0
+    total = 0.0
+    split_decidido = True
+
+    for d in ds:
+        saldo = saldos[d][unidade]
+        antes = max(0.0, acumulado - carga)
+        depois = max(0.0, acumulado + saldo - carga)
+        parcela = depois - antes
+        acumulado += saldo
+
+        if parcela <= EPS:
+            continue
+
+        total += parcela
+        if d != ultimo:
+            movidos += parcela
+
+        noturno = saldos[d][unidade + 2]
+        if parcela >= saldo - EPS:
+            excedente_noturno += noturno
+        elif noturno > EPS:
+            plano = obter_plano(d)
+            if plano is None or not plano[0]:
+                split_decidido = False
+                continue
+
+            fim = saldo_prefixo(plano, plano[0][-1][1])
+            if abs(fim[unidade] - saldo) > EPS:
+                split_decidido = False
+                continue
+
+            prefixo = prefixo_ate_carga(plano, saldo - parcela, unidade)
+            excedente_noturno += max(0.0, noturno - prefixo[unidade + 2])
+
+    return total, movidos, (
+        excedente_noturno if split_decidido else None
+    )
+
+
+for e in Empresa.objects.filter(ativa=True).order_by("pk"):
+    janelas = {mes: janela_fechamento(mes, ANO, e) for mes in MESES}
+    ini = min(a for a, _ in janelas.values())
+    fim = max(z for _, z in janelas.values())
+
+    competencia = {
+        d: mes
+        for mes, (a, z) in janelas.items()
+        for d in datas(a, z)
+    }
+
+    pessoas = list(
+        Colaborador.objects.filter(empresa=e)
+        .select_related("empresa")
+        .order_by("pk")
+    )
+    ids = [c.pk for c in pessoas]
+    ids_set = set(ids)
+    if not ids:
+        continue
+
+    cad = cadastro_dos_dias(pessoas, ini, fim)
+    classes = defaultdict(dict)
+    cad_por_colab = defaultdict(dict)
+
+    for (cid, d), c in cad.items():
+        classes[cid][d] = (c.trabalha, d in c.feriados, None)
+        cad_por_colab[cid][d] = c
+
+    creditos = P.carga_creditos_v3(ids, ini, fim)
+
+    # Alimentacao em lote do mesmo escala_vigente usado pelo juiz.
+    celulas = celulas_do_periodo(ids, ini, fim)
+    vinculos = escalas_do_periodo_por_colab(
+        ids, ini, fim,
+        mais=[
+            cel.escala_geradora_id
+            for cel in celulas.values()
+            if cel.escala_geradora_id is not None
+        ],
+    )
+    indice = {
+        ec.pk: ec
+        for vs in vinculos.values()
+        for ec in vs
+    }
+
+    original = SJ.escala_vigente
+
+    def vigente_alimentada(
+        colaborador, data, celulas=None, *, escalas_por_id=None
+    ):
+        cid = getattr(colaborador, "pk", colaborador)
+        if (
+            celulas is None and escalas_por_id is None
+            and cid in ids_set and ini <= data <= fim
+        ):
+            return original(
+                colaborador, data,
+                celulas=celulas_lote,
+                escalas_por_id=indice,
+            )
+        return original(
+            colaborador, data,
+            celulas=celulas,
+            escalas_por_id=escalas_por_id,
+        )
+
+    celulas_lote = celulas
+    with patch.object(SJ, "escala_vigente", vigente_alimentada):
+        lote = carga_dia_e_pares(
+            ids, ini, fim, empresa=e, classificacao=classes
+        )
+
+    gravadas = {}
+    ajustes = set()
+
+    for x in DiaPago.objects.filter(
+        colaborador_id__in=ids,
+        ano=ANO,
+        mes__in=MESES,
+        versao="motor",
+    ):
+        if x.tipo == DiaPago.TIPO_DIA:
+            gravadas[x.colaborador_id, x.mes, x.data] = x
+        elif x.tipo == DiaPago.TIPO_AJUSTE:
+            ajustes.add((x.colaborador_id, x.mes))
+
+    faltas_registros = defaultdict(list)
+    for a in Ausencia.objects.filter(
+        colaborador_id__in=ids,
+        tipo__in=descontam_vigentes(),
+        status="aprovada",
+    ).filter(_q_cobertura(ini, fim)).select_related("colaborador__empresa"):
+        faltas_registros[a.colaborador_id].append(a)
+
+    semanas_empresa = list(semanas(ini, fim, competencia))
+
+    for pessoa in pessoas:
+        cid = pessoa.pk
+        r = lote[cid]
+        cs = cad_por_colab[cid]
+        inteiras, parciais, soltos = creditos[cid]
+
+        pt = P.pontualidade_dos_julgados(
+            r, cs,
+            ausencias_inteiras_por_dia=inteiras,
+            parciais=parciais,
+            creditos_por_dia=soltos,
+        )
+
+        intra = intrajornada_dos_julgados(
+            r, cs, jornadas_por_bloco=r.jornadas_por_bloco
+        )
+
+        creditados = (
+            set(inteiras) | set(soltos)
+            | {a.data - n * UM for a in parciais for n in (0, 1)}
+        )
+
+        noturno = N.noturno_dos_julgados(
+            r, cs, pontualidade=pt, intrajornada=intra,
+            dias_com_credito=creditados,
+        )
+
+        opcoes_falta = dict(
+            empresa=e,
+            dias_inteiros=inteiras,
+            periodo_dias_inteiros=(ini, fim),
+            registros=faltas_registros[cid],
+        )
+
+        faltas = set(datas_falta_janela(pessoa, ini, fim, **opcoes_falta))
+        faltas_min = minutos_de_falta_por_dia(
+            pessoa, ini, fim, **opcoes_falta
+        )
+
+        rs_dia = defaultdict(list)
+        pares_dia = defaultdict(list)
+        blocos_dia = defaultdict(list)
+
+        for q in r.pausa_janela:
+            rs_dia[q.dia].append(q)
+
+        for a, z, d in r.pares:
+            if z is not None:
+                pares_dia[d].append((a, z))
+
+        for b in r.blocos:
+            blocos_dia[b.data_turno].append(b)
+
+        abertos = {d for _, _, d in r.abertos}
+
+        for d, pares in pares_dia.items():
+            if d not in competencia:
+                continue
+
+            c = cs.get(d)
+            p = pt.get(d)
+            n = noturno.get(d)
+            rs = tuple(dict.fromkeys(rs_dia[d]))
+
+            medir_vao(cid, d, r, c, p, n, rs, pares)
+
+            medir_saida(
+                cid, d, c, p, pares, blocos_dia[d],
+                abertos, celulas,
+                gravadas.get((cid, competencia[d], d))
+            )
+
+        for ds in semanas_empresa:
+            seg, dom = ds[0], ds[-1]
+
+            if pessoa.data_admissao and pessoa.data_admissao > seg:
+                continue
+            if pessoa.data_demissao and pessoa.data_demissao < dom:
+                continue
+
+[truncado em 20000 de 29071 caracteres]
 
 ## 31/12 14:47 · sessao 4792014757d0 · - · - · origem=Ronald (tmux)
 
@@ -1203,14 +1840,4 @@ Em B19, 60 minutos de HE, saldo aritmético pela carga contratual zero e saldo a
 
 **Erros adicionais:** referências LEIS:963,1004,1066 do estudo apontam para assuntos diferentes do banco. A fonte de falta proposta é compartilhada com o escritor pago, que já invoca `minutos_de_falta_por_dia` (`app/folha/export.py:196–213`, `app/ponto/services/fechamento.py:1181–1184`). O corpo de encerramento também é compartilhado, inclusive com a rescisão (`app/ponto/turnos.py:2256–2277,3529–3533`, `app/folha/services/rescisao_txt.py:130`). A alimentação nova deve reutilizar essas autoridades pela porta exclusiva de leitura do DIFF (`app/ponto/management/commands/diff_calculador.py:69–101`).
 
-## 31/12 14:17 · sessao 346ed6695820 · - · - · origem=Ronald (tmux)
-
-- **F8-1 — CADASTRO OU AVISO.** O aval determina que o degrau “vira cadastro por convencao, fila, nao trava a v3” (`app/docs/PROMPTS.md:1702`). Excesso comprovado de 180 minutos, classes pendentes de verificação da cláusula pelo DP. Fundamentos adicionais em `app/docs/LEIS.md:64,84`, `app/docs/PROMPTS.md:1360` e `app/docs/BACKLOG.md:1056`.
-- **F8-2 — PERGUNTA DE LEI.** A L-093 usa “trabalhado do dia”, sem especificar a inclusão da folga trabalhada (`app/docs/LEIS.md:113`). O corte da folga preserva rubricas próprias (`app/docs/PROMPTS.md:299`). Ronald retirou a afirmação de que 30 era a resposta legal (`app/docs/PROMPTS.md:4215`). A pergunta permanece expressa no `app/docs/BACKLOG.md:2976`. Opções: incluir a folga, desconto zero; excluí-la, desconto de 30. Recomendo a primeira pela redação diária. Medir pessoas com trabalho normal abaixo do previsto, folga trabalhada e pontualidade bruta positiva, comparando os dois tetos.
-- **F8-3 — CADASTRO OU AVISO.** O corte manda manter “o dia que mistura jornada normal e folga trabalhada como dúvida até as fatias 8 e 11” (`app/docs/LEIS.md:896`, `app/docs/CORTES.md:4668`). O carregador já identifica jornadas, mas a classificação chega por dia (`app/ponto/calculador/dia_e_pares.py:41-49,98-106`). Deve preservar os fatos conhecidos e declarar indeterminadas as rubricas dependentes da classificação, como já faz a pontualidade (`app/ponto/calculador/pontualidade.py:123-126`).
-- **F8-4 — CADASTRO OU AVISO.** A ordem específica é “aviso no cadastro do sindicato ao ligar a clausula, e so ai a pergunta vai ao Ronald” (`app/docs/BACKLOG.md:3468`). As emendas L-097 e L-086 condicionam a dobra ao ciclo (`app/docs/LEIS.md:117,120`). A fatia 7 já produz a causa explícita e conserva trabalho e noturno (`app/ponto/calculador/noturno.py:151-159`).
-- **F8-5 — PERGUNTA DE LEI**, restringindo-a ao empate genuíno entre períodos independentes e válidos. Os cortes ancoram a HE por período e determinam transbordo reverso (`app/docs/PROMPTS.md:344,1744,1754`), sem prioridade entre períodos simultâneos. L-110 exige invariantes, sem fixar uma divisão do dinheiro (`app/docs/LEIS.md:138`). Opções: 30 minutos HE50 noturna e zero HE100 noturna, ou zero e 30, respectivamente. Recomendo a segunda se a coexistência de origens válidas for comprovada. Medir pessoas com períodos independentes de mesma saída, concorrência pela parcela noturna e diferença entre as duas divisões. Produção [nao verificado]. **O caso B20 fornecido tem apenas um período físico e comporta solução técnica de 15/15**, pelo rateio da função expressamente autorizada no corte de 02/10 (`app/ponto/motor_calculo_v2.py:442-449,468-484`, `app/ponto/calculador/noturno.py:88-108`).
-
-Total sugerido da fatia 8: duas perguntas genuínas, F8-2 e F8-5.
-
-_2569 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2570 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
