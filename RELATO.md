@@ -32069,3 +32069,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 16:37 colhido UNIFORMES r_antigas/r.rc (16:37 rc=1): testes antigos sobre o código novo, 15 verdes e 6 quedas; lendo quais são mudança pedida e qual é prova perdida
 - 16:44 superado SENHA-ERRADA-MEDE-O-LIMITE r_1/r.rc (16:44 rc=1): prova do commit velho, trocada pela r_2 no commit da volta
 - 16:45 UNIFORMES: a prova da volta caiu no código certo; dois erros do próprio teste (rótulo em duas partes e a espera da pílula do Painel), diagnóstico em diag_smoke
+- 16:49 colhido UNIFORMES diag_smoke/r.rc (16:49 rc=1)
+- 16:50 colhido UNIFORMES r_antigas2/r.rc (16:50 rc=1): o smoke antigo também lê o CSS publicado; refeito em r_antigas3 com o CSS da cópia
