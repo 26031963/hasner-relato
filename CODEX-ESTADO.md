@@ -1,7 +1,126 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 20:22** · publicado em **31/12/2026 20:24** (UTC-3)
+> Ultima resposta processada: **31/12/2026 20:30** · publicado em **31/12/2026 20:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 20:30 · sessao fd6d0441918b · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED, mutantes e suíte | onde: app/ponto/calculador/he_diaria.py:72
+
+## Entrega O280 — fatia 8
+
+O diff está na cópia indicada, sobre a BASE `666ea5076225258323853893913a2e06229489c0`. A conta diária passou para `he_diaria.py`, consumida pela porta dos julgados. O destino operacional continua sendo o comparador. `app/ponto/calculador/noturno.py:89`, `app/ponto/management/commands/diff_calculador.py:95`.
+
+O caso de origem de 12/12/2026 está escrito com **420 minutos trabalhados, HE50 de 60 minutos, toda noturna, 480 minutos noturnos legais e atraso líquido zero**. `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:12`. Resultado executado [nao verificado].
+
+### Teto
+
+| Arquivo | Linhas acrescentadas |
+|---|---:|
+| `calculador/he_diaria.py` | 146 |
+| `calculador/noturno.py` | 36 |
+| `calculador/pontualidade.py` | 26 |
+| `calculador/pausa_janela.py` | 9 |
+| `calculador/intrajornada.py` | 4 |
+| `diff_calculador.py` | 1 |
+| **Produto** | **222/222** |
+| `test_v3_he_diaria_dos_julgados.py` | 135 |
+| `test_v3_noturno_dos_julgados.py` | 27 |
+| `test_s5b_porta_unica.py` | 22 |
+| `test_v3_intrajornada_julgada.py` | 5 |
+| `test_medida_turno_do_par.py` | 1 |
+| **Testes** | **190/190** | [nao verificado]
+
+Contagem pelo `git diff --numstat HEAD`, incluindo separadamente os dois arquivos novos.
+
+## H-1 a H-17
+
+Para as referências abaixo, `C/` corresponde a `app/ponto/calculador/` e `T/` a `app/ponto/tests/`.
+
+| Regra | Entrega no código |
+|---|---|
+| H-1 | Conta extraída, com retirada de `he_por_periodo`. `C/he_diaria.py:72`, `C/noturno.py:39,89`. |
+| H-2 | Declaração realizada e excedente residual calculados sobre trechos distintos. `C/he_diaria.py:114–140`. |
+| H-3 | Consulta indisponível, ponta pendente e cota declarada conhecida. `C/he_diaria.py:74,131,146`. |
+| H-4 | Tolerância recebida de `p.tolerada`. `C/he_diaria.py:129`, `C/pontualidade.py:143`. |
+| H-5 | Degrau de 120 exclusivo da CCT, pela constante existente. `C/he_diaria.py:134`. |
+| H-6 | Minutos legais separados dos trechos físicos consumidos. `C/he_diaria.py:35–58,122–141`. |
+| H-7 | Folga trabalhada, recusa, pendência e parcela noturna própria. `C/he_diaria.py:84–102`. |
+| H-8 | Dobra com retirada do suprimido pelo diurno primeiro. Feriado compensado e exceção cadastral do 12x36 tratados. **Saldo parcial indicado abaixo.** `C/he_diaria.py:25,79–102`. |
+| H-9 | Teto sobre todo o trabalho do dia, com classificação recebida por jornada. `C/pontualidade.py:118–154`. |
+| H-10 | Retirada da marcação indiscriminada do dia anterior das parciais. HE desvinculada do bloqueio por existência de crédito. `app/ponto/management/commands/diff_calculador.py:96`, `C/he_diaria.py:103`. |
+| H-11 | Prioridade da HE100 no empate e rateio da cota combinada. `C/he_diaria.py:37,56–58`. |
+| H-12 | Prorrogação condicionada ao trabalho entre 00h e 05h. B19 corrigido para 90 minutos. `C/noturno.py:23`, `T/test_v3_noturno_dos_julgados.py:137`. |
+| H-13 | Saída para almoço com motivo explícito de dúvida, pela régua existente. `C/pontualidade.py:109–110`. |
+| H-14 | Descanso entre blocos da mesma jornada incorporado à pausa gozada. `C/pausa_janela.py:82`, `C/intrajornada.py:27`. |
+| H-15 | Caso escrito para base autorizada curta e folga pendente, com recálculo após autorização. `T/test_v3_intrajornada_julgada.py:96–99`. |
+| H-16 | Causas por rubrica, cotas incompatíveis e ausência de intrajornada tratados. `C/he_diaria.py:50,82,142`, `C/noturno.py:50–70`. |
+| H-17 | Selo da porta exclusiva com apelidos transitivos e registro no censo do turno. `T/test_s5b_porta_unica.py:66,96,698`, `app/core/tests/test_medida_turno_do_par.py:318`. |
+
+### Saldo em dúvida
+
+- **H-8:** feriado em dobra com múltiplas jornadas e suprimido a distribuir entre elas permanece reservado, com causa explícita. Trabalho e noturno são publicados. `C/noturno.py:78–83`.
+- **H-9:** sem classificação atribuída por jornada, as rubricas dependentes permanecem em dúvida. `C/noturno.py:77–83`.
+- Folga-feriado no 12x36 com cláusula de dobra continua como aviso cadastral. `C/he_diaria.py:80–81`.
+
+## RED pela regra
+
+Motivos previstos pela leitura da BASE. Execução dos RED [nao verificado].
+
+| Caso | Motivo esperado do RED ou controle | Testemunha |
+|---|---|---|
+| B01 | A BASE perde a declarada diante do atraso. | `T/test_v3_he_diaria_dos_julgados.py:11` |
+| B02 | A declarada pendente de decisão exterior fica reservada. | `T/test_v3_he_diaria_dos_julgados.py:16` |
+| B03 | Falta reconhecer a declarada parcial e preservar a recusa exterior. | `T/test_v3_he_diaria_dos_julgados.py:18` |
+| B04 | Falha da consulta apaga também a parte conhecida. | `T/test_v3_he_diaria_dos_julgados.py:29` |
+| B05 | Controle de tolerância já existente na BASE. | `T/test_v3_he_diaria_dos_julgados.py:37` |
+| B06 | Quantificação explícita da ponta pendente passa a integrar a resposta. | `T/test_v3_he_diaria_dos_julgados.py:46` |
+| B07 | Excedente CLT acima de 120 fica reservado na BASE. | `T/test_v3_he_diaria_dos_julgados.py:50` |
+| B08 | Classes CCT acima de 120 ficam reservadas. | `T/test_v3_he_diaria_dos_julgados.py:50` |
+| B09 | Partido em minutos legais fica reservado. | `T/test_v3_he_diaria_dos_julgados.py:57` |
+| B10 | Controle com cadastro corrigido para 22h–07h, previsto 480 e HE zero. | `T/test_v3_he_diaria_dos_julgados.py:128` |
+| B11 | Controle da devolução da pausa indenizada, já existente. | `T/test_v3_he_diaria_dos_julgados.py:131` |
+| B12 | Controle por duração. A variante sem trabalho na madrugada muda pela H-12. | `T/test_v3_he_diaria_dos_julgados.py:132`, `T/test_v3_noturno_dos_julgados.py:118` |
+| B13 | Rubrica própria da folga ausente na BASE. | `T/test_v3_he_diaria_dos_julgados.py:64` |
+| B14 | Contrato de classificação por jornada ausente na pontualidade e na HE. | `T/test_v3_he_diaria_dos_julgados.py:118` |
+| B15 | A BASE reserva a dobra do feriado. | `T/test_v3_he_diaria_dos_julgados.py:69` |
+| B16 | A BASE também reserva o feriado compensado do 12x36. | `T/test_v3_he_diaria_dos_julgados.py:76` |
+| B17 | Crédito e atraso impedem a publicação da HE declarada. | `T/test_v3_he_diaria_dos_julgados.py:81` |
+| B18 | Booleano de compensação reserva a HE diária. | `T/test_v3_he_diaria_dos_julgados.py:87` |
+| B19 | Negativa permite zero com mapa de intrajornada ausente. Cota incompatível é controle existente. | `T/test_v3_he_diaria_dos_julgados.py:90` |
+| B20 | A ordem de entrada decide o empate das cotas independentes. | `T/test_v3_he_diaria_dos_julgados.py:98` |
+
+Os dois casos obrigatórios de H-14 estão escritos com respostas de 30 minutos indenizados e 30 minutos de HE. A BASE desconsidera o descanso entre os blocos. `T/test_v3_he_diaria_dos_julgados.py:111–117`.
+
+As provas de repetibilidade, ordem das marcas, zero consultas com uma e trinta pessoas e limites da parcela noturna permanecem no teste anterior. `T/test_v3_noturno_dos_julgados.py:67,143,156,166`.
+
+Ficaram sem casos novos exclusivos as variantes de B13 de escala incerta e intermitente, B15 de folga-feriado recusada e B17 de parcial exterior à jornada da madrugada. A cobertura integral dessas variantes [nao verificado].
+
+## Defeitos a plantar
+
+Mutantes descritos para execução pela sessão. Nenhum resultado de mutante foi certificado.
+
+| Defeito | Arquivo, trecho literal e substituição | Teste que deve cair | [nao verificado]
+|---|---|---|
+| G1 | `C/he_diaria.py:127` — `conhecido = medida(declarada)` → `conhecido = 0` | B01 |
+| G2 | `C/he_diaria.py:132` — substituir o tratamento de `negada` por retorno imediato de `_resultado()` | B02/B03 |
+| G3 | `C/he_diaria.py:146` — `duvida if pendencia else None` → `duvida if pendencia and not falhou else None` | B04 |
+| G4 | `C/pontualidade.py:143` — retirar `max(magnitudes, default=0) <= tm and` | B05 |
+| G5 | `C/he_diaria.py:134` — substituir a expressão do degrau por `DEGRAU_HE_100_MIN` para todos os regimes | B07 |
+| G6 | `C/he_diaria.py:141` — `fator=fator` → `fator=1` | B09 |
+| G7 | `C/he_diaria.py:27` — inverter a ordem de `_fora(trechos,janela)` e `_dentro(trechos,janela)` | B15 |
+| G8 | `C/he_diaria.py:79` — `bool(c.feriados and c.cct.feriado_em_dobra)` → `bool(c.feriados)` | B16 |
+| G9 | `C/noturno.py:15` — introduzir em `_janela` a captura `f = he_diaria`, seguida de `g = f` e chamada `g()` em ramo falso | `test_MORDE_portas_de_rubrica_v3`, `T/test_s5b_porta_unica.py:66` |
+| G10 | `C/he_diaria.py:37` — trocar a chave da ordenação por `lambda p:p[1]`. Variante adicional em `:50`, remover `if falta > 1e-7: return None` | B20 e B19, respectivamente |
+| H12 | `C/noturno.py:23` — `((zero,cinco),)` → `((zero-timedelta(hours=2),cinco),)` | B19 da fatia 7, `T/test_v3_noturno_dos_julgados.py:137` |
+| H13 | `C/pontualidade.py:110` — substituir `causas.append('saída para almoço: faltou bater ou foi embora')` por `pass` | `test_H13_saida_no_almoco`, `T/test_v3_he_diaria_dos_julgados.py:104` |
+| H14 | `C/intrajornada.py:27` — retirar o acréscimo do descanso entre envelopes a `gozo` | `test_H14_pausa_entre_blocos`, `T/test_v3_he_diaria_dos_julgados.py:111` |
+
+## Estado da verificação
+
+A análise sintática dos 11 arquivos Python e `git diff --check` passaram. Suíte, RED executados, mortalidade dos mutantes, consultas em execução e igualdade campo a campo da folha paga [nao verificado]. [nao verificado]
+
+**PERGUNTAS DE LEI: 0.**
 
 ## 31/12 20:22 · sessao 69e6faadcb11 · INTERVALO-PELO-ADMIN · leitura · origem=Code
 
@@ -1378,8 +1497,4 @@ Os mutantes abaixo estão especificados para o Code executar. Todos permanecem [
 
 **Pendente da sessão** — confirmar a montagem noturna, o verde dos testes antigos e novos e a morte dos doze mutantes [nao verificado]. [nao verificado]
 
-## 31/12 18:55 · sessao 4615c9db314e · AEJ-GERADOR · leitura · origem=Code
-
-[resposta retida: caminho_de_segredo -- nao se publica credencial nem caminho de segredo]
-
-_2690 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2691 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
