@@ -20205,6 +20205,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 10:38:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:83ae335954 (645 car., na trilha privada)
+
 **31/12 10:27:48 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:aac818a751 (1063 car., na trilha privada)
 
 **31/12 10:13:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:dc8af4271f (1466 car., na trilha privada)
@@ -31682,3 +31684,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:33 retoma pelo HANDOFF depois do clear automático; o PAREI ! CLEAR do topo virou RESPONDIDA por clear_auto
 - 10:33 colhido ESMERIL-DA-FABRICA construtor_liga2/r.rc (10:32 rc=0): 53 selos saem da anotação e 8 ficam; 3 linhas de teste; três defeitos plantados e pegos na cópia dele
 - 10:33 colhido O280 construtor_f7c/r.rc (10:29 rc=0): fatia 7, volta 2: 170 de 170 de produto e 180 de 180 de teste; falta conferir o teste que falha antes, os cinco defeitos e a prova na pista
+- 10:37 CENTRAL-DE-ACAO-LISTA-F5 comboio c66: sobe só com as duas telas (Gestão de campo e o acerto do aplicativo no Vincular), topo 006af708b8; montagem 12 de 12 verde; suíte na pista3 e selos de aviso largados; bateria e pouso saem sozinhos com os dois verdes (c66/arma.sh)
+- 10:37 ESMERIL-DA-FABRICA: a dispensa dos 53 selos saiu do c66. Provada em prova_liga2 (0b8e10e9c8, refs/rescaldo/esmeril-liga2), mas a leitura final do alívio e o laço escreveram condições a cumprir antes de ligar (ALIVIO-BATERIA-FILA no BACKLOG), e o meu pedido ao construtor não as levou
+- 10:37 DESPACHO ESMERIL-DA-FABRICA: o que falta para ligar a dispensa, e quanto custa -> Codex leitura (cond_liga)
+- 10:37 O280 fatia 7, volta 2: commit em refs/rescaldo/o280-f7b; prova na pista 2, código certo e 20 defeitos (r_f7b)
