@@ -31162,3 +31162,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:04 colhido CENTRAL-DE-ACAO-LISTA-F5 foto_abre3/r.rc (01:04 rc=0) -- 12 fotos, antes e depois, nas três larguras; o cartão novo repete o antigo, e a 375 o nome quebra só entre palavras
 - 01:05 leitura final do marco de hoje APROVADA (ACABAMENTO final/laudo_3.md), 0 segura; mensagem do merge corrigida. Fila: a escala de 24 horas segue com a interrogação antes da hora, como já é no ar; vai numa frase do aviso ao Ronald
 - 01:05 leitura final do Laudo refeita na árvore que sobe, APROVADA (final/laudo_2.md); mensagem corrigida em dois pontos
+- 01:13 colhido RESPOSTA-TROCA-DE-POSTO-3112-0055 r.rc (01:12 rc=0) -- conferência verde; construtor_4 da troca de posto aberto, uma linha de produto e uma de teste
+- 01:13 colhido VINCULAR-UI c63c/host/r.rc (01:07 rc=9) -- eu parei a bateria e o pouso do c61 e do c63c para juntar c61, c63c e c64 num comboio só de onze peças; o ensaio da madrugada termina perto de 02:50 e só cabe uma bateria antes das 04:30
+- 01:13 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_abre3/r.rc (01:12 rc=0) -- 1 ponto: chamado encerrado entre a conta da pílula e a leitura da lista; a leitura anterior também segurou, então a decisão foi ao Codex (decide_abre3)
+- 01:13 MEDIDA c61u: nome novo lido por processo antigo, onze elos nas três memórias -- só duas marcas, as duas fora do caminho: `resolver_lavrado` no saas_core, que não serve a Resolver, e `lavrar_retrato_folha`, que é rotina e o pouso espera rotina acabar
+- 01:13 DESPACHO MODELO-DA-CASA-3112-0110: conferência e dossiê curto -> Codex | construção -> Codex, atrás da fatia 1 da CENTRAL-DE-ACAO-LISTA-F5 e da fatia 1 da PILULA-UMA-MEDIDA | leitura final -> opus
