@@ -286,7 +286,7 @@ lista — ela e o que esta EM PE._
 | **O277** | SDF-FERIADO-SEM-DOBRA | espera corte |
 | **O278** | HOOK-ESTADO-E-A-COLUNA | espera aval |
 | **O279** | VIGIA-CONEXAO | PAREI |
-| **O280** | 19:09 30/12 FATIA 2B GUARDADA | PAREI |
+| **O280** | 00:15 31/12 fatia 3 ganha uma volta de 15 e 30, e a fatia 4, uma de 25 e 40 (RESPOSTAS-DA- | PAREI |
 | **O281** | CENSO-14-15/10 bloco A | espera corte |
 | **O282** | ESTADO-DERIVADO-SEM-EVENTO | **aberta, NAO comecada** -- registrada n |
 | **O283** | SELO-HX-TARGET-EXISTE-NO-HOST | **aberta, NAO comecada, FILA 2.** Nasce  |

@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 00:42** · publicado em **31/12/2026 00:43** (UTC-3)
+> Ultima resposta processada: **31/12/2026 00:44** · publicado em **31/12/2026 00:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 00:44 · sessao 81ff2b8774d5 · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/ponto/calculador/cadastro.py:37,79
+
+## Cura entregue
+
+- **F-1:** janela ampliada em 31 dias de cada lado, mantendo uma única carga de folgas. `app/ponto/calculador/cadastro.py:36-37`, `app/escala/alimentacao.py:98-108`.
+- **F-2:** intervalo declarado obtido pela diferença entre jornada bruta e previsto julgado, com as quatro guardas solicitadas. Reutiliza `_jornada_bruta_cadastro` e preserva a virada da meia-noite. `app/ponto/calculador/cadastro.py:79-86`, `app/escala/models.py:769-775`.
+- **F-3:** folga sem célula e fase indefinida recebem régua `(0,0,170)`. `app/ponto/tests/test_v3_cadastro_por_dia.py:90-102`.
+
+Diff restrito aos dois arquivos autorizados. `git diff --check` passou. [nao verificado]
+
+## Teto medido
+
+Por `git diff --numstat 890db2ce38`:
+
+| Categoria | BASE | Atual | Teto |
+|---|---:|---:|---:|
+| Produto | 140 | 147 | 165 |
+| Testes | 100 | 140 | 140 | [nao verificado]
+
+## Seis RED
+
+Resultados previstos por inspeção da BASE. Execução [nao verificado].
+
+| Caso | BASE → exigido | Motivo do RED | Teste | [nao verificado]
+|---|---|---|---|
+| 01/03 | `(False,0)` → `(True,720)` | Janeiro excluído da janela | `app/ponto/tests/test_v3_cadastro_por_dia.py:122` |
+| Folga sem célula | `(0,170,170)` → `(0,0,170)` | Soma indevida das pausas | `app/ponto/tests/test_v3_cadastro_por_dia.py:93` |
+| Fase indefinida | `(0,170,170)` → `(0,0,170)` | Soma indevida das pausas | `app/ponto/tests/test_v3_cadastro_por_dia.py:95` |
+| Trabalho sem saída | `(0,170,170)` → `(0,0,170)` | Intervalo declarado com previsto zero | `app/ponto/tests/test_v3_cadastro_por_dia.py:96` |
+| Segundo par no DNA | `(635,0,85)` → `(635,85,85)` | Leitura exclusiva do primeiro par | `app/ponto/tests/test_v3_cadastro_por_dia.py:104` |
+| Saldo insuficiente | `(30,75,75)` → `(30,30,75)` | Soma ignora a guarda do previsto | `app/ponto/tests/test_v3_cadastro_por_dia.py:105` |
+
+Fundamento dos RED: `app/ponto/calculador/cadastro.py:36-37,79` na BASE e `app/escala/utils.py:2413-2424,2463-2517`.
+
+## Quatro defeitos a plantar
+
+Todos em `app/ponto/calculador/cadastro.py`.
+
+| Linha | Trecho literal | Troca | Teste que deve cair | [nao verificado]
+|---|---|---|---|
+| 37 | `inicio - timedelta(days=31), fim + timedelta(days=31)` | `inicio.replace(day=1) - timedelta(days=1), fim.replace(day=28) + timedelta(days=4)` | 01/03 |
+| 86 | `regua = Regua(previsto, declarado, cad)` | `regua = Regua(previsto, cad if len(pausas) > 1 else declarado, cad)` | Folga, fase indefinida e saída ausente |
+| 83 | `declarado = bruto - previsto` | `declarado = cad` | Saldo insuficiente |
+| 80 | `and pausas and` | `and len(pausas) > 1 and` | Segundo par no DNA |
+
+Execução dos mutantes, suíte, preservação financeira e desempenho [nao verificado]. [nao verificado]
+
+**PERGUNTAS DE LEI: 0**
 
 ## 31/12 00:42 · sessao ea2c05da18ba · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -2153,73 +2204,4 @@ O aval permite que os outros itens subam quando um deles trava. `app/docs/CORTES
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 23:51 · sessao 6314358b676c · O280 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code verificar RED-CERTO, mutantes e suite | onde: app/ponto/calculador/cadastro.py:27
-
-**Fatia 4 construída na cópia, dentro dos dois tetos.** O verde refere-se à entrega do diff. Resultado dos testes e impacto na folha [nao verificado]. [nao verificado]
-
-### Entrega
-
-- Cadastro diário em lote, com vínculo, escala, convenção, feriado e causas de cadastro indisponível. `app/ponto/calculador/cadastro.py:27`
-- Parâmetros efetivos compartilhados com a fábrica existente. `app/core/regua_cct.py:495`
-- DIFF apresenta o cadastro no modo já existente. `app/ponto/management/commands/diff_calculador.py:77`
-- Casos 1 a 16 e 18 escritos pela lei, incluindo a origem de 654 minutos e pausa de 60. `app/ponto/tests/test_v3_cadastro_por_dia.py:24`
-
-A carga integral dos vínculos ficou em `cadastro.py:18`, porque o carregador existente limita os candidatos à janela, enquanto o contrato do previsto exige a lista integral. `app/escala/alimentacao.py:160`, `app/escala/utils.py:2339`
-
-### Teto conferido
-
-| Arquivo | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| `cadastro.py:1` | 85 | |
-| `regua_cct.py:240` | 45 | |
-| `escala/utils.py:2394` | 4 | |
-| `diff_calculador.py:66` | 6 | |
-| `test_v3_cadastro_por_dia.py:1` | | 88 |
-| `test_regua_pela_empresa.py:148` | | 10 |
-| `test_s5b_porta_unica.py:58` | | 2 |
-| **Total** | **140/140** | **100/100** |
-
-Contagem por `git diff --numstat` da BASE, acrescida do `numstat --no-index` dos dois arquivos novos.
-
-### Defeitos a plantar
-
-Todos descritos para execução pela sessão. Resultado dos mutantes [nao verificado].
-
-| Local | Trecho literal → mutante | Caso esperado cair |
-|---|---|---|
-| `cadastro.py:54` | `regua_para(c, dia,` → `regua_para(c, inicio,` | 3 |
-| `cadastro.py:81` | `parametros_efetivos(r, ciclo, {})` → usar o ciclo de `donos[c.pk, inicio]` | 2 |
-| `regua_cct.py:281` | `<= competencia <=` → `< competencia <` | 3 |
-| `regua_cct.py:420` | Forçar `_regime = 'cct'` para empresa CLT | 4 |
-| `regua_cct.py:284` | `('praca', 'empresa')` → `('empresa', 'praca')` | 5 |
-| `regua_cct.py:286` | `if len(achados) == 1:` → `if achados:` | 5 |
-| `regua_cct.py:217` | `if regime_clt_declarado:` → `if True:` | 6 |
-| `cadastro.py:48` | `vinculos=vs` → `vinculos=vs[-1:]` | 7 |
-| `cadastro.py:80` | `frozenset({dia} & calendario)` → `frozenset({dia} if dia + timedelta(days=1) in calendario else ())` | 8 |
-| `regua_cct.py:506` | `if _ciclo == '12x36' and r.get('feriado_12x36_em_dobra'):` → `if _ciclo == '12x36':` | 9 |
-| `cadastro.py:43` | `vinculo_do_dia(cid, d,` → `vinculo_do_dia(cid, inicio,` | 10 |
-| `cadastro.py:71` | Trocar a consulta de trabalho por `cel.trabalha if cel else False` | 11 |
-| `cadastro.py:72` | `ec.marcos_do_dia(dia, celulas=celulas)` → `ec.marcos_do_dia(dia, celulas={})` | 12, 16 |
-| `cadastro.py:43` | Acrescentar `or next(iter(vinculos.get(cid, ())), None)` à resposta do juiz | 13 |
-| `dia_e_pares.py:62` | `r.pares.append((e, s, dia))` → `r.pares.append((e, s or e + dt.timedelta(minutes=60), dia))` | 14 |
-| `cadastro.py:80` | Retirar a condição `intermitente_do_tipo(te)` | 15 |
-| `cadastro.py:51` | `donos[chave]` → `donos[ids[0], dia]` | 18 |
-| `regua_cct.py:272` | `if aplicacoes is None:` → `if not aplicacoes:` | 11, consulta indevida |
-| `escala/utils.py:2412` e `:2462` | Retirar `('feriados', feriados)` de `_alim` | 7, 8, consulta indevida |
-| `regua_cct.py:392` | Tratar também `vinculo=None` como alimentação ausente | 13, consulta indevida |
-
-**Mutantes dos selos**
-
-- Inserir uma segunda consulta `AplicacaoConvencao.objects.filter(empresa=_emp).count()` em `regua_para`, antes da resolução em `regua_cct.py:433`. Deve cair o selo em `test_regua_pela_empresa.py:327`.
-- Substituir `cadastros = cadastro_dos_dias(pessoas, ini, fim)` por `cadastros = {}` em `diff_calculador.py:77`. Deve cair o selo em `test_s5b_porta_unica.py:49`.
-- Trocar a atribuição de `prorrogacao_noturna_pos5h` por `setdefault` em `regua_cct.py:499`. Deve cair a prova de compatibilidade em `test_regua_pela_empresa.py:153`.
-
-A prova de consultas constantes, recorte, ordem, repetição e independência da batida está escrita em `test_v3_cadastro_por_dia.py:78`.
-
-LEI-AKITA: origem=app/ponto/calculador/cadastro.py:27, testemunha=vinculo_do_dia, regua_para e feriados_do_colab, RED=app/ponto/tests/test_v3_cadastro_por_dia.py:17, quem-mais-le=diff_calculador.py:77, juizes novos=0, padrao=Single Source of Truth.
-
-**PERGUNTAS DE LEI: 0**
-
-_9051 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9052 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
