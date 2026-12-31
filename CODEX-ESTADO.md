@@ -1,7 +1,71 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 05:28** · publicado em **31/12/2026 05:32** (UTC-3)
+> Ultima resposta processada: **31/12/2026 05:37** · publicado em **31/12/2026 05:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 05:37 · sessao 6b7e5cceeff8 · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED-CERTO e mutantes | onde: app/core/tests/test_modelo_da_casa.py:117
+
+### Entrega
+
+- **V-1 —** Repaginação ao mostrar Saúde, abrir a gaveta e abrir o painel inicial. Preservada `ultimaPorPagina`. `painel_situacional.html:78,256`, `botao_painel_situacional.html:40`, `dashboard2.html:10`.
+- **V-2 —** Total publicado em `data-ps-total` e lido diretamente do fragmento atual. Selo atualizado. `painel_situacional.html:151,276`, `test_selo_lotes_x_paginador.py:66`. [nao verificado]
+- **V-3 —** Provas escritas a 1920 e 1366, na inicial e em Vincular, cobrindo lote recebido com Saúde escondida, redimensionamento, primeira abertura e troca de 45 para 55 pessoas. O parâmetro `vazio` permite simular a primeira chegada com o painel fechado. `test_modelo_da_casa.py:50,117-130`.
+
+### Teto da fatia inteira
+
+Medido por `git diff --numstat` contra `76a4fd313f8970b6c41116a4ffe02f49138b2268`.
+
+| Categoria | Antes | Agora | Teto |
+|---|---:|---:|---:|
+| Produto | 88 | 94 | 100 |
+| Testes | 160 | 160 | 160 | [nao verificado]
+
+### Defeitos a plantar
+
+| Local | Mutação literal | RED esperado |
+|---|---|---|
+| `painel_situacional.html:256` | Remover `if(window.__psPaginar)window.__psPaginar();` do botão Saúde | Comparação `redimensionada[0]` com `redimensionada[1]` |
+| `botao_painel_situacional.html:40` | Remover `if(window.__psPaginar)window.__psPaginar();` de `abrir()` | Comparação `aberta[0]` com `aberta[1]`, em Vincular |
+| `dashboard2.html:10` | Remover `if(window.__psPaginar)window.__psPaginar();` de `_pa_aplicar` | Mesma comparação, na página inicial |
+| `painel_situacional.html:125,151` | Inserir `window.__psTotalServidor={{ total_linhas\|default:0 }};` antes da definição do paginador e substituir a leitura por `var _srv=window.__psTotalServidor\|\|0;` | Rótulo permanece com 45; falha em `total55.endswith('(de 55, carregando…)')` |
+
+Todos os RED esperados correspondem a `test_modelo_da_casa.py:130`. Execução e morte dos mutantes [nao verificado].
+
+Diff entregue na cópia, em cinco arquivos, sem commit. Conferências estáticas de sintaxe e `git diff --check` concluídas. Suíte e navegador [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0
+
+## 31/12 05:35 · sessao 4652418b89dd · PLANO-DE-ESCALAS-ETAPAS-3-E-4 · construtor · origem=Code
+
+RESUMO: achado | proximo: conferir custo do RBAC e executar RED-CERTO | onde: app/colaboradores/mixins.py:360
+
+Os seis acertos estão na cópia, com um achado em E-1. Para editores não superusuários, `tem_acao` pode consultar os setores por meio de `get_perfil`. A quantidade efetiva de consultas permanece [nao verificado]. `app/colaboradores/mixins.py:120`, `:151`, `:360`.
+
+### Entrega e mutantes
+
+| Item | Acerto | Defeito a plantar | Teste que deve cair | [nao verificado]
+|---|---|---|---|
+| E-1 | `views.py:435`, `_tipos_resultado.html:8` | Trocar `motivo if pode_editar else ''` por `motivo` | `test_RED_travas_e_supervisor` |
+| E-2 | `test_o122_etapa2_filtro_em_tipos.py:1101` | Trocar `tipo.afetados_carga = afetados[tipo.pk]` por `tipo.afetados_carga = 1` | `test_situacao_restringe_apenas_filtro_e_afetados_da_carga` |
+| E-3 | `test_semselo5_ativo_nao_responde_por_dia.py:145` | Trocar `_referencias_exclusao` por `excluir_tipo_escala` na chave de `HOJE` | `test_guarda_estrutural_da_arvore_sem_sitio_novo_nem_lista_velha` |
+| E-4 | `tipos_lista.html:115` | Antes de `reabrir();`, inserir `resultado.addEventListener('htmx:afterSettle', () => document.activeElement.blur());` | `test_RED_navegador` |
+| E-5 | `test_o122_etapa3_barra_e_lista.py:33` | Trocar `abrir=any(filtro.get(k) for k in ('modelo', 'fora_carga', 'q'))` por `abrir=False` | `test_RED_origem_e_mae_contextual` |
+| E-6 | `tipos_lista.html:66` | Trocar `'success' in m.tags` por `m.tags == 'success'` | `test_RED_volta_criar_editar_copiar` |
+
+### Teto acumulado
+
+Conferido pelo `git diff --numstat 697332d136d4e8f35f452ac40735f934a6ea5c08`.
+
+| Categoria | Linhas | Teto |
+|---|---:|---:|
+| Produto | 158 | 170 |
+| Testes | 220 | 220 | [nao verificado]
+
+`git diff --check` passou. Suíte, RED e mutantes [nao verificado], conforme o rito reservado ao Code e ao verificador. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 05:28 · sessao 1c6ac59f0f8e · PILULA-UMA-MEDIDA · leitura · origem=Code
 
@@ -1578,76 +1642,4 @@ Os três bloqueios recaem sobre entregas obrigatórias do aval, conforme o PRINC
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 02:07 · sessao fd7741ab4a67 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: verde | fila 0 | proximo: rodar os dois censos e a suite | onde: app/chamados/services/painel.py:476
-
-## 1. Equivalência das cinco situações
-
-Todos os resultados permanecem iguais aos anteriores a x_1.
-
-| Situação | `verbo` antes e depois | Efeito na soma |
-|---|---|---|
-| Vivo no mapa com verbo | Valor do mapa | +1 na categoria correspondente |
-| Vivo no mapa sem verbo | `None` | +1 em Registro |
-| Vivo fora do mapa | `continue` | Não soma |
-| Encerrado no mapa | `None` | +1 em Registro |
-| Encerrado fora do mapa | `None` | +1 em Registro |
-
-`app/chamados/services/painel.py:474-493`, comparado ao trecho removido em x_1.
-
-Arquivado e Histórico conservam o verbo original na linha e entram em Registro no contador do cartão. A escolha do chamado de destino, a ordenação e o peso de ação permanecem iguais. `app/chamados/services/painel.py:481-502,520-528`.
-
-**Nenhum `KeyError` novo.** O mapa é um dicionário local. Cada chave recebe explicitamente um valor, inclusive `None`. O acesso por colchetes vem depois da verificação de pertencimento. `app/chamados/services/verbos.py:36-62`, `app/chamados/services/painel.py:478-480`.
-
-## 2. Clique no espaço livre
-
-**Encontra exatamente o mesmo botão.** O botão era o primeiro elemento filho e é o único descendente com a classe `.hx-resumo-grid`. Telefone, Abrir fio e chamados expandidos possuem classes próprias. `app/templates/chamados/partials/_lista_resumo.html:61-100`.
-
-A condição do clique e a função de expansão permanecem iguais. `app/templates/chamados/partials/_lista_resumo.html:61`, `app/templates/chamados/painel_gestao.html:385-389`.
-
-## 3. Segundo censo
-
-**A correção é legítima quanto ao novo apontamento.**
-
-O censo seguia as atribuições de `g` até `chave_fio`, `v` e `verbo`, encontrando `VIVOS` na expressão condicional anterior. Essa dependência dizia respeito à classificação e ordenação do cartão. `app/core/tests/test_tripwire_contagem_de_pendencia.py:197-251`, `app/chamados/services/painel.py:476-490`.
-
-O total vem dos chamados efetivamente agrupados após:
-
-- Filtros de urgência, busca, colaborador, empresa e praça. `app/chamados/services/painel.py:114-132`.
-- Filtros de estado, verbo e mensagens. `app/chamados/services/painel.py:318-357`.
-- Exclusão do vivo ausente da partição. `app/chamados/services/painel.py:477-479`.
-
-A soma é `sum(g['n'] for g in lista)`, abrangendo todas as páginas. `app/chamados/services/painel.py:492,499-504,539`.
-
-A divergência herdada entre o recorte da lista e `qs_na_fila` continua expressamente declarada no próprio censo. x_1 não altera esse recorte. `app/core/tests/test_tripwire_contagem_de_pendencia.py:132-142`.
-
-## 4. Proibido de x_2, exclusivamente sobre x_1
-
-| Proibição | Conferência |
-|---|---|
-| mudar regra de validar, cobrar ou decidir | Preservada. `app/chamados/services/painel.py:476-481,523`. |
-| segunda conta das pilulas ou da palavra da linha | Nenhuma introduzida. `app/chamados/services/painel.py:476-493,523,532-539`. |
-| direito novo | Nenhum introduzido. `app/templates/chamados/partials/_lista_resumo.html:61-62`. |
-| tirar informacao da linha | Nenhuma retirada. `app/templates/chamados/partials/_lista_resumo.html:61-62`. |
-| na lista, cor, canto ou tamanho de letra que nao esteja no arquivo antigo ou neste texto | Nenhum valor visual alterado. `app/templates/chamados/partials/_lista_resumo.html:61`. |
-| mexer em app/static/js, ponto/, folha/ ou migration, salvo arquivo de teste em folha/ e ponto/ que recorta a tela da Central ou o montador da conversa | Nenhum desses arquivos consta em x_1, cujos trechos são `app/chamados/services/painel.py:476-480` e `app/templates/chamados/partials/_lista_resumo.html:61`. |
-| mudar o que mostram o aplicativo, a Resolver, a Gestao de Campo, o copiloto e a pagina da conversa | Nenhuma alteração identificada em x_1. `app/chamados/services/painel.py:467-480`, `app/templates/chamados/partials/_lista_resumo.html:61`. |
-
-**Zero bloqueios e zero novos itens de fila nesta volta.** Os quatro saldos decididos em x_5 permanecem. `app/chamados/services/painel.py:235,481-493`, `app/templates/chamados/painel_gestao.html:308-318,519-520`.
-
-Execução dos censos e da suíte após x_1 [nao verificado]. [nao verificado]
-
-## 31/12 02:06 · sessao 5f362f68687b · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code verificar RED e mutante | onde: app/core/tests/test_pilula_uma_medida.py:109
-
-- **F-1:** Liberation Sans aplicada com o comentário solicitado, na linha 109. [nao verificado]
-- **F-2:** Nenhum outro teste ou valor esperado foi alterado. [nao verificado]
-- **Diff:** 1 inserção, 1 remoção. Saldo zero.
-
-**Mutante:** retirar o `.replace()` da linha 109. O anexo x_2 prevê duas fileiras a 1.900 px.
-
-Suíte e mutante [nao verificado], conforme solicitado. [nao verificado]
-
-_9093 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9095 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

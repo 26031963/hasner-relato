@@ -20174,6 +20174,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 05:37:27 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2d8cd6a7ff (551 car., na trilha privada)
+
 **31/12 05:01:28 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:12be3b098f (433 car., na trilha privada)
 
 **31/12 04:57:05 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0e07de48a8 (379 car., na trilha privada)
@@ -31338,3 +31340,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 05:29 PUXADA PLANO-DE-ESCALAS-ETAPAS-3-E-4 passo 1 -> construtor_p1b (volta única, seis acertos)
 - 05:30 colhido PILULA-UMA-MEDIDA laco_m3/r.rc (05:28 rc=0) -- LAÇO por classe: os dois bloqueios são da mesma classe da volta anterior, só mudam o que se vê na tela, nenhum número gravado; DECIDIDO PELA LEI CLAUDE.md 7b, dentro do teto: continuar com a segunda e última volta, cinco linhas de produto (88 -> 93 de 100) | contestavel
 - 05:30 PUXADA PILULA-UMA-MEDIDA fatia 2 -> construtor_m4 (segunda e última volta)
+- 05:38 colhido PLANO-DE-ESCALAS-ETAPAS-3-E-4 construtor_p1b/r.rc (05:35 rc=0) -- volta única entregue em 6 min: os seis acertos, 158 de 170 e 220 de 220, commit 5ae3c1487; prova, releitura e a medida de consultas com quatro contas rodando
