@@ -1,7 +1,130 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 15:20** · publicado em **31/12/2026 15:21** (UTC-3)
+> Ultima resposta processada: **31/12/2026 15:26** · publicado em **31/12/2026 15:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 15:26 · sessao 65ab28f9a4a5 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | fila 3 | proximo: executar mutante e suíte | onde: app/chamados/tests/test_smoke_central_limpa.py:124
+
+1. **Escopo correto.** O patch fornecido altera somente duas linhas do teste, nas linhas 124 e 297. Comparação independente por Git [nao verificado]. [nao verificado]
+2. **Espera válida.** O HTMX adiciona `htmx-settling` antes de `afterSwap` e remove a classe no assentamento, cujo prazo padrão é 20 ms. `app/static/js/htmx-1.9.10.min.js:1`
+3. **Prazo finito.** `esperar` consulta a cada 10 ms, aguarda mais 30 ms quando satisfeita e lança erro ao vencer o prazo. `app/core/tests/test_smoke_resolver_portas.py:52`
+4. **Prova preservada.** A espera antecede a medição e o clique. Continuam exigidos marca azul, foco, diferença máxima de 2 px ao abrir e fechar e ausência de novo pedido da lista. `app/chamados/tests/test_smoke_central_limpa.py:53,59,124,207`
+5. **Nenhuma afirmativa apagada.** Saíram duas esperas por quadro de animação. Permanecem a retenção da pessoa, o total 26 e a verificação da troca de página. `app/chamados/tests/test_smoke_central_limpa.py:297-299`
+
+Saltos transitórios entre medições e resultado efetivo do navegador [nao verificado].
+
+Fila anterior mantida conforme o anexo x_5. Nenhum novo bloqueio identificado.
+
+## 31/12 15:25 · sessao 58e7065f463f · - · - · origem=Ronald (tmux)
+
+**B, C e F.** A proveniência do par pode ser guardada na trilha existente, sem campo novo. `LogAuditoria` comporta as duas PKs, identificador do colaborador, estado anterior/posterior, motivo, autor e instante. Há precedente de trilha de par em `app/ponto/services/par_relampago_na_lista.py:543-560` e estrutura em `app/core/models.py:349-378`. A retenção permanente dessa trilha está [nao verificado].
+
+A única criação explicitamente marcada encontrada ocorre na resolução que materializa marcos internos, em `app/ponto/services/veredito_celula.py:470,618-619`. A porta de criação recebe a flag por `**campos`, mas o dedup devolve a batida existente sem alterá-la (`app/ponto/registro_batida.py:171-172,193-204,229-232`). O teste exige a preservação dessa origem em `app/ponto/tests/test_veredito_view.py:371-372`.
+
+Para o ato novo, usar a porta canônica `registro_batida.py`, com trava Empresa → Colaborador → duas Batidas em ordem de PK, conforme `app/ponto/services/par_relampago_na_lista.py:176-192`. Uma trilha de par com `core.observ.evento(..., estrito=True)` propaga falha e desfaz a transação, preservando a semântica do registrador das demais telas (`app/core/observ.py:94-153`, `app/core/auditoria.py:17-27`). A nova ação precisa distinguir marca vigente, desfazer e invalidação. A eventual repetição consulta esse estado sob trava.
+
+A invalidação deve convergir no mesmo helper da porta, acionado antes do núcleo e dos consumidores pelo `post_save` e `post_delete`. A inversão, retratação, restauração, ajuste e exclusão passam pelas portas em `app/ponto/services/flip_batida.py:80-83`, `app/ponto/registro_batida.py:399-459` e `app/chamados/services/regularizacao_ext.py:138-164`. A ordem existente está selada em `app/ponto/tests/test_c3_ordem_dos_receivers_da_batida.py:83-103`.
+
+Há dois obstáculos à garantia inteira dentro do teto:
+
+- A batida de chão precisa entrar embora a trilha da invalidação falhe. A criação ocorre antes do recálculo defensivo (`app/ponto/registro_batida.py:229-235,251-284`), respeitando L-030 (`app/docs/LEIS.md:78`), enquanto L-007 exige trilha do ato crítico (`app/docs/LEIS.md:65`). O comportamento de recuperação e a invalidação posterior à entrega merecem decisão.
+- O núcleo recebeu os turnos julgados, e a carga crua se perdeu na projeção (`app/ponto/nucleo.py:40-57`, `app/ponto/turnos.py:2074-2095`). Uma consulta adicional indiscriminada para encontrar um par confirmado aumenta o custo do chão, cujo selo tem teto 26 e folga declarada zero (`app/ponto/tests/test_selo_chokepoint_escrita.py:110,380-387`). Uma solução que abra o carregador do juiz conflita com o corte em `app/docs/CORTES.md:3754`.
+
+Estimativa B/C/F de 160 linhas de produto [nao verificado], sem garantia de solução para esses dois obstáculos.
+
+## 31/12 15:24 · sessao 6e57140d2af2 · HAIKU-OPERADOR-FAZ · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 3 | proximo: seguir a fila sem esperar 05/01 | onde: app/docs/CORTES.md:4719
+
+- Retirar a espera por cota respeita a regra viva. .claude/skills/paradas-e-avais/SKILL.md:14.
+- O corte Ronald pode decidir a ordem nos limites do aval. CLAUDE.md:214.
+- A ordem da Central, do Vincular, da Pirâmide e do catálogo permanece correta. app/docs/CORTES.md:4603,4658,4691,4719.
+- O passo 2 da Pirâmide conserva sua própria espera. app/docs/CORTES.md:4691.
+- Rito, Teto, Proibido e Pronto permanecem obrigatórios. app/docs/CORTES.md:4720-4723.
+- A execução descrita respeita o alcance da emenda fornecida. app/docs/CORTES.md:4703,4719.
+
+Observações:
+
+1. A cópia ainda contém a data antiga em BACKLOG.md:3134, LEIS.md:893, PROMPTS.md:4737 e CORTES.md:649,4703. Atualização posterior [nao verificado]. Preservar o literal antigo.
+2. Anexos locais e hash da cópia não puderam ser confirmados. Usei o texto fornecido [nao verificado].
+3. Disponibilidade efetiva da vaga, conclusão dos predecessores e impacto em produção [nao verificado].
+
+## 31/12 15:24 · sessao f25d3f93fd1a · - · - · origem=Ronald (tmux)
+
+**G — a tela e os avisos**
+
+- O Espelho da ficha e o da Resolver carregam a mesma rota e o mesmo partial. O contrato precisa atualizar a referência da gaveta para `app/templates/chamados/partials/_resolver_pessoa.html:227-231`, que recebe a URL de `app/chamados/views_resolver.py:594-608`. A ficha chama a mesma rota em `app/templates/colaboradores/detalhe.html:207-215`. Ambas chegam a `app/templates/colaboradores/calendario_partial.html:74`.
+- A oferta pode consumir o lote cru e os turnos já carregados pelo calendário, usando o mesmo serviço de elegibilidade no GET e POST. O botão fica no popover das marcações, com CSRF, motivo obrigatório e confirmação dos dois horários. `app/colaboradores/services/calendario.py:462-489,1019-1025,1064-1087`; `app/templates/colaboradores/partials/_calendario_grade.html:142`.
+- O JS atual já intercepta formulários POST do Espelho, envia `X-Resolver`, trava os controles, mostra feedback e relê a gaveta. Não precisa outro JS. `app/templates/chamados/partials/_js_resolver_gaveta.html:107-113,165-197,217-255,269-272`. A lista e os contadores são atualizados em `_js_resolver.html:551-577`.
+- Incluir a nova rota na classificação de atos e emitir aviso pelo mecanismo F4, observando que alterações exclusivas de `is_intervalo` ainda são ignoradas. `app/chamados/services/lista_resolver_lavrada.py:301-325,328-338`; `app/chamados/signals.py:454-457`. A página consulta os avisos e recompõe o universo afetado em `app/chamados/services/resolver_lavrado.py:30-45,122-150`. A gaveta relê diretamente o universo vivo em `app/chamados/views_resolver.py:531-560`.
+- DP já abre compositor ancorado em pessoa e dia. O caminho existente está na ficha, condicionado por `resolver_dia_oferecido` e `not na_gaveta`. `app/templates/colaboradores/partials/_calendario_grade.html:161`; `app/templates/core/_copiloto.html:640-658`. O teste atual exige que a gaveta comum não contenha `hxPautasAbrir`. `app/colaboradores/tests/test_calendario_na_gaveta.py:64-74`.
+- LEIS-UI exige mesma função para oferta e ato, ausência de botão quando o ato não cabe, ajuda derivada do juiz, bloqueio e feedback durante ação lenta, confirmação da casa e preservação da aparência. `app/docs/LEIS-UI.md:23-29,39-66,77-93,203-227`.
+- Estimativa da interface e atualização: 49–77 linhas P e 35–50 T [nao verificado].
+
+**K — obras concorrentes e rito**
+
+- HEAD declarado da cópia é `79116a7610`, c67. O280 fatias 3 e 4 no ar, 5 aprovada, 6 reprovada e aguarda Ronald, 7 depende da 6. A troca do motor ainda não ocorreu. `app/docs/HANDOFF-SESSAO.md:6,23`; `app/docs/BACKLOG.md:1785`; `app/docs/RELATO.md:31905`.
+- SDF-CADASTRO construída sobre as fatias 5–7, com voltas esgotadas e erro para intermitente. Aguarda nova volta. A folha atual não lê a marca. `app/docs/RELATO.md:6,31867,31880,31912`; `app/docs/BACKLOG.md:2980`.
+- Central peça 1 e Vincular gaveta compõem c68, ainda em prova. O registro confirma ausência de arquivos comuns entre essas duas peças, não entre elas e a obra proposta. Central tem verificação verde com prova pendente. Vincular já tem passo 1 e acerto do aplicativo no ar. `app/docs/RELATO.md:31836,31850,31908,31913`; `app/docs/BACKLOG.md:3034,3122`. Inventário exato dos arquivos dos candidatos c68 [nao verificado].
+- RESOLVER-F1 consta como EM VOO, com código já no ar aguardando smoke segundo os registros. A nova fatia deve usar seus juízes e portas. Dependência de juiz/célula/entrada de juiz em obra exige virar fatia da dona. `app/docs/BACKLOG.md:2599`; `app/docs/RELATO.md:1924,1953`; `CLAUDE.md:270-281`.
+- Raia paralela exige ausência de arquivo comum. Comboio certifica uma árvore, separa conflito e não espera mais de 30 min. `.claude/skills/raias-e-pouso/SKILL.md:36-55`.
+- Mão única por tocar ponto e fechamento. RED, censo, mutantes, verificação, suíte inteira verde e opus final nessa ordem. Prova de frota sem clique, POUSO-REGRAVA se conta mudar. `CLAUDE.md:163-177`; `.claude/skills/cura-e-selos/SKILL.md:13-19,31-57`; `.claude/skills/dinheiro-e-exportacao/SKILL.md:20-35`.
+
+## 31/12 15:24 · sessao b03aba572899 · - · - · origem=Ronald (tmux)
+
+**D — guardas em ordem**
+
+1. Obter as marcas vivas ordenadas pelo dia da jornada com `batidas_do_dia_turno`, selecionar saída e retorno consecutivos, ambos internos. `app/ponto/turnos.py:3571-3599`.
+2. Ler a indenização efetivamente lavrada em `linhas_do_periodo`, versão `motor`, campo `horas_intra_indenizada`. `app/ponto/services/dia_pago.py:917-939`, `app/ponto/models.py:433`.
+3. Consultar `_intra_minima` pela mesma fábrica `get_motor_cct` e pelo previsto do dia. A regra inclui cadastro, piso, eventual perfil e duração bruta quando falta previsto. Aplicar a constante existente `TOLERANCIA_INTRA_MIN`. Não duplicar o mínimo no serviço. `app/ponto/motor_calculo_v2.py:69,948-978,1461-1510,2166-2192`, `app/core/regua_cct.py:511-555`, `app/ponto/services/fechamento.py:977-1005`.
+4. Aplicar o teto de 120 minutos do aval fornecido [nao verificado]. O teto geral do pareador é de três horas. `app/ponto/turnos.py:389`.
+5. Resolver a competência com `competencia_do_fato`, inclusive na virada. `app/ponto/services/fechamento.py:2015-2022`.
+6. Consultar K10 sob trava de Empresa, além das guardas de ato humano. K10 reconhece TXT vigente e pagamento externo. A guarda genérica permite certas intervenções após TXT. `app/folha/services/competencia_paga.py:23-63,94-115`, `app/ponto/services/fechamento.py:2048-2116`.
+7. Ensaiar com histórico apurável completo e cópias novas mantendo PKs. Comparar antes/depois dos turnos fora do alvo, incluindo identidade, dias, bordas, abertura e intervalos reconhecidos. `turnos_do_colab` aceita `batidas_exibicao` em memória, e `grade_dia` fornece o juízo dos marcos. `dia_perfeito` isoladamente não testa turno aberto nem garante que o par confirmado seja o intervalo reconhecido. `app/ponto/turnos.py:1993-2016,3283-3374,3412-3421,499-544`, `app/ponto/services/simular_dia.py:5-25`, `app/escala/utils.py:2230-2264`.
+
+**E — relavra**
+
+`recalcular_por_evento(no_atomic_do_ato=True)` usa uma data por competência, com propagação de falha técnica. Porém, a recusa `sem_dia_da_jornada` preserva o DiaPago anterior e pode atualizar o mensal. Isso é comportamento deliberadamente testado. `app/ponto/services/fechamento.py:2323-2386,1511-1515,1573-1586`, `app/ponto/tests/test_dia_causa_c.py:224-250`.
+
+Para este ato, exigir chave em `lavras_completas`, mensal com grade válida, linha DiaPago e célula atualizadas antes do commit. A própria montagem da grade pode falhar e gerar campos `None` sem propagar exceção. `app/ponto/services/fechamento.py:1366-1380,1577-1583`.
+
+O núcleo, cartório e reconciliador dos signals são defensivos. Reusar suas portas diretamente no estado final do par sob as travas, em uma transação administrativa, com recusa propagada. `app/ponto/signals.py:19-33,97-119,245-258`, `app/ponto/nucleo.py:40-65`, `app/ponto/services/cartorio.py:2423-2545`.
+
+`lavrar_efeito_mensal_no_ato` não fornece certificação suficiente, pois retorna `None` mesmo em competência trancada e não exige `lavras_completas`. Seu consumidor é a cerca E4B. `app/ponto/services/fechamento.py:2441-2459`, `app/chamados/services/foto_e4b.py:75-90`.
+
+**H — casos**
+
+- Col468. A L-115 pode fechar a última entrada por posição quando existe uma pausa fechada, uma única marca candidata sem saída nem papel contrário da ata, DNA com ambas as bordas, proximidade adequada e envelope respeitado. Se continuar aberto, o ensaio exigido pelo contrato recusa. Os quatro resultados concretos são [nao verificado]. `app/docs/LEIS.md:158`, `app/ponto/turnos.py:942-1104`.
+- Col922. Competência 11 já é inelegível pelo aval fornecido [nao verificado]. Para o ensaio hipotético, o teto ordinário é jornada prevista mais quatro horas. A exceção L-084 pode aplicar envelope de 26 horas quando ambas as pontas divergem do cadastro. A extensão de 24h10 não permite provar isoladamente o resultado ou os dois serviços. `app/ponto/turnos.py:73-89,1492-1515`.
+
+**Estimativa D/E.** 145–175 linhas de produto, sujeita à construção [nao verificado]. Os 140 do contrato ficam apertados devido à validação do ensaio, relavra completa e preservação dos comportamentos anteriores.
+
+**Perguntas de lei.** Confirmar a prioridade entre recusar dia aberto e aceitar a pausa do col468, e entre invalidar automaticamente o par após fato de chão e proteger a competência paga. A L-115 disciplina o fechamento posicional e a L-030/L-113 disciplinam entrada do fato novo, sem responder integralmente a essas duas combinações. `app/docs/LEIS.md:78,158,160`.
+
+## 31/12 15:24 · sessao e4a521921742 · - · - · origem=Ronald (tmux)
+
+RESUMO: verde | 0 divergências | próximo: registrar HAIKU-SEM-DATA-3112-1530 | onde: `.claude/skills/paradas-e-avais/SKILL.md:14`
+
+A retirada da espera por 05/01 está de acordo com a regra vigente de que a cota do Codex serve como informação, sem frear a obra. O corte Ronald tem autoridade sobre a ordem da fila. (`CLAUDE.md:211-217`)
+
+A vez continua condicionada às peças da Central e do Vincular, à vaga disponível e à precedência condicional do passo 2 da Pirâmide. A espera própria da Pirâmide por 05/01 permanece vigente. (`app/docs/CORTES.md:4691,4719`)
+
+**Registros a acompanhar a emenda**
+
+- Fonte dos cortes — `app/docs/CORTES.json:5433-5436`.
+- CORTES gerado — `app/docs/CORTES.md:649,4703,4719`.
+- LEIS — `app/docs/LEIS.md:893`.
+- BACKLOG — `app/docs/BACKLOG.md:3134`.
+- PROMPTS — `app/docs/PROMPTS.md:4737`.
+- RELATO — registrar a superação da espera, preservando o histórico. (`app/docs/RELATO.md:31650,31657`; `.claude/skills/relato-e-pendentes/SKILL.md:15-17`)
+
+O gerador atualiza o CORTES e a tabela correspondente do RELATO a partir do JSON. (`bin/gerar_cortes.py:116-119`)
+
+Disponibilidade real da vaga, conclusão dos pré-requisitos e existência das referências guardadas — [nao verificado].
+
+**Conferência somente de leitura.** Uma janela de `CLAUDE.md:156-319` excedeu o limite solicitado. Nenhum arquivo foi alterado.
 
 ## 31/12 15:20 · sessao a50407903253 · SENHA-ERRADA-MEDE-O-LIMITE · leitura · origem=Code
 
@@ -647,728 +770,4 @@ RESUMO: verde | divergencias 0 | observacoes 4 | proximo: registrar conferencia 
 
 
 
-## 31/12 15:04 · sessao 68b9e22de33e · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 4 | proximo: registro e dossie, aguardar peca 2 no ar | onde: app/docs/CORTES.md:4594
-
-(1) Verde. Componente unico, campo opcional e mudanca de aparencia expressamente autorizada. app/docs/LEIS-UI.md:68,216.
-
-(2) Verde. A funcao existente inclui donos de postos e titulares de contas de Campo ativas, ordenados por nome. app/core/views_supervisao_campo.py:56-89.
-
-(3) Verde. A fonte existente considera postos ativos e exclui donos desligados. app/colaboradores/services/estrutura.py:242-255.
-
-(4) Verde. O recorte unico atende L1 e L2. Censo inicial da copia: [nao verificado]
-
-- Lista, pilulas, Mensagens e Equipe: app/chamados/services/painel.py:113,198,238,244,280,350,454,536.
-- Placar, ETag e lavrado: app/chamados/views.py:860,971,973,994,1012.
-- Filtros, pedidos e retorno: app/templates/chamados/painel_gestao.html:62,151,328,425,627.
-- Paginacao e recorte publicado: app/templates/chamados/partials/_lista_resumo.html:2,12,17; app/templates/chamados/partials/_lista_chamados.html:2; app/templates/chamados/partials/_paginacao_chamados.html:6,11.
-- Cobrar TODOS e arquivar: app/chamados/views_cobrar.py:163,174; app/chamados/views_arquivar.py:135.
-
-(5) Verde. Recorte vazio para valor invalido preserva a coerencia exigida pela L1. app/docs/LEIS-UI.md:12.
-
-(6) Verde. Resolver ja separa endereco de volta e destino. app/templates/chamados/painel_gestao.html:625-642.
-
-EMENDA: verde. As excecoes e alteracoes nomeadas sao suficientes. A busca e a praca continuam seguindo para Resolver. app/docs/CORTES.md:3871,4327,4594-4595.
-
-ENTRADA: verde. Excecao de impacto expressa pelo Ronald, com precedente na mesma obra. CLAUDE.md:256-288; app/docs/CORTES.md:4602.
-
-TETO: verde. As 70/130 linhas e duas voltas atendem ao requisito de apetite. CLAUDE.md:281-285. [nao verificado]
-
-RITO: verde, sujeito à classificacao efetiva do diff e aos selos de front. CLAUDE.md:163-178; .claude/skills/front-ui/SKILL.md:15-17.
-
-Nenhuma contradicao interna identificada no aval fornecido. [nao verificado]
-
-Observacao 1. O ETag deve considerar mudanca de dono do posto durante o mesmo intervalo de atualizacao. app/chamados/services/painel.py:64-92.
-Observacao 2. Provar tambem arquivamento com supervisor e a passagem da previa assinada ao envio. app/chamados/views_arquivar.py:135-145; app/chamados/views_cobrar.py:164-174.
-Observacao 3. Preservar a emenda posterior do quadro Equipe, com seis numeros visiveis. app/docs/CORTES.md:4739-4748.
-Observacao 4. Aval novo ainda ausente dos documentos da copia. Contagem de postos, impacto em producao e subida da peca 2 [nao verificado].
-
-## 31/12 14:52 · sessao 7926a06aaec3 · O280 · leitura · origem=Code
-
-RESUMO: carga semanal cadastrada e comparação diária disponíveis, com lacunas na atribuição de HE por período | proximo: rodar a sonda | onde: app/ponto/calculador/cadastro.py:54
-
-- **F8-2:** `pontualidade_dos_julgados` declara indeterminado o desconto do dia misto, inclusive seu bruto. NAO MEDIDO. `app/ponto/calculador/pontualidade.py:125`.
-- **F8-5:** `noturno_dos_julgados` exige cotas por período. A lavra agrega as extras por dia, perdendo essa atribuição. NAO MEDIDO. `app/ponto/calculador/noturno.py:110`, `app/ponto/services/dia_pago.py:187`.
-- **F7-N:** `_jornada` e `_janela` permitem comparar a extensão noturna após um vão dentro da mesma jornada. `app/ponto/calculador/noturno.py:23`, `:46`.
-- **F5-S:** `pontualidade_dos_julgados`, `_dia_encerrado_motivo_puro`, `perto_do_marco` e `DiaPago.horas_saida_antecipada`. Linha gravada ausente deixa a comparação indeterminada. `app/ponto/calculador/pontualidade.py:151`, `app/ponto/turnos.py:2208`, `app/escala/regua_defesa.py:440`, `app/ponto/models.py:340`.
-- **F9-6:** carga semanal vigente de `CadastroDia.parametros['carga_semanal_min']`. Compara relógio e hora legal após retirar HE diária decidida. `app/ponto/calculador/cadastro.py:54`, `app/ponto/calculador/noturno.py:142`.
-- **F9-7:** atribuição hipotética ao último dia trabalhado versus distribuição cronológica do excedente. As cotas diárias alimentam o cálculo. `app/ponto/calculador/noturno.py:88`, `app/ponto/motor_calculo_v2.py:3624`.
-- **F9-8:** `datas_falta_janela` e os dois repousos cadastrados permitem medir alcance e diferença em descansos. A conversão da perda do repouso regular em minutos permanece [nao verificado]. `app/folha/export.py:239`, `app/ponto/calculador/cadastro.py:54`.
-- **F9-9:** descanso trabalhado pela escala e trabalho julgado. Reflexo hipotético sobre a HE elegível gravada, condicionado à elegibilidade do DSR. `app/ponto/motor_calculo_v2.py:3094`.
-- **F9-10:** crédito integral decidido por `carga_creditos_v3`. Compara os divisores com e sem os dias abonados. `app/ponto/calculador/pontualidade.py:20`, `app/ponto/turnos.py:2946`.
-- **F9-11:** cadastro abrangente de remuneração horista ainda em aberto. NAO MEDIDO. `app/docs/FILA.md:52`, `app/folha/tests/test_inventario_folha.py:206`.
-- A sonda usa semanas de segunda a domingo inteiramente contidas na união das competências. Em F9, `dias=N` significa semanas. `app/ponto/motor_calculo_v2.py:3050`, `app/ponto/janelas.py:66`.
-- A alimentação em memória de `escala_vigente` evita a consulta individual por dia, preservando o juiz original. `app/escala/servico_jornada.py:39`, `app/escala/alimentacao.py:248`.
-- Feriado coincidente com descanso de escala pode impedir sua classificação para F9-8/9. `app/escala/models.py:1336`.
-- Os anexos foram utilizados conforme fornecidos no texto. Execução da sonda e números efetivos de produção [nao verificado].
-
-```python
-import datetime as dt
-import json
-from collections import defaultdict, Counter
-from unittest.mock import patch
-
-from django.utils import timezone
-
-from colaboradores.models import Colaborador, Empresa
-from escala import servico_jornada as SJ
-from escala.alimentacao import (
-    celulas_do_periodo,
-    escalas_do_periodo_por_colab,
-)
-from escala.regua_defesa import perto_do_marco, RAIO_DO_MARCO_MIN
-from escala.utils import cadeia_do_dia
-from folha.export import datas_falta_janela, minutos_de_falta_por_dia
-from ponto.calculador import noturno as N
-from ponto.calculador import pontualidade as P
-from ponto.calculador.cadastro import cadastro_dos_dias
-from ponto.calculador.dia_e_pares import carga_dia_e_pares
-from ponto.calculador.intrajornada import intrajornada_dos_julgados
-from ponto.calculador.regras import intermitente_do_tipo
-from ponto.catalogo.ausencias import descontam_vigentes
-from ponto.janelas import janela_fechamento
-from ponto.models import Ausencia, DiaPago
-from ponto.turnos import _q_cobertura, _dia_encerrado_motivo_puro
-
-ANO = 2026
-MESES = (11, 12)
-EPS = 1e-6
-UM = dt.timedelta(days=1)
-
-AGORA = timezone.localtime(timezone.now())
-print("INICIO|" + AGORA.isoformat())
-
-PERGUNTAS = (
-    "F8-2", "F8-5", "F7-N", "F5-S",
-    "F9-6", "F9-7", "F9-8", "F9-9",
-    "F9-10", "F9-11",
-)
-
-FIXOS = {
-    "F8-2": (
-        "classificacao normal/folga por bloco e bruto indisponiveis "
-        "(pontualidade.py:125)"
-    ),
-    "F8-5": (
-        "cotas HE por periodo indisponiveis; DiaPago agrega o dia "
-        "(noturno.py:110; dia_pago.py:187)"
-    ),
-    "F9-11": (
-        "sem cadastro abrangente de regime horista "
-        "(app/docs/FILA.md:52)"
-    ),
-}
-
-R = defaultdict(lambda: {
-    "pessoas": set(),
-    "casos": set(),
-    "exemplos": [],
-    "minutos": Counter(),
-})
-avaliados = Counter()
-indeterminados = Counter()
-sem_delta = Counter()
-sem_split = Counter()
-
-
-def soma(k, cid, dia, **numeros):
-    r = R[k]
-    chave = (cid, dia)
-    if chave in r["casos"]:
-        return
-    r["pessoas"].add(cid)
-    r["casos"].add(chave)
-    r["minutos"].update(numeros)
-    if len(r["exemplos"]) < 5:
-        r["exemplos"].append((cid, dia.isoformat()))
-
-
-def datas(ini, fim):
-    return [ini + n * UM for n in range((fim - ini).days + 1)]
-
-
-def semanas(ini, fim, competencia):
-    seg = ini + dt.timedelta(days=(-ini.weekday()) % 7)
-    while seg + 6 * UM <= fim:
-        ds = datas(seg, seg + 6 * UM)
-        if ds[-1] < AGORA.date() and all(d in competencia for d in ds):
-            yield ds
-        seg += 7 * UM
-
-
-def grupos_do_dia(r, d, rs):
-    grupos = defaultdict(list)
-    for q in rs:
-        identidade = (r.jornadas_por_bloco or {}).get((d, q.envelope[0]))
-        grupos[identidade].append(q)
-    return grupos
-
-
-def retornos(d, c, p):
-    internos = {
-        m for tp, m in cadeia_do_dia(d, c.marcos, c.pausas)[1:-1]
-        if tp == "E"
-    }
-    if p and p.tolerada:
-        return {
-            m + dt.timedelta(minutes=delta): m
-            for m, delta in p.variacoes if m in internos
-        }
-    return {}
-
-
-def cortes_de_vao(qs, pares):
-    # Somente saidas e novas entradas dos pares efetivamente julgados.
-    fechados = N._unir(
-        (timezone.localtime(a), timezone.localtime(z))
-        for a, z in pares
-        if any(
-            q.envelope[0] is not None
-            and q.envelope[1] is not None
-            and q.envelope[0] <= a < z <= q.envelope[1]
-            for q in qs
-        )
-    )
-    if len(fechados) < 2:
-        return ()
-
-    inicio, fim = fechados[0][0], fechados[-1][1]
-    cortes = []
-    for dia in datas(inicio.date(), fim.date() + UM):
-        zero = timezone.make_aware(dt.datetime.combine(dia, dt.time.min))
-        noite = zero - dt.timedelta(hours=2)
-        cinco = zero + dt.timedelta(hours=5)
-        sete = zero + dt.timedelta(hours=7)
-
-        for (_, sai), (entra, _) in zip(fechados, fechados[1:]):
-            if noite < sai < cinco and sai < entra < sete and cinco < fim:
-                a = max(cinco, entra)
-                if a < fim:
-                    cortes.append((a, fim))
-
-    return N._unir(cortes)
-
-
-def medir_vao(cid, d, r, c, p, n, rs, pares):
-    k = "F7-N"
-    if not c or not c.cct:
-        indeterminados[k] += 1
-        return
-    if not c.cct.prorrogacao_pos5h:
-        avaliados[k] += 1
-        return
-
-    grupos = grupos_do_dia(r, d, rs)
-    cortes = {
-        identidade: cortes_de_vao(qs, pares)
-        for identidade, qs in grupos.items()
-    }
-    if not any(cortes.values()):
-        avaliados[k] += 1
-        return
-
-    if None in grupos or n is None or n.noturno_relogio_min is None:
-        indeterminados[k] += 1
-        return
-
-    retorno = retornos(d, c, p)
-    trabalhos = []
-    janelas_com = []
-    janelas_sem = []
-
-    for identidade, qs in grupos.items():
-        trabalho, _, janela = N._jornada(qs, c, retorno)
-        trabalhos.extend(trabalho)
-        janelas_com.extend(janela)
-        janelas_sem.extend(N._fora(janela, cortes[identidade]))
-
-    trabalho = N._unir(trabalhos)
-    com = N._medida(N._dentro(trabalho, N._unir(janelas_com)))
-    sem = N._medida(N._dentro(trabalho, N._unir(janelas_sem)))
-
-    if abs(com - n.noturno_relogio_min) > EPS:
-        indeterminados[k] += 1
-        return
-
-    avaliados[k] += 1
-    fator = 1 if c.cct.hora_reduzida_afastada else 8 / 7
-    soma(k, cid, d,
-         com_relogio=com, sem_relogio=sem,
-         delta_relogio=com - sem,
-         com_legais=com * fator, sem_legais=sem * fator,
-         delta_legais=(com - sem) * fator)
-
-
-def linha_com_rubricas(x):
-    if x is None:
-        return False
-    # Retrato criado sem lavratura tem rubricas preenchidas com zero.
-    return (x.detalhe or {}).get("o_que") != (
-        "retrato da competencia exportada: dia da grade sem linha de lavratura"
-    )
-
-
-def medir_saida(cid, d, c, p, pares, blocos, abertos, celulas, gravado):
-    k = "F5-S"
-    if not c or not c.vinculo or c.trabalha is None:
-        indeterminados[k] += 1
-        return
-
-    cadeia = cadeia_do_dia(d, c.marcos, c.pausas)
-    if not c.trabalha or len(cadeia) < 4 or not pares or d in abertos:
-        avaliados[k] += 1
-        return
-
-    ultimo = timezone.localtime(max(z for _, z in pares))
-    hf = cadeia[-1][1]
-
-    ida = any(
-        tp == "S"
-        and perto_do_marco(marco, ultimo)
-        and abs((ultimo - marco).total_seconds()) <= RAIO_DO_MARCO_MIN * 60
-        for tp, marco in cadeia[1:-1]
-    )
-
-    if not ida or perto_do_marco(hf, ultimo):
-        avaliados[k] += 1
-        return
-
-    if _dia_encerrado_motivo_puro(
-        blocos, c.vinculo, d, AGORA, celulas=celulas
-    ) is not None:
-        avaliados[k] += 1
-        return
-
-    avaliados[k] += 1
-    if p is None or p.antecipada is None:
-        sem_delta[k] += 1
-        soma(k, cid, d)
-        return
-
-    if not linha_com_rubricas(gravado):
-        sem_delta[k] += 1
-        soma(k, cid, d, novo_sem_par_gravado=p.antecipada)
-        return
-
-    antigo = 60 * float(gravado.horas_saida_antecipada)
-    soma(k, cid, d,
-         novo=p.antecipada,
-         gravado=antigo,
-         delta=p.antecipada - antigo)
-
-
-def trabalho_do_dia(d, noturno):
-    n = noturno.get(d)
-    # A resposta N cobre os dias com pares, abertos ou pendencias.
-    if n is None:
-        return 0.0
-    return n.trabalho_min
-
-
-def saldo_do_dia(d, c, noturno):
-    n = noturno.get(d)
-    if n is None:
-        return (0.0, 0.0, 0.0, 0.0)
-
-    campos = (
-        n.trabalho_min,
-        n.noturno_relogio_min,
-        n.noturno_legais_min,
-        n.he50_min,
-        n.he100_min,
-        n.he50_noturna_min,
-        n.he100_noturna_min,
-    )
-    if any(x is None for x in campos):
-        return None
-
-    he = n.he50_min + n.he100_min
-    he_not = n.he50_noturna_min + n.he100_noturna_min
-    rel = n.trabalho_min - he
-    not_rel = n.noturno_relogio_min - he_not
-
-    if min(rel, not_rel) < -EPS or not_rel > rel + EPS:
-        return None
-
-    rel = max(0.0, rel)
-    not_rel = max(0.0, not_rel)
-    fator = 1 if c.cct.hora_reduzida_afastada else 8 / 7
-
-    return (
-        rel,
-        rel + not_rel * (fator - 1),
-        not_rel,
-        not_rel * fator,
-    )
-
-
-def plano_do_dia(d, r, c, p, intra, n, rs, creditado):
-    grupos = grupos_do_dia(r, d, rs)
-    if not grupos or None in grupos:
-        return None
-
-    retorno = retornos(d, c, p)
-    partes = [N._jornada(qs, c, retorno) for qs in grupos.values()]
-    trabalho, base, janela = (
-        N._unir(t for ps in componente for t in ps)
-        for componente in zip(*partes)
-    )
-    cotas = []
-
-    if n.he50_min + n.he100_min > EPS:
-        if len(grupos) != 1:
-            return None
-        cotas, _ = N._cotas(
-            rs, c, p, intra, base,
-            creditado or bool(p and (p.credito or any(p.cobertura or ())))
-        )
-        if cotas is None:
-            return None
-
-    he = N._he(base, janela, cotas)
-    esperado = (
-        n.he50_min, n.he100_min,
-        n.he50_noturna_min, n.he100_noturna_min,
-    )
-    if he is None or any(abs(a - b) > EPS for a, b in zip(he, esperado)):
-        return None
-
-    fator = 1 if c.cct.hora_reduzida_afastada else 8 / 7
-    return trabalho, base, janela, cotas, fator
-
-
-def saldo_prefixo(plano, ate):
-    trabalho, base, janela, cotas, fator = plano
-    prefixo = ((trabalho[0][0], ate),)
-    j_not = N._dentro(janela, prefixo)
-
-    he = N._he(base, prefixo, cotas)
-    he_not = N._he(base, j_not, cotas)
-
-    rel = (
-        N._medida(N._dentro(trabalho, prefixo))
-        - he[2] - he[3]
-    )
-    not_rel = (
-        N._medida(N._dentro(trabalho, j_not))
-        - he_not[2] - he_not[3]
-    )
-
-    return rel, rel + not_rel * (fator - 1), not_rel, not_rel * fator
-
-
-def prefixo_ate_carga(plano, alvo, unidade):
-    trabalho = plano[0]
-    lo, hi = trabalho[0][0], trabalho[-1][1]
-
-    # Encontra a fronteira dentro do trecho efetivamente trabalhado.
-    for _ in range(42):
-        meio = lo + (hi - lo) / 2
-        if meio == lo or meio == hi:
-            break
-        if saldo_prefixo(plano, meio)[unidade] < alvo:
-            lo = meio
-        else:
-            hi = meio
-
-    return saldo_prefixo(plano, hi)
-
-
-def extras_gravadas(cid, ds, competencia, trabalho, gravadas, ajustes):
-    if any((cid, competencia[d]) not in ajustes for d in ds):
-        return None
-
-    bruto = elegivel = 0.0
-    for d in ds:
-        x = gravadas.get((cid, competencia[d], d))
-        if x is None:
-            if trabalho[d] != 0:
-                return None
-            continue
-        if not linha_com_rubricas(x):
-            return None
-
-        total = 60 * (x.horas_extras_50 + x.horas_extras_100)
-        feriado = 60 * x.horas_extras_100_feriado
-        if total < -EPS or feriado < -EPS or feriado > total + EPS:
-            return None
-
-        bruto += total
-        elegivel += total - feriado
-
-    return bruto, elegivel
-
-
-def atribuicao(ds, saldos, carga, unidade, ultimo, obter_plano):
-    acumulado = movidos = excedente_noturno = 0.0
-    total = 0.0
-    split_decidido = True
-
-    for d in ds:
-        saldo = saldos[d][unidade]
-        antes = max(0.0, acumulado - carga)
-        depois = max(0.0, acumulado + saldo - carga)
-        parcela = depois - antes
-        acumulado += saldo
-
-        if parcela <= EPS:
-            continue
-
-        total += parcela
-        if d != ultimo:
-            movidos += parcela
-
-        noturno = saldos[d][unidade + 2]
-        if parcela >= saldo - EPS:
-            excedente_noturno += noturno
-        elif noturno > EPS:
-            plano = obter_plano(d)
-            if plano is None or not plano[0]:
-                split_decidido = False
-                continue
-
-            fim = saldo_prefixo(plano, plano[0][-1][1])
-            if abs(fim[unidade] - saldo) > EPS:
-                split_decidido = False
-                continue
-
-            prefixo = prefixo_ate_carga(plano, saldo - parcela, unidade)
-            excedente_noturno += max(0.0, noturno - prefixo[unidade + 2])
-
-    return total, movidos, (
-        excedente_noturno if split_decidido else None
-    )
-
-
-for e in Empresa.objects.filter(ativa=True).order_by("pk"):
-    janelas = {mes: janela_fechamento(mes, ANO, e) for mes in MESES}
-    ini = min(a for a, _ in janelas.values())
-    fim = max(z for _, z in janelas.values())
-
-    competencia = {
-        d: mes
-        for mes, (a, z) in janelas.items()
-        for d in datas(a, z)
-    }
-
-    pessoas = list(
-        Colaborador.objects.filter(empresa=e)
-        .select_related("empresa")
-        .order_by("pk")
-    )
-    ids = [c.pk for c in pessoas]
-    ids_set = set(ids)
-    if not ids:
-        continue
-
-    cad = cadastro_dos_dias(pessoas, ini, fim)
-    classes = defaultdict(dict)
-    cad_por_colab = defaultdict(dict)
-
-    for (cid, d), c in cad.items():
-        classes[cid][d] = (c.trabalha, d in c.feriados, None)
-        cad_por_colab[cid][d] = c
-
-    creditos = P.carga_creditos_v3(ids, ini, fim)
-
-    # Alimentacao em lote do mesmo escala_vigente usado pelo juiz.
-    celulas = celulas_do_periodo(ids, ini, fim)
-    vinculos = escalas_do_periodo_por_colab(
-        ids, ini, fim,
-        mais=[
-            cel.escala_geradora_id
-            for cel in celulas.values()
-            if cel.escala_geradora_id is not None
-        ],
-    )
-    indice = {
-        ec.pk: ec
-        for vs in vinculos.values()
-        for ec in vs
-    }
-
-    original = SJ.escala_vigente
-
-    def vigente_alimentada(
-        colaborador, data, celulas=None, *, escalas_por_id=None
-    ):
-        cid = getattr(colaborador, "pk", colaborador)
-        if (
-            celulas is None and escalas_por_id is None
-            and cid in ids_set and ini <= data <= fim
-        ):
-            return original(
-                colaborador, data,
-                celulas=celulas_lote,
-                escalas_por_id=indice,
-            )
-        return original(
-            colaborador, data,
-            celulas=celulas,
-            escalas_por_id=escalas_por_id,
-        )
-
-    celulas_lote = celulas
-    with patch.object(SJ, "escala_vigente", vigente_alimentada):
-        lote = carga_dia_e_pares(
-            ids, ini, fim, empresa=e, classificacao=classes
-        )
-
-    gravadas = {}
-    ajustes = set()
-
-    for x in DiaPago.objects.filter(
-        colaborador_id__in=ids,
-        ano=ANO,
-        mes__in=MESES,
-        versao="motor",
-    ):
-        if x.tipo == DiaPago.TIPO_DIA:
-            gravadas[x.colaborador_id, x.mes, x.data] = x
-        elif x.tipo == DiaPago.TIPO_AJUSTE:
-            ajustes.add((x.colaborador_id, x.mes))
-
-    faltas_registros = defaultdict(list)
-    for a in Ausencia.objects.filter(
-        colaborador_id__in=ids,
-        tipo__in=descontam_vigentes(),
-        status="aprovada",
-    ).filter(_q_cobertura(ini, fim)).select_related("colaborador__empresa"):
-        faltas_registros[a.colaborador_id].append(a)
-
-    semanas_empresa = list(semanas(ini, fim, competencia))
-
-    for pessoa in pessoas:
-        cid = pessoa.pk
-        r = lote[cid]
-        cs = cad_por_colab[cid]
-        inteiras, parciais, soltos = creditos[cid]
-
-        pt = P.pontualidade_dos_julgados(
-            r, cs,
-            ausencias_inteiras_por_dia=inteiras,
-            parciais=parciais,
-            creditos_por_dia=soltos,
-        )
-
-        intra = intrajornada_dos_julgados(
-            r, cs, jornadas_por_bloco=r.jornadas_por_bloco
-        )
-
-        creditados = (
-            set(inteiras) | set(soltos)
-            | {a.data - n * UM for a in parciais for n in (0, 1)}
-        )
-
-        noturno = N.noturno_dos_julgados(
-            r, cs, pontualidade=pt, intrajornada=intra,
-            dias_com_credito=creditados,
-        )
-
-        opcoes_falta = dict(
-            empresa=e,
-            dias_inteiros=inteiras,
-            periodo_dias_inteiros=(ini, fim),
-            registros=faltas_registros[cid],
-        )
-
-        faltas = set(datas_falta_janela(pessoa, ini, fim, **opcoes_falta))
-        faltas_min = minutos_de_falta_por_dia(
-            pessoa, ini, fim, **opcoes_falta
-        )
-
-        rs_dia = defaultdict(list)
-        pares_dia = defaultdict(list)
-        blocos_dia = defaultdict(list)
-
-        for q in r.pausa_janela:
-            rs_dia[q.dia].append(q)
-
-        for a, z, d in r.pares:
-            if z is not None:
-                pares_dia[d].append((a, z))
-
-        for b in r.blocos:
-            blocos_dia[b.data_turno].append(b)
-
-        abertos = {d for _, _, d in r.abertos}
-
-        for d, pares in pares_dia.items():
-            if d not in competencia:
-                continue
-
-            c = cs.get(d)
-            p = pt.get(d)
-            n = noturno.get(d)
-            rs = tuple(dict.fromkeys(rs_dia[d]))
-
-            medir_vao(cid, d, r, c, p, n, rs, pares)
-
-            medir_saida(
-                cid, d, c, p, pares, blocos_dia[d],
-                abertos, celulas,
-                gravadas.get((cid, competencia[d], d))
-            )
-
-        for ds in semanas_empresa:
-            seg, dom = ds[0], ds[-1]
-
-            if pessoa.data_admissao and pessoa.data_admissao > seg:
-                continue
-            if pessoa.data_demissao and pessoa.data_demissao < dom:
-                continue
-
-[truncado em 20000 de 29071 caracteres]
-
-## 31/12 14:47 · sessao 4792014757d0 · - · - · origem=Ronald (tmux)
-
-É possível manter o juiz original com `celulas` e `escalas_por_id` alimentados. Ambas as consultas por dia são evitadas, inclusive no dia sem célula. A vigência continua julgada pela função real. `app/escala/servico_jornada.py:39`, `app/escala/alimentacao.py:248`.
-
-O cache das assinaturas continua operando por pessoa e competência. O caminho `so_escala=True` retorna antes do motor e nenhuma escrita foi identificada no caminho examinado. `app/escala/services/escala_certa.py:19`, `app/ponto/services/esmeril_espelho.py:94`, `app/ponto/turnos.py:1993`, `app/ponto/turnos.py:3290`.
-
-## 31/12 14:46 · sessao 26d967509ba3 · - · - · origem=Ronald (tmux)
-
-Mantenha a exclusão explícita de feriados. A célula congelada tem precedência sobre o parâmetro `feriados`. A exclusão pode deixar de contar semanas em que feriado e descanso coincidem. `app/escala/models.py:1336-1362,1640-1643`.
-
-## 31/12 14:45 · sessao 26d967509ba3 · - · - · origem=Ronald (tmux)
-
-Confirmado. O reflexo atual exclui a HE de feriado do numerador, mas conta os dias presentes em `resultado.periodos` no divisor. Quando `dsr_ok` é falso, não acumula reflexo naquela semana. `app/ponto/motor_calculo_v2.py:3058-3121`.
-
-`c.parametros['repousos_semana']` vem da carga semanal geral. Exigir valor 2 consistente nos sete dias. `app/ponto/calculador/cadastro.py:54`, `app/core/regua_cct.py:346`.
-
-## 31/12 14:45 · sessao 39c4c2dd0566 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: verde | fila 3 | proximo: executar RED-CERTO, mutante e suíte | onde: app/chamados/tests/test_smoke_central_limpa.py:295
-
-**1. Cobertura dos cartões**
-
-- 25 → 25; 26 → 25+1; 51 → 25+25+1. Fatias consecutivas, sem omissão nem repetição. `_lista_resumo.html:111-115`
-- O agrupamento e a retenção preservam a unicidade por colaborador. `services/painel.py:475-509`
-- As respostas são reunidas e associadas pelo ID do colaborador, independentemente da ordem de chegada. `views.py:893-895`, `_lista_resumo.html:120-124`
-
-**2. Falhas.** HTTP recusado, rejeição de rede ou JSON inválido acionam o aviso. Os sinais começam ocultos e só são atualizados após todas as respostas válidas. `_lista_resumo.html:73,108,120-126`
-
-**3. Troca de lista.** A referência ao elemento original e `isConnected` impedem respostas antigas de alterar a lista nova. `_lista_resumo.html:111,119,124-125`, `painel_gestao.html:460`
-- O HTMX restaura apenas `class`, `style`, `width` e `height`. `htmx-1.9.10.min.js:1`
-- Tanto sucesso quanto falha concluída encerram `aria-busy`. `_lista_resumo.html:125-126`. Comportamento efetivo no leitor de tela [nao verificado].
-
-**4. Teste RED/GREEN.** [nao verificado]
-
-- Linha 292 aguarda a substituição da lista; 294 exige exatamente 26 cartões.
-- Linha 295 aguarda conclusão ou aviso visível.
-- Sem cura, a view devolve 400; o aviso libera a espera e a linha 296 falha. `views.py:891-892`
-- Com cura, ambas as respostas válidas encerram `aria-busy` e a linha 296 passa. A navegação seguinte só começa na linha 297.
-- A espera consulta a cada 10 ms, aguarda 30 ms após encontrar o elemento e falha ao atingir o prazo. `test_smoke_resolver_portas.py:51-62`. Determinismo em execução [nao verificado].
-
-**5. Teto.** Recontagem do anexo integral x_1, incluindo x_2: **95/95 produto** (15+13+52+15) e **180/180 teste** (35+141+4). Conferência independente por Git [nao verificado]. [nao verificado]
-
-**Fila desta volta**
-
-1. Requisição indefinidamente pendente pode manter `aria-busy=true` e atrasar o aviso. `_lista_resumo.html:117-126`. Ocorrência real [nao verificado].
-2. Smoke verifica ausência de falha, mas não exige todos os IDs pedidos nem os sinais corretos. `test_smoke_central_limpa.py:294-296`.
-3. Precisão numérica dos IDs acima de 2⁵³, condição preexistente. `views.py:891`, `_lista_resumo.html:124`. IDs reais nessa faixa [nao verificado].
-
-Nenhum bloqueio demonstrado pelo `CLAUDE.md:166-171`. Anexos x_2, x_3 e x_5 indisponíveis no disco; utilizados os fornecidos no texto. Nenhuma gravação ou suíte executada. [nao verificado]
-
-_2585 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2591 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
