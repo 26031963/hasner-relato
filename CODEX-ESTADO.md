@@ -1,7 +1,279 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 22:42** · publicado em **30/12/2026 22:42** (UTC-3)
+> Ultima resposta processada: **30/12/2026 22:48** · publicado em **30/12/2026 22:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 22:48 · sessao 5e5943832052 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
+
+RESUMO: achado | proximo: medir o resumo com os chamados leves da pagina e construir o RED | onde: app/chamados/services/painel.py:467
+
+A cópia não contém histórico Git. O `git log --oneline -3` falhou e os três anexos não existem como arquivos locais. Usei os respectivos textos fornecidos na pergunta. A reconstrução anterior a `125f9e067` é parcial. [nao verificado]
+
+## 1. MAPA
+
+| Peça | Funcionamento atual | Onde |
+|---|---|---|
+| Entrada | `painel_gestao`, com controle de acesso de gestor | app/chamados/views.py:846 |
+| Serviço | `montar_contexto_painel`, recebe filtros, página e modo | app/chamados/services/painel.py:198 |
+| Universo | Filtros de urgência, busca, pessoa, empresa e praça | app/chamados/services/painel.py:113 |
+| Juiz | `particionar_verbos` produz mapa por chamado e contagens | app/chamados/services/painel.py:235 |
+| Recorte | Status, pílula escolhida e pessoas com mensagens por ler | app/chamados/services/painel.py:316 |
+| Paginação | Agrupa chamados filtrados e pagina 25 pessoas | app/chamados/services/painel.py:467 |
+| Página completa | `painel_gestao.html` | app/chamados/views.py:880 |
+| Fragmento HTMX | `_lista_resumo.html` ou `_lista_chamados.html` | app/chamados/views.py:867 |
+| Clique atual | A linha inteira chama `abrirFio`, com `fio_id` como destino | app/templates/chamados/partials/_lista_resumo.html:48 |
+
+### O que acontece quando se clica
+
+1. `abrirFio` mostra o painel direito e faz o `fetch` do modal. `app/templates/chamados/painel_gestao.html:477`
+2. O servidor marca as mensagens do colaborador como lidas e monta os chamados da conversa. Também marca as aberturas ainda não lidas. `app/chamados/views.py:1033`
+3. A escrita efetiva de `lido_dp_em` acontece em `marcar_lidas`. A de `abertura_lida_dp` acontece em `marcar_aberturas_lidas`. `app/chamados/services/nota.py:131`, `app/chamados/models.py:1205`
+4. A resposta dispara `atualizarListaCentral`, posiciona a conversa no cartão solicitado e destaca o destino. `app/templates/chamados/painel_gestao.html:507`
+
+`atualizarListaCentral` pede novamente o fragmento inteiro, com os filtros atuais e a página pedida. O swap substitui `#lista-chamados`, atualiza as pílulas e preserva foco e rolagem. Respostas e decisões dentro do fio também provocam essa releitura. `app/templates/chamados/painel_gestao.html:304`, `:363`, `:418`
+
+### O que a linha já tem
+
+| Dado | Disponibilidade atual |
+|---|---|
+| IDs dos chamados, urgência e criação | Lidos durante o agrupamento |
+| Número de casos e contagens por verbo | Mantidos no grupo |
+| Destino preferencial da conversa | `fio_id` |
+| Urgência e prioridade | `urgente`, `urgencia_ord`, `acao` |
+| Pessoa, empresa e posto | Carregados em lote para a página |
+| Última mensagem e situação de leitura | Já presentes no grupo |
+
+Fontes: `app/chamados/services/painel.py:474`, `:485`, `:494`, `:500`, `:512`.
+
+Falta entregar a coleção individual de chamados ao template, incluindo `assunto`, `titulo`, `status_local` e o resultado de `rotulo_de_linha`. O caminho detalhado já utiliza o juiz e exibe número, assunto, data e verbo. `app/chamados/services/painel.py:399`, `app/templates/chamados/partials/_lista_chamados.html:45`, `:58`, `:80`, `:97`
+
+**Reconstrução da forma anterior.** O teste exige expressamente a ausência de `g.chamados` e de `hx-grp-corpo`, enquanto o template ainda conserva uma referência a `g.chamados.0.obj.pk`. A Gestão de HE preserva o molde colapsável inspirado na Central, inclusive seta e corpo. `app/chamados/tests/test_resumo_so_a_pagina.py:44`, `app/templates/chamados/partials/_lista_resumo.html:49`, `app/templates/ponto/gestao_he.html:426`
+
+## 2. ESCOLHA DO ITEM B
+
+**Recomendo trazer os chamados com a própria página, condicionado à aprovação da medida do item f).** O serviço já dispõe do queryset filtrado, do mapa dos verbos e dos IDs das 25 pessoas. `app/chamados/services/painel.py:357`, `:474`, `:499`
+
+### Volume
+
+- A paginação limita pessoas. Uma pessoa pode ter dezenas de chamados, como já demonstra o teste com 30. `app/chamados/tests/test_painel_gestao_caracterizacao.py:213`
+- Na frota de teste do aval, 600 pessoas com 6.000 chamados, o máximo matemático em uma página de 25 é **5.425 chamados**, supondo que cada uma das outras 575 pessoas tenha pelo menos um. Sem essa condição, o limite é o universo filtrado. Distribuição real [nao verificado]. [nao verificado]
+- No caso de origem, os 47 chamados daquela pessoa devem aparecer integralmente. [nao verificado — requisito do anexo x_1]
+
+### Custo do juiz
+
+`rotulo_de_linha(status_local, verbo)` custa **zero consultas ao banco por invocação**. Trata duas entradas, consulta `ESTADO_TITLE` e devolve texto e tooltip. `app/chamados/services/verbos.py:149`
+
+O trabalho mais caro já ocorre antes, em lote:
+
+- `creditos_perguntas` lê perguntas vinculadas, vitalidade e respostas. `app/chamados/services/raiox.py:72`, `:161`
+- `particionar_verbos` lê cinco colunas dos chamados vivos e produz o mapa de verbos. `app/chamados/services/verbos.py:25`, `:38`
+- O resumo reutiliza esse mapa para produzir contagens, prioridade e destino da conversa. `app/chamados/services/painel.py:474`
+
+Logo, uma consulta adicional sobre o **mesmo queryset filtrado**, limitada aos colaboradores da página, pode trazer `id`, `colaborador_id`, `assunto`, `titulo`, `criado_em`, `urgencia` e `status_local` por `values_list`. O restante é organização e aplicação do juiz existente em memória. `app/chamados/services/painel.py:474`, `:499`, `app/chamados/services/verbos.py:149`
+
+Tempo dessa consulta, renderização e transferência [nao verificado].
+
+| Alternativa | Custo e consequência |
+|---|---|
+| Com a página | Uma consulta adicional e HTML maior. A lista e seus detalhes chegam no mesmo recorte. `app/chamados/services/painel.py:499` |
+| Pedido imediatamente posterior | HTML inicial menor. Exige transportar filtros e página, identificar a resposta vigente, tratar carregamento e evitar repetir a partição já calculada. O padrão assíncrono das propostas oferece referência. `app/templates/chamados/partials/_lista_resumo.html:73` |
+
+### Régua única
+
+Proposta de ensaio, ainda não executado. [nao verificado]
+
+- Mesmas 600 pessoas e 6.000 chamados, incluindo a pessoa com 47 e uma página concentrada.
+- Medir abertura e troca entre as pílulas, três séries de 20 operações por cenário.
+- Registrar mediana e máximo de cada série. Usar a série intermediária conforme o aval.
+- Exigir acréscimo de até 100 ms na mediana e no pior de 20, preservando também os limites anteriores de velocidade do corte. `app/docs/CORTES.md:4006`
+- Medir consultas, bytes, tempo de servidor e tempo até os chamados estarem disponíveis para expansão. Para o pedido posterior, contabilizar também sua latência e processamento.
+- Reaproveitar a instrumentação de consultas e medição de rota existente. `app/chamados/tests/test_central_rapida.py:79`, `app/core/tests/test_selo_performance.py:353`
+
+A escolha definitiva depende desse ensaio. [nao verificado]
+
+## 3. CENSO FECHADO
+
+### Produto
+
+| Arquivo e linha | Responsabilidade | Decisão |
+|---|---|---|
+| `app/chamados/services/painel.py:467` | Produtor dos grupos | Acrescentar chamados leves da página |
+| `app/templates/chamados/partials/_lista_resumo.html:48` | Renderização e clique da pessoa | Restaurar expansão e botão Conversa |
+| `app/templates/chamados/painel_gestao.html:304` | Preservação do estado durante swap | Restaurar pessoas abertas |
+| `app/chamados/views.py:846` | Entrada e seleção do fragmento | Preservar contrato |
+| `app/templates/chamados/partials/_lista_chamados.html:44` | Lista detalhada | Preservar |
+| `app/chamados/views.py:1024` | Conversa e marcação de leitura | Preservar |
+| `app/chamados/services/verbos.py:149` | Juiz do rótulo | Consumir |
+| `app/chamados/templatetags/chamados_tags.py:19` | URL da conversa | Reutilizar |
+
+### Testes que precisam mudar [nao verificado]
+
+| Arquivo e linha | Alteração |
+|---|---|
+| `app/chamados/tests/test_resumo_so_a_pagina.py:23` | Preservar a proteção contra materialização de objetos. Acrescentar prova de que os detalhes pertencem exclusivamente às 25 pessoas da página |
+| `app/chamados/tests/test_resumo_so_a_pagina.py:39` | Substituir as exigências de botão único, ausência do corpo e ausência de chamados |
+| `app/chamados/tests/test_smoke_central_limpa.py:39` | Abrir pessoa, conferir expansão sem pedido e sem leitura, depois abrir conversa |
+| `app/chamados/tests/test_smoke_central_limpa.py:104` | Conferir a contagem de pedidos após a mudança. Com detalhes na página, a expectativa de seis pedidos à Central pode permanecer |
+| `app/chamados/tests/test_smoke_central_limpa.py:169` | O clique que testa a conversa passa a acionar o botão Conversa |
+
+### Testes que ficam [nao verificado]
+
+| Arquivo e linha | Guarda preservada |
+|---|---|
+| `app/chamados/tests/test_central_rapida.py:65` | Pílulas e recortes |
+| `app/chamados/tests/test_central_rapida.py:79` | Consultas constantes |
+| `app/chamados/tests/test_central_rapida.py:122` | Leitura somente ao abrir fio |
+| `app/chamados/tests/test_central_rapida.py:132` | Mensagens seleciona pessoas e seus casos |
+| `app/chamados/tests/test_central_rapida.py:150` | Abertura não lida |
+| `app/chamados/tests/test_central_rapida.py:163` | Última fala humana |
+| `app/chamados/tests/test_central_rapida.py:186` | Propostas em lote |
+| `app/chamados/tests/test_central_rapida.py:198` | Contrato do placar e barra limpa |
+| `app/chamados/tests/test_painel_gestao_caracterizacao.py:207` | Agrupamento e modo detalhado |
+| `app/chamados/tests/test_contract_filtros_painel.py:35` | Contrato cumulativo dos filtros |
+| `app/chamados/tests/test_proposta_faixa_na_tela.py:117` | Badge proposta |
+| `app/chamados/tests/test_ui45_a_gaveta_nao_engole_a_acao.py:195` | Contagem por pessoa ou chamado |
+| `app/chamados/tests/test_ui_fatia2_taxonomia.py:113` | Palavra do juiz na lista detalhada |
+| `app/chamados/tests/test_ui_fio_cabecalho.py:72` | Cabeçalho e telefone do fio |
+| `app/chamados/tests/test_smoke_central_limpa.py:107` | Detalhada, destinos diretos, respostas atrasadas e recusa |
+| `app/core/tests/test_selo_central_escala.py:74` | Ausência de consultas proporcionais às pessoas |
+| `app/core/tests/test_selo_performance.py:412` | Teto de consultas da Central |
+
+### Folha e Ponto
+
+- **Folha:** `test_os6_botao_do_dia_c2.py:370` recorta o alerta de destino, URL publicada e chamada `fetch`. `test_os6_botao_do_dia_c6.py:202` extrai e executa o JS real de `DOMContentLoaded` e `abrirFio`, inclusive o seletor `.hx-grp[data-colab]`. Preservar esses contratos permite manter ambos. [nao verificado]
+- **Folha:** os testes do montador da conversa em `test_os6_botao_do_dia_c2.py:184`, `test_os6_botao_do_dia_c5.py:109` e `test_os6_botao_do_dia_c6.py:280` ficam para a verificação da fatia correspondente. [nao verificado]
+- **Ponto:** `app/ponto/tests/test_atalho_he_abre_o_que_anuncia.py:113` consome a Central para conferir o atalho HE.
+- **Ponto:** os seletores `hx-grp-corpo` em `app/ponto/tests/test_dstl1_espelho_le_a_decisao_de_he.py:280`, `test_tela_gestao_he_forma_b.py:231` e `test_smoke_gestao_he_cascata.py:174` pertencem à Gestão de HE. Seu molde é referência para a Central.
+
+Resultado do censo para a solução proposta: **zero alterações necessárias em testes de folha/ e ponto/**. Confirmação por execução [nao verificado]. [nao verificado]
+
+## 4. LETRAS D A H
+
+| Requisito | Caminho curto | Risco |
+|---|---|---|
+| Chamado abre nele | Botão com `abrirFio` e o PK daquele chamado, reutilizando `fio_url` | Abrir o destino preferencial da pessoa por engano. `app/templates/chamados/painel_gestao.html:511` |
+| Conversa | Botão irmão do expansor, com o `fio_id` atual | Botão dentro de botão ou propagação do clique. `app/templates/chamados/partials/_lista_resumo.html:48` |
+| Seta | `.hx-seta`, girada por `aria-expanded` | Estado visual divergente do corpo. `app/templates/ponto/gestao_he.html:429` |
+| Inicial | Reaproveitar o círculo da lista detalhada | Deslocamento das colunas. `app/templates/chamados/partials/_lista_chamados.html:49` |
+| Borda | `g.urgente` → vermelha, senão `g.acao` → azul, demais → cinza | Confundir prioridade com nova classificação. `app/chamados/services/painel.py:487`, `:494` |
+| Preservação | Capturar IDs abertos no `beforeSwap`, restaurar os ainda presentes no `afterSwap` | Perder expansão ou restaurar pessoa de resposta antiga. `app/templates/chamados/painel_gestao.html:304` |
+| Tab e Enter | Botões nativos `type="button"` com foco visível e `aria-expanded` no expansor | Foco perdido durante swap. `app/templates/chamados/partials/_lista_resumo.html:32` |
+| Celular | Conservar grid responsivo, acrescentar quebra do assunto e área para Conversa | Texto ou botão impondo largura mínima. `app/templates/chamados/partials/_lista_resumo.html:29`, `:37` |
+
+**Estrutura recomendada:** um grupo com expansor, botão Conversa e corpo oculto como irmãos. Um expansor nativo controla o `hidden` do corpo e seu `aria-expanded`. É a adaptação curta do `toggleHe` já existente. `app/templates/ponto/gestao_he.html:429`
+
+Usar IDs estáveis de grupo, expansor e chamado para preservar o foco. Restaurar a expansão antes da restauração de foco e rolagem. `app/templates/chamados/painel_gestao.html:309`
+
+O expansor opera localmente. Os dois tipos de abertura de conversa reutilizam `abrirFio`, sem chamar `filtrarPorColab`. A lista detalhada conserva seu gesto atual. `app/templates/chamados/partials/_lista_chamados.html:44`
+
+**HTMX:** a lista herda `hx-sync="#lista-chamados:replace"`. Um pedido adicional disparado pelo expansor introduziria disputa com a atualização da lista. O smoke atual já reproduz abandono de requisição e `htmx:sendAbort` na concorrência entre filtros. `app/templates/chamados/painel_gestao.html:261`, `app/chamados/tests/test_smoke_central_limpa.py:107`
+
+## 5. CRUZAMENTO COM AS OUTRAS OBRAS
+
+| Obra | Arquivo em comum |
+|---|---|
+| ACABAMENTO-DO-LAUDO-3012 | `app/templates/chamados/painel_gestao.html:613`, função `abrirResolver`. O aval manda incluir busca e praça. `app/docs/CORTES.md:4290` |
+| Teste do acabamento | `app/chamados/tests/test_smoke_central_abre_resolver.py:44`. A interseção com o diff futuro [nao verificado] |
+| PILULA-UMA-MEDIDA | `app/templates/chamados/painel_gestao.html:46`, pílulas e atalhos |
+| Letra da lista | `app/templates/chamados/partials/_lista_resumo.html:30` |
+| Família e medidas da casa | `app/static/css/hasner-ponto.css:49`, `:342`, `:396`, `:535` |
+
+A fatia 1 deve usar a família herdada da página e as medidas existentes, incluindo `.hx-btn-sm` para controles pequenos. A linha atual já utiliza `font:inherit`. `app/templates/chamados/partials/_lista_resumo.html:30`, `app/static/css/hasner-ponto.css:396`
+
+A regra global do anexo x_3 pertence à PILULA-UMA-MEDIDA. O aval LETRA-DA-CASA citado por ele não está disponível no material fornecido. Seu conteúdo integral e eventual diff em construção [nao verificado].
+
+Seguir a ordem estabelecida no x_1, ACABAMENTO → fatia 1 → PILULA, respeitando a exceção de construtor já aberto. Estado atual dessas construções [nao verificado].
+
+## 6. CASOS E RED
+
+Os nomes abaixo são propostas de testes. Os vermelhos foram previstos por leitura, sem execução. [nao verificado] [nao verificado]
+
+| Teste | Resposta exigida pelo aval | Vermelho esperado hoje | [nao verificado]
+|---|---|---|
+| `test_origem_25_pessoas_47_chamados` | 47 aparecem sem pedido, mensagem continua não lida, chamado escolhido abre nele | A pessoa abre o modal imediatamente. `app/templates/chamados/partials/_lista_resumo.html:48` |
+| `test_chamados_apenas_da_pagina` | 25 pessoas com todos os respectivos casos, nenhuma da página seguinte | Grupo não contém os casos. `app/chamados/services/painel.py:512` |
+| `test_expandidos_respeitam_filtro_e_juiz` | Validar, Cobrar, Decidir e demais recortes mostram os chamados e palavras corretos | Falta coleção individual. `app/chamados/services/painel.py:357` |
+| `test_mensagens_preserva_abertura_e_followup` | Expandir preserva as duas formas de não lido. Conversa marca ambas | O modal marca imediatamente. `app/chamados/views.py:1033` |
+| `test_varias_pessoas_abertas_apos_swap` | Duas pessoas abertas continuam assim após atualização. Pessoa removida desaparece | Swap só preserva foco e rolagem. `app/templates/chamados/painel_gestao.html:304` |
+| `test_conversa_e_chamado_tem_destinos_distintos` | Conversa abre como hoje. Chamado abre exatamente no PK clicado | Só existe o primeiro gesto. `app/templates/chamados/partials/_lista_resumo.html:49` |
+| `test_mouse_teclado_e_largura` | Pessoa, Conversa e chamados alcançáveis a 1920, 1366 e 375 | Faltam os controles da expansão. `app/templates/chamados/partials/_lista_resumo.html:48` |
+| `test_bordas_e_seta` | Urgente vermelha, ação azul, resto cinza. Seta acompanha expansão | Só há borda superior e badge urgente. `app/templates/chamados/partials/_lista_resumo.html:30`, `:57` |
+
+Para a ordem dos chamados, a melhor testemunha sobrevivente é `chave_fio`: Validar, Decidir, Cobrar, Registro; dentro do verbo, criação ascendente, urgência e PK. O teste R5 protege a escolha do destino mesmo quando outro chamado é mais antigo. `app/chamados/services/painel.py:472`, `:477`, `app/chamados/tests/test_central_rapida.py:132`
+
+A sequência integral do antigo expandido [nao verificado].
+
+### Dez defeitos para plantar
+
+Proposta de mutantes para o construtor, conforme o rito RED e adversarial de `CLAUDE.md:22`.
+
+| Nº | Defeito | Teste que deve cair | [nao verificado]
+|---|---|---|
+| 1 | Voltar a chamar `abrirFio` ao expandir | `test_origem_25_pessoas_47_chamados` |
+| 2 | Limitar a 25 chamados por pessoa | `test_origem_25_pessoas_47_chamados` |
+| 3 | Buscar chamados por pessoa, criando N+1 | `test_R2_consultas_constantes` |
+| 4 | Buscar casos fora do filtro efetivo | `test_expandidos_respeitam_filtro_e_juiz` |
+| 5 | Exibir `status_local` como palavra da linha | `test_expandidos_respeitam_filtro_e_juiz` |
+| 6 | Marcar abertura ou followup como lido ao expandir | `test_mensagens_preserva_abertura_e_followup` |
+| 7 | Usar `fio_id` em todos os botões de chamado | `test_conversa_e_chamado_tem_destinos_distintos` |
+| 8 | Fechar todas as expansões no swap | `test_varias_pessoas_abertas_apos_swap` |
+| 9 | Trocar a prioridade das bordas | `test_bordas_e_seta` |
+| 10 | Retirar o foco nativo do expansor ou do chamado | `test_mouse_teclado_e_largura` |
+
+Execução dos mutantes [nao verificado].
+
+## 7. DECISÕES PARA O CONSTRUTOR
+
+- **A-1.** Medir a base antes de construir. Usar a mesma frota e a mesma régua para as duas alternativas. `app/docs/CORTES.md:4006`
+- **A-2.** Preferir uma consulta leve por página, após selecionar suas 25 pessoas. `app/chamados/services/painel.py:499`
+- **A-3.** Reutilizar `_part['mapa']` e `_rotulo_de_linha`, com seu texto e tooltip. `app/chamados/services/painel.py:193`, `:399`
+- **A-4.** Preservar `fio_id` e usar a chave existente como referência para ordenar os detalhes, com a ressalva histórica registrada neste dossiê. `app/chamados/services/painel.py:477`
+- **A-5.** Restaurar expansão independente por pessoa, conservando as cinco colunas atuais. `app/templates/chamados/partials/_lista_resumo.html:44`
+- **A-6.** Fazer Conversa e cada chamado reutilizarem a porta existente do fio. `app/templates/chamados/painel_gestao.html:477`
+- **A-7.** Restaurar os grupos abertos no próprio ciclo de substituição da lista. `app/templates/chamados/painel_gestao.html:304`
+- **A-8.** Preservar o selo de consultas constantes, os contratos de Folha e a taxonomia. `app/chamados/tests/test_central_rapida.py:79`, `app/folha/tests/test_os6_botao_do_dia_c6.py:202`, `app/docs/LEIS-UI.md:25`
+- **A-9.** Fotografar antes e depois, conferir dimensões e teclado, executar RED e os dez mutantes conforme o aval. `CLAUDE.md:22`
+
+### Orçamento estimado de linhas que entram
+
+| Produto | Linhas |
+|---|---:|
+| `app/chamados/services/painel.py` | 24 |
+| `app/templates/chamados/partials/_lista_resumo.html` | 58 |
+| `app/templates/chamados/painel_gestao.html` | 
+
+[truncado em 20000 de 21022 caracteres]
+
+## 30/12 22:46 · sessao 4b23a720c094 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 6 | proximo: censo curto da fatia 1 | onde: app/docs/CORTES.md:4006
+- A volta da lista de chamados e do botão Conversa está coberta pela EMENDA (app/docs/CORTES.md:4000).
+- Obs. 1. Leis específicas sobre linha expansível, botão dentro da linha e teclado ausentes da cópia [nao verificado]. O botão atual envolve a linha inteira (app/templates/chamados/partials/_lista_resumo.html:48).
+- Obs. 2. A ação que passar de um segundo exige aviso e trava do controle acionado (app/docs/LEIS-UI.md:57).
+- A lista deve consumir `rotulo_de_linha` e a classificação existente, conforme o aval (app/chamados/services/painel.py:399; app/docs/LEIS.md:60).
+- A abertura da conversa carimba a leitura. Expandir a pessoa deve preservar o não lido (app/chamados/views.py:1035).
+- Obs. 3. Os tetos são cumulativos: 0,5 s no comum, 1 s no pior de 20 e acréscimo máximo de 0,1 s. O teto anterior permanece vigente (app/docs/CORTES.md:4006).
+- Obs. 4. BUG 73 exige clique do Ronald se tocar também template base ou seus includes. Todo selo de front cobre as duas cascas (.claude/skills/front-ui/SKILL.md:15).
+- Obs. 5. O x_3 fornecido exige preservar a letra e fotografar mudanças de elemento. Seu registro na cópia [nao verificado].
+- Obs. 6. O dossiê precisa atualizar suas referências. O modal atual também carimba aberturas lidas (app/chamados/views.py:1044).
+- Os dois testes expressamente emendados existem (app/chamados/tests/test_resumo_so_a_pagina.py:23; app/chamados/tests/test_smoke_central_limpa.py:65).
+- A fatia 2 corresponde ao MODAL-LOTE, com alvo registrado de 1 segundo (app/docs/TICKETS.md:1163).
+- O rito proposto atende aos portões de revisão, certificação e pouso (CLAUDE.md:175; .claude/skills/suite-e-pistas/SKILL.md:46; .claude/skills/raias-e-pouso/SKILL.md:46).
+
+## 30/12 22:45 · sessao 9de4105fc98f · - · - · origem=Ronald (tmux)
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: censo curto da fatia 1 | onde: app/docs/CORTES.md:4000
+
+- A volta da lista e do botão Conversa está expressamente autorizada pela EMENDA. app/docs/CORTES.md:4000.
+- O rótulo deve continuar vindo do juiz existente. app/docs/LEIS-UI.md:23, app/chamados/services/painel.py:398-400.
+- Correto preservar a mensagem não lida até abrir a conversa. app/chamados/views.py:1032-1035.
+- Os dois testes nomeados correspondem exatamente ao comportamento que muda. app/chamados/tests/test_resumo_so_a_pagina.py:44-46, app/chamados/tests/test_smoke_central_limpa.py:65-66.
+- A fatia 2 corresponde ao MODAL-LOTE. app/docs/TICKETS.md:1163.
+- Observação 1 — O teto absoluto de 0,5 s e 1 s continua valendo junto ao limite adicional de 0,1 s, pois a EMENDA preserva o item 3g. app/docs/CORTES.md:4006.
+- Observação 2 — Usar controles independentes para expansão e conversa, ambos acessíveis por teclado. O botão atual ocupa a linha inteira. app/templates/chamados/partials/_lista_resumo.html:48-49.
+- Observação 3 — O BUG 73 também alcança service worker e includes das bases. O rito continua obrigatório se algum desses arquivos for tocado. .claude/skills/front-ui/SKILL.md:15-16.
+- Observação 4 — Manter a volta intermediária antes do verificador e a classificação pelo diff efetivo. CLAUDE.md:150-164.
+- Observação 5 — A nova regra de letra do x_3 foi considerada pelo anexo fornecido. Sua incorporação ao LEIS-UI e os avais posteriores ausentes da cópia ficam [nao verificado].
 
 ## 30/12 22:42 · sessao 3515a2af0a6b · VINCULAR-UI · verificador · origem=Code
 
@@ -1082,108 +1354,4 @@ Patch fornecido: auxiliar 29/30, testes 89/90, produto zero. Conferência indepe
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 22:08 · sessao 638953faea7a · - · - · origem=Ronald (tmux)
-
-- Censo de leitores da foto fora da tela: vigia (`app/folha/vigia_retido_calado.py:52–78`), gaveta (`app/colaboradores/views.py:1132–1142,1230–1255`), avisos A11 do Cadastro x Realidade (`app/escala/services/cadastro_realidade.py:644–693`), sonda de botões (`app/folha/management/commands/sondar_botoes_do_retrato.py:54–69`) e frescor (`app/folha/retrato_folha.py:1629–1662`). Escritor único: `app/folha/management/commands/lavrar_retrato_folha.py:2–5,45–77`.
-- Central, Resolver, app, chat, métricas de prontidão e TXT têm fontes próprias (`app/chamados/views.py:846–880`, `app/chamados/views_resolver.py:433–448`, `app/chamados/services/pergunta_no_app.py:154–172`, `app/api/views_mensageria.py:166–181,262–292`, `app/inteligencia/calculadores.py:181–208`, `app/folha/views.py:271`). Marca exclusiva na carga não os alcança.
-- Ficha exige `ver_cadastro`, Folha exige `ver_folha`, gaveta exige ambos para abrir a foto. RBAC editável em cada permissão. `app/colaboradores/views.py:579–589,1132–1175`, `app/folha/views_retrato.py:303,403,549`, `app/colaboradores/mixins.py:348–365,391–422`.
-- Gaveta recebe hoje só competência via URL e relê foto. Transportar marca e datas da carga por endereço validado, sem nova consulta C5. `app/templates/folha/_gestao_lista.html:36`, `_gestao_colunas.html:18`, `_retrato_lista.html:61`, `app/colaboradores/views.py:1230–1243`.
-- VINCULAR-UI toca o mesmo `app/colaboradores/views.py` em outras funções (`app/docs/BACKLOG.md:3030`). RETRATO-POR-EVENTO tem contato potencial com carga/frescor, pois atualiza foto por ato (`app/docs/BACKLOG.md:2845`, `app/docs/CORTES.md:3052`). UNIFORMES e O280 têm escopos distintos documentados (`app/docs/BACKLOG.md:3129,1784`), interseção efetiva de arquivos [nao verificado]. ACABAMENTO-DO-LAUDO-3012 e PILULA-UMA-MEDIDA [nao verificado].
-
-
-## 30/12 22:08 · sessao f3f05fd3ff87 · VINCULAR-UI · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 5 | proximo: corrigir passo 1 | onde: app/colaboradores/views.py:125
-
-### 1. Decisões
-
-- P-1 — Conforme. Quatro quadros, barra compartilhada e Painel Situacional. `app/colaboradores/views.py:54-59,134-136`.
-- P-2 — Conforme por leitura. Aplicador único e busca opcional. `app/core/filtro.py:37,216`.
-- P-3 — Bloqueia na combinação legada. `app/colaboradores/views.py:125-131`.
-- P-4 — Bloqueia por perda do filtro de empresa em um caso legado. `app/templates/colaboradores/vincular.html:89-94`.
-- P-5 — Marcas antigas traduzidas, inclusive interseção. Há ressalvas abaixo. `app/colaboradores/views.py:94-105`.
-- P-6 — Conforme. Definições reunidas em `dados_vinculo`. `app/colaboradores/views.py:62-71`.
-- P-7 — Conforme. Busca sem paginação e 25 por página sem busca. `app/colaboradores/views.py:117`.
-- P-8 — SVGs, indicador e campos entregues. Rolagem merece ajuste. `app/templates/colaboradores/vincular.html:5-11,28-34`.
-- P-9 — Renderização com contexto antigo prevista e testada no código. Execução [nao verificado]. `app/colaboradores/tests/test_vincular_ui_filtros.py:173`.
-- P-10 — Teto de consultas constante por leitura. Medição [nao verificado]. `app/colaboradores/views.py:106-131`.
-- P-11 — Imports no topo, patch sem migrations. `app/colaboradores/views.py:5-25`.
-
-### Bloqueios
-
-- B1 — Com `sem_posto=1&sem_escala=1`, a própria massa de teste contém 34 pessoas na interseção e 35 em cada pílula individual. Ambas aparecem acesas com 35. Corrigir a representação e contagem da seleção legada em `app/colaboradores/views.py:125-131`. O teste só confere a interseção e o endereço de troca. `app/colaboradores/tests/test_vincular_ui_filtros.py:122-124`.
-- B2 — Abrir endereço antigo de empresa inativa ou de diagnóstico com colaboradores ativos. A lista é filtrada, mas a empresa não consta na caixa. Clicar numa pílula apaga silenciosamente `empresa_id`. Corrigir a preservação da seleção legada em `app/templates/core/_filtro_campos.html:161-162` e `app/templates/colaboradores/vincular.html:90-94`. Origem da divergência em `app/colaboradores/queries.py:83-91`.
-- B3 — Falta a prova obrigatória do caso de origem no navegador. O teste nas três larguras começa com busca geral e troca somente a busca. Não percorre Sem posto, empresa, página 2 e busca cumulativa. Estender o roteiro em `app/colaboradores/tests/test_vincular_ui_filtros.py:188-221`.
-
-### 2. Direito e empresa
-
-Antes e agora, usuário ativo com `editar_cadastro`, inclusive superusuário, vê todos os colaboradores ativos do universo consultado. Sem essa ação, redireciona ao dashboard. `x_1_mudanca.patch` [nao verificado quanto à linha do anexo]; `app/colaboradores/views.py:89-110`, `app/colaboradores/mixins.py:348-364`.
-A caixa exclui empresas inativas e de diagnóstico. A lista admite colaboradores dessas empresas, como na BASE. `app/colaboradores/queries.py:83-91`, `app/colaboradores/views.py:108-110,145`. Recortes efetivos dos usuários em produção [nao verificado].
-
-### 3. Endereços antigos
-
-- `pendentes=1` — falta posto ou escala. `app/colaboradores/views.py:49`.
-- `sem_posto=1` — sem posto ou A DEFINIR. `app/colaboradores/views.py:50,67`.
-- `sem_escala=1` — sem escala ativa. `app/colaboradores/views.py:51,68`.
-- `completos=1` — ambos presentes. `app/colaboradores/views.py:52`.
-- `revisar=1` — posto marcado para revisão. `app/colaboradores/views.py:83,101-102`.
-- `empresa_id` — igualdade pelo identificador, com ressalva B2. `app/colaboradores/views.py:82,104-105`.
-- `q` — seis campos preservados, agora em memória. `app/colaboradores/views.py:74-77`.
-- Duas marcas antigas — interseção preservada, ressalva B1. `app/colaboradores/views.py:95-100`.
-- Menu, ficha, Cadastro x Realidade e Resolver mantêm seus destinos. `app/templates/base.html:152`, `app/templates/colaboradores/partials/painel_colaborador.html:170`, `app/escala/services/cadastro_realidade.py:13,922`, `app/chamados/views_resolver.py:112`. Outro endereço vindo do painel [nao verificado].
-
-### 4–5. Componentes compartilhados
-
-Sem mudança identificada por leitura nos seguintes consumidores. Igualdade byte a byte [nao verificado].
-
-- Gestão da Folha. `app/templates/folha/gestao.html:28`.
-- Retrato da Folha. `app/templates/folha/retrato_folha.html:50`.
-- Holerite. `app/templates/holerite/_drawer_celula.html:49`.
-- Tipos de Escala. `app/templates/escala/tipos_lista.html:20,71`.
-- Uniformes. `app/templates/colaboradores/uniformes/lista.html:6,10`.
-- Contas e Setores. `app/templates/core/config/contas_setores.html:47,61`.
-- Gestão de Campo. `app/templates/core/painel_campo.html:16`.
-- Resolver. `app/templates/chamados/resolver.html:34-35`.
-- Painel Situacional. `app/templates/colaboradores/partials/painel_situacional.html:228`.
-- Painel Operacional. `app/templates/core/painel_operacional.html:139`.
-- Painel de Chamados. `app/templates/chamados/painel_gestao.html:111`.
-
-Os novos campos exigem leitor declarado. Não encontrei outro leitor com essas três chaves. `app/core/filtro.py:71,183`; novos ícones restritos aos valores acrescentados em `app/templates/core/_icone_barra.html:8`.
-
-### 6–10. Demais verificações
-
-- `refreshOnHistoryMiss` é global no documento e provoca recarga em falta de cache. Os acessos identificados usam navegação completa, que reinicia a configuração. `app/templates/base.html:19,152`, `app/core/tests/vendor/htmx-1.9.10.min.js:1`.
-- `replaceState` preserva o estado do histórico, mas elimina parâmetros de posição e fragmento antes de a casca os ler. `app/templates/colaboradores/vincular.html:79`, `app/templates/core/_posicao_volta.html:40-44`.
-- Clique, painel e escritores conservam suas portas. `app/templates/colaboradores/partials/vinculo_row.html:4`, `app/templates/colaboradores/vincular.html:102-127`, `app/colaboradores/views.py:224,395,481`.
-- `#hx-search` e `.hx-table-wrapper` acionavam busca e paginação concorrentes. Sua retirada resolve esse conflito. Uso externo de `#sel-empresa` nesta tela [nao verificado]. `app/static/js/hasner-table.js:233-245,361-366`.
-- Até seis consultas do recorte completo, cinco na resposta parcial, além de autenticação e casca. Oito pílulas × 500 pessoas = 4.000 passagens, mais 500 da lista. `app/colaboradores/views.py:106-151`. Tempo e total HTTP [nao verificado].
-- Nenhum emoji literal encontrado na barra, lista ou linha novas. `app/templates/colaboradores/partials/vinculo_row.html:12,34-41`.
-- Em 375, a tabela de 520 px rola internamente e o painel recebe aproximadamente metade da largura disponível. Impressão e usabilidade do painel aberto [nao verificado]. `app/templates/colaboradores/vincular.html:5-11,52`.
-
-### 11. Seis defeitos ou lacunas silenciosas
-
-- B1 — Contagem incorreta no legado composto. Correção acima.
-- B2 — Perda da empresa fora da caixa. Correção acima.
-- F1 — Preservar fragmento e parâmetros de retorno no `replaceState`. `app/templates/colaboradores/vincular.html:79`.
-- F2 — Verificar equivalência da busca Unicode entre SQL da BASE e `upper()` Python. `app/core/filtro.py:217` [nao verificado].
-- F3 — `data-fixed` também retira ordenação das duas colunas. Separar retirada dos links da ordenação. `app/templates/colaboradores/vincular.html:58-59`, `app/static/js/hasner-table.js:202`.
-- F4 — Barra atualizada após filtro, porém desatualizada após gravação. Correção reservada ao passo 2. `app/colaboradores/views.py:472,506`.
-- F5 — Conferir rolagens aninhadas e impressão com painel aberto. `app/templates/colaboradores/vincular.html:10-11`, `app/templates/colaboradores/partials/painel_vinculo.html:2`.
-
-### 12. Tetos
-
-Produto 188/190. Testes 240/240, contando 221 + 19 linhas acrescentadas no patch fornecido. Conferência independente contra Git [nao verificado]. Nenhuma suíte executada. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 22:08 · sessao b2d278a188c4 · - · - · origem=Ronald (tmux)
-
-- Fábrica de origem: `_colab(emp, nome, cpf, dias)` cria ativo e uma célula `nunca_bateu` por data. `app/escala/tests/test_classe_d_c5_por_dia.py:53-58`.
-- Bancada Folha: `BaseGestao` cria empresas, pessoas, foto e login. `RecolherTest` congela relógio, grava foto, abre parcial e gaveta. `app/folha/tests/test_gestao_folha.py:44-86,527-554`.
-- Acrescentar os seis casos do aval em teste parametrizado, conferindo Admin, frase, endereço, marca diária, filtros, pílulas, PDF e foto intacta. Usar captura da tabela do PDF. `app/folha/tests/test_gestao_folha.py:625-652,871-896`.
-- Regressões existentes a preservar: vigia encaminhado e desligado excluído, LU-05 do passado, hoje, fio gravado e soma dos donos. `app/folha/tests/test_vigia_retido_calado.py:80-136`; `app/folha/tests/test_retrato_folha_dono_sao_tres.py:62-113`.
-- Contadores e leituras: manter recorte único, SQL independente do tamanho, foto e fechamentos intactos. `app/folha/tests/test_gestao_folha.py:493-521,919-965`.
-- Preservar gaveta residual Sem porta, regra de botões publicados e ausência de motor na leitura. `app/folha/tests/test_dono_cadastral_do_dia.py:1259-1273`; `app/folha/tests/test_retrato_porta_pelo_motivo.py:496-516`; `app/folha/tests/test_retrato_folha_tela2.py:573-584`.
-- Estimativa de 65–85 linhas de testes novos com a bancada existente. Nenhuma inversão obrigatória identificada para os testes de comportamento residual. [nao verificado] em execução. [nao verificado]
-
-_9002 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9005 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
