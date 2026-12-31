@@ -20168,6 +20168,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 01:01:20 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d6492e6c43 (641 car., na trilha privada)
+
+**31/12 01:00:41 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f6c3865228 (3508 car., na trilha privada)
+
+**31/12 00:58:22 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:55d7dbba83 (1947 car., na trilha privada)
+
 **31/12 00:19:02 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:39a454bfee (50 car., na trilha privada)
 
 **31/12 00:19:02 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:8e62f25ce9 (44 car., na trilha privada)
@@ -31141,3 +31147,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:52 superado ESMERIL-DA-FABRICA c62b/host/r.rc (00:51 rc=9) -- refeito no c63c
 - 00:52 colhido RETRATO-POR-EVENTO r_3b/r.rc (00:52 rc=0) -- os dois defeitos refeitos caíram no teste certo
 - 00:56 colhido ACABAMENTO-DO-LAUDO-3012 r_5/r.rc (00:55 rc=1) -- marco de hoje: 238 verdes; o vermelho do outro grupo é o censo do dia, já curado no c63c; 5 de 6 defeitos pegos; a escala de 24 horas não tem teste e ganha um caso, dentro do teto
+- 00:57 superado O280 dinheiro_sombra/f34/r.rc (00:57 rc=9) -- lançador antigo parado por mim; o novo espera a prova r_f4e e a madrugada
+- 00:57 PARADA 5: c65 refeito sem a Troca de Posto: fatia 3 bddbba24b, fatia 4 1dd178089, sobre o c64 novo (Uniformes 24e86cf09, Retrato bd2e809d7, marco de hoje 5f0d10755); linhas mudadas iguais às de antes
+- 01:01 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_abre3/r.rc (00:42 rc=0) -- volta 2 da lista: 86 de 130 e 220 de 220, commit 5b5f62687; prova com 21 defeitos, fotos, tempos e releitura do Codex armadas
+- 01:01 PARADA 5: c64 = Uniformes, Retrato, marco de hoje e Central (b3ceaa677), sobre o c63c
+- 01:01 colhido ACABAMENTO-DO-LAUDO-3012 r_6/r.rc (01:00 rc=0) -- marco de hoje sobre o c64: código certo verde e 6 de 6 defeitos pegos, a escala de 24 horas entre eles
+- 01:01 colhido RETRATO-POR-EVENTO r_3/r.rc (01:00 rc=1) -- 18 de 18: só o defeito da hora menor saiu com o nome de teste velho na lista, e ele cai no teste da origem, como o laudo final previu
+- 01:01 na mesma r_3 do RETRATO, o grupo da Folha (1.871 testes) teve um vermelho só, a data em formato velho, curada no c63c
