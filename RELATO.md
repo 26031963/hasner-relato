@@ -32084,3 +32084,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 17:03 PUXADA CENTRAL-DE-ACAO-LISTA-F5 -> construtor_filtro3 na fila do Codex, atrás da bateria do c68
 - 17:03 colhido UNIFORMES diag_smoke3/r.rc (17:02 rc=0): o caso de origem inteiro verde nas duas larguras e nas duas cascas, com três acertos só no teste
 - 17:03 PUXADA UNIFORMES -> construtor_arruma3 na fila do Codex: três acertos só no teste de clique, já sobre a base do c68 (9947f61a7d, mesma peça)
+- 17:06 colhido PILULA-UMA-MEDIDA r_gaveta2/r.rc (17:05 rc=1): cinco defeitos pegos por conferência própria (g1, g3, g4, g7, g9); o código certo para na espera do painel nas quatro telas, então g2, g5, g6 e g8 não valem; diagnóstico em diag_gaveta
+- 17:07 colhido VINCULAR-UI r_filtro1s/r.rc (17:06 rc=1): os dois caem de novo sozinhos; o R41_R45 cai numa largura diferente a cada vez, medindo com e sem as peças (r41_com e r41_sem, 3 vezes cada); o posto que sai do recorte tem diagnóstico em diag_posto
+- 17:10 colhido PILULA-UMA-MEDIDA diag_gaveta/r.rc (17:09 rc=1): a gaveta está certa; o teste mede a borda contra a largura com a barra de rolagem; segue em diag_gaveta2
