@@ -32211,3 +32211,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:30 colhido CENTRAL-DE-ACAO-LISTA-F5 c68/volta_4/r.rc (18:29 rc=0): a árvore de seis elos fechou com 23.744 testes verdes; a reserva está garantida, e a de oito elos largou às 18:29
 - 18:30 colhido PILULA-UMA-MEDIDA verif_gaveta3/r.rc (18:28 rc=0): verde, fila de 4; os dois casos fecharam e o teto confere, 57 e 144
 - 18:30 comboio c69 montado sobre a árvore de oito elos: fatias 5, 6 e 7 do motor novo, a marca SDF e a gaveta da ausência (topo a41908546a); a suíte larga quando a escolha do c68 sair, e as leituras finais vêm depois dela verde
+- 18:32 colhido SMOKE-CONTAS-SETORES-INTERMITENTE r_1/r.rc (18:32 rc=1): a cura não pegou, 8 de 12 rodadas caem; diag_2 nomeia o pedido cortado
+- 18:33 CENTRAL-DE-ACAO-LISTA-F5: conferi a trava antes da bateria e achei duas coisas que parariam o pouso do c68. O elo 5, a cura do selo, muda um arquivo guardado e pede leitura final no opus com o recibo dele; ela saiu agora (final/q_selo2.md). E a mensagem dos Uniformes não passa na trava pela linha da obra; em acerto
