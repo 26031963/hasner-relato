@@ -1,7 +1,128 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 06:34** · publicado em **31/12/2026 06:38** (UTC-3)
+> Ultima resposta processada: **31/12/2026 06:50** · publicado em **31/12/2026 06:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 06:50 · sessao d0f800b2e0c4 · O280 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO e mutantes | onde: app/ponto/calculador/pausa_janela.py:80
+
+### Cura
+
+- **Q-1.** Restaurada a guarda de `intervalo_indenizavel` para pausas fixa e por duração, preservando `pausa_devida` e a pausa batida. `app/ponto/calculador/pausa_janela.py:76`, `:80`, `:100`.
+- **Q-2.** Geradora nula passa a permitir a pendência de confirmação, preservando o tratamento da célula alheia. `app/ponto/calculador/pausa_janela.py:89`.
+
+### Teto conferido
+
+| Arquivo | Linhas inseridas | Teto |
+|---|---:|---:|
+| `app/ponto/calculador/pausa_janela.py:80` | 4 | 4 |
+| `app/ponto/tests/test_o280_bateria_da_lei.py:6641` | 8 | 14 |
+
+`git diff --numstat HEAD` conferido. `git diff --check HEAD` passou. [nao verificado]
+
+### RED na bateria da lei
+
+Referências em `app/ponto/tests/test_o280_bateria_da_lei.py`.
+
+| Caso | BASE, por leitura | Esperado | Linha |
+|---|---|---|---:|
+| 13 marca sem trilha | 181 min, desconto de 60 | 241 min, sem pausa nem pendência | 6642 |
+| Fixa marcada confirmada | 480 min | 540 min, sem pausa nem pendência | 6672 |
+| Fixa marcada sem confirmação | 540 min, com pendência | 540 min, sem pendência | 6673 |
+| Sem geradora | 540 min, sem pendência | 540 min, com pendência | 6674 |
+| Fixa não marcada | 480 min | 480 min | 6678 |
+| Célula alheia | 540 min, sem pendência | 540 min, sem pendência | 6666 |
+
+Os motivos dos REDs decorrem da ausência da guarda e da comparação restrita à geradora na BASE. `app/ponto/calculador/pausa_janela.py:80`, `:88`.
+
+### Quatro defeitos a plantar
+
+Todos em `app/ponto/calculador/pausa_janela.py`. Os casos pertencem a `V3PausaJanelaTest.test_casos_da_lei`.
+
+| Mutante | Linha | Trecho literal | Troca | Caso que deve cair |
+|---|---:|---|---|---|
+| M1 | 80 | `not getattr(te, 'intervalo_indenizavel', False)` | `(not getattr(te, 'intervalo_indenizavel', False) or fonte_cadastro == 'duracao declarada')` | 13, linha 6642 |
+| M2 | 80 | `not getattr(te, 'intervalo_indenizavel', False)` | `(not getattr(te, 'intervalo_indenizavel', False) or fonte_cadastro == 'janela declarada')` | Fixa marcada, linhas 6672 e 6673 |
+| M3 | 89 | `cel.escala_geradora_id in (None, ec.pk)` | `cel.escala_geradora_id == ec.pk` | Sem geradora, linha 6674 |
+| M4 | 89 | `cel.escala_geradora_id in (None, ec.pk)` | `True` | Célula alheia, linha 6666 |
+
+Dif entregue na cópia. Execução dos REDs, mutantes e suíte pela sessão [nao verificado]. [nao verificado]
+
+**Perguntas de lei:** 0.
+
+## 31/12 06:47 · sessao b9a276a26953 · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir test_paginacao_e_lote | onde: app/templates/colaboradores/partials/painel_situacional.html:83
+
+**V-4.** Retirada a gaveta da caixa de medição.
+
+- `[style*="overflow:auto"]` saiu. A caixa com esse estilo é descendente de `tab-saude` (`painel_situacional.html:277-278`).
+- `parentElement` ficou. O POST de regularização redireciona diretamente ao fragmento, fora das duas cascas (`app/colaboradores/views.py:3349`).
+- A página inicial conserva sua caixa e seu cálculo (`app/templates/core/dashboard2.html:100`, `painel_situacional.html:83-96`).
+
+**V-5.** Retirada a chamada de `__psPaginar` na abertura (`botao_painel_situacional.html:38-41`). O arquivo está idêntico ao anterior à fatia.
+
+A primeira carga e a chegada dos lotes já acionam a paginação, inclusive com a gaveta fechada (`painel_situacional.html:219,75,81,115-154`).
+
+**Teto conferido:** produto +1/-2, testes +0. Diff entregue na cópia, sem commit. [nao verificado]
+
+**RED existente:** apagar a linha 81 deve derrubar a exigência de 30 linhas em `app/core/tests/test_modelo_da_casa.py:135`.
+
+Suíte, mutante e resultado visual [nao verificado]. [nao verificado]
+
+## 31/12 06:45 · sessao 68c07b5eb2cc · VINCULAR-UI · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir RED, mutantes e suíte | onde: app/templates/colaboradores/vincular.html:113
+
+Diff entregue na cópia, em três arquivos. `git diff --check` passou. Navegador, RED executado, mutantes e suíte permanecem [nao verificado]. [nao verificado]
+
+### H-1 a H-7
+
+| Decisão | Implementação |
+|---|---|
+| H-1 | Retirada da releitura em pedaços. `vincular.html:113-130` |
+| H-2 | Recarga integral com filtros atuais, endereço canônico e `_posicao_volta`. `vincular.html:44,63-85,120-124` |
+| H-3 | Contagem dos POSTs em trânsito e espera pelo fechamento da gaveta. `vincular.html:114,138-169` |
+| H-4 | Recarga condicionada à retirada do aviso de recusa. `vincular.html:117-118,154-159` |
+| H-5 | Releitura da folga condicionada à existência de edição pendente. `vincular.html:101,132-135,160` |
+| H-6 | Editor substituído na posição original, com guarda contra resposta tardia. `agenda_edit_dia.html:215-224` |
+| H-7 | Lambda captura `trocar` pelo argumento padrão. `test_vincular_ui_gaveta.py:186` |
+
+### Teto acumulado
+
+Medição por `git diff --numstat a577061da524d5cfd71c5ebdda9b0f71a5d7f78b`.
+
+| Categoria | Base | Entrega | Teto |
+|---|---:|---:|---:|
+| Produto | 92 | **119** | 120 |
+| Testes | 200 | **240** | 240 | [nao verificado]
+
+### RED e oito defeitos a plantar
+
+Resultados esperados escritos nos roteiros antes da alteração do produto. Eficácia dos mutantes [nao verificado].
+
+| Prova esperada | Arquivo e trecho literal | Mutante | Teste que deve cair | [nao verificado]
+|---|---|---|---|
+| 1. Uma recarga, 29 pessoas e posição preservada | `vincular.html:44` — `data-volta-scroll` | Retirar o atributo | `test_a_origem_posto_barra_linha_ate_fechar`, caso normal |
+| 2. Página 2 desaparece e endereço acompanha | `vincular.html:68` — `history.replaceState(history.state, '', url);` | Retirar a instrução | Mesmo teste, subcaso `pagina` | [nao verificado]
+| 3. A e B gravados, uma recarga após ambas as respostas | `vincular.html:114` — `gravacoesPendentes \|\|` | Retirar a condição | `test_dois_posts_tardios_e_recusa_lida`, subcaso `False` |
+| 4. Fechar sem gravar produz zero recargas | `vincular.html:116` — `if (!gravouVinculo) return;` | Retirar a guarda | `test_f_larguras_e_fechar_sem_gravar` |
+| 5. Recusa tardia permanece visível até sair | `vincular.html:117` — `if (avisoPendente?.isConnected)` | Trocar por `if (false)` | `test_dois_posts_tardios_e_recusa_lida`, subcaso `True` |
+| 6. Folga sem rascunho atualiza histórico e agenda | `vincular.html:160` — `(tipo !== 'folga' \|\| !vinculoAberto.sujo)` | Trocar por `(tipo !== 'folga')` | `test_folga_limpa_rele_historico_e_recusa` |
+| 7. Folga com data digitada preserva o rascunho | `vincular.html:160` — `(tipo !== 'folga' \|\| !vinculoAberto.sujo)` | Trocar por `true` | `test_b_escala_equivale_ao_post_folga_e_recusa` |
+| 8. Esc fecha a gaveta após adicionar bloco | `agenda_edit_dia.html:224` — `old.replaceWith(modal, s);` | Trocar por `old.remove(); document.body.append(modal, s);` | `test_e_camadas_e_escape` |
+
+### Provas da BASE que mudaram de afirmação
+
+- `test_a_origem_posto_barra_linha_ate_fechar` passa a exigir recarga integral e restauração da posição. `test_vincular_ui_gaveta.py:40-58,179-190`
+- `test_b_escala_equivale_ao_post_folga_e_recusa` divide a prova de folga entre gaveta limpa e gaveta com rascunho. `test_vincular_ui_gaveta.py:80-102,198-217`
+- `test_h_resposta_antiga_nao_apaga_a_barra_nova` e `test_lista_tarde_preserva_nova_gaveta_e_rele_ao_fechar` cedem lugar à prova dos dois POSTs pendentes e da recusa tardia. `test_vincular_ui_gaveta.py:60-78,228-236`
+- `test_e_camadas_e_escape` passa a adicionar efetivamente um bloco antes do Esc. `test_vincular_ui_gaveta.py:115-119`
+
+A sonda preserva etapa e número de cargas no `sessionStorage`. `test_vincular_ui_gaveta.py:25-26,55-57`
+
+**PERGUNTAS DE LEI: 0**
 
 ## 31/12 06:34 · sessao 613f8353610f · GESTAO-DE-CAMPO-PAGINA-UNICA-F4 · verificador · origem=Code
 
@@ -1191,330 +1312,4 @@ Pista, fotos, suíte inteira e aviso de produção permanecem [nao verificado], 
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 05:18 · sessao b8c8ca74eb86 · PLANO-DE-ESCALAS-ETAPAS-3-E-4 · construtor · origem=Code
-
-RESUMO: verde | proximo: sessão executar RED-CERTO, mutantes e verificação | onde: app/escala/views.py:412
-
-Passo 1 construído na cópia, com HEAD em `697332d136d4e8f35f452ac40735f934a6ea5c08`.
-
-**Teto cumprido.** Produto 158/170, testes 220/220. Sintaxe Python conferida por AST e `git diff --check` sem apontamentos. Suite, navegador, consultas e execução dos mutantes [nao verificado]. [nao verificado]
-
-### Entrega por decisão
-
-| Decisão | Implementação |
-|---|---|
-| P-1 | Campos opcionais, normalização e abertura em Em uso. `app/core/filtro.py:37`, `app/escala/views.py:108` |
-| P-2 | Candidatas, lista e JSON derivados do recorte dos vínculos do dia. `app/escala/views.py:242`, `:343`, `:503` |
-| P-3 | Contadores condicionais calculados em memória. `app/escala/views.py:387` |
-| P-4 | Mãe contextual como Grupo e abertura condicionada ao destaque e aos filtros. `app/escala/views.py:362` |
-| P-5 | Sete pílulas, três quadros e Cadastro x realidade em Atalhos. `app/escala/views.py:387`, `:474` |
-| P-6 | Campos ocultos, atualização OOB, foco e etiquetas removíveis. `app/templates/escala/_tipos_resultado.html:2`, `app/templates/escala/tipos_lista.html:115`, `app/escala/views.py:441` |
-| P-7 | Aviso de escala vazia e abertura explícita do painel de busca. `app/escala/views.py:425`, `app/templates/escala/_tipos_resultado.html:68` |
-| P-8 | Retorno destacado de criar, editar e copiar. `app/escala/views.py:519`, `app/escala/views_wizard.py:159`, `app/templates/escala/tipos_lista.html:149` |
-| P-9 | Uma classificação das cinco travas, com referências globais anotadas no catálogo. `app/escala/views.py:156`, `:164`, `:541` |
-| P-10 | SVGs, retirada da opacidade e ajudas nos títulos. `app/templates/escala/_tipos_resultado.html:11`, `:42`, `app/templates/escala/tipos_lista.html:10` |
-| P-11 | Adaptação dos testes existentes e inclusão dos REDs. `app/escala/tests/test_o122_etapa3_barra_e_lista.py:17` |
-
-### Contagem por arquivo
-
-Linhas acrescentadas sobre a base indicada, incluindo o arquivo novo.
-
-| Produto | Linhas |
-|---|---:|
-| `app/core/filtro.py` | 1 |
-| `app/escala/views.py` | 121 |
-| `app/escala/views_wizard.py` | 2 |
-| `app/templates/escala/_tipos_resultado.html` | 24 |
-| `app/templates/escala/tipos_lista.html` | 10 |
-| **Total** | **158** |
-
-| Testes | Linhas | [nao verificado]
-|---|---:|
-| `app/core/tests/test_contract_filtro_universal.py` | 7 |
-| `app/escala/tests/test_o122_etapa1_barra_em_tipos.py` | 14 |
-| `app/escala/tests/test_o122_etapa2_clique.py` | 6 |
-| `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py` | 44 |
-| `app/escala/tests/test_o74_pilula_le_desenho.py` | 1 |
-| `app/escala/tests/test_smoke_clique_wizard_preview.py` | 1 |
-| `app/escala/tests/test_ui_editar_raiz.py` | 3 |
-| `app/escala/tests/test_o122_etapa3_barra_e_lista.py` | 144 |
-| **Total** | **220** |
-
-### Afirmações de teste alteradas [nao verificado]
-
-Em `app/escala/tests/test_o122_etapa1_barra_em_tipos.py`:
-
-- `:65` — dois atalhos, sete pílulas e dois SVGs.
-- `:94` — Cadastro x realidade passa para a barra.
-- `:153` — nove elementos medidos, preservada a comparação de estilo de Nova escala.
-
-Em `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py`:
-
-- `:209`, `:289`, `:375`, `:381`, `:385`, `:410`, `:985`, `:1102` — busca de pessoa exige abertura explícita do painel.
-- `:352`, `:361` — Todas explícita, ausência de opacidade e retirada do checkbox.
-- `:434` — consulta Sem ninguém para encontrar a escala vazia.
-- `:453`, `:485`, `:550`, `:711`, `:780` — escala que não corresponde à busca sai da lista, conservada a prova da contagem.
-- `:494`, `:659`, `:706`, `:791`, `:821`, `:1032`, `:1119` — Todas explícita nos casos que examinam escalas vazias.
-- `:1106` — inspeção da carga nas linhas pertencentes ao resultado.
-
-Demais adaptações:
-
-- `app/escala/tests/test_o122_etapa2_clique.py:44`, `:172`, `:176`, `:208`, `:224` — recorte Todos, parâmetros do formulário e ausência do grupo excluído pela busca.
-- `app/escala/tests/test_ui_editar_raiz.py:69`, `:127` — Todas explícita e destino destacado da cópia.
-- `app/escala/tests/test_o74_pilula_le_desenho.py:53` — Todas explícita.
-- `app/escala/tests/test_smoke_clique_wizard_preview.py:162` — Todas explícita.
-
-### Dez defeitos para a sessão plantar
-
-Resultados esperados, ainda [nao verificado]. Os nomes dos REDs abaixo pertencem a `app/escala/tests/test_o122_etapa3_barra_e_lista.py`, salvo indicação contrária.
-
-| # | Sítio e trecho literal | Troca | Teste que deve cair | [nao verificado]
-|---:|---|---|---|
-| 1 | `app/core/filtro.py:37` — `'modelo'` em `CAMPOS_OPCIONAIS` | Retirar o campo | `test_campos_do_plano_de_escalas_opt_in`, `app/core/tests/test_contract_filtro_universal.py:369` |
-| 2 | `app/escala/views.py:116` — `filtro.setdefault('uso', 'em_uso')` | Trocar `em_uso` por `todas` | `test_RED_origem_e_mae_contextual:25` |
-| 3 | `app/escala/views.py:344` — `t.tipo_ciclo if t.tipo_ciclo in _MODELOS else 'outros'` | Usar `t.tipo_base` | `test_RED_origem_e_mae_contextual:25` |
-| 4 | `app/escala/views.py:347` — `for t in tipos if not busca or t.pk in tipos_encontrados or t.pk in grupos` | Retirar a condição da busca | `test_RED_busca_explicita:60` |
-| 5 | `app/escala/views.py:392` — `{**dados['dimensoes'], campo: valor}` | Usar apenas `dados['dimensoes']` | `test_RED_cada_alternativa_conta_a_lista:40` |
-| 6 | `app/escala/views.py:381` — `'contexto_carga': not mostrar(raiz)` | Trocar por `False` | `test_RED_origem_e_mae_contextual:25` |
-| 7 | `app/escala/views.py:428` — `if painel == 'busca' or str(pk) == painel` | Aceitar também `painel is None` | `test_RED_busca_explicita:60` |
-| 8 | `app/escala/views.py:169` — `if tipo.ativos:` seguido de `if tipo.historico:` | Inverter os dois blocos | `test_RED_travas_e_supervisor:71` |
-| 9 | `app/escala/views.py:521` — retorno com `?uso=todas&destacar=` e âncora | Retornar somente `reverse('escala:lista_tipos')` | `test_RED_volta_criar_editar_copiar:97` |
-| 10 | `app/escala/views.py:400` — `tabindex="0"` | Retirar o atributo | `test_RED_navegador:110` |
-
-### Pendências da sessão
-
-- Conferir o caso de origem em 30/12/2026 nas três larguras, previsto em `app/escala/tests/test_o122_etapa3_barra_e_lista.py:110`. [nao verificado]
-- Certificar os tetos existentes de consultas, mantidos em `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:830`. [nao verificado]
-- Comparar a abertura após o pouso com a medida fornecida por Ronald: 414 escalas, 202 em uso, 212 sem ninguém e 577 pessoas. [nao verificado] [nao verificado]
-- Registrar para entrega futura a investigação dos grupos de escalas repetidas e a incorporação do Cadastro x realidade. [nao verificado]
-
-LEI-AKITA: origem=app/escala/views.py:242, testemunha=vinculos_do_dia_carregado, RED=app/escala/tests/test_o122_etapa3_barra_e_lista.py:25, quem-mais-le=app/escala/views.py:503 e :183, juizes novos=0, padrao=Single Source of Truth.
-
-PERGUNTAS DE LEI: 0.
-
-## 31/12 05:07 · sessao 57b5593cf2df · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 2 | proximo: devolver ao Ronald para decisão após a segunda volta | onde: app/templates/colaboradores/partials/painel_situacional.html:78
-
-## 1. Os três bloqueios anteriores
-
-- **B1 — Parcialmente curado.** A paginação conserva a capacidade quando Saúde é escondida depois de uma medição válida. Continua errada quando a primeira medição acontece com a aba escondida. `app/templates/colaboradores/partials/painel_situacional.html:78-94`
-- **B2 — Curado para a lista atual.** O teste de navegador lê a L13 e executa as provas correspondentes. As três telas atuais continuam obrigatórias. `app/core/tests/test_modelo_da_casa.py:90-95`
-- **B3 — Curado.** O registro entregue em x_5 cobre os 20 destinos restantes dos 23 do menu e as seis medidas solicitadas. O universo confere com `app/templates/base.html:129-269`.
-
-## 2. Bloqueios remanescentes
-
-**B1 — Capacidade da página antes da primeira medição visível.**
-
-Refiz o caminho por leitura do código.
-
-1. Na página 2, existe uma capacidade anteriormente calculada.
-2. Disponibilidade esconde Saúde.
-3. O lote chega, o listener reaplica os filtros conservando a página e utiliza `ultimaPorPagina`.
-4. Ao retornar à Saúde, permanecem a página e a capacidade anteriores.
-
-Esse caminho está curado. `app/templates/colaboradores/partials/painel_situacional.html:81,117-147,258-259`
-
-Entretanto, se a primeira medição acontecer enquanto Saúde estiver escondida, a capacidade será o valor inicial **20**, independentemente da altura disponível. O botão Saúde apenas mostra a aba, sem recalcular a paginação. A mesma situação pode ocorrer quando a gaveta é fechada durante o carregamento. `app/templates/colaboradores/partials/painel_situacional.html:78-81,258`, `app/templates/colaboradores/partials/botao_painel_situacional.html:38-45`
-
-O teste novo dispara novamente o evento de troca com Saúde escondida, mas o lote já foi inserido e a capacidade já foi medida anteriormente. O caso inicial permanece descoberto. `app/core/tests/test_modelo_da_casa.py:120-131`
-
-**B2 — O universo publicado no rótulo pode ficar desatualizado após recarregar o trecho.** [nao verificado]
-
-O `__pfWired` impede uma segunda instalação do script. Portanto, a função antiga e sua variável `ultimaPorPagina` continuam vivas. Uma nova medição visível atualiza corretamente essa variável. `app/templates/colaboradores/partials/painel_situacional.html:24-25,78-94,220`
-
-Porém, o mesmo mecanismo conserva `__psTotalServidor` da primeira resposta. Se o gestor mudar para outro universo enquanto ainda existem lotes a carregar, o rótulo utiliza o total anterior. O novo total vem no HTML, mas sua atribuição fica dentro do script que deixou de executar. É um defeito preexistente, demonstrável no caminho do recarregamento e diretamente relacionado ao rótulo exigido pelo aval. `app/colaboradores/views.py:3059-3076`, `app/templates/colaboradores/partials/painel_situacional.html:99,152-155,183-187,220`
-
-Ambos se enquadram no princípio de bloqueio por bug no caminho e dado incorreto. `CLAUDE.md:166-169`
-
-## 3. Altura e largura da tabela
-
-- **Primeira linha escondida pela paginação.** A alternativa lê a altura declarada da célula, 28 px, com `box-sizing: border-box`. O cabeçalho também declara 28 px e sua altura efetiva é medida separadamente. A solução é coerente nas duas larguras. A igualdade efetivamente renderizada [nao verificado]. `app/static/css/hasner-ponto.css:435-460`, `app/templates/colaboradores/partials/painel_situacional.html:83-94`
-- **Empresa a 30%.** A tabela usa distribuição automática, com reticências e título contendo o nome completo da empresa. A prova a 1366 verifica largura da tabela e dos contêineres na inicial e em Vincular. A prova a 1920 verifica somente o limite superior de 35% para Empresa. `app/static/css/hasner-ponto.css:427-468`, `app/templates/colaboradores/partials/_ps_linha.html:9`, `app/core/tests/test_modelo_da_casa.py:133-138`
-- Eventuais cortes nas demais células e ausência efetiva de nova rolagem nas três gavetas [nao verificado]. O teste existente cobre somente a inicial e Vincular. `app/core/tests/test_modelo_da_casa.py:134-136`
-
-## 4. Trava da L13
-
-A inclusão direta de uma tela desconhecida na lista provoca `KeyError`. A lista vazia mantém as três provas obrigatórias. Nenhuma das três desaparece com qualquer combinação dos nomes atualmente aceitos. `app/docs/LEIS-UI.md:222`, `app/core/tests/test_modelo_da_casa.py:21,27-31,90-95,153-155`
-
-Existe uma ressalva para a expansão futura, registrada na fila abaixo.
-
-## 5. Proibido e Pronto
-
-### Proibido
-
-| Cláusula do aval | Conferência |
-|---|---|
-| Desenho novo | As alterações correspondem às peças autorizadas. `app/templates/ponto/ausencias.html:31-68`, `app/templates/colaboradores/partials/painel_situacional.html:231-254,288-301` |
-| Número, filtro, ordem, endereço, texto ou direito | Os contadores mantêm universo, valores, destinos e rótulos. Há os dois bloqueios relativos à paginação e ao rótulo do Painel. `app/ponto/views.py:2255-2265,2320-2329,2363-2378` |
-| PDF, menu do alto, aplicativo, motor ou migration | Nenhuma alteração nesses componentes consta do x_2. Conferência independente do diff completo [nao verificado]. |
-| Aparência de outra tela | As classes novas estão empregadas nas três telas autorizadas. A gaveta compartilha o trecho do Painel. `app/static/css/hasner-ponto.css:342-348,427-468`, `app/templates/colaboradores/partials/botao_painel_situacional.html:29-30` |
-
-### Pronto
-
-| Entrega | Situação |
-|---|---|
-| Caso de origem a 1920 e 1366 | Medidas previstas nas duas larguras. A comparação da paginação antes e depois está restrita a 1920. `app/core/tests/test_modelo_da_casa.py:65-79,118-131` |
-| Tab e Enter pelos sete contadores | Teste entregue, com conferência de destino e número. `app/core/tests/test_modelo_da_casa.py:97-105` |
-| Barra das outras telas byte a byte | Retrato O122 preservado no diff fornecido. Provas existentes e nova prova da opção de link. `app/colaboradores/tests/test_o122_etapa0_barra_e_a_mesma.py:522-535`, `app/core/tests/test_modelo_da_casa.py:143-151` |
-| Dois testes antigos de Ausências | Alterações restritas à localização dos contadores. `app/core/tests/test_smoke_clique_ausencia_efeito.py:48-50`, `app/ponto/tests/test_ausencia_efeito_pelo_estado.py:42,57-58` |
-
-Fora das pendências expressamente excluídas, falta cobrir a primeira paginação escondida, o recarregamento com outro universo e completar o caso da paginação a 1366. `app/core/tests/test_modelo_da_casa.py:118-131`
-
-A subida prévia da fatia da Central e a separação dos commits exigida pelo aval [nao verificado]. [nao verificado]
-
-## 6. Teto
-
-Recontagem das linhas acrescentadas no x_2, incluindo a segunda volta.
-
-| Produto | Linhas | Referência |
-|---|---:|---|
-| View de Ausências | 19 | `app/ponto/views.py:2363-2396` |
-| CSS | 17 | `app/static/css/hasner-ponto.css:342-468` |
-| Central | 8 | `app/templates/chamados/painel_gestao.html:147-205` |
-| Linha do Painel | 10 | `app/templates/colaboradores/partials/_ps_linha.html:5-20` |
-| Painel | 22 | `app/templates/colaboradores/partials/painel_situacional.html:78-301` |
-| Barra | 3 | `app/templates/core/_barra_gestao.html:17-69` |
-| Inicial | 1 | `app/templates/core/dashboard2.html:99` |
-| Ausências | 8 | `app/templates/ponto/ausencias.html:31-68` |
-| **Total** | **88** | |
-
-- **Teste:** 155 + 3 + 2 = **160 linhas**. `app/core/tests/test_modelo_da_casa.py:155`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:48-50`, `app/ponto/tests/test_ausencia_efeito_pelo_estado.py:42,57`
-- **Lei:** 13 linhas acrescentadas, incluindo a linha em branco. `app/docs/LEIS-UI.md:215-227`
-
-A conta entregue confere com o material fornecido. Restam 12 linhas de produto e nenhuma de teste. A correspondência independente com o hash [nao verificado]. [nao verificado]
-
-## 7. Fila
-
-- **F1 — Medidas locais preexistentes.** Permanecem nas peças das três telas que ficaram fora desta fatia. `app/templates/ponto/ausencias.html:33`, `app/templates/chamados/painel_gestao.html:281`, `app/templates/core/dashboard2.html:254`
-- **F2 — Expansão da guarda da L13.** Uma futura tela cadastrada equivocadamente com o método de outra seria aceita, pois a união usa o método como chave e elimina duplicidades. A lista atual tem três provas distintas e apenas um alias legítimo de Ausências. `app/core/tests/test_modelo_da_casa.py:21,31,92-95`
-
-PERGUNTAS DE LEI: 0
-
-## 31/12 05:07 · sessao 53fb604bdb27 · VINCULAR-UI · leitura · origem=Code
-
-RESUMO: mesma classe nas duas leituras, teto de voltas esgotado | proximo: encerrar o passo 2 pela saída existente e devolver a decisão ao Ronald | onde: CLAUDE.md:231
-
-## 1. MESMA CLASSE?
-
-**Sim, nas três classes.** O LAÇO por classe está acionado. As duas leituras também apontam o mesmo arquivo e mantêm quatro bloqueios. `CLAUDE.md:216-228`
-
-| Classe | Trecho de x_1 | Trecho de x_2 |
-|---|---|---|
-| Lista relida pela página | “A releitura do fechamento anterior pode atingir a nova gaveta.” `app/templates/colaboradores/vincular.html:110-123` | “Um segundo POST pode perder seu alvo” e “A página canônica fica desatualizada.” `app/templates/colaboradores/vincular.html:119-158` |
-| Folga | “A releitura da folga introduz perda de edição.” `app/templates/colaboradores/vincular.html:129-141` | “A gaveta mostra informação anterior à gravação.” `app/templates/colaboradores/vincular.html:145-149` |
-| Esc | “Fica uma gaveta vazia.” `app/templates/colaboradores/partials/agenda_edit_dia.html:144-160` | “Esc volta a deixar gaveta vazia após editar.” `app/templates/colaboradores/partials/agenda_edit_dia.html:217-233` |
-
-A volta corrigiu manifestações particulares das três classes. As classes sobreviveram. `x_2_leitura_2.md`, seção 1.
-
-## 2. IMPACTO
-
-**0 colaboradores afetados no cálculo, 0 minutos, nenhuma competência, nenhum dinheiro.** É uma intervenção de apresentação pedida expressamente pelo dono. `app/docs/CORTES.md:4102,4113`
-
-O público informado é RH e supervisão. A entrada efetiva exige a permissão de editar cadastro. A quantidade de usuários atingidos em produção é [nao verificado]. `app/colaboradores/views.py:91-95`
-
-| Bloqueio de x_2 | Consequência |
-|---|---|
-| 1. Segundo POST perde o alvo | A gravação pode terminar corretamente e a atualização visual falhar. `app/colaboradores/views.py:429-463` |
-| 2. Página canônica | Lista e endereço divergem. `app/colaboradores/views.py:120,140-156` |
-| 3. Folga | Histórico, agenda e apresentação da recusa podem mostrar informação desatualizada. `app/colaboradores/views.py:269-309,328-346` |
-| 4. Esc | A gaveta permanece vazia após fechar o editor. `app/templates/colaboradores/partials/agenda_edit_dia.html:144-160,217-235` |
-
-Nenhum dos quatro demonstra gravação incorreta. Recarregar a página recupera a apresentação a partir do banco. Uma eventual decisão humana equivocada por informação desatualizada é [nao verificado].
-
-O impacto permite reduzir o escopo, mas os bloqueios de regressão continuam valendo pelo PRINCÍPIO. `CLAUDE.md:166-174,250-253`
-
-## 3. CONTRADIÇÃO NA FOLGA
-
-Antes do passo 2, a folga atualizava localmente o calendário escolhido, enviava a gravação e recebia o aviso. O painel fixo permanecia montado, inclusive quando havia uma data digitada. Seu carregador reagia à troca da linha, e a folga não trocava a linha. `x_4_passo2_produto.diff`, trecho retirado de `app/templates/colaboradores/vincular.html` e `app/templates/colaboradores/partials/painel_vinculo.html:200-226`
-
-O item (5) exige preservar datas, perguntas, gravações e recusas. O item (6) acrescenta a obrigação de mostrar o gravado depois de salvar. `app/docs/CORTES.md:4110-4111`
-
-O comportamento mínimo que atende aos dois é:
-
-- Sem edição pendente, reler toda a gaveta após a gravação.
-- Com edição pendente, conservar os campos digitados e atualizar somente as informações gravadas, especialmente histórico e agenda compacta.
-- Na recusa, manter o aviso e preservar as demais edições, distinguindo o calendário tentado daquele efetivamente gravado.
-
-Essas informações já são produzidas pela porta do painel. `app/colaboradores/views.py:314-346`, `app/templates/colaboradores/partials/painel_vinculo.html:51-85,200-259`
-
-Deixar histórico e agenda para a próxima abertura preserva o comportamento anterior, mas atende apenas parcialmente ao novo item (6). `app/docs/CORTES.md:4111`
-
-## 4. O DESENHO MENOR
-
-### a. Recarregar a página
-
-É uma simplificação adequada para o fechamento da gaveta. A página já reconstrói lista, barra e endereço canônico a partir do mesmo conjunto de dados. `app/colaboradores/views.py:117-156`
-
-| Caso | Resultado da hipótese |
-|---|---|
-| Página 2 deixa de existir | **Resolve.** A view entrega a página válida e o documento completo corrige o endereço. `app/colaboradores/views.py:120,140-156`, `app/templates/colaboradores/vincular.html:63-68` |
-| Busca atrasada | **Resolve parcialmente.** A resposta antiga perde o documento onde faria a troca, mas a busca pode interferir antes da recarga. O texto digitado cujo endereço ainda não foi atualizado também pode se perder. `app/templates/core/_filtro_campos.html:141-144`, `app/templates/colaboradores/vincular.html:23-24` |
-| Dois POSTs seguidos | **Resolve ao esperar os dois terminarem.** É necessário contar os pedidos pendentes, inclusive quando o formulário emissor já saiu da gaveta. `app/templates/colaboradores/vincular.html:133-151` |
-| Pessoa deixou de caber no filtro | **Resolve.** O filtro é aplicado novamente sobre o dado gravado após o fechamento. `app/colaboradores/views.py:117-120` |
-
-A troca manual do `tbody` pode sair. Ainda é necessário lembrar que houve gravação enquanto outra gaveta está aberta. Essa informação é indispensável para decidir pela recarga no último fechamento. A barra também continua precisando de proteção contra respostas antigas. `app/templates/colaboradores/vincular.html:111-158`
-
-Há uma corrida restante antes da recarga. A busca possui uma troca independente do `tbody` e pode remover a linha que um POST usa como alvo. `app/templates/colaboradores/vincular.html:23-24`, `app/templates/colaboradores/partials/painel_vinculo.html:128-130,152-154`
-
-**O que se perde na recarga**
-
-| Elemento | Efeito |
-|---|---|
-| Foco | A restauração existente trata posição e âncora. Foco exato do campo restaurado é [nao verificado]. `app/templates/core/_posicao_volta.html:116-142` |
-| Posição da lista | A caixa atual carece de `id` e `data-volta-scroll`. É preciso identificá-la e passar suas coordenadas ao mecanismo existente. `app/templates/colaboradores/vincular.html:44`, `app/templates/core/_posicao_volta.html:40-44,90-95,124-130` |
-| Aviso | O aviso é um elemento transitório do documento e desaparece na recarga. Isso importa especialmente se houver uma gravação recusada depois de outra bem-sucedida. `app/templates/core/_dialogo.html:23-42` |
-| Filtro no endereço | Permanece, com correção da página quando necessária. Busca ainda digitada e não incorporada ao endereço pode se perder. `app/templates/colaboradores/vincular.html:63-82` |
-
-A casa já restaura a posição quando recebe `_posicao_volta`. Uma recarga simples, sozinha, não aciona essa captura. `app/templates/core/_posicao_volta.html:8-21,40,144-162`
-
-### b. Folga
-
-A hipótese resolve o caso sem rascunho. Com rascunho, sobra a exigência de atualização imediata do histórico e da agenda, além da apresentação da recusa. `app/docs/CORTES.md:4111`, `app/templates/colaboradores/partials/painel_vinculo.html:51-85,233-259`
-
-Detectar apenas a data digitada também seria insuficiente. Existem seleção de posto, escala, fase e data declarada. `app/templates/colaboradores/partials/painel_vinculo.html:132-184`, `app/templates/colaboradores/partials/_fase_12x36.html:34-57`
-
-### c. Esc
-
-**Resolve a causa identificada.** O editor deve ser substituído no mesmo pai e na mesma posição, preservando a distinção entre editor dentro da gaveta e editor sobre a agenda. Convém também conferir se aquele editor ainda existe quando a resposta chega. `app/templates/colaboradores/partials/agenda_edit_dia.html:144-151,217-235`
-
-**Veredito do desenho:** menor que o atual, porém ainda incompleto para a classe inteira. Restam a busca concorrente, a apresentação da folga com rascunho e a confirmação das gravações em trânsito. A L-110 exige casos com os resultados determinados pelo aval antes da construção. `app/docs/LEIS.md:138`, `app/docs/CORTES.md:4110-4111`
-
-## 5. CONTA
-
-Estimativa de linhas para a hipótese do item 4, sem construir.
-
-| Arquivo | Entram | Saem |
-|---|---:|---:|
-| `app/templates/colaboradores/vincular.html:88-159` — recarga, posição, pedidos pendentes, barra e rascunho | 30–36 | 17–20 |
-| `app/templates/colaboradores/partials/agenda_edit_dia.html:217-235` — posição do editor | 4–6 | 2–3 |
-| `app/templates/core/_posicao_volta.html:116-162` — reutilização | 0 | 0 |
-| `app/colaboradores/views.py:117-156` — reutilização | 0 | 0 |
-| **Produto** | **34–42** | **19–23** |
-| `app/colaboradores/tests/test_vincular_ui_gaveta.py:19-109,148-196` — adaptação à recarga e cobertura dos bloqueios | **40–55** | **20–25** |
-
-Considerando as linhas retiradas que haviam entrado no próprio passo 2:
-
-- **Produto:** estimados 106–117 de 120 para a hipótese. A atualização seletiva da folga com rascunho ainda consumiria parte desse espaço.
-- **Testes:** estimados 215–235 de 200. A sonda precisa inclusive distinguir a primeira abertura da página recarregada, pois é injetada novamente em cada GET completo. `app/core/tests/navegador_com_portas.py:129-134`
-
-O saldo informado é 92/120 e 200/200. A medição definitiva do novo desenho permanece [nao verificado].
-
-**O conjunto não tem cabimento demonstrado no teto**, sobretudo pelas provas necessárias. `app/docs/CORTES.md:4115-4118`
-
-## 6. DECISÃO
-
-**DECIDIDO PELA LEI — CLAUDE.md:231-234,270-281. Encerrar o passo 2 pela saída existente, sujeito à decisão do dono.**
-
-O painel fixo é a saída anterior disponível, e o passo 1 tem pouso separado. A volta autorizada foi consumida. A MENOS-E-MAIS favorece conservar a saída funcional diante desse custo de coordenação e do impacto exclusivamente visual. `CLAUDE.md:179-183`, `app/docs/CORTES.md:4100,4116`
-
-**Pergunta ao Ronald**
-
-A gaveta já consumiu sua única volta e ainda tem quatro bloqueios de tela. `app/docs/CORTES.md:4116`  
-A) Reduzir o passo 2 à correção do estado do aplicativo, conservando o painel fixo. Custo de adiar a gaveta e validar o recorte. `app/docs/CORTES.md:4110-4111`  
-B) Encerrar o passo 2 e orientar o RH a recarregar a tela quando necessário. Custo de conviver com os defeitos visuais anteriores. `CLAUDE.md:270-272`  
-Recomendo B. A retomada da gaveta pode receber outro aval, com teto próprio. `CLAUDE.md:277-281`
-
-PERGUNTAS DE LEI: 0
-
-_9108 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9111 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
