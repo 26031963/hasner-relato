@@ -1,6 +1,6 @@
 RESPONDIDA por DUAS-RESPOSTAS-3112-1617 (a) às 16:17: antes: PAREI: ! INTERVALO-PELO-ADMIN, o teto | espera Ronald, só o botão do intervalo; as outras obras seguem -- (15:51 31/12) Nada foi construído. Três leituras do Codex mediram a obra, e com uma peça que o contrato não previa ela passa do teto: 365 linhas de produto e 290 de teste, e você deu 340 e 260. O que falta é este caso: você confirma que 12:00 e 13:00 foram o intervalo, e depois chega do celular, atrasada, uma batida das 12:30. Ela entra, como manda a lei, e a pausa cai de 60 para 30 minutos sem aviso nenhum. **(a), que eu recomendo:** teto de 370 e 290, 2 voltas; de um em um minuto o sistema confere os intervalos confirmados, e se entrou batida no meio as duas marcas caem, com registro, e o caso volta para a Resolver. **(b)** fica nos 340 e 260, sem essa conferência, e esse caso muda a conta calado. **(c)** não constrói, e os 17 dias da competência 12 vão em lista ao DP. Se for (a), responda: INTERVALO, (a). Prova: logs/INTERVALO-PELO-ADMIN/dossie_2/r.md e dossie_3/r.md
 RESPONDIDA por censo refeito às 15:40: antes: PAREI: censo-SENHA-ERRADA-MEDE-O-LIMITE | espera Codex
-AVISO: DISCO-VIGIA / em 77%, volume do Postgres de prod em 77% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
+AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
 
 RESPONDIDA por clear_auto às 13:01 (retomada pelo HANDOFF): antes: ! CLEAR | espera Ronald -- (12:57 31/12) tudo o que roda está destacado e o próximo passo está no PROXIMO.md de cada obra; nenhum agente nesta sessão; pode limpar
 RESPONDIDA por REARMA B3 O280 (31/12 14:15:44 por ronald, trilha logs/sessao/disjuntor.log): antes: PAREI: ! O280 B3 | espera Ronald -- (12:41 31/12) só o pouso das fatias 3 e 4 do motor novo. As duas foram aprovadas às 12:40 na leitura final, sem bloqueio, na árvore que sobe; o dinheiro deu igual nas quatro competências. A trava da obra fechou às 09:12 por causa da fatia 5, que não vai neste comboio, e quem leu não a solta: só você, no seu terminal. O comboio está pronto: suíte inteira verde às 13:02 (23.719 testes), bateria de 149 selos verde às 13:52. Falta só a sua soltura; com ela, ele sobe sozinho. O pouso espera até as 3 da madrugada. As outras obras seguem. Laudos em logs/O280/final/laudo_f4d.md e laudo_f3d.md
@@ -20229,6 +20229,12 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 16:34:12 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:688ada58e4 (255 car., na trilha privada)
+
+**31/12 16:29:23 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:130082c204 (970 car., na trilha privada)
+
+**31/12 16:27:57 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b30893afc0 (960 car., na trilha privada)
+
 **31/12 16:13:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:81224565c0 (3585 car., na trilha privada)
 
 **31/12 15:36:19 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:cf706c0122 (52 car., na trilha privada)
@@ -32055,3 +32061,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 16:25 colhido O280 dinheiro_sombra/c5/r.rc (16:24 rc=0): dinheiro das fatias 5, 6 e 7 igual nas quatro competências, 10/2026 a 01/2027
 - 16:25 INTERVALO-PELO-ADMIN: pedido do construtor pronto (construtor_1, 18 decisões, 370 e 290); larga com a conferência do aval verde
 - 16:26 prova do dinheiro da SDF armada (dinheiro_sombra/sdf1), larga quando a bateria do c68 soltar a VM; a coluna nova entra na sombra só enquanto a prova roda
+- 16:27 superado PILULA-UMA-MEDIDA r_gaveta/r.rc (16:27 rc=9): parada por mim; o teste de navegador da gaveta morria antes de abrir a página (retrato sem a data), então os nove defeitos não valiam; refeita em r_gaveta2 com a linha certa
+- 16:30 superado CENTRAL-DE-ACAO-LISTA-F5 diag_quadro/r.rc (16:30 rc=9): parado por mim antes de começar, esperava vaga desde 16:16; refeito em diag_quadro2, direto na fila da pista
+- 16:33 c69 armado (fatias 5, 6 e 7 do motor novo e a marca SDF): larga a bateria sozinho com a suíte, a montagem, o dinheiro da SDF e as duas leituras finais verdes; o B3 da O280 segue pedindo a palavra do Ronald
+- 16:34 colhido CENTRAL-DE-ACAO-LISTA-F5 diag_quadro2/r.rc (16:34 rc=1): achado: a margem de 3 px que a regra geral dá a todo rótulo deixa os campos 3 px acima dos botões, nas duas larguras; volta 2 da peça 2 corrige só no quadro de uma linha
