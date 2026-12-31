@@ -20219,6 +20219,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 13:11:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5bed3c6e0b (2607 car., na trilha privada)
+
 **31/12 13:05:16 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3f63f50f51 (1404 car., na trilha privada)
 
 **31/12 12:55:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c226e78e1d (3347 car., na trilha privada)
@@ -31808,3 +31810,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 13:05 colhido O280 verif_f7g/r.rc (12:58 rc=0): bloqueia 1, a mesma classe das duas leituras anteriores: com a hora extra da escala já autorizada e um atraso de mesmo tamanho, a resposta sai zero; prorrogação e par relâmpago fechados
 - 13:05 DECIDIDO PELO AVAL RESPOSTAS-DO-MEIO-DIA-3112-1235 item 5: a quarta volta era a última, e o que a leitura ainda achar vai para a fatia 8, menos número pago errado; ninguém recebe por este motor, então o ponto entra no contrato da fatia 8; alcance em medida em alcance_f7g | contestável
 - 13:05 O280 r_f56v2 cura_c (13:04): dois vermelhos certos na fatia 5: sobra de arredondamento no rateio do teto (250,00000000000003 e -0,00000000000003) e uma derivação de dia a mais na catraca; os dois entraram no pedido da volta construtor_f5t, que ainda não tinha começado
+- 13:11 colhido VINCULAR-UI construtor_gaveta3/r.rc (13:02 rc=0): as cinco trocas da gaveta entregues em 190 e 260, no teto; commit 640a29f87c na cópia, prova em r_gaveta3 com 22 defeitos, fotos em foto_gaveta3 e leitura em verif_gaveta3
+- 13:11 colhido SDF-CADASTRO construtor_1b/r.rc (13:03 rc=0): a marca SDF entregue em 49 de 90 e 157 de 170; commit e5971d49aa na cópia, prova em r_1 com nove defeitos e leitura em verif_1
+- 13:11 colhido CENTRAL-DE-ACAO-LISTA-F5 laco_lugar3b/r.rc (13:04 rc=0): não é a mesma classe, e segura enquanto houver dúvida se um filtro ruim chega à conversa; o recorte da conversa sai da lista que o servidor já respondeu com a mesma conta, então a prova avulsa r_sem_produtor pergunta isso à porta de verdade antes de gastar outra volta
+- 13:12 colhido CENTRAL-DE-ACAO-LISTA-F5 r_sem_produtor/r.rc (13:11 rc=0): dez filtros pela porta de verdade: os seis que quebram a conta respondem 500 já na lista, sem o recorte que a conversa lê, e os que a lista aceita abrem a conversa; nenhum filtro da tela derruba a conversa
+- 13:12 DECIDIDO PELA LEI PRINCIPIO: falta de produtor demonstrada, o ponto da leitura vira fila e a peça 1 da Central não gasta outra volta; a lista que dá 500 com endereço escrito à mão já é assim no ar e vai ao BACKLOG | contestável
+- 13:12 O280 fatia 7: 32 defeitos plantados, três não derrubam teste nenhum; os três casos que faltam entram em construtor_f5t, só teste, dentro das 180 linhas do aval | contestável
