@@ -1,7 +1,91 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 01:53** · publicado em **31/12/2026 01:55** (UTC-3)
+> Ultima resposta processada: **31/12/2026 01:57** · publicado em **31/12/2026 02:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 01:57 · sessao f5e9dac5dca8 · NUNCA-BATEU-NA-FOLHA · leitura · origem=Code
+
+RESUMO: achado | proximo: A — encerrar B1 e conferir os demais portões | onde: app/folha/views_retrato.py:171
+
+## 1. MESMA CLASSE? Sim.
+
+- **Primeiro laudo:** “A lista pode publicar a C5 de empresa excluída do universo visível.” `x_2_leitura_1.md:5`
+- **Segundo laudo:** “A volta fechou a consulta da C5 às empresas invisíveis, mas deixou um caminho para publicar a marca numa foto de empresa invisível.” `x_1_leitura_2.md:5`
+
+A classe permanece a mesma, embora a cobertura C5 agora venha da empresa visível. O LACO foi corretamente disparado pela regra “sim = mesmo rito antes de qualquer construtor novo, mesmo com arquivo diferente”. `CLAUDE.md:222-227`
+
+## 2. O que a pessoa vê?
+
+**A linha de A já aparecia antes da obra.** A seleção por URL ou preferência consulta diretamente a empresa pelo identificador. A foto é buscada pela empresa selecionada. A obra acrescenta a marca C5 depois da leitura das linhas. `app/folha/views_retrato.py:163-174,202-210`
+
+Há uma inconsistência anterior no seletor. A foto de A pode aparecer enquanto A está ausente das opções do menu, cuja primeira opção é Todas as empresas. `app/templates/folha/_gestao_empresa.html:6-7`
+
+**Admin é o responsável verdadeiro**, nas condições de cobertura do caso descrito. A C5 encontra os dias da pessoa pelo cadastro atual em B. A marca exige que todos os dias passados sem porta estejam cobertos e utiliza a ação da própria C5. `app/escala/services/cadastro_realidade.py:166-176`; `app/folha/retrato_folha.py:519-528`
+
+A frase é literalmente “Fazer a adesao ao app ou lancar a ausencia do dia”, com endereço `/colaboradores/%d/detalhe/` da própria pessoa. `app/escala/services/cadastro_realidade.py:19,829-831`
+
+A função `empresas_visiveis` declara literalmente:
+
+> Fonte unica de UI: dropdowns/filtros de empresa.
+>
+> Esconde empresas de diagnostico (CNPJ 11222333*) e inativas.
+> Export, integracoes e logica interna NAO usam isto de proposito.
+
+`app/colaboradores/queries.py:83-88`
+
+É um filtro de apresentação. O direito de acesso à Folha é `ver_folha`, e o endereço da ficha exige `ver_cadastro`. `app/folha/views_gestao.py:31-34,342`; `app/colaboradores/views.py:566-571`
+
+A ausência do bloco **O que fazer** na gaveta quando a linha existe exclusivamente na foto de A também precede a obra. A gaveta procura a foto da empresa atual da pessoa. `app/colaboradores/views.py:1217-1224`; `app/colaboradores/tests/test_retrato_no_drawer.py:240-254`
+
+## 3. O PRINCÍPIO segura a subida?
+
+A lei determina literalmente:
+
+> O bloqueio do pouso se julga por achado. Bloqueia o achado que grava dinheiro errado, mexe em competencia exportada, corrompe ou mistura dado em silencio ou nao tem volta. Bloqueiam a regressao criada pela volta, o bug provado no caminho da fatia e a entrega obrigatoria ou o PRONTO da fatia nao cumpridos [nao verificado]
+
+`CLAUDE.md:166-168`
+
+| Critério | B1 residual |
+|---|---|
+| Dinheiro errado | **Não.** Marca transitória de apresentação. `app/folha/retrato_folha.py:513-529` |
+| Competência exportada | **Não.** O trecho lê células e fotos. `app/escala/services/cadastro_realidade.py:166-176` |
+| Dado corrompido ou misturado em silêncio | **Não.** A cobertura pertence à própria pessoa e as linhas são copiadas. `app/folha/retrato_folha.py:515,526-528` |
+| Regressão criada pela volta | **Não.** A seleção de A já existia. A mudança de responsável é expressamente autorizada. `app/folha/views_retrato.py:163-210`; `x_3_aval.txt:5-6` |
+| Bug provado no caminho | **Não.** As portas demonstram a possibilidade de transferência, desativação e leitura da foto antiga. O responsável publicado continua correto. `app/colaboradores/views.py:600,640,1681-1682`; `app/folha/retrato_folha.py:526-528` |
+| Entrega obrigatória descumprida por B1 | **Não.** O predicado autorizado está implementado e o caso de origem tem teste escrito. `x_3_aval.txt:4-6`; `app/folha/tests/test_gestao_folha.py:120-134` |
+
+A exigência de “reproducao por porta de producao ou por dado real” pressupõe a demonstração de um bug. A existência do caminho, por si, não demonstra erro da nova classificação. `CLAUDE.md:169-171`
+
+Suite verde, fotografias do aceite e PRONTO após o pouso [nao verificado]. [nao verificado]
+
+## 4. DECISÃO A — Não segura
+
+**DECIDIDO PELA LEI CLAUDE.md:166-174 — encerrar B1 | contestavel**
+
+Nada a corrigir nesta obra quanto a B1. O aval manda publicar Admin quando a C5 cobre os dias da pessoa. `x_3_aval.txt:5`
+
+Restringir a seleção à empresa visível faria a tela abrir outra empresa quando A estivesse guardada na preferência. O próprio fallback escolheria `_emps[0]`. Essa alteração extrapola a entrega autorizada. `app/folha/views_retrato.py:171-174`; `x_3_aval.txt:5-8`
+
+Aplica-se “ESCOPO DO AVAL E' LITERAL” (`CLAUDE.md:31`) e, para eventual correção independente do seletor, “Achado fora do marco segue o ESMERIL” (`CLAUDE.md:172`).
+
+## 5. LACO-MEDE-IMPACTO
+
+A medida de hoje demonstra ausência do caso residual no universo observado:
+
+| Competência | Linhas | Transferidos | Transferidos na C5 |
+|---|---:|---:|---:|
+| 01/2027 | 606 | 0 | 0 |
+| 12/2026 | 625 | 0 | 0 |
+
+`x_5_medida_de_hoje.txt:7-14`
+
+Além disso, existem **zero fotos de empresas invisíveis em todas as competências**. Portanto, zero pessoas atingidas pelo B1 residual no dado fornecido. `x_5_medida_de_hoje.txt:3-5`
+
+**A medida basta para dimensionar o residual, mas não certifica integralmente a LACO-MEDE-IMPACTO.** A lei exige “pela funcao real, em colabs e minutos por competencia” (`CLAUDE.md:250-253`) e “Colabs e dias medidos pela funcao real, e minutos por comp” (`CLAUDE.md:263`).
+
+As 26 pessoas na C5 não representam necessariamente 26 mudanças de responsável. A execução do predicado completo, os dias e minutos por competência [nao verificado]. O impacto original de 19 colaboradores e zero minutos consta do aval anterior. `x_3_aval.txt:3`
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 01:53 · sessao 8764378c6f20 · NUNCA-BATEU-NA-FOLHA · verificador · origem=Code
 
@@ -1494,56 +1578,4 @@ Diff entregue na cópia, sem commit. Mutantes, suíte, fotos e medição de dese
 
 **PERGUNTAS DE LEI: 0**
 
-## 31/12 00:40 · sessao 2c59fe798a46 · ACABAMENTO-DO-LAUDO-3012 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED-CERTO, mutantes e suite | onde: app/ponto/services/espelho.py:813
-
-Diff entregue na cópia.
-
-### Decisões
-
-- **M-1, M-2 e M-3:** `marco_vencido` recebe a régua do vínculo do dia, protegido por `escala_ok` e pela validade da régua. A consulta acontece somente quando há marco faltante. `app/ponto/services/espelho.py:813-821`.
-- **M-4:** horário ainda não vencido aparece neutro, sem palavra, interrogação ou link. O calendário conserva o comportamento anterior dos marcos vencidos. `app/templates/ponto/espelho.html:158,250-252`.
-- **M-5:** a classificação visual acrescenta apenas `ainda_nao` ao marco. `missing` permanece intacto. `app/ponto/services/espelho.py:799,820-821`.
-
-### Teto medido
-
-| Arquivo | Entram | Saem |
-|---|---:|---:|
-| `app/ponto/services/espelho.py` | 10 | 0 |
-| `app/templates/ponto/espelho.html` | 2 | 2 |
-| `app/ponto/tests/test_impar_tela.py` | 14 | 7 |
-| `app/ponto/tests/test_razao_sobra_c11_sem_banco.py` | 6 | 5 |
-
-**Produto 12/12. Teste 20/20.** Conforme `git diff --numstat HEAD`. [nao verificado]
-
-### RED-CERTO
-
-Casos incorporados ao teste das duas cascas em `app/ponto/tests/test_impar_tela.py:82-124`.
-
-| Caso | Resultado esperado na BASE, por leitura |
-|---|---|
-| Origem, 10:00 | VERMELHO. Quatro alertas no cartão e ausência dos horários futuros no calendário. |
-| Noturno, 03:00 | VERMELHO. Os marcos das 04:00 e 07:00 aparecem com interrogação. |
-| Jornada de 24 horas | Controle de preservação. |
-| Escala sem hora de fim | Controle que morde a retirada de `escala_ok`. |
-| Ontem | Controle de preservação. |
-
-### Quatro defeitos a plantar
-
-Todos devem derrubar `test_RED_os_dois_desenhos_leem_hora_prevista_e_palavra`, em `app/ponto/tests/test_impar_tela.py:82`.
-
-| Local | Trecho literal | Troca | Caso que cai |
-|---|---|---|---|
-| `app/ponto/services/espelho.py:816` | `and escala_ok(_ec_marco.tipo_escala)` | Remover | Escala sem fim, linha 98 |
-| `app/ponto/services/espelho.py:813` | `if _falta_marcos and not _isento:` | `if _falta_marcos and not _isento and data == hoje:` | Noturno, linha 96 |
-| `app/templates/ponto/espelho.html:158` | `c.ainda_nao and not d.isencao` | `c.ainda_nao and d.data < hoje and not d.isencao` | Origem, linha 95 |
-| `app/templates/ponto/espelho.html:250` | `c.missing and c.ainda_nao and not dia.isencao` | `c.missing and c.ainda_nao and dia.isencao` | Origem, linha 95 |
-
-LEI-AKITA: origem=app/ponto/services/espelho.py, testemunha=marco_vencido e escala_ok, RED=test_impar_tela, quem-mais-le=calendário e cartão do espelho, juizes novos=0, padrao=Single Source of Truth
-
-RED executado, mutantes, suíte, compilação e produção [nao verificado]. Certificação pendente pelo Code e opus, conforme o rito solicitado. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_9069 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9070 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
