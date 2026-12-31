@@ -1,7 +1,699 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 00:27** · publicado em **31/12/2026 00:28** (UTC-3)
+> Ultima resposta processada: **31/12/2026 00:33** · publicado em **31/12/2026 00:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 00:33 · sessao 03832142b0d8 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
+
+RESUMO: mesma classe, cinco correções | bloqueia 5 | fila 4 | proximo: cabe no teto | onde: app/chamados/services/painel.py:506
+
+## 1. Mesma classe?
+
+**Sim.**
+
+- x_1, B1: “Contagem e conteúdo podem divergir.”
+- x_2, B1: “O expandido apresenta informação internamente contraditória.”
+
+A primeira volta fixou o conjunto de IDs, porém deixou o estado sujeito à segunda leitura. Continua sendo uma mistura silenciosa de informações de instantes diferentes. A classificação permanece a mesma. `app/chamados/services/painel.py:474-513`, `CLAUDE.md:166-173`.
+
+## 2. Os cinco achados
+
+| Achado | Verdade no código? | Decisão |
+|---|---|---|
+| B1 — palavra e estado | Sim. O verbo vem da partição anterior e o estado de outra consulta. | **Bloqueia.** `painel.py:475,506-513` |
+| B2 — títulos encobertos | Sim. O pseudo-elemento ocupa o cartão inteiro e intercepta os textos. | **Bloqueia.** ` _lista_resumo.html:34,67,79` |
+| B4 — prova visual incompleta | Sim, quanto aos valores ainda ausentes. | **Bloqueia.** `test_smoke_central_limpa.py:50-77` |
+| (i) — nome partido | Sim. A primeira coluna perde espaço para a seta e o círculo, enquanto permite quebra entre quaisquer letras. | **Bloqueia.** `_lista_resumo.html:35-36,47,60-63` |
+| (ii) — altura menor | Sim. O botão recebe a família tipográfica, mas deixa de herdar a altura de linha. | **Bloqueia.** `_lista_resumo.html:31-33,45`, `app/static/css/hasner-ponto.css:48-53` |
+
+Os cinco enquadram-se no PRINCÍPIO como regressão ou entrega obrigatória incompleta. `CLAUDE.md:166-173`.
+
+### B1 — Uma leitura para agrupar e detalhar
+
+A consulta de agrupamento já traz ID, colaborador, urgência e data. Faltam assunto, título e estado. `app/chamados/services/painel.py:474`.
+
+Os dois campos de texto têm limite de 200 caracteres cada. `app/chamados/models.py:54-55`.
+
+| Em 6.000 chamados | Limite teórico |
+|---|---:|
+| Assunto e título | 2,4 milhões de caracteres |
+| Texto ASCII | 2,4 MB |
+| Texto UTF-8 de quatro bytes por caractere | 9,6 MB |
+| Consumo efetivo e tempo adicional | [nao verificado] |
+
+**Escolho completar a consulta de agrupamento e eliminar a consulta posterior de detalhes.** O juiz continua sendo chamado somente para os cartões da página. `app/chamados/services/painel.py:474-513,527`.
+
+Existe ainda uma sutileza. A própria partição dos verbos acontece antes do agrupamento. Convém guardar o estado naquela partição para obter palavra e estado do mesmo instante. Quando uma mudança de estado já retirou o chamado do recorte, ele não entra no agrupamento. Os contadores existentes continuam sendo produzidos uma única vez. `app/chamados/services/painel.py:234-237,319-357`, `app/chamados/services/verbos.py:30-62`.
+
+O custo adicional precisa passar pela medição obrigatória do item f) de x_4. [nao verificado]
+
+### B2 — Retirar a camada
+
+Subir os títulos acima do pseudo-elemento funcionaria para os respectivos alvos. Há uma cura menor em comportamento. Retirar o pseudo-elemento e tratar o clique diretamente no espaço livre do cartão externo, mantendo o botão nativo do cabeçalho. `_lista_resumo.html:30-44,58-83`.
+
+O desenho antigo utilizava elementos comuns com clique no ancestral, permitindo seleção textual pela estrutura do HTML. No atual, o botão nativo e a camada sobreposta prejudicam essa seleção. O gesto efetivo ainda está [nao verificado]. `x_5_desenho_antigo.html.txt`, `_lista_resumo.html:34,59-63`.
+
+A correção inclui seleção explícita do texto e evita que terminar uma seleção abra o cartão.
+
+### B4 — A segunda casca sai da exigência
+
+A Central declara literalmente `base.html`. A resposta HTMX entrega diretamente o fragmento. `app/templates/chamados/painel_gestao.html:1`, `app/chamados/views.py:867-880`.
+
+O Pronto de x_4 exige três larguras, mouse, teclado e os valores visuais do cartão. A segunda casca não consta dessa exigência.
+
+Ainda faltam conferências como:
+
+- Peso da seta, tamanho e peso da inicial, formato do círculo.
+- Posto, mensagem e hora da mensagem.
+- Peso do número do chamado e larguras mínimas das colunas internas.
+- Contorno de foco, sua cor, espessura e deslocamento.
+
+`app/chamados/tests/test_smoke_central_limpa.py:50-77`, `app/templates/chamados/partials/_lista_resumo.html:32,61-63,74-77,86-93`.
+
+### (i) e (ii) — Recuperar a composição anterior
+
+Em tela estreita, deixar a composição interna do nome ocupar a largura inteira de sua coluna quando a seta e a inicial disputarem espaço. As palavras passam a quebrar prioritariamente nos espaços. Mantêm-se as posições de nome, posto, espera, casos e mensagem de x_7. `_lista_resumo.html:35-36,47-49`.
+
+Para a altura, restaurar `line-height:inherit` no cabeçalho e nos chamados, com nome e empresa em blocos separados, conforme x_5. As medidas de 46/41 e 28/24 px são as fornecidas pelo solicitante. Sua reprodução no navegador da cópia está [nao verificado].
+
+## 3. Diff proposto
+
+Patch em texto contra a cópia atual. A base Git está indisponível nesta cópia, portanto a conta contra `6bbaa7a6d` utiliza os totais fornecidos e as linhas identificáveis em x_3. [nao verificado]
+
+### Produto — Leitura coerente
+
+`app/chamados/services/verbos.py:30-62`
+
+```diff
+-def particionar_verbos(vivo_qs, *, agora=None, lidas=None, perguntas_ids=None):
++def particionar_verbos(vivo_qs, *, agora=None, lidas=None, perguntas_ids=None, estados=None):
+@@
+     _linhas = vivo_qs.prefetch_related(None).values_list(
+-        'id', 'modulo_origem', 'silenciado_ate', 'criado_em', 'urgencia')
+-    for ch_id, modulo_origem, silenciado_ate, criado_em, urgencia in _linhas:
++        'id', 'modulo_origem', 'silenciado_ate', 'criado_em', 'urgencia',
++        *(['status_local'] if estados is not None else []))
++    for ch_id, modulo_origem, silenciado_ate, criado_em, urgencia, *estado in _linhas:
++        if estados is not None:
++            estados[ch_id] = estado[0]
+```
+
+`app/chamados/services/painel.py:235,474-527`
+
+```diff
+-    _part = particionar_verbos(qs_vivos(_base=chamados_qs), agora=lido_em)
++    estados = {} if f_modo == 'resumo' and not so_placar else None
++    _part = particionar_verbos(qs_vivos(_base=chamados_qs), agora=lido_em, estados=estados)
+@@
+-    for c_id, cid, urgencia, criado_em in chamados_qs.values_list('id', 'colaborador_id', 'urgencia', 'criado_em'):
+-        v = v if (v := _part['mapa'].get(c_id)) in ORD else 'registro'
++    for c_id, cid, urgencia, criado_em, status, assunto, titulo in chamados_qs.values_list(
++            'id', 'colaborador_id', 'urgencia', 'criado_em', 'status_local', 'assunto', 'titulo'):
++        verbo = _part['mapa'].get(c_id)
++        estado = base['estados'].get(c_id, status)
++        if (status in VIVOS and c_id not in _part['mapa']) or (
++                estado != status and (base['f_status'] or estado not in COBRANCA or status not in COBRANCA)):
++            continue
++        v = verbo if verbo in ORD else 'registro'
+@@
+-                'chave_fio': chave_fio, 'urgencia_ord': urg, 'recente': criado_em, 'ids_chamados': [],
++                'chave_fio': chave_fio, 'urgencia_ord': urg, 'recente': criado_em, 'linhas': [],
+             }
+-        g['ids_chamados'].append(c_id)
++        g['linhas'].append((c_id, assunto or titulo, criado_em, estado, verbo))
+@@
+-    for cid in ids:
+-        grupos[cid]['chamados'] = []
+-    # A pagina detalha exatamente os IDs que a primeira leitura contou.
+-    por_chamado = {c_id: g for g in page_obj for c_id in g['ids_chamados']}
+-    for c_id, assunto, titulo, criado_em, status in ChamadoColaborador.objects.filter(pk__in=por_chamado).values_list(
+-            'id', 'assunto', 'titulo', 'criado_em', 'status_local'):
+-        verbo = _part['mapa'].get(c_id)
+-        rotulo, estado_title = _rotulo_de_linha(status, verbo)
+-        por_chamado[c_id]['chamados'].append({
+-            'id': c_id, 'assunto': assunto or titulo, 'criado_em': criado_em,
+-            'verbo': verbo, 'rotulo_linha': rotulo, 'estado_title': estado_title,
+-        })
+@@
+         g['fio_id'] = g['chave_fio'][-1]
++        g['chamados'] = []
++        for c_id, assunto, criado_em, estado, verbo in g.pop('linhas'):
++            rotulo, estado_title = _rotulo_de_linha(estado, verbo)
++            g['chamados'].append({
++                'id': c_id, 'assunto': assunto, 'criado_em': criado_em,
++                'verbo': verbo, 'rotulo_linha': rotulo, 'estado_title': estado_title,
++            })
+         g['chamados'].sort(key=lambda it: (ORD.get(it['verbo'], ORD['registro']), it['criado_em']))
+```
+
+### Produto — Cartão
+
+`app/templates/chamados/partials/_lista_resumo.html:29-63`
+
+```diff
+-  /* Duas grades com a mesma largura util; o botao cobre tambem a linha do telefone. */
+@@
+-  .hx-resumo-grid::after { content:""; position:absolute; inset:0; }
++  .hx-resumo-grid, .hx-resumo-chamado { line-height:inherit; }
++  .hx-resumo-grid { user-select:text; }
+@@
+   .hx-resumo-nome { grid-column:1; display:flex; align-items:center; gap:8px; }
++  .hx-resumo-nome b, .hx-resumo-nome small { display:block; }
+@@
+   @media(max-width:600px) {
+     #lista-resumo .hx-grp { --resumo-colunas:minmax(0,1fr) minmax(0,1fr) 80px; }
++    .hx-resumo-grid > .hx-resumo-nome { flex-wrap:wrap; overflow-wrap:break-word; }
++    .hx-resumo-nome > span:last-child { flex:1 1 min-content; }
+@@
+-  <div class="hx-grp" data-colab="{{ g.colab.pk|unlocalize }}" data-nome="{{ g.colab.nome }}" style="border-left-color:{% if g.urgente %}#dc2626{% elif g.acao %}#0078d4{% else %}#e2e8f0{% endif %};">
+-  <button type="button" class="hx-resumo-grid" id="resumo-colab-{{ g.colab.pk|unlocalize }}" aria-expanded="false" aria-controls="resumo-corpo-{{ g.colab.pk|unlocalize }}" onclick="toggleGrp(this)">
++  <div class="hx-grp" data-colab="{{ g.colab.pk|unlocalize }}" data-nome="{{ g.colab.nome }}" style="border-left-color:{% if g.urgente %}#dc2626{% elif g.acao %}#0078d4{% else %}#e2e8f0{% endif %};" onclick="if(event.target===this || event.target.matches('span.hx-resumo-tel')) toggleGrp(this.firstElementChild)">
++  <button type="button" class="hx-resumo-grid" id="resumo-colab-{{ g.colab.pk|unlocalize }}" aria-expanded="false" aria-controls="resumo-corpo-{{ g.colab.pk|unlocalize }}" onclick="if(event.detail===0 || getSelection().isCollapsed || !this.contains(getSelection().anchorNode)) toggleGrp(this)">
+@@
+-      <span style="min-width:0;"><b style="font-size:12px;font-weight:600;color:#0f172a;">{{ g.colab.nome }}</b><br><small style="font-size:10px;color:#94a3b8;">{{ g.colab.empresa }}</small></span>
++      <span style="min-width:0;"><b style="font-size:12px;font-weight:600;color:#0f172a;">{{ g.colab.nome }}</b><small style="font-size:10px;color:#94a3b8;">{{ g.colab.empresa }}</small></span>
+```
+
+A guarda do clique externo preserva a independência do telefone, do Abrir fio e dos chamados. `_lista_resumo.html:81-95`.
+
+### Teste — Intercalação das leituras [nao verificado]
+
+`app/chamados/tests/test_resumo_so_a_pagina.py:25-55`
+
+```diff
+         r = self.client.get(url := reverse('chamados:painel_gestao'))
++        esperado = r.context['grupos'][0]['chamados'][0]
++        alvo = esperado['id']
+@@
+             if '."assunto"' in sql and '."titulo"' in sql:
+-                detalhes.append(params)
+-                if novo.pk is None: ChamadoColaborador.objects.bulk_create([novo])
++                detalhes.append(sql)
++            if novo.pk is None and 'FROM "colaboradores_colaborador"' in sql and 'JOIN "colaboradores_posto"' in sql:
++                ChamadoColaborador.objects.bulk_create([novo])
++                ChamadoColaborador.objects.filter(pk=alvo).update(status_local='resolvido')
+@@
+-        self.assertEqual([sorted(p) for p in detalhes], [sorted(it['id'] for g in r.context['grupos'] for it in g['chamados'])])
++        self.assertEqual(len(detalhes), 1)
++        self.assertEqual(g['chamados'], [esperado])
+@@
+-        self.assertCountEqual([(grupo['cid'], it['id']) for grupo, it in pares], ChamadoColaborador.objects.values_list('colaborador_id', 'pk'))
+-        self.assertEqual(next((grupo['n'], sum(grupo['cont'].values()), it['rotulo_linha']) for grupo, it in pares if it['id'] == novo.pk), (2, 2, 'Decidir'))
++        self.assertCountEqual([(grupo['cid'], it['id']) for grupo, it in pares], ChamadoColaborador.objects.exclude(pk=alvo).values_list('colaborador_id', 'pk'))
++        self.assertEqual(next((grupo['n'], sum(grupo['cont'].values()), it['rotulo_linha']) for grupo, it in pares if it['id'] == novo.pk), (1, 1, 'Decidir'))
++
++    def test_fecho_entre_particao_e_resumo_historico(self):
++        self.client.force_login(self.adm)
++        url = reverse('chamados:painel_gestao')
++        alvo = ChamadoColaborador.objects.values_list('pk', flat=True).first()
++        mudou = False
++        def fechar(execute, sql, params, many, context):
++            nonlocal mudou
++            if not mudou and '."assunto"' in sql and '."titulo"' in sql:
++                mudou = True
++                ChamadoColaborador.objects.filter(pk=alvo).update(status_local='resolvido')
++            return execute(sql, params, many, context)
++        with connection.execute_wrapper(fechar):
++            r = self.client.get(url, {'status': 'historico'})
++        self.assertTrue(mudou)
++        self.assertEqual(r.context['total'], 0)
++        it = self.client.get(url, {'status': 'historico'}).context['grupos'][0]['chamados'][0]
++        self.assertEqual((it['rotulo_linha'], it['estado_title']), ('Registro', 'Resolvido'))
+```
+
+### Teste — Navegador [nao verificado]
+
+Aproveitar `ESTILO`, `ATIVAR` e as três larguras já disponíveis. `app/chamados/tests/test_smoke_central_limpa.py:50-77,95-118,190-216`.
+
+```diff
+@@ ESTILO
+-        mede(cab, {padding:'7px 10px'}); mede(seta, {width:'12px',fontSize:'12px',color:rgb('#0078d4')});
+-        mede(q('.hx-resumo-inicial'), {width:'24px',height:'24px',backgroundColor:rgb('#0078d4'),color:rgb('#ffffff')});
++        mede(cab, {padding:'7px 10px'}); mede(seta, {width:'12px',fontSize:'12px',fontWeight:'700',color:rgb('#0078d4')});
++        mede(q('.hx-resumo-inicial'), {width:'24px',height:'24px',borderRadius:'50%',fontSize:'11px',fontWeight:'700',backgroundColor:rgb('#0078d4'),color:rgb('#ffffff')});
+@@
++        mede(q('.hx-resumo-posto'), {fontSize:'12px'});
++        mede(q('.hx-resumo-fala .hx-resumo-texto'), {fontSize:'12px',fontWeight:'700',color:rgb('#374151')});
++        mede(q('.hx-resumo-fala small'), {fontSize:'10px',color:rgb('#94a3b8')});
++        mede(q('.hx-resumo-casos'), {gap:'4px',flexWrap:'wrap'});
++        await esperar('Proposta visível', () => q('[data-proposta]').checkVisibility());
++        for (const el of [q('[data-proposta]'), q('.hx-resumo-dias')]) {
++          el.scrollIntoView({block:'center'}); const r=el.getBoundingClientRect();
++          confere(el.title && el.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)), 'Título alcançável pelo mouse');
++          await ativar(el); confere(!q('.hx-grp-corpo').hidden, 'Título abre pessoa');
++          await ativar(el); confere(q('.hx-grp-corpo').hidden, 'Título fecha pessoa');
++        }
++        const nome=q('.hx-resumo-nome b'), texto=nome.firstChild;
++        for (const palavra of texto.data.matchAll(/\S+/g)) {
++          const r=document.createRange(); r.setStart(texto,palavra.index); r.setEnd(texto,palavra.index+palavra[0].length);
++          confere(r.getClientRects().length===1, 'Palavra inteira: '+palavra[0]);
++        }
+         confere(q('.hx-grp-corpo').hidden && seta.textContent === '▸', 'Seta fechada'); clique(cab,'Abrir'); confere(!q('.hx-grp-corpo').hidden && seta.textContent === '▾', 'Seta aberta');
++        cab.focus(); await tecla('Tab',9);
++        for (const el of [cab,q('a[href^="tel:"]'),q('.hx-abrir-fio'),q('.hx-resumo-chamado')]) {
++          el.focus(); mede(el,{outlineStyle:'solid',outlineWidth:'2px',outlineColor:rgb('#0078d4'),outlineOffset:'-2px'});
++        }
+@@
+-          mede(linha.children[0], {fontSize:'11px',color:rgb('#0078d4')}); mede(linha.children[1], {fontSize:'12px',color:rgb('#374151')}); mede(linha.children[2], {fontSize:'10px',color:rgb('#94a3b8')});
++          mede(linha.children[0], {minWidth:'52px',fontSize:'11px',fontWeight:'600',color:rgb('#0078d4')}); mede(linha.children[1], {fontSize:'12px',color:rgb('#374151')}); mede(linha.children[2], {minWidth:'60px',fontSize:'10px',color:rgb('#94a3b8')});
+@@
++        if (innerWidth===1920) {
++          const ref=document.createElement('div'); ref.style.cssText='position:absolute;visibility:hidden;border:1px solid #e2e8f0;padding:7px 10px';
++          ref.innerHTML='<div style="font-size:12px">Bia Resolver</div><div style="font-size:10px">Resolver Sul</div>'; document.body.append(ref);
++          confere(Math.abs(grupos[1].getBoundingClientRect().height-ref.getBoundingClientRect().height)<1,'Altura do cartão antigo');
++          ref.style.cssText='position:absolute;visibility:hidden;font-size:12px;padding:5px 10px 5px 44px;border-bottom:1px solid #f8fafc'; ref.textContent='Assunto';
++          confere(Math.abs(q('.hx-resumo-chamado').getBoundingClientRect().height-ref.getBoundingClientRect().height)<1,'Altura do chamado antigo'); ref.remove();
++        }
+         clique(cab,'Fechar'); confere(q('.hx-grp-corpo').hidden && seta.textContent === '▸', 'Seta fechou');
++        if (innerWidth===1920) {
++          nome.scrollIntoView({block:'center'}); const r=document.createRange(); r.setStart(texto,0); r.setEnd(texto,7); const p=r.getBoundingClientRect();
++          for (const [type,x,buttons] of [['mousePressed',p.left+1,1],['mouseMoved',p.right-1,1],['mouseReleased',p.right-1,0]])
++            await enviar('Input.dispatchMouseEvent',{type,x,y:p.top+p.height/2,button:'left',buttons,clickCount:1});
++          confere(getSelection().toString().includes('Gustav') && q('.hx-grp-corpo').hidden,'Nome selecionável'); getSelection().removeAllRanges();
++        }
+@@
+-    def test_estilo_do_cartao_de_antes(self):
+-        self.chamado(self.ana, 'chamados', urgencia='urgente')
++    @patch('escala.services.propositor.propostas')
++    def test_estilo_do_cartao_de_antes(self, propostas):
++        propostas.return_value = {'propostas': [{'colaborador_id': self.ana.pk}]}
++        self.chamado(self.ana, 'chamados', urgencia='urgente').followups.create(conteudo='Por ler', autor_tipo='colaborador')
+@@
+-        type(self.ana).objects.filter(pk=self.ana.pk).update(telefone='(00) 0000-0000 ramal')
++        type(self.ana).objects.filter(pk=self.ana.pk).update(nome='Gustavo Lima de Albuquerque Neto', telefone='(00) 0000-0000 ramal')
+@@
+-            self.navegar(ESTILO, dados, largura)
+-        self.navegar(ESTILO + r"""
++            self.navegar(self.ATIVAR + ESTILO, dados, largura)
++        self.navegar(self.ATIVAR + ESTILO + r"""
+```
+
+A referência de altura reproduz as propriedades do desenho antigo no próprio navegador. Assim, alterações de métricas da fonte do ambiente não tornam a prova dependente de uma altura arbitrariamente fixada. `x_5_desenho_antigo.html.txt`, `app/static/css/hasner-ponto.css:48-53`.
+
+### Conta do teto
+
+| | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| Peça atual, informado | 82 | 160 |
+| Acréscimo líquido estimado pelo patch e x_3 | Até 34 | Até 58 |
+| **Limite superior proposto** | **116** | **218** |
+| Teto autorizado | 130 | 220 |
+
+A conferência definitiva de linhas contra a base, a aplicação do patch e a execução permanecem [nao verificado]. Há espaço dentro do teto autorizado por x_6 para este desenho.
+
+## 4. Casos e defeitos plantados
+
+| Dados | Ação | Resposta certa |
+|---|---|---|
+| 40 pessoas, uma criação e um encerramento concorrentes | Intercalar após agrupamento | Cartão mantém palavra, estado e contagem da leitura original. `painel.py:474-513` |
+| Chamado vivo durante a partição | Encerrar antes da consulta histórica | Entrada íntegra no histórico na leitura seguinte, com Registro e Resolvido. `painel.py:319-357`, `verbos.py:149-159` |
+| Proposta e data completa | Mouse sobre os títulos, abrir e fechar | Alvo alcançável, expansão local. `_lista_resumo.html:67,79` |
+| Nome longo, largura de 375 
+
+[truncado em 20000 de 22015 caracteres]
+
+## 31/12 00:32 · sessao 572f6c468d6c · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 8 | proximo: devolver ao dono com a volta extra esgotada | onde: app/ponto/calculador/pausa_janela.py:88
+
+## 1. B1, B2 e B3
+
+**Os três casos específicos foram curados. B2 ainda tem uma situação de cadastro em que a dúvida fica calada.** `app/ponto/calculador/pausa_janela.py:79-88,121-127`
+
+| Caso | Conta refeita | Resultado |
+|---|---|---|
+| B1 curta | 210 min, piso 0 | Sem pendência |
+| B1 exatas | 240 min, piso 0 | Sem pendência |
+| B1 controle | 300 min, piso 15 | 300 provisórios, com pendência |
+| B2 ata vazia, nula ou incompleta | 540 min, piso 60 | 540 provisórios, com pendência |
+| B2 ata confirmada | 540 − 60 | 480 min, sem pendência |
+| B3 exatas | (3000,014 + 11399,986) / 60 | 240 min, sem desconto |
+| B3 acima | (3000,014 + 11400,986) / 60 − 60 | 180,0166667 min |
+
+`app/escala/models.py:20-24`, `app/ponto/calculador/pausa_janela.py:34-41,79-88,121-137`, `app/ponto/tests/test_o280_bateria_da_lei.py:6668-6678`.
+
+## 2. Bloqueio remanescente de B2 — célula sem geradora
+
+A célula sem geradora é admitida pelo modelo. Quando existe vínculo vigente, o juiz resolve seu dono pelo fallback. O produtor de papéis também admite essa célula pelo próprio DNA. `app/escala/models.py:1973-1977`, `app/escala/alimentacao.py:289-306`, `app/ponto/turnos.py:1665`.
+
+Reprodução pela leitura:
+
+- Escala 08–17, DNA com pausa 12–13, célula `trabalha=True`, geradora nula, ata nula.
+- Batidas E08–S17, total de 540 minutos.
+- `_ata_fecha` devolve `False`.
+- `devida=60`, mas a comparação `None == ec.pk` devolve `False`. A pendência desaparece.
+
+`app/ponto/calculador/pausa_janela.py:34-36,74-88`.
+
+O pareador também deixa passar a ata vazia sem publicar recusa. O vínculo foi resolvido, portanto não aparece `sem vinculo`. `app/ponto/turnos.py:1745-1752`, `app/ponto/calculador/dia_e_pares.py:44-45`.
+
+**Resultado:** 540 minutos provisórios sem aviso sobre a pausa. A mesma dúvida de B2 continua calada nessa configuração. Existe precedente de teste com célula de trabalho, DNA com marcos e geradora nula. `app/escala/tests/test_e4_parte5_copias.py:150-169`.
+
+Ocorrência individual em produção e execução desse caso pela porta completa [nao verificado].
+
+## 3. Situações de fronteira
+
+| Situação | Resultado pela leitura |
+|---|---|
+| Dois blocos fechados, 120 + 180 min, ata vazia | Piso 15. Pendência em ambos os blocos. `pausa_janela.py:121-126` |
+| Um bloco aberto | Impede desconto cadastral e preserva a pendência de aberto. `pausa_janela.py:64,80-81,95,97` |
+| Folga trabalhada | Excluída da confirmação de pausa. Continua submetida à classificação da HE. `pausa_janela.py:70-72,80,110-114` |
+| Célula de outra geradora | Controle da pausa fixa preservado. Pela porta real, a geradora vigente determina o vínculo. `pausa_janela.py:88`, `app/escala/alimentacao.py:289-306` |
+| Hoje com turno aberto | A ausência de saída impede a confirmação prematura. `pausa_janela.py:64,80` |
+| Pausa livre com horário declarado | A janela declarada tem precedência e a duração não se soma. `pausa_janela.py:75-76`, `app/ponto/juiz_batida.py:153-160` |
+| `devida=0` | Sem nova pendência nem desconto. `pausa_janela.py:85-88,119-120` |
+| Vínculo em memória sem posto | A composição utiliza o tipo de escala, o DNA e os marcos. `pausa_janela.py:52-76` |
+| Ausência de vínculo | `devida=0`, com indicação de cadastro indisponível e pendência de vínculo. `app/ponto/juiz_batida.py:151-152`, `pausa_janela.py:60`, `dia_e_pares.py:44-45` |
+
+## 4. Precisão e `continue`
+
+O núcleo divide cada trecho por 60 antes da soma. O limiar novo soma os mesmos trechos em `timedelta` e divide uma vez. A diferença é de arredondamento, suficiente para corrigir B3. Os minutos publicados continuam vindo do núcleo. `app/ponto/calculador/nucleo.py:126-128`, `app/ponto/calculador/pausa_janela.py:27-32,121-122`.
+
+O `continue` acontece depois de todos os resultados e pendências dos blocos serem publicados. A única operação restante seria o tratamento da pausa cadastral. `app/ponto/calculador/pausa_janela.py:116-138`.
+
+## 5. Bateria e isolamento
+
+Os novos valores esperados são escritos pela regra. B1 passa pelo juiz de turnos. B2 e B3 recebem blocos sintéticos, exercitando diretamente a composição. `app/ponto/tests/test_o280_bateria_da_lei.py:6668-6678,6717-6727`.
+
+Os casos antigos mantêm seus valores esperados no diff fornecido. A execução fornecida relata 46 de 48 defeitos derrubados. `x_2_volta.patch`, `x_4_defeitos.txt:1-51`. Execução independente [nao verificado].
+
+O caso de origem continua em 364 + 290 = **654 minutos**, com 60 de pausa batida e 651 de base. Os três minutos anteriores ao marco geram pendência de HE no cenário de teste, conforme L-097. `app/ponto/tests/test_o280_bateria_da_lei.py:6627,6741`, `app/ponto/calculador/pausa_janela.py:114`.
+
+O diff fornecido respeita os dois arquivos autorizados. A busca dos chamadores encontrou a composição em `dia_e_pares.py:99` e a carga no comando de leitura em `app/ponto/management/commands/diff_calculador.py:75-81`. O selo também verifica a exclusividade da porta. `app/ponto/tests/test_s5b_porta_unica.py:49-75`.
+
+Hash e teto independentes [nao verificado]. A cópia disponível não contém metadados Git. Identidade dos valores pagos, desempenho e suíte inteira [nao verificado]. [nao verificado]
+
+## 6. Fila — oito itens
+
+**Cinco lacunas de teste:** [nao verificado]
+
+1. H7, pendência contaminada pelo dia vizinho. Sobrevivente informado. `pausa_janela.py:58,123-126`, `x_4_defeitos.txt:34`.
+2. Suprimir a pendência de classificação indisponível. `pausa_janela.py:60`.
+3. Suprimir o aviso de pausa abaixo do piso, preservando seus minutos. `pausa_janela.py:98`.
+4. Corromper os campos `fonte` e `pausa_devida` da pausa fixa. `pausa_janela.py:99,117`.
+5. Suprimir a pendência de HE quando existir exclusivamente `fora_dia`. `pausa_janela.py:113-114`.
+
+Sobrevivência dos quatro últimos inferida pelas assertivas existentes. Execução [nao verificado]. `app/ponto/tests/test_o280_bateria_da_lei.py:6730-6752`.
+
+**Outros três itens:**
+
+6. G2 e B3 precisam de cobertura pela porta completa. `app/ponto/tests/test_o280_bateria_da_lei.py:6717-6721`.
+7. G1 exige compensação de 0,5 minuto escrita no teste, sem campo próprio para o tempo degenerado descartado. `app/ponto/tests/test_o280_bateria_da_lei.py:6732`.
+8. Pendências do dia aparecem repetidas em todos os blocos. `pausa_janela.py:97,126`.
+
+D14 permanece sem efeito conhecido, conforme o dado fornecido. `x_4_defeitos.txt:6`.
+
+PERGUNTAS DE LEI: 0
+
+## 31/12 00:31 · sessao 8811c82d362f · TROCA-DE-POSTO-SEM-VINCULO · leitura · origem=Code
+
+RESUMO: mesma classe, três correções de código e uma pendência de entrega | bloqueia 4 | fila 11 | proximo: cabe em 20 e 40 | onde: app/colaboradores/services/vinculo.py:1246
+
+## 1. MESMA CLASSE? SIM
+
+- **x_1, B4:** “Célula futura pode sobreviver sem vínculo que a cubra.” `app/colaboradores/services/vinculo.py:1273-1280`.
+- **x_2, B1:** “Após seu término, o vínculo aberto volta a responder em A. A ficha permanece em B.” `app/colaboradores/services/vinculo.py:1244-1266`.
+
+Ambos descrevem perda de coerência da vigência a partir do corte. Cabe a volta adicional autorizada em x_5, conforme `CLAUDE.md:230-254`.
+
+## 2. Os cinco achados
+
+| Achado | Procede? | Produtor | Incidência fornecida em x_6 | Decisão |
+|---|---|---|---|---|
+| 1. Sobreposição | Sim | `corrigir_escala_retroativa --novo-trecho`, `app/colaboradores/management/commands/corrigir_escala_retroativa.py:195` | Uma pessoa com sobreposição hoje, zero com duas vigências amanhã, zero com célula de hoje apontando para o trecho finito | **Segura** |
+| 2. Absorvido | Sim | Vinculação normal, `app/colaboradores/services/vinculo.py:300` e `:907` | 40 vínculos de 32 pessoas, um com início futuro. Colisão exatamente amanhã [nao verificado] | **Segura** |
+| 3. Holerite concorrente | Sim | Publicação pelo DP, `app/holerite/views.py:1705-1717` | Quantidade e competência dos publicados [nao verificado] | **Saldo anterior à peça** |
+| 4. Exceção engolida | Sim | Gaveta do posto, `app/colaboradores/views.py:857` | Ocorrências reais [nao verificado] | **Segura** |
+| 5. PRONTO | Parcialmente cumprido | `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:219` | x_6 apresenta 1.603 testes e 19 mutantes detectados | **Segura o encerramento da obra** |
+
+Os achados 1, 2 e 4 têm produtor existente e atingem diretamente o caminho alterado. A incidência pequena favorece trava e aviso simples, conforme `CLAUDE.md:166-180,250-273`.
+
+### 1 — Vigências sobrepostas
+
+A condição exata é existir outro vínculo iniciado antes do corte, diferente daquele selecionado para a cisão, que satisfaça `vinculo_cobre_a_data(ec, inicio)`. Deve ser conferida também quando o vínculo selecionado termina hoje, pois o retorno antecipado poderia deixar o outro vínculo em A. `app/escala/alimentacao.py:221-232`, `app/colaboradores/services/vinculo.py:1246-1248`.
+
+A recusa deve preservar operações em que todos os vínculos relevantes já estão no destino. A correção do cadastro sobreposto exige decidir qual vigência preservar. A troca de posto pode recusar o ato por inteiro, conforme a borda 2(d) de x_4 e `CLAUDE.md:176-180`.
+
+**Quem passa a ser recusado hoje:** zero pessoas no contraexemplo específico da célula apontando para o trecho finito, segundo x_6. A única pessoa com sobreposição hoje ainda precisaria ser examinada pelo juiz, inclusive pelo desempate quando inexiste célula. A identidade e a incidência exata da guarda proposta estão [nao verificado]. `app/escala/alimentacao.py:289-307`.
+
+### 2 — Absorvido iniciado amanhã
+
+O absorvido inativo sem fim não declara vigência. Mesmo assim, ocupa a chave única `(colaborador, data_inicio)`. `app/escala/alimentacao.py:205-211`, `app/escala/models.py:1271`.
+
+A condição exata, dentro do ramo que precisa criar o sucessor, é:
+
+```python
+any(ec.data_inicio == inicio and not tem_vigencia_declarada(ec)
+    for ec in vinculos)
+```
+
+A recusa preserva as bordas autorizadas, inclusive a pessoa sem vínculo declarado e o futuro válido que já começa amanhã. Reativar o absorvido significaria alterar um registro que nunca vigeu. `app/colaboradores/services/vinculo.py:876-881,1257-1264`.
+
+**Quem passa a ser recusado hoje:** entre zero e uma pessoa, conforme o único início futuro de x_6. O dia exato desse início e a necessidade de cisão estão [nao verificado].
+
+### 3 — Publicação concorrente
+
+A corrida existe. O publicador trava o lote e carimba sua publicação, enquanto a troca trava empresas, pessoa e vínculos. Esses dois caminhos carecem de uma trava compartilhada com o publicador. `app/holerite/management/commands/processar_lote_holerite.py:124-147`, `app/colaboradores/views.py:795-802`.
+
+- Existe holerite publicado alcançando amanhã? **[nao verificado]**. x_6 apresenta os campos dos modelos, sem contagem de holerites publicados por competência. [nao verificado]
+- Quem publica? Usuário autorizado a editar folha, mediante confirmação manual da publicação. `app/holerite/views.py:1678-1717`.
+- Em que dia? A competência 01/2027, pelo corte 21, termina em 20/01/2027. O código de publicação não exige que esse encerramento tenha ocorrido. O dia efetivo da publicação pelo DP está [nao verificado]. `app/ponto/janelas.py:23-35`, `app/holerite/views.py:1686-1733`.
+- A mesma deficiência antecede a peça. A vinculação normal grava o vínculo e depois regenera as células. O suplemento futuro percorre somente as células existentes. `app/colaboradores/services/vinculo.py:307-350,370-385`, `app/ponto/services/cadastro_futuro.py:50-67`.
+
+**Saldo do publicador compartilhado**, pelo limite de escopo do PRINCÍPIO. A troca nova já acrescenta a conferência antecipada mesmo sem célula. Resolver a serialização de todos os publicadores e escritores excede esse conserto pequeno. `app/colaboradores/services/vinculo.py:1249-1255`, `CLAUDE.md:170-180`.
+
+### 4 — Exceção verdadeira engolida
+
+A gaveta deve capturar a mesma tupla da transferência:
+
+```python
+except (ValueError, EntregaNaoTravada) as e:
+```
+
+`EntregaNaoTravada` deriva de `RuntimeError`. Precisa ser incluída expressamente por representar uma recusa da guarda existente. `app/folha/export.py:708-727`, `app/colaboradores/views.py:1716`.
+
+O `_tx.set_rollback(True)` permanece indispensável. Ao capturar uma recusa no meio do lote, ele desfaz também as pessoas anteriores. Uma exceção verdadeira que escapa do `atomic` já provoca rollback. `app/colaboradores/views.py:837-870`.
+
+A catraca estrutural não apanha o novo `break` seguido de retorno porque procura o retorno dentro do próprio handler. `app/core/tests/test_contract_excecoes_engolidas.py:25-70`.
+
+**Atenção à porta individual.** `vincular_posto` já tinha captura ampla e consta do passivo permitido. Contudo, x_3 mostra que o carregador anteriormente ficava fora dessa captura. Proponho restaurar a propagação de defeitos do serviço novo, preservando o toast histórico da gravação da ficha e da trilha. `app/core/tests/test_contract_excecoes_engolidas.py:78-84`, `app/colaboradores/views.py:429-474`, `app/colaboradores/tests/test_lote3_c6_recusa_nada_gravado.py:230-264`.
+
+O teste da linha 203 passa a exigir propagação de `RuntimeError` nas três portas de troca e recupera a mesma prova na retirada. Em todas, conserva a conferência de posto e histórico intactos. `app/colaboradores/tests/test_troca_de_posto_avisa_o_vinculo.py:198-212`.
+
+### 5 — Certificação
+
+Confirmado pelo dado fornecido em x_6:
+
+- 373 + 841 + 389 = **1.603 testes**, sem falhas inesperadas, incluindo 23 falhas esperadas. [nao verificado]
+- **19 de 19 mutantes detectados**.
+- O teste de navegador existe para as três portas. O mutante d2 acusa especificamente essa prova. `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:219-243`.
+
+Ainda faltam evidências:
+
+- RED na base, certificação individual do navegador e suíte após a volta adicional [nao verificado]. `CLAUDE.md:174-178`. [nao verificado]
+- A lista individual dos 71 com valores financeiros antes e depois, no **AVISO AO RONALD** exigido pelo Pronto de x_4, item (4) [nao verificado].
+- Leitura final e APROVA-DIFF [nao verificado].
+
+A lista é exigência do encerramento integral. O próprio aval coloca seu tratamento depois de (1) estar no ar e reserva a gravação ao `!` do dono.
+
+A medida original é de 71 pessoas, com 18 diferenças de cidade, praça ou marca de feriado, conforme x_4. A estratificação financeira exigida por `CLAUDE.md:264-270` permanece [nao verificado].
+
+## 3. Diff proposto
+
+Texto somente. **14 linhas adicionais de produto e 39 de teste**, contando conservadoramente todas as linhas acrescentadas, inclusive substituições. [nao verificado]
+
+### Produto
+
+```diff
+--- a/app/colaboradores/services/vinculo.py
++++ b/app/colaboradores/services/vinculo.py
+@@ -1246,3 +1246,7 @@
+     cinde = atual is not None and vinculo_cobre_a_data(atual, inicio)
+-    if (not cinde or atual.posto_id == posto.pk) and all(ec.posto_id == posto.pk for ec in futuros):
++    sem_troca = (not cinde or atual.posto_id == posto.pk) and all(ec.posto_id == posto.pk for ec in futuros)
++    if any(ec != atual and vinculo_cobre_a_data(ec, inicio) and ec.data_inicio < inicio
++           and (not sem_troca or ec.posto_id != posto.pk) for ec in vinculos):
++        raise ValueError('Há outro vínculo de escala vigente no início da troca. Revise as vigências de escala antes de trocar o posto.')
++    if sem_troca:
+         return aviso_troca_posto(atual, posto, anterior, futuros[0].data_inicio) if futuros and atual and atual.posto_id != posto.pk else None
+@@ -1256,3 +1260,5 @@
+     novo, barrados = None, []
+     if cinde and (not futuros or futuros[0].data_inicio > inicio):
++        if any(ec.data_inicio == inicio and not tem_vigencia_declarada(ec) for ec in vinculos):
++            raise ValueError('A data de início está ocupada por vínculo sem vigência. Revise o cadastro de escala antes de trocar o posto.')
+         fim = min((d for d in (atual.data_fim, futuros[0].data_inicio - datetime.timedelta(days=1)
+--- a/app/colaboradores/views.py
++++ b/app/colaboradores/views.py
+@@ -432,3 +432,4 @@
+         nome_posto = posto.nome
+
++    levando_escala = False
+     try:
+@@ -443,5 +444,7 @@
+         with _tx.atomic():
++            levando_escala = True
+             colaborador = _travar_para_o_posto([cid], posto)[cid]
+             _posto_antes = colaborador.posto
+             aviso = levar_vinculo_para_posto(colaborador, posto, hoje + timedelta(days=1), hoje=hoje, autor=request.user)
++            levando_escala = False
+             colaborador.posto = posto
+@@ -450,3 +453,5 @@
+                               autor=request.user, posto=posto, motivo='transferencia')
+     except Exception as e:
++        if levando_escala and not isinstance(e, (ValueError, EntregaNaoTravada)):
++            raise
+         if is_htmx:
+@@ -856,3 +861,3 @@
+                     avisos.append((colab.nome, levar_vinculo_para_posto(colab, posto, hoje + timedelta(days=1), hoje=hoje, autor=request.user)))
+-                except Exception as e:
++                except (ValueError, EntregaNaoTravada) as e:
+                     _tx.set_rollback(True)
+--- a/app/escala/folgas.py
++++ b/app/escala/folgas.py
+@@ -767,4 +767,4 @@
+     if any(abs((f.data - inicio).days) <= 31 or
+            (f.data >= inicio and (not novo or not vinculo_cobre_a_data(novo, f.data))) for f in manuais):
+-        raise ValueError('Há folga lançada à mão perto da troca. Tire a folga no Plano de folgas e troque o posto de novo.')
++        raise ValueError('Há folga lançada à mão que impede a troca. Confira o Plano de folgas e corrija somente lançamentos incorretos. Se a folga passada foi real, preserve-a e tente novamente quando estiver a mais de 31 dias do início da troca.')
+     yield
+```
+
+### Testes [nao verificado]
+
+```diff
+--- a/app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py
++++ b/app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py
+@@ -121,2 +121,26 @@
+
++    def test_vigencias_recusam_sem_gravar(self):
++        for fim in (HOJE, FIM, None):
++            with self.subTest(fim=fim), transaction.atomic():
++                self.ec()
++                if fim is None:
++                    self.ec(AMANHA, ativa=False)
++                    frase = 'vínculo sem vigência'
++                else:
++                    finito = self.ec(HOJE, data_fim=fim, ativa=False)
++                    self.celula(finito, HOJE)
++                    frase = 'outro vínculo de escala vigente'
++                antes = self.retrato()
++                for porta in PORTAS:
++                    self.assertIn(frase, self.texto(self.trocar(porta)))
++                    self.assertEqual(self.retrato(), antes)
++                transaction.set_rollback(True)
++
++    def test_absorvido_sozinho_nao_cria_vinculo(self):
++        self.ec(AMANHA, ativa=False)
++        antes = list(EscalaColaborador.objects.values())
++        self.trocar()
++        self.assertEqual(Colaborador.objects.get(pk=self.pessoa.pk).posto_id, self.B.pk)
++        self.assertEqual(list(EscalaColaborador.objects.values()), antes)
++
+     def test_foto_integral_conserva_fase(self):
+@@ -196,3 +220,3 @@
+                     self.ec(JANEIRO, data_fim=JANEIRO + timedelta(days=4))
+-                frase = 'competência entregue' if empresa else 'Há folga lançada à mão perto da troca. Tire a folga no Plano de folgas e troque o posto de novo.'
++                frase = 'competência entregue' if empresa else 'Há folga lançada à mão que impede a troca. Confira o Plano de folgas e corrija somente lançamentos incorretos. Se a folga passada foi real, preserve-a e tente novamente quando estiver a mais de 31 dias do início da troca.'
+                 if empresa:
+--- a/app/colaboradores/tests/test_troca_de_posto_avisa_o_vinculo.py
++++ b/app/colaboradores/tests/test_troca_de_posto_avisa_o_vinculo.py
+@@ -203,10 +203,9 @@
+-    def test_falha_do_carregador_recusa_sem_gravar_posto_nem_historico(self):
++    def test_falha_do_carregador_propaga_sem_gravar_posto_nem_historico(self):
+         for porta in ('vincular_posto', 'posto_add_colab', 'transferir_posto'):
+             with self.subTest(porta=porta), patch('colaboradores.services.vinculo.vinculo_do_dia_carregado',
+                                                  side_effect=RuntimeError('leitura falhou')):
+-                if porta == 'transferir_posto':
+-                    self.assertRaisesMessage(RuntimeError, 'leitura falhou', self._post, porta, self.posto_b, htmx=True)
+-                else:
+-                    resposta = self._post(porta, self.posto_b, htmx=True)
+-                    self.assertIn('leitura falhou', resposta.content.decode() + resposta.get('HX-Trigger', ''))
++                self.assertRaisesMessage(RuntimeError, 'leitura falhou', self._post, porta, self.posto_b, htmx=True)
+                 self._assert_posto_e_historico_intactos()
++        with patch.object(alimentacao, 'vinculo_do_dia_carregado', side_effect=RuntimeError('leitura falhou')):
++            self.assertRaisesMessage(RuntimeError, 'leitura falhou', self._post, 'posto_remove_colab', self.posto_a, htmx=True)
++        self._assert_posto_e_historico_intactos()
+--- a/app/colaboradores/tests/test_gaveta_do_posto.py
++++ b/app/colaboradores/tests/test_gaveta_do_posto.py
+@@ -20,2 +20,3 @@
+ from escala.services.semana_do_posto import grade_do_posto
++from folha.export import EntregaNaoTravada
+ from ponto.models import Batida
+@@ -244,4 +245,9 @@
+         antes = self.lugares()
+-        with patch('colaboradores.views.levar_vinculo_para_posto', side_effect=['', ValueError('recusa do vínculo')]):
+-            self.recusa(self.por(dora, elis), 'recusa do vínculo', elis, lugares=antes)
+-        self.assertFalse(HistoricoVinculo.objects.filter(colaborador=dora).exists())
++        for erro in (ValueError, EntregaNaoTravada, RuntimeError):
++            with self.subTest(erro=erro), patch('colaboradores.views.levar_vinculo_para_posto', side_effect=['', erro('recusa do vínculo')]):
++                if erro is RuntimeError:
++                    self.assertRaisesMessage(RuntimeError, 'recusa do vínculo', self.por, dora, elis)
++                else:
++                    self.recusa(self.por(dora, elis), 'recusa do vínculo', elis, lugares=antes)
++            self.assertEqual(self.lugares(), antes)
++            self.assertFalse(HistoricoVinculo.objects.filter(colaborador=dora).exists())
+```
+
+### Conta do teto
+
+| | Atual, informado | Adições | Limite superior proposto | Teto |
+|---|---:|---:|---:|---:|
+| Produto | 130 | 14 | **144** | 150 |
+| Teste | 280 | 39 | **319** | 320 | [nao verificado]
+
+A conta é conservadora. O total efetivo contra `890db2ce38` está [nao verificado], pois a cópia não disponibiliza metadados Git. Aplicação do patch e execução dos testes [nao verificado].
+
+## 4. Casos de teste [nao verificado]
+
+| Dados | Ação | Resposta certa |
+|---|---|---|
+| A aberto e trecho finito até 31/12, célula de hoje do finito | Trocar nas três portas | Recusa explícita e retrato integral intacto |
+| A aberto e trecho finito terminando hoje, célula de hoje do finito | Trocar nas três portas | Mesma recusa, inclusive antes do retorno antecipado |
+| A aberto e absorvido iniciando amanhã | Trocar nas três portas | Recusa de cadastro, sem colisão SQL |
+| Somente absorvido iniciando amanhã | Trocar | Ficha B, vínculo absorvido integralmente preservado |
+| Carregador lança `RuntimeError` | Três portas e retirada | Exceção propaga, ficha e histórico intactos |
+| Segunda pessoa do lote lança `ValueError` ou `EntregaNaoTravada` | Adicionar lote | 409 e rollback integral |
+| Segunda pessoa do lote lança `RuntimeError` | Adicionar lote | Exceção propaga e rollback integral |
+| Folga manual passada verdadeira | Trocar | Recusa com orientação de preservar o fato |
+
+Os casos reutilizam os auxiliares e provas existentes em `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:71-121,186-204`, `app/colaboradores/tests/test_troca_de_posto_avisa_o_vinculo.py:198-212` e `app/colaboradores/tests/test_gaveta_do_posto.py:235-247`.
+
+### Quatro defeitos a plantar
+
+| Mutante | Trecho literal defeituoso |
+|---|---|
+| Ignora a sobreposição quando o selecionado termina hoje | `if cinde and any(ec != atual and vinculo_cobre_a_data(ec, inicio) and ec.data_inicio < inicio` |
+| Deixa passar a colisão com absorvido | `if any(ec.data_inicio == inicio and tem_vigencia_declarada(ec) for ec in vinculos):` |
+| Volta a engolir defeito na gaveta | `except Exception as e:` |
+| Volta a engolir defeito do serviço novo na porta individual | `if False and levando_escala and not isinstance(e, (ValueError, EntregaNaoTravada)):` |
+
+Sítios de mutação em `app/colaboradores/services/vinculo.py:1246-1258` e `app/colaboradores/views.py:451,857`. Resultado dos quatro mutantes propostos [nao verificado].
+
+## 5. Frase da folga passada
+
+Cabe trocar somente a frase.
+
+> Há folga lançada à mão que impede a troca. Confira o Plano de folgas e corrija somente lançamentos incorretos. Se a folga passada foi real, preserve-a e tente novamente quando estiver a mais de 31 dias do início da troca.
+
+Mantém a condição existente e evita orientar a eliminação de um fato histórico. `app/escala/folgas.py:765-769`.
+
+## 6. Saldo após a volta proposta
+
+1. Serialização do publicador de holerites com os escritores de vínculo. `app/holerite/management/commands/processar_lote_holerite.py:124-147`.
+2. Contador C5 duplicado pela fotografia. `app/chamados/management/commands/auditar_invariantes_chamados.py:1564-1584`.
+3. Corrida com o gerador de células. `app/ponto/portas/celula.py:1666-1696`.
+4. Invalidação abrangente do previsto. `app/ponto/services/fechamento.py:2118-2135`.
+5. Painel operacional antecipa o posto da ficha. `app/core/services/painel_op.py:250-255`.
+6. Semana pode duplicar pessoa-dia entre postos. `app/escala/services/semana_do_posto.py:135-143`.
+7. Supervisão, API e gaveta individual antecipam posto ou vínculo futuro. `app/colaboradores/mixins.py:263-265`, `app/api/views.py:917-929`, `app/colaboradores/services/drawer.py:28-38`.
+8. Empresa relida divergente em outros escritores. `app/escala/views_plano_folgas.py:132-141`.
+9. Trilha auxiliar tolerante a falha. `app/ponto/portas/celula.py:466-490`.
+10. Resposta técnica da falha de ficha ou histórico no lote. `app/colaboradores/views.py:861-868`.
+11. Captura ampla histórica da gravação individual, registrada no passivo. `app/core/tests/test_contract_excecoes_engolidas.py:84`.
+
+**DECIDIDO PELA LEI:** prosseguir com a volta pequena, condicionada aos portões de certificação e ao Pronto de x_4. As recusas propostas aplicam a vigência existente, a unicidade do b
+
+[truncado em 20000 de 20082 caracteres]
 
 ## 31/12 00:27 · sessao 7f67d0c2ab87 · RETRATO-POR-EVENTO · construtor · origem=Code
 
@@ -1589,153 +2281,4 @@ Para B5, reaproveitar a enumeração das janelas lavradas, inclusive sem célula
 
 Encaminhei ao agente principal as substituições textuais e a alocação de testes de 241 linhas no arquivo novo, somadas às 39 linhas dos dois arquivos existentes, totalizando 280 conforme a contagem proposta. Aplicabilidade e execução [nao verificado]. A cópia não contém metadados Git, portanto o hash e a contagem efetiva contra a base estão [nao verificado]. [nao verificado]
 
-## 30/12 23:32 · sessao 6dfdd4ce9ab6 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e régua de desempenho | onde: app/chamados/tests/test_smoke_central_limpa.py:151
-
-Construção entregue na cópia. `git diff --check` sem ocorrências. REDs, suíte, medições e fotos pendentes de certificação pela sessão. [nao verificado] [nao verificado]
-
-## Entrega por decisão
-
-| Decisão | Implementação |
-|---|---|
-| A-1 | Uma consulta leve por `values_list`, após paginar as pessoas, sobre o queryset filtrado. `app/chamados/services/painel.py:499` |
-| A-2 | Assunto com título como alternativa, rótulo do juiz existente e ordenação por verbo e criação. `app/chamados/services/painel.py:503`, `:522` |
-| A-3 | Expansor, telefone, Abrir fio e corpo como elementos irmãos. `app/templates/chamados/partials/_lista_resumo.html:56` |
-| A-3b | Link de telefone independente e travessão quando ausente. `app/templates/chamados/partials/_lista_resumo.html:79` |
-| A-4 | Abrir fio usa `fio_id`. Cada chamado usa seu próprio ID pela porta existente, com rolagem e destaque. `app/templates/chamados/partials/_lista_resumo.html:80`, `:83` e `app/templates/chamados/painel_gestao.html:524` |
-| A-5 | Expansão local, alterando somente `hidden`, `aria-expanded` e a seta. `app/templates/chamados/painel_gestao.html:385` |
-| A-6 | Cartões individuais, bordas, círculo, letras, proposta e frases recuperados de x_5. `app/templates/chamados/partials/_lista_resumo.html:29`, `:56`, `:88` |
-| A-6b | Posto, mensagem, hora e data de espera com as medidas do aval. `app/templates/chamados/partials/_lista_resumo.html:35`, `:39`, `:72` |
-| A-6c | Abrir fio com as medidas antigas, família herdada e peso 600. `app/templates/chamados/partials/_lista_resumo.html:30`, `:41` |
-| A-7 | IDs dos cartões abertos capturados antes da troca e restaurados antes do foco e da rolagem. `app/templates/chamados/painel_gestao.html:304` |
-| A-8 | Botões nativos, foco visível e recuo reduzido até 600 px. `app/templates/chamados/partials/_lista_resumo.html:31`, `:44`, `:83` |
-| A-9 | JS nos templates. O leitor assíncrono de propostas continua encontrando `[data-proposta]` dentro de `.hx-grp`. `app/templates/chamados/partials/_lista_resumo.html:112` |
-| A-10 | Durante uma atualização, o cartão anterior já possui seus chamados e abre imediatamente. A expansão é transferida ao cartão recebido. `app/templates/chamados/painel_gestao.html:304` e `app/chamados/tests/test_smoke_central_limpa.py:186` |
-| A-11 | Os dois testes antigos foram ajustados conforme a emenda. `app/chamados/tests/test_resumo_so_a_pagina.py:24` e `app/chamados/tests/test_smoke_central_limpa.py:109` |
-
-Para exercitar as duas cascas, a Central passou a usar `base_tpl`, a autoridade de seleção existente em `app/core/context_processors.py:201`. Alteração em `app/templates/chamados/painel_gestao.html:1`.
-
-### Teto conferido
-
-| Arquivo | Linhas que entram |
-|---|---:|
-| `app/chamados/services/painel.py:502` | 9 |
-| `app/templates/chamados/partials/_lista_resumo.html:29` | 50 |
-| `app/templates/chamados/painel_gestao.html:301` | 16 |
-| **Produto** | **75/110** |
-| `app/chamados/tests/test_resumo_so_a_pagina.py:24` | 16 |
-| `app/chamados/tests/test_central_rapida.py:100` | 24 |
-| `app/chamados/tests/test_smoke_central_limpa.py:23` | 120 |
-| **Testes** | **160/160** | [nao verificado]
-
-## RED-CERTO
-
-Motivos previstos por leitura da BASE. Execução [nao verificado].
-
-| Caso | Teste e vermelho esperado na BASE | [nao verificado]
-|---|---|
-| 25 pessoas, 47 chamados | `test_smoke_central_limpa.py:151`. O clique na pessoa dispara o modal, contrariando a abertura local. |
-| Chamados somente da página | `test_resumo_so_a_pagina.py:24`, `:45`. Falta a consulta leve e a coleção de chamados. |
-| Filtro, ordem e juiz | `test_central_rapida.py:100`. O grupo não entrega os chamados individuais. |
-| Abertura e followup não lidos | `test_smoke_central_limpa.py:151`. O clique antigo alcança a porta que marca a leitura. |
-| Várias expansões após trocas | `test_smoke_central_limpa.py:186`. Faltam os expansores e sua restauração. |
-| Destinos distintos e salto | `test_smoke_central_limpa.py:151`. A lista antiga da BASE não oferece os chamados individuais como destinos. |
-| Mouse, Tab, Enter, 1920, 1366 e 375 | `test_smoke_central_limpa.py:151`. Faltam os controles separados e o telefone. |
-| Bordas e seta | `test_smoke_central_limpa.py:67`. Faltam as três bordas laterais e a seta. |
-| Estilo calculado nas duas cascas | `test_smoke_central_limpa.py:178`. A BASE apresenta a geometria da lista única. |
-
-### A-11 — alterações nos testes anteriores [nao verificado]
-
-- `test_resumo_so_a_pagina.py`, BASE `:44` — substituída a exigência da classe `.hx-grp` no botão inteiro. Preservada a conferência da paginação.
-- BASE `:45` — substituída a proibição de `hx-grp-corpo` pela exigência do corpo inicialmente oculto.
-- BASE `:46` — substituída a ausência de `chamados` pela conferência dos chamados das duas páginas. Preservado o destino `fio_id`. A guarda de zero objetos materializados permanece em `app/chamados/tests/test_resumo_so_a_pagina.py:39`.
-- `test_smoke_central_limpa.py`, BASE `:65` e `:169` — os cliques que abriam a conversa na pessoa passam a acionar Abrir fio. A expectativa de seis pedidos à Central permanece em `app/chamados/tests/test_smoke_central_limpa.py:148`.
-
-## Dez defeitos a plantar
-
-Todos pendentes de execução e certificação. [nao verificado]
-
-| # | Arquivo e trecho literal | Troca | Teste que deve cair | [nao verificado]
-|---:|---|---|---|
-| 1 | `app/chamados/services/painel.py:503` — `chamados_qs.filter(colaborador_id__in=ids)` | `ChamadoColaborador.objects.filter(colaborador_id__in=ids)` | `test_expandidos_respeitam_filtro_e_juiz` |
-| 2 | `app/chamados/services/painel.py:503` — `filter(colaborador_id__in=ids).values_list(...)` | Uma consulta `filter(colaborador_id=cid).values_list(...)` por pessoa | `test_MORDE_40_colabs_25_linhas_zero_chamados_materializados` |
-| 3 | `app/chamados/services/painel.py:506` — `_rotulo_de_linha(status, verbo)` | `(status, status)` | `test_expandidos_respeitam_filtro_e_juiz` |
-| 4 | `app/chamados/services/painel.py:522` — `(ORD.get(it['verbo'], ORD['registro']), it['criado_em'])` | `it['criado_em']` | `test_expandidos_respeitam_filtro_e_juiz` |
-| 5 | `app/templates/chamados/partials/_lista_resumo.html:82` — `g.chamados` | `g.chamados\|slice:":25"` | `test_origem_25_pessoas_47_chamados` |
-| 6 | `app/templates/chamados/partials/_lista_resumo.html:57` — `toggleGrp(this)` | `this.parentElement.querySelector('.hx-abrir-fio').click(); toggleGrp(this)` | `test_origem_25_pessoas_47_chamados` |
-| 7 | `app/templates/chamados/partials/_lista_resumo.html:79` — `href="tel:{{ g.colab.telefone }}"` | Acrescentar `tabindex="-1"` ao link | `test_origem_25_pessoas_47_chamados` |
-| 8 | `app/templates/chamados/partials/_lista_resumo.html:83` — `{{ it.id\|unlocalize }}` no `onclick` | `{{ g.fio_id\|unlocalize }}` | `test_origem_25_pessoas_47_chamados` |
-| 9 | `app/templates/chamados/painel_gestao.html:313` — `abertos.forEach(...)` | Remover a restauração dos abertos | `test_abertos_sobrevivem_trocas_e_resposta_atrasada` |
-| 10 | `app/templates/chamados/partials/_lista_resumo.html:56` — `#dc2626` | `#0078d4` | `test_estilo_cartao_nas_duas_cascas` |
-
-LEI-AKITA: origem=app/chamados/services/painel.py:467, testemunha=app/chamados/services/verbos.py:149, RED=test_resumo_so_a_pagina e test_smoke_central_limpa, quem-mais-le=Central nas duas cascas, juizes novos=0, padrao=Single Source of Truth.
-
-**Pendências de certificação:** régua de 0,1 segundo, suíte, mutantes e sobreposição das fotos. [nao verificado] [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 23:30 · sessao 4ec920f4f955 · - · - · origem=Ronald (tmux)
-
-## B1 e B2
-
-Ambos **seguram**. O Plano aceita folgas manuais em quaisquer datas cobertas pelo vínculo, incluindo 28 e 31/12, sem impor paridade. O editor de calendários também admite essa combinação. A folga futura pode ser declarada sem gerar uma célula ausente em 28/12. `app/escala/views_plano_folgas.py:162-191`, `app/escala/views.py:657-696`, `app/escala/folgas.py:594-600`.
-
-A produção individual desses casos permanece [nao verificado].
-
-### Comparação das alternativas
-
-| Exemplo | Antes | Foto integral nos dois vínculos | Nova âncora | Divisão curada |
-|---|---|---|---|---|
-| Foto 28 e 31/12, corte dia 29 | 29T, 30T, 31F | T, T, F | Sem foto, T, F, T. Mantendo apenas 31 na foto, F, T, F | Precisa preservar referência a 28 |
-| Foto 30/12, âncora 30, corte dia 31 | 31T, 01/01 T | T, T | Âncora 29 ou 31 dá 31T, 01/01 F | Precisa preservar referência a 30 |
-| Âncora 27, única manual 29, corte dia 29 | 28T, 29F, 30T, 31F, 01/01 F | Iguais | A migração altera 28 para F. Reancorar o novo em 28 ainda inverte janeiro | Precisa preservar a referência a 29 no antigo e manter a manual no novo |
-
-Cálculos demonstrados pela existência de foto no mês, pela escolha da referência mais próxima, pelo desempate na data anterior e pelo retorno à âncora nos meses sem foto. `app/escala/models.py:1553-1568`, `:1580-1587`, `:1624-1637`.
-
-**A fotografia integral é adequada para registros de calendário.** O escritor da casa materializa o mês inteiro, inclusive datas fora da vigência, e sua precedência depende do vínculo do dia. `app/escala/folgas.py:316-338`, `app/ponto/precedencia.py:266-269`.
-
-**Duplicar registros manuais cria outro bloqueio.** A precedência carrega as folgas de todos os vínculos da pessoa e aceita a manual independentemente da vigência. Escolhe uma candidata, portanto não demonstra dupla contagem monetária imediatamente. Entretanto, retirar a manual no vínculo novo deixa a cópia antiga como folga válida. O Plano não aceita editar a cópia fora da vigência. `app/ponto/precedencia.py:227-250`, `:266-269`, `app/escala/folgas.py:563-564`, `app/escala/views_plano_folgas.py:162-191`.
-
-No B2, mudar a âncora antiga também não resolve genericamente. Se o vínculo cobria novembro sem foto, a correção de dezembro inverte novembro. O modelo disponível não distingue referência aritmética histórica de folga manual factual. `app/escala/models.py:1559-1568`, `:1863-1884`.
-
-### Alteração mínima possível sob redução autorizada do escopo
-
-Substituir as 15 linhas de `levar_foto_do_posto` por nove:
-
-```diff
-+def levar_foto_do_posto(atual, novo, vinculos, inicio, *, hoje, autor):
-+    foto = list(atual.folgas_dia.order_by('data'))
-+    if novo:
-+        FolgaDia.objects.bulk_create([
-+            FolgaDia(escala_colaborador=novo, data=f.data, calendario_origem_id=f.calendario_origem_id, tipo=f.tipo)
-+            for f in foto if f.calendario_origem_id])
-+    for fd in (f for f in foto if f.data >= inicio and not f.calendario_origem_id):
-+        if reparentar_folga(fd, autor=autor, hoje=hoje, relavrar=False, vinculos=vinculos) not in ('migrada', 'ja_cobre'):
-+            raise ValueError('Folga sem vínculo de destino disponível.')
-```
-
-Economia projetada de seis linhas contra `app/escala/folgas.py:763-777`. [nao verificado]
-
-Isso precisa de guarda adicional que compare as fases antes e depois, incluindo os recortes mensais dos leitores, recusando atomicamente trocas manuais cuja fase não seja representável. Recusar esses casos requer autorização do dono para reduzir o escopo. `app/escala/alimentacao.py:87-108`, `app/escala/models.py:1624-1637`.
-
-O teste existente deve exigir a referência verdadeira de 28/12, retirando a expectativa de inventar uma foto em 30/12. A fotografia sintética de calendário pode ser removida na reconciliação seguinte. `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:144-161`, `app/escala/folgas.py:171-209`, `:316-338`.
-
-O executor normal de vínculo não substitui a operação integral porque absorve futuros, usa criação com campos limitados e recalibra a âncora. `app/colaboradores/services/vinculo.py:242-301`, `:334-385`.
-
-A contagem final pelo Git permanece [nao verificado]. A cópia não dispõe de repositório Git reconhecido.
-
-## 30/12 23:30 · sessao 0e0c778398cc · - · - · origem=Ronald (tmux)
-
-- **B4 segura.** A edição normal permite produzir a sobreposição por sucessivas vigências em 21/12, 01/01 e 06/01, seguida da reedição do vínculo inicial. A absorção alcança somente posteriores ativos, preservando o vínculo inativo declarado de 01–05/01. A troca pode deixar a célula de 06/01 sem cobertura. `app/colaboradores/services/vinculo.py:259-345`, `:894-905`, `:1246-1280`.
-- **B5 segura.** Reutilizar `_competencias_exportadas` para verificar interseção com as vigências atingidas, mesmo sem célula, nas duas empresas quando a operação altera a empresa. `app/ponto/management/commands/gerar_celulas.py:135-189`. A proteção K9 abrange TXT ou holerite, enquanto `motivo_que_barra_ato_humano` aceita TXT isolado. `app/folha/export.py:772-803`, `app/ponto/services/fechamento.py:2058-2089`.
-- **B6 saldo.** Editar e encerrar vínculo já invalidam o previsto irrestritamente pelo signal. `app/escala/signals.py:138-154`.
-- **B7 saldo.** O gerador já permite a corrida com edição e encerramento, pois carrega o estado antes de gravar, sem releitura sob trava da pessoa. `app/ponto/portas/celula.py:1666-1696`.
-- **B8 saldo de classe**, porém convém corrigir junto ao veto B5 para assegurar as empresas protegidas. O Plano também adquire a trava usando a empresa inicialmente carregada, sem validação posterior. `app/escala/views_plano_folgas.py:132-141`.
-- **B9 saldo de classe.** O próprio Plano usa `ato_humano=True`, mas `evento_kw` não transmite `estrito=True`, de modo que a falha real da trilha pode continuar engolida. `app/core/observ.py:94-161`, `app/escala/folgas.py:437-455`. A trilha principal da peça já é estrita. `app/colaboradores/services/vinculo.py:1266`.
-
-A economia imediata para B4 é restaurar a regeneração padrão de `fechar_vigencia`, depois que o sucessor nasce e após o veto B5. O suplemento limpa as células geradas sem cobertura, conservando aquelas cobertas por outro vínculo. Recuperam-se duas linhas acrescentadas no diff. `app/colaboradores/services/vinculo.py:765-770`, `:1252-1256`, `app/ponto/portas/celula.py:328-356`.
-
-A duplicação integral da foto não é solução estável. A precedência aceita qualquer folga manual da pessoa independentemente da vigência, e o reparentador pode restaurar uma folga apagada no vínculo correto a partir da duplicata. `app/ponto/precedencia.py:238-273`, `app/escala/folgas.py:780-798`. O modelo não distingue referência de fase de folga manual ou de calendário. `app/escala/models.py:1863-1884`.
-
-_9044 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9047 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
