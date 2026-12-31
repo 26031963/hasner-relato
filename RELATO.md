@@ -31910,3 +31910,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 14:40 O280, bloco 3: laudo da fatia 9 lido inteiro; o que sobra de lei está em logs/O280/bloco_3/perguntas_e_medida.md, falta medir quantas pessoas cada uma alcança
 - 14:43 colhido O280 laco_f6b/r.rc (14:42 rc=0): DECIDIDO PELA LEI-AKITA 9: o bloqueio é verdadeiro e a cura cabe no teto (troca 1 linha de produto e 3 de teste, sem somar), mas a volta do aval das 12:35 já foi usada; pede mais uma ao Ronald; o descanso entre dois blocos vai para a fatia 8
 - 14:43 colhido SDF-CADASTRO laco_1/r.rc (14:43 rc=0): DECIDIDO PELA LEI ENTRADA-DE-OBRA (5): bloqueio verdadeiro, a cura troca uma linha, mas as duas voltas acabaram; pede mais uma ao Ronald
+- 14:45 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_lugar6/r.rc (14:45 rc=0): verde, fila 3; falta a prova r_lugar6 fechar para a peça 1 entrar no comboio c68
+- 14:47 colhido CENTRAL-DE-ACAO-LISTA-F5 final/laudo_ml8.md: conversa em 1 segundo APROVADA, bloqueia 0, fila 4; falta a medida das 40 conversas no código final, que o pouso cobra

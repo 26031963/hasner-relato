@@ -1,7 +1,57 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 14:44** · publicado em **31/12/2026 14:44** (UTC-3)
+> Ultima resposta processada: **31/12/2026 14:47** · publicado em **31/12/2026 14:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 14:47 · sessao 4792014757d0 · - · - · origem=Ronald (tmux)
+
+É possível manter o juiz original com `celulas` e `escalas_por_id` alimentados. Ambas as consultas por dia são evitadas, inclusive no dia sem célula. A vigência continua julgada pela função real. `app/escala/servico_jornada.py:39`, `app/escala/alimentacao.py:248`.
+
+O cache das assinaturas continua operando por pessoa e competência. O caminho `so_escala=True` retorna antes do motor e nenhuma escrita foi identificada no caminho examinado. `app/escala/services/escala_certa.py:19`, `app/ponto/services/esmeril_espelho.py:94`, `app/ponto/turnos.py:1993`, `app/ponto/turnos.py:3290`.
+
+## 31/12 14:46 · sessao 26d967509ba3 · - · - · origem=Ronald (tmux)
+
+Mantenha a exclusão explícita de feriados. A célula congelada tem precedência sobre o parâmetro `feriados`. A exclusão pode deixar de contar semanas em que feriado e descanso coincidem. `app/escala/models.py:1336-1362,1640-1643`.
+
+## 31/12 14:45 · sessao 26d967509ba3 · - · - · origem=Ronald (tmux)
+
+Confirmado. O reflexo atual exclui a HE de feriado do numerador, mas conta os dias presentes em `resultado.periodos` no divisor. Quando `dsr_ok` é falso, não acumula reflexo naquela semana. `app/ponto/motor_calculo_v2.py:3058-3121`.
+
+`c.parametros['repousos_semana']` vem da carga semanal geral. Exigir valor 2 consistente nos sete dias. `app/ponto/calculador/cadastro.py:54`, `app/core/regua_cct.py:346`.
+
+## 31/12 14:45 · sessao 39c4c2dd0566 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | fila 3 | proximo: executar RED-CERTO, mutante e suíte | onde: app/chamados/tests/test_smoke_central_limpa.py:295
+
+**1. Cobertura dos cartões**
+
+- 25 → 25; 26 → 25+1; 51 → 25+25+1. Fatias consecutivas, sem omissão nem repetição. `_lista_resumo.html:111-115`
+- O agrupamento e a retenção preservam a unicidade por colaborador. `services/painel.py:475-509`
+- As respostas são reunidas e associadas pelo ID do colaborador, independentemente da ordem de chegada. `views.py:893-895`, `_lista_resumo.html:120-124`
+
+**2. Falhas.** HTTP recusado, rejeição de rede ou JSON inválido acionam o aviso. Os sinais começam ocultos e só são atualizados após todas as respostas válidas. `_lista_resumo.html:73,108,120-126`
+
+**3. Troca de lista.** A referência ao elemento original e `isConnected` impedem respostas antigas de alterar a lista nova. `_lista_resumo.html:111,119,124-125`, `painel_gestao.html:460`
+- O HTMX restaura apenas `class`, `style`, `width` e `height`. `htmx-1.9.10.min.js:1`
+- Tanto sucesso quanto falha concluída encerram `aria-busy`. `_lista_resumo.html:125-126`. Comportamento efetivo no leitor de tela [nao verificado].
+
+**4. Teste RED/GREEN.** [nao verificado]
+
+- Linha 292 aguarda a substituição da lista; 294 exige exatamente 26 cartões.
+- Linha 295 aguarda conclusão ou aviso visível.
+- Sem cura, a view devolve 400; o aviso libera a espera e a linha 296 falha. `views.py:891-892`
+- Com cura, ambas as respostas válidas encerram `aria-busy` e a linha 296 passa. A navegação seguinte só começa na linha 297.
+- A espera consulta a cada 10 ms, aguarda 30 ms após encontrar o elemento e falha ao atingir o prazo. `test_smoke_resolver_portas.py:51-62`. Determinismo em execução [nao verificado].
+
+**5. Teto.** Recontagem do anexo integral x_1, incluindo x_2: **95/95 produto** (15+13+52+15) e **180/180 teste** (35+141+4). Conferência independente por Git [nao verificado]. [nao verificado]
+
+**Fila desta volta**
+
+1. Requisição indefinidamente pendente pode manter `aria-busy=true` e atrasar o aviso. `_lista_resumo.html:117-126`. Ocorrência real [nao verificado].
+2. Smoke verifica ausência de falha, mas não exige todos os IDs pedidos nem os sinais corretos. `test_smoke_central_limpa.py:294-296`.
+3. Precisão numérica dos IDs acima de 2⁵³, condição preexistente. `views.py:891`, `_lista_resumo.html:124`. IDs reais nessa faixa [nao verificado].
+
+Nenhum bloqueio demonstrado pelo `CLAUDE.md:166-171`. Anexos x_2, x_3 e x_5 indisponíveis no disco; utilizados os fornecidos no texto. Nenhuma gravação ou suíte executada. [nao verificado]
 
 ## 31/12 14:44 · sessao caec4b4502b8 · - · - · origem=Ronald (tmux)
 
@@ -1163,134 +1213,4 @@ Em B19, 60 minutos de HE, saldo aritmético pela carga contratual zero e saldo a
 
 Total sugerido da fatia 8: duas perguntas genuínas, F8-2 e F8-5.
 
-## 31/12 14:16 · sessao 628a0e62a67e · SDF-CADASTRO · verificador · origem=Code
-
-RESUMO: verde | fila 7 | proximo: colher os 18 mutantes e a inteira | onde: app/escala/tests/test_sdf_cadastro.py:48
-
-**1. Banco e subida**
-
-- INSERT legado omitindo a coluna nasce `False`. SELECT antigo com colunas explícitas continua funcionando. Django 5.2.14, padrão persistente declarado. SQL executado [nao verificado]. `app/requirements.txt:13`, `app/escala/migrations/0046_tipoescala_sdf.py:10`
-- O deploy normal migra antes do HUP. A reciclagem automática por quantidade de requisições está desativada nas duas cascas. `bin/deploy.sh:295,338`, `app/gunicorn.conf.py:36`, `app/gunicorn.core.conf.py:20`
-
-**2. Formulário — cinco casos** (`app/templates/escala/wizard_tipo_escala.html:117`, `app/escala/views_wizard.py:42,67`, `app/escala/services/cadastro_tipo.py:256`)
-
-| Caso | POST.get | Gravado |
-|---|---|---|
-| Nova marcada | `'on'` | `True` |
-| Nova desmarcada | `''` | `False` |
-| Antiga completa, campo ausente | `None` | Conserva |
-| Parcial, campo ausente | `None` | Conserva |
-| Criação, campo ausente | `None` | `False` |
-
-- Tela antiga com `visto` anterior à mudança do hash pode ter a edição recusada integralmente. A marca permanece protegida. `app/escala/services/cadastro_tipo.py:370,400,404`
-
-**3. Prévia e cópia.** Prévia e salvar compartilham o payload e `preparar_tipo`. Cópia explícita reproduz o booleano. `app/escala/views_wizard.py:132,252,255`, `app/escala/services/cadastro_tipo.py:403,525`
-
-**4. Admin.** Comportamento habitual do checkbox do ModelForm. Campo ausente equivale a desmarcado, inclusive em tela antiga. Permanece na fila. `app/escala/admin.py:8,24`
-
-**5. Aviso.** Correto no escopo da convenção indicado pelo próprio texto. A dispensa no motor novo pressupõe jornada julgada e cadastro aplicável. `app/templates/escala/wizard_tipo_escala.html:120`, `app/ponto/calculador/intrajornada.py:23,40,72`
-- Folha e espelho seguem pelo V2. PDF consome o espelho. TXT consome a indenização lavrada. Nenhum desses cálculos consulta SDF. `app/core/regua_cct.py:517`, `app/ponto/services/fechamento.py:988,1290`, `app/ponto/services/espelho.py:1198`, `app/relatorios/pdf_espelho.py:180`, `app/folha/export.py:523`
-
-**6. RED por inspeção.** Sem as curas, INSERT legado falha pela coluna obrigatória, POST completo apaga a marca, ausência do hidden viola o regex e promessa antiga viola o texto esperado. `app/escala/tests/test_sdf_cadastro.py:52,78,80,89,117`
-- Nenhuma exigência antiga retirada. Desmarcação continua testada mediante envio explícito, preservação da editada e recusa de tela vencida. `app/escala/tests/test_sdf_cadastro.py:92,98,99,100`. RED executado [nao verificado].
-
-**7. Teto e Proibido.** 49/90 linhas de produto, 170/170 de teste, pelas adições de x_1. Comparação Git independente [nao verificado]. [nao verificado]
-- Intervalo não batido fora do SDF: ramo e flag conservados. `app/ponto/calculador/intrajornada.py:39–45`
-- Base em reais/Domínio: arquivos intactos no anexo x_1. `app/folha/export.py:523`
-- Piso de par interno curto: constante e geometria intactas. `app/ponto/turnos.py:496`, `app/ponto/calculador/intrajornada.py:65`
-
-**Fila numerada**
-
-1. Dia passado sem célula pode receber a marca vigente. `app/escala/models.py:1522`
-2. `DNA_CHAVES` e censo por marcos ainda não contemplam SDF. `app/ponto/management/commands/gerar_celulas.py:17`, `app/ponto/management/commands/censo_col900.py:118`
-3. Ajuste A4 impõe duração mínima própria. `app/escala/services/escala_auto_executor.py:78`
-4. Prova integrada de SDF com pausa pendente na ata. `app/ponto/calculador/pausa_janela.py:134`
-5. Resultado dos mutantes, RED e inteira [nao verificado].
-6. Admin legado ainda pode apagar a marca. `app/escala/admin.py:24`
-7. Janela residual de importação prematura por reinício imprevisto ou novo processo no bind-mount. Ocorrência nesta subida [nao verificado]. `bin/deploy.sh:4,305`
-
-## 31/12 14:12 · sessao 637eb5f78d20 · O280 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED e mutantes | onde: app/ponto/tests/test_v3_noturno_dos_julgados.py:121
-
-- **N-1:** duas provas incorporadas à tabela, com os valores e comentários preservados (`:121-122`).
-- **N-2:** prova sem marcos removida e reservada à fatia 8 (`cadastro.py:68-70`).
-- **N-3:** duas linhas em branco removidas entre métodos (`:84`, `:141`).
-
-**Tamanho final:** 166 linhas. Único arquivo alterado: `app/ponto/tests/test_v3_noturno_dos_julgados.py`.
-
-**Linhas novas (121–122)**
-
-```python
-            ('noite inteira na pausa','19:00 07:00 22:00 05:00','19:00 22:00 +05:00 +07:00',300,(300,0,0,0,0,0,0),{},None),  # 180 min antes das 22h + 120 depois das 5h, sem trabalho noturno a prorrogar.
-            ('extra declarada com variação tolerada','08:00 17:00 12:00 13:00','08:00 12:00 13:00 17:03',480,(483,0,0,0,0,0,0),{'extra_depois':60,'decisao':None},None),  # 483 - 480 = 3 min dentro da extra declarada e da tolerância de marcação de 5.
-```
-
-**Mutantes para certificação**
-
-- `noturno.py:31` — retirar a exigência de trabalho efetivamente noturno para prorrogar.
-- `noturno.py:61` — retirar a proteção da variação tolerada na extra declarada.
-
-Suíte, RED e morte dos mutantes: [nao verificado]. [nao verificado]
-
-## 31/12 14:12 · sessao d76ebf7a577b · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão executar suíte e mutante x_1 | onde: app/chamados/tests/test_conversa_em_lote.py:97
-
-- **M-1:** Quatro cenários cobertos, às 23h59 e 00h01, com todas as perguntas julgadas avulsamente na carga mista e zero na carga íntegra. `test_conversa_em_lote.py:97–111`
-- **M-2:** O cenário já possui carimbo anterior aos dois instantes e nenhuma batida futura. A pergunta sem data é removida. `test_conversa_em_lote.py:86–100`
-- **M-3:** Preservadas a paridade, zero consultas na releitura e a chave do memo. `test_conversa_em_lote.py:103–113`
-
-**RED esperado:** O mutante x_1 troca o último `None` por `agora` em `fio.py:475`. A chave diverge em `juizes.py:991–995`, provoca julgamento avulso e viola a exigência de conjunto vazio em `test_conversa_em_lote.py:111`. Execução [nao verificado].
-
-**Tamanho final:** 319 linhas. Diff de +17/−14, crescimento líquido de 3 linhas no único arquivo alterado.
-
-Suíte e mutante reservados à sessão. [nao verificado]
-
-## 31/12 14:10 · sessao 842ed4738469 · SDF-CADASTRO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/escala/tests/test_sdf_cadastro.py:48
-
-Diff entregue na cópia, sem commit. `git diff --check` limpo. Execução dos testes e certificação dos mutantes [nao verificado]. [nao verificado]
-
-### Decisões
-
-- **T-1.** `db_default=False` no modelo e na migration 0046. `app/escala/models.py:166`, `app/escala/migrations/0046_tipoescala_sdf.py:10`
-- **T-2.** Campo ausente conserva a marca. Campo escondido precede a caixa e permite desmarcar explicitamente. `app/escala/views_wizard.py:67`, `app/templates/escala/wizard_tipo_escala.html:117`
-- **T-3.** Ajuda corrigida com a frase integral aprovada. `app/templates/escala/wizard_tipo_escala.html:120`
-- **T-4.** Provas de INSERT legado, conservação em formulário completo, desmarcação explícita e ajuda da tela. `app/escala/tests/test_sdf_cadastro.py:48,77,79,86,92`
-
-### Teto contra `HEAD~1`
-
-| Arquivo | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| `app/escala/migrations/0046_tipoescala_sdf.py:10` | 12 | |
-| `app/escala/models.py:166` | 17 | |
-| `app/escala/services/cadastro_tipo.py:256` | 5 | |
-| `app/escala/views_wizard.py:42` | 1 | |
-| `app/ponto/calculador/cadastro.py:15` | 3 | |
-| `app/ponto/calculador/intrajornada.py:72` | 1 | |
-| `app/ponto/management/commands/gerar_celulas.py:132` | 2 | |
-| `app/templates/escala/_wizard_preview.html:12` | 1 | |
-| `app/templates/escala/wizard_tipo_escala.html:117` | 7 | |
-| `app/escala/tests/test_sdf_cadastro.py:48` | | 120 |
-| `app/ponto/tests/test_v3_cadastro_por_dia.py:21` | | 20 |
-| `app/ponto/tests/test_v3_intrajornada_julgada.py:51` | | 30 |
-| **Total** | **49/90** | **170/170** |
-
-### Quatro mutantes para plantar
-
-| Defeito | Troca literal | RED esperado |
-|---|---|---|
-| 1. Perder padrão persistente | Trocar `default=False, db_default=False,` por `default=False,` no modelo e migration. | INSERT legado falha no banco e a asserção do modelo falha. `test_sdf_cadastro.py:48,117` |
-| 2. Apagar marca pelo formulário antigo | Trocar `elif campo in ('noturno', 'permite_hora_extra'):` por `elif campo in ('noturno', 'permite_hora_extra', 'intervalo_pago_na_parcela_sdf'):` | Cadastro legado fica desmarcado. `test_sdf_cadastro.py:89` |
-| 3. Perder envio explícito do desmarcado | Apagar `<input type="hidden" name="intervalo_pago_na_parcela_sdf" value="">`. | Subteste `envio do desmarcado pela tela`. `test_sdf_cadastro.py:77` |
-| 4. Prometer efeito na folha atual | Trocar `A folha de hoje ainda não lê esta marca. O cálculo novo, quando entrar, deixa de indenizar de novo a pausa não dada.` por `Com a marca, a pausa não dada não é indenizada de novo.` | Subteste `ajuda sobre a folha atual`. `test_sdf_cadastro.py:79` |
-
-Execução dos quatro mutantes [nao verificado].
-
-**Teste antigo afetado.** `test_assistente_grava_conserva_desmarca_copia_e_recusa_tela_velha` usava `del dados[CAMPO]` na base (`app/escala/tests/test_sdf_cadastro.py:80`, HEAD). Agora envia `dados[CAMPO] = ''` e conserva a prova de desmarcação (`app/escala/tests/test_sdf_cadastro.py:92`).
-
-LEI-AKITA: origem=app/escala/views_wizard.py:67, testemunha=TipoEscala, RED=app/escala/tests/test_sdf_cadastro.py:48, quem-mais-le=célula do dia, prévia e motor novo, juizes novos=0, padrao=Single Source of Truth.
-
-_2565 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2569 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
