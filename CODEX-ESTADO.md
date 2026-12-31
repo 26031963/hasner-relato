@@ -1,7 +1,47 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 03:57** · publicado em **31/12/2026 03:56** (UTC-3)
+> Ultima resposta processada: **31/12/2026 03:58** · publicado em **31/12/2026 04:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 03:58 · sessao dc14338e830d · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar Django, 7h e mutantes | onde: app/folha/tests/test_retrato_por_fato.py:270, bin/tests/test_wrapper2_lista_fechada.sh:247
+
+**Apetite respeitado**
+
+| Arquivo | Entraram | Saíram | Saldo |
+|---|---:|---:|---:|
+| app/folha/tests/test_retrato_por_fato.py:270 | 11 | 8 | +3 |
+| bin/tests/test_wrapper2_lista_fechada.sh:247 | 1 | 1 | 0 |
+
+**S-1 e S-2 — Folha**
+
+- Os 13 corpos de teste permanecem idênticos, conferidos por AST. O teste movido reutiliza o cenário e os quatro ajudantes. `app/folha/tests/test_retrato_por_fato.py:270-279`.
+- Mutante proposto para o Code: retirar o `transaction.atomic()` e desindentar seu bloco. O `select_for_update()` deverá levantar `TransactionManagementError` em PostgreSQL, agora fora da transação que o `TestCase` fornecia. `app/folha/management/commands/lavrar_retrato_folha.py:115-116`, `app/config/settings_test.py:4`. [nao verificado]
+- Cadastros semeados identificados na leitura: `RubricaDominio`, cujo mapa admite vazio, e `TipoAusencia`, que tem fallback para o catálogo congelado. `app/folha/export.py:1231-1247`, `app/ponto/catalogo/ausencias.py:240-283`. Independência das migrations em execução [nao verificado].
+
+**S-3 — Caso 7h**
+
+A casa K exclui o juiz de selos durante sua montagem. A cobrança continua coberta pelo caso 4. `bin/tests/test_wrapper2_lista_fechada.sh:247`, `bin/tests/test_hook_mensagem_em_toda_copia.sh:149-155`.
+
+Resultados esperados dos cinco casos:
+
+- Transição com aprovação volta a passar (`:272-274`).
+- Os mutantes de raiz e SHA voltam a ser detectáveis pelos seus resultados (`:288-304`).
+- O mutante do gatilho volta a ser detectável (`:314-317`).
+- O controle de `LEIA.txt` volta a passar (`:319-324`).
+
+Referências acima em `bin/tests/test_wrapper2_lista_fechada.sh`. Execução [nao verificado].
+
+Mutante da cura do fixture: desfazer a exclusão acrescentada na linha 247, reproduzindo a interferência registrada no anexo.
+
+**Verificações**
+
+- RED observado na base: dívida **6 > 5**.
+- Após a cura, `test_atomicidade_da_porta.sh` retornou **0**, com 96 travas sob `atomic` e dívida **5 = 5**. `bin/tests/test_atomicidade_da_porta.sh:106-127`.
+- Sintaxe de `bin/tests/test_wrapper2_lista_fechada.sh` e `git diff --check` verdes.
+
+Django e execução do selo 7h aguardam certificação pelo Code.
 
 ## 31/12 03:57 · sessao 9151a32b4999 · VINCULAR-UI · verificador · origem=Code
 
@@ -1384,78 +1424,4 @@ Pista, suíte do comboio e leitura final do opus [nao verificado], sem bloqueio 
 
 PERGUNTAS DE LEI: 1
 
-## 31/12 01:36 · sessao 5f20f0384bd2 · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO e medir no Chromium | onde: app/core/tests/test_pilula_uma_medida.py:105
-
-Diff entregue na cópia, sem commit. A execução isolada da guarda encontrou 45 violações na BASE e nenhuma após a cura. Seis mutações em memória provocaram falhas na guarda. A certificação permanece com o Code. `app/core/tests/test_pilula_uma_medida.py:40`
-
-## Decisões
-
-| Decisão | Implementação |
-|---|---|
-| P-1, P-2 | Medida única de 26 px, altura mínima, letra 11, folga lateral 10 e 30 px com ponteiro principal de toque. `app/static/css/hasner-ponto.css:538` |
-| P-3 | Especificidade suficiente para os dois submits do Fechamento. `app/templates/ponto/fechamento.html:95`, `:106` |
-| P-4 | Retirada da duplicação. As duas cascas carregam o CSS ponto na linha 17. O login carrega somente o CSS UI e não usa as classes examinadas. `app/templates/login.html:8` |
-| P-5 | Medidas locais retiradas. Preservadas as exceções de quebra em Contas e setores. `app/templates/core/config/contas_setores.html:19`, `:20`, `:45` |
-| P-6 | Uniformes no fim de Atalhos, com o dicionário do serviço acrescido do ícone. `app/colaboradores/views.py:2909`, `app/templates/core/_icone_barra.html:8` |
-| P-7 | APK legado e PWA-A permanecem no HTML, com classe condicional. A igualdade com a legenda continua exigida. `app/colaboradores/views.py:2890`, `:2893`, `app/colaboradores/tests/test_situacional_um_montador.py:251` |
-| P-8, P-9 | Quebra exterior permitida e classe de ocultação definida no CSS. Compatibilidade visual no navegador [nao verificado]. `app/templates/colaboradores/partials/painel_situacional.html:228`, `app/static/css/hasner-ponto.css:543` |
-| P-10 | Retratos O122 recalibrados nos dois lados. Novo defeito de altura mínima de 27 px. `app/escala/tests/test_o122_etapa1_barra_em_tipos.py:203` |
-| P-11, P-12 | Guarda de medida, família e peso. Regra central com peso 600 no rótulo e 700 no número. `app/core/tests/test_pilula_uma_medida.py:40`, `app/static/css/hasner-ponto.css:538` |
-| P-13 | A BASE já apresentava 12 px no nome e 10 px na empresa. Retirada a família duplicada do botão de linha. `app/templates/chamados/partials/_lista_resumo.html:31`, `:33`, `:66` |
-| P-14, P-18 | Botão situacional com SVG e classe de atalho nas três superfícies. `app/templates/colaboradores/partials/botao_painel_situacional.html:3`, `app/colaboradores/views.py:135` |
-| P-15 | Estimativa de 1.802 px para os 1.826 disponíveis, incluindo o acréscimo de aproximadamente 18 px das Últimas batidas. Medição real [nao verificado]. |
-| P-16 | Seletor de tipo `button, input`, somente com `font-family: inherit`. As declarações posteriores examinadas também usam `inherit`. `app/static/css/hasner-ponto.css:56`, `:322`, `:334`, `:381` |
-| P-17, P-19 | Provas das cinco telas, da precedência da classe e da caixa do botão de bater ponto escritas. Execução [nao verificado]. `app/core/tests/test_pilula_uma_medida.py:133`, `:136` |
-| P-20 | Cascas próprias relacionadas abaixo. |
-| P-21 | `app/docs/LEIS-UI.md` reservado à sessão. |
-
-## Conta de linhas
-
-|  | Acrescentadas | Teto |
-|---|---:|---:|
-| Produto | 61 | 95 |
-| Testes, bruto | 197 | | [nao verificado]
-| Testes, descontando 22 substituições exclusivamente de medida, números do retrato e comentários antigos | **175** | 175 | [nao verificado]
-
-Contagem pelo `git diff --numstat` da BASE e pelas 162 linhas do novo arquivo `app/core/tests/test_pilula_uma_medida.py:1`.
-
-Os testes antigos recalibrados foram os retratos O122, seus números de bytes e os comentários da prova do Retrato da Folha. `app/colaboradores/tests/o122_antes/painel_barra_bloco.html:6`, `app/colaboradores/tests/o122_antes/core/_barra_gestao.html:38`, `app/colaboradores/tests/test_o122_etapa0_barra_e_a_mesma.py:242`, `app/folha/tests/test_retrato_folha_smoke_chromium.py:84`
-
-## Nove defeitos a plantar
-
-| Defeito | Caso que deve acusar |
-|---|---|
-| 1. Repetir padding ou peso correto dentro da peça | Guarda, `app/core/tests/test_pilula_uma_medida.py:40` |
-| 2. Escrever `min-height:27px` no atalho | O122, `app/escala/tests/test_o122_etapa1_barra_em_tipos.py:203` |
-| 3. Voltar à altura fixa de 30 px | Fileira e texto longo, `app/core/tests/test_pilula_uma_medida.py:105`, `:127` |
-| 4. Trocar `pointer` por `any-pointer` | Guarda e toque, `app/core/tests/test_pilula_uma_medida.py:66`, `:127` |
-| 5. Retirar a especificidade dos submits | Envios do Fechamento, `app/core/tests/test_pilula_uma_medida.py:157` |
-| 6. Recolocar Uniformes em Operação | `app/colaboradores/tests/test_uniformes.py:339` |
-| 7. Ocultar APK legado mesmo quando positivo | Ciclo 0→1→0, `app/core/tests/test_pilula_uma_medida.py:119` |
-| 8. Apagar a herança geral de família | Cinco telas, `app/core/tests/test_pilula_uma_medida.py:136` |
-| 9. Voltar a linha da Central para 13 px | Prova de estilo, `app/chamados/tests/test_smoke_central_limpa.py:197` |
-
-## Cascas próprias
-
-- `app/templates/login.html:2`
-- `app/templates/core/painel_tv.html:2`
-- `app/templates/core/gate_admin_mobile.html:2`
-- `app/templates/core/gate_android.html:2`
-- `app/templates/core/gate_apk.html:2`
-- `app/templates/core/csrf_failure.html:2`
-- `app/templates/core/landing.html:2`
-- `app/templates/core/onboarding.html:2`
-- `app/templates/core/privacidade.html:2`
-- `app/templates/tenants/painel.html:2`
-- `app/templates/chamados/verificar_pdf.html:2`
-- `app/templates/holerite/verificar.html:7`
-- `app/templates/holerite/comprovante.html:9`
-- `app/templates/holerite/lista_entrega.html:9`
-
-**Pendência de certificação:** Chromium e `django.template` indisponíveis neste ambiente. Medições, fotografias, RED de navegador e quantidade de eventuais exceções de `select` e `textarea` ficam [nao verificado]. A lista da Central já declarava os tamanhos solicitados na BASE, portanto seu RED dimensional anterior não pode ser afirmado. `app/templates/chamados/partials/_lista_resumo.html:33`, `:66`
-
-A suíte não foi executada. O Fechamento exige a leitura final pelo rito de mão única, conforme o brief. [nao verificado]
-
-_9082 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9083 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
