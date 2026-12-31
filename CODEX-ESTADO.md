@@ -1,7 +1,239 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 15:10** · publicado em **31/12/2026 15:11** (UTC-3)
+> Ultima resposta processada: **31/12/2026 15:14** · publicado em **31/12/2026 15:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 15:14 · sessao fb3e84810551 · UNIFORMES · leitura · origem=Code
+
+RESUMO: cabe | estimativa de 57/70 linhas de produto e 118/120 de teste | proximo: RED depois das obras anteriores | onde: app/colaboradores/views_uniformes.py:43
+
+O aval foi lido pelo texto fornecido. O arquivo `x_1_aval.txt` não está presente na cópia, e ela não contém `.git`. O hash e os números de produção são [nao verificado].
+
+## A. Os motivos
+
+- A lista do celular nasce em `MOTIVOS_PROPRIOS`, que exclui deliberadamente `primeira_entrega`. `meus()` entrega essa lista ao template, que monta os botões. `app/colaboradores/services/uniformes.py:34`, `app/colaboradores/views_uniformes.py:224`, `app/templates/colaboradores/uniformes/meus.html:50`.
+- O POST chama `u.pedir(..., proprio=True)`. A porta valida o motivo contra `MOTIVOS_PROPRIOS` e depois contra as opções do modelo, gravando pedido e autor. `app/colaboradores/views_uniformes.py:214`, `app/colaboradores/services/uniformes.py:74-104`.
+- Basta acrescentar `('primeira_entrega', 'Ainda não recebi')` no início da lista própria. O valor aceito já existe no modelo, dispensando migration. `app/colaboradores/services/uniformes.py:34`, `app/colaboradores/models.py:1182-1189`.
+- Hoje, Meus pedidos usa diretamente `get_motivo_display`. Para primeira entrega, mostrar **Ainda não recebi** em Pedido e Separado. Em Entregue, mostrar somente a situação. Em Recusado, preservar a situação e o motivo visível da recusa. `app/templates/colaboradores/uniformes/meus.html:60-62`.
+- Central e Histórico usam `get_motivo_display`, assim como PDF e gaveta. Os quatro já mostram **Primeira entrega** para esse valor. `app/templates/colaboradores/uniformes/lista.html:22`, `app/colaboradores/views_uniformes.py:65`, `app/templates/colaboradores/uniformes/_gaveta.html:3`.
+- Os contadores encontrados contam pedidos por estado, independentemente do motivo. Uma contagem específica de primeiras entregas como trocas é [nao verificado]. `app/colaboradores/services/uniformes.py:251-257`, `app/colaboradores/views_uniformes.py:70-74`.
+- Os sete motivos inadequados entre nove pedidos são o relato fornecido. Quantos eram efetivamente primeiras entregas é [nao verificado].
+
+## B. Uma pessoa, um bloco
+
+- `ler_pedidos` carrega colaborador, peça, posto, município e passos com seus autores, além dos feriados em lote. O universo aberto contém Pedido e Separado. `app/colaboradores/services/uniformes.py:32`, `:226-245`.
+- A ordem atual é posto Exigente primeiro, data de criação crescente e PK crescente como desempate. O Histórico usa a data do último passo em ordem decrescente. `app/colaboradores/services/uniformes.py:247-248`.
+- **Ponto de agrupamento:** depois de `cf.aplicar` e do retorno antecipado do PDF, antes de renderizar. Uma passagem pelas linhas ordenadas, com dicionário pela chave `(colaborador_id, posto_id)`, reúne as peças na ordem da primeira ocorrência. `app/colaboradores/views_uniformes.py:43-67`, `:91-102`.
+- Preservar `linhas` como lista plana. Entregar adicionalmente os blocos ao template, com nome e posto na primeira linha e `rowspan` correspondente às peças visíveis. O nome abre o primeiro pedido e cada peça, seu próprio pedido. `app/templates/colaboradores/uniformes/lista.html:18-32`.
+- Filtrar antes de agrupar garante que uma camisa escondida pelo filtro não deixe a calça sem identificação. Os contadores continuam usando `len(linhas)` e `len(universo)`. `app/core/filtro.py:171-226`, `app/colaboradores/views_uniformes.py:86-90`.
+- O servidor já entrega todos os abertos. A paginação Django de 50 existe somente no Histórico. `app/colaboradores/views_uniformes.py:91`.
+- A tabela comum pagina automaticamente `.hx-table` dentro de `.hx-table-wrapper`. O tamanho padrão é 50 e a unidade é cada `tr`, que é ocultado pelo índice. `app/static/js/hasner-table.js:287-305`, `:360-365`.
+- A busca local usa `#hx-search`, texto da linha e `data-filtered`. A ordenação movimenta linhas individualmente por `th[data-col]`. `app/static/js/hasner-table.js:201-243`. Esses controles não estão definidos na tabela de Uniformes. `app/templates/colaboradores/uniformes/lista.html:15-19`.
+- Com `rowspan`, a paginação atual pode esconder a linha que contém o nome e deixar outra peça visível. Vários `tbody` também seriam inadequados, pois a paginação seleciona somente o primeiro. `app/static/js/hasner-table.js:288-305`.
+- Não existe opção explícita de desativar a paginação. Acrescentar uma condição para `data-no-pagination` no inicializador e usar o atributo somente nos abertos é suficiente. `app/static/js/hasner-table.js:360-365`.
+- **Divergência com a premissa da troca de uma linha por HTMX:** o servidor grava somente o pedido acionado, mas devolve `HX-Redirect`, que recarrega a página inteira e reabre a gaveta. `app/colaboradores/services/uniformes.py:142-168`, `app/colaboradores/views_uniformes.py:117-139`, `app/core/respostas.py:179-192`.
+- Reagrupar na recarga resolve o bloco. Separar conserva a peça no universo aberto, Entregar a remove. Sob filtro Pedidos, a peça separada deve desaparecer da seleção. Hoje o redirecionamento descarta esse filtro, ponto a considerar no acerto. `app/colaboradores/services/uniformes.py:32`, `:178-186`, `app/colaboradores/views_uniformes.py:117-120`.
+
+## C. Quem pediu
+
+- A condição exata é `passo.autor_id == colaborador.usuario_id`, aplicada ao passo original `pedido`. A conta de gestão usa nome completo ou username. `app/colaboradores/services/uniformes.py:220-224`, `:243-245`.
+- Acrescentar esse indicador à leitura já carregada permite exibir **A própria pessoa** somente nos abertos, sem consulta adicional. `app/colaboradores/services/uniformes.py:228-245`.
+- A coluna sai de `p.pedido_por` na lista e no Histórico. O PDF usa o mesmo atributo. A gaveta usa `passo.nome_autor` para cada passo. `app/templates/colaboradores/uniformes/lista.html:23`, `app/colaboradores/views_uniformes.py:65`, `app/templates/colaboradores/uniformes/_gaveta.html:10`.
+- Conservar esses nomes nos três últimos atende ao corte anterior que substituiu CPF por nome. `app/docs/CORTES.md:4538`.
+
+## D. O botão
+
+- Vence o seletor `button[type="submit"]`, com padding `6px 14px` e letra `12.5px`. Sua especificidade supera `.hx-btn-sm`, que define `3px 8px` e `11px`. `app/static/css/hasner-ponto.css:377-405`.
+- A classe correta já é `.hx-btn-sm`. Acrescentar um seletor restrito a `#uniformes-lista` à declaração existente resolve a precedência com a mesma medida da casa, preservando o formulário de envio. `app/static/css/hasner-ponto.css:405`, `app/templates/colaboradores/uniformes/lista.html:28`.
+- O indicador atual é um `div` separado, que ocupa uma linha adicional. O HTMX controla sua opacidade. `app/templates/colaboradores/uniformes/lista.html:27-29`, `app/static/js/htmx-1.9.10.min.js:1`.
+- Usar alinhamento flexível e feedback no espaço reservado, com `hx-disabled-elt`, `hx-indicator` e o par de rótulos da casa. `app/static/css/hasner-ponto.css:537-539`, `app/docs/LEIS-UI.md:56-59`.
+
+## E. PDF na faixa
+
+- Acrescentar uma opção `fu.pdf_ativos_url`, ausente por padrão, e incluir `_btn_pdf.html` na faixa quando ela existir, alinhado à direita. `app/templates/core/_filtro_ativos.html:9-29`, `app/templates/core/_btn_pdf.html:44`.
+- Usar opção própria dessa faixa porque `fu.pdf_url` já é consumido pelos campos do filtro. `app/templates/core/_filtro_campos.html:148-153`.
+- O filtro recalcula a URL do PDF a partir dos campos selecionados. A resposta HTMX atualiza `#fu-ativos` por OOB. Assim o PDF novo acompanha a seleção. `app/colaboradores/views_uniformes.py:68-102`, `app/templates/colaboradores/uniformes/lista.html:7`.
+- O PDF recebe todas as linhas filtradas antes da paginação, inclusive no Histórico. `app/colaboradores/views_uniformes.py:60-67`.
+
+Consumidores da faixa comum:
+
+| Tela | Referência |
+|---|---|
+| Uniformes e Histórico | `app/templates/colaboradores/uniformes/lista.html:10` |
+| Tipos de escala | `app/templates/escala/tipos_lista.html:54`, `_tipos_resultado.html:67` |
+| Célula do holerite | `app/templates/holerite/_drawer_celula.html:49`, `_celula_parcial.html:10` |
+| Retrato da folha | `app/templates/folha/retrato_folha.html:50`, `_retrato_parcial.html:10` |
+| Gestão da folha | `app/templates/folha/gestao.html:28`, `_gestao_parcial.html:6` |
+| Contas e setores | `app/templates/core/config/contas_setores.html:61`, `_contas_setores_contas.html:38` |
+
+## F. Voltar
+
+- Vincular e Central perguntam `tem_contexto_volta` antes de renderizar `{% voltar %}`. `app/templates/colaboradores/vincular.html:25-27`, `app/templates/chamados/painel_gestao.html:11-12`.
+- O componente lê `contexto_volta` ou os parâmetros legados e resolve o destino pela função comum. `app/core/templatetags/nav_extras.py:42-51`, `app/core/respostas.py:38-48`.
+- A lista de Uniformes hoje não tem Voltar. Meus pedidos tem retorno próprio ao dashboard. O Histórico tem o atalho Abertos. `app/templates/colaboradores/uniformes/lista.html:4-6`, `meus.html:27`, `app/colaboradores/views_uniformes.py:76-85`.
+- A linha da pílula a alterar é `app/colaboradores/services/uniformes.py:257`. Acrescentar a origem do Painel, cujo endereço é `/`. `app/core/urls.py:21`, `app/colaboradores/views.py:2893-2901`.
+- Propagar a origem por filtros, pílulas, gavetas e redirecionamentos. O modelo existente está em `app/colaboradores/views.py:121-138`.
+- Dois cuidados: `contexto_volta` lê POST pelo corpo, enquanto Uniformes passa extras pela URL, e o atual `{% if extra %}` liga `app=1` sempre que houver qualquer extra. Ambos precisam ser considerados. `app/core/respostas.py:38-48`, `app/templates/colaboradores/uniformes/lista.html:8`.
+- O próprio menu ainda está guardado na cópia, conforme teste explícito. Sua disponibilidade em produção é [nao verificado]. `app/colaboradores/tests/test_uniformes.py:350`.
+
+## G. Testes [nao verificado]
+
+Os dois testes autorizados pelo aval que precisam mudar: [nao verificado]
+
+- `test_primeira_entrega_tamanho_e_inativo`, **linha 97**, exige ausência de pedido após submeter primeira entrega. Conservar as recusas por tamanho e situação inválidos. `app/colaboradores/tests/test_uniformes_pessoa.py:94-102`.
+- `test_nome_do_autor_na_central`, **linha 66**, exige o nome na célula de autor. Alterar a expectativa para os abertos, conservando as verificações da gaveta e PDF. `app/colaboradores/tests/test_uniformes_pessoa.py:52-73`.
+
+Outras dependências:
+
+- Manter `context['linhas']` plano evita quebrar `app/colaboradores/tests/test_uniformes.py:244`, `:274-275`, `:331`.
+- Se o feedback entrar dentro do botão, a busca por `textContent` do smoke móvel terá de acompanhar a mudança. `app/colaboradores/tests/test_smoke_uniformes_pessoa.py:20-23`.
+- O smoke central exige botão travado e indicador dentro do formulário, além de provar o PDF filtrado. `app/colaboradores/tests/test_smoke_uniformes.py:69`, `:165-169`.
+
+Testes de consultas: [nao verificado]
+
+- Igualdade de consultas para 1 e 500 pedidos e ordem Exigente. `app/colaboradores/tests/test_uniformes.py:253-268`.
+- Painel sem direito não consulta Uniformes. `app/colaboradores/tests/test_uniformes.py:316-318`.
+- `/api/me/` faz uma consulta COUNT para o número do celular. `app/colaboradores/tests/test_uniformes_pessoa.py:210-225`.
+- Aplicador de filtros com zero consultas. `app/core/tests/test_contract_filtro_universal.py:148`.
+- Acrescentar prova de consultas constantes da própria view agrupada. Execução dos testes nesta leitura [nao verificado]. [nao verificado]
+
+## H. Quatro contra-exemplos
+
+1. Pessoa pede três peças pela primeira vez. As três gravam `primeira_entrega`, aparecem num bloco e contam três pedidos. `app/colaboradores/models.py:1183`, `app/colaboradores/views_uniformes.py:89`.
+2. Pessoa mudou de posto entre dois pedidos. Deve ter dois blocos, pois o posto é o registrado em cada pedido. `app/colaboradores/services/uniformes.py:84-87`, `:102-103`.
+3. Pedido mais antigo fica fora do filtro, ou o bloco cruza a posição 50. O primeiro pedido visível leva o nome e nenhuma peça fica órfã. `app/core/filtro.py:190-226`, `app/static/js/hasner-table.js:297-305`.
+4. Conta da central com nome igual ao colaborador pediu uma peça. Continua mostrando o nome da conta. Somente a igualdade dos IDs identifica pedido próprio. `app/colaboradores/services/uniformes.py:220-223`.
+
+## I. Teto estimado
+
+| Arquivo de produto | Linhas |
+|---|---:|
+| `app/colaboradores/services/uniformes.py:34` | 4 |
+| `app/colaboradores/views_uniformes.py:43` | 21 |
+| `app/templates/colaboradores/uniformes/lista.html:18` | 19 |
+| `app/templates/colaboradores/uniformes/meus.html:60` | 3 |
+| `app/templates/core/_filtro_ativos.html:29` | 4 |
+| `app/static/js/hasner-table.js:363` | 1 |
+| `app/static/css/hasner-ponto.css:405` | 5 |
+| **Total estimado** | **57/70** |
+
+| Arquivo de teste | Linhas | [nao verificado]
+|---|---:|
+| `app/colaboradores/tests/test_uniformes_pessoa.py:52` | 14 |
+| `app/colaboradores/tests/test_uniformes.py:253` | 32 |
+| `app/colaboradores/tests/test_smoke_uniformes.py:107` | 32 |
+| `app/colaboradores/tests/test_smoke_uniformes_pessoa.py:49` | 30 |
+| `app/core/tests/test_contract_filtro_universal.py:376` | 10 |
+| **Total estimado** | **118/120** |
+
+Cabe com margem de 13 linhas de produto e apenas duas de teste. A contagem do diff efetivo é [nao verificado]. [nao verificado]
+
+## J. Obras em voo e rito
+
+- **VINCULAR-UI:** toca `hasner-ponto.css` na peça 1. A gaveta está destinada ao c68. `app/docs/CORTES.md:4647`, `app/docs/BACKLOG.md:3034`.
+- **CENTRAL-DE-ACAO-LISTA-F5:** sua peça 2 muda o componente de campos do filtro e a barra. Aguarda a peça 1. `app/docs/CORTES.md:4594-4600`, `app/docs/RELATO.md:31764`.
+- **PILULA-UMA-MEDIDA:** as duas fatias constam como já publicadas, com medidas comuns que este acerto deve respeitar. `app/docs/BACKLOG.md:3125`, `app/docs/LEIS-UI.md:203-227`.
+- O cruzamento dos diffs das obras em voo é [nao verificado].
+- **Mão dupla.** Executei o classificador sobre os doze caminhos estimados, com resultado `mao dupla`. O rito decorre de `bin/mao_unica.py:254-293` e `CLAUDE.md:162-164`.
+- A mudança do JavaScript exige smoke nas duas cascas e a conferência do JS próprio. `.claude/skills/front-ui/SKILL.md:14-17`.
+- O aval novo emenda expressamente a restrição anterior de primeira entrega exclusivamente pela Central. As leis L5, L6 e L9 permitem o desenho descrito. `app/docs/CORTES.md:4348`, `app/docs/LEIS-UI.md:56-75`, `:95-115`.
+
+PERGUNTAS DE LEI: 0
+
+## 31/12 15:12 · sessao 4f6800cb999e · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão conferir RED-CERTO, hashes e navegador | onde: app/chamados/tests/test_central_filtro.py:39
+
+Construção entregue na cópia, sem commit. Sintaxe Python conferida por AST e `git diff --check HEAD` limpo. Suíte, navegador e mutantes [nao verificado]. [nao verificado]
+
+## Entrega
+
+| Item | Implementação |
+|---|---|
+| F-1 | Filtro compartilhado com `fu.uma_linha` opcional. `app/templates/core/_filtro_campos.html:26` |
+| F-2 | Contexto da Central com os oito campos e IDs originais. `app/chamados/views.py:875` |
+| F-3 | Busca independente de formulário e urgências sem emoji. `app/templates/core/_filtro_busca.html:7` |
+| F-4 | Etiquetas e botões dentro do quadro. `app/templates/chamados/partials/_acoes_filtro.html:1` |
+| F-5 | Altura medida antes de compensar a rolagem. `app/templates/chamados/painel_gestao.html:421` |
+| F-6 | Singular e plural centralizados. `app/templates/chamados/painel_gestao.html:206` |
+| F-7 | Situacional, com dica preservada. `app/colaboradores/views.py:138`, `app/templates/core/manual.html:108` |
+| F-8 | Comunicados com `icon-message`. `app/templates/core/_icone_barra.html:8` |
+| F-9 | Contrato renderizado, medidas da casa e retrato atualizado. `app/chamados/tests/test_contract_filtros_painel.py:24` |
+| F-10 | Oito recortes, endereços, hashes e provas de navegador escritos. `app/chamados/tests/test_central_filtro.py:39` |
+| F-11 | Equipe com duas linhas fixas e seis números visíveis. `app/templates/chamados/painel_gestao.html:133` |
+
+**Decisão de implementação:** `_filtro_praca.html` já existia na base, com consumidores próprios. A extração foi feita em `_filtro_campo_praca.html`, preservando o arquivo existente. `app/templates/core/_filtro_campos.html:32`
+
+## Teto
+
+| Categoria | Linhas que entram | Transferências literais | Contagem final |
+|---|---:|---:|---:|
+| Produto | 170 | 96 | **74/124** |
+| Testes | 188 | 0 | **188/188** | [nao verificado]
+
+Contagem pelo `git diff --numstat HEAD`, complementada pelo numstat dos seis arquivos novos.
+
+## Afirmações dos testes emendados [nao verificado]
+
+| Teste | Antes | Depois | [nao verificado]
+|---|---|---|
+| Contrato 01 | Existência de `hx-include` | Quatro disparadores renderizados com os oito IDs |
+| Contrato 02 | ID existente na fonte | ID presente exatamente uma vez na página |
+| Contrato 03 | Placar lê recorte efetivo | Mesma afirmação sobre o JavaScript servido |
+| Contrato 04 | Partial Detalhada publica filtros | Respostas reais dos dois modos publicam filtros |
+| Contrato 05 | Campo encontrado tem autocomplete desligado | Os oito campos existem e têm autocomplete desligado |
+
+Referência dos cinco testes: `app/chamados/tests/test_contract_filtros_painel.py:28`.
+
+- **Modelo da casa:** padding vertical de 5 px e lateral de 8/10 px passa para altura de 30 px, padding de 4/8 px e pertencimento ao quadro universal. `app/core/tests/test_modelo_da_casa.py:73`
+- **Retrato O122 bruto:** `6920/6987` → `6734/6801`. `app/colaboradores/tests/test_o122_etapa0_barra_e_a_mesma.py:242`
+- **Retrato O122 sem espaços:** `6720/6888` → `6534/6702`. `app/colaboradores/tests/test_o122_etapa0_barra_e_a_mesma.py:257`
+
+## Nove defeitos para plantar
+
+Mutantes especificados para execução pela sessão. Resultado de cada mutante [nao verificado].
+
+| Nº | Trecho e troca literal | Teste que deve cair | [nao verificado]
+|---:|---|---|
+| 1 | `_filtro_campos.html:26`, `if fu.uma_linha` → `if fu.uma_linha or not fu.uma_linha` | `test_bytes_dos_consumidores` |
+| 2 | `_filtro_campos.html:32`, inverter os includes de Empresa e Praça | `test_linha_tab_foco_e_equipe` |
+| 3 | `chamados/views.py:881`, `'nome_praca': 'praca_id'` → `'nome_praca': 'praca'` | `test_recortes_e_enderecos` |
+| 4 | `chamados/views.py:882`, retirar `,#f-modo` | `test_01_todo_hx_include_carrega_o_conjunto_completo` |
+| 5 | `painel_gestao.html:148`, `hx-target="#lista-chamados"` → `hx-target="#fu-campos"` | `test_linha_tab_foco_e_equipe` |
+| 6 | `painel_gestao.html:261`, `p.set(k, fe.dataset[k])` → `p.set(k, k === 'empresa_id' ? document.getElementById('f-empresa').value : fe.dataset[k])` | `test_linha_tab_foco_e_equipe` |
+| 7 | `painel_gestao.html:208`, `Number(n) === 1 ? 'pessoa' : 'pessoas'` → `'pessoas'` | `test_linha_tab_foco_e_equipe` |
+| 8 | `_icone_barra.html:8`, `href="#icon-message"` → `href="#icon-bell"` | `test_linha_tab_foco_e_equipe` |
+| 9 | `painel_gestao.html:135`, `line-height:1.15` → `line-height:1.5` | `test_linha_tab_foco_e_equipe` |
+
+## Pendência de certificação
+
+Os dez hashes foram obtidos do molde da base com contextos representativos dos produtores. A comparação isolada produziu bytes iguais antes e depois. A confirmação pelo Django e pelos contextos efetivamente produzidos pelas oito telas está [nao verificado]. `app/chamados/tests/test_central_filtro.py:16`
+
+**LEI-AKITA:** origem=app/templates/core/_filtro_campos.html, testemunha=montar_contexto_painel, RED=app/chamados/tests/test_central_filtro.py, quem-mais-le=oito consumidores do filtro, Painel Operacional, Vincular e Painel Situacional, juizes novos=0, padrao=Single Source of Truth.
+
+**PERGUNTAS DE LEI: 0**
+
+## 31/12 15:11 · sessao 6e468a9f564c · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: validar Página 2 na sessão | onde: app/chamados/tests/test_smoke_central_limpa.py:124
+
+**A-1** ([linha 124](chamados/tests/test_smoke_central_limpa.py:124))
+
+```javascript
+async function ativar(el, segundaLinha = false, alvo = el.closest('.hx-resumo-chamado') || el) { let topo; await esperar('Tela assentada', () => !um('.htmx-settling'));
+```
+
+**A-2** ([linha 297](chamados/tests/test_smoke_central_limpa.py:297))
+
+```javascript
+await fetch('/hora/?central_pagina=1'); await atualizarListaCentral(); confere(pessoa(f.id) && n(msg)===26, 'Pessoa fica na página original');
+```
+
+Diff verificado: 2 inserções, 2 remoções, somente no arquivo autorizado. `git diff --check HEAD` limpo.
+
+**Mutante proposto:** retirar a espera `Tela assentada` da linha 124.
+
+Anexo consultado pelo texto fornecido. RED e resultado do navegador [nao verificado].
 
 ## 31/12 15:10 · sessao 7a83e5d38b33 · O280 · construtor · origem=Code
 
@@ -1176,775 +1408,4 @@ RESUMO: verde | proximo: Code executar RED e mutante | onde: app/chamados/tests/
 
 Suíte e RED aguardam execução pela sessão [nao verificado]. [nao verificado]
 
-## 31/12 14:31 · sessao ad54f1b476dc · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
-
-RESUMO: achado | proximo: trocar | onde: app/templates/chamados/partials/_lista_resumo.html:113
-
-**1. A causa**
-
-- O servidor pagina as 25 pessoas e depois reúne as retidas à página. O navegador recebe os 26 cartões já montados. `app/chamados/services/painel.py:505-509`
-- O pedido de propostas recolhe todos os cartões e envia seus números. A view recusa acima de 25. `_lista_resumo.html:111-117`, `app/chamados/views.py:890-892`
-- O dono reproduz entrando em Mensagens, abrindo uma pessoa, decidindo um chamado e deixando outro ativo. Se houver 25 outras pessoas não lidas, a lista refeita terá 26. `app/chamados/tests/test_smoke_central_limpa.py:276-294`
-- Com somente 24 outras pessoas, cabem as 25. A troca de lista antes do `requestAnimationFrame` também pode impedir o pedido excedente. `_lista_resumo.html:114-115`. Motivo das aprovações anteriores [nao verificado].
-
-**2. Bloqueia a subida?**
-
-Sim. A retenção introduzida pela peça rompeu o limite que já existia no pedido de propostas. `x_1_peca.diff` (anexo), `app/chamados/services/painel.py:505-509`.
-
-A reprodução ocorreu pela porta HTTP usada pela tela. O PRINCIPIO e a LEI-AKITA 6 obrigam a cura. `CLAUDE.md:24-25,166-171`.
-
-**3. Cura na origem**
-
-A pessoa retida precisa participar da conferência. O servidor não preenche `tem_proposta` na montagem dos grupos. `app/chamados/services/painel.py:475-554`, `_lista_resumo.html:73`.
-
-Dividir o pedido em lotes de 25 preserva a retenção e o limite expressamente testado em `app/chamados/tests/test_central_rapida.py:231-241`.
-
-Em `_lista_resumo.html:113`, substituir por
-
-```javascript
-    const lotes = [];
-    for (let i = 0; i < linhas.length; i += 25) {
-      lotes.push(new URLSearchParams(linhas.slice(i, i + 25).map(l => ['colab_id', l.dataset.colab]))); [nao verificado]
-    }
-```
-
-Em `_lista_resumo.html:117-119`, substituir por
-
-```javascript
-        const respostas = await Promise.all(lotes.map(params => fetch(lista.dataset.propostasUrl + '?' + params)));
-        if (respostas.some(r => !r.ok)) throw new Error('propostas');
-        const dados = {propostas: (await Promise.all(respostas.map(r => r.json()))).flatMap(d => d.propostas)};
-```
-
-Sete linhas acrescentadas de produto. A atualização dos sinais e o aviso de falha continuam nas linhas 120-121. Total estimado de 93/95 pelo anexo x_3. Contagem independente por Git [nao verificado].
-
-**4. A prova**
-
-O teste atual depende do instante do pedido. Trocar a linha 292 de `app/chamados/tests/test_smoke_central_limpa.py` por uma espera que também exija a consulta de todos os cartões após o POST.
-
-```javascript
-await esperar('Lista e propostas refeitas', () => !g.isConnected && (f.lotado || pessoa(f.id)) && !um('#resumo-chamado-'+f.a) && (!f.lotado || [...document.querySelectorAll('.hx-grp')].every(l => performance.getEntriesByType('resource').some(e => e.startTime >= performance.getEntriesByName(new URL(f.href, location.href).href).at(-1)?.responseEnd && new URL(e.name).pathname === um('#lista-resumo').dataset.propostasUrl && new URL(e.name).searchParams.getAll('colab_id').includes(l.dataset.colab)))));
-```
-
-Zero linhas adicionais no teste da peça. O erro 400 derruba a conferência do console existente. `app/chamados/tests/test_smoke_central_limpa.py:114`. Execução da troca [nao verificado].
-
-**5. DECIDIDO PELA LEI-AKITA 6 — opção (i), trocar agora.**
-
-A cura pertence à mesma volta, ainda sem prova verde. O defeito provado no caminho deve ser corrigido imediatamente, dentro do aval vigente. `CLAUDE.md:24-25,166-176,231-234`. O teto continua 95/180 pelo anexo `x_4_aval_1235.txt:2`. [nao verificado]
-
-Nenhum arquivo alterado. Os três anexos solicitados estavam ausentes da cópia e foram consultados pelo texto fornecido.
-
-PERGUNTAS DE LEI: 0
-
-## 31/12 14:22 · sessao 146aadb3e9c9 · O280 · leitura · origem=Code
-
-RESUMO: achado | proximo: corrigir os casos, responder as lacunas restantes e aprovar a divisão da fatia 9 | onde: app/docs/CORTES.md:2446,3859; app/docs/PROMPTS.md:215
-
-O estudo tem um erro importante na pausa indenizada, perguntas que a lei já respondeu e referências deslocadas. Recomendo dividir a construção entre excedente semanal e descanso, mantendo a regra 52 aberta. `app/docs/PROMPTS.md:215–216,2956` e `app/docs/CORTES.md:2446,3859`.
-
-Os anexos foram examinados pelo texto fornecido. Não houve alteração de arquivos. A identidade do hash e a execução dos testes ficaram [nao verificado]. [nao verificado]
-
-# A. As quinze perguntas
-
-## F9-1 — Competência da semana cortada
-
-**DECIDIDO PELA LEI EC141-PA9-PA10-1112-1250.**
-
-> “o conhecido apos dia 20 vai uma vez na folha seguinte marcado origem dezembro”
-
-`app/docs/PROMPTS.md:3751`.
-
-L-026 determina a janela da empresa e L-085 conserva o dia da jornada para a contagem semanal. A aplicação conjunta dessas regras responde ao B09.
-
-A semana de 18 a 24/01 tem 2.700 minutos trabalhados e limite de 2.520. Os 180 minutos adicionais são conhecidos após o fechamento da primeira competência e entram uma vez na competência 02/2027, com sua origem identificada. O rateio de 108 e 72 minutos é dispensável. `app/docs/LEIS.md:77,119,125` e `app/docs/PROMPTS.md:3751`.
-
-## F9-2 — Troca de vínculo ou escala dentro da semana
-
-**DECIDIDO PELA LEI EC141-PELO-CADASTRO-2612-1715 e L-132.**
-
-> “a lista por pessoa, com nome, empresa e minutos a pagar, descontado o que ja saiu como HE, folga trabalhada ou feriado”
-
-`app/docs/CORTES.md:2446`.
-
-> “jornada nao atravessa troca de vinculo”
-
-`app/docs/LEIS.md:155`.
-
-A separação das jornadas preserva o cadastro vigente de cada dia. A apuração semanal acompanha a mesma pessoa no emprego contínuo.
-
-B11:
-
-- Primeiro vínculo: `2 × 540 = 1.080`.
-- Segundo vínculo: `3 × 510 = 1.530`.
-- Excedente: `1.080 + 1.530 − 2.520 = 90 minutos`.
-
-Criar dois tetos integrais eliminaria os 90 minutos. `app/docs/CORTES.md:2442,2446`.
-
-## F9-3 — Admissão ou desligamento no meio da semana
-
-**DECIDIDO PELA LEI EC141.**
-
-> “42 h de 16/12/2026 a 15/12/2027”
-
-`app/docs/CORTES.md:2442`.
-
-O limite estabelecido é semanal. No B12, os três dias efetivamente trabalhados totalizam 1.584 minutos.
-
-`max(0, 1.584 − 2.520) = 0 minuto de HE semanal.`
-
-O documento citado pelo estudo em `app/docs/RELATO-ARQUIVO.md:45652` pergunta pela proporcionalidade dos dias previstos **no banco de horas**. A referência não fundamenta a criação de 72 minutos de HE semanal.
-
-O recorte posterior ao desligamento tem zero semanas de DSR preservado ou perdido. `app/docs/FILA.md:21`.
-
-## F9-4 — Fração da carga semanal mista
-
-**DECIDIDO PELA LEI EC141-SOLTA-E-MEDE-2112-0155.**
-
-> “teto da semana mista (42h34, C1 do DOSSIE_v2)”
-
-`app/docs/CORTES.md:1186`.
-
-O limite daquela semana é expressamente 2.554 minutos. No B10, o excedente é de **146 minutos**.
-
-A composição da carga pelas vigências deve usar os sete dias da semana. Conservar a fração durante a conta e convertê-la uma única vez evita arredondamentos acumulados. A referência de dezembro já estabelece o resultado inteiro. `app/docs/CORTES.md:1186,2442`.
-
-A carga própria do posto vem de `cargas_nas_datas`. A eventual diferença de arredondamento em outros postos precisa ser demonstrada antes de justificar outra decisão financeira. `app/core/regua_cct.py:316–349`.
-
-## F9-5 — Tolerância na semana
-
-**DECIDIDO PELA LEI TOLERANCIA-PELO-CADASTRO-0712-1445.**
-
-> “atraso e HE leem a MESMA regra do cadastro Sindicato.tolerancia_marcacao_min e tolerancia_dia_min (Art.58 par.1); Sindicato sem valor = lei (5/10), nunca zero nem 10/20”
-
-`app/docs/PROMPTS.md:3636`.
-
-O resultado da tolerância diária precisa ser respeitado na composição dos minutos candidatos a HE semanal. A soma do trabalho físico permanece conhecida.
-
-| Caso | HE diária | HE semanal adicional |
-|---|---:|---:|
-| B02 — 5 minutos tolerados | 0 | 0 |
-| B03 — 6 minutos | 6 | 0 |
-| B04 — 10 minutos tolerados | 0 | 0 |
-| B05 — 11 minutos | 11 | 0 |
-
-O corte de 31/12 reafirma esses limites para o motor novo. O multiplicador semanal do motor antigo não constitui uma segunda tolerância autorizada. `app/docs/CORTES.md:4616` e `app/ponto/motor_calculo_v2.py:3625–3653`.
-
-## F9-6 — Unidade da HE semanal noturna
-
-**PERGUNTA DE LEI.**
-
-Candidatas lidas:
-
-- L-035 e L-036 definem a prorrogação e a hora noturna reduzida ou simples. Não fixam a unidade do excedente semanal. `app/docs/LEIS.md:85–86`.
-- L-034 seleciona o regime aplicável. `app/docs/LEIS.md:84`.
-- As convenções definem a conversão noturna conforme o regime. `app/docs/LEIS.md:998,1042`.
-- EC141 fixa a carga e determina as deduções, sem explicitar a comparação semanal entre minutos legais e físicos. `app/docs/CORTES.md:2442,2446`.
-
-**Situação:** quando alguém trabalha de noite, o limite da semana conta as horas do relógio ou as horas noturnas reduzidas?
-
-- A. Relógio. B17 gera 120 minutos de HE.
-- B. Minutos legais. B17 gera 222,857 minutos de HE.
-
-**Recomendação:** B, quando incidir a hora reduzida. Todas as parcelas deduzidas precisam estar na mesma unidade. `app/docs/LEIS.md:85–86`.
-
-**Medida:** pessoas e semanas elegíveis cujo excedente muda entre as duas contas, com a diferença em minutos. Resultado [nao verificado].
-
-## F9-7 — Atribuição da HE semanal aos períodos
-
-**PERGUNTA DE LEI.**
-
-Candidatas lidas:
-
-- L-085 identifica o dia da jornada. `app/docs/LEIS.md:119`.
-- L-035 identifica o noturno. `app/docs/LEIS.md:85`.
-- O corte de ancoramento determina “no fim da jornada de CADA PERIODO”, mas pressupõe que se conheça o período de origem da HE. `app/docs/PROMPTS.md:344`.
-- EC141 impede pagar novamente as parcelas remuneradas, sem escolher o período do excedente residual. `app/docs/CORTES.md:2446`.
-
-**Situação:** quando sobram horas extras da semana, elas pertencem ao trabalho adicional do fim da semana ou são distribuídas entre os horários trabalhados?
-
-- A. Atribuição cronológica aos últimos trechos elegíveis. B17 teria 120 minutos de HE, dos quais zero noturno.
-- B. Distribuição proporcional. B17 teria os mesmos 120 minutos de HE, dos quais `120 × 720 ÷ 2.640 = 32,727` noturnos.
-
-**Recomendação:** A, preservando os trechos de origem e excluindo os minutos já remunerados. `app/docs/CORTES.md:2446`.
-
-**Medida:** pessoas com excedente semanal residual e combinação de trabalho diurno e noturno. Resultado [nao verificado].
-
-## F9-8 — Falta em semana com dois repousos
-
-**PERGUNTA DE LEI.**
-
-Candidatas lidas:
-
-- L-039 define “FALTA TEM UM SIGNIFICADO = decidida”. `app/docs/LEIS.md:89`.
-- L-088 exige dia previsto sem trabalho e sem justificativa. O furo permanece em aberto. `app/docs/LEIS.md:122`.
-- L-091 determina o regime pelo desenho da escala. `app/docs/LEIS.md:126`.
-- A suspensão “desconta a jornada prevista do dia + perde o DSR da semana”. `app/docs/CORTES.md:692`.
-- EC141 estabelece dois repousos desde 16/12, sem determinar quantos deles uma falta elimina. `app/docs/CORTES.md:2442`.
-
-**Situação:** quando uma pessoa tem dois descansos na semana e falta injustificadamente um dia, perde a remuneração dos dois descansos ou só de um?
-
-- A. Perde ambos. Na referência ilustrativa de B13, 1.008 minutos de repouso e zero reflexo.
-- B. Perde um. Na mesma referência, 504 minutos de repouso e conserva 15 minutos de reflexo.
-
-**Recomendação:** B, enquanto falta fundamento expresso para retirar ambos. O valor efetivo do repouso depende do regime remuneratório. `app/docs/FILA.md:34–36,53`.
-
-**Medida:** pessoas com dois repousos e falta ou suspensão decidida, encerrada e sem cobertura. Resultado [nao verificado].
-
-## F9-9 — Juiz dos repousos remunerados
-
-**PERGUNTA DE LEI.**
-
-A identificação das datas já tem autoridade:
-
-- `EscalaColaborador.eh_dia_trabalho` responde pelo dia conforme célula e escala. `app/core/juizes.py:193` e `app/escala/models.py:1336–1363`.
-- `folga_lancada_do_dia` responde pela folga vigente da pessoa. `app/core/juizes.py:213` e `app/ponto/precedencia.py:244–271`.
-- EC141 informa a quantidade geral de repousos. `app/docs/CORTES.md:2442`.
-
-L-024, L-086 e REGRA-51-A disciplinam previsto, folga trabalhada e exclusão da dobra de feriado. Nenhuma dessas disposições define o multiplicador do reflexo quando um repouso previsto foi trabalhado. `app/docs/LEIS.md:75,120` e `app/docs/CORTES.md:3859`.
-
-**Situação:** se a pessoa trabalha em um dos dois descansos previstos, sem outro descanso comprovado, o reflexo das extras considera um ou dois repousos?
-
-- A. Um repouso. `120 ÷ 6 × 1 = 20 minutos`.
-- B. Dois repousos. `120 ÷ 6 × 2 = 40 minutos`.
-
-**Recomendação:** A. Quando faltar informação da compensação, o motor deve declarar a dúvida e encaminhar o cadastro ao DP, conservando os fatos conhecidos. `app/docs/LEIS.md:124`.
-
-**Medida:** pessoas com dois repousos previstos, trabalho em um deles e situação da compensação identificada. Resultado [nao verificado].
-
-## F9-10 — Divisor do reflexo com abono inteiro
-
-**PERGUNTA DE LEI.**
-
-Candidatas lidas:
-
-- FALTA-COM-ABONO determina “O descanso semanal ja segue a cobertura”. Resolve a perda do descanso. `app/docs/CORTES.md:3359`.
-- O catálogo considera o dia abonado cumprido. `app/ponto/catalogo/ausencias.py:9–19`.
-- REGRA-51-A exclui a dobra de feriado da base. `app/docs/CORTES.md:3859`.
-- F12 prova o divisor por dias trabalhados, sem caso equivalente de abono inteiro. `app/ponto/tests/test_o280_bateria_da_lei.py:1596–1628`.
-
-**Situação:** um dia totalmente abonado entra na divisão das horas extras usadas para calcular o reflexo do descanso?
-
-- A. Quatro dias efetivamente trabalhados. `60 ÷ 4 × 2 = 30 minutos`.
-- B. Cinco dias cumpridos, incluindo o abonado. `60 ÷ 5 × 2 = 24 minutos`.
-
-**Recomendação:** A, pelo critério de dias trabalhados da regra 51. `app/ponto/tests/test_o280_bateria_da_lei.py:1602`.
-
-**Medida:** pessoas e semanas com HE, abono integral e repousos preservados. Resultado [nao verificado].
-
-## F9-11 — Primeiro DSR do horista
-
-**PERGUNTA DE LEI.**
-
-Candidatas lidas:
-
-- L-026 define a competência. `app/docs/LEIS.md:77`.
-- L-095 define a autoridade da lavra. `app/docs/LEIS.md:115`.
-- CMP-09, CMP-10 e CMP-11 registram expressamente a lacuna de base, divisor e arredondamento. `app/docs/FILA.md:34–36`.
-- INVENTARIO-LEIS-2711-1935 destina esses casos para fora do TXT. `app/docs/PROMPTS.md:3170`.
-
-**Situação:** como calcular o primeiro descanso remunerado de quem recebe por hora e começa a trabalhar na quarta-feira?
-
-- A. Dividir pelos três dias do vínculo: `1.584 ÷ 3 × 2 = 1.056 minutos`.
-- B. Dividir pelos cinco dias úteis da escala: `1.584 ÷ 5 × 2 = 633,6 minutos`.
-
-**Recomendação:** A, confirmando o regime horista e a base remunerável. Esta questão pode permanecer aberta sem impedir a conta do excedente semanal. `app/docs/FILA.md:34–36`.
-
-**Medida:** admissões de horistas no decorrer da semana, com diferença entre as duas bases. Resultado [nao verificado].
-
-## F9-12 — Atraso parcial injustificado
-
-**DECIDIDO PELA LEI PARCIAL-NAO-E-DIA-3012-1645, L-039 e L-088.**
-
-> “ausencia aprovada de tipo atraso ou saida_antecipada nunca vira dia de falta nem minuto de falta”
-
-> “As horas que faltaram saem pela pontualidade que o motor ja apura”
-
-`app/docs/CORTES.md:4190`.
-
-B20 tem seis minutos descontáveis de pontualidade, zero minuto de falta e zero perda de DSR **por falta**. O catálogo associa a perda à ausência que desconta como falta. `app/docs/LEIS.md:89,122` e `app/ponto/catalogo/ausencias.py:9–19`.
-
-A L-091 trata da definição do regime pela geometria da escala e não estabelece consequência remuneratória para o atraso. `app/docs/LEIS.md:126`.
-
-## F9-13 — Folga trabalhada na base do reflexo
-
-**DECIDIDO PELA LEI REGRA-51-A-2912-2104 e L-095.**
-
-> “A dobra do feriado nao entra na base do reflexo das extras no repouso”
-
-`app/docs/CORTES.md:3859`.
-
-A L-095 enumera HE50, HE100, HE de feriado e folga trabalhada como rubricas próprias. A EC141 também distingue expressamente “HE, folga trabalhada ou feriado”. `app/docs/LEIS.md:115` e `app/docs/CORTES.md:2446`.
-
-Assim, o reflexo **das extras** usa os 120 minutos de HE comum do B07. A folga trabalhada conserva sua remuneração própria. O TXT confirma essa classificação no contrato de rubricas. `app/folha/export.py:519–523`.
-
-Com um repouso reconhecido, o reflexo é `120 ÷ 6 = 20 minutos`. A quantidade de repousos continua sujeita à F9-9.
-
-## F9-14 — Pausa indenizada, HE semanal e banco
-
-**PERGUNTA DE LEI, exclusivamente quanto ao banco em dia comum.**
-
-A parte da HE já está resolvida pelo corte BUG-HE-INTRA-DOBRADA:
-
-> “no dia com intra suprimida indenizada o suprimido nao entra no excedente da HE”
-
-> “nenhum minuto do dia pago em duas rubricas”
-
-`app/docs/PROMPTS.md:215–216`.
-
-A L-031 mantém a indenização e o corte de 31/12 conserva o intervalo indenizável no trabalho efetivo. `app/docs/LEIS.md:79–80` e `app/docs/CORTES.md:4571`.
-
-A conta correta do B16 é:
-
-- Trabalho: 2.580 minutos.
-- Carga: 2.520 minutos.
-- Indenização: 60 minutos.
-- HE semanal residual: `max(0, 2.580 − 2.520 − 60) = 0`.
-
-A recomendação do estudo de pagar outros 60 minutos de HE contraria o corte.
-
-Quanto ao banco, FERIADO-C1-LEIS-2511 determina literalmente:
-
-> “banco congela no dia em dobra (suprimido no dia comum vai a fila como pergunta)”
-
-`app/docs/PROMPTS.md:2956`.
-
-**Situação:** quando existe acordo de compensação, a hora da pausa trabalhada e já indenizada também gera crédito no banco de horas?
-
-- A. Crédito adicional de 60 minutos.
-- B. Crédito zero para essa parcela.
-
-**Recomendação:** B. Manter a pergunta para quando a regra do banco for construída. `app/docs/PROMPTS.md:215–216,2956`.
-
-**Medida:** pessoas com acordo comprovado, pausa indenizada em dia comum e diferença no saldo pelas duas opções. Resultado [nao verificado].
-
-## F9-15 — Que banco de horas a fatia encerra?
-
-**CADASTRO OU AVISO.**
-
-A compensação convencional exige acordo e condições comprovadas. O simples cadastro da permissão sindical é insuficiente. `app/docs/LEIS.md:971,1012–1013,1074–1075` e `app/core/models.py:68–72`.
-
-O destino do saldo atualmente exibido já tem decisões escritas:
-
-> “Banco de horas segue como esta (sem lei; nao exportado)”
-
-`app/docs/PROMPTS.md:1223`.
-
-> “o banco de horas FICA como no main”
-
-`app/docs/PROMPTS.md:3635`.
-
-A rescisão deve ler o saldo gravado do último fechamento fechado, com indicação da competência. `app/docs/PROMPTS.md:3527`.
-
-**Resposta do motor novo:** banco indeterminado, com a causa correspondente ao acordo ou às condições indisponíveis. A regra 52 fica aberta.
-
-No B19, os 60 minutos de HE são devidos. O saldo aritmético pela carga contratual é zero, enquanto a referência fixa antiga produz −240 minutos. Sem acordo comprovado, esse último número não demonstra dívida do empregado. `app/ponto/motor_calculo_v2.py:3910–3942`.
-
-O saldo ainda possui leitores:
-
-| Leitor | Fonte |
-|---|---|
-| Fechamento | `app/ponto/services/fechamento.py:1384,1478,1544` |
-| DiaPago e ajuste mensal | `app/ponto/services/dia_pago.py:42,371,578–591,613` |
-| Rescisão | `app/folha/services/rescisao.py:108–123` |
-| PDF e cartão | `app/relatorios/pdf_espelho.py:254,518–521` e `app/relatorios/cartao_pela_celula.py:111,187–188` |
-| Painel e Gestão da Folha | `app/templates/ponto/partials/painel_fechamento.html:37–38` e `app/templates/folha/_gestao_pessoa.html:43` |
-
-O uso efetivo desses leitores em produção está [nao verificado].
-
-# B. O teto
-
-## B.1. O menor recorte inteiro
-
-O mapa fornecido, seção 6.1, prevê **220 linhas de produto, 150 de teste e duas voltas**. O estudo estima 295 e 210, uma diferença de 75 e 60 linhas. A contagem física da construção está [nao verificado]. [nao verificado]
-
-Recomendo começar pela **regra 17 inteira**, o excedente semanal, condicionada às respostas F9-6 e F9-7.
-
-Minha estimativa para esse recorte é:
-
-| Entrega | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| Conta semanal, unidade, deduções e origem | 95 | 90 |
-| Alimentação e semanas completas | 45 | 30 |
-| Porta de leitura e selo | 35 | 4 |
-| **Total** | **175** | **124** |
-
-Estimativa [nao verificado], apoiada nos corpos existentes de `app/ponto/calculador/dia_e_pares.py:73–107`, `app/ponto/calculador/noturno.py:88–159` e `app/ponto/management/commands/diff_calculador.py:69–101`.
-
-Enquanto isso:
-
-- Regra 50: perda de DSR ainda indeterminada.
-- Regra 51: reflexo ainda indeterminado.
-- Regra 52: banco indeterminado, conforme F9-15.
-
-Esses ajustes continuam fora da nova conta até suas respectivas entregas. `app/ponto/calculador/regras.py:550–564`.
-
-## B.2. O tamanho da fatia inteira
-
-O código confirma que o problema ultrapassa a escrita de três fórmulas:
-
-- A conta semanal antiga ocupa `app/ponto/motor_calculo_v2.py:3625–3653`.
-- DSR e reflexo ocupam dois corpos, `app/ponto/motor_calculo_v2.py:3032–3120,3944–3990`.
-- O saldo comercial tem outro corpo, `app/ponto/motor_calculo_v2.py:3910–3942`.
-- A porta nova ainda precisa receber semanas completas e encerramento com horizonte uniforme. `app/ponto/calculador/dia_e_pares.py:73–86` e `app/ponto/turnos.py:2228–2277`.
-
-Esses tamanhos sustentam a necessidade de um teto superior ao mapa, embora não comprovem a contagem exata proposta.
-
-| Recorte | Regras | Produto | Teste | [nao verificado]
-|---|---|---:|---:|
-| Excedente semanal | 17 | 175 | 124 |
-| Descanso e reflexo | 50 e 51 | 75 | 66 |
-| Saldo informativo, sujeito à decisão própria | 52 | 45 | 20 |
-| **Total** | | **295** | **210** |
-
-Distribuição estimada [nao verificado]. O banco convencional completo exige outros cadastros e condições, portanto sua implementação integral não cabe asseguradamente nessas 45 linhas. `app/docs/LEIS.md:1012,1074`.
-
-**Recomendação:** aprovar dois recortes de construção, totalizando provisoriamente 250 linhas de produto e 190 de teste. Deixar a regra 52 aberta. A separação permite provar a HE semanal antes de usá-la na base do reflexo. `app/docs/CORTES.md:2446,3859,3911`.
-
-# C. O que depende da fatia 8
-
-A fatia 9 precisa receber da 8:
-
-- HE50 e HE100 definitivas, com o degrau aplicável, incluindo as extras declaradas. `app/ponto/calculador/noturno.py:56–86`.
-- Separação entre HE comum, dobra de feriado e folga trabalhada, com os respectivos trechos. `app/ponto/calculador/noturno.py:58–63,110–111`.
-- Unidade remuneratória e extensão física de cada parcela, para realizar as deduções sem misturar relógio e minutos legais. `app/ponto/calculador/noturno.py:88–108,144–159`.
-- Identificação dos minutos já consumidos pelas cotas diárias. O distribuidor atual devolve totais e partes noturnas, porém não devolve os trechos consumidos necessários ao fechamento semanal independente. `app/ponto/calculador/noturno.py:88–108`.
-
-Pode ser preparado antes da 8:
-
-- Agrupamento de segunda a domingo pelo juiz existente e ampliação da janela de leitura. `app/escala/services/semana_do_posto.py:51–56` e `app/ponto/janelas.py:66–75`.
-- Carga semanal por vigência e identificação do emprego contínuo. `app/core/regua_cct.py:316–349` e `app/colaboradores/models.py:326–327`.
-- Alimentação das faltas decididas, coberturas e dias encerrados. `app/folha/export.py:149–213` e `app/ponto/turnos.py:2228–2277`.
-- Casos da regra 50 que dependem somente dos dias obrigatórios, da falta decidida e da cobertura. `app/docs/LEIS.md:89,122` e `app/docs/CORTES.md:3359`.
-
-A abertura antecipada da construção exige o corte do terceiro bloco. O corte anterior autoriza somente as fatias 5, 6 e 7 e mantém a corrente de dependências. `app/docs/CORTES.md:4611–4625`.
-
-# D. Quatro contas refeitas à mão
-
-## D.1. Semana mista de 14 a 20/12/2026 — B10
-
-| Parcela | Minutos |
-|---|---:|
-| Dois dias pela carga de 44h | `2 × 2.640 = 5.280` |
-| Cinco dias pela carga de 42h | `5 × 2.520 = 12.600` |
-| Média pelos sete dias | `17.880 ÷ 7 = 2.554,2857` |
-| Limite expressamente escrito | 2.554 |
-| Trabalho | `5 × 540 = 2.700` |
-| HE semanal | **146** |
-
-**O estudo está certo.** A lei fixa expressamente 42h34 naquela semana. `app/docs/CORTES.md:1186,2442`.
-
-## D.2. HE diária e semanal — B06
-
-- Trabalho normal cadastrado: `5 × 528 = 2.640`.
-- HE diária autorizada: 60.
-
-[truncado em 20000 de 24418 caracteres]
-
-## 31/12 14:20 · sessao dc2189630f1e · O280 · leitura · origem=Code
-
-RESUMO: achado | proximo: dividir a fatia 8, acertar o teto da 10 e resolver duas perguntas de lei | onde: app/docs/BACKLOG.md:2976,3608; app/docs/PROMPTS.md:344,4215
-
-**O280 — Conferência do bloco 3**
-
-As dez perguntas dos estudos se reduzem a duas perguntas de lei. As demais têm resposta escrita, saída administrativa ou autoridade já existente.
-
-Neste relatório, `D/` significa `app/docs/` e `C/` significa `app/ponto/calculador/`.
-
-Os anexos foram lidos do pedido, pois os arquivos não existem na cópia. A confirmação independente do hash e a execução dos testes ficaram [nao verificado]. [nao verificado]
-
-## A. As dez perguntas
-
-### F8-1 — CADASTRO OU AVISO
-
-O degrau da HE100 pertence ao cadastro da convenção. Já existe ordem expressa: “DEGRAU_HE_100_MIN vira cadastro por convencao, fila, nao trava a v3”. `D/PROMPTS.md:1702`.
-
-Com 180 minutos de excedente e cláusula desconhecida, o motor novo informa os 180 minutos de HE devida, reserva a divisão entre HE50 e HE100 e encaminha a lacuna ao DP. A solução cadastral já está na fila. `D/BACKLOG.md:1056`; `D/LEIS.md:64`; `D/PROMPTS.md:1360`.
-
-### F8-2 — PERGUNTA DE LEI
-
-A folga trabalhada entra no teto da pontualidade do dia misto?
-
-Candidatas lidas:
-
-- L-093 usa “trabalhado do dia”, sem esclarecer a inclusão da folga trabalhada. `D/LEIS.md:113`.
-- FOLGA-TRABALHADA-NAO-APAGA-RUBRICA preserva noturno e intrajornada e elimina a saída antecipada da própria folga. `D/PROMPTS.md:299`.
-- Ronald retirou expressamente a afirmação de que 30 minutos eram a resposta da lei e encaminhou a pergunta ao BACKLOG. `D/PROMPTS.md:4215`.
-- A decisão de 31/12 conserva o dia misto como dúvida até as fatias 8 e 11. `D/CORTES.md:4668`; `D/LEIS.md:896`.
-
-**Situação:** uma pessoa chega meia hora atrasada ao plantão normal, mas trabalha sete horas adicionais durante sua folga no mesmo dia.
-
-- **A:** contar todo o trabalho. `max(660 − 1.050, 0) = 0`. Desconto zero.
-- **B:** contar somente o trabalho do plantão normal. `660 − 630 = 30`. Desconto de 30 minutos.
-
-Recomendo A, pela redação diária da L-093. A pergunta permanece aberta em `D/BACKLOG.md:2976`.
-
-**Medida:** contar pessoas com jornada normal incompleta, folga trabalhada no mesmo dia e desconto bruto positivo. Comparar os dois tetos. O BACKLOG registra zero mistos em 950 dias carimbados nas competências 11 e 12. A quantidade atual está [nao verificado].
-
-### F8-3 — CADASTRO OU AVISO
-
-Já existe resposta para a falta de classificação das jornadas: “o dia que mistura jornada normal e folga trabalhada como dúvida até as fatias 8 e 11”. `D/LEIS.md:896`.
-
-A identidade da jornada já é fornecida. A classificação normal/folga ainda chega por dia. O motor conserva o trabalho conhecido e declara indeterminadas as rubricas dependentes da classificação por jornada. `C/dia_e_pares.py:41-49,98-106`; `C/pontualidade.py:123-126`.
-
-Assim, B14 pode servir de teste com a classificação fornecida expressamente. A atribuição ausente fica em dúvida, sem presumir que os 420 minutos adicionais sejam HE ordinária. [nao verificado]
-
-### F8-4 — CADASTRO OU AVISO
-
-A L-097 manda pagar o feriado elegível pelo ciclo e preserva o tratamento específico do 12x36. A L-086 emendada condiciona a dobra à regra do ciclo. `D/LEIS.md:117,120`.
-
-O caso excepcional já tem destino escrito: “aviso no cadastro do sindicato ao ligar a clausula, e so ai a pergunta vai ao Ronald”. `D/BACKLOG.md:3468`.
-
-Enquanto isso, o motor novo conserva trabalho e noturno comprovados e reserva a classificação da folga-feriado. A fatia 7 já possui essa causa explícita. `C/noturno.py:151-159`.
-
-### F8-5 — PERGUNTA DE LEI
-
-Restrita ao empate genuíno entre cotas de **períodos independentes, válidos e comprovados**.
-
-Candidatas lidas:
-
-- O corte de 02/10 ancora a HE no fim de cada período e determina o uso da função `he_noturna`. `D/PROMPTS.md:344`.
-- V3-HE-ANCORA determina o transbordo em ordem reversa dos períodos. `D/PROMPTS.md:1744,1754`.
-- A L-110 exige resultado pela regra e independente da ordem dos dados. `D/LEIS.md:138`.
-
-Essas regras não estabelecem prioridade entre dois períodos realmente simultâneos.
-
-**Situação:** duas horas extras de percentuais diferentes disputam a mesma meia hora noturna.
-
-- **A:** HE50 noturna de 30 minutos, HE100 noturna zero.
-- **B:** HE50 noturna zero, HE100 noturna de 30 minutos.
-
-Recomendo B, caso seja comprovada a existência das duas origens válidas. Até a resposta, a partição conflitante fica indeterminada.
-
-**Atenção:** B20, como escrito, tem apenas um período físico. Nesse exemplo, o rateio já autorizado resolve tecnicamente a conta: `30 × 60/120 = 15` minutos para cada classe. `app/ponto/motor_calculo_v2.py:442-449,468-484`.
-
-**Medida:** contar pessoas com duas identidades válidas de períodos autorizados, mesma saída, concorrência pelos mesmos minutos noturnos e diferença entre as duas prioridades. Ocorrência desse caso em produção [nao verificado].
-
-### F10-1 — DECIDIDO PELA LEI ABONO-MOTOR-TETO-2611
-
-“Parcial aprovada abate a ponta coberta; B = minutos do periodo declarado na ponta”. `D/PROMPTS.md:3031`.
-
-O abono parcial é “limitado ao periodo parcial cadastrado”. A L-032 determina que “o intervalo CADASTRADO sempre sai da jornada”. `D/PROMPTS.md:3086`; `D/LEIS.md:82`.
-
-- B14: abono de 60 minutos e atraso remanescente de 30.
-- B15, variante 11h–13h: somente 60 minutos correspondem à jornada exigível. Restam 420 minutos descobertos.
-
-O corte de 17/09 trata do crédito solto, sem período. Ele abate o atraso do próprio dia. O excedente continua registrado como abono, sem transferir crédito para outro dia. `app/ponto/services/credito_parcial.py:1-5,38-43,86-96`.
-
-### F10-2 — DECIDIDO PELA LEI L-088
-
-“Falta e dia previsto sem trabalho e sem justificativa (e custa o previsto DAQUELE dia)”. `D/LEIS.md:122`.
-
-B18 custa 480 minutos no primeiro dia e 240 no segundo. A L-024 dá autoridade à grade e a L-091 manda ler o desenho efetivo da escala. `D/LEIS.md:75,126`.
-
-O aval H06-FALTA-PELA-GRADE determina expressamente que a falta seja derivada da grade, inclusive em registros de vários dias. `D/PROMPTS.md:1861`.
-
-O corte posterior que conserva a divisão dos minutos trata da retirada de uma parcela coberta por abono. Em B18, o abono do segundo dia deixa 480 minutos de falta. `D/CORTES.md:3359`.
-
-### F10-3 — CADASTRO OU AVISO
-
-O dia da parcial já tem autoridade: “parcial = instantes pela data civil, dia pelo _data_do_turno”. `D/PROMPTS.md:3074`.
-
-Quando a jornada está identificada, o crédito pertence ao dia de início, inclusive atravessando competência. `D/LEIS.md:119,155`.
-
-Se duas jornadas previstas disputarem os 120 minutos sem batidas que permitam identificar a jornada coberta, o motor conserva os 120 aprovados, declara o destino indeterminado e encaminha o caso ao DP. `D/CORTES.md:3501,4194`.
-
-O registro CREDITO-PARCIAL-LE-O-DIA-DA-JORNADA confirma que o leitor deve consumir o dia publicado pelo juiz. Foi encerrado sem obra, com medida histórica de zero ocorrências. `D/BACKLOG.md:2401`.
-
-### F10-4 — DECIDIDO PELA LEI JUSTIFICATIVA-COMPLETA-ATE-O-PREVISTO
-
-“A justificativa aprovada paga o que FALTA para o trabalhado do dia chegar ao previsto”. `D/CORTES.md:898`.
-
-A pausa válida de 60 minutos sai da jornada pela L-032. Portanto, B20 apresenta:
-
-- Realizado factual: 420.
-- Trabalho financeiro: `420 − 60 = 360`.
-- Abono: `480 − 360 = 120`.
-
-As duas medidas já têm autoridades distintas. `D/LEIS.md:82`; `app/ponto/turnos.py:704-716`; `C/pausa_janela.py:127-149`.
-
-### F10-5 — DECIDIDO PELA LEI L-039 e L-088
-
-“FALTA TEM UM SIGNIFICADO = decidida” e “furo e marco nao cumprido, que e PERGUNTA em aberto e nao decisao”. `D/LEIS.md:89,122`.
-
-B02 tem zero falta decidida, 480 minutos em dúvida e assiduidade semanal indeterminada.
-
-Há precedente expresso da perda de cinco repousos decorrente de furos ainda sem decisão. Ronald determinou: “Primeiro o admin decide os 4 dias pela tela (Resolver dia); depois o FechamentoMensal [...] se recalcula”. `D/PROMPTS.md:1679`.
-
-## B. O teto
-
-Os números abaixo são estimativas de construção, conferidas contra os corpos existentes. A contagem efetiva permanece [nao verificado].
-
-### Fatia 8
-
-| | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| Teto do mapa | 180 | 130 |
-| Estudo integral | 278 | 218 |
-| Excesso | 98 | 88 |
-| Primeiro recorte proposto | 150 | 130 |
-
-**Menor recorte inteiro:** HE diária de uma jornada ordinária CLT, em minutos de relógio.
-
-Fecha as regras 13, 14 e 18 e a parte CLT das regras 15 e 24. Abrange extra declarada, autorização, negativa, consulta vazia ou falha, tolerância, devolução da pausa, HE acima de 120 minutos e atribuição noturna por período. `C/noturno.py:56-159`; `D/PROMPTS.md:1103,1360,1744`.
-
-Estimativa do recorte:
-
-- 90 linhas para completar as cotas de HE.
-- 35 para integração e distribuição noturna.
-- 10 para entrega dos fatos.
-- 15 para a costura do comando.
-- 130 de teste, aproveitando os cenários e o distribuidor existentes. [nao verificado]
-
-[nao verificado]
-
-Ficam para a segunda entrega o degrau CCT, o turno partido em minutos legais, folga, feriado, dia misto e partição definitiva do intermitente, abrangendo o restante das regras 15, 16, 24, 43–45 e 49. As rubricas afetadas permanecem indeterminadas com causa, preservando os valores já decididos. `C/noturno.py:56-65,140-159`.
-
-**Fatia inteira:** as 278 linhas incluem 56 destinadas especificamente ao cadastro do degrau. O campo remuneratório ainda falta no sindicato e na saída da régua. `app/core/models.py:37-91`; `app/core/regua_cct.py:46-95`; `D/BACKLOG.md:1056`.
-
-Recomendo **dividir a 8 em duas entregas**. A segunda tem saldo estimado de 128 linhas de produto e 88 de teste antes de recontar a integração. Caso se escolha construir tudo junto, o teto correspondente é 280/220. [nao verificado] [nao verificado]
-
-### Fatia 10
-
-| | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| Teto do mapa | 150 | 120 |
-| Estudo integral | 174 | 165 |
-| Excesso | 24 | 45 |
-| Primeiro recorte proposto | 150 | 120 |
-
-**Menor recorte inteiro:** dias vazios, sem crédito parcial, e transporte da pontualidade líquida já conhecida nos dias pareados.
-
-Fecha as regras 36, 37 e 42 e a parte administrativa das regras 38–41. Inclui falta decidida, abono integral vencedor, justificativa aprovada no dia vazio, dia encerrado sem decisão e respectiva causa. `C/pontualidade.py:86-151`; `app/folha/export.py:149-213`; `app/ponto/turnos.py:2208-2225`.
-
-Deixa para completar o abono com trabalho, crédito parcial sem jornada identificada, complemento com pausa por duração e composição final das rubricas das fatias 8 e 9. Os respectivos saldos ficam em dúvida quando faltar autoridade. `D/CORTES.md:898,4194`; `D/PROMPTS.md:3074`.
-
-Recomendo **uma única fatia 10**, com teto de **175/165**, aproveitando a carga e os juízes existentes. O acréscimo estimado é pequeno em relação ao custo de dividir novamente a lavratura diária. [nao verificado]
-
-### O que os estudos precisam descontar da construção nova
-
-| Proposta dos estudos | Já existente na cópia |
-|---|---|
-| F8, entrega da identidade da jornada | `C/dia_e_pares.py:41-49`. Falta transmitir a classificação individual. |
-| F8, 12 linhas de janela | Declaração, decisão, base e trabalho exterior já estão em `C/pausa_janela.py:59-126`. |
-| F8, 16 linhas de cadastro | Vínculo, previsto, régua e feriados já chegam por dia em `C/cadastro.py:51-88`. |
-| F8, preparação de tolerância e créditos | `C/pontualidade.py:132-151`. |
-| F8, partição da intrajornada | `C/intrajornada.py:49-89`. Falta ligar o cadastro por jornada no comando. |
-| F8, 115 linhas de HE diária e 49 de noturno | `_cotas`, `_he` e a janela noturna já existem. Completar esses corpos ou extrair a conta sem duplicá-la. `C/noturno.py:56-159`. |
-| F10, novo carregador de ausências | A fatia 5 já carrega ausências aprovadas, cobertura integral e parciais em lote. `C/pontualidade.py:20-41`. |
-| F10, juiz do encerramento e realizado | Já existem em `app/ponto/turnos.py:2208-2225,704-769`. |
-| F10, juiz da cobertura | `_cobertura_pura` em `app/ponto/turnos.py:3035-3053`. |
-
-A carga administrativa da 10 deve aproveitar a mesma leitura de ausências e entregar os registros aos juízes existentes. O filtro de registros aprovados e descontáveis precisa acompanhar a injeção em `app/folha/export.py:149-170`.
-
-## C. A ordem
-
-O mapa fornecido, seção 6.1, estabelece:
-
-| Fatia | Depende de | Entrega |
-|---|---|---|
-| 8 | 4, 6 e 7 | HE diária, folga, dobra, parcelas noturnas e suas causas. |
-| 9 | 4 e 8 | Excedente semanal, DSR, reflexo e banco. |
-| 10 | 2, 5, 8 e 9 | Composição diária completa, inclusive nos dias vazios. |
-
-Referências do mapa local [nao verificado]. Os contratos de entrada estão em `C/cadastro.py:51-88`, `C/intrajornada.py:49-89` e `C/noturno.py:110-159`.
-
-**A fatia 8 pode abrir primeiro.**
-
-Há um cuidado com a fatia 9. Ela precisa conhecer faltas decididas, coberturas e assiduidade indeterminada antes de fechar o DSR. A fatia 10 pode disponibilizar essa alimentação administrativa antecipadamente. Depois, recebe da 9 os ajustes concluídos. `D/LEIS.md:89,122`; `D/CORTES.md:3359`; `D/PROMPTS.md:1679`.
-
-A dobra do feriado precisa chegar identificada para que a 9 a exclua da base do reflexo, conforme a REGRA-51-A. `D/CORTES.md:3859`.
-
-Recomendo a sequência **8 → alimentação administrativa da 10 → 9 → conclusão da 10**.
-
-## D. Quatro casos refeitos à mão
-
-### 1. F8 B01 — Extra declarada com atraso
-
-- Ordinário: `180 + 180 = 360`.
-- Extra declarada: 60.
-- Trabalho total: `360 + 60 = 420`.
-- HE50: 60.
-- Noturno: 420.
-- Noturno legal: `420 × 8/7 = 480`.
-- Teto da pontualidade: `max(420 − 420, 0) = 0`.
-
-**O estudo está correto.** A extra declarada tem autorização própria. A pontualidade segue o teto diário. `D/PROMPTS.md:1103`; `D/LEIS.md:85,113`.
-
-A conta atual `420 − 420 − 0 = 0` para HE perde os 60 minutos declarados. `C/noturno.py:74-86`.
-
-### 2. F8 B15 — Feriado em dobra com pausa suprimida
-
-- Trabalho: 480.
-- Diurno: 240.
-- Noturno: 240.
-- Intervalo indenizado: 60.
-- HE100 de feriado: `480 − 60 = 420`.
-- HE100 noturna: 240.
-- Parcela diurna da dobra: `420 − 240 = 180`.
-
-**O estudo está correto.** A supressão sai primeiro do diurno da dobra, conservando os 480 minutos trabalhados. `D/PROMPTS.md:2956`; `D/LEIS.md:79-82`.
-
-Na variante integralmente noturna, restam 420 minutos de HE100 noturna e 480 minutos de adicional noturno sobre o trabalho.
-
-### 3. F10 B14 — Crédito que contém trabalho
-
-- Trabalho: `210 + 180 = 390`.
-- Descoberto: `480 − 390 = 90`.
-- Atraso bruto: 30.
-- Saída antecipada bruta: 60.
-- Parcial 15h30–17h: 90 minutos declarados.
-- Interseção com a ponta descoberta 16h–17h: 60.
-- Abono: 60.
-- Atraso líquido: 30.
-- Saída antecipada líquida: zero.
-
-**A conta das pontas no estudo está correta.** A quantidade de abono também já está decidida pela lei. Os 30 minutos trabalhados entre 15h30 e 16h não podem abonar o atraso da manhã. `D/PROMPTS.md:3031,3086`.
-
-### 4. F10 B18 — Falta em mudança de vínculo
-
-- Primeiro dia: 480 minutos previstos.
-- Segundo dia: 240 minutos previstos.
-- Total: `480 + 240 = 720`.
-
-Pela L-088, as parcelas são **480 e 240**. Com abono integral do segundo dia, restam 480 de falta.
-
-**O estudo identificou corretamente a divergência, mas deixou uma pergunta que a lei já responde.** `D/LEIS.md:75,122,126`; `D/PROMPTS.md:1861`.
-
-O rateio uniforme de 360/360 existente no código produziria a distribuição errada neste caso. `app/folha/export.py:99-128`.
-
-## E. Erros e correções nos estudos
-
-1. **F8 B20.** O teste fornece um único período físico. O resultado pela regra de rateio é 15/15. A prioridade entre períodos genuinamente independentes constitui outra situação, ainda sem caso válido demonstrado. `D/PROMPTS.md:344`; `app/ponto/motor_calculo_v2.py:442-449,468-484`.
-
-2. **F8 B10.** O estudo mudou o horário do caso original de 22h–07h para 22h–06h, mantendo a pausa 05h30–06h30. Isso coloca parte da pausa fora dos marcos declarados. Recuperar o cadastro do caso escrito no aval. `D/CORTES.md:4614`.
-
-3. **F8 B09.** A aritmética da HE legal confere sob a hipótese de limite diário de 480 minutos. A demonstração desse limite pela convenção aplicável ficou [nao verificado]. O estudo cita o corpo do motor antigo para fundamentar essa parte. A referência exigida é a regra da convenção. `D/LEIS.md:64,75,138`.
-
-4. **F8 B17.** A porta do comando ainda considera indiscriminadamente a data anterior de cada parcial como dia de crédito. Isso pode reservar HE de jornada que a parcial jamais cobriu. `app/ponto/management/commands/diff_calculador.py:96`. Aplicar a autoridade do dia da jornada e a interseção conhecida. `D/PROMPTS.md:3074`; `D/BACKLOG.md:2401`.
-
-5. **F10 B15 e B20.** As alternativas de 120 minutos abonados sobre apenas 60 exigíveis e de complemento de justificativa de apenas 60 devem ser corrigidas para 60 e 120, respectivamente. `D/LEIS.md:82`; `D/PROMPTS.md:3086`; `D/CORTES.md:898`.
-
-6. **Suspensão.** A divergência apontada existe. A semente contém `SUPRIME`, enquanto o corte manda descontar a jornada prevista e perder o DSR. `app/ponto/catalogo/ausencias.py:89`; `D/CORTES.md:692`. Cadastro vigente de produção [nao verificado].
-
-7. **Selo da porta única.** O selo das chamadas novas precisa cobrir atribuição indireta e captura de atributo. Há resolução existente que pode ser reaproveitada em `app/ponto/tests/test_s5b_porta_unica.py:627-660,1353-1393`. O saldo dessa deficiência está em `D/BACKLOG.md:3608`.
-
-8. **A porta do dinheiro.** As funções das fatias 8 e 10 devem ser exercitadas pelo ramo exclusivo do `diff_calculador`. A versão lateral gravada pelo fechamento possui outra porta, que já alcança `DiaPago`. Uma alteração compartilhada pode atingir a folha atual. `app/ponto/management/commands/diff_calculador.py:69-102`; `app/ponto/services/fechamento.py:1525-1556`; `D/CORTES.md:3909`.
-
-9. **Referências deslocadas.** Os estudos precisam acertar as seguintes linhas da cópia:
-
-| Assunto | Referência correta |
-|---|---|
-| Justificativa completa até o previsto | `D/CORTES.md:898` |
-| Parcial noturna | `D/CORTES.md:813` |
-| Suspensão desconta jornada | `D/CORTES.md:692` |
-| Noturno na folga recusada | `D/CORTES.md:1012` |
-| Intervalo, duas lacunas | `D/CORTES.md:1077` |
-| Falta coberta por abono | `D/CORTES.md:3355-3368` |
-| Parcial deixa de ser falta | `D/CORTES.md:4186-4196` |
-| Caso B17 da parcial na madrugada | `D/BACKLOG.md:1358` |
-
-O dado fornecido relata zero ocorrências da combinação de extra declarada, autorizada e trabalho julgado nas três competências. O impacto das demais regras, a aprovação da bateria e a contagem real das linhas permanecem [nao verificado].
-
-PERGUNTAS DE LEI: 2
-
-_2575 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2578 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
