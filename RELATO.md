@@ -20154,6 +20154,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 23:21:33 disjuntor (NEGOU B3-SEM-OBRA)** -- agente principal -- Agent verificador -- alvo sha1:1adb25ac7f (44 car., na trilha privada)
+
 **30/12 23:13:37 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c4f0b3d272 (1490 car., na trilha privada)
 
 **30/12 22:32:05 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:00ff7799c3 (2308 car., na trilha privada)
@@ -31018,3 +31020,14 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:20 colhido ACABAMENTO-DO-LAUDO-3012 r_1/r.rc (23:12 rc=1) -- 12 defeitos caíram; dois testes nossos estavam errados (nome em caixa alta e um dublê sem o nome novo), acertados sem mudar o produto; commit 335c2985f, prova r_2 só do grupo que caiu
 - 23:20 colhido UNIFORMES r_f2/r.rc (23:10 rc=1) -- 2.335 testes verdes e 13 de 14 defeitos caíram; o que passou tira uma trava que sobra: a do próprio pedido já impede dois "recebi", e a dos dois "pedir" caiu. Vai à leitura final
 - 23:20 colhido ESMERIL-DA-FABRICA roda_b6/r.rc (23:17 rc=0) -- 11 selos vizinhos verdes
+- 23:21 colhido ESMERIL-DA-FABRICA defeitos_b6/r.rc (23:18 rc=0) -- 20 de 20 defeitos caíram; o do merge refeito sozinho, pelo motivo certo
+- 23:21 DESPACHO ESMERIL-DA-FABRICA: leitura final nova do alívio -> opus (final/laudo_alivio_b6.md) | conferência de montagem do c62 -> VM
+- 23:21 DESPACHO UNIFORMES: leitura final da fatia 2/3 -> opus (final/laudo_f2.md)
+- 23:23 colhido O280 construtor_f3e/r.rc (23:20 rc=0) -- fatia 3, última volta: 150 de 150 e 140 de 140 (127+21+2 de produto); G-1 dá 300, G-2 dá 360=240+120, G-3 acende a pendência; commit b7769296d. Em memória, 35 de 36 defeitos caíram e 1 ficou sem efeito, porque o recorte por trecho já cobre o caso
+- 23:23 superado O280 r_f3/r.rc (23:23 rc=9) -- prova do commit velho cancelada; a nova é r_f3e
+- 23:23 colhido ACABAMENTO-DO-LAUDO-3012 r_2/r.rc (23:20 rc=0) -- o grupo que caiu está verde
+- 23:25 colhido TROCA-DE-POSTO-SEM-VINCULO verif_1/r.rc (23:18 rc=0) -- bloqueia 11: a sequência de folgas pode inverter quando a foto é repartida, a competência entregue só é olhada onde há célula, e casos de vínculo futuro. Uma volta só: antes dela, o Codex separa o que segura do que é saldo e procura a porta da casa que já faz isso (decide_1)
+- 23:25 colhido ACABAMENTO-DO-LAUDO-3012 verif_1/r.rc (23:20 rc=0) -- bloqueia 4: um já acertado; os outros três vão na volta única
+- 23:25 DECIDIDO PELA LEI PARCIAL-NAO-E-DIA-3012-1645: no espelho, atraso e saída antecipada aprovados mostram "coberto", nunca "falta" | contestável
+- 23:25 DESPACHO ACABAMENTO-DO-LAUDO-3012: volta única (atraso não é falta, marco que ainda não chegou sem interrogação, vazio só com lista vazia) -> Codex construtor
+- 23:25 DESPACHO O280: fatia 4, o cadastro de cada dia -> Codex construtor, na vaga do motor, sobre b7769296d
