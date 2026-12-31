@@ -1,7 +1,415 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 08:08** · publicado em **31/12/2026 08:08** (UTC-3)
+> Ultima resposta processada: **31/12/2026 08:13** · publicado em **31/12/2026 08:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 08:13 · sessao 4805013aa093 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
+
+RESUMO: achado | proximo: executar conta.py em produção | onde: app/api/views_mensageria.py:1297
+
+## PARTE A — Os 12 lugares pendentes
+
+| Ficha | Destino | Prova |
+|---|---|---|
+| CO45 1/2 | JÁ CURADO | São duas perguntas. Quais benefícios ativos entram no CSV mensal? Quais lançamentos aparecem na conferência com os filtros escolhidos? A intenção de exportar exatamente a tabela filtrada permanece [nao verificado]. `app/colaboradores/views.py:1991-2000,2044-2057,2210-2212`, `app/templates/colaboradores/beneficios_lista.html:59`. |
+| CO45 2/2 | JÁ CURADO | São duas perguntas. Quais benefícios ativos entram no mês? Quais benefícios ativos pertencem ao titular, em todas as competências? `app/colaboradores/views.py:2210-2212,2233-2242`. |
+| AP24 1/2 | JÁ CURADO | São duas perguntas. Quantos estavam retidos na fotografia materializada? Quantos estão retidos agora? O carimbo identifica a fotografia. `app/api/views_mensageria.py:257-280`, `app/inteligencia/calculadores.py:208-235`. |
+| AP24 2/2 | JÁ CURADO | O ramo ao vivo chama `classificar_export` e agrega suas respostas. `app/api/views_mensageria.py:292-315`, `app/folha/export.py:960-969`. |
+| AP28 1/3 | **AINDA REFAZ** | Código contendo somente espaços. `pendencias_do_colaborador` reconhece a ausência após `strip()`. A API conta somente nulo ou vazio literal. `app/colaboradores/services/cadastro.py:26-30,49-50,84-97`, `app/api/views_mensageria.py:1292-1297`. |
+| RL18 1/1 | JÁ CURADO | São duas perguntas. Quem foi explicitamente selecionado? Quem pertence à empresa e situação solicitadas? O job preserva os dois universos. `app/relatorios/views.py:1270-1281`, `app/relatorios/services.py:124-130`, `app/relatorios/lote_espelho.py:191-208`. |
+| HL23 1/1 | JÁ CURADO | São duas perguntas. Quais documentos faltantes podem ser publicados incrementalmente? Quais documentos anteriores podem ser substituídos pelo avulso? `app/holerite/motor.py:345-369,434-448`, `app/holerite/views.py:1169-1193`. |
+| FE06 1/1 | JÁ CURADO | São duas perguntas. Quanto vender do saldo restante solicitado? A venda é permitida neste ciclo? A prévia consulta o teto verdadeiro. `app/core/views_ia.py:592-601`, `app/ferias/models.py:239-244`, `app/ferias/services.py:337-357`. |
+| FE08 1/2 | JÁ CURADO | São duas perguntas. A pessoa pode cancelar antes de começar o gozo? O DP pode devolver administrativamente uma reserva ainda reversível? `app/ferias/models.py:308-310,336-343`, `app/ferias/services.py:636-676`, `app/ferias/views.py:350-368`. |
+| PA03 1/2 | JÁ CURADO | São duas perguntas. Para os IDs selecionados de uma competência entregue, quais diferenças existem entre pago e devido? Quais diferenças surgiram após corrigir folgas determinadas? O recálculo usa a autoridade comum. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:97-142`, `app/escala/folgas.py:1004-1058`, `app/ponto/services/fechamento.py:654-679`. |
+| PA03 2/2 | JÁ CURADO | São duas perguntas. Quais diferenças dos dias modificados devem ser publicadas após a correção? Quais diferenças existem no universo da pauta mensal? `app/escala/folgas.py:1049-1058`, `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:97-142`. |
+| NK28 1/1 | JÁ CURADO | `bloco_do_estado` chama `estado_da_porta`. São duas perguntas. Qual o resultado de uma tentativa? Qual o estado vigente da porta? `app/folha/porta_export.py:1247-1264,1377-1417,1430-1443`. |
+
+**AP28 é o achado adicional.** A comparação anterior com código alfabético confundia presença e validade. O caso de espaços demonstra divergência na própria pergunta sobre ausência de código. Dona `VINCULO-DE-HOJE-FORA-DO-CENSO`, `app/docs/BACKLOG.md:1977`. Conserto estimado em 3–6 linhas [nao verificado].
+
+## PARTE B — `conta.py`
+
+Convenções da medida:
+
+- `pessoas` conta titulares com pelo menos uma divergência. `juiz` e `outro` contam os titulares abrangidos pela resposta de cada lado. Em HL07, `pessoas` da segunda linha desconta quem já entrou na primeira, permitindo somar a união. `app/holerite/matriz.py:154-160,262-265`.
+- FE07, FE08, FE25, AP28, NK31 e IN07 usam a fotografia de hoje. O VT utiliza o mês civil atual e seu valor numérico bruto. `app/ferias/models.py:247-263,336-343`, `app/api/views_mensageria.py:1292-1297`, `app/core/services/aplicacao_convencao.py:51-64`, `app/colaboradores/models.py:980-985`.
+- NC4 aplica o limite global antes do recorte por competência. AP20 mede as opções persistidas das perguntas pendentes. `app/chamados/services/validacao.py:1583-1608`, `app/api/views.py:2517-2520,2576-2578`.
+- HL27 mede a abertura inicial e o visto persistido. Eventos anteriores de sessão e clique estão [nao verificado]. `app/holerite/views.py:1491-1508`, `app/templates/holerite/meus.html:26-35,52-54`.
+- A leitura encontrou uma chamada indireta a `get_or_create` na autoridade da tranca. O programa fornece o identificador já existente pelo contexto oficial `tranca_em_lote`. `app/core/utils.py:19`, `app/chamados/juizes.py:1347-1373,1430-1436`.
+
+O programa tem 260 linhas, com sintaxe conferida em memória. Execução Django, números produtivos e duração efetiva [nao verificado].
+
+```python
+import logging, signal, time
+from collections import defaultdict
+from contextlib import redirect_stdout, redirect_stderr
+from datetime import date, timedelta
+from functools import lru_cache
+from io import StringIO
+from types import SimpleNamespace
+from unittest.mock import patch
+from django.db import connection, transaction
+from django.utils import timezone
+JANELAS = [('12/2026',date(2026,11,21),date(2026,12,20)),('01/2027',date(2026,12,21),date(2027,1,20))]
+class TempoEsgotado(BaseException): pass
+class SemTXT(Exception): pass
+class SemParticipante(Exception): pass
+def resultado(f,k,comp,j,o,por_dia=False,dias=None,ja=None):
+    diff = j ^ o
+    pessoas = {x[0] for x in diff}
+    if ja is not None:
+        pessoas -= ja; ja.update(pessoas)
+    if por_dia: dias = len({x[:2] for x in diff})
+    return f'LUGAR {f} {k} {comp} pessoas={len(pessoas)} dias={dias if dias is not None else "-"} juiz={len({x[0] for x in j})} outro={len({x[0] for x in o})}'
+def estourou(*_): raise TempoEsgotado()
+def roda(ficha, fn, *args):
+    try:
+        resto = LIMITE - time.monotonic()
+        if resto <= 0: raise TempoEsgotado()
+        signal.setitimer(signal.ITIMER_REAL, resto)
+        with redirect_stdout(StringIO()), redirect_stderr(StringIO()), transaction.atomic():
+            with connection.cursor() as c:
+                c.execute('SET TRANSACTION READ ONLY')
+                c.execute("SELECT set_config('statement_timeout', %s, true)", [str(int(resto*1000))])
+            saida = fn(*args)
+    except (Exception, TempoEsgotado) as e:
+        saida = [f'NAO MEDIDO {ficha} {type(e).__name__}']
+    finally:
+        signal.setitimer(signal.ITIMER_REAL, 0)
+    for s in saida: print(s)
+@lru_cache(None)
+def docs_hl(ano, mes):
+    from colaboradores.queries import empresas_visiveis; from holerite.models import Holerite
+    from holerite.matriz import com_webpush
+    ids = list(empresas_visiveis().values_list('pk', flat=True))
+    docs = defaultdict(list)
+    for h in Holerite.objects.filter(competencia_ano=ano, competencia_mes=mes, empresa_folha_id__in=ids).select_related('colaborador').prefetch_related('assinatura').order_by('seq'):
+        docs[h.colaborador_id,h.empresa_folha_id].append(h)
+    push = com_webpush({cid for cid,emp in docs}) [nao verificado]
+    for (cid,emp), meus in docs.items(): meus[0].colaborador._tem_webpush = cid in push [nao verificado]
+    return ids, docs
+def hl(f, k, comp, ano, mes, ja=None):
+    from holerite.models import Holerite, LoteHolerite; from holerite.views import _filtrar_universal, entrega_comprovada
+    from holerite.matriz import matriz_holerites, estado_da_pessoa, BADGE_ESTADOS; from colaboradores.models import Colaborador, Empresa
+    j, o = set(), set()
+    if f == 'HL27':
+        req = SimpleNamespace(session={}); hs = Holerite.objects.filter(competencia_ano=ano,competencia_mes=mes,colaborador__usuario__isnull=False).prefetch_related('assinatura')
+        j = {(h.colaborador_id,h.pk) for h in hs if not getattr(h,'assinatura',None) and entrega_comprovada(req,h)}  # app/templates/holerite/meus.html:26-35,52-54: disabled inicial, sem assinatura
+        return [resultado(f,k,comp,j,o)]
+    ids, docs = docs_hl(ano,mes)
+    if f == 'HL31':
+        chip = 'sem_ciencia'
+        linhas = [{'k':x,'estado':estado_da_pessoa(x[1],hs,[],hs[0])} for x,hs in docs.items()]
+        alvo = [x for x in linhas if chip in ('todos', x['estado'])]  # app/holerite/views.py:1080
+        j = {x['k'] for x in _filtrar_universal(linhas, {'estado':chip})}
+        return [resultado(f,k,comp,j,{x['k'] for x in alvo})]
+    m = matriz_holerites(ids,[(ano,mes)],Holerite,Colaborador,LoteHolerite,Empresa)
+    j = {x for x,hs in docs.items() if any(not hasattr(h,'assinatura') for h in hs)}
+    if any(sum(x[1]==emp for x in j)!=m[emp,ano,mes]['sem_ciencia'] for emp in ids): raise ValueError
+    for (cid,emp), meus in docs.items():
+        if k == '1/2':
+            desta, outras, empresa_id = meus, [], emp
+            h = desta[0] if desta else None  # app/holerite/views.py:299,306-307
+            estado = estado_da_pessoa(empresa_id, desta, outras, h)
+        else:
+            estado = estado_da_pessoa(emp, meus, [], meus[0])  # app/holerite/matriz.py:262,265
+        chave = 'sem_ciencia'
+        if estado in BADGE_ESTADOS[chave]: o.add((cid,emp))
+    return [resultado(f,k,comp,j,o,ja=ja)]
+def ferias(f, k):
+    from ferias.models import PeriodoAquisitivo, AgendamentoFerias, vencendo
+    j,o,dias = set(),set(),None
+    hoje = timezone.localdate()
+    if f == 'FE08':
+        ags = {(ag.periodo_aquisitivo.colaborador_id,ag.pk):ag for ag in AgendamentoFerias.objects.select_related('periodo_aquisitivo')}
+        j = {x for x,ag in ags.items() if ag.pode_cancelar_em(hoje)}
+        o = {x for x,ag in ags.items() if ag.status == 'agendado'}  # app/templates/ferias/saldo.html:70
+        dias = sum(ags[x].dias for x in j^o)
+    elif f == 'FE07':
+        for vivo in PeriodoAquisitivo.objects.all():
+            x = (vivo.colaborador_id,vivo.pk)
+            if vivo.pode_excluir: j.add(x)
+            ativos = vivo.agendamentos.filter(status__in=['agendado', 'em_gozo', 'concluido']).count()  # app/ferias/services.py:889-890
+            if ativos: continue
+            o.add(x)
+    else:
+        qs = PeriodoAquisitivo.objects.all()
+        j = {(p.colaborador_id,p.pk) for p in qs if vencendo(p,60,hoje)}
+        qs = qs.filter(status='adquirido', data_limite_concessao__lte=hoje + timedelta(days=60))  # app/ferias/views.py:65
+        o = set(qs.values_list('colaborador_id','pk'))
+    return [resultado(f,k,'hoje',j,o,dias=dias)]
+def ap28():
+    from django.db.models import Q; from colaboradores.models import Colaborador
+    from colaboradores.queries import empresas_visiveis; from colaboradores.services.cadastro import pendencias_do_colaborador
+    base = Colaborador.objects.filter(situacao='ativo',isento_ponto=False,empresa__in=empresas_visiveis())
+    sem_cod = base.filter(Q(codigo_dominio__isnull=True) | Q(codigo_dominio=''))  # app/api/views_mensageria.py:1292-1297
+    j = {(c.pk,) for c in base if any(campo=='codigo_folha' for campo,_,_ in pendencias_do_colaborador(c))}
+    return [resultado('AP28','1/3','hoje',j,set(sem_cod.values_list('pk')))]
+def qp():
+    from chamados.models import PerguntaDisputa
+    return PerguntaDisputa.objects.select_related('disputa__colaborador__empresa','disputa__chamado','chamado_destino','celula').prefetch_related('decisoes')
+def chave(q,*extra): return (q.disputa.colaborador_id,q.data_evento,q.pk,*extra)
+def qsaida(f,k,j,o):
+    out = [resultado(f,k,c,{x for x in j if x[1] and a<=x[1]<=b},
+                 {x for x in o if x[1] and a<=x[1]<=b},por_dia=True) for c,a,b in JANELAS]
+    if any(x[1] is None for x in j|o): out.append(f'NAO MEDIDO {f} data_evento_ausente')
+    return out
+def tranca(fn,*args):
+    from django.contrib.auth.models import User; from chamados.juizes import tranca_em_lote,tranca_da_consulta
+    with tranca_em_lote(sistema_pk=User.objects.get(username='sistema').pk), tranca_da_consulta([]): return fn(*args)
+def nc1():
+    from chamados.models import DecisaoPergunta,DisputaSupervisao,CLASSE_A; from chamados.juizes import classificar_resposta_validacao,tranca_da_consulta
+    from chamados.services.validacao import classe_do_lote,LOTE_A; from chamados.services.painel import qs_na_fila
+    from chamados.rotulos import eh_solicitacao; from chamados.catalogo.natureza import MODULOS_DO_ADMIN_VALIDAR
+    from chamados.services.fio import disputas_do_chamado_em_lote
+    chs = [ch.pk for ch in qs_na_fila().select_related('colaborador') if not eh_solicitacao(ch) and ch.modulo_origem not in MODULOS_DO_ADMIN_VALIDAR]
+    ids = {d.pk for d in disputas_do_chamado_em_lote(chs).values()}
+    j,o = set(),set()
+    perguntas = list(qp().filter(disputa_id__in=ids))
+    with tranca_da_consulta(perguntas):
+        for q in DisputaSupervisao.sem_veredito_entre(perguntas):
+            if classe_do_lote(q)[0] == LOTE_A: j.add(chave(q))
+            if DecisaoPergunta.leitura(q).resposta_colab != q.resposta_colab: continue  # app/chamados/management/commands/validar_classe_a.py:39-42,81
+            c = classificar_resposta_validacao(q)
+            k = (c or {}).get('classe') or '(sem hora)'
+            if k == CLASSE_A: o.add(chave(q))
+    return qsaida('NC4','1/3',j,o)
+@lru_cache(None)
+def nc_fila():
+    from chamados.models import PerguntaDisputa; from chamados.juizes import q_respondida_com_texto,perguntas_vivas_em_lote
+    from chamados.services.validacao import fila_validar_classificada; from chamados.services.ordem_perguntas import chave_ordem_pergunta
+    agora = timezone.now(); qs = qp().filter(PerguntaDisputa.q_vivas(),q_respondida_com_texto()).order_by('respondida_em','pk')
+    vivas = perguntas_vivas_em_lote(qs,agora=agora)
+    juiz = fila_validar_classificada(vivas,agora=agora)
+    por = {x['ref']:cls for cls,vs in juiz['por_classe'].items() for x in vs}
+    itens = [{'pergunta_id':p.pk,'classe':por[p.pk]} for p in sorted(vivas,key=chave_ordem_pergunta)]
+    return juiz,itens,{p.pk:p for p in vivas}
+def nc23(n):
+    juiz,itens,ps = nc_fila(); refs = []
+    if n == 2:
+        TETO_LOTE = 200
+        for i in itens:  # mensageria/nucleo/ferramentas.py:197-201,218
+            classe = i.get('classe')
+            if classe == 'a_obvio':
+                ref = i.get('pergunta_id')
+                if ref is not None and ref not in refs: refs.append(ref)
+        refs = refs[:TETO_LOTE]
+    else:
+        a = [i for i in itens if i.get('classe') == 'a_obvio']  # mensageria/nucleo/ferramentas.py:1533,1542
+        refs = [i['pergunta_id'] for i in a]
+    return qsaida('NC4',f'{n}/3',{chave(ps[r]) for r in juiz['refs_lote']},{chave(ps[r]) for r in refs})
+def opcoes_servidas(p):
+    ops = p.opcoes or []
+    if p.tipo_resposta == 'hora':  # app/api/views.py:2517-2520
+        return [o for o in ops if not (isinstance(o, dict) and o.get('valor') == 'OUTRO_MOTIVO')]
+    return ops
+def ap20():
+    from chamados.models import PerguntaDisputa; from chamados.juizes import perguntas_vivas_em_lote
+    from chamados.services.pergunta_no_app import particao_do_app; from chamados.services.disputa_emissao import _resposta_invalida_para
+    qs = qp().filter(PerguntaDisputa.q_vivas(),tipo_resposta='hora',data_evento__range=(JANELAS[0][1],JANELAS[-1][2]))
+    j,o = set(),set()
+    for p in particao_do_app(perguntas_vivas_em_lote(qs,agora=timezone.now()))['pendentes']:
+        servidas = opcoes_servidas(p)
+        for i,op in enumerate(p.opcoes or []):
+            resposta = str(op.get('valor') if isinstance(op,dict) else op).strip()
+            if resposta and _resposta_invalida_para(p,resposta) is None: j.add(chave(p,i))
+            if op in servidas: o.add(chave(p,i))
+    return qsaida('AP20','1/1',j,o)
+def nk25(comp,ano,mes):
+    from folha.models import ExportacaoDominio,ExportacaoDominioParticipante,RubricaCatalogo,RubricaDominio; from folha.rubricas import _catalogo_inequivoco
+    from folha.pdf_export import traduzir_texto
+    regs = list(ExportacaoDominio.objects.filter(ano=ano,mes=mes))
+    if not regs or any(not r.conteudo for r in regs): raise SemTXT
+    participantes = defaultdict(set)
+    for rid,cod,cid in ExportacaoDominioParticipante.objects.filter(arquivo__in=regs).values_list('arquivo_id','codigo_dominio','colaborador_id'):
+        participantes[rid,str(cod).strip().zfill(10)].add(cid)
+    _cat = {}
+    for rc in RubricaCatalogo.objects.all().only('codigo','descricao'): _cat[str(rc.codigo).strip().lstrip('0') or '0'] = rc.descricao
+    rubs = list(RubricaDominio.objects.filter(ativo=True).select_related('catalogo'))
+    juiz,j,o = lru_cache(None)(_catalogo_inequivoco),set(),set()
+    for reg in regs:
+        mapa = {str(r.codigo_fopag).zfill(4):r for r in reversed(rubs) if r.empresa_id is None}
+        mapa.update({str(r.codigo_fopag).zfill(4):r for r in rubs if r.empresa_id==reg.empresa_id})
+        for p in traduzir_texto(reg.conteudo,reg.empresa_id,nomes_por_codigo={})['colaboradores']:
+            for item in p['rubricas']:
+                r = mapa.get(item['rubrica'])
+                if r is None or r.catalogo_id: continue  # app/folha/pdf_export.py:91-93,95-101 (ramo sem FK)
+                desc = _cat.get(str(r.codigo_fopag).strip().lstrip('0') or '0', '')
+                cat = juiz((r.codigo_fopag or '').strip())
+                ids = participantes[reg.pk,p['matricula']]
+                if len(ids)!=1: raise SemParticipante
+                x = (next(iter(ids)),reg.pk,item['rubrica'])
+                if cat: j.add((*x,cat.descricao))
+                if desc: o.add((*x,desc))
+    return [resultado('NK25','1/1',comp,j,o)]
+def nk31():
+    from colaboradores.models import Colaborador; from core.services.aplicacao_convencao import listar
+    from core.regua_cct import _aplicacao_vigente; from escala.alimentacao import vinculos_dos_dias
+    hoje,por_nivel = timezone.localdate(),{}
+    for linha in listar():  # app/core/services/aplicacao_convencao.py:60-64
+        if not linha.ativo: continue
+        por_nivel.setdefault((linha.empresa_id,linha.praca_id),[]).append(linha)
+    grupos = {k: v for k, v in por_nivel.items() if len(v) > 1}
+    j,o = set(),set(); cs = list(Colaborador.objects.filter(situacao='ativo').values_list('pk','empresa_id'))
+    vinc = vinculos_dos_dias((cid,hoje) for cid,emp in cs)
+    for emp,praca in grupos:
+        _,motivo = _aplicacao_vigente(emp,praca,hoje)
+        nivel = 'praca' if praca else 'empresa'
+        membros = {(cid,emp,praca) for cid,e in cs if e==emp and (praca is None or getattr(getattr(vinc[cid,hoje],'posto',None),'praca_id',None)==praca)}
+        o.update(membros)
+        if motivo == 'empate:'+nivel: j.update(membros)
+    return [resultado('NK31','1/1','hoje',j,o)]
+def vt(n):
+    from colaboradores.models import LinhaTransporte,dias_uteis_do_mes
+    hoje,grupos = timezone.localdate(),defaultdict(list)
+    for lt in LinhaTransporte.objects.filter(ativa=True): grupos[lt.colaborador_id].append(lt)
+    j,o = set(),set()
+    with patch('colaboradores.models.dias_uteis_do_mes',lru_cache(None)(dias_uteis_do_mes)) as dias_do_mes:
+        dias_uteis = dias_do_mes(hoje.year,hoje.month)
+        for cid,qs_lt in grupos.items():
+            if n==1:
+                custo_vt = sum(float(lt.valor_passagem) * lt.viagens_dia * dias_uteis for lt in qs_lt)  # app/inteligencia/views.py:168 (subtotal por pessoa)
+                j.add((cid,sum(lt.custo_mensal for lt in qs_lt)))
+                o.add((cid,custo_vt))
+            else:
+                for lt in qs_lt:
+                    custo = float(lt.valor_passagem) * lt.viagens_dia * dias_uteis  # app/inteligencia/views.py:475
+                    j.add((cid,lt.pk,lt.custo_mensal))
+                    o.add((cid,lt.pk,custo))
+    return [resultado('IN07',f'{n}/4','hoje',j,o)]
+def principal():
+    global LIMITE
+    LIMITE = time.mon
+
+[truncado em 20000 de 24519 caracteres]
+
+## 31/12 08:12 · sessao 5399afb8f1d7 · O280 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 3 | proximo: executar suite, RED-CERTO e prova do dinheiro | onde: app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:562
+
+### Os três contratos
+
+**1. Cadastro — aprovado.** A resposta agora depende exclusivamente do retorno de `vinculo_do_dia`. Geradora ausente, geradora vencida e ausência de vínculo vigente convergem para `None`, conforme a regra E1. A causa escrita é `sem vinculo no dia`. (`app/escala/alimentacao.py:289-306`, `app/ponto/calculador/cadastro.py:40-57`)
+
+- A busca encontrou somente o comando de comparação consumindo `CadastroDia.causas` fora dos testes. Ele imprime a tupla integralmente. (`app/ponto/management/commands/diff_calculador.py:79`)
+- As expressões antigas encontradas no `supra_juiz` são mensagens próprias desse classificador. (`app/ponto/supra_juiz.py:300-309`)
+- Há exatamente uma causa referente à ausência de vínculo. Outras dívidas independentes, como ausência de regime trabalhista, ainda podem coexistir na tupla. (`app/ponto/calculador/cadastro.py:55-65`, `:86`)
+
+**2. Selo da recusa envelhecida — aprovado.** A permissão identifica arquivo, classe, função e expressão por igualdade da AST. A entrada do motor atual conserva seus requisitos. (`app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:519-524`, `:554-558`)
+
+Um terceiro leitor direto no mesmo arquivo cai em `_crus`. Repetir a chamada permitida dentro da própria função também falha pela cardinalidade exigida em `assertCountEqual`. (`app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:559-562`)
+
+**3. Carregador de decisões — predicados equivalentes.** Ambos consultam `vigentes()` em união com `origem=SISTEMA, estado=NAO`, incluindo as recusas envelhecidas. (`app/ponto/motor_calculo_v2.py:1671-1676`, `app/ponto/calculador/dia_e_pares.py:88-90`)
+
+O motor atual monta o mapa por dia do colaborador. O novo monta mapas por colaborador e dia dentro do período solicitado. A unicidade da decisão é garantida pelo modelo. Ambos distinguem consulta vazia de consulta indisponível. (`app/ponto/models.py:1414`, `app/ponto/motor_calculo_v2.py:1673-1678`, `app/ponto/calculador/dia_e_pares.py:85-99`)
+
+### Casos 13 e 19
+
+**Aprovados pela regra.**
+
+- Caso 13 — a geradora vencida devolve `None`, conforme E1. (`app/escala/alimentacao.py:292-303`, `app/ponto/tests/test_v3_cadastro_por_dia.py:36`)
+- Caso 19 — nenhum vínculo cobre a data situada entre as duas vigências. (`app/escala/alimentacao.py:230-232`, `:305-306`, `app/ponto/tests/test_v3_cadastro_por_dia.py:41`)
+
+Nos dois casos foram preservados os 240 minutos realizados, o previsto zero e a exigência de uma causa. O teste verifica a cardinalidade e a presença da frase por substring. (`app/ponto/tests/test_v3_cadastro_por_dia.py:36`, `:41`, `:69-70`)
+
+### Teto e escopo
+
+| Categoria | Inseridas | Removidas | Teto de inserções |
+|---|---:|---:|---:|
+| Produto | 1 | 6 | 5 |
+| Testes | 17 | 12 | 20 | [nao verificado]
+
+O patch fornecido respeita o teto pela contagem de inserções e contempla somente os três arquivos autorizados. (`app/ponto/calculador/cadastro.py:57`, `app/ponto/tests/test_v3_cadastro_por_dia.py:36`, `:41`, `app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:509-562`)
+
+A cópia disponível não possui metadados Git acessíveis. Hash, ausência de alterações adicionais na cópia e `git diff --check` [nao verificado].
+
+### Fila — três defeitos ou lacunas anteriores a esta volta
+
+1. **Folga com escala incerta.** O novo calculador bloqueia o dia inteiro, enquanto o motor atual preserva as horas trabalhadas nessa situação. A própria bateria nova espera 240 minutos bloqueados. (`app/ponto/calculador/pausa_janela.py:71`, `:111`, `app/ponto/motor_calculo_v2.py:1723-1728`, `app/ponto/tests/test_o280_bateria_da_lei.py:6657`, `:6753`)
+
+2. **Classificação ausente no comando de comparação.** O comando não fornece `classificacao`. Assim, um feriado elegível pode perder a liberação da L-097 por falta da informação de certeza. A bateria dessa regra injeta diretamente a classificação. (`app/ponto/management/commands/diff_calculador.py:80`, `app/ponto/calculador/pausa_janela.py:56-72`, `app/ponto/tests/test_o280_bateria_da_lei.py:6721`)
+
+3. **Cobertura funcional da recusa envelhecida.** O selo comprova a presença da chamada permitida, mas não que seu resultado componha efetivamente o mapa. O teste do carregador verifica uma autorização vigente. Os casos de recusa na bateria recebem decisões já montadas. (`app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:554-562`, `app/ponto/tests/test_o280_bateria_da_lei.py:6604-6613`, `:6718`)
+
+Ocorrência dos dois primeiros defeitos em batidas reais e sobrevivência dos mutantes à suíte inteira [nao verificado]. [nao verificado]
+
+**Certificação pendente:** suíte inteira, cinco plantios RED e igualdade do dinheiro nas quatro competências [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0
+
+## 31/12 08:11 · sessao acf023cdf437 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e conferir teto bruto | onde: app/chamados/tests/test_smoke_central_limpa.py:216
+
+Cura escrita na cópia, com `git diff --check HEAD` verde. Suíte, RED-CERTO, mutantes e provas de navegador [nao verificado]. [nao verificado]
+
+### Cortes atendidos
+
+| Corte | Implementação |
+|---|---|
+| V-1 | O servidor soma as duas escritas de leitura e carimba o resultado antes de renderizar. `app/chamados/views.py:1047` |
+| V-2 | A paginação conta as pessoas não lidas e acrescenta as retidas na ordem existente. `app/chamados/services/painel.py:503` |
+| V-3 | Últimos 100 IDs, com reabertura movendo a pessoa para o fim. `app/chamados/views.py:863`, `app/templates/chamados/painel_gestao.html:528` |
+| V-4 | Escritores originais da Detalhada restaurados, inclusive a guarda do placar existente no pai da base. `app/templates/chamados/painel_gestao.html:371`, `:422` |
+| V-5 | Dublê com `QueryDict` e `re`. `app/core/tests/test_selo_volta_ao_contexto.py:358` |
+| V-6 | Retirados `fotoPendente`, `naoLido`, `anterior` e `foto` da abertura. `app/templates/chamados/painel_gestao.html:297`, `:312` |
+| V-7 | Relógio avança explicitamente após cada resposta da prova de decisão. A afirmação original permanece. `app/chamados/tests/test_smoke_central_limpa.py:279`, `:301` |
+
+A causa exata do vermelho anterior em V-7 permanece [nao verificado].
+
+### Corridas da V-1
+
+Resultados esperados pela implementação, com execução [nao verificado].
+
+| Sequência | Número a cada passo |
+|---|---|
+| A e B não lidas, B responde primeiro, A responde depois | 2 → 1 → 0 |
+| Fotografia anterior entregue após ambas as leituras | 0 → 0 |
+| Fotografia posterior com mensagem nova | 0 → 1 |
+| Outra aba lê A, placar atualizado, A aberta nesta aba | 2 → 1 → 1 |
+| Mensagem nova com B já aberta, placar atualizado, reabertura | 0 → 1 → 0 |
+| Abertura falha com uma pessoa não lida | 1 → 1 |
+
+Provas em `app/chamados/tests/test_smoke_central_limpa.py:234-257`.
+
+### Teto contra a BASE
+
+Medido com `git diff --numstat HEAD`.
+
+| Arquivo | Entram | Saem | Saldo |
+|---|---:|---:|---:|
+| `services/painel.py` | 5 | 3 | +2 |
+| `views.py` | 8 | 7 | +1 |
+| `painel_gestao.html` | 21 | 24 | −3 |
+| **Produto** | **34** | **34** | **0** |
+| `test_central_rapida.py` | 7 | 20 | −13 |
+| `test_smoke_central_limpa.py` | 41 | 30 | +11 |
+| `test_selo_volta_ao_contexto.py` | 4 | 2 | +2 |
+| **Testes** | **52** | **52** | **0** | [nao verificado]
+
+O saldo solicitado fecha. A contagem bruta contra o pai da base, também conferida, resulta em **81 linhas de produto e 163 de teste adicionadas**. O teto bruto precisa de conferência pelo Code. [nao verificado]
+
+### Oito defeitos para plantar
+
+Quedas previstas, com execução [nao verificado].
+
+| # | Trecho literal → troca | Prova que deve cair |
+|---:|---|---|
+| 1 | `lidas + aberturas_lidas > 0` → `False` | `test_abertos_so_no_resumo_mensagens_e_no_recorte`, `views.py:1047` |
+| 2 | `'X-Fio-Lido-Em'` carimbado em `cabecalhos_leitura` → carimbar após `resposta_render` | `test_abertos_so_no_resumo_mensagens_e_no_recorte`, `views.py:1108` |
+| 3 | `if (!leu) return;` → apagar | `test_leituras_em_ordem_inversa_e_fotografias`, `painel_gestao.html:317` |
+| 4 | `(!fe.dataset.urgencia \|\| limpou)` → `limpou` | `test_leituras_em_ordem_inversa_e_fotografias`, `painel_gestao.html:319` |
+| 5 | `Paginator([g for g in lista if g['cid'] not in retidos or g['cid'] in base['pessoas_nao_lidas']], 25)` → `Paginator(lista, 25)` | `test_decisoes_restauram_retencao_e_marca`, `services/painel.py:504` |
+| 6 | `reversed(request.GET.getlist('abertos'))` → `request.GET.getlist('abertos')` | `test_abertos_so_no_resumo_mensagens_e_no_recorte`, `views.py:863` |
+| 7 | `.slice(-100)` → `.slice(0,100)` | `test_decisoes_restauram_retencao_e_marca`, `painel_gestao.html:301` |
+| 8 | Encaminhar Mensagens da Detalhada a `fotografiaMensagens` nos dois escritores, retirando as condições de modo das linhas 371 e 422 | `test_lavrado_velho_so_atualiza_equipe`, `painel_gestao.html:371` |
+
+A prova simples R4 foi substituída pelos casos de duas abas e reabertura. A prova de troca de página e pílula foi incorporada à decisão com 26 pessoas. `app/chamados/tests/test_smoke_central_limpa.py:243`, `:290-298`.
+
+**LEI-AKITA:** origem=`app/chamados/views.py:1036`, testemunha=quantidade marcada pelos escritores existentes, RED=`app/chamados/tests/test_smoke_central_limpa.py:216`, quem-mais-le=gaveta, placar e Raio-X, juízes novos=0, padrão=Single Source of Truth.
+
+**AVISO AO RONALD:** caso de origem a 1920, diferença de até 2 px e certificação das provas [nao verificado]. B4 permanece registrado em `app/docs/BACKLOG.md:3595`, fora do escopo autorizado desta volta.
+
+**PERGUNTAS DE LEI: 0.**
 
 ## 31/12 08:08 · sessao b16ddce79f52 · O280 · construtor · origem=Code
 
@@ -757,223 +1165,4 @@ Execução da suíte, RED e mutantes [nao verificado]. [nao verificado]
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 07:52 · sessao 9c1bd399bbab · O280 · leitura · origem=Code
-
-RESUMO: achado | proximo: curar F1/F2 e fechar a permissao nominal de F3 | onde: app/ponto/calculador/cadastro.py:57
-
-## F1 e F2 — Fatia 4
-
-**Basta `sem vinculo no dia`.** O único consumidor de produção encontrado para `CadastroDia.causas` é o comando de diagnóstico `diff_calculador`, que imprime a tupla. Nenhuma decisão depende dessas distinções. (app/ponto/management/commands/diff_calculador.py:77-79)
-
-A bateria distingue geradora vencida no caso 13 e buraco entre vínculos no caso 19. Ambos já exigem vínculo ausente, previsto zero e uma causa de cadastro. Geradora ausente sequer tem expectativa própria. (app/ponto/tests/test_v3_cadastro_por_dia.py:36,41,69-70)
-
-A juíza devolve `None` para geradora ausente, vencida ou inexistência de vínculo válido. Essa resposta basta ao leitor. (app/escala/alimentacao.py:299-306)
-
-**Diff conjunto mínimo — app/ponto/calculador/cadastro.py, linhas originais 57-62:**
-
-```diff
--57                ger = getattr(cel, 'escala_geradora_id', None)
--58                if ger:
--59                    causas.append('geradora fora da vigencia' if any(v.pk == ger for v in vs) else 'geradora ausente')
--60                else:
--61                    buraco = any(v.data_fim and v.data_fim < dia for v in vs) and any(v.data_inicio and v.data_inicio > dia for v in vs)
--62                    causas.append('buraco entre vinculos' if buraco else 'sem vinculo no dia')
-+57                causas.append('sem vinculo no dia')
-```
-
-- F1, segunda opção — acrescentar motivo à resposta da juíza existente. Perde porque ampliaria seu contrato sem necessidade demonstrada. (app/escala/alimentacao.py:248-249,299-306)
-- F2, segunda opção — centralizar o diagnóstico de buraco na autoridade de vigência. Perde porque cobertura e geometria do buraco são perguntas distintas. (app/escala/alimentacao.py:230-232)
-- `TOMADORES`, `COPIAS` e `PENDENTES` continuam vazios. (app/escala/tests/test_contract_juiz_escala.py:70-84; app/core/censo_pergunta2.py:37; app/core/juizes.py:1391)
-
-## F3 — Fatia 3
-
-A porta existente não oferece a leitura necessária. `_vigente` consulta uma linha vigente e `dias_sem_decisao_vigente` devolve datas de decisões envelhecidas, sem distinguir sua origem. (app/ponto/portas/he.py:132-157)
-
-Usar somente `vigentes()` perderia o bloqueio financeiro da recusa envelhecida do sistema, inclusive na projeção. (app/ponto/models.py:1320-1324; app/ponto/motor_calculo_v2.py:1669-1675; app/ponto/calculador/pausa_janela.py:70-72)
-
-**A exceção material da L-097 é a mesma.** O carregador V3 já tem o predicado correto. A cura mínima é admitir nominalmente os dois carregadores, exigindo exatamente uma ocorrência do predicado original em cada um. Isso acrescenta uma permissão estrutural que o selo atual limita expressamente a um sítio. (app/ponto/calculador/dia_e_pares.py:88; app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:511,549-557)
-
-**Diff proposto, condicionado ao aval dessa segunda entrada — app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:**
-
-```diff
--509 ... o carregador lê a recusa envelhecida do sistema.
-+509 ... os carregadores leem a recusa envelhecida do sistema.
--511 A lista tem uma entrada pelo efeito financeiro da L-097. Fora dela, do modelo e da porta,
-+511 A lista tem duas entradas pelo mesmo efeito financeiro da L-097. Fora delas, do modelo e da porta,
--518        _permitido = ast.dump(ast.parse(
--519            '_DHE.objects.filter(origem=_DHE.ORIGEM_SISTEMA, estado=_DHE.NAO)', mode='eval').body)
-+518        _permitidos = {
-+519            ('ponto/motor_calculo_v2.py', 'MotorBase', '_carregar_decisoes_he'):
-+520                '_DHE.objects.filter(origem=_DHE.ORIGEM_SISTEMA, estado=_DHE.NAO)',
-+521            ('ponto/calculador/dia_e_pares.py', None, 'carga_dia_e_pares'):
-+522                'DecisaoHE.objects.filter(origem=DecisaoHE.ORIGEM_SISTEMA, estado=DecisaoHE.NAO)',
-+523        }
--549                if (_rel == 'ponto/motor_calculo_v2.py' and isinstance(_dono, ast.FunctionDef)
--550                        and _dono.name == '_carregar_decisoes_he' and isinstance(_classe, ast.ClassDef)
--551                        and _classe.name == 'MotorBase' and isinstance(_chamada, ast.Call)
--552                        and ast.dump(_chamada) == _permitido):
--553                    _excecoes.append(_no.lineno)
-+                    _sitio = (_rel, getattr(_classe, 'name', None), getattr(_dono, 'name', None))
-+                    if (_sitio in _permitidos and isinstance(_dono, ast.FunctionDef)
-+                            and isinstance(_classe, (ast.ClassDef, ast.Module)) and isinstance(_chamada, ast.Call)
-+                            and ast.dump(_chamada) == ast.dump(ast.parse(_permitidos[_sitio], mode='eval').body)):
-+                        _excecoes.append(_sitio)
--557        self.assertEqual(1, len(_excecoes), 'a lista admite um leitor da recusa envelhecida no carregador')
-+           self.assertCountEqual(_excecoes, list(_permitidos), 'uma leitura exata por carregador da L-097')
-```
-
-Segunda opção — criar uma leitura na porta `he.py`. Perde porque conservaria o predicado duplicado com o V2 congelado e esconderia o segundo sítio do censo, que exclui a porta inteira. (app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:526; app/docs/CORTES.md:3902)
-
-## Testes que mudam de afirmação [nao verificado]
-
-- `test_v3_cadastro_por_dia.py:36`, caso 13 — `'geradora fora da vigencia'` → `'sem vinculo no dia'`.
-- `test_v3_cadastro_por_dia.py:41`, caso 19 — `'buraco entre vinculos'` → `'sem vinculo no dia'`.
-- A asserção que exige exatamente uma causa permanece integral. (app/ponto/tests/test_v3_cadastro_por_dia.py:70)
-- F3 — uma ocorrência admitida → uma ocorrência exata em cada carregador nominal, preservando `_crus == []`. (app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:556-557)
-
-## Conta do diff proposto
-
-| Fatia | Produto entra/sai | Teste entra/sai | [nao verificado]
-|---|---:|---:|
-| 4 — F1/F2 | +1 / −6 | +2 / −2 |
-| 3 — F3 | +0 / −0 | +14 / −10 |
-
-Contagem pelos trechos acima. Tetos complementares de 25/40 para a fatia 4 e 15/30 para a fatia 3 constam do corte posterior. (app/docs/CORTES.md:4527,4530)
-
-## Outros contratos e defeitos plantados
-
-O selo `test_MORDE_porta_de_dia_e_pares_exclusiva_da_v3` acende se a solução recorrer ao carregador V2, inclusive por referência textual ao módulo. (app/ponto/tests/test_s5b_porta_unica.py:49-54)
-
-| Plantio | Troca literal | Teste que deve cair | [nao verificado]
-|---|---|---|
-| F1 | Restaurar linhas 57-59 originais | `test_o_censo_que_IMPEDE_a_declaracao_e_MEDIDO_a_cada_run` (app/escala/tests/test_contract_juiz_escala.py:223-245) |
-| F2 | Restaurar `buraco = any(...) and any(...)` original | `test_o_censo_e_a_lista_congelada_nos_dois_sentidos` (app/escala/tests/test_contract_juiz_escala.py:373-384) |
-| F3 | `estado=DecisaoHE.NAO` → `estado=DecisaoHE.AUTORIZADO` | Selo de leitores (app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:549-557) |
-| F3 | Retirar `\| DecisaoHE.objects.filter(...)` | Mesmo selo, por ausência do sítio obrigatório. |
-| F3 | Retirar `DecisaoHE.objects.vigentes() \|` | `test_carga_lote_um_e_trinta` (app/ponto/tests/test_o280_bateria_da_lei.py:6604-6613) |
-
-## Palavra do Ronald
-
-**1 pergunta de autorização estrutural.** Recomendo autorizar exclusivamente a segunda entrada nominal da exceção financeira existente. O aval autoriza a fatia 3, mas não explicita ampliar aquele selo de um para dois leitores. (app/docs/CORTES.md:3899,3906,3908)
-
-Nenhuma lei de cálculo nova é necessária. F1/F2 podem seguir independentemente. (app/docs/CORTES.md:3903)
-
-Zero arquivos alterados nesta leitura. Suite após cura, plantios e igualdade efetiva dos valores pagos nas quatro competências **[nao verificado]**. [nao verificado]
-
-## 31/12 07:52 · sessao d6a6d99bcdf1 · VINCULAR-UI · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar o teste | onde: app/colaboradores/tests/test_fase_12x36_tela.py:589
-
-- Dublê de `PushSubscription.objects.filter` acrescentado. Diff de +1 linha, produto intacto e afirmações preservadas (`app/colaboradores/tests/test_fase_12x36_tela.py:589`).
-- Mutante descrito: remover o dublê acrescentado, expondo a consulta responsável pelo RED fornecido (`app/colaboradores/views.py:495`).
-
-Resultado da execução: [nao verificado].
-
-## 31/12 07:51 · sessao 5302035c7a0d · O280 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar os RED e mutantes | onde: app/ponto/calculador/pontualidade.py:78
-
-**O280, fatia 5 construída na cópia.** A porta nova publica atraso, saída antecipada, tolerância, créditos utilizados, trabalho real, teto e causas de pendência. `app/ponto/calculador/pontualidade.py:78–143`
-
-## Teto
-
-| Arquivo | Linhas que entram |
-|---|---:|
-| `pontualidade.py` | 143 |
-| `pausa_janela.py` | 15 |
-| `cadastro.py` | 5 |
-| `dia_e_pares.py` | 8 |
-| `diff_calculador.py` | 9 |
-| **Produto** | **180/180** |
-| `test_o280_bateria_da_lei.py` | 175 |
-| `test_s5b_porta_unica.py` | 21 |
-| `test_v3_cadastro_por_dia.py` | 4 |
-| **Teste** | **200/200** | [nao verificado]
-
-Contagem por `git diff --numstat HEAD`, acrescida das 143 linhas do arquivo novo, ainda não rastreado. Os oito arquivos passaram pela leitura sintática AST.
-
-## Decisões
-
-| Decisão | Entrega |
-|---|---|
-| P-1 | Porta exclusiva chamada pelo DIFF. `app/ponto/management/commands/diff_calculador.py:79–90` |
-| P-2 | Tolerância vigente por marcação e dia, com valores vazios ou zero remetidos à `REGUA_LEGAL`. `app/ponto/calculador/pontualidade.py:123–128` |
-| P-3 | Marcos encadeados pelo dia julgado, pontas externas e turno partido. `app/ponto/calculador/pontualidade.py:46–71,110` |
-| P-4 | Ausência integral, deduplicação, tolerância, união das coberturas, teto e crédito próprio. `app/ponto/calculador/pontualidade.py:80–142` |
-| P-5 | Entrada diurna bloqueada retirada do trabalho publicado, com o real preservado para o teto. `app/ponto/calculador/pausa_janela.py:115–126,143–147` |
-| P-6 | Classificação encaminhada e certeza consultada pela autoridade existente. `app/ponto/calculador/dia_e_pares.py:100–105` |
-| P-7 | Descontos indeterminados acompanhados da causa. `app/ponto/calculador/pontualidade.py:94–120` |
-| P-8 | Crédito limitado ao próprio dia. `app/ponto/calculador/pontualidade.py:141` |
-| P-9 | Reuso das autoridades existentes de vínculo, ausência, marcos e formação dos pares. `app/ponto/calculador/pontualidade.py:5–14` |
-| P-10 | Pendência quando falta atribuição normal/folga por bloco. `app/ponto/calculador/pontualidade.py:114–117` |
-| P-11 | B07, B14 e B15 com as correções da conferência. `app/ponto/tests/test_o280_bateria_da_lei.py:6861,6894,6900` |
-| P-12 | Selo da exclusividade, inclusive chamadas internas e apelidos de importação. `app/ponto/tests/test_s5b_porta_unica.py:76–95` |
-
-## RED-CERTO
-
-Os B01–B20 encontram a porta ausente na BASE em `app/ponto/tests/test_o280_bateria_da_lei.py:94,6797`. Os resultados abaixo são os gabaritos escritos nos testes. Execução [nao verificado].
-
-| Caso | Resultado esperado (atraso / antecipada) | Teste em `app/ponto/tests/test_o280_bateria_da_lei.py` |
-|---|---|---|
-| B01 | 0 / 0 | :6839 |
-| B02 | 6 / 0 | :6839 |
-| B03 | 0 / 0 | :6839 |
-| B04 | 6 / 5 | :6839 |
-| B05 | 6 / 0 em 31/12 | :6839 |
-| B06 | 6 / 0 e 0 / 0 após troca | :6854 |
-| B07 | 9 / 0, real 441, teto 39 | :6861 |
-| B08 | 1 e 6 minutos indeterminados; 7 minutos dão 0 / 233 | :6865 |
-| B09 | 2 / 10 | :6873 |
-| B10 | 0 / 0, autorizado ou sem autorização | :6879 |
-| B11 | 0 / 15, real 465, trabalho 445 | :6879 |
-| B12 | Indeterminado por aberto | :6888 |
-| B13 | Indeterminado pela L-084, conforme P-7 | :6888 |
-| B14 | 0 / 0, teto zero | :6894 |
-| B15 | 0 / 0, trabalho 450, parcela descoberta 30 | :6900 |
-| B16 | 30 / 0 | :6900 |
-| B17 | 240 / 0 | :6906 |
-| B18 | 0 / 0 | :6906 |
-| B19 | 0 / 240 | :6912 |
-| B20 | 12 / 7 | :6894 |
-
-**RED adicionais**
-
-- Caso 08. Na BASE, trabalho 540 contra os 520 exigidos. `app/ponto/tests/test_o280_bateria_da_lei.py:6664,6762`
-- Classificação. Na BASE, falta a consulta da escala certa e permanece a causa de classificação indisponível. `app/ponto/tests/test_o280_bateria_da_lei.py:6623–6628`
-- Exclusividade e repasse da classificação. `app/ponto/tests/test_s5b_porta_unica.py:76–95`
-- Carga dos créditos com uma e 30 pessoas. `app/ponto/tests/test_o280_bateria_da_lei.py:6630`
-- Transporte da tolerância e elegibilidade da pausa por duração. `app/ponto/tests/test_v3_cadastro_por_dia.py:43,73`
-- Idempotência, conservação do total e independência do previsto de outro dia. `app/ponto/tests/test_o280_bateria_da_lei.py:6830–6838`
-
-## Dez defeitos para plantar
-
-Todos os mutantes abaixo estão descritos para execução pelo Code. Captura efetiva [nao verificado].
-
-| Nº | Arquivo e trecho literal | Troca do mutante | Caso que deve cair |
-|---:|---|---|---|
-| 1 | `app/ponto/calculador/pontualidade.py:123` — `REGUA_LEGAL[k]` | Substituir pelos padrões 10/20. | B02 |
-| 2 | `app/ponto/calculador/pontualidade.py:125` — `and sum(magnitudes) <= td` | Remover a condição diária. | B04 |
-| 3 | `app/ponto/calculador/pontualidade.py:128` — `_minutos(a, z)` | Usar `max(0, _minutos(a, z)-tm)` na soma das pontas. | B02 |
-| 4 | `app/ponto/calculador/pontualidade.py:110` — `cadeia_do_dia(dia, c.marcos, c.pausas)` | Ancorar pelo dia civil da entrada do último par. | B05 |
-| 5 | `app/ponto/calculador/pontualidade.py:89` — `cadastros_por_dia.get(dia)` | Ler sempre o primeiro cadastro do recorte. | B06 |
-| 6 | `app/ponto/calculador/pausa_janela.py:100` — `_unir(fechados + list(menores))` | Usar diretamente `fechados + list(menores)`, duplicando o trabalho. | B07, teto zero |
-| 7 | `app/ponto/calculador/pontualidade.py:100` — `TETO_RETRATACAO_SEG` | Substituir pelo piso de formação `DURACAO_ECO_SEG`. | B08 |
-| 8 | `app/ponto/calculador/pontualidade.py:80` — `_unir(...)` | Somar os períodos sem união. Alternativamente, inverter `tem_ponta(a)` na carga. | B09 e carga de créditos |
-| 9 | `app/ponto/calculador/pontualidade.py:136` — `previsto-real` | Usar `previsto-trabalho` ou descontar novamente `fora_entrada` do déficit. | B11 |
-| 10 | `app/ponto/calculador/pontualidade.py:135` — `previsto -= duracao` | Remover a dedução. | B14 |
-
-## Pendências para certificação
-
-1. **Certeza da escala em lote.** A carga de créditos tem teste de quantidade fixa de consultas. A autoridade `escala_certa_no_dia` ainda consulta vínculo por dia e assinaturas por pessoa e competência. Falta cumprir a mesma propriedade de lote para a classificação. `app/escala/services/escala_certa.py:31–51`
-
-2. **Dia misto.** A atribuição normal/folga individual por bloco continua indisponível. Foi aplicada a pendência conservadora prevista em P-10. `app/ponto/calculador/pontualidade.py:114–117`
-
-3. **Certificação.** Suíte, execução dos RED, mutantes e verificação do dinheiro ficam com o Code e o opus. [nao verificado] [nao verificado]
-
-Diff entregue na cópia, sem commit. [nao verificado]
-
-**LEI-AKITA:** origem=app/ponto/calculador/pontualidade.py:78, testemunha=dia e pares julgados, pausa, janela e cadastro, RED=test_o280_bateria_da_lei.py:6794, quem-mais-le=diff_calculador.py:88, juizes novos=0, padrao=Single Source of Truth.
-
-**PERGUNTAS DE LEI: 0**
-
-_2454 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2457 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -31548,3 +31548,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:07 colhido CENTRAL-DE-ACAO-LISTA-F5 fio40/perfil_ml1/r.rc (08:06 rc=0) -- perfil por função de 14 conversas pesadas, para escolher o próximo corte
 - 08:08 colhido VINCULAR-UI construtor_linha/r.rc (08:07 rc=0) -- a linha do Vincular construída, 65 de 88 e 126 de 126; vai para o commit, a prova e as fotos
 - 08:08 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: cortes 2, 3 e 4 da conversa em 1 segundo -> Codex construtor (construtor_ml2)
+- 08:09 colhido O280 construtor_c3/r.rc (08:08 rc=0) -- os três contratos curados, 1 linha de produto e 17 de teste; fatias 4 e 3 refeitas em dois commits, prova e dinheiro na frente
+- 08:10 DESPACHO O280: as fatias 3 e 4 com os três contratos -> Codex verificador (verif_c3); prova na pista (r_c3) e dinheiro na sombra (c3) correndo
+- 08:11 medida O280, fatia 5: encaixada sobre as fatias 3 e 4 novas sem conflito, commit 8ab5c957c5 (refs/rescaldo/o280-f5c); prova com dez defeitos entra na pista depois da das duas
+- 08:11 medida VINCULAR-UI peça 1, a linha: commit 87fa53e507 sobre o conserto do aplicativo, 65 de 90 e 126 de 130, mão dupla; prova com oito defeitos (r_linha) e fotos (foto_linha) na pista
