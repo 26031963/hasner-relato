@@ -31646,3 +31646,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 09:19 DESPACHO O280: leitura da fatia 7 -> Codex verificador, atrás da largada da bateria do comboio (verif_f7)
 - 09:20 colhido CENTRAL-DE-ACAO-LISTA-F5 c65f/arma.rc (09:20 rc=0) -- bateria dos 149 selos e pouso do comboio das telas largados, topo 6a2e9632af; nenhum commit na main até ela acabar
 - 09:24 colhido CENTRAL-DE-ACAO-LISTA-F5 r_ml5/r.rc (09:24 rc=0) -- conversa em 1 segundo depois da volta: 1.971 testes verdes e 22 defeitos pegos em 22
+- 09:31 fila da leitura da conversa em 1 segundo registrada no BACKLOG (CENTRAL-CONVERSA-FILA, 5 itens); pedido da volta 3 da pílula Mensagens escrito em construtor_lugar3, sem largar, espera a palavra do Ronald
