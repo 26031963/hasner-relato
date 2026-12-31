@@ -1,7 +1,82 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 01:47** · publicado em **31/12/2026 01:47** (UTC-3)
+> Ultima resposta processada: **31/12/2026 01:53** · publicado em **31/12/2026 01:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 01:53 · sessao 8764378c6f20 · NUNCA-BATEU-NA-FOLHA · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 2 | proximo: restringir a empresa escolhida ao universo visível | onde: app/folha/views_retrato.py:169
+
+## 1. B1 e B2
+
+**B1 — Ainda bloqueia.** A volta fechou a consulta da C5 às empresas invisíveis, mas deixou um caminho para publicar a marca numa foto de empresa invisível.
+
+- A pessoa foi transferida de A para B, conservando temporariamente sua linha na foto de A. `app/colaboradores/views.py:1681-1682`
+- A torna-se inativa. `app/colaboradores/views.py:600,640`
+- A URL ou preferência ainda seleciona A diretamente, fora de `empresas_visiveis()`. `app/folha/views_retrato.py:162-174`
+- A foto de A entra na lista e recebe a cobertura C5 da empresa B, que continua visível. A marca cruza pelo identificador da pessoa. `app/folha/views_retrato.py:203-210`; `app/folha/retrato_folha.py:524-528`
+
+Esse caminho permanece aberto pela volta. Ocorrência em produção [nao verificado].
+
+**B2 — Curado.** Com A escolhida ou Todas, a mesma linha coberta pela C5 diz Admin. O teste passou a exigir precisamente isso. `app/folha/views_retrato.py:210`; `app/folha/tests/test_gestao_folha.py:151-159`
+
+A gaveta procura a foto de B. Se a pessoa ainda consta exclusivamente na foto de A, o bloco **O que fazer** não aparece. Não publica um responsável contraditório. É comportamento anterior, expressamente coberto pelo contrato da gaveta. `app/colaboradores/views.py:1217-1224`; `app/templates/colaboradores/partials/painel_colaborador.html:26`; `app/colaboradores/tests/test_retrato_no_drawer.py:239-256`
+
+## 2. Custo da leitura
+
+Com quatro empresas visíveis e pelo menos uma candidata:
+
+| Operação | Consultas adicionais |
+|---|---:|
+| Empresas | 1 |
+| Células | 4 |
+| Desligados em lote | Até 4 |
+| **Total C5** | **Até 9** |
+
+São até **6 consultas a mais** em relação à leitura de uma única empresa. O aumento pesa especialmente na Folha com empresa individual selecionada, inclusive nas cargas dos fragmentos. `app/escala/services/cadastro_realidade.py:166-176`; `app/colaboradores/services/desligamento.py:48-56`; `app/folha/views_gestao.py:260-262,355-373`
+
+`linhas_do_retrato` permanece com uma leitura por foto, e `marcar_c5` com uma chamada por carga. A C5 é consultada uma vez quando há candidatas e zero quando não há. `app/folha/views_retrato.py:204-210`; `app/folha/retrato_folha.py:513-529`
+
+Quantidade efetiva de consultas e latência [nao verificado].
+
+## 3. A volta
+
+Além da mudança do recorte, houve três alterações nos testes. [nao verificado]
+
+- Condensação das asserções do teste B/C, preservando os resultados esperados. `app/folha/tests/test_gestao_folha.py:136-140`
+- Teste de transferência com A e Todas, conferindo responsáveis e leitura única. `app/folha/tests/test_gestao_folha.py:151-162`
+- Correção de `abrir_gaveta`, que recebe `rf.marcar_c5`. `app/folha/tests/test_os6_botao_do_dia_c5.py:31`
+
+A função é verdadeira. `rf` é construído executando a fonte de `retrato_folha.py`. O teste C6 reutiliza o auxiliar corrigido. `app/folha/tests/test_os6_botao_do_dia_c2.py:54`; `app/chamados/tests/test_e3_r3_c4_sem_banco.py:27-30`; `app/folha/tests/test_os6_botao_do_dia_c6.py:128`
+
+## 4. Fila
+
+| Item anterior | Situação |
+|---|---|
+| F1 — Discriminação dos avisos cadastrais no resumo | Fila. Os avisos permanecem no detalhamento diário. `app/folha/retrato_folha.py:1282-1290,1346-1363` |
+| F2 — Auxiliar sem `marcar_c5` | Curado. `app/folha/tests/test_os6_botao_do_dia_c5.py:31` |
+| F3 — Cobertura insuficiente dos testes | Fila. A transferência ganhou cobertura, restando os demais defeitos apontados. `app/folha/tests/test_gestao_folha.py:92-185` |
+
+A medida fornecida indica **18 saem, 1 fica**. Fica `col304`, com quatro dias fora da cobertura e motivo `furo_espelho`. `x_6_medida.txt:8-29`
+
+Pista, fotos, suíte e resultado após o pouso [nao verificado]. [nao verificado]
+
+## 5. Proibido do aval, literalmente
+
+> Proibido: gravar decisao; criar pergunta para quem nunca usou o app; mexer em resolver_dia_oferecido; motor.
+
+`x_2_aval.txt:12`
+
+- **Gravar decisao:** marca transitória em cópia. `app/folha/retrato_folha.py:515-529`
+- **Criar pergunta para quem nunca usou o app:** somente leitura da C5. `app/escala/services/cadastro_realidade.py:166-176`
+- **Mexer em resolver_dia_oferecido:** fora do diff fornecido. `app/colaboradores/services/calendario.py:101`
+- **Motor:** leitura dos vereditos lavrados. `app/escala/services/cadastro_realidade.py:169-171`
+
+O bloqueio residual de B1 enquadra-se no bug pelo caminho da fatia, conforme `CLAUDE.md:166-171`.
+
+Nota de leitura — excedi a janela solicitada em `app/folha/tests/test_gestao_folha.py:28-180`, sem justificativa prévia.
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 01:47 · sessao 08e91f30ed6f · NUNCA-BATEU-NA-FOLHA · construtor · origem=Code
 
@@ -1471,201 +1546,4 @@ RED executado, mutantes, suíte, compilação e produção [nao verificado]. Cer
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 00:36 · sessao fa07bfeeb6c1 · O280 · leitura · origem=Code
-
-RESUMO: achado | bloqueia 2 | fila 6 | proximo: cabe em 25 e 40 | onde: app/ponto/calculador/cadastro.py:36,79
-
-A leitura sustenta a volta adicional autorizada em x_5. O conserto cabe no teto informado. Hash, contagem pelo Git e execução dos testes [nao verificado]. [nao verificado]
-
-## 1. Mesma classe?
-
-| Bloqueio | Veredito | x_1 | x_2 |
-|---|---|---|---|
-| B1 | **Sim** | «A fase do 12x36 pode divergir da consulta diária» | «A propriedade de invariância ao recorte continua violada» |
-| B3 | **Sim** | «intervalo descontado incorreto quando existem duas pausas» | «A correção introduziu uma resposta incorreta em dia de folga» |
-
-B1 continua sendo uma alimentação incompleta do mesmo juiz. B3 continua violando a igualdade entre intervalo declarado e intervalo efetivamente descontado do previsto. `app/escala/models.py:1624-1638`, `app/escala/utils.py:2394-2402`.
-
-B2 permanece resolvido nos casos apontados. `app/ponto/calculador/cadastro.py:55-70`.
-
-## 2. B1 — A margem de 31 dias é suficiente
-
-**Sim, com prova pelo código.**
-
-- O juiz verifica primeiro se existe folga no próprio mês da data julgada. `app/escala/models.py:1553-1564`.
-- Sem foto mensal, usa a âncora ou a resposta do ciclo. `app/escala/models.py:1565-1571,1639-1641`.
-- A busca pela folga mais próxima de todo o histórico acontece dentro do ramo `_tem_foto_mes`. `app/escala/models.py:1572-1638`.
-- Havendo uma folga no próprio mês, existe necessariamente uma candidata a distância de até 30 dias. A vencedora global terá distância menor ou igual a essa. O desempate favorece a anterior. `app/escala/models.py:1624-1638`.
-
-Portanto, nenhuma folga escolhida nesse ramo pode estar a mais de 30 dias. Carregar 31 dias de cada lado é suficiente, inclusive para preservar empates e fevereiro. O arredondamento para meses inteiros ainda preserva a existência da foto mensal. `app/escala/alimentacao.py:97-108`.
-
-No RED de 01/03/2026, 31/01 está a 29 dias e 31/03 a 30. O resultado obrigatório é trabalho, previsto 720. A janela atual exclui janeiro. `app/ponto/calculador/cadastro.py:36-37`, `app/escala/models.py:1638`.
-
-## 3. B3 — A condição proposta
-
-`cad if trabalha and len(pausas) > 1 else intervalo_declarado_do_dia(...)` resolve os quatro casos de x_2 por leitura. `app/ponto/calculador/cadastro.py:76-79`, `app/escala/utils.py:2405-2424`.
-
-| Caso | Previsto | Declarado | Cadastrado |
-|---|---:|---:|---:|
-| Jornada de 720, pausa de 60 | 660 | 60 | 60 |
-| Jornada de 720, duas pausas de 85 | 550 | 170 | 170 |
-| Jornada de 720, duração livre de 60 | 720 | 0 | 60 |
-| Folga sem célula, duas pausas de 85 | 0 | 0 | 170 |
-| Fase indefinida, duas pausas de 85 | 0 | 0 | 170 |
-
-Resultados decorrentes de `app/escala/utils.py:2413-2424,2463-2517` e `app/ponto/juiz_batida.py:151-160`.
-
-A folga trabalhada conserva o intervalo cadastrado. Ele participa da indenização, cuja base legal passa a ser a jornada efetiva quando o previsto é zero. O intervalo declarado continua zero, e o excesso diário recebe `sem_previsto=True`. `app/ponto/calculador/regras.py:843-853`, `app/ponto/calculador/periodo.py:196-209,411-419`.
-
-**Existe, porém, outra manifestação de B3 que exige completar a condição.**
-
-## 4. A última varredura
-
-O contrato de B3 ainda escapa em três situações sintéticas demonstráveis pelo código:
-
-- Trabalho com duas pausas e horário de entrada ou saída ausente. O previsto retorna zero, mas a condição proposta ainda entregaria 170 de intervalo declarado. `app/escala/utils.py:2466-2468`, `app/ponto/calculador/cadastro.py:74-79`.
-- Duas pausas cuja soma ultrapassa o tempo disponível. O previsto aplica sua guarda a cada pausa contra o saldo restante. `intervalo_cadastrado` soma ambas integralmente. `app/escala/utils.py:2501-2515`, `app/ponto/juiz_batida.py:157-160`.
-- DNA com somente o segundo par de pausa completo. `pausas_do_dia` o devolve, o previsto o desconta, mas o intervalo declarado consulta o primeiro par vazio. `app/escala/models.py:1394-1401,1463-1469`, `app/escala/utils.py:2415-2424,2501-2509`.
-
-A ocorrência desses cadastros em produção [nao verificado].
-
-O ajuste mais completo é obter o desconto efetivo pela diferença entre a jornada bruta dos marcos e o previsto já julgado, quando existem pausas em dia de trabalho determinado. Isso aproveita todas as guardas da autoridade existente. `app/escala/utils.py:2466-2517`.
-
-| Propriedade restante | Resultado da leitura |
-|---|---|
-| Previsto | B1 e B3 abrangem os desvios encontrados. `app/ponto/calculador/cadastro.py:71-79` |
-| Marcos em folga | O fallback ao template é parte expressa do contrato. `app/escala/models.py:1365-1371,1414-1426` |
-| Feriado | O lugar é resolvido pelo vínculo de cada data. `app/core/feriados.py:161-168` |
-| Régua CCT | Vigência inclusiva e mesma autoridade de seleção. `app/core/regua_cct.py:272-294,392-447` |
-| Carga semanal | A resposta individual usa o mesmo carregador coletivo. `app/core/regua_cct.py:316-355` |
-| Causas | As correções de B2 independem do recorte quando a foto mensal está completa. `app/ponto/calculador/cadastro.py:55-75`, `app/escala/models.py:1508-1521` |
-
-Não encontrei um terceiro bloqueio demonstrável. Os casos adicionais de intervalo são manifestações do próprio B3.
-
-## 5. DIFF proposto
-
-### Produto
-
-A alteração fica em `app/ponto/calculador/cadastro.py:36-79`.
-
-```diff
---- a/app/ponto/calculador/cadastro.py
-+++ b/app/ponto/calculador/cadastro.py
-@@ -36,2 +36,2 @@
-     folgas = folgas_do_periodo([ec.pk for vs in vinculos.values() for ec in vs],
--                             inicio.replace(day=1) - timedelta(days=1), fim.replace(day=28) + timedelta(days=4))
-+                             inicio - timedelta(days=31), fim + timedelta(days=31))
-@@ -76,5 +76,11 @@
-             pausas = ec.pausas_do_dia(dia, celulas=celulas) if te else ()
-             livre = (cel.dna or {}).get('intervalo_livre') if cel else getattr(te, 'intervalo_modo', None) == 'duracao'
-             cad, _ = intervalo_cadastrado(te, dia, cadastro=True, pausas=None if livre and not pausas else pausas)
--            regua = Regua(minutos_previstos_do_dia(c, dia, **alim), cad if len(pausas) > 1 else intervalo_declarado_do_dia(c, dia, **alim), cad)
-+            previsto = minutos_previstos_do_dia(c, dia, **alim)
-+            declarado = intervalo_declarado_do_dia(c, dia, **alim)
-+            if trabalha is True and pausas and all(marcos[:2]):
-+                hi, hf = marcos[:2]
-+                bruto = ((hf.hour - hi.hour) * 60 + hf.minute - hi.minute) % 1440 or 1440
-+                declarado = bruto - previsto
-+            regua = Regua(previsto, declarado, cad)
-             fer = frozenset() if intermitente_do_tipo(te) else frozenset({dia} & calendario)
-```
-
-A expressão de jornada bruta preserva inclusive a virada da meia-noite e a duração de 1440 minutos quando os marcos coincidem. `app/escala/utils.py:2469-2472`.
-
-### Teste [nao verificado]
-
-Aproveita a fixture existente de duas pausas e a prova de consultas em lote. `app/ponto/tests/test_v3_cadastro_por_dia.py:41,50-63,77-89`.
-
-```diff
---- a/app/ponto/tests/test_v3_cadastro_por_dia.py
-+++ b/app/ponto/tests/test_v3_cadastro_por_dia.py
-@@ -63,2 +63,22 @@
-                     lote = cadastro.cadastro_dos_dias(pessoas, dia, fim)
-+                    if nome.startswith('20 '):
-+                        f = lote[1, data(1)]
-+                        self.assertEqual((f.trabalha, f.regua, intra_indenizada_do_dia(720, 0, f.regua, 720), excesso_do_dia(720, 170, f.regua).sem_previsto), (False, cadastro.Regua(0, 0, 170), 170, True))
-+                        ec = vs[1][0]
-+                        for alvo, mudanca, esperado in (
-+                            (ec, {'data_ancora_colaborador': None}, (None, cadastro.Regua(0, 0, 170), ('escala do dia indeterminada',))),
-+                            (ec.tipo_escala, {'hora_fim': None}, (True, cadastro.Regua(0, 0, 170), ('escala do dia indeterminada',))),
-+                            (ec.tipo_escala, {'intervalo_modo': 'duracao', 'intervalo_duracao_min': 60}, (True, cadastro.Regua(720, 0, 60), ())),
-+                            (ec.tipo_escala, {'hora_fim_intervalo': time(11), 'hora_inicio_intervalo2': None, 'hora_fim_intervalo2': None}, (True, cadastro.Regua(660, 60, 60), ())),
-+                        ):
-+                            with patch.multiple(alvo, **mudanca):
-+                                a = cadastro.cadastro_dos_dias(pessoas[:1], dia, dia)[1, dia]
-+                                self.assertEqual((a.trabalha, a.regua, a.causas), esperado)
-+                        for marcos, esperado in (
-+                            ({'hi': '07:00', 'hf': '19:00', 'hii2': '15:00', 'hfi2': '16:25'}, cadastro.Regua(635, 85, 85)),
-+                            ({'hi': '07:00', 'hf': '08:00', 'hii': '07:10', 'hfi': '07:40', 'hii2': '08:00', 'hfi2': '08:45'}, cadastro.Regua(30, 30, 75)),
-+                        ):
-+                            with patch.dict(cs, {(1, dia): SimpleNamespace(escala_geradora_id=1, trabalha=True, dna={'marcos': marcos})}):
-+                                a = cadastro.cadastro_dos_dias(pessoas[:1], dia, dia)[1, dia]
-+                                self.assertEqual(a.regua, esperado)
-                     for cid, n, _, real, noturno, dobra, previsto, intervalo, vinculo, fonte, causa in obs:
-@@ -81,6 +101,11 @@
--        for col, d, folgas in ((pessoas[0],dia,(date(2026,11,30),date(2026,12,3))), (pessoas[1],date(2026,11,30),(date(2026,11,28),dia))):
-+        for col, d, folgas in ((pessoas[0],dia,(date(2026,11,30),date(2026,12,3))), (pessoas[1],date(2026,11,30),(date(2026,11,28),dia)), (pessoas[2],date(2026,3,1),(date(2026,1,31),date(2026,3,31)))):
-             ec = EscalaColaborador.objects.get(colaborador=col)
-+            if col == pessoas[2]:
-+                EscalaColaborador.objects.filter(pk=ec.pk).update(data_inicio=date(2026,1,1))
-             FolgaDia.objects.bulk_create([FolgaDia(escala_colaborador=ec,data=f) for f in folgas])
-             with self.assertNumQueries(6): a = cadastro.cadastro_dos_dias([col],d,d)[col.pk,d]
-             self.assertEqual((a.trabalha,a.regua.previsto_min,ec.eh_dia_trabalho(d),cadastro.celulas_do_periodo([col.pk],d,d)),(True,720,True,{}))
-+            if col == pessoas[2]:
-+                with self.assertNumQueries(6): amplo = cadastro.cadastro_dos_dias([col],folgas[0],folgas[-1])
-+                self.assertEqual(a, amplo[col.pk,d])
-         for ps, dias in ((pessoas[:1],0),(pessoas,0),(pessoas[:1],27),(pessoas,27),(pessoas[::-1],27)):
-```
-
-### RED previstos
-
-| Caso | Resposta atual | Resposta exigida |
-|---|---|---|
-| 01/03, folgas 31/01 e 31/03 | `False, 0` | `True, 720` |
-| Folga sem célula | `0,170,170` | `0,0,170` |
-| Fase indefinida | `0,170,170` | `0,0,170` |
-| Trabalho sem saída cadastrada | `0,170,170` | `0,0,170` |
-| Somente segundo par no DNA | `635,0,85` | `635,85,85` |
-| Pausa maior que saldo restante | `30,75,75` | `30,30,75` |
-
-Resultados por inspeção de `app/ponto/calculador/cadastro.py:36-37,72-79` e `app/escala/utils.py:2413-2424,2463-2517`. RED executado [nao verificado].
-
-### Três defeitos a plantar
-
-Todos em `app/ponto/calculador/cadastro.py:36-79`.
-
-| Trecho literal proposto | Troca | Teste que deve cair | [nao verificado]
-|---|---|---|
-| `inicio - timedelta(days=31), fim + timedelta(days=31)` | `inicio.replace(day=1) - timedelta(days=1), fim.replace(day=28) + timedelta(days=4)` | 01/03, previsto 720 |
-| `regua = Regua(previsto, declarado, cad)` | `regua = Regua(previsto, cad if len(pausas) > 1 else declarado, cad)` | Folga sem célula, declarado zero |
-| `declarado = bruto - previsto` | `declarado = cad` | Pausa maior que saldo, declarado 30 |
-
-Execução dos três mutantes [nao verificado].
-
-### Teto
-
-Contagem textual, considerando a ocupação de partida informada.
-
-| | Entram | Saem | Total estimado | Teto |
-|---|---:|---:|---:|---:|
-| Produto | 8 | 2 | 146 | 165 |
-| Teste | 26 | 1 | 125 | 140 | [nao verificado]
-
-Ambos os arquivos são novos no diff de x_3. Mesmo pela contagem bruta conservadora, seriam 148 e 126. A contagem independente contra `890db2ce38` [nao verificado].
-
-## 6. Os seis da fila
-
-**Nenhum acrescenta bloqueio demonstrável à volta proposta.**
-
-1. Guarda do resolvedor. A brecha existe, mas os chamadores encontrados continuam encaminhando as aplicações à autoridade única. `app/ponto/calculador/cadastro.py:39,51-52`, `app/core/regua_cct.py:274`, `app/core/tests/test_regua_pela_empresa.py:402-420`.
-2. Histórico cadastral. Continua dívida dos parâmetros vivos. `app/core/regua_cct.py:419-432`, `app/ponto/juiz_batida.py:156`.
-3. Empate idêntico de vínculos. O modelo possui unicidade de colaborador e data de início, reduzindo o caso ao estado sintético ou à ausência da restrição no banco [nao verificado]. `app/escala/models.py:1271`, `app/escala/migrations/0004_alter_escalacolaborador_unique_together.py:16`.
-4. PK numérico em texto. A porta diária usa a praça do vínculo. `app/ponto/calculador/cadastro.py:51-52`, `app/core/regua_cct.py:277,393`.
-5. Cobertura adversarial. Parcialmente atendida pelo patch proposto. Restam as propriedades independentes de repetição, ordem e alteração de batida. `app/ponto/tests/test_v3_cadastro_por_dia.py:86-89`.
-6. Empresa ausente. A FK persistida é obrigatória. Resta distinguir a causa na entrada sintética. `app/colaboradores/models.py:323`, `app/core/regua_cct.py:419-432`.
-
-**Veredito:** cabe a volta pequena. A aprovação do pouso continua condicionada aos RED, mutantes, suíte, provas financeiras e desempenho exigidos pelo aval x_4, todos [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_9068 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9069 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
