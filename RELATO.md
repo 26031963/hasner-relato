@@ -30947,3 +30947,18 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 22:18 colhido ESMERIL-DA-FABRICA verif_alivio2/r.rc (22:17 rc=0) -- 6 pontos que seguram, contra 9 da leitura anterior; laço por classe disparado: o Codex compara os dois laudos e decide pela lei (laco_alivio)
 - 22:18 DESPACHO ESMERIL-DA-FABRICA: laço do alívio -> Codex leitura
 - 22:18 colhido TROCA-DE-POSTO-SEM-VINCULO logs/avais/POSTO-LEVA-A-ESCALA-3012-2215/r.rc (22:18 rc=0) -- RESUMO: verde | divergencias 0 | observacoes 10 | proximo: dossiê curto antes do construtor | onde: CLAUDE.md:193
+- 22:36 aval RELANCA-O-C60-3012-2225 (corte Ronald) registrado e cumprido: trava nova em `logs/CENTRAL-DE-ACAO-LISTA-F5/rotina_viva.sh`, provada em 8 casos (prova_rotina.txt); c60 relançado 22:30 e no ar com rc=0 às 22:35; c61 armado atrás; a prova do dinheiro da O280 espera o c60 no ar ou parado de vez
+- 22:36 colhido CENTRAL-DE-ACAO-LISTA-F5 c60/pouso/r.rc (22:35 rc=0) -- c60 no ar em 890db2ce3: parcial aprovada não é dia de falta, atestado que espera tem dono e prazo, nome na Folha abre a gaveta; 0 erro 5xx nos três elos
+- 22:36 superado CENTRAL-DE-ACAO-LISTA-F5 c61/host/r.rc (22:23 rc=2) -- caiu junto com o c60; relançado
+- 22:36 superado CENTRAL-DE-ACAO-LISTA-F5 c61/pouso/r.rc (22:23 rc=2) -- caiu junto com o c60; relançado
+- 22:36 colhido CENTRAL-DE-ACAO-LISTA-F5 volta_c61/r.rc (22:23 rc=1) -- 1 vermelho em 23.619: o teste de navegador de Contas e setores a 375 px saiu da página com uma busca ainda no ar; nada do c61 toca aquela tela; suíte refeita
+- 22:36 superado AUSENCIA-UMA-VIGENTE regrava_par/c12/r.rc (22:23 rc=2) -- esperava o c60; relançado 22:36
+- 22:36 superado ACABAMENTO-DO-LAUDO-3012 construtor_1/r.rc (22:23 rc=2) -- esperava o c60; relançado 22:36
+- 22:36 superado NUNCA-BATEU-NA-FOLHA construtor_1/r.rc (22:23 rc=2) -- esperava o c61; relançado 22:36
+- 22:36 superado ESMERIL-V2 suite_img3/velha_2229/r.rc (22:29 rc=9) -- parada por mim para o c60 passar; volta depois do c61, fora do pico
+- 22:36 colhido UNIFORMES construtor_f2/r.rc (22:19 rc=0) -- parte 2 em 4180eab88: 380 e 340 no teto; prova com 14 defeitos e leitura do Codex largadas
+- 22:36 colhido O280 construtor_f3d/r.rc (22:20 rc=0) -- volta 1 em a4c291ecb: 150 e 140 no teto; 33 de 33 defeitos pegos sem banco; prova na pista, releitura e prova do dinheiro largadas
+- 22:36 colhido ESMERIL-DA-FABRICA laco_alivio/r.rc (22:21 rc=0) -- DECIDIDO PELA LEI 7b: sobe como está, tudo só anotando, com a cobrança do recibo no meu lançador; os outros pontos viram condição para ligar a dispensa | contestável
+- 22:36 colhido TROCA-DE-POSTO-SEM-VINCULO DOSSIE/r.rc (22:22 rc=0) -- mapa das três portas, das bordas e de quem lê; quatro perguntas a conferir contra a lei antes do pedido
+- 22:36 DESPACHO UNIFORMES: leitura -> Codex | leitura final -> opus com APROVA-DIFF
+- 22:36 DESPACHO O280: releitura da fatia 3 -> Codex | leitura final -> opus com APROVA-DIFF
