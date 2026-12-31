@@ -1,7 +1,113 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 08:59** · publicado em **31/12/2026 09:02** (UTC-3)
+> Ultima resposta processada: **31/12/2026 09:04** · publicado em **31/12/2026 09:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 09:04 · sessao beb97411c8a2 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 5 | proximo: corrigir a fronteira temporal, restaurar o isolamento de falhas e completar a medida | onde: app/chamados/services/fio.py:455
+
+**Bloqueios** — critérios de CLAUDE.md:166-174.
+
+- **B1. Relógio congelado muda a explicação.** Turno previsto até 18h, somente entrada registrada, pergunta anteriormente validada e carimbada por `completude_turno`. Carga às 17:59:59 e explicador depois das 18h. A carga absolve pelo teto temporal, enquanto o avulso acusa a saída faltante. Nenhuma batida futura é necessária. O filtro atual deixa passar esse caso. Contraexemplo pelo código, execução [nao verificado]. `fio.py:468-479`, `explicador.py:122,209`, `juizes.py:799-824`, `app/escala/servico_jornada.py:385-390,462-469`.
+- **B2. Perda do isolamento de falhas.** A leitura das batidas do explicador saiu do bloco protegido por disputa. Uma exceção nessa consulta interrompe o montador inteiro e, consequentemente, o modal. Antes a explicação afetada podia desaparecer e os demais cartões sobreviver. `fio.py:668,730-743`, `explicador.py:179,205-207`, `app/chamados/views.py:1045`.
+- **B3. Entrega da medida incompleta.** O anexo informa pesadas de 2.543/7.991 ms para 1.364/5.566 ms e comuns de 943/2.643 ms para 766/2.538 ms, antes do último corte. A tabela individual das 40 conversas e a medida final estão [nao verificado]. `x_4_medida.txt:1-7` (anexo), `x_2_aval.txt:23,30` (anexo).
+
+**1. Continência das cargas**
+
+- Abertas próprias eleitas pelo container trazem todas as perguntas. Fechadas próprias trazem todas para C7/explicador, mas somente candidatas de `q_vivas` confirmadas pelo C6 entram nos cartões. `fio.py:295-307,414-420,447-451,480-499`.
+- Externa eleita pelo destino, inclusive sem container, traz a disputa inteira para explicação. Externas não eleitas ficam fora. Pergunta de outra disputa própria eleita entra pelo destino, ou pelo container quando não tem destino. `fio.py:100-120,167-201,439-451,485-499`.
+- Sem dia, conversa e retratada permanecem no universo da explicação. Retratação é julgada pelo C6, e conversa datada civilmente fica fora do lote temporal. `fio.py:449-470`, `juizes.py:373-377,1632-1641`.
+- Batidas cruas incluem retratadas, com recorte individual por disputa de D−1 a D+2. A prova de turno usa batidas apuráveis. Disputas inteiramente sem data conservam a leitura avulsa. `explicador.py:152-181,204-210`, `app/ponto/turnos.py:3126-3158`.
+- Órfãos recebem todas as perguntas vinculadas ao destino, inclusive fora das disputas listadas. Propostas recebem todos os followups, filtrados por autor colaborador, prefixo e hora extraível. `fio.py:653-657,722-723`, `disputa_emissao.py:867-870`, `declaracao_texto.py:655-695`.
+
+**2. Instante do lote**
+
+- Ato posterior. Validação às 01h com instante às 23:59 do dia anterior produz projeções diferentes e conserva o avulso. Há teste específico. `fio.py:465-470`, `app/chamados/tests/test_conversa_em_lote.py:112-121`.
+- Carimbo posterior. Materialização às 18:01 para carga às 18h é removida na projeção temporal. A diferença exclui a pergunta do lote. `juizes.py:1599-1620`, `fio.py:468-470`.
+- Batida posterior. Entrada às 22h e saída às 06h futuras em relação à carga impedem o lote da pergunta carimbada. Para explicação, também se descarta a carga quando existe batida futura ligada pela origem da pergunta. `fio.py:455-479`.
+- Conversa com dia civil preenchido fica fora. Pergunta sem data entra pelo ramo avulso de `perguntas_vivas_em_lote`, sem receber carga mensal. `juizes.py:373-377,2729-2737`.
+- Quem saiu cedo pela validação continua com seus turnos disponíveis ao explicador. A carga agrupa por mês, acrescenta um dia em cada borda e consulta todo o histórico apurável, recortando posteriormente os turnos pedidos. `juizes.py:2873-2901`, `app/chamados/services/carga_pergunta_viva.py:82-85,163-183`.
+- Resta a divergência de relógio do B1. Também é possível atravessar a virada da competência durante o render, reutilizando o C6 calculado sob a janela anterior. `juizes.py:676-712,987-1003`, `fio.py:475`.
+
+**3. Memória e gravações**
+
+- `_pv_memo` depende dos campos mutáveis e da estampa da trava. `DecisaoPergunta.registrar` descarta o memo e o prefetch da decisão na instância recebida. `juizes.py:921-1003`, `app/chamados/models.py:5372-5381`.
+- Validar e reabrir chamam suas portas antes do render parcial. Recobrar também grava antes de reconstruir o contexto. Cada reconstrução cria novos objetos e dicionários de carga. Não identifiquei reutilização posterior à gravação nesses caminhos. `fio.py:863,968,1110,1151`, `app/chamados/services/acoes_disputa.py:37,91,396`, `app/chamados/views.py:1594,1633-1649`.
+- Cobrança direta devolve JSON. A carga emprestada permanece local ao montador. `app/chamados/views_cobrar.py:139-150`, `fio.py:658-668`.
+
+**4. Demais chamadores**
+
+- `montar_chamados_fio` — atendimento do colaborador, página administrativa, modal, render parcial e Gestão de Campo. `app/chamados/views.py:713,803,1045`, `fio.py:863`, `app/core/views_gestao_campo.py:175`.
+- `carga_dos_cartoes_do_fio` — detalhe do colaborador, modelo da disputa, disponibilidade das portas, montador e aplicativo. `app/chamados/views.py:256`, `app/chamados/models.py:2750`, `fio.py:574,660`, `app/chamados/services/janela_colab.py:98`.
+- `perguntas_vivas_em_lote` — juiz dos containers/dias, Resolver, Gestão de Campo e nova conversa. Os chamadores anteriores conservam `cargas=None`. `juizes.py:2786,2868,2895`, `app/chamados/services/resolver_caso.py:512-516`, `app/core/views_gestao_campo.py:188`, `fio.py:473`.
+- `por_que_nao_fecha` tem o montador como chamador de produção localizado. `explicar_pergunta` é seu leitor interno. `fio.py:739`, `explicador.py:209`.
+- Aplicativo, Resolver, Gestão de Campo e página comum conservam seus caminhos anteriores. Copiloto utiliza os serviços de fila e histórico; paridade integral das respostas [nao verificado]. `app/api/views.py:1018`, `app/chamados/services/fila.py:4-15`, `app/chamados/services/historico.py:3`, `fio.py:647-648,658-663`.
+
+**5–6. Cartões, direitos e posto**
+
+- O HTML compartilhado contém somente resumo e itens da disputa. Validação, propostas e demais botões continuam calculados por cartão e condicionados a `pode_agir_map`. `app/templates/chamados/partials/_explicacao.html:1-12`, `modal_fio.html:126-173,287-302`.
+- A carga maior conserva o filtro original dos cartões. A explicação das disputas externas já lia a disputa inteira. Não identifiquei ampliação do conteúdo exibido por posto. `fio.py:447-451,480-499`, `explicador.py:196-200`.
+- **Fila 1.** A porta do modal verifica gestor e busca diretamente o colaborador, sem recorte explícito por posto nesse ponto. Condição anterior à fatia. `app/chamados/views.py:1025-1032`.
+
+**7–8. Falhas e consultas**
+
+- Além do B2, a apuração antecipada dos órfãos ocorre fora da proteção do desenlace. O erro ali também pode interromper a montagem. `fio.py:797-805`.
+- **Fila 2.** Ainda há consultas por pergunta nas testemunhas de aplicação, materialização avulsa e preparação de formulário. O pior caso cresce com perguntas excepcionadas, dias, fatos distintos, meses e volume do histórico de batidas. A explicação repetida no HTML também cresce com perguntas vezes cartões da disputa. `fio.py:625,746-750`, `materializacao.py:1016-1050`, `carga_pergunta_viva.py:174-183`, `test_conversa_em_lote.py:282-284`. Custo exato dos 98/460 [nao verificado].
+
+**9. Testes** [nao verificado]
+
+- Teto de 1.238 para 100 ficou mais rigoroso, com medida declarada de 88. O teste da folha conserva as asserções que retiram Validar quando a testemunha falha, adequando os dublês à assinatura nova. `app/chamados/tests/test_selo_teto_modal.py:155-188`, `app/folha/tests/test_os6_botao_do_dia_c2.py:155-185,306-335`.
+- **Fila 3.** O smoke libera a resposta antiga assim que chega `decidir`, dispensando a espera anterior pelo placar. Enfraquece a garantia da ordem de entrega das respostas. `app/chamados/tests/test_smoke_central_limpa.py:269-282`, `app/core/tests/navegador_com_portas.py:167-175`.
+- **Fila 4.** Faltam provas da virada real do relógio, da falha da carga compartilhada no GET, de direitos distintos em cartões da mesma disputa e de batida futura ligada a pergunta de outro colaborador. Os testes novos congelam o relógio e usam superusuário. `test_conversa_em_lote.py:21,152-211,267-284`. [nao verificado]
+- **Fila 5.** O reaproveitamento do container em `data_do_fato_de` alcança também leitores da validação e materialização. Frescor após alteração por outra instância ainda precisa de prova. `fio.py:83-95`, `app/chamados/services/validacao.py:1176`, `materializacao.py:191,656,2219`.
+
+**10. Proibido do aval e teto**
+
+- Validar, cobrar e decidir conservam as portas. O B1 viola a paridade exigida da leitura. Segunda conta das pílulas, alteração da aparência da lista, retirada de informação e direito novo não aparecem no diff fornecido. `fio.py:533-538,574,1110-1151`, `x_1_fatia_2.patch` (anexo).
+- Nenhuma entrada em `app/static/js`, produto de `ponto/`, produto de `folha/` ou migrations no patch. A alteração em teste da folha é da categoria autorizada. `app/folha/tests/test_os6_botao_do_dia_c2.py:155-185`.
+- Contagem manual das linhas acrescentadas no anexo, **194/250 de produto e 296/300 de teste**. Dentro do teto. Conferência por Git [nao verificado], pois a cópia não contém o repositório. [nao verificado]
+
+## 31/12 09:03 · sessao 00800f0e1240 · O280 · leitura · origem=Code
+
+RESUMO: achado | proximo: pedir ao Ronald uma volta curta adicional para a fatia 6 e abrir a 7 sobre a 5 | onde: app/docs/CORTES.md:3903
+
+**1. Mesma classe? Não.** A primeira leitura aponta «Período curto legítimo confundido com turno relâmpago»; a segunda, «o código publica devido 60 sem causa». A primeira inventa dúvida; a segunda esconde dúvida. O laço por arquivo dispara igualmente. `x_1_leitura_1.md:5`, `x_2_leitura_2.md:25`, `CLAUDE.md:216-226`.
+
+**2. O ponto é real.** Devido pode ser 30 ou 60. Hoje o DIFF publica a resposta integral e os testes leem o campo. Suprimido, indenizado e devolução são zero nas duas hipóteses. Nenhuma diferença financeira neste caso. `LEIS.md:961`, `intrajornada.py:28-47`, `diff_calculador.py:92-93`, `test_v3_intrajornada_julgada.py:70`. [nao verificado]
+
+Os consumidores específicos das fatias 8 a 11 estão [nao verificado]. O mapa referido pelos avais está ausente da cópia. A ocorrência em produção também está [nao verificado].
+
+**3. Segura o pouso.** «Bloqueiam a regressao criada pela volta» e «Duvida bloqueia». A segunda volta passou a publicar uma certeza indevida e o teste passou a exigi-la. `CLAUDE.md:167-171`, `x_4_construtor.md:9`, `test_v3_intrajornada_julgada.py:70`. [nao verificado]
+
+O contrato exige respostas pela regra, inclusive sem impacto financeiro. `CORTES.md:3901`, `LEIS.md:138`. Frase específica dos avais sobre dúvida publicada como número [nao verificado]. [nao verificado]
+
+**4. Não cabe outra volta automática.** «Fatia que estourar o teto, ou bloqueada depois das voltas dela, volta a mim com o que ficou pronto, e nada se empilha em cima dela.» `CORTES.md:3903`, `CLAUDE.md:277-281`.
+
+O aval 2a fornecido contém somente a escolha, cujo enunciado está [nao verificado]. A lei resolve a conta, e o contrato resolve a autoridade. Pedir autorização para uma volta adicional.
+
+**5. Conserto proposto**, `intrajornada.py:30-31`, antes
+```python
+        if fatos.ajuste_individual is None and c.regua.intra_cadastrada_min < piso and gozo < piso*60:
+            return p._replace(gozado=gozo/60, causa=('ajuste individual não comprovado',)), 0 if fatos.sdf else None, 0
+```
+Depois
+```python
+        if fatos.ajuste_individual is None and c.regua.intra_cadastrada_min < piso:
+            sem_supressao = gozo >= piso*60
+            return p._replace(gozado=gozo/60, suprimido=0 if sem_supressao else None, causa=('ajuste individual não comprovado',)), 0 if sem_supressao or fatos.sdf else None, 0
+```
+Teste, `test_v3_intrajornada_julgada.py:70`, substituir `(480, 60, 60, 0, 0, 0)` por `(480, None, 60, 0, 0, 0)`. Na linha 75: [nao verificado]
+```python
+                self.assertEqual((numeros(p), p.causa), (esperado, ('ajuste individual não comprovado',) if esperado[1] is None else ()))
+```
+Teto calculado sobre o dado fornecido, 94/120 produto e 170/170 teste. Contagem executada [nao verificado]. [nao verificado]
+
+As três curas permanecem: SDF sem supressão, cadastrado de 60 sem ajuste comprovado e trabalho zero. `intrajornada.py:30-39`, `test_v3_intrajornada_julgada.py:68-71`.
+
+**6. A fatia 7 pode abrir sobre a 5.** O segundo bloco determina literalmente que as três dependem da 3 e da 4, independentemente entre si. `x_5_avais.txt:34-35` (anexo fornecido).
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 08:59 · sessao e60b8929e098 · O280 · verificador · origem=Code
 
@@ -767,98 +873,4 @@ Igualdade do HTML recebido, REDs, mutantes, suíte e alcance da meta de 1 s/2 s 
 
 **PERGUNTAS DE LEI: 0.**
 
-## 31/12 08:20 · sessao 577d2682af85 · HAIKU-OPERADOR-FAZ · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 4 | proximo: registrar e aguardar reset de 05/01 | onde: app/docs/CORTES.md:3984
-
-**(1) PONTO DE PARTIDA — conforme.** Preserva os botões e a trava da ausência já registrados no BACKLOG. `app/docs/BACKLOG.md:3134`.
-- Observação 1. Existência e conteúdo das duas refs guardadas [nao verificado].
-
-**(2) PESSOA — conforme.** As três regras emendam expressamente o contrato anterior. `app/docs/CORTES.md:3984-3986`.
-- **(2a) e (2b):** há sobreposição quando um primeiro nome isolado identifica outra pessoa. Vence a (2b), que exige pergunta. CPF, nome exato de duas ou mais palavras e resposta à pergunta são exceções expressas no x_1.
-- **(2b) Dado pessoal:** a conferência interna cabe na emenda expressa. Continua proibido revelar pessoas fora do recorte. `app/docs/CORTES.md:3984,3991`.
-- Observação 2. A pergunta genérica pode permitir inferir a existência de um primeiro nome. A garantia de sigilo também nesse caso [nao verificado].
-- **(2c):** explicitar a pessoa mantida é compatível com a confirmação humana. `app/docs/CORTES.md:3985`.
-
-**(3) DIA — conforme.** A leitura integral corrige o defeito B5 e conserva o caminho com IA desligada. `app/docs/RELATO.md:30367`, `app/docs/CORTES.md:3988`.
-
-**(4) HORÁRIO — conforme.** Os horários do catálogo já estavam autorizados pela busca original. A prévia acrescenta esses mesmos dados. O perfil sujeito ao recorte de escalas está impedido de usar a IA hoje. `app/docs/CORTES.md:3984`, `app/escala/escopo.py:18`, `app/core/ia_acoes.py:71`.
-
-**(5) PROVA — conforme.** Mantém 95% em cada rodada conhecida, acrescenta a segunda reserva com 45/50 e zero erro grave, e emenda expressamente a nota das perguntas. `app/docs/CORTES.md:3990`.
-- Observação 3. Integridade e ineditismo da segunda reserva [nao verificado].
-
-**(6) BLOQUEIOS — conforme.** A exceção da pessoa mantida é literal e limitada ao caso descrito. Os demais bloqueios permanecem. `app/docs/CORTES.md:3991`.
-
-**EMENDA — conforme.** As alterações ao MORDE estão delimitadas e os dois consertos do TRES-RESPOSTAS ficam preservados. `app/docs/LEIS.md:874,906`.
-
-**ENTRADA — conforme.** Produto expressamente pedido por corte Ronald, com impacto declarado, teto e preservação dos juízes. `CLAUDE.md:214,258-283`.
-
-**VEZ — conforme pelos três anexos x_7.** Central 1 precede Vincular 1, Central 2 precede Vincular 2, e Vincular 3 espera também a troca de posto. HAIKU aguarda essas peças e o reset.
-- Pirâmide 2 passa na frente se seus quatro pré-requisitos estiverem satisfeitos. O catálogo HAIKU continua atrás. `app/docs/BACKLOG.md:3134`.
-- Observação 4. Registro dos três novos avais na cópia [nao verificado].
-
-**QUEM E COMO — conforme.** Mão única, dossiê, censo, RED, mutantes, verificação independente, inteira certificada, APROVA-DIFF e pouso conjunto. `CLAUDE.md:177`, `.claude/skills/fila-e-dossie/SKILL.md:32-34`, `.claude/skills/suite-e-pistas/SKILL.md:47`, `.claude/skills/raias-e-pouso/SKILL.md:19`.
-
-**TETO — conforme.** Nova volta e limites expressamente autorizados. `CLAUDE.md:277-283`.
-
-**Proibido — conforme.** Preserva confirmação, permissões, escritores e zonas invioláveis. `app/docs/CORTES.md:4000`, `CLAUDE.md:123-126`.
-
-**Pronto — conforme.** Caso de origem, testes, provas e aviso ao Ronald são portões de entrega. `CLAUDE.md:20,46`, `app/docs/CORTES.md:4001`.
-
-## 31/12 08:18 · sessao 7b4fce057465 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 5 | proximo: rever a consistência do desconto de Mensagens | onde: app/templates/chamados/painel_gestao.html:313
-
-**1. Bloqueios anteriores**
-
-- B1 — Curado em parte. Outra aba lê A: 2 → 1 → 1, correto. B recebe mensagem nova: 0 → 1 → 0 ao reabrir, correto sem urgência filtrada. O cabeçalho passa a informar se houve escrita efetiva de leitura. `views.py:1036,1047`; `painel_gestao.html:317-319`.
-- B2 — Curado nos dois casos anteriores. Após decisão, 25 não lidas mais A retida resultam em 26 cartões e pílula 25. A 101ª abertura passa a integrar os 100 IDs enviados. `services/painel.py:503-506`; `painel_gestao.html:301,528`; `views.py:863`.
-- B3 — Curado nos escritores da Detalhada. A lista volta a escrever diretamente e o placar usa a guarda temporal anterior. `painel_gestao.html:371-378,422`.
-
-**2. Corridas e novos casos**
-
-- A e B não lidas, respostas invertidas, sem fotografia intermediária: 2 → 1 → 0. Correto. `painel_gestao.html:313-319`.
-- Fotografia posterior à leitura, entregue antes do fio: escreve 1, e o fio não desconta novamente. Correto. `painel_gestao.html:305-306,318`.
-- **Bloqueio 1 — Duas leituras da mesma pessoa entre fotografias.** A e B não lidas, pílula 2. Abro A: 1. A recebe outra mensagem e reabro antes de novo placar. O servidor confirma nova escrita e a tela desconta novamente: **0, certo 1**. A escrita efetiva de mensagem não prova que aquela pessoa integrava a contagem exibida. `views.py:1047`; `painel_gestao.html:317-319`. Corrige-se na próxima fotografia suficientemente recente, mas viola o desconto imediato correto.
-- Urgência filtrada: A recebe mensagem nova, placar mostra 1 e cartão permanece sem negrito. Reabrir A deixa **1, certo 0**, pois `limpou` é falso. Próxima fotografia corrige. Mesma deficiência do desconto. `painel_gestao.html:309-319,371`.
-- Pessoa ausente da lista: não desconta localmente, conforme aval. Próximo placar pode corrigir. `painel_gestao.html:319`.
-- Falha de rede ou login: 1 → 1, preservando o indicador. Se o servidor gravou antes da falha de transporte, o acerto depende da próxima fotografia. `painel_gestao.html:314,566,588`.
-- Carimbos iguais: fotografia com `em === ultimaLeitura` é rejeitada, inclusive se contiver alteração posterior. O acerto depende de fotografia com carimbo maior. `painel_gestao.html:305`.
-
-**3. Paginação**
-
-- IDs retidos e já lidos ficam fora do paginador e são acrescentados à página solicitada. Não retiram vaga das 25 não lidas. `services/painel.py:503-506`.
-- A troca explícita de página reinicia a memória. Não lidas seguem a paginação convencional. `painel_gestao.html:299-300,394`.
-- `total_colabs` e quantidade de páginas contam o universo não lido em Mensagens. As retidas podem elevar a quantidade de cartões acima de 25. `services/painel.py:504,544`.
-- Ausência de quebra visual nessa situação e travessia completa de páginas com dados concorrentes [nao verificado].
-
-**4. Cabeçalhos, direito e recorte**
-
-- `X-Fio-Lido-Em` e `X-Fio-Leu` são emitidos nas respostas completas fora do POST. No POST, o dicionário entregue a `headers.update` é vazio. `views.py:1047,1108`.
-- Outros consumidores da resposta [nao verificado].
-- Os IDs acrescentados passam pelo queryset existente e pela condição Mensagens/Resumo. A prova contempla empresa, praça, busca, colaborador, Detalhada e usuário sem direito. `services/painel.py:350`; `test_central_rapida.py:161-178`.
-
-**5. Testes** [nao verificado]
-
-- A perda de força na prova de entrega invertida da Detalhada permanece registrada na leitura anterior. `test_smoke_central_limpa.py:396`.
-- R4 foi parcialmente substituído por `test_leituras_em_ordem_inversa_e_fotografias` e `test_abertos_so_no_resumo_mensagens_e_no_recorte`. A leitura, o negrito e a contagem são cobertos. A antiga tupla completa das cinco pílulas após abrir o fio não foi reproduzida integralmente. `test_smoke_central_limpa.py:234-257`; `test_central_rapida.py:161-178`.
-- Resultado das provas e dos 21 defeitos plantados [nao verificado].
-
-**6. Proibido do aval**
-
-- Desenho novo — alterações correspondem ao cabeçalho preso, marca e barra autorizados. `_lista_resumo.html:47-48,63-87`; `painel_gestao.html:512-523`.
-- Filtro, conta, ordem, direito — união de retidos autorizada, ordenação original preservada. Desconto local tem o bloqueio acima. `services/painel.py:350,502-506`; `painel_gestao.html:319`.
-- Pedir lista na abertura do Resumo — retirado do caminho direto. `painel_gestao.html:568`.
-- Detalhada — escritores restaurados. `painel_gestao.html:371-378,422,568`.
-- Outra tela, menu superior, arquivos estáticos, ponto, folha e migrations — confirmação da cópia [nao verificado].
-- Regresso visual no celular [nao verificado].
-
-**Fila**
-
-1. Limitação do carimbo quando duas operações têm horário igual. `painel_gestao.html:305,318`.
-2. Recuperação de leitura gravada cuja resposta falhou no transporte. `painel_gestao.html:588`.
-3. Restaurar a força da prova de resposta invertida na Detalhada. `test_smoke_central_limpa.py:396`.
-4. Recuperar a afirmação integral das cinco pílulas de R4. `test_central_rapida.py:161-178`.
-5. Enxugamento: `typeof iniciarLeitura === 'function' &&` é redundante dentro do mesmo script, pois a função está declarada em `painel_gestao.html:525,548`. Outros candidatos e contagem independente do teto [nao verificado].
-
-_2477 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2479 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
