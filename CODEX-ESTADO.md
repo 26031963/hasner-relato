@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 03:05** · publicado em **31/12/2026 03:08** (UTC-3)
+> Ultima resposta processada: **31/12/2026 03:55** · publicado em **31/12/2026 03:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 03:55 · sessao 99667d91e962 · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: verde | proximo: RED-CERTO pela sessão | onde: app/core/tests/test_modelo_da_casa.py:119
+
+- **V-1** — Paletas restauradas literalmente da fatia 1, com abertura e fechamento condicionais da pílula. `app/templates/core/_barra_gestao.html:69`.
+- **V-2** — Regra redundante do GPS removida e comentário corrigido. `app/static/css/hasner-ponto.css:467`.
+- **V-3** — Teste mede a borda direita do cartão. `app/core/tests/test_modelo_da_casa.py:125`.
+- **V-4** — Teste compara a capacidade das duas páginas. `app/core/tests/test_modelo_da_casa.py:119`.
+
+**Mutantes para a sessão**
+
+- V-1 — Restaurar a linha 69 da BASE, com `firstof` e `paleta`. Deve falhar em `app/chamados/tests/test_e3_r3_c6_sem_banco.py:421`.
+- V-3 — Deslocar o cartão 100vw à direita. Deve falhar em `app/core/tests/test_modelo_da_casa.py:126`.
+- V-4 — Substituir a expressão com `find(...)` por `tab.querySelector('tr.ps-row')` em `app/templates/colaboradores/partials/painel_situacional.html:82`. Deve falhar na igualdade da linha 119.
+
+**Teto da fatia inteira**, medido por `git diff --numstat` contra `76a4fd3`:
+
+| Categoria | Entradas | Teto |
+|---|---:|---:|
+| Produto | 86 | 100 |
+| Testes | 151 | 160 | [nao verificado]
+
+Diff entregue na cópia, sem commit. `git diff --check` passou. Suite, RED e mutantes [nao verificado]. [nao verificado]
 
 ## 31/12 03:05 · sessao d0423579f3da · VINCULAR-UI · construtor · origem=Code
 
@@ -1343,283 +1367,4 @@ Mordida efetiva dos oito mutantes [nao verificado].
 
 **PERGUNTAS DE LEI: 0**
 
-## 31/12 01:23 · sessao 17ee2626e2fb · PILULA-UMA-MEDIDA · leitura · origem=Code
-
-RESUMO: achado | proximo: construir após as duas fatias antecedentes, com RED primeiro | onde: app/templates/ponto/ausencias.html:13
-
-## 1. JÁ FAZ?
-
-A leitura distingue os valores declarados no CSS dos estilos locais que vencem a cascata. As dimensões efetivamente medidas no navegador estão [nao verificado].
-
-| Medida | Painel Situacional | Ausências | Central |
-|---|---|---|---|
-| (a) Barra | Peça da casa. Quadros com padding 6×10, canto 8, borda `#e2e8f0`. `app/templates/colaboradores/partials/painel_situacional.html:228`, `app/templates/core/_barra_gestao.html:63-68`. | Barra própria, gap 6, margem inferior 8, sem quadros. `app/templates/ponto/ausencias.html:20-27,49-69`. | Cópia dos quadros da casa, mesmas medidas. `app/templates/chamados/painel_gestao.html:41-53,94-142`. |
-| (b) Pílula | 30 px, letra 11, peso 600, lateral 12, gap 6. Atalho com padding próprio 5×10. `app/static/css/hasner-ponto.css:535`, `app/templates/core/_barra_gestao.html:68`. | Letra 11, peso 600, padding 4×12, borda 2, canto 999, altura automática. `app/templates/ponto/ausencias.html:20-27`. | Pílula de 30 px da casa, mas gap local 5 vence o 6. `app/templates/chamados/painel_gestao.html:49-128`, `app/static/css/hasner-ponto.css:535`. |
-| (c) Campo | Já atende integralmente. `app/templates/colaboradores/partials/painel_situacional.html:233-251`. | Letra correta, padding menor e borda diferente. `app/templates/ponto/ausencias.html:74-100`. | Letra correta, padding maior, canto e borda diferentes. `app/templates/chamados/painel_gestao.html:147-205`. |
-| (d) Tabela | Letra 12, padding vertical 8 no corpo, altura variável. `app/templates/colaboradores/partials/painel_situacional.html:285-297`, `app/templates/colaboradores/partials/_ps_linha.html:5-20`. | `.hx-table`, letra 11, altura declarada 28. Cabeçalho sobrescrito, conforme abaixo. `app/templates/ponto/ausencias.html:13,131`. | Resumo em grid; lista detalhada usa `.hx-table` com medidas locais. `app/templates/chamados/painel_gestao.html:263`, `app/templates/chamados/partials/_lista_resumo.html:30-46`, `app/templates/chamados/partials/_lista_chamados.html:15-27,45-69`. |
-| (e) Título | Falta na página inicial da equipe. `app/templates/core/dashboard2.html:94-102`. | `span`, 14 px, peso 700, `#0f172a`. `app/templates/ponto/ausencias.html:39`. | `h1`, efetivamente 18 px, peso 600, margem inferior 4. `app/templates/chamados/painel_gestao.html:13`, `app/static/css/hasner-ponto.css:296`. |
-| (f) Azul | Pílulas seguem a barra; abas usam azul próprio e paginação também. `app/templates/core/_barra_gestao.html:68`, `app/templates/colaboradores/partials/painel_situacional.html:255-261`. | Lançar, Aprovar lote e Filtrar recebem `--hp-blue`. `app/templates/ponto/ausencias.html:45,95,120`, `app/static/css/hasner-ponto.css:368-382`. | Nova recebe `--hp-blue`, links genéricos também. `app/templates/chamados/painel_gestao.html:15`, `app/static/css/hasner-ponto.css:302,368-382`. |
-
-O azul canônico é `#0078d4`. O título canônico usa `--hp-text`, que vale `#1a1a2e`. `app/static/css/hasner-ponto.css:18,35,296,302`.
-
-**Cabeçalho de Ausências — achado da observação 1.**
-
-| Propriedade | Regra `.hx-table` | Ausências |
-|---|---|---|
-| Fundo | `#f4f7fc` | `#fff` |
-| Camada | 2 | 5 |
-| Sombra inferior | Sem declaração própria | `0 1px 0 #e2e8f0` |
-| Letra | 10, peso 700, maiúsculas | Herda da classe |
-| Altura declarada | 28 px | Herda da classe |
-| Hover | `#eaf0fb` | O seletor global com `:hover` ainda vence |
-
-Fontes: `app/static/css/hasner-ponto.css:418-456`, `app/templates/ponto/ausencias.html:13`.
-
-O Situacional deve receber a aparência declarada pela classe. O aval preserva expressamente a tabela de Ausências, incluindo seu tratamento local (x_1_aval.txt:9,12).
-
-A fatia 1 ainda deverá fornecer a medida de 26 px e a família herdada. Sua implementação nesta cópia está [nao verificado].
-
-## 2. QUEM MAIS LÊ
-
-### CSS
-
-Proponho duas classes novas, `.hx-campo-filtro` e `.hx-table-modelo`, compartilhando nesta última as declarações visuais necessárias de `.hx-table`. Manter os seletores de ordenação e paginação vinculados à classe existente. `app/static/css/hasner-ponto.css:306-339,418-456`, `app/static/js/hasner-table.js:359-366`.
-
-Modificar os seletores globais de `input` e `select` alcançaria formulários fora das três telas. O título e o azul já têm regra central, portanto dispensam alteração de sua declaração. `app/static/css/hasner-ponto.css:296,302,306-339,368-382`.
-
-**Censo de `.hx-table`**, caminhos relativos a `app/templates/`:
-
-| Diretório | Arquivos e linhas |
-|---|---|
-| `chamados/partials/` | `tabela_chamados.html:5`, `_he_da_central.html:4`, `_lista_chamados.html:15` |
-| `core/` | `log_auditoria.html:42`, `dashboard_supervisor.html:37,59,81,107` |
-| `core/config/` | `contas_setores.html:8-12,36-39`, `_contas_setores_atividades.html:14`, `parametros.html:26`, `saude.html:25`, `feriados.html:32`, `sindicatos.html:11`, `carga_semanal.html:12`, `aplicacoes.html:75` |
-| `ferias/` | `agendar_lote.html:32`, `cancelar_admin_massa.html:35`, `solicitacoes.html:7`, `saldo.html:54`, `_secao_colab.html:112` |
-| `relatorios/` | `ferias_vencendo.html:28`, `inconsistencias.html:24`, `horas_mes.html:46`, `atestados_lote.html:58`, `ranking_furos.html:52`, `absenteismo.html:24`, `beneficios_consolidado.html:47`, `extrato_parcial.html:47`, `atestados.html:26`, `afastados.html:22` |
-| `ponto/` | `fechamento.html:259`, `ausencias.html:131`, `flip_fila.html:7`, `motivos_retratacao.html:17`, `importar_aej.html:35`, `historico_atestados.html:32`, `batidas_offline_pendentes.html:39`, `gestao_he_periodo_previa.html:42`, `turnos_abertos.html:66`, `tipos_ausencia.html:29`, `fila_justificativas.html:86` |
-| `colaboradores/` | `pracas.html:15`, `beneficios_colaborador.html:16`, `linhas_transporte.html:45`, `empresas.html:15`, `conta_bancaria_historico.html:16`, `gestao_usuarios.html:14`, `fila_solicitacoes_beneficio.html:39`, `configuracao_va.html:45`, `editar.html:185`, `vincular.html:52` |
-| `colaboradores/partials/` | `_postos_tabela.html:2`, `_lista_tabela.html:2` |
-| `colaboradores/uniformes/` | `_gaveta.html:8`, `_pecas.html:16`, `lista.html:15` |
-| `folha/` | `_rescisao_lista.html:4`, `historico_exportacoes.html:7`, `_rescisao_emissoes.html:3`, `rubricas_quadro.html:35,68`, `_gestao_lista.html:22`, `_retrato_lista.html:23`, `integracoes_lista.html:15`, `_rescisao_posicao.html:46`, `_gestao_colunas.html:62`, `_gestao_txts.html:4` |
-| `holerite/` | `confirmacao.html:20`, `lista_dp.html:46` |
-
-Testes que nomeiam a classe: [nao verificado]
-
-- `app/chamados/tests/test_atalho_he_na_central.py:629`.
-- `app/folha/tests/test_smoke_gestao_folha.py:1160-1172`.
-
-Todos esses consumidores podem receber mudanças indevidas se forem alterados os valores da classe existente. As sobrescritas efetivas de cada consumidor estão [nao verificado].
-
-### Peça `_barra_gestao.html`
-
-Includes encontrados, caminhos relativos a `app/templates/`:
-
-- `chamados/resolver.html:34-35`.
-- `colaboradores/partials/_vinculo_barra.html:2`.
-- `colaboradores/partials/painel_situacional.html:228`.
-- `colaboradores/uniformes/lista.html:6`.
-- `core/config/_contas_setores_contas.html:37`.
-- `core/config/contas_setores.html:47`.
-- `core/painel_campo.html:16`.
-- `escala/tipos_lista.html:20`.
-- `folha/_gestao_barra.html:10`.
-- `folha/_retrato_barra.html:121`.
-- `holerite/_barra_holerite.html:7`.
-
-Referências diretas à peça nos testes: [nao verificado]
-
-- `app/chamados/tests/test_e3_r3_c6_sem_banco.py:425`.
-- `app/colaboradores/tests/test_o122_etapa0_barra_e_a_mesma.py:3,85,510-512`.
-- `app/colaboradores/tests/test_uniformes.py:319-320`.
-- `app/escala/tests/test_o122_etapa1_barra_em_tipos.py:6`.
-- `app/folha/tests/test_retrato_folha_duas_cascas.py:9,26`.
-- `app/folha/tests/test_retrato_folha_quadros.py:1106`.
-- `app/folha/tests/test_smoke_gestao_folha.py:1144`.
-- `app/holerite/tests/test_selo_barra_drawer.py:315,374,386,396`.
-
-## 3. A BARRA COM LINK
-
-A peça percorre os quadros e itens recebidos. A pílula comum sai como `span`, com `hx-stat hx-stat-fx`, classe adicional opcional, `active` conforme seleção, atributos do montador, `title` e navegação por `onclick` quando há endereço. O número sai em `<b>`, peso 700. `app/templates/core/_barra_gestao.html:63-68`.
-
-O ramo `resolver_controles` pode emitir `button type="button"` com `data-navegar-lista`, número, texto do número e os estados de espera. Atalhos já admitem link ou botão. `app/templates/core/_barra_gestao.html:12-56,68`.
-
-| Cor | Fundo | Borda | Texto |
-|---|---|---|---|
-| Cinza | `#f8fafc` | `#e2e8f0` | `#475569` |
-| Amarelo | `#fffbeb` | `#fde68a` | `#92400e` |
-| Verde | `#f0fdf4` | `#bbf7d0` | `#166534` | [nao verificado]
-| Vermelho | `#fef2f2` | `#fecaca` | `#b91c1c` |
-| Azul | `#eff6ff` | `#bfdbfe` | `#1e40af` |
-
-Fonte da paleta: `app/templates/core/_barra_gestao.html:68`.
-
-**Menor alteração proposta:** aceitar `it.pilula_link` quando houver `it.href`. Acrescentar um ramo com `<a href="…">` completo, preservando atributos, classes, seleção, ícone, rótulo, número e estilo da pílula. O ramo existente fica literalmente como está quando a opção falta. A própria peça documenta a importância das tags completas. `app/templates/core/_barra_gestao.html:42-49,68`.
-
-### O122
-
-`app/colaboradores/tests/test_o122_etapa0_barra_e_a_mesma.py` tem várias provas distintas:
-
-- Linhas 216-223, presença de 9 pílulas e 5 atalhos na fixture.
-- Linhas 225-259, caracterização histórica dos bytes brutos e sem espaços entre tags.
-- Linhas 262-289, comparação canônica do DOM.
-- Linhas 382-402, presença de 10 pílulas e 6 atalhos na rota real desta base.
-- Linhas 152-175,404-441, comparação no Chromium de geometria e 15 propriedades de estilo, além da tag.
-- Linhas 444-535, contextos Holerite e exaustivo, com igualdade exata do HTML renderizado.
-- Linhas 547-633, ramos adicionais de atributos, ícones e botões.
-
-A opção nova ficará fora dos contextos atuais. O teste precisa exercitar explicitamente o link opt-in. O O122 também não guarda `font-family`, gap, line-height ou valores absolutos de CSS quando ambos os lados recebem a mesma folha modificada. `app/colaboradores/tests/test_o122_etapa0_barra_e_a_mesma.py:152-175,509-535`.
-
-## 4. AUSÊNCIAS
-
-A rota é `/ponto/ausencias/`. O universo comum contém mês, ano, datas válidas `de/ate`, registro normalizado, colaborador e tipo quando presentes. `app/ponto/urls.py:54`, `app/ponto/views.py:2222-2265,2379`.
-
-Na tabela abaixo, `Q` representa `q_universo`, `E` o efeito válido escolhido e `S` o status válido escolhido.
-
-| Contador | Endereço relativo | Número | Cor atual | Cor da casa pelo aval | Onde |
-|---|---|---|---|---|---|
-| Todos | `?Q[&efeito=E]` | `count_total` | Cinza `#f1f5f9` | Cinza | `app/templates/ponto/ausencias.html:50-52` |
-| Pendente | `?Q&status=pendente[&efeito=E]` | `count_pendente` | Amarelo `#fef3c7` | Amarelo | `app/templates/ponto/ausencias.html:54-56` |
-| Aprovada | `?Q&status=aprovada[&efeito=E]` | `count_aprovada` | Verde `#dcfce7` | Verde | `app/templates/ponto/ausencias.html:58-60` |
-| Rejeitada | `?Q&status=rejeitada[&efeito=E]` | `count_rejeitada` | Vermelho `#fee2e2` | Vermelho | `app/templates/ponto/ausencias.html:62-64` |
-| Abona | `?Q&efeito=abona[&status=S]` | `cnt.abona` | Verde `#dcfce7` | Verde | `app/templates/ponto/ausencias.html:67` |
-| Desconta | `?Q&efeito=desconta[&status=S]` | `cnt.desconta` | Vermelho `#fee2e2` | Vermelho | `app/templates/ponto/ausencias.html:68` |
-| Suprime | `?Q&efeito=suprime[&status=S]` | `cnt.suprime` | Cinza `#f1f5f9` | Cinza | `app/templates/ponto/ausencias.html:69` |
-
-Cores atuais e seleção: `app/templates/ponto/ausencias.html:20-27`. Cores de destino: `app/templates/core/_barra_gestao.html:68`, x_1_aval.txt:12.
-
-Os quatro contadores de Status são calculados sobre o recorte por Efeito. Os três de Efeito são calculados sobre o recorte por Status. A lista aplica ambos. Status e efeito desconhecidos são descartados antes dessa composição. `app/ponto/views.py:2271-2330,2375-2379`.
-
-Todos fica ativo quando não existe status escolhido. Os demais ficam ativos pela igualdade da chave correspondente. O clique repetido em Efeito mantém sua seleção. `app/templates/ponto/ausencias.html:50-69`.
-
-Os valores numéricos de produção estão [nao verificado].
-
-### Teclado e navegação
-
-Os sete elementos atuais são âncoras reais, com `href`, sem navegação JavaScript necessária. A mesma semântica permite Tab, Enter, menu de contexto e abertura em outra aba. `app/templates/ponto/ausencias.html:50-69`. Comprovação no navegador [nao verificado].
-
-### Campos e título
-
-| Campo | Letra | Padding | Canto | Borda |
-|---|---:|---|---:|---|
-| De, Até, Registro | 12 | 3×6 | 6 | `#e2e8f0` |
-| Colaborador, Tipo | 12 | 3×6 | 6 | `#e2e8f0` |
-| Busca local | 12 | 3×10 | 999 | `#e2e8f0` |
-
-Fontes: `app/templates/ponto/ausencias.html:74-94,97-100`.
-
-O título atual é `span` com texto Ausências. O mês aparece separadamente em `strong`, letra 13 e azul. Proposta de trocar somente o elemento do título por `h1`, preservando o mês. `app/templates/ponto/ausencias.html:39-41`, `app/static/css/hasner-ponto.css:296`.
-
-### Testes que localizam os contadores [nao verificado]
-
-`app/core/tests/test_smoke_clique_ausencia_efeito.py`:
-
-| Linha | Localizador |
-|---|---|
-| 48 | `.chip-efeito strong`, três números em ordem |
-| 49 | `.status-card.aprovada:not(.chip-efeito) strong`, número de Aprovada |
-| 50 | `.chip-efeito.ativo`, lê primeira palavra do texto |
-| 213-214 | Asserções dos números e efeito ativo |
-| 222-224 | Asserções após retirada de linha pelo filtro |
-| 251-256 | Formulário preserva Status e Efeito |
-
-Localizadores novos devem ler os links da barra, o `<b>` e `.active`. As asserções existentes permanecem. `app/templates/core/_barra_gestao.html:68`.
-
-`app/ponto/tests/test_ausencia_efeito_pelo_estado.py`:
-
-| Linha | Leitura do contador |
-|---|---|
-| 57-58 | Parser exige tag `a`, classe `status-card` e captura `href` |
-| 70-79 | Captura primeira palavra do texto e último inteiro |
-| 114-125 | Faz GET no próprio endereço extraído |
-| 150,185-186 | Localiza Abona e demais efeitos pelo rótulo |
-| 191-201,208-209 | Confere número, endereço e lista, inclusive zero |
-| 339-347 | Sete links e datas preservadas |
-| 354-366 | Registro e descarte de data inválida |
-| 385-424 | Combinação de Status e Efeito, partições e filtro inválido |
-| 432-449 | 24 requisições, cada uma conferindo os sete links |
-| 477-483 | Catálogo, chips e coluna |
-
-Basta adaptar a identificação do elemento na linha 57. O parser já acumula texto dos descendentes. `app/ponto/tests/test_ausencia_efeito_pelo_estado.py:57-79`.
-
-Outro resultado encontrado foi o stub `chipAtivo`, sem seletor de contador, em `app/core/tests/test_smoke_chromium_interceptacao.py:29,212`. Outros localizadores específicos dos sete contadores [nao verificado].
-
-## 5. PAINEL SITUACIONAL
-
-A tabela principal sequer tem classe atualmente. Tem `border-collapse:collapse`, largura 100%, letra 12, cabeçalho `#f1f5f9`, texto `#475569`, peso 600 e padding 5×10. Cada célula do corpo escreve padding 8×10. `app/templates/colaboradores/partials/painel_situacional.html:285-299`, `app/templates/colaboradores/partials/_ps_linha.html:5-20`.
-
-Os ícones de GPS chegam a 20 px. A altura da linha atual varia com o conteúdo. `app/templates/colaboradores/partials/_ps_linha.html:15-18`. Altura real [nao verificado].
-
-A classe `.hx-table-modelo` deve entrar na tabela principal e compartilhar letra, altura, padding e aparência do cabeçalho. Retirar as medidas inline correspondentes das dez colunas e das respectivas células. Preservar os seletores `data-key`, alinhamentos, cores dos estados e a classe `ps-row`. `app/templates/colaboradores/partials/painel_situacional.html:285-302`, `app/templates/colaboradores/partials/_ps_linha.html:1-20`.
-
-A classe `.hx-table` acionaria código genérico de inicialização, ordenação e potencial paginação. Os cabeçalhos do Situacional devem ficar sem os seletores de cursor e hover de ordenação. `app/static/js/hasner-table.js:54,199-215,359-366`, `app/static/css/hasner-ponto.css:440-456`.
-
-### Paginação
-
-A função já:
-
-- Mede a primeira `tr.ps-row`, o cabeçalho, a altura disponível e o deslocamento da tabela.
-- Divide o espaço disponível pela altura medida da linha, arredondando para baixo e respeitando mínimo de cinco pessoas.
-
-`app/templates/colaboradores/partials/painel_situacional.html:78-92`.
-
-O paginador utiliza essa quantidade para calcular o intervalo `1-N de total`. Durante a carga, distingue ainda o universo do servidor. Ao receber novos lotes, reaplica filtros preservando a página. `app/templates/colaboradores/partials/painel_situacional.html:114-155`.
-
-Portanto, basta a altura nova passar a vencer. O número exato de pessoas que caberá a 1920 e 1366 está [nao verificado].
-
-A carga inicial e os lotes usam `_ps_linha.html`, respectivamente em `app/templates/colaboradores/partials/painel_situacional.html:302` e `app/templates/colaboradores/partials/_ps_lote.html:11`.
-
-### Gavetas
-
-| Hospedeiro | Include |
-|---|---|
-| Central | `app/templates/chamados/painel_gestao.html:111` |
-| Vínculos | `app/templates/colaboradores/vincular.html:25` |
-| Painel Operacional | `app/templates/core/painel_operacional.html:139` |
-
-Os três incluem `botao_painel_situacional.html`, cuja janela busca a rota do mesmo fragmento. `app/templates/colaboradores/partials/botao_painel_situacional.html:2,23-32`, `app/colaboradores/urls.py:91`, `app/colaboradores/views.py:3054`.
-
-### Título e rolagem
-
-Inserir `h1` com Painel Situacional dentro de `#painel-aninhado`, imediatamente antes de `#painel-aninhado-corpo`. Esse ponto está dentro do ramo staff. `app/templates/core/dashboard2.html:76,94-102`.
-
-O grid conserva `height:calc(100vh - 66px)`. O cabeçalho ocupa espaço dentro do card flexível e o corpo mantém `flex:1;overflow-y:auto`. Essa estrutura evita adicionar altura externa ao grid. A prova de ausência de nova rolagem está [nao verificado]. `app/templates/core/dashboard2.html:94-102`.
-
-O colaborador tem template próprio e a gaveta recebe diretamente o fragmento. Assim, nenhum deles recebe o novo título. `app/core/views.py:281-282`, `app/colaboradores/views.py:3054`.
-
-## 6. CENTRAL
-
-| Filtro | Hoje | Item (c) |
-|---|---|---|
-| Busca `q` | 12, 6×12, canto 8, `#e2e8f0` | 12, 5×10, canto 6, `#cbd5e1` |
-| Urgência | 12, 6×10, canto 8, `#e2e8f0` | 12, 5×8, canto 6, `#cbd5e1` |
-| Empresa | 12, 6×10, canto 8, `#e2e8f0` | Idem |
-| Praça | 12, 6×10, canto 8, `#e2e8f0` | Idem |
-
-Fontes: `app/templates/chamados/painel_gestao.html:147-153,176-182,189-205`, `app/templates/colaboradores/partials/painel_situacional.html:233-251`.
-
-Os campos ocultos conservam estado, e os controles de ação e colunas ficam como estão. `app/templates/chamados/painel_gestao.html:154-175,209-255`.
-
-O título já recebe o `h1` canônico. A classe `.hx-title` tem declaração em `hasner-ui.css`, que essa casca não carrega. `app/templates/chamados/painel_gestao.html:13`, `app/templates/base.html:17`, `app/static/css/hasner-ui.css:1386`.
-
-## 7. AS DUAS CASCAS
-
-| Tela | Casca | Prova |
-|---|---|---|
-| Painel na inicial | `base.html` | `app/templates/core/dashboard2.html:1` |
-| Ausências | `base.html` | `app/templates/ponto/ausencias.html:1` |
-| Central | `base.html` | `app/templates/chamados/painel_gestao.html:1` |
-| Painel em gaveta | Fragmento, na casca do hospedeiro | `app/colaboradores/views.py:3054` |
-
-Vincular e Painel Operacional também estendem `base.html`. `app/templates/colaboradores/vincular.html:1`, `app/templates/core/painel_operacional.html:1`.
-
-As duas cascas carregam `hasner-ponto.css` na linha 17. Ambas carregam o JS de tabela. `app/templates/base.html:84`, `app/templates/base_app.html:78`.
-
-A prova pelo grafo de includes atende ao rito de front, combinada com a ausência de mudanças nos consumidores antigos da peça. Execução da prova [nao verificado]. `.claude/skills/front-ui/SKILL.md:15-17`.
-
-## 8. A TRAVA
-
-A última lei da cópia é **L11**, sobre a medida única dos ícones de estado do espelho. `
-
-[truncado em 20000 de 30502 caracteres]
-
-_9080 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9081 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

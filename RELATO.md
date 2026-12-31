@@ -31280,3 +31280,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:18 colhido PILULA-UMA-MEDIDA r_2/r.rc (03:10 rc=1) -- fatia 1: 23 dos 24 defeitos pegos; ficam p11 (a letra herdar também o tamanho), na fila, e a queda de Contas e setores, que sozinha passou 4 de 4 e é da máquina cheia
 - 03:18 colhido PILULA-UMA-MEDIDA r_m1/r.rc (03:08 rc=1) -- fatia 2: as duas quedas e os dois defeitos vivos já no pedido do construtor_m2, que espera a bateria terminar
 - 03:22 colhido VINCULAR-UI r_p2/r.rc (03:22 rc=1) -- passo 2: 14 de 14 defeitos pegos; o código certo passa em 1.473 dos 1.474 testes. Cai um teste antigo que roda sem banco e troca por boneco a consulta de batidas: agora a linha também pergunta pelo aplicativo, e o boneco dele não cobre. Muda o preparo do teste, uma linha, nenhuma afirmação; vai junto com o que o verificador achar
+- 03:55 c61u: a bateria rodou os 149 selos e 147 ficaram verdes; os dois vermelhos sao de teste (falta o teste fora de transacao para a lista da Folha que se refaz; a casa de mentira do selo da trava nao tem o carimbo que o hook novo cobra); nada subiu; cura em dois elos por cima da pilha, construtor_selos13
+- 03:55 colhido CENTRAL-DE-ACAO-LISTA-F5 c61u/host/r.rc (03:52 rc=1) -- dois selos de teste, cura em construtor_selos13
+- 03:55 colhido CENTRAL-DE-ACAO-LISTA-F5 c61u/pouso/r.rc (03:52 rc=2) -- parou antes do primeiro merge, como devia
+- 03:55 DESPACHO ESMERIL-DA-FABRICA: duas curas de teste da bateria -> Codex | leitura final -> opus
