@@ -20173,6 +20173,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 03:20:37 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:e41cb4b07b (1602 car., na trilha privada)
+
 **31/12 03:10:55 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b29ca87bc4 (1258 car., na trilha privada)
 
 **31/12 02:06:26 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e32ea079c2 (1219 car., na trilha privada)
@@ -31270,3 +31272,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:11 PILULA-UMA-MEDIDA fatia 2: a prova achou 2 quedas e 2 defeitos vivos. (a) o teste novo acusava rolagem lateral na tela inicial: medido, é da casca, igual na base (2.446 px a 1.366), das gavetas escondidas; muda o teste. (b) a cor da pílula foi reescrita num formato que um teste antigo não lê: o desenho volta ao texto de antes. Volta do meio ao construtor, dentro do teto
 - 03:13 colhido PILULA-UMA-MEDIDA diag_m2/r.rc (03:12 rc=0) -- a linha da tabela mede 28 com e sem a regra do ícone de GPS, na letra dele e na da máquina de prova: a regra sai
 - 03:13 PUXADA PILULA-UMA-MEDIDA fatia 2 -> construtor_m2 (volta do meio, quatro acertos)
+- 03:18 colhido NUNCA-BATEU-NA-FOLHA final/laudo_1.md -- leitura final APROVADA, bloqueia 0, fila 4, árvore 6071988d7 (commit 2849407fa): vai no comboio seguinte. Fila: dois textos do programa e a sonda sob ordem ainda dizem o de antes; medir o tempo da tela junto com a medida de depois; a lista de contadores que mudam, que o aval manda pôr aqui: Responsável e Depende de (Admin ganha, Sem ação disponível perde), as pílulas e as colunas da Folha quando se filtra por responsável, o total da lista filtrada, o PDF e o Raio-X. Em produção, 18 pessoas passam a Admin e 1 fica (col304, quatro dias fora da lista C5, furo no espelho)
+- 03:18 colhido PILULA-UMA-MEDIDA r_2/r.rc (03:10 rc=1) -- fatia 1: 23 dos 24 defeitos pegos; ficam p11 (a letra herdar também o tamanho), na fila, e a queda de Contas e setores, que sozinha passou 4 de 4 e é da máquina cheia
+- 03:18 colhido PILULA-UMA-MEDIDA r_m1/r.rc (03:08 rc=1) -- fatia 2: as duas quedas e os dois defeitos vivos já no pedido do construtor_m2, que espera a bateria terminar
