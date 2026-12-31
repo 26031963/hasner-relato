@@ -31011,3 +31011,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:13 colhido CENTRAL-DE-ACAO-LISTA-F5 volta_c61/r.rc (23:04 rc=0) -- suíte inteira do c61 verde, 23.619 testes
 - 23:13 c61: a bateria passou para 00:50. Ela leva 47 minutos, e depois da meia-noite o pouso espera o carimbo do ensaio de 31/12 de qualquer jeito; assim o Codex trabalha até lá. Parei a rodada que tinha largado há segundos (minha), registro em c61/host/velho_2313
 - 23:15 colhido ESMERIL-DA-FABRICA construtor_b6/r.rc (23:12 rc=0) -- alívio da bateria: os três pontos da leitura final curados, 200 de 200 e 200 de 200; a frase da VOLTA DO MEIO entrou e a referência congelada foi regerada no mesmo commit; commit a25026f1a. Faltam os 20 defeitos, os vizinhos e a leitura final nova
+- 23:18 colhido SMOKE-NAVEGADOR-ZUMBI-PISTA2 r_1/r.rc (23:10 rc=1) -- os 5 defeitos caíram; 508 testes de navegador com 2 vermelhos: um era nosso (o teste novo devolvia o módulo dos lançamentos, forma que o selo proíbe), acertado sem mudar prova nenhuma; o outro é o teste do feriado que estourou o tempo da página na pista cheia, e roda de novo na r_2
+- 23:18 colhido SMOKE-NAVEGADOR-ZUMBI-PISTA2 r_1b/r.rc (23:15 rc=0) -- 17 testes do prazo verdes
+- 23:18 colhido UNIFORMES r_f2b/r.rc (23:11 rc=0) -- 132 testes verdes com a declaração completa
+- 23:20 colhido RETRATO-POR-EVENTO construtor_3/r.rc (23:15 rc=0) -- frescor volta a dois máximos por empresa, com a comparação pessoa por pessoa; 160 de 160 e 259 de 260; commit c2dfd75b1. Prova r_2 com 12 defeitos na pista e releitura verif_3 no Codex
+- 23:20 colhido ACABAMENTO-DO-LAUDO-3012 r_1/r.rc (23:12 rc=1) -- 12 defeitos caíram; dois testes nossos estavam errados (nome em caixa alta e um dublê sem o nome novo), acertados sem mudar o produto; commit 335c2985f, prova r_2 só do grupo que caiu
+- 23:20 colhido UNIFORMES r_f2/r.rc (23:10 rc=1) -- 2.335 testes verdes e 13 de 14 defeitos caíram; o que passou tira uma trava que sobra: a do próprio pedido já impede dois "recebi", e a dos dois "pedir" caiu. Vai à leitura final
+- 23:20 colhido ESMERIL-DA-FABRICA roda_b6/r.rc (23:17 rc=0) -- 11 selos vizinhos verdes

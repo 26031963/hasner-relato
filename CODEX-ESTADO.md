@@ -1,7 +1,146 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 23:12** · publicado em **30/12/2026 23:14** (UTC-3)
+> Ultima resposta processada: **30/12/2026 23:18** · publicado em **30/12/2026 23:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 23:18 · sessao 960543665ebc · TROCA-DE-POSTO-SEM-VINCULO · verificador · origem=Code
+
+RESUMO: bloqueia 11 | fila 5 | proximo: corrigir os contraexemplos e certificar os RED | onde: app/escala/folgas.py:763
+
+## Bloqueios
+
+**B1. A fase pode inverter na divisão da foto.**
+
+12x36, com folgas fotografadas em 28/12 e 31/12. Troca em 28/12, com efeito em 29/12.
+
+| Dia | Antes | Depois |
+|---|---|---|
+| 29/12 | Trabalho | **Folga** |
+| 30/12 | Trabalho | Trabalho |
+| 31/12 | Folga | Folga |
+
+A função procura uma folga equivalente somente em 29 e 30. Como ambos eram trabalho, não cria referência. A foto nova contém apenas 31/12 naquele mês e passa a determinar outra paridade. O valor correto em 29/12 é trabalho. `app/escala/folgas.py:765-775`, `app/escala/models.py:1624-1637`.
+
+Outro caso: troca em 30/12, foto com folga em 30/12 e âncora de trabalho nesse mesmo dia. Em 31/12 deveria trabalhar. Como não cabe outra referência no mês, o sucessor volta à âncora e declara folga. `app/escala/folgas.py:766-770`, `app/escala/models.py:1559-1568`.
+
+**B2. Migrar folga manual pode reescrever a fase anterior ao corte.**
+
+Âncora de trabalho em 27/12, única folga manual de dezembro em 29/12, sem célula em 28/12. Antes da troca, 28/12 é trabalho pela foto. Depois da migração da folga, dezembro fica sem foto no vínculo antigo e 28/12 passa a folga pela âncora. O correto é conservar trabalho em 28/12. `app/escala/folgas.py:747-748`, `app/escala/folgas.py:776`, `app/escala/models.py:1559-1568`.
+
+**B3. A→B→A não recompõe a chave de feriado de todos os futuros.**
+
+Em 28/12, vínculo futuro de 01/01/2027 com chave `False`. A não tem marca e B opera em feriado. A primeira troca grava `True`. No retorno a A, o vínculo de 01/01 herda o `True` intermediário, porque seu início difere de 29/12. O correto é recuperar `False`. Em um 5x2 com feriado em 01/01, isso troca folga por trabalho previsto. `app/colaboradores/services/vinculo.py:1260-1265`, `app/colaboradores/services/feriado_do_posto.py:194-206`, `app/escala/models.py:1646-1676`.
+
+**B4. Célula futura pode sobreviver sem vínculo que a cubra.**
+
+A está aberto desde 01/12. Existe futuro declarado de 01/01 a 05/01. Uma célula gerada de 06/01 aponta para A e declara trabalho. A troca em 28/12 limita o sucessor a 31/12. Em 06/01, nenhum futuro cobre a data e o laço pula a célula.
+
+Pelo recorte de vigência implementado, a célula gerada deveria ficar com `trabalha=False`, geradora nula e DNA sem vínculo. Essa operação já existe na porta de regeneração. `app/colaboradores/services/vinculo.py:1246-1256`, `app/colaboradores/services/vinculo.py:1273-1280`, `app/ponto/portas/celula.py:328-356`.
+
+**B5. A proteção de competência depende da existência de célula e da empresa de origem.**
+
+- Troca em 28/12, efeito em 29/12, competência 01/2027 entregue na origem, sem célula em 29/12. O vínculo e a foto são alterados sem consultar o veto daquela data.
+- Transferência na mesma data para empresa B, com competência entregue em B e aberta em A. A regeneração consulta A antes de gravar a mudança de empresa.
+
+Nos dois casos, o correto é recusar o efeito sobre a competência protegida e conservar os registros anteriores. `app/colaboradores/services/vinculo.py:1252-1278`, `app/colaboradores/views.py:1701-1704`, `app/ponto/services/fechamento.py:2058-2077`, `app/ponto/portas/celula.py:257-259`.
+
+**B6. A troca altera fechamento de competência anterior ao efeito.**
+
+Em 28/12, suponha competência 12/2026 encerrada em 20/12, ainda livre, com `previsto_em` preenchido. A chamada irrestrita de `invalidar_previsto` limpa esse carimbo e altera `atualizado_em`. O correto é preservar integralmente esse fechamento anterior. `app/colaboradores/services/vinculo.py:1283`, `app/ponto/services/fechamento.py:2118-2134`.
+
+**B7. Concorrência com o gerador pode criar célula com vínculo vencido.**
+
+Interleaving possível em 28/12:
+
+1. Gerador carrega A aberto e verifica que 29/12 está sem célula.
+2. Troca fecha A e cria B a partir de 29/12.
+3. Gerador cria a célula de 29/12 usando a instância antiga de A.
+
+O correto é gravar a geradora B. O gerador carrega candidatos e cria células sem reler a vigência sob a trava da pessoa. A juíza posteriormente rejeita a geradora A vencida. `app/ponto/portas/celula.py:1666-1696`, `app/colaboradores/services/vinculo.py:1269`, `app/escala/alimentacao.py:289-304`.
+
+**B8. A empresa relida pode estar fora das travas adquiridas.**
+
+Em 28/12, uma transferência A→B lê A como empresa de origem. Outra transferência A→C conclui antes da aquisição das travas. A primeira operação relê a pessoa em C, mas adquiriu somente A e B. Pode alterar a escala de 29/12 enquanto a entrega de C ocorre.
+
+O correto é recusar a operação pela mudança concorrente de empresa, conforme já fazem outros escritores. `app/colaboradores/views.py:795-802`, `app/ponto/services/fechamento.py:1145-1157`, `app/ponto/portas/celula.py:761-779`.
+
+**B9. Existe falha engolida dentro da regeneração.**
+
+Troca em 28/12 com célula gerada em 29/12. Se falhar exclusivamente a trilha `regenerar_celulas_vinculo`, o evento admite falha e a exceção também é capturada pela regeneração, pois a chamada não usa `ato_humano=True`. A ficha e a célula podem confirmar a troca mesmo sem essa trilha.
+
+Pela exigência de tudo ou nada, o correto é recusar e reverter o ato. `app/colaboradores/services/vinculo.py:1279-1280`, `app/ponto/portas/celula.py:466-490`, `app/core/observ.py:94-161`.
+
+**B10. A frase omite ou antecipa a mudança de vínculo futuro.**
+
+- Em 28/12, pessoa sem vínculo atual, mas com vínculo A a partir de 05/01. A operação muda o futuro para B e devolve aviso vazio. O correto é informar efeito em 05/01.
+- Se A termina em 28/12 e o próximo vínculo começa em 05/01, a frase anuncia escala em B desde 29/12, embora exista intervalo sem cobertura.
+
+`app/colaboradores/services/vinculo.py:1240-1247`, `app/colaboradores/services/vinculo.py:1284`, `app/colaboradores/services/aviso_posto.py:27-29`.
+
+**B11. Falta certificação da entrega obrigatória.**
+
+O teste de navegador está escrito para as três portas, incluindo o caso de 28/12→29/12. Suíte, navegador, RED na base e mutantes permanecem sem certificação no anexo x_2. `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:223-241` [nao verificado].
+
+A lista individual dos 71, com dinheiro antes e depois, também permanece pendente para o fechamento da obra, conforme os anexos x_2 e x_3. [nao verificado]
+
+## Demais verificações
+
+- **Âncora pura.** A cópia integral conserva a âncora, calendário, tipo e campos da régua. Com âncora de trabalho em 28/12 e sem foto, 29/12 é folga, 30/12 trabalho, 31/12 folga, 01/01 trabalho, seguindo a mesma alternância até 31/01. `app/colaboradores/services/vinculo.py:1250-1252`, `app/escala/models.py:1562-1568`.
+- **Ciclo personalizado.** Conserva o template e seus horários por dia da semana. Caso específico com blocos executado [nao verificado]. `app/escala/models.py:392-413`, `app/escala/models.py:1119-1124`.
+- **Fechamento da vigência.** Com `regenerar=False`, `fechar_vigencia` atualiza o fim e desativa A sem executar a regeneração própria. A seleção direta de células começa em amanhã. `app/colaboradores/services/vinculo.py:747-769`, `app/colaboradores/services/vinculo.py:1254-1256`, `app/colaboradores/services/vinculo.py:1269-1270`.
+- **Madrugada.** A geometria carrega os vínculos e seleciona o dono por data. O teste exige entrada em 28/12 e saída em 29/12 pertencentes a 28/12. Resultado executado [nao verificado]. `app/ponto/turnos.py:2058-2069`, `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:207-220`.
+- **Feriado.** Administrativo recebe `False`. Marca declarada do posto prevalece nos demais cargos. A localização municipal acompanha o vínculo do dia, inclusive no leitor utilizado pelo fechamento. Ressalva de trocas repetidas em B3. `app/colaboradores/services/feriado_do_posto.py:194-206`, `app/core/feriados.py:135-166`, `app/ponto/services/fechamento.py:900-901`.
+- **Atomicidade.** As três portas chamam a função dentro do atomic da ficha. O lote marca rollback quando a função recusa qualquer pessoa. A trilha principal é estrita. Os callbacks da regeneração são registrados com `on_commit`. Ressalva B9. `app/colaboradores/views.py:443-451`, `:837-871`, `:1698-1721`, `app/colaboradores/services/vinculo.py:1266`, `app/ponto/portas/celula.py:658`.
+- **Travas.** A ordem normal empresa→pessoa→vínculo acompanha a confirmação do Plano. A edição humana toma empresa→pessoa→célula. Travamento cruzado efetivamente reproduzido [nao verificado]. `app/escala/views_plano_folgas.py:132-141`, `app/ponto/portas/celula.py:761-787`.
+- **Retirada e ausência de vínculo.** A retirada continua alterando somente a ficha. Sem vínculo declarado, a função retorna antes de criar escala. `app/colaboradores/views.py:887-903`, `app/colaboradores/services/vinculo.py:1243-1244`.
+
+## Fila
+
+1. **Painel operacional.** Agrupa a pessoa pelo posto da ficha imediatamente. Saldo conhecido. `app/core/services/painel_op.py:98-104`, `:250-255`.
+2. **Semana do posto.** Seleciona pessoas por qualquer vigência naquela semana e depois carrega previsto e realizado por pessoa-dia, permitindo duplicidade entre A e B. Saldo conhecido. `app/escala/services/semana_do_posto.py:66-85`, `:135-143`.
+3. **Outros leitores.** O aplicativo escolhe vínculo ativo futuro. A gaveta individual usa o posto da escala ativa. A visibilidade do supervisor segue o posto da ficha. Cobrança ou gravação indevida adicional por esses caminhos [nao verificado]. `app/api/views.py:331-333`, `:917-929`, `app/colaboradores/services/drawer.py:28-38`, `app/colaboradores/mixins.py:263-265`.
+4. **Resposta do lote.** Falha na ficha ou histórico posterior à chamada de troca propaga exceção, embora desfaça o lote. O teste antigo exige essa propagação. `app/colaboradores/views.py:862-869`, `app/colaboradores/tests/test_gaveta_do_posto.py:301-312`.
+5. **Cobertura antiga retirada.** O teste de falha do carregador perdeu a porta de retirada. A defesa simulada de vínculo sem posto e a prova de falha na leitura do nome também foram removidas no diff fornecido. A prova de trilha estrita acrescentada cobre outra falha. `app/colaboradores/tests/test_troca_de_posto_avisa_o_vinculo.py:116-132`, `:203-225`.
+
+## Cinco defeitos que escapam da matriz escrita
+
+| Defeito | Prova ausente |
+|---|---|
+| B1 | Foto com paridades distintas dos dois lados do corte. `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:144-161` |
+| B2 | Fase de hoje sem célula após migrar a última folga manual do mês. Mesmo arquivo, `:144-177`. |
+| B3 | Retorno a A com futuro preexistente de chave própria. Mesmo arquivo, `:130-143`. |
+| B4 | Célula após o fim declarado de um futuro. Mesmo arquivo, `:107-128`. |
+| B5 | Competência entregue sem célula ou transferida entre empresas. Mesmo arquivo, `:86-105`. |
+
+A passagem efetiva desses defeitos pela suíte completa está [nao verificado]. [nao verificado]
+
+**Produção.** O anexo x_3 informa 71 divergências, 18 com diferença de cidade, praça ou marca de feriado, e dinheiro ainda não medido. Impacto financeiro individual e estado atual [nao verificado].
+
+PERGUNTAS DE LEI: 0
+
+## 30/12 23:15 · sessao eb269ea7304b · RETRATO-POR-EVENTO · construtor · origem=Code
+
+RESUMO: verde | proximo: sessão certificar RED, mutantes e suíte | onde: app/folha/retrato_folha.py:1669
+
+- **T-1.** Consulta agrupada por empresa e competência, com dois máximos e comparação individual do fechamento visto. `app/folha/retrato_folha.py:1669-1677`.
+- **T-2.** SQL construído pelo ORM. Conferi estaticamente a referência `colaborador_id` pela chave estrangeira em `app/ponto/models.py:410` e pela junção em `app/colaboradores/models.py:323`. SQL compilado [nao verificado].
+- **T-3.** Preservados `nunca lavrado` e a comparação com a manhã quando falta o visto. `app/folha/retrato_folha.py:1674,1681-1688`.
+- **T-4.** Teste individual substituído pelo A/B. Preserva a prova sobre `refeita_em` e acrescenta colisão entre pessoas e precisão de microssegundos. `app/folha/tests/test_retrato_por_fato.py:168-179`.
+
+**RED e mutante.** Substituir `Cast('colaborador_id', TextField())` pelo identificador da pessoa com maior instante visto. A primeira asserção A/B deverá falhar, pois B esconderá o atraso de A. `app/folha/tests/test_retrato_por_fato.py:176`.
+
+Os testes antigos de custo permanecem intactos. `app/folha/tests/test_gestao_folha.py:1145` e `app/folha/tests/test_gestao_volta1.py:296`.
+
+**Teto medido pelo `git diff --numstat`:**
+
+| Categoria | Adições | Teto |
+|---|---:|---:|
+| Produto | 160 | 160 |
+| Testes | 260 | 260 | [nao verificado]
+
+Diff entregue na cópia, limitado aos três arquivos autorizados. `git diff --check` passou. Suíte, RED executado, mutantes e caso de origem [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 23:12 · sessao 709cada15942 · ESMERIL-DA-FABRICA · construtor · origem=Code
 
@@ -1538,154 +1677,4 @@ Sobrevivência inferida pelas assertivas atuais. Execução [nao verificado].
 - As cinco assertivas anteriormente solicitadas estão presentes. `app/ponto/tests/test_o280_bateria_da_lei.py:6732-6735`
 - O dado fornecido relata 33 mutantes mortos. Suíte completa, identidade dos valores pagos e competências exportadas [nao verificado]. [nao verificado]
 
-## 30/12 22:39 · sessao a4930bc0c845 · UNIFORMES · verificador · origem=Code
-
-RESUMO: bloqueia 4 | fila 5 | proximo: corrigir e executar a verificaçao pendente | onde: app/chamados/tests/test_contract_crons.py:239
-
-Verificação exclusivamente estática. A cópia veio sem `.git`. Histórico e diff definitivo [nao verificado].
-
-## Bloqueios
-
-1. **Comando sem declaração.** `avisar_uniforme` reprova o contrato B6.1. Declarar em `FORA_DE_PIPELINE`, seguindo os demais comandos disparados por views. `app/chamados/tests/test_contract_crons.py:239`, `app/config/crons.py:1516`.
-2. **Selo de dados pessoais.** `motivo_visivel` corresponde ao padrão `motivo` e está fora do inventário. Declarar a coluna booleana em `ISENTOS`. `bin/sombra_regras_pessoais.py:196`, `:244`, `bin/sombra_selo_pessoal.py:30`.
-3. **Retorno de versão inseguro.** Confirmar um pedido com foto e reverter a migration perde a confirmação e a referência ao arquivo. A porta geral antiga também deixa de proteger a pasta. Preservar os campos e a proteção durante a reversão do programa. `app/colaboradores/migrations/0067_uniformes_pessoa.py:8`, `app/core/media_protegida.py:11`.
-4. **Entrega obrigatória incompleta.** Faltam evidências do navegador, tempos antes/depois de `/api/me/`, imagens em `logs/UNIFORMES/`, RED e mutantes executados. Completar a verificação autorizada antes da liberação. `app/colaboradores/tests/test_smoke_uniformes_pessoa.py:49` [nao verificado].
-
-## Aval
-
-| Item | Veredito | Evidência |
-|---|---|---|
-| 1. Ícone | Em parte | Quadro, endereço e contador implementados. Falha SQL em transação merece correção. `app/api/painel_do_app.py:54`, `app/colaboradores/services/uniformes.py:271`. |
-| 2. Pedir | Em parte | Identidade e repetição protegidas. Compatibilidade JavaScript incompleta. `app/colaboradores/services/uniformes.py:74`, `app/templates/colaboradores/uniformes/meus.html:84`. |
-| 3. Foto | Em parte | Gravação separada, autorização e validação presentes. Limpeza e reversão têm riscos. `app/colaboradores/services/uniformes.py:108`. |
-| 4. Meus pedidos | Cumprido | Histórico, ordenação e visibilidade da recusa. `app/colaboradores/services/uniformes.py:253`, `app/templates/colaboradores/uniformes/meus.html:61`. |
-| 5. Recebi | Cumprido | Confirmação e passo protegidos pela transação. `app/colaboradores/services/uniformes.py:141`. |
-| 6. Aviso | Em parte | Processo posterior ao commit, comando sem declaração e capacidade não medida. `app/colaboradores/services/uniformes.py:133`, `:169`. |
-| 7. Cadastro | Cumprido | Escritor preservado. `app/colaboradores/services/uniformes.py:196`. |
-
-## Decisões
-
-| Decisão | Veredito | Evidência |
-|---|---|---|
-| U-1 | Cumprido | `app/colaboradores/services/uniformes.py:46`, `:74`, `:142`. |
-| U-2 | Em parte | Campos e migration presentes, reversão destrutiva. `app/colaboradores/migrations/0067_uniformes_pessoa.py:7`. |
-| U-3 | Cumprido | `app/colaboradores/services/uniformes.py:77`, `:89`, `:261`. |
-| U-4 | Em parte | Limpeza depende do sucesso de `storage.delete`. `app/colaboradores/services/uniformes.py:125`. |
-| U-5 | Em parte | Guardas implementadas, janela de versões e Caddy real pendentes. `app/colaboradores/views_uniformes.py:229`, `app/core/media_protegida.py:11`. |
-| U-6 | Cumprido | `app/colaboradores/services/uniformes.py:142`. |
-| U-7 | Em parte | Contador sem savepoint próprio. `app/colaboradores/services/uniformes.py:271`. |
-| U-8 | Em parte | Compatibilidade, acessibilidade e retorno do navegador pendentes. `app/templates/colaboradores/uniformes/meus.html:76`. |
-| U-9 | Cumprido | `app/templates/colaboradores/uniformes/_gaveta.html:5`, `:23`. |
-| U-10 | Em parte | Bloqueio 1 e capacidade pendente. `app/colaboradores/management/commands/avisar_uniforme.py:17`. |
-| U-11 | Cumprido | Foto incluída em `MARCADOR`. `bin/sombra_regras_pessoais.py:81`. |
-| U-12 | Em parte | Templates toleram campos ausentes, mas há janela de rota indisponível e reversão problemática. `app/templates/core/dashboard_colaborador_v2.html:98`, `_gaveta.html:5`. |
-
-## Conferências específicas
-
-**Identidade.** O número de colaborador enviado pelo formulário é ignorado. Recebi busca pelo pedido dentro do universo do titular. Conta central sem cadastro pessoal recebe 404. Supervisor com cadastro pessoal ativo pode atuar sobre seus próprios pedidos. Afastado e desligado são recusados. `app/colaboradores/views_uniformes.py:205`, `app/colaboradores/services/uniformes.py:46`, `:145`.
-
-**Foto.** Pedido e passo são confirmados primeiro. A foto tem transação posterior, UUID, teto de 8 MiB e classificação pelos primeiros 12 bytes. Isso admite imagem corrompida com assinatura válida. Falha de armazenamento preserva o pedido. `app/colaboradores/services/uniformes.py:102`, `:108`, `app/ponto/services/ausencia.py:893`.
-
-**Atomicidade e memória.** `non_atomic_requests` retira eventual transação automática da view, permitindo confirmar o pedido antes da foto. A configuração SaaS não declara `ATOMIC_REQUESTS`. O limite de 8 MiB é conferido após o recebimento multipart. O serviço não carrega integralmente a foto, mas o consumo efetivo de memória e disco do upload [nao verificado]. `app/colaboradores/views_uniformes.py:201`, `app/config/settings/saas.py:83`, `app/colaboradores/services/uniformes.py:110`.
-
-**Porta geral.** Os caminhos tortos enumerados no pedido são barrados pela normalização. Não identifiquei outro caminho confirmado pela cópia. Caddy encaminha `/media/` ao Django e serve o arquivo após `X-Accel-Redirect`. A exceção direta é `/plano/`, com raiz própria. Resultado de normalizações adicionais no servidor real [nao verificado]. `app/core/media_protegida.py:11`, `Caddyfile:10`, `:34`.
-
-**Recebi concorrente.** Dois toques preservam uma confirmação. Entregar primeiro preserva o autor central. Recebi primeiro preserva o autor pessoal. Recusar primeiro impede Recebi, e Recebi primeiro encerra o pedido. A ordem pessoal é Colaborador → Pedido. Central trava Pedido, desligamento trava Colaborador antes dos demais registros. Nenhum ciclo novo identificado nesses caminhos. `app/colaboradores/services/uniformes.py:142`, `:177`, `app/chamados/models.py:3327`, `app/colaboradores/services/desligamento.py:165`.
-
-**Aviso.** Trinta separações novas podem iniciar até 30 interpretadores Django concorrentes, sem limite nem fila. Na VM de oito núcleos, CPU, RSS, conexões e duração [nao verificado]. Não há `wait` explícito. Pode haver filho terminado aguardando coleta, enquanto filho vivo pode manter conexão. HUP gracioso não implica sua morte. Reinício do contêiner pode interrompê-lo. `app/colaboradores/services/uniformes.py:138`, `bin/deploy.sh:302`.
-
-**Subida.** Defaults no banco permitem INSERT antigo de pedido e passo. Consultas antigas da lista, PDF, gaveta, pílula e painel continuam usando campos conhecidos. A gaveta tolera os novos campos ausentes no modelo antigo. O ícone PWA pode aparecer antes da rota existir, produzindo 404 durante a troca. `app/colaboradores/migrations/0067_uniformes_pessoa.py:7`, `app/colaboradores/services/uniformes.py:220`, `app/templates/core/dashboard_colaborador_v2.html:98`.
-
-**Contador.** Uma consulta `COUNT` extra por `/api/me/` que encontre colaborador. Exceção Python produz zero. Erro SQL dentro de transação aberta pode invalidar as consultas seguintes. O teste injeta `RuntimeError`, sem comprovar recuperação SQL. `app/colaboradores/services/uniformes.py:271`, `app/api/painel_do_app.py:90`, `app/colaboradores/tests/test_uniformes_pessoa.py:195`.
-
-**375 px.** Grade flexível, escolhas de pelo menos 64 px, Pedir/Recebi/select de 60 px. Voltar e seletor nativo de foto não têm esse mínimo. Escolhas possuem rádio marcado e passos possuem data, além da cor. O feedback toast carece de região de anúncio acessível. Rolagem real [nao verificado]. `app/templates/colaboradores/uniformes/meus.html:8`, `:20`, `app/templates/core/_voltar.html:6`, `app/templates/core/_dialogo.html:25`.
-
-**Compatibilidade móvel.** Sem `createImageBitmap`, envia o original. Sem `replaceChildren`, a inicialização quebra antes de instalar o tratamento do envio. O desbloqueio ao voltar depende de `pageshow.persisted`. Comportamento no aparelho [nao verificado]. `app/templates/colaboradores/uniformes/meus.html:76`, `:85`, `:92`, `:110`.
-
-## Fila de 5 achados
-
-- **F1.** Isolar falha SQL do contador em savepoint. `app/colaboradores/services/uniformes.py:271`.
-- **F2.** Assegurar limpeza ou registro recuperável quando apagar foto parcial falhar. `app/colaboradores/services/uniformes.py:125`.
-- **F3.** Compatibilizar inicialização e recuperação do botão em navegadores antigos. `app/templates/colaboradores/uniformes/meus.html:76`.
-- **F4.** Medir rajada de avisos e ciclo de vida dos filhos. `app/colaboradores/services/uniformes.py:138`.
-- **F5.** Isolar subprocessos nos testes antigos de transação. Com conexão tenant-aware, podem iniciar comando real fora da transação de teste. `app/colaboradores/tests/test_uniformes.py:412`, `app/config/settings/ci_tenants.py:9`.
-
-**Cinco defeitos silenciosos adicionais aos 14 plantados:** perder o savepoint do contador, falhar também na limpeza da foto, retirar `never_cache`, avisar pelos dois canais após sucesso FCM e perder os campos na reversão com dados novos. Os testes atuais não exercitam essas condições. `app/colaboradores/tests/test_uniformes_pessoa.py:97`, `:159`, `:186`, `:231`.
-
-**Demais leitores e contratos.** Central, PDF, gaveta e pílula continuam pela mesma porta. Os dois kernels chamam `tela_do_app`. Os contratos de painel e cascas foram atualizados. O contrato de comandos e o selo de campos pessoais ficaram descobertos, conforme bloqueios 1 e 2. `app/colaboradores/views_uniformes.py:43`, `:109`, `app/colaboradores/views.py:3069`, `app/api/views.py:394`, `app/api/views_core.py:373`, `app/api/tests/test_painel_do_app.py:35`, `app/core/tests/test_casca_telas_colab.py:19`.
-
-**Tetos e proibidos.** Pelo patch fornecido, 378/380 linhas de produto e 340/340 de teste. Nenhum arquivo proibido pelo aval aparece nesse patch. A regeneração informada de `app/docs/MAPA.md` diverge da instrução de construção de x_3 e fica fora da contagem. Diff definitivo [nao verificado].
-
-## 30/12 22:39 · sessao a3dab6cdbe00 · RETRATO-POR-EVENTO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code conferir RED, mutantes e suíte | onde: app/folha/management/commands/lavrar_retrato_folha.py:43
-
-Cura escrita na cópia, com o teto integralmente respeitado.
-
-## Decisões
-
-| Decisão | Implementação |
-|---|---|
-| S-1 | Impressão dos eventos por identificador e instante de processamento, incluindo confirmação tardia. `lavrar_retrato_folha.py:54–63` |
-| S-2 | Idade calculada desde o fato elegível mais antigo, com espera medida até a última gravação efetiva. `lavrar_retrato_folha.py:100–101,136–137` |
-| S-3 | Universo pelo leitor canônico, entrada por transferência e preservação da ordem da manhã. `lavrar_retrato_folha.py:49,95,126–131`, `fora_da_folha.py:158–160` |
-| S-4 | Segunda leitura sob a trava da foto, com descarte individual quando a impressão mudou ou a conta venceu. `lavrar_retrato_folha.py:112–125` |
-| S-5 | Mantidos os três comportamentos decididos. `lavrar_retrato_folha.py:97`, `consumir_eventos_celula.py:40–42`, `resolver_he.py:166` [nao verificado localmente] |
-| S-6 | Cinco casos adversariais, teto em duas rodadas e consultas comparadas entre uma e cinco pessoas. `test_retrato_por_fato.py:107–248` |
-| S-7 | Montagem fora da transação, guarda da lavra matinal e gravação exclusiva das linhas. `lavrar_retrato_folha.py:82,111–133` |
-
-**Prova do universo.** Cada fechamento percorre `classificar_export`, cujas saídas acrescentam um item inclusive nos ramos de retenção. Esse item chega à montagem, que acrescenta uma linha por iteração. Nenhum ramo de exclusão desse universo foi encontrado. `app/folha/export.py:1014–1228`, `app/folha/fora_da_folha.py:309`, `app/folha/retrato_folha.py:1451–1497`.
-
-## RED preparado
-
-Arquivo `app/folha/tests/test_retrato_por_fato.py`.
-
-| Caso | Motivo esperado do RED na BASE |
-|---|---|
-| Evento antigo processado tarde | A linha continua sem `refeita_em`. Linha 185. |
-| Evento apagado e substituído | A contagem permanece igual. Linha 150. |
-| Transferência sem fato novo | A pessoa fica ausente da foto de destino. Linha 215. |
-| Conta invalidada durante a montagem | A rodada grava uma linha adicional indevidamente. Linha 169. |
-| Empate e acento | A ordenação Python diverge da fonte cuja ordenação foi controlada no teste. Linha 107. | [nao verificado]
-
-Foram agrupados os testes de origem e barras, recorte e ordem, ausência de fatos e consultas, fila e processamento tardio. As asserções correspondentes permanecem nas linhas 81, 107, 129 e 185. A antiga asserção de contagem foi substituída pela impressão dos cinco eventos na linha 165. [nao verificado]
-
-O teto usa montagem efetiva nas duas rodadas e verifica que a segunda recebe exclusivamente o excedente. Linha 232.
-
-## Dez mutantes para o Code
-
-Os mutantes abaixo estão descritos para execução pelo verificador. Seus resultados permanecem [nao verificado].
-
-| Arquivo e linha | Trecho literal → troca | Teste que deve cair em `test_retrato_por_fato.py` | [nao verificado]
-|---|---|---|
-| `lavrar_retrato_folha.py:54` | Remover `\| Q(processado_em__gte=corte)` | Linha 185 |
-| `lavrar_retrato_folha.py:62` | `blake2s(dumps(pares).encode(), digest_size=16).hexdigest()` → `len(pares)` | Linha 150 |
-| `lavrar_retrato_folha.py:101` | `default=ultima` → `default=corte` | Linha 150 |
-| `lavrar_retrato_folha.py:137` | Remover `+ monotonic() - inicio` | Linha 185 |
-| `lavrar_retrato_folha.py:95` | `(cid in linhas) == (cid in fechos)` → `not (cid in linhas and cid not in fechos)` | Linha 215 |
-| `fora_da_folha.py:160` | `itens = [por_id[f.colaborador_id] for f in fechamentos]` → `itens = list(por_id.values())` | Linha 107 |
-| `lavrar_retrato_folha.py:120` | Remover `and not depois[cid][1]` | Linha 169 |
-| `lavrar_retrato_folha.py:121` | Remover `and depois[cid][0] == leitura[cid][0]` | Linha 200 |
-| `lavrar_retrato_folha.py:104` | `sorted(candidatos)[:150]` → `sorted(candidatos)` | Linha 232 |
-| `lavrar_retrato_folha.py:115–116` | Remover a guarda `if atual.lavrado_em != foto.lavrado_em: continue` | Linha 208 |
-
-## Teto e entrega
-
-Medição por `git diff --numstat 07dd177e2ad8cd3815def2cc0d1cc2a5b098fedd`.
-
-| Categoria | Linhas adicionadas | Teto |
-|---|---:|---:|
-| Produto | 160 | 160 |
-| Testes | 260 | 260 | [nao verificado]
-
-`git diff --check` passou. Sintaxe conferida por AST nos três arquivos modificados. Maior função de teste com 26 linhas. [nao verificado]
-
-A execução da suíte, dos RED e dos mutantes permanece [nao verificado]. O custo da montagem real e a colação do banco de produção também permanecem [nao verificado]. [nao verificado]
-
-**CASO-DE-ORIGEM:** 30/12/2026, competência 01/2027 → saída de Falta resolver às 09:25, conforme o caso escrito em `app/folha/tests/test_retrato_por_fato.py:81`. [nao verificado em execução]
-
-LEI-AKITA: origem=app/folha/management/commands/lavrar_retrato_folha.py, testemunha=ler_fechamentos_export e EventoCelula, RED=test_retrato_por_fato, quem-mais-le=telas da Folha e frescor, juizes novos=0, padrao=Transactional Outbox.
-
-PERGUNTAS DE LEI: 0
-
-_9018 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9020 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
