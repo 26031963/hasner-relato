@@ -31642,3 +31642,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 09:18 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_ml5/r.rc (09:16 rc=0) -- conversa em 1 segundo, a volta dos dois pontos: 12 linhas de produto e 26 de teste; fatia em 202 de 250 e 300 de 300; commit 5a4de58b99 (refs/rescaldo/central-ml5)
 - 09:18 CENTRAL-DE-ACAO-LISTA-F5, passos que faltam na conversa em 1 segundo: colher a prova r_ml5 (23 defeitos), a medida fio40/ml5 (sai sozinha depois da subida do c65f) e comparar o HTML das 40 com fio40/antes; releitura do Codex (modelo em verif_ml/q.md); leitura final no opus com APROVA-DIFF; entrar no c66
 - 09:18 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: releitura da conversa em 1 segundo -> Codex verificador, atrás da prova verde (verif_ml5)
+- 09:19 colhido O280 r_f7/r.rc (09:18 rc=1) -- fatia 7: treze defeitos pegos em treze e um vermelho no código certo, a lista CLASSIFICAR sem a função nova _he; uma linha, vai na volta da 7, que encaixa de novo depois da 5 e da 6
+- 09:19 DESPACHO O280: leitura da fatia 7 -> Codex verificador, atrás da largada da bateria do comboio (verif_f7)
+- 09:20 colhido CENTRAL-DE-ACAO-LISTA-F5 c65f/arma.rc (09:20 rc=0) -- bateria dos 149 selos e pouso do comboio das telas largados, topo 6a2e9632af; nenhum commit na main até ela acabar
+- 09:24 colhido CENTRAL-DE-ACAO-LISTA-F5 r_ml5/r.rc (09:24 rc=0) -- conversa em 1 segundo depois da volta: 1.971 testes verdes e 22 defeitos pegos em 22
