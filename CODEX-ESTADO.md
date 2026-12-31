@@ -1,7 +1,105 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 10:24** · publicado em **31/12/2026 10:28** (UTC-3)
+> Ultima resposta processada: **31/12/2026 10:32** · publicado em **31/12/2026 10:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 10:32 · sessao be47590072cb · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED e mutantes; opus verificar com APROVA-DIFF | onde: bin/tests/test_selos_pouso.sh:104
+
+**Construção entregue na cópia.**
+
+- 8 selos em anotação e 53 fora de anotação. Os demais bytes do JSON foram preservados. `bin/selos_pouso.json:2`
+- Teste exige os 61 registros, a leitura do próprio selo e exatamente os oito nomes de L-1. Três linhas adicionadas, dentro do teto. `bin/tests/test_selos_pouso.sh:102`
+
+**L-3 — Impressões desatualizadas**
+
+| Selo | Arquivo alterado |
+|---|---|
+| `test_medicao_de_cron_nao_expira.sh` | `app/config/crons.py` (`bin/selos_pouso.json:414`) |
+| `test_sombra_texto_todo.sh` | `bin/sombra_regras_pessoais.py` (`bin/selos_pouso.json:636`) |
+
+Ambos continuam obrigatórios pelo motivo `impressao mudou`. `bin/selos_pouso.py:72`
+
+**Execução local**
+
+`bash bin/tests/test_selos_pouso.sh` apresentou:
+
+- JSON da BASE: rc 1, `VERMELHO: 61 registros, 8 em anotacao`.
+- JSON novo: rc 0, `test_selos_pouso: OK`.
+
+**Três defeitos plantados e revertidos**
+
+| Onde | Troca literal | Caso que caiu |
+|---|---|---|
+| `bin/selos_pouso.json:48` | `"anota": true` → `"anota": false` | Faltou um dos oito |
+| `bin/selos_pouso.json:26` | `"anota": false` → `"anota": true` | Sobrou um dos 53 |
+| `bin/selos_pouso.json:48` e `:26` | Ambas as trocas simultâneas | Oito anotando, com nomes errados |
+
+Os três retornaram rc 1 pelo caso de `bin/tests/test_selos_pouso.sh:104`. JSON restaurado ao resultado pretendido.
+
+Diff restrito aos dois arquivos autorizados, `git diff --check` limpo e HEAD na BASE. Certificação final pendente do Code e do opus. Tempo e recibo do próximo pouso [nao verificado]. [nao verificado]
+
+## 31/12 10:29 · sessao afb867558f8a · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED, mutantes e suite | onde: app/ponto/calculador/noturno.py:57
+
+Cura e provas escritas na cópia, sem commit. Execução dos testes e mutantes [nao verificado]. [nao verificado]
+
+### P-1 a P-6
+
+| Decisão | Entrega | Onde |
+|---|---|---|
+| P-1 | Hora reduzida conforme o parâmetro efetivo da CCT. | `noturno.py:148` |
+| P-2 | Soma do excedente e das pontas, tolerância já julgada, silêncio com zero, negativa e falha de consulta. | `noturno.py:61-84,151-156` |
+| P-3 | L-084 preserva trabalho e noturno. Pausa sem julgamento conserva a dúvida. | `noturno.py:117-140` |
+| P-4 | `_he` incluído na ordem alfabética de CLASSIFICAR. | `app/core/tests/test_medida_turno_do_par.py:318` |
+| P-5 | Precedência da pausa preservada. | `noturno.py:37-55` |
+| P-6 | Cura nas funções existentes. Zero juiz novo. | `noturno.py:57,109` |
+
+### Oito contas de papel
+
+Todos os valores em minutos. HE representa as quatro grandezas.
+
+| Caso | Trabalho | Noturno | Legal | HE | Prova¹ |
+|---|---:|---:|---:|---|---|
+| 1. B13, 6x1 convencional | 360 | 360 | 411,428571 | 0 | 102 |
+| 2. Dia normal | 480 | 0 | 0 | 0 | 106 |
+| 3. Entrada 07:57, tolerada | 480 | 0 | 0 | 0 | 107 |
+| 4. Saída 17:40 | 520 | 0 | 0 | Dúvida, falta decisão | 108 |
+| 5. Plantão 12x36 | 660 | 360 | 411,428571 | 0 | 109 |
+| 6. Consulta falhou | 480 | 0 | 0 | Dúvida, decisão indisponível | 110 |
+| 7. Negativa com sobra de 40 | 520 | 0 | 0 | 0 | 111 |
+| 8. L-084, pausa batida | 420 | 0 | 0 | Dúvida, cadastro | 112 |
+
+¹ `app/ponto/tests/test_v3_noturno_dos_julgados.py`, linhas indicadas.
+
+No caso 7, usei a janela desativada para produzir 40 minutos de excedente na própria base e provar que a negativa os zera. `test_v3_noturno_dos_julgados.py:111`.
+
+### Teto contra HEAD~1
+
+| Grupo | Linhas entrantes | Teto |
+|---|---:|---:|
+| Produto | 162 + 3 + 5 = **170** | 170 |
+| Testes | 166 + 1 + 1 + 4 + 8 = **180** | 180 | [nao verificado]
+
+Contagem conferida com `git diff --numstat HEAD~1`. A tabela de provas foi reunida em `test_v3_noturno_dos_julgados.py:88-121`.
+
+### Cinco defeitos para plantar
+
+Todos em `app/ponto/calculador/noturno.py`. Queda esperada nas subprovas de `test_B01_B16_e_decisoes_de_he`.
+
+| Nº | Trecho literal | Troca | Prova que deve cair |
+|---|---|---|---|
+| 1 | `n if c.cct.hora_reduzida_afastada else n*8/7` (148) | `n` | B13 (102) |
+| 2 | `if all(r.decisao=='nao' for r in rs):` seguido de `return [], None` (61-62) | `if any(r.decisao in (None,'nao') for r in rs):` seguido de `return None, 'autorização da HE indisponível'` | Dia normal, entrada tolerada, saída 17:40, plantão normal e HE negada (106-109,111) |
+| 3 | `extra += sum(r.fora_entrada+r.fora_saida+r.fora_dia for r in rs)` (75) | `extra += 0` | Saída 17:40 (108) |
+| 4 | `extra = 0` (77) | `pass` | Entrada tolerada (107) |
+| 5 | `(*AVISOS,*pendencias_he,'escala incerta','classificação do cadastro indisponível')` (119) | `(*AVISOS,'escala incerta','classificação do cadastro indisponível')` | Consulta falhou e L-084 (110,112) |
+
+RED na base e morte dos cinco mutantes [nao verificado]. Cabe ao Code certificá-los.
+
+**PERGUNTAS DE LEI: 0**
 
 ## 31/12 10:24 · sessao 96a462b1a621 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
 
@@ -947,123 +1045,4 @@ RESUMO: verde | proximo: Code executar RED, mutante e suite | onde: app/template
 
 LEI-AKITA: origem=app/templates/colaboradores/vincular.html:12, testemunha=.vinc-table-wrap, RED=app/colaboradores/tests/test_vincular_linha.py:69, quem-mais-le=só esta tela, juizes novos=0, padrao=n/a (medida).
 
-## 31/12 08:34 · sessao 40db232db745 · O280 · verificador · origem=Code
-
-RESUMO: bloqueia 4 | fila 3 | proximo: corrigir carga em lote, conservação das pausas, cobertura das pontas e propagação da dúvida | onde: app/ponto/calculador/dia_e_pares.py:104
-
-### Bloqueios — CLAUDE.md:166-171
-
-1. **Consultas crescem por pessoa e dia.** A certeza da escala consulta novamente o vínculo e carrega assinaturas por colaborador. O teste substitui essa autoridade por um mock. A propriedade obrigatória do lote não foi cumprida. `app/escala/services/escala_certa.py:31-47`, `app/ponto/tests/test_o280_bateria_da_lei.py:6625`
-2. **Regressão da fatia 3.** Cadastro 08h–22h, vão partido 12h–16h e segunda pausa 18h–19h. Pares 08h09–12h e 16h–22h, sem confirmação da segunda pausa. A guarda nova pula toda a verificação de pausa. Publica 591 minutos reais e desconto zero, embora a segunda pausa esteja indeterminada. `app/ponto/calculador/pausa_janela.py:82-92,132-135`
-3. **Cobertura repetida.** Cadastro partido 08h–12h/15h–19h, pares julgados 15h10–15h40 e 16h–19h. Surgem pontas de atraso 08h–15h10 e 15h–16h. Uma parcial 15h–15h10 cobre os mesmos dez minutos duas vezes. A união protege os períodos de abono, mas não as pontas sobrepostas. `app/ponto/calculador/pontualidade.py:46-75,80-81,129`
-4. **Dúvida escondida pela ausência integral.** Com ausência integral, previsto 480, 240 fechados e outra entrada aberta, a resposta publica teto 240 e causa exclusivamente de ausência integral. A dispensa do desconto é determinada, a parcela descoberta permanece incerta. O retorno antecede a guarda do aberto. `app/ponto/calculador/pontualidade.py:87-105`
-
-### 1. Seis contas pela regra
-
-Cadastro de referência com 480 minutos previstos e tolerância 5/10. `app/docs/LEIS.md:113`, `app/docs/PROMPTS.md:3636`
-
-| Caso | Conta manual | Resposta por leitura do código |
-|---|---|---|
-| Atraso 5min59s | 359/60 = 5,9833 min | Atraso integral de aproximadamente 5,9833. `pontualidade.py:42-43,123-140` |
-| Entrada +6, saída −5 | 6+5=11, teto 11 | Atraso 6, antecipada 5. `pontualidade.py:123-140` |
-| 11 numa ponta | 11 excede ambos os limites | Desconto integral de 11. `pontualidade.py:123-140` |
-| Par repetido, atraso 9 | 231+210=441, teto 39 | Atraso 9, antecipada zero. `pausa_janela.py:100`, `pontualidade.py:86,94,136` |
-| Abono com período e crédito solto | A25−15−8=2. S40−30=10 | Atraso 2, antecipada 10. `pontualidade.py:128-142` |
-| Entrada 20 antes, saída normal | Real 500, trabalho 480, fora 20, teto zero | Atraso e antecipada zero. `pausa_janela.py:115-126`, `pontualidade.py:136` |
-
-### 2–6. Fronteiras da conta
-
-- **Tolerância.** Zero, `None` e vazio usam 5/10. Maior, como 8/12, vale integralmente. Um positivo inferior ao piso também seria usado pelo cálculo, mas a porta de cadastro o rejeita. `pontualidade.py:123`, `app/core/models.py:84-87`, `app/core/views_config.py:319-339`
-- **Folga incerta.** Conserva os 240 minutos do exemplo, base HE zero com causa `escala incerta`, desconto indeterminado. O 100% ainda não é calculado por esta porta. `pausa_janela.py:63,73-74,114-126`, `pontualidade.py:86-105`
-- **Virada.** A entrada continua no trabalho do turno que cruza. No caso 08, real 540, publicado 520 e fora 20. O teto usa diretamente 540. A nova guarda das pausas, entretanto, cria o bloqueio 2. `pausa_janela.py:84,118-126,143-147`, `pontualidade.py:136` [nao verificado]
-- **Aberto, relâmpago e L-084.** As situações reconhecidas produzem desconto `None` com causa. Há as exceções dos bloqueios 2 e 4. `pontualidade.py:87-105`
-- **Dia misto.** O caso testado fica pendente. A classificação continua diária, e dois blocos internos ao envelope de um turno partido podem passar pela guarda sem atribuição individual comprovada. `diff_calculador.py:82`, `pontualidade.py:114-117`
-- **Créditos.** Dois créditos soltos de 3 e 5 somam 8 e abatem até o atraso residual. Abono que atravessa o marco cobre somente a interseção com a ponta. A exceção de sobreposição está no bloqueio 3. `pontualidade.py:31-37,74-75,141`, `app/ponto/services/credito_parcial.py:86-97`
-- **Ausência integral com dia fechado.** Real 450, desconto zero, parcela descoberta 30, conforme a regra. `app/docs/CORTES.md:890`, `pontualidade.py:90-93`
-
-### 7. Consultas e alcance
-
-Cadastro tem prova escrita de seis consultas, pares de sete, créditos de duas e cálculo puro de zero. A classificação real introduz o crescimento apontado no bloqueio 1. `app/ponto/tests/test_v3_cadastro_por_dia.py:130-131`, `app/ponto/tests/test_o280_bateria_da_lei.py:6619,6641,6833`
-
-A porta nova tem chamador exclusivo no ramo de comparação. A lavratura lateral continua usando `insumos_do_calculador` e `rubricas_por_dia`, sem campo novo. Folha, tela, PDF e TXT têm impacto estático zero pelo caminho novo. Impacto executado [nao verificado]. `diff_calculador.py:78-94`, `app/ponto/services/fechamento.py:1525-1554`
-
-### 8. Decisões
-
-| Decisão | Veredito |
-|---|---|
-| P-1 | Cumprida. `diff_calculador.py:80-94` |
-| P-2 | Cumprida para cadastro válido. `pontualidade.py:123-128` |
-| P-3 | Parcial, pela geometria do bloqueio 3. `pontualidade.py:46-71` |
-| P-4 | Não cumprida integralmente, bloqueio 3. `pontualidade.py:74-75,129` |
-| P-5 | Parcial, bloqueio 2. `pausa_janela.py:82-92,118-126` |
-| P-6 | Classificação repassada, carga em lote incompleta. `dia_e_pares.py:102-105` |
-| P-7 | Não cumprida integralmente, bloqueios 2 e 4. `pontualidade.py:90-105` |
-| P-8 | Cumprida. `app/ponto/services/credito_parcial.py:86-97` |
-| P-9 | Autoridades existentes reutilizadas. A classificação por bloco continua sem autoridade suficiente. `pontualidade.py:46-71,114-117` |
-| P-10 | Parcial. Guarda geométrica insuficiente para certificar todo dia misto. `pontualidade.py:114-117` |
-| P-11 | Cumprida nos gabaritos escritos B07, B14 e B15. `test_o280_bateria_da_lei.py:6861,6894,6900` |
-| P-12 | Cumprida para chamadas diretas e apelidos de importação. `test_s5b_porta_unica.py:38-44,76-95` |
-
-**Proibido do aval:** v2, fechamento, espelho e folha ausentes do diff fornecido; troca de pagador e gravação em competência entregue ausentes da porta nova; DIA e fatia 8 ausentes do diff; sem exceção por pessoa, nome de colaborador, CPF ou migration introduzidos. Lei nova não identificada, ressalvados os defeitos acima. `diff_calculador.py:67-94`. Identidade Git e impacto efetivo [nao verificado].
-
-### 9. Provas
-
-Gabaritos B01–B20 literais, com propriedades de idempotência, soma e independência de outro dia. Caso 08 corrigido pela L-097, com afirmação adicional dos 540 reais e 20 fora. Selo alcança inclusive o calculador antigo e `from ... import ... as ...`. `test_o280_bateria_da_lei.py:6664,6772,6830-6921`, `test_s5b_porta_unica.py:76-95`
-
-Tetos declarados no anexo de 180/180 e 200/200. RED executados, dez mutantes, suíte inteira e prova do dinheiro [nao verificado]. [nao verificado]
-
-### Fila
-
-1. Cobrir tolerância positiva inferior ao piso em cadastro legado. `pontualidade.py:123`
-2. Completar prova da recusa vencida pelo carregador real, pendente do laudo da fatia 3. `dia_e_pares.py:85-93`
-3. Acrescentar fronteiras de segundos, abono atravessando marco e duas parciais sem período aos testes. `test_o280_bateria_da_lei.py:6839-6878` [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 31/12 08:29 · sessao 8c7b310404e5 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
-
-RESUMO: vermelho | bloqueia 7 | fila 1 | proximo: corrigir a lista e o AVISO AO RONALD | onde: app/chamados/management/commands/validar_classe_a.py:124
-
-**A conta fecha. A conclusão sobre pagamento precisa mudar.** As referências aos anexos usam a numeração reconstruída do texto fornecido, pois os arquivos físicos estão ausentes [nao verificado].
-
-**1. A conta**
-
-- 35 fichas, sendo 22 com recálculo, 9 integralmente curadas e 4 duplicadas. Conferi os identificadores e suas multiplicidades. São 52 registros históricos mais dois achados AP28 e um FE08. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:11-12`, `x_1_lista.md:81-83`.
-- As cinco seções somam 5 + 13 + 16 + 14 + 7 = **55**. Nenhuma ficha histórica falta. FE08 e IN08 têm destinos mistos. `x_1_lista.md:12-78`.
-
-**2. Os sete bloqueios e suas correções**
-
-1. **NC4 1/3 paga.** O comando manual pode materializar batidas, recalcular o fechamento e alterar minutos que chegam ao TXT. A ausência de cron não elimina esse caminho. Correção do resumo: «Existe um lugar divergente com efeito financeiro possível, NC4 1/3. Alteração efetiva em produção não medida». `app/chamados/management/commands/validar_classe_a.py:124-133`, `app/chamados/services/validacao.py:858-890`, `app/ponto/services/fechamento.py:1424-1449,2413-2435`, `app/folha/export.py:915-938`.
-2. **NK25 tem alcance maior.** Aparece também na prévia de rescisão que oferece Gerar TXT. A descrição errada não altera automaticamente as linhas monetárias. Correção: «Descrição ambígua de rubrica sem associação inequívoca, no PDF e na prévia da rescisão. Sonda sem TXT utilizável. Prévias não medidas». `app/folha/rubricas.py:11-14`, `app/folha/pdf_export.py:86-125`, `app/folha/views_rescisao.py:161-180`, `app/folha/services/rescisao_emissao.py:94-105`.
-3. **Zero não demonstra ausência de holerites publicados.** HL27, HL31 e HL07 medem conjuntos específicos de titulares. Todos os documentos assinados também poderiam produzir zero. Retirar «nenhum holerite no ar» e «última comp com holerite no ar». `app/holerite/matriz.py:154-160`, `app/holerite/views.py:1491-1508`, `x_5_contas.txt:3-11,35-43`.
-4. **HL31 afirma conhecer registros de acesso.** O dado fornecido não contém esses registros. Correção: «CSV sem botão localizado na cópia. Frequência de acesso [nao verificado]». `app/holerite/urls.py:26-27`, `app/holerite/views.py:1077-1100`.
-5. **Duplicados com coordenadas antigas.** CO18 e CO48 apontam para linhas deslocadas. Atualizar os recálculos de VT para `app/inteligencia/views.py:168,475` e a função de referência para `app/colaboradores/models.py:980-985`. Descrever os sete registros como duplicidades de perguntas herdadas do censo.
-6. **Competência da sonda.** Os recortes foram fixados de 21 a 20, enquanto a competência real pode variar por empresa. Acrescentar essa ressalva aos números de NC4 e AP20. Configuração produtiva [nao verificado]. `app/ponto/janelas.py:22-32,48-75`.
-7. **Faltam campos exigidos pelo aval.** A lista deve identificar expressamente o juiz e o caso de divergência de cada lugar ainda aberto. Preencher esses campos pelas leituras anteriores e incluir a coordenada de NK30. `x_6_aval.txt:7-9`, `app/ponto/services/fechamento.py:991-994`.
-
-**3. Restante da amostra no código**
-
-- NC4 2/3 correto. Escolhe o lote por outra ordem, mas a porta recompõe a seleção antes da confirmação. `mensageria/nucleo/ferramentas.py:198-218`, `app/core/views_ia.py:137-162,195-200`.
-- NC4 3/3 correto. O dado enviado ao chat conta todos os elegíveis, enquanto o lote tem teto de 200. Mensagens efetivamente vistas [nao verificado]. `mensageria/nucleo/ferramentas.py:1533-1545`, `app/chamados/services/validacao.py:1580-1608`.
-- HL27 correto. O botão começa desabilitado e o servidor aceita entrega previamente comprovada. A ciência protege a assinatura do documento. Efeito em valores do TXT [nao verificado]. `app/templates/holerite/meus.html:22-55`, `app/holerite/views.py:1491-1554,1169-1183`.
-- HL31 correto quanto ao destino. O CSV compara um estado literal com o nome de um grupo de estados. Consumo financeiro externo [nao verificado]. `app/holerite/views.py:1079-1100`, `app/holerite/matriz.py:379-380`.
-- **FE09 tem risco financeiro não medido.** O cancelamento concorrente pode devolver saldo, rejeitar ausências, invalidar fechamento e retirar retenção do TXT. Manter como divergência latente e explicitar esse efeito. `app/ferias/services.py:695-706,724-746`, `app/ponto/services/ausencia.py:1782-1799`, `app/folha/export.py:1076-1087`.
-- HL07, ambos corretos. A matriz considera qualquer recibo sem assinatura. Gaveta e barra usam o primeiro recibo. `app/holerite/matriz.py:154-160,262-265`, `app/holerite/views.py:299-307`.
-- H15, ambos corretos. Repetem exatamente os minutos fixos anteriores e posteriores da escala ao gerar a célula. `app/ponto/management/commands/gerar_celulas.py:128-131`, `app/escala/models.py:376-390`.
-- IN08, destinos amostrados corretos para a mesma fotografia e recorte. **Fila 1:** ampliar a descrição do painel e PDF para os demais indicadores de jornada agregados ali. `app/inteligencia/views.py:132-142,403-428,536-553`.
-- NK28 curado confirmado. Consulta a autoridade do estado vigente da porta. `app/folha/porta_export.py:1377-1443`.
-- PA03, ambos curados quanto ao recálculo. Os universos são distintos e usam a mesma autoridade do devido. `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:97-142`, `app/escala/folgas.py:1004-1058`, `app/ponto/services/fechamento.py:654-679`.
-
-**4. A ordem do aval**
-
-NC4 1/3 pertence ao primeiro grupo, mesmo sendo manual. Os cinco lugares com divergência medida permanecem os mesmos. Minha ordem proposta é NC4 1/3, HL31, HL27, NC4 3/3 e NC4 2/3. O aval não fixa desempate dentro do grupo informativo. `x_6_aval.txt:9`, `x_5_contas.txt:19-24,35-38`.
-
-**5. Contas de produção**
-
-Todos os números de incidência transcritos conferem com x_5. NC4 mede pessoas e dias divergentes, não minutos alterados. NK31 tem conjuntos de resposta vazios e IN07 não teve linhas ativas abrangidas. Nenhum desses zeros comprova equivalência geral. `x_5_contas.txt:3-29,35-44`.
-
-**6. Proibido**
-
-Não encontrei nome de colaborador, CPF, conserto executado, lei nova ou juiz novo na lista fornecida. `x_1_lista.md:3-83`. Esta conferência permaneceu em leitura exclusiva.
-
-_2485 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2487 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
