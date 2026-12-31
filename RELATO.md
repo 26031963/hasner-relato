@@ -20173,6 +20173,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 03:21:52 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:cdd69728a4 (679 car., na trilha privada)
+
+**31/12 03:20:55 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:06c18a7075 (1592 car., na trilha privada)
+
 **31/12 03:20:37 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:e41cb4b07b (1602 car., na trilha privada)
 
 **31/12 03:10:55 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b29ca87bc4 (1258 car., na trilha privada)
@@ -31275,3 +31279,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:18 colhido NUNCA-BATEU-NA-FOLHA final/laudo_1.md -- leitura final APROVADA, bloqueia 0, fila 4, árvore 6071988d7 (commit 2849407fa): vai no comboio seguinte. Fila: dois textos do programa e a sonda sob ordem ainda dizem o de antes; medir o tempo da tela junto com a medida de depois; a lista de contadores que mudam, que o aval manda pôr aqui: Responsável e Depende de (Admin ganha, Sem ação disponível perde), as pílulas e as colunas da Folha quando se filtra por responsável, o total da lista filtrada, o PDF e o Raio-X. Em produção, 18 pessoas passam a Admin e 1 fica (col304, quatro dias fora da lista C5, furo no espelho)
 - 03:18 colhido PILULA-UMA-MEDIDA r_2/r.rc (03:10 rc=1) -- fatia 1: 23 dos 24 defeitos pegos; ficam p11 (a letra herdar também o tamanho), na fila, e a queda de Contas e setores, que sozinha passou 4 de 4 e é da máquina cheia
 - 03:18 colhido PILULA-UMA-MEDIDA r_m1/r.rc (03:08 rc=1) -- fatia 2: as duas quedas e os dois defeitos vivos já no pedido do construtor_m2, que espera a bateria terminar
+- 03:22 colhido VINCULAR-UI r_p2/r.rc (03:22 rc=1) -- passo 2: 14 de 14 defeitos pegos; o código certo passa em 1.473 dos 1.474 testes. Cai um teste antigo que roda sem banco e troca por boneco a consulta de batidas: agora a linha também pergunta pelo aplicativo, e o boneco dele não cobre. Muda o preparo do teste, uma linha, nenhuma afirmação; vai junto com o que o verificador achar
