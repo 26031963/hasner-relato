@@ -20224,6 +20224,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 14:58:41 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b574e3e6fc (461 car., na trilha privada)
+
 **31/12 14:44:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d852adee39 (414 car., na trilha privada)
 
 **31/12 14:38:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:1c8305a224 (6915 car., na trilha privada)
@@ -31916,3 +31918,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 14:52 colhido O280 bloco_3/mede_perguntas/r.rc (14:52 rc=0): sonda escrita, 872 linhas, só leitura; roda na cópia de testes atrás do ensaio dos 39; F8-2, F8-5 e F9-11 não têm função que responda e saem como não medidas
 - 14:53 colhido CENTRAL-DE-ACAO-LISTA-F5 c68/selos_antes/r.rc (14:53 rc=0): selos de aviso verdes no topo do comboio c68, a6a80aa40f
 - 14:55 colhido CENTRAL-DE-ACAO-LISTA-F5 fio40/ml8/r.rc (14:54 rc=0): 40 conversas, todas do mesmo tamanho em bytes; pesadas de 2,54 para 1,26 s no meio e de 7,99 para 5,91 s na pior; comuns de 0,94 para 0,50 e de 2,64 para 2,49; o conteúdo inteiro se compara em fio40/hash antes do pouso
+- 14:59 RESPONDIDO aval Ronald RETOMA-VAGA e COLHE-AUTO (14:55), títulos repetidos: já recebidos; tudo colhido no ato; construtor da peça 2 da Central largado às 14:56 sobre a6a80aa40f; na ORDEM VIVA o resto está encerrado ou espera resposta dele no topo
+- 14:59 PUXADA CENTRAL-DE-ACAO-LISTA-F5 -> vaga 1: peça 2, o filtro da casa e o quadro Equipe em duas linhas (construtor_filtro1)
+- 14:59 colhido TROCA-DE-POSTO-SEM-VINCULO lista_71/grava_39/ensaio4/r.rc (14:56 rc=0): ensaio curto verde, 36 fechamentos de outras competências iguais, o 1932 fora como previsto; gravação em produção largada às 14:56 (grava_39/prod)
+- 14:59 colhido CENTRAL-DE-ACAO-LISTA-F5 r_lugar6/r.rc (14:56 rc=1): 24 defeitos pegos em 24; um teste de navegador parou em "Página 2", o mesmo código passou numa de três rodadas; diagnóstico na pista (diag_pagina2)
+- 14:59 superado CENTRAL-DE-ACAO-LISTA-F5 fio40/hash/r.rc (14:56 rc=9): parada por mim, as 40 conversas já estavam comparadas inteiras e são iguais
+- 14:59 colhido O280 bloco_3/mede_perguntas/medida/r.rc (14:57 rc=0): quatro perguntas do bloco 3 com número (F5-S 90 pessoas, F9-6 e F9-7 174, F9-10 11) e seis não medidas; números em bloco_3/perguntas_e_medida.md
