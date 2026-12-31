@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 18:28** · publicado em **31/12/2026 18:30** (UTC-3)
+> Ultima resposta processada: **31/12/2026 18:40** · publicado em **31/12/2026 18:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 18:40 · sessao f3397939fd27 · SMOKE-CONTAS-SETORES-INTERMITENTE · construtor · origem=Code
+
+RESUMO: achado | proximo: Code validar RED e 12 rodadas | onde: app/core/tests/test_smoke_contas_setores.py:179
+
+**S-1 — Pontos identificados**
+
+Todos em `app/core/tests/test_smoke_contas_setores.py`:
+
+- `gravando` — converter (`:219`), vincular e buscar (`:224–228`), desfazer (`:230`), criar (`:232`) e arrastar (`:243–245`).
+- `continua` — `gravar` (`:255`), chamadas de gravação e busca (`:257–266`), redefinir (`:270–274`), reabrir gaveta (`:279`) e exigir (`:286`).
+
+**S-2.** A espera central verifica `listaParada` por padrão (`:177–186`), inclusive na entrada de `gravar` (`:255`).
+
+**S-3.** Preservada a troca de gaveta antes da liberação da resposta atrasada (`:288–295`).
+
+**S-4.** Console, conferências e prazo preservados (`:178–180`, `:325–335`).
+
+**Teto verificado:** 6 inserções, 5 remoções, um arquivo de teste, zero linhas de produto. [nao verificado]
+
+**Mutante RED:** restaurar `if (f()) return` (`:179`) e retirar a espera inicial de `gravar` (`:255`). O aborto deve voltar a ser detectado pela conferência do console (`:325`). [nao verificado]
+
+`git diff --check` e análise sintática Python passaram. As 12 rodadas aguardam certificação. [nao verificado]
 
 ## 31/12 18:28 · sessao 769210a6b45d · PILULA-UMA-MEDIDA · verificador · origem=Code
 
@@ -548,18 +571,4 @@ LEI-AKITA: origem=app/core/credenciais.py, testemunha=app/inteligencia/metricas.
 
 AST dos cinco arquivos e `git diff --check` conferidos. RED, mutantes, suíte e os 17 defeitos anteriores **[nao verificado]**, conforme o rito da sessão. [nao verificado]
 
-## 31/12 17:47 · sessao 9946e71075a3 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: verde | fila 1 | proximo: encerrar a volta | onde: bin/tests/test_claude_md_regras_preservadas.sh:110
-
-1. **Fechou.** Ambas as consultas preservam os bytes e os padrões originais. A sonda em memória confirmou a reprovação do NUL no nome e na descrição. `bin/tests/test_claude_md_regras_preservadas.sh:110–111`. O placar confirma 60/60 vermelhos no caso do nome. `x_6_placar.txt:7–8`.
-
-2. **Pipefail:** a sonda com 3.000 linhas confirmou `awk=141`, `grep=0` e resultado novo `0` nas duas consultas. O produtor encerrou normalmente por SIGPIPE, sem ficar preso. `bin/tests/test_claude_md_regras_preservadas.sh:40,110–111`.
-
-3. **Fila 1:** falhas reais do produtor após emitir resultado parcial também podem ter seu status ignorado. Confirmei essa diferença com saída de erro simulada. Regressão efetiva do selo nesse cenário [nao verificado]. `bin/tests/test_claude_md_regras_preservadas.sh:77–83,110–111`.
-
-Nenhuma perda de cobertura demonstrada para conteúdo legível. Os oito MORDE permanecem presentes. `bin/tests/test_claude_md_regras_preservadas.sh:154–225`.
-
-Selo integral não executado, pois cria arquivos temporários. `bin/tests/test_claude_md_regras_preservadas.sh:137`. Usei os anexos fornecidos no enunciado, pois o `cat` não os encontrou na cópia.
-
-_2662 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2663 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
