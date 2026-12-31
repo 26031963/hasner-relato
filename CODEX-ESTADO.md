@@ -1,7 +1,161 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 06:31** · publicado em **31/12/2026 06:33** (UTC-3)
+> Ultima resposta processada: **31/12/2026 06:34** · publicado em **31/12/2026 06:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 06:34 · sessao 613f8353610f · GESTAO-DE-CAMPO-PAGINA-UNICA-F4 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 2 | proximo: fechar o clique tardio após releitura com novos postos | onde: app/templates/core/partials/_supervisores_script.html:459
+
+## Bloqueio
+
+**B1 — A releitura ainda pode trocar os postos atingidos pelo mesmo botão Vincular 1, dentro do mesmo lado.**
+
+Sequência permitida pelo código:
+
+1. Ana está escolhida. A busca mostra somente P em Sem supervisor. A pessoa aperta Vincular 1.
+2. O servidor confirma. P sai da lista e o botão desaparece.
+3. Outro operador tira Q de Bruno. Q também corresponde à busca.
+4. A releitura chega, instala o HTML novo e volta a mostrar Vincular 1, agora para Q.
+5. O segundo clique atrasado recolhe os postos da lista nova e vincula Q a Ana.
+
+O servidor aceita porque o pedido contém o dono atual de Q. A conferência de concorrência funciona, mas o pedido já nasceu com um posto diferente daquele apresentado quando a pessoa começou a clicar.
+
+Referências: `app/templates/core/partials/_supervisores_script.html:74`, `:279`, `:378`, `:459`; `app/colaboradores/services/estrutura.py:330`.
+
+A prova acrescentada mantém vazio o lado Sem supervisor após a releitura. Falta o caso em que ele recebe outro posto durante a operação. `app/core/tests/test_smoke_supervisao_campo.py:533`.
+
+Sequência demonstrada pela leitura do código. Reprodução no navegador [nao verificado]. Enquadra-se no bloqueio por bug no caminho da fatia de `CLAUDE.md:166`.
+
+## Conferência dos nove itens
+
+| Item | Resultado |
+|---|---|
+| 1. Férias | As três consultas usam o mesmo juiz e a data local. Canceladas ficam fora, futuras ficam fora, início e término hoje entram. Agendamento concluído com datas vigentes também entra. `app/ferias/services.py:49`, `:59`; `app/core/views_supervisao_campo.py:75`, `:219`; `app/colaboradores/services/contas_setores.py:445`. |
+| 2. Supervisor em férias | Conserva os postos, permanece na lista e pode passá-los. Com conta ativa e cadastro ativo, continua elegível para receber. A regra anterior de atribuição permanece. `app/core/views_supervisao_campo.py:58`, `:73`, `:172`; `app/colaboradores/services/estrutura.py:452`; `app/core/tests/test_supervisao_campo.py:198`. |
+| 3. Cliques atrasados | Proteção parcial. Permanece B1. `app/templates/core/partials/_supervisores_script.html:339`, `:459`. |
+| 4. Escolha vazia | Guarda central impede que destino vazio vire retirada. A porta de retirada aceita pedidos válidos com dono conferido, portanto a guarda da tela é necessária. `app/templates/core/partials/_supervisores_script.html:340`; `app/core/views_supervisao_campo.py:161`; `app/colaboradores/services/estrutura.py:330`. |
+| 5. Recorte | Abertura e mudança de busca ou praça permitem troca automática. Releitura, gravação e Desfazer preservam o lado. Praça desaparecida limpa o filtro e preserva o lado, podendo ampliar a lista atingida por B1. `app/templates/core/partials/_supervisores_script.html:34`, `:39`, `:47`, `:283`. |
+| 6. Habilitar | A seleção da pessoa habilitada e a restauração da escolha anterior em caso de falha estão presentes. `app/templates/core/partials/_supervisores_script.html:415`, `:418`. |
+| 7. Consultas | Uma consulta de férias em lote na página e uma subconsulta na busca. A porta pergunta sob as travas de revisão, colaborador e ligações. `app/core/views_supervisao_campo.py:77`, `:221`; `app/colaboradores/services/contas_setores.py:437`. |
+| 8. Provas antigas | As substituições correspondem às mudanças pedidas. A prova de Habilitar voltou a exigir a seleção automática. `app/core/tests/test_supervisao_campo.py:198`, `:632`, `:774`; `app/core/tests/test_smoke_supervisao_campo.py:194`, `:754`. |
+| 9. Proibido e teto | Conferem pelos diffs fornecidos. A medição do Git da cópia está [nao verificado]. |
+
+### Ordem das respostas e proteção de cada ato
+
+| Ato | O que acontece |
+|---|---|
+| Vincular individual, Vincular todos e tirar | A fila serializa os POSTs e elimina pedidos idênticos pendentes. O servidor recusa um dono visto que mudou. B1 permanece quando o botão já recolhe a lista nova. `app/templates/core/partials/_supervisores_script.html:339`, `:355`, `:459`; `app/colaboradores/services/estrutura.py:330`. |
+| Arrastar | Guarda os postos da origem e limpa o arrasto após soltar. A mudança concorrente do dono é conferida na porta. `app/templates/core/partials/_supervisores_script.html:500`, `:538`; `app/colaboradores/services/estrutura.py:330`. |
+| Desfazer | Impede gravações simultâneas e exige que o ato desfeito continue sendo o último. `app/templates/core/partials/_supervisores_script.html:173`; `app/colaboradores/services/estrutura.py:341`. |
+| Habilitar | Ocupa a tela, espera a fila, confirma código e pessoa e relê. `app/templates/core/partials/_supervisores_script.html:396`, `:405`. |
+| Releituras invertidas | Descarta respostas anteriores à última leitura iniciada. `app/templates/core/partials/_supervisores_script.html:246`, `:255`. |
+
+### Proibido conferido
+
+Pelos diffs fornecidos:
+
+- Segunda função de gravação de dono ausente. Permanece o escritor de `app/colaboradores/services/estrutura.py:280`.
+- Gaveta do posto preservada. A consulta de seus destinos continua com `com_situacao=False`. `app/core/views_supervisao_campo.py:110`.
+- Elegibilidade para receber postos preservada. `app/colaboradores/services/estrutura.py:452`.
+- Juiz de férias reutilizado. `app/ferias/services.py:49`.
+- Nenhuma migration, alteração em `ponto/`, `folha/`, `escala/`, aplicativo, CSS ou `app/static/js/` consta dos anexos. Diff integral contra a base [nao verificado].
+- Nenhuma criação de conta ou mudança de posto em produção demonstrada pelos dados fornecidos. [nao verificado].
+
+**Teto:** contei nos anexos 30 adições de produto e 117 de testes, dentro de 45 e 120. A cópia disponível não contém metadados Git para confirmar a medição contra a base. [nao verificado]. [nao verificado]
+
+## Fila
+
+1. Sem supervisor escolhido, o arrasto antigo ainda pode acender o quadro da direita como destino aceitável. `mover` impede a gravação, mas a indicação visual promete uma ação que será recusada. `app/templates/core/partials/_supervisores_script.html:512`, `:533`, `:340`.
+2. As provas novas cobrem férias vigentes, canceladas e futuras. Falta exercitar explicitamente os limites de início e término hoje nas três portas. A inclusão de ambos os limites está correta no juiz. `app/core/tests/test_supervisao_campo.py:804`; `app/ferias/services.py:53`.
+
+RED, mutantes, suíte, fotos, bateria e dados efetivos de produção [nao verificado]. Não os contabilizei como bloqueios. [nao verificado]
+
+PERGUNTAS DE LEI: 0
+
+## 31/12 06:34 · sessao c7cf1edc1fc4 · PLANO-DE-ESCALAS-ETAPAS-3-E-4 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 3 | proximo: corrigir endereço legado e transição de deploy | onde: app/templates/escala/_tipos_resultado.html:106
+
+## Bloqueios
+
+**B1 — O endereço navegável perdeu a utilidade sem JavaScript.** Antes, a resposta de `painel=<id>` trazia as pessoas em HTML visível. Agora ficam dentro de um `<template>` inerte, cuja abertura depende exclusivamente do JavaScript. O contador anuncia N pessoas, mas o endereço aberto sem JavaScript não mostra nenhuma. Regressão do endereço legado exigido pelo item 7 do aval. (`app/templates/escala/_tipos_resultado.html:106`, `app/templates/escala/tipos_lista.html:125-135`, `app/docs/CORTES.md:4137`)
+
+**B2 — Incompatibilidade entre template novo e processo Python antigo.** Durante a janela entre merge e deploy, a view anterior entrega `grupos_painel`, enquanto o template novo espera `quem_usa`. O clique pede `formato=gaveta`, que a view anterior ignora, devolvendo uma página inteira. A gaveta recebe essa página sem encontrar `#quem-usa`. No sentido inverso, uma página antiga ainda aberta faz o pedido HTMX, recebe o `<template>` novo e não possui o código que o abre. A própria prova anterior documenta essa janela de deploy. (`app/escala/views.py:425`, versão anterior no anexo x_1, `app/templates/escala/tipos_lista.html:103-135`, `app/templates/escala/_tipos_resultado.html:106`, `app/escala/tests/test_o122_etapa1_barra_em_tipos.py:62`)
+
+Ambos se enquadram como regressão ou entrega obrigatória comprometida pelo PRINCÍPIO. (`CLAUDE.md:166-168`)
+
+## 1. Mesmas pessoas
+
+| Caso | Conferência estática |
+|---|---|
+| Escala comum, mãe e sem mãe | Contador e gaveta consomem `pessoas[pk]`. A mãe contextual fica fora da contagem. `views.py:450`, `_tipos_resultado.html:30-36,98` |
+| Quem usa | Usa todo o conjunto elegível, agrupado por escala. `views.py:411-426` |
+| Modelo, praça, posto, carga e uso | Todos passam pelo leitor existente antes do agrupamento. `views.py:290-355` |
+| Busca | O anúncio e a gaveta de busca usam `dados['encontrados']`. `views.py:412,493` |
+| PDF | Achata exatamente os grupos apresentados na gaveta. Título e quantidade saem dessas linhas. `views.py:427-428,477-482` |
+
+Não encontrei divergência de contagem ou ordem para dados estáveis, fora dos B1 e B2. Cada pedido HTTP relê os vínculos vigentes, portanto alterações entre pedidos podem modificar o resultado. (`app/escala/views.py:443-450`)
+
+## 2. Recorte do supervisor
+
+- Os três formatos passam pela mesma autorização e pelo mesmo leitor. Os vínculos fora dos postos visíveis são descartados antes do agrupamento. (`app/escala/views.py:438-450,254-257`, `app/escala/escopo.py:8-25`)
+- Uma escala fora do catálogo permitido produz seleção vazia e título genérico. (`app/escala/views.py:413-428`)
+- O link da ficha exige a mesma ação `ver_cadastro` que a própria ficha. (`app/escala/views.py:433`, `app/templates/escala/_quem_usa.html:12`, `app/colaboradores/views.py:562-573`)
+
+Não identifiquei ampliação do recorte pela nova gaveta ou PDF. A execução da prova do supervisor permanece [nao verificado].
+
+## 3 e 4. Endereço, navegador e gaveta
+
+- Carga inicial e troca HTMX com `painel` funcionam pelo código novo. Painel inexistente, inválido ou vazio de pessoas apresenta zero pessoas. (`app/templates/escala/tipos_lista.html:125-135`, `app/escala/views.py:410-436`, `app/templates/escala/_quem_usa.html:19`)
+- `numeroAberturaDrawer` pertence à casa. Respostas aposentadas são descartadas, erros da rede aparecem no corpo e Esc fecha a gaveta. (`app/templates/core/_drawer_generico.html:12-52,87-100`)
+- O clique comum intercepta o endereço. Ctrl, Shift, Meta e Alt preservam a navegação nativa. (`app/templates/escala/tipos_lista.html:113-120`)
+- O foco retorna ao acionador conectado. A volta pelo navegador com página persistida provoca recarga. (`app/templates/escala/tipos_lista.html:121-124`, `app/static/pwa.js:467`)
+
+## 5. PDF
+
+O botão, o download direto, a ordem das pessoas e os filtros usam os componentes previstos pelo aval. A matrícula nula aparece como travessão na gaveta e célula vazia no PDF. (`app/templates/escala/_quem_usa.html:3-14`, `app/escala/views.py:477-485`, `app/core/relatorio_pdf.py:64-84`)
+
+A renderização integral de 577 pessoas e a ausência de cortes em nomes compridos ainda estão [nao verificado].
+
+## 6. Consultas
+
+- Nenhuma consulta nova por pessoa ou escala nos laços introduzidos. Empresa, posto e praça já vêm carregados. (`app/escala/views.py:250,271-283,413-436`)
+- Sem `painel`, `_quem_usa` sequer é chamado. A quantidade efetiva de consultas permanece [nao verificado]. (`app/escala/views.py:473`)
+- `tem_acao('ver_cadastro')` roda uma vez por pedido com painel. Reutiliza as permissões do usuário consultadas pelo decorador `ver_escalas`. (`app/escala/views.py:433,439`, `app/colaboradores/mixins.py:348-386`)
+
+## 7. Provas antigas
+
+As afirmações sobre contadores, pessoas selecionadas, preservação dos grupos, filtros e atalhos permanecem. (`app/escala/tests/test_o122_etapa2_clique.py:204-239`, `app/escala/tests/test_o122_etapa3_barra_e_lista.py:129-131`, `app/escala/tests/test_o122_etapa1_barra_em_tipos.py:65-69`)
+
+Há uma perda de cobertura na compatibilidade do endereço legado durante a troca HTMX. A prova anterior foi substituída pelo pedido `formato=gaveta`. Além disso, `_Markup` conta pessoas dentro do `<template>` mesmo quando invisíveis no navegador. (`app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:61-78,927-942`, `app/escala/tests/test_o122_etapa4_quem_usa.py:109-114`)
+
+## 8. Proibido, Pronto e teto
+
+| Exigência do aval | Resultado |
+|---|---|
+| Criar, mudar, arquivar ou excluir escala | Respeitada no diff fornecido. `views.py:410-485` |
+| Wizard, cópia e recusas do Excluir | Respeitada. `_tipos_resultado.html:8-10,25,48,62` |
+| Recorte e conta de pessoas | Preservados. `views.py:243-360,448-450` |
+| Migration, ponto, folha e motor | Nenhuma alteração no diff fornecido. Estado integral do commit [nao verificado]. | [nao verificado]
+| Consulta dentro de laço | Respeitada. `views.py:413-436` |
+| Item 7 — gaveta e endereço legado | **Bloqueado por B1 e B2.** `_tipos_resultado.html:106` |
+| Item 8 — atalho Quem usa | Implementado. `views.py:522-524` |
+| Item 9 — PDF | Implementado. `views.py:477-485` |
+| Pronto — origem nas três larguras | Prova escrita. Execução [nao verificado]. `test_o122_etapa4_quem_usa.py:116-147` |
+| Pronto — mesmas pessoas e supervisor | Provas escritas. Execução [nao verificado]. `test_o122_etapa4_quem_usa.py:40-107` |
+
+**Teto confere pelo diff fornecido.** Produto: 52 + 20 + 12 + 33 = **117/150**. Testes: 3 + 37 + 9 + 4 + 147 = **200/200**. Sobram 33 linhas de produto e zero de testes. A comparação independente com o commit-base não foi possível porque a cópia não contém `.git`. [nao verificado]. (`app/docs/CORTES.md:4144`)
+
+## Fila
+
+1. Certificar o PDF com nomes compridos e 577 pessoas. A tabela usa larguras automáticas, sem garantia demonstrada contra cortes. (`app/core/relatorio_pdf.py:79-98`)
+2. Filtro de posto ou praça ausente das opções pode aparecer no PDF pelo identificador numérico. (`app/escala/views.py:460-471`, `app/core/filtro.py:267`)
+3. Exercitar resposta antiga chegando depois da nova, volta do navegador e abertura em outra aba. No endereço legado de busca ou de todas as escalas, também falta um acionador válido para devolver o foco. (`app/escala/tests/test_o122_etapa2_clique.py:72-84,107-117`, `app/templates/escala/tipos_lista.html:121-129`)
+
+Suíte, fotos, bateria e certificação dos mutantes permanecem [nao verificado] e não foram contabilizadas como bloqueios. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 06:31 · sessao 8e25ea17ffc1 · PILULA-UMA-MEDIDA · construtor · origem=Code
 
@@ -1363,182 +1517,4 @@ Recomendo B. A retomada da gaveta pode receber outro aval, com teto próprio. `C
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 05:03 · sessao b66a727dd902 · VINCULAR-UI · verificador · origem=Code
-
-RESUMO: bloqueia 4 | fila 6 | proximo: devolver ao dono os achados da volta única | onde: app/templates/colaboradores/vincular.html:119
-
-## 1. Os quatro bloqueios anteriores
-
-| Bloqueio de x_3 | Caminho anteriormente defeituoso | Resultado da volta |
-|---|---|---|
-| 1. POST tardio | Sem posto → abrir A → salvar posto → fechar ou abrir B | **Curado no caso de origem.** O ouvinte acompanha o XHR original, identifica A pela URL e atualiza a barra mesmo com B aberta. `app/templates/colaboradores/vincular.html:133-151` |
-| 2. Releitura tardia | Salvar A → fechar A → abrir B antes da resposta da lista | **Curado no caso de origem.** A resposta encontra B aberta, preserva o `tbody` e mantém a dívida. Resta uma corrida descrita abaixo. `app/templates/colaboradores/vincular.html:119-127` |
-| 3. Folga apaga rascunho | Digitar data de escala → salvar folga | **Curado quanto ao rascunho.** A reconstrução da gaveta exclui folga. A apresentação do gravado continua incompleta. `app/templates/colaboradores/vincular.html:145-149` |
-| 4. Esc deixa gaveta vazia | Retrato → ficha → editar dia → Esc | **Curado na abertura inicial.** O editor dentro da gaveta devolve Esc ao ouvinte da casa. Depois de editar um bloco, a regressão reaparece. `app/templates/colaboradores/partials/agenda_edit_dia.html:144-151,217-233` |
-
-## 2. O ouvinte novo
-
-`d.successful` pertence ao mesmo objeto entregue no `beforeRequest`. O HTMX o preenche durante o processamento de `onload`, antes de `loadend`, inclusive nas respostas HTTP 204. `app/static/js/htmx-1.9.10.min.js:1`
-
-| Resultado do pedido | Consequência |
-|---|---|
-| Cancelado antes do envio | O HTMX abandona o envio. O ouvinte fica sem execução. `app/static/js/htmx-1.9.10.min.js:1` |
-| Abortado depois do envio ou erro de rede | `successful` fica indefinido. A atualização é abandonada. A casa avisa a falha de rede. `app/templates/colaboradores/vincular.html:141`, `app/templates/core/_dialogo.html:75-77` |
-| 403 ou 500 | `successful=false`. A casa apresenta o erro e o ouvinte novo abandona a releitura. `app/static/js/htmx-1.9.10.min.js:1`, `app/templates/core/_dialogo.html:61-74` |
-| 200 sem `HX-Trigger` | Considerado gravado. É necessário para o caminho normal do posto, cujo aviso pode ser vazio. `app/core/respostas.py:204-207`, `app/colaboradores/services/vinculo.py:1251-1252` |
-| `HX-Trigger` não JSON | `JSON.parse` lança exceção sem tratamento. Nenhuma dívida ou releitura é iniciada pelo ouvinte. `app/templates/colaboradores/vincular.html:142-150` |
-
-Erro de rede ou 500 recebido depois de uma gravação também pode deixar a tela desatualizada. A gravação do posto termina antes da consulta e renderização da resposta. `app/colaboradores/views.py:429-438,458-463`
-
-Os produtores identificados de `HX-Trigger` nessas portas utilizam JSON. A ocorrência de cabeçalho não JSON em produção permanece [nao verificado]. Classifico essa lacuna como fila.
-
-## 3. Dívida de releitura
-
-### BLOQUEIO 1 — Um segundo POST pode perder seu alvo
-
-Sequência pelo caminho normal da tela.
-
-1. Abrir A, salvar posto e fechar. A dívida fica ligada.
-2. Abrir B enquanto a releitura anterior está pendente.
-3. Salvar o posto de B e fechar antes da resposta.
-4. O fechamento dispara outra releitura porque a dívida de A permanece ligada.
-5. Essa releitura pode substituir o `tbody` enquanto o POST de B ainda está pendente.
-6. A resposta de B tenta fazer `outerHTML` sobre a linha antiga, já removida. O HTMX usa seu elemento pai para a substituição e pode lançar erro de swap.
-
-Fontes do caminho: `app/templates/colaboradores/vincular.html:119-127,145-158`, `app/templates/colaboradores/partials/painel_vinculo.html:128-130`, `app/static/js/htmx-1.9.10.min.js:1`.
-
-A proteção verifica a existência de gaveta aberta, mas deixa pedidos de gravação pendentes expostos à troca da lista. Reprodução no navegador [nao verificado].
-
-Há ainda uma sequência com dívida desligada e lista velha. Uma busca iniciada antes da gravação pode entregar seu resultado depois da releitura que zerou a dívida. O GET da busca não participa de `leituraVinculos` e pode substituir lista e barra com o retrato anterior à gravação. `app/templates/core/_filtro_campos.html:141-144`, `app/templates/colaboradores/vincular.html:23-24,112-127`, `app/templates/colaboradores/partials/vinculos_tabela.html:24`
-
-### BLOQUEIO 2 — A página canônica fica desatualizada
-
-Com 26 pessoas no filtro Sem posto, abrir a página 2, gravar posto na última pessoa e fechar a gaveta.
-
-O paginador passa a ter uma página. A porta devolve a página válida e informa a URL canônica sem `page=2` pelo `HX-Push-Url`. A releitura por `fetch` aplica o conteúdo e ignora esse cabeçalho. O endereço continua apontando para a página 2, embora a tela mostre a página 1. `app/colaboradores/views.py:120,140-155`, `app/templates/colaboradores/vincular.html:114-127`
-
-Nos demais casos sequenciais, a dívida funciona. Duas pessoas sucessivas conservam a necessidade da releitura até um fechamento com resposta válida. Quando o GET falha, a dívida continua ligada, mas depende de outro fechamento para nova tentativa. `app/templates/colaboradores/vincular.html:117-129,154-158`
-
-## 4. Folga
-
-### BLOQUEIO 3 — A gaveta mostra informação anterior à gravação
-
-O campo selecionado e a projeção do calendário mudam no `onchange`, antes do POST. O teste confirma principalmente essa alteração local. `app/templates/colaboradores/partials/painel_vinculo.html:200-226`
-
-A porta grava o calendário, materializa a foto e registra histórico. A resposta HTMX contém apenas o toast. `app/colaboradores/services/vinculo.py:532-565`, `app/colaboradores/views.py:303-309`
-
-Como a volta excluiu toda releitura da gaveta para folga, permanecem antigos:
-
-- O histórico da mudança, desenhado em `app/templates/colaboradores/partials/painel_vinculo.html:51-85`.
-- A agenda compacta, calculada em `app/colaboradores/views.py:328-346` e desenhada em `app/templates/colaboradores/partials/painel_vinculo.html:233-259`.
-
-Na recusa, o valor tentado e sua projeção continuam na caixa, embora a alteração tenha sido recusada. O servidor possui recusas efetuadas dentro da transação, inclusive quando o vínculo mudou desde a abertura. `app/colaboradores/services/vinculo.py:519-531`, `app/colaboradores/views.py:269-274`, `app/templates/colaboradores/vincular.html:143-149`
-
-A preservação da data digitada está correta. Falta atualizar a informação gravada sem destruir esse rascunho, conforme a obrigação expressa do item (6). `app/docs/CORTES.md:4111`
-
-## 5. Esc e leitores da peça
-
-Na tela Vincular, a sequência diálogo → editor → agenda → gaveta está corretamente ordenada pelo código. `app/templates/colaboradores/vincular.html:162-167`, `app/templates/colaboradores/partials/agenda_edit_dia.html:144-151`, `app/templates/colaboradores/partials/agenda_modal.html:185-197`, `app/templates/core/_drawer_generico.html:94-101`
-
-O editor é alcançável também por:
-
-- Retrato da Folha. `app/templates/folha/_retrato_lista.html:60-62`
-- Gestão da Folha, pelas duas apresentações da ficha. `app/templates/folha/_gestao_lista.html:36`, `app/templates/folha/_gestao_colunas.html:18`
-- Raio-X do Retrato. `app/templates/folha/_retrato_raiox.html:68-71`
-
-Esses caminhos chegam ao mesmo painel do colaborador, que inclui as portas do retrato e executa o script do editor na gaveta. `app/colaboradores/views.py:1204-1229`, `app/templates/colaboradores/partials/painel_colaborador.html:26`, `app/templates/folha/_retrato_o_que_fazer.html:78-85`
-
-### BLOQUEIO 4 — Esc volta a deixar gaveta vazia após editar
-
-1. Abrir o editor pela ficha do Retrato ou da Gestão da Folha.
-2. Adicionar ou remover um bloco.
-3. `recarregarModalEditDia` remove o editor de dentro da gaveta e insere o novo diretamente no `document.body`.
-4. Pressionar Esc. O editor externo consome o evento. A gaveta vazia permanece aberta.
-
-`app/templates/colaboradores/partials/agenda_edit_dia.html:187-190,209-211,217-233,144-160`
-
-A volta curou a posição inicial do editor. O caminho após gravar um bloco continua com a regressão de Esc. Execução nas três telas [nao verificado].
-
-## 6. Aval
-
-### Proibido — conferência literal
-
-| Proibição de `app/docs/CORTES.md:4117` | Veredito sobre x_2 e x_1 |
-|---|---|
-| Mudar o que o painel grava, recusa ou pergunta | Escritores preservados. Apresentação após gravação e recusa de folga incompleta, bloqueio 3. `app/colaboradores/views.py:253-309` |
-| Tocar em escala, posto ou folga de alguém | Nenhuma intervenção em cadastro real demonstrada. Produção [nao verificado]. |
-| Regra nova de vínculo | Ausente nos diffs fornecidos. O tratamento novo coordena apresentação. `app/templates/colaboradores/vincular.html:111-159` |
-| Mudar o que o Painel Situacional mostra ou quem o abre | Condição e acionamento preservados. `app/colaboradores/views.py:137-139`, `app/templates/colaboradores/partials/botao_painel_situacional.html:2-3` |
-| CSS novo onde a casa já tem classe | Regras existentes de dimensionamento e camadas ajustadas. `app/templates/colaboradores/vincular.html:6`, `app/templates/colaboradores/partials/agenda_edit_dia.html:8` |
-| Migration | Ausente nos diffs x_1 e x_2. |
-| Mexer em ponto/, folha/ ou motor | Ausente nos caminhos alterados pelos diffs x_1 e x_2. Regressão indireta no leitor da Folha, bloqueio 4. |
-
-### Pronto — conferência literal
-
-| Obrigação de `app/docs/CORTES.md:4118` | Situação |
-|---|---|
-| Caso de origem em 1920, 1366 e 375 | Roteiro do passo 1 cobre as três larguras. `app/colaboradores/tests/test_vincular_ui_filtros.py:191-220` |
-| Cada pílula com número igual ao recorte, sozinha e somada | Provas existentes. `app/colaboradores/tests/test_vincular_ui_filtros.py:78-100` |
-| Sete endereços antigos | Cobertos. `app/colaboradores/tests/test_vincular_ui_filtros.py:116-132` |
-| Trocar posto, escala e folga pela gaveta | Caminhos montados. Restam os bloqueios 1, 2 e 3. `app/colaboradores/tests/test_vincular_ui_gaveta.py:38-68` |
-| Mesmo resultado gravado de hoje | Comparação de escala e histórico escrita. Posto e folga conferidos por FK. `app/colaboradores/tests/test_vincular_ui_gaveta.py:155,158-179` |
-| Uma recusa mostrada | Roteiro de recusa de posto escrito. `app/colaboradores/tests/test_vincular_ui_gaveta.py:65-67` |
-| Provas antigas com as mesmas afirmações | Carregador adaptado e afirmações presentes. `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:421-460`, `app/colaboradores/tests/test_smoke_data_digitada.py:112-119` |
-| Nenhum emoji na barra, lista e linha | Ícones SVG e textos presentes nesses componentes. `app/templates/core/_barra_gestao.html:68`, `app/templates/colaboradores/partials/vinculo_row.html:12,32-45` |
-
-Resultado das execuções [nao verificado].
-
-O teto informado por x_4 é 92/120 linhas de produto e 200/200 de teste. Medição independente [nao verificado]. [nao verificado]
-
-Fora fotos, pista, suíte e aviso, faltam as quatro curas descritas nesta leitura. Elas atingem o item (6) e a preservação das camadas exigida pelo aval. `app/docs/CORTES.md:4111`, `CLAUDE.md:166-173`
-
-## 7. Os testes mordem? [nao verificado]
-
-| Prova | Alcance efetivo |
-|---|---|
-| POST tardio | Cobre fechamento e troca de pessoa antes da resposta. `app/colaboradores/tests/test_vincular_ui_gaveta.py:38-51` |
-| Releitura tardia | Cobre preservação da nova gaveta enquanto ela permanece aberta. Falta fechar B com seu próprio POST pendente. `app/colaboradores/tests/test_vincular_ui_gaveta.py:91-109` |
-| Folga | Cobre preservação do rascunho e FK gravado. Não confere histórico ou agenda imediatamente após salvar, nem recusa de folga. `app/colaboradores/tests/test_vincular_ui_gaveta.py:60-68,172` |
-| Esc | Cobre editor sobre agenda e editor recém-aberto dentro da gaveta. Falta o caminho após adicionar ou remover bloco. `app/colaboradores/tests/test_vincular_ui_gaveta.py:70-81` |
-| Fase 12x36 | O dublê novo cobre a consulta adicional de push. `app/colaboradores/tests/test_fase_12x36_tela.py:589` |
-
-**O lambda de `trocar` está correto neste laço.** Cada chamada de `self.navegar` termina antes de o laço avançar. O predicado é consultado dentro da execução síncrona de `navegar`, que também encerra servidor e executor no `finally`. O valor não muda durante nenhum dos três casos. `app/colaboradores/tests/test_vincular_ui_gaveta.py:150-156`, `app/core/tests/navegador_com_portas.py:153-179,180-194`
-
-A eficácia dos mutantes plantados permanece [nao verificado].
-
-## 8. Fila — seis itens
-
-1. **Resposta sem confirmação confiável.** Cabeçalho inválido lança exceção. Redirecionamento pode ser confundido com sucesso. `app/templates/colaboradores/vincular.html:141-143`, `app/colaboradores/views.py:399-400,481-484`
-2. **Recuperação da releitura.** Após falha, a dívida depende de outro fechamento para ser tentada novamente. `app/templates/colaboradores/vincular.html:128-129,158`
-3. **Camadas secundárias e foco.** A gaveta não possui isolamento de foco. `app/templates/core/_drawer_generico.html:3-9`
-4. **Posição e ordenação da lista.** A substituição manual do conteúdo ocorre fora do ciclo de preservação de posição do HTMX. `app/templates/colaboradores/vincular.html:44,124-125`, `app/templates/core/_posicao_volta.html:23-31,115-129`
-5. **Geometria complementar.** O teste cobre largura e rolagem horizontal. Falta conferir rolagem vertical em listas curtas e longas. `app/colaboradores/tests/test_vincular_ui_gaveta.py:83-90`
-6. **Fechamento com data digitada.** A gaveta da casa fecha diretamente. O aval autoriza expressamente deixar essa confirmação na fila. `app/templates/core/_drawer_generico.html:87-93`, `app/docs/CORTES.md:4111`
-
-Os quatro bloqueios são achados no caminho das portas de produção, por leitura estática. Reprodução efetiva no navegador e ocorrência em produção [nao verificado]. Classificação aplicada pelo princípio de `CLAUDE.md:166-173`. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 31/12 05:01 · sessao 04dfa7a5303a · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED e mutantes | onde: app/core/tests/test_modelo_da_casa.py:90
-
-| Item | Cura | Defeito a plantar e teste que deve cair | [nao verificado]
-|---|---|---|
-| W-1 | Primeira linha restaurada literalmente. `painel_situacional.html:83` | Remover `parseFloat(getComputedStyle(linha.querySelector('td')).height)\|\|` da linha 86. Cai `test_paginacao_e_lote:128`. |
-| W-2 | Empresa com largura de 30%. `hasner-ponto.css:468` | Trocar `width: 30%` por `width: 100%`. Cai `test_titulo_e_gaveta:138`. |
-| W-3 | Última capacidade visível guardada, inicialmente 20. `painel_situacional.html:78` | Remover `if(!tab.getClientRects().length)return ultimaPorPagina;`. Cai `test_paginacao_e_lote:131`. |
-| W-4 | L13 determina as provas, sem duplicatas. `test_modelo_da_casa.py:90` | Com `Telas aprovadas: ["Central"]` na lista temporária, trocar `class="hx-campo-filtro"` por `class=""` no campo `id="busca"` (`painel_gestao.html:147`). Cai `test_telas_do_modelo`, na medida da linha 74. |
-
-**Teto da fatia inteira**, conferido pelo `git diff --numstat` contra a base indicada.
-
-- Produto **88/100**.
-- Teste **160/160**. [nao verificado]
-
-Diff restrito aos três arquivos autorizados, sem commit. `git diff --check` limpo. [nao verificado]
-
-RED, mutantes e execução no navegador **[nao verificado]**, reservados à sessão.
-
-PERGUNTAS DE LEI: 0
-
-_9106 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9108 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
