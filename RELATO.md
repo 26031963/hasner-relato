@@ -20229,6 +20229,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 16:13:36 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:81224565c0 (3585 car., na trilha privada)
+
 **31/12 15:36:19 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:cf706c0122 (52 car., na trilha privada)
 
 **31/12 15:36:10 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:cf706c0122 (52 car., na trilha privada)
@@ -32033,3 +32035,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 16:10 UNIFORMES DECIDIDO PELA LEI (PRINCIPIO da 7b, bloqueio por achado): prova trocada que não é do Pronto do aval vai para a fila; antes, os testes antigos rodam sobre o código novo (UNIFORMES/r_antigas), sem subir | contestavel
 - 16:10 recebido EQUIPE-CLICA-E-RESOLVER-3112-1610: registrado e na conferência do Codex
 - 16:10 DESPACHO EQUIPE-CLICA-E-RESOLVER-3112-1610: conferência, dossiê, construtor e leitura -> Codex
+- 16:11 colhido SENHA-ERRADA-MEDE-O-LIMITE construtor_2/r.rc (16:11 rc=0): os quatro pontos da leitura e a conta dos 30 minutos entraram, 180/180 e 250/250; a prova r_1 mostrou mais três acertos, no mesmo passo
+- 16:14 colhido PILULA-UMA-MEDIDA construtor_gaveta/r.rc (16:12 rc=0): a gaveta da ausência construída, 36/55 e 120/120, sem commit ainda
+- 16:15 colhido EQUIPE-CLICA-E-RESOLVER-3112-1610 r.rc (16:13 rc=0): conferência do aval pelo Codex
