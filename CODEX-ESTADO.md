@@ -1,7 +1,290 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 13:04** · publicado em **31/12/2026 13:07** (UTC-3)
+> Ultima resposta processada: **31/12/2026 13:58** · publicado em **31/12/2026 14:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 13:58 · sessao bb403b93196e · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO e suíte | onde: app/templates/chamados/painel_gestao.html:512
+
+**Decisões implementadas**
+
+- M-1. A marca usa `data-aberto` e CSS, preservando a herança do cabeçalho. `painel_gestao.html:512`, `_lista_resumo.html:47-48`.
+- M-2. Lista detalhada preservada. `painel_gestao.html:530,600`.
+- M-3. Dois quadros de `requestAnimationFrame` antes da paginação. `test_smoke_central_limpa.py:295`.
+- M-4. Fotografias de outro recorte testadas no instante da leitura e um microssegundo depois, com restauração da pílula. `test_smoke_central_limpa.py:259-260`.
+- M-5. Afirmações anteriores integralmente preservadas. `test_smoke_central_limpa.py:259-305`.
+
+**`git diff --numstat HEAD`**
+
+```text
+3  1  app/chamados/tests/test_smoke_central_limpa.py
+1  1  app/templates/chamados/painel_gestao.html
+1  0  app/templates/chamados/partials/_lista_resumo.html
+```
+
+Teto cumprido. Produto 3 linhas, teste 4 linhas. [nao verificado]
+
+**Três mutantes**
+
+1. `painel_gestao.html:512` — substituir
+
+   ```javascript
+   el.toggleAttribute('data-aberto', el.closest('.hx-grp').dataset.colab === String(_fioAberto) && (el.classList.contains('hx-grp') || el.id === 'resumo-chamado-' + fioChamado))
+   ```
+
+   por
+
+   ```javascript
+   el.style.background = el.closest('.hx-grp').dataset.colab === String(_fioAberto) && (el.classList.contains('hx-grp') || el.id === 'resumo-chamado-' + fioChamado) ? '#eff6ff' : ''
+   ```
+
+   RED esperado em `test_decisoes_restauram_retencao_e_marca`, linha 305, pela perda da cor após a decisão.
+
+2. `painel_gestao.html:304` — apagar `em <= ultimaLeitura ||`. RED esperado em `test_leituras_em_ordem_inversa_e_fotografias`, linha 259, pela aceitação da fotografia velha.
+
+3. `painel_gestao.html:304` — trocar `(fotoMensagens.recorte === recorte && em <= fotoMensagens.em)` por `(em <= fotoMensagens.em)`. RED esperado em `test_leituras_em_ordem_inversa_e_fotografias`, linha 260, pela rejeição da fotografia válida de outro recorte.
+
+`git diff --check HEAD` passou. Suíte, navegador, caso de origem e execução dos mutantes [nao verificado]. Diff entregue na cópia, sem commit. [nao verificado]
+
+## 31/12 13:58 · sessao cab8cf838967 · VINCULAR-UI · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 9 | proximo: devolver ao Ronald as duas provas faltantes, com substituições sem aumentar o teto | onde: app/colaboradores/tests/test_vincular_gaveta.py:137
+
+**1. As cinco trocas**
+
+- **V1 — Curada na origem.** Salvar posto, servidor gravar e devolver 500: aparece a mensagem de incerteza, surge Recarregar, outro salvamento fica impedido e fechar recarrega a lista. `views.py:429-465`, `vincular.html:153-169,221,238`.
+- **V2 — Curada no código, sem prova adversarial.** Digitar data, salvar enquanto calcula, fechar: cancela a intenção, aborta a projeção e retira o formulário. Nenhuma escala é gravada. `vincular.html:135-147`, `_fase_12x36.html:82-97`.
+- **V3 — Curada no código, prova parcial.** Perguntar aceite de A, fechar, abrir B: Cancelar resolve a pergunta anterior com `false`. A função de gravação também exige a mesma abertura e o mesmo CID. `vincular.html:120-123,229-230`, `_dialogo.html:149-158,223-226`.
+- **V4 — Curada na origem.** Adicionar 08:00–12:00, POST bem-sucedido, GET do editor falhar: fica um bloco gravado, horas vazias e erro de releitura. Repetir Adicionar informa que faltam horas. `agenda_edit_dia.html:163-192,217-228`.
+- **V5 — Curada na origem.** Toda resposta de gravação recusada ou incerta disponibiliza Recarregar, inclusive quando traz motivo específico. Recusa certa, sem gravação anterior, permite fechar sem recarga automática. `vincular.html:149-156,218-221,237-239`.
+
+**2. Bloco em dobro**
+
+- Adicionar durante a gravação fica impedido em Vincular. Na Folha e no aplicativo, dois cliques antes da primeira resposta ainda podem gerar dois POSTs. É comportamento anterior à peça. `vincular.html:161-165,229-230`, `agenda_edit_dia.html:163-188`.
+- Colar, falhar a releitura e repetir Colar também pode duplicar blocos: o DOM antigo desconhece a inclusão anterior. Vale nas três portas que executam esse editor. O serviço cria cada bloco recebido, sem deduplicação. `agenda_edit_dia.html:261-282`, `views.py:2638-2654`, `app/escala/services/agenda.py:21`.
+
+**3. Fechamento, pessoa e recarga**
+
+- A gravação já enviada pode terminar após o fechamento liberado pelo prazo. Nenhum novo envio pela confirmação aposentada ou projeção cancelada foi encontrado no código atual. `vincular.html:143-147,165-169,229-239`.
+- Folha e aplicativo conservam os escritores anteriores, usando diretamente as funções compartilhadas. Mudaram a releitura do editor, a mensagem de falha e as camadas. Equivalência em produção [nao verificado]. `agenda_edit_dia.html:163-228`, `agenda_modal.html:201`, `app/templates/folha/_retrato_o_que_fazer.html:78-86`.
+- Foco retorna ao nome antes da eventual navegação. A recarga conserva endereço e posições, respeitando a canonicalização quando a pessoa deixa o filtro. Foco no nome após a navegação [nao verificado]. `vincular.html:76-79,128-150`, `_posicao_volta.html:116-130`.
+- A linha permanece azul e marcada durante a abertura. Fecha removendo `ativo`. `vincular.html:11,112-113,142`, `test_vincular_linha.py:84-97`.
+
+**4. As duas provas que faltam**
+
+- **Bloqueio 1.** Sem as duas linhas apontadas pela pista, o cálculo pode terminar depois de fechar, mas o formulário continua retirado pelo seletor da linha 147. O HTMX também recusa iniciar requisição de elemento fora do documento. Portanto, não encontrei sequência que produza POST tardio *somente* com esse mutante. A retirada isolada dessas proteções permanece sem prova exigida pelo rito. `vincular.html:143-147`, `_fase_12x36.html:82-87`, `app/static/js/htmx-1.9.10.min.js:1`, `CLAUDE.md:22`.
+- Substituir `test_vincular_gaveta.py:109` pela linha abaixo. O aborto simulado deixa a resposta chegar e permite verificar separadamente a limpeza da intenção.
+
+```javascript
+  await abrir(); { um('[name=modo_inicio][value=declarada]').click(); const d=await esperar('declarada',()=>um('[data-inicio-apuracao=declarada] [name=data_declarada]')), form=d.form; d.value='2027-01-04'; d.dispatchEvent(new Event('input',{bubbles:true})); htmx.trigger(d,'data-digitada'); um('#botao-salvar-vinculo-'+f.cid).click(); const xhr=form.projecaoData?.xhr; confere(xhr && form.dataParaSalvar===d.value,'intenção pendente'); let abortou=false; xhr.abort=()=>{abortou=true;}; fecharDrawer(); confere(abortou && form.dataParaSalvar===null && !form.isConnected,'projeção cancelada'); await liberar(); await esperar('resposta tardia',()=>xhr.readyState===4); await pausa(); } await abrir();
+```
+- Substituir também `test_vincular_gaveta.py:216` pela linha abaixo. A contagem exclui qualquer POST de escala adicional. Execução das substituições [nao verificado].
+```python
+        pedidos = self.navegar(RASCUNHO, reter=lambda p: p.metodo=='GET' and p.campos.get('data_declarada')=='2027-01-04', liberar=lambda p: p.campos.get('smoke_liberar')=='1'); self.assertEqual([p.rota.rsplit('/',2)[-2] for p in pedidos if p.metodo=='POST'], ['posto','folga','folga','escala'])
+```
+- **Bloqueio 2.** O teste atual verifica somente CID divergente. Falta provar cancelamento da pergunta real e aposentadoria da função de A. `test_vincular_gaveta.py:155-157`, `CLAUDE.md:22`. [nao verificado]
+- Substituir `test_vincular_gaveta.py:239` por `AgendaDia.objects.create(colaborador=self.pessoa, data=date(2027,1,20), status='rascunho'); pedidos = self.navegar(CAMADAS)`, mantendo a indentação. Isso disponibiliza uma pergunta real antes da primeira gravação. Substituir a linha 147 pela seguinte, mantendo a contagem de POSTs da linha 241.
+```javascript
+  um('[onclick^="abrirModalAgenda("]').click(); await esperar('agenda A',()=>topo('agenda-modal')); const enviarA=enviarAgendaAceiteGo, b=lista.querySelector('.vinc-row:not(#row-'+f.cid+')'), cidB=Number(b.id.slice(4)); um('[onclick^="enviarAgendaAceite"]').click(); confere(!um('#hx-confirma-fundo').hidden,'pergunta A'); fecharDrawer(); confere(um('#hx-confirma-fundo').hidden,'pergunta cancelada'); b.querySelector('.vinc-nome').click(); await esperar('B',()=>um('[data-painel-vinculo="'+cidB+'"]')); um('[onclick^="abrirModalAgenda("]').click(); await esperar('agenda B',()=>topo('agenda-modal')); um('#hx-confirma-sim').click(); await enviarA(f.cid); confere(!resultado(),'nenhuma gravação de A em B'); fecharDrawer(); await abrir(); um('[onclick^="abrirModalAgenda("]').click(); await esperar('agenda',()=>topo('agenda-modal'));
+```
+
+**5. Testes, teto e Proibido** [nao verificado]
+
+- Na última volta, as conjunções preservam as condições anteriores. A prova antiga de clique após swap da linha foi retirada na peça 3. `test_vincular_gaveta.py:68-73,110-133`, `test_vincular_linha.py:80-97`, anexo `x_1_peca.patch`.
+- Teto informado contra `HEAD~2`: produto 190/190, testes 260/260. Contam entradas, inclusive substituições, sem crédito pelas saídas. As quatro substituições propostas acrescentam zero linhas ao total. Medição independente da base [nao verificado]. `CORTES.md:4656`, anexo `x_3_construtor.md:13-20`. [nao verificado]
+- Proibido mudar gravação, recusa ou pergunta: o diff do escritor acrescenta o cabeçalho de confirmação após a transação. `views.py:429-465`.
+- Proibido tocar em escala, posto ou folga de alguém: alteração real de cadastro [nao verificado].
+- Proibido mudar aparência de outra tela: alteração compartilhada de camadas expressamente autorizada em 3.5. Comparação visual externa [nao verificado]. `CORTES.md:4650`.
+- Proibido atualizar lista ou barra por trás: busca abortada e resposta aposentada descartada antes do swap. `vincular.html:114-118,195-228`.
+- Proibido tocar `ponto/`, `folha/` ou migrations: nenhum desses caminhos aparece no diff fornecido. Anexo `x_1_peca.patch`.
+
+**Fila 9:** (1) clique duplo na Folha/app, (2) colagem repetida após falha, (3) perda de horas ainda não enviadas ao remover bloco (`agenda_edit_dia.html:163-282`), (4) login injetável em GET de agenda, (5) aviso tardio de abertura aposentada (`agenda_modal.html:220-280`), (6) prazo mistura gravação e releitura (`vincular.html:161-170`), (7) foco inicial e pós-recarga, (8) projeção preservada potencialmente desatualizada (`vincular.html:173-180`), (9) alvo HTMX ainda aponta à linha (`painel_vinculo.html:127-154`).
+
+Suíte inteira, demais mutantes e RED das substituições [nao verificado]. [nao verificado]
+
+## 31/12 13:58 · sessao a628299e701a · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: certificar RED-CERTO na sessão | onde: app/ponto/calculador/pontualidade.py:58
+
+Diff entregue na cópia, com os três arquivos autorizados.
+
+## P-1 a P-7
+
+- **P-1** — O juiz da casa passa a decidir também quando a entrada ocupa o índice zero, havendo um único par e uma única pausa. `app/ponto/calculador/pontualidade.py:57-62`
+- **P-2** — Preservada a consulta anterior para índices positivos, inclusive com múltiplos pares. `app/ponto/calculador/pontualidade.py:58-64`
+- **P-3** — No partido, o atraso bruto de 430 minutos recebe o teto de 480 − 230 = **250 minutos**, com antecipada zero exato. `app/ponto/tests/test_o280_bateria_da_lei.py:6849`
+- **P-4** — O caso 12:30 substitui o de 12:58, que permanece coberto por `test_i26_E3_a_volta_vence_a_distancia_da_cabeca`. Acrescentados os controles dos dois lados do empate. `app/ponto/tests/test_o280_bateria_da_lei.py:6034-6039,6844-6848`
+- **P-5** — Corrigido o rateio na fonte. Uma parcela isolada recebe o total inteiro. Acrescentada a prova de rateio simultâneo, com bruto (20, 20), teto 10 e resultado exato (5, 5). `app/ponto/calculador/pontualidade.py:145-149` e `app/ponto/tests/test_o280_bateria_da_lei.py:6914-6917`
+- **P-6** — `_pontas` recebe `dia` do chamador. Eliminada a derivação por `.date()`. `app/ponto/calculador/pontualidade.py:47,59,127`
+- **P-7** — Acrescentados os três testes da fatia 7. `app/ponto/tests/test_v3_noturno_dos_julgados.py:168-180`
+
+## Conta à mão
+
+Jornada 07:00–19:00, pausa 12:00–13:00, previsto 660 minutos e saída às 19:00.
+
+| Entrada | Trabalhado | Juiz | Teto | Atraso base → cura |
+|---|---:|---|---:|---:|
+| 12:00 | 420 | hii | 240 | 240 → 240 |
+| 12:15 | 405 | hii | 255 | 255 → 255 |
+| 12:29 | 391 | hii | 269 | 269 → 269 |
+| 12:30 | 390 | hfi −30 | 270 | **270 → 0** |
+| 12:31 | 389 | hfi −29 | 271 | 0 → 0 |
+| 12:50 | 370 | hfi −10 | 290 | 0 → 0 |
+| 13:10 | 350 | hfi +10 | 310 | 0 → 0 |
+| 13:11 | 349 | hfi +11 | 311 | 311 → 311 |
+
+Antecipada zero em todos os casos indenizáveis. Nos correspondentes sem confirmação da ata, permanece a causa `('pausa não confirmada pela ata',)`. Contas por leitura de `app/escala/utils.py:217-251,554-555`, `app/escala/regua_defesa.py:488-493` e `app/ponto/tests/test_o280_bateria_da_lei.py:6844-6859`.
+
+## P-2 — Conferência contra a base
+
+| Caso de dois pares | Base | Cura |
+|---|---:|---:|
+| B01 — entrada 08:05 | (0, 0) | (0, 0) |
+| B02 — entrada 08:06 | (6, 0) | (6, 0) |
+| B03 — duas pontas toleradas | (0, 0) | (0, 0) |
+| B04 — partido | (6, 5) | (6, 5) |
+| B05 — noturno | (6, 0) | (6, 0) |
+
+Conferência estática dos gabaritos. `app/ponto/tests/test_o280_bateria_da_lei.py:6841-6843`
+
+Com duas pausas cadastradas, permanece a decisão anterior, inclusive para a segunda volta. A abertura adicional da guarda exige exatamente um par e uma pausa. `app/ponto/calculador/pontualidade.py:57-64`
+
+## Cinco defeitos para plantar
+
+| Nº | Trecho literal → mutante | RED esperado |
+|---|---|---|
+| 1 | `if idx or (idx == 0 and len(pares) == 1 and pausa_unica):` → `if idx:` | I26-E3, 12:30, volta a cobrar 270. `app/ponto/tests/test_o280_bateria_da_lei.py:6848` |
+| 2 | Restaurar `atraso *= teto/(atraso+antecipada)` e `antecipada = total-atraso` | Partido, volta a produzir `(250.00000000000003, -2.8e-14)`. `app/ponto/tests/test_o280_bateria_da_lei.py:6849` |
+| 3 | `_dentro(trabalho, ((zero-timedelta(hours=2),cinco),))` → `(inicio < cinco and fim > zero)` | `test_noite_inteira_na_pausa`, produz 120 minutos noturnos em vez de zero. `app/ponto/tests/test_v3_noturno_dos_julgados.py:168` |
+| 4 | Apagar `not (p and p.tolerada) and` | `test_extra_declarada_com_variacao_tolerada`, transforma HE zero em dúvida. `app/ponto/tests/test_v3_noturno_dos_julgados.py:172` |
+| 5 | `not cadeia or` → `cadeia and` | `test_extra_declarada_sem_marcos`, perde a causa da extra declarada na escala. `app/ponto/tests/test_v3_noturno_dos_julgados.py:177` |
+
+Contas da fatia 7:
+
+- **a:** 180 + 120 = 300 minutos trabalhados, todos diurnos.
+- **b:** 483 − 480 = 3 minutos tolerados, HE zero.
+- **c:** 240 minutos diurnos, HE indeterminada com causa da escala.
+
+`app/ponto/calculador/noturno.py:31,61,75-80`
+
+## Diff
+
+`git diff --numstat HEAD`
+
+```text
+9   9   app/ponto/calculador/pontualidade.py
+7   7   app/ponto/tests/test_o280_bateria_da_lei.py
+14  0   app/ponto/tests/test_v3_noturno_dos_julgados.py
+```
+
+Tamanhos finais respectivos de **152, 6939 e 180 linhas**. `git diff --check HEAD` sem ocorrências.
+
+Suíte, execução dos mutantes e certificação RED-CERTO [nao verificado], conforme o rito solicitado. [nao verificado]
+
+## 31/12 13:57 · sessao e274ce7864cf · SDF-CADASTRO · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 5 | proximo: corrigir migration, perda da marca e aviso da tela | onde: app/escala/migrations/0046_tipoescala_sdf.py:9
+
+**1. Decisões**
+
+- S-1 cumprida. Booleano positivo, padrão `False`. `app/escala/models.py:165`
+- S-2 cumprida. Chave somente no trabalho marcado, DNA versão 2 conservada. `app/ponto/management/commands/gerar_celulas.py:16,132`
+- S-3 cumprida. A célula existente é autoridade inclusive quando a chave está ausente. `app/escala/models.py:1511`
+- S-4 cumprida. Tupla compatível, alimentação em lote, CLT e cadastro por jornada respeitados. `app/ponto/calculador/cadastro.py:15,88`, `app/ponto/calculador/intrajornada.py:71`
+- S-5 cumprida literalmente. Caixa, prévia e POST parcial implementados. A promessa da ajuda é incorreta na folha atual. `app/templates/escala/wizard_tipo_escala.html:117`, `app/templates/escala/_wizard_preview.html:12`, `app/escala/views_wizard.py:67`
+- S-6 cumprida. Cópia e guarda do assistente incluem a marca. `app/escala/services/cadastro_tipo.py:374,525`
+- S-7 cumprida. Reutiliza a propagação existente. `app/escala/services/cadastro_tipo.py:441,448`
+- S-8 cumprida. Dispensa limitada ao piso de 60. `app/escala/models.py:657`
+
+**2. Portas de cadastro**
+
+- Assistente, inclusive personalizada, grava a marca e conserva na edição parcial. `app/escala/services/cadastro_tipo.py:185,256`
+- Molde filho novo herda ciclo e base. SDF exige declaração própria, começando desmarcado. Mesmo tratamento de `permite_hora_extra` e extra fixa. `app/escala/services/cadastro_tipo.py:180,254,263`
+- Cópia explícita leva SDF. Os campos de HE continuam omitidos nessa cópia, defeito anterior. `app/escala/services/cadastro_tipo.py:510,525`
+- Personalização individual automática clona o registro integral, incluindo SDF e HE. O comando usa essa porta. `app/escala/services/cadastro_tipo.py:542,552`, `app/escala/management/commands/ajustar_escalas_auto.py:95`
+- Admin grava o formulário do modelo, propagando somente futuras. Correção de folga conserva a marca omitida. `app/escala/admin.py:24`, `app/escala/services/cadastro_tipo.py:493`, `app/chamados/services/limbo_folgas.py:121`
+- Edição coletiva de tipos não localizada [nao verificado]. Lote de folgas usa as portas existentes. `app/escala/folgas.py:627`
+- Importação AEJ desativada. Sincronização externa via banco permanece [nao verificado]. `app/ponto/views.py:61`
+- **B1 — Perda silenciosa pela tela antiga.** POST completo legado sem `visto` e sem o novo campo desmarca SDF. Admin também aceita formulário antigo com checkbox ausente, sem guarda de concorrência. `app/escala/views_wizard.py:42,60`, `app/escala/services/cadastro_tipo.py:400`, `app/escala/tests/test_wizard_views.py:252`, `app/escala/admin.py:8,24`
+
+**3–4. DNA e regeneração**
+
+- Fora de regeneração, dia passado conserva ausência da marca. Pelo assistente, células geradas são refeitas desde o início da competência anterior ou do vínculo, o maior deles, até hoje. Futuras existentes também são refeitas. `app/escala/models.py:1521`, `app/escala/services/cadastro_tipo.py:461,489`
+- Troca de posto e demais regenerações de geradas usam o cadastro vigente. Editadas são preservadas na regeneração, inclusive na troca de posto. Nova edição humana recalcula DNA. Folga perde a chave deliberadamente. `app/ponto/portas/celula.py:364,372,786,803`
+- Exportação e holerite publicado protegem o dia na regeneração. `app/ponto/management/commands/gerar_celulas.py:137`, `app/ponto/portas/celula.py:358`
+- Comparação integral do DNA detecta SDF. Lâmpadas e impressão dos insumos leem marcos específicos. `app/ponto/management/commands/tripwire_celulas.py:30`, `app/ponto/services/cartorio.py:518,653`
+
+**5–6. Conta e piso**
+
+- Caso de origem, devido 60, gozado 20, suprimido 40. Comum indeniza 40; SDF indeniza zero; CLT marcada indeniza 40. SDF sem pausa indeniza zero quando julgada sem pendências. Comum com 49 gozados indeniza 11. `app/ponto/calculador/intrajornada.py:35,40,72,82`
+- Empresa declarada CCT sem convenção aplicável gera dúvida de cadastro. `app/core/regua_cct.py:434`, `app/ponto/calculador/cadastro.py:60`
+- A lista do DP consulta o mesmo juiz. O piso de 15 continua exigível. `app/relatorios/pendencias.py:139`, `app/escala/models.py:659,892`
+
+**7–8. Bloqueios restantes**
+
+- **B2 — Promessa falsa na tela.** V2 continua indenizando pausa batida a menor acima da tolerância. Sem batida, pode indenizar 60 ou reconhecer pré-assinalação e pagar zero, conforme a regra atual, independentemente de SDF. `app/ponto/motor_calculo_v2.py:2194,2216,3255,3269`
+- Frase correta: “Zera a indenização no motor novo, ainda fora da folha.” `app/ponto/calculador/intrajornada.py:72`
+- **B3 — Migration incompatível com escritor antigo.** `default=False` é padrão do ORM, sem `db_default` persistente. Após a migration, INSERT do processo antigo omite a coluna NOT NULL e falha. O deploy migra antes do HUP. SQL efetivo [nao verificado]. `app/escala/migrations/0046_tipoescala_sdf.py:9`, `app/requirements.txt:13`, `bin/deploy.sh:295,302`
+
+**9–10. Fila, provas e teto**
+
+1. Dia passado sem célula usa o cadastro vivo. Geração tardia também pode congelar a marca atual em data passada. `app/escala/models.py:1522`, `app/ponto/portas/celula.py:1694,1706`
+2. `DNA_CHAVES` permanece fechado e não contém SDF. Testes antigos só exercitam DNA comum. Censo de diferenças vê apenas marcos. `app/ponto/management/commands/gerar_celulas.py:17`, `app/escala/tests/test_celula_dia.py:121`, `app/ponto/management/commands/censo_col900.py:118`
+3. Ajuste automático A4 ainda impõe 60/15 por conta própria. Uma duração SDF de 30 pode virar 60 nessa porta. `app/escala/services/escala_auto_executor.py:78`
+4. Falta prova integrada de SDF sem pausa quando a confirmação pela ata está pendente. Essa causa interrompe a conta antes da dispensa. `app/ponto/calculador/pausa_janela.py:134`, `app/ponto/calculador/intrajornada.py:23`
+5. Selo negativo do V2, DNA comum, seis consultas e casos comuns já passam isoladamente na base por inspeção. Os testes agrupados contêm asserções novas que devem falhar. Nenhum teste antigo foi enfraquecido no patch. RED e mutantes executados [nao verificado]. `app/escala/tests/test_sdf_cadastro.py:47,103`, `app/ponto/tests/test_v3_cadastro_por_dia.py:34,147`
+- **Teto dentro:** 49/90 linhas de produto e 157/170 de teste, pelas adições do anexo `x_1_peca.patch`. Comparação Git independente [nao verificado]. [nao verificado]
+- Quantidade efetiva de escalas SDF e indenização atual por empresa e competência [nao verificado]. Dado fornecido não discrimina esses resultados.
+
+## 31/12 13:57 · sessao 5e83bfdcf33d · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar REDs, mutantes e suíte | onde: app/chamados/services/fio.py:480
+
+**V-1.** Carga mista esvaziada e `_pv_memo` invalidado. O julgamento guardado poderia sobreviver à troca de horizonte porque sua chave coincide com a leitura avulsa. `fio.py:475-483`, `juizes.py:991-994`.
+
+**V-2.** Todos os resultados são calculados antes da atribuição aos cartões. A falha intermediária preserva os valores iniciais falsos e o registro do erro. `fio.py:808-839`.
+
+**Teto conferido por Git**
+
+| Arquivo | Entradas | Teto |
+|---|---:|---:|
+| `fio.py:480` | 7 | 10 |
+| `test_conversa_em_lote.py:215` | 30 | 30 |
+
+**Defeitos para plantar**
+
+1. V-1, remover integralmente o trecho de `fio.py:480`:
+
+   ```python
+   if cargas is not None and any(p.pk not in cargas for p in perguntas_do_fio):
+       cargas.clear()
+       for p in lote:
+           p.__dict__.pop('_pv_memo', None)
+   ```
+
+   RED esperado em `test_RED_carga_mista_rele_a_conversa`, `test_conversa_em_lote.py:215`.
+
+2. V-2, substituir o trecho de `fio.py:812`:
+
+   ```python
+   orfaos = [_orf(ch, turnos_por_dia=turnos_por_dia) for ch in chamados]
+   for ch, regularizavel in zip(chamados, orfaos):
+       ch.orfao_regularizavel = regularizavel
+   ```
+
+   Por:
+
+   ```python
+   for ch in chamados:
+       ch.orfao_regularizavel = _orf(ch, turnos_por_dia=turnos_por_dia)
+   ```
+
+   RED esperado em `test_RED_orfaos_sem_contagem_parcial`, `test_conversa_em_lote.py:288`.
+
+A prova de carga completa foi preservada em `test_conversa_em_lote.py:197-209`.
+
+Diff entregue na cópia, sem commit. Execução dos REDs, mutantes e suíte [nao verificado]. [nao verificado]
 
 ## 31/12 13:04 · sessao 1935aa16c5f0 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
 
@@ -935,302 +1218,4 @@ O rito descrito é compatível com `CLAUDE.md:175-178`, `.claude/skills/raias-e-
 - Conversa — se continuar acima do alvo, o pouso exige melhora, paridade e aviso com os números. `app/docs/CORTES.md:4510`.
 - Aval do meio-dia conferido pelos anexos fornecidos. Registro na cópia, identidade do HEAD e provas de produção [nao verificado].
 
-## 31/12 12:36 · sessao 4c9f47cecdeb · SDF-CADASTRO · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 3 | proximo: registrar conferencia e abrir construtor apos a volta da fatia 6 | onde: app/escala/models.py:656
-
-**Conforme**
-
-- S-8 corrige a divergência anterior. A exceção SDF entra no mesmo juiz do piso de 60 minutos, utilizado também pela lista ao DP. `app/docs/PROMPTS.md:3758`, `app/escala/models.py:656`, `app/escala/models.py:889`, `app/relatorios/pendencias.py:141`.
-- Cadastro explícito, desmarcado por padrão, com nome e leitor, atende ao aval x_1 e à L-031. `app/docs/PROMPTS.md:3744`, `app/docs/LEIS.md:81`.
-- A marca congelada segue a soberania da célula e o precedente da extra declarada. `app/docs/LEIS.md:71`, `app/escala/models.py:1477`.
-- Os casos de 40 e 11 minutos respeitam a tolerância vigente. `app/docs/LEIS.md:80`.
-- O escopo preserva o motor que paga e as competências exportadas. `CLAUDE.md:124`, `CLAUDE.md:193`.
-- O rito de mão única, RED, censo, mutantes, teto, suíte certificada e opus final está conforme. `CLAUDE.md:163-178`, `CLAUDE.md:277`, `.claude/skills/suite-e-pistas/SKILL.md:47`.
-- A ordem de pousos separados, com prova do dinheiro em cada elo, atende ao comboio O280. `app/docs/CORTES.md:3910-3911`, `app/docs/CORTES.md:4618`.
-
-**Observações**
-
-1. O aval de 12:35 e os arquivos do leitor novo estão ausentes nesta cópia. A implementação e a volta da fatia 6 ficam [nao verificado].
-2. As 12 pessoas são potencialmente SDF. O impacto efetivo por pessoa e os minutos por competência ficam [nao verificado]. `CLAUDE.md:263`.
-3. Os anexos foram conferidos pelo texto fornecido. A identidade Git da cópia e o dossiê integral ficam [nao verificado].
-
-
-
-## 31/12 12:34 · sessao 2817482941db · O280 · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | proximo: corrigir o rito da conversa e reconferir | onde: app/docs/CORTES.md:4513
-
-**Divergência**
-
-- A conversa em 1 segundo exige leitura final no Opus com APROVA-DIFF independentemente da classificação de mão única. O rito proposto restringe essa exigência à mão única. O aval do meio-dia não emenda esse ponto. `app/docs/CORTES.md:4513`, `x_1_aval.txt:7`.
-
-**Conferência das sete respostas**
-
-1. Central peça 1 — servidor conta Mensagens, uma volta, 95/180. Confere. `x_1_aval.txt:2`, `x_2_paradas_do_topo.txt:1`.
-2. Vincular peça 1 — sobe junto da gaveta, sem volta própria. Confere. `x_1_aval.txt:3`.
-3. Vincular peça 3 — cinco trocas, uma volta, 190/260. Confere. `x_1_aval.txt:4`.
-4. O280 fatias 5 e 6 — tetos, volta adicional, SDF, opção 1a e antecipação das fatias 3 e 4 conferem. `x_2_paradas_do_topo.txt:4`, `x_1_aval.txt:5`, `app/docs/LEIS.md:81`.
-5. O280 fatia 7 — quarta e última volta, três trocas, 170/180 e destino dos novos achados conferem. `x_1_aval.txt:6`, `x_2_paradas_do_topo.txt:5`.
-6. Conversa em 1 segundo — uma volta, dois pontos, mais 10 linhas de produto e teste até 330. Confere. `x_1_aval.txt:7`. [nao verificado]
-7. Dispensa dos 53 selos desligada e lista dos 71 sem gravação. Confere. `x_1_aval.txt:8-9`.
-
-**Observações**
-
-- B3 da O280 — a nova aprovação independente precisa trazer `ERRO-BOBO O280` no handback e identificar a árvore aprovada. A liberação efetiva depende do juiz. `.claude/skills/paradas-e-avais/SKILL.md:24-28`, `bin/disjuntor.py:2066-2113`.
-- A prova do dinheiro continua exigida antes e depois de cada pouso, nas quatro competências. Sua validade para o novo encaixe está [nao verificado]. `app/docs/CORTES.md:3910`.
-- O destino dos achados da fatia 7 autoriza seu registro para a fatia 8. A construção da fatia 8 ainda está proibida. `app/docs/CORTES.md:4625`.
-- SDF-CADASTRO — a dependência adicional da fatia 6 cabe na decisão técnica. O cumprimento do pouso antecedente está [nao verificado]. `app/docs/BACKLOG.md:2980`, `.claude/skills/paradas-e-avais/SKILL.md:42-46`.
-- O restante do rito descrito é compatível com `CLAUDE.md:175-178` e `.claude/skills/raias-e-pouso/SKILL.md:43-48`.
-
-O aval do meio-dia foi conferido pelo anexo fornecido. Sua presença na cópia, os recibos de execução e as provas de produção estão [nao verificado].
-
-## 31/12 12:30 · sessao ca4daf6bddba · SDF-CADASTRO · verificador · origem=Code
-
-RESUMO: vermelho | divergencias 1 | proximo: corrigir o pedido do construtor e reconferir | onde: app/escala/models.py:656
-
-**Divergência**
-
-- O aval posterior x_2 exclui expressamente o SDF da recusa de intervalo abaixo do mínimo. O pedido mantém a validação atual, que só reconhece `intervalo_indenizavel`. Uma escala SDF marcada, com intervalo abaixo de 60 minutos e sem essa flag, continuaria recusada e apareceria na lista do DP. corrigir pelo mesmo juiz existente. `app/docs/PROMPTS.md:3758`, `app/escala/models.py:656`, `app/relatorios/pendencias.py:141`.
-
-**Conforme**
-
-- Cadastro explícito, com nome, leitor e ausência de reconhecimento por texto ou empresa, atende ao x_1 e à L-031 (SDF). `app/docs/PROMPTS.md:3744`, `app/docs/LEIS.md:81`.
-- A marca congelada segue a soberania da célula e o precedente da extra declarada. `app/escala/models.py:1477`, `app/docs/LEIS.md:71`.
-- Os casos de 40 e 11 minutos respeitam a tolerância vigente. `app/docs/LEIS.md:80`.
-- O rito de mão única, RED, mutantes, censo, suíte e opus final está correto. `CLAUDE.md:163`, `CLAUDE.md:175-178`. [nao verificado]
-
-**Observações**
-
-- A cadeia O280 exige prova do dinheiro nas quatro competências e pousos separados entre suas fatias. Confirmar o encaixe do pouso conjunto. `app/docs/CORTES.md:3910-3911`, `app/docs/CORTES.md:4618`.
-- Os arquivos do leitor da O280 estão ausentes nesta cópia. Seu funcionamento, isolamento e número de consultas ficam [nao verificado].
-- A medida fornecida identifica 12 pessoas potencialmente SDF. O total efetivamente afetado e os minutos por competência ficam [nao verificado].
-
-## 31/12 12:24 · sessao 0c5051d3c5bb · ENTRADA-DE-OBRA-1112-1620 · leitura · origem=Code
-
-RESUMO: há risco de gravar supervisor errado | proximo: GESTAO-CLIQUE-APOS-RELEITURA | onde: app/templates/core/partials/_supervisores_script.html:457
-
-**Critério:** medir antes de abrir obra. Abaixo de dez colaboradores, sem dinheiro errado exportado, cabe saída menor (CLAUDE.md:260-278).
-
-## 1. Classificação das 22 linhas
-
-**A** resolvido · **B** defeito de produto · **C** teste, aparência ou desempenho · **D** sem porta demonstrada. [nao verificado]
-
-1. **RESOLVER-CALENDARIO-SOBRA-NO-CELULAR** — B, calendário ainda corta informação em 375 px (`app/templates/chamados/partials/_resolver_pessoa.html:33-43`).
-2. **ACABAMENTO-LAUDO-FILA** — B condicional, palavra falta (`app/ponto/services/espelho.py:415-421`); D inativação barrada pela porta normal (`app/ponto/services/ausencia.py:2074`), legado [nao verificado]; C TXT histórico, datas ISO e textos sem tela (`app/folha/export.py:131`, `app/folha/views_gestao.py:51`, `app/folha/retrato_folha.py:1183`).
-3. **RETRATO-EVENTO-FILA** — B rodadas perdidas, trava longa, carimbo perdido na remoção e empresa fora do recorte (`app/chamados/management/commands/consumir_eventos_celula.py:21-42`, `app/folha/management/commands/lavrar_retrato_folha.py:126`, `app/folha/views_retrato.py:172-177,216`); C retrabalho matinal e predicado duplicado (`lavrar_retrato_folha.py:58,95`).
-4. **UNIFORMES-P2-FILA** — B ícone com 404, foto com localização, possível CPF exibido (`app/api/painel_do_app.py:55`, `app/colaboradores/services/uniformes.py:46,108,220`); A proteção de mídia e classificação dos campos pessoais (`app/core/media_protegida.py:11`, `bin/sombra_regras_pessoais.py:81,245`); C confirmação do recusado e migration fixa (`app/templates/colaboradores/uniformes/_gaveta.html:6`, `app/colaboradores/tests/test_uniformes_pessoa.py:255`).
-5. **O280-F3-F4-FILA** — B primeira pausa somente, um vínculo no dado (`app/escala/utils.py:2415-2424`); C selo e texto (`app/core/tests/test_regua_pela_empresa.py:402`, `app/core/regua_cct.py:259`); demais defeitos das fatias indisponíveis [nao verificado]. Reservada à O280.
-6. **PAINEL-REGULARIZA-CAI-NA-LISTA-SOLTA** — B redirecionamento para fragmento, com dez aberturas e zero gravações no dado (`app/colaboradores/views.py:3336,3044`).
-7. **CENTRAL-ABRE-FILA** — B arquivado contado, resposta atrasada e leituras separadas (`app/chamados/services/painel.py:235,359,474`, `app/templates/chamados/painel_gestao.html:519`); C rolagem (`:303-318`). Reservada à CENTRAL.
-8. **CENTRAL-CONVERSA-FILA** — B falta recorte de posto (`app/chamados/views.py:1024-1032`); C custo do Reabrir (`app/chamados/templatetags/chamados_tags.py:253`); A teste voltou a liberar pelo placar (`app/chamados/tests/test_smoke_central_limpa.py:279`); demais consultas e frescor [nao verificado]. Reservada à CENTRAL.
-9. **TROCA-POSTO-FILA** — B potencial falta de autor e recálculo por dia (`app/colaboradores/services/vinculo.py:1273,1289`); corridas, leitores, duplicação, recusas e demais casos F2–F9 [nao verificado]. Reservada à TROCA.
-10. **ALIVIO-BATERIA-FILA** — C condições de infraestrutura permanecem (`bin/selos_pouso.py:68-112`, `bin/tests/test_censo_antes_da_vaga.sh:267`, `bin/volta_intermediaria.sh:69`, `.claude/skills/suite-e-pistas/SKILL.md:22`); comboios [nao verificado]. Reservada ao ESMERIL.
-11. **ACABAMENTO-LAUDO-FILA-2** — B interrogação prematura e frase de falta futura (`app/ponto/services/espelho.py:799-821,904`); C lacuna de teste (`app/ponto/tests/test_impar_tela.py:95`).
-12. **RETRATO-EVENTO-FILA-2** — C retrabalho matinal e predicado repetido, ambos já presentes na primeira fila (`app/folha/management/commands/lavrar_retrato_folha.py:58,190`, `app/chamados/reconciliador.py:1700`).
-13. **TROCA-POSTO-FILA-2** — B restauração, recusa sem nome e aviso incompleto (`app/colaboradores/services/vinculo.py:1113-1153`, `app/colaboradores/views.py:824,867`); C consulta e diagrama (`vinculo.py:1276`, `app/docs/ARQUITETURA.mmd:181`). Reservada à TROCA.
-14. **NUNCA-BATEU-FILA** — C textos, sonda e acento (`app/folha/retrato_folha.py:532,1466`, `app/folha/management/commands/sondar_botoes_do_retrato.py:69`, `app/escala/services/cadastro_realidade.py:831`); tempo [nao verificado].
-15. **PILULA-MEDIDA-FILA** — C guardas e provas incompletas (`app/core/tests/test_pilula_uma_medida.py:24-64`, `app/core/tests/test_modelo_da_casa.py:91,125`); D `count_rejeitada` só tem leitor em teste (`app/ponto/views.py:2393`, `app/ponto/tests/test_ausencia_efeito_pelo_estado.py:183`).
-16. **VINCULAR-UI-FILA** — B data perdida, agenda sem função fora da tela e resposta tardia (`app/templates/core/_drawer_generico.html:87`, `app/templates/colaboradores/partials/painel_vinculo.html:182,264`, `app/templates/colaboradores/vincular.html:100-148`); C aparência, custos e provas restantes [nao verificado]. Reservada à VINCULAR.
-17. **PILULA-UMA-MEDIDA-FILA** — C página antiga até recarregar (`app/templates/base.html:17`); demais laudos [nao verificado].
-18. **GESTAO-DE-CAMPO-FILA** — A arrasto sem supervisor escolhido barrado (`app/templates/core/partials/_supervisores_script.html:508-542`); B clique após releitura (`:457-462`); C provas de férias e Enter (`app/ferias/services.py:49-56`, `app/core/tests/test_smoke_supervisao_campo.py:550`); busca com posto extra [nao verificado].
-19. **O280-FILA** — C custo por dia, ausência de casos e frase do teste (`app/escala/services/escala_certa.py:31-51`, `app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:511`); cadastro de hora noturna limitado ao 12x36 (`app/core/models.py:50`); pausa fora do turno e tolerância abaixo do piso já têm validação (`app/escala/models.py:721`, `app/core/models.py:84-87`); demais resultados das fatias [nao verificado]. Reservada à O280.
-20. **ALIVIO-BATERIA-FILA-2** — C prova integrada, aviso e comentário (`bin/commit_msg.sh:53-58`, `bin/tests/test_wrapper2_lista_fechada.sh:247`). Reservada ao ESMERIL.
-21. **CENTRAL-TESTE-DO-PLACAR** — C instabilidade permanece possível (`app/chamados/tests/test_smoke_central_limpa.py:279`, `app/templates/chamados/painel_gestao.html:379`). Reservada à CENTRAL.
-22. **PLANO-DE-ESCALAS-FILA** — C âncora de cadastro malformado e teste parcial (`app/escala/views.py:562-564`, `app/templates/escala/_tipos_resultado.html:95`, `app/escala/tests/test_o122_etapa3_barra_e_lista.py:81`); ocorrência produtiva e rolagem [nao verificado].
-
-## 2. Os cinco prioritários
-
-As estimativas de linhas são tetos propostos [nao verificado]. As funções de medida são indicações para uma futura leitura autorizada.
-
-**1. GESTAO-CLIQUE-APOS-RELEITURA**
-
-- **P1:** gestor pode atribuir ou retirar o posto errado. O segundo clique encontra botão novo e passa pela guarda (`app/templates/core/partials/_supervisores_script.html:340-381,457-462`).
-- **P3:** corrigir a guarda do gesto entre redesenhos. Produto 20 linhas, teste 45, usando mouse real (`app/core/tests/test_smoke_supervisao_campo.py:548`).
-- **P4:** correção restrita ao script da Gestão. Colisão com obra reservada [nao verificado]. **P5:** uma fatia.
-- **Medida:** atos consecutivos do mesmo gestor registrados por `_trilhar_supervisao` e conferidos por `donos_dos_postos` (`app/colaboradores/services/estrutura.py:401,242`). Quantidade e intenção [nao verificado].
-
-**2. UNIFORME-FOTO-SEM-LOCALIZACAO**
-
-- **P1:** colaborador pode entregar coordenadas pessoais junto da foto. Se a redução falha, o servidor guarda o original (`app/templates/colaboradores/uniformes/meus.html:91-111`, `app/colaboradores/services/uniformes.py:108-120`).
-- **P3:** reencodar na gravação existente, removendo metadados. Produto 35 linhas, teste 55 (`app/colaboradores/tests/test_uniformes_pessoa.py:75-90,121-139`).
-- **P4:** serviço próprio de Uniformes. Colisão [nao verificado]. **P5:** uma fatia.
-- **Medida:** contar fotos com metadados GPS pela leitura `Image.open(...).getexif()`, sobre arquivos dos pedidos. Leitura de imagem já usada em `app/colaboradores/tests/test_smoke_uniformes_pessoa.py:69-73`. Alcance [nao verificado].
-
-**3. RETRATO-RODADA-PERDIDA**
-
-- **P1:** DP espera uma foto atualizada além do previsto. Perderam-se 21 de 571 rodadas (dado, `app/docs/BACKLOG.md:3592`).
-- **P3:** decidir a rodada pelo relógio de entrada e encurtar a posse da trava existente (`app/chamados/management/commands/consumir_eventos_celula.py:21-42`). Produto 15 linhas, teste 30 (`app/folha/tests/test_retrato_por_fato.py:246`).
-- **P4:** alteração no comando do consumidor. Colisão [nao verificado]. **P5:** uma fatia.
-- **Medida:** `frescor_dos_retratos(agora=...)` (`app/folha/retrato_folha.py:1663`) e espera das pessoas apurada por `refazer_por_fato` em ensaio (`app/folha/management/commands/lavrar_retrato_folha.py:72`). Pessoas e dias afetados [nao verificado].
-
-**4. RETRATO-RESPEITA-EMPRESAS-VISIVEIS**
-
-- **P1:** gestor pode receber retrato de empresa excluída do conjunto da tela (`app/folha/views_retrato.py:172-177`).
-- **P3:** resolver a empresa dentro de `_emps`, já carregado, e guardar somente preferência válida. Produto 10 linhas, teste 35 (`app/folha/tests/test_retrato_folha_tela2.py:305,344`).
-- **P4:** recorte próprio da Folha. Colisão [nao verificado]. **P5:** uma fatia.
-- **Medida:** `empresas_visiveis()` (`app/colaboradores/queries.py:83`) contra os retratos existentes e `_recorte_da_barra()` em ensaio (`app/folha/views_retrato.py:133`). Empresas, pessoas e acessos afetados [nao verificado].
-
-**5. ESPELHO-MARCO-ANTES-DA-HORA**
-
-- **P1:** colaborador e DP recebem indicação de falta antes da hora, inclusive no plantão de 24 horas (`app/ponto/services/espelho.py:799-821,904`, `app/ponto/marcos.py:154`).
-- **P3:** usar os instantes da sequência existente `marcos_turno` e excluir marcos futuros da frase. Produto 20 linhas, teste 40 (`app/escala/servico_jornada.py:69-111`, `app/ponto/tests/test_impar_tela.py:66-126`).
-- **P4:** apresentação do espelho. Colisão com calculador O280 [nao verificado]. **P5:** uma fatia.
-- **Medida:** `espelho_do_colab(..., agora=...)` e `marcos_com_teto(..., teto_min=0)` (`app/ponto/services/espelho.py:1293`, `app/ponto/services/cartorio.py:954`). Contar colaboradores e dias com aviso prematuro [nao verificado].
-
-**Retirados dos cinco por dependência:** regularização cruza `app/colaboradores/views.py:92,397,472` com VINCULAR-UI e TROCA. Central, O280, Troca, Vincular e alívio seguem com seus donos (`app/docs/RELATO.md:2-7`).
-
-## 3. Peças que se juntam
-
-- Cartão de 24 horas e frase EM ABERTO — mesma montagem dos marcos (`app/ponto/services/espelho.py:799-821,904`).
-- Rodada perdida e retenção da trava — mesmo comando (`app/chamados/management/commands/consumir_eventos_celula.py:21-42`).
-- RETRATO-EVENTO-FILA e FILA-2 — duplicatas de retrabalho matinal e pedido aberto (`app/folha/management/commands/lavrar_retrato_folha.py:58,95`).
-- PILULA-MEDIDA e PILULA-UMA-MEDIDA — acabamento e guardas da mesma mudança (`app/docs/BACKLOG.md:3604,3606`).
-- CENTRAL-CONVERSA e CENTRAL-TESTE-DO-PLACAR — mesma prova, com a Central (`app/chamados/tests/test_smoke_central_limpa.py:279`).
-
-## 4. Texto curto proposto para o BACKLOG
-
-- **RETRATO-EVENTO-FILA:** «Medir rodada perdida, trava, carimbo de remoção, empresa fora do recorte, retrabalho matinal e predicado duplicado.» Absorve FILA-2 (`app/docs/BACKLOG.md:3592,3601`).
-- **RETRATO-EVENTO-FILA-2:** «FECHADA. Absorvida pela RETRATO-EVENTO-FILA.»
-- **UNIFORMES-P2-FILA:** «Ícone de afastado, remover metadados de foto, confirmação de recusado, teste migration e nome da conta.» Guardas já existentes (`app/core/media_protegida.py:11`, `bin/sombra_regras_pessoais.py:81,245`).
-- **CENTRAL-CONVERSA-FILA:** «Recorte de posto, consultas restantes, Reabrir, frescor e teste do placar.» Retira apontamento superado (`app/chamados/tests/test_smoke_central_limpa.py:279`).
-- **CENTRAL-TESTE-DO-PLACAR:** «Absorvida pela CENTRAL-CONVERSA-FILA, fatia 2.» (`app/docs/BACKLOG.md:3597,3610`).
-- **GESTAO-DE-CAMPO-FILA:** «Clique após releitura, conferir busca, testar férias de um dia e Enter real.» Guarda de arrasto existente (`app/templates/core/partials/_supervisores_script.html:508-542`).
-- **PILULA-UMA-MEDIDA-FILA:** «Reunir com PILULA-MEDIDA-FILA após conferir os laudos.» Laudos [nao verificado].
-
-## 5. Perguntas pendentes de lei
-
-1. Qual palavra deve representar suspensão, desligamento e declaração sem abono quando o desconto está correto? (`app/ponto/services/espelho.py:415-421`).
-2. O deslocamento do almoço deve consumir a tolerância das pontas? (`app/docs/BACKLOG.md:3608`).
-3. Com três minutos numa ponta e seis na outra, descontam-se seis ou nove? (`app/docs/BACKLOG.md:3608`).
-
-As duas últimas pertencem à O280. O alcance delas [nao verificado].
-
-PERGUNTAS DE LEI: 3
-
-## 31/12 12:24 · sessao a550f123c696 · SDF-CADASTRO · leitura · origem=Code
-
-RESUMO: falta cadastro SDF com leitor no motor novo | proximo: fatia da O280 | onde: app/docs/LEIS.md:81
-
-## Parte 1 — Entrada de obra
-
-**1. Já faz, ou é produção?**
-
-- O cadastro falta. O motor novo ainda não paga ninguém. O problema é de produto, anterior à troca de motor. (app/escala/models.py:164, app/docs/RELATO.md:4)
-- O comboio de intervalo encerrou em 23/12. (app/docs/BACKLOG.md:2976)
-
-**2. Quanto afeta?**
-
-- Dezembro tem 8.070 dias examinados, dos quais 2.814 receberam devolução com número. (x_3_medida.txt:1, anexo)
-- São 3.161 dias com cadastro SDF indisponível, aproximadamente 39,2% do universo. (app/docs/BACKLOG.md:2980)
-- O trecho visível da sonda discrimina 2.064 dias de 12x36, 806 de 6x1 e 273 de 5x2. Soma 3.143. A distribuição dos 18 restantes está [nao verificado]. (x_3_medida.txt:3, anexo)
-- Faltam colaboradores distintos, minutos por empresa e competência, e quantos efetivamente pertencem ao SDF. A função real para repetir a medida é `intrajornada_dos_julgados`, alimentada por `cadastro_dos_dias`. (x_4_intrajornada_motor_novo.txt:50, x_5_cadastro_motor_novo.txt:27, anexos)
-- Para medir a indenização da folha atual, usar `apurar_por_fatia` e somar `minutos_intrajornada_indenizada` dos períodos. Conferir competências 11 e 12 pelo universo inteiro. (app/ponto/services/fechamento.py:167, app/ponto/motor_calculo_v2.py:403, CLAUDE.md:263)
-
-**3. Cabe em saída existente?**
-
-- Cabe na porta de cadastro e no Plano de Escalas, que já possui aviso ao DP sobre intervalos. (app/escala/admin.py:24, app/templates/escala/tipos_lista.html:13)
-- `intervalo_indenizavel` responde pela pausa não batida. SDF exige zero de indenização inclusive quando a pausa foi batida a menor. São perguntas diferentes. **DECIDIDO PELA LEI L-031**. (app/docs/LEIS.md:79,81)
-- Correção da leitura de 10/12: o V2 agora lê a flag em `_pausa_pre_assinalada`. Existe teste estrutural cobrando essa leitura única. (app/ponto/motor_calculo_v2.py:2216, app/ponto/tests/test_e3_metade_intervalo_cadastrado.py:158)
-
-**4. Destino da obra**
-
-- Fatia da O280, envolvendo cadastro da fatia 4 e intrajornada da fatia 6. **DECIDIDO PELA LEI CLAUDE.md, ENTRADA-DE-OBRA (4)**. (CLAUDE.md:272, app/docs/BACKLOG.md:1785)
-
-**5. Teto proposto**
-
-| Arquivo de produto | Linhas |
-|---|---:|
-| app/escala/models.py:164 | 10 |
-| app/escala/migrations/0046_tipoescala_sdf.py (novo) | 14 |
-| app/escala/services/cadastro_tipo.py:389 | 65 |
-| app/escala/admin.py:20 | 28 |
-| app/escala/views_wizard.py:22 | 10 |
-| app/templates/escala/wizard_tipo_escala.html:97 | 14 |
-| app/escala/views.py:534 | 18 |
-| app/templates/escala/tipos_lista.html:13 | 20 |
-| app/ponto/management/commands/gerar_celulas.py:73 | 12 |
-| app/ponto/portas/celula.py:144 | 35 |
-| app/ponto/services/vigia_cadastro_futuro.py:88 | 4 |
-| app/ponto/management/commands/tripwire_celulas.py:29 | 4 |
-| app/ponto/management/commands/censo_col900.py:115 | 4 |
-| app/escala/folgas.py:975 | 4 |
-| Cadastro do motor novo (x_5:88) | 10 |
-| Intrajornada do motor novo (x_4:73) | 12 |
-| **Total proposto** | **264** |
-
-Testes propostos [nao verificado]: `test_sdf_cadastro.py` 75, `test_sdf_dna.py` 75, `test_sdf_admin.py` 45, `test_sdf_intrajornada.py` 65, `test_sdf_motor_atual.py` 25. **Total 285 linhas, duas voltas.** [nao verificado]
-
-## Parte 2 — Dossiê
-
-**6. Desenho**
-
-- `TipoEscala.sdf_intervalo_pago_parcela_fixa`, booleano anulável. `True` = SDF declarado, `False` = não SDF declarado, `None` = ninguém declarou. (app/docs/LEIS.md:81, app/escala/models.py:164)
-- Três estados preservam a diferença entre declaração negativa e ausência de informação. O DNA da célula congela a declaração do dia, seguindo o precedente da extra fixa. (app/ponto/management/commands/gerar_celulas.py:113)
-- Mudança comum alcança o futuro. Célula passada conserva inclusive a ausência da chave. Geração tardia sem prova histórica devolve desconhecido.
-- Correção retroativa somente pela regeneração formal, com `dna_anterior`, `regenerada_em` e `regeneracoes`. A edição atual do wizard já possui essa porta, portanto é necessário preservar o estado SDF nas regenerações por outros motivos. **DECIDIDO PELA LEI L-020**. (CLAUDE.md:130, app/escala/services/cadastro_tipo.py:448, app/ponto/portas/celula.py:374)
-
-**7. Escritores**
-
-| Porta encontrada | Tratamento proposto |
-|---|---|
-| `views_wizard.py:22,123` | Receber declaração explícita. |
-| `services/cadastro_tipo.py:147,180` | Criar com estado declarado ou desconhecido. Filho novo exige declaração própria. |
-| `services/cadastro_tipo.py:389` | Edição parcial preserva o campo omitido. Tratar alteração de SDF como ato próprio. |
-| `services/cadastro_tipo.py:368` | Incluir na marca que detecta tela desatualizada. |
-| `admin.py:24`, `services/cadastro_tipo.py:490` | Gravar declaração individual ou em lote pela porta. |
-| `views.py:569`, `services/cadastro_tipo.py:505` | Cópia preserva os três estados. |
-| `services/escala_auto_executor.py:62`, `services/cadastro_tipo.py:534` | Ajuste automático preserva a declaração original. |
-| `services/cadastro_tipo.py:123` | Reclassificação preserva o campo. |
-| `app/chamados/services/limbo_folgas.py:121` | Correção de folga preserva o campo omitido. |
-| `models.py:955` | Normalização do modelo preserva a declaração. |
-
-A porta única de escrita está registrada em `app/core/portas.py:506`.
-
-**8. Leitores**
-
-- `montar_dna` congela o campo. O cadastro diário do motor novo lê a célula da jornada julgada, usando o vínculo determinado por `vinculo_do_dia`. (app/ponto/management/commands/gerar_celulas.py:73, app/escala/alimentacao.py:248)
-- No anexo x_5, adicionar `sdf` em `CadastroDia`, linha 15, e preenchê-lo na construção da linha 88.
-- No anexo x_4, **linha 73**, substituir `False if empresa and empresa.regime_trabalhista == 'clt' else None` por `c.sdf if c else None`. A entrada explícita por jornada recebe a mesma declaração congelada.
-- A decisão de indenização já existe em x_4:39–43. Preservar as demais causas de dúvida. Cadastro misto fica sob as fatias 8 e 11 da O280. (app/docs/RELATO.md:24486)
-- V2, calculador de conferência, pareador, previsão, HE, feriados e exportador ficam fora do novo leitor. O alcance financeiro autorizado é o da L-031 (SDF). (app/docs/LEIS.md:81, CLAUDE.md:125)
-
-**9. Tela**
-
-- No wizard, junto ao intervalo, perguntar **“Esta escala é SDF, com intervalo pago na parcela fixa?”**. Opções: Sim, Não, Ainda não declarado. (app/templates/escala/wizard_tipo_escala.html:97)
-- No Django admin, acrescentar filtro por estado e ações coletivas de declarar Sim ou Não para escalas selecionadas. (app/escala/admin.py:20)
-- As não declaradas aparecem nesse filtro e no quadro do DP do Plano de Escalas, aproveitando a lista de tipos vigentes. (app/escala/views.py:534)
-
-**10. Migration**
-
-- Proposta: `0046_tipoescala_sdf.py`, dependente de `0045_eventocelula_pedido_recalculo`, com `null=True`, `blank=True`, `default=None`. (app/escala/migrations/0045_eventocelula_pedido_recalculo.py:5)
-- As 426 escalas começam desconhecidas. A quantidade consta no registro do Plano de Escalas. (app/docs/BACKLOG.md:3037)
-- Efeito esperado sobre a folha atual: zero. Provar por selo estrutural de ausência do novo leitor no V2 e comparação integral dos minutos antes e depois. Resultado da prova [nao verificado]. (app/ponto/services/fechamento.py:1290)
-
-**11. Casos de teste pela regra, com três defeitos por caso** [nao verificado]
-
-| Cadastro e batidas | Indenização esperada | Defeitos que deve pegar |
-|---|---:|---|
-| SDF, devido 60, batido 20 | 0 min | Ignorar SDF; cobrar 40; depender da flag antiga. |
-| SDF, devido 60, somente entrada e saída | 0 min | Cobrar 60; exigir pausa batida; inferir pelo nome. |
-| Não SDF, devido 60, batido 20 | 40 min | Zerar indevidamente; cobrar 60; confundir nome com cadastro. |
-| Não SDF, devido 60, batido 49 | 11 min | Tolerar 11; descontar os primeiros 10; arredondar. |
-| Não SDF, devido 30, batido 20, ajuste comprovado | 0 min | Impor 60; indenizar 10; ignorar ajuste. |
-| Não declarado, devido 60, batido 20 | Dúvida | Presumir Sim; presumir Não; perder a causa. |
-| Não declarado, devido 60, batido 60 | 0 min | Criar déficit; cobrar pausa integral; produzir dúvida indevida. |
-
-**DECIDIDO PELA LEI L-031**. A tolerância de dez minutos foi reafirmada em 21/12, substituindo o trecho sem tolerância do aval de 10/12. (app/docs/LEIS.md:80–81, x_4:39,73)
-
-Teste adicional de DNA: declarar no dia 15, conferir o dia 14 e o dia 16. Pega retroatividade, falta de propagação futura e leitura incorreta de chave ausente. **DECIDIDO PELA LEI L-020**. (CLAUDE.md:130) [nao verificado]
-
-**12. Obras em comum**
-
-- O280, fatias 4 e 6, dona da entrada e do leitor. (app/docs/BACKLOG.md:1785)
-- Plano de Escalas, etapas 3 e 4, já no ar e aguardando clique final. Compartilha a tela. (app/docs/BACKLOG.md:3037)
-- O275 saiu para lista DP. O277 possui dependência registrada do cadastro de feriados. Coordenar para evitar duas classificações SDF. (app/docs/BACKLOG.md:1780,1782)
-
-Hash Git [nao verificado]. Os anexos foram usados pelo texto fornecido. Uma janela do wizard excedeu a dieta em 25 linhas. Nenhum arquivo foi alterado.
-
-PERGUNTAS DE LEI: 0
-
-_2524 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2529 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
