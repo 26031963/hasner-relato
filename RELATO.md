@@ -31564,3 +31564,13 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:17 colhido CENTRAL-DE-ACAO-LISTA-F5 c65f/volta/r.rc (08:16 rc=0) -- suíte inteira do comboio de seis telas verde, 23.711 testes em 28min44s; bateria e pouso saem sozinhos às 09:20
 - 08:17 colhido PIRAMIDE-DOS-JUIZES conta_1/r.rc (08:16 rc=0) -- 23 lugares medidos em produção, só leitura: só a NC4 dá número diferente (o lote de validar pelo chat); os quatro de holerite dão zero dos dois lados porque ainda não há holerite de 12/2026 nem 01/2027, e isso não prova igualdade; NK25 sem TXT, FE09 e IN06 não medidos
 - 08:17 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: releitura da peça 1 -> Codex verificador (verif_lugar2); prova com 21 defeitos na pista (r_lugar2)
+- 08:21 colhido O280 r_c3/r.rc (08:18 rc=0) -- fatias 3 e 4 com os três contratos curados: 1.194 testes verdes e dez defeitos plantados pegos; leitura final das duas aberta agora, prova do dinheiro ainda rodando
+- 08:21 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_lugar2/r.rc (08:18 rc=0) -- releitura da peça 1: os três bloqueios de antes curados; sobra 1, a mesma pessoa aberta duas vezes entre dois placares desconta em dobro e o placar conserta sozinho; fila 5
+- 08:21 LACO CENTRAL-DE-ACAO-LISTA-F5: duas leituras seguidas com bloqueio na mesma conta da pílula -> Codex leitura decide (laco_lugar); nenhum construtor até lá
+- 08:21 conferência do HAIKU-MORDE-ULTIMA-VOLTA-3112-0825 verde, zero divergência; a obra HAIKU-OPERADOR-FAZ abre depois do reset de 05/01, como o aval manda
+- 08:21 DESPACHO O280: leitura final das fatias 4 e 3 -> opus
+- 08:23 colhido HAIKU-MORDE-ULTIMA-VOLTA-3112-0825 r.rc (08:20 rc=0) -- conferência verde, zero divergência, quatro observações
+- 08:23 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_ml2/r.rc (08:21 rc=0) -- cortes 2, 3 e 4 da conversa: 73 linhas de produto e 102 de teste (soma da fatia 165 de 250 e 272 de 300); commit b8f03cc231, limpo; medida das 40 conversas na fila da sombra, atrás da prova do dinheiro
+- 08:23 PRE-APROVADO CENTRAL-DE-ACAO-LISTA-F5: prova dos quatro cortes da conversa na pista, três grupos de testes certos e 15 defeitos plantados, log em r_ml2
+- 08:25 PIRAMIDE-DOS-JUIZES, passo 1: a lista das 35 fichas está escrita em logs/PIRAMIDE-DOS-JUIZES/hoje/r.md: 55 lugares, 34 ainda refazem, 14 curados, 7 repetidos; dos 34, 5 dão número diferente hoje, 13 só num caso que não apareceu ou não deu para medir, 16 iguais sempre
+- 08:25 DESPACHO PIRAMIDE-DOS-JUIZES: conferência da lista -> Codex leitura (hoje_conf), a única que o aval permite; o aviso sai depois dela

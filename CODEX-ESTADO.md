@@ -1,7 +1,92 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 08:18** · publicado em **31/12/2026 08:19** (UTC-3)
+> Ultima resposta processada: **31/12/2026 08:21** · publicado em **31/12/2026 08:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 08:21 · sessao 34932d27aa48 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO e medir as 40 conversas | onde: app/chamados/services/fio.py:709
+
+Diff entregue na cópia, sem commit. **73/125 linhas de produto e 102/105 de teste**, contando as 12 linhas do novo `_explicacao.html`. [nao verificado]
+
+## Decisões
+
+| Decisão | Entrega |
+|---|---|
+| M-1 | Pendente. A carga da vida nasce em `juizes.py:2882`, mas o lote devolve somente perguntas e booleanos em `:2894` e `:2734`. Expor essa carga exige alteração fora dos arquivos autorizados. |
+| M-2 | Reutiliza mensagens carregadas, marcos por dia, recusas por fato e o chamado já carregado. `app/chamados/services/declaracao_texto.py:655`, `:666`, `:690`, `app/chamados/services/fio.py:83`. |
+| M-3 | Julga cada órfão uma vez por abertura e compartilha a consulta avulsa de seis dias por data. O reaproveitamento da carga do C6 depende de M-1. `app/chamados/services/fio.py:787`, `app/chamados/services/disputa_emissao.py:806`. |
+| M-4 | Renderiza a explicação uma vez por disputa na abertura. `app/chamados/views.py:1049`. |
+| M-5 | Selo do HTML inteiro com relógio congelado e os casos solicitados. `app/chamados/tests/test_conversa_em_lote.py:152`. |
+| M-6 | Selo de consultas e renderizações com 27 e 54 chamados na mesma disputa. `app/chamados/tests/test_conversa_em_lote.py:249`. |
+
+A retirada de `marcos_do_lote` está fundamentada em `app/chamados/services/raiox.py:213-225`. O corpo de `pergunta_sem_acao_possivel` lê o veredito lavrado ou chama o juiz de fato, sem acessar o parâmetro `marcos`.
+
+## Mutantes para RED-CERTO
+
+Os testes abaixo pertencem a `app/chamados/tests/test_conversa_em_lote.py`. A execução permanece [nao verificado].
+
+| Decisão | Trecho literal → troca | RED |
+|---|---|---|
+| M-1 | Pendente, sem mutante entregue. | [nao verificado] |
+| M-2 | `followups=ch.followups.all()` → `followups=None` | Linha 195 |
+| M-2 | Em `_insumos318`, `marcos_por_dia=marcos_por_dia` → `marcos_por_dia=None` | Linha 195 |
+| M-2 | `aceita_por_fato=aceita_por_fato` → `aceita_por_fato=None` | Linha 195 |
+| M-2 | Retirar o `elif` que reutiliza `p.disputa.chamado` em `fio.py:83`. | Linha 222 |
+| M-3 | `(ch.orfao_regularizavel if com_explicacao else _orf(ch))` → `_orf(ch)` | Linha 230 |
+| M-3 | Em `fio.py:789`, `turnos_por_dia=turnos_por_dia` → `turnos_por_dia=None` | Linha 230 |
+| M-3 | Restaurar `marcos_do_lote([colaborador.pk])` no montador. | Linha 230 |
+| M-4 | `if pk not in explicacoes_html:` → `if True:` | Linha 249 |
+| M-5 | `pk = ch.disputa_obj.pk` → `pk = 0` | Linha 152 |
+| M-6 | `pk = ch.disputa_obj.pk` → `pk = ch.pk` | Linha 249 |
+
+## Conferência
+
+AST, `git diff --check` e recomposição literal do template contra o HEAD passaram. A prova estática preserva integralmente o molde de `app/templates/chamados/partials/modal_fio.html:484`.
+
+Igualdade do HTML recebido, REDs, mutantes, suíte e alcance da meta de 1 s/2 s [nao verificado]. A certificação cabe ao Code e ao opus verificador. [nao verificado]
+
+**LEI-AKITA:** origem em `app/chamados/services/fio.py:709`, mesmos juízes, zero juiz novo. Leitores em `app/chamados/views.py:1045` e `app/chamados/services/fio.py:850`.
+
+**PERGUNTAS DE LEI: 0.**
+
+## 31/12 08:20 · sessao 577d2682af85 · HAIKU-OPERADOR-FAZ · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 4 | proximo: registrar e aguardar reset de 05/01 | onde: app/docs/CORTES.md:3984
+
+**(1) PONTO DE PARTIDA — conforme.** Preserva os botões e a trava da ausência já registrados no BACKLOG. `app/docs/BACKLOG.md:3134`.
+- Observação 1. Existência e conteúdo das duas refs guardadas [nao verificado].
+
+**(2) PESSOA — conforme.** As três regras emendam expressamente o contrato anterior. `app/docs/CORTES.md:3984-3986`.
+- **(2a) e (2b):** há sobreposição quando um primeiro nome isolado identifica outra pessoa. Vence a (2b), que exige pergunta. CPF, nome exato de duas ou mais palavras e resposta à pergunta são exceções expressas no x_1.
+- **(2b) Dado pessoal:** a conferência interna cabe na emenda expressa. Continua proibido revelar pessoas fora do recorte. `app/docs/CORTES.md:3984,3991`.
+- Observação 2. A pergunta genérica pode permitir inferir a existência de um primeiro nome. A garantia de sigilo também nesse caso [nao verificado].
+- **(2c):** explicitar a pessoa mantida é compatível com a confirmação humana. `app/docs/CORTES.md:3985`.
+
+**(3) DIA — conforme.** A leitura integral corrige o defeito B5 e conserva o caminho com IA desligada. `app/docs/RELATO.md:30367`, `app/docs/CORTES.md:3988`.
+
+**(4) HORÁRIO — conforme.** Os horários do catálogo já estavam autorizados pela busca original. A prévia acrescenta esses mesmos dados. O perfil sujeito ao recorte de escalas está impedido de usar a IA hoje. `app/docs/CORTES.md:3984`, `app/escala/escopo.py:18`, `app/core/ia_acoes.py:71`.
+
+**(5) PROVA — conforme.** Mantém 95% em cada rodada conhecida, acrescenta a segunda reserva com 45/50 e zero erro grave, e emenda expressamente a nota das perguntas. `app/docs/CORTES.md:3990`.
+- Observação 3. Integridade e ineditismo da segunda reserva [nao verificado].
+
+**(6) BLOQUEIOS — conforme.** A exceção da pessoa mantida é literal e limitada ao caso descrito. Os demais bloqueios permanecem. `app/docs/CORTES.md:3991`.
+
+**EMENDA — conforme.** As alterações ao MORDE estão delimitadas e os dois consertos do TRES-RESPOSTAS ficam preservados. `app/docs/LEIS.md:874,906`.
+
+**ENTRADA — conforme.** Produto expressamente pedido por corte Ronald, com impacto declarado, teto e preservação dos juízes. `CLAUDE.md:214,258-283`.
+
+**VEZ — conforme pelos três anexos x_7.** Central 1 precede Vincular 1, Central 2 precede Vincular 2, e Vincular 3 espera também a troca de posto. HAIKU aguarda essas peças e o reset.
+- Pirâmide 2 passa na frente se seus quatro pré-requisitos estiverem satisfeitos. O catálogo HAIKU continua atrás. `app/docs/BACKLOG.md:3134`.
+- Observação 4. Registro dos três novos avais na cópia [nao verificado].
+
+**QUEM E COMO — conforme.** Mão única, dossiê, censo, RED, mutantes, verificação independente, inteira certificada, APROVA-DIFF e pouso conjunto. `CLAUDE.md:177`, `.claude/skills/fila-e-dossie/SKILL.md:32-34`, `.claude/skills/suite-e-pistas/SKILL.md:47`, `.claude/skills/raias-e-pouso/SKILL.md:19`.
+
+**TETO — conforme.** Nova volta e limites expressamente autorizados. `CLAUDE.md:277-283`.
+
+**Proibido — conforme.** Preserva confirmação, permissões, escritores e zonas invioláveis. `app/docs/CORTES.md:4000`, `CLAUDE.md:123-126`.
+
+**Pronto — conforme.** Caso de origem, testes, provas e aviso ao Ronald são portões de entrega. `CLAUDE.md:20,46`, `app/docs/CORTES.md:4001`.
 
 ## 31/12 08:18 · sessao 7b4fce057465 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -1160,35 +1245,4 @@ Casos, funções dos juízes, predicados literais, referências de telas, estima
 
 Nota de método. Duas janelas ultrapassaram 120 linhas sem justificativa prévia, `app/holerite/matriz.py:138–270` e `app/holerite/views.py:104–250`. Houve sobreposição de cinco linhas em `app/holerite/views.py:445–449`. Nenhum arquivo foi criado, editado ou apagado.
 
-## 31/12 07:55 · sessao 9b4572ae5572 · - · - · origem=Ronald (tmux)
-
-| Ficha / lugar histórico | Destino | Prova atual |
-|---|---|---|
-| FE09, 1 (`x_4_p0_c15.md:142`) | AINDA REFAZ | `app/ferias/services.py:695-696,647`. Juízes `pode_cancelar_admin`, `pode_corrigir_concluida` em `app/ferias/models.py:346-357`. Caso de corrida confirmado estruturalmente: agendamento concluído passa na guarda da view, sofre correção concorrente de datas para o futuro e vira agendado antes da trava, que admite seu cancelamento. `app/ferias/views.py:439-452,533-542`, `app/ferias/services.py:724-746`. Dona FERIAS-2X-FILA, `app/docs/BACKLOG.md:2584`. Estimativa 3–6 linhas. |
-| FE25, 1 (`x_4_p0_c15.md:153`) | AINDA REFAZ | `app/ferias/views.py:65-75`. Juiz `vencendo`, `app/ferias/models.py:257-263,99-106`. Período adquirido gravado, limite passado e saldo positivo entra na lista, enquanto o juiz dá vencido. PDF repete filtro e ignora posto `app/relatorios/services.py:312-321`, `app/templates/ferias/lista.html:63-70`. Sem dona da lista. Estimativa 3–5 linhas. |
-| PA03, 1/2 (`x_4_p0_c15.md:156`) | NAO DEU PARA DIZER | `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:97-142`. Chama o juiz `recalcular_fechamento_mes`. Universo explicitamente solicitado. |
-| PA03, 2/2 (`x_4_p0_c15.md:156`) | NAO DEU PARA DIZER | `app/escala/folgas.py:1004-1077`, chama o mesmo juiz em `:1049-1053`, com universo de edições e guardas de competência. Equivalência dos universos sem prova. |
-| PA10, 1 (`x_4_p0_c15.md:161`) | AINDA REFAZ | `app/pautas/views.py:58`. Juiz `cancelar`, `app/pautas/services.py:322-339`. Hoje dá igual no universo oferecido, autor titular e não canceladas `:368-370`, `app/pautas/models.py:60-64`. Botão `app/templates/core/_copiloto.html:433-440`. Sem dona. Estimativa 2–4 linhas. |
-| CF02, 1 (`x_4_p0_c15.md:163`) | AINDA REFAZ | `app/config/crons.py:2106-2119`. Juiz `corrente`:1989-2033. Ordem relativa atualmente igual nos 16 elos declarados, raiz `:697`, encadeamentos `:1677-1960`. Sombra geral, não exclusiva do motor, `:2076-2103`. Sem dona. Estimativa 10–15 linhas. |
-
-**Total, 6 lugares: 4 AINDA REFAZ e 2 NAO DEU PARA DIZER.** Medição de produção não disponível [nao verificado]. Nenhum arquivo alterado.
-
-## 31/12 07:55 · sessao fd07c4f273c4 · - · - · origem=Ronald (tmux)
-
-IN06, IN07 e IN08 somam **9 lugares históricos** (`x_4_p0_c15.md:166-168`).
-
-| Ficha | Lugar atual | Destino |
-|---|---|---|
-| IN06 | `app/templates/inteligencia/index.html:255` | AINDA REFAZ |
-| IN07 | `app/inteligencia/views.py:168` | AINDA REFAZ |
-| IN07 | `app/inteligencia/views.py:176` | AINDA REFAZ |
-| IN07 | `app/inteligencia/views.py:475` | AINDA REFAZ |
-| IN07 | `app/inteligencia/views.py:496` | AINDA REFAZ |
-| IN08 | `app/inteligencia/views.py:132-142` | AINDA REFAZ |
-| IN08 | `app/inteligencia/views.py:403` | AINDA REFAZ |
-| IN08 | `app/inteligencia/views.py:417` | JA CURADO |
-| IN08 | `app/inteligencia/views.py:553` | AINDA REFAZ |
-
-**Subtotal:** 8 AINDA REFAZ + 1 JA CURADO = 9. A autoridade exclusiva das composições de VA e dos totais de jornada permanece [nao verificado]. A prova detalhada, condições literais, casos, estimativas e referências foram encaminhados ao agente principal. Nenhuma quantidade produtiva medida [nao verificado].
-
-_2458 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2460 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
