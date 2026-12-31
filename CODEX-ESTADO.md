@@ -1,7 +1,41 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 22:10** · publicado em **30/12/2026 22:09** (UTC-3)
+> Ultima resposta processada: **30/12/2026 22:12** · publicado em **30/12/2026 22:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 22:12 · sessao 45211b1bd07c · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED-CERTO e opus conferir o diff | onde: bin/selos_pouso.py:27
+
+### Sete decisões entregues e defeitos a plantar
+
+| Decisão | Cura | Mutante e caso que o pega |
+|---|---|---|
+| R-1 | Impressão compartilhada entre seletor e recibo, cobrindo as dependências executáveis. 61 impressões refeitas. `bin/selos_pouso.py:27,95` | Retirar as dependências da impressão. RED no segundo comboio. `bin/tests/test_selos_pouso.sh:61` |
+| R-2 | Vermelho em anotação permanece obrigatório após mudar a impressão. `bin/selos_pouso.py:68` | Restaurar a comparação da impressão. RED em `bin/tests/test_selos_pouso.sh:90` |
+| R-3 | Conjunto exato e motivo com conteúdo. `bin/selos_pouso.py:40` | Restaurar `<=` e retirar `strip()`. REDs em `bin/tests/test_selos_pouso.sh:72` |
+| R-4 | Recibo válido por até sete dias, inclusive, recusando datas futuras. `bin/selos_pouso.py:112` | Retirar o limite de idade. RED aos 7,00001 dias. `bin/tests/test_selos_pouso.sh:52` |
+| R-5 | Merge exclusivamente documental aceito sem recibo. `bin/selos_pouso.py:109` | Retirar a saída documental. RED em `bin/tests/test_selos_pouso.sh:43` |
+| R-6 | Duas portas acrescentadas e ocasião de pouso encaminhada. `bin/selos_pouso.py:6`, `bin/suite.sh:269` | Retirar as portas ou o encaminhamento. REDs em `bin/tests/test_selos_pouso.sh:92,104` |
+| R-7 | Dependência `app/config/__init__.py` registrada. `bin/selos_pouso.json:416` | Retirar a dependência. RED em `bin/tests/test_selos_pouso.sh:107` |
+
+### Teto
+
+Contagem pelo `git diff --numstat` contra `07dd177e2ad8cd3815def2cc0d1cc2a5b098fedd`.
+
+- **Ferramenta e texto: 200/200.** `bin/selos_pouso.py:125`, `bin/suite.sh:269`.
+- **Testes: 200/200.** `bin/tests/test_selos_pouso.sh:110`.
+- **Mapa:** 761 linhas, excluídas da conta. `bin/selos_pouso.json:761`.
+
+### Execução local
+
+- `test_selos_pouso.sh` — rc 0. `bin/tests/test_selos_pouso.sh:109`.
+- `test_suite_sh.sh` — rc 0. `bin/tests/test_suite_sh.sh:174`.
+- `test_suite_motivo.sh` — rc 0, 44/44 itens verdes e 42 mutantes mortos. `bin/tests/test_suite_motivo.sh:401`.
+
+O RED contra a BASE caiu pelo merge documental. As 12 variantes isoladas dos sete defeitos também caíram pelos motivos esperados, incluindo impressão do recibo, atalho e ocasião pre-opus. `bin/tests/test_selos_pouso.sh:43,64,71,104`.
+
+Diff entregue na cópia, restrito aos quatro arquivos pedidos, com HEAD na BASE original. Certificação oficial pelo Code e aprovação final pelo opus [nao verificado].
 
 ## 30/12 22:10 · sessao d7b1dcfce434 · NUNCA-BATEU-NA-FOLHA · leitura · origem=Code
 
@@ -772,26 +806,4 @@ Os quatro testes mutantados retornaram 1. `bin/tests/test_volta_intermediaria_rc
 
 Diff entregue na cópia, com HEAD na base solicitada. Certificação pelo Code, bateria inteira e revisão final do opus pendentes [nao verificado].
 
-## 30/12 21:41 · sessao dab3091bd52a · O280 · construtor · origem=Code
-
-RESUMO: verde | proximo: sessão rodar Ruff, RED-CERTO e suíte | onde: app/ponto/tests/test_o280_bateria_da_lei.py:6664
-
-- **A-1.** Variáveis vinculadas por argumentos padrão em `instante` e `julgar` (linhas 6670 e 6699).
-- **A-2.** Caso 27 incluído, com 540 minutos trabalhados, 540 na base e nenhuma pausa (linha 6664).
-- **A-3.** Juntei as duas linhas do comentário explicativo da tabela (linha 6625).
-- **A-4.** Os três hashes de produto conferem exatamente com x_2 (`dia_e_pares.py:97`, `pausa_janela.py:78`, `diff_calculador.py:75`).
-
-**Teto medido**
-
-| Categoria | Inserções | Teto |
-|---|---:|---:|
-| Produto | 150 (19+129+2) | 150 |
-| Teste | 140 (130+3+2+5) | 140 | [nao verificado]
-
-Contagem por `git diff --numstat`, incluindo o arquivo novo medido separadamente (`app/ponto/calculador/pausa_janela.py:1`).
-
-**Mutante d25.** Substituir a chamada de `_ata_fecha` por `fechada = True` em `app/ponto/calculador/pausa_janela.py:78`. RED esperado por descontar indevidamente 60 minutos, contrariando a asserção de pausas em `app/ponto/tests/test_o280_bateria_da_lei.py:6709`. Execução [nao verificado].
-
-Diff entregue na cópia. Perguntas de lei 0.
-
-_8987 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8988 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
