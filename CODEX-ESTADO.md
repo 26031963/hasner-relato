@@ -1,7 +1,48 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 10:19** · publicado em **31/12/2026 10:23** (UTC-3)
+> Ultima resposta processada: **31/12/2026 10:24** · publicado em **31/12/2026 10:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 10:24 · sessao 96a462b1a621 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
+
+RESUMO: achado | bloqueia 2 | fila 1 | proximo: pedir aval para terceira volta | onde: app/chamados/services/fio.py:468
+
+**1. Mesma classe?**
+
+- **B1 — SIM.** Primeiro laudo: “Relógio congelado muda a explicação”. Segundo: “enquanto os demais conservam 17:59:59. A paridade fica quebrada”. Ambos tratam da divergência temporal introduzida pela carga. `x_1_leitura_1.md:5`, `x_2_leitura_2.md:6` (anexos).
+- **B2 — NÃO.** Primeiro laudo: “Uma exceção nessa consulta interrompe o montador inteiro”. Segundo: “O contador parcial é dado incorreto introduzido pela volta”. São consequências distintas. `x_1_leitura_1.md:6`, `x_2_leitura_2.md:13` (anexos).
+
+**2. Relógio**
+
+- Antes, sim, cada pergunta que alcançava o juiz temporal lia o relógio naquele momento. A mistura de instantes já existia. `x_3_fatia_2.patch` (linhas removidas do explicador), `app/escala/servico_jornada.py:385-390`.
+- Agora há menos instantes independentes, mas a distância temporal pode ser maior. O lote captura o relógio antes de carregar e julgar as perguntas. Os avulsos continuam lendo depois. `fio.py:448-479,661`, `explicador.py:209`.
+- Se todas as explicações antigas fossem executadas depois das 18h, todas acusariam a saída faltante. Na versão nova, parte pode aparecer resolvida e parte acusada. É uma diferença efetiva de estado, texto e contagem, embora a variação temporal já existisse. `juizes.py:815-824`, `explicador.py:217-237`, `app/escala/servico_jornada.py:462-469`.
+- Existe produtor de carimbo posterior à captura inicial. A validação grava `timezone.now()` e a carga das perguntas ocorre depois da captura. Ocorrência concreta em produção [nao verificado]. `validacao.py:169-182`, `fio.py:448-451,661`.
+
+**3. Contador de órfãos**
+
+- **Antes, sim**, uma exceção na contagem derrubava o modal, pois a soma chamava novamente o juiz fora da proteção. `x_3_fatia_2.patch` (linhas removidas de `views.py:1048` e `fio.py:899`).
+- Existe caminho real para falha no segundo cartão. A cadeia é `chamado_orfao_e_regularizavel` → `motivo_fora_da_fabrica` → `cobra_marcos_da_ata` ou `dia_do_fato` → `_orfao_resolvido_cross_meianoite`. `disputa_emissao.py:788-905`.
+- A leitura da célula verifica o veredito. A leitura dos marcos pode lançar exceção por estrutura JSON inesperada. Datas inválidas têm tratamento parcial. A existência desse JSON em produção está [nao verificado]. `fabrica_da_celula.py:87-89`, `ponto/marcos.py:48-54`, `ponto/services/lastro.py:64-84`, `juizes.py:92-168`.
+- Dois órfãos de datas distintas podem executar consultas independentes de batidas, células e escalas. Uma consulta pode completar e a seguinte falhar. Existe inclusive emissor produtivo desses chamados. `disputa_emissao.py:805-818`, `ponto/turnos.py:1993-2011,3300-3368`, `ponto/management/commands/processar_alertas_turno.py:336-351`.
+- O contador parcial altera o rótulo **e a confirmação da operação**. A porta recalcula os órfãos e pode encaminhar três quando o gestor confirmou um. Gravação incorreta de batida ou dinheiro [nao verificado]. `modal_fio.html:654-667`, `acoes_disputa.py:251-269`.
+
+**4. Aplicação literal do PRINCÍPIO**
+
+- **B1 bloqueia.** Há divergência de apresentação criada pela antecipação do relógio. A ausência de produtor pelas portas pertinentes não foi demonstrada. `CLAUDE.md:166-171`.
+- **B2 bloqueia.** O contador parcial é regressão demonstrável pelo código, com consultas reais capazes de falhar individualmente. Aplica-se também “Duvida bloqueia”. `CLAUDE.md:166-171`, `fio.py:803-836`.
+
+**5. Menor cura proposta**
+
+- B1, `fio.py:480`. **+2/−0:** se alguma pergunta do universo explicativo não possuir carga, executar `cargas.clear()`. A conversa mista recupera a leitura avulsa anterior, preservando o lote quando completo.
+- B2, `fio.py:808-809`. **+3/−2:** calcular primeiro a lista completa de resultados de `_orf` e somente depois atribuí-los aos cartões. Uma exceção deixa todos com o falso inicial.
+- Total conservador de **207/250 linhas de produto e 300/300 de teste**. Execução e desempenho após essas curas [nao verificado]. [nao verificado]
+- **Volta ao Ronald, sim.** O aval limita a duas voltas e determina retorno quando o teto for ultrapassado. Ambas já foram consumidas. `x_4_aval.txt:28` (anexo).
+
+**6. Fila 1**
+
+- Continua fila. A falha persistente pode multiplicar consultas e prolongar a montagem, sem alterar a classificação dos dois achados. `fio.py:734-747`.
+- As 40 conversas com HTML idêntico demonstram a paridade da amostra fornecida. A passagem pelas 18h com carga mista e a falha no segundo órfão estão [nao verificado]. `x_5_medida.txt:5` (anexo).
 
 ## 31/12 10:19 · sessao 543f16df4b8b · O280 · leitura · origem=Code
 
@@ -1025,12 +1066,4 @@ Todos os números de incidência transcritos conferem com x_5. NC4 mede pessoas 
 
 Não encontrei nome de colaborador, CPF, conserto executado, lei nova ou juiz novo na lista fornecida. `x_1_lista.md:3-83`. Esta conferência permaneceu em leitura exclusiva.
 
-## 31/12 08:28 · sessao 5dbbd93d548f · - · - · origem=Ronald (tmux)
-
-- NC4 1/3 é bloqueio. O comando assinado pode materializar batidas e recalcular o fechamento, com reflexo no TXT. A falta de cron não reduz esse efeito. Corrigir a descrição e classificar como primeiro risco financeiro. `app/chamados/management/commands/validar_classe_a.py:100-132`, `app/chamados/services/validacao.py:858-890`, `app/ponto/services/fechamento.py:1424-1449,2413-2435`, `app/folha/export.py:915-938`.
-- NC4 2/3 permanece como divergência intermediária. O core substitui a lista e o texto antes da confirmação. `mensageria/nucleo/ferramentas.py:194-218`, `app/core/views_ia.py:137-162,195-200`.
-- NC4 3/3 permanece informativo. O contexto denomina lote todos os elegíveis, embora a execução limite a 200. O próprio prompt manda informar esse total como lote. `mensageria/nucleo/ferramentas.py:1526-1545`, `mensageria/nucleo/copiloto.py:216-218`, `app/chamados/services/validacao.py:1580-1608`.
-- As sondas NC4 2/3 e 3/3 reproduzem a ordenação e classificação reais. Medem pessoas e dias presentes em conjuntos divergentes, não minutos alterados nem mensagens efetivamente exibidas. `app/api/views_mensageria.py:552-566`, `app/chamados/services/ordem_perguntas.py:1-3`, `app/chamados/juizes.py:1998-2003,2722-2736,2870-2894`.
-- Os recortes fixos 21→20 da sonda merecem ressalva. A competência real respeita o corte de cada empresa, cuja configuração produtiva permanece [nao verificado]. `app/ponto/janelas.py:22-32,48-75`.
-
-_2484 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2485 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
