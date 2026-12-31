@@ -31304,3 +31304,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:24 colhido PILULA-UMA-MEDIDA r_m2rep_topo/r.rc (04:24 rc=0) -- o teste da resposta atrasada passa 4 de 4 no código da fatia: as duas quedas não são dela
 - 04:24 Teste intermitente da Central (test_detalhada_e_resposta_atrasada): a tela pergunta o placar a cada dois minutos cheios do relógio, e o teste toma essa pergunta como o sinal de soltar a resposta presa; quando a virada cai no meio do teste, a resposta sai cedo e ele cai. É do teste, não da tela. A correção vai junto da fatia 2 da Central, que mexe na mesma pasta: soltar só depois do segundo clique
 - 04:24 colhido PILULA-UMA-MEDIDA r_m2rep_base/r.rc (04:24 rc=0) -- 4 de 4 também no código de antes
+- 04:26 colhido CENTRAL-DE-ACAO-LISTA-F5 c61v/volta/r.rc (04:26 rc=0) -- a suíte inteira na árvore de cima do comboio de 13 peças: 23.670 testes verdes na pista3; falta a bateria, e a subida larga sozinha
