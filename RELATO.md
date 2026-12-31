@@ -31235,3 +31235,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:06 colhido PILULA-UMA-MEDIDA construtor_2/r.rc (02:01 rc=0) -- a volta única: 1 linha de produto, teste sem crescer; commit e95c1b408
 - 02:06 colhido PILULA-UMA-MEDIDA mede_fileira/r.rc (02:02 rc=0) -- a 1.900 px, com letra da largura da sua: antes pedia 2.002 px, agora 1.702, e cabem 1.821: uma fileira. A 1.366, duas fileiras. Com a letra larga da máquina de prova, 1.826: o teste passa a medir com a comparável (construtor_2b)
 - 02:06 superado PILULA-UMA-MEDIDA r_1/r.rc (02:06 rc=9) -- prova do commit velho, parada por mim antes de gastar pista; a r_2 prova o novo
+- 02:08 colhido PILULA-UMA-MEDIDA construtor_2b/r.rc (02:06 rc=0) -- uma linha do teste: a fileira a 1.900 px medida com letra da largura da Segoe UI; volta inteira recortada sobre a Central nova, commit 1a25612d9; limpeza, trava da transação, import tardio e 23 testes sem banco verdes; prova r_2 (24 defeitos) e leitura verif_2 andando
+- 02:08 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_abre4/r.rc (02:07 rc=0) -- leitura curta da cura: verde, fila 0
+- 02:08 colhido CENTRAL-DE-ACAO-LISTA-F5 c64/montagem_11b/r.rc (02:08 rc=0) -- os seis censos do elo 11 novo, verdes

@@ -1,7 +1,79 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 02:04** · publicado em **31/12/2026 02:05** (UTC-3)
+> Ultima resposta processada: **31/12/2026 02:07** · publicado em **31/12/2026 02:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 02:07 · sessao fd7741ab4a67 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | fila 0 | proximo: rodar os dois censos e a suite | onde: app/chamados/services/painel.py:476
+
+## 1. Equivalência das cinco situações
+
+Todos os resultados permanecem iguais aos anteriores a x_1.
+
+| Situação | `verbo` antes e depois | Efeito na soma |
+|---|---|---|
+| Vivo no mapa com verbo | Valor do mapa | +1 na categoria correspondente |
+| Vivo no mapa sem verbo | `None` | +1 em Registro |
+| Vivo fora do mapa | `continue` | Não soma |
+| Encerrado no mapa | `None` | +1 em Registro |
+| Encerrado fora do mapa | `None` | +1 em Registro |
+
+`app/chamados/services/painel.py:474-493`, comparado ao trecho removido em x_1.
+
+Arquivado e Histórico conservam o verbo original na linha e entram em Registro no contador do cartão. A escolha do chamado de destino, a ordenação e o peso de ação permanecem iguais. `app/chamados/services/painel.py:481-502,520-528`.
+
+**Nenhum `KeyError` novo.** O mapa é um dicionário local. Cada chave recebe explicitamente um valor, inclusive `None`. O acesso por colchetes vem depois da verificação de pertencimento. `app/chamados/services/verbos.py:36-62`, `app/chamados/services/painel.py:478-480`.
+
+## 2. Clique no espaço livre
+
+**Encontra exatamente o mesmo botão.** O botão era o primeiro elemento filho e é o único descendente com a classe `.hx-resumo-grid`. Telefone, Abrir fio e chamados expandidos possuem classes próprias. `app/templates/chamados/partials/_lista_resumo.html:61-100`.
+
+A condição do clique e a função de expansão permanecem iguais. `app/templates/chamados/partials/_lista_resumo.html:61`, `app/templates/chamados/painel_gestao.html:385-389`.
+
+## 3. Segundo censo
+
+**A correção é legítima quanto ao novo apontamento.**
+
+O censo seguia as atribuições de `g` até `chave_fio`, `v` e `verbo`, encontrando `VIVOS` na expressão condicional anterior. Essa dependência dizia respeito à classificação e ordenação do cartão. `app/core/tests/test_tripwire_contagem_de_pendencia.py:197-251`, `app/chamados/services/painel.py:476-490`.
+
+O total vem dos chamados efetivamente agrupados após:
+
+- Filtros de urgência, busca, colaborador, empresa e praça. `app/chamados/services/painel.py:114-132`.
+- Filtros de estado, verbo e mensagens. `app/chamados/services/painel.py:318-357`.
+- Exclusão do vivo ausente da partição. `app/chamados/services/painel.py:477-479`.
+
+A soma é `sum(g['n'] for g in lista)`, abrangendo todas as páginas. `app/chamados/services/painel.py:492,499-504,539`.
+
+A divergência herdada entre o recorte da lista e `qs_na_fila` continua expressamente declarada no próprio censo. x_1 não altera esse recorte. `app/core/tests/test_tripwire_contagem_de_pendencia.py:132-142`.
+
+## 4. Proibido de x_2, exclusivamente sobre x_1
+
+| Proibição | Conferência |
+|---|---|
+| mudar regra de validar, cobrar ou decidir | Preservada. `app/chamados/services/painel.py:476-481,523`. |
+| segunda conta das pilulas ou da palavra da linha | Nenhuma introduzida. `app/chamados/services/painel.py:476-493,523,532-539`. |
+| direito novo | Nenhum introduzido. `app/templates/chamados/partials/_lista_resumo.html:61-62`. |
+| tirar informacao da linha | Nenhuma retirada. `app/templates/chamados/partials/_lista_resumo.html:61-62`. |
+| na lista, cor, canto ou tamanho de letra que nao esteja no arquivo antigo ou neste texto | Nenhum valor visual alterado. `app/templates/chamados/partials/_lista_resumo.html:61`. |
+| mexer em app/static/js, ponto/, folha/ ou migration, salvo arquivo de teste em folha/ e ponto/ que recorta a tela da Central ou o montador da conversa | Nenhum desses arquivos consta em x_1, cujos trechos são `app/chamados/services/painel.py:476-480` e `app/templates/chamados/partials/_lista_resumo.html:61`. |
+| mudar o que mostram o aplicativo, a Resolver, a Gestao de Campo, o copiloto e a pagina da conversa | Nenhuma alteração identificada em x_1. `app/chamados/services/painel.py:467-480`, `app/templates/chamados/partials/_lista_resumo.html:61`. |
+
+**Zero bloqueios e zero novos itens de fila nesta volta.** Os quatro saldos decididos em x_5 permanecem. `app/chamados/services/painel.py:235,481-493`, `app/templates/chamados/painel_gestao.html:308-318,519-520`.
+
+Execução dos censos e da suíte após x_1 [nao verificado]. [nao verificado]
+
+## 31/12 02:06 · sessao 5f362f68687b · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code verificar RED e mutante | onde: app/core/tests/test_pilula_uma_medida.py:109
+
+- **F-1:** Liberation Sans aplicada com o comentário solicitado, na linha 109. [nao verificado]
+- **F-2:** Nenhum outro teste ou valor esperado foi alterado. [nao verificado]
+- **Diff:** 1 inserção, 1 remoção. Saldo zero.
+
+**Mutante:** retirar o `.replace()` da linha 109. O anexo x_2 prevê duas fileiras a 1.900 px.
+
+Suíte e mutante [nao verificado], conforme solicitado. [nao verificado]
 
 ## 31/12 02:04 · sessao c0cb7733a2f9 · TROCA-DE-POSTO-SEM-VINCULO · verificador · origem=Code
 
@@ -1368,194 +1440,4 @@ RESUMO: verde | proximo: Code rodar RED, mutante e suíte | onde: app/colaborado
 
 Diff entregue na cópia, sem commit. RED, mutante e suíte [nao verificado], conforme solicitado. [nao verificado]
 
-## 31/12 01:14 · sessao 2cd11bba3b1b · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 5 | proximo: dossie curto | onde: .claude/skills/fila-e-dossie/SKILL.md:33
-
-(1) **Verde.** As seis medidas respeitam os avais anteriores e a emenda expressa. app/docs/CORTES.md:4355,4374,4387.
-
-(2) **Verde.** Os sete links preservam os contadores e filtros cumulativos, conforme L1, L2 e L6. app/templates/ponto/ausencias.html:50,67; app/docs/LEIS-UI.md:12,23,68.
-
-(3) **Verde.** A paginação própria já mede a altura da linha. Evitar hx-table preserva o paginador existente. app/templates/colaboradores/partials/painel_situacional.html:78; app/static/js/hasner-table.js:361.
-
-(4) **Verde.** A Central já tem h1. A emenda autoriza os campos de filtro, preservando os cartões. app/templates/chamados/painel_gestao.html:13; app/docs/CORTES.md:4484.
-
-(5) **Verde.** O corte literal permite a nova lei. O registro junto do código atende L-106 e L-117. app/docs/LEIS.md:134,140.
-
-(6) **Verde.** O registro das demais telas respeita o QUADRO-DAS-TELAS, que exige novo aval por bloco. app/docs/CORTES.md:4144.
-
-**Rito:** compatível com mão única, dependências, certificação e pouso. CLAUDE.md:163,175; .claude/skills/raias-e-pouso/SKILL.md:40,44.
-
-**Observações:**
-
-1. Ausências sobrescreve o cabeçalho da tabela. O dossiê precisa distinguir a medida da classe e o estilo efetivamente aplicado. app/templates/ponto/ausencias.html:12.
-2. Coordenar a gaveta compartilhada com VINCULAR-UI. app/docs/CORTES.md:4126,4129.
-3. Preservar também CENTRAL-TUDO-DE-ANTES-3012-2300, complemento posterior ao V2. app/docs/CORTES.md:4510.
-4. Todo selo de front exige prova das duas cascas, inclusive pelo grafo de includes. .claude/skills/front-ui/SKILL.md:15.
-5. Aval de 31/12 no repositório, anexos físicos e medidas no navegador [nao verificado].
-
-**Referências:** nenhum dos três arquivo:linha citados no aval principal está deslocado. app/static/css/hasner-ponto.css:296,418; app/templates/colaboradores/partials/painel_situacional.html:233.
-
-## 31/12 01:12 · sessao 6bb9a3765c03 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 3 | proximo: fechar a divergencia entre a pilula e os cartoes na mesma resposta | onde: app/chamados/services/painel.py:235
-
-## Bloqueios da leitura anterior
-
-### B1 — Curado dentro do cartão, mas resta uma inconsistência
-
-A consulta única efetivamente eliminou a divergência entre o contador individual, o titular, o assunto, o estado e os chamados expandidos. `app/chamados/services/painel.py:474-526`.
-
-| Evento entre a partição e o agrupamento | Resultado |
-|---|---|
-| Nasce chamado vivo | Fica para a próxima leitura. `painel.py:476-477` |
-| Reabre chamado ausente do mapa | Também fica para a próxima leitura. `painel.py:476-477` |
-| Fecha chamado | Sai da lista ativa. No histórico, recebe Registro e o estado atualizado. `painel.py:318-333,478,520` |
-| Troca de titular | O agrupamento e os detalhes usam o titular da mesma leitura. Escritor de produção para essa transferência [nao verificado]. `painel.py:474-489` |
-
-**Bloqueio restante:** a partição dos verbos continua sendo uma consulta anterior à leitura dos cartões. Existe o seguinte caminho pela Central:
-
-1. A partição contabiliza um chamado em Decidir. `app/chamados/services/painel.py:235-237`.
-2. Outro gestor encerra esse chamado pela resposta do fio. `app/chamados/views.py:607`, `app/chamados/services/acoes_chamado.py:463-468`.
-3. O agrupamento exclui o chamado encerrado pelo filtro de ativos. `app/chamados/services/painel.py:333-339,474`.
-4. A resposta entrega a contagem anterior na pílula e a lista posterior. `app/chamados/services/painel.py:532-540`, `app/templates/chamados/partials/_lista_resumo.html:6-8`.
-
-Com um único chamado nesse cenário, a pílula diz Decidir 1 e a lista apresenta zero chamados. A divergência é demonstrável pelo caminho do código. Sua ocorrência em produção [nao verificado].
-
-O novo teste de encerramento verifica somente o cartão histórico. Ele não compara a contagem global com a lista. `app/chamados/tests/test_resumo_so_a_pagina.py:63-75`.
-
-### B2 — Curado
-
-A camada que interceptava os títulos saiu. O cartão externo só aciona a expansão quando o alvo é ele próprio ou o travessão do telefone vazio. O botão interno executa uma única expansão. `app/templates/chamados/partials/_lista_resumo.html:30-34,61-62`.
-
-O novo teste verifica a acessibilidade dos títulos ao ponteiro e a abertura e o fechamento pelo clique nesses elementos. `app/chamados/tests/test_smoke_central_limpa.py:226-239`.
-
-### B3 — Continua curado
-
-O alinhamento usa duas grades com a mesma definição de colunas. Não depende de `subgrid`. `app/templates/chamados/partials/_lista_resumo.html:30-33`.
-
-### B4 — Curado conforme E-6
-
-As verificações de estilo agora incluem posto, mensagem, hora, peso da seta, círculo, dimensões dos chamados e contorno de foco. A segunda casca foi dispensada expressamente em x_4. `app/chamados/tests/test_smoke_central_limpa.py:56-79`.
-
-Resultado da execução [nao verificado].
-
-## 1. O clique
-
-A expansão altera apenas `hidden`, `aria-expanded` e a seta. Não dispara requisição nem marca leitura. Telefone, Abrir fio e chamados são controles irmãos do botão principal, sem aninhamento de controles interativos. `app/templates/chamados/painel_gestao.html:385-389`, `app/templates/chamados/partials/_lista_resumo.html:61-98`.
-
-A propagação do clique também não provoca uma segunda expansão, pois o alvo original não satisfaz a condição do cartão externo. `app/templates/chamados/partials/_lista_resumo.html:61-62`.
-
-## 2. Os chamados de dentro
-
-Os detalhes usam o queryset filtrado e o mapa existente. O rótulo passa pelo juiz, inclusive quando o estado é terminal. `app/chamados/services/painel.py:318-359,474-525`, `app/chamados/services/verbos.py:149-159`.
-
-- **Histórico:** o encerrado aparece como Registro, com o estado no título. `app/chamados/services/painel.py:318-319,478,520`.
-- **Registro:** `verbo=registro` seleciona os valores `None` do mapa. `status=registrado` é outro filtro, que permite consultar os registros fora da cobrança. Com estado explícito, o filtro de verbo é ignorado. `app/chamados/services/painel.py:322-339`.
-- **F1, herdada:** o cartão da busca por `verbo=arquivado` contabiliza Registro, enquanto a linha diz Arquivado. A pílula Arquivados da interface abre uma busca própria. `app/chamados/services/painel.py:478-490`, `app/templates/chamados/painel_gestao.html:416-419`.
-- Assunto vazio usa o título. Aspas e sinais de menor passam pela interpolação normal do template, com escape HTML. `app/chamados/services/painel.py:487`, `app/templates/chamados/partials/_lista_resumo.html:90`.
-
-Lista detalhada e Haiku permanecem nos caminhos já conferidos em x_5. `app/chamados/views.py:867-870`, `app/templates/core/_copiloto.html:347-349`.
-
-## 3. O salto
-
-Sem alteração nesta volta. A conversa administrativa carrega todos os chamados da pessoa, e cada cartão possui seu ID. A abertura procura o destino após receber a resposta, rola até ele e aplica destaque de 3 px por 1,4 segundo. `app/chamados/services/fio.py:583-607,798-801`, `app/templates/chamados/partials/modal_fio.html:69-77`, `app/templates/chamados/painel_gestao.html:518-536`.
-
-Uma nova abertura da mesma pessoa invalida a resposta anterior pelo elemento carregador. Se o destino não existir, aparece o aviso de indisponibilidade no fio. `app/templates/chamados/painel_gestao.html:284,510-529`.
-
-**F2, herdada:** a resposta descartada ainda pode solicitar uma atualização da lista. `app/templates/chamados/painel_gestao.html:519-520`.
-
-## 4. O desenho
-
-Conferência literal contra x_3 e os avais.
-
-| Elemento | Valores encontrados | Arquivo e linha |
-|---|---|---|
-| Cartão | Branco, borda 1 px `#e2e8f0`, canto 8 px, intervalo 6 px, folga 7 × 10 px | `app/templates/chamados/partials/_lista_resumo.html:30-33` |
-| Borda esquerda | 3 px, vermelho `#dc2626`, azul `#0078d4`, neutro `#e2e8f0` | `_lista_resumo.html:30,61` |
-| Seta | 12 px, peso 700, azul `#0078d4` | `_lista_resumo.html:64` |
-| Círculo | 24 px, 50%, azul, inicial branca 11 px peso 700 | `_lista_resumo.html:65` |
-| Nome e empresa | 12 px peso 600 `#0f172a` e 10 px `#94a3b8` | `_lista_resumo.html:66` |
-| Telefone | 11 px, azul, coluna 110 px, ausência em `#cbd5e1` | `_lista_resumo.html:30,43,84` |
-| Pílulas | 10 px, folga 1 × 8 px, canto 999 px, cores e pesos de x_3 | `_lista_resumo.html:69-75` |
-| Proposta | Borda 1 px `#93c5fd` | `_lista_resumo.html:70` |
-| Mais antigo | `mais antigo DD/MM/AA`, 10 px `#94a3b8` | `_lista_resumo.html:42,82` |
-| Abrir fio | 11 px, peso 600, borda `#bfdbfe`, fundo `#eff6ff`, azul, canto 6 px, folga 2 × 10 px | `_lista_resumo.html:44` |
-| Chamados | Recuo 44 px, intervalo 8 px, separador `#f8fafc`, quatro frases, cores e tamanhos de x_3 | `_lista_resumo.html:46,88-97` |
-
-Valores de disposição introduzidos fora da especificação literal de x_2 e x_3:
-
-- Proporções `23fr`, `17fr`, `21fr`, `29fr`, `10fr`, `1fr`, mínimos zero e coluna de 80 px. `_lista_resumo.html:30,48`.
-- Margens −10 px, `z-index:1`, contorno de foco 2 px com deslocamento −2 px. `_lista_resumo.html:32-45`.
-- Intervalo de 5 px da mensagem, posições das grades, margem inferior móvel de 7 px e recuo móvel de 10 px. `_lista_resumo.html:40-54`.
-- `line-height:inherit`, nome e empresa em blocos, `flex-wrap:wrap` e `flex:1 1 min-content`, conforme E-4 e E-5. `_lista_resumo.html:34-37,49-50`.
-
-Nenhuma cor, canto ou tamanho de letra proibido foi identificado nos valores acima. O peso do botão diante do texto integral da LETRA-DA-CASA [nao verificado].
-
-## 5. A lista que se refaz
-
-O estado dos cartões é capturado imediatamente antes da substituição. A reabertura, a recuperação do foco e do `scrollTop` acontecem depois dela. Uma pessoa removida pelo filtro volta fechada. `app/templates/chamados/painel_gestao.html:303-318`, `app/chamados/tests/test_smoke_central_limpa.py:208-219`.
-
-A atualização periódica atualiza o placar. A troca de pílula e `atualizarListaCentral` solicitam a lista. `app/templates/chamados/painel_gestao.html:320-381,430-445`.
-
-**F3, herdada:** preservar o `scrollTop` numérico pode deslocar o cartão visível quando a altura dos cartões anteriores muda. `app/templates/chamados/painel_gestao.html:308-318`.
-
-## 6. O peso
-
-A volta eliminou a consulta adicional dos detalhes. Uma consulta traz as colunas necessárias de todos os chamados filtrados, e somente os chamados das 25 pessoas da página recebem os rótulos destinados ao HTML. `app/chamados/services/painel.py:474-525`.
-
-Não existe limite de chamados por pessoa. Uma página pode conter todos os 6.000 chamados do cenário de medição. `app/chamados/services/painel.py:487-502`.
-
-Há aumento de memória porque assunto, estado e título são lidos também para as pessoas das páginas seguintes. `app/chamados/services/painel.py:474-489`.
-
-Tamanho efetivo da resposta, compressão e tempos [nao verificado].
-
-## 7. Tela estreita
-
-O telefone e Abrir fio ocupam posições distintas na última linha. Os chamados usam três colunas e a explicação passa para baixo. O assunto admite quebra. `app/templates/chamados/partials/_lista_resumo.html:48-54`.
-
-A correção do nome permite que ele desça sob o círculo. Uma palavra isolada maior que a largura disponível ainda pode quebrar por `overflow-wrap:break-word`. `app/templates/chamados/partials/_lista_resumo.html:49-50`.
-
-O funcionamento por toque e a ausência de rolagem lateral no navegador [nao verificado].
-
-## 8. Outros consumidores
-
-Os leitores conhecidos continuam atendidos, inclusive o teste de folha que procura `.hx-grp[data-colab]`, a consulta de propostas e a abertura direta do fio. `app/folha/tests/test_os6_botao_do_dia_c6.py:207-226`, `app/templates/chamados/partials/_lista_resumo.html:108-117`, `app/templates/chamados/painel_gestao.html:458-461`.
-
-Consumidor externo ou aplicativo dependente da estrutura anterior [nao verificado].
-
-## 9. O proibido
-
-| Proibição de x_2 | Resultado |
-|---|---|
-| Mudar regra de validar, cobrar ou decidir | Juiz existente reutilizado. `painel.py:520` |
-| Segunda conta das pílulas ou da palavra | Mapa e juiz reutilizados. Resta a divergência temporal de B1. `painel.py:235-237,474-525` |
-| Direito novo | Guarda de gestor preservada. `app/chamados/views.py:846-850,1024-1029` |
-| Tirar informação da linha | Títulos recuperados, informações existentes preservadas nos cartões. `_lista_resumo.html:63-85` |
-| Cor, canto ou letra proibidos | Valores conferidos no item 4. `_lista_resumo.html:30-103` |
-| Mexer em `app/static/js`, ponto, folha ou migration | Ausentes do diff x_1. Identidade integral da cópia [nao verificado]. |
-| Mudar aplicativo, Resolver, Gestão de Campo, copiloto ou conversa | Ausentes do diff x_1. Identidade integral da cópia [nao verificado]. |
-
-A remoção dos títulos das colunas e o retorno da data de espera são expressamente autorizados por x_2. `app/templates/chamados/partials/_lista_resumo.html:58-82`.
-
-## 10. Os testes mordem? [nao verificado]
-
-Cinco defeitos que as provas desta fatia ainda deixariam passar, por inspeção:
-
-1. Pílula conservar um chamado encerrado durante a montagem da resposta. `app/chamados/tests/test_resumo_so_a_pagina.py:63-75`.
-2. Chamado reaberto aparecer indevidamente sem o verbo atualizado. O teste concorrente insere um chamado novo. `app/chamados/tests/test_resumo_so_a_pagina.py:28-61`.
-3. Titular incorreto após transferência concorrente. Nenhuma transferência é exercitada nessa prova. `app/chamados/tests/test_resumo_so_a_pagina.py:28-75`.
-4. Impedir o salto para outro chamado quando a conversa da mesma pessoa já está aberta. O cenário dos 47 fecha a gaveta antes da abertura seguinte. `app/chamados/tests/test_smoke_central_limpa.py:46-48`.
-5. Perder a rolagem após substituir a lista, conservando expansão e foco. O teste de atualização não compara a posição da rolagem. `app/chamados/tests/test_smoke_central_limpa.py:208-219`.
-
-A execução desses mutantes [nao verificado].
-
-## Veredito
-
-Um bloqueio de consistência permanece, pelo princípio do dado contraditório no caminho da fatia. Os três itens de fila são F1, F2 e F3. A antiga F4, relativa à divergência entre agrupamento e detalhes, foi eliminada pela leitura única. `CLAUDE.md:166-173`, `app/chamados/services/painel.py:474-526`.
-
-Pista, medidas, fotos, suíte e confirmação independente do teto [nao verificado]. Não entram na contagem do bloqueio. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_9073 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9075 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
