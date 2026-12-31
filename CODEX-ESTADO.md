@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 00:13** · publicado em **31/12/2026 00:13** (UTC-3)
+> Ultima resposta processada: **31/12/2026 00:18** · publicado em **31/12/2026 00:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 00:18 · sessao ac4cdb16c873 · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: executar RED-CERTO, mutantes e suite | onde: app/ponto/calculador/cadastro.py:36
+
+### Entrega O280
+
+| Decisão | Implementação |
+|---|---|
+| D-1 | Folgas dos meses vizinhos carregadas em lote e entregues integralmente ao juiz. `app/ponto/calculador/cadastro.py:36,71` |
+| D-2 | Causas de vínculo, município e folga do 6x1 corrigidas. `app/ponto/calculador/cadastro.py:61-68` |
+| D-3 | Intervalo declarado usa a soma quando existem duas ou mais pausas. `app/ponto/calculador/cadastro.py:78-79` |
+| D-5 | Teste fornece `ultima_batida` posterior ao período. Preservada a expectativa de turno aberto do caso 14. `app/ponto/tests/test_v3_cadastro_por_dia.py:36,62` |
+
+**Teto conferido** por `git diff --numstat 890db2ce38`.
+
+| | Linhas que entram | Teto |
+|---|---:|---:|
+| Produto | 140 | 140 |
+| Teste | 100 | 100 | [nao verificado]
+
+As asserções de compatibilidade dos três regimes foram reunidas para acomodar os novos casos. `app/core/tests/test_regua_pela_empresa.py:153`
+
+### RED pela regra
+
+| Caso | Motivo esperado do vermelho na BASE | Teste | [nao verificado]
+|---|---|---|
+| 01/12 e virada inversa em 30/11 | Fase mensal devolve folga em dia de trabalho | `app/ponto/tests/test_v3_cadastro_por_dia.py:81-85` |
+| Só vínculo encerrado | Acusa buraco | `app/ponto/tests/test_v3_cadastro_por_dia.py:35` |
+| Só vínculo futuro | Acusa buraco | `app/ponto/tests/test_v3_cadastro_por_dia.py:40` |
+| Vínculos antes e depois | Confirma a causa correta de buraco | `app/ponto/tests/test_v3_cadastro_por_dia.py:40` |
+| Posto sem município | Causa ausente | `app/ponto/tests/test_v3_cadastro_por_dia.py:40` |
+| 6x1 sem folga | Causa ausente | `app/ponto/tests/test_v3_cadastro_por_dia.py:40` |
+| Duas pausas | Declarado 85 em vez de 170. Previsto 550, cadastrado 170 e excesso esperado zero | `app/ponto/tests/test_v3_cadastro_por_dia.py:41,71` |
+| Quatro marcos | Cobertura ampliada sobre comportamento já presente na BASE | `app/ponto/tests/test_v3_cadastro_por_dia.py:70` |
+
+Execução dos RED **[nao verificado]**.
+
+### Cinco defeitos a plantar
+
+Todos em `app/ponto/calculador/cadastro.py`.
+
+| Linha | Trecho literal | Troca | Teste que deve cair | [nao verificado]
+|---|---|---|---|
+| 37 | `inicio.replace(day=1) - timedelta(days=1), fim.replace(day=28) + timedelta(days=4)` | `inicio, fim` | `test_lote_consultas_e_propriedades` |
+| 62 | `if buraco else` | `if vs else` | `test_casos_da_lei`, casos 13 e 19 |
+| 65-68 | `causas.append('posto sem municipio')` e `causas.append('folga do 6x1 nao definida')` | Apagar os respectivos blocos condicionais | `test_casos_da_lei`, caso 19 |
+| 79 | `cad if len(pausas) > 1 else intervalo_declarado_do_dia(c, dia, **alim)` | `intervalo_declarado_do_dia(c, dia, **alim)` | `test_casos_da_lei`, caso 20 |
+| 84 | `CadastroDia(ec, ciclo, marcos, trabalha,` | `CadastroDia(ec, ciclo, (marcos[0], None, None, None), trabalha,` | `test_casos_da_lei`, conferência integral dos marcos |
+
+Resultado dos mutantes **[nao verificado]**.
+
+**FILA DA SESSÃO:** corrigir futuramente o leitor compartilhado `intervalo_declarado_do_dia` para duas pausas, mediante prova de preservação dos leitores atuais. `app/escala/utils.py:2394-2424`
+
+Diff entregue na cópia. Suíte, certificação do RED, mutantes e igualdade financeira nas quatro competências **[nao verificado]**, conforme o rito solicitado. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 00:13 · sessao 1ff8f31fb96a · TROCA-DE-POSTO-SEM-VINCULO · verificador · origem=Code
 
@@ -1714,54 +1771,4 @@ Diff entregue na cópia, limitado aos três arquivos autorizados. `git diff --ch
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 23:12 · sessao 709cada15942 · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: achado | proximo: regularizar a referência congelada e conferir os REDs | onde: bin/tests/claude_md_linhas.ref:490
-
-### Entrega
-
-- **F-1:** escolha pelo `merge-base`, mediante igualdade das árvores fora de `app/docs/`. O recibo conserva o commit no ar. `bin/selos_pouso.py:11,46-52,79`.
-- **F-2:** cobrança pela árvore da base ou dos elos. Bases vazias e desconhecidas são descartadas. `bin/selos_pouso.py:105-112`.
-- **F-3:** hotfix, recibos vencidos, futuros, vermelhos e selos faltantes ou sobrando continuam recusados. `bin/tests/test_selos_pouso.sh:50-52,72-84`.
-- **F-4:** o mapa exige dependências legíveis e os 61 registros em anotação. Simulei a alteração de `juizes.py` em memória. As 18 impressões divergiram, o teste antigo caiu e o novo passou. `bin/tests/test_selos_pouso.sh:105-108`.
-- **F-5:** frase acertada em `/tmp/tmp.Eu45C3PkRE/CLAUDE.md:151`, preservando as demais linhas da regra.
-
-### Teto
-
-| Categoria | Acrescentadas | Limite |
-|---|---:|---:|
-| Ferramenta e texto, incluindo CLAUDE.md | 200 | 200 |
-| Testes | 200 | 200 | [nao verificado]
-
-Conta contra `91c2fd28a71d0edc2d3c99ad04bff789775db6d9`. `bin/selos_pouso.py:124`, `bin/tests/test_selos_pouso.sh:110`, `CLAUDE.md:151`.
-
-### Resultados
-
-- `test_selos_pouso.sh`: **rc 0**. Os três merges passaram em ordem. `bin/tests/test_selos_pouso.sh:74-76`.
-- Na BASE: **rc 1**, no plano dos três elos. As cobranças isoladas com o código da BASE também falharam nos casos de documento, merge de documento e bases inválidas. O caso do hotfix caiu na aceitação após restaurar a base legítima. `bin/tests/test_selos_pouso.sh:57,78-82`.
-- A história reta continua coberta em `bin/tests/test_selos_pouso.sh:42-53`. Os antigos casos de dois elos, avanço direto da base e documentos foram substituídos pela história de três merges e pelas duas formas de avanço documental. `bin/tests/test_selos_pouso.sh:54-82`.
-
-### Achado no CLAUDE.md
-
-O selo já estava vermelho na BASE por uma linha alterada em `.claude/skills/suite-e-pistas/SKILL.md:23`. Com a nova frase, passou a apontar duas linhas sem correspondência.
-
-A referência exige regeneração por `--escrever-linhas`, conforme `bin/tests/test_claude_md_regras_preservadas.sh:116-138`. Conferi essa regeneração exclusivamente numa cópia temporária. O selo retornou **rc 0**.
-
-A atualização definitiva acrescentaria quatro linhas à referência e retiraria duas. Faltam, portanto, **quatro linhas no teto de testes**, caso essa referência entre na peça. [nao verificado]
-
-### Seis defeitos a plantar
-
-Todos experimentados localmente em cópias temporárias, com rc 1.
-
-| Mutante | Caso que o pega |
-|---|---|
-| Restaurar a exigência de ancestralidade | `test_selos_pouso.sh:57` |
-| Retirar a igualdade de código do merge-base | `test_selos_pouso.sh:98` |
-| Cobrar a base pelo nome do commit | `test_selos_pouso.sh:80` | [nao verificado]
-| Retirar a validação das bases dos recibos | `test_selos_pouso.sh:78` |
-| Retirar a comparação da base na cobrança | `test_selos_pouso.sh:82` |
-| Ignorar a divergência da impressão, mantendo a leitura dos caminhos | `test_selos_pouso.sh:60` |
-
-Diff entregue na cópia, sem commit. A certificação RED-CERTO fica com o Code e o opus verificador. Suite e bateria inteira [nao verificado]. [nao verificado]
-
-_9037 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9038 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
