@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 17:39** · publicado em **31/12/2026 17:40** (UTC-3)
+> Ultima resposta processada: **31/12/2026 17:41** · publicado em **31/12/2026 17:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 17:41 · sessao a3e81c4fe97b · SENHA-ERRADA-MEDE-O-LIMITE · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: fechar o brief e aguardar a vaga | onde: CLAUDE.md:273–284 [nao verificado]
+
+**Conferência do aval**
+
+- Os três pontos correspondem literalmente ao autorizado, inclusive o POST do aplicativo com prova do HTTP 401 na mesma linha. Anexos x_1_aval.txt:5–7 e x_3_laco.md:25–31.
+- O teto de 190/265 vale para a obra inteira. A última volta e a saída pela opção (b) estão expressamente autorizadas. Anexo x_1_aval.txt:9.
+- A busca por usuário de conta desligada preserva a autorização existente da auditoria. app/core/views.py:708–735,748.
+- Os 300 ms ficam na fila. O endereço de rede permanece como está. O limite continua dependendo de outro aval. Anexo x_1_aval.txt:8–11.
+- A prioridade do comboio está autorizada. Anexo x_1_aval.txt:10.
+- O rito de mão única, suíte inteira, opus final com APROVA-DIFF e pouso num ato está correto. CLAUDE.md:175–179; .claude/skills/codex-e-agentes/SKILL.md:28–33; .claude/skills/raias-e-pouso/SKILL.md:49–53.
+
+**Observações**
+
+1. A janela de autenticação por horário saiu do portão de pouso em 06/12. Conferi-la pode ser rotina informativa. bin/deploy.sh:127–130.
+2. O replay na sombra deve abranger as 50 credenciais, antes e depois. app/docs/CORTES.md:665; app/docs/RELATO.md:28486.
+3. O brief deve conservar o censo de leitores e escritores. .claude/skills/fila-e-dossie/SKILL.md:32–35.
+4. O import tardio roda após o commit do construtor e antes da reserva da VM. app/docs/CORTES.md:2485–2487.
+5. Anexos examinados pelo texto fornecido. Registro de 31/12, commit 9b3a8332cc e execução dos 17 defeitos [nao verificado].
+
+**Conclusão:** nenhuma palavra adicional do Ronald é necessária para esta volta. Anexo x_1_aval.txt:1–13; CLAUDE.md:225–237.
 
 ## 31/12 17:39 · sessao 18fd4bf6ab7e · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -845,31 +868,4 @@ A análise sintática Python passou nos dois arquivos de teste. O recorte C6 con
 
 **PERGUNTAS DE LEI: 0**
 
-## 31/12 16:11 · sessao 8b9d61168a88 · SENHA-ERRADA-MEDE-O-LIMITE · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO e Opus verificar | onde: app/core/credenciais.py:79
-
-As cinco decisões estão implementadas na cópia.
-
-| Decisão | Cura | Mutante a plantar | Teste que deve cair | [nao verificado]
-|---|---|---|---|
-| V-1 | Timeout de 300 ms | Apagar `cursor.execute('SET LOCAL statement_timeout = 300')` | `test_medida_login.py:138,166` |
-| V-2 | Expurgo à meia-noite local | Trocar o corte por `timezone.now() - timedelta(days=30)` | `test_command_metricas.py:78` |
-| V-3 | Identificador interno nas duas descrições | Trocar `user.pk` por `user.username`, independentemente em cada descrição | `test_medida_login.py:53` |
-| V-4 | Supressão de tipo na atribuição | Remover `# type: ignore[assignment]` | Checagem de tipos [nao verificado] |
-| V-5 | Acerto dentro dos 30 minutos, sem renovar a espera | Remover `and instante <= esperas[conta]` da condição do acerto | `test_medida_login.py:215` |
-
-**Locais da cura**
-
-- V-1 e V-2: `app/core/credenciais.py:79,96`.
-- V-3: `app/core/views.py:74` e `app/core/credenciais.py:584`.
-- V-4: `app/inteligencia/management/commands/calcular_metricas.py:25`.
-- V-5: `app/inteligencia/calculadores.py:376`.
-
-**Teto:** 180/180 linhas de produto e 250/250 de teste, medidos pelo `git diff --numstat` contra o pai real `88f321421ba68`.
-
-Sintaxe dos seis arquivos conferida e `git diff --check` limpo. Suíte, RED e mutantes [nao verificado]. A prova de V-1 utiliza o timeout real de consulta e a ordem do comando, conforme a alternativa autorizada. [nao verificado]
-
-Diff entregue na cópia, sem commit. [nao verificado]
-
-_2638 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2639 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
