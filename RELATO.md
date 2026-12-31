@@ -31207,3 +31207,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:43 DESPACHO NUNCA-BATEU-NA-FOLHA: volta única (construtor_2) -> Codex; a prova r_1 parou antes de largar e recomeça no commit da volta
 - 01:43 superado NUNCA-BATEU-NA-FOLHA r_1/r.rc (01:43 rc=9) -- parada por mim antes de largar, por causa da volta única; recomeça como r_2
 - 01:46 colhido CENTRAL-DE-ACAO-LISTA-F5 mede_abre3/r.rc (01:45 rc=0) -- item f) cumprido: com 6.000 chamados, abrir foi de 0,370 para 0,404 s no meio e de 0,694 para 0,763 no pior; trocar de pílula subiu no máximo 0,037 e 0,036. Fora da regra, a busca por nome: meio de 0,125 para 0,153 e pior de 0,148 para 0,331
+- 01:50 colhido NUNCA-BATEU-NA-FOLHA construtor_2/r.rc (01:47 rc=0) -- a volta curou os dois bloqueios com uma linha de programa (41 de 50 e 100 de 100 na obra); commit em refs/rescaldo/nunca-bateu-2; a prova r_2 (código certo e 13 defeitos) e a releitura verif_2 saíram
