@@ -1,7 +1,76 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 08:48** · publicado em **31/12/2026 08:52** (UTC-3)
+> Ultima resposta processada: **31/12/2026 08:56** · publicado em **31/12/2026 08:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 08:56 · sessao 2e22fc5322e7 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO e medir as 40 conversas | onde: app/chamados/juizes.py:2895
+
+**Diff entregue na cópia, sem commit.** [nao verificado]
+
+| Decisão | Entrega |
+|---|---|
+| N-1 | Carga por pergunta, opcional. `chamados/juizes.py:2722,2900` |
+| N-2 | Carga e instante chegam ao juiz de fato. `chamados/services/explicador.py:122,209` |
+| N-3 | Conserva os colaboradores cujas perguntas validadas dispensaram turnos no C6. `chamados/juizes.py:2895` |
+| N-4 | Batidas futuras preservam a consulta avulsa. Teste com ausência, retratação e dia sem turno. `chamados/services/fio.py:478`, `chamados/tests/test_conversa_em_lote.py:195` |
+| N-5 | `escala/servico_jornada.py:249` já aceita a carga. Para `chamados/services/disputa_emissao.py:809`, preencher `turnos_por_dia` quando a carga cobrir integralmente a janela de seis dias. |
+
+**Teto:** 35/60 linhas de produto e 22/22 de teste, por `git diff --numstat HEAD`. [nao verificado]
+
+**Quatro mutantes para RED-CERTO**
+
+Todos devem cair em `chamados/tests/test_conversa_em_lote.py:195`.
+
+| Local | Trecho literal → troca | Motivo esperado do RED |
+|---|---|---|
+| `juizes.py:2900` | `cargas.update({p.pk: vida for p in lista})` → `cargas.update({})` | Retornam consultas avulsas. |
+| `juizes.py:2895` | `ids_turnos = set(colabs) if cargas is not None else {p.disputa.colaborador_id for p in pediram}` → `ids_turnos = {p.disputa.colaborador_id for p in pediram}` | Perde o turno completo. |
+| `explicador.py:122` | `if _pergunta_materializada_de_fato(p, carga=carga, agora=agora):` → `if _pergunta_materializada_de_fato(p):` | Retornam consultas avulsas. |
+| `fio.py:478` | `if cargas is not None and (p.disputa.colaborador_id in futuras or p.pk in futuras_plantadas):` → `if False:` | A pergunta com batida futura recebe carga. |
+
+AST e `git diff --check` passaram. Paridade do HTML, REDs, mutantes, suíte e meta de 1 s/2 s [nao verificado]. Selo de HTML em `chamados/tests/test_conversa_em_lote.py:152`.
+
+**LEI-AKITA:** origem=`chamados/juizes.py:2873`, testemunha=`chamados/juizes.py:765`, RED=`chamados/tests/test_conversa_em_lote.py:195`, quem-mais-le=`chamados/services/fio.py:740`, juízes novos=0, padrão=n/a (medida).
+
+**PERGUNTAS DE LEI: 0.**
+
+## 31/12 08:54 · sessao 8732c4cfa443 · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: certificar RED-CERTO na sessão | onde: app/ponto/calculador/intrajornada.py:65
+
+**Entregue na cópia**
+
+- R-1. Relâmpago pelo envelope completo, preservando o teto de 360 segundos. `pontualidade.py:96`, `intrajornada.py:65`.
+- R-2. Real = 120 + 5 = 125; atraso = 0; antecipada = 95. `test_o280_bateria_da_lei.py:6864`.
+- R-3. Trabalho = 240 + 5 = 245; devido = 60; gozado = 20; suprimido, indenizado e devolução = 40. `test_v3_intrajornada_julgada.py:67`.
+- R-4. SDF desconhecido com supressão zero permite julgamento. `intrajornada.py:39`.
+- R-5. Dúvida do ajuste condicionada ao cadastro e ao gozo inferiores ao piso. `intrajornada.py:30`.
+- R-6. Trabalho zero implica devido e indenizado zero. `intrajornada.py:34`.
+- R-7. Quatro casos adicionais, incluindo ambas as condições da R-5. `test_v3_intrajornada_julgada.py:68-71`.
+
+**Teto conferido por `git diff --numstat HEAD`**
+
+| Fatia | Arquivo | Entra/sai | Saldo |
+|---|---|---:|---:|
+| 5 | pontualidade.py | 1/1 | 0 |
+| 5 | test_o280_bateria_da_lei.py | 2/2 | 0 |
+| 6 | intrajornada.py | 4/4 | 0 |
+| 6 | test_v3_intrajornada_julgada.py | 13/7 | +6 |
+
+**Quatro mutantes para plantar**
+
+1. R-1, `pontualidade.py:96`. Trocar `any(None not in r.envelope and (r.envelope[1]-r.envelope[0]).total_seconds() <= TETO_RETRATACAO_SEG for r in rs)` por `any((z-a).total_seconds() <= TETO_RETRATACAO_SEG for a, z in pares)`. Cai B08, linha 6864, por dúvida indevida.
+2. R-1, `intrajornada.py:65`. Trocar a mesma expressão por `any(d == dia and z is not None and (z-a).total_seconds() <= TETO_RETRATACAO_SEG for a, z, d in julgado.pares)`. Cai o caso de origem, linha 67.
+3. R-4, `intrajornada.py:39`. Trocar `if fatos.sdf is None and suprimido:` por `if fatos.sdf is None:`. Cai a linha 68.
+4. R-5, `intrajornada.py:30`. Trocar `if fatos.ajuste_individual is None and c.regua.intra_cadastrada_min < piso and gozo < piso*60:` por `if fatos.ajuste_individual is None:`. Caem as linhas 69 e 70.
+
+R-6 tem RED previsto na linha 71 ao retirar `if trabalho else 0` da linha 34, retornando 60 devidos e indenizados.
+
+RED, mutantes e suíte [nao verificado]. Diff sem commit. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 08:48 · sessao 241720d36191 · O280 · verificador · origem=Code
 
@@ -1016,133 +1085,4 @@ def principal():
 
 [truncado em 20000 de 24519 caracteres]
 
-## 31/12 08:12 · sessao 5399afb8f1d7 · O280 · verificador · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 3 | proximo: executar suite, RED-CERTO e prova do dinheiro | onde: app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:562
-
-### Os três contratos
-
-**1. Cadastro — aprovado.** A resposta agora depende exclusivamente do retorno de `vinculo_do_dia`. Geradora ausente, geradora vencida e ausência de vínculo vigente convergem para `None`, conforme a regra E1. A causa escrita é `sem vinculo no dia`. (`app/escala/alimentacao.py:289-306`, `app/ponto/calculador/cadastro.py:40-57`)
-
-- A busca encontrou somente o comando de comparação consumindo `CadastroDia.causas` fora dos testes. Ele imprime a tupla integralmente. (`app/ponto/management/commands/diff_calculador.py:79`)
-- As expressões antigas encontradas no `supra_juiz` são mensagens próprias desse classificador. (`app/ponto/supra_juiz.py:300-309`)
-- Há exatamente uma causa referente à ausência de vínculo. Outras dívidas independentes, como ausência de regime trabalhista, ainda podem coexistir na tupla. (`app/ponto/calculador/cadastro.py:55-65`, `:86`)
-
-**2. Selo da recusa envelhecida — aprovado.** A permissão identifica arquivo, classe, função e expressão por igualdade da AST. A entrada do motor atual conserva seus requisitos. (`app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:519-524`, `:554-558`)
-
-Um terceiro leitor direto no mesmo arquivo cai em `_crus`. Repetir a chamada permitida dentro da própria função também falha pela cardinalidade exigida em `assertCountEqual`. (`app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:559-562`)
-
-**3. Carregador de decisões — predicados equivalentes.** Ambos consultam `vigentes()` em união com `origem=SISTEMA, estado=NAO`, incluindo as recusas envelhecidas. (`app/ponto/motor_calculo_v2.py:1671-1676`, `app/ponto/calculador/dia_e_pares.py:88-90`)
-
-O motor atual monta o mapa por dia do colaborador. O novo monta mapas por colaborador e dia dentro do período solicitado. A unicidade da decisão é garantida pelo modelo. Ambos distinguem consulta vazia de consulta indisponível. (`app/ponto/models.py:1414`, `app/ponto/motor_calculo_v2.py:1673-1678`, `app/ponto/calculador/dia_e_pares.py:85-99`)
-
-### Casos 13 e 19
-
-**Aprovados pela regra.**
-
-- Caso 13 — a geradora vencida devolve `None`, conforme E1. (`app/escala/alimentacao.py:292-303`, `app/ponto/tests/test_v3_cadastro_por_dia.py:36`)
-- Caso 19 — nenhum vínculo cobre a data situada entre as duas vigências. (`app/escala/alimentacao.py:230-232`, `:305-306`, `app/ponto/tests/test_v3_cadastro_por_dia.py:41`)
-
-Nos dois casos foram preservados os 240 minutos realizados, o previsto zero e a exigência de uma causa. O teste verifica a cardinalidade e a presença da frase por substring. (`app/ponto/tests/test_v3_cadastro_por_dia.py:36`, `:41`, `:69-70`)
-
-### Teto e escopo
-
-| Categoria | Inseridas | Removidas | Teto de inserções |
-|---|---:|---:|---:|
-| Produto | 1 | 6 | 5 |
-| Testes | 17 | 12 | 20 | [nao verificado]
-
-O patch fornecido respeita o teto pela contagem de inserções e contempla somente os três arquivos autorizados. (`app/ponto/calculador/cadastro.py:57`, `app/ponto/tests/test_v3_cadastro_por_dia.py:36`, `:41`, `app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:509-562`)
-
-A cópia disponível não possui metadados Git acessíveis. Hash, ausência de alterações adicionais na cópia e `git diff --check` [nao verificado].
-
-### Fila — três defeitos ou lacunas anteriores a esta volta
-
-1. **Folga com escala incerta.** O novo calculador bloqueia o dia inteiro, enquanto o motor atual preserva as horas trabalhadas nessa situação. A própria bateria nova espera 240 minutos bloqueados. (`app/ponto/calculador/pausa_janela.py:71`, `:111`, `app/ponto/motor_calculo_v2.py:1723-1728`, `app/ponto/tests/test_o280_bateria_da_lei.py:6657`, `:6753`)
-
-2. **Classificação ausente no comando de comparação.** O comando não fornece `classificacao`. Assim, um feriado elegível pode perder a liberação da L-097 por falta da informação de certeza. A bateria dessa regra injeta diretamente a classificação. (`app/ponto/management/commands/diff_calculador.py:80`, `app/ponto/calculador/pausa_janela.py:56-72`, `app/ponto/tests/test_o280_bateria_da_lei.py:6721`)
-
-3. **Cobertura funcional da recusa envelhecida.** O selo comprova a presença da chamada permitida, mas não que seu resultado componha efetivamente o mapa. O teste do carregador verifica uma autorização vigente. Os casos de recusa na bateria recebem decisões já montadas. (`app/ponto/tests/test_o273_recusa_do_sistema_envelhece.py:554-562`, `app/ponto/tests/test_o280_bateria_da_lei.py:6604-6613`, `:6718`)
-
-Ocorrência dos dois primeiros defeitos em batidas reais e sobrevivência dos mutantes à suíte inteira [nao verificado]. [nao verificado]
-
-**Certificação pendente:** suíte inteira, cinco plantios RED e igualdade do dinheiro nas quatro competências [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 31/12 08:11 · sessao acf023cdf437 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e conferir teto bruto | onde: app/chamados/tests/test_smoke_central_limpa.py:216
-
-Cura escrita na cópia, com `git diff --check HEAD` verde. Suíte, RED-CERTO, mutantes e provas de navegador [nao verificado]. [nao verificado]
-
-### Cortes atendidos
-
-| Corte | Implementação |
-|---|---|
-| V-1 | O servidor soma as duas escritas de leitura e carimba o resultado antes de renderizar. `app/chamados/views.py:1047` |
-| V-2 | A paginação conta as pessoas não lidas e acrescenta as retidas na ordem existente. `app/chamados/services/painel.py:503` |
-| V-3 | Últimos 100 IDs, com reabertura movendo a pessoa para o fim. `app/chamados/views.py:863`, `app/templates/chamados/painel_gestao.html:528` |
-| V-4 | Escritores originais da Detalhada restaurados, inclusive a guarda do placar existente no pai da base. `app/templates/chamados/painel_gestao.html:371`, `:422` |
-| V-5 | Dublê com `QueryDict` e `re`. `app/core/tests/test_selo_volta_ao_contexto.py:358` |
-| V-6 | Retirados `fotoPendente`, `naoLido`, `anterior` e `foto` da abertura. `app/templates/chamados/painel_gestao.html:297`, `:312` |
-| V-7 | Relógio avança explicitamente após cada resposta da prova de decisão. A afirmação original permanece. `app/chamados/tests/test_smoke_central_limpa.py:279`, `:301` |
-
-A causa exata do vermelho anterior em V-7 permanece [nao verificado].
-
-### Corridas da V-1
-
-Resultados esperados pela implementação, com execução [nao verificado].
-
-| Sequência | Número a cada passo |
-|---|---|
-| A e B não lidas, B responde primeiro, A responde depois | 2 → 1 → 0 |
-| Fotografia anterior entregue após ambas as leituras | 0 → 0 |
-| Fotografia posterior com mensagem nova | 0 → 1 |
-| Outra aba lê A, placar atualizado, A aberta nesta aba | 2 → 1 → 1 |
-| Mensagem nova com B já aberta, placar atualizado, reabertura | 0 → 1 → 0 |
-| Abertura falha com uma pessoa não lida | 1 → 1 |
-
-Provas em `app/chamados/tests/test_smoke_central_limpa.py:234-257`.
-
-### Teto contra a BASE
-
-Medido com `git diff --numstat HEAD`.
-
-| Arquivo | Entram | Saem | Saldo |
-|---|---:|---:|---:|
-| `services/painel.py` | 5 | 3 | +2 |
-| `views.py` | 8 | 7 | +1 |
-| `painel_gestao.html` | 21 | 24 | −3 |
-| **Produto** | **34** | **34** | **0** |
-| `test_central_rapida.py` | 7 | 20 | −13 |
-| `test_smoke_central_limpa.py` | 41 | 30 | +11 |
-| `test_selo_volta_ao_contexto.py` | 4 | 2 | +2 |
-| **Testes** | **52** | **52** | **0** | [nao verificado]
-
-O saldo solicitado fecha. A contagem bruta contra o pai da base, também conferida, resulta em **81 linhas de produto e 163 de teste adicionadas**. O teto bruto precisa de conferência pelo Code. [nao verificado]
-
-### Oito defeitos para plantar
-
-Quedas previstas, com execução [nao verificado].
-
-| # | Trecho literal → troca | Prova que deve cair |
-|---:|---|---|
-| 1 | `lidas + aberturas_lidas > 0` → `False` | `test_abertos_so_no_resumo_mensagens_e_no_recorte`, `views.py:1047` |
-| 2 | `'X-Fio-Lido-Em'` carimbado em `cabecalhos_leitura` → carimbar após `resposta_render` | `test_abertos_so_no_resumo_mensagens_e_no_recorte`, `views.py:1108` |
-| 3 | `if (!leu) return;` → apagar | `test_leituras_em_ordem_inversa_e_fotografias`, `painel_gestao.html:317` |
-| 4 | `(!fe.dataset.urgencia \|\| limpou)` → `limpou` | `test_leituras_em_ordem_inversa_e_fotografias`, `painel_gestao.html:319` |
-| 5 | `Paginator([g for g in lista if g['cid'] not in retidos or g['cid'] in base['pessoas_nao_lidas']], 25)` → `Paginator(lista, 25)` | `test_decisoes_restauram_retencao_e_marca`, `services/painel.py:504` |
-| 6 | `reversed(request.GET.getlist('abertos'))` → `request.GET.getlist('abertos')` | `test_abertos_so_no_resumo_mensagens_e_no_recorte`, `views.py:863` |
-| 7 | `.slice(-100)` → `.slice(0,100)` | `test_decisoes_restauram_retencao_e_marca`, `painel_gestao.html:301` |
-| 8 | Encaminhar Mensagens da Detalhada a `fotografiaMensagens` nos dois escritores, retirando as condições de modo das linhas 371 e 422 | `test_lavrado_velho_so_atualiza_equipe`, `painel_gestao.html:371` |
-
-A prova simples R4 foi substituída pelos casos de duas abas e reabertura. A prova de troca de página e pílula foi incorporada à decisão com 26 pessoas. `app/chamados/tests/test_smoke_central_limpa.py:243`, `:290-298`.
-
-**LEI-AKITA:** origem=`app/chamados/views.py:1036`, testemunha=quantidade marcada pelos escritores existentes, RED=`app/chamados/tests/test_smoke_central_limpa.py:216`, quem-mais-le=gaveta, placar e Raio-X, juízes novos=0, padrão=Single Source of Truth.
-
-**AVISO AO RONALD:** caso de origem a 1920, diferença de até 2 px e certificação das provas [nao verificado]. B4 permanece registrado em `app/docs/BACKLOG.md:3595`, fora do escopo autorizado desta volta.
-
-**PERGUNTAS DE LEI: 0.**
-
-_2474 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2476 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -31615,3 +31615,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:49 colhido O280 verif_f6/r.rc (08:48 rc=0) -- fatia 6: seis contas à mão batem com a lei; 1 bloqueio (período curto dentro de jornada longa tomado por par relâmpago) e 7 de fila; a fatia 5 usa a mesma guarda: olhando a classe
 - 08:49 colhido CENTRAL-DE-ACAO-LISTA-F5 r_ml3/r.rc (08:49 rc=0) -- conversa em 1 s: 1.678 testes verdes e quinze defeitos de quinze pegos; as 40 conversas saem iguais às de antes, byte a byte
 - 08:50 PUXADA O280 fatias 5 e 6 -> vaga do motor: par relâmpago pelo turno inteiro, nas duas portas, e três dúvidas que a leitura mostrou sem necessidade (construtor_f56); é a 3ª e última volta da 5 e a 2ª e última da 6; a fatia 7 abre em seguida
+- 08:55 colhido O280 construtor_f56/r.rc (08:54 rc=0) -- par relâmpago pelo turno inteiro nas duas portas; fatia 5 ebb306adc6 em 180 e 200, fatia 6 091fe8f7fb em 93 e 170
+- 08:55 DESPACHO O280: provas na pista com 14 defeitos na 5 e 16 na 6 (r_f5b, r_f6b); releitura das duas -> Codex verificador (verif_f56); fatia 7 -> Codex construtor, na vaga do motor (construtor_f7b)
+- 08:58 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_ml4/r.rc (08:56 rc=0) -- o último corte da conversa: os turnos do mês, já carregados pelo juiz, chegam ao explicador; 35 linhas de produto e 22 de teste; commit 1b8c4ed664
+- 08:58 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: prova com 19 defeitos na pista (r_ml4), leitura -> Codex verificador (verif_ml), medida das 40 conversas na fila da cópia de testes (fio40/ml4)
