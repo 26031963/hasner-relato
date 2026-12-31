@@ -1,7 +1,334 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 12:37** · publicado em **31/12/2026 12:41** (UTC-3)
+> Ultima resposta processada: **31/12/2026 12:45** · publicado em **31/12/2026 12:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 12:45 · sessao ab451b58e3a4 · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: certificar RED-CERTO na sessão | onde: app/ponto/calculador/pontualidade.py:56
+
+**Entregue**
+
+- S-1. Volta julgada por `cumpriu_a_volta_do_intervalo`, inclusive na virada. Duas pausas exigem a constante importada sobre o marco absoluto, pois o juiz recebe quatro marcos. `pontualidade.py:58`.
+- S-2. Bloco anterior perdido obriga a contar desde o início da jornada. `pontualidade.py:61`.
+- S-3. Todos os I26 solicitados estão na tabela. Com ata aberta, retornam «pausa não confirmada pela ata». Com cadastro indenizável, exercitam o gabarito numérico. `test_o280_bateria_da_lei.py:6846`, `:6856`.
+
+**Contas à mão**
+
+- D1: min(300, 660−426) = 234. D2/D3: desvios 0/5, atraso zero. `test_o280_bateria_da_lei.py:6846`.
+- D4: desvio 10 → 0. Desvio 11 → min(371, 660−349) = 311. Desvio 30 → min(390, 660−330) = 330. `:6847`.
+- E1: min(452, 660−268) = 392. E2: min(90, 660−630) = 30. E3: desvio −2 → 0. `:6848`.
+- Origem: min(330, 480−210) = 270. Noturno: min(270, 360−150) = 210. Partido: min(430, 480−230) = 250. `:6849`.
+- Segunda pausa: desvio 5 → 0. Desvio 30 → min(525, 660−195) = 465. Partido com segunda pausa: min(500, 525−220) = 305. `:6850`.
+- S-4. Atraso 6, antecipada 15 e dúvida L-084 preservados nos selos existentes. `:6841`, `:6891`, `:6900`.
+- S-5. Devido indeterminado entre 30 e 60, gozado 60, suprimido e indenizado zero, causa explícita. Cadastro de 60 e trabalho zero preservados. `intrajornada.py:30`, `test_v3_intrajornada_julgada.py:68`.
+- S-6. Sem cadastro SDF, 12x36: trabalho 700, devido 60, gozado 20, suprimido e indenizado 40. A afirmação antiga de dúvida passa a exigir indenização de 60 no caso sem pausa. `test_v3_intrajornada_julgada.py:66`, `:159`. SDF comprovado segue pagando zero. `:160`.
+- Fatia 7: pela leitura, nenhum caso muda de resposta. `noturno.py:57`, `test_v3_noturno_dos_julgados.py:88`. Execução [nao verificado].
+
+**Teto conferido — entradas/saídas, saldo e tamanho**
+
+| Fatia | Arquivo | Entra/sai | Saldo | Linhas |
+|---|---|---:|---:|---:|
+| 5 | pontualidade.py | 9/1 | +8 | 152 |
+| 5 | test_o280_bateria_da_lei.py | 13/3 | +10 | 6939 |
+| 6 | intrajornada.py | 3/4 | −1 | 89 |
+| 6 | test_v3_intrajornada_julgada.py | 5/5 | 0 | 169 |
+
+**Mutantes para plantar**
+
+1. S-1, `pontualidade.py:60`: `<= TOLERANCIA_CONFORMIDADE_MIN` → `<= 90`. Cai segunda atraso, esperado 465.
+2. S-1, `:61`: retirar `not cumpriu or`. Cai origem, esperado 270.
+3. S-2, `:61`: substituir a condição por `if not cumpriu:`. Cai partido, esperado 250.
+4. S-2, `:57`: `if idx:` → `if idx == 2:`. Cai segunda atraso, esperado 465.
+5. S-5, `intrajornada.py:30`: acrescentar `and gozo < piso*60`. Cai `test_v3_intrajornada_julgada.py:70`, devido volta a 60.
+6. S-6, `intrajornada.py:40`: restaurar `if fatos.sdf is None and suprimido:` seguido de `return p._replace(causa=('cadastro SDF indisponível',)), None, None`. Caem os casos das linhas 66 e 159.
+
+LEI-AKITA: origem=pontualidade.py:56 e intrajornada.py:30, testemunha=regua_defesa.py:456 e cadastro do dia, RED=test_o280_bateria_da_lei.py:6838 e test_v3_intrajornada_julgada.py:66, quem-mais-le=diff_calculador.py:90, juizes novos=0, padrao=Single Source of Truth.
+
+Diff entregue sem commit. RED, mutantes e suíte [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0
+
+## 31/12 12:43 · sessao 8f30774182b0 · ENTRADA-DE-OBRA-1112-1620 · leitura · origem=Code
+
+RESUMO: achado | proximo: rodar as cinco medidas e conferir acesso à mídia | onde: bin/sonda_leitura.sh:203
+
+O corte geral para abertura é de dez colaboradores, ou dinheiro errado já exportado (`CLAUDE.md:263-269`). Para gestores, proponho o mesmo corte numérico [nao verificado].
+
+Os scripts têm alarme de 55 segundos. Tempo de execução e resultados em produção [nao verificado]. Saída com `incompleta 1` ou sem `FIM` deve ser descartada.
+
+## 1. GESTAO-CLIQUE-APOS-RELEITURA
+
+**Pergunta.** Quantos gestores fizeram dois atos distintos em até três segundos, atingindo novos postos, nos últimos 30 dias? Dez gestores com o defeito confirmado justificariam obra [nao verificado]. A trilha identifica cada ato e seu autor (`app/colaboradores/services/estrutura.py:401-412`).
+
+**Amostra proposta.** Até 2.000 registros recentes da auditoria [nao verificado].
+
+ARQUIVO: medida_1.py
+
+```python
+from datetime import timedelta
+from signal import SIGALRM, SIG_DFL, alarm, signal
+from django.utils import timezone
+from colaboradores.models import Posto
+from colaboradores.services.estrutura import donos_dos_postos
+from core.models import LogAuditoria
+
+signal(SIGALRM, SIG_DFL)
+alarm(55)
+try:
+    agora = timezone.now()
+    acoes = ('por_postos_supervisor', 'tirar_posto_supervisor', 'desfazer_supervisao')
+    rows = list(LogAuditoria.objects.filter(modelo='PostoSupervisor', acao__in=acoes,
+        criado_em__gte=agora-timedelta(days=30), usuario_id__isnull=False)
+        .order_by('-criado_em', '-pk').values_list('usuario_id', 'acao', 'objeto_id',
+        'criado_em', 'valor_antes', 'valor_depois')[:2000])
+    atos = {}
+    for u, acao, p, t, antes, depois in reversed(rows):
+        if not depois or not depois.get('ato'):
+            continue
+        g = atos.setdefault((u, depois['ato']), [t, t, acao, {}])
+        g[1] = t
+        if (antes or {}).get('supervisor') != depois.get('supervisor'):
+            g[3][p] = depois.get('supervisor')
+    anteriores, gestores, postos, pares = {}, set(), {}, 0
+    for (u, ato), (inicio, fim, acao, destinos) in atos.items():
+        ant = anteriores.get(u)
+        if ant and acao != acoes[2] and ant[2] != acoes[2] and 0 <= (inicio-ant[1]).total_seconds() <= 3:
+            novos = destinos.keys() - ant[3].keys()
+            if novos:
+                pares += 1
+                gestores.add(u)
+                postos.update({p: destinos[p] for p in novos})
+        anteriores[u] = (inicio, fim, acao, destinos)
+    ativos = set(Posto.objects.filter(pk__in=postos, ativo=True).values_list('pk', flat=True))
+    donos = donos_dos_postos(ativos)
+    print('linhas', len(rows), 'atos', len(atos), 'pares', pares, 'gestores', len(gestores))
+    print('postos', len(postos), 'destino_ainda_igual', sum(getattr(donos.get(p), 'pk', None) == postos[p] for p in ativos))
+except Exception:
+    print('incompleta', 1)
+alarm(0)
+print('FIM')
+```
+
+**O que o número não prova.** A intenção do gestor e a posição do mouse não constam da trilha. A prova do gesto exige dois cliques reais durante o redesenho da lista (`app/colaboradores/services/estrutura.py:401-412`, `app/templates/core/partials/_supervisores_script.html:457-462`).
+
+## 2. UNIFORME-FOTO-SEM-LOCALIZACAO
+
+**Pergunta.** Quantos colaboradores têm fotos de pedidos dos últimos 90 dias contendo campos EXIF de coordenadas? Dez colaboradores com localização presente justificariam obra (`app/colaboradores/services/uniformes.py:108-120`, `CLAUDE.md:268-269`).
+
+**Amostra proposta.** Até 40 colaboradores, quatro fotos recentes por pessoa [nao verificado].
+
+ARQUIVO: medida_2.py
+
+```python
+import warnings
+from datetime import timedelta
+from signal import SIGALRM, SIG_DFL, alarm, signal
+from PIL import Image
+from django.utils import timezone
+from colaboradores.models import Colaborador, PedidoUniforme
+from colaboradores.services.uniformes import pedidos_da_pessoa
+
+signal(SIGALRM, SIG_DFL)
+alarm(55)
+try:
+    inicio = timezone.now() - timedelta(days=90)
+    ids = list(PedidoUniforme.objects.filter(criado_em__gte=inicio).exclude(foto='')
+        .order_by('colaborador_id').values_list('colaborador_id', flat=True).distinct()[:40])
+    total, com, sem, nao_abriu, falha_exif, pessoas = 0, 0, 0, 0, 0, set()
+    for c in Colaborador.objects.filter(pk__in=ids).only('pk').order_by('pk'):
+        pedidos = pedidos_da_pessoa(c).filter(criado_em__gte=inicio).exclude(foto='')
+        for p in pedidos.order_by('-criado_em', '-pk')[:4]:
+            total += 1
+            abriu = False
+            try:
+                with warnings.catch_warnings():
+                    warnings.simplefilter('error')
+                    with p.foto.open('rb') as f, Image.open(f) as img:
+                        abriu = True
+                        gps = img.getexif().get_ifd(0x8825)
+                        tem = bool(gps.keys() & {2, 4, 20, 22})
+                com += tem
+                sem += not tem
+                if tem:
+                    pessoas.add(c.pk)
+            except Exception:
+                nao_abriu += not abriu
+                falha_exif += abriu
+    print('amostra_pessoas', len(ids), 'fotos', total)
+    print('com_localizacao', com, 'sem_localizacao', sem, 'pessoas_com', len(pessoas))
+    print('nao_abriu', nao_abriu, 'falha_exif', falha_exif)
+except Exception:
+    print('incompleta', 1)
+alarm(0)
+print('FIM')
+```
+
+**Bloqueio da medida.** A porta atual utiliza um diretório temporário para `/app/media`. A prova exige acesso autorizado, somente para leitura, aos arquivos reais (`bin/sonda_leitura.sh:203`, `app/config/settings/base.py:104`, `app/config/settings/saas.py:109-111`).
+
+**O que o número não prova.** A ausência dos campos GPS examinados não demonstra ausência de localização em outros metadados ou no conteúdo da imagem [nao verificado].
+
+## 3. RETRATO-RODADA-PERDIDA
+
+**Pergunta.** Quantas pessoas pertencem hoje a retratos desatualizados ou aguardam a conta, nas competências corrente e anterior? Dez pessoas prejudicadas justificariam obra (`app/folha/retrato_folha.py:1663-1733`, `CLAUDE.md:268-269`).
+
+**Dado existente.** Há registro de 21 rodadas perdidas entre 571 (`app/docs/BACKLOG.md:3592`).
+
+**Amostra proposta.** Até 12 pares de empresa e competência para a contagem de pessoas [nao verificado].
+
+ARQUIVO: medida_3.py
+
+```python
+from signal import SIGALRM, SIG_DFL, alarm, signal
+from django.utils import timezone
+from colaboradores.models import Empresa
+from folha.models import RetratoFolha
+from folha.export import ler_fechamentos_export
+from folha.retrato_folha import frescor_dos_retratos
+from folha.management.commands.lavrar_retrato_folha import _ler_fatos
+
+signal(SIGALRM, SIG_DFL)
+alarm(55)
+try:
+    agora = timezone.now()
+    estados = frescor_dos_retratos(agora=agora)
+    print('hora', timezone.localtime(agora).isoformat())
+    print('competencias', len(estados),
+          'desatualizadas', sum(x['rotulo'] == 'desatualizado' for x in estados),
+          'nunca_lavradas', sum(x['rotulo'] == 'nunca lavrado' for x in estados))
+    empresas = Empresa.objects.in_bulk(x['empresa'] for x in estados)
+    risco, aguardando = set(), set()
+    for x in estados[:12]:
+        emp = empresas[x['empresa']]
+        foto = RetratoFolha.objects.filter(empresa=emp, mes=x['mes'], ano=x['ano']).first()
+        if foto:
+            fechos, leitura, corte = _ler_fatos(foto)
+            aguardando.update(cid for cid, (_, espera, _) in leitura.items() if espera)
+            if x['rotulo'] != 'atualizado':
+                risco.update(leitura)
+        else:
+            risco.update(f.colaborador_id for f in ler_fechamentos_export(emp, x['mes'], x['ano']))
+    print('pares_examinados', min(12, len(estados)))
+    print('pessoas_no_universo_desatualizado', len(risco), 'aguardando_conta', len(aguardando))
+except Exception:
+    print('incompleta', 1)
+alarm(0)
+print('FIM')
+```
+
+**O que o número não prova.** O frescor é medido por empresa e competência. A contagem de pessoas representa o universo potencialmente alcançado. A atribuição de cada atraso a uma rodada perdida exigiria a cronologia das execuções [nao verificado].
+
+`refazer_por_fato` exige ensaio separado, pois grava as linhas do retrato (`app/folha/management/commands/lavrar_retrato_folha.py:107-131`).
+
+## 4. RETRATO-RESPEITA-EMPRESAS-VISIVEIS
+
+**Pergunta.** Quantas pessoas têm retratos na competência corrente de empresas fora do recorte visível, e quantos gestores habilitados guardam preferência por essas empresas? Dez pessoas alcançáveis pelo defeito confirmado justificariam obra (`app/folha/views_retrato.py:172-177`, `CLAUDE.md:268-269`).
+
+**Amostra proposta.** Até 20 empresas fora do recorte e 100 contas ativas com preferência gravada [nao verificado].
+
+ARQUIVO: medida_4.py
+
+```python
+from signal import SIGALRM, SIG_DFL, alarm, signal
+from django.utils import timezone
+from colaboradores.models import Empresa, PreferenciaUI
+from colaboradores.queries import empresas_visiveis
+from colaboradores.mixins import tem_acao
+from folha.models import RetratoFolha
+from folha.retrato_folha import linhas_do_retrato
+from folha.views_retrato import PREF_EMPRESA, _empresa_pedida
+from ponto.janelas import janela_atual
+
+signal(SIGALRM, SIG_DFL)
+alarm(55)
+try:
+    hoje = timezone.localtime(timezone.now()).date()
+    visiveis = set(empresas_visiveis().values_list('pk', flat=True))
+    empresas = list(Empresa.objects.exclude(pk__in=visiveis).order_by('pk')[:20])
+    fora, com_linhas, pessoas = {e.pk for e in empresas}, set(), set()
+    for e in empresas:
+        fim = janela_atual(hoje, e)[1]
+        foto = RetratoFolha.objects.filter(empresa=e, mes=fim.month, ano=fim.year).first()
+        linhas = linhas_do_retrato(foto)
+        if linhas:
+            com_linhas.add(e.pk)
+            pessoas.update(l['colab'] for l in linhas)
+    prefs = list(PreferenciaUI.objects.filter(usuario__is_active=True,
+        dados__has_key=PREF_EMPRESA).select_related('usuario').order_by('pk')[:100])
+    gestores, pref_fora, pref_com_linhas = 0, 0, 0
+    for p in prefs:
+        if tem_acao(p.usuario, 'ver_folha'):
+            gestores += 1
+            eid = _empresa_pedida(p.dados.get(PREF_EMPRESA))
+            pref_fora += eid in fora
+            pref_com_linhas += eid in com_linhas
+    print('empresas_examinadas', len(empresas), 'com_linhas', len(com_linhas))
+    print('pessoas', len(pessoas), 'preferencias_examinadas', len(prefs))
+    print('gestores', gestores, 'pref_fora', pref_fora, 'pref_com_linhas', pref_com_linhas)
+except Exception:
+    print('incompleta', 1)
+alarm(0)
+print('FIM')
+```
+
+**O que o número não prova.** Preferência gravada e retrato existente não demonstram visualização efetiva. O recorte da tela deve ser confirmado em ensaio, pois sua função também grava preferências (`app/folha/views_retrato.py:133-177`, `app/colaboradores/models.py:213-217`).
+
+## 5. ESPELHO-MARCO-ANTES-DA-HORA
+
+**Pergunta.** Quantos colaboradores receberiam agora uma interrogação ou frase de falta referente a um marco que ainda não venceu, nos dias de hoje e ontem? Dez colaboradores justificariam obra (`app/ponto/services/espelho.py:799-821`, `app/ponto/services/espelho.py:904`, `CLAUDE.md:268-269`).
+
+**Amostra proposta.** Até 25 colaboradores dentre os primeiros 200 operacionais ativos, priorizando quem possui marcos futuros [nao verificado].
+
+ARQUIVO: medida_5.py
+
+```python
+from datetime import timedelta
+from signal import SIGALRM, SIG_DFL, alarm, signal
+from django.utils import timezone
+from colaboradores.queries import colaboradores_comuns
+from escala.alimentacao import vinculos_dos_dias, celulas_do_periodo
+from ponto.janelas import janela_atual
+from ponto.services.cartorio import marcos_com_teto
+from ponto.services.dia_decidido import frase_do_que_falta
+from ponto.services.espelho import espelho_do_colab
+
+signal(SIGALRM, SIG_DFL); alarm(55)
+try:
+    agora = timezone.now()
+    hoje = timezone.localtime(agora).date()
+    ontem = hoje - timedelta(days=1)
+    pessoas = list(colaboradores_comuns().select_related('empresa').order_by('pk')[:200])
+    pares = [(c.pk, d) for c in pessoas for d in (ontem, hoje)]
+    ecs = vinculos_dos_dias(pares)
+    cels = celulas_do_periodo([c.pk for c in pessoas], ontem, hoje)
+    futuros = {k: {(t, timezone.localtime(h).strftime('%H:%M')) for t, h, v in
+        marcos_com_teto(ecs[k], k[1], agora, teto_min=0, celulas=cels) if not v} for k in pares}
+    amostra = [c for c in pessoas if futuros[c.pk, ontem] or futuros[c.pk, hoje]][:25]
+    dias, interrogacao, frase, gente = 0, 0, 0, set()
+    for c in amostra:
+        ini, fim = janela_atual(hoje, c.empresa)
+        res = espelho_do_colab(c, hoje, ini, fim, modo_gestor=True, agora=agora)
+        for d in res['dias']:
+            if d['data'] not in (ontem, hoje) or d.get('isencao'):
+                continue
+            dias += 1
+            pend = futuros[c.pk, d['data']]
+            chave = lambda m: (m.get('tipo'), m.get('hora'))
+            q = any(m.get('missing') and not m.get('ainda_nao') and chave(m) in pend for m in d['realizado_grade'])
+            restantes = [m for m in d['falta_marcos'] if chave(m) not in pend]
+            f = bool(d['realizado_aberto'] and d['falta_frase'] != frase_do_que_falta(restantes))
+            interrogacao += q; frase += f
+            if q or f: gente.add(c.pk)
+    print('hora', timezone.localtime(agora).isoformat(), 'pessoas_lidas', len(amostra), 'dias', dias)
+    print('pessoas_afetadas', len(gente), 'dias_interrogacao', interrogacao, 'dias_frase', frase)
+except Exception: print('incompleta', 1)
+alarm(0)
+print('FIM')
+```
+
+**O que o número não prova.** A medida demonstra o aviso prematuro que o espelho produziria naquele instante. A visualização pelo colaborador e eventual desconto financeiro permanecem [nao verificado]. O desenho consome as chaves medidas em `app/templates/ponto/espelho.html:202,250-252`.
+
+
 
 ## 31/12 12:37 · sessao 750578a3aedf · O280 · verificador · origem=Code
 
@@ -966,79 +1293,4 @@ RESUMO: achado | bloqueia 0 | fila 57 | proximo: registrar a lista | onde: app/d
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 10:55 · sessao a7765e560b72 · O280 · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 11 | proximo: terceira volta da fatia 7 | onde: app/ponto/calculador/noturno.py:61
-
-**1. Os três pontos de x_3**
-
-- Pausa sem horário: **aberto com o dono**. Precedência da base preservada. `noturno.py:47-55`.
-- Hora reduzida convencional: **fechado**. Publica 411,428571 minutos legais sobre 360 de relógio. `noturno.py:148`.
-- Zero sem decisão em dia normal: **fechado** nos casos originais CLT e 12x36. `noturno.py:72-79`.
-
-**2. As quatro grandezas de HE**
-
-Dia comum, cadastro certo, régua de relógio. `Z` = quatro zeros, `D` = quatro campos sem número, `H` = (sobra, 0, interseção noturna, 0). Cada casa mostra código → regra. `noturno.py:57-106`.
-
-| Decisão | Sobra zero | Tolerada | Acima da tolerância |
-|---|---|---|---|
-| Sim | Z → Z | Z → Z | H → H até 120; depois D → D |
-| Não | Z → Z | Z → Z | Z → Z |
-| Vazia | Z → Z | Z → Z | D → D |
-| Consulta falhou | D → D | D → D | D → D |
-
-O zero da negativa sai **depois** das guardas de feriado, folga, crédito e compensação. Nos quatro casos retorna D, corretamente reservados à fatia 8. `noturno.py:58-62,151-156`; contrato N-9.
-
-**Bloqueios**
-
-1. **HE declarada pela escala desaparece.** Escala 22–06, pausa de 60, extra declarada de 60 após a saída, saída às 07h. Consulta vazia produz D; negativa sobre eventual ponta adicional produz Z. A regra já autoriza os 60 minutos declarados. `app/docs/DOSSIES.md:180-187`.
-   Porta de produção: `pausa_janela.py:75,107-116` lê a autorização do cadastro; `diff_calculador.py:95` entrega o julgado. Conserto: transportar a autorização já julgada e consumi-la em `noturno.py:61,73-79`.
-2. **CCT autorizada perde até o zero certo.** B13 com decisão `autorizado` devolve D mesmo com jornada exata. Com saída às 06h, numa escala contínua de base 12x36 e ciclo 6x1, deveria formar HE (60,0,0,0). A régua legal tem efeito reservado ao turno partido. `app/core/regua_cct.py:98-114`.
-   Porta de produção: `cadastro.py:84-88` e `app/core/regua_cct.py:445`. Conserto: restringir a guarda de `noturno.py:155` à família que efetivamente usa essa régua.
-3. **Pausa fixa sem confirmação fora da L-084.** Escala 22–06, pausa cadastrada 02–03, marcas 22–06, sem célula, intervalo não indenizável. Publica 480 trabalhados e noturnos apesar da pausa indeterminada. `app/docs/LEIS.md:79`; `intrajornada.py:44-45`.
-   Porta de produção: `dia_e_pares.py:99-106`, `pausa_janela.py:36-38,91-103`. Conserto: aproveitar a dúvida da pausa já julgada em `noturno.py:126-127`, também fora da L-084.
-
-**3. L-084**
-
-Com pausa batida, publica trabalho e noturno normalmente. Cala as sete grandezas diante de turno aberto, par relâmpago, cadastro indeterminado, outras pendências, identidade ausente ou pausa por duração sem atribuição. A pausa devida sem julgamento e não indenizável está coberta dentro da L-084. `noturno.py:117-141`. Fora dela, permanece o bloqueio 3.
-
-**4. Dupla contagem**
-
-Dentro de cada bloco, base e pontas são disjuntas. `fora_dia` substitui as outras pontas, e os descontos por duração atualizam os respectivos campos. `pausa_janela.py:108-126,138-148`. Não encontrei dupla contagem no caminho normal. Sobreposição artificial entre blocos [nao verificado] em produção.
-
-**5. Provas anteriores**
-
-- B01–B12 e B14–B20 preservam os valores visíveis no patch. Os valores antigos raspados como `[cpf]` impedem certificar igualdade numérica integral. `test_v3_noturno_dos_julgados.py:90-137`; [nao verificado].
-- B13 é o caso convencional pedido, com 360/360/411,428571 e quatro zeros para consulta vazia. `test_v3_noturno_dos_julgados.py:102`.
-- B17 ganhou o caso de pausa sem julgamento. `test_v3_noturno_dos_julgados.py:124`.
-
-**6. Legibilidade**
-
-Pior linha: `noturno.py:155`. Reúne três condições de entrada e três exceções de régua, escondendo o bloqueio 2.
-
-**7. Seis mutações silenciosas para acrescentar às provas**
-
-Sobrevivência por leitura, execução [nao verificado].
-
-- `noturno.py:58-62` — antecipar a negativa aos impedimentos. Produção: feriado com recusa.
-- `noturno.py:75` — retirar `fora_entrada`. Produção: entrada antecipada não tolerada, sem decisão.
-- `noturno.py:126` — retirar a exceção indenizável. Produção: L-084 com intervalo indenizável.
-- `noturno.py:132` — retirar a guarda de múltiplas jornadas com pausa por duração. Produtor dessa combinação [nao verificado].
-- `noturno.py:99` — aceitar cota superior à base. Em memória, pois a porta atual não fornece cotas externas.
-- `noturno.py:103` — somar um minuto a HE100 positiva. B11 confere apenas a parcela noturna. Em memória. `test_v3_noturno_dos_julgados.py:74-85,100`.
-
-Fila anterior preservada: pausa residual (`noturno.py:37-45`), empate de cotas (`noturno.py:88-105`), apelido indireto no selo (`test_s5b_porta_unica.py:38-44`), crédito parcial no dia anterior (`diff_calculador.py:96`) e cadastro da hora simples fora do 12x36 (`app/core/regua_cct.py:501-503`).
-
-**8. Teto**
-
-Pelo patch fornecido, produto **170/170** (162+3+5) e testes **180/180** (166+1+1+4+8). `git diff --numstat HEAD~2` falhou por ausência de repositório Git na cópia. Conferência independente [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 31/12 10:54 · sessao 1e7755ac91e7 · - · - · origem=Ronald (tmux)
-
-Meu recorte tem 101 pictogramas em 30 arquivos, dos quais 82 em 28 arquivos com uso identificado. Há 19 pontos em dois templates sem render encontrado, `app/templates/ponto/bater_ponto.html` e `app/templates/holerite/lista_dp.html` (`app/ponto/views.py:378-379`, `app/holerite/views.py:97-103`).
-
-Há 23 sinais tipográficos em 18 arquivos, dos quais um pertence ao template antigo de holerites (`app/templates/holerite/lista_dp.html:10`). Inventário detalhado, rotas e referências enviados ao agente principal.
-
-_2510 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2512 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

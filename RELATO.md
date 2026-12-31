@@ -31778,3 +31778,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 12:41 colhido CENTRAL-DE-ACAO-LISTA-F5 c67/elos_2/r.rc (12:40 rc=0): conferência de montagem do c67 verde nos dois elos, 12 de 12
 - 12:41 colhido CENTRAL-DE-ACAO-LISTA-F5 c67/selos_antes/r.rc (12:37 rc=0): selos de aviso verdes na árvore de cima do c67
 - 12:41 O280 fatias 4 e 3 aprovadas na leitura final do encaixe, bloqueia 0, fila 2 e 4; a leitura não soltou a trava da obra, que veio da fatia 5; pedido de rearme ao Ronald no topo
+- 12:43 colhido ENTRADA-DE-OBRA-1112-1620 medidas_3112/r.rc (12:43 rc=0): cinco medidas escritas; quatro rodam agora em produção, só leitura; a das fotos do uniforme fica sem medir, porque a porta de leitura não enxerga os arquivos
+- 12:45 colhido ENTRADA-DE-OBRA-1112-1620 medidas_3112/roda/r.rc (12:44 rc=0): quatro candidatos medidos em produção, nenhum chega a 10 pessoas nem mexe em dinheiro: clique seguido na Gestão de campo, 1 pessoa usou a tela; retrato, 1 pessoa esperando conta; empresa fora do conjunto, 0; aviso antes da hora no espelho, 0 de 25
+- 12:45 DECIDIDO PELA LEI ENTRADA-DE-OBRA (2): os quatro ficam na fila com o número, nenhum vira obra; a foto do uniforme com localização segue sem medida | contestável
