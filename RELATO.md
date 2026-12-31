@@ -31154,3 +31154,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:01 colhido ACABAMENTO-DO-LAUDO-3012 r_6/r.rc (01:00 rc=0) -- marco de hoje sobre o c64: código certo verde e 6 de 6 defeitos pegos, a escala de 24 horas entre eles
 - 01:01 colhido RETRATO-POR-EVENTO r_3/r.rc (01:00 rc=1) -- 18 de 18: só o defeito da hora menor saiu com o nome de teste velho na lista, e ele cai no teste da origem, como o laudo final previu
 - 01:01 na mesma r_3 do RETRATO, o grupo da Folha (1.871 testes) teve um vermelho só, a data em formato velho, curada no c63c
+- 01:03 colhido VINCULAR-UI c63c/montagem/r.rc (01:02 rc=0) -- 24 de 24 conferências dos quatro elos do c63c
+- 01:03 superado NUNCA-BATEU-NA-FOLHA construtor_1/r.rc (01:02 rc=9) -- rearmado por mim: abre depois da bateria do c63c, para o Codex não atrasar o comboio
+- 01:04 colhido CENTRAL-DE-ACAO-LISTA-F5 foto_abre3/r.rc (01:04 rc=0) -- 12 fotos, antes e depois, nas três larguras; o cartão novo repete o antigo, e a 375 o nome quebra só entre palavras
+- 01:05 leitura final do marco de hoje APROVADA (ACABAMENTO final/laudo_3.md), 0 segura; mensagem do merge corrigida. Fila: a escala de 24 horas segue com a interrogação antes da hora, como já é no ar; vai numa frase do aviso ao Ronald
+- 01:05 leitura final do Laudo refeita na árvore que sobe, APROVADA (final/laudo_2.md); mensagem corrigida em dois pontos
