@@ -1,7 +1,121 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 21:56** · publicado em **30/12/2026 21:58** (UTC-3)
+> Ultima resposta processada: **30/12/2026 22:02** · publicado em **30/12/2026 22:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 22:02 · sessao 526f49c0a36f · SMOKE-NAVEGADOR-ZUMBI-PISTA2 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED e mutantes | onde: app/core/tests/smoke_processo.py:138
+
+**Cura entregue na cópia.**
+
+| Decisão | Implementação |
+|---|---|
+| Z-1 | Tolerância de 10 segundos, reavaliada a cada volta. `smoke_processo.py:114-149` |
+| Z-2 | Falha com diagnóstico das threads. `smoke_processo.py:123-150` |
+| Z-3 | Zumbi com múltiplas threads continua vivo. `smoke_processo.py:107` |
+| Z-4 | Relógio monotônico e prazo fixo. `smoke_processo.py:141-148` |
+| Z-5 | Exceção original preservada. `smoke_processo.py:152-155` |
+
+**Linhas acrescentadas**
+
+- `app/core/tests/smoke_processo.py` — 29/30.
+- `app/core/tests/test_smoke_processo_prazo.py` — 89/90.
+- Produto — zero.
+
+**Cinco defeitos a plantar**
+
+| Mutante | Caso que o pega |
+|---|---|
+| Ignorar `ShdPnd` | (a) `test_smoke_processo_prazo.py:320` |
+| Suprimir a condição de todas as threads estarem terminando | (b), leitura ilegível e (e), linhas 325, 332 e 356 |
+| Renovar o prazo extra | (c), linha 344 |
+| Tratar desaparecimento da thread como erro | (d), linha 350 |
+| Substituir a exceção original pela da espera | (f), linha 362 |
+
+**RED:** caso (a) falhou na base e passou após a cura, em execução isolada da classe devido à ausência de `freezegun`. `test_smoke_processo_prazo.py:320` [nao verificado]
+
+Suíte, demais REDs e mutantes aguardam certificação pelo Code. [nao verificado] [nao verificado]
+
+## 30/12 22:01 · sessao 35b6fb4c9e8f · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: achado | divergencias 1 | observacoes 2 | proximo: manter leitura final no opus | onde: app/docs/CORTES.md:4043
+
+- **Divergencia:** o contrato do GPS exige leitura final no opus com APROVA-DIFF. Os cortes posteriores preservam esse rito, embora a regra geral permita Codex para mao dupla. (app/docs/CORTES.md:4043,4110,4263; CLAUDE.md:31,177).
+- Clique depois do pouso autorizado expressamente, com precedente confirmado. (app/docs/LEIS.md:101; app/docs/CORTES.md:2548).
+- Suite certificada, montagem elo a elo, deploy e reversao estao coerentes com as regras. (app/docs/CORTES.md:4077; .claude/skills/raias-e-pouso/SKILL.md:41,46,58).
+- Observacao 1: aval novo ausente do CORTES.md e anexos fisicos ausentes. Usei o texto fornecido. [nao verificado].
+- Observacao 2: diff real, classificacao e resultados das provas do c61. [nao verificado].
+
+## 30/12 22:00 · sessao 92d3ab03d540 · - · - · origem=Ronald (tmux)
+
+RESUMO: verde | divergencias 0 | observacoes 2 | proximo: registrar o aval e seguir o rito do c61 | onde: app/docs/CORTES.md:2548
+
+- O corte emenda expressamente o momento do clique exigido pela L-072. app/docs/LEIS.md:101
+- O precedente de 26/12 confirma o clique após o pouso. app/docs/CORTES.md:2548
+- A leitura final pelo Codex é compatível com o rito de mão dupla. .claude/skills/cura-e-selos/SKILL.md:55
+- A certificação, a bateria, a montagem elo a elo e o deploy seguem as regras vigentes. .claude/skills/suite-e-pistas/SKILL.md:46-48; app/docs/CORTES.md:4077; app/docs/LEIS.md:135
+- A reversão isolada é compatível com a rede prevista. CLAUDE.md:174
+- Observação 1: aval de 21:58 ausente na cópia; conferido pelo texto fornecido. [nao verificado]
+- Observação 2: classificação do diff efetivo e resultados dos portões ficam para a leitura final. [nao verificado]
+
+## 30/12 21:59 · sessao 31e8045c10a0 · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: achado | proximo: revisão pelo responsável da fábrica | onde: bin/selos_pouso.py:104
+
+A implementação e os testes permanecem pendentes [nao verificado]. Nenhum arquivo foi alterado. [nao verificado]
+
+## 30/12 21:59 · sessao 359c2013094c · VINCULAR-UI · construtor · origem=Code
+
+RESUMO: verde | proximo: Code certificar RED-CERTO e mutantes | onde: app/colaboradores/views.py:90
+
+**Passo 1 construído na cópia, sem commit.** [nao verificado]
+
+| Teto | Linhas adicionadas |
+|---|---:|
+| Produto | 188/190 |
+| Testes | 240/240 | [nao verificado]
+
+### Entrega P-1 a P-11
+
+| Item | Alteração | Referência |
+|---|---|---|
+| P-1 | Barra da casa com quatro quadros e Painel Situacional | `app/colaboradores/views.py:54` |
+| P-2 | Aplicador universal com campos e busca opt-in | `app/core/filtro.py:37`, `:216` |
+| P-3 | Contagens condicionais pelo mesmo aplicador da lista | `app/colaboradores/views.py:116`, `:131` |
+| P-4 | Filtros cumulativos, alternância, Limpar e histórico | `app/templates/colaboradores/vincular.html:77` |
+| P-5 | Sete endereços antigos preservados, inclusive interseção das marcas legadas | `app/colaboradores/views.py:94` |
+| P-6 | Projeção reutilizável dos estados de cada pessoa | `app/colaboradores/views.py:62` |
+| P-7 | Paginação de 25 pessoas, busca sem paginação e remoção da paginação concorrente | `app/colaboradores/views.py:117` |
+| P-8 | Campos na mesma linha, indicador, rolagem e SVGs | `app/templates/colaboradores/vincular.html:28`, `app/templates/core/_filtro_campos.html:156` |
+| P-9 | Renderização prevista com contexto antigo | `app/templates/colaboradores/vincular.html:25` |
+| P-10 | Carregamento em lote, com teste para 37 e 57 pessoas | `app/colaboradores/views.py:108`, `app/colaboradores/tests/test_vincular_ui_filtros.py:157` |
+| P-11 | Imports novos no topo. Diff sem migrations | `app/colaboradores/views.py:5` |
+
+### Dez defeitos a plantar
+
+Testes abaixo em `app/colaboradores/tests/test_vincular_ui_filtros.py`, salvo o indicado.
+
+| Mutante | Teste que deve detectá-lo | [nao verificado]
+|---|---|
+| Retirar `estado` da paginação | `test_busca_empresa_pagina_guardam_recorte:82` |
+| Contar antes dos demais filtros | `test_todas_pilulas_sao_condicionais:101` |
+| Acumular escolhas do quadro Vínculo | `test_um_quadro_troca_ou_apaga:116` |
+| Retirar matrícula Nexti da busca | `test_sete_enderecos_e_seis_campos:126` |
+| Ocultar Limpar quando Revisar está aceso | `test_limpar_e_voltar:142` |
+| Classificar push sozinho como Parcial | `test_app_e_definir:151` | [nao verificado]
+| Retirar prefetch dos blocos personalizados | `test_custo_fixo_com_escalas_personalizadas_distintas:157` |
+| Duplicar o botão do Painel Situacional | `test_contexto_antigo_e_situacional:173` |
+| Retirar `barra_quebra` | `test_barra_e_tabela_no_navegador:188` |
+| Retirar os leitores opcionais do contrato | `app/core/tests/test_contract_filtro_universal.py:384` |
+
+**Verificação realizada:** sintaxe Python por AST, `git diff --check` e comparação textual do caminho padrão do partial do Painel Situacional contra a BASE (`app/templates/colaboradores/partials/botao_painel_situacional.html:3`).
+
+RED na BASE, mutantes, consultas executadas, suíte e navegador nas três larguras **[nao verificado]**, conforme instrução de construção. [nao verificado]
+
+LEI-AKITA: origem=app/colaboradores/views.py:90, testemunha=core.filtro.aplicar, RED=test_vincular_ui_filtros e test_contract_filtro_universal, quem-mais-le=menu, ficha, Cadastro x Realidade, Resolver, juizes novos=0, padrao=Single Source of Truth.
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 21:56 · sessao 5b961b50c2f4 · RETRATO-POR-EVENTO · construtor · origem=Code
 
@@ -961,64 +1075,4 @@ RESUMO: achado | proximo: fechar o pedido | onde: app/ponto/services/espelho.py:
 
 PERGUNTAS DE LEI: 1
 
-## 30/12 21:35 · sessao 67004c4e1fbe · - · - · origem=Ronald (tmux)
-
-- Pedir e Recebi devem usar a porta única, com identidade própria determinada no servidor, recorte por colaborador e as travas existentes. A central conserva o recorte de postos. `app/colaboradores/services/uniformes.py:30-114`.
-- Peças, tamanhos e motivos vêm do cadastro. Os oito nomes semeados correspondem aos desenhos fornecidos. Excluir Primeira entrega da escolha pessoal. `app/colaboradores/models.py:1167-1185`, `app/colaboradores/migrations/0066_uniformes.py:8-14`.
-- Moldes de seleção única, campos grandes, proteção contra duplo envio e indicador HTMX. `app/templates/chamados/partials/_formulario_pergunta.html:39-61`, `app/templates/chamados/partials/_script_formulario_pergunta.html:145-183`, `app/templates/colaboradores/uniformes/_pedir.html:9-21`.
-- Atestado usa multipart e seletor de arquivo. Ponto, onboarding e triagem comprimem JPEG via canvas, mantendo dimensões originais. A redução efetiva de dimensões precisa ser acrescentada à nova página. `app/templates/ponto/submeter_ausencia.html:16`, `:52`, `app/templates/ponto/bater_ponto_v2.html:311-321`, `app/templates/core/onboarding.html:190-206`, `app/templates/ponto/triagem/apto.html:167-186`.
-- Câmera por getUserMedia e fallback do sistema já têm molde. Funcionamento dentro da WebView 35 [nao verificado]. `app/templates/ponto/bater_ponto_v2.html:263-305`.
-- Foto opcional validada pelo conteúdo, JPG/PNG e limite indicado no aval. Serviço já identifica MIME e restaura posição do arquivo. Falha de storage deve preservar o pedido, registrar erro e informar a pessoa. `app/ponto/services/ausencia.py:893-925`, `:349-386`, `app/api/views.py:780-788`.
-- Porta própria de foto por ID pode usar FileResponse e MIME identificado, com recorte próprio. Recusar pasta na porta geral antes da autorização staff. `app/ponto/views.py:2148-2172`, `app/core/media_protegida.py:7-17`.
-- Gaveta recebe foto acessível, confirmação com autor/data depois da última entrega e texto ao lado do campo de recusa. `app/templates/colaboradores/uniformes/_gaveta.html:1-22`.
-- Meus pedidos usa os três passos pelos carimbos existentes. Recebi é idempotente sob a trava do pedido, gravando confirmação sem repetir Entregue. `app/colaboradores/models.py:1181-1209`, `app/colaboradores/services/uniformes.py:81-114`.
-- Censo de leitores/escritores enviado ao responsável, incluindo cadastros de portas e texto pessoal. `app/core/portas.py:94`, `:486-488`, `bin/sombra_regras_pessoais.py:111`.
-
-## 30/12 21:35 · sessao e51f604594fb · - · - · origem=Ronald (tmux)
-
-- `app/colaboradores/tests/test_o122_etapa0_barra_e_a_mesma.py:216-441` — conservar 9 pílulas, 5 atalhos e comparação das 15 propriedades. Na rota real, conservar 10 pílulas e 6 atalhos no HTML. SVGs passam de 6 a 7.
-- `app/colaboradores/tests/o122_antes/painel_barra_bloco.html:22-26` e `app/colaboradores/tests/o122_antes/core/_barra_gestao.html:38` — retirar somente as medidas inline transferidas ao CSS. Recalibrar bytes em `test_o122_etapa0_barra_e_a_mesma.py:239-259`. Os dois retratos já carregam o CSS vivo.
-- `app/escala/tests/test_o122_etapa1_barra_em_tipos.py:203-211` — substituir o defeito de padding por `min-height:27px` aplicado somente ao atalho testado. A comparação deve acusar a altura.
-- `app/colaboradores/tests/test_uniformes.py:339-341` — procurar o item no último quadro, acrescentar prova do ícone, conservar número e cor.
-- `app/colaboradores/tests/test_situacional_um_montador.py:254-288` — conservar as quatro contagens no contexto e na legenda, inclusive zero.
-- `app/folha/tests/test_retrato_folha_smoke_chromium.py:84,167,451` — atualizar comentários da altura fixa. As provas de geometria, contagem e antitransbordo permanecem.
-- `app/holerite/tests/test_selo_barra_drawer.py:312-315,355,563` — conservar 7 pílulas, 4 atalhos e SVGs.
-- `app/holerite/tests/test_selo_sem_notificacao.py:285-304` — conservar contagens mínimas e tooltips.
-- `app/folha/tests/test_smoke_gestao_folha.py:308-346,961-974` — preservar PDF de 30px e demais verificações.
-- `app/folha/tests/test_retrato_raiox.py:352-360`, `test_retrato_pdf.py:276-284`, `test_o48_passo6_menu_abre_o_retrato.py:250-258`, `test_retrato_folha_legenda_na_barra.py:164-172` — conservar proteção das contagens contra classes indevidas.
-
-Guarda proposta com `HTMLParser` e limpeza de comentários já existente em `app/core/tests/test_contract_template_bem_formado.py:35-92`. Conferir atributos da própria tag e o bloco `{% with est %}` do partial. Exceções pontuais para os textos de Contas e setores em `app/templates/core/config/contas_setores.html:20,45`.
-
-Seis mutantes e orçamento enviados ao agente principal. A execução dos testes permanece [não verificado]. [nao verificado]
-
-## 30/12 21:35 · sessao c2a5c2c884c3 · - · - · origem=Ronald (tmux)
-
-**Ícone.** Os dois kernels usam `tela_do_app`, preservando a paridade e as chaves legadas. A PWA lê uma projeção compartilhada, mas mantém o próprio menu. Criar um contador de Uniformes com uma consulta `.filter(colaborador_id=colab.pk, estado='separado').count()`, isolando sua exceção com `registrar_engolido` e retorno zero. O índice parcial dos pedidos abertos já existe, e o desempenho efetivo em produção é [nao verificado]. `app/api/views_core.py:373`, `app/api/views.py:394`, `app/core/views.py:259`, `app/colaboradores/migrations/0066_uniformes.py:41`, `app/api/painel_do_app.py:84`.
-
-App 34 ignora `painel`. App 35 aceita espelho, escala, confirmar, chamados, atestados, holerites, justificar, beneficios, ferias, avisos, gestao, historico, pessoas, mapa, relatorio, telefone e ajuda. `historico` está disponível e ainda não aparece no painel. `app/docs/CORTES.md:1913`, `app/api/tests/test_painel_do_app.py:43`, `app/api/painel_do_app.py:41`.
-
-**Aviso.** FCM recebe colaborador, título, corpo, tipo, data e TTL. Retorna `ok`, `motivo`, `token_invalido`, `nao_envio_comprovado` e eventualmente `message_id`. WebPush recebe colaborador, título, corpo e URL, retornando `ok` e `motivo`. Ambos fazem chamadas de rede síncronas, sem timeout explícito na cópia. A duração máxima é [nao verificado]. `app/chamados/fcm_utils.py:49`, `app/ponto/webpush.py:24`.
-
-O holerite tenta FCM primeiro e, em toda resposta sem sucesso, tenta WebPush. Se ambos falham, preserva o motivo FCM quando disponível. Enviar pelo mesmo padrão, com URL no `data` do FCM e no argumento `url` do WebPush. `app/holerite/servicos.py:38`, `app/chamados/views_cobrar.py:109`.
-
-Usar `on_commit` para lançar um processo separado com o schema e ID do passo, conforme molde existente. Registrar falha de lançamento, exceção e resultado negativo, inclusive ausência dos dois canais. O WebPush mantém a URL na notificação, mas o toque dá foco a uma janela existente ou abre `/`. Comportamento nativo é [nao verificado]. `app/folha/porta_export.py:1471`, `app/folha/porta_export.py:1490`, `app/core/observ.py:73`, `app/static/sw.js:89`, `app/docs/CORTES.md:2010`.
-
-Estimativa de servidor nesta parte de 68 linhas de produto e 60 de testes, mais aproximadamente 12 linhas de teste PWA, [nao verificado]. [nao verificado]
-
-## 30/12 21:35 · sessao 47a6deb8c47c · - · - · origem=Ronald (tmux)
-
-Censo concluído, referências enviadas ao agente principal. Entram também Uniformes (lista e histórico), Vínculos e o Dashboard que hospeda o Painel Situacional. O catálogo de peças é gaveta sem essas classes. As duas cascas usam `hasner-ponto.css` com versionamento por manifesto. O ACABAMENTO não toca as linhas previstas para as medidas.
-
-## 30/12 21:34 · sessao 4a7da62b65b4 · - · - · origem=Ronald (tmux)
-
-- Foto validada por `tipo_real_documento`, aceitando JPG/PNG por conteúdo e até 8 MiB. Guardar em pasta exclusiva com UUID e extensão detectada, por `FileField`. A porta própria recebe apenas o ID do pedido e confere dono ou direito e recorte da central. A porta geral recusa a pasta antes do bypass de staff. `app/ponto/services/ausencia.py:886-914`, `app/core/media_protegida.py:9-17`, `app/colaboradores/views_uniformes.py:106-112`.
-- Declarar `/uniformes/foto/<int:pk>/` ou a rota de foto antes da rota genérica de ação. `app/colaboradores/urls.py:14-15`.
-- Foto gravada depois do pedido, em operação separada. Limpar somente arquivo recém-criado se a escrita falhar. `app/ponto/services/ausencia.py:349-387`.
-- Caddy serve mídia pelo X-Accel e tem caminho direto restrito a `/plano/*`. Sombra usa tmpfs, cópias excluem mídia, retenção preserva mídia e backup encontrado copia só banco. `Caddyfile:11-18,34-37`, `bin/sombra.sh:180-189`, `bin/isolamento.sh:29-30`, `bin/retencao_disco.py:35-36`, `scripts/backup_tenant.sh:10`. Backup físico e montagem em produção [nao verificado].
-- Registrar foto em `MARCADOR`, mantendo motivo em `TEXTO`. `bin/sombra_regras_pessoais.py:75-88,111`. Inventário e selos automáticos `bin/inventario_pessoal_dos_modelos.py:52-92`, `bin/sombra_mascara_pessoal.py:22-26`, `bin/sombra_selo_pessoal.py:23-48`.
-- Porta única dos três modelos mantém registro atual. `app/core/portas.py:94,486-488`, `app/colaboradores/tests/test_chokepoint_cadastro_gate.py:52-55,92-96`. Juiz de dias úteis permanece. `app/core/juizes.py:772`.
-- Novos POST aparecem no censo automático. Acrescentar prova de clique e trilha, regenerar MAPA e ARQUITETURA. `app/core/portas_da_tela.py:130-153`, `app/core/management/commands/gerar_diagrama.py:841-844,911-934`, `app/core/tests/test_selo_diagrama_do_codigo.py:305-313`.
-- Obra de arquivos concorrente prevista no `app/docs/CORTES.md:3750`, item 2. Reconciliar mudanças na porta de mídia.
-- Orçamento isolado da foto estimado em 40–60 linhas de produto e 55–75 de teste [nao verificado]. [nao verificado]
-
-_8973 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8978 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
