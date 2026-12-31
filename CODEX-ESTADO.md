@@ -1,7 +1,76 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 06:16** · publicado em **31/12/2026 06:17** (UTC-3)
+> Ultima resposta processada: **31/12/2026 06:28** · publicado em **31/12/2026 06:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 06:28 · sessao 6c566784ad83 · GESTAO-DE-CAMPO-PAGINA-UNICA-F4 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO e mutante | onde: app/templates/core/partials/_supervisores_script.html:415
+
+- **F-7:** as três linhas voltaram literalmente de `8bb6170c14`, incluindo a restauração da escolha anterior caso a releitura falhe. `app/templates/core/partials/_supervisores_script.html:415`
+- **F-8:** roteiro e expectativa originais restaurados palavra por palavra. As demais provas foram preservadas. `app/core/tests/test_smoke_supervisao_campo.py:194,754`
+
+Durante Habilitar, a tela permanece travada, a fila termina antes da gravação e `reler()` descarta respostas antigas. O HTML novo é instalado antes de `desenhar()`, preservando a escolha da pessoa habilitada. `app/templates/core/partials/_supervisores_script.html:172,253,279,286,398,403,424`
+
+**Defeito para plantar:** remover `estado.destinatario = String(feito.supervisor);` na linha 416. Deve cair `test_o_caso_de_origem_inteiro_nas_duas_larguras_e_cascas`, na linha 733 do teste. [nao verificado]
+
+**Teto conferido** por `git diff --numstat 8bb6170c14`.
+
+| Categoria | Adições | Teto |
+|---|---:|---:|
+| Produto | 30 | 45 |
+| Testes | 117 | 120 | [nao verificado]
+
+Diff entregue somente nos dois arquivos autorizados, sem commit. `git diff --check HEAD` passou. [nao verificado]
+
+RED, mutante e suíte [nao verificado]. [nao verificado]
+
+**Perguntas de lei: 0.**
+
+## 31/12 06:26 · sessao 0747882a6d1b · PLANO-DE-ESCALAS-ETAPAS-3-E-4 · construtor · origem=Code
+
+RESUMO: verde | proximo: RED-CERTO pelo Code e verificador | onde: app/escala/tests/test_o122_etapa4_quem_usa.py:40
+
+Diff entregue na cópia, sem commit. Base conferida em `3506a4a3cd3a433f932eefcca33e78f4c2c6b85e`.
+
+## Entrega e mutantes para o RED-CERTO
+
+Na tabela, os cinco testes RED pertencem a `app/escala/tests/test_o122_etapa4_quem_usa.py`.
+
+| Item | Implementação | Defeito a plantar | Teste que deve cair | [nao verificado]
+|---|---|---|---|
+| G-1 | Leitura única, com escopo e filtro. `views.py:448` | Na chamada `_pessoas_por_tipo`, trocar `filtro` por `{k: v for k, v in filtro.items() if k != 'posto'}`. | `test_RED_origem_gaveta_pdf_mesma_leitura_e_ordem:40` |
+| G-2 | Gaveta e PDF na rota existente. `views.py:474-485` | Trocar `if quem_usa and request.GET.get('formato') == 'gaveta':` por `if False:`. | RED da origem:47-48 |
+| G-3 | Grupos por posto ou escala, título e campos completos. `views.py:411-428`, `_quem_usa.html:7-14` | Trocar `por_escala = painel in ('todos', 'busca')` por `por_escala = True`. | RED da origem:50 |
+| G-4 | Ficha pela permissão `ver_cadastro`. `views.py:433`, `_quem_usa.html:12` | Trocar `tem_acao(request.user, 'ver_cadastro')` por `True`. | `test_RED_supervisor_e_porta_da_ficha:87` |
+| G-5 | Painel retirado, memória dos grupos e endereço legado preservados. `tipos_lista.html:84-136` | Apagar `document.addEventListener('DOMContentLoaded', abrirLegado);`. | `test_RED_mouse_tab_enter_esc_foco:116`, endereço legado:146 |
+| G-6 | Contador das escalas sem mãe abre a gaveta. `_tipos_resultado.html:98` | Retirar o atributo `href` de `id="uso-{{ grupo.tipo.pk }}"`. | `test_RED_todos_sem_mae_busca_e_atalho:75` |
+| G-7 | Atalho Quem usa. `views.py:522-524` | Trocar `extra={'painel': 'todos'}` por `extra={'painel': 'busca'}`. | RED de todos:78 |
+| G-8 | PDF com a ordem dos grupos, filtros por extenso e download. `views.py:427-485`, `_quem_usa.html:3` | Trocar `linhas = quem_usa['linhas']` por `linhas = list(reversed(quem_usa['linhas']))`. | RED da origem:59,65 |
+| G-9 | Clique, Tab, Enter, Esc e retorno do foco. `tipos_lista.html:103-122` | Apagar `origem.focus()` da condição de fechamento. | RED do navegador:116 |
+| G-10 | Provas do recorte, agrupamento, permissão, endereço direto e três larguras. `test_o122_etapa4_quem_usa.py:40-147` | Trocar `selecionadas = dados['encontrados'] if painel == 'busca' else pessoas` por `selecionadas = pessoas`. | RED de todos:85 |
+
+## Afirmações antigas alteradas
+
+- `test_o122_etapa2_filtro_em_tipos.py:247,301,339-340,380,410,934-940` — grupos da gaveta, seleção vazia, ausência de nomes soltos e abertura pelo contador.
+- `test_o122_etapa2_clique.py:209,211-218,221-227,237` — carregamento da gaveta, conservação dos grupos, resposta mais recente e ausência de abertura espontânea.
+- `test_o122_etapa3_barra_e_lista.py:68,129-131` — busca sem abertura automática e clique que abre a gaveta.
+- `test_o122_etapa1_barra_em_tipos.py:65,69,153` — ajuste adicional necessário pelo G-7. Três atalhos, três ícones e dez elementos medidos. A comparação de estilo do wizard permanece.
+
+## Teto conferido
+
+| Categoria | Entradas | Teto |
+|---|---:|---:|
+| Produto, quatro arquivos | 117 | 150 |
+| Testes existentes | 53 | | [nao verificado]
+| Teste G-10 novo | 147 | | [nao verificado]
+| **Testes, total** | **200** | **200** | [nao verificado]
+
+Contagem por `git diff --numstat` contra a base, incluindo os dois arquivos novos.
+
+**Pendente de certificação:** RED, mutantes, execução em Chromium, PDF efetivamente extraído e suíte [nao verificado]. Conferência estática do Python e `git diff --check` concluída. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 06:16 · sessao bd7052456ad4 · O280 · verificador · origem=Code
 
@@ -1533,203 +1602,4 @@ O roteiro `test_vincular_ui_gaveta.py` ficou com 196 linhas e comprimento máxim
 
 RED, mutantes executados, suite e navegador [nao verificado]. [nao verificado]
 
-## 31/12 04:52 · sessao dfcb5a8504e6 · PILULA-UMA-MEDIDA · censo · origem=Code
-
-RESUMO: verde | proximo: Ronald escolher o primeiro bloco | onde: app/templates/base.html:125
-
-## 1. Universo das telas
-
-Encontrei **23 destinos no menu central da equipe**, dos quais 20 entram neste censo.
-
-- Sete entradas diretas. `app/templates/base.html:126-209`
-- Quatro em Cadastros. `app/templates/base.html:220-223`
-- Dez em Gestão. `app/templates/base.html:238-251`
-- Duas em Ajuda. `app/templates/base.html:268-269`
-
-A contagem considera todos os destinos possíveis. Folha e Holerites dependem de permissão. Auditoria depende do perfil. `app/templates/base.html:137,196,247`
-
-As três telas modelo ficam fora dos blocos:
-
-| Nome no menu | Endereço | Template |
-|---|---|---|
-| Painel | `/` | `app/templates/core/dashboard2.html:99` |
-| Chamados | `/chamados/painel/` | Central de Atendimento, `app/templates/chamados/painel_gestao.html:13` |
-| Ausências | `/ponto/ausencias/` | `app/templates/ponto/ausencias.html:31` |
-
-Há ainda **Trocar senha**, em Minha conta. Registrei essa tela à parte. Pautas e o assistente abrem um painel sobre a página. Sair redireciona para a entrada do sistema. `app/templates/base.html:278-316`; `app/core/views.py:91`
-
-## 2. As seis medidas da casa
-
-| Medida | Referência |
-|---|---|
-| Barra | Quadros brancos, folga 6 por 10, canto 8, borda `#e2e8f0`. `app/templates/core/_barra_gestao.html:64-68` |
-| Pílula e atalho | Letra 11, peso 600, altura mínima 26, folga lateral 10. `app/static/css/hasner-ponto.css:550` |
-| Campo de filtro | Letra 12, folga 5 por 8, canto 6, borda `#cbd5e1`. `app/static/css/hasner-ponto.css:342-348` |
-| Tabela | Letra 11, linha 28, folga 2 por 6, cabeçalho `#f4f7fc`. `app/static/css/hasner-ponto.css:427-465` |
-| Título | Letra 18, peso 600, margem inferior 4, cor `#1a1a2e`. `app/static/css/hasner-ponto.css:35,298` |
-| Azul | `#0078d4`, pela regra comum. `app/static/css/hasner-ponto.css:18,304,380` |
-
-## 3. Censo das 20 telas
-
-Os números de tamanho estão em pixels. Uma medida escrita diretamente na tela também entra como divergência, mesmo quando coincide com a medida da casa, conforme a origem única exigida pela lei. `app/docs/LEIS-UI.md:224-228`
-
-**✦ Opus** indica uma tela cujo template pertence a Ponto, Folha ou Holerite, conforme o critério do pedido.
-
-### Entradas diretas
-
-| Tela, endereço e template | Barra | Pílula e atalho | Campo de filtro | Tabela | Título | Azul |
-|---|---|---|---|---|---|---|
-| **Folha ✦** `/folha/gestao/` — `app/templates/folha/gestao.html:14` | igual `folha/_gestao_barra.html:10` | Barra igual. Filtros ativos com folga 2 por 8. Contadores de motivos em botões comuns. `core/_filtro_ativos.html:13`; `folha/_gestao_lista.html:12-14` | Folga 4 por 8 ou 4 por 6, altura 30. `core/_filtro_campos.html:46,60,76,145`; `folha/_gestao_empresa.html:5` | Letra 12 nos dois modos. Cabeçalho do modo por motivos dentro do corpo da tabela. `folha/_gestao_lista.html:22-25`; `folha/_gestao_colunas.html:62` | Margem 8 acima e 12 abaixo. `folha/gestao.html:14` | Links dos nomes `#1e40af`. `folha/_gestao_lista.html:35-36` |
-| **Vínculos** `/colaboradores/vincular/` — `app/templates/colaboradores/vincular.html:24` | igual `colaboradores/partials/_vinculo_barra.html:2` | igual `colaboradores/partials/_vinculo_barra.html:2-3` | Busca e empresa com folga 4 por 8 e altura 30. `core/_filtro_campos.html:145,160` | Nome, posto e escala com letra 13. Cabeçalhos fixos ainda mudam de cor ao passar o mouse. `colaboradores/partials/vinculo_row.html:10,20,29`; `colaboradores/vincular.html:58-59`; `app/static/css/hasner-ponto.css:469` | igual `colaboradores/vincular.html:24` | Paginação com azul `#0078d4` escrito à mão. `colaboradores/partials/vinculos_tabela.html:13,18` |
-| **Relatórios** `/relatorios/` — `app/templates/relatorios/index.html:96` | não tem `relatorios/index.html:100` | Atalhos de navegação em cartões. Folga 18, canto 12, letra 13. `relatorios/index.html:102-110` | não tem `relatorios/index.html:100` | não tem `relatorios/index.html:100` | igual `relatorios/index.html:96` | não tem botão principal azul. Links de avisos em amarelo e cinza. `relatorios/index.html:130-131` |
-| **Inteligência Operacional** `/inteligencia/` — `app/templates/inteligencia/index.html:9` | Quadros próprios, canto 10, folga 5 por 10, borda superior 3. `inteligencia/index.html:73-85` | Contadores com número 15 e rótulo 9. `inteligencia/index.html:75-76` | Listas com folga 6 por 10. Datas 5 por 8. Canto 8, borda `#e2e8f0`. `inteligencia/index.html:18,24,31,34` | Na janela de detalhes, tabela própria, letra 11, cabeçalho `#f8fafc`, folga 4 por 12. `inteligencia/index.html:236-237,304` | Letra 17, peso 700, cor `#1a3a6b`, margem zero. `inteligencia/index.html:9` | Links com `#0078d4` escrito à mão. Botão Filtrar declara `#1a3a6b`, mas recebe o azul comum pela regra de envio. `inteligencia/index.html:36,62,315`; `app/static/css/hasner-ponto.css:380` |
-| **Auditoria do sistema** `/auditoria/` — `app/templates/core/log_auditoria.html:9` | não tem `core/log_auditoria.html:7-14` | não tem `core/log_auditoria.html:7-14` | Borda própria `rgba(0,90,160,0.14)`. `core/log_auditoria.html:16-36`; `app/static/css/hasner-ponto.css:31` | igual `core/log_auditoria.html:42` | Letra 16, peso 700, margem zero. `core/log_auditoria.html:9` | igual `core/log_auditoria.html:37` |
-
-### Cadastros
-
-| Tela, endereço e template | Barra | Pílula e atalho | Campo de filtro | Tabela | Título | Azul |
-|---|---|---|---|---|---|---|
-| **Colaboradores** `/colaboradores/` — `app/templates/colaboradores/lista.html:21` | não tem `colaboradores/lista.html:19-30` | não tem `colaboradores/lista.html:19-30` | Canto 8, borda `#e2e8f0`. `colaboradores/lista.html:35-43`; `core/_filtro_praca.html:6` | Nome, cargo, empresa, posto e admissão com letra 12. `colaboradores/partials/_lista_tabela.html:19-28,42` | Texto comum de letra 14, peso 700, cor `#0f172a`. `colaboradores/lista.html:21` | igual `colaboradores/lista.html:22,50` |
-| **Postos** `/colaboradores/postos/` — `app/templates/colaboradores/postos.html:25` | não tem `colaboradores/postos.html:23-30` | não tem `colaboradores/postos.html:23-30` | Borda `#e2e8f0`, busca com canto 999. `colaboradores/postos.html:32-44`; `core/_filtro_praca.html:6` | Letra 12 em várias colunas. Cabeçalho próprio `#fafbfc`. `colaboradores/partials/_postos_tabela.html:16-20`; `app/static/css/ui-table.css:27-34` | Texto comum de letra 14, peso 700. `colaboradores/postos.html:25` | igual `colaboradores/postos.html:26` |
-| **Empresas** `/colaboradores/empresas/` — `app/templates/colaboradores/empresas.html:7` | não tem `colaboradores/empresas.html:6-14` | não tem `colaboradores/empresas.html:6-14` | não tem `colaboradores/empresas.html:6-15` | Medidas comuns. Cabeçalho mostra mão e realce sem ordenar. `colaboradores/empresas.html:15-24`; `app/static/css/hasner-ponto.css:466-469`; `app/static/js/hasner-table.js:201-202` | igual `colaboradores/empresas.html:7` | Botão principal e Editar iguais. Voltar usa `#0C447C`. `colaboradores/empresas.html:8,42`; `core/_voltar.html:6` |
-| **Praças** `/colaboradores/pracas/` — `app/templates/colaboradores/pracas.html:7` | não tem `colaboradores/pracas.html:6-14` | não tem `colaboradores/pracas.html:6-14` | não tem `colaboradores/pracas.html:6-15` | Mesmo problema de cabeçalho de Empresas. `colaboradores/pracas.html:15-22`; `app/static/css/hasner-ponto.css:466-469`; `app/static/js/hasner-table.js:201-202` | igual `colaboradores/pracas.html:7` | Botão principal e Editar iguais. Voltar usa `#0C447C`. `colaboradores/pracas.html:8,32`; `core/_voltar.html:6` |
-
-### Gestão
-
-| Tela, endereço e template | Barra | Pílula e atalho | Campo de filtro | Tabela | Título | Azul |
-|---|---|---|---|---|---|---|
-| **Justificativas ✦** `/ponto/justificativa/fila/` — `app/templates/ponto/fila_justificativas.html:39` | Faixa própria com folga 6 por 12. `ponto/fila_justificativas.html:10` | Cinco cartões, folga 3 por 6, canto 8, número 15 e rótulo 10. `ponto/fila_justificativas.html:11-14,40-59` | Busca 6 por 12, canto 999. Lista com canto 8. Borda `#e2e8f0`. `ponto/fila_justificativas.html:67,69` | Medidas comuns. Coluna de seleção fixa ainda recebe realce ao passar o mouse. `ponto/fila_justificativas.html:86-88`; `app/static/css/hasner-ponto.css:469` | Falta título visível. Existe somente o título da aba do navegador. `ponto/fila_justificativas.html:2,34-40` | não tem botão principal azul. Ações de aprovação e rejeição com cores de sentido. `ponto/fila_justificativas.html:76-77` |
-| **Turnos Abertos ✦** `/ponto/turnos-abertos/` — `app/templates/ponto/turnos_abertos.html:31` | Faixa própria, sem os quadros da casa. `ponto/turnos_abertos.html:10,16` | Folga 4 por 14, borda 2. Contadores acima com folga 3 por 10. `ponto/turnos_abertos.html:17,36,40` | não tem campo de filtro. Filtra pelos contadores. `ponto/turnos_abertos.html:46-56` | Nome, empresa, posto, entrada e tempo com letra 12. `ponto/turnos_abertos.html:81-87` | Texto comum, letra 14, peso 700. `ponto/turnos_abertos.html:31` | não tem botão principal azul. `ponto/turnos_abertos.html:42-56` |
-| **Offline ✦** `/ponto/offline-pendentes/` — `app/templates/ponto/batidas_offline_pendentes.html:9` | Três cartões próprios, folga 10 por 14. `ponto/batidas_offline_pendentes.html:16-27` | Número 22, rótulo 10. `ponto/batidas_offline_pendentes.html:18-19` | não tem `ponto/batidas_offline_pendentes.html:15-31` | Folga das células 9 por 12, nome com letra 12. `ponto/batidas_offline_pendentes.html:55-59,66,103` | igual `ponto/batidas_offline_pendentes.html:9` | Aprovar igual. Link Ver no mapa usa `#2563eb`. `ponto/batidas_offline_pendentes.html:98,109` |
-| **Férias** `/ferias/` — `app/templates/ferias/lista.html:6` | Fileira própria de sete contadores. `ferias/lista.html:13-21` | Folga 4 por 10, número 15, rótulo 11. `ferias/_kpi_chip.html:2-4` | Folga 4 por 8. Datas 4 por 6. `ferias/lista.html:28-43` | Tabela própria. Cabeçalho `#f1f5f9`, folga 6 por 8. Células com folga 4 por 8. `ferias/_tabela_ferias.html:1-5,25-29` | Letra 15, peso 700, cor `#0f172a`, margem zero. `ferias/lista.html:6` | Férias em lote usa `#1a3a5c`. `ferias/lista.html:8` |
-| **Solicitações VA/VT** `/colaboradores/beneficios/solicitacoes/` — `app/templates/colaboradores/fila_solicitacoes_beneficio.html:9` | Fileira própria de quatro contadores. `colaboradores/fila_solicitacoes_beneficio.html:17-35` | Folga 6 por 14, canto 8, letra 12. `colaboradores/fila_solicitacoes_beneficio.html:20-32` | não tem campo de filtro. `colaboradores/fila_solicitacoes_beneficio.html:17-35` | Letra 12 no nome e na descrição. Cabeçalhos mostram mão e realce sem ordenar. `colaboradores/fila_solicitacoes_beneficio.html:39-45,55,65`; `app/static/js/hasner-table.js:201-202` | igual `colaboradores/fila_solicitacoes_beneficio.html:9` | Voltar usa `#0C447C`. `colaboradores/fila_solicitacoes_beneficio.html:4`; `core/_voltar.html:6` |
-| **Benefícios VA/VT** `/colaboradores/beneficios/` — `app/templates/colaboradores/beneficios_lista.html:6` | Fileira própria de cinco contadores. `colaboradores/beneficios_lista.html:16-22` | Folga 4 por 10, números com letra 13 ou 15. `colaboradores/beneficios_lista.html:17-21` | Folga 4 por 8. `colaboradores/beneficios_lista.html:29-56` | Tabela própria. Cabeçalho `#f1f5f9`, folga 6 por 8. Células com folga 4 por 8. `colaboradores/_tabela_beneficios.html:1-5,25-30` | Letra 15, peso 700, cor `#0f172a`, margem zero. `colaboradores/beneficios_lista.html:6` | igual `colaboradores/beneficios_lista.html:10` |
-| **Comunicados** `/comunicados/console/` — `app/templates/comunicados/console.html:9` | não tem `comunicados/console.html:4-12` | não tem `comunicados/console.html:4-12` | Busca de pessoas com letra 13, folga 8, canto 8. Seleção com folga 9. `comunicados/console.html:75-76,91-92`; `app/static/css/hasner-ponto.css:315` | Tabela própria, letra 13, folga do cabeçalho 6 e da primeira célula 8 por 6. `comunicados/console.html:116-120` | Título secundário, letra 20, margem inferior 14. `comunicados/console.html:9` | Link Voltar com `#0078d4` escrito à mão. Publicar declara `#2f57a4`, mas recebe o azul comum pela regra de envio. `comunicados/console.html:5,81`; `app/static/css/hasner-ponto.css:380` |
-| **Holerites ✦** `/holerite/` — `app/templates/holerite/matriz_dp.html:11` | igual `holerite/_barra_holerite.html:7` | igual `holerite/_barra_holerite.html:7` | Valores iguais, escritos diretamente na tela. `holerite/matriz_dp.html:31` | Matriz própria, sem cabeçalho, espaço vertical entre linhas 6, nome da empresa com letra 12. `holerite/matriz_dp.html:61-67` | Margem inferior 12. `holerite/matriz_dp.html:11` | não tem botão principal azul. `holerite/matriz_dp.html:43-45` |
-| **Configurações** `/configuracoes/` — `app/templates/core/config/hub.html:5` | não tem `core/config/hub.html:5-11` | Atalhos de navegação em botões comuns, letra 12,5, folga 6 por 14, canto 8. `core/config/hub.html:13-18`; `app/static/css/hasner-ponto.css:350-358` | não tem `core/config/hub.html:7-73` | não tem `core/config/hub.html:7-73` | Letra 16, peso 700, cor `#0f172a`, margem inferior de 1,5 vezes a letra-base. `core/config/hub.html:5` | não tem botão principal azul. `core/config/hub.html:13-18` |
-
-### Ajuda
-
-| Tela, endereço e template | Barra | Pílula e atalho | Campo de filtro | Tabela | Título | Azul |
-|---|---|---|---|---|---|---|
-| **Glossário Trabalhista** `/glossario/` — `app/templates/core/glossario.html:9` | não tem `core/glossario.html:5-15` | não tem `core/glossario.html:5-15` | não tem `core/glossario.html:9-18` | não tem `core/glossario.html:18-46` | Peso 700, pela classe de negrito. `core/glossario.html:9`; `app/static/css/hasner-ponto.css:535` | Voltar usa `#0C447C`. `core/glossario.html:5`; `core/_voltar.html:6` |
-| **Manual do Administrador** `/manual/` — `app/templates/core/manual.html:68` | não tem `core/manual.html:40-68` | Exemplos didáticos de pílulas com folga 2 por 8 e altura sem mínimo definido. `core/manual.html:279-282` | não tem `core/manual.html:40-62` | Tabelas próprias. Letra de 0,8 vez a letra-base. Cabeçalho `#f1f5f9`, borda `#cbd5e1`. `core/manual.html:26-29` | Letra de 1,6 vez a letra-base, peso 700, cor `#0f172a`. `core/manual.html:13` | Link do Glossário com `#0078d4` escrito à mão. `core/manual.html:362` |
-
-Nos quadros acima, os arquivos de aparência sem o prefixo `app/` são relativos a `app/templates/`.
-
-### Minha conta — registro adicional
-
-| Tela, endereço e template | Barra | Pílula e atalho | Campo de filtro | Tabela | Título | Azul |
-|---|---|---|---|---|---|---|
-| **Trocar senha** `/trocar-senha/` — `app/templates/core/trocar_senha.html:14` | não tem | não tem | não tem | não tem | Peso 700. `core/trocar_senha.html:14`; `app/static/css/hasner-ponto.css:535` | Botão principal igual. Voltar usa `#0C447C`. `core/trocar_senha.html:9,75`; `core/_voltar.html:6` |
-
-A mesma tela de troca de senha atende outras condições de acesso. Uma eventual mudança exige conferir esse compartilhamento. `app/core/views.py:333-342`
-
-## 4. Quantas telas estão fora por medida
-
-Contagem das divergências registradas nas **20 telas do menu central**, conforme os arquivos e linhas dos quadros anteriores.
-
-| Medida | Telas fora | Observação |
-|---|---:|---|
-| Barra | **7** | Fileiras e quadros próprios de contadores. |
-| Pílula e atalho | **11** | Oito telas de gestão, duas de navegação e uma com exemplos didáticos. |
-| Campo de filtro | **11** | Inclui Holerites, que repete os valores corretos diretamente no template. |
-| Tabela | **16** | Inclui diferenças pequenas em tabelas da casa e tabelas inteiramente próprias. |
-| Título | **14** | Inclui Justificativas, que precisa de título visível. |
-| Azul | **11** | Sete divergências nas próprias telas e quatro adicionais pelo componente Voltar. |
-
-Se o alcance das pílulas ficar restrito às peças de gestão, são oito telas. Se o componente Voltar conservar sua cor própria, são sete telas com divergência no azul. `core/_voltar.html:6`; `relatorios/index.html:102-110`; `core/config/hub.html:13-18`; `core/manual.html:279-282`
-
-## 5. Blocos propostos
-
-Estimativas de linhas de produto são preliminares e não foram verificadas por construção. `[nao verificado]`
-
-| Bloco | Telas | Razão | Linhas estimadas |
-|---|---|---|---:|
-| **1 — Mais simples** | Empresas, Praças, Glossário, Configurações, Relatórios | Predominam títulos e cabeçalhos. `colaboradores/empresas.html:7-24`; `core/config/hub.html:5`; `relatorios/index.html:96` | 15–35 |
-| **2 — Listas comuns** | Colaboradores, Postos, Auditoria, Vínculos, Solicitações VA/VT | Já usam a tabela da casa, com diferenças de letra, filtro e alguns contadores. `colaboradores/lista.html:33-57`; `core/log_auditoria.html:16-42`; `colaboradores/vincular.html:52` | 45–85 |
-| **3 — Filas com contadores** | Justificativas ✦, Turnos Abertos ✦, Offline ✦, Férias, Benefícios VA/VT | Há contadores próprios e tabelas que precisam receber as medidas comuns. `ponto/fila_justificativas.html:10-14`; `ponto/turnos_abertos.html:16-23`; `ferias/_kpi_chip.html:2` | 85–135 |
-| **4 — Estruturas especiais** | Folha ✦, Holerites ✦, Inteligência Operacional, Comunicados, Manual | Há duas apresentações da Folha, matriz de holerites, janela de detalhes e tabelas próprias. `folha/_gestao_lista.html:2-25`; `holerite/matriz_dp.html:61-67`; `inteligencia/index.html:236`; `core/manual.html:26` | 90–160 |
-
-**Minha escolha para começar seria o bloco 1.** Empresas e Praças exigem mudanças pequenas, e os títulos das outras telas têm origem fácil de localizar. Os blocos 3 e 4 podem ultrapassar o teto de 100 linhas do aval. `[nao verificado]`
-
-## 6. O que ficou sem verificação
-
-- Medidas efetivamente exibidas no navegador a 1920 e a 1366, inclusive alturas reais das linhas. `[nao verificado]`
-- Quais destinos aparecem para cada pessoa da equipe em produção. `[nao verificado]`
-- Telas secundárias abertas por gavetas, cartões e atalhos internos. O censo cobriu os destinos do menu e as peças diretamente usadas por eles. `[nao verificado]`
-- Correspondência independente da cópia com o hash informado, pois não há metadados Git acessíveis. `[nao verificado]`
-
-A lei já consta da cópia como L13, com a lista de telas aprovadas vazia. `app/docs/LEIS-UI.md:216-228`
-
-PERGUNTAS DE LEI: 0
-
-## 31/12 04:49 · sessao f0fdb5407e79 · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 1 | proximo: corrigir a paginacao e completar as entregas do aval | onde: app/templates/colaboradores/partials/painel_situacional.html:78
-
-## Bloqueios
-
-**B1 — A chegada de um lote com a aba Saúde escondida desregula a paginação.**
-
-Ao abrir Disponibilidade ou Pendências, Saúde fica com `display:none`. Se chegar um lote nesse momento, o paginador mede a aba e o cabeçalho com altura e posição zeradas, mas utiliza a altura do contêiner visível. Calcula uma capacidade incorreta, podendo alterar a página do gestor. Voltar à Saúde não dispara nova paginação. O teste novo só exercita a aba visível. [nao verificado]
-
-`app/templates/colaboradores/partials/painel_situacional.html:78`, `:118`, `:140`, `:256`, `app/core/tests/test_modelo_da_casa.py:111`.
-
-**B2 — A guarda da L13 não executa as provas a partir da lista.**
-
-A lista é lida por um `SimpleTestCase` que apenas verifica se os métodos indicados existem e são chamáveis. Os três testes de navegador rodam independentemente dela. A inclusão de uma tela com referência a um método de outra tela passaria pela guarda. [nao verificado]
-
-`app/core/tests/test_modelo_da_casa.py:21`, `:27`, `:81`, `:141`.
-
-**B3 — Falta a entrega do item (6) do aval.**
-
-O diff fornecido não entrega o registro das demais telas do menu e suas diferenças em relação às seis medidas. A L13 registra somente as três telas do modelo. Eventual entrega separada desse levantamento [nao verificado].
-
-`app/docs/LEIS-UI.md:216`, x_2, item (6).
-
-## Conferência dos nove itens
-
-**1. As seis medidas.** Barra, pílulas, campos, tabela principal, título e azul principal têm as origens determinadas pelo aval. A Central conserva sua cópia autorizada da barra. `app/templates/core/_barra_gestao.html:64`, `app/static/css/hasner-ponto.css:18`, `:298`, `:342`, `:427`, `:550`, `app/templates/chamados/painel_gestao.html:41`.
-
-**2. Ausências.** Comparação com a base fornecida, considerando `U` como a query do universo:
-
-| Contador | Destino preservado | Cor por sentido |
-|---|---|---|
-| Todos | U + efeito atual | Cinza |
-| Pendente | U + status=pendente + efeito atual | Amarelo |
-| Aprovada | U + status=aprovada + efeito atual | Verde | [nao verificado]
-| Rejeitada | U + status=rejeitada + efeito atual | Vermelho |
-| Abona | U + efeito=abona + status atual | Verde | [nao verificado]
-| Desconta | U + efeito=desconta + status atual | Vermelho |
-| Suprime | U + efeito=suprime + status atual | Cinza |
-
-Os sete preservam rótulos, números, seleção, ordem dos parâmetros e as três dicas. A contagem facetada permanece vinculada ao mesmo universo da lista. `app/ponto/views.py:2255`, `:2320`, `:2363`.
-
-Empresa e praça não integram o universo de Ausências na base. A busca textual continua local, sem participação no contador. Datas, registro, colaborador e tipo continuam preservados. `app/ponto/views.py:2255`, `app/templates/ponto/ausencias.html:43`, `:67`.
-
-As sete pílulas são âncoras nativas com `href`, permitindo teclado e abertura em nova aba. A execução no navegador [nao verificado]. `app/templates/core/_barra_gestao.html:69`.
-
-**3. Barra da casa.** Os ramos antigos preservam textualmente sua emissão, inclusive Resolver, ícones e cores bloqueio, neutro e roxo. A opção nova afeta a pílula comum quando solicitada com endereço. O retrato O122 não foi alterado no x_1. Igualdade byte a byte executada [nao verificado]. `app/templates/core/_barra_gestao.html:69`, `app/colaboradores/tests/test_o122_etapa0_barra_e_a_mesma.py:522`.
-
-**4. Painel.** A tabela divide as medidas da casa e não recebe `.hx-table`. A ordem do servidor, a carga inicial de 30, os lotes de 100 e o rótulo permanecem. Há correção da medição quando a primeira linha está escondida, porém permanece B1 quando toda a aba está escondida. `app/static/css/hasner-ponto.css:427`, `app/static/js/hasner-table.js:361`, `app/colaboradores/views.py:3052`, `:3125`, `:3146`, `app/templates/colaboradores/partials/painel_situacional.html:78`, `:151`, `:286`.
-
-**5. Título.** Entra somente no ramo `is_staff` da inicial. A inicial comum do colaborador usa outro template. As gavetas conservam seu cabeçalho anterior. Ausência de nova rolagem a 1366 [nao verificado]. `app/templates/core/dashboard2.html:75`, `:99`, `app/core/views.py:281`, `app/templates/colaboradores/partials/botao_painel_situacional.html:27`.
-
-**6. Central.** O diff modifica exclusivamente os quatro campos autorizados. O cartão por pessoa permanece intacto. A subida prévia da fatia exigida pelo aval [nao verificado]. `app/templates/chamados/painel_gestao.html:147`, `:176`, `:189`, `:199`, `:263`.
-
-**7. Trava.** L13 contém a frase exigida, lista vazia e referências às medidas sem copiar seus valores. Os testes detectam lista ausente e nome desconhecido. A ligação entre lista e execução da prova tem o bloqueio B2. `app/docs/LEIS-UI.md:216`, `app/core/tests/test_modelo_da_casa.py:141`.
-
-**8. Proibido e Pronto.** O x_1 não apresenta alterações no PDF, menu, aplicativo, motor, migrations ou arquivos JavaScript. Os dois testes antigos de Ausências tiveram suas formas de localizar os contadores adaptadas. Restam B1–B3, além das pendências expressamente excluídas desta verificação. `app/core/tests/test_smoke_clique_ausencia_efeito.py:48`, `app/ponto/tests/test_ausencia_efeito_pelo_estado.py:57`.
-
-O teto informado em x_4 é de 86 linhas de produto e 151 de teste, dentro do aval. A cópia não contém metadados Git acessíveis, portanto a contagem independente e o hash [nao verificado]. [nao verificado]
-
-**9. Quem mais lê.** Central, Vincular e Painel Operacional usam a mesma gaveta. Os lotes reutilizam o mesmo template de linha. As novas classes CSS aparecem somente nas telas autorizadas. Não identifiquei alteração adicional nas demais consumidoras da barra. `app/templates/chamados/painel_gestao.html:111`, `app/templates/colaboradores/vincular.html:25`, `app/templates/core/painel_operacional.html:139`, `app/templates/colaboradores/partials/_ps_lote.html:11`, `app/templates/core/_barra_gestao.html:69`.
-
-## Fila
-
-**F1 — Medidas locais preexistentes fora das peças autorizadas.** Permanecem o azul literal no mês de Ausências, no fio da Central e no link da antiga gaveta de batida, além das medidas próprias da lista detalhada da Central. Devem integrar o levantamento das próximas telas e peças, respeitando a limitação do aval atual. `app/templates/ponto/ausencias.html:33`, `app/templates/chamados/painel_gestao.html:281`, `app/templates/chamados/partials/_lista_chamados.html:18`, `app/templates/core/dashboard2.html:254`.
-
-PERGUNTAS DE LEI: 0
-
-_9103 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9105 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

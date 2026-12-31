@@ -31402,3 +31402,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:18 PUXADA O280 fatia 3 (construtor_f3g, 4 e 14), PILULA-UMA-MEDIDA fatia 2 (construtor_m5, 3 e 15) e VINCULAR-UI passo 2 (construtor_p2c, até 120 e 240) -> armadas, entram quando uma das duas vagas abrir
 - 06:23 O280 fatia 4: laudo_f4s APROVOU a árvore 87cffebfd, com 141 linhas de teste num teto de 140; o encaixe foi refeito com 140 (813f3aceef) e a leitura final curta reabriu em q_f4t
 - 06:23 PILULA fatia 1 (fb6033a061, árvore e5b155812): mypy, import tardio, trava e ruff verdes; leitura final aberta em q_p1. Topo novo do c65: f8f9f838b8, cinco elos: NUNCA, PLANO passo 1, O280 fatia 4, PILULA fatia 1, TROCA
+- 06:26 O280 fatia 4: leitura final APROVADA (final/laudo_f4t.md, árvore 2b5600e1e, bloqueia 0, fila 1), 147 de 165 e 140 de 140; o pouso espera a prova do dinheiro f34 com 4 de 4 iguais e o tempo da batida medido
