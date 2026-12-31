@@ -1,7 +1,104 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 05:18** · publicado em **31/12/2026 05:22** (UTC-3)
+> Ultima resposta processada: **31/12/2026 05:27** · publicado em **31/12/2026 05:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 05:27 · sessao 3b454e847d72 · PLANO-DE-ESCALAS-ETAPAS-3-E-4 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 2 | proximo: corrigir passo 1 e verificar novamente | onde: app/escala/views.py:169
+
+### Bloqueios
+
+**B1 — O supervisor recebe uma contagem de vínculos fora do seu recorte.**
+
+A anotação conta vínculos ativos, históricos e filhas do catálogo inteiro. A mensagem com esse número é entregue no `title` da linha. O supervisor de posto não podia obter essa mensagem pela ação Excluir, pois sua permissão de edição é recusada. O teste novo transforma essa exposição em comportamento esperado. [nao verificado]
+
+- `app/escala/views.py:156`, `:169`, `:433`
+- `app/templates/escala/_tipos_resultado.html:8`
+- `app/colaboradores/mixins.py:360`, `:383`
+- `app/escala/tests/test_o122_etapa3_barra_e_lista.py:95`
+
+Contraria o Proibido e o Pronto do aval, `app/docs/CORTES.md:4145`, `:4146`.
+
+**B2 — Uma afirmação de teste foi afrouxada.** [nao verificado]
+
+O teste que conferia `afetados_carga == 0` também quando a busca não encontrava pessoas passou a conferir esse atributo somente quando `ids` contém pessoas. A retirada da linha da lista é autorizada. A retirada da prova sobre o cálculo dos afetados não foi autorizada. [nao verificado]
+
+- `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:1106`
+- `app/docs/CORTES.md:4143`
+
+### Conferência dos dez pontos
+
+**1. Caso de origem e números da barra.** Correto na leitura do código.
+
+- Abertura em Em uso, escala vazia ausente. `app/escala/views.py:116`, `:345`
+- Clique em 6x1, três pessoas. Escolha do posto A, duas pessoas. Clique no contador, painel com as duas. `app/escala/views.py:290`, `:343`, `:425`
+- Cada alternativa é calculada sobre as mesmas candidatas, substituindo somente sua própria dimensão. Praça, posto, carga e busca permanecem cumulativos. `app/escala/views.py:349`, `:392`
+- Os quatro modelos particionam as pessoas do recorte, inclusive ciclos legados classificados em Outros. `app/escala/views.py:344`, `:396`
+
+Execução no navegador e comparação com as 577 pessoas da medida de produção [nao verificado].
+
+**2. Outros leitores.** O JSON conserva as pessoas e o total com endereço antigo, sem filtro ou com `so_em_uso=1`. Um modelo explícito restringe o resultado conforme o aval. `uso=sem` devolve zero pessoas. `app/escala/views.py:293`, `:343`, `:505`, `:513`
+
+O wizard não chama diretamente `_pessoas_por_tipo` nas portas examinadas. `app/escala/views_wizard.py:83`, `:123`, `:245`. Outro consumidor indireto [nao verificado].
+
+**3. Excluir.** As cinco recusas conservam ordem e frases do diff anterior: sistema, raiz, ativos, histórico e filhas. Os dois `Count` e o `Exists` representam as mesmas referências globais consultadas anteriormente. `app/escala/views.py:156`, `:164`, `:541`, `app/escala/models.py:1130`, `:1133`
+
+Há mudança na presença da lixeira:
+
+- Pode desaparecer para o supervisor quando uma referência anteriormente invisível impede a exclusão. `app/escala/views.py:156`
+- Passa a aparecer também no aviso de hierarquia para uma escala excluível. `app/templates/escala/_tipos_resultado.html:99`
+
+A ação preserva a confirmação da casa. `app/templates/escala/_tipos_resultado.html:9`
+
+**4. Supervisor.** A população, os nomes, os postos e os contadores de pessoas continuam sujeitos ao recorte anterior. O problema está na informação adicional das travas do Excluir, conforme B1. `app/escala/escopo.py:8`, `:18`, `app/escala/views.py:242`, `:256`, `:392`
+
+**5. Endereços antigos.** O endereço sem filtro e antigos favoritos com `so_em_uso=0` passam a mostrar Em uso. É consequência do novo padrão autorizado. `app/escala/views.py:116`, `app/docs/CORTES.md:4132`
+
+- Configurações continua apontando para a lista. `app/templates/core/config/hub.html:51`
+- Resolver mantém suas portas de vínculo e folgas. `app/chamados/views_resolver.py:112`, `:115`
+- Cadastro x realidade aponta diretamente para o wizard do template. Sua entrada independe do filtro da lista. `app/escala/services/cadastro_realidade.py:814`, `:877`
+
+Favoritos efetivamente gravados pelos usuários [nao verificado].
+
+**6. Criar, editar e copiar.** O retorno para raiz e filha regulares funciona pelo código, inclusive com zero pessoas. O destaque abre o grupo e a recuperação do estado local não o fecha na carga inicial. `app/escala/views.py:382`, `:431`, `:519`, `app/templates/escala/tipos_lista.html:84`
+
+O sucesso permanece disponível como mensagem persistida e toast. As recusas conservam suas portas. `app/core/respostas.py:179`, `:184`, `app/templates/base.html:328`, `app/escala/views_wizard.py:136`
+
+**7. Consultas.** Nenhuma consulta nova por pessoa ou escala foi identificada no diff. A anotação integra a consulta do catálogo, os blocos continuam pré-carregados e os contadores são calculados em memória. `app/escala/views.py:156`, `:387`, `:418`
+
+Os tetos anteriores continuam exigidos pelos testes. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:828`. Quantidade efetiva de consultas [nao verificado].
+
+**8. Escape de `attrs`.** As pílulas usam `format_html`, com valores provenientes dos modelos, usos e URLs definidos no servidor. Os nomes e postos passam pelo escape do template. `app/escala/views.py:103`, `:398`, `app/templates/escala/_tipos_resultado.html:102`
+
+**9. Proibido, Pronto e teto.**
+
+| Exigência | Verificação |
+|---|---|
+| Criar, mudar, arquivar ou excluir escala por programa | Nenhuma operação nova no diff x_1 |
+| Wizard e cópia limitados à volta | Cumprido, `app/escala/views_wizard.py:159`, `app/escala/views.py:533` |
+| Preservar recusas do Excluir | Cumprido, `app/escala/views.py:164` |
+| Preservar quem aparece para quem | Bloqueio B1 |
+| Preservar conta de pessoas | Cumprido no código, `app/escala/views.py:252`, `:343` |
+| Migration, ponto, folha ou motor | Nenhum arquivo desses caminhos no diff x_1 |
+| Consulta dentro de laço | Nenhuma nova identificada, `app/escala/views.py:387` |
+
+As duas entregas futuras que precisavam somente de registro já constam no backlog. `app/docs/BACKLOG.md:3034`, `:3035`
+
+**Teto confere pelo diff fornecido:** 158/170 linhas de produto e 220/220 linhas de teste. A comparação independente com a base Git ficou [nao verificado], pois a cópia disponibilizada não contém metadados Git. [nao verificado]
+
+**10. Testes alterados.** As demais alterações examinadas correspondem à nova barra, à abertura em Em uso, à busca explícita, à ausência das linhas filtradas, aos SVGs e ao novo retorno. `app/escala/tests/test_o122_etapa1_barra_em_tipos.py:65`, `:94`, `:153`, `app/escala/tests/test_o122_etapa2_clique.py:224`, `app/escala/tests/test_ui_editar_raiz.py:128`, `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:375`, `:453`, `:711`
+
+A exceção é B2.
+
+### Fila
+
+1. Escala sem caminho até uma raiz recebe âncora `filho-row-`, mas o aviso usa `tipo-inalcancavel-` e não aplica o destaque. Ocorrência desse cadastro em produção [nao verificado]. `app/escala/views.py:519`, `app/templates/escala/_tipos_resultado.html:95`
+2. A mensagem de sucesso persistida pelo wizard pode receber o estilo vermelho do aviso inline, embora o toast preserve o tipo sucesso. `app/core/respostas.py:184`, `app/templates/escala/tipos_lista.html:66`, `app/templates/base.html:328`
+
+Pista, fotos, suíte inteira e aviso de produção permanecem [nao verificado], fora da contagem dos bloqueios. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 05:18 · sessao b8c8ca74eb86 · PLANO-DE-ESCALAS-ETAPAS-3-E-4 · construtor · origem=Code
 
@@ -1470,31 +1567,4 @@ O rito proposto confere com as regras. `app/docs/CORTES.md:4087,4428`, `.claude/
 
 Os 71 continuam protegidos pelo ! do Ronald. `app/docs/CORTES.md:4431-4432`
 
-## 31/12 02:03 · sessao 73e82845d875 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: sessão executar os dois censos | onde: app/chamados/services/painel.py:476
-
-- **Z-1.** O cartão localiza o mesmo botão por `.hx-resumo-grid`. O restante do atributo permanece idêntico. `app/templates/chamados/partials/_lista_resumo.html:61`
-- **Z-2.** A atribuição de `verbo` segue exatamente o código solicitado. `app/chamados/services/painel.py:476`
-- **Z-3.** Total, ordem e rótulos preservados. `app/chamados/services/painel.py:492`, `:502`, `:523`, `:539`
-
-**Prova de equivalência** (`painel.py:476–480`)
-
-| Caso | Verbo antes → depois | `continue` antes → depois |
-|---|---|---|
-| Vivo no mapa com verbo | valor → valor | não → não |
-| Vivo no mapa sem verbo | `None` → `None` | não → não |
-| Vivo fora do mapa | — | sim → sim |
-| Encerrado no mapa | `None` → `None` | não → não |
-| Encerrado fora do mapa | `None` → `None` | não → não |
-
-**Mutantes para o Code**
-
-- Restaurar `firstElementChild` em `_lista_resumo.html:61`. Deve reproduzir o primeiro RED de x_2.
-- Restaurar as três linhas originais de `painel.py:476`. Deve reproduzir o segundo RED de x_2.
-
-**Entrega:** 6 linhas adicionadas, 4 removidas, exclusivamente nos dois arquivos. `git diff --check` passou. Nenhum teste alterado. Sem commit. [nao verificado]
-
-Resultado dos censos e execução dos mutantes [nao verificado], conforme instrução de execução pela sessão.
-
-_9091 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9092 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
