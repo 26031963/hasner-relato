@@ -1,7 +1,249 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 15:04** · publicado em **31/12/2026 15:06** (UTC-3)
+> Ultima resposta processada: **31/12/2026 15:10** · publicado em **31/12/2026 15:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 15:10 · sessao 7a83e5d38b33 · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED-CERTO | onde: app/ponto/calculador/intrajornada.py:35
+
+**Cura entregue**
+
+- **I-1:** piso zero implica intervalo devido zero. `app/ponto/calculador/intrajornada.py:35`.
+- **I-2:** B01 cobre ambas as escalas com cadastro de 60 minutos, preservando os quatro casos existentes. `app/ponto/tests/test_v3_intrajornada_julgada.py:55-57`.
+
+**Teto conferido — `git diff --numstat HEAD`**
+
+| Arquivo | Entram | Saem |
+|---|---:|---:|
+| `intrajornada.py:35` | 1 | 1 |
+| `test_v3_intrajornada_julgada.py:55-57` | 3 | 3 |
+
+Saldo líquido zero.
+
+**Mutantes propostos para a linha 35**
+
+Trecho vigente: `if trabalho and piso else 0`.
+
+1. Trocar por `if trabalho else 0`. B01 deve falhar nas duas escalas.
+2. Trocar por `if trabalho and (piso or not c.vinculo.tipo_escala.intervalo_indenizavel) else 0`. B01 deve falhar na escala não marcada.
+
+Ambos detectáveis pela asserção em `app/ponto/tests/test_v3_intrajornada_julgada.py:57`. Execução dos mutantes e RED [nao verificado], conforme reservado ao Code.
+
+Utilizado o x_1 fornecido no brief. Arquivo local ausente. Suíte não executada, conforme solicitado. Diff sem commit. [nao verificado]
+
+## 31/12 15:10 · sessao e5df3183b007 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
+
+RESUMO: cabe | estimativa 70/70 linhas de produto e 130/130 de teste [nao verificado] | proximo: abrir o RED sobre a peça 2 publicada | onde: app/chamados/services/painel.py:113
+
+A leitura foi feita sobre a cópia indicada. Os dois anexos foram lidos pelo texto fornecido. Seus arquivos e a confirmação independente do HEAD estão [nao verificado].
+
+## A. Censo do recorte
+
+| Leitor | Mudança necessária |
+|---|---|
+| Entrada da Central | `painel_gestao` recebe `supervisor_id` e repassa ao contexto. `app/chamados/views.py:855` |
+| Consulta comum | `montar_qs_filtrado` aplica o recorte pelo posto da ficha do colaborador. `app/chamados/services/painel.py:113` |
+| Universo vivo | `qs_vivos` aceita e repassa o novo filtro. `app/chamados/services/painel.py:135` |
+| Fila | `qs_na_fila` repassa o filtro ao universo vivo. `app/chamados/services/painel.py:158` |
+| Lista por pessoa | `_ctx_resumo` recebe os chamados já recortados e publica `f_supervisor`. `app/chamados/services/painel.py:469,540` |
+| Detalhada | `montar_contexto_painel` recorta antes da ordenação e paginação, e publica `f_supervisor`. `app/chamados/services/painel.py:200,361,456` |
+| Contadores de estados | Herdam o queryset comum. `app/chamados/services/painel.py:218` |
+| Pílulas | A partição recebe o queryset recortado. `app/chamados/services/painel.py:236` |
+| Mensagens | A contagem de pessoas não lidas herda a partição recortada. `app/chamados/services/painel.py:237` |
+| Equipe, resoluções humanas e automáticas | Herdam o queryset comum, pelas janelas de resolução. `app/chamados/services/painel.py:261,270,293` |
+| Equipe, validações | `_valid_base` precisa receber expressamente o mesmo recorte através de `disputa__colaborador`. Hoje tem filtro próprio de empresa e praça. `app/chamados/services/painel.py:278–283` |
+| Placar vivo, navegador | `atualizarPlacar` acrescenta `supervisor_id` aos campos lidos de `#filtros-efetivos`. `app/templates/chamados/painel_gestao.html:344,352` |
+| Placar vivo, servidor | `placar_json` acrescenta o supervisor à tupla `filtros` e à chamada de contexto. `app/chamados/views.py:969,1015` |
+| Marca de mudança, ETag | O supervisor entra na tupla que já alimenta o hash. Convém incluir também os postos efetivos, para distinguir redistribuição de postos no mesmo intervalo de tempo. `app/chamados/services/painel.py:79,91` |
+| Gravado, página inteira | Acrescentar `f_supervisor` ao `not any(...)` que autoriza ler o gravado de Equipe. `app/chamados/services/painel.py:246` |
+| Gravado, placar | A nova posição em `filtros` faz `_sem_filtro` ficar falso quando houver supervisor escolhido. `app/chamados/views.py:996` |
+| Paginação por pessoa | Acrescentar supervisor aos dois `href` e aos dois `hx-get`, com valor codificado para URL. `app/templates/chamados/partials/_lista_resumo.html:12,17` |
+| Paginação Detalhada | Mesma alteração. `app/templates/chamados/partials/_paginacao_chamados.html:6,11` |
+| Recorte efetivo | Acrescentar `data-supervisor_id` e `supervisor_id` em `data-volta-filtros-pagina`, nos dois modos. `app/templates/chamados/partials/_lista_resumo.html:2,4` e `app/templates/chamados/partials/_lista_chamados.html:2,4` |
+| Volta de contexto | Já mistura os parâmetros publicados pela lista. Receberá o novo campo automaticamente. `app/templates/core/_posicao_volta.html:65–66` |
+| Memória de Mensagens | `chaveLista` ganha supervisor para trocar a memória de pessoas retidas quando muda o recorte. `app/templates/chamados/painel_gestao.html:298–299` |
+| Pessoas retidas | A interseção com os grupos já recortados impede que um ID de outro supervisor volte à lista. `app/chamados/services/painel.py:352,505–508` |
+| Contador ao abrir o fio | `recorteMensagens` envia `fio_supervisor_id`. `_resp_modal_full` recebe e passa ao contexto `so_mensagens=True`. `app/templates/chamados/painel_gestao.html:301,555` e `app/chamados/views.py:1050–1053` |
+| Cobrar TODOS, navegador | `cobrarMassa` acrescenta `supervisor_id` ao corpo comum da prévia e do envio. `app/templates/chamados/painel_gestao.html:62,67,79` |
+| Cobrar TODOS, servidor | `cobrar_massa` acrescenta o sexto valor aos filtros da Central. A prévia assina esse recorte e o envio reaplica a consulta. `app/chamados/views_cobrar.py:163,167,174,235–236` |
+| Arquivar em lote | `arquivar_lote` recebe o supervisor no POST e repassa à consulta comum. `app/chamados/views_arquivar.py:135–142` |
+| Busca, pedidos da lista | O `hx-include` canônico ganha `#f-supervisor`. `filtrosDaTela` já lê esse atributo da Busca. `app/templates/chamados/painel_gestao.html:151,454–460` |
+| Troca Detalhada/Resumo, etiqueta e Limpar | Herdam `filtrosDaTela` ou `pedirLista`. `app/templates/chamados/painel_gestao.html:438,703,709` |
+
+**O gravado do sistema inteiro** nasce em `lavrar_badge_navbar`, que chama o contexto sem filtros e grava `PlacarNavbar.payload_placar`. A peça 3 só restringe seus dois leitores na Central. `app/core/management/commands/lavrar_badge_navbar.py:40–42,93`.
+
+O Raio-X continua com sua conta de aceite por empresa, conforme a exclusão do aval. `app/chamados/services/painel.py:316` e `app/chamados/services/verbos.py:287`.
+
+## B. A conta única
+
+Proposta de `recorte_supervisor(valor)` em `app/colaboradores/services/estrutura.py`, junto de `donos_dos_postos` e `recorte_gestao_campo`. `app/colaboradores/services/estrutura.py:242,441`.
+
+| Valor recebido | Resultado da função |
+|---|---|
+| Vazio | Sem restrição, zero consultas. |
+| ID válido | Conjunto dos postos cujo dono efetivo tem aquele ID. |
+| `sem` | Conjunto dos postos ativos com dono, usado como exclusão. |
+| ID desconhecido, sem postos ou torto | Conjunto vazio, usado como inclusão. |
+
+A fonte para os conjuntos é `donos_dos_postos`, que já exige posto ativo, vínculo ativo, exclui dono desligado e resolve vínculos concorrentes pelo maior PK. `app/colaboradores/services/estrutura.py:242–257`.
+
+**Custo estimado:** uma consulta para obter o mapa de donos, passando os IDs candidatos como subconsulta, à maneira do leitor móvel existente. Zero consultas para valor ausente ou sintaticamente inválido. `app/colaboradores/services/estrutura.py:248,446–449`.
+
+A partir do conjunto:
+
+- Supervisor escolhido: `Colaborador.objects.filter(posto_id__in=postos)`.
+- Sem supervisor: `Colaborador.objects.exclude(posto_id__in=postos_com_dono)`. Inclui posto nulo, posto sem dono e posto inativo, pois nenhum deles aparece entre as chaves do mapa. `app/colaboradores/models.py:324` e `app/colaboradores/services/estrutura.py:242–257`.
+- Usar os IDs desses colaboradores como subconsulta para chamados e validações. Materializar o recorte uma vez por requisição, inclusive quando o placar precisa do ETag. `app/chamados/services/painel.py:200,278–283` e `app/chamados/views.py:976`.
+
+**A armadilha da praça:** `if f_praca.isdigit()` ignora o valor torto e deixa a consulta sem esse filtro, tanto nos chamados quanto nas validações. O supervisor precisa distinguir ausência de valor inválido. `app/chamados/services/painel.py:129–130,282–283`.
+
+Preservar o valor inválido na tela, nos pedidos e nas URLs para que uma troca de página ou de pílula continue devolvendo zero pessoas. `app/templates/chamados/partials/_lista_resumo.html:2,12,17`.
+
+## C. As pessoas do campo
+
+`supervisores(postos_e_donos(), com_equipe=False, com_situacao=False)` é a chamada apropriada na abertura da página inteira.
+
+| Leitura | Consultas estimadas |
+|---|---:|
+| Postos ativos | 1 — `app/core/views_supervisao_campo.py:26–30` |
+| Donos dos postos | 1 — `app/core/views_supervisao_campo.py:31` |
+| Ligações vivas de Campo e usuário | 1 — `app/core/views_supervisao_campo.py:66` |
+| Motivos para receber postos | 1 — `app/colaboradores/services/estrutura.py:458–459` |
+| Afastamentos, quando solicitados | 1 — `app/core/views_supervisao_campo.py:76` |
+| Férias, quando solicitadas | 1 — `app/core/views_supervisao_campo.py:77` |
+
+Total estimado de **4 consultas sem situação e 6 com situação**, podendo cair em universos vazios. Medição executada [nao verificado].
+
+Dispensar equipe e situação elimina trabalho que o campo não exibe. A função ainda calcula motivos, mesmo com essas opções desligadas. `app/core/views_supervisao_campo.py:44–77`.
+
+A lista deve aproveitar todos os nomes devolvidos por `supervisores`, ordenados por nome. A rota `lista` da gaveta tem permissão própria e exclui destinos com motivo de recusa. `app/core/views_supervisao_campo.py:56–90,111–119`.
+
+**Quem abre a Central recebe os nomes**, inclusive sem direito à Gestão de campo. A função de leitura não recebe usuário nem consulta permissões. A autorização da Central continua em `_is_gestor`. `app/core/views_supervisao_campo.py:56` e `app/chamados/views.py:53,848–852`.
+
+Carregar as opções depois do retorno antecipado HTMX mantém esse custo fora das trocas da lista. `app/chamados/views.py:870–874`.
+
+## D. A tela
+
+- Opção `fu.mostrar_supervisor`, desligada por ausência, na peça de filtro, com uma definição do campo. `app/templates/core/_filtro_campos.html:26,73`.
+- Na ordem da peça 2, inserir Supervisor entre Praça e Urgência. Usar `id="f-supervisor"`, `name="supervisor_id"`, `autocomplete="off"` e título pequeno. `app/docs/CORTES.md:4594–4596` e `app/templates/chamados/painel_gestao.html:199`.
+- Opções vazia, `sem` e IDs dos colaboradores devolvidos por `supervisores`. Para valor ausente das opções, acrescentar a opção selecionada **Supervisor fora da lista**, com o valor recebido preservado. `app/core/views_supervisao_campo.py:56–90`.
+- Pessoa com conta de Campo ativa e zero postos continua aparecendo pelo nome. Escolhê-la devolve lista vazia. `app/core/views_supervisao_campo.py:67–72`.
+- A opção desligada deve preservar inclusive os espaços e quebras de linha dos outros usos do componente. `app/docs/CORTES.md:4594`.
+
+**Grade desktop estimada**
+
+| Largura | Gaveta fechada | Gaveta aberta |
+|---|---|---|
+| 1920 | Cinco campos e ações na mesma linha | Cerca de 1448 px antes das margens, pode quebrar em duas linhas |
+| 1366 | Cinco campos, ações podendo quebrar | Cerca de 894 px antes das margens, duas linhas previstas |
+
+O desconto da gaveta é 472 px no painel esquerdo. `app/templates/chamados/painel_gestao.html:272,542,599`. A peça 2 já permite quebra nos espaços menores e mede a altura superior. `app/docs/CORTES.md:4597`. A grade final e suas larguras reais estão [nao verificado], pois a peça 2 ainda está em construção.
+
+## E. Botão Resolver
+
+Em `abrirResolver`, acrescentar `f-supervisor` à lista literal da linha 669. O laço já usa o nome do campo para substituir ou retirar o parâmetro no endereço da Central. `history.replaceState` efetiva a volta na linha 675. `app/templates/chamados/painel_gestao.html:669–675`.
+
+O endereço de destino da Resolver continua sendo montado separadamente, pelas linhas 676–684, sem receber supervisor. `app/templates/chamados/painel_gestao.html:676`.
+
+## F. Testes [nao verificado]
+
+| Arquivo | Afirmação que ganha o supervisor |
+|---|---|
+| `app/chamados/tests/test_contract_filtros_painel.py:25–27` | Nono ID no canônico, sexto campo no placar. Cobrir a publicação nos dois modos, linha 67. |
+| `app/chamados/tests/test_central_rapida.py:72,81` | Novos recortes no gabarito das pílulas e chamada de Mensagens. |
+| `app/chamados/tests/test_central_rapida.py:176,185` | Retenção pelo supervisor e `fio_supervisor_id`. |
+| `app/chamados/tests/test_central_rapida.py:263` | Acrescentar `f-supervisor` ao conjunto lido por Cobrar TODOS. |
+| `app/chamados/tests/test_e5b_cobrar_massa.py:124,140` | Sexto campo `supervisor_id` no corpo esperado, na prévia e confirmação. |
+| `app/chamados/tests/test_smoke_central_limpa.py:411,451` | Supervisor no endereço de troca de modo e conjunto permitido do placar. |
+| `app/chamados/tests/test_smoke_central_abre_resolver.py:19,62,72–74` | Trocar A por B antes da resposta, verificar B na volta e ausência no destino. |
+| `app/core/tests/test_contract_filtro_universal.py:290,350` | Provar ausência do campo nas telas antigas e funcionamento da opção ligada. |
+| `app/core/tests/test_modelo_da_casa.py:87` | Prova da Central passa a medir cinco campos na peça. |
+| `app/chamados/tests/test_f4_arquivar_lote.py:39` | Lote respeita supervisor e idade, inclusive recorte vazio. |
+| `app/chamados/tests/test_selo_cadeia_placar.py:60,90` | ETag de A difere de B e muda quando muda seu conjunto de postos. |
+| `app/core/tests/test_selo_placar_lavrado.py:99,135` | Supervisor ligado recomputa e estreita o resultado. |
+
+O `core/filtro.py` não precisa ganhar outro aplicador. O corte da peça 2 adota só a peça visual e mantém a consulta própria da Central. `app/docs/CORTES.md:4594` e `app/core/filtro.py:34–36,68`.
+
+**Teto de consultas a conferir**
+
+- `app/chamados/tests/test_central_rapida.py:101` — 85 na página cheia, 65 no HTMX, além da igualdade entre tamanhos de frota. Previsão de +4 na página sem supervisor e +1 nos leitores com recorte.
+- `app/chamados/tests/test_central_rapida.py:186,191` — diferença atual de quatro consultas em Mensagens. Com supervisor, previsão de cinco.
+- `app/core/tests/test_selo_performance.py:118,145,153` — tetos de 36 para placar, 54 para Central e 92 para modal.
+- `app/chamados/tests/test_selo_cadeia_placar.py:72` — conservar as duas consultas do marcador sem filtro.
+- `app/chamados/tests/test_selo_teto_placar.py:46` — teto de 45. Acrescentar medição do caminho filtrado.
+- `app/core/tests/test_supervisao_campo.py:428` — precedente para provar consultas constantes por posto e supervisor.
+
+## G. Quatro contraexemplos
+
+1. Pessoa sem posto, outra em posto solto e outra em posto inativo com vínculo antigo. As três entram em `sem`. `app/colaboradores/models.py:324` e `app/colaboradores/services/estrutura.py:248`.
+2. Posto com dois vínculos ativos históricos para A e B. Vale o dono devolvido pela autoridade, inclusive seu desempate. `app/colaboradores/services/estrutura.py:245–257`.
+3. ID torto ou supervisor com conta ativa e zero postos. Lista, pílulas, Equipe, prévia e lote devolvem zero. O caso da praça malformada evidencia o defeito a evitar. `app/chamados/services/painel.py:129,282`.
+4. Escolher A, abrir Mensagens, trocar para B e clicar Resolver antes da resposta. Os retidos de A saem do recorte e a volta guarda B. `app/templates/chamados/painel_gestao.html:298,669` e `app/chamados/services/painel.py:508`.
+
+## H. Teto estimado
+
+São linhas acrescentadas ou substituídas, estimadas antes da construção [nao verificado].
+
+| Produto | Linhas |
+|---|---:|
+| `app/colaboradores/services/estrutura.py:242` | 11 |
+| `app/chamados/services/painel.py:113` | 18 |
+| `app/chamados/views.py:855` | 12 |
+| `app/chamados/views_cobrar.py:163` | 3 |
+| `app/chamados/views_arquivar.py:135` | 1 |
+| `app/templates/core/_filtro_campos.html:26` | 11 |
+| Peça 2, ajuste do include canônico em Busca | 1 |
+| `app/templates/chamados/painel_gestao.html:62` | 5 |
+| `app/templates/chamados/partials/_lista_resumo.html:2` | 4 |
+| `app/templates/chamados/partials/_lista_chamados.html:2` | 2 |
+| `app/templates/chamados/partials/_paginacao_chamados.html:6` | 2 |
+| **Total** | **70/70** |
+
+Testes estimados nos arquivos do item F, na ordem em que aparecem, agrupando Central Rápida: 4 + 34 + 18 + 8 + 10 + 6 + 2 + 10 + 13 + 6 = 111. Mais 19 nas provas de navegador e combinações da peça 2. **130/130** [nao verificado]. [nao verificado]
+
+Cabe no limite, sem folga. A estimativa pressupõe que a peça 2 concentre o `hx-include` em uma configuração compartilhada. Se mantiver quatro cópias literais, a conta sobe para pelo menos 73 linhas [nao verificado]. O excesso precisa voltar ao Ronald.
+
+## I. Obras em voo e leis
+
+- Peça 2 toca diretamente `_filtro_campos.html`, `painel_gestao.html`, `views.py`, os contratos de filtros e Central Rápida. O quadro Equipe entra nessa mesma peça. `app/docs/CORTES.md:4594–4601,4739`.
+- Vincular, peça 2, reutilizará a grade de uma linha, com Posto. Supervisor precisa permanecer uma opção desligada nessa tela. `app/docs/CORTES.md:4648,4658`.
+- Modelo da casa modifica a prova dos campos da Central. A peça 3 deve partir do teste já emendado. `app/docs/CORTES.md:4558,4601`.
+- Conversa em um segundo pode coincidir em `modal_fio_colaborador`. Seu diff em construção está [nao verificado]. `app/docs/CORTES.md:4513,4735`.
+
+**Divergências e limites:** a L6 prevê um contrato universal, porém o corte da peça 2 autoriza expressamente os nomes e o aplicador próprios da Central. `app/docs/LEIS-UI.md:68` e `app/docs/CORTES.md:4594`. Nenhuma divergência de lei encontrada. Equipe hoje aplica busca e urgência às resoluções, enquanto as validações aplicam empresa e praça. Acrescentar supervisor preservando essa diferença existente. `app/chamados/services/painel.py:200,261,278–283`.
+
+LEI-AKITA: origem=app/colaboradores/services/estrutura.py:242, testemunha=app/chamados/services/painel.py:113, RED=app/chamados/tests/test_central_rapida.py:66, quem-mais-le=item A, juízes novos=0, padrão=Single Source of Truth.
+
+PERGUNTAS DE LEI: 0
+
+## 31/12 15:09 · sessao c2793834746f · UNIFORMES · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 6 | proximo: registro e dossie | onde: CLAUDE.md:29 [nao verificado]
+
+(1) Verde. `primeira_entrega` já existe no modelo e na migration original. A exclusão do celular está na porta de escrita e foi expressamente emendada. app/colaboradores/models.py:1183, app/colaboradores/services/uniformes.py:34,78.
+
+(2) Verde. Agrupar a apresentação preservando pedidos, contadores e ordem respeita a L1. app/docs/LEIS-UI.md:12, app/colaboradores/services/uniformes.py:248.
+Obs. 1 — A paginação atual corta por linha. Existe precedente da tabela `hx-table-modelo` sem paginação automática. Se tocar no JS comum, exige clique do Ronald nas duas cascas. app/static/js/hasner-table.js:304, app/docs/CORTES.md:4557, .claude/skills/front-ui/SKILL.md:15.
+
+(3) Verde. A autoria continua identificada na origem, com alteração de apresentação autorizada. app/colaboradores/services/uniformes.py:220, app/docs/CORTES.md:4538.
+
+(4) Verde. A medida pequena já existe. O feedback de envio continua obrigatório pela L5. app/static/css/hasner-ponto.css:405, app/docs/LEIS-UI.md:56.
+
+(5) Verde. Respeita o filtro universal e o botão PDF da casa. app/docs/LEIS-UI.md:68,95.
+Obs. 2 — Conferir a atualização do PDF ao filtrar e limpar, inclusive na troca da faixa por HTMX. app/templates/core/_filtro_universal.html:7, app/colaboradores/tests/test_smoke_uniformes.py:168.
+
+(6) Verde. Segue a mesma porta de Voltar do Vincular e da Central. app/templates/colaboradores/vincular.html:22, app/templates/chamados/painel_gestao.html:11.
+Obs. 3 — Preservar a origem durante filtros e ações. app/core/respostas.py:38, app/colaboradores/views_uniformes.py:117.
+
+EMENDA — Verde. Os três cortes foram localizados e as alterações estão delimitadas. Nenhuma contradição interna encontrada. app/docs/CORTES.md:3844,4348,4538.
+Obs. 4 — A pílula permanece no quadro Atalhos, conforme o corte posterior. app/docs/CORTES.md:4373.
+
+ENTRADA — Verde. A exceção abaixo de dez colaboradores foi expressamente autorizada por Ronald. CLAUDE.md:270. [nao verificado]
+Obs. 5 — Os números de produção foram informados no anexo, sem confirmação independente. [nao verificado]
+
+TETO — Verde. Há limite de linhas e voltas. Os dois testes nominados correspondem às mudanças autorizadas. CLAUDE.md:280, app/colaboradores/tests/test_uniformes_pessoa.py:52,94.
+Obs. 6 — Caber nas 70 linhas de produto e 120 de teste ainda precisa ser demonstrado. [nao verificado] [nao verificado]
 
 ## 31/12 15:04 · sessao 9b9c34e3fefe · O280 · verificador · origem=Code
 
@@ -1705,141 +1947,4 @@ O dado fornecido relata zero ocorrências da combinação de extra declarada, au
 
 PERGUNTAS DE LEI: 2
 
-## 31/12 14:19 · sessao 3920d3025c0f · - · - · origem=Ronald (tmux)
-
-### F9-6 — PERGUNTA DE LEI
-
-A L-035 e a L-036 decidem a conversão do noturno conforme o regime. A carga semanal e suas deduções estão no corte da EC141. Nenhuma candidata determina expressamente a unidade do excedente semanal. `app/docs/LEIS.md:85–86,998,1042`, `app/docs/CORTES.md:2442,2446`.
-
-- Situação. Quem trabalha à noite ultrapassa o limite semanal pela duração do relógio ou pela duração legal da hora noturna?
-- Relógio: 2.640 − 2.520 = 120 minutos.
-- Legal: 2.640 − 720 + 720 × 8/7 − 2.520 = 222,857 minutos.
-- Recomendo a segunda opção onde incidir a redução legal. Medir pessoas e semanas com diferença entre as duas contas, descontando HE diária na mesma unidade. Ocorrências [nao verificado].
-
-### F9-7 — PERGUNTA DE LEI
-
-A L-085 fixa o dia da jornada. O corte de 02/10 diz que a HE conhecida se ancora “no fim da jornada de CADA PERIODO”. Não determina a distribuição do excedente semanal entre períodos. `app/docs/LEIS.md:119`, `app/docs/PROMPTS.md:344`, `app/docs/CORTES.md:2446`.
-
-- Situação. Quando sobra hora extra na semana, quais horas efetivamente trabalhadas recebem essa remuneração?
-- B17, atribuição cronológica: 120 minutos de HE, zero noturnos adicionais.
-- Proporcional: 120 minutos de HE, dos quais 120 × 720/2.640 = 32,727 noturnos.
-- Recomendo atribuição cronológica aos trechos elegíveis ainda sem pagamento. Medir semanas com excedente residual e mistura de trabalho diurno e noturno. Ocorrências [nao verificado].
-
-### F9-8 — PERGUNTA DE LEI
-
-A L-039 decide a falta. A L-088 distingue falta de furo. A L-091 decide o regime pela geometria da escala. O corte da suspensão diz “perde o DSR da semana”. A EC141 estabelece duas folgas semanais, sem fixar a quantidade de repousos remunerados perdidos em uma falta. `app/docs/LEIS.md:89,122,126`, `app/docs/CORTES.md:662,692,2442`.
-
-- Situação. Quando uma pessoa com dois dias de descanso falta injustificadamente, perde a remuneração de um ou dos dois?
-- B13, ambos: perda ilustrativa de 1.008 minutos e reflexo zero.
-- Um: perda ilustrativa de 504 minutos e reflexo de 60/4 = 15 minutos no restante.
-- Recomendo perder um até haver fundamento escrito para os dois. Medir pessoas com duas folgas na semana, falta decidida ou suspensão sem cobertura. Ocorrências [nao verificado].
-
-### F9-9 — PERGUNTA DE LEI
-
-As datas previstas já têm juiz, `EscalaColaborador.eh_dia_trabalho`, que lê a célula ou a aritmética do vínculo. A folga lançada possui juiz próprio. Nenhum deles determina se um repouso trabalhado continua contado no multiplicador do reflexo. `app/core/juizes.py:193,213`, `app/escala/models.py:1336–1363`, `app/docs/LEIS.md:74–75,120`, `app/docs/CORTES.md:2442,3859`.
-
-- Situação. Ao trabalhar em um dos dois dias de descanso, a pessoa recebe reflexo das extras por um ou pelos dois descansos?
-- B07, admitindo base de 120: 120/6 × 1 = 20 ou 120/6 × 2 = 40 minutos.
-- Recomendo contar repousos reconhecidos efetivamente gozados. Medir pessoas com trabalho em alguma das duas folgas e eventual compensação comprovada. Ocorrências [nao verificado]. Dúvida sobre a existência da compensação é cadastro.
-
-### F9-10 — PERGUNTA DE LEI
-
-O corte do abono diz “O descanso semanal ja segue a cobertura”. O catálogo informa que o dia abonado conta como cumprido. A regra 51-A decide a exclusão da dobra, enquanto F12 prova a conta com cinco dias trabalhados. Nenhum resolve expressamente o divisor com um dia abonado inteiro. `app/docs/CORTES.md:3359,3859`, `app/ponto/catalogo/ausencias.py:9–19`, `app/ponto/tests/test_o280_bateria_da_lei.py:1596–1628`.
-
-- Situação. Um dia abonado sem trabalho entra na divisão usada para calcular o reflexo das extras?
-- B14: 60/4 × 2 = 30 ou 60/5 × 2 = 24 minutos.
-- Recomendo quatro dias efetivamente trabalhados. Medir semanas com HE, abono integral e repousos preservados. Ocorrências [nao verificado].
-
-### F9-11 — PERGUNTA DE LEI
-
-A L-026 recorta a competência. A L-095 fixa a autoridade da lavra. A lacuna de base, divisor e arredondamento do primeiro DSR horista já está documentada. O aval posterior manda CMP-09/10/11 ficar fora do TXT. Isso resolve sua emissão, sem determinar o cálculo interno. `app/docs/LEIS.md:77,115`, `app/docs/FILA.md:34–36`, `app/docs/PROMPTS.md:3170`.
-
-- Situação. Quem começou a trabalhar no meio da semana recebe o primeiro repouso pela média dos dias desde a admissão ou pela semana inteira?
-- B12: 1.584/3 × 2 = 1.056 ou 1.584/5 × 2 = 633,6 minutos.
-- Recomendo dias do vínculo. Medir admissões de horistas no meio da semana e publicar ambas as contas. Ocorrências [nao verificado].
-
-### F9-12 — DECIDIDO PELA LEI PARCIAL-NAO-E-DIA, L-039 e L-088
-
-“ausencia aprovada de tipo atraso ou saida_antecipada nunca vira dia de falta nem minuto de falta”. O caso B20 registra seis minutos de pontualidade, zero falta e nenhuma perda **por falta**. A L-091 determina o regime pela geometria, sem alargar as hipóteses de falta. `app/docs/CORTES.md:4190–4194`, `app/docs/LEIS.md:89,122,126`, `app/ponto/catalogo/ausencias.py:9–19`.
-
-### F9-13 — PERGUNTA DE LEI
-
-A REGRA-51-A exclui expressamente a dobra do feriado. A L-095 enumera as rubricas separadas. O corte da folga trabalhada assegura adicional noturno e intra. Nenhuma dessas candidatas determina expressamente se a folga trabalhada própria integra a base do reflexo. `app/docs/CORTES.md:3859`, `app/docs/LEIS.md:115`, `app/docs/PROMPTS.md:299`.
-
-- Situação. As horas já pagas por trabalhar no dia de descanso também geram reflexo das extras no descanso restante?
-- B07: 120/6 = 20 ou 240/6 = 40 minutos.
-- Recomendo excluir a folga própria. Medir semanas com folga paga, HE comum e repouso reconhecido. Ocorrências [nao verificado].
-
-### Recontas e erros
-
-- B06 correto nas hipóteses do estudo: 2.700 − 2.520 = 180, menos 60 de HE diária = 120 semanal. Total de 180 e reflexo de 72 minutos. `app/docs/CORTES.md:2442,2446`, `app/ponto/tests/test_o280_bateria_da_lei.py:1596–1628`.
-- B13: 4 × 504 + 60 = 2.076 trabalhados. Falta 504, HE diária 60 e semanal zero. Perda de uma semana, quantidade de repousos remunerados afetados ainda aberta. `app/docs/CORTES.md:662,692,2442`.
-- B08 correto: 150 de HE comum, 300 de feriado em dobro. Reflexo 150/5 × 2 = 60. Incluir a dobra daria 180. `app/docs/CORTES.md:3859`, `app/ponto/tests/test_o280_bateria_da_lei.py:1596–1628`.
-- Referências do estudo deslocadas na cópia: regra 51-A está em `app/docs/CORTES.md:3859`, suspensão em `:692`, FALTA-UM-SIGNIFICADO em `:662`, PARCIAL-NAO-E-DIA em `:4186–4196` e `app/docs/LEIS.md:915`.
-- A referência do estudo ao precedente da última jornada em `app/docs/RELATO.md:17657` não contém decisão sobre HE semanal.
-- Na rescisão, o saldo bancário informativo já tem decisão de leitura do último fechamento gravado, rotulado. `app/docs/PROMPTS.md:3561`.
-
-## 31/12 14:18 · sessao e0b74ead9741 · - · - · origem=Ronald (tmux)
-
-**B — Recortes e tetos**
-
-- **Fatia 8:** dividir em duas entregas. A primeira fecha HE diária de jornada ordinária CLT em minutos de relógio, autorização, declaração, tolerância, devolução da pausa e cotas noturnas. Estimativa de 135–157 linhas de produto e 120–130 de testes [nao verificado]. A segunda fecha CCT, degrau cadastral, minutos legais do partido, folga, feriado e dia misto. Até lá, preservar trabalho e noturno conhecidos, declarando indeterminadas as rubricas afetadas. `app/ponto/calculador/noturno.py:56–159`. O teto integral de 278/218 permanece estimativo. Aceitar 280/220 se a construção inteira for autorizada em uma entrega [nao verificado].
-
-- **Fatia 10:** primeiro recorte fecha dias vazios sem parcial, falta decidida, abono integral vencedor, justificativa e furo, preservando pontualidade líquida já calculada. Estimativa 140–150/120 [nao verificado]. Complemento com trabalho, parcial sem jornada identificada e composição final ficam pendentes com causa. Recomendo manter uma fatia integral com teto de 175/165, dada a possibilidade de reaproveitar a carga e os juízes existentes. `app/ponto/calculador/pontualidade.py:20–41,86–151`; `app/folha/export.py:149–213`; `app/ponto/turnos.py:2208–2225,3035–3053`.
-
-Os estudos precisam descontar da construção nova a identidade de jornada, janela e declaração, cadastro por vigência, tolerância, crédito, cálculo de intra por parcela e distribuidor de cotas físicos já existentes. `app/ponto/calculador/dia_e_pares.py:41–49,99–107`; `pausa_janela.py:59–78,94–126`; `cadastro.py:51–88`; `pontualidade.py:132–151`; `intrajornada.py:49–89`; `noturno.py:88–159`.
-
-**C — Ordem**
-
-Abrir a 8 primeiro. A 8 entrega trabalho e HE por jornada, folga e subconjunto de dobra. A 9 calcula excedente semanal, banco e DSR, excluindo a dobra da base do reflexo (`app/docs/LEIS.md:869`). Antes de concluir a 9, disponibilizar os fatos administrativos da 10, incluindo ausência decidida, cobertura e dúvida. A 10 conclui a composição diária após receber os ajustes da 9. Dependências do mapa fornecido, seção 6.1, com arquivo local [nao verificado].
-
-O ramo novo permanece exclusivamente no diagnóstico `app/ponto/management/commands/diff_calculador.py:69–102`. A folha lateral chama a lavratura anterior em `app/ponto/services/fechamento.py:1525–1556`.
-
-Contagens efetivas de alteração e aprovação dos testes [nao verificado]. Nenhum arquivo alterado. [nao verificado]
-
-## 31/12 14:17 · sessao 1cd0f39071c1 · - · - · origem=Ronald (tmux)
-
-### F10-1 — DECIDIDO PELA LEI ABONO-MOTOR-TETO-2611 e L-032
-
-“Parcial aprovada abate a ponta coberta; B = minutos do periodo declarado na ponta”. `app/docs/PROMPTS.md:3031`. O abono fica “limitado ao periodo parcial cadastrado”. `app/docs/PROMPTS.md:3086`. A L-032 determina que “o intervalo CADASTRADO sempre sai da jornada”. `app/docs/LEIS.md:82`.
-
-- B14: 60 minutos de saída cobertos, 30 de atraso permanecem.
-- B15: 120 minutos declarados, dos quais 60 correspondem ao previsto exigível. Restam 420 minutos em dúvida.
-- O crédito sem período segue o corte de 17/09. O excedente do crédito permanece como abono, mas seu abatimento não atravessa dias. `app/ponto/services/credito_parcial.py:1-5,38-43,86-96`.
-
-### F10-2 — DECIDIDO PELA LEI L-088
-
-“Falta e dia previsto sem trabalho e sem justificativa (e custa o previsto DAQUELE dia)”. `app/docs/LEIS.md:122`.
-
-B18 custa 480 e 240 minutos, respectivamente. Abono posterior do segundo dia deixa 480 de falta. O corte de abono mantém a divisão original ao retirar o dia coberto, impedindo redistribuição. `app/docs/CORTES.md:3359`.
-
-A L-091 determina a geometria conforme o desenho efetivo da escala. `app/docs/LEIS.md:126`. O aval H06-FALTA-PELA-GRADE especifica a derivação pela grade, inclusive para registros abrangendo vários dias. `app/docs/PROMPTS.md:1861`. O rateio uniforme existente diverge da regra neste caso. `app/folha/export.py:99-128`.
-
-### F10-3 — CADASTRO OU AVISO
-
-O corte ABONO-ITEM3-RESPOSTA-2611-1615 determina “parcial = instantes pela data civil, dia pelo _data_do_turno”. `app/docs/PROMPTS.md:3074`. O juiz existente depende das pontas identificadas. `app/ponto/turnos.py:255-295`.
-
-Se duas jornadas esperadas disputam o mesmo período sem batidas, conservar os 120 minutos aprovados, reservar o destino e encaminhar a inconsistência ao DP. A atribuição segue L-085 e L-132 quando identificada. `app/docs/LEIS.md:119,155`. A lei já manda manter uma ponta disputada em aberto para o DP. `app/docs/CORTES.md:3501`.
-
-### F10-4 — DECIDIDO PELA LEI JUSTIFICATIVA-COMPLETA-ATE-O-PREVISTO
-
-“A justificativa aprovada paga o que FALTA para o trabalhado do dia chegar ao previsto [...] todo trabalho do dia entra na soma”. `app/docs/CORTES.md:898`.
-
-A L-032 retira a pausa cadastrada da jornada. B20 entrega realizado factual de 420, trabalho de 360 e complemento financeiro de `480 − 360 = 120`. `app/docs/LEIS.md:82`.
-
-### F10-5 — DECIDIDO PELA LEI L-039 e L-088
-
-“FALTA TEM UM SIGNIFICADO = decidida” e “furo e marco nao cumprido, que e PERGUNTA em aberto e nao decisao”. `app/docs/LEIS.md:89,122`.
-
-B02 apresenta 480 minutos em dúvida, zero falta decidida e assiduidade semanal indeterminada. Existe precedente explícito: uma perda de cinco repousos decorrente de furos ainda não decididos ficou aguardando decisão administrativa. “Primeiro o admin decide os 4 dias pela tela (Resolver dia); depois o FechamentoMensal [...] se recalcula”. `app/docs/PROMPTS.md:1679`.
-
-### Achados adicionais
-
-- `CORTES.md:890` citado pelo estudo corresponde efetivamente a `:898`, e a parcial noturna está em `:813`, não `:805`. O caso exato B17 consta em `app/docs/BACKLOG.md:1358`.
-- A carga de créditos e o abatimento temporal existem na fatia 5. `app/ponto/calculador/pontualidade.py:20-39,82-91,132-151`. A união dos períodos antes de separar os dias pede uma guarda de atribuição em jornadas concorrentes.
-- A regra de atraso ou saída antecipada sem par fechado manda encaminhar os dias ao DP, sem regra nova. `app/docs/CORTES.md:4190-4194`.
-- Quantidade de pessoas atingidas pelos cinco casos [nao verificado].
-
-**PERGUNTAS DE LEI NA FATIA 10: 0**
-
-_2572 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2575 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
