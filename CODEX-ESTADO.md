@@ -1,7 +1,109 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 02:07** · publicado em **31/12/2026 02:10** (UTC-3)
+> Ultima resposta processada: **31/12/2026 02:13** · publicado em **31/12/2026 02:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 02:13 · sessao db683add316a · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 2 | proximo: devolver os tres bloqueios a sessao, com a volta unica ja utilizada | onde: app/templates/core/config/contas_setores.html:20
+
+## Os cinco bloqueios anteriores
+
+1. **Mudança de forma — parcialmente curado.** A gaveta da conta recuperou a disposição inline, mas a exceção ainda deixa diferenças de aparência e não alcança a gaveta de módulo. Continua como bloqueio B1. `app/templates/core/config/contas_setores.html:20`
+
+   A leitura da sessão sobre Limpar e Mensagens está **correta**. O primeiro aval manda literalmente: “pilula e atalho com 26 px de altura”. A disposição flexível permite cumprir a altura, mantendo os elementos e suas ações. `x_2_avais.txt:5`, `app/templates/colaboradores/partials/_vinculo_barra.html:3`, `app/templates/chamados/painel_gestao.html:46`
+
+2. **Janela errada — curado na origem da janela.** A prova passou a usar o Dashboard verdadeiro. Entretanto, a substituição da fonte esconde o descumprimento do caso de origem. Continua como bloqueio B2. `app/core/tests/test_pilula_uma_medida.py:102`, `:109`
+
+3. **Guarda incompleta — parcialmente curado.** Os cinco exemplos anteriores foram contemplados. Ainda existem três formas corriqueiras de escrever medidas próprias sem acusação. Continua como bloqueio B3. `app/core/tests/test_pilula_uma_medida.py:17`, `:29`, `:51`, `:54`
+
+4. **Letra do Situacional — curado.** A prova inclui o painel aberto e exige pílulas e atalhos visíveis, com família, tamanho e peso conferidos. `app/core/tests/test_pilula_uma_medida.py:139`, `:145`, `:149`
+
+5. **Emoji no título — retirado o bloqueio.** A leitura da sessão está correta. O trecho literal é “A janela que ele abre nao muda.” Está no segundo aval, item (3). O botão recebeu SVG e o título conservou seu conteúdo. `x_2_avais.txt:25`, `app/templates/colaboradores/partials/botao_painel_situacional.html:4`, `:26`
+
+## 1. Gaveta de Contas — B1
+
+A volta recuperou parte do desenho anterior.
+
+| Propriedade | Resultado |
+|---|---|
+| Disposição e altura da pílula da conta | Recuperadas por `display:inline;min-height:0;height:auto`. `contas_setores.html:20` |
+| Quebra de linha | As regras anteriores de quebra continuam presentes. `contas_setores.html:19` |
+| Folga lateral | Continua alterada de 12 para 10 px pela regra geral. `app/static/css/hasner-ponto.css:538`, `x_1_diff.patch`, alteração da antiga regra `.hx-stat` |
+| Botão dentro da praça | Recupera o fluxo interno anterior. Suas medidas próprias continuam em `.hx-btn-sm`. `app/templates/core/config/_contas_setores_conta.html:21`, `app/static/css/hasner-ponto.css:398` |
+
+Há uma omissão adicional. A gaveta de **módulo** possui pílulas Bloqueada e Acesso integral dentro de `data-modulo-corpo`. A exceção exige `data-conta-corpo`. Portanto, essas pílulas continuam recebendo `inline-flex` e altura mínima de 26 px. `app/templates/core/config/_contas_setores_modulo.html:4`, `:30`, `app/templates/core/config/contas_setores.html:20`
+
+O aviso superior conserva os 30 px mínimos, a cor e a borda. Recebe, porém, a nova folga lateral e o alinhamento vertical central da regra geral. `app/templates/core/config/contas_setores.html:45`, `app/static/css/hasner-ponto.css:538`
+
+**Bloqueia B1:** a preservação determinada para os textos da gaveta e do aviso permanece incompleta. `x_2_avais.txt:6`
+
+## 2. Medida a 1.900 px — B2
+
+| Fonte da prova | Janela | Pede | Cabe | Faltam | Fileiras |
+|---|---:|---:|---:|---:|---:|
+| Pilha da casa | 1900 | 1826 | 1821 | 5 | 2 |
+| Liberation Sans | 1900 | 1702 | 1821 | 0 | 1 |
+| Pilha da casa | 1366 | 1826 | 1287 | 539 | 2 |
+| Liberation Sans | 1366 | 1702 | 1287 | 415 | 2 |
+
+Fonte: `x_6_medida.txt:1-4`.
+
+A substituição vale exclusivamente para `test_fileira_e_caixas`, nas três combinações de rota e largura. Ela reduz em 124 px a largura necessária medida a 1900. `app/core/tests/test_pilula_uma_medida.py:106`, `:109`, `x_6_medida.txt:1`, `:3`
+
+A equivalência entre Liberation Sans e Segoe UI permanece [nao verificado].
+
+O `fetch` fingido devolve HTML efetivamente renderizado pela rota Django, com contadores preparados pelo teste. O Dashboard usa sua própria rotina de abertura, seu contêiner e seu CSS. A geometria medida é a da tela real, com dados controlados e fonte substituída. `app/core/tests/test_pilula_uma_medida.py:96`, `:102`, `app/templates/core/dashboard2.html:13`, `:48`, `:94`
+
+**Bloqueia B2:** o dado fornecido demonstra duas fileiras com a pilha tipográfica da aplicação na máquina de prova. A fonte substituta permite passar na asserção de uma fileira ocultando essa diferença. O resultado com Segoe UI instalada permanece [nao verificado]. `app/core/tests/test_pilula_uma_medida.py:116`, `x_6_medida.txt:1`, `:3`
+
+## 3. Guarda — B3
+
+Três defeitos ainda passariam, por inspeção estática:
+
+| Escrita | Por que passa |
+|---|---|
+| `#pilula-mensagens{padding:0 20px}` | O identificador existente não consta da expressão `CLASSES`. `app/templates/chamados/painel_gestao.html:46`, `app/core/tests/test_pilula_uma_medida.py:17`, `:51` |
+| `document.querySelector('.hx-stat').style.cssText += ';padding:0 20px'` | A busca de atribuições JavaScript não contempla `cssText`. `app/core/tests/test_pilula_uma_medida.py:54` |
+| `pilula.style.padding = '0 20px'` durante a atualização da Resolver | A identificação da peça depende de uma classe literal nos 240 caracteres anteriores. A Resolver já trabalha com uma variável `pilula` obtida por atributo de dados. `app/templates/chamados/partials/_js_resolver.html:408`, `:423`, `app/core/tests/test_pilula_uma_medida.py:55` |
+
+São formas plausíveis no cotidiano da casa. A Central já usa identificadores individuais, a Resolver manipula suas pílulas por variáveis e há atribuições `style.cssText` em código existente. `app/templates/chamados/painel_gestao.html:443`, `app/templates/chamados/partials/_js_resolver.html:408`, `app/templates/chamados/form_abertura.html:285`
+
+**Bloqueia B3 pela entrega obrigatória da guarda.** Os exemplos são defeitos propostos para certificação. Sua execução permanece [nao verificado]. `x_2_avais.txt:15`
+
+## 4. Teste do Retrato da Folha [nao verificado]
+
+A sonda continua medindo exatamente os mesmos dois eixos de `amassadas`. O que mudou foi o defeito plantado, agora com largura máxima de 1 px, e a asserção, que exige aumento de `amassadas` especificamente. `app/folha/tests/test_retrato_folha_smoke_chromium.py:143`, `:169`, `:369`
+
+A prova ficou mais exigente para esse indicador. A sensibilidade do instrumento propriamente dito permanece igual. A mordida efetiva ainda está [nao verificado].
+
+**Fila 1:** a mensagem de falha continua falando em nenhum dos três números se mover, embora a asserção agora cobre somente `amassadas`. `app/folha/tests/test_retrato_folha_smoke_chromium.py:369`
+
+## 5. Regressão da volta
+
+A única alteração de produto em `x_3` está na regra da gaveta de conta. Ela recupera parte da disposição anterior. As outras alterações são de teste. Não identifiquei outra regressão visual criada especificamente pela volta. `x_3_so_a_volta.patch`, `app/templates/core/config/contas_setores.html:20`
+
+**Fila 2:** a compatibilidade visual durante a troca entre HTML e CSS de versões diferentes permanece [nao verificado]. `app/static/css/hasner-ponto.css:538`, `:543`
+
+## 6. O proibido dos três avais sobre x_1 inteiro
+
+| Proibição literal | Veredito pela leitura |
+|---|---|
+| “mudar numero, cor, filtro, destino ou direito” | Preservados nos caminhos examinados. Uniformes conserva o dicionário do serviço. `app/colaboradores/views.py:2874`, `:2909`, `app/colaboradores/services/uniformes.py:251` |
+| “mexer em botao comum, tabela, menu do alto ou no aplicativo do colab” | A família geral dos botões e campos foi autorizada pelo terceiro aval. A retirada da família própria do contêiner Situacional também alcança sua tabela por herança. Diferença visual da tabela [nao verificado]. `app/static/css/hasner-ponto.css:56`, `app/templates/colaboradores/partials/painel_situacional.html:2`, `:285` |
+| “tamanho proprio por tela” | Regra centralizada. A substituição tipográfica de teste é o bloqueio B2. `app/static/css/hasner-ponto.css:538`, `app/core/tests/test_pilula_uma_medida.py:109` |
+| “migration” | Ausente dos arquivos alterados apresentados em `x_1_diff.patch`. |
+| “voltar botao a span, porque o teclado precisa dele” | Botões preservados. `app/templates/chamados/painel_gestao.html:46`, `app/templates/chamados/partials/_lista_resumo.html:62` |
+| “mudar cor, numero, filtro ou direito” | Nenhuma alteração indevida identificada nesses atributos. `app/colaboradores/views.py:2874`, `:3053` |
+| “trocar botao tela por tela” | Herança da família centralizada. `app/static/css/hasner-ponto.css:56` |
+| “mudar o botao de bater ponto alem da letra” | Declarações próprias preservadas. Igualdade efetiva da caixa [nao verificado]. `app/templates/ponto/bater_ponto_v2.html:26`, `:111` |
+| “mexer no app nativo” | Ausente dos arquivos alterados apresentados em `x_1_diff.patch`. |
+
+A L12 foi registrada com a redação requerida. `app/docs/LEIS-UI.md:203`
+
+Os três bloqueios recaem sobre entregas obrigatórias do aval, conforme o PRINCÍPIO da seção 7b. Pista, fotos novas e suíte inteira permanecem pendências de certificação, fora da contagem de bloqueios. `CLAUDE.md:166-170` [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 02:07 · sessao fd7741ab4a67 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -1415,29 +1517,4 @@ Os portões de desempenho, prova visual e suíte continuam exigíveis antes do p
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 01:14 · sessao dd159dc0e575 · TROCA-DE-POSTO-SEM-VINCULO · construtor · origem=Code
-
-RESUMO: verde | proximo: Code rodar RED, mutante e suíte | onde: app/colaboradores/services/vinculo.py:1252
-
-- V-1. Substituído `None` por `""` em `app/colaboradores/services/vinculo.py:1252`.
-- V-2. Igualados os nomes das duas pessoas no teste, em `app/colaboradores/tests/test_gaveta_do_posto.py:230`.
-- Conferidos os três leitores, sem comparação do aviso por `is None` (`views.py:494`, `views.py:497`, `views.py:876`, `views.py:1728`).
-
-**Teto conferido por `git diff --numstat HEAD`**
-
-```text
-1  1  app/colaboradores/services/vinculo.py
-1  0  app/colaboradores/tests/test_gaveta_do_posto.py
-```
-
-**Defeito a plantar**
-
-- Arquivo `app/colaboradores/services/vinculo.py:1252`.
-- Trecho literal `else ""`.
-- Troca para `else None`.
-- Teste que deve cair `test_o_aviso_da_escala_diz_o_nome_de_cada_pessoa` (`test_gaveta_do_posto.py:225`). [nao verificado]
-- RED esperado por `TypeError` em `sorted(avisos)` (`views.py:876`).
-
-Diff entregue na cópia, sem commit. RED, mutante e suíte [nao verificado], conforme solicitado. [nao verificado]
-
-_9075 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9076 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

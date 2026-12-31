@@ -31238,3 +31238,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:08 colhido PILULA-UMA-MEDIDA construtor_2b/r.rc (02:06 rc=0) -- uma linha do teste: a fileira a 1.900 px medida com letra da largura da Segoe UI; volta inteira recortada sobre a Central nova, commit 1a25612d9; limpeza, trava da transação, import tardio e 23 testes sem banco verdes; prova r_2 (24 defeitos) e leitura verif_2 andando
 - 02:08 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_abre4/r.rc (02:07 rc=0) -- leitura curta da cura: verde, fila 0
 - 02:08 colhido CENTRAL-DE-ACAO-LISTA-F5 c64/montagem_11b/r.rc (02:08 rc=0) -- os seis censos do elo 11 novo, verdes
+- 02:12 colhido TROCA-DE-POSTO-SEM-VINCULO r_4/r.rc (02:10 rc=0) -- código certo verde em 3 grupos e 24 de 24 defeitos pegos; recortada sobre o topo do comboio que sobe, commit 471b8e74f, árvore 7f215f19a; leitura final aberta (final/q_2.md)
+- 02:12 DESPACHO TROCA-DE-POSTO-SEM-VINCULO: leitura final na árvore do comboio seguinte -> opus verificador | suíte e bateria do comboio seguinte -> sessão
+- 02:12 colhido NUNCA-BATEU-NA-FOLHA foto_3/r.rc (02:11 rc=0) -- gaveta aberta inteira a 1.900 e a 1.366, antes e depois: Depende de Admin, com o passo e os quatro dias. Recortada sobre a troca de posto, commit ffbe9de88
+- 02:15 colhido CENTRAL-DE-ACAO-LISTA-F5 r_abre4/r.rc (02:15 rc=0) -- a cura dos dois censos: código certo verde e 3 de 3 defeitos pegos; falta só a suíte da árvore de cima
