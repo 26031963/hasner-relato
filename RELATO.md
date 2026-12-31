@@ -31317,3 +31317,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:59 colhido VINCULAR-UI construtor_p2b/r.rc (04:57 rc=0) -- a volta única da gaveta: os quatro bloqueios curados, commit a08746668f, produto 92 de 120 e teste 200 de 200; prova na pista com 22 defeitos (r_p3) e releitura do Codex (verif_p2b) em curso
 - 04:59 DESPACHO VINCULAR-UI: releitura da volta -> Codex | prova, fotos -> sessão e pista
 - 05:01 colhido VINCULAR-UI foto_p2/r.rc (05:00 rc=0) -- seis fotos da gaveta, antes e depois, a 1920, 1366 e 375 (logs/VINCULAR-UI/foto_p2/junta/): no celular o painel deixa de ficar espremido ao lado da lista
+- 05:02 colhido PILULA-UMA-MEDIDA construtor_m3/r.rc (05:01 rc=0) -- a última volta das telas-modelo: a página não se perde com a aba escondida, a lista da lei manda no teste, a coluna Empresa a 30%; commit b3b5e5b3cc, produto 88 de 100, teste 160 de 160; prova com 20 defeitos (r_m3, r_m3b) e releitura (verif_m3) em curso
+- 05:02 DESPACHO PILULA-UMA-MEDIDA: releitura das telas-modelo -> Codex | prova e fotos -> pista | leitura final -> opus
+- 05:04 colhido VINCULAR-UI verif_p2b/r.rc (05:03 rc=0) -- bloqueia 4, fila 6: gravar uma segunda pessoa durante a releitura, a página 2 que deixa de existir, a folga sem histórico novo na gaveta e o Esc depois de mexer num bloco da agenda; segundo bloqueio seguido da obra
+- 05:04 DESPACHO VINCULAR-UI: LAÇO por classe, as duas leituras lado a lado e o desenho menor (laco_p2b) -> Codex
