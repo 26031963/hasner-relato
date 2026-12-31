@@ -1,7 +1,57 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 23:07** · publicado em **30/12/2026 23:09** (UTC-3)
+> Ultima resposta processada: **30/12/2026 23:12** · publicado em **30/12/2026 23:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 23:12 · sessao 709cada15942 · ESMERIL-DA-FABRICA · construtor · origem=Code
+
+RESUMO: achado | proximo: regularizar a referência congelada e conferir os REDs | onde: bin/tests/claude_md_linhas.ref:490
+
+### Entrega
+
+- **F-1:** escolha pelo `merge-base`, mediante igualdade das árvores fora de `app/docs/`. O recibo conserva o commit no ar. `bin/selos_pouso.py:11,46-52,79`.
+- **F-2:** cobrança pela árvore da base ou dos elos. Bases vazias e desconhecidas são descartadas. `bin/selos_pouso.py:105-112`.
+- **F-3:** hotfix, recibos vencidos, futuros, vermelhos e selos faltantes ou sobrando continuam recusados. `bin/tests/test_selos_pouso.sh:50-52,72-84`.
+- **F-4:** o mapa exige dependências legíveis e os 61 registros em anotação. Simulei a alteração de `juizes.py` em memória. As 18 impressões divergiram, o teste antigo caiu e o novo passou. `bin/tests/test_selos_pouso.sh:105-108`.
+- **F-5:** frase acertada em `/tmp/tmp.Eu45C3PkRE/CLAUDE.md:151`, preservando as demais linhas da regra.
+
+### Teto
+
+| Categoria | Acrescentadas | Limite |
+|---|---:|---:|
+| Ferramenta e texto, incluindo CLAUDE.md | 200 | 200 |
+| Testes | 200 | 200 | [nao verificado]
+
+Conta contra `91c2fd28a71d0edc2d3c99ad04bff789775db6d9`. `bin/selos_pouso.py:124`, `bin/tests/test_selos_pouso.sh:110`, `CLAUDE.md:151`.
+
+### Resultados
+
+- `test_selos_pouso.sh`: **rc 0**. Os três merges passaram em ordem. `bin/tests/test_selos_pouso.sh:74-76`.
+- Na BASE: **rc 1**, no plano dos três elos. As cobranças isoladas com o código da BASE também falharam nos casos de documento, merge de documento e bases inválidas. O caso do hotfix caiu na aceitação após restaurar a base legítima. `bin/tests/test_selos_pouso.sh:57,78-82`.
+- A história reta continua coberta em `bin/tests/test_selos_pouso.sh:42-53`. Os antigos casos de dois elos, avanço direto da base e documentos foram substituídos pela história de três merges e pelas duas formas de avanço documental. `bin/tests/test_selos_pouso.sh:54-82`.
+
+### Achado no CLAUDE.md
+
+O selo já estava vermelho na BASE por uma linha alterada em `.claude/skills/suite-e-pistas/SKILL.md:23`. Com a nova frase, passou a apontar duas linhas sem correspondência.
+
+A referência exige regeneração por `--escrever-linhas`, conforme `bin/tests/test_claude_md_regras_preservadas.sh:116-138`. Conferi essa regeneração exclusivamente numa cópia temporária. O selo retornou **rc 0**.
+
+A atualização definitiva acrescentaria quatro linhas à referência e retiraria duas. Faltam, portanto, **quatro linhas no teto de testes**, caso essa referência entre na peça. [nao verificado]
+
+### Seis defeitos a plantar
+
+Todos experimentados localmente em cópias temporárias, com rc 1.
+
+| Mutante | Caso que o pega |
+|---|---|
+| Restaurar a exigência de ancestralidade | `test_selos_pouso.sh:57` |
+| Retirar a igualdade de código do merge-base | `test_selos_pouso.sh:98` |
+| Cobrar a base pelo nome do commit | `test_selos_pouso.sh:80` | [nao verificado]
+| Retirar a validação das bases dos recibos | `test_selos_pouso.sh:78` |
+| Retirar a comparação da base na cobrança | `test_selos_pouso.sh:82` |
+| Ignorar a divergência da impressão, mantendo a leitura dos caminhos | `test_selos_pouso.sh:60` |
+
+Diff entregue na cópia, sem commit. A certificação RED-CERTO fica com o Code e o opus verificador. Suite e bateria inteira [nao verificado]. [nao verificado]
 
 ## 30/12 23:07 · sessao ce7cfe12bcc8 · TROCA-DE-POSTO-SEM-VINCULO · construtor · origem=Code
 
@@ -1638,55 +1688,4 @@ LEI-AKITA: origem=app/folha/management/commands/lavrar_retrato_folha.py, testemu
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 22:33 · sessao 58f607aa608f · VINCULAR-UI · construtor · origem=Code
-
-RESUMO: verde | proximo: sessão executar RED-CERTO e verificar mutantes | onde: app/colaboradores/tests/test_vincular_ui_filtros.py:93
-
-Diff entregue na cópia, com HEAD na BASE indicada. Certificação da suíte e dos mutantes [nao verificado]. [nao verificado]
-
-### Decisões
-
-| Item | Entrega | Evidência |
-|---|---|---|
-| V-1 | Interseção legada preservada, nenhuma pílula acesa, contagens e endereços individuais corretos pela regra comum. | `views.py:95`, `views.py:127`, `test_vincular_ui_filtros.py:93` |
-| V-2 | Caixa inclui a empresa excepcional selecionada, na mesma consulta e ordenação. Teste cobre empresa inativa e de diagnóstico. | `views.py:103`, `test_vincular_ui_filtros.py:103` | [nao verificado]
-| V-3 | Preservados `_posicao_volta`, `_filtros_painel_volta`, `_abrir_volta` e fragmento. | `vincular.html:79` |
-| V-4 | Roteiro nas três larguras, com cliques reais, empresa, página 2, busca, foco e volta. Confere pessoas, pílula, número e endereço. | `test_vincular_ui_filtros.py:161`, `test_vincular_ui_filtros.py:192` |
-| V-5 | Cenários consolidados dentro do teto. | `test_vincular_ui_filtros.py:79`, `test_vincular_ui_filtros.py:117` |
-
-Em V-3, primeiro roda a canonicalização de Vínculos (`vincular.html:78`). Depois, a casca inclui `_posicao_volta.html` (`base.html:407`), que lê os quatro valores (`_posicao_volta.html:39`) e consome os três parâmetros após restaurar a posição (`_posicao_volta.html:158`).
-
-### Consolidação dos testes [nao verificado]
-
-- Contagens condicionais e troca de pílula reunidas na linha 79.
-- Interseção conferida pelas pessoas das duas páginas na linha 93.
-- Endereços antigos, seis campos de busca, aplicativo, busca vazia e Limpar reunidos na linha 117.
-- Asserções literais de HTMX, paginação e histórico substituídas pelo percurso funcional, nas linhas 161–221. O cabeçalho `HX-Push-Url` também é conferido na linha 212. [nao verificado]
-
-### Teto medido
-
-| Categoria | Linhas acrescentadas | Teto |
-|---|---:|---:|
-| Produto | 190 | 190 |
-| Testes | 240 | 240 | [nao verificado]
-
-Conferido por `git diff --numstat 91c2fd28a71d0edc2d3c99ad04bff789775db6d9`. Maior função de teste com 30 linhas (`test_vincular_ui_filtros.py:192`).
-
-### Quatro mutantes a plantar
-
-| Arquivo e linha | Trecho literal | Troca | Teste que deve cair | [nao verificado]
-|---|---|---|---|
-| `views.py:127` | `ativo = filtro.get(campo) == valor` | `ativo = valor in selecao if campo == "estado" else filtro.get(campo) == valor` | `test_duas_marcas_legadas` |
-| `views.py:106` | `empresas \|= Empresa.objects.filter(pk=filtro["empresa_id"])` | Apagar a linha | `test_empresa_fora_da_caixa` |
-| `vincular.html:82` | `history.replaceState(history.state, '', url);` | `history.replaceState(history.state, '', '{{ canonica\|escapejs }}');` | `test_barra_e_tabela_no_navegador`, perda dos parâmetros e âncora |
-| `views.py:116` | `dados = cf.aplicar(todos, filtro, _VINCULO_LEITOR, estados)` | Aplicar o mesmo filtro excluindo `empresa_id` do dicionário | `test_barra_e_tabela_no_navegador`, pessoas indevidas na página 2 |
-
-Execução dos REDs e mutantes [nao verificado].
-
-**V-6 registrado:** atualização da barra após gravação (`views.py:394`, `views.py:480`), ordenação das duas colunas (`vincular.html:58`), medição com 500 pessoas [nao verificado].
-
-LEI-AKITA: origem=app/colaboradores/views.py:89, testemunha=core.filtro.aplicar:171, RED=test_vincular_ui_filtros.py:93, quem-mais-le=menu, ficha, Cadastro x Realidade e Resolver, juizes novos=0, padrao=Single Source of Truth
-
-PERGUNTAS DE LEI: 0
-
-_9017 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9018 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

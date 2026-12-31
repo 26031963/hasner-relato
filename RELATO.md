@@ -20154,6 +20154,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**30/12 23:13:37 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c4f0b3d272 (1490 car., na trilha privada)
+
 **30/12 22:32:05 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:00ff7799c3 (2308 car., na trilha privada)
 
 **30/12 22:06:06 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:14e2f7d139 (43 car., na trilha privada)
@@ -31003,3 +31005,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:04 DESPACHO ACABAMENTO-DO-LAUDO-3012: prova com 12 defeitos -> pista | leitura adversarial -> Codex (verif_1)
 - 23:08 colhido O280 laco_f3a/r.rc (23:03 rc=0) -- mesma classe, os três seguram (motor não paga ninguém, mas o caso está no caminho da fatia); última volta em construtor_f3e
 - 23:08 colhido RETRATO-POR-EVENTO laco_v2/r.rc (23:04 rc=0) -- só o frescor bloqueia; DECIDIDO PELA LEI 7b PRINCÍPIO: B4, B6 e B7 são espera que a manhã fecha, saldo da obra | contestável; última volta em construtor_3 com a troca escrita
+- 23:11 colhido CENTRAL-TUDO-DE-ANTES-3012-2300 r.rc (23:05 rc=0) -- conferência verde, 0 divergência; os três pontos já estão no pedido do construtor
+- 23:11 colhido TROCA-DE-POSTO-SEM-VINCULO construtor_1/r.rc (23:07 rc=0) -- 130 de 130 e 280 de 280; pus a transação à vista na função nova e acertei um teste; commit 5bf8319ff. O painel e a semana do posto podem mostrar o posto novo já na noite da troca: ficou fora pelo teto, vai a saldo e ao AVISO
+- 23:11 DESPACHO TROCA-DE-POSTO-SEM-VINCULO: prova com 14 defeitos -> pista | leitura adversarial -> Codex (verif_1)
+- 23:13 colhido CENTRAL-DE-ACAO-LISTA-F5 volta_c61/r.rc (23:04 rc=0) -- suíte inteira do c61 verde, 23.619 testes
+- 23:13 c61: a bateria passou para 00:50. Ela leva 47 minutos, e depois da meia-noite o pouso espera o carimbo do ensaio de 31/12 de qualquer jeito; assim o Codex trabalha até lá. Parei a rodada que tinha largado há segundos (minha), registro em c61/host/velho_2313
+- 23:15 colhido ESMERIL-DA-FABRICA construtor_b6/r.rc (23:12 rc=0) -- alívio da bateria: os três pontos da leitura final curados, 200 de 200 e 200 de 200; a frase da VOLTA DO MEIO entrou e a referência congelada foi regerada no mesmo commit; commit a25026f1a. Faltam os 20 defeitos, os vizinhos e a leitura final nova
