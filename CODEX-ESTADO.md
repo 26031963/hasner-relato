@@ -1,7 +1,200 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 12:45** · publicado em **31/12/2026 12:46** (UTC-3)
+> Ultima resposta processada: **31/12/2026 12:51** · publicado em **31/12/2026 12:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 12:51 · sessao 28abdda4ee7e · - · - · origem=Ronald (tmux)
+
+RESUMO: verde | proximo: RED-CERTO pelo Code e verificação opus | onde: app/ponto/calculador/noturno.py:61
+
+**Três trocas construídas.**
+
+- **T-1:** interseção do trabalho com as duas janelas de extra declarada, respeitando a tolerância julgada. Sem marcos, reserva a cota com a causa da escala. `noturno.py:57-63`.
+- **T-2:** prorrogação considera o período completo das 22h às 05h. `noturno.py:31`.
+- **T-3:** consome a causa publicada pela intrajornada. Import da régua duplicada removido. `noturno.py:123`. [nao verificado]
+- **T-4:** pela leitura, nenhuma expectativa precisou mudar em razão do SDF ou da nova pontualidade. Confirmação pela suíte [nao verificado]. [nao verificado]
+
+### Contas dos REDs
+
+| Caso e linha do teste | Conta manual | [nao verificado]
+|---|---|
+| T-1 · `test_v3_noturno_dos_julgados.py:120` | 180 + 240 = 420 minutos trabalhados. Destes, 60 dentro da extra declarada. Noturno legal = 480. Quatro campos de HE em branco, com causa da escala. |
+| T-2 · `test_v3_noturno_dos_julgados.py:121` | 120 + 120 = 240 minutos noturnos. Legais = 274,28571429. HE zero. |
+| T-3 · `test_v3_noturno_dos_julgados.py:149` | Envelope de 486 minutos. A intrajornada publica a causa mediante limiar simulado de 540 minutos. Os sete campos ficam em branco com causa `par relâmpago`. |
+
+**Expectativa existente corrigida pela T-2:** 19h–23h30 e 05h–07h. São 390 minutos trabalhados, 90 + 120 = 210 noturnos e 240 legais. `test_v3_noturno_dos_julgados.py:134`.
+
+### Mutantes para plantar
+
+| Troca | Mutação literal | RED esperado |
+|---|---|---|
+| T-1 | Substituir `(not cadeia or (not (p and p.tolerada) and _dentro(base,janelas_extra)))` por `c.regua.previsto_min is not None and _medida(base)>c.regua.previsto_min`. | Linha 120. Volta a publicar HE zero. |
+| T-2 | Substituir `((zero-timedelta(hours=2),cinco),)` por `((zero,cinco),)`. | Linha 121. Volta a publicar 120 minutos noturnos. |
+| T-3 | Apagar `causas.extend(causa for causa in (getattr(intrajornada.get(dia), 'causa', None) or ()) if causa == 'par relâmpago')`. | Linha 151. Volta a publicar números apesar da causa julgada. |
+
+Execução dos REDs e mutantes [nao verificado].
+
+### T-5 — Fatia 8
+
+Permanece o julgamento duplicado do par relâmpago pela pontualidade. `app/ponto/calculador/pontualidade.py:104`.
+
+### Teto conferido
+
+| Arquivo | Linhas |
+|---|---:|
+| `app/ponto/calculador/noturno.py` | 160/160 |
+| `app/ponto/tests/test_v3_noturno_dos_julgados.py` | 166/166 |
+
+Diff entregue na cópia. `git diff --check` sem apontamentos. Suíte e certificação pendentes da sessão [nao verificado]. [nao verificado]
+
+## 31/12 12:51 · sessao e9f4eccbc0e2 · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 5 | proximo: corrigir o empate de marcos e certificar o RED | onde: app/ponto/calculador/pontualidade.py:56
+
+**B1. A volta ainda cobra atraso de quem cumpriu o intervalo.** No D12 indenizável, com entrada às 12:30 e saída às 19:00, o juiz da casa responde `hfi`, desvio −30, portanto atraso zero. `app/escala/utils.py:416-418`
+
+O alinhamento por papel desempata pela posição anterior, escolhe `hii` e põe a entrada no índice zero. O novo `if idx` pula a consulta ao juiz. Resultado: atraso bruto 330, trabalhado 390, teto 660−390 = **270 minutos indevidos**. `app/escala/utils.py:554-555`, `app/ponto/calculador/pontualidade.py:56-76,145-149`
+
+Bloqueia por erro aritmético demonstrado no caminho da fatia. `CLAUDE.md:166-168`
+
+**1. Contas da jornada 08–17, em minutos, com pausa julgada**
+
+| Entrada | Real | Atraso código / regra |
+|---|---:|---:|
+| 12:50 | 250 | 0 / 0 |
+| 13:00 | 240 | 0 / 0 |
+| 13:10 | 230 | 0 / 0 |
+| 13:11 | 229 | 251 / 251 |
+| 13:30 | 210 | 270 / 270 |
+
+Os dois últimos são min(311,251) e min(330,270). Antecipada zero em todos. `app/ponto/calculador/pontualidade.py:56-79,145-151`
+08:06, 12:00, 13:00, 17:00 → atraso 6, antecipada 0, real 474. `app/ponto/tests/test_o280_bateria_da_lei.py:6842`
+
+**2. Outras jornadas.** Duas pausas, 07–19: 15:20→0, 15:45→min(525,465)=465. Noturno 22–05, pausa 01–02: 02:10→0, 02:30→min(270,210)=210. Partido 08–12/15–19: 15:10→250, 15:11→251. Conferem, ressalvado B1. `app/ponto/calculador/pontualidade.py:56-76,145-149`, `app/ponto/tests/test_o280_bateria_da_lei.py:6849-6850`
+
+**3. Tolerância.** Constante importada, 10 minutos. O juiz existente é chamado para pausa única, mas somente depois do alinhamento inicial, daí B1. `app/ponto/motor_calculo_v2.py:60`, `app/ponto/calculador/pontualidade.py:13,56-61`
+
+**4. Dúvida preservada.** Ata aberta com trabalho superior a 240 minutos continua com pontualidade indeterminada, inclusive 12:50–17:00 sem confirmação. A L-084 das duas pontas distantes também permanece. `app/ponto/calculador/pausa_janela.py:68-70,130-135`, `app/ponto/calculador/pontualidade.py:99-112`
+
+**5. Intrajornada.** Campos na ordem devido/gozado/suprimido/indenizado/devolução.
+
+- Ajuste de 30 não comprovado, gozo 20: `None/20/None/None/None`, com causa. Gozo 60: `None/60/0/0/0`, com causa. `app/ponto/calculador/intrajornada.py:30-32,77-88`
+- Convenção de 60, gozo 20: `60/20/40/40/40`, supondo intervalo declarado de 60. SDF comprovado: indenizado e devolução zero. SDF sem cadastro e CLT: regra comum, conforme L-031. `app/ponto/calculador/intrajornada.py:35-46,72-84`, `app/docs/LEIS.md:80-81`
+- Nenhum zero indevido identificado nesses casos. `app/ponto/calculador/intrajornada.py:30-46,77-88`
+
+**6. Fatia 7.** Há mudança possível. CCT sem cadastro SDF, jornada 22–07 indenizável, previsto 480 e trabalho 540: devolução antes indeterminada, agora 60; HE passa de indeterminada a zero, corretamente pela L-031. `app/ponto/calculador/intrajornada.py:35-46,83-84`, `app/ponto/calculador/noturno.py:66-85`, `app/docs/LEIS.md:81`
+
+**7. Testes.** I26-D1–D4 e E1–E3 foram ligados à conta nova com os gabaritos antigos e a dúvida da ata preservada. As mudanças de esperado da intrajornada correspondem ao aval fornecido. Execução e mutantes [nao verificado]. `app/ponto/tests/test_o280_bateria_da_lei.py:6846-6859`, `app/ponto/tests/test_v3_intrajornada_julgada.py:66-75,159-160`
+
+**8. Proibido.** O patch fornecido contém somente os quatro arquivos autorizados. Integridade histórica dos caminhos proibidos [nao verificado], pois a cópia não possui metadados Git. O censo estático confirma o consumidor operacional no comando de comparação. `app/ponto/management/commands/diff_calculador.py:90-101`
+
+**Fila**
+
+1. Pausa deslocada pode invalidar tolerância das pontas. `app/ponto/calculador/pontualidade.py:71,132-139`
+2. Desvios de 3 e 6 cobram 9. Interpretação definitiva [nao verificado]. `app/ponto/calculador/pontualidade.py:132-139`
+3. Consultas de escala no caminho do comparador. `app/ponto/calculador/dia_e_pares.py:96-105`, `app/escala/services/escala_certa.py:31-42`
+4. Selo estrutural ainda não captura chamadas indiretas por `getattr` ou `partial`. `app/ponto/tests/test_s5b_porta_unica.py:38-44,76-83`
+5. Frações de minuto divergem entre pausa única e múltiplas. Desvio de 10min20s é arredondado pelo juiz da primeira e recusado na segunda. Regra específica para segundos [nao verificado]. `app/escala/utils.py:326`, `app/ponto/calculador/pontualidade.py:58-60`
+
+## 31/12 12:51 · sessao 6896d94f1ed5 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 4 | proximo: abrir construtor curto da peca 1 | onde: app/docs/CORTES.md:4589
+
+- **(1) Conforme.** O novo arranjo cabe no escopo de aparência autorizado. `app/docs/CORTES.md:4576` e `app/docs/LEIS-UI.md:216`.
+- **(2) Conforme.** Os seis números já têm IDs próprios e atualização pelo placar. Preservá-los basta para manter esse mecanismo. `app/templates/chamados/painel_gestao.html:136-140,341-359`.
+- **(3) Conforme.** Manter os tamanhos de letra existentes e apertar a entrelinha respeita a L12. `app/docs/LEIS-UI.md:203`.
+- **ONDE ENTRA:** conforme o aval fornecido, com a retirada do recolhimento na peça 1 e o novo arranjo na peça 2. A ordem anterior permanece válida. `app/docs/CORTES.md:4599`.
+- **TETO:** peça 2 fica em 128 linhas de produto e 192 de teste, somado o novo aval. Linhas retiradas não contam. `app/docs/CORTES.md:4601`.
+- **Proibido:** preservados os números, as contas, os direitos e os destinos. `app/chamados/services/painel.py:291-295` e `app/docs/LEIS.md:872`.
+- **Pronto:** acrescentar a prova a 1920 com nome longo, altura igual com gaveta aberta e fechada, e a 1366 com gaveta fechada. Permanecem as provas anteriores. `app/docs/CORTES.md:4603-4604`. Resultado no navegador [nao verificado].
+- **Rito:** compatível com RED, construção em cópia, verificação independente, certificação e pouso. `CLAUDE.md:20-31,175-179` e `.claude/skills/raias-e-pouso/SKILL.md:45-49`.
+
+**Observações**
+
+1. No anexo x_3, a chamada de `ajustarQuadros` divide linha com a correção de rolagem e foco. Preservar esse trecho e conferir chamadas residuais na cópia de construção. `app/docs/CORTES.md:4587`.
+2. A barra usa `align-items:stretch`. A prova deve medir também a altura total da barra, pois os três quadros podem crescer juntos. `app/templates/chamados/painel_gestao.html:41`.
+3. O novo selo de front deve provar as duas cascas por renderização ou grafo de includes. `.claude/skills/front-ui/SKILL.md:16`.
+4. O aval das 12:35, o teto 95/180 e os horários do construtor não foram confirmados na cópia. Os anexos foram lidos pelo texto fornecido. [nao verificado]
+
+**Censo dos IDs:** além do próprio template, o único leitor encontrado na árvore foi `app/chamados/tests/test_smoke_central_limpa.py:321`, que lê `eq-hoje`. O anexo x_3 também mostra leitura de `auto-hoje` na volta da peça 1.
+
+## 31/12 12:47 · sessao 2ebbd22e4dd6 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/chamados/services/painel.py:235
+
+Construção entregue na cópia, dentro do teto. Resultado das provas [nao verificado].
+
+### N-1 a N-6
+
+| Decisão | Entrega | Onde |
+|---|---|---|
+| N-1 | Conta compartilhada, restrição antes da partição e retorno antecipado | `app/chamados/services/painel.py:212,235-242` |
+| N-2 | Cinco filtros, conta após a leitura e dois cabeçalhos | `app/chamados/views.py:1037,1047-1052,1113-1116` |
+| N-3 | A tela recebe o total e aplica a fotografia antes de avançar `ultimaLeitura` | `app/templates/chamados/painel_gestao.html:312-318,564-568` |
+| N-4 | Atribuição individual dos cabeçalhos e captura de `modulo` | `app/chamados/views.py:1113-1116`, `app/chamados/tests/test_smoke_central_limpa.py:285` |
+| N-5 | Placar restaurado como liberador da resposta atrasada | `app/chamados/tests/test_smoke_central_limpa.py:402` |
+| N-6 | Guarda de `iniciarLeitura` preservada, necessária ao recorte | `app/templates/chamados/painel_gestao.html:547`, `app/folha/tests/test_os6_botao_do_dia_c6.py:207-237` |
+
+### Corridas
+
+Resultados exigidos pelas provas, pendentes de execução.
+
+| Caso | Pílula em cada passo | Prova em `test_smoke_central_limpa.py` |
+|---|---|---|
+| Origem | 2 → abre Ana: 1 → nova mensagem de Ana e reabertura: **1** | 243-245 |
+| Respostas invertidas | 2 → chega Bia: 0 → chega Ana atrasada: **0** | 234-241 |
+| Outra aba | 2 → outra aba lê Ana: 1 → reabre Ana: **1** | 246-249 |
+| Falha de rede ou login | 1 → falha: **1** | 250-256 |
+| Urgência filtrada | 0 → placar recebe mensagem: 1 → reabre: **0** | 257-259,266 |
+| Troca de recorte | 0 → busca Bia: 0 → chega resposta do recorte anterior: **0** | 260-262 |
+
+### Consultas
+
+- Conversa marcada com pessoas não lidas no recorte — **4 consultas adicionais previstas** (`services/raiox.py:84,165`, `services/verbos.py:44-46`, `services/painel.py:237-239`).
+- Conversa comum — **0 adicionais previstas** (`app/chamados/views.py:1049`).
+- A prova de escala exige quatro consultas e somente um chamado entregue à partição, com 0 e 50 chamados adicionais já lidos (`app/chamados/tests/test_central_rapida.py:183-191`).
+
+Medição executada [nao verificado].
+
+Uma exceção da conta se propaga pelo GET. Preservar a entrega do HTML nessa situação exigiria proteção adicional (`app/chamados/views.py:1049-1052`).
+
+### Teto
+
+Primeira coluna de `git diff --numstat HEAD~1`.
+
+| Produto | Linhas |
+|---|---:|
+| `services/painel.py` | 15 |
+| `views.py` | 13 |
+| `painel_gestao.html` | 62 |
+| `_lista_resumo.html` | 5 |
+| **Total** | **95/95** |
+
+| Testes | Linhas | [nao verificado]
+|---|---:|
+| `test_central_rapida.py` | 35 |
+| `test_smoke_central_limpa.py` | 141 |
+| `test_selo_volta_ao_contexto.py` | 4 |
+| **Total** | **180/180** |
+
+`git diff --check` passou. HEAD preservado em `cec0a9b30eb323d76a55dfec986f8b417c6da0d0`.
+
+### Seis defeitos para plantar
+
+Todos pendentes de execução.
+
+| Onde | Trecho literal | Troca | Teste que deve cair | [nao verificado]
+|---|---|---|---|
+| `services/painel.py:236` | `chamados_qs.filter(nao_lidos) if so_mensagens else chamados_qs` | `chamados_qs` | `test_abertos_so_no_resumo_mensagens_e_no_recorte:191` |
+| `services/painel.py:238` | `if v not in FORA_DA_LISTA_PADRAO` | Remover a condição | `test_R1_pilulas_e_recortes:81` |
+| `views.py:1049` | `if request.method == 'GET' and request.GET.get('fio_resumo') == '1':` | `if request.method == 'GET':` | `test_abertos_so_no_resumo_mensagens_e_no_recorte:171,186` |
+| `painel_gestao.html:318` | `ultimaLeitura = Math.max(em, ultimaLeitura);` | Mover para antes da chamada de `fotografiaMensagens` | `test_leituras_em_ordem_inversa_e_fotografias:237` |
+| `painel_gestao.html:305` | `em <= ultimaLeitura \|\| (fotoMensagens.recorte === recorte && em <= fotoMensagens.em)` | `false` | `test_leituras_em_ordem_inversa_e_fotografias:240` |
+| `painel_gestao.html:317` | `if (p.recorte === recorteMensagens()) fotografiaMensagens(mensagens, em);` | `fotografiaMensagens(mensagens, em);` | `test_leituras_em_ordem_inversa_e_fotografias:262` |
+
+**LEI-AKITA:** origem=app/chamados/services/painel.py:235, testemunha=montar_contexto_painel, RED=app/chamados/tests/test_smoke_central_limpa.py:216, quem-mais-le=gaveta, placar e lista por pessoa, juizes novos=0, padrao=Single Source of Truth.
+
+Certificação pelo Code e opus verificador [nao verificado].
 
 ## 31/12 12:45 · sessao ab451b58e3a4 · O280 · construtor · origem=Code
 
@@ -1043,254 +1236,4 @@ Execução da suíte, RED e mutantes **[nao verificado]**, conforme o rito deleg
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 12:04 · sessao a697164394e2 · O280 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED, mutante e suíte | onde: app/ponto/calculador/noturno.py:153
-
-**A-1.** Acrescentada à guarda a condição `any(r.decisao!='nao' for r in rs)`. Com todas negadas, `_cotas` devolve zero após verificar os impedimentos existentes. `noturno.py:57-63,153`
-
-**Caso de origem.** Em 31/12/2026, com previsto de 300 minutos:
-
-- Trabalho = 120 + 240 = 360 minutos.
-- Noturno = 120 + 120 = 240 minutos.
-- Legal = 240 × 8/7 = 274,285714 minutos.
-- HE = `(0,0,0,0)`.
-
-O RED está em `test_v3_noturno_dos_julgados.py:115`. O controle autorizado permanece em `:114`.
-
-**Teto**, conferido por `git diff --numstat HEAD~3`:
-
-| Categoria | Entradas | Teto |
-|---|---:|---:|
-| Produto | 3 + 160 + 2 + 5 = 170 | 170 |
-| Testes | 1 + 8 + 1 + 4 + 166 = 180 | 180 | [nao verificado]
-
-Recuperada uma linha pela chamada direta de `cenario`, preservando todas as provas anteriores. `test_v3_noturno_dos_julgados.py:162`
-
-**Defeito para plantar.** Remover `and any(r.decisao!='nao' for r in rs)` de `noturno.py:153`. O caso novo deve receber quatro `None` e falhar ao exigir quatro zeros.
-
-Execução do RED, mutante e suíte [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0.
-
-## 31/12 11:15 · sessao 54d375ee0cd1 · O280 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED, mutantes e suíte | onde: app/ponto/calculador/noturno.py:153
-
-Diff entregue na cópia, sem commit. **Teto respeitado em 170/180.** A análise sintática passou. Suíte, REDs e mutantes executados [nao verificado]. [nao verificado]
-
-## S-1 a S-5
-
-| Decisão | Entrega |
-|---|---|
-| S-1 | Régua legal restrita ao turno partido pelo juiz existente. `noturno.py:153`, `escala/servico_jornada.py:130` |
-| S-2 | Pausa devida sem julgamento cala os sete campos, inclusive fora da L-084. Preservada a exceção indenizável. `noturno.py:126-140` |
-| S-3 | Declaração transportada em `PausaJanela.extras`, com padrão `(0, 0)`. Excedente com decisão vazia ou negada recebe a causa específica. `pausa_janela.py:19,75,126`, `noturno.py:58-63` |
-| S-4 | Guardas mantidas. A saída órfã pode ter entrada ausente, enquanto a intrajornada verifica a saída ausente. A substituição mudaria a causa publicada. `noturno.py:120`, `intrajornada.py:63`, `dia_e_pares.py:47` | [nao verificado]
-| S-5 | Ordem dos descontos preservada. `noturno.py:37-55` |
-
-## Os oito casos
-
-Valores esperados escritos à mão, em minutos. HE na ordem 50%, 100%, 50% noturna e 100% noturna. `None` representa dúvida.
-
-| Caso | Trabalho | Noturno | Legal | HE | Prova |
-|---|---:|---:|---:|---|---|
-| 1. Origem CCT | 420 | 360 | 411,428571 | (60, 0, 0, 0) | `test_v3_noturno_dos_julgados.py:112` |
-| 2. CCT exata | 360 | 360 | 411,428571 | (0, 0, 0, 0) | `:113` |
-| 3. Partido | 360 | 240 | 274,285714 | (None,)*4 | `:114` |
-| 4. Pausa sem confirmação | None | None | None | (None,)*4 | `:115` |
-| 5. Indenizável | 480 | 480 | 548,571429 | (0, 0, 0, 0) | `:116` |
-| 6. Extra declarada, decisão vazia | 480 | 480 | 548,571429 | (None,)*4 | `:117` |
-| 7. Extra declarada, decisão não | 490 | 490 | 560 | (None,)*4 | `:118` |
-| 8. Declaração sem excedente | 420 | 420 | 480 | (0, 0, 0, 0) | `:119` |
-
-**Motivos dos REDs por leitura da base:**
-
-- Casos 1 e 2: a guarda anterior calava a HE convencional autorizada.
-- Caso 4: a guarda anterior exigia L-084.
-- Caso 6: a causa anterior era `falta decisão da HE`.
-- Caso 7: a negativa devolvia quatro zeros.
-
-Casos 3, 5 e 8 são controles de preservação. O caso 8 detecta também a retirada da comparação entre base e previsto. As causas exatas são cobradas em `test_v3_noturno_dos_julgados.py:82-83,112-124`. Execução dos REDs [nao verificado].
-
-## Teto
-
-Conferido por `git diff --numstat HEAD~2`.
-
-| Categoria | Linhas que entram | Teto |
-|---|---:|---:|
-| Produto | 160 + 2 + 3 + 5 = **170** | 170 |
-| Testes | 166 + 1 + 1 + 4 + 8 = **180** | 180 | [nao verificado]
-
-As quatro linhas de produto foram recuperadas na simplificação de `_janela`, na atribuição de `retorno` e em uma linha em branco redundante. `noturno.py:29-34,107-109,142`.
-
-## Cinco defeitos para plantar
-
-| Onde | Trecho literal | Troca | Caso que deve cair |
-|---|---|---|---|
-| `noturno.py:59` | `r.decisao!='autorizado'` | `r.decisao is None` | 7 |
-| `noturno.py:153` | `not (c.parametros.get('regua_excedente')=='legais' and any(eh_turno_partido(*pausa) for pausa in c.pausas))` | Restaurar `(legais==n or c.parametros.get('regua_excedente')!='legais' or all(r.decisao in (None,'nao') for r in rs))` | 1 e 2 |
-| `noturno.py:153` | `any(eh_turno_partido(*pausa) for pausa in c.pausas)` | `False` | 3 |
-| `noturno.py:126` | `(c.trabalha or l084 in pendencias_he)` | `l084 in pendencias_he` | 4 |
-| `noturno.py:126` | `and not c.vinculo.tipo_escala.intervalo_indenizavel` | Remover a condição | 5 |
-
-Mutantes descritos para certificação pelo Code [nao verificado].
-
-**LEI-AKITA:** origem=app/ponto/calculador/noturno.py, testemunha=pausa_janela.py:19,75,126, RED=test_v3_noturno_dos_julgados.py:112-119, quem-mais-le=diff_calculador.py:95, juizes novos=0, padrao=Single Source of Truth.
-
-PERGUNTAS DE LEI: 0.
-
-## 31/12 11:02 · sessao ce9684324b80 · O280 · leitura · origem=Code
-
-RESUMO: achado | proximo: reduzir | onde: app/ponto/calculador/noturno.py:57
-
-**1. Mesma classe?**
-
-**Sim.** A porta consome parcialmente os julgamentos anteriores. As causas imediatas variam entre os três achados.
-- Leitura anterior: “precedência da base sobre todo o diurno”, “dúvida indevida no adicional convencional” e “zero certo vira dúvida”. `noturno.py:47-55,72-79,148`.
-- Leitura nova: “HE declarada pela escala desaparece”, “CCT autorizada perde até o zero certo” e “pausa fixa sem confirmação fora da L-084”. `noturno.py:61,126,155`.
-- O gatilho por classe está satisfeito. `CLAUDE.md:216-235`.
-
-**2. Julgamento dos três pontos**
-
-**A — HE declarada pela escala. Confirmado por leitura.**
-- CLT comum, escala 22–06, pausa batida 02–03, previsto 420, extra declarada depois de 60, janela ativa, saída às 07h. Consulta vazia.
-- Pela regra: trabalho 480, noturno 480, legal 548,571429, HE `(60,0,60,0)`. Hoje devolve quatro campos sem número. `noturno.py:72-79`.
-- Saída às 07h10, decisão `nao` sobre a ponta: trabalho e noturno 490, legal 560, HE `(60,0,60,0)`. Hoje devolve quatro zeros. `noturno.py:61-62`.
-- Alcançável pela porta real: lê a autorização congelada do dia e recorta a base. `escala/models.py:1477-1506`, `pausa_janela.py:75,107-126`, `diff_calculador.py:95`.
-- **DECIDIDO PELA LEI DOSSIES §7**, `app/docs/DOSSIES.md:177-190`. A declaração autoriza a extra efetivamente trabalhada. O caso simples pertence à 7 pelo N-9. A distribuição complexa por período pode ficar na 8.
-
-**B — Régua convencional fora do turno partido. Confirmado por leitura.**
-- B13: CCT, ciclo 6x1, base contínua, escala 22–05, pausa batida 02–03, previsto 360, sem prorrogação. Decisão `autorizado`.
-- Jornada exata: trabalho 360, noturno 360, legal 411,428571 e quatro zeros. Saída às 06h: trabalho 420, mesmo noturno e legal, HE `(60,0,0,0)`. Hoje ambos devolvem HE indeterminada. `noturno.py:148-156`.
-- A produção atribui `legais` à CCT e transporta esse parâmetro. `app/core/regua_cct.py:445`, `cadastro.py:83-88`.
-- **DECIDIDO PELA LEI L-036 e O316, item 1.** A régua de excedente tem efeito somente no turno partido. A redução noturna segue o cadastro efetivo. `LEIS.md:86`, `app/docs/PROMPTS.md:1259`, `app/core/regua_cct.py:98-114,495-503`.
-- Contínuos pertencem à 7. Cotas especiais do turno partido ficam na 8, conforme N-9.
-
-**C — Pausa fixa sem confirmação. Confirmado por leitura.**
-- CLT comum, escala 22–06, pausa fixa 02–03, previsto 420, marcas 22–06, sem célula, intervalo não indenizável, decisão `autorizado`.
-- Hoje publica trabalho 480, noturno 480, legal 548,571429. A pausa permanece indeterminada. `pausa_janela.py:36-38,86-103`, `noturno.py:126-127,147-161`.
-- A produção permite esse caminho. `dia_e_pares.py:99-106`. A intrajornada já responde `pré-assinalação sem confirmação`. `intrajornada.py:44-45`.
-- **DECIDIDO PELA LEI L-031**, complementada pelo N-12. Os sete campos ficam sem número, com causa. Confirmada a pausa, seriam 420/420/480, com HE zero. `LEIS.md:79-82`. Pertence à 7.
-
-**3. Cura na origem e teto**
-
-| Ponto | Troca proposta | Produto entra/sai |
-|---|---|---:|
-| A | Transportar `extras` em `PausaJanela`, preservar `decisao` e consumir a autorização antes da negativa. A cota completa precisa distinguir minutos declarados efetivos das pontas pendentes. `pausa_janela.py:16-19,75,125-126`, `noturno.py:61-84` | Estimativa +8 a +12 líquidos [nao verificado] |
-| B | Substituir a guarda geral pela família efetiva, usando o juiz existente `eh_turno_partido` e o desenho do dia. `escala/servico_jornada.py:130-156`, `noturno.py:155` | 2/1 |
-| C | Retirar a dependência exclusiva da L-084. Consumir `Intrajornada.causa` e preservar a exceção indenizável e a dúvida específica da L-084. `noturno.py:126-127`, `intrajornada.py:44-45,88-89` | 2/2, estimativa [nao verificado] |
-
-- A autorização efetiva ainda carece de campo próprio. `PausaJanela.decisao` contém a decisão administrativa, enquanto `base`, `trabalho_base` e `fora_entrada/saida/dia` contêm os recortes julgados. `pausa_janela.py:16-19,107-126`.
-- Teto informado 170/170 e 180/180 pelo laudo. Conferência independente do diff [nao verificado].
-- Cura integral estimada em 179–183 linhas de produto, antes de recuperar redundâncias, e pelo menos seis linhas adicionais de teste. Faltariam 9–13 e pelo menos 6, respectivamente [nao verificado]. [nao verificado]
-- Redução proposta: transportar `extras` e acrescentar ao laço de impedimentos a causa `extra declarada na escala: cota da HE depende da fatia 8`. Preservar trabalho e noturno. `noturno.py:58-62,160-161`.
-- Recuperar linhas consumindo as causas de turno aberto e par relâmpago já publicadas em `Intrajornada.causa`. `intrajornada.py:62-69,88-89`, `noturno.py:120-123`. Meta reduzida 170 de produto [nao verificado]. O encaixe dos testes ainda precisa de conferência. [nao verificado]
-- **DECIDIDO PELA LEI N-9, N-12 e seção TETO do contrato.** Se faltar espaço, somente A perde a cota numérica. B e C precisam de cura. `CLAUDE.md:231-235`.
-
-**4. Famílias de entrada que o contrato precisa explicitar**
-
-| Família | Resposta esperada e prova |
-|---|---|
-| Decisão | Autorizada: excedente devido. Negada: zero ressalvada autorização da escala. Vazia: zero certo ou dúvida. Falha: dúvida. Testes existentes `test_v3_noturno_dos_julgados.py:106-112`. | [nao verificado]
-| Autorização da escala | Minutos efetivamente autorizados pela declaração. Prova antiga `test_o146_extra_declarada_da_escala.py:185-240`. Falta prova na porta nova. |
-| Régua | Relógio no contínuo; régua legal especial no partido. B13 cobre apenas consulta vazia. `regua_cct.py:112-114`, `test_v3_noturno_dos_julgados.py:102`. |
-| Ciclo | Trabalho comum determinado; folga, dia misto ou cota especial aguardam classificação. `noturno.py:58,153-154`, `pontualidade.py:115-118`. |
-| Pausa | Batida ou confirmada: descontar. Indenizável: conservar o trabalho. Indeterminada: dúvida. B15/B17 existentes, falta ausência de célula. `test_v3_noturno_dos_julgados.py:104,123-126`. |
-| Feriado | Cota na 8, inclusive aviso específico da dobra 12x36. B10/B11/B20. `test_v3_noturno_dos_julgados.py:99-100,136-138`. |
-| Crédito | Cota na 8 quando há interferência. Prova existente `test_v3_noturno_dos_julgados.py:148`. |
-
-As leituras encontraram novas combinações porque os testes anteriores cobriam famílias isoladas e a guarda misturava seus efeitos. `noturno.py:61-84,126,155`. [nao verificado]
-
-**5. Pedido ao construtor — terceira volta com escopo reduzido**
-
-1. Curar B pelos dois casos escritos acima, conferindo também turno genuinamente partido com régua legal, cuja cota continua indeterminada. `regua_cct.py:98-114`.
-2. Curar C pelo caso sem célula. Controle indenizável: mesmos 480 trabalhados e noturnos, legal 548,571429. Preservar B17. `LEIS.md:79`, `noturno.py:126-127`.
-3. Em A, transportar a declaração e publicar causa específica nos quatro campos de HE até a fatia 8. Conservar as contas de trabalho e noturno dos casos acima. `DOSSIES.md:180-187`.
-4. Plantar cinco defeitos: ignorar a declaração na negativa; restaurar a guarda global da CCT; liberar régua legal do partido; restringir novamente a dúvida de pausa à L-084; retirar a exceção indenizável. `noturno.py:61,126,155`.
-5. Conferir 170/180 antes de entregar, preservar os REDs anteriores e a porta única. Se o escopo reduzido ainda exceder o teto, registrar a insuficiência sem pouso. `CLAUDE.md:166-178,231-235`. [nao verificado]
-
-**6. Medida de produção, somente leitura**
-
-Função real para as duas competências: `diff_calculador.py:69-97`, `_dia_e_pares_v3`, opção `--dia-e-pares-v3 --mes 11/12 --ano 2026`, respeitando `app/ponto/janelas.py:66-69`.
-
-| Ponto | Filtro por causa e minutos a medir | 11/2026 e 12/2026 |
-|---|---|---|
-| A | `extra_declarada_do_dia` positiva, base excedente, decisão vazia ou negada. Somar minutos declarados trabalhados. `pausa_janela.py:75,107-126` | Pessoas/dias/minutos [nao verificado] |
-| B | Régua legal, contínuo, autorizado, HE sem número. Somar excedente determinado e parcela noturna. `noturno.py:72,155-160` | Pessoas/dias/minutos [nao verificado] |
-| C | `fonte='sem pausa julgada'`, pausa devida, não indenizável, fora da L-084. Somar pausa devida e minutos publicados indevidamente. `intrajornada.py:34-45` | Pessoas/dias/minutos [nao verificado] | [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 31/12 10:57 · sessao 8e1f45d7c923 · EMOJI-VIRA-ICONE · leitura · origem=Code
-
-RESUMO: achado | bloqueia 0 | fila 57 | proximo: registrar a lista | onde: app/docs/BACKLOG.md:3044
-
-**57 telas identificadas, 285 pontos de emoji em 71 arquivos.** Contagem por ocorrência no código, incluindo seletores U+FE0F e sem multiplicar partials compartilhados. Uso efetivo em produção [nao verificado]. C = computador/web, A = aplicativo, C+A = ambas as cascas (`app/core/context_processors.py:200-216`). Os caminhos da tabela são relativos a `app/templates/`, salvo indicação.
-
-| Pontos | Tela e rota | Aparelho | Arquivo:linha e emojis | Tipográficos |
-|---:|---|---|---|---:|
-| 27 | Manual do Administrador `/manual/` | C | `core/manual.html:36,93,108,121,138,150,159,208,212,219,265-282,362` ☐⚠️📊✅✏️💬📋⚡🚨📖 | 61 |
-| 23 | Chamado local `/chamados/local/<id>/` | C+A | `chamados/detalhe_local.html:24-378`, `partials/_pergunta_card.html:29` 👁👤🚨⚡🏢🤖📋📅✅❌⚠️🔥🔧📎✏️💬 | 4 |
-| 21 | Central de Atendimento e Solicitações VA/VT — conversa compartilhada | C | `chamados/partials/modal_fio.html:29-729` 📭🚨⚡⚠️⛓️🔔🔧👤🏢🤖✅⚓👁 | 6 |
-| 14 | Férias `/ferias/` e aba Férias da ficha de Colaboradores, Postos, Benefícios, Folha e Retrato | C+A | `ferias/_secao_colab.html:16,77,83,95,103,106,129,140,141,162,165,202-204` ⚠💰🗑✎ | 0 |
-| 14 | Chamados, Central, Meu Atendimento, Turnos abertos, Justificativas e Resolver `/chamados/resolver/` — notas gravadas | C+A | `app/chamados/views.py:1187,1191`, `services/acoes_chamado.py:132,171`, `utils.py:19-23`, `management/commands/alertar_chamados_sla.py:44`, `app/ponto/management/commands/detectar_ausencias.py:868,880` 🔓👤✅❌📎💬⚠️ | 0 |
-| 13 | Bater Ponto `/ponto/bater/`, `/ponto/bater-v2/` | C | `ponto/bater_ponto_v2.html:68,91,99,126,220,293`, `triagem/fora_horario.html:5`, `triagem/turno_regularizar.html:5,8,25,37` ⚠️📷📍✅📋📅 | 1 |
-| 10 | Chamado GLPI `/chamados/<id>/` | C | `chamados/detalhe.html:34-129` 👤🚨⚡🏢🤖📋✏️💬 | 0 |
-| 10 | Glossário Trabalhista `/glossario/` | C | `core/glossario.html:118,123,128,133,154` ⚠️ | 1 |
-| 10 | Painel Operacional `/painel/` | C | `core/painel_operacional.html:128,130,131,140`, `core/_painel_card.html:35,42,45,67,69,70` 🔴📍🔍📺⚠📋⚡ | 5 |
-| 8 | Atendimento por pessoa `/chamados/colaborador/<id>/` | C | `chamados/fio_colaborador.html:119-286` 📍📭👤🔓🏢👁 | 1 |
-| 8 | Turnos em Aberto `/ponto/turnos-abertos/` | C | `ponto/turnos_abertos.html:115,129`, `chamados/partials/painel_chamado_turno.html:11,15,17,53` 📋👤🚨⚡🏢🤖 | 1 |
-| 8 | Painel Situacional inicial `/` | C | `core/dashboard2.html:81,264`, `core/_d2_feed.html:7,17-19` 🔨⚠️👤📍 | 1 |
-| 8 | Vincular Colaboradores `/colaboradores/vincular/` | C | `colaboradores/partials/painel_vinculo.html:21,266`, `agenda_modal.html:142,170`, `agenda_edit_dia.html:35,115,123,128` 📞📅✎📤⚠📋 | 12 |
-| 7 | Central de Atendimento `/chamados/`, `/chamados/painel/` | C | `chamados/painel_gestao.html:147,159,184,185`, `partials/_lista_chamados.html:85,97,99` 🔍👤🚨⚡🔔🔓 | 4 |
-| 7 | Inteligência Operacional `/inteligencia/` | C | `inteligencia/index.html:49,55,72,154,204` ⚡🔴🟡🔵👤📍💰 | 2 |
-| 7 | Bem-vindo `/onboarding/` | C+A | `core/onboarding.html:55,60,68,77,85,97,110` 📷📸🔔📍📱📋✅ | 0 |
-| 7 | Fechamento `/ponto/fechamento/` | C | `ponto/fechamento.html:183,214,217,235,288`, `partials/painel_fechamento.html:84,109` 🔍⚠🔒📊✅ | 3 |
-| 6 | Usuários e Permissões `/configuracoes/usuarios-ad/` | C | `core/config/usuarios_ad.html:53,62,78,88`, `_ficha_setor.html:4`, `_ficha_usuario.html:42` 📁💤👤 | 0 |
-| 6 | Painel do Supervisor `/supervisor/` | C | `core/dashboard_supervisor.html:51,57,71,80,105` ✅⚠️📍📋 | 0 |
-| 6 | Batidas Offline Pendentes `/ponto/offline-pendentes/` | C | `ponto/batidas_offline_pendentes.html:33,80,98,100` ✅⚠️📍 | 0 |
-| 5 | Dados do colaborador `/colaboradores/<id>/detalhe/` | C | `colaboradores/detalhe.html:17,18,19,102,188` 🎯📍🔴 | 0 |
-| 5 | Configurações `/configuracoes/` | C | `core/config/hub.html:11,25,33,65` 🏢📅📋⚙️ | 0 |
-| 5 | Ausências `/ponto/ausencias/` | C | `ponto/ausencias.html:67,81,167`, `partials/painel_ausencia.html:98` 🔍⚠🗂️ | 1 |
-| 4 | Central de Justificativas `/ponto/justificativa/fila/` | C | `ponto/fila_justificativas.html:64,77,129`, `partials/painel_justificativa.html:15` 🔍✗📋🔗 | 3 |
-| 3 | Postos `/colaboradores/postos/` | C | `colaboradores/postos.html:42,56`, `partials/_postos_tabela.html:24` 🔍📍 | 2 |
-| 3 | QR Code — App Hasner WK `/qrcode-app/` | C | `core/qrcode_empresa.html:6,12` 📱🖨️ | 0 |
-| 3 | Meu Atendimento `/chamados/meu-atendimento/` | C+A | `chamados/meu_atendimento.html:87,123,140` 📋📭 | 0 |
-| 3 | Regularizar retorno `/ponto/regularizar-retorno/` | C | `ponto/regularizar_retorno.html:17,51` 🚨⚠️ | 0 |
-| 3 | Justificar Ponto `/ponto/justificativa/abrir/` | C+A | `ponto/justificativa_form.html:19,74` ✅⚠️ | 0 |
-| 3 | Materializar Saída Retroativa `/ponto/justificativa/<id>/materializar-saida/` | C | `ponto/materializar_saida_retroativa.html:17,32` ⚠️⛔ | 0 |
-| 2 | Mapa do Painel Operacional, Painel Situacional `/colaboradores/painel-situacional/`, Ficha, Dados do colaborador e Furos `/relatorios/furos/` | C+A | `ponto/partials/geo_detalhe_turno.html:10,34` ⚠🚩 | 0 |
-| 2 | Verificação de PDF Auditável `/chamados/verificar/<hash>/` | C | `chamados/verificar_pdf.html:31,53` ⚠✗ | 1 |
-| 2 | Histórico de chamados `/relatorios/historico-chamados/` | C | `relatorios/historico_chamados.html:77,89` 🔍ℹ️ | 1 |
-| 2 | Feriados `/configuracoes/feriados/` | C | `core/config/feriados.html:20,28` 🌐 | 1 |
-| 2 | Solicitações VA/VT `/colaboradores/beneficios/solicitacoes/` | C | `colaboradores/painel_solicitacao_beneficio.html:23,24` ✅❌ | 1 |
-| 2 | Meus Holerites `/holerite/meus/` | C+A | `holerite/meus.html:16,24` ✅📄 | 0 |
-| 1 | Login `/login/` | C | `login.html:143` ⚠ | 0 |
-| 1 | Comunicados `/comunicados/console/` | C | `comunicados/console.html:13` 🔔 | 0 |
-| 1 | Lançar ausência `/ponto/ausencias/lancar/` | C | `ponto/lancar_ausencia.html:16` 🔍 | 0 |
-| 1 | Verificação de comprovante/documento `/holerite/verificar/<id>/`, `/holerite/verificar-documento/<id>/` | C | `holerite/verificar.html:43` ✗ | 1 |
-| 1 | Confirmação de leitura `/holerite/confirmacao/` | C | `holerite/confirmacao.html:28` ✅ | 0 |
-| 1 | Histórico de atestados `/ponto/ausencias/<id>/atestados/` | C | `ponto/historico_atestados.html:12` 🚨 | 0 |
-| 1 | Exportar Domínio `/folha/exportar/` | C | `folha/exportar.html:56` 🔎 | 1 |
-| 1 | Folha de Pagamento anterior `/folha/` | C | `folha/index.html:26` 🔎 | 0 |
-| 1 | Exclusão de Dados Pessoais `/exclusao-dados/` | A | `core/exclusao_dados.html:14`, `app/core/views.py:962-966` 📄 | 0 |
-| 1 | Novo/Editar posto `/colaboradores/postos/novo/`, `/postos/<id>/editar/` | C | `colaboradores/posto_form.html:81` 📍 | 0 |
-| 1 | Colaboradores `/colaboradores/` | C | `colaboradores/lista.html:34` 🔍 | 1 |
-| 1 | Menu Ajuda — compartilhado pelas telas autenticadas da casca web | C | `base.html:112,268` 📖 | 0 |
-| 1 | Filtro Praça — Colaboradores, Postos e relatórios Horas `/relatorios/horas/`, Inconsistências `/inconsistencias/`, Absenteísmo `/absenteismo/`, Atestados `/atestados/`, Férias vencendo `/ferias-vencendo/`, Afastados `/afastados/`, Benefícios `/beneficios/` | C | `core/_filtro_praca.html:3` 🔍, `app/relatorios/urls.py:11-19` | 0 |
-| 1 | Ficha — Colaboradores, Postos, Benefícios VA/VT `/colaboradores/beneficios/`, Folha `/folha/gestao/` e Retrato `/folha/exportar/retrato/` | C+A | `colaboradores/partials/painel_colaborador.html:95` ⚠ | 3 |
-| 1 | Calendário da ficha, Dados do colaborador e diagnóstico do Painel Situacional | C+A | `ponto/partials/_veredito_lote_barra.html:6` ☑ | 4 |
-| 1 | Botão compartilhado da Central, Vincular e Painel Operacional | C | `colaboradores/partials/botao_painel_situacional.html:26` 📊 | 0 |
-
-**Fora das telas:** comentários 9 (`app/static/css/hasner-ui.css:1180`, `app/static/js/dropdown.js:2`); docstrings 13 (`app/chamados/models.py:4277`, `app/core/services/painel_op.py:4`); comandos 16 (`app/ponto/management/commands/checklist_golive.py:151`, `app/tools/check_frontend_urls.py:118`); log 1 (`app/static/js/hasner-icons.js:29`); notificações 34 (`app/api/views.py:2406`, `app/chamados/services/acoes_chamado.py:139`); WhatsApp 0; outros internos 8 (`app/chamados/services/painel.py:513`, `app/ponto/services/triagem_batida.py:67`).
-**Renderização [nao verificado]:** outros 26 pontos em `ponto/bater_ponto.html:50-272` (17), `holerite/lista_dp.html:32,58` (2), `chamados/partials/tabela_chamados.html:34-61` (5), `core/_d2_alertas.html:6,36` (2).
-
-**Tipográficos:** 169 no código, 135 com caminho de tela identificado. Além da tabela, Contas e setores 3 (`core/config/_contas_setores_contas.html:12,16`, `app/static/js/contas-setores.js:168`); Plano de Escalas 1 (`escala/_tipos_resultado.html:51`); Folha 4 (`folha/gestao.html:93`, `_gestao_lista.html:31`, `_gestao_colunas.html:16,29`); Fila de flip 2 (`ponto/flip_fila.html:15,17`); Histórico de lançamentos 1 (`holerite/historico_lotes.html:35`); Espelho PDF 1 (`relatorios/espelho_pdf_avulso.html:80`); paginação compartilhada 1 (`app/static/js/hasner-table.js:322`). A L10 libera expressamente as setas e ▶◀. Não menciona ✓✕★▾ expressamente (`app/docs/LEIS-UI.md:121-146`).
-
-**Carona no quadro:** Absenteísmo, Atestados, Afastados e painel de Ausências → AUSENCIAS-UI; relatórios restantes → RELATORIOS-UI, respeitando as exclusões registradas; Resolver → RESOLVER-CALENDARIO-SOBRA-NO-CELULAR; menu e casca do colaborador → TELA-DO-COLAB-VISUAL (`app/docs/BACKLOG.md:3036,3043,3138,3590,2745`). Vincular → VINCULAR-UI (`:3034`); Central → CENTRAL-DE-ACAO-LISTA-F5 (`:3122`). Plano de Escalas tem somente seta tipográfica (`:3037`, `escala/_tipos_resultado.html:51`).
-**Conferência:** Python e `rg`, com enumeração independente dos 1.252 arquivos, encontraram exatamente 432 pontos brutos em 112 arquivos e 169 tipográficos em 65 arquivos. Diferenças: zero. Retirados os 40 tipográficos sobrepostos, restam 392 pontos = 285 de tela + 81 fora de tela + 26 sem render comprovado. As 57 telas são as identificadas nominalmente, sem multiplicar o menu geral por todas as páginas herdeiras. Total adicional dessas páginas e renderização nativa [nao verificado].
-
-PERGUNTAS DE LEI: 0
-
-_2512 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2516 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
