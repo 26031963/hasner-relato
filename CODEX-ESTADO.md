@@ -1,7 +1,89 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 10:57** · publicado em **31/12/2026 11:00** (UTC-3)
+> Ultima resposta processada: **31/12/2026 11:02** · publicado em **31/12/2026 11:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 11:02 · sessao ce9684324b80 · O280 · leitura · origem=Code
+
+RESUMO: achado | proximo: reduzir | onde: app/ponto/calculador/noturno.py:57
+
+**1. Mesma classe?**
+
+**Sim.** A porta consome parcialmente os julgamentos anteriores. As causas imediatas variam entre os três achados.
+- Leitura anterior: “precedência da base sobre todo o diurno”, “dúvida indevida no adicional convencional” e “zero certo vira dúvida”. `noturno.py:47-55,72-79,148`.
+- Leitura nova: “HE declarada pela escala desaparece”, “CCT autorizada perde até o zero certo” e “pausa fixa sem confirmação fora da L-084”. `noturno.py:61,126,155`.
+- O gatilho por classe está satisfeito. `CLAUDE.md:216-235`.
+
+**2. Julgamento dos três pontos**
+
+**A — HE declarada pela escala. Confirmado por leitura.**
+- CLT comum, escala 22–06, pausa batida 02–03, previsto 420, extra declarada depois de 60, janela ativa, saída às 07h. Consulta vazia.
+- Pela regra: trabalho 480, noturno 480, legal 548,571429, HE `(60,0,60,0)`. Hoje devolve quatro campos sem número. `noturno.py:72-79`.
+- Saída às 07h10, decisão `nao` sobre a ponta: trabalho e noturno 490, legal 560, HE `(60,0,60,0)`. Hoje devolve quatro zeros. `noturno.py:61-62`.
+- Alcançável pela porta real: lê a autorização congelada do dia e recorta a base. `escala/models.py:1477-1506`, `pausa_janela.py:75,107-126`, `diff_calculador.py:95`.
+- **DECIDIDO PELA LEI DOSSIES §7**, `app/docs/DOSSIES.md:177-190`. A declaração autoriza a extra efetivamente trabalhada. O caso simples pertence à 7 pelo N-9. A distribuição complexa por período pode ficar na 8.
+
+**B — Régua convencional fora do turno partido. Confirmado por leitura.**
+- B13: CCT, ciclo 6x1, base contínua, escala 22–05, pausa batida 02–03, previsto 360, sem prorrogação. Decisão `autorizado`.
+- Jornada exata: trabalho 360, noturno 360, legal 411,428571 e quatro zeros. Saída às 06h: trabalho 420, mesmo noturno e legal, HE `(60,0,0,0)`. Hoje ambos devolvem HE indeterminada. `noturno.py:148-156`.
+- A produção atribui `legais` à CCT e transporta esse parâmetro. `app/core/regua_cct.py:445`, `cadastro.py:83-88`.
+- **DECIDIDO PELA LEI L-036 e O316, item 1.** A régua de excedente tem efeito somente no turno partido. A redução noturna segue o cadastro efetivo. `LEIS.md:86`, `app/docs/PROMPTS.md:1259`, `app/core/regua_cct.py:98-114,495-503`.
+- Contínuos pertencem à 7. Cotas especiais do turno partido ficam na 8, conforme N-9.
+
+**C — Pausa fixa sem confirmação. Confirmado por leitura.**
+- CLT comum, escala 22–06, pausa fixa 02–03, previsto 420, marcas 22–06, sem célula, intervalo não indenizável, decisão `autorizado`.
+- Hoje publica trabalho 480, noturno 480, legal 548,571429. A pausa permanece indeterminada. `pausa_janela.py:36-38,86-103`, `noturno.py:126-127,147-161`.
+- A produção permite esse caminho. `dia_e_pares.py:99-106`. A intrajornada já responde `pré-assinalação sem confirmação`. `intrajornada.py:44-45`.
+- **DECIDIDO PELA LEI L-031**, complementada pelo N-12. Os sete campos ficam sem número, com causa. Confirmada a pausa, seriam 420/420/480, com HE zero. `LEIS.md:79-82`. Pertence à 7.
+
+**3. Cura na origem e teto**
+
+| Ponto | Troca proposta | Produto entra/sai |
+|---|---|---:|
+| A | Transportar `extras` em `PausaJanela`, preservar `decisao` e consumir a autorização antes da negativa. A cota completa precisa distinguir minutos declarados efetivos das pontas pendentes. `pausa_janela.py:16-19,75,125-126`, `noturno.py:61-84` | Estimativa +8 a +12 líquidos [nao verificado] |
+| B | Substituir a guarda geral pela família efetiva, usando o juiz existente `eh_turno_partido` e o desenho do dia. `escala/servico_jornada.py:130-156`, `noturno.py:155` | 2/1 |
+| C | Retirar a dependência exclusiva da L-084. Consumir `Intrajornada.causa` e preservar a exceção indenizável e a dúvida específica da L-084. `noturno.py:126-127`, `intrajornada.py:44-45,88-89` | 2/2, estimativa [nao verificado] |
+
+- A autorização efetiva ainda carece de campo próprio. `PausaJanela.decisao` contém a decisão administrativa, enquanto `base`, `trabalho_base` e `fora_entrada/saida/dia` contêm os recortes julgados. `pausa_janela.py:16-19,107-126`.
+- Teto informado 170/170 e 180/180 pelo laudo. Conferência independente do diff [nao verificado].
+- Cura integral estimada em 179–183 linhas de produto, antes de recuperar redundâncias, e pelo menos seis linhas adicionais de teste. Faltariam 9–13 e pelo menos 6, respectivamente [nao verificado]. [nao verificado]
+- Redução proposta: transportar `extras` e acrescentar ao laço de impedimentos a causa `extra declarada na escala: cota da HE depende da fatia 8`. Preservar trabalho e noturno. `noturno.py:58-62,160-161`.
+- Recuperar linhas consumindo as causas de turno aberto e par relâmpago já publicadas em `Intrajornada.causa`. `intrajornada.py:62-69,88-89`, `noturno.py:120-123`. Meta reduzida 170 de produto [nao verificado]. O encaixe dos testes ainda precisa de conferência. [nao verificado]
+- **DECIDIDO PELA LEI N-9, N-12 e seção TETO do contrato.** Se faltar espaço, somente A perde a cota numérica. B e C precisam de cura. `CLAUDE.md:231-235`.
+
+**4. Famílias de entrada que o contrato precisa explicitar**
+
+| Família | Resposta esperada e prova |
+|---|---|
+| Decisão | Autorizada: excedente devido. Negada: zero ressalvada autorização da escala. Vazia: zero certo ou dúvida. Falha: dúvida. Testes existentes `test_v3_noturno_dos_julgados.py:106-112`. | [nao verificado]
+| Autorização da escala | Minutos efetivamente autorizados pela declaração. Prova antiga `test_o146_extra_declarada_da_escala.py:185-240`. Falta prova na porta nova. |
+| Régua | Relógio no contínuo; régua legal especial no partido. B13 cobre apenas consulta vazia. `regua_cct.py:112-114`, `test_v3_noturno_dos_julgados.py:102`. |
+| Ciclo | Trabalho comum determinado; folga, dia misto ou cota especial aguardam classificação. `noturno.py:58,153-154`, `pontualidade.py:115-118`. |
+| Pausa | Batida ou confirmada: descontar. Indenizável: conservar o trabalho. Indeterminada: dúvida. B15/B17 existentes, falta ausência de célula. `test_v3_noturno_dos_julgados.py:104,123-126`. |
+| Feriado | Cota na 8, inclusive aviso específico da dobra 12x36. B10/B11/B20. `test_v3_noturno_dos_julgados.py:99-100,136-138`. |
+| Crédito | Cota na 8 quando há interferência. Prova existente `test_v3_noturno_dos_julgados.py:148`. |
+
+As leituras encontraram novas combinações porque os testes anteriores cobriam famílias isoladas e a guarda misturava seus efeitos. `noturno.py:61-84,126,155`. [nao verificado]
+
+**5. Pedido ao construtor — terceira volta com escopo reduzido**
+
+1. Curar B pelos dois casos escritos acima, conferindo também turno genuinamente partido com régua legal, cuja cota continua indeterminada. `regua_cct.py:98-114`.
+2. Curar C pelo caso sem célula. Controle indenizável: mesmos 480 trabalhados e noturnos, legal 548,571429. Preservar B17. `LEIS.md:79`, `noturno.py:126-127`.
+3. Em A, transportar a declaração e publicar causa específica nos quatro campos de HE até a fatia 8. Conservar as contas de trabalho e noturno dos casos acima. `DOSSIES.md:180-187`.
+4. Plantar cinco defeitos: ignorar a declaração na negativa; restaurar a guarda global da CCT; liberar régua legal do partido; restringir novamente a dúvida de pausa à L-084; retirar a exceção indenizável. `noturno.py:61,126,155`.
+5. Conferir 170/180 antes de entregar, preservar os REDs anteriores e a porta única. Se o escopo reduzido ainda exceder o teto, registrar a insuficiência sem pouso. `CLAUDE.md:166-178,231-235`. [nao verificado]
+
+**6. Medida de produção, somente leitura**
+
+Função real para as duas competências: `diff_calculador.py:69-97`, `_dia_e_pares_v3`, opção `--dia-e-pares-v3 --mes 11/12 --ano 2026`, respeitando `app/ponto/janelas.py:66-69`.
+
+| Ponto | Filtro por causa e minutos a medir | 11/2026 e 12/2026 |
+|---|---|---|
+| A | `extra_declarada_do_dia` positiva, base excedente, decisão vazia ou negada. Somar minutos declarados trabalhados. `pausa_janela.py:75,107-126` | Pessoas/dias/minutos [nao verificado] |
+| B | Régua legal, contínuo, autorizado, HE sem número. Somar excedente determinado e parcela noturna. `noturno.py:72,155-160` | Pessoas/dias/minutos [nao verificado] |
+| C | `fonte='sem pausa julgada'`, pausa devida, não indenizável, fora da L-084. Somar pausa devida e minutos publicados indevidamente. `intrajornada.py:34-45` | Pessoas/dias/minutos [nao verificado] | [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 10:57 · sessao 8e1f45d7c923 · EMOJI-VIRA-ICONE · leitura · origem=Code
 
@@ -882,74 +964,4 @@ RED, mutantes e suíte [nao verificado]. Diff sem commit. [nao verificado]
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 08:48 · sessao 241720d36191 · O280 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 7 | proximo: corrigir a identificação do par relâmpago na intrajornada | onde: app/ponto/calculador/intrajornada.py:65
-
-**BLOQUEIO**
-
-- **B1. Período curto legítimo confundido com turno relâmpago.** A nova guarda examina cada período trabalhado, inclusive dentro de jornada longa. Exemplo, 08:00–12:00 e 12:20–12:25, com pausa cadastrada de 60: trabalho 245, gozado 20, indenização devida 40. O código devolve dúvida pelo último período de cinco minutos. O detector existente julga o turno completo. O produtor admite períodos superiores a 60 segundos. `intrajornada.py:65-74`, `dia_e_pares.py:50-60`, `detectar_par_relampago.py:27-34,65-73`, `LEIS.md:80`. Bloqueia pela entrega incorreta de caso abrangido pela fatia, `CLAUDE.md:166-170`.
-
-**1. Contas à mão**
-
-Ordem das parcelas: trabalho, devido, gozado, suprimido, indenizado, devolvido. Minutos de relógio. Assumo regime CLT, trabalho autorizado e cadastro confirmado, salvo indicação contrária. `LEIS.md:79-82`, `PROMPTS.md:215,1221-1222`.
-
-- **(a)** 360, 15, 0, 15, 15, 0. Código igual. `escala/models.py:20-24`, `intrajornada.py:25-47,84-85`.
-- **(b)** 360min01s, 60, 0, 60, 60, 0. Código igual. Se o segundo excedente estiver cortado pela janela, devido 15. `LEIS.md:117`, `intrajornada.py:25-35`.
-- **(c)** 540, 60, 0, 60, 60, 60. Código igual. `LEIS.md:79-80`, `pausa_janela.py:80-89`, `intrajornada.py:34-47,84-85`.
-- **(d)** No envelope 08:00–17:00, 540 − 25 − 24 = 491. Resultado 491, 60, 49, 11, 11, 11. Código igual. `LEIS.md:80,154`, `intrajornada.py:25-35,75-85`.
-- **(e)** Primeiro bloco 365, 60, 55, 5, 5, 5. Segundo 396, 30, 24, 6, 6, 6. Total 761, 90, 79, 11, 11, 11. Código igual com identidades, cadastros e ajuste comprovados. A porta real ainda declara dúvida. `LEIS.md:80,961`, `intrajornada.py:28-35,60-85`, `diff_calculador.py:92`.
-- **(f)** Duração declarada de 60, elegível e não indenizável: 720 − 60 = 660. Resultado 660, 60, 60, 0, 0, 0. Código igual. `CORTES.md:1069`, `pausa_janela.py:135-149`, `intrajornada.py:25-43`.
-
-**2. Tolerância**
-
-- Pelo dia inteiro. O corte diz expressamente que interessa o dia com mais de dez minutos. O código soma os candidatos de todas as jornadas identificadas do colaborador e indeniza integralmente acima de 600 segundos. Sem atribuição dos vínculos ou blocos, propaga a dúvida. `CORTES.md:1209`, `LEIS.md:80`, `intrajornada.py:60-85`.
-
-**3. AVISOS**
-
-- `HE fora da janela`: pode ignorar na conta da pausa, cuja duração autorizada vem de `trabalho_base`. `LEIS.md:117`, `intrajornada.py:25`.
-- `teto da janela de HE`: idem, com a base já recortada. `pausa_janela.py:104-114`.
-- `pausa por duração sem instante`: pode ignorar para esta quantidade, pois o desconto escalar está disponível. `pausa_janela.py:135-149`, `intrajornada.py:25-26`.
-- `pausa abaixo do piso`: pode ignorar financeiramente. O juiz já excluiu esse gozo. `turnos.py:499-545`.
-- As demais causas impedem a conta e ficam escritas. A exceção legítima é SDF comprovado com ajuste individual desconhecido, cuja indenização continua zero pela isenção. `intrajornada.py:17-24,29-31,69,78-89`, `LEIS.md:81`.
-
-**4–7. Período, dúvidas, cadastro e consultas**
-
-- `max` compara a tupla pelo instante inicial, incluindo a data após meia-noite. Sem segmento, devolve `None`. `intrajornada.py:14`, `periodo.py:288-304`.
-- Só pendência sem bloco: seis campos `None`, causa escrita. Aberto: conserva trabalho fechado, demais campos indeterminados. Relâmpago de seis minutos: trabalho 6, indenização indeterminada, ressalvado B1. `intrajornada.py:55-90`, `test_v3_intrajornada_julgada.py:135-148`.
-- CCT sem SDF: conserva trabalho, devido, gozado e suprimido quando determinados. Indenização e devolução ficam `None`. `intrajornada.py:36-40,73`.
-- **F1.** A guarda SDF alcança todo `regime_trabalhista != 'clt'`, inclusive CCT com supressão zero. É dúvida explícita, excessivamente abrangente nesses casos. Quantidade de pessoas e proporção da casa [nao verificado]. O anexo carece do efetivo por regime. `intrajornada.py:39-40,71-73`.
-- L-034 determina piso legal para empresa CLT. A isenção SDF vem da cláusula 25 da CCT. Isso fundamenta a inaplicabilidade da isenção convencional nesse regime. Inexistência da modalidade SDF em empresa CLT [nao verificado]. `LEIS.md:81,84,954`.
-- **F2.** `ajuste_individual` hoje chega exclusivamente por argumento explícito. O mínimo sindical existe, mas a prova individual exigida pela cláusula 35 não está demonstrada. Mesmo quando o cadastrado já é 60, a guarda do ajuste produz dúvida desnecessária. `core/models.py:66-67`, `LEIS.md:961`, `intrajornada.py:7,28-34,72-73`.
-- **F3.** A identidade e a atribuição por jornada seguem pendentes na alimentação real, dentro do adiamento autorizado. `dia_e_pares.py:41-49`, `cadastro.py:40-48`, `diff_calculador.py:92`.
-- **F4.** Trabalho vazio com cadastro de 60 e marca indenizável pode produzir indenização de 60 com `periodo=None`. Falta provar o tratamento dessa fronteira. Ocorrência real [nao verificado]. `intrajornada.py:13-14,25-47,84-85`.
-- Consultas adicionais esperadas no DIFF: **zero**. O cadastro carrega antecipadamente `tipo_escala` e `colaborador__empresa`, e o juiz devolve objetos da lista carregada. Tempo em segundos [nao verificado]. `cadastro.py:18-24,40-48`, `escala/alimentacao.py:300-306`.
-
-**8. Decisões de x_5**
-
-- I-1 cumprida. Porta exclusiva e relações carregadas. `diff_calculador.py:92-97`, `cadastro.py:21-22`.
-- I-2 cumprida. Piso, segundos, máximo cadastral e ajuste. `intrajornada.py:25-35`.
-- I-3 cumprida. Agrupa pela identidade e declara falta dela. `intrajornada.py:17-18,56-61`.
-- I-4 cumprida. Tolerância diária. `intrajornada.py:75-85`.
-- I-5 cumprida. Marca, pausa batida e pré-assinalação. `intrajornada.py:37-47`.
-- I-6 cumprida. Devolução limitada. `intrajornada.py:47,85`.
-- I-7 em parte. Último período e SDF implementados, com F1 e F4. `intrajornada.py:14,39-43`.
-- I-8 cumprida no recorte autorizado, com F3. `intrajornada.py:60-89`.
-- I-9 em parte. Causas expressas, mas B1 classifica indevidamente período legítimo. `intrajornada.py:62-74`.
-- I-10 cumprida. Lacunas explicitadas no código e no anexo do construtor. `intrajornada.py:17-24,30-40`.
-- I-11 cumprida. Selo inclui apelidos e varre o calculador. `test_s5b_porta_unica.py:77-95`.
-- I-12 em parte. Reutiliza o piso existente, porém B1 cria classificação inadequada do relâmpago. `intrajornada.py:4-5,27,65`.
-
-**Proibido dos avais:** v2, fechamento, espelho, folha, migrations, DIA e fatias futuras sem alterações no patch fornecido. Porta sem escrita, sem troca de pagador, sem exceção por pessoa, nome ou CPF. A ressalva de autoridade é B1. `intrajornada.py:1-90`, `diff_calculador.py:92-97`. Teto informado 93/120 e 164/170, dentro do autorizado. Identidade Git da cópia [nao verificado].
-
-**9. Provas**
-
-- **F5.** Faltam SDF com pausa batida e o caso exato 12x36 noturno por duração. B16 usa 6x1 e oito horas brutas. `test_v3_intrajornada_julgada.py:126-128,150-154`.
-- **F6.** Faltam pendência sem bloco, jornada sem trabalho e exercício explícito dos avisos da janela. `test_v3_intrajornada_julgada.py:47-59,135-148`.
-- **F7.** As respostas principais são literais da regra. A soma das parcelas repete a agregação como propriedade autorizada. O teto da devolução está fixado em 60 e as consultas são testadas em objetos construídos em memória, não na carga real. `test_v3_intrajornada_julgada.py:155-163`.
-
-RED na base, mutantes, suíte, bateria e prova do dinheiro [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_2493 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2494 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

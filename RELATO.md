@@ -31706,3 +31706,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:56 colhido O280 verif_f7b/r.rc (10:55 rc=0): fatia 7, três pontos: a hora extra declarada na escala some, a convenção com hora autorizada responde "não sei" onde a conta dá zero, e a pausa fixa sem confirmação sai com número
 - 10:56 LACO O280 fatia 7: mesmo arquivo e mesma contagem da leitura das 10:11 (3 e 3); DESPACHO O280: decidir pela lei antes da terceira volta -> Codex leitura (laco_f7b)
 - 10:57 colhido EMOJI-VIRA-ICONE lista/r.rc (10:57 rc=0): 57 telas ainda imprimem emoji, 285 pontos em 71 arquivos; registrada no BACKLOG, sem construir
+- 11:05 colhido O280 laco_f7b/r.rc (11:02 rc=0): DECIDIDO PELA LEI L-036, O316, L-031 e DOSSIES §7: reduzir | contestável; a conta da extra declarada na escala fica para a fatia 8, com a causa escrita
+- 11:05 colhido O280 alcance_f7b/r.rc (11:04 rc=0): em 12/2026, extra declarada 116 dias, régua da convenção 12 dias de 3 pessoas, pausa sem confirmação em dia de trabalho 22 dias; ninguém recebe por este motor
+- 11:05 PUXADA O280 -> vaga 2: construtor_f7d, a terceira e última volta da fatia 7
