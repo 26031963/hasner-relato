@@ -30941,3 +30941,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 22:15 colhido ESMERIL-DA-FABRICA defeitos_alivio2/r.rc (22:14 rc=0) -- 14 de 14 defeitos pegos, com selo vermelho, selo sem recibo e recibo de outra árvore entre eles
 - 22:15 colhido ESMERIL-DA-FABRICA roda_alivio2/r.rc (22:14 rc=0) -- 9 selos vizinhos verdes no commit 5f189fcf6
 - 22:15 DESPACHO TROCA-DE-POSTO-SEM-VINCULO: conferência do aval e dossiê curto -> Codex | construtor -> Codex, na vaga livre depois do motor | leitura final -> opus com APROVA-DIFF | lista dos 71 -> sonda de leitura e sombra, depois do pouso
+- 22:18 colhido ESMERIL-DA-FABRICA verif_alivio2/r.rc (22:17 rc=0) -- 6 pontos que seguram, contra 9 da leitura anterior; laço por classe disparado: o Codex compara os dois laudos e decide pela lei (laco_alivio)
+- 22:18 DESPACHO ESMERIL-DA-FABRICA: laço do alívio -> Codex leitura
+- 22:18 colhido TROCA-DE-POSTO-SEM-VINCULO logs/avais/POSTO-LEVA-A-ESCALA-3012-2215/r.rc (22:18 rc=0) -- RESUMO: verde | divergencias 0 | observacoes 10 | proximo: dossiê curto antes do construtor | onde: CLAUDE.md:193

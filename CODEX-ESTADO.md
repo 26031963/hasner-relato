@@ -1,7 +1,324 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 22:12** · publicado em **30/12/2026 22:15** (UTC-3)
+> Ultima resposta processada: **30/12/2026 22:21** · publicado em **30/12/2026 22:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 22:21 · sessao 3936adc0b19d · ESMERIL-DA-FABRICA · leitura · origem=Code
+
+RESUMO: verde | proximo: conferir os dois lancadores e pousar em anotacao | onde: bin/selos_pouso.py:78
+
+**1. MESMA CLASSE? Sim.**
+
+- x_1: “O wrapper executa o juiz do HEAD anterior”, deixando a primeira subida sem cobrança. (x_1_leitura_1.md:20)
+- x_2: “Primeira subida usa o juiz do HEAD antigo, sem cobrança”. (x_2_leitura_2.md:5)
+- A queda de nove para seis bloqueios conserva o gatilho por classe. (CLAUDE.md:223-228)
+
+**2. Julgamento dos seis bloqueios**
+
+- **B1 — Morde agora.** O primeiro merge usa o juiz antigo, que ainda não cobra recibo. Limite existente. Segura enquanto o lançador novo não fizer a cobrança antes do primeiro merge. (bin/hooks.sh:87-90)
+- **B2 — Morde agora em parte.** Sem `--pouso`, não há recibo. O mínimo de 140 somente prejudicará dispensas futuras. Segura enquanto a integração dos lançadores estiver incompleta. (bin/suite_impacto_host.sh:479, x_8_lancador_do_pouso_de_hoje.sh:28)
+- **B3 — Morde agora.** Documento vigiado pode ficar vermelho. Num merge exclusivamente documental, `cobra` responde `Merge so de documento`, rc 0. O hook prossegue aos demais juízes. A exceção documental já existe e foi preservada pela decisão R-5. (bin/selos_pouso.py:108-109, bin/commit_msg.sh:57-63, x_6_pedido_da_volta.md:41)
+- B3 também permite documentos vigiados diferentes dos certificados junto de outros arquivos. Responde `Recibo verde` se o restante conferir. O lançador anterior já compara árvores desconsiderando `app/docs/`. Limite existente. Não segura esta subida. (bin/selos_pouso.py:108-113, x_8_lancador_do_pouso_de_hoje.sh:19,92)
+- **B4 — Morde agora na prova dos elos.** Elo inferior muda uma dependência, superior restaura, bateria inteira verde no topo. Ao cobrar o inferior, `cobra` aceita a árvore registrada entre os elos e responde `Recibo verde`, rc 0. Vermelho efetivo no inferior [nao verificado]. (bin/selos_pouso.py:48-49,111-113)
+- A bateria única do topo já existe. A dispensa acrescentaria outro risco. O pedido da volta colocou expressamente esse caso na lista. Não segura esta subida. (x_7_lancador_da_bateria_de_hoje.sh:1-2, x_6_pedido_da_volta.md:45)
+- **B5 — Morde agora após existir recibo anterior.** Recibo verde válido, nova tentativa falha ao gravar, bateria devolve 71. O lançador recusa. A cobrança isolada ainda pode responder `Recibo verde`, rc 0, pelo recibo anterior. (bin/suite_impacto_host.sh:495-503, bin/selos_pouso.py:110-113)
+- A guarda anterior dependia do lançador. Conservada a cobrança do resultado da tentativa corrente, não há regressão demonstrada. Não segura esta subida. (x_8_lancador_do_pouso_de_hoje.sh:26-28)
+- **B7 — Só prejudica a execução quando ligar a dispensa.** Impressão incompleta pode produzir escolha errada, mas `anota: true` obriga a execução. Não segura esta subida. (bin/selos_pouso.py:27-37,78)
+
+**3. Decisão pela lei viva**
+
+- ENTRADA-DE-OBRA (2). Impacto declarado de zero colaboradores, zero minutos de folha e nenhuma competência. Dias medidos pela função real [nao verificado]. (x_3_aval.txt:3, CLAUDE.md:263-270)
+- MENOS-E-MAIS. Aproveitar os lançadores existentes e conservar os 149 selos obrigatórios atende à primeira subida sem ampliar o mecanismo. (CLAUDE.md:179-183, bin/selos_pouso.py:78, x_2_leitura_2.md:51-52)
+- **DECIDIDO PELA LEI 7b, opção (a) | contestável.** Pousar após fechar B1 e B2 nos lançadores. Os demais achados ficam registrados nas condições da dispensa. (CLAUDE.md:166-174)
+- Teto de 200/200 em ambas as contas. Conservar a segunda volta disponível. Contagem independente do diff [nao verificado]. (x_2_leitura_2.md:66-67)
+- A sessão informa 14/14 defeitos plantados e nove selos vizinhos verdes. Bateria integral e aprovação final [nao verificado]. (x_3_aval.txt:19,22)
+
+**4. Comandos obrigatórios nos lançadores**
+
+- Bateria: `rodada_exclusiva "$D" "$W" timeout -k 60 7200 bash "$W/bin/volta_intermediaria.sh" --somente-host "$W" --pouso` (bin/volta_intermediaria.sh:30-33).
+- Preservar o rc real, a conferência da cópia e exigir `grep -aEx 'SELOS POUSO: rodados 149, dispensados 0, dispensaria [0-9]+, soma 149' "$D/volta.out"` para certificar o verde da tentativa corrente. (bin/suite_impacto_host.sh:501-504)
+- Pouso: conservar rc 0, SHA certificado e censo. Ler `SELOS POUSO` no lugar do mínimo de 140. (x_8_lancador_do_pouso_de_hoje.sh:27-28) [nao verificado]
+- Antes do primeiro merge: `python3 -IB "$W/bin/selos_pouso.py" cobra --casa "$CASA" --arvore "$TX" || fim "rc=2 recibo recusado"` (bin/selos_pouso.py:104-125).
+- Lançadores novos efetivamente escritos e conferidos [nao verificado].
+
+**5. BACKLOG — condições para ligar a dispensa**
+
+- Cumprir dois comboios de anotação para os 53 selos e cinco para os oito, mantendo obrigatórios os que ficarem vermelhos quando seriam dispensados. (x_4_respostas.txt:7)
+- B3: exigir nova prova quando documento vigiado mudar depois da bateria. (bin/selos_pouso.py:108-111)
+- B4: certificar dependências e selos de cada elo, inclusive mudanças desfeitas no topo. (bin/selos_pouso.py:48-49,111)
+- B5: invalidar a prova anterior na abertura de nova tentativa. (bin/selos_pouso.py:101-113)
+- B6: conferir o tipo regular das entradas de selos na árvore. (bin/selos_pouso.py:38-40)
+- B7: fechar dependências transitivas e ambientais antes de habilitar cada registro. (bin/selos_pouso.py:27-37, bin/tests/test_pista_admissao.sh:247-275)
+
+PERGUNTAS DE LEI: 0
+
+## 30/12 22:20 · sessao ef0a5676829c · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão executar RED-CERTO, mutantes e suíte | onde: app/ponto/tests/test_o280_bateria_da_lei.py:6616
+
+**Cura entregue na cópia**, nos três arquivos autorizados.
+
+| Decisão | Alteração | Referência |
+|---|---|---|
+| C-1 | Recuperação da parte fechada pelos pares do próprio bloco. | `app/ponto/calculador/pausa_janela.py:86` |
+| C-2 | Retirada da guarda de indenizável sem trilha. | `app/ponto/calculador/pausa_janela.py:76` |
+| C-3 | Laço único na ordem diurno, restante da base, entrada e saída. | `app/ponto/calculador/pausa_janela.py:118` |
+| C-4 | Bloqueio da folga incerta com pendência explícita. | `app/ponto/calculador/pausa_janela.py:56` e `:67` |
+| C-5 | As quatro pendências impedem a pausa presumida também sem célula. | `app/ponto/calculador/pausa_janela.py:77` |
+| C-6 | Import movido para o topo. | `app/ponto/calculador/dia_e_pares.py:10` |
+| C-7 | Consulta isolada em `atomic()`, com captura externa. | `app/ponto/calculador/dia_e_pares.py:87` |
+
+### Teto
+
+Medido contra `07dd177e2a` com `git diff --numstat`.
+
+| Produto | Linhas |
+|---|---:|
+| `pausa_janela.py` | 127 |
+| `dia_e_pares.py` | 21 |
+| `diff_calculador.py` | 2 |
+| **Total** | **150/150** |
+
+| Testes | Linhas | [nao verificado]
+|---|---:|
+| `test_o280_bateria_da_lei.py` | 130 |
+| Demais três selos da fatia | 10 |
+| **Total** | **140/140** |
+
+Na bateria, reuni as conferências de totais, minutos por bloco, pausa recortada, teto, consulta indisponível, troca de vínculo, origem, recusa e folga. As cinco conferências pedidas estão presentes em `app/ponto/tests/test_o280_bateria_da_lei.py:6732` e `:6735`.
+
+### Oito defeitos a plantar
+
+As quedas abaixo são esperadas por leitura. Execução e certificação [nao verificado].
+
+| # | Trecho literal → troca | Caso que deve cair |
+|---|---|---|
+| 1 | `s = max(...)` → `s = None`, em `pausa_janela.py:88` | 24, parte fechada e contraexemplo dos dois blocos. Bateria `:6668` e `:6669`. |
+| 2 | `or trabalho is False or` → `or trabalho is False or getattr(te, 'intervalo_indenizavel', False) or`, em `pausa_janela.py:76` | 13, marca sem trilha, 241 em vez de 181. Bateria `:6641`. |
+| 3 | `noturnas_do_dia((p[:2] for p in r.trabalho_base), prorrogacao_pos5h=False, hora_reduzida_afastada=True)[0]` → `0`, em `pausa_janela.py:121` | 13, diurno primeiro e sem prorrogação. Bateria `:6642` e `:6643`. |
+| 4 | `ativa and trabalho is False and decisao` → `ativa and trabalho is False and certa is not False and decisao`, em `pausa_janela.py:67` | 22, folga incerta, base 240 em vez de zero. Bateria `:6662`. |
+| 5 | `any(p[0] == dia and p[1] in ('saida orfa', 'aberto', 'marca sem par', 'ata recusada ou duvida') for p in julgado.pendencias)` → `False`, em `pausa_janela.py:77` | 28, quatro variantes sem célula, 181 em vez de 241. Bateria `:6673`. |
+| 6 | Remover `with transaction.atomic():` e desindentar seu corpo, em `dia_e_pares.py:87` | Carga de uma e trinta pessoas, cinco consultas em vez de sete. Bateria `:6609`. |
+| 7 | `('diurno', 'minutos_base', 'fora_entrada', 'fora_saida')` → `('diurno', 'fora_entrada', 'minutos_base', 'fora_saida')`, em `pausa_janela.py:118` | 13, resto da base. Bateria `:6644`. |
+| 8 | Na mesma tupla, trocar as posições de `'fora_entrada'` e `'fora_saida'`. | 13, entrada antes da saída. Bateria `:6645` e `:6734`. |
+
+Os defeitos 7 e 8 conferem a preservação da ordem durante a refatoração do laço.
+
+**Conta de consultas:** cinco leituras em lote, um `SAVEPOINT` e um `RELEASE`, total esperado de sete para uma ou trinta pessoas. `app/ponto/tests/test_o280_bateria_da_lei.py:6609`.
+
+**Prova pendente:** RED, morte dos mutantes, suíte e identidade dos valores pagos [nao verificado]. Nenhuma execução de teste ou compilador nesta volta. [nao verificado]
+
+**PERGUNTAS DE LEI: 0.**
+
+## 30/12 22:19 · sessao aa1075e9bad9 · - · - · origem=Ronald (tmux)
+
+- O fechamento por `fechar_vigencia` desativa o vínculo e regenera geradas futuras a partir do fim alterado. Sem sucessor, fica geradora nula, sem marcos e sem trabalho. `app/colaboradores/services/vinculo.py:738-762`, `app/ponto/portas/celula.py:329-354`.
+- Criar vínculo ou salvar exclusivamente seu posto não dispara regeneração de vigência/âncora. Dispara invalidação de previsto, núcleo de turnos, eventual revalidação de disputa e aviso Resolver. Criação também tenta migrar folgas. `app/escala/signals.py:54-59,111-116,137-211`, `app/ponto/signals.py:65-86`, `app/chamados/signals.py:421-474`.
+- Chamar explicitamente `regenerar_futuras_do_cadastro(..., desde=inicio, substitui_dono=True)` para alcançar todas as existentes futuras. Para criar ausentes, o molde ESCALA-AUTO usa `regenerar_celulas_vinculo` até o horizonte autorizado. Cron cria ausentes, preserva editadas e vigia futuras existentes. `app/ponto/services/cadastro_futuro.py:23-67`, `app/escala/services/escala_auto_executor.py:101-113`, `app/ponto/portas/celula.py:1683-1716`.
+- Editada exige operação nova dentro da porta de célula, preservando PK, conteúdo e autoria, alterando geradora e `dna.vinculo_id`. `editar_dia` reconstrói DNA e autoria. Sua trilha invalida a permuta já aplicada. `app/ponto/portas/celula.py:783-812,1229-1241`, `app/ponto/management/commands/gerar_celulas.py:104-113`.
+- Folga manual migra pelo juiz da data. O sinal atual pode calar se geradora fora da vigência, ou reparar dias alheios ao corte. Necessário alcance explícito e recusa propagada. Depois de migrar manuais, materializar foto do calendário novo e regenerar. `app/escala/alimentacao.py:289-306`, `app/escala/folgas.py:712-770,833-900,322-336`.
+- A fase 12x36 sem foto utiliza âncora individual e módulo 2. Foto de folgas do mês vence âncora pela folga mais próxima, inclusive anterior ao corte. Preservar fase quando só resta foto anterior exige decisão explícita de como transportar a referência sem fabricar folga ou âncora. `app/escala/models.py:1544-1568,1610-1637`.
+- Plano de Folgas mostra vínculos vigentes no mês, separados por posto e com dias fora da cobertura indisponíveis. `app/escala/views_plano_folgas.py:74-126`.
+- Futura regenerada perde julgamento automático e preserva decisão humana, com trilha obrigatória. Alteração de posto no vínculo futuro pode manter DNA igual e não disparar essa limpeza. `app/ponto/portas/celula.py:371-383,1981-2035`.
+- Ordem de travas recomendada, Empresa pela porta de entrega, colaborador pela ordem global, vínculos em PK crescente, células por pessoa/data. `app/folha/export.py:662-681`, `app/chamados/models.py:3264-3274`, `app/escala/views_plano_folgas.py:132-141`, `app/colaboradores/services/vinculo.py:1123-1133`, `app/ponto/services/cadastro_futuro.py:30-33`.
+- Rejunção, falta espúria e mensal rodam após commit. `app/ponto/portas/celula.py:639-656`, `app/ponto/services/fechamento.py:2430-2438`.
+- Tranca de competência deixou de vetar genericamente a edição cadastral O44. Regeneração, porém, pula dia exportado ou com holerite publicado. O executor atual exibe recusa parcial. O novo ato precisa propagar recusa para satisfazer atomicidade do aval. `app/colaboradores/services/vinculo.py:65-88,374-375`, `app/ponto/management/commands/gerar_celulas.py:160-189`.
+- Lotação mínima/máxima sem efeito, aviso CCT é conselho. `app/colaboradores/views.py:968-969`, `app/colaboradores/services/vinculo.py:91-93`.
+- Testes de apoio em `app/escala/tests/test_folga_segue_a_pessoa.py:64,115,124`, `app/ponto/tests/test_cadastro_futuro_c4.py:60,73,108`, `app/ponto/tests/test_cadastro_futuro_c5.py:154,221,232`, `app/escala/tests/test_escala_auto_executor.py:66,86,117`, `app/ponto/tests/test_cadastro_futuro_c5e.py:82`.
+
+Teto exato [nao verificado]. Nenhum arquivo gravado, suíte não executada. [nao verificado]
+
+## 30/12 22:19 · sessao 75cb52d40d42 · UNIFORMES · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/colaboradores/tests/test_uniformes_pessoa.py:51
+
+As 12 decisões estão construídas na cópia, dentro do teto. A verificação de comportamento permanece pendente [nao verificado].
+
+## Decisões
+
+| Decisão | Implementação |
+|---|---|
+| U-1 | Escritor único, titular pela sessão e trava da pessoa. `app/colaboradores/services/uniformes.py:46` |
+| U-2 | Três campos novos e migration aditiva reversível. `app/colaboradores/models.py:1192`, `app/colaboradores/migrations/0067_uniformes_pessoa.py:4` |
+| U-3 | Motivos pessoais, tamanho, repetição e última entrega. `app/colaboradores/services/uniformes.py:74`, `:253` |
+| U-4 | Foto posterior à gravação, validação, nome aleatório, limpeza e redução no celular. `app/colaboradores/services/uniformes.py:108`, `app/templates/colaboradores/uniformes/meus.html:91` |
+| U-5 | Porta própria autorizada e bloqueio normalizado da porta geral. `app/colaboradores/views_uniformes.py:229`, `app/core/media_protegida.py:11` |
+| U-6 | Recebi com trava, confirmação e trilha de auditoria. `app/colaboradores/services/uniformes.py:142` |
+| U-7 | Diversos, Uniforme e contador compartilhado. `app/api/painel_do_app.py:54`, `app/core/views.py:261` |
+| U-8 | Página única nas duas cascas, formulário, histórico e tratamento de internet indisponível. `app/templates/colaboradores/uniformes/meus.html:1` |
+| U-9 | Foto, confirmação na gaveta e publicação do motivo novo. `app/templates/colaboradores/uniformes/_gaveta.html:5`, `:23` |
+| U-10 | Processo após commit, FCM e PWA, com registro de falha. `app/colaboradores/services/uniformes.py:133`, `:169`, `app/colaboradores/management/commands/avisar_uniforme.py:17` |
+| U-11 | Foto incluída em MARCADOR. `bin/sombra_regras_pessoais.py:81` |
+| U-12 | Endereços literais e campos condicionais nos templates em uso. `app/templates/core/dashboard_colaborador_v2.html:98`, `app/templates/colaboradores/uniformes/_gaveta.html:5` |
+
+## Teto
+
+| Arquivo | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| `app/colaboradores/models.py` | 3 | |
+| `app/colaboradores/migrations/0067_uniformes_pessoa.py` | 15 | |
+| `app/colaboradores/services/uniformes.py` | 137 | |
+| `app/colaboradores/views_uniformes.py` | 51 | |
+| `app/colaboradores/urls.py` | 2 | |
+| `app/colaboradores/management/commands/avisar_uniforme.py` | 31 | |
+| `app/api/painel_do_app.py` | 5 | |
+| `app/core/views.py` | 4 | |
+| `app/core/media_protegida.py` | 2 | |
+| `app/templates/core/dashboard_colaborador_v2.html` | 6 | |
+| `app/templates/colaboradores/uniformes/_gaveta.html` | 3 | |
+| `app/templates/colaboradores/uniformes/meus.html` | 118 | |
+| `bin/sombra_regras_pessoais.py` | 1 | |
+| `app/colaboradores/tests/test_uniformes_pessoa.py` | | 252 |
+| `app/colaboradores/tests/test_smoke_uniformes_pessoa.py` | | 84 |
+| `app/api/tests/test_painel_do_app.py` | | 3 |
+| `app/core/tests/test_casca_telas_colab.py` | | 1 |
+| **Total** | **378/380** | **340/340** |
+
+Contagem por `git diff --numstat` contra a base, somada às linhas dos cinco arquivos novos ainda não rastreados.
+
+## Testes antigos alterados [nao verificado]
+
+- `app/api/tests/test_painel_do_app.py:35`, `:43` — nome Diversos, ícone Uniforme e endereço.
+- `app/core/tests/test_casca_telas_colab.py:19` — inclusão da nova página na enumeração das duas cascas.
+
+## 12 defeitos a plantar
+
+Os testes abaixo foram escritos para os respectivos mutantes. A morte efetiva de cada mutante permanece [nao verificado]. [nao verificado]
+
+| Defeito a plantar | Caso que deve pegá-lo |
+|---|---|
+| 1. Aceitar a pessoa enviada no POST. | `test_uniformes_pessoa.py:51` |
+| 2. Permitir Primeira entrega na porta pessoal. | `test_uniformes_pessoa.py:70` |
+| 3. Remover o bloqueio normalizado da pasta de fotos. | `test_uniformes_pessoa.py:80` |
+| 4. Remover a limpeza do arquivo parcial após falha do disco. | `test_uniformes_pessoa.py:97` |
+| 5. Regravar a confirmação no segundo Recebi. | `test_uniformes_pessoa.py:118` |
+| 6. Exibir o motivo de recusa antiga. | `test_uniformes_pessoa.py:137` |
+| 7. Retirar o filtro de peças ativas. | `test_uniformes_pessoa.py:148` |
+| 8. Disparar o aviso antes do commit. | `test_uniformes_pessoa.py:159` | [nao verificado]
+| 9. Contar pedidos em Pedido no ícone. | `test_uniformes_pessoa.py:186` |
+| 10. Retirar a trava do pedido em `_passar`. | `test_uniformes_pessoa.py:213` |
+| 11. Retirar o `db_default` da foto na migration. | `test_uniformes_pessoa.py:231` |
+| 12. Retirar a redução da foto a 1.600 px. | `test_smoke_uniformes_pessoa.py:49` |
+
+## Pendências de verificação
+
+- RED na base, mutantes, suíte, concorrência e migration real [nao verificado]. [nao verificado]
+- Chromium a 375 px, tempos de `/api/me/` e evidências das telas [nao verificado].
+- Câmera dentro do app 35 e entrega efetiva dos avisos no aparelho [nao verificado].
+
+A conferência estática de sintaxe Python, pares de tags Django, limite de 40 linhas por teste e `git diff --check` passou. Nenhuma execução de suíte ou migration foi feita. [nao verificado]
+
+## AVISO AO RONALD
+
+Quando o Code liberar a fatia, abrir o app 35 e tocar em **Diversos → Uniforme → Camisa → Rasgou → G**, anexar uma foto e pedir. Na central, separar o pedido. No celular, confirmar com **Recebi** e conferir a identificação e o horário na gaveta. Repetir pela PWA. `app/colaboradores/tests/test_smoke_uniformes_pessoa.py:49`
+
+LEI-AKITA: origem=app/colaboradores/services/uniformes.py:74, testemunha=pedido e passos, RED=app/colaboradores/tests/test_uniformes_pessoa.py:51 e test_smoke_uniformes_pessoa.py:49, quem-mais-le=central, PDF, pílula, dois kernels e PWA, juizes novos=0, padrao=Single Source of Truth.
+
+PERGUNTAS DE LEI: 0
+
+## 30/12 22:19 · sessao 3c73bbb714c2 · - · - · origem=Ronald (tmux)
+
+Leitores do vínculo e suas bordas encaminhados ao construtor. A autoridade diária preserva o posto antigo até o fim inclusivo da vigência. Os leitores por `ativa=True` antecipam o vínculo novo, e a geocerca continua dependendo do posto cadastral nas batidas sem posto efetivo. A supervisão semanal também pode duplicar a pessoa entre postos após a transferência. `app/escala/alimentacao.py:221–306`, `app/ponto/models.py:94–105`, `app/escala/services/semana_do_posto.py:59–168`.
+
+Nenhum arquivo alterado e nenhuma suíte executada. [nao verificado]
+
+## 30/12 22:19 · sessao a1736f0dd104 · - · - · origem=Ronald (tmux)
+
+Leitura concluída, sem escrita ou execução de suíte. [nao verificado]
+
+- As três portas autorizadas estão em `app/colaboradores/views.py:409`, `:810` e `:1669`. A retirada em `:865` conserva o vínculo e o aviso. A terceira porta atualiza também a empresa (`:1694`).
+- O relógio local já é lido nas quatro portas (`:428`, `:828`, `:877`, `:1688`), mas três históricos usam `date.today()` (`:852`, `:887`, `:1703`).
+- Os testes contrários estão em `app/colaboradores/tests/test_troca_de_posto_avisa_o_vinculo.py:73-199` e `app/colaboradores/tests/test_gaveta_do_posto.py:211-232`.
+- A tela Vincular escolhe o vínculo por `ativa=True`, podendo mostrar amanhã antecipadamente (`app/colaboradores/views.py:74`, `:332`, `:474`). A gaveta do posto consulta a escala do dia e indica divergência de posto corretamente (`app/colaboradores/services/gaveta_posto.py:28-50`).
+- O admin Django é somente leitura (`app/colaboradores/admin.py:72`, `app/core/admin.py:66-88`). A edição comum não recebe posto, embora o save inteiro possa sobrescrever valor concorrente (`app/colaboradores/views.py:1597-1635`, `app/colaboradores/services/colaborador.py:156-178`). Importação AEJ está descontinuada e integração externa com o banco permanece [nao verificado] (`app/ponto/views.py:58-75`).
+- A lotação não constitui veto (`app/core/contratos_estruturais.py:340`), e a tranca não impede toque de cadastro (`app/colaboradores/services/vinculo.py:65-88`). As recusas reais devem preservar a atomicidade da ficha e da história (`app/colaboradores/views.py:443-471`, `:832-861`, `:1692-1712`).
+
+## 30/12 22:18 · sessao d79fdc55fb33 · TROCA-DE-POSTO-SEM-VINCULO · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 10 | proximo: dossiê curto antes do construtor | onde: CLAUDE.md:193 [nao verificado]
+
+1. Célula editada: o item (2c) autoriza trocar a referência. Preservar marcos, conteúdo humano e origem, pela porta única da célula, mantendo o DNA coerente (app/ponto/portas/celula.py:49; app/escala/tests/test_celula_dia.py:124).
+2. Folga manual: já existe a regra de seguir a pessoa. Reaproveitar a porta existente, respeitando a data de corte (app/escala/folgas.py:699).
+3. Atomicidade: o signal de folgas captura falhas. O item (2d) exige garantir que elas desfaçam o ato inteiro (app/escala/signals.py:206).
+4. Vínculo nascido amanhã: regenerar as células futuras já materializadas. O molde completo está no executor (app/escala/services/escala_auto_executor.py:103).
+5. Vínculo futuro: preservar início e fim, respeitar a unicidade por pessoa/data e evitar sobreposição (app/escala/models.py:1271; app/colaboradores/services/vinculo.py:678).
+6. Troca repetida e vínculo futuro precisam considerar a marca de feriado do destino pelo juiz existente (app/colaboradores/services/feriado_do_posto.py:194).
+7. Relógio único: corrigir os históricos que ainda usam `date.today()` (app/colaboradores/views.py:852; app/colaboradores/views.py:1703).
+8. Os dois avais anteriores são compatíveis com a emenda e com a substituição expressa dos testes antigos no novo aval (app/docs/CORTES.md:2048; app/docs/CORTES.md:4127).
+9. A lista dos 71 permanece sujeita ao `!`. Eventual regravação no pouso segue a regra vigente (CLAUDE.md:193; app/docs/CORTES.md:1478).
+10. Registro do novo aval na cópia, composição individual dos 71 e impacto financeiro [nao verificado].
+
+## 30/12 22:17 · sessao 8469f079ad27 · ESMERIL-DA-FABRICA · verificador · origem=Code
+
+RESUMO: bloqueia 6 | fila 5 | proximo: segunda volta e conferencia dos lancadores | onde: bin/selos_pouso.py:109
+
+**1. Os nove pontos anteriores**
+
+- B1 — **Aberto, bloqueia.** Primeira subida usa o juiz do HEAD antigo, sem cobrança. Exigir recibo no lançador antes do primeiro merge. `bin/hooks.sh:87-90`.
+- B2 — **Fechado em parte, bloqueia.** `suite.sh` corrigido. Lançador antigo sem `--pouso` não gera recibo e mínimo de 140 verdes recusa dispensas legítimas. Integrar ocasião e cobrança. Correção dos lançadores externos [nao verificado]. `bin/suite.sh:269`, `bin/suite_impacto_host.sh:479`.
+- B3 — **Fechado em parte, bloqueia.** Alterar `LEIS.md` deixando corte sem índice permite merge documental sem prova, mesmo com selo vermelho. Restringir a exceção aos documentos sem leitor. `bin/selos_pouso.py:109-111`, `bin/tests/test_leis_indice.sh:54-61`.
+- B4 — **Aberto, bloqueia.** Elo inferior altera dependência e superior a restaura. A prova do topo não cobre o inferior. Considerar mudanças e selos de cada elo. `bin/selos_pouso.py:48-49,111-112`.
+- B5 — **Fechado em parte, bloqueia.** A idade agora é cobrada. Nova tentativa cuja gravação falha deixa o verde anterior utilizável. Invalidar a tentativa anterior na abertura da nova. `bin/selos_pouso.py:101-113`, `bin/suite_impacto_host.sh:496-498`.
+- B6 — **Fechado em parte, fila.** Conjunto exato e motivo com conteúdo corrigidos. Tipo Git das entradas ainda ignorado. Conferir arquivos regulares. `bin/selos_pouso.py:38-40`.
+- B7 — **Fechado em parte, bloqueia.** Dependências explícitas ganham impressão. Código coberto somente por pasta ainda pode ganhar leitura externa sem envelhecer o registro. Além disso, `pista_admissao` lê `/proc` fora do mapa. Manter obrigatórios os registros sem dependências fechadas. `bin/selos_pouso.py:34`, `bin/selos_pouso.json:458-470`, `bin/tests/test_pista_admissao.sh:247-275`.
+- B8 — **Fechado.** Vermelho em anotação sobrevive à troca da impressão. `bin/selos_pouso.py:68-69`.
+- B9 — **Aberto, fila.** Conferente recebe base da obra empilhada. Passar o commit efetivamente implantado. `bin/volta_intermediaria.sh:71`.
+
+**2. Decisões da volta**
+
+- R-1 — Cumprida para arquivos explícitos. As 61 impressões conferem por cálculo estático. `bin/selos_pouso.py:27-37,95`, `bin/selos_pouso.json:3-758`.
+- R-2 — Cumprida. `bin/selos_pouso.py:68-69`.
+- R-3 — Cumprida. `bin/selos_pouso.py:40`.
+- R-4 — Cumprida. `bin/selos_pouso.py:112`.
+- R-5 — Implementada, com o bloqueio B3. `bin/selos_pouso.py:109`.
+- R-6 — Cumprida. `bin/selos_pouso.py:6`, `bin/suite.sh:269`.
+- R-7 — Cumprida. `bin/selos_pouso.json:416`.
+
+**3. Impressão e dependências**
+
+- Pasta válida terminada em `/` fica fora da impressão. Pasta onde se esperava arquivo, caminho ausente, ilegível ou atalho obriga o selo individual. `bin/selos_pouso.py:31-37,76-78`.
+- Se a dependência desaparecer entre escolha e gravação, a bateria pode terminar sem certificação. `bin/selos_pouso.py:82,95`, `bin/suite_impacto_host.sh:498`.
+- **Zero selos adicionais** obrigados por dependência inválida nesta cópia. São 11 registros com pastas válidas, zero dependências ilegíveis e zero impressões divergentes. `bin/selos_pouso.json:3-758`. Situação em produção [nao verificado].
+
+**4. Vermelho em anotação**
+
+Sim, fica obrigatório indefinidamente enquanto o recibo histórico existir, mesmo corrigida a causa. É a regra expressa do aval. `bin/selos_pouso.py:68-69`, `x_2_respostas.txt:7`.
+
+**5. Validade e emergência**
+
+- Até sete dias exatos, vale. Passado esse prazo, exige nova bateria certificada. A última inteira vencida também força execução integral. `bin/selos_pouso.py:58,112`.
+- `git revert` comum segue sem essa cobrança, pois não possui `MERGE_HEAD`. Os demais juízes continuam aplicáveis. `bin/commit_msg.sh:25-36,52-60`.
+
+**6. Documentos**
+
+Somente diferenças sob `app/docs/` recebem passagem automática. `CLAUDE.md` e `.claude/` exigem recibo. Documentos vigiados também recebem a passagem automática, conforme B3. `bin/selos_pouso.py:108-111`.
+
+**7. Comboio de três elos**
+
+Com recibo verde, válido e contendo as três árvores, elo 1 = **0**, elo 2 = **0**, elo 3 = **0**. Com elo 1 no ar, elo 2 = **0**. `bin/selos_pouso.py:49,110-113`.
+
+**8. Primeira bateria**
+
+- A mudança em `PECAS` força a inteira nesta subida. A primeira bateria posterior também executará todos enquanto os 61 registros conservarem `anota: true`. `bin/selos_pouso.py:6,50,78`.
+- Conferidos 61 registros, todos com `anota: true`. Logo, nenhum deles será dispensado pelo novo seletor. `bin/selos_pouso.json:26-758`.
+- A pasta contém 149 selos. Plano vazio não certifica verde. `bin/suite_impacto_host.sh:414,498`. Execução integral efetiva [nao verificado].
+
+**9. Seis defeitos silenciosos**
+
+B1, B3, B4, B5, B7 e B9 acima contêm os seis casos e respectivas correções. As provas atuais não exercitam essas combinações. `bin/tests/test_hook_mensagem_em_toda_copia.sh:149-154`, `bin/tests/test_selos_pouso.sh:43,52,63,75-90`, `bin/tests/test_volta_intermediaria_rc.sh:145`.
+
+Fila adicional aos B6 e B9:
+
+- F1 — Custo e efeitos do isolamento individual [nao verificado]. `bin/suite_impacto_host.sh:471-493`.
+- F2 — Exclusão isolada de Python pode pular o conferente. `bin/volta_intermediaria.sh:54-55,68`.
+- F3 — Falha no preparo do MUNDO interrompe a bateria antes dos selos. `bin/suite_impacto_host.sh:424-430`.
+
+**10. Tetos e entrega**
+
+- Ferramenta e texto **200/200**. Teste **200/200**. Contagem dos acréscimos do patch inteiro fornecido. Diff Git independente [nao verificado]. [nao verificado]
+- O patch fornecido respeita os arquivos permitidos. Bateria integral, certificação oficial, aprovação final e dois/cinco comboios de anotação [nao verificado].
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 22:12 · sessao 45211b1bd07c · ESMERIL-DA-FABRICA · construtor · origem=Code
 
@@ -469,341 +786,4 @@ RESUMO: achado | divergencias 1 | observacoes 2 | proximo: manter leitura final 
 - Observacao 1: aval novo ausente do CORTES.md e anexos fisicos ausentes. Usei o texto fornecido. [nao verificado].
 - Observacao 2: diff real, classificacao e resultados das provas do c61. [nao verificado].
 
-## 30/12 22:00 · sessao 92d3ab03d540 · - · - · origem=Ronald (tmux)
-
-RESUMO: verde | divergencias 0 | observacoes 2 | proximo: registrar o aval e seguir o rito do c61 | onde: app/docs/CORTES.md:2548
-
-- O corte emenda expressamente o momento do clique exigido pela L-072. app/docs/LEIS.md:101
-- O precedente de 26/12 confirma o clique após o pouso. app/docs/CORTES.md:2548
-- A leitura final pelo Codex é compatível com o rito de mão dupla. .claude/skills/cura-e-selos/SKILL.md:55
-- A certificação, a bateria, a montagem elo a elo e o deploy seguem as regras vigentes. .claude/skills/suite-e-pistas/SKILL.md:46-48; app/docs/CORTES.md:4077; app/docs/LEIS.md:135
-- A reversão isolada é compatível com a rede prevista. CLAUDE.md:174
-- Observação 1: aval de 21:58 ausente na cópia; conferido pelo texto fornecido. [nao verificado]
-- Observação 2: classificação do diff efetivo e resultados dos portões ficam para a leitura final. [nao verificado]
-
-## 30/12 21:59 · sessao 31e8045c10a0 · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: achado | proximo: revisão pelo responsável da fábrica | onde: bin/selos_pouso.py:104
-
-A implementação e os testes permanecem pendentes [nao verificado]. Nenhum arquivo foi alterado. [nao verificado]
-
-## 30/12 21:59 · sessao 359c2013094c · VINCULAR-UI · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED-CERTO e mutantes | onde: app/colaboradores/views.py:90
-
-**Passo 1 construído na cópia, sem commit.** [nao verificado]
-
-| Teto | Linhas adicionadas |
-|---|---:|
-| Produto | 188/190 |
-| Testes | 240/240 | [nao verificado]
-
-### Entrega P-1 a P-11
-
-| Item | Alteração | Referência |
-|---|---|---|
-| P-1 | Barra da casa com quatro quadros e Painel Situacional | `app/colaboradores/views.py:54` |
-| P-2 | Aplicador universal com campos e busca opt-in | `app/core/filtro.py:37`, `:216` |
-| P-3 | Contagens condicionais pelo mesmo aplicador da lista | `app/colaboradores/views.py:116`, `:131` |
-| P-4 | Filtros cumulativos, alternância, Limpar e histórico | `app/templates/colaboradores/vincular.html:77` |
-| P-5 | Sete endereços antigos preservados, inclusive interseção das marcas legadas | `app/colaboradores/views.py:94` |
-| P-6 | Projeção reutilizável dos estados de cada pessoa | `app/colaboradores/views.py:62` |
-| P-7 | Paginação de 25 pessoas, busca sem paginação e remoção da paginação concorrente | `app/colaboradores/views.py:117` |
-| P-8 | Campos na mesma linha, indicador, rolagem e SVGs | `app/templates/colaboradores/vincular.html:28`, `app/templates/core/_filtro_campos.html:156` |
-| P-9 | Renderização prevista com contexto antigo | `app/templates/colaboradores/vincular.html:25` |
-| P-10 | Carregamento em lote, com teste para 37 e 57 pessoas | `app/colaboradores/views.py:108`, `app/colaboradores/tests/test_vincular_ui_filtros.py:157` |
-| P-11 | Imports novos no topo. Diff sem migrations | `app/colaboradores/views.py:5` |
-
-### Dez defeitos a plantar
-
-Testes abaixo em `app/colaboradores/tests/test_vincular_ui_filtros.py`, salvo o indicado.
-
-| Mutante | Teste que deve detectá-lo | [nao verificado]
-|---|---|
-| Retirar `estado` da paginação | `test_busca_empresa_pagina_guardam_recorte:82` |
-| Contar antes dos demais filtros | `test_todas_pilulas_sao_condicionais:101` |
-| Acumular escolhas do quadro Vínculo | `test_um_quadro_troca_ou_apaga:116` |
-| Retirar matrícula Nexti da busca | `test_sete_enderecos_e_seis_campos:126` |
-| Ocultar Limpar quando Revisar está aceso | `test_limpar_e_voltar:142` |
-| Classificar push sozinho como Parcial | `test_app_e_definir:151` | [nao verificado]
-| Retirar prefetch dos blocos personalizados | `test_custo_fixo_com_escalas_personalizadas_distintas:157` |
-| Duplicar o botão do Painel Situacional | `test_contexto_antigo_e_situacional:173` |
-| Retirar `barra_quebra` | `test_barra_e_tabela_no_navegador:188` |
-| Retirar os leitores opcionais do contrato | `app/core/tests/test_contract_filtro_universal.py:384` |
-
-**Verificação realizada:** sintaxe Python por AST, `git diff --check` e comparação textual do caminho padrão do partial do Painel Situacional contra a BASE (`app/templates/colaboradores/partials/botao_painel_situacional.html:3`).
-
-RED na BASE, mutantes, consultas executadas, suíte e navegador nas três larguras **[nao verificado]**, conforme instrução de construção. [nao verificado]
-
-LEI-AKITA: origem=app/colaboradores/views.py:90, testemunha=core.filtro.aplicar, RED=test_vincular_ui_filtros e test_contract_filtro_universal, quem-mais-le=menu, ficha, Cadastro x Realidade, Resolver, juizes novos=0, padrao=Single Source of Truth.
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 21:56 · sessao 5b961b50c2f4 · RETRATO-POR-EVENTO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code conferir RED-CERTO e opus verificar | onde: app/folha/management/commands/lavrar_retrato_folha.py:33
-
-**Entrega na cópia, sem commit.** Teto conferido pelo `git diff --numstat`, incluindo o arquivo novo. [nao verificado]
-
-| | Entraram | Teto |
-|---|---:|---:|
-| Produto | 156 | 160 |
-| Testes | 260 | 260 | [nao verificado]
-
-Leitura estática dos oito arquivos Python concluída. Suite, RED e mutantes aguardam certificação pelo Code. [nao verificado] [nao verificado]
-
-## R-1 a R-14
-
-| Regra | Entrega |
-|---|---|
-| R-1 | Recorte por `colaborador_ids` antes de `classificar_export`. RED com três situações. `app/folha/fora_da_folha.py:158`, `app/folha/tests/test_retrato_por_fato.py:106` |
-| R-2 | Rodada por fato no escritor original. Lavra matinal preservada. `app/folha/management/commands/lavrar_retrato_folha.py:33` e `:183` |
-| R-3 | `refeita_em` e `visto` gravados na linha. `app/folha/management/commands/lavrar_retrato_folha.py:89` e `:117` |
-| R-4 | Comparação por contagem e carimbo do fechamento, lidos antes da montagem. `app/folha/management/commands/lavrar_retrato_folha.py:63` e `:91` |
-| R-5 | Fila viva ou conta vencida adiam a pessoa. `app/folha/management/commands/lavrar_retrato_folha.py:94` |
-| R-6 | Descoberta em lote, uma consulta por fonte. A montagem conserva as leituras do juiz existente. `app/folha/management/commands/lavrar_retrato_folha.py:63` e `:71` |
-| R-7 | Rodada dentro da trava, nos múltiplos de cinco minutos, com teto de 150 e prioridade por antiguidade. Erros propagam ao consumidor. `app/chamados/management/commands/consumir_eventos_celula.py:21` e `:41`, `app/folha/management/commands/lavrar_retrato_folha.py:111` |
-| R-8 | Empresas visíveis, competências da manhã e fotos existentes. `app/folha/management/commands/lavrar_retrato_folha.py:54` |
-| R-9 | Montagem fora da transação. Releitura travada, proteção contra a manhã concorrente e substituição seletiva. `app/folha/management/commands/lavrar_retrato_folha.py:117` a `:131` |
-| R-10 | Frescor por pessoa, com projeção dos carimbos diretamente do JSON. Mantidas as três consultas previstas. `app/folha/retrato_folha.py:1665` e `:1680` |
-| R-11 | Carimbo adicional nas duas barras. Os números continuam derivados das linhas gravadas. `app/templates/folha/_gestao_barra.html:7`, `app/templates/folha/_retrato_barra.html:24`, `app/folha/views_gestao.py:285`, `app/folha/views_retrato.py:354` |
-| R-12 | Uma linha de saída com pessoas, fotos, espera e duração. `app/folha/management/commands/lavrar_retrato_folha.py:135` |
-| R-13 | Os três fatos sem registro seguem aguardando a manhã. Fontes autorizadas em `app/folha/management/commands/lavrar_retrato_folha.py:63` e `:71`. |
-| R-14 | Quarto fato identificado no código — publicação da foto de pendências de HE, detalhada abaixo. `app/ponto/services/he_pendente_lavrado.py:253` |
-
-## R-14 — mudança sem fato
-
-A retenção encontrada no anexo x_5 decorre do portão de HE. Ele combina os minutos da foto de pendências com as decisões vigentes e publica `he_sem_decisao`. `app/folha/export.py:1204`, `:1212` e `:1222`.
-
-**Quarto fato sem gatilho:** a publicação integral da foto de pendências de HE grava `MetricaSnapshot` independentemente do fechamento mensal. `app/ponto/services/he_pendente_lavrado.py:235` e `:253`.
-
-A execução específica que alterou a pendência de 364 minutos não consta do anexo. [nao verificado]
-
-## Oito defeitos a plantar
-
-Todos os resultados abaixo são REDs esperados, pendentes de execução.
-
-| Nº | Arquivo e trecho literal | Troca | Teste que deve cair | [nao verificado]
-|---|---|---|---|
-| 1 | `app/folha/fora_da_folha.py:158` — `if f.colaborador_id in ids` | Retirar o filtro | `test_recorte_igual_a_foto_com_tres_situacoes`:106 |
-| 2 | `app/folha/management/commands/lavrar_retrato_folha.py:92` — `if not mudou and not (cid in linhas and cid not in fechos):` | `if False:` | `test_sem_fato_nao_monta_nem_grava`:116 |
-| 3 | Mesmo escritor, `:91` — `visto != anterior` | `visto['fechamento'] != anterior['fechamento']` | `test_fato_confirmado_depois_da_leitura_com_hora_anterior`:159 |
-| 4 | Mesmo escritor, `:94` — guarda de fila e conta vencida | `if False:` | `test_conta_vencida_e_frescor_por_pessoa`:132, `test_evento_na_fila_espera_e_morto_nao_espera`:148 |
-| 5 | Mesmo escritor, `:123` — `if atual.lavrado_em != foto.lavrado_em:` | `if False:` | `test_manha_no_meio_descarta_e_pendente_volta`:171 |
-| 6 | Mesmo escritor, `:128` — cálculo de `pos` | `pos = len(linhas)` | `test_universo_pessoa_nova_e_pessoa_que_saiu`:185 |
-| 7 | `app/folha/retrato_folha.py:1681` — comparação com o fechamento visto | Comparar apenas com `_lav` | `test_refeita_em_nao_substitui_o_fechamento_visto`, `app/folha/tests/test_frescor_do_retrato.py:165` |
-| 8 | `app/chamados/management/commands/consumir_eventos_celula.py:41` — `if timezone.localtime(agora).minute % 5 == 0:` | `if True:` | `test_consumidor_aciona_na_borda_de_cinco_minutos`:228 |
-
-Os demais REDs estão em `app/folha/tests/test_retrato_por_fato.py`. Suas mutações pontuais são retirar `[:150]` do escritor (`:111`), trocar `max` por `min` na hora das mudanças (`app/folha/views_retrato.py:215`), alargar a janela dos eventos ou introduzir leitura de fechamento por pessoa (`escritor:67` e `:86`).
-
-**Perguntas de lei — 0.**
-
-## 30/12 21:55 · sessao 5e07cbea2b9d · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: bloqueia 9 | fila 3 | proximo: corrigir a cobranca e integrar os lancadores | onde: bin/selos_pouso.py:104
-
-**1. Itens do aval**
-
-- **b)** Parcial. Há 61 registros, todos com `anota: true`. Selos ausentes do mapa rodam sempre. Dependências incompletas, conforme item 10. `bin/selos_pouso.json:1-760`, `bin/selos_pouso.py:59-75`.
-- **c)** Parcial. Compara o topo com o ar, incluindo exclusões e renomeações. Falta considerar alterações intermediárias dos elos e todas as peças da porta. `bin/selos_pouso.py:6,40-48`.
-- **d)** Cumprido no seletor. Inteira obrigatória quando ausente ou vencida há mais de sete dias. `bin/selos_pouso.py:53-56`.
-- **e)** Parcial. Grava resultados e motivos, mas a cobrança aceita recibos incompletos em relação ao elo efetivo. `bin/selos_pouso.py:78-114`.
-- **f)** Cumprido para vermelhos dos selos no pouso. O laço continua após cada falha. `bin/suite_impacto_host.sh:481-503`.
-- **g)** Os 61 necessariamente rodam na primeira subida, pois `anota: true` obriga `roda=True`, mesmo quando `dispensaria=True`. Os dois e cinco comboios efetivamente verdes estão [nao verificado]. `bin/selos_pouso.py:74`, `bin/selos_pouso.json:1-760`.
-
-**2. Comboio de três elos**
-
-- Base original no ar, árvores dos elos na cadeia registrada, recibo verde do topo: elo 1 = 0, elo 2 = 0, elo 3 = 0. `bin/selos_pouso.py:44,111-113`.
-- Documentos intercalados, mantendo igualdade fora de `app/docs/`: os três devolvem 0. `bin/selos_pouso.py:108-113`.
-- Elo 1 já no ar, inclusive com SHA de merge diferente: elo 2 e elo 3 devolvem 0 pela equivalência da árvore da base. A cobrança também aceitaria o elo 1 novamente. `bin/selos_pouso.py:111-113`.
-
-**3. Bloqueios**
-
-- **B1 — Primeira subida sem cobrança.** O wrapper executa o juiz do HEAD anterior. Sem o seletor naquele HEAD, a cobrança simplesmente não acontece. Exigir o recibo da primeira subida no lançador antes de abrir o merge. `bin/hooks.sh:87-88`, `bin/commit_msg.sh:51-60`.
-- **B2 — Lançadores incompatíveis.** x_6 roda a ocasião antiga e x_7 exige pelo menos 140 verdes. Depois da instalação do juiz, o primeiro caso fica sem recibo. Quando houver dispensas suficientes, o segundo recusa uma bateria legítima. Corrigir ambos e a chamada de `suite.sh`. `x_6_lancador_da_bateria.sh:25-27`, `x_7_lancador_do_pouso.sh:27-28`, `bin/suite.sh:269`.
-- **B3 — Documentos.** Alterar um documento efetivamente vigiado depois da bateria conserva o recibo verde. Um merge exclusivamente documental sem recibo equivalente também é recusado. Exigir igualdade nos documentos vigiados e escrever a saída mediante nova prova da árvore documental. `bin/selos_pouso.py:108-114`.
-- **B4 — Prova dos elos.** Se um elo altera uma dependência e o seguinte desfaz a alteração, o diff final pode dispensar seu selo. Um selo apagado no topo também desaparece da prova dos elos inferiores. Considerar as alterações e os selos de cada elo certificado. `bin/selos_pouso.py:32-34,43-44,70,111`.
-- **B5 — Recibo velho.** Um recibo verde antigo continua aceito enquanto a base e a árvore coincidirem, inclusive após tentativa posterior cuja gravação falhou. Fixar validade e registrar tentativa sem certificação que invalide a anterior. `bin/selos_pouso.py:112`, `bin/suite_impacto_host.sh:494-498`.
-- **B6 — Conferência insuficiente.** `verde()` aceita nomes excedentes, motivo composto apenas de espaços e ignora o tipo Git do selo. Exigir conjunto exato, motivo após `strip()` e entradas regulares. `bin/selos_pouso.py:31-34`.
-- **B7 — Mapa envelhecido.** A impressão cobre somente o selo. Alterar um módulo que ele executa para importar outra dependência faz o selo rodar nessa ocasião, mas a dependência nova pode ser dispensada no comboio seguinte. Vincular também as fontes transitivas e incluir as portas omitidas. `bin/selos_pouso.py:6,63-74`.
-- **B8 — Vermelho em anotação esquecido.** Uma mudança na impressão permite liberar novamente um selo anteriormente vermelho. O próprio teste exige isso. Manter a obrigação até nova prova expressamente aprovada. `bin/selos_pouso.py:68`, `bin/tests/test_selos_pouso.sh:89-93`.
-- **B9 — Import tardio com base errada.** Uma obra inferior acrescenta símbolo ainda ausente no ar e a superior o importa tardiamente. A volta pode ficar verde. Usar o commit efetivamente implantado. `bin/volta_intermediaria.sh:71`, `bin/import_tardio_contra_o_ar.py:45-56,169-198`.
-
-**4. Emergência e documentos**
-
-- `git revert -m 1` comum passa pela nova guarda sem cobrança, pois ela exige `MERGE_HEAD`. Os demais juízes continuam aplicáveis. `bin/commit_msg.sh:25-36,52-60`.
-- Merge de documentos depende de recibo equivalente. Quando falta, `cobra` devolve 1. A saída própria para esse caso está [nao verificado]. `bin/selos_pouso.py:108-114`.
-
-**5. Chamadas e leitores**
-
-- `--somente-host <cópia>` conserva a execução antiga e sai antes de gravar recibo. x_6 precisa encaminhar `--pouso`. `bin/suite_impacto_host.sh:479`, `x_6_lancador_da_bateria.sh:25`.
-- `suite.sh --volta ... --motivo "pouso OBRA"` precisa encaminhar a mesma ocasião. A volta completa com motivo pouso já o faz. `bin/suite.sh:266-269`, `bin/volta_intermediaria.sh:83`.
-- x_6 procura qualquer contagem positiva e grava o retorno real. A linha verde pode aparecer em `r.rc` vermelho, mas o rc permanece vermelho. `x_6_lancador_da_bateria.sh:25-27`. [nao verificado]
-- x_7 exige rc 0, censo integral e 140 verdes. Recusa dispensas legítimas abaixo desse mínimo. `x_7_lancador_do_pouso.sh:27-28`.
-- `host_integral` exige rc verde da etapa, censo e total integral. Dispensas impedem renovar aquela prova, corretamente. `bin/tests/test_censo_antes_da_vaga.sh:242-267,325`.
-- Os testes da porta antiga verificam a contagem e o diagnóstico. O pouso possui teste separado com o novo resumo. `bin/tests/test_suite_impacto.py:791-802,1118`, `bin/tests/test_suite_impacto_host_mundo.sh:454-456`.
-- A última linha do pouso agora é `SELOS POUSO`. Outros leitores externos estão [nao verificado]. `bin/suite_impacto_host.sh:501-503`.
-
-**6. Isolamento e tempo**
-
-- **F1:** O MUNDO continua coletado uma vez e montado somente para leitura. Os tetos de 300/420 segundos e descontos permanecem. Cada selo ganha `/tmp`, `/run`, processos e montagem próprios. Resíduos desses espaços deixam de atravessar selos. O acréscimo de tempo por selo e dependências reais entre selos estão [nao verificado]. `bin/suite_impacto_host.sh:23-42,214-246,420-483`.
-
-**7. Selos entre elos**
-
-- Selo novo no topo tem execução obrigatória. Selo apagado no topo pode faltar na prova do elo inferior. Atalho no topo dá vermelho, mas atalho existente apenas num elo inferior pode escapar da conferência feita sobre o topo. `bin/selos_pouso.py:31-34,63-75,111`, `bin/suite_impacto_host.sh:24-27`.
-
-**8. Import tardio**
-
-- A base empilhada também pode produzir falso vermelho se removeu um símbolo que ainda existe no ar. O conferente examina todos os imports tardios da candidata. `bin/import_tardio_contra_o_ar.py:141-198`.
-- Rc 1 dá `VOLTA_VERMELHA`. Rc 2 ou outro não zero dá `VOLTA_INFRA`, rc 71, salvo vermelho de outra etapa. Conferente ausente gera aviso. `bin/volta_intermediaria.sh:68-74,95-103`.
-- **F2:** Exclusão isolada de `.py` pode pular o conferente porque `PY` inclui somente arquivos ainda existentes. `bin/volta_intermediaria.sh:50-55,68`.
-
-**9. Recibos e falhas**
-
-- JSON ilegível ou pasta com acesso recusado produzem rc 1 na cobrança. Pasta ausente também termina em recusa. `bin/selos_pouso.py:22-27,114,124-125`.
-- Relógio atrasado pode fazer o recibo mais recente parecer futuro e recusar. Após acertar o relógio, uma tentativa vermelha com horário inferior ao verde anterior pode perder a precedência. `bin/selos_pouso.py:27,112`.
-- Dois recibos no mesmo segundo têm nomes distintos por microssegundos e arquivo temporário. Empate de horário exato carece de desempate definido. `bin/selos_pouso.py:27,98-101`.
-
-**10. Cinco selos examinados**
-
-- `medicao_de_cron_nao_expira` importa o pacote `config`, cujo `__init__.py` falta no mapa. `bin/tests/test_medicao_de_cron_nao_expira.sh:117-118`, `bin/selos_pouso.json:414-423`.
-- `pista_admissao` lê também `/proc`, incluindo identidade do boot e dos processos. São dependências do ambiente. `bin/tests/test_pista_admissao.sh:247-275`, `bin/selos_pouso.json:458-469`.
-- `suite_pista_c16` lê histórico Git nos modos RED opcionais. Essa dependência não está representada. `bin/tests/test_suite_pista_c16.sh:286-311`, `bin/selos_pouso.json:661-669`.
-- `suite_pouso_na_pista` também lê objetos históricos nos RED opcionais. `bin/tests/test_suite_pouso_na_pista.sh:1003-1110`, `bin/selos_pouso.json:671-679`.
-- `placar_grade` admite fonte externa pelo ambiente `GRADE_MESTRA`. Dependência versionada adicional na execução padrão [nao verificado]. `bin/tests/test_placar_grade.sh:6-11`, `bin/selos_pouso.json:482-494`.
-
-**11. Seis defeitos silenciosos fora das provas entregues**
-
-- Primeira subida sem juiz, B1. Docs vigiados alterados após a bateria, B3. Dependência desfeita entre elos, B4. Recibo antigo após tentativa sem gravação, B5. Motivo só com espaços, B6. Import disponível somente no elo inferior, B9. Os testes usam casos mais estreitos e dublês da cobrança e do conferente. `bin/tests/test_selos_pouso.sh:72-93`, `bin/tests/test_hook_mensagem_em_toda_copia.sh:149-154`, `bin/tests/test_volta_intermediaria_rc.sh:145-164`.
-
-**12. Tetos e entregas**
-
-- Pelo patch raspado, ferramenta **199/200** e teste **199/200**, contando somente acréscimos e excluindo o mapa. A conferência contra o diff Git real está [nao verificado], pois a cópia não dispõe dos metadados Git. [nao verificado]
-- **F3:** Falha na preparação do MUNDO pode encerrar a bateria antes do laço. Falha de gravação também pode trocar vermelho por infra. Preservar o diagnóstico agregado. `bin/suite_impacto_host.sh:422-425,496`.
-- O patch fornecido não mostra alteração de produto, deploy, pista, Docker ou rotina nova. Bateria integral, certificação oficial e aprovação final estão [nao verificado]. `x_5_mudanca.patch`, `x_4_entregas.md`. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 30/12 21:49 · sessao 1014941a6bad · O280 · verificador · origem=Code
-
-RESUMO: bloqueia 4 | fila 8 | proximo: corrigir os quatro casos e acrescentar REDs | onde: app/ponto/calculador/pausa_janela.py:21
-
-### 1. Conferência dos números
-
-- **01:** 364 + 290 = 654 trabalhados; 654 − 3 = 651 na base. Correto. L-097, Art. 71 §2. `app/ponto/tests/test_o280_bateria_da_lei.py:6627`
-- **08:** 570 − 30 = 540 trabalhados; 540 − 20 = 520 na base. Correto para o contrato P-6, que distingue trabalho factual da base. `app/ponto/tests/test_o280_bateria_da_lei.py:6634`
-- **13:** 241 − 60 = 181. Correto. Acima de quatro horas desconta-se a duração declarada. `app/docs/CORTES.md:983`
-- **16:** 621 trabalhados, 20 de extra declarada, 61 fora da janela, base 560. Teto de 60 excedido. Correto. `app/ponto/tests/test_o280_bateria_da_lei.py:6648`
-- **19:** 733 + 11 = 744; base 720; fora 9 + 4 + 11 = 24. Correto. `app/ponto/tests/test_o280_bateria_da_lei.py:6652`
-- **20:** 60 trabalhados integralmente antes do marco, base zero. Correto. `app/ponto/tests/test_o280_bateria_da_lei.py:6653`
-- **21:** duas pontas distantes mais de 180 minutos, 500 min 50,412 s integralmente na base. Uma ponta distante, 780 factuais, 540 na base. Ambos corretos. `app/docs/LEIS.md:118` e `app/ponto/tests/test_o280_bateria_da_lei.py:6654`
-
-### 2. Decisões P-1 a P-11
-
-- P-1. Atendida. Porta em memória e decisão carregada em lote. `app/ponto/calculador/dia_e_pares.py:85`
-- P-2. Atendida. Soma delegada às duas autoridades. `app/ponto/calculador/pausa_janela.py:24`
-- P-3. Parcial. Perde trabalho fechado dentro de bloco aberto. `app/ponto/calculador/pausa_janela.py:21`
-- P-4. Parcial. Guarda da duração indenizável contraria corte posterior. `app/ponto/calculador/pausa_janela.py:77`
-- P-5. Atendida na aritmética. Falha transacional na fila. `app/ponto/calculador/dia_e_pares.py:90`
-- P-6. Atendida para blocos fechados. `app/ponto/calculador/pausa_janela.py:103`
-- P-7. Atendida quando ambas as pontas existem. `app/ponto/calculador/pausa_janela.py:62`
-- P-8. Parcial. Escala incerta pode liberar integralmente uma folga. `app/ponto/calculador/pausa_janela.py:68`
-- P-9. Atendida. `app/ponto/management/commands/diff_calculador.py:75`
-- P-10. Atendida no patch fornecido. `x_1_fatia.patch:1` [nao verificado] contra a base Git.
-- P-11. Nenhum juiz novo registrado. Execução do censo [nao verificado]. `app/core/medida_turno_do_par.py:197`
-
-### Bloqueios
-
-**B1. Parte fechada perdida.** Bloco aberto E08:00, S12:00, E13:00, com pausa marcada. A fatia 2 entrega 240 minutos fechados, mas `_medir` devolve zero pela ausência de saída. Usar os pares fechados já julgados, conservando a pendência. `app/ponto/calculador/dia_e_pares.py:51`, `app/ponto/calculador/pausa_janela.py:21`, `app/docs/CORTES.md:1044`.
-
-**B2. Duração com marca indenizável.** Repetir caso 13 com `intervalo_indenizavel=True`: devolve 241, deveria devolver 181 e registrar pergunta. Corrigir a guarda da duração. `app/ponto/calculador/pausa_janela.py:77`, `app/docs/CORTES.md:1047`.
-
-**B3. Desconto no bloco noturno.** Escala 03–10, blocos 03–05 e 06–10, duração declarada 60. O código devolve líquidos 60 e 240. Pelo corte, devem ser 120 e 180, descontando primeiro do trecho diurno da base. Corrigir a distribuição. `app/ponto/calculador/pausa_janela.py:116`, `app/docs/CORTES.md:1044`.
-
-**B4. Folga liberada silenciosamente.** Caso 22 com classificação `(False, False, False)` e decisão vazia entrega base 240 sem pendência. Registrar a incerteza e preservar o bloqueio da folga comum. `app/ponto/calculador/pausa_janela.py:56`, `app/ponto/calculador/pausa_janela.py:68`, `app/docs/LEIS.md:117`.
-
-### 3 a 10. Contratos e fronteiras
-
-- **3.** As somas fecham algebricamente. Exemplo, escala 12–15, blocos 07–10 e 10:30–12:30, duração 60. Inicialmente 300 = 30 base + 270 fora. Após desconto, 240 = 0 base + 240 fora. Cada desconto reduz igualmente o total e sua parcela. `app/ponto/calculador/pausa_janela.py:118`
-- **4.** L-032 e o corte de jornada acima de quatro horas sustentam a duração declarada. A dispensa específica da célula fechada carece de confirmação [nao verificado]. Havendo desconto, sai a pendência de duração sem instante. `app/docs/LEIS.md:82`, `app/docs/CORTES.md:983`, `app/ponto/calculador/pausa_janela.py:120`
-- **5.** ATA e DNA são lidos. Os papéis são dicionários novos. O cache da relação geradora é preenchido na cópia. Nenhuma alteração dos campos JSON identificada. Sem consulta por dia nesse caminho. `app/ponto/juiz_batida.py:109`, `app/ponto/juiz_batida.py:211`, `app/ponto/juiz_batida.py:261`
-- **6. Fila 1.** Uma falha SQL pode invalidar a transação externa. Isolar a consulta em `atomic()` com savepoint e capturar fora dele. `app/ponto/calculador/dia_e_pares.py:85`, `app/core/observ.py:130`
-- **6. Fila 2.** Pendências do dia reaparecem em cada bloco e na saída principal. Consolidar a apresentação pelo identificador da ocorrência. `app/ponto/calculador/pausa_janela.py:53`, `app/ponto/management/commands/diff_calculador.py:76`
-- **7.** Último bloco aberto deixa marco do dia vazio e L-084 sem confirmação. Pausa batida do primeiro bloco continua descontada; presumida fica suspensa. Correto para P-4 e L-088, ressalvado B1. `app/ponto/calculador/pausa_janela.py:60`
-- **8.** Pela L-085, bloco iniciado no último dia entra inteiro; iniciado na véspera do começo fica fora. O filtro usa `data_turno`, inclusive para decisões. `app/ponto/calculador/dia_e_pares.py:37`, `app/ponto/calculador/dia_e_pares.py:87`
-- **9.** Os cinco campos antigos permanecem nas mesmas posições e nomes. Desempacotamento em cinco variáveis quebraria, mas nenhum leitor assim foi encontrado. `app/ponto/calculador/dia_e_pares.py:12`
-- **10.** O modo V3 imprime PKs, instantes, valores e pendências. Nenhum nome ou CPF identificado. `app/ponto/management/commands/diff_calculador.py:76`
-
-### 11. Cinco mutantes silenciosos adicionais
-
-Morte dos cinco [nao verificado].
-
-- Fila 3. Zerar `pausa_devida` quando a fonte for duração declarada. `app/ponto/calculador/pausa_janela.py:111`
-- Fila 4. Trocar a fonte da duração por `sem pausa julgada`, mantendo os minutos. `app/ponto/calculador/pausa_janela.py:89`
-- Fila 5. Publicar `None` no campo decisão quando houver recusa. `app/ponto/calculador/pausa_janela.py:111`
-- Fila 6. Retirar a pendência `HE fora da janela`. `app/ponto/calculador/pausa_janela.py:108`
-- Fila 7. Retirar a pendência L-084, preservando seus efeitos numéricos. `app/ponto/calculador/pausa_janela.py:65`
-
-### 12. Teto e prova
-
-- Produto **150/150**. Teste **140/140**, pelas inserções do patch fornecido. Medição Git independente [nao verificado]. [nao verificado]
-- Fila 8. Falta identificar nominalmente os casos guardados da DIA omitidos por cadastro incompleto. `app/docs/CORTES.md:3876` [nao verificado] quanto ao cadastro desses casos.
-- Prova dos 26 mutantes relatada em x_4. Consultas reais, suíte e identidade dos valores pagos [nao verificado]. [nao verificado]
-- Pergunta 1. Duração sem célula pode dispensar a prova de fechamento? Recomendo exigir fechamento julgado e ausência de marca em dúvida antes do desconto. `app/ponto/calculador/pausa_janela.py:81`
-
-PERGUNTAS DE LEI: 1
-
-## 30/12 21:46 · sessao 4f0fd41098e4 · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 4 | proximo: dossie e RED no mesmo construtor | onde: CLAUDE.md:175 [nao verificado]
-
-- A fonte única respeita a LEI-AKITA e a troca do emoji cumpre a L10. CLAUDE.md:11; app/docs/LEIS-UI.md:121.
-- Observação 1. Conferir família igual à do corpo e tamanho das pílulas de 11 px, conforme x_2. O corpo tem 13 px. app/static/css/hasner-ponto.css:50.
-- Observação 2. O botão Painel Situacional também é compartilhado por Vincular e Painel Operacional. app/templates/colaboradores/vincular.html:27; app/templates/core/painel_operacional.html:139.
-- Observação 3. O selo de navegador deve cobrir as duas cascas. .claude/skills/front-ui/SKILL.md:16.
-- Observação 4. Registro dos dois avais no commit e aparência efetiva em produção [nao verificado]. Conferência feita pelos anexos colados. [nao verificado]
-
-## 30/12 21:43 · sessao bbd07e33733b · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: verde | proximo: conferencia do Code e APROVA-DIFF do opus | onde: bin/volta_intermediaria.sh:67
-
-### Decisões cumpridas
-
-- **V-1** — Conferente em paralelo com a suíte, condicionado à volta do meio e a `.py` tocado. `bin/volta_intermediaria.sh:68-95`
-- **V-2** — Retorno 1 vence a infra, demais retornos não zero dão 71, com `tardio_rc` no log. `bin/volta_intermediaria.sh:95-103`
-- **V-3** — Conferente ausente gera aviso e preserva o retorno da volta. `bin/volta_intermediaria.sh:67-69`
-- **V-4** — A acompanha a decisão. B e C preservados. `bin/tests/test_volta_intermediaria_rc.sh:116,165,171`
-- **V-5** — Cabeçalho atualizado. `bin/volta_intermediaria.sh:3`
-- **S-1** — Comparação da impressão removida. Existência dos caminhos, 61 registros e anotação preservadas. `bin/tests/test_selos_pouso.sh:105-107`
-- **S-2** — SHA256 atualizado e conferido. `bin/selos_pouso.json:756`
-
-### Teto
-
-| Arquivo | Linhas acrescentadas |
-|---|---:|
-| `bin/volta_intermediaria.sh:3` | 14 |
-| `bin/selos_pouso.json:756` | 1 |
-| `bin/tests/test_volta_intermediaria_rc.sh:116` | 3 |
-| `bin/tests/test_selos_pouso.sh:107` | 1 |
-
-**Ferramenta 15/15. Testes 4/4.** [nao verificado]
-
-### Execuções locais
-
-- RED na base, rc 1. Os três casos novos falharam pela ausência da chamada ao conferente. `bin/tests/test_volta_intermediaria_rc.sh:164`
-- Após a cura, os dois selos retornaram 0. `bin/tests/test_volta_intermediaria_rc.sh:177`, `bin/tests/test_selos_pouso.sh:108`
-
-### Quatro defeitos plantados em cópias temporárias
-
-| Defeito | Caso que caiu |
-|---|---|
-| Pular o conferente | 0:0, pela ausência da chamada |
-| Descartar seu retorno | 1:1 e 2:71 |
-| Classificar infra como vermelho | 2:71 |
-| Restaurar a comparação da impressão | Registro com SHA256 divergente |
-
-Os quatro testes mutantados retornaram 1. `bin/tests/test_volta_intermediaria_rc.sh:164`, `bin/tests/test_selos_pouso.sh:107`
-
-Diff entregue na cópia, com HEAD na base solicitada. Certificação pelo Code, bateria inteira e revisão final do opus pendentes [nao verificado].
-
-_8988 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8996 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
