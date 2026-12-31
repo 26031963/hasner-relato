@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 30/12/2026 21:10:34.** Transcript: `dba740bd-ea99-45fe-bbee-3bd2ce21be48.jsonl` (30.5 MB). Acoes na janela: **729**.
+**Medido em 30/12/2026 21:16:01.** Transcript: `dba740bd-ea99-45fe-bbee-3bd2ce21be48.jsonl` (30.5 MB). Acoes na janela: **731**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 21:13:24 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 30 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date +%H:%M:%S; uptime` |
+| 21:13:23 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 30 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; date +%H:%M:%S; uptime` |
 | 21:09:57 | Bash |  | `cd /home/ronald/saas-hasner; sleep 200; cat /tmp/claude-1001/-home-ronald-saas-hasner/af21eb55-7084-4f5a-bb42-4c260fe26c41/tasks/ba0qssctq.output; date +%H:%M:%S; python3 bin/rc_sem_colher.py; echo juiz=$?; uptime` |
 | 21:09:56 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'E' C='/home/ronald/saas-hasner/logs/ACABAMENTO-DO-LAUDO-3012/construtor_1/' s=open(C+'brief.modelo').read() def t(a,b): global s assert s.count(a)==1,(s.count(a),a[:70]); s=s.replace(a,b) t('# Três acertos de tela do laudo: a busca vai junto, o vazio explica, e a tela fala português','# Quatro acertos de tela do laudo: a busca vai junto, o vazio explica, o ...` |
 | 21:09:46 | Bash |  | `cd /home/ronald/saas-hasner; S=/tmp/claude-1001/s/194553122598/scratchpad; cat > $S/l.txt <<'E' aval NONE-DO-ESPELHO-3012-2110 (corte Ronald) registrado: item (3) do ACABAMENTO, opção (a), a hora prevista sempre, com coberto, falta ou nenhuma palavra; o construtor não tinha aberto e foi rearmado com o item, 60 e 150 somados DESPACHO ACABAMENTO-DO-LAUDO-3012: conferência do aval -> Codex \| que pal ...` |
