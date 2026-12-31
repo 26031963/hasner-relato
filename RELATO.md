@@ -31132,3 +31132,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:49 TROCA-DE-POSTO-SEM-VINCULO: leitura final REPROVADA (laudo_1, 1 bloqueio de tela, 9 de fila); a volta da noite já foi usada, então a obra para e volta ao Ronald; sai do c64 (a peça fica em abcae80c0)
 - 00:49 superado TROCA-DE-POSTO-SEM-VINCULO r_3/r.rc (00:48 rc=9) -- parada por mim: com a cura a árvore é outra e a prova se refaz
 - 00:49 c64 agora: Uniformes 7f853da83, retrato 953228223, marco de hoje 509913b9d e, se a leitura deixar, a lista da Central
+- 00:52 colhido VINCULAR-UI c63b/volta/r.rc (00:48 rc=1) -- 23.640 testes, 8 vermelhos, os 8 de contrato: a função nova do Vincular mudou de nome no censo do dia e no da busca (7), e um teste da Folha esperava a data no formato velho (1); curados nas próprias peças, sem passar do teto
+- 00:52 superado ESMERIL-DA-FABRICA c62b/volta/r.rc (00:48 rc=2) -- o alívio sobe no mesmo comboio, c63c, com uma suíte e uma bateria só
+- 00:52 superado O280 r_f3g/r.rc (00:51 rc=9) -- parada por mim para dar a pista ao comboio; entra na prova r_f4d
+- 00:52 superado O280 r_f4d/r.rc (00:51 rc=9) -- parada por mim para dar a pista ao comboio; relanço depois
+- 00:52 PARADA 5: c63c = navegador, Vincular, Laudo e alívio numa subida só (491176d96), e o c64 por cima; poupa 47 min de máquina, sem tirar prova nem selo
+- 00:52 superado VINCULAR-UI c63b/host/r.rc (00:51 rc=9) -- refeito no c63c
+- 00:52 superado ESMERIL-DA-FABRICA c62b/host/r.rc (00:51 rc=9) -- refeito no c63c
+- 00:52 colhido RETRATO-POR-EVENTO r_3b/r.rc (00:52 rc=0) -- os dois defeitos refeitos caíram no teste certo
+- 00:56 colhido ACABAMENTO-DO-LAUDO-3012 r_5/r.rc (00:55 rc=1) -- marco de hoje: 238 verdes; o vermelho do outro grupo é o censo do dia, já curado no c63c; 5 de 6 defeitos pegos; a escala de 24 horas não tem teste e ganha um caso, dentro do teto
