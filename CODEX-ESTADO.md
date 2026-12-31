@@ -1,9 +1,180 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 12:51** · publicado em **31/12/2026 12:51** (UTC-3)
+> Ultima resposta processada: **31/12/2026 12:57** · publicado em **31/12/2026 12:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
-## 31/12 12:51 · sessao 28abdda4ee7e · - · - · origem=Ronald (tmux)
+## 31/12 12:57 · sessao baed2c9e006e · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
+
+RESUMO: falha adicional plausível, pendente de prova pelo portão [nao verificado] | proximo: seguir | onde: app/chamados/views.py:1049
+
+Não há leitura confirmada da cópia nesta resposta. A decisão abaixo é provisória, baseada nos anexos fornecidos.
+
+1. **Mesma classe? Não.** A anterior aponta número incorreto de Mensagens (`x_2_leitura_anterior.md`, seção 2). A nova aponta interrupção da conversa após gravar a leitura (`x_1_leitura_nova.md`, seção 4).
+
+2. A conta acrescentada compartilha o serviço do placar. O dado apresenta 141 respostas 200 e quatro 304 do placar, sem falha registrada nesse recorte (`x_5_medida.txt`, linhas 2–5). Entradas extremas, caracteres nulos e chamados sem data [nao verificado]. Enquadramento integral pelo portão [nao verificado].
+
+3. A peça acrescenta uma operação de contagem entre a marcação de leitura e a resposta da conversa (`app/chamados/views.py:1047-1052`). Persistência da escrita após exceção e comportamento no ar [nao verificado].
+
+4. Conserto mínimo dentro das dez linhas disponíveis [nao verificado].
+
+5. As quatro pendências estão documentadas em `x_1_leitura_nova.md`, seção Fila. Possibilidade de recuperar a afirmação das cinco pílulas em quatro linhas [nao verificado].
+
+6. **Decisão provisória (i):** seguir com o ponto na fila. Fundamentação definitiva pela lei e necessidade de nova palavra do dono [nao verificado].
+
+PERGUNTAS DE LEI: 0
+
+## 31/12 12:55 · sessao 379f4b22040f · O280 · leitura · origem=Code
+
+RESUMO: consulta ao juiz incompleta | proximo: trocar | onde: app/ponto/calculador/pontualidade.py:57
+
+**1. MESMA CLASSE? Sim.** A leitura anterior diz «quem só chega depois do almoço sai com atraso ZERO». A nova diz «a volta ainda cobra atraso de quem cumpriu o intervalo». Ambas apontam o julgamento incorreto da primeira entrada pelo alinhamento, sem respeitar o juiz da casa. (x_2_leitura_anterior.md:6-10; x_1_leitura_nova.md:3-7)
+
+**2. SEGURA O POUSO? Sim.** O PRINCÍPIO bloqueia expressamente bug no caminho da fatia e entrega obrigatória incompleta, independentemente de dinheiro exportado. (CLAUDE.md:162-174) [nao verificado]
+
+A medida falhou com rc=3. Faltam dias, colaboradores, ocorrências no minuto central e minutos alterados por competência [nao verificado]. O limite de dez colaboradores não pode ser considerado satisfeito. (x_5_medida.txt:1; CLAUDE.md:250-271)
+
+O aval das 12:35 mandou consultar o juiz. A consulta ficou condicional e incompleta. O comparador é consumidor real da função. (x_3_aval_e_parada.txt:6,14; app/ponto/management/commands/diff_calculador.py:90-95)
+
+**3. Gabarito pela regra**, com saída às 19:00 e previsto de 660 minutos. (app/escala/utils.py:217-251,554-555; app/escala/regua_defesa.py:488-493; app/ponto/calculador/pontualidade.py:145-149)
+
+| Entrada | Marco do juiz | Cumpriu volta | Atraso correto |
+|---|---|---|---:|
+| 12:00 | hii | Não | 240 min |
+| 12:15 | hii | Não | 255 min |
+| 12:29 | hii | Não | 269 min |
+| 12:30 | hfi | Sim | 0 min |
+| 12:31 | hfi | Sim | 0 min |
+| 12:50 | hfi | Sim | 0 min |
+
+Saída antecipada zero nos seis casos. Os marcos divergem também antes do empate (`hi` por papel, `hii` pelo juiz), mas o veredito sobre a volta diverge somente às 12:30, nessa jornada, em minutos inteiros. (app/escala/utils.py:217-251,554-555; app/ponto/calculador/pontualidade.py:71-76)
+
+**4. Troca literal**, seis linhas por seis, em app/ponto/calculador/pontualidade.py:57-62.
+
+Hoje:
+```python
+    if idx:
+        cumpriu = (cumpriu_a_volta_do_intervalo(cadeia[0][1].date(), cad.marcos, *pares[0])
+                   if len(cad.pausas) == 1 and cad.pausas[0] == cad.marcos[2:]
+                   else _minutos(cadeia[idx][1], locs[0][0]) <= TOLERANCIA_CONFORMIDADE_MIN)
+        if not cumpriu or any(eh_turno_partido(*p) for p in cad.pausas[:idx//2]):
+            ocupantes.pop(idx)
+```
+Novo:
+```python
+    if idx is not None:
+        cumpriu = (cumpriu_a_volta_do_intervalo(cadeia[0][1].date(), cad.marcos, *pares[0])
+                   if len(pares) == 1 and len(cad.pausas) == 1 and cad.pausas[0] == cad.marcos[2:]
+                   else idx and _minutos(cadeia[idx][1], locs[0][0]) <= TOLERANCIA_CONFORMIDADE_MIN)
+        destino = (idx or 2) if cumpriu and not any(eh_turno_partido(*p) for p in cad.pausas[:(idx or 2)//2]) else 0
+        ocupantes[destino] = ocupantes.pop(idx)
+```
+
+Em app/ponto/tests/test_o280_bateria_da_lei.py:6848, substituir somente a tupla E3:
+```python
+('I26-E3',self.dia,d12,'12:58 19:00',660,362,(0,0))
+```
+por:
+```python
+('I26-E3',self.dia,d12,'12:30 19:00',660,390,(0,0))
+```
+Conserva a afirmação da volta adiantada e a dúvida da ata. A bateria anterior conserva também o caso das 12:58. Por leitura, os demais gabaritos permanecem, inclusive partido e duas pausas. Execução e RED [nao verificado]. (app/ponto/tests/test_o280_bateria_da_lei.py:6038,6841-6859)
+
+**5. Fatia 7.** Pode mudar em outras jornadas, pois consome `tolerada`, `variacoes`, `credito` e `cobertura`. No empate apresentado, com tolerância legal de 5/10, continua sem tolerância. Impacto real da troca na fatia 7 [nao verificado]. (app/ponto/calculador/noturno.py:64-78,137-155; app/core/regua_cct.py:51-52)
+
+**6. DECISÃO: (i) trocar agora.**
+
+DECIDIDO PELA LEI CLAUDE.md §7b PRINCÍPIO e ENTRADA-DE-OBRA (5). A troca completa a entrega autorizada às 12:35, dentro de 188/210 linhas. Dispensa novo aval para essa correção. Exige RED, certificação e nova leitura final. Eventual liberação de B3 segue a PARADA 4. (CLAUDE.md:22-31,166-175,277-282; .claude/skills/paradas-e-avais/SKILL.md:20-29)
+
+PERGUNTAS DE LEI: 0
+
+## 31/12 12:55 · sessao dbb6faeb1b4b · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED e mutante | onde: app/chamados/tests/test_smoke_central_limpa.py:60
+
+- **E-1:** Recolhimento removido. O quadro Equipe corresponde ao de `HEAD~2`, salvo o ID `quadro-equipe`, utilizado pelo teste. `app/templates/chamados/painel_gestao.html:133-140`.
+- **E-2:** Correção de altura e foco preservada integralmente. `app/templates/chamados/painel_gestao.html:511-514`.
+- **E-3:** Visibilidade dos dois números verificada pelo novo teste com a gaveta aberta e fechada. Afirmações anteriores de marca, foco, altura e cabeçalho preservadas. `app/chamados/tests/test_smoke_central_limpa.py:51-60`.
+
+**`git diff --numstat HEAD`**
+
+```text
+3  7   app/chamados/tests/test_smoke_central_limpa.py
+2  11  app/templates/chamados/painel_gestao.html
+```
+
+**Mutante para plantar** em `app/templates/chamados/painel_gestao.html:511`.
+
+Trocar:
+
+```js
+function marcarFio(origem, topo) {
+```
+
+Por:
+
+```js
+function marcarFio(origem, topo) {
+  document.getElementById('auto-hoje').parentElement.style.display = _fioAberto == null ? 'inline-flex' : 'none';
+```
+
+Queda esperada em `CentralLimpaTest.test_origem_25_pessoas_47_chamados`, na afirmação da linha 60, pois `roboAberto` será falso.
+
+RED, mutante e navegador ainda [nao verificado], conforme o rito solicitado.
+
+Aval `x_1` utilizado a partir do anexo fornecido no pedido. Arquivo local não encontrado [nao verificado].
+
+## 31/12 12:54 · sessao 291fac833275 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 4 | proximo: preservar a conversa quando a contagem falhar | onde: app/chamados/views.py:1049
+
+**1. Número da pílula**
+
+- (a) Duas pessoas não lidas. Abro A: 1/1. A manda outra mensagem e reabro: 1/1. Curado. `painel_gestao.html:312-318`
+- (b) A, B urgentes e C normal. Filtro urgente: 2/2. Leio A: 1/1. Leio B: 0/0. Curado. `services/painel.py:116,235-242`
+- (c) A é lida primeiro, B responde primeiro: 0/0. Chega A atrasada: 0/0. O carimbo impede regressão para 1. `painel_gestao.html:305,317-318`
+- (d) Placar anterior à leitura: 2/2. Resposta do fio: 1/1. Placar antigo atrasado: mantém 1. Placar posterior: aceita a conta nova. `painel_gestao.html:305,370`
+- (e) Busca por B, já lida: 0/0. Resposta do recorte anterior com 1: mantém 0. Se B ainda estava não lida na fotografia da busca, pode permanecer 1/0 até o próximo placar. Fila 1. `painel_gestao.html:317-318,408-410`
+
+**2. Conta e direito**
+
+- Mesma fonte. Estado de cobrança, abertura não lida ou followup do colaborador não lido, exclusão de arquivados/histórico e colaboradores distintos. A restrição antecipada preserva esse critério. `services/painel.py:235-242`, `services/verbos.py:47-51`, `catalogo/natureza.py:38-54`
+- Os cinco filtros percorrem o caminho inteiro. `painel_gestao.html:302,564`, `views.py:1049-1052`, `services/painel.py:113-133`
+- Empresa e praça recebem o mesmo tratamento do placar existente. O direito é global para os grupos gestores, sem restrição individual por empresa ou praça nesse queryset. Nenhuma ampliação de direito demonstrada. `views.py:52-55,847-861,962-972,1029-1032`. Permissões reais das contas [nao verificado].
+
+**3. Custo**
+
+- Quatro consultas adicionais com não lidas no recorte. Quantidade constante, volume de processamento crescente conforme as não lidas. `services/raiox.py:84,165`, `services/verbos.py:44-46`, `services/painel.py:237-239`
+- GET comum e POST pagam zero consultas dessa conta. `views.py:1049`. Medição e execução dos testes [nao verificado]. [nao verificado]
+
+**4. Bloqueio 1 — falha da conta**
+
+- A exceção interrompe a conversa antes do render. Os followups e as aberturas já foram marcados como lidos. A obra introduziu essa possibilidade de falha depois da escrita, sem recuperação do HTML. `views.py:1037,1047-1052,1090`, `services/nota.py:139-140`, `models.py:1205-1206`
+- Regressão de disponibilidade da conversa, enquadrada em `CLAUDE.md:166-168`. Ocorrência efetiva em produção [nao verificado].
+
+**5–7. Detalhada, testes e sobras** [nao verificado]
+
+- Detalhada mantém a escrita direta da lista e a guarda temporal do placar. A abertura continua pedindo a lista. `painel_gestao.html:370-375,421,568`
+- O teste atrasado voltou a ser liberado pelo placar. `test_smoke_central_limpa.py:397-402`. A perda da afirmação integral das cinco pílulas do antigo R4 permanece. Fila 4. [nao verificado]
+- `X-Fio-Leu`, variáveis de desconto e retorno booleano de `limparNaoLido` desapareceram. A guarda de `iniciarLeitura` atende ao teste que extrai isoladamente `abrirFio`. `views.py:1037,1047,1113-1116`, `painel_gestao.html:308-318,547`, `app/folha/tests/test_os6_botao_do_dia_c6.py:207-239`
+
+**8. Proibido e teto**
+
+- Desenho, ordem e informação da linha seguem as alterações autorizadas. `_lista_resumo.html:47-48,63-90`, `services/painel.py:502-506`
+- Conta compartilhada, filtros, direito e Detalhada conferidos acima. O Resumo deixou de pedir lista diretamente na abertura. `painel_gestao.html:568`
+- Menu superior, estáticos, ponto, folha, migrations e outras telas ficam fora dos arquivos modificados no anexo x_1. Conferência independente contra a base e texto integral do aval das 06:50 [nao verificado].
+- Equipe: retirar também a chamada restante em `painel_gestao.html:388`. Preservar o foco e o ajuste de rolagem em `painel_gestao.html:515`. As demais funções independem do recolhimento.
+- Teto pelo diff integral fornecido: produto 15+13+62+5 = **95/95**. Testes 35+141+4 = **180/180**. Contam as linhas acrescentadas contra a base da peça inteira. Conferência por Git [nao verificado]. [nao verificado]
+
+**Fila**
+
+1. Troca de recorte com leitura sobreposta, corrigível por fotografia posterior. `painel_gestao.html:317-318`
+2. Carimbos iguais podem rejeitar atualização legítima. `painel_gestao.html:305`
+3. Falha de transporte após escrita depende do próximo placar. `painel_gestao.html:588`
+4. Recuperar a afirmação das cinco pílulas após leitura do fio. `test_central_rapida.py:164-193`
+
+Resultado da pista e dos defeitos plantados [nao verificado].
+
+## 31/12 12:51 · sessao 28abdda4ee7e · O280 · construtor · origem=Code
 
 RESUMO: verde | proximo: RED-CERTO pelo Code e verificação opus | onde: app/ponto/calculador/noturno.py:61
 
@@ -977,263 +1148,4 @@ São extensões propostas. Contagem final e resultado dos testes [nao verificado
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 12:16 · sessao e89eff8e0e70 · O280 · leitura · origem=Code
-
-RESUMO: achado | proximo: reduzir | onde: app/ponto/calculador/noturno.py:59
-
-### 1. Mesma classe?
-
-**Sim.** A leitura anterior encontrou “HE declarada pela escala desaparece”. A nova encontrou “ainda escapa zero indevido” e mais uma decisão repetida. A classe é o consumo incompleto dos julgamentos anteriores. `noturno.py:59-80,120-126`.
-
-**DECIDIDO PELA LEI LEI-PELO-CODEX item (c).** O gatilho por arquivo e por classe disparou. `CLAUDE.md:216-235`.
-
-### 2. O que segura o pouso? [nao verificado]
-
-| Ponto | Julgamento |
-|---|---|
-| 1. Extra declarada | **Segura pelo contrato reduzido.** Ainda publica zero onde deveria reservar a cota com causa. Impacto efetivo após tolerância [nao verificado]. `noturno.py:59-80`, `app/docs/DOSSIES.md:180`. |
-| 2. Prorrogação | **Segura pela regra escrita.** O caso alcançável entrega 120 minutos noturnos quando deveria entregar 240. Produção sem ocorrência, segundo a medida fornecida. `noturno.py:30-35`, `app/docs/LEIS.md:85`, `turnos.py:393-404`. |
-| 3. Juiz repetido | **Segura pela obrigação de consumir o julgamento existente.** A medida informa zero alteração numérica. `CLAUDE.md:15-17`, `intrajornada.py:62-69`, `noturno.py:122-123`. |
-
-**DECIDIDO PELA LEI PRINCIPIO e LACO-MEDE-IMPACTO.** O impacto pequeno autoriza reduzir o escopo. Os bloqueios contratuais continuam valendo. `CLAUDE.md:166-174,250-253`.
-
-### 3. Tolerância do ponto 1
-
-A tolerância vale com ou sem declaração. Pela régua legal, exige simultaneamente até 5 minutos por marcação e até 10 no conjunto diário. O cadastro sindical pode estabelecer outros limites. `pontualidade.py:124-127`, `app/core/regua_cct.py:51-52`.
-
-| Competência | Até 5 min | Acima de 5 até 10 min |
-|---|---:|---:|
-| Dezembro | 17 dias, 14 min | 4 dias, 34 min |
-| Novembro | 9 dias, 4 min | 2 dias, 20 min |
-
-Fonte: `x_6_medida.txt:6-7,17-18`, anexo fornecido.
-
-Se houvesse uma única variação por dia e régua 5/10, sobrariam **6 dias e 54 minutos**. Essa hipótese não está demonstrada pelos totais. As demais marcações e a régua efetiva de cada dia podem alterar o resultado. `pontualidade.py:58-71,124-127`.
-
-**Quantos sobram de fato: [nao verificado].** São 32 dias e 72 minutos brutos antes dessa conferência. `x_6_medida.txt:6-7,17-18`.
-
-### 4. Trocas dentro do teto
-
-- **Ponto 1:** mover a formação de `cadeia` da linha 69 para antes da linha 58. Formar os dois intervalos declarados em duas linhas, usando as extremidades da cadeia e `rs[0].extras`. Na linha 59, trocar `_medida(base)>c.regua.previsto_min` pela interseção `_dentro(base,janelas_extra)`, reservando dúvida quando faltarem marcos e respeitando a tolerância já julgada. **+2 linhas.** `noturno.py:58-69`, `pausa_janela.py:75,126`.
-- **Ponto 2:** na linha 32, trocar `_dentro(trabalho, ((zero,cinco),))` por `_dentro(trabalho, ((zero-timedelta(hours=2),cinco),))`. **1 entra, 1 sai.** `noturno.py:32`.
-- **Ponto 3:** retirar o import da linha 9 e substituir as linhas 122-123 por `causas.extend(causa for causa in (getattr(intrajornada.get(dia), 'causa', None) or ()) if causa == 'par relâmpago')`. **1 entra, 3 saem.** `noturno.py:9,122-123`, `intrajornada.py:88-89`.
-
-**Produto:** saldo proposto zero.
-
-**Testes:** recuperar uma linha em cada troca abaixo: [nao verificado]
-
-- `campos = resposta._fields[:7] if len(esperado)==7 else resposta._fields[:3]+resposta._fields[5:7]`. `test_v3_noturno_dos_julgados.py:71-72`.
-- Incorporar `self.confere(...)` diretamente ao `assertIn` que verifica a causa de cadastro. `test_v3_noturno_dos_julgados.py:139-140`.
-
-Usar as duas linhas recuperadas para os casos de atraso compensado pela extra declarada e pausa 00–05. Preservar B17 para o par relâmpago. `test_v3_noturno_dos_julgados.py:118-129`.
-
-**Encaixe estimado: 170/170 e 180/180.** Execução e conferência final do diff [nao verificado].
-
-### 5. Destino do saldo
-
-- **Fatia 8:** “Calcular a extra declarada efetivamente trabalhada antes/depois dos marcos, com tolerância, decisão administrativa e atraso concomitante.” `noturno.py:59-80`, `app/docs/DOSSIES.md:180-187`.
-- **Volta das fatias 5 e 6:** “Unificar o julgamento do par relâmpago e fazer os consumidores lerem a causa publicada.” `pontualidade.py:96-97`, `intrajornada.py:65-66`. [nao verificado]
-- **Fila do motor novo:** “O280-F7-FILA — prorrogação com pausa cobrindo 00–05, preservar caso na bateria até certificação.” Destino conforme o modelo existente em `app/docs/BACKLOG.md:3594` e `CLAUDE.md:270-272`.
-
-### 6. Decisão
-
-**REDUZIR.** Executar a troca proposta, preservando o caso de origem e reservando a cota declarada à fatia 8. `CLAUDE.md:231-235,278-281`.
-
-Precisa do Ronald **autorizar uma quarta volta**, pois as três autorizadas acabaram. A redução de escopo e os destinos do saldo são decisões pela lei escrita. `x_7_avais.txt:14`, `CLAUDE.md:278-281`.
-
-**DECIDIDO PELA LEI ENTRADA-DE-OBRA item (5).** A prova relatada de 30/31 partes fica registrada. Sua execução independente [nao verificado].
-
-### 7. Contrato da fatia 8: lista fechada da leitura
-
-Cobrir cruzamentos entre estas famílias, com resposta escrita antes do código, conforme L-110 (`app/docs/LEIS.md:138`).
-
-- Decisão autorizada, negada, vazia e consulta falha; sobra zero, tolerada e excedente. `noturno.py:62-85`.
-- Extra declarada antes/depois, parcial, integral, sem trabalho, com atraso e com ponta adicional negada. `app/docs/DOSSIES.md:180-187`.
-- Régua de relógio, legal no partido, limites de 120 minutos e classes 50%/100%. `noturno.py:81-106,153`.
-- Dia comum, folga, dia misto, feriado e dobra 12x36, inclusive cruzados com negativa. `noturno.py:58,151-154`.
-- Pausa batida, confirmada, por duração, indenizável, indeterminada e cobrindo 00–05. `noturno.py:30-55,126-133`.
-- Crédito integral, parcial, do dia vizinho e compensação. `noturno.py:58,154`.
-- Turno aberto, par relâmpago, troca de vínculo, identidade ausente e cotas incompatíveis. `noturno.py:100-101,120-135`, `app/docs/LEIS.md:155`.
-
-PERGUNTAS DE LEI: 0
-
-## 31/12 12:12 · sessao d9ec35d17813 · VINCULAR-UI · verificador · origem=Code
-
-RESUMO: bloqueia 7 | fila 5 | proximo: devolver ao Ronald pelo teto de duas voltas | onde: app/templates/colaboradores/vincular.html:157
-
-**1. Aval e desenho da parte C**
-
-- **3.1 Cumprido.** Gaveta da casa, tabela inteira, lista inerte, aborto da busca e descarte da resposta antes dos cabeçalhos HTMX. `vincular.html:53,110-126,193-223`.
-- **3.2 Reduzido.** Trava, mensagem e temporizador existem. A gravação de escala precedida pela projeção da data escapa da trava. `vincular.html:157-169,199-206`, `_fase_12x36.html:82-97`.
-- **3.3 Reduzido.** Resultado persistente, confirmação positiva e preservação por formulário. Faltam tratamento da incerteza de transporte e proteção completa das escolhas. `vincular.html:148-239`.
-- **3.4 Cumprido no caminho normal.** Dívida de recarga, endereço, página e posições da rolagem. `vincular.html:128-147`.
-- **3.5 Reduzido.** Camadas, Esc e gravações da agenda integrados, com as corridas descritas abaixo. `vincular.html:227-283`, `agenda_edit_dia.html:163-281`.
-- **3.6 Reduzido.** Reuso dos componentes demonstrado. Estado do APP presente nas respostas de posto e escala. Subida anterior em produção [nao verificado]. `views.py:458-465,494-499`.
-- **3.7 Não existe no aval.** A numeração termina em 3.6. `app/docs/CORTES.md:4651-4652`.
-
-**2. Troca de pessoa A → B**
-
-- Painel inicial, protegido pelo número da abertura. `_drawer_generico.html:13-52`.
-- Plantões, alvos específicos por pessoa. O formulário de A permanece conectado depois de fechar, permitindo gravação tardia enquanto a gaveta está recolhida. `_fase_12x36.html:3-5,82-87`, `_drawer_generico.html:87-92`.
-- Agenda inicial, semana e editor, protegidos pela identidade da abertura ou do nó original. Erros tardios ainda podem produzir avisos sobre B. `vincular.html:253-282`, `agenda_modal.html:220-280`.
-- Gravação iniciada normalmente em A, protegida pela trava e identidade do ato. A confirmação de aceite ainda pendente pode gravar A quando B está aberta, conforme bloqueio 3. `vincular.html:199-206,227-239`.
-
-**3. O que conta como gravado**
-
-| Porta | Condição positiva |
-|---|---|
-| Posto | 200, endereço da porta, linha da pessoa e `X-Vinculo-Gravado: 1`. `vincular.html:210-213`, `views.py:429-465`. |
-| Escala | 200, endereço, linha e toast `sucesso`. Sem alterações recebe `info`, sem recarga. `vincular.html:210-217`, `views.py:508-542`. |
-| Folga | 200, corpo vazio, endereço e toast `sucesso` ou `aviso`. `vincular.html:211-215`, `views.py:288-309`. |
-| Adicionar bloco | 200, endereço, JSON e `ok:true`. `vincular.html:232-239`, `views.py:2646-2654`. |
-| Remover | Mesma condição JSON. `views.py:2669-2679`, `vincular.html:232-239`. |
-| Colar | Confirmação individual por DELETE e POST. Sucesso parcial constitui dívida de recarga. `agenda_edit_dia.html:268-279`, `vincular.html:148-150,238`. |
-| Aceite | JSON positivo, com mensagem do chamado criado. `views.py:2702-2744`, `vincular.html:236-239`. |
-
-Nos contratos válidos das portas, falso positivo de gravação não encontrado. Sessão vencida com redirect seguido de 200 é rejeitada pelo endereço final. Perda de resposta após gravação gera falso negativo, conforme bloqueio 1. `vincular.html:210-217,232-239`.
-
-**4. Prazo e releitura**
-
-- Posto, escala e folga tardios são descartados. Agenda, remoção, aceite e cada operação da colagem também. A colagem deixa de enviar as operações seguintes. `vincular.html:161-169,205-206,231-234`.
-- Releitura principal tem outro prazo de 60 segundos. Falha mantém a confirmação anterior e oferece recarga. Releitura do editor pode falhar silenciosamente. `vincular.html:170-185`, `agenda_edit_dia.html:215-225`.
-- Resposta de gravação confirmada seguida de releitura lenta do editor pode receber indevidamente a mensagem de incerteza. `vincular.html:161-169`, `agenda_edit_dia.html:187,209,279`.
-
-**5. Folha e aplicativo**
-
-- `adicionarBlocoAgenda`, `removerBlocoAgenda`, `colarAgenda` e `enviarAgendaAceiteGo` usam diretamente a função original quando `vinculoAgenda` não existe. Os auxiliares de POST e DELETE recebem o fetch correspondente. `agenda_edit_dia.html:163,194,248-279`, `agenda_modal.html:201`.
-- Adicionar deixou de limpar as horas antes da releitura. Os três escritores do editor passaram a aguardar a releitura, que substitui o editor no mesmo pai. Existe regressão quando essa releitura falha. `agenda_edit_dia.html:187-225,279`.
-- Abrir editor e navegar semana passaram a conferir o nó anterior. `vinculoOcupado?.()` ausente permite a navegação normalmente. `agenda_modal.html:220-280`.
-- Cada semana atribui uma função recém-criada ao nome global. Os embrulhos não se acumulam. Os ouvintes de Esc têm guardas de instalação única. `agenda_modal.html:184-218,271-275`, `agenda_edit_dia.html:144-151`.
-
-**6. Posições dos blocos**
-
-Os oito blocos diretos permanecem na mesma ordem, inclusive sem escala, histórico ou agenda. A falta de permissão de leitura devolve 404. Não encontrei desencontro posicional produzido por essas condições. `painel_vinculo.html:5,31,52,88,125,144,193,234,264`, `views.py:314-319`.
-
-**7. Teclado e leitor de tela**
-
-Lista e filtro ficam `inert`. Ao fechar sem recarga, o foco retorna ao nome. Ao abrir e após recarregar falta direcionamento explícito de foco. Esc tem precedência confirmação → editor → agenda → gaveta, e fica bloqueado durante o ato. `vincular.html:114,135-145,242-250`, `_drawer_generico.html:4-24,94-101`.
-
-**8. Bloqueios e defeitos silenciosos**
-
-Os cinco primeiros são reproduções deduzidas por gesto ou resposta de servidor, fora das corridas específicas das provas entregues. Execução no navegador [nao verificado].
-
-1. **Gravou e perdeu a resposta.** Salvar posto, servidor concluir a transação e falhar ao renderizar a linha. A gaveta informa sessão/permissão, sem dívida de recarga. Fechar deixa a lista velha. Troca: tratar falha de transporte ou resposta técnica incerta com recarga obrigatória. `views.py:429-465`, `vincular.html:210-217,232-239`.
-2. **Salvar escala depois de fechar.** Digitar data declarada, salvar e fechar antes da projeção responder. O `afterSettle` pode disparar POST no painel recolhido, fora da proteção de Vincular. Troca: aposentar o formulário e sua gravação pendente ao fechar, ou incluir a projeção na trava. `_fase_12x36.html:82-97`, `_drawer_generico.html:87-92`, `vincular.html:199`.
-3. **Aceite de A durante B.** Abrir confirmação de A, alcançar o X por Tab, fechar e abrir B pelo teclado, confirmar a pergunta antiga. O callback conserva A, mas o embrulho usa B. Troca: cancelar confirmação ao fechar e conferir a abertura e o CID antes de enviar. `_dialogo.html:149-161,188-196,223-226`, `vincular.html:135-147,227-238`, `agenda_modal.html:195-199`.
-4. **Perda de escolha no editor.** Digitar horas sem adicionar, remover outro bloco. A releitura substitui o editor inteiro e apaga as horas. Troca: preservar os campos não enviados. `agenda_edit_dia.html:194-225`.
-5. **Gravação com editor velho.** Adicionar bloco e receber falha no GET seguinte. As horas permanecem preenchidas, inclusive na Folha e no app, permitindo repetir a inclusão. Troca: limpar somente os campos enviados após confirmação e informar a falha da releitura. `agenda_edit_dia.html:181-225`, `app/escala/services/agenda.py:21`.
-6. **Login injetado na tela.** Sessão vencer ao abrir agenda, editor ou mudar de semana. O HTML do login com 200 é anexado ao corpo, inclusive CSS global. Troca: validar endereço, redirecionamento e marcador do fragmento antes de inserir. `vincular.html:255-278`, `agenda_modal.html:223-243,260-279`, `login.html:10-14`.
-7. **Entrega obrigatória incompleta.** Folga ou agenda devolve 403 com motivo. A mensagem aparece, mas falta o botão Recarregar exigido pelo aval. Troca: marcar explicitamente recusas de autorização para exibir o botão. `vincular.html:148-151,214-217,237-239`, `app/docs/CORTES.md:4648`.
-
-**Fila 5**
-
-- Alvo HTMX dos formulários continua sendo a linha, apesar do desenho local da gaveta. `painel_vinculo.html:127-154`.
-- Foco inicial, isolamento das camadas e nome acessível da gaveta incompletos. `_drawer_generico.html:4-9,18-24`, `vincular.html:114-125`.
-- Avisos de erro de abertura aposentada podem aparecer sobre outra pessoa. `vincular.html:280-282`, `agenda_modal.html:224-245`.
-- Temporizador da agenda mistura prazo de gravação e de releitura. `vincular.html:161-169`, `agenda_edit_dia.html:187`.
-- Formulário preservado conserva também projeções e impedimentos anteriores à troca de escala. `vincular.html:175-177`, `painel_vinculo.html:193-230`.
-
-As provas anteriores e a entrega foram consideradas pelo texto fornecido. Resultado da nova pista, produção e teto medido independentemente [nao verificado].
-
-PERGUNTAS DE LEI: 0
-
-## 31/12 12:09 · sessao 7b9799a0ae2c · O280 · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 11 | proximo: corrigir na origem e conferir o teto | onde: app/ponto/calculador/noturno.py:59
-
-**1. Os três pontos anteriores**
-
-- A — **Aberto.** A redução para a fatia 8 foi autorizada, mas ainda escapa zero indevido. `noturno.py:59-80`.
-- B — **Fechado.** Régua legal restrita ao turno partido. Contínuo exato e excedente cobertos. `noturno.py:153`, `test_v3_noturno_dos_julgados.py:112-115`.
-- C — **Fechado.** Pausa não confirmada em dia normal cala os sete campos. Indenizável preservado. `noturno.py:126-127`, `test_v3_noturno_dos_julgados.py:116-117`.
-
-**2. Famílias de x_1** — Z = quatro zeros, D = quatro campos sem número.
-
-| Família | Código hoje / regra | Prova e lacunas |
-|---|---|---|
-| Decisão | Autorizado calcula até 120; negativa Z; vazia Z ou D; falha D. `noturno.py:62-85,149` | B04–B08 e decisões, `test_v3_noturno_dos_julgados.py:91-110`. Falta entrada antecipada não tolerada sem decisão. |
-| Autorização da escala | D quando base supera previsto; deveria reservar toda extra declarada efetivamente trabalhada. `noturno.py:59`, `DOSSIES.md:180` | `test_v3_noturno_dos_julgados.py:118-120`. Falta declaração com atraso compensando a sobra. |
-| Régua | Contínuo pelo relógio; partido legal com cota reservada. `noturno.py:146,153` | B13 e casos novos, `test_v3_noturno_dos_julgados.py:101,112-115`. Falta partido com decisão vazia. |
-| Ciclo | Comum determinado; folga ou classificação especial D. `noturno.py:58,153` | B12/B13/B20. Falta folga comum negada, `test_v3_noturno_dos_julgados.py:100-101,138-140`. |
-| Pausa | Batida descontada; indenizável conservada; pré-assinalação indeterminada cala. `noturno.py:47-55,126` | B03/B15–B17, `test_v3_noturno_dos_julgados.py:90,103-104,116-117,128-129`. Falta folga sem confirmação. |
-| Feriado | D na porta real; aviso específico na dobra 12x36. `noturno.py:58,147-154` | B10/B11/B20, `test_v3_noturno_dos_julgados.py:97-99,138-140`. Falta feriado negado. |
-| Crédito | D quando identificado crédito. `noturno.py:58,154` | `test_v3_noturno_dos_julgados.py:150`. Falta negativa com crédito. |
-
-**3. Turno partido**
-
-Com os dados do teste novo, trabalho 360, noturno 240, legal 274,28571429. Autorizado D, vazio D, negado Z. Negado com feriado, folga ou crédito retorna D pela guarda anterior à negativa. Correto pelo recorte da fatia 8. `noturno.py:58-63,153-159`, `test_v3_noturno_dos_julgados.py:114-115`.
-
-**4. Bloqueio 1 — extra declarada**
-
-- Escala 22–06, pausa 02–03, previsto 420, declaração de 60 após saída. Marcas 22h30, 02h, 03h, 06h30. Base 420, decisão vazia ou negada, HE zero. Há 30 minutos autorizados pela escala. Pela redução de x_1, cabe D com causa. `noturno.py:59-80`, `DOSSIES.md:180-187`.
-- Porta real: DNA da célula → `escala/models.py:1477-1506` → `pausa_janela.py:75,107-126` → `diff_calculador.py:95`.
-- Conserto: transportar o trabalho efetivo dentro da declaração pela pausa/janela e substituir o teste de sobra líquida em `noturno.py:59`. [nao verificado]
-- A sonda registra 47 dias com declaração e zero em dezembro e 23 em novembro. Quantos têm extra efetivamente trabalhada e zero errado [nao verificado]. `x_7_medida.txt:3-4,18,20`.
-
-**5. Pausa na folga**
-
-Os 58 dias de dezembro e 39 de novembro com escala incerta conservam trabalho julgado. A folga não tem pré-assinalação aplicável e a cota fica na fatia 8. Não há prova de minuto errado nesses dias. `x_7_medida.txt:8,24`, `pausa_janela.py:82-85`, `intrajornada.py:44-45`, `noturno.py:126,158-159`.
-
-**Bloqueio 2 — prorrogação**
-
-Escala CLT comum 22–07, pausa declarada e batida 00–05, mesma jornada. Publica 240 trabalhados, 120 noturnos e 137,142857 legais. N-2 manda 240 noturnos e 274,285714 legais. Porta de produção: pausa reconhecida pela ata mantém a identidade, inclusive acima de três horas. `turnos.py:393-404,1333-1346,1659-1662`, `dia_e_pares.py:50-64`. Conserto em `noturno.py:32`: testar trabalho na janela inteira 22–05.
-
-**Bloqueio 3 — juiz repetido**
-
-O par relâmpago é julgado na intrajornada e recalculado no noturno. A porta entrega a causa pronta inclusive no caminho real. Consumir essa causa em lugar da comparação temporal duplicada. `intrajornada.py:62-69,88-89`, `diff_calculador.py:93-96`, `noturno.py:120-123`.
-
-**6. Provas antigas**
-
-X_4 preserva as comparações numéricas, causas, zero consultas, limites, idempotência, crédito, identidade e ordem. B10 ganhou verificação dos quatro campos de HE; B17 manteve as cinco afirmações anteriores. Nenhuma perda identificada no patch. `test_v3_noturno_dos_julgados.py:68-166`. Os gêmeos de F4d preservam as afirmações das portas antigas. `test_o280_bateria_da_lei.py:4539-4565`.
-
-**7. Seis mutações que escapariam por leitura** — execução [nao verificado].
-
-- Produção — retirar `fora_entrada` da soma. Entrada antecipada sem decisão. `noturno.py:76`, `pausa_janela.py:117`.
-- Produção — antecipar a negativa somente às guardas de feriado, folga e crédito. `noturno.py:58-63`, `diff_calculador.py:95-96`.
-- Produção — liberar régua legal do partido com decisão vazia. `noturno.py:153`, `cadastro.py:83-88`.
-- Produção — retirar limite de 120 minutos da cota automática. `noturno.py:81-82`, `pausa_janela.py:74`.
-- Memória — aceitar cota superior à base, retirando a guarda de falta. `noturno.py:100-101`. A porta real não injeta cotas.
-- Memória — incrementar HE100 positiva em um minuto. B11 verifica apenas sua parcela noturna. `noturno.py:104`, `test_v3_noturno_dos_julgados.py:71-81,99`, `diff_calculador.py:95-96`.
-
-Fila preservada ainda com pausa residual, empate de cotas, apelido indireto no selo, crédito parcial no dia anterior e hora simples fora do 12x36. `noturno.py:37-45,89-106`, `test_s5b_porta_unica.py:38-44`, `diff_calculador.py:96`, `regua_cct.py:501-503`.
-
-**8. Teto**
-
-Produto **170/170** = 160+3+2+5. Teste **180/180** = 166+8+4+1+1. Só entradas, conforme `x_6_teto.txt:1-9`. Execução dos REDs e mutantes obrigatórios [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 31/12 12:07 · sessao e10b79cde199 · VINCULAR-UI · construtor · origem=Code
-
-RESUMO: achado | proximo: certificação RED-CERTO pelo Code | onde: app/templates/colaboradores/vincular.html:106
-
-**Entregue na cópia**
-
-- V-1 — Eliminada a segunda ligação HTMX na abertura. Cada bloco relido recebe uma ligação. O `beforeOnLoad` continua impedindo a troca da linha. `app/templates/colaboradores/vincular.html:106,125,180,220`
-- V-2 — Incluído `apelido='Nova Gaveta'`. `app/colaboradores/tests/test_vincular_gaveta.py:188`
-- V-3 — Mouse, Enter e espaço com fechamento entre gestos, conferindo pedidos, cor, posição e retorno do foco. Mantidas as provas de Tab e `onclick`. `app/colaboradores/tests/test_vincular_linha.py:80`
-- V-4 — Corrigida a captura de `modo` apontada pelo B023. `app/colaboradores/tests/test_vincular_gaveta.py:228`
-- V-5 — Exigida exclusivamente a frase do prazo após a resposta tardia. `app/colaboradores/tests/test_vincular_gaveta.py:94`
-- V-6 — Exigido exatamente um pedido de fase com `primeira=1`. `app/colaboradores/tests/test_vincular_gaveta.py:212`
-
-**Teto medido** por `git diff --numstat HEAD~1`.
-
-| Categoria | Antes | Depois | Teto |
-|---|---:|---:|---:|
-| Produto | 190 | 188 | 190 |
-| Testes | 260 | 260 | 260 | [nao verificado]
-
-Foram recuperadas dez linhas em branco de `app/colaboradores/tests/test_vincular_gaveta.py:7` para acomodar V-3 e V-6, preservando as verificações.
-
-**Defeitos para plantar**
-
-| Defeito | Trecho literal e troca | Teste que deve cair | [nao verificado]
-|---|---|---|
-| V-1 | Após `ativarVinculo(corpo);`, inserir `htmx.process(corpo);`. `app/templates/colaboradores/vincular.html:125` | `test_busca_em_transito` |
-| V-5 | Apagar `if (v.ato !== ato) return;` após a espera de `loadend`. `app/templates/colaboradores/vincular.html:206` | `test_trava_e_prazo` |
-
-Execução da suíte, RED e mutantes **[nao verificado]**, conforme o rito delegado à sessão. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_2516 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2520 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
