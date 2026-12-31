@@ -1,7 +1,147 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 07:31** · publicado em **31/12/2026 07:31** (UTC-3)
+> Ultima resposta processada: **31/12/2026 07:35** · publicado em **31/12/2026 07:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 07:35 · sessao b09952b363b1 · VINCULAR-UI · verificador · origem=Code
+
+RESUMO: verde | fila 2 | proximo: seguir ao comboio | onde: app/colaboradores/views.py:450
+
+1. **Linha completa.** As três portas usam `dados_vinculo`, que fornece todos os campos consumidos pelo template. A escala compartilha o montador entre sucesso, recusa, aceite e reaplicação. `app/colaboradores/views.py:65,450,461,495,507,515,532,539` e `app/templates/colaboradores/partials/vinculo_row.html:39`.
+   - A busca no código encontrou somente esses três renderizadores e a inclusão pela tabela. `app/templates/colaboradores/partials/vinculos_tabela.html:3`.
+   - A gaveta do posto devolve seu próprio painel, a transferência usa `resposta_acao` e a tela de escala devolve JSON. `app/colaboradores/views.py:835,1690` e `app/escala/views.py:556,702`.
+
+2. **Mesma definição de aplicativo.** A tabela reúne os IDs com `PushSubscription.ativa=True`. A linha pergunta se existe uma inscrição ativa para aquele colaborador. Ambas classificam pelo mesmo `dados_vinculo`. Com os mesmos dados, o resultado será igual. `app/colaboradores/views.py:65,116,450,461,495`.
+   - Divergência por alteração concorrente dos dados em produção é [nao verificado].
+
+3. **Comportamento preservado.** Pelo diff fornecido, direitos, transações, juiz, executor, perguntas de aceite, mensagens e códigos de resposta permanecem iguais.
+   - Posto mantém `editar_postos`, gravação atômica e recusa com toast de erro. `app/colaboradores/views.py:399,429,454,463`.
+   - Escala mantém `editar_escalas`, julgamento, execução e tratamento das recusas. `app/colaboradores/views.py:482,501,513,528,540`.
+   - Folgas e painel estão fora do diff apresentado. `app/colaboradores/views.py:226,314`.
+
+4. **Custo adicional.** Uma consulta `exists()` por linha devolvida. Os demais campos já estavam carregados. `app/colaboradores/views.py:65,450,461,495`.
+   - A catraca geral mede GETs. A específica de Vincular mede crescimento das consultas da listagem. Nenhuma delas cobre diretamente esses POSTs. `app/core/tests/test_selo_performance.py:353` e `app/colaboradores/tests/test_vincular_ui_filtros.py:134`.
+
+5. **Teste correto por leitura.** Sem a cura, faltava `app_status`, deixando `data-value` vazio e exibindo Pendente. As nove verificações de estado nas três portas detectariam a ausência. `app/templates/colaboradores/partials/vinculo_row.html:39` e `app/colaboradores/tests/test_troca_de_posto_avisa_o_vinculo.py:101,114`.
+   - Relógio congelado e fuso explícito. A ordem interna é intencional, com gravação da escala em OK e reaplicações idempotentes nos estados seguintes. `app/colaboradores/tests/test_troca_de_posto_avisa_o_vinculo.py:20,25,93,111` e `app/colaboradores/services/vinculo.py:165`.
+   - Execução RED/GREEN [nao verificado].
+
+6. **Teto.** Pelo diff anexado, são 7 linhas adicionadas de produto e 33 de teste, dentro de 8/40. Todas atendem ao aval. `app/colaboradores/views.py:450,461,495` e `app/colaboradores/tests/test_troca_de_posto_avisa_o_vinculo.py:17,83`.
+   - `git diff --numstat HEAD^ HEAD` falhou porque a cópia não contém metadados Git. Conferência independente do commit [nao verificado]. [nao verificado]
+
+**Fila**
+
+1. Selar o custo das portas POST. `app/colaboradores/views.py:450,461,495`.
+2. Exercitar gravação efetiva de escala também em Parcial e Pendente. `app/colaboradores/tests/test_troca_de_posto_avisa_o_vinculo.py:93,111`.
+
+Nenhum bloqueio identificado pelo critério de `CLAUDE.md:166`.
+
+## 31/12 07:34 · sessao 8c2a8a13fac8 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 4 | proximo: corrigir e repetir as provas | onde: app/templates/chamados/painel_gestao.html:319
+
+**1. Conferência do aval**
+
+- **1.1 — Em parte.** “Na lista por pessoa, sai o pedido da lista na abertura da conversa; na Detalhada ele continua.” Cumprido. O desconto imediato apresenta a falha B1 abaixo. `painel_gestao.html:313-321,571`.
+- **1.2 — Em parte.** “Elas ficam enquanto tiverem chamado no filtro, e saem quando eu trocar de filtro, de pagina ou de busca.” A retenção existe, mas tem duas situações de perda indevida, B2. `painel_gestao.html:299-301`, `services/painel.py:350,501-506`.
+- **1.3 — Cumprido no código.** “O cartao da pessoa da gaveta fica com o fundo #eff6ff, e o chamado clicado tambem; pelo Abrir fio, so o cartao.” Seleção, transferência, fechamento e restauração implementados. `painel_gestao.html:426,518-530,613`.
+- **1.4 — Em parte.** “O que eu cliquei fica na mesma altura da tela quando a gaveta abre e quando fecha, ate onde a rolagem da lista permitir.” Compensação e foco implementados. Medição efetiva dos 2 px [nao verificado]. `painel_gestao.html:520,608-613`.
+- **1.5 — Cumprido no código.** “A linha dela, com nome, telefone e Abrir fio, fica presa no alto da lista, com fundo cheio”. Cabeçalho comum, sticky e clique preservado. `_lista_resumo.html:47-48,63-87`.
+- **1.6 — Em parte.** “Se faltar espaco, a parte cinza do quadro Equipe, a do robo, se recolhe e o numero dela vai para a dica do quadro”. Implementado. Déficit real a 1920 e número no AVISO [nao verificado]. `painel_gestao.html:522-526`.
+
+**2. Mensagens e concorrência**
+
+- A e B não lidas, número 2. B responde primeiro: 1. A responde depois: 0. A resposta atrasada não substitui B. `painel_gestao.html:313-321,571-572`.
+- Placar antigo durante a abertura fica retido. Lista antiga tem o indicador corrigido. Decisão posterior solicita a lista com contagens atuais. `painel_gestao.html:305-306,321,405,424-427`.
+- **B1 — Duas abas.** A e B não lidas, número 2. Outra aba lê A. O placar atualiza para 1, mas A continua em negrito na primeira aba. Abrir A nela desconta novamente: mostra **0, certo 1**. Viola o desconto condicionado à leitura. `painel_gestao.html:307,318-319,373`.
+- Outra sequência de B1: A lida, número 0. A recebe mensagem nova com a gaveta aberta. Placar mostra 1, cartão continua sem negrito. Reabrir A lê a mensagem, mas mostra **1, certo 0**. A prova existente refaz a lista antes de conferir o negrito, ocultando essa sequência. `painel_gestao.html:310-319,531`, `test_smoke_central_limpa.py:241-243`.
+- Ambos os números podem se corrigir na próxima fotografia suficientemente recente. Nesta cópia, o intervalo é **120 segundos**, condicionado à visibilidade da página. `painel_gestao.html:305,410-413`.
+
+**3. Retenção e direitos**
+
+- **B2 — Pessoa desaparece sem trocar página.** A tem dois chamados de decisão e aparece na primeira página. Há outras 25 pessoas com um chamado cada, mais antigo que o restante de A. Resolver um chamado de A reduz sua prioridade e pode deslocá-la para a página 2, embora ainda pertença ao filtro. `services/painel.py:501-506`.
+- Também após 100 aberturas sucessivas, os IDs antigos ocupam o limite mesmo quando seus chamados já saíram do recorte. A 101ª pessoa pode desaparecer após uma decisão. `painel_gestao.html:301,314`, `views.py:863`.
+- Caminho: `abertos` → IDs positivos deduplicados → `ids_abertos` → união exclusivamente em Mensagens/Resumo, sobre o queryset previamente filtrado. `views.py:863-866`, `services/painel.py:113-132,332-350`.
+- Outra empresa ou praça fora do filtro, encerrados e arquivados continuam excluídos. Usuário sem direito de gestor recebe 404. Restrição individual adicional por empresa [nao verificado]. `views.py:51-54,848-849`, `services/painel.py:127-130,332-350`.
+
+**4. Outros leitores**
+
+- `montar_contexto_painel` também é chamado pelo placar JSON, pelo lavrador da navbar e pelo backfill do fio. Nenhum passa os IDs. `views.py:1007`, `lavrar_badge_navbar.py:40`, `backfill_fio_morto_e4b.py:75`.
+- Raio-X e PDF de histórico consultam universos próprios. Exportações não aparecem entre os chamadores do serviço. `views.py:1678-1694`, `relatorios/views.py:929-970`.
+- `X-Fio-Lido-Em`: leitor de produto em `painel_gestao.html:569` e prova em `test_central_rapida.py:181`. `.hx-resumo-cab`: uso exclusivo do Resumo. `_lista_resumo.html:47-63`.
+- O sexto parâmetro é opcional. Detalhada, endereço direto, Raio-X e simulador de folha continuam com cinco. `_lista_chamados.html:44`, `painel_gestao.html:495,539,668`, `test_os6_botao_do_dia_c6.py:207`.
+
+**5. Detalhada, celular e gaveta fechada**
+
+- **B3 — Detalhada alterada.** Continua pedindo a lista ao abrir, mas agora passa pela nova guarda temporal de Mensagens, inclusive sem abrir conversa. Antes, uma lista atrasada escrevia sua contagem; agora pode ser descartada. O aval proíbe essa mudança. `painel_gestao.html:303-307,424,529,571`.
+- Até 600 px, o novo wrapper existe e a marca e a compensação também são executadas. O sticky fica acima de 600 px. Equivalência visual do arranjo estreito [nao verificado]. `_lista_resumo.html:47-56`, `painel_gestao.html:518-556`.
+- Sem gaveta, o cabeçalho continua sticky quando expandido, e o Resumo desliga a ancoragem automática de rolagem. `_lista_resumo.html:48`.
+
+**6. Decisão na gaveta**
+
+- Mensagens conserva a pessoa enquanto houver chamado elegível, ressalvada B2. Validar recalcula a pertença pela regra anterior e retira quem ficou sem chamados daquele verbo. A marca reaparece nos elementos sobreviventes. `services/painel.py:335-350`, `painel_gestao.html:341,405,426`. Prova preparada em `test_smoke_central_limpa.py:266-289`.
+
+**7. Falhas e sessão**
+
+- Redirecionamento do GET passa a mostrar falha da conversa. Login em HTMX cancela o swap e mostra toast. Erros HTTP e de conexão continuam tratados. `painel_gestao.html:331,569,591`, `_dialogo.html:61-77`.
+
+**8. As seis emendas dos testes** (antes conforme diff fornecido, depois na cópia) [nao verificado]
+
+- `test_smoke_central_limpa.py:155` — Ana desaparecia → Ana permanece lida.
+- `:193` — seis pedidos à Central → cinco.
+- `:46` — espera lista refeita e Mensagens 0 → cartão conectado, Mensagens 24 e leitura local.
+- `:212` — três pedidos à Central → um.
+- `:413` — resposta velha provocava um ou dois pedidos → zero.
+- `:431` — metadados desconectados → metadados continuam conectados.
+- As seis correspondem à emenda. Existe ainda alteração de sincronização fora delas, registrada na fila 3. `test_smoke_central_limpa.py:387`.
+
+**9. Proibido e demais entregas**
+
+- Desenho novo: wrapper e marca correspondem ao aval. `_lista_resumo.html:47-48`, `painel_gestao.html:519`.
+- Filtro, conta, ordem e direito novos: recortes, conta do servidor e ordenação conservados, com a união autorizada. `services/painel.py:113-132,238-242,350,502`.
+- Pedido na abertura do Resumo: retirado. Detalhada: violação B3. `painel_gestao.html:424,571`.
+- Outra tela, menu superior, `app/static/js`, `ponto/`, `folha/`, migrations: nenhuma alteração no diff fornecido. Confirmação pelo Git [nao verificado].
+- **B4 — Emenda obrigatória esquecida.** Os dois pontos que o aval manda retirar continuam escritos no `BACKLOG.md:3595`.
+
+**Fila**
+
+1. Carimbo emitido após renderizar o fio pode encobrir mensagem nascida entre a escrita de leitura e o retorno. `views.py:1036-1046,1113-1114`.
+2. Requisição de fio que permanece pendente congela as fotografias de Mensagens daquele recorte, mesmo após fechar a gaveta. Não há prazo próprio de cancelamento. Duração real [nao verificado]. `painel_gestao.html:306,567-591`.
+3. A prova da Detalhada ficou mais fraca na ordem de entrega. Antes liberava Validar após o placar solicitado depois de Decidir. Agora libera junto ao pedido de Decidir. `test_smoke_central_limpa.py:387`, `navegador_com_portas.py:167-175`.
+4. Legibilidade: `leituraFio` mistura carimbo, memória, DOM e desconto em uma condição extensa. Facilita novos erros de concorrência. `painel_gestao.html:313-321`.
+
+**10. Teto.** O diff fornecido soma 75 linhas de produto e 150 de teste. `git diff --numstat HEAD^ HEAD` falhou porque a cópia não contém o histórico Git. Teto do commit e resultado dos 14 defeitos plantados [nao verificado]. [nao verificado]
+
+## 31/12 07:34 · sessao 4c6241e1ad40 · GESTAO-DE-CAMPO-PAGINA-UNICA-F4 · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão rodar RED-CERTO | onde: app/templates/core/partials/_supervisores_script.html:459
+
+**Cura entregue na cópia, sem commit.** [nao verificado]
+
+- **D-1:** guarda limitada ao mesmo botão coletivo. Praça identificada pelo quadro e pelo ID da praça. O botão individual recolhe somente seu próprio posto, e a fila filtra pedidos duplicados. `_supervisores_script.html:459–466,342–343`.
+- **D-2:** identidade guardada no estado existente, sem prazo. Outro botão de gravação atualiza essa identidade. `_supervisores_script.html:8,463`.
+- **D-3:** Enter repetido cancelado nos três tipos de botão. Espaço segurado só ativa ao soltar no navegador [nao verificado]. `_supervisores_script.html:762–765`.
+- **D-4:** `devolverFoco` preservado. `_supervisores_script.html:321–327`.
+
+**Saldo medido por `git diff --numstat HEAD`**
+
+| Arquivo | Entradas | Saídas | Saldo |
+|---|---:|---:|---:|
+| `_supervisores_script.html:8` | 9 | 2 | +7 |
+| `test_smoke_supervisao_campo.py:100` | 19 | 16 | +3 |
+| `test_supervisao_campo.py:828` | 3 | 6 | −3 |
+| **Total dos testes** | **22** | **22** | **0** | [nao verificado]
+
+**Dois defeitos a plantar**
+
+1. Restaurar a guarda indiscriminada `if (evento.detail > 1) return`. Deve cair `test_gravacao_espera_a_releitura_mais_nova_e_recebe_o_resultado_dela`, pelos cliques legítimos descartados. `test_smoke_supervisao_campo.py:1520–1549`.
+2. Retirar o cancelamento do Enter repetido. Deve cair `test_vincular_tardio_nao_transfere_posto_de_outro`, pelo resultado de `dispatchEvent`. `test_smoke_supervisao_campo.py:550–564`.
+
+A ausência da guarda coletiva também deve derrubar as provas do segundo clique no lote e na mesma praça. `test_smoke_supervisao_campo.py:290,549`.
+
+`git diff --check HEAD` passou. Suíte, RED e mutantes aguardam execução pela sessão [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 07:31 · sessao 2756fccb53f9 · VINCULAR-UI · construtor · origem=Code
 
@@ -1869,116 +2009,4 @@ Os casos sintéticos e os demais pontos de lei foram enviados ao agente principa
 
 Nenhum arquivo criado, editado ou apagado. Nenhum teste executado. [nao verificado]
 
-## 31/12 07:09 · sessao aa6b1ac3eda1 · - · - · origem=Ronald (tmux)
-
-### Censo da porta exclusiva
-
-| Símbolo | Escritor | Leitores encontrados |
-|---|---|---|
-| `DiaEPares` | `dia_e_pares.py:14,41` | Bateria `test_o280_bateria_da_lei.py:6620,6726` |
-| `dia_e_pares_dos_juizes` | `dia_e_pares.py:16` | `dia_e_pares.py:95`, bateria `:83,6581,6595,6723`, `test_v3_cadastro_por_dia.py:12,63` |
-| `carga_dia_e_pares` | `dia_e_pares.py:71` | `diff_calculador.py:25,80`, bateria `:83,6576,6610` |
-| `PausaJanela` | `pausa_janela.py:15,117,135-138` | `diff_calculador.py:82`, bateria `:6578,6612-6613,6730-6759` |
-| `pausa_e_janela_dos_julgados` | `pausa_janela.py:44` | `dia_e_pares.py:10,99`, bateria `:6619,6728-6729` |
-| `CadastroDia` | `cadastro.py:15,91` | `diff_calculador.py:78-79`, `test_v3_cadastro_por_dia.py:64-128` |
-| `cadastro_dos_dias` | `cadastro.py:27` | `diff_calculador.py:26,77`; chamador por atributo `cadastro.cadastro_dos_dias` em `test_v3_cadastro_por_dia.py:64,92,101,108,121,124,128` |
-
-O símbolo `_dia_e_pares_v3` tem chamada única de produto em `diff_calculador.py:85-86`, pela opção definida em `:64`. Execuções do comando pela via anterior estão em `test_instrumentos_dia_do_turno.py:89` e `test_feriado_um_juiz_porta.py:350`. Uso em produção [nao verificado].
-
-**Porta proposta:** `intrajornada_dos_julgados(julgado, cadastros_do_colab)` chamada em `diff_calculador.py:80-82`, dentro de `_dia_e_pares_v3`. A conta recebe exclusivamente as autoridades das fatias anteriores. A lateral percorre `insumos_do_calculador`, `rubricas_por_dia`, `regras.do_dia` e a lavra `versao='oraculo'` (`fechamento.py:1525-1556`, `alimentacao.py:638`). Alterar a indenização existente em `regras.py:845-899` alteraria essa rota.
-
-### Selos
-
-- `test_s5b_porta_unica.py:33-74` lê as árvores da alimentação e do comando, exige as chamadas das novas cargas, o retorno antecipado no `handle` e exclusividade. `_chamadas` reconhece nomes e atributos, mas não resolve apelidos de importação.
-- `test_janela_he_regra.py:120-161` lê a fonte de `pausa_janela` e guarda o import e a ausência de deslocamento próprio de marco.
-- `test_janela_he_saida.py:195-202` guarda o import de `saida_efetiva`.
-- `test_dia_da_jornada_e_legivel.py:53-87` guarda a fonte do DIFF, a data da jornada e a distinção entre ausência de período e erro.
-- `test_chamador_do_calculador_aplica_a_janela.py:64,125-175` guarda chamadores que montam pares e reconhece aliases.
-- `app/core/tests/test_medida_turno_do_par.py:313-321` classifica `dia_e_pares_dos_juizes` e `segmentos_do_par`.
-- Bateria `:6604-6613` exige sete consultas da carga 3. `:6727` exige cálculo sem consulta. `test_v3_cadastro_por_dia.py:121-128` exige seis consultas da carga 4.
-- `app/core/tests/test_contract_parametro_nao_mente.py:48-70,166-172` mede o v2 e fixa os quatro parâmetros ativos e sete sem efeito na folha.
-
-### Insumos e lacunas
-
-- `CadastroDia.parametros` já carrega a régua completa do sindicato (`cadastro.py:90-91`, `core/regua_cct.py:426-447`). O campo `intrajornada_minima_min` está cadastrado em `core/models.py:66`, com mínimo 30 em `:88-89`. Seu valor padrão de 60 não pode transformar uma jornada curta CLT em obrigação de 60 minutos. O piso por faixa existe em `escala/models.py:10-24`. [confere na 4]
-- `intervalo_cadastrado(cadastro=True)` permite distinguir ausência de janela `()` de duração declarada `None`, evitando inferir pausa a partir do valor padrão (`juiz_batida.py:136-164`). [confere na 3]
-- `PausaJanela` entrega pausas recortadas, trabalho integral, base da HE, pausas sem horário, origem e pendências (`pausa_janela.py:15-17,117-138`). [confere na 3]
-- O cadastro possui uma resposta por colaborador e data, enquanto a fatia 3 usa um único vínculo, escala, classificação e pausa devida para todos os blocos da data (`cadastro.py:27-47,91`, `pausa_janela.py:49-103`). [confere na 3] [confere na 4]
-- A autoridade `vinculo_do_dia` resolve um vínculo por data e o `Turno` não contém vínculo (`escala/alimentacao.py:248-308`, `turnos.py:43`). Dois blocos realmente pertencentes a vínculos ou postos diferentes no mesmo dia precisam de atribuição julgada por bloco ou de declaração de dúvida.
-- `minutos_do_oraculo(..., pares=...)` soma o vão entre pares do mesmo dia como pausa (`nucleo.py:108-136`). Por isso o gozo deve ser somado exclusivamente das pausas julgadas, sem transformar o vão entre blocos em intervalo.
-- A precisão é de segundos convertidos em minutos fracionários (`nucleo.py:123-136`). Com 60 minutos devidos e 49min59s gozados, faltam 10min01s, ou 10,016666 minutos. Arredondar antes do limiar apaga toda a indenização devida pelo complemento L-031 (`LEIS.md:80`).
-
-Nenhum arquivo foi criado ou modificado. Testes e impacto da folha [nao verificado]. [nao verificado]
-
-## 31/12 07:09 · sessao 6a1337287b71 · - · - · origem=Ronald (tmux)
-
-A porta deve ser `pontualidade_dos_julgados`, em módulo exclusivo do calculador, chamada pelo ramo `--dia-e-pares-v3` do DIFF e pela bateria. A escrita lateral continua pelas funções existentes. `diff_calculador.py:64-86`, `fechamento.py:1525-1556`.
-
-**Selos conferidos**
-
-- Exclusividade da nova porta e preservação da antiga. `test_s5b_porta_unica.py:49-116`.
-- Identidade dos métodos antigos e atributos da fronteira. `test_s5b_regra_pontualidade.py:174-193`, `test_fronteira_pontualidade_completa.py:29-98`.
-- Importação textual da constante antiga de HE. `test_calculador_regras.py:79-91`.
-- Catraca de pareadores e derivações de dia, respectivamente 9 e 45. `app/core/tests/test_medida_turno_do_par.py:140-141,313-320,510-562,645-646`.
-- Cadastro em seis consultas e carga dos pares em sete consultas. `test_v3_cadastro_por_dia.py:121-128`, `test_o280_bateria_da_lei.py:6609`.
-- Cálculo puro da pausa sem consultas. `test_o280_bateria_da_lei.py:6727`.
-- Cobertura declarada e exercitada dos casos da matriz. `test_o280_bateria_da_lei.py:1135-1152,1346`.
-
-Estimativa de 149 linhas de produto e 182 de teste, com três voltas. [nao verificado] [nao verificado]
-
-## 31/12 07:07 · sessao 90f1ebcaacd5 · GESTAO-DE-CAMPO-PAGINA-UNICA-F4 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 2 | proximo: proteger a identidade dos postos entre ativações sem perder cliques legítimos | onde: app/templates/core/partials/_supervisores_script.html:459
-
-## Bloqueios
-
-**B1 — Cura parcial do clique tardio.**
-- A sequência anterior fica protegida quando o segundo clique chega com `detail=2`. Durante a lista vazia, nenhum posto é recolhido. Depois da releitura, um clique com `detail=1` ou `0` ainda recolhe a lista nova. `_supervisores_script.html:459–463`.
-- Pelo teclado, no caso anterior de gravação bem-sucedida, o botão desaparece e o foco passa ao quadro. A releitura preserva esse foco. `_supervisores_script.html:76,298–325`.
-- Há outro caminho com Enter segurado. Outro operador vincula P primeiro e libera Q. A tentativa local recebe recusa por dono divergente. O botão continua focado, a releitura apresenta Q e devolve o foco ao novo Vincular. A repetição do Enter pode então vincular Q. `_supervisores_script.html:363,380–389,307–325,459–463`; `estrutura.py:330`.
-- Espaço e leitor de tela também atravessam a guarda caso produzam uma ativação com `detail=0`. Reprodução com teclado real e leitor de tela [nao verificado].
-- A possibilidade de gravar posto diferente do pretendido mantém B1 pelo `CLAUDE.md:166–171`.
-
-**B2 — A volta pode perder um clique legítimo.**
-- Dois postos em posições distintas, com `detail=1`, entram normalmente na fila. Porém, após o primeiro posto sair, o seguinte pode ocupar a mesma posição. Se o clique legítimo seguinte chegar com `detail=2`, será descartado. `_supervisores_script.html:97,345–355,379,459`.
-- Tirar e depois Vincular funciona com contagens independentes. A guarda também descartaria o segundo ato caso chegasse com `detail>1`, independentemente da operação. `_supervisores_script.html:457–463`.
-- O descarte é silencioso. Permanecem os números e o aviso do primeiro ato. A pessoa pode perceber o posto que ficou na lista. `_supervisores_script.html:459,385`; confirmação no navegador [nao verificado].
-- Bloqueio por regressão introduzida pela volta e pelo requisito explícito de não perder cliques seguidos do aval, item 6. `CLAUDE.md:166–171`.
-
-## Praça e arrasto
-
-- **C-5 preservada.** A releitura só autoriza troca automática quando desaparece a praça selecionada. O recorte também precisa efetivamente mudar. A opção vazia sempre existe. `_supervisores_script.html:39–50,282–287`; `_supervisores_quadros.html:51`.
-- A abertura inicial, a escolha manual da pílula e o atalho da barra continuam com suas respectivas mudanças de lado. `_supervisores_script.html:34,456,744–748`.
-- **Arrasto curado.** Sem escolhido, o quadro direito recusa o destino visual e o drop. Com escolhido, tirar do quadro dele continua permitido, inclusive quando ele não pode receber. `_supervisores_script.html:340,510–517,532–543`.
-
-## Testes da volta [nao verificado]
-
-- `Posto Sul` restringe melhor a busca e preserva a afirmação sobre Desfazer. `test_smoke_supervisao_campo.py:546–562`.
-- O caso novo falha pelo motivo certo sem a guarda. O `detail=2` inicia imediatamente outro POST, incrementando `pedidos`. O teste exige ausência desse pedido e depois exige o vínculo com `detail=1`. `test_smoke_supervisao_campo.py:39,549,559`. [nao verificado]
-- A prova exercita contagens sintéticas. A origem dessas contagens em cliques reais e por teclado permanece [nao verificado].
-- Férias terminadas ontem passam a ser exercitadas pela linha de Ana. Nenhuma afirmação retirada nessa volta. `test_supervisao_campo.py:51–57,813–829`.
-- Censo atualizado na função que ganhou a consulta do dia civil. `test_medida_turno_do_par.py:370,645–647`.
-
-## Proibido do aval
-
-- Segunda gravação de dono ausente no diff fornecido. Escritor existente em `estrutura.py:359`.
-- Gaveta do posto preservada. `views_supervisao_campo.py:115`.
-- Elegibilidade para receber preservada. `estrutura.py:452–472`.
-- Migration, estilo novo, mudanças em ponto, folha, escala ou aplicativo ausentes do diff integral fornecido. Conferência Git [nao verificado].
-- Criação de conta ou alteração de posto em produção [nao verificado].
-
-## Pronto do aval
-
-- Caso de origem previsto em três larguras. Arrasto exercitado separadamente. Cobertura integral com teclado real e resultado verde da volta [nao verificado]. `test_smoke_supervisao_campo.py:724–759,795–854`. [nao verificado]
-- Endereços antigos e desaparecimento da praça têm prova específica. `test_smoke_supervisao_campo.py:587–662`. Resultado da volta [nao verificado].
-- Consultas constantes e consulta de férias em lote exigidas. `test_supervisao_campo.py:456,487–492,831–851`. Resultado da volta [nao verificado].
-- Igualdade dos donos antes/depois do pouso e AVISO AO RONALD [nao verificado]. [nao verificado]
-- **Teto:** 35 adições de produto e 120 de testes pelo anexo `x_5_obra_inteira.diff`. `git diff --numstat HEAD^ HEAD` falhou porque `HEAD^` está indisponível. Medição Git [nao verificado]. [nao verificado]
-- Órfão ou função sem uso introduzidos pela volta: nenhum identificado. `pracaSumiu` é consumida em `_supervisores_script.html:287`. O comentário da guarda descreve uma possibilidade, mas a guarda não verifica a identidade da lista. `_supervisores_script.html:459`.
-
-## Fila
-
-1. Exercitar início e término hoje nas três portas, além da sobreposição de férias e afastamento. `ferias/services.py:53`; `test_supervisao_campo.py:804–851`.
-2. Exigir na prova de arrasto sem escolhido também a ausência do realce de destino. Hoje a prova exercita o drop. `test_smoke_supervisao_campo.py:565–585`; `_supervisores_script.html:532–538`.
-
-_2422 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2425 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
