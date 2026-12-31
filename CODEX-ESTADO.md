@@ -1,7 +1,145 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 07:35** · publicado em **31/12/2026 07:36** (UTC-3)
+> Ultima resposta processada: **31/12/2026 07:41** · publicado em **31/12/2026 07:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 07:41 · sessao f24055602a55 · GESTAO-DE-CAMPO-PAGINA-UNICA-F4 · leitura · origem=Code
+
+RESUMO: mesma classe | proximo: a, guarda geral e Enter | onde: app/templates/core/partials/_supervisores_script.html:462
+
+**1. Mesma classe? Sim.**
+
+- Leitura 1: “O segundo clique atrasado recolhe os postos da lista nova” — x_3_laco_1.md, anexo fornecido.
+- Leitura 2: “A repetição do Enter pode então vincular Q” — x_1_leitura_2.md, B1.
+- Leitura 3: “ele grava outro posto, mesmo com `detail=2`” — x_2_leitura_3.md, B1.
+
+A mesma ativação repetida encontra novos postos após o redesenho. `_supervisores_script.html:97,379,460–466`.
+
+**2. QUANTO AFETA.** Aval de 29/12: 216 postos ativos, cinco com dono, 211 sem dono por diferença. Zero colaboradores, zero minutos, nenhuma competência. `app/docs/CORTES.md:3953`. Incidência efetiva dos gestos involuntários em produção [nao verificado].
+
+**3. As duas frases do aval.**
+
+- UI Events define `detail` como contagem de cliques consecutivos. Tempo e tolerância espacial dependem da implementação. A afirmação de que mudar de botão necessariamente reinicia a contagem é forte demais. Comportamento concreto dos dois navegadores nesta tela [nao verificado].
+- Volta c: bloqueia o segundo clique com `detail>1`, protegendo o dono. Se houve intenção deliberada de acionar o posto que acabou de chegar àquela posição, perde-se esse clique. `x_5_obra_antes_da_ultima_volta.diff`, anexo.
+- Volta d: admite o segundo clique sobre outro posto ou praça. Se involuntário, fere “posto que muda de dono sem alguém mandar”. `_supervisores_script.html:460–466`.
+- A guarda geral favorece a integridade da gravação. O clique intencional descartado pode ser repetido. A transferência indevida exige Desfazer, sujeito a recusas. `estrutura.py:341–355`.
+
+**4. Decisão: (a), redução do desenho.**
+
+O teto estourado admite reduzir ou encerrar. A guarda geral elimina o mecanismo de identidade coletiva e protege os três botões. A opção (b) conserva o caminho de gravação indevida. O próprio aval declara que o caso exige solução de produto. `CLAUDE.md:231–234,277–281`; `app/docs/CORTES.md:3968,3971`.
+
+**5. Alterações exatas propostas.**
+
+Produto — `app/templates/core/partials/_supervisores_script.html`
+- Linha 8: retirar `, ultimoColetivo: null`.
+- Linhas 459–463: substituir por `if (evento.detail > 1) return;` seguido da declaração existente de `quadro`.
+- Linhas 762–765: conservar o cancelamento do Enter repetido.
+- Saldo projetado sobre as 44 linhas informadas: −4 adições, **40/45**. Contagem Git [nao verificado].
+
+Testes — `app/core/tests/test_smoke_supervisao_campo.py`
+- Linha 293: trocar o `detail` de 2 para 1 na ativação distinta de Vincular.
+- Linhas 549–551: extrair os três botões já enumerados para `botoes`, disparar `detail=2` em cada um, exigir ausência de novo POST e conservar a comparação do Enter. Quatro linhas substituindo três.
+- Linhas 1520–1521: reunir os quatro acionamentos com `detail=1`, inclusive o Sul duplicado. Preservar todas as expectativas das três gravações e da fila.
+- Volta a afirmação original: três ativações independentes gravam três postos em ordem. O teste sintético com contagens 1, 2, 3 não demonstra três gestos físicos independentes. `app/docs/CORTES.md:3960`.
+- Saldo projetado: +1−1 = **120/120**. Execução e contagem efetiva [nao verificado].
+
+**6. Fila.**
+
+- Repetição involuntária com `detail=1` ou `0`, inclusive outras tecnologias de ativação. `_supervisores_script.html:457–466`.
+- Prova específica de Enter segurado após recusa concorrente. `test_smoke_supervisao_campo.py:550–562`.
+- Limites civis de férias, sobreposição com afastamento e realce do arrasto sem escolhido. `test_supervisao_campo.py:804–851`; `test_smoke_supervisao_campo.py:565–585`.
+
+O pouso continua condicionado à prova real dos três cliques distintos, do clique repetido após redesenho e aos demais portões do aval. `app/docs/CORTES.md:3960,3971–3973`; `CLAUDE.md:166–171`.
+
+DECIDIDO PELA LEI `CLAUDE.md:277–281`: reduzir pela opção (a) | contestável.
+
+PERGUNTAS DE LEI: 0
+
+## 31/12 07:41 · sessao ec4f25e5e37b · O280 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 3 | proximo: fechar os briefs e seguir a ordem autorizada | onde: app/docs/CORTES.md:1069
+
+As três escolhas correspondem à pergunta respondida pelo Ronald nos anexos x_1:1 e x_2:1.
+
+- **1a:** respeita a prioridade do trecho diurno e resolve a ordem entre os dois trechos. O corte literal tem autoridade pela L-117. `app/docs/CORTES.md:1069`, `app/docs/LEIS.md:140`.
+- **2a:** recorte de 93/164, dentro de 120/170 e duas voltas, com o dia misto declarado como dúvida. Compatível com `CLAUDE.md:277-281`.
+- **3a:** teto de produto passa a 170, conservando 180 de teste e três voltas. Preserva o caso de origem. `app/docs/BACKLOG.md:1136`, anexo x_3:14.
+- O rito e as restrições continuam válidos. `app/docs/CORTES.md:3901-3908`, `CLAUDE.md:175-179`.
+
+**Observações**
+1. Depois das 05h, a classificação depende da prorrogação aplicável. Preservar a prioridade diurna conforme `app/docs/LEIS.md:85` e `app/docs/CORTES.md:1069`.
+2. A opção integral da fatia 7 aparece como B no estudo fornecido e como A na pergunta respondida. Prevalece x_2:1.
+3. Registro local dos avais novos, medidas de produção, estado final das fatias 3 e 4 e tamanho efetivo dos diffs [nao verificado].
+
+Nenhuma nova parada de lei identificada. Seguir as condições de abertura do anexo x_3:7.
+
+## 31/12 07:38 · sessao c62abc58354a · GESTAO-DE-CAMPO-PAGINA-UNICA-F4 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 2 | proximo: proteger o segundo clique quando a lista muda sob o mouse | onde: app/templates/core/partials/_supervisores_script.html:460
+
+**B1 — Posto pode mudar de dono sem intenção.** Dois postos consecutivos na mesma praça: o primeiro é vinculado, sua linha desaparece e o segundo ocupa seu lugar. Se o segundo clique atingir esse botão, ele grava outro posto, mesmo com `detail=2`. A proteção também falha se outra praça ocupar o lugar da primeira. `app/templates/core/partials/_supervisores_script.html:45–47,97,378,460–466`.
+
+A ocorrência desse gesto no navegador real está [nao verificado]. O caminho de gravação está aberto e se enquadra no critério de bloqueio de `app/docs/CORTES.md:3971`.
+
+**1. Clique perdido.** Dois postos, duas praças distintas, posto→lote e lote→posto passam pela guarda. A fila elimina pares posto/dono já pedidos ao mesmo destinatário. Em caso de recusa, cancela pedidos conflitantes com aviso explícito. `app/templates/core/partials/_supervisores_script.html:341–358,380–385,460–466`.
+
+O teste dos três postos conserva a quarta ativação duplicada e exige as três gravações. `app/core/tests/test_smoke_supervisao_campo.py:1520–1548`.
+
+**2. Clique a mais.** O segundo clique com `detail>1` no mesmo lote ou na mesma praça fica barrado antes de recolher a lista nova. Para outro botão que passe a ocupar a mesma posição, permanece B1. `app/templates/core/partials/_supervisores_script.html:460–466`.
+
+**3. Identidade.** Correta para a mesma praça em quadros diferentes, pela chave `quadro:pracaDe`. Após releitura ou Desfazer, `detail=1` passa pela guarda, sujeito às validações normais de gravação. `app/templates/core/partials/_supervisores_script.html:279–288,341–344,460–476`.
+
+**4. Enter.** Os três tipos de botão têm o `keydown` repetido cancelado. O Enter seguinte com `repeat=false` passa. A guarda não altera o foco. `app/templates/core/partials/_supervisores_script.html:761–769`. A ativação nativa efetiva está [nao verificado].
+
+**5. Compactação.** As três mudanças preservam as condições anteriores, conferidas contra o anexo.
+
+- Cancelada e futura continuam verificadas individualmente pelos respectivos identificadores. `app/core/tests/test_supervisao_campo.py:828`.
+- Busca e página continuam exigindo uma consulta de férias cada. `app/core/tests/test_supervisao_campo.py:836`.
+- Continuam exigidos oito achados e ausência de Ana. `app/core/tests/test_supervisao_campo.py:848`.
+
+**6. Demais critérios.** A conferência do dono e da elegibilidade permanece no servidor. A criação continua vinculada à pessoa, em transação e restrita ao superusuário. `app/colaboradores/services/estrutura.py:323–337`, `app/colaboradores/services/contas_setores.py:224–235,408–428`.
+
+**Fila**
+
+1. Repetição involuntária do mesmo coletivo que chegue com `detail=1` permanece indistinguível de nova ativação. Incidência [nao verificado]. `app/templates/core/partials/_supervisores_script.html:462`.
+2. Completar a prova do Enter com teclado real, recusa concorrente, contagem de POSTs e nova ativação após soltar. A prova atual verifica apenas o cancelamento de eventos sintéticos. `app/core/tests/test_smoke_supervisao_campo.py:550–562`.
+
+Execução dos testes, números em produção e equivalência integral com o que está no ar [nao verificado]. [nao verificado]
+
+## 31/12 07:38 · sessao 2c092c665e29 · VINCULAR-UI · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 8 | proximo: dossie da peca 1 | onde: app/docs/LEIS-UI.md:68
+
+**Peça 1**
+
+- (1.1) Conforme. A Central já apresenta a bolinha, o nome e a empresa nas medidas pedidas. `app/templates/chamados/partials/_lista_resumo.html:65`
+- (1.2) Conforme. As pílulas da linha são distintas das pílulas da barra. `app/docs/CORTES.md:4359`
+- (1.3) Conforme. Observação 1: preservar todas as pausas, a saída padrão e o registro da assinatura em `PENDENTES`. `app/core/templatetags/hasner_filters.py:76,187` e `app/core/juizes.py:1032`
+- (1.4) Conforme. A condição da tarja já existe. `app/templates/colaboradores/partials/vinculo_row.html:5`
+- (1.5) Conforme. Preservar também a busca sem paginação. `app/colaboradores/views.py:123`
+- (1.6) Conforme. Observação 2: classes novas no CSS compartilhado não obrigam mudança de JavaScript, service worker ou template base. O deploy já trata o manifesto dos estáticos. `app/config/settings/saas.py:109` e `bin/deploy.sh:249`
+
+**Peça 2**
+
+- Conforme à L1 e à L6. Praça e Posto já pertencem ao contrato universal. Lista e contadores usam o mesmo aplicador. `app/docs/LEIS-UI.md:12,68` e `app/colaboradores/views.py:121,132`
+- Aguardar a grade da Central conforme o anexo x_5, cujo pouso está [nao verificado]. [nao verificado]
+
+**Peça 3**
+
+- (3.1) Conforme. Observação 3: aproveitar o callback da gaveta para inicializar os scripts do painel que hoje são executados na abertura fixa. `app/templates/core/_drawer_generico.html:13,40` e `app/templates/colaboradores/vincular.html:124`
+- (3.2) Conforme. Observação 4: a gaveta atual não tem trava de fechamento. Os três caminhos chamam `fecharDrawer`, permitindo proteção local. `app/templates/core/_drawer_generico.html:3,7,87,94`
+- (3.3) Conforme. Observação 5: HTTP 200 também acompanha recusas, e sucesso sem aviso pode vir sem mensagem. A confirmação precisa ser inequívoca na porta. `app/colaboradores/views.py:451,470,549` e `app/core/respostas.py:208`
+- (3.4) Conforme. A recarga única pode usar o evento de fechamento existente. `app/templates/core/_drawer_generico.html:92`
+- (3.5) Conforme. Observação 6: a gaveta tem camada 10999, a agenda 9000 e o editor 9500. É possível resolver as camadas e o Esc localmente, sem tocar a casca. Preservar o editor usado pela Folha. `app/templates/core/_drawer_generico.html:4,94`, `app/templates/colaboradores/partials/agenda_modal.html:8,186`, `app/templates/colaboradores/partials/agenda_edit_dia.html:8,145` e `app/folha/portas_retencao.py:55`
+- (3.6) Observação 7: referência de rescaldo e subida isolada do estado do aplicativo [nao verificado].
+- Observação 8: a troca de posto recebeu emendas posteriores sobre folga manual. O Pronto deve considerar essas recusas. `app/docs/CORTES.md:4532,4561`
+
+**Fechamento**
+
+- Se a solução exigir tocar a casca ou seus partials, parar e voltar ao Ronald. A L-072 exige smoke de clique dele nas duas cascas. `.claude/skills/front-ui/SKILL.md:15` e `app/docs/LEIS.md:101`
+- Nenhuma contradição interna identificada. O timeout do (3.2) e a busca cancelada do (3.1) são exceções expressas à recarga do (3.4), conforme anexo x_1.
+- Rito compatível com `CLAUDE.md:162` e `.claude/skills/raias-e-pouso/SKILL.md:41`.
+- Avais ausentes da cópia, situação em produção e hash Git [nao verificado].
 
 ## 31/12 07:35 · sessao b09952b363b1 · VINCULAR-UI · verificador · origem=Code
 
@@ -1930,83 +2068,4 @@ Censo dos leitores, unidades, comandos, selos e estimativa encaminhado ao agente
 
 Matriz proposta de 18 a 20 casos, referências e cálculos enviados ao agente principal. Execução dos testes, comportamento em produção e aprovação final das fatias 3 e 4 [nao verificado]. [nao verificado]
 
-## 31/12 07:10 · sessao f5037770c1fd · - · - · origem=Ronald (tmux)
-
-**Tolerância decidida.** `Sindicato.tolerancia_marcacao_min` e `tolerancia_dia_min` (`app/core/models.py:62-65`). Piso legal 5/10 (`app/core/regua_cct.py:51-52`), pela convenção vigente na data da jornada, conforme `app/core/regua_cct.py:276-294,391-441` e `app/ponto/calculador/cadastro.py:40-52,86-91` [confere na 4]. O corte literal consta em `app/docs/PROMPTS.md:3636`. Sem data julgada, pendência, conforme `app/docs/PROMPTS.md:3698`.
-
-**Ordem dos abatimentos.** Pontas efetivamente devidas, tolerância, cobertura parcial com período pela união das interseções, teto L-093 pelo trabalho real, crédito parcial sem período sobre atraso restante do mesmo dia (`app/docs/PROMPTS.md:14,3031`, `app/docs/LEIS.md:113`, `app/ponto/services/credito_parcial.py:34-69,86-97`). Parcial da madrugada segue a data civil do evento e a jornada julgada (`app/docs/PROMPTS.md:3074`, `app/docs/BACKLOG.md:1358`).
-
-**O73 decidido.** Primeiro bloco responde pela entrada, último pela saída, pontas internas pela pausa (`app/docs/BACKLOG.md:1579`, `app/ponto/motor_calculo_v2.py:3129-3184`). Os créditos de trabalho efetivo já entram pelo teto real. Ata confirma geometria, HE autorizada classifica trabalho provado (`app/ponto/calculador/dia_e_pares.py:34-41,85-99`, `app/ponto/calculador/pausa_janela.py:34-41,65-118`).
-
-**Única dúvida candidata.** Consumir saldo autônomo de compensação para abater 8069 no dia. As convenções permitem acordos específicos, mas a régua declara seus campos sem leitor e a justificativa de banco não fornece minutos (`app/docs/LEIS.md:963,1004-1005,1067`, `app/core/regua_cct.py:83-84`, `app/ponto/models.py:120-164`). A recomendação é preservar a compensação pelo trabalho real da L-093 nesta fatia, deixando o banco de horas à fatia 9. Caso se pretenda compensação autônoma, falta autoridade sobre saldo disponível e ordem de consumo [nao verificado].
-
-## 31/12 07:10 · sessao 4fed8ceb7a66 · - · - · origem=Ronald (tmux)
-
-### Leis verificadas
-
-- **L-035** — CLT declarada, 12x36 sem prorrogação depois das 05h. Jornada comum com prorrogação. CCT conforme cadastro. `app/docs/LEIS.md:85`, `app/core/regua_cct.py:159-223`.
-- **L-036** — Hora de 60 minutos na 12x36 da CCT PR000251/2026, cl. 38-d, preservado o adicional. Demais casos com redução legal conforme a régua aplicável. `app/docs/LEIS.md:86`, `app/core/regua_cct.py:135-157,500-503`.
-- **L-097** — Saída excedente integra trabalho e noturno, independentemente da classificação da HE. Entrada antecipada também integra essas grandezas em turno que cruza a meia-noite. Feriado com escala certa paga conforme ciclo. `app/docs/LEIS.md:117`.
-- **L-085 e L-132** — Jornada pertence ao dia inicial, inclusive para feriado. Mudança de vínculo separa jornadas. `app/docs/LEIS.md:119,155`.
-- **L-086** — Feriado previsto dobra conforme cadastro do ciclo, com compensação legal para 12x36. `app/docs/LEIS.md:120`.
-- **F7g está decidido** — Pausa fechada pelo pareador constitui intrajornada, e a prorrogação subsiste depois dela. `app/docs/PROMPTS.md:1937`. O teste ainda descreve pergunta aberta em `app/ponto/tests/test_o280_bateria_da_lei.py:1984-2008`. A guarda exige trabalho efetivo entre 00h e 05h, conforme o caso F10i, linhas 1765-1778.
-- **Pausa por duração** — Desconto primeiro da base e trecho diurno. `app/docs/CORTES.md:1069`. A fatia 3 mede atualmente o diurno sem prorrogação e conserva os segmentos geométricos intactos ao descontar a duração numérica. `app/ponto/calculador/pausa_janela.py:133-137` [confere na 3].
-- **Ancoramento** — Corte vigente de 02/10 manda ancorar a extra no fim de cada período. A distribuição pelo último par do dia permaneceu em aberto. `app/docs/PROMPTS.md:344`, `app/docs/BACKLOG.md:1314`. A repartição proporcional entre HE50 e HE100 está testemunhada em `app/ponto/tests/test_s5b_split_noturno_tem_um_dono.py:79-83,119-127`.
-- **Tolerância** — Cadastro do Sindicato, 5 por marcação e 10 no dia como piso quando ausente. `app/docs/PROMPTS.md:3636`. O caso antigo de 8 minutos tolerados em marcação única, `app/ponto/tests/test_o280_bateria_da_lei.py:3975-4005`, antecede esse corte.
-
-### Questão de cadastro que exige resolução
-
-PR000573/2026, cl. 10, estabelece hora de 60 minutos e ausência de prorrogação. `app/docs/LEIS.md:990`, `app/docs/PROMPTS.md:1292-1293`. A porta existente só oferece afastamento da redução especificamente para 12x36. `app/core/regua_cct.py:501-503`, `app/ponto/calculador/cadastro.py:89` [confere na 4].
-
-Para um 6x1 com 420 minutos noturnos de relógio nessa convenção, a lei prevê 420 legais e o parâmetro atual produz 480. É preciso definir a autoridade cadastral capaz de representar a cláusula em todos os ciclos. Recomendo reaproveitar a régua convencional com parâmetro adequado, mediante autorização do escopo necessário [nao verificado]. O conflito inverso também está registrado para PR000687/2026, cl. 8, que remete à redução legal. `app/docs/LEIS.md:1034,1045`.
-
-### Casos particularmente importantes
-
-- Origem. 22h–05h = 420 minutos normais. HE de 05h–05h30 e de 06h30–07h, total 60 noturnos de relógio. Total noturno 480 de relógio, 548,571428 legais. `app/docs/BACKLOG.md:1136`, `app/docs/LEIS.md:85`.
-- Pausa antes das 05h. Para pausa 01h–02h, os 420 normais completam às 06h. HE de 06h–07h = 60, toda noturna. Mesmas grandezas totais. `app/docs/LEIS.md:85`, `app/docs/PROMPTS.md:1937`.
-- Recorte 00h–00h do dia seguinte, com prorrogação e pausa 22h30–23h30. 1.380 minutos noturnos de relógio, 1.577,142857 legais. Sem prorrogação, 360 de relógio. A união elimina duplicidade. `app/docs/BACKLOG.md:1142`, `app/ponto/tests/test_v3_parei_p5_parte_menor_que_todo.py:151-179`.
-- A HE noturna publicada conserva minutos de relógio; o adicional publica horas legais. `app/ponto/services/dia_pago.py:190-195`, `app/folha/export.py:503-522`.
-- O teto de 26 horas é limite da autoridade da jornada, com dúvida encaminhada ao DP. `app/docs/LEIS.md:877`. A medida de noturno usa os recortes efetivamente validados.
-
-Nenhum arquivo foi criado, editado ou removido. Nenhum teste ou consulta ao banco foi executado [nao verificado]. [nao verificado]
-
-## 31/12 07:10 · sessao cceb1638c2c3 · - · - · origem=Ronald (tmux)
-
-### Achados para o dossiê
-
-- Origem: 22h–05h = 420 trabalhados. 05h–05h30 = 30 extras. 05h30–06h30 = pausa. 06h30–07h = 30 extras. Total de 480 minutos trabalhados e noturnos, 548,57 minutos legais de adicional e 60 de HE noturna em relógio. Antecipando a pausa para 02h–03h, os 420 normais completam-se às 06h e os 60 extras ficam entre 06h e 07h. `app/docs/BACKLOG.md:1136`, `app/docs/LEIS.md:85`.
-- A lei de ancoramento existe literalmente e fixa a cauda de cada período. `app/docs/PROMPTS.md:344`. A distribuição das HE por período deve chegar à conta noturna. A lei da distribuição pelo último par do dia ficou aberta naquele corte.
-- A pausa por duração desconta primeiro da base e do trecho diurno. `app/docs/CORTES.md:1069`. A fatia 3 mede esse trecho sem prorrogação e altera apenas totais escalares. `app/ponto/calculador/pausa_janela.py:130-138` [confere na 3].
-- O 12x36 CLT não recebe prorrogação. A CCT decide pela cláusula cadastrada, inclusive fator e dobra de feriado. Na falta de CCT aplicável com CLT não declarado, permanece a prorrogação, com causa de cadastro. `app/docs/LEIS.md:84-86`, `app/core/regua_cct.py:190-221,495-507`.
-- A troca de vínculo separa jornadas. `app/docs/LEIS.md:155`. O fator é do vínculo do dia julgado. `app/ponto/calculador/cadastro.py:48-55,89-92` [confere na 4].
-- A pergunta sobre folga-feriado do 12x36 cuja CCT concede a dobra está explicitamente aberta. `app/docs/BACKLOG.md:3468`. Com 660 minutos trabalhados, 420 noturnos e fator 1, as opções são dobra de 660, com 420 de HE100 noturna, ou filtro da autorização da folga.
-- A cláusula 10 do SINEEPRES prevê 60 minutos e ausência de prorrogação. Existe conflito documentado porque o cadastro só entrega fator 1 no 12x36. `app/docs/LEIS.md:990`, `app/docs/PROMPTS.md:1293-1294`, `app/core/regua_cct.py:501-503`.
-- O TXT lê HE integral e adicional noturno legal, que já inclui as extras. O split de HE noturna é subconjunto em minutos de relógio, sem linha adicional. `app/folha/export.py:497-525`.
-
-Os casos sintéticos e os demais pontos de lei foram enviados ao agente principal. Nenhum arquivo foi alterado, nenhum teste executado e nenhum dado de produção consultado. [nao verificado]
-
-## 31/12 07:10 · sessao 5fa81a9c31eb · - · - · origem=Ronald (tmux)
-
-**Leis confirmadas para a fatia 6**
-
-- L-031 e complemento. Escala marcada indeniza a pausa não batida. Escala não marcada pré-assinala, desconta e abre pergunta. Pausa batida a menor indeniza a diferença, independentemente da marca. Até 10 minutos suprimidos não indeniza, acima de 10 indeniza tudo. `app/docs/LEIS.md:79-80`, `app/docs/CORTES.md:1209`, `app/docs/PROMPTS.md:4175`. A revogação literal de 21/12 consta no anexo x_5.
-- L-032. Descontar somente a porção da pausa alcançada pelo período, conforme `app/docs/LEIS.md:82`, `app/docs/PROMPTS.md:3990,4201`.
-- O270 e art. 71. Até 240 minutos, piso zero. Acima de 240 até 360 inclusive, 15. Acima de 360, 60. A faixa intermediária também indeniza a supressão. `app/escala/models.py:10-24`, `app/docs/BACKLOG.md:1775`, `app/docs/PROMPTS.md:1221`.
-- CCT PR000251 cl. 35 permite 30 minutos mediante ajuste individual. Cl. 36 admite pré-anotação. Cl. 54 preserva condições mais vantajosas. `app/docs/LEIS.md:961-962,969`. A régua cadastral de intrajornada existe, mas está declarada sem efeito no cálculo. `app/core/regua_cct.py:53,82`, `app/core/models.py:66-67,88-89`.
-- Folga trabalhada conserva a intra devida. `app/docs/PROMPTS.md:299`. O caso sintético de dia misto exige 60 minutos de FT mais 0 ou 40 do bloco normal, total 60 ou 100. `app/ponto/tests/test_v3_intra_dia_misto.py:1-10,76-85`.
-- Virada segue o dia inicial, mas a troca de vínculo separa jornadas. `app/docs/LEIS.md:119,155`.
-- Pausa reconhecida geometricamente abaixo de 15 minutos permanece pendente e não constitui descanso no juiz atual. `app/ponto/turnos.py:496,499-564`. A fatia 3 transporta essa lista e conserva o intervalo no trabalho. `app/ponto/calculador/pausa_janela.py:77-102` [confere na 3].
-
-**Perguntas remanescentes**
-
-1. Piso em dia de dois blocos inferiores a seis horas cuja soma ultrapassa seis. L-031, L-085, L-132 e o corte de FT não determinam se deve haver um piso agregado de 60 ou dois pisos individuais. Exemplo 240 + 180 sem pausa: 60 agregado ou 0 por bloco.
-2. Duração que define faixa quando previsto, bruto e líquido divergirem. CCT PR000251 cl. 38, PR000573 cl. 64 e PR000687 cl. 38 tratam do regime 12x36, sem resolver a base da intrajornada. `app/docs/LEIS.md:964,1026,1074`. `app/ponto/calculador/periodo.py:199-203` expressamente registra a escolha como pergunta de lei. Exemplo bruto 390, pausa gozada 20, líquido 370: ambas as bases superam seis. Para distinguir, usar bruto 370, pausa 20, líquido 350 e cadastro sem pausa declarada: indenização 40 pelo bruto ou zero pelo líquido.
-3. Retorno à HE de supressão tolerada. L-031 distingue suprimido de indenizado. O corpo atual devolve somente o indenizado limitado ao que o previsto descontou. `app/docs/LEIS.md:80`, `app/ponto/motor_calculo_v2.py:2126-2165`, `app/ponto/calculador/regras.py:891-902`. Caso previsto 480, pausa devida 60, gozada 50, trabalho 495: devolver 10 deixa excesso 5, devolver zero deixa excesso 15. O corte escrito que resolva especificamente essa diferença não foi localizado [nao verificado].
-
-**Precisão**
-
-`app/ponto/calculador/nucleo.py:126,135-136` mede segundos divididos por 60. Pausa devida 60 com gozo de 50:00 produz 10 suprimidos e zero de indenização. Com gozo 49:59 produz 10,0167 e indenização integral. `app/ponto/motor_calculo_v2.py:2188` trunca a duração bruta na ausência de previsto, gerando divergência potencial quando o bruto for 360min01s. A fatia nova deve comparar as fronteiras usando a precisão dos instantes julgados.
-
-Nenhum arquivo criado, editado ou apagado. Nenhum teste executado. [nao verificado]
-
-_2425 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2429 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
