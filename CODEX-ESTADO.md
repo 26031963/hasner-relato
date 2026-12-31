@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 10:41** · publicado em **31/12/2026 10:44** (UTC-3)
+> Ultima resposta processada: **31/12/2026 10:54** · publicado em **31/12/2026 10:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 10:54 · sessao 1e7755ac91e7 · - · - · origem=Ronald (tmux)
+
+Meu recorte tem 101 pictogramas em 30 arquivos, dos quais 82 em 28 arquivos com uso identificado. Há 19 pontos em dois templates sem render encontrado, `app/templates/ponto/bater_ponto.html` e `app/templates/holerite/lista_dp.html` (`app/ponto/views.py:378-379`, `app/holerite/views.py:97-103`).
+
+Há 23 sinais tipográficos em 18 arquivos, dos quais um pertence ao template antigo de holerites (`app/templates/holerite/lista_dp.html:10`). Inventário detalhado, rotas e referências enviados ao agente principal.
+
+## 31/12 10:54 · sessao 417b55b2297b · - · - · origem=Ronald (tmux)
+
+Varredura do grupo concluída e consolidada com a coordenação.
+
+- 196 pontos em 40 arquivos, 189 com ligação a interface encontrada e 7 sem tela comprovada.
+- 114 sinais tipográficos, dos quais 110 aparecem em interfaces comprovadas.
+- Sete telas de relatórios compartilham o pictograma de `app/templates/core/_filtro_praca.html:3`.
+- As ocorrências compartilhadas, rotas, contagens e referências foram entregues à coordenação.
+
+Nenhum arquivo foi alterado.
+
+## 31/12 10:54 · sessao 7eb885ab499e · - · - · origem=Ronald (tmux)
+
+- Python/JS/CSS somam 95 pontos de emoji em 38 arquivos e 32 caracteres tipográficos.
+- 14 pontos aparecem em notas de chamados, em cinco arquivos: `chamados/views.py:1187,1191`, `chamados/services/acoes_chamado.py:132,171`, `chamados/utils.py:19–23`, `chamados/management/commands/alertar_chamados_sla.py:44`, `ponto/management/commands/detectar_ausencias.py:868,880`. Renderização compartilhada demonstrada em `templates/chamados/detalhe.html:108`, `detalhe_local.html:116`, `fio_colaborador.html:251`, `partials/modal_fio.html:521`, `partials/_card_atendimento.html:55`, `partials/_lista_resumo.html:79`, `partials/_lista_chamados.html:60`, `partials/_resolver_pessoa.html:5`, `partials/painel_chamado_turno.html:57`, `templates/ponto/partials/painel_justificativa.html:99`.
+- 81 pontos restantes: comentários 9 (`static/css/hasner-ui.css:1180`, `static/js/dropdown.js:2`); docstrings 13 (`chamados/models.py:4277`, `core/services/painel_op.py:4`); comandos 16 (`ponto/management/commands/checklist_golive.py:151`, `tools/check_frontend_urls.py:118`); console/log 1 (`static/js/hasner-icons.js:29`); notificações 34 (`api/views.py:2406`, `chamados/services/acoes_chamado.py:139`); internos 8 (`chamados/services/painel.py:513`, `ponto/services/triagem_batida.py:67`). Os títulos de notificações seguem WebPush/FCM (`chamados/push_utils.py:29`, `chamados/fcm_utils.py:76`), impressão em painel [nao verificado].
+- Tipográficos visíveis adicionais: `ponto/services/triagem_batida.py:278` → Bater ponto; `static/js/contas-setores.js:168` → Contas/setores; `static/js/hasner-table.js:322` → paginação compartilhada de 17 templates. `relatorios/pdf_espelho.py:576` ★ é documento PDF.
 
 ## 31/12 10:41 · sessao 223d76b40392 · ESMERIL-DA-FABRICA · leitura · origem=Code
 
@@ -894,199 +918,4 @@ Não retiraria nenhum B01–B20. B02 e B06 têm gabarito de seis minutos em comu
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 08:40 · sessao 55e52c9c9d24 · VINCULAR-UI · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 5 | proximo: devolver à sessão o defeito da seleção após o swap real | onde: app/templates/colaboradores/vincular.html:146
-
-Conferência pelo código da cópia e pelo patch fornecido. Hash independente, execução dos testes, mutantes e fotos [nao verificado]. [nao verificado]
-
-**1. Aval, item por item**
-
-- **1.1 Cumprido.** “bolinha azul com a inicial, nome em negrito 12, empresa pequena e cinza embaixo; so o nome pesa. O alfinete de quem tem local fica ao lado do nome, so o icone, sem a pilula.” `app/templates/colaboradores/partials/vinculo_row.html:10-21`, `app/templates/colaboradores/vincular.html:18-23`.
-- **1.2 Cumprido.** “matricula em letra 11, cinza, sem negrito; posto em letra 12, sem negrito, com a praca pequena e cinza embaixo; Ok e App com a pilula pequena da Central, nas cores de hoje.” `app/templates/colaboradores/partials/vinculo_row.html:6-55`.
-- **1.3 Cumprido.** “em cima o tipo e a pausa, ou o INT; embaixo o horario. O apelido, os dias da semana, o desenho do turno e a data de inicio vao para a dica do mouse, e continuam no painel.” Forma curta opcional e assinatura acompanhada. `app/core/templatetags/hasner_filters.py:77-109`, `app/core/juizes.py:1032`, `app/templates/colaboradores/partials/painel_vinculo.html:44`.
-- **1.4 Em parte — bloqueio 1.** “A pessoa aberta fica com o fundo #eff6ff, tambem na linha par, e abre por mouse ou por teclado, com o foco no nome.” Estilo e abertura corretos. A marca desaparece após a conclusão do swap real. `app/templates/colaboradores/vincular.html:16-19,114-119,145-150`.
-- **1.5 Cumprido no código.** “FICAM as seis colunas, a ordem delas, a ordenacao pelo titulo, as paginas de 25 e o clique. Texto que nao couber corta com reticencias e aparece inteiro na dica. Sai o vao branco entre o filtro e a tabela.” `app/templates/colaboradores/vincular.html:9-24,61-71`, `app/colaboradores/views.py:120`. Medidas reais [nao verificado].
-- **1.6 Cumprido.** “A bolinha e a pilula pequena viram classe em app/static/css/hasner-ponto.css. A Central nao se toca aqui”. `app/static/css/hasner-ponto.css:483-490`, `app/templates/chamados/partials/_lista_resumo.html:65-75`.
-
-**2. Ficha longa e escape**
-
-Sim, pela comparação com o patch dado. Com `curta=False`, os retornos anteriores, inclusive `None`, exceção e `linha=True`, seguem pelo mesmo código. `app/core/templatetags/hasner_filters.py:77-120`.
-Censo das 15 chamadas em templates:
-- Padrão — `app/templates/escala/wizard_tipo_escala.html:56,61`, `app/templates/escala/_wizard_preview.html:4`, `app/templates/escala/minha_escala.html:24`.
-- Catálogo — `app/templates/escala/_tipos_resultado.html:12,43`.
-- Compacta anterior — `app/templates/core/gestao_campo.html:24`, `app/templates/ponto/_fech_linha.html:42`, `app/templates/folha/_gestao_colunas.html:38`.
-- Painéis — `app/templates/colaboradores/partials/agenda_modal.html:25,154`, `app/templates/colaboradores/partials/painel_colaborador.html:73`, `app/templates/colaboradores/partials/painel_vinculo.html:44`, `app/templates/colaboradores/partials/painel_posto.html:58`.
-- Curta nova — `app/templates/colaboradores/partials/vinculo_row.html:35`.
-- Chamadas diretas em testes — `app/escala/tests/test_leitores_segundo_intervalo.py:234,242,243`, `app/colaboradores/tests/test_vincular_linha.py:111-118`.
-- Corpo e `title` escapados por `format_html`, inclusive no fallback. `app/core/templatetags/hasner_filters.py:87-105`.
-
-**3. Conteúdo da escala**
-
-- Duas pausas completas, na ordem cadastrada, e INT preservado. `app/escala/models.py:328-345`, `app/core/templatetags/hasner_filters.py:93-105,198-202`.
-- Intermitente aparece com horário vazio quando a definição é flexível, descrita na dica. Sem escala continua “A definir”. `app/escala/models.py:483-488,552-568`, `app/templates/colaboradores/partials/vinculo_row.html:31-36`.
-- Falha das partes conserva o texto anterior escapado, inteiro na dica. A falha fica sem indicação explícita, conforme o fallback existente. `app/core/templatetags/hasner_filters.py:83-91`.
-- Textos longos permanecem inteiros nos atributos `title`. `app/templates/colaboradores/partials/vinculo_row.html:14-28`, `app/core/templatetags/hasner_filters.py:102-105`.
-
-**4. Gestos** — Nome, linha, alfinete e pílula chegam ao único `onclick` do `tr`. Enter e Espaço acionam o botão nativo `type="button"`, fora do formulário. Uma abertura, um pedido por gesto. `app/templates/colaboradores/partials/vinculo_row.html:2-21`, `app/templates/colaboradores/vincular.html:37-42,114-126`.
-
-**5. Seleção — bloqueio 1.** A especificidade da regra azul vence linha par e hover, preservando a tarja. Entretanto, o HTMX restaura a classe recebida do servidor durante o settle, depois do `afterSwap`, apagando `ativo`. A resposta de posto, inclusive recusado, e a de escala usam a mesma linha sem `ativo`. `app/static/js/htmx-1.9.10.min.js:1`, `app/templates/colaboradores/partials/vinculo_row.html:3`, `app/colaboradores/views.py:453-463,496-497`. A entrega obrigatória L-6 fica incompleta pelo `CLAUDE.md:167-169`.
-**Fila 1.** Se a resposta de A chega com B selecionado, a busca pelo ID atual aponta para B. Permanece a corrida anterior entre respostas de carregamento do painel, que aplicam HTML independentemente do CID atual. `app/templates/colaboradores/vincular.html:122-148`. Ocorrência real [nao verificado].
-
-**6. Página antiga.** Abre, ordena e grava pelo contrato preservado de ID, células e `onclick`. `app/templates/colaboradores/partials/vinculo_row.html:2-49`, `app/templates/colaboradores/partials/painel_vinculo.html:127-154`.
-**Fila 2.** A página antiga carece do CSS local novo. Aparência e rolagem após receber a linha nova [nao verificado].
-
-**7. Ordenação e largura.** As seis expressões `data-value` são literalmente iguais às do patch anterior. O motor continua lendo essas chaves, ajustando larguras e restaurando preferências. Os 34% são a largura inicial nova da escala. `app/templates/colaboradores/partials/vinculo_row.html:6-49`, `app/static/js/hasner-table.js:35-42,88-111,131-218`, `app/templates/colaboradores/vincular.html:66`.
-
-**8. Caixa relativa.** Contém o posicionamento do `sr-only`. O cabeçalho continua sticky no mesmo ancestral rolável, a régua é relativa ao `th`, os menus mantêm seus próprios contextos e o aviso está ancorado em `.vinc-topo`. Nenhuma outra tela usa `vinc-table-wrap`. `app/static/css/hasner-ponto.css:453-455,515`, `app/templates/base.html:27-79`, `app/templates/colaboradores/vincular.html:9-12,60`. Resultado visual [nao verificado].
-
-**9. Acessibilidade.** Nome acessível derivado do conteúdo, foco visível e um botão por linha na ordem do DOM. Inicial e ícones decorativos ocultos do leitor. Alfinete identificado. `app/templates/colaboradores/partials/vinculo_row.html:10-21,40-51`, `app/templates/colaboradores/vincular.html:19`.
-**Fila 3.** Cinza `#94a3b8` sobre `#eff6ff` tem contraste calculado de 2,36:1. É a cor do modelo avalado, mas insuficiente para texto pequeno. Dicas e estado de seleção também merecem conferência por teclado e leitor. `app/templates/colaboradores/vincular.html:16,23`, `app/templates/chamados/partials/_lista_resumo.html:66`.
-
-**10. Testes.** O patch acrescenta as provas sem reduzir as anteriores. `app/core/tests/test_modelo_da_casa.py:89-100`.
-**Fila 4.** Repor `htmx-request` a cada 50 ms comprova apenas que o aviso fica opaco sob a classe forçada. Enfraquece a observação da persistência da classe e não comprova o aviso durante um pedido real. `app/colaboradores/tests/test_vincular_linha.py:57-69`.
-**Fila 5.** A prova do swap usa `outerHTML` e evento sintético, sem settle. A medida `cabe` verifica apenas a escala de uma pausa. O mouse testa a matrícula, sem provar separadamente nome, pino e pílula. `app/colaboradores/tests/test_vincular_linha.py:62,83-93`. Mordida dos nove mutantes [nao verificado].
-
-**11. Proibido e teto — pelo patch fornecido**
-
-- Gravações, recusas e perguntas do painel preservadas. `app/colaboradores/views.py:397-497`.
-- Escala, posto e folga reais sem alteração no patch. Dados de produção [nao verificado].
-- Aparência de outras telas preservada pelos seletores exclusivos e pela ficha longa. `app/static/css/hasner-ponto.css:483-490`, `app/core/templatetags/hasner_filters.py:106-120`.
-- Gaveta, atualização por trás dela e peças 2/3 não introduzidas. `app/templates/colaboradores/vincular.html:37-42,77-81`.
-- Nenhuma alteração em `ponto/`, `folha/`, migrations, JS, service worker ou base consta do patch. Comparação independente [nao verificado].
-- Teto respeitado pela recontagem do patch, **66/90 linhas de produto e 126/130 de teste**. `app/colaboradores/tests/test_vincular_linha.py:118`, `app/core/tests/test_modelo_da_casa.py:89-97`.
-
-## 31/12 08:39 · sessao fe5ea64330fd · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: suíte, mutantes e APROVA-DIFF pelo Code | onde: app/chamados/services/fio.py:453
-
-- **K-1.** Teto de 1.238 para 100 consultas, ante as 88 informadas no anexo. Folga de 12. `app/chamados/tests/test_selo_teto_modal.py:188`
-- **K-2.** Dublês completados, com todas as afirmações preservadas. `app/folha/tests/test_os6_botao_do_dia_c2.py:158`
-- **K-3.** Duas leituras cruas eliminadas. Batidas futuras consultadas em lote; a projeção existente do C6 preserva a seleção da consulta avulsa. ALLOWLIST dispensada. `app/chamados/services/fio.py:453–467`
-
-**Nomes conferidos no caminho do modal:** `PerguntaDisputa.objects.only`, `Prefetch`, `prefetch_related_objects`, `timezone.now`, `explicador.carga_batidas_do_explicador`, `followups.all` e os argumentos adicionais dos leitores de explicação e regularização. `app/chamados/services/fio.py:645–790`
-
-**Mutantes para a sessão:**
-- Restaurar `TETO = 1238` — reproduz o RED de `test_selo_teto_modal.py:155`.
-- Retirar o dublê `PerguntaDisputa` — reproduz o NameError de `fio.py:645`.
-- Restaurar qualquer comparação crua removida — reproduz o RED de `test_contract_leitores_vitalidade.py:364`.
-
-**Teto respeitado:** produto 4/4, testes 10/20 linhas acrescentadas. `git diff --numstat HEAD` e `git diff --check HEAD` conferidos. [nao verificado]
-
-Suíte, mutantes e medição após o diff [nao verificado]. [nao verificado]
-
-## 31/12 08:39 · sessao 067a69c8336b · O280 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar os REDs, mutantes e suíte, seguido da verificação opus | onde: app/ponto/calculador/intrajornada.py:50
-
-Construção entregue na cópia de O280, com os quatro arquivos autorizados.
-
-**Caso de origem:** os testes estabelecem trabalho de 540 minutos, devido de 60, gozado de zero, indenização de 60 e devolução de 60 ao limite da HE. A fronteira de 50 minutos e a de 49min59s também estão cobertas. Execução [nao verificado]. `test_v3_intrajornada_julgada.py:64,75-76`. [nao verificado]
-
-## Teto
-
-| Arquivo | Linhas acrescentadas |
-|---|---:|
-| [intrajornada.py](app/ponto/calculador/intrajornada.py) | 90 |
-| [diff_calculador.py](app/ponto/management/commands/diff_calculador.py) | 3 |
-| **Produto** | **93/93** |
-| [test_v3_intrajornada_julgada.py](app/ponto/tests/test_v3_intrajornada_julgada.py) | 163 |
-| [test_s5b_porta_unica.py](app/ponto/tests/test_s5b_porta_unica.py) | 1 |
-| **Testes** | **164/164** | [nao verificado]
-
-Contagem por `git diff --numstat HEAD`, complementada pelo `--no-index` para os dois arquivos novos.
-
-## I-1 a I-12
-
-Referências abreviadas nesta entrega.
-
-- **I** — `app/ponto/calculador/intrajornada.py`
-- **T** — `app/ponto/tests/test_v3_intrajornada_julgada.py`
-- **D** — `app/ponto/management/commands/diff_calculador.py`
-- **S** — `app/ponto/tests/test_s5b_porta_unica.py`
-
-| Decisão | Construção |
-|---|---|
-| I-1 | Porta exclusiva em I:50, chamada por D:92-93. |
-| I-2 | Piso pela duração autorizada, em segundos, combinado com o cadastro. I:25-35. |
-| I-3 | Agrupamento pela identidade julgada. Bloco único usa sua entrada. Identidade ausente gera dúvida. I:17-18,56-61. |
-| I-4 | Tolerância diária conjunta, superior a 600 segundos. I:75-85. |
-| I-5 | Leitura da marca indenizável, da pré-assinalação e da pausa batida. I:37-45. |
-| I-6 | Devolução limitada ao intervalo retirado do previsto. I:47,85. |
-| I-7 | Último período identificado e tratamento de SDF comprovado. I:14,39-43. |
-| I-8 | Cadastro atribuído por jornada e propagação da incompletude. I:19-24,70-89. |
-| I-9 | Causas escritas, valores indeterminados e trabalho comprovado conservado. I:13-24,62-69. |
-| I-10 | As lacunas de alimentação são explicitadas em I:17-20,30-31,39-40. |
-| I-11 | Selo estendido, incluindo aliases e chamadas internas ao calculador. S:77-95. |
-| I-12 | Reuso de `piso_intervalo_art71` e do limite existente de par relâmpago. I:4-5,27,65. |
-
-## REDs entregues
-
-O motivo esperado do vermelho na BASE é a ausência da porta importada em T:9. A execução cabe ao Code. [nao verificado]
-
-| Casos | Resposta escrita pela regra | Teste | [nao verificado]
-|---|---|---|
-| B01–B04 | Devido de 0, 15, 60 e 60 minutos, respectivamente. | T:47 |
-| B05 | Trabalho 480, indenização zero. | T:61 |
-| B06 | Trabalho 540, indenização e devolução 60. | T:64 |
-| B07 e marcada com batida | Trabalho 520, indenização 40 em ambos. | T:65-66 |
-| B08 | Supressão 10, indenização zero. | T:73 |
-| B09 | Indenização 11, atribuída ao período após 14h24. | T:74,83 |
-| B10 | Indenização de 10min01s. | T:76 |
-| B11 | Trabalho 270, indenização zero. | T:85 |
-| B12 | Devido 15, gozado 30, indenização zero. | T:88-89 |
-| B13 | Trabalho 780, parcela normal zero, total indeterminado. | T:91-99 |
-| B14 | Indenização 11 com dois cadastros comprovados. Sem atribuição, dúvida. | T:100-112 |
-| B15 | Devido 30 em jornadas independentes e 60 na mesma jornada. | T:114 |
-| B16 | Trabalho 420, indenização zero na virada do ano. | T:126-128 |
-| B17 | Indenizações 0 e 15 nos respectivos dias, respeitando a vigência. | T:129-133 |
-| B18 | Trabalho 500, indenização indeterminada. | T:135-140 |
-| B19 | Trabalho 540, indenização 60. | T:141-142 |
-| B20 | Trabalho 780, indenização 60, devolução zero. | T:143-144 |
-| Par relâmpago | Trabalho 6, indenização indeterminada. | T:145-148 |
-| SDF | Zero quando comprovado, dúvida sem cadastro. | T:150-154 |
-| Propriedades | Repetição, soma das parcelas, limites e zero consultas adicionais para 1 e 30 pessoas. | T:155-163 |
-
-## Dez defeitos para plantar
-
-Mutantes descritos para execução pelo verificador. Nenhum resultado de mutação foi certificado nesta sessão. [nao verificado]
-
-| Nº | Trecho literal | Troca do mutante | RED que deve cair |
-|---|---|---|---|
-| 1 | `piso = piso_intervalo_art71(segundos/60)` — I:27 | Aplicar o piso somente quando `segundos > 21600`. | B02, T:47 |
-| 2 | `devido = max(piso, c.regua.intra_cadastrada_min)` — I:34 | Substituir o termo cadastral por `c.regua.intra_cadastrada_min or 60`. | B01/B02, T:49-50 |
-| 3 | `trabalho = sum(r.minutos_trabalho for r in rs)` — I:13 | Descontar `devido` do trabalho quando marcada e sem pausa batida. | B06, T:64 |
-| 4 | `if fatos.sdf or (not marcada ...` — I:41 | Retirar a isenção da pré-assinalada confirmada. | B05, T:63 |
-| 5 | `if fatos.sdf or (not marcada ...` — I:41 | Eximir toda escala com `not marcada`, inclusive com batida. | B07, T:65 |
-| 6 | `suprimido = max(0, devido*60-gozo)` — I:35 | Dividir o devido entre as pausas e tolerar separadamente cada déficit de até 600 segundos. | B09, T:74 |
-| 7 | `devido*60-gozo` — I:35 | Trocar `gozo` por `round(gozo/60)*60`. | B10, T:76 |
-| 8 | `valores = [sum(getattr(p, k) for p in partes)` — I:86 | Inserir `partes = partes[:1]` antes da agregação. | B13, T:98 |
-| 9 | `cadastros_por_jornada.get((dia, identidade))` — I:72 | Reutilizar o primeiro cadastro nas demais jornadas com atribuição. Para a variante entre datas, reutilizar o primeiro cadastro diário em I:70. | B14, T:104, e B17, T:133 |
-| 10 | `devolucao=min(indenizado, teto)` — I:85 | Trocar por `devolucao=indenizado`. | B20, T:144 |
-
-Mutantes complementares para as demais guardas.
-
-- Trocar `total > 600` por `total >= 600` em I:84. B08 deve cair, T:73.
-- Usar o bruto incluindo a pausa na escolha do piso em I:27. B12 deve cair, T:89.
-- Trocar `max` por `min` na escolha do período em I:14. B09 deve cair, T:83.
-- Retirar a parcela escalar da pausa por duração em I:26. B16 deve cair, T:128.
-- Retirar a exigência de ajuste comprovado em I:29-33. B14 deve cair, T:106-109.
-- Retirar a guarda de SDF em I:39-43. O caso SDF deve cair, T:153-154.
-- Retirar a propagação de causas em I:23-24. B18 deve cair, T:139.
-- Introduzir uma consulta ORM na composição. A propriedade em T:157 deve cair.
-- Invocar a nova porta na versão lateral por apelido de importação. O selo em S:87-95 deve cair.
-
-## Lacunas que permanecem
-
-- **Identidade em dias com vários blocos.** O juiz publica a identidade, porém `DiaEPares` ainda a descarta. A conta aceita identidades fornecidas explicitamente e declara dúvida quando faltam. `app/ponto/calculador/dia_e_pares.py:49`, I:60.
-- **Dia misto e dois vínculos na mesma data.** B13 e B14 provam as parcelas com atribuição fornecida nos testes. Na alimentação real, o cadastro continua respondendo por dia. O fechamento completo fica para as fatias 8 e 11. `app/ponto/calculador/cadastro.py:40-48`, T:91-112.
-- **SDF.** O cadastro específico ainda falta. Nas empresas CCT sem essa informação, a indenização sai indeterminada. `app/docs/BACKLOG.md:2980`, I:39-40,71-73.
-- **Ajuste individual.** A existência do mínimo convencional reduzido precisa vir acompanhada da comprovação do ajuste. Sem essa comprovação, há dúvida expressa. I:28-33.
-
-**LEI-AKITA:** origem=app/ponto/calculador/intrajornada.py, testemunha=o dia, a pausa e o cadastro julgados, RED=test_v3_intrajornada_julgada, quem-mais-le=diff_calculador.py:92, juizes novos=0, padrao=Single Source of Truth.
-
-**PERGUNTAS DE LEI: 0.**
-
-Suíte, REDs executados, mutantes executados e impacto em produção [nao verificado]. A certificação permanece com o Code e o opus verificador. [nao verificado]
-
-_2488 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2491 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
