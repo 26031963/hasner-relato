@@ -1,7 +1,69 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 10:12** · publicado em **31/12/2026 10:15** (UTC-3)
+> Ultima resposta processada: **31/12/2026 10:19** · publicado em **31/12/2026 10:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 10:19 · sessao 543f16df4b8b · O280 · leitura · origem=Code
+
+RESUMO: achado | bloqueia 4 | fila 5 | proximo: decidir precedência da pausa e curar três guardas | onde: app/ponto/calculador/noturno.py:58
+
+**1. Pausa sem horário — pergunta de lei.**
+
+- O corte de 19/12 estabelece duas prioridades: base e trecho diurno. Não estabelece qual vence quando são disjuntos. `app/docs/CORTES.md:1069`
+- A resposta 1a de 31/12 ordena cronologicamente os dois trechos diurnos num caso com HE. A N-7 do contrato generaliza essa resposta para todo o diurno, mas a precedência sobre a base permanece sem decisão expressa. `x_4_cortes_e_producao.txt:3` (anexo).
+- **A — base primeiro:** descontar 22–23. Trabalho 480, base 360, noturno 360, legal 411,43.
+- **B — diurno primeiro:** descontar 21–22. Trabalho 480, base 420, noturno 420, legal 480. Diferença de 68,57 minutos legais. Ambas as contas seguem `app/ponto/calculador/noturno.py:42-61,145`.
+- Recomendo **A**, que preserva a precedência já implementada pela fatia 3 e seus consumidores. `app/ponto/calculador/pausa_janela.py:138-146`
+- **V2:** há uma surpresa. A obra que implementaria o corte de 19/12 encerrou sem pouso. `_pausa_pre_assinalada` somente materializa pausas com janela cadastrada. Por duração, retorna vazio. `app/docs/CORTES.md:1174`, `app/ponto/motor_calculo_v2.py:2194-2257`
+- Assim, `calcular_noturnas` calcula 420 − 0 = **420 noturnos**, enquanto o trabalhado permanece **540**. O resultado noturno coincide numericamente com B, por ausência do desconto. `app/ponto/motor_calculo_v2.py:1114-1118,3703-3740`
+
+**2. Com autorização e prorrogação.**
+
+| Condição | Pausa | Trabalho | Noturno |
+|---|---|---:|---:|
+| HE autorizada, sem prorrogação | 21–22 | 480 | 420 |
+| HE autorizada, com prorrogação | 21–22 | 480 | 480 |
+
+A base passa a abranger tudo. As duas prioridades deixam de disputar o desconto. O código já acerta esses casos. `app/ponto/calculador/pausa_janela.py:74,109-122`, `app/ponto/calculador/noturno.py:27-61`
+
+Para uma cota autorizada de 60, a HE noturna é respectivamente 0 e 60. Se o previsto líquido for 360, a cota será 120, com 60 e 120 noturnos. `app/ponto/calculador/noturno.py:72-106`
+
+Sem autorização, conceder prorrogação mantém a pergunta anterior aberta, agora entre 420 e 480 noturnos. `app/ponto/calculador/noturno.py:36,58-61`
+
+**3. Hora de 60 minutos — bloqueia; cadastro da PR000573 é fila.**
+
+- PR000251, 6x1, 360 noturnos: publicar **411,428571 minutos legais**. L-036 e o teste são explícitos. `app/docs/LEIS.md:86`, `app/ponto/tests/test_cl38d_hora_reduzida_12x36.py:140-147`
+- A guarda indevida confunde a régua de excedente com a duração da hora noturna. O cadastro já limita o afastamento da redução ao 12x36. `app/core/regua_cct.py:445,501-503`, `app/ponto/calculador/noturno.py:147-149`
+- PR000573 exige representação cadastral própria e validação antes da ativação, pela MENOS-E-MAIS. `app/core/models.py:50-51`, `CLAUDE.md:179-183`
+- O dado fornecido indica PR000573 inativa e 18 vínculos ativos convencionais noturnos fora do 12x36. Quantos dias afetados [nao verificado].
+
+**4. Zero de HE — bloqueia.**
+
+- Consulta feita e vazia, excedente zero e nenhuma ponta pendente: **zero nas quatro grandezas de HE**. `app/docs/LEIS.md:117`
+- Consulta falhou: dúvida de HE. A ausência da consulta é expressamente distinta da consulta vazia. `app/ponto/calculador/dia_e_pares.py:91-96`
+- Minutos fora da janela aguardando decisão: dúvida de HE. Trabalho e noturno determinados continuam publicáveis. `app/docs/LEIS.md:117`, `app/ponto/calculador/noturno.py:118,156-161`
+- A guarda atual recusa `None` mesmo quando significa consulta vazia e excedente zero. `app/ponto/calculador/noturno.py:77-84`
+
+**5. Quarto bloqueio — L-084 cala trabalho factual.**
+
+Escala 22–06, marcas fechadas 10–14/15–18, pausa batida. Trabalho 420, noturno zero. A L-084 manda contar as horas trabalhadas normalmente. A causa hoje suprime as sete grandezas simultaneamente. `app/docs/LEIS.md:118`, `app/ponto/calculador/pausa_janela.py:68-74`, `app/ponto/calculador/noturno.py:118,136-138`
+
+A cura deve preservar a dúvida de HE e a eventual dúvida sobre pausa não confirmada. `app/ponto/calculador/noturno.py:134-138,152-161`
+
+**6. Cura mínima e teto — contagem proposta, diff e RED [nao verificado].**
+
+| Ponto | Produto entra/sai | Teste entra/sai | [nao verificado]
+|---|---:|---:|
+| 1, se A | 0/0 | 1/0 |
+| 2, retirar guarda e corrigir B13 | 0/3 | 2/5 |
+| 3, aceitar silêncio com zero e sem pendência | 3/2 | 4/2 |
+| 4, restringir L-084 por grandeza | 4/2 | 1/0 |
+
+Locais respectivos: `app/ponto/calculador/noturno.py:58,147-149,68-84,118-135`, `app/ponto/tests/test_v3_noturno_dos_julgados.py:96-128`. Produto estimado **170/170**. Teste estimado **181/180**, exigindo recuperar uma linha. Se B, será necessário alinhar também a distribuição da pausa na fatia 3. Custo adicional [nao verificado].
+
+Fila: quatro itens da primeira leitura preservados, mais cadastro da PR000573. `app/ponto/calculador/noturno.py:42-50,89-106`, `app/ponto/tests/test_s5b_porta_unica.py:37-44`, `app/ponto/management/commands/diff_calculador.py:96`, `CLAUDE.md:179-183`
+
+PERGUNTAS DE LEI: 1
 
 ## 31/12 10:12 · sessao 37c41c6b2b55 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -971,8 +1033,4 @@ Não encontrei nome de colaborador, CPF, conserto executado, lei nova ou juiz no
 - As sondas NC4 2/3 e 3/3 reproduzem a ordenação e classificação reais. Medem pessoas e dias presentes em conjuntos divergentes, não minutos alterados nem mensagens efetivamente exibidas. `app/api/views_mensageria.py:552-566`, `app/chamados/services/ordem_perguntas.py:1-3`, `app/chamados/juizes.py:1998-2003,2722-2736,2870-2894`.
 - Os recortes fixos 21→20 da sonda merecem ressalva. A competência real respeita o corte de cada empresa, cuja configuração produtiva permanece [nao verificado]. `app/ponto/janelas.py:22-32,48-75`.
 
-## 31/12 08:27 · sessao 1a950ea1fa2a · - · - · origem=Ronald (tmux)
-
-Concordo. O resultado 0/0 indica conjun­tos medidos vazios. Pode haver holerites assinados ou titulares fora do recorte da sonda. A existência de documentos publicados permanece [nao verificado]. Corrigir a afirmação de que não havia holerites no ar. [nao verificado]
-
-_2483 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2484 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
