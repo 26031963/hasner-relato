@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 22:22** · publicado em **30/12/2026 22:26** (UTC-3)
+> Ultima resposta processada: **30/12/2026 22:33** · publicado em **30/12/2026 22:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 22:33 · sessao 58f607aa608f · VINCULAR-UI · construtor · origem=Code
+
+RESUMO: verde | proximo: sessão executar RED-CERTO e verificar mutantes | onde: app/colaboradores/tests/test_vincular_ui_filtros.py:93
+
+Diff entregue na cópia, com HEAD na BASE indicada. Certificação da suíte e dos mutantes [nao verificado]. [nao verificado]
+
+### Decisões
+
+| Item | Entrega | Evidência |
+|---|---|---|
+| V-1 | Interseção legada preservada, nenhuma pílula acesa, contagens e endereços individuais corretos pela regra comum. | `views.py:95`, `views.py:127`, `test_vincular_ui_filtros.py:93` |
+| V-2 | Caixa inclui a empresa excepcional selecionada, na mesma consulta e ordenação. Teste cobre empresa inativa e de diagnóstico. | `views.py:103`, `test_vincular_ui_filtros.py:103` | [nao verificado]
+| V-3 | Preservados `_posicao_volta`, `_filtros_painel_volta`, `_abrir_volta` e fragmento. | `vincular.html:79` |
+| V-4 | Roteiro nas três larguras, com cliques reais, empresa, página 2, busca, foco e volta. Confere pessoas, pílula, número e endereço. | `test_vincular_ui_filtros.py:161`, `test_vincular_ui_filtros.py:192` |
+| V-5 | Cenários consolidados dentro do teto. | `test_vincular_ui_filtros.py:79`, `test_vincular_ui_filtros.py:117` |
+
+Em V-3, primeiro roda a canonicalização de Vínculos (`vincular.html:78`). Depois, a casca inclui `_posicao_volta.html` (`base.html:407`), que lê os quatro valores (`_posicao_volta.html:39`) e consome os três parâmetros após restaurar a posição (`_posicao_volta.html:158`).
+
+### Consolidação dos testes [nao verificado]
+
+- Contagens condicionais e troca de pílula reunidas na linha 79.
+- Interseção conferida pelas pessoas das duas páginas na linha 93.
+- Endereços antigos, seis campos de busca, aplicativo, busca vazia e Limpar reunidos na linha 117.
+- Asserções literais de HTMX, paginação e histórico substituídas pelo percurso funcional, nas linhas 161–221. O cabeçalho `HX-Push-Url` também é conferido na linha 212. [nao verificado]
+
+### Teto medido
+
+| Categoria | Linhas acrescentadas | Teto |
+|---|---:|---:|
+| Produto | 190 | 190 |
+| Testes | 240 | 240 | [nao verificado]
+
+Conferido por `git diff --numstat 91c2fd28a71d0edc2d3c99ad04bff789775db6d9`. Maior função de teste com 30 linhas (`test_vincular_ui_filtros.py:192`).
+
+### Quatro mutantes a plantar
+
+| Arquivo e linha | Trecho literal | Troca | Teste que deve cair | [nao verificado]
+|---|---|---|---|
+| `views.py:127` | `ativo = filtro.get(campo) == valor` | `ativo = valor in selecao if campo == "estado" else filtro.get(campo) == valor` | `test_duas_marcas_legadas` |
+| `views.py:106` | `empresas \|= Empresa.objects.filter(pk=filtro["empresa_id"])` | Apagar a linha | `test_empresa_fora_da_caixa` |
+| `vincular.html:82` | `history.replaceState(history.state, '', url);` | `history.replaceState(history.state, '', '{{ canonica\|escapejs }}');` | `test_barra_e_tabela_no_navegador`, perda dos parâmetros e âncora |
+| `views.py:116` | `dados = cf.aplicar(todos, filtro, _VINCULO_LEITOR, estados)` | Aplicar o mesmo filtro excluindo `empresa_id` do dicionário | `test_barra_e_tabela_no_navegador`, pessoas indevidas na página 2 |
+
+Execução dos REDs e mutantes [nao verificado].
+
+**V-6 registrado:** atualização da barra após gravação (`views.py:394`, `views.py:480`), ordenação das duas colunas (`vincular.html:58`), medição com 500 pessoas [nao verificado].
+
+LEI-AKITA: origem=app/colaboradores/views.py:89, testemunha=core.filtro.aplicar:171, RED=test_vincular_ui_filtros.py:93, quem-mais-le=menu, ficha, Cadastro x Realidade e Resolver, juizes novos=0, padrao=Single Source of Truth
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 22:22 · sessao d4381c1d4c79 · TROCA-DE-POSTO-SEM-VINCULO · leitura · origem=Code
 
@@ -958,38 +1009,4 @@ Pelo patch e pela entrega, **156/160 produto e 260/260 teste**. `git diff --nums
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 22:02 · sessao 526f49c0a36f · SMOKE-NAVEGADOR-ZUMBI-PISTA2 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code certificar RED e mutantes | onde: app/core/tests/smoke_processo.py:138
-
-**Cura entregue na cópia.**
-
-| Decisão | Implementação |
-|---|---|
-| Z-1 | Tolerância de 10 segundos, reavaliada a cada volta. `smoke_processo.py:114-149` |
-| Z-2 | Falha com diagnóstico das threads. `smoke_processo.py:123-150` |
-| Z-3 | Zumbi com múltiplas threads continua vivo. `smoke_processo.py:107` |
-| Z-4 | Relógio monotônico e prazo fixo. `smoke_processo.py:141-148` |
-| Z-5 | Exceção original preservada. `smoke_processo.py:152-155` |
-
-**Linhas acrescentadas**
-
-- `app/core/tests/smoke_processo.py` — 29/30.
-- `app/core/tests/test_smoke_processo_prazo.py` — 89/90.
-- Produto — zero.
-
-**Cinco defeitos a plantar**
-
-| Mutante | Caso que o pega |
-|---|---|
-| Ignorar `ShdPnd` | (a) `test_smoke_processo_prazo.py:320` |
-| Suprimir a condição de todas as threads estarem terminando | (b), leitura ilegível e (e), linhas 325, 332 e 356 |
-| Renovar o prazo extra | (c), linha 344 |
-| Tratar desaparecimento da thread como erro | (d), linha 350 |
-| Substituir a exceção original pela da espera | (f), linha 362 |
-
-**RED:** caso (a) falhou na base e passou após a cura, em execução isolada da classe devido à ausência de `freezegun`. `test_smoke_processo_prazo.py:320` [nao verificado]
-
-Suíte, demais REDs e mutantes aguardam certificação pelo Code. [nao verificado] [nao verificado]
-
-_8997 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8998 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
