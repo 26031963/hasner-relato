@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 21:43** · publicado em **30/12/2026 21:42** (UTC-3)
+> Ultima resposta processada: **30/12/2026 21:46** · publicado em **30/12/2026 21:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 30/12 21:46 · sessao 4f0fd41098e4 · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 4 | proximo: dossie e RED no mesmo construtor | onde: CLAUDE.md:175 [nao verificado]
+
+- A fonte única respeita a LEI-AKITA e a troca do emoji cumpre a L10. CLAUDE.md:11; app/docs/LEIS-UI.md:121.
+- Observação 1. Conferir família igual à do corpo e tamanho das pílulas de 11 px, conforme x_2. O corpo tem 13 px. app/static/css/hasner-ponto.css:50.
+- Observação 2. O botão Painel Situacional também é compartilhado por Vincular e Painel Operacional. app/templates/colaboradores/vincular.html:27; app/templates/core/painel_operacional.html:139.
+- Observação 3. O selo de navegador deve cobrir as duas cascas. .claude/skills/front-ui/SKILL.md:16.
+- Observação 4. Registro dos dois avais no commit e aparência efetiva em produção [nao verificado]. Conferência feita pelos anexos colados. [nao verificado]
 
 ## 30/12 21:43 · sessao bbd07e33733b · ESMERIL-DA-FABRICA · construtor · origem=Code
 
@@ -839,23 +849,4 @@ Censo, referências dos testes, matriz de concorrência e orçamento parcial env
 - O teste que confere barra e legenda nos quatro números permanece. Já existe cenário positivo e outro com APK/PWA-A em zero, além do navegador para os dois botões iOS. `app/colaboradores/tests/test_situacional_um_montador.py:251-283,324-341`.
 - Conta pela geometria em acesso integral. Hoje 66 px dos quadros + 20 entre eles + 78 de gaps internos + 10×32 de base das pílulas + 6×48 de base dos atalhos + textos = 772 + textos = 1.866 pelo aval. Depois 66+20+66+8×28+6×48+26 (novo ícone Uniformes) = 690 + textos restantes. Resultado ≤1.784 px, já descontando só as bases dos dois zeros, portanto cabe em 1.826. Fonte `app/templates/core/_barra_gestao.html:63-68`, `app/static/css/hasner-ponto.css:535`, `app/colaboradores/views.py:2888-2925`. A largura exata dos textos e a distribuição da quebra em 1.366 ficam [não verificado]. O painel deve permitir `barra_quebra=True`, previsto no partial, para os quadros caberem na janela menor. `app/templates/core/_barra_gestao.html:63-67`, `app/templates/colaboradores/partials/painel_situacional.html:228`.
 
-## 30/12 21:33 · sessao f093f0bf082c · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 3 | proximo: dossie curto | onde: app/docs/CORTES.md:692
-
-(1) Conforme. A medida duplicada existe e a emenda ao O122 preserva a prova de igualdade. app/static/css/hasner-ponto.css:535, app/static/css/hasner-ui.css:1394.
-(2) Conforme. O censo pela regra atende ao CLAUDE.md:22.
-(3) Conforme. O corte emenda expressamente o quadro de Uniformes. app/docs/CORTES.md:3823.
-(4) Conforme. Os contadores e o filtro pela legenda permanecem. app/colaboradores/views.py:2904, app/templates/colaboradores/partials/painel_situacional.html:209.
-VEZ — Conforme à dependência entre obras. app/docs/CORTES.md:4303.
-TETO — Conforme, 60/120 e uma volta. CLAUDE.md:279.
-Proibido — Conforme aos limites do aval. CLAUDE.md:194.
-Pronto — Conforme ao RED, defeitos plantados, certificação e pouso. CLAUDE.md:175, app/docs/CORTES.md:4077.
-Altura, letra e folga — Nenhuma medida conflitante encontrada nas leis de UI. app/docs/LEIS-UI.md:12-201.
-Clique do Ronald — Não bloqueia este escopo, desde que base, seus includes, static/js e service worker não mudem. .claude/skills/front-ui/SKILL.md:15.
-
-Observação 1 — Incluir no censo Uniformes e Vincular. app/templates/colaboradores/uniformes/lista.html:6, app/templates/colaboradores/vincular.html:27.
-Observação 2 — O selo de front deve renderizar as duas cascas ou provar os respectivos includes. .claude/skills/front-ui/SKILL.md:16.
-Observação 3 — Aval lido pelo anexo textual fornecido. Arquivo avulso, print original e medidas de produção [nao verificado].
-
-_8969 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_8970 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
