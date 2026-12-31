@@ -31831,3 +31831,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 13:23 DECIDIDO PELA LEI-AKITA 6: bug provado no caminho da peça 1 se cura agora, em construtor_lugar5, até 3 linhas de tela e 4 de teste, dentro das 95 e 180 do aval das 08:28; a volta autorizada ainda não tinha fechado, a prova dela estava vermelha | contestável
 - 13:23 superado CENTRAL-DE-ACAO-LISTA-F5 verif_lugar4/r.rc (13:22 rc=9): leitura cancelada antes de começar; uma leitura só, no código final
 - 13:23 colhido VINCULAR-UI foto_gaveta3/r.rc (13:21 rc=0): fotos de antes e depois prontas
+- 13:27 colhido CENTRAL-DE-ACAO-LISTA-F5 r_lugar4/r.rc (13:27 rc=1): doze de treze verdes; o único vermelho é test_decisoes_restauram_retencao_e_marca, a causa já achada pela sonda; cura em construtor_lugar5
