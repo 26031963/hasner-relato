@@ -31595,3 +31595,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:35 colhido CENTRAL-DE-ACAO-LISTA-F5 r_ml2/r.rc (08:34 rc=1) -- conversa em 1 s: 15 de 15 defeitos pegos; três contratos vermelhos no código certo (teto de consultas folgado: 88 contra 1.238; teste da folha que recorta a função; regra do carimbo cru em fio.py)
 - 08:35 colhido VINCULAR-UI construtor_linha2/r.rc (08:34 rc=0) -- volta 2: uma linha de produto e três de teste; peça em 66 de 90 e 126 de 130; commit 7228fee379
 - 08:35 DESPACHO VINCULAR-UI: prova com nove defeitos na pista (r_linha2), fotos novas (foto_linha2), leitura -> Codex verificador (verif_linha)
+- 08:36 PUXADA CENTRAL-DE-ACAO-LISTA-F5 fatia 2 -> vaga livre: os três contratos que a prova acusou (teto de consultas, dublês do teste da folha, leitura do carimbo), teto 4 de produto e 20 de teste
+- 08:38 colhido VINCULAR-UI foto_linha2/r.rc (08:37 rc=0) -- quatro fotos da linha depois da volta 2, antes e depois, a 1920 e 1366
+- 08:38 colhido O280 r_f5/r.rc (08:38 rc=1) -- fatia 5: dez defeitos de dez pegos; 1.207 de 1.208 verdes; o caso da carga de créditos cria ausência sem quem registrou e cai no banco: conserto do teste vai na volta 1
+- 08:38 VINCULAR-UI peça 1: fotos conferidas a 1920 e 1366, uma barra só; a 1366 o nome corta cedo (sete letras) porque o painel fixo ocupa metade da tela: some com a gaveta da peça 3, e o AVISO da subida diz
+- 08:40 colhido VINCULAR-UI r_linha2/r.rc (08:39 rc=0) -- peça 1 provada: 780 testes verdes e nove defeitos de nove pegos, a segunda barra entre eles
