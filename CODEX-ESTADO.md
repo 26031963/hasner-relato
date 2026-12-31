@@ -1,7 +1,109 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 05:44** · publicado em **31/12/2026 05:43** (UTC-3)
+> Ultima resposta processada: **31/12/2026 05:47** · publicado em **31/12/2026 05:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 05:47 · sessao 4cb457a2d06b · PLANO-DE-ESCALAS-ETAPAS-3-E-4 · leitura · origem=Code
+
+RESUMO: achado | proximo: reduzir o item (5) à palavra pedida no aval | onde: app/escala/views.py:432
+
+## 1. MESMA CLASSE? sim.
+
+- **B1, x_1:** “A mensagem com esse número é entregue no `title` da linha.” `app/escala/views.py:169`, `app/templates/escala/_tipos_resultado.html:8`.
+- **B3, x_2:** “A volta introduziu uma consulta para contas não superusuárias com a permissão nativa de editar escalas.” `app/escala/views.py:432`, `app/colaboradores/mixins.py:360`.
+
+Os dois bloqueios nascem da mesma informação adicional. Sua exposição causou B1. A condição para escondê-la causou B3. Dispara o LAÇO por classe. `CLAUDE.md:222-226`.
+
+## 2. O aval
+
+O item (5) diz literalmente:
+
+> (5) SEM NINGUEM DIZ O PORQUE. Onde hoje o Excluir so some, a linha diz numa palavra: tem historico, tem filhas, e raiz, do sistema, ou em uso em outro posto ou data, pelas mesmas cinco travas que excluir_tipo_escala ja confere, app/escala/views.py. O Excluir segue como hoje, um por vez, com a confirmacao da casa.
+
+`app/docs/CORTES.md:4134`.
+
+**Sim, retirar o `title` cumpre integralmente o item (5).** Os `title` exigidos pelo item (6) são os da legenda e do lápis. `app/docs/CORTES.md:4135`.
+
+## 3. Hipótese de redução
+
+**Resolve os dois bloqueios pelo código.**
+
+- Retirar a importação global de `tem_acao` e `pode_editar`. `app/escala/views.py:16`, `:432`.
+- Atribuir `tipo.trava_exclusao = _trava_exclusao(tipo)[0]`. `app/escala/views.py:433-435`.
+- No template, usar `{% if not n %}{% if f.trava_exclusao %}` para mostrar a palavra ou a lixeira. Essa alteração é indispensável porque a palavra vazia representa uma escala excluível. `app/escala/views.py:175`, `app/templates/escala/_tipos_resultado.html:8-10`.
+- Preservar as cinco travas, suas frases, sua ordem e a recusa da ação. `app/escala/views.py:164-175`, `:542-554`.
+
+A projeção das consultas é:
+
+| Conta | Antes página/fragmento | x_5 depois | Após redução |
+|---|---:|---:|---:|
+| Admin | 15/8 | 15/8 | 15/8 |
+| DP | 23/14 | 23/14 | 23/14 |
+| Supervisão | 21/14 | 22/15 | 21/14 |
+| Supervisor de posto | 24/18 | 25/19 | 24/18 |
+
+Fonte `x_5_medida_consultas.txt:2-18`. A projeção decorre da retirada da chamada em `app/escala/views.py:432` e do caminho em `app/colaboradores/mixins.py:150`, `:197`, `:360`. A medição após a redução está [nao verificado].
+
+Pelo código, nenhuma das quatro contas fica com consulta adicional atribuível a B3.
+
+Nenhuma informação da tela anterior descrita pelo aval se perde. Os editores deixam de receber a frase adicional introduzida nesta obra, cuja versão integral continua disponível na recusa do Excluir. `app/docs/CORTES.md:4134`, `app/escala/views.py:547-549`. A tela efetivamente renderizada em produção está [nao verificado].
+
+## 4. Conta
+
+Linhas da redução sobre a cópia atual:
+
+| Arquivo | Entram | Saem |
+|---|---:|---:|
+| `app/escala/views.py:16,432-435` | 2 | 4 |
+| `app/templates/escala/_tipos_resultado.html:8` | 1 | 1 |
+| `app/escala/tests/test_o122_etapa3_barra_e_lista.py:81-96` | 7 | 7 |
+
+Produto com redução líquida de duas linhas. Mesmo contabilizando conservadoramente as três entradas contra as 158 informadas, fica em **161/170**. O teste novo mantém **220/220**, pela troca de sete linhas por sete. A recontagem acumulada contra a base Git está [nao verificado]. [nao verificado]
+
+**Preservação da prova da recusa**, no teste de etapa 3. [nao verificado]
+
+- Linha 81: ampliar cada par `(tipo, palavra)` para `(tipo, palavra, frase_esperada)`, com as cinco frases literais de `app/escala/views.py:164-174`.
+- Linha 83: afirmar conjuntamente o status 302, a igualdade da mensagem real com `frase_esperada` e a existência do tipo após a tentativa de exclusão.
+- Linha 84: conferir a palavra no `span`, sem o `title`.
+- Linha 85: conservar a afirmação de ausência do endereço de exclusão.
+
+São três linhas substituídas por três. O teste continua provando a razão apresentada na lista e passa a fixar independentemente a mensagem da recusa real. `app/escala/tests/test_o122_etapa3_barra_e_lista.py:81-85`.
+
+## 5. Prova das consultas
+
+**Cabe no teto.**
+
+No mesmo teste: [nao verificado]
+
+- Linha 91: conceder ao supervisor as permissões nativas de visualizar e editar escalas.
+- Linha 94: colocar a leitura existente dentro de `with self.assertNumQueries(N):`.
+- Linhas 95-96: reunir numa afirmação de tupla o status 200, a presença da palavra e a ausência da frase com a contagem.
+
+Quatro linhas substituídas por quatro. A permissão nativa de edição é necessária para alcançar o ramo regressivo. `app/escala/tests/test_o122_etapa3_barra_e_lista.py:91-96`, `app/colaboradores/mixins.py:360-361`.
+
+O valor fixo de `N` deve ser medido na fixture, com a consulta excedente identificada. Seu valor está [nao verificado]. Os números de produção de x_5 pertencem às contas da sonda.
+
+A medida refeita na pista prova o requisito quantitativo para as quatro contas. O RED e o defeito plantado continuam exigidos pelo aval. `app/docs/CORTES.md:4143`, `:4146`, `CLAUDE.md:22-23`.
+
+## 6. Decisão
+
+**DECIDIDO PELA LEI CLAUDE.md:231-233,277-281: reduzir como no item 3 | contestavel.**
+
+ENTRADA-DE-OBRA (2) — impacto declarado de zero colaboradores, zero minutos e nenhuma competência. O corte autoriza expressamente a obra de tela apesar desse impacto. `app/docs/CORTES.md:4127`, `:4141`. Execução do caso de origem após a redução [nao verificado].
+
+Itens da redução, com seus defeitos a plantar:
+
+1. Mostrar somente a palavra — plantar novamente o `title` com a contagem global. `app/templates/escala/_tipos_resultado.html:8`.
+2. Preservar a lixeira quando a palavra estiver vazia — plantar a condição que a esconde nesse caso. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:817-819`.
+3. Fixar as cinco recusas reais — plantar alteração de frase, supressão de trava ou inversão da precedência. `app/escala/views.py:164-175`.
+4. Fixar o orçamento de consultas do supervisor — plantar novamente a chamada de `tem_acao` na lista. `app/escala/views.py:432`.
+5. Preservar a prova restaurada em B2 — plantar cálculo incorreto de afetados na busca vazia. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:1092-1101`.
+
+O pouso depende dos defeitos plantados, da nova medida de x_5, do caso de origem e da suíte verde. `app/docs/CORTES.md:4143-4146`, `CLAUDE.md:167-176`.
+
+A única volta já foi consumida. A redução cabe no escopo literal e no teto informado. `app/docs/CORTES.md:4144`, `CLAUDE.md:277-281`.
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 05:44 · sessao 98f5128d6d59 · PILULA-UMA-MEDIDA · verificador · origem=Code
 
@@ -1666,21 +1768,4 @@ LEI-AKITA: origem=`app/static/css/hasner-ponto.css:342`, testemunha=`app/templat
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 02:48 · sessao a2f8f74f0df1 · NUNCA-BATEU-NA-FOLHA · construtor · origem=Code
-
-RESUMO: achado | proximo: validar o censo na sessão | onde: app/folha/views_retrato.py:210
-
-N-1 aplicada. `emp` está livre como variável na função. [nao verificado]
-
-```diff
--    _linhas = marcar_c5(_linhas, [e.pk for e in _emps], _hoje)
-+    _linhas = marcar_c5(_linhas, [emp.pk for emp in _emps], _hoje)
-```
-
-- Diff conferido, somente uma linha alterada.
-- Mutante: restaurar `e` na linha 210, nome reconhecido pelo censo em `app/core/medida_turno_do_par.py:28`.
-- RED e suíte reservados à sessão. Resultado [nao verificado]. [nao verificado]
-
-Diff entregue sem commit. [nao verificado]
-
-_9097 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9098 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
