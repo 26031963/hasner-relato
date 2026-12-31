@@ -1,7 +1,264 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 05:37** · publicado em **31/12/2026 05:38** (UTC-3)
+> Ultima resposta processada: **31/12/2026 05:44** · publicado em **31/12/2026 05:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 05:44 · sessao 98f5128d6d59 · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 1 | proximo: certificar na pista | onde: app/core/tests/test_modelo_da_casa.py:125
+
+## 1. Os dois bloqueios de x_3
+
+**B1 — Curado por leitura do código.**
+
+- Saúde escondida: a paginação utiliza a última capacidade conhecida, inicialmente 20. Ao clicar em Saúde, a aba torna-se visível antes da nova medição. `app/templates/colaboradores/partials/painel_situacional.html:78-94,256`
+- Gaveta fechada durante a chegada: ao abrir, o código mostra a gaveta e recalcula a capacidade. `app/templates/colaboradores/partials/botao_painel_situacional.html:38-42`
+- Painel inicial fechado: `_pa_aplicar(true)` mostra o painel e recalcula a capacidade. `app/templates/core/dashboard2.html:6-14`
+
+**B2 — Curado por leitura do código.**
+
+Nas duas cascas, trocar a empresa dispara a busca do fragmento correspondente. A resposta substitui o conteúdo anterior e publica o novo total. Mesmo com `__pfWired` já instalado, o paginador lê o atributo do fragmento corrente. Assim, uma troca de 45 para 55 pessoas utiliza 55 enquanto houver lotes pendentes. `app/templates/colaboradores/partials/painel_situacional.html:150-153,163-188,218,276`, `app/colaboradores/views.py:3059-3076`
+
+Execução desses caminhos no navegador [nao verificado].
+
+## 2. Ordem da abertura
+
+| Situação | Resultado pela leitura |
+|---|---|
+| Função ainda ausente | A chamada é protegida por `if(window.__psPaginar)`. |
+| Função instalada, corpo vazio | O paginador retorna imediatamente se não encontrar `tab-saude`. |
+| Fragmento antigo presente | Pagina o conteúdo existente. A nova resposta reaplica os filtros e a paginação. |
+| Memória de abertura e busca | Continuam sendo executadas depois da repaginação. |
+
+Referências: `app/templates/colaboradores/partials/painel_situacional.html:125-127,218`, `app/templates/colaboradores/partials/botao_painel_situacional.html:38-42`, `app/templates/core/dashboard2.html:10-24`.
+
+Nenhum caminho normal de abertura apresentou quebra demonstrável nessas linhas.
+
+## 3. Preservação da página
+
+Com a mesma capacidade efetiva e o mesmo conjunto de pessoas, permanecem a página e a primeira pessoa exibida. O listener conserva `__psPage` e o paginador somente ajusta o índice aos limites existentes. `app/templates/colaboradores/partials/painel_situacional.html:112-143`
+
+Com mudança de capacidade, permanece o número da página, quando válido. Por exemplo, na página 2, reduzir a capacidade de 20 para 15 desloca a primeira pessoa da posição 21 para a 16. É coerente com a nova divisão das páginas. `app/templates/colaboradores/partials/painel_situacional.html:139-143`
+
+A prova de redimensionamento ocorre na primeira página. A preservação da primeira pessoa em páginas posteriores [nao verificado]. `app/core/tests/test_modelo_da_casa.py:126`
+
+## 4. Origem e unicidade do total
+
+- O fragmento principal contém `data-ps-total` incondicionalmente. A view fornece o total tanto pelo placar quanto pela soma viva. `app/templates/colaboradores/partials/painel_situacional.html:276`, `app/colaboradores/views.py:3044,3059,3076`
+- O endpoint dos lotes entrega linhas e a próxima sentinela. `app/templates/colaboradores/partials/_ps_lote.html:11-12`
+- A inicial utiliza seu próprio contêiner. As gavetas pertencem à Central, Vincular e Painel Operacional. Não encontrei uma composição dessas telas que produza dois `tab-saude` simultaneamente. `app/templates/core/dashboard2.html:97-102`, `app/templates/chamados/painel_gestao.html:111`, `app/templates/colaboradores/vincular.html:25`, `app/templates/core/painel_operacional.html:139`
+
+## 5. Conservação da prova anterior
+
+Comparação das afirmações de x_1 com a cópia atual.
+
+| Afirmação anterior | Conservada |
+|---|---|
+| Capacidade após Próxima igual à inicial | Sim, `n2 == n` |
+| Linha inicial e linha do lote com 28 px | Sim |
+| GPS com 20 px | Sim |
+| Mais pessoas por página que antes | Sim |
+| Rótulo inicial informando 30 de 45 | Sim |
+| Mesma primeira pessoa antes e depois do lote | Sim |
+| Rótulo final e página preservados | Sim |
+| Estado preservado com Saúde escondida | Sim |
+
+Todas as afirmações permanecem em `app/core/tests/test_modelo_da_casa.py:128-129`.
+
+**Fila 1 — Perda de um cenário da prova anterior.** O lote agora chega exclusivamente com Saúde escondida. A chegada com Saúde à vista deixou de ter uma prova específica de navegador. Os testes estruturais continuam verificando o listener, e a leitura do código confirma seu caminho visível. Classifico como lacuna de cobertura, pois não foi demonstrada regressão de produto nem descumprimento de uma exigência literal do aval sobre os dois estados da aba. `app/core/tests/test_modelo_da_casa.py:125`, `app/colaboradores/tests/test_selo_lotes_x_paginador.py:69-77`, `app/templates/colaboradores/partials/painel_situacional.html:112-123`
+
+## 6. Proibido e Pronto
+
+### Proibido
+
+| Cláusula do aval | Conferência |
+|---|---|
+| Desenho novo | As mudanças correspondem às peças autorizadas. `app/templates/ponto/ausencias.html:31-68`, `app/templates/colaboradores/partials/painel_situacional.html:231-301` |
+| Número, filtro, ordem, endereço, texto ou direito | Preservados nos caminhos examinados. `app/ponto/views.py:2363-2378`, `app/colaboradores/views.py:2937-3060` |
+| Botão PDF, menu do alto, aplicativo do colab, motor ou migration | Fora das alterações apresentadas em x_2. Conferência independente do diff integral [nao verificado]. |
+| Aparência de outra tela | As classes novas atendem às três telas e à gaveta autorizada. A regra existente de `.hx-table` conserva suas propriedades. `app/static/css/hasner-ponto.css:342-348,427-469` |
+
+### Pronto
+
+| Entrega | Situação |
+|---|---|
+| Caso de origem a 1920 e 1366 | Provas escritas nas duas larguras. `app/core/tests/test_modelo_da_casa.py:64-87,117-130` |
+| Tab e Enter pelos sete contadores | Entregue, incluindo conferência de destino e número. `app/core/tests/test_modelo_da_casa.py:96-104` |
+| Barra das demais telas byte a byte | Retrato preservado no diff fornecido e prova adicional da opção de link. `app/colaboradores/tests/test_o122_etapa0_barra_e_a_mesma.py:522-535`, `app/core/tests/test_modelo_da_casa.py:142-150` |
+| Dois testes antigos de Ausências | Alterações restritas à localização dos contadores. `app/core/tests/test_smoke_clique_ausencia_efeito.py:48-50`, `app/ponto/tests/test_ausencia_efeito_pelo_estado.py:42,57` |
+
+A L13 está registrada, com lista vazia e guarda no navegador. O registro do item (6) foi entregue em x_5. `app/docs/LEIS-UI.md:216-227`, `app/core/tests/test_modelo_da_casa.py:89-94`, `app/templates/base.html:129-269`
+
+Fora das pendências excluídas pelo pedido, resta comprovar a subida prévia da fatia da Central e a separação dos commits exigida pelo aval. A entrega x_6 declara a segunda volta sem commit. Histórico e cumprimento da precedência [nao verificado]. [nao verificado]
+
+## 7. Teto
+
+Recontagem das linhas acrescentadas em x_2.
+
+| Produto | Linhas |
+|---|---:|
+| View de Ausências | 19 |
+| CSS | 17 |
+| Central | 8 |
+| Linha do Painel | 10 |
+| Painel Situacional | 26 |
+| Gaveta | 1 |
+| Barra comum | 3 |
+| Página inicial | 2 |
+| Template de Ausências | 8 |
+| **Total** | **94** |
+
+A conta de produto confere com os hunks de x_2, inclusive as chamadas novas em `app/templates/colaboradores/partials/painel_situacional.html:256`, `app/templates/colaboradores/partials/botao_painel_situacional.html:40` e `app/templates/core/dashboard2.html:10`.
+
+- **Testes:** 154 + 1 + 3 + 2 = **160**. `app/core/tests/test_modelo_da_casa.py:154`, `app/colaboradores/tests/test_selo_lotes_x_paginador.py:66`, `app/core/tests/test_smoke_clique_ausencia_efeito.py:48-50`, `app/ponto/tests/test_ausencia_efeito_pelo_estado.py:42,57`
+- **Lei:** 13 linhas. `app/docs/LEIS-UI.md:215-227`
+
+Restam seis linhas de produto e zero de teste perante o teto de x_4. A confirmação por `git diff --numstat` está [nao verificado], pois a cópia não possui metadados Git acessíveis. [nao verificado]
+
+PERGUNTAS DE LEI: 0
+
+## 31/12 05:42 · sessao 9c27c0e12d68 · PLANO-DE-ESCALAS-ETAPAS-3-E-4 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 0 | proximo: levar o custo de E-1 ao dono após a medida na pista | onde: app/escala/views.py:432
+
+## Bloqueio
+
+**B3 — A volta introduziu uma consulta para contas não superusuárias com a permissão nativa de editar escalas.**
+
+`tem_acao` chama `recortado_por_posto`, que chama `get_perfil`. Este consulta os setores novamente, sem reutilizar o cache de `competencias_do_user`. A consulta adicional é demonstrável pelo código e contraria a condição de E-1, que exigia a verificação sem consulta nova. `app/escala/views.py:432`, `app/colaboradores/mixins.py:120`, `:137`, `:151`, `:197`, `:360`, `CLAUDE.md:167`.
+
+O saldo total de consultas contra a versão em produção permanece [nao verificado]. A pendência da medição está fora da contagem de bloqueios.
+
+## 1. B1 — Curado
+
+- Página inteira e fragmento recebem a palavra da trava, com a frase completa reservada a quem pode editar. `app/escala/views.py:432`, `:435`, `:487`, `app/templates/escala/_tipos_resultado.html:8`.
+- Os contadores de pessoas e afetados continuam sujeitos ao recorte do supervisor. `app/escala/views.py:243`, `:256`, `:289`, `:336`, `:421`.
+- O número de filhas vem do catálogo visível. `app/escala/escopo.py:18`, `app/escala/views.py:380`.
+- O JSON devolve somente as pessoas visíveis e seu total. `app/escala/views.py:505`, `:515`.
+- A expressão pedida pelo item 5 do aval permanece. O editor recebe a mesma frase produzida pela função que decide a recusa. `app/docs/CORTES.md:4134`, `app/escala/views.py:164`, `:435`, `:547`.
+
+## 2. B2 — Curado
+
+A afirmação sobre `afetados_carga` voltou a ser incondicional, inclusive com `ids=[]`. O teste captura a instância do catálogo entregue à última chamada de `_contar_afetados`, antes de pedir o segundo fragmento. É a instância usada pela própria resposta examinada. `app/escala/views.py:336`, `:418`, `:454`, `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:1092`, `:1095`, `:1098`, `:1101`.
+
+## 3. Afirmações juntadas na volta
+
+Conferidas individualmente contra x_1.
+
+| Trecho | Resultado |
+|---|---|
+| Ausência de opacidade nas duas linhas e da caixa antiga | 3 afirmações preservadas. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:361` |
+| Busca de Lia e painel explícito | 2 preservadas. Mesmo arquivo, `:375` |
+| Pessoas na lista, pessoas no painel e existência do painel | 3 preservadas. Mesmo arquivo, `:409` |
+| Busca por horário, dois contadores e ausência da noturna | 3 preservadas. Mesmo arquivo, `:449` |
+| Destaque, presença do contador e seu valor | 3 preservadas. Mesmo arquivo, `:706` |
+| Afetados também na busca vazia | Afirmação restaurada. Mesmo arquivo, `:1101` |
+| Caso de origem, mãe contextual e números | 4 preservadas. `app/escala/tests/test_o122_etapa3_barra_e_lista.py:28`, `:29` |
+| Supervisor, lista e JSON | 2 preservadas, com a verificação da exposição corrigida. Mesmo arquivo, `:93`, `:95`, `:96` |
+| Criar, editar e copiar | Endereço, destaque e contador preservados para as três ações. Mesmo arquivo, `:99`, `:112` |
+
+A sequência de `confere` está correta. Cada ação é seguida imediatamente da leitura da página de retorno, antes da ação seguinte. As duas novas expressões regulares verificam a faixa dessa resposta. `app/escala/tests/test_o122_etapa3_barra_e_lista.py:101`, `:103`, `:104`, `:106`, `:112`.
+
+A chave estrutural foi transferida com seu motivo original para `_referencias_exclusao`. `app/escala/tests/test_semselo5_ativo_nao_responde_por_dia.py:145`.
+
+## 4. Faixa da mensagem
+
+Com as etiquetas padrão do Django, os pares decorrentes de `resposta_acao` são os seguintes. `app/core/respostas.py:25`, `:161`, `:184`.
+
+| Tipo | `m.tags` | Faixa |
+|---|---|---|
+| Sucesso | `sucesso success` | Verde | [nao verificado]
+| Erro | `erro error` | Vermelha |
+| Aviso | `aviso warning` | Vermelha |
+| Informação | `info info` | Vermelha |
+
+O wizard, a cópia e o Excluir usam `ok=True` para sucesso e `ok=False` para recusa. O aviso de carga anexado à mensagem de uma gravação bem-sucedida conserva o tipo sucesso. `app/escala/views_wizard.py:135`, `:159`, `app/escala/views.py:536`, `:538`, `:549`, `:553`.
+
+A condição nova pinta corretamente esses tipos. `app/templates/escala/tipos_lista.html:66`.
+
+## 5. Foco HTMX — Correto
+
+A biblioteca guarda o elemento ativo antes de executar a troca.
+
+```js
+var e=document.activeElement;
+```
+
+Dentro de `je`, processa as trocas por fora antes da principal.
+
+```js
+Ce(r,o,i);o=Be(r,o,a);Re(o);return Fe(e,r,t,o,i)
+```
+
+Depois de `je`, procura no documento inteiro o id do elemento removido e restaura seu foco.
+
+```js
+if(t.elt&&!se(t.elt)&&ee(t.elt,"id")){
+  var i=document.getElementById(ee(t.elt,"id"));
+  // ...
+  i.focus(a)
+}
+```
+
+Os três trechos estão em `app/static/js/htmx-1.9.10.min.js:1`. A barra chega por `hx-swap-oob` e as pílulas conservam seus ids. `app/templates/escala/_tipos_resultado.html:3`, `app/escala/views.py:399`.
+
+O teste de navegador conserva as afirmações de foco no clique, Enter e Espaço. `app/escala/tests/test_o122_etapa3_barra_e_lista.py:126`, `:133`.
+
+## 6. Custo do RBAC
+
+| Conta | Custo da chamada acrescentada |
+|---|---|
+| Superusuário | Retorno imediato. `app/colaboradores/mixins.py:355` |
+| Conta somente com leitura | Sem nova consulta de perfil por esse ramo. Mesmo arquivo, `:359`, `:360` |
+| Editor não superusuário | Nova leitura dos setores. Mesmo arquivo, `:120`, `:151`, `:360` |
+| Supervisor com permissão nativa de edição | Nova leitura dos setores, seguida da retirada da permissão. Mesmo arquivo, `:360`, `:361` |
+
+O teste de orçamento existente utiliza superusuário e contabiliza tabelas de dados da escala. Portanto, ele não cobre esse custo específico. `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:143`, `:837`, `:850`.
+
+## 7. Regressões
+
+Além do custo de RBAC, nenhuma regressão nova identificada na releitura de x_2.
+
+- Barra, filtros cumulativos e retorno dos contadores pelo mesmo universo preservados. `app/escala/views.py:289`, `:343`, `:392`.
+- Abertura em Em uso, mãe contextual e busca explícita preservadas. `app/escala/views.py:116`, `:380`, `:425`.
+- Retorno marcado de criar, editar e copiar preservado. `app/escala/views.py:431`, `:521`, `:536`, `app/escala/views_wizard.py:159`.
+- SVGs e ajudas presentes. `app/templates/escala/_tipos_resultado.html:25`, `:53`, `:62`, `app/templates/escala/tipos_lista.html:10`, `app/escala/views.py:405`.
+
+## 8. Proibido, Pronto e teto
+
+### Proibido
+
+| Exigência | Conferência |
+|---|---|
+| Alterar escalas por programa | Nenhuma operação adicional em x_2. `app/escala/views.py:412`, `:535`, `:552` |
+| Wizard e cópia limitados à volta | Cumprido. `app/escala/views_wizard.py:159`, `app/escala/views.py:536` |
+| Preservar recusas do Excluir | Cumprido, inclusive ordem e frases. `app/escala/views.py:164`, `:547` |
+| Preservar recorte por posto | Cumprido após a cura de B1. `app/escala/escopo.py:8`, `app/escala/views.py:435` |
+| Preservar conta de pessoas | Cumprido. `app/escala/views.py:252`, `:352` |
+| Migration, ponto, folha e motor | Ausentes do diff de produto x_2. |
+| Consulta por pessoa ou escala dentro de laço | Nenhuma introduzida. `app/escala/views.py:156`, `:387`, `:418`, `:432` |
+
+### Pronto
+
+- Caso de origem e três larguras cobertos pelo teste. `app/escala/tests/test_o122_etapa3_barra_e_lista.py:114`, `:148`. Execução e fotos informadas pelo solicitante [nao verificado].
+- Contadores cumulativos e soma dos modelos conferidos pelo leitor comum. `app/escala/views.py:343`, `:396`.
+- Supervisor limitado ao próprio recorte. `app/escala/views.py:243`, `:256`.
+- Consultas totais antes e depois [nao verificado]. Aplica-se o achado B3.
+- Aviso de produção ao Ronald [nao verificado].
+- Os dois trabalhos destinados somente a registro constam no backlog. `app/docs/BACKLOG.md:3034`, `:3035`.
+
+### Teto
+
+| Categoria | Linhas que entram | Limite |
+|---|---:|---:|
+| Produto, recontado em x_2 | 158 | 170 |
+| Testes, declarado em x_6 | 220 [nao verificado] | 220 | [nao verificado]
+
+O produto confere pela soma das adições dos cinco arquivos do diff. A conferência independente das adições acumuladas de teste ficou impossibilitada pela ausência dos metadados Git na cópia. Limites em `app/docs/CORTES.md:4144`.
+
+Pista, mutantes e suíte inteira permanecem [nao verificado], conforme as pendências expressamente excluídas desta leitura. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 05:37 · sessao 6b7e5cceeff8 · PILULA-UMA-MEDIDA · construtor · origem=Code
 
@@ -1426,220 +1683,4 @@ N-1 aplicada. `emp` está livre como variável na função. [nao verificado]
 
 Diff entregue sem commit. [nao verificado]
 
-## 31/12 02:25 · sessao cdc80627ac92 · PILULA-UMA-MEDIDA · leitura · origem=Code
-
-RESUMO: bloqueia 2 | proximo: B1 B devolver ao dono pela volta esgotada; B2 B completar a prova sem nova construção; B3 A registrar na fila | onde: app/templates/core/config/contas_setores.html:45
-
-## 1. MESMA CLASSE? SIM.
-
-| Classe | Primeiro laudo | Segundo laudo |
-|---|---|---|
-| Forma | “Mudança de forma.” `x_2_leitura_1.md:5` | “Mudança de forma — parcialmente curado.” `x_1_leitura_2.md:5` |
-| Medida | “testemunha em janela diferente da origem.” `x_2_leitura_1.md:7` | “Janela errada — curado na origem da janela.” `x_1_leitura_2.md:9` |
-| Guarda | “guarda incompleta.” `x_2_leitura_1.md:9` | “Guarda incompleta — parcialmente curado.” `x_1_leitura_2.md:11` |
-
-Dispara o LACO por CLASSE, mesmo com a queda de cinco para três bloqueios e a mudança do arquivo indicado no resumo. A lei diz “sim = mesmo rito antes de qualquer construtor novo, mesmo com arquivo diferente”. `CLAUDE.md:222-226`
-
-O impacto declarado pelo dono é de **0 colabs, 0 minutos, nenhuma competência**, com mudança de aparência expressamente solicitada. A medição independente do impacto em produção permanece [nao verificado]. `x_3_avais.txt:3`, `x_3_avais.txt:10`
-
-## 2. B1 — Contas e setores
-
-**(a) Folga lateral: autorizada.** O item (1) manda literalmente “folga lateral de 10 px”. A passagem de 12 para 10 px cumpre a medida única. A exceção do item (2) preserva o comportamento dos textos que precisam quebrar linha. `x_3_avais.txt:5-6`, `x_6_trechos.txt:2`, `app/static/css/hasner-ponto.css:538`
-
-**(b) Gaveta de módulo: autorizada.** Bloqueada e Acesso integral são pílulas comuns naquele contexto. Estavam fora do seletor da exceção anterior e recebem a medida geral. Em largura insuficiente, continuam podendo quebrar linha e crescer pela regra central. `x_6_trechos.txt:6`, `app/templates/core/config/_contas_setores_modulo.html:4`, `:30-31`, `app/static/css/hasner-ponto.css:538`
-
-**(c) Aviso superior: há mudança de alinhamento.** A regra nova acrescenta `align-items:center` ao aviso, que já era `inline-flex` com altura mínima de 30 px. `app/templates/core/config/contas_setores.html:45`, `app/static/css/hasner-ponto.css:538`
-
-- Uma linha de 11 px com `line-height:1.3` ocupa 14,3 px. Descontada a borda, a centralização pode deslocar verticalmente a linha em aproximadamente 6,85 px.
-- Duas linhas ocupam 28,6 px. A altura automática absorve o conteúdo e praticamente elimina a diferença de alinhamento.
-
-São consequências calculadas das declarações CSS. A diferença efetivamente renderizada permanece [nao verificado]. `x_6_trechos.txt:2-8`, `app/templates/core/config/contas_setores.html:45`
-
-**Decisão B1 — B, restrito ao alinhamento do aviso.** O aval determinou que aquele texto “segue como esta”. A L12 também determina “Obra que nao pediu mudanca de aparencia nao muda letra, tamanho nem cor”. A preservação específica do aviso prevalece nesse ponto. `x_3_avais.txt:6`, `app/docs/LEIS-UI.md:203-206`
-
-Cura mínima proposta:
-
-- `app/templates/core/config/contas_setores.html:45` — acrescentar `align-items:stretch;` ao estilo existente. Uma linha de produto substituída.
-- `app/core/tests/test_pilula_uma_medida.py:23` — acrescentar a mesma declaração ao literal `EXCECAO_AVISO`. Uma linha de teste substituída.
-
-A cura exige nova volta, portanto depende do dono. `x_3_avais.txt:13`
-
-## 3. B2 — Medida a 1.900 px
-
-A conta fornecida é consistente:
-
-| Medida | Resultado |
-|---|---:|
-| Razão antes da obra, dono/máquina | 1.866 / 2.002 = 0,9321 |
-| Estimativa depois, na tela do dono | 1.826 × 0,9321 ≈ 1.702 px |
-| Espaço disponível na tela do dono | 1.826 px |
-| Folga estimada | 124 px |
-| Folga medida com Liberation Sans na máquina | 119 px |
-| Déficit medido com a pilha original na máquina | 5 px |
-
-Fonte: `x_5_medida.txt:2-11`.
-
-A substituição tipográfica está declarada expressamente no teste. Ela produz uma aproximação coerente com a medida do dono. A alegação de ocultação do verificador fica afastada por essa transparência e pela conta apresentada. `app/core/tests/test_pilula_uma_medida.py:109`, `x_5_medida.txt:11`
-
-**A tela do dono depois da obra ainda está [nao verificado].** A proporção obtida antes da obra estima o resultado depois dela. A confirmação com Segoe UI e a geometria efetiva exige sua própria medição. `x_5_medida.txt:11`
-
-**Decisão B2 — B, exclusivamente de certificação.** O aval exige “o caso de origem no navegador”. A LEI-AKITA estabelece que o caso de origem é “portao ate o pouso”, e o PRINCÍPIO determina “Duvida bloqueia”. `x_3_avais.txt:15`, `CLAUDE.md:46-49`, `CLAUDE.md:171` [nao verificado]
-
-Cura mínima: repetir a medição do anexo `x_5_medida.txt:6-9` em navegador com Segoe UI, usando a pilha original da aplicação. Conferir as 14 peças, três quadros, 26 px e uma fileira a 1.900 px. A 1.366 px, conferir a integridade das peças. **Zero linhas de produto e zero de teste.** As condições já estão escritas no instrumento. `app/core/tests/test_pilula_uma_medida.py:110-118`
-
-Cabe sem nova volta de construção. Se a medição falhar, o achado volta ao dono pelo teto consumido. `x_3_avais.txt:13`
-
-## 4. B3 — Guarda de medida
-
-As três limitações apontadas são reais por inspeção do teste. [nao verificado]
-
-| Forma | O que existe na cópia |
-|---|---|
-| Seletor pelo ID | Os IDs das pílulas existem. A Central os usa para atualizar `aria-pressed`. Não localizei regra de medida própria pelos IDs pesquisados. `app/templates/chamados/painel_gestao.html:46-51`, `:443` |
-| `style.cssText` | Existe, inclusive na criação de botões de busca e no painel de popover. Nos sítios encontrados, as atribuições dizem respeito a outros elementos. `app/templates/chamados/form_abertura.html:285`, `app/static/js/popover-acao.js:120`, `:156` |
-| Variável arbitrária | A Resolver obtém a pílula pela variável `pilula` e atualiza número, texto e atributos. No trecho examinado, não escreve medida. `app/templates/chamados/partials/_js_resolver.html:408-440` |
-
-A busca foi feita em `app/templates` e `app/static`. A ausência semântica exaustiva em todos os caminhos de execução permanece [nao verificado].
-
-A guarda entregue examina estilos inline, descendentes, regras CSS e atribuições JavaScript, além de conferir a existência da regra única. As cinco limitações do primeiro laudo receberam tratamento na volta. `app/core/tests/test_pilula_uma_medida.py:17-66`, `x_4_so_a_volta.patch:5-58`
-
-**Decisão B3 — A, fila da mesma obra.** O aval pede literalmente “um teste que fica vermelho se alguem escrever de novo medida propria numa pilula ou num atalho”. Existe essa guarda, com cobertura das formas examinadas na primeira volta. O alcance sobre expressões JavaScript arbitrárias permanece limitado. `x_3_avais.txt:15`, `app/core/tests/test_pilula_uma_medida.py:37-66`
-
-O PRINCÍPIO dispõe que “Reproducao so em memoria, com ausencia de produtor nas portas de producao pertinentes demonstrada, segue o destino do saldo”. As três novas escritas são mutações propostas, sem ocorrência identificada como medida própria de pílula na cópia. A execução dessas mutações permanece [nao verificado]. `CLAUDE.md:170-171`, `x_1_leitura_2.md:56-65`
-
-## 5. Aplicação do PRINCÍPIO
-
-A lei determina literalmente:
-
-> “Bloqueia o achado que grava dinheiro errado, mexe em competencia exportada, corrompe ou mistura dado em silencio ou nao tem volta. Bloqueiam a regressao criada pela volta, o bug provado no caminho da fatia e a entrega obrigatoria ou o PRONTO da fatia nao cumpridos”.
-
-`CLAUDE.md:166-168`
-
-| Causa de bloqueio | B1 | B2 | B3 |
-|---|---|---|---|
-| Dinheiro errado, exportada, corrupção silenciosa | Não demonstrada | Não demonstrada | Não demonstrada |
-| Regressão criada pela própria volta | Não | Não demonstrada | Não demonstrada |
-| Bug provado por porta de produção ou dado real | [nao verificado] | [nao verificado] na tela do dono | [nao verificado] |
-| Entrega obrigatória ou PRONTO pendente | Sim, alinhamento | Sim, certificação | Limitação residual da guarda |
-
-Fundamentos: `x_3_avais.txt:3-15`, `x_4_so_a_volta.patch`, `x_5_medida.txt:6-11`, `app/core/tests/test_pilula_uma_medida.py:37-66`.
-
-## 6. Decisão e teto
-
-**DECIDIDO PELA LEI CLAUDE.md 7b — B1 B, B2 B, B3 A | contestável.**
-
-O teto dos três avais soma 95 linhas de produto e 175 de teste. Com a contagem informada de 62 e 175, há saldo de 33 linhas de produto e zero de teste. A contagem independente permanece [nao verificado]. `x_3_avais.txt:13`, `:27`, `:40` [nao verificado]
-
-O aval diz “Estourou, volta a mim”. O LACO também determina que, com o teto esgotado, se decide “so entre reduzir ao que cabe no teto ou encerrar pela saida do item (3) da ENTRADA-DE-OBRA”. `CLAUDE.md:231-233`, `x_3_avais.txt:13`
-
-- **B1:** devolver ao dono a cura de uma linha de produto e uma de teste. A volta está consumida. [nao verificado]
-- **B2:** completar a prova do caso de origem, sem alteração de código.
-- **B3:** registrar o saldo da guarda, sem abrir outra volta.
-
-A autorização de nova volta é decisão de escopo e teto. A lei que rege os achados está escrita. `CLAUDE.md:201-207`, `:278-282`
-
-PERGUNTAS DE LEI: 0
-
-## 31/12 02:13 · sessao db683add316a · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 2 | proximo: devolver os tres bloqueios a sessao, com a volta unica ja utilizada | onde: app/templates/core/config/contas_setores.html:20
-
-## Os cinco bloqueios anteriores
-
-1. **Mudança de forma — parcialmente curado.** A gaveta da conta recuperou a disposição inline, mas a exceção ainda deixa diferenças de aparência e não alcança a gaveta de módulo. Continua como bloqueio B1. `app/templates/core/config/contas_setores.html:20`
-
-   A leitura da sessão sobre Limpar e Mensagens está **correta**. O primeiro aval manda literalmente: “pilula e atalho com 26 px de altura”. A disposição flexível permite cumprir a altura, mantendo os elementos e suas ações. `x_2_avais.txt:5`, `app/templates/colaboradores/partials/_vinculo_barra.html:3`, `app/templates/chamados/painel_gestao.html:46`
-
-2. **Janela errada — curado na origem da janela.** A prova passou a usar o Dashboard verdadeiro. Entretanto, a substituição da fonte esconde o descumprimento do caso de origem. Continua como bloqueio B2. `app/core/tests/test_pilula_uma_medida.py:102`, `:109`
-
-3. **Guarda incompleta — parcialmente curado.** Os cinco exemplos anteriores foram contemplados. Ainda existem três formas corriqueiras de escrever medidas próprias sem acusação. Continua como bloqueio B3. `app/core/tests/test_pilula_uma_medida.py:17`, `:29`, `:51`, `:54`
-
-4. **Letra do Situacional — curado.** A prova inclui o painel aberto e exige pílulas e atalhos visíveis, com família, tamanho e peso conferidos. `app/core/tests/test_pilula_uma_medida.py:139`, `:145`, `:149`
-
-5. **Emoji no título — retirado o bloqueio.** A leitura da sessão está correta. O trecho literal é “A janela que ele abre nao muda.” Está no segundo aval, item (3). O botão recebeu SVG e o título conservou seu conteúdo. `x_2_avais.txt:25`, `app/templates/colaboradores/partials/botao_painel_situacional.html:4`, `:26`
-
-## 1. Gaveta de Contas — B1
-
-A volta recuperou parte do desenho anterior.
-
-| Propriedade | Resultado |
-|---|---|
-| Disposição e altura da pílula da conta | Recuperadas por `display:inline;min-height:0;height:auto`. `contas_setores.html:20` |
-| Quebra de linha | As regras anteriores de quebra continuam presentes. `contas_setores.html:19` |
-| Folga lateral | Continua alterada de 12 para 10 px pela regra geral. `app/static/css/hasner-ponto.css:538`, `x_1_diff.patch`, alteração da antiga regra `.hx-stat` |
-| Botão dentro da praça | Recupera o fluxo interno anterior. Suas medidas próprias continuam em `.hx-btn-sm`. `app/templates/core/config/_contas_setores_conta.html:21`, `app/static/css/hasner-ponto.css:398` |
-
-Há uma omissão adicional. A gaveta de **módulo** possui pílulas Bloqueada e Acesso integral dentro de `data-modulo-corpo`. A exceção exige `data-conta-corpo`. Portanto, essas pílulas continuam recebendo `inline-flex` e altura mínima de 26 px. `app/templates/core/config/_contas_setores_modulo.html:4`, `:30`, `app/templates/core/config/contas_setores.html:20`
-
-O aviso superior conserva os 30 px mínimos, a cor e a borda. Recebe, porém, a nova folga lateral e o alinhamento vertical central da regra geral. `app/templates/core/config/contas_setores.html:45`, `app/static/css/hasner-ponto.css:538`
-
-**Bloqueia B1:** a preservação determinada para os textos da gaveta e do aviso permanece incompleta. `x_2_avais.txt:6`
-
-## 2. Medida a 1.900 px — B2
-
-| Fonte da prova | Janela | Pede | Cabe | Faltam | Fileiras |
-|---|---:|---:|---:|---:|---:|
-| Pilha da casa | 1900 | 1826 | 1821 | 5 | 2 |
-| Liberation Sans | 1900 | 1702 | 1821 | 0 | 1 |
-| Pilha da casa | 1366 | 1826 | 1287 | 539 | 2 |
-| Liberation Sans | 1366 | 1702 | 1287 | 415 | 2 |
-
-Fonte: `x_6_medida.txt:1-4`.
-
-A substituição vale exclusivamente para `test_fileira_e_caixas`, nas três combinações de rota e largura. Ela reduz em 124 px a largura necessária medida a 1900. `app/core/tests/test_pilula_uma_medida.py:106`, `:109`, `x_6_medida.txt:1`, `:3`
-
-A equivalência entre Liberation Sans e Segoe UI permanece [nao verificado].
-
-O `fetch` fingido devolve HTML efetivamente renderizado pela rota Django, com contadores preparados pelo teste. O Dashboard usa sua própria rotina de abertura, seu contêiner e seu CSS. A geometria medida é a da tela real, com dados controlados e fonte substituída. `app/core/tests/test_pilula_uma_medida.py:96`, `:102`, `app/templates/core/dashboard2.html:13`, `:48`, `:94`
-
-**Bloqueia B2:** o dado fornecido demonstra duas fileiras com a pilha tipográfica da aplicação na máquina de prova. A fonte substituta permite passar na asserção de uma fileira ocultando essa diferença. O resultado com Segoe UI instalada permanece [nao verificado]. `app/core/tests/test_pilula_uma_medida.py:116`, `x_6_medida.txt:1`, `:3`
-
-## 3. Guarda — B3
-
-Três defeitos ainda passariam, por inspeção estática:
-
-| Escrita | Por que passa |
-|---|---|
-| `#pilula-mensagens{padding:0 20px}` | O identificador existente não consta da expressão `CLASSES`. `app/templates/chamados/painel_gestao.html:46`, `app/core/tests/test_pilula_uma_medida.py:17`, `:51` |
-| `document.querySelector('.hx-stat').style.cssText += ';padding:0 20px'` | A busca de atribuições JavaScript não contempla `cssText`. `app/core/tests/test_pilula_uma_medida.py:54` |
-| `pilula.style.padding = '0 20px'` durante a atualização da Resolver | A identificação da peça depende de uma classe literal nos 240 caracteres anteriores. A Resolver já trabalha com uma variável `pilula` obtida por atributo de dados. `app/templates/chamados/partials/_js_resolver.html:408`, `:423`, `app/core/tests/test_pilula_uma_medida.py:55` |
-
-São formas plausíveis no cotidiano da casa. A Central já usa identificadores individuais, a Resolver manipula suas pílulas por variáveis e há atribuições `style.cssText` em código existente. `app/templates/chamados/painel_gestao.html:443`, `app/templates/chamados/partials/_js_resolver.html:408`, `app/templates/chamados/form_abertura.html:285`
-
-**Bloqueia B3 pela entrega obrigatória da guarda.** Os exemplos são defeitos propostos para certificação. Sua execução permanece [nao verificado]. `x_2_avais.txt:15`
-
-## 4. Teste do Retrato da Folha [nao verificado]
-
-A sonda continua medindo exatamente os mesmos dois eixos de `amassadas`. O que mudou foi o defeito plantado, agora com largura máxima de 1 px, e a asserção, que exige aumento de `amassadas` especificamente. `app/folha/tests/test_retrato_folha_smoke_chromium.py:143`, `:169`, `:369`
-
-A prova ficou mais exigente para esse indicador. A sensibilidade do instrumento propriamente dito permanece igual. A mordida efetiva ainda está [nao verificado].
-
-**Fila 1:** a mensagem de falha continua falando em nenhum dos três números se mover, embora a asserção agora cobre somente `amassadas`. `app/folha/tests/test_retrato_folha_smoke_chromium.py:369`
-
-## 5. Regressão da volta
-
-A única alteração de produto em `x_3` está na regra da gaveta de conta. Ela recupera parte da disposição anterior. As outras alterações são de teste. Não identifiquei outra regressão visual criada especificamente pela volta. `x_3_so_a_volta.patch`, `app/templates/core/config/contas_setores.html:20`
-
-**Fila 2:** a compatibilidade visual durante a troca entre HTML e CSS de versões diferentes permanece [nao verificado]. `app/static/css/hasner-ponto.css:538`, `:543`
-
-## 6. O proibido dos três avais sobre x_1 inteiro
-
-| Proibição literal | Veredito pela leitura |
-|---|---|
-| “mudar numero, cor, filtro, destino ou direito” | Preservados nos caminhos examinados. Uniformes conserva o dicionário do serviço. `app/colaboradores/views.py:2874`, `:2909`, `app/colaboradores/services/uniformes.py:251` |
-| “mexer em botao comum, tabela, menu do alto ou no aplicativo do colab” | A família geral dos botões e campos foi autorizada pelo terceiro aval. A retirada da família própria do contêiner Situacional também alcança sua tabela por herança. Diferença visual da tabela [nao verificado]. `app/static/css/hasner-ponto.css:56`, `app/templates/colaboradores/partials/painel_situacional.html:2`, `:285` |
-| “tamanho proprio por tela” | Regra centralizada. A substituição tipográfica de teste é o bloqueio B2. `app/static/css/hasner-ponto.css:538`, `app/core/tests/test_pilula_uma_medida.py:109` |
-| “migration” | Ausente dos arquivos alterados apresentados em `x_1_diff.patch`. |
-| “voltar botao a span, porque o teclado precisa dele” | Botões preservados. `app/templates/chamados/painel_gestao.html:46`, `app/templates/chamados/partials/_lista_resumo.html:62` |
-| “mudar cor, numero, filtro ou direito” | Nenhuma alteração indevida identificada nesses atributos. `app/colaboradores/views.py:2874`, `:3053` |
-| “trocar botao tela por tela” | Herança da família centralizada. `app/static/css/hasner-ponto.css:56` |
-| “mudar o botao de bater ponto alem da letra” | Declarações próprias preservadas. Igualdade efetiva da caixa [nao verificado]. `app/templates/ponto/bater_ponto_v2.html:26`, `:111` |
-| “mexer no app nativo” | Ausente dos arquivos alterados apresentados em `x_1_diff.patch`. |
-
-A L12 foi registrada com a redação requerida. `app/docs/LEIS-UI.md:203`
-
-Os três bloqueios recaem sobre entregas obrigatórias do aval, conforme o PRINCÍPIO da seção 7b. Pista, fotos novas e suíte inteira permanecem pendências de certificação, fora da contagem de bloqueios. `CLAUDE.md:166-170` [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_9095 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9097 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
