@@ -20173,6 +20173,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 03:10:55 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b29ca87bc4 (1258 car., na trilha privada)
+
 **31/12 02:06:26 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e32ea079c2 (1219 car., na trilha privada)
 
 **31/12 02:05:40 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:677f26ad6e (481 car., na trilha privada)
@@ -31264,3 +31266,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:58 colhido CENTRAL-DE-ACAO-LISTA-F5 c61u/volta11/r.rc (02:58 rc=0) -- suíte inteira das onze peças verde: 23.670 testes, zero falha, em c732daa9d (árvore 4243eba91); a bateria de selos largou sozinha às 02:58:30 com o topo pedido e, verde, o pouso segue sozinho
 - 03:09 TROCA-DE-POSTO-SEM-VINCULO: a prova do vizinho mostrou o desenho gerado (docs/ARQUITETURA.mmd) uma linha atrás: a troca passou a chamar relavrar() por escala/folgas.py. Regenerado dentro do commit dela, só em docs, sem mudar o código que a leitura final aprovou; a pilha do comboio seguinte refeita por cima, as outras quatro peças não mudam o desenho
 - 03:09 colhido NUNCA-BATEU-NA-FOLHA r_3/r.rc (03:06 rc=1) -- o grupo da Folha verde (1.877 testes) e o defeito pego; o grupo da casa cai só no desenho gerado, que era do elo de baixo e já foi regenerado: nada desta obra. DESPACHO NUNCA-BATEU-NA-FOLHA: leitura final -> opus verificador
+- 03:11 colhido VINCULAR-UI construtor_p2/r.rc (03:05 rc=0) -- passo 2, a gaveta: produto 82 de 120, teste 199 de 200, mão dupla; commit 711f0f3e8 sobre a pilha do comboio seguinte; prova r_p2 com 14 defeitos e verificador largados
+- 03:11 PILULA-UMA-MEDIDA fatia 2: a prova achou 2 quedas e 2 defeitos vivos. (a) o teste novo acusava rolagem lateral na tela inicial: medido, é da casca, igual na base (2.446 px a 1.366), das gavetas escondidas; muda o teste. (b) a cor da pílula foi reescrita num formato que um teste antigo não lê: o desenho volta ao texto de antes. Volta do meio ao construtor, dentro do teto
+- 03:13 colhido PILULA-UMA-MEDIDA diag_m2/r.rc (03:12 rc=0) -- a linha da tabela mede 28 com e sem a regra do ícone de GPS, na letra dele e na da máquina de prova: a regra sai
+- 03:13 PUXADA PILULA-UMA-MEDIDA fatia 2 -> construtor_m2 (volta do meio, quatro acertos)
