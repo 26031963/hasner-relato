@@ -1,7 +1,203 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 05:51** · publicado em **31/12/2026 05:54** (UTC-3)
+> Ultima resposta processada: **31/12/2026 06:04** · publicado em **31/12/2026 06:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 06:04 · sessao 46a070910c8f · PLANO-DE-ESCALAS-ETAPAS-3-E-4 · verificador · origem=Code
+
+RESUMO: achado | bloqueia 0 | fila 1 | proximo: conferir mutantes e suíte | onde: app/escala/tests/test_o122_etapa3_barra_e_lista.py:83
+
+### 1. Bloqueio anterior curado
+
+As consultas medidas em x_7 permanecem idênticas.
+
+| Conta | Página antes/depois | Pedaço antes/depois |
+|---|---:|---:|
+| Admin | 15/15 | 8/8 |
+| DP | 23/23 | 14/14 |
+| Supervisão | 21/21 | 14/14 |
+| Supervisor de posto | 24/24 | 18/18 |
+
+Fonte: `x_7_consultas.txt:2-18`.
+
+A chamada adicional de `tem_acao` saiu. O laço trabalha sobre as referências previamente anotadas. `app/escala/views.py:156-175`, `:432-433`.
+
+**As 28 consultas:** o teste aquece os caches da própria conta mediante uma leitura completa antes da medição, com o relógio congelado. Os caches da IA e das pautas conhecidos nesse caminho ficam aquecidos independentemente da ordem anterior dos testes. Não identifiquei causa de instabilidade por essa ordem. `app/escala/tests/test_o122_etapa3_barra_e_lista.py:16`, `:91-96`, `app/core/context_processors_ia.py:22-32`, `app/pautas/context_processors.py:16-33`.
+
+Execução efetiva das 28 consultas na fixture [nao verificado].
+
+### 2. Recorte preservado
+
+- Página e pedaço compartilham os contadores provenientes das pessoas visíveis. `app/escala/views.py:243-256`, `:289-295`, `:343-358`, `:421`, `:485-486`.
+- O número de filhas provém do catálogo visível. `app/escala/escopo.py:18-25`, `app/escala/views.py:362-383`.
+- O JSON calcula o total sobre as pessoas devolvidas pelo mesmo leitor. `app/escala/views.py:503-515`.
+- A linha recebe somente a palavra da trava. As contagens globais usadas na decisão de exclusão deixaram de aparecer no HTML e no `title`. `app/escala/views.py:164-175`, `:433`, `app/templates/escala/_tipos_resultado.html:8-10`.
+
+### 3. Item (5) integralmente cumprido
+
+A lista e o Excluir usam `_trava_exclusao`, com a mesma precedência.
+
+| Ordem | Motivo |
+|---:|---|
+| 1 | do sistema |
+| 2 | é raiz |
+| 3 | em uso em outro posto ou data |
+| 4 | tem histórico |
+| 5 | tem filhas |
+
+`app/escala/views.py:164-175`, `:433`, `:544-547`.
+
+A confirmação da casa permanece. A retirada da frase atende ao texto literal do aval. `app/templates/escala/_tipos_resultado.html:9`, `app/docs/CORTES.md:4134`.
+
+### 4. Lixeira e compatibilidade
+
+A condição comum distingue corretamente palavra vazia de atributo ausente. Com zero pessoas, a palavra vazia permite a lixeira e o atributo ausente impede sua exibição. `app/templates/escala/_tipos_resultado.html:8-10`.
+
+As três chamadas estão corretas.
+
+- Raiz elegível, excluída a mãe meramente contextual. `app/templates/escala/_tipos_resultado.html:37`.
+- Filha, com seu contador. `app/templates/escala/_tipos_resultado.html:63`.
+- Escala inalcançável pela árvore, com o tamanho do grupo. `app/templates/escala/_tipos_resultado.html:99`.
+
+A renderização intermediária usada pela busca também ocorre antes de preencher o atributo, passando pela mesma guarda. `app/escala/views.py:183-198`, `:317`, `:433`.
+
+### 5. Teste modificado [nao verificado]
+
+As afirmações pertinentes ao produto foram preservadas ou fortalecidas. O teste associa a palavra à linha, verifica a ausência do endereço de exclusão e confirma que a tentativa recusada preservou a escala. `app/escala/tests/test_o122_etapa3_barra_e_lista.py:81-85`.
+
+**Fila 1 — precisão da prova da recusa.** O `startswith` aceita alterações no restante das frases. A decisão de redução previa igualdade integral. As frases reais permanecem corretas no produto, portanto o achado fica na fila. `app/escala/tests/test_o122_etapa3_barra_e_lista.py:81-83`, `app/escala/views.py:164-175`.
+
+### 6. Proibido, Pronto e teto
+
+**Proibido:** sem violação identificada no diff fornecido. O recorte, a origem dos vínculos, as recusas e o retorno do wizard e da cópia permanecem dentro do aval. `app/escala/escopo.py:8-25`, `app/escala/views.py:251-256`, `:432-433`, `:519-551`, `app/escala/views_wizard.py:159`, `app/docs/CORTES.md:4145`.
+
+**Pronto:** caso de origem, filtros cumulativos, soma dos modelos e três larguras cobertos pelo código e pelos testes. `app/escala/tests/test_o122_etapa3_barra_e_lista.py:25-96`, `:121-148`. Fotos informadas como boas, execução dos mutantes, suíte e aviso de produção [nao verificado].
+
+**Teto:** recontagem das adições de produto em x_2.
+
+| Arquivo | Entram |
+|---|---:|
+| `app/core/filtro.py` | 1 |
+| `app/escala/views.py` | 121 |
+| `app/escala/views_wizard.py` | 2 |
+| `app/templates/escala/_tipos_resultado.html` | 24 |
+| `app/templates/escala/tipos_lista.html` | 7 |
+| **Total** | **155/170** |
+
+Fonte: diff x_2, limite em `app/docs/CORTES.md:4144`.
+
+Os **220/220** de teste são compatíveis com a redução, que mantém o tamanho do trecho modificado. A recontagem acumulada independente contra a base Git permanece [nao verificado]. [nao verificado]
+
+Nenhum achado satisfaz o critério de bloqueio do `CLAUDE.md:166-170`.
+
+PERGUNTAS DE LEI: 0
+
+## 31/12 06:00 · sessao b030fb6c9a08 · GESTAO-DE-CAMPO-PAGINA-UNICA-F4 · leitura · origem=Code
+
+RESUMO: achado | proximo: medir em produção e construir F4 | onde: app/core/views_supervisao_campo.py:73
+
+## 1. Entrada da obra
+
+**(a) Já faz? Parcialmente.**
+
+- Página: a situação vem de `situacao_exibida.palavra`, o motivo de `motivos_para_receber_postos` e Habilitar depende de conta inativa e situação vazia. `app/core/views_supervisao_campo.py:72-80`.
+- A linha prioriza mostrar a situação sobre o motivo e condiciona o botão à permissão. `app/templates/core/partials/_supervisores_linha.html:2-6`.
+- O + busca cadastros ativos, exclui contas de campo ativas e afastamentos, limitando a resposta a oito pessoas. Férias agendadas passam. `app/core/views_supervisao_campo.py:204-217`.
+- A porta `habilitar_campo` cria ou reativa a conta e verifica a situação dentro da transação. Também deixa passar férias agendadas quando o cadastro está ativo. `app/colaboradores/services/contas_setores.py:430-456`.
+- `palavra` consulta afastamento e desligamento. Férias vêm apenas do valor cadastral. `app/colaboradores/services/situacao_exibida.py:53-66`.
+
+**(b) Saída existente?** Cabe na obra registrada, pois é uma falha da leitura e da habilitação. A lista do DP existente trata outras divergências de férias. `app/docs/BACKLOG.md:3110`; `app/ferias/management/commands/listar_ferias_dp.py:1-9`. Impacto ainda [nao verificado].
+
+**(c) Juiz da casa.**
+
+- Individual: `ferias.services.em_gozo_hoje(hoje, colaborador=pessoa)`. Em lote: `ferias_na_janela(hoje, hoje, colaborador_ids=pks)`. `app/ferias/services.py:49-70`.
+- Universo: agendamentos cujas datas cobrem o dia, inclusive concluídos, excluindo cancelados. `app/ferias/services.py:53-65`.
+- Consumidores: painel de férias, mensageria, aviso da batida, bloqueio da batida, folha e rescisão. `app/ferias/views.py:34`; `app/api/views_mensageria.py:919,1064`; `app/ponto/services/aviso_da_batida.py:74`; `app/ponto/utils.py:100`; `app/folha/export.py:568`; `app/folha/services/rescisao.py:154`.
+- HJ-090 consta pousada e FERIAS-SALDO-SEM-TRAVA fechada. Obra viva alterando especificamente esse juiz [nao verificado]. `app/docs/BACKLOG.md:2348-2349`.
+
+**(d) Teto proposto:** 45 linhas de produto e 120 de teste, uma volta de verificação. Estimativa [nao verificado]. [nao verificado]
+
+## 2. Quanto afeta
+
+O material fornecido não contém a contagem atual de pessoas em férias. [nao verificado].
+
+Sonda para o shell Django do tenant de produção, somente leitura. Usa `postos_com_equipe`, `supervisores` e `_pessoas_habilitaveis`, exatamente as funções da página. `app/core/views_painel_campo.py:114-115`; `app/core/views_supervisao_campo.py:204-217`.
+
+A consulta individual do + evita o teto de oito resultados. Limitei essas consultas aos candidatos afetados para poupar o banco. `app/core/views_supervisao_campo.py:208-217`.
+
+```python
+from datetime import timedelta
+from django.utils import timezone
+from colaboradores.models import Colaborador
+from core.views_supervisao_campo import (
+    postos_com_equipe, supervisores, _pessoas_habilitaveis,
+)
+from ferias.services import em_gozo_hoje, ferias_na_janela
+
+hoje = timezone.localdate()
+amanha = hoje + timedelta(days=1)
+fim = hoje + timedelta(days=60)
+campo = 'periodo_aquisitivo__colaborador_id'
+gozo = set(em_gozo_hoje(hoje).values_list(campo, flat=True))
+futuras = set(ferias_na_janela(amanha, fim)
+              .filter(data_inicio__gte=amanha).values_list(campo, flat=True))
+cadastro = set(Colaborador.objects.filter(situacao='ferias')
+               .values_list('pk', flat=True))
+pagina = {c['dono'].pk for c in supervisores(postos_com_equipe(), com_equipe=True)}
+mais = {pk for pk in gozo | futuras | cadastro
+        if _pessoas_habilitaveis('', pk)}
+
+for rotulo, universo in [('supervisores', pagina), ('mais', mais)]:
+    for tipo, grupo in [('hoje', gozo), ('60dias', futuras), ('cadastro', cadastro)]:
+        pks = sorted(universo & grupo)
+        print(rotulo, tipo, len(pks), pks)
+print('cadastro_total', len(cadastro), sorted(cadastro))
+```
+
+Os próximos 60 dias excluem hoje e contam pessoas distintas com início de férias na janela, pela regra de datas do juiz. `app/ferias/services.py:49-56`. A sonda não foi executada [nao verificado].
+
+## 3. Os outros três pontos
+
+**(a) Testes com situação artificial de férias** [nao verificado]
+
+- `app/core/tests/test_supervisao_campo.py:759` — `test_r6_situacoes_fora_da_busca_e_recusa_direta`: agendamento real, testar exclusão da busca e recusa de criação e reativação.
+- `app/core/tests/test_supervisao_campo.py:782` — `test_r8_linha_situacao_habilitar_e_motivo`: agendamento com cadastro ativo, testar conta ativa, bloqueada e ausência de conta. A elegibilidade existente continua regida por `estrutura.py:452-471`.
+- `app/core/tests/test_smoke_supervisao_campo.py:512` — `test_busca_com_e_sem_supervisor_e_com_gente`: agendamento real, preservar as verificações de busca, situação e ausência do botão.
+- `app/core/tests/test_supervisao_campo.py:190,616` — os dois testes exercitam elegibilidade de postos. Trocar a situação artificial por desligamento ou afastamento e testar férias reais separadamente, respeitando a regra de recebimento vigente. `app/colaboradores/services/estrutura.py:467-470`.
+- A mesma artificialidade existe nos testes da gaveta, ligação de conta e porta de postos. `app/colaboradores/tests/test_gaveta_do_posto.py:122`; `app/colaboradores/tests/test_ligacao_conta.py:134`; `app/colaboradores/tests/test_porta_posto_supervisor.py:216`. Destino na fila, pois exercitam contratos distintos.
+
+**(b) Sem supervisor → De outro.** Procede.
+
+- Após o POST aceito, o código atualiza os donos locais e redesenha. O lado vazio troca automaticamente e o mesmo botão recebe outro lote. `app/templates/core/partials/_supervisores_script.html:360-370,41-43,66-71`.
+- O clique tardio lê os novos postos visíveis e os donos atuais. Até 20 postos dispensa confirmação. `app/templates/core/partials/_supervisores_script.html:448-453,331-341`.
+- A porta aceita a transferência quando os donos conferem e o destinatário é elegível. Portanto, um segundo clique pode transferir postos que a pessoa não pretendia transferir. `app/colaboradores/services/estrutura.py:323-334`. Ocorrência efetiva em produção [nao verificado].
+
+**(c) Troca do supervisor escolhido.** Procede.
+
+- Ao perder o último posto, a linha sem acesso desaparece. `desenhar` escolhe automaticamente outro supervisor. `app/templates/core/partials/_supervisores_script.html:368-370,33`.
+- Um segundo clique tardio no × pode tirar um posto do novo escolhido. O + pode dar um posto ao novo destinatário. Ambos montam pedidos válidos com a fotografia atual. `app/templates/core/partials/_supervisores_script.html:448-453`; `app/colaboradores/services/estrutura.py:315-334`.
+- Nas duas situações existe caminho de gravação indevida pela porta de produção. O código depende de um novo clique ou gesto para gravar. Caso ocorrido [nao verificado].
+
+## 4. Conserto e provas
+
+- **Férias, linha:** em `app/core/views_supervisao_campo.py:73-80`, perguntar `ferias_na_janela` uma vez pela frota e derivar `situacao`, preservando a precedência do desligamento. +1 consulta por página, zero por pessoa.
+- **Férias, busca:** em `app/core/views_supervisao_campo.py:213-217`, excluir os pks em gozo antes do limite de oito. +1 consulta em lote.
+- **Férias, porta:** em `app/colaboradores/services/contas_setores.py:430-433`, consultar `em_gozo_hoje` com a data do ato. A verificação final já está dentro da transação. +1 consulta por habilitação normal.
+- RED `test_ferias_agendadas_impedem_habilitar`: agendamento cobrindo hoje, cadastro ativo, criação e reativação recusadas, estado e revisão iguais. Plantar a retirada de cada uma das três verificações. Cobrir também cancelado e futuro. Modelo de fixture em `app/ferias/test_ferias_hoje_pelas_datas.py:30-57`.
+- Outros leitores: página, gaveta e lista de destinos. A última usa `com_situacao=False`. `app/core/views_painel_campo.py:115,167-173`; `app/core/views_supervisao_campo.py:109-113`. Preservar os contratos de Contas e setores em `app/core/views_contas_setores.py:658,686`.
+- **Troca de lado:** em `app/templates/core/partials/_supervisores_script.html:41-43,66-71,447-453`, manter a troca automática, mas impedir novo Vincular até escolha explícita da pílula após troca decorrente de gravação ou releitura. Zero consultas.
+- RED `test_vincular_tardio_nao_transfere_outro_dono`: último solto recebido, lado muda, clique tardio não produz POST; escolha explícita libera. Plantar a remoção da guarda. Usar o roteiro de respostas das portas reais. `app/core/tests/test_smoke_supervisao_campo.py:400-423`.
+- **Troca de pessoa:** em `app/templates/core/partials/_supervisores_script.html:33,368-370,754`, selecionar automaticamente somente na abertura inicial. Ao desaparecer o escolhido, esvaziar a seleção e exigir escolha explícita. Zero consultas.
+- RED `test_sumiu_escolhido_nao_escolhe_outro`: retirar último posto do legado, tentar novamente sobre o quadro, conferir donos e trilhas. Plantar a seleção automática antiga. Reprovar alteração indevida do destino. `app/core/tests/test_supervisao_campo.py:103-117`.
+- Quem mais lê a seleção: botões, arrasto, foco, barra e releituras. `app/templates/core/partials/_supervisores_script.html:121,263-280,502-507,743`.
+
+## 5. Destino das sobras
+
+- **F4:** férias, testes diretamente afetados e as duas trocas silenciosas. `app/docs/BACKLOG.md:3110`.
+- **Fila:** demais testes de elegibilidade e pendências da leitura final anterior. `app/docs/BACKLOG.md:3109`.
+- **Lista ao DP:** somente eventuais registros cadastrais inconsistentes que a sonda encontrar. `CLAUDE.md:268-272`.
+- **Hash:** `git log -1 --format=%H` não encontrou repositório Git na cópia. Hash efetivo [nao verificado].
+- **Perguntas de lei: 0.** Leitura somente, nenhum arquivo alterado.
 
 ## 31/12 05:51 · sessao 6b6708238bc3 · PLANO-DE-ESCALAS-ETAPAS-3-E-4 · construtor · origem=Code
 
@@ -1659,84 +1855,4 @@ Os quatro bloqueios decorrem dos caminhos estáticos de produção e de regress�
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 03:55 · sessao 99667d91e962 · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: verde | proximo: RED-CERTO pela sessão | onde: app/core/tests/test_modelo_da_casa.py:119
-
-- **V-1** — Paletas restauradas literalmente da fatia 1, com abertura e fechamento condicionais da pílula. `app/templates/core/_barra_gestao.html:69`.
-- **V-2** — Regra redundante do GPS removida e comentário corrigido. `app/static/css/hasner-ponto.css:467`.
-- **V-3** — Teste mede a borda direita do cartão. `app/core/tests/test_modelo_da_casa.py:125`.
-- **V-4** — Teste compara a capacidade das duas páginas. `app/core/tests/test_modelo_da_casa.py:119`.
-
-**Mutantes para a sessão**
-
-- V-1 — Restaurar a linha 69 da BASE, com `firstof` e `paleta`. Deve falhar em `app/chamados/tests/test_e3_r3_c6_sem_banco.py:421`.
-- V-3 — Deslocar o cartão 100vw à direita. Deve falhar em `app/core/tests/test_modelo_da_casa.py:126`.
-- V-4 — Substituir a expressão com `find(...)` por `tab.querySelector('tr.ps-row')` em `app/templates/colaboradores/partials/painel_situacional.html:82`. Deve falhar na igualdade da linha 119.
-
-**Teto da fatia inteira**, medido por `git diff --numstat` contra `76a4fd3`:
-
-| Categoria | Entradas | Teto |
-|---|---:|---:|
-| Produto | 86 | 100 |
-| Testes | 151 | 160 | [nao verificado]
-
-Diff entregue na cópia, sem commit. `git diff --check` passou. Suite, RED e mutantes [nao verificado]. [nao verificado]
-
-## 31/12 03:05 · sessao d0423579f3da · VINCULAR-UI · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO e verificador conferir o diff | onde: app/colaboradores/tests/test_vincular_ui_gaveta.py:156
-
-Cura e testes escritos na cópia. **Teto respeitado, 82/120 linhas de produto e 199/200 de teste.** [nao verificado]
-
-## Decisões atendidas
-
-| Decisão | Implementação | Onde |
-|---|---|---|
-| G-1 | Abertura pela gaveta da casa, nome por `data-col` e execução dos scripts do painel. | `app/templates/colaboradores/vincular.html:91` |
-| G-2 | Painel fixo retirado. Tabela em largura integral. | `app/templates/colaboradores/vincular.html:44` |
-| G-3 | Releitura da gaveta e da barra após os três POSTs. Descarte de respostas antigas. | `app/templates/colaboradores/vincular.html:110` e `:129` |
-| G-4 | Releitura das linhas ao fechar após gravação, com tratamento de falha de rede. | `app/templates/colaboradores/vincular.html:125` e `:144` |
-| G-5 | As três respostas usam `dados_vinculo` e consultam push ativo. | `app/colaboradores/views.py:450`, `:461`, `:495` |
-| G-6 | Camadas 11000 e 11001. | `app/templates/colaboradores/partials/agenda_modal.html:8` e `agenda_edit_dia.html:8` |
-| G-7 | Esc em captura, respeitando a ordem das camadas. Proteção contra reabertura da agenda por resposta atrasada. | `app/templates/colaboradores/vincular.html:152`, `agenda_modal.html:186`, `agenda_modal.html:263` e `agenda_edit_dia.html:145` |
-| G-8 | Rolagem interna da tabela e prova de geometria nas três larguras. | `app/templates/colaboradores/vincular.html:6` e `app/colaboradores/tests/test_vincular_ui_gaveta.py:186` |
-
-As provas antigas tiveram a abertura adaptada à gaveta em `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:369` e `app/colaboradores/tests/test_smoke_data_digitada.py:51`.
-
-## Contagem do teto
-
-| Arquivo | Linhas adicionadas |
-|---|---:|
-| `app/templates/colaboradores/vincular.html:91` | 62 |
-| `app/colaboradores/views.py:450` | 7 |
-| `app/templates/colaboradores/partials/agenda_modal.html:186` | 7 |
-| `app/templates/colaboradores/partials/agenda_edit_dia.html:145` | 6 |
-| **Produto** | **82/120** |
-| `app/colaboradores/tests/test_vincular_ui_gaveta.py:1` | 196 |
-| `app/colaboradores/tests/test_ui_vinculo_mostra_calendario.py:298` | 2 |
-| `app/colaboradores/tests/test_smoke_data_digitada.py:51` | 1 |
-| **Testes** | **199/200** | [nao verificado]
-
-O arquivo novo foi contado pelo `git diff --no-index --numstat`.
-
-## Dez defeitos a plantar
-
-Os testes indicados pertencem a `app/colaboradores/tests/test_vincular_ui_gaveta.py`. A queda de cada mutante é prevista, **[nao verificado]**.
-
-| Nº | Arquivo e trecho literal | Troca | Teste que deve cair | [nao verificado]
-|---:|---|---|---|
-| 1 | `vincular.html:94` — `mostrarVinculo(vinculoAberto);` | Apagar a chamada. | `test_a_origem_posto_barra_linha_ate_fechar:156` |
-| 2 | `vincular.html:140` — `relerVinculos(false);` | `relerVinculos(true);` | `test_a_origem_posto_barra_linha_ate_fechar:156` |
-| 3 | `vincular.html:133` — `['posto', 'escala', 'folga']` | `['posto', 'escala']` | `test_b_escala_equivale_ao_post_folga_e_recusa:166` |
-| 4 | `vincular.html:147` — `if (vinculoAberto.gravou) relerVinculos(true);` | Apagar a linha. | `test_a_origem_posto_barra_linha_ate_fechar:156` |
-| 5 | `vincular.html:147` — `if (vinculoAberto.gravou) relerVinculos(true);` | `relerVinculos(true);` | `test_f_larguras_e_fechar_sem_gravar:186` |
-| 6 | `views.py:450` — `tem_push = PushSubscription.objects.filter(colaborador=colaborador, ativa=True).exists()` | `tem_push = False` | `test_b_escala_equivale_ao_post_folga_e_recusa:166` | [nao verificado]
-| 7 | `agenda_modal.html:8` — `z-index:11000` | `z-index:9000` | `test_e_camadas_e_escape:182` |
-| 8 | `agenda_edit_dia.html:149` — `e.stopImmediatePropagation();` | Apagar a chamada. | `test_e_camadas_e_escape:182` |
-| 9 | `vincular.html:6` — `overflow:auto` | `overflow:visible` | `test_f_larguras_e_fechar_sem_gravar:186` |
-| 10 | `vincular.html:116` — `leitura !== leituraVinculos \|\| url !== location.href` | `url !== location.href` | `test_h_resposta_antiga_nao_apaga_a_barra_nova:193` |
-
-**Pendência de certificação:** execução dos RED, mutantes e suíte pela sessão. Resultado no navegador [nao verificado]. [nao verificado]
-
-_9099 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9101 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
