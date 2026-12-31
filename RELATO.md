@@ -20164,6 +20164,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 00:03:12 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:2463229d9f (3266 car., na trilha privada)
+
 **30/12 23:31:07 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:80c7e525f2 (809 car., na trilha privada)
 
 **30/12 23:25:51 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:108c65674f (1165 car., na trilha privada)
@@ -31080,3 +31082,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:55 DESPACHO ACABAMENTO-DO-LAUDO-3012: leitura final com APROVA-DIFF -> opus verificador; prova r_4 com 14 defeitos -> pista
 - 23:56 colhido O280 construtor_f4/r.rc (23:51 rc=0) -- fatia 4 em 140 de 140 e 100 de 100, passada para cima da produção sem a fatia 3 (d60a2b3ed); mão única, porque mexe na régua da convenção
 - 23:56 DESPACHO O280: prova da fatia 4 com 20 defeitos e 135 módulos (r_f4) -> pista | leitura da fatia 4 (verif_f4) -> Codex verificador
+- 00:01 colhido O280 verif_f4/r.rc (00:00 rc=0) -- bloqueia 3: fase do 12x36 na virada do mês, causas de cadastro incompletas, régua com duas pausas; 5 de fila; o motor de hoje sem parâmetro mudado por leitura
+- 00:01 DESPACHO O280: volta única da fatia 4 com os 3 pontos -> Codex construtor (construtor_f4b), na fila da vaga

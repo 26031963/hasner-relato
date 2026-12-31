@@ -1,7 +1,153 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **30/12/2026 23:52** · publicado em **30/12/2026 23:57** (UTC-3)
+> Ultima resposta processada: **31/12/2026 00:00** · publicado em **31/12/2026 00:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 00:00 · sessao a439ca9a4f71 · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 5 | proximo: corrigir a alimentação e repetir a prova | onde: app/ponto/calculador/cadastro.py:69
+
+## Bloqueios
+
+**B1. A fase do 12x36 pode divergir da consulta diária na virada do mês.**
+
+`folgas_do_periodo` corretamente amplia a consulta para meses inteiros. Porém, o cadastro novo separa as folgas por mês, enquanto o juiz sem alimentação procura a folga mais próxima sem restringir o mês. `app/escala/alimentacao.py:87-108`, `app/ponto/calculador/cadastro.py:36-40`, `app/escala/models.py:1624-1638`.
+
+Contraexemplo sintético para um vínculo 12x36 sem célula, com duas folgas cadastradas:
+
+| Data consultada | Consulta diária | Cadastro novo |
+|---|---|---|
+| 01/12 | Folga de 30/11, distância 1, trabalha | Folga de 03/12, distância 2, não trabalha |
+
+As respostas de previsto divergem em uma jornada inteira. `app/escala/models.py:1638`, `app/escala/utils.py:2463-2464`.
+
+**B2. C-7 incompleta. Existem lacunas cadastrais sem causa correspondente.**
+
+- Vínculo exclusivamente futuro ou exclusivamente encerrado recebe a causa `buraco entre vinculos`, mesmo sem existir um intervalo entre dois vínculos. `app/ponto/calculador/cadastro.py:59-64`.
+- Posto sem município é permitido pelo modelo. O calendário considera apenas feriados nacionais, mas o cadastro novo deixa de acusar a ausência de município. `app/colaboradores/models.py:234`, `app/core/feriados.py:124-132`, `app/ponto/calculador/cadastro.py:58-74`.
+- O 6x1 sem folga definida retorna trabalho pelo corte existente. Há uma autoridade específica que identifica esse defeito cadastral, porém a porta nova deixa de consultá-la. `app/escala/models.py:1105-1107`, `app/escala/models.py:1508-1521`, `app/ponto/calculador/cadastro.py:69-74`.
+
+**B3. A régua diária entrega intervalo descontado incorreto quando existem duas pausas.**
+
+Para uma escala de 720 minutos com duas pausas de 85 minutos, o cadastro novo devolve previsto de 550, intervalo declarado de 85 e intervalo cadastrado de 170. A primeira função desconta ambas as pausas, enquanto a segunda lê somente a primeira. `app/ponto/calculador/cadastro.py:75-78`, `app/escala/utils.py:2415-2424,2501-2515`, `app/ponto/juiz_batida.py:157-160`.
+
+Com 720 minutos trabalhados e 170 suprimidos, o leitor de excesso recebe limite de 635 e pode produzir 85 minutos de excesso indevido. O defeito é herdado, mas alcança a entrega desta fatia. Sua correção na autoridade compartilhada exige a prova de preservação dos leitores atuais. `app/ponto/calculador/periodo.py:411-419`.
+
+## 1. O motor de hoje mudou?
+
+Comparação estática com o antes fornecido em x_1.
+
+| Ramo | Resultado da comparação | Onde |
+|---|---|---|
+| Praça nula | Continua admitindo aplicação geral | `app/core/regua_cct.py:244-245,277-283` |
+| Praça como objeto ou PK inteiro | Seleção equivalente | `app/core/regua_cct.py:274-278` |
+| Empate | Preserva piso legal, inclusive quando existe aplicação geral | `app/core/regua_cct.py:284-294` |
+| Vigência | Preserva os dois limites inclusivos | `app/core/regua_cct.py:280-282` |
+| Empresa sem regime | Preserva o piso histórico e sua fonte | `app/core/regua_cct.py:430-432` |
+| Empresa CLT | Continua vencendo a convenção | `app/core/regua_cct.py:420-424` |
+| Empresa nula | `regua_para` continua caindo no regime ausente. A consulta direta continua sem aplicação, pois a FK empresa é obrigatória | `app/core/regua_cct.py:419-432`, `app/core/models.py:149-152` |
+| Ordem de aplicação | Continua praça, depois empresa | `app/core/regua_cct.py:284` |
+| Argumentos explícitos | Preservados os `setdefault` e a sobrescrita obrigatória da prorrogação | `app/core/regua_cct.py:495-508` |
+| Switch desligado | Mesmo ramo histórico | `app/core/regua_cct.py:532-540` |
+| Impressão da régua | Mesma leitura dos quatro atributos | `app/core/regua_cct.py:450-492` |
+
+Para objetos persistidos e argumentos dos chamadores identificados, não encontrei alteração de parâmetro financeiro pela extração. `app/core/regua_cct.py:272-294,392-447,495-553`.
+
+Igualdade efetiva da folha, espelho e TXT nas quatro competências exigidas, e tempo da batida e do recálculo individual **[nao verificado]**.
+
+## 2. Lote contra consulta diária
+
+| Situação | Resultado | Onde |
+|---|---|---|
+| Vínculo encerrado durante o mês | Vigência inclusiva preservada | `app/escala/alimentacao.py:221-232` |
+| Dois vínculos no mesmo dia | Geradora válida vence. Sem geradora, vence ativo e início mais recente | `app/escala/alimentacao.py:286-308` |
+| Vínculo futuro | Excluído pelo juiz | `app/escala/alimentacao.py:231` |
+| Sem vínculo | Retorna ausência, sem recuperar o vínculo atual | `app/ponto/calculador/cadastro.py:43,59-64` |
+| Célula apagada | Usa a aritmética da escala | `app/escala/models.py:1354-1363` |
+| Célula de outra geradora | Geradora válida vence. Geradora ausente ou vencida retorna ausência | `app/escala/alimentacao.py:286-305` |
+| Folga lançada | Respeita a célula e a foto mensal, com a divergência B1 | `app/escala/models.py:1354-1363,1551-1584` |
+| Troca de posto, praça e município | Usa o vínculo da data | `app/ponto/calculador/cadastro.py:43-55`, `app/core/feriados.py:161-168` |
+| Convenção vencendo no dia | Ainda vale no dia final | `app/core/regua_cct.py:281` |
+| Feriado municipal durante troca | O alcance segue o município do vínculo diário | `app/core/feriados.py:57-67,161-168` |
+
+## 3. Causas e madrugada
+
+- Sem pessoas na entrada, retorna mapa vazio. O contrato entrega os dias das pessoas recebidas. `app/ponto/calculador/cadastro.py:28-33`.
+- Pessoa persistida sem empresa é impedida pela FK obrigatória. Uma entrada sintética com `empresa=None` recebe fonte de regime ausente, sem distinguir ausência da empresa. `app/colaboradores/models.py:323`, `app/core/regua_cct.py:419-432`.
+- Dia de trabalho sem horário de entrada ou saída recebe causa de escala indeterminada e previsto zero. `app/ponto/calculador/cadastro.py:71-78`, `app/escala/utils.py:2466-2468`.
+- A porta indexa pelo dia civil da jornada. A F2 devolve seus pares com a data julgada, e a bateria usa essa data para consultar o cadastro. `app/ponto/calculador/cadastro.py:49-55,80`, `app/ponto/calculador/dia_e_pares.py:39-62`, `app/ponto/tests/test_v3_cadastro_por_dia.py:63-72`.
+
+O caso col1102 tem 364 + 290 = 654 minutos trabalhados e 60 de pausa. A resposta esperada está expressa na bateria. Execução e segundos originais **[nao verificado]**. `app/ponto/tests/test_v3_cadastro_por_dia.py:24,73-75`.
+
+## 4. Consultas
+
+Por leitura, existem seis carregamentos coletivos.
+
+| Carga | Onde |
+|---|---|
+| Células | `app/escala/alimentacao.py:78-84` |
+| Vínculos e relações | `app/ponto/calculador/cadastro.py:21-22` |
+| Folgas | `app/escala/alimentacao.py:104-108` |
+| Feriados | `app/core/feriados.py:96-98` |
+| Aplicações e sindicatos | `app/core/regua_cct.py:243-248` |
+| Cargas semanais | `app/core/regua_cct.py:327-332` |
+
+Empresa, posto, praça, município, tipo de escala e sindicato chegam pelas relações carregadas em lote. A consulta inicial das pessoas acrescenta uma consulta por empresa no DIFF. `app/ponto/calculador/cadastro.py:21-22`, `app/core/regua_cct.py:243`, `app/ponto/management/commands/diff_calculador.py:74`.
+
+Os mapas vazios são encaminhados explicitamente aos leitores. Não encontrei consulta individual inevitável no laço diário. `app/ponto/calculador/cadastro.py:48-78`, `app/escala/utils.py:2405-2413,2454-2464`.
+
+Contagem efetivamente executada **[nao verificado]**.
+
+## 5. Decisões do pedido
+
+| Decisão | Veredito | Onde |
+|---|---|---|
+| C-1 | Parcial, pelos bloqueios B1–B3 | `app/ponto/calculador/cadastro.py:27-85` |
+| C-2 | Implementada por leitura | `app/ponto/calculador/cadastro.py:34-44` |
+| C-3 | Implementada | `app/core/regua_cct.py:272-294,357-358,392` |
+| C-4 | Implementada, compatibilidade estática conferida | `app/core/regua_cct.py:495-553` |
+| C-5 | Implementada | `app/escala/utils.py:2394-2414,2427-2464` |
+| C-6 | Implementada | `app/ponto/calculador/cadastro.py:48,80-83` |
+| C-7 | Incompleta, B2 | `app/ponto/calculador/cadastro.py:58-74` |
+| C-8 | Implementada | `app/ponto/management/commands/diff_calculador.py:66-85` |
+| C-9 | Os arquivos protegidos estão ausentes do diff fornecido. Confirmação independente do diff pelo Git [nao verificado] | |
+| C-10 | Guarda direta preservada. Resultado dos mutantes [nao verificado] | `app/core/tests/test_regua_pela_empresa.py:327-423` |
+
+O item 3 de x_3 está implementado quanto à seleção diária e ao carregamento coletivo. A equivalência dos cadastros ainda encontra os bloqueios B1–B3. `app/ponto/calculador/cadastro.py:34-84`.
+
+## 6. Qualidade dos testes [nao verificado]
+
+Os 17 casos possuem respostas numéricas explícitas. As expectativas de previsto, trabalho, noturno e dobra vêm de valores escritos na tabela e são comparadas com a execução dos leitores. A precedência temporal do RED **[nao verificado]**. `app/ponto/tests/test_v3_cadastro_por_dia.py:23-40,63-75`.
+
+Cinco defeitos que escapam às asserções novas, por inspeção:
+
+1. Usar referência de folga somente do mês corrente. Todas as folgas da tabela são simuladas como vazias. `app/ponto/tests/test_v3_cadastro_por_dia.py:55`.
+2. Fixar `intra_cadastrada_min=0`. O campo não é conferido diretamente e os dois casos de indenização dispõem de intervalo declarado suficiente. `app/ponto/tests/test_v3_cadastro_por_dia.py:66-75`.
+3. Apagar os três últimos marcos devolvidos em `CadastroDia`. A asserção dos marcos verifica somente o primeiro. `app/ponto/tests/test_v3_cadastro_por_dia.py:68`.
+4. Retirar o feriado do calendário de um 12x36 sem cláusula de dobra. A asserção da dobra continua obtendo zero e o teste do conjunto aceita o vazio. `app/ponto/tests/test_v3_cadastro_por_dia.py:32,66,72`.
+5. Esvaziar os parâmetros de carga semanal devolvidos ao leitor. Nenhuma expectativa numérica da tabela os confere. `app/ponto/tests/test_v3_cadastro_por_dia.py:55,66-75`.
+
+Sobrevivência desses mutantes à suíte inteira **[nao verificado]**. [nao verificado]
+
+## 7. Selos
+
+A troca do nome autorizado para `carregar_aplicacoes` mantém a detecção de consultas diretas adicionais à tabela dentro de `regua_cct.py`. O selo da árvore mantém os quatro arquivos autorizados e suas verificações de escrita. `app/core/tests/test_regua_pela_empresa.py:335-423`.
+
+Existe, entretanto, uma nova passagem possível pelos selos, descrita na fila F1.
+
+## Fila
+
+1. **Guarda do resolvedor:** um novo leitor pode chamar `carregar_aplicacoes` e decidir sobre as linhas brutas sem nomear `AplicacaoConvencao`. O selo atual detecta referências ao modelo, mas deixa essa forma de consulta passar. `app/core/regua_cct.py:240-249`, `app/core/tests/test_regua_pela_empresa.py:335-423`.
+2. **Histórico cadastral:** regime e ativação da aplicação não possuem vigência histórica própria. A duração do intervalo livre também é lida do template vivo. `app/core/models.py:149-166`, `app/core/regua_cct.py:420`, `app/ponto/juiz_batida.py:156-158`.
+3. **Empate idêntico de vínculos:** candidatos com mesma atividade e data de início ficam sem critério final de desempate. `app/escala/alimentacao.py:308`.
+4. **Compatibilidade de argumentos:** PK em texto numérico, antes sujeito à conversão pelo ORM, agora passa por comparação direta com `praca_id`. Chamador atual usando essa forma [nao verificado]. `app/core/regua_cct.py:245,277`.
+5. **Cobertura de testes:** acrescentar expectativas independentes para os casos adversariais acima e separar as provas de repetição, ordem e alteração de batida, hoje combinadas na última chamada. `app/ponto/tests/test_v3_cadastro_por_dia.py:84-88`.
+
+**Prova de pouso pendente [nao verificado]:** RED executado, mutantes, suíte inteira, igualdade financeira nas quatro competências e medição de desempenho. O teto declarado no anexo é 140/140 linhas de produto e 100/100 de teste. O hash e a contagem pelo Git não puderam ser reconferidos **[nao verificado]**. [nao verificado]
+
+Nenhuma lei nova é necessária para corrigir os três bloqueios identificados. `app/escala/models.py:1508-1521,1624-1638`, `app/escala/utils.py:2394-2424`.
+
+PERGUNTAS DE LEI: 0
 
 ## 30/12 23:52 · sessao 63feeebf65c2 · ACABAMENTO-DO-LAUDO-3012 · verificador · origem=Code
 
@@ -1706,51 +1852,4 @@ As quedas abaixo são previstas pela leitura das asserções. Execução dos mut
 
 PERGUNTAS DE LEI: 0
 
-## 30/12 23:03 · sessao 392022dc07e6 · O280 · leitura · origem=Code
-
-RESUMO: mesma classe sim | seguram 3 | continuar última volta | proximo: corrigir composição dos julgados | onde: app/ponto/calculador/pausa_janela.py:88
-
-**1. Classe e origem**
-
-- **Sim.** x_2 B1: «Parte fechada perdida». x_1 B1: «a recomposição pode ressuscitar pares degenerados». Mesma classe de defeito na medição da parte fechada de jornada aberta. `app/ponto/calculador/pausa_janela.py:86-88`
-- B1 nasceu na volta 1 para blocos abertos. Antes devolvia zero. A recomposição de blocos fechados já apresentava o mesmo risco. `x_3_fatia.patch`, `_medir`.
-- B2 e B3 já existiam na fatia examinada por x_2. O patch anterior contém respectivamente o recorte sem união e a guarda de confirmação da ata. `x_3_fatia.patch`, `app/ponto/calculador/pausa_janela.py:23,78-81`
-
-**2. B1 — recomposição de par degenerado**
-
-- Fatia 2 recebe E08 S10 E11 S11:00:30 E12 S15 E16 aberto. Com as pausas reconhecidas, entrega 120 + 180 minutos. Descarta os 30 segundos e mantém E16 em aberto. `app/ponto/calculador/dia_e_pares.py:49-57`
-- O piso do par é 60 segundos. O piso da pausa é 15 minutos. As pausas intermediárias de 60, 59,5 e 60 minutos passam pelo segundo piso. `app/ponto/turnos.py:137-138,496,542`
-- A fatia 3 escolhe S15 pelo `max`. Mede 420 − 60 − 59,5 = **300,5 minutos**. Ressuscita o segmento descartado. `app/ponto/calculador/pausa_janela.py:88,106`
-- **Devido: 300 minutos**, com pendência de aberto. L-088 e corte da recomposição da parte fechada. `app/docs/LEIS.md:122`, `app/docs/CORTES.md:1044`
-- Alcançável pelo pareador com marcas internas e separador positivo. O caminho de escrita humana admite colisão de tipos opostos, permitindo inclusive os 30 segundos. `app/ponto/turnos.py:1385-1439`, `app/ponto/registro_batida.py:220-233`
-- Ocorrência das sete marcas em produção [nao verificado]. **Segura**, por regressão introduzida na volta. `CLAUDE.md:166-171`
-
-**3. B2 — sobreposição de pausas**
-
-- Trabalho integral 08–17, descontando 10–13, resulta em 360. Na faixa 08–11:15, resulta em 120. `app/ponto/calculador/periodo.py:295-303`
-- Na faixa 11:15–17, o recorte produz 11:15–12 e 11:15–13. O segmentador aceita o primeiro, avança para 12 e ignora o segundo. Base incorreta de **300**, total repartido de **420**. `app/ponto/calculador/pausa_janela.py:23-25,106-108`
-- **Devido: 360 trabalhados = 240 base + 120 fora da entrada**, descontando a união da pausa uma vez. CLT art. 71 e L-097. `app/ponto/turnos.py:499-544`, `app/docs/LEIS.md:117`
-- O juiz aceita a pausa declarada pelas lâmpadas e um par interno adicional. O pareador publica `Xi` e `X`, e `_pares_marcados` admite ambos. `app/ponto/turnos.py:808-883,1888-1898,1936-1964`
-- Ressalva decisiva: cadastro com vão de três horas em turno comum ativa o separador zero. Plantão ou pausa efetivamente declarada na ata de um cadastro contínuo permitem outra resposta. `app/escala/servico_jornada.py:114,130-157`, `app/ponto/calculador/dia_e_pares.py:32`
-- Produção da ata exata do laudo [nao verificado]. Ausência de produtor também [nao verificado]. **Segura pela dúvida.** `CLAUDE.md:169-171`
-
-**4. B3 — ata indisponível**
-
-- Com DNA de duração declarada, E08–S12:01, trabalha=True e `ata={}`, o juiz devolve desalinhamento por falta de lâmpadas. `app/ponto/juiz_batida.py:240,294-302`
-- O pareador exige lâmpadas para registrar essa espécie de recusa. A ata vazia passa sem pendência. `_ata_fecha` recusa confirmação e `duracao` fica zero. Saída: **241 minutos sem pendência da pausa**. `app/ponto/turnos.py:1745-1753`, `app/ponto/calculador/pausa_janela.py:27-33,78-81`
-- Pela L-032 e corte acima de quatro horas, a jornada confirmada deve entregar **181 minutos**. Enquanto faltar confirmação, 241 é valor provisório com pendência explícita, pela L-088. `app/docs/CORTES.md:983`, `app/docs/LEIS.md:82,122`
-- A célula recém-criada nasce com ata nula, equivalente à vazia para esse juiz. Há produtor real da classe. `app/ponto/portas/celula.py:367-368`, `app/escala/models.py:2061`, `app/ponto/juiz_batida.py:240`
-- Escrita literal de `{}` pelo cartório [nao verificado]. **Segura**, pois a indisponibilidade produz silêncio no caminho da fatia. `CLAUDE.md:167-171`
-
-**5. Direção da última volta**
-
-- **B1:** conservar os pares fechados julgados no recorte e acrescentar somente pausas abaixo do piso pertencentes à parte fechada. Substituir 87–88; fundir as guardas 21–22 e 90–91. Preservar os 240 minutos do caso 24. `app/ponto/calculador/pausa_janela.py:21,87,90`, `app/ponto/tests/test_o280_bateria_da_lei.py:6668`
-- **B2:** unir pausas antes de qualquer medição, substituindo o recorte de 23. Fundir as guardas simples de 52–53, 63–64 e 100–101. Mudam os valores com sobreposição efetiva. `app/ponto/calculador/pausa_janela.py:23,52,63,100`
-- **B3:** publicar a falta de confirmação em 78–81. Fundir a guarda 104–105. Preservar 241 provisórios e os 181 dos casos confirmados. `app/ponto/calculador/pausa_janela.py:78,104`
-- **Testes:** reaproveitar a matriz dos casos 08, 24 e 28, exercitando os produtores reais. Liberar linhas fundindo as assertivas relacionadas de envelope e base e eliminando a variável intermediária `julgados`. `app/ponto/tests/test_o280_bateria_da_lei.py:6634,6668,6673,6707-6715`. Cabimento final em 150/140 [nao verificado].
-
-**Decisão: continuar com a última volta.** Os três achados estão no escopo da composição já autorizada. Nenhum exige alterar os juízes compartilhados. A ausência de leitor pagador permite corrigir localmente, mas o PRINCÍPIO também bloqueia defeito no caminho da própria fatia. `app/docs/CORTES.md:3874-3884`, `CLAUDE.md:166-171`
-
-PERGUNTAS DE LEI: 0
-
-_9033 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9034 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
