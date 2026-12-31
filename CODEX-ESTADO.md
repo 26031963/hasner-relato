@@ -1,7 +1,1332 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 14:06** · publicado em **31/12/2026 14:06** (UTC-3)
+> Ultima resposta processada: **31/12/2026 14:10** · publicado em **31/12/2026 14:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 14:10 · sessao 842ed4738469 · SDF-CADASTRO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/escala/tests/test_sdf_cadastro.py:48
+
+Diff entregue na cópia, sem commit. `git diff --check` limpo. Execução dos testes e certificação dos mutantes [nao verificado]. [nao verificado]
+
+### Decisões
+
+- **T-1.** `db_default=False` no modelo e na migration 0046. `app/escala/models.py:166`, `app/escala/migrations/0046_tipoescala_sdf.py:10`
+- **T-2.** Campo ausente conserva a marca. Campo escondido precede a caixa e permite desmarcar explicitamente. `app/escala/views_wizard.py:67`, `app/templates/escala/wizard_tipo_escala.html:117`
+- **T-3.** Ajuda corrigida com a frase integral aprovada. `app/templates/escala/wizard_tipo_escala.html:120`
+- **T-4.** Provas de INSERT legado, conservação em formulário completo, desmarcação explícita e ajuda da tela. `app/escala/tests/test_sdf_cadastro.py:48,77,79,86,92`
+
+### Teto contra `HEAD~1`
+
+| Arquivo | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| `app/escala/migrations/0046_tipoescala_sdf.py:10` | 12 | |
+| `app/escala/models.py:166` | 17 | |
+| `app/escala/services/cadastro_tipo.py:256` | 5 | |
+| `app/escala/views_wizard.py:42` | 1 | |
+| `app/ponto/calculador/cadastro.py:15` | 3 | |
+| `app/ponto/calculador/intrajornada.py:72` | 1 | |
+| `app/ponto/management/commands/gerar_celulas.py:132` | 2 | |
+| `app/templates/escala/_wizard_preview.html:12` | 1 | |
+| `app/templates/escala/wizard_tipo_escala.html:117` | 7 | |
+| `app/escala/tests/test_sdf_cadastro.py:48` | | 120 |
+| `app/ponto/tests/test_v3_cadastro_por_dia.py:21` | | 20 |
+| `app/ponto/tests/test_v3_intrajornada_julgada.py:51` | | 30 |
+| **Total** | **49/90** | **170/170** |
+
+### Quatro mutantes para plantar
+
+| Defeito | Troca literal | RED esperado |
+|---|---|---|
+| 1. Perder padrão persistente | Trocar `default=False, db_default=False,` por `default=False,` no modelo e migration. | INSERT legado falha no banco e a asserção do modelo falha. `test_sdf_cadastro.py:48,117` |
+| 2. Apagar marca pelo formulário antigo | Trocar `elif campo in ('noturno', 'permite_hora_extra'):` por `elif campo in ('noturno', 'permite_hora_extra', 'intervalo_pago_na_parcela_sdf'):` | Cadastro legado fica desmarcado. `test_sdf_cadastro.py:89` |
+| 3. Perder envio explícito do desmarcado | Apagar `<input type="hidden" name="intervalo_pago_na_parcela_sdf" value="">`. | Subteste `envio do desmarcado pela tela`. `test_sdf_cadastro.py:77` |
+| 4. Prometer efeito na folha atual | Trocar `A folha de hoje ainda não lê esta marca. O cálculo novo, quando entrar, deixa de indenizar de novo a pausa não dada.` por `Com a marca, a pausa não dada não é indenizada de novo.` | Subteste `ajuda sobre a folha atual`. `test_sdf_cadastro.py:79` |
+
+Execução dos quatro mutantes [nao verificado].
+
+**Teste antigo afetado.** `test_assistente_grava_conserva_desmarca_copia_e_recusa_tela_velha` usava `del dados[CAMPO]` na base (`app/escala/tests/test_sdf_cadastro.py:80`, HEAD). Agora envia `dados[CAMPO] = ''` e conserva a prova de desmarcação (`app/escala/tests/test_sdf_cadastro.py:92`).
+
+LEI-AKITA: origem=app/escala/views_wizard.py:67, testemunha=TipoEscala, RED=app/escala/tests/test_sdf_cadastro.py:48, quem-mais-le=célula do dia, prévia e motor novo, juizes novos=0, padrao=Single Source of Truth.
+
+## 31/12 14:09 · sessao 8a6ef6a219b4 · O280 · leitura · origem=Code
+
+RESUMO: achado | proximo: aprovar teto maior, responder as perguntas de lei e autorizar a fatia 8 | onde: app/docs/BACKLOG.md:1056,1785; app/ponto/calculador/noturno.py:56-108
+
+**O280 — Estudo da fatia 8**
+
+O teto de 180 linhas de produto e 130 de teste é insuficiente. Estimo **278 linhas de produto e 218 de teste**, incluindo o cadastro do degrau, a atribuição das cotas e os selos. A contagem é estimada [nao verificado]. [nao verificado]
+
+A declaração de HE na escala já tem resposta escrita. O bloqueio remanescente da fatia 7 pode ser resolvido pela lei existente. `app/docs/DOSSIES.md:180-189`, `app/docs/PROMPTS.md:1103`.
+
+A medida fornecida no anexo x_5 encontrou zero dias com extra declarada, autorizada e trabalho julgado, nos seguintes universos.
+
+| Competência | Pessoas | Dias | Ocorrências |
+|---|---:|---:|---:|
+| 10/2026 | 520 | 8.064 | 0 |
+| 11/2026 | 527 | 8.362 | 0 |
+| 12/2026 | 536 | 8.135 | 0 |
+
+Fonte: anexo x_5 fornecido no pedido. Reexecução da sonda e impacto das demais regras [nao verificado].
+
+Os anexos x_1, x_2 e x_4 foram lidos do próprio pedido. Eles não existem com esses nomes na raiz da cópia. A identificação independente do hash também fica [nao verificado]. Nenhum arquivo foi alterado.
+
+Para as referências abaixo, `C/` significa `app/ponto/calculador/`, `T/` significa `app/ponto/tests/`, `M` significa `app/ponto/motor_calculo_v2.py` e `BL` significa `app/docs/BACKLOG.md`.
+
+# A. Regras que a fatia fecha
+
+| Nº do mapa | Lei e fonte | Motor novo hoje | Entrega da fatia 8 |
+|---:|---|---|---|
+| 13 | O limite da HE recebe somente a pausa indenizada que já saiu do previsto. L-031 e L-032, `app/docs/LEIS.md:79-82`. | Subtrai `intra.devolucao` do excesso. `C/noturno.py:66-74` [confere na 7]. | Conserva a devolução julgada, inclusive por jornada e no dia misto. |
+| 14 | Art. 58, §1º, Súmula 366 e corte TOLERANCIA-PELO-CADASTRO-0712-1445. A tolerância é por marcação e por dia. `app/docs/PROMPTS.md:3636`. | Recebe `p.tolerada`; aplica guarda parcial. `C/noturno.py:65-81` [confere na 7]. | Uma decisão de tolerância para pontualidade e HE, com totalidade dos minutos quando ultrapassada. |
+| 15 | L-006 e HE100-POR-REGIME. CLT paga o excedente a 50%; CCT usa o degrau da convenção. `app/docs/LEIS.md:64,84`, `app/docs/PROMPTS.md:1360`, `BL:1785`. | Reserva a classe acima de 120 min. `C/noturno.py:82-83` [confere na 7]. | Classifica todo excedente devido pela régua vigente, inclusive acima de 120. |
+| 16 | A régua de minutos legais ou de relógio é própria do turno partido. `app/core/regua_cct.py:100-113,443-445`. | Reserva a HE legal do partido. `C/noturno.py:153-154` [confere na 7]. | Calcula o excedente diário na unidade escolhida, preservando a correspondência com os minutos físicos. |
+| 18 | O previsto vem da grade. L-024, `app/docs/LEIS.md:75`. | Recebe `c.regua.previsto_min`. `C/cadastro.py:74-81`. | Usa esse previsto, mantendo separados o trabalho ordinário e a extra declarada. |
+| 24 | A HE noturna pertence à jornada e ao período que a originaram, conforme Súmula 264 e corte de 02/10. `app/docs/PROMPTS.md:344`. | Distribui cotas de relógio, inclusive com recuo entre períodos. `C/noturno.py:88-108` [confere na 7]. | Entrega as cotas definitivas de HE50 e HE100, com origem, unidade e desempate definido. |
+| 43 | Folga trabalhada com escala certa recebe 100%; a hora crua tem destino próprio quando a escala é incerta. `app/ponto/services/dia_pago.py:200-269`, `app/docs/PROMPTS.md:299`. | Reserva toda cota da folga. `C/noturno.py:58-60` [confere na 7]. | Classifica a hora na rubrica de folga, feriado ou trabalho cru conforme os juízos recebidos. |
+| 44 | Feriado elegível paga diretamente pelo ciclo; recusa vigente prevalece. L-097 e emendas. `app/docs/LEIS.md:117`, `app/docs/PROMPTS.md:3251`. | A janela já trata parte dessa liberação; o noturno reserva a HE. `C/pausa_janela.py:71-74`, `C/noturno.py:58-60` [confere na 7]. | Completa o valor diário com a decisão, o ciclo e a natureza da folga. |
+| 45 | A dobra do feriado perde o suprimido indenizado, retirando primeiro o diurno. O trabalho permanece inteiro. `app/docs/PROMPTS.md:2956`, `M:788-828`. | Reserva a cota do feriado. `C/noturno.py:58-60` [confere na 7]. | Produz HE100 total, HE100 de feriado e sua parcela noturna, sem duplicar a indenização. |
+| 49 | O intermitente apura trabalho conforme seu regime, excluindo o calendário de feriados dessa conta. `C/cadastro.py:82`, `C/regras.py:386-396`. | Recebe o calendário vazio e a classificação do dia. | Conserva essa exclusão ao completar a partição das rubricas. |
+
+As regras 4, 5 e 6 do mapa também condicionam a entrega. A fatia 3 fornece as janelas e os recortes julgados; a 8 transforma o trabalho autorizado em HE devida. `app/docs/LEIS.md:117`, `C/pausa_janela.py:71-126`.
+
+## O bloqueio da fatia 7
+
+A extra declarada tem autorização própria. O previsto continua sendo o da jornada ordinária. O trabalho efetivamente realizado dentro da declaração gera HE. `app/docs/DOSSIES.md:180-189`, `app/docs/PROMPTS.md:1103`.
+
+Hoje `_cotas` calcula `trabalho_base − previsto − devolucao`. Se uma hora ordinária faltar e uma hora declarada for trabalhada, o excedente líquido é zero. A extra declarada desaparece. `C/noturno.py:61-86` [confere na 7].
+
+A cura precisa separar a cota declarada da apuração do excedente restante. A pontualidade conserva os seus próprios marcos, o atraso bruto e o teto da L-093. `app/docs/PROMPTS.md:1103`, `app/docs/LEIS.md:113,117`.
+
+## Linhas do BACKLOG
+
+| Linha na cópia | Destino |
+|---|---|
+| `BL:1056` DEGRAU-HE-100-CADASTRO | Encerra quando existir cadastro, nome, leitor e prova pela convenção aplicável. |
+| `BL:1785` O280 | Fecha o complemento de HE diária da obra. A obra inteira fecha na troca. |
+| `BL:1146` V3-RETOMA-FILA | Fecha as parcelas relativas à HE, folga e feriado; as demais seguem seus destinos no mapa. |
+| `BL:1136` V3-HE-NOTURNA-POR-PECA | Consolida a HE definitiva sobre a janela noturna da fatia 7 [confere na 7]. |
+| `BL:1787` saldo da bateria | Recebe os casos e propriedades desta fatia; encerramento integral na 13. |
+| `BL:3468` AVISO-12X36-CLAUSULA-LIGADA | Contém uma pergunta ainda sem resposta para folga-feriado no 12x36 com cláusula de dobra. |
+
+O mapa de 29/12 tem números de linha anteriores aos da cópia. As referências acima usam as linhas localizadas nesta leitura.
+
+# B. Casos pela regra
+
+Todos os casos abaixo são sintéticos. São **20 famílias de casos**, com variantes de fronteira na mesma família.
+
+Convenções comuns do cadastro de teste: [nao verificado]
+
+- Vínculo vigente de 01/12/2026 a 31/01/2027, escala certa, empresa com janela de HE ativa, piso zero, salvo indicação própria.
+- Empresa CLT, sindicato sem regra mais benéfica, tolerância 5 por marcação e 10 no dia, hora noturna reduzida, prorrogação permitida nas jornadas comuns.
+- Os casos são independentes. `D` é a data explicitada, e `D+1` é o dia seguinte.
+- `T` = trabalho em minutos de relógio; `N` = noturno de relógio; `NL` = noturno legal; `I` = intra indenizada; `FT` = folga trabalhada remunerada a 100%; `H50/H100` = classes de HE; `F100` = subconjunto de HE100 de feriado. As parcelas noturnas são indicadas por `H50N/H100N`.
+
+Essas unidades decorrem do contrato atual e das leis. `C/noturno.py:11-12,110-111`, `app/docs/LEIS.md:79-86,117`. Os cadastros e números específicos de B são propostas de teste, com execução [nao verificado].
+
+### B01 — A HE declarada sobrevive ao atraso
+
+Cadastro: D = 12/12/2026, escala comum 22h–06h, pausa 02h–03h, previsto 420, extra declarada de 60 depois, decisão autorizada.
+
+Batidas: D 23:00, D+1 02:00, 03:00, 07:00.
+
+```text
+Trabalho ordinário = 180 + 180 = 360
+Extra declarada trabalhada = 60
+T = 360 + 60 = 420
+H50 = 60
+H100 = 0
+N = 420
+NL = 420 × 8/7 = 480
+H50N = 60
+Atraso bruto = 60
+Teto L-093 = max(420 − 420, 0) = 0
+Atraso líquido = 0
+```
+
+A HE devida é 60. A pontualidade é julgada separadamente. Seu teto escrito usa o trabalho real do dia. `app/docs/DOSSIES.md:180-189`, `app/docs/PROMPTS.md:14,1103`, `app/docs/LEIS.md:113,117`.
+
+O zero de HE hoje é incorreto. `C/noturno.py:74-86` [confere na 7].
+
+### B02 — Extra antes do marco, parcial e com ponta negada
+
+Cadastro: D = 13/12/2026, ordinário 22h–06h, pausa 02h–03h, previsto 420, declaração de 60 antes.
+
+Batidas:
+
+- Consulta feita, sem decisão. D 21:30, D+1 02:00, 03:00, 06:00.
+- Recusa da ponta adicional. D 20:50, D+1 02:00, 03:00, 06:00.
+
+```text
+Primeira variante:
+T = 450
+Declaração realizada = 30
+H50 = 30
+
+Segunda variante:
+T = 490
+Declaração realizada = 60
+Ponta exterior recusada = 10
+H50 = 60
+
+Nas duas:
+N = 420
+NL = 480
+H50N = 0
+```
+
+A hora entre 21h e 22h pertence à declaração. A antecipação exterior em turno que cruza a meia-noite permanece no fato trabalhado. `app/docs/DOSSIES.md:180-187`, `app/docs/LEIS.md:117`.
+
+### B03 — Extra depois do marco, parcial, integral e sem execução
+
+Cadastro: D = 14/12/2026, escala 22h–06h, pausa 02h–03h, previsto 420, declaração de 60 depois.
+
+Batidas comuns: D 22:00, D+1 02:00, 03:00. Última batida em D+1:
+
+| Saída | Decisão | T | H50 | H50N |
+|---|---|---:|---:|---:|
+| 06:00 | Ausente | 420 | 0 | 0 |
+| 06:30 | Ausente | 450 | 30 | 30 |
+| 07:00 | Autorizada | 480 | 60 | 60 |
+| 07:07 | Ponta recusada | 487 | 60 | 60 |
+| 07:30 | Autorizada | 510 | 90 | 90 |
+
+`H100=0` e `I=0` em todas as variantes.
+
+A última variante morde duas curas ingênuas. Somar a declaração ao excesso daria 150; limitar a HE à declaração daria 60. O devido é 90. `app/docs/DOSSIES.md:183-189`, `app/docs/LEIS.md:117`.
+
+### B04 — Consulta de decisão falhou
+
+Cadastro: D = 15/12/2026, mesmos marcos e pausa de B03, previsto 420, extra declarada de 60 depois, consulta indisponível.
+
+Batidas: D 22:00, D+1 02:00, 03:00, 07:20.
+
+```text
+T = 500
+N = 500
+NL = 571,428571
+Declaração efetivamente cumprida = 60
+Ponta exterior = 20
+Se autorizada, H50 total = 80
+Se recusada, H50 total = 60
+```
+
+Os 60 declarados são conhecidos. A HE total fica indeterminada até conhecer a decisão dos 20. Se a saída fosse 07:00, a HE seria decidível em 60. `app/docs/DOSSIES.md:180-189`, `app/docs/LEIS.md:117`.
+
+Consulta vazia e consulta falha são situações distintas. `C/dia_e_pares.py:87-94`.
+
+### B05 — Fronteiras de 5, 6, 10 e 11 minutos
+
+Cadastro: D = 16/12/2026, comercial 08h–17h, pausa 12h–13h, previsto 480, extra declarada zero, decisão autorizada.
+
+Batidas intermediárias em D 12:00 e 13:00.
+
+| Extremidades em D | T | Variações | HE50 |
+|---|---:|---|---:|
+| 08:00–17:05 | 485 | 0 + 5 | 0 |
+| 08:00–17:06 | 486 | 0 + 6 | 6 |
+| 07:55–17:05 | 490 | 5 + 5 | 0 |
+| 07:55–17:06 | 491 | 5 + 6 | 11 |
+
+Se o sindicato aplicável declarar 8/12, a última variante fica tolerada, com HE50 zero.
+
+O limite por marca é exercido juntamente com o limite diário. Passando a tolerância, paga-se a totalidade. `app/docs/PROMPTS.md:3636`, `C/pontualidade.py:132-136` [confere na 5].
+
+### B06 — Entrada antecipada exterior, sem declaração nem decisão
+
+Cadastro: D = 17/12/2026, escala comum 22h–06h, pausa 02h–03h, previsto 420, declaração zero.
+
+Batidas: D 21:30, D+1 02:00, 03:00, 06:00.
+
+```text
+T = 450
+Base ordinária = 420
+Ponta = 30
+N = 420
+NL = 480
+Consulta vazia: HE exterior pendente, 30
+Recusa: HE = 0
+Autorização: H50 = 30, H50N = 0
+```
+
+Controle diurno: escala 08h–17h, pausa 12h–13h, batidas 07h30, 12h, 13h, 17h; sem autorização, a entrada exterior segue o marco, com T computável de 480 e ponta de 30. `app/docs/LEIS.md:117`.
+
+### B07 — CLT, acima do limite de duas horas
+
+Cadastro: D = 18/12/2026, comercial 08h–17h, pausa 12h–13h, previsto 480, autorização integral.
+
+Batidas: D 08:00, 12:00, 13:00 e saída:
+
+| Saída | T | HE devida | H50 | H100 |
+|---|---:|---:|---:|---:|
+| 18:59 | 599 | 119 | 119 | 0 |
+| 19:00 | 600 | 120 | 120 | 0 |
+| 19:01 | 601 | 121 | 121 | 0 |
+| 21:52 | 772 | 292 | 292 | 0 |
+
+A última variante exige a jornada julgada como fechada. O excesso do teto temporal recebe seu sinal próprio. A hora já trabalhada e autorizada continua devida, conforme o corte do teto que virou aviso. `app/docs/CORTES.md:1010`, `app/docs/PROMPTS.md:1360`, `T/test_o280_bateria_da_lei.py:4011-4036`.
+
+### B08 — CCT com degrau cadastral
+
+Cadastro: D = 19/12/2026, escala e pausa de B07, sindicato sintético com cláusula vigente de 50% até 120 e 100% depois, decisão autorizada.
+
+Batidas: D 08:00, 12:00, 13:00 e saída:
+
+| Saída | T | Excesso | H50 | H100 total |
+|---|---:|---:|---:|---:|
+| 19:00 | 600 | 120 | 120 | 0 |
+| 19:01 | 601 | 121 | 120 | 1 |
+| 20:00 | 660 | 180 | 120 | 60 |
+| 21:52 | 772 | 292 | 120 | 172 |
+
+`F100=0` em todos os dias comuns.
+
+Controle de cadastro: com degrau sintético de 90, o excedente de 180 resulta em 90/90, desde que essa cláusula esteja comprovada no cadastro. Com CCT vigente cujo degrau ainda não foi conferido, aplica-se a pergunta I.1. `BL:1056,1785`, `app/core/regua_cct.py:45-60`.
+
+### B09 — Turno partido em minutos legais
+
+Cadastro: D = 20/12/2026, empresa CCT, régua legal, marcos 22h–10h, vão declarado 02h–05h, previsto 540, prorrogação ativa, hora reduzida, degrau 120. Consulta de decisão feita e vazia.
+
+Batidas: D 22:00, D+1 02:00, 05:00, 10:00. Uma jornada julgada com dois blocos.
+
+```text
+T = 240 + 300 = 540
+N = 540
+NL = 540 × 8/7 = 617,142857
+Ganho da hora reduzida = 77,142857
+Limite legal diário = min(540, 480) = 480
+HE legal = 617,142857 − 480 = 137,142857
+H50 legal = 120
+H100 legal = 17,142857
+Extensão física da HE noturna = 120 min
+H50N físico = 105
+H100N físico = 15
+```
+
+Todo trabalho está dentro dos marcos. O excedente nasce da régua legal da convenção. No controle pela régua de relógio, o excedente é zero.
+
+A autoridade do partido é o vão declarado. A hora simples da cláusula específica do 12x36 não vale neste caso. `app/escala/servico_jornada.py:130-157`, `app/core/regua_cct.py:443-445,501-503`, `M:3588-3607`.
+
+### B10 — 05h exatas e virada de competência
+
+Cadastro: D = 31/12/2026, comum 22h–06h, pausa 05h30–06h30, previsto 420, autorização integral.
+
+Batidas: D 22:00, 01/01/2027 05:30, 06:30, 07:00.
+
+```text
+T = 450 + 30 = 480
+N = 480
+NL = 548,571429
+H50 = 480 − 420 = 60
+H50N = 60
+```
+
+A jornada pertence a 31/12. A competência que contém esse dia é a da janela cadastrada da empresa.
+
+Controle às 05h exatas: escala 22h–05h, pausa 02h–03h, previsto 360, batidas 31/12 22:00, 01/01 02:00, 03:00, 05:00.
+
+```text
+T = N = 360
+NL = 411,428571
+HE = 0
+```
+
+L-035, L-085 e Súmula 60-II. `app/docs/LEIS.md:85,119`, `BL:1136`.
+
+### B11 — Dia sem pausa, com intervalo indenizável
+
+Cadastro: D = 21/12/2026, comercial 08h–17h, pausa cadastrada 12h–13h, previsto 480, `intervalo_indenizavel=True`, autorização integral.
+
+Batidas: D 08:00 e 18:00.
+
+```text
+T = 600
+Pausa gozada = 0
+Suprimido = 60
+I = 60
+Devolução = min(60, 60) = 60
+Limite HE = 480 + 60 = 540
+H50 = 600 − 540 = 60
+```
+
+Com a pausa batida das 12h às 12h50, a supressão de 10 é tolerada. Se a volta for às 12h49, indenizam-se os 11 minutos inteiros. `app/docs/LEIS.md:79-82`.
+
+### B12 — Pausa confirmada, por duração, residual e cobrindo 00–05
+
+Cadastro principal: D = 22/12/2026, comum CCT, 21h45–05h15, sem prorrogação, pausa confirmada por duração de 60, previsto líquido 390.
+
+Batidas: D 21:45, D+1 05:15.
+
+```text
+Envelope = 450
+Diurno = 15 + 15 = 30
+Noturno bruto = 420
+Desconto primeiro na base e no diurno = 30
+Desconto residual noturno = 30
+T = 390
+N = 390
+NL = 445,714286
+HE = 0
+```
+
+Se houver marca de indenizável em pausa por duração sem batida, observar o corte específico de desconto, pergunta e ausência de indenização. `app/docs/CORTES.md:1069`, `app/docs/PROMPTS.md:4044`.
+
+Controle de pausa confirmada abrangendo toda a madrugada: escala 22h–07h, pausa julgada 00h–05h, previsto 240, CLT com prorrogação. Batidas D 22:00, D+1 00:00, 05:00, 07:00.
+
+```text
+T = 120 + 120 = 240
+N = 240
+NL = 274,285714
+HE = 0
+```
+
+A pausa comprovada preserva a identidade e a prorrogação da jornada. Se a própria pausa estiver indeterminada, os campos dependentes permanecem indeterminados. `app/docs/LEIS.md:82,85`, `C/noturno.py:126-140` [confere na 7].
+
+### B13 — Folga trabalhada e negativa
+
+Cadastro: D = 23/12/2026, escala comum, célula de folga, previsto zero, fora de feriado, escala certa, pausa não exigida.
+
+Batidas: D 21:00, D+1 01:00.
+
+```text
+Trabalho de fato = 240
+N = 180
+NL = 205,714286
+
+Autorizada: FT = 240; H50 = H100 = 0
+Recusada: FT = 0
+Sem decisão: FT pendente de 240
+```
+
+O adicional noturno de 180 minutos de relógio permanece devido nas três situações. A folga não tem atraso nem antecipada.
+
+Controle de escala incerta, com trabalho liberado: 240 minutos crus, preservando a parcela noturna. Controle de intermitente: a mesma duração entra no trabalho comum, pelo próprio regime. `app/docs/CORTES.md:1004`, `app/docs/PROMPTS.md:299`, `app/ponto/services/dia_pago.py:200-269`, `C/regras.py:390-396`.
+
+### B14 — Dia misto
+
+Cadastro: D = 24/12/2026, CLT 12x36, marcos normais 07h–19h, pausa 12h–13h, previsto 660. Por hipótese de teste, o juiz fornece uma jornada normal e outra de folga, esta autorizada. [nao verificado]
+
+Batidas:
+
+- D 07:30, 12:00, 13:00, 19:00.
+- D 20:00, D+1 03:00, sem pausa, com intervalo indenizável.
+
+```text
+Normal = 270 + 360 = 630
+Folga = 420
+Trabalho total = 1.050
+I da normal = 0
+I da folga = 60
+FT = 420
+HE ordinária = 0
+N da folga = 300
+Atraso bruto da normal = 30
+```
+
+A pontualidade final depende da pergunta I.2. A atribuição normal/folga depende da autoridade pedida em I.3. Os casos anteriores comprovam a conta quando essa partição está entregue. `BL:2976`, `T/test_v3_intra_dia_misto.py:47-90`, `C/pontualidade.py:123-126` [confere na 5].
+
+### B15 — Feriado em dobra e intervalo suprimido
+
+Cadastro: D = 25/12/2026, feriado carregado para o posto, jornada comum que dobra, marcos 18h–02h, pausa prevista de 60, indenizável, previsto 420.
+
+Batidas: D 18:00, D+1 02:00.
+
+```text
+T = 480
+N = 240
+NL = 274,285714
+I = 60
+Diurno disponível = 240
+HE100 de feriado = 480 − 60 = 420
+H100N = 240
+H50 = 0
+```
+
+Variante toda noturna, 22h–06h, com o mesmo previsto e sem pausa:
+
+```text
+T = N = 480
+I = 60
+HE100 de feriado = 420
+H100N = 420
+```
+
+Variante de folga pelo feriado, com escala certa e ciclo elegível: consulta vazia permite a dobra. Recusa vigente bloqueia a rubrica remunerada de HE/folga; o noturno do trabalho julgado continua devido. `app/docs/PROMPTS.md:2956,3143,3251`, `app/docs/CORTES.md:1004`, `app/docs/LEIS.md:117,120`.
+
+### B16 — Feriado já compensado no 12x36
+
+Cadastro: D = 25/12/2026, 12x36, plantão previsto 19h–07h, pausa 23h–00h, previsto 660, empresa CLT.
+
+Batidas: D 19:00, 23:00, D+1 00:00, 07:00.
+
+```text
+T = 660
+N = 420 − 60 = 360
+NL = 411,428571
+HE50 = HE100 = F100 = 0
+```
+
+Controle CCT sintético com dobra expressamente cadastrada, hora simples e sem prorrogação:
+
+```text
+T = 660
+N = NL = 360
+HE100 = F100 = 660
+H100N = 360
+```
+
+A folga verdadeira no feriado do 12x36 com essa cláusula ligada continua sendo pergunta I.4. `app/docs/LEIS.md:85-86,120`, `app/core/models.py:52-61`, `BL:3468`.
+
+### B17 — Créditos integral, parcial e do dia vizinho
+
+Cadastro: D = 26/12/2026, comercial 08h–17h, pausa 12h–13h, previsto 480, declaração autorizada de 20 depois.
+
+Batidas: D 08:40, 12:00, 13:00, 17:20.
+
+```text
+Ordinário = 440
+Extra declarada = 20
+T = 460
+H50 = 20
+Atraso bruto = 40
+Teto L-093 = 20
+
+Crédito solto de 15 no próprio dia:
+Atraso líquido = 20 − 15 = 5
+
+O mesmo crédito solto no dia anterior:
+Atraso líquido = 20
+
+Abono integral aprovado:
+Previsto descoberto = 480 − 460 = 20
+H50 permanece 20
+```
+
+Controle de madrugada: jornada de 31/12 iniciada às 22h. Uma parcial de 01/01 às 15h–16h fica exterior à jornada encerrada pela manhã; uma parcial de 01/01 às 02h–04h pode cobrir a ponta efetivamente descoberta dessa jornada.
+
+O crédito deve atingir a sua interseção própria. `app/ponto/services/dia_pago.py:280-285,386-421`, `app/ponto/services/credito_parcial.py:86-97`, `C/pontualidade.py:82-89,138-151` [confere na 5].
+
+### B18 — Compensação
+
+Cadastro: D = 27/12/2026, comercial CCT, 08h–17h, pausa 12h–13h, previsto 480, decisão autorizada; convenção admite compensação.
+
+Batidas: D 08:00, 12:00, 1
+
+[truncado em 20000 de 46222 caracteres]
+
+## 31/12 14:09 · sessao 0605f12eaaf4 · O280 · leitura · origem=Code
+
+RESUMO: achado | proximo: responder 15 perguntas, confirmar a fatia 8 e autorizar novo teto de 295 linhas de produto e 210 de teste | onde: app/docs/CORTES.md:2434,2438
+
+O estudo encontrou três mudanças importantes em relação ao mapa de 29/12. A carga semanal passou a ter cadastro por vigência, o dono resolveu a exclusão da dobra de feriado do reflexo do DSR e o saldo de banco de horas continua tendo leitores. `app/ponto/calculador/cadastro.py:53–54`, `app/docs/CORTES.md:3851`, `app/relatorios/pdf_espelho.py:518–521`.
+
+Os dois anexos foram lidos pelo texto fornecido. Os respectivos arquivos não estavam disponíveis na cópia. A confirmação independente do hash pelo Git também ficou [nao verificado].
+
+Só houve leitura. Nenhum arquivo foi criado, editado ou apagado. Testes, impacto em produção e aprovação final das fatias 5, 6 e 7 [nao verificado]. [nao verificado]
+
+# A. REGRAS QUE A FATIA FECHA
+
+## Regra 17 — Excedente semanal
+
+**Lei.** CLT, art. 59, convenção aplicável e EC141. A carga geral é de 2.640 minutos até 15/12/2026, 2.520 até 15/12/2027 e 2.400 daí em diante. Posto de contrato público pode ter carga própria cadastrada. A semana mista de 14 a 20/12/2026 tem referência escrita de 42h34. `app/docs/CORTES.md:1178,2434`.
+
+O excedente semanal desconta os minutos já pagos em HE, folga trabalhada e feriado. `app/docs/PROMPTS.md:3341`, `app/docs/CORTES.md:2438`.
+
+**Hoje.** O novo recebe a carga por dia, mas ainda não fecha a semana. A régua antiga `semanal_44` existe e o caminho cadastral de produção não a seleciona. `app/ponto/calculador/cadastro.py:53–54`, `app/core/regua_cct.py:46,113,445`, `app/docs/CORTES.md:1178`.
+
+**Passa a fazer.** Apurar a semana completa das escalas semanais, com carga vigente e dedução das parcelas já pagas. Os ciclos que a EC141 manda medir pelo mês ficam fora dessa conta semanal. `app/docs/CORTES.md:1180,2434–2438`.
+
+## Regra 50 — Descanso semanal perdido
+
+**Lei.** Lei 605/49, art. 6, L-039 e L-088. Falta injustificada em dia obrigatório pode retirar o descanso. A falta precisa estar decidida. O furo sozinho permanece uma questão em aberto. `app/docs/LEIS.md:89,122`, `app/docs/CORTES.md:654`.
+
+A suspensão desconta a jornada prevista e perde o DSR da semana. `app/docs/CORTES.md:684`.
+
+**Hoje.** O calculador utiliza a falta e os ajustes provenientes do fechamento antigo. `app/ponto/calculador/regras.py:554–564`, `app/ponto/services/fechamento.py:1539–1544`.
+
+**Passa a fazer.** Julgar a consequência semanal das faltas, coberturas e dias obrigatórios já decididos, preservando a dúvida quando faltar informação. `app/docs/LEIS.md:124`.
+
+## Regra 51 — Reflexo das extras no descanso
+
+**Lei.** Súmula 172, Lei 605/49 e REGRA-51-A-2912-2104. A dobra do feriado fica fora da base do reflexo. `app/docs/LEIS.md:869`, `app/docs/CORTES.md:3851`.
+
+A bateria já contém a conta de 150 minutos de HE comum, cinco dias trabalhados e dois repousos, resultando em 60 minutos de reflexo. `app/ponto/tests/test_o280_bateria_da_lei.py:1596–1628`.
+
+**Hoje.** O reflexo mensal continua sendo recebido pronto. `app/ponto/calculador/regras.py:561–562`.
+
+**Passa a fazer.** Calcular o reflexo depois da HE diária e semanal definitivas, usando os dias trabalhados e os repousos reconhecidos. `app/ponto/tests/test_o280_bateria_da_lei.py:1596–1628`.
+
+## Regra 52 — Banco de horas
+
+**Lei.** CLT, art. 59, §2, e convenções aplicáveis. Compensação exige as condições do acordo. As convenções registradas incluem prazo, limites e fatores diferentes de crédito. `app/docs/LEIS.md:963,1004–1005,1066–1067`.
+
+**Hoje.** O novo recebe o saldo mensal calculado pelo v2. `app/ponto/calculador/regras.py:563–564`, `app/ponto/services/fechamento.py:1544`.
+
+**Passa a fazer.** Se autorizado, calcular o saldo pela base contratual e pelas condições de compensação comprovadas, retirando minutos já remunerados. A definição do saldo informativo atualmente exibido permanece uma pergunta de lei, seção I. `app/ponto/motor_calculo_v2.py:3910–3942`, `app/docs/LEIS.md:1004,1066`.
+
+### BACKLOG
+
+| Linha | Entrega da fatia 9 |
+|---|---|
+| `app/docs/BACKLOG.md:2049` | A parte do cálculo semanal da EC141 destinada à bateria do motor novo. O cadastro e as medidas próprias da EC141 têm vida separada. |
+| `app/docs/BACKLOG.md:2452` | CMP-14, repouso indevidamente apurado após desligamento. |
+| `app/docs/BACKLOG.md:2585` | Parcela referente ao banco e DSR comerciais por data civil. |
+| `app/docs/BACKLOG.md:1787` | Casos semanais e mensais remanescentes da bateria, conforme a cobertura comprovada. |
+| `app/docs/BACKLOG.md:1785,1796,1305,1133` | O280, O287, O-DIA-PAGO S5 e V3-RETOMA recebem avanço parcial. Seus encerramentos dependem das fatias posteriores. |
+
+São quatro regras do mapa. A conclusão das quatro depende das respostas de lei, especialmente da regra 52. A aprovação de qualquer uma nesta cópia [nao verificado].
+
+# B. OS CASOS PELA REGRA
+
+Todos os exemplos abaixo são sintéticos, propostos para teste. Sua execução está [nao verificado]. [nao verificado]
+
+## Cadastro comum dos exemplos
+
+Salvo indicação diferente, empresa CLT, sindicato sem tolerância cadastrada, portanto 5 minutos por marcação e 10 no dia, corte da competência no dia 21, vínculo empregado vigente desde 01/11/2026, sem banco de horas pactuado. HE fora dos marcos expressamente autorizada quando indicada. `app/docs/PROMPTS.md:3636`, `app/docs/LEIS.md:77,84,117`.
+
+Para evitar repetir quatro horários em cada linha, os seguintes são padrões completos de batida:
+
+| Padrão | Marcos e batidas normais | Pausa | Previsto |
+|---|---|---|---:|
+| P1 | 08:00 E, 12:00 S, 13:00 E, 17:00 S | 12:00–13:00 | 480 |
+| P2 | 08:00 E, 12:00 S, 13:00 E, 17:24 S | 12:00–13:00 | 504 |
+| P3 | 08:00 E, 12:00 S, 13:00 E, 17:48 S | 12:00–13:00 | 528 |
+| P4 | 08:00 E, 12:00 S, 13:00 E, 18:00 S | 12:00–13:00 | 540 |
+
+Nos exemplos com jornadas distribuídas acima de oito horas, pressupõe-se o cadastro da escala e a classificação diária correspondente pela fatia 8. A jornada semanal acima da carga vigente não fica dispensada pelo fato de estar cadastrada. `app/docs/CORTES.md:2432–2438` [confere na 8].
+
+## B01. Semana exata de 44 horas
+
+Escala 6x1, semana 07–13/12/2026. Batidas P1 de 07 a 11/12. Em 12/12, 08:00 E e 12:00 S, sem intervalo cadastrado. Domingo repouso.
+
+- Trabalho = 5 × 480 + 240 = **2.640**.
+- Limite = 2.640.
+- HE diária = 0.
+- HE semanal = 0.
+- Reflexo = 0.
+
+`app/docs/CORTES.md:2434`, `app/escala/models.py:10`.
+
+## B02. Cinco minutos em uma marcação
+
+Cadastro e batidas de B01, exceto entrada de 07/12 às 07:55, autorizada.
+
+- Variação = 5.
+- Trabalho medido = 2.645.
+- HE diária = 0.
+- Excedente semanal bruto = 5.
+- HE semanal = 0 ou 5, conforme a extensão da tolerância à semana.
+
+A tolerância diária está decidida. A consequência semanal consta da pergunta I.5. `app/docs/PROMPTS.md:3636`, `app/ponto/tests/test_tolerancia_he.py:49–55`.
+
+## B03. Seis minutos em uma marcação
+
+B01, com entrada de 07/12 às 07:54, autorizada.
+
+- Variação = 6, acima de 5.
+- Trabalho = 2.646.
+- HE diária integral = 6.
+- Excedente bruto semanal = 6.
+- HE adicional semanal = max(0, 6 − 6) = **0**.
+- Reflexo da HE, com seis dias trabalhados e um repouso = 6 ÷ 6 = **1**.
+
+`app/docs/PROMPTS.md:3636`, `app/docs/CORTES.md:2438,3851` [confere na 5 e na 8].
+
+## B04. Dez minutos no dia
+
+B01, com entrada 07:55 e saída 17:05 em 07/12, ambas autorizadas.
+
+- Cada ponta = 5.
+- Soma = 10.
+- Trabalho = 2.650.
+- HE diária = 0.
+- Excedente semanal bruto = 10.
+- HE semanal = 0 ou 10, pela questão I.5.
+
+`app/docs/PROMPTS.md:3636` [confere na 5].
+
+## B05. Onze minutos no dia
+
+B01, com entrada 07:54 e saída 17:05 em 07/12, autorizadas.
+
+- Variações = 6 + 5 = 11.
+- Trabalho = 2.651.
+- HE diária integral = 11.
+- HE semanal adicional = max(0, 2.651 − 2.640 − 11) = **0**.
+
+`app/docs/PROMPTS.md:3636`, `app/docs/CORTES.md:2438` [confere na 5 e na 8].
+
+## B06. HE diária e semanal na mesma semana
+
+Escala 5x2, P3, semana 04–10/01/2027. Batidas P3 de 04 a 08/01, exceto saída de 04/01 às 18:48, autorizada. Dois repousos.
+
+- Trabalho = 5 × 528 + 60 = 2.700.
+- Carga semanal = 2.520.
+- Excedente bruto = 180.
+- HE diária paga = 60.
+- HE semanal adicional = 180 − 60 = **120**.
+- Total de HE = 60 + 120 = **180**.
+- Reflexo = 180 ÷ 5 × 2 = **72**.
+
+A conta ingênua que paga os 180 novamente entregaria 240 minutos de HE. `app/docs/CORTES.md:2434,2438,3851` [confere na 8].
+
+## B07. A última jornada já está paga como folga trabalhada
+
+Mesmo cadastro P3 de B06. Batidas normais de 04 a 08/01. Em 09/01, folga reconhecida com trabalho autorizado 08:00–10:00, escala certa. Dia 10 repouso.
+
+- Trabalho = 5 × 528 + 120 = 2.760.
+- Excedente bruto = 2.760 − 2.520 = 240.
+- Folga trabalhada paga = 120.
+- HE semanal adicional = 240 − 120 = **120**.
+
+Os 120 minutos adicionais precisam ser atribuídos a trabalho elegível ainda sem HE. Atribuí-los à última jornada repetiria minutos já pagos.
+
+O reflexo será 20 minutos com um repouso e exclusão da folga paga da base. A quantidade de repousos e o tratamento dessa folga no reflexo são I.9 e I.13. `app/docs/CORTES.md:2438`, `app/folha/export.py:519–523`.
+
+## B08. Feriado remunerado em dobro
+
+Escala 5x2, P1, semana 09–15/11/2026, com feriado municipal hipotético em 13/11 e dobra aplicável.
+
+- 09/11: P1, saída 18:00.
+- 10/11: P1, saída 18:30.
+- 11 e 12/11: P1.
+- 13/11: 08:00 E, 12:00 S, 13:00 E, 14:00 S.
+- 14 e 15/11: repousos.
+
+Conta:
+
+- HE comum = 60 + 90 = 150.
+- Dobra de feriado = 300.
+- HE semanal adicional = 0.
+- Reflexo = 150 ÷ 5 × 2 = **60**.
+- Reflexo indevido incluindo feriado = 450 ÷ 5 × 2 = 180.
+
+`app/docs/CORTES.md:3851`, `app/ponto/tests/test_o280_bateria_da_lei.py:1596–1628`.
+
+## B09. Semana atravessa o dia 20/21
+
+Escala 5x2, P4. Vínculo A até 20/01/2027, vínculo B desde 21/01, no mesmo empregador e sem interrupção contratual. Batidas P4 de 18 a 22/01. Repousos em 23 e 24/01.
+
+- Trabalho até dia 20 = 3 × 540 = 1.620.
+- Trabalho após dia 20 = 2 × 540 = 1.080.
+- Trabalho da semana = 2.700.
+- HE diária = 0.
+- HE semanal adicional = 2.700 − 2.520 = **180**.
+- Reflexo = 180 ÷ 5 × 2 = **72**.
+
+Pelo precedente PA10, recomendo que os 180 e o reflexo semanal pertençam à competência 02/2027, uma vez, com origem na semana de 18/01. A generalização do corte está em I.1. `app/docs/PROMPTS.md:3751`, `app/docs/LEIS.md:77,119,155`.
+
+## B10. Mudança da carga legal dentro da semana
+
+Escala 5x2, P4, vínculo contínuo. Batidas de 14 a 18/12/2026, repousos em 19 e 20/12.
+
+- Trabalho = 5 × 540 = 2.700.
+- Carga mista escrita = 42h34 = 2.554.
+- HE diária = 0.
+- HE semanal adicional = 2.700 − 2.554 = **146**.
+
+A diferença de fração na proporcionalização geral fica em I.4. `app/docs/CORTES.md:1178,2434`.
+
+## B11. Mudança de escala e vínculo no meio da semana
+
+Semana 04–10/01/2027. Mesmo empregador, sem desligamento.
+
+- Vínculo A até 05/01, escala 5x2 P4. Batidas em 04 e 05/01.
+- Vínculo B desde 06/01, escala 5x2, marcos 08:00–17:30, pausa 12:00–13:00. Batidas nesses marcos de 06 a 08/01.
+- Repousos em 09 e 10/01.
+
+Conta:
+
+- A = 2 × 540 = 1.080.
+- B = 3 × 510 = 1.530.
+- Semana = 2.610.
+- Limite geral = 2.520.
+- Excedente semanal = **90**, se a apuração acompanha o contrato contínuo.
+- Reiniciar um teto integral por vínculo produziria 0.
+
+`app/docs/LEIS.md:72,119,155`, `app/docs/CORTES.md:2434`. Decisão I.2.
+
+## B12. Admissão na quarta-feira
+
+Admissão e vínculo em 06/01/2027, escala 5x2 P3, trabalho de 06 a 08/01 exatamente nos marcos. Repousos em 09 e 10/01.
+
+- Trabalho = 3 × 528 = 1.584.
+- Aplicando teto semanal integral = max(0, 1.584 − 2.520) = 0.
+- Aplicando teto proporcional aos três dos cinco dias = 2.520 × 3 ÷ 5 = 1.512.
+- Excedente pela segunda interpretação = 1.584 − 1.512 = **72**.
+
+Para um horista, a base ilustrativa do primeiro repouso seria 528 minutos por dia efetivamente trabalhado, ou 316,8 por cinco dias da escala.
+
+Se o contrato terminar em 08/01, o recorte posterior ao desligamento tem zero DSR preservado, perdido ou reflexo. `app/docs/FILA.md:21,34–36`, `app/docs/RELATO-ARQUIVO.md:45652`. Decisões I.3 e I.11.
+
+## B13. Falta integral decidida
+
+Escala 5x2 P2, semana 11–17/01/2027.
+
+- 11/01: P2, saída 18:24, HE autorizada.
+- 12, 14 e 15/01: P2.
+- 13/01: nenhuma batida, falta integral aprovada, sem cobertura.
+- 16 e 17/01: repousos.
+
+Conta:
+
+- Trabalho = 4 × 504 + 60 = 2.076.
+- Falta = **504**.
+- HE diária = 60.
+- HE semanal adicional = 0.
+- Semana atingida pela perda de DSR = 1.
+- Reflexo do repouso perdido = 0.
+
+A extensão da perda aos dois repousos e o valor devido pelo outro estão em I.8. A variante com suspensão tem a perda semanal expressamente decidida. `app/docs/CORTES.md:654,684`, `app/docs/LEIS.md:89`.
+
+## B14. Mesmo dia integralmente abonado
+
+B13, com ausência integral aprovada que abona em 13/01 e vence a falta.
+
+- Trabalho físico = 2.076.
+- Abono = 504.
+- Falta = **0**.
+- Semana perdida pela falta anterior = 0.
+- HE semanal adicional = 0.
+- Reflexo pelos quatro dias trabalhados = 60 ÷ 4 × 2 = **30**.
+- Reflexo contando o dia abonado no divisor = 60 ÷ 5 × 2 = **24**.
+
+O abono não cria um terceiro repouso. A escolha do divisor consta de I.10. `app/docs/LEIS.md:839`, `app/docs/CORTES.md:890`, `app/ponto/catalogo/ausencias.py:9–19`.
+
+## B15. Dia com dúvida
+
+B13, substituindo a falta de 13/01 por uma única entrada às 08:00, sem saída nem ausência decidida.
+
+- Trabalho dos outros dias = 2.076.
+- HE conhecida dos outros dias = 60.
+- Trabalho do turno aberto = indeterminado.
+- Falta descontável decidida = 0.
+- HE semanal e DSR da semana = **indeterminados**, com causa.
+
+Conservar os 60 conhecidos. Uma cura que transforma todo dia sem par em falta inventaria 504 minutos de desconto e uma perda de DSR. `app/docs/LEIS.md:89,122,124`, `app/ponto/calculador/dia_e_pares.py:62–70`.
+
+## B16. Dia sem pausa
+
+Escala 5x2 P2, intervalo cadastrado de 60 minutos, indenizável. Semana 11–17/01/2027.
+
+- 11/01: 08:00 E e 17:24 S, sem gozo da pausa, fato confirmado.
+- 12 a 15/01: P2.
+- 16 e 17/01: repousos.
+
+Conta:
+
+- Trabalho em 11/01 = 564.
+- Suprimido = 60 − 0 = 60.
+- Indenização = **60**.
+- Limite diário com devolução = 504 + 60 = 564.
+- HE diária = 0.
+- Trabalho semanal = 564 + 4 × 504 = 2.580.
+- Excedente semanal bruto = **60**.
+
+A indenização permanece em sua rubrica. A questão I.14 trata da inclusão dos 60 minutos efetivamente trabalhados no excedente semanal e no saldo de compensação. `app/docs/LEIS.md:79–82`, `app/ponto/calculador/intrajornada.py:77–89` [confere na 6].
+
+## B17. Noturno e 05:00 exatas
+
+Escala semanal com dois repousos, sindicato sem afastamento da hora reduzida, jornada comum CLT. Vínculo contínuo. Semana 04–10/01/2027.
+
+- 04/01: 21:00 E, 05/01 00:00 S e 01:00 E, 05:00 S.
+- 05/01: 21:00 E, 06/01 00:00 S e 01:00 E, 05:00 S.
+- 07, 08 e 09/01: 08:00 E, 12:00 S, 13:00 E, 19:00 S.
+- 06 e 10/01: repousos da escala, sendo a saída de 06/01 pertencente à jornada do dia 05.
+
+Marcos correspondentes às batidas, pausa de 60 minutos em cada jornada. Para o teste semanal, as cotas diárias definitivas são zero pela distribuição cadastrada [confere na 8]. [nao verificado]
+
+- Cada noite = 420 minutos de relógio, dos quais 360 noturnos.
+- Total diurno das três jornadas = 3 × 600 = 1.800.
+- Semana de relógio = 2 × 420 + 1.800 = 2.640.
+- Noturno legal = 720 × 8 ÷ 7 = 822,857.
+- Semana em minutos legais = 2.640 − 720 + 822,857 = 2.742,857.
+- Excedente por relógio = **120**.
+- Excedente por minutos legais = **222,857**.
+
+A saída às 05:00 encerra a janela, sem criar minuto posterior ou novo dia trabalhado. `app/docs/LEIS.md:85,119`, `app/ponto/calculador/noturno.py:23–34,144–160` [confere na 7]. Decisões I.6 e I.7.
+
+## B18. 12x36 com semana de quatro plantões
+
+Escala 12x36 diurna, vínculo contínuo, marcos 07:00–19:00, pausa 12:00–13:00. Batidas nesses marcos em 04, 06, 08 e 10/01/2027.
+
+- Trabalho diário = 660.
+- Trabalho semanal = 4 × 660 = 2.640.
+- HE semanal pelo simples excesso de 42 horas = **0**.
+- A cura que aplica indistintamente o teto das escalas semanais geraria 120 indevidos.
+
+O regime tem referência própria. `app/docs/CORTES.md:1180,2436`, `app/docs/LEIS.md:964,1026,1074`.
+
+## B19. Banco e jornada contratual inferior ao máximo legal
+
+Escala comercial 5x2 P1, semana 07–13/12/2026, jornada contratual de 40 horas. Batidas P1 de 07 a 11/12, exceto saída de 07/12 às 18:00, autorizada. Sem acordo de banco comprovado.
+
+- Trabalho = 2.400 + 60 = 2.460.
+- HE já paga = 60.
+- Trabalho restante = 2.400.
+- Saldo pela referência contratual = 2.400 − 2.400 = **0**.
+- Saldo pela referência fixa de 44 horas = 2.400 − 2.640 = **−240**.
+
+O cadastro e as condições do acordo determinam se algum saldo pode ser utilizado como banco. `app/docs/LEIS.md:963,1004,1066`, `app/ponto/motor_calculo_v2.py:3910–3942`. Decisão I.15.
+
+## B20. Atraso parcial e DSR
+
+Escala 5x2 P2, semana 11–17/01/2027. Batidas P2 de 11 a 15/01, exceto entrada de 13/01 às 08:06. Atraso injustificado decidido como atraso, sem compensação.
+
+- Trabalho = 5 × 504 − 6 = 2.514.
+- Pontualidade descontável = 6.
+- Falta integral ou parcial na rubrica de falta = **0**.
+- HE semanal = 0.
+- Efeito sobre DSR = objeto da pergunta I.12.
+
+`app/docs/LEIS.md:907`, `app/docs/CORTES.md:4183–4188` [confere na 5].
+
+# C. ONDE SE MEXE E QUEM MAIS LÊ
+
+## O que os corpos antigos fazem
+
+O `grep` inicial por funções com nomes de semana, DSR e banco retornou vazio. Os três cálculos estão dentro dos métodos mensais, com estes corpos:
+
+| Corpo | Comportamento observado |
+|---|---|
+| `app/ponto/motor_calculo_v2.py:3032–3120` | DSR, ausência de trabalho nos dias obrigatórios e reflexo. Tem ramo de compatibilidade sem dias previstos. |
+| `app/ponto/motor_calculo_v2.py:3583–3653` | No ramo `semanal_44`, deixa de fazer HE diária, agrupa segunda a domingo, exclui feriado, aplica tolerância multiplicada pelos dias e lança a HE no último período. |
+| `app/ponto/motor_calculo_v2.py:3910–3942` | Saldo comercial, carga proporcional de 44 horas, menos extras remuneradas. |
+| `app/ponto/motor_calculo_v2.py:3944–3990` | Recalcula o DSR comercial após preencher a HE diária. |
+
+São informações sobre o funcionamento existente. A referência para aprovação é a lei escrita. `app/docs/LEIS.md:138`.
+
+## Censo da mudança proposta
+
+Universo da busca estática da cópia, arquivos Python e shell, incluindo referências de testes. Chamadas dinâmicas externas e uso efetivo em produção [nao verificado]. [nao verificado]
+
+| Função ou contrato | Escritor e leitores |
+|---|---|
+| Nova `ajustes_semanais` | Uma definição proposta em `app/ponto/calculador/ajustes_semanais.py` e uma chamada de produto proposta no ramo `_dia_e_pares_v3` do DIFF. Testes próprios e selo de exclusividade. [nao verificado] |
+| Nova alimentação complementar semanal | Uma definição proposta no mesmo módulo ou na alimentação exclusiva da V3. Uma chamada pelo DIFF novo. [nao verificado] |
+| `Command._dia_e_pares_v3` | Uma definição em `app/ponto/management/commands/diff_calculador.py:69`. Uma chamada em `:101`, pelo retorno antecipado de `handle`. Três referências estruturais em `app/ponto/tests/test_s5b_porta_unica.py:58,62,78`. |
+| `carga_dia_e_pares` | Definição em `app/ponto/calculador/dia_e_pares.py:73`. Uma chamada de produto, `diff_calculador.py:86`. Três sítios de chamadas de teste em `test_o280_bateria_da_lei.py:6587,6621,6627`. Guardas de fonte em `test_s5b_porta_unica.py:58,80,86–87` e `test_o273_recusa_do_sistema_envelhece.py:522`. |
+| `DiaEPares` | Definição e construção em `dia_e_pares.py:15,42`. Construções nos testes em `test_o280_bateria_da_lei.py:6757,6818`, `test_v3_intrajornada_julgada.py:37` e `test_v3_noturno_dos_julgados.py:46`. | [nao verificado]
+
+A adaptação da carga de pares precisa entregar o julgamento de encerramento no mesmo horizonte temporal. A assinatura e os retornos usados pelos leitores existentes precisam continuar válidos. `app/ponto/turnos.py:2228–2277`, `app/ponto/calculador/dia_e_pares.py:73–107`.
+
+### Leitores da fonte e selos
+
+| Selo | O que precisa continuar provando |
+|---|---|
+| `app/ponto/tests/test_s5b_porta_unica.py:38–87` | Chamadas diretas, por atributo e a
+
+[truncado em 20000 de 46826 caracteres]
+
+## 31/12 14:08 · sessao df6fdfc5748e · O280 · leitura · origem=Code
+
+RESUMO: achado | proximo: pedir aval para 174 linhas de produto e 165 de teste, acima do teto de 150/120 | onde: app/docs/BACKLOG.md:1044,2117
+
+# O280 — Estudo da fatia 10
+
+**Conclusão do estudo:** a fatia 5 já calcula a pontualidade líquida dos créditos nos dias com pares julgados. A fatia 10 precisa levar essa resposta à lavratura nova e admitir dias cujo fundamento financeiro seja uma ausência ou uma decisão administrativa. A ausência de pares, por si só, não informa quanto deve ser descontado. `app/ponto/calculador/pontualidade.py:86-151`; `app/docs/LEIS.md:89,122`.
+
+Os anexos `x_1_aval.txt` e `x_2_mapa.md` foram consultados pelo conteúdo fornecido no pedido. Sua existência como arquivos locais e a confirmação independente do hash ficaram [nao verificado].
+
+Convenções das referências:
+
+- `C/` = `app/ponto/calculador/`
+- `S/` = `app/ponto/services/`
+- `T/` = `app/ponto/tests/`
+- `D/` = `app/docs/`
+
+## A. REGRAS QUE A FATIA FECHA
+
+São sete regras diretamente abrangidas pela entrega da fatia 10, conforme o mapa fornecido, seção 6.1.
+
+| Regra do mapa | Lei escrita | O motor novo faz hoje | Entrega da fatia 10 |
+|---|---|---|---|
+| **36 — Falta decidida** | L-039 e L-088. Falta decidida custa o previsto do dia. `D/LEIS.md:89,122` | Ainda recebe a falta do fechamento, em fonte externa às rubricas. `C/regras.py:554-555`; `S/fechamento.py:1539-1546` | Recebe a decisão vigente, consulta o rateio existente e publica a própria linha diária, inclusive sem pares. |
+| **37 — Falta coberta por abono** | Desde a competência 12/2026, o abono integral vencedor retira a falta daquele dia. `D/CORTES.md:3347-3355` | A regra está na fonte compartilhada da falta. `app/folha/export.py:149-170` | Consome essa mesma autoridade na porta nova, respeitando competência, guarda e vigência. |
+| **38 — Abono limitado ao descoberto** | L-024 e regra B21. O abono completa o previsto ainda descoberto pelo trabalho. `D/LEIS.md:75`; `S/dia_pago.py:386-421` | Recebe os minutos da grade comum. `S/fechamento.py:1545-1546` | Publica o abono integral limitado ao saldo, distinguindo ausência integral de parcial. |
+| **39 — Justificativa aprovada** | Completa até o previsto, com todo o trabalho do dia considerado. `D/CORTES.md:890` | A grade marca a justificativa, mas o redutor diário não a transforma expressamente em abono. `app/escala/utils.py:1387-1392`; `S/dia_pago.py:412-415` | Publica o complemento decidido, mantendo a causa e o trabalho efetivamente julgado. |
+| **40 — Justificativa pendente ou rejeitada** | Somente a aprovação produz efeito financeiro. `S/dia_decidido.py:464-479`; `D/CORTES.md:890` | Depende dos mapas externos de cobertura. `S/fechamento.py:913-919,1545-1546` | Publica zero de abono aprovado e conserva a pendência correspondente. |
+| **41 — Crédito parcial no próprio dia** | Corte de 17/09 e L-093. O crédito abate a pontualidade do dia correspondente. `S/credito_parcial.py:1-10,34-50,86-96`; `D/LEIS.md:113` | A fatia 5 já devolve atraso e antecipada líquidos, com a cobertura identificada. `C/pontualidade.py:139-151` [confere na 5] | Consome o líquido uma única vez e estende a lavratura ao crédito existente sem par fechado. |
+| **42 — Furo após encerramento** | L-085, L-088 e teto temporal. Furo significa pergunta em aberto. `D/LEIS.md:119,122`; `app/ponto/turnos.py:2135-2194` | As funções novas percorrem principalmente dias que têm pares ou pendências provenientes deles. `C/pontualidade.py:90-95`; `C/intrajornada.py:52`; `C/noturno.py:114` [confere na 5] [confere na 6] [confere na 7] | Todo dia previsto é visitado. A dúvida recebe causa, e o encerramento vem do juiz existente. |
+
+### As duas linhas do BACKLOG
+
+- **V3-ALIMENTACAO-VAZIA**, `D/BACKLOG.md:2117`. Pede que dias cobertos, inclusive de pessoas sem qualquer par fechado, recebam lavratura com procedência declarada. A alimentação lateral atual parte dos minutos dos pares e dos dias bloqueados publicados pelo motor. `C/alimentacao.py:553-579`.
+- **V3-LAVRAR-ATRASO-CREDITO**, `D/BACKLOG.md:1044`. Pede que o atraso líquido sobreviva à lavratura. Hoje a porta comum abate o crédito e depois permite substituir a rubrica pelo valor recebido do calculador. `S/dia_pago.py:278-285,341-350`.
+
+A fatia 5 resolveu a aritmética do segundo problema na sua porta exclusiva, incluindo período declarado, crédito solto, tolerância, teto e deduplicação. Ainda falta a composição diária que utilize essa resposta. `C/pontualidade.py:86-151`; `app/ponto/management/commands/diff_calculador.py:89-97` [confere na 5].
+
+### Efeito de cada decisão
+
+| Situação | Previsto exigível | Falta descontada | Descanso semanal |
+|---|---|---|---|
+| Falta integral decidida | Conserva | Custa o dia previsto, observada a questão do rateio | Perde o repouso da semana quando falta injustificada. L-088, `D/LEIS.md:122`; Lei 605/49, `T/test_inventario_ausencia.py:35-47`. |
+| Dia esperado sem decisão | Conserva | Zero de falta **decidida**, com saldo em dúvida | Assiduidade em aberto. `D/LEIS.md:89,122`. |
+| Abono integral aprovado | Conserva | Zero, quando a cobertura vencedora abona integralmente e alcança o corte | Preserva por esse evento. `D/CORTES.md:3351-3355`. |
+| Atestado aprovado | Conserva nos dias obrigatórios | Zero | Justifica a ausência. `D/LEIS.md:123`; `T/test_inventario_ausencia.py:53-62`. |
+| Atestado aguardando documento ou decisão | Conserva | Nenhuma falta automaticamente decidida | Em aberto. `app/ponto/turnos.py:2733-2742`; `D/CORTES.md:4200-4210`. |
+| Férias aprovadas | Previsto coberto pelo abono da grade | Zero | Nenhuma perda por falta. Pagamento das férias em módulo próprio. `app/ponto/catalogo/ausencias.py:100`; `S/dia_pago.py:386-421`; `T/test_inventario_ausencia.py:146-180`. |
+| Suspensão disciplinar | Conserva | Desconta a jornada prevista | Perde o repouso semanal. Corte expresso em `D/CORTES.md:684`. |
+| Folga trocada confirmada | Zero no dia cedido, jornada normal no assumido | Zero no cedido | Preserva a compensação e o repouso. `D/CORTES.md:662`; `D/PROMPTS.md:2015`. |
+
+**Achado importante sobre suspensão.** A semente do catálogo ainda contém `SUPRIME`, embora o corte mande descontar a jornada e perder o descanso. O catálogo vigente é carregado do cadastro. Seu conteúdo efetivo em produção está [nao verificado]. `app/ponto/catalogo/ausencias.py:9-20,91`; `D/CORTES.md:684`.
+
+Desde a competência 12/2026, atraso e saída antecipada aprovados também deixaram de produzir dia ou minuto de falta. Sua cobrança pertence à pontualidade. O caso sem par fechado segue para decisão do DP. `D/CORTES.md:4178-4188`.
+
+---
+
+## B. OS CASOS PELA REGRA
+
+Todos os casos são sintéticos e independentes.
+
+**Cadastro padrão dos casos**, salvo alteração expressa:
+
+- Empresa CLT, competência do dia 21 ao dia 20, aberta e sem guarda.
+- Sindicato sem tolerância cadastrada. Aplicam-se 5 minutos por marcação e 10 no dia. `D/PROMPTS.md:3636`.
+- Escala 5×2, segunda a sexta, vínculo V1 de 01/12/2026 a 31/01/2027.
+- Marcos 08:00–17:00, pausa 12:00–13:00, previsto de `540 − 60 = 480 min`. L-024, `D/LEIS.md:75`.
+- Demais dias obrigatórios da semana cumpridos. Para expressar os exemplos de descanso em minutos, considera-se um repouso hipotético equivalente à jornada uniforme do caso. Sua conversão financeira efetiva pertence à fatia 9. `T/test_inventario_ausencia.py:35-47`; `app/ponto/models.py:470-471`.
+
+Abreviações nas contas: **P** previsto, **R** realizado, **B** abono, **F** falta decidida, **A** atraso e **S** saída antecipada.
+
+### B01 — Falta decidida
+
+07/12/2026, cadastro padrão. Nenhuma batida. Falta aprovada de 480 minutos.
+
+- P = 480.
+- R = 0.
+- B = 0.
+- F = 480.
+- A = S = 0.
+- DSR = um repouso perdido, equivalente a 480 min no caso.
+
+L-039, L-088, Lei 605/49, `D/LEIS.md:89,122`; `T/test_inventario_ausencia.py:35-47`.
+
+### B02 — Dia vazio sem decisão
+
+08/12/2026, cadastro padrão. Nenhuma batida e nenhuma decisão. Apuração depois do encerramento.
+
+- P = 480.
+- R = 0 declarado, com motivo `sem turno pareado`.
+- B = 0 aprovado.
+- F = 0 decidido.
+- Saldo sem decisão = `480 − 0 − 0 = 480`.
+- A, S e perda do DSR = indeterminados.
+- Furo = verdadeiro, com causa.
+
+L-039, L-088 e L-103. `D/LEIS.md:89,122,131`; `app/ponto/turnos.py:2135-2194`.
+
+### B03 — Abono integral posterior à falta
+
+09/12/2026, cadastro padrão. Nenhuma batida. Falta de 480 aprovada, seguida de abono integral aprovado na mesma data.
+
+- P = 480.
+- R = 0.
+- B = `480 − 0 = 480`.
+- F = 0 pela cobertura vencedora.
+- A = S = 0.
+- DSR perdido pelo evento = 0.
+
+`D/CORTES.md:3347-3355`; `app/folha/export.py:149-170`.
+
+### B04 — Atestado com documento e parte trabalhada
+
+10/12/2026, cadastro padrão, atestado integral aprovado com documento.
+
+Batidas em 10/12: 08:00 E, 12:00 S, 13:00 E, 15:00 S.
+
+- R = `240 + 120 = 360`.
+- P = 480.
+- B = `480 − 360 = 120`.
+- F = A = S = 0.
+- DSR perdido pelo evento = 0.
+
+`S/dia_pago.py:386-421`; `app/ponto/turnos.py:2946-2958`; `D/LEIS.md:123`.
+
+### B05 — Atestado sem documento
+
+11/12/2026, cadastro padrão. Nenhuma batida. Atestado aguardando documento.
+
+- P = 480.
+- R = 0.
+- B = F = 0.
+- Saldo em dúvida = 480.
+- DSR = pendente de decisão.
+
+Se o DP efetuar aprovação válida, inclusive sem documento mediante o procedimento autorizado, B passa a 480 e o saldo descoberto passa a zero. Enquanto houver espera de documento ou de decisão, não há pagamento pelo atestado. `S/ausencia.py:946-964,1080-1132`; `app/ponto/turnos.py:2733-2742`; `D/CORTES.md:4200-4210`.
+
+### B06 — Férias
+
+14/12/2026, cadastro padrão, férias concedidas abrangendo o dia. Nenhuma batida.
+
+- P = 480 na jornada de referência.
+- R = 0.
+- B = 480 na composição do previsto coberto.
+- F = A = S = 0.
+- DSR perdido pelo evento = 0.
+
+A rubrica financeira do gozo pertence ao módulo de férias. `app/ponto/catalogo/ausencias.py:100`; `S/dia_pago.py:386-421`; `T/test_inventario_ausencia.py:146-180`.
+
+### B07 — Suspensão
+
+15/12/2026, cadastro padrão. Suspensão aprovada de dia inteiro, com cadastro vigente conforme o corte. Nenhuma batida.
+
+- P = 480.
+- R = B = 0.
+- F = 480.
+- DSR perdido = um repouso, equivalente a 480 min no caso.
+
+`D/CORTES.md:684`.
+
+### B08 — Folga trocada
+
+16/12/2026 cedido e 19/12/2026 assumido, troca confirmada com alteração da escala. Cadastro padrão com os dois dias alterados pelo ato.
+
+- 16/12: sem batidas, P = R = B = F = 0.
+- 19/12: E 08:00, S 12:00, E 13:00, S 17:00.
+- R = `240 + 240 = 480`.
+- P = 480.
+- HE100 pela condição de folga = 0.
+- F = 0 nos dois dias.
+- DSR perdido pela troca = 0.
+
+Um atestado lançado sobre o dia cedido também terá efeito de zero minutos, pela L-089. `D/CORTES.md:662`; `D/LEIS.md:123`; `app/ponto/portas/celula.py:965-976`.
+
+### B09 — Justificativa aprovada
+
+17/12/2026, cadastro padrão. E 08:00, S 10:00. Justificativa válida aprovada para completar o dia.
+
+- R = 120.
+- P = 480.
+- B = `480 − 120 = 360`.
+- F = 0.
+- Desconto coberto pela justificativa = 0.
+- DSR perdido por essa regra = 0.
+
+`D/CORTES.md:890`.
+
+### B10 — Justificativa sem aprovação
+
+18/12/2026, cadastro padrão. Nenhuma batida. Justificativa pendente ou rejeitada.
+
+- P = 480.
+- R = 0.
+- B = 0.
+- F decidida = 0.
+- Saldo em dúvida = 480.
+
+A rejeição da justificativa, sozinha, não cria uma ausência aprovada de falta. `D/LEIS.md:89,122`; `S/dia_decidido.py:464-479`.
+
+### B11 — Cinco minutos nas duas pontas, dez no dia
+
+07/12/2026, cadastro padrão.
+
+Batidas: 08:05 E, 12:00 S, 13:00 E, 16:55 S.
+
+- R = `235 + 235 = 470`.
+- Variações = `5 + 5 = 10`.
+- A = S = 0 pela tolerância.
+- B = F = 0.
+- DSR perdido por essas variações = 0.
+
+CLT art. 58, §1, `D/PROMPTS.md:3636`; `C/pontualidade.py:132-151` [confere na 5].
+
+### B12 — Seis minutos, dia sem pausa e crédito solto
+
+08/12/2026, vínculo V1 com jornada de quatro horas, 08:00–12:00, sem pausa prevista. P = 240.
+
+Batidas: 08:06 E, 12:00 S. Declaração parcial paga de três minutos, sem período.
+
+- R = `240 − 6 = 234`.
+- Variação de seis excede a tolerância de cinco, embora seja inferior a dez.
+- A bruto = 6.
+- Crédito usado = `min(6,3) = 3`.
+- A líquido = 3.
+- B = 3 de crédito aprovado.
+- S = F = 0.
+- Assiduidade semanal recebe os três minutos líquidos.
+
+`D/PROMPTS.md:3636`; `S/credito_parcial.py:34-50,86-96`; `app/escala/models.py::piso_intervalo_art71` [nao verificado quanto à linha exata].
+
+### B13 — Onze minutos no dia, nenhuma marca acima de cinco
+
+09/12/2026, cadastro padrão.
+
+Batidas: 08:05 E, 12:02 S, 13:02 E, 16:58 S.
+
+- R = `237 + 236 = 473`.
+- Variações = `5 + 2 + 2 + 2 = 11`.
+- A = 5.
+- S = 2.
+- Teto = `480 − 473 = 7`.
+- Desconto líquido = `5 + 2 = 7`.
+- F integral = 0.
+
+`D/PROMPTS.md:3636`; `D/LEIS.md:113`; `C/pontualidade.py:132-151` [confere na 5].
+
+### B14 — Crédito com período que também contém trabalho
+
+10/12/2026, cadastro padrão.
+
+Batidas: 08:30 E, 12:00 S, 13:00 E, 16:00 S. Parcial aprovada de 90 minutos, 15:30–17:00.
+
+- R = `210 + 180 = 390`.
+- P − R = 90.
+- A bruto = 30.
+- S bruta = 60.
+- Cobertura da ponta de saída = 60.
+- A líquido = 30.
+- S líquida = 0.
+- F integral = 0.
+
+Os 30 minutos de 15:30–16:00 já foram trabalhados. A lei do abatimento da ponta impede utilizá-los novamente para apagar o atraso da manhã. A quantidade da rubrica de abono parcial, 60 ou 90, é a pergunta I-1. `D/PROMPTS.md:3031`; `S/credito_parcial.py:34-50`; `T/test_abono_parcial_abate_a_ponta.py:146-194`.
+
+### B15 — Crédito parcial sem batidas
+
+11/12/2026, cadastro padrão. Nenhuma batida. Declaração parcial aprovada, 08:00–09:00, 60 minutos.
+
+- P = 480.
+- R = 0 declarado.
+- Crédito aprovado = 60.
+- Saldo descoberto = `480 − 60 = 420`.
+- F decidida = 0.
+- A e S = indeterminadas.
+- Furo permanece sobre o restante.
+
+Sem período declarado, os 60 minutos permanecem registrados como crédito do dia, sem dispensa de uma ponta determinada. `S/credito_parcial.py:34-50,86-96`; `app/escala/utils.py:1365-1385`.
+
+**Variação para a pergunta I-1:** parcial de 120 minutos entre 11:00 e 13:00. Apenas 60 minutos pertencem à jornada exigível, pois 12:00–13:00 é pausa. As alternativas deixam 420 ou 360 minutos descobertos.
+
+### B16 — Crédito cruza meia-noite, saída às 05:00 exatas
+
+31/12/2026, vínculo V1, turno comum previamente julgado como jornada de 31/12. Marcos 21:00–05:00, pausa 03:00–04:00. Parcial aprovada de 31/12, 21:00–00:00, 180 minutos.
+
+Batidas:
+
+- 01/01/2027, 00:00 E.
+- 01/01/2027, 03:00 S.
+- 01/01/2027, 04:00 E.
+- 01/01/2027, 05:00 S.
+
+Conta:
+
+- P = `480 − 60 = 420`.
+- R = `180 + 60 = 240`.
+- A bruto = 180.
+- Crédito da ponta = 180.
+- A líquido = S = 0.
+- B = 180, F = 0.
+- Noturno de relógio = 240, legal = `240 × 8/7 ≈ 274,29 min`.
+- A jornada e seu crédito pertencem a 31/12, competência 01/2027.
+
+L-085, L-035, L-036, `D/LEIS.md:83-85,119`; `D/CORTES.md:805`; `app/ponto/janelas.py:20-43` [confere na 2] [confere na 7].
+
+### B17 — Crédito registrado na madrugada da competência seguinte
+
+20/12/2026, vínculo V1 em plantão 12×36 previsto, 19:00–07:00, pausa 21:00–22:00.
+
+Batidas:
+
+- 20/12, 19:00 E, 21:00 S, 22:00 E.
+- 21/12, 01:00 S.
+
+Declaração aprovada de 21/12, 01:00–03:00, 120 minutos.
+
+- P = `720 − 60 = 660`.
+- R = `120 + 180 = 300`.
+- S bruta = 360.
+- S líquida = `360 − 120 = 240`.
+- B = 120.
+- Crédito na competência 12/2026, dia da jornada 20/12.
+- Crédito dessa mesma cobertura na competência 01/2027 = 0.
+
+`D/LEIS.md:119`; `app/ponto/turnos.py:2838-2865`; `D/BACKLOG.md:1359` [confere na 2] [confere na 5].
+
+**Variação para I-3:** sem batidas e com novo vínculo começando em 21/12, também prevendo 01:00–05:00. Há dois destinos possíveis para o período de 120 minutos enquanto a autoridade não identificar a jornada coberta.
+
+### B18 — Mudança de vínculo no meio da competência
+
+V1 encerra em 28/12/2026, com 08:00–17:00 e pausa de 60. V2 começa em 29/12, com 08:00–12:00 e sem pausa. Ambos CLT, sindicato sem valores próprios.
+
+Nenhuma batida. Falta aprovada de 28 a 29/12, registro total de 720 minutos.
+
+- P de 28/12 = 480.
+- P de 29/12 = 240.
+- P total = 720.
+- R total = 0.
+- Rateio uniforme existente = `720 ÷ 2 = 360` em cada dia.
+- Custo pelo previsto diário da L-088 = 480 e 240, respectivamente.
+
+O total coincide, mas a distribuição diverge. Pergunta I-2. `D/LEIS.md:75,122`; `app/folha/export.py:99-128`; `D/CORTES.md:3351`.
+
+### B19 — Falta de vários dias, abono de apenas um
+
+14, 15 e 16/12/2026, cadastro padrão. Nenhuma batida. Falta aprovada de 1.440 minutos abrangendo os três dias. Abono integral vencedor em 15/12.
+
+- Rateio = `1.440 ÷ 3 = 480`.
+- F de 14/12 = 480.
+- F de 15/12 = 0.
+- F de 16/12 = 480.
+- F total = 960.
+- B de 15/12 = 480.
+- Um repouso semanal perdido pelas faltas descobertas.
+
+A parcela retirada permanece retirada, sem redistribuir os 480 pelos outros dois dias. `D/CORTES.md:3351-3355`; `app/folha/export.py:99-128,149-170`.
+
+### B20 — Pausa declarada por duração, sem batidas de pausa
+
+17/12/2026, cadastro padrão, alterando para intervalo livre de 60 minutos, pré-assinalação válida e não indenizável. Justificativa aprovada. Batidas: 08:00 E, 15:00 S.
+
+- P = 480.
+- Realizado de fato = `420 − 0 = 420`.
+- Trabalho da conta financeira, descontada a pausa válida = `420 − 60 = 360`.
+- Complemento usando realizado de fato = `480 − 420 = 60`.
+- Complemento usando trabalho financeiro = `480 − 360 = 120`.
+- F = 0.
+- DSR perdido pela justificativa = 0.
+
+As duas medidas têm autoridades distintas. A escolha da base do complemento é a pergunta I-4. `app/ponto/turnos.py:704-716`; `C/pausa_janela.py:127-151`; `D/CORTES.md:890` [confere na 6].
+
+---
+
+## C. ONDE SE MEXE E QUEM MAIS LÊ
+
+### Censo dos corpos propostos para alteração
+
+| Corpo | Escritor atual | Leitores localizados |
+|---|---|---|
+| `carga_creditos_v3` | `C/pontualidade.py:20-36` | Importação e chamada direta em `app/ponto/management/commands/diff_calculador.py:27,82`. Alias de módulo `pontualidade_v3` em `T/test_o280_bateria_da_lei.py:95`, chamada em `:6643`. |
+| `cadastro_dos_dias` | `C/cadastro.py:27-88` | Comando `diff_calculador.py:26,80`. Alias `cadastro` em `T/test_v3_cadastro_por_dia.py:65,98,107,114,127-134`. |
+| `Command._dia_e_pares_v3` | `app/ponto/management/commands/diff_calculador.py:69-97` | `Command.handle`, retorno antecipado em `:99-101`. A opção pública do comando está em `:67`. |
+| `carga_fatos_ausencia_v3` — proposta | Novo módulo `C/lavratura_dia.py` | Chamada direta proposta no ramo `_dia_e_pares_v3` e testes da fatia. [nao verificado] |
+| `lavratura_dos_julgados` — proposta | Novo módulo `C/lavratura_dia.py` | Chamada direta proposta no mesmo ramo e testes da fatia. [nao verificado] |
+
+O censo está fechado para as referências estáticas dos corpos atuais enumerados, incluindo os apelidos localizados. Chamadas dinâmicas externas à cópia estão [nao verificado].
+
+### Leitores da porta pela fonte
+
+- `T/test_s5b_porta_unica.py:49-87` verifica as chamadas exclusivas da V3, resolve apelidos de importação e exige retorno antecipado no comando.
+- `T/test_s5b_porta_unica.py:100-173` verifica as portas existentes do DIFF, inclusive a alimentação lateral.
+- `T/test_dia_da_jornada_e_legivel.py:52-87` lê a fonte do comando e protege a autoridade do dia contra regroupamento pela data civil.
+- `T/test_o273_recusa_do_sistema_envelhece.py:510-540` contém o censo de chamadas da recusa de HE, inclusive a carga da fatia 2.
+- `app/core/tests/test_medida_turno_do_par.py:557-579,645-647` protege as contagens de lugares que derivam o dia e os períodos.
+
+### Selos de contagem
+
+| Carga | Selo existente |
+|---|---|
+| Fatia 2, dia e pares | Sete consultas para 1 e 30 pessoas. `T/test_o280_bateria_da_lei.py:6615-6627` |
+| Fatia 4, cadastro | Seis consultas para diferentes tamanhos de lote. `T/test_v3_cadastro_por_dia.py:127-134` |
+| Fatia 5, créditos | Duas consultas para 1 e 30 pessoas. `T/test_o280_bateria_da_lei.py:6631-6645` [confere na 5] |
+| Fatia 5, conta | Zero consultas durante o cálculo. `T/test_o280_bateria_da_lei.py:6832-6835` [confere na 5] |
+
+A proposta é estender o selo da porta exclusiva com os dois novos nomes e provar as contagens da carga financeira em lote. O resultado real dos testes está [nao verificado]. [nao verificado]
+
+### Contrato da alimentação
+
+| Entrada | F
+
+[truncado em 20000 de 37815 caracteres]
 
 ## 31/12 14:06 · sessao 68aa364e81ab · O280 · verificador · origem=Code
 
@@ -568,230 +1893,4 @@ Tamanhos finais respectivos de **152, 6939 e 180 linhas**. `git diff --check HEA
 
 Suíte, execução dos mutantes e certificação RED-CERTO [nao verificado], conforme o rito solicitado. [nao verificado]
 
-## 31/12 13:57 · sessao e274ce7864cf · SDF-CADASTRO · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 5 | proximo: corrigir migration, perda da marca e aviso da tela | onde: app/escala/migrations/0046_tipoescala_sdf.py:9
-
-**1. Decisões**
-
-- S-1 cumprida. Booleano positivo, padrão `False`. `app/escala/models.py:165`
-- S-2 cumprida. Chave somente no trabalho marcado, DNA versão 2 conservada. `app/ponto/management/commands/gerar_celulas.py:16,132`
-- S-3 cumprida. A célula existente é autoridade inclusive quando a chave está ausente. `app/escala/models.py:1511`
-- S-4 cumprida. Tupla compatível, alimentação em lote, CLT e cadastro por jornada respeitados. `app/ponto/calculador/cadastro.py:15,88`, `app/ponto/calculador/intrajornada.py:71`
-- S-5 cumprida literalmente. Caixa, prévia e POST parcial implementados. A promessa da ajuda é incorreta na folha atual. `app/templates/escala/wizard_tipo_escala.html:117`, `app/templates/escala/_wizard_preview.html:12`, `app/escala/views_wizard.py:67`
-- S-6 cumprida. Cópia e guarda do assistente incluem a marca. `app/escala/services/cadastro_tipo.py:374,525`
-- S-7 cumprida. Reutiliza a propagação existente. `app/escala/services/cadastro_tipo.py:441,448`
-- S-8 cumprida. Dispensa limitada ao piso de 60. `app/escala/models.py:657`
-
-**2. Portas de cadastro**
-
-- Assistente, inclusive personalizada, grava a marca e conserva na edição parcial. `app/escala/services/cadastro_tipo.py:185,256`
-- Molde filho novo herda ciclo e base. SDF exige declaração própria, começando desmarcado. Mesmo tratamento de `permite_hora_extra` e extra fixa. `app/escala/services/cadastro_tipo.py:180,254,263`
-- Cópia explícita leva SDF. Os campos de HE continuam omitidos nessa cópia, defeito anterior. `app/escala/services/cadastro_tipo.py:510,525`
-- Personalização individual automática clona o registro integral, incluindo SDF e HE. O comando usa essa porta. `app/escala/services/cadastro_tipo.py:542,552`, `app/escala/management/commands/ajustar_escalas_auto.py:95`
-- Admin grava o formulário do modelo, propagando somente futuras. Correção de folga conserva a marca omitida. `app/escala/admin.py:24`, `app/escala/services/cadastro_tipo.py:493`, `app/chamados/services/limbo_folgas.py:121`
-- Edição coletiva de tipos não localizada [nao verificado]. Lote de folgas usa as portas existentes. `app/escala/folgas.py:627`
-- Importação AEJ desativada. Sincronização externa via banco permanece [nao verificado]. `app/ponto/views.py:61`
-- **B1 — Perda silenciosa pela tela antiga.** POST completo legado sem `visto` e sem o novo campo desmarca SDF. Admin também aceita formulário antigo com checkbox ausente, sem guarda de concorrência. `app/escala/views_wizard.py:42,60`, `app/escala/services/cadastro_tipo.py:400`, `app/escala/tests/test_wizard_views.py:252`, `app/escala/admin.py:8,24`
-
-**3–4. DNA e regeneração**
-
-- Fora de regeneração, dia passado conserva ausência da marca. Pelo assistente, células geradas são refeitas desde o início da competência anterior ou do vínculo, o maior deles, até hoje. Futuras existentes também são refeitas. `app/escala/models.py:1521`, `app/escala/services/cadastro_tipo.py:461,489`
-- Troca de posto e demais regenerações de geradas usam o cadastro vigente. Editadas são preservadas na regeneração, inclusive na troca de posto. Nova edição humana recalcula DNA. Folga perde a chave deliberadamente. `app/ponto/portas/celula.py:364,372,786,803`
-- Exportação e holerite publicado protegem o dia na regeneração. `app/ponto/management/commands/gerar_celulas.py:137`, `app/ponto/portas/celula.py:358`
-- Comparação integral do DNA detecta SDF. Lâmpadas e impressão dos insumos leem marcos específicos. `app/ponto/management/commands/tripwire_celulas.py:30`, `app/ponto/services/cartorio.py:518,653`
-
-**5–6. Conta e piso**
-
-- Caso de origem, devido 60, gozado 20, suprimido 40. Comum indeniza 40; SDF indeniza zero; CLT marcada indeniza 40. SDF sem pausa indeniza zero quando julgada sem pendências. Comum com 49 gozados indeniza 11. `app/ponto/calculador/intrajornada.py:35,40,72,82`
-- Empresa declarada CCT sem convenção aplicável gera dúvida de cadastro. `app/core/regua_cct.py:434`, `app/ponto/calculador/cadastro.py:60`
-- A lista do DP consulta o mesmo juiz. O piso de 15 continua exigível. `app/relatorios/pendencias.py:139`, `app/escala/models.py:659,892`
-
-**7–8. Bloqueios restantes**
-
-- **B2 — Promessa falsa na tela.** V2 continua indenizando pausa batida a menor acima da tolerância. Sem batida, pode indenizar 60 ou reconhecer pré-assinalação e pagar zero, conforme a regra atual, independentemente de SDF. `app/ponto/motor_calculo_v2.py:2194,2216,3255,3269`
-- Frase correta: “Zera a indenização no motor novo, ainda fora da folha.” `app/ponto/calculador/intrajornada.py:72`
-- **B3 — Migration incompatível com escritor antigo.** `default=False` é padrão do ORM, sem `db_default` persistente. Após a migration, INSERT do processo antigo omite a coluna NOT NULL e falha. O deploy migra antes do HUP. SQL efetivo [nao verificado]. `app/escala/migrations/0046_tipoescala_sdf.py:9`, `app/requirements.txt:13`, `bin/deploy.sh:295,302`
-
-**9–10. Fila, provas e teto**
-
-1. Dia passado sem célula usa o cadastro vivo. Geração tardia também pode congelar a marca atual em data passada. `app/escala/models.py:1522`, `app/ponto/portas/celula.py:1694,1706`
-2. `DNA_CHAVES` permanece fechado e não contém SDF. Testes antigos só exercitam DNA comum. Censo de diferenças vê apenas marcos. `app/ponto/management/commands/gerar_celulas.py:17`, `app/escala/tests/test_celula_dia.py:121`, `app/ponto/management/commands/censo_col900.py:118`
-3. Ajuste automático A4 ainda impõe 60/15 por conta própria. Uma duração SDF de 30 pode virar 60 nessa porta. `app/escala/services/escala_auto_executor.py:78`
-4. Falta prova integrada de SDF sem pausa quando a confirmação pela ata está pendente. Essa causa interrompe a conta antes da dispensa. `app/ponto/calculador/pausa_janela.py:134`, `app/ponto/calculador/intrajornada.py:23`
-5. Selo negativo do V2, DNA comum, seis consultas e casos comuns já passam isoladamente na base por inspeção. Os testes agrupados contêm asserções novas que devem falhar. Nenhum teste antigo foi enfraquecido no patch. RED e mutantes executados [nao verificado]. `app/escala/tests/test_sdf_cadastro.py:47,103`, `app/ponto/tests/test_v3_cadastro_por_dia.py:34,147`
-- **Teto dentro:** 49/90 linhas de produto e 157/170 de teste, pelas adições do anexo `x_1_peca.patch`. Comparação Git independente [nao verificado]. [nao verificado]
-- Quantidade efetiva de escalas SDF e indenização atual por empresa e competência [nao verificado]. Dado fornecido não discrimina esses resultados.
-
-## 31/12 13:57 · sessao 5e83bfdcf33d · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar REDs, mutantes e suíte | onde: app/chamados/services/fio.py:480
-
-**V-1.** Carga mista esvaziada e `_pv_memo` invalidado. O julgamento guardado poderia sobreviver à troca de horizonte porque sua chave coincide com a leitura avulsa. `fio.py:475-483`, `juizes.py:991-994`.
-
-**V-2.** Todos os resultados são calculados antes da atribuição aos cartões. A falha intermediária preserva os valores iniciais falsos e o registro do erro. `fio.py:808-839`.
-
-**Teto conferido por Git**
-
-| Arquivo | Entradas | Teto |
-|---|---:|---:|
-| `fio.py:480` | 7 | 10 |
-| `test_conversa_em_lote.py:215` | 30 | 30 |
-
-**Defeitos para plantar**
-
-1. V-1, remover integralmente o trecho de `fio.py:480`:
-
-   ```python
-   if cargas is not None and any(p.pk not in cargas for p in perguntas_do_fio):
-       cargas.clear()
-       for p in lote:
-           p.__dict__.pop('_pv_memo', None)
-   ```
-
-   RED esperado em `test_RED_carga_mista_rele_a_conversa`, `test_conversa_em_lote.py:215`.
-
-2. V-2, substituir o trecho de `fio.py:812`:
-
-   ```python
-   orfaos = [_orf(ch, turnos_por_dia=turnos_por_dia) for ch in chamados]
-   for ch, regularizavel in zip(chamados, orfaos):
-       ch.orfao_regularizavel = regularizavel
-   ```
-
-   Por:
-
-   ```python
-   for ch in chamados:
-       ch.orfao_regularizavel = _orf(ch, turnos_por_dia=turnos_por_dia)
-   ```
-
-   RED esperado em `test_RED_orfaos_sem_contagem_parcial`, `test_conversa_em_lote.py:288`.
-
-A prova de carga completa foi preservada em `test_conversa_em_lote.py:197-209`.
-
-Diff entregue na cópia, sem commit. Execução dos REDs, mutantes e suíte [nao verificado]. [nao verificado]
-
-## 31/12 13:04 · sessao 1935aa16c5f0 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
-
-RESUMO: falha adicional da conversa com produtor alcançável | proximo: trocar | onde: app/chamados/views.py:1049
-
-**1. Mesma classe? Não.**
-
-- Anterior: «0, certo 1». Número incorreto após duas leituras da mesma pessoa (`x_2`, anexo, seção 2).
-- Nova: «A exceção interrompe a conversa antes do render». Regressão de disponibilidade (`x_1`, anexo, seção 4; `views.py:1047-1090`).
-
-**2. Segura o pouso? Sim.** O PRINCIPIO exige prova pela porta de produção ou dado real. Reprodução em memória só vira saldo quando demonstrada a ausência de produtor. Dúvida bloqueia (`CLAUDE.md:166-171`). [nao verificado]
-
-- Empresa, praça e pessoa: `isdigit()` aceita caracteres que `int()` recusa. Confirmei o `ValueError` no Python local. Uma sequência decimal excessivamente longa também falhou (`services/painel.py:125-130`). Reprodução HTTP [nao verificado].
-- Busca e urgência: filtros pelo ORM. Caractere nulo pode falhar na consulta PostgreSQL (`services/painel.py:116-124`, `app/config/settings/saas.py:83-92`). Execução dessa consulta [nao verificado].
-- Chamado sem data: campo obrigatório e cálculo protegido por `if criado_em else 0` (`models.py:82`, `services/verbos.py:57`).
-- A tela envia os cinco filtros. O endereço também permite fornecê-los diretamente (`painel_gestao.html:301,555`, `views.py:1049-1052`).
-- O placar compartilha a conta, mas pode devolver o lavrado ou 304 (`views.py:978-1017`). O dado raspado registra 141 respostas 200, quatro 304 e 39 modais 200 (`x_5`, anexo). Quantos executaram a conta, pessoas afetadas e minutos [nao verificado].
-
-**3. Hoje no ar:** sim, pelo caminho anterior mostrado em `x_3`. As duas escritas antecediam o render. A configuração da cópia não contém `ATOMIC_REQUESTS` (`views.py:1037,1047,1090`, `services/nota.py:138-139`, `models.py:1205-1206`, `app/config/settings/saas.py:83-92`). Comportamento efetivamente observado no ar [nao verificado].
-
-A peça acrescenta uma causa independente de interrupção, inclusive por parâmetros exclusivos da nova conta (`views.py:1049-1052`).
-
-**4. Menor cura proposta:** proteger a origem dos filtros (`services/painel.py:113-132`).
-
-Hoje:
-```python
-if str(f_colab).isdigit():
-    chamados_qs = chamados_qs.filter(colaborador_id=int(f_colab))
-if f_empresa.isdigit():
-    chamados_qs = chamados_qs.filter(colaborador__empresa_id=int(f_empresa))
-if f_praca.isdigit():
-    chamados_qs = chamados_qs.filter(colaborador__posto__praca_id=int(f_praca))
-```
-Novo, acrescentando a guarda de texto antes dos filtros e substituindo os três `if`:
-```python
-if '\x00' in (f_q or '') or '\x00' in (f_urgencia or ''):
-    return chamados_qs.none() if leve else _ordenar_lista(chamados_qs.none())
-
-for campo, valor in (('colaborador_id', str(f_colab)),
-                     ('colaborador__empresa_id', f_empresa), ('colaborador__posto__praca_id', f_praca)):
-    if valor.isdigit():
-        if not valor.isdecimal() or any(int(d) for d in valor[:-19]):
-            chamados_qs = chamados_qs.none()
-        else:
-            n = int(valor[-19:])
-            chamados_qs = chamados_qs.filter(**{campo: n}) if n < 2**63 else chamados_qs.none()
-```
-São **10 linhas de produto**, total 95/95 pela medida informada. A conta continua após a escrita. Falha operacional genérica continua possível. Proposta ainda sem teste [nao verificado]. [nao verificado]
-
-**5. Fila:** nenhuma das quatro apresenta bloqueio adicional demonstrado. Troca de recorte, carimbos iguais e transporte já encontram limitações no caminho anterior (`x_3`, anexo; `painel_gestao.html:302-318,579`).
-A quarta cabe. Ao final de `test_R1_pilulas_e_recortes`, abrir A com `fio_resumo=1`, conferir o cabeçalho `1` e acrescentar `self.pilulas(self.get(), (1, 1, 1, 1, 1))` ocupa duas linhas (`test_central_rapida.py:67-81`). Outras duas permitem testar os filtros inválidos pela porta do modal. Execução [nao verificado].
-
-**6. DECISÃO (ii). DECIDIDO PELA LEI seção 7b, PRINCIPIO e ENTRADA-DE-OBRA (5).** Trocar dentro de 95/180. A volta única de 12:35 já foi construída e verificada. Outra volta pede palavra do dono, embora caiba nas linhas (`x_4`, anexo; `CLAUDE.md:277-281`). A cura técnica dispensa nova lei e `!` (`CLAUDE.md:193-196`, `.claude/skills/paradas-e-avais/SKILL.md:41-46`).
-
-Abri os arquivos da cópia. Os anexos não existem como arquivos locais e a cópia não contém histórico Git. Usei os anexos transcritos no pedido. Teto independente e suite verde [nao verificado]. Nenhum arquivo foi alterado. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 31/12 13:03 · sessao c23c0a698726 · SDF-CADASTRO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED-CERTO e opus verificar | onde: app/escala/models.py:165
-
-## Entrega
-
-| Decisão | Implementação |
-|---|---|
-| S-1 | Campo booleano com `default=False`. `app/escala/models.py:165`, `app/escala/migrations/0046_tipoescala_sdf.py:9` |
-| S-2 | DNA recebe `sdf=True` somente no dia de trabalho marcado. `app/ponto/management/commands/gerar_celulas.py:132` |
-| S-3 | Leitor do vínculo respeita a célula congelada e consulta o tipo na ausência dela. `app/escala/models.py:1511` |
-| S-4 | `CadastroDia.sdf`, alimentação em lote e aplicação da regra conforme o regime trabalhista. `app/ponto/calculador/cadastro.py:88`, `app/ponto/calculador/intrajornada.py:72` |
-| S-5 | Checkbox, prévia e conservação no POST parcial. `app/templates/escala/wizard_tipo_escala.html:117`, `app/templates/escala/_wizard_preview.html:12`, `app/escala/views_wizard.py:67` |
-| S-6 | Cópia e guarda de tela velha. `app/escala/services/cadastro_tipo.py:374`, `app/escala/services/cadastro_tipo.py:525` |
-| S-7 | Regeneração pela porta existente. `app/escala/services/cadastro_tipo.py:441` |
-| S-8 | Dispensa SDF no piso de 60 minutos pelo juiz existente. `app/escala/models.py:659` |
-
-## Teto
-
-Linhas adicionadas contra a BASE, incluindo os dois arquivos novos.
-
-| Arquivo | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| `app/escala/models.py` | 17 | |
-| `app/escala/migrations/0046_tipoescala_sdf.py` | 12 | |
-| `app/escala/services/cadastro_tipo.py` | 5 | |
-| `app/escala/views_wizard.py` | 2 | |
-| `app/templates/escala/wizard_tipo_escala.html` | 6 | |
-| `app/templates/escala/_wizard_preview.html` | 1 | |
-| `app/ponto/management/commands/gerar_celulas.py` | 2 | |
-| `app/ponto/calculador/cadastro.py` | 3 | |
-| `app/ponto/calculador/intrajornada.py` | 1 | |
-| `app/escala/tests/test_sdf_cadastro.py` | | 107 |
-| `app/ponto/tests/test_v3_intrajornada_julgada.py` | | 30 |
-| `app/ponto/tests/test_v3_cadastro_por_dia.py` | | 20 |
-| **Total** | **49/90** | **157/170** |
-
-## Oito mutantes para o Code
-
-Falhas esperadas, com execução pendente [nao verificado].
-
-| # | Trecho literal → troca | Teste que deve cair | [nao verificado]
-|---:|---|---|
-| 1 | `default=False` → `default=True` (`app/escala/models.py:166`) | `app/escala/tests/test_sdf_cadastro.py:103` |
-| 2 | `if trabalha is True and getattr(te, 'intervalo_pago_na_parcela_sdf', False):` → `if getattr(te, 'intervalo_pago_na_parcela_sdf', False):` (`app/ponto/management/commands/gerar_celulas.py:132`) | DNA na folga. `app/escala/tests/test_sdf_cadastro.py:47` |
-| 3 | `return (cel.dna or {}).get('sdf') is True` → `return self.tipo_escala.intervalo_pago_na_parcela_sdf` (`app/escala/models.py:1521`) | Retroatividade indevida. `app/ponto/tests/test_v3_cadastro_por_dia.py:21` |
-| 4 | `(dia, celulas=celulas)` → `(dia)` (`app/ponto/calculador/cadastro.py:88`) | Teto de seis consultas. `app/ponto/tests/test_v3_cadastro_por_dia.py:34` |
-| 5 | `else c.sdf if c else None` → `else None` (`app/ponto/calculador/intrajornada.py:72`) | SDF com 20 minutos indeniza indevidamente 40. `app/ponto/tests/test_v3_intrajornada_julgada.py:51` |
-| 6 | `False if empresa and empresa.regime_trabalhista == 'clt' else c.sdf if c else None` → `c.sdf if c else None` (`app/ponto/calculador/intrajornada.py:72`) | CLT marcada perde indevidamente a indenização. `app/ponto/tests/test_v3_intrajornada_julgada.py:51` |
-| 7 | Retirar `'intervalo_pago_na_parcela_sdf'` da tupla de `marca_cadastro` (`app/escala/services/cadastro_tipo.py:374`) | Tela velha aceita alteração. `app/escala/tests/test_sdf_cadastro.py:60` |
-| 8 | `self.intervalo_indenizavel or self.intervalo_pago_na_parcela_sdf` → `self.intervalo_indenizavel` (`app/escala/models.py:659`) | Escala SDF com pausa de 30 minutos recusada. `app/escala/tests/test_sdf_cadastro.py:92` |
-
-## Testes antigos sensíveis [nao verificado]
-
-- Vocabulário do DNA e compatibilidade com a extra declarada. `app/escala/tests/test_celula_dia.py:113`, `app/escala/tests/test_t2_lampadas.py:28`, `app/ponto/tests/test_o146_extra_declarada_da_escala.py:402`.
-- Consultas em lote e construção posicional de `CadastroDia`. `app/ponto/tests/test_v3_cadastro_por_dia.py:138`, `app/ponto/tests/test_v3_noturno_dos_julgados.py:57`.
-- Intrajornada comum e SDF explícito por jornada. `app/ponto/tests/test_v3_intrajornada_julgada.py:90`, `app/ponto/tests/test_v3_intrajornada_julgada.py:185`.
-- Tela velha e piso legal. `app/escala/tests/test_wizard_views.py:229`, `app/escala/tests/test_intervalo_piso_art71_cadastro.py:45`, `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:371`.
-
-**LEI-AKITA:** origem=`app/escala/models.py:165`, testemunha=`app/escala/models.py:1511`, RED=`app/escala/tests/test_sdf_cadastro.py:47`, quem-mais-le=`app/ponto/calculador/intrajornada.py:72`, juízes novos=0, padrão=Single Source of Truth.
-
-Diff entregue na cópia. Certificação da suíte, RED e mutantes pendente, conforme o rito solicitado [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_2542 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2546 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
