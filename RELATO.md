@@ -20219,6 +20219,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 13:05:16 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:3f63f50f51 (1404 car., na trilha privada)
+
 **31/12 12:55:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c226e78e1d (3347 car., na trilha privada)
 
 **31/12 12:34:20 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8389b19b16 (3462 car., na trilha privada)
@@ -31801,3 +31803,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 12:57 colhido CENTRAL-DE-ACAO-LISTA-F5 laco_lugar3/r.rc (12:57 rc=0): o Codex respondeu sem abrir os arquivos; refeito em laco_lugar3b
 - 12:57 colhido O280 laco_f5v2/r.rc (12:55 rc=0): mesma classe, segura o pouso; trocar agora, seis linhas por seis, em construtor_f5t
 - 12:57 DECIDIDO PELA LEI PRINCIPIO e ENTRADA-DE-OBRA (5): o empate no meio da pausa se conserta dentro da entrega que o aval das 12:35 deu, 188 e 210, porque ele mandou perguntar ao juiz e a pergunta ficou pela metade | contestável
+- 13:05 retomada pelo HANDOFF depois do clear automático; vivos: bateria do c67 na vez, construtores da VINCULAR-UI e da SDF-CADASTRO, decisão laco_lugar3b, provas r_lugar3, r_f56v2 e r_f7g
+- 13:05 colhido CENTRAL-DE-ACAO-LISTA-F5 c67/volta/r.rc (13:02 rc=0): suíte inteira do c67 verde, 23.719 testes; bateria e pouso largados sozinhos, e o pouso espera o rearme do B3 da O280 pelo Ronald
+- 13:05 colhido O280 verif_f7g/r.rc (12:58 rc=0): bloqueia 1, a mesma classe das duas leituras anteriores: com a hora extra da escala já autorizada e um atraso de mesmo tamanho, a resposta sai zero; prorrogação e par relâmpago fechados
+- 13:05 DECIDIDO PELO AVAL RESPOSTAS-DO-MEIO-DIA-3112-1235 item 5: a quarta volta era a última, e o que a leitura ainda achar vai para a fatia 8, menos número pago errado; ninguém recebe por este motor, então o ponto entra no contrato da fatia 8; alcance em medida em alcance_f7g | contestável
+- 13:05 O280 r_f56v2 cura_c (13:04): dois vermelhos certos na fatia 5: sobra de arredondamento no rateio do teto (250,00000000000003 e -0,00000000000003) e uma derivação de dia a mais na catraca; os dois entraram no pedido da volta construtor_f5t, que ainda não tinha começado

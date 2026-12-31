@@ -1,7 +1,129 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 13:02** · publicado em **31/12/2026 13:02** (UTC-3)
+> Ultima resposta processada: **31/12/2026 13:04** · publicado em **31/12/2026 13:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 13:04 · sessao 1935aa16c5f0 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
+
+RESUMO: falha adicional da conversa com produtor alcançável | proximo: trocar | onde: app/chamados/views.py:1049
+
+**1. Mesma classe? Não.**
+
+- Anterior: «0, certo 1». Número incorreto após duas leituras da mesma pessoa (`x_2`, anexo, seção 2).
+- Nova: «A exceção interrompe a conversa antes do render». Regressão de disponibilidade (`x_1`, anexo, seção 4; `views.py:1047-1090`).
+
+**2. Segura o pouso? Sim.** O PRINCIPIO exige prova pela porta de produção ou dado real. Reprodução em memória só vira saldo quando demonstrada a ausência de produtor. Dúvida bloqueia (`CLAUDE.md:166-171`). [nao verificado]
+
+- Empresa, praça e pessoa: `isdigit()` aceita caracteres que `int()` recusa. Confirmei o `ValueError` no Python local. Uma sequência decimal excessivamente longa também falhou (`services/painel.py:125-130`). Reprodução HTTP [nao verificado].
+- Busca e urgência: filtros pelo ORM. Caractere nulo pode falhar na consulta PostgreSQL (`services/painel.py:116-124`, `app/config/settings/saas.py:83-92`). Execução dessa consulta [nao verificado].
+- Chamado sem data: campo obrigatório e cálculo protegido por `if criado_em else 0` (`models.py:82`, `services/verbos.py:57`).
+- A tela envia os cinco filtros. O endereço também permite fornecê-los diretamente (`painel_gestao.html:301,555`, `views.py:1049-1052`).
+- O placar compartilha a conta, mas pode devolver o lavrado ou 304 (`views.py:978-1017`). O dado raspado registra 141 respostas 200, quatro 304 e 39 modais 200 (`x_5`, anexo). Quantos executaram a conta, pessoas afetadas e minutos [nao verificado].
+
+**3. Hoje no ar:** sim, pelo caminho anterior mostrado em `x_3`. As duas escritas antecediam o render. A configuração da cópia não contém `ATOMIC_REQUESTS` (`views.py:1037,1047,1090`, `services/nota.py:138-139`, `models.py:1205-1206`, `app/config/settings/saas.py:83-92`). Comportamento efetivamente observado no ar [nao verificado].
+
+A peça acrescenta uma causa independente de interrupção, inclusive por parâmetros exclusivos da nova conta (`views.py:1049-1052`).
+
+**4. Menor cura proposta:** proteger a origem dos filtros (`services/painel.py:113-132`).
+
+Hoje:
+```python
+if str(f_colab).isdigit():
+    chamados_qs = chamados_qs.filter(colaborador_id=int(f_colab))
+if f_empresa.isdigit():
+    chamados_qs = chamados_qs.filter(colaborador__empresa_id=int(f_empresa))
+if f_praca.isdigit():
+    chamados_qs = chamados_qs.filter(colaborador__posto__praca_id=int(f_praca))
+```
+Novo, acrescentando a guarda de texto antes dos filtros e substituindo os três `if`:
+```python
+if '\x00' in (f_q or '') or '\x00' in (f_urgencia or ''):
+    return chamados_qs.none() if leve else _ordenar_lista(chamados_qs.none())
+
+for campo, valor in (('colaborador_id', str(f_colab)),
+                     ('colaborador__empresa_id', f_empresa), ('colaborador__posto__praca_id', f_praca)):
+    if valor.isdigit():
+        if not valor.isdecimal() or any(int(d) for d in valor[:-19]):
+            chamados_qs = chamados_qs.none()
+        else:
+            n = int(valor[-19:])
+            chamados_qs = chamados_qs.filter(**{campo: n}) if n < 2**63 else chamados_qs.none()
+```
+São **10 linhas de produto**, total 95/95 pela medida informada. A conta continua após a escrita. Falha operacional genérica continua possível. Proposta ainda sem teste [nao verificado]. [nao verificado]
+
+**5. Fila:** nenhuma das quatro apresenta bloqueio adicional demonstrado. Troca de recorte, carimbos iguais e transporte já encontram limitações no caminho anterior (`x_3`, anexo; `painel_gestao.html:302-318,579`).
+A quarta cabe. Ao final de `test_R1_pilulas_e_recortes`, abrir A com `fio_resumo=1`, conferir o cabeçalho `1` e acrescentar `self.pilulas(self.get(), (1, 1, 1, 1, 1))` ocupa duas linhas (`test_central_rapida.py:67-81`). Outras duas permitem testar os filtros inválidos pela porta do modal. Execução [nao verificado].
+
+**6. DECISÃO (ii). DECIDIDO PELA LEI seção 7b, PRINCIPIO e ENTRADA-DE-OBRA (5).** Trocar dentro de 95/180. A volta única de 12:35 já foi construída e verificada. Outra volta pede palavra do dono, embora caiba nas linhas (`x_4`, anexo; `CLAUDE.md:277-281`). A cura técnica dispensa nova lei e `!` (`CLAUDE.md:193-196`, `.claude/skills/paradas-e-avais/SKILL.md:41-46`).
+
+Abri os arquivos da cópia. Os anexos não existem como arquivos locais e a cópia não contém histórico Git. Usei os anexos transcritos no pedido. Teto independente e suite verde [nao verificado]. Nenhum arquivo foi alterado. [nao verificado]
+
+PERGUNTAS DE LEI: 0
+
+## 31/12 13:03 · sessao c23c0a698726 · SDF-CADASTRO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED-CERTO e opus verificar | onde: app/escala/models.py:165
+
+## Entrega
+
+| Decisão | Implementação |
+|---|---|
+| S-1 | Campo booleano com `default=False`. `app/escala/models.py:165`, `app/escala/migrations/0046_tipoescala_sdf.py:9` |
+| S-2 | DNA recebe `sdf=True` somente no dia de trabalho marcado. `app/ponto/management/commands/gerar_celulas.py:132` |
+| S-3 | Leitor do vínculo respeita a célula congelada e consulta o tipo na ausência dela. `app/escala/models.py:1511` |
+| S-4 | `CadastroDia.sdf`, alimentação em lote e aplicação da regra conforme o regime trabalhista. `app/ponto/calculador/cadastro.py:88`, `app/ponto/calculador/intrajornada.py:72` |
+| S-5 | Checkbox, prévia e conservação no POST parcial. `app/templates/escala/wizard_tipo_escala.html:117`, `app/templates/escala/_wizard_preview.html:12`, `app/escala/views_wizard.py:67` |
+| S-6 | Cópia e guarda de tela velha. `app/escala/services/cadastro_tipo.py:374`, `app/escala/services/cadastro_tipo.py:525` |
+| S-7 | Regeneração pela porta existente. `app/escala/services/cadastro_tipo.py:441` |
+| S-8 | Dispensa SDF no piso de 60 minutos pelo juiz existente. `app/escala/models.py:659` |
+
+## Teto
+
+Linhas adicionadas contra a BASE, incluindo os dois arquivos novos.
+
+| Arquivo | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| `app/escala/models.py` | 17 | |
+| `app/escala/migrations/0046_tipoescala_sdf.py` | 12 | |
+| `app/escala/services/cadastro_tipo.py` | 5 | |
+| `app/escala/views_wizard.py` | 2 | |
+| `app/templates/escala/wizard_tipo_escala.html` | 6 | |
+| `app/templates/escala/_wizard_preview.html` | 1 | |
+| `app/ponto/management/commands/gerar_celulas.py` | 2 | |
+| `app/ponto/calculador/cadastro.py` | 3 | |
+| `app/ponto/calculador/intrajornada.py` | 1 | |
+| `app/escala/tests/test_sdf_cadastro.py` | | 107 |
+| `app/ponto/tests/test_v3_intrajornada_julgada.py` | | 30 |
+| `app/ponto/tests/test_v3_cadastro_por_dia.py` | | 20 |
+| **Total** | **49/90** | **157/170** |
+
+## Oito mutantes para o Code
+
+Falhas esperadas, com execução pendente [nao verificado].
+
+| # | Trecho literal → troca | Teste que deve cair | [nao verificado]
+|---:|---|---|
+| 1 | `default=False` → `default=True` (`app/escala/models.py:166`) | `app/escala/tests/test_sdf_cadastro.py:103` |
+| 2 | `if trabalha is True and getattr(te, 'intervalo_pago_na_parcela_sdf', False):` → `if getattr(te, 'intervalo_pago_na_parcela_sdf', False):` (`app/ponto/management/commands/gerar_celulas.py:132`) | DNA na folga. `app/escala/tests/test_sdf_cadastro.py:47` |
+| 3 | `return (cel.dna or {}).get('sdf') is True` → `return self.tipo_escala.intervalo_pago_na_parcela_sdf` (`app/escala/models.py:1521`) | Retroatividade indevida. `app/ponto/tests/test_v3_cadastro_por_dia.py:21` |
+| 4 | `(dia, celulas=celulas)` → `(dia)` (`app/ponto/calculador/cadastro.py:88`) | Teto de seis consultas. `app/ponto/tests/test_v3_cadastro_por_dia.py:34` |
+| 5 | `else c.sdf if c else None` → `else None` (`app/ponto/calculador/intrajornada.py:72`) | SDF com 20 minutos indeniza indevidamente 40. `app/ponto/tests/test_v3_intrajornada_julgada.py:51` |
+| 6 | `False if empresa and empresa.regime_trabalhista == 'clt' else c.sdf if c else None` → `c.sdf if c else None` (`app/ponto/calculador/intrajornada.py:72`) | CLT marcada perde indevidamente a indenização. `app/ponto/tests/test_v3_intrajornada_julgada.py:51` |
+| 7 | Retirar `'intervalo_pago_na_parcela_sdf'` da tupla de `marca_cadastro` (`app/escala/services/cadastro_tipo.py:374`) | Tela velha aceita alteração. `app/escala/tests/test_sdf_cadastro.py:60` |
+| 8 | `self.intervalo_indenizavel or self.intervalo_pago_na_parcela_sdf` → `self.intervalo_indenizavel` (`app/escala/models.py:659`) | Escala SDF com pausa de 30 minutos recusada. `app/escala/tests/test_sdf_cadastro.py:92` |
+
+## Testes antigos sensíveis [nao verificado]
+
+- Vocabulário do DNA e compatibilidade com a extra declarada. `app/escala/tests/test_celula_dia.py:113`, `app/escala/tests/test_t2_lampadas.py:28`, `app/ponto/tests/test_o146_extra_declarada_da_escala.py:402`.
+- Consultas em lote e construção posicional de `CadastroDia`. `app/ponto/tests/test_v3_cadastro_por_dia.py:138`, `app/ponto/tests/test_v3_noturno_dos_julgados.py:57`.
+- Intrajornada comum e SDF explícito por jornada. `app/ponto/tests/test_v3_intrajornada_julgada.py:90`, `app/ponto/tests/test_v3_intrajornada_julgada.py:185`.
+- Tela velha e piso legal. `app/escala/tests/test_wizard_views.py:229`, `app/escala/tests/test_intervalo_piso_art71_cadastro.py:45`, `app/relatorios/tests/test_intervalo_piso_art71_cadastro.py:371`.
+
+**LEI-AKITA:** origem=`app/escala/models.py:165`, testemunha=`app/escala/models.py:1511`, RED=`app/escala/tests/test_sdf_cadastro.py:47`, quem-mais-le=`app/ponto/calculador/intrajornada.py:72`, juízes novos=0, padrão=Single Source of Truth.
+
+Diff entregue na cópia. Certificação da suíte, RED e mutantes pendente, conforme o rito solicitado [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 13:02 · sessao 280f557818e4 · VINCULAR-UI · construtor · origem=Code
 
@@ -1111,28 +1233,4 @@ Hash Git [nao verificado]. Os anexos foram usados pelo texto fornecido. Uma jane
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 12:23 · sessao aa642a13b8a9 · - · - · origem=Ronald (tmux)
-
-- 1. Calendário — **b**. O corte informado permanece possível pelas medidas fixas `app/templates/chamados/partials/_resolver_pessoa.html:33-43`.
-- 2. Laudo — **b condicional** palavra falta `app/ponto/services/espelho.py:415-421`. **d** inatividade pela porta normal, barrada em `app/ponto/services/ausencia.py:2074-2077`. **c** horizonte histórico deliberado `app/folha/export.py:129-146`, datas ISO `app/folha/views_gestao.py:51` e vocabulário histórico `app/folha/retrato_folha.py:1183-1190`.
-- 3. Retrato — **b** rodadas perdidas e trava longa `app/chamados/management/commands/consumir_eventos_celula.py:21-42`, perda de carimbo ao remover `app/folha/management/commands/lavrar_retrato_folha.py:126-132` e `app/folha/views_retrato.py:216`; empresa fora do universo `app/folha/views_retrato.py:172-177`. **c** reprocessamento matinal e duplicação `app/folha/management/commands/lavrar_retrato_folha.py:58,95,179-182`.
-- 4. Uniformes — **b condicional** ícone com 404 `app/api/painel_do_app.py:55`, `app/colaboradores/services/uniformes.py:46-49`; metadados da foto `app/templates/colaboradores/uniformes/meus.html:91-111`, `app/colaboradores/services/uniformes.py:108-120`; CPF como nome `app/colaboradores/services/uniformes.py:220-223`. **a** proteção de mídia e `motivo_visivel` `app/core/media_protegida.py:11-12`, `bin/sombra_regras_pessoais.py:245`. **c** confirmação no recusado e teste fixo `app/templates/colaboradores/uniformes/_gaveta.html:6`, `app/colaboradores/tests/test_uniformes_pessoa.py:255-263`.
-- 5. O280 — guarda de célula editada já existe `app/colaboradores/services/vinculo.py:1136-1140`; célula gerada antiga [nao verificado]. **b** primeiro intervalo apenas `app/escala/utils.py:2415-2424`; **c** selo `app/core/tests/test_regua_pela_empresa.py:402-420`. Demais fatias indisponíveis [nao verificado]. Reservada ao dono.
-- 6. Regularização — **b condicional**, redirecionamento para fragmento `app/colaboradores/views.py:3336,3044`. Cruza arquivo de VINCULAR-UI/TROCA-DE-POSTO, `app/colaboradores/views.py:92,397,472`. Retirar dos cinco.
-- 7. Central — **b** arquivado contado registro `app/chamados/services/painel.py:474-495`; resposta atrasada `app/templates/chamados/painel_gestao.html:519-521`; placar e lista separados `app/chamados/services/painel.py:235-237,359-380,474`. **c** rolagem por pixel `app/templates/chamados/painel_gestao.html:303-318`. Reservada ao dono.
-
-Prioridades independentes propostas e respectivas medidas, testes e tetos foram transmitidos ao agente principal. [nao verificado]
-
-## 31/12 12:23 · sessao 86473a66439a · - · - · origem=Ronald (tmux)
-
-- **PILULA-MEDIDA-FILA** — c guarda incompleta e lacunas dos testes (`app/core/tests/test_pilula_uma_medida.py:24–64`, `app/core/tests/test_modelo_da_casa.py:91,125`); d `count_rejeitada` sem leitor produtivo (`app/ponto/views.py:2393`, `app/ponto/tests/test_ausencia_efeito_pelo_estado.py:183`).
-- **VINCULAR-UI-FILA** — b data sem salvar ao fechar gaveta, agenda indisponível fora do Vincular e resposta tardia sem verificar pessoa selecionada (`app/templates/core/_drawer_generico.html:87`, `app/templates/colaboradores/partials/painel_vinculo.html:182,264`, `app/templates/colaboradores/vincular.html:100–148`); c medidas, custos, aparência e testes restantes [nao verificado]. Reservada.
-- **PILULA-UMA-MEDIDA-FILA** — c aparência até atualizar página (`app/templates/base.html:17`); laudos inacessíveis [nao verificado]. Juntar à PILULA-MEDIDA.
-- **GESTAO-DE-CAMPO-FILA** — c prova de férias no limite inclusivo (`app/ferias/services.py:49–56`); a arrasto sem escolhido bloqueado (`app/templates/core/partials/_supervisores_script.html:508–542`); busca ainda concatena campos (`app/core/views_supervisao_campo.py:38–42`), ocorrência específica [nao verificado]; b clique novo após releitura (`app/templates/core/partials/_supervisores_script.html:457–462`); c teste Enter sintético (`app/core/tests/test_smoke_supervisao_campo.py:550–551`).
-- **ALIVIO-BATERIA-FILA-2** — c prova integrada e aviso do juiz ausente (`bin/commit_msg.sh:53–58`, `bin/tests/test_wrapper2_lista_fechada.sh:247`, `bin/tests/test_selos_pouso.sh:43–48`). Reservada.
-- **CENTRAL-TESTE-DO-PLACAR** — c permanece liberação pelo placar (`app/chamados/tests/test_smoke_central_limpa.py:279`, `app/templates/chamados/painel_gestao.html:379–382`). Juntar CENTRAL-CONVERSA. Reservada.
-- **PLANO-DE-ESCALAS-FILA** — c âncora incorreta de cadastro malformado (`app/escala/views.py:562–564`, `app/templates/escala/_tipos_resultado.html:95`), ocorrência produtiva [nao verificado]; c teste da recusa pelo prefixo (`app/escala/tests/test_o122_etapa3_barra_e_lista.py:81`); c rolagem [nao verificado]. A hierarquia tem validação (`app/escala/models.py:440–456`).
-
-**Candidato GESTAO clique tardio.** A releitura troca o DOM (`app/templates/core/partials/_supervisores_script.html:247–280`), um segundo clique contado como novo passa a guarda e seleciona o posto novo (`:457–462`), com dono novo, portanto passa a validação (`app/colaboradores/services/estrutura.py:311–336`) e efetivamente grava `PostoSupervisor` (`:371–393`). Prejudica gestores, supervisores e equipe do posto. Ocorrência real [nao verificado]. Correção proposta de 12–20 linhas e 30–45 de teste [nao verificado], uma fatia, guardar a posição do gesto entre redesenhos e impedir repetição involuntária. Testar teclado/mouse real no smoke que hoje simula `detail=2` (`app/core/tests/test_smoke_supervisao_campo.py:548–551`). Quantificar candidatos a partir dos atos de `_trilhar_supervisao` (`app/colaboradores/services/estrutura.py:401–410`), conferir `donos_dos_postos` (`:249–257`) e reproduzir pela porta `gravar` (`app/core/views_supervisao_campo.py:198`). Intenção do gestor [nao verificado]. Q1 risco de gravação errada, Q3 corrigir guarda existente, Q4 sem colisão conhecida [nao verificado], Q5 uma fatia.
-
-_2522 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2524 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
