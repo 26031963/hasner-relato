@@ -32080,3 +32080,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 16:57 superado CENTRAL-DE-ACAO-LISTA-F5 c69/arma.rc (16:57 rc=9): idem
 - 16:58 colhido UNIFORMES r_arruma2/r.rc (16:58 rc=1): servidor verde (354 testes), uma queda da base velha que some no rebase; o teste de clique da Central estava vermelho no código certo, então os defeitos u5, u7, w1, w2 e w3 não valem e se refazem depois do conserto do teste
 - 16:59 colhido UNIFORMES r_antigas3/r.rc (16:59 rc=0): os 21 testes antigos verdes sobre o código novo, com 60 pedidos no navegador e o endereço antigo; os dois bloqueios da leitura estão provados
+- 17:03 colhido VINCULAR-UI r_filtro1/r.rc (17:01 rc=1): os 10 defeitos pegos e quatro grupos com queda no código certo; duas causas na peça da Central (o rótulo de 3 px e medirLista fora do pedaço que o teste da Folha carrega), as duas na volta 2 já solta na fila; dois casos rodam sozinhos em r_filtro1s: o posto que sai do recorte (prazo de 120 s) e o R41_R45, que já é intermitente
+- 17:03 PUXADA CENTRAL-DE-ACAO-LISTA-F5 -> construtor_filtro3 na fila do Codex, atrás da bateria do c68
+- 17:03 colhido UNIFORMES diag_smoke3/r.rc (17:02 rc=0): o caso de origem inteiro verde nas duas larguras e nas duas cascas, com três acertos só no teste
+- 17:03 PUXADA UNIFORMES -> construtor_arruma3 na fila do Codex: três acertos só no teste de clique, já sobre a base do c68 (9947f61a7d, mesma peça)
