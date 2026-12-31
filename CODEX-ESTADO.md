@@ -1,7 +1,60 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 18:55** · publicado em **31/12/2026 18:57** (UTC-3)
+> Ultima resposta processada: **31/12/2026 19:00** · publicado em **31/12/2026 19:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 19:00 · sessao 1171975f38bb · INTERVALO-PELO-ADMIN · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar as suítes e os mutantes | onde: app/ponto/services/intervalo_admin.py:157
+
+Diff entregue na cópia, sem commit. [nao verificado]
+
+### K-1 a K-9
+
+- **K-1** — Montagem de col990 com as marcas 07:00, 13:20, 14:20 e 15:20. O teste exige 440 minutos trabalhados, pausa indenizada de 60 para zero, dois turnos para um, vizinho preservado e reversão da conta. `app/ponto/tests/test_intervalo_admin.py:33`, `:68`.
+- **K-2** — Montagens `aberto`, `duas_longas` e noturna do item 4 incorporadas. A noturna usa escala 6x1, das 22:40 às 07:00, e exige 440 minutos trabalhados. Seu resultado na pista permanece [nao verificado]. `app/ponto/tests/test_intervalo_admin.py:149`, `:157`, `:167`.
+- **K-3** — Trava e derrubada condicionadas à marca de intervalo. Flip humano recuperou a trava anterior. A releitura conserva a recusa quando surge uma confirmação sem a trava da empresa. `app/ponto/registro_batida.py:388`, `:413`, `:436`, `:506`, `:512`; `app/ponto/services/flip_batida.py:24`.
+- **K-4** — As três antecipações de trava foram examinadas individualmente.
+  - `acoes_chamado.py:389` permanece necessária nas chamadas diretas. Dispensa a aquisição repetida quando a empresa já está travada. A batida é lida depois da trava do colaborador, em `:404`.
+  - `fio.py:1025` permanece somente para `estado_primeiro`, porque `reler_chamado_vivo` trava o colaborador em `acoes_chamado.py:65`. A leitura das batidas ocorre posteriormente, em `fio.py:1037`.
+  - `regularizacao_ext.py:106` permanece porque os alvos são lidos depois das travas, em `:130` e `:135`. Condicionar essas antecipações à marca exigiria leitura adicional ou alteração da ordem existente.
+- **K-5** — Dublês completados exclusivamente com `is_intervalo`. `app/ponto/tests/test_feriado_um_juiz.py:171`, `:234`; `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:48`; `app/ponto/tests/test_resolver_f1a.py:217`; `app/chamados/tests/test_fila_validar_lote.py:52`.
+- **K-6** — Selo exige três botões na linha e os três dentro do painel. `app/core/tests/test_selo_espelho_sinais.py:114`.
+- **K-7** — Leitura das ofertas tolera batidas sem o atributo e exige oferta exclusivamente na saída correta. `app/colaboradores/tests/test_intervalo_admin_calendario.py:23`; `app/ponto/services/intervalo_admin.py:142`.
+- **K-8** — O defeito demonstrado pela montagem aberta estava na exigência de lavratura do oráculo. Corrigido pela conclusão efetiva do motor. `app/ponto/services/intervalo_admin.py:157`.
+- **K-9** — `relavrar` utiliza `apos_lavra`. Ausência da conclusão ou falha técnica recusa o ato com a frase prevista. Retirada integralmente a passagem acrescentada de `lavras_completas`. `app/ponto/services/intervalo_admin.py:157`; `app/ponto/services/fechamento.py:2323`, `:2367`, `:2382`.
+
+### Teto
+
+Medido por `git diff --numstat 6a41a8ed76`.
+
+| Peça | Adições | Teto |
+|---|---:|---:|
+| Produto | 368 | 370 |
+| Testes | 290 | 290 | [nao verificado]
+
+Análise sintática e `git diff --check` concluídos sem erros. Nenhuma linha Python acrescentada acima de 160 colunas. Suítes, RED e mutantes [nao verificado], conforme o rito solicitado.
+
+### Doze defeitos para plantar
+
+Os mutantes abaixo estão especificados para o Code executar. Todos permanecem [nao verificado] quanto ao resultado da execução.
+
+| Nº | Trecho literal e troca | Teste que deve cair | [nao verificado]
+|---:|---|---|
+| 1 | `turnos = [t for t in antes if t.data_turno == dia]` → acrescentar logo depois `if len(turnos) != 1: return [], 'Exige turno único.'` em `app/ponto/services/intervalo_admin.py:83`. | `test_origem_par_repetir_desfazer`, `test_oferta_e_desfazer_mesma_saida_e_custo_do_mes`. |
+| 2 | `Batida.objects.filter(pk__in=dados['pks']).update(is_intervalo=valor)` → usar `dados['pks'] if valor else dados['pks'][:1]` no filtro. `app/ponto/registro_batida.py:353`. | `test_origem_par_repetir_desfazer`. |
+| 3 | `if vao < motor._intra_minima(dia, bruto) - TOLERANCIA_INTRA_MIN:` → retirar `- TOLERANCIA_INTRA_MIN`. `app/ponto/services/intervalo_admin.py:65`. | `test_limites_da_pausa_devida`. |
+| 4 | `if vao > 120:` → `if vao > 121:`. `app/ponto/services/intervalo_admin.py:63`. | `test_limites_da_pausa_devida`. |
+| 5 | `if paga:` e `if competencia_ja_paga(*chave):` → `if False:` nos respectivos pontos. `app/ponto/services/intervalo_admin.py:58`, `:214`. | `test_entregas_recusam_as_duas_acoes`, `test_entrega_entre_batida_e_passada`. |
+| 6 | `if gravada.is_intervalo and _derrubar_intervalo(gravada, acao, ator or getattr(request, 'user', None)):` → `if False:`. `app/ponto/registro_batida.py:436`. | `test_alteracao_de_qualquer_ponta_e_foto`, inclusive a confirmação concorrente sem trava. |
+| 7 | `if not lavradas:` → `if not lavradas or not linhas_do_periodo(colab, dia, dia, versao='oraculo').get(dia):`. `app/ponto/services/intervalo_admin.py:163`. | `test_termina_em_entrada_e_conserva_pendencia`. |
+| 8 | `if len(pares) != 1 or [b.pk for b in pares[0]] != [b.pk for b in bs]:` → trocar `len(pares) != 1` por `not pares`. `app/ponto/services/intervalo_admin.py:187`. | `test_duas_duplas_e_marca_de_trabalhou`. |
+| 9 | `if not lavradas:` → `if False:`. `app/ponto/services/intervalo_admin.py:163`. | `test_trilha_e_lavra_falham_atomicamente`, `test_falha_da_passada_tem_retry`. |
+| 10 | Retirar `not tem_acao(ator, 'regularizar_batida') or` de `app/ponto/services/intervalo_admin.py:169` e `or not tem_acao(request.user, 'regularizar_batida')` de `app/ponto/views.py:3532`. | `test_competencia_11_e_permissao`, `test_sem_permissao_sem_botao`. |
+| 11 | Inserir `return` imediatamente após `relavrar(colab, dia)` e antes de `ch, _ = ChamadoColaborador.abrir(...)`. `app/ponto/services/intervalo_admin.py:223`. | `test_passada_celular_e_manual_entram_na_resolver`. |
+| 12 | `if any(nova.colaborador_id == log.objeto_id and ini < nova.timestamp < fim for nova in novas):` → `if True:`. `app/ponto/services/intervalo_admin.py:239`. | `test_passada_sem_conflito_ate_duas_consultas`. |
+
+**Pendente da sessão** — confirmar a montagem noturna, o verde dos testes antigos e novos e a morte dos doze mutantes [nao verificado]. [nao verificado]
 
 ## 31/12 18:55 · sessao 4615c9db314e · AEJ-GERADOR · leitura · origem=Code
 
@@ -501,46 +554,4 @@ Teto respeitado segundo os anexos, 54/70 e 120/120. (x_1_leitura_nova.md:14). Fo
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 17:58 · sessao ebe42b309c16 · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 3 | proximo: corrigir concorrência e retorno do foco | onde: app/templates/core/_drawer_generico.html:34
-
-**Os quatro pontos da primeira leitura**
-
-1. **BLOQUEIA — GPS atrasado.** Continua sem aposentar o GET anterior. A resposta da ausência pode sobrescrever o mapa, o título e a moldura. `app/static/js/geo-colab-map.js:33-44`, `app/templates/core/_drawer_generico.html:34-41`.
-2. **FECHOU — nome comprido.** Reticências desativadas, quebra de linha permitida e mutante do corte do nome derrubado. `app/static/css/hasner-ponto.css:418-420`, `x_6_placar.txt:14`.
-3. **BLOQUEIA — teclado pela Folha.** O foco entra corretamente na ausência. Entretanto, o link Decidir ausência é destruído ao substituir o conteúdo da ficha. Ao fechar com Esc, o foco permanece no painel recolhido porque a origem foi desconectada. `app/templates/folha/_retrato_o_que_fazer.html:78`, `app/templates/core/_drawer_generico.html:15,35-41,95-107`.
-4. **FECHOU — volta de contexto.** Reverter dispara POST nativo e exige reabertura automática, âncora, guia e posição restauradas. `app/ponto/tests/test_smoke_gaveta_ausencia.py:68-74`.
-
-**Outras gavetas**
-
-- Ficha, conversa, Folha e Vincular conservam a abertura comum. O contador aposenta respostas anteriores e o CSS exige a presença da ausência. `app/templates/core/_drawer_generico.html:14-35`, `app/static/css/hasner-ponto.css:408-425`, `app/templates/colaboradores/vincular.html:124-127`.
-- A ficha tem conferência efetiva de título, padding, cantos e rolagem. `app/ponto/tests/test_smoke_gaveta_ausencia.py:56-57`.
-- GPS continua sendo a exceção à proteção contra respostas atrasadas. `app/static/js/geo-colab-map.js:33-44`.
-
-**Provas**
-
-- Os cinco POSTs são reais. Duas aprovações, Salvar período, Rejeitar e Reverter. A sonda exige quantidade de POSTs, estados finais e horários gravados. `app/ponto/tests/test_smoke_gaveta_ausencia.py:47-74,109-112`.
-- A posição 80 em Esta ausência exige restauração efetiva. Na Auditoria, posição zero por si só pode passar sempre, mas a visibilidade da guia precisa ser restaurada. `app/ponto/tests/test_smoke_gaveta_ausencia.py:47,70-74`.
-- Foco de entrada e fechamento pela lista têm asserções efetivas. Foco após POST e fechamento pela Folha escapam da sonda. `app/ponto/tests/test_smoke_gaveta_ausencia.py:41-58,73-74`.
-- O placar registra 16 mutantes derrubados e duas rodadas verdes dos quatro casos após a alteração final. `x_6_placar.txt:5-20,27-28`.
-
-**Casca do aplicativo**
-
-- A lista Ausências sempre estende `base.html`, inclusive com `?app=1`. O teste força artificialmente a outra casca. `app/templates/ponto/ausencias.html:1`, `app/ponto/views.py:2380`, `app/ponto/tests/test_smoke_gaveta_ausencia.py:97-105`.
-- A injeção de `hasner-filter.js` corrige uma dependência dessa montagem artificial. A lista real já recebe o programa. `app/templates/base.html:85`, `app/templates/ponto/ausencias.html:69`.
-- Existe caminho real para a **gaveta** no aplicativo pela Gestão da Folha, passando pela ficha. `app/templates/folha/gestao.html:1`, `app/templates/folha/_gestao_lista.html:36`, `app/templates/colaboradores/partials/painel_colaborador.html:26`.
-
-**Teto e proibido**
-
-- **Produto 55/55.** CSS 20 + drawer 15 + lista 3 + painel 43 − 26 realocações literais = 55. `app/static/css/hasner-ponto.css:407-426`, `app/templates/core/_drawer_generico.html:15,36-42,102-108`, `app/templates/ponto/ausencias.html:119,205-206`, `app/templates/ponto/partials/painel_ausencia.html:23-59,94-96,320-326`.
-- **Teste 120/120.** 117 linhas novas + 3 inserções no teste existente. `app/ponto/tests/test_smoke_gaveta_ausencia.py:117`, `app/ponto/tests/test_drawer_ausencia_no_molde.py:223-229`.
-- Gravações, migrations, menu superior, textos visíveis e `app/ponto` fora de teste respeitam o diff fornecido. A exclusividade da gaveta falha no bloqueio GPS. Conferência contra o commit-base sem `.git` [nao verificado]. [nao verificado]
-
-**Fila nova**
-
-1. Exercitar Tab real e conferir foco após POST. `app/ponto/tests/test_smoke_gaveta_ausencia.py:54,74`.
-2. Exercitar a gaveta pelo caminho natural da Gestão da Folha na casca do aplicativo. `app/templates/folha/_gestao_lista.html:36`.
-3. Aferir a busca de arquivados, cujo callback preexistente escreve no corpo global sem conferir abertura. `app/templates/chamados/partials/_meus_arquivados.html:59-62`.
-
-_2671 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2672 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
