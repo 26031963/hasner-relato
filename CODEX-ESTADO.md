@@ -1,7 +1,108 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 05:07** · publicado em **31/12/2026 05:11** (UTC-3)
+> Ultima resposta processada: **31/12/2026 05:18** · publicado em **31/12/2026 05:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 05:18 · sessao b8c8ca74eb86 · PLANO-DE-ESCALAS-ETAPAS-3-E-4 · construtor · origem=Code
+
+RESUMO: verde | proximo: sessão executar RED-CERTO, mutantes e verificação | onde: app/escala/views.py:412
+
+Passo 1 construído na cópia, com HEAD em `697332d136d4e8f35f452ac40735f934a6ea5c08`.
+
+**Teto cumprido.** Produto 158/170, testes 220/220. Sintaxe Python conferida por AST e `git diff --check` sem apontamentos. Suite, navegador, consultas e execução dos mutantes [nao verificado]. [nao verificado]
+
+### Entrega por decisão
+
+| Decisão | Implementação |
+|---|---|
+| P-1 | Campos opcionais, normalização e abertura em Em uso. `app/core/filtro.py:37`, `app/escala/views.py:108` |
+| P-2 | Candidatas, lista e JSON derivados do recorte dos vínculos do dia. `app/escala/views.py:242`, `:343`, `:503` |
+| P-3 | Contadores condicionais calculados em memória. `app/escala/views.py:387` |
+| P-4 | Mãe contextual como Grupo e abertura condicionada ao destaque e aos filtros. `app/escala/views.py:362` |
+| P-5 | Sete pílulas, três quadros e Cadastro x realidade em Atalhos. `app/escala/views.py:387`, `:474` |
+| P-6 | Campos ocultos, atualização OOB, foco e etiquetas removíveis. `app/templates/escala/_tipos_resultado.html:2`, `app/templates/escala/tipos_lista.html:115`, `app/escala/views.py:441` |
+| P-7 | Aviso de escala vazia e abertura explícita do painel de busca. `app/escala/views.py:425`, `app/templates/escala/_tipos_resultado.html:68` |
+| P-8 | Retorno destacado de criar, editar e copiar. `app/escala/views.py:519`, `app/escala/views_wizard.py:159`, `app/templates/escala/tipos_lista.html:149` |
+| P-9 | Uma classificação das cinco travas, com referências globais anotadas no catálogo. `app/escala/views.py:156`, `:164`, `:541` |
+| P-10 | SVGs, retirada da opacidade e ajudas nos títulos. `app/templates/escala/_tipos_resultado.html:11`, `:42`, `app/templates/escala/tipos_lista.html:10` |
+| P-11 | Adaptação dos testes existentes e inclusão dos REDs. `app/escala/tests/test_o122_etapa3_barra_e_lista.py:17` |
+
+### Contagem por arquivo
+
+Linhas acrescentadas sobre a base indicada, incluindo o arquivo novo.
+
+| Produto | Linhas |
+|---|---:|
+| `app/core/filtro.py` | 1 |
+| `app/escala/views.py` | 121 |
+| `app/escala/views_wizard.py` | 2 |
+| `app/templates/escala/_tipos_resultado.html` | 24 |
+| `app/templates/escala/tipos_lista.html` | 10 |
+| **Total** | **158** |
+
+| Testes | Linhas | [nao verificado]
+|---|---:|
+| `app/core/tests/test_contract_filtro_universal.py` | 7 |
+| `app/escala/tests/test_o122_etapa1_barra_em_tipos.py` | 14 |
+| `app/escala/tests/test_o122_etapa2_clique.py` | 6 |
+| `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py` | 44 |
+| `app/escala/tests/test_o74_pilula_le_desenho.py` | 1 |
+| `app/escala/tests/test_smoke_clique_wizard_preview.py` | 1 |
+| `app/escala/tests/test_ui_editar_raiz.py` | 3 |
+| `app/escala/tests/test_o122_etapa3_barra_e_lista.py` | 144 |
+| **Total** | **220** |
+
+### Afirmações de teste alteradas [nao verificado]
+
+Em `app/escala/tests/test_o122_etapa1_barra_em_tipos.py`:
+
+- `:65` — dois atalhos, sete pílulas e dois SVGs.
+- `:94` — Cadastro x realidade passa para a barra.
+- `:153` — nove elementos medidos, preservada a comparação de estilo de Nova escala.
+
+Em `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py`:
+
+- `:209`, `:289`, `:375`, `:381`, `:385`, `:410`, `:985`, `:1102` — busca de pessoa exige abertura explícita do painel.
+- `:352`, `:361` — Todas explícita, ausência de opacidade e retirada do checkbox.
+- `:434` — consulta Sem ninguém para encontrar a escala vazia.
+- `:453`, `:485`, `:550`, `:711`, `:780` — escala que não corresponde à busca sai da lista, conservada a prova da contagem.
+- `:494`, `:659`, `:706`, `:791`, `:821`, `:1032`, `:1119` — Todas explícita nos casos que examinam escalas vazias.
+- `:1106` — inspeção da carga nas linhas pertencentes ao resultado.
+
+Demais adaptações:
+
+- `app/escala/tests/test_o122_etapa2_clique.py:44`, `:172`, `:176`, `:208`, `:224` — recorte Todos, parâmetros do formulário e ausência do grupo excluído pela busca.
+- `app/escala/tests/test_ui_editar_raiz.py:69`, `:127` — Todas explícita e destino destacado da cópia.
+- `app/escala/tests/test_o74_pilula_le_desenho.py:53` — Todas explícita.
+- `app/escala/tests/test_smoke_clique_wizard_preview.py:162` — Todas explícita.
+
+### Dez defeitos para a sessão plantar
+
+Resultados esperados, ainda [nao verificado]. Os nomes dos REDs abaixo pertencem a `app/escala/tests/test_o122_etapa3_barra_e_lista.py`, salvo indicação contrária.
+
+| # | Sítio e trecho literal | Troca | Teste que deve cair | [nao verificado]
+|---:|---|---|---|
+| 1 | `app/core/filtro.py:37` — `'modelo'` em `CAMPOS_OPCIONAIS` | Retirar o campo | `test_campos_do_plano_de_escalas_opt_in`, `app/core/tests/test_contract_filtro_universal.py:369` |
+| 2 | `app/escala/views.py:116` — `filtro.setdefault('uso', 'em_uso')` | Trocar `em_uso` por `todas` | `test_RED_origem_e_mae_contextual:25` |
+| 3 | `app/escala/views.py:344` — `t.tipo_ciclo if t.tipo_ciclo in _MODELOS else 'outros'` | Usar `t.tipo_base` | `test_RED_origem_e_mae_contextual:25` |
+| 4 | `app/escala/views.py:347` — `for t in tipos if not busca or t.pk in tipos_encontrados or t.pk in grupos` | Retirar a condição da busca | `test_RED_busca_explicita:60` |
+| 5 | `app/escala/views.py:392` — `{**dados['dimensoes'], campo: valor}` | Usar apenas `dados['dimensoes']` | `test_RED_cada_alternativa_conta_a_lista:40` |
+| 6 | `app/escala/views.py:381` — `'contexto_carga': not mostrar(raiz)` | Trocar por `False` | `test_RED_origem_e_mae_contextual:25` |
+| 7 | `app/escala/views.py:428` — `if painel == 'busca' or str(pk) == painel` | Aceitar também `painel is None` | `test_RED_busca_explicita:60` |
+| 8 | `app/escala/views.py:169` — `if tipo.ativos:` seguido de `if tipo.historico:` | Inverter os dois blocos | `test_RED_travas_e_supervisor:71` |
+| 9 | `app/escala/views.py:521` — retorno com `?uso=todas&destacar=` e âncora | Retornar somente `reverse('escala:lista_tipos')` | `test_RED_volta_criar_editar_copiar:97` |
+| 10 | `app/escala/views.py:400` — `tabindex="0"` | Retirar o atributo | `test_RED_navegador:110` |
+
+### Pendências da sessão
+
+- Conferir o caso de origem em 30/12/2026 nas três larguras, previsto em `app/escala/tests/test_o122_etapa3_barra_e_lista.py:110`. [nao verificado]
+- Certificar os tetos existentes de consultas, mantidos em `app/escala/tests/test_o122_etapa2_filtro_em_tipos.py:830`. [nao verificado]
+- Comparar a abertura após o pouso com a medida fornecida por Ronald: 414 escalas, 202 em uso, 212 sem ninguém e 577 pessoas. [nao verificado] [nao verificado]
+- Registrar para entrega futura a investigação dos grupos de escalas repetidas e a incorporação do Cadastro x realidade. [nao verificado]
+
+LEI-AKITA: origem=app/escala/views.py:242, testemunha=vinculos_do_dia_carregado, RED=app/escala/tests/test_o122_etapa3_barra_e_lista.py:25, quem-mais-le=app/escala/views.py:503 e :183, juizes novos=0, padrao=Single Source of Truth.
+
+PERGUNTAS DE LEI: 0.
 
 ## 31/12 05:07 · sessao 57b5593cf2df · PILULA-UMA-MEDIDA · verificador · origem=Code
 
@@ -1396,56 +1497,4 @@ RESUMO: verde | proximo: sessão executar os dois censos | onde: app/chamados/se
 
 Resultado dos censos e execução dos mutantes [nao verificado], conforme instrução de execução pela sessão.
 
-## 31/12 02:01 · sessao 25a3fe30ad10 · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão medir o painel no Chromium e certificar RED-CERTO | onde: app/core/tests/test_pilula_uma_medida.py:106
-
-### Entrega V-1 a V-7
-
-| Item | Resultado |
-|---|---|
-| V-1 | Gaveta com `display:inline;min-height:0;` e exceção literal correspondente. `app/templates/core/config/contas_setores.html:20`, `app/core/tests/test_pilula_uma_medida.py:22`. |
-| V-2 | Limpar e Mensagens conservam a caixa flexível, conforme aval PILULA-26, item (1). O emoji permanece conforme LETRA-DA-CASA, item (3), “A janela que ele abre nao muda.” |
-| V-3 | Inicial a 1900 e 1366 px, gaveta a 1366 px. A sonda informa largura necessária, disponível e faltante. `app/core/tests/test_pilula_uma_medida.py:106`. Medidas efetivas [nao verificado]. |
-| V-4 | Guarda ampliada. Leitura de 345 templates e três CSS retornou zero desvios. `app/core/tests/test_pilula_uma_medida.py:39`. |
-| V-5 | Situacional aberto incluído na prova tipográfica, exigindo pílula e atalho visíveis. `app/core/tests/test_pilula_uma_medida.py:136`. |
-| V-6 | Campos sem tipo explícito, `time` e `file` conferidos. `app/core/tests/test_pilula_uma_medida.py:143`. |
-| V-7 | Lastro aperta a largura das pílulas e a asserção exige aumento de `amassadas`. `app/folha/tests/test_retrato_folha_smoke_chromium.py:169`, `:369`. Mordida no Chromium [nao verificado]. |
-
-### Teto do diff
-
-| Arquivo | Entram | Saem |
-|---|---:|---:|
-| `app/templates/core/config/contas_setores.html` | 1 | 1 |
-| `app/core/tests/test_pilula_uma_medida.py` | 32 | 32 |
-| `app/folha/tests/test_retrato_folha_smoke_chromium.py` | 2 | 2 |
-
-Teto cumprido conforme `git diff --numstat` contra a base indicada. Saldo do teste principal igual a zero. [nao verificado]
-
-### Seis grupos de defeitos a plantar
-
-1. **V-1** — Em `app/templates/core/config/contas_setores.html:20`, retirar `display:inline;min-height:0;`. Cai `test_medida_e_letra_so_na_regra`.
-2. **V-3** — Em `app/templates/core/dashboard2.html:94`, trocar `data-cols-aberto="1fr"` por `data-cols-aberto="600px"`. Deve cair `test_fileira_e_caixas`.
-3. **V-4** — Cinco variantes independentes. Todas foram acusadas na leitura estática em memória por `test_medida_e_letra_so_na_regra`.
-
-   | Arquivo e linha | Trecho → troca |
-   |---|---|
-   | `app/templates/chamados/painel_gestao.html:46` | `style="border-radius` → `style="FONT-SIZE:12px;border-radius` |
-   | Mesmo local | `style="border-radius` → `style="/* comentário */ padding:20px;border-radius` |
-   | `app/templates/core/_barra_gestao.html:68` | `class="rot-parado">` → `class="rot-parado" style="font-size:12px">` |
-   | `app/templates/holerite/_drawer_celula.html:60` | `.rot-parado { display:` → `.rot-parado { font-size:12px; display:` |
-   | `app/templates/chamados/partials/_js_resolver.html:52` | Acrescentar `clicado.querySelector('.rot-parado').style.setProperty('padding','20px');` |
-
-   Foram acusadas também as variantes no botão interno da praça (`app/templates/core/config/_contas_setores_conta.html:21`) e no seletor `.rot-correndo` (`app/templates/holerite/_drawer_celula.html:59`).
-
-4. **V-5** — Em `app/templates/core/dashboard2.html:54`, antepor a `.atalho-item {` a regra `#painel-aninhado-corpo .hx-atalho-fx{font-weight:400!important;}`. Deve cair `test_familia_nas_telas`.
-5. **V-6** — Em `app/static/css/hasner-ponto.css:56`, trocar `button, input` por `button, input:not([type="time"]):not([type="file"])`. Deve cair `test_familia_nas_telas`.
-6. **V-7** — Em `app/folha/tests/test_retrato_folha_smoke_chromium.py:145`, retirar `e.scrollWidth > e.offsetWidth + 1 ||` da sonda. Deve cair `test_MORDE_o_instrumento_SABE_acusar_barra_ESTRANGULADA`.
-
-A certificação dos REDs e mutantes pelo Code e a medição dos 1900 px permanecem [nao verificado].
-
-**LEI-AKITA:** origem=app/static/css/hasner-ponto.css:538, testemunha=caixa medida no navegador, RED=V-1/V-3/V-4/V-5/V-6/V-7, quem-mais-le=telas da obra, juizes novos=0, padrao=Single Source of Truth.
-
-PERGUNTAS DE LEI: 0
-
-_9090 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_9091 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
