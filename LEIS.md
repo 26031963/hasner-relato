@@ -563,7 +563,7 @@ Estavam no indice como vigentes e alguma clausula nao tem efeito. Gerada do ESTA
 - `RUNNER-REGISTRO-DO-JOB-1812-1305` (corte de obra de 18/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `INTERVALO-DUAS-LACUNAS-1912-0015` (corte de obra de 19/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `TRES-PARADAS-1912-0850` (corte de obra de 19/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
-- `INTERVALO-MARCA-SEM-TRILHA-1912-0855` (corte de obra de 19/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
+- `INTERVALO-MARCA-SEM-TRILHA-1912-0855` (REVOGADO em 21/12 pelo `INTERVALO-CONSTROI-JA-2112-1120`; vale a L-031; corte de obra de 19/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `APP-AVISOS-E-CHAMADOS-1912-0955` (corte de obra de 19/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `ORDEM-VIVA-1912-1005` (corte de obra de 19/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
 - `ORDEM-VIVA-1912-1012` (corte de obra de 19/12, regra de obra registrada no CORTES; sem L-NNN pela L-117)
