@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 15:16** · publicado em **01/01/2027 15:15** (UTC-3)
+> Ultima resposta processada: **01/01/2027 15:17** · publicado em **01/01/2027 15:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 15:17 · sessao 7254e16f9213 · - · - · origem=Ronald (tmux)
+
+- **1048 — JA FAZ.** Predicado e leitores conferidos em `app/chamados/services/raiox.py:191–227`, `fio.py:714–717`. Autoridade distinta da porta do dia em `app/chamados/juizes.py:1940–1987`.
+- **1120 — FECHAR.** Falta guarda de prefixo, porém as rotas atuais coincidem. Dano atual [nao verificado]. `app/core/tests/test_rota_pede_sessao.py:150–163,307–316`.
+- **1210 — ESPERA PALAVRA.** B3 ainda limita a leitura à sessão atual. Recibo permanente protege outro portão. Caso medido em 14/12, `app/docs/RELATO.md:1299`. Código `bin/disjuntor.py:1450–1468,2493–2516`. Moratória `app/docs/CORTES.md:5157`.
+- **1350 — ESPERA PALAVRA.** Glossário incompleto e card independente. Corte exige completar o arquivo existente na ordem original. `app/docs/CORTES.md:797`, `mensageria/nucleo/repertorio.py:106–108`.
+- **1391 — FECHAR.** Ronald redefiniu expressamente o PRONTO, atingido em 10/10. `app/docs/RELATO-ARQUIVO.md:39789–39815`.
+- **1407 — FECHAR.** Dieta realizada em 07/10, redução de 275.549 bytes e 62 selos verdes. `app/docs/BACKLOG.md:1407`, `app/docs/LEIS.md:33–40,137`.
+
+Nenhuma dessas seis linhas recebeu a marca de destino ESMERIL. `app/docs/BACKLOG.md:1048,1120,1210,1350,1391,1407`. Cobertura adicional da obra [nao verificado].
+
+## 01/01 15:17 · sessao 3185bb08977b · - · - · origem=Ronald (tmux)
+
+- **O11 (1463) — JA FAZ.** Contadores derivados e tetos substituíram o ajuste manual. Cinco de oito fatias falharam em 24/09, 21:5x. Cruzamento com PIRAMIDE em `core/juizes.py`. `app/core/registro_baixa.py:141-161`, `app/ponto/tests/test_contract_juiz_feriado.py:96-110`. 
+- **O12 (1464) — JA FAZ.** PDF lê feriado do espelho e mostra estrela. Folga trabalhada vem do fechamento, com leitor na tela. As chaves mortas desapareceram. Em 24/09, 19 de 196 turnos mudariam de classificação. `app/relatorios/pdf_espelho.py:256-259,455-459,575-576`, `app/relatorios/cartao_pela_celula.py:113`, `app/templates/ponto/espelho.html:51`.
+- **O20 (1498) — JA FAZ.** Os dois contratos originais usam o filtro compartilhado. Ainda existem exceções declaradas de varreduras mistas. Dois falsos vermelhos em 24/09. `app/core/censo_fonte.py:37-67,110-148`, `app/core/tests/test_o20_contrato_julga_codigo.py:122-161,179-208`.
+- **O23 (1501) — JA FAZ.** Filtros por usuário e ação, ordenação por instante e PK. O teste de outubro demonstrou que a causa real do flake era empate de instante. Histórico 24/09, 1,0 versus 1,5 turnos. Cruzamento com HAIKU em `app/core/intake_conversa.py:90-139`, `app/core/tests/test_haiku_contador_ordem.py:1-47`.
+
+Impacto atual em produção [nao verificado]. As sondas de leitura e referências foram entregues ao coordenador. Nenhuma dessas quatro linhas exige construção ou nova autorização.
 
 ## 01/01 15:16 · sessao f4afe14ef037 · PILULA-UMA-MEDIDA · construtor · origem=Code
 
@@ -677,97 +697,4 @@ Caminhos abreviados abaixo partem de `app/`. Teto zero significa nenhuma volta n
 
 Leitura concluída e entregue ao agente principal, incluindo consultas, cortes e situações dos itens 848, 858, 1047 e 1049. Os dados históricos sem trilha suficiente foram marcados como [nao verificado].
 
-## 01/01 13:56 · sessao a1963af56c73 · ENTRADA-LOTE28-0101 · leitura · origem=Code
-
-RESUMO: achado | proximo: nenhuma | onde: bin/placar_grade.py:91, bin/disjuntor.py:138
-
-### Critério comum às 17 linhas
-
-- **Entrada:** nenhuma demonstra dano atual suficiente para abrir obra independente. Vale a moratória de ferramenta e a exigência de caso, impacto e teto. `CLAUDE.md:255-283`, `app/docs/CORTES.md:5157`.
-- **Produção:** pessoas, dias e minutos afetados em 12/2026 e 01/2027 [nao medido]. Não existe consulta ORM causal para esses instrumentos. `Batida` registra colaborador e timestamp; `LogAuditoria` registra ações, objetos e instantes. Nenhum registra recusas de pouso, selos ou disjuntores. `app/ponto/models.py:27-29`, `app/core/models.py:349-369`.
-- **Saída existente:** aviso à sessão, registro da ferramenta ou porta de recuperação existente. Lista ao DP e validação de cadastro não resolvem estes casos. `CLAUDE.md:269-272`.
-- **Teto:** zero voltas independentes propostas. Nenhum item exige motor v2, alteração de competência exportada, escala, vínculo ou migration. Contornar selo exigiria `!`. `CLAUDE.md:197-200,274-280`.
-- **Colisão:** o smoke pode consumir as portas existentes de `app/api/views.py:221,677-680` e `app/api/views_core.py:199`, compartilhadas com livro dos toques e ESMERIL-V2. O gancho de merge também consome o registro de juízes de `app/core/juizes.py`, pela revisão aprovada. `bin/commit_msg.sh:40-48`. Nos demais itens, colisão direta [nao verificado].
-
-### Casos, medidas e sondas
-
-- **773:** auditoria de 21/11, 13:42, encontrou 172 travas: 169 FICA, 3 MUDA, 0 SAI. Exercício individual de todas as violações plantadas [nao verificado]. Sonda: resultados e minutos por trava na auditoria existente. `app/docs/RELATO.md:18858`, `app/docs/BACKLOG.md:2099`.
-- **774–775, 803:** em 14/11, 10:35, HJ-091 exigiu reversão. Em 06/12, 00:15, houve nova recusa após merge. A janela saiu em 06/12, 03:54, com rc0. Hoje o selo exige rc0, um migrate, um HUP e zero chamadas à janela. `app/docs/BACKLOG.md:774`, `app/docs/RELATO.md:7279,9928`, `bin/tests/test_deploy_portoes_antes_do_migrate.sh:138`.
-- **776:** o deploy já verifica casca, três rotas GET e ImportError. Smoke automático de login e batida continua pendente. Sonda mínima: inventário dessas verificações e contagem de reversões por falha efetiva de login/batida. `bin/deploy.sh:271-285,371-415`.
-- **783–785:** em 18/12, 08:39, uma volta consumiu 2.684 segundos e devolveu rc1; às 10:18, duas pastas vazias provocavam rc1 e, removidas, OK. A porta existente resolveu essa classe. Para cada subitem restante, contar recusas e minutos pela respectiva causa nos recibos de dezembro e janeiro. `app/docs/RELATO.md:16724,16809,14400-14403`, `bin/suite.sh:96-103`.
-- **786:** 47 commits inicialmente pendentes em 14/11; selo curado em `6fc0dd6a3`, push rc0 às 15:1x. Igualdade atual das referências [nao verificado]. `app/docs/BACKLOG.md:786`, `app/docs/RELATO-ARQUIVO.md:46077,46082`.
-- **799–800:** gancho original pousado em 14/11. A bateria atual passou a conter casos de merge e recibo. Dano atual das lacunas de documentação e mutantes [nao medido]. Sonda: commits legítimos recusados e merges incorretamente aceitos. `app/docs/BACKLOG.md:797`, `bin/tests/test_hook_mensagem_em_toda_copia.sh:125-155`.
-- **802:** defeito latente persiste. Por leitura, fonte `3 (?)` pode ser aceita embora falte fonte identificável. Caso real com data e horário [nao verificado]. Sonda: contar registros com fonte vazia ou marcador no quadro JSON. `bin/placar_grade.py:91-94,120-131`.
-- **1000:** zero ocorrências registradas em 31/10, 16:3x. Sonda: confrontar a raiz dos recibos com a raiz da casa. `app/docs/BACKLOG.md:1000`, `app/docs/RELATO-ARQUIVO.md:48153`.
-- **1002:** em 04/12, 08:06–08:10, perda da trilha deixou 40 linhas já lidas; cura pousou às 16:07 e o ato posterior levou 40 a zero. Sonda: ocorrências de NÃO SEI e minutos de recusa. `app/docs/RELATO.md:25362,25608`.
-- **991, 1001, 1005:** sonda mínima, respectivamente, cruzar recibos de verificadores com triagens, agrupar identidades equivalentes e confrontar falhas/classificações do gancho com merges e painéis. Ocorrências atuais [nao medido]. `bin/disjuntor.py:753-764,1701-1726,4469-4486,4555-4575`.
-
-### Cortes que governam a espera
-
-- **JANELA-VIRA-SMOKE:** em 14/11 ficou registrada depois da E3. Em 06/12, 01:40, Ronald soltou a retirada do horário e deixou o smoke POST para sua vez. **Ronald, libera agora a fatia 2 de login e batida automáticos?** `app/docs/CORTES.md:888`, `app/docs/PROMPTS.md:3564`.
-- **Runner:** corte de 27/12, 21:48, encerrou o orquestrador; desenho futuro depende da medida semanal e de palavra do Ronald. Em 01/01 reabriu exclusivamente a receita de provas, proibindo alterações em `suite.sh`, `codex_pergunta.sh` e `disjuntor.py`. `app/docs/CORTES.md:3118-3131,5147-5163`.
-- **B3:** desde o corte de 22/11, Stop avisa e B3 segura o merge. A liberação continua pela mão do Ronald. `app/docs/CORTES.md:992-995`.
-
-### Fecho
-
-| BACKLOG | Item | Saída | Motivo | Arquivo:linha |
-|---:|---|---|---|---|
-| 773 | Mordida das travas | FECHAR | Auditoria absorveu a medida; nenhuma retirada demonstrada | `app/docs/BACKLOG.md:2099` |
-| 774 | Pré-voo | FECHAR | Guarda de horário retirada | `bin/deploy.sh:127-131` |
-| 775 | Faixa horária | FECHAR | Pousada em novembro, posteriormente retirada | `app/docs/CORTES.md:888` |
-| 776 | Retirada da janela | JA FAZ | Fatia 1 pousada | `bin/deploy.sh:127-131` |
-| 776 | Smoke automático | ESPERA PALAVRA | Fatia 2 registrada para sua vez | `app/docs/PROMPTS.md:3564` |
-| 783 | 1. Ordem das seções | FECHAR | Organização do teste | `bin/tests/test_rm_com_guarda.sh:63-100` |
-| 783 | 2. Mktemp morto | FECHAR | DADOS já criado antes da chamada | `bin/codex_pergunta.sh:895,915-926` |
-| 783 | 3. Aspas | FECHAR | Fragilidade permanece; dano [nao verificado] | `bin/molde_fatia/rodar.sh:10`, `bin/molde_autocura/rodar.sh:9`, `bin/tests/test_vigia_sem_veredito.sh:15` |
-| 783 | 4. HUP sob nohup | FECHAR | Selo pressupõe sinal capturável; ocorrência [nao verificado] | `bin/tests/test_rm_com_guarda.sh:329-342` |
-| 784 | 5. Staticfiles | JA FAZ | Cinco montagens sem staticfiles; seis quando disponível | `bin/arvore_do_push.sh:50-55,80-81` |
-| 784 | 6. Docker falso | FECHAR | Desenho da prova | `bin/tests/test_rm_com_guarda.sh:104-125` |
-| 784 | 7. Lista `--na-vez` | FECHAR | Chamador normal deriva alvos da porta | `bin/suite.sh:161-175,843-851` |
-| 784 | 8. Espaços e glob | FECHAR | Fragilidade latente; dano [nao verificado] | `bin/suite.sh:63-64,91-94` |
-| 784 | 9. RC 75 | JA FAZ | Trava ocupada devolve código previsto | `bin/trava_teste.sh:173-175,312-327` |
-| 784 | 10. Docker 127 | JA FAZ | Código de retorno preservado | `bin/suite.sh:176-183,937-943` |
-| 784 | 11. Sinal real | FECHAR | Falha na corrente real [nao verificado] | `bin/tests/test_rm_com_guarda.sh:310-344` |
-| 784 | 12. Portas avulsas | FECHAR | Corrida efetiva [nao verificado] | `bin/suite.sh:96-103` |
-| 784 | 13. ALVOS texto | FECHAR | Chamador trabalha com nomes fixos | `bin/suite.sh:843-851,884-889` |
-| 785 | Mkdir | FECHAR | Precondição permanece; dano específico [nao verificado] | `bin/simular_folha.sh:48-56`, `bin/sombra.sh:180-190`, `bin/sonda_frota.sh:37-47` |
-| 785 | INT | FECHAR | Repasse existe; chegada ao contêiner [nao verificado] | `bin/suite.sh:904-923` |
-| 785 | RED pelo recorte | FECHAR | Ajuste de prova | `bin/tests/test_rm_com_guarda.sh:395-419` |
-| 785 | Quem mais lê | FECHAR | Afirmação sobre commit antigo [nao verificado] | `app/docs/BACKLOG.md:785` |
-| 785 | Resíduo 128+N | JA FAZ | Resíduo preservado até a próxima vez | `bin/suite.sh:179-183` |
-| 786 | Selo Codex | JA FAZ | Falso vermelho corrigido | `bin/tests/test_codex_estado.sh:98-115` |
-| 786 | Push histórico | JA FAZ | Push registrado com rc0 | `app/docs/RELATO-ARQUIVO.md:46082` |
-| 799 | 3. Revert | FECHAR | Complemento documental | `bin/commit_msg.sh:10-11` |
-| 799 | 5. Amend | FECHAR | Limite do delta já documentado | `bin/commit_msg.sh:10-11` |
-| 799 | 7. Vocabulário | JA FAZ | Juiz consulta árvore do commit | `bin/tests/test_lei_akita.sh:30,96-99` |
-| 799 | 9. Selo quebrado | FECHAR | Recusa deliberada; dano atual [nao verificado] | `bin/commit_msg.sh:64-68` |
-| 800 | 6. Merge | JA FAZ | Teste atual exige recibo no merge | `bin/tests/test_hook_mensagem_em_toda_copia.sh:125-155` |
-| 800 | Trava argv | FECHAR | Guarda presente; falta apenas mutante específico | `bin/tests/test_lei_akita.sh:26-30` |
-| 800 | Trava leitura | FECHAR | Erro de leitura já recusa | `bin/tests/test_lei_akita.sh:89-95` |
-| 802 | Marcador de portão | FECHAR | Aceitação latente, caso real [nao verificado] | `bin/placar_grade.py:91-94` |
-| 802 | Marcador de fonte | FECHAR | Fonte apenas preenchida; dano real [nao verificado] | `bin/placar_grade.py:124-126` |
-| 803 | Fuso horário | FECHAR | Janela extinta | `bin/deploy.sh:127-131` |
-| 803 | Motivo sem trilha | FECHAR | Janela extinta | `bin/deploy.sh:127-131` |
-| 803 | Migrate após 23:20 | FECHAR | Horário deixou de impedir pouso | `bin/deploy.sh:127-131` |
-| 803 | Prefixo versus rc | FECHAR | Selo substituído | `bin/tests/test_deploy_portoes_antes_do_migrate.sh:138` |
-| 803 | Próxima janela | FECHAR | Função perdeu finalidade | `bin/deploy.sh:127-131` |
-| 991 | Volta nunca triada | FECHAR | Contador ausente; obra do placar encerrada | `app/docs/BACKLOG.md:1218`, `bin/disjuntor.py:1810-1811` |
-| 1000 | Raiz do wrapper | FECHAR | Zero ocorrências medidas; merge consulta casa | `bin/commit_msg.sh:48` |
-| 1001 | Chave dos contadores | FECHAR | Divergência estática permanece; ocorrência [nao verificado] | `bin/disjuntor.py:753-764,1717-1726` |
-| 1002 | NÃO SEI sem saída | JA FAZ | Recuperação de trilha implementada | `bin/disjuntor.py:1734-1806` |
-| 1005 | 9. Pretool/Stop | FECHAR | Stop avisa; merge efetivamente recusa | `app/docs/CORTES.md:992-995`, `bin/commit_msg.sh:48-52` |
-| 1005 | 10. Reconhecedor | FECHAR | Resíduo textual; falha contemporânea [nao verificado] | `bin/disjuntor.py:4378-4384` |
-| 1005 | 11. Painel zero | JA FAZ | Painel B3 distingue trilha ilegível | `bin/disjuntor.py:4555-4575` |
-
-Os demais achados dos laudos v5b citados na linha 785 não estão individualizados no dado fornecido. Seu conteúdo é [nao verificado].
-
-**Nenhuma obra independente abre.** A única espera proposta é a decisão sobre a fatia 2 da JANELA-VIRA-SMOKE. `CLAUDE.md:255-283`, `app/docs/PROMPTS.md:3564`.
-
-## 01/01 13:56 · sessao b9ba29d3b0f6 · - · - · origem=Ronald (tmux)
-
-- **898 — ESPERA PALAVRA.** A recusa por folga manual continua correta, mas recomenda esperar 31 dias mesmo quando o problema é a cobertura do vínculo de destino. O teste reproduz essa situação em 28/12/2026 às 21:30, com troca em 29/12 e folga em 15/02/2027, distante 48 dias. O corte de 31/12 às 02:01 manda registrar sem construir. Teto proposto de uma volta. Autoriza corrigir exclusivamente a mensagem de recusa? Produção [nao medido]. `app/escala/folgas.py:762-769`, `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:231-249`, `app/docs/CORTES.md:4593`.
-- **1061 — FECHAR.** O parâmetro `chamados_vivos` permanece inerte para `FURO_SEM_COBRANCA`. O emissor já usa o resultado correto. Sonda read-only por empresa e janela de competência com `emitir_furo_retroativo --empresa E --ini A --fim B`, sem `--apply`, contando pares únicos de colaborador/dia nas linhas `[EMITE]`. Classe ampla pelo `supra_juiz --dump`, sem `--executar`. Impacto histórico [nao medido]. Teto zero. `app/ponto/management/commands/emitir_furo_retroativo.py:107-155`, `app/ponto/supra_juiz.py:395-452`.
-- **917 — FECHAR.** Comentário deslocado para `ponto/views.py:2616-2623` ainda anuncia lei aberta. O escritor passa legitimamente por `gravar()`, dentro do mesmo atomic. Corte confirma conformidade, vigia mede divergências nos dois sentidos. Sombra de 03/10 com zero mente, zero cala, 11 afastados. Não há dano do comentário provado nem consulta histórica de pessoas/dias afetados. Cruzamento livro dos toques e Pirâmide dos Juízes. Teto zero. `app/ponto/views.py:2592-2624`, `app/core/juizes.py:477-495`, `app/ponto/services/afastado_avisa.py:147-171`, `app/docs/PROMPTS.md:619-621`.
-- **759 (1)-(2) — ESPERA PALAVRA.** O vigia ainda retém carga e não grava RSS. Medida registrada de 13/11, pico 1237 MB, carga adicional 619 MB. Teto de 1500 MB proposto, DIFF exigido zero. Instrumento sem medida de pessoas/dias. Corte registrado às 16:53 em `app/docs/PROMPTS.md:2245` manda registrar sem construir, depois da E3. Texto em CORTES [nao verificado]. Cruza livro dos toques pelo próprio vigia. Autoriza a fatia de liberar carga e, mediante contrato, carimbar RSS? Teto proposto uma volta por item. `app/docs/BACKLOG.md:759`, `app/chamados/management/commands/vigiar_fio_morto.py:176-210`, `app/chamados/management/commands/vigiar_fio_morto.py:283-312`.
-
-_2962 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2964 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
