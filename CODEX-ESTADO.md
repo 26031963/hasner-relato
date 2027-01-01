@@ -1,7 +1,24 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 05:48** · publicado em **01/01/2027 05:48** (UTC-3)
+> Ultima resposta processada: **01/01/2027 06:07** · publicado em **01/01/2027 06:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 06:07 · sessao fc4c384c0a4e · ENTRADA-LOTE9-0101 · leitura · origem=Code
+
+RESUMO: achado | proximo: nenhuma confirmada | onde: [nao verificado]
+
+A conferência do código deste commit, do BACKLOG e dos cortes permanece pendente. [nao verificado] [nao verificado]
+
+| Linha do BACKLOG | Item | Saída | Motivo | Onde |
+|---|---|---|---|---|
+| TIPOESCALA-ATO-POR-GET | Cópia e exclusão | [nao verificado] | Falta conferir pouso e medir ocorrências. | app/escala/views.py:469-493 [nao verificado] |
+| FOLHA-EMPRESA-ESCONDIDA | Empresa inativa | [nao verificado] | Falta conferir validação e casos em produção. | app/folha/views_retrato.py:161 [nao verificado] |
+| CALENDARIO-NOME-REVELA | Nome de calendário | FECHAR (preliminar) | Nenhum supervisor com a permissão, segundo o anexo. | app/escala/views_wizard.py:235-245 [nao verificado] |
+| ESCOPO-POR-BASE-ISOLAMENTO-REGISTROS-LEGADOS | Registros antigos | [nao verificado] | Anexo informa zero caminhos compartilhados entre clientes. | app/core/media_protegida.py:119-124 [nao verificado] |
+| PUSH-DP-E-SUPERVISAO-SEM-DESTINO | Entrega de avisos | [nao verificado] | Falta conferir vigência do corte. | app/chamados/push_utils.py [nao verificado] |
+| RESPOSTA-0700-TOQUE-NA-HORA | Aplicativo | [nao verificado] | Anexo registra previsão para próxima versão. | [nao verificado] |
+
+Nenhum pedido de construtor está confirmado. [nao verificado]
 
 ## 01/01 05:48 · sessao 3ac0b871cb12 · HAIKU-OPERADOR-FAZ · leitura · origem=Code
 
@@ -1399,147 +1416,4 @@ RESUMO: bloqueia 2 | fila 10 | proximo: guardar a fatia 8 com AVISO | onde: app/
 9. Pendência por medida legal da ponta ou devolução indeterminável. `he_diaria.py:130-139`.
 10. Feriado com jornadas de decisões opostas. `noturno.py:78-88`.
 
-## 01/01 02:48 · sessao 509917534b1e · O280 · leitura · origem=Code
-
-RESUMO: mesma classe sim | seguram 3 | reduzir | produto 200 de 200 | teste 189 de 189 | proximo: RED e cura na volta 3 | onde: app/ponto/calculador/lavratura_dia.py:57
-
-Os tamanhos são projetados sobre a contagem do laudo da volta 2. Contagem independente contra a BASE e hash [nao verificado].
-
-## 1. O LAÇO
-
-**Mesma classe, sim.** A composição diária continua escondendo diferenças ou dúvidas dos julgamentos anteriores.
-
-- Volta 1, bloqueio 1: “B11 soma 470 minutos pela identidade do contrato”. `app/ponto/calculador/lavratura_dia.py:85-87`, conforme x_2.
-- Volta 2, S-1: “O resíduo −40 desaparece no `max(0,...)`”. `app/ponto/calculador/lavratura_dia.py:89-95`, conforme x_1.
-- Volta 1, bloqueio 6: “Justificativa altera julgamentos anteriores”. Volta 2, S-6: “A lavratura assume 420 e abona 60”. `app/ponto/calculador/lavratura_dia.py:57-58,87`, conforme os dois laudos.
-
-O rito exige decidir o alcance da última volta antes de construir. `CLAUDE.md:222-233`.
-
-## 2. Julgamento dos três pontos
-
-**S-1 — SEGURA, pela D-11.** A identidade prometida é incompleta para trabalho excedente cuja HE conhecida seja zero.
-
-- HE recusada, janela desativada: `240+280=520`. Previsto 480, extra zero, tolerado zero. A soma excede o previsto em 40. `app/ponto/tests/test_v3_noturno_dos_julgados.py:108`.
-- B15 da fatia 7: `9×60=540`, previsto 480. Os 60 têm resposta própria, `intra.devolucao`, retirada da cota da HE. Extra zero. `app/ponto/tests/test_v3_noturno_dos_julgados.py:101`; `app/ponto/calculador/noturno.py:73`.
-- Com janela ativa, `fora_entrada`, `fora_saida` e `fora_dia` identificam os respectivos minutos. Com a janela desativada, esses campos podem ser zero mesmo havendo trabalho excedente. `app/ponto/calculador/pausa_janela.py:110-123`.
-- Na HE silenciosa do caso de 520 minutos, a extra é indeterminada. A fatia 7 já fornece a causa. `app/ponto/tests/test_v3_noturno_dos_julgados.py:106`; `app/ponto/calculador/noturno.py:75-80`.
-
-A resposta é conservar todos os números julgados, descoberto zero, e declarar a diferença da identidade quando ela for conhecida. A classificação financeira definitiva permanece destinada à fatia 8. `app/docs/LEIS.md:117`; `app/ponto/calculador/noturno.py:148-159`.
-
-**S-5 — SALDO, para a convergência dos leitores na fatia 13.** A resposta correta pela lei é a do motor novo.
-
-- Vão exatamente de seis horas, sem nova entrada provada e sem troca de vínculo: `240+300=540` no primeiro dia. No seguinte, zero. `app/ponto/turnos.py:393-404`.
-- A bateria já exige exatamente essa resposta no caso `06 seis exatas`. A cópia denomina dia e pares de fatia 2 e registra sua aprovação. `app/ponto/tests/test_o280_bateria_da_lei.py:6501`; `app/docs/BACKLOG.md:1785`.
-- Se as outras duas folgas satisfazem A8, o pareamento antigo pode contar três ocorrências e o novo duas. Pela lei do dia da jornada, duas ocorrências não formam A8. `app/ponto/services/esmeril_espelho.py:81-92`.
-- O aval manda aplicar a herança de seis horas no motor novo e deixa a convergência das cópias antigas para a fatia 13. `app/docs/CORTES.md:3928,3936`.
-
-A diferença de classificação apresentada no x_1 decorre de uma diferença já autorizada no dia da jornada. Caso de produção com marcos que comprove mudança efetiva de A2/A8 [nao verificado].
-
-**S-6 — SEGURA, pelo contrato D-7.** A linha 57 preserva os dias curtos com trabalho factual conhecido, cuja única pendência no noturno é a pausa sem julgamento.
-
-- B09: `08h–10h=120`, intrajornada devida zero, complemento 360. Também dependem do aproveitamento desse trabalho B09 pendente, o caso de falta contraditória e a saída às 12h. `app/ponto/tests/test_v3_lavratura_dia.py:64,69-76`; `app/ponto/calculador/intrajornada.py:27-35`.
-- Sem a linha, esses dias podem perder os 120 ou 240 minutos conhecidos e os complementos correspondentes. `app/ponto/calculador/noturno.py:127-140`.
-- Entretanto, em 08h–15h com pausa fixa sem julgamento, são 420 factuais. O trabalho financeiro e o complemento ficam indeterminados. Abonar `480−420=60` viola D-7. `app/docs/LEIS.md:82`; `app/ponto/calculador/lavratura_dia.py:57-58,87`.
-
-Restringir o aproveitamento à resposta existente de intrajornada devida zero, quando a única causa financeira é a pausa sem julgamento.
-
-## 3. Folga trabalhada com escala errada
-
-**SEGURA.** Trabalho 540, previsto zero, base zero, fora do dia 540. Extra, atraso e antecipada indeterminados. A pontualidade da fatia 5 recebe `escala incerta`, mas a lavratura substitui as duas pontas por zero. `app/ponto/calculador/pausa_janela.py:62-73,114-124`; `app/ponto/calculador/pontualidade.py:132-143`; `app/ponto/calculador/lavratura_dia.py:81-82`.
-
-A L-093 impede desconto acima do teto zero. A dúvida do julgamento deve permanecer publicada. `app/docs/LEIS.md:113`.
-
-## 4. Trocas literais de produto
-
-**S-1.** Em `app/ponto/calculador/lavratura_dia.py:95-97`, sai:
-
-```python
-descoberto = max(0, residuo-tolerado) if residuo is not None else None
-if encerramento and not decidido and saldo != 0:
-    descoberto = None
-```
-
-Entra:
-
-```python
-descoberto = None if residuo is None or (encerramento and not decidido and saldo != 0) else max(0, residuo-tolerado)
-if None not in (residuo, extra, atraso, antecipada) and residuo < tolerado:
-    causas.append(f'identidade do previsto não fecha: {tolerado-residuo:g} min excedentes após HE e tolerância')
-```
-
-3 saem, 3 entram. A D-11 passa a exigir fechamento quando os termos existentes explicarem toda a composição. Havendo diferença conhecida, exige a causa com os minutos. `app/ponto/calculador/lavratura_dia.py:88-100`.
-
-**S-6.** Em `app/ponto/calculador/lavratura_dia.py:57-58`, sai:
-
-```python
-if trabalho is None and p and p.causa in (None, 'ausência integral', 'folga sem previsto'):
-    trabalho = p.trabalho
-```
-
-Entra:
-
-```python
-if trabalho is None and p and n and intra and intra.devido == 0 and n.nao_decide.get('trabalho_min') == ('pausa sem julgamento',):
-    trabalho = p.trabalho if p.causa in (None, 'ausência integral', 'folga sem previsto') else None
-```
-
-2 saem, 2 entram.
-
-**Folga com escala errada.** Em `app/ponto/calculador/lavratura_dia.py:82`, sai:
-
-```python
-atraso, antecipada = (0, 0) if decidido else (p.atraso, p.antecipada) if p else (None, None)
-```
-
-Entra:
-
-```python
-atraso, antecipada = (0, 0) if decidido and not (c.trabalha is False and p) else (p.atraso, p.antecipada) if p else (None, None)
-```
-
-1 sai, 1 entra. S-5 fica sem alteração de produto. `app/docs/CORTES.md:3928`.
-
-## 5. Espaço dos testes [nao verificado]
-
-Projeção de cinco linhas acrescentadas e cinco retiradas em `app/ponto/tests/test_v3_lavratura_dia.py`.
-
-- Acrescentar quatro casos na tabela das linhas 68-81 e uma linha após a 85, para alimentar `escala incerta` na folga do novo caso. Usar a pendência que a fatia 3 já produz. `app/ponto/calculador/pausa_janela.py:62`.
-- Linhas 94-98: substituir as cinco conferências específicas por duas conferências de colunas da própria tabela, `detalhes` e `causa`. Conservar os gabaritos de extra, crédito, falta descoberta, devido, gozado, indenizado e causas. Economia de três linhas.
-- Linha 115: retirar a repetição de B11, mantendo-o na linha 72 com seu gabarito completo, extra e crédito zero. Economia de uma linha.
-- Linhas 129-130: reunir as duas igualdades numa igualdade da tabela de gabaritos completos, incluindo previsto, realizado, trabalho, abono, falta, crédito, atraso, antecipada, descoberto e tolerado. Economia de uma linha.
-
-A conferência da identidade da linha 131, a comparação do noturno da linha 99 e os selos de consultas das linhas `app/ponto/tests/test_o280_bateria_da_lei.py:6615-6640` permanecem.
-
-Total projetado 200/189. Execução, lint e contagem efetiva [nao verificado].
-
-## 6. RED da volta 3
-
-Ordem do gabarito: **previsto, trabalho, abono, falta, atraso, antecipada, descoberto, tolerado, extra, furo**. `?` significa indeterminado.
-
-| Entrada e posição proposta na tabela | Gabarito |
-|---|---|
-| S1 recusada, após linha 74. 08–12, 13–17h40, HE negada, janela desativada | 480,520,0,0,0,0,0,0,0,não |
-| S1 B15 da fatia 7, após a anterior. 22–07, pausa indenizável 02–03 | 480,540,0,0,0,0,0,0,0,não |
-| Folga errada, após linha 78. 08–12, 13–18, janela ativa, silêncio, escala incerta | 0,540,0,0,?,?,0,0,?,não |
-| S6, após linha 79. 08–15, pausa fixa 12–13, sem célula, justificativa aprovada | 480,?,?,0,0,0,?,0,?,não |
-
-Fundamentos: `app/ponto/tests/test_v3_noturno_dos_julgados.py:101,108`; `app/ponto/calculador/pontualidade.py:132-143`; `app/ponto/calculador/noturno.py:127-140`.
-
-Exigir ainda:
-
-- S1 recusada, causa de 40 minutos. S1 B15, causa de 60 minutos e devolução 60. `app/ponto/calculador/noturno.py:73`.
-- HE silenciosa, controle já presente na fatia 7: 520 trabalhados, extra indeterminada, causa de falta de decisão. `app/ponto/tests/test_v3_noturno_dos_julgados.py:106`.
-- S6, trabalho conhecido 420, realizado 360 pela janela fixa e causa de trabalho indeterminado. `app/ponto/turnos.py:758-769`; `app/ponto/calculador/lavratura_dia.py:102`.
-- B09 e os demais dias curtos conservam os gabaritos das linhas 64 e 69-76 do teste. [nao verificado]
-
-## 7. Decisão
-
-**DECIDIDO PELA LEI — reduzir.** A fatia 10 entrega a lavratura administrativa e as rubricas conhecidas. A identidade completa fica reservada nos dias cujo excedente carece de classificação suficiente. Mantêm-se declaradas as dúvidas de trabalho financeiro, escala, HE definitiva e ajustes semanais. `app/docs/CORTES.md:5001-5003`; `app/ponto/calculador/noturno.py:127-159`.
-
-Última volta dentro da folga. Se a prova falhar ou exceder o teto, guardar a fatia com motivo no AVISO, conforme `app/docs/CORTES.md:5003,5007-5010`.
-
-**PERGUNTAS DE LEI: 0.** As respostas constam da L-032, L-085, L-088, L-093 e L-097. `app/docs/LEIS.md:82,113,117,119,122`.
-
-Nada foi alterado. Igualdade efetiva do dinheiro, RED, mutantes e suíte integral [nao verificado]. [nao verificado]
-
-_2773 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2774 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
