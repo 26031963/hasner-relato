@@ -1,7 +1,44 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 10:16** · publicado em **01/01/2027 10:16** (UTC-3)
+> Ultima resposta processada: **01/01/2027 10:17** · publicado em **01/01/2027 10:17** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 10:17 · sessao f5edb7642c35 · - · - · origem=Ronald (tmux)
+
+A ficha pode seguir o modelo existente sem alterar CSS compartilhado. Cabeçalho com `h1` e `p` como em `app/templates/core/_gestao_campo_pessoa.html:3-4`, quadros `hx-card` com título `h2.hx-card-title`, tabela `hx-table-modelo`, campos `hx-campo-filtro` e botões `hx-btn hx-btn-primary` / `hx-btn`. As classes antigas de título e quadro não têm regra nas duas cascas atuais (`app/templates/base.html:17`, `app/templates/base_app.html:17`, `app/static/css/hasner-ponto.css:298-301,342-390,413-475`).
+
+A barra admite itens sem endereço, ação ou atributos. A ficha deve neutralizar localmente `cursor`, `transition`, `transform` e `box-shadow` dos estados de interação (`app/templates/core/_barra_gestao.html:64-73`, `app/static/css/hasner-ponto.css:565-578`).
+
+Contagem de estilos confirmada por ocorrências: 110, dos quais 16 nos blocos completos de mapa e calendário e oito nos respectivos miolos. A quantidade efetivamente retirada depende do diff [nao verificado]. (`app/templates/colaboradores/detalhe.html:93-106,202-230`).
+
+Nenhuma lacuna de lei de aparência identificada. A autorização específica consta no anexo fornecido e as medidas estão definidas em `app/docs/CORTES.md:4567-4577`, `app/docs/LEIS-UI.md:203-227`. A prova nas duas cascas é exigida por `.claude/skills/front-ui/SKILL.md:14-17`.
+
+## 01/01 10:17 · sessao 5ec8265d5e01 · - · - · origem=Ronald (tmux)
+
+**Nenhuma saída alternativa demonstrada.**
+
+- Calendário e gaveta exigem escolher o colaborador. App/colaboradores/views.py:2249-2264,3294-3302.
+- Ausências consulta registros com efeito sobre o dia. App/ponto/views.py:2216-2248; app/ponto/services/dia_decidido.py:514-533.
+- Avisos da exportação aparecem somente após gerar TXT. App/folha/views.py:362-393.
+- Push DP exige ficha e inscrição ativa. As 17 contas DP não tinham ficha na sonda de 29/12. App/chamados/push_utils.py:12-26,64-86; app/docs/BACKLOG.md:3140.
+- A ficha possui bloco Pautas, mas o contexto não fornece `pautas_do_colab`. O helper está sem chamada. App/templates/colaboradores/detalhe.html:108-125; app/colaboradores/services/detalhe.py:119-140; app/pautas/services.py:492-497.
+- Fio e Resolver não fornecem pautas ancoradas aos respectivos templates. App/chamados/views.py:1110-1145; app/chamados/views_resolver.py:505-527,609-632.
+- Abrir a ficha não marca Pauta lida. O clique no rótulo no Copiloto envia POST específico, aceito para destinatário. App/templates/core/_copiloto.html:564-578; app/pautas/services.py:245-260. Motivo humano das zero leituras [nao verificado].
+
+## 01/01 10:16 · sessao 69d6119ebfc1 · - · - · origem=Ronald (tmux)
+
+Leis, molde de navegador e casos RED enviados ao agente principal, com referências. Nenhuma pergunta de lei identificada. CLAUDE.md:197-207, app/docs/LEIS-UI.md:203-227.
+
+## 01/01 10:16 · sessao 3bc9036afb86 · - · - · origem=Ronald (tmux)
+
+**e) Editar e Vincular**
+
+- Gaveta usa `/colaboradores/<cid>/editar/` e `/colaboradores/vincular/?q=<nome>`; `irComRetorno` acrescenta `next` com caminho e query da página atual. `app/templates/colaboradores/partials/painel_colaborador.html:154-176`, `app/templates/core/_drawer_generico.html:103-107`, `app/colaboradores/urls.py:19,60`.
+- Na ficha, usar links reais com `{% next_para ... %}` e `q=colaborador.nome` no Vincular, preservando a ficha atual, incluindo `de`, `ate` e origem anterior. `app/core/templatetags/nav_extras.py:60-106`.
+- Ambos os destinos exigem login e `editar_cadastro`, redirecionando ao dashboard quando negado. `app/colaboradores/views.py:93-97,1503-1508`.
+- A ficha já exige `ver_cadastro`. Acrescentar `pode_editar_cadastro=tem_acao(request.user,'editar_cadastro')` ao contexto da própria view. A primeira chamada carrega todas as permissões e a segunda aproveita o cache do mesmo usuário. `app/colaboradores/views.py:557-568`, `app/colaboradores/mixins.py:348-366`, `app/escala/tests/test_horarios_por_dia.py:273`. Expectativa de zero consultas adicionais, contagem executada [nao verificado].
+- RED com duas contas comuns, ambas com `ver_cadastro`, somente uma com `editar_cadastro`. Conferir presença dos botões, URLs, volta com filtros e recusa nos destinos. Medir consultas antes e depois com `CaptureQueriesContext`, conforme molde `app/colaboradores/tests/test_e4cal_l1_calendario_le_o_d4.py:230-237`.
+- Preservar o único botão Voltar da ficha, cobrado com origem Inteligência, query completa e fallback para origem externa. `app/core/tests/test_setas_voltar_origem.py:262-292`.
 
 ## 01/01 10:16 · sessao 7911e14e8b09 · - · - · origem=Ronald (tmux)
 
@@ -678,50 +715,4 @@ Para cada `(m,a)` em `[(12,2026),(1,2027)]` e `e in Empresa.objects.all()`, usar
 
 Sondas detalhadas enviadas ao agente principal. Nenhuma medição atual executada.
 
-## 01/01 09:01 · sessao 57c91ed52e4b · - · - · origem=Ronald (tmux)
-
-- **E3-HASH-A2 — FATIA E2/O280.** A2 continua decidindo o status, sem integrar a impressão. Folga lançada após lavra `indefinida` pode deixar `escala_suspeita` quando deveria aparecer `folga`. O cron pula impressão igual até mudança de outro insumo. Caso produtivo [nao verificado], [nao medido]. Uma volta. Arquivo comum `app/ponto/services/cartorio.py:1657-1685`, `app/ponto/status_dia.py:145-148,178-185`, `app/docs/BACKLOG.md:1095`.
-- **M2 — FECHAR.** Mutante ainda muda a versão inteira, mas golden testa diretamente o horizonte e a impressão do isento. Nenhum dano observado. `app/ponto/tests/test_e3_isento_na_impressao.py:52-56,78-101,239-248`.
-- **M3 — JA FAZ.** Teste antigo substituído pelo selo de versões até a competência 10. `app/ponto/tests/test_e3_isento_na_impressao.py:103-107`.
-- **M4 — FECHAR.** Quatro leitores crus restantes. A resposta atual equivale ao juiz, cuja fonte é a flag booleana. `app/ponto/services/cartorio.py:1010,1517,1545,2214`, `app/core/constants.py:13-18`, `app/colaboradores/models.py:296`.
-- **M7 — FECHAR.** Exceção histórica é deliberada. Passado permanece foto até fato novo ou BACKFILL-UNICO. `app/docs/ADR/0003-celula-tres-naturezas.md:27-30`, `app/docs/CORTES.md:866`, `app/docs/LEIS.md:147`, `app/ponto/services/cartorio.py:576-581`.
-- **M8 — FECHAR como obra independente.** Relavra desnecessária permanece possível: célula de outra competência atualiza marco do colaborador, pergunta fica stale, cron relavra mesmo veredito. Anexo, 02/11, uma pergunta p28416. Cron de cinco minutos, teto 500, só destinos vivos. `app/chamados/veredito_lavrado.py:151-233`, `app/chamados/management/commands/lavrar_perguntas_stale.py:51-90`, `app/docs/CRONS.md:27`.
-- **E3-L02-PENDENTE — LISTA AO DP.** Status continua sem CXR, porém C12 lê a saída do motor lavrada em rotina diária desde 08/11. O caso de cadastro já chega à lista. Se for necessário integrar o status, fatia O280. `app/docs/LEIS.md:176`, `app/ponto/status_dia.py:115-165`, `app/ponto/services/cxr_na_lista.py:150-185`, `app/escala/services/cadastro_realidade.py:447-468`, `app/docs/CRONS.md:68`.
-
-Sondas e referências de modelos encaminhadas ao agente principal. Nenhuma consulta executada, nenhuma alteração realizada.
-
-## 01/01 09:01 · sessao ac27210cb9ff · - · - · origem=Ronald (tmux)
-
-- **DST-2A** continua em `chamados/services/declaracao_texto.py:124` e `ponto/supra_juiz.py:360`. Limbo sem tipo vira `indefinido` no leitor e cala a declaração, embora C18 permita cobrar (`escala/services/leitor_celula.py:532-564`, `chamados/juizes.py:543-544`). O supra pode acusar parcial de célula `trabalha=False` com previsto positivo. Casos reais [nao verificado]. Declaração já incorporada à PIRÂMIDE em 23/12 (`app/docs/BACKLOG.md:1096`). **ESPERA PALAVRA**, `CORTES.md:4698,4705,5065`. Autoriza corrigir os dois leitores na fatia da obra dona?
-- **E3-GRADE-SUBTIPO** vivo. Grade reduz subtipo a ausência (`escala/utils.py:1336-1356`), A2 define folga (`ponto/precedencia.py:78-79`) e status acusa ausência antes da guarda humana (`ponto/status_dia.py:141-149`). Repetir julgamento mantém a regra. Dona ESPINHA-E (`app/docs/GRADE-MESTRA.md:691`). Transportar faixa A2, preservar tipo financeiro; se mudar dinheiro, exige `!`. **FECHAR** independente sem caso medido, ou fatia da dona após medida. Teto proposto uma volta.
-- **F1C4(1)** disparar e supra antigo :443 migraram (`disparar_perguntas_competencia.py:162-191`, `supra_juiz.py:575-579`), relatório principal usa D4 (`relatorios/furos.py:122-160`). Restam vigia `trabalha=True` (`vigia_de_hora.py:29`), textos/placar/passivo que achatam None (`dia_do_colab.py:136`, `relatorios/dia_da_frota.py:50`, `passivo_s84.py:96`). Registro de 20/12, 30 dias de um colaborador em 12 e 01, lista de cadastro (`BACKLOG.md:1088`), sonda original [nao verificado]. **LISTA AO DP** para esse limbo, demais divergências sem medida aguardam fatia da dona. Fila de vizinhos previstos e métricas de preenchimento possuem outra pergunta (`fila_por_causa.py:202-244`, `inteligencia/calculadores.py:11-23,52-56`, ADR0004:11-23).
-- **F1C4(2) JA FAZ**, parcial cobra resto no C18 e supra (`juizes.py:516-544`, `supra_juiz.py:360,394-397`), residual DST acima.
-- **F1C4(3) JA FAZ**, limbo cobra quando assinatura real; `cluster_espurio.py:23-39`, `detectar_intervalo_ausente.py:49-73`, testes `test_f1c4_3_emissores.py:132-155`. Cron alarme `config/crons.py:559,673,2204-2206`.
-- **F1C4(4) JA FAZ**, testes de nascimento pergunta/Pauta DP `test_f1c4_3_emissores.py:201-218`, chamado cluster `test_varredura_cluster_evento.py:36-48`, vigia limbo `test_vigia_de_hora.py:184-207`. Registro sombra 23→1 chamado novo em 31/10 (`BACKLOG.md:1109`). Execução atual [nao verificado]. [nao verificado]
-
-Sondas por `janela_fechamento(mes,ano,empresa)` (`ponto/janelas.py:66-69`) em `CelulaDia.objects.filter(colaborador__empresa=e,data__range=(ini,fim)).select_related('colaborador','colaborador__empresa')` (campos `escala/models.py:1978-1983,2077,2115`). Contar pares `(colaborador_id,data)` e IDs distintos:
-
-- DST declaração: `J(c)!=(t!='trabalho' and not P(a))`, `a=c.ata or {}`, `t=a.get('tipo_dia') or ('trabalho' if c.trabalha else 'folga' if c.trabalha is False else 'indefinido')`, `J=dia_sem_trabalho`, `P=ausencia_parcial_cobra_o_resto`. Confirmar lâmpadas apagadas no leitor real, `declaracao_texto.py:91-148`.
-- DST supra: `J(c)==(t=='trabalho' or (t=='ausencia' and bool(a.get('cobertura_parcial'))))`, refinar portão completo `supra_juiz.py:360-397`.
-- E3: `ata__tipo_dia='ausencia',status_dia='ausencia'`, `f=fatos_do_dia(c.colaborador,c.data)`, `f['faixa']=='folga' and f['tipo_do_dia'] in ('folga_compensatoria','feriado_folga')` (`precedencia.py:274-289`).
-- F1C4: `J(c)!=(not c.trabalha)` para textos/placar, intersectar com pares retornados por `passivo_s84.classificar()` para passivo (:62-105). Vigia `c.trabalha is not True and not J(c)`, confirmar por `marcos_vencidos` (`cartorio.py:937`). Intermitente `ata__sem_ancora=True`, vínculo vigente de ciclo intermitente, `_leitura_da_celula(c)` ou `furos_intervalo(c.colaborador,c.data,dias=1)`. Nascimento não tem medida retrospectiva específica [nao verificado].
-
-## 01/01 09:01 · sessao c70df4c7cba2 · - · - · origem=Ronald (tmux)
-
-- COL900 — **JA FAZ**. O103 fechada em 30/09 às 23:3x, com regeneração por dia, relavra e TXT idêntico da emp3. O105 guarda o saldo da emp2. Os 84 dias/7 pessoas eram uma medida histórica, posteriormente revista. `app/docs/BACKLOG.md:1445-1447`; `app/docs/RELATO-ARQUIVO.md:28738-28753`; `app/ponto/portas/celula.py:1489-1520`. Nova alteração de vínculo, célula ou exportada exige `!`.
-- CDV R6 #4 e #5 — **LISTA AO DP**. Os dois diagnósticos ainda omitem códigos inválidos, mas a dona fechou em 13/12 com três colaboradores. A correspondência individual #4/#5 aos dois sítios está [nao verificado]. `app/colaboradores/services/cadastro.py:81-137`; `app/api/views_mensageria.py:1291-1302`; `app/docs/BACKLOG.md:2224`.
-- CDV R6 #6 — **FECHAR**, absorvida em 18/12. Ainda existe chave crua ao copiloto, cinco ocorrências em outubro–dezembro, três cadastros destinados ao DP. Reabre com dez colaboradores. `mensageria/nucleo/ferramentas.py:1198-1204,1244-1252`; `app/docs/BACKLOG.md:2222`; `app/docs/RELATO.md:17010`.
-- CDV R6 #7 — **FECHAR**, medida de zero colaboradores em 13/12. Ainda é possível a prévia prometer entrada para retenção cadastral, pela ausência de guarda do motivo. `app/folha/previa.py:123-129,181-184`; `app/docs/BACKLOG.md:2221`.
-
-Sondas exatas encaminhadas ao agente principal. Medidas de 12/2026 e 01/2027 [nao verificado]. Nenhuma escrita ou teste executado. [nao verificado]
-
-## 01/01 09:01 · sessao 47e696faced6 · - · - · origem=Ronald (tmux)
-
-- **COPIAR-TIPO-PERDE-HORARIO — FECHAR.** Erro presente em `app/escala/services/cadastro_tipo.py:508-530`; a cópia completa existe em `:538-562`. Em 12/12, 11 cópias e zero colaboradores com perda provada. A dona TIPOESCALA-SEM-TRILHA também foi fechada. `app/docs/BACKLOG.md:837,882`.
-- **LISTA-DE-QUARENTENA — FATIA DE QUARENTENA-DO-COLAB.** A lista depende do juiz e da entidade ainda ausentes. A tela atual consulta arquivamento por chamado. `app/chamados/views_arquivar.py:174-209`. Corte vigente `app/docs/CORTES.md:852,856`. Pergunta pendente sobre 16 versus 15 janelas registrada em `app/docs/RELATO-ARQUIVO.md:46482`.
-- **E4-CAL-DIA-COM-FIM-LE-A-FOLHA — JA FAZ.** Calendário lê D4, que distingue trabalho encerrado sem certidão de falta decidida. `app/colaboradores/services/calendario.py:857-868`, `app/ponto/status_dia.py:329-340`. Pouso registrado em 03/11. `app/docs/RELATO-ARQUIVO.md:48021`.
-- **E4-CALENDARIO-QUEM-PUBLICA-EH-TRABALHO — JA FAZ.** O predicado lê o status oficial. O campo `eh_trabalho` perdeu seu leitor. `app/colaboradores/services/calendario.py:93-111,912-914`. Medição de 03/11 de 3.041 para 4.453 ofertas, aceita pelo Ronald. `app/docs/RELATO-ARQUIVO.md:48021,48033`.
-
-Sondas, modelos, exemplos e dependências encaminhados ao agente principal. Nenhuma obra independente indicada por esses quatro itens.
-
-_2852 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2856 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
