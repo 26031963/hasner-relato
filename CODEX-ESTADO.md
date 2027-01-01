@@ -1,7 +1,109 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 21:38** · publicado em **31/12/2026 21:40** (UTC-3)
+> Ultima resposta processada: **31/12/2026 21:47** · publicado em **31/12/2026 21:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 21:47 · sessao cfc2b92f3f4e · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 7 | proximo: corrigir pendência, pontualidade e alcance das dúvidas | onde: app/ponto/calculador/he_diaria.py:131
+
+**1. Contrato H-1 a H-17** — C = `app/ponto/calculador/`, T = `app/ponto/tests/`.
+
+- H-1 cumprida. Porta exclusiva, parâmetro antigo retirado, empresa previamente carregada. C/noturno.py:39,89, C/cadastro.py:21.
+- H-2 cumprida. Declarada e excedente residual ocupam trechos distintos. C/he_diaria.py:127–145.
+- H-3 parcial, **bloqueio 1**. A causa distingue consulta vazia de falha, mas a pendência pode ficar subcontada. C/he_diaria.py:74–77,131.
+- H-4 cumprida. Recebe a tolerância julgada pela pontualidade. C/pontualidade.py:143, C/he_diaria.py:129.
+- H-5 cumprida. CLT integralmente a 50%, CCT com degrau 120. C/he_diaria.py:134, C/periodo.py:170.
+- H-6 cumprida. Unidade legal e extensão física distintas. C/he_diaria.py:43–56,122–126.
+- H-7 cumprida nos três estados da folga e no tratamento do intermitente. C/he_diaria.py:84–102.
+- H-8 parcial, H-9 parcial e H-16 parcial, **bloqueio 4**. As dúvidas têm causa, mas podem apagar números decidíveis. C/noturno.py:67–83.
+- H-10 parcial, **bloqueio 3**. Crédito não apaga HE, porém houve regressão do abono integral. C/pontualidade.py:123–135.
+- H-11 cumprida. HE100 precede no empate, cota combinada conserva rateio. C/he_diaria.py:37,56.
+- H-12 cumprida. Prorrogação exige trabalho na madrugada. C/noturno.py:23,37.
+- H-13 parcial, **bloqueio 2**. Reconhece o almoço pelo juiz existente, mas alcança saídas finais legítimas. C/pontualidade.py:109–110.
+- H-14 cumprida nos casos obrigatórios. Descanso dentro da identidade conta como gozo. C/intrajornada.py:27,57–74.
+- H-15 cumprida. Caso escrito com e sem autorização. T/test_v3_intrajornada_julgada.py:96–99.
+- H-17 cumprida. Selo transitivo e censo atualizado. T/test_s5b_porta_unica.py:66–98,683–706, app/core/tests/test_medida_turno_do_par.py:318.
+
+**2. Contas refeitas, em minutos**
+
+| Caso | Regra = código | Referência |
+|---|---|---|
+| B01 | T420, HE50 60, noturna 60, NL480, atraso líquido 0 | PROMPTS.md:1103, LEIS.md:113, C/he_diaria.py:127–128 |
+| B03 07:30 | T510, HE50 90 = 60+30, noturna 90 | PROMPTS.md:1103, C/he_diaria.py:127–145 |
+| B07 121 | CLT 121/0, CCT 120/1 | PROMPTS.md:1360, C/he_diaria.py:134–145 |
+| B09 | 540×8/7−480 = 137,142857, classes 120/17,142857, noturnas físicas 105/15 | core/regua_cct.py:445, C/he_diaria.py:43–56,122–141 |
+| B13 | FT/noturna 240/180, recusada 0/0, pendente 240. N180 nas três | PROMPTS.md:299, C/he_diaria.py:89–102 |
+| B15 | 480−60=420, noturna da dobra 240 ou 420 | PROMPTS.md:2956, C/he_diaria.py:25–33,101–102 |
+| B16 | CLT 0 de dobra, cláusula ligada 660, N360 | LEIS.md:120, core/regua_cct.py:503–507, C/he_diaria.py:79 |
+| B19 | Mapa ausente = dúvida, cota 151 sobre 150 = incompatível | C/he_diaria.py:50–51,82–83 |
+| B20 | Ambas as ordens 60/60, noturnas 0/30. Combinada 15/15 | x_4_aval.txt:10, C/he_diaria.py:37–56 |
+| H-14 | 630 trabalhados, 30 gozados, 30 indenizados. Partido 510−480=30 HE | LEIS.md:80–82, C/intrajornada.py:25–38 |
+
+**3–6. Achados e regressões**
+
+- **Bloqueio 1:** escala 08–17, pausa 12–13, batidas 08:00/12:00/12:50/17:20, consulta vazia. T510, base490, fora20, supressão10 tolerada, devolução0. Pela regra são 30 minutos pendentes, código publica `max(20,10)=20`. LEIS.md:80,117, C/he_diaria.py:117–132.
+- Sem duplicação física entre declarada e excedente. Devolução reduz o excesso, feriado é subconjunto da HE100, folga tem origem distinta. O limite das cotas vale na respectiva unidade, por jornada. C/he_diaria.py:50–69,128–145.
+- Turno aberto e par relâmpago permanecem em dúvida. Falha sem ponta adicional permite número conhecido. Folga sem decisão mantém pendência. C/noturno.py:50–54,69–71, C/he_diaria.py:74–94.
+- **Bloqueio 2:** escala 08–17, almoço 12–13, pausa comprovada 11:00–11:45, saída final 12:00. Pela L-115, saída final legítima, antecipada limitada a 285 minutos. O novo reconhecimento isolado da última marca produz dúvida mesmo após pausa fechada. LEIS.md:113,158, C/pontualidade.py:109–110.
+- **Bloqueio 3:** B14 sem classificação por jornada, com ausência integral aprovada. A BASE publicava desconto zero antes da guarda do dia misto. Agora a guarda devolve `pendente` antes de aplicar o abono. C/pontualidade.py:123–128,159–161, T/test_o280_bateria_da_lei.py:6905,6921.
+- B14 classificado corretamente usa o mesmo mapa. Normal630 + folga420 = T1050, teto0, FT420, atraso0. C/pontualidade.py:123–129,154, C/noturno.py:77–95.
+- **Bloqueio 4:** no feriado elegível com duas jornadas, recusa expressa e intrajornada indenizada ou indeterminada, a dobra deve ser zero. A guarda `dobra_mista` devolve todas as HE em dúvida antes de exercer a recusa. Também pode apagar o noturno já decidível quando falta classificação e a volta da pausa diverge do marco. C/noturno.py:67–83, C/he_diaria.py:89–90, LEIS.md:117.
+- As mudanças de H-12, H-14 e do aviso de teto são autorizadas. Demais regressões além das descritas [nao verificado].
+
+**7–8. Provas**
+
+- Os casos numéricos pedidos têm gabaritos literais coerentes com a regra. T/test_v3_he_diaria_dos_julgados.py:12–126. A execução RED na BASE [nao verificado].
+- Placar fornecido: quatro grupos `cura` verdes, com falhas esperadas. Os 17 defeitos foram mordidos após refazer n03. O n03 original sobreviveu. x_7_placar.txt:2–25.
+- n03 original: duração sem horário exige ausência de pausa batida, abaixo do piso e descanso entre blocos da mesma identidade. O produtor fornece trecho contínuo nessa situação. Sem caso alcançável identificado em que somente a primeira janela altere número. Fila, pois a segunda chamada foi efetivamente mordida. C/dia_e_pares.py:55–64, C/pausa_janela.py:80–96, C/noturno.py:32–37.
+
+**9. Teto, proibidos e fila**
+
+- Anexo informa 222/222 produto e 190/190 testes. A cópia não contém `.git`, portanto primeira coluna de `git diff --numstat` e hash independente [nao verificado]. [nao verificado]
+- Proibidos: o patch fornecido não toca v2, fechamento, folha, espelho, PDF, TXT, competência entregue, telas, migrations ou fatias 11+. Não contém escrita de banco, lei numerada nova ou exceção individual. C/he_diaria.py:72–146, C/noturno.py:39–96, app/ponto/management/commands/diff_calculador.py:95–97. Igualdade paga campo a campo [nao verificado].
+- Fila 1. n03 original, deficiência de prova da primeira chamada. C/noturno.py:32.
+- Fila 2. Cobertura específica das variantes de escala incerta, intermitente e folga-feriado recusada. T/test_v3_he_diaria_dos_julgados.py:64–79.
+- Fila 3. Cadastro do degrau e pergunta da folga-feriado 12x36, obras próprias. app/docs/BACKLOG.md:1056,3468.
+- Fila 4. Fatia 9, compensação e exclusão das cotas diárias da HE semanal. x_4_aval.txt:12–19, C/noturno.py:91–95.
+- Fila 5. Fatia 10, composição do abono e crédito sobre parte fechada de jornada aberta. app/docs/BACKLOG.md:1787.
+- Fila 6. Fatia 11, composição da competência e trabalho órfão. app/ponto/services/fechamento.py:1022.
+- Fila 7. F7-O, entrada 04:55 e alcance da prorrogação, antes da troca. C/noturno.py:23, alcance real [nao verificado].
+
+
+
+## 31/12 21:47 · sessao 3be793e2d283 · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: verde | fila 1 | proximo: seguir com a subida pelo aval (4) | onde: app/templates/core/_drawer_generico.html:16
+
+**1. Saiu somente o caso B?**
+
+Sim. O recorte retirou a conservação da origem externa do foco e sua conferência na Folha. Permanecem o rótulo, a abertura, a geometria, o modo somente decisão e o fechamento por Esc. `app/ponto/tests/test_smoke_gaveta_ausencia.py:40-47`
+
+As conferências de foco e dos três modos de fechamento em Ausências continuam presentes. `app/ponto/tests/test_smoke_gaveta_ausencia.py:71-75`
+
+**2. Sobrou código sem uso ou quebrou outra gaveta?**
+
+Nenhum achado. A origem do foco continua sendo guardada, consumida e restaurada quando conectada ao documento. A restauração da atribuição direta elimina o erro do calendário, cujo documento simulado não possui `activeElement`. `app/templates/core/_drawer_generico.html:16,41,104-107` e `app/colaboradores/tests/test_volta_calendario_drawer.py:32-39`
+
+A proteção do GPS permanece, inclusive sua conferência contra a resposta atrasada. `app/static/js/geo-colab-map.js:35` e `app/ponto/tests/test_smoke_gaveta_ausencia.py:68-69`
+
+**3. Uso pela pessoa**
+
+- **Ausências:** abertura por clique e Enter, fechamento por X, Esc e fundo, com retorno do foco à linha. `app/templates/ponto/ausencias.html:117-120,205-206` e `app/ponto/tests/test_smoke_gaveta_ausencia.py:71-75`
+- **Folha:** os links permitem ativação por teclado e o fechamento permanece disponível. O retorno do foco à origem externa continua na fila, conforme aceito. `app/templates/folha/_retrato_lista.html:60-62`, `app/templates/folha/_retrato_o_que_fazer.html:77-85` e `app/templates/core/_drawer_generico.html:104-116`
+- **Gravação:** os formulários e seus destinos permanecem. A prova confere cinco POSTs, os estados finais e as horas gravadas em Ausências. `app/templates/ponto/partials/painel_ausencia.html:26-59,328-353` e `app/ponto/tests/test_smoke_gaveta_ausencia.py:130-133`
+
+Gravação pela Folha e percurso completo com teclado físico [nao verificado].
+
+**4. Placar**
+
+Os 19 defeitos apresentados foram pegos pela conferência indicada, todos com `certo=sim`. Destaque para n3, v2 e v5, referentes ao foco em Ausências, à proteção do GPS e ao calendário. `x_5_placar.txt:10-28`
+
+A `cura_3` caiu inicialmente com uma falha e um erro no mesmo teste de permissões. O resultado repetiu-se na árvore anterior. Com as tabelas, os 68 testes passaram. Os outros sete grupos estavam verdes. `x_5_placar.txt:2-9,30-34` [nao verificado]
+
+A execução integral da suíte [nao verificado]. [nao verificado]
+
+**Fila deste recorte:** somente B, já aceito pelo dono. `app/templates/core/_drawer_generico.html:16,41,104-107`
 
 ## 31/12 21:38 · sessao c185aece06f9 · INTERVALO-PELO-ADMIN · construtor · origem=Code
 
@@ -1725,65 +1827,4 @@ Estimativas de desenho em linhas novas ou alteradas de produto/teste [não verif
 
 [truncado em 20000 de 20428 caracteres]
 
-## 31/12 20:05 · sessao c93020193ff4 · AEJ-GERADOR · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED e mutantes | onde: app/core/tests/test_glossario_rep_p.py:6
-
-Diff entregue na cópia, sem commit. [nao verificado]
-
-- **V-1** — Enquadramento como REP-P e registro no INPI pendente. `app/templates/core/glossario.html:144`
-- **V-2** — Obrigações atualizadas, preservando tolerância, selfie e GPS. `app/templates/core/glossario.html:149`
-- **V-3** — Cinco pendências explicitadas. `app/templates/core/glossario.html:156`
-- **V-4** — Conformidade somente com a CLT. `app/templates/core/landing.html:20`
-- **V-5** — Dois testes sobre respostas renderizadas, com imports no topo e sem leitura do relógio. `app/core/tests/test_glossario_rep_p.py:1`
-
-**Teto conferido por numstat**
-
-| Arquivo | Adições | Remoções |
-|---|---:|---:|
-| glossario.html | 5 | 5 |
-| landing.html | 1 | 1 |
-| test_glossario_rep_p.py (novo, no-index) | 20 | 0 |
-| Produto | **6** | **6** |
-
-**Três mutantes para o Code plantar**
-
-| Onde | Trecho literal | Troca | Assert que deve falhar |
-|---|---|---|---|
-| glossario.html:145 | `O Hasner WK se enquadra como REP-P.` | `O Hasner WK é legalmente válido como REP-C.` | test_glossario_rep_p.py:9 |
-| glossario.html:156 | `Pendente: registro no INPI, atestado técnico, AFD, AEJ e comprovante de marcação.` | `Pendente: implementar exportação AFD no formato Portaria 671/2021.` | test_glossario_rep_p.py:11 |
-| landing.html:20 | `em conformidade com a CLT.` | `em conformidade com a CLT e a Portaria 671/2021 do MTE.` | test_glossario_rep_p.py:19 |
-
-O RED esperado corresponde às mesmas frases ausentes na base. Execução e certificação de RED, mutantes e suíte [nao verificado]. [nao verificado]
-
-Perguntas de lei: 0.
-
-## 31/12 20:04 · sessao 8550b2c2aa81 · O280 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 7 | proximo: abrir fatia 8 | onde: app/docs/CORTES.md:3913
-
-**Conferência item por item**
-
-- (1) Confere. Vigência pelo cadastro, semana de segunda a domingo e exclusão da dobra do feriado. A semana mista resulta em 42h34min17s. app/core/regua_cct.py:316; app/docs/CORTES.md:1190 e 3863.
-- (2) Confere. F7-N, F5-S, F8-2 e F8-5 respeitam o corte. O cadastro do degrau permanece na obra própria. app/ponto/tests/test_o280_bateria_da_lei.py:1780; app/docs/LEIS.md:113; app/docs/BACKLOG.md:1056.
-- (3) Confere. Exclusões da 12x36 e SDF, conforme as cláusulas 38 e 25. HE decidida pela L-097. app/docs/LEIS.md:976,966,117.
-- (4) Confere. Medição somente leitura e pela função real. O número corrigido ainda está [nao verificado]. CLAUDE.md:25.
-- (5) Confere. A emenda expressa autoriza três voltas, folga de 15% e guarda da fatia. CLAUDE.md:275-280; x_1_aval.txt:21.
-- (6) Confere. Mantém prova pela regra, proteção do dinheiro, dependências, vaga e B3. app/docs/CORTES.md:3913-3916; .claude/skills/paradas-e-avais/SKILL.md:20.
-- (7) Confere. AVISO único deste bloco, com os cinco conteúdos pedidos. Preserva o AVISO do bloco anterior. x_1_aval.txt:23-24.
-
-**Observações**
-
-1. Art. 8 exige média no mês-calendário. Preservar também o tratamento mensal da 24x48 e demais ciclos previsto no corte anterior. app/docs/CORTES.md:1192,2448.
-2. Art. 11, §7, trata de um sexto do **valor** das extras e demais parcelas variáveis. Considerar percentuais diferentes e adicional noturno. O Domínio atualmente calcula esses reflexos. app/folha/export.py:528-534.
-3. Art. 11 também contempla repouso já remunerado do mensalista, incorporação de 16,667% para horistas e regimes especiais. Alcance desses regimes na frota [nao verificado].
-4. Art. 12 preserva ausências legalmente justificadas e veda acumular repouso e feriado coincidentes. Atraso aprovado convive com o corte da casa. Horário incompleto **injustificado** exige esclarecer a perda do repouso, pois o corte trata das ausências aprovadas. app/docs/CORTES.md:4194-4196.
-5. Na fatia 8, preservar também a obrigação da extra declarada, os casos pendentes de pausa e o destino do chamador de `he_por_periodo`. app/docs/RELATO.md:31873; x_4_perguntas_e_medida.md:29-34.
-6. Os tetos fecham aritmeticamente, 278−56=222 e 218−28=190. Estimativa original confirmada. A decomposição de 56 e 28 foi informada pela sessão. app/docs/RELATO.md:31876; documentação da decomposição [nao verificado].
-7. A condição das 19:42 foi informada como cumprida. Laudos, certificação dos 23.779 testes e commit 666ea50762 [nao verificado].
-
-**Casos de origem:** fecham ambos. 120÷6=20 min, fórmula atual 120÷5×2=48 min, e falta injustificada resulta em um repouso perdido e zero reflexo. x_2_portaria_2041_oficial.txt:5; app/ponto/motor_calculo_v2.py:3963-3990.
-
-
-
-_2701 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2703 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
