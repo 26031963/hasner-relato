@@ -1,7 +1,114 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 10:54** · publicado em **01/01/2027 10:55** (UTC-3)
+> Ultima resposta processada: **01/01/2027 10:57** · publicado em **01/01/2027 10:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 10:57 · sessao 5e49803f42f2 · O280 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: fechar o brief e o censo da fatia 10 | onde: CLAUDE.md:222 [nao verificado]
+
+**a) Conferência individual**
+
+- (1) Verde. B3 exige liberação do Ronald. A fatia 8 pode sair do c73 sem segurar as outras três. `.claude/skills/paradas-e-avais/SKILL.md:20`, anexo `x_1_aval.txt:4`.
+- (2) Verde. O corte autoriza expressamente a última volta pela classe do defeito e emenda o teto anterior. `CLAUDE.md:222`, `app/docs/CORTES.md:5095`, anexo `x_1_aval.txt:5`.
+- (3) Verde. A contagem informativa e o aviso mensal respeitam a saída simples autorizada pelo Ronald. `CLAUDE.md:270`, anexo `x_1_aval.txt:6`. [nao verificado]
+
+**b) Tetos e condições**
+
+- Fatia 10: uma volta, 5 linhas de produto e 12 de teste. Seguram os três pontos enumerados no aval. Se falhar, guarda com AVISO, sem PAREI. Anexo `x_1_aval.txt:5`. [nao verificado]
+- Descartadas: uma volta, 15 linhas de produto e 25 de teste. Sem alarme ou cron novo. Aviso mensal e cura do push na fila. Anexo `x_1_aval.txt:6`. [nao verificado]
+- O rito proposto confere com `CLAUDE.md:150`, `CLAUDE.md:175` e `.claude/skills/cura-e-selos/SKILL.md:51`.
+
+**c) Competência, carimbo e ESTADO**
+
+- `competencia_do_dia_entregue(dia, empresa, memo=None)` compõe a janela da empresa com o juiz K6. `app/chamados/services/vigia_fio.py:839`.
+- Cabe no recorte por empresa e janela de competência, com exclusão em consulta das janelas entregues. Há precedente de leitura em lote do K6 em `app/chamados/services/tarefa_do_dia.py:640`. A função `descartadas(qs)` aceita o recorte. `app/api/hora_do_aparelho.py:156`.
+
+**d) Horas**
+
+- Reusar `JANELA_ATRASO_H = 48`. O recorte é estritamente `timestamp - timestamp_dispositivo > 48h`, excluindo relógio adiantado. `descartadas` conserva sua tolerância original de 0,05h. `app/api/hora_do_aparelho.py:63`, `app/api/hora_do_aparelho.py:174`.
+
+**Observações para os briefs**
+
+1. Aval novo lido pelo anexo. Ref guardada, código da fatia 10 e estado efetivo da produção [nao verificado].
+2. Preservar B11 e a prova anterior do dinheiro, nas quatro competências, com mesmo banco e relógio, incluindo a medida de desempenho. `app/docs/CORTES.md:3934`, `app/docs/CORTES.md:5095`.
+3. Fixar no brief qual dia governa o recorte quando aparelho e gravado atravessam a competência. `app/ponto/janelas.py:72`, `app/docs/LEIS.md:125`.
+4. Há precedente de contador sem esperado. Nenhum selo geral exigindo esperado ou dono foi identificado [nao verificado]. O selo compara o dicionário inteiro do censo e precisa acompanhar a chave nova. `app/core/tests/test_fio_mudo_placar.py:292`, `app/chamados/tests/test_o261_vigia_fio.py:950`.
+5. O ESTADO percorre automaticamente apenas os esperados divergentes. O contador informativo precisa de leitura explícita para aparecer inclusive quando zero, dentro do teto. `bin/fio_estado.py:125`, `bin/fio_estado.py:191`.
+
+## 01/01 10:57 · sessao a2e94757c2a8 · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/templates/colaboradores/detalhe.html:7
+
+Construção entregue na cópia, sem commit. HEAD permanece em `366072e09f7182943f2bd09dfed79f3cf94043cf`.
+
+## Entrega
+
+| Decisão | Implementação | Onde |
+|---|---|---|
+| F-1 | Título da casa, subtítulo e Voltar. | `detalhe.html:7-15` |
+| F-2 | Barra com Batidas, Nota e Mês, valores existentes, condições e cores aprovadas. | `services/detalhe.py:120-144` |
+| F-3 | Pílulas estáticas, sem mãozinha, movimento ou sombra. | `detalhe.html:26-29` |
+| F-4 | Seis quadros da casa, na ordem original, com duas `hx-table-modelo`. | `detalhe.html:35-175` |
+| F-5 | Campos, botões e quebra de linha do período. | `detalhe.html:123-129` |
+| F-6 | Cinco emojis substituídos por SVGs. | `services/detalhe.py:120-127`, `detalhe.html:69,156` |
+| F-7 | Editar e Vincular condicionados a `editar_cadastro`, com retorno à ficha. | `views.py:567-569`, `detalhe.html:17-22` |
+| F-8 | Carga e miolo do calendário e script do mapa preservados literalmente. | `detalhe.html:177-224` |
+| F-9 | **21 estilos inline, dos 110 originais**, mais a regra local das pílulas. | `detalhe.html:18-200` |
+| F-10 | Matriz de oito combinações, permissões, consultas e prova de navegador nas duas cascas. | `test_detalhe_caracterizacao.py:118-162`, `test_ficha_no_modelo.py:15-67` |
+
+A miniatura da selfie passou de 28 para 22 px para acomodar a linha de 28 px. A geometria efetiva aguarda prova no navegador. `detalhe.html:152` [nao verificado]
+
+## Teto
+
+| Arquivo | Linhas entrantes |
+|---|---:|
+| `templates/colaboradores/detalhe.html` | 84 |
+| `colaboradores/services/detalhe.py` | 28 |
+| `colaboradores/views.py` | 3 |
+| **Produto** | **115/130** |
+| `test_detalhe_caracterizacao.py` | 63 |
+| `test_ficha_no_modelo.py` (novo) | 67 |
+| **Testes** | **130/130** | [nao verificado]
+
+Maior linha entrante: **239 colunas**. Contagem pelo diff e pelas 67 linhas do arquivo novo.
+
+## Dez defeitos para plantar
+
+Abreviações dos testes abaixo: [nao verificado]
+
+- **T1** `test_barra_nota_fechamento_e_zeros`, `test_detalhe_caracterizacao.py:118`.
+- **T2** `test_botoes_e_volta_custam_zero_consultas`, `test_detalhe_caracterizacao.py:144`.
+- **T3** `test_ficha_no_modelo`, `test_ficha_no_modelo.py:50`.
+
+| # | Trecho literal | Troca | Teste esperado vermelho | [nao verificado]
+|---:|---|---|---|
+| 1 | `'numero': total_batidas` | `'numero': total_geo` | T1 |
+| 2 | `quadros = [{'titulo': 'Batidas', 'itens': batidas}]` | Inserir antes `if not total_batidas: batidas.pop(0)` | T1 |
+| 3 | `if total_ponto_fora > 0:` | `if total_ponto_fora >= 0:` | T1 |
+| 4 | `if fechamento_360:` | Desindentar o bloco Mês para fora da condição de nota | T1 |
+| 5 | `{% if score_360 %}` | `{% if score_360 or ausencias_360 %}` | T1 |
+| 6 | `'amarelo' if fechamento_360.semanas_dsr_perdido > 0 else 'azul'` | `'amarelo'` | T1 |
+| 7 | `{% if pode_editar_cadastro %}` | `{% if request.user.is_staff %}` | T2 |
+| 8 | `{% next_para 'colaboradores:editar_colaborador' colaborador.pk %}` | `{% url 'colaboradores:editar_colaborador' colaborador.pk %}` | T2 e T3 |
+| 9 | `cursor:default!important;` | Remover a declaração | T3 |
+| 10 | `id="mapa" style="height:130px;"` | `id="mapa" style="height:0px;"` | T3 |
+
+Execução dos mutantes: **[nao verificado]**.
+
+## Provas pendentes
+
+AST dos quatro arquivos Python, `git diff --check`, teto e preservação literal do miolo foram conferidos.
+
+Conforme o brief, ficam para a sessão:
+
+- RED na BASE, mutantes e suíte. [nao verificado]
+- Igualdade da quantidade total de consultas com a BASE.
+- Navegador nas oito combinações e fotos antes/depois.
+
+Resultados de execução **[nao verificado]**. Os testes foram escritos antes da alteração do produto. [nao verificado]
+
+**PERGUNTAS DE LEI: 0.**
 
 ## 01/01 10:54 · sessao d11c4112be66 · ENTRADA-LOTE24-0101 · leitura · origem=Code
 
@@ -636,101 +743,4 @@ RED executado, mutantes, suites nas duas imagens e gravação efetiva do pedido 
 - O v2, para par fechado, calcula 300 minutos trabalhados contra 480 previstos, HE zero e desconto zero. Isso vale tanto no motor comercial (`app/ponto/motor_calculo_v2.py:3880-3900`) como no motor correspondente à base padrão do molde (`app/escala/models.py:228-232`, `app/ponto/motor_calculo_v2.py:3324-3343`).
 - Pagamento efetivo em produção [nao verificado].
 
-## 01/01 10:24 · sessao dfefcb4d33cd · O280 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 8 | proximo: guardar a fatia 10 com AVISO | onde: app/ponto/calculador/lavratura_dia.py:83
-
-**1. Contas à mão, em minutos, BASE → volta.**
-
-- 16:59:57 — trabalho 479,95, tolerado 0,05, resto +1,13659e-14 → zero. Furo verdadeiro → falso. `app/ponto/calculador/lavratura_dia.py:89-102`.
-- 17:00:03 — trabalho 480,05, tolerado −0,05, resto −1,13659e-14 → zero. Excedente indevido eliminado. `app/ponto/calculador/lavratura_dia.py:89-102`.
-- Entrada 08:00:07 — trabalho 479,883333, tolerado 7/60, resto +7,58e-15 → zero. `app/ponto/calculador/lavratura_dia.py:89-102`.
-- Quatro marcas 08:00:02, 12:00:04, 13:00:03, 16:59:55 — trabalho bruto 479,9, financeiro 479,95, resto +2,27e-14 → zero. `app/ponto/calculador/noturno.py:142-144`; `app/ponto/calculador/lavratura_dia.py:93-98`.
-- Noturno 21:00, 01:00, 02:00, 06:00:07, previsto 480 — trabalho 480,116667, tolerado −7/60, resto −7,58e-15 → zero. `app/ponto/calculador/lavratura_dia.py:89-102`.
-- Entrada 08:06:03, crédito de seis minutos — trabalho 473,95, abono 6, atraso 0,05, resto +1,15e-14 → zero. `app/ponto/calculador/lavratura_dia.py:86-99`.
-- Execução integral dos quatro casos próprios [nao verificado].
-
-**2. Corte.**
-
-- 1 s, 0,99999999999909 s por ruído e 2 s passam. 0,999 s é zerado. O arredondamento desloca teoricamente o limite em meio nanossegundo. `app/ponto/calculador/lavratura_dia.py:97`.
-- O número publicado em `descoberto` muda quando o resto positivo é zerado. `tolerado` permanece igual. A identidade pode perder até quase um segundo. `app/ponto/calculador/lavratura_dia.py:94-107`.
-- Nenhuma alteração entre dias identificada no laço. Igualdade de todos os demais dias [nao verificado]. `app/ponto/calculador/lavratura_dia.py:45-48`.
-
-**3. Dúvida preservada.**
-
-- Resto `None` conserva descoberto indeterminado e impede causa de excedente. Sem decisão, o furo depende do previsto, encerramento e isenção. Com decisão ou motivo de não encerramento, fica falso. `app/ponto/calculador/lavratura_dia.py:95-102`.
-
-**4. BLOQUEIA — outra porta para o mesmo erro numérico.**
-
-- Cadastro com três trechos, 08:00–08:43, 09:13–10:52 e 11:52–17:30. Saídas reais 08:43:25, 10:51:52 e 17:29:43, entradas exatas. São 480 minutos matemáticos. `app/ponto/calculador/noturno.py:15-16`.
-- A soma em ponto flutuante dá 479,99999999999994. Saldo +5,68e-14. `app/ponto/calculador/lavratura_dia.py:60`.
-- Às 17:29:44, com motivo `relogio`, descoberto fica indeterminado pelo saldo ruidoso. Furo falso. `app/ponto/turnos.py:2225`; `app/ponto/calculador/lavratura_dia.py:99-102`.
-- Após 17:30, com justificativa pendente e HE recusada, o mesmo saldo torna as pontas indeterminadas. O resto é zerado, mas o furo continua verdadeiro. Contraexemplo aritmético em ramo existente na BASE. `app/ponto/calculador/lavratura_dia.py:83-102`; `app/ponto/calculador/pontualidade.py:53-56`.
-- A execução desse cenário completo [nao verificado].
-
-**5. B11, gabaritos e placar.**
-
-- B11 preserva previsto 480, trabalho e realizado 470, abono, falta, pontas, descoberto, crédito e extra zero, tolerado 10, furo falso e identidade 480. `app/ponto/tests/test_v3_lavratura_dia.py:126-144`.
-- Segundo cadastro restaurado. Crédito do dia seguinte conferido em zero. O mutante entrega 10 e cai no teste correspondente, conforme placar. `app/ponto/tests/test_v3_lavratura_dia.py:136-145`; `x_6_placar.txt:34`.
-- B01–B10, 1b, 1c, S1, casos 2–7, B12–B20 conservam suas conferências pelo diff fornecido. Nenhuma retirada adicional identificada. `x_1_volta.patch:22-72`.
-- Cinco curas verdes e 30 mutantes capturados, todos com `certo=sim`. `x_6_placar.txt:1-35`.
-
-**6. Teto e Proibido.**
-
-- Acréscimos 7/8 de produto e 15/15 de teste. Nenhum proibido identificado nos patches. Chamada produtiva exclusiva do comando de comparação. `x_1_volta.patch:1-72`; `app/ponto/management/commands/diff_calculador.py:93-101`.
-
-**Fila (8)**
-
-- Dúvida indevida por saldo ruidoso durante o dia em curso. `app/ponto/calculador/lavratura_dia.py:99`.
-- Convergência dos leitores na fatia 13. `app/docs/CORTES.md:3928` [nao verificado].
-- Retratação retroativa. `app/ponto/turnos.py:3150-3157` [nao verificado].
-- Consolidação perde multiplicidade das causas. `app/ponto/calculador/lavratura_dia.py:31-35`.
-- Teste do comando sem conferir publicação e argumentos posicionais. `app/ponto/tests/test_v3_lavratura_dia.py:38-41`.
-- RED na BASE exata, lint e suíte integral [nao verificado]. [nao verificado]
-- Hash e contagem independente da fatia inteira [nao verificado].
-- Igualdade financeira e desempenho [nao verificado].
-
-## 01/01 10:22 · sessao 2216a3070b46 · O280 · construtor · origem=Code
-
-RESUMO: verde | proximo: sessão executar RED, mutantes e suíte | onde: app/ponto/calculador/pontualidade.py:114
-
-**Z-1.** Troca de x_1 aplicada literalmente. Os hashes dos dois arquivos resultantes coincidem com os do patch ensaiado. Sintaxe e `git diff --check` conferidos. (`pontualidade.py:114`, `test_o280_bateria_da_lei.py:4577`) [nao verificado]
-
-**Conta à mão — 04/01/2027, comp. 01/2027**
-
-- Previsto: 540 − 60 = 480 minutos.
-- Trabalhado: 240 minutos.
-- Teto: 480 − 240 = **240 minutos**.
-- Desconto: zero. Causa única: `ausência integral`.
-
-O abono parcial de 60 minutos conserva a dúvida da saída para almoço. (`pontualidade.py:114-119,166-170`, `test_o280_bateria_da_lei.py:4584-4589`)
-
-**Z-2. Quatro vizinhos conferidos à mão**
-
-| Caso | BASE | Troca | No ar (`366072e09f`) |
-|---|---|---|---|
-| Abonado com turno aberto | Zero, teto `None`, causas da abertura¹ | Zero, teto `None`, causas da abertura | Igual à troca |
-| Abonado 08:00–12:06, com entrada posterior | Zero, teto `None`, duas causas | Zero, teto 234, causa integral | Igual à troca |
-| Folga abonada com par fechado válido | Zero, teto zero, causa integral | Igual | Igual |
-| Sem abono, 08:00–12:00, com entrada posterior | Desconto e teto `None`, dúvida do almoço | Igual | Desconto e teto 240, causa `None` |
-
-¹ Quando também existe par fechado junto ao marco do almoço, sem descanso julgado, a BASE acrescenta a dúvida do almoço. A troca elimina essa causa adicional e preserva as pendências da abertura.
-
-Fontes: `pontualidade.py:97-119,136-138,166-170`, `turnos.py:1166-1185`, `366072e09f:app/ponto/calculador/pontualidade.py:99-117,145-151`.
-
-**Teto**
-
-| Categoria | Usado | Limite |
-|---|---:|---:|
-| Produto | 1 | 6 |
-| Teste | 15 | 15 | [nao verificado]
-
-`pontualidade.py:114`, `test_o280_bateria_da_lei.py:4576-4590`.
-
-**RED e mutante.** Retirar exclusivamente `base is pendente and` da linha 114 restaura a BASE. O teste `test_Z1_abono_integral_saida_no_almoco` deve cair no atestado integral pelo teto `None` e pela causa adicional, diante do gabarito de 240 minutos e causa única. (`test_o280_bateria_da_lei.py:4589`) [nao verificado]
-
-LEI-AKITA: origem=app/ponto/calculador/pontualidade.py:114, testemunha=pares, ausências e cadastro julgados, RED=test_Z1_abono_integral_saida_no_almoco, quem-mais-le=diff_calculador.py:90, juizes novos=0, padrao=Single Source of Truth.
-
-**Sem prova executada:** RED, mutantes, bateria, suíte, equivalência dos demais campos e impacto em produção [nao verificado]. A certificação cabe à sessão e ao opus verificador. [nao verificado]
-
-_2889 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2891 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
