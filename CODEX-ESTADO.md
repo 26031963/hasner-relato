@@ -1,7 +1,126 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 00:23** · publicado em **01/01/2027 00:23** (UTC-3)
+> Ultima resposta processada: **01/01/2027 00:32** · publicado em **01/01/2027 00:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 00:32 · sessao 05f5860c7ee6 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED-CERTO, medir pista/VM e encaminhar ao verificador | onde: app/core/tests/test_piramide_dos_juizes.py:60
+
+Diff entregue na cópia. **O medidor ficou com zero ligações novas, zero erros e zero dívidas de ligação.** As demais catracas também ficaram zeradas. O medidor ampliado final levou 39,81 segundos (`saldo_selos_final.txt:4` e `:9`).
+
+## P-1 — Sete ligações reclassificadas
+
+Conferidas as chamadas às autoridades e inscritos os caminhos de produção no registro.
+
+| Origem → destino | Caminho | Registro |
+|---|---|---|
+| `tarefa_do_dia → aplicar_tolerancia` | Calendário, espelho, apuração comercial | `app/core/juizes.py:2062` |
+| `reconciliar_por_ausencia → motivo_do_veto` | Fecho por ausência, sinal, cartório | `app/core/juizes.py:2065` |
+| `reconciliar_por_ausencia → fio_vivo` | Sinal, consulta aos fios vivos do dia | `app/core/juizes.py:2068` |
+| `ChamadoColaborador.abrir → competencia_entregue` | Reabertura, sinal, cartório, guarda da entrega | `app/core/juizes.py:2071` |
+| `reconciliar_por_ausencia → dia_da_pergunta_trancado` | S143, S128, consulta à tranca | `app/core/juizes.py:2074` |
+| `ChamadoColaborador.abrir → dia_da_pergunta_trancado` | Cartório, E2, pergunta absolvida | `app/core/juizes.py:2077` |
+| `ChamadoColaborador.abrir → periodo_trancado` | E2, consulta às perguntas frescas | `app/core/juizes.py:2080` |
+
+Essas são as sete expectativas reclassificadas no selo guardado (`app/core/tests/test_piramide_dos_juizes.py:73`).
+
+## P-2 e P-3 — Limites
+
+Os oito cortes permanecem inscritos.
+
+- Órfã → períodos, vínculo e virada da meia-noite. Retorno antecipado por `fortes=True` (`app/core/juizes.py:2136`).
+- Tarefa → tipo estrito, competência fechada, eventos do fechamento e dia encerrado. Cortes pelos parâmetros da consulta (`app/core/juizes.py:2148`).
+- CSF → tranca da pergunta. `ignorar_tranca=True` (`app/core/juizes.py:2164`).
+
+As duas ligações para `pode_agir_chamado`, de Abrir e Reconciliar, estão marcadas **a conferir**, com os motivos respectivos (`app/core/juizes.py:2168`).
+
+O ponto cego do leitor conserva o destino ESMERIL-V2 (`app/core/juizes.py:2133`, `app/docs/CORTES.md:1854`).
+
+## P-4 e P-5 — Registro e dívidas
+
+As quatro perguntas receberam as camadas pedidas (`app/core/juizes.py:1644`).
+
+| Pergunta | Camada |
+|---|---:|
+| `vao_da_jornada` | 1 |
+| `abono_oferecido_no_dia` | 2 |
+| `dias_uteis_decorridos` | 1 |
+| `escala_descreve_a_pessoa` | 2 |
+
+Além das sete reclassificadas, entraram 11 composições declaradas de Resolver, Folha e Escala, com os caminhos registrados (`app/core/juizes.py:2083`).
+
+O saldo dos 34 limites ficou assim (`app/core/juizes.py:2135`).
+
+| Grupo | Quantidade | Destino |
+|---|---:|---|
+| Limites anteriores conservados | 10 | ESMERIL-V2 |
+| Ramos cortados do motor V3 | 23 | O280 / ESMERIL-V2 |
+| Tarefa → oferta de abono | 1 | FOLGA-NO-RESOLVER-DIA / ESMERIL-V2 |
+
+**Lista de dívidas de ligação errada** — vazia (`app/core/juizes.py:2273`).
+
+A catraca confere entrada nova, entrada morta, motivo do limite, dona da dívida e duplicidade com composição declarada (`app/core/management/commands/gerar_diagrama.py:1035`).
+
+## P-6 a P-8 — Guarda e testes [nao verificado]
+
+- **P-6.** A mensagem identifica a ligação, o arquivo, a linha, o percurso até a autoridade e a declaração pronta para colar. A entrada de dívida histórica exige preencher a dona (`app/core/management/commands/gerar_diagrama.py:1050`).
+- **P-7.** Fontes, AST e grafo são reutilizados. A busca de ciclos descarta caminhos sem retorno à raiz. A travessia dos nós lexicais também elimina uma passagem completa pela AST (`app/core/tests/test_piramide_dos_juizes.py:43`, `app/core/management/commands/gerar_diagrama.py:694`, `:1067`).
+- **P-8.** Os selos cobrem ascensão proibida, omissão de composição, recálculo, ciclo, limite sem motivo, dívida sem dona, dívida morta e mensagem de inscrição (`app/core/tests/test_piramide_dos_juizes.py:278`, `:331`, `:348`, `:363`, `:379`, `:459`).
+
+O mapa já lê o valor efetivo de `JUIZES`. O seu passivo foi conferido com 96 arquivos no universo e saldo zero (`app/core/mapa/contrato.py:158`, `app/core/tests/test_selo_mapa_contrato.py:87`).
+
+## Teto
+
+Contagem final por `git diff --numstat HEAD`.
+
+| Arquivo | Adições | Remoções | Total |
+|---|---:|---:|---:|
+| `app/core/juizes.py` — declarações | 175 | 55 | Isento |
+| `app/core/management/commands/gerar_diagrama.py` | 46 | 14 | **60/60** |
+| `app/core/tests/test_piramide_dos_juizes.py` | 101 | 18 | **119/120** |
+
+Nenhuma linha adicionada ultrapassa 160 colunas. `git diff --check HEAD` sem apontamentos.
+
+## Saldo do medidor
+
+| Item | Antes | Depois |
+|---|---:|---:|
+| Erros de classificação | 4 | 0 |
+| Ligações novas sem inscrição | 35 | 0 |
+| Limites inscritos | 17 | 34 |
+| Dívidas de ligação errada | — | 0 |
+
+Fonte dos números: `saldo_antes.txt:2`, `saldo_final.txt:2` e `saldo_selos_final.txt:4`.
+
+Ciclos, recálculo, respondedores sem chamador e incertezas também ficaram com diferença vazia (`saldo_selos_final.txt:5` a `:8`).
+
+## Dez defeitos para plantar
+
+As referências de código abaixo são de `app/core/management/commands/gerar_diagrama.py`, salvo indicação. Os testes estão em `app/core/tests/test_piramide_dos_juizes.py`.
+
+| Nº | Trecho literal | Troca | Teste que deve cair | [nao verificado]
+|---:|---|---|---|
+| 1 | `violacoes.update(('1 le 2', o, d) for o, d in proibidas)` — linha 1031 | Apagar | `test_M1_aresta_ascendente_mesmo_com_declaracao:331` |
+| 2 | `violacoes = {('aresta sem declaracao', o, d) for o, d in efetivas - declaradas - proibidas}` — linha 1029 | `violacoes = set()` | `test_M5_composicao_decorativa_e_omissa:459` |
+| 3 | `if _predicado_agendamento(m[1]):` — linha 1138 | `if False:` | `test_M3_template_volta_ao_predicado_proprio:363` |
+| 4 | `ciclos.add(tuple(caminho + [raiz]))` — linha 1078 | `pass` | `test_M2_ciclo_de_duas_composicoes_declaradas:348` |
+| 5 | `if len(entrada) != 4 or not isinstance(entrada[3], str) or not entrada[3].strip() or entrada[3] == '<dona>':` — linha 1039 | `if False:` | `test_catraca_limite_sem_motivo_e_divida_sem_dona:278` |
+| 6 | `mortas = Counter(passivo) - Counter(atuais)` — linha 1174 | `mortas = Counter()` | `test_catraca_divida_nova_e_morta:288` |
+| 7 | `linhas.append(f'    {entrada!r},')` — linha 1063 | `pass` | `test_mensagem_da_composicao_omissa_e_ascendente:295` |
+| 8 | `elif destino in alcancam and destino not in caminho:` — linha 1079 | `elif destino > raiz and destino not in caminho:` | `test_ciclos_conservam_dois_caminhos_ate_o_mesmo_juiz:307` |
+| 9 | `arv = (arvores or {}).get(rel) or ast.parse(src)` — linha 1143 | `arv = ast.parse(src)` | `test_censo_e_recalculo_reusam_as_arvores:320` |
+| 10 | `('turno/marcos', 'o vao entre dois blocos continua a mesma jornada?', 1),` — `app/core/juizes.py:1644` | Apagar | `test_camadas_das_quatro_perguntas_do_dia:112` |
+
+Os mutantes 5 a 10 foram exercitados pontualmente em memória e produziram RED. Os mutantes 1 a 4 aguardam a conferência da sessão.
+
+## O que ficou sem prova
+
+- Tempo dos testes isolados na pista e na VM [nao verificado]. A medida de 39,81 s refere-se ao medidor ampliado. [nao verificado]
+- Ocorrência efetiva das ligações em produção [nao verificado].
+- Suíte, bateria, certificação do RED-CERTO e aprovação do opus verificador [nao verificado]. [nao verificado]
+
+**PERGUNTAS DE LEI: 0.**
 
 ## 01/01 00:23 · sessao ec51735a06b8 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -1024,51 +1143,4 @@ W-1 funciona em relógio quando a devolução não muda. A substituição da lin
 
 Uma projeção integralmente autorizada, reaproveitando o produtor atual, poderia resolver a conservação incluindo devolução e régua legal. Estimativa de 12–16 linhas de produto e pelo menos 4 de teste, integração e numstat [nao verificado]. Sem tal projeção, a redução precisa declarar como tratar os casos em que não consegue demonstrar o valor pendente. [nao verificado]
 
-## 31/12 23:34 · sessao 4df59be6deff · SMOKE-SUPERVISAO-CAMPO-FOCO · leitura · origem=Code
-
-RESUMO: corrida na espera da sonda | proximo: curar o teste | onde: app/core/tests/test_smoke_supervisao_campo.py:54
-
-**1. Linha do tempo**
-
-- O anexo registra cinco pedidos e somente `so_a_releitura` concluída. A queda ocorre no segundo `dar`. (x_1_queda.txt:1-2, anexo fornecido; arquivo local ausente)
-- A primeira gravação funciona, a releitura falha com 500 e `relerDaGaveta()` recupera a lista. (test_smoke_supervisao_campo.py:1491-1494)
-- O segundo clique põe foco no botão `+`. O POST recebe 409 porque Norte já pertence a Bruno. (test_smoke_supervisao_campo.py:302,1495-1498)
-- A tela publica a recusa e inicia o GET, mantendo o quadro antigo enquanto aguarda o HTML. (_supervisores_script.html:363-389)
-- A sonda decrementa `lendoPagina` assim que entrega o `Response`, antes de terminar `response.text()`. (test_smoke_supervisao_campo.py:51-54)
-- **Passa:** GET → leitura do corpo → troca do quadro → devolução do foco → `gravou` → conferência.
-- **Cai:** GET → `lendoPagina = 0` → `gravou` → conferência prematura → leitura do corpo ainda pendente. (test_smoke_supervisao_campo.py:98,303; _supervisores_script.html:254-259)
-- O elemento efetivamente focado durante as duas quedas [nao verificado].
-
-**2. É o teste.** [nao verificado]
-
-A conferência exige foco no quadro enquanto o botão antigo ainda pode existir. A tela guarda o foco, substitui o HTML, redesenha e devolve o foco ao quadro se o botão desapareceu, tudo sincronamente. (_supervisores_script.html:278-289,297-326)
-
-Uma pessoa usando teclado recebe esse foco ao terminar a releitura. A existência de perda permanente nessa corrida [nao verificado].
-
-**3. Cura na origem**
-
-Em `test_smoke_supervisao_campo.py:52-54`, inserir cinco linhas antes de `return retorno;`:
-
-```javascript
-    if (leituraPagina && (retorno.ok || retorno.status === 409)) {
-      const ler = retorno.text.bind(retorno);
-      lendoPagina++;
-      retorno.text = () => ler().finally(() => setTimeout(() => lendoPagina--, 0));
-    }
-```
-
-O contador passa a cobrir a leitura do corpo até a próxima tarefa do navegador. A conferência estrita do foco continua em `test_smoke_supervisao_campo.py:303`.
-
-**4. Como provar**
-
-Prender `Response.text()` do quinto pedido. Liberar o corpo somente na tarefa seguinte à primeira avaliação de `gravou` com o aviso de recusa. Hoje a conferência dispara antes da troca. Com a cura, espera a troca e confere o foco. (test_smoke_supervisao_campo.py:51-54,78-98,303)
-
-Ensaio determinístico proposto, execução [nao verificado].
-
-**5. Outro teste** [nao verificado]
-
-`test_historico_espera_a_gravacao_e_a_releitura_mesmo_quando_falha` tem a mesma janela ao abrir o histórico imediatamente após `gravou` na recusa. (test_smoke_supervisao_campo.py:886-888,904-906) Queda efetiva nesse teste [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_2730 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2731 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
