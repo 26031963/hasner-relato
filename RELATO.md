@@ -20288,6 +20288,16 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 15:16:39 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:82bac7df18 (500 car., na trilha privada)
+
+**01/01 15:15:16 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:540d503982 (37 car., na trilha privada)
+
+**01/01 15:15:10 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:540d503982 (37 car., na trilha privada)
+
+**01/01 15:15:07 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:2fa7514a78 (509 car., na trilha privada)
+
+**01/01 15:15:04 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:540d503982 (37 car., na trilha privada)
+
 **01/01 14:07:34 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:7bee44053f (48 car., na trilha privada)
 
 **01/01 14:07:28 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:7bee44053f (48 car., na trilha privada)
@@ -33058,3 +33068,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 15:10 superado AEJ-GERADOR verif_livro3/r.rc (15:05 rc=9): parado por mim, lia o commit antigo; a leitura refaz no commit novo.
 - 15:10 superado PILULA-UMA-MEDIDA verif_colabg2/r.rc (15:05 rc=9): parado por mim, lia o commit antigo; a leitura refaz no commit novo.
 - 15:10 superado DESCARTADAS-SEM-LEITOR verif_atraso1/r.rc (15:05 rc=9): parado por mim, lia o commit antigo; a leitura refaz no commit novo.
+- 15:15 colhido CENTRAL-DE-ACAO-LISTA-F5 c74/rodada_a/host/r.rc (15:14 rc=0): bateria de selos do c74 verde, 149 de 149; o pouso começou.
