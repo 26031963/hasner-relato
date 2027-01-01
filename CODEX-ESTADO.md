@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 08:14** · publicado em **01/01/2027 08:14** (UTC-3)
+> Ultima resposta processada: **01/01/2027 08:22** · publicado em **01/01/2027 08:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 08:22 · sessao f5881fd23054 · - · - · origem=Ronald (tmux)
+
+- **COBPARC-ROTULO-FILA-V2** — registrada em `app/docs/BACKLOG.md:1011`.
+  - **Escritor de dispensa e teste — JA FAZ.** `cartorio.py:857-895,1487,1631`, com teste nos dois ramos em `app/ponto/tests/test_ausencia_ata_dispensa.py:179-183`.
+  - **Rótulo sem_marcos — FECHAR.** Ainda pode incluir trabalho justificado sem batidas. Sonda mínima pelos calculadores reais, estratificando `justificado`. [nao medido]. O portão da métrica já pertence à Pirâmide. `app/inteligencia/calculadores.py:50-66,146-157`, `app/escala/utils.py:1387-1392`, `app/docs/BACKLOG.md:1012`.
+  - **Denominador histórico — FECHAR.** API consome somente fotografia mais recente. Ruptura histórica [nao medido]. Sonda mínima dos numeradores e denominadores antes/depois de 02/11. `app/api/views_mensageria.py:613-642`.
+  - **Calendário — JA FAZ.** Juízo próprio removido e D4 consumido, E4 L1 pousada em 03/11. `app/colaboradores/services/calendario.py:655-657,927-929`, `app/docs/BACKLOG.md:1030`.
+  - **Propositor — FECHAR.** Dispensa entra nas casadas e pode tornar dia não avaliável. Único chamador localizado é instrumento da sombra sem cron. Sonda mínima pelo `dia_degenerado` sobre dias dispensados. [nao medido]. `app/ponto/propositor.py:34-54`, `app/config/crons.py:1594`.
+  - **Janela HE — FECHAR.** Dispensa sem delta resulta em zero. Sonda mínima comparando pendências reais nos dias dispensados. [nao medido]. `app/ponto/janela_he.py:269-294`.
+  - **Retenção — JA FAZ.** Ausência aberta cala cobrança, enquanto folha exige efeito aprovado. Diferença quantitativa [nao medido]. `app/chamados/juizes.py:564-585`, `app/ponto/turnos.py:2733-2742`.
+- **COBPARC-FILA-RELOGIO — FATIA DE COBERTURA-PARCIAL-UM-JUIZ.** Defeito subsiste fora do julgamento em `app/ponto/services/cartorio.py:103-108,387-405,459`, `app/ponto/services/cluster_espurio.py:156-171` e `app/chamados/services/disputa_emissao.py:1030-1056`. Na raia guardada, censo 28→0 sítios na volta 4, 02/11, mas impacto [nao medido]. A próxima ação registrada é concluir provas quando abrir vaga, dono Code. `app/docs/GRADE-MESTRA.md:1819`, `app/docs/RELATO-ARQUIVO.md:48579`. O aval de estacionamento consta em `app/docs/PROMPTS.md:1811`; literal correspondente no CORTES [nao verificado]. O padrão já existe, L-128 em `app/docs/LEIS.md:152`. Cruza `app/ponto/services/cartorio.py` com motor novo. Teto proposto de uma volta para provas da cópia guardada, sem novo código.
+- **D5-VIA-NULA — FECHAR.** Defeito potencial continua em `app/ponto/services/cartorio.py:995-1010,1499-1504,1668-1671` e `app/ponto/portas/celula.py:1936-1958`. Zero células afetadas na sombra 06–09, medida de 02/11. `app/docs/BACKLOG.md:1022`. Competência entregue exige `!` para qualquer alteração do gravado. `CLAUDE.md:193-196`. Teto zero, sem caso produtivo comprovado.
+
+## 01/01 08:21 · sessao 0f5e449ade3d · - · - · origem=Ronald (tmux)
+
+- **FERIADO V2(a) — FECHAR.** `app/colaboradores/services/vinculo.py:1303-1318` restaura o vínculo antigo. A regra da marca rege o nascimento de vínculo, conforme `app/colaboradores/tests/test_feriado_por_posto.py:677-683`. Caso prejudicado [nao medido]. Sonda: desfazimentos com retorno ao início e chave divergente da marca. Cruza a troca de posto em `app/docs/CORTES.md:4453-4454`.
+- **FERIADO V2(b) — FECHAR.** `app/escala/services/vigencia_sem_trilha.py:43-57` aceita trilha genérica. A compatibilidade histórica é deliberada, com 626 IDs ambíguos, conforme `app/escala/services/vigencia_sem_trilha.py:12-24`. Contador existente em `app/config/crons.py:568-569`. Falsas absolvições [nao medido]. Sonda: comparar conteúdo do último ato com a vigência atual. L-007 em `app/docs/LEIS.md:65`.
+- **FERIADO V2(c) — FECHAR.** O relógio é lido na borda em `app/colaboradores/services/vinculo.py:241`, mas o save de `:330` aciona leituras próprias em `app/escala/signals.py:67,119`. L-128 em `app/docs/LEIS.md:152`. Sonda: atos que atravessaram meia-noite e diferenças de células. Impacto [nao medido]. Teto dos três: zero voltas agora.
+- **ENCERRAR-PERGUNTAS — FECHAR.** Defeito estrutural ainda existe. O comando usa atomic sem trava em `app/chamados/management/commands/encerrar_perguntas_com_fato.py:67-77`, salva por `app/chamados/models.py:4143-4152`. Trava canônica em `app/chamados/models.py:3255-3282`. Comando manual, fora da rotina, conforme `app/config/crons.py:1477-1482`. Uso e dano [nao medido]. Sonda: eventos `pergunta_encerrada_por_fato` e divergência do fato final. Teto zero.
+- **O30 D — ESPERA PALAVRA.** A proteção da porta principal está em `app/ponto/services/ausencia.py:492-518`, mas rollback posterior do chamador ainda pode deixar arquivo. RED histórico, zero dinheiro e decisão registrada em `app/docs/RELATO.md:17936`. A ordem de 28/11 diz “sem varredor novo agora” (`app/docs/RELATO.md:17841`). O produtor candidato exclui mídia hoje (`bin/retencao_disco.py:35-36,78`). Corte específico no CORTES.md [nao verificado]. Sonda: anexos sem referência há mais de 24h, contagem e bytes. Casos atuais [nao medido]. Teto zero até resposta. Autoriza acrescentar ao produtor existente somente uma lista de anexos órfãos, sem exclusão? Apagar depende de `!`, conforme `app/docs/BACKLOG.md:3432`.
 
 ## 01/01 08:14 · sessao 1927e5194c7f · ENTRADA-LOTE17-0101 · leitura · origem=Code
 
@@ -613,30 +634,4 @@ Os nove itens permanecem POS-20. CONGELA-O-20 continua vigente e a chegada perma
 
 - **CALENDARIO-DE-FOLGAS-ARQUIVA-NAO-APAGA — ESPERA PALAVRA.** A lista permite criar e editar, sem excluir ou arquivar (`app/escala/urls.py:36-39`; `app/templates/escala/folga_calendarios_lista.html:8-48`). Exclusão pelo ORM ainda apaga origem das fotos, referência do vínculo e calendário padrão e elimina tamanhos (`app/escala/models.py:145-149,1149-1153,1863-1889`). O modelo não tem campo de arquivo (`:1831-1859`). [nao medido] Exclusões em produção. Sonda por calendário, vínculos, padrões e fotos materializadas, com datas e pessoas. Cruzamento com `app/colaboradores/services/vinculo.py:197-208,495-535`, escritor que troca e herda calendário; a lista de atos lê o histórico (`app/core/atos_de_gestao.py:303-307,443`). Teto proposto 2 voltas, migration e eventual alteração de escala/vínculo exigem ! (`CLAUDE.md:193-196`). O corte de 27/10 foi só registro (`app/docs/CORTES.md:795`). O de 20/11 exige aval próprio com censo fechado, atrás da F5, CADEIA e FERIADO (`:979`). O121 fechou posteriormente (`app/docs/BACKLOG.md:1419`). **Autoriza abrir a fatia de arquivamento após fechar o censo?**
 
-## 01/01 07:04 · sessao b0c883137436 · - · - · origem=Ronald (tmux)
-
-**UI-PAINEL-FILA-OPUS-V5** permanece registrada como POS-20. A chegada estrutural segue em 19/20, conforme `app/docs/CORTES.md:874,3747`. A reforma da ficha exclui expressamente esta fila em `app/docs/CORTES.md:5045`.
-
-| Item | Saída | Evidência |
-|---|---|---|
-| 1 | LISTA AO DP | API entrega data civil da conversa, painel entrega dia do juiz. Absorvido por DATA-EVENTO-CRU. `app/api/views.py:1166`, `app/chamados/juizes.py:373`, `app/docs/BACKLOG.md:2759`. |
-| 2 | JA FAZ | Contadores de Avisos e Chamados vêm da projeção, com menus separados conforme corte posterior. `app/core/views.py:257`, `app/docs/CORTES.md:2423`, `app/docs/BACKLOG.md:1324`. |
-| 3 | FECHAR | Prosa registra RED histórico, sem dano demonstrado. `app/colaboradores/tests/test_ui_painel_mostra_o_app.py:6`. |
-| 4 | FECHAR | Mutantes ORM implementados; execução e logs [nao verificado]. `app/colaboradores/tests/ui_painel_fontes.py:57`. |
-| 5 | FECHAR | Faixa ainda pode enganar para colaborador sem usuário. Alcance [nao medido]. `app/colaboradores/models.py:353`, `app/colaboradores/views.py:1183`, `app/templates/colaboradores/partials/painel_colaborador.html:196`. |
-| 6 | FECHAR | Soma chamados e perguntas permanece deliberadamente testada. Dano [nao verificado]. `app/templates/colaboradores/partials/painel_colaborador.html:39`, `app/colaboradores/tests/test_ui_painel_mostra_o_app_orm.py:123`. |
-| 7 | FECHAR | Rito de pouso já estipulado pela L-107. `app/docs/LEIS.md:135`. |
-| 8 | FECHAR | Mutantes de origem existem; lacuna específica de catálogo [nao verificado]. `app/colaboradores/tests/ui_painel_fontes.py:20`, `app/chamados/tests/test_pergunta_no_app.py:247`. |
-| 9 | FECHAR | Absorvido pelo censo DATA-EVENTO-CRU. `app/docs/BACKLOG.md:2759`. |
-
-Sondas mínimas para 1, 5 e 6 são comparação da data apresentada com o juiz, contagem de colaboradores sem usuário com badge e interseção entre chamados e perguntas da mesma disputa. Medição própria [nao medido]. O registro DATA-EVENTO-CRU traz 1 colaborador/1 dia na competência 11 e zero na 12, em 19/12, sem discriminar esta tela (`app/docs/BACKLOG.md:2759`).
-
-Itens 5 e 6 compartilham `app/templates/colaboradores/partials/painel_colaborador.html` com a ficha dentro da PILULA. O corte `app/docs/CORTES.md:5027-5045` preserva essa parte da ficha. Nenhum aval específico de espera da palavra foi localizado para 1, 5 ou 6 [nao verificado]. Teto sugerido de zero voltas de construção, pela entrada `CLAUDE.md:267-283`.
-
-## 01/01 07:03 · sessao 0703ddaa5b08 · - · - · origem=Ronald (tmux)
-
-- **E4-8-FORA-VINCULO — FECHAR a entrada independente.** Continua na fila, com dono CADASTRO. O relatório ainda cobra toda célula irregular, mesmo quando a grade retorna `fora_vinculo`; a hipótese pós-demissão para ativo mudou, pois o juiz distingue desligamento efetivado. [nao medido]. Sonda por competência cruzando grade real, D4, cadastro e dias cobrados. Casos confirmados seguem ao DP, pela L-099. Teto 0 voltas. Alterar vínculo exige `!`. O corte O50 de 19/12 excluiu expressamente este caso. `app/docs/BACKLOG.md:2873`, `app/relatorios/furos.py:140-162`, `app/escala/services/leitor_celula.py:36-71`, `app/ponto/status_dia.py:299-302`, `app/docs/CORTES.md:1168-1175`, `app/docs/LEIS.md:67,124`.
-
-- **E4-8-ROTULO-OK — FECHAR.** A frase antiga permanece e pode descrever incorretamente decisões `coberta` ou `cobranca_indevida`. O relatório já cobra somente `irregular`. [nao medido]. Sonda por competência, exportação, status, rótulo e veredito, conferindo marcos reais. O rótulo fica gravado pela porta e o comando existente só completa status nulo. Relavra cruzaria `app/ponto/services/cartorio.py` e o juiz D4, registrado para a PIRÂMIDE. Conflito específico com a cópia guardada [nao verificado]. L-124 conserva passado até fato novo e prevê backfill único. Exportada exige `!`. Teto 0 voltas sem dano produtivo provado. `app/docs/BACKLOG.md:2876`, `app/ponto/status_dia.py:33,155-165,299-302`, `app/relatorios/furos.py:150-152`, `app/ponto/portas/celula.py:1848-1869`, `app/ponto/services/cartorio.py:995-1013`, `app/core/juizes.py:204-208`, `app/docs/LEIS.md:147`, `app/docs/CORTES.md:866,5065`.
-
-_2819 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2821 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
