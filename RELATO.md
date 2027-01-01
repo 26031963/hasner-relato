@@ -32473,3 +32473,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:02 DESPACHO PIRAMIDE-DOS-JUIZES: leitura do item (2.2), as ligações de hoje -> Codex leitura
 - 00:05 colhido O280 r_f8g/r.rc (00:03 rc=0): prova da volta 3, 30 de 30, 52485ad430; leitura verif_f8g atrás dos casos da regra
 - 00:05 DESPACHO O280: leitura da volta 3 da fatia 8 -> Codex verificador (verif_f8g)
+- 00:08 colhido PILULA-UMA-MEDIDA r_colab2/r.rc (00:07 rc=0): volta 2 provada, os defeitos pegos e o código certo verde em c7bb3125cf; leitura verif_colab2
+- 00:08 DESPACHO PILULA-UMA-MEDIDA: leitura da volta 2 -> Codex verificador
+- 00:08 colhido CENTRAL-DE-ACAO-LISTA-F5 r_sup2/r.rc (00:08 rc=0): o filtro por supervisor provado, 13 de 13, f16d277dcf; leitura verif_sup1 no Codex
+- 00:08 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: peça 4, o quadro Equipe -> Codex construtor (construtor_equipe1)
+- 00:09 colhido CENTRAL-DE-ACAO-LISTA-F5 r_sup1/placar_final/r.rc (00:08 rc=1): defeitos todos pegos; cura_sup já curada na r_sup2; cura_nav2 caiu em três testes de navegador, só a 375 de largura: medida r_sup3 na base e na peça diz se é a tela ou a pista
