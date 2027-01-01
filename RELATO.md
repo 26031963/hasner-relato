@@ -32967,3 +32967,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 13:17 DESPACHO O280: a) leitura da volta da fatia 9a, verif_f9e, atrás da prova r_f9e -> Codex
 - 13:17 colhido AEJ-GERADOR r_livro2/r.rc (13:16 rc=0): o livro dos toques, 5 grupos verdes e 23 de 23 defeitos pegos; a leitura verif_livro1 entra agora
 - 13:17 DESPACHO O280: a) dinheiro da folha igual antes e depois da fatia 9a, quatro competências na cópia de ensaio, em shell de fundo, atrás da segunda medida do livro
+- 13:19 DESPACHO PIRAMIDE-DOS-JUIZES: a) sai o comando validar_classe_a e o CSV de holerites, construtor_apaga -> Codex | b) a linha do comando em app/config/crons.py, na mesma cópia -> opus
+- 13:22 colhido PIRAMIDE-DOS-JUIZES construtor_ciencia/r.rc (13:19 rc=0): o botão pergunta a entrega_comprovada, 6 linhas de produto e 16 de teste; cinco checagens verdes; prova r_ciencia1 e leitura verif_ciencia1 largadas
+- 13:22 DESPACHO PIRAMIDE-DOS-JUIZES: a) leitura do botão de ciência, verif_ciencia1, atrás da prova -> Codex
+- 13:23 colhido AEJ-GERADOR verif_livro1/r.rc (13:20 rc=0): bloqueia 4, fila 11 (portão antes da porta, duas abas, TRUNCATE, hora colhida depois do livro); triagem com reprodução antes da volta
+- 13:23 colhido PILULA-UMA-MEDIDA construtor_colabg/r.rc (13:21 rc=0): a gaveta da ficha, 110 de 110 e 130 de 130; falta commit, prova e leitura
+- 13:23 DESPACHO AEJ-GERADOR: a) triagem dos quatro pontos, triagem_livro1 -> Codex
+- 13:23 DESPACHO ESMERIL-DA-FABRICA: a) a leitura final da receita REPROVOU por uma linha de apagar sem guarda no teste; pelo teto do aval, guardada em refs/guardado/receita com AVISO, sem outra volta -> sessão
