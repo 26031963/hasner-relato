@@ -1,7 +1,65 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 16:22** · publicado em **01/01/2027 16:23** (UTC-3)
+> Ultima resposta processada: **01/01/2027 16:23** · publicado em **01/01/2027 16:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 16:23 · sessao 97aa70e446a0 · AEJ-GERADOR · leitura · origem=Code
+
+RESUMO: mesma classe sim | B1 fecha nao | B2 bloqueio | recomenda opção 1 | proximo: guardar com AVISO | onde: CLAUDE.md:169-171
+
+### 1. Mesma classe
+
+- **B1 — Sim.** Antes, “a confirmação ainda pode virar duas linhas”. Agora, “a confirmação ainda pode fazer um toque sumir”. Ambos erram a identificação do mesmo toque. `x_2_leitura_anterior.md:5`, `x_1_leitura_agora.md:5`.
+- **B2 — Sim.** Antes, “a hora da batida mudou”. Agora, “a resposta e a batida ainda podem mudar”. Permanece a interferência do livro nas decisões temporais. `x_2_leitura_anterior.md:9`, `x_1_leitura_agora.md:10`.
+
+### 2. Conserto ensaiado
+
+- **10:00, 10:04, 10:06 — fecha.** Reutiliza a batida às 10:04 e abre outra linha às 10:06. O teste acrescentado cobre também 10:05 e 10:08. Execução [nao verificado]. `x_4_conserto_ensaiado.patch:63-75`. [nao verificado]
+- **As duas frestas de milésimos — fecham.** A decisão de escrever passa a usar a própria consulta da repetida, inclusive no limite dos cinco minutos. `x_4_conserto_ensaiado.patch:24-34`, `app/ponto/turnos.py:3150-3156`.
+- **Duas abas.** Compartilham uma única pendência e nenhum identificador de confirmação. Podem consumir a pendência uma da outra. Reprodução concorrente [nao verificado]. `app/ponto/views.py:345-348`, `app/templates/ponto/triagem/turno_confirmar.html:8-17`.
+- **Oposto colado.** A pendência é consumida, a função devolve `ignorada_intervalo` e escapa antes de guardar o identificador. O próximo reenvio pode ganhar segunda linha. `app/ponto/services/triagem_batida.py:515-516,736-743`, `x_4_conserto_ensaiado.patch:41-42`.
+- **Retratação pelo admin.** A batida confirmada desaparece da consulta apurável e o reenvio ganha linha. Existe porta de retratação. Ocorrência real [nao verificado]. `app/ponto/views.py:3550-3559`, `app/ponto/turnos.py:3150-3156`.
+- **Reaproveitamento.** `registrar_batida` pode devolver batida futura próxima, retratada ou de outro tipo que a primeira consulta não encontrou. O identificador salvo pode nunca coincidir com a repetida. `app/ponto/registro_batida.py:187-202`.
+- **Saída.** Continua ganhando linha própria. Se vier com `confirmar`, consome a pendência da entrada. O teste cobre esse caso, mas seu produtor real [nao verificado]. `app/ponto/views.py:274-276`, `app/ponto/services/triagem_batida.py:515-516`, `app/ponto/tests/test_livro_da_marcacao.py:181-194`.
+- **Hora.** O INSERT tardio preserva o `agora` já colhido, mas registra uma chegada posterior à verdadeira e acrescenta demora ao `criado_em`. `app/ponto/services/triagem_batida.py:645,723-724`, `app/ponto/livro_marcacao.py:27-36`, `app/ponto/models.py:84`.
+- **Vigia.** Para batida nova, o INSERT ainda precede sua criação. Para batida reaproveitada, a chegada tardia pode ficar depois da criação e impedir o casamento por chegada. `app/ponto/livro_marcacao.py:69-81`.
+- **Virada do dia.** A janela de cinco minutos atravessa corretamente a meia-noite. A sessão dura 18 horas, o identificador ensaiado não vence e uma confirmação tardia pode ultrapassar as 14 horas do vigia. `app/config/settings/prod.py:49`, `x_4_conserto_ensaiado.patch:20,32-33`, `app/ponto/livro_marcacao.py:64-75`.
+
+### 3. B2 — prova e consultas
+
+A sonda mediu **mediana de 1,44 ms**, pior caso de 8,76 ms e zero acima de 20 ms em 915 toques. `x_5_tempo.txt:1-3`.
+
+Contagem estática mínima de consultas anteriores aos relógios, excluindo o livro:
+
+| Leitura | API core | API views | Navegador |
+|---|---:|---:|---:|
+| Dia do afastamento | 0 | 0 | 0 |
+| Relógio do turno órfão | 1 | 1 | — |
+| Relógio da substituição expirada | 3 | 3 | — |
+| Dia das férias | 4–5 | 4–5 | — |
+| Primeiro `agora` compensado | ≥5 | ≥5 | 2–3 |
+| `agora` do ramo quente | — | — | ≥9 |
+| Dia do aviso, após nova batida ao vivo | ≥17 + INSERT da batida | ≥17 + INSERT da batida | Dia já fornecido |
+
+- Nas APIs, contam afastamento, batidas do órfão, escalas, ordens, posto e férias. Pendente, colisão de escalas e assinatura acrescentam consultas. `app/ponto/turnos.py:2991-2998`, `app/ponto/utils_turno_orfao.py:22-58`, `app/chamados/detector_anomalias.py:29-118`, `app/api/views_core.py:83,445,508`, `app/api/views.py:173,467,530`.
+- No navegador, somam-se vínculo do dia, batidas, turno aberto e tipo sugerido. `app/ponto/services/triagem_batida.py:56-128,148-210,645`, `app/escala/alimentacao.py:309-315`, `app/ponto/turnos.py:2387-2389,2685-2698`.
+- Antes do aviso, as APIs ainda consultam repetida, sequência, substituição, autoridade de tipo e registro. `app/api/views_core.py:542-709,811`, `app/api/views.py:564-727,828`, `app/ponto/registro_batida.py:187-227`.
+- A contagem parte da pessoa identificada. Carregamento da pessoa, autenticação, consultas condicionais e total efetivo em produção [nao verificado]. `app/api/views_core.py:395-401`, `app/api/views.py:417-423`, `app/ponto/views.py:265-272`.
+
+**A resposta na borda já dependia da demora anterior ao livro.** Entretanto, produtores reais alcançam esses relógios e o livro acrescenta demora antes deles. A reprodução real da divergência [nao verificado]. Também não foi demonstrada a ausência de produtor. Pela letra do PRINCÍPIO, a dúvida ainda bloqueia. `app/templates/ponto/bater_ponto_v2.html:386-399`, `app/static/pwa.js:153-175`, `CLAUDE.md:169-171`.
+
+### 4. Gravar depois da resposta
+
+Colher a chegada na entrada e escrever em `finally` retiraria o INSERT do caminho das decisões temporais, desde que a leitura do corpo conservasse sua ordem original. Porém, viola o nascimento anterior à recusa. Se o processo morrer, perde-se o toque, inclusive aqueles que jamais produziriam batida. O vigia pode acusar a falta quando houver batida correspondente. Considerando as demais correções de B1, estimo **245 linhas de produto e 385 de teste** [nao verificado]. É pior diante do aval vigente. `x_3_aval.txt:5,8-9`, `app/ponto/livro_marcacao.py:69-96`.
+
+### 5. AVISO ao Ronald
+
+1. **Recomendada.** Guardar a peça e pedir novo aval para concluir B1 mantendo a escrita antecipada e resolver a prova de B2. O ensaio x_4 sozinho chega a aproximadamente **207/332**. Com as correções restantes, orçamento estimado de **240/370** [nao verificado]. `x_1_leitura_agora.md:35`, `x_4_conserto_ensaiado.patch:1-92`.
+2. Autorizar expressamente a escrita posterior à resposta, aceitando a perda possível por morte do processo. Estimativa **245/385** [nao verificado]. Exige alteração do aval. `x_3_aval.txt:5,15`.
+
+As duas voltas acabaram. Cabe guardar com AVISO. `x_3_aval.txt:15`.
+
+**6. Perguntas de lei: zero.** O aval e o PRINCÍPIO respondem. `CLAUDE.md:169-171,203-207`.
 
 ## 01/01 16:22 · sessao 523fba884793 · PILULA-UMA-MEDIDA · leitura · origem=Code
 
@@ -955,96 +1013,4 @@ Suíte, RED executado, mutantes mortos e prova do dinheiro: [nao verificado]. A 
 
 **Perguntas de lei: 0.**
 
-## 01/01 16:06 · sessao f9b08b16dc41 · AEJ-GERADOR · leitura · origem=Code
-
-RESUMO: achado | proximo: incorporar P3-20 e os casos ao contrato | onde: app/static/pwa.js:107-169
-
-## 1. O caso pela regra
-
-Horários locais, supondo servidor na hora legal, diferença previamente calculada e ausência de colisão com outra batida.
-
-| Celular no toque às 08:00 | Diferença calculada | Navegador guarda | Servidor grava hoje | Deve gravar |
-|---|---:|---|---|---|
-| Adiantado, 08:07 | −420.000 ms | 08:00 corrigida, 08:07 crua | 08:07 | 08:00 |
-| Atrasado, 07:53 | +420.000 ms | 08:00 corrigida, 07:53 crua | 07:53 | 08:00 |
-
-Fonte: app/static/pwa.js:83-119,163; app/api/hora_do_aparelho.py:141-153.
-
-- Às 09:30, o navegador envia somente a hora crua. Ambas as batidas cabem na janela de 48 horas. A correção calculada fica na fila local. app/static/pwa.js:146-176.
-- Pela regra proposta, ficam registrados a hora corrigida 08:00, a hora crua, a diferença aplicada e a chegada às 09:30. Aval fornecido, item 8; app/ponto/models.py:80-82.
-- **Diferença com mais de 30 minutos:** tenta consultar o servidor novamente. Sem rede, reaproveita a diferença antiga, mesmo vencida. Se o relógio continuar estável, a conta ainda produz 08:00. app/static/pwa.js:83-109.
-- **Diferença nunca calculada:** usa zero. Guarda 08:07 como corrigida e crua, no primeiro exemplo. Hoje grava 08:07. A hora verdadeira permanece [nao verificado]. app/static/pwa.js:95-119.
-- **Hora mudada à mão:** se o celular adiantado sete minutos for acertado antes do toque, a diferença antiga de −420.000 ms produzirá 07:53 indevidamente. O servidor hoje recebe 08:00. A correção antiga precisa ser sinalizada como inconfiável. app/static/pwa.js:100-116.
-- Atualmente a tela de confirmação também mostra a hora crua do celular. app/templates/ponto/bater_ponto_v2.html:417-420.
-
-## 2. O que precisa voltar a ir
-
-- **Envio:** `timestamp_dispositivo`, `timestamp_gap_ms` e hora corrigida, esta última podendo recuperar o campo antigo `timestamp_real`. Preservar também o instante do cálculo da diferença, fuso, condição offline e identificador do toque. app/static/pwa.js:91-119,160-169; app/ponto/tests/test_batida_offline.py:49-57.
-- **Servidor:** nas duas APIs, validar a diferença e calcular a hora efetiva a partir da crua. Hoje ambas passam somente `timestamp_dispositivo` à função de horário. app/api/views_core.py:510-513; app/api/views.py:532-535.
-- **Banco:** já existem `timestamp_dispositivo`, `timestamp_gap_ms` e `sincronizado_em`, todos opcionais. As APIs atualmente gravam apenas o primeiro. `sincronizado_em` deve receber a primeira chegada ao servidor. app/ponto/models.py:80-85; app/api/views_core.py:662-675; app/api/views.py:679-692.
-
-**Histórico encontrado:**
-
-- Os três campos nasceram na migration datada de **10/04/2026**. app/ponto/migrations/0009_offline_campos_batida.py:1-32.
-- A antiga porta `/ponto/batida-offline/` foi aposentada na S108.8. O código legado foi removido na F8-3C, com histórico indicado até `e9d252c`. Hoje retorna HTTP 410. app/ponto/views.py:432-443.
-- O escritor da hora crua voltou na O204, em **08/10/2026**, commit `d2cf6606`. app/docs/RELATO-ARQUIVO.md:31913-31925.
-- A tela de pendências ainda lê os três campos. O painel lê a diferença. O ping geográfico também recebe a diferença e gera alerta. app/templates/ponto/batidas_offline_pendentes.html:71-93; app/core/views.py:1040; app/api/views_core.py:863-902.
-- Executei `git log -S` para os três campos. A cópia não contém o repositório Git. Data e commit exatos da retirada do escritor antigo [nao verificado]. [nao verificado]
-
-## 3. Riscos e limites existentes
-
-- **Diferença enorme ou inventada:** a casa já sinaliza `|gap| > 300.000 ms` (cinco minutos). É alerta, portanto os sete minutos do exemplo exigem conferência, mesmo quando a correção estiver certa. app/api/views_core.py:893-902; app/templates/ponto/batidas_offline_pendentes.html:79-82.
-- **Futuro:** hoje qualquer hora posterior à chegada é substituída pela hora do servidor. Até três minutos de diferença, a trilha de descarte é suprimida. app/api/hora_do_aparelho.py:63-67,141-153.
-- **Mais de 48 horas:** hoje grava a chegada. Pelo aval, a hora original confiável deve permanecer no registro fiscal, cabendo ao DP decidir o efeito na folha. app/api/hora_do_aparelho.py:141-153; aval fornecido, item 1.
-- **Repetido:** a API procura batida do mesmo tipo até cinco minutos antes ou depois da hora efetiva. A porta de gravação também possui proteção de 60 segundos e de instante idêntico. app/api/views_core.py:531-545; app/ponto/registro_batida.py:187-203.
-- **Tipo oposto:** janela de 60 ou 300 segundos, conforme a escala, com exceção quando a batida corresponde ao próprio marco. Pode resultar em `ignorada_intervalo`. app/ponto/registro_batida.py:55-80,136-154,218-225; app/api/views_core.py:676-690.
-- **Identidade:** a fila possui uma chave local autoincrementada que não acompanha o envio. A parte 3 precisa de identificador persistente, criado antes da primeira tentativa e reutilizado em todo reenvio. app/static/pwa.js:53-54,160-173.
-
-## 4. Android
-
-- Sim, há evidência de envio de `timestamp_dispositivo` e `device_id`. O servidor classifica como APK pela presença de `device_id` e grava a hora recebida. app/ponto/registro_batida.py:83-91; app/api/views.py:679-692.
-- A sonda encontrou hora do aparelho nas **51.236 de 51.236 batidas APK**.
-- O histórico documenta envio em epoch de milissegundos. app/docs/BACKLOG.md:1678.
-- Se o Android calcula ou aplica uma diferença antes de enviar, e se o horário recebido corresponde ao relógio cru em todos os casos, [nao medido].
-
-## 5. Números desde 27/10/2026
-
-Fonte das duas tabelas: sonda fornecida, até 01/01/2027 às 16:03. Conferência independente em produção [nao verificado]. Cada célula contém batidas/pessoas.
-
-| Canal | Total | Chegou entre 3 min e 48h | Mais de 48h | Hora do aparelho no futuro |
-|---|---:|---:|---:|---:|
-| APK | 51.236/538 | 1.267/237 | 9/9 | 5.379/241 |
-| PWA | 5.482/65 | 4/3 | 0/0 | 0/0 |
-| Sem canal | 235/170 | 3/1 | 0/0 | 20/13 |
-
-São **1.274 batidas** recebidas com atraso entre três minutos e 48 horas, outras **9** acima de 48 horas e **5.399** com hora do aparelho no futuro. O total de pessoas distintas entre grupos não foi medido.
-
-**Diferença entre chegada e hora do aparelho, em segundos:**
-
-| Canal | Amostra | P1 | P5 | Mediana | P95 | P99 |
-|---|---:|---:|---:|---:|---:|---:|
-| APK | 49.960 | −52,5 | −0,5 | 0,7 | 3,4 | 40,2 |
-| PWA | 7 | 0,9 | 0,9 | 15,2 | 33,1 | 33,1 |
-| Sem canal | 205 | −0,8 | −0,1 | 0,6 | 2,1 | 16,7 |
-
-A diferença inclui o tempo de transmissão. A condição realmente offline e o erro absoluto do relógio nas batidas atrasadas estão [nao medido]. Das 5.482 batidas PWA, 5.471 sequer possuem hora do aparelho na sonda.
-
-## 6. Texto para colar no contrato
-
-**P3-20.** O navegador preserva, no instante do toque, a hora crua, o fuso, a diferença calculada em relação ao servidor, o momento desse cálculo, a condição offline e a identidade única do toque. Na reconexão, envia esses dados e a hora corrigida. O servidor confere a correção, sinaliza diferenças suspeitas, vencidas ou incompatíveis com mudança do relógio e guarda a melhor hora sustentada pela evidência, junto da crua e da primeira chegada. Sem evidência suficiente, preserva o toque para conferência. A correção confiável permanece fiscalmente válida após 48 horas, conforme P3-6. O reenvio conserva a mesma identidade e o mesmo NSR. Aval fornecido, itens 1 e 8; app/static/pwa.js:83-173; app/ponto/models.py:80-82. Proposta de construção [nao verificado].
-
-| Caso | Entrada → resposta |
-|---|---|
-| 13 | Celular 08:07, diferença confiável −420.000 ms, chegada 09:30 → marcação 08:00, crua 08:07, gravação 09:30, alerta de diferença. P3-20. |
-| 14 | Celular 07:53, diferença confiável +420.000 ms → marcação 08:00, crua 07:53, alerta de diferença. P3-20. |
-| 15 | Diferença vencida, sem rede → preservar diferença e idade; corrigir somente com evidência de continuidade. P3-20. |
-| 16 | Diferença nunca calculada → preservar hora crua e indicar correção desconhecida. P3-20. |
-| 17 | Relógio alterado após cálculo → sinalizar diferença inconfiável e preservar o toque. P3-20. |
-| 18 | Diferença inventada ou hora corrigida no futuro → conferência, com dados originais preservados. P3-7,20. |
-| 19 | Hora corrigida confiável recebida após 72 horas → hora fiscal original preservada; DP decide efeito na folha. P3-6,20. |
-| 20 | Dois toques distintos que colidem na apuração → dois registros fiscais, com identidades próprias. P2-11. |
-| 21 | Reenvio do mesmo toque, inclusive após 48 horas → recuperar o NSR original. P3-15,20. |
-
-Casos propostos, execução [nao verificado]. Leitura encerrada sem criar, editar ou apagar arquivos.
-
-_3036 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3037 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
