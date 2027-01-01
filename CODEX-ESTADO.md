@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 20:45** · publicado em **01/01/2027 20:46** (UTC-3)
+> Ultima resposta processada: **01/01/2027 20:48** · publicado em **01/01/2027 20:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 20:48 · sessao a2d52837b251 · QUARENTENA-VENCIDA · verificador · origem=Code
+
+RESUMO: verde | fila 4 | proximo: leitura final | onde: app/colaboradores/views.py:570
+
+1. **Volta correta.** Executei o varredor estático em memória: 423 arquivos soltos, 423 na lista, nenhuma divergência (`app/core/tests/test_selo_teste_sem_relogio.py:58-74`).
+2. Recolocando apenas a linha do esmeril, o hash da lista coincide com o original do anexo. Nenhuma outra linha mudou (`app/core/tests/testes_sem_relogio.txt:349`, `x_2_so_a_volta.patch`).
+
+**Conferência**
+
+- **Isolamento:** `colab` exige ID exato e `dia` exige prefixo com dois-pontos. `1:` não confunde com `11:` (`app/pautas/services.py:492-496`).
+- **Leitores:** usuários ativos, autenticados, superusuários ou com `rbac_ver_cadastro`. A permissão anterior da ficha foi preservada (`app/colaboradores/views.py:558-571`, `app/colaboradores/mixins.py:348-365`).
+- Supervisão, DP e TI recebem essa permissão por padrão. Permissões efetivas em produção [nao verificado] (`app/colaboradores/mixins.py:394-422`).
+- A regra escrita prevê que a pauta apareça onde seu objeto aparece. O destinatário determina quem pode marcar como lida ou feita (`app/pautas/models.py:9-11`, `app/pautas/services.py:245-270`).
+- **Tela:** escape padrão do Django, até 20 pautas, 180 caracteres por texto e rolagem após 160 px (`app/config/settings/base.py:72-90`, `app/templates/colaboradores/detalhe.html:76-87`, `app/pautas/services.py:492-496`).
+- **Import:** nenhuma volta encontrada. O serviço importa modelos e mixins, que não importam a view no topo (`app/colaboradores/views.py:32`, `app/pautas/services.py:23-32`, `app/colaboradores/mixins.py:7-13`).
+- **Relógio:** o congelamento na classe abrange `setUpTestData` e os métodos. As asserções de A4, A8, donos, contador e lavra foram preservadas (`app/ponto/tests/test_esmeril_espelho.py:20-69`).
+- **Quarentena:** lista vazia. O runner devolve a suíte sem podas (`app/core/testes_em_quarentena.txt:1-5`, `app/core/runner_quarentena.py:123-124`).
+- **Placar:** quatro curas verdes e três defeitos plantados derrubados (`x_5_placar.txt:1-7`).
+- **Teto:** 2/3 linhas de produto e 5/15 de teste. Os hashes anteriores e posteriores conferem com o patch. Numstat local indisponível pela ausência de `.git` (`x_7_construtor.md:11-15`). [nao verificado]
+
+**Fila — sem bloqueio**
+
+1. Reforçar o teste com pauta direta da própria pessoa e pauta diária de outra pessoa com ID parecido (`app/pautas/tests/test_pauta_do_dia.py:47-57`).
+2. Conferir visualmente vinte pautas longas em tela estreita [nao verificado].
+3. Esclarecer a exibição das canceladas, pois o modelo diz que somem da vista e o quadro prevê exibi-las (`app/pautas/models.py:94-97`, `app/templates/colaboradores/detalhe.html:83`).
+4. Registrar prova dos três testes em datas distintas. O placar fornecido não identifica as datas das execuções [nao verificado]. [nao verificado]
 
 ## 01/01 20:45 · sessao 57c6e62d016e · ENTRADA-LOTE63C-0101 · leitura · origem=Code
 
@@ -665,53 +692,4 @@ RESUMO: bloqueia 3 | fila 3 | proximo: corrigir cor e retorno do foco | onde: ap
 2. Nome visível atualizado, mas atributos usados na busca e ordenação podem conservar o nome antigo. Limitação anterior à cura. `app/static/js/hasner-table.js:194`, `:238`.
 3. Linha de 247 caracteres, ressalva do construtor fora do teto de linhas solicitado. `app/templates/colaboradores/editar.html:263`.
 
-## 01/01 20:26 · sessao 25635dd98c26 · O280 · verificador · origem=Code
-
-RESUMO: verde | familia 2 | fila 6 | proximo: registrar a família e abrir 9b e 11a | onde: app/ponto/calculador/lavratura_dia.py:99
-
-**Os oito pontos da triagem**
-
-1. Fechou. 6,999999 ÷ 7 = 0,999999857 s, abaixo de 1 s. Com 7 s, resulta 1 s. `pontualidade.py:73; test_v3_ajustes_semanais.py:65–68`.
-2. Fechou. As duas pontas de 0,6 s somam 1,2 s e são conservadas. O resíduo é zero exato. `lavratura_dia.py:90–103; test_v3_lavratura_dia.py:146–149`.
-3. Fechou. Duas noites de 0,6 s somam 1,2 s, acionando PR000573 e deixando a semana indeterminada. `ajustes_semanais.py:60–62,84–86; test_v3_ajustes_semanais.py:63–64`.
-4. Fechou. Crédito de 0,5 s com trabalho indeterminado resulta em abono zero. `lavratura_dia.py:87; test_v3_lavratura_dia.py:160–161`.
-5. Fechou. O excedente de 9/7 s é distribuído em 8/7 + 1/7 s. `ajustes_semanais.py:92–96; test_v3_ajustes_semanais.py:69–74`.
-6. Fechou pela conta. Tolerado de 0,6 s e resto de 0,6 s permanecem escritos. `lavratura_dia.py:92–99; test_v3_lavratura_dia.py:156–159`.
-7. Fechou. Trabalho de 0,6 s fica abaixo do limiar de conflito, mantendo a falta de 60 min. `lavratura_dia.py:72; test_v3_lavratura_dia.py:162–164`.
-8. Fechou. Trabalho de 0,6 s resulta em extra zero. `lavratura_dia.py:88; test_v3_lavratura_dia.py:165`.
-
-**Origem, precisão e partes**
-
-- Origem de 13/01. Trabalho = 479,97999999999996 min. Subtraindo as duas pontas de 0,01 min, sobra 3,8653e-14 min, agora convertido em zero. Furo falso, nenhuma frase de identidade. O teste cobra zero exato. `lavratura_dia.py:90–104; test_v3_lavratura_dia.py:145–149`.
-- O mínimo de um milionésimo resolve a origem. A hora reduzida pode produzir informação de 1/7 de microssegundo legal. Existência de resíduo diário verdadeiro abaixo do mínimo ou poeira acima dele em produção [nao verificado]. `noturno.py:77; lavratura_dia.py:90`.
-- O primeiro teste alterado está certo. A jornada de 08:00:00,6 até 17:00:00,9, com pausa de uma hora, entrega 480,005 min. O teto do atraso é zero. `pontualidade.py:198–205; test_v3_lavratura_dia.py:152–153`. [nao verificado]
-- O segundo reproduz a conta de 1,2 s, mas usa carga artificial de 480,01 min. O cadastro verdadeiro calcula previsto em minutos inteiros. A grade original com segundos ainda merece teste pela porta real. `escala/utils.py:2473–2516; cadastro.py:74–81; test_v3_lavratura_dia.py:156–159`.
-- A limpeza conjunta apaga menos de um segundo em valor absoluto. Pode conservar poeira em outra parcela, conforme a família 2 abaixo. `lavratura_dia.py:96–100`.
-
-**FAMILIA**
-
-- **1. Trecho fisicamente vazio.** Semana 04–10/01/2027, CLT, carga 2.520 min, janela desativada. Segunda a quarta, batidas 08:00, 12:00, 13:00, 17:24. Quinta e sexta, grade 12:36–22:00, pausa 16–17. `x_6_leitura_anterior.md:19–24`.
-- Quinta, HE recusada: 12:35:59.000001, 16:06, 17:06, 22:00:00.000001. Sexta, autorizada: 12:36:01, 16:06, 17:06, 22:00:01. Após distribuir 8/7 s, sobram 1/7 de microssegundo. O motor escreve trecho de duração física zero. A regra exige conservar o total sem trecho vazio. `ajustes_semanais.py:92–96`.
-- **2. Abono com poeira.** 13/01/2027, CLT, grade 08–17, pausa 12–13, janela desativada, HE recusada. Batidas 08:01:00.600000, 12:07, 13:06, 16:59:59.400000. Declaração aprovada de 08:00 a 08:01, crédito de 1 min.
-- Pela aritmética conferida, trabalho = 479,97999999999996 min, atraso líquido e antecipada de 0,6 s cada. O disponível resulta em 3,8644e-14 min de abono, preservado pela soma das parcelas. A regra pede abono zero. `pontualidade.py:190–205; lavratura_dia.py:86–99`. Execução integral do caso [nao verificado].
-- A sonda chama as funções originais pelo comando de comparação e verifica tanto trechos positivos de duração zero quanto abono positivo abaixo de 1 s. `x_9_script_da_sonda.txt:79–112,180–240; diff_calculador.py:102–119`.
-- Foram examinados 51.433 dias, 13.364 semanas e 194 trechos, com 1.028 pessoas completas por competência e zero ocorrências ou erros. As duas famílias podem seguir para a fila pelo critério do aval. `x_8_sonda_da_familia.txt:1–3; x_4_aval.txt:6–7`.
-
-**Demais conferências**
-
-- Laço finito. Com trechos válidos e fator positivo, cada consumo é positivo e limitado pela falta restante. A duração física pode zerar, conforme família 1. `ajustes_semanais.py:23–30,91–96`.
-- Sete casas conferidas também sobre 12.480 min. Para ±0,999999 s e ±1 s, a comparação produz respectivamente 0, 0, +1 e −1. `pontualidade.py:73; test_v3_lavratura_dia.py:130–131`.
-- Comparei todas as trocas de produto do x_2. Nenhuma mudança numérica fora da família identificada. Comparação integral em execução [nao verificado]. `lavratura_dia.py:72–104; ajustes_semanais.py:60,87–96`.
-- Causa completa do turno aberto restaurada. Nenhuma conferência antiga retirada no x_2. `test_v3_ajustes_semanais.py:171–172; x_2_so_a_volta.patch`.
-
-**Defeitos e teto**
-
-- As duas curas passaram, com 18 e 273 testes. Os 25 defeitos plantados falharam. `x_5_placar.txt:1–27`. [nao verificado]
-- x1/x2/x4/x5/x12 atingem os testes de fronteira e precisão. x7 atinge o saldo com poeira; x10, a pendência de 0,5 s; x13/x14, as dúvidas de extra e almoço. `x_5_placar.txt:3–12; test_v3_lavratura_dia.py:63–65,82–94; test_v3_ajustes_semanais.py:143`. [nao verificado]
-- y1–y12 e z1–z3 têm testemunhas compatíveis com as respectivas alterações. Código dos mutantes e asserções individuais que falharam [nao verificado]. `x_5_placar.txt:13–27`.
-- x3 agora cai pelo teste certo. 4 × 504 + 505 + 1/7 − 2.520 = 8/7 min, em um único trecho. `test_v3_ajustes_semanais.py:75–77`. [nao verificado]
-- y8 agora cai pelo teste certo. 479,99 − 480,01 = −1,2 s, composto por tolerado de −0,6 s e resto de −0,6 s. Sem frase de identidade. `test_v3_lavratura_dia.py:154–155; lavratura_dia.py:101`. [nao verificado]
-- Teto conferido por contagem das adições do x_2, 16/20 de produto e 43/45 de teste. Os cinco hashes dos arquivos coincidem. Nenhuma alteração proibida identificada no patch. `x_7_construtor.md:24–29; x_4_aval.txt:14–15`. [nao verificado]
-- Fila total de seis pontos, os quatro anteriores mais as duas famílias. Hash do commit completo, igualdade do dinheiro e leitura final [nao verificado]. `x_6_leitura_anterior.md; x_4_aval.txt:7,16`. [nao verificado]
-
-_3155 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3156 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
