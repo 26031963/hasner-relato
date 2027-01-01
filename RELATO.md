@@ -20250,6 +20250,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 21:20:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e16ff9b4e3 (200 car., na trilha privada)
+
 **31/12 20:22:00 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:38e3a1d43c (8095 car., na trilha privada)
 
 **31/12 20:16:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d4d96d2883 (336 car., na trilha privada)
@@ -32353,3 +32355,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 21:18 colhido PILULA-UMA-MEDIDA verif_gaveta4/r.rc (21:18 rc=0): verde, fila 4; leitura final da gaveta aberta no opus (final/q_gaveta.md, árvore f970ef0bef)
 - 21:18 DESPACHO PILULA-UMA-MEDIDA: leitura final da gaveta -> opus (verificador)
 - 21:18 colhido RESPOSTA-INTERVALO-TETO-3112-2028 r.rc (21:18 rc=0): aval conferido, divergências 0, recibo gravado; INTERVALO-PELO-ADMIN construtor_3 (última volta, 390 e 340) solto e em andamento no Codex
+- 21:20 colhido O280 construtor_f8b/r.rc (21:18 rc=0): os dois acertos certos; a checagem de tipos acusou uma linha em he_diaria.py e o teste ficou em 191 contra 190; acerto curto no Codex (construtor_f8c), depois prova r_f8c e leitura verif_f8c
+- 21:21 colhido COLABORADORES-NO-MODELO-3112-2015 r.rc (21:20 rc=0): aval conferido, divergências 0, cinco observações (abrir a linha pelo teclado, GPS direto na limpeza da moldura, cores de estado preservadas) que entram no pedido da peça 1; o dossiê dela está no Codex e a peça espera a vez, atrás da Central e do Vincular
+- 21:23 colhido O280 construtor_f8c/r.rc (21:21 rc=0): tipo certo e teto exato (222 e 190); commit f54dad47a9 com as quatro checagens e os dois censos verdes; prova r_f8c larga na pista, leitura verif_f8c e construtor_f9a atrás dela

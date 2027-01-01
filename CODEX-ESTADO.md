@@ -1,7 +1,78 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 21:18** · publicado em **31/12/2026 21:18** (UTC-3)
+> Ultima resposta processada: **31/12/2026 21:21** · publicado em **31/12/2026 21:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 21:21 · sessao 9d0c4acfeec9 · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: checagem de tipos pela sessão | onde: app/ponto/calculador/he_diaria.py:12
+
+- **T-1** — Onze campos literais, com `RUBRICAS = HE._fields[:8]`. Valores e ordem conferidos contra a base. [he_diaria.py:12](ponto/calculador/he_diaria.py#L12)
+- **T-2** — Duas linhas reunidas, com AST do teste integralmente preservado. [test_v3_he_diaria_dos_julgados.py:41](ponto/tests/test_v3_he_diaria_dos_julgados.py#L41)
+
+`git diff --numstat HEAD`
+
+```text
+3  3  app/ponto/calculador/he_diaria.py
+1  2  app/ponto/tests/test_v3_he_diaria_dos_julgados.py
+```
+
+Ambos os tetos atendidos. Mutante descrito: restaurar a declaração com `*RUBRICAS`, reproduzindo o RED relatado em `x_1_tipos.txt`.
+
+Checagem de tipos pela sessão pendente [não verificado].
+
+## 31/12 21:20 · sessao 134ffbd05f41 · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: registro e dossie da peca 1 | onde: app/docs/LEIS-UI.md:216
+
+**PEÇA 1**
+
+- (1a) Conforme. O h1 segue o modelo e conserva o total. `lista.html:21`, `hasner-ponto.css:298`.
+- (1b) Conforme. Confirmados nove consumidores do filtro de praça, incluindo Colaboradores, Postos e sete relatórios. `app/docs/RELATORIOS-PLANO.md:66-73`, `colaboradores/lista.html:49`, `colaboradores/postos.html:36`.
+- (1c) Conforme. Sete colunas, 25 por página e medidas de 11/28. As larguras são guardadas pelo motor da tabela. `_lista_tabela.html:2-13`, `app/colaboradores/views.py:1293`, `hasner-table.js:75-96`, `hasner-ponto.css:431-455`.
+- (1d) Conforme. A mudança de cor está autorizada e `badge-warn` existe. `_lista_tabela.html:21-30`, `hasner-ponto.css:508`.
+- (1e) Conforme. Os três botões já usam `hx-btn`, com medidas próprias sobrescritas. `lista.html:22,50-51`.
+- (1f) Confere. A linha carece de `data-nome`, a primeira célula é a matrícula e `abrirPainelColab` usa esse primeiro texto. Postos já entrega o nome no botão. `_lista_tabela.html:16-20`, `_drawer_generico.html:118`, `painel_posto.html:61`.
+- Obs. 1. A linha atual oferece clique por `onclick`. O dossiê deve contemplar a abertura por teclado dentro do escopo autorizado. `_lista_tabela.html:16-17`.
+
+**PEÇA 2**
+
+- (2a) Conforme com a emenda expressa. Obs. 2. Conferir também a abertura direta do GPS ao testar a limpeza da moldura. `app/static/js/geo-colab-map.js:35-38`.
+- (2b) Conforme. As ações, a condição de Reativar e sua confirmação estão identificadas. `painel_colaborador.html:147-177`, `app/docs/LEIS-UI.md:39,87`.
+- (2c) Conforme. Obs. 3. A frase geral sobre cor do caso de origem deve respeitar a preservação expressa das cores de estado. `painel_colaborador.html:53-139`.
+- (2d) Conforme com a L10 sobre ícones SVG. `app/docs/LEIS-UI.md:121`.
+- (2e) Conforme. O cabeçalho é compartilhado e o bloco da Folha já fica fora das abas. `painel_colaborador.html:8-29`, `:186-225`.
+- (3) Conforme com a preservação dos leitores e autoridades. `CLAUDE.md:14-16`.
+
+**DEMAIS ITENS**
+
+- SO REGISTRAR: confere a ausência de definição CSS para `badge-info`. `_lista_tabela.html:38`, `hasner-ponto.css:497-509`. Os demais registros seguem o corte informado.
+- EMENDA: compatível com os cortes anteriores disponíveis. `app/docs/CORTES.md:693,4691,4719`, `CLAUDE.md:163-177,215-235,277-281`.
+- ENTRADA: a autorização expressa de produto segue o precedente do modelo da casa. `app/docs/CORTES.md:4545-4569`.
+- VEZ: compatível com a ordem dada por corte Ronald e a preservação do comboio. `CLAUDE.md:212-215`.
+- TETO: a volta adicional está expressamente autorizada. O B3 permanece aplicável. `.claude/skills/paradas-e-avais/SKILL.md:20-28`.
+- CLIQUE: dispensa expressa do clique anterior ao pouso, com prova nas duas cascas preservada. `app/docs/LEIS.md:101`, `.claude/skills/front-ui/SKILL.md:15-16`.
+- RITO: compatível com a revisão proporcional, certificação da suíte e pouso conjunto. `CLAUDE.md:175-177`, `.claude/skills/suite-e-pistas/SKILL.md:47`, `.claude/skills/raias-e-pouso/SKILL.md:41-48`.
+- Obs. 4. O nome em (1f) e o título Colaborador em (2a) são mudanças sucessivas de peças distintas. Nenhuma contradição de execução identificada. `_drawer_generico.html:18,118,128`.
+- Obs. 5. Avais ausentes da cópia, contagens de acesso, impacto real e estado atual dos pousos [nao verificado]. Conferência limitada aos anexos fornecidos e ao código, somente leitura.
+
+## 31/12 21:19 · sessao c9f9d5c814d1 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 1 | proximo: corrigir o carimbo do placar no teste de navegador | onde: app/chamados/tests/test_central_filtro.py:98
+
+**1. Conferências — um enfraquecimento novo.**
+
+- `markup_sem_prosa` elimina comentários e preserva as cinco conferências sobre o HTML efetivo. `app/core/censo_fonte.py:125-133`, `app/chamados/tests/test_contract_filtros_painel.py:27-79`.
+- A data da pergunta e o prazo do silêncio permanecem equivalentes sob o relógio congelado. `app/chamados/tests/test_central_filtro.py:60-75`.
+- **Bloqueio:** o navegador usa `auto_tick_seconds=0.001`. O novo carimbo fixo de `lavrado_em` fica anterior à leitura inicial da lista. A atualização das pílulas passa a ser descartada por antiguidade. A conferência «Plural no placar» pode passar com o valor inicial, perdendo a passagem pelo caminho de aceitação do lavrado recente. Os seis números da equipe continuam conferidos. `app/chamados/tests/test_smoke_central_limpa.py:108`, `app/chamados/tests/test_central_filtro.py:98,131`, `app/templates/chamados/painel_gestao.html:210-214,277-282,329`.
+
+**2. Censos.** O acerto aplica efetivamente o leitor de markup e elimina as chamadas ao relógio censuradas. Nenhuma alteração nos censos consta do patch. `app/chamados/tests/test_contract_filtros_painel.py:27,65`, `app/core/tests/test_selo_teste_sem_relogio.py:32-46`, `x_1_so_a_volta.patch:1-64`. Execução independente dos cinco censos [nao verificado].
+
+**3. Escopo.** O patch fornecido contém exclusivamente dois arquivos de teste, +6/−6 linhas, zero linha de produto, dentro do aval. `x_1_so_a_volta.patch:1-64`, `x_3_aval.txt:4-6`. Comparação integral com o commit [nao verificado]. [nao verificado]
+
+**4. Placar.** Todos os 13 defeitos plantados foram pegos pela conferência indicada, com `certo=sim`. As 14 rodadas do código certo terminaram verdes. `x_5_placar.txt:1-27`.
+
+O bloqueio decorre exclusivamente da mudança temporal introduzida neste acerto. `app/chamados/tests/test_central_filtro.py:98`.
 
 ## 31/12 21:18 · sessao 5a05882f0570 · O280 · construtor · origem=Code
 
@@ -1451,65 +1522,4 @@ RESUMO: verde | divergencias 0 | observacoes 4 | proximo: abrir o construtor do 
 
 Pode começar dentro da volta concedida. Se ela falhar, vale novamente o limite literal do aval. (CLAUDE.md:31; x_1_aval.txt:4)
 
-## 31/12 20:02 · sessao 0263e1dfc3d5 · AEJ-GERADOR · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 4 | proximo: fechar brief dos textos e conferir dossie na janela autorizada | onde: app/templates/core/glossario.html:144
-
-**Não falta outra palavra do Ronald para os dois textos.** O item (5) os autoriza expressamente. A construção das cinco fatias fiscais exige novo aval (CLAUDE.md:29, conforme o anexo fornecido).
-
-- Glossário — corrigir REP-C para REP-P, retirar a declaração de validade legal e listar as cinco pendências (app/templates/core/glossario.html:144–156).
-- Entrada — retirar somente a referência à Portaria 671 da declaração de conformidade, preservando a CLT (app/templates/core/landing.html:20).
-- O rito e a classificação prevista como mão dupla são compatíveis com a regra viva, sujeitos à confirmação do diff (CLAUDE.md:163; bin/mao_unica.py:254).
-- A L-025 e a L-030 continuam aplicáveis (app/docs/LEIS.md:76 e 78).
-
-**Observações**
-
-1. As duas leituras anteriores e o horário de recebimento do aval estão [nao verificado]. Registrar a cronologia informada e respeitar o teto de uma conferência restante.
-2. Conferir as duas cópias da Portaria com a ressalva expressa e registrar os documentos oficiais faltantes. Disponibilidade dos arquivos [nao verificado].
-3. O BACKLOG e a GRADE-MESTRA ainda registram a espera pelo requisito legal. Cumprir também o registro das fatias e a abertura do PROXIMO previstos no aval (app/docs/BACKLOG.md:2938; app/docs/GRADE-MESTRA.md:266).
-4. Preservar a verificação final pelo Codex e a conferência pela sessão na árvore certificada, antes do pouso (.claude/skills/cura-e-selos/SKILL.md:50–57).
-
-O aval foi conferido pelo anexo raspado fornecido. Sua presença em arquivo na cópia está [nao verificado].
-
-## 31/12 19:10 · sessao a71b7a0af9d7 · SMOKE-CONTAS-SETORES-INTERMITENTE · verificador · origem=Code
-
-RESUMO: verde | fila 0 | proximo: encaminhar para leitura final | onde: app/core/tests/test_smoke_contas_setores.py:177
-
-**1. Cobertura dos defeitos**
-
-- Lista permanentemente ocupada estoura o prazo da espera. `app/core/tests/test_smoke_contas_setores.py:177-186`
-- Lista sem atualização continua sujeita às conferências de conteúdo e ao `afterSwap` obrigatório. O mutante apresentado falhou nos seis subtestes. `app/core/tests/test_smoke_contas_setores.py:229-231,284-295` `x_4_aval.txt:78`
-- Resposta atrasada continua sujeita à conferência da identidade da gaveta e do endereço. `app/core/tests/test_smoke_contas_setores.py:294-295`
-- Cliques duplos permanecem consecutivos, com conferência da sequência exata de POSTs e da previsão única. `app/core/tests/test_smoke_contas_setores.py:219,230,244-245,259,329-330`
-
-**2. Resposta atrasada**
-
-- A resposta de `exigir` é retida pelo navegador de teste. As duas esperas com `false` permitem abrir a outra gaveta antes da liberação. `app/core/tests/test_smoke_contas_setores.py:288-292,322-323` `app/core/tests/navegador_com_portas.py:164-176`
-
-**3. Sobreposição de pedidos**
-
-- `gravando` tem espera na entrada e entre conversão, busca, vínculo, desfazer, criação, classificação e recarga. `app/core/tests/test_smoke_contas_setores.py:215-249`
-- `continua` tem espera na entrada de cada `gravar`, nas buscas, na redefinição e antes de exigir. O GET da lista nasce na microtarefa da resposta POST. `app/core/tests/test_smoke_contas_setores.py:254-283` `app/templates/core/config/contas_setores.html:173-180`
-
-**4. Conferências e prazo**
-
-- Filtro de console, conferências e prazo preservados. `app/core/tests/test_smoke_contas_setores.py:178-182,316,325-335`
-- Placar informado registra 12/12 rodadas verdes e mutante vermelho. `x_4_aval.txt:64-78`
-
-Hash da cópia sem confirmação independente. [nao verificado]
-
-## 31/12 19:08 · sessao 66435b422b52 · INTERVALO-PELO-ADMIN · construtor · origem=Code
-
-RESUMO: verde | proximo: Code validar RED e mutante | onde: app/ponto/tests/test_intervalo_admin.py:167
-
-- **N-1:** escala 12x36, pausa e âncora configuradas conforme a sonda. `app/ponto/tests/test_intervalo_admin.py:168`
-- **N-2:** marcas corrigidas, expectativas `(2, 660)` e `(0, 660, 1)`, com preservação do vizinho. `app/ponto/tests/test_intervalo_admin.py:173`
-- **N-3:** zero linhas adicionais, máximo de 153 colunas. `app/ponto/tests/test_intervalo_admin.py:167`
-
-**Teto conferido:** 290/290 de teste e 368/368 de produto. [nao verificado]
-
-**Mutante:** substituir `valor = acao == CONFIRMAR` por `valor = False` em `app/ponto/registro_batida.py:348`. RED esperado na afirmação posterior à confirmação [nao verificado].
-
-Sintaxe válida. Diff entregue na cópia. Suíte e RED pendentes de certificação pelo Code. [nao verificado]
-
-_2695 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2698 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
