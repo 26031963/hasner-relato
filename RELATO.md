@@ -32910,3 +32910,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 12:01 colhido HAIKU-OPERADOR-FAZ r_p9/r.rc (11:53 rc=1): dois testes vizinhos com o texto antigo e dois defeitos em condição que nunca decidia; condições tiradas, testes acertados, prova nova r_p9b
 - 12:01 superado HAIKU-OPERADOR-FAZ verif_p9/r.rc (11:53 rc=2): espera a r_p9b
 - 12:02 DESPACHO AEJ-GERADOR: o livro da marcação, parte 1 (construtor_livro1), sobre o topo do c73 -> Codex construtor, larga quando a bateria soltar a VM
+- 12:05 colhido HAIKU-OPERADOR-FAZ r_p9b/r.rc (12:05 rc=0): código certo verde e doze defeitos pegos; leitura armada
+- 12:05 colhido O280 r_f9d/r.rc (11:59 rc=0): fatia 9a com 23 defeitos pegos; releitura armada
+- 12:07 O280: contrato da segunda parte da fatia 9 (descanso e reflexo, 75 e 66) escrito em construtor_f9b; espera a 9a e a 10 lidas
