@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 13:39** · publicado em **01/01/2027 13:39** (UTC-3)
+> Ultima resposta processada: **01/01/2027 13:40** · publicado em **01/01/2027 13:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 13:40 · sessao 696c15ca4707 · AEJ-GERADOR · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executa RED-CERTO, mutantes e suíte, seguido do opus verificador | onde: app/ponto/views.py:274
+
+Diff entregue na cópia, sem commit. Sintaxe dos cinco arquivos conferida. Suíte, RED executado e captura dos mutantes [nao verificado]. [nao verificado]
+
+## V-1 a V-4
+
+- **V-1:** `confirmacao_contada` permanece na sessão depois do consumo da pendência. A segunda confirmação não abre outro toque. `app/ponto/views.py:274`, `app/ponto/views.py:350`.
+- **V-2:** gatilho `BEFORE TRUNCATE` criado pelo RunPython, condicionado a `BANCO_DE_ENSAIO`. Na reversão, o RunSQL remove ambos os gatilhos antes da função. `app/ponto/migrations/0084_livro_da_marcacao.py:5`, `:49`, `:54`.
+- **V-3:** `agora` antecipado nas duas APIs. Conferência estática confirmou uma única atribuição por função. `app/api/views_core.py:399`, `app/api/views.py:421`.
+- **V-4:** escritor, contagens e recuperação da pendência preservados. O portão de plataforma e o CSRF ficam para a próxima volta. `app/ponto/livro_marcacao.py:25`, `:53`, `app/ponto/services/triagem_batida.py:509`.
+
+## Teto
+
+Contagem de entradas pelo `git diff --numstat HEAD~1`.
+
+| Categoria | Resultado | Teto |
+|---|---:|---:|
+| Produto | 199 | 200 |
+| Testes | 320 | 320 | [nao verificado]
+
+Maior linha acrescentada com 190 colunas, em `app/ponto/tests/test_livro_da_marcacao.py:109`.
+
+Reuni as seguintes linhas do teste, preservando os valores e predicados conferidos. [nao verificado]
+
+| Conferências reunidas | Linhas atuais |
+|---|---|
+| Fixtures e auxiliares | `test_livro_da_marcacao.py:31`, `:36`, `:54`, `:69` |
+| Recusas, repetição, reenvio e duas chegadas | `test_livro_da_marcacao.py:85`, `:97`, `:109`, `:123`, `:129` |
+| Tipo inválido e corpo malfeito | `test_livro_da_marcacao.py:151`, `:160` |
+| Navegador, confirmação e saída | `test_livro_da_marcacao.py:168`, `:180` |
+| INSERT quebrado e UPDATE/DELETE | `test_livro_da_marcacao.py:205`, `:220` |
+| Consultas e contagens | `test_livro_da_marcacao.py:247`, `:255`, `:266`, `:296`, `:303` |
+
+## RED e cinco defeitos para plantar
+
+Os cinco trechos foram conferidos como únicos nos respectivos arquivos.
+
+| Arquivo e trecho literal | Troca | Teste que deve cair | [nao verificado]
+|---|---|---|
+| `app/ponto/views.py:274` — `and 'confirmacao_contada' in request.session)` | `and 'confirmacao_pendente' in request.session)` | `test_RED_navegador_confirmacao_e_saida_com_pendencia` |
+| `app/ponto/views.py:274` — `and 'confirmacao_contada' in request.session)` | `and True)` | `test_RED_navegador_simples_e_confirmacao_solta` |
+| `app/ponto/migrations/0084_livro_da_marcacao.py:7` — `if not getattr(settings, 'BANCO_DE_ENSAIO', False):` | `if getattr(settings, 'BANCO_DE_ENSAIO', False):` | `test_RED_truncate_so_no_banco_de_ensaio` |
+| `app/api/views_core.py:399` — `agora = timezone.now()` seguido de `erro_toque = toque_da_api(request, colab, 'api_core')` | Inverter as duas linhas | `test_RED_hora_antes_do_livro_nas_duas_apis` |
+| `app/api/views.py:421` — `agora = timezone.now()` seguido de `erro_toque = toque_da_api(request, colab, 'api_ui')` | Inverter as duas linhas | `test_RED_hora_antes_do_livro_nas_duas_apis` |
+
+Motivos esperados para os vermelhos na BASE:
+
+- Segunda confirmação produz dois toques. A confirmação solta deve continuar contando. `app/ponto/tests/test_livro_da_marcacao.py:165`, `:173`.
+- TRUNCATE é aceito indevidamente com `BANCO_DE_ENSAIO=False`. Com verdadeiro, a limpeza deve funcionar e a transação deve restaurar o toque. `app/ponto/tests/test_livro_da_marcacao.py:225`.
+- Cada API grava a hora dez minutos depois da esperada. `app/ponto/tests/test_livro_da_marcacao.py:131`.
+
+LEI-AKITA: origem=app/ponto/livro_marcacao.py:25, testemunha=pedido como chegou, RED=app/ponto/tests/test_livro_da_marcacao.py:131, quem-mais-le=app/chamados/management/commands/vigiar_fio_morto.py:216, juizes novos=0, padrao=Immutable event log + compensating event.
+
+**PERGUNTAS DE LEI: 0.**
 
 ## 01/01 13:39 · sessao 2b61037525a4 · ENTRADA-LOTE25-0101 · leitura · origem=Code
 
@@ -699,12 +756,4 @@ O comando usa o relógio real na partida, fixa-o e consulta as batidas depois. U
 
 **Bloqueia os dois.** Os contraexemplos de 04/01 e 10/01 têm produtores identificados nas portas de produção. A reprodução executada e os dados reais estão [nao verificado]. O PRINCIPIO determina bloqueio também diante de dúvida. `CLAUDE.md:166–174`
 
-## 01/01 13:05 · sessao 72042816e700 · - · - · origem=Ronald (tmux)
-
-- Aplicativo e navegador gravam frações de segundo, inclusive microssegundos do relógio do servidor. A API também aceita ISO sem arredondar. `app/api/views.py:522–534,678–690`, `app/api/views_core.py:501–513,662–674`, `app/api/hora_do_aparelho.py:85–153`, `app/ponto/services/triagem_batida.py:645,719–733`.
-- Aparelho adiantado tem a hora efetiva substituída pelo relógio do servidor. O comando captura esse relógio uma vez antes das consultas, podendo ler marcas posteriores ao instante capturado. `app/api/hora_do_aparelho.py:141–153`, `app/ponto/management/commands/diff_calculador.py:76–92`.
-- O escritor conserva o timestamp recebido, assim como o pareamento e a medição. `app/ponto/registro_batida.py:230–232`, `app/ponto/calculador/dia_e_pares.py:19–24,44–59`, `app/ponto/calculador/he_diaria.py:16–17`.
-- A guarda mínima de encerramento pode conferir todos os timestamps de `t.batidas`. A saída integra essa coleção. `app/ponto/turnos.py:319–331,1095–1099,1165–1187,1552–1553`.
-- Reaproveitar os testes existentes de precisão e preservação de pares. `app/ponto/tests/test_v3_ajustes_semanais.py:41–46,129–135`. Execução e ocorrências reais [nao verificado].
-
-_2934 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2935 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
