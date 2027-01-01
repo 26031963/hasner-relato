@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 31/12/2026 22:33:38.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (12.3 MB). Acoes na janela: **368**.
+**Medido em 31/12/2026 22:38:34.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (12.3 MB). Acoes na janela: **369**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 22:36:11 | Bash |  | `cd /home/ronald/saas-hasner; git rev-parse -q --verify MERGE_HEAD \|\| printf 'colhido O280 r_f8e/r.rc (%s rc=0): fatia 8, volta 2: os quatro grupos do código certo verdes e os 24 defeitos pegos, cada um pelo teste esperado (17 de antes e sete da volta); a leitura do Codex está armada e entra quando a bateria do c70 soltar a VM\n' "$(date -r logs/O280/r_f8e/r.rc +%H:%M)" \| python3 logs/CENTRAL-DE ...` |
 | 22:32:32 | Bash |  | `cd /home/ronald/saas-hasner; cat logs/CENTRAL-DE-ACAO-LISTA-F5/c70/volta_sete/r.rc; git rev-parse -q --verify MERGE_HEAD \|\| printf 'colhido CENTRAL-DE-ACAO-LISTA-F5 c70/volta_sete/r.rc (%s rc=0): suíte inteira verde na árvore de cima do comboio c70 (8019f04925), %s; falta a bateria dos 149 selos, na VM desde 22:18, e ele pousa sozinho\n' "$(date -r logs/CENTRAL-DE-ACAO-LISTA-F5/c70/volta_sete/r. ...` |
 | 22:29:05 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +% ...` |
 | 22:23:55 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +% ...` |
