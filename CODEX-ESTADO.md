@@ -1,7 +1,130 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 11:10** · publicado em **01/01/2027 11:11** (UTC-3)
+> Ultima resposta processada: **01/01/2027 11:12** · publicado em **01/01/2027 11:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 11:12 · sessao b99e6cacfea9 · O280 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutantes e suíte | onde: app/ponto/calculador/lavratura_dia.py:61
+
+### N-1 a N-5
+
+- **N-1.** Aplicada a limpeza a nove casas na origem de `saldo`, `disponivel`, `extra`, `residuo` e `tolerado`, preservando as frações não nulas. `lavratura_dia.py:61,88,91,93,99`. [nao verificado]
+- **N-2.** Corrigi a proposta de x_3 porque o `residuo` ainda chegava com poeira às comparações de sinal. A quinta limpeza cobre esse caminho. `lavratura_dia.py:93,95,98`.
+- **N-3.** Corte de um segundo preservado integralmente. `lavratura_dia.py:100-103`.
+- **N-4.** Dois casos acrescentados à tabela, com conferência explícita do furo antes das demais respostas. `test_v3_lavratura_dia.py:82-86,111`.
+- **N-5.** Todos os casos e gabaritos anteriores preservados no diff. Igualdade na suíte [nao verificado]. [nao verificado]
+
+### Contas à mão
+
+**Caso A — furo falso de origem**
+
+- Trabalho = 43min25s + 98min52s + 337min43s = **480 minutos**.
+- Variações absolutas = 25s + 8s + 17s = 50s, dentro da tolerância.
+- BASE calcula trabalho `479.99999999999994` e saldo `5.684341886080802e-14`.
+- BASE responde descoberto `0`, pontas `None`, furo `True`.
+- Cura responde descoberto `0`, pontas `0`, furo `False`. Realizado inteiro 478, abono, falta, crédito, extra e tolerado zero.
+
+`test_v3_lavratura_dia.py:82-83`; `lavratura_dia.py:60-61,84-85,102-107`; `app/ponto/turnos.py:602-603`.
+
+**Caso B — furo verdadeiro**
+
+- Trabalho = 49min + 99min + 331min59s = **479min59s**.
+- Variações absolutas = 6min + 6min01s = 12min01s, acima da tolerância.
+- Saldo e descoberto = 1s, representado por `0.01666666666665151` minuto.
+- Realizado inteiro 479. Abono, falta, crédito, extra e tolerado zero. Pontas indeterminadas pela justificativa pendente.
+- BASE e cura respondem furo `True`.
+
+`test_v3_lavratura_dia.py:84-86`; `lavratura_dia.py:84-85,92-107`; `pontualidade.py:164-173`.
+
+### Lista integral de x_3
+
+Numeração após o diff. A indicação “inteiro, não precisa” inclui durações cujo zero é exato, mesmo quando seu valor positivo é fracionário.
+
+| Lugar | Cobertura |
+|---|---|
+| lavratura_dia.py:21 — cobertura | inteiro, não precisa |
+| lavratura_dia.py:22 — cobertura | inteiro, não precisa |
+| lavratura_dia.py:57 — devido | inteiro, não precisa |
+| lavratura_dia.py:60 — saldo | arredondado em 61 |
+| lavratura_dia.py:73 — previsto | inteiro, não precisa |
+| lavratura_dia.py:73 — trabalho | inteiro, não precisa |
+| lavratura_dia.py:82 — previsto | inteiro, não precisa |
+| lavratura_dia.py:84 — saldo | arredondado em 61 |
+| lavratura_dia.py:87 — disponível | arredondado em 88 |
+| lavratura_dia.py:87 — falta | inteiro, não precisa |
+| lavratura_dia.py:87 — atraso | resultado arredondado em 88 |
+| lavratura_dia.py:87 — antecipada | resultado arredondado em 88 |
+| lavratura_dia.py:89 — crédito | inteiro, não precisa |
+| lavratura_dia.py:90 — trabalho | inteiro, não precisa |
+| lavratura_dia.py:92 — atraso | resultado arredondado em 93 |
+| lavratura_dia.py:92 — antecipada | resultado arredondado em 93 |
+| lavratura_dia.py:92 — extra | arredondado em 91 |
+| lavratura_dia.py:95 — pontas toleradas | inteiro, não precisa |
+| lavratura_dia.py:95 — resíduo | arredondado em 93 |
+| lavratura_dia.py:98 — máximo | arredondado em 99 |
+| lavratura_dia.py:98 — sinal do resíduo | arredondado em 93 |
+| lavratura_dia.py:98 — mínimo | arredondado em 99 |
+| lavratura_dia.py:104 — saldo | arredondado em 61 |
+| lavratura_dia.py:104 — resto | arredondado em 102, pelo corte existente |
+| lavratura_dia.py:105 — resto | arredondado em 102, pelo corte existente |
+| lavratura_dia.py:107 — previsto | inteiro, não precisa |
+| lavratura_dia.py:107 — descoberto | protegido pelo corte em 102 e pelo saldo em 61 |
+| lavratura_dia.py:108 — tolerado | arredondado em 99 |
+| lavratura_dia.py:110 — realizado | inteiro, não precisa |
+| lavratura_dia.py:113 — falta | inteiro, não precisa |
+| pontualidade.py:103 — delta positivo | inteiro, não precisa |
+| pontualidade.py:105 — delta negativo | inteiro, não precisa |
+| pontualidade.py:146 — teto | campo sem consumo na lavratura |
+| pontualidade.py:152 — previsto | inteiro, não precisa |
+| pontualidade.py:164 — parâmetros | inteiro, não precisa |
+| pontualidade.py:173 — cobertura | inteiro, não precisa |
+| pontualidade.py:177 — duração | inteiro, não precisa |
+| pontualidade.py:179 — teto das pontas | resultados arredondados em lavratura_dia.py:88,93 |
+| pontualidade.py:182 — antecipada | inteiro, não precisa neste ramo |
+| cadastro.py:75 — previsto | inteiro, não precisa |
+| cadastro.py:90 — cadastrado | inteiro, não precisa |
+
+A guarda de crédito de x_3 foi preservada para proteger as frações legítimas do rateio. `lavratura_dia.py:88`; `pontualidade.py:182-185`.
+
+### Quatro defeitos para plantar
+
+**1. Poeira do saldo**
+
+- Trecho `saldo = 0 if saldo is not None and round(saldo, 9) == 0 else saldo`
+- Troca — remover a linha.
+- Cai `poeira a`, furo `True` em vez de `False`. `lavratura_dia.py:61`; `test_v3_lavratura_dia.py:111`.
+
+**2. Poeira da extra**
+
+- Trecho `extra = 0 if extra is not None and round(extra, 9) == 0 else extra`
+- Troca — remover a linha.
+- Cai a conferência complementar de `poeira a`, que injeta a mesma sobra aritmética na cota HE50. Extra `5.684341886080802e-14` em vez de zero. `lavratura_dia.py:91`; `test_v3_lavratura_dia.py:115-119`.
+
+**3. Uma casa decimal**
+
+- Trecho `round(saldo, 9)`
+- Troca — `round(saldo, 1)`.
+- Cai `poeira b`. O segundo real desaparece do saldo e o furo fica falso. `lavratura_dia.py:61`; `test_v3_lavratura_dia.py:111`.
+
+**4. Furo verdadeiro apagado**
+
+- Trecho `furo = bool(previsto and not decidido and not encerramento and not isento_ponto(colab) and (descoberto != 0 or atraso is None or antecipada is None))`
+- Troca — `furo = False`.
+- Cai `poeira b`. `lavratura_dia.py:107`; `test_v3_lavratura_dia.py:111`.
+
+Os quatro efeitos foram conferidos em memória na função isolada, com entradas aritméticas controladas. Certificação pelo Code [nao verificado].
+
+### Teto e entrega
+
+| Arquivo | Linhas acrescidas | Teto |
+|---|---:|---:|
+| `app/ponto/calculador/lavratura_dia.py` | 5 | 5 |
+| `app/ponto/tests/test_v3_lavratura_dia.py` | 12 | 12 |
+
+Diff entregue na cópia, sem commit. HEAD conferido na BASE solicitada. `git diff --check` limpo e nenhuma linha nova acima de 160 colunas. [nao verificado]
+
+**Sem prova** — RED executado no Django, mutantes na bateria real, lint, suíte integral, igualdade financeira e APROVA-DIFF [nao verificado]. Os anexos foram lidos pelo conteúdo fornecido no brief. O registro do aval mais recente no CORTES da BASE [nao verificado]. [nao verificado]
 
 ## 01/01 11:10 · sessao bd74f3f840eb · HAIKU-OPERADOR-FAZ · construtor · origem=Code
 
@@ -830,46 +953,4 @@ O caso 06:40–12:00, com 60 declarados, deixa 20 minutos de ponta e zero HE adi
 
 O caso 07:57–12:00 com três minutos declarados responde três minutos. Seria zero numa jornada completa tolerada, mas isso exigiria outras batidas. O juiz já encerrou o par registrado, e F5-S especifica a dúvida para desconto. Não considero isso prova de regressão. `turnos.py:1126-1128,1168-1187`, `CORTES.md:4990`, `test_v3_noturno_dos_julgados.py:102,120`.
 
-## 01/01 10:25 · sessao b4e909f97611 · ESMERIL-V2 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED, mutantes e suite nas duas imagens | onde: app/api/corpo_recebido.py:44
-
-**Entrega:** diff na cópia autorizada, sem commit. [nao verificado]
-
-### C-1 a C-6
-
-- **C-1:** `bytes_recebidos` centraliza a medida, usada pelo juiz e pelos dois registros. `app/api/corpo_recebido.py:44`, `app/api/views.py:1779` e `:3115`.
-- **C-2:** comparação corrigida para o corpo em cache, preservando os três estados. `app/api/corpo_recebido.py:59-81`.
-- **C-3:** import no topo. `app/api/views.py:19`.
-- **C-4:** documentação atualizada. `app/api/corpo_recebido.py:6` e `:28`.
-- **C-5:** testes de formulário, JSON, tamanho ausente e recusa das duas portas com registro dos bytes recebidos. Multipart preservado. `app/api/tests/test_corpo_chegou_inteiro.py:72-90` e `:130-150`.
-- **C-6:** escopo restrito aos três arquivos autorizados. Portas web preservadas em `app/ponto/views.py:2567` e `:2698`.
-
-### Teto conferido
-
-| Arquivo | Linhas que entram |
-|---|---:|
-| `app/api/corpo_recebido.py` | 9 |
-| `app/api/views.py` | 3 |
-| `app/api/tests/test_corpo_chegou_inteiro.py` | 25 |
-
-Produto **12/12**, testes **25/25**. Maior linha nova com 133 colunas. Sintaxe Python e `git diff --check` conferidos nos três arquivos. [nao verificado]
-
-### Quatro defeitos para plantar
-
-| Sítio | Trecho literal → troca | Teste que deve cair | [nao verificado]
-|---|---|---|
-| `corpo_recebido.py:46` | `return len(base._body) if hasattr(base, '_body') else getattr(getattr(base, '_stream', None), '_pos', None)` → `return getattr(getattr(base, '_stream', None), '_pos', None)` | `test_formulario_e_json_guardados` |
-| `corpo_recebido.py:59` | `declarado = base.META.get('CONTENT_LENGTH')` → `declarado = base.META.get('CONTENT_LENGTH', bytes_recebidos(base))` | `test_formulario_e_json_guardados` |
-| `views.py:1779` | `entregue=bytes_recebidos(request)` → `entregue=getattr(getattr(_base, '_stream', None), '_pos', None)` | `test_portas_recusam_e_logam_corpo_guardado` |
-| `views.py:3115` | `entregue=bytes_recebidos(request)` → `entregue=getattr(getattr(_base, '_stream', None), '_pos', None)` | `test_portas_recusam_e_logam_corpo_guardado` |
-
-### Provas pendentes
-
-RED previsto pela leitura do código original. O teste das portas também confere que o escritor de ausência não foi chamado (`app/api/tests/test_corpo_chegou_inteiro.py:149`).
-
-RED executado, mutantes, suites nas duas imagens e gravação efetiva do pedido inteiro **[nao verificado]**. Certificação reservada ao Code e ao verificador.
-
-**Perguntas de lei:** 0.
-
-_2893 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2894 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
