@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 08:22** · publicado em **01/01/2027 08:22** (UTC-3)
+> Ultima resposta processada: **01/01/2027 08:23** · publicado em **01/01/2027 08:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 08:23 · sessao 411c80641d9f · - · - · origem=Ronald (tmux)
+
+GUARDA-09-TODO-ESCRITOR permanece aberta com alcance alterado após novembro. O número histórico de 56 sítios C não representa impacto em colaboradores ou dinheiro. Impacto atual [nao medido]. Guarda vigente e condição de saída em `app/ponto/services/fechamento.py:35–45`.
+
+- Mensal, restore, retrato e invalidação consultam a guarda. `fechamento.py:782–815,1124–1150,1754,2118–2135,2177`; `dia_pago.py:519–529`.
+- Cadastro da janela HE ainda precede o recálculo. `aplicar_janela_he_total.py:116–146`.
+- Gerador de células pode criar ausentes ou preencher DNA passado antes de a guarda atuar no mensal. `app/ponto/portas/celula.py:1694–1723`.
+- O inventário completo dos verbos de célula está declarado em `app/ponto/portas/celula.py:81–96`; foram enviados ao responsável os caminhos específicos com e sem consulta.
+- Os arquivos históricos `restore_badge_linha_09_10.py` e `relavrar_o120_col221_09.py` não existem na cópia pesquisada.
+- O corte MAPA-TRAVAS manda apenas ler e elaborar contrato antes da cura, preservando a batida de chão. `app/docs/CORTES.md:1189–1194`. A L-113 permite recálculo fora da guarda e aviso ao DP. `app/docs/LEIS.md:161`.
+
+**Saída proposta: ESPERA !**, uma volta de leitura para delimitar os efeitos comprovados da guarda. A parte referente à ordem de travas pertence ao MAPA-TRAVAS. Alterações em competência guardada dependem do Ronald. `app/docs/CORTES.md:1230,3384`.
 
 ## 01/01 08:22 · sessao f5881fd23054 · - · - · origem=Ronald (tmux)
 
@@ -628,10 +641,4 @@ Os nove itens permanecem POS-20. CONGELA-O-20 continua vigente e a chegada perma
 
 **Nenhuma obra abre agora.** As duas entradas prioritárias aguardam palavra do Ronald, conforme `app/docs/CORTES.md:3793,795,979`. Sem pedido de construtor nesta rodada.
 
-## 01/01 07:04 · sessao 3f8bfb1ccde9 · - · - · origem=Ronald (tmux)
-
-- **TRIAGEM-OFFLINE-SEM-CAMERA — ESPERA PALAVRA.** A falha permanece. A triagem offline desabilita o botão principal, tenta abrir a câmera e, se falhar, mostra «Camera indisponivel — contate o supervisor» e esconde a confirmação. A batida não chega à fila. Online, libera sem selfie. A v2 e o armazenamento offline já aceitam foto ausente. `app/templates/ponto/triagem/apto.html:156-164,211-256,282`; `app/templates/ponto/bater_ponto_v2.html:391-423`; `app/static/pwa.js:107-123`; L-030 `app/docs/LEIS.md:78`. O saldo da obra-mãe ficou registrado em 30/12, esperando Ronald (`app/docs/BACKLOG.md:2836-2837`). Corte literal de 29/12 ordenou somente medida e contrato (`app/docs/CORTES.md:3793`). [nao medido] Colabs/dias/minutos. Sonda semanal desde 01/12, usuários do site, iPhone e uso do app. Teto proposto 2 voltas. Eventual registro de juiz cruza Pirâmide (`app/core/juizes.py:1231-1234`; `app/docs/CORTES.md:4702-4713`). **Autoriza retomar somente o item 6 após medir e provar RED offline?**
-
-- **CALENDARIO-DE-FOLGAS-ARQUIVA-NAO-APAGA — ESPERA PALAVRA.** A lista permite criar e editar, sem excluir ou arquivar (`app/escala/urls.py:36-39`; `app/templates/escala/folga_calendarios_lista.html:8-48`). Exclusão pelo ORM ainda apaga origem das fotos, referência do vínculo e calendário padrão e elimina tamanhos (`app/escala/models.py:145-149,1149-1153,1863-1889`). O modelo não tem campo de arquivo (`:1831-1859`). [nao medido] Exclusões em produção. Sonda por calendário, vínculos, padrões e fotos materializadas, com datas e pessoas. Cruzamento com `app/colaboradores/services/vinculo.py:197-208,495-535`, escritor que troca e herda calendário; a lista de atos lê o histórico (`app/core/atos_de_gestao.py:303-307,443`). Teto proposto 2 voltas, migration e eventual alteração de escala/vínculo exigem ! (`CLAUDE.md:193-196`). O corte de 27/10 foi só registro (`app/docs/CORTES.md:795`). O de 20/11 exige aval próprio com censo fechado, atrás da F5, CADEIA e FERIADO (`:979`). O121 fechou posteriormente (`app/docs/BACKLOG.md:1419`). **Autoriza abrir a fatia de arquivamento após fechar o censo?**
-
-_2821 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2822 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
