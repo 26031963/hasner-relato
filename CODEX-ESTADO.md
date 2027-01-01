@@ -1,7 +1,13 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 15:41** · publicado em **01/01/2027 15:41** (UTC-3)
+> Ultima resposta processada: **01/01/2027 15:41** · publicado em **01/01/2027 15:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 15:41 · sessao eb788a6bf5a3 · ENTRADA-LOTE39-0101 · leitura · origem=Code
+
+RESUMO: achado | proximo: nenhuma confirmada | onde: [nao verificado]
+
+A classificação precisa de conferência na cópia do código. O anexo contém registros históricos, mas a execução atual e os modelos necessários às sondas de dezembro e janeiro permanecem [nao verificado].
 
 ## 01/01 15:41 · sessao 9d6810c0d0e6 · ENTRADA-LOTE37-0101 · leitura · origem=Code
 
@@ -805,29 +811,4 @@ Para cada mês, `a,b` são respectivamente `2026-12-01,2027-01-01` e `2027-01-01
 
 **Nenhuma obra independente abre.** Os achados remanescentes de instrumento esperam a palavra do Ronald. `app/docs/CORTES.md:5156-5157`.
 
-## 01/01 15:20 · sessao 0517d4c62b03 · AEJ-GERADOR · construtor · origem=Code
-
-RESUMO: verde | proximo: sessão rodar a suíte | onde: app/api/views_core.py:402
-
-Diff idêntico ao anexo, aplicado na cópia, sem commit. Nenhuma discordância com a troca. [nao verificado]
-
-- **D-1.** Constantes com os valores originais em `app/api/views.py:25` e `app/api/views_core.py:16`.
-- **D-2.** Chamada idêntica em `app/api/views.py:424` e `app/api/views_core.py:402`.
-- **D-3.** Gravação, resposta, hora e ordem preservadas conforme `app/ponto/livro_marcacao.py:25-46`.
-
-**Teto conferido** por `git diff --numstat HEAD~1`.
-
-| Categoria | Entradas | Teto |
-|---|---:|---:|
-| Produto | 195 | 200 |
-| Testes | 306 | 320 | [nao verificado]
-
-Maior linha adicionada com 190 colunas (`app/ponto/tests/test_livro_da_marcacao.py:109`).
-
-**RED existente:** `app/api/tests/test_contract_paridade_kernels.py:26`. Mutante descrito: restaurar os literais distintos dentro das duas funções, recriando a divergência. Execução pela sessão [nao verificado].
-
-**Quem mais lê:** teste do livro (`app/ponto/tests/test_livro_da_marcacao.py:79-89`) e contagens destinadas ao vigia da manhã (`app/ponto/livro_marcacao.py:53-93`). Ligação ao vigia ainda [nao verificado].
-
-LEI-AKITA: origem=app/api/views_core.py:402, testemunha=o pedido como chegou, RED=app/api/tests/test_contract_paridade_kernels.py:26, quem-mais-le=o vigia da manhã, juizes novos=0, padrao=Immutable event log + compensating event.
-
-_2989 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2990 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
