@@ -1,7 +1,76 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 02:59** · publicado em **01/01/2027 02:59** (UTC-3)
+> Ultima resposta processada: **01/01/2027 03:01** · publicado em **01/01/2027 03:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 03:01 · sessao 9049be0b6ab9 · HAIKU-OPERADOR-FAZ · verificador · origem=Code
+
+RESUMO: bloqueia 8 | fila 1 | proximo: corrigir e plantar os oito defeitos | onde: app/core/intake_operador.py:147
+
+**1. Nome direto**
+
+- Inteiro, sem acento, resolve. Cortado ou parecido, quando o trecho está completo, pergunta. Com José e Josefa ativos, `troca a escala do jose` favorece José pela correspondência inteira. `app/core/intake_operador.py:150-154,261`.
+- **B1:** `troca joao silv pra 5x2 hoje`, com o modelo entregando apenas `joao`, pode gerar prévia de João. A palavra cortada fica fora da conferência. `app/core/intake_operador.py:143-154`.
+- **B2:** dois José Silva ativos, um no posto Silva e outro no posto Central. `troca jose silva pra 5x2 hoje` pode escolher o primeiro pelo posto, embora ninguém tenha dito o posto. `app/core/intake_operador.py:124,259-261`.
+- Rosa, Domingos, Vitória e Augusto passam pela correspondência inteira. Abril tem o defeito B5 abaixo. Existência desses nomes em produção [nao verificado]. `app/core/busca.py:63,app/core/intake_operador.py:150,303`.
+
+**2. Outro nome na frase**
+
+- **B3:** `joana amanha` pergunta de quem. `zuleica amanha`, quando o nome inexiste e o modelo não o aponta, conserva Ana. A diferença permite inferir a existência de Joana. O item (6) aceita conservar Ana no segundo caso, mas o item (2b) veda revelar existência. Falta resolver essa contradição. `app/core/intake_operador.py:262-276,app/docs/CORTES.md:4729,4734`.
+
+**3. Continuando com**
+
+- O prefixo depende de conservar a pessoa anterior sem resolver outra pela frase. As quatro continuações têm expectativa correta nos testes. Dependem também das palavras restantes no cadastro inteiro. `app/core/intake_operador.py:263-264,307,app/core/views_ia.py:542,app/core/tests/test_ia_operador.py:328-354`.
+
+**4. Resposta à pergunta**
+
+- Nome inteiro ou CPF pode fechar a prévia. `sim` repete a pergunta de pessoa, sem gravar. Outro assunto conserva a ação e `cancela` permite sair. `app/core/intake_operador.py:133-154,345-348,app/core/views_ia.py:993-1010,app/core/tests/test_ia_operador.py:384-411`.
+
+**5. Dia**
+
+- Em 29/12, `dia 30 do mes que vem` dá 30/01/2027. Em 31/01, pede a data novamente, pois fevereiro não tem dia 30. Dia 31 em mês incompatível também pergunta. `app/core/intake_operador.py:58-75,91-101`.
+- `amanha e sexta` e `segunda passada` perguntam na troca. `sexta` numa sexta dá o próprio dia. Dia 5 em 29/12 dá 05/01 para troca. `De hoje ate sexta`, em 29/12, dá quatro dias para férias e ausência. `app/core/intake_operador.py:40-42,66-111,237`.
+- A guarda dos meses recusa o salto sobre mês incompatível. Não encontrei recusa indevida nos exemplos pedidos. `app/core/intake_operador.py:91-94`.
+- **B4:** `troca joao da silva pra 5x2 dia 5 e 7`, com trecho `dia 5`, pode produzir prévia em 05/01. O número 7 restante escapa da conferência. `app/core/intake_operador.py:240-242,303-306`.
+
+**6. Data inválida guardada**
+
+- **B5:** após `troca pra 5x2 hoje`, responder `Abril` à pergunta de pessoa apaga a data boa, porque Abril é confundido com mês. `app/core/intake_operador.py:303-306`.
+- **B6:** após `amanha e sexta` ser recusado, responder `sexta` fecha pelo operador. Se a IA cair, o caminho antigo preenche a data, mas conserva `datas_invalidas` e volta a perguntar indefinidamente. `app/core/intake_operador.py:278-306,app/core/views_ia.py:392-430,517-526`.
+
+**7. Horário**
+
+- `7h as 19h` e `19h as 07h` conferem a ordem, inclusive atravessando meia-noite. `Das sete as sete` admite as duas orientações e pergunta se ambas estiverem entre as candidatas. Um horário isolado pode bater com qualquer extremidade. `app/core/intake_operador.py:156-169`.
+- **B7:** `das 19 as 7`, com o modelo entregando o trecho invertido `das 7 as 19`, pode aceitar 07:00–19:00. A primeira faixa examinada vem do trecho do modelo. Ademais, `das 7 as 19` aceita minutos diferentes de zero. `app/core/intake_operador.py:160-169,323-326`.
+- **B8:** depois de consultar uma única 5x2, `troca joao da silva pra escala inexistente hoje` pode reutilizá-la se o modelo devolver sua referência com trecho `inexistente`. A conferência aceita um termo sem correspondência com a escala. `app/core/intake_operador.py:166-169,208-209,244,282-283`.
+- A prévia mostra o horário do cadastro. Com variação por dia, conserva o rótulo anterior. `app/colaboradores/services/troca_pelo_chat.py:64-67,app/escala/models.py:395-413`.
+
+**8. Prévia e gravação**
+
+- O texto `para` é consumido pela prévia da troca. Nenhum consumidor de comparação de prévias ou tela externa foi encontrado. O sim usa os campos guardados e chama novamente o juiz e o escritor. `app/core/views_ia.py:1071-1086,1135-1136,app/colaboradores/services/troca_pelo_chat.py:69-83`.
+
+**9. Consultas**
+
+- Uma consulta adicional ao cadastro inteiro quando há pessoa em curso, sobra e nenhuma exceção. Zero na resposta simples `amanha`, CPF ou nome resolvido com duas palavras. A prévia de escala personalizada pode acrescentar uma consulta aos blocos do ciclo. `app/core/intake_operador.py:262-264,app/escala/models.py:574`.
+
+**10. Junção**
+
+- Proposta única, botões identificados, consumo sob trava e recorte de visibilidade estão presentes. A ausência exige ativo ou afastado na prévia e na escrita. `app/core/views_ia.py:167-185,248-270,974-988,app/ponto/services/checar_ausencia.py:14-25,47-55`.
+- O recuo para a lista antiga existe, com o bloqueio B6. Igualdade com os commits efetivamente em produção [nao verificado]. [nao verificado]
+
+**11. Testes** [nao verificado]
+
+- `jaoo da silva` agora pergunta pelo item (2a). `da maria amanha` agora pergunta pelo item (2b). As duas mudanças decorrem do aval. `app/core/tests/test_ia_operador.py:281,325,app/docs/CORTES.md:4728-4729`.
+- As verificações de prévia e falta examinam a proposta guardada. Nenhuma delas é incondicionalmente verdadeira. `app/core/tests/test_ia_operador.py:70-75`.
+- Os 17 defeitos plantados tiveram teste que os pegou, segundo o placar entregue. Execução independente [nao verificado]. `x_6_placar.txt:6-25`. [nao verificado]
+
+**12. Teto e proibido**
+
+- Contagem do x_1 fornecido: **70 linhas de produto, 127 de teste**, mais as duas linhas da junção em separado. Dentro do teto. `x_1_regras.patch:1,app/core/views_ia.py:1024-1026`. [nao verificado]
+- Sem novo ato, lista nova para decidir pessoa, mudança do modelo, escritor ou portão. O juiz da troca continua sendo `julgar_vinculo`. `app/core/intake_operador.py:16,226-233,app/colaboradores/services/troca_pelo_chat.py:60-83`.
+- Nenhuma alteração adicional em `mensageria/`, `ponto/`, `folha/` ou migration no x_1. O import novo fica no topo. `x_1_regras.patch:1,app/core/intake_operador.py:10`. Abertura de material reservado [nao verificado].
+
+**Fila 1:** nome inexistente não apontado pelo modelo conserva a pessoa anterior, com o prefixo previsto no item (6). `app/docs/CORTES.md:4734`.
 
 ## 01/01 02:59 · sessao 33931881f368 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
 
@@ -1348,116 +1417,4 @@ RESUMO: bloqueia 2 | fila 7 | proximo: corrigir o foco e o controle da origem da
 6. O teste confirma endereço e tipo PDF. Download efetivo pelo navegador [nao verificado]. `app/chamados/tests/test_smoke_central_historico.py:51-52`.
 7. Execução do RED antes da construção [nao verificado].
 
-## 01/01 01:22 · sessao 0d7b227ab89d · O280 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED-CERTO, mutantes e suíte | onde: app/ponto/calculador/lavratura_dia.py:30
-
-## 1. Cura entregue
-
-A composição agora reúne, desdobra, elimina repetições e ordena as causas da intrajornada, do noturno, do cadastro, da pontualidade e das pendências. Recupera também as pendências que chegaram convertidas em representação textual de tupla. `app/ponto/calculador/lavratura_dia.py:30,41,92,100`.
-
-- **Produto alterado:** `app/ponto/calculador/lavratura_dia.py`.
-- **RED acrescentado:** `test_causas_pausa_sem_confirmacao`, em `app/ponto/tests/test_v3_lavratura_dia.py:88`.
-- Fórmulas numéricas e gabaritos anteriores preservados no diff desses dois arquivos.
-
-## 2. D-1 a D-12
-
-Referências de `lavratura_dia.py` e `pontualidade.py` relativas a `app/ponto/calculador/`.
-
-| Decisão | Entrega | Onde |
-|---|---|---|
-| D-1 | Universo diário completo pela vigência. | `lavratura_dia.py:44,53` |
-| D-2 | Furo separado da falta, com encerramento pelo juiz existente. | `lavratura_dia.py:77,90` |
-| D-3 | Falta pelo previsto diário. | `lavratura_dia.py:61` |
-| D-4 | Cobertura vencedora e parcelas descontáveis. | `pontualidade.py:36,60` |
-| D-5 | Abono integral limitado ao saldo. | `lavratura_dia.py:60,73` |
-| D-6 | Complemento pelo trabalho conhecido. | `lavratura_dia.py:56,73` |
-| D-7 | Pontualidade líquida consumida uma vez. | `lavratura_dia.py:81` |
-| D-8 | Parcial limitada à cobertura exigível. | `lavratura_dia.py:65,72` |
-| D-9 | Crédito atribuído à jornada, com disputa conservada. | `lavratura_dia.py:13,28` |
-| D-10 | Rubricas julgadas e causas preservadas. | `lavratura_dia.py:93,100` |
-| D-11 | Resposta diária com causas textuais, únicas e ordenadas. | `lavratura_dia.py:94,100` |
-| D-12 | Carga em lote e publicação pela porta DIFF. | `pontualidade.py:22`; `app/ponto/management/commands/diff_calculador.py:99` |
-
-**Dúvidas remanescentes**
-
-- D-11: B11 conserva 470 minutos de trabalho e 10 tolerados. A identidade aritmética literal da D-11 precisa considerar essa parcela. `lavratura_dia.py:86`; `app/ponto/tests/test_v3_lavratura_dia.py:97,113`.
-- Extra semanal e reflexo permanecem indeterminados. `lavratura_dia.py:100`.
-- Crédito disputado conserva os minutos com destino em dúvida. `lavratura_dia.py:69,98`.
-
-## 3. Revisão B01–B20 e RED
-
-Na revisão estática dos vinte casos, o defeito de tipos identificado está na composição das causas. A execução permanece [nao verificado].
-
-Na base anterior `450bfc0e95b13c34cb177c90cb35ad75b7627a43`, os RED exigiam a existência da composição diária pelo guard de `app/ponto/tests/test_v3_lavratura_dia.py:27`. Os gabaritos e respectivos motivos de negócio são os seguintes.
-
-Referências da última coluna relativas a `app/ponto/tests/test_v3_lavratura_dia.py`.
-
-| RED | Resultado exigido pela regra | Linha |
-|---|---|---:|
-| B01 | Falta 480, realizado zero | 50 |
-| B02 | Furo, descoberto 480, falta zero | 51 |
-| B03 | Abono vencedor 480 | 52 |
-| B04 | Trabalho 360, complemento 120 | 71 |
-| B05 | Atestado aguardando documento, abono zero | 53 |
-| B06 | Férias, abono 480 | 54 |
-| B07 | Suspensão, falta 480 | 55 |
-| B08 | Folga zero, jornada assumida 480 | 86 |
-| B09 | Complemento 360 ou indeterminado se trabalho desconhecido | 72 |
-| B10 | Pendência ou rejeição, abono zero | 56 |
-| B11 | Trabalho 470, tolerância 10 | 97 |
-| B12 | Crédito 3, atraso líquido 3 | 98 |
-| B13 | Atraso 5, antecipada 2 | 99 |
-| B14 | Abono 60, atraso 30 | 100 |
-| B15 | Abono 60, descoberto 420 | 101 |
-| B16 | Crédito 180 na jornada noturna | 102 |
-| B17 | Crédito 120 na jornada anterior e disputa de destino | 103,121 |
-| B18 | Falta 480/240, respeitando a troca de vínculo | 130 |
-| B19 | Faltas 480/0/480 | 135 |
-| B20 | Realizado 420, trabalho 360, complemento 120 | 75 |
-
-### RED desta volta
-
-`app/ponto/tests/test_v3_lavratura_dia.py:88`.
-
-O caso reúne pausa sem confirmação, pendência em tupla e causas das cinco origens. Exige a coleção textual ordenada pelo gabarito escrito à mão.
-
-Na BASE `de383f5054c772638ede5f95615623db2e4a8da0`, a ordenação mistura tuplas e strings, provocando o `TypeError` registrado em `x_2_queda_na_pista.txt:28` no anexo fornecido.
-
-**Mutante:** em `lavratura_dia.py:100`, trocar a normalização por `tuple(sorted(set(causas + ['hora extra do dia ainda não definitiva'])))`. O RED deve cair pelo erro de tipos. Uma segunda troca que converta cada estrutura inteira com `str()` deve cair pela divergência do gabarito textual. Mordidas efetivas [nao verificado].
-
-## 4. Dez defeitos para plantar
-
-| Nº | Arquivo e trecho literal | Troca | RED esperado |
-|---:|---|---|---|
-| 1 | `lavratura_dia.py:44` — `for dia, c in sorted(cadastros_por_dia.items()):` | Acrescentar `if dia not in pontualidade: continue`. | B01, B03 |
-| 2 | `lavratura_dia.py:61` — `falta = previsto if dia in fatos.faltas else 0` | `falta = previsto if not tem_marcas else 0` | B02 |
-| 3 | `pontualidade.py:35,55` — filtros de status `aprovada` | Retirar ambos os filtros. | B05, B10 |
-| 4 | `lavratura_dia.py:73` — `abono = saldo if integral else abono` | `abono = previsto if integral else abono` | B04, B20 |
-| 5 | `lavratura_dia.py:81` — consumo de `(p.atraso, p.antecipada)` | Subtrair novamente o crédito do atraso. | B12, B14 |
-| 6 | `pontualidade.py:59,60,62` — `faltas = set()`, parcela `_`, `faltas.add(d)` | Guardar minutos rateados em `faltas[d]` e consumi-los em `lavratura_dia.py:61`. | B18 |
-| 7 | `lavratura_dia.py:77` — `_dia_encerrado_motivo_puro(...)` | `encerramento = None` | B02 às 16:59 |
-| 8 | `pontualidade.py:166` — `and sum(magnitudes) <= td` | Retirar a condição. | B13 |
-| 9 | `lavratura_dia.py:24` — `por_dia[destinos[0]].append(a)` | `por_dia[a.data].append(a)` | B17 |
-| 10 | `app/ponto/calculador/dia_e_pares.py:80` — `batidas_apuraveis(None, fim=agora)` | `batidas_apuraveis(None)` | `app/ponto/tests/test_o280_bateria_da_lei.py:6626` |
-
-Execução dos mutantes [nao verificado].
-
-## 5. Teto e entrega
-
-Contagem conferida pelo `git diff --numstat 450bfc0e95b13c34cb177c90cb35ad75b7627a43`.
-
-| Categoria | Linhas acrescentadas | Teto |
-|---|---:|---:|
-| Produto | 174 | 174 |
-| Testes | 165 | 165 | [nao verificado]
-
-As linhas necessárias à cura foram compensadas com espaços em branco e consolidação das expressões de causas nos dois arquivos alterados. Os nove arquivos da fatia passaram pela leitura sintática AST. `git diff --check` ficou limpo.
-
-Certificação RED-CERTO, suíte, bateria e igualdade do dinheiro pago [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/ponto/calculador/lavratura_dia.py:30, testemunha=causas dos julgamentos existentes, RED=app/ponto/tests/test_v3_lavratura_dia.py:88, quem-mais-le=app/ponto/management/commands/diff_calculador.py:99, juizes novos=0, padrao=Single Source of Truth
-
-**PERGUNTAS DE LEI: 0**
-
-_2757 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2758 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
