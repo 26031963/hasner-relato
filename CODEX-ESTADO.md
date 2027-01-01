@@ -1,7 +1,75 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 09:22** · publicado em **01/01/2027 09:22** (UTC-3)
+> Ultima resposta processada: **01/01/2027 09:23** · publicado em **01/01/2027 09:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 09:23 · sessao b8b73717ed42 · DESCARTADAS-SEM-LEITOR · leitura · origem=Code
+
+RESUMO: Pauta DP é a saída adequada, mas o agrupamento precisa de ajuste | proximo: conferir o teto antes de construir | onde: app/pautas/services.py:216
+
+**1. Censo das saídas existentes**
+
+- **Pauta DP:** setor DP ativo recebe contador na barra superior e no Copiloto. Qualquer staff pode consultar a aba. Destinatário fecha, autor cancela. Chave por assunto depende do emissor. `app/pautas/services.py:263-339,345-423`
+- **Sino:** cobra o colaborador pela Central de Atendimento, com contador e registro de cobrança. Inadequado. `app/chamados/services/cobranca.py:140-198`
+- **Painel Gestão:** direito `ver_dashboard_gestao`, listas e contagens derivadas dos fatos existentes. A regularização resolve o fato na origem. `app/core/views.py:184-230`
+- **Painel Inteligência:** mesmo direito, contador global, qualquer gestor autorizado marca como lido. Chave por tipo, pessoa e dia, sem trava de concorrência. `app/inteligencia/views.py:148-149,434-455`, `app/inteligencia/management/commands/gerar_alertas.py:22-40`
+- **E-mail:** destinatários DP, contador, fechamento, deduplicação e entrega [nao verificado].
+- **Push:** setores DP ativos e grupos legados. Exige ficha de colaborador e assinatura ativa. Registro de nenhuma conta de gestão alcançada. `app/chamados/push_utils.py:20-26,64-86`, `app/docs/BACKLOG.md:3140-3141`
+- **Chamado:** Central de Atendimento, contador, fechamento pelo gestor e chave por pessoa e ocorrência. Pode gerar cobrança ao colaborador. `app/chamados/models.py:506,930-1038`, `app/templates/base.html:162-174`
+- **Cadastro x Realidade:** direito `ver_escala`, empresas visíveis, contagem por ocorrência. Resolvido pela correção na origem. `app/escala/views.py:935-957`, `app/templates/escala/cadastro_x_realidade.html:8-29`
+- **Aviso Folha:** aparece na exportação, expira no navegador e informa retenções existentes. A Pauta de pré-fechamento tem chave por empresa, competência e dia. `app/folha/views.py:362-393`, `app/folha/management/commands/pre_fechamento.py:85-113`
+
+**2. Escolha — Pauta DP**
+
+- Remetente TI pelo usuário-sistema, destinatário DP, sem prazo. A porta existente grava texto, trilha e contador. `app/pautas/services.py:72-93,176-212,400-423`
+- Serve para informar sem criar cobrança ou retenção de folha. A entrega efetivamente lida em produção permanece [nao verificado].
+- Falta complementar com segurança uma pauta sem prazo. O complemento atual exige `prazo.isoformat()`. `app/pautas/services.py:216-230`
+
+**3. Sítio e portas**
+
+- Decisão única em `app/api/hora_do_aparelho.py:124-153`. Acima de 48 horas retorna hora da chegada, hora do aparelho e `antigo_demais`. Exatamente 48 horas é aceito.
+- API do aplicativo e fila do site chegam pelas duas cascas. `app/api/views.py:532-534`, `app/api/views_core.py:511-513`, `app/static/pwa.js:150-176`
+- Site clássico online usa hora do servidor. A antiga porta offline devolve 410. `app/ponto/services/triagem_batida.py:636-646`, `app/ponto/views.py:432-442`
+- Duplicata de mesmo tipo pode sair antes da gravação, pela janela de cinco minutos. A porta única também reutiliza batida existente ou recusa colisão de tipo oposto. `app/api/views.py:554-570`, `app/ponto/registro_batida.py:188-229`
+- Nos dois pontos há pessoa, hora do aparelho, hora da chegada e tipo original. Quando existe outra marcação, há também sua hora gravada.
+- Chamar o aviso antes do retorno da duplicata e depois de `registrar_batida`, nas duas cascas, mediante `on_commit(robust=True)`. `app/api/views.py:678-710`, `app/api/views_core.py:662-694`, `app/chamados/services/acoes_chamado.py:138-144`
+
+**4. Agrupamento proposto**
+
+- Âncora colaborador, marcador de assunto e dia da chegada. Chave individual pela pessoa, hora completa do aparelho normalizada e tipo original.
+- Reenvio consulta todo o histórico, inclusive pautas fechadas. Precedente em `app/chamados/services/fabrica_da_celula.py:251-284`.
+- Entrada e saída em processos diferentes usam a trava existente do colaborador antes de procurar ou escrever. Acrescentam uma linha cada, na mesma pauta viva. `app/chamados/services/fabrica_da_celula.py:399-445`
+- Se já lida, restabelecer o contador de não lidas. Se fechada, criar outra somente com o fato novo. Atualização condicionada a continuar viva, dentro do service.
+- Limite de 500 caracteres. Se exceder, abrir continuação preservando todas as linhas. `app/pautas/models.py:89`, `app/pautas/services.py:208`
+
+**5. Texto proposto**
+
+- `colNNN — Batida recebida após 48 horas. Gravada: DD/MM HH:MM:SS. Aparelho: DD/MM HH:MM:SS.`
+- Quando reutilizada: `colNNN — Nova batida não gravada. Já havia: DD/MM HH:MM:SS. Aparelho: DD/MM HH:MM:SS.`
+- A âncora abre a ficha e seu calendário. Correção pelo Atendimento → Regularizar batidas → Corrigir batida existente. `app/templates/core/_copiloto.html:564-578`, `app/templates/chamados/regularizacao_editar.html:45-63`
+- A regularização exige direito de supervisão ou gestão geral. A permissão efetiva do DP em produção está [nao verificado]. `app/chamados/views_regularizacao.py:19-23`
+
+**6. Leis e selos**
+
+- L-099 entrega problemas de batida ao admin. L-030 protege a batida. L-113 retira Pauta como condição prévia. `app/docs/LEIS.md:124,78,160`
+- P13, P2b e L1 preservam escritor único, pauta viva e contador. `app/pautas/tests/test_contract_um_escritor.py:37-84`, `app/pautas/tests/test_selo_p2b_vivas.py:55-157`
+- Alterar apenas uma casca derruba paridade. Acrescentar callback dentro da porta de gravação derruba sua contagem exata. `app/api/tests/test_contract_paridade_kernels.py:26-38`, `app/ponto/tests/test_selo_chokepoint_escrita.py:301-346`
+- Catálogo de chamados e mapa de rótulos semanais ficam fora deste emissor. `app/chamados/tests/test_f4_catalogo.py:33-49`, `app/pautas/tests/test_contract_rotulo_declarado.py:27-77`. Selo de contagem geral de emissores Pauta [nao verificado].
+
+**7. Conta estimada, sem construção**
+
+- Produto: `api/views.py` 3, `api/views_core.py` 3, `api/hora_do_aparelho.py` 7, `pautas/services.py` 23. **36/30** [nao verificado].
+- Testes: `api/tests/test_o204_hora_do_aparelho.py` 32, `pautas/tests/test_atomicidade_contador.py` 18. **50/50** [nao verificado].
+- RED propostos: três dias de atraso, limite de 48h, reenvio, concorrência com duplicata, pauta fechada, falha do aviso preservando a batida. Execução [nao verificado].
+- Mão dupla pelos arquivos. Concorrência exige verificador, mutantes, censo e opus final. `CLAUDE.md:163-178`
+
+**8. Contraexemplos**
+
+- Pessoa errada: usar o colaborador autenticado e sua âncora. `app/api/views.py:413-445`
+- Hora errada: conservar os dois instantes retornados e distinguir batida criada de reutilizada. `app/api/hora_do_aparelho.py:124-153`
+- Aviso demais: filtrar exclusivamente `antigo_demais`, deduplicar pelo histórico e serializar por pessoa. `app/chamados/services/fabrica_da_celula.py:399-445`
+
+**Conclusão:** Pauta DP é a escolha. O teto de produto ainda não está demonstrado. As 12 batidas anteriores permanecem na lista fornecida, conforme o aval do item 6, sem reemissão. Anexos locais [nao verificado].
 
 ## 01/01 09:22 · sessao d2e3556ae548 · O280 · leitura · origem=Code
 
@@ -670,14 +738,4 @@ Nos demais grupos guardados citados pelo pedido, cruzamento direto adicional [na
 
 **Nenhum pedido de construtor abre nesta entrada.** As fatias de feriado devem seguir com suas donas, sem duplicar a cura da L097. As medidas pendentes e os tetos ainda não autorizados impedem uma abertura independente. `CLAUDE.md:255–283`.
 
-## 01/01 08:47 · sessao 7fc5e2f73b37 · - · - · origem=Ronald (tmux)
-
-- **FD6 — FATIA DE FERIADO-12X36-PASSADA-POR-DIA**, exige `!`. Permanece o erro de 120 contra 100 minutos. A bateria declara a falha esperada e mede o comportamento atual. `app/ponto/tests/test_o280_bateria_da_lei.py:6408–6434`, `app/ponto/motor_calculo_v2.py:3300–3304`, `app/docs/BACKLOG.md:3001`. Motor novo ainda sem resposta autônoma para HE de feriado, `app/ponto/calculador/noturno.py:57–66`.
-- **L097/O214 — FATIA DE FERIADO-L097-MOTOR/O214**, exige `!`. Recusa automática vigente ainda bloqueia 240 minutos elegíveis, e a porta automática grava sem recalcular. O motor novo repete o predicado. `app/ponto/motor_calculo_v2.py:1669–1676,1735–1750`, `app/ponto/portas/he.py:418–421`, `app/ponto/calculador/dia_e_pares.py:90–92`, `app/ponto/calculador/pausa_janela.py:72–74`. A lei distingue recusa administrativa e revogação automática, `app/docs/RELATO.md:17779,17785`. Incidência atual [nao medido].
-- **O277 intermitente — JA FAZ**, cura no ar desde 18/11. Feriado nacional 07–19 conserva 720 minutos trabalhados, zero dobra. `app/docs/BACKLOG.md:2565`, `app/ponto/tests/test_s6_intermitente_feriado.py:1–35`, `app/ponto/motor_calculo_v2.py:1087–1098,4071–4076`. Novo motor também injeta feriados vazios, `app/ponto/calculador/cadastro.py:82–85`.
-- **O277 SDF — ESPERA PALAVRA**. O275 retida em pergunta de lei, `app/docs/BACKLOG.md:1780`, `app/docs/CORTES.md:978`. O cadastro SDF de 31/12 resolve intrajornada, ainda sem leitor para dobra, `app/docs/BACKLOG.md:2980`, `app/ponto/calculador/intrajornada.py:40–42`, `app/ponto/motor_calculo_v2.py:4188–4189`. Libera O277 após resolver O275, com cadastro e sonda, sim ou não?
-- **Sondas:** encaminhadas ao agente principal com assinaturas, campos, janela de competência, agrupamento por colab-dia e comparação somente em memória. O TXT permite total por matrícula/rubrica, e `DiaPago` permite estratificação diária. `app/folha/export.py:371–380`, `app/ponto/models.py:323–338`. A causalidade histórica da recusa O214 e a marca SDF anterior ao cadastro permanecem [nao verificado].
-
-O280, fatia 8, permanece guardada em 01/01, após esgotar suas voltas. `app/docs/RELATO.md:7,11–12`, `app/docs/CORTES.md:4983–5005`.
-
-_2849 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2850 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
