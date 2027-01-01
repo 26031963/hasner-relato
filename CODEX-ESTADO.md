@@ -1,7 +1,91 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 07:28** · publicado em **01/01/2027 07:28** (UTC-3)
+> Ultima resposta processada: **01/01/2027 07:29** · publicado em **01/01/2027 07:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 07:29 · sessao fb5c3208b6ef · ENTRADA-LOTE15-0101 · leitura · origem=Code
+
+RESUMO: achado | proximo: nenhuma | onde: app/docs/BACKLOG.md:2171,2209,2951
+
+A cópia contém as 11 linhas apresentadas no anexo, com 20 itens para decisão. O arquivo `x_1_linhas.md` e os metadados Git estão indisponíveis. Confirmação independente do hash [nao verificado].
+
+**Regra aplicada:** abaixo de dez colaboradores, sem dinheiro errado exportado, cabe lista ao DP ou aviso. Dependência de juiz em obra vira fatia da dona. CLAUDE.md:260-283. Os cruzamentos abaixo indicam os arquivos nas áreas declaradas das obras guardadas. Seus diffs [nao verificado]. [nao verificado]
+
+### Raiz da disputa
+
+1. **Fila 1.** Continua aberta. A cadeia do contrato 20 pousou, mas falta liberação específica. app/docs/BACKLOG.md:2153,2171.
+   - A regeneração já chama o cartório. O reconciliador retrata perguntas absolvidas, mas exclui células que ainda acusam. O C6 conserva perguntas quando outra acusação permanece. Existe retratação individual com trilha. app/ponto/portas/celula.py:559-578, app/chamados/reconciliador.py:749-821, app/chamados/juizes.py:1677-1680, app/chamados/models.py:2498-2525.
+   - Disputa 7205, cinco perguntas em 24/11. Quantas perderam fundamento [nao medido]. Sonda: reaplicar o detector original às batidas após regeneração e conferir cobrança viva, pessoas, dias e minutos. Há possibilidade de cobrança indevida. app/chamados/detector_anomalias.py:185-238.
+   - Cruza motor novo em `app/ponto/services/cartorio.py`. Teto proposto: duas voltas. O REGISTRA-CASO-7205 manda registrar sem construtor; literal em CORTES [nao verificado]. O registro está em app/docs/PROMPTS.md:2942 e a exigência geral de aval próprio em app/docs/CORTES.md:975-976.
+   - **ESPERA PALAVRA:** libera construir a reavaliação individual após o censo pelo juiz original?
+
+2. **Fila 2.** A entrada já foi decidida em 20/12: 54 perguntas indevidas, nove colaboradores, zero em exportada. Em 03/12 eram 66 abertas, distribuídas em 28, 34 e quatro por empresa. Minutos [nao medido]. app/docs/BACKLOG.md:2951.
+   - O emissor lê os marcos faltantes, mas a pergunta antiga pode sobreviver à regeneração. Contraria a L-031 para intervalo indenizável. app/chamados/services/disputa_emissao.py:1298-1319, app/docs/LEIS.md:79.
+   - **LISTA AO DP**, teto zero. Volta se ultrapassar dez colaboradores. O aval ABONO-FECHA-0312-1025 registrava para depois da ACORDA F2. app/docs/PROMPTS.md:3411. Literal no CORTES [nao verificado].
+
+### Materialização da hora faltou
+
+3. **Defeito vivo.** O antigo trecho de `materializacao.py:879` está agora em app/chamados/services/materializacao.py:1008-1010. Hora carimbada retorna `aplicada`, mesmo sem batida.
+   - Resolver faltou cria a ausência aprovada e encerra o fio, sem plantar batida. Essa parte funciona. app/ponto/services/veredito_celula.py:646-657,691-697.
+   - O DP pode receber “Tudo validado e gravado”, e o modal mostra a resposta validada sem explicar a ausência de plantio. app/chamados/services/explicador.py:122-133, app/chamados/services/desenlace.py:62-82, app/templates/chamados/partials/modal_fio.html:222-261. O que a pessoa efetivamente viu [nao verificado].
+   - O rótulo errado não altera a folha. O cálculo usa os dias trabalhados, previstos e justificados. app/ponto/motor_calculo_v2.py:3042-3084.
+   - A O38 absorveu a classe geral, medida em 13/12: 361 perguntas, 88 colaboradores. A mensagem da escolha foi corrigida, mas o ramo de hora permanece. app/docs/BACKLOG.md:2554, app/docs/CORTES.md:1206, app/chamados/services/validacao.py:964-968.
+   - Recorte específico de faltou [nao medido]. Sonda mínima: hora respondida e carimbada, célula faltou, ausência de batida comprobatória, pessoas/dias/minutos por competência. O aviso existente comporta a cura. Teto eventual de uma volta, apenas na testemunha. RESPOSTAS-1-11-2411-0815 separou a obra em app/docs/PROMPTS.md:2868; literal no CORTES e autorização específica [nao verificado]. **FECHAR a entrada atual por falta de medida do recorte.**
+
+### Ponta e E1
+
+4. **PONTA (2).** Vivo: evento baixado pode impedir nova recusa mesmo após subida do limite. [nao medido]. Sonda: dias que ganharam elegibilidade após alteração do cadastro. Cruza motor novo em app/ponto/services/ponta_pequena.py:89-105 e app/ponto/services/vigia_de_hora.py:109-124. FECHAR.
+5. **PONTA (4).** Vivo: rc 2 pode ser transitório e atrasar o vigia seguinte. [nao medido]. Sonda: alarmes que desaparecem após baixa do evento. app/ponto/management/commands/recusar_ponta_pequena.py:66-77,123-125, app/config/crons.py:1736-1763. FECHAR.
+6. **PONTA (5).** Vivo: vigia exclui folgas; consumidor trata eventos existentes. [nao medido]. Sonda: folgas com batida e minutos elegíveis sem evento. Cruza motor novo em app/ponto/services/vigia_de_hora.py:23-31. app/chamados/reconciliador.py:1654-1665,1714-1718. FECHAR.
+7. **PONTA (6).** Vivo: trava sem `lock_timeout` local; consumidor conserva pendência em falha. [nao medido]. Sonda: esperas e grupos interrompidos. app/ponto/portas/he.py:380-404, app/chamados/reconciliador.py:1714-1740. FECHAR.
+8. **PONTA (7).** Textos continuam imprecisos, comportamento correto. app/ponto/services/ponta_pequena.py:12, app/ponto/tests/test_ponta_pequena_prazo_evento.py:258-260. FECHAR.
+   - LIBERA-B3-PONTA enviou 2 e 4–6 à fila em 25/11. A medida de 3.037 para zero reemissões em 43 ciclos pertence ao item 1 pousado. app/docs/PROMPTS.md:2935, app/docs/RELATO.md:18351-18352. Literal no CORTES [nao verificado]. Teto zero para as cinco entradas.
+9. **E1 (3).** Vivo: leitores nus, aproximadamente 30 sítios em 08/11. A identidade já recusa FK divergente. Pessoas/dias [nao medido]. Sonda: divergências entre FKs e efeito no juiz. app/docs/BACKLOG.md:2611, app/chamados/models.py:4412-4422. Eventual catraca cruza PIRAMIDE em app/chamados/tests/test_e1_fila.py:78-101. FECHAR.
+10. **E1 (4).** O backfill já deriva o dia de um único instante; chamada posterior ainda omite a injeção. [nao medido]. Sonda: divergência na virada do dia. app/chamados/management/commands/backfill_veredito_lavrado.py:97-107. JA FAZ quanto ao achado original.
+11. **E1 (5).** O juiz já aceita instante e usa dia local. Resíduo tratado abaixo em E4A2. app/chamados/juizes.py:676-688,984-995. JA FAZ.
+12. **E1 (6).** Escritor retirado em 17/11, com zero reaberturas e zero Pautas DP. app/chamados/models.py:4165, app/docs/LEIS.md:139, app/docs/RELATO-ARQUIVO.md:45082. JA FAZ.
+   - E1-OPUS5-POUSA-OU-FILA condicionava reabertura a escrita indevida, dinheiro ou acervo medido. app/docs/PROMPTS.md:1994. Literal no CORTES [nao verificado]. Teto zero.
+
+### Protestos, FDS e leitores
+
+13. **B5-F4.** Vivo: impressão sem identidade da ausência; backfill troca FK sem relavrar. app/ponto/services/cartorio.py:504-519,592-594,1657-1685, app/ponto/portas/celula.py:2082-2100. A porta pelo dia já existe. [nao medido]. Sonda: cobertura, FK e protesto por dia. Cruza motor novo no cartório e PIRAMIDE em app/escala/tests/test_contract_sombra_celula_ausencia.py:29. O aval destina à B5 F4, sem tocar cartório/backfill agora. app/docs/PROMPTS.md:3279, app/docs/BACKLOG.md:2750. Literal no CORTES [nao verificado]. **FATIA DE B5 F4**, teto zero agora.
+14. **FDS (1).** Protestos lidos da lavra vigente, comportamento selado. app/folha/portas_retencao.py:115-129, app/folha/tests/test_retrato_porta_pelo_motivo.py:524-558. JA FAZ.
+15. **FDS (2).** Endereços estruturados; ID histórico de ausência tratado pela pessoa da linha. app/chamados/services/tarefa_do_dia.py:1228-1235, app/folha/portas_retencao.py:468-473. JA FAZ.
+16. **FDS (3).** Guarda de ausência presente. app/colaboradores/views.py:1130-1138, app/ponto/views.py:2096-2101. JA FAZ.
+   - FDS pousada em 29/11 e sucedida pela OS6. app/docs/BACKLOG.md:2408,2226,2445. [nao medido] nos três itens. Sondas: protesto versus porta, URL histórica versus atual, permissão versus oferta. Teto zero. Uma eventual reabertura dos dois primeiros cruzaria motor novo em `app/folha/portas_retencao.py`.
+17. **E4A2-RELÓGIO.** Cura parcial: `date.today()` saiu e `fio_vivo` propaga instante recebido. `_ja_perguntou` ainda chama sem instante. app/chamados/juizes.py:676-688,1734-1747, app/chamados/services/disputa_emissao.py:1611-1613. L-128, app/docs/LEIS.md:152. [nao medido]. Sonda na virada de dia/competência. FECHAR.
+18. **E4A2-LIMBO.** Vivo: contador ALVOS ainda lê motivos devidos, enquanto escritor e vigia de emissão respeitam Pauta DP. Alarme estrutural falso possível. app/chamados/management/commands/disparar_perguntas_competencia.py:117-126, app/chamados/services/fabrica_da_celula.py:216-247. L-092, app/docs/LEIS.md:127. [nao medido]. Sonda: ALVOS com limbo entregue e pauta existente. FECHAR.
+19. **FICHA.** Vivo: juiz correto alimentado sem célula, contrariando o carimbo O69. app/colaboradores/services/ficha.py:124-129, app/escala/alimentacao.py:248-267. O teto de 90 subiu para 92 em 23/11. app/core/tests/test_selo_performance.py:146-153. Divergência em pessoas [nao medido]. Sonda: vínculo mostrado versus geradora de hoje. A PILULA mexe na ficha visual, mas arquivo comum com a cura de alimentação [nao verificado]. app/docs/CORTES.md:5027-5033. FECHAR.
+20. **O169.** Fecho por lastro já funciona. O contador ainda deixa sem número próprio o encerrado sem dia, célula ou insumos. app/ponto/services/cluster_espurio.py:27-32,116-129. L-125, app/docs/LEIS.md:148. [nao medido]. Sonda: universo encerrado por reconciliar, separado pelos três motivos. Cruza motor novo no próprio `app/ponto/services/cluster_espurio.py`. FECHAR.
+
+Teto zero para os itens 17–20. Nenhuma saída proposta exige tocar motor v2, gravado exportado, escala, vínculo ou migration. Essas intervenções exigiriam autorização, conforme CLAUDE.md:193-196. Demais coincidências de arquivos com as guardadas [nao verificado].
+
+### Fecho
+
+| Linha do BACKLOG | Item | Saída | Motivo | Arquivo:linha |
+|---|---|---|---|---|
+| RAIZ-DA-DISPUTA | 1 | ESPERA PALAVRA | Liberação específica pendente | app/docs/BACKLOG.md:2171 |
+| RAIZ-DA-DISPUTA | 2 | LISTA AO DP | Nove pessoas, nenhuma exportada | app/docs/BACKLOG.md:2951 |
+| MATERIALIZACAO | Hora faltou | FECHAR | Defeito vivo, recorte sem medida | app/chamados/services/materializacao.py:1008 |
+| PONTA | 2 | FECHAR | Alcance desconhecido | app/ponto/services/vigia_de_hora.py:109 |
+| PONTA | 4 | FECHAR | Alarme transitório sem caso medido | app/ponto/management/commands/recusar_ponta_pequena.py:75 |
+| PONTA | 5 | FECHAR | Folga sem evento não medida | app/ponto/services/vigia_de_hora.py:23 |
+| PONTA | 6 | FECHAR | Bloqueio sem dano medido | app/ponto/portas/he.py:380 |
+| PONTA | 7 | FECHAR | Divergência textual | app/ponto/services/ponta_pequena.py:12 |
+| E1 | V2-3 | FECHAR | Identidade protegida na origem | app/chamados/models.py:4412 |
+| E1 | V2-4 | JA FAZ | Dia derivado do instante | app/chamados/management/commands/backfill_veredito_lavrado.py:98 |
+| E1 | V2-5 | JA FAZ | Juiz aceita relógio injetado | app/chamados/juizes.py:984 |
+| E1 | V2-6 | JA FAZ | Escritor retirado | app/chamados/models.py:4165 |
+| B5-F4 | Dona | FATIA DE B5 F4 | Porta existente, identidade na dona | app/docs/BACKLOG.md:2750 |
+| FDS | 1 | JA FAZ | Lê protesto lavrado | app/folha/portas_retencao.py:115 |
+| FDS | 2 | JA FAZ | Destino estruturado | app/folha/portas_retencao.py:468 |
+| FDS | 3 | JA FAZ | Permissão presente | app/colaboradores/views.py:1130 |
+| E4A2-RELÓGIO | 1 | FECHAR | Resíduo sem dano medido | app/chamados/services/disputa_emissao.py:1612 |
+| E4A2-LIMBO | 1 | FECHAR | Alarme possível sem caso medido | app/chamados/management/commands/disparar_perguntas_competencia.py:117 |
+| FICHA | 1 | FECHAR | Divergência sem medida atual | app/colaboradores/services/ficha.py:129 |
+| O169 | 1 | FECHAR | Contador incompleto sem dano medido | app/ponto/services/cluster_espurio.py:128 |
+
+**Nenhuma obra independente abre.** Não há pedido de construtor nesta entrada. CLAUDE.md:255-283.
 
 ## 01/01 07:28 · sessao 4d5098c7e483 · - · - · origem=Ronald (tmux)
 
@@ -488,31 +572,4 @@ RESUMO: bloqueia 2 | fila 3 | proximo: devolver ao construtor | onde: app/core/a
 2. Registrar o clique de importação de feriados em obra própria. app/core/views_config.py:147.
 3. Conferir a mensagem efetiva do commit, indisponível na cópia. [nao verificado]. [nao verificado]
 
-## 01/01 06:40 · sessao d826d96d8ea9 · TROCA-POSTO-FILA-2 · construtor · origem=Code
-
-RESUMO: achado | proximo: certificar RED e mutantes na sessão | onde: app/colaboradores/services/vinculo.py:1276
-
-- **T-1** — Filtro `modelo='EscalaColaborador'` acrescentado, aproveitando o índice composto existente. `app/colaboradores/services/vinculo.py:1276`, `app/core/models.py:378`.
-- **T-2** — Teste com trilha de outro modelo, PK menor, duas trocas e conferência da chave final no vínculo e na trilha. `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:210`.
-
-**Teto conferido**
-
-| Arquivo | Entradas | Teto |
-|---|---:|---:|
-| `vinculo.py:1276` | 1 | 3 |
-| `test_troca_de_posto_leva_a_escala.py:210` | 19 | 20 |
-
-Sintaxe válida, `git diff --check` limpo e maior linha acrescentada com 132 colunas.
-
-**Dois defeitos para plantar**
-
-1. Em `vinculo.py:1276`, trocar `modelo='EscalaColaborador', objeto_id=ec.pk` por `objeto_id=ec.pk`. A trilha alheia vence pelo PK.
-2. Em `vinculo.py:1278`, trocar `primeira.valor_antes['trabalha_em_feriado']` por `primeira.valor_depois['trabalha_em_feriado']`. A segunda troca herda `True` indevidamente.
-
-Ambos devem derrubar `test_troca_repetida_herda_chave_da_trilha_do_proprio_modelo`, na asserção da linha 225.
-
-**Sem prova** — RED executado, verde, morte dos mutantes e desempenho real da consulta [nao verificado]. [nao verificado]
-
-Diff entregue na cópia, sem commit. [nao verificado]
-
-_2810 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2811 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
