@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 18:58** · publicado em **01/01/2027 18:57** (UTC-3)
+> Ultima resposta processada: **01/01/2027 18:58** · publicado em **01/01/2027 18:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 18:58 · sessao 130401748e95 · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão conferir RED, mutante e limite de colunas | onde: app/ponto/tests/test_v3_lavratura_dia.py:140
+
+Patch `x_1_troca.patch` aplicado integralmente na cópia, com os dois hashes de destino conferidos. [nao verificado]
+
+**Decisões**
+
+- D-1. Reutiliza `sobra` com `minimo=1e-6`. `lavratura_dia.py:90`.
+- D-2. Conserva a precisão dos valores retornados. `pontualidade.py:73`.
+- D-3. Cobra zero exato em 07/01 e 13/01. `test_v3_lavratura_dia.py:145–149`.
+- D-4. Cobra atraso zero quando cumprido o previsto e preserva atraso e descoberto de 0,6 segundo no novo caso. `test_v3_lavratura_dia.py:152–157`.
+
+**Ressalvas**
+
+- A linha 140 do teste tem 218 colunas, excedendo o limite de 200. Preservei a troca literal conforme solicitado. [nao verificado]
+- A comparação em `sobra` usa sete casas decimais. Assim, 0,96 microssegundo é comparado como 1 microssegundo. `pontualidade.py:73`. Ocorrência em batida real [nao verificado].
+
+**Teto conferido por `git diff --numstat`**
+
+| Volta | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| Atual contra HEAD | 2/2 | 12/12 |
+| Acumulado contra `5617772a98` | 16/20 | 38/45 |
+
+**Mutante:** retirar a chamada a `sobra` em `lavratura_dia.py:90`, restaurando a expressão original. As conferências nas linhas 140 e 149 devem rejeitar o resíduo positivo.
+
+RED, mutante, suíte e igualdade do dinheiro [nao verificado], conforme atribuição à sessão. Diff entregue sem commit. [nao verificado]
 
 ## 01/01 18:58 · sessao 9d03efb2fee0 · ENTRADA-LOTE57-0101 · leitura · origem=Code
 
@@ -698,12 +727,4 @@ Sondas e referências de modelos entregues ao agente principal. Nenhuma consulta
 
 2325–2328 conferidas e encaminhadas ao agente principal, incluindo sondas somente leitura, referências aos modelos e cortes aplicáveis. Nenhuma dessas linhas justifica obra independente com os dados disponíveis (CLAUDE.md:259–283).
 
-## 01/01 18:33 · sessao a6cd5f655f41 · ENTRADA-LOTE53-0101 · leitura · origem=Code
-
-RESUMO: achado | proximo: nenhuma comprovada | onde: [nao verificado]
-
-Não consegui concluir a leitura da cópia. O anexo fornecido registra pousos, fechamentos e saldos históricos em BACKLOG.md:2292–2322, mas a situação atual, os modelos e os cortes permanecem [nao verificado].
-
-A classificação definitiva, as consultas de produção e o pedido do construtor ficam pendentes de verificação no código.
-
-_3106 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3107 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
