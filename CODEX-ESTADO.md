@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 06:21** · publicado em **01/01/2027 06:21** (UTC-3)
+> Ultima resposta processada: **01/01/2027 06:22** · publicado em **01/01/2027 06:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 06:22 · sessao a4a5850fc046 · - · - · origem=Ronald (tmux)
+
+- `lancar_ausencia` (admin) e `submeter_ausencia` (colaborador) enviam multipart. `app/ponto/urls.py:58,71`, `app/templates/ponto/lancar_ausencia.html:12`, `app/templates/ponto/submeter_ausencia.html:16,52`.
+- `/api/ausencias/` tem contrato multipart com `documento` arquivo. Formato efetivamente usado pelo aplicativo [nao verificado]. `app/docs/HANDOFF.md:86-95`, `app/api/views.py:1722-1725`.
+- `/api/ausencias/<id>/documento/` recebe arquivo multipart do site. Em recusa, mostra “Nao consegui enviar. Tente de novo.” `app/templates/chamados/partials/_card_atendimento.html:72`.
+- PWA envia `foto` como arquivo multipart em `/api/ponto/bater/`, inclusive na sincronização, uma batida por pedido. JPEG qualidade 0,7, sem teto comprovado em bytes. `app/static/pwa.js:153-173`, `app/templates/ponto/bater_ponto_v2.html:313-320,389-396`.
+- Selfie do onboarding envia `foto_b64` como campo multipart, lido diretamente por Django. Já sujeito ao limite. `app/templates/core/onboarding.html:218-246`, `app/core/views.py:1070`.
+- Listas de ausências do site são JSON em views Django diretas. `app/templates/ponto/ausencias.html:258-261,303-319`, `app/ponto/views.py:2412,2467,2506`.
+- JSON do site enviado ao DRF encontrado para diagnóstico de câmera contém apenas erro, modo e user-agent. `app/templates/ponto/bater_ponto.html:372-376`.
+- Código-fonte nativo do aplicativo, compressão e mensagens exibidas pelo aplicativo [nao verificado]. A foto do APK tem POST separado conforme `app/api/views.py:463-465`.
+
+## 01/01 06:22 · sessao 6df3f0670608 · - · - · origem=Ronald (tmux)
+
+`app/api/views.py` não contém porta que receba foto, documento ou lista grande por JSON/formulário simples. As fotos e documentos são lidos de `request.FILES` (449, 849, 1789, 3101). O Android usa multipart para ausência conforme o relato histórico `app/docs/APP-ATESTADO.md:105-119`. Implementação Android atual [nao verificado].
+
+- Assinatura do APK em bater ponto e ping é criptográfica RSA/EC P-256 (148-196, 490-499, 2297-2314). Ping corta apenas a cópia persistida a 64 caracteres. Tamanho enviado [nao verificado].
+- Pareamento recebe `public_key`, sem limite explícito de entrada (2713-2726, `app/colaboradores/services/aparelho.py:16-36`). Tamanho real [nao verificado].
+- Textos potencialmente grandes do app: conteúdo do chamado (987-994), descrição de chamado (2101-2150), justificativa (1967-1987), resposta livre (2622-2632), motivos de regularização (2827-2855). Tamanhos enviados e mensagem exibida [nao verificado].
+- Se ausência chegar via JSON/form acima do teto, retorna 413 `documento_grande` com instrução para enviar foto menor (1741-1746). Nas demais portas, mensagem da recusa [nao verificado]. `api_diag_cam` captura exceção de parse e responde `logged` mesmo assim (2655-2667).
+- O middleware que acrescenta texto às recusas só atua sobre respostas JSON (`app/core/middleware.py:47-74`).
 
 ## 01/01 06:21 · sessao b6aa768d3d97 · - · - · origem=Ronald (tmux)
 
@@ -1400,48 +1421,4 @@ Destaques:
 
 Testes conferidos por leitura. Execução nesta cópia [nao verificado]. [nao verificado]
 
-## 01/01 04:01 · sessao 571ba970e775 · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 8 | proximo: guardar com AVISO | onde: app/templates/core/_drawer_generico.html:77
-
-**Bloqueios**
-
-1. **Supervisores perde o foco na abertura.** A chamada imediata a `titulo.focus()` acontece antes de o observador liberar a gaveta. O retorno do GET corrige o foco, mas, se houver erro, essa correção não acontece. `app/templates/core/partials/_supervisores_script.html:584-586`, `app/templates/core/_drawer_generico.html:49-58,211-217`.
-2. **A foto pode esconder uma gravação pelo teclado.** Agora ela cobre Aprovar e Rejeitar, mas não retira esses botões do teclado. A pessoa pode chegar a eles com Shift+Tab e confirmar com Enter enquanto vê a foto. Reprodução no navegador [nao verificado]. `app/templates/core/_drawer_generico.html:77-90,213`, `app/templates/ponto/partials/painel_ausencia.html:29-46,262`.
-
-**Conferência**
-
-- **Censo:** quatro escritores abrem pelo `style.display = 'block'`. Todos acompanhados pelo observador. `app/templates/core/_drawer_generico.html:21`, `app/static/js/geo-colab-map.js:37`, `app/templates/chamados/fio_colaborador.html:314`, `app/templates/chamados/painel_gestao.html:533`.
-- Fechamento comum pelo X, fundo e Esc. Ambas as cascas incluem a moldura com o fundo. Não encontrei outra porta que altere sua visibilidade. `app/templates/core/_drawer_generico.html:3-7,96-117`, `app/templates/base.html:406`, `app/templates/base_app.html:154`.
-- **Ordem:** Ausência, Quem usa, Contas e Arquivados focam depois da promessa de abertura. Supervisores é a exceção imediata do bloqueio 1. `app/templates/core/_drawer_generico.html:27-49`, `app/templates/escala/tipos_lista.html:105-113`, `app/templates/core/config/contas_setores.html:151,220`, `app/templates/chamados/painel_gestao.html:357`.
-- Devolução externa de foco preservada em Ausência, Supervisores, Quem usa, Contas, Vincular, Central e Gestão da Folha. `app/templates/core/_drawer_generico.html:106`, `app/templates/core/partials/_supervisores_script.html:722-728`, `app/templates/escala/tipos_lista.html:122`, `app/templates/core/config/contas_setores.html:256`, `app/templates/colaboradores/vincular.html:148`, `app/templates/chamados/painel_gestao.html:361`, `app/templates/folha/gestao.html:58-61`.
-- **Moldura:** inicialização explícita; conteúdo vazio ou substituído continua sujeito ao `inert` do pai. HTML pronto passa pela promessa, depois da liberação. `app/templates/core/_drawer_generico.html:9,27-42,211-217`.
-- **Fundo:** a regra incide somente na gaveta. O teclado externo continua permitido, inclusive com o fundo escuro. Supervisores e Vincular mantêm suas guardas próprias. `app/templates/core/_drawer_generico.html:213`, `app/templates/core/partials/_supervisores_script.html:632-645`, `app/templates/colaboradores/vincular.html:111,141`.
-- **Foto:** fundo 10998, gaveta e foto 10999, foto inserida depois. Avisos 99999 e confirmação 100000 permanecem acima. `app/templates/core/_drawer_generico.html:3-4,77-85`, `app/templates/core/_dialogo.html:23,113`.
-- O mesmo componente serve a ausência aberta por outras telas. Esc fecha a foto primeiro, depois a gaveta, numa página recém-carregada. `app/templates/folha/_retrato_o_que_fazer.html:78`, `app/templates/core/_drawer_generico.html:110-117`.
-- **Testes:** teclas e mouse reais pelo DevTools, nas duas cascas. Conferem foco, zero POST e registros iguais no banco de teste. `app/core/tests/test_smoke_supervisao_campo.py:143-147`, `app/ponto/tests/test_smoke_gaveta_ausencia.py:43-69,165-178`.
-- Nenhum dos 24 defeitos plantados escapou, incluindo os cinco desta volta. Todas as `cura_*` ficaram verdes após a repetição indicada. `x_6_placar.txt:18-44`.
-- **Teto:** 8 adições de produto e 45 de teste, conforme o patch e o construtor. No limite. `x_4_construtor.md:40-41`. Conferência por Git [nao verificado]. [nao verificado]
-- **Proibido:** a volta não altera formulários, perguntas, migrations, código de produto de Ponto/Folha, motor ou configuração de imagem. Não apaga testes, acrescenta `noqa`, `type: ignore` ou importação dentro de função. `x_1_volta.patch`, `app/ponto/tests/test_smoke_gaveta_ausencia.py:2-18,132-178`. Quantidade histórica de voltas e atos em produção [nao verificado].
-
-**Fila (8)**
-
-1. Retorno de foco à linha externa quando a ausência abre de dentro da ficha, já aceito. `app/templates/core/_drawer_generico.html:16,106`.
-2. Navegadores da portaria e leitor de tela [nao verificado]. Sem suporte a `inert`, Tab ainda pode entrar. Sem `MutationObserver`, a moldura pode ficar presa após abrir. `app/templates/core/_drawer_generico.html:213-217`.
-3. Volta pelo histórico HTMX pode reinstalar ouvintes de Esc, permitindo fechar foto e gaveta no mesmo evento. Defeito anterior. Reprodução [nao verificado]. `app/static/js/htmx-1.9.10.min.js:1`, `app/templates/core/_drawer_generico.html:110-117`.
-4. Com confirmação e foto abertas, os dois ouvintes podem fechar ambas no mesmo Esc. Comportamento anterior. `app/templates/core/_dialogo.html:160-162`, `app/templates/core/_drawer_generico.html:110-117`.
-5. Prova real das duas portas diretas de mapa e do Google Maps sem simulador [nao verificado]. `app/ponto/tests/test_smoke_gaveta_ausencia.py:54-64`.
-6. O teste acrescenta botões vazios externos e verifica que Enter fica fora, sem identificar o alvo nem medir o intervalo após fechar. Os mutantes confirmam que a prova morde. `app/ponto/tests/test_smoke_gaveta_ausencia.py:44-52`, `x_6_placar.txt:37-41`.
-7. Execução do RED anterior à cura, em ordem cronológica [nao verificado].
-8. Intermitência de `cura_w3`: vermelho uma vez, verde isoladamente. Causa atribuída ao prazo do navegador no dado fornecido. `x_6_placar.txt:14,43-44`. [nao verificado]
-
-## 01/01 04:00 · sessao 39219918d3cd · - · - · origem=Ronald (tmux)
-
-- Testes com cobranças a alterar: `app/colaboradores/tests/test_lista_no_modelo.py:26`, `app/ponto/tests/test_smoke_gaveta_ausencia.py:107-108`, `app/core/tests/test_smoke_drawer_resposta_atrasada.py:167`, `app/folha/tests/test_smoke_gestao_folha.py:481,888`. Preservar as verificações de identidade, endereços, abertura única e isolamento da próxima gaveta.
-- Cena reutilizável: `app/chamados/tests/test_resolver.py:35-64`, com relógio e matriz de `app/colaboradores/tests/test_lista_no_modelo.py:60-87`. Usar `NavegadorComPortas`, CDP real e fixture Folha de `app/ponto/tests/test_smoke_gaveta_ausencia.py:147-167`.
-- Benefícios e a linha inicial de Postos já são controles exclusivos de clique (`app/templates/colaboradores/_tabela_beneficios.html:24,37`, `app/templates/colaboradores/partials/_postos_tabela.html:14`). O botão Abrir da equipe é nativo (`painel_posto.html:61`). O caso de origem pela lista permite prova integral por teclado. As quatro portas permitem prova por mouse e teclado dentro da ficha.
-- Consultas devem ser medidas antes da mudança, por cenário, mediante `CaptureQueriesContext`, conforme precedente em `app/chamados/tests/test_resolver.py:606-617`. A Folha consulta dados adicionais legitimamente (`app/colaboradores/views.py:1217-1232`). Quantidade concreta [nao verificado].
-- A transição de foco e fechamento dependem de `app/templates/core/_drawer_generico.html:211-217`. Preservar `inert` e testar Tab/Esc após cada fechamento.
-- O aval está registrado em `app/docs/CORTES.md:5016-5044`. A volta adicional da gaveta da ausência em `:4933` tem escopo de dois casos, e a decisão posterior do Ronald sobre a aparência [nao verificado].
-
-_2781 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2783 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
