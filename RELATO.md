@@ -33099,3 +33099,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 15:34 colhido O280 r_js/r.rc (15:33 rc=1): sonda da junção: a fatia 8 mudou dois valores que a 10 lê; conserto e casos ajustados, prova completa em r_jz.
 - 15:35 superado ESMERIL-DA-FABRICA r_receita3/r.rc (15:35 rc=1): larguei com nohup, que faz o caso do sinal HUP do selo falhar; o varredor deu zero; refeita em r_receita3b sem nohup.
 - 15:35 colhido AEJ-GERADOR r_livro3c/r.rc (15:31 rc=0): o livro passou inteiro, com 28 de 28 defeitos pegos; a leitura do Codex (verif_livro4) abriu.
+- 15:37 colhido AEJ-GERADOR verif_livro4/r.rc (15:35 rc=0): bloqueia 3 (a confirmação aos cinco minutos, a hora colhida antes do corpo, e o zero em duas escritas), fila 11. LAÇO despachado antes da última volta.
+- 15:37 DESPACHO AEJ-GERADOR: laco_livro, o rito do laço -> Codex
+- 15:37 colhido DESCARTADAS-SEM-LEITOR verif_atraso2/r.rc (15:35 rc=0): verde, fila 4; a contagem do vigia está pronta para o comboio.
+- 15:38 colhido ESMERIL-DA-FABRICA r_receita3b/r.rc (15:38 rc=0): os dois selos verdes na cópia do commit, e com a linha de antes de volta o selo de apagar acende; leitura final no opus aberta.

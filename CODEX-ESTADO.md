@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 15:37** · publicado em **01/01/2027 15:37** (UTC-3)
+> Ultima resposta processada: **01/01/2027 15:37** · publicado em **01/01/2027 15:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 15:37 · sessao 5200a8941f7d · - · - · origem=Ronald (tmux)
+
+- O94 **FECHAR**. Turno realmente aberto sem par fechado vale zero. Pares fechados são creditados, mantendo a pendência. Caso posterior col349, 07/10, 07:02–12:59, retorno às 13:53, 357 minutos. `app/ponto/motor_calculo_v2.py:2952-3032`, `app/docs/LEIS.md:122`, `app/docs/CORTES.md:1094`.
+- O83A **LISTA AO DP**. Cadastro inexistente, 4 pessoas e 217,7 h em 27/09. `app/folha/export.py:1139-1173`. O83B/C/D **JA FAZ**, com resíduos da atribuição civil em `app/ponto/services/fechamento.py:1049-1096` pertencentes à DIA/O280. A tela usa o mesmo fatiamento da folha em `app/ponto/services/espelho.py:1140-1180`. D tem selos de col904 e col85 em `app/ponto/tests/test_o68b_papel_da_ata_no_motor.py:105-120,349-374`.
+- O81 **JA FAZ**. Queda de 96 para zero entre 205 em 28/09, sem alteração numérica. `app/ponto/services/espelho.py:518,549-611`, `app/folha/porta_export.py:570`.
+- O194 **ESPERA PALAVRA**. A cura do encerramento não abrange a impressão do dia corrente antes de fechar a janela prevista. `app/ponto/services/cartorio.py:1654-1664,1680-1685,2477-2484`, `app/ponto/turnos.py:2208-2225`. Sonda pelo cartório em leitura, verificando `FATO_SEM_PREVISAO` nos códigos reais do julgamento. Teto sugerido de uma volta, condicionado à dona do juiz e ao impacto atual [nao medido].
+- O195 **JA FAZ** pela forma histórica. Envelope de jornada e selos em `app/ponto/turnos.py:255-332,1256-1307`, `app/ponto/tests/test_o195_dia_do_turno_por_envelope.py:52-107`. R25 é resíduo absorvido pela DIA, com O280 no leitor.
+- O209 **FECHAR** o ato aplicado em outubro. A ata nova nasce pelo realizado do juiz, mas a impressão ainda pode manter projeções antigas após mudança de código. `app/escala/utils.py:2230-2249`, `app/ponto/services/cartorio.py:504-545,1663-1685`. Incidência atual [nao verificado].
+- O210 **FATIA DE FOLHA-ESTRATIFICA**, já absorvida e arquivada. `app/docs/CORTES.md:1045`. Mensal em leitura comparável pelo escritor real `app/ponto/services/fechamento.py:654-680,1390-1396`. Trio diário comparável pelo mesmo mapa em `app/ponto/services/dia_pago.py:386-422`.
+
+Sondas e referências detalhadas encaminhadas ao agente principal. Nenhuma escrita ou execução de suíte. [nao verificado]
 
 ## 01/01 15:37 · sessao cad0c8000269 · - · - · origem=Ronald (tmux)
 
@@ -741,15 +753,4 @@ O turno aberto produz rubricas noturnas indeterminadas, que a semana exclui do s
 
 Vale o corte temporal da 10, preservado na junção e coerente com o último aval. O teste que exigia marcas posteriores a `agora` precisa acompanhar essa decisão. `x_6_juncao.md:19; x_1_aval.txt:5`. [nao verificado]
 
-## 01/01 15:18 · sessao 8cc4cf531d5b · - · - · origem=Ronald (tmux)
-
-- **COL309-09 — LISTA AO DP/admin.** Espera quatro decisões lavradas. Em 30/10 às 14h, o cálculo mudaria 181,93→178,06 horas trabalhadas, DSR perdido 0→5 e saldo 0→−29,57, com zero linhas no TXT. Há guarda específica da competência 09. Estado das decisões hoje [nao verificado]. `app/docs/RELATO-ARQUIVO.md:48814`, `app/docs/PROMPTS.md:1679`, `app/ponto/services/fechamento.py:40`.
-- **O210 — FECHAR entrada independente.** Absorvida pelo FOLHA-ESTRATIFICA em 18/12. Os registros de col417/931 divergiam em ambas as árvores em 27/10 às 17h. A competência 10 ficou expressamente fora da regravação de dezembro, paga manualmente. A saída é estratificação e lista ao DP conforme causa, sem construção própria. `app/docs/BACKLOG.md:1683`, `app/docs/RELATO-ARQUIVO.md:49391`, `app/docs/CORTES.md:1045`, `app/docs/CORTES.md:1528`.
-- **O239 — FECHAR diagnóstico; LISTA AO DP se houver diferença.** Duas escritas históricas comprovadas, origem desconhecida. A guarda atual protege a 09. L-113 prevalece fora da guarda. Qualquer intervenção na 09 exige `!`. `app/docs/BACKLOG.md:1397`, `app/docs/LEIS.md:161`, `app/ponto/services/fechamento.py:1956`.
-- **O39 (1) — ESPERA PALAVRA.** Botão e trilha básica existem, sem motivo obrigatório ou fotografias antes/depois. O corte de 27/12 os deixou expressamente registrados. Autoriza completar a porta de reabertura com motivo e trilha antes/depois? `app/templates/folha/_gestao_pessoa.html:59`, `app/ponto/views.py:1483`, `app/docs/CORTES.md:3084`, `app/docs/BACKLOG.md:1504`.
-- **O39 (2) — JA FAZ aviso; LISTA AO DP.** K6 recusa antes do carimbo, apresenta motivo no cartão e preserva pergunta para DP. Reabrir uma linha não derruba guarda de competência, holerite ou tranca. `app/chamados/services/validacao.py:821`, `app/chamados/services/materializacao.py:915`, `app/templates/chamados/partials/_pergunta_card.html:49`, `app/ponto/services/fechamento.py:2080`.
-- **O58 registro — JA FAZ. Hash — ESPERA PALAVRA após parecer jurídico.** Avulso, lote e rescisão gravam registro com período, autor e PDF recuperável; hash deliberadamente nulo. Histórico de 26/09: 1.709/1.720 PDFs sem hash. `app/relatorios/services.py:101`, `app/relatorios/views.py:1160`, `app/folha/views_rescisao.py:366`, `app/docs/PROMPTS.md:152`.
-
-Sondas e referências completas encaminhadas ao agente principal.
-
-_2986 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2987 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
