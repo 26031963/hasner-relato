@@ -1,7 +1,16 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 18:23** · publicado em **01/01/2027 18:23** (UTC-3)
+> Ultima resposta processada: **01/01/2027 18:23** · publicado em **01/01/2027 18:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 18:23 · sessao 6733704ca6b3 · - · - · origem=Ronald (tmux)
+
+- **2187 — FECHAR.** Absorvida em 18/12 pelas quatro donas registradas. Nove selos vermelhos em 25/11 21h40, nenhum do lote. A contagem atual é [nao verificado]. Consulta de pessoas e dias inaplicável a selos de host. Teto zero. `app/docs/BACKLOG.md:2187,1552,2725`, `app/docs/CORTES.md:1094`.
+- **2233 — FATIA DE ORFAS-VOLTOU.** Produtor carimba UTC e publica 3735 órfãs às 11h, segundo a medida antiga. Falta projeção no ESTADO/RELATO, entrega explicitamente incluída no saldo da dona. Cruza PUBLICADOR-NUMA-PASSADA em `bin/relato.sh`. Proposta de uma volta de instrumento, pouso próprio pela L-105. `app/docs/BACKLOG.md:2233,2293,3472`, `app/chamados/management/commands/reconciliar_chamados.py:113,131`, `bin/gerar_estado.py:302`, `bin/relato.sh:50`, `app/docs/LEIS.md:133`.
+- **2241 — ESPERA !.** MAPA-TRAVAS concluída em 20/12 e ORDEM-CADASTRO-CELULA pousada em 23/12, desbloqueando P4. A origem ainda seleciona e decide antes da trava e grava vínculo/regenera. C2 ainda consulta encerramento antes da transação. Impacto de concorrência [nao medido]. Exige vínculo e pode recalcular dinheiro. Teto proposto uma volta, subordinada à medida. `app/docs/BACKLOG.md:2241-2243`, `app/docs/CORTES.md:1192`, `app/colaboradores/management/commands/sincronizar_feriado_admin.py:45-73`, `app/colaboradores/services/vinculo.py:977,1004-1027`, `app/chamados/services/acoes_chamado.py:154-174`.
+- **2229(1) — ESPERA PALAVRA pelo legado.** 42148 tem RED na árvore, fixture 30/11, E 07h, S 19h, emissão 19h20, sincronização 19h45. 36403 legado sem marco nomeado saiu da OS6. A geometria da entrada fechada basta para encerrar a cobrança legada mesmo com outro marco real faltante no dia? O caso de múltiplos turnos sem entrada declarada também espera decisão. `app/ponto/tests/test_os6_turno_aberto_saida.py:104,131,554`, `app/docs/RELATO.md:17801-17805`, `app/ponto/services/cartorio.py:1819`.
+- **2229(2) — ESPERA !.** Os 160 registros com S não retratada são medida antiga, número de pessoas distintas desconhecido. DESTRAVA exige reversão, SO_FOTO e prova de frota. ORDEM-RESTAURA registrou sem vez até homologação de 11/12. Apply posterior [nao verificado]. Teto zero voltas de código. `app/docs/BACKLOG.md:2229`, `app/docs/PROMPTS.md:3397,3650`, `app/docs/LEIS.md:160`. Literal desses dois cortes em CORTES [nao verificado].
+- **2229(3) — FECHAR.** Amostra de dez consta como realizada em `app/docs/RELATO.md:17694`, sem log bruto, resultado atual [nao verificado]. Sondas de exposição, classificação pelos juízes reais e campos dos modelos foram encaminhadas ao agente principal.
 
 ## 01/01 18:23 · sessao a09cb3eedb73 · O280 · leitura · origem=Code
 
@@ -862,20 +871,4 @@ Medido por `git diff --numstat HEAD~1`, incluindo a migration.
 
 A troca acrescentou 20 linhas de produto e 64 de teste. Maior linha introduzida, 224 caracteres. Diff entregue na cópia, sem commit. [nao verificado]
 
-## 01/01 17:52 · sessao f86b4998d905 · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: verde | proximo: sessão executar suíte e mutantes | onde: app/chamados/tests/test_chamado_no_modelo.py:40
-
-- Anexo aplicado integralmente. Nenhuma discordância. [nao verificado]
-- Hash do arquivo resultante idêntico ao anexo (`2b3a5b9470`).
-- Teto cumprido: produto +0, teste +9, arquivo com 138 linhas. [nao verificado]
-- Todas as conferências preservadas (`app/chamados/tests/test_chamado_no_modelo.py:65` e `:81`).
-
-Mutantes propostos para a certificação:
-
-- Usar o mês civil em `espelho_mes` (`app/chamados/services/acoes_chamado.py:575`).
-- Forçar `todas_validadas = False` (`app/chamados/services/acoes_chamado.py:554`).
-
-Diff sem commit. Suíte, RED e morte dos mutantes [nao verificado]. [nao verificado]
-
-_3080 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3081 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
