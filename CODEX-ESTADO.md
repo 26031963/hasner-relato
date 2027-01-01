@@ -1,7 +1,61 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 20:38** · publicado em **01/01/2027 20:38** (UTC-3)
+> Ultima resposta processada: **01/01/2027 20:39** · publicado em **01/01/2027 20:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 20:39 · sessao 8b9650abb8b1 · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 5 | fila 7 | proximo: corrigir a composição das extras e a contagem dos repousos | onde: app/ponto/calculador/ajustes_semanais.py:141
+
+## Bloqueios
+
+1. **D-5 — Espera subestimada.** Semana antiga de 6x1, cinco dias previstos de 528 min e sábado de 60, limite 2.640. Segunda com 120 extras pendentes, sexta com decisão negativa e sábado pendente. Excedente semanal 180. Os últimos 60 esperam e os 120 anteriores são recusados. O motor responde `max(120,60)/6 = 20`. Autorizando as pendências, entram 120 diários mais 60 semanais, dando **30**. A sexta cumpriu exatamente o previsto. `ajustes_semanais.py:94-105,144,156`.
+2. **D-5 — Espera noturna superestimada.** Cinco dias de 504 min, sexta prevista até 22h, saída às 23h pendente. A diária espera 60 min de relógio, a semanal espera 68,571 min legais. Reflexo pendente publicado de 11,429. Autorizando, a cota diária vale 60 e elimina todo o excedente semanal. Reflexo efetivo **10**. `he_diaria.py:120-152`, `noturno.py:77`, `ajustes_semanais.py:28-39,144`. [nao verificado]
+3. **D-5 — Folga pendente apaga extra comum autorizada.** Cinco dias de 528 min, sábado de folga trabalhada com 120 pendentes. Excedente 240, sendo 120 autorizados na sexta e 120 pendentes no sábado. O motor publica base zero e espera 20. Deveria publicar base 120, reflexo 20 e espera zero. `ajustes_semanais.py:118-144`.
+4. **D-4 — Folga mensal coincidente com feriado desaparece.** 6x1, domingo registrado em `FolgaDia`, feriado nesse domingo, seis dias trabalhados e base 120. Esperado 120/6 = **20**. O template sem folga semanal fixa responde `True`; o multiplicador fica zero. `ajustes_semanais.py:153-156`, `escala/models.py:1094-1108,1524-1536,1598-1606`.
+5. **D-4 — Repouso anterior à admissão entra na conta.** Vínculo desde segunda, admissão quarta, folgas segunda e domingo, quatro dias trabalhados e base 120. Esperado 120/4 = **30**; publicado 120×2/4 = **60**. O comando filtra a admissão na lavratura, mas entrega o cadastro inteiro ao descanso. `diff_calculador.py:95,106,116`, `ajustes_semanais.py:153`, `escala/alimentacao.py:221-234`, `colaboradores/services/vinculo.py:75-98`.
+
+## Contrato, decisão por decisão
+
+- **D-1 — Cumpre.** Nove campos, uma resposta por semana, competência herdada. Teste repete a chamada com mapas invertidos. `ajustes_semanais.py:16,129,162-163`, `test_v3_ajustes_semanais.py:54-59`. [nao verificado]
+- **D-2 — Cumpre.** Cadastro do domingo determina a fórmula. Sem cadastro, resultado nulo. Teste com `repousos=None`. `ajustes_semanais.py:137-146`, `test_v3_ajustes_semanais.py:216`. [nao verificado]
+- **D-3 — Cumpre.** Caso de origem, terça com 120 extras, 120/6 = 20. `ajustes_semanais.py:149,156`, `test_v3_ajustes_semanais.py:203-204`.
+- **D-4 — Bloqueios 4 e 5.** Gabaritos existentes corretos: 120×2/5 = 48; abono integral, 120×2/4 = 60. `test_v3_ajustes_semanais.py:205,211-212`.
+- **D-5 — Bloqueios 1 a 3.** Gabarito simples correto: 60 diários + 120 semanais = 180; reflexo 30. `test_v3_ajustes_semanais.py:222`.
+- **D-6 — Cumpre.** Falta na quinta, suspensão ou duas faltas: uma perda, base 120, reflexo zero. Atraso de seis minutos conserva. `ajustes_semanais.py:135-147`, `test_v3_ajustes_semanais.py:206-210`.
+- **D-7 — Cumpre nos casos cobertos.** Sumiço e turno aberto conservam a base conhecida de 120, descanso e reflexo nulos. Falta decidida prevalece. `ajustes_semanais.py:145-148`, `test_v3_ajustes_semanais.py:210,214-216`.
+- **D-8 — Cumpre para SDF e ciclo puro.** Ambos devolvem todos os valores nulos. Ciclo misto mantém a causa própria. `ajustes_semanais.py:19-24,132-134`, `test_v3_ajustes_semanais.py:146,229-230`.
+- **D-9 — Cumpre nos gabaritos.** Horista: 2.400/6 = 400; (2.700−180)/6 = 420. Um repouso ou vínculo misto deixa o horista nulo. `ajustes_semanais.py:157-161`, `test_v3_ajustes_semanais.py:231-235`.
+- **D-10 — Cumpre no caso vazio testado.** Trabalho zero, base zero, reflexo zero e descanso conservado. `ajustes_semanais.py:145-156`, `test_v3_ajustes_semanais.py:213`.
+- **D-11 — Cumpre.** Uma linha nova de descanso por semana. Porta incluída no selo. `diff_calculador.py:114-117`, `test_s5b_porta_unica.py:68-91`.
+- **D-12 — Parcial.** Comparações diretas em `if espera` e `max(0,...)` escapam de `sobra`. FAMILIA abaixo. `ajustes_semanais.py:119,141,144,156`.
+
+## Demais conferências
+
+- **Origem pela conta antiga:** 120/5×2 = 48. Com falta na quinta, zero em ambas as fórmulas. `motor_calculo_v2.py:3964-3989`, `ajustes_semanais.py:146-156`.
+- **Espera isolada:** 120 diários pendentes, com todos os dias sem decisão, dão 20. Apenas 120 semanais pendentes também dão 20. Folga pendente isolada dá zero. `ajustes_semanais.py:104-105,118-144`, `test_v3_ajustes_semanais.py:223-226`.
+- **Posição e combinação:** com todas as decisões pendentes, cinco dias de 528, extra comum 60, folga 120 e feriado 120, o resultado de papel é (420−240)/6 = 30, independentemente da posição. Com decisões diferentes, a posição altera indevidamente a composição, como nos bloqueios 1 e 3. `ajustes_semanais.py:98-105,138-144`.
+- **Feriado pendente:** o silêncio com escala certa permite a dobra. Falha da consulta permite pendência. Escala incerta pode deixar a semana inteira em dúvida. `he_diaria.py:88-102`, `pausa_janela.py:59-67`, `intrajornada.py:76-91`.
+- **Base:** cotas autorizadas de folga e feriado ficam fora. A indenização é retirada dos trechos disponíveis à extra semanal. Caso existente: 2.580 trabalhados, 60 indenizados, excedente semanal autorizado zero. `ajustes_semanais.py:31-39,118`, `test_v3_ajustes_semanais.py:131-134`.
+- **Divisão antiga:** dia trabalhado e folga trabalhada entram no divisor. Feriado trabalhado: 150×2/5 = 60; feriado parado em dia previsto: 150×2/4 = 75. Domingo feriado que já era repouso permanece no multiplicador, salvo bloqueio 4. `ajustes_semanais.py:151-156`, `test_v3_ajustes_semanais.py:205,219-221`.
+- **Virada:** mesma seleção e ordem das linhas diárias por leitura estática. Cadastros, faltas, abonos e justificativas já são carregados desde `lo`; teste de duas faltas anteriores à competência. `diff_calculador.py:85-105`, `pontualidade.py:22-68`, `lavratura_dia.py:45-47`, `test_v3_ajustes_semanais.py:209`. [nao verificado]
+- **Troca da causa:** equivalente à versão anterior fornecida no patch. Ciclo puro, ciclo misto e SDF mantêm a precedência. `ajustes_semanais.py:19-24,59-62`.
+- **Consulta e uso em produto:** tipo de escala já carregado, feriados passados em conjunto; teste exige zero consultas. Único chamador de produto localizado é o comando. `cadastro.py:21-22,82`, `escala/models.py:1690-1694`, `test_v3_lavratura_dia.py:30`, `diff_calculador.py:116`.
+- **Teto:** anexo informa produto 64+8 = **72/75**, teste 64+2 = **66/66**. `x_7_construtor.md:9-14` (anexo). Numstat independente [nao verificado], pois a cópia está sem metadados Git. [nao verificado]
+
+## FILA — 7
+
+1. D-2: testar segunda com um repouso e domingo com dois. `test_v3_ajustes_semanais.py:47`.
+2. D-1: testar várias semanas, ordem e competência devolvida. `test_v3_ajustes_semanais.py:59,199`.
+3. D-11: o captador recompõe a lavratura. Entregar `{}` pelo comando escaparia dessa asserção. `test_v3_ajustes_semanais.py:52-55`.
+4. Selo: chamada direta, importação com apelido e apelido de apelido são detectados. Atribuição anotada (`AnnAssign`) escapa da análise de aliases. `test_s5b_porta_unica.py:98-100,685-706`.
+5. D-8: semana parcialmente SDF fica nula, mas recebe causa de parcela fixa sem identificar a mistura. `ajustes_semanais.py:24,132-134`.
+6. D-10: acrescentar férias integrais, afastamento e semana inteiramente anterior à admissão. O teste atual usa apenas folgas. `test_v3_ajustes_semanais.py:44,213`. [nao verificado]
+
+**FAMILIA**
+7. Restos inferiores a um segundo nas comparações de espera e base. `ajustes_semanais.py:119,141,144`; `pontualidade.py:73`.
+
+O placar fornecido registra os 22 mutantes derrubados. `x_5_placar.txt:4-25` (anexo). Execução independente dos testes e reprodução dos contracasos [nao verificado]. [nao verificado]
 
 ## 01/01 20:38 · sessao 160653022a69 · - · - · origem=Ronald (tmux)
 
@@ -573,92 +627,4 @@ Todas as sondas abaixo são propostas, sem execução. Resultado atual [nao medi
 
 **Nenhuma obra independente abre.** As três telas de empresa ficam fechadas pela medida disponível. As fatias seguem nas respectivas donas, sem teto novo concedido nesta leitura. CLAUDE.md:265-283. Nenhum pedido de construtor emitido.
 
-## 01/01 19:31 · sessao 7e7e9ee1df3b · ENTRADA-LOTE60-0101 · leitura · origem=Code
-
-RESUMO: achado | proximo: nenhuma | onde: app/docs/BACKLOG.md:2563
-
-**Convenções.** As referências abaixo partem de `app/`, exceto CLAUDE.md. Numeração da tabela conforme o anexo. Na cópia, todas as 20 linhas estão uma posição antes. O anexo não existe como arquivo separado. Hash Git [nao verificado].
-**Régua:** CLAUDE.md:193-195,255-283; docs/CORTES.md:1208. Teto independente de zero voltas para JA FAZ, FECHAR, LISTA AO DP e saldos de obras existentes. Motor v2, gravado exportado, dados de escala ou vínculo e migration exigem autorização. Exemplos hipotéticos abaixo são contraprovas de código, sem atribuí-los à produção.
-
-**Consultas B, somente leitura, propostas para 12/2026 e 01/2027.** Para cada competência `(m,a)`, `C(S)=(len({c for c,d in S}),len(set(S)))` conta pessoas e dias-pessoa distintos. Usar janela `J=janela_competencia(empresa,m,a)`, conforme folha/export.py:51-55. Nenhuma consulta executada. Onde faltar histórico, a sonda mede exposição.
-- **B1 — Foto:** `MetricaSnapshot.objects.filter(chave=chave_do_carimbo(m,a),escopo='empresa',valor=0)`. Para cada `s`, exigir pedido correspondente concluído, mesma tentativa, empresa e `data_ref`, e `not _carimbo_contou_he(s)`. Aplicar `C` à união de `DiaPago.objects.filter(colaborador__empresa_id=s.escopo_id,mes=m,ano=a,tipo='dia',versao='motor',lavrado_em__gt=s.calculado_em,lavrado_em__date=s.data_ref).values_list('colaborador_id','data')`. Mede última lavra posterior, não alteração de valor. Fotos sobrescritas são irrecuperáveis. inteligencia/models.py:81-106; ponto/models.py:320-328,393; folha/porta_export.py:793-830,1377-1417.
-- **B2 — Empresa:** para cada empresa ativa, `classificar_export(e,m,a)`; para cada item `status='entra'` ou `motivo='he_sem_decisao'`, obter `Colaborador` pelo `colaborador_id`, chamar `divergencia(c,m,a,_coletar_dados_espelho_mes(c,m,a,agora=instante)['resumo'])`. Contar distintos por empresa e comparar com total global. Dias de divergência de rubrica mensal [nao verificado]. relatorios/management/commands/cartao_x_txt_divergentes.py:51-76; relatorios/cartao_pela_celula.py:213-277.
-- **B3 — Pedidos:** `S=MetricaSnapshot.objects.filter(escopo='empresa',chave=chave_do_pedido(m,a))`. Aplicar os filtros da tabela e contar distintos `(escopo_id,data_ref)`. O registro não possui pessoa nem dia trabalhado. inteligencia/models.py:87-106; folha/porta_export.py:1115-1125.
-- **B4 — Intermitente:** em `DiaPago.objects.filter(mes=m,ano=a,tipo='dia',versao='motor',horas_trabalhadas__gt=0)`, selecionar `p` quando `ec=vinculo_do_dia_carregado(p.colaborador_id,p.data)` existe, `intermitente_do_tipo(ec.tipo_escala)` e `p.data in feriados_do_colab(p.colaborador,p.data,p.data)`. Aplicar `C` aos pares, subdividindo por `horas_extras_100>0` ou `horas_extras_100_feriado>0`. Repetir para `versao='oraculo'`. Cobertura ausente à parte. ponto/models.py:319-336; escala/alimentacao.py:309-338; core/feriados.py:135; ponto/calculador/regras.py:386.
-- **B5 — Justificativa:** em `DiaPago.objects.filter(mes=m,ano=a,tipo='dia',versao='motor')` selecionar dias com `Justificativa.objects.filter(colaborador_id=p.colaborador_id,data_turno=p.data,status='aprovada',tipo='esqueci_saida',saida_informada__isnull=True).exists()`, `0<p.minutos_realizados<p.minutos_previstos` e `p.minutos_abonados<p.minutos_previstos-p.minutos_realizados`. Aplicar `C` e somar diferença. Sonda candidata, verificar cobertura pelo juiz e ausências sobrepostas. ponto/models.py:120-169,319-363; docs/CORTES.md:922.
-- **B6 — Férias:** `LogAuditoria.objects.filter(modelo='AgendamentoFerias',valor_depois__status='cancelado')`; obter pessoa por `AgendamentoFerias.objects.get(pk=x.objeto_id).periodo_aquisitivo.colaborador_id`. Contar datas de `valor_antes['data_inicio']` a `['data_fim']` dentro de J; para trilha errada selecionar diferença `valor_antes['dias_concedidos_periodo']-valor_depois['dias_concedidos_periodo'] != valor_antes['dias']`. Corridas sem trilha não são mensuráveis. core/models.py:349-371; ferias/models.py:121-134,311-331; ferias/views.py:393-418.
-- **B7 — Motor/oráculo:** `D=DiaPago.objects.filter(mes=m,ano=a,tipo='dia')`; construir `M` e `O` por `(colaborador_id,data)` com `versao='motor'` e `'oraculo'`. Aplicar `C` à interseção com `abs(M[k].horas_extras_100_noturna-O[k].horas_extras_100_noturna)>0.02`; cobertura em `M.keys()-O.keys()`. ponto/models.py:319-363.
-- **B8 — Geometria:** para cada `c` de `universo_da_competencia(m,a)`, obter `R=autoridade_do_periodo(c,*J,competencia=(a,m)).resultado`. Por período `p`, usar `_dia_de(p,R.dia_da_jornada)` e contar pares distintos pelos predicados da tabela. Testemunhas reais `dias_fora_do_dia_pago` e `he_acima_do_teto_por_dia`. ponto/services/fechamento.py:511; ponto/services/espelho.py:1057; folha/porta_export.py:26,321-374.
-- **B9 — Fio/repasse:** `q=PerguntaDisputa.objects.filter(colaborador__empresa=e,data_evento__range=J)`. Aplicar `C` a `q.filter(pk__in=perguntas_com_destino_de_outro_colaborador()['pks']).values_list('colaborador_id','data_evento')` e às divergências com dono da disputa ou chamado pai (`F('disputa__colaborador_id')`, `F('disputa__chamado__colaborador_id')`). Deadlock revertido não deixa trilha garantida. Sonda de custo por pessoa com `fecho_do_repasse(c,orfaos_para_perguntar(c))`, contando SELECT e tempo. chamados/models.py:3037-3061; chamados/services/fio.py:914,1871-1892; chamados/services/disputa_emissao.py:1059-1105.
-- **B10 — Leitores:** `diff_e3_sombra --colab PK --inicio INI --fim FIM --agora 2027-01-01T12:00:00-03:00`, por pessoa do universo de cada empresa, J. Somar `todos.diferentes` e contar pessoas com resultado positivo. Comando já protege leitura. chamados/management/commands/diff_e3_sombra.py:30-42,95-167.
-- **B11 — Cadastro:** `ids=set(Empresa.objects.filter(em_rollout=True).values_list('pk',flat=True)) ^ set(EMPRESAS)`; aplicar `C` a `DiaPago.objects.filter(mes=m,ano=a,tipo='dia',versao='motor',colaborador__empresa_id__in=ids).values_list('colaborador_id','data')`. Exposição à divergência cadastral. colaboradores/models.py:45,323; ponto/models.py:320-328; config/crons.py:17.
-
-| BACKLOG | Item | Saída | Motivo | Leitura, exemplo A, medida B e arquivo:linha |
-|---|---|---|---|---|
-| 2564 | Foto | ESPERA PALAVRA | Foto continua válida depois de mudança. | Vivo. Exemplo hipotético 19/12 06h foto zero, 10h muda um dia, 11h PRONTA; deveria conferir novamente. B1; sombra 19/12, 8/609 pessoas, 185 dias, valor [nao medido]. Teto proposto 1. CORTES:952,954 exige aval próprio; BACKLOG:2563,2565 manda apenas leitura. **Autoriza invalidar a foto após mudança posterior?** folha/porta_export.py:1377-1417. |
-| 2566 | 1/2 tela | JA FAZ | Retorno preserva empresa e competência. | Pousada 21/12; folha/views.py:184-205. Impacto individual [nao medido]; B3. BACKLOG:2565. |
-| 2566 | 2/2 cron | JA FAZ | Mede também competência anterior. | Cron considera anterior sem TXT vigente; relatorios/management/commands/selo_leitores_no_mesmo_numero.py:79-95; ponto/services/he_pendente_lavrado.py:330-346. Teto original 2, docs/CORTES.md:1303-1311. B2. |
-| 2566 | HE | JA FAZ | Retém pessoa conforme decisão humana. | Porta e geração individual por HE, folha/porta_export.py:1411-1455; folha/views.py:306-332; L-097, docs/LEIS.md:117. B2. |
-| 2566 | Regravação | JA FAZ | Pouso cumprido, clique conservado. | 22/12 19h43, 12 portas prontas, um divergente col171; seis pessoas regravadas na 11 às 17h32. B2. docs/BACKLOG.md:2565; docs/CORTES.md:1522-1530. |
-| 2566 | OITO / divergência real | ESPERA PALAVRA | Corte devolveu a retenção individual ao chat. | Oito pessoas na 01 antes; uma após regravação. F4 encerrou sem construir. B2, dias [nao medido]. docs/CORTES.md:1394-1401,1522-1530. **Autoriza reter apenas a pessoa por divergência real nas competências abertas?** |
-| 2566 | Polling, swap, retidos | FATIA DE PORTA | Saldo já tem dona. | Fora do p8r; [nao medido], B3. Apetite original 2, consumidas 7; nova volta só por teto autorizado. docs/BACKLOG.md:2565; docs/CORTES.md:1208. |
-| 2566 | Corrida do estado | FATIA DE DIA | Saldo expressamente atribuído à DIA. | Leitura de pedido e carimbo em consultas distintas; ocorrência [nao verificado], B3. Arquivo comum folha/porta_export.py:1391-1417; docs/BACKLOG.md:2565. |
-| 2566 | F1 redirect | FATIA DE ESMERIL | Saldo já registrado para ESMERIL. | Duplicação de mensagem sem produtor HTMX no caso original; impacto [nao medido], B3 não mede toast. docs/BACKLOG.md:2565. Arquivo comum atual [nao verificado]. |
-| 2566 | Empresa emitente | ESPERA PALAVRA | Contador global acusa pendência de outra empresa. | Ainda erra: 29/12 06h50, comp10 emp1/4 recebem 54 da emp2/3, deveriam receber zero destas. B2. Corte 29/12 mantém 10, paga à mão; registra sem vez. **Autoriza restringir o contador à empresa emitente nas abertas?** folha/porta_export.py:698-704; docs/CORTES.md:3768. |
-| 2570 | Feriado intermitente | JA FAZ | Caminho mensal injeta calendário vazio. | Teste 21/04/26 07–19h: 12h normais, HE100/dobra zero; caminho mensal v3 idem. Avulso com calendário injetado ainda dobra, relevante à O280. Produção [nao medido], B4. ponto/tests/test_s6_intermitente_feriado.py:54-56,123-137; ponto/calculador/alimentacao.py:652-656; ponto/calculador/regras.py:903-917. |
-| 2571 | Parâmetro dobra | FECHAR | Parâmetro entregue, efeito neutralizado. | `get_motor` entrega flag, intermitente esvazia feriados. Não há dinheiro errado demonstrado; B4. Tocar v2 exigiria !. ponto/motor_calculo_v2.py:4074-4077,4188-4199. |
-| 2572 | (1) Prosa motor | FECHAR | Exceção documental sem efeito financeiro provado. | Docstring não explicita vazio deliberado. Cálculo correto no teste S6; B4. Motor intocado sem !. ponto/motor_calculo_v2.py:1087-1098; docs/BACKLOG.md:2571. |
-| 2572 | (2) Prosa contrato | JA FAZ | Contrato já descreve intermitente. | Menção antiga a S6 pendente desapareceu. B4; dano inexistente no dado fornecido. core/contrato_feriado.py:31-39. |
-| 2575 | v6 (3) Suporte | FECHAR | Repetição de aviso sem dano provado. | Hipótese 02/01 09h, uma divergência, duas frases de suporte em vez de uma. B3 `detalhe__resultado='divergente'`; pessoas/dias [nao medido]. folha/porta_export.py:879-880,938-943. |
-| 2575 | v6 (4) Parse | FECHAR | Entrada normal grava ISO válido. | Hipótese 01/01 09h, pedido corrompido, ValueError em vez de FALHOU. B3, testar parse de `detalhe['pedido_em']`; ocorrência [nao verificado]. relatorios/management/commands/selo_leitores_no_mesmo_numero.py:208-225; folha/porta_export.py:1115-1121. |
-| 2575 | v6 (5) Prazo | JA FAZ | Prazo agora tem constante comum. | 09h00 + 300s permitido; 09h05min01s vencido. B3. folha/porta_export.py:931,1333-1337; relatorios/management/commands/selo_leitores_no_mesmo_numero.py:208-210. |
-| 2575 | v6 (6) | FECHAR | Enunciado original não consta do dado. | Trecho atual verificável em folha/porta_export.py:1368-1375. Erro, horário e número [nao verificado]; B3. |
-| 2575 | v6 (7) | FECHAR | Não há dano demonstrado para o achado. | Trechos atuais folha/porta_export.py:1229-1235,1423-1427. Enunciado original [nao verificado]; B3. Corrida nomeada segue DIA. |
-| 2575 | v6 (8) Botão | JA FAZ | Texto e botão dizem Gerar TXT. | Caminho atual folha/porta_export.py:940; templates/folha/index.html:132-135. B3; impacto [nao medido]. |
-| 2575 | v7 2(a)-(c) Rótulos | JA FAZ | SEM VEREDITO já tem rótulo próprio. | relatorios/management/commands/selo_leitores_no_mesmo_numero.py:195-205,400-408. Correspondência individual das letras [nao verificado]. B3. |
-| 2575 | v7 RC | FECHAR | RC zero não certifica resultado verde. | Dois resultados textuais com RC zero. Consumidor errado [nao verificado]; B3. docs/CORTES.md:952; relatorios/management/commands/selo_leitores_no_mesmo_numero.py:400-408. |
-| 2575 | v7 c3 | FECHAR | Falta de log sem ocorrência comprovada. | CAS perdido pode resultar sem registro. B3; contagem histórica por tentativa [nao verificado]. folha/porta_export.py:1083-1094; relatorios/management/commands/selo_leitores_no_mesmo_numero.py:220-225. |
-| 2576 | Vigia | FECHAR | Linha envenenada registrada como inalcançável. | Hipótese 01/01 08h, dois pedidos, primeiro com PID inválido impede vigiar segundo. B3 selecionar estados pedido/em_curso e aplicar `tentativa_morta` com captura de exceção por linha. [nao medido]. folha/porta_export.py:1028,1323-1363; docs/BACKLOG.md:2575. |
-| 2577 | Dois criadores | FECHAR | Unicidade e trava protegem linha concorrente. | Dois criadores atuais; hipótese 01/01 08h, dois pedidos, uma linha como esperado. B3 agrupar chave, escopo_id, data_ref e contar duplicatas; constraint impede. inteligencia/models.py:103-105; folha/porta_export.py:1117-1125,1167-1204. |
-| 2578 | Relógio | FECHAR | Borda residual sem caso de produção. | Hipótese 31/12 23h59min59s, conflito resolve 01/01 e relê outro dia; deveria preservar o anterior. B3 comparar data local de `pedido_em` com `data_ref`. [nao medido]. L-073, docs/LEIS.md:102; folha/porta_export.py:1077-1078,1113-1124. |
-| 2586 | Justificativa | LISTA AO DP | Entrada já fechada pelo impacto. | Ainda falta abono parcial. Hipótese 25/12 07–12h, previsto 660min, justificativa aprovada: abono zero em vez de 360min. Lei docs/CORTES.md:922. 23/12: 17 pessoas comp10, três comp11; col428 sem aprovação não prova defeito. B5, DIFF antes de qualquer cura, ! para motor. docs/CORTES.md:837; ponto/motor_calculo_v2.py:3072-3087; docs/BACKLOG.md:2585. |
-| 2587 | (2) Recusa | FECHAR | Escritor julga status sob trava. | Regra repetida; sem erro comprovado. B6. ferias/models.py:309-350; ferias/services.py:636-708. |
-| 2587 | (3) Concorrência | FECHAR | Trava e teste sequencial presentes. | Teste simultâneo em duas conexões [nao verificado]. B6; zero trilhas em 17/12, docs/BACKLOG.md:2586. ferias/test_cancelar_2x.py:104-127. |
-| 2587 | (4) Foto | FECHAR | Trilha antiga possível, sem caso medido. | Hipótese 25/12 10h, janela muda de 10 para 12 dias antes da trava; saldo devolve 12, log diz 10. B6. ferias/views.py:393-418; docs/BACKLOG.md:2586. |
-| 2587 | (5) Relógio | JA FAZ | Troca recebe relógio da borda. | ferias/services.py:711-751; ferias/views.py:542,744. B6, dano [nao medido]. |
-| 2588 | Testemunha civil | JA FAZ | Usa dia julgado pela autoridade. | B8, predicado `localtime(p.entrada).date()!=d` mede exposição. folha/porta_export.py:97-108; L-085, docs/LEIS.md:119. |
-| 2588 | Par >26h | FECHAR | Zero casos medidos na sombra. | Hipótese par 25/12 07h a 26/12 10h, 27h, proteção retorna zero noturno. B8 `p.saida-p.entrada>timedelta(hours=26)`. Medida 19/12 zero. ponto/motor_calculo_v2.py:89-95; docs/BACKLOG.md:2587. |
-| 2588 | HE acima do teto | JA FAZ | Testemunha usa mapa do dia. | B8 pela função real; 19/12 zero. folha/porta_export.py:321-374,591-598. |
-| 2588 | Janela/dobra, banco, DSR | JA FAZ | Agrupamento comercial passou ao dia julgado. | B8. ponto/motor_calculo_v2.py:3803-3809,3924-3935,3952-3982; dano residual [nao medido]. |
-| 2588 | Espelho/PDF | JA FAZ | Resumo agrega pelo dia da jornada. | B8. ponto/services/espelho.py:84-87; docs/LEIS.md:119. |
-| 2588 | Dobra 12x36 | LISTA AO DP | Regra variável pertence ao cadastro. | B4 adaptada ao vínculo 12x36 e feriado, conferir regra real da CCT. [nao medido]. core/regua_cct.py:507; ponto/motor_calculo_v2.py:4118,4188-4199; L-006. |
-| 2588 | (1) Split efetivo | FATIA DE O280 | Pontas distintas ainda alimentam mesmo juiz. | Hipótese 25/12 20–23h brutas, efetivas até 22h, HE100=60min: fórmula bruta dá 60min noturnos, efetiva zero. Lei da ponta exige confirmação. 19/12 sombra 2/7/1 dias. B7/B8, comparar pontas efetivas/base. Arquivo comum ponto/calculador/alimentacao.py:111-133; v2:1146-1156 exige !. docs/CORTES.md:3934. |
-| 2588 | (2) Períodos/dia | JA FAZ | Esmeril usa conjuntos de dias. | Dois pares de um dia contam um dia. B8 por `assinaturas_do_colab`; ponto/services/esmeril_espelho.py:200-223. |
-| 2588 | (3) Dobra duplicada | JA FAZ | Método único chamado pelos motores. | ponto/motor_calculo_v2.py:2102-2125,3302,3567,3750,3836. B8. |
-| 2588 | (4) Predicado período | JA FAZ | Calculador soma dobra já julgada. | ponto/calculador/periodo.py:817-819,881-892. Arquivo comum O280. B7. |
-| 2588 | (5) Data UTC | JA FAZ | Usa o dia do mapa. | Exemplo entrada 25/12 22h local, UTC 26/12, atribuição ao dia julgado. B8. folha/porta_export.py:347-356; L-085. |
-| 2588 | (6) Lavratura sem dono | FATIA DE O280 | Cobertura parcial continua sendo saldo lateral. | 184 erros/92 pessoas no dado antigo; 19/12 167/120/35 erros por competência 10/11/12. B7 mede falta de cobertura; causa por dia [nao verificado]. ponto/services/dia_pago.py:332-340; ponto/services/fechamento.py:1522-1569; docs/CORTES.md:3934. |
-| 2588 | (7) HE100 noturna | FATIA DE O280 | Mesma causa do item 1. | 19/12, 6/9/1 dias; col865 12/10, 5,16h × 3,10h; col469 1h × 1,10h. Hora das batidas [nao verificado]. B7. **A ponta deve ser a efetiva/base?** ponto/calculador/alimentacao.py:111-133; ponto/motor_calculo_v2.py:1146-1156; L-110. |
-| 2609 | A1 | JA FAZ | Derivação protegida pelos testes AST. | chamados/tests/test_e1_fila.py:74-139; chamados/models.py:3061. Acervo zero 08/11; B9. |
-| 2609 | A2 | JA FAZ | Migração obtém conjunto antes da escrita. | chamados/services/fio.py:2922-2930,2969-2989. B9; acervo zero 08/11. |
-| 2609 | A3 | JA FAZ | Repasse adquiriu fecho transitivo. | chamados/services/disputa_emissao.py:1059-1138,1182-1192. B9. |
-| 2609 | f1/f2/f3 | FECHAR | Saldos de ordem sem ocorrência medida. | Fecho entra no repasse e declaração; extensão a outras portas segue 2617. B9. chamados/services/declaracao_texto.py:306-310; docs/BACKLOG.md:2608. |
-| 2609 | f4 | FECHAR | Encaminhado ao rebase E2. | Resultado individual [nao verificado]; E2 pousada. B9/B10. docs/BACKLOG.md:2608,2620. |
-| 2609 | f5 | JA FAZ | Relógio usa dia local compartilhado. | Hipótese 22/12 21h01 local, 23/12 00h01 UTC; dia local 22 correto. chamados/veredito_lavrado.py:95-134,286. B9. |
-| 2609 | f7 | JA FAZ | Prosa atual descreve escritores reais. | chamados/services/fio.py:1464-1488. B9; efeito [nao medido]. |
-| 2609 | P3/P6/P7(c) | JA FAZ | Casos e mutantes presentes na cópia. | chamados/tests/test_e1_fila.py:304-339,377-386; testes não executados. B9. |
-| 2616 | Trava repasse | JA FAZ | Fecho inclui terminais e recusa crescimento. | Pousada 09/11, acervo residual zero. Fecho antes da primeira escrita, inclui pais e donos, limite 128. chamados/services/disputa_emissao.py:1059-1138,1190; docs/BACKLOG.md:2615. B9. |
-| 2617 | Declaração | JA FAZ | Usa fecho do ato. | chamados/services/declaracao_texto.py:306-310,366,715. B9. |
-| 2617 | Validar pergunta | FECHAR | Trava local e reconferência, sem dano provado. | chamados/services/validacao.py:760-765; chamados/services/materializacao.py:2402-2441. B9. |
-| 2617 | Reabrir órfãs | JA FAZ | Porta antiga retirada do cron. | config/crons.py:953-956; L-111, docs/LEIS.md:139. B9. |
-| 2617 | Disputa/S143 | FECHAR | Escopo local ainda existe, acervo zero. | chamados/models.py:2331-2365; chamados/signals.py:99-131. B9; deadlock real [nao verificado]. |
-| 2617 | Fio | FECHAR | Fecho parcial e recusa de outro dono. | chamados/services/fio.py:1052,1321-1323,1523-1535,2452-2469. B9. |
-| 2617 | Data evento | FECHAR | Trava própria sem ocorrência demonstrada. | chamados/services/fio.py:1693-1695. B9. |
-| 2617 | `_gravar_estado` | FECHAR | Risco teórico, acervo zero. | Hipótese 22/12 10h, C1 travado antes de alcançar C2; pode recusar ou disputar ordem. B9. chamados/models.py:326-337,3276-3282. Corte estrutural docs/CORTES.md:877,1192; medida 09/11 zero, docs/BACKLOG.md:2616. |
-| 2618 | B4 retorno/prosa | FECHAR | Retorno None pode acompanhar escrita. | Hipótese 22/12 10h, um órfão já ligado e um marco complementar gravado; retorna None. Dano [nao medido]. B9. chamados/services/disputa_emissao.py:1162,1222-1226,1248-1252. |
-| 2618 | Custo | FECHAR | Volume máximo conhecido, lentidão não medida. | 09/11 máximo 1147 Ch/440 P. B9 com tempo e contagem de SELECT. docs/BACKLOG.md:2617; chamados/services/disputa_emissao.py:1059-1105. |
-| 2618 | Docstri
-
-[truncado em 20000 de 22304 caracteres]
-
-_3146 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3147 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
