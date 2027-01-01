@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 12:49** · publicado em **01/01/2027 12:50** (UTC-3)
+> Ultima resposta processada: **01/01/2027 13:05** · publicado em **01/01/2027 13:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 13:05 · sessao 72042816e700 · - · - · origem=Ronald (tmux)
+
+- Aplicativo e navegador gravam frações de segundo, inclusive microssegundos do relógio do servidor. A API também aceita ISO sem arredondar. `app/api/views.py:522–534,678–690`, `app/api/views_core.py:501–513,662–674`, `app/api/hora_do_aparelho.py:85–153`, `app/ponto/services/triagem_batida.py:645,719–733`.
+- Aparelho adiantado tem a hora efetiva substituída pelo relógio do servidor. O comando captura esse relógio uma vez antes das consultas, podendo ler marcas posteriores ao instante capturado. `app/api/hora_do_aparelho.py:141–153`, `app/ponto/management/commands/diff_calculador.py:76–92`.
+- O escritor conserva o timestamp recebido, assim como o pareamento e a medição. `app/ponto/registro_batida.py:230–232`, `app/ponto/calculador/dia_e_pares.py:19–24,44–59`, `app/ponto/calculador/he_diaria.py:16–17`.
+- A guarda mínima de encerramento pode conferir todos os timestamps de `t.batidas`. A saída integra essa coleção. `app/ponto/turnos.py:319–331,1095–1099,1165–1187,1552–1553`.
+- Reaproveitar os testes existentes de precisão e preservação de pares. `app/ponto/tests/test_v3_ajustes_semanais.py:41–46,129–135`. Execução e ocorrências reais [nao verificado].
+
+## 01/01 13:05 · sessao da0500c4e590 · - · - · origem=Ronald (tmux)
+
+- DP cria batida manual pela porta retroativa, com preservação de microssegundos e sem guarda de hora futura. `app/ponto/urls.py:45`, `app/ponto/views.py:3382–3414`, `app/ponto/services/justificativa.py:737–773`, `app/ponto/registro_batida.py:219–237`.
+- O formulário permite hora futura. O teste existente confirma criação manual, aprovação da justificativa e fechamento do chamado. `app/templates/ponto/materializar_saida_retroativa.html:37–55`, `app/ponto/tests/test_materializar_saida_caracterizacao.py:142–162`.
+- Regularização externa confirmada aceita data futura em HH:MM, cria ou corrige a marca. `app/chamados/views_regularizacao.py:87–134,196–221`, `app/chamados/services/regularizacao_ext.py:53–72,147–162,359–368`. É uma porta independente da justificativa para reproduzir (b).
+- Justificativa comum recebe ISO e aprovação preserva data/hora. `app/ponto/views.py:1643–1668`, `app/ponto/services/justificativa.py:157–177,385–432`. A regularização de retorno, por sua vez, recusa saída futura. `app/ponto/services/regularizacao.py:78–104`.
+- Django admin da Batida é somente leitura. `app/ponto/admin.py:11–15`, `app/core/admin.py:66–88`.
+- Nenhuma ocorrência real confirmada nos anexos. [nao verificado]
+
+## 01/01 13:05 · sessao ba62c3c51582 · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão executar RED, suíte e mutantes | onde: app/colaboradores/tests/test_postos_no_modelo.py:33
+
+- **H-1** — Nome e marca empilhados abaixo de 769px, com marca compacta. `app/templates/colaboradores/postos.html:17-20`.
+- **H-2** — Prova das sete colunas, nome inteiro no botão e marca amarela. `app/colaboradores/tests/test_postos_no_modelo.py:36-41`.
+- **H-3** — Prova a 480×850 nas duas cascas e conferência da linha de 28px no computador. `app/colaboradores/tests/test_postos_no_modelo.py:33-50,92-93`.
+
+**Teto conferido:** produto 4/6, teste 12/14. Nenhuma linha acima de 240 colunas. [nao verificado]
+
+**Defeitos para plantar**
+
+| Trecho literal e localização | Troca | Conferência que deve cair |
+|---|---|---|
+| `flex-direction:column` (`postos.html:18`) | `flex-direction:row` | Nome sem sobreposição (`test_postos_no_modelo.py:39`) |
+| `font-size:9px` (`postos.html:19`) | `font-size:11px` | Rev compacto (`test_postos_no_modelo.py:38`) |
+| `width < 769px` (`postos.html:17`) | `width < 2000px` | Linhas de 28 e letra 11 (`test_postos_no_modelo.py:47`) |
+
+Sintaxe Python e JavaScript conferida. Diff entregue na cópia, sem commit. RED, suíte e mutantes **[nao verificado]**, conforme execução reservada à sessão. [nao verificado]
+
+## 01/01 13:05 · sessao c792cc3f175e · - · - · origem=Ronald (tmux)
+
+- Importação AEJ desativada, retorna HTTP 410. O código menciona sincronização Nexti diretamente pelo banco fora do sistema. Precisão, trava temporal e uso atual dessa integração [nao verificado]. `app/ponto/views.py:58–75`
+- Regularização externa aceita data e HH:MM sem limite de futuro. Após confirmação do colaborador, combina os valores e grava a batida. É produtor possível do caso (b), com precisão de minuto. `app/chamados/views_regularizacao.py:87–105,124–134,192–221`; `app/chamados/services/regularizacao_ext.py:61–72,334–368`
+- A correção de batida pela regularização também grava timestamp sem verificar futuro. `app/chamados/services/regularizacao_ext.py:147–165`; `app/ponto/registro_batida.py:365–387`
+- Cargas sintéticas e comandos de medição exigem banco de ensaio. `app/ponto/registro_batida.py:479–502`; `app/ponto/management/commands/testar_pwa.py:39–41`; `app/ponto/management/commands/medir_p95_juiz_unico.py:23–32,89–99`
+- Admin somente leitura. `app/ponto/admin.py:11–15,25–28`; `app/core/admin.py:66–88`
+- O comando congela o relógio antes de carregar as marcas. Pode observar marca registrada durante a execução, posterior ao seu instante de referência. `app/ponto/management/commands/diff_calculador.py:76–92`; ocorrência real [nao verificado].
 
 ## 01/01 12:49 · sessao 4d7e620cde41 · AEJ-GERADOR · construtor · origem=Code
 
@@ -1014,332 +1060,4 @@ RESUMO: bloqueia 4 | fila 4 | proximo: corrigir e plantar os quatro defeitos | o
 3. RED na BASE e motivo interno dos dois mutantes mortos por erro [nao verificado].
 4. Medida de produção das 174 pessoas e igualdade da folha paga [nao verificado].
 
-## 01/01 11:21 · sessao cea7467a470a · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: verde | proximo: verificação do Code e opus final com APROVA-DIFF | onde: bin/tests/test_prova.sh:84
-
-Construção entregue na cópia, sem commit. [nao verificado]
-
-**R-1 a R-8**
-
-- **R-1:** execução em segundo plano, fotos descartáveis, paralelismo 3/1 e formatos de veredito preservados. `bin/prova.sh:25-34`
-- **R-2:** recusas anteriores aos traps, incluindo `r.rc` vazio. `bin/prova.sh:3-14`
-- **R-3:** TERM, INT e HUP saem por 9. EXIT grava o recibo de morte quando necessário. `bin/prova.sh:17-18`
-- **R-4:** bibliotecas recortadas com `cabe` de r_f8k e somente `p2espera` de x_6. As três adaptações são caminho da casa dinâmico, abertura da vez com `>>` e `sleep` pelo PATH. `bin/prova_pistas.sh:3-15`, `bin/prova_p2.sh:1-2`
-- **R-5:** casa resolvida pelo Git common dir, ordem `pista pista3` e trava compartilhada. `bin/prova.sh:16-24`, `bin/prova_pistas.sh:6`
-- **R-6:** receita limitada à execução e ao veredito. Permanecem os defeitos herdados da lista sem quebra final e do ponto no nome usado como regex. `bin/prova.sh:30-34`
-- **R-7:** linha literal do dossiê incorporada à skill e hash acrescentado à referência. `.claude/skills/suite-e-pistas/SKILL.md:29`, `bin/tests/claude_md_linhas.ref:221`
-- **R-8:** selo com repositório próprio, worktree, pista falsa, árvores esperadas independentes e 16 casos. `bin/tests/test_prova.sh:6-84`
-
-**RED e medições locais**
-
-- RED anterior à construção observado — `FALHA -- receita ausente`. `bin/tests/test_prova.sh:16`
-- Versão final — **16 casos passaram em 5,672 s**. `bin/tests/test_prova.sh:84`
-- Selo das regras preservadas passou, com 945 linhas congeladas. `bin/tests/test_claude_md_regras_preservadas.sh:225`
-
-**Teto**
-
-| Arquivo | Linhas novas | Isentas |
-|---|---:|---:|
-| `bin/prova.sh` | 34 | 0 |
-| `bin/prova_pistas.sh` | 15 | 9 |
-| `bin/prova_p2.sh` | 2 | 2 |
-| Skill e referência | 2 | 0 |
-| **Ferramenta** | **53** | **11** |
-| `bin/tests/test_prova.sh` | **84** | 0 |
-
-Ferramenta **42/60**. Teste **84/90**. [nao verificado]
-
-Linhas idênticas trazidas de x_5 — 7, 8, 10 e 13–18, correspondentes a `bin/prova_pistas.sh:4-15`. De x_6 — 3–4, correspondentes a `bin/prova_p2.sh:1-2`. Arquivos novos contados com `git diff --no-index`, pois continuam sem staging.
-
-**Oito defeitos para plantar**
-
-Nas cópias temporárias, os oito produziram saída 1 pelo caso indicado. A certificação cabe ao verificador.
-
-1. **Omitir patch** — trocar `[ "$3" = - ] || GIT_INDEX_FILE=$I git apply --cached "$3" || { rm -f $I; return 1; }` por `:`. `bin/prova_pistas.sh:14`. Cai a comparação de árvores. `bin/tests/test_prova.sh:51`
-2. **Paralelo errado** — trocar `&& echo 3 || echo 1` por `&& echo 1 || echo 1`. `bin/prova.sh:27`. Cai a comparação de pedidos. `bin/tests/test_prova.sh:51`
-3. **Perder label** — trocar `--only "$@"` por `--only "$1"`. `bin/prova_pistas.sh:8`. Cai o pedido de d1. `bin/tests/test_prova.sh:51`
-4. **Retirar folga de três núcleos** — trocar `-le $((n - 3))` por `-le "$n"`. `bin/prova_pistas.sh:3`. Cai o caso peso. `bin/tests/test_prova.sh:66`
-5. **Aceitar falha de teste errado** — apagar `&& ! grep -q 'certo=NAO' "$PROVA_PASTA/$n.v"`. `bin/prova.sh:32`. Cai o caso errado. `bin/tests/test_prova.sh:62`
-6. **Perder 71** — trocar `P2RC=71;` por `P2RC=0;`. `bin/prova.sh:27`. Cai a recusa das pistas. `bin/tests/test_prova.sh:66`
-7. **Reabrir prova concluída** — trocar `[ ! -e "$PROVA_PASTA/r.rc" ] && [ ! -L "$PROVA_PASTA/r.rc" ] || recusa 'r.rc ja existe'` por `:`. `bin/prova.sh:14`. Cai a recusa do recibo existente. `bin/tests/test_prova.sh:74-79`
-8. **Retirar recibo de morte** — trocar `trap '[ -s "$PROVA_PASTA/r.rc" ] || echo "rc=9 lancador saiu sem veredito $(date +%H:%M:%S)" > "$PROVA_PASTA/r.rc"' EXIT` por `:`. `bin/prova.sh:17`. Cai o caso TERM. `bin/tests/test_prova.sh:73`
-
-**Ficou sem prova**
-
-- Equivalência histórica das 20 pastas e primeiras três provas reais. Os respectivos recibos históricos não foram fornecidos. [nao verificado]
-- INT e HUP em execução, suite integral do comboio e certificação independente. [nao verificado] [nao verificado]
-
-LEI-AKITA: origem=bin/prova.sh, testemunha=r.rc e placar.txt, RED=bin/tests/test_prova.sh, quem-mais-le=bin/rc_sem_colher.py:219 e bin/acorda.py:81 e lançadores dos verificadores, juizes novos=0, padrao=n/a (instrumento).
-
-**Perguntas de lei: 0.**
-
-## 01/01 11:12 · sessao b99e6cacfea9 · O280 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED, mutantes e suíte | onde: app/ponto/calculador/lavratura_dia.py:61
-
-### N-1 a N-5
-
-- **N-1.** Aplicada a limpeza a nove casas na origem de `saldo`, `disponivel`, `extra`, `residuo` e `tolerado`, preservando as frações não nulas. `lavratura_dia.py:61,88,91,93,99`. [nao verificado]
-- **N-2.** Corrigi a proposta de x_3 porque o `residuo` ainda chegava com poeira às comparações de sinal. A quinta limpeza cobre esse caminho. `lavratura_dia.py:93,95,98`.
-- **N-3.** Corte de um segundo preservado integralmente. `lavratura_dia.py:100-103`.
-- **N-4.** Dois casos acrescentados à tabela, com conferência explícita do furo antes das demais respostas. `test_v3_lavratura_dia.py:82-86,111`.
-- **N-5.** Todos os casos e gabaritos anteriores preservados no diff. Igualdade na suíte [nao verificado]. [nao verificado]
-
-### Contas à mão
-
-**Caso A — furo falso de origem**
-
-- Trabalho = 43min25s + 98min52s + 337min43s = **480 minutos**.
-- Variações absolutas = 25s + 8s + 17s = 50s, dentro da tolerância.
-- BASE calcula trabalho `479.99999999999994` e saldo `5.684341886080802e-14`.
-- BASE responde descoberto `0`, pontas `None`, furo `True`.
-- Cura responde descoberto `0`, pontas `0`, furo `False`. Realizado inteiro 478, abono, falta, crédito, extra e tolerado zero.
-
-`test_v3_lavratura_dia.py:82-83`; `lavratura_dia.py:60-61,84-85,102-107`; `app/ponto/turnos.py:602-603`.
-
-**Caso B — furo verdadeiro**
-
-- Trabalho = 49min + 99min + 331min59s = **479min59s**.
-- Variações absolutas = 6min + 6min01s = 12min01s, acima da tolerância.
-- Saldo e descoberto = 1s, representado por `0.01666666666665151` minuto.
-- Realizado inteiro 479. Abono, falta, crédito, extra e tolerado zero. Pontas indeterminadas pela justificativa pendente.
-- BASE e cura respondem furo `True`.
-
-`test_v3_lavratura_dia.py:84-86`; `lavratura_dia.py:84-85,92-107`; `pontualidade.py:164-173`.
-
-### Lista integral de x_3
-
-Numeração após o diff. A indicação “inteiro, não precisa” inclui durações cujo zero é exato, mesmo quando seu valor positivo é fracionário.
-
-| Lugar | Cobertura |
-|---|---|
-| lavratura_dia.py:21 — cobertura | inteiro, não precisa |
-| lavratura_dia.py:22 — cobertura | inteiro, não precisa |
-| lavratura_dia.py:57 — devido | inteiro, não precisa |
-| lavratura_dia.py:60 — saldo | arredondado em 61 |
-| lavratura_dia.py:73 — previsto | inteiro, não precisa |
-| lavratura_dia.py:73 — trabalho | inteiro, não precisa |
-| lavratura_dia.py:82 — previsto | inteiro, não precisa |
-| lavratura_dia.py:84 — saldo | arredondado em 61 |
-| lavratura_dia.py:87 — disponível | arredondado em 88 |
-| lavratura_dia.py:87 — falta | inteiro, não precisa |
-| lavratura_dia.py:87 — atraso | resultado arredondado em 88 |
-| lavratura_dia.py:87 — antecipada | resultado arredondado em 88 |
-| lavratura_dia.py:89 — crédito | inteiro, não precisa |
-| lavratura_dia.py:90 — trabalho | inteiro, não precisa |
-| lavratura_dia.py:92 — atraso | resultado arredondado em 93 |
-| lavratura_dia.py:92 — antecipada | resultado arredondado em 93 |
-| lavratura_dia.py:92 — extra | arredondado em 91 |
-| lavratura_dia.py:95 — pontas toleradas | inteiro, não precisa |
-| lavratura_dia.py:95 — resíduo | arredondado em 93 |
-| lavratura_dia.py:98 — máximo | arredondado em 99 |
-| lavratura_dia.py:98 — sinal do resíduo | arredondado em 93 |
-| lavratura_dia.py:98 — mínimo | arredondado em 99 |
-| lavratura_dia.py:104 — saldo | arredondado em 61 |
-| lavratura_dia.py:104 — resto | arredondado em 102, pelo corte existente |
-| lavratura_dia.py:105 — resto | arredondado em 102, pelo corte existente |
-| lavratura_dia.py:107 — previsto | inteiro, não precisa |
-| lavratura_dia.py:107 — descoberto | protegido pelo corte em 102 e pelo saldo em 61 |
-| lavratura_dia.py:108 — tolerado | arredondado em 99 |
-| lavratura_dia.py:110 — realizado | inteiro, não precisa |
-| lavratura_dia.py:113 — falta | inteiro, não precisa |
-| pontualidade.py:103 — delta positivo | inteiro, não precisa |
-| pontualidade.py:105 — delta negativo | inteiro, não precisa |
-| pontualidade.py:146 — teto | campo sem consumo na lavratura |
-| pontualidade.py:152 — previsto | inteiro, não precisa |
-| pontualidade.py:164 — parâmetros | inteiro, não precisa |
-| pontualidade.py:173 — cobertura | inteiro, não precisa |
-| pontualidade.py:177 — duração | inteiro, não precisa |
-| pontualidade.py:179 — teto das pontas | resultados arredondados em lavratura_dia.py:88,93 |
-| pontualidade.py:182 — antecipada | inteiro, não precisa neste ramo |
-| cadastro.py:75 — previsto | inteiro, não precisa |
-| cadastro.py:90 — cadastrado | inteiro, não precisa |
-
-A guarda de crédito de x_3 foi preservada para proteger as frações legítimas do rateio. `lavratura_dia.py:88`; `pontualidade.py:182-185`.
-
-### Quatro defeitos para plantar
-
-**1. Poeira do saldo**
-
-- Trecho `saldo = 0 if saldo is not None and round(saldo, 9) == 0 else saldo`
-- Troca — remover a linha.
-- Cai `poeira a`, furo `True` em vez de `False`. `lavratura_dia.py:61`; `test_v3_lavratura_dia.py:111`.
-
-**2. Poeira da extra**
-
-- Trecho `extra = 0 if extra is not None and round(extra, 9) == 0 else extra`
-- Troca — remover a linha.
-- Cai a conferência complementar de `poeira a`, que injeta a mesma sobra aritmética na cota HE50. Extra `5.684341886080802e-14` em vez de zero. `lavratura_dia.py:91`; `test_v3_lavratura_dia.py:115-119`.
-
-**3. Uma casa decimal**
-
-- Trecho `round(saldo, 9)`
-- Troca — `round(saldo, 1)`.
-- Cai `poeira b`. O segundo real desaparece do saldo e o furo fica falso. `lavratura_dia.py:61`; `test_v3_lavratura_dia.py:111`.
-
-**4. Furo verdadeiro apagado**
-
-- Trecho `furo = bool(previsto and not decidido and not encerramento and not isento_ponto(colab) and (descoberto != 0 or atraso is None or antecipada is None))`
-- Troca — `furo = False`.
-- Cai `poeira b`. `lavratura_dia.py:107`; `test_v3_lavratura_dia.py:111`.
-
-Os quatro efeitos foram conferidos em memória na função isolada, com entradas aritméticas controladas. Certificação pelo Code [nao verificado].
-
-### Teto e entrega
-
-| Arquivo | Linhas acrescidas | Teto |
-|---|---:|---:|
-| `app/ponto/calculador/lavratura_dia.py` | 5 | 5 |
-| `app/ponto/tests/test_v3_lavratura_dia.py` | 12 | 12 |
-
-Diff entregue na cópia, sem commit. HEAD conferido na BASE solicitada. `git diff --check` limpo e nenhuma linha nova acima de 160 colunas. [nao verificado]
-
-**Sem prova** — RED executado no Django, mutantes na bateria real, lint, suíte integral, igualdade financeira e APROVA-DIFF [nao verificado]. Os anexos foram lidos pelo conteúdo fornecido no brief. O registro do aval mais recente no CORTES da BASE [nao verificado]. [nao verificado]
-
-## 01/01 11:10 · sessao bd74f3f840eb · HAIKU-OPERADOR-FAZ · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão executar RED-CERTO e medir as duas rodadas | onde: app/core/tests/test_ia_operador.py:276
-
-Diff entregue na cópia, dentro do teto e sem commit. [nao verificado]
-
-## H-1 a H-8
-
-| Regra | Entrega | Onde |
-|---|---|---|
-| H-1 | Nome parecido pede confirmação. Posto, horário e complementos da frase são considerados. | `app/core/intake_operador.py:128` |
-| H-2 | Conferência dos primeiros nomes do cadastro inteiro, com pergunta genérica e as exceções previstas. | `app/core/intake_operador.py:265` |
-| H-3 | Prévia começa com “Continuando com NOME” quando a pessoa vem da ação em curso. | `app/core/views_ia.py:541` |
-| H-4 | Prévia apresenta entrada e saída quando existe horário único no cadastro. | `app/colaboradores/services/troca_pelo_chat.py:64` |
-| H-5 | Leitura do mês relativo, inclusive na virada do ano. Dia inexistente pede esclarecimento. | `app/core/intake_operador.py:67` |
-| H-6 | Preservados o leitor de escalas e o escritor da confirmação. | `app/core/intake_operador.py:169`, `app/core/views_ia.py:167` |
-| H-7 | Conferência manual dos 100 pedidos fornecidos, resultado abaixo. | `app/core/intake_operador.py:135` |
-| H-8 | REDs escritos antes da cura, incluindo os três casos de origem. | `app/core/tests/test_ia_operador.py:276`, `:312`, `:344`, `:393` |
-
-## Conferência dos 100 pedidos
-
-Mudanças previstas pela leitura individual das frases e do elenco fornecido.
-
-| Pedido | Regra | Resultado previsto |
-|---|---|---|
-| 53 | H-1 | “Neide orn” pede escolha, mostrando P15. |
-| 87 | H-1 | “Neide orn” pede escolha, mostrando P15. |
-
-Ambos contam como certos pelo critério do aval. A previsão estática é de zero novas perguntas sem a pessoa correta. `app/core/intake_operador.py:153`, `:262`
-
-Há nomes mascarados no elenco e faltam as chamadas individuais do modelo. A nota efetiva de pelo menos 95/100 nas duas rodadas permanece **[nao verificado]**.
-
-## Teto
-
-Contagem obtida por `git diff --numstat HEAD`.
-
-| Arquivo | Linhas |
-|---|---:|
-| `app/core/intake_operador.py` | 52 |
-| `app/core/views_ia.py` | 2 |
-| `app/colaboradores/services/troca_pelo_chat.py` | 5 |
-| **Produto** | **59/60** |
-| `app/core/tests/test_ia_operador.py` | **77/80** |
-
-Sintaxe Python e `git diff --check` conferidos. Linhas acrescentadas dentro de 160 colunas.
-
-## Oito defeitos para plantar
-
-Todos aguardam execução pela sessão.
-
-| Nº | Trecho literal e troca | Teste que deve cair | [nao verificado]
-|---|---|---|
-| 1 | Remover `and ativos[0].get('palavras_exatas', 1)` — `intake_operador.py:262` | `test_nomes_e_situacoes` |
-| 2 | Trocar a atribuição de `do_nome` por `do_nome = ditas` — `intake_operador.py:161` | `test_nome_com_posto_e_horario` |
-| 3 | Remover o bloco `if fim < len(ps) and any(...)` que amplia o trecho do nome — `intake_operador.py:153` | `test_nome_cortado_com_trecho_menor_e_visibilidade` |
-| 4 | Trocar `Colaborador.objects.values_list('nome', flat=True)` por `visiveis.values_list('nome', flat=True)` — `intake_operador.py:275` | `test_completa_ou_substitui_acao_aberta`, Joana invisível |
-| 5 | Remover a atribuição que acrescenta `Continuando com` — `views_ia.py:542` | `test_completa_ou_substitui_acao_aberta` |
-| 6 | Trocar a atribuição de `para` por `para = rotulo(te)` — `troca_pelo_chat.py:66` | `test_escala_horarios_e_linha` |
-| 7 | Remover a conversão iniciada por `for m in reversed(list(re.finditer(...)))` — `intake_operador.py:68` | `test_regras_de_data_e_escala` |
-| 8 | Remover `+ (' ' + mes[1] if mes else '')` — `intake_operador.py:110` | `test_mes_relativo_na_frase_e_previa` |
-
-Duas expectativas existentes foram endurecidas conforme o aval. `jaoo da silva` e `da maria amanha`, quando Maria não foi identificada pelo modelo, passam a exigir a pergunta. `app/core/tests/test_ia_operador.py:281`, `:356`
-
-## Provas pendentes
-
-- Vermelho na BASE, motivo do RED, verde da cura e os oito mutantes **[nao verificado]**. [nao verificado]
-- Suíte, duas notas e leitura final do opus **[nao verificado]**. [nao verificado]
-
-LEI-AKITA: origem=app/core/intake_operador.py:234, testemunha=cadastro e frase escrita, RED=app/core/tests/test_ia_operador.py:276, quem-mais-le=app/core/views_ia.py:483, juizes novos=0, padrao=Single Source of Truth.
-
-PERGUNTAS DE LEI: 0
-
-## 01/01 11:05 · sessao 6ef9db52627a · O280 · leitura · origem=Code
-
-RESUMO: lugares 41 | com poeira 16 | troca 5 linhas | proximo: construtor | onde: app/ponto/calculador/lavratura_dia.py:60
-
-**1. Lista.** Contagem por expressão, agrupando as da mesma linha. Incluí conservadoramente toda a pontualidade e o cadastro. O recorte histórico exato da fatia está [nao verificado], pois a cópia veio sem histórico Git.
-
-Arquivo:linha | comparação | origem | recebe poeira de zero? | efeito e cura
----|---|---|---|---
-lavratura_dia.py:21 | `_cobertura(...)` | soma de interseções positivas | não | destino correto
-lavratura_dia.py:22 | `_cobertura(...)` | idem | não | destino correto
-lavratura_dia.py:57 | `intra.devido == 0` | cadastro e piso legal | não | nada
-lavratura_dia.py:60 | `max(0, previsto-trabalho)` | subtração | sim | saldo falso, limpar na origem
-lavratura_dia.py:72 | `previsto != 0` | cadastro | não | nada
-lavratura_dia.py:72 | `trabalho != 0` | soma de trechos positivos | não | nada
-lavratura_dia.py:81 | `previsto == 0` | cadastro | não | nada
-lavratura_dia.py:83 | `saldo != 0` | saldo | sim | pontas indeterminadas, furo falso, cura em 60
-lavratura_dia.py:86 | `max(0, saldo-...)` | subtração | sim | abono residual, limpar disponível
-lavratura_dia.py:86 | `falta or 0` | previsto | não | nada
-lavratura_dia.py:86 | `atraso or 0` | pontualidade | sim | sobra na conta
-lavratura_dia.py:86 | `antecipada or 0` | pontualidade | sim | sobra na conta
-lavratura_dia.py:87 | `credito == 0` | inteiros positivos e cobertura positiva | não | nada
-lavratura_dia.py:88 | `trabalho == 0` | soma positiva | não | nada
-lavratura_dia.py:89 | `atraso or 0` | pontualidade | sim | poeira no resíduo
-lavratura_dia.py:89 | `antecipada or 0` | pontualidade | sim | poeira no resíduo
-lavratura_dia.py:89 | `extra or 0` | soma de cotas | sim | limpar extra na origem
-lavratura_dia.py:91 | `atraso == antecipada == 0` | pontas | não neste ramo | `p.tolerada` garante zeros, pontualidade.py:167–173
-lavratura_dia.py:91 | `residuo >= 0` | identidade | sim | troca de ramo, neutralizada pelo corte do resto
-lavratura_dia.py:94 | `max(0, min(...))` | variação e resíduo | sim | tolerado falso
-lavratura_dia.py:94 | `residuo >= 0` | identidade | sim | sinal residual
-lavratura_dia.py:94 | `min(0, max(...))` | variação e resíduo | sim | tolerado falso
-lavratura_dia.py:99 | `saldo != 0` | saldo | sim | descoberto indeterminado, cura em 60
-lavratura_dia.py:99 | `max(0, resto)` | resto | não, após 97 | protegido
-lavratura_dia.py:100 | `resto < 0` | resto | não, após 97 | protegido
-lavratura_dia.py:102 | `bool(previsto ...)` | cadastro | não | nada
-lavratura_dia.py:102 | `descoberto != 0` | resto ou dúvida | não diretamente | protegido por 60 e 97
-lavratura_dia.py:103 | `(tolerado, causa) ... if cond` | variação | sim | causa falsa, cura em 94
-lavratura_dia.py:105 | `real.minutos or 0` | inteiro | não | turnos.py:768
-lavratura_dia.py:108 | `True if falta` | previsto | não | nada
-pontualidade.py:103 | `delta > 0` | diferença direta de instantes | não | zero exato
-pontualidade.py:105 | `delta < 0` | idem | não | zero exato
-pontualidade.py:146 | `max(0, previsto-real)` | subtração | sim | teto residual
-pontualidade.py:152 | `not c.regua.previsto_min` | cadastro | não | nada
-pontualidade.py:164 | `parametros.get(k) or REGUA_LEGAL[k]` | parâmetro | não | nada
-pontualidade.py:173 | `max(0, b-a)` | cobertura | não para zero real | cobertura integral soma os mesmos trechos
-pontualidade.py:177 | `0 < duracao` | cadastro | não | nada
-pontualidade.py:179 | `max(0, previsto-real)` | subtração | sim | teto residual nas pontas
-pontualidade.py:182 | `if antecipada` | pontas antes do rateio | não | zero exato
-cadastro.py:75 | `previsto > 0` | cadastro | não | nada
-cadastro.py:90 | `0 < cad` | cadastro | não | nada
-
-Em dia_e_pares.py:58, `previsto` é booleano (turnos.py:73–90). Em diff_calculador.py:70–102, nenhuma comparação de minutos com zero.
-
-**2–3. Nascimento e troca.** `trabalho` e `credito` somam durações positivas. `saldo`, `disponivel`, `abono`, `extra`, `residuo` e `tolerado` podem carregar sobra. As pontas também recebem o rateio de pontualidade.py:179–185. Conservar seus valores, pois os `or 0` preservam o número e o corte em lavratura_dia.py:97 protege a identidade. Cinco linhas propostas, preservando as frações genuínas:
-
-- Antes de lavratura_dia.py:10: `def _sem_poeira(v): return 0 if v is not None and round(v, 9) == 0 else v`
-- lavratura_dia.py:60: `saldo = max(0, _sem_poeira(previsto-trabalho)) if previsto is not None and trabalho is not None else None`
-- Após lavratura_dia.py:86: `if not (p and p.credito): disponivel = _sem_poeira(disponivel)`
-- lavratura_dia.py:88: `extra = 0 if trabalho == 0 else _sem_poeira(sum((n.he50_min, n.he100_min))) if n and None not in (n.he50_min, n.he100_min) else sem_medida`
-- lavratura_dia.py:94: `tolerado = _sem_poeira(max(0, min(residuo, variacao)) if residuo >= 0 else min(0, max(residuo, variacao)))`
-
-**4. Contraexemplo.** Um microssegundo vale 1,6667e-8 min (models.py:28). Porém o rateio pode produzir fração legítima menor. Conferi em Python, com crédito de 1 min e marcas `08:00:00.000001 08:43 09:13 11:02:59.000001 11:52 17:19`, abono de `2.525252576490722e-11`. Arredondar indiscriminadamente o disponível apagaria esse crédito. Daí a guarda da terceira linha (pontualidade.py:182–185; lavratura_dia.py:86–87).
-
-O gabarito `segundos limite` exige exatamente trabalho `473.98333333333335` e descoberto `0.01666666666665151`. Arredondar todo o resíduo a nove casas quebraria a igualdade. Manter o corte de um segundo da BASE (test_v3_lavratura_dia.py:81; lavratura_dia.py:97).
-
-**5. Testes, três linhas acrescidas à tabela existente** (test_v3_lavratura_dia.py:67–107). [nao verificado]
-
-- `('poeira a','08:00 08:43:25 09:13 10:51:52 11:52 17:29:43','08:00 17:30 08:43 09:13',480,dict(decisao='nao'),[],[(DIA,'pendente')],(480,479.99999999999994,0,0,0,0,0,0,False),dict(realizado=478,extra=0,credito=0,falta_descoberta=False),{'decisão administrativa pendente':False}),`
-- `('poeira b','08:00 08:43 09:13 10:52 11:52 17:19','08:00 17:30 08:43 09:13',480,dict(decisao='nao'),[],[(DIA,'pendente')],(480,469,0,0,None,None,11,0,True),dict(realizado=469,extra=0,credito=0,falta_descoberta=None),{'decisão administrativa pendente':True}),`
-- Após a configuração do caso 4: `if caso.startswith('poeira '): c = c._replace(pausas=c.pausas+((time(10,52),time(11,52)),),regua=cadastro.Regua(480,90,90))`
-- BASE a conferida por execução das funções puras extraídas da cópia: previsto 480, realizado 478, trabalho e conhecido `479.99999999999994`, pontas None, abono/falta/crédito/descoberto/tolerado/extra/noturnos/indenização zero, furo True, falta descoberta None. A troca põe pontas zero, furo False, falta descoberta False. BASE b: `43+99+327=469`, descoberto 11, acima da tolerância de 10. Demais campos conforme a tabela (lavratura_dia.py:105–111). Execução integral Django [nao verificado].
-
-**6. Defeitos plantados.** Conferidos em memória: retirar limpeza do saldo → a fica vermelha; forçar furo False → b fica vermelha; retirar corte do resto → a volta a ter descoberto `5.684341886080802e-14` e furo True (lavratura_dia.py:60,97,102). Nenhum arquivo alterado. Suíte integral e aprovação final [nao verificado].
-
-_2911 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2915 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
