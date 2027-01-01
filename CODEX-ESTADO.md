@@ -1,7 +1,120 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 00:10** · publicado em **01/01/2027 00:10** (UTC-3)
+> Ultima resposta processada: **01/01/2027 00:11** · publicado em **01/01/2027 00:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 00:11 · sessao 78fe69bde776 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
+
+RESUMO: cabe | proximo: recompor P3, atualizar declarações e rodar RED | onde: app/docs/CORTES.md:4701
+
+**Saldo das 17 ligações:** sete têm caminho demonstrado, oito conservam corte e duas ficaram inconclusivas. Ocorrência efetiva em produção [nao verificado]. A estimativa de tamanho cabe no teto, conforme item 6.
+
+## 1. As quatro que seguraram
+
+**1. `tarefa_do_dia → aplicar_tolerancia` — SIM. Declarada.**
+
+- Porta: `app/config/urls.py:28` → `app/colaboradores/urls.py:34` → `app/colaboradores/views.py:2264` → `app/colaboradores/services/calendario.py:1085,275` → `app/chamados/services/tarefa_do_dia.py:1328,787`.
+- Dia anterior sem rota → calendário → resumo de abertos → motor comercial → tolerância. `app/colaboradores/services/calendario.py:369,833`, `app/ponto/services/espelho.py:399,1257`, `app/core/regua_cct.py:517`, `app/ponto/services/fechamento.py:419`, `app/ponto/motor_calculo_v2.py:3793,2914,2642`.
+- O corte continua depois da apuração, em `resumo_abertos_do_periodo`. `app/ponto/services/espelho.py:393,407`.
+
+**2. `reconciliar_por_ausencia → motivo_do_veto` — SIM. Declarada.**
+
+- Sinal da ausência, depois do commit → reconciliação por ausência aprovada → callback → gravação do estado → sinal síncrono do chamado → cartório → impressão do veto. `app/ponto/signals.py:305,318`, `app/chamados/services/silencio_ausencia.py:105,131`, `app/chamados/services/fecho_runtime.py:158`, `app/chamados/models.py:708,338`, `app/chamados/signals.py:233`, `app/ponto/services/cartorio.py:2510,1130,1657,1580`.
+
+**3. `reconciliar_por_ausencia → fio_vivo` — SIM. Declarada.**
+
+- Mesmo caminho da anterior. Havendo outro chamado vivo no dia, o cartório consulta o fio. `app/ponto/services/cartorio.py:1645,1648`, `app/chamados/juizes.py:1734`.
+- Nas duas ligações, `_pular_lavra_em_competencia_fechada` protege agora a lavra fora do vínculo. O caminho dentro do vínculo permanece. `app/ponto/services/cartorio.py:1313-1329`. Data exata dessa alteração [nao verificado].
+
+**4. `ChamadoColaborador.abrir → competencia_entregue` — SIM. Declarada.**
+
+- Sinal da batida → reconciliador → reatar pergunta órfã → reemissão C2 → reabertura → save → sinal do chamado → cartório → guarda da entrega. `app/ponto/signals.py:245,254`, `app/chamados/reconciliador.py:1877,1996,2091,1209`, `app/chamados/models.py:1022,1122,1552,338`, `app/chamados/signals.py:233`, `app/ponto/services/cartorio.py:2510,1130,1674,1426`, `app/chamados/services/vigia_fio.py:861`, `app/folha/export.py:731`.
+- Ata anterior sem marca e ponta sem par recém-detectada permitem `exigir_trava=False`. A proteção da ordem inversa conserva esse caminho. `app/ponto/services/cartorio.py:1066,1679,2455-2473`.
+
+## 2. As outras treze
+
+| Ligação | Caminho | Corte ou prova na main | Lista |
+|---|---|---|---|
+| Órfã → `periodos_do_dia` | Não | `fortes=True`. `app/escala/services/regeneracao.py:138,151`, `app/chamados/juizes.py:133` | Limite |
+| Órfã → `vinculo_do_dia` | Não | Mesmo retorno. `app/chamados/juizes.py:133` | Limite |
+| Órfã → `turno_cruza_meia_noite` | Não | Mesmo retorno. `app/chamados/juizes.py:133` | Limite |
+| Tarefa → `decidir_tipo_estrito` | Não | Simulação desligada. `app/colaboradores/services/calendario.py:369,404,1085` | Limite |
+| Tarefa → `competencia_fechada` | Não | `conferir_f6=False`. `app/chamados/services/tarefa_do_dia.py:635`, `app/ponto/services/fechamento.py:2049,2097` | Limite |
+| Tarefa → `eventos_do_fechamento` | Não | `somente_abertos=True` pula `_ler_folha`. `app/ponto/services/espelho.py:407`, `app/relatorios/cartao_pela_celula.py:363-367` | Limite |
+| Tarefa → `dia_encerrado` | Não | Mesmo corte da leitura mensal. `app/relatorios/cartao_pela_celula.py:363`, `app/ponto/services/fechamento.py:494-506` | Limite |
+| Reconciliar → `dia_da_pergunta_trancado` | **Sim** | Sinal S143 → S128. `app/chamados/signals.py:99,127`, `app/chamados/services/disputa_emissao.py:2323,2352` | Declarada |
+| CSF → `dia_da_pergunta_trancado` | Não | `ignorar_tranca=True`. `app/ponto/supra_juiz.py:759`, `app/chamados/models.py:2150` | Limite |
+| Abrir → `dia_da_pergunta_trancado` | **Sim** | Sinal → cartório → E2. `app/chamados/signals.py:233`, `app/ponto/services/cartorio.py:2254-2258`, `app/chamados/reconciliador.py:855` | Declarada |
+| Abrir → `pode_agir_chamado` | Não deu para dizer lendo | Reabertura automática sem autor ou motivo. `app/chamados/models.py:1122,1483`, `app/chamados/services/trilha_reabertura.py:35` | Limite provisório |
+| Abrir → `periodo_trancado` | **Sim** | E2 abre consulta com perguntas frescas. `app/chamados/reconciliador.py:748`, `app/chamados/juizes.py:1355,1228` | Declarada |
+| Reconciliar → `pode_agir_chamado` | Não deu para dizer lendo | Callback retorna antes da transição humana. `app/chamados/services/fecho_runtime.py:158-173` | Limite provisório |
+
+**Três ligações adicionais saem do limite por caminhos que a leitura de 24/12 deixou passar.**
+
+- S143 recebe o fecho por ausência com pergunta validada ainda sem materialização. Ela passa pelo filtro do S128, C6 responde falso e a tranca é consultada diretamente. `app/chamados/models.py:2149`, `app/chamados/services/disputa_emissao.py:2224,2348,2352`.
+- Uma reabertura pode acordar o cartório enquanto outra cobrança do mesmo dia foi absolvida. O E2 consulta perguntas do colaborador inteiro e alcança tanto a tranca da pergunta quanto a do período. `app/ponto/services/cartorio.py:1854,1862,2254`, `app/chamados/reconciliador.py:748,804,855`.
+
+## 3. Volta do patch
+
+Cinco arquivos conservam exatamente o hash da base do anexo. O registro mudou. A aplicação integral do patch [nao verificado].
+
+| Arquivo | Situação e resolução |
+|---|---|
+| `app/core/juizes.py:1524` | Hash diferente. Contexto final preservado, quatro linhas adiante. Reaproveitar a inserção sobre o registro atual. |
+| `app/core/management/commands/gerar_diagrama.py:435` | Hash igual. Reaproveitar. |
+| `app/core/mapa/contrato.py:157` | Hash igual. Reaproveitar leitura do valor de `JUIZES`. |
+| `app/core/tests/test_piramide_dos_juizes.py` | Arquivo novo do anexo, ausente na cópia. |
+| `app/core/tests/test_selo_mapa_contrato.py:34` | Hash igual. Reaproveitar. |
+| `bin/tests/test_juiz_novo_tem_corte.sh:28` | Hash igual. Reaproveitar a leitura corrigida e a base somente conferida. |
+| `bin/tests/juizes_antes_da_trava.txt:38` | Hash igual. Entram as duas autoridades históricas do motor. |
+
+O conflito previsto é de conteúdo. O registro ganhou quatro perguntas e baixou dois pendentes. O teste guardado ainda exige ligações reais no limite. Atualizar essas expectativas e as coordenadas das provas. `app/core/juizes.py:217,769,772,825,833,1350`, `app/docs/CORTES.md:4702`.
+
+## 4. Ligações novas, por família
+
+| Família e dona | Achado | Destino |
+|---|---|---|
+| Turno, O280 | Novo `vao_da_jornada`. `app/core/juizes.py:217`, `app/ponto/turnos.py:393` | Camada 1 |
+| Tela, FOLGA-NO-RESOLVER-DIA | Novo `abono_oferecido_no_dia`. `app/core/juizes.py:769`, `app/colaboradores/services/calendario.py:115` | Camada 2 |
+| Tela, UNIFORMES | Novo `dias_uteis_decorridos`. `app/core/juizes.py:772`, `app/colaboradores/services/uniformes.py:215` | Camada 1 |
+| Escala, ESCALA-BOTAO-ADMIN | Novo `escala_descreve_a_pessoa`. `app/core/juizes.py:1350`, `app/escala/services/escala_descreve.py:19` | Camada 2 |
+
+- **Motor O280:** o V3 consome vínculo, marcos, períodos e pausa pelas autoridades existentes. Leituras certas de consumidor. `app/ponto/calculador/dia_e_pares.py:31,38,100`, `app/ponto/calculador/cadastro.py:40,68`, `app/ponto/calculador/pausa_janela.py:39,56`.
+- **Limites novos do motor:** `turnos_do_colab`, `turno_aberto_de` e `classificar_export` alcançam estaticamente `vao_da_jornada`. O argumento `jornada_v3=False` corta esses percursos. Dona O280, limite ESMERIL-V2. `app/ponto/turnos.py:1193,1341,1582,2092,2444`, `app/folha/export.py:587,995`.
+- **Resolver:** abono → janela, vínculo, K9, K4 e F6. Certas, declarar. `app/colaboradores/services/calendario.py:128,134,142`, `app/ponto/services/fechamento.py:2076,2083,2110`. Tarefa → abono fica no limite pelos parâmetros padrão. `app/colaboradores/services/calendario.py:404,1052,1075`.
+- **Folha, AUSENCIA-UMA-VIGENTE:** `classificar_export` → janela e cobertura de ausência. `status_do_dia_lavrado` → janela. Certas, declarar. `app/folha/export.py:1179,1258,139,168`, `app/ponto/turnos.py:2963`, `app/ponto/status_dia.py:328`.
+- **Escala:** `escala_descreve_a_pessoa` → vínculo. Certa, declarar. `app/escala/services/escala_descreve.py:38`, `app/core/feriados.py:159`.
+- **Central:** novos consumidores de pergunta respondida, entrega e mensagem não lida. `app/chamados/services/resolver_lavrado.py:110`, `app/chamados/views_resolver.py:251`, `app/chamados/services/fio.py:677`.
+- **Folha gestão:** consumidores de prontidão, tranca e classificação. `app/folha/services/gestao_fechamento.py:114,125,144`.
+- **Contas, ESCOPO-POR-BASE:** novos leitores de desligamento e permissões. `app/core/views_contas_setores.py:193,269`, `app/colaboradores/services/estrutura.py:252,354`.
+
+Os três últimos são consumidores. A guarda de composições trabalha entre autoridades. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:21,27-35`.
+
+Nenhuma nova ligação proibida foi demonstrada nesses casos. Saldo completo de dívidas, ciclos e incertezas da primeira rodada [nao verificado].
+
+## 5. Tempo
+
+- O custo maior é ler e analisar a árvore, resolver os imports e percorrer auxiliares até cada autoridade. A base já permite indexação por arquivo. `app/core/management/commands/gerar_diagrama.py:435,520,610,723`.
+- No guardado, o selo de recálculo analisa novamente os Python e a enumeração de ciclos percorre caminhos repetidos. Reutilizar fontes, AST, índice e grafo entre os quatro selos. Referência de encaixe `app/core/management/commands/gerar_diagrama.py:579`.
+- Medir o recorte isolado nas duas máquinas. O teto é 60 segundos em cada uma. `app/docs/CORTES.md:4705`. Tempo efetivo na pista e VM [nao verificado].
+
+## 6. Tamanho e ordem
+
+Estimativa além do guardado, sem contar declarações [nao verificado].
+
+| Trabalho | Guarda | Testes | [nao verificado]
+|---|---:|---:|
+| Dívidas nominais, catraca e mensagem de erro | 21 | 28 |
+| Reclassificação das ligações e expectativas | 0 | 26 |
+| Reutilização das leituras e procura de ciclos | 27 | 22 |
+| Conferência das novas perguntas e regressões | 0 | 24 |
+| **Total estimado** | **48/60** | **100/120** |
+
+Ordem: reaplicar, reconciliar as sete ligações e os limites, classificar o registro atual, apurar o saldo estático, inscrever dívidas com dona, RED, defeitos plantados, medir os 60 segundos, verificador, suíte, bateria e leitura final. `app/docs/CORTES.md:4701-4714`.
+
+A vez obedece às esperas registradas, incluindo as posteriores da gaveta e dos colaboradores. `app/docs/CORTES.md:4829,4860,5038`.
+
+PERGUNTAS DE LEI: 0
 
 ## 01/01 00:10 · sessao 1012fc37a629 · PILULA-UMA-MEDIDA · verificador · origem=Code
 
@@ -897,55 +1010,4 @@ RED esperado em `test_janela_he_pausa_parcial_e_dia_fechado`, porque a confirma�
 
 Diff na cópia, sem commit. [nao verificado]
 
-## 31/12 23:11 · sessao a29a12356522 · O280 · verificador · origem=Code
-
-RESUMO: bloqueia 6 | fila 7 | proximo: corrigir e provar na volta 3 | onde: app/ponto/calculador/he_diaria.py:131
-
-**1. Pendência — bloqueio 1.**
-
-- Os quatro casos fecham. Pendência + decidida = autorizada: 20+10=30, 30+5=35, 28+20=48 e 25+6=31. As pontas e a base são fisicamente distintas. `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:56`, `app/ponto/calculador/pausa_janela.py:119–126`.
-- Saída 17:20, pausa de 30: trabalho 530, indenização/devolução 30, pendência 20. Correto. `app/ponto/calculador/he_diaria.py:128–131`, `app/ponto/calculador/intrajornada.py:84–85`.
-- **Bloqueio:** 07:40/12:00/13:10/17:00, previsto 480. Base 470, fora 20, pendência 20. Autorizado, trabalha 490 e recebe 10. Viola a conservação exigida por V-1. `app/ponto/calculador/he_diaria.py:117–131`.
-- Declarada de 20 na saída, trabalhada só 10: não duplica fisicamente. O mesmo defeito de conservação persiste com atraso compensando parte da ponta. `app/ponto/calculador/he_diaria.py:121–136`.
-- B09 correto: 540×8/7−480=137,142857 legais, classes 120/17,142857 e extensões noturnas físicas 105/15. `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:63–69`.
-
-**2. Saída do almoço — bloqueio 2.**
-
-- Os casos de 45 minutos de pausa fecham com antecipada 285. Só 08:00/12:00 permanece em dúvida. `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:110–119`.
-- Café de 10 minutos dentro do bloco fica abaixo do piso de 15, corretamente sem resolver a saída do almoço. Entre dois blocos da mesma jornada, porém, qualquer vão positivo recebe `fonte='batida'`. Assim, 08:00–10:00|10:10–12:00 pode produzir desconto de 250 sem decisão. F5-S exige dúvida. `app/ponto/turnos.py:541–563`, `app/ponto/calculador/pausa_janela.py:82–107`, `app/ponto/calculador/pontualidade.py:109,156`.
-- O caminho de blocos separados existe na rotina do partido. Ocorrência efetiva na frota [nao verificado]. `app/ponto/calculador/dia_e_pares.py:34`, `app/ponto/turnos.py:1387`.
-
-**3. Abono — bloqueio 3.**
-
-- A guarda do dia misto agora zera o desconto integral e conserva teto e tolerância indeterminados. Crédito parcial sozinho segue sem resolver a classificação. `app/ponto/calculador/pontualidade.py:123–126`.
-- **Regressão restante:** dia integralmente abonado, com duas pausas julgadas e somente uma cadastrada, pode receber desconto indeterminado quando `_pontas` devolve `None`. A BASE aplicava o abono antes dessa guarda. `app/escala/utils.py:559–560`, `app/ponto/calculador/pontualidade.py:137–141,160–164`.
-
-**4. Feriado — bloqueio 4.**
-
-- Nos quatro casos escritos, a recusa nas duas jornadas zera corretamente a HE. Uma recusa e silêncio deixam dúvida. Trabalho 1140 e noturno 300 permanecem calculáveis. `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:140–148`, `app/ponto/calculador/noturno.py:95–104`.
-- Se também houver volta da pausa indeterminada, a saída antecipada da função precede a guarda da recusa integral. HE recusada volta a `None`. Consulta falha mantém a dúvida, mas a guarda mista omite a causa específica da falha. `app/ponto/calculador/noturno.py:78–104`.
-
-**5. Noturno — bloqueio 5.**
-
-- 294 = 240+54, e 294×8/7=336. Na segunda variante, a volta incerta altera dez minutos noturnos. Gabaritos corretos. `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:149–153`.
-- A prorrogação também depende da volta. Pausa 00:00–05:00 dá 120 noturnos num turno 22–07. Volta valorada às 04:55 dá 245. A ampliação da janela contempla esse efeito. `app/ponto/calculador/noturno.py:23,87`.
-- **Duas pausas:** retornos cadastrados 20:50 e 06:10, batidos 21:00 e 06:00, sem prorrogação. Os 420 minutos de 22–05 são certos. A faixa única de 20:50 a 06:10 os apaga indevidamente. `app/ponto/calculador/noturno.py:84–89`.
-
-**6. Herança — bloqueio 6.** Turno aberto, relâmpago e cadastro indeterminado conservam as guardas. Entretanto, falha da consulta de HE tornou-se aviso na intrajornada. Em jornada 08:00–14:30 com base limitada a 240, devolve devido zero, embora a autorização desconhecida possa elevar o devido a 60. Na BASE havia causa de indeterminação. `app/ponto/calculador/intrajornada.py:10,25–38,69`. Igualdade das demais respostas [nao verificado].
-
-**7. Provas.** Placar fornecido verde nas quatro curas, 17+7 defeitos mordidos. Os testes apontados têm asserções efetivas e gabaritos literais. Nenhum vermelho prévio identificado entre os mordedores. RED na BASE e identificação dos 14 `expected failures` [nao verificado]. `x_7_placar.txt:1–28`, `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:56–61`.
-
-**8. Teto e proibidos.** Contagem das adições do x_1 consolidado: produto 245/255, testes 216/218. Dentro do teto. Hash independente [nao verificado]. [nao verificado]
-- Pelo patch, v2 intocado, nenhuma troca de pagador, gravação de competência, abertura da fatia 11+, lei numerada nova, exceção pessoal, nome ou CPF. Porta nova restrita ao noturno e ao DIFF. Igualdade paga em produção [nao verificado]. `app/ponto/calculador/noturno.py:109`, `app/ponto/management/commands/diff_calculador.py:90–101`, `app/ponto/tests/test_s5b_porta_unica.py:66–98`.
-
-**Fila preservada da leitura anterior**
-
-- n03 original, primeira chamada da janela. `app/ponto/calculador/noturno.py:32`.
-- Variantes de folga incerta, intermitente e folga-feriado. `app/ponto/calculador/he_diaria.py:79–102`.
-- Cadastro do degrau e folga-feriado 12x36. `app/docs/BACKLOG.md:1056,3468`.
-- Compensação e HE semanal. `app/ponto/calculador/noturno.py:110–115`.
-- Abono sobre parte fechada de jornada aberta. `app/docs/BACKLOG.md:1787`.
-- Composição da competência e trabalho órfão. `app/ponto/services/fechamento.py:1022`.
-- F7-O, entrada 04:55 e alcance da prorrogação. `app/ponto/calculador/noturno.py:23`.
-
-_2724 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2725 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
