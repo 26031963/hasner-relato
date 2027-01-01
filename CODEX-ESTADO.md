@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 10:49** · publicado em **01/01/2027 10:49** (UTC-3)
+> Ultima resposta processada: **01/01/2027 10:51** · publicado em **01/01/2027 10:51** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 10:51 · sessao 679e3f7cf324 · - · - · origem=Ronald (tmux)
+
+O125 permanece abaixo do gatilho de reabertura, O117 tem colisão de regras sem casos medidos, F2 aguarda o portão estrutural agora definido em 20/20, O31 foi parcialmente absorvida e perdeu o executor pelo corte de dezembro, O43 continua sem o rastro completo solicitado. Evidências, consultas e classificações encaminhadas ao agente principal.
+
+## 01/01 10:51 · sessao e492e5ffafca · - · - · origem=Ronald (tmux)
+
+| BACKLOG | Item | Saída | Motivo |
+|---|---|---|---|
+| 793 | BO-DISPUTA | ESPERA PALAVRA | Estacionada após 25 voltas, absorvida pela RAIZ F1. CORTES:921–923,978–983 |
+| 1050 | E1 C17 | LISTA AO DP | HE zero e intra indenizada pelo cadastro. LEIS:79,82 |
+| 1050 | E1 C16 | LISTA AO DP | Suprimido depende do intervalo devido cadastrado. LEIS:80–81 |
+| 1050 | E1 C06 | LISTA AO DP | CCT decide prorrogação pelo cadastro. LEIS:85 |
+| 1150 | HX-AUTOR-MUDO | OBRA | Selo aceita atribuição de autor explicitamente nula. chamados/tests/test_contract_autor_muda.py:25,53 |
+| 1215 | O121 A1 | JA FAZ | Ato humano individual passa, observadas guardas vigentes. ponto/portas/celula.py:255,287,493 |
+| 1416 | BUG-8792 | FECHAR | Falta decidida e furo distintos, rateio compartilhado pelo escritor. ponto/models.py:358–366, folha/export.py:196–213 |
+
+HX é a primeira obra independente candidata, com teto proposto de uma volta de instrumento. RED sintético `p.materializada_em=agora; p.materializada_por_id=None; p.save(...)` precisa acusar ausência de autor. Atualmente a regex exige apenas atribuição textual. Lei L-007, app/docs/LEIS.md:65. Sem alteração de produto, dinheiro ou migrations. Medida histórica de 03/09, 94 carimbos sem autor, 87 recusas, chamados/tests/test_contract_autor_muda.py:1–12. Medida atual [nao medido]. As sondas e evidências detalhadas foram enviadas ao agente principal.
 
 ## 01/01 10:49 · sessao f76e9458eba1 · O280 · construtor · origem=Code
 
@@ -714,163 +732,4 @@ RESUMO: verde | fila 8 | proximo: leitura final no rito do aval | onde: app/temp
 7. Esc com confirmação simultânea ou ouvintes duplicados pelo histórico HTMX [nao verificado].
 8. Ordem cronológica do RED e suíte sobre a árvore final com o dublê [nao verificado]. `x_6_placar.txt:36-49`. [nao verificado]
 
-## 01/01 10:20 · sessao c2ead73172d9 · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: verde | proximo: sessão executar a suíte | onde: app/colaboradores/tests/test_volta_calendario_drawer.py:31
-
-Diff idêntico ao x_1 anexado.
-
-- `app/colaboradores/tests/test_volta_calendario_drawer.py:31` — adicionado o dublê de `sincronizarTecladoDrawer`.
-- `app/ponto/tests/test_smoke_gaveta_ausencia.py:76–77` — três linhas condensadas em duas, preservando todas as conferências e sua ordem.
-
-Somente esses dois testes foram alterados. Nenhuma linha de produto, nenhum teste novo e nenhum commit. [nao verificado]
-
-**Sem prova:** execução dos testes, suíte e RED [nao verificado]. [nao verificado]
-
-## 01/01 10:19 · sessao 22f911178b98 · PILULA-UMA-MEDIDA · leitura · origem=Code
-
-RESUMO: pronto | perguntas 0 | proximo: construtor Codex, RED primeiro, na vez do aval | onde: app/templates/colaboradores/detalhe.html:7
-
-O aval foi lido no anexo fornecido. Cópia avulsa de `x_1_aval.txt` [nao verificado]. Nenhuma construção executada.
-Nas referências abaixo, `detalhe.html` é `app/templates/colaboradores/detalhe.html`, e `CSS` é `app/static/css/hasner-ponto.css`.
-
-### a) O título
-
-- Usar `h1` sem classe especial e `p` abaixo, conservando matrícula, empresa, posto e escala. O modelo está em `CSS:298-301`, `app/templates/colaboradores/lista.html:35` e `app/templates/core/_gestao_campo_pessoa.html:3-4`.
-- As atuais `hx-page-header`, `hx-page-title` e `hx-page-subtitle` pertencem ao CSS legado. As duas cascas carregam `hasner-ponto.css`. `app/static/css/hasner-ui.css:410-425`, `app/templates/base.html:17`, `app/templates/base_app.html:17`.
-- Voltar mantém o tag `voltar`, origem recebida e fallback `core:painel_operacional`. O include omite o link quando há `app` na query. `detalhe.html:9`, `app/templates/core/_voltar.html:6-11`. A prova exige um único Voltar e retorno exato à origem. `app/core/tests/test_setas_voltar_origem.py:262-292`.
-
-### b) Os números
-
-N = existe `score_360`. F = existe `fechamento_360`. As novas cores seguem o item (2b) do anexo.
-
-| Nome atual | Variável | Aparece | Cor atual | Quadro/cor nova | Fonte |
-|---|---|---|---|---|---|
-| batidas | `total_batidas` | Sempre | #374151 | Batidas/cinza | detalhe.html:17 |
-| com GPS | `total_geo` | Sempre | #166534 | Batidas/verde | detalhe.html:18 | [nao verificado]
-| fora do posto | `total_ponto_fora` | > 0 | #991b1b | Batidas/vermelho | detalhe.html:19 |
-| sem GPS | `total_sem_gps` | > 0 | #c2410c | Batidas/amarelo | detalhe.html:20 |
-| Score total | `score_360.score_total` | N | #1a3a6b | Nota/azul | detalhe.html:29-30 |
-| Assiduidade | `score_360.score_assiduidade` | N | #16a34a | Nota/azul | detalhe.html:33-34 |
-| Pontualidade | `score_360.score_pontualidade` | N | #0078d4 | Nota/azul | detalhe.html:37-38 |
-| Escala | `score_360.score_escala` | N | #d97706 | Nota/azul | detalhe.html:41-42 |
-| Incidentes | `score_360.score_incidentes` | N | #7c3aed | Nota/azul | detalhe.html:45-46 |
-| HE no mês | `fechamento_360.horas_extras` | N e F | #dc2626 | Mês/azul | detalhe.html:50-51 |
-| Inconsistências | `fechamento_360.inconsistencias` | N e F | #dc2626 | Mês/vermelho se > 0, senão azul | detalhe.html:54-55 |
-| DSR perdido | `fechamento_360.semanas_dsr_perdido` | N e F | #d97706 | Mês/amarelo se > 0, senão azul | detalhe.html:58-59 |
-
-- Sem nota, desaparecem Nota, Mês e Ausências recentes, mesmo havendo fechamento e ausências. Sem fechamento, desaparece somente Mês. `detalhe.html:26-82`.
-- Preservar `floatformat:1` seguido de `h` na HE. Os totais vêm das batidas apuráveis e dos alertas vigentes, enquanto o mapa mostra marcações cruas. `detalhe.html:50`, `app/colaboradores/services/detalhe.py:15-69`.
-- Montar `quadros=[{'titulo': ..., 'itens': [{'rotulo': ..., 'numero': ..., 'cor': ...}]}]` com os valores já carregados. Incluir `core/_barra_gestao.html` com `barra_quebra=True`. `app/templates/core/_barra_gestao.html:12-33,64-73`.
-- Sem `href`, `attrs`, `atalho` e `pilula_link`, cada número sai como `span.hx-stat.hx-stat-fx`. A mão vem de `cursor:pointer` inline no partial. O movimento vem de `CSS:576-578`.
-- Solução local em `#ficha-numeros .hx-stat-fx`: `cursor:default!important`, `transition:none`, `transform:none`, `box-shadow:none`. A especificidade do ID vence os estados de hover e active. `app/templates/core/_barra_gestao.html:69`, `CSS:576-578`.
-
-### c) Os seis quadros
-
-Usar `hx-card` e `h2.hx-card-title`, como em `app/templates/core/config/_contas_setores_atividades.html:2-4`. A medida efetiva vem das regras `hx-card` e `h2` em `CSS:299,413-420`.
-
-| Quadro | Linhas atuais | Preservar |
-|---|---|---|
-| Ausências recentes | detalhe.html:63-82 | Condição, mês atual, data, tipo e ordem |
-| Localização das batidas | detalhe.html:92-106 | Quantidade, período, mapa e estado vazio |
-| Pautas | detalhe.html:108-126 | `data-pautas-do-colab`, estados, texto, data, rolagem 160px |
-| Alertas de localização | detalhe.html:128-151 | Tipos, data, coordenadas, link Ver, rolagem 110px |
-| Batidas com GPS | detalhe.html:153-197 | Cinco colunas, ordem, período, foto, link GPS, rolagem 240px |
-| Calendário de Ponto | detalhe.html:201-218 | Subtítulo, área de carregamento, calendário e ações internas |
-
-- Nas duas tabelas usar exclusivamente `hx-table-modelo`: letra 11, linha 28px, cabeçalho fixo de letra 10, sem mão ou realce de ordenação. `CSS:432-477`.
-- `hx-table` acionaria JavaScript de ordenação, redimensionamento, preferências, busca quando presente e paginação quando configurada. A inicialização seleciona `.hx-table`. `app/static/js/hasner-table.js:63-245,281-367`.
-
-### d) O período e os ícones
-
-- Ver envia GET `de` e `ate` para `/colaboradores/<cid>/detalhe/`. Limpar é `href="?"`, visível quando algum campo está preenchido. Preservar ambos os comportamentos. `detalhe.html:157-163`, `app/colaboradores/urls.py:33`.
-- Usar `hx-campo-filtro` nos campos, `hx-btn hx-btn-primary` em Ver e `hx-btn` em Limpar. Permitir quebra da linha dos controles. `CSS:342-395`.
-- Sem período válido vêm as últimas 50 marcações com coordenadas completas. Com período, vale o intervalo solicitado, limitado a 366 dias quando ambas as datas existem. `app/colaboradores/services/detalhe.py:15-43`.
-- Cinco emojis: 🎯 das batidas vira chave `historico` da barra, 📍 com GPS vira `gestao_campo`, 🔴 fora do posto vira `aviso`. Os 📍 do mapa vazio e link GPS viram `#icon-pin`. `detalhe.html:17-19,102,188`, `app/templates/core/_icone_barra.html:8`, `app/templates/includes/icons.html:42`.
-
-### e) Editar e Vincular
-
-- Gaveta usa `/colaboradores/<cid>/editar/` e `/colaboradores/vincular/?q=<nome>`. `irComRetorno` acrescenta `next` com caminho e query da página que abriu a gaveta. `app/templates/colaboradores/partials/painel_colaborador.html:154-176`, `app/templates/core/_drawer_generico.html:103-107`.
-- Na ficha, os dois links `hx-btn` voltam à própria ficha com `de`, `ate` e origem anterior. Usar `{% next_para 'colaboradores:editar_colaborador' colaborador.pk %}` e `{% next_para 'colaboradores:vincular' q=colaborador.nome %}`. `app/core/templatetags/nav_extras.py:60-107`.
-- `detalhe_colaborador` já chama `tem_acao(request.user,'ver_cadastro')`. Acrescentar `pode_editar_cadastro=tem_acao(request.user,'editar_cadastro')` no contexto e condicionar os dois links. `app/colaboradores/views.py:557-568`.
-- `tem_acao` consulta `get_all_permissions()`. A primeira verificação já carrega as permissões do usuário e a segunda aproveita o cache. O menu Vincular usa `is_staff`. `app/colaboradores/mixins.py:348-366`, `app/escala/tests/test_horarios_por_dia.py:273-278`, `app/templates/base.html:126,152-160`.
-- Custo adicional esperado de zero consultas, execução [nao verificado]. Ambos os destinos já exigem login e `editar_cadastro`, com redirecionamento ao dashboard se negado. `app/colaboradores/views.py:93-97,1503-1508`.
-
-### f) Mapa e calendário
-
-- Preservar `#mapa` com 130px, estado vazio de 120px, `pontos_mapa_json`, `ensureGmaps`, marcadores, popup e resize aos 300ms. `detalhe.html:98-105,222-253`, `app/static/js/geo-colab-map.js:109`.
-- Preservar literalmente `#calendario-container` e seu padding 14px. O evento load pede `/calendario/` por HTMX, levando os parâmetros de calendário reconhecidos. `detalhe.html:207-217`, `app/templates/core/_drawer_generico.html:157-164`.
-- Setas e períodos fazem swap na própria raiz `data-calendario-raiz`. Os cliques de localização dependem de `#geo-modal` e `#geo-modal-body`. `app/templates/colaboradores/calendario_partial.html:42-78`, `app/templates/colaboradores/partials/_calendario_grade.html:85-90`.
-- Manter largura `hx-view-lg`, grid `420px 1fr` e pai direto do calendário com overflow hidden. Testar recorte provocado pelo novo `backdrop-filter` do card, altura do mapa, sete colunas e rolagem até o último dia. `CSS:293,413-420`, `detalhe.html:87,202`, `app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:278-286`.
-
-### g) Quem lê e quem prova
-
-Entradas e retornos passam pela gaveta, Inteligência, Escala, Holerite, Chamados e Folha. `app/templates/colaboradores/partials/painel_colaborador.html:147`, `app/templates/inteligencia/index.html:62`, `app/templates/escala/_quem_usa.html:12`, `app/templates/holerite/_celula_lista.html:151`, `app/chamados/views_cobrar.py:435`, `app/templates/folha/_retrato_o_que_fazer.html:72`.
-
-| Prova | O que cobra e tratamento |
-|---|---|
-| app/colaboradores/tests/test_detalhe_caracterizacao.py:37-100 | Números, filtros, mapa, contexto e direito. Preservar |
-| app/colaboradores/tests/test_detalhe_total_apuravel.py:48-58 | Totais apuráveis e mapa cru. Preservar |
-| app/colaboradores/tests/test_detalhe_360_competencia.py:51-62 | Fechamento pela competência. Preservar |
-| app/colaboradores/tests/test_detalhe_meia_coordenada.py:35-40 | Coordenada incompleta. Preservar |
-| app/colaboradores/tests/test_detalhe_mapa_localtime.py:42-51 | Horário do mapa. Preservar |
-| app/colaboradores/tests/test_guarda_views_smoke.py:40-41 | Rota. Preservar |
-| app/pautas/tests/test_pauta_do_dia.py:47-63 | Pautas e marcador HTML. Preservar |
-| app/core/tests/test_selo_performance.py:158,426-430 | Teto de 29 consultas. Preservar |
-| app/chamados/tests/test_pergunta_chegou_e_viu.py:178-185 | GET sem gravação. Preservar |
-| app/colaboradores/tests/test_volta_calendario_chamado.py:89-116 | Retorno e competência. Preservar |
-| app/colaboradores/tests/test_calendario_sete_colunas.py:138-181 | Chromium, geometria e rolagem. Preservar |
-| app/colaboradores/tests/test_chip_ausencia_duas_linhas.py:171-185,442-481 | Chromium, chips e casca literal. Preservar |
-| app/core/tests/test_smoke_clique_feriado_vira_trabalho.py:754-799 | Clique real do calendário. Preservar |
-| app/escala/tests/test_o122_etapa4_quem_usa.py:81-100 | Direito de acessar a ficha. Preservar |
-| app/ponto/tests/test_o10d_troca_no_navegador.py:232-259 | Clique real de troca e desfazer. Preservar |
-| app/ponto/tests/test_contract_no_batida_date.py:198-200 | Filtro civil do GPS. Preservar |
-| app/folha/tests/test_vigia_retido_calado.py:105 | Ficha como destino. Preservar |
-
-As duas provas do calendário costuram HTML pelo container literal. Mantendo-o, evitam-se ajustes. O desenho proposto toca somente `colaboradores`, portanto dispensa leitura final Opus por caminho. Se editar qualquer teste de `ponto` ou `folha`, exige APROVA-DIFF conforme anexo. [nao verificado]
-
-### h) Leis e estilos
-
-- L1, contador fiel ao universo. L2, mesmo direito da ação. L4, botão que age. L6, filtro comum. L10, SVG. L12 e L13, medidas e autorização da aparência. `app/docs/LEIS-UI.md:12-54,68-75,121-137,203-227`.
-- Medidas do modelo em `app/docs/CORTES.md:4567-4577`. Testemunha sem recálculo, RED e escopo literal em `CLAUDE.md:14-34`. Prova das duas cascas em `.claude/skills/front-ui/SKILL.md:14-17`.
-- Contagem confirmada de 110 `style=`: cabeçalho 7, cartões 25, ausências 9, grid 2, mapa 9, pautas 9, alertas 14, GPS 28, calendário 7. Dos 16 de mapa/calendário, oito pertencem aos miolos. `detalhe.html:7-253`.
-- Alvo de retirada de 87 estilos antigos, preservando 23 ligados principalmente a geometria, rolagem, foto e miolos. Contagem final [nao verificado].
-
-### i) RED para o construtor
-
-- Quatro combinações nota × fechamento, incluindo fechamento existente sem nota. Fixar 01/01/2027 e uma ausência no mês. Usar cinco notas distintas, HE 1,5h, inconsistências 2 e DSR 3. Conferir valores, cores e desaparecimentos. `app/inteligencia/models.py:5-19`, `app/colaboradores/services/detalhe.py:99-117`.
-- Repetir com zeros. Batidas e com GPS permanecem, alertas zerados somem, inconsistências e DSR zerados ficam azuis. Duas contas comuns com `ver_cadastro`, somente uma com `editar_cadastro`. Conferir botões, retorno, recusa direta e consultas. `detalhe.html:17-82`, `app/colaboradores/views.py:557-568`.
-- Molde exato de navegador em `app/colaboradores/tests/test_lista_no_modelo.py:13-22,72-87`. Duas cascas × 1920×950 e 1366×650 × mouse e teclado. Simular a segunda casca somente no teste, pois a ficha estende `base.html` literalmente. `app/colaboradores/tests/test_chip_ausencia_duas_linhas.py:442-481`.
-- Conferir Ver, Limpar, links, mapa com altura positiva, calendário clicável, sete colunas, rolagem e números estáticos. Fotos de antes/depois no caminho do aval.
-
-### j) Conta e dez defeitos
-
-Estimativa de linhas entrantes, ainda sem diff [nao verificado].
-
-| Arquivo | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| app/templates/colaboradores/detalhe.html | 88 | |
-| app/colaboradores/services/detalhe.py | 28 | |
-| app/colaboradores/views.py | 5 | |
-| app/colaboradores/tests/test_detalhe_caracterizacao.py | | 35 |
-| app/colaboradores/tests/test_ficha_no_modelo.py (novo) | | 90 |
-| Total | **121/130** | **125/130** |
-
-Dez mutantes propostos e respectivas provas:
-
-1. Trocar total por GPS → matriz de números. `detalhe.html:17-18`.
-2. Esconder batidas zero → matriz de zeros. `detalhe.html:17`.
-3. Mostrar alerta zero → matriz de zeros. `detalhe.html:19-20`.
-4. Mostrar Mês sem Nota → matriz nota × fechamento. `detalhe.html:26,48`.
-5. Mostrar ausência sem nota → mesma matriz. `detalhe.html:63-82`.
-6. Colorir DSR/inconsistência zero como alerta → cores computadas.
-7. Expor Editar ou Vincular sem direito → conta negativa. `app/colaboradores/views.py:93-97,1503-1508`.
-8. Perder período na volta → navegação real. `app/core/tests/test_setas_voltar_origem.py:262-292`.
-9. Trocar para `.hx-table` ou reativar hover da barra → prova de aparência e interação. `CSS:432-477,576-578`.
-10. Zerar altura do mapa ou romper target do calendário → geometria e clique. `detalhe.html:99,215`.
-
-### k) Perguntas de lei
-
-**0.** O modelo e a autorização de aparência cobrem o desenho. `app/docs/CORTES.md:4567-4577`, `app/docs/LEIS-UI.md:203-227`. Consultas efetivas, navegador e teto real serão provados na construção [nao verificado].
-
-_2885 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2887 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

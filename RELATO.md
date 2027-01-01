@@ -32848,3 +32848,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:41 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: suíte inteira do c73 -> pista3
 - 10:45 colhido ENTRADA-LOTE23-0101 ENTRADA-LOTE23-0101/r.rc (10:45 rc=0): 12 linhas da jornada, nenhuma abre obra; cada linha com o destino no BACKLOG
 - 10:45 colhido PILULA-UMA-MEDIDA foto_gaveta9/r.rc (10:44 rc=0): fotos de depois da gaveta da ausência em logs/PILULA-UMA-MEDIDA/gaveta/
+- 10:50 colhido PILULA-UMA-MEDIDA construtor_postos1/r.rc (10:39 rc=0): Postos pronto, 25 de 50 e 90 de 90; commit 19726acf72
+- 10:50 DESPACHO PILULA-UMA-MEDIDA: prova de Postos, r_postos1 -> pista | ficha completa em construção no Codex
