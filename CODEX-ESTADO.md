@@ -1,7 +1,170 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 10:17** · publicado em **01/01/2027 10:18** (UTC-3)
+> Ultima resposta processada: **01/01/2027 10:19** · publicado em **01/01/2027 10:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 10:19 · sessao a866034e9a8b · PILULA-UMA-MEDIDA · leitura · origem=Code
+
+RESUMO: pronto | perguntas 0 | proximo: RED da peça 1 | onde: app/templates/colaboradores/postos.html:25
+
+Aval conferido pelo anexo fornecido. O hash da cópia não pôde ser confirmado por Git [nao verificado]. Nenhuma escrita realizada.
+
+### a) As cinco mudanças do modelo
+
+- **(a)** Colaboradores usa `<h1>` com total em `span` de 12px. Postos deve repetir com `{{ postos|length }}`. `app/templates/colaboradores/lista.html:35`, `app/templates/colaboradores/postos.html:25`.
+- **(b)** Empresa, situação e busca ganham `hx-campo-filtro`. Novo posto conserva `hx-btn hx-btn-primary`, com a medida da casa. `app/templates/colaboradores/lista.html:36,47-65`.
+- **(c)** Conservar `hx-table`, `data-key="postos"` e as sete colunas. Retirar os tamanhos escritos nas células e marcas. `app/templates/colaboradores/partials/_postos_tabela.html:2-32`.
+- Retirar a importação particular de `ui-table.css`, seguindo o molde. As duas cascas já fornecem o redimensionador. `app/templates/colaboradores/postos.html:4-6`, `app/templates/base.html:72-81`, `app/templates/base_app.html:66-75`.
+- **(d)** `rev` vira `<span class="badge badge-warn">rev</span>`. GPS conserva `badge badge-ok`, raio em metros e travessão quando ausente. `app/templates/colaboradores/partials/_lista_tabela.html:31`, `app/templates/colaboradores/partials/_postos_tabela.html:17-27`.
+- **(e)** Copiar `.col-nome` e seu `:focus-visible` como `.pos-nome`. Usar `<button type="button" class="pos-nome"><strong>{{ p.nome }}</strong></button>`. `app/templates/colaboradores/lista.html:15-16`, `app/templates/colaboradores/partials/_lista_tabela.html:21`.
+- O botão recebe o clique do mouse ou teclado e deixa o evento subir até o `onclick` da linha. Assim há uma abertura única. A linha inteira continua clicável e marcada como ativa. `app/templates/colaboradores/partials/_lista_tabela.html:16-21`, `app/templates/colaboradores/partials/_gaveta_posto_script.html:26-32`.
+
+### b) Filtros
+
+- `fpFiltra` mostra as opções. `fpPick` preenche `#fp-pk`, escreve o nome em `#fp-inp` e fecha a lista. Nenhum envio ocorre. `app/templates/core/_filtro_praca.html:18-35`.
+- O GET atual envia `empresa`, `status` e `praca`. Praça usa campo oculto; o texto visível e a busca não têm `name`. `app/templates/core/_filtro_praca.html:3-7`, `app/templates/colaboradores/postos.html:31-46`.
+- Empresa e situação usam `this.form.submit()`. Se houver praça escolhida e pendente, ela também segue nesse envio. Preservar esse comportamento. `app/templates/colaboradores/postos.html:32,37`.
+- Filtrar deve ser `<button type="submit" class="hx-btn">Filtrar</button>`, enviando os três filtros e a palavra `q`. `app/templates/colaboradores/lista.html:47,64`.
+- A busca atual permanece no valor do input e no estado das linhas em memória. O motor aplica minúsculas, `includes` e `data-row-text`, após 120ms. `app/static/js/hasner-table.js:19-21,233-246`.
+- O recarregamento perde a palavra porque ela não segue no GET. Colaboradores resolve sua persistência com `name="q"` e `value="{{ busca }}"`. `app/templates/colaboradores/postos.html:42-44`, `app/templates/colaboradores/lista.html:47`.
+- Em Postos, acrescentar `name="q" data-volta-campo="q"` ao `#hx-search`. A casa já restaura o valor da URL e dispara `input` ao carregar. `app/templates/core/_posicao_volta.html:134-142`.
+- Esse mecanismo mantém a busca no navegador. A view desconhece `q`, portanto o banco continua recebendo as consultas atuais. `app/colaboradores/views.py:885-911`.
+- Limpar deve ser link para `{% url 'colaboradores:lista_postos' %}`, sem parâmetros. Isso elimina `q`, empresa, praça e situação, retornando aos ativos. `app/colaboradores/views.py:887-897`.
+- Antes de seguir o link, excluir `order` de `localStorage['hx.table.v2:postos']`, preservando larguras e demais preferências. `app/static/js/hasner-table.js:46-85,105-111`.
+- A página é variável em memória e reinicia em zero na recarga. `hxTable.reset()` apagaria todas as preferências e recarregaria o endereço corrente. `app/static/js/hasner-table.js:276,285-301`.
+- Registrar a busca sensível a acentos para outra obra. `app/static/js/hasner-table.js:236-239`.
+
+### c) Prova da retirada dos dois blocos
+
+- `#pos-painel` é escrito somente em `app/templates/colaboradores/postos.html:54-58`. O CSS próprio está nas linhas 11-15. A busca global não encontrou consumidor funcional nem teste específico.
+- Há uma divergência factual com o aval: `.pos-right{display:flex}` vem depois de `.hidden{display:none}` e pode tornar o quadro visível. `app/templates/colaboradores/postos.html:11,55`, `app/static/css/hasner-ponto.css:544`. Visibilidade efetiva no navegador [nao verificado].
+- O quadro contém apenas a instrução para selecionar um posto. A gaveta real usa `abrirDrawer`. A condição de retirada por ausência de consumidor está atendida. `app/templates/colaboradores/partials/_gaveta_posto_script.html:26-32`.
+- O único leitor local de `page_obj` é o rodapé de `app/templates/colaboradores/partials/_postos_tabela.html:42-52`. Seu único fornecedor possível entrega o queryset inteiro, sem `page_obj`. `app/colaboradores/views.py:900-911`.
+- Remover ambos os blocos e o CSS morto. A paginação real continua sendo criada pelo navegador. `app/static/js/hasner-table.js:285-329,359-365`.
+
+### d) Quem mais lê
+
+- O partial da tabela é incluído por Postos e servido diretamente no GET HTMX. `app/templates/colaboradores/postos.html:49-50`, `app/colaboradores/views.py:909-911`.
+- A outra tela é Gestão de campo, que compartilha o **script** da gaveta. `app/templates/core/painel_campo.html:23`, `app/core/tests/test_painel_campo_postos.py:237-240`.
+- Conservar `tr[data-posto]`, `.pos-row`, `tbody[data-tabela-postos]`, `data-row-text`, `td[data-col]` e `data-value` do nome. A gaveta depende deles para atualizar as células após alterações. `app/templates/colaboradores/partials/_postos_tabela.html:12-32`, `app/templates/colaboradores/partials/_gaveta_posto_script.html:251-279`.
+- `#pos-tabela` tem como leitores os dois links do rodapé morto. Pode conservar o identificador. `app/templates/colaboradores/partials/_postos_tabela.html:45,49`.
+- `SmokeGavetaDoPostoTest` seleciona `data-posto` e clica na célula do nome. `app/core/tests/test_smoke_gaveta_do_posto.py:60-78,256-269`.
+- `TrocaDePostoLevaAEscala` também clica na linha. `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:29-45,262-286`.
+- Selos gerais a manter verdes incluem `app/core/tests/test_contract_template_bem_formado.py:162-205`, `app/core/tests/test_hx_nao_se_captura_no_load.py:67-89`, `app/core/tests/test_todo_template_compila.py:34-60`.
+- A busca pelos seletores e caminhos não encontrou teste que exija o visual antigo de Postos. As provas funcionais acima devem permanecer intactas. [nao verificado]
+
+### e) O que permanece
+
+- Consultas próprias da tela completa: `3 + N`, sendo postos, empresas, praças e uma contagem de colaboradores ativos por posto. Para 60 postos, 63 consultas, por leitura estática. `app/colaboradores/views.py:885-903`, `app/colaboradores/models.py:281-282`, `app/colaboradores/queries.py:83-92`.
+- Total HTTP, incluindo autenticação e barra superior [nao verificado]. O selo existente mede a gaveta, com teto 18. Nenhum contador específico da lista foi encontrado. `app/core/tests/test_selo_performance.py:159,432-435`.
+- Ordem inicial por nome; páginas de 50; ordenação e larguras pelo motor atual. `app/colaboradores/views.py:885`, `app/static/js/hasner-table.js:67-111,192-219,287`.
+- Cuidado com a ordem de GPS: trocar o emoji altera o texto usado na comparação. Preservar a ordem relativa com `data-value="— {{ p.raio_metros }}m"` nos que têm GPS e `—` nos demais. `app/static/js/hasner-table.js:193-212`.
+- Endereço `/colaboradores/postos/`, login e `ver_postos`. A gaveta também exige `ver_cadastro`. Novo posto conserva `editar_postos` na porta. `app/config/urls.py:28`, `app/colaboradores/urls.py:47-50`, `app/colaboradores/views.py:714-716,881-884,915-917`.
+
+### f) Leis de tela
+
+- H1 18/600, campos 12px, borda `#cbd5e1`, canto 6px, botões 12,5px, tabela 11px e linhas de 28px. `app/static/css/hasner-ponto.css:298,342-392,432-455`.
+- GPS usa SVG `<use href="#icon-pin"/>`, 12px, com título de geolocalização e raio ao lado. `app/templates/includes/icons.html:42-45`, `app/templates/colaboradores/partials/vinculo_row.html:15-17`.
+- Contraste dos pares da casa: aviso amarelo 6,38:1, GPS verde 6,49:1, inativo vermelho 5,30:1. `app/static/css/hasner-ponto.css:507-509`.
+- Botão para abrir gaveta e enviar Filtrar. Links reais para Novo posto e Limpar. `app/docs/CORTES.md:4570-4574`, `app/templates/colaboradores/lista.html:64-65`.
+- Aplicam-se L10, L12 e L13, com autorização expressa, SVG e fotos antes/depois. Provar ambas as cascas. `app/docs/LEIS-UI.md:121-141,203-227`, `.claude/skills/front-ui/SKILL.md:15-17`.
+
+### g) Casos RED para o construtor
+
+Novo arquivo `app/colaboradores/tests/test_postos_no_modelo.py`. Molde `ListaNoModeloTest`, em `app/colaboradores/tests/test_lista_no_modelo.py:60-87`.
+
+| Caso | Prova |
+|---|---|
+| HTML e consultas | 60 postos, dois recortes de praça, um sem GPS, um `rev` e um inativo. Conferir GET normal, parcial, valores e custo atual. |
+| Aparência | H1, quatro campos, três controles, sete colunas, 11px/28px, marcas e SVG, ausência dos blocos mortos. |
+| Paginação | Todos: 50 + 10. Ativos: 50 + 9. Conferir identidades e ordem, não apenas contagens. |
+| Filtros | Escolher praça sem aplicar; Filtrar aplica. Empresa e situação enviam imediatamente, inclusive praça pendente. |
+| Busca e Limpar | Palavra continua filtrando após GET. Limpar recupera ativos, página inicial e ordem inicial. |
+| Gaveta | Mouse, Tab/Enter, foco visível, abertura única, clique na célula e atualização após fechar. |
+
+- Executar aparência e gestos nas oito combinações das duas cascas, 1920×950 e 1366×650, mouse e teclado; usar `ExtendsNode` como no molde. `app/colaboradores/tests/test_lista_no_modelo.py:19-58,72-83`.
+- A praça hoje tem opções `div` acionadas por mouse. Para cumprir o teclado integralmente, dar foco e ativação Enter/Espaço às opções nesta tela, chamando o mesmo `fpPick`. `app/templates/core/_filtro_praca.html:9-13,27-31`.
+
+### h) Teto e defeitos plantados
+
+- Estimativa de entradas [nao verificado]: `postos.html` 28 linhas; `_postos_tabela.html` 14; produto 42/50. View, gaveta, CSS e JS comuns ficam com zero.
+- Testes [nao verificado]: `test_postos_no_modelo.py` 86 linhas; `test_modelo_da_casa.py` 2 para cadastrar a prova futura. Total 88/90. Molde do cadastro em `app/core/tests/test_modelo_da_casa.py:22,37`.
+- Oito mutantes e asserções que devem cair, todos no RED proposto: título sem H1 → título; campo sem classe → medidas; letra 12 → tabela; `rev` rosa → marca; emoji GPS → SVG; abertura dupla → contador da gaveta; praça omitida no GET → filtro; busca perdida ou Limpar sem zerar ordem → retorno. Execução dos mutantes [nao verificado].
+
+### i) Perguntas de lei
+
+**0.** A retirada do quadro está condicionada à ausência de consumidor, confirmada pela leitura. A divergência de visibilidade fica registrada para a foto anterior. As demais decisões têm cobertura no aval e no modelo vigente. `app/docs/LEIS-UI.md:216-227`, `app/docs/CORTES.md:4570-4577`, `CLAUDE.md:203-207`.
+
+## 01/01 10:18 · sessao ab7590f218a1 · DESCARTADAS-SEM-LEITOR · leitura · origem=Code
+
+RESUMO: nenhuma serve | proximo: voltar ao dono | onde: app/chamados/services/painel.py:250-259
+
+### 1. Central de Atendimento
+
+O dado fornecido confirma 343 atos de estado de chamados, por oito pessoas, em 27 dias. O uso de cada categoria pelo DP está [nao verificado]. Fonte: x_2_medidas_de_producao.txt, anexo raspado.
+
+A Central tem duas características decisivas:
+
+- **Mensagens:** exige chamado em cobrança com abertura não lida ou mensagem do colaborador. A abertura automática normalmente deixa `abertura_lida_dp` nulo. `app/chamados/models.py:57`, `app/chamados/services/painel.py:250-259`.
+- **Registros:** auditorias ficam fora da fila padrão e do contador principal. Exigem consulta explícita. `app/chamados/services/painel.py:238-241,333-347`.
+
+**Categorias candidatas**
+
+- **batida_espuria:** sistema abre pelo julgamento da célula, usando `abrir`. Aparece ao colaborador. Pede conferência com ele e eventual retratação de batidas. Sem pergunta viva, fica em Decidir. `app/ponto/services/cartorio.py:1180-1184`, `app/ponto/services/cluster_espurio.py:198-215`, `app/chamados/services/janela_colab.py:30-53`.
+  Não retém diretamente pelo chamado. O sistema reconcilia quando desaparece a premissa. `app/chamados/catalogo/furo_modulos.py:15-16`, `app/ponto/services/cluster_espurio.py:189-193`.
+
+- **sem_previsao_escala:** cron abre com `abrir`, para corrigir folga ou grade. Oculto ao colaborador, sem cobrança direta nem pergunta enquanto falta cadastro. Pode suspender apuração. O sistema fecha após correção. Fica em Decidir. `app/ponto/management/commands/detectar_ausencias.py:146-159,191-231,505-542`, `app/chamados/services/janela_colab.py:30-53`.
+
+- **cadastro:** o exemplo ADESÃO nasce pelo sistema, oculto e sem questionário. Agrupa furos e fecha quando a pessoa começa a bater. Fica em Decidir. O veredito `nunca_bateu` pode reter a folha. `app/chamados/services/adesao.py:14-24,76-88,108-159`, `app/escala/models.py:2066-2067`, `app/folha/export.py:1563-1569`.
+
+- **Ponto:** solicitação aberta pelo colaborador no site ou aplicativo, com push ao setor responsável. Visível ao titular. Sem pergunta, fica em Decidir/Mensagens. Gestor autorizado encerra e pode enviar resposta com push. A categoria isoladamente não determina retenção. `app/chamados/services/abertura.py:47-89`, `app/api/views.py:2133-2163`, `app/chamados/services/acoes_chamado.py:437-462`.
+
+- **auditoria_clt:** desvio leve nasce pelo sistema nas duas APIs, sem pergunta nem push inicial. GPS ausente também gera registro, com push à supervisão. Ambos aparecem ao colaborador e ficam fora da fila principal. `app/api/views.py:723-749`, `app/api/views_core.py:710-733`, `app/ponto/services/geofence.py:329-405`.
+  Geofence fora do posto fica em Validar e permite retratar batidas. `app/chamados/catalogo/natureza.py:18-38,42-66`, `app/chamados/services/acoes_chamado.py:380-430`.
+
+- **Outros:** sem posto e tentativa em férias abrem chamados automáticos com push DP, mas são visíveis ao colaborador e exigem regularização. Acesso bloqueado também é visível e pertence ao TI. `app/ponto/utils.py:38-78,120-157`, `app/ponto/services/triagem_batida.py:100-125`, `app/chamados/services/janela_colab.py:30-53`.
+  `desligamento_revisao` é interno, porém registrado fora da fila principal. Emissor atual [nao verificado]. `app/chamados/catalogo/natureza.py:18-23`.
+
+**Regras comuns:** cadastro e supervisão pertencem à supervisão. O gestor geral pode agir em ambos. O encerramento humano passa pelas guardas existentes. `app/chamados/utils.py:32-80`, `app/chamados/models.py:144-232,506-512`.
+
+Auditorias podem ser encerradas pelo gestor ou reconciliadas pelo sistema. Notificação inicial e encerramento específicos dos demais módulos, quando não descritos acima, [nao verificado]. `app/chamados/catalogo/motor.py:100-118`.
+
+### 2. Outras saídas
+
+- **Calendário e gaveta:** exigem selecionar a pessoa. Não oferecem aviso global dessa ocorrência. `app/colaboradores/views.py:2249-2264,3294-3302`.
+- **Exportação:** aviso aparece após gerar TXT. Uso diário [nao verificado]. `app/folha/views.py:362-393`.
+- **Ausências:** lista registros que podem alterar o tratamento do dia. `app/ponto/views.py:2216-2248`, `app/ponto/services/dia_decidido.py:514-533`.
+- **Push DP:** exige ficha de colaborador e inscrição ativa. A medida registrada em 29/12 encontrou as 17 contas DP sem ficha. `app/chamados/push_utils.py:12-26,64-86`, `app/docs/BACKLOG.md:3140`.
+
+### 3. Escolha
+
+**Nenhuma serve hoje.** A Central exige trabalho sobre um caso ou deixa o registro fora da fila principal. Não encontrei aviso interno neutro com entrega ao DP demonstrada. `app/chamados/catalogo/natureza.py:6-15`, `app/chamados/services/painel.py:250-259,333-347`.
+
+### 4. Desenho mínimo
+
+A decisão do item (6) fica suspensa. Teto de 30 linhas de produto e 50 de teste [nao verificado]. [nao verificado]
+
+As portas para eventual retomada estão confirmadas:
+
+- Decisão das 48 horas: `app/api/hora_do_aparelho.py:124-153`.
+- Deduplicação anterior à gravação: `app/api/views.py:554-570`, `app/api/views_core.py:537-553`.
+- Gravação, colisão e reaproveitamento: `app/api/views.py:678-710`, `app/api/views_core.py:662-694`, `app/ponto/registro_batida.py:188-229`.
+
+### 5. Pauta na ficha — achado concreto
+
+- A ficha tem bloco Pautas, mas o contexto não fornece `pautas_do_colab`. O helper existe sem chamada encontrada. `app/templates/colaboradores/detalhe.html:108-125`, `app/colaboradores/services/detalhe.py:119-140`, `app/pautas/services.py:492-497`.
+- Fio e Resolver não fornecem as pautas ancoradas. `app/chamados/views.py:1110-1145`, `app/chamados/views_resolver.py:505-527,609-632`.
+- O clique na Pauta pelo Copiloto é que registra leitura. `app/templates/core/_copiloto.html:564-578`, `app/pautas/services.py:245-260`.
+
+Religar o bloco da ficha daria visibilidade ao aviso quando a pessoa fosse consultada. Isso é insuficiente para comprovar entrega no dia. O motivo humano das zero leituras permanece [nao verificado].
+
+### 6. Três contraexemplos ao reaproveitamento da Central
+
+1. **Chega ao colaborador:** auditoria leve aparece em suas Pendências. `app/chamados/services/janela_colab.py:30-53`, `app/chamados/views.py:729-737`.
+2. **Segura folha:** ADESÃO com célula `nunca_bateu` pode reter exportação. `app/escala/models.py:2066-2067`, `app/folha/export.py:1563-1569`.
+3. **Vira cobrança:** chamado com dia identificado provoca rejulgamento. Se a célula acusa e tem motivo, a fábrica emite perguntas. `app/chamados/signals.py:205-240`, `app/chamados/services/fabrica_da_celula.py:180-219`.
+
+**PAROU pelo item (6).** A definição da saída precisa voltar ao dono. Arquivos dos anexos locais [nao verificado]. Foram usados os dados raspados fornecidos.
 
 ## 01/01 10:17 · sessao 3fb1a78f401f · PILULA-UMA-MEDIDA · verificador · origem=Code
 
@@ -550,26 +713,4 @@ A certificação fica com o Code e o opus verificador.
 
 **Perguntas de lei:** 0.
 
-## 01/01 09:20 · sessao 37ecfe263d76 · - · - · origem=Ronald (tmux)
-
-- Casos e contas mensais enviados ao agente principal, incluindo a variante de 12x36 pela CCT, os casos existentes na bateria e as lacunas.
-- Duas perguntas de lei permanecem expressamente abertas, sobre a média mensal da 12x36 e o DSR do horista anterior a 16/12/2026. `app/docs/CORTES.md:4997-4999`
-- A prova exige identidade entre dias e competência, determinismo, idempotência, independência do previsto e concordância dos leitores. `CLAUDE.md:39-56`
-
-A aprovação dos testes e o impacto em produção permanecem [nao verificado]. [nao verificado]
-
-## 01/01 09:19 · sessao 1a3012bab1cf · - · - · origem=Ronald (tmux)
-
-B. Fatia 12
-
-- Medir uma vez todas as competências abertas atingidas, incluindo 11 e 12/2026 e 01/2027, cuja situação atual é [nao verificado]. Comparar a resposta completa da F11 com o mensal e os dias gravados, por pessoa, competência e rubrica. Publicar horas, minutos, diferenças positivas e negativas, ausências de dados e respectivos donos. `CLAUDE.md:39-60`, `app/docs/CORTES.md:424`, `app/docs/LEIS.md:124,138`.
-- Completar `diff_calculador.py:69-99,121-154,583-674,730-734`. Hoje a rota nova imprime diagnóstico, a antiga exclui quem não tem mensal, competências guardadas e rubricas indeterminadas. O CSV não identifica o dono. Reusar `e6_oraculo.py:54-116,195-213` para atribuir ESTRUTURA, CADASTRO e BATIDA. A validação vem dos casos pela regra.
-- Espelho, PDF e telas leem `DiaPago` e os totais mensais. Provar trabalho normal + folga + folga-feriado, rubricas, zero sustentado e ausência de lavratura pelos leitores reais. `app/ponto/services/espelho.py:477-479,868-873`, `app/relatorios/pdf_espelho.py:540`, `app/relatorios/cartao_pela_celula.py:59-152`, `app/ponto/services/dia_pago.py:917-1010`.
-- TXT já aceita mensal destacado e faltas fornecidas, pela montagem real. Provar 8069, HE noturna sem duplicação, dobra de feriado, isento sem evento e códigos homologados. `app/folha/export.py:449-538,865-959`.
-- Rescisão lê dias lavrados na versão `motor`, recortados até ontem ou desligamento, e usa a mesma montagem do TXT. Provar recorte, ausências, dia esperado sem lavra, duplicação e competência incorreta. `app/folha/services/rescisao_txt.py:100-208`.
-- Holerite é PDF externo. O parser identifica a pessoa e preserva o documento. Conferir recibo de teste com TXT e rubricas, inclusive DSR calculado pelo Domínio. Recibo real e importação [nao verificado]. `app/holerite/motor.py:24-47,85-123`, `app/folha/tests/test_export_dsr_reflexo.py:1-38`.
-- Reprovação por rubrica duplicada ou ausente, leitores discordantes, classificação incorreta, dúvida convertida em zero, alteração de competência guardada, teste ou defeito plantado não detectado. `app/folha/porta_export.py:603-665`, `app/relatorios/cartao_pela_celula.py:213-274`, `app/docs/LEIS.md:159`.
-- Estimativa 150 linhas de produto e 200 de teste, duas voltas [nao verificado]. F12a impacto 75/50 em `diff_calculador.py` e `test_o280_impacto.py`; F12b 75/150, sendo espelho 20, cartão 15, export 15, rescisão 25, `test_o280_papeis.py` 105 e `test_rescisao_txt.py` 45. Rodada única após a prova dos leitores. [nao verificado]
-- Troca posterior exige bateria verde, propriedades, esmeril independente, O287 sem abertos, reapontamento I25, preservação das competências guardadas, ensaio de retorno e autorização explícita. `app/docs/BACKLOG.md:1785,1796`, `CLAUDE.md:39-60`, `app/core/juizes.py:1225`.
-
-_2862 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2864 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
