@@ -33377,3 +33377,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 19:33 ENTRADA-LOTE61B-0101 parada pela sessão às 19:33 para a bateria do c76c largar; volta depois do pouso
 - 19:33 colhido ENTRADA-LOTE60-0101 r.rc (19:31 rc=0): 20 linhas, nenhuma obra nova; esperam palavra a foto da porta do TXT, a retenção só da pessoa, o contador por empresa e a rotina com empresas escritas à mão
 - 19:33 superado ENTRADA-LOTE61B-0101 r.rc (19:33 rc=9): parada pela sessão; volta depois do pouso
+- 19:35 colhido AEJ-GERADOR r_livro16/r.rc (19:34 rc=0): os 37 defeitos plantados foram pegos e o código certo passou com os vizinhos; commit refs/rescaldo/livro16, a leitura verif_livro16 entra quando a bateria do c76c acabar
+- 19:35 colhido GESTAO-HE-FORMA r_c/r.rc (19:35 rc=0): os 12 defeitos plantados foram pegos e o código certo passou com os vizinhos; commit refs/rescaldo/ciencia-lote, a leitura verif_c entra quando a bateria do c76c acabar
+- 19:37 colhido O280 r_j9/r.rc (19:35 rc=0): os 25 defeitos plantados foram pegos e o código certo passou com os vizinhos; faltam o construtor_j9 repetir a troca e a leitura verif_j9, que entram quando a bateria do c76c acabar
