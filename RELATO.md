@@ -32451,3 +32451,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:36 colhido INTERVALO-PELO-ADMIN ensaio_4/r.rc (23:35 rc=0): nos oito dias que terminam em marca de entrada, acertar a última marca devolve a hora inteira (8,27 de novo na pessoa 468 em 16/12; 11,25 na 243 em 21/12); não há hora perdida, só pendência até o acerto
 - 23:38 colhido O280 laco_f8b/r.rc (23:37 rc=0): a redução vale pela regra (ENTRADA-DE-OBRA 5; aval V3-TERCEIRO-BLOCO item 5); volta 3, a última, contrato W-0 a W-8 corrigido pelo Codex; trava: passou de 255 ou 218, ou a leitura segurou, guarda a fatia com AVISO
 - 23:38 DESPACHO O280: volta 3 da fatia 8 -> Codex construtor (construtor_f8g)
+- 23:39 colhido SMOKE-SUPERVISAO-CAMPO-FOCO construtor_1/r.rc (23:37 rc=0): cinco linhas, só no teste; commit 458bee0973; prova r_1 com a ordem ruim forçada, com e sem a cura
+- 23:40 colhido PILULA-UMA-MEDIDA colaboradores/r.rc (23:39 rc=0): dez fotos, antes e depois, da lista a 1920, 1366 e 480, da gaveta e de Postos; as marcas senha e rev, que sumiam atrás do nome comprido, agora aparecem; nada se perdeu no celular
+- 23:43 colhido PILULA-UMA-MEDIDA consultas1/r.rc (23:43 rc=0): consultas ao banco iguais antes e depois, 14 na lista, 14 na página 2 e 13 em Postos
+- 23:43 colhido INTERVALO-PELO-ADMIN r_4/r.rc (23:43 rc=0): 30 de 30, os vinte defeitos pegos e o código certo verde em ec2fbb2ccf; leitura verif_3 no Codex

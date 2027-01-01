@@ -6,10 +6,23 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 31/12/2026 23:37:51.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (15.2 MB). Acoes na janela: **468**.
+**Medido em 31/12/2026 23:43:22.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (18.6 MB). Acoes na janela: **481**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 23:40:34 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +% ...` |
+| 23:40:24 | Bash |  | `cd /home/ronald/saas-hasner; P=logs/PILULA-UMA-MEDIDA/consultas1; mkdir -p $P/mut $P/antes $P/depois; python3 - <<'Y' t='''from django.db import connection from django.test.utils import CaptureQueriesContext from chamados.tests.test_resolver import [nome] class ConsultasListaTest([nome]): RELOGIO = '2026-12-31 12:00:00' def test_consultas(self): C = type(self.ana) C.objects.bulk_create([C(nome=f'PESSO ...` |
+| 23:40:12 | Read |  | `/home/ronald/saas-hasner/logs/PILULA-UMA-MEDIDA/colaboradores/depois/postos_1366.png` |
+| 23:40:11 | Read |  | `/home/ronald/saas-hasner/logs/PILULA-UMA-MEDIDA/colaboradores/antes/lista_480.png` |
+| 23:40:11 | Read |  | `/home/ronald/saas-hasner/logs/PILULA-UMA-MEDIDA/colaboradores/depois/lista_480.png` |
+| 23:40:10 | Read |  | `/home/ronald/saas-hasner/logs/PILULA-UMA-MEDIDA/colaboradores/depois/gaveta_1366.png` |
+| 23:40:06 | Read |  | `/home/ronald/saas-hasner/logs/PILULA-UMA-MEDIDA/colaboradores/depois/lista_1366.png` |
+| 23:40:06 | Read |  | `/home/ronald/saas-hasner/logs/PILULA-UMA-MEDIDA/colaboradores/antes/lista_1366.png` |
+| 23:40:05 | Bash |  | `cd /home/ronald/saas-hasner; P=logs/PILULA-UMA-MEDIDA/colaboradores; cat $P/r.rc; ls -la $P/antes $P/depois \| awk '{print $5,$9}'; cat $P/*.erro \| head; cut -c1-130 logs/PILULA-UMA-MEDIDA/r_colab1/*.v; cut -c1-130 logs/SMOKE-SUPERVISAO-CAMPO-FOCO/r_1/*.v 2>/dev/null` |
+| 23:39:57 | Bash |  | `cd /home/ronald/saas-hasner; P=logs/PILULA-UMA-MEDIDA; V=$P/verif_colab1; mkdir -p $V; W=$(cat $P/construtor_colab1/wt.txt); C=$(git -C $W rev-parse HEAD); echo $C > $V/sha.txt; git diff $C^ $C > $V/x_1_peca.patch; cp $P/construtor_colab1/r.md $V/x_2_construtor.md; { cat $P/construtor_colab1/x_2_aval.txt; printf '\n\nCONTRATO DA PEÇA\n'; sed -n '/^decisoes:/,/^PROIBIDO/p' $P/construtor_colab1/brie ...` |
+| 23:38:33 | Bash |  | `cd /home/ronald/saas-hasner; B=logs/SMOKE-SUPERVISAO-CAMPO-FOCO; D=$B/construtor_1; W=$(cat $D/wt.txt); F=logs/CENTRAL-DE-ACAO-LISTA-F5/ferramentas_3112 cat > $D/msg.txt <<'E' O teste da Gestão de campo espera a tela acabar de ler a página antes de olhar o foco O teste que confere o aviso quando a gravação é recusada caía de vez em quando e reprovava comboio certo. A tela está certa: ela relê a pá ...` |
+| 23:38:14 | Bash |  | `cd /home/ronald/saas-hasner; O=logs/SMOKE-SUPERVISAO-CAMPO-FOCO/construtor_1; cat $O/r.rc; cat $O/r.md \| cut -c1-900; W=$(cat $O/wt.txt); git -C $W diff; git -C $W status --short` |
+| 23:38:00 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/O280/construtor_f8g; cp logs/O280/laco_f8b/r.md $D/x_4_laco_reducao.md; python3 - <<'Y' p='/home/ronald/saas-hasner/logs/O280/construtor_f8g/brief.modelo'; s=open(p,encoding='utf-8').read() c='''- W-0. SAI a volta da pausa em dúvida. Em `noturno.py`, sai `volta_incerta` e o bloco dela; volta `if causas:`. Dia em que só a volta da pausa está em dúvida sai inteiro ...` |
 | 23:37:39 | Bash |  | `cd /home/ronald/saas-hasner; cat logs/O280/laco_f8b/r.md` |
 | 23:37:04 | Bash |  | `cd /home/ronald/saas-hasner; rm -f logs/SMOKE-SUPERVISAO-CAMPO-FOCO/construtor_1/r.rc M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3  ...` |
 | 23:36:59 | Bash |  | `cd /home/ronald/saas-hasner; O=logs/SMOKE-SUPERVISAO-CAMPO-FOCO/construtor_1; ps -eo pid,etimes,args \| grep "CAMPO-FOCO/construtor_1" \| grep -v grep \| cut -c1-130; cat $O/r.rc $O/wt.txt; W=$(cat $O/wt.txt); git -C $W diff --stat \| tail -2; ls $O \| tr '\n' ' '; tail -3 $O/codex.out \| cut -c1-200` |
