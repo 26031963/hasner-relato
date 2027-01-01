@@ -1,7 +1,105 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 13:24** · publicado em **01/01/2027 13:25** (UTC-3)
+> Ultima resposta processada: **01/01/2027 13:26** · publicado em **01/01/2027 13:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 13:26 · sessao 7dadf588bead · - · - · origem=Ronald (tmux)
+
+RESUMO: bloqueia 3 | fila 1 | proximo: guardar a fatia e registrar no AVISO | onde: app/ponto/calculador/ajustes_semanais.py:86
+
+**1. Precisão**
+
+- A menor diferença verdadeira é 1/(60.000.000 × 7) = 2,380952 × 10⁻⁹ minuto. O limite médio é arredondado para inteiro, portanto preserva essa granularidade. O corte de 10⁻⁹ é menor. `ajustes_semanais.py:15,48`
+- Sete jornadas de 26h representam até 12.480 minutos legais. Com aritmética binária de 64 bits e soma compensada do Python 3.13, uma margem de 64 erros relativos de arredondamento representa 8,87 × 10⁻¹¹ minuto. `app/Dockerfile:1`, `app/ponto/turnos.py:390`, `he_diaria.py:16–17`, `ajustes_semanais.py:80–91`
+- **Bloqueio 1 — S-5.** Existe excedente verdadeiro que produz trecho de duração zero. Segunda, trabalho de 420 minutos, dos quais 392 noturnos, mais um microssegundo noturno. Quarta a sábado, 511 minutos por dia, retirando um microssegundo diurno na quarta. Previsto diário superior ao realizado, limite semanal 2.520. A conta é 476 + 4 × 511 + 1/420.000.000 = 2.520,000000002381 minutos. `noturno.py:76–77`, `he_diaria.py:125–152`
+- O motor autoriza a fração, mas o `timedelta` arredonda o comprimento do último trecho diurno para zero. Entrada e saída ficam iguais. As saídas fracionárias são admitidas pela porta manual. `ajustes_semanais.py:97–99`, `app/ponto/views.py:3408–3414`, `app/ponto/services/justificativa.py:748–773`
+
+**2. Encerramento**
+
+- Às 05:30, trabalho, excedente, autorizada e pendente ficam `None`. Às 06:00, são 480 minutos físicos, 420 noturnos e 540 legais, com excedente zero. `dia_e_pares.py:115–117`, `test_v3_ajustes_semanais.py:124–142`
+- **Bloqueio 2 — S-11.** Nesse mesmo caso, às 05:30, `ja_pago_conhecido` ainda publica 60 × 8/7 = 68,571429 minutos da extra diária do domingo, incluindo meia hora física futura. O dia não encerrado acrescenta causa, mas continua entrando no subtotal conhecido. A conferência da linha 141 omite esse campo. `he_diaria.py:125–152`, `ajustes_semanais.py:66–86`, `test_v3_ajustes_semanais.py:141`
+- Dia sem marca, folga sem marca e turno aberto conservam os ramos anteriores. Sem `agora`, a condição nova sequer é executada. `dia_e_pares.py:107–118`, `app/ponto/turnos.py:2208–2225`
+- Uma marca futura atribuída ao dia trava pelo relógio somente até seu instante. A partir dali, eventuais pendências continuam sujeitas aos juízes anteriores. A causa «dia não encerrado» é verdadeira, embora genérica. `dia_e_pares.py:115–117`, `ajustes_semanais.py:66–79`
+
+**3. Conferências reunidas e defeitos**
+
+- B01–B05 e B06–B08 preservam todas as conferências, inclusive classe e localização do trecho. `test_v3_ajustes_semanais.py:51–68`
+- B09–B12 preservam competência, corte, média e vínculo. `test_v3_ajustes_semanais.py:69–79`
+- B15–B18 preservam as conferências de dúvida, indenização, noturno, cotas, PR000573, SDF e ciclos. `test_v3_ajustes_semanais.py:80–104`
+- Decisão, pureza, 30 apurações, ordem e preservação das marcas mantêm as conferências anteriores. `test_v3_ajustes_semanais.py:105–123`
+- v1 cai pelo microssegundo apagado. v1b cai pela poeira positiva de aproximadamente 4,55 × 10⁻¹³ minuto. n1b apaga também o segundo verdadeiro. `test_v3_ajustes_semanais.py:39–50`, anexo `x_5_placar.txt:27–29`.
+- v2 cai às 05:30 e v2b às 06:00. Os testes correspondem aos defeitos. `test_v3_ajustes_semanais.py:137–142`, anexo `x_5_placar.txt:30–31`. [nao verificado]
+- O placar registra a morte de todos os defeitos. As mensagens individuais das falhas estão [nao verificado].
+
+**4. Escopo e teto**
+
+- Pelo anexo x_2, as únicas mudanças de produto da volta são o corte e a guarda temporal. As demais rubricas ficam preservadas. `ajustes_semanais.py:14–15`, `dia_e_pares.py:115–117`
+- Produto, contando entradas da peça inteira pelo anexo x_1: 109 + 16 + 22 + 22 = **169/175**. `ajustes_semanais.py:1–109`, `dia_e_pares.py:12–118`, `noturno.py:11–116`, `diff_calculador.py:28–114`
+- **Bloqueio 3 — teto de teste.** 142 + 5 + 1 + 1 = **149/124**. São sete linhas acima do máximo autorizado de 142. `test_v3_ajustes_semanais.py:142`, `test_s5b_porta_unica.py:68–99`, `test_medida_turno_do_par.py:419`, `test_v3_noturno_dos_julgados.py:150`, anexo `x_4_aval.txt:21`. [nao verificado]
+- O diff fornecido respeita o Proibido e mantém a porta exclusivamente no comando comparador. `diff_calculador.py:112–118`, `test_s5b_porta_unica.py:68–99`
+- A cópia não contém metadados Git. A comparação independente contra o pai, o hash e o AVISO efetivamente escrito estão [nao verificado].
+
+**Fila 1:** limite absoluto do erro acumulado nas subtrações sucessivas de `falta`, para qualquer quantidade admissível de trechos, [nao verificado]. `ajustes_semanais.py:94–99`
+
+## 01/01 13:26 · sessao 0a362318f2a0 · AEJ-GERADOR · verificador · origem=Code
+
+TRIAGEM: bloqueia 4 | onde: app/ponto/views.py:273
+
+**B1 — Toque que some. Segura.**
+
+- Fato: o Android sem carimbo recebe 403 tanto no GET quanto no POST. Normalmente nem vê o botão. Uma página já aberta pode, porém, enviar o POST depois de mudar o carimbo da sessão. `app/core/middleware.py:281-317`, `app/core/views.py:1281-1284`.
+- Porta: o PWA v2 e a fila offline enviam pela API, isenta do portão. O formulário antigo envia diretamente pelo navegador. `app/templates/ponto/bater_ponto_v2.html:393`, `app/static/pwa.js:169`, `app/templates/ponto/triagem/apto.html:235`.
+- CSRF: uma sessão válida identifica a pessoa mesmo quando o pedido falha. O próprio tratamento do 403 identifica o colaborador para auditoria. A autoria do toque permanece [nao verificado]. `app/core/views.py:1214-1241`. A API também usa `SessionAuthentication`. `app/config/settings/base.py:40`.
+- Aval (1): “antes de qualquer recusa”. O item (2) adia somente quem é parado “por senha provisoria ou cadastro inicial incompleto”. Nenhuma dessas exceções cobre os dois casos. `x_3_aval.txt:5-6`.
+- Cura: reaproveitar o escritor nas recusas de POST E/S com colaborador identificado, preservando o 403. Definir expressamente o tratamento da autoria quando falha CSRF. Estimativa de 30–45 linhas [nao verificado].
+
+**B2 — Toque que vira duas linhas. Segura.**
+
+- Fato: POST E com turno aberto grava um toque e abre a pergunta. Duplicada a página em duas abas, o primeiro POST de confirmação consome a pendência. O segundo grava outro toque e, dentro de cinco minutos da primeira batida válida, retorna `ja_registrada`. Depois dessa janela pode gravar outra batida. Não pergunta novamente, pois veio `confirmar`. `app/ponto/views.py:273-276`, `app/ponto/views.py:343-356`, `app/ponto/services/triagem_batida.py:515-516`, `app/ponto/services/triagem_batida.py:686-689`.
+- Porta: formulário de confirmação real, sem identificador da pergunta. `app/templates/ponto/triagem/turno_confirmar.html:8-11`.
+- Aval (2): “o pedido de confirmar turno aberto e a confirmacao dele sao um toque so”. É a mesma confirmação. `x_3_aval.txt:6`.
+- Cura: identificador da pergunta no formulário e memória na sessão das perguntas já contadas. Confirmação desconhecida ou com sessão perdida continua contando. Preservar o consumo de GPS e foto. Estimativa de 15–25 linhas [nao verificado]. `app/ponto/tests/test_livro_da_marcacao.py:171-180`.
+
+**B3 — TRUNCATE. Segura.**
+
+- Fato: o gatilho cobre UPDATE e DELETE. Existe TRUNCATE genérico da casa, mas dirigido ao schema de ensaio `drill_re`. Uso contra dados reais e permissões efetivas de produção [nao verificado]. `app/ponto/migrations/0084_livro_da_marcacao.py:38`, `scripts/drill_restore.sh:40-49`.
+- Aval (3): “o proprio banco recusa os dois”. TRUNCATE apaga as linhas e, portanto, entra nessa promessa. `x_3_aval.txt:7`.
+- Cura: gatilho adicional `BEFORE TRUNCATE FOR EACH STATEMENT`, com exceção exclusiva para limpeza de teste. Um parâmetro de sessão nos settings de teste serve operacionalmente, mas sozinho pode ser alterado por uma conexão SQL. A autorização do papel de teste também deve ser conferida. Estimativa de 8–15 linhas [nao verificado]. [nao verificado]
+- Settings existentes: `app/config/settings/ci.py:6`, `app/config/settings/ci_tenants.py:9`, `app/config/settings/teste_motor.py:5`, `app/config/settings_test.py:2`. Há também ensaio em `app/config/settings/sombra.py:65`. A necessidade de preservar o flush aparece em `app/ponto/tests/semente_tipos_ausencia.py:1`.
+
+**B4 — Hora da batida. Segura.**
+
+- Fato: dois POST E com a mesma hora disputam a chave única. Se o segundo aguardar atravessando 48 horas de atraso, passa a usar a hora do servidor. O cruzamento do limite de futuro também muda a decisão. `app/ponto/livro_marcacao.py:36`, `app/api/hora_do_aparelho.py:141-153`.
+- Mesmo sem hora do aparelho, o INSERT demora e desloca a hora efetiva. Com hora válida, `agora` ainda decide substituição e autoridade do tipo na fronteira de cinco minutos. `app/api/hora_do_aparelho.py:139`, `app/api/views_core.py:567-578`, `app/api/views.py:589-600`.
+- Porta: ambas as APIs e o formulário do navegador. Neste último, a triagem e a gravação também colhem a hora depois do livro. `app/ponto/services/triagem_batida.py:128`, `app/ponto/services/triagem_batida.py:645-722`.
+- Aval (4): “a batida segue igual”. Proibido: “mudar hora, tipo, recusa, resposta ou ordem da batida”. `x_3_aval.txt:8,16`.
+- Cura parcial: antecipar `agora` nas duas APIs custa duas movimentações de linha. Isso também antecipa o instante original de julgamento. O navegador exige tratamento próprio. A cura integral precisa validar essa mudança de referência temporal [nao verificado].
+
+**5 — Fila. Nenhum bloqueio adicional demonstrado.**
+
+- F3: corpo malfeito tem teste preservando 400 e 403. Mudança nos demais formatos [nao verificado]. `app/ponto/tests/test_livro_da_marcacao.py:157-169`.
+- F4: rollback externo pode apagar o toque. Transação externa envolvendo uma das três portas em produção [nao verificado]. `app/ponto/livro_marcacao.py:36`, `app/config/settings/saas.py:83-93`.
+- F6: a correspondência por janela pode esconder uma falta real na contagem. É defeito de medição, sem perda demonstrada da linha original ou alteração da batida. Fica na fila pelo teto do aval. `app/ponto/livro_marcacao.py:62-75`, `x_3_aval.txt:15`.
+
+## 01/01 13:26 · sessao 58be1d378ddb · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: verde | fila 1 | proximo: leitura final | onde: app/holerite/views.py:1230
+
+1. **Botão aceso:** para o mesmo titular e o mesmo estado, tela e POST consultam exatamente o mesmo juiz. `app/holerite/views.py:1222-1230,1508-1536`
+   - Substituição avulsa cria outro registro, com `visto_em` nulo. Anexar comunicado preserva o recibo e seu carimbo. `app/holerite/views.py:1184-1203`, `app/holerite/motor.py:459-485`
+   - Gestor abrindo documento alheio não grava `visto_em`. Há teste específico. `app/holerite/views.py:1298-1304`, `app/holerite/tests/test_selo_matriz_dp.py:215-224`
+   - Troca de usuário passa pelo login/logout do Django. Descarte efetivo da sessão anterior [nao verificado]. `app/core/views.py:63,90,1280`
+2. **Atributo:** sem colisão no modelo. A única leitura do atributo acrescentado está no template. `app/holerite/models.py:103-189`, `app/templates/holerite/meus.html:30`
+3. **Consultas:** o primeiro `for` avalia o QuerySet, cujo cache é reutilizado pelo template. A assinatura vem por prefetch. `app/holerite/views.py:1226-1235`
+4. **Duas cascas:** ambas recebem o mesmo template. O clique libera o botão e limpa a dica. Execução em navegador [nao verificado]. `app/core/context_processors.py:216`, `app/templates/holerite/meus.html:22-23,48-50`
+5. **Prova:** cobre os três estados, quantidade de consultas, POST e desaparecimento do botão após ciência. `app/holerite/tests/test_selo_hb_ciencia_e_ato.py:79-96`
+   - D0, D1, D2, D5 e D6 correspondem à asserção do HTML na linha 87. D3 à linha 84. D4 à linha 90. O placar registra os sete com `certo=sim`. Motivo individual da falha [nao verificado]. `x_5_placar.txt:3-9`
+   - As duas rodadas da cura passaram, conforme o placar fornecido. `x_5_placar.txt:1-2`
+6. **Teto e Proibido:** 6 linhas de produto e 16 de teste no patch fornecido, dentro de 8/30. Guardas e juiz preservados. `app/holerite/views.py:1229-1230`, `app/templates/holerite/meus.html:27-47`, `app/holerite/tests/test_selo_hb_ciencia_e_ato.py:19-90`
+
+**Fila 1:** o juiz preexistente pode aceitar carimbo gravado antes de uma entrega de PDF que falhe. Tela e POST concordam nesse caso. `app/api/views.py:1273-1278`, `app/holerite/views.py:1398-1412`
+
+Correspondência integral da cópia com o hash informado [nao verificado].
 
 ## 01/01 13:24 · sessao ffef20096907 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
 
@@ -1005,131 +1103,4 @@ O placar fornecido registra quatro execuções verdes, RED da tela anterior e 12
 - Restaram 21 estilos inline dos 110 informados. `app/templates/colaboradores/detalhe.html:18-200`.
 - O diff fornecido respeita os cinco arquivos autorizados, sem alteração de gravação, barra comum, calendário interno, migration, CSS comum ou remoção de testes. Comparação integral da árvore contra o pai [nao verificado]. [nao verificado]
 
-## 01/01 12:42 · sessao 1a5e80374dd5 · O280 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 5 | proximo: corrigir os dois casos de borda | onde: app/ponto/calculador/ajustes_semanais.py:88
-
-### Os quatro pontos anteriores
-
-1. **Poeira — fechou no caso original.** 216 − 297 + 202 + 25 − 146 = 0 segundos. Trabalho exato de 2.520 minutos. Excedente zero, sem trechos. `app/ponto/calculador/ajustes_semanais.py:87–95`
-   - Com −145 segundos, sobra 1 segundo, ou 1/60 minuto. As pontas positivas toleradas somam 443 segundos. Excedente de um segundo, sem extra semanal. `app/ponto/tests/test_v3_ajustes_semanais.py:41–46`
-2. **PR000573 — fechou.** A semana com trabalho noturno publica `ja_pago_conhecido=None`, junto dos demais valores indeterminados. `app/ponto/calculador/ajustes_semanais.py:48,60–62,84–86`
-3. **S-12 — fechou pelo corte técnico já decidido.** Uma carga adicional de convenções por empresa, com sindicato e praça previamente carregados. `app/ponto/management/commands/diff_calculador.py:86,108–110`, `app/ponto/calculador/cadastro.py:21–22`, `app/core/regua_cct.py:240–249,272–280`
-4. **Regressão do pareamento — fechou no caso anterior.** A saída das 09:00 volta a fechar o par, mesmo com `agora=08:30`. O dia continua não encerrado. `app/ponto/tests/test_v3_ajustes_semanais.py:129–135`
-
-### Bloqueios encontrados
-
-- **S-4/S-6 — o corte elimina extra verdadeira.** `1e-7` minuto vale seis microssegundos. A marca aceita microssegundos, e a medição os conserva. `app/ponto/models.py:28`, `app/api/views.py:522–534`, `app/ponto/calculador/he_diaria.py:16–17`
-  - Contraexemplo de papel: quatro dias de 498 minutos e um de 528, acrescentando um microssegundo ao realizado do primeiro. Limite 2.520, sem extra diária nem ponta positiva tolerada. Há excedente semanal verdadeiro, mas o corte devolve zero. `app/ponto/calculador/ajustes_semanais.py:79–95`
-- **S-11 — saída futura em jornada da véspera.** Domingo, escala 21:00–05:00, saída registrada segunda às 06:00 e `agora` segunda às 05:30. O par fecha, domingo é anterior a hoje e o fim previsto passou. O juiz aceita o dia como encerrado, permitindo número semanal antes do fim efetivo. `app/ponto/calculador/dia_e_pares.py:79–80,109–116`, `app/ponto/turnos.py:328–331,2100–2114,2208–2225`
-
-### Demais conferências
-
-- Os cortes podem discordar. O bruto usa `<`, o laço usa `<=` e ainda considera as deduções. Um saldo positivo abaixo do corte desaparece dos trechos. `app/ponto/calculador/ajustes_semanais.py:87–98`
-- Autorizada, pendente e recusada repartem todos os trechos publicados, dentro da precisão flutuante. `app/ponto/calculador/ajustes_semanais.py:96–100`
-- A poeira permanece em `trabalho`. O leitor de produto encontrado apenas imprime a resposta semanal. `app/ponto/calculador/ajustes_semanais.py:79,105`, `app/ponto/management/commands/diff_calculador.py:112–114`
-- PR000573 sem noturno continua com número quando os demais requisitos conferem. `app/ponto/calculador/ajustes_semanais.py:60–62,84–107`, `app/ponto/tests/test_v3_ajustes_semanais.py:91`
-- Sem `agora`, `encerrados` continua `None`. A última batida de toda a história continua alimentando o pareamento. `app/ponto/calculador/dia_e_pares.py:86,97,106–107`, `app/ponto/turnos.py:3161–3167`
-- A volta retirou o import de `Max` e acrescentou três verificações, sem afrouxar as anteriores. `x_2_so_a_volta.patch:1` (anexo).
-
-### Defeitos plantados
-
-| Defeito | Teste e motivo da queda | [nao verificado]
-|---|---|
-| n1 | Poeira positiva. `app/ponto/tests/test_v3_ajustes_semanais.py:41–46` |
-| n1b | Segundo verdadeiro eliminado. `app/ponto/tests/test_v3_ajustes_semanais.py:41–46` |
-| n2 | Subtotal noturno indevido. `app/ponto/tests/test_v3_ajustes_semanais.py:111` |
-| n3 | Par desaparece. `app/ponto/tests/test_v3_ajustes_semanais.py:135` |
-| n3b | Última batida incorreta. `app/ponto/tests/test_v3_ajustes_semanais.py:135` |
-
-Cinco curas verdes e 23 defeitos mortos no placar fornecido. Os dois erros por TypeError contam conforme a informação dada. `x_5_placar.txt:1–28` (anexo).
-
-**Teto:** pelo patch integral fornecido, 167/175 de produto e 142/124 de teste (+14,52%). Dentro do limite autorizado. Nenhum arquivo expressamente proibido aparece no patch. `x_1_peca.patch:1`, `x_4_aval.txt:20` (anexos). [nao verificado]
-
-### Fila
-
-1. Hash e contagem diretamente contra o pai, pois a cópia não tem `.git`. [nao verificado]
-2. Consultas medidas na cadeia completa com uma e 30 pessoas. [nao verificado]
-3. RED na BASE e rastros individuais dos mutantes. [nao verificado]
-4. Medida das 174 pessoas e igualdade da folha paga. [nao verificado]
-5. Registro do excesso de linhas de teste no AVISO ao Ronald. [nao verificado] [nao verificado]
-
-## 01/01 12:42 · sessao 7d8c072d827c · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 4 | proximo: corrigir a exibição do nome com rev a 480 | onde: app/templates/colaboradores/postos.html:13
-
-**1. Pronto do aval**
-
-- a) Entregue. H1 com a mesma contagem de postos. `postos.html:23`.
-- b) Entregue. Campos, Filtrar, Limpar, aplicação da praça e persistência da busca. `postos.html:29-42`.
-- c) Entregue. Sete colunas, letra 11, linha 28 e paginação de 50. `_postos_tabela.html:1-35`, `hasner-ponto.css:432-456`, `hasner-table.js:286-329`.
-- d) Entregue. Rev amarelo, ícone, raio e travessão preservados. `_postos_tabela.html:18-29`.
-- e) Parcial. Botão, foco e abertura única entregues. Problema de espaço para o nome com rev a 480. `postos.html:13-16`.
-- f) Entregue. Painel morto retirado. A view não fornece `page_obj`. `postos.html:46-54`, `views.py:900-911`.
-
-**2. Informação**
-
-- Cidade, praça, empresa, quantidade de colaboradores, situação e raio mantêm suas fontes. `_postos_tabela.html:21-35`.
-- A ordenação textual do GPS é equivalente à anterior. `_postos_tabela.html:24`, `hasner-table.js:193-213`.
-- **B1 — A 480**, a célula tem aproximadamente 49px úteis. O rev reserva 16px de preenchimento, suas letras e mais 4px de espaço. Sobram menos de 29px para o nome, mesmo antes de descontar as letras do rev. Nomes antes legíveis podem ficar reduzidos a reticências. A perda de espaço está demonstrada pelo CSS. A quantidade exata de letras visíveis está [nao verificado]. `postos.html:13-16`, `hasner-ponto.css:277-288,442-456,498-506,537-539`.
-
-**3. Gesto e filtros**
-
-- O botão propaga um único clique à linha, inclusive quando ativado por Enter. `_postos_tabela.html:14-17`, `_gaveta_posto_script.html:26-33`.
-- Praça aguarda Filtrar. Empresa e situação enviam imediatamente. Enter na busca equivale a Filtrar. `core/_filtro_praca.html:27-31`, `postos.html:29-42`.
-- A palavra volta pelo endereço e é filtrada no navegador. A view mantém as consultas anteriores. `core/_posicao_volta.html:134-140`, `hasner-table.js:233-245`, `views.py:885-911`.
-
-**4. Preferências e leitores**
-
-- A chave `postos` e os sete identificadores de coluna permanecem. Largura, visibilidade e ordenação guardadas continuam aplicáveis. `_postos_tabela.html:2-10`, `hasner-table.js:63-115`.
-- A gaveta atualiza células pelos mesmos identificadores, preservando os atributos das linhas. Gestão de campo utiliza seu próprio molde. `_gaveta_posto_script.html:251-270`, `_supervisores_moldes_postos.html:2-4`.
-
-**5. CSS**
-
-- Regras novas locais à tela. A tabela interna concentra a rolagem e contém o paginador. Com poucas linhas, sua altura continua natural. `postos.html:4-17`, `hasner-ponto.css:423-429`, `hasner-table.js:308-329`.
-- Alcance efetivo com aviso e a 480 [nao verificado].
-
-**6. Provas e fila**
-
-- P-8 entregue pelo placar fornecido. Vermelho anterior, treze defeitos detectados, oito combinações de navegador, 64/61 consultas e recusa de acesso. `test_postos_no_modelo.py:23-89`, anexo `x_5_placar.txt:1-19`.
-- F1. Faltam conferência dos valores de todas as células e visibilidade a 480. `test_postos_no_modelo.py:33-44,82`.
-- F2. Preferências testadas após alteração nova, sem preferência antiga de coluna oculta. `test_postos_no_modelo.py:45-56`.
-- F3. Empresa e situação no modo mouse usam evento sintético. `test_postos_no_modelo.py:32`.
-- F4. A casca app é forçada pelo teste, conforme o molde de Colaboradores. `test_postos_no_modelo.py:79-89`, `postos.html:1`. [nao verificado]
-
-**7. Teto**
-
-- Pelo patch fornecido, produto **27/50**, teste **90/90**. Nenhuma linha acima de 240 colunas nos três arquivos. [nao verificado]
-- O patch fornecido respeita os caminhos autorizados. `numstat` contra o pai e comparação integral [nao verificado], pois a cópia não contém `.git`.
-- Fotos de antes e depois e identificação individual das suítes verdes [nao verificado].
-
-## 01/01 12:40 · sessao 8083ec4a28e5 · O280 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 4 | proximo: registrar os quatro pontos | onde: app/docs/LEIS.md:83
-
-**a) Conferência do aval**
-
-- (1) Conforme. A L-088 sustenta a dúvida e a L-033 exige entrada e saída batidas para isentar a pausa. O registro respeita a construção futura da fatia 12. app/docs/LEIS.md:83,122; app/docs/CORTES.md:5097.
-- (2) Conforme. O aval emenda expressamente o conteúdo da lista mensal e usa a autoridade existente do dinheiro do dia. CLAUDE.md:14-16; app/ponto/services/dia_pago.py:964-991.
-- (3) Conforme. Batida faltante vai à lista do DP, pela L-099. app/docs/LEIS.md:124.
-
-**b) Os quatro registros estão corretos, pelo aval fornecido.**
-
-- Fatia 12: ambos os casos, resposta esperada pela regra e AVISO se não houver dúvida. CLAUDE.md:39-45.
-- Fatia 13: retenção por dúvida de entrada ou saída, incluída no tamanho da troca. app/docs/BACKLOG.md:3616.
-- Lista mensal: ampliar o universo, inclusive no mês sem batida atrasada, sem novo contador. Anexos x_1, item (2), e x_2, item (3).
-- Lista imediata: col37 em 14/12 e col852 em 29/12, entrada das 19:00. Col109, col302, col727 e col37 de outubro e novembro, somente conferência. Anexo x_1, item (3).
-
-**c) Resultado provável no motor novo**
-
-- col37, 14/11: `saida orfa`, se a saída das 02:00 formar bloco sem entrada. O par 03:00–07:01 pode fechar normalmente. app/ponto/calculador/dia_e_pares.py:47-49.
-- col109, 05/10: provavelmente nenhuma das duas dúvidas se 22:00–22:10 formar par fechado. O atraso perante o início previsto, por si só, não gera essas pendências nesse arquivo. app/ponto/calculador/dia_e_pares.py:45-64.
-
-**Observações**
-
-1. Os anexos foram lidos pelo texto fornecido. Arquivos físicos e registro dos dois avais novos na cópia [nao verificado].
-2. `pago_do_dia` distingue zero de `None`, inclusive quando todas as rubricas estão zeradas. A seleção precisa respeitar essa distinção. app/ponto/services/dia_pago.py:987-991.
-3. Na fatia 13, observar as isenções vigentes de desligado e isento. app/folha/export.py:1447-1461.
-4. O pareamento efetivo depende das atas, células, vínculos e demais batidas. Os resultados reais dos dois casos e os números de produção permanecem [nao verificado]. app/ponto/calculador/dia_e_pares.py:17-38.
-
-_2923 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2926 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
