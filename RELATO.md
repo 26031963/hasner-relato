@@ -20253,6 +20253,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 23:09:15 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:bd1e2bf4ac (964 car., na trilha privada)
+
+**31/12 23:09:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c02591cbf6 (529 car., na trilha privada)
+
 **31/12 22:16:14 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:71b7e715b4 (1484 car., na trilha privada)
 
 **31/12 22:09:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:03bd15833f (488 car., na trilha privada)
