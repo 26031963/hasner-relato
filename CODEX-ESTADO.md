@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 15:35** · publicado em **01/01/2027 15:36** (UTC-3)
+> Ultima resposta processada: **01/01/2027 15:37** · publicado em **01/01/2027 15:37** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 15:37 · sessao cad0c8000269 · - · - · origem=Ronald (tmux)
+
+- O62 já curada no juiz em 23/11 (RELATO.md:18623, juiz_batida.py:408-426). O resíduo no v3, DNA sem modo, está na fila da O280 (BACKLOG.md:3597). Exemplo RED 30/08 10:01–18:19, 0→70 min (test_o62_pausa_sem_marco_no_dia.py:59-89).
+- O63(a,b) já curadas. A fonte do dinheiro hoje é a competência do dia, pelo juiz da escala certa (escala/services/escala_certa.py:20-46, calculador/regras.py:418-451, fechamento.py:1240-1266). A lavra do Esmeril já lê snapshot do banco (esmeril_espelho.py:405-423).
+- O65 original já curada, caso col736 (11/09 08:47–16:23), 2 abertos→par fechado, 420 min. Turnos consultam ata (turnos.py:2039-2040,1356-1362). Resíduo geral L087 pertence à DIA congelada/O280 (LEIS.md:184).
+- O69 original curada, testemunhas leem o vínculo da célula (alimentacao.py:248-308, fechamento.py:233-335, espelho.py:284, pdf_espelho.py:249). A1 é latente sem construtor, 0 casos nas 303 sobreposições (CORTES.md:1037).
+- O71(a,c) ferramentas existentes; 158 dias, 56 colabs, 2 entradas, 0 saídas (TICKETS.md:599). O71(b,d) parou por dinheiro −6,33h fora dos alvos (PENDENTES_RONALD.json:445-453). Competência 09 guardada impede apply, diferenças vão à Pauta DP (LEIS.md:127, celula_veredito_velho.py:63-69). Sonda parcial somente leitura usa `julgar_colab(apply_=False,forcar=True)` e captura `veredito_que_a_lavra_escreve` (cartorio.py:1808-1815,1234-1243, portas/celula.py:1808). Não alcança ramo nunca_bateu e efeitos das outras passadas, respectivamente cartorio.py:1513-1540,1140-1166.
+- O72 curada no v2 (motor_calculo_v2.py:2614-2639), 1.370 min antecipados→0; saída col704 00:10 contra 23:00, 70 min depois. Sobra geral do dia vai O280.
+- O73 curada v2 (motor_calculo_v2.py:3154-3183); v3 fatia 5 no ar 31/12 (BACKLOG.md:1785, calculador/pontualidade.py:47-50). Caso RED 01/09, 15:56/17:24/18:27/23:55, 147/396 min nas pontas internas→0, controle em 03/09 (test_o73_volta_do_intervalo.py:29-30,62-118). Complementos R1 e números estão em BACKLOG.md:1579.
+
+Sondas por competência e detalhes encaminhados ao agente principal. Ocorrência em produção 12/2026 e 01/2027 [nao verificado].
+
+## 01/01 15:36 · sessao 2a6e6754695f · - · - · origem=Ronald (tmux)
+
+- **O76 — JA FAZ.** Col382, 20/09, entrada 00:00 contra 23:50: hoje juiz preserva o dia anterior, 389 min sem furo. Dívida de unificação absorvida pela O280. `motor_calculo_v2.py:2835`, `RELATO-ARQUIVO.md:6997`, `CORTES.md:3750`.
+- **O77 — JA FAZ.** Selo prova as duas pontas distantes com desconto zero e acusação CXR. Uma ponta distante, com intervalo declarado, desconta 250 min. `test_s5b_regra_pontualidade.py:74-136`.
+- **O78 — JA FAZ.** Regra do feriado foi corrigida. Col491, 07/09 22:50–06:50, 7,01 h e 08/09 22:51–06:50, 6,98 h de HE100 noturna são legítimas quando o ciclo prevê dobra. `LEIS.md:120`, `RELATO-ARQUIVO.md:8087-8104`.
+- **O87 — JA FAZ; passivo ESPERA !.** Guarda recusa geometria impossível desde 27/09. Sete templates congelados, 64,55 h históricas do col206. `escala/models.py:684-728`, `RELATO-ARQUIVO.md:7059-7072`.
+- **O88 — LISTA AO DP.** Absorvida pelas obras ATA-X-TURNO e ESCALA-NAO-DESCREVE. A atribuição indevida de papéis pela ata incompleta é recusada. Col599, dois pares, 663 min líquidos pelo fato. Resultado atual [nao verificado]. `turnos.py:1802-1833`, `BACKLOG.md:1919,2932`, `CORTES.md:3691-3707`.
+- **O89 — JA FAZ.** Motor protege objetos com cópia rasa. Em 27/09, três passadas iguais, zero objetos alterados de 77, nenhuma mudança em 607 fechamentos. `motor_calculo_v2.py:2660-2693`, `RELATO-ARQUIVO.md:6706-6743`.
+- **O93 — JA FAZ.** Duas origens curadas. Col616 14/09, 11,13 h reconhecidas como folga trabalhada, total mensal de 14,67 para 81,59 h. Juiz de vão já absorvido pela O280. `motor_calculo_v2.py:2879`, `turnos.py:255-311,393-404`, `RELATO-ARQUIVO.md:6261-6276`.
+
+Sondas específicas, universo por competência, campos verificados, referências e ressalvas foram enviados ao coordenador. Medidas de 12/2026 e 01/2027 [nao medido]. Nenhuma dessas sete entradas abre obra independente.
 
 ## 01/01 15:35 · sessao 0ddaeba682c8 · - · - · origem=Ronald (tmux)
 
@@ -728,23 +752,4 @@ Vale o corte temporal da 10, preservado na junção e coerente com o último ava
 
 Sondas e referências completas encaminhadas ao agente principal.
 
-## 01/01 15:18 · sessao 0795ac2177b9 · - · - · origem=Ronald (tmux)
-
-- **1245 (i)** — LISTA AO DP. Em 17/12, a classe residual de folgas contabilizava 8 faltas em 4 pessoas. O emissor ainda consulta somente a faixa feriado. `app/docs/BACKLOG.md:1237`, `app/ponto/management/commands/detectar_ausencias.py:623-625`.
-- **1245 (ii)** — JA FAZ quanto aos eventos e ao rebaixamento. Cron vigia desde 04/11, inclusive regeneração de frota, município, vínculo e reversão. O resíduo de 17/12 permanece sem classificação causal individual [nao verificado]. `app/ponto/portas/celula.py:628-660`, `app/config/crons.py:2234-2236`, `app/docs/BACKLOG.md:1245`.
-- **1404 A/B** — JA FAZ. A releitura após emissão e o descarte contado da sobra continuam presentes. O teste de 23/09, julgado em 07/10 às 18:45, exige `cobrado` e descarte, respectivamente. `app/ponto/services/cartorio.py:1167-1171,1190-1232,1265-1270`, `app/ponto/tests/test_bateria_lavratura.py:1181-1211,1251-1278`.
-- **1544** — FECHAR entrada sem prova de dano. Há 61 sítios históricos e nenhum censo de pessoas/dias [nao verificado]. O gatilho RAZAO-DA-SOBRA já pousou em 03/12. Juiz K6 cruza `app/core/juizes.py:346-354`. `app/docs/RELATO.md:18197,18966`, `app/docs/CORTES.md:1020`.
-- **1157** — FECHAR como aviso já contado. O código ainda registra uma divergência prevista como ERROR, mas prevalece o marco cobrado. Em 17/11, 729 mensagens, 125 perguntas e zero HTTP 500. Classe duplicada fechada em 01/01. `app/chamados/services/materializacao.py:597-605`, `app/core/observ.py:73-83`, `app/docs/BACKLOG.md:1157,1029,1684,3437`.
-
-Sondas, referências detalhadas e limitações encaminhadas ao agente principal. Uma leitura do cartório excedeu a janela pedida (169 linhas). Nenhum arquivo foi alterado.
-
-## 01/01 15:18 · sessao c94f06cab251 · - · - · origem=Ronald (tmux)
-
-- **O122:** JA FAZ. Barra, wizard, filtros, gaveta e PDF implementados. Etapas 3 e 4 no ar em 31/12, com 426 escalas, 204 utilizadas e 577 pessoas. Falta clique final. `app/escala/views.py:475-520`, `app/docs/BACKLOG.md:3040`.
-- **O112:** JA FAZ. Atualiza os derivados após push. A vulnerabilidade do índice permanece, pertencente à O57. `bin/push.sh:8`, `bin/pos_push.sh:19-31`.
-- **O107:** JA FAZ. Deriva horário e recusa saturação ou medida ausente. Saturação recente pertence à CRON-NAO-CABE-SOMBRA-155-MIN. `app/config/crons.py:276-313`, `app/docs/BACKLOG.md:894`.
-- **O4:** itens 1, 5 e 6 implementados. Item 2 observa legado, mas publicação do contador no placar não localizada. Item 3 diverge do limite original de 30%, usando 40% e piso de 15 aparelhos. Item 4 tem replay, com janela de horário retirada em 06/12 e smoke específico registrado. `app/core/tests/test_acesso_nunca_em_lote.py:116-124`, `app/api/credencial.py:157-168`, `bin/vigia_logins.sh:28-60`, `bin/deploy.sh:127-130`, `app/api/tests/test_regressao_p0_relogio.py:51-95`, `app/ponto/services/deslogados.py:118-197`.
-
-Consultas de população, medidas históricas e ressalvas enviadas ao agente principal. Impacto atual em produção [nao verificado].
-
-_2984 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2986 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
