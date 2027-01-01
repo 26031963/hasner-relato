@@ -1,7 +1,69 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 13:08** · publicado em **01/01/2027 13:09** (UTC-3)
+> Ultima resposta processada: **01/01/2027 13:15** · publicado em **01/01/2027 13:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 13:15 · sessao 27b894e37c00 · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code rodar RED, suíte e quatro mutantes | onde: app/ponto/calculador/ajustes_semanais.py:15
+
+**Cura entregue na cópia**, nos três arquivos autorizados. A certificação da suíte permanece [nao verificado]. [nao verificado]
+
+### V-1 e V-2
+
+- **V-1:** corte único de `1e-9` minuto, com comentário sobre a menor diferença real. Os dois consumidores continuam usando a mesma constante. `app/ponto/calculador/ajustes_semanais.py:14,89,95`
+- **V-2:** encerramento exige que todas as marcas dos blocos sejam anteriores ou iguais a `agora`. `app/ponto/calculador/dia_e_pares.py:115–117`
+
+### Teto conferido
+
+`git diff --numstat HEAD` — produto:
+
+```text
+2  1  app/ponto/calculador/ajustes_semanais.py
+2  1  app/ponto/calculador/dia_e_pares.py
+```
+
+`git diff --numstat HEAD~1 -- app/ponto/tests/test_v3_ajustes_semanais.py`:
+
+```text
+142  0  app/ponto/tests/test_v3_ajustes_semanais.py
+```
+
+**Produto 4/4. Teste 142/142.** Sintaxe conferida. A maior função de teste tem 25 linhas (`app/ponto/tests/test_v3_ajustes_semanais.py:80–104`).
+
+### RED esperado na BASE
+
+| Caso | Resposta de papel e motivo do vermelho |
+|---|---|
+| Microssegundo real | Excedente e trecho autorizado de um microssegundo. O corte antigo elimina ambos. `app/ponto/tests/test_v3_ajustes_semanais.py:45–48` |
+| Resto de conta | Zero para a poeira e um segundo para a diferença real. Verificação anterior preservada. `app/ponto/tests/test_v3_ajustes_semanais.py:39–44` |
+| Noturno reduzido | Sete dias de 420 minutos físicos, 390 noturnos por dia. Total legal de 3.330 minutos e excedente zero. `app/ponto/tests/test_v3_ajustes_semanais.py:49–50` |
+| Domingo | Às 05:30, semana indeterminada com a causa do domingo. A BASE aceita o encerramento prematuro. Às 06:00, 540 minutos legais e excedente zero. `app/ponto/tests/test_v3_ajustes_semanais.py:124–142` |
+
+Execução dos REDs [nao verificado], conforme determinação de deixar a suíte para o Code. [nao verificado]
+
+### Conferências preservadas nas linhas reunidas
+
+| Teste | Conferências preservadas | [nao verificado]
+|---|---|
+| B01–B05 | Limite, trabalho, pagamento diário, bruto, autorização e pendência. `app/ponto/tests/test_v3_ajustes_semanais.py:51–57` |
+| B06–B08 | Pagamento anterior, classe, quantidade e localização dos trechos. `app/ponto/tests/test_v3_ajustes_semanais.py:58–68` |
+| B09–B12 | Competência, corte, média semanal, troca e ausência de vínculo. `app/ponto/tests/test_v3_ajustes_semanais.py:69–79` |
+| B15–B18 | Indenização, dúvida, PR000573, SDF, noturno, cotas e ciclos. `app/ponto/tests/test_v3_ajustes_semanais.py:80–104` |
+| Decisão e pureza | Autorização, pendência, causa, 30 apurações, ordem, consultas e classe. `app/ponto/tests/test_v3_ajustes_semanais.py:105–116` |
+
+### Quatro defeitos para plantar
+
+| Defeito | Trecho literal → troca | Teste que deve cair | [nao verificado]
+|---|---|---|
+| 1 | `CORTE_MINUTOS = 1e-9` → `CORTE_MINUTOS = 1e-7` (`app/ponto/calculador/ajustes_semanais.py:15`) | Microssegundo real, linha 48 |
+| 2 | `CORTE_MINUTOS = 1e-9` → `CORTE_MINUTOS = 0` (mesmo arquivo e linha) | Zero noturno, linha 50 |
+| 3 | Remover `and all(b.timestamp <= agora for t in por_dia[d] for b in t.batidas)` (`app/ponto/calculador/dia_e_pares.py:115`) | Domingo às 05:30, linha 141 |
+| 4 | `b.timestamp <= agora` → `b.timestamp < agora` (mesmo arquivo e linha) | Domingo às 06:00, linha 141 |
+
+Mortes dos mutantes [nao verificado].
+
+**PERGUNTAS DE LEI: 0**
 
 ## 01/01 13:08 · sessao c58950a08b26 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
 
@@ -1014,38 +1076,4 @@ Casos API preservam 403 férias/desligado/situação inválida, respectivamente,
 - Atualizar igualdade integral de censo e esperado em `app/chamados/tests/test_o261_vigia_fio.py:951-995`; grupos de alarme ficam conforme `:845-872`. Dublar novo contador em `app/core/tests/test_fio_mudo_placar.py:118-150` e `app/chamados/tests/test_e4a2_c5_memoria.py:125-136`, que executa `handle` isolado. Provar informativo sem esperado, anonimato, marco vazio e retrospectiva.
 - Estimativa de 40–50 linhas do contador, 8–12 de integração, 10–15 de ajuste dos selos, além dos testes específicos [nao verificado]. [nao verificado]
 
-## 01/01 11:46 · sessao de139aabcb23 · AEJ-GERADOR · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 4 | proximo: dossiê curto de construção | onde: .claude/skills/fila-e-dossie/SKILL.md:34
-
-**a) Conferência item por item**
-
-1. Verde. Capturar antes das recusas preserva a L-030 e suas exceções vigentes. `app/docs/LEIS.md:78`
-2. Verde. Deduplicação e confirmação única respeitam o corte literal e o fluxo do navegador. `app/ponto/views.py:337`
-3. Verde. Escritor único, proteção no banco e apuração preservada atendem às L-007 e L-025. `app/docs/LEIS.md:65,76`
-4. Verde. Isolar a falha do livro é coerente com a proteção da batida. `app/core/observ.py:129`
-5. Verde. O vigia pode publicar ambas as contagens sem novo juiz ou cron. `.claude/skills/crons-e-tabuleiro/SKILL.md:16`
-6. Verde. Contrato das partes seguintes somente em leitura, conforme o aval fornecido (`x_1_aval.txt:10`, anexo). [nao verificado]
-7. Verde. Registro da tela e retirada futura do importador, cuja página já está desativada. `app/ponto/views.py:61`
-
-**b) Teto e vez.** Leitura correta. 200 linhas de produto, 320 de teste, incluindo migration, duas voltas e exatamente os cinco bloqueadores enumerados. Guardar com AVISO se não fechar. A precedência das telas e o adiamento das outras peças estão expressos no aval (`x_1_aval.txt:12-15`, anexo). [nao verificado]
-
-**c) Proteção no banco.** Há molde parcial em `app/colaboradores/migrations/0061_contas_e_setores.py:61-87`. O gatilho `concessao_fixa` recusa todo DELETE e alterações dos campos protegidos. A instalação usa `RunSQL` na linha 286. Tabela integralmente imutável [nao verificado].
-
-**d) Erro engolido e custo**
-
-- `registrar_engolido` registra ERROR e incrementa o contador em `app/core/observ.py:73-83`. As duas APIs já o utilizam em `app/api/views_core.py:771` e `app/api/views.py:787`.
-- Sim, SAVEPOINT e RELEASE contam como duas consultas pelo critério vigente. Uma inserção isolada consumiria a terceira. Há exceção nominal para outra obra, inaplicável automaticamente aqui. `app/ponto/tests/test_selo_chokepoint_escrita.py:110,124`
-
-**e) Vigia.** Cabe. A primeira contagem entra em `censo` e `esperado`, fora das listas de alarme. A informativa entra somente no carimbo. O ESTADO já percorre genericamente as diferenças. `app/chamados/management/commands/vigiar_fio_morto.py:288-308`, `bin/fio_estado.py:125-126,191-195`
-
-**Observações que não seguram**
-
-1. O dossiê curto deve incluir contrato de entrada, matriz RED, padrão nomeado e cruzamento de arquivos em voo. `.claude/skills/fila-e-dossie/SKILL.md:34`
-2. O espelho precisará considerar o livro cru na fatia futura, conforme a L-025. `app/docs/LEIS.md:76`
-3. Incluir no acompanhamento após o pouso o primeiro dia inteiro com contagem zero, além do AVISO de sete dias (`x_1_aval.txt:17`, anexo). [nao verificado]
-4. Anexos físicos, hash Git, situação atual das vagas e disponibilidade do c74 [nao verificado].
-
-Todos os sete itens seguem.
-
-_2918 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2919 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
