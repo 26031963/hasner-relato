@@ -32690,3 +32690,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:34 colhido GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO construtor_1/r.rc (06:31 rc=0): 16 linhas de produto e 60 de teste, dentro do teto; cinco checagens verdes; prova na pista com nove defeitos; em produção a tela segue entre 50 e 130 ms (custo/novo2.out)
 - 06:34 colhido ENTRADA-LOTE11-0101 r.rc (06:30 rc=0): abrem a data na lista da Folha e a consulta da troca de posto; o resto fecha sem caso ou espera a palavra do Ronald
 - 06:34 PUXADA ACABAMENTO-LAUDO-FILA -> vaga 2: construtor Codex, a data em DD/MM na lista da Folha
+- 06:38 colhido ACABAMENTO-LAUDO-FILA construtor_data/r.rc (06:36 rc=0): 4 linhas de produto e 28 de teste; prova com quatro defeitos na pista
+- 06:38 PUXADA TROCA-POSTO-FILA-2 -> vaga 1: construtor Codex, a busca na trilha com o modelo
+- 06:39 colhido GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO r_1/r.rc (06:34 rc=0): nove de nove defeitos pegos, código certo verde em 73 testes; no verificador
+- 06:41 colhido TROCA-POSTO-FILA-2 construtor_trilha/r.rc (06:40 rc=0): uma linha de produto e 19 de teste; prova com dois defeitos na pista
+- 06:41 DESPACHO TROCA-POSTO-FILA-2 e ACABAMENTO-LAUDO-FILA: verificadores -> Codex, atrás das provas
