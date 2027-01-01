@@ -33008,3 +33008,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 13:49 DESPACHO AEJ-GERADOR: a) prova da volta 1, r_livro3, 28 defeitos -> pista | b) leitura atrás dela, verif_livro3 -> Codex
 - 13:49 colhido PIRAMIDE-DOS-JUIZES verif_apaga1/r.rc (13:48 rc=0): verde, uma na fila, a mesma já escrita no BACKLOG
 - 13:49 DESPACHO PIRAMIDE-DOS-JUIZES: a) leitura final do comando e do CSV que saem, final/q_apaga.md -> opus
+- 13:51 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: a) c74, rodada a: botão de ciência, o que ninguém chama e ficha completa; montagem, selo da mensagem e suíte inteira -> pista3
+- 13:51 DESPACHO ENTRADA-LOTE27-0101: a) 14 linhas do carimbo do dia e de laudos antigos -> Codex | DESPACHO ENTRADA-LOTE28-0101: a) 17 linhas de ferramentas -> Codex
+- 13:54 PIRAMIDE-DOS-JUIZES, leitura final do comando e do CSV que saem: APROVADO, nada segura, três na fila (final/laudo_apaga.md); bateria e pouso do c74 armados atrás da suíte

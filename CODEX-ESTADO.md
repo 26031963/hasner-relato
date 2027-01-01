@@ -1,7 +1,26 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 13:48** · publicado em **01/01/2027 13:48** (UTC-3)
+> Ultima resposta processada: **01/01/2027 13:54** · publicado em **01/01/2027 13:54** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 13:54 · sessao daaf5b96e85f · - · - · origem=Ronald (tmux)
+
+| BACKLOG | Item | Saída | Fundamento |
+|---|---|---|---|
+| 773 | TRAVA-PELA-MORDIDA | FATIA DE AUDITORIA-DE-TRAVAS | Auditoria mediu 172 travas em 21/11, nenhuma saiu. `app/docs/BACKLOG.md:2099`, `app/docs/RELATO.md:18858` |
+| 774 | JANELA-NO-PRE-VOO | FECHAR | Guarda abolida em 06/12. `bin/deploy.sh:127-131` |
+| 775 | JANELA-NAO-SEGURA-POUSO | FECHAR | Pousada 14/11 12:4x, absorvida pela retirada. `app/docs/CORTES.md:888-889` |
+| 776 | JANELA-VIRA-SMOKE, fatia 1 | JA FAZ | Pouso fca200932, 06/12 03:54 rc0. `app/docs/RELATO.md:9928`, `bin/deploy.sh:127-131` |
+| 776 | Smoke automático, fatia 2 | ESPERA PALAVRA | Login e batida POST continuam registrados para a vez. `app/docs/PROMPTS.md:3564`, `bin/deploy.sh:130` |
+| 803 | Todos os cinco achados | FECHAR | Nenhuma chamada à guarda antiga. `bin/tests/test_deploy_portoes_antes_do_migrate.sh:137-139` |
+
+773: auditoria de 21/11 às 13:42 registrou 169 FICA, 3 MUDA, 0 SAI; três mudanças autorizadas às 14:45. Plantadas por trava [nao verificado]. `app/docs/RELATO.md:18858`. A receita de provas autorizada em 01/01 tem escopo distinto e teto de uma volta. `app/docs/CORTES.md:5146-5163`.
+
+774–775 e 803: HJ-091 teve reversão em 14/11 às 10:35, `a1fddccfa` (`app/docs/BACKLOG.md:774`). Em 06/12 às 00:15 houve rc1 após merge, revert `4acf26490` (`app/docs/RELATO.md:7279`). Hoje o contrato exige, inclusive com a guarda antiga simulando recusa, rc0, um migrate, um HUP e zero chamadas à janela (`bin/tests/test_deploy_portoes_antes_do_migrate.sh:138`). Arquivos `bin/janela_auth.sh` e `bin/tests/test_janela_auth.sh` apagados (`app/docs/RELATO.md:9989`).
+
+776: hoje prova três GET, casca, reciclagem e contador ImportError (`bin/deploy.sh:271-285,371-415`). O corte antigo esperava E3 (`app/docs/CORTES.md:888`), emendado pelo aval de 06/12 01:40 para retirar horário imediatamente e fazer smoke login/batida na vez (`app/docs/PROMPTS.md:3564`). **Ronald, libera agora a fatia 2 do smoke automático de login e batida?** Impacto e teto dessa fatia [nao verificado]. Consumir API existente sem alterar arquivos guardados (`app/api/views.py:221,677-680`, `app/api/views_core.py:199,660-665`).
+
+Todos são instrumentos. Atribuição causal de pessoas/dias a falha de deploy ou trava [nao verificado]. Batidas registram colaborador e timestamp (`app/ponto/models.py:27-29`), auditoria registra ações e horários (`app/core/models.py:349-369`), nenhum desses campos representa tentativa frustrada por instrumento. Sonda mínima de instrumento seria contagem mensal de tentativas, recusas, reversões, tempo e voltas por causa nas trilhas existentes. Sem teto, nenhuma obra independente abre (`CLAUDE.md:274-280`).
 
 ## 01/01 13:48 · sessao b1976baf4d64 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
 
@@ -740,66 +759,4 @@ LEI-AKITA: origem=app/holerite/views.py, testemunha=entrega_comprovada, RED=app/
 
 PERGUNTAS DE LEI: 0
 
-## 01/01 13:15 · sessao 27b894e37c00 · O280 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar RED, suíte e quatro mutantes | onde: app/ponto/calculador/ajustes_semanais.py:15
-
-**Cura entregue na cópia**, nos três arquivos autorizados. A certificação da suíte permanece [nao verificado]. [nao verificado]
-
-### V-1 e V-2
-
-- **V-1:** corte único de `1e-9` minuto, com comentário sobre a menor diferença real. Os dois consumidores continuam usando a mesma constante. `app/ponto/calculador/ajustes_semanais.py:14,89,95`
-- **V-2:** encerramento exige que todas as marcas dos blocos sejam anteriores ou iguais a `agora`. `app/ponto/calculador/dia_e_pares.py:115–117`
-
-### Teto conferido
-
-`git diff --numstat HEAD` — produto:
-
-```text
-2  1  app/ponto/calculador/ajustes_semanais.py
-2  1  app/ponto/calculador/dia_e_pares.py
-```
-
-`git diff --numstat HEAD~1 -- app/ponto/tests/test_v3_ajustes_semanais.py`:
-
-```text
-142  0  app/ponto/tests/test_v3_ajustes_semanais.py
-```
-
-**Produto 4/4. Teste 142/142.** Sintaxe conferida. A maior função de teste tem 25 linhas (`app/ponto/tests/test_v3_ajustes_semanais.py:80–104`).
-
-### RED esperado na BASE
-
-| Caso | Resposta de papel e motivo do vermelho |
-|---|---|
-| Microssegundo real | Excedente e trecho autorizado de um microssegundo. O corte antigo elimina ambos. `app/ponto/tests/test_v3_ajustes_semanais.py:45–48` |
-| Resto de conta | Zero para a poeira e um segundo para a diferença real. Verificação anterior preservada. `app/ponto/tests/test_v3_ajustes_semanais.py:39–44` |
-| Noturno reduzido | Sete dias de 420 minutos físicos, 390 noturnos por dia. Total legal de 3.330 minutos e excedente zero. `app/ponto/tests/test_v3_ajustes_semanais.py:49–50` |
-| Domingo | Às 05:30, semana indeterminada com a causa do domingo. A BASE aceita o encerramento prematuro. Às 06:00, 540 minutos legais e excedente zero. `app/ponto/tests/test_v3_ajustes_semanais.py:124–142` |
-
-Execução dos REDs [nao verificado], conforme determinação de deixar a suíte para o Code. [nao verificado]
-
-### Conferências preservadas nas linhas reunidas
-
-| Teste | Conferências preservadas | [nao verificado]
-|---|---|
-| B01–B05 | Limite, trabalho, pagamento diário, bruto, autorização e pendência. `app/ponto/tests/test_v3_ajustes_semanais.py:51–57` |
-| B06–B08 | Pagamento anterior, classe, quantidade e localização dos trechos. `app/ponto/tests/test_v3_ajustes_semanais.py:58–68` |
-| B09–B12 | Competência, corte, média semanal, troca e ausência de vínculo. `app/ponto/tests/test_v3_ajustes_semanais.py:69–79` |
-| B15–B18 | Indenização, dúvida, PR000573, SDF, noturno, cotas e ciclos. `app/ponto/tests/test_v3_ajustes_semanais.py:80–104` |
-| Decisão e pureza | Autorização, pendência, causa, 30 apurações, ordem, consultas e classe. `app/ponto/tests/test_v3_ajustes_semanais.py:105–116` |
-
-### Quatro defeitos para plantar
-
-| Defeito | Trecho literal → troca | Teste que deve cair | [nao verificado]
-|---|---|---|
-| 1 | `CORTE_MINUTOS = 1e-9` → `CORTE_MINUTOS = 1e-7` (`app/ponto/calculador/ajustes_semanais.py:15`) | Microssegundo real, linha 48 |
-| 2 | `CORTE_MINUTOS = 1e-9` → `CORTE_MINUTOS = 0` (mesmo arquivo e linha) | Zero noturno, linha 50 |
-| 3 | Remover `and all(b.timestamp <= agora for t in por_dia[d] for b in t.batidas)` (`app/ponto/calculador/dia_e_pares.py:115`) | Domingo às 05:30, linha 141 |
-| 4 | `b.timestamp <= agora` → `b.timestamp < agora` (mesmo arquivo e linha) | Domingo às 06:00, linha 141 |
-
-Mortes dos mutantes [nao verificado].
-
-**PERGUNTAS DE LEI: 0**
-
-_2938 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2939 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
