@@ -1,7 +1,31 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 20:21** · publicado em **01/01/2027 20:21** (UTC-3)
+> Ultima resposta processada: **01/01/2027 20:22** · publicado em **01/01/2027 20:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 20:22 · sessao 2ef0314eaffa · QUARENTENA-VENCIDA · construtor · origem=Code
+
+RESUMO: verde | proximo: Code rodar RED, mutantes e suíte | onde: app/colaboradores/views.py:570
+
+Troca aplicada. Os quatro hashes resultantes coincidem com o anexo, inclusive o da fixture com CPF mascarado. Concordo com todas as linhas. [nao verificado]
+
+**Decisões implementadas**
+
+- Q-1 — Contexto da ficha recebe `pautas_do_colab(colaborador)`. `app/colaboradores/views.py:570`
+- Q-2 — Três entradas retiradas da quarentena, cabeçalho preservado. `app/core/testes_em_quarentena.txt:1`
+- Q-3 — Relógio do `EsmerilTest` congelado no instante acordado. `app/ponto/tests/test_esmeril_espelho.py:20`
+- Q-4 — Teste exige a presença da pauta própria e a ausência da alheia. `app/pautas/tests/test_pauta_do_dia.py:51-57`
+
+**Teto** — produto **2/3**, testes **5/15**, conforme `git diff --numstat HEAD`. [nao verificado]
+
+**RED e mutantes**
+
+- Retirar a entrega do contexto deve derrubar a conferência da pauta própria.
+- Retirar o filtro por colaborador em `app/pautas/services.py:495` deve derrubar o `assertNotIn` em `app/pautas/tests/test_pauta_do_dia.py:57`.
+
+**Quem passa a ler:** usuários autenticados com `ver_cadastro` passam a visualizar o texto das pautas da pessoa cuja ficha abriram. `app/colaboradores/views.py:558-570`, `app/templates/colaboradores/detalhe.html:84`.
+
+Diff conferido, sem commit. Suíte, RED e mutantes aguardam certificação pelo Code. [nao verificado] [nao verificado]
 
 ## 01/01 20:21 · sessao 6df40004e2de · O280 · construtor · origem=Code
 
@@ -637,14 +661,4 @@ Totais atuais de todas as consultas [nao medido]. Usar `C=[(12,2026),(1,2027)]`.
 
 **Nenhuma obra independente abre.** O achado financeiro da HE permanece condicionado à medida e à palavra de Ronald. app/docs/CORTES.md:1033; CLAUDE.md:255-283.
 
-## 01/01 19:09 · sessao cad6aef3f372 · - · - · origem=Ronald (tmux)
-
-- **2470 DST-L2-JZ1** — JA FAZ: C6 e C7 pousadas em 19/11, matriz 3/12→0/12 (BACKLOG.md:2531-2532). A rejeição dos fechos passa pelo escritor único, com vínculo relido e retenção sob trava (app/ponto/services/justificativa.py:501-637; app/chamados/reconciliador.py:562-665). Materialização retroativa também respeita a retenção (justificativa.py:736-804). Dois escritores externos persistem, mas a entrada de 20/12 mediu zero casos afetados entre 78 divergentes (BACKLOG.md:2542).
-- **2471 E4C-F5-CONSTROI** — JA FAZ: 1.1 elimina resposta residual como autoridade do slot (chamados/juizes.py:394-460), 1.2 relê irmã e elegibilidade sob trava (chamados/services/materializacao.py:154-175,2400-2441), 3.3 relê universo de absolvição sob trava (chamados/reconciliador.py:716-760), 4c.1 usa instante coerente para ressuscitar (chamados/models.py:1588-1798). Medidas históricas de testes, nenhuma de frota Dez/Jan.
-- **2474 E4C-F5-INSTANTE** — JA FAZ: pouso de 28/11 17:55 (RELATO-ARQUIVO.md:57516), comparador temporal e contador NOVO/INDETERMINADO (chamados/models.py:5123-5155; chamados/services/vigia_ato_x_coluna.py:13-35). Projeção salva no atomic (models.py:5321-5368), estoque tem saída DRY com lista entregue sujeita a `!` (chamados/management/commands/estoque_ato_x_coluna.py:18-82). Cruza vigiar_fio_morto.py:198-248.
-- **2475 E4C-RAJADA-DA-REGENERACAO** — FECHAR, absorvida. Em 27/11, 19 chamados de uma pessoa entre 16:59 e 17:01 (RELATO-ARQUIVO.md:56771,60472). Dano atual [nao verificado]. Código tem juiz e fila de órfãs da regeneração (escala/services/regeneracao.py:108-185) e porta única de ressuscitar (ponto/services/cartorio.py:1922-2037).
-- **2506 E4C-F5-DUBLE** — JA FAZ: helper presente (chamados/tests/duble_pergunta.py:17-51), importado por test_pergunta_viva.py:5-12 e selado por test_e4c_f5_duble_conforme.py:51-95. Os 114 vermelhos eram testes, sem unidade de produção (BACKLOG.md:2505).
-
-Consultas e exemplos específicos foram encaminhados ao agente principal. Nenhum arquivo foi gravado ou teste executado. [nao verificado]
-
-_3130 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3131 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
