@@ -1,7 +1,76 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 02:17** · publicado em **01/01/2027 02:18** (UTC-3)
+> Ultima resposta processada: **01/01/2027 02:32** · publicado em **01/01/2027 02:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 02:32 · sessao 90fe17bd7d1f · O280 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes, suíte e verificação opus | onde: app/ponto/calculador/he_diaria.py:132
+
+### Y-1 a Y-6
+
+**Y-1 — Casos escritos antes da cura.** A bateria usa cadastro, células, batidas persistidas e as cargas existentes, com decisão vazia. O abono passa pela carga de ausências. O ajuste comprovado chega pelo `CadastroJornada`. `app/ponto/tests/test_o280_bateria_da_lei.py:4542`
+
+**Y-2 — Tolerância.** Previsto: 415 − 55 = 360. Real: 420 − 55 = 365. Excedente de 5 minutos, tolerado. Mesmo autorizando a ponta, a supressão de 5 minutos da pausa fica tolerada. Pendência zero, sem causa.
+
+Na BASE, o piso bruto de 60 superava os 55 gozados e tornava a pendência indeterminada antes da aplicação da tolerância. `app/ponto/calculador/he_diaria.py:132`
+
+**Y-3 — Ajuste comprovado.** Previsto: 330 − 30 = 300. Real: 420 − 30 = 390. Pausa devida e gozada de 30 nas duas hipóteses. Devolução zero. Pendência: 390 − 300 = **90 minutos**.
+
+Na BASE, a guarda comparava o piso bruto de 60 com os 30 gozados e devolvia `None`. Agora o devido nas duas hipóteses sai da mesma intrajornada, com uma leitura do ajuste. `app/ponto/calculador/intrajornada.py:28`
+
+**Y-4 — Dúvidas preservadas.** Pela leitura das hipóteses de consulta indisponível:
+
+| Base | Real | Devidos possíveis | Resultado |
+|---:|---:|---|---|
+| 240 | 390 | 0 e 60 | Indeterminado |
+| 375 | 390 | 60 | 60 |
+| 300 | 390 | 30, com cadastro e ajuste comprovado | 30 |
+
+A comparação das hipóteses permanece em `app/ponto/calculador/intrajornada.py:30–47`.
+
+O controle de janela ativa, com base 300, real 390 e ajuste ausente, continua com pendência indeterminada pela possível devolução de 30 minutos. `app/ponto/tests/test_o280_bateria_da_lei.py:4552`
+
+**Y-5 — Abono integral.**
+
+- Folga trabalhada: real 390, previsto zero, teto zero e causa `ausência integral`. A BASE respondia `folga sem previsto`. `app/ponto/tests/test_o280_bateria_da_lei.py:4568`
+- B14 por duração: 540 − 451 = **89** de teto no dia abonado. A BASE descontava os 60 cadastrados e respondia 29. `app/ponto/tests/test_o280_bateria_da_lei.py:6956`
+
+As três guardas do W-3 tiveram sua árvore sintática comparada com a BASE. As três são idênticas, incluindo condições e retornos.
+
+1. Causas existentes ou ausência de pausa ou par julgado. `app/ponto/calculador/pontualidade.py:117`
+2. Classificação normal/folga por bloco indisponível. `app/ponto/calculador/pontualidade.py:129`
+3. Marcos ou ocupação julgada indisponíveis, incluindo T8. `app/ponto/calculador/pontualidade.py:143`
+
+**Y-6 — Gabaritos.** Nenhuma asserção anterior foi alterada. Permanecem B01–B20, H13, H14, dia misto e V4. `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:12`
+
+Os valores restaurados pela Y-5 são a causa da folga abonada e os tetos do B14 abonado, respectivamente **60, 89 e 70**. `app/ponto/tests/test_o280_bateria_da_lei.py:6956`
+
+### Quatro mutantes para o Code
+
+| Defeito | Trecho literal e troca | Teste que deve cair | [nao verificado]
+|---|---|---|
+| 1. Tolerância tarde demais | Mover `if not incerta and intra.devolucao is not None and p.tolerada and total <= sum(abs(d) for _,d in p.variacoes):` para depois da guarda da devolução. `he_diaria.py:132` | `test_Y2_Y5_pendencias_e_abono`, dia 4 |
+| 2. Volta ao piso bruto | Trocar `devido_com_he=devidos_por_piso[piso_real]` por `devido_com_he=max(piso_real,c.regua.intra_cadastrada_min) if piso_real else 0`. `intrajornada.py:38` | Mesmo teste, dia 5 | [nao verificado]
+| 3. Apagar a dúvida real | Reduzir a condição da guarda da devolução a `if intra.devolucao is None:`. `he_diaria.py:134` | Mesmo teste, dia 6 | [nao verificado]
+| 4. Retirar a restituição do abono | Restaurar `resposta[dia] = zeros._replace(causa='folga sem previsto')` e retirar `teto = max(0, previsto_dia-real)`. `pontualidade.py:137` e `pontualidade.py:168` | Mesmo teste, dia 9, e `test_B14_B20_duracao_batida_O73` | [nao verificado]
+
+### Teto cumulativo
+
+Medido por `git diff --numstat HEAD^`.
+
+| | BASE | Final | Teto |
+|---|---:|---:|---:|
+| Produto | 255 | **269** | 275 |
+| Testes | 218 | **258** | 258 | [nao verificado]
+
+Sintaxe AST válida nos quatro arquivos alterados, `git diff --check` limpo e maior linha nova com 159 colunas. Diff entregue na cópia, HEAD na BASE `52485ad4308bece231421e9b48fb515f036b7d38`.
+
+**Sem prova de execução:** RED efetivo, verde da bateria, os 26 mutantes anteriores, os quatro novos, equivalência integral dos demais resultados e impacto em produção. Tudo fica para a certificação da sessão. [nao verificado] [nao verificado]
+
+LEI-AKITA: origem=app/ponto/calculador/he_diaria.py:132, testemunha=app/ponto/calculador/intrajornada.py:28, RED=app/ponto/tests/test_o280_bateria_da_lei.py:4542, quem-mais-le=app/ponto/management/commands/diff_calculador.py:95, juizes novos=0, padrao=Single Source of Truth
+
+Perguntas de lei: 0.
 
 ## 01/01 02:17 · sessao b0ef74abd354 · O280 · construtor · origem=Code
 
@@ -1471,71 +1540,4 @@ Os mutantes 5 a 10 foram exercitados pontualmente em memória e produziram RED. 
 
 **PERGUNTAS DE LEI: 0.**
 
-## 01/01 00:23 · sessao ec51735a06b8 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão executar RED, mutantes e suíte | onde: app/chamados/tests/test_smoke_central_historico.py:14
-
-**Construção entregue na cópia, dentro dos dois tetos.** Certificação pelo navegador e pela suíte pendente [nao verificado]. [nao verificado]
-
-## E-1 a E-8
-
-| Item | Entrega |
-|---|---|
-| E-1 | Quadro clicável por mouse, Enter e Espaço, com seta, borda e devolução de foco. `app/templates/chamados/painel_gestao.html:135,358,367` |
-| E-2 | Clique condicionado a `ver_gestao_de_campo`. `app/chamados/views.py:894` |
-| E-3 | Dica conforme o aval, nas duas condições de permissão. `app/templates/chamados/painel_gestao.html:135` |
-| E-4 | Partial compartilhado para troca do dia, preservando o ramo de supervisor. `app/templates/core/partials/_campo_trocar_dia.html:2`, `app/templates/core/partials/_supervisores_script.html:692` |
-| E-5 | Retirada do botão e do script exclusivos do Raio-X da Central. A rota permanece em `app/chamados/urls.py:28`. |
-| E-6 | Dica Cobrar preenchida na abertura e atualizada pelo placar, com tratamento dos seis zeros e do gravado incompleto. `app/chamados/services/painel.py:202,316`, `app/templates/chamados/painel_gestao.html:53,287` |
-| E-7 | Resolver com contorno azul, negrito e novo SVG de 18 px. `app/templates/chamados/partials/_acoes_filtro.html:48`, `app/templates/includes/icons.html:86` |
-| E-8 | Provas de navegador, permissão, histórico, PDF e aceite escritas. `app/chamados/tests/test_smoke_central_historico.py:14,63`, `app/chamados/tests/test_central_filtro.py:124,169` |
-
-## Teto conferido
-
-| Categoria | Entradas brutas | Movidas literalmente | Cobradas | Teto |
-|---|---:|---:|---:|---:|
-| Produto | 52 | 2 | **50** | 50 |
-| Testes | 100 | 0 | **100** | 100 | [nao verificado]
-
-Linhas movidas literalmente de `_supervisores_script.html`, na base, para `_campo_trocar_dia.html:2–3`:
-
-- `const urlDia = (secao, dia) => secao.dataset.urlDia + '?dia=' + dia + secao.dataset.parametrosVolta;`
-- `const drawerVisivel = () => document.getElementById('drawer-geral-backdrop').style.display !== 'none';`
-
-`git diff --check` e análise sintática Python concluídos. As linhas Python introduzidas respeitam 160 colunas.
-
-## Dez defeitos para plantar
-
-Os testes indicados são os que devem cair. A execução dos mutantes está [nao verificado]. [nao verificado]
-
-| Nº | Trecho literal | Troca | Teste esperado | [nao verificado]
-|---|---|---|---|
-| 1 | `?aba=historico&parcial=1` | Acrescentar `&dia=2026-12-30` | Histórico, linha 14 |
-| 2 | `event.key==='Enter'\|\|event.key===' '` | `event.key==='Enter'` | Histórico, linha 14 |
-| 3 | `document.getElementById('quadro-equipe').focus()` | `void 0` | Histórico, linha 14 |
-| 4 | `tem_acao(request.user, 'ver_gestao_de_campo')` | `True` | Sem direito, linha 63 |
-| 5 | `{% include "core/partials/_campo_trocar_dia.html" %}` na Central | Apagar o include | Histórico, linha 14 |
-| 6 | `Resolver` seguido de `</button>` | Acrescentar novamente `<button id="btn-raiox">Raio-X</button>` | Central rápida, linha 253 |
-| 7 | `return aceite if completo else placar_aceite(empresa if empresa.isdigit() else None)` | `return placar_aceite(empresa if empresa.isdigit() else None)` | Central filtro, linha 169 |
-| 8 | `aceite_do_placar(lavrado, f_empresa) if so_placar or not so_lista else None` | `aceite_do_placar(lavrado, f_empresa)` | Central filtro, linha 169 |
-| 9 | `${d.aceite.respondidos.d7}` | `${d.aceite.respondidos.hoje}` | Aceite vivo, linha 30 |
-| 10 | `<use href="#icon-resolver"/>` | `<use href="#icon-check-circle"/>` | Histórico, linha 14 |
-
-Endereços dos testes acima: [nao verificado]
-
-- `app/chamados/tests/test_smoke_central_historico.py:14,63`
-- `app/chamados/tests/test_central_rapida.py:253`
-- `app/chamados/tests/test_central_filtro.py:169`
-- `app/chamados/tests/test_aceite_placar_vivo.py:30`
-
-## Pendências de certificação
-
-- RED executado na base e morte dos dez mutantes [nao verificado].
-- Caso de origem no Chromium, medidas reais, hover, download do PDF e fotos antes/depois [nao verificado].
-- Tetos de consultas, provas da Gestão de campo e suíte do comboio [nao verificado]. [nao verificado]
-
-**LEI-AKITA** — origem=`app/templates/chamados/painel_gestao.html:135`, testemunha=`app/core/views_painel_campo.py:93` e `app/chamados/services/verbos.py:287`, RED=`app/chamados/tests/test_smoke_central_historico.py:14`, quem-mais-le=Central e Gestão de campo, juízes novos=0, padrão=Single Source of Truth.
-
-**AVISO AO RONALD, para a subida:** o quadro Equipe ganhou a porta do Histórico, o Resolver ganhou destaque e o aceite passou à dica Cobrar. `app/templates/chamados/painel_gestao.html:53,135`, `app/templates/chamados/partials/_acoes_filtro.html:48`.
-
-_2749 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2750 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
