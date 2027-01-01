@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 31/12/2026 22:49:35.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (12.4 MB). Acoes na janela: **375**.
+**Medido em 31/12/2026 22:58:46.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (12.4 MB). Acoes na janela: **378**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 22:57:42 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +% ...` |
+| 22:52:35 | Bash |  | `cd /home/ronald/saas-hasner; p(){ local t=$(mktemp); { echo "- $(date +%H:%M): $2"; cat $1; } > $t && cat $t > $1; rm -f $t; }; p logs/O280/PROXIMO.md "fatia 8 provada (28 de 28 em r_f8e); leitura verif_f8e armada, entra quando a bateria do c70 soltar a VM; suíte inteira adiantada em CENTRAL-DE-ACAO-LISTA-F5/c71/volta_um; dinheiro na sombra (dinheiro_sombra/f8) e construtor_f9a atrás da leitura; p ...` |
+| 22:52:26 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +% ...` |
 | 22:47:19 | Bash |  | `cd /home/ronald/saas-hasner; I=logs/INTERVALO-PELO-ADMIN; python3 - <<'Y' p='logs/sombra/intervalo_admin_ensaio.py'; s=open(p,encoding='utf-8').read() s=s.replace("from ponto.services.intervalo_admin import decidir\n","from ponto.services.flip_batida import flip_tipo\nfrom ponto.services.intervalo_admin import decidir\nfrom ponto.turnos import turnos_do_colab\n",1) a=" meio = retrato(colab, ini, f ...` |
 | 22:47:08 | Bash |  | `cd /home/ronald/saas-hasner; W=/home/ronald/wt-codex-intervalo-pelo-admin-211840; cat $W/app/ponto/services/flip_batida.py \| head -90 \| cut -c1-170` |
 | 22:47:01 | Bash |  | `cd /home/ronald/saas-hasner; I=logs/INTERVALO-PELO-ADMIN; V=$I/verif_3 python3 - <<'Y' import json I='logs/INTERVALO-PELO-ADMIN'; V=I+'/verif_3' L=['# ensaio na sombra (revertido), antes do acerto da guarda: cada dia ofertado no Calendário de 12/2026, confirmado e desfeito pela porta real','30 dias de 12 pessoas; 30 confirmaram, 30 voltaram iguais, nenhum dia vizinho mudou, zero erro. Os dias a pa ...` |
