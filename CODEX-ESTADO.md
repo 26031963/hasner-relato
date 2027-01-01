@@ -1,7 +1,99 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 07:04** · publicado em **01/01/2027 07:04** (UTC-3)
+> Ultima resposta processada: **01/01/2027 07:06** · publicado em **01/01/2027 07:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 07:06 · sessao 647bdeb5afc9 · ENTRADA-LOTE13-0101 · leitura · origem=Code
+
+RESUMO: achado | proximo: nenhuma | onde: app/templates/ponto/triagem/apto.html:253
+
+O arquivo `x_1_linhas.md` foi substituído na leitura pelo anexo fornecido. Hash da cópia [nao verificado], pois ela não contém metadados Git.
+
+**Régua comum aos 16 itens:** menos de 10 colaboradores sem dinheiro exportado errado segue para cadastro ou DP. Dependência de juiz em obra vira fatia da dona. Sem teto, não abre. CLAUDE.md:255-283.
+
+## 1. TRIAGEM-OFFLINE-SEM-CAMERA
+
+- **(0–1)** Defeito vivo. Online, a câmera indisponível libera a batida. Offline, aparece “Camera indisponivel — contate o supervisor”, desaparece Confirmar e a batida não chega à fila. `app/templates/ponto/triagem/apto.html:156-164,211-282`.
+- A v2 e a fila já aceitam foto ausente. O pouso de 30/12 resolveu a tela vizinha. A triagem continua expressamente no saldo, item 6. Viola a L-030. `app/templates/ponto/bater_ponto_v2.html:391-423`, `app/static/pwa.js:107-123`, `app/docs/BACKLOG.md:2836-2837`, `app/docs/LEIS.md:78`.
+- **(2–3)** Laudo de campo de 10/11, às 22:20. Pessoas, dias e minutos [nao medido]. Sonda autorizada: usuários semanais do site desde 01/12, iPhones e possibilidade de usar o aplicativo. Abaixo de 10, lista ao DP. `app/docs/BACKLOG.md:2741`, `app/docs/CORTES.md:3793`.
+- **(4–5)** Possível cruzamento com PIRÂMIDE pelo registro do juiz em `app/core/juizes.py:1231-1234`. Diff guardado [nao verificado]. Teto proposto de duas voltas, sem motor, migration ou alteração de escala. CLAUDE.md:272-281.
+- **(6)** ESMERIL-NA-RUA-2912-0745 autorizou somente medida e contrato. O saldo de 30/12 espera palavra. **Autoriza retomar o item 6 após medir a classe e provar o RED offline nas duas cascas?** `app/docs/CORTES.md:3793`, `app/docs/BACKLOG.md:2837`.
+
+## 2. ABONO-SINAL-SEM-SAVEPOINT
+
+- **(0–1)** Defeito de código permanece. O isolamento existe, mas os sinais de ausência não passam `usando_savepoint`. A criação acontece dentro de transação e `engolir` captura a exceção. `app/ponto/signals.py:97-115,179-188`, `app/ponto/services/ausencia.py:502-522`, `app/core/observ.py:86-91`.
+- **(2–3)** A mesma classe foi fechada em 17/12, com registro de zero falhas do cartório vindas de ausência desde 04/11. Depois dessa data [nao medido]. Sonda mínima pelo aviso existente, contando `ausencia_id` e falhas de julgamento. `app/docs/BACKLOG.md:915,920`, `app/core/observ.py:73-82`.
+- **(4–6)** Consome o cartório em `app/ponto/services/cartorio.py:2423`. Sobreposição com diff guardado [nao verificado]. Teto zero, sem `!`. Fechar pela decisão anterior e reabrir se o aviso acusar. `app/docs/BACKLOG.md:920`.
+
+## 3. COMENTARIO-DO-RECALCULAR-PROMETE-RECUSA-QUE-A-L-113-TIROU
+
+- **(0–1)** Continua vivo, deslocado para as linhas 117-122. O comando chama corretamente o serviço, que registra a exportação e aplica a guarda específica. `app/ponto/management/commands/recalcular_fechamento.py:117-122,213-218`, `app/ponto/services/fechamento.py:760-789`, `app/docs/LEIS.md:160-161`.
+- **(2–6)** Dano operacional [nao medido]. Sonda documental: conferir comentário contra a porta. Uma linha de comentário no próximo marco que tocar o arquivo. Zero voltas próprias, sem `!`. Obra guardada em comum [nao verificado]. `app/docs/BACKLOG.md:3428`, `app/docs/LEIS.md:134`, CLAUDE.md:35-36.
+
+## 4. CALENDARIO-DE-FOLGAS-ARQUIVA-NAO-APAGA
+
+- **(0–1)** A tela atual oferece criação, edição e aplicação. Não oferece excluir nem arquivar. O modelo ainda não possui campo de arquivamento. `app/escala/urls.py:36-39`, `app/templates/escala/folga_calendarios_lista.html:8-48`, `app/escala/models.py:1831-1859`.
+- Uma exclusão pelo ORM perde a referência de origem das folgas materializadas, desvincula escalas e calendário padrão e apaga tamanhos. As fotos `FolgaDia` sobrevivem. `app/escala/models.py:145-149,1149-1153,1863-1889`.
+- **(2–3)** Exclusões efetivas e pessoas afetadas [nao medido]. Sonda por calendário, vínculos, padrões e fotos materializadas, agrupando pessoas e datas. A interface atual não fornece o arquivamento pedido. `app/escala/models.py:1831-1889`.
+- **(4–5)** Arquivo em comum com troca de posto: `app/colaboradores/services/vinculo.py:197-208,495-535`. A lista de atos é leitora da trilha em `app/core/atos_de_gestao.py:303-307,443`. Teto proposto de duas voltas. Migration e alteração de dado de escala/vínculo exigem `!`. CLAUDE.md:193-196, `app/docs/LEIS.md:67`.
+- **(6)** Aval de 20/10 mandou esperar o reset, arquivar com uso e excluir somente sem uso, com confirmação, permissão e LogAuditoria. O148-EDITAR, de 27/10, foi somente registro. CORTE-CADERNO-1330-5-CALENDARIO-POR-VERSAO, de 20/11, exige aval próprio, censo fechado e ordem atrás da F5, CADEIA e FERIADO. Data de liberação do reset [nao verificado]. **Autoriza abrir a fatia de arquivamento após fechar o censo?** `app/docs/BACKLOG.md:3427`, `app/docs/CORTES.md:795,979`.
+
+## 5. UI-PAINEL-FILA-OPUS-V5
+
+Os nove itens permanecem POS-20. CONGELA-O-20 continua vigente e a chegada permanece em 19/20. Nenhum item deste lote traz prova numérica de quebra do contrato ou fio morto novo. `app/docs/BACKLOG.md:3525`, `app/docs/CORTES.md:874,3747`.
+
+1. **Data:** a API entrega data civil, enquanto o juiz devolve `None` para conversa e o painel mostra “—”. DATA-EVENTO-CRU já tem destino no admin, com registro de 19/12: comp. 11, uma pessoa/um dia; comp. 12, zero. Alcance desta tela [nao medido]. Sonda comparando payload e dia do juiz. `app/api/views.py:1166-1167`, `app/chamados/juizes.py:373-377`, `app/docs/BACKLOG.md:2759`.
+2. **Rótulo:** absorvido em 12/12. Avisos e Chamados agora têm menus e contadores separados. [nao medido]. Sonda confrontando os contadores com suas fontes. `app/core/views.py:257-260`, `app/templates/core/dashboard_colaborador_v2.html:74-80`, `app/docs/BACKLOG.md:1324`.
+3. **Prosa antiga:** descreve o RED histórico. Dano [nao medido]. Sonda confrontando descrição com os asserts atuais. Fechar. `app/colaboradores/tests/test_ui_painel_mostra_o_app.py:6-11`.
+4. **Mutantes ORM:** existem e são instalados pelo teste. Execução [nao verificado]. [nao medido]. Sonda pelo relatório dos mutantes. `app/colaboradores/tests/ui_painel_fontes.py:57-83`, `app/colaboradores/tests/test_ui_painel_mostra_o_app_orm.py:97`.
+5. **Usuário ausente:** a faixa ainda pode aparecer para colaborador sem usuário. [nao medido]. Sonda contando colaboradores nessa condição com badge positivo pelo juiz. `app/colaboradores/models.py:353`, `app/colaboradores/views.py:1164-1183`, `app/templates/colaboradores/partials/painel_colaborador.html:195-196`.
+6. **Contagem dupla:** soma chamados e perguntas. O teste exige essa soma. Dano [nao medido]. Sonda pela interseção de chamados e perguntas da mesma disputa. `app/templates/colaboradores/partials/painel_colaborador.html:39-41`, `app/colaboradores/tests/test_ui_painel_mostra_o_app_orm.py:123-125,148-161`.
+7. **L-107:** a lei já exige merge e reload no mesmo ato. Ocorrências [nao medido]. Sonda comparando horários dos atos registrados. `app/docs/LEIS.md:135`.
+8. **Mutante de catálogo:** existem mutantes da origem, mas cobertura específica do catálogo [nao verificado]. [nao medido]. Sonda pelo censo dos mutantes. `app/colaboradores/tests/ui_painel_fontes.py:20-36`, `app/chamados/tests/test_pergunta_no_app.py:247-250`.
+9. **Censo:** absorvido por DATA-EVENTO-CRU. Registro de 11/11: 190 leitores Python, quatro templates, duas chaves JSON e 149 leitores de teste. Completude atual [nao verificado]. Sonda pelos consumidores restantes. `app/docs/BACKLOG.md:2759`.
+
+**(4–6)** Itens 5 e 6 cruzam a PILULA-UMA-MEDIDA no arquivo `app/templates/colaboradores/partials/painel_colaborador.html`. O corte de 31/12 preserva esse bloco. Demais cruzamentos específicos [nao verificado]. Teto zero para os nove itens, sem `!`. `app/docs/CORTES.md:5027-5045`, CLAUDE.md:267-283.
+
+## 6. ABONO-LEITOR-HISTORICO-DO-EFEITO
+
+- **(0–1)** ABONO pousou em 20/12, mas o leitor continua consultando o efeito vigente. O cadastro permite editar o efeito de tipos usados. A palavra do dia e as parcelas de falta podem mudar conforme essa edição. `app/docs/BACKLOG.md:2358,3584`, `app/ponto/services/dia_decidido.py:484-487,529`, `app/ponto/services/ausencia.py:2066-2082`, `app/folha/export.py:149-174`, `app/relatorios/cartao_pela_celula.py:335-339`.
+- **(2–3)** Pessoas, dias e minutos históricos alterados [nao medido]. Sonda comparando efeito registrado à época, veredito atual e lavratura, por competência. A porta do admin permite criar outro tipo de ausência. `app/ponto/views_tipos_ausencia.py:57-97`.
+- **(4–6)** Cruza a área do motor novo em `app/ponto/services/dia_decidido.py` e a leitura da folha em `app/folha/export.py`. Diff guardado [nao verificado]. Teto zero agora. Eventual relavra exportada exige `!`. Preservação histórica pela L-124. Corte específico de espera [nao verificado]. `app/docs/LEIS.md:147`, `app/docs/BACKLOG.md:3584`.
+
+## 7. E4-8-FORA-VINCULO
+
+- **(0–1)** Vivo. O relatório cobra todo status irregular lavrado, inclusive quando a grade devolve `fora_vinculo`. A hipótese de ativo após demissão mudou com o juiz atual. `app/relatorios/furos.py:140-162`, `app/ponto/status_dia.py:299-302`, `app/escala/services/leitor_celula.py:36-71,524-530`.
+- **(2–3)** [nao medido]. Sonda pela grade real cruzada com D4 e vigência do vínculo. Confirmados seguem à lista do DP, dono CADASTRO pela L-099. `app/docs/BACKLOG.md:2873`, `app/docs/LEIS.md:124`.
+- **(4–6)** Consome D4, registrado em `app/core/juizes.py:204-208`. Conflito de arquivo guardado [nao verificado]. Teto zero. Alterar vínculo exige `!`. O corte O50 de 19/12 excluiu expressamente este caso de colaborador ativo. `app/docs/LEIS.md:67`, `app/docs/CORTES.md:1168-1175`.
+
+## 8. E4-8-ROTULO-OK
+
+- **(0–1)** Vivo. A frase antiga permanece, embora `ok` também resulte de decisões de cobertura ou cobrança indevida. O relatório já cobra somente `irregular`. `app/ponto/status_dia.py:33,155-165`, `app/relatorios/furos.py:150-152`.
+- **(2–3)** [nao medido]. Sonda de células `ok` por competência, rótulo gravado, veredito e marcos reais. O comando existente apenas completa status nulo. `app/ponto/services/cartorio.py:995-1013`.
+- **(4–6)** Relavrar cruzaria `app/ponto/services/cartorio.py` e o juiz D4 da PIRÂMIDE. Diff guardado [nao verificado]. Teto zero. Exportada exige `!`. A L-124 conserva o passado até fato novo e backfill único. `app/docs/BACKLOG.md:2876`, `app/docs/LEIS.md:147`, `app/docs/CORTES.md:866,5065`.
+
+## Fecho
+
+| Linha do BACKLOG | Item | Saída | Motivo | Arquivo:linha |
+|---|---:|---|---|---|
+| TRIAGEM-OFFLINE-SEM-CAMERA | 1 | ESPERA PALAVRA | Batida bloqueada, retomada depende de aval. | app/docs/BACKLOG.md:2837 |
+| ABONO-SINAL-SEM-SAVEPOINT | 1 | FECHAR | Classe anteriormente fechada, aviso existente. | app/docs/BACKLOG.md:920 |
+| COMENTARIO-DO-RECALCULAR | 1 | FECHAR | Comentário acompanha próximo marco do arquivo. | app/docs/BACKLOG.md:3428 |
+| CALENDARIO-DE-FOLGAS-ARQUIVA-NAO-APAGA | 1 | ESPERA PALAVRA | Arquivamento exige aval próprio e censo. | app/docs/CORTES.md:795,979 |
+| UI-PAINEL-FILA-OPUS-V5 | 1 | LISTA AO DP | Absorvido pela DATA-EVENTO-CRU. | app/docs/BACKLOG.md:2759 |
+| UI-PAINEL-FILA-OPUS-V5 | 2 | JA FAZ | Contadores separados na origem. | app/core/views.py:257 |
+| UI-PAINEL-FILA-OPUS-V5 | 3 | FECHAR | Prosa histórica sem dano comprovado. | app/colaboradores/tests/test_ui_painel_mostra_o_app.py:6 |
+| UI-PAINEL-FILA-OPUS-V5 | 4 | FECHAR | Mutantes implementados, execução sem prova disponível. | app/colaboradores/tests/ui_painel_fontes.py:57 |
+| UI-PAINEL-FILA-OPUS-V5 | 5 | FECHAR | Alcance desconhecido, cruza ficha da PILULA. | app/docs/CORTES.md:5045 |
+| UI-PAINEL-FILA-OPUS-V5 | 6 | FECHAR | Soma deliberada, dano sem prova. | app/templates/colaboradores/partials/painel_colaborador.html:39 |
+| UI-PAINEL-FILA-OPUS-V5 | 7 | FECHAR | Rito de pouso já definido. | app/docs/LEIS.md:135 |
+| UI-PAINEL-FILA-OPUS-V5 | 8 | FECHAR | Lacuna de teste sem dano demonstrado. | app/colaboradores/tests/ui_painel_fontes.py:20 |
+| UI-PAINEL-FILA-OPUS-V5 | 9 | FECHAR | Censo encaminhado à DATA-EVENTO-CRU. | app/docs/BACKLOG.md:2759 |
+| ABONO-LEITOR-HISTORICO-DO-EFEITO | 1 | FECHAR | Risco histórico sem impacto medido. | app/docs/BACKLOG.md:3584 |
+| E4-8-FORA-VINCULO | 1 | FECHAR | Cadastro, encaminhar casos confirmados ao DP. | app/docs/LEIS.md:124 |
+| E4-8-ROTULO-OK | 1 | FECHAR | Relavra sem impacto produtivo comprovado. | app/docs/BACKLOG.md:2876 |
+
+**Nenhuma obra abre agora.** As duas entradas prioritárias aguardam palavra do Ronald, conforme `app/docs/CORTES.md:3793,795,979`. Sem pedido de construtor nesta rodada.
 
 ## 01/01 07:04 · sessao 3f8bfb1ccde9 · - · - · origem=Ronald (tmux)
 
@@ -608,15 +700,4 @@ O acerto do juiz alcança os quatro chamadores. Pode subir **antes da troca**, e
 
 Nenhum arquivo foi alterado. Os anexos foram considerados conforme fornecidos no enunciado.
 
-## 01/01 06:22 · sessao a4a5850fc046 · - · - · origem=Ronald (tmux)
-
-- `lancar_ausencia` (admin) e `submeter_ausencia` (colaborador) enviam multipart. `app/ponto/urls.py:58,71`, `app/templates/ponto/lancar_ausencia.html:12`, `app/templates/ponto/submeter_ausencia.html:16,52`.
-- `/api/ausencias/` tem contrato multipart com `documento` arquivo. Formato efetivamente usado pelo aplicativo [nao verificado]. `app/docs/HANDOFF.md:86-95`, `app/api/views.py:1722-1725`.
-- `/api/ausencias/<id>/documento/` recebe arquivo multipart do site. Em recusa, mostra “Nao consegui enviar. Tente de novo.” `app/templates/chamados/partials/_card_atendimento.html:72`.
-- PWA envia `foto` como arquivo multipart em `/api/ponto/bater/`, inclusive na sincronização, uma batida por pedido. JPEG qualidade 0,7, sem teto comprovado em bytes. `app/static/pwa.js:153-173`, `app/templates/ponto/bater_ponto_v2.html:313-320,389-396`.
-- Selfie do onboarding envia `foto_b64` como campo multipart, lido diretamente por Django. Já sujeito ao limite. `app/templates/core/onboarding.html:218-246`, `app/core/views.py:1070`.
-- Listas de ausências do site são JSON em views Django diretas. `app/templates/ponto/ausencias.html:258-261,303-319`, `app/ponto/views.py:2412,2467,2506`.
-- JSON do site enviado ao DRF encontrado para diagnóstico de câmera contém apenas erro, modo e user-agent. `app/templates/ponto/bater_ponto.html:372-376`.
-- Código-fonte nativo do aplicativo, compressão e mensagens exibidas pelo aplicativo [nao verificado]. A foto do APK tem POST separado conforme `app/api/views.py:463-465`.
-
-_2802 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2803 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
