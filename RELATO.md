@@ -33011,3 +33011,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 13:51 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: a) c74, rodada a: botão de ciência, o que ninguém chama e ficha completa; montagem, selo da mensagem e suíte inteira -> pista3
 - 13:51 DESPACHO ENTRADA-LOTE27-0101: a) 14 linhas do carimbo do dia e de laudos antigos -> Codex | DESPACHO ENTRADA-LOTE28-0101: a) 17 linhas de ferramentas -> Codex
 - 13:54 PIRAMIDE-DOS-JUIZES, leitura final do comando e do CSV que saem: APROVADO, nada segura, três na fila (final/laudo_apaga.md); bateria e pouso do c74 armados atrás da suíte
+- 13:57 colhido ENTRADA-LOTE28-0101 r.rc (13:56 rc=0): 17 linhas de ferramentas, nenhuma abre obra; 16 fecham e uma espera palavra
+- 13:59 superado PILULA-UMA-MEDIDA r_colabg1/r.rc (13:58 rc=1): a primeira prova da gaveta da ficha; vale a r_colabg2, no conteúdo consertado
+- 13:59 superado PILULA-UMA-MEDIDA verif_colabg1/r.rc (13:58 rc=2): a leitura é a verif_colabg2, atrás da prova nova
