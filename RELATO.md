@@ -32597,3 +32597,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:05 colhido HAIKU-OPERADOR-FAZ sonda_b/r.rc (03:04 rc=1): a sonda confirmou sete dos oito pontos; o oitavo o aval já aceita
 - 03:05 DESPACHO HAIKU-OPERADOR-FAZ: a leitura anterior também segurava, então o rito do laço vai ao Codex antes da última volta (laco_r1), e larga quando a bateria do c71 soltar a VM -> Codex
 - 03:06 DESPACHO PIRAMIDE-DOS-JUIZES: o ensaio das quatro peças do c72 sobre o c71 mostrou a guarda acusando a ligação nova do filtro por supervisor (certa, de cima para baixo); a linha que ela manda declarar entrou na junção, e a prova inteira roda de novo (r_c72 e c72/junta_2) -> sessao e pista
+- 03:08 colhido O280 r_f10d/r.rc (03:07 rc=0): a última volta da fatia 10 provada, cinco grupos verdes e vinte e cinco defeitos pegos; a leitura larga quando a bateria do c71 soltar a VM
+- 03:08 DESPACHO O280: a prova do dinheiro da fatia 10 sobre o c71 fica armada (dinheiro_sombra/f10d), atrás da leitura verde e do pouso; na gaveta da ausência, o grupo que caiu por demora do navegador roda sozinho (r_gaveta8b) -> sessao e pista
