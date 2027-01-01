@@ -1,7 +1,122 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 10:47** · publicado em **01/01/2027 10:47** (UTC-3)
+> Ultima resposta processada: **01/01/2027 10:49** · publicado em **01/01/2027 10:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 10:49 · sessao f76e9458eba1 · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED, mutantes e suíte | onde: app/ponto/calculador/ajustes_semanais.py:32
+
+## Entrega O280 — fatia 9, primeira parte
+
+Diff entregue na cópia solicitada. A conta semanal consome o cadastro e os trechos julgados pelo motor novo.
+
+O caso de origem está escrito com **2.700 minutos trabalhados, 60 já pagos no dia e 120 de HE semanal autorizada, classe 50%**. Execução [nao verificado]. `app/ponto/tests/test_v3_ajustes_semanais.py:49`
+
+Para as referências abaixo:
+
+- **A** = `app/ponto/calculador/ajustes_semanais.py`
+- **N** = `app/ponto/calculador/noturno.py`
+- **D** = `app/ponto/calculador/dia_e_pares.py`
+- **C** = `app/ponto/management/commands/diff_calculador.py`
+- **T** = `app/ponto/tests/test_v3_ajustes_semanais.py`
+
+## Teto
+
+| Arquivo | Linhas acrescentadas |
+|---|---:|
+| A | 104 |
+| N | 22 |
+| D | 26 |
+| C | 22 |
+| **Produto** | **174/175** |
+| T | 118 |
+| `test_s5b_porta_unica.py` | 5 |
+| `test_medida_turno_do_par.py` | 1 |
+| **Testes** | **124/124** | [nao verificado]
+
+Contagem por `git diff --numstat HEAD`, complementada por `git diff --no-index --numstat` para os dois arquivos novos.
+
+## S-1 a S-13
+
+| Regra | Entrega |
+|---|---|
+| S-1 | Função em memória com resposta semanal, rubricas, trechos e causas. `A:11,32` |
+| S-2 | Semana inteira, atribuída à competência do domingo pelo corte da empresa. `A:38–43`, `C:83–84` |
+| S-3 | Média das sete cargas cadastrais, arredondada uma vez. Carga ausente gera dúvida. `A:45–46,57–58` |
+| S-4 | Trabalho e cotas medidos na unidade legal pelos trechos físicos e pelo fator noturno do dia. `A:16–28,77`, `N:77` |
+| S-5 | Distribuição cronológica inversa sobre os trechos elegíveis, com parcela noturna identificada. `A:89–94` |
+| S-6 | Dedução das cotas remuneradas, da pausa indenizada e da tolerância, preservando a união dos trechos. `A:24–28,86`, `N:95–115` |
+| S-7 | Autorizados, recusados e pendentes seguem a decisão do dia. Classe CLT de 50% e causa explícita para classe convencional indisponível. `A:87–103` |
+| S-8 | Exclusão de ciclos e SDF. Semana mista de ciclo e escala comum fica em dúvida. `A:48–54` |
+| S-9 | Identificação da PR000573 pelo cadastro do sindicato. Dúvida quando houver trabalho noturno na semana. `C:106–111`, `A:59–60` |
+| S-10 | Uma soma por pessoa, independentemente das mudanças de vínculo. Dia sem vínculo e sem marca admite trabalho zero. `A:40–46,62–79` |
+| S-11 | Horizonte explícito de apuração, encerramento pelo juiz existente e preservação dos pagamentos conhecidos. `D:82,94,120–126`, `A:63–83` |
+| S-12 | Cadeia diária completa e publicação semanal pelo ramo exclusivo. `C:92–114` |
+| S-13 | Porta semanal incluída no selo com apelidos transitivos. Novo sítio temporal registrado no censo. `app/ponto/tests/test_s5b_porta_unica.py:68,88,97`, `app/core/tests/test_medida_turno_do_par.py:419` |
+
+**Decisão de implementação:** foi necessário estender `dia_e_pares.py` para alimentar o encerramento com as mesmas marcas e o mesmo instante da apuração. A extensão é opcional para os chamadores anteriores. `D:74–95,115–126`
+
+A leitura suplementar da convenção ocorre em lote por empresa. O número efetivo de consultas após ampliar a janela, inclusive as consultas preexistentes de escala certa, permanece [nao verificado]. `C:86`, `D:114`
+
+## Dúvidas declaradas pelo motor
+
+- Ciclos medidos pelo mês, mistura de ciclos e SDF. `A:48–54`
+- Carga semanal indisponível e hora noturna da PR000573 sem representação cadastral. `A:57–60`
+- Dia aberto, ainda não encerrado, marca sem vínculo ou parcelas diárias indeterminadas. `A:63–83`
+- Decisão de HE pendente e classe convencional indisponível. `A:95–103`
+
+## RED pela regra
+
+Na BASE, a porta semanal está ausente. O teste explicita essa condição em `T:32`. Os motivos específicos abaixo correspondem às respostas escritas para cada caso. Execução dos RED [nao verificado]. [nao verificado]
+
+| Caso | Regra cuja ausência deve produzir o vermelho | Testemunha |
+|---|---|---|
+| B01 | Ausência da resposta semanal de 2.640 minutos, sem extra. | T:44 |
+| B02 | Cobrança indevida dos cinco minutos tolerados. | T:44 |
+| B03 | Repetição dos seis minutos já pagos. | T:44 |
+| B04 | Cobrança indevida dos dez minutos tolerados. | T:44 |
+| B05 | Repetição dos onze minutos já pagos. | T:44 |
+| B06 | Pagamento de 180 minutos adicionais em vez de 120. | T:49 |
+| B07 | Reutilização dos minutos da folga paga. | T:52–53 |
+| B08 | Perda da identificação dos 450 minutos remunerados, incluindo o feriado. | T:57 |
+| B09 | Atribuição incorreta dos 180 minutos à competência. Inclui corte alternativo. | T:62–65 |
+| B10 | Perda do limite misto de 2.554 e da extra de 146. | T:67 |
+| B11 | Reinício do limite na troca de vínculo, perdendo 90 minutos. | T:70 |
+| B12 | Proporcionalização indevida do limite na admissão. | T:73 |
+| B15 | Transformação da semana indeterminada em zero, ou perda dos 60 minutos conhecidos. | T:87 |
+| B16 | HE adicional sobre a pausa já indenizada. | T:79 |
+| B17 | Conta pelo relógio, conversão incorreta das cotas ou atribuição da extra à noite. | T:92–102 |
+| B18 | Aplicação do limite semanal ao ciclo 12x36. | T:104 |
+
+As propriedades de repetibilidade, ordem de dias e cotas, limite do excedente e zero consultas em uma e trinta chamadas estão escritas em `T:102,111–116`.
+
+## Dez defeitos a plantar
+
+| Defeito | Trecho literal e substituição | Teste que deve cair | [nao verificado]
+|---|---|---|
+| G1 | `A:46` — `round(sum(cargas)/7)` → `2640` | B06, T:49 |
+| G2 | `A:77` — antes de `trabalho += n.trabalho_min + n.noturno_legais_min - n.noturno_relogio_min`, inserir `if dia != seg and getattr(cadastros[dia-timedelta(days=1)].vinculo,'pk',None) != c.vinculo.pk: trabalho = 0` | B11, T:70 |
+| G3 | `A:43` — `dias = [seg+timedelta(days=i) for i in range(7)]` → `dias = [seg+timedelta(days=i) for i in range(7) if inicio <= seg+timedelta(days=i) <= fim]` | B09, T:64 |
+| G4 | `A:86` — `falta = max(0,bruto-pago-tolerado)` → `falta = max(0,bruto-tolerado)` | B06, T:49 |
+| G5 | `A:26` — `livres = _fora(trabalho, _unir((*pagos, *tolerados)))` → `livres = _fora(trabalho,tolerados)` | B07, T:53 |
+| G10 | `A:49` — `if any(ciclos) or any(c and c.sdf for c in cs):` → `if any(c and c.sdf for c in cs):` | B18, T:104 |
+| S-4 | `A:77` — `trabalho += n.trabalho_min + n.noturno_legais_min - n.noturno_relogio_min` → `trabalho += n.trabalho_min` | B17, T:92 |
+| S-5 | `A:89` — `reverse=True` → `reverse=False` | B17, T:93 |
+| S-7 | `A:95` — `sum(t.minutos for t in trechos if t.decisao == 'autorizado')` → `sum(t.minutos for t in trechos)` | T:114 |
+| S-8 | `A:49` — `if any(ciclos) or any(c and c.sdf for c in cs):` → `if any(ciclos):` | SDF, T:95 |
+
+Mortalidade dos mutantes [nao verificado].
+
+## Estado da verificação
+
+Sintaxe dos sete arquivos e `git diff --check` conferidos. O teto foi respeitado.
+
+Suíte, RED executados, consultas em execução, medida de produção e igualdade campo a campo da folha paga [nao verificado]. [nao verificado]
+
+**LEI-AKITA:** origem=A:32, testemunha=N:95–116 e `cadastro.py:53–54`, RED=T:37, quem-mais-le=C:112, juízes novos=0, padrão=Single Source of Truth.
+
+**PERGUNTAS DE LEI: 0.**
 
 ## 01/01 10:47 · sessao 7f99eea69c46 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
 
@@ -758,103 +873,4 @@ Dez mutantes propostos e respectivas provas:
 
 **0.** O modelo e a autorização de aparência cobrem o desenho. `app/docs/CORTES.md:4567-4577`, `app/docs/LEIS-UI.md:203-227`. Consultas efetivas, navegador e teto real serão provados na construção [nao verificado].
 
-## 01/01 10:19 · sessao 07da6166dc2d · ESMERIL-DA-FABRICA · leitura · origem=Code
-
-RESUMO: pronto | perguntas 0 | proximo: RED do selo e construcao na brecha autorizada | onde: x_1_aval.txt:13-15
-
-Os anexos foram conferidos pelo texto fornecido. A cópia não contém os anexos, `logs/` nem `.git` [nao verificado].
-
-**1. Receita e ordem de execução**
-
-- Receber pasta e título, resolver a pasta, conferir as entradas, ler `sha.txt` e armar os traps. O título compõe a mensagem da foto descartável. `x_4_lancador_r_f8k.sh:3-6`, `x_1_aval.txt:5`.
-- Ler `recursos.sh`, depois `pistas.sh`, que lê `p2.sh`. A função `cabe` declarada depois substitui a anterior, inclusive para chamadas feitas dentro de `pede_sha`. `x_4_lancador_r_f8k.sh:5`, `x_5_pistas.sh:2-7`.
-- Desaparecem a admissão automática dos dois primeiros pedidos, o teto de quatro e a folga especial da pista 2. Valem menos de oito pedidos e peso total até núcleos menos três, nas duas pistas. Ordem `pista pista3`. `x_4_lancador_r_f8k.sh:5`, `x_5_pistas.sh:4-6`.
-- Ler `nome~labels separados por espaços~alvo`. Lançar cada linha em segundo plano. Cura recebe paralelo 3 e árvore sem patch. Mutante recebe paralelo 1 e `mut/<nome>.patch`. `x_4_lancador_r_f8k.sh:6-10`.
-- `foto` usa índice temporário, aplica o patch, grava árvore e commit descartável, preservando a declaração OBRA do pai. `x_5_pistas.sh:15-18`. [nao verificado]
-- `pede_sha` publica a referência, disputa a vez compartilhada, consulta disponibilidade, pede o job e guarda o aceite. `p2espera` recolhe recibo e log na pista que aceitou. `x_5_pistas.sh:7-14`, `x_6_p2.sh:3-4`.
-- Esperar todos, julgar as curas e os mutantes, produzir faltantes, concatenar vereditos na ordem da lista e gravar `r.rc`. `x_4_lancador_r_f8k.sh:10-14`.
-- De x_5 entram `foto` e `pede_sha`, com o `cabe` de x_4. De x_6 entra somente `p2espera`. A função `p2` inteira fica dispensada. `x_5_pistas.sh:7-18`, `x_6_p2.sh:3-14`.
-- `recursos.sh` fornece variáveis de recursos e funções de Docker. Nenhuma delas é consumida pela prova apresentada. `bin/recursos.sh:40-82`, `x_4_lancador_r_f8k.sh:5-14`.
-- P é a pasta da prova, PP guarda P, S guarda o SHA. A alegada sobrescrita de P, PP e V pelos arquivos fornecidos não aparece nas fontes. Proteger pasta, título e SHA com nomes próprios. `x_4_lancador_r_f8k.sh:3-5`, `bin/recursos.sh:40-234`.
-
-**2. Formatos e leitores**
-
-- `.v` tem uma linha `nome p2rc=N <último Ran> <último OK/FAILED> | certo=sim/NAO/- | <contagens de FAIL/ERROR>`. As contagens são ordenadas e limitadas a 300 caracteres. Falha de aplicação escreve `nome nao aplicou`. `x_4_lancador_r_f8k.sh:6-9`.
-- `faltou.txt` contém um nome reprovado por linha, na ordem da lista. `placar.txt` concatena os `.v` nessa mesma ordem. `x_4_lancador_r_f8k.sh:11-13`.
-- `r.rc` normal contém `rc=0 <sha> HH:MM:SS` ou `rc=1 <sha> HH:MM:SS`. Sem veredito contém `rc=9 lancador saiu sem veredito HH:MM:SS`. `x_4_lancador_r_f8k.sh:4,14`.
-- O código de saída normal do processo tende a ser zero, pois termina com `echo`. O veredito contratado mora no arquivo. `x_4_lancador_r_f8k.sh:14`.
-- `rc_sem_colher` enumera arquivos `.rc` e extrai o número. ACORDA reconhece `rc=0` ou `0` no primeiro campo e usa a existência de `r.rc` para avançar a cadeia. `bin/rc_sem_colher.py:219-265`, `bin/acorda.py:81-106`.
-- Os dois lançadores fornecidos leem seus `.v`. A sessão registra a colheita pelo placar e pelo rc. `x_4_lancador_r_f8k.sh:12-14`, `x_7_lancador_r_gaveta9c.sh:12-14`, `app/docs/RELATO.md:2318`.
-
-**3. Defeitos e limites herdados**
-
-- O `while` com redirecionamento de arquivo roda no shell atual. Portanto, `r=1` persiste. A checagem posterior de `faltou.txt` ainda reforça esse resultado. `x_4_lancador_r_f8k.sh:12-14`.
-- Mutante passa quando aparece ` FAILED (` e não aparece `certo=NAO`. A ausência de alvo produz `certo=-` e também passa. Preservar esse julgamento. `x_4_lancador_r_f8k.sh:8-12`.
-- Lista sem quebra final perde a última linha nos três laços `read`. O aval não autoriza alterar esse comportamento geral. `x_4_lancador_r_f8k.sh:10-13`, `x_1_aval.txt:5`.
-- O nome entra em regex e caminhos sem proteção suficiente. Ponto pode casar como curinga e barra altera o caminho. Validação nova de nomes excederia as recusas enumeradas. `x_4_lancador_r_f8k.sh:6-13`, `x_1_aval.txt:5`.
-- Morte do pai pode deixar filhos ativos e pedidos ocupando vagas. Adicionar cancelamento distribuído mudaria o contrato atual. `x_4_lancador_r_f8k.sh:4,10`, `x_1_aval.txt:5-7`.
-
-**4. Recusas**
-
-Ordem proposta, seguindo a enumeração do aval, com frases que ele permite definir. `x_1_aval.txt:5`.
-
-1. `falta sha.txt`
-2. `falta lista.txt`
-3. `falta mut/`
-4. `lista.txt vazia`
-5. `lista.txt sem linha cura`
-6. `r.rc ja existe`
-
-Conferir arquivos regulares, diretório `mut/` e existência de `r.rc`, inclusive vazio. Todas as recusas ocorrem antes do trap EXIT, com saída de uso não zero, zero pedidos e nenhum `r.rc` novo. `x_1_aval.txt:5`, `x_4_lancador_r_f8k.sh:4`.
-
-**5. Morte no meio**
-
-- TERM, INT e HUP disparam `exit 9`. O EXIT escreve o recibo de morte se ainda não existe veredito preenchido. SIGKILL, sinal 9, é incapturável. Para ele vale o limite do lançador atual. `x_4_lancador_r_f8k.sh:4`.
-- A pista cria seu executor em sessão independente. Perder o coletor local não cancela o pedido aceito. A reserva termina pelo executor remoto, podendo permanecer inconclusiva se ele próprio falhar. `bin/pista.sh:131-176`, `bin/pista_roda.sh:120-148`.
-
-**6. Arquivos e selos**
-
-- Três arquivos de ferramenta em `bin/`, mais um selo em `bin/tests/`. A receita chama as duas bibliotecas recortadas. `x_1_aval.txt:5-6`.
-- Mapa dos selos de pouso: cadastro novo custa **0 linhas obrigatórias**. Selo sem cadastro roda sempre. `bin/selos_pouso.py:41,65-78`, `.claude/skills/suite-e-pistas/SKILL.md:24`.
-- Mapa de bolhas e inventário pessoal: **0 linhas**. Seus universos são o app e os modelos pessoais. `bin/gerar_mapa.py:28-46`, `bin/inventario_pessoal_dos_modelos.py:4-7`.
-- Ruff, diagrama, CLASSIFICAR e MAPA.md: **0 linhas cada**. São instrumentos do universo `app/`. `app/core/tests/test_contract_esmeril.py:12-24`, `app/core/management/commands/gerar_diagrama.py:435-453,861-911`, `app/core/medida_turno_do_par.py:5-8`.
-- JUIZ-FECHADA: **0 linhas** de cadastro. Arquivos novos comuns são permitidos ao construtor. A mudança na skill exige o rito de pétrea e APROVA-DIFF. `bin/codex_pergunta.sh:338-358`, `CLAUDE.md:345-354`.
-- Regras preservadas: **1 linha** na skill e **1 hash** novo na referência de linhas. `bin/tests/test_claude_md_regras_preservadas.sh:120-140`.
-- O selo novo entra automaticamente na bateria de host. `bin/suite_impacto_host.sh:482`, `.claude/skills/suite-e-pistas/SKILL.md:48-50`.
-
-**7. Prova do Pronto**
-
-- São 20 pastas, de `O280/r_f8m` até `PILULA-UMA-MEDIDA/r_gaveta7b`. Há 43 candidatas elegíveis informadas. `x_9_pastas_iguais.txt:1-21`.
-- A sessão fornece as cópias temporárias dos arquivos originais, incluindo `.log`, `.job`, `.v` e `r.rc` esperados. A disponibilidade integral desse material precisa ser conferida [nao verificado].
-- Comparar a árvore Git de cada pedido com a árvore histórica, labels e paralelo registrados, log, `.v`, placar, faltantes e número do rc. Normalizar somente a hora do recibo final. `x_1_aval.txt:17`, `x_4_lancador_r_f8k.sh:6-14`.
-- Usar repositório temporário independente, com objetos disponíveis e referências próprias. Worktree sozinho compartilha o banco de objetos e referências. `x_5_pistas.sh:7,16-18`.
-- SSH falso pelo PATH, conforme o molde existente. Registrar pedidos e rejeitar chamadas inesperadas. As esperas absolutas de 2 e 15 segundos precisam ser substituíveis no ambiente isolado do teste. `bin/tests/test_suite_rota_pista.sh:20-21,50-72`, `x_5_pistas.sh:11-12`.
-- O selo permanente deve gerar entradas e logs pequenos e determinísticos. A equivalência das 20 provas, com dados históricos, fica como recibo da sessão. `logs/` é ignorado pelo Git. `.gitignore:53-54`, `x_1_aval.txt:17`.
-- Os dez segundos precisam ser medidos pelo construtor [nao verificado].
-
-**8. Teto e oito defeitos plantados**
-
-Orçamento proposto, ainda sujeito à contagem do diff. Receita 33 linhas, adaptações das bibliotecas até 8, skill e referência 2. Total **43/60**. Selo até **90/90**. Linhas idênticas de x_5 e x_6 são isentas. `x_1_aval.txt:15` [nao verificado].
-
-| Defeito plantado | Caso que deve cair |
-|---|---|
-| Omitir patch | Comparação das árvores |
-| Trocar paralelo da cura | Pedido observado |
-| Perder um label | Lista com dois labels |
-| Usar teto antigo de pista | Admissão nos limites de peso |
-| Aceitar falha de teste errado | `certo=NAO` e rc 1 | [nao verificado]
-| Perder p2rc 71 | Pista sem aceite |
-| Permitir pasta com r.rc | Recusa e recibo intacto |
-| Retirar trap EXIT | TERM durante a prova |
-
-Casos derivados de `x_4_lancador_r_f8k.sh:4-14`, `x_5_pistas.sh:7-18`, `x_1_aval.txt:17`.
-
-**9. Linha pronta para a skill**
-
-`Prova com defeitos plantados: bash bin/prova.sh <pasta> "<titulo>"; quando a cadeia pede lanca.sh, ele chama essa receita em uma linha.` `x_1_aval.txt:8` (nome proposto).
-
-**10. Lei**
-
-Zero perguntas de lei. O aval excepciona expressamente a moratória, o fechamento do runner e o pouso separado, preservando o registro e o orquestrador encerrado. `x_1_aval.txt:10-16`, `app/docs/CORTES.md:3116-3128`, `app/docs/BACKLOG.md:3442`, `app/docs/LEIS.md:133`.
-
-_2884 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2885 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
