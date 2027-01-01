@@ -20300,6 +20300,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 19:51:00 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f07f2066a0 (316 car., na trilha privada)
+
 **01/01 19:33:43 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0cd2235e44 (3152 car., na trilha privada)
 
 **01/01 19:28:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8f5206c945 (262 car., na trilha privada)
@@ -33382,3 +33384,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 19:37 colhido O280 r_j9/r.rc (19:35 rc=0): os 25 defeitos plantados foram pegos e o código certo passou com os vizinhos; faltam o construtor_j9 repetir a troca e a leitura verif_j9, que entram quando a bateria do c76c acabar
 - 19:46 DESPACHO PILULA-UMA-MEDIDA: r_tela (prova com 11 defeitos sobre refs/ensaio/tela-cinco6), construtor_tela5 e verif_tela -> pista3 e Codex; três erros de tela, 23 de 25 e 35 de 100
 - 19:46 o teste da gaveta gastava o prazo de dois minutos porque o clique simulado caía embaixo do cabeçalho fixo; o erro era do roteiro do teste, não da tela
+- 19:55 DESPACHO QUARENTENA-VENCIDA: r_q (prova com 3 defeitos sobre refs/ensaio/quar2), construtor_q1 e verif_q -> pista3 e Codex; a ficha passa a listar as pautas da pessoa, e os três testes voltam à suíte
+- 19:55 ENTRADA QUARENTENA-VENCIDA: (1) o sistema erra, a tela diz que não há pauta quando há; (3) não cabe em aviso nem em cadastro, a linha falta na tela; (4) não depende de juiz em obra; (5) teto 3 e 15, uma volta
