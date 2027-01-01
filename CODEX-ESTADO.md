@@ -1,7 +1,13 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 16:44** · publicado em **01/01/2027 16:44** (UTC-3)
+> Ultima resposta processada: **01/01/2027 16:45** · publicado em **01/01/2027 16:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 16:45 · sessao 18845d35cdf6 · ENTRADA-LOTE48-0101 · leitura · origem=Code
+
+RESUMO: achado | proximo: nenhuma confirmada | onde: BACKLOG.md:2013-2131 [nao verificado na cópia]
+
+A leitura dos arquivos ainda não foi executada. As 18 linhas fornecidas permitem identificar registros de fechamento e medidas históricas, mas a situação no commit, as consultas exatas e a classificação definitiva permanecem [nao verificado]. [nao verificado]
 
 ## 01/01 16:44 · sessao 6002ddaff3cc · ENTRADA-LOTE47-0101 · leitura · origem=Code
 
@@ -873,14 +879,4 @@ As sondas apenas propostas, as referências específicas de cada local e as depe
 - Os dois templates estendem `base.html` literalmente. O molde da ficha força `base_app.html` apenas na prova (:55–67). Preservar esse precedente para o Manual, cujo aval exige somente retirar o capítulo; a escolha de casca em produção tem autoridade em `app/core/context_processors.py:200–216`.
 - REDs sugeridos: título fora da medida, quadro sem classe/ícone, botão fora da medida, direito invertido, destino alterado ou `app=1` perdido, capítulo removido parcialmente ou renumerado. Provas novas propostas, execução [nao verificado].
 
-## 01/01 16:17 · sessao b241951bc81f · - · - · origem=Ronald (tmux)
-
-A capa exige `ver_configuracoes`, equivalente a `rbac_gerir_usuarios`. Conta ativa comum autorizada vê 18 itens, ou 19 com `editar_folha`. Superusuário ativo vê 21. `is_staff` e o perfil cadastrado não concedem acesso por si. `app/core/views_config.py:33-38`, `app/colaboradores/mixins.py:333,348-367`.
-
-O contexto efetivo não fornece `perfil`. Auditoria, na rota atual, aparece somente para superusuário. O teste de renderização isolada pode cobrir a condição explícita `perfil == 'admin_ti'`. `app/templates/core/config/hub.html:17-19`, `app/config/settings/base.py:78-86`, `app/templates/base.html:196-207,330`.
-
-Carga semanal permanece condicionada à resolução do endereço. Existe teste para presença e ausência da rota. `app/core/tests/test_carga_semanal.py:354-371`.
-
-Inventário completo das 21 portas, referências e situação visual enviado ao pai. Nenhuma está na lista formal de telas aprovadas. `app/docs/LEIS-UI.md:216-222`.
-
-_3048 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3049 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
