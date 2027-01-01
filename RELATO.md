@@ -32687,3 +32687,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:22 PUXADA GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO -> vaga 1: construtor Codex
 - 06:24 colhido ESMERIL-V2 libs6_json/r.rc (06:23 rc=0): fotos e documentos não mudam com a biblioteca nova; o acerto do juiz pede cerca de 5 linhas, serve às duas versões e espera a palavra do Ronald no aviso final
 - 06:24 DESPACHO ENTRADA-LOTE11-0101: nove linhas de sobras de produto pelas perguntas da entrada -> Codex leitura
+- 06:34 colhido GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO construtor_1/r.rc (06:31 rc=0): 16 linhas de produto e 60 de teste, dentro do teto; cinco checagens verdes; prova na pista com nove defeitos; em produção a tela segue entre 50 e 130 ms (custo/novo2.out)
+- 06:34 colhido ENTRADA-LOTE11-0101 r.rc (06:30 rc=0): abrem a data na lista da Folha e a consulta da troca de posto; o resto fecha sem caso ou espera a palavra do Ronald
+- 06:34 PUXADA ACABAMENTO-LAUDO-FILA -> vaga 2: construtor Codex, a data em DD/MM na lista da Folha

@@ -1,7 +1,59 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 06:31** · publicado em **01/01/2027 06:31** (UTC-3)
+> Ultima resposta processada: **01/01/2027 06:36** · publicado em **01/01/2027 06:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 06:36 · sessao 9c540d92cd51 · ACABAMENTO-LAUDO-FILA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO e suíte, seguido do opus verificador | onde: app/folha/retrato_folha.py:105
+
+### Cura entregue
+
+- **T-1.** `motivos_diarios` formata em DD/MM usando `br`. A opção `formatar_data` saiu. Os cinco leitores recebem o mesmo formato. `app/folha/retrato_folha.py:105,124,1365`, `app/folha/views_gestao.py:51`, `app/folha/views_retrato.py:342,481,576`.
+- **T-2.** O recorte continua comparando datas ISO antes da formatação. A testemunha confere `datas` e `motivos_por_dia` da foto. `app/folha/retrato_folha.py:115-124`, `app/folha/tests/test_gestao_folha.py:339-344`.
+- **T-3.** Expectativas atualizadas antes da cura. A sonda isolada reproduziu o vermelho original e passou após a alteração. `app/folha/tests/test_gestao_folha.py:333-335`.
+
+### Testes alterados [nao verificado]
+
+| Teste | Motivo | Onde | [nao verificado]
+|---|---|---|
+| `test_o_dia_a_dia_o_detalhe_da_he_e_os_dois_donos_saem_como_foram_gravados` | DD/MM e integridade da foto | `test_gestao_folha.py:329` |
+| `test_R3_tipo_exato_e_busca` | Detalhe recolhido | `test_gestao_folha.py:713` |
+| `test_R4_linha_e_detalhe_individual` | Datas na linha aberta e na lente | `test_gestao_folha.py:729` |
+| `test_R5_periodo_e_saldo` | Datas apresentadas dentro do período | `test_gestao_folha.py:763` |
+| `test_RED_linha_nova_cada_data_sob_seu_motivo` | Formato exato na tela anterior | `test_retrato_por_que_por_dia.py:401` |
+| `test_RED_linha_nova_cada_data_sob_seu_motivo_no_PAPEL` | Formato exato no PDF | `test_retrato_por_que_por_dia.py:483` |
+
+Três testes tiveram sua expectativa atualizada pelo auxiliar compartilhado `_rotulo_projetado`, em `app/folha/tests/test_retrato_por_que_por_dia.py:1594`:
+
+- `test_fato_em_ausencia_SEM_par_realizado_ZERO_o_rotulo_nao_afirma_trabalho` — linha 1663.
+- `test_fato_em_ausencia_COM_realizado_o_rotulo_nao_exige_par` — linha 1677.
+- `test_nunca_bateu_com_batida_RETRATADA_o_rotulo_nao_nega_o_registro` — linha 1691.
+
+### Quatro defeitos para plantar
+
+| Trecho literal | Troca | Teste que deve cair | [nao verificado]
+|---|---|---|
+| `map(br, datas)` | `map(str, datas)` | `test_R4_linha_e_detalhe_individual` |
+| `_data_no_periodo(data, de_data, ate_data)` | `_data_no_periodo(br(data), de_data, ate_data)` | `test_R5_periodo_e_saldo` |
+| `datas.append(data)` | Acrescentar `par['data'] = br(data)` na linha seguinte | `test_o_dia_a_dia_o_detalhe_da_he_e_os_dois_donos_saem_como_foram_gravados` |
+| `map(br, datas)` | `map(br, datas[:1])` | `test_RED_linha_nova_cada_data_sob_seu_motivo` |
+
+Os quatro mutantes falharam na sonda isolada de `app/folha/retrato_folha.py:117-124`. A execução dos respectivos testes pelo Code está [nao verificado].
+
+### Teto
+
+| Categoria | Entraram | Limite |
+|---|---:|---:|
+| Produto | 4 | 6 |
+| Testes | 28 | 30 | [nao verificado]
+| Maior linha acrescentada | 114 colunas | 160 |
+
+`git diff --numstat HEAD` e `git diff --check HEAD` conferidos nos três arquivos alterados.
+
+**Sem prova pendente de certificação:** suíte, renderização integrada, testes com banco e parecer do opus [nao verificado]. [nao verificado]
+
+Diff entregue na cópia, sem commit. [nao verificado]
 
 ## 01/01 06:31 · sessao ac7071623bc2 · GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO · construtor · origem=Code
 
@@ -909,71 +961,4 @@ Leitura estática. Os casos novos abaixo descrevem o resultado previsto quando o
 - Dia da semana com IA desligada permanece no leitor antigo. `app/core/intake.py:327-341`
 - Linha de 299 caracteres confirmada, 39 acima do limite relatado pelo construtor. Autoridade desse limite [nao verificado]. `app/core/intake_operador.py:125; x_7_construtor.md:5`
 
-## 01/01 05:05 · sessao 1e89522d5b80 · HAIKU-OPERADOR-FAZ · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão resolver conflito entre U-0 e teto de colunas, executar RED | onde: app/core/intake_operador.py:125
-
-Diff entregue na cópia, sem commit. [nao verificado]
-
-**Achado:** a troca literal de `_marcas` do anexo x_1 tem 299 colunas, excedendo o limite em 39. Desdobrá-la exigiria uma linha adicional de produto, chegando a 71/70. Mantive o anexo literal, conforme U-0. `app/core/intake_operador.py:125`
-
-## Teto conferido
-
-| Entrada contra a junção | Antes | Depois | Teto |
-|---|---:|---:|---:|
-| Produto bruto | 72 | 72 | |
-| Junção | 2 | 2 | |
-| Produto descontado | 70 | 70 | 70 |
-| Testes | 127 | 130 | 130 | [nao verificado]
-
-Contagem conferida com `git diff --numstat`. Nenhuma linha nova de teste ultrapassa 160 colunas. Análise sintática e `git diff --check` passaram. [nao verificado]
-
-## Decisões
-
-| Decisão | Entrega |
-|---|---|
-| U-0 | Trocas literais, com hashes `65e5b4f` e `2bdd1a2`. `app/core/intake_operador.py:115`, `app/core/views_ia.py:428` |
-| U-1 | Conferência do nome vizinho e três variantes cortadas na tabela. `app/core/intake_operador.py:152`, `app/core/tests/test_ia_operador.py:284` |
-| U-2 | Posto conferido na sobra do pedido. Homônimo ambíguo e posto explícito na tabela. `app/core/intake_operador.py:125`, `app/core/tests/test_ia_operador.py:281` |
-| U-3 | Três formas de dois dias e controle positivo com horário. `app/core/intake_operador.py:115`, `app/core/tests/test_ia_operador.py:443` |
-| U-4 | Abril, Abril Santos, Agosto e Agosto Santos, exigindo a data original. `app/core/intake_operador.py:302`, `app/core/tests/test_ia_operador.py:387`, `:404` |
-| U-5 | Correção de data pelo operador e pelo recuo antigo. `app/core/views_ia.py:428`, `app/core/tests/test_ia_operador.py:453` |
-| U-6 | Ordem da faixa e minutos conferidos. `app/core/intake_operador.py:159`, `:163`, `app/core/tests/test_ia_operador.py:491`, `:673` |
-| U-7 | Correspondência positiva da escala exigida. `app/core/intake_operador.py:162`, `app/core/tests/test_ia_operador.py:669` |
-| U-8 | Casos escritos antes das trocas de produto. RED executado [nao verificado]. |
-
-## Cinco linhas liberadas
-
-| Linha anterior | Conferência atual |
-|---|---|
-| 347, contagem de uma consulta | `app/core/tests/test_ia_operador.py:352` |
-| 348, contagem de zero consultas | Mesma asserção condicional em `app/core/tests/test_ia_operador.py:352` |
-| 383, vazia | Sem asserção |
-| 403, reativação repetida | Ativação no início de cada iteração, `app/core/tests/test_ia_operador.py:389` |
-| 405, vazia | Sem asserção |
-
-## Oito defeitos para plantar
-
-Os resultados abaixo são os vermelhos esperados. Execução [nao verificado].
-
-| Defeito | Trecho literal → troca | Teste que deve cair | [nao verificado]
-|---|---|---|
-| U-1 | Remover `and not any(...)` da condição de `tamanho`. `app/core/intake_operador.py:152` | `test_nomes_e_situacoes`, `joao silv`. |
-| U-2 | Trocar `posto <= set(busca.palavras_do_nome(pessoa.get('resto')))` pela interseção com `busca.palavras_do_nome(dela)`, restaurando a regra anterior. `app/core/intake_operador.py:125` | `test_nomes_e_situacoes`, dois ativos, `joao silva`. |
-| U-3 | Remover `\| (?:e\|ou\|a\|ao\|ate) (?:dia )?\d{1,2}\b(?! dias?\b\|:)` da expressão regular. `app/core/intake_operador.py:115` | `test_data_inteira_mes_relativo_e_sobra`, `dia 5 e 7`. |
-| U-4 | Trocar `_tirar(sobra, _plano(dela)) if certa and anterior and 'pessoa' in anterior.get('faltas', ()) else sobra` por `sobra`. `app/core/intake_operador.py:302` | `test_resposta_de_quem_e_nome_ou_cpf`, `abril`. |
-| U-5 | Trocar `estado.update(lidos=_serializavel(lidos), datas_invalidas=[k for k in estado.get('datas_invalidas', ()) if k not in lidos])` por `estado['lidos'] = _serializavel(lidos)`. `app/core/views_ia.py:428` | `test_data_inteira_mes_relativo_e_sobra`, `01/01/2027` após queda. |
-| U-6 | Trocar `frase+' '+dito` por `dito+' '+frase`. `app/core/intake_operador.py:159` | `test_regras_de_data_e_escala`, faixa invertida. |
-| U-7 | Remover a condição inicial `not (ciclo or faixa or horas or _numeros(dito) or set(dito.split()) & set(chamada) or dito in PRONOMES or re.search('diurn\|noturn\|noite', dito)) or`. `app/core/intake_operador.py:162` | `test_regras_de_data_e_escala`, `inexistente`. |
-| Extra, minutos | Trocar `sum(map(int, re.findall(r'\d+', s)[1:])) != m` por `(ns := re.findall(r'\d+', s))[1:] and sum(map(int, ns[1:])) != m`. `app/core/intake_operador.py:163` | `test_regras_de_data_e_escala`, `11 as 21`. |
-
-## Sem prova
-
-- RED, mutantes e suíte [nao verificado]. [nao verificado]
-- Caso de origem no navegador [nao verificado].
-- A frase integral de férias com Farias permanece sem teste integrado específico [nao verificado]. [nao verificado]
-- A ambiguidade de João cobre a regra do posto; a variante negativa literal com dois José permanece [nao verificado].
-
-**PERGUNTAS DE LEI: 0.**
-
-_2789 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2790 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
