@@ -1,7 +1,16 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 18:03** · publicado em **01/01/2027 18:03** (UTC-3)
+> Ultima resposta processada: **01/01/2027 18:21** · publicado em **01/01/2027 18:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 18:21 · sessao 10862b6640f7 · - · - · origem=Ronald (tmux)
+
+- **2242 MAPA-TRAVAS — FECHAR.** Entrada encerrada em 20/12, 18:31. F1 e F4 ganharam donas, F2/F3/F5/F6 saíram como aviso. A F1 retirou duas fatias sem pouso por ausência de impacto medido. A certificação universal está [nao verificado]. `app/docs/BACKLOG.md:2242-2243`, `app/docs/CORTES.md:1192-1195`.
+- **2247 ORDEM-CREDENCIAL — ESPERA PALAVRA.** A porta já adquiriu atomicidade e ordem correta nos resets individuais. Continuam pendentes a atomicidade do ato completo na troca pelo dono e a ordem global do lote. Há arquivos comuns com o livro dos toques e ESMERIL-V2. Teto sugerido de uma volta. Ronald autoriza colocar o saldo na ordem viva? `app/core/credenciais.py:99-160,515-548`, `app/api/views.py:2940-2952`, `app/api/views_core.py:1245-1257`, `app/colaboradores/management/commands/regerar_senhas_iniciais.py:65-71`, `app/docs/BACKLOG.md:2247`.
+- **2231 OS6-CSF-UNIVERSO-B2b — FECHAR.** Absorvida. O E2 agora julga e carimba sob trava com cerca e coleta das retidas. `app/chamados/reconciliador.py:730-765,1782-1791`, `app/docs/BACKLOG.md:2231`.
+- **2232 OS6-RELOGIO-DO-ATO-E4C — FECHAR.** Absorvida. A E4C-F8 pousou em 30/11 às 03:30. A borda injeta o relógio e o CSF transmite esse instante aos escritores. `app/docs/BACKLOG.md:2232,2529`, `app/ponto/services/cartorio.py:1361-1374,2423-2431`, `app/docs/LEIS.md:152`.
+
+Sondas defensivas, referências de modelos e demais detalhes já encaminhados ao agente principal.
 
 ## 01/01 18:03 · sessao b5fa3a3ffe1f · ENTRADA-LOTE50-0101 · leitura · origem=Code
 
@@ -607,47 +616,4 @@ O rito mantém RED, censo, volta intermediária, verificação independente, sui
 2. Execução do ensaio, contagem efetiva das linhas, 22 mutantes, ocorrência em produção e igualdade do dinheiro [nao verificado].
 3. Espelho em HH:MM confirmado em `app/relatorios/pdf_espelho.py:589`. Leiaute do AFD [nao verificado].
 
-## 01/01 17:49 · sessao 36aab74b20d7 · AEJ-GERADOR · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 3 | proximo: fechar brief e abrir construtor apos c75 | onde: CLAUDE.md:211 [nao verificado]
-
-**a) Conferência dos cinco itens**
-
-- (1) Verde. A exceção da confirmação no navegador está expressamente emendada. A prioridade é preservar cada toque. x_1_aval.txt:5,10. [nao verificado]
-- (2) Verde. O corte aceita expressamente a demora nas demais leituras do relógio. x_1_aval.txt:6,10. [nao verificado]
-- (3) Verde. As duas provas substituem o critério anterior de igualdade, preservando o RED e os defeitos plantados. x_1_aval.txt:7,10,13. [nao verificado]
-- (4) Verde. A decisão sobre numeração fica no contrato da parte 2. app/docs/CORTES.md:4954; x_1_aval.txt:8.
-- (5) Verde. Mantém o limite de 20 ms em 95% dos toques e condiciona nova medição ao acréscimo de consulta. x_1_aval.txt:9. [nao verificado]
-- Os cinco itens podem seguir. O corte literal do Ronald tem autoridade nos limites escritos. CLAUDE.md:211-214.
-
-**b) Caso de origem**
-
-- 18:50 — apresenta confirmação de turno aberto, guarda a pendência e retorna sem criar batida. app/ponto/views.py:337-351.
-- 18:51 — consome a pendência, registra entrada com a hora corrente e retorna a tela com sucesso. app/ponto/services/triagem_batida.py:515-516,645,721-732,776-785; app/ponto/registro_batida.py:229-232.
-- 18:53 — retorna JSON `ja_registrada` com o ID da entrada das 18:51, pela janela de cinco minutos. Nenhuma batida adicional. app/ponto/services/triagem_batida.py:686-689.
-- Observação 1 — o resultado pressupõe turno inferior a 14 horas e ausência de batida conflitante. Execução do cenário [nao verificado].
-
-**c) Identificação da confirmação**
-
-- A sessão guarda latitude, longitude e, separadamente, foto opcional. `_recuperar_confirmacao_sessao` consome esses dados antes do dedup. app/ponto/views.py:340-349; app/ponto/services/triagem_batida.py:515-524,681-689.
-- A pendência pode carregar hora do pedido e indicação de escrita bem-sucedida, permitindo reconhecer o fluxo normal e aplicar o vencimento de cinco minutos. x_1_aval.txt:5.
-- Observação 2 — identidade inequívoca da página é impossível com os dados atuais. Duas abas compartilham a pendência e enviam a mesma confirmação. app/templates/ponto/triagem/turno_confirmar.html:8-17; app/ponto/views.py:340-343.
-- Duas abas — fecha pelo aceite de linha excedente, desde que toda associação duvidosa grave. x_1_aval.txt:5.
-- Oposto colado — fecha. A pendência é consumida antes da resposta `ignorada_intervalo`. app/ponto/services/triagem_batida.py:681-682,736-743.
-- Retratada — fecha. A retratação deixa de interferir na identidade do toque. app/ponto/turnos.py:3150-3156; x_1_aval.txt:5.
-- Batida reaproveitada — fecha. O ID devolvido pela batida fica independente da identificação do toque. app/ponto/registro_batida.py:187-202; x_1_aval.txt:5.
-- Pedido vencido ou cuja linha falhou exige nova linha na confirmação. x_1_aval.txt:5.
-
-**d) Clique duplo**
-
-- Sim. Duas linhas decorrentes das confirmações no mesmo segundo também não seguram. A exceção está escrita literalmente. x_1_aval.txt:5,14.
-
-**e) Vez, teto e rito**
-
-- Vez correta. Bateria do comboio montado primeiro, livro no próximo comboio disponível, vigia na subida seguinte. app/docs/CORTES.md:1640,2678; x_1_aval.txt:12.
-- Teto correto. 240/370 no total, migration incluída, uma volta e eventual acerto dentro do mesmo teto. Esgotado, guarda com AVISO. x_1_aval.txt:10,14.
-- Os bloqueios são exatamente os cinco do novo teto. x_1_aval.txt:14.
-- Rito correto, inclusive suite certificada, Opus final, APROVA-DIFF e merge/deploy juntos. CLAUDE.md:150-154,163-179; .claude/skills/codex-e-agentes/SKILL.md:29-35; .claude/skills/raias-e-pouso/SKILL.md:18-19; .claude/skills/suite-e-pistas/SKILL.md:47.
-- Observação 3 — estado efetivo do c75/c76, entrega das 16:52, ref guardada, contagem pronta e medições de produção [nao verificado]. Avais de 01/01 conferidos pelos anexos fornecidos.
-
-_3074 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3075 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
