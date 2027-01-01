@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 10:51** · publicado em **01/01/2027 10:51** (UTC-3)
+> Ultima resposta processada: **01/01/2027 10:52** · publicado em **01/01/2027 10:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 10:52 · sessao 8f8f85892cda · - · - · origem=Ronald (tmux)
+
+- **PREVISTO-FILA-DO-OPUS** — cura dos dois invalidadores pousada em 19/12, 02:32, preservando os carimbos de 2 mensais de setembro. Itens 1/2 ESPERA PALAVRA, sem construtor até caso real medido, conforme corte de 18/12. Itens 3–8 FECHAR sem dano medido. O UPDATE já está dentro do savepoint, com teste de falha na segunda competência. A repetição da guarda, o PK fixo e o comentário antigo permanecem. [BACKLOG.md:1555-1556](</home/ronald/codex_ws/303ca45645636eb854d31772d2c144b6a3ebccaf/app/docs/BACKLOG.md:1555>), app/docs/CORTES.md:1097, app/ponto/services/fechamento.py:39,1659,1695,1817,2128,2168, app/ponto/tests/test_previsto_zerado_sem_guarda.py:49,291, app/ponto/portas/celula.py:131, app/folha/export.py:1295.
+- **INTERMITENTE** — comportamento vigente conforme decisão de 24/10, furo acusa e não cobra sem convocação cadastrada. Col348, 11/10, par de 665 min, horário [nao verificado]. FATIA O10, ESPERA PALAVRA para construir a interface. Porta existente `editar_dia` com autor e motivo. app/docs/RELATO-ARQUIVO.md:49545, app/docs/BACKLOG.md:1748,2633,2842, app/escala/models.py:1079, app/chamados/juizes.py:529, app/chamados/services/fabrica_da_celula.py:110, app/ponto/portas/celula.py:696.
+- **PORTAO-FATURAMENTO-RESTO** — permanece registrado, A1 fechado em 11/12. A2–A5 definição individual [nao verificado]. B1–B4 censo com autoridades existentes e conferência B2/B3 humana. C1/C2 possuem vigias parciais com tolerância, contrária ao critério L-120. C3–C5 precisam de leitura dos juízes reais e classificação do dono. C6 tem prova anterior em sombra, segunda rodada zero. Nenhuma abertura independente provada pelo dado atual. app/docs/BACKLOG.md:1757-1758, app/docs/LEIS.md:143, app/chamados/services/vigia_fio.py:524, app/folha/porta_export.py:247,321,521,591,727, app/core/placar_estrutural.py:419-434.
+
+As consultas candidatas e as limitações de medição foram enviadas à coordenação. Nenhum arquivo alterado.
 
 ## 01/01 10:51 · sessao 679e3f7cf324 · - · - · origem=Ronald (tmux)
 
@@ -676,60 +684,4 @@ Considerando o par fechado e sem outra pendência:
 
 **Fila:** dez itens anteriores, mais DOIS, TRÊS e brutos do dia misto abonado, conforme o aval. `x_4_leitura_que_guardou.md:1`, `x_3_aval.txt:8`
 
-## 01/01 10:20 · sessao 7cd375aaff12 · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: verde | fila 8 | proximo: leitura final no rito do aval | onde: app/templates/core/_drawer_generico.html:215
-
-**1. Teclado**
-
-- Com a foto aberta, a gaveta inteira fica `inert`, inclusive Aprovar, Rejeitar e X. Isso vale mesmo se o foco estiver fora da foto. `_drawer_generico.html:215-216`.
-- Tab e Shift+Tab, partindo da foto ou do link, levam sempre a Abrir em aba. Enter na foto não tem ação própria. Espaço e setas conservam o comportamento normal do navegador. `_drawer_generico.html:74-86`.
-- Enter no link abre outra aba. O foco esperado ao voltar é o próprio link. A volta real entre abas está [nao verificado]. `_drawer_generico.html:82`.
-- O restante da página continua acessível ao teclado se receber foco. A gaveta permanece protegida. `_drawer_generico.html:86,215`.
-
-**2. Saída**
-
-- Esc fecha primeiro a foto. O clique no fundo também fecha. Ambos liberam imediatamente a gaveta aberta e tentam devolver o foco à origem. `_drawer_generico.html:85,96,117`.
-- Uma segunda chamada substitui a foto e sobrescreve a origem do foco. Perde-se a primeira origem. Não encontrei caminho normal para essa chamada enquanto a gaveta estiver inerte. `_drawer_generico.html:89-92`, `painel_ausencia.html:262`.
-- Se a gaveta fechar durante a foto, continua inerte depois. Se a origem tiver sido removida, fechar a foto continua funcionando, mas falta destino alternativo para o foco. `_drawer_generico.html:96-103,215`.
-
-**3. Outros usuários da foto**
-
-- O único chamador de produto encontrado é o Histórico da ausência. Folha e ficha do colaborador chegam ao mesmo painel. `painel_ausencia.html:262`, `_retrato_o_que_fazer.html:78`, `painel_colaborador.html:26`.
-- PDF e HEIC conservam suas portas próprias. `painel_ausencia.html:250-260`.
-
-**4. Abertura e Supervisores**
-
-- A liberação agora acontece na própria chamada, antes do GET. Trocar conteúdo conserva a regra, e respostas aposentadas são descartadas. `_drawer_generico.html:18-38`.
-- Supervisores consegue focar o título imediatamente. Na resposta com erro, a mensagem vermelha aparece. `_supervisores_script.html:583-585`, `_drawer_generico.html:56-58`.
-- As três portas diretas de mapa continuam acompanhadas pelo observador. `geo-colab-map.js:37`, `fio_colaborador.html:314`, `painel_gestao.html:555`, `_drawer_generico.html:219`.
-
-**5. Sem moldura**
-
-- A função exige os elementos da moldura. Se o JavaScript sobreviver à remoção deles, quebra. As duas cascas incluem função e elementos juntos. Não encontrei tela normal que use a foto sem eles. `_drawer_generico.html:3-11,213-219`, `base.html:406`, `base_app.html:154`.
-
-**6. Provas**
-
-- Teclas e mouse reais pelo DevTools. A prova exige foco, zero POST e registros iguais, nas duas cascas. `test_smoke_supervisao_campo.py:148-152`, `test_smoke_gaveta_ausencia.py:44-81,175-190`.
-- Supervisores tem teste próprio com mouse e teclado, que verifica o foco após a resposta. A prova nova do foco imediato usa Ausências. `test_smoke_supervisao_campo.py:802-862`, `test_smoke_gaveta_ausencia.py:79-81`. [nao verificado]
-- O dublê do calendário continua permitindo conferir os três argumentos, o processamento e a abertura do espelho somente no retorno correspondente. Conserva a asserção antiga. `test_volta_calendario_drawer.py:22-31,57-76`.
-- Os 30 defeitos plantados foram pegos. Todas as curas apresentadas estão verdes, com uma omissão de teste nas telas da casa. `x_6_placar.txt:1-49`. [nao verificado]
-
-**7. Teto e Proibido**
-
-- Produto 6/6. Teste 19 linhas no smoke mais 1 no dublê, total 20/20. `_drawer_generico.html:22,74,86,92,96,215`, `test_smoke_gaveta_ausencia.py:15,46-50,69-81,178-179`, `test_volta_calendario_drawer.py:31`. [nao verificado]
-- A volta fornecida restringe-se aos pontos autorizados. Sem mudanças no motor, competência entregue, fatias 11/12 ou imagem, pelo patch fornecido. `x_1_volta.patch:1-91`.
-- Histórico de voltas, gravações pelo chat e atos em produção [nao verificado]. Nenhum nome ou CPF real reproduzido neste parecer.
-
-**Fila (8)**
-
-1. Foco na mensagem de erro de Supervisores, aceito. `x_3_aval.txt:5`.
-2. Retorno à linha externa ao fechar ausência aberta pela ficha. `_drawer_generico.html:16,106-109`.
-3. Segunda foto e origem removida, sem caminho normal demonstrado. `_drawer_generico.html:92-96`.
-4. Testar retorno real da outra aba, Espaço, setas e foco externo. `test_smoke_gaveta_ausencia.py:74-78`.
-5. Proteção para a hipótese de moldura ausente. `_drawer_generico.html:214-216`.
-6. Navegadores da portaria, leitor de tela e mapas sem simulador [nao verificado].
-7. Esc com confirmação simultânea ou ouvintes duplicados pelo histórico HTMX [nao verificado].
-8. Ordem cronológica do RED e suíte sobre a árvore final com o dublê [nao verificado]. `x_6_placar.txt:36-49`. [nao verificado]
-
-_2887 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2888 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
