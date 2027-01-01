@@ -20294,6 +20294,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 18:25:02 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:ac40eb8aff (1395 car., na trilha privada)
+
 **01/01 18:11:50 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b89f262a2b (1281 car., na trilha privada)
 
 **01/01 18:06:06 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:27cc71df87 (388 car., na trilha privada)
@@ -33275,3 +33277,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:23 superado O280 r_j7/r.rc: 18 testes verdes; saiu uma limpeza repetida e entrou um caso; segue em r_j8.
 - 18:23 O280: a leitura das 18:01 foi feita sobre uma prova que NÃO rodava o teste novo com o código certo. Os 22 defeitos do r_j3 contavam como pegos com o teste já vermelho, e por isso não valem. O r_j8 roda primeiro o código certo nos dois módulos e depois os 25 defeitos. Acerto: 16 linhas de produto e 38 de teste, de 20 e 45.
 - 18:23 O280 dinheiro_sombra/j3: parada pela sessão 18:23, a árvore mudou. O motor novo sai do c76 e vai no seguinte; a prova do dinheiro igual se refaz uma vez, na árvore final, como manda o aval.
+- 18:25 colhido O280 familia1/r.rc (18:23 rc=0): o script da sonda veio pronto, usa a carga e as funções do comando de comparação, só leitura. Roda agora na sombra com a árvore do acerto.
+- 18:25 DESPACHO PILULA-UMA-MEDIDA: a linha do import do chamado -> Codex
+- 18:26 colhido ENTRADA-LOTE51-0101 r.rc (18:25 rc=0): 13 linhas fecham, 5 ficam com destino; nenhuma vira obra. Gravado no BACKLOG.
+- 18:26 colhido ENTRADA-LOTE52-0101 r.rc (18:25 rc=0): 13 linhas fecham, 4 ficam com destino, e uma vira obra: QUARENTENA-VENCIDA, três testes fora da suíte com o prazo vencido. Gravado no BACKLOG.
+- 18:26 colhido PILULA-UMA-MEDIDA construtor_chamado4/r.rc (18:25 rc=0): a cópia é igual ao ensaio, zero linhas de diferença; a leitura sai quando a prova fechar.
+- 18:26 DESPACHO AEJ-GERADOR: o acerto do livro, quatro caminhos do formulário -> Codex
+- 18:27 colhido PILULA-UMA-MEDIDA construtor_colabg11/r.rc (18:27 rc=0): a cópia é igual ao ensaio; só dois testes mudaram, nenhuma linha de tela. A leitura sai quando a prova fechar.
