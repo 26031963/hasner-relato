@@ -1,7 +1,43 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 15:19** · publicado em **01/01/2027 15:19** (UTC-3)
+> Ultima resposta processada: **01/01/2027 15:20** · publicado em **01/01/2027 15:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 15:20 · sessao 0517d4c62b03 · AEJ-GERADOR · construtor · origem=Code
+
+RESUMO: verde | proximo: sessão rodar a suíte | onde: app/api/views_core.py:402
+
+Diff idêntico ao anexo, aplicado na cópia, sem commit. Nenhuma discordância com a troca. [nao verificado]
+
+- **D-1.** Constantes com os valores originais em `app/api/views.py:25` e `app/api/views_core.py:16`.
+- **D-2.** Chamada idêntica em `app/api/views.py:424` e `app/api/views_core.py:402`.
+- **D-3.** Gravação, resposta, hora e ordem preservadas conforme `app/ponto/livro_marcacao.py:25-46`.
+
+**Teto conferido** por `git diff --numstat HEAD~1`.
+
+| Categoria | Entradas | Teto |
+|---|---:|---:|
+| Produto | 195 | 200 |
+| Testes | 306 | 320 | [nao verificado]
+
+Maior linha adicionada com 190 colunas (`app/ponto/tests/test_livro_da_marcacao.py:109`).
+
+**RED existente:** `app/api/tests/test_contract_paridade_kernels.py:26`. Mutante descrito: restaurar os literais distintos dentro das duas funções, recriando a divergência. Execução pela sessão [nao verificado].
+
+**Quem mais lê:** teste do livro (`app/ponto/tests/test_livro_da_marcacao.py:79-89`) e contagens destinadas ao vigia da manhã (`app/ponto/livro_marcacao.py:53-93`). Ligação ao vigia ainda [nao verificado].
+
+LEI-AKITA: origem=app/api/views_core.py:402, testemunha=o pedido como chegou, RED=app/api/tests/test_contract_paridade_kernels.py:26, quem-mais-le=o vigia da manhã, juizes novos=0, padrao=Immutable event log + compensating event.
+
+## 01/01 15:20 · sessao 9dcfabe47b24 · - · - · origem=Ronald (tmux)
+
+- **V3-RETOMA — FATIA DE O280.** Absorção expressa em `app/docs/CORTES.md:3947`. Fatias 2–7 no ar, exclusivamente diagnósticas (`app/docs/BACKLOG.md:1785`). Fatias 8–10 em construção/guardadas, 11–12 aguardam palavra e troca exige `!` (`CORTES.md:5093-5099`). A HE reversa foi decidida em 31/10 às 15:48, 3 dias e −8,14 h na 09, destinados à Pauta DP (`RELATO-ARQUIVO.md:48142`).
+- **E6-POR-DONO — FECHAR.** A medição por dono existe em `app/ponto/management/commands/e6_oraculo.py:395-459`, mas deixou de ser critério em 11/12 (`PROMPTS.md:3766`). A retirada física espera palavra (`CORTES.md:3750`). Consulta diagnóstica `manage.py e6_oraculo --mes 12 --ano 2026` e `--mes 1 --ano 2027`, sem `--csv`.
+- **GATE10 — FATIA DE O280 / ESPERA PALAVRA para 8069.** Col79, 29/09, entrou 254 min depois do marco e saiu um minuto antes. Sistema 0, regra 255 min de desconto (`RELATO-ARQUIVO.md:51444-51456`). V2 mantém o gate (`motor_calculo_v2.py:2547-2572`) e V3 ainda declara T8 indeterminado (`calculador/pontualidade.py:74,149-157`). A 8069 desconta, então menos horas nessa rubrica significam maior pagamento (`RELATO-ARQUIVO.md:51548-51557`). As 4,25h são o achado estrutural confirmado de outubro. Produção atual [nao verificado].
+- **O232 — JA FAZ.** Pouso 09/10 e complemento da ata 26/10 (`BACKLOG.md:1387,1919`). Caso 03/10 E18:55 S22 E23 S08:59 em 04/10, turno 784 min, saída sem furo nem órfã, HE conforme decisão do admin (`app/escala/tests/test_saida_valida_cross_meia_noite.py:5-13,72-90`). Rejulgamento de 18 células/13 pessoas em 27/10, zero dinheiro (`BACKLOG.md:1946`). Atualmente `cartorio.py:1393-1396` chama `escala/utils.py:2082-2104,2143-2229`.
+- **O49 — JA FAZ pausa fixa; FATIA DE O280 duração residual.** O campo está em `escala/models.py:164`, lido por `motor_calculo_v2.py:2194-2255`. Em 13/08 E06:56 S13:15 S15:57, e 18/08 E06:52 S13:30 S15:50, trabalha 440 min, pausa 90, HE e intra zero (`test_intervalo_pre_assinalado_contrato.py:232-251`). Por duração não marcada, teste vigente caracteriza 07–19, 720 trabalhados e 60 intra, regra 660 e zero (`:293-300`, `LEIS.md:79,82`). B1 no ar em 21/12, 22/12 9 pessoas/56 dias, 2.267→813 min, 2 dias DP, restante do antigo calculador encaminhado à bateria V3 (`BACKLOG.md:2978`).
+- **O60 — JA FAZ fontes; FATIA DE O280 saldo da troca.** Motor usa autoridade dos marcos `motor_calculo_v2.py:638-778`, previsto `:1461-1520`, piso `:2166-2192`, falta/abono `:3083-3086`. Col369 23/09 E07:01 S13 S13:59 E14:59, 419 min contra 0. Col840 13–19, 345 contra 720 (`test_e3_completa_o_marco_manda.py:6-16,125-143`). O flag mudou pelo aval de 21/12 (`CORTES.md:368,1104`, `PROMPTS.md:4175`). As pautas 07/08 canceladas e 09 com `!` de critério permanecem registradas (`BACKLOG.md:1561`, `LEIS.md:111`).
+
+**Sondas por competência.** Comparar as duas versões de `DiaPago` por `(colaborador_id,data)` com filtro `ano=a,mes=m,tipo='dia',versao__in=['motor','oraculo']` e campos de horas reais (`app/ponto/models.py:323-348`), contar pares e IDs distintos. Só impacto, pela L-110. Sonda O60: comparar `minutos_previstos` da linha motor com `minutos_previstos_do_dia(d.colaborador,d.data)` (`escala/utils.py:2428-2478`). Sonda O49 duração: cruzar `horas_intra_indenizada__gt=0` com `CelulaDia.trabalha=True`, vínculo gerador com `intervalo_modo='duracao'`, `intervalo_indenizavel=False`, confirmar pelo juiz de turnos ausência de pausa batida. Sonda O232: turno fechado atravessando a meia-noite, última lâmpada apagada em `CelulaDia.ata` no dia do turno e hora da saída na lista `orfas` da célula seguinte (`escala/models.py:2077`, `cartorio.py:770-796`). O comando `diff_calculador --mes M --ano A --dia-e-pares-v3` expõe pela função real as causas da nova pontualidade e da pausa. Para 8069, agrupar causa T8 e confirmar cada caso pela L-084. Evitar `--periodos-do-fechamento` porque chama `lavrar_dias_pagos=True` (`diff_calculador.py:182`, `fechamento.py:755,1600-1616`). Todos os números de dezembro/janeiro dessas sondas [nao medido].
 
 ## 01/01 15:19 · sessao 6424a3ec79a2 · O280 · verificador · origem=Code
 
@@ -694,29 +730,4 @@ Sondas e detalhes enviados ao agente principal. Nenhuma consulta de produção e
 
 Sondas exatas comunicadas ao agente principal. Medidas dez/jan [nao medido]. Teto zero para cada obra independente. O109/O111 cruzam O280; motor v2 requer `!` (`app/docs/CORTES.md:3934`).
 
-## 01/01 14:06 · sessao 60423b9122b7 · - · - · origem=Ronald (tmux)
-
-- 1111 **JA FAZ**. Isolamento do ato em `app/ponto/services/cartorio.py:1055–1060,1177–1188,1274–1279`; prova de frota em `app/docs/RELATO-ARQUIVO.md:48020`.
-- 1110 **JA FAZ**. D5 alcança entregue desde 02/11, com 35.435 status nulos completados e 21 TXT intactos. `app/docs/RELATO-ARQUIVO.md:48100`, `app/ponto/management/commands/lavrar_status_competencia.py:10–16`. DiaPago [nao verificado].
-- 1145(4) **JA FAZ**. Liberação expressa da lavra de status em entregue. `app/ponto/management/commands/lavrar_status_competencia.py:10–16`.
-- 1145(5) **JA FAZ**. Trilha de status e veredito, incluindo admin. `app/ponto/portas/celula.py:1945–1965`.
-- 1145(6) **FATIA DA E2**. Lacuna de A2 na impressão e salto de status preenchido. `app/docs/BACKLOG.md:1095`, `app/ponto/services/cartorio.py:504–596,1002`.
-- 1145(7) **JA FAZ**. Calendário lê D4 desde o pouso E4. `app/docs/BACKLOG.md:1021`, `app/colaboradores/services/calendario.py:862–866`.
-- 1124 **LISTA AO DP**, absorvida no desenho MODO-COMUM-PASSE-LIVRE-PELO-DIA, medida de 19/12 em 12/2026 de uma pessoa e dez dias. `app/docs/BACKLOG.md:2131`, `app/docs/RELATO.md:6345`.
-- 1097 **FECHAR** entrada independente sem dano comprovado. Dedup sequencial existente, concorrência [nao medido]. `app/chamados/services/fabrica_da_celula.py:253–286`, `app/chamados/tests/test_f1c4_3_emissores.py:220–245`.
-
-Sondas e referências dos modelos enviadas ao agente principal. Nenhum comando de produção ou escrita executado.
-
-## 01/01 14:06 · sessao 390ffbe14f9d · - · - · origem=Ronald (tmux)
-
-- **O29 — FATIA DE O30-F3-CONSTRUIR.** Relatório mínimo tem prévia, CSV e ZIP, sem PDF nem seleção de colaborador. `app/relatorios/views.py:382-399`, `app/templates/relatorios/atestados_lote.html:10-53`. A fatia maior permanece aberta. `app/docs/BACKLOG.md:2479,2722`.
-- **O13 — JA FAZ.** A saída de 02/09 às 07:01 aparece no plantão iniciado em 01/09 às 19:00, conforme teste existente. `app/ponto/services/espelho.py:497-505`, `app/ponto/tests/test_espelho_tela_le_o_juiz_do_dia.py:95-108`.
-- **O51 — JA FAZ.** Coluna `S.ANT` existe e imprime a rubrica lavrada. `app/relatorios/pdf_espelho.py:548,558-568,630-634`, `app/ponto/services/dia_pago.py:994-1011`.
-- **O52 — ESPERA PALAVRA.** A cobertura aprovada ainda antecede a decisão de folga na palavra do dia. `app/ponto/turnos.py:3035-3052`, `app/ponto/services/dia_decidido.py:400-410`. Absorvido pelo O54, atualmente congelado. `app/docs/BACKLOG.md:1538`, `app/docs/CORTES.md:3701`.
-- **GESTAO-DE-CAMPO-F2(1) — JA FAZ.** Direito migrou para conta de campo ativa, com módulo Minha equipe. `app/core/views_quadro.py:20`, `app/core/views_contas_setores.py:56`, `app/colaboradores/mixins.py:348-364`.
-- **F2(2–3,5–6) — ESPERA PALAVRA.** Há provas parciais das rotas, ausência do quadro e superusuário, mas faltam os casos específicos registrados, sem impacto medido. `app/core/tests/test_gestao_campo.py:139-160`, `app/core/views_gestao_campo.py:111-124`, `app/chamados/views.py:706-711,774`.
-- **F2(4) — ESPERA PALAVRA, e ! se tocar a migration.** O teste de reversão não concede a permissão antes de revertê-la. `app/core/tests/test_gestao_campo.py:695-719`. O corte exige aval novo para cada fatia. `app/docs/CORTES.md:1536`.
-
-Consultas de leitura e respectivas limitações foram enviadas ao agente principal. Nenhuma execução de produção, teste ou escrita foi realizada. [nao verificado]
-
-_2968 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2970 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
