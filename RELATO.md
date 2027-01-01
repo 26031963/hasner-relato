@@ -32638,3 +32638,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:14 colhido HAIKU-OPERADOR-FAZ ensaio_u1/r.rc (04:13 rc=1): as trocas do laço passam nos 57 e nos 183 testes e fecham seis dos sete pontos; o sétimo caiu na segunda frase do mesmo teste, a conferir
 - 04:19 colhido HAIKU-OPERADOR-FAZ ensaio_u2/r.rc (04:18 rc=1): com duas trocas acertadas por mim, os 57, os 183 e os 11 casos novos passam; rc 1 só porque o lançador esperava queda
 - 04:19 DESPACHO HAIKU-OPERADOR-FAZ: última volta, as trocas já ensaiadas e os casos nas tabelas do teste (construtor_u1), larga quando a bateria soltar a VM -> Codex construtor
+- 04:31 colhido CENTRAL-DE-ACAO-LISTA-F5 c71/rodada_b/suite/r.rc (04:31 rc=0): suíte inteira verde no c71 da rodada b; falta a bateria
