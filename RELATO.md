@@ -32652,3 +32652,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 05:16 DESPACHO HAIKU-OPERADOR-FAZ: leitura verif_u1 -> Codex verificador | suíte inteira do c72 rodada g -> pista3
 - 05:23 colhido HAIKU-OPERADOR-FAZ verif_u1/r.rc (05:22 rc=0): a leitura da última volta segura 7; a peça reprova e fica guardada em refs/guardado/haiku-u1; suíte do c72 rodada g cancelada por mim, só levava esta peça
 - 05:23 superado CENTRAL-DE-ACAO-LISTA-F5 c72/rodada_g/suite/r.rc (05:23 rc=9) -- cancelada por mim: o c72 só levava a conversa, que reprovou
+- 05:28 colhido HAIKU-OPERADOR-FAZ prova_100/u1/r.rc (05:28 rc=0): 61 e 63 em 100, contra 95 pedidos; prévia errada em 1 e 2 pedidos; abaixo do aval, a peça não sobe e a segunda reserva segue fechada
+- 05:28 DESPACHO HAIKU-OPERADOR-FAZ: por que cada pedido errou -> Codex leitura (porque_u1) | aviso ao Ronald -> sessão

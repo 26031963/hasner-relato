@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 01/01/2027 05:25:34.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (41.1 MB). Acoes na janela: **1053**.
+**Medido em 01/01/2027 05:30:38.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (41.1 MB). Acoes na janela: **1055**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 05:28:54 | Bash |  | `cd /home/ronald/saas-hasner; E=/home/ronald/.claude/projects/-home-ronald-saas-hasner/memory; cat > $E/nota-da-ia-antes-da-leitura.md <<'E' --- name: nota-da-ia-antes-da-leitura description: Obra que muda como a IA lê pedido mede os 100 pedidos conhecidos logo no primeiro commit, antes de verificador e de volta metadata: type: feedback --- Em 01/01/2027 a conversa (HAIKU-OPERADOR-FAZ) passou duas  ...` |
+| 05:28:35 | Bash |  | `cd /home/ronald/saas-hasner; H=logs/HAIKU-OPERADOR-FAZ; D=$H/porque_u1; mkdir $D; cat bin/codex_pergunta.sh \| grep -n "CODEX_PAPEL" \| head -8 \| cut -c1-200; python3 - <<'E' import json out=open('/home/ronald/saas-hasner/logs/HAIKU-OPERADOR-FAZ/porque_u1/x_1_pedidos_errados.txt','w',encoding='utf-8'); n={1:0,2:0}; ids={1:set(),2:set()} for l in open('/home/ronald/saas-hasner/logs/HAIKU-OPERADOR- ...` |
 | 05:23:19 | Bash |  | `cd /home/ronald/saas-hasner; echo "superado CENTRAL-DE-ACAO-LISTA-F5 c72/rodada_g/suite/r.rc (05:23 rc=9) -- cancelada por mim: o c72 só levava a conversa, que reprovou" \| python3 logs/CENTRAL-DE-ACAO-LISTA-F5/ferramentas_3112/dl.py; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' ...` |
 | 05:23:12 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +% ...` |
 | 05:23:07 | Bash |  | `cd /home/ronald/saas-hasner; echo "colhido HAIKU-OPERADOR-FAZ verif_u1/r.rc (05:22 rc=0): a leitura da última volta segura 7; a peça reprova e fica guardada em refs/guardado/haiku-u1; suíte do c72 rodada g cancelada por mim, só levava esta peça" \| python3 logs/CENTRAL-DE-ACAO-LISTA-F5/ferramentas_3112/dl.py; grep -n "HAIKU-OPERADOR-PERGUNTA" app/docs/BACKLOG.md \| cut -c1-1500; grep -n "ORDEM-VIV ...` |
