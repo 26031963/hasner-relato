@@ -1,7 +1,80 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 02:32** · publicado em **01/01/2027 02:32** (UTC-3)
+> Ultima resposta processada: **01/01/2027 02:37** · publicado em **01/01/2027 02:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 02:37 · sessao bee93f4bae37 · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão executar RED-CERTO, verde e cinco mutantes | onde: app/templates/core/_drawer_generico.html:12
+
+A cura e os testes estão na cópia, pendentes de certificação. [nao verificado]
+
+### T-1 a T-5
+
+| Item | Entrega | Onde |
+|---|---|---|
+| T-1 | `inert` acompanha o estado do fundo da moldura, desde o carregamento. | `_drawer_generico.html:12–18` |
+| T-2 | Sincronização por microtarefa, preservando o deslizar de 0,25 s e a abertura com HTML pronto. | `_drawer_generico.html:4,18,34,49` |
+| T-3 | Retira o foco interno e preserva a devolução de foco existente. | `_drawer_generico.html:15,110–114` |
+| T-4 | Foto acima da gaveta, com Esc fechando primeiro a foto. | `_drawer_generico.html:83,92,122` |
+| T-5 | Provas nas duas cascas, com Esc, X, Tab, Enter, reabertura, ficha, GPS e História. | `test_smoke_gaveta_ausencia.py:43–69,177–178` |
+
+As camadas ficam em 10998 para o fundo e 10999 para a gaveta e a foto. A foto é inserida depois da gaveta. Os avisos e diálogos permanecem acima, em 99999 e 100000. (`_drawer_generico.html:3–4,83,92`, `_dialogo.html:23,113`)
+
+### Censo da moldura
+
+**Quatro portas de abertura**, todas observadas pela mesma regra.
+
+| Escritor | Estado observado |
+|---|---|
+| `abrirDrawer`, `_drawer_generico.html:28` | `block`, libera interação |
+| `abrirGeoColab`, `geo-colab-map.js:37` | `block`, libera interação pelo pino |
+| `abrirMapaGeo`, `chamados/fio_colaborador.html:314` | `block`, libera interação |
+| `abrirMapaGeo`, `chamados/painel_gestao.html:533` | `block`, libera interação |
+
+As duas últimas portas diretas foram identificadas no censo. Ambas passam pela sincronização comum.
+
+**Fechamento único:** `fecharDrawer` escreve `none`, recolhe a moldura e emite `drawer:fechou`. É chamado pelo fundo, X e Esc. (`_drawer_generico.html:3,7,103–123`)
+
+**Leitores:**
+
+- Supervisores, Resolver, agenda e Folha continuam consultando a visibilidade pelo fundo. (`_supervisores_script.html:551`, `_js_resolver_gaveta.html:16`, `agenda_edit_dia.html:221`, `folha/gestao.html:208`)
+- Contas e setores, popover, tipos de escala, postos, Vincular e Central continuam recebendo `drawer:fechou`. (`contas_setores.html:245`, `popover-acao.js:174`, `tipos_lista.html:122`, `_gaveta_posto_script.html:277`, `vincular.html:136`, `painel_gestao.html:359`)
+- A aparência específica da ausência continua condicionada ao fundo aberto. (`hasner-ponto.css:413–417`)
+
+### Teto
+
+| Categoria | Adições | Remoções | Limite |
+|---|---:|---:|---:|
+| Produto | 8 | 1 | 8 |
+| Teste | 45 | 5 | 45 | [nao verificado]
+
+`git diff --numstat HEAD` conferido. Zero linhas adicionadas acima de 160 colunas. Arquivos alterados:
+
+- [Moldura genérica](app/templates/core/_drawer_generico.html)
+- [Smoke da gaveta](app/ponto/tests/test_smoke_gaveta_ausencia.py)
+
+### Cinco defeitos para plantar
+
+Todos têm como testes previstos `test_teclado_base` e `test_teclado_app` (`test_smoke_gaveta_ausencia.py:177–178`). [nao verificado]
+
+| Defeito | Trecho literal → troca | Conferência que deve cair |
+|---|---|---|
+| Inicialização ausente | `sincronizarTecladoDrawer();` → remover a chamada | Moldura inicial fora do foco, linha 67 |
+| Gaveta fechada interativa | `drawer.inert = document.getElementById('drawer-geral-backdrop').style.display === 'none';` → `drawer.inert = false;` | Foco fora após fechar, linha 52 |
+| Fechamento atrasado | `new MutationObserver(sincronizarTecladoDrawer)` → `new MutationObserver(() => setTimeout(sincronizarTecladoDrawer,250))` | Tab imediato após fechar, linhas 50–52 |
+| GPS abre preso | Acrescentar ao predicado de `drawer.inert` a condição `\|\| document.getElementById('drawer-geral-titulo').textContent.startsWith('GPS')` | Tab no GPS, linha 63 |
+| Foto atrás | `z-index:10999` da foto → `z-index:2000` | `elementFromPoint`, linha 68 |
+
+### O que ficou sem prova
+
+- RED, verde, mutantes, tempo real de fechamento e leitura por tecnologia assistiva. [nao verificado] [nao verificado]
+- Navegação real pelas outras duas portas diretas de mapas. O GPS pelo pino usa a peça real e um simulador do Google Maps. (`test_smoke_gaveta_ausencia.py:54–64,156`)
+- Sintaxe JavaScript, pois o Node está indisponível na cópia. [nao verificado]
+
+AST Python e `git diff --check` conferidos. Os testes incluem igualdade dos registros antes e depois e zero POST nas provas de teclado (`test_smoke_gaveta_ausencia.py:158,165–166`). [nao verificado]
+
+**Perguntas de lei: 0.**
 
 ## 01/01 02:32 · sessao 90fe17bd7d1f · O280 · construtor · origem=Code
 
@@ -1421,123 +1494,4 @@ Nenhuma linha Python acrescentada acima de 160 colunas.
 
 Nenhuma decisão ficou de fora do teto. Certificação pendente pela sessão.
 
-## 01/01 00:32 · sessao 05f5860c7ee6 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED-CERTO, medir pista/VM e encaminhar ao verificador | onde: app/core/tests/test_piramide_dos_juizes.py:60
-
-Diff entregue na cópia. **O medidor ficou com zero ligações novas, zero erros e zero dívidas de ligação.** As demais catracas também ficaram zeradas. O medidor ampliado final levou 39,81 segundos (`saldo_selos_final.txt:4` e `:9`).
-
-## P-1 — Sete ligações reclassificadas
-
-Conferidas as chamadas às autoridades e inscritos os caminhos de produção no registro.
-
-| Origem → destino | Caminho | Registro |
-|---|---|---|
-| `tarefa_do_dia → aplicar_tolerancia` | Calendário, espelho, apuração comercial | `app/core/juizes.py:2062` |
-| `reconciliar_por_ausencia → motivo_do_veto` | Fecho por ausência, sinal, cartório | `app/core/juizes.py:2065` |
-| `reconciliar_por_ausencia → fio_vivo` | Sinal, consulta aos fios vivos do dia | `app/core/juizes.py:2068` |
-| `ChamadoColaborador.abrir → competencia_entregue` | Reabertura, sinal, cartório, guarda da entrega | `app/core/juizes.py:2071` |
-| `reconciliar_por_ausencia → dia_da_pergunta_trancado` | S143, S128, consulta à tranca | `app/core/juizes.py:2074` |
-| `ChamadoColaborador.abrir → dia_da_pergunta_trancado` | Cartório, E2, pergunta absolvida | `app/core/juizes.py:2077` |
-| `ChamadoColaborador.abrir → periodo_trancado` | E2, consulta às perguntas frescas | `app/core/juizes.py:2080` |
-
-Essas são as sete expectativas reclassificadas no selo guardado (`app/core/tests/test_piramide_dos_juizes.py:73`).
-
-## P-2 e P-3 — Limites
-
-Os oito cortes permanecem inscritos.
-
-- Órfã → períodos, vínculo e virada da meia-noite. Retorno antecipado por `fortes=True` (`app/core/juizes.py:2136`).
-- Tarefa → tipo estrito, competência fechada, eventos do fechamento e dia encerrado. Cortes pelos parâmetros da consulta (`app/core/juizes.py:2148`).
-- CSF → tranca da pergunta. `ignorar_tranca=True` (`app/core/juizes.py:2164`).
-
-As duas ligações para `pode_agir_chamado`, de Abrir e Reconciliar, estão marcadas **a conferir**, com os motivos respectivos (`app/core/juizes.py:2168`).
-
-O ponto cego do leitor conserva o destino ESMERIL-V2 (`app/core/juizes.py:2133`, `app/docs/CORTES.md:1854`).
-
-## P-4 e P-5 — Registro e dívidas
-
-As quatro perguntas receberam as camadas pedidas (`app/core/juizes.py:1644`).
-
-| Pergunta | Camada |
-|---|---:|
-| `vao_da_jornada` | 1 |
-| `abono_oferecido_no_dia` | 2 |
-| `dias_uteis_decorridos` | 1 |
-| `escala_descreve_a_pessoa` | 2 |
-
-Além das sete reclassificadas, entraram 11 composições declaradas de Resolver, Folha e Escala, com os caminhos registrados (`app/core/juizes.py:2083`).
-
-O saldo dos 34 limites ficou assim (`app/core/juizes.py:2135`).
-
-| Grupo | Quantidade | Destino |
-|---|---:|---|
-| Limites anteriores conservados | 10 | ESMERIL-V2 |
-| Ramos cortados do motor V3 | 23 | O280 / ESMERIL-V2 |
-| Tarefa → oferta de abono | 1 | FOLGA-NO-RESOLVER-DIA / ESMERIL-V2 |
-
-**Lista de dívidas de ligação errada** — vazia (`app/core/juizes.py:2273`).
-
-A catraca confere entrada nova, entrada morta, motivo do limite, dona da dívida e duplicidade com composição declarada (`app/core/management/commands/gerar_diagrama.py:1035`).
-
-## P-6 a P-8 — Guarda e testes [nao verificado]
-
-- **P-6.** A mensagem identifica a ligação, o arquivo, a linha, o percurso até a autoridade e a declaração pronta para colar. A entrada de dívida histórica exige preencher a dona (`app/core/management/commands/gerar_diagrama.py:1050`).
-- **P-7.** Fontes, AST e grafo são reutilizados. A busca de ciclos descarta caminhos sem retorno à raiz. A travessia dos nós lexicais também elimina uma passagem completa pela AST (`app/core/tests/test_piramide_dos_juizes.py:43`, `app/core/management/commands/gerar_diagrama.py:694`, `:1067`).
-- **P-8.** Os selos cobrem ascensão proibida, omissão de composição, recálculo, ciclo, limite sem motivo, dívida sem dona, dívida morta e mensagem de inscrição (`app/core/tests/test_piramide_dos_juizes.py:278`, `:331`, `:348`, `:363`, `:379`, `:459`).
-
-O mapa já lê o valor efetivo de `JUIZES`. O seu passivo foi conferido com 96 arquivos no universo e saldo zero (`app/core/mapa/contrato.py:158`, `app/core/tests/test_selo_mapa_contrato.py:87`).
-
-## Teto
-
-Contagem final por `git diff --numstat HEAD`.
-
-| Arquivo | Adições | Remoções | Total |
-|---|---:|---:|---:|
-| `app/core/juizes.py` — declarações | 175 | 55 | Isento |
-| `app/core/management/commands/gerar_diagrama.py` | 46 | 14 | **60/60** |
-| `app/core/tests/test_piramide_dos_juizes.py` | 101 | 18 | **119/120** |
-
-Nenhuma linha adicionada ultrapassa 160 colunas. `git diff --check HEAD` sem apontamentos.
-
-## Saldo do medidor
-
-| Item | Antes | Depois |
-|---|---:|---:|
-| Erros de classificação | 4 | 0 |
-| Ligações novas sem inscrição | 35 | 0 |
-| Limites inscritos | 17 | 34 |
-| Dívidas de ligação errada | — | 0 |
-
-Fonte dos números: `saldo_antes.txt:2`, `saldo_final.txt:2` e `saldo_selos_final.txt:4`.
-
-Ciclos, recálculo, respondedores sem chamador e incertezas também ficaram com diferença vazia (`saldo_selos_final.txt:5` a `:8`).
-
-## Dez defeitos para plantar
-
-As referências de código abaixo são de `app/core/management/commands/gerar_diagrama.py`, salvo indicação. Os testes estão em `app/core/tests/test_piramide_dos_juizes.py`.
-
-| Nº | Trecho literal | Troca | Teste que deve cair | [nao verificado]
-|---:|---|---|---|
-| 1 | `violacoes.update(('1 le 2', o, d) for o, d in proibidas)` — linha 1031 | Apagar | `test_M1_aresta_ascendente_mesmo_com_declaracao:331` |
-| 2 | `violacoes = {('aresta sem declaracao', o, d) for o, d in efetivas - declaradas - proibidas}` — linha 1029 | `violacoes = set()` | `test_M5_composicao_decorativa_e_omissa:459` |
-| 3 | `if _predicado_agendamento(m[1]):` — linha 1138 | `if False:` | `test_M3_template_volta_ao_predicado_proprio:363` |
-| 4 | `ciclos.add(tuple(caminho + [raiz]))` — linha 1078 | `pass` | `test_M2_ciclo_de_duas_composicoes_declaradas:348` |
-| 5 | `if len(entrada) != 4 or not isinstance(entrada[3], str) or not entrada[3].strip() or entrada[3] == '<dona>':` — linha 1039 | `if False:` | `test_catraca_limite_sem_motivo_e_divida_sem_dona:278` |
-| 6 | `mortas = Counter(passivo) - Counter(atuais)` — linha 1174 | `mortas = Counter()` | `test_catraca_divida_nova_e_morta:288` |
-| 7 | `linhas.append(f'    {entrada!r},')` — linha 1063 | `pass` | `test_mensagem_da_composicao_omissa_e_ascendente:295` |
-| 8 | `elif destino in alcancam and destino not in caminho:` — linha 1079 | `elif destino > raiz and destino not in caminho:` | `test_ciclos_conservam_dois_caminhos_ate_o_mesmo_juiz:307` |
-| 9 | `arv = (arvores or {}).get(rel) or ast.parse(src)` — linha 1143 | `arv = ast.parse(src)` | `test_censo_e_recalculo_reusam_as_arvores:320` |
-| 10 | `('turno/marcos', 'o vao entre dois blocos continua a mesma jornada?', 1),` — `app/core/juizes.py:1644` | Apagar | `test_camadas_das_quatro_perguntas_do_dia:112` |
-
-Os mutantes 5 a 10 foram exercitados pontualmente em memória e produziram RED. Os mutantes 1 a 4 aguardam a conferência da sessão.
-
-## O que ficou sem prova
-
-- Tempo dos testes isolados na pista e na VM [nao verificado]. A medida de 39,81 s refere-se ao medidor ampliado. [nao verificado]
-- Ocorrência efetiva das ligações em produção [nao verificado].
-- Suíte, bateria, certificação do RED-CERTO e aprovação do opus verificador [nao verificado]. [nao verificado]
-
-**PERGUNTAS DE LEI: 0.**
-
-_2750 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2751 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

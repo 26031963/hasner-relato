@@ -32564,3 +32564,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:24 colhido CENTRAL-DE-ACAO-LISTA-F5 c71/rodada_a/akita/r.rc (02:24 rc=0): selo da mensagem verde na árvore de cima
 - 02:27 colhido HAIKU-OPERADOR-FAZ construtor_r1/r.rc (02:24 rc=124): o tempo acabou na conferência final, com as regras todas escritas: 70 e 126; as quatro checagens verdes; commit 92d548dc4d, prova r_r1 com dezesseis defeitos montados por mim
 - 02:27 DESPACHO HAIKU-OPERADOR-FAZ: prova da peça com as regras -> pistas; leitura -> Codex verificador (verif_r1)
+- 02:34 colhido O280 construtor_f8h/r.rc (02:32 rc=0): os dois acertos da fatia 8 em 269 e 258; commit 1462d97ca6, prova r_f8h com trinta e um defeitos
+- 02:34 DESPACHO O280: prova da fatia 8 -> pistas; leitura -> Codex verificador (verif_f8h); depois leitura de outro opus, porque passou de três voltas
