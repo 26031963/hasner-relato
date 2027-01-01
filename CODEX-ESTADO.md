@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 07:29** · publicado em **01/01/2027 07:29** (UTC-3)
+> Ultima resposta processada: **01/01/2027 07:34** · publicado em **01/01/2027 07:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 07:34 · sessao 8c7101e2eeb4 · - · - · origem=Ronald (tmux)
+
+- **DESCARTADAS — OBRA pequena no placar existente.** Contador vivo, pedido pelo aval O204, ainda sem leitor. Caso col218 de 03/10; em 08/10, 0/77.824 registros tinham o campo preenchido. Descartes atuais [nao medido]. Sonda `descartadas()`. Teto proposto 1 volta, sem `!`, sem cruzamento comprovado. `app/docs/BACKLOG.md:1678,1974`, `app/api/hora_do_aparelho.py:156–186`, `bin/esmeril_batida_censo.py:66–70`.
+- **CONTEXTO — JA FAZ.** Juiz devolve `None` quando falta fundamento; comando existente conta e separa acervo em dry-run, aplicação é ato do Ronald. [nao medido]. Teto 0. `app/chamados/juizes.py:146–174`, `app/chamados/management/commands/arquivar_sem_dia_irrecuperavel.py:49–76`, `app/config/crons.py:1452`.
+- **CUSTO — ESPERA PALAVRA**, destino ESMERIL. Regressão de consultas ainda demonstrável estaticamente; histórico integral e consulta antes das chaves persistem. Medida de selo 21/12: 230>224 SELECTs, produção [nao medido]. Jan6 encerrada, teto 1 e 3 consumidas. Corte libera leitura apenas, construção mediante outra palavra. `app/docs/RELATO.md:4388–4389`, `app/docs/CORTES.md:3748`, `app/chamados/services/disputa_emissao.py:138–158`, `app/ponto/turnos.py:3297–3308`, `app/ponto/management/commands/reconciliar_grade.py:104–107`.
+- **CARTÓRIO — JA FAZ.** G pousada 23/12 em 452cb1e37; piso é primeira PK pelo juiz. Custo da carga é saldo congelado, até palavra. `app/ponto/services/cartorio.py:1436–1440`, `app/docs/RELATO.md:2204`, `app/docs/CORTES.md:1709,3698`.
+- **COMPLETUDE — FECHAR entrada independente.** Pareamento fixo permanece como diagnóstico, decisão já consulta núcleo e premissa; dano atual [nao medido]. Sonda compara detalhe com juiz nos vivos com escalas distintas entre dias. MOTOR-LE-O-TURNO absorvida pela DIA, congelada até palavra. Teto 0. `app/ponto/management/commands/reconciliar_fantasmas.py:69–104,188–240`, `app/docs/CORTES.md:1133–1138,3698,3747`.
 
 ## 01/01 07:29 · sessao fb5c3208b6ef · ENTRADA-LOTE15-0101 · leitura · origem=Code
 
@@ -528,48 +536,4 @@ RESUMO: verde | fila 4 | proximo: conferir histórico e trilha antiga | onde: ap
 - Mensagem do commit indisponível [nao verificado]. [nao verificado]
 - O censo `quem-mais-le=ninguém` vale para produto. Há outro leitor de teste sem filtro de modelo. `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:259`.
 
-## 01/01 06:40 · sessao f3486a13d704 · GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 3 | proximo: devolver ao construtor | onde: app/core/atos_de_gestao.py:365
-
-**Bloqueios**
-
-1. **Confirmação sem nome e dia.** Se a célula for apagada, a frase vira “Confirmou o trabalho de um colaborador”. O próprio escritor também admite `objeto_id=0` quando não existe célula. app/core/atos_de_gestao.py:64,188,467,604; app/ponto/services/veredito_celula.py:723.
-2. **Encerramento parcial invisível.** O admin pode encerrar perguntas escolhidas com sucesso e deixar a disputa aberta. Nesse caso, grava `pergunta_encerrada_pelo_admin`, que continua sendo efeito do sistema. Um clique humano fica sem ato. app/chamados/models.py:2385,2403; app/core/atos_de_gestao.py:374,459.
-
-**Conferência das nove perguntas**
-
-1. **Corrigir e validar.** Um escritor, três entradas: detalhe, fio e Resolver dia. Todas passam a mesma pergunta, conta e request à validação. app/chamados/views.py:600; app/chamados/services/fio.py:1197; app/ponto/services/veredito_celula.py:340; app/chamados/services/acoes_disputa.py:524,533.
-   - Conta nula não casa com outra conta nula na igualdade SQL. O ator de sistema mantém sua precedência. app/core/atos_de_gestao.py:331,584.
-   - Correção persistida seguida de recusa conserva a frase da correção. A devolução continua efeito. app/chamados/services/acoes_disputa.py:535; app/chamados/services/validacao.py:335.
-   - Dois cliques independentes dentro dos dez segundos permanecem indistinguíveis, conforme o corte adotado. Ocorrência em produção [nao verificado]. app/core/atos_de_gestao.py:583.
-
-2. **Confirmar trabalho.** Um escritor com `acoes`. A lavra automática usa outras chaves. O lote do Resolver dia grava por data, com a conta de quem clicou. O outro chamador interno usa `faltou`. app/ponto/services/veredito_celula.py:723; app/ponto/portas/celula.py:1945,1960; app/ponto/views.py:3671; app/ponto/services/declarar_dia.py:245.
-
-3. **Encerrar.** As duas entradas encontradas são humanas. A seleção de várias perguntas produz uma linha se fechar a disputa inteira e zero se permanecer aberta, conforme o bloqueio 2. app/chamados/views_disputa_admin.py:67; app/ponto/services/veredito_celula.py:324; app/chamados/models.py:2403,2420.
-
-4. **Arquivar.** O extra entra em `valor_depois`. Os dois comandos com autor indicado carregam `lote`. O comando `arquivar_prescritos` não carrega essa chave, mas assina com o usuário sistema e recebe o ator de processo. app/chamados/services/arquivo.py:130; app/chamados/management/commands/arquivar_sem_dia_irrecuperavel.py:95; app/chamados/management/commands/arquivar_competencia_encerrada.py:291; app/chamados/management/commands/arquivar_prescritos.py:89; app/core/observ.py:22,123.
-
-5. **Feriado.** Cadastro manual grava `criar` com nome e data. A importação não grava essa ação. A gaveta e Atividades usam escape de template, e o PDF chama `escape` explicitamente. app/core/views_config.py:90,147; app/templates/core/partials/_painel_campo_dia.html:26; app/templates/core/config/_contas_setores_atividades.html:22; app/core/relatorio_pdf.py:80.
-
-6. **Ordem.** Somente as validações reconhecidas como consequência da correção perdem a frase anterior. As quatro promoções restantes eram efeitos. Sistema continua vencendo. app/core/atos_de_gestao.py:331–390,457.
-
-7. **Leitores.** A classificação permanece centralizada nos cinco leitores. Atividades conserva também os acessos, conforme seu contrato anterior. app/core/atos_de_gestao.py:590,665,702,749; app/core/views_painel_campo.py:83,144,200; app/core/views_contas_setores.py:393.
-
-8. **Testes.** As frases esperadas são literais, com comparação da lista inteira. A correção usa a porta real. Nenhum defeito plantado escapou e os 73 testes passaram no placar fornecido. app/core/tests/test_painel_campo.py:351,881,958; x_2_placar.txt:1–10.
-
-9. **Mensagem.** A declaração LEI-AKITA fornecida é coerente com a fonte única e seus leitores. A mensagem efetiva do commit está [nao verificado]. app/core/atos_de_gestao.py:577,665,702,749.
-
-**Teto e produção**
-
-- Produto **16/30**. Teste **60/60**, pelo patch fornecido. app/core/atos_de_gestao.py:336,349,365,374,389,582; app/core/tests/test_painel_campo.py:19,29,351,877.
-- Sem consulta adicional por linha. O `Exists` permanece no SQL e os alvos são carregados por modelo. app/core/atos_de_gestao.py:493,582.
-- Maior tempo diário medido passou de 85 para 100 ms. Última atividade passou de 20 para 31 ms. Lentidão visível na tela [nao verificado]. x_6_producao.txt:2–18. [nao verificado]
-
-**Fila**
-
-1. Cobrir explicitamente precedência com ator de sistema e ordem invertida no mesmo instante. app/core/tests/test_painel_campo.py:351.
-2. Registrar o clique de importação de feriados em obra própria. app/core/views_config.py:147.
-3. Conferir a mensagem efetiva do commit, indisponível na cópia. [nao verificado]. [nao verificado]
-
-_2811 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2812 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
