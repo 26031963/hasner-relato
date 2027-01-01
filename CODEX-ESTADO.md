@@ -1,7 +1,117 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 23:47** · publicado em **31/12/2026 23:48** (UTC-3)
+> Ultima resposta processada: **31/12/2026 23:50** · publicado em **31/12/2026 23:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 23:50 · sessao 55c94db709ab · INTERVALO-PELO-ADMIN · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 6 | proximo: guardar a peça, encaminhar lista ao DP e emitir AVISO | onde: app/ponto/services/intervalo_admin.py:73
+
+**Os bloqueios desta volta**
+
+- **1. Dinheiro sem explicação.** Col592, 29/12, perdeu 3,60 h trabalhadas, desaparecendo também rubricas de HE, embora `ficou_aberto=False`. O vão confirmado era de 63 minutos. A guarda compara jornadas vizinhas e abertura de turnos, mas admite essa redução dentro do próprio dia. O I-7 não explica esse caso. A correção do valor resultante permanece [nao verificado]. `x_8_ensaio.md:26` (anexo), `app/ponto/services/intervalo_admin.py:72`.
+- **2. Regressão na porta antiga do GPS.** A nova F6 lança `Recusa` ao retratar uma ponta confirmada em competência aprovada sem TXT. A Resolver captura `ValueError`, mas o detalhe antigo, fio e modal deixam a exceção escapar. A transação volta, porém a resposta de recusa prevista não chega. `app/ponto/registro_batida.py:384`, `:393`, `app/chamados/services/acoes_chamado.py:424`, `app/chamados/views_resolver.py:708`, `app/chamados/views.py:607`, `:802`, `:1142`.
+
+**Conferência dos cinco pontos anteriores**
+
+1. **B1 — Ordem das travas curada.** Resolver adquire Posto → Empresa → Colaborador e reconfere empresa e posto. As portas antigas adquirem Empresa → Colaborador, sem adquirir Posto nesse caminho. Os demais chamadores preservam os argumentos anteriores. `app/chamados/services/acoes_chamado.py:55`, `:395`, `app/chamados/services/fio.py:1026`, `:1337`, `app/chamados/views_resolver.py:648`, `:667`.
+2. **B2 — Alcance curado.** A busca HTTP restringe a pessoa, o serviço repete a conferência sob trava e ambas as pontas pertencem ao mesmo colaborador. O teste contém recusa entre empresas e controle positivo. `app/ponto/views.py:3535`, `app/ponto/services/intervalo_admin.py:134`, `app/ponto/services/par_relampago_na_lista.py:189`, `app/colaboradores/tests/test_intervalo_admin_calendario.py:38`.
+3. **B3 — Guarda compartilhada curada.** K10 e F6 alcançam a jornada e os instantes das duas pontas, inclusive a competência seguinte. Confirmar, desfazer e passada usam a mesma função. `app/ponto/registro_batida.py:374`, `:392`, `app/ponto/services/intervalo_admin.py:136`, `:177`, `app/ponto/tests/test_intervalo_admin.py:125`.
+4. A passada registra a Pauta uma vez por confirmação e batida interveniente. Continua consultando o impedimento a cada minuto, sem repetir a gravação enquanto ele persistir. A oferta ficou apenas com K10, conforme permitido pelo contrato. `app/ponto/services/intervalo_admin.py:88`, `:177`, `:181`.
+5. **B4 — Lote curado.** A captura exclusiva de `Recusa` envolve externamente o atomic. Contagens zeradas, motivo em `erros`, itens e batidas revertidos. Web, duas APIs e retomada consomem o resultado estruturado. `app/chamados/services/regularizacao_ext.py:105`, `:223`, `:240`, `app/chamados/views_regularizacao.py:222`, `app/api/views.py:3007`, `app/api/views_core.py:1312`.
+6. **B5 — Prova sintética entregue.** 07:00–13:19 = 379 min, mais 14:19–15:20 = 61 min. Total trabalhado de 440 min. Previsto às 21:00 = 500−60 = 440. Às 20:00 = 440−60 = 380. Realizado limitado ao previsto. `app/ponto/tests/test_intervalo_admin.py:31`, `:74`, `:80`, `app/ponto/services/dia_pago.py:410`.
+7. Com previsto de 380, a indenização anterior amplia o limite de HE para 440. Confirmado o intervalo, o limite volta a 380 e surgem 60 min de HE. Desfazer restaura a conta. `app/ponto/motor_calculo_v2.py:2126`, `:2164`, `:3894`.
+8. No caso parcial, 20:30–21:30 contém 30 min dentro da base. Restam 60−30 = 30 min indenizáveis, acima da tolerância de dez minutos. L-031, L-097 e art. 71 §4 conforme a regra registrada. `app/ponto/tests/test_intervalo_admin.py:200`, `app/ponto/motor_calculo_v2.py:3717`, `app/docs/LEIS.md:80`.
+9. O teste compara dia, soma da competência e fechamento mensal nas três etapas. Os valores esperados são independentes do resultado calculado. `app/ponto/tests/test_intervalo_admin.py:64`.
+
+**O dia que não fecha**
+
+- A guarda nova recusa a passagem de todos os turnos fechados para algum aberto. O teste ESEE comprova a permanência do turno aberto, mas não a existência de uma cobrança viva. `app/ponto/services/intervalo_admin.py:75`, `app/ponto/tests/test_intervalo_admin.py:169`, `:212`.
+- O mecanismo do recuo nas horas é identificável. Marcar a pausa desativa a borda posicional da L-115. O motor passa a creditar somente os pares fechados que reconhece. `app/ponto/turnos.py:635`, `:671`, `app/ponto/motor_calculo_v2.py:2960`.
+- Col468 recupera o trabalhado ao acertar a saída. Col243 recupera até mais que o anterior. Isso é compatível com a exceção da última entrada, condicionada à pendência viva. `x_8_ensaio.md:4` (anexo), `:15`, `app/docs/RELATO.md:348`.
+- A confirmação mostra o par, o vão, o motivo e depois “Intervalo atualizado”. Não informa a redução de trabalhado. `app/templates/colaboradores/partials/_calendario_grade.html:145`, `app/ponto/views.py:3540`.
+- A pendência pode aparecer no calendário, no chamado e na Resolver. Col243 merece atenção especial: tem previsto zero no ensaio, enquanto a cobrança parcial exige condições de previsão. O TXT consulta o veredito da célula para decidir retenção. Pendência efetivamente viva e retenção nesses oito dias [nao verificado]. `app/ponto/supra_juiz.py:373`, `:519`, `app/ponto/services/cartorio.py:2158`, `app/folha/export.py:1574`, `app/templates/colaboradores/partials/_calendario_grade.html:117`.
+- O ensaio relata 30 confirmações, 30 reversões e nenhum vizinho alterado. Isso comprova reversibilidade no dado fornecido, deixando a correção financeira do caso col592 pendente. `x_8_ensaio.md:35` (anexo).
+
+**Comboio, provas e teto**
+
+- **Mudança de casa.** Os nomes têm uma definição no registrador e são importados pelo serviço. Não há dependência inversa encontrada. Comboio compatível estaticamente. `app/ponto/registro_batida.py:341`, `app/ponto/services/intervalo_admin.py:18`. Implantação efetiva [nao verificado].
+- **Regressão de chão.** O registrador não consulta confirmação de intervalo na criação. Alterações de batidas comuns não acionam a derrubada. `app/ponto/registro_batida.py:175`, `:455`, `:478`, `:554`.
+- **Mutantes anteriores.** O placar registra m1–m12 mortos pelas conferências correspondentes de união, dupla, limites, entrega, queda, lavra, permissão, Resolver e consultas. `x_7_placar.txt:13` (anexo), `app/ponto/tests/test_intervalo_admin.py:63`, `:95`, `:102`, `:140`, `:160`, `:177`, `app/ponto/tests/test_intervalo_admin_eventos.py:27`, `:64`.
+- **Curas.** m13–m16 e m14b reproduzem os defeitos anteriores. m17 comprova a necessidade de relavrar, função que já existia antes desta volta. `x_7_placar.txt:25`, `x_2_so_a_volta.patch` (anexos). RED executado integralmente sobre a versão anterior [nao verificado].
+- **Teto.** Recontagem das adições informadas: **390/390 produto, 340/340 teste**. Os quatro arquivos novos conferem com 205, 213, 68 e 47 linhas. Numstat independente [nao verificado], pois a cópia não contém metadados Git. `x_3_construtor.md` (anexo). [nao verificado]
+- **Proibido.** Os diffs fornecidos preservam motor, turnos, escala, folha, crons, migrations e documentação. Sem juiz novo, exceção nominal ou afrouxamento identificado de teste. Proteção K10 presente e nenhuma barreira de chão acrescentada. `x_1_peca.patch`, `x_2_so_a_volta.patch` (anexos), `app/ponto/registro_batida.py:175`, `:374`. Rito completo do PROXIMO [nao verificado].
+
+**Fila — seis itens**
+
+- F1. Trava adicional de Empresa também na recusa GPS comum e no lote comum, já introduzida na peça anterior. `app/chamados/services/acoes_chamado.py:395`, `app/chamados/services/regularizacao_ext.py:115`.
+- F2. Concorrência com aprovação mensal sem serialização pela empresa. `app/ponto/services/fechamento.py:1647`, `:1659`.
+- F3. Cobertura da porta real do celular, calendário anterior à peça e todas as rubricas do vizinho. `app/ponto/tests/test_intervalo_admin.py:82`, `app/ponto/tests/test_intervalo_admin_eventos.py:21`, `app/colaboradores/tests/test_intervalo_admin_calendario.py:18`.
+- F4. Resultados dos mutantes `n` citados não constam no placar fornecido [nao verificado].
+- F5. Dois `except Exception` permanecem da primeira peça. A última volta acrescentou somente a captura específica do lote. `app/ponto/services/intervalo_admin.py:204`, `app/ponto/views.py:3541`, `app/chamados/services/regularizacao_ext.py:109`.
+- F6. Motivo de recusa pode ser sobrescrito por outra dupla examinada. `app/ponto/services/intervalo_admin.py:61`.
+
+
+
+## 31/12 23:49 · sessao ad704f98a413 · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/ponto/calculador/he_diaria.py:127
+
+Diff entregue na cópia, com o teto exato de **255/255 linhas de produto e 218/218 de teste**, medido por `git diff --numstat HEAD^`. [nao verificado]
+
+### Entrega
+
+| Ponto | Alteração |
+|---|---|
+| W-0 | Restaurada a dúvida integral pela volta da pausa. `app/ponto/calculador/noturno.py:69` |
+| W-1 | Pendência pelo saldo autorizável, considerando tolerância, minutos legais e possível alteração da devolução. Cotas conhecidas preservadas. `app/ponto/calculador/he_diaria.py:127` |
+| W-2 | Descanso entre blocos exige o piso de 15 minutos e identidade da jornada. `app/ponto/calculador/pontualidade.py:110` |
+| W-3 | Abono integral preservado nas três guardas. `app/ponto/calculador/pontualidade.py:97` |
+| W-4 | Recusa integral alcança indenizado zero. Causa da consulta preservada na guarda mista. `app/ponto/calculador/noturno.py:78` |
+| W-5 | Retirado conforme W-0. `app/ponto/calculador/noturno.py:69` |
+| W-6 | Comparação das duas hipóteses de pausa devida, considerando cadastro e ajuste individual. `app/ponto/calculador/intrajornada.py:29` |
+
+### RED e defeitos plantáveis
+
+Motivos do vermelho identificados por leitura. Execução na BASE e morte dos mutantes [nao verificado].
+
+**W-1** — `test_B05_B08_tolerancia_ponta_e_classe`, `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:58`.
+
+- RED esperado: pendência 20 em vez de 10.
+- Mutante em `app/ponto/calculador/he_diaria.py:137`.
+- Trocar `max(0,total-extra)` por `fora`.
+
+**W-2** — `test_H13_saida_no_almoco`, `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:113`.
+
+- RED esperado: o vão de dez minutos libera indevidamente a antecipada.
+- Mutante em `app/ponto/calculador/pontualidade.py:115`.
+- Trocar `not descanso` por `not any(r.fonte=='batida' for r in rs)`.
+
+**W-3** — `test_B14_dia_misto_com_classificacao`, `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:138`.
+
+- RED esperado: T8 apaga os zeros do abono integral.
+- Mutante em `app/ponto/calculador/pontualidade.py:143`.
+- Trocar a atribuição por `resposta[dia] = pendente._replace(causa=causa)`.
+
+**W-4** — `test_V4_alcance_das_duvidas`, `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:150`.
+
+- RED esperado: indenizado zero e recusa integral devolvem HE indeterminada.
+- Mutante em `app/ponto/calculador/noturno.py:79`.
+- Acrescentar `and getattr(intrajornada.get(dia),'indenizado',None) != 0` à condição.
+
+**W-6** — `test_B11_B12_curta_e_folga`, `app/ponto/tests/test_v3_intrajornada_julgada.py:126`.
+
+- RED esperado: consulta falhada devolve devido zero onde deveria existir dúvida.
+- Mutante em `app/ponto/calculador/intrajornada.py:29`.
+- Substituir a construção das duas hipóteses por `pisos = {piso}`.
+
+### Ressalvas para a verificação
+
+- O caso de origem usa janela desligada no teste. Com janela ativa, a exclusão da entrada antecipada permanece regida por `app/ponto/calculador/pausa_janela.py:124`. A resposta de trabalho nesse cenário [nao verificado].
+- O teto permitiu um RED por ponto. Os casos adicionais de conversão legal, devolução incerta e equivalência da pausa efetiva ainda precisam de confirmação [nao verificado].
+- AST dos seis arquivos alterados e `git diff --check` passaram. Suíte, bateria anterior, mutantes e igualdade do dinheiro [nao verificado]. [nao verificado]
+
+**PERGUNTAS DE LEI: 0**
 
 ## 31/12 23:47 · sessao 39d3be9599d4 · PILULA-UMA-MEDIDA · verificador · origem=Code
 
@@ -1146,57 +1256,4 @@ Cada defeito deve ser aplicado isoladamente pelo
 
 [truncado em 20000 de 28626 caracteres]
 
-## 31/12 21:21 · sessao 9d0c4acfeec9 · O280 · construtor · origem=Code
-
-RESUMO: achado | proximo: checagem de tipos pela sessão | onde: app/ponto/calculador/he_diaria.py:12
-
-- **T-1** — Onze campos literais, com `RUBRICAS = HE._fields[:8]`. Valores e ordem conferidos contra a base. [he_diaria.py:12](ponto/calculador/he_diaria.py#L12)
-- **T-2** — Duas linhas reunidas, com AST do teste integralmente preservado. [test_v3_he_diaria_dos_julgados.py:41](ponto/tests/test_v3_he_diaria_dos_julgados.py#L41)
-
-`git diff --numstat HEAD`
-
-```text
-3  3  app/ponto/calculador/he_diaria.py
-1  2  app/ponto/tests/test_v3_he_diaria_dos_julgados.py
-```
-
-Ambos os tetos atendidos. Mutante descrito: restaurar a declaração com `*RUBRICAS`, reproduzindo o RED relatado em `x_1_tipos.txt`.
-
-Checagem de tipos pela sessão pendente [não verificado].
-
-## 31/12 21:20 · sessao 134ffbd05f41 · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 5 | proximo: registro e dossie da peca 1 | onde: app/docs/LEIS-UI.md:216
-
-**PEÇA 1**
-
-- (1a) Conforme. O h1 segue o modelo e conserva o total. `lista.html:21`, `hasner-ponto.css:298`.
-- (1b) Conforme. Confirmados nove consumidores do filtro de praça, incluindo Colaboradores, Postos e sete relatórios. `app/docs/RELATORIOS-PLANO.md:66-73`, `colaboradores/lista.html:49`, `colaboradores/postos.html:36`.
-- (1c) Conforme. Sete colunas, 25 por página e medidas de 11/28. As larguras são guardadas pelo motor da tabela. `_lista_tabela.html:2-13`, `app/colaboradores/views.py:1293`, `hasner-table.js:75-96`, `hasner-ponto.css:431-455`.
-- (1d) Conforme. A mudança de cor está autorizada e `badge-warn` existe. `_lista_tabela.html:21-30`, `hasner-ponto.css:508`.
-- (1e) Conforme. Os três botões já usam `hx-btn`, com medidas próprias sobrescritas. `lista.html:22,50-51`.
-- (1f) Confere. A linha carece de `data-nome`, a primeira célula é a matrícula e `abrirPainelColab` usa esse primeiro texto. Postos já entrega o nome no botão. `_lista_tabela.html:16-20`, `_drawer_generico.html:118`, `painel_posto.html:61`.
-- Obs. 1. A linha atual oferece clique por `onclick`. O dossiê deve contemplar a abertura por teclado dentro do escopo autorizado. `_lista_tabela.html:16-17`.
-
-**PEÇA 2**
-
-- (2a) Conforme com a emenda expressa. Obs. 2. Conferir também a abertura direta do GPS ao testar a limpeza da moldura. `app/static/js/geo-colab-map.js:35-38`.
-- (2b) Conforme. As ações, a condição de Reativar e sua confirmação estão identificadas. `painel_colaborador.html:147-177`, `app/docs/LEIS-UI.md:39,87`.
-- (2c) Conforme. Obs. 3. A frase geral sobre cor do caso de origem deve respeitar a preservação expressa das cores de estado. `painel_colaborador.html:53-139`.
-- (2d) Conforme com a L10 sobre ícones SVG. `app/docs/LEIS-UI.md:121`.
-- (2e) Conforme. O cabeçalho é compartilhado e o bloco da Folha já fica fora das abas. `painel_colaborador.html:8-29`, `:186-225`.
-- (3) Conforme com a preservação dos leitores e autoridades. `CLAUDE.md:14-16`.
-
-**DEMAIS ITENS**
-
-- SO REGISTRAR: confere a ausência de definição CSS para `badge-info`. `_lista_tabela.html:38`, `hasner-ponto.css:497-509`. Os demais registros seguem o corte informado.
-- EMENDA: compatível com os cortes anteriores disponíveis. `app/docs/CORTES.md:693,4691,4719`, `CLAUDE.md:163-177,215-235,277-281`.
-- ENTRADA: a autorização expressa de produto segue o precedente do modelo da casa. `app/docs/CORTES.md:4545-4569`.
-- VEZ: compatível com a ordem dada por corte Ronald e a preservação do comboio. `CLAUDE.md:212-215`.
-- TETO: a volta adicional está expressamente autorizada. O B3 permanece aplicável. `.claude/skills/paradas-e-avais/SKILL.md:20-28`.
-- CLIQUE: dispensa expressa do clique anterior ao pouso, com prova nas duas cascas preservada. `app/docs/LEIS.md:101`, `.claude/skills/front-ui/SKILL.md:15-16`.
-- RITO: compatível com a revisão proporcional, certificação da suíte e pouso conjunto. `CLAUDE.md:175-177`, `.claude/skills/suite-e-pistas/SKILL.md:47`, `.claude/skills/raias-e-pouso/SKILL.md:41-48`.
-- Obs. 4. O nome em (1f) e o título Colaborador em (2a) são mudanças sucessivas de peças distintas. Nenhuma contradição de execução identificada. `_drawer_generico.html:18,118,128`.
-- Obs. 5. Avais ausentes da cópia, contagens de acesso, impacto real e estado atual dos pousos [nao verificado]. Conferência limitada aos anexos fornecidos e ao código, somente leitura.
-
-_2716 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2718 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

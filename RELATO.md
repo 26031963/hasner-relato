@@ -32458,3 +32458,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:45 colhido SMOKE-SUPERVISAO-CAMPO-FOCO r_sem/r.rc (23:44 rc=0): sem a fatia 8 o teste passou quatro em quatro; a queda é rara nos dois lados e não vem da fatia 8, como o diagnóstico diz
 - 23:48 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_supervisor1/r.rc (23:44 rc=0): o filtro por supervisor entregue, 70 de 70 e 131 de 130 mais 1 da exceção; commit 09031342ec (refs/rescaldo/central-sup-a); estrutura.py sobe antes, em dois tempos; prova r_sup1 com treze defeitos na pista
 - 23:48 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: leitura da peça 3 -> Codex verificador, atrás da prova
+- 23:49 colhido PILULA-UMA-MEDIDA verif_colab1/r.rc (23:47 rc=0): segurou por um ponto de tela: abaixo de 769 de largura a marca cresceu e pode cortar mais que antes; volta 2 de 2 no Codex, oito linhas; seis pontos de teste vão à fila
+- 23:49 superado PILULA-UMA-MEDIDA r_colab1/r.rc (23:43 rc=0): prova da volta 1, 13 de 13; a volta 2 tem prova própria
+- 23:49 DESPACHO PILULA-UMA-MEDIDA: volta 2 da lista de Colaboradores -> Codex construtor (construtor_colab2)
