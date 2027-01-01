@@ -1,7 +1,49 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 13:15** · publicado em **01/01/2027 13:15** (UTC-3)
+> Ultima resposta processada: **01/01/2027 13:19** · publicado em **01/01/2027 13:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 13:19 · sessao 2a8276132323 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO e mutantes | onde: app/holerite/views.py:1229
+
+**Cura entregue na cópia, sem commit.** [nao verificado]
+
+- **C-1.** A view consulta `entrega_comprovada` para cada holerite já carregado. `app/holerite/views.py:1229-1230`
+- **C-2.** O botão recebe `disabled` e a dica somente quando o juiz retorna falso. `liberarCiencia` preservado. `app/templates/holerite/meus.html:30-50`
+- **C-3.** Dois comentários corrigidos. `app/templates/holerite/meus.html:27,47`
+- **C-4.** Textos, estilos, rotas, ordem e guardas preservados. `app/templates/holerite/meus.html:8-50`, `app/holerite/views.py:1533`, `app/api/views.py:1314`
+
+**Teto**
+
+| Categoria | Utilizado | Limite |
+|---|---:|---:|
+| Produto | 6 | 6 |
+| Teste | 16 | 16 | [nao verificado]
+
+Contagem conferida pelo `git diff --numstat HEAD`. Sintaxe Python e `git diff --check` aprovados.
+
+**RED-CERTO**
+
+Ampliei `test_POST_de_ciencia_cria_UMA_com_ip`, preservando suas verificações originais. A prova cobre os três holerites misturados, a igualdade de consultas, o POST do caso de origem e a ausência do botão após assinatura. `app/holerite/tests/test_selo_hb_ciencia_e_ato.py:73-96`
+
+RED esperado na base: o botão de outubro contém `disabled` e `title`, contrariando o HTML esperado na linha 87. Execução do RED, suíte e mutantes [nao verificado]. [nao verificado]
+
+**Cinco defeitos para plantar**
+
+| Trecho literal | Troca | Asserção que deve cair |
+|---|---|---|
+| `h.entrega_comprovada = entrega_comprovada(request, h)` | `pass` | Visto ontem, teste:87 | [nao verificado]
+| Mesmo trecho | `h.entrega_comprovada = h.visto_em is not None` | Entrega pela sessão, teste:87 | [nao verificado]
+| Mesmo trecho | `h.entrega_comprovada = True` | Nunca aberto, teste:87 | [nao verificado]
+| `.prefetch_related('assinatura')` | Remover | Igualdade de consultas, teste:84 | [nao verificado]
+| `{% if not h.assinatura %}` | `{% if h %}` | Confirmado sem botão, teste:90 | [nao verificado]
+
+Referências dos mutantes: `app/holerite/views.py:1228-1230`, `app/templates/holerite/meus.html:26`, `app/holerite/tests/test_selo_hb_ciencia_e_ato.py:84-90`.
+
+LEI-AKITA: origem=app/holerite/views.py, testemunha=entrega_comprovada, RED=app/holerite/tests/test_selo_hb_ciencia_e_ato.py, quem-mais-le=confirmar_ciencia e api_holerite_ciencia, juizes novos=0, padrao=juiz unico.
+
+PERGUNTAS DE LEI: 0
 
 ## 01/01 13:15 · sessao 27b894e37c00 · O280 · construtor · origem=Code
 
@@ -1063,17 +1105,4 @@ Encaixe nas três portas:
 
 Casos API preservam 403 férias/desligado/situação inválida, respectivamente, e 400 tipo inválido. `app/api/views_core.py:406–431`, `app/api/views.py:427–452`. Mesmo tipo em ±5min retorna `ja_registrada`, oposto colado efetivamente julgado retorna `ignorada_intervalo`, `app/api/views_core.py:533–550,678–692`, `app/api/views.py:554–571,694–708`. A batida concorrente continua sujeita à corrida preexistente entre busca e escrita, `app/ponto/registro_batida.py:189–204,229–232`. A unicidade concorrente exigida é a do livro [nao verificado].
 
-## 01/01 11:47 · sessao ec070b956d1e · - · - · origem=Ronald (tmux)
-
-- O contador entra após a medição única de `agora/hoje`, com chamada depois de `cnb`, em `app/chamados/management/commands/vigiar_fio_morto.py:183-207`. Publicar `batida_sem_toque` em `esperado` e `censo`, `toque_sem_batida` em `censo` e os motivos agregados no carimbo. Manter os grupos de alarme existentes (`:87-88,107-113,277-319`).
-- O ESTADO enumera automaticamente divergências do carimbo e mostra somente valores diferentes do esperado, na próxima geração após a medição matinal. `bin/fio_estado.py:121-126,191-194`, `bin/gerar_estado.py:237-243`, `app/config/crons.py:1888-1890`.
-- Marco pela data `applied` da migration, inclusive livro vazio, conforme `app/chamados/models.py:5114-5120`. Primeira linha mascara falhas anteriores. A diferença entre migration e ativação efetiva é [nao verificado].
-- Recortar ontem civil por criação e chegada. Comparar mesma pessoa e hora interpretada do aparelho, independentemente de tipo/hora efetivos. Buscar também livros anteriores, pois retransmissão deduplicada pode chegar dias depois. Alternativa por proximidade de chegada anterior à criação. `app/api/hora_do_aparelho.py:98-122`, `app/api/views_core.py:674`, `app/api/views.py:690`, `app/ponto/models.py:80-84`.
-- Hora normalizada adicional permite `Exists` e índices, conservando texto original. Proposta [nao verificado]. Confirmação web tardia pode escapar da proximidade, pois usa `agora` e não grava `timestamp_dispositivo`. `app/ponto/views.py:337-351`, `app/ponto/services/triagem_batida.py:721-733`.
-- Motivos informativos por lote: possível duplicata de mesmo tipo, colisão com oposta e situação cadastral atual. A exceção do marco próprio impede inferir colisão definitiva. `app/api/views_core.py:533-550`, `app/ponto/services/triagem_batida.py:689-695`, `app/ponto/registro_batida.py:67-77,124-157`, `app/colaboradores/models.py:325`. Histórico exato da recusa [nao verificado].
-- Web sempre grava canal PWA na ausência de `device_id`. Admin somente leitura, importador desativado. Command com canal fora das portas é exclusivo da sombra e reverte amostra. `app/ponto/registro_batida.py:83-91`, `app/ponto/admin.py:11-15`, `app/ponto/views.py:62-75`, `app/ponto/management/commands/medir_p95_juiz_unico.py:26-32,88-98`. Sincronização externa Nexti [nao verificado].
-- Após sete dias completos, recalcular total acumulado e publicar no carimbo. A sessão registra AVISO no topo do RELATO, conforme exemplos `app/docs/RELATO.md:4-10` e `app/docs/CORTES.md:4326`. Entrega automatizada [nao verificado].
-- Atualizar igualdade integral de censo e esperado em `app/chamados/tests/test_o261_vigia_fio.py:951-995`; grupos de alarme ficam conforme `:845-872`. Dublar novo contador em `app/core/tests/test_fio_mudo_placar.py:118-150` e `app/chamados/tests/test_e4a2_c5_memoria.py:125-136`, que executa `handle` isolado. Provar informativo sem esperado, anonimato, marco vazio e retrospectiva.
-- Estimativa de 40–50 linhas do contador, 8–12 de integração, 10–15 de ajuste dos selos, além dos testes específicos [nao verificado]. [nao verificado]
-
-_2919 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2920 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
