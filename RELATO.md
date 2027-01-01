@@ -20253,6 +20253,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 22:09:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:03bd15833f (488 car., na trilha privada)
+
 **31/12 22:00:05 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:87110efcaa (1585 car., na trilha privada)
 
 **31/12 21:34:01 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:8dc95ad8ba (5016 car., na trilha privada)
@@ -32402,3 +32404,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 22:05 DESPACHO INTERVALO-PELO-ADMIN: medida dos dois casos de teste que caíram -> pista; o acerto sai dela
 - 22:06 colhido INTERVALO-PELO-ADMIN medida_4/r.rc (22:05 rc=1): rc 1 é o da própria medida; a conta do dia, do mês e da soma concordam nos três momentos; os dois testes é que esperavam errado (440 onde a casa limita o realizado ao previsto de 380, e uma noite que não paga pausa)
 - 22:06 superado INTERVALO-PELO-ADMIN medida_3/r.rc (22:00 rc=0): erro meu de import na medida; refeita em medida_4
+- 22:10 colhido INTERVALO-PELO-ADMIN medida_5/r.rc (22:07 rc=1): rc 1 é o da própria medida; achado: com a pessoa entrando muito antes do horário, confirmar a pausa baixou o dia de 780 para 320 minutos; o ensaio na sombra mostra o mesmo em gente real
