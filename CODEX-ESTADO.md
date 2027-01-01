@@ -1,7 +1,90 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 12:46** · publicado em **01/01/2027 12:47** (UTC-3)
+> Ultima resposta processada: **01/01/2027 12:48** · publicado em **01/01/2027 12:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 12:48 · sessao f8d3b821d160 · HAIKU-OPERADOR-FAZ · verificador · origem=Code
+
+RESUMO: bloqueia 6 | fila 8 | proximo: guardar com AVISO | onde: app/core/intake_operador.py:153
+
+### 1. As cinco proteções
+
+- **B1 — Parcial. “Nome só parecido pergunta.”** Uma palavra cortada de duas letras pode ser descartada. Uma palavra comum próxima ao nome pode provocar pergunta indevida. `app/core/intake_operador.py:128-166`
+- **B2 — Parcial. “Outro nome do cadastro na frase pergunta quem é.”** A retirada indiscriminada dos nomes de meses permite manter a pessoa errada. `app/core/intake_operador.py:273-277`
+- **B3 — Parcial. “A prévia abre com Continuando com NOME.”** Pode aparecer mesmo quando a frase escreve expressamente o nome. `app/core/intake_operador.py:247-255,309`
+- **B4 — Parcial. “A prévia da troca mostra a entrada e a saída.”** O horário fixo de um turno de 24 horas pode desaparecer. `app/escala/models.py:485-490,699`
+- **B5 — Parcial. “Dia N do mês que vem passa a ser lido.”** A interpretação correta pode ser perdida no turno seguinte. `app/core/intake_operador.py:244,289-303`
+
+### 2. Nome parecido
+
+- `joao silv`, `joa silva`: perguntam, inclusive quando o modelo copia somente a palavra inteira. `app/core/tests/test_ia_operador.py:282-283,326-332`
+- `neide orn`: pergunta se o sobrenome começa por `orn`. O cadastro correspondente está [nao verificado]. `app/core/intake_operador.py:134,262`
+- `jose do sao jose`: aceita o nome com o posto, como demonstra o teste. `app/core/tests/test_ia_operador.py:315-324`
+- `maria silva do forum`: aceita se o nome bate e o complemento reconhecido pertence ao posto. `app/core/intake_operador.py:161-166`
+- `ana 07h`: aceita a única ativa ou desempata pelo horário presente no trecho copiado. `app/core/intake_operador.py:119-120,260`
+- Dois homônimos, um desligado: aceita o ativo e informa o outro visível. `app/core/tests/test_ia_operador.py:278-300`
+- Nome de uma palavra inteira: aceita se único e ativo. Acentos são normalizados. `app/core/busca.py:59-65`, `app/core/intake_operador.py:262`
+- Sobrenome de outra pessoa: pergunta, salvo se o interpretar como palavra do posto. `app/core/tests/test_ia_operador.py:287`, `app/core/intake_operador.py:161`
+- **Contraexemplo B1:** `jo silva`, com o elenco do teste dos homônimos. `jo` desaparece por ter duas letras. `silva` basta para escolher a pessoa ativa. `app/core/intake_operador.py:131,158-166,262`
+- **Regressão B1:** cadastro fictício com primeiro nome Ana e sobrenome Roca. Em `troca ana roca para 5x2 hoje`, a palavra `troca` tem semelhança de 8/9 com `roca`. Entra no nome e provoca pergunta que a BASE dispensava. `x_1_volta.patch` (anexo), `app/core/intake_operador.py:134,155-166`
+
+### 3. Outro nome e as condições retiradas
+
+- O primeiro nome de outra pessoa dispara pergunta genérica mesmo quando invisível, salvo as exceções de nome resolvido, data, posto, escala e palavras do nome anterior. `app/core/intake_operador.py:264-276`
+- **Contraexemplo B2:** outra pessoa cadastrada com primeiro nome fictício Abril. Com ação em curso, `da abril amanha`, sem o modelo apontar pessoa, mantém a anterior. Abril é removido como mês independentemente do sentido. `app/core/intake_operador.py:273-277`, `app/core/intake.py:273-277`
+- Posto e escala são retirados por correspondência textual. Horário por extenso depende dos números e trechos reconhecidos. Palavras comuns podem permanecer. `app/core/intake_operador.py:268-275`
+- A pergunta genérica omite o nome encontrado, mas a mudança de comportamento permite inferir sua existência. `app/core/intake_operador.py:275-286`, `app/core/intake_conversa.py:37-44`
+- **CPF:** a alegação de condição morta é falsa. CPF válido e visível, com `colaborador` incorreto devolvido pelo modelo, produz `certa=None`. Havendo outro primeiro nome na frase, a guarda agora apaga inclusive o candidato identificado pelo CPF. `app/core/intake_operador.py:135-140,262-276`
+- **Pessoa em `faltas`:** condição redundante no fluxo normal. Se houver pessoa guardada e indisponível, há recusa. A falta `pessoa` só é acrescentada quando inexiste pessoa resolvida. `app/core/views_ia.py:505-525`
+- **B6 — Visibilidade:** após pergunta com dois homônimos visíveis, retire a visibilidade de um. Se o operador falhar no turno seguinte, restaura a lista antiga de nomes, que pode reaparecer no lembrete da conversa. `app/core/intake_operador.py:357-360,405-410`, `app/core/views_ia.py:1004-1010,1029`, `app/core/intake_conversa.py:38-40,70-76`
+
+### 4. Continuando com nome
+
+- O prefixo é comum às prévias de férias, folga, falta, ausência e troca. `app/core/views_ia.py:527-542`
+- **Contraexemplo B3:** repetir expressamente o nome da pessoa em curso, com o modelo devolvendo somente a data. `certa` fica vazia e o prefixo aparece. `app/core/intake_operador.py:247-255,273,309`
+
+### 5. Entrada e saída
+
+- Vêm do template relido pelo juiz. Horários variáveis por dia e intermitentes dispensam o acréscimo. `app/colaboradores/services/troca_pelo_chat.py:60-67`
+- **Contraexemplo B4:** entrada e saída iguais representam também um turno fixo de 24 horas. O formatador devolve vazio nesse caso. `app/escala/models.py:485-490,699-700`
+- Os consumidores encontrados de `para` usam o valor como texto. `às` cabe na resposta. `app/core/views_ia.py:1077,1085`
+
+### 6. Mês relativo
+
+- Dezembro para janeiro funciona. Dia 31 em novembro ou fevereiro gera falta de data. Em janeiro, dia 31 do mês passado resulta em 31/12. `app/core/tests/test_ia_operador.py:393-407,618-627`
+- **Contraexemplo B5:** em 29/12, pedir troca no dia 30 do mês que vem, deixando a escala em aberto. Ao responder `5x2`, se o modelo repetir o trecho `dia 30`, perde-se o complemento do turno anterior e a data pode mudar de 30/01 para 30/12. `app/core/intake_operador.py:61-70,107-110,244,289-303`
+- Uma correção antes da prévia pode substituir a data inválida. Depois da prévia, outra pergunta invalida a proposta anterior. `app/core/intake_operador.py:301-303`, `app/core/views_ia.py:986-989`
+
+### 7. O sim
+
+- Confirmação vinculada à proposta da sessão, com validade, consumo único e trava. `app/core/views_ia.py:112-130,248-270,963-989`
+- Visibilidade, direito e cadastro são relidos. Período aquisitivo de outra pessoa é recusado. `app/core/views_ia.py:167-184,748-755,1129-1136`, `app/core/tests/test_ia_operador.py:529-558`
+- A troca reexecuta o juiz sobre o cadastro atual, sem comparar os horários com os apresentados anteriormente. `app/colaboradores/services/troca_pelo_chat.py:78-81`
+
+### 8. Custo e dado pessoal
+
+- Até uma leitura integral dos nomes visíveis e uma do cadastro inteiro por preparação. A segunda chamada de `_quem` só ocorre quando a primeira retorna antes da leitura integral. `app/core/intake_operador.py:143-148,250-252,275`
+- A comparação cresce com o número de pessoas e palavras dos nomes. Tempo isolado para 2.000 pessoas [nao verificado].
+- A lista integral fica no core. Os nomes visíveis seguem nas buscas destinadas ao modelo. CPF é mascarado antes do envio e permanece na sessão. `app/core/intake_operador.py:180-191,204-207,275,352-370`
+- A trilha registra referência numérica, ação e fase. Os logs reais estão [nao verificado]. `app/core/intake_conversa.py:79-87`
+
+### 9. Prova, teto e Proibido
+
+- Notas fornecidas de 97 e 98. Os pedidos 53 e 87 perguntaram mostrando a pessoa certa. `x_7_os_100_pedidos.txt:1-11` (anexo).
+- Os 12 defeitos plantados do placar foram pegos. Nova execução após a retirada das duas condições [nao verificado]. `x_5_placar.txt:6-17` (anexo).
+- Contagem do patch fornecido: **59/60 de produto e 78/80 de teste**, incluindo uma linha do smoke. O pai Git está [nao verificado]. `x_1_volta.patch` (anexo), `app/core/tests/test_smoke_operador_botoes.py:141`
+- O patch preserva escritores, direitos e modelo. A exceção `pra|pro` reutiliza palavras presentes no código removido, agora no filtro de similaridade. `x_1_volta.patch` (anexo), `app/core/intake_operador.py:131-132`
+
+### 10. Fila
+
+- Dois dias quando o modelo lê somente um. `app/core/intake_operador.py:97-98`
+- Horários escritos em ordem invertida. `app/core/intake_operador.py:177-178`
+- Pedido 22, pessoa afastada. `x_7_os_100_pedidos.txt:4,9` (anexo).
+- Pedido 17, ontem contado como um dia. `x_7_os_100_pedidos.txt:3,8` (anexo).
+- Pedido 24, recuo sem prévia na primeira rodada. `x_7_os_100_pedidos.txt:5` (anexo).
+- Desempate de `ana 07h` quando o modelo copia somente Ana numa troca. `app/core/intake_operador.py:260`
+- Alteração do horário cadastrado entre prévia e confirmação. `app/colaboradores/services/troca_pelo_chat.py:78-81`
+- Tempo isolado da comparação com 2.000 pessoas [nao verificado].
 
 ## 01/01 12:46 · sessao 0ee2feadd60f · O280 · verificador · origem=Code
 
@@ -1192,78 +1275,4 @@ RESUMO: verde | divergencias 0 | observacoes 5 | proximo: fechar o brief e o cen
 4. Há precedente de contador sem esperado. Nenhum selo geral exigindo esperado ou dono foi identificado [nao verificado]. O selo compara o dicionário inteiro do censo e precisa acompanhar a chave nova. `app/core/tests/test_fio_mudo_placar.py:292`, `app/chamados/tests/test_o261_vigia_fio.py:950`.
 5. O ESTADO percorre automaticamente apenas os esperados divergentes. O contador informativo precisa de leitura explícita para aparecer inclusive quando zero, dentro do teto. `bin/fio_estado.py:125`, `bin/fio_estado.py:191`.
 
-## 01/01 10:57 · sessao a2e94757c2a8 · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/templates/colaboradores/detalhe.html:7
-
-Construção entregue na cópia, sem commit. HEAD permanece em `366072e09f7182943f2bd09dfed79f3cf94043cf`.
-
-## Entrega
-
-| Decisão | Implementação | Onde |
-|---|---|---|
-| F-1 | Título da casa, subtítulo e Voltar. | `detalhe.html:7-15` |
-| F-2 | Barra com Batidas, Nota e Mês, valores existentes, condições e cores aprovadas. | `services/detalhe.py:120-144` |
-| F-3 | Pílulas estáticas, sem mãozinha, movimento ou sombra. | `detalhe.html:26-29` |
-| F-4 | Seis quadros da casa, na ordem original, com duas `hx-table-modelo`. | `detalhe.html:35-175` |
-| F-5 | Campos, botões e quebra de linha do período. | `detalhe.html:123-129` |
-| F-6 | Cinco emojis substituídos por SVGs. | `services/detalhe.py:120-127`, `detalhe.html:69,156` |
-| F-7 | Editar e Vincular condicionados a `editar_cadastro`, com retorno à ficha. | `views.py:567-569`, `detalhe.html:17-22` |
-| F-8 | Carga e miolo do calendário e script do mapa preservados literalmente. | `detalhe.html:177-224` |
-| F-9 | **21 estilos inline, dos 110 originais**, mais a regra local das pílulas. | `detalhe.html:18-200` |
-| F-10 | Matriz de oito combinações, permissões, consultas e prova de navegador nas duas cascas. | `test_detalhe_caracterizacao.py:118-162`, `test_ficha_no_modelo.py:15-67` |
-
-A miniatura da selfie passou de 28 para 22 px para acomodar a linha de 28 px. A geometria efetiva aguarda prova no navegador. `detalhe.html:152` [nao verificado]
-
-## Teto
-
-| Arquivo | Linhas entrantes |
-|---|---:|
-| `templates/colaboradores/detalhe.html` | 84 |
-| `colaboradores/services/detalhe.py` | 28 |
-| `colaboradores/views.py` | 3 |
-| **Produto** | **115/130** |
-| `test_detalhe_caracterizacao.py` | 63 |
-| `test_ficha_no_modelo.py` (novo) | 67 |
-| **Testes** | **130/130** | [nao verificado]
-
-Maior linha entrante: **239 colunas**. Contagem pelo diff e pelas 67 linhas do arquivo novo.
-
-## Dez defeitos para plantar
-
-Abreviações dos testes abaixo: [nao verificado]
-
-- **T1** `test_barra_nota_fechamento_e_zeros`, `test_detalhe_caracterizacao.py:118`.
-- **T2** `test_botoes_e_volta_custam_zero_consultas`, `test_detalhe_caracterizacao.py:144`.
-- **T3** `test_ficha_no_modelo`, `test_ficha_no_modelo.py:50`.
-
-| # | Trecho literal | Troca | Teste esperado vermelho | [nao verificado]
-|---:|---|---|---|
-| 1 | `'numero': total_batidas` | `'numero': total_geo` | T1 |
-| 2 | `quadros = [{'titulo': 'Batidas', 'itens': batidas}]` | Inserir antes `if not total_batidas: batidas.pop(0)` | T1 |
-| 3 | `if total_ponto_fora > 0:` | `if total_ponto_fora >= 0:` | T1 |
-| 4 | `if fechamento_360:` | Desindentar o bloco Mês para fora da condição de nota | T1 |
-| 5 | `{% if score_360 %}` | `{% if score_360 or ausencias_360 %}` | T1 |
-| 6 | `'amarelo' if fechamento_360.semanas_dsr_perdido > 0 else 'azul'` | `'amarelo'` | T1 |
-| 7 | `{% if pode_editar_cadastro %}` | `{% if request.user.is_staff %}` | T2 |
-| 8 | `{% next_para 'colaboradores:editar_colaborador' colaborador.pk %}` | `{% url 'colaboradores:editar_colaborador' colaborador.pk %}` | T2 e T3 |
-| 9 | `cursor:default!important;` | Remover a declaração | T3 |
-| 10 | `id="mapa" style="height:130px;"` | `id="mapa" style="height:0px;"` | T3 |
-
-Execução dos mutantes: **[nao verificado]**.
-
-## Provas pendentes
-
-AST dos quatro arquivos Python, `git diff --check`, teto e preservação literal do miolo foram conferidos.
-
-Conforme o brief, ficam para a sessão:
-
-- RED na BASE, mutantes e suíte. [nao verificado]
-- Igualdade da quantidade total de consultas com a BASE.
-- Navegador nas oito combinações e fotos antes/depois.
-
-Resultados de execução **[nao verificado]**. Os testes foram escritos antes da alteração do produto. [nao verificado]
-
-**PERGUNTAS DE LEI: 0.**
-
-_2909 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2910 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
