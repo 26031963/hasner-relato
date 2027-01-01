@@ -33303,3 +33303,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:42 DESPACHO AEJ-GERADOR: a cópia do acerto do livro, com a linha que faltou -> Codex (construtor_livro14)
 - 18:43 colhido PILULA-UMA-MEDIDA r_chamado4/r.rc (18:42 rc=0): o chamado aberto com a importação no lugar que a regra de fronteira pede; catorze defeitos pegos e os dois grupos do código certo verdes.
 - 18:43 DESPACHO PILULA-UMA-MEDIDA: a leitura do chamado -> Codex (verif_chamado4)
+- 18:44 colhido PILULA-UMA-MEDIDA verif_colabg11/r.rc (18:43 rc=0): verde, 10 na fila. Em Postos, o foco sai do botão do nome e volta a ele; os 23 defeitos pegos. Vai à leitura final no opus.
+- 18:44 colhido PILULA-UMA-MEDIDA verif_chamado4/r.rc (18:44 rc=0): verde, 2 na fila; o chamado aberto está pronto para o comboio (mão dupla).
+- 18:45 colhido AEJ-GERADOR construtor_livro14/r.rc (18:45 rc=0): a cópia é igual ao ensaio provado, 227 de 240 e 370 de 370; commit 75ab02ccf9. A leitura sai quando os 43 defeitos fecharem.
+- 18:45 CENTRAL-DE-ACAO-LISTA-F5: comboio c76 rodada b montado, oito elos sobre o que está no ar (contas, Postos, batida atrasada, receita da prova, Configurações, chamado, gaveta da ficha e livro), topo 60f4d7dd94. Suíte inteira na fila da pista3 e o selo da mensagem correndo; a bateria de selos larga depois das 19:15. O motor novo fica para o comboio seguinte.
