@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 06:43** · publicado em **01/01/2027 06:44** (UTC-3)
+> Ultima resposta processada: **01/01/2027 06:45** · publicado em **01/01/2027 06:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 06:45 · sessao 920fc97f41bf · ACABAMENTO-LAUDO-FILA · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão validar suíte e mutante | onde: app/folha/tests/test_smoke_gestao_folha.py:466
+
+- **T-1:** Presenças e ausências corrigidas para DD/MM nas linhas 466, 471 e 520.
+- **T-2:** Ausências redundantes removidas em `app/folha/tests/test_gestao_folha.py:718,738,744`. Conferência da foto reunida na linha 343.
+- **T-3:** Datas ISO preservadas nos filtros, endereço e foto (`test_smoke_gestao_folha.py:515,521`, `test_gestao_folha.py:342,343`).
+
+**Teto contra `HEAD~1`**
+
+| Categoria | Linhas inseridas | Limite |
+|---|---:|---:|
+| Produto | 4 | 6 |
+| Testes | 30 | 30 | [nao verificado]
+
+Nenhuma linha inserida ultrapassa 160 colunas.
+
+**RED-CERTO:** mutante proposto em `app/folha/retrato_folha.py:124`, trocando `map(br, datas)` por `map(str, datas)`. Deve falhar em `test_smoke_gestao_folha.py:466`. Execução [nao verificado].
+
+A busca não encontrou outro leitor desse texto no formato antigo nos testes examinados. [nao verificado]
+
+Diff entregue na cópia. Produto intacto. Certificação da suíte pendente [nao verificado]. [nao verificado]
 
 ## 01/01 06:43 · sessao 0b4f9023f2aa · GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO · construtor · origem=Code
 
@@ -830,34 +853,4 @@ SALDOS-C61-GAVETA-DO-GPS continua aberto após a leitura de 30/12, condicionado 
 
 O corte `GAVETA-GPS-SOBE-3012-2158` exige clique posterior nas duas cascas, sem prazo determinado (`CORTES.md:4417`). A última volta da obra-mãe foi autorizada em `CORTES.md:4306`. Novo teto [nao verificado]. Qualquer nova cura espera o clique, com a pergunta **Você conferiu a gaveta nas duas cascas e libera a cura dos saldos comprovados?**
 
-## 01/01 06:09 · sessao 5789305f2aa8 · - · - · origem=Ronald (tmux)
-
-PWA-FILA-OFFLINE-400-SALDO: os 15 itens estão registrados sem construção em 30/12. A obra-mãe pousou às 17:03, c58, somente com as curas autorizadas. BACKLOG:2836-2837. [nao verificado]
-
-Corte ESMERIL-NA-RUA-2912-0745, CORTES:3793, itens 5–6: medir, escrever contrato e voltar ao Ronald. O aval BATIDA-SEM-REDE-A-3012-0822 autorizou exclusivamente preservar recusas, teto 74/120, uma volta, já pousada. PROMPTS:4668. A identidade ficou guardada, 54/100, sem autorização. BACKLOG:2836.
-
-Todos os itens têm saída **ESPERA PALAVRA**. A pergunta é “Autoriza construir o saldo medido, começando pela triagem sem câmera?”
-
-| Item | Situação atual e sonda mínima |
-|---|---|
-| 1 | Dedup de mesmo tipo em ±5 minutos; fila apaga `ja_registrada`. API/views_core.py:533-549; static/pwa.js:176-177. Sonda: dois toques genuínos próximos. |
-| 2 | Acima de 48h grava chegada; replay pode escapar ao dedup. api/hora_do_aparelho.py:141-153. Sonda: repetição após 48h. |
-| 3 | Atualização de SW existe, mas programa antigo em execução [nao verificado]. static/pwa.js:11-26; static/sw.js:9-24. Sonda: abas de duas versões. |
-| 4 | Fila sem identidade; API recebe colaborador da sessão atual. static/pwa.js:107-118,146-169; api/views_core.py:392-395. Sonda: duas contas no aparelho. |
-| 5 | Recusas por cadastro preservadas com aviso ao DP. static/pwa.js:178-184,220-235; api/views_core.py:403-416. Sonda: contagem pelos códigos reais. |
-| 6 | Triagem oculta confirmação quando câmera falha. templates/ponto/triagem/apto.html:242-257; LEIS:78. Sonda: offline com câmera negada. |
-| 7 | Teste renderiza base.html e apenas procura marcador de base_app. ponto/tests/test_fila_offline_recusa.py:113-120; LEIS:100. Sonda: provar foto nas duas cascas. |
-| 8 | Reenvio depende de gatilhos. static/pwa.js:16,184-189,356-364. Sonda: erro temporário com rede estável. |
-| 9 | Aviso atualiza localmente, sem propagação entre abas demonstrada. static/pwa.js:191-238,356-364. Sonda: retirar em A e observar B. |
-| 10 | Link ao detalhe existe, navegação não garante cache. static/pwa.js:210; static/sw.js:45-51,63-75. Sonda: detalhe offline sem cache. |
-| 11 | V2 mostra erro HTTP sem enfileirar; legado guarda. templates/ponto/bater_ponto_v2.html:393-404; bater_ponto.html:533-543. Sonda: HTTP 500. |
-| 12 | Recarga por visibilidade e SW independe do envio. templates/ponto/bater_ponto_v2.html:369-375; static/pwa.js:40-44. Sonda: recarga entre POST e resposta. |
-| 13 | Hora futura grava chegada. api/hora_do_aparelho.py:141-153. Sonda: relógio adiantado. |
-| 14 | Aviso mostra hora corrigida, envio usa crua. static/pwa.js:109-116,163,216-221. Sonda: gap conhecido. |
-| 15 | Recusa férias permanece local; DP confere. static/pwa.js:154,178-184,220-235; LEIS:78; CORTES:4961 aguarda jurídico. Sonda: férias encerradas. |
-
-Medidas individuais [nao medido]. CORTES:2065 registra 57 usuários PWA em 30 dias, em 25/12, apenas universo de exposição. BACKLOG:2741 registra caso de campo em 10/11, cura da câmera revertida em 12/11 pelo iPhone.
-
-Os caminhos localizados em PWA, SW e templates de ponto não demonstram arquivo comum com as seis guardadas. Se o futuro contrato mudar escritores ou juízes da batida, exige censo adicional. Teto novo [nao verificado]. O teto original de três voltas foi esgotado, com encerramento da fila nova, RELATO:30594. Motor, gravado exportado, escala/vínculo e migration devem ficar fora do pedido. CLAUDE.md:192-199.
-
-_2794 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2795 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
