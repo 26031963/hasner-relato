@@ -435,7 +435,7 @@
     "- ESPURIAS-PRE-MAPA: [nao verificado] → NO AR hoje. Registro: 29/11. Prova datada: [nao verificado]. app/docs/GRADE-MESTRA.json:75 / BACKLOG.md:2402 (escopo [nao verificado])"
   ],
   "emissao": {
-    "deploy": "2027-01-01 07:27:33.349577 f336b6cec506e88a59a2f957cc0d188bf3235e71 0",
+    "deploy": "2027-01-01 10:16:01.217976 9d71988e51150c7ef800cdb5a9e8ce38588a1848 0",
     "grade_sha256": "89a4034f84199a5ec86d814c00c20e49bc4ec625518b435b3c3d35c6c1137630"
   }
 }

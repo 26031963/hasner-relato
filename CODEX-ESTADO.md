@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 09:26** · publicado em **01/01/2027 09:26** (UTC-3)
+> Ultima resposta processada: **01/01/2027 10:16** · publicado em **01/01/2027 10:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 10:16 · sessao 7911e14e8b09 · - · - · origem=Ronald (tmux)
+
+- O formulário GET envia `empresa`, `status` e `praca` pelo campo oculto. `fpPick` só atualiza o PK e o nome, fechando a lista. Mudar empresa ou situação já aplica a praça pendente. `app/templates/colaboradores/postos.html:31-46`, `app/templates/core/_filtro_praca.html:3-35`.
+- Acrescentar `name="q" data-volta-campo="q"` à busca. Colaboradores conserva a palavra pelo GET. A peça comum de retorno já restaura o valor da URL e dispara `input` nas duas cascas. `app/templates/colaboradores/lista.html:47`, `app/templates/core/_posicao_volta.html:134-142`, `app/templates/base.html:407`, `app/templates/base_app.html:155`.
+- Postos continua buscando no navegador, por `data-row-text`, com debounce, minúsculas e acentos preservados. `app/static/js/hasner-table.js:19-21,233-246`, `app/templates/colaboradores/partials/_postos_tabela.html:14`.
+- Limpar aponta para `colaboradores:lista_postos`, sem parâmetros e sem `q`, e exclui somente `order` da preferência `hx.table.v2:postos`. A página reinicia em zero por recarga, 50 registros por vez. `app/colaboradores/views.py:885-911`, `app/static/js/hasner-table.js:46-85,105-111,285-301`.
+- O teste molde seleciona praça por mouse inclusive quando testa os demais controles por teclado. `app/colaboradores/tests/test_lista_no_modelo.py:19-22,48-50`.
 
 ## 01/01 09:26 · sessao c81dcf96f306 · O280 · construtor · origem=Code
 
@@ -716,13 +724,4 @@ Sondas exatas encaminhadas ao agente principal. Medidas de 12/2026 e 01/2027 [na
 
 Sondas, modelos, exemplos e dependências encaminhados ao agente principal. Nenhuma obra independente indicada por esses quatro itens.
 
-## 01/01 09:01 · sessao 1bd15ac1a69b · - · - · origem=Ronald (tmux)
-
-- **LENVIVOS** — FECHAR. Divergência ainda existe, mas dano em produção não demonstrado. `cartorio.py:1648,1750,1765,1806`, `supra_juiz.py:394-396`.
-- **MEMO-C6** — FECHAR como obra independente, anotação para próxima intervenção no C6. Contrato incompleto, sem caminho real demonstrado. `BACKLOG.md:1077`, `juizes.py:921-1004`.
-- **PREFETCH** — JA FAZ. Julgamento atual mantém transação até terminar, regularização roda após commit. `processar_cartorio.py:69-71`, `cartorio.py:1077-1106,1280-1286`, `signals.py:134-158`. [nao verificado]
-- **O172** — FECHAR. Impressão identifica insumos e comparação considera a própria célula. `cartorio.py:504-519,1501,1668`, `BACKLOG.md:1646`.
-
-Sondas, exemplos e ressalvas encaminhados ao agente principal.
-
-_2851 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2852 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
