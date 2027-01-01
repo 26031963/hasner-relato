@@ -1,7 +1,80 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 10:57** · publicado em **01/01/2027 10:57** (UTC-3)
+> Ultima resposta processada: **01/01/2027 11:05** · publicado em **01/01/2027 11:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 11:05 · sessao 6ef9db52627a · O280 · leitura · origem=Code
+
+RESUMO: lugares 41 | com poeira 16 | troca 5 linhas | proximo: construtor | onde: app/ponto/calculador/lavratura_dia.py:60
+
+**1. Lista.** Contagem por expressão, agrupando as da mesma linha. Incluí conservadoramente toda a pontualidade e o cadastro. O recorte histórico exato da fatia está [nao verificado], pois a cópia veio sem histórico Git.
+
+Arquivo:linha | comparação | origem | recebe poeira de zero? | efeito e cura
+---|---|---|---|---
+lavratura_dia.py:21 | `_cobertura(...)` | soma de interseções positivas | não | destino correto
+lavratura_dia.py:22 | `_cobertura(...)` | idem | não | destino correto
+lavratura_dia.py:57 | `intra.devido == 0` | cadastro e piso legal | não | nada
+lavratura_dia.py:60 | `max(0, previsto-trabalho)` | subtração | sim | saldo falso, limpar na origem
+lavratura_dia.py:72 | `previsto != 0` | cadastro | não | nada
+lavratura_dia.py:72 | `trabalho != 0` | soma de trechos positivos | não | nada
+lavratura_dia.py:81 | `previsto == 0` | cadastro | não | nada
+lavratura_dia.py:83 | `saldo != 0` | saldo | sim | pontas indeterminadas, furo falso, cura em 60
+lavratura_dia.py:86 | `max(0, saldo-...)` | subtração | sim | abono residual, limpar disponível
+lavratura_dia.py:86 | `falta or 0` | previsto | não | nada
+lavratura_dia.py:86 | `atraso or 0` | pontualidade | sim | sobra na conta
+lavratura_dia.py:86 | `antecipada or 0` | pontualidade | sim | sobra na conta
+lavratura_dia.py:87 | `credito == 0` | inteiros positivos e cobertura positiva | não | nada
+lavratura_dia.py:88 | `trabalho == 0` | soma positiva | não | nada
+lavratura_dia.py:89 | `atraso or 0` | pontualidade | sim | poeira no resíduo
+lavratura_dia.py:89 | `antecipada or 0` | pontualidade | sim | poeira no resíduo
+lavratura_dia.py:89 | `extra or 0` | soma de cotas | sim | limpar extra na origem
+lavratura_dia.py:91 | `atraso == antecipada == 0` | pontas | não neste ramo | `p.tolerada` garante zeros, pontualidade.py:167–173
+lavratura_dia.py:91 | `residuo >= 0` | identidade | sim | troca de ramo, neutralizada pelo corte do resto
+lavratura_dia.py:94 | `max(0, min(...))` | variação e resíduo | sim | tolerado falso
+lavratura_dia.py:94 | `residuo >= 0` | identidade | sim | sinal residual
+lavratura_dia.py:94 | `min(0, max(...))` | variação e resíduo | sim | tolerado falso
+lavratura_dia.py:99 | `saldo != 0` | saldo | sim | descoberto indeterminado, cura em 60
+lavratura_dia.py:99 | `max(0, resto)` | resto | não, após 97 | protegido
+lavratura_dia.py:100 | `resto < 0` | resto | não, após 97 | protegido
+lavratura_dia.py:102 | `bool(previsto ...)` | cadastro | não | nada
+lavratura_dia.py:102 | `descoberto != 0` | resto ou dúvida | não diretamente | protegido por 60 e 97
+lavratura_dia.py:103 | `(tolerado, causa) ... if cond` | variação | sim | causa falsa, cura em 94
+lavratura_dia.py:105 | `real.minutos or 0` | inteiro | não | turnos.py:768
+lavratura_dia.py:108 | `True if falta` | previsto | não | nada
+pontualidade.py:103 | `delta > 0` | diferença direta de instantes | não | zero exato
+pontualidade.py:105 | `delta < 0` | idem | não | zero exato
+pontualidade.py:146 | `max(0, previsto-real)` | subtração | sim | teto residual
+pontualidade.py:152 | `not c.regua.previsto_min` | cadastro | não | nada
+pontualidade.py:164 | `parametros.get(k) or REGUA_LEGAL[k]` | parâmetro | não | nada
+pontualidade.py:173 | `max(0, b-a)` | cobertura | não para zero real | cobertura integral soma os mesmos trechos
+pontualidade.py:177 | `0 < duracao` | cadastro | não | nada
+pontualidade.py:179 | `max(0, previsto-real)` | subtração | sim | teto residual nas pontas
+pontualidade.py:182 | `if antecipada` | pontas antes do rateio | não | zero exato
+cadastro.py:75 | `previsto > 0` | cadastro | não | nada
+cadastro.py:90 | `0 < cad` | cadastro | não | nada
+
+Em dia_e_pares.py:58, `previsto` é booleano (turnos.py:73–90). Em diff_calculador.py:70–102, nenhuma comparação de minutos com zero.
+
+**2–3. Nascimento e troca.** `trabalho` e `credito` somam durações positivas. `saldo`, `disponivel`, `abono`, `extra`, `residuo` e `tolerado` podem carregar sobra. As pontas também recebem o rateio de pontualidade.py:179–185. Conservar seus valores, pois os `or 0` preservam o número e o corte em lavratura_dia.py:97 protege a identidade. Cinco linhas propostas, preservando as frações genuínas:
+
+- Antes de lavratura_dia.py:10: `def _sem_poeira(v): return 0 if v is not None and round(v, 9) == 0 else v`
+- lavratura_dia.py:60: `saldo = max(0, _sem_poeira(previsto-trabalho)) if previsto is not None and trabalho is not None else None`
+- Após lavratura_dia.py:86: `if not (p and p.credito): disponivel = _sem_poeira(disponivel)`
+- lavratura_dia.py:88: `extra = 0 if trabalho == 0 else _sem_poeira(sum((n.he50_min, n.he100_min))) if n and None not in (n.he50_min, n.he100_min) else sem_medida`
+- lavratura_dia.py:94: `tolerado = _sem_poeira(max(0, min(residuo, variacao)) if residuo >= 0 else min(0, max(residuo, variacao)))`
+
+**4. Contraexemplo.** Um microssegundo vale 1,6667e-8 min (models.py:28). Porém o rateio pode produzir fração legítima menor. Conferi em Python, com crédito de 1 min e marcas `08:00:00.000001 08:43 09:13 11:02:59.000001 11:52 17:19`, abono de `2.525252576490722e-11`. Arredondar indiscriminadamente o disponível apagaria esse crédito. Daí a guarda da terceira linha (pontualidade.py:182–185; lavratura_dia.py:86–87).
+
+O gabarito `segundos limite` exige exatamente trabalho `473.98333333333335` e descoberto `0.01666666666665151`. Arredondar todo o resíduo a nove casas quebraria a igualdade. Manter o corte de um segundo da BASE (test_v3_lavratura_dia.py:81; lavratura_dia.py:97).
+
+**5. Testes, três linhas acrescidas à tabela existente** (test_v3_lavratura_dia.py:67–107). [nao verificado]
+
+- `('poeira a','08:00 08:43:25 09:13 10:51:52 11:52 17:29:43','08:00 17:30 08:43 09:13',480,dict(decisao='nao'),[],[(DIA,'pendente')],(480,479.99999999999994,0,0,0,0,0,0,False),dict(realizado=478,extra=0,credito=0,falta_descoberta=False),{'decisão administrativa pendente':False}),`
+- `('poeira b','08:00 08:43 09:13 10:52 11:52 17:19','08:00 17:30 08:43 09:13',480,dict(decisao='nao'),[],[(DIA,'pendente')],(480,469,0,0,None,None,11,0,True),dict(realizado=469,extra=0,credito=0,falta_descoberta=None),{'decisão administrativa pendente':True}),`
+- Após a configuração do caso 4: `if caso.startswith('poeira '): c = c._replace(pausas=c.pausas+((time(10,52),time(11,52)),),regua=cadastro.Regua(480,90,90))`
+- BASE a conferida por execução das funções puras extraídas da cópia: previsto 480, realizado 478, trabalho e conhecido `479.99999999999994`, pontas None, abono/falta/crédito/descoberto/tolerado/extra/noturnos/indenização zero, furo True, falta descoberta None. A troca põe pontas zero, furo False, falta descoberta False. BASE b: `43+99+327=469`, descoberto 11, acima da tolerância de 10. Demais campos conforme a tabela (lavratura_dia.py:105–111). Execução integral Django [nao verificado].
+
+**6. Defeitos plantados.** Conferidos em memória: retirar limpeza do saldo → a fica vermelha; forçar furo False → b fica vermelha; retirar corte do resto → a volta a ter descoberto `5.684341886080802e-14` e furo True (lavratura_dia.py:60,97,102). Nenhum arquivo alterado. Suíte integral e aprovação final [nao verificado].
 
 ## 01/01 10:57 · sessao 5e49803f42f2 · O280 · verificador · origem=Code
 
@@ -736,11 +809,4 @@ RED executado, mutantes, suites nas duas imagens e gravação efetiva do pedido 
 - O F5-S determina dúvida quanto à saída e decisão do DP para desconto. A suspensão da HE declarada não está expressa nesse corte. `app/docs/CORTES.md:4990`.
 - Mesma classe quanto ao mecanismo alegado: a pontualidade restaurada afeta outra rubrica. `x_1_leitura.md:20-23`, `x_2_leitura_anterior.md:33-36`. A violação da regra precisa ser demonstrada individualmente. `CLAUDE.md:166-171,221-225`.
 
-## 01/01 10:24 · sessao 5e4fddfe3726 · - · - · origem=Ronald (tmux)
-
-- Pela regra, 60 minutos são HE autorizados pela escala. O corte O146 manda pagar a extra efetivamente trabalhada nas duas pontas, mesmo sem `DecisaoHE` (`app/docs/DOSSIES.md:168-187`). O abono integral elimina o desconto (`app/docs/LEIS.md:123`, `app/ponto/motor_calculo_v2.py:1264-1279`).
-- A sonda usa CLT (`app/ponto/tests/test_v3_noturno_dos_julgados.py:31-32`). O adicional mínimo de 50% tem fundamento no art. 59, §1º (`app/ponto/calculador/periodo.py:164`).
-- O v2, para par fechado, calcula 300 minutos trabalhados contra 480 previstos, HE zero e desconto zero. Isso vale tanto no motor comercial (`app/ponto/motor_calculo_v2.py:3880-3900`) como no motor correspondente à base padrão do molde (`app/escala/models.py:228-232`, `app/ponto/motor_calculo_v2.py:3324-3343`).
-- Pagamento efetivo em produção [nao verificado].
-
-_2891 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2892 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
