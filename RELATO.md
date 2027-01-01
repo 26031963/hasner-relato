@@ -32494,3 +32494,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:16 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: volta única da peça 3, cinco defeitos de tela -> Codex construtor (construtor_supervisor3)
 - 00:21 colhido O280 bloco_3/sem_a_8/r.rc (00:19 rc=0): a 9 inteira espera a 8; a 10 anda sozinha, com falta, abono, justificativa e crédito, 174 e 165; contrato escrito
 - 00:21 DESPACHO O280: fatia 10 do motor, volta 1 de 3 -> Codex construtor (construtor_f10a), na vaga seguinte à do supervisor
+- 00:31 colhido CENTRAL-DE-ACAO-LISTA-F5 c71/rodada_ensaio/elos/r.rc (00:31 rc=0): import tardio e cinco censos verdes nos dois elos prontos, 12 de 12
+- 00:34 colhido PIRAMIDE-DOS-JUIZES construtor_p22/r.rc (00:32 rc=0): a guarda entregue, 60 de 60 e 119 de 120, saldo de ligações zerado; prova r_p22 na pista
