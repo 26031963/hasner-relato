@@ -1,7 +1,47 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 15:55** · publicado em **01/01/2027 15:55** (UTC-3)
+> Ultima resposta processada: **01/01/2027 15:56** · publicado em **01/01/2027 15:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 15:56 · sessao da133010c6c1 · - · - · origem=Ronald (tmux)
+
+- O269 — ESPERA !. A porta de retrato permanece e há leitor de pago pelo DiaPago (`ponto/services/dia_pago.py:478`, `ponto/services/autorizacao_he_periodo.py:150`). Comparação mensal pelo `q1_vigente_x_gravado`, dias monetários não individualizados no TXT (`folha/services/vigia_txt.py:187-192,207-267`).
+- O270 — FATIA O280. Motor atual ainda exige mais de 360 minutos (`motor_calculo_v2.py:3712-3732`). Motor novo mede piso e indenização efetivos (`calculador/intrajornada.py:25-57,87-96`). Outubro: 15 dias, quatro pessoas (`BACKLOG.md:1775`).
+- O275 — ESPERA PALAVRA. Corte de 20/11 restringe a escala semanal e exige aval próprio (`CORTES.md:981`). Feriado já possui cadastro no vínculo (`escala/models.py:1155-1184,1665-1695`).
+- O287 — três itens absorvidos pela O280, conforme mapa de 29/12, teto de duas leituras e uma conferência, zero pendência antes do ! (`CORTES.md:3800`).
+- O300 — FATIA O280. Feriados injetados já resolvem a consulta (`motor_calculo_v2.py:1087-1098`). Cadastro v3 alimentado em lote (`calculador/cadastro.py:27-84`).
+- O304 — FATIA O280. Caminho antigo duplica tuplas (`calculador/alimentacao.py:258-346`). Novo deduplica pares e parcelas (`calculador/pontualidade.py:86-99`).
+- O315 — JA FAZ. Três classes confirmadas no código e teste (`dia_decidido.py:218-244`, `relatorios/tests/test_palavra_do_dia.py:317-402`).
+- O316.1 — JA FAZ, efeito restrito ao turno partido (`core/regua_cct.py:98-119`).
+- O316.2 — FATIA O280. Teto fixo de 20 substituído pelo cadastro ou 5/10 (`CORTES.md:4640`), aplicado no novo (`calculador/pontualidade.py:148-152`).
+- O316.3 — FATIA DIA/O280. Corte de 17/12 muda teto para aviso (`CORTES.md:1042`), implementado no novo (`calculador/dia_e_pares.py:37-45`). Motor atual ainda corta (`turnos.py:1487-1515`). Lista de 30 dias, sete na comp12 (`BACKLOG.md:2589`).
+- O316.4 — JA FAZ, recusa pares de até 60 segundos (`turnos.py:124-138`).
+- O316.5 — JA FAZ, abono integral só sem trabalho (`motor_calculo_v2.py:3073`, `CORTES.md:784`).
+
+Sondas detalhadas enviadas à sessão principal. Produção atual [nao verificado].
+
+## 01/01 15:56 · sessao 792c43c8eecf · - · - · origem=Ronald (tmux)
+
+- O231 — JA FAZ. O vigia usa uma única medição e não fecha chamados (`app/ponto/management/commands/fechar_cobranca_com_lastro.py:40-78`).
+- O282.1 — aprovação preservada por regra explícita P2 (`app/ponto/services/fechamento.py:728-730,1406-1430`). Invalidação exige esclarecimento da regra.
+- O282.2 — JA FAZ. Restauração disponível pela revisão C13 (`app/ponto/services/par_relampago_na_lista.py:510-539`).
+- O282.3 — ESPERA PALAVRA. Revisão automática separada da gaveta e registrada pelo corte (`app/docs/CORTES.md:4156`).
+- O285 — OBRA, primeira candidata. Encaminhar `--lido` para ambas as fotos, preservando a comparação e a trava compartilhada (`bin/simular_folha.sh:73,97-98`).
+- O292 — JA FAZ (`app/folha/porta_export.py:787-789`).
+- O293 — FECHAR. Ausência de parcelas no carimbo permanece, sem dano demonstrado no dado de 17/12 (`app/docs/BACKLOG.md:1802`).
+- O294 — LISTA AO DP, competência guardada (`app/docs/LEIS.md:161`).
+- CARIMBO-POR-ORIGEM — ESPERA PALAVRA. Reabertura ainda omite carimbo (`app/ponto/services/fechamento.py:1690-1701`).
+- GRAVADO-NAO-CARIMBA-A-REGUA — ESPERA PALAVRA. A lavra simultânea existe, mas o mensal continua sem campo próprio da régua (`app/ponto/services/fechamento.py:1460-1500`, `app/ponto/models.py:403-484`).
+
+Consultas propostas e contrato do construtor enviados ao agente principal. Nenhuma consulta à produção foi executada.
+
+## 01/01 15:55 · sessao 95dc461789c8 · - · - · origem=Ronald (tmux)
+
+- **1817 O308 — JA FAZ.** Pouso 13/12 10:57, 15 vínculos conferidos às 11:00, zero erros. A tela distingue vínculo gravado da proposta de alteração (`app/templates/colaboradores/partials/_fase_12x36.html:8-18`; `app/colaboradores/tests/test_o308_a_reabertura_le_o_gravado.py:72-87`). A proposta permanece padrão deliberadamente. L-112, `app/docs/LEIS.md:162`. Consulta histórica de cliques [nao verificado].
+- **1818 O309 — JA FAZ + LISTA AO DP.** Aviso permanente no ar desde 18/10 03:3x (`app/templates/core/config/aplicacoes.html:36-49`). Enquadramento sindical continua decisão do DP (`app/docs/LEIS.md:1012,1017,1059`). A seleção vigente hoje [nao verificado].
+- **1819 O310 — JA FAZ.** Bloco fora das abas (`app/templates/colaboradores/partials/painel_colaborador.html:26`), Raio-X da Folha no ar 19/10 12:48, absorvido (`app/docs/BACKLOG.md:1828`, `app/folha/urls.py:46`). O Raio-X retirado em dezembro foi o da Central (`app/docs/LEIS.md:905`). Arquivo comum com PILULA-UMA-MEDIDA, `app/docs/CORTES.md:5032-5046`.
+- **1829 L7-AJUDA — FECHAR.** Prosa ainda no template, porém sem dano medido e sem selo da L7 (`app/docs/LEIS-UI.md:77-85`, `app/templates/core/config/aplicacoes.html:36-49`). Cruzaria `core/regua_cct.py` com O280 (`app/docs/BACKLOG.md:3597`).
+- **1830 EMPATES-SEM-VIGENCIA — ESPERA PALAVRA.** Divergência persiste (`app/core/services/aplicacao_convencao.py:51-64`, `app/core/regua_cct.py:277-293`). Em caso sintético, duas linhas ativas de mesmo nível, uma vigente, tela acusa um empate; juiz aplica uma CCT. Produção atual [nao medido]. Registro de 16/11 obriga censo antes de construir e precedência do ESPELHO-VERDADE (`app/docs/BACKLOG.md:1830,2921`; `app/docs/PROMPTS.md:2410`). Corte literal em CORTES.md [nao verificado]. Pergunta: **Usamos a competência selecionada como referência da vigência no contador de empate?** Teto proposto de uma volta, aviso pelo contador, sem alterações financeiras. Consulta encaminhada ao agente principal.
 
 ## 01/01 15:55 · sessao 81e6f79cc2c7 · - · - · origem=Ronald (tmux)
 
@@ -593,41 +633,4 @@ Sondas e referências detalhadas encaminhadas ao agente principal. Nenhuma escri
 
 Sondas por competência e detalhes encaminhados ao agente principal. Ocorrência em produção 12/2026 e 01/2027 [nao verificado].
 
-## 01/01 15:36 · sessao 2a6e6754695f · - · - · origem=Ronald (tmux)
-
-- **O76 — JA FAZ.** Col382, 20/09, entrada 00:00 contra 23:50: hoje juiz preserva o dia anterior, 389 min sem furo. Dívida de unificação absorvida pela O280. `motor_calculo_v2.py:2835`, `RELATO-ARQUIVO.md:6997`, `CORTES.md:3750`.
-- **O77 — JA FAZ.** Selo prova as duas pontas distantes com desconto zero e acusação CXR. Uma ponta distante, com intervalo declarado, desconta 250 min. `test_s5b_regra_pontualidade.py:74-136`.
-- **O78 — JA FAZ.** Regra do feriado foi corrigida. Col491, 07/09 22:50–06:50, 7,01 h e 08/09 22:51–06:50, 6,98 h de HE100 noturna são legítimas quando o ciclo prevê dobra. `LEIS.md:120`, `RELATO-ARQUIVO.md:8087-8104`.
-- **O87 — JA FAZ; passivo ESPERA !.** Guarda recusa geometria impossível desde 27/09. Sete templates congelados, 64,55 h históricas do col206. `escala/models.py:684-728`, `RELATO-ARQUIVO.md:7059-7072`.
-- **O88 — LISTA AO DP.** Absorvida pelas obras ATA-X-TURNO e ESCALA-NAO-DESCREVE. A atribuição indevida de papéis pela ata incompleta é recusada. Col599, dois pares, 663 min líquidos pelo fato. Resultado atual [nao verificado]. `turnos.py:1802-1833`, `BACKLOG.md:1919,2932`, `CORTES.md:3691-3707`.
-- **O89 — JA FAZ.** Motor protege objetos com cópia rasa. Em 27/09, três passadas iguais, zero objetos alterados de 77, nenhuma mudança em 607 fechamentos. `motor_calculo_v2.py:2660-2693`, `RELATO-ARQUIVO.md:6706-6743`.
-- **O93 — JA FAZ.** Duas origens curadas. Col616 14/09, 11,13 h reconhecidas como folga trabalhada, total mensal de 14,67 para 81,59 h. Juiz de vão já absorvido pela O280. `motor_calculo_v2.py:2879`, `turnos.py:255-311,393-404`, `RELATO-ARQUIVO.md:6261-6276`.
-
-Sondas específicas, universo por competência, campos verificados, referências e ressalvas foram enviados ao coordenador. Medidas de 12/2026 e 01/2027 [nao medido]. Nenhuma dessas sete entradas abre obra independente.
-
-## 01/01 15:35 · sessao 0ddaeba682c8 · - · - · origem=Ronald (tmux)
-
-- **O28 — JA FAZ / LISTA AO DP.** A validação está na porta `app/ponto/services/ausencia.py:77` e `:2051`. A regra vigente de 30/12 exclui saída antecipada e atraso da falta integral, mantendo a rubrica 8069. Foram medidos 5 colaboradores, 887 minutos, em outubro a dezembro e zero em janeiro. O caso de 04/12, saída às 15h de jornada 08–17h, deve gerar 2h na 8069 e zero na 8792. Suspensão ainda usa SUPRIME no catálogo congelado, cabendo revisão cadastral. `app/docs/CORTES.md:4210`, `app/folha/export.py:130`, `app/ponto/catalogo/ausencias.py:89`.
-- **O50(a) — LISTA AO DP.** Ainda há caminho latente de geração após desligamento mediante vínculo futuro ativo. `app/colaboradores/services/vinculo.py:963`, `app/ponto/portas/celula.py:1680`. Corte de 23/12 encerrou com 214 células de 4 colaboradores ao DP, sem construção. `app/docs/CORTES.md:1615`.
-- **O50(b)(c) — JA FAZ parcialmente.** Juiz `esta_desligado`, selo AST e constraint de vigência presentes. Cobertura integral dos 260 leitores crus censados em 13/11 [nao verificado]. `app/colaboradores/services/desligamento.py:29`, `app/core/tests/test_selo_leitores_de_desligamento.py:186`, `app/escala/models.py:1308`.
-- **O50(d) — JA FAZ.** Cascata encerra perguntas, disputas e chamados. Em 24/12, zero vivos novos em 409 controles. Passivo pertence à DESLIGADO-PORTA-DO-CHAMADO 2/2. `app/colaboradores/services/desligamento.py:245`, `app/docs/BACKLOG.md:749`.
-- **TXT-RESCISAO-DOMINIO — JA FAZ.** Prévia, recusa motivada e emissão presentes. Registro de 29/12 aponta 173 desligados, 72 recusas. Exigência operacional da marca paga da 12 na empresa [nao verificado]. O veredito usa a competência da própria saída e a data inicial cadastrada. `app/docs/BACKLOG.md:1560`, `app/folha/views_rescisao.py:290`, `app/folha/services/rescisao_veredito.py:112`, `:191`.
-- **O149 — JA FAZ / LISTA AO DP.** Restrição de vigência e lista nominal C1, com identificação do vínculo. Três casos históricos, resolução individual [nao verificado]. `app/escala/models.py:1308`, `app/escala/services/cadastro_realidade.py:330`.
-- **O154 — JA FAZ.** Pesquisa pelo rótulo canônico e fallback numérico. Medição de 03/10, 310 modelos, `6x1` 73→130, `12x36` 42→125, `noturno` 3→48. `47` provado em fixture. `app/escala/views.py:601`.
-- **O159 — JA FAZ / LISTA AO DP.** H06 removeu 720 fixo do nascimento. Falta nova sem minutos deriva da jornada. Positivos históricos continuam preservados e rateados. Medição antiga 90/1826 registros, 53 pessoas, 25 com desconto. `app/chamados/services/materializacao.py:1170`, `app/ponto/models.py:896`, `app/folha/export.py:99`, `app/docs/BACKLOG.md:1631`.
-- **O167 — JA FAZ.** Os quatro registros usam `SoLeitura`, que veda inclusão, alteração, exclusão e deriva campos somente leitura do modelo. Selo existente. `app/core/admin.py:67`, `app/ponto/admin.py:38`, `app/escala/admin.py:32`, `app/colaboradores/admin.py:58`, `:73`, `app/core/tests/test_admin_so_leitura.py:73`.
-
-Sondas exatas, referências adicionais e ressalvas de competência foram transmitidas ao agente principal. Nenhuma execução de produção ou escrita foi realizada.
-
-## 01/01 15:35 · sessao bd32837c8977 · - · - · origem=Ronald (tmux)
-
-- **F1 — FECHAR, absorvida pela O30 F3.** Prévia, CSV e ZIP existem. PDF com imagens, seleção individual e filtro por posto continuam ausentes. O30-F3-CONSTRUIR permanece aberta. `app/docs/BACKLOG.md:1502,2722`; `app/relatorios/views.py:350-400`.
-- **O27/O33/O156 — JA FAZ.** O156 preserva o badge da folha e imprime rodapé somando os minutos exibidos, incluindo a parcela de folga. Smoke de 18/12: 48 cartões, sete com folga, zero divergência. `app/docs/BACKLOG.md:1628`; `app/relatorios/pdf_espelho.py:448,618-620,698-706`. Janeiro em andamento termina ontem. `app/relatorios/cartao_pela_celula.py:41-43`.
-- **O45 — JA FAZ.** Ambos leem `espelho_do_colab`; o cartão restringe as datas abertas às linhas impressas. `app/ponto/services/espelho.py:1401-1422`; `app/relatorios/pdf_espelho.py:239-255,289-299`.
-- **O51b — JA FAZ.** Colunas de atraso e antecipada leem `DiaPago`, com arredondamento visual diferente entre PDF e tela. Divergência atual de produção [nao verificado]. `app/ponto/services/dia_pago.py:994-1019`; `app/templates/ponto/espelho.html:310-314`; `app/relatorios/pdf_espelho.py:548-559,629-632`.
-- **O155 — ESPERA PALAVRA.** Contagem atual usa a grade e pode divergir de `CelulaDia.trabalha`. O aval de 17/12 condicionava a troca à limpeza das células posteriores à demissão, mas o corte de 23/12 remeteu 214 células de quatro pessoas ao DP. Autoriza retomar somente o contador, mantendo o passivo no DP? `app/ponto/services/dia_pago.py:386-418`; `app/ponto/services/fechamento.py:1339-1365`; `app/docs/BACKLOG.md:1627`; `app/docs/CORTES.md:707,1615`.
-- **O162 — ESPERA PALAVRA.** Ambos os rótulos ainda têm o defeito: `12x36 12x36` e `dia unico ou em aberto`. A fatia da gaveta em 31/12 proíbe texto novo e código de `app/ponto`. Autoriza acrescentar os dois rótulos à fatia da gaveta? `app/colaboradores/views.py:1103-1114`; `app/templates/ponto/partials/painel_ausencia.html:159`; `app/docs/CORTES.md:4847-4871`.
-
-Sondas individuais comunicadas ao agente principal. Produção em dezembro e janeiro [nao verificado].
-
-_3002 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3005 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
