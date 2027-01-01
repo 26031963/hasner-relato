@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 01/01/2027 05:45:54.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (41.7 MB). Acoes na janela: **1077**.
+**Medido em 01/01/2027 05:51:18.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (41.8 MB). Acoes na janela: **1080**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 05:49:18 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'E' import time H=time.strftime('%H:%M') p='/home/ronald/saas-hasner/app/docs/RELATO.md'; L=open(p,encoding='utf-8').read().split('\n'); k=next(i for i,l in enumerate(L) if 'A CONVERSA QUE ENTENDE O PEDIDO REPROVOU' in l); l=L[k] i=l.index('O QUE EU [nome]:'); j=l.index('Laudos: logs/HAIKU-OPERADOR-FAZ') novo=(f'O QUE EU [nome] (corrigido às {H}; às 05:34 eu  ...` |
+| 05:49:02 | Bash |  | `cd /home/ronald/saas-hasner; cut -c1-1200 logs/HAIKU-OPERADOR-FAZ/teto_u2/r.md` |
+| 05:48:36 | Bash |  | `cd /home/ronald/saas-hasner; for c in saas_ui saas_core; do echo "$c 5xx: $(docker logs --since 12m $c 2>&1 \| grep -cE '" 5[0-9][0-9] ') erros: $(docker logs --since 12m $c 2>&1 \| grep -c Traceback)"; done; cat logs/ESMERIL-V2/suite_img6/partes.txt; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindep ...` |
 | 05:43:28 | Bash |  | `cd /home/ronald/saas-hasner; H=logs/HAIKU-OPERADOR-FAZ; D=$H/teto_u2; mkdir $D; cp $H/porque_u1/x_1_pedidos_errados.txt $D/; cp $H/porque_u1/r.md $D/x_2_por_causa.md; cp $H/verif_u1/r.md $D/x_3_sete_pontos.md; cp $H/verif_u1/x_3_aval.txt $D/x_4_aval.txt; cp $H/porque_u1/x_5_contra_a_versao_de_30_12.patch $D/x_5_contra_a_versao_de_30_12.patch cat > $D/q.md <<'E' # Cabe em 25 linhas de produto e 50  ...` |
 | 05:43:03 | Bash |  | `cd /home/ronald/saas-hasner; grep -n "andável\\|andavel\\|PUXADA\\|PUXA \\|vaga livre\\|vaga ociosa" app/docs/RELATO.md app/docs/PROMPTS.md \| cut -c1-420 \| grep -E "0[0-9]:\|1[0-9]:\|2[0-9]:" \| tail -16; python3 - <<'E' import sys,re; sys.path.insert(0,'bin'); sys.dont_write_bytecode=True import hook_stop_fila1 as h t=h._backlog_texto(); d=h._despachaveis(t); print(len(d)); L={m.group(1):l for  ...` |
 | 05:42:54 | Bash |  | `cd /home/ronald/saas-hasner; head -5 logs/RESOLVER-F1/PROXIMO.md \| cut -c1-500; head -4 logs/REGISTRO-LIMPO/PROXIMO.md \| cut -c1-400; cat logs/ESMERIL-V2/suite_img6/partes.txt; python3 bin/rc_sem_colher.py; date +%H:%M:%S` |
