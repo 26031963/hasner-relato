@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 31/12/2026 22:17:39.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (12.0 MB). Acoes na janela: **358**.
+**Medido em 31/12/2026 22:22:44.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (12.1 MB). Acoes na janela: **359**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 22:17:59 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +%H:%M:%S; cat ...` |
 | 22:17:11 | Bash |  | `cd /home/ronald/saas-hasner; docker logs e15f7ed70761 2>&1 \| grep -acE "^(FAIL\|ERROR):"; timeout 60 docker stop -t 15 e15f7ed70761; sleep 6; cat logs/ESMERIL-V2/suite_img4/r.rc; bin/trava_teste.sh --quem; ps -o pid,args -p 3776456,583676 \| tail -n +2 \| cut -c1-120 N=logs/ESMERIL-V2/suite_img5; mkdir -p $N; sed -e 's\|suite_img4\|suite_img5\|g' -e 's\|H=logs/CENTRAL-DE-ACAO-LISTA-F5/c69/pouso3/ ...` |
 | 22:16:58 | Bash |  | `cd /home/ronald/saas-hasner; O=logs/ESMERIL-V2/suite_img4; cat logs/ESMERIL-V2/suite_img/lanca.sh \| cut -c1-300 \| head -30; ps -o pid,ppid,etimes,args -p 3776456,583676,583735 \| cut -c1-170; docker ps --filter name=vigorous_jennings --format '{{.ID}} {{.Image}} {{.CreatedAt}}'` |
 | 22:16:47 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/ESMERIL-V2/suite_img4; cat $D/arma.sh $D/cabecalho.txt $D/juncao.txt; grep -n "suite_img4\\|suite_img" app/docs/RELATO.md logs/ESMERIL-V2/PROXIMO.md \| cut -c1-500 \| head -12; pgrep -af "suite_img" \| cut -c1-200; bin/trava_teste.sh --quem; docker logs vigorous_jennings 2>&1 \| tr -cd 'FE\n' \| grep -c "^[FE]*$" ; docker logs vigorous_jennings 2>&1 \| grep -aE  ...` |
