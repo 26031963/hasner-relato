@@ -1,7 +1,155 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 02:48** · publicado em **01/01/2027 02:48** (UTC-3)
+> Ultima resposta processada: **01/01/2027 02:55** · publicado em **01/01/2027 02:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 02:55 · sessao 1498f2fbc977 · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED, mutantes e suíte | onde: app/ponto/calculador/lavratura_dia.py:57
+
+### Entrega
+
+- **U-1:** excedentes conhecidos de 40 e 60 minutos passam a constar na causa da identidade. `app/ponto/calculador/lavratura_dia.py:95`
+- **U-2:** trabalho financeiro indeterminado permanece em dúvida quando a pausa devida é positiva. `app/ponto/calculador/lavratura_dia.py:57`
+- **U-3:** folga trabalhada conserva a pontualidade julgada. `app/ponto/calculador/lavratura_dia.py:82`
+- **U-4:** quatro casos novos na tabela existente, com os gabaritos anteriores preservados por comparação estática. `app/ponto/tests/test_v3_lavratura_dia.py:67`
+
+### Contas refeitas à mão
+
+| Caso | Conta em minutos | Gabarito |
+|---|---|---|
+| HE recusada | 240 + 280 = 520; 520 − 480 = 40 | Extra e descoberto zero, causa de 40. `test_v3_lavratura_dia.py:75` |
+| Pausa indenizável | 9 × 60 = 540; 540 − 480 − 60 = 0 | Extra zero, devolução 60, causa de 60. `test_v3_lavratura_dia.py:76` |
+| Folga incerta | 240 + 300 = 540; previsto zero | Atraso, antecipada e extra em dúvida. `test_v3_lavratura_dia.py:81` |
+| Justificativa aprovada | 7 × 60 = 420; realizado 420 − 60 = 360 | Trabalho conhecido 420; trabalho financeiro, abono e descoberto em dúvida. `test_v3_lavratura_dia.py:83` |
+
+### Teto
+
+Resultado de `git diff --numstat 450bfc0e95b13c34cb177c90cb35ad75b7627a43`.
+
+| Categoria | Total | Teto |
+|---|---:|---:|
+| Produto | 200 | 200 |
+| Teste | 189 | 189 | [nao verificado]
+
+A volta troca seis linhas de produto e 24 de teste, com saldo zero em ambos. Os dois arquivos modificados são `lavratura_dia.py:1` e `test_v3_lavratura_dia.py:1`. Todos os três acertos couberam. [nao verificado]
+
+### Conferências deslocadas
+
+- Identidade, extra, crédito, realizado, falta descoberta, intrajornada e causas passaram para as colunas `detalhes` e `causas`. `test_v3_lavratura_dia.py:99`
+- B11 consolidado com 470 trabalhados, dez tolerados, extra e crédito zero. `test_v3_lavratura_dia.py:72`
+- Os gabaritos das duas igualdades de B12–B17 foram reunidos. `test_v3_lavratura_dia.py:130`
+
+### Três defeitos para plantar
+
+**1. U-1 — apagar estas duas linhas** em `lavratura_dia.py:96`.
+
+```python
+if None not in (residuo, extra, atraso, antecipada) and residuo < tolerado:
+    causas.append(f'identidade do previsto não fecha: {tolerado-residuo:g} min excedentes após HE e tolerância')
+```
+
+RED esperado nos subtestes `S1 recusada` e `S1 B15 F7`, pela ausência das causas de 40 e 60 minutos. `test_v3_lavratura_dia.py:75` [nao verificado]
+
+**2. U-2 — trocar** `lavratura_dia.py:57`.
+
+```python
+if trabalho is None and p and n and intra and intra.devido == 0 and n.nao_decide.get('trabalho_min') == ('pausa sem julgamento',):
+    trabalho = p.trabalho if p.causa in (None, 'ausência integral', 'folga sem previsto') else None
+```
+
+Por
+
+```python
+if trabalho is None and p and p.causa in (None, 'ausência integral', 'folga sem previsto'):
+    trabalho = p.trabalho
+```
+
+RED esperado no subteste `S6`, por publicar trabalho 420 e abono 60. `test_v3_lavratura_dia.py:83` [nao verificado]
+
+**3. U-3 — trocar** `lavratura_dia.py:82`.
+
+```python
+atraso, antecipada = (0, 0) if decidido and not (c.trabalha is False and p) else (p.atraso, p.antecipada) if p else (None, None)
+```
+
+Por
+
+```python
+atraso, antecipada = (0, 0) if decidido else (p.atraso, p.antecipada) if p else (None, None)
+```
+
+RED esperado no subteste `folga incerta`, por publicar zero nas duas pontas. `test_v3_lavratura_dia.py:81` [nao verificado]
+
+### Prova pendente
+
+Sintaxe Python e `git diff --check` conferidos. Os testes foram escritos antes da cura. RED executado, mutantes, lint, suíte, consultas e igualdade efetiva do dinheiro seguem [nao verificado]. [nao verificado]
+
+Houve uma consulta adicional à assinatura do cenário e ao B15 da fatia 7 para reproduzir sua entrada. `test_v3_noturno_dos_julgados.py:26`, `test_v3_noturno_dos_julgados.py:101`.
+
+Diff entregue na cópia, sem commit. [nao verificado]
+
+**PERGUNTAS DE LEI: 0.**
+
+## 01/01 02:54 · sessao 22d2ce520275 · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 10 | proximo: guardar a fatia 8 com AVISO | onde: app/ponto/calculador/he_diaria.py:132
+
+**1. Casos refeitos à mão**
+
+- **a1 — Conforme.** Previsto 360, real 365, devido 55, devolução zero. Cinco minutos tolerados, pendência zero. Autorizando com ajuste expressamente negado, a supressão de 5 também fica tolerada. `he_diaria.py:126-135`, `intrajornada.py:96`.
+- **a2 — Conforme.** Previsto 300, real 390, devido 30 nas duas hipóteses, devolução zero, pendência 90. `he_diaria.py:126-137`, `intrajornada.py:36-38`.
+- **b — Conforme nos números pedidos.** Folga abonada com real 390, desconto zero, teto zero e causa `ausência integral`. B14 abonado recupera os tetos 60, 89 e 70. `pontualidade.py:137-138,168`, `test_o280_bateria_da_lei.py:6956`.
+- Caso próprio com ajuste comprovado, escala 08–14, pausa 30, saída 15h. Janela ativa, base 330, real 390, devido 30, pendência 60. Conforme. `he_diaria.py:126-137`.
+- Mesmo caso sem ajuste. Autorizando, devido 60, devolução 30, HE30. Antes da decisão, pendência indeterminada. Conforme. `intrajornada.py:48-59,96-97`, `he_diaria.py:134`.
+
+**2. Bloqueio 1 — A tolerância ainda diverge entre as hipóteses**
+
+- Escala 08–14:30, pausa 30, saída 14:35, CCT de 30 minutos e ajuste individual desconhecido. Base 360, real 365. Sem decisão, devolução zero e HE zero pela tolerância. `he_diaria.py:126-133`.
+- Autorizando, o piso sobe para 60 e o ajuste desconhecido deixa a devolução indeterminada. A HE também passa a `None`. Entretanto, com ajuste a HE seria zero pela tolerância e sem ajuste seria zero pela devolução de 30. As duas hipóteses legais dão zero. `intrajornada.py:39-44`, `he_diaria.py:132-139`.
+- A devolução adicional reduz ou mantém a HE com as demais medidas fixas. A frase do comentário não garante a equivalência quando a própria devolução passa a indeterminada. A indenização também pode mudar, de zero para 30 nesse exemplo. `he_diaria.py:126-139`, `intrajornada.py:96-97`.
+
+**3. `devido_com_he`**
+
+- A fórmula do devido e a leitura do ajuste são compartilhadas. Os dois pisos correspondem às duas bases de trabalho. `intrajornada.py:28-38`.
+- Com ajuste desconhecido, `devido_com_he` pode trazer 60 quando a intrajornada autorizada responderia `None`. É um limite conservador, cuja condição precisa ser distinguida de um devido decidido. `intrajornada.py:36-44`.
+- Somar devidos e gozados pode esconder a supressão de uma jornada com a sobra de outra. Exemplo, parcelas com devido/gozado/potencial de 30/30/60 e 60/90/60. A comparação agregada perde a primeira dúvida. A chamada efetiva usa cada parcela separadamente. `intrajornada.py:101`, `noturno.py:91-94`.
+- Parcela com `devido_com_he=None` deixa a soma indeterminada. Parcela com ajuste desconhecido pode escapar dessa condição. `intrajornada.py:38-44,101`.
+
+**4. As três guardas do W-3**
+
+- Turno aberto abonado. Descontos e total zero, teto e tolerância `None`, causa dupla. `pontualidade.py:117-120`.
+- Dia misto abonado sem classificação por jornada. Mesma resposta, com a causa da classificação indisponível. `pontualidade.py:129-132`.
+- Dia abonado sem ocupação julgada dos marcos (T8). Mesma resposta, com a causa dos marcos. `pontualidade.py:143-146`.
+- As três condições e seus retornos permanecem iguais aos da volta guardada. `x_1_volta.patch`, `pontualidade.py:117-146`.
+
+**5. Bloqueio 2 — Equivalência do abono fora das guardas**
+
+- Causa, teto, atraso, antecipada, total e crédito restaurados. Real e trabalho preservados para os mesmos insumos. Folga abonada conforme. `x_7_fatia_5_no_ar.txt:16-38`, `pontualidade.py:94-97,137-138,166-170`.
+- Dia misto classificado B14 abonado. Real 1.050, previsto 660, teto zero e desconto zero nas duas versões. Porém, os brutos passam de `(0,0)` para `(30,0)`. Variações e tolerância também mudam. `test_v3_he_diaria_dos_julgados.py:124-132`, `pontualidade.py:147-170`.
+- Contraexemplo com repercussão na fatia 7. Escala 22–06, pausa 02–03, retorno batido 03:05, abono inteiro. A fatia 5 entregava tolerância `None`, deixando trabalho e noturno em dúvida. Agora entrega tolerância verdadeira, valora o retorno às 03h e publica trabalho e noturno de 420 minutos, com prorrogação. Mudança fora das três guardas. `x_7_fatia_5_no_ar.txt:19,36-38`, `noturno.py:67-74`.
+- Equivalência integral das demais respostas das fatias 5, 6 e 7 [nao verificado].
+
+**6. Testes, teto e porta** [nao verificado]
+
+- Y2 e Y3 falhavam na BASE pela guarda prematura e pelo piso bruto. Y5 falhava pela causa da folga e pela dedução da duração no teto. Gabaritos literais, cadastro, células, batidas e abono pela carga real. Ajuste individual fornecido manualmente ao `CadastroJornada`. Falta o caso autorizando com ajuste desconhecido. `test_o280_bateria_da_lei.py:4542-4575,6956`.
+- Quatro curas verdes, 26 defeitos anteriores e cinco novos mordidos pelos testes indicados. RED anterior à implementação e reexecução independente [nao verificado]. `x_6_placar.txt:1-35`. [nao verificado]
+- Teto pelo patch inteiro. Produto **269/275** (152+24+41+9+42+1), testes **258/258** (1+40+22+161+7+27). Conferência independente por Git [nao verificado]. [nao verificado]
+- O patch respeita os proibidos quanto ao v2, fechamento, espelho, folha, migrations e fatias posteriores. A porta continua no comando de comparação. `x_2_fatia.patch`, `diff_calculador.py:90-97`. Dinheiro e competência gravada [nao verificado].
+- Feriado com decisões opostas. Nenhuma porta de produto encontrada. Restrição por pessoa/data, leitura única por dia e distribuição da mesma decisão aos blocos. `app/ponto/models.py:1414`, `dia_e_pares.py:90-92`, `pausa_janela.py:59,130`.
+
+**Fila preservada**
+
+1. Primeira chamada da janela noturna, n03. `noturno.py:32`.
+2. Folga incerta, intermitente e folga-feriado. `he_diaria.py:79-102`.
+3. Cadastro do degrau e dobra no 12x36. `app/docs/BACKLOG.md:1056,3468`.
+4. Compensação e HE semanal. `he_diaria.py:127`.
+5. Abono sobre parte fechada de jornada aberta. `app/docs/BACKLOG.md:1787`.
+6. Competência e trabalho órfão. `app/ponto/services/fechamento.py:1022`.
+7. Entrada 04:55 e prorrogação. `noturno.py:23`.
+8. Valoração da volta da pausa, W-0. `noturno.py:67-71`.
+9. Pendência por medida legal da ponta ou devolução indeterminável. `he_diaria.py:130-139`.
+10. Feriado com jornadas de decisões opostas. `noturno.py:78-88`.
 
 ## 01/01 02:48 · sessao 509917534b1e · O280 · leitura · origem=Code
 
@@ -1386,179 +1534,4 @@ Os nove defeitos restantes da volta 1 também foram exercitados pontualmente. Oi
 
 **PERGUNTAS DE LEI: 0.**
 
-## 01/01 01:02 · sessao 7d2f0d40595c · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
-
-RESUMO: verde | B — reduzir a guarda aos achados demonstráveis | proximo: volta 2 limitada | onde: app/core/juizes.py:2203
-
-**1. MESMA CLASSE? Sim.**
-
-- 24/12: “Quatro pares inscritos no limite têm caminho de produção.” (`x_2_laudo_de_24_12.md:3`, anexo).
-- Hoje: “Abrir → `_match_marcos` tem caminho real” e “Reconciliar → `_match_marcos` tem o mesmo caminho real”. (`x_1_laudo_de_hoje.md:24-27`, anexo).
-- São seis ocorrências da mesma classe. O registro omite uma composição alcançável pelo código. O gatilho do LAÇO está preenchido. `CLAUDE.md:222-227`.
-
-**2. A raiz**
-
-- O leitor encontra caminhos estáticos, independentemente dos argumentos que cortam sua execução. A lista transforma esse corte local numa afirmação sobre todos os caminhos possíveis. `gerar_diagrama.py:952-973`.
-- Declarar uma ligação permitida que nunca acontece produz um mapa inexato. Deixar uma ligação real no limite omite uma dependência e permite que a guarda silencie sobre ela. Ambos têm custo de manutenção, sem alterar diretamente o cálculo de produção. `gerar_diagrama.py:1027-1047`.
-
-**3. A lei permite promover todas? Não.**
-
-- O item (2.2) manda mudar de lista quando existe caminho de produção. O (2.3) conserva o ponto cego como limite conhecido. `app/docs/CORTES.md:4702-4703`.
-- O corte de 24/12 manda corrigir 11 declarações sem leitura real. Eram precisamente caminhos cortados por argumento fixo. `app/docs/CORTES.md:1854`, `app/docs/RELATO.md:2770`.
-- O ADR autoriza composições entre determinadas camadas, com perguntas distintas e sem ciclo. Essa autorização não resolve a existência do caminho. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:19-38`.
-- Conferi os 34 pares contra as camadas: **32 permitidos** (16 de 2→2, 13 de 2→1, 3 de 1→1) e **2 proibidos** (1→2). `app/core/juizes.py:2135-2270`.
-- Proibida: `cobranca_orfa → periodos_do_dia`. `app/core/juizes.py:2136-2139`.
-- Proibida: `cobranca_orfa → _match_marcos`. `app/core/juizes.py:2176-2178`.
-- A promoção das 32 seria possível pela matriz e não criaria ciclo no grafo conferido. Falta autorização para declarar também os caminhos sabidamente cortados. `app/core/management/commands/gerar_diagrama.py:1027-1031`, `app/docs/CORTES.md:1854`.
-
-**4. B3**
-
-- Após corrigir B1 e B2, restam 30 limites permitidos e dois proibidos. A prova completa dos caminhos restantes está [nao verificado].
-- Registrar nos limites os sítios de chamada por arquivo, função, destino e multiplicidade. Preservar todas as ocorrências alcançáveis pelos auxiliares, usando a catraca existente. Hoje `setdefault` e `vistos` descartam essa distinção. `app/core/management/commands/gerar_diagrama.py:952-970`.
-- Uma chamada direta adicional da órfã a `periodos_do_dia` deve modificar essa contagem e ficar vermelha. A análise dos argumentos continua destinada ao ESMERIL-V2. `app/docs/CORTES.md:4703`.
-
-**5. B4 e B5**
-
-- B4: duas linhas para rejeitar qualquer dívida acrescentada, pois a lista inicial está vazia. `app/core/juizes.py:2273`, `app/core/management/commands/gerar_diagrama.py:1035`.
-- B5: obter a pergunta da composição efetivamente inscrita e incluir `mortas` e `duplas` na mensagem. Retirar o convite a acrescentar dívida histórica. `app/core/management/commands/gerar_diagrama.py:1050-1064`, `app/core/tests/test_piramide_dos_juizes.py:71`.
-
-**6. Cabe no teto?**
-
-Estimativa de adições mais remoções contra a peça guardada, ainda sem diff construído [nao verificado].
-
-| Conta | Código | Teste | [nao verificado]
-|---|---:|---:|
-| Volta 1, conforme anexo do construtor | 60 | 119 |
-| Retirar otimizações de compartilhamento de árvores e fontes | −21 | −40 |
-| B3, B4, B5 e expectativas de B1/B2 | +20 | +29 |
-| **Total estimado da peça** | **59/60** | **108/120** |
-
-- Código recuperável em `app/core/management/commands/gerar_diagrama.py:630-659,683-694,852,903,1128,1143`.
-- Teste recuperável em `app/core/tests/test_piramide_dos_juizes.py:40-56,152,180,254,275-276,320-330,365,381-385,410`. Preservar os selos guardados e a poda de ciclos.
-- O tempo depois dessa retirada permanece [nao verificado]. O limite continua sendo 60 segundos tanto na pista quanto na VM. `app/docs/CORTES.md:4705`.
-
-**7. Impacto e encaixe**
-
-Zero colaboradores, zero dias de apuração, zero minutos alterados diretamente. O aval caracteriza a P3 como prova de código. Cabe na própria guarda existente, com aviso para os limites ainda sem prova. `app/docs/CORTES.md:4693,4708`, `CLAUDE.md:270-274`. Ocorrências efetivas em produção [nao verificado].
-
-**8. DECIDIDO PELA LEI — opção B, contestável.**
-
-Na última volta, declarar B1/B2 com os caminhos demonstrados, corrigir B3/B4/B5 e conservar como limites conhecidos aqueles cuja execução permanece sem prova. Encaminhar essa incerteza ao ESMERIL-V2, conforme o corte vigente. `app/core/juizes.py:2203,2219`, `app/docs/CORTES.md:4702-4704`.
-
-O sentido das composições permanece o determinado pelo corte de 24/12. O teto estimado comporta a redução. RED, mutantes, suíte, bateria e tempo final [nao verificado]. [nao verificado]
-
-## 01/01 01:01 · sessao ce343dcb0089 · O280 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED-CERTO, mutantes e saldo da D-11 | onde: app/ponto/calculador/lavratura_dia.py:84
-
-O diff está na cópia sobre a BASE `450bfc0e95b13c34cb177c90cb35ad75b7627a43`.
-
-## 1. Entrega
-
-| Arquivo | Linhas acrescentadas |
-|---|---:|
-| `ponto/calculador/lavratura_dia.py` | 101 |
-| `ponto/calculador/pontualidade.py` | 45 |
-| `ponto/calculador/cadastro.py` | 2 |
-| `ponto/calculador/dia_e_pares.py` | 7 |
-| `ponto/management/commands/diff_calculador.py` | 19 |
-| **Produto** | **174/174** |
-| `ponto/tests/test_v3_lavratura_dia.py` | 146 |
-| `ponto/tests/test_o280_bateria_da_lei.py` | 10 |
-| `ponto/tests/test_s5b_porta_unica.py` | 7 |
-| `core/tests/test_medida_turno_do_par.py` | 2 |
-| **Testes** | **165/165** | [nao verificado]
-
-Todos os nove arquivos passaram pela leitura sintática AST. O `git diff --check` ficou limpo. As contagens do censo estático de pareadores e derivações do dia coincidiram com os registros existentes em `app/core/tests/test_medida_turno_do_par.py:140,258,313`.
-
-Suíte, execução dos RED, mutantes, impacto financeiro e produção [nao verificado]. [nao verificado]
-
-## 2. D-1 a D-12
-
-| Decisão | Entrega | Onde |
-|---|---|---|
-| D-1 | Universo diário pela vigência, incluindo dias sem turno. | `app/ponto/calculador/lavratura_dia.py:41,50` |
-| D-2 | Furo separado da falta, encerramento pelo juiz existente e saída de almoço sem retorno em dúvida. | `app/ponto/calculador/lavratura_dia.py:75,88` |
-| D-3 | Falta pelo previsto de cada dia. Suspensão incompatível com o catálogo recebe causa. | `app/ponto/calculador/lavratura_dia.py:59`; `app/ponto/calculador/pontualidade.py:60,64` |
-| D-4 | Cobertura vencedora e parcelas descontáveis pela autoridade da folha. | `app/ponto/calculador/pontualidade.py:36,60` |
-| D-5 | Abono integral limitado ao saldo. Ausências sem aprovação permanecem como pendências. | `app/ponto/calculador/lavratura_dia.py:58,71`; `app/ponto/calculador/pontualidade.py:35,53` |
-| D-6 | Complemento da justificativa pelo trabalho financeiro. Realizado factual separado. Trabalho indeterminado conserva complemento indeterminado. | `app/ponto/calculador/lavratura_dia.py:50,58,71` |
-| D-7 | Transporte das pontas líquidas da fatia 5. | `app/ponto/calculador/lavratura_dia.py:79` |
-| D-8 | Parcial limitada à ponta coberta ou à jornada exigível sem batidas. | `app/ponto/calculador/lavratura_dia.py:63,65` |
-| D-9 | Atribuição à jornada, inclusive na borda da competência. Crédito disputado conserva identificação e minutos com destino indeterminado. | `app/ponto/calculador/lavratura_dia.py:16,30`; `app/ponto/management/commands/diff_calculador.py:82` |
-| D-10 | Extra zero sem trabalho. Rubricas julgadas e causas preservadas na resposta diária. | `app/ponto/calculador/lavratura_dia.py:93,100` |
-| D-11 | Resposta diária composta, falta descoberta e causas. Ressalva da identidade aritmética abaixo. | `app/ponto/calculador/lavratura_dia.py:94,100` |
-| D-12 | Carga administrativa em lote, horizonte compartilhado e uma linha por dia no ramo exclusivo. | `app/ponto/calculador/pontualidade.py:22,47`; `app/ponto/management/commands/diff_calculador.py:74,101` |
-
-### Pontos em dúvida
-
-- **D-11, ressalva aritmética.** B11 estabelece trabalho de 470 minutos, previsto de 480 e descontos zero. A resposta conserva 10 minutos em `tolerado`, com causa explícita. A identidade literal da D-11, sem essa parcela, fica com diferença de 10 minutos. `app/ponto/calculador/lavratura_dia.py:84,89`; `app/ponto/tests/test_v3_lavratura_dia.py:97,112`.
-- **D-10.** Folga trabalhada cuja certeza dependeria de novo pareamento conserva a classificação indeterminada na apuração com horizonte. `app/ponto/calculador/dia_e_pares.py:107`.
-- Extra semanal e reflexo recebem a causa `hora extra do dia ainda não definitiva`. `app/ponto/calculador/lavratura_dia.py:100`.
-- Crédito disputado entre duas jornadas permanece com destino indeterminado e encaminhamento ao DP. `app/ponto/calculador/lavratura_dia.py:30,69`.
-
-## 3. RED-CERTO
-
-Na BASE, o ramo DIFF termina nas rubricas da fatia 7, sem a composição diária. Cada cenário novo exige expressamente a existência da lavratura em `app/ponto/tests/test_v3_lavratura_dia.py:31`.
-
-A execução do vermelho pelo motivo certo permanece [nao verificado].
-
-Referências abaixo relativas a `app/ponto/tests/test_v3_lavratura_dia.py`.
-
-| RED | Gabarito escrito e regra ausente na BASE | Linha |
-|---|---|---:|
-| B01 | Falta 480, realizado zero, falta descoberta. | 55 |
-| B02 | Falta zero, descoberto 480, furo. | 56 |
-| B03 | Abono vencedor 480, falta zero. | 57 |
-| B04 | Trabalho 360, abono 120. | 77 |
-| B05 | Atestado aguardando documento, abono zero. | 58 |
-| B06 | Férias, abono 480. | 59 |
-| B07 | Suspensão, falta 480. | 60 |
-| B08 | Folga cedida zero e jornada assumida 480. | 88 |
-| B09 | Justificativa completa 120 com 360; pendente e trabalho desconhecido também cobertos. | 78 |
-| B10 | Pendência ou rejeição, falta e abono zero, saldo em dúvida. | 61 |
-| B11 | Realizado 470, descontos zero, tolerados 10. | 97 |
-| B12 | Crédito 3, atraso líquido 3. | 98 |
-| B13 | Atraso 5, antecipada 2. | 99 |
-| B14 | Abono 60, atraso 30, antecipada zero. | 100 |
-| B15 | Abono 60, descoberto 420, pontas indeterminadas. | 101 |
-| B16 | Crédito 180 na jornada que cruza meia-noite. | 102 |
-| B17 | Crédito 120 na competência da jornada, antecipada 240, inclusive disputa de destinos. | 103,121 |
-| B18 | Falta 480/240 e, com cobertura posterior, 480/0. | 129 |
-| B19 | Faltas 480/0/480, abono 480 no segundo dia. | 133 |
-| B20 | Realizado 420, trabalho 360, complemento 120. | 81 |
-
-A semana de origem está escrita em `app/ponto/tests/test_v3_lavratura_dia.py:137,143`.
-
-As propriedades de repetição, ordem e composição sem consultas estão escritas em `app/ponto/tests/test_v3_lavratura_dia.py:40,49,113,136`. Os selos de carga para uma e 30 pessoas estão em `app/ponto/tests/test_o280_bateria_da_lei.py:6615,6634`.
-
-## 4. Dez defeitos para plantar
-
-Mutantes descritos para execução pelo Code. Mordida efetiva [nao verificado].
-
-| Nº | Arquivo e trecho literal | Troca proposta | RED que deve cair |
-|---:|---|---|---|
-| 1 | `lavratura_dia.py:41` — `for dia, c in sorted(cadastros_por_dia.items()):` | Acrescentar `if dia not in pontualidade: continue`. | B01, B03, B08, B15 |
-| 2 | `lavratura_dia.py:59` — `falta = previsto if dia in fatos.faltas else 0` | `falta = previsto if not tem_marcas else 0` | B02 |
-| 3 | `pontualidade.py:35,55` — filtros `a.status == 'aprovada'` e `j.status == 'aprovada'` | Retirar ambos os filtros de aprovação. | B05, B10 |
-| 4 | `lavratura_dia.py:71` — `abono = saldo if integral else abono` | `abono = previsto if integral else abono` | B04, B09, B20 |
-| 5 | `lavratura_dia.py:79` — consumo de `(p.atraso, p.antecipada)` | Após o consumo, aplicar `atraso = max(0, atraso - (credito or 0)) if atraso is not None else None`. | B12, B14 |
-| 6 | `pontualidade.py:59,60,62` — `faltas = set()`, parcela `_` e `faltas.add(d)` | Usar `faltas = {}`, receber a parcela como `m` e guardar `faltas[d] = m`. Em `lavratura_dia.py:59`, usar `fatos.faltas.get(dia, 0)`. | B18, 360/360 indevidos |
-| 7 | `lavratura_dia.py:75` — chamada de `_dia_encerrado_motivo_puro(...)` | Substituir por `encerramento = None`. | B02, verificação às 16:59 |
-| 8 | `pontualidade.py:166` — `tolerada = max(magnitudes, default=0) <= tm and sum(magnitudes) <= td` | Retirar `and sum(magnitudes) <= td`. | B13 |
-| 9 | `lavratura_dia.py:27` — `por_dia[destinos[0]].append(a)` | `por_dia[a.data].append(a)` | B17 |
-| 10 | `dia_e_pares.py:80` — `batidas_apuraveis(None, fim=agora)` | `batidas_apuraveis(None)` | `test_carga_lote_um_e_trinta`, recorte às 12h |
-
-## 5. Porta e autoridade
-
-- Origem da composição em `app/ponto/calculador/lavratura_dia.py:34`.
-- Juízes consumidos em `app/ponto/turnos.py:704,2208,3035` e `app/folha/export.py:149`.
-- Porta de produto em `app/ponto/management/commands/diff_calculador.py:99`.
-- Selos em `app/ponto/tests/test_s5b_porta_unica.py:66,82` e `app/core/tests/test_medida_turno_do_par.py:647`.
-- Juízes novos: zero, na comparação estática de composição registrada em `app/core/tests/test_medida_turno_do_par.py:142`.
-
-**Entrega dentro dos dois tetos.** Certificação dos testes, aprovação do verificador e igualdade do dinheiro pago [nao verificado]. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_2754 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2756 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
