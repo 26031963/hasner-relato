@@ -1,7 +1,107 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 13:38** · publicado em **01/01/2027 13:38** (UTC-3)
+> Ultima resposta processada: **01/01/2027 13:39** · publicado em **01/01/2027 13:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 13:39 · sessao 2b61037525a4 · ENTRADA-LOTE25-0101 · leitura · origem=Code
+
+RESUMO: achado | proximo: nenhuma | onde: app/docs/BACKLOG.md:2242
+
+O anexo foi lido pelo texto do pedido. A identidade do hash da cópia está [nao verificado].
+
+**Régua aplicada:** menos de 10 colaboradores, sem dinheiro errado exportado, encaminha para saída simples. Toda obra exige teto. Motor, dados de escala/vínculo e gravado exportado exigem `!`. (CLAUDE.md:193-196,255-283). [nao verificado]
+
+**Sondas:** para cada consulta abaixo, separar as competências `(12,2026)` e `(1,2027)` pela `competencia_do_fato(colaborador,dia)`. Contar colaboradores distintos e pares distintos `(colaborador_id,dia)`. Janeiro somente até a data observada. (app/ponto/services/fechamento.py:2015-2023).
+
+### Leitura dos itens
+
+**915 — ANEXO-ORFAO.** FECHADA em 17/12, mas o risco permanece. Exemplo hipotético em 01/01 às 08h, um anexo e uma exceção SQL: pode sobrar arquivo após o rollback. O correto é preservar a consistência do ato e do anexo. Caso real [nao verificado]. (app/ponto/services/ausencia.py:372-389,1573-1604; app/ponto/signals.py:97-114,179-189).
+
+Medida: zero falhas do cartório vindas de ausência desde 04/11, conferidas em 17/12. Sonda mínima: procurar `best-effort falhou`, operação `julgar_celula`, `ausencia_id`, cruzar com `Ausencia.objects.filter(pk__in=ids).values_list('colaborador_id','data','data_fim')`. O erro engolido não possui registro próprio no banco. Contagem exata atual [nao medido]. Aviso existente, teto zero. (app/docs/BACKLOG.md:915; app/core/observ.py:73-91).
+
+**918 — ORDEM-GLOBAL-CONTADORPAUTA.** Absorvida pela MAPA-TRAVAS. Ordem Colaborador → Disputa → Chamado → Pergunta, seguida de contador e âncoras na porta de fechamento. Em 20/12 às 18:31, DIFF dos contadores 0/0. Inversão efetiva [nao verificado]. (app/chamados/models.py:3264-3364; app/chamados/services/fecho_runtime.py:95-185; app/docs/BACKLOG.md:2242).
+
+Sonda mínima: deadlocks registrados com identificação da transação e do dia. `ContadorPauta` agrega departamento/usuário e não tem pessoa/dia. O universo de pautas pode ser consultado por `Pauta.objects.filter(ancora_tipo='dia').values_list('ancora_id',flat=True)`, sem atribuir-lhe falhas. O corte MAPA-TRAVAS-ABRE-V2 autorizou leitura até entrega do mapa, com nova palavra para lei de ordem. Entrada já encerrada. Teto zero. (app/pautas/models.py:67-104,143-170; app/docs/CORTES.md:1192-1194).
+
+**919 — REVERTER-AFASTADO.** Parcialmente corrigida. A escrita já trava o colaborador, mas não repergunta o afastamento. Hipótese de 01/01 às 06:16: um INSS lançado entre seleção e gravação pode terminar com situação `ativo`, quando deveria permanecer `afastado`. Caso real [nao verificado]. (app/ponto/management/commands/reverter_situacao_afastado.py:61-74; app/colaboradores/services/colaborador.py:55-105,126-136; app/config/crons.py:515).
+
+Medida de 17/12: zero pessoas. Sonda do universo atual: `{(c.pk,d) for d in dias_da_competencia for c in quem_ja_voltou(d)}`, respeitando a janela da empresa. Para atos consumados, `LogAuditoria.objects.filter(modelo='Colaborador',acao='reverter_situacao_afastado')`, confrontando o juiz de afastamento no dia do ato. A corrida histórica permanece [nao verificado]. Vigia existente. Juiz registrado na PIRAMIDE, arquivo `app/core/juizes.py:481-494`. Teto zero. (app/docs/BACKLOG.md:919; app/ponto/services/afastado_avisa.py:111-130).
+
+**920 — LOTE7. Decidir e rejeitar ausências de férias.** Risco ainda presente nos dois atos. Hipótese de 01/01 às 09h, uma decisão com erro SQL do cartório: rollback ou recusa genérica quando o ato deveria salvar com aviso do cartório. (app/ponto/services/ausencia.py:1262-1264,1338-1376,1756-1804; app/core/observ.py:73-91).
+
+Mesma medida e sonda de 915. Zero falhas conhecidas até 17/12 e aviso existente. O fluxo também passa pelo arquivo do livro dos toques, `app/ponto/views.py:2826-2881`. Reabertura somente com ocorrência comprovada. Teto zero. (app/docs/BACKLOG.md:920).
+
+**966 — JUSTIFICATIVA-ADMIN.** Pousada em 16/12 às 19:23. Hoje o Admin é somente leitura. O teste de 07/10 demonstra recusa HTTP 403 de aprovação direta. A porta legítima aprova, invalida e encerra a origem. (app/ponto/admin.py:18-22; app/core/admin.py:66-88; app/core/tests/test_admin_so_leitura.py:167-218; app/ponto/services/justificativa.py:443-470).
+
+Medida de 13/12 às 22:57: zero efeitos atribuíveis ao Admin, 392 aprovações sem procedência. Sonda de candidatas: `Justificativa.objects.filter(status='aprovada').values_list('pk','colaborador_id','data_turno')`, confrontada com `LogAuditoria` de aprovação. Ausência de trilha não identifica o Admin, pois existe aprovação em lote. Contagem atribuível atual [nao verificado]. (app/docs/BACKLOG.md:966; app/ponto/models.py:141-167; app/ponto/views.py:1807-1860).
+
+- **F1:** `aprovada_por` ainda usa `SET_NULL`. Sonda: `Justificativa.objects.filter(status='aprovada',aprovada_por__isnull=True).values_list('colaborador_id','data_turno')`. Não distingue exclusão de legado. Caso real, data e horário [nao verificado]. Eventual alteração da FK exigiria migration e `!`. (app/ponto/models.py:165-168; app/docs/LEIS.md:65).
+- **F2:** teste agora isola a recarga do módulo PDF. Caso de teste de 08/09, entrada 22h, saída 02h. Intermitência atual [nao verificado]. (app/ponto/tests/test_retratada_um_jeito.py:236-249).
+- **F3:** comentário antigo, sem efeito executável. Sonda de produção inaplicável. Teto zero para os três. Nova fatia do ESMERIL exige palavra do Ronald. (app/ponto/admin.py:5-22; app/docs/CORTES.md:3751).
+
+**962 — TRAVA-COLAB-X-DISPUTA.** Já faz certo. Hipótese original de 28/10 às 22h, duas transações em ordem inversa, não reproduzida. Hoje `_retratar` obtém a ordem antes do ato. A emissão respeita Colaborador → Disputa → Chamado → Pergunta. Fechada em 17/12 às 11:45. (app/chamados/reconciliador.py:557-580; app/chamados/services/disputa_emissao.py:1107-1135; app/docs/BACKLOG.md:962).
+
+Sonda mínima: registros de deadlock ligados ao colaborador/dia. Os modelos não fornecem histórico de aquisição das travas. Impacto [nao medido]. Teto zero.
+
+**947 — FECHAR3.** Os três pontos ficam assim, pela lei do sobrevivente mais novo (app/docs/CORTES.md:848):
+
+- **Sobrevivente:** teste de 15/10, 08h–17h, dois chamados. O antigo fecha e o novo permanece. C8 seleciona o mais novo e o gate protege o próprio sobrevivente. (app/chamados/juizes.py:2494-2511; app/chamados/models.py:836-864; app/chamados/tests/test_fechar3_retorno_do_gate.py:96-142).
+- **Trilha antes do estado:** hoje o `atomic` abrange as guardas, a trilha e `_gravar_estado`. (app/chamados/models.py:706-710,736-751).
+- **Premissa sem dedup:** o código retorna antes de montar a trilha de dedup. Teste negativo específico [nao verificado]. (app/chamados/models.py:832-853).
+
+Sonda: `LogAuditoria.objects.filter(acao='fechamento_por_dedup',modelo='ChamadoColaborador')`. Comparar `valor_depois['sobrevivente']` com `objeto_id`, obter o colaborador pelo chamado e o dia por `valor_depois['dia']`. Confrontar a trilha com `estado_chamado`. Impacto [nao medido]. Compartilha juiz com PIRAMIDE e consumo no livro (`app/core/juizes.py:2632; app/api/views.py:803-804`). Fechada em 11/12. Teto zero. (app/docs/BACKLOG.md:947; app/core/models.py:349-375).
+
+**867 — AUSENCIA-EFEITO.** Os dois itens pousaram em 13/12 às 04:02. O teste de navegador cobre HTTP 422 sem recarga, HTTP 200 com erro e sucesso real 204. Tirar `!r.ok` perde a proteção do primeiro caso. Execução do mutante hoje [nao verificado]. (app/templates/ponto/ausencias.html:223-250; app/core/tests/test_smoke_clique_ausencia_efeito.py:210-249; app/docs/BACKLOG.md:867).
+
+Recusa HTTP e recarga do navegador não persistem no modelo `Ausencia`. Sonda mínima exige telemetria da requisição e do navegador. Impacto [nao medido]. Arquivo comum à PILULA: `app/templates/ponto/ausencias.html`. Corte TELA-SO-DEFEITO-SEGURA, até 03/01 às 21h, manda prova adicional para a própria dona. Teto zero. (app/ponto/models.py:752-780; app/docs/CORTES.md:4932-4940).
+
+**795 — BACKFILL-ATO-DO-DIA.** Ainda diverge: o comando planeja reabrir sem `agora`/`pendentes_app` e inclui `recusa:*` como reabertura. Pela L-129, pergunta com Responder pertence ao colaborador. Caso real com dia e horário [nao verificado]. (app/chamados/management/commands/backfill_fio_morto_e4b.py:85-117; app/docs/LEIS.md:151).
+
+Medidas: 14/12, 911 com Responder e 716 recusas. Em 17/12, dois colaboradores e dois dias em 164 na sombra, sem dinheiro. Saída existente: conferir lista manual DRY, opção `--competencia MM/AAAA`, sem `--aplicar`. (app/docs/BACKLOG.md:795; app/chamados/management/commands/backfill_fio_morto_e4b.py:355-379).
+
+Sonda: sobre `PerguntaDisputa.objects.filter(colaborador__empresa=e,data_evento__range=(ini,fim))`, comparar os IDs planejados por `ato_do_dia` com `consulta_do_app(c,agora=agora)['pendentes']` e `reabrir_credor_de_pergunta_viva(p,executar=False)`. Contar separadamente `reabriria` com Responder e `recusa:*` incluídas no plano. É censo atual por competência. Juiz comum à PIRAMIDE, `app/core/juizes.py:315`. Teto zero. (app/chamados/services/disputa_emissao.py:2113-2171; app/chamados/models.py:3051-3076).
+
+**916 — RELEITURA-VINCULAR.** A porta atual faz rollback e relê o banco no `except`. A prova existente ainda permite um mutante que restaure o valor antigo em memória. Caso real e execução do mutante [nao verificado]. (app/colaboradores/views.py:435-463; app/colaboradores/tests/test_lote3_c6_recusa_nada_gravado.py:211-265).
+
+`HistoricoVinculo` registra atos consumados, não a tentativa desfeita. A sonda mínima é teste adversarial da releitura. Arquivo comum à VINCULAR-UI: `app/colaboradores/views.py`. Sem dano demonstrado. Teto zero, eventual reforço apenas de teste. (app/colaboradores/models.py:550-587; app/docs/CORTES.md:4656-4676).
+
+**914 — S109-Z1.** Dois testes ainda postam em rota morta e passam pela recusa 404. A rota real está registrada e U9b já tem selo próprio. Caso de produção com data, horário e número [nao verificado]. (app/chamados/tests/test_chamados_views_s109.py:74-109; app/chamados/urls.py:20; app/chamados/tests/test_f6_u9b_ramo_inalcancavel.py:79-104).
+
+Sonda de candidatas: `PerguntaDisputa.objects.filter(materializada_em__isnull=False).values_list('colaborador_id','data_evento')`. Não conta tentativas HTTP. O corte COMPLEMENTO-1-CORTES-F2-F9-1611 manda registrar RED sem mordida fora do brief. Sem dano provado, fecha com referência ao selo existente. Teto zero. (app/chamados/models.py:3030-3076; app/docs/CORTES.md:933).
+
+**929 — TENTATIVA-DO-ADMIN.** Em 27/10, col789: às 15:49, nove chamados, às 15:54, um, às 15:55, dois. O corte registra sete regenerações em 23 minutos e 14 chamados no conjunto maior. Hoje cada salvamento efetivo ainda rejulga. Isso atende à lei da célula diante de cadastro alterado. (app/docs/BACKLOG.md:929; app/docs/CORTES.md:817; app/colaboradores/services/vinculo.py:362-391; app/ponto/portas/celula.py:494-499,571-579).
+
+Sonda de candidatas: para cada colaborador, pares consecutivos `(t,a,b),(u,c,d)` de `janelas_de_regeneracao(id)` com `0 < u-t < 1h`. Consultar `ChamadoColaborador.objects.filter(colaborador_id=id,criado_em__gte=t,criado_em__lt=u)`. Contar os dias devolvidos por `dias_do_fato` no cruzamento das duas janelas. A atribuição causal exata é [nao verificado], pois o log guarda o intervalo pedido. (app/escala/services/regeneracao.py:37-69; app/chamados/models.py:52-81; app/chamados/juizes.py:197-256).
+
+Já existe prévia de furos. A prévia de cobranças exigiria proposta de tela, cruzando a VINCULAR-UI. A retenção exige nova lei, sem prazo de liberação escrito. Teto zero até palavra. Alteração de dados de vínculo exige `!`. (app/colaboradores/services/vinculo.py:183-193; app/docs/CORTES.md:817,4656-4676; CLAUDE.md:193-196).
+
+**Pergunta ao Ronald:** quer reter as cobranças de cada salvamento do vínculo até uma confirmação final do admin? (app/docs/CORTES.md:817).
+
+### Fecho
+
+| BACKLOG | Item | Saída | Motivo | Prova |
+|---|---|---|---|---|
+| 915 | Anexo órfão | FECHAR | Zero ocorrência conhecida, aviso existente | app/docs/BACKLOG.md:915 |
+| 918 | ContadorPauta | FECHAR | Absorvida pela MAPA, DIFF 0/0 | app/docs/BACKLOG.md:2242 |
+| 919 | Reverter afastado | FECHAR | Universo medido zero | app/docs/BACKLOG.md:919 |
+| 920 | Atomic das ausências | FECHAR | Risco conhecido sem dano medido | app/docs/BACKLOG.md:920 |
+| 966 | Admin | JA FAZ | Somente leitura | app/ponto/admin.py:18-22 |
+| 966 | F1 | FECHAR | Nulo não comprova perda de autoria | app/ponto/models.py:165-168 |
+| 966 | F2 | JA FAZ | Recarga isolada no teste | app/ponto/tests/test_retratada_um_jeito.py:236-249 |
+| 966 | F3 | FECHAR | Comentário sem efeito executável | app/ponto/admin.py:5-8 |
+| 962 | Ordem das travas | JA FAZ | Trava obtida antes do ato | app/chamados/reconciliador.py:557-580 |
+| 947 | Sobrevivente | JA FAZ | C8 preserva o mais novo | app/chamados/models.py:836-864 |
+| 947 | Atomic da trilha | JA FAZ | Estado e trilha na mesma transação | app/chamados/models.py:706-710 |
+| 947 | Teste negativo | FECHAR | Sem dano ou regressão demonstrada | app/chamados/models.py:832-853 |
+| 867 | 1 | JA FAZ | Recusa HTTP protegida | app/templates/ponto/ausencias.html:242 |
+| 867 | 2 | JA FAZ | Recusa coberta no navegador | app/core/tests/test_smoke_clique_ausencia_efeito.py:231-249 |
+| 795 | Backfill | FECHAR | Dois dias, saída manual existente | app/docs/BACKLOG.md:795 |
+| 916 | Releitura | FECHAR | Porta correta, dívida de teste | app/colaboradores/views.py:435-463 |
+| 914 | Rota morta | FECHAR | U9b tem selo próprio | app/chamados/tests/test_f6_u9b_ramo_inalcancavel.py:79-104 |
+| 929 | Prévia | FECHAR | Uma pessoa, frota sem medida | app/docs/BACKLOG.md:929 |
+| 929 | Reter emissão | ESPERA PALAVRA | Exige decisão de lei | app/docs/CORTES.md:817 |
+
+**Nenhuma obra independente abre.** Nenhum pedido de construtor cabe pela ENTRADA-DE-OBRA. (CLAUDE.md:255-283).
 
 ## 01/01 13:38 · sessao d0975bcd9243 · - · - · origem=Ronald (tmux)
 
@@ -607,13 +707,4 @@ O comando usa o relógio real na partida, fixa-o e consulta as batidas depois. U
 - A guarda mínima de encerramento pode conferir todos os timestamps de `t.batidas`. A saída integra essa coleção. `app/ponto/turnos.py:319–331,1095–1099,1165–1187,1552–1553`.
 - Reaproveitar os testes existentes de precisão e preservação de pares. `app/ponto/tests/test_v3_ajustes_semanais.py:41–46,129–135`. Execução e ocorrências reais [nao verificado].
 
-## 01/01 13:05 · sessao da0500c4e590 · - · - · origem=Ronald (tmux)
-
-- DP cria batida manual pela porta retroativa, com preservação de microssegundos e sem guarda de hora futura. `app/ponto/urls.py:45`, `app/ponto/views.py:3382–3414`, `app/ponto/services/justificativa.py:737–773`, `app/ponto/registro_batida.py:219–237`.
-- O formulário permite hora futura. O teste existente confirma criação manual, aprovação da justificativa e fechamento do chamado. `app/templates/ponto/materializar_saida_retroativa.html:37–55`, `app/ponto/tests/test_materializar_saida_caracterizacao.py:142–162`.
-- Regularização externa confirmada aceita data futura em HH:MM, cria ou corrige a marca. `app/chamados/views_regularizacao.py:87–134,196–221`, `app/chamados/services/regularizacao_ext.py:53–72,147–162,359–368`. É uma porta independente da justificativa para reproduzir (b).
-- Justificativa comum recebe ISO e aprovação preserva data/hora. `app/ponto/views.py:1643–1668`, `app/ponto/services/justificativa.py:157–177,385–432`. A regularização de retorno, por sua vez, recusa saída futura. `app/ponto/services/regularizacao.py:78–104`.
-- Django admin da Batida é somente leitura. `app/ponto/admin.py:11–15`, `app/core/admin.py:66–88`.
-- Nenhuma ocorrência real confirmada nos anexos. [nao verificado]
-
-_2933 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2934 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
