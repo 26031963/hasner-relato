@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 01/01/2027 04:22:10.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (39.1 MB). Acoes na janela: **994**.
+**Medido em 01/01/2027 04:27:32.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (39.1 MB). Acoes na janela: **996**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 04:24:43 | Bash |  | `cd /home/ronald/saas-hasner; B=logs/CENTRAL-DE-ACAO-LISTA-F5/c71/rodada_b; bash -n $B/pouso/lanca.sh && setsid -f nohup bash $B/pouso/lanca.sh > $B/pouso/setsid.out 2>&1 </dev/null; /usr/bin/sleep 1; cat $B/pouso/pouso.log; cat $B/topo.txt $B/cands.txt; git status --porcelain --untracked-files=no \| head; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r  ...` |
+| 04:24:37 | Bash |  | `cd /home/ronald/saas-hasner; B=logs/CENTRAL-DE-ACAO-LISTA-F5/c71/rodada_b; ls $B $B/pouso $B/akita; cat $B/akita/lanca.sh \| cut -c1-300; cut -c1-400 $B/pouso/lanca.sh; git diff --stat 3ba5e3c6b1 HEAD \| tail -1` |
 | 04:19:30 | Bash |  | `cd /home/ronald/.claude/projects/-home-ronald-saas-hasner/memory; cat > teste-novo-precisa-de-def-test.md <<'E' --- name: teste-novo-precisa-de-def-test description: teste escrito como apelido (test_x = outra_funcao) roda, mas o selo test_selo_nao_nasce_vazio.sh reprova a bateria de 48 min metadata: type: feedback --- Arquivo de teste novo precisa de um `def test_...` literal. `test_x = prova_y` n ...` |
 | 04:19:13 | Bash |  | `cd /home/ronald/saas-hasner; SP=/tmp/claude-1001/s/283555008708/scratchpad; H=logs/HAIKU-OPERADOR-FAZ; C=$H/construtor_u1; for f in intake_operador.py views_ia.py; do git show e0013bd9551c:app/core/$f > $SP/j1_$f; git diff --no-index --numstat $SP/j1_$f $SP/e/b/app/core/$f; done; grep -n "escala_ou\\|CODEX_OBRA" $C/lanca.sh \| head -2; setsid -f nohup bash $C/lanca.sh > $C/setsid.out 2>&1 </dev/nu ...` |
 | 04:19:05 | Bash |  | `cd /home/ronald/saas-hasner; SP=/tmp/claude-1001/s/283555008708/scratchpad; H=logs/HAIKU-OPERADOR-FAZ; E=$H/ensaio_u2; grep -a "C3 " $E/sonda.log \| cut -c1-260; C=$H/construtor_u1; mkdir $C && cp $SP/laco2.patch $C/x_1_trocas_ensaiadas.patch && sed 's/^+//' $SP/sonda2.patch \| sed 1,6d > $C/x_2_casos_ensaiados.py.txt; cp $H/laco_r1/r.md $C/x_3_laco.md; cp logs/avais/HAIKU-MORDE-ULTIMA-VOLTA-3112- ...` |
