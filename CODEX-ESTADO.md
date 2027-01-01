@@ -1,7 +1,61 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 18:40** · publicado em **01/01/2027 18:41** (UTC-3)
+> Ultima resposta processada: **01/01/2027 18:42** · publicado em **01/01/2027 18:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 18:42 · sessao af0a00fc9101 · AEJ-GERADOR · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão conferir contraexemplos e REDs | onde: app/ponto/livro_marcacao.py:52
+
+Troca literal aplicada aos quatro arquivos autorizados, sem commit. Sintaxe conferida. [nao verificado]
+
+**Decisões**
+
+| Decisão | Conferência por leitura |
+|---|---|
+| M-1 | Relógio monotônico adotado. `app/ponto/livro_marcacao.py:29,63` |
+| M-2 | Segundo pedido sequencial zera a marca. Concorrência ainda descoberta. `app/ponto/livro_marcacao.py:52` |
+| M-3 | Passe criado e consumido por DELETE. `app/ponto/livro_marcacao.py:56,67` |
+| M-4 | Marca zerada antes da tentativa de consumo. Ressalva concorrente. `app/ponto/livro_marcacao.py:64-69` |
+| M-5 | Demora integral medida na porta. `app/ponto/livro_marcacao.py:61,70` |
+| M-6 | Casos acrescentados e nomes do teste antigo fornecidos. `app/ponto/tests/test_livro_da_marcacao.py:197-223`, `app/ponto/tests/test_dia_batida_c1.py:107` |
+
+**Discordâncias**
+
+Ainda existem caminhos capazes de deixar confirmação sem linha.
+
+- Dois pedidos simultâneos podem ler a sessão sem marca e criar passes distintos. A confirmação do segundo pode consumir seu passe. `app/ponto/livro_marcacao.py:52-56`.
+- Se duas confirmações carregarem a mesma sessão e a primeira falhar no DELETE, a segunda poderá consumir o passe sobrevivente. `app/ponto/livro_marcacao.py:61-69`.
+- O teste antigo de saída com pendência exige `['E', 'S', 'E']`. A saída conserva a marca e a confirmação seguinte pode consumir o passe, produzindo `['E', 'S']`. `app/ponto/tests/test_livro_da_marcacao.py:182-195`, `app/ponto/livro_marcacao.py:61-69`.
+
+Reprodução executada [nao verificado]. Mantive a troca literal conforme determinado.
+
+**RED-CERTO**
+
+Mutantes para a sessão conferir:
+
+- B1: permitir substituir o primeiro pedido. `app/ponto/livro_marcacao.py:52`.
+- B2: aceitar DELETE com zero linhas removidas. `app/ponto/livro_marcacao.py:67`.
+- B3: restaurar a idade pelo relógio civil. `app/ponto/livro_marcacao.py:29,63`.
+- B4: devolver apenas a duração do INSERT. `app/ponto/livro_marcacao.py:69-70`.
+- Passe quebrado: retirar o zeramento antes da tentativa. `app/ponto/livro_marcacao.py:64`.
+
+Na BASE, os casos `relogio voltou` e `passe quebrado` referenciam símbolos ausentes. O motivo semântico do RED requer conferência. `app/ponto/tests/test_livro_da_marcacao.py:216-218`.
+
+**Teto medido por `git diff --numstat HEAD~1`**
+
+| Categoria | Adições | Teto |
+|---|---:|---:|
+| Produto, incluindo migration | 227 | 240 |
+| Testes | 370 | 370 | [nao verificado]
+
+Maior linha acrescentada: 224 colunas.
+
+Três hashes conferem com o anexo. O teste do livro resultou em `3ec3497ea1`, enquanto o anexo informa `91df005d00`. A troca textual contém uma substituição por linha idêntica em `app/ponto/tests/test_livro_da_marcacao.py:195`. Origem da divergência [nao verificado].
+
+Suíte, mutantes e banco [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/livro_marcacao.py:27, testemunha=passe e linha do livro, RED=app/ponto/tests/test_livro_da_marcacao.py:197, quem-mais-le=três portas e contagem do livro, juizes novos=0, padrao=Single Source of Truth.
 
 ## 01/01 18:40 · sessao 1f52f6856ea7 · ENTRADA-LOTE55-0101 · leitura · origem=Code
 
@@ -898,17 +952,4 @@ Sondas somente leitura e referências dos modelos entregues ao agente principal.
 
 Sondas, referências dos modelos e cruzamentos enviados à raiz. Impactos de dezembro e janeiro [nao medido].
 
-## 01/01 18:21 · sessao 7fee2c09a82a · - · - · origem=Ronald (tmux)
-
-- **2248 – ESPERA PALAVRA.** Régua e pre-push continuam com lançadores próprios (`bin/regua.sh:165`, `bin/pre-push.sh:142`). O corte de 22/11 deixou ambos na fila (`app/docs/PROMPTS.md:2776`). A exceção atual à moratória serve exclusivamente à receita da prova (`app/docs/CORTES.md:5157`). Ronald autoriza agora o watchdog desses dois lançadores?
-- **2254 (5, 6) – JA FAZ.** O lançador fornece identidade e ambiente, o teste imprime e o certificador confere (`bin/pista_roda.sh:87`, `app/core/tests/test_ambiente_do_run.py:50`, `bin/pista_certifica.sh:73`). Execução real [nao verificado].
-- **2254 (7, 8, 9) – FECHAR.** Medição antes da fila e sob trava (`bin/suite.sh:143`, `:165`), B3 restrito ao merge pelo corte (`app/docs/CORTES.md:993`), fonte das labels única (`bin/pista_certifica.sh:86`). Dano atual [nao medido].
-- **2254 (10, 11) – JA FAZ.** Comentário contextualiza suspensão do bloqueio (`bin/hook_stop_fila1.py:3`). Resíduos de montagem excluídos da medida (`bin/suite.sh:118`, `:155`).
-- **2255 – FECHAR.** Absorvida 18/12 (`app/docs/BACKLOG.md:2255`).
-- **2256 – OBRA.** Os três testes continuam excluídos (`app/core/testes_em_quarentena.txt:6`, `app/core/runner_quarentena.py:115`). Autorização própria de 22/11 (`app/docs/PROMPTS.md:2802`). Teto sugerido de uma volta nos testes e na lista. Resultado real dos testes [nao verificado].
-- **2257 – FECHAR.** Ensaio feito 22/11, contador 31.948→0, saldo absorvido (`app/docs/BACKLOG.md:2257`, `:2464`). Sonda de leitura `linhas_a_criar()` (`app/chamados/management/commands/backfill_decisoes_pergunta.py:48`) e agrupamento dos pares `colaborador_id,data_evento` das perguntas recuperadas pelos respectivos PK por competência (`app/chamados/models.py:3051`).
-- **2260 – JA FAZ.** Prévia exclusivamente na sombra, recusa antes da porta e desfaz transação (`app/colaboradores/services/feriado_do_posto.py:390`), prova por chave e valor (`app/colaboradores/tests/test_feriado_previa_da_marca.py:159`), arquivada 18/12 (`app/docs/BACKLOG.md:2260`). 
-
-Nos itens de instrumento, contagem de pessoas e dias de produção é inaplicável. Nenhuma consulta foi executada.
-
-_3095 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3096 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
