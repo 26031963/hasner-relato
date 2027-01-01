@@ -1,7 +1,157 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 01:41** · publicado em **01/01/2027 01:42** (UTC-3)
+> Ultima resposta processada: **01/01/2027 01:44** · publicado em **01/01/2027 01:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 01:44 · sessao 373f7443135b · HAIKU-OPERADOR-FAZ · leitura · origem=Code
+
+RESUMO: nao cabe | produto 80 | teste 120 estimadas | proximo: reduzir o desenho e fechar a leitura integral da data | onde: app/core/intake_operador.py:31
+
+### 1. A pessoa
+
+**2a.** `_quem` hoje aceita prefixos, semelhança de 0,75 e descarta palavras sem correspondência. Deve separar correspondência inteira de sugestão. A escolha em `_preparar` exige correspondência inteira. Substituições pontuais propostas em `app/core/intake_operador.py:125-140,240` (12 linhas).
+```python
+    exatos, tamanho = None, 0  # antes de if refs or cpfs
+        def opcoes(w):
+            return {n for n in nomes if n.startswith(w) or SequenceMatcher(None, w, n).ratio() >= .75}
+        while i and opcoes(ps[i - 1]):
+        while fim < len(ps) and opcoes(ps[fim]):
+        palavras, tamanho = ps[i:fim], fim - i
+        exatos = {pk for pk, nome in gente.items() if set(palavras) <= nome}
+        ditas = [opcoes(w) for w in palavras]
+        pks = exatos or {pk for pk, nome in gente.items() if ditas and all(d & nome for d in ditas)}
+    return [dict(p, exato=exatos is None or p['ref'] in exatos, tamanho=tamanho)
+            for p in _fichas(list(visiveis.filter(pk__in=pks).select_related('posto').order_by('nome', 'pk')), hoje)]
+    certa = ativos[0] if len(ativos) == 1 and ativos[0].get('exato', True) and campos.get('colaborador') in (None, ativos[0]['ref']) else None
+```
+**2b.** Sai o bloco 225–234. Primeiro CPF, depois nome inteiro resolvido com duas palavras ou mais, depois resposta à pergunta de pessoa. Fora dessas exceções, retirar somente trechos efetivamente lidos e conferir os primeiros nomes. Trechos propostos para `app/core/intake_operador.py:220-240,323` (24 linhas, em pontos distintos).
+```python
+    sobra = _plano(frase)
+    datas = {'data', 'data_inicio', 'data_ancora'} | ({'dias'} if a.startswith('declarar') else set())
+    for k in datas & trechos.keys():
+        t = trechos[k]
+        if t and _lido(k, campos.get(k), t, hoje, a) is not None:
+            sobra = re.sub(r'(?<!\w)' + re.escape(t) + r'(?!\w)', ' ', sobra)
+    escala, dito = memoria['escalas'].get(str(campos.get('template_id'))), trechos.get('template_id')
+    if escala and dito and [e for e in memoria['escalas'].values() if _serve(e, dito, escala)] == [escala]:
+        for t in (escala['codigo'], escala['nome'], escala['ciclo']):
+            if t and _plano(t) in dito:
+                sobra = re.sub(r'\b' + re.escape(_plano(t)) + r'\b', ' ', sobra)
+    sobra = re.sub(r'\b\d{1,2}(?:[:h]\d{2}|h)\b', ' ', sobra)
+    dita = ' '.join(w for w in busca.palavras_do_nome(sobra) if escolhida and w in busca.palavras_do_nome(escolhida['nome']))
+    dela = trechos.get('colaborador') or dita and (re.search(re.escape(dita) + r' d[aeo] \w+', sobra) or [dita])[0]
+    candidatos = _quem(dela, sobra, visiveis, hoje)
+    respondeu = anterior and anterior['intencao'] == a and 'pessoa' in anterior.get('faltas', ()) and busca.palavras_do_nome(frase) == busca.palavras_do_nome(dela)
+    if de_quem and not (re.search(CPF, frase) or certa and certa['tamanho'] >= 2 or respondeu):
+        from colaboradores.models import Colaborador
+        nomes = {w for n in Colaborador.objects.values_list('nome', flat=True) for w in busca.palavras_do_nome(n)[:1]}
+        if (set(busca.palavras_do_nome(sobra)) - set(busca.palavras_do_nome(anterior.get('nome')))) & nomes:
+            candidatos, certa = [], None
+    if candidatos is None and not de_quem and escolhida and len(memoria['pessoas']) == 1 and set(busca.palavras_do_nome(frase)) & PRONOMES:
+    if anterior and 'pessoa' in anterior.get('faltas', ()) and via._e_um_sim(pergunta):
+        return via._avancar_intake(request, anterior)
+```
+Uma consulta adicional quando a conferência é necessária, zero nas exceções. Normalização pela leitura existente em `app/core/busca.py:59-65`. Os nomes do cadastro inteiro ficam locais. A pergunta usa o rótulo genérico de `app/core/intake_conversa.py:22-44`.
+Rosa, Domingos, Vitória, Augusto e Abril disparam a conferência se cadastrados e ainda presentes na sobra. Abril em data integralmente lida sai da sobra. `domingos` e `domingo` são palavras distintas. Existência desses primeiros nomes em produção [nao verificado]. `app/docs/CORTES.md:4729`.
+
+**2c.** Substituir o retorno de `_preparar` em `app/core/intake_operador.py:274` (5 linhas).
+```python
+    resp = via._avancar_intake(request, estado, datas_invalidas)
+    corpo = json.loads(resp.content)
+    if corpo.get('motivo') == 'intake_preview' and de_quem == estado.get('colab') and not certa:
+        corpo['resposta'] = f"Continuando com {estado['nome']}. " + corpo['resposta']
+    return JsonResponse(corpo)
+```
+### 2. As quatro continuações
+
+| Frase | Data consumida | Palavras restantes |
+|---|---|---|
+| pode ser amanha | amanha | pode, ser |
+| nela, amanha | amanha | nela |
+| comeca na segunda | segunda | comeca, na |
+| comeca amanha | amanha | comeca |
+
+Passam no elenco da fixture. Em produção dependem de essas palavras restantes não serem primeiros nomes cadastrados. `app/core/tests/test_ia_operador.py:29-31,250-263`, `app/core/intake_operador.py:18,58`.
+
+### 3. Resposta à pergunta
+
+A sessão `intake_ia` guarda `intencao`, `colab`, `lidos` e `faltas`. Com `pessoa` faltando, nome ou CPF resolve novamente pelo recorte visível. Sim repete a pergunta. Conversa alheia conserva a ação e o lembrete, outra ação substitui. `app/core/views_ia.py:275,521-527,980-1003`, `app/core/intake_operador.py:241-247`.
+
+### 4. O dia
+
+Hoje lê datas com barra ou hífen, mês escrito, relativo, dia isolado, dia da semana, ordinais, semana passada/seguinte, festas, sucessão, listas e intervalos. Lê pela metade `dia 30 do mes que vem`, qualificadores como `segunda passada` e trechos desconhecidos. `app/core/intake_operador.py:31-85`.
+Proposta de substituições em `_inteiro`, `_dias`, `_ditos`, `_lido` e na passagem das faltas à prévia (27 linhas). `app/core/intake_operador.py:31-104,253-274`, `app/core/views_ia.py:485-523`.
+```python
+    sufixo = re.search(r'\b'+re.escape(t)+r'((?: do mes| da semana)(?: que \w+| \w+)?| (?:de|do) (?:'+MES+r')(?: de \d{4})?)\b', _plano(frase)) if t else None
+    return (m[1] if m else '') + t + (sufixo[1] if sufixo else '')
+def _dias(t, vs, hoje, acao, base=None, integral=False):
+    def mes_rel(m):
+        y, mm = divmod(hoje.year * 12 + hoje.month - 1 + (1 if m[2] == 'que vem' else -1), 12)
+        return dt.date(y, mm + 1, int(m[1])).strftime('%d/%m/%Y')
+    try:
+        t = re.sub(r'\b(?:dia )?(\d{1,2}) do mes (que vem|passado)\b', mes_rel, t)
+    except ValueError:
+        return []
+def _ditos(t, hoje, integral=False):
+    original = t
+    if integral and not re.fullmatch(r'(?:(?:dia|dias|de|desde|na|no|em|plantao|inicio|a partir de|entre) )?@(?:-feira)?(?:[ ,]+(?:(?:a|ao|ate|e|dia|dias) )?@(?:-feira)?)*', re.sub(padrao, '@', original).strip()):
+        return []
+    if outra and integral and not re.fullmatch(r'(?:(?:'+SEM+r')(?:-feira)?(?: (?:e )?(?:'+SEM+r'))* (?:da|na) )?semana (?:passada|que vem)', t):
+        return []
+        if integral and t[:depois.start()].strip() not in ('', 'na', 'no', 'a', 'o'):
+            return []
+        return _dias(f'{depois[2]} {depois[1]} seguinte', vs, hoje, acao, integral=integral)[-1:]
+    ditos, ds = _ditos(t, hoje, integral), []
+    ds = _dias(t, v if isinstance(v, list) else [v], hoje, acao, inicio and dt.date.fromisoformat(inicio), integral=True)
+    dias = {t: next((dt.date.fromisoformat(d) for f, d in reversed(estado['textos']) if (re.search(r'(?<!\w)'+re.escape(t)+r'(?!\w)', _plano(f)) if k in datas else _na_frase(t, f, k in SOLTOS))), None) for k, t in trechos.items() if t}
+    datas_invalidas = []
+            elif k in datas and t:
+                datas_invalidas.append(k)
+def _avancar_intake(request, estado, faltas_explicitas=()):
+    faltas = list(faltas_explicitas)
+```
+Em 29/12, dia 30 do mês seguinte dá 30/01/2027, do passado dá 30/11/2026. Dia 31 de novembro levanta `ValueError` e pergunta. A prova ainda falta para `amanha e sexta` quando o modelo entrega somente `amanha`. A sobra `e sexta` precisa ser detectada independentemente do trecho entregue. O mesmo vale pelo dia isolado cujo mês implícito não admite aquele dia. [nao verificado].
+O caminho antigo usa `app/core/intake.py:280-347,388-468`. Não precisa receber a leitura nova.
+
+### 5. O horário
+
+Em `_serve`, depois de extrair horas e entrada/saída, conferir posição. Na prévia, aproveitar o leitor de horário do cadastro, inclusive overrides por dia. Proposta de 12 linhas em `app/core/intake_operador.py:143-150`, `app/colaboradores/services/troca_pelo_chat.py:63`, `app/core/views_ia.py:1070-1074`.
+```python
+    if len(horas) >= 2 and horas != [e['entra'], e['sai']]:
+        return False
+    par = re.search(r'\b(\d{1,2})(?:[:h](\d{2})|h)? (?:as|a|ate|ate as) (\d{1,2})(?:[:h](\d{2})|h)?\b', dito)
+    if par and any((int(h), int(m)) != (hh, mm) if m else int(h) not in (hh, hh % 12) for (h, m), (hh, mm) in zip((par.groups()[:2], par.groups()[2:]), (entra, sai))):
+        return False
+    te = v['template']
+    hor = te.nome_canonico_partes()['horario'] if te.tipo_ciclo != te.CICLO_INTERMITENTE else ''
+    if te.horarios_por_dia and any(te.marcos_do_dia(data_inicio + datetime.timedelta(days=i))[:2] != (te.hora_inicio, te.hora_fim) for i in range(7)):
+        hor = ''
+    return {'erros': [], 'acao': v['acao'], 'impacto': v.get('impacto'), 'aviso_carga': v.get('aviso_carga'), 'de': de, 'para': rotulo(te), 'horario': hor}
+    if v.get('horario'):
+        v['para'] += ' (' + v['horario'].replace('-', ' às ') + ')'
+```
+19:00→07:00 aceita na ordem, mesmo atravessando meia-noite. Escala flexível ou com horários variáveis conserva o rótulo. Leitores existentes em `app/escala/models.py:395-413,554-597`, usados em `app/colaboradores/services/ficha.py:82`. Horários escritos por extenso ainda precisam de cobertura [nao verificado].
+
+### 6. Testes e defeitos plantados [nao verificado]
+
+| Casos e resposta certa | Defeito plantado |
+|---|---|
+| João exato, homônimo desligado, ativo escolhido. Jaoo e Joã cortado perguntam mostrando candidato. Dois ativos perguntam. | Autorizar semelhança. |
+| Joana invisível com e sem indicação do modelo pergunta genericamente. Maria isolada pergunta. Maria Souza exata e CPF resolvem. | Restringir primeiros nomes aos visíveis ou retirar exceções. |
+| Quatro continuações, Abril em data, Domingos distinto de domingo; nome desconhecido mantido com prefixo. | Retirar exclusão dos trechos lidos ou prefixo. |
+| Responder nome/CPF, responder sim, mudar assunto e retornar. | Confundir confirmação com identificação ou perder estado. |
+| Janeiro seguinte, novembro passado, trecho abreviado, sufixo desconhecido, dia 31 inválido, primeiro plantão inválido e data composta incompleta. | Aceitar fragmento, mês errado ou ignorar data opcional inválida. |
+| Horários direta/invertida, noturna, variável e prévia com os dois horários reais. | Comparar conjunto sem ordem ou mostrar somente rótulo. |
+
+Reaproveitar as tabelas e auxiliares de `app/core/tests/test_ia_operador.py:39-74,212-328`. Muda explicitamente o resultado de `jaoo` na linha 217. Estimativa de teste em 120 linhas [nao verificado].
+
+### 7–10. Fechamento
+
+- **Teto.** 12 + 24 + 5 + 27 + 12 = 80 linhas propostas, antes de completar as lacunas apontadas. Saem o remendo 225–234 e `COMUNS`. `PRONOMES`, datas, meses e números têm outros consumidores. `app/core/intake_operador.py:17-27,31-100,128`.
+- **Modelo.** Zero mudança obrigatória em `mensageria/`. As ferramentas já recebem nome, CPF, horários e trechos. `mensageria/nucleo/operador.py:25-30,49-67,77-88`.
+- **100 pedidos.** Podem mudar os nomes cortados, erros de digitação e primeiras palavras homônimas numa continuação. Os pedidos individuais estão registrados como `exame/prova_100.jsonl`, cuja presença nesta cópia [nao verificado]. O gerador `eval/gerador.py:53-59` trata de outra prova. A pergunta mostrando a pessoa certa conta, com a segunda nota separada. `app/docs/RELATO.md:30380`, `app/docs/CORTES.md:4733`.
+- **Junção.** Conferir também `visiveis` usado sem definição local na prévia comum da cópia. `app/core/views_ia.py:506,547`.
+- **PERGUNTAS DE LEI: 0.** O aval manda devolver o laudo se estourar o teto. `app/docs/CORTES.md:4740`.
 
 ## 01/01 01:41 · sessao ebcf387d04a2 · HAIKU-OPERADOR-FAZ · construtor · origem=Code
 
@@ -1342,117 +1492,4 @@ RESUMO: verde | fila 3 | proximo: leitura final | onde: app/core/tests/test_smok
    - `test_escape_antes_da_resposta_de_dar_devolve_foco` — mesma espera compartilhada antes da conferência do foco. Reprodução isolada [nao verificado]. (`app/core/tests/test_smoke_supervisao_campo.py:1088-1093`)
    - Conclusão das 12 rodadas previstas [nao verificado]. (`x_2_construtor.md:1`, anexo fornecido)
 
-## 01/01 00:11 · sessao 78fe69bde776 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
-
-RESUMO: cabe | proximo: recompor P3, atualizar declarações e rodar RED | onde: app/docs/CORTES.md:4701
-
-**Saldo das 17 ligações:** sete têm caminho demonstrado, oito conservam corte e duas ficaram inconclusivas. Ocorrência efetiva em produção [nao verificado]. A estimativa de tamanho cabe no teto, conforme item 6.
-
-## 1. As quatro que seguraram
-
-**1. `tarefa_do_dia → aplicar_tolerancia` — SIM. Declarada.**
-
-- Porta: `app/config/urls.py:28` → `app/colaboradores/urls.py:34` → `app/colaboradores/views.py:2264` → `app/colaboradores/services/calendario.py:1085,275` → `app/chamados/services/tarefa_do_dia.py:1328,787`.
-- Dia anterior sem rota → calendário → resumo de abertos → motor comercial → tolerância. `app/colaboradores/services/calendario.py:369,833`, `app/ponto/services/espelho.py:399,1257`, `app/core/regua_cct.py:517`, `app/ponto/services/fechamento.py:419`, `app/ponto/motor_calculo_v2.py:3793,2914,2642`.
-- O corte continua depois da apuração, em `resumo_abertos_do_periodo`. `app/ponto/services/espelho.py:393,407`.
-
-**2. `reconciliar_por_ausencia → motivo_do_veto` — SIM. Declarada.**
-
-- Sinal da ausência, depois do commit → reconciliação por ausência aprovada → callback → gravação do estado → sinal síncrono do chamado → cartório → impressão do veto. `app/ponto/signals.py:305,318`, `app/chamados/services/silencio_ausencia.py:105,131`, `app/chamados/services/fecho_runtime.py:158`, `app/chamados/models.py:708,338`, `app/chamados/signals.py:233`, `app/ponto/services/cartorio.py:2510,1130,1657,1580`.
-
-**3. `reconciliar_por_ausencia → fio_vivo` — SIM. Declarada.**
-
-- Mesmo caminho da anterior. Havendo outro chamado vivo no dia, o cartório consulta o fio. `app/ponto/services/cartorio.py:1645,1648`, `app/chamados/juizes.py:1734`.
-- Nas duas ligações, `_pular_lavra_em_competencia_fechada` protege agora a lavra fora do vínculo. O caminho dentro do vínculo permanece. `app/ponto/services/cartorio.py:1313-1329`. Data exata dessa alteração [nao verificado].
-
-**4. `ChamadoColaborador.abrir → competencia_entregue` — SIM. Declarada.**
-
-- Sinal da batida → reconciliador → reatar pergunta órfã → reemissão C2 → reabertura → save → sinal do chamado → cartório → guarda da entrega. `app/ponto/signals.py:245,254`, `app/chamados/reconciliador.py:1877,1996,2091,1209`, `app/chamados/models.py:1022,1122,1552,338`, `app/chamados/signals.py:233`, `app/ponto/services/cartorio.py:2510,1130,1674,1426`, `app/chamados/services/vigia_fio.py:861`, `app/folha/export.py:731`.
-- Ata anterior sem marca e ponta sem par recém-detectada permitem `exigir_trava=False`. A proteção da ordem inversa conserva esse caminho. `app/ponto/services/cartorio.py:1066,1679,2455-2473`.
-
-## 2. As outras treze
-
-| Ligação | Caminho | Corte ou prova na main | Lista |
-|---|---|---|---|
-| Órfã → `periodos_do_dia` | Não | `fortes=True`. `app/escala/services/regeneracao.py:138,151`, `app/chamados/juizes.py:133` | Limite |
-| Órfã → `vinculo_do_dia` | Não | Mesmo retorno. `app/chamados/juizes.py:133` | Limite |
-| Órfã → `turno_cruza_meia_noite` | Não | Mesmo retorno. `app/chamados/juizes.py:133` | Limite |
-| Tarefa → `decidir_tipo_estrito` | Não | Simulação desligada. `app/colaboradores/services/calendario.py:369,404,1085` | Limite |
-| Tarefa → `competencia_fechada` | Não | `conferir_f6=False`. `app/chamados/services/tarefa_do_dia.py:635`, `app/ponto/services/fechamento.py:2049,2097` | Limite |
-| Tarefa → `eventos_do_fechamento` | Não | `somente_abertos=True` pula `_ler_folha`. `app/ponto/services/espelho.py:407`, `app/relatorios/cartao_pela_celula.py:363-367` | Limite |
-| Tarefa → `dia_encerrado` | Não | Mesmo corte da leitura mensal. `app/relatorios/cartao_pela_celula.py:363`, `app/ponto/services/fechamento.py:494-506` | Limite |
-| Reconciliar → `dia_da_pergunta_trancado` | **Sim** | Sinal S143 → S128. `app/chamados/signals.py:99,127`, `app/chamados/services/disputa_emissao.py:2323,2352` | Declarada |
-| CSF → `dia_da_pergunta_trancado` | Não | `ignorar_tranca=True`. `app/ponto/supra_juiz.py:759`, `app/chamados/models.py:2150` | Limite |
-| Abrir → `dia_da_pergunta_trancado` | **Sim** | Sinal → cartório → E2. `app/chamados/signals.py:233`, `app/ponto/services/cartorio.py:2254-2258`, `app/chamados/reconciliador.py:855` | Declarada |
-| Abrir → `pode_agir_chamado` | Não deu para dizer lendo | Reabertura automática sem autor ou motivo. `app/chamados/models.py:1122,1483`, `app/chamados/services/trilha_reabertura.py:35` | Limite provisório |
-| Abrir → `periodo_trancado` | **Sim** | E2 abre consulta com perguntas frescas. `app/chamados/reconciliador.py:748`, `app/chamados/juizes.py:1355,1228` | Declarada |
-| Reconciliar → `pode_agir_chamado` | Não deu para dizer lendo | Callback retorna antes da transição humana. `app/chamados/services/fecho_runtime.py:158-173` | Limite provisório |
-
-**Três ligações adicionais saem do limite por caminhos que a leitura de 24/12 deixou passar.**
-
-- S143 recebe o fecho por ausência com pergunta validada ainda sem materialização. Ela passa pelo filtro do S128, C6 responde falso e a tranca é consultada diretamente. `app/chamados/models.py:2149`, `app/chamados/services/disputa_emissao.py:2224,2348,2352`.
-- Uma reabertura pode acordar o cartório enquanto outra cobrança do mesmo dia foi absolvida. O E2 consulta perguntas do colaborador inteiro e alcança tanto a tranca da pergunta quanto a do período. `app/ponto/services/cartorio.py:1854,1862,2254`, `app/chamados/reconciliador.py:748,804,855`.
-
-## 3. Volta do patch
-
-Cinco arquivos conservam exatamente o hash da base do anexo. O registro mudou. A aplicação integral do patch [nao verificado].
-
-| Arquivo | Situação e resolução |
-|---|---|
-| `app/core/juizes.py:1524` | Hash diferente. Contexto final preservado, quatro linhas adiante. Reaproveitar a inserção sobre o registro atual. |
-| `app/core/management/commands/gerar_diagrama.py:435` | Hash igual. Reaproveitar. |
-| `app/core/mapa/contrato.py:157` | Hash igual. Reaproveitar leitura do valor de `JUIZES`. |
-| `app/core/tests/test_piramide_dos_juizes.py` | Arquivo novo do anexo, ausente na cópia. |
-| `app/core/tests/test_selo_mapa_contrato.py:34` | Hash igual. Reaproveitar. |
-| `bin/tests/test_juiz_novo_tem_corte.sh:28` | Hash igual. Reaproveitar a leitura corrigida e a base somente conferida. |
-| `bin/tests/juizes_antes_da_trava.txt:38` | Hash igual. Entram as duas autoridades históricas do motor. |
-
-O conflito previsto é de conteúdo. O registro ganhou quatro perguntas e baixou dois pendentes. O teste guardado ainda exige ligações reais no limite. Atualizar essas expectativas e as coordenadas das provas. `app/core/juizes.py:217,769,772,825,833,1350`, `app/docs/CORTES.md:4702`.
-
-## 4. Ligações novas, por família
-
-| Família e dona | Achado | Destino |
-|---|---|---|
-| Turno, O280 | Novo `vao_da_jornada`. `app/core/juizes.py:217`, `app/ponto/turnos.py:393` | Camada 1 |
-| Tela, FOLGA-NO-RESOLVER-DIA | Novo `abono_oferecido_no_dia`. `app/core/juizes.py:769`, `app/colaboradores/services/calendario.py:115` | Camada 2 |
-| Tela, UNIFORMES | Novo `dias_uteis_decorridos`. `app/core/juizes.py:772`, `app/colaboradores/services/uniformes.py:215` | Camada 1 |
-| Escala, ESCALA-BOTAO-ADMIN | Novo `escala_descreve_a_pessoa`. `app/core/juizes.py:1350`, `app/escala/services/escala_descreve.py:19` | Camada 2 |
-
-- **Motor O280:** o V3 consome vínculo, marcos, períodos e pausa pelas autoridades existentes. Leituras certas de consumidor. `app/ponto/calculador/dia_e_pares.py:31,38,100`, `app/ponto/calculador/cadastro.py:40,68`, `app/ponto/calculador/pausa_janela.py:39,56`.
-- **Limites novos do motor:** `turnos_do_colab`, `turno_aberto_de` e `classificar_export` alcançam estaticamente `vao_da_jornada`. O argumento `jornada_v3=False` corta esses percursos. Dona O280, limite ESMERIL-V2. `app/ponto/turnos.py:1193,1341,1582,2092,2444`, `app/folha/export.py:587,995`.
-- **Resolver:** abono → janela, vínculo, K9, K4 e F6. Certas, declarar. `app/colaboradores/services/calendario.py:128,134,142`, `app/ponto/services/fechamento.py:2076,2083,2110`. Tarefa → abono fica no limite pelos parâmetros padrão. `app/colaboradores/services/calendario.py:404,1052,1075`.
-- **Folha, AUSENCIA-UMA-VIGENTE:** `classificar_export` → janela e cobertura de ausência. `status_do_dia_lavrado` → janela. Certas, declarar. `app/folha/export.py:1179,1258,139,168`, `app/ponto/turnos.py:2963`, `app/ponto/status_dia.py:328`.
-- **Escala:** `escala_descreve_a_pessoa` → vínculo. Certa, declarar. `app/escala/services/escala_descreve.py:38`, `app/core/feriados.py:159`.
-- **Central:** novos consumidores de pergunta respondida, entrega e mensagem não lida. `app/chamados/services/resolver_lavrado.py:110`, `app/chamados/views_resolver.py:251`, `app/chamados/services/fio.py:677`.
-- **Folha gestão:** consumidores de prontidão, tranca e classificação. `app/folha/services/gestao_fechamento.py:114,125,144`.
-- **Contas, ESCOPO-POR-BASE:** novos leitores de desligamento e permissões. `app/core/views_contas_setores.py:193,269`, `app/colaboradores/services/estrutura.py:252,354`.
-
-Os três últimos são consumidores. A guarda de composições trabalha entre autoridades. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:21,27-35`.
-
-Nenhuma nova ligação proibida foi demonstrada nesses casos. Saldo completo de dívidas, ciclos e incertezas da primeira rodada [nao verificado].
-
-## 5. Tempo
-
-- O custo maior é ler e analisar a árvore, resolver os imports e percorrer auxiliares até cada autoridade. A base já permite indexação por arquivo. `app/core/management/commands/gerar_diagrama.py:435,520,610,723`.
-- No guardado, o selo de recálculo analisa novamente os Python e a enumeração de ciclos percorre caminhos repetidos. Reutilizar fontes, AST, índice e grafo entre os quatro selos. Referência de encaixe `app/core/management/commands/gerar_diagrama.py:579`.
-- Medir o recorte isolado nas duas máquinas. O teto é 60 segundos em cada uma. `app/docs/CORTES.md:4705`. Tempo efetivo na pista e VM [nao verificado].
-
-## 6. Tamanho e ordem
-
-Estimativa além do guardado, sem contar declarações [nao verificado].
-
-| Trabalho | Guarda | Testes | [nao verificado]
-|---|---:|---:|
-| Dívidas nominais, catraca e mensagem de erro | 21 | 28 |
-| Reclassificação das ligações e expectativas | 0 | 26 |
-| Reutilização das leituras e procura de ciclos | 27 | 22 |
-| Conferência das novas perguntas e regressões | 0 | 24 |
-| **Total estimado** | **48/60** | **100/120** |
-
-Ordem: reaplicar, reconciliar as sete ligações e os limites, classificar o registro atual, apurar o saldo estático, inscrever dívidas com dona, RED, defeitos plantados, medir os 60 segundos, verificador, suíte, bateria e leitura final. `app/docs/CORTES.md:4701-4714`.
-
-A vez obedece às esperas registradas, incluindo as posteriores da gaveta e dos colaboradores. `app/docs/CORTES.md:4829,4860,5038`.
-
-PERGUNTAS DE LEI: 0
-
-_2744 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2745 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
