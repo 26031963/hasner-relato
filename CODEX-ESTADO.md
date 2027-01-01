@@ -1,7 +1,56 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 20:24** · publicado em **01/01/2027 20:24** (UTC-3)
+> Ultima resposta processada: **01/01/2027 20:26** · publicado em **01/01/2027 20:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 20:26 · sessao 25635dd98c26 · O280 · verificador · origem=Code
+
+RESUMO: verde | familia 2 | fila 6 | proximo: registrar a família e abrir 9b e 11a | onde: app/ponto/calculador/lavratura_dia.py:99
+
+**Os oito pontos da triagem**
+
+1. Fechou. 6,999999 ÷ 7 = 0,999999857 s, abaixo de 1 s. Com 7 s, resulta 1 s. `pontualidade.py:73; test_v3_ajustes_semanais.py:65–68`.
+2. Fechou. As duas pontas de 0,6 s somam 1,2 s e são conservadas. O resíduo é zero exato. `lavratura_dia.py:90–103; test_v3_lavratura_dia.py:146–149`.
+3. Fechou. Duas noites de 0,6 s somam 1,2 s, acionando PR000573 e deixando a semana indeterminada. `ajustes_semanais.py:60–62,84–86; test_v3_ajustes_semanais.py:63–64`.
+4. Fechou. Crédito de 0,5 s com trabalho indeterminado resulta em abono zero. `lavratura_dia.py:87; test_v3_lavratura_dia.py:160–161`.
+5. Fechou. O excedente de 9/7 s é distribuído em 8/7 + 1/7 s. `ajustes_semanais.py:92–96; test_v3_ajustes_semanais.py:69–74`.
+6. Fechou pela conta. Tolerado de 0,6 s e resto de 0,6 s permanecem escritos. `lavratura_dia.py:92–99; test_v3_lavratura_dia.py:156–159`.
+7. Fechou. Trabalho de 0,6 s fica abaixo do limiar de conflito, mantendo a falta de 60 min. `lavratura_dia.py:72; test_v3_lavratura_dia.py:162–164`.
+8. Fechou. Trabalho de 0,6 s resulta em extra zero. `lavratura_dia.py:88; test_v3_lavratura_dia.py:165`.
+
+**Origem, precisão e partes**
+
+- Origem de 13/01. Trabalho = 479,97999999999996 min. Subtraindo as duas pontas de 0,01 min, sobra 3,8653e-14 min, agora convertido em zero. Furo falso, nenhuma frase de identidade. O teste cobra zero exato. `lavratura_dia.py:90–104; test_v3_lavratura_dia.py:145–149`.
+- O mínimo de um milionésimo resolve a origem. A hora reduzida pode produzir informação de 1/7 de microssegundo legal. Existência de resíduo diário verdadeiro abaixo do mínimo ou poeira acima dele em produção [nao verificado]. `noturno.py:77; lavratura_dia.py:90`.
+- O primeiro teste alterado está certo. A jornada de 08:00:00,6 até 17:00:00,9, com pausa de uma hora, entrega 480,005 min. O teto do atraso é zero. `pontualidade.py:198–205; test_v3_lavratura_dia.py:152–153`. [nao verificado]
+- O segundo reproduz a conta de 1,2 s, mas usa carga artificial de 480,01 min. O cadastro verdadeiro calcula previsto em minutos inteiros. A grade original com segundos ainda merece teste pela porta real. `escala/utils.py:2473–2516; cadastro.py:74–81; test_v3_lavratura_dia.py:156–159`.
+- A limpeza conjunta apaga menos de um segundo em valor absoluto. Pode conservar poeira em outra parcela, conforme a família 2 abaixo. `lavratura_dia.py:96–100`.
+
+**FAMILIA**
+
+- **1. Trecho fisicamente vazio.** Semana 04–10/01/2027, CLT, carga 2.520 min, janela desativada. Segunda a quarta, batidas 08:00, 12:00, 13:00, 17:24. Quinta e sexta, grade 12:36–22:00, pausa 16–17. `x_6_leitura_anterior.md:19–24`.
+- Quinta, HE recusada: 12:35:59.000001, 16:06, 17:06, 22:00:00.000001. Sexta, autorizada: 12:36:01, 16:06, 17:06, 22:00:01. Após distribuir 8/7 s, sobram 1/7 de microssegundo. O motor escreve trecho de duração física zero. A regra exige conservar o total sem trecho vazio. `ajustes_semanais.py:92–96`.
+- **2. Abono com poeira.** 13/01/2027, CLT, grade 08–17, pausa 12–13, janela desativada, HE recusada. Batidas 08:01:00.600000, 12:07, 13:06, 16:59:59.400000. Declaração aprovada de 08:00 a 08:01, crédito de 1 min.
+- Pela aritmética conferida, trabalho = 479,97999999999996 min, atraso líquido e antecipada de 0,6 s cada. O disponível resulta em 3,8644e-14 min de abono, preservado pela soma das parcelas. A regra pede abono zero. `pontualidade.py:190–205; lavratura_dia.py:86–99`. Execução integral do caso [nao verificado].
+- A sonda chama as funções originais pelo comando de comparação e verifica tanto trechos positivos de duração zero quanto abono positivo abaixo de 1 s. `x_9_script_da_sonda.txt:79–112,180–240; diff_calculador.py:102–119`.
+- Foram examinados 51.433 dias, 13.364 semanas e 194 trechos, com 1.028 pessoas completas por competência e zero ocorrências ou erros. As duas famílias podem seguir para a fila pelo critério do aval. `x_8_sonda_da_familia.txt:1–3; x_4_aval.txt:6–7`.
+
+**Demais conferências**
+
+- Laço finito. Com trechos válidos e fator positivo, cada consumo é positivo e limitado pela falta restante. A duração física pode zerar, conforme família 1. `ajustes_semanais.py:23–30,91–96`.
+- Sete casas conferidas também sobre 12.480 min. Para ±0,999999 s e ±1 s, a comparação produz respectivamente 0, 0, +1 e −1. `pontualidade.py:73; test_v3_lavratura_dia.py:130–131`.
+- Comparei todas as trocas de produto do x_2. Nenhuma mudança numérica fora da família identificada. Comparação integral em execução [nao verificado]. `lavratura_dia.py:72–104; ajustes_semanais.py:60,87–96`.
+- Causa completa do turno aberto restaurada. Nenhuma conferência antiga retirada no x_2. `test_v3_ajustes_semanais.py:171–172; x_2_so_a_volta.patch`.
+
+**Defeitos e teto**
+
+- As duas curas passaram, com 18 e 273 testes. Os 25 defeitos plantados falharam. `x_5_placar.txt:1–27`. [nao verificado]
+- x1/x2/x4/x5/x12 atingem os testes de fronteira e precisão. x7 atinge o saldo com poeira; x10, a pendência de 0,5 s; x13/x14, as dúvidas de extra e almoço. `x_5_placar.txt:3–12; test_v3_lavratura_dia.py:63–65,82–94; test_v3_ajustes_semanais.py:143`. [nao verificado]
+- y1–y12 e z1–z3 têm testemunhas compatíveis com as respectivas alterações. Código dos mutantes e asserções individuais que falharam [nao verificado]. `x_5_placar.txt:13–27`.
+- x3 agora cai pelo teste certo. 4 × 504 + 505 + 1/7 − 2.520 = 8/7 min, em um único trecho. `test_v3_ajustes_semanais.py:75–77`. [nao verificado]
+- y8 agora cai pelo teste certo. 479,99 − 480,01 = −1,2 s, composto por tolerado de −0,6 s e resto de −0,6 s. Sem frase de identidade. `test_v3_lavratura_dia.py:154–155; lavratura_dia.py:101`. [nao verificado]
+- Teto conferido por contagem das adições do x_2, 16/20 de produto e 43/45 de teste. Os cinco hashes dos arquivos coincidem. Nenhuma alteração proibida identificada no patch. `x_7_construtor.md:24–29; x_4_aval.txt:14–15`. [nao verificado]
+- Fila total de seis pontos, os quatro anteriores mais as duas famílias. Hash do commit completo, igualdade do dinheiro e leitura final [nao verificado]. `x_6_leitura_anterior.md; x_4_aval.txt:7,16`. [nao verificado]
 
 ## 01/01 20:24 · sessao c7c67e402e41 · QUARENTENA-VENCIDA · verificador · origem=Code
 
@@ -582,18 +631,4 @@ Consultas, exemplos com datas e cortes enviados ao agente principal.
 
 Detalhamento e sondas enviados ao agente principal. Nenhum construtor independente indicado.
 
-## 01/01 19:22 · sessao 895574f919c0 · - · - · origem=Ronald (tmux)
-
-Nenhum dos sete itens abre obra independente.
-
-- 2512 — **JA FAZ**. Veto sob trava da absorção vigente, com correção administrativa preservada. Falta reproduzir sequência integral pela tela. `app/chamados/services/disputa_emissao.py:1688-1700`, `app/chamados/tests/test_e4c_f5_h4_resposta_apos_absorcao.py:564-591`.
-- 2514 — **FECHAR**. Pousada em 21/11, prazo superado por outros avais, teste congelado em 21/10 às 12h. `app/docs/BACKLOG.md:2513,2483-2484`, `app/escala/tests/test_folga_segue_a_pessoa.py:27-29`.
-- 2519 — **FECHAR**. Comentários antigos persistem, corrigíveis no próximo toque do arquivo. `app/chamados/juizes.py:1606,1780`.
-- 2520 — **FECHAR**. Cobertura incompleta de mutantes, porta existente guarda competência entregue e ausência de dia. `app/chamados/tests/test_bug_par_103.py:64-76`, `app/chamados/services/validacao.py:375-379`.
-- 2521 — **FECHAR**. Uma consulta de aquecimento historicamente medida. Reincidência atual [nao verificado]. `app/chamados/tests/test_e2_tarefa_do_dia.py:925-952`.
-- 2523 — **FECHAR**. Mensagem incorreta ainda possível, zero casos em 1.922 validações medidas em 19/12. `app/chamados/services/validacao.py:1395-1417`, `app/docs/BACKLOG.md:2522`.
-- 2525 — **JA FAZ**. Absorvida pela PREVISTO-ZERADO-SEM-GUARDA, proteção das competências guardadas, trancadas e com holerite conforme regra. `app/ponto/services/fechamento.py:2118-2135`, `app/docs/BACKLOG.md:1555`, `app/docs/CORTES.md:1097`.
-
-Consultas e demais evidências encaminhadas ao agente principal. Todos os itens permanecem com teto zero para obra independente, conforme `CLAUDE.md:255-283`.
-
-_3135 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3136 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
