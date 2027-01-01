@@ -32767,3 +32767,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 09:17 colhido SEIS-RESPOSTAS-0101-0930 r.rc (09:15 rc=0): conferência verde, zero divergência, cinco observações
 - 09:18 DESPACHO HAIKU-OPERADOR-FAZ: as cinco proteções sobre a versão de 30/12 -> Codex construtor, atrás da guarda dos juízes (construtor_p9); os 100 pedidos medidos antes do verificador
 - 09:20 colhido O280 construtor_f8i/r.rc (09:19 rc=0): fatia 8, o dia abonado com saída para o almoço, 5 linhas de produto e 15 de teste; segue para prova e leitura
+- 09:22 colhido PILULA-UMA-MEDIDA construtor_gaveta9/r.rc (09:20 rc=0): a foto aberta tira a gaveta do teclado, leva o foco e devolve; 6 linhas de tela e 20 de teste; segue para prova e leitura
