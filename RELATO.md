@@ -20299,6 +20299,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 19:20:58 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4409d33309 (538 car., na trilha privada)
+
 **01/01 19:18:02 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:d6ff93fa11 (41 car., na trilha privada)
 
 **01/01 19:17:56 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:d6ff93fa11 (41 car., na trilha privada)
@@ -33349,3 +33351,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 19:17 DESPACHO GESTAO-HE-FORMA: construtor_c1, a ciência em lote anuncia quem ela alcança, 20/45 -> Codex, assim que o ensaio fechar
 - 19:18 superado GESTAO-HE-FORMA construtor_c1/r.rc (19:18 rc=8): o pedido saiu sem a linha de quem escreve; corrigido e refeito em construtor_c2
 - 19:18 DESPACHO GESTAO-HE-FORMA: construtor_c2 -> Codex
+- 19:19 colhido ENTRADA-LOTE58-0101 r.rc (19:12 rc=0): 18 linhas lidas, nenhuma obra nova; espera palavra: a F1 da RAIZ-DA-DISPUTA e o apurador por jornada da HE-12X36-DOIS-PARES; destinos no BACKLOG
+- 19:19 DESPACHO ENTRADA-LOTE59-0101: 20 linhas -> Codex leitura
+- 19:19 DESPACHO AEJ-GERADOR: r_livro16, prova com 37 defeitos plantados -> pista3
+- 19:23 colhido GESTAO-HE-FORMA construtor_c2/r.rc (19:20 rc=0): igual ao ensaio; prova com 12 defeitos na pista3 em r_c e leitura armada em verif_c
+- 19:23 DESPACHO GESTAO-HE-FORMA: verif_c -> Codex verificador, quando a prova fechar
+- 19:23 DESPACHO AEJ-GERADOR: verif_livro16 -> Codex verificador, quando o construtor e a prova fecharem
+- 19:24 DESPACHO ENTRADA-LOTE60-0101: 20 linhas -> Codex leitura

@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 19:23** · publicado em **01/01/2027 19:22** (UTC-3)
+> Ultima resposta processada: **01/01/2027 19:23** · publicado em **01/01/2027 19:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 19:23 · sessao ec8ff9755b7a · - · - · origem=Ronald (tmux)
+
+- 2529 F0 — JA FAZ. Coletor já ligado no consumidor do outbox. `app/chamados/reconciliador.py:1772-1786`. Retenções históricas consultáveis pela trilha em `:516-533`.
+- 2530 F8 — JA FAZ, pousada 30/11. `app/docs/BACKLOG.md:2529`, `app/chamados/models.py:4199-4237`.
+- 2531(1,2,6) — JA FAZ. Teste ORM prova corte temporal, duas respostas e validação posterior. `app/chamados/tests/test_e4c_f8_fila_pos_pouso.py:14-141`.
+- 2531(4,5) — FECHAR pela ausência de dano demonstrado ou ESPERA PALAVRA caso sejam mantidos como fatia do ESMERIL. Relógio duplicado na ficha e data UTC na procedência persistem. `app/colaboradores/services/ficha.py:117,282`, `app/ponto/services/procedencia_batida.py:78`, `app/ponto/services/flip_auto.py:136`, `app/docs/CORTES.md:3751`.
+- 2532, 2533 — JA FAZ. A mesma autoridade D3 lê ponteiro e origem, sob trava na retratação. `app/ponto/services/justificativa.py:501-531`, `app/chamados/reconciliador.py:442-468,562-595`.
+- 2535 — FECHAR. Card ainda usa grade independente do chip, porém dano específico [nao medido]. `app/ponto/services/espelho.py:158,190,347,715`, `app/templates/ponto/espelho.html:181-187`. Identificação dos 13 leitores originais [nao verificado].
+- 2537 — FECHAR. Teste permanece inatingível pela A2 real para atestado pendente sobre folga. Falta legislação visual exigindo ambas as classes e medida de dano. `app/ponto/tests/test_espelho_decidiu_icone.py:185-194,232-251`, `app/ponto/precedencia.py:289-304,448-501`, `app/ponto/services/dia_decidido.py:406-412,475-481`.
+
+Consultas, exemplos com datas e cortes enviados ao agente principal.
 
 ## 01/01 19:23 · sessao d4d81bb8669f · - · - · origem=Ronald (tmux)
 
@@ -711,17 +723,4 @@ Suíte, mutantes, banco e latência [nao verificado]. [nao verificado]
 
 LEI-AKITA: origem=app/ponto/livro_marcacao.py:27, testemunha=passe e linha do livro, RED=app/ponto/tests/test_livro_da_marcacao.py:197, quem-mais-le=três portas e contagem do vigia, juizes novos=0, padrao=Single Source of Truth.
 
-## 01/01 18:44 · sessao 5d5af94f2b70 · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: verde | fila 2 | proximo: suíte do comboio com confirmação nominal da A16 | onde: app/core/tests/test_contract_direcao_a16.py:112
-
-1. **Sim.** Os cinco hashes de blob conferem com x_1. A reversão do deslocamento do import reproduz exatamente `bb94b22615`, hash anterior de x_2. `x_2_so_a_volta.patch:1-20`
-2. **Sim.** O único uso de `janela_atual` está imediatamente depois do import local, sob a mesma condição. Nos demais caminhos, `fim` permanece `None`. `app/chamados/services/acoes_chamado.py:564-576`
-3. **Sim na cópia.** A função já existe e possui consumidores anteriores à peça. `app/ponto/janelas.py:72-75`, `app/chamados/views.py:1089-1090`. Versão efetivamente implantada [nao verificado].
-4. **Nenhum teste encontrado** substituindo `acoes_chamado.janela_atual`. As substituições encontradas apontam para o módulo de origem. `app/chamados/tests/test_e4b_c6_memoria.py:140,273`
-5. **Os 14 defeitos foram detectados.** Cura verde com 7.294 testes e dois pulados. `x_5_placar.txt:1-16` [nao verificado]
-6. **A16 respeitada pelo código.** O detector exclui imports internos às funções. `app/core/tests/test_contract_direcao_a16.py:85-121`. Resultado nominal da A16 e RED do import no topo [nao verificado].
-
-Fila anterior de dois itens mantida. `x_6_leitura_anterior.md:1`
-
-_3117 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3118 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
