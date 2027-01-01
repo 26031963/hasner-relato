@@ -1,7 +1,11 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 13:56** · publicado em **01/01/2027 13:57** (UTC-3)
+> Ultima resposta processada: **01/01/2027 13:57** · publicado em **01/01/2027 13:58** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 13:57 · sessao 7bdfb96d1118 · - · - · origem=Ronald (tmux)
+
+Leitura concluída e entregue ao agente principal, incluindo consultas, cortes e situações dos itens 848, 858, 1047 e 1049. Os dados históricos sem trilha suficiente foram marcados como [nao verificado].
 
 ## 01/01 13:56 · sessao a1963af56c73 · ENTRADA-LOTE28-0101 · leitura · origem=Code
 
@@ -634,44 +638,4 @@ RESUMO: bloqueia 3 | fila 1 | proximo: guardar a fatia e registrar no AVISO | on
 
 **Fila 1:** limite absoluto do erro acumulado nas subtrações sucessivas de `falta`, para qualquer quantidade admissível de trechos, [nao verificado]. `ajustes_semanais.py:94–99`
 
-## 01/01 13:26 · sessao 0a362318f2a0 · AEJ-GERADOR · verificador · origem=Code
-
-TRIAGEM: bloqueia 4 | onde: app/ponto/views.py:273
-
-**B1 — Toque que some. Segura.**
-
-- Fato: o Android sem carimbo recebe 403 tanto no GET quanto no POST. Normalmente nem vê o botão. Uma página já aberta pode, porém, enviar o POST depois de mudar o carimbo da sessão. `app/core/middleware.py:281-317`, `app/core/views.py:1281-1284`.
-- Porta: o PWA v2 e a fila offline enviam pela API, isenta do portão. O formulário antigo envia diretamente pelo navegador. `app/templates/ponto/bater_ponto_v2.html:393`, `app/static/pwa.js:169`, `app/templates/ponto/triagem/apto.html:235`.
-- CSRF: uma sessão válida identifica a pessoa mesmo quando o pedido falha. O próprio tratamento do 403 identifica o colaborador para auditoria. A autoria do toque permanece [nao verificado]. `app/core/views.py:1214-1241`. A API também usa `SessionAuthentication`. `app/config/settings/base.py:40`.
-- Aval (1): “antes de qualquer recusa”. O item (2) adia somente quem é parado “por senha provisoria ou cadastro inicial incompleto”. Nenhuma dessas exceções cobre os dois casos. `x_3_aval.txt:5-6`.
-- Cura: reaproveitar o escritor nas recusas de POST E/S com colaborador identificado, preservando o 403. Definir expressamente o tratamento da autoria quando falha CSRF. Estimativa de 30–45 linhas [nao verificado].
-
-**B2 — Toque que vira duas linhas. Segura.**
-
-- Fato: POST E com turno aberto grava um toque e abre a pergunta. Duplicada a página em duas abas, o primeiro POST de confirmação consome a pendência. O segundo grava outro toque e, dentro de cinco minutos da primeira batida válida, retorna `ja_registrada`. Depois dessa janela pode gravar outra batida. Não pergunta novamente, pois veio `confirmar`. `app/ponto/views.py:273-276`, `app/ponto/views.py:343-356`, `app/ponto/services/triagem_batida.py:515-516`, `app/ponto/services/triagem_batida.py:686-689`.
-- Porta: formulário de confirmação real, sem identificador da pergunta. `app/templates/ponto/triagem/turno_confirmar.html:8-11`.
-- Aval (2): “o pedido de confirmar turno aberto e a confirmacao dele sao um toque so”. É a mesma confirmação. `x_3_aval.txt:6`.
-- Cura: identificador da pergunta no formulário e memória na sessão das perguntas já contadas. Confirmação desconhecida ou com sessão perdida continua contando. Preservar o consumo de GPS e foto. Estimativa de 15–25 linhas [nao verificado]. `app/ponto/tests/test_livro_da_marcacao.py:171-180`.
-
-**B3 — TRUNCATE. Segura.**
-
-- Fato: o gatilho cobre UPDATE e DELETE. Existe TRUNCATE genérico da casa, mas dirigido ao schema de ensaio `drill_re`. Uso contra dados reais e permissões efetivas de produção [nao verificado]. `app/ponto/migrations/0084_livro_da_marcacao.py:38`, `scripts/drill_restore.sh:40-49`.
-- Aval (3): “o proprio banco recusa os dois”. TRUNCATE apaga as linhas e, portanto, entra nessa promessa. `x_3_aval.txt:7`.
-- Cura: gatilho adicional `BEFORE TRUNCATE FOR EACH STATEMENT`, com exceção exclusiva para limpeza de teste. Um parâmetro de sessão nos settings de teste serve operacionalmente, mas sozinho pode ser alterado por uma conexão SQL. A autorização do papel de teste também deve ser conferida. Estimativa de 8–15 linhas [nao verificado]. [nao verificado]
-- Settings existentes: `app/config/settings/ci.py:6`, `app/config/settings/ci_tenants.py:9`, `app/config/settings/teste_motor.py:5`, `app/config/settings_test.py:2`. Há também ensaio em `app/config/settings/sombra.py:65`. A necessidade de preservar o flush aparece em `app/ponto/tests/semente_tipos_ausencia.py:1`.
-
-**B4 — Hora da batida. Segura.**
-
-- Fato: dois POST E com a mesma hora disputam a chave única. Se o segundo aguardar atravessando 48 horas de atraso, passa a usar a hora do servidor. O cruzamento do limite de futuro também muda a decisão. `app/ponto/livro_marcacao.py:36`, `app/api/hora_do_aparelho.py:141-153`.
-- Mesmo sem hora do aparelho, o INSERT demora e desloca a hora efetiva. Com hora válida, `agora` ainda decide substituição e autoridade do tipo na fronteira de cinco minutos. `app/api/hora_do_aparelho.py:139`, `app/api/views_core.py:567-578`, `app/api/views.py:589-600`.
-- Porta: ambas as APIs e o formulário do navegador. Neste último, a triagem e a gravação também colhem a hora depois do livro. `app/ponto/services/triagem_batida.py:128`, `app/ponto/services/triagem_batida.py:645-722`.
-- Aval (4): “a batida segue igual”. Proibido: “mudar hora, tipo, recusa, resposta ou ordem da batida”. `x_3_aval.txt:8,16`.
-- Cura parcial: antecipar `agora` nas duas APIs custa duas movimentações de linha. Isso também antecipa o instante original de julgamento. O navegador exige tratamento próprio. A cura integral precisa validar essa mudança de referência temporal [nao verificado].
-
-**5 — Fila. Nenhum bloqueio adicional demonstrado.**
-
-- F3: corpo malfeito tem teste preservando 400 e 403. Mudança nos demais formatos [nao verificado]. `app/ponto/tests/test_livro_da_marcacao.py:157-169`.
-- F4: rollback externo pode apagar o toque. Transação externa envolvendo uma das três portas em produção [nao verificado]. `app/ponto/livro_marcacao.py:36`, `app/config/settings/saas.py:83-93`.
-- F6: a correspondência por janela pode esconder uma falta real na contagem. É defeito de medição, sem perda demonstrada da linha original ou alteração da batida. Fica na fila pelo teto do aval. `app/ponto/livro_marcacao.py:62-75`, `x_3_aval.txt:15`.
-
-_2944 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2945 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
