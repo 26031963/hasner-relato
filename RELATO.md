@@ -32990,3 +32990,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 13:31 colhido PIRAMIDE-DOS-JUIZES verif_ciencia1/r.rc (13:27 rc=0): verde, fila 1; falta a leitura final
 - 13:31 colhido PILULA-UMA-MEDIDA verif_postos2/r.rc (13:28 rc=0): verde, fila 4; Postos pronto para o comboio
 - 13:31 DESPACHO AEJ-GERADOR: a) volta 1 do livro, construtor_livro2 -> Codex
+- 13:33 DESPACHO ENTRADA-LOTE25-0101: a) 12 linhas de escrita e trava, entrada de obra -> Codex
+- 13:33 DESPACHO ENTRADA-LOTE26-0101: a) 13 linhas do que se lê, entrada de obra -> Codex
+- 13:33 DESPACHO PILULA-UMA-MEDIDA: a) leitura da gaveta da ficha, verif_colabg1, atrás da prova -> Codex
