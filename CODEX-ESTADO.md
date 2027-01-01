@@ -1,7 +1,51 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 06:40** · publicado em **01/01/2027 06:40** (UTC-3)
+> Ultima resposta processada: **01/01/2027 06:40** · publicado em **01/01/2027 06:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 06:40 · sessao f3486a13d704 · GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 3 | proximo: devolver ao construtor | onde: app/core/atos_de_gestao.py:365
+
+**Bloqueios**
+
+1. **Confirmação sem nome e dia.** Se a célula for apagada, a frase vira “Confirmou o trabalho de um colaborador”. O próprio escritor também admite `objeto_id=0` quando não existe célula. app/core/atos_de_gestao.py:64,188,467,604; app/ponto/services/veredito_celula.py:723.
+2. **Encerramento parcial invisível.** O admin pode encerrar perguntas escolhidas com sucesso e deixar a disputa aberta. Nesse caso, grava `pergunta_encerrada_pelo_admin`, que continua sendo efeito do sistema. Um clique humano fica sem ato. app/chamados/models.py:2385,2403; app/core/atos_de_gestao.py:374,459.
+
+**Conferência das nove perguntas**
+
+1. **Corrigir e validar.** Um escritor, três entradas: detalhe, fio e Resolver dia. Todas passam a mesma pergunta, conta e request à validação. app/chamados/views.py:600; app/chamados/services/fio.py:1197; app/ponto/services/veredito_celula.py:340; app/chamados/services/acoes_disputa.py:524,533.
+   - Conta nula não casa com outra conta nula na igualdade SQL. O ator de sistema mantém sua precedência. app/core/atos_de_gestao.py:331,584.
+   - Correção persistida seguida de recusa conserva a frase da correção. A devolução continua efeito. app/chamados/services/acoes_disputa.py:535; app/chamados/services/validacao.py:335.
+   - Dois cliques independentes dentro dos dez segundos permanecem indistinguíveis, conforme o corte adotado. Ocorrência em produção [nao verificado]. app/core/atos_de_gestao.py:583.
+
+2. **Confirmar trabalho.** Um escritor com `acoes`. A lavra automática usa outras chaves. O lote do Resolver dia grava por data, com a conta de quem clicou. O outro chamador interno usa `faltou`. app/ponto/services/veredito_celula.py:723; app/ponto/portas/celula.py:1945,1960; app/ponto/views.py:3671; app/ponto/services/declarar_dia.py:245.
+
+3. **Encerrar.** As duas entradas encontradas são humanas. A seleção de várias perguntas produz uma linha se fechar a disputa inteira e zero se permanecer aberta, conforme o bloqueio 2. app/chamados/views_disputa_admin.py:67; app/ponto/services/veredito_celula.py:324; app/chamados/models.py:2403,2420.
+
+4. **Arquivar.** O extra entra em `valor_depois`. Os dois comandos com autor indicado carregam `lote`. O comando `arquivar_prescritos` não carrega essa chave, mas assina com o usuário sistema e recebe o ator de processo. app/chamados/services/arquivo.py:130; app/chamados/management/commands/arquivar_sem_dia_irrecuperavel.py:95; app/chamados/management/commands/arquivar_competencia_encerrada.py:291; app/chamados/management/commands/arquivar_prescritos.py:89; app/core/observ.py:22,123.
+
+5. **Feriado.** Cadastro manual grava `criar` com nome e data. A importação não grava essa ação. A gaveta e Atividades usam escape de template, e o PDF chama `escape` explicitamente. app/core/views_config.py:90,147; app/templates/core/partials/_painel_campo_dia.html:26; app/templates/core/config/_contas_setores_atividades.html:22; app/core/relatorio_pdf.py:80.
+
+6. **Ordem.** Somente as validações reconhecidas como consequência da correção perdem a frase anterior. As quatro promoções restantes eram efeitos. Sistema continua vencendo. app/core/atos_de_gestao.py:331–390,457.
+
+7. **Leitores.** A classificação permanece centralizada nos cinco leitores. Atividades conserva também os acessos, conforme seu contrato anterior. app/core/atos_de_gestao.py:590,665,702,749; app/core/views_painel_campo.py:83,144,200; app/core/views_contas_setores.py:393.
+
+8. **Testes.** As frases esperadas são literais, com comparação da lista inteira. A correção usa a porta real. Nenhum defeito plantado escapou e os 73 testes passaram no placar fornecido. app/core/tests/test_painel_campo.py:351,881,958; x_2_placar.txt:1–10.
+
+9. **Mensagem.** A declaração LEI-AKITA fornecida é coerente com a fonte única e seus leitores. A mensagem efetiva do commit está [nao verificado]. app/core/atos_de_gestao.py:577,665,702,749.
+
+**Teto e produção**
+
+- Produto **16/30**. Teste **60/60**, pelo patch fornecido. app/core/atos_de_gestao.py:336,349,365,374,389,582; app/core/tests/test_painel_campo.py:19,29,351,877.
+- Sem consulta adicional por linha. O `Exists` permanece no SQL e os alvos são carregados por modelo. app/core/atos_de_gestao.py:493,582.
+- Maior tempo diário medido passou de 85 para 100 ms. Última atividade passou de 20 para 31 ms. Lentidão visível na tela [nao verificado]. x_6_producao.txt:2–18. [nao verificado]
+
+**Fila**
+
+1. Cobrir explicitamente precedência com ator de sistema e ordem invertida no mesmo instante. app/core/tests/test_painel_campo.py:351.
+2. Registrar o clique de importação de feriados em obra própria. app/core/views_config.py:147.
+3. Conferir a mensagem efetiva do commit, indisponível na cópia. [nao verificado]. [nao verificado]
 
 ## 01/01 06:40 · sessao d826d96d8ea9 · TROCA-POSTO-FILA-2 · construtor · origem=Code
 
@@ -850,69 +894,4 @@ Contra 30/12, conservaria ou adaptaria estas trocas do x_5:
 
 **Teto honesto para o escopo completo: 120 de produto e 140 de teste**, incluindo folga de 20 e 22 linhas [nao verificado]. A chance de atingir 95 nas duas rodadas permanece [nao verificado]. [nao verificado]
 
-## 01/01 05:33 · sessao be62ae19ed5a · HAIKU-OPERADOR-FAZ · leitura · origem=Code
-
-RESUMO: 13 causas | dono A: 8 pedidos | dono B: 32 | dono C: 5 | proximo: aviso ao Ronald | onde: app/core/intake_operador.py:149
-
-São 45 pedidos distintos no anexo. Dois deles, 53 e 87, contam como certos pelo próprio aval. Excluindo esses dois, sobram 43 distintos e as notas de 61 e 63 nas duas rodadas. (x_1:1-80, x_3:13)
-
-### 1. Tabela por causa
-
-| Dono | Causa | Quantos | Pedidos `n` | Onde ocorre |
-|---|---|---:|---|---|
-| B | Nome acompanhado do posto é tratado como sobrenome. | 16 | 6, 9, 13, 15, 20, 26, 38, 39, 57, 60, 64, 67, 81, 82, 89, 96 | app/core/intake_operador.py:149 |
-| B | Nome acompanhado do horário de trabalho é recusado. | 3 | 23, 54, 84 | app/core/intake_operador.py:141, 245 |
-| A | Nome cortado, mesmo encontrando a pessoa certa. | 2 | 53, 87 | app/core/intake_operador.py:152, 259 |
-| B | Nome acompanhado da palavra «mãe» é recusado. | 1 | 94 | app/core/intake_operador.py:149 |
-| B | Palavras de ligação ou explicação junto da data impedem sua leitura. | 6 | 1, 12, 40, 73, 75, 90 | app/core/intake_operador.py:40, 297 |
-| A | Dia da semana com «passada», «outra» ou «q vem» não é interpretado integralmente. | 6 | 29, 49, 61, 65, 66, 74 | app/core/intake_operador.py:40 |
-| B | Dois dias expressos com «e» ou «nem» são recusados pela forma da frase. | 4 | 50, 58, 72, 100 | app/core/intake_operador.py:40, 104 |
-| B | Mês escrito por extenso fora do trecho apontado invalida a data já lida. | 2 | 43, 88 | app/core/intake_operador.py:302 |
-| C | Modelo informa duração não solicitada. | 1 | 17 | app/core/intake_operador.py:106 |
-| C* | Modelo informa pessoa afastada que o gabarito esperava deixar em aberto. | 1 | 22 | app/core/intake_operador.py:255 |
-| C | Modelo inventa o trecho «licenca paternidade». | 1 | 42 | app/core/intake_operador.py:119, 290 |
-| C | Modelo procura horário errado e não entrega a escala. | 1 | 71 | app/core/intake_operador.py:242, 280 |
-| C | Modelo escolhe corrigir escala quando o pedido era registrar folga. | 1 | 99 | app/core/views_ia.py:528 |
-| | **Total** | **45** | | |
-
-### 2. Causas simultâneas
-
-- 13 também perde «proxima segunda», 39 perde «ontem nem anteontem» e 96 perde a data por deixar janeiro fora do trecho. (app/core/intake_operador.py:40, 302)
-- 40 perde «ja hoje» e acaba usando o primeiro plantão como início da escala. (app/core/intake_operador.py:297)
-- 58, 61, 73 e 100 também apresentam valores de data errados em chamadas do modelo. 57 omite a pessoa na segunda rodada. 99 sofre a recusa de data na primeira rodada. (x_1:21, 23, 30, 41, 61, 79, 80)
-- 66 ainda encontra férias sem saldo. (app/core/views_ia.py:565)
-
-### 3. O que o aval realmente pede nas causas B
-
-| Causa | Pedido do aval | Pedidos recuperáveis pela leitura |
-|---|---|---:|
-| Nome e posto | Conferir as palavras do nome e usar o posto expressamente informado para desempatar. (x_3:7, x_4:4) | 13 de 16 |
-| Nome e horário | Conferir o nome e permitir reconhecer a pessoa pelo horário informado. (x_3:7, app/core/intake_operador.py:124) | 2 de 3. O 54 depende de saldo de férias [nao verificado]. |
-| Nome e «mãe» | Conferir as palavras que constituem o nome. (x_3:7) | 1 de 1 |
-| Ligações junto da data | Ler integralmente a data expressa, incluindo seu contexto. (x_3:11) | 6 de 6 |
-| Dois dias | Perguntar quando algum dia ficou sem identificação. (x_4:5) | 4 de 4 |
-| Mês por extenso | Considerar o dia e o mês expressos antes de aceitar a data. (x_3:11) | 2 de 2 |
-
-As estimativas consideram recuperação em pelo menos uma rodada, pelos valores fornecidos. Nova execução [nao verificado].
-
-### 4. Decisões A que cabem ao Ronald
-
-- **Nome cortado (2):** o aval manda perguntar quando houver «palavra cortada ou com erro de digitacao». Quer aceitar diretamente um nome cortado quando aparecer uma única pessoa? (x_3:7)
-- **Dia da semana (6):** o aval manda perguntar quando o trecho não puder ser lido integralmente. Quer que essas expressões sejam interpretadas diretamente, inclusive «segunda passada» como a segunda mais recente? (x_3:11)
-
-### 5. Prévias graves e comportamento de 30/12
-
-- **22:** saiu atestado para P22, de 21 a 25/12. A versão anterior filtrava somente ativos. Hoje aceita afastados por determinação expressa do aval. Pelo código anterior, perguntaria a pessoa. C* foi contado pela divergência entre modelo e gabarito, mas existe uma divergência do próprio gabarito com o aval. (x_1:7, 48, x_3:5, app/core/intake_operador.py:255, versão anterior:237)
-- **17:** saiu declaração de um dia, tratando «ontem» também como duração informada. A versão anterior aceitava a mesma inferência. Um dia já é a duração automática do sistema quando omitida. (x_1:46, app/core/intake_operador.py:106, app/core/views_ia.py:577)
-- **99:** saiu correção da âncora da escala de P19, valendo desde 21/12, quando se pediu folga em 27/12. Com a mesma chamada errada, a versão anterior também encaminharia a correção de escala. (x_1:79, app/core/views_ia.py:528, 696)
-
-### 6. Risco de reabrir erros graves
-
-**Sim, se as recusas forem retiradas indiscriminadamente.**
-
-- Pessoa: «joao silv» poderia voltar a escolher diretamente um candidato parecido caso fosse dispensada a conferência das palavras inteiras. (x_4:3, app/core/intake_operador.py:151, 259)
-- Data: «dia 5 ou 7», com o modelo apontando somente «7», poderia gerar prévia antes da escolha do dia caso fosse dispensada a conferência do restante da frase. (x_4:5, app/core/intake_operador.py:115, 302)
-
-A maior perda está nas **20 recusas de pessoa do grupo B**. O código passou a exigir que palavras descritivas do colaborador também pertençam ao seu nome. (app/core/intake_operador.py:149, 259)
-
-_2791 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2792 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
