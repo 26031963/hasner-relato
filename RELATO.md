@@ -1,4 +1,5 @@
 
+
 AVISO: CLEAR devido desde 05:16
 PAREI: ! AEJ-GERADOR, o livro dos toques não fechou na última volta | RESPONDIDA por LIVRO-TODA-CONFIRMACAO-0101-1915 (19:10 01/01, opção (a), toda confirmação ganha linha) | espera Ronald, só o livro e a parte que depende dele; o comboio desta noite sobe sem ele e as outras obras seguem
 O LIVRO ESTÁ GUARDADO, como você mandou, e nada dele está no ar. O que já está certo: todo toque das três portas ganha linha antes de o sistema decidir, a linha não se altera nem se apaga, a resposta é a de hoje, e os 43 defeitos plantados foram pegos. O que não fechou é só uma coisa: reconhecer, na hora do toque, qual é a primeira confirmação de um pedido, para não dar linha a ela. A leitura achou quatro cantos em que isso erra: duas abas pedindo no mesmo segundo; o banco falhando bem na hora de uma confirmação dupla; o servidor reiniciado entre o pedido e a confirmação; e um milésimo de segundo que sobra na hora da batida. Os três primeiros deixam uma confirmação sem linha; nenhum foi visto de verdade, saíram da leitura do código.
@@ -20298,6 +20299,14 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 19:18:02 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:d6ff93fa11 (41 car., na trilha privada)
+
+**01/01 19:17:56 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:d6ff93fa11 (41 car., na trilha privada)
+
+**01/01 19:17:50 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:d6ff93fa11 (41 car., na trilha privada)
+
+**01/01 19:14:46 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0dc1b3653b (2296 car., na trilha privada)
+
 **01/01 19:07:57 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:121360ebfc (2524 car., na trilha privada)
 
 **01/01 18:25:02 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:ac40eb8aff (1395 car., na trilha privada)
@@ -33331,7 +33340,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:59 colhido O280 construtor_j8/r.rc (18:58 rc=0): a cópia é igual ao ensaio; 16 de 20 de produto e 38 de 45 de teste, somando a volta e o acerto. A leitura sai quando a prova fechar.
 - 19:04 DESPACHO ENTRADA-LOTE58-0101: dezoito linhas da fila -> Codex
 - 19:10 colhido CENTRAL-DE-ACAO-LISTA-F5 c76/rodada_c/elos/r.rc (19:08 rc=0): as conferências elo a elo dos sete elos da rodada c fecharam verdes; falta a suíte inteira, a bateria de selos e o pouso
-- 19:10 colhido PILULA-UMA-MEDIDA dossie_tres_erros/r.rc (19:04 rc=0): dois viram peça pela medida na cópia de ensaio. Cor da falta no calendário: 6 pessoas e 7 dias em 01/2027, 47 pessoas e 78 dias em 12/2026. Ciência de hora extra em lote: na empresa 2 o botão anuncia 347 pessoas e alcança 190 em 01/2027, e 382 por 227 em 12/2026. O nome com apóstrofo (1 pessoa ativa) entra junto da peça de tela
+- 19:10 colhido PILULA-UMA-MEDIDA dossie_tres_erros/r.rc (19:04 rc=0): dois viram peça pela medida na cópia de ensaio. Cor da falta no calendário: 6 pessoas e 7 dias em 01/2027, 47 pessoas e 78 dias em 12/2026. Ciência de hora extra em lote: na empresa 2 o botão anuncia 347 pessoas e alcança 223 em 01/2027, e 382 por 259 em 12/2026. O nome com apóstrofo (1 pessoa ativa) entra junto da peça de tela
 - 19:11 recebido aval LIVRO-TODA-CONFIRMACAO-0101-1915: registrado em PROMPTS, CORTES, LEIS e BACKLOG; o PAREI das 18:54 marcado como respondido
 - 19:11 DESPACHO AEJ-GERADOR: conferência do LIVRO-TODA-CONFIRMACAO-0101-1915 -> Codex; a sessão ensaia a volta na pista3 enquanto isso
 - 19:11 colhido O280 r_j8/r.rc (19:10 rc=1): código certo verde nos 291 testes e 23 de 25 defeitos pegos; escaparam x3_laco_sem_a_conta e y8_identidade_literal, a sessão confere se ainda mudam alguma resposta
+- 19:17 colhido LIVRO-TODA-CONFIRMACAO-0101-1915 r.rc (19:14 rc=0): aval conferido no Codex, verde, sem divergência; as duas notas dos contratos das partes 2 e 3 estão escritas
+- 19:17 DESPACHO AEJ-GERADOR: construtor_livro15, a volta do LIVRO-TODA-CONFIRMACAO-0101-1915 -> Codex, sobre o ensaio livro16 verde na pista (199 de 240 e 370 de 370)
+- 19:17 DESPACHO GESTAO-HE-FORMA: construtor_c1, a ciência em lote anuncia quem ela alcança, 20/45 -> Codex, assim que o ensaio fechar
+- 19:18 superado GESTAO-HE-FORMA construtor_c1/r.rc (19:18 rc=8): o pedido saiu sem a linha de quem escreve; corrigido e refeito em construtor_c2
+- 19:18 DESPACHO GESTAO-HE-FORMA: construtor_c2 -> Codex
