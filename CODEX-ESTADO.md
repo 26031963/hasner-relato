@@ -1,7 +1,65 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 23:50** · publicado em **31/12/2026 23:53** (UTC-3)
+> Ultima resposta processada: **31/12/2026 23:59** · publicado em **01/01/2027 00:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 23:59 · sessao 3f1b0b39a785 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED e mutantes | onde: app/chamados/tests/test_central_supervisor.py:70
+
+- **T-1 — linha 70.** Cada combinação de rota e supervisor aquece o cache antes da medição. As exigências originais permanecem na linha 72.
+- **T-2 — linhas 81–83.** Espaço abre o seletor após Tab. O adaptador DevTools fornece o texto da tecla em `app/core/tests/test_smoke_supervisao_campo.py:145`. Home, setas e Enter completam a escolha.
+- **T-3 — linhas 81–92.** Ramo do mouse e conferências preservados, inclusive console sem erros.
+
+**Mutantes para o Code:** remover o aquecimento da linha 70 reproduz a queda da contagem. Remover a abertura por Espaço da linha 81 reproduz a navegação que cancela pedidos.
+
+**Teto:** 93 → 93 linhas. Somente o arquivo autorizado foi alterado. Sintaxe Python e `git diff --check` conferidos.
+
+Resultado no Chromium e na suíte: [nao verificado]. [nao verificado]
+
+## 31/12 23:54 · sessao 2284e415c806 · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED e mutantes | onde: app/colaboradores/tests/test_lista_no_modelo.py:31
+
+**Cura entregue na cópia.**
+
+- **C-1:** restauradas as medidas anteriores abaixo de 769px. `app/templates/colaboradores/lista.html:18-23`
+- **C-2:** proteção e letra de 11px preservadas no desktop. `app/templates/colaboradores/lista.html:24-28`
+- **C-3:** borda zerada e margens restauradas. `app/templates/colaboradores/lista.html:19-21`
+- **C-4:** prova das três marcas e do nome curto a 480, 600 e 768px. `app/colaboradores/tests/test_lista_no_modelo.py:31-35,67,76`
+- **C-5:** diff restrito aos dois arquivos autorizados. `app/templates/colaboradores/lista.html:18` e `app/colaboradores/tests/test_lista_no_modelo.py:31`
+
+### Teto
+
+| Arquivo | Adições | Remoções |
+|---|---:|---:|
+| Produto | 6 | 0 |
+| Teste | 7 | 7 | [nao verificado]
+
+Produto **6/8**. Teste **87/87 linhas**. `git diff --numstat` conferido. [nao verificado]
+
+### Conta da largura a 480px
+
+T representa a largura do texto na fonte e no peso indicados. Valores incluem padding e margem esquerda.
+
+| Marca | Antes da volta 1 | BASE atual | Após a cura |
+|---|---|---|---|
+| senha | T₉ + 12px | T₁₁ seminegrito + 16px | T₉ + 12px |
+| rev | T₉ + 10px | T₁₁ seminegrito + 16px | T₉ + 10px |
+| A definir | T₁₁ + 12px | T₁₁ seminegrito + 16px | T₁₁ + 12px |
+
+`app/templates/colaboradores/lista.html:19-22`, `app/static/css/hasner-ponto.css:498-506` e anexo `x_2_volta1.patch`. Larguras efetivas no navegador [nao verificado].
+
+### Dois defeitos para plantar
+
+| Trecho literal | Troca |
+|---|---|
+| `font-size:9px` | `font-size:11px` |
+| `border:0` | `border:1px solid transparent` |
+
+Ambos em `app/templates/colaboradores/lista.html:19`. A falha esperada é `senha medida`, pela prova em `app/colaboradores/tests/test_lista_no_modelo.py:34`.
+
+Sintaxe Python e `git diff --check` conferidos. RED, mutantes e execução no navegador [nao verificado].
 
 ## 31/12 23:50 · sessao 55c94db709ab · INTERVALO-PELO-ADMIN · verificador · origem=Code
 
@@ -992,268 +1050,4 @@ As mortes esperadas são hipóteses de RED para a sessão certificar [nao verifi
 
 Perguntas de lei: 0.
 
-## 31/12 21:28 · sessao ba9b1cde754f · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: achado | proximo: prova e suíte pela sessão | onde: app/templates/core/_drawer_generico.html:16
-
-**P-1 a P-4 cumpridos.**
-
-- P-1. Atribuição direta da origem do foco restaurada. `app/templates/core/_drawer_generico.html:16`
-- P-2. Conferência de fechamento por Esc preservada. `app/ponto/tests/test_smoke_gaveta_ausencia.py:47`
-- P-3. Proteção do GPS preservada. `app/static/js/geo-colab-map.js:35`
-- P-4. Guarda com `.closest()` retirada integralmente. `app/templates/core/_drawer_generico.html:16`
-
-**Retirada do caso B**
-
-- Preparações `origem.focus()` e `link.focus()`.
-- Conferência `document.activeElement===origem`.
-
-Os três modos de fechamento pela tela Ausências continuam cobertos. `app/ponto/tests/test_smoke_gaveta_ausencia.py:72-75`
-
-**Defeitos plantados**
-
-O mutante que elimina a guarda da origem externa deixa de valer, pois essa guarda foi retirada do produto. `app/templates/core/_drawer_generico.html:16`
-
-A correspondência com os identificadores n1, n3, n4, n5, n6, n7, v1, v2, v3 e v4 está [nao verificado]. Os anexos não definem essas mutações.
-
-**Diff conferido**
-
-| Arquivo | Entram | Saem |
-|---|---:|---:|
-| `_drawer_generico.html` | 1 | 1 |
-| `test_smoke_gaveta_ausencia.py` | 1 | 3 |
-
-RED fornecido em x_4. Verde na árvore nova [nao verificado]. Diff entregue na cópia, sem commit. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-## 31/12 21:24 · sessao 1a6942622e45 · PILULA-UMA-MEDIDA · leitura · origem=Code
-
-RESUMO: a peça cabe em 28 linhas de produto propostas, inclusive teclado, sem alterar o CSS comum | proximo: brief da peca 1 | onde: app/templates/colaboradores/lista.html:21, app/templates/colaboradores/partials/_lista_tabela.html:16, app/templates/core/_filtro_praca.html:3
-
-A cópia já contém as medidas da casa, o leitor de `data-nome` e a moldura da gaveta de Ausências. O aproveitamento dessas peças é suficiente para construir a lista. (`app/static/css/hasner-ponto.css:298,342,408,448,523`, `app/templates/core/_drawer_generico.html:134`).
-
-O primeiro `cat` não encontrou `x_1_aval.txt` e os três `git grep` falharam porque a cópia não contém o repositório Git. Completei as buscas com `rg` e usei o aval fornecido no enunciado. As contagens de acesso em produção e as medidas efetivas no navegador permanecem [nao verificado].
-
-## 1. O que muda
-
-Para as referências abaixo, `lista` designa `app/templates/colaboradores/lista.html` e `tabela` designa `app/templates/colaboradores/partials/_lista_tabela.html`.
-
-| Letra | Hoje | Novo | Linhas que entram |
-|---|---|---|---:|
-| a | `span` com letra 14, peso 700 | `<h1>Colaboradores <span ...>({{ total }})</span></h1>` | 1 em lista:21 |
-| b | Busca com lupa, borda `#e2e8f0`, canto 8 e medidas inline | `class="hx-campo-filtro"`, placeholder `Nome, matrícula ou CPF...`, manter `style="width:220px;"` | 3 em lista:33-35 |
-| b | Selects de situação e empresa com medidas inline | `class="hx-campo-filtro"` em ambos | 2 em lista:36,43 |
-| b | Praça com lupa e borda `#e2e8f0` | `class="hx-campo-filtro"`, placeholder `Pra&ccedil;a...`, manter largura 150px | 2 em app/templates/core/_filtro_praca.html:3,6 |
-| c | Matrícula com fonte própria, nome, cargo, empresa, posto e admissão com letra própria | Herdar a letra da `hx-table`, mantendo o negrito do nome e a cor do cargo | 6 em tabela:18,20,23,24,25,42 |
-| d | `senha`, `rev` e `A definir` com estilos próprios | `<span class="badge badge-warn">` em cada um | 3 em tabela:21,28,30 |
-| e | Admitir, Filtrar e Limpar com letra e padding inline | Suprimir o atributo `style`, conservando as classes atuais | 3 em lista:22,50,51 |
-| f | `<tr class="col-row" data-volta-reabrir="calendario-{{ c.pk }}">` | Acrescentar `data-nome="{{ c.nome }}"` na abertura da linha | 1 em tabela:16 |
-
-A regra do título já entrega 18px, peso 600. Os campos entregam letra 12, padding 5×8, canto 6, borda `#cbd5e1`, com 10px laterais na busca. O botão entrega letra 12,5 e padding 6×14. O amarelo já existe na `badge-warn`. (`app/static/css/hasner-ponto.css:298,342-368,378-392,512-524`).
-
-### Complemento de teclado dentro do teto
-
-Hoje a pessoa abre pelo `onclick` do `<tr>`, que não recebe foco normalmente. As duas âncoras da paginação também carecem de `href`. (`tabela:16-17,55,59`).
-
-Proposta que reaproveita o próprio clique da linha, sem acrescentar JavaScript ao produto.
-
-```html
-<button type="button" class="col-nome"><strong>{{ c.nome }}</strong></button>
-```
-
-O clique nativo do botão propaga até a linha e entrega o mesmo `this` ao `abrirPainelColab`. A alteração ocupa a linha já contabilizada em c). Acrescentar cinco linhas de CSS local para herdar a fonte, retirar o desenho do botão e oferecer foco visível, seguindo o precedente de Vincular. (`tabela:17,20`, `app/templates/colaboradores/vincular.html:13-14`).
-
-Na paginação, trocar as duas âncoras por `button type="button"`, preservando integralmente os atributos HTMX, textos e medidas atuais. (+2 linhas, `tabela:55,59`).
-
-### Conta do teto
-
-| Arquivo | a–f | Teclado | Total proposto |
-|---|---:|---:|---:|
-| `lista.html` | 9 | 5 | 14 |
-| `_lista_tabela.html` | 10 | 2 | 12 |
-| `_filtro_praca.html` | 2 | 0 | 2 |
-| **Total** | **21** | **7** | **28** |
-
-Sobram **22 linhas das 50**. A conta é de linhas propostas que entram, incluindo substituições. O diff efetivo é [nao verificado].
-
-Economia principal. Zero linhas novas em `hasner-ponto.css`, `_drawer_generico.html`, `hasner-table.js` e na view. (`app/static/css/hasner-ponto.css:298,342,352,448,523`, `app/templates/core/_drawer_generico.html:134`, `app/colaboradores/views.py:1256-1325`).
-
-## 2. Quem mais lê
-
-### Filtro comum de praça
-
-Nove inclusões confirmadas. Em todas, a troca visual esperada é a retirada da lupa do placeholder e a borda `#cbd5e1` do campo de texto. As medidas restantes já coincidem com as da classe comum. (`app/templates/core/_filtro_praca.html:3-7`, `app/static/css/hasner-ponto.css:342-348`).
-
-| Tela | Inclusão |
-|---|---|
-| Colaboradores | `app/templates/colaboradores/lista.html:49` |
-| Postos | `app/templates/colaboradores/postos.html:36` |
-| Férias vencendo | `app/templates/relatorios/ferias_vencendo.html:24` |
-| Inconsistências | `app/templates/relatorios/inconsistencias.html:20` |
-| Horas do mês | `app/templates/relatorios/horas_mes.html:26` |
-| Absenteísmo | `app/templates/relatorios/absenteismo.html:20` |
-| Benefícios consolidado | `app/templates/relatorios/beneficios_consolidado.html:30` |
-| Atestados | `app/templates/relatorios/atestados.html:22` |
-| Afastados | `app/templates/relatorios/afastados.html:18` |
-
-A escolha continua usando `fp-inp`, `fp-pk`, o campo oculto `name="praca"`, os itens `fp-item` e `fpPick`. (`app/templates/core/_filtro_praca.html:3-35`).
-
-### Consumidores de `.hx-table`
-
-A busca encontrou 69 declarações de tabela em 65 arquivos de template. Censo abaixo, com caminhos relativos a `app/templates/`.
-
-| Grupo | Arquivos e linhas |
-|---|---|
-| Chamados | `chamados/partials/tabela_chamados.html:5`, `_he_da_central.html:4`, `_lista_chamados.html:15` |
-| Colaboradores | `colaboradores/beneficios_colaborador.html:16`, `configuracao_va.html:45`, `conta_bancaria_historico.html:16`, `editar.html:185`, `empresas.html:15`, `fila_solicitacoes_beneficio.html:39`, `gestao_usuarios.html:14`, `linhas_transporte.html:45`, `pracas.html:15`, `vincular.html:54` |
-| Colaboradores, parciais | `colaboradores/partials/_lista_tabela.html:2`, `_postos_tabela.html:2`, `colaboradores/uniformes/_gaveta.html:8`, `_pecas.html:16`, `lista.html:15` |
-| Core | `core/dashboard_supervisor.html:37,59,81,107`, `core/log_auditoria.html:42` |
-| Configurações | `core/config/_contas_setores_atividades.html:14`, `aplicacoes.html:75`, `carga_semanal.html:12`, `feriados.html:32`, `parametros.html:26`, `saude.html:25`, `sindicatos.html:11` |
-| Férias | `ferias/_secao_colab.html:112`, `agendar_lote.html:32`, `cancelar_admin_massa.html:35`, `saldo.html:54`, `solicitacoes.html:7` |
-| Folha | `folha/_gestao_colunas.html:62`, `_gestao_lista.html:22`, `_gestao_txts.html:4`, `_rescisao_emissoes.html:3`, `_rescisao_lista.html:4`, `_rescisao_posicao.html:46`, `_retrato_lista.html:23`, `historico_exportacoes.html:7`, `integracoes_lista.html:15`, `rubricas_quadro.html:35,68` |
-| Holerite | `holerite/confirmacao.html:20`, `lista_dp.html:46` |
-| Ponto | `ponto/ausencias.html:101`, `batidas_offline_pendentes.html:39`, `fechamento.html:259`, `fila_justificativas.html:86`, `flip_fila.html:7`, `gestao_he_periodo_previa.html:42`, `historico_atestados.html:32`, `importar_aej.html:35`, `motivos_retratacao.html:17`, `tipos_ausencia.html:29`, `turnos_abertos.html:66` |
-| Relatórios | `relatorios/absenteismo.html:24`, `afastados.html:22`, `atestados.html:26`, `atestados_lote.html:58`, `beneficios_consolidado.html:47`, `extrato_parcial.html:47`, `ferias_vencendo.html:28`, `horas_mes.html:46`, `inconsistencias.html:24`, `ranking_furos.html:52` |
-
-O Painel Situacional usa `.hx-table-modelo`, que compartilha as regras visuais. A supressão dos estilos inline exclusivamente na lista preserva também esse consumidor. (`app/templates/colaboradores/partials/painel_situacional.html:287`, `app/static/css/hasner-ponto.css:448-485`).
-
-### Quem abre a ficha e quem lê o texto
-
-- **Lista** chama `abrirPainelColab` passando o `<tr>`. (`tabela:16-17`).
-- **Postos** chama a mesma função passando um botão que já possui `data-nome`. (`app/templates/colaboradores/partials/painel_posto.html:61`).
-- **Folha** chama `abrirDrawer` diretamente, com nome e competência. (`app/templates/folha/_retrato_lista.html:61`, `app/templates/folha/_gestao_lista.html:36`).
-- **Benefícios** tem seu próprio leitor da linha, com `data-cid` e `data-nome`, e chama `abrirDrawer`. (`app/templates/colaboradores/_tabela_beneficios.html:24,37`, `app/templates/colaboradores/beneficios_lista.html:84-86`).
-- O fallback que lê o primeiro texto da linha está centralizado na função comum. (`app/templates/core/_drawer_generico.html:134`).
-- O motor da tabela consome `data-value` ou texto da célula para ordenação e largura automática. (`app/static/js/hasner-table.js:35-39,193-214`).
-- A volta do calendário procura `data-volta-reabrir` e executa seu clique. (`app/templates/core/_posicao_volta.html:147-151`).
-
-## 3. A tabela
-
-A altura de 28px já está declarada no CSS. A diferença atual está principalmente na letra escrita dentro das células. (`app/static/css/hasner-ponto.css:448-469`).
-
-| Célula | Letra atual | Altura e conteúdo |
-|---|---|---|
-| Mat | 11px, monospace | Texto, altura CSS 28px. `tabela:18` |
-| Nome | 12px, negrito | Selo eventual `senha`, hoje 9px. `tabela:19-21` |
-| Cargo | 12px, cinza | Texto ou travessão. `tabela:23` |
-| Empresa | 12px | Texto. `tabela:24` |
-| Posto | 12px | Selo `rev` de 9px ou `A definir` de 11px. `tabela:25-31` |
-| Situação | 11px | Badges da casa. `tabela:33-40` |
-| Admissão | 12px | Data ou travessão. `tabela:42` |
-
-Todas as células herdam padding vertical de 2px por lado, borda inferior de 1px, `line-height:1.2`, `white-space:nowrap` e altura de 28px. O cabeçalho já tem letra 10px e altura 28px. (`app/static/css/hasner-ponto.css:456-485`).
-
-**O que pode aumentar a altura**
-
-- O badge da casa tem 11px × 1,4 + 4px de padding, aproximadamente 19,4px. Com a folga e borda da célula, a conta simples dá 24,4px. Cabe nominalmente em 28px. A medida real com alinhamento de texto deve ser conferida no navegador. (`app/static/css/hasner-ponto.css:460-469,512-519`).
-- Nenhuma das sete células de pessoa contém foto ou SVG. (`tabela:18-42`).
-- O botão nativo proposto para o nome deve herdar letra e altura e ter padding e borda zerados. (`tabela:20`, `app/templates/colaboradores/vincular.html:13-14`).
-- Os botões da paginação ficam após a tabela. (`tabela:48-61`).
-- A linha de lista vazia tem padding de 24px e constitui um caso separado das 25 linhas de pessoas. (`tabela:45`).
-
-A altura calculada atualmente é **28px como medida CSS**. A altura efetiva de cada linha antes e depois, inclusive as que contêm dois conteúdos alinhados, permanece [nao verificado].
-
-### Largura arrastada
-
-A chave é `localStorage["hx.table.v2:colaboradores"]`. Dentro dela ficam largura e visibilidade por `data-col`, ordenação e densidade. É uma preferência do navegador e da origem, compartilhada por usuários que utilizem o mesmo perfil do navegador. (`app/static/js/hasner-table.js:11,46-50,63-86`).
-
-A restauração aplica a largura ao `th` e aos `td`, e o arrasto grava a preferência ao soltar. (`app/static/js/hasner-table.js:89-110,151-167`).
-
-Preservar `class="hx-table"`, `data-key="colaboradores"`, todos os `data-col` e `data-value`. Assim, as preferências existentes continuam legíveis. (`tabela:2,5-11,18-42`).
-
-Há uma limitação anterior à peça. A paginação HTMX substitui a tabela inteira, enquanto a inicialização automática do motor ocorre em `DOMContentLoaded`. A preferência continua armazenada, mas a largura visual poderá voltar à inicial durante um swap, até uma recarga completa. (`tabela:55,59`, `app/static/js/hasner-table.js:280-283,360-367`). Ocorrência efetiva no navegador [nao verificado].
-
-## 4. O nome na gaveta
-
-**Sim. Basta acrescentar `data-nome="{{ c.nome }}"` à linha para resolver o título nesta peça.** O leitor já prefere o atributo ao primeiro texto, e `abrirDrawer` escreve o título com `textContent`. (`app/templates/core/_drawer_generico.html:20,125-144`).
-
-Funciona pelo desenho atual em quatro situações.
-
-- Render inicial da lista. (`app/colaboradores/views.py:1325`, `lista:57`).
-- Filtro e ordenação por endereço, que renderizam novamente as linhas. (`app/colaboradores/views.py:1259-1298`, `tabela:5-11`).
-- Ordenação local, que move o próprio elemento `<tr>`. (`app/static/js/hasner-table.js:208-218`).
-- Paginação HTMX, que renderiza novamente o mesmo partial. (`app/colaboradores/views.py:1323-1324`, `tabela:55,59`).
-
-As duas cascas carregam o mesmo CSS, motor de tabela e drawer. (`app/templates/base.html:17,84,406`, `app/templates/base_app.html:17,78,154`).
-
-Há uma particularidade importante. A lista declara literalmente `{% extends 'base.html' %}`. Os smokes existentes exercitam a segunda casca substituindo o pai durante o render do teste. É esse precedente que deve ser reaproveitado. (`lista:1`, `app/core/tests/test_smoke_drawer_resposta_atrasada.py:113-138`).
-
-### Aspas e acento
-
-Usar a variável Django diretamente em atributo delimitado por aspas duplas, como já faz Postos. O escape HTML padrão transforma as aspas em entidades, o DOM entrega o valor decodificado e o título usa `textContent`. Acentos permanecem no nome. (`app/config/settings/base.py:72-91`, `app/templates/colaboradores/partials/painel_posto.html:61`, `app/templates/core/_drawer_generico.html:20,134`).
-
-Caso de prova obrigatório proposto, `col02 D'Ávila "Neto"`, com comparação exata entre nome da fixture, `getAttribute('data-nome')` e título da gaveta. Execução [nao verificado].
-
-## 5. As provas
-
-### Testes existentes e o que cobram [nao verificado]
-
-Caminhos relativos a `app/`.
-
-| Teste | Cobrança encontrada | [nao verificado]
-|---|---|
-| `colaboradores/tests/test_selo_situacao_e_lampada.py:139-164` | Palavra do juiz na tabela e filtro Afastados. Preservar integralmente. |
-| `core/tests/test_selo_performance.py:157,354-370,421-424` | Teto de 14 consultas na fixture existente. Preservar. |
-| `core/tests/test_selo_navbar_preguicosa.py:102-108` | Navbar presente e badge correto. |
-| `core/tests/test_smoke_drawer_resposta_atrasada.py:71-89,163-168` | A abertura atrasada não sobrescreve a outra ficha. O título esperado é obtido dinamicamente da abertura. |
-| `core/tests/test_smoke_gaveta_carrega_uma_vez.py:111,276-300` | Abre a ficha pela linha e exercita Férias. |
-| `core/tests/test_smoke_escala_botao_admin.py:17-30` | Abre a ficha e chega à escala administrativa. |
-| `colaboradores/tests/test_volta_calendario_drawer.py:66-77` | Reabertura do calendário pela função comum. |
-| `colaboradores/tests/test_volta_calendario_chamado.py:119-138` | Origem e filtros carregados na volta. |
-| `core/tests/test_selo_volta_ao_contexto.py:557-588` | A origem da ficha e os filtros sobrevivem à volta. |
-| `core/tests/test_smoke_gaveta_do_posto.py:330-355` | Abre a ficha por Postos e confere a continuidade da gaveta. |
-| `ponto/tests/test_smoke_gaveta_ausencia.py:79` | Depois da ausência, a ficha abre com o nome correto. Continua valendo nesta peça. |
-
-Leitores indiretos de Postos e Benefícios encontrados pela busca original. `core/tests/test_supervisao_campo.py:597,602`, `core/tests/test_painel_campo_postos.py:238`, `colaboradores/tests/test_troca_de_posto_leva_a_escala.py:245`, `colaboradores/tests/test_j3_chave_acao.py:39,43,47`, `colaboradores/tests/test_get_sanitizado.py:34`.
-
-**Cobranças de aparência que precisam mudar:** nenhuma asserção específica sobre os atuais 14px do título, 12px das células, lupa ou rosa do `rev` foi encontrada nos leitores diretos. O teste de resposta atrasada pode ganhar a expectativa explícita `'tituloB': self.bia.nome` no cenário de Colaboradores, tornando o título uma cobrança independente do valor recebido da abertura. (`app/core/tests/test_smoke_drawer_resposta_atrasada.py:71,163-168`).
-
-A guarda do modelo já existe, mas sua lista de provas ainda não contém Colaboradores. (`app/core/tests/test_modelo_da_casa.py:21,101-106`). O teste de origem única das pílulas varre os templates e o CSS e permanece aplicável. (`app/core/tests/test_pilula_uma_medida.py:38-66`).
-
-### Teste novo [nao verificado]
-
-Reaproveitar **`Cena`**, de `app/chamados/tests/test_resolver.py:35-64`, que já fornece admin autenticado, duas empresas, duas praças, dois postos e três pessoas. Usar o relógio de 31/12/2026.
-
-Para o navegador, reaproveitar estas três peças existentes.
-
-- Troca do pai por `ExtendsNode.get_parent` nas duas cascas. (`app/core/tests/test_smoke_drawer_resposta_atrasada.py:117-138`).
-- `NavegadorComPortas.navegar`, que aceita largura e altura e usa as portas Django reais. (`app/core/tests/navegador_com_portas.py:111-149`).
-- Gestos reais CDP de mouse e teclado, já utilizados em Vincular. (`app/colaboradores/tests/test_vincular_gaveta.py:60-65,194-200`, `app/core/tests/test_smoke_supervisao_campo.py:136`).
-
-Proposta de `prova_colaboradores` no `test_modelo_da_casa.py`, com este orçamento de implementação.
-
-| Bloco | Linhas previstas |
-|---|---:|
-| Imports e associação em `PROVAS` e no conjunto de telas provadas antes da aprovação | 8 |
-| Fixture de 60 pessoas, completando a `Cena` e preparando os casos especiais | 12 |
-| Caracterização da consulta, IDs e totais antes da cura | 12 |
-| Roteiro de navegador, medidas, filtros, paginação, ordem, largura e abertura | 36 |
-| Matriz de execução nas duas cascas e dois tamanhos, mouse e teclado, veredito e pedidos | 20 |
-| Expectativa explícita do título no smoke de resposta atrasada | 1 |
-| **Total** | **89** |
-
-Orçamento proposto [nao verificado]. A integração usa `app/core/tests/test_modelo_da_casa.py:21,35-48,101-106` e as peças de navegador citadas.
-
-O roteiro precisa cobrar:
-
-1. Universo de 60 pessoas, `situacao=todos`, com 25, 25 e 10 linhas nas três páginas. O filtro padrão é ativo, portanto o caso que inclui a pessoa desligada precisa escolher Todos explicitamente. (`app/colaboradores/views.py:1273,1291-1304`).
-2. Uma pessoa sem posto, uma com senha inicial, uma desligada e um posto com `revisar=True`, distribuídos pela primeira página. Comparar os três selos amarelos e o estado desligado. (`tabela:19-40`, `app/colaboradores/models.py:271,325,355`).
-3. Título `h1` e total, medidas dos quatro filtros e dos três botões, sete colunas, letra 11 nas células e descendentes de texto, cabeçalho 10 e todas as 25 linhas de 28px. (`lista:21-51`, `tabela:5-42`, `app/static/css/hasner-ponto.css:298,342-392,448-485`).
-4. Filtro por busca, situação, empresa e praça, com recorte que ainda tenha duas páginas. Comparar os IDs em sequência, total, valores dos campos, endereço, ordem e página antes e depois da cura. (`app/colaboradores/views.py:1259-1324`).
-5. Nome com aspas e acento na abertura inicial e após filtrar, ordenar e paginar. Clicar pelo mouse e chegar ao botão do nome por Tab e Enter reais. Conferir nome exato, URL da ficha e pessoa no corpo. (`tabela:16-20`, `app/templates/core/_drawer_generico.html:125-144`).
-6. Abrir e fechar a ficha mantendo DOM da lista, ordem, filtro, página e rolagem; abrir outra gaveta depois e conferir seu título e conteúdo. (`app/templates/core/_drawer_generico.html:13-59,97-110`).
-7. Arrastar uma coluna, conferir a chave de armazenamento, recarregar e conferir a aplicação da largura. (`app/static/js/hasner-table.js:46-50,89-99,151-167`).
-8. Comparação exata do número de consultas nas mesmas requisições completas, HTMX e de abertura da ficha, por casca. Capturar o número na base anterior à cura, com a mesma fixture e aquecimento, por `CaptureQueriesContext`. O harness HTTP atende os pedidos Django na própria thread de teste. (`app/core/tests/test_selo_performance.py:354-363`, `app/core/tests/navegador_com_portas.py:111-127,151-169`).
-
-O teto existente de 14 consultas não prova igualdade entre antes e depois. Os números exatos desta fixture e de cada casca permanecem [nao verificado].
-
-Matriz obrigatória da prova proposta: 2 cascas × 2 dimensões (1920×950 e 1366×650) × 2 meios de entrada = 8 execuções. (`app/core/tests/navegador_com_portas.py:139-149`, `app/colaboradores/tests/test_vincular_gaveta.py:60-65`).
-
-## 6. Seis defeitos para plantar
-
-Cada defeito deve ser aplicado isoladamente pelo 
-
-[truncado em 20000 de 28626 caracteres]
-
-_2718 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2720 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

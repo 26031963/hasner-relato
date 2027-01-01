@@ -78,6 +78,7 @@ RESPONDIDA por construtor (19:35, censo fechado): PAREI: censo-RESOLVER-CONFIRMA
 
 ESPERANDO: bateria de selos do c60 (20:26 30/12), com a suíte inteira já verde (23.608 testes); depois o pouso das três peças: atraso que não vira dia de falta, atestado que espera o documento e a gaveta da Resolver na Folha | arquivo=logs/CENTRAL-DE-ACAO-LISTA-F5/c60/pouso/r.rc
 
+AVISO AO RONALD (23:58 31/12): O BOTÃO DO INTERVALO PELO ADMIN NÃO SOBE, FICA GUARDADO. Vale a sua opção (b) de 20:28: a leitura da última volta segurou de novo, por dois pontos, e eu confirmei os dois. (1) Dinheiro: ensaiei confirmar e desfazer 30 dias de 12 pessoas numa cópia do banco; em 29 a conta se explica (em oito deles, que terminam em marca de entrada, a hora só volta inteira depois de acertar a saída), mas num deles, do col592 em 29/12, confirmar o intervalo tirou 3h36 de trabalho e toda a hora extra do dia, sem motivo à vista. (2) Regressão desta volta: no caso de GPS, a recusa nova aparece certa na Resolver, mas nas telas antigas do chamado vira erro, e nada se grava. Os quatro defeitos que você mandou curar foram curados, e desfazer devolveu os 30 dias iguais. NADA MUDOU EM PRODUÇÃO. Para o DP: os 12 colaboradores e 17 dias, 1.040 minutos, estão em logs/INTERVALO-PELO-ADMIN/lista_dp.md. Atenção: hoje nenhuma tela marca como intervalo uma saída e uma volta já batidas, então essas pausas seguem pagas como estão. O que fazer com elas, e se o botão volta um dia, é palavra sua; nada espera por isso. Código guardado em refs/rescaldo/intervalo-v3u; prova: logs/INTERVALO-PELO-ADMIN/verif_3/r.md.
 AVISO AO RONALD (23:16 31/12): CENTRAL, O FILTRO NUMA LINHA SÓ. Busca, Empresa, Praça e Urgência ficam num quadro só, com os botões à direita, e a lista e as cinco pílulas dão os mesmos números de antes para o mesmo filtro. O botão do Painel Situacional diz Situacional, e o quadro Equipe tem duas linhas com os mesmos seis números. Ficou para a peça 3, como você mandou, a linha de teste que olha todo botão que leva a busca. A 1920 tudo cabe numa linha; a 1366, com a gaveta aberta, a Urgência desce para a segunda linha do mesmo quadro. Fotos de antes e depois em logs/CENTRAL-DE-ACAO-LISTA-F5/foto_filtro1.
 AVISO AO RONALD (23:16 31/12): VINCULAR, PRAÇA E POSTO NO FILTRO. A tela filtra por praça e por posto, somados com os outros, e as oito pílulas contam com eles. Endereço antigo abre no mesmo recorte, e a página seguinte e a recarga guardam os dois. O que o painel do vínculo grava não mudou.
 AVISO AO RONALD (23:16 31/12): PORTARIA 671, OS DOIS TEXTOS NO AR. O glossário diz que o sistema se enquadra como REP-P, com o registro no INPI pendente, e lista o que falta: INPI, atestado técnico, AFD, AEJ e comprovante de marcação. A página de entrada cita só a CLT. Nenhuma frase diz mais que o sistema já cumpre a portaria. Construir o livro, o AFD, o comprovante e o AEJ segue esperando outra palavra sua.
@@ -20257,6 +20258,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 00:02:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:12f44615f6 (4036 car., na trilha privada)
+
 **31/12 23:21:33 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7f5161eed0 (1794 car., na trilha privada)
 
 **31/12 23:16:29 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:6fa9a77ebf (1777 car., na trilha privada)
@@ -32461,3 +32464,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:49 colhido PILULA-UMA-MEDIDA verif_colab1/r.rc (23:47 rc=0): segurou por um ponto de tela: abaixo de 769 de largura a marca cresceu e pode cortar mais que antes; volta 2 de 2 no Codex, oito linhas; seis pontos de teste vão à fila
 - 23:49 superado PILULA-UMA-MEDIDA r_colab1/r.rc (23:43 rc=0): prova da volta 1, 13 de 13; a volta 2 tem prova própria
 - 23:49 DESPACHO PILULA-UMA-MEDIDA: volta 2 da lista de Colaboradores -> Codex construtor (construtor_colab2)
+- 23:57 colhido INTERVALO-PELO-ADMIN verif_3/r.rc (23:50 rc=0): segurou por dois pontos, os dois confirmados; vale a (b) do aval: guardada, lista ao DP e AVISO escritos
+- 23:57 colhido SMOKE-SUPERVISAO-CAMPO-FOCO r_1/r.rc (23:51 rc=0): sete de sete; a ordem ruim forçada cai sem a cura e passa com ela; entra no c71
+- 23:57 superado SMOKE-SUPERVISAO-CAMPO-FOCO r_com/r.rc: quatro rodadas, uma queda, já explicada pelo diagnóstico
+- 23:57 colhido PILULA-UMA-MEDIDA construtor_colab2/r.rc (23:54 rc=0): a marca conserva a medida antiga em tela estreita; commit c7bb3125cf, 42 de 50 e 90 de 90; prova r_colab2 com onze defeitos
+- 23:57 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: duas quedas do teste do supervisor -> Codex construtor (construtor_supervisor2)
+- 00:01 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_supervisor2/r.rc (23:59 rc=0): o teste aquece o cache e abre a lista pelo teclado; commit f16d277dcf, 70 e 131; prova r_sup2
+- 00:02 DESPACHO PIRAMIDE-DOS-JUIZES: leitura do item (2.2), as ligações de hoje -> Codex leitura
