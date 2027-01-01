@@ -1,7 +1,51 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 13:21** · publicado em **01/01/2027 13:22** (UTC-3)
+> Ultima resposta processada: **01/01/2027 13:24** · publicado em **01/01/2027 13:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 13:24 · sessao ffef20096907 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
+
+RESUMO: verde | proximo: opus retirar a entrada do cron e Code certificar RED e mutantes | onde: app/config/crons.py:1483
+
+### Entrega
+
+- **P-1.** Comando e teste exclusivo apagados. Retiradas somente as partes pertinentes dos três testes mistos, incluindo imports órfãos e exceção AST. Lápide acrescentada no pacote do comando, em `app/chamados/management/commands/__init__.py:1`. Demais métodos conferidos por AST. `app/chamados/tests/test_f5_v7_guarda_sob_trava.py:347`, `test_validacao_respeita_tranca.py:15`, `test_e4c_f9_comandos_leem_o_ato.py:230`.
+- **P-2.** Lista sem relógio passou de 425 para 424 entradas. `app/core/tests/testes_sem_relogio.txt:188` (BASE).
+- **P-3.** CSV, rota e teste exclusivo retirados. PDF conserva `HttpResponse`. `app/holerite/views.py:1049,1070`, `app/holerite/urls.py:26`, `app/holerite/tests/test_selo_barra_drawer.py:254` (BASE).
+- **P-4.** HL31 retirada do passivo. FE05 e comentário preservados. `app/core/juizes.py:2126`.
+- **P-5.** Ambos os testes passaram a usar funções sintéticas, com as mesmas conferências. `app/core/tests/test_piramide_dos_juizes.py:424,451`.
+- **P-6.** Referências documentais ao comando retiradas e lápides históricas registradas. `app/chamados/tests/test_validacao_respeita_tranca.py:15`, `app/holerite/views.py:1070`.
+
+**Teto conferido pelo `git diff --numstat HEAD`**
+
+| Categoria | Entraram | Teto |
+|---|---:|---:|
+| Produto | 2 | 2 |
+| Testes | 14 | 14 | [nao verificado]
+
+### Busca residual
+
+- `exportar_filtro` — zero ocorrências.
+- `validar_classe_a` — somente a ação do copiloto, seus testes e a entrada reservada ao opus. `app/core/views_ia.py:140,162`, `mensageria/nucleo/views.py:156`, `bin/gerar_haiku_dentes.py:203`, `app/config/crons.py:1483`, `app/chamados/tests/test_fila_validar_lote.py:510`, `app/core/tests/test_ia_escreve_com_sim.py:91,106,157`, `app/core/tests/test_ia_botoes_da_proposta.py:108,135`, `app/core/tests/test_copiloto_nao_guarda.py:222`.
+
+### Quatro defeitos para plantar
+
+| Defeito | Trecho e troca | Teste que deve cair | [nao verificado]
+|---|---|---|
+| Exceção morta | Reintroduzir a entrada HL31 da BASE em `app/core/juizes.py:2131` | `test_selo_3_recalculo_por_sitio:166` |
+| Conta refeita | Restaurar o CSV da BASE com `alvo = [x for x in linhas if chip in ('todos', x['estado'])]` em `app/holerite/views.py:1070` | `test_selo_3_recalculo_por_sitio:166` |
+| Predicado ignorado | Trocar `(ast.In, ast.NotIn)` por `(ast.Eq, ast.NotEq)` em `app/core/management/commands/gerar_diagrama.py:1143` | `test_M3_csv_volta_a_igualdade_de_estado:424` |
+| Exceção morta ignorada | Trocar `mortas = Counter(passivo) - Counter(atuais)` por `mortas = Counter()` em `app/core/management/commands/gerar_diagrama.py:1196` | `test_M3_catraca_morde_segundo_sitio_e_excecao_morta:451` |
+
+Todos os testes acima pertencem a `app/core/tests/test_piramide_dos_juizes.py`. Execução dos mutantes [nao verificado].
+
+**Fila para a sessão:** repor a prova da recusa de dois textos divergentes entre ato e projeção, inclusive sob trava. `app/chamados/tests/test_f5_v7_guarda_sob_trava.py:385` (BASE).
+
+LEI-AKITA: origem=app/core/juizes.py:2127, testemunha=a guarda da pirâmide dos juízes, RED=app/core/tests/test_piramide_dos_juizes.py:166, quem-mais-le=ninguém na busca de produção, juizes novos=0, padrao=juiz unico.
+
+Diff entregue na cópia. Sintaxe conferida por AST. Suíte, RED executado e certificação dos mutantes [nao verificado], a cargo da sessão. [nao verificado]
+
+**PERGUNTAS DE LEI: 0**
 
 ## 01/01 13:21 · sessao a38db2187a6e · PILULA-UMA-MEDIDA · construtor · origem=Code
 
@@ -1088,109 +1132,4 @@ RESUMO: verde | divergencias 0 | observacoes 4 | proximo: registrar os quatro po
 3. Na fatia 13, observar as isenções vigentes de desligado e isento. app/folha/export.py:1447-1461.
 4. O pareamento efetivo depende das atas, células, vínculos e demais batidas. Os resultados reais dos dois casos e os números de produção permanecem [nao verificado]. app/ponto/calculador/dia_e_pares.py:17-38.
 
-## 01/01 11:50 · sessao 9bc6337b6004 · AEJ-GERADOR · leitura · origem=Code
-
-RESUMO: cabe | perguntas de lei 0 | proximo: construtor | onde: app/api/views_core.py:397
-
-O aval colado autoriza expressamente esta fatia, emenda o corte anterior e preserva a L-025 e a L-030. Não encontrei divergência de lei. `app/docs/CORTES.md:4950-4972`, `app/docs/LEIS.md:76-78`, `CLAUDE.md:124-125`.
-
-**1. As três portas**
-
-- Core: inserir após a linha 396, antes da primeira recusa em 406. Pessoa `colab`, tipo `request.data.get('tipo')`, hora `timestamp_dispositivo`, canal derivado de `device_id`. `app/api/views_core.py:394-424,511-513`.
-- UI: inserir após 417, antes de 427. Mesmos campos. `app/api/views.py:415-445,532-534`.
-- Navegador: inserir após 270, antes da triagem em 282, condicionado a POST, colaborador identificado e tipo E/S. Usar `request.POST`. `app/ponto/views.py:265-295`.
-- Reutilizar `canal_da_batida`: device_id presente = apk, ausente = pwa. Guardar também a identificação da porta. `app/ponto/registro_batida.py:83-91`.
-- Caddy direciona `/api/ponto/bater/` para core. A UI também registra a rota. `Caddyfile:8-10`, `app/config/urls_core.py:6`, `app/api/urls_core.py:14`, `app/config/urls.py:39`, `app/api/urls.py:67`. Operação efetiva em produção [nao verificado].
-- Antes das portas há autenticação JWT/session, login obrigatório, CSRF, senha provisória, onboarding e gate de plataforma no navegador. Token inválido, expirado ou revogado também pode impedir a chegada. `app/config/settings/base.py:33-64`, `app/api/credencial.py:189-260`, `app/core/middleware.py:11-26,268-330`, `app/ponto/views.py:263-266`.
-- Nenhum throttle configurado nas portas examinadas. `app/config/settings/base.py:33-45`, `app/core/service_class.py:16-25,69-72`.
-- Cuidado com payload malformado. Antecipar `request.data` pode antecipar erro de parsing sobre o 403 vigente. Preservar a exceção para o ponto original de leitura. `app/api/views_core.py:406-424`, `app/api/views.py:427-445`. Implementação [nao verificado].
-
-**2. Transação**
-
-- As três portas estão sem `ATOMIC_REQUESTS` e sem atomic externo. O atomic do navegador em 308 protege o chamado posterior. `app/config/settings/saas.py:83-95`, `app/ponto/views.py:308`, `app/ponto/tests/test_anexo_nao_sobrevive_a_linha_que_nao_nasceu.py:147`.
-- Gravar imediatamente em autocommit, antes dos juízes. O 403 ou erro posterior preservará a linha. Usar atomic local ao INSERT, com o `except` fora do bloco, para isolar falha SQL. Nunca envolver toda a visão.
-- Custo estimado de um INSERT, até três comandos incluindo abertura e fechamento da transação. Medição [nao verificado]. Precedente de isolamento em `app/ponto/signals.py:101-106`.
-
-**3. Mesmo toque**
-
-- PWA guarda ISO no IndexedDB e retransmite exatamente o campo armazenado. O service worker deixa o POST passar. `app/static/pwa.js:108-121,152-169`, `app/static/sw.js:35-37`.
-- APK usa epoch em ms no caso documentado. O formato de retransmissão nativo [nao verificado]. `app/api/hora_do_aparelho.py:3-4,27-32`.
-- Proposta: preservar texto cru e guardar auxiliar `hora_lida`, pela função pura existente. Usar instante UTC como chave quando interpretável, texto cru como fallback quando ilegível. `app/api/hora_do_aparelho.py:72-122`.
-- UNIQUE parcial em `(colaborador_id, tipo, chave_hora)` quando chave não nula. Chave de tamanho fixo derivada desses valores evita limite do índice sobre texto arbitrário. Sem hora, NULL. `bulk_create(ignore_conflicts=True)` faz INSERT concorrente sem consulta prévia nem erro esperado de duplicata. Proposta [nao verificado].
-
-**4. Navegador**
-
-- `confirmar=sim` distingue a confirmação. Já existe `confirmacao_pendente` na sessão, consumida pelo ramo quente. `app/templates/ponto/triagem/turno_confirmar.html:10-11`, `app/ponto/views.py:295,337-351`, `app/ponto/services/triagem_batida.py:515-527`.
-- Proposta: gerar UUID do toque antes da primeira captura e conservar UUID e dados originais nessa pendência. A confirmação vinculada reutiliza o UUID, inclusive se a primeira gravação falhou. Confirmação solta conta como chegada nova [nao verificado].
-- Formulário online não envia hora do aparelho. Se perder a resposta, a fila cria ISO novo e retransmite pela API. É a duplicação expressamente adiada para parte 3. `app/templates/ponto/bater_ponto_v2.html:104-109,389-410`, `app/static/pwa.js:115,163`.
-
-**5. Nunca muda**
-
-- Molde pronto: função PL/pgSQL com `BEFORE UPDATE OR DELETE FOR EACH ROW`, `RAISE EXCEPTION` e reversão da migration. `app/colaboradores/migrations/0061_contas_e_setores.py:100-119,150-155,286`.
-- Usar gatilho incondicional. TRUNCATE da TransactionTestCase não dispara esse gatilho de linha [nao verificado por execução].
-- Modelo em `ponto/models.py`, migration 0084 após 0083. `ponto` pertence a TENANT_APPS, portanto nasce nos schemas de clientes. `app/config/settings/saas.py:34-53,83-95`.
-- IDs escalares de colaborador e empresa. PROTECT acrescentaria bloqueio de exclusão e DO_NOTHING com FK conservaria a restrição do banco. Hoje Batida já protege o colaborador. `app/ponto/models.py:27`.
-- Troca de empresa é permitida. Guardar empresa_id contemporâneo à chegada. `app/colaboradores/views.py:1586,1611-1622`. Exclusão efetiva de colaborador em produção [nao verificado].
-- Sombra completa restaura a tabela. Incremental substitui quatro tabelas por DELETE/COPY e deve deixar o livro fora nesta fatia. `bin/sombra.sh:349-362`, `bin/sombra_incremental.sh:32-68`.
-- Hora crua inválida pode conter texto pessoal arbitrário. Inventariar e mascarar na sombra por reconstrução sanitizada da tabela, preservando quantidade de linhas e gatilho. A máscara atual usa UPDATE e a completude rejeita tabela vazia. `bin/sombra_mascara_pessoal.py:13-58`, `bin/sombra.sh:434-451`.
-- Política publicada prevê cinco anos de guarda dos registros de jornada. Expurgo posterior do livro [nao verificado]. `app/templates/core/exclusao_dados.html:51-62`.
-
-**6. Erro engolido**
-
-Novo `app/ponto/livro_marcacao.py`, escritor único, com dependências de model, timezone, leitura da hora e canal. Importação nas três visões sem importação reversa [nao verificado]. Chamar `registrar_engolido('ponto.livro_marcacao', 'gravar', exc, colaborador_id=...)`. `app/core/observ.py:73-91`.
-
-**7. Contagens do vigia**
-
-- Chamar contador após a medição existente, antes do carimbo. `app/chamados/management/commands/vigiar_fio_morto.py:183-207,289-307`.
-- `censo['batida_sem_toque'] = inteiro`, `esperado['batida_sem_toque'] = 0`. O ESTADO compara automaticamente valores e publica divergências na próxima geração matinal. `bin/fio_estado.py:121-126,191-194`, `bin/gerar_estado.py:237-243`.
-- Marco técnico pela data `applied` da migration, inclusive livro vazio. A primeira linha esconderia falhas iniciais. Precedente `app/chamados/models.py:5114-5120`. Intervalo real migration/ativação [nao verificado].
-- Ontem civil por `Batida.criado_em`, canal preenchido. Procurar mesma pessoa por `hora_lida = timestamp_dispositivo` ou chegada anterior próxima, inclusive livro de dia anterior. Ignorar tipo e hora efetiva corrigidos. `app/ponto/models.py:50-84`, `app/api/views_core.py:674`.
-- Proposta de proximidade de cinco minutos, usando índices e matching em lote. Confirmação web muito tardia pode ultrapassar essa janela. `app/ponto/services/triagem_batida.py:686,721-733`. Precisão dessa associação [nao verificado].
-- Admin somente leitura e importador desativado. Criador com canal fora das portas encontrado é ensaio exclusivo da sombra, com rollback. `app/ponto/admin.py:11-15`, `app/ponto/views.py:62-75`, `app/ponto/management/commands/medir_p95_juiz_unico.py:26-32,88-98`.
-- Segunda contagem em `censo`, sem `esperado`. Associar cada Batida a um toque candidato, e contar sobras. Em lote, indicar duplicata provável, oposta próxima, férias, desligado ou situação inválida atual. Motivo histórico incerto fica indeterminado. `app/colaboradores/services/desligamento.py:29-42`, `app/api/views_core.py:406-418,533-550`, `app/ponto/registro_batida.py:124-157`.
-- Após sete dias civis completos, publicar acumulado no carimbo para o AVISO da sessão no RELATO. Manter grupos de alarme atuais. `app/docs/RELATO.md:4-10`, `app/chamados/management/commands/vigiar_fio_morto.py:85-113`.
-
-**8. Selos e testes** [nao verificado]
-
-- `bin/sombra_regras_pessoais.py:193-198` e `bin/sombra_selo_pessoal.py:24-36`. Inventariar o texto cru e provar sanitização.
-- `app/core/tests/test_fio_mudo_placar.py:81-150,251-295`. Dublar contador, testar zero silencioso e informativo sem esperado.
-- `app/chamados/tests/test_o261_vigia_fio.py:950-995`. Acrescentar chaves às igualdades integrais.
-- `app/chamados/tests/test_e4a2_c5_memoria.py:125-136`. Incluir dublê do leitor novo.
-- `app/core/portas.py:40-42,108-115`. Inscrever modelo e escritor único. Cobrir no `app/ponto/tests/test_chokepoint_batida_gate.py:27-45,72-74`.
-- `app/core/tests/test_selo_diagrama_do_codigo.py:44-60`. Regenerar MAPA/diagrama. CLASSIFICAR só se mudar o inventário de leitores, `app/core/tests/test_medida_turno_do_par.py:646-648`.
-- Contrato geral de índices DB [nao verificado]. Molde de teste de índices parciais em `app/chamados/tests/test_e1_v5_familia.py:98`.
-- `app/core/tests/test_selo_performance.py:104,365-371`, `app/api/tests/test_f2_teto_consultas_app.py:48-61` e `app/ponto/tests/test_selo_chokepoint_escrita.py:110-111,344-355` medem outros caminhos. Acrescentar teto próprio dos POSTs de +3 consultas.
-- `bin/atomicidade_da_porta.py:58-76` fiscaliza select_for_update. A inserção proposta dispensa essa trava.
-- `app/colaboradores/tests/test_uniformes_pessoa.py:273-285` restaura migration fixa. Conferir dependências e restaurar folhas atuais se necessário [nao verificado].
-
-**9. Casos de aceite**
-
-- Férias → livro 1, batida 0, 403. `app/api/views_core.py:411-413`.
-- Desligado → livro 1, batida 0, 403. `app/api/views_core.py:406-410`.
-- Situação inválida → livro 1, batida 0, 403. `app/api/views_core.py:414-416`.
-- Repetido de mesmo tipo, hora distinta em cinco minutos → livro 2, batida 1, `ja_registrada`. `app/api/views_core.py:533-550`.
-- Oposto colado efetivamente julgado → livro 2, batida 1, `ignorada_intervalo`. `app/ponto/registro_batida.py:221-228`.
-- Reenvio idêntico → livro 1, batida e resposta pelo comportamento vigente. `app/ponto/registro_batida.py:189-204`.
-- Duas chegadas sem hora → livro 2, batida conforme dedup vigente. `app/api/views_core.py:511-550`.
-- Tipo inválido, colaborador ativo → livro 0, batida 0, 400. `app/api/views_core.py:430-431`.
-- Turno aberto com confirmação → livro 1 na primeira chegada, batida julgada na confirmação. `app/ponto/views.py:337-375`.
-- Livro quebrado → batida e resposta vigentes, erro registrado. `app/core/observ.py:73-91`.
-- UPDATE e DELETE → banco recusa e linha permanece. Molde `app/colaboradores/migrations/0061_contas_e_setores.py:100-119`.
-- Dois pedidos simultâneos com mesma chave → livro 1. A corrida preexistente da Batida permanece fora desta fatia. `app/ponto/registro_batida.py:189-232`.
-
-**10. Cabe no teto?**
-
-Produto estimado [nao verificado].
-
-- Models 22, migration 35, escritor 29, API core 8, API UI 8, navegador 14.
-- Leitor do vigia 50, command 10, regras da sombra 4, máscara 12, portas 2, mapa/diagrama 4.
-- **Total 198/200.**
-
-Testes estimados [nao verificado]. [nao verificado]
-
-- API 72, navegador 35, banco/concorrência 78, vigia 65, adequações dos selos e sombra 50, teto de consultas 15.
-- **Total 315/320.**
-
-Se ultrapassar, cortar primeiro detalhamento de motivos inferidos do vigia, conservando o total e os motivos inequívocos. Se ainda exceder, aplicar o teto do aval e emitir AVISO. Nenhuma medição de consultas, latência ou execução de teste foi realizada [nao verificado]. [nao verificado]
-
-_2922 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2923 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
