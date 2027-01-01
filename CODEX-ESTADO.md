@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 18:42** · publicado em **01/01/2027 18:42** (UTC-3)
+> Ultima resposta processada: **01/01/2027 18:44** · publicado em **01/01/2027 18:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 18:44 · sessao 5d5af94f2b70 · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: verde | fila 2 | proximo: suíte do comboio com confirmação nominal da A16 | onde: app/core/tests/test_contract_direcao_a16.py:112
+
+1. **Sim.** Os cinco hashes de blob conferem com x_1. A reversão do deslocamento do import reproduz exatamente `bb94b22615`, hash anterior de x_2. `x_2_so_a_volta.patch:1-20`
+2. **Sim.** O único uso de `janela_atual` está imediatamente depois do import local, sob a mesma condição. Nos demais caminhos, `fim` permanece `None`. `app/chamados/services/acoes_chamado.py:564-576`
+3. **Sim na cópia.** A função já existe e possui consumidores anteriores à peça. `app/ponto/janelas.py:72-75`, `app/chamados/views.py:1089-1090`. Versão efetivamente implantada [nao verificado].
+4. **Nenhum teste encontrado** substituindo `acoes_chamado.janela_atual`. As substituições encontradas apontam para o módulo de origem. `app/chamados/tests/test_e4b_c6_memoria.py:140,273`
+5. **Os 14 defeitos foram detectados.** Cura verde com 7.294 testes e dois pulados. `x_5_placar.txt:1-16` [nao verificado]
+6. **A16 respeitada pelo código.** O detector exclui imports internos às funções. `app/core/tests/test_contract_direcao_a16.py:85-121`. Resultado nominal da A16 e RED do import no topo [nao verificado].
+
+Fila anterior de dois itens mantida. `x_6_leitura_anterior.md:1`
+
+## 01/01 18:43 · sessao 1a0293f5fd2f · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: verde | fila 10 | proximo: suíte do comboio e leitura final APROVA-DIFF | onde: app/docs/CORTES.md:5041
+
+**1. O ponto que segurava fechou**
+
+- Clicar no nome focaliza `button.pos-nome`. O clique chega à linha e abre o posto, preservando o botão como origem do foco. `app/templates/colaboradores/partials/_postos_tabela.html:14-17`, `app/templates/core/_drawer_generico.html:18`.
+- Na gaveta do posto, o foco permanece no botão de origem até clicar em Abrir. Nesse momento, o botão da pessoa recebe foco, mas a guarda preserva a origem externa. `app/templates/colaboradores/partials/painel_posto.html:61`, `app/templates/core/_drawer_generico.html:18`.
+- A ficha recebe foco em `[data-colab-painel]`. Esc fecha a gaveta e devolve o foco ao botão do posto. A prova cobra exatamente isso. `app/templates/core/_drawer_generico.html:40-45,100-120`, `app/colaboradores/tests/test_gaveta_da_ficha.py:39,83-87`.
+- Pelo teclado, Enter no botão percorre o mesmo caminho. Pela célula comum, falta uma origem focalizável e a volta pode cair no `body`. Fila, pois essa limitação já existia. Percurso completo pelo teclado [nao verificado]. `app/colaboradores/tests/test_postos_no_modelo.py:23-28,53`.
+
+**2. Convivência das peças**
+
+- Os hashes dos cinco arquivos de produto coincidem com os índices de `x_1_peca.patch`. A volta altera somente testes. `x_2_so_a_volta.patch:1-27`. [nao verificado]
+- Classes `pos-*` e `colab-*` distintas. O posto usa abas `posto-*`. A moldura depende do painel vigente e o título é decidido centralmente. Nenhum atropelo encontrado. `app/templates/colaboradores/postos.html:5-20`, `app/templates/colaboradores/partials/_gaveta_posto_script.html:5,31-36`, `app/static/css/hasner-ponto.css:413-452`, `app/templates/core/_drawer_generico.html:15-22`.
+- Após uma gravação no posto, a atualização das células pode substituir o botão guardado. Cai na pendência já registrada de origem desaparecida. `app/templates/colaboradores/partials/_gaveta_posto_script.html:261-265,273-280`.
+
+**3. Testes** [nao verificado]
+
+- Nenhuma conferência removida. Saiu o `tabIndex` artificial e entrou a conferência do botão verdadeiro. `app/colaboradores/tests/test_gaveta_da_ficha.py:83-87`.
+- O `contains` simulado apenas permite executar a cena antiga. A conferência dos três caminhos de retorno permanece. `app/colaboradores/tests/test_volta_calendario_drawer.py:31,74-76`.
+
+**4. Placar**
+
+- Cinco curas verdes, 64 testes contabilizados nas corridas, possivelmente repetidos. Os 23 defeitos caíram com `certo=sim`, inclusive v2 e v5. `x_5_placar.txt:1-28`. [nao verificado]
+- Correspondência de cada cura com seu módulo e mensagem exata de cada falha [nao verificado]. O placar fornece contagens e nomes de testes, sem os erros completos. `x_5_placar.txt:1-28`. [nao verificado]
+
+**5. Demais portas**
+
+- Colaboradores, Folha, Benefícios e GPS preservam as conferências anteriores, inclusive os 30 dias da Folha e as respostas atrasadas. `app/colaboradores/tests/test_gaveta_da_ficha.py:30-81,85-86,119`.
+
+**Fila:** nove pendências anteriores (`x_6_leitura_anterior.md`) mais a volta pela célula comum de Postos e sua prova completa pelo teclado. `app/templates/colaboradores/partials/_postos_tabela.html:14-17`. Fotografias e execução independente [nao verificado].
 
 ## 01/01 18:42 · sessao af0a00fc9101 · AEJ-GERADOR · construtor · origem=Code
 
@@ -930,26 +976,4 @@ sonda()
 
 As sondas somente leitura com campos, filtros, dimensões e funções reais foram encaminhadas ao agente principal. Nenhuma consulta de produção foi executada.
 
-## 01/01 18:22 · sessao c573e1adfc58 · - · - · origem=Ronald (tmux)
-
-- 2183 — **JA FAZ**. Espelho e PDF compartilham a palavra do juiz, e a API usa os estados abertos. `app/ponto/services/espelho.py:317`, `app/relatorios/pdf_espelho.py:641`, `app/api/views.py:1579`.
-- 2184/1–2 — **FECHAR**. Os conjuntos coincidem hoje; comentário desatualizado, sem dano comprovado. `app/ponto/services/dia_decidido.py:145`, `app/ponto/services/ausencia.py:1098`.
-- 2184/3 e 2185 — **JA FAZ**. Histórico usa uma espera desde 17/12, após 21 lançamentos de 12 pessoas. `app/docs/BACKLOG.md:2185`, `app/ponto/services/dia_decidido.py:674`.
-- 2184/4 — Oferta incompatível com a recusa para férias abertas ainda existe. Sem caso medido, **FECHAR**, futura fatia do ESMERIL-V2. `app/api/views.py:1062`, `app/ponto/services/ausencia.py:173`.
-- 2186/1–2 — **FECHAR** sem dano comprovado. Crachá usa `get_status_display`; palavra usa `ESPERA`. Falta acento nas duas fontes. `app/templates/ponto/espelho.html:206`, `app/ponto/models.py:711`, `app/ponto/services/dia_decidido.py:149`. Corte literal com prazo e condição de liberação [nao verificado].
-- 2222/1–2 — **JA FAZ**, validação ASCII e retenção com motivo próprio. Item 3 **FECHAR**, registro somente. `app/folha/export.py:1070`, `app/colaboradores/services/cadastro.py:53`, `app/colaboradores/views.py:1361`, `app/docs/BACKLOG.md:2222`.
-- 2224 — **FECHAR**. Chave ainda aparece crua, mas registro fechou com cinco ocorrências em outubro–dezembro e três colaboradores encaminhados ao DP. `mensageria/nucleo/ferramentas.py:1198`, `app/docs/BACKLOG.md:2224`. Reabre com dez colaboradores.
-
-Sondas somente leitura e referências dos modelos entregues ao agente principal. Nenhuma medição de produção foi executada.
-
-## 01/01 18:22 · sessao 0c74b74b6399 · - · - · origem=Ronald (tmux)
-
-- **2182 — JA FAZ.** A dobra desconta o intervalo indenizado. No caso de teste de 20/11, 15h–23h, paga 420 minutos de HE100 e 60 de intra. Pousada em 29/11. `app/ponto/motor_calculo_v2.py:789`, `app/ponto/tests/test_feriado_sem_limite_do_suprimido.py:181`, `app/docs/BACKLOG.md:2182`.
-- **2215 — JA FAZ.** Calendário, porta e trilha permitem tornar somente aquele dia trabalhável e lançar falta depois. `app/ponto/views.py:3771`, `app/ponto/portas/celula.py:792`, `app/ponto/tests/test_kaua_feriado_pela_tela.py:173`.
-- **2218 — FECHAR.** Absorvida pela FERIADO-UM-JUIZ, já fechada. A rubrica segue o ciclo e a causa da folga. `app/docs/BACKLOG.md:2382`, `app/ponto/calculador/regras.py:390`.
-- **2237 — FECHAR.** A edição de dia de folga é deliberada, congela os marcos do template e altera a célula. Dano ou proibição específica [nao verificado]. `app/ponto/portas/celula.py:792`, `app/ponto/management/commands/gerar_celulas.py:73`.
-- **2240 — LISTA AO DP.** O198 impede a criação de falta em dia de folga. Passivo de dois dias de cadastro em novembro; alteração de ausência aprovada exige autorização. `app/ponto/precedencia.py:629`, `app/docs/BACKLOG.md:2240`, `app/docs/CORTES.md:752`.
-
-Sondas, referências dos modelos e cruzamentos enviados à raiz. Impactos de dezembro e janeiro [nao medido].
-
-_3096 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3098 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
