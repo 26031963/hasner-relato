@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 15:52** · publicado em **01/01/2027 15:52** (UTC-3)
+> Ultima resposta processada: **01/01/2027 15:55** · publicado em **01/01/2027 15:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 15:55 · sessao 81e6f79cc2c7 · - · - · origem=Ronald (tmux)
+
+- **1815 O306 — JA FAZ.** Cura registrada no ar em 18/10. Pergunta #40209 declarara 13:00, plantara 01/10 às 08:00 (trilha 06/10 05:56:22); hoje o marco de outro motivo retorna `None`. API retorna sucesso após porta com recibo. 17/10: sete respostas perdidas, 18/10: 85 entram/21 saem. Smoke atual [nao verificado]. Saldo O317 foi destinado à porta/DP; alarme de passivo depende de zero. `app/chamados/juizes.py:631-669`, `app/api/views.py:2627-2639`, `app/config/crons.py:1917`, `app/docs/BACKLOG.md:1815,1835`. Cruza livro pelo vigia e API. Zero voltas; `!` para novo plantio em exportada.
+- **1820 O311 — FECHAR.** Ida e volta aprovada #32184; recebimento nativo e cobrança efetiva [nao medido]. FCM envia, sem confirmação de recebimento identificada. Corte de 18/12 permite reabrir exclusivamente com caso real. `app/docs/BACKLOG.md:1820`, `app/docs/CORTES.md:1094`, `app/chamados/services/disputa_emissao.py:2065-2090`, `app/chamados/fcm_utils.py:90,108-113`. Zero voltas.
+- **1837 O318-DIA-MISTO — JA FAZ.** #27329 em 29/09, antes oferecia 08:00 já validada, omitindo 12:00, 13:00, 17:00 aceitas. Agora projeção por marco e aviso individual, mesma guarda na API, fio e porta. Arquivada feita em 18/12. `app/chamados/services/declaracao_texto.py:468-545`, `app/chamados/services/fio.py:797-800`, `app/templates/chamados/partials/_card_atendimento.html:187-197`, `app/api/views.py:1083-1104`, `app/docs/BACKLOG.md:1837`. Impacto atual [nao medido]. Cruza API/livro/ESMERIL-V2. Zero voltas.
+- **1842 A2 — FECHAR.** 16/11 sem construir porque chave sem leitor de produção. Unidade ainda carimba, lote preserva chave potencialmente velha. Medição de 18/10: 3.656/124.774 com chave e 8/8 que antes a perderam. `app/ponto/portas/celula.py:103-115,2072-2078`, `app/ponto/services/cartorio.py:2398-2421,2525-2528`. Corte LATERAIS-SEGUNDA-LEVA-1611 consta em `app/docs/PROMPTS.md:2410`, `app/docs/BACKLOG.md:1842,2921`; texto em CORTES.md [nao verificado]. Reabre se nascer leitor. Zero voltas.
+- **1843 CARD-SEM-DIA — FECHAR.** Defeito latente: formulário mostra Enviar hora sem dia e porta recusa `sem_data`; correto aviso de supervisão. Em 13/12, 0/3.550. [nao medido] hoje. `app/chamados/services/declaracao_texto.py:338-341,502-508,537-547`, `app/docs/BACKLOG.md:1843`. Cruza projeção usada pela API. Zero voltas.
+- **1844 API-CHAMADOS — JA FAZ.** Fechada 13/12; consulta filtra pela vitalidade, POST recusa morta com 404 ou erro com 400. `app/chamados/services/janela_colab.py:93-105`, `app/chamados/services/pergunta_no_app.py:72-92`, `app/api/views.py:1027-1041,2609-2639`. Impacto no cliente [nao medido]. Cruza API/livro/ESMERIL-V2. Zero voltas.
+
+Consultas exatas e campos foram enviados ao agente principal. Todas as consultas são propostas, sem execução.
+
+## 01/01 15:55 · sessao 20544f8a648a · - · - · origem=Ronald (tmux)
+
+- O140-FURO-COMPOSTO — JA FAZ, absorvida em 18/12. Composição integral comprovada em `app/ponto/services/fechamento.py:120-128,430-445`, com teto pelo encerramento do turno em `:453-510`. Selo sintético soma 2 faltas, 15,33h, 3 abonos e 23,33h em `app/ponto/tests/test_composicao_de_fatias_e_total.py:71-99`.
+- FURO-APURADO-FALSO — ESPERA ! para setembro. Medida 17/12: outubro 0 dias, setembro 14 dias/3 colaboradores (`app/docs/BACKLOG.md:1848`). O backfill existente altera exclusivamente NULL, portanto não corrige o False já lavrado (`app/ponto/services/dia_pago.py:709-739`). Guardada setembro pela `app/docs/LEIS.md:161`. Dezembro/janeiro [nao medido].
+- REGUA-DO-PERIODO — LISTA AO DP, encerrada sem pouso em 23/12. Novembro 1 colaborador, outubro/dezembro 0, TXT 0 (`app/docs/BACKLOG.md:1838`). Espelho já apura por fatia (`app/ponto/services/espelho.py:1250-1262`), mas esmeril e vigia ainda usam vínculo do fim (`app/ponto/services/esmeril_espelho.py:181-225`, `app/ponto/management/commands/vigiar_motor_autoridade.py:47-57`). Exportação desde novembro consome feriado classificado no mensal (`app/folha/export.py:448-455`).
+- TELA-MENOR-QUE-O-GRAVADO — JA FAZ; 19/10, 9 colaboradores e 269,57h (`app/docs/BACKLOG.md:1839`). A tela consome `folha_manda` (`app/ponto/services/espelho.py:1402-1408`), que lê `fechamento_lido` (`app/relatorios/cartao_pela_celula.py:59-75`); o escritor incorpora adicionais (`app/ponto/services/fechamento.py:1264-1270`).
+- O320 — JA FAZ, 36 dias com zero marcos faltantes. Pauta DP por dono, sem chamado ao colaborador (`app/ponto/services/pautas_dos_discordantes.py:46-98,147-219`, `app/ponto/management/commands/pautas_discordantes.py:54-120`). Corte de 19/10, item 9, `app/docs/PROMPTS.md:1276`.
+- O322 — JA FAZ ambas as metades. Dois dias/1 colaborador em 19/10. Dois portões consultam `afastado_na_batida`; C4 lista furo sem ausência que o cubra (`app/ponto/services/cartorio.py:1582-1604,2092-2110,2161-2172`, `app/escala/services/cadastro_realidade.py:700-755`). Corte 19/10 item 10, `app/docs/PROMPTS.md:1276`.
+- BO-CARTAO-ESTRELA — FECHAR, sem prova atual. Em 29/08 col1128 saída 06:32 com estrela e 9h03 somadas; col1102 mesma saída sem estrela. Cartão lê a ata (`app/relatorios/cartao_pela_celula.py:277-295`), PDF lê sobra e pago (`app/relatorios/pdf_espelho.py:592-620`). Só volta com caso real (`app/docs/CORTES.md:1094`).
+
+Sondas exatas e casos sintéticos encaminhados ao agente principal. Alterações novas em `fechamento.py` cruzariam O280 e ESMERIL-V2 (`app/docs/BACKLOG.md:1951,1967`). Nenhuma construção aberta por estes sete itens.
 
 ## 01/01 15:52 · sessao ee528fef6148 · AEJ-GERADOR · construtor · origem=Code
 
@@ -607,71 +630,4 @@ Sondas exatas, referências adicionais e ressalvas de competência foram transmi
 
 Sondas individuais comunicadas ao agente principal. Produção em dezembro e janeiro [nao verificado].
 
-## 01/01 15:35 · sessao ee206ebb39bf · AEJ-GERADOR · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 11 | proximo: segunda volta do construtor | onde: app/ponto/views.py:274
-
-**Bloqueios**
-
-- **B1 — A confirmação ainda pode virar duas linhas.** A marca vence cinco minutos depois do início da confirmação. A janela da batida começa no horário colhido posteriormente pela triagem. Entre esses dois vencimentos, o mesmo pedido abre outra linha e pode receber `ja_registrada`. `app/ponto/views.py:275`, `app/ponto/services/triagem_batida.py:645,686`.
-- A primeira confirmação, mesmo depois de cinco minutos, conserva o toque enquanto houver pendência. Duas abas simultâneas da mesma sessão com pendência também conservam. Depois do vencimento, a mesma página abre outra linha, comportamento expressamente confirmado pelo teste. `app/ponto/views.py:274-277`, `app/ponto/tests/test_livro_da_marcacao.py:188-190`.
-- Sair e entrar novamente perde a marca da sessão. Reenviar a confirmação com CSRF válido abre outra linha para o pedido original. Reprodução completa [nao verificado]. `app/core/views.py:90`, `app/ponto/views.py:276`, `app/templates/ponto/triagem/turno_confirmar.html:8-13`.
-
-- **B2 — A hora da batida mudou.** Colher `agora` antes do livro resolveu a demora artificial testada, mas antecipou também a hora em relação à leitura do corpo e às verificações anteriores da BASE. Um relógio de aparelho situado entre a captura nova e a antiga passa de hora válida para hora futura, mudando o timestamp efetivo. `app/api/views_core.py:401,519`, `app/api/views.py:423,540`, `app/api/hora_do_aparelho.py:141-153`.
-- Isso pode mudar minuto, janela de repetição e timestamp devolvido. No navegador, a espera pelo INSERT continua anterior à captura de `agora`, podendo deslocar a batida e sua triagem. `app/api/views_core.py:540,816`, `app/ponto/views.py:277,289`, `app/ponto/services/triagem_batida.py:645`. Reprodução temporal [nao verificado].
-
-- **B3 — Mesmo timestamp em duas chaves.** O valor JSON numérico `0` vira `hora_aparelho='0'` com `hora_lida=None`. Reenviado como texto `"0"`, vira epoch de 1970. As restrições são distintas e admitem as duas linhas. A janela de 48 horas não limita o livro. `app/api/hora_do_aparelho.py:75-80,107-121`, `app/ponto/livro_marcacao.py:33`, `app/ponto/models.py:132-136`. Reprodução no banco [nao verificado].
-
-**O que fechou na volta**
-
-- TRUNCATE recusado fora do banco de ensaio. UPDATE e DELETE continuam recusados pelo ORM e SQL. `bulk_update` passa pelo mesmo gatilho. `app/ponto/migrations/0084_livro_da_marcacao.py:5-8,40-46`, `app/ponto/tests/test_livro_da_marcacao.py:213-241`.
-- Confirmação sucessiva imediata e captura da hora antes do livro passaram nos casos executados. Restam B1 e B2. `app/ponto/tests/test_livro_da_marcacao.py:130-143,172-190`.
-- Férias, desligado, situação inválida, repetido, oposto colado, ISO/epoch e duas chegadas sem hora passaram. A chave única protege também entre processos. Teste simultâneo específico [nao verificado]. `app/ponto/tests/test_livro_da_marcacao.py:79-128`, `app/ponto/models.py:132-136`.
-- As constantes preservam as portas e a paridade das funções. `app/api/views.py:25,424`, `app/api/views_core.py:16,402`.
-- Placar fornecido: 716 testes nas cinco curas, um pulado. Os 28 defeitos plantados foram apanhados, incluindo o de paridade. `x_5_placar.txt:1-33` (anexo). [nao verificado]
-
-**Fila**
-
-- **F1 — Portas anteriores à função.** Além dos portões já destinados à parte 3, a credencial JWT revogada pode recusar um usuário já localizado. O limitador interno poupa as rotas críticas. A fila PWA reenvia a hora original pela API. A porta aposentada devolve 410. Uso residual e limites externos [nao verificado]. `app/api/credencial.py:190-202`, `app/core/service_class.py:16,70`, `app/static/pwa.js:153-187`, `app/ponto/views.py:439-449`.
-- **F2 — Dois toques reunidos.** Relógio parado, mesma precisão temporal e horas ilegíveis com os mesmos primeiros 64 caracteres colidem pela chave aprovada. `app/ponto/livro_marcacao.py:33`, `app/ponto/models.py:132-136`.
-- **F3 — Corpo e foto.** JSON malfeito preservou 400 e 403 na prova. JSON não dicionário continua alcançando o `.get` original. Corpo cortado, multipart, igualdade integral da foto e limites de tamanho [nao verificado]. `app/ponto/livro_marcacao.py:40-46`, `app/api/views_core.py:430-436`, `app/ponto/tests/test_livro_da_marcacao.py:152-162`.
-- **F4 — Transação externa.** O atomic interno isola erros do INSERT, mas uma reversão externa também desfaz o toque. Ocorrência em produção [nao verificado]. `app/ponto/livro_marcacao.py:36-37`.
-- **F5 — Exclusões e restauração.** IDs inteiros evitam cascata pelo livro. A reversão da migration remove a tabela. Ensaio de restauração com o gatilho e rotinas reais de mesclagem [nao verificado]. `app/ponto/models.py:121-122`, `app/ponto/migrations/0084_livro_da_marcacao.py:14,49-54`, `bin/sombra.sh:350-359`.
-- **F6 — Falha e custo.** INSERT quebrado preservou a batida nas três portas e registrou ERROR. Três consultas comprovadas. O INSERT pode esperar pela transação concorrente. Tabela ausente, duração da trava e limite de 20 ms [nao verificado]. `app/ponto/tests/test_livro_da_marcacao.py:192-211,243-255`, `app/ponto/livro_marcacao.py:36-37`.
-- **F7 — Contagens.** Um toque pode explicar várias batidas, ocultando faltas. Uma confirmação após 14 horas pode gerar falta aparente. Motivos usam o cadastro atual. São consultas em conjunto, mas o recorte diário não tem índice próprio de chegada. Custo com 30 mil batidas [nao verificado]. `app/ponto/livro_marcacao.py:62-87`, `app/ponto/models.py:138`.
-- **F8 — Dado pessoal.** A linha possui IDs internos e canal. O campo de hora aceita texto arbitrário. A exceção inteira vai ao log com o ID do colaborador. Conteúdo pessoal efetivamente registrado [nao verificado]. `app/ponto/livro_marcacao.py:26-34`, `app/core/observ.py:73-91`.
-- **F9 — Subida e volta.** A migration precede o HUP. Processos velhos ainda podem receber toques sem registrá-los durante a transição. Reverter apenas o código conserva a tabela. Ensaio efetivo de subida e volta [nao verificado]. `bin/deploy.sh:295,338`, `app/ponto/migrations/0084_livro_da_marcacao.py:14`.
-- **F10 — Vigia.** Primeira meia-noite local após a migration comprovada na pista. Nesta peça as contagens ainda não chegam ao carimbo. Quando chegarem, o ESTADO comparará o censo com o esperado. Primeiro dia inteiro e aviso de sete dias [nao verificado]. `app/ponto/livro_marcacao.py:56-58`, `app/ponto/tests/test_livro_da_marcacao.py:298-305`, `app/chamados/management/commands/vigiar_fio_morto.py:288-314`, `bin/fio_estado.py:125-126`.
-- **F11 — Teto e proibidos.** Pelo diff fornecido, 195 linhas de produto e 306 de teste. Dentro de 200/320. Nenhuma alteração nos arquivos proibidos aparece na peça anexada. Numstat contra o pai [nao verificado], pois a cópia não contém metadados Git. `x_1_peca.patch:1` (anexo), `x_2_construtor.md` (anexo). [nao verificado]
-
-Produção, banco e logs [nao verificado].
-
-## 01/01 15:35 · sessao 5e8250d8d083 · DESCARTADAS-SEM-LEITOR · verificador · origem=Code
-
-RESUMO: verde | fila 4 | proximo: conferir publicação no ESTADO | onde: bin/fio_estado.py:191
-
-1. **Número:** relógio adiantado, 47 horas, 48 horas exatas, retratada e competência entregue ficam fora. Três dias de atraso em competência aberta contam. Provado pelo placar e pelo teste em app/chamados/tests/test_batida_atrasada_no_vigia.py:18.
-   - Sem hora do aparelho, a comparação SQL exclui a linha. app/chamados/services/vigia_fio.py:868.
-   - Entrega revogada volta a contar. app/folha/export.py:766.
-   - Empresa sem corte informado usa 21. app/ponto/janelas.py:62.
-   - Na virada da competência e na saída da madrugada, prevalece o dia do turno reconhecido pelo juiz. app/ponto/turnos.py:3248, app/chamados/services/vigia_fio.py:871.
-
-2. **None:** nenhuma batida apurável do recorte deve recebê-lo em uma leitura estável. O mapa começa com o dia civil de cada batida e recebe o dia do turno quando reclamado. Se vier None, `not None` inclui a batida. app/ponto/turnos.py:3250, app/chamados/services/vigia_fio.py:853,871.
-
-3. **Custo:** uma consulta seleciona o recorte no banco, mais 3–4 consultas por batida candidata, 1–2 por competência distinta e até uma contagem final. Para 12 candidatas, até 74 consultas pela cadeia examinada. app/ponto/turnos.py:3301,3345,3358, app/escala/alimentacao.py:162, app/folha/models.py:305.
-   - **Fila 1:** o histórico completo da pessoa é recarregado por candidata. O custo cresce com o recorte e com os históricos. Tempo real e plano SQL [nao verificado]. app/ponto/turnos.py:3301.
-
-4. **ESTADO:** número positivo aparece em FORA DO ESPERADO. Zero fica registrado no carimbo e implícito no ESTADO. Cumpre a publicação pela convenção atual. **Fila 2:** tornar o zero explícito. bin/fio_estado.py:125,191.
-   - Sem alarme novo, sem mudança no código de saída e sem identificação pessoal na nova saída ou no carimbo. app/chamados/management/commands/vigiar_fio_morto.py:88,256,304,325.
-
-5. **Imports:** direção A16 respeitada. Os dois nomes de `ponto.turnos` existem na cópia. O módulo `hora_do_aparelho` carrega somente dependências padrão e Django no topo, sem ciclo novo identificado. app/chamados/services/vigia_fio.py:139,867, app/api/hora_do_aparelho.py:56, app/ponto/turnos.py:3126,3213. Versão efetivamente no ar [nao verificado].
-
-6. **Dublês:** ambos executam o `handle` verdadeiro com o nome novo dublado. app/chamados/tests/test_e4a2_c5_memoria.py:132,139, app/core/tests/test_fio_mudo_placar.py:132,138,150.
-   - Quatro pistas verdes e nove defeitos plantados pegos. Nenhum escape no placar. x_5_placar.txt:1–13.
-   - **Fila 3:** d8 caiu pela catraca. Prova numérica específica do contador na virada e na revogação [nao verificado]. x_5_placar.txt:12.
-
-7. **Teto:** anexo soma 15/15 linhas de produto e 25/25 de teste. Nenhuma alteração proibida aparece no patch fornecido. **Fila 4:** a cópia não possui metadados Git, portanto o numstat contra o pai e o teto de colunas independente ficam [nao verificado]. [nao verificado]
-
-Número real das competências ainda abertas e publicação efetiva em produção [nao verificado].
-
-_3000 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3002 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
