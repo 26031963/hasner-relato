@@ -1,7 +1,49 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 17:59** · publicado em **01/01/2027 17:59** (UTC-3)
+> Ultima resposta processada: **01/01/2027 18:01** · publicado em **01/01/2027 18:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 18:01 · sessao 57a93147ae3f · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | familia 1 | fila 4 | proximo: acerto do descoberto na origem e sonda da família | onde: app/ponto/calculador/lavratura_dia.py:99
+
+### Os oito pontos
+
+1. **Fechou.** 6,999999 ÷ 7 = 0,999999857 s. Sete casas preservam a distinção de 1 s. `pontualidade.py:73; test_v3_ajustes_semanais.py:66–68`.
+2. **Fechou parcialmente.** As duas pontas de 0,6 s ficam escritas, mas o descoberto contém um resíduo positivo de computador. O teste arredonda esse resíduo e aceita zero. O aval exige zero no próprio caso de origem. `lavratura_dia.py:95–99; test_v3_lavratura_dia.py:145–147; x_4_aval.txt:4`. [nao verificado]
+3. **Fechou.** 0,6 + 0,6 = 1,2 s noturnos. A condição semanal agora produz a causa PR000573. `ajustes_semanais.py:60–62; test_v3_ajustes_semanais.py:63–64`.
+4. **Fechou.** Crédito de 0,5 s, trabalho indeterminado, abono zero. `lavratura_dia.py:87; test_v3_lavratura_dia.py:154–155`.
+5. **Fechou.** Excedente físico de 1 s mais 2/7 s noturnos. O laço distribui 8/7 + 1/7 = 9/7 s. `ajustes_semanais.py:92–96; test_v3_ajustes_semanais.py:69–74`.
+6. **Fechou.** Tolerado de 0,6 s mais resto de 0,6 s. A soma de 1,2 s conserva ambos. `lavratura_dia.py:91–103; test_v3_lavratura_dia.py:152–153`.
+7. **Fechou.** Trabalho de 0,6 s fica abaixo do limiar de conflito. Falta integral de 60 min. `lavratura_dia.py:72; test_v3_lavratura_dia.py:156–158`.
+8. **Fechou.** Trabalho de 0,6 s resulta em extra zero, conforme a regra aprovada. `lavratura_dia.py:88; test_v3_lavratura_dia.py:159`.
+
+### Caso de origem
+
+- 13/01/2027, grade 08–17, pausa 12–13, batidas 08:00:00.600000, 12:06, 13:06, 16:59:59.400000. Trabalho calculado em Python = 479,97999999999996 min.
+- Resíduo = 480 − 479,97999999999996 − 0,01 − 0,01 = **3,8653108491715216e-14 min**. A limpeza conjunta conserva inclusive esse resíduo. `he_diaria.py:16–17; noturno.py:116; lavratura_dia.py:89–99`.
+- Furo falso e nenhuma frase de identidade. O teste usa 07/01 e arredonda o descoberto a seis casas em segundos. O mesmo defeito escapa à conferência. `test_v3_lavratura_dia.py:13,145–147; lavratura_dia.py:100–103`. [nao verificado]
+
+### FAMILIA
+
+1. **Trecho de duração física zero.** Semana de 04–10/01/2027, CLT, carga 2.520 min, janela desativada. Segunda a quarta, grade 08–17:24, pausa 12–13, batidas exatamente na grade. Quinta e sexta, grade 12:36–22, pausa 16–17.
+   - Quinta, HE recusada. Batidas 12:35:59.000001, 16:06, 17:06, 22:00:00.000001.
+   - Sexta, HE autorizada. Batidas 12:36:01, 16:06, 17:06, 22:00:01.
+   - Pela conta, excedente de aproximadamente 1,142857286 s. Depois do primeiro trecho sobram 0,000000143 s. O motor escreve outro trecho com início e fim às 22:00:00 e minutos positivos. A regra exige conservar o total sem produzir trecho físico vazio. `noturno.py:77; ajustes_semanais.py:87–96`.
+   - Ocorrência em batida gravada nas três competências [nao verificado].
+
+### Demais conferências
+
+- **Partes do dia.** A perda absoluta conjunta impede apagar um segundo inteiro nessa limpeza. Pode conservar poeira numérica, como demonstrado na origem. O comando imprime o dicionário bruto. Leitura pela tela ou pela 11a [nao verificado]. `lavratura_dia.py:95–99; diff_calculador.py:104`.
+- **Laço.** Termina porque percorre uma lista finita. Com parcelas válidas e fator positivo, não consome minutos negativos nem ultrapassa aritmeticamente a falta restante. Pode produzir o trecho vazio demonstrado acima. `ajustes_semanais.py:23–30,91–96`.
+- **Sete casas.** Conferi em Python ±0,999999 s e ±1 s sobre 12.480 min. Comparações resultam em 0, 0, +1 e −1. A distinção de 6,999999/7 e 7/7 também funciona. `pontualidade.py:73; test_v3_lavratura_dia.py:130–131`.
+- **Dia e semana comuns.** Comparei todas as trocas do x_2. Sem parcelas ou diferenças inferiores a um segundo, não encontrei alteração numérica. Conferência integral em execução [nao verificado]. `lavratura_dia.py:72–103; ajustes_semanais.py:60,87–96`.
+- **Testes.** Causa completa do domingo restaurada. Nenhuma outra conferência anterior foi retirada ou afrouxada nesta volta. `test_v3_ajustes_semanais.py:168; x_2_so_a_volta.patch`. [nao verificado]
+- **Defeitos.** Os 22 mutantes falharam e a cura passou 273 testes, com 13 falhas esperadas. Os mutantes y1–y12 têm testemunhas compatíveis. `x_5_placar.txt:1–23`. [nao verificado]
+- **Ressalva do placar.** x3, relativo ao laço semanal, registra falha exclusivamente no teste diário. Motivo exato dessa falha e dos demais mutantes [nao verificado]. `x_5_placar.txt:8`. [nao verificado]
+- **Teto e Proibido.** Conferidos 14/15 de produto e 33/35 de teste. Os cinco hashes dos arquivos correspondem aos destinos do patch. Sem alteração proibida identificada no x_2. `x_7_construtor.md:9–15; x_4_aval.txt:15`. Hash do commit e igualdade do dinheiro [nao verificado]. [nao verificado]
+
+**Fila restante (4).** Causa de 4h excedidas, gabarito do feriado, pendência indeterminada na 11a e linhas longas. `test_v3_lavratura_dia.py:34,93,162–166; lavratura_dia.py:88`. O carimbo foi resolvido e os pontos de noturno e HE diária seguem as decisões já tomadas.
 
 ## 01/01 17:59 · sessao d87be08f490b · - · - · origem=Ronald (tmux)
 
@@ -620,12 +662,4 @@ perguntas de lei (número) — Zero novas. L-114, L-099 e L-105 respondem. app/d
 PROIBIDO — Fonte nova, número inventado, motor, escala, vínculo, exportada, migration. CLAUDE.md:195.
 TETO — Uma volta, RED antes, pouso próprio de instrumento. app/docs/LEIS.md:133, CLAUDE.md:275-281.
 
-## 01/01 16:50 · sessao 2cccaeb30ad8 · - · - · origem=Ronald (tmux)
-
-- 2107, LASTRO-PARTE-3 — **JA FAZ**. Fechada em 24/11. O sinal síncrono e a reabertura acordam a célula pela mesma porta. Medida de 06/11 07:40, zero chamados fecháveis sem evento. `app/docs/BACKLOG.md:2107`, `app/chamados/signals.py:271-293`, `app/chamados/services/disputa_emissao.py:1869,1900-1903`.
-- 2113, R1-REMEDE — **FECHAR**. Medida entregue em 06/11, posteriormente atualizada em 24/11. `app/docs/BACKLOG.md:2113`, `app/core/placar_estrutural.py:126-136`.
-- 2114 e 2115 itens 4–7 — Uma obra de publicação da fonte do R1. A data pode divergir da prova, o número antigo permanece publicável e o selo confere referências textuais. O defeito de data foi confirmado em 06/12. Teto sugerido, uma volta. Item 3 já corrigido, item 6 depende do arquivo de medida ausente. `app/docs/BACKLOG.md:2427`, `bin/gerar_estado.py:32-56,146-175`, `app/core/tests/test_r1_termometro_uma_medicao.py:49-72`, `app/core/espelho_verdade.py:189`.
-- 2118 — **FATIA DE O280**. Divergência de horas da comp. 10 medida em 06/11, recorte atual [nao verificado]. `app/docs/BACKLOG.md:2118`, `app/ponto/management/commands/diff_calculador.py:384-399,490-500`.
-- 2119 — **FATIA DE O280**. Ainda há possibilidade de mapa vazio sem pares, mas os dias explicitamente bloqueados já passaram a integrar seu universo. Sombra de 19/12 registra 76 pessoas e 1.844 dias na comp. 12; dano ao pagamento [nao verificado]. `app/docs/BACKLOG.md:2119`, `app/ponto/calculador/alimentacao.py:566-588`, `app/ponto/services/dia_pago.py:331-340`, `app/ponto/services/fechamento.py:1517-1565`.
-
-_3072 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3073 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
