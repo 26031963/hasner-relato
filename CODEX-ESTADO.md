@@ -1,7 +1,78 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 18:58** · publicado em **01/01/2027 18:58** (UTC-3)
+> Ultima resposta processada: **01/01/2027 19:04** · publicado em **01/01/2027 19:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 19:04 · sessao ee94f1ca1074 · PILULA-UMA-MEDIDA · leitura · origem=Code
+
+RESUMO: achado | entram 3 | proximo: medir e fechar o contrato | onde: app/templates/core/_drawer_generico.html:110
+
+Três entradas propostas, itens 2, 4 e 5. A construção depende da medição da sessão. A regra dos 10 colaboradores continua valendo (CLAUDE.md:255-285). Os tetos abaixo são propostas.
+
+**1. Ciência de HE — número de pessoas errado**
+
+- Existe. A pessoa A tem 2 dias pendentes e B tem todos decididos. O botão anuncia 2 dias de 2 colaboradores, embora o ato alcance somente A (app/ponto/services/gestao_he.py:400-404,461-463).
+- Autoridade: `itens_sem_decisao`, que consome os dias julgados por `enriquecer`. Botão e confirmação leem o total de pessoas listadas (app/templates/ponto/gestao_he.html:83,347).
+- Há outro cuidado: praça, posto, estado e dono recortam a tela, enquanto o POST global leva empresa, competência e busca (app/ponto/views.py:602-604,967-968). A conta certa precisa corresponder ao ato.
+- Impacto atual [nao verificado]. Consulta, para cada `empresas_visiveis()` e competência atual e anterior (`ponto/janelas.py:72-85`):
+  - `r,_ = he_pendente_lavrado.ler(e,mes,ano)`
+  - `v = gestao_he.enriquecer(r,limite=e.limite_decisao_he_min or 0)`
+  - `itens = gestao_he.itens_sem_decisao(e,mes,ano,limite=e.limite_decisao_he_min or 0,so_acima=False)`
+  - Comparar `v['totais']['colabs']` com `len({i.split(':')[0] for i in itens})`. Contar dias e somar os minutos dos itens. Repetir com os filtros da tela e a busca do POST (app/ponto/services/gestao_he.py:440-463).
+- Vizinhos: cabeçalho da lista, PDF e selos cobram o total de pessoas listadas. Preservar esse campo (app/templates/ponto/gestao_he.html:57; app/ponto/views.py:863; app/ponto/tests/test_selo_gestao_he_leitura_individual.py:245,288).
+- Entrada (1–6): ato correto no exemplo, testemunha errada, impacto pendente, aviso insuficiente, dependência viva [nao verificado], teto separado de 20 produto/45 teste, uma volta. **Espera medição e peça própria**, pelo caminho `app/ponto/` (CLAUDE.md:163-178,255-285). [nao verificado]
+
+**2. Chip da falta — cor errada**
+
+- Existe. Uma falta aprovada que desconta 720 minutos pode ganhar ícone laranja `#c2410c` e borda `#fdba74`. O juiz entrega `#dc2626`, vermelho (app/templates/colaboradores/partials/_calendario_grade.html:110; app/ponto/services/dia_decidido.py:46-49).
+- Autoridade: `dia_decidido.do_dia`. O calendário já entrega `cor_dia`, mas o chip escolhe sua própria cor pelo booleano `ausencia.falta` (app/colaboradores/services/calendario.py:939,982-1002).
+- Alcança três apresentações: perfil, Espelho da ficha e diagnóstico em fita (app/templates/colaboradores/detalhe.html:185; partials/painel_colaborador.html:177; partials/_drawer_diagnostico.html:37).
+- Pessoas e dias atuais [nao verificado]. Consulta sobre todos os `Colaborador`, incluindo desligados com histórico, nas duas competências da empresa:
+  - `ctx = contexto_calendario(c,{'modo':'competencia','mes':mes,'ano':ano})`
+  - Contar pessoas e dias com `d['ausencia'] and d['ausencia']['falta'] and d['veredito_dia']==DESCONTADO` em `ctx['dias']` (app/colaboradores/services/calendario.py:404-424,939-1002).
+- Vizinhos: o aplicativo já recebe `cor_dia`; o PDF lê a palavra. Existe HTML antigo congelado em teste, inclusive com laranja (app/api/views.py:1544; app/relatorios/pdf_espelho.py:640-643; app/colaboradores/tests/test_calendario_na_gaveta.py:18,45-58).
+- Entrada (1–6): juiz já certo, tela erra, impacto pendente, lista insuficiente, juiz vivo concorrente [nao verificado], teto comum abaixo. **Entra condicionada à medida** (CLAUDE.md:255-285).
+
+**3. Apóstrofo — confirmação perdida**
+
+- Existe em cinco pontos. Um nome fictício como D'Ávila interrompe a string JavaScript da confirmação. O envio pode prosseguir sem diálogo; deveria mostrar o nome inteiro e aguardar o Sim (app/templates/colaboradores/editar.html:234,256,263,288; partials/painel_colaborador.html:25).
+- Autoridade: nome do cadastro e situação julgada por `esta_desligado`. A função de confirmação já existe (app/colaboradores/services/desligamento.py:29-49; app/templates/core/_dialogo.html:237-255).
+- Dado fornecido: 1 ativo com apóstrofo e 0 entre 453 desligados. Outras situações e uso efetivo dos botões [nao verificado]. Três confirmações de edição alcançam o ativo, conforme a permissão (app/templates/colaboradores/editar.html:230-268).
+- Consulta: `q=Colaborador.objects.filter(nome__contains="'")`. Contar `q.filter(esta_desligado(filtro=True))` e agrupar `q.exclude(esta_desligado(filtro=True))` por situação (app/colaboradores/services/desligamento.py:29-49).
+- Vizinhos: o selo da ficha confere a presença de `hxConfirmSubmit`, sem conferir o diálogo desse nome (app/colaboradores/tests/test_gaveta_da_ficha.py:51). Outros consumidores do texto exato [nao verificado].
+- Entrada (1–6): defeito do sistema, 1 ativo conhecido, registrar no DP sem alterar a grafia legítima, dependência viva [nao verificado], eventual teto de 5 produto/35 teste, uma volta. **Vai à lista pela medida disponível**. Cura futura: `escapejs` nos cinco pontos (CLAUDE.md:267-285). [nao verificado]
+
+**4. Foco perdido ao abrir pela célula comum de Postos**
+
+- Existe. Clicar na cidade, abrir a ficha de alguém da equipe e fechar com Esc pode devolver o foco ao corpo da página. Deveria devolvê-lo ao botão do nome do posto (app/templates/colaboradores/partials/_postos_tabela.html:14-23; painel_posto.html:61).
+- A origem é `document.activeElement`. A linha clicada não recebe foco antes da abertura (app/templates/core/_drawer_generico.html:18,107-113; app/templates/colaboradores/partials/_gaveta_posto_script.html:26-32).
+- Uma tela. Quantidade de pessoas e operadores [nao verificado]. Consulta: contar postos e pessoas retornadas por `gaveta_posto.equipe_com_escala(p)` para cada `Posto.objects.all()`. Contar contas autorizadas com `tem_acao(u,'ver_postos')` e `tem_acao(u,'ver_cadastro')` (app/colaboradores/views.py:713-729,883-913).
+- Vizinhos: o teste atual abre pelo botão do nome. O script também serve Gestão de campo e a gaveta é comum às duas cascas (app/colaboradores/tests/test_gaveta_da_ficha.py:83-87; app/templates/core/painel_campo.html:23; app/templates/base.html:406; base_app.html:154).
+- Entrada (1–6): defeito, alcance pendente, aviso insuficiente, nenhum juiz envolvido, teto comum. **Entra condicionada à medida** (CLAUDE.md:255-285).
+
+**5. Foco perdido após regravar o posto — x_1 F7 e x_2 fila 7**
+
+- Existe, com outro passo de origem. Mesmo abrindo pelo botão correto, gravar uma alteração, abrir a ficha e aguardar a atualização da tabela pode destruir aquele botão. Ao fechar, sua referência está desconectada (app/templates/colaboradores/partials/_gaveta_posto_script.html:153-174,251-279).
+- A origem certa continua sendo o botão do mesmo posto. `refazerTabela` substitui o conteúdo de todas as células, inclusive a que contém esse botão (app/templates/colaboradores/partials/_gaveta_posto_script.html:260-265).
+- Uma tela. Pessoas atingidas [nao verificado]. Repetir a consulta do item 4, entre operadores que também possuem `editar_postos` ou `editar_gestao_de_campo` (app/colaboradores/views.py:724-729).
+- Vizinhos: o teste de foco atual cobre o caminho sem regravação (app/colaboradores/tests/test_gaveta_da_ficha.py:83-87). A guarda compartilhada também serve Ausências (app/templates/core/_drawer_generico.html:107-113).
+- Entrada (1–6): defeito de retorno ao teclado, alcance pendente, aviso insuficiente, nenhum juiz envolvido, teto comum. **Entra junto com o 4, condicionado à medida** (CLAUDE.md:255-285).
+
+**CONTRATO proposto — uma peça, itens 2, 4 e 5**
+
+| Arquivo | Troca | Caso vermelho e defeito a plantar |
+|---|---|---|
+| app/templates/colaboradores/partials/_calendario_grade.html:110 | Ler `dia.cor_dia` no chip da falta descontada. | Falta descontada vermelha nas três apresentações. Replantar o laranja. |
+| app/templates/colaboradores/partials/_gaveta_posto_script.html:26 | Focalizar o botão do nome antes de abrir pela célula comum. | Clicar pela cidade, abrir ficha, fechar e conferir foco. Retirar a chamada de foco. |
+| app/templates/colaboradores/partials/_gaveta_posto_script.html:260 | Preservar o botão de origem durante a atualização das células. | Regravar, abrir ficha, aguardar atualização e fechar. Replantar a substituição do botão. |
+
+Testes: `app/colaboradores/tests/test_chip_ausencia_duas_linhas.py` e `test_gaveta_da_ficha.py`. Conferir nome real do posto, X, fundo, Esc e próximo Tab, nas duas cascas. Usar os casos existentes como base (test_gaveta_da_ficha.py:83-87,120; .claude/skills/front-ui/SKILL.md:16-17).
+
+Teto proposto **25 linhas de produto, 100 de teste, uma volta**. RED, mutantes, verificador e suíte antes do pouso (CLAUDE.md:177-178,278-285). Execução [nao verificado]. [nao verificado]
+
+**Separado — HE:** `app/ponto/services/gestao_he.py:395-406` e `app/templates/ponto/gestao_he.html:83,347`. Entregar a conta do gesto, incluindo os filtros efetivamente recebidos pelo POST, preservando os totais da listagem. Plantar novamente a contagem de todas as pessoas. Mão única, com opus final (CLAUDE.md:163-178).
+
+PERGUNTAS DE LEI: 0
 
 ## 01/01 18:58 · sessao 130401748e95 · O280 · construtor · origem=Code
 
@@ -723,8 +794,4 @@ Sondas e referências complementares foram encaminhadas ao agente principal. Nen
 
 Sondas e referências de modelos entregues ao agente principal. Nenhuma consulta de produção executada.
 
-## 01/01 18:35 · sessao a45d79b39d37 · - · - · origem=Ronald (tmux)
-
-2325–2328 conferidas e encaminhadas ao agente principal, incluindo sondas somente leitura, referências aos modelos e cortes aplicáveis. Nenhuma dessas linhas justifica obra independente com os dados disponíveis (CLAUDE.md:259–283).
-
-_3107 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3108 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
