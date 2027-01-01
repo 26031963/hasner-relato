@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 10:40** · publicado em **01/01/2027 10:41** (UTC-3)
+> Ultima resposta processada: **01/01/2027 10:42** · publicado em **01/01/2027 10:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 10:42 · sessao 0602e89049af · - · - · origem=Ronald (tmux)
+
+O229: itens 1–4, 6 e 9 para lista ao DP. Itens 5 e 8 fecham por dano não comprovado. Item 7 já atende à L-097 (`app/docs/LEIS.md:117`). As medidas de dezembro e janeiro permanecem [nao verificado].
+
+O281: itens 1, 3 e 4 já atendidos pelo código. Item 2 deve integrar a bateria da O280, condicionado à medição, conforme `app/docs/CORTES.md:4594-4595`.
+
+Sondas, referências e campos dos modelos encaminhados ao agente principal.
+
+## 01/01 10:41 · sessao b10a6b01763c · - · - · origem=Ronald (tmux)
+
+O67 e O70 — parecer enviado à raiz.
+
+- **O67(1)** FATIA O280. Juiz posicional corrige o papel, e guardas ainda podem impedir a emissão. Impacto atual [nao verificado]. `app/ponto/turnos.py:1652,1738,1932`.
+- **O67(2)** JA FAZ contador, absorvido pela O71. A consulta existente escreve dentro de transação revertida, portanto não atende leitura estrita. Aplicação atual [nao verificado]. `app/docs/BACKLOG.md:1577`, `app/ponto/management/commands/celula_veredito_velho.py:150`.
+- **O67(3)** JA FAZ. O197 fechada 20/10, zero futuro e hoje em 557 ativos na sombra. `app/docs/BACKLOG.md:1671`, `app/ponto/status_dia.py:285`.
+- **O67(4)** JA FAZ. Abono da folga tem previsto zero. `app/ponto/services/dia_pago.py:386`.
+- **O67(5)** JA FAZ em 1366/1920. Chip em duas linhas, corte medido historicamente em 1024. Eventual correção de aparência é fatia PILULA-UMA-MEDIDA. `app/templates/colaboradores/partials/_calendario_grade.html:17`.
+- **O67b(6)** JA FAZ, O156 fechada em 18/12. Total da tabela soma valores exibidos e explicita folga já incluída. `app/docs/BACKLOG.md:1628`, `app/relatorios/tests/test_pdf_linha_do_dia_e_o_pago.py:193`.
+- **O67b(7)** JA FAZ atribuição diária pela O116. Montante do caso original [nao verificado]. `app/ponto/services/fechamento.py:1487`.
+- **O67b(8)** JA FAZ projeção pelo dia do turno e identidade da marcação. `app/ponto/turnos.py:241,3170,3248`.
+- **O67b(9)** LISTA AO DP/aviso. Peneira 19/12, 20 colaboradores e 50 dias na 12, abono zero. `app/docs/BACKLOG.md:1572`, `app/ponto/services/dia_decidido.py:397`.
+- **O70(a–e)** FECHAR. Peneira zero, O69 preencheu geradoras. Fallback continua válido para ausência de vínculo, e futura sem cobertura pode legitimamente nascer sem geradora. `app/docs/BACKLOG.md:1576`, `app/docs/RELATO-ARQUIVO.md:7847`, `app/escala/alimentacao.py:248`, `app/ponto/portas/celula.py:323`.
 
 ## 01/01 10:40 · sessao 260336a07ed5 · - · - · origem=Ronald (tmux)
 
@@ -873,51 +896,4 @@ Religar o bloco da ficha daria visibilidade ao aviso quando a pessoa fosse consu
 
 **PAROU pelo item (6).** A definição da saída precisa voltar ao dono. Arquivos dos anexos locais [nao verificado]. Foram usados os dados raspados fornecidos.
 
-## 01/01 10:17 · sessao 3fb1a78f401f · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 5 | proximo: dossie das duas pecas | onde: app/docs/LEIS-UI.md:203-227
-
-**a) Conferencia por peca**
-
-- PECA 1 — Postos: verde, pode seguir. O aval autoriza expressamente a mudanca de aparencia. LEIS-UI.md:203-227. [nao verificado]
-- PECA 2 — Ficha completa: verde, pode seguir. A apresentacao e o direito dos botoes respeitam a L4. LEIS-UI.md:39-49. [nao verificado]
-
-**b) Leis de UI**
-
-- Numeros informativos sem clique sao permitidos. LEIS-UI.md:39-41.
-- Letra 11, linha 28, botao de teclado e substituicao de emoji por SVG seguem o modelo. hasner-ponto.css:432-477; LEIS-UI.md:121-123,203-227.
-- As cores pedidas sao autorizadas. Inconsistencias e DSR iguais a zero devem continuar visiveis quando houver fechamento. detalhe.html:48-61.
-
-**c) Barra da casa:** sim. Sem `href`, sai um `span`. A ficha precisa neutralizar localmente o cursor e o movimento. _barra_gestao.html:69; hasner-ponto.css:576-578.
-
-**d) Direito:** compativel. A ficha ja consulta `ver_cadastro` pelo mesmo juiz, que le o conjunto de permissoes. Editar e Vincular cobram `editar_cadastro`. views.py:94-96,558-568,1505-1507; mixins.py:348-364.
-
-**e) VEZ, TETO e rito**
-
-- A ordem descrita corresponde a emenda fornecida, inclusive a preferencia condicional da gaveta e a protecao do comboio. CLAUDE.md:209-216; CORTES.md:5037.
-- Tetos 50/90 e 130/130, duas voltas cada e uma unica reserva de 20/30. Conforme o TETO do anexo fornecido e a emenda a CLAUDE.md:277-281.
-- RED, certificacao, leitura final quando exigivel e deploy no mesmo ato estao coerentes. CLAUDE.md:150-177; .claude/skills/suite-e-pistas/SKILL.md:47; .claude/skills/raias-e-pouso/SKILL.md:18-19.
-
-**Cinco observacoes**
-
-1. Postos: o quadro oculto e a paginacao server-side parecem dispensaveis. A paginacao JavaScript permanece. O dossie deve fechar o censo e preservar a busca. postos.html:55-58; views.py:882-911; hasner-table.js:232-245,361-364.
-2. Ficha: a barra exige `quadros` montados em Python. Ajustar o brief que limita a view ao booleano, usando os valores ja calculados. views.py:2855-2857; services/detalhe.py:119-140.
-3. A quantidade efetiva de consultas SQL apos acrescentar a verificacao de direito esta [nao verificado].
-4. O B3 por desenho depende do Ronald. A regra tambem admite cura de achado aprovada por outro opus. .claude/skills/paradas-e-avais/SKILL.md:20-34.
-5. Anexos locais, estado atual do c72, vaga do item (5) e dados de producao [nao verificado]. Conferencia feita pelo texto fornecido e pelo codigo da copia.
-
-## 01/01 10:17 · sessao ad081d3d7313 · - · - · origem=Ronald (tmux)
-
-Nenhum dos módulos examinados satisfaz simultaneamente o destino DP, a invisibilidade ao colaborador e a natureza de mero aviso.
-
-- **batida_espuria:** nasce no julgamento da célula, pede conferência com colaborador e retratação pela supervisão, fecha por reconciliação da premissa. Aparece em Decidir sem pergunta viva. `app/ponto/services/cartorio.py:1180-1184`, `app/ponto/services/cluster_espurio.py:178-218`, `app/chamados/catalogo/natureza.py:41-64`.
-- **sem_previsao_escala:** oculto ao colaborador. LIMBO-FOLGAS denuncia cadastro real, afeta cobrança e fecha quando corrigido. DIA SEM GRADE suspende apuração. `app/chamados/services/janela_colab.py:30-53`, `app/ponto/management/commands/detectar_ausencias.py:146-159,191-231,505-542`.
-- **cadastro/ADESAO:** oculto, sem questionário, agrupa furos existentes, fecha ao bater ponto. Seu veredito `nunca_bateu` pode reter exportação. `app/chamados/services/adesao.py:14-24,76-88,108-159`, `app/escala/models.py:2061-2067`, `app/folha/export.py:1563-1569`.
-- Cadastro e supervisão pertencem à supervisão, mesmo com `area='dp'`. Acesso bloqueado pertence ao TI, aparece ao colaborador e sinaliza revisão. `app/chamados/utils.py:32-52`, `app/ponto/services/triagem_batida.py:100-125`.
-- **Ponto:** categoria de solicitação do colaborador no site e aplicativo. Mensagens do gestor podem enviar push ao titular. `app/chamados/classificador.py:20-37`, `app/chamados/views.py:206-232`, `app/api/views.py:2133-2163`, `app/chamados/services/acoes_chamado.py:437-462`.
-- **Sem posto:** sistema abre chamado e envia push ao DP, mas módulo é visível ao colaborador e cadastral. `app/ponto/utils.py:38-78`, `app/chamados/catalogo/modulos.py:139-140`, `app/chamados/services/janela_colab.py:30-53`.
-- **Desligamento_revisao:** interno e registrado, portanto fora do contador principal e da fila de ação. Emissor atual [nao verificado]. `app/chamados/catalogo/natureza.py:18-23`, `app/chamados/models.py:1150-1154`, `app/chamados/services/painel.py:238-259`.
-
-Pílula Mensagens exige chamado em cobrança com `abertura_lida_dp=False` ou mensagem não lida do colaborador. Abertura genérica não marca esse campo automaticamente. `app/chamados/models.py:57,1034-1081`, `app/chamados/services/painel.py:246-259`. A criação de módulo específico exige novo desenho, fora da seleção de categoria existente.
-
-_2880 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2882 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
