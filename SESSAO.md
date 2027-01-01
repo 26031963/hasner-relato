@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 01/01/2027 05:30:38.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (41.1 MB). Acoes na janela: **1055**.
+**Medido em 01/01/2027 05:35:35.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (41.2 MB). Acoes na janela: **1058**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 05:34:24 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +% ...` |
+| 05:34:14 | Bash |  | `cd /home/ronald/saas-hasner; H=logs/HAIKU-OPERADOR-FAZ; python3 bin/disjuntor.py --triagem $H/porque_u1/r.md procedente 2>&1 \| tail -1 \| cut -c1-120; git worktree remove --force /home/ronald/wt-haiku-prova-0101; python3 - <<'E' import time H=time.strftime('%H:%M') p='/home/ronald/saas-hasner/app/docs/RELATO.md'; L=open(p,encoding='utf-8').read().split('\n'); assert L[0].startswith('AVISO: CLEAR' ...` |
+| 05:33:46 | Bash |  | `cd /home/ronald/saas-hasner; cat logs/HAIKU-OPERADOR-FAZ/porque_u1/r.md \| cut -c1-1100; tail -4 logs/CENTRAL-DE-ACAO-LISTA-F5/c71/rodada_b/pouso/pouso.log \| cut -c1-300; date +%H:%M:%S` |
 | 05:28:54 | Bash |  | `cd /home/ronald/saas-hasner; E=/home/ronald/.claude/projects/-home-ronald-saas-hasner/memory; cat > $E/nota-da-ia-antes-da-leitura.md <<'E' --- name: nota-da-ia-antes-da-leitura description: Obra que muda como a IA lê pedido mede os 100 pedidos conhecidos logo no primeiro commit, antes de verificador e de volta metadata: type: feedback --- Em 01/01/2027 a conversa (HAIKU-OPERADOR-FAZ) passou duas  ...` |
 | 05:28:35 | Bash |  | `cd /home/ronald/saas-hasner; H=logs/HAIKU-OPERADOR-FAZ; D=$H/porque_u1; mkdir $D; cat bin/codex_pergunta.sh \| grep -n "CODEX_PAPEL" \| head -8 \| cut -c1-200; python3 - <<'E' import json out=open('/home/ronald/saas-hasner/logs/HAIKU-OPERADOR-FAZ/porque_u1/x_1_pedidos_errados.txt','w',encoding='utf-8'); n={1:0,2:0}; ids={1:set(),2:set()} for l in open('/home/ronald/saas-hasner/logs/HAIKU-OPERADOR- ...` |
 | 05:23:19 | Bash |  | `cd /home/ronald/saas-hasner; echo "superado CENTRAL-DE-ACAO-LISTA-F5 c72/rodada_g/suite/r.rc (05:23 rc=9) -- cancelada por mim: o c72 só levava a conversa, que reprovou" \| python3 logs/CENTRAL-DE-ACAO-LISTA-F5/ferramentas_3112/dl.py; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' ...` |
