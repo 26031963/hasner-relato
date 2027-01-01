@@ -33031,3 +33031,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 14:10 colhido ENTRADA-LOTE29-0101 r.rc (14:09 rc=0): 14 linhas de competência entregue, desligamento e plantio, nenhuma abre obra; nove fecham, duas seguem registradas por ordem do Ronald
 - 14:10 DESPACHO ENTRADA-LOTE31-0101: a) 14 linhas do que a lâmpada e a pergunta checam -> Codex
 - 14:11 colhido ENTRADA-LOTE30-0101 r.rc (14:11 rc=0): 15 linhas do que a tela e o relatório dizem, nenhuma abre obra; dez já fazem, dois acertos pequenos de tela na fila
+- 14:14 colhido DESCARTADAS-SEM-LEITOR construtor2/r.rc (14:14 rc=0): a contagem em 15 e 25 linhas; o dia da batida passou a vir do juiz do turno, não da data
+- 14:19 DESPACHO DESCARTADAS-SEM-LEITOR: a) prova com oito defeitos plantados na pista; b) leitura da peça -> Codex
+- 14:19 colhido ENTRADA-LOTE31-0101 r.rc (14:16 rc=0): 14 linhas do que a lâmpada e a pergunta checam, nenhuma abre obra; dez fecham, duas seguem à espera por ordem do Ronald
+- 14:19 DESPACHO ENTRADA-LOTE32-0101: a) 14 linhas da impressão digital do carimbo e sobras de outubro -> Codex
