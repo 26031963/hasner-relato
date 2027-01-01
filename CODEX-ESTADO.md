@@ -1,7 +1,16 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 08:50** · publicado em **01/01/2027 08:50** (UTC-3)
+> Ultima resposta processada: **01/01/2027 09:01** · publicado em **01/01/2027 09:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 09:01 · sessao 1bd15ac1a69b · - · - · origem=Ronald (tmux)
+
+- **LENVIVOS** — FECHAR. Divergência ainda existe, mas dano em produção não demonstrado. `cartorio.py:1648,1750,1765,1806`, `supra_juiz.py:394-396`.
+- **MEMO-C6** — FECHAR como obra independente, anotação para próxima intervenção no C6. Contrato incompleto, sem caminho real demonstrado. `BACKLOG.md:1077`, `juizes.py:921-1004`.
+- **PREFETCH** — JA FAZ. Julgamento atual mantém transação até terminar, regularização roda após commit. `processar_cartorio.py:69-71`, `cartorio.py:1077-1106,1280-1286`, `signals.py:134-158`. [nao verificado]
+- **O172** — FECHAR. Impressão identifica insumos e comparação considera a própria célula. `cartorio.py:504-519,1501,1668`, `BACKLOG.md:1646`.
+
+Sondas, exemplos e ressalvas encaminhados ao agente principal.
 
 ## 01/01 08:50 · sessao c0c4f7e3878b · ENTRADA-LOTE20-0101 · leitura · origem=Code
 
@@ -640,12 +649,4 @@ Impacto específico de todos os saldos [nao medido]. Teto zero voltas como obra 
 
 Nenhum corte de espera específico destas duas filas localizado [nao verificado]. Cortes explicitamente lidos de separação da ABONO e aparência das gavetas/lista não condicionam a abertura desses saldos à palavra de Ronald. `app/docs/CORTES.md:1182–1184,4845–4865,5015–5042`
 
-## 01/01 07:34 · sessao 8c7101e2eeb4 · - · - · origem=Ronald (tmux)
-
-- **DESCARTADAS — OBRA pequena no placar existente.** Contador vivo, pedido pelo aval O204, ainda sem leitor. Caso col218 de 03/10; em 08/10, 0/77.824 registros tinham o campo preenchido. Descartes atuais [nao medido]. Sonda `descartadas()`. Teto proposto 1 volta, sem `!`, sem cruzamento comprovado. `app/docs/BACKLOG.md:1678,1974`, `app/api/hora_do_aparelho.py:156–186`, `bin/esmeril_batida_censo.py:66–70`.
-- **CONTEXTO — JA FAZ.** Juiz devolve `None` quando falta fundamento; comando existente conta e separa acervo em dry-run, aplicação é ato do Ronald. [nao medido]. Teto 0. `app/chamados/juizes.py:146–174`, `app/chamados/management/commands/arquivar_sem_dia_irrecuperavel.py:49–76`, `app/config/crons.py:1452`.
-- **CUSTO — ESPERA PALAVRA**, destino ESMERIL. Regressão de consultas ainda demonstrável estaticamente; histórico integral e consulta antes das chaves persistem. Medida de selo 21/12: 230>224 SELECTs, produção [nao medido]. Jan6 encerrada, teto 1 e 3 consumidas. Corte libera leitura apenas, construção mediante outra palavra. `app/docs/RELATO.md:4388–4389`, `app/docs/CORTES.md:3748`, `app/chamados/services/disputa_emissao.py:138–158`, `app/ponto/turnos.py:3297–3308`, `app/ponto/management/commands/reconciliar_grade.py:104–107`.
-- **CARTÓRIO — JA FAZ.** G pousada 23/12 em 452cb1e37; piso é primeira PK pelo juiz. Custo da carga é saldo congelado, até palavra. `app/ponto/services/cartorio.py:1436–1440`, `app/docs/RELATO.md:2204`, `app/docs/CORTES.md:1709,3698`.
-- **COMPLETUDE — FECHAR entrada independente.** Pareamento fixo permanece como diagnóstico, decisão já consulta núcleo e premissa; dano atual [nao medido]. Sonda compara detalhe com juiz nos vivos com escalas distintas entre dias. MOTOR-LE-O-TURNO absorvida pela DIA, congelada até palavra. Teto 0. `app/ponto/management/commands/reconciliar_fantasmas.py:69–104,188–240`, `app/docs/CORTES.md:1133–1138,3698,3747`.
-
-_2831 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2832 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
