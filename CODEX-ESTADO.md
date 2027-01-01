@@ -1,7 +1,127 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 23:17** · publicado em **31/12/2026 23:22** (UTC-3)
+> Ultima resposta processada: **31/12/2026 23:29** · publicado em **31/12/2026 23:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 23:29 · sessao 8dd27dbd1de5 · O280 · leitura · origem=Code
+
+RESUMO: 6 achados sustentados, alcance desigual | proximo: guardar | onde: app/ponto/calculador/he_diaria.py:131
+
+C = `app/ponto/calculador/`; T = `app/ponto/tests/`. Os cinco anexos não estão na cópia. Usei o texto raspado fornecido. O pai do commit e a contagem independente do diff estão [nao verificado]. [nao verificado]
+
+**1. Os seis achados**
+
+- **1 — Verdadeiro. Número errado.** Trabalho autorizado de 490 − 480 = 10. Sem autorização, base 470 e ponta 20. A pendência deveria ser 10, mas sai 20. O defeito já existia na volta 1, cujo `max(20,0)` também dava 20. C/he_diaria.py:117–131.
+- Produção confirma 672, 125, 783 e 432 dias, respectivamente, em 222, 65, 239 e 168 pessoas por competência. São 2.012 dias e 71.772 minutos excedentes de pendência. x_5_alcance.txt:11,17,25,31.
+- Ressalva sobre o exemplo raspado: 06:53:59–15:54:06 menos exatamente 59 minutos dá 481min07s. A duração precisa da pausa que explica os 444 minutos publicados está [nao verificado]. A divergência agregada permanece. [nao verificado]
+- **2 — Verdadeiro. Número onde há dúvida.** 120+110=230 trabalhados. Desconto bruto 300, limitado a 480−230=250. O vão de dez minutos não comprova almoço. A volta 2 introduziu a exceção excessiva pela `fonte`. C/pontualidade.py:109,154–158.
+- A porta produz blocos distintos da mesma identidade e considera qualquer vão positivo descanso. C/dia_e_pares.py:30–51; C/pausa_janela.py:82–107. O x_5 não apresenta ocorrência positiva do filtro 2. Alcance efetivo [nao verificado].
+- **3 — Verdadeiro. Dúvida onde há número.** Ausência integral aprovada implica desconto zero. Duas pausas batidas para uma cadastrada levam `_alinhar_por_papel` a devolver `None`, e T8 perde o abono. C/pontualidade.py:137–141,160–164; app/escala/utils.py:559–560.
+- Uma ocorrência real em novembro, exatamente com causa T8. As duas pausas desse dia não estão demonstradas. A regressão em relação à BASE é relatada em x_1, mas o pai está [nao verificado]. x_5_alcance.txt:18,21.
+- **4 — Verdadeiro. Dúvida onde há número.** 720+420=1.140 trabalhados, 300 noturnos, HE recusada=0. Com volta incerta, o retorno da linha 92 impede exercer a recusa da linha 96. Defeito residual de V-4. C/noturno.py:78–98; T/test_v3_he_diaria_dos_julgados.py:140–148.
+- A porta permite feriado, recusa integral e volta incerta. Recusa em uma jornada e silêncio em outra é atualmente caso sintético, pois a decisão carregada é por dia. C/dia_e_pares.py:85–91; C/pausa_janela.py:59–61. Nenhum positivo do ponto 4 foi apresentado em x_5.
+- **5 — Verdadeiro. Dúvida onde há número.** Sem prorrogação, 22–05=420 minutos. As duas variações, 20:50–21:00 e 06:00–06:10, ficam fora dessa janela. A faixa única atravessa toda a noite. Nasceu na volta 2. C/noturno.py:84–89.
+- O cadastro aceita duas pausas e o dia misto pode tornar a pontualidade indeterminada. app/escala/models.py:349,1436; C/pontualidade.py:121–127. O x_5 mostra cinco dias com noturno em dúvida, um com duas pausas. Quantos são efetivamente indevidos está [nao verificado]. x_5_alcance.txt:12,19,26.
+- **6 — Verdadeiro. Número onde há dúvida.** 08–14:30=390 minutos. Base limitada a 240 dá devido zero. Autorização integral dá devido 60. Consulta falha não permite escolher. C/intrajornada.py:10,25–38; app/escala/models.py:10–23.
+- O `except` da consulta é produtor real da condição. C/dia_e_pares.py:85–91; C/pausa_janela.py:61. Zero falhas nas quatro competências. A alteração perante a BASE está [nao verificado].
+
+**2. Mesma classe? SIM.** Os quatro eixos anteriores reaparecem.
+
+- x_2/1, `max` subcontava; x_1/1, a soma ignora o déficit da base. Mesma conservação incompleta. C/he_diaria.py:117–131.
+- x_2/2, almoço bloqueava saída legítima; x_1/2, qualquer fonte batida libera desconto. C/pontualidade.py:109.
+- x_2/3, classificação mista apagava abono; x_1/3, T8 apaga abono. C/pontualidade.py:123–141.
+- x_2/4, guarda mista apagava valores certos; x_1/4–6, retornos antecipados, faixa excessiva e aviso de consulta apagam certezas ou dúvidas. C/noturno.py:78–104; C/intrajornada.py:10,28.
+- O desenho menor é preservar as decisões já conhecidas por rubrica em todas as guardas, reaproveitar `_pontas` para a correspondência dos marcos e calcular a pendência pelo excedente autorizável. C/pontualidade.py:47–80; C/he_diaria.py:127–131.
+
+**3. O que segura**
+
+- 1 segura pelo dado real e V-1; 2 pela regressão da volta e F5-S; 3 pelo dado real e abono obrigatório; 4 pela entrega incompleta de V-4(a); 5 pela regressão e V-4(b); 6 pela porta de falha existente e dúvida indevidamente zerada. CLAUDE.md:166–172.
+- Nenhum dos seis tem prova de dinheiro já pago errado ou alteração exportada. O aval mantém o pagador atual. LACO-MEDE-IMPACTO preserva os bloqueios vigentes mesmo abaixo de dez pessoas. CLAUDE.md:250–253.
+- A fila anterior permanece: n03, variantes de folga, cadastro do degrau, compensação semanal, abono em jornada aberta, competência e F7-O. C/noturno.py:23,32,110; C/he_diaria.py:79–102; app/docs/BACKLOG.md:1056,1787,3468; app/ponto/services/fechamento.py:1022.
+
+**4. Cura localizada e orçamento**
+
+Rascunho das trocas, sem execução. Contagem pelo crescimento líquido das linhas atuais. A contagem contra o pai está [nao verificado].
+
+```python
+# 1. he_diaria.py:131 — substituir, +2
+pendencia = 0
+if not negada and not autorizada:
+    pendencia = fora if legais else max(0, medida(base)+fora-previsto-intra.devolucao-conhecido)
+
+# 2. pontualidade.py:15,107–109 — importar PISO_INTERVALO_SEGUNDOS de ponto.turnos
+ids = julgado.jornadas_por_bloco or {}
+pausa_real = any(r.fonte=='batida' and r.pausas for r in rs) or any(
+    a.envelope[1] and b.envelope[0] and (b.envelope[0]-a.envelope[1]).total_seconds() >= PISO_INTERVALO_SEGUNDOS
+    and ids.get((dia,a.envelope[0])) is not None and ids.get((dia,a.envelope[0]))==ids.get((dia,b.envelope[0]))
+    for a,b in zip(rs,rs[1:]))
+# linha 109: trocar "not any(...)" por "not pausa_real". Total +6.
+
+# 3. pontualidade.py:96 — mover a atribuição de base de 113 para cá; retirar 125
+base = zeros if dia in ausencias_inteiras_por_dia else pendente
+# 136 e 140 — cada guarda usa sua causa literal original:
+causa = 'marcos sem ocupação julgada (T8)'
+resposta[dia] = base._replace(teto=None, causa=('ausência integral',causa) if base is zeros else causa)
+# Aplicar também com 'marcos ou previsto indisponíveis'. Total +1.
+
+# 4. noturno.py:78 — antes da guarda
+recusa = len(grupos)>1 and c.feriados and c.cct.feriado_em_dobra and all(r.decisao=='nao' for r in rs)
+# 92 — substituir:
+if 'decisão indisponível' in pendencias_he:
+    duvidas.update(dict.fromkeys(RUBRICAS,(*causas,'decisão indisponível')))
+if recusa:
+    resposta[dia] = Noturno(None,n,legais,0,0,0,0,{k:v for k,v in duvidas.items() if k not in RUBRICAS},0,0,0,0,0)
+else:
+    resposta[dia] = Noturno(None,n,legais,*([None]*4),duvidas)
+# 96: trocar condição por "if recusa"; antes de 103 acrescentar:
+if 'decisão indisponível' in pendencias_he:
+    causa = (causa,'decisão indisponível')
+# Total +8.
+
+# 5. noturno.py:85–87 — importar _pontas de pontualidade; manter extremos
+pares = sorted({(a,z) for a,z,d in julgado.pares if d==dia and z is not None
+                and any(r.envelope[0]<=a<z<=r.envelope[1] for r in blocos)})
+pontas = _pontas(dia,pares,cadeia_do_dia(dia,c.marcos,c.pausas),c) if pares else None
+correspondencias = [(m,m+timedelta(minutes=d)) for m,d in pontas[0] if m in internos] if pontas else []
+if {b for _,b in correspondencias} != voltas or {a for a,_ in correspondencias} != internos:
+    correspondencias = [(min(extremos),max(extremos))]
+faixas = [tuple(sorted((a,z))) for a,z in correspondencias if a!=z]
+if any(a<=faixa[1] and faixa[0]<z for faixa in faixas
+       for a,z in _janela(_unir((*t,faixa)),c.cct.prorrogacao_pos5h)):
+    # conservar corpo original. Total +8.
+
+# 6. intrajornada.py:28 — acrescentar
+fora = sum(r.fora_entrada+r.fora_saida+r.fora_dia for r in rs)
+limite = piso_intervalo_art71(segundos/60+fora)
+if (any('decisão indisponível' in r.pendencias for r in rs) and limite!=piso
+        and (not piso or c.regua.intra_cadastrada_min < limite)):
+    return p._replace(gozado=gozo/60,causa=('decisão indisponível',)), None, None
+```
+
+**Produto:** 245+30=275, acima de 255. A conservação quando a autorização também muda a devolução e as variantes de ajuste individual do ponto 6 ainda exigem prova. [nao verificado]
+
+**Provas**, preservando os gabaritos existentes, estimativa de crescimento:
+
+| Ponto | Extensão do teste | Linhas | [nao verificado]
+|---|---|---:|
+| 1 | T/test_v3_he_diaria_dos_julgados.py:56–61, acrescentar atraso compensando ponta, com e sem declarada. Gabaritos `(470,10,0,10,10)` e `(480,10,10,20,20)` | +2 |
+| 2 | Mesmo arquivo:116–119, parametrizar vão de dez minutos, antecipada e teto `None`, causa F5-S | +2 |
+| 3 | :137–138, cenário 08/10/10:30/12/13/17 abonado, descontos zero, teto e tolerância `None`, causa T8 preservada | +3 |
+| 4 | :140–148, variar recusa integral e consulta falha, com volta incerta e sem ela, conferir HE e causas | +8 |
+| 5 | :149–152, duas pausas nas extremidades da noite, segundo bloco de outra jornada, gabarito noturno `(420,480)` | +4 |
+| 6 | T/test_v3_intrajornada_julgada.py:126–128, acrescentar consulta falha, trabalho 390, devido e indenização `None`, causa escrita | +3 |
+
+**Testes:** 216+22=238, acima de 218. RED e mutantes destas extensões [nao verificado]. [nao verificado]
+
+**5. DECISÃO**
+
+DECIDIDO PELA LEI CLAUDE.md, seção 7b, PRINCÍPIO e ENTRADA-DE-OBRA (5): **guardar a fatia 8**. O aval, item (5), autoriza guardar quando estourado o teto. Os reparos demonstrados excedem ambos os limites e não há redução demonstrada que preserve todas as entregas obrigatórias. CLAUDE.md:230–234,278–282.
+
+A volta 3 conservaria a dedução correta da HE diária na semanal se aprovada. Reduzir retirando as cotas diárias obrigaria a semana afetada a ficar em dúvida. Guardar impede concluir a extra semanal dependente dessa dedução, permitindo trabalhar nas partes independentes da fatia 9, inclusive descanso normal. O reflexo dependente de HE espera. x_3_aval_e_contratos.md:5,19,21.
+
+Registrar os seis casos como dívida da fatia 8 antes da troca de pagador. A regra existente responde ao desenho e ao teto. CLAUDE.md:199–207,278–282.
+
+PERGUNTAS DE LEI: 0
 
 ## 31/12 23:17 · sessao a42e057c5032 · INTERVALO-PELO-ADMIN · construtor · origem=Code
 
@@ -1151,12 +1271,4 @@ Contagem dos patches fornecidos nos anexos x_1 e x_2.
 
 Cabe no teto. Os dois patches fornecidos são iguais. Histórico efetivo das voltas e identidade do commit [nao verificado]. [nao verificado]
 
-## 31/12 20:12 · sessao a6e1b3b895a8 · INTERVALO-PELO-ADMIN · leitura · origem=Code
-
-RESUMO: leitura pendente [nao verificado] | proximo: curar [nao verificado] | onde: app/ponto/services/intervalo_admin.py:168
-
-Os anexos identificam os cinco bloqueios, mas a conferência dos arquivos da cópia e a recontagem das curas ainda estão [nao verificado]. Não há base suficiente para autorizar a segunda volta dentro do teto.
-
-Perguntas de lei: 0
-
-_2706 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2707 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
