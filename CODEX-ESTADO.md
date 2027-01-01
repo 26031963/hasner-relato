@@ -1,7 +1,34 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 06:43** · publicado em **01/01/2027 06:43** (UTC-3)
+> Ultima resposta processada: **01/01/2027 06:43** · publicado em **01/01/2027 06:44** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 06:43 · sessao 0b4f9023f2aa · GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED, mutante e suíte | onde: app/core/atos_de_gestao.py:374
+
+- **T-1:** aplicada a regra `pergunta_encerrada_pelo_admin` com `_sobre_dia`. O fechamento da disputa volta a ser efeito. `app/core/atos_de_gestao.py:374–375`
+- **T-2:** a tabela exige “Encerrou a pergunta de Caio Turno do dia 22/12/2026” e ausência de frase para `disputa_fechada`. `app/core/tests/test_painel_campo.py:892–894`
+
+**Teto contra `HEAD~1`**
+
+| Arquivo | Linhas acrescentadas | Teto |
+|---|---:|---:|
+| `app/core/atos_de_gestao.py` | 16 | 30 |
+| `app/core/tests/test_painel_campo.py` | 60 | 60 |
+
+Maior linha acrescentada com 120 colunas, conferida no diff.
+
+**Mutante a plantar** (`app/core/atos_de_gestao.py:374`)
+
+```python
+Regra(_t('PerguntaDisputa', 'pergunta_encerrada_pelo_admin'), 'ponto',
+      _sobre_dia('encerrou a pergunta de')),
+```
+
+Troca proposta: apagar essas duas linhas. `FrasesTest.test_uma_frase_por_ato` deverá falhar ao receber `[]` em vez da frase esperada (`app/core/tests/test_painel_campo.py:959`).
+
+RED, mutante e suíte aguardam execução pelo Code [nao verificado]. [nao verificado]
 
 ## 01/01 06:43 · sessao abb602f8055b · TROCA-POSTO-FILA-2 · verificador · origem=Code
 
@@ -833,21 +860,4 @@ Medidas individuais [nao medido]. CORTES:2065 registra 57 usuários PWA em 30 di
 
 Os caminhos localizados em PWA, SW e templates de ponto não demonstram arquivo comum com as seis guardadas. Se o futuro contrato mudar escritores ou juízes da batida, exige censo adicional. Teto novo [nao verificado]. O teto original de três voltas foi esgotado, com encerramento da fila nova, RELATO:30594. Motor, gravado exportado, escala/vínculo e migration devem ficar fora do pedido. CLAUDE.md:192-199.
 
-## 01/01 06:07 · sessao fc4c384c0a4e · ENTRADA-LOTE9-0101 · leitura · origem=Code
-
-RESUMO: achado | proximo: nenhuma confirmada | onde: [nao verificado]
-
-A conferência do código deste commit, do BACKLOG e dos cortes permanece pendente. [nao verificado] [nao verificado]
-
-| Linha do BACKLOG | Item | Saída | Motivo | Onde |
-|---|---|---|---|---|
-| TIPOESCALA-ATO-POR-GET | Cópia e exclusão | [nao verificado] | Falta conferir pouso e medir ocorrências. | app/escala/views.py:469-493 [nao verificado] |
-| FOLHA-EMPRESA-ESCONDIDA | Empresa inativa | [nao verificado] | Falta conferir validação e casos em produção. | app/folha/views_retrato.py:161 [nao verificado] |
-| CALENDARIO-NOME-REVELA | Nome de calendário | FECHAR (preliminar) | Nenhum supervisor com a permissão, segundo o anexo. | app/escala/views_wizard.py:235-245 [nao verificado] |
-| ESCOPO-POR-BASE-ISOLAMENTO-REGISTROS-LEGADOS | Registros antigos | [nao verificado] | Anexo informa zero caminhos compartilhados entre clientes. | app/core/media_protegida.py:119-124 [nao verificado] |
-| PUSH-DP-E-SUPERVISAO-SEM-DESTINO | Entrega de avisos | [nao verificado] | Falta conferir vigência do corte. | app/chamados/push_utils.py [nao verificado] |
-| RESPOSTA-0700-TOQUE-NA-HORA | Aplicativo | [nao verificado] | Anexo registra previsão para próxima versão. | [nao verificado] |
-
-Nenhum pedido de construtor está confirmado. [nao verificado]
-
-_2793 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2794 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
