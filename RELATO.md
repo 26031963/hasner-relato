@@ -32445,3 +32445,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:30 DESPACHO O280: a redução da volta 3 cabe na regra e no teto? (laco_f8b) -> Codex
 - 23:31 DESPACHO SMOKE-SUPERVISAO-CAMPO-FOCO: por que o foco some uma vez em oito (diag_1) -> Codex
 - 23:32 colhido INTERVALO-PELO-ADMIN ensaio_3/r.rc (23:31 rc=0): ensaio na sombra com o conteúdo final, 30 dias de 12 pessoas: 30 confirmaram, 30 voltaram iguais, nenhum dia vizinho mudou, zero erro. Oito dias terminam em marca de entrada e ficam com a pendência da saída; ensaio_4 refaz esses oito com o recálculo depois do acerto da última marca, que meu roteiro não esperava
+- 23:36 colhido SMOKE-SUPERVISAO-CAMPO-FOCO diag_1/r.rc (23:34 rc=0): a tela está certa, o teste olha o foco antes de a página acabar de ser lida; cura de cinco a dez linhas, só no teste, em construção (construtor_1)
+- 23:36 DESPACHO SMOKE-SUPERVISAO-CAMPO-FOCO: construtor_1 -> Codex construtor, na vaga do motor enquanto o laço decide
+- 23:36 colhido PILULA-UMA-MEDIDA construtor_colab1/r.rc (23:33 rc=0): lista de Colaboradores no modelo entregue, 36 de 50 e 90 de 90; commit 23f1ce9830 (refs/rescaldo/colab1-a); ruff, tipos, transação e import verdes; prova r_colab1 com oito defeitos na pista
+- 23:36 colhido INTERVALO-PELO-ADMIN ensaio_4/r.rc (23:35 rc=0): nos oito dias que terminam em marca de entrada, acertar a última marca devolve a hora inteira (8,27 de novo na pessoa 468 em 16/12; 11,25 na 243 em 21/12); não há hora perdida, só pendência até o acerto
+- 23:38 colhido O280 laco_f8b/r.rc (23:37 rc=0): a redução vale pela regra (ENTRADA-DE-OBRA 5; aval V3-TERCEIRO-BLOCO item 5); volta 3, a última, contrato W-0 a W-8 corrigido pelo Codex; trava: passou de 255 ou 218, ou a leitura segurou, guarda a fatia com AVISO
+- 23:38 DESPACHO O280: volta 3 da fatia 8 -> Codex construtor (construtor_f8g)
