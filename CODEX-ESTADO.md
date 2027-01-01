@@ -1,7 +1,86 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 06:22** · publicado em **01/01/2027 06:22** (UTC-3)
+> Ultima resposta processada: **01/01/2027 06:23** · publicado em **01/01/2027 06:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 06:23 · sessao 832cd80e6929 · ESMERIL-V2 · leitura · origem=Code
+
+RESUMO: achado | proximo: ajustar o juiz e confirmar os tamanhos enviados pelo app | onde: app/api/corpo_recebido.py:66
+
+A queda ocorreu na primeira afirmação do teste de JSON inteiro. O resultado do JSON cortado na versão nova ainda está [nao verificado]. (Anexo x_2; `app/api/tests/test_corpo_chegou_inteiro.py:123`)
+
+### 1. Os quatro chamadores do juiz
+
+| Porta | Formato | Efeito da versão nova |
+|---|---|---|
+| `api_ausencias` | Multipart com documento. Aceita também JSON e formulário simples. | Multipart preservado. |
+| `api_ausencia_documento` | Multipart com documento. | Preservado. |
+| `lancar_ausencia` | Multipart do administrador. | Preservado. |
+| `submeter_ausencia` | Multipart do PWA. | Preservado. |
+
+Fontes respectivamente:
+
+- `app/api/views.py:1768`, `app/api/views.py:1789`, `app/config/settings/base.py:33`. Formato efetivo do aplicativo nativo [nao verificado].
+- `app/api/views.py:3101`, `app/templates/chamados/partials/_card_atendimento.html:72`.
+- `app/ponto/views.py:2567`, `app/templates/ponto/lancar_ausencia.html:12`.
+- `app/ponto/views.py:2698`, `app/templates/ponto/submeter_ausencia.html:16`.
+
+**Existe possibilidade de regressão:** em `api_ausencias`, um formulário simples cortado ou um JSON cortado que permaneça sintaticamente válido pode passar pelo juiz quando este responder `None`. Ocorrência efetiva [nao verificado]. (`app/api/views.py:1768`, `app/api/corpo_recebido.py:70`)
+
+JSON sintaticamente inválido continua sujeito a `ParseError`. Em `api_ausencias`, a própria porta captura a exceção e devolve 400 `corpo_ilegivel`. (Anexo x_1, `rest_framework_parsers.py:80`; `app/api/views.py:1747`)
+
+### 2. Portas expostas ao limite de 2,5 MB
+
+**Nenhum envio legítimo de foto, documento, assinatura desenhada ou lista acima de 2,5 MB por JSON ou formulário simples ficou demonstrado.** (`app/api/urls.py:59`, `app/api/urls_core.py:7`; tamanhos reais [nao verificado])
+
+Campos que merecem conferência no aplicativo:
+
+| Porta | Campo e tamanho permitido pelo código |
+|---|---|
+| `/api/ausencias/` | `descricao`, texto sem teto explícito na porta. `app/api/views.py:1788` |
+| `/api/ponto/bater/` | `assinatura` criptográfica do APK, RSA ou EC P-256. `app/api/views.py:148`, `app/api/views_core.py:59` |
+| `/api/ping-geo/` | `assinatura` do APK. Redução para 64 caracteres ocorre após a leitura do corpo. `app/api/views.py:2301`, `app/api/views_core.py:870` |
+| `/api/auth/device-register/` | `public_key` do APK, sem teto explícito na entrada. `app/api/views.py:2725`, `app/api/views_core.py:1030` |
+| `/api/chamados/v2/` | `conteudo`, texto livre. `app/api/views.py:988` |
+| `/api/chamados/abrir/` | `descricao`, texto livre. `app/api/views.py:2102` |
+| `/api/justificativas/` | `descricao`, texto livre. `app/api/views.py:1969` |
+| `/api/disputa/responder/` | `resposta`, inclusive texto livre. `app/api/views.py:2622` |
+| `/api/ponto/regularizar/` | `motivo_saida` e `motivo_ausencia`, mínimo de dez caracteres. `app/api/views.py:2854`, `app/ponto/services/regularizacao.py:69` |
+
+Tamanho efetivamente enviado e eventuais reduções feitas pelo aplicativo nativo, em todos esses casos, [nao verificado].
+
+**O que o usuário receberia:**
+
+- Ausência: HTTP 413, com instrução para tirar foto com menos qualidade ou escolher arquivo da galeria. `app/api/views.py:1741`
+- Demais portas sem tratamento específico: HTTP 400 esperado do Django. O middleware só acrescenta mensagem a respostas JSON. Texto exibido pelo aplicativo [nao verificado]. `app/core/middleware.py:55`
+
+**Envios excluídos do risco novo:**
+
+- Fotos de batida do PWA são arquivos multipart, com JPEG qualidade 0,7. Teto em bytes [nao verificado]. `app/templates/ponto/bater_ponto_v2.html:318`, `app/static/pwa.js:157`
+- Documentos de ausência são lidos de `request.FILES`. `app/api/views.py:1789`, `app/api/views.py:3101`
+- Ciência de holerite registra a assinatura no servidor. `app/api/views.py:1320`
+- Listas de ausências do site chegam a views Django diretas. `app/ponto/views.py:2412`, `app/ponto/views.py:2467`, `app/ponto/views.py:2506`
+
+### 3. Portas Django diretas
+
+Sim. `request.body` e formulários simples já estão sujeitos ao teto, assim como os campos não-arquivo do multipart, incluindo a selfie `foto_b64` do onboarding. (`app/ponto/views.py:2412`, `app/core/views.py:1070`, `app/api/views.py:1720`)
+
+### 4. Outros pontos do x_1
+
+- **Charset:** clientes web encontrados usam formatos comuns. Charset especial usado pelo aplicativo [nao verificado]. `app/static/pwa.js:284`
+- **Media type longo:** cabeçalhos web encontrados são curtos. Cabeçalhos reais do aplicativo [nao verificado]. `app/templates/ponto/bater_ponto.html:374`
+- **Cookie assinado:** nenhuma chamada direta encontrada na casa. Sessões usam banco. Efeito indireto das bibliotecas [nao verificado]. `app/config/settings/base.py:144`
+- **Endereço absoluto:** chamadas encontradas passam endereço explicitamente. O trecho alterado trata endereço omitido. `app/core/views.py:925`, `app/api/views.py:2265`, `app/folha/retidos_pdf.py:99`
+
+### 5. Menor acerto
+
+- **Juiz, cerca de 5 linhas:** preservar a medição atual e, quando faltar `_pos`, comparar o comprimento do `_body` já guardado em memória com `CONTENT_LENGTH`. Preservar as demais condições de `None`. `app/api/corpo_recebido.py:53`
+- **Teste, cerca de 15 linhas:** conservar as afirmações estritas de JSON inteiro e cortado, acrescentar formulário simples inteiro e cortado. `app/api/tests/test_corpo_chegou_inteiro.py:118`
+- **Configuração:** manter inicialmente os 2.621.440 bytes. Uma elevação atingiria também as portas Django diretas e os campos multipart, exigindo atualização do teste que fixa esse valor. `app/api/tests/test_o19_ausencia_diz_por_que_falhou.py:97`
+
+O acerto do juiz alcança os quatro chamadores. Pode subir **antes da troca**, em princípio valendo nas duas versões. Compatibilidade executada e preservação dos envios reais acima do teto [nao verificado].
+
+Nenhum arquivo foi alterado. Os anexos foram considerados conforme fornecidos no enunciado.
 
 ## 01/01 06:22 · sessao a4a5850fc046 · - · - · origem=Ronald (tmux)
 
@@ -1408,17 +1487,4 @@ Reaproveitar **`chamados.tests.test_resolver.Cena`**, o relógio e a preparaçã
 
 [truncado em 20000 de 29927 caracteres]
 
-## 01/01 04:04 · sessao 1865348e8e87 · - · - · origem=Ronald (tmux)
-
-Regras 1–22 e 26–35 conferidas na cópia e comunicadas ao agente principal, com as referências de código e testes. [nao verificado]
-
-Destaques:
-
-- A medida do item (4) consta em `app/docs/RELATO.md:32363`: 54 pessoas, 117 semanas, 10.756 minutos legais. A classificação soma 10.757 minutos, diferença de um minuto [nao verificado].
-- A fatia 2B permanece guardada, com defeitos conhecidos de atribuição do dia. `app/docs/BACKLOG.md:1785`.
-- O teto de tolerância de 20 minutos foi substituído pela régua legal ou convencional, implementada na fatia 5. `app/docs/CORTES.md:4638`, `app/ponto/calculador/pontualidade.py:133-137`.
-- As fatias 8 e 10 guardadas apresentam incompatibilidade entre chamadas de `noturno_dos_julgados`. A combinação efetiva permanece [nao verificado]. Anexos x_2 e x_3, alterações de `diff_calculador.py`.
-
-Testes conferidos por leitura. Execução nesta cópia [nao verificado]. [nao verificado]
-
-_2783 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2784 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
