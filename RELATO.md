@@ -32744,3 +32744,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:27 DESPACHO LOTE-VAZA-ENTRE-COLABS: medida na sombra, tudo desfeito no fim -> sessão
 - 08:27 pouso do comboio c72 (rodada h) armado: três peças, espera a bateria de selos das 09:20; provas, leituras e árvores conferidas antes
 - 08:33 DESPACHO ENTRADA-LOTE19-0101: leitura de 11 linhas de outubro em que duas telas davam números diferentes -> Codex
+- 08:43 colhido ENTRADA-LOTE19-0101 r.rc (08:39 rc=0): onze linhas de outubro em que duas telas davam números diferentes, todas já curadas ou sem dano; previsto do dia medido em produção, 15.570 dias, 0 com dois números
+- 08:43 DESPACHO ENTRADA-LOTE20-0101: leitura de 12 linhas antigas de dinheiro (hora extra em feriado, noturno, teto da pausa) -> Codex
+- 08:45 colhido LOTE-VAZA-ENTRE-COLABS medida_0101/r.rc (08:45 rc=0): folha em lote contra pessoa por pessoa na sombra, 12/2026 e 01/2027, 0 dia e 0 mês diferentes
