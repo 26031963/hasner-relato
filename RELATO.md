@@ -32397,3 +32397,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 21:59 superado INTERVALO-PELO-ADMIN ensaio_1/r.rc (21:57 rc=9): parado por mim para rodar já, sem esperar a bateria
 - 21:59 c70 remontado com os dois commits num só (topo 8019f04925; a diferença para o de antes é só o arquivo do teste): suíte inteira volta_sete, conferência dos elos elos_3, bateria host2 e pouso2, todos largados; os outros três elos têm o mesmo conteúdo provado
 - 21:59 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: suíte, elos, bateria e pouso do c70 -> pista3 e VM
+- 22:05 colhido O280 construtor_f8d/r.rc (21:58 rc=0): os quatro pontos curados em 26 e 26 linhas; a fatia 8 inteira fica em 245 e 216, dentro dos 15% do aval; commit 059850b177, checagens verdes; prova r_f8e com 24 defeitos
+- 22:05 DESPACHO O280: prova r_f8e -> pista; leitura verif_f8e e construtor_f9a -> Codex, um atrás do outro; dinheiro na sombra -> shell
+- 22:05 DESPACHO INTERVALO-PELO-ADMIN: medida dos dois casos de teste que caíram -> pista; o acerto sai dela
+- 22:06 colhido INTERVALO-PELO-ADMIN medida_4/r.rc (22:05 rc=1): rc 1 é o da própria medida; a conta do dia, do mês e da soma concordam nos três momentos; os dois testes é que esperavam errado (440 onde a casa limita o realizado ao previsto de 380, e uma noite que não paga pausa)
+- 22:06 superado INTERVALO-PELO-ADMIN medida_3/r.rc (22:00 rc=0): erro meu de import na medida; refeita em medida_4
