@@ -33047,3 +33047,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 14:32 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: a) ensaio da suíte inteira na pista3 com as quatro peças do c75 juntas (livro, gaveta da ficha, Postos e contagem do vigia), para achar vermelho antes de montar
 - 14:51 DESPACHO TRES-DESTRAVAS-0101-1445: conferência do aval -> Codex | O280 construtor_j1 (9 e 10 numa árvore) -> Codex | ESMERIL-DA-FABRICA construtor_receita3 (uma linha) -> Codex | leitura final do livro, da gaveta da ficha e da receita -> opus
 - 14:51 O280: a 9 e a 10 juntas em refs/rescaldo/o280-junta, com quatro linhas de produto e duas de teste que só colam um lado no outro; a medida da junção como está roda na pista 2 (logs/O280/r_j0)
+- 14:52 colhido AEJ-GERADOR tempo/r.rc (13:11 rc=0): superada pela segunda medida do tempo do livro, no mesmo dia
+- 14:52 colhido AEJ-GERADOR tempo2/r.rc (13:18 rc=0): 915 toques no ritmo dos segundos mais cheios; o pior levou 9 ms; limite do aval, 20 ms
+- 14:53 colhido O280 r_j0/r.rc (14:53 rc=1): junção sem conserto: 273 testes verdes num grupo; no outro, 48 vermelhos, 46 só da montagem do teste do dia e 2 da batida depois do instante, que muda de propósito; motivos em construtor_j1/x_3_vermelhos_da_juncao.md
