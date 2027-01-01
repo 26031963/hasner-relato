@@ -1,9 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 13:26** · publicado em **01/01/2027 13:26** (UTC-3)
+> Ultima resposta processada: **01/01/2027 13:26** · publicado em **01/01/2027 13:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
 
-## 01/01 13:26 · sessao 7dadf588bead · - · - · origem=Ronald (tmux)
+## 01/01 13:26 · sessao c5ec61d20497 · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: verde | fila 4 | proximo: leitura final | onde: app/templates/colaboradores/postos.html:17
+
+**1. Ponto anterior:** fechado para Hospital Norte nas duas cascas testadas. Nome e rev ficam empilhados, com espaço próprio e cor preservada. `postos.html:17-20`, `test_postos_no_modelo.py:33-41,92-100`.
+
+Nome comprido recebe a mesma solução, limitado à largura disponível e com reticências. Sua aparência efetiva a 480 está [nao verificado]. `postos.html:13-20`.
+
+**2. De 769 para cima:** medidas preservadas. A regra existe somente abaixo de 769 e os testes mantêm linhas de 28px. `postos.html:17-20`, `test_postos_no_modelo.py:47-50`. [nao verificado]
+
+A volta altera somente a aparência de Postos e seu teste. Nenhuma mudança de gravação ou consulta pelo patch fornecido. `x_1_so_a_volta.patch:5-53`. [nao verificado]
+
+**3. A 480:** nome e rev passam pelas conferências de contenção, sobreposição e alcance pelo centro. As sete colunas permanecem. `test_postos_no_modelo.py:36-41`.
+
+Visibilidade integral das demais células e abertura efetiva por toque [nao verificado]. `test_postos_no_modelo.py:33-41`.
+
+**4. Provas:** os quatro grupos cura passaram. A tela anterior, os treze defeitos e os três defeitos da volta caíram. `x_5_placar.txt:1-20`, `x_6_placar_de_mais_dois.txt:1-2`.
+
+**Fila — quatro pontos:**
+
+- F1. Cobrir nome comprido, legibilidade, demais células e toque efetivo a 480. `test_postos_no_modelo.py:33-41,93`.
+- F2. Cobrir preferências antigas de coluna oculta. `test_postos_no_modelo.py:55-67`.
+- F3. Empresa e situação ainda usam evento sintético no modo mouse. `test_postos_no_modelo.py:32`.
+- F4. A casca app continua forçada pelo teste. `test_postos_no_modelo.py:89-100`. [nao verificado]
+
+**5. Teto:** produto 31/70, teste 101/120. A volta acrescentou 4/20 e 12/30, respectivamente, pelos patches fornecidos. Nenhuma linha acima de 240 caracteres. `postos.html:17-20`, `test_postos_no_modelo.py:33-41,50,92-93`, `x_2_peca.patch:5`. [nao verificado]
+
+Comparação integral contra o commit pai [nao verificado]. [nao verificado]
+
+## 01/01 13:26 · sessao 7dadf588bead · O280 · verificador · origem=Code
 
 RESUMO: bloqueia 3 | fila 1 | proximo: guardar a fatia e registrar no AVISO | onde: app/ponto/calculador/ajustes_semanais.py:86
 
@@ -1034,73 +1063,4 @@ Custos das alternativas estimados [nao verificado].
 
 **Leitura encerrada.** Nenhum arquivo foi criado, editado ou apagado.
 
-## 01/01 12:43 · sessao f7ac26a8032b · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: verde | fila 5 | proximo: conferir fotos e provas dos leitores antes da subida | onde: app/colaboradores/tests/test_ficha_no_modelo.py:57
-
-**1. Pronto do aval — peça 2**
-
-- a) Entregue. Título h1, identificação completa e Voltar preservados. `app/templates/colaboradores/detalhe.html:9-15`.
-- b) Entregue. Três quadros, valores, condições, cores e números estáticos conforme o aval. `app/colaboradores/services/detalhe.py:120-144`.
-- c) Entregue. Seis quadros na ordem original e duas tabelas `hx-table-modelo`. `app/templates/colaboradores/detalhe.html:35-175`.
-- d) Entregue. Campos, Ver, Limpar, quebra de linha e substituição dos cinco emojis. `app/templates/colaboradores/detalhe.html:69,123-129,156`.
-- e) Entregue. Ambos os botões condicionados ao direito correto, com endereço e retorno. `app/templates/colaboradores/detalhe.html:17-22`.
-- f) Entregue. Miolo do calendário e script do mapa preservados pelo diff fornecido. `app/templates/colaboradores/detalhe.html:177-223`.
-- Navegador entregue nas oito combinações previstas. `app/colaboradores/tests/test_ficha_no_modelo.py:57-66`.
-- Fotos antes/depois, execução individual de todos os leitores e aviso na subida. Parcial quanto à comprovação [nao verificado].
-
-**2. Informação — inventário do pai contra a peça**
-
-- Nome, matrícula, empresa, posto se existente, escala ativa com código alternativo e Voltar. `app/templates/colaboradores/detalhe.html:9-15`.
-- Total de batidas e com GPS, inclusive zero. Fora do posto e sem GPS somente quando positivos. `app/colaboradores/services/detalhe.py:120-127`.
-- Score total, Assiduidade, Pontualidade, Escala e Incidentes somente com nota. `app/colaboradores/services/detalhe.py:129-136`.
-- HE, Inconsistências e DSR perdido somente com nota e fechamento. Zeros permanecem. `app/colaboradores/services/detalhe.py:137-144`.
-- Escrita preservada, por exemplo, `3`, `11,00`, `1,5h` e `0,0h`. Os decimais continuam com duas casas e HE usa o mesmo `floatformat:1`. `app/inteligencia/models.py:13-19`, `app/colaboradores/services/detalhe.py:139`, `app/templates/core/_barra_gestao.html:69`.
-- Ausências recentes com data `d/m/Y` e tipo, somente com nota e ausências. `app/templates/colaboradores/detalhe.html:33-53`.
-- Mapa com quantidade, indicação de período e mensagem vazia. `app/templates/colaboradores/detalhe.html:62-73`.
-- Pautas com departamentos, data/hora, estado, texto até 180 caracteres e mensagem vazia. `app/templates/colaboradores/detalhe.html:76-90`.
-- Alertas com ícone, tipo, data/hora, link Ver condicionado à latitude e mensagem vazia. `app/templates/colaboradores/detalhe.html:94-117`.
-- GPS com datas, tipo, origem, selfie clicável ou travessão, link de localização e mensagem vazia. Miniatura passa de 28 para 22 px. `app/templates/colaboradores/detalhe.html:130-165`.
-- Calendário, carregamento, marcadores do mapa, Entrada/Saída, horário e origem preservados. `app/templates/colaboradores/detalhe.html:174-223`.
-
-**3. Botões e direitos**
-
-- A ficha exige `ver_cadastro`. Os botões exigem `editar_cadastro`, exatamente como os destinos. `app/colaboradores/views.py:96,560,568,1507`.
-- Editar recebe o ID; Vincular recebe a busca pelo nome, como na gaveta. `app/templates/colaboradores/detalhe.html:19-20`, `app/templates/colaboradores/partials/painel_colaborador.html:155-172`.
-- O retorno leva o endereço completo da ficha, inclusive `de`, `ate` e eventual `next`. `app/core/templatetags/nav_extras.py:56-65,91-104`.
-- As duas telas oferecem Voltar. A conta sem direito continua abrindo a ficha e recebe recusa nos destinos. `app/templates/colaboradores/editar.html:14`, `app/templates/colaboradores/vincular.html:26-27`, `app/colaboradores/tests/test_detalhe_caracterizacao.py:157-162`.
-
-**4. Barra comum**
-
-- Contexto isolado pelo `only`, regra CSS limitada ao ID da ficha e partial comum preservado. `app/templates/colaboradores/detalhe.html:25-30`.
-- Pílulas são spans sem link, papel de botão, foco ou ação. A regra local neutraliza cursor, movimento e sombra. `app/templates/core/_barra_gestao.html:69`, `app/templates/colaboradores/detalhe.html:26`.
-
-**5. Calendário e mapa**
-
-- 1366 e 1920 cobertos pela prova de sete colunas, mapa de 130 px, modal e rolagem final. `app/colaboradores/tests/test_ficha_no_modelo.py:36-40,57`.
-- 1024 conserva a divisão de 420 px mais calendário e possui prova anterior específica. `app/templates/colaboradores/detalhe.html:56`, `app/colaboradores/tests/test_calendario_sete_colunas.py:53,170`.
-- 480 conserva a limitação anterior da grade fixa, com pouco espaço para o calendário. A barra e o filtro agora quebram linha. Comparação visual efetiva [nao verificado]. `app/templates/colaboradores/detalhe.html:29,56,123`.
-
-**6. Consultas**
-
-- Pílulas montadas exclusivamente com valores já carregados. A consulta de permissão reutiliza as permissões pedidas por `ver_cadastro`. `app/colaboradores/services/detalhe.py:120-144`, `app/colaboradores/mixins.py:348-363`.
-- Provas cobram nove consultas imediatas do serviço e igualdade do custo com a checagem de edição substituída. `app/colaboradores/tests/test_detalhe_caracterizacao.py:137,154-156`.
-
-**7. Provas e fila**
-
-O placar fornecido registra quatro execuções verdes, RED da tela anterior e 12 defeitos plantados detectados. `x_5_placar.txt:1-17` (anexo).
-
-- **Fila 1:** comparação de consultas contra a BASE real permanece [nao verificado]. O teste compara a peça com uma checagem substituída. `app/colaboradores/tests/test_detalhe_caracterizacao.py:154-156`.
-- **Fila 2:** navegador não exercita selfie, pautas preenchidas, todos os alertas ou todos os ícones. `app/colaboradores/tests/test_ficha_no_modelo.py:51-53`.
-- **Fila 3:** Vincular tem o endereço conferido, mas falta percorrer a volta pelo navegador. `app/colaboradores/tests/test_detalhe_caracterizacao.py:160`, `app/colaboradores/tests/test_ficha_no_modelo.py:44-46`.
-- **Fila 4:** comparação visual a 480 [nao verificado]. `app/colaboradores/tests/test_ficha_no_modelo.py:57`.
-- **Fila 5:** fotos, execução nominal dos leitores e aviso [nao verificado].
-
-**8. Teto e proibidos**
-
-- Pelo diff fornecido, produto **115/130**, testes **130/130**. Conferência direta pelo numstat contra o pai [nao verificado], pois a cópia não contém `.git`. `x_2_construtor.md:26-34` (anexo). [nao verificado]
-- Maior linha conferida: 239 colunas. `app/colaboradores/tests/test_ficha_no_modelo.py:31`.
-- Restaram 21 estilos inline dos 110 informados. `app/templates/colaboradores/detalhe.html:18-200`.
-- O diff fornecido respeita os cinco arquivos autorizados, sem alteração de gravação, barra comum, calendário interno, migration, CSS comum ou remoção de testes. Comparação integral da árvore contra o pai [nao verificado]. [nao verificado]
-
-_2926 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2927 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
