@@ -1,7 +1,24 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 20:37** · publicado em **01/01/2027 20:37** (UTC-3)
+> Ultima resposta processada: **01/01/2027 20:38** · publicado em **01/01/2027 20:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 20:38 · sessao 160653022a69 · - · - · origem=Ronald (tmux)
+
+**FIO e E4B** — anexo deslocado em uma linha na cópia (`app/docs/BACKLOG.md:2634-2647`).
+
+- **2635 — JA FAZ parcialmente.** E4a preserva projeção e grava decisões atomicamente. E4d consta no ar em 29/11, porém a leitura ainda sintetiza legado. `app/chamados/models.py:5058-5093,5330-5369`, `app/docs/BACKLOG.md:850`. Sonda de divergência real em `models.py:5123-5154`.
+- **2639 — FECHAR entrada.** A03 sem DP próprio permanece exceção, mas reabertura gera nova conversa, nota e auditoria. `models.py:2661-2694`, `acoes_disputa.py:353-397`.
+- **2641 — FECHAR entrada.** A06 ainda carimba identidade sem decisão obrigatória, preservando a canônica. `fio.py:2204-2220`, `models.py:3975-4008`.
+- **2642 — FECHAR entrada.** A17 pendência técnica tem escritor e aviso ao admin. `materializacao.py:1599-1604`, `templates/chamados/partials/modal_fio.html:232-236`.
+- **2643 — FECHAR entrada.** A18 recusa técnica guarda motivo e ocorrência no fio. `materializacao.py:1959-2006`.
+- **2644 — FECHAR entrada, medir prioritariamente.** A20 pode conservar conferência de par antigo. O carimbo não nulo libera plantio, inclusive se o par mudar. `materializacao.py:189-193,2220`, `validacao.py:1180-1196`. LU-08 exige conferência do par específico (`CORTES.md:906`). Caso de produção atual [nao verificado].
+- **2646 — ESPERA !.** E4B 18–19 aguardam DIFF e apply no fim do programa (`BACKLOG.md:2645`, `CORTES.md:869`, `LEIS.md:147`). Sombra novembro 253→1, outubro 132→0. Pouso 12/11 08:46. `backfill_fio_morto_e4b.py:426-462`. [nao verificado]
+- **2648 — LISTA AO DP/admin.** Comp10 1 pessoa/1 dia em 19/12 (`BACKLOG.md:2647`). Pauta ancorada em p, exportação de qualquer q ou limbo acionam coleta (`disputa_emissao.py:2141-2174,2330-2333`, `fecho_runtime.py:119-141`). Complemento ainda lê data civil crua (`backfill_fio_morto_e4b.py:241-286`). Selo AST já corrigido, inclusive mutante de chamado diferente (`test_selo_reconciliar_le_o_retorno.py:92-100,146-155`). Comentário antigo permanece (`test_e4b_c12_uma_entrada.py:9`), chamador atual `cartorio.py:1147`.
+
+Cortes: E4-EXPAND-CONTRACT de 09/11 consta em `PROMPTS.md:2034`, não localizado nominalmente em CORTES. Espera E4d, que pousou. Exceções persistem até fato próprio, sem exigência textual de nova palavra. `CORTES.md:877,1094`, `CLAUDE.md:255-283` sustentam a saída simples na ausência de dano medido. [nao verificado]
+
+Sondas exatas e campos conferidos foram encaminhados ao agente principal. Nenhuma medida nova de produção foi executada.
 
 ## 01/01 20:37 · sessao 1df34139fc02 · - · - · origem=Ronald (tmux)
 
@@ -644,17 +661,4 @@ RESUMO: achado | proximo: nenhuma | onde: app/docs/BACKLOG.md:2563
 
 [truncado em 20000 de 22304 caracteres]
 
-## 01/01 19:31 · sessao 6d8b667b535e · - · - · origem=Ronald (tmux)
-
-Conferidas as nove linhas do lote. Nenhum arquivo alterado.
-
-- **2635 — JA FAZ**, ressalvados os fatos excepcionados. E4a pousada, E4d no ar em 29/11. Divergência entre ato e coluna tem juiz e vigia. `app/docs/BACKLOG.md:2634,850`, `app/chamados/models.py:5123`, `app/chamados/services/vigia_ato_x_coluna.py:13`.
-- **2639, 2641–2644 — FECHAR entrada independente sem dano provado**. As exceções ainda existem; a espera pela E4d foi satisfeita. Falta medir os fatos próprios para justificar obra. `app/docs/PROMPTS.md:2034`, `app/docs/BACKLOG.md:850`, `app/chamados/models.py:2661,3975`, `app/chamados/services/materializacao.py:1603,1998`, `app/chamados/services/validacao.py:1180`.
-- **2644 — A20**. O carimbo anterior pode liberar par novo. LU-08 exige conferir o par efetivo. A sonda compara o par atual de `fio.data_do_fato_de` com o registrado em `LogAuditoria.valor_antes['data_turno']` e `valor_depois['data_evento']`. `app/docs/CORTES.md:906`, `app/chamados/services/validacao.py:1192`, `app/chamados/services/materializacao.py:2220`, `app/core/models.py:349`. [nao medido] na produção.
-- **2646 — ESPERA !**. Restam DIFF e autorização das exportadas no fim do programa. `app/docs/BACKLOG.md:2645`, `app/docs/LEIS.md:127`, `CLAUDE.md:193`.
-- **2648 — LISTA AO DP** para credor/limbo; demais achados FECHAR sem dano demonstrado. Pauta está implementada e testada; citação 987 envelheceu, função está em 1011. `app/chamados/services/fecho_runtime.py:95`, `app/chamados/tests/test_e4b_c6_orm.py:130`, `app/ponto/services/cartorio.py:1011`. Comp10, 1 pessoa/dia, em 19/12. `app/docs/BACKLOG.md:2647`.
-- **2696 — FECHAR entrada independente; APPLY ESPERA !**. A condição do corte L-130 já ocorreu. O backfill específico de RETRACAO obsoleta segue ausente, e o juiz ainda lê a trilha auditada. `app/docs/BACKLOG.md:2695`, `app/docs/CORTES.md:927`, `app/chamados/management/commands/backfill_decisoes_pergunta.py:456`, `app/chamados/juizes.py:321`. Não há caso atual demonstrado.
-
-As consultas detalhadas e referências dos modelos foram enviadas ao agente principal. Não identifiquei abertura independente respaldada por impacto atual.
-
-_3145 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3146 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
