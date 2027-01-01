@@ -32471,3 +32471,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:57 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: duas quedas do teste do supervisor -> Codex construtor (construtor_supervisor2)
 - 00:01 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_supervisor2/r.rc (23:59 rc=0): o teste aquece o cache e abre a lista pelo teclado; commit f16d277dcf, 70 e 131; prova r_sup2
 - 00:02 DESPACHO PIRAMIDE-DOS-JUIZES: leitura do item (2.2), as ligações de hoje -> Codex leitura
+- 00:05 colhido O280 r_f8g/r.rc (00:03 rc=0): prova da volta 3, 30 de 30, 52485ad430; leitura verif_f8g atrás dos casos da regra
+- 00:05 DESPACHO O280: leitura da volta 3 da fatia 8 -> Codex verificador (verif_f8g)
