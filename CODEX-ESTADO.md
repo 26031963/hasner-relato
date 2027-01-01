@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 08:11** · publicado em **01/01/2027 08:11** (UTC-3)
+> Ultima resposta processada: **01/01/2027 08:12** · publicado em **01/01/2027 08:12** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 08:12 · sessao cd37342cf37b · - · - · origem=Ronald (tmux)
+
+- **R2-6 L097 — FECHAR com aviso.** A interrupção persiste. A falha desfaz a revogação individual e interrompe as empresas seguintes. Desde 17/12, o efeito no TXT é deixar potencialmente passar o colaborador cuja recusa venceu. A dona foi para aviso em 19/12, sem obra. Impacto específico [nao medido]. `app/ponto/services/he_pendente_lavrado.py:164-175,195-212`; `app/ponto/management/commands/lavrar_he_pendente.py:34-45`; `app/folha/export.py:1186-1226`; `app/docs/CORTES.md:1032`; `app/docs/BACKLOG.md:2753`.
+
+- **R8-5 E4C — FECHAR a entrada do flip, guarda existente JA FAZ.** A seleção ainda omite `agora` e admite validação futura. Pode chegar ao cálculo v2 mediante o flip automático. A medida dos 42 passivos em 04/12 não mede esse defeito. O antigo PAREI foi respondido às 13:10, e a porta corrigida pousou em 05/12. Apply efetivo [nao verificado]. `app/ponto/services/flip_auto.py:133-150`; `app/chamados/models.py:4199-4235`; `app/config/crons.py:782`; `app/ponto/registro_batida.py:379-397`; `app/docs/RELATO.md:12761`; `app/docs/BACKLOG.md:2528`; `app/chamados/management/commands/backfill_fio_morto_e4b.py:385-399`.
+
+- **R8-1 E4C — JA FAZ.** Curado pela OS6, registro explícito. O slot lê a resposta vigente às 15:00, conserva 07:13 e encontra a batida plantada. As decisões posteriores são excluídas antes da redução. Teto zero. `app/docs/RELATO.md:14827`; `app/docs/BACKLOG.md:2226`; `app/chamados/juizes.py:394-421,833-846`; `app/chamados/models.py:5058-5089,5184-5197`.
+
+O arquivo comum no caminho dos dois primeiros BOs e da O280 é `app/ponto/services/fechamento.py`, registrado em `app/docs/BACKLOG.md:1785`. A cura na origem, caso a medição justifique reabrir, cabe respectivamente no comandador do lote e em `flip_auto.py`, uma volta cada, sem modificar o motor. Atos sobre competência exportada exigem `!`, conforme `CLAUDE.md:193-195`.
+
+## 01/01 08:12 · sessao 9a55a85f29c5 · - · - · origem=Ronald (tmux)
+
+- **BO-ABONO-PARCIAL-MADRUGADA-D1:** Continua vivo no v2 e S5, com 360 em vez de 240 minutos. A parcial é indexada na data civil D+1 e buscada somente em D (`credito_parcial.py:28-31,61-70`, `motor_calculo_v2.py:1357-1368,1442-1459`); alcança FM/TXT (`fechamento.py:1284-1289`, `export.py:462-478,524-527`). A cura de 03/12 ficou na cópia `6366cf8e0` (`RELATO.md:14802`), ausente neste código. O novo motor já mede o abono pela interseção dos instantes (`pontualidade.py:20-39,86-90,135-151`; teste O280:6930-6935). Em 02/12, zero casos no recorte fornecido, demais competências [nao medido]. Sonda mínima: parciais aprovadas em D+1 sobre jornada noturna, minutos descontados por competência. **FATIA DE ABONO-X-SAIDA-ANTECIPADA** (`BACKLOG.md:2360`), 1 volta proposta, autorização do motor condicionada (`PROMPTS.md:3031,3442`; `CLAUDE.md:123`). Cruza O280 em `credito_parcial.py`. L-085 e L-093 (`LEIS.md:119,113`).
+
+- **BO-V3-PONTUALIDADE-SEM-PARCIAIS:** **JA FAZ**. Agora `pontualidade_no_dia` exige e repassa `parciais`, inclusive por `reler` (`periodo.py:433-475,542,586-589,835-840`). Prova de passagem em `test_ramo2b_c2h_saida.py:285-303`; motor novo usa interseção (`pontualidade.py:135-151`). Controle de 02/12: 120 históricos, zero pela regra; produção [nao medido]. Cruza O280 em `periodo.py` e sua bateria (`CORTES.md:4650`). Zero voltas.
+
+- **BO-LAVRA-ORACULO-PARCIAL-SEM-PERIODO:** S5 permanece errado: 30 minutos de atraso sobrescrevem o zero líquido (`dia_pago.py:280-285,341-350`; `fechamento.py:1526-1554`; teste `test_abono_parcial_abate_a_ponta.py:235-249`). FM e lavra motor dão zero (`fechamento.py:1284-1289,1470-1499`). Leitores padrão usam motor (`dia_pago.py:917-940`); o motor novo aplica crédito no dia (`pontualidade.py:150-151`). Controle de 02/12, produção [nao medido]. **FECHAR** a entrada independente, absorvida pelo caminho correto da O280; o corte do segundo bloco exclui a versão lateral (`CORTES.md:4632-4648`), que não paga. Zero voltas. [nao verificado]
 
 ## 01/01 08:11 · sessao 2e995513f8d2 · - · - · origem=Ronald (tmux)
 
@@ -533,66 +551,4 @@ RESUMO: achado | proximo: nenhuma confirmada | onde: [nao verificado]
 
 Não consegui acessar as ferramentas de leitura nesta execução. A conferência do commit permanece pendente. Os dados raspados, sozinhos, não permitem decidir a abertura das obras. [nao verificado]
 
-## 01/01 06:56 · sessao deacbe345ea9 · ENTRADA-LOTE12-0101 · leitura · origem=Code
-
-RESUMO: achado | proximo: nenhuma confirmada | onde: [nao verificado]
-
-Triagem incompleta. Os dez registros fornecidos permitem identificar os casos de origem, mas a leitura do código deste commit e dos cortes vigentes não foi realizada. [nao verificado]
-
-- Reabrir: 29.292 chamados com oferta recusada, medidos em 17/12. Cliques não medidos. [nao verificado]
-- Férias: `ValidationError` registrado como causa de erro 500. [nao verificado]
-- Empresas visíveis: falta confirmar o alcance e as portas irmãs. [nao verificado]
-- O47: 272 de 693 registros sem IP em 25/09, com absorção registrada pelo O43 em 07/12. [nao verificado]
-
-Nenhuma obra está autorizada a abrir com base nesta verificação incompleta.
-
-## 01/01 06:55 · sessao 7881b11b38a2 · ACABAMENTO-LAUDO-FILA · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 0 | proximo: preservar leitura de fotos antigas e reforçar ausências nos testes | onde: app/folha/retrato_folha.py:124
-
-**1. Os cinco leitores**
-
-- Lista da Folha, apresentação. `app/folha/views_gestao.py:51`
-- Lista anterior, apresentação. `app/folha/views_retrato.py:342`
-- PDF, apresentação. `app/folha/views_retrato.py:481`
-- Gaveta do Raio-X, apresentação. `app/folha/views_retrato.py:576`
-- Gaveta individual, que já usava `br`. `app/folha/retrato_folha.py:1365`
-- O filtro compara a data gravada antes da formatação. Nenhuma gravação ocorre nessa função. `app/folha/retrato_folha.py:115`
-- A busca em `bin/tests` não encontrou leitor desse texto. Execução dos selos de host [nao verificado].
-
-**2. Entrada estranha — bloqueio 1**
-
-- `''` continua vazio. `None` antes aparecia como `None` nos quatro leitores alterados, agora aparece vazio. `app/core/filtro.py:298`
-- Número positivo ou booleano verdadeiro lança `TypeError` em `br`, enquanto antes `str` devolvia texto. `app/core/filtro.py:303`
-- A regressão ocorre sem filtro de período. Com filtro, valores incompatíveis já podiam falhar na comparação. `app/folha/retrato_folha.py:1569`
-- Fotos sem a chave continuam funcionando. A existência de fotos com datas inválidas em produção é [nao verificado].
-
-**3. Virada do ano**
-
-- Competência 01/2027 cobre 21/12/2026 a 20/01/2027. Com a competência visível, DD/MM identifica unicamente o dia. `app/ponto/janelas.py:22`, `app/templates/folha/_gestao_barra.html:4`
-
-**4. Testes** [nao verificado]
-
-- Dia a dia, HE e dois donos — preserva as conferências e acrescenta a integridade da foto. `app/folha/tests/test_gestao_folha.py:329`
-- R3 — preserva busca, pessoas e recolhimento. `app/folha/tests/test_gestao_folha.py:712`
-- R4 — preserva detalhe individual e acrescenta conferência do Raio-X. `app/folha/tests/test_gestao_folha.py:727`
-- R5 — preserva período, contagem e saldo, rejeitando também ISO. `app/folha/tests/test_gestao_folha.py:759`
-- Tela e PDF — preservam associação entre motivo e dia, contagem e foto, exigindo DD/MM. `app/folha/tests/test_retrato_por_que_por_dia.py:401,483`
-- `_rotulo_projetado` — preserva as três conferências de significado dos motivos. `app/folha/tests/test_retrato_por_que_por_dia.py:1594,1663`
-- Navegador A — mantém presença dos dois dias. `app/folha/tests/test_smoke_gestao_folha.py:466`
-- Navegador B — mantém presença de 04/09 e ausência de 02/09. `app/folha/tests/test_smoke_gestao_folha.py:471`
-- Navegador na janela — mantém presença de 02/09 e ausência de 07/09. `app/folha/tests/test_smoke_gestao_folha.py:520`
-- **Bloqueio 2:** nenhuma ausência procura somente o formato antigo, porém as ausências agora aceitam vazamento misto de datas ISO. Exemplo concreto seria B mostrar 04/09 junto com 2026-09-02. `app/folha/tests/test_gestao_folha.py:744`, `app/folha/tests/test_smoke_gestao_folha.py:471,520`
-- Os cinco defeitos plantados têm testes que falham, segundo `x_2_placar.txt:2-6`. Cura com 1.877 testes e 27 pulados, `x_2_placar.txt:1`. [nao verificado]
-- Teto pelo patch fornecido, produto 4/6 e testes 30/30. Conferência independente sobre a base [nao verificado]. [nao verificado]
-
-**5. ISO ainda visível**
-
-- Lista, gavetas e PDF examinados, nenhuma ocorrência explícita restante nos motivos diários. `app/templates/folha/_gestao_lista.html:47`, `app/templates/folha/_retrato_o_que_fazer.html:36,46`, `app/folha/views_retrato.py:483,576`
-
-**6. Mensagem e LEI-AKITA**
-
-- Coerentes com o corte, com a origem única, a testemunha e os leitores. A gaveta compreende Raio-X e ficha individual. `app/docs/CORTES.md:4338`, `app/folha/retrato_folha.py:105`, `app/folha/tests/test_gestao_folha.py:343`
-- Hash e mensagem efetivamente gravada no Git [nao verificado]. A cópia disponível não contém o repositório Git.
-
-_2816 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2818 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
