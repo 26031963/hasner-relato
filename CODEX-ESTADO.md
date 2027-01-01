@@ -1,7 +1,101 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 08:12** · publicado em **01/01/2027 08:12** (UTC-3)
+> Ultima resposta processada: **01/01/2027 08:14** · publicado em **01/01/2027 08:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 08:14 · sessao 1927e5194c7f · ENTRADA-LOTE17-0101 · leitura · origem=Code
+
+RESUMO: achado | proximo: nenhuma | onde: app/docs/BACKLOG.md:1358
+
+Das seis provas antigas, quatro ainda apresentam o defeito descrito e duas foram curadas. Nenhuma justifica abrir obra independente com a medida disponível. `CLAUDE.md:255-283`
+
+A identificação Git da cópia e a conferência independente das sondas anexadas estão [nao verificado].
+
+## 1. BO-ABONO-PARCIAL-MADRUGADA-D1
+
+- **(0–1)** Vivo. A parcial entra pela chave D+1, mas o v2 e o S5 consultam D. Continuam descontando 360 minutos quando deveriam descontar 240. Alcança a rubrica 8069 do TXT. `app/ponto/services/credito_parcial.py:28-31,61-70`, `app/ponto/motor_calculo_v2.py:1357-1368`, `app/folha/export.py:462-475`
+- A cura registrada em `6366cf8e0` permanece ausente desse caminho. O motor novo já resolve a madrugada pela interseção dos períodos. L-085/L-093. `app/docs/RELATO.md:14802`, `app/ponto/calculador/pontualidade.py:135-151`, `app/ponto/tests/test_o280_bateria_da_lei.py:6930-6935`, `app/docs/LEIS.md:113,119`
+- **(2–3)** Sonda fornecida de 02/12: zero casos no recorte. Demais competências [nao medido]. Sonda mínima por jornada noturna com parcial D+1, pessoas, dias e minutos descontados. Lançamento incorreto em D cabe em orientação de cadastro. `app/docs/BACKLOG.md:1358`, `app/docs/PROMPTS.md:3074`
+- **(4–6)** Fatia da ABONO-X-SAIDA-ANTECIPADA. Cruza O280 em `app/ponto/services/credito_parcial.py`. Teto proposto de uma volta após medir. O `!` existente tem os limites da dona; novas alterações fora deles exigem autorização. `app/docs/BACKLOG.md:2360`, `app/docs/PROMPTS.md:3442`, `CLAUDE.md:193-197`
+
+## 2. BO-V3-PONTUALIDADE-SEM-PARCIAIS
+
+- **(0–1)** Curado. `pontualidade_no_dia` passou a exigir e repassar as parciais, inclusive pelo `reler`. O controle com 120 minutos integralmente abonados resulta em zero pela regra. `app/ponto/calculador/periodo.py:433-475,586-589,835-840`
+- **(2–6)** Prova antiga de 02/12, 120 minutos sintéticos. Produção [nao medido]. Sonda mínima pelo mesmo controle na bateria O280. Cruza `app/ponto/calculador/periodo.py` com O280, que ainda não paga. JA FAZ, zero voltas, nenhum `!` pendente para esta entrada. `app/docs/BACKLOG.md:1359`, `app/docs/CORTES.md:4632-4650`
+
+## 3. BO-LAVRA-ORACULO-PARCIAL-SEM-PERIODO
+
+- **(0–1)** Vivo na lavra lateral S5. O crédito de 30 minutos zera o atraso, mas a rubrica do oráculo sobrescreve esse zero com 30. O FM e a lavra motor dão zero. O teste ainda fixa a divergência. `app/ponto/services/dia_pago.py:280-285,341-350`, `app/ponto/services/fechamento.py:1284-1289,1470-1499`, `app/ponto/tests/test_abono_parcial_abate_a_ponta.py:235-249`
+- **(2–3)** Controle sintético de 02/12. Produção [nao medido]. Sonda mínima comparando atrasos líquidos nas duas lavras com crédito sem período. Os leitores atuais usam motor. `app/ponto/services/dia_pago.py:917-940`
+- **(4–6)** O280 cruza `app/ponto/services/dia_pago.py` e o teste citado. O cálculo novo já aplica o crédito e o corte exclui a versão lateral dessa fatia. FECHAR a entrada, zero voltas. `app/ponto/calculador/pontualidade.py:150-151`, `app/docs/CORTES.md:4632-4650`
+
+## 4. BO-TRI-R2-6-L097-PORTAO-TXT
+
+- **(0–1)** Vivo. Com recusa automática de 12 minutos, limite 15 e novo excesso de 40, a revogação é chamada. Se falhar a lavra, a exceção ainda encerra o comando antes da segunda empresa. A recusa vigente pode deixar o colaborador passar no TXT v2. L-097 emendada retém individualmente. `app/ponto/services/he_pendente_lavrado.py:164-212`, `app/ponto/management/commands/lavrar_he_pendente.py:34-45`, `app/folha/porta_export.py:231-242`, `app/docs/LEIS.md:117`
+- **(2–3)** Dano do lote interrompido em produção [nao medido]. Sonda mínima de falhas de revogação, empresas seguintes omitidas e elegibilidade indevida no TXT por competência. A dona passou pela peneira de 19/12 com saída por aviso. `app/docs/BACKLOG.md:2753`, `app/docs/RELATO.md:6337`
+- **(4–6)** Cruza o caminho do motor novo em `app/ponto/services/fechamento.py`. A eventual cura local cabe no comando, cuja colisão exata com cópia guardada está [nao verificado]. FECHAR a entrada sem medida do defeito. Zero voltas agora. `CLAUDE.md:266-273`
+
+## 5. BO-TRI-R8-5-E4C-F8-APPLY
+
+- **(0)** O `PAREI !` de 04/12 foi respondido pelo QUATRO-0412-1310, item 2. A dona pousou em 05/12, `cbbf2c37b`. A porta atual consulta a guarda da competência. Aplicação efetiva dos 42 [nao verificado]. `app/docs/RELATO.md:12761`, `app/docs/BACKLOG.md:2528`, `app/ponto/management/commands/backfill_fio_morto_e4b.py:385-399`
+- **(1)** O defeito do flip continua. Às 15:00, a validação de 15:01 entra porque o filtro recebe `desde`, mas omite `agora`. O apply altera o tipo, recompõe turnos e pode recalcular pelo v2. `app/ponto/services/flip_auto.py:133-150`, `app/chamados/models.py:4199-4235`, `app/ponto/services/flip_batida.py:81-115`, `app/ponto/registro_batida.py:379-396`
+- **(2–3)** Em 04/12, 42 passivos da comp 11, sendo 34/8/0 por empresa e 26 retendo folha. Esse número mede o passivo. Flip futuro e delta financeiro [nao medido]. Sonda mínima comparando candidatos com e sem horizonte temporal. `app/docs/BACKLOG.md:1365`
+- **(4–6)** Cruza motor novo em `app/ponto/services/fechamento.py`. Uma cura local caberia em `flip_auto.py`; colisão exata guardada [nao verificado]. FECHAR construção sem caso real demonstrado do flip. Zero voltas. Novo apply em competência exportada exige `!`. `app/docs/LEIS.md:102`, `CLAUDE.md:193-197`
+
+## 6. BO-TRI-R8-1-E4C-F8
+
+- **(0–1)** Curado pela OS6, pousada em 04/12. O slot agora chama `composta` com `agora`. A sequência é recortada antes da redução. No exemplo antigo, conserva a resposta anterior e produz SLOT/Testemunha verdadeira. L-073/L-130. `app/docs/RELATO.md:14827`, `app/chamados/juizes.py:394-421,833-846`, `app/chamados/models.py:5058-5089`, `app/docs/LEIS.md:102,153`
+- **(2–6)** Prova sintética de 02/12. Dano financeiro [nao verificado]. Teste existente cobre o horizonte. JA FAZ, zero voltas, sem necessidade de alterar arquivo guardado ou solicitar `!`. `app/chamados/tests/test_e4c_f8_fila_pos_pouso.py:125-142`, `app/docs/BACKLOG.md:2226`
+
+## 7. RESOLVER-TOTAL-DE-COBRANCAS
+
+- **(0–2)** Registrada. O Raio-X ainda usa `placar_aceite`, que conta envios e respostas posteriores à cobrança mais recente, hoje e em sete dias. A Resolver não entrega esses totais ao template. Uso desses números [nao medido]. `app/folha/views_retrato.py:581-596`, `app/chamados/services/verbos.py:287-361`, `app/chamados/views_resolver.py:505-525`
+- **(3–5)** Cabe no leitor existente, com apresentação na Resolver. Arquivos candidatos: `app/chamados/views_resolver.py` e `app/templates/chamados/resolver.html`. Colisão com cópias guardadas [nao verificado]. Teto agora zero. `app/docs/CORTES.md:3845`
+- **(6)** FOLHA-FOCO-NO-TXT-2912-1935 ordena registrar sem construir, sem data de liberação. ESPERA PALAVRA. **Autoriza levar à Resolver os totais existentes de cobranças enviadas e respondidas?** `app/docs/CORTES.md:3845`, `app/docs/BACKLOG.md:3133`
+
+## 8. FRAC5-FILA
+
+- **(0,2,4–6), comuns aos cinco itens.** Em 13/12, 40 colaboradores, zero fracionamentos irregulares. Decisão de aviso e lista ao DP permanece. FRAC5-MINIMO-5 guarda a cura e os cinco achados desde 14/11; pouso somente por novo corte, reconfirmado em 24/12. Cruza o juiz consumido pelo Haiku em `app/core/intake.py:32-36` e a ausência em `app/ponto/services/ausencia.py:1614-1651`. Zero voltas agora. `app/docs/BACKLOG.md:805-807`, `app/docs/CORTES.md:889`
+- **Item 1.** Remarcar continua sem aplicar o juiz completo do fracionamento. LISTA AO DP. `app/ferias/services.py:718-762`
+- **Item 2.** Cancelar pode retirar a única fração de 14 dias. LISTA AO DP. `app/ferias/services.py:661-708`
+- **Item 3.** Histórico preserva o fato consumado e dispensa validar fracionamento. Cabe no aviso ao DP. `app/ferias/services.py:511-562`
+- **Item 4.** A consulta duplicada permanece, mas ambas usam os mesmos estados e juiz. Dano [nao verificado]. FECHAR. `app/ferias/models.py:363-376`, `app/ferias/situacao.py:115-122`
+- **Item 5.** `clean` confere dias e datas; `save` não o chama. As portas usuais calculam a duração. Caso irregular [nao medido]. FECHAR a entrada. `app/ferias/models.py:380-388,446-451`, `app/ferias/services.py:533,572,733`
+- Sonda mínima dos itens 1–3 pelo juiz de fracionamento; item 4 pela igualdade dos universos; item 5 por dias gravados versus duração inclusiva. `app/ferias/models.py:266-275,384`, `app/ferias/situacao.py:223-246`
+- Para construir ou pousar a cura guardada, a pergunta é **Autoriza retomar a FRAC5-MINIMO-5 com os cinco achados?** `app/docs/CORTES.md:889`
+
+## 9. CASO-07-10 — validação divergente do espelho
+
+- **(0–2)** Linha ainda pendente de medida em 17/12. O261 foi fechada e O306 pousou em outubro. A cura deste caso específico está [nao verificado]. `app/docs/BACKLOG.md:1713,1815,3425`
+- Sonda mínima por ID da pergunta. Conferir resposta e decisão, carimbo de validação, instante derivado no plantio, batida gravada e hora exibida. `app/chamados/services/validacao.py:169-184`, `app/chamados/services/materializacao.py:689-785,1753`, `app/ponto/registro_batida.py:230-236`, `app/ponto/services/espelho.py:795-810`
+- **(3–6)** Complemento de O261/O306 somente para medir. Cruza a leitura do espelho em `app/ponto/services/espelho.py`, no escopo do motor novo. Zero voltas de construção. A ordem é depois do export; cumprimento efetivo dessa condição [nao verificado]. Correção por script proibida; tocar gravado exportado exige `!`. `app/docs/PROMPTS.md:1296`, `app/docs/BACKLOG.md:3425`, `CLAUDE.md:193-197`
+
+## 10. COL30-FORA-DOS-TRES-CONJUNTOS-DA-FOLHA
+
+- **(0–2)** Vivo como portão de re-lavra. Foto 10/2026 de 19/10, uma pessoa ausente dos três conjuntos nos dois cenários. O gravado da comp 06 move −15,19 h; dano efetivo no TXT da 10 [nao verificado]. `app/docs/BACKLOG.md:1867`
+- O código admite a ausência de sinal. A foto parte do FM gravado ou do universo recalculado. Além disso, `entra` pode produzir nenhuma rubrica, enquanto `fora` e `retidos` só incluem quem recebeu status diferente de `entra`. `app/folha/management/commands/simular_folha.py:65-91,115-158`, `app/folha/export.py:865-869,909-934,982-1019`
+- **(3–6)** LISTA AO DP com sonda prévia. Comparar universo da competência, empresa, FM, classificação, status e rubricas emitíveis. Cruza motor novo em `app/ponto/services/fechamento.py` e `app/folha/export.py`. Zero voltas de construção até provar a causa. Re-lavra exportada ou mudança de vínculo exige `!`. `app/ponto/services/fechamento.py:511-574`, `CLAUDE.md:193-197`
+
+## Fecho
+
+| BACKLOG | Item | Saída | Motivo | Arquivo:linha |
+|---|---|---|---|---|
+| BO-ABONO-PARCIAL-MADRUGADA-D1 | 1 | FATIA DE ABONO-X-SAIDA-ANTECIPADA | Erro v2 ainda vivo, dona existente | `app/ponto/motor_calculo_v2.py:1357` |
+| BO-V3-PONTUALIDADE-SEM-PARCIAIS | 5 | JA FAZ | Parciais agora repassadas | `app/ponto/calculador/periodo.py:473` |
+| BO-LAVRA-ORACULO-PARCIAL-SEM-PERIODO | 6 | FECHAR | Lavra lateral divergente; cálculo novo correto | `app/docs/CORTES.md:4636` |
+| BO-TRI-R2-6-L097-PORTAO-TXT | 6 | FECHAR | Interrupção viva, incidência real sem medida | `app/ponto/management/commands/lavrar_he_pendente.py:34` |
+| BO-TRI-R8-5-E4C-F8-APPLY | 5 | FECHAR | Flip futuro ainda possível; dano real sem medida | `app/ponto/services/flip_auto.py:133` |
+| BO-TRI-R8-1-E4C-F8 | 1 | JA FAZ | OS6 respeita horizonte | `app/docs/RELATO.md:14827` |
+| RESOLVER-TOTAL-DE-COBRANCAS | único | ESPERA PALAVRA | Corte só autoriza registro | `app/docs/CORTES.md:3845` |
+| FRAC5-FILA | 1 | LISTA AO DP | Remarcação escapa do juiz | `app/ferias/services.py:718` |
+| FRAC5-FILA | 2 | LISTA AO DP | Cancelamento pode invalidar fracionamento | `app/ferias/services.py:661` |
+| FRAC5-FILA | 3 | LISTA AO DP | Histórico preservado e conferido | `app/ferias/services.py:511` |
+| FRAC5-FILA | 4 | FECHAR | Consultas equivalentes, dano sem prova | `app/ferias/situacao.py:115` |
+| FRAC5-FILA | 5 | FECHAR | Portas usuais coerentes, nenhuma ocorrência medida | `app/ferias/models.py:380` |
+| CASO-07-10 | único | FATIA DE O261/O306 | Complemento exclusivamente para medir | `app/docs/BACKLOG.md:3425` |
+| COL30-FORA-DOS-TRES-CONJUNTOS-DA-FOLHA | único | LISTA AO DP | Localizar ausência de sinal antes da re-lavra | `app/docs/BACKLOG.md:1867` |
+
+**Nenhuma obra independente abre.** Portanto, nenhum pedido de construtor nesta entrada. `CLAUDE.md:255-283`
 
 ## 01/01 08:12 · sessao cd37342cf37b · - · - · origem=Ronald (tmux)
 
@@ -545,10 +639,4 @@ Itens 5 e 6 compartilham `app/templates/colaboradores/partials/painel_colaborado
 
 - **E4-8-ROTULO-OK — FECHAR.** A frase antiga permanece e pode descrever incorretamente decisões `coberta` ou `cobranca_indevida`. O relatório já cobra somente `irregular`. [nao medido]. Sonda por competência, exportação, status, rótulo e veredito, conferindo marcos reais. O rótulo fica gravado pela porta e o comando existente só completa status nulo. Relavra cruzaria `app/ponto/services/cartorio.py` e o juiz D4, registrado para a PIRÂMIDE. Conflito específico com a cópia guardada [nao verificado]. L-124 conserva passado até fato novo e prevê backfill único. Exportada exige `!`. Teto 0 voltas sem dano produtivo provado. `app/docs/BACKLOG.md:2876`, `app/ponto/status_dia.py:33,155-165,299-302`, `app/relatorios/furos.py:150-152`, `app/ponto/portas/celula.py:1848-1869`, `app/ponto/services/cartorio.py:995-1013`, `app/core/juizes.py:204-208`, `app/docs/LEIS.md:147`, `app/docs/CORTES.md:866,5065`.
 
-## 01/01 06:57 · sessao 1f2270a714b9 · ENTRADA-LOTE12-0101 · leitura · origem=Code
-
-RESUMO: achado | proximo: nenhuma confirmada | onde: [nao verificado]
-
-Não consegui acessar as ferramentas de leitura nesta execução. A conferência do commit permanece pendente. Os dados raspados, sozinhos, não permitem decidir a abertura das obras. [nao verificado]
-
-_2818 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2819 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
