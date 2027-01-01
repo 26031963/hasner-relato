@@ -32740,3 +32740,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 08:09 DESPACHO ENTRADA-LOTE17-0101: leitura de 10 linhas, seis marcadas BO PROVADO em novembro -> Codex
 - 08:15 colhido ENTRADA-LOTE17-0101 r.rc (08:14 rc=0): dez linhas, seis ditas provadas em novembro: duas curadas, quatro sem nenhum caso; medido em produção, 0 casos do abono de madrugada em 81
 - 08:19 DESPACHO ENTRADA-LOTE18-0101: leitura de 11 linhas antigas de guarda, feriado e convenção -> Codex
+- 08:27 colhido ENTRADA-LOTE18-0101 r.rc (08:25 rc=0): onze linhas de guarda, feriado e convenção, nenhuma obra; uma medida aberta, a folha em lote contra pessoa por pessoa
+- 08:27 DESPACHO LOTE-VAZA-ENTRE-COLABS: medida na sombra, tudo desfeito no fim -> sessão
+- 08:27 pouso do comboio c72 (rodada h) armado: três peças, espera a bateria de selos das 09:20; provas, leituras e árvores conferidas antes
