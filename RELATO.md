@@ -32858,3 +32858,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:54 colhido O280 construtor_f9a/r.rc (10:49 rc=0): fatia 9, primeira parte, 174 de 175 e 124 de 124; commit 9cfc6101b9; prova r_f9a largada
 - 10:56 colhido CENTRAL-DE-ACAO-LISTA-F5 c73/rodada_a/elos/r.rc (10:52 rc=0): os quatro elos conferidos, um a um
 - 10:56 colhido ENTRADA-LOTE24-0101 r.rc (10:54 rc=0): 16 linhas lidas, nenhuma abre obra; quatro fecham, as que esperam palavra estão no BACKLOG
+- 10:57 a suíte inteira com a imagem nova armada para 02/01, na primeira folga da VM (logs/ESMERIL-V2/suite_img7)
