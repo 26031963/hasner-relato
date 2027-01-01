@@ -33307,3 +33307,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:44 colhido PILULA-UMA-MEDIDA verif_chamado4/r.rc (18:44 rc=0): verde, 2 na fila; o chamado aberto está pronto para o comboio (mão dupla).
 - 18:45 colhido AEJ-GERADOR construtor_livro14/r.rc (18:45 rc=0): a cópia é igual ao ensaio provado, 227 de 240 e 370 de 370; commit 75ab02ccf9. A leitura sai quando os 43 defeitos fecharem.
 - 18:45 CENTRAL-DE-ACAO-LISTA-F5: comboio c76 rodada b montado, oito elos sobre o que está no ar (contas, Postos, batida atrasada, receita da prova, Configurações, chamado, gaveta da ficha e livro), topo 60f4d7dd94. Suíte inteira na fila da pista3 e o selo da mensagem correndo; a bateria de selos larga depois das 19:15. O motor novo fica para o comboio seguinte.
+- 18:49 colhido AEJ-GERADOR r_livro13/r.rc (18:48 rc=0): os 43 defeitos plantados pegos e os sete grupos do código certo verdes.
+- 18:49 DESPACHO AEJ-GERADOR: a leitura do acerto do livro -> Codex (verif_livro14)
+- 18:50 PILULA-UMA-MEDIDA: a leitura final da gaveta da ficha APROVOU, bloqueia 0, fila 8 (final/laudo_colabg.md). Para o AVISO da subida: (1) o encaixe veio depois da volta única, só com cinco linhas de teste; (2) a guarda do foco vale também para a ausência aberta de dentro da ficha; (3) nome com apóstrofo quebra a confirmação do Reativar, defeito antigo, aberto na fila como NOME-COM-APOSTROFO.
+- 18:50 colhido CENTRAL-DE-ACAO-LISTA-F5 c76/rodada_b/akita/r.rc (18:48 rc=0): o selo da mensagem passou nos oito elos.
+- 18:50 colhido ENTRADA-LOTE56-0101 r.rc (18:48 rc=0): dezoito linhas com destino no BACKLOG, nenhuma obra nova. Esperam palavra: E2-PAI-FECHADO, FERIADO-K1-MOTOR, FDS-S1-C4; e o comentário falso dentro do motor (!).
+- 18:50 DESPACHO ENTRADA-LOTE57-0101: dezenove linhas da fila -> Codex

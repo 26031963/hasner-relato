@@ -1,7 +1,51 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 18:48** · publicado em **01/01/2027 18:49** (UTC-3)
+> Ultima resposta processada: **01/01/2027 18:53** · publicado em **01/01/2027 18:53** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 18:53 · sessao 7702b515a5c1 · AEJ-GERADOR · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 9 | proximo: guardar com AVISO | onde: app/ponto/livro_marcacao.py:52
+
+### Bloqueios por leitura do código
+
+1. **B1 — Fechou em sequência, falha com concorrência.** A às 18:50 e B às 18:56 deixam a marca zerada. Confirmar A às 18:57 grava a terceira linha. `app/ponto/livro_marcacao.py:52-69`.
+   - Produtor: duas abas do formulário de entrada. A e B carregam simultaneamente a sessão sem marca, às 18:50:00 e 18:50:01. Cada pedido cria seu passe. `app/templates/ponto/triagem/apto.html:86-103`.
+   - A responde, sua confirmação às 18:50:06 consome o primeiro passe. B termina e grava a segunda marca na sessão. A mesma página A confirma novamente às 18:50:12 e consome o passe de B.
+   - Saldo: dois pedidos, duas confirmações de A, duas cobertas, duas linhas. Precisava de três. Reprodução concorrente [nao verificado]. `app/ponto/livro_marcacao.py:52-67`.
+2. **B2 — O DELETE único fechou. A falha concorrente ainda deixa toque sem linha.** Pedido às 18:50. Confirmação A às 18:51:00 falha ao apagar e grava linha. Confirmação B às 18:51:06, com a sessão já carregada, consome o passe sobrevivente. `app/ponto/livro_marcacao.py:61-70`.
+   - Produtor: botão “Sim, registrar entrada”. Um pedido, duas confirmações, uma coberta, duas linhas. A contagem total bate, mas a linha de B falta e a de A sobra. A regra exige a linha da segunda confirmação. `app/templates/ponto/triagem/turno_confirmar.html:8-17`, `x_4_aval.txt:5`. Reprodução [nao verificado].
+3. **B3 — Fechou durante a mesma inicialização da máquina.** O relógio monotônico é compartilhado pelos processos Linux no mesmo host. A reinicialização muda sua origem. `app/Dockerfile:1`, `app/ponto/livro_marcacao.py:29,63`.
+   - Produtor: a página de confirmação mantida aberta. Pedido às 18:50, monotônico 3600; máquina reinicia às 19:00; confirmação às 20:01, monotônico 3660. A idade calculada é 60 segundos.
+   - Se o passe permanecer no banco, a confirmação vencida fica sem linha. O DELETE sequer consulta `expire_date`. `app/ponto/livro_marcacao.py:56,63-68`. Reprodução [nao verificado].
+4. **B4 — Fechou na falha do passe, mas resta uma brecha na hora gravada.** A duração do DELETE bem-sucedido é calculada antes da saída do `atomic`. `app/ponto/livro_marcacao.py:65-68`.
+   - Produtor: confirmação de entrada com turno aberto desde 16:50. Pedido às 18:50, confirmação às 18:51. Se o segundo artificial da prova 3b decorrer no commit do DELETE, a batida sai às 18:51:01 em vez de 18:51:00. `app/ponto/services/triagem_batida.py:645,721`, `app/ponto/registro_batida.py:230-232`. Essa variante da prova [nao verificado].
+
+### Demais conferências
+
+- Dois DELETEs concorrentes bem-sucedidos sobre o mesmo passe só conseguem apagar uma linha no total. `app/config/settings/saas.py:83-92`, `app/ponto/livro_marcacao.py:65-69`.
+- INSERT que levanta exceção deixa `gravado=None` e impede criar o passe. `app/ponto/livro_marcacao.py:29-56`.
+- O passe inclui o colaborador, mas carece de identificador da sessão e da página. Seu conteúdo vazio impede autenticação Django normal. `app/ponto/livro_marcacao.py:46-56`.
+- O primeiro pedido sequencial cobre uma confirmação. Pedidos posteriores zeram a marca, produzindo possíveis linhas extras permitidas. `app/ponto/livro_marcacao.py:52-64`.
+- Falhas isoladas do banco são capturadas depois do rollback do `atomic`. A duração da tentativa fracassada entra na compensação. `app/core/observ.py:85-91`, `app/ponto/livro_marcacao.py:65-70`.
+- `guarda_pedido` roda no ramo que devolve a pergunta, sem gravar batida naquela requisição. `app/ponto/views.py:340-355`.
+- APIs preservadas pelo acerto. As recusas, corpo malfeito, repetição, hora e falha do INSERT passaram nas provas fornecidas. `app/api/views_core.py:395-438`, `app/api/views.py:417-460`, `x_5_placar.txt:1-6`.
+- Imutabilidade aprovada, inclusive TRUNCATE. As sete baterias passaram e os 43 defeitos plantados foram apanhados. `app/ponto/migrations/0084_livro_da_marcacao.py:5-8,40-46`, `x_5_placar.txt:1-50`.
+- C1 ganhou somente `context` e `datetime`. Conservou a conferência de `_sse_pendente`. `app/ponto/tests/test_dia_batida_c1.py:107-115`.
+- Teto da peça inteira, pela soma das adições do anexo, **227/240 produto e 370/370 teste**. Numstat direto contra o pai [nao verificado]. [nao verificado]
+- Pelos arquivos da peça, o Proibido estrutural foi respeitado. O vigia permanece para a subida seguinte. `x_4_aval.txt:12-16`.
+
+### Fila
+
+1. Limpeza física dos passes expirados e contagem geral de sessões abertas [nao verificado]. A invalidação existente percorre os passes, mas os ignora por ausência de `_auth_user_id`. `app/core/views.py:34-47`.
+2. **SSE aceita o passe vazio como sessão válida.** Sua validação exige apenas dicionário decodificável e validade temporal. Alcance em produção [nao verificado]. `app/sse_server.py:35-60`.
+3. `ignore_conflicts` pode devolver marca sem INSERT novo. Produtor dessa combinação no formulário atual [nao verificado]. `app/ponto/livro_marcacao.py:34-42`.
+4. Passe acrescentou consultas. Faltou medida atual dos 20 ms e das consultas no navegador. `app/ponto/tests/test_livro_da_marcacao.py:306-318`.
+5. O teste do livro trocou a falha de `SessionStore.save` pela falha de `_passe` e mudou a expectativa `E,S,E` para `E,S`. A prova temporal injeta demora antes do commit. `app/ponto/tests/test_livro_da_marcacao.py:195,218,236-253`.
+6. Rollback externo e falha persistente da sessão [nao verificado]. `app/ponto/livro_marcacao.py:40-42,54-56`.
+7. Transição entre versões e reversão da migration [nao verificado]. `app/ponto/migrations/0084_livro_da_marcacao.py:48-54`.
+8. Vigia pode associar várias batidas ao mesmo toque. `app/ponto/livro_marcacao.py:99-105`.
+9. Campo da hora aceita texto arbitrário. Presença de dado pessoal nesse campo [nao verificado]. `app/ponto/livro_marcacao.py:34-38`.
 
 ## 01/01 18:48 · sessao e0c615ab80c3 · ENTRADA-LOTE56-0101 · leitura · origem=Code
 
@@ -606,16 +650,4 @@ Troca aplicada exatamente como no anexo. Nenhuma discordância. [nao verificado]
 
 RED, suíte e morte dos mutantes [nao verificado]. Diff entregue na cópia, sem commit. [nao verificado]
 
-## 01/01 18:25 · sessao 3aefdc55fc8e · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão rodar suíte | onde: app/chamados/services/acoes_chamado.py:567
-
-Concordo com o anexo. Diff aplicado integralmente, com hash de blob idêntico. [nao verificado]
-
-- Produto: +1/−1 linha.
-- Testes: nenhuma alteração. [nao verificado]
-- Mutante descrito: devolver o import ao topo, violando `app/core/tests/test_contract_direcao_a16.py:112`.
-
-RED e verde em execução: [nao verificado]. [nao verificado]
-
-_3103 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3104 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
