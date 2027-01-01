@@ -32,7 +32,7 @@ lista — ela e o que esta EM PE._
 | **O21** | ROTULO-DO-DIA-DECIDIDO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O22** | AUSENCIA-REVERTER-REJEICAO | **FECHADA, e estava CONSTRUIDA: conferi  |
 | **O23** | HAIKU-CONTADOR-UNIVERSO | espera `!` |
-| **O24** | FECHAMENTO-UI-PORTAS | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
+| **O24** | 01/01 07:19 | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O25** | PISO-NAO-SOBE-POR-BATIDA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O26** | W12X36-HPD | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O27** | JANELA-EXATA | espera `!` |
@@ -94,7 +94,7 @@ lista — ela e o que esta EM PE._
 | **O82** | PORTAO-DA-SOMBRA-CEGO-ENTRE-00-E-04 | espera aval |
 | **O83** | E6-CLASSES | espera corte |
 | **O84** | FECHADA 27/09 ~14:5x | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O85** | BURACO DE VINCULO: dia com batida e sem escala vigente nao entra em soma nenhuma | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O85** | FECHADA 01/01 07:19 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O86** | O PAREADOR NAO FECHA TENDO `S` NA MAO | espera corte |
 | **O87** | NAO HA GUARDA CONTRA INTERVALO FORA DO TURNO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O88** | O PAREAMENTO NAO SABE O QUE A L-084 JA SABE | espera corte |

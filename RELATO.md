@@ -32721,3 +32721,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 07:06 colhido ENTRADA-LOTE13-0101 r.rc (07:06 rc=0): oito linhas, nenhuma obra; seis fechadas, duas esperam palavra (triagem sem câmera e sem internet, calendário de folgas)
 - 07:07 medida TRIAGEM-OFFLINE-SEM-CAMERA: zero aberturas da tela antiga em 8 dias, 50 contas na nova; a linha fecha e não sobe pergunta ao Ronald
 - 07:12 DESPACHO ENTRADA-LOTE14-0101: leitura de nove linhas antigas de turno, vínculo e fechamento -> Codex
+- 07:19 colhido ENTRADA-LOTE14-0101 r.rc (07:18 rc=0): nove linhas, nenhuma obra; sete fechadas, uma espera palavra (Reabrir com motivo, da O39), e o nome em comentário vai à contagem
+- 07:20 medida NOME-EM-COMENTARIO-DE-CODIGO: repositório do código é privado; até 40 menções em produto e 95 em teste; fecha como obra própria
