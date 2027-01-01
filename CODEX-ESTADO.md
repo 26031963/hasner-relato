@@ -1,7 +1,55 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 13:41** · publicado em **01/01/2027 13:41** (UTC-3)
+> Ultima resposta processada: **01/01/2027 13:46** · publicado em **01/01/2027 13:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 13:46 · sessao 9e0eeadb7c71 · AEJ-GERADOR · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, suíte e mutantes | onde: app/ponto/views.py:274
+
+Correção entregue na cópia, sem commit. [nao verificado]
+
+## Decisões
+
+- **D-1.** Confirmação com pendência ou validade inferior a cinco minutos conserva o toque original. `app/ponto/views.py:273`
+- **D-2.** `confirmacao_ate` nasce na confirmação, com validade de 300 segundos, aproveitando a gravação da sessão existente. `app/ponto/views.py:275`
+- **D-3.** Docstring inclui `TRUNCATE`. `app/ponto/livro_marcacao.py:7`
+- **D-4.** Fluxo de registro e resposta preservado no diff. `app/ponto/services/triagem_batida.py:684`
+
+## Teto
+
+Medido pelo `git diff --numstat HEAD~1`.
+
+| Categoria | Entradas | Teto |
+|---|---:|---:|
+| Produto | 199 | 200 |
+| Testes | 320 | 320 | [nao verificado]
+
+Maior linha acrescentada na peça medida em 190 colunas. Sintaxe dos três arquivos alterados conferida.
+
+## Linhas de teste reunidas [nao verificado]
+
+Em `app/ponto/tests/test_livro_da_marcacao.py`:
+
+- Linha 113 — atribuições de `colab` e `iso`.
+- Linha 182 — valor esperado incorporado à conferência.
+- Linha 185 — atribuições de `batida` e `r`, mantendo a ordem de avaliação.
+
+**RED esperado.** Na BASE, depois de dez minutos, existem três batidas e apenas um toque. O teste exige dois toques com suas respectivas horas de chegada. `app/ponto/tests/test_livro_da_marcacao.py:188`
+
+## Três defeitos para plantar
+
+Todos em `app/ponto/views.py`, com o teste `test_RED_navegador_confirmacao_e_saida_com_pendencia`.
+
+| Linha | Trecho literal | Troca | Conferência que cai |
+|---|---|---|---|
+| 274 | `if confirmou and 'confirmacao_pendente' in request.session:` | `if confirmou and 'confirmacao_ate' in request.session:` | Linha 182, confirmação conta duas vezes. |
+| 275 | `timezone.now().timestamp() + 300` | `timezone.now().timestamp()` | Linha 187, reenvio imediato abre outro toque. |
+| 276 | `request.session.get('confirmacao_ate', 0) <= timezone.now().timestamp()` | `'confirmacao_ate' not in request.session` | Linha 190, confirmação tardia perde o toque. |
+
+RED executado, suíte, resultados dos mutantes e comportamento em produção: [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/views.py:274, testemunha=o pedido como chegou, RED=app/ponto/tests/test_livro_da_marcacao.py:188, quem-mais-le=o vigia da manhã (app/chamados/management/commands/vigiar_fio_morto.py:216), juizes novos=0, padrao=Immutable event log + compensating event
 
 ## 01/01 13:41 · sessao f799255f3c06 · ENTRADA-LOTE26-0101 · leitura · origem=Code
 
@@ -782,39 +830,4 @@ RESUMO: verde | divergencias 0 | observacoes 5 | proximo: abrir o construtor da 
 
 Os tetos são compartilhados pelas duas peças, inclusive as duas voltas, conforme o aval fornecido. Nenhum arquivo foi alterado.
 
-## 01/01 13:08 · sessao 4e9522043b5c · ESMERIL-DA-FABRICA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code plantar os mutantes e opus verificar | onde: bin/prova.sh:9
-
-**Entrega:** diff na cópia, sem commit. [nao verificado]
-
-- N-1 cumprida em `bin/prova.sh:10`. Trava exclusiva da pasta pelo descritor 9, antes do recibo e dos traps.
-- N-2 cumprida em `bin/prova.sh:7-9`. Validação do caminho recebido e do caminho físico.
-
-**REDs na BASE**
-
-- Concorrência: a segunda chamada saiu com rc 0 e fez cinco chamadas à pista. `bin/tests/test_prova.sh:85-88`.
-- Pasta com espaço: falhou com `pasta com espaco ou sinal no nome aceitou`. `bin/tests/test_prova.sh:89`.
-
-**Teste após a cura:** 18/18 casos passaram, incluindo TERM, em **1,38 s**, rc 0. `bin/tests/test_prova.sh:90`.
-
-**Teto**, medido por `git diff --numstat HEAD`:
-
-| Arquivo | Entraram | Teto |
-|---|---:|---:|
-| `bin/prova.sh` | 4 | 4 |
-| `bin/tests/test_prova.sh` | 6 | 6 |
-
-**Três defeitos para plantar** (execução [nao verificado])
-
-| Local | Trecho literal | Troca | Caso que cai |
-|---|---|---|---|
-| `bin/prova.sh:10` | `&& flock -n 9` | remover | concorrente |
-| `bin/prova.sh:10` | `flock -n 9` | `flock 9` | concorrente |
-| `bin/prova.sh:9` | linha inteira da validação | `:` | caminho |
-
-LEI-AKITA: origem=bin/prova.sh:9, testemunha=a pasta da prova, RED=bin/tests/test_prova.sh:85, quem-mais-le=bin/rc_sem_colher.py:383 e bin/acorda.py:99, juizes novos=0, padrao=n/a (instrumento).
-
-PERGUNTAS DE LEI: 0
-
-_2936 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2937 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
