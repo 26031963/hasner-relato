@@ -1,7 +1,151 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 04:05** · publicado em **01/01/2027 04:05** (UTC-3)
+> Ultima resposta processada: **01/01/2027 04:08** · publicado em **01/01/2027 04:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 04:08 · sessao 9a3fa30a7fa1 · O280 · leitura · origem=Code
+
+RESUMO: no ar FAZ 35 de 64 | com a 8 e a 10, 34 de 64 | itens abertos ainda validos 18 de 26 | proximo: o aviso do fim do bloco | onde: app/docs/CORTES.md:5005
+
+Critério adotado: FAZ conserva a regra do mapa, inclusive as contas compartilhadas. As diferenças exigidas pela lei recebem classificação própria. O histórico conserva os vereditos de x_1. A composição dos patches x_2 e x_3 está [nao verificado], pois ambos alteram a mesma base e têm interfaces incompatíveis. A conta avaliada continua na porta de diagnóstico (`diff_calculador.py:69-99`).
+
+**Referências:** C = `app/ponto/calculador`; S = `app/ponto/services`; B = `app/ponto/tests/test_o280_bateria_da_lei.py`; T = `app/ponto/tests`; BL = `app/docs/BACKLOG.md`; CT = `app/docs/CORTES.md`.
+
+## 1. As 64 regras
+
+| Nº | Regra | 29/12 | No ar | Com 8 e 10 | Prova |
+|---:|---|---|---|---|---|
+| 1 | Turno aberto sem horas inventadas | FAZ | FAZ | FAZ | C/dia_e_pares.py:59-66 |
+| 2 | Jornada pertence ao dia inicial | NÃO DÁ PARA DIZER | DIFERENTE | DIFERENTE | C/dia_e_pares.py:36-48; B5/B8 ainda erram, BL:1785 |
+| 3 | Par invertido sem tempo negativo | FAZ | FAZ | FAZ | C/pausa_janela.py:29-34 |
+| 4 | Janela HE conforme cadastro e autorização | NÃO FAZ | FAZ | FAZ | C/pausa_janela.py:59-75,104-117 |
+| 5 | Entrada antecipada no turno noturno | NÃO DÁ PARA DIZER | FAZ | FAZ | C/pausa_janela.py:113-121; B:6679-6687 |
+| 6 | Cauda trabalhada, HE conforme autorização | NÃO DÁ PARA DIZER | FAZ | FAZ | C/pausa_janela.py:109-121; C/noturno.py:65-87 |
+| 7 | Desconto da pausa dentro do período | FAZ | FAZ | FAZ | C/pausa_janela.py:29-34 |
+| 8 | Descontar pausa batida em jornada curta | DIFERENTE | DIFERENTE DE PROPÓSITO | DIFERENTE DE PROPÓSITO | CLT art. 71, L-032; C/pausa_janela.py:98-116 |
+| 9 | Pausa pré-assinalada no dia elegível | NÃO FAZ | FAZ | FAZ | C/pausa_janela.py:76-92; B:6701-6710 |
+| 10 | Intervalo mínimo conforme cadastro e piso | DIFERENTE | DIFERENTE DE PROPÓSITO | DIFERENTE DE PROPÓSITO | CLT art. 71, L-031; C/intrajornada.py:25-35 |
+| 11 | Duração determina indenização da pausa | DIFERENTE | DIFERENTE DE PROPÓSITO | DIFERENTE DE PROPÓSITO | CLT art. 71, L-031; C/intrajornada.py:25-37 |
+| 12 | Tolerância da supressão de intervalo | FAZ | FAZ | FAZ | C/intrajornada.py:81-84 |
+| 13 | Devolução da pausa descontada no previsto | FAZ | FAZ | FAZ | C/intrajornada.py:83-84; C/noturno.py:75 |
+| 14 | Tolerância da HE diária | FAZ | DIFERENTE DE PROPÓSITO | DIFERENTE DE PROPÓSITO | CLT art. 58 §1, CT:4638; C/noturno.py:75-80 |
+| 15 | Degrau HE50 e HE100 | FAZ | NÃO FAZ | DIFERENTE DE PROPÓSITO | C/noturno.py:83-84; x_2, C/he_diaria.py:138; corte CT:4993, CLT art. 59 |
+| 16 | Régua diária do turno partido | NÃO FAZ | NÃO FAZ | FAZ | C/noturno.py:153-154; x_2, `test_B09_regua_legal_do_partido` |
+| 17 | Excedente semanal do turno partido | NÃO FAZ | NÃO FAZ | NÃO FAZ | C/noturno.py:57-87; CT:4994-5001 |
+| 18 | Limite comercial pela grade prevista | DIFERENTE | DIFERENTE DE PROPÓSITO | DIFERENTE DE PROPÓSITO | L-032; C/cadastro.py:71-78; C/noturno.py:71-75 |
+| 19 | Janela noturna e prorrogação por regime | FAZ | DIFERENTE | DIFERENTE | C/noturno.py:24-35; x_2 corrige madrugada, mas x_4 mantém n03 e 04:55 |
+| 20 | Prorrogação sobrevive à pausa | NÃO DÁ PARA DIZER | FAZ | FAZ | C/noturno.py:47-55,142-145 |
+| 21 | Hora noturna de 52,5 ou 60 | FAZ | FAZ | FAZ | C/noturno.py:145-146 |
+| 22 | Pausa usa janela noturna da jornada | FAZ | FAZ | FAZ | C/noturno.py:47-55 |
+| 23 | Janela longa zera ou duplica noturno | FAZ | DIFERENTE DE PROPÓSITO | DIFERENTE DE PROPÓSITO | CLT art. 73, Súmula 60-II; C/noturno.py:24-34 |
+| 24 | Partição da HE noturna por cota | FAZ | FAZ | FAZ | C/noturno.py:89-106; x_2, C/he_diaria.py:33-55 |
+| 25 | HE isolada perde prorrogação | FAZ | DIFERENTE DE PROPÓSITO | DIFERENTE DE PROPÓSITO | Súmula 60-II; C/noturno.py:47-54,89-106 |
+| 26 | Tolerância de dez minutos por ponta | FAZ | DIFERENTE DE PROPÓSITO | DIFERENTE DE PROPÓSITO | CLT art. 58 §1, CT:4638; C/pontualidade.py:133-137 |
+| 27 | Duas pontas distantes acusam cadastro | FAZ | FAZ | FAZ | C/pausa_janela.py:69-70; C/pontualidade.py:102-113 |
+| 28 | Marcos do dia da jornada | DIFERENTE | DIFERENTE DE PROPÓSITO | DIFERENTE DE PROPÓSITO | L-084/L-085; C/pontualidade.py:48-80,120-127 |
+| 29 | Pausa interna sem desconto de pontualidade | FAZ | FAZ | FAZ | C/pontualidade.py:61-79 |
+| 30 | T8 recusa marco de entrada distante | FAZ | FAZ | FAZ | C/pontualidade.py:74-75,129-132 |
+| 31 | Teto de desconto pelo trabalho real | FAZ | FAZ | FAZ | C/pontualidade.py:139-150 |
+| 32 | Pausa por duração altera teto | NÃO FAZ | FAZ | FAZ | C/pontualidade.py:141-145; B:6912-6917 |
+| 33 | Turno aberto ou relâmpago sem desconto | FAZ | FAZ | FAZ | C/pontualidade.py:104-113 |
+| 34 | Par duplicado paga uma vez | NÃO DÁ PARA DIZER | FAZ | FAZ | C/pontualidade.py:92-97; B:6869 |
+| 35 | Cadastro incompatível preserva trabalho real | NÃO FAZ | FAZ | FAZ | C/pausa_janela.py:69-83 |
+| 36 | Falta aprovada rateada pelos dias | FAZ | FAZ | DIFERENTE DE PROPÓSITO | L-088, LEIS.md:122; x_3, C/lavratura_dia.py:62 usa previsto de cada dia |
+| 37 | Abono integral vigente cancela falta | FAZ | FAZ | FAZ | app/folha/export.py:149-172; x_3, teste B03 |
+| 38 | Abono limitado ao previsto descoberto | FAZ | FAZ | FAZ | S/dia_pago.py:386-421; x_3, C/lavratura_dia.py:87-88 |
+| 39 | Justificativa aprovada completa previsto | FAZ | FAZ | DIFERENTE DE PROPÓSITO | CT:920, L-024; x_3, `test_B04_B08_B09_B20_complementos` |
+| 40 | Justificativa pendente ou rejeitada não paga | FAZ | FAZ | FAZ | S/fechamento.py:913-919; x_3, teste B10 |
+| 41 | Crédito parcial abate atraso próprio | DIFERENTE | DIFERENTE | FAZ | C/pontualidade.py:151-152 calcula; S/dia_pago.py:341-350 pode sobrescrever; x_3, teste B12 |
+| 42 | Furo somente após encerramento do dia | FAZ | FAZ | DIFERENTE | S/fechamento.py:1489-1496; x_5, C/lavratura_dia.py:94-98 produz falso furo |
+| 43 | Folga trabalhada conforme escala certa | FAZ | FAZ | FAZ | C/regras.py:390-396,418-475; x_2, teste B13/B16 |
+| 44 | Folga-feriado respeita escala e recusa | NÃO FAZ | FAZ | FAZ | C/pausa_janela.py:59-73,114; x_2, C/he_diaria.py:80-103 |
+| 45 | Dobra retira suprimido, conserva trabalho | FAZ | FAZ | FAZ | S/dia_pago.py:126-145,248-261; x_2, C/he_diaria.py:100-103 |
+| 46 | Intrajornada das duas partes do dia | DIFERENTE | NÃO DÁ PARA DIZER | NÃO DÁ PARA DIZER | C/intrajornada.py:55-89 calcula com cadastro por jornada; DIFF:93 não o fornece |
+| 47 | CLT ou CCT conforme cadastro | FAZ | FAZ | FAZ | C/cadastro.py:48-59; T/test_v3_cadastro_por_dia.py:44-49 |
+| 48 | Régua acompanha vigência do vínculo | DIFERENTE | FAZ | FAZ | C/cadastro.py:41-52; T/test_v3_cadastro_por_dia.py:45-46 |
+| 49 | Intermitente sem calendário de feriados | FAZ | FAZ | FAZ | C/cadastro.py:82-85 |
+| 50 | Falta injustificada retira descanso semanal | NÃO FAZ | NÃO FAZ | NÃO FAZ | S/fechamento.py:1381-1384; F9 ausente |
+| 51 | Reflexo semanal de DSR | NÃO FAZ | NÃO FAZ | NÃO FAZ | C/regras.py:561-562; CT:4987 |
+| 52 | Banco desconta extras já pagas | NÃO FAZ | NÃO FAZ | NÃO FAZ | C/regras.py:563-564; CT:5003 |
+| 53 | Isento art. 62 sem evento TXT | NÃO FAZ | NÃO FAZ | NÃO FAZ | app/folha/export.py:494-496 |
+| 54 | TXT reúne pontas sem duplicar HE | NÃO FAZ | NÃO FAZ | NÃO FAZ | app/folha/export.py:497-527 |
+| 55 | Férias com batida retêm TXT | NÃO FAZ | NÃO FAZ | NÃO FAZ | app/folha/export.py:1078-1086 |
+| 56 | Desligado não retém folha por furo | NÃO FAZ | NÃO FAZ | NÃO FAZ | app/folha/export.py:1455-1475 |
+| 57 | Rescisão pela porta própria | NÃO FAZ | NÃO FAZ | NÃO FAZ | app/folha/services/rescisao_txt.py:151-156,177-200 |
+| 58 | Trabalho órfão em horas cruas | FAZ | FAZ | FAZ | Mapa compartilhado, S/fechamento.py:1046-1098,1540 |
+| 59 | HE indecisa retém somente pessoa | NÃO FAZ | NÃO FAZ | NÃO FAZ | app/folha/export.py:1186-1230 |
+| 60 | Exibição reúne parcelas do trabalho pago | NÃO DÁ PARA DIZER | NÃO DÁ PARA DIZER | NÃO DÁ PARA DIZER | Falta integrar e confrontar leitores; S/dia_pago.py:951-991 |
+| 61 | Ordem das batidas independente do dinheiro | DIFERENTE | DIFERENTE DE PROPÓSITO | DIFERENTE DE PROPÓSITO | L-110/P3; C/dia_e_pares.py:19-24; B:6598-6604 |
+| 62 | Par acima do teto fica aberto | NÃO FAZ | DIFERENTE DE PROPÓSITO | DIFERENTE DE PROPÓSITO | TETO-VIRA-AVISO-1712-1805, CT:1040; B:6520-6529 |
+| 63 | Par de zero ou um minuto | NÃO FAZ | FAZ | FAZ | C/dia_e_pares.py:55-64; B:6517-6519 |
+| 64 | Teto diário de vinte minutos | FAZ | DIFERENTE DE PROPÓSITO | DIFERENTE DE PROPÓSITO | CLT art. 58 §1; CT:4638 substitui 20 por régua 5/10 ou CCT |
+
+## 2. Totais
+
+| Veredito | 29/12 | No ar | Com 8 e 10 |
+|---|---:|---:|---:|
+| FAZ | 31 | 35 | 34 |
+| DIFERENTE DE PROPÓSITO | 0 | 12 | 15 |
+| DIFERENTE | 9 | 3 | 3 |
+| NÃO FAZ | 18 | 12 | 10 |
+| NÃO DÁ PARA DIZER | 6 | 2 | 2 |
+| **Total** | **64** | **64** | **64** |
+
+FAZ mais DIFERENTE DE PROPÓSITO passa de **47 para 49**. Das seis dúvidas originais, cinco receberam veredito. Resta a regra 60. Totais derivados da tabela acima.
+
+## 3. Os 26 itens abertos
+
+Critério de fechamento aplicado à conta candidata. Os pinos dos corpos antigos ainda serão reapontados na fatia 13, conforme I25 (`BL:1785`). [nao verificado]
+
+| Item | Situação e fundamento |
+|---|---|
+| I16b | FECHADO — F2 prova o teto vigente, CT:1040; B:6520-6529 |
+| I17 | FECHADO — F5, teto substituído, CT:4638 |
+| I19 | AINDA VALE — lastro das regras, app/docs/RELATO-ARQUIVO.md:762-765 |
+| I25 | AINDA VALE — reapontar testes na F13, BL:1785 | [nao verificado]
+| B27 | FECHADO — F2, ordenação e duplicação, B:6598-6604 |
+| I28 | AINDA VALE — F3 separa bases, mas falta fechar a prova integral, B:5405; x_4 |
+| O280 | AINDA VALE — troca integral, BL:1785 |
+| O287 | AINDA VALE — esmeril, BL:1796 |
+| O300 | FECHADO — F4, carga diária da régua, C/cadastro.py:32-89 |
+| O304 | FECHADO — F5, deduplicação, B:6869-6872 |
+| O316 | FECHADO — F2 e F5, CT:1040,4638 |
+| O-DIA-PAGO S5 | AINDA VALE — F11–13, S/fechamento.py:1522-1556 |
+| V3-RETOMA | AINDA VALE — portão da troca, BL:1133 |
+| V3-RETOMA-PERIODOS-DA-CELULA | AINDA VALE — F2B guardada, BL:1785 |
+| V3-RETOMA-FILA | AINDA VALE — F8 e F11, BL:1146,3613 |
+| V3-AUTORIDADE2-DIVERGE | AINDA VALE — F11 e F12, BL:2116 |
+| V3-ALIMENTACAO-VAZIA | AINDA VALE — F10 guardada, BL:2117 |
+| V3-LAVRAR-ATRASO-CREDITO | AINDA VALE — F10 guardada, S/dia_pago.py:341-350 |
+| V3-HE-NOTURNA-POR-PECA | FECHADO — F7, C/noturno.py:47-54,89-106 |
+| V3-NOTURNO-RECORTE-LONGO | FECHADO — F7, C/noturno.py:24-34 |
+| V3-BATERIA-DE-CASOS-PELA-REGRA-SALDO | AINDA VALE — F13, BL:1787 |
+| O284 | AINDA VALE — parte B, consultas repetidas, BL:1793,3613 |
+| GESTAO-HE-FATIA-2-LOTE-E-LIMITE | AINDA VALE — obra própria, BL:1468 |
+| HE-OCORRENCIA-COMO-LINHA | AINDA VALE — obra própria, BL:1470 |
+| LOTE-ATRASO-ADMITIDO | AINDA VALE — obra própria, BL:1483 |
+| APOSENTA-ORACULO-1112-1645 | AINDA VALE — corte próprio, BL:2979 |
+
+**18 ainda valem, oito fechados**, pelo critério acima.
+
+## 4. Aviso do fim do bloco
+
+- **Fatia 8 guardada:** produto **269/275**, testes **258/258**, pelo anexo x_4. Contra o aval disponível na cópia, de 222/190, excedeu os 15%. Autorização do teto ampliado [nao verificado]. Dois bloqueios: tolerância entre hipóteses e equivalência do abono. `BL:1785; app/docs/RELATO.md:32432`
+- **Fatia 9:** zero construção, conforme dado fornecido. Tetos 175/124 e 75/66. Banco de horas excluído. `CT:5003`
+- **Fatia 10 guardada:** produto **200/200**, testes **189/189**, dentro dos 15% sobre 174/165. Dois bloqueios: precisão aritmética e perda da conferência B11 do dia seguinte. `CT:5003; x_5` [nao verificado]
+- **Item (4):** fora da 12x36, **54 pessoas, 117 semanas, 10.756 minutos legais**. Foram registrados 130 autorizados, 3.552 negados, 7.075 sem decisão e 1.011 semanas sem medida. As partes somam 10.757. Diferença de um minuto, apuração separada da 12x36 e desconto efetivo da HE diária [nao verificado]. `app/docs/RELATO.md:32363`
+- **Contrato dos 17 lugares:** 14 tratados na rota candidata pelas F2, F4 e F5, com ressalva da F2B. Restam 334, 338 e 339 na F11. `C/dia_e_pares.py:36-54; C/cadastro.py:71-89; C/pontualidade.py:120-152; S/fechamento.py:167,654,1048-1098`
+
+## 5. Pedido das fatias 11 e 12
+
+- **F11:** compor fechamento por vínculo e atribuir períodos órfãos pela autoridade do dia. Estimativa do mapa, 240 linhas de produto e 150 de teste, duas voltas. Depende de 2, 4, 9 e 10. A 9 depende da 8. **A 11 não pode ser concluída com 8, 9 e 10 fora do ar.** `S/fechamento.py:167,654,1048-1098; x_1, §6.1`
+- **F12:** completar DIFF por rubrica, ajustes mensais e provar fechamento, espelho, TXT e rescisão. Estimativa de 100/100, uma volta. Depende da 11. `app/ponto/management/commands/diff_calculador.py:111-154; x_1, §6.1`
+- **Pedido ao Ronald:** aval para estudar ambas e construir em ordem após regularizar as dependências, inclusive a F2B antes da troca. `CT:5005-5010; BL:1785`
+- Permanecem duas questões de lei expressamente reservadas no terceiro bloco, a média mensal da 12x36 e F9-11 anterior a 16/12. Os quatro bloqueios das fatias guardadas são de código ou prova. `CT:4997-4999; x_4; x_5`
+
+Execução dos testes, integração dos patches e impacto efetivo em produção [nao verificado]. [nao verificado]
+
+Perguntas de lei: 2
 
 ## 01/01 04:05 · sessao aa9518b00c64 · - · - · origem=Ronald (tmux)
 
@@ -1259,37 +1403,4 @@ Na troca 6, `|` é o operador Python de união de conjuntos.
 
 **PERGUNTAS DE LEI: 0.** Segue para certificação pela sessão.
 
-## 01/01 02:06 · sessao 7d5cf6aafe37 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 4 | proximo: seguir os quatro itens na vez autorizada | onde: CLAUDE.md:214 [nao verificado]
-
-**a) Conferência individual**
-
-- (1) PIRÂMIDE — verde. A volta adicional e o limite conhecido foram expressamente autorizados. A P4 segue fechada. `x_1_aval.txt:4`; `app/docs/CORTES.md:4703-4712`.
-- (2) GAVETA — verde. A emenda abrange todas as gavetas quanto ao teclado. O smoke posterior ao pouso já está autorizado. `x_1_aval.txt:5,15`; `app/docs/CORTES.md:4863`.
-- (3) MOTOR — verde. A quarta volta, restrita aos pontos a e b, está autorizada. `x_1_aval.txt:6-10`; `app/docs/CORTES.md:5003-5009`.
-- (4) BIBLIOTECAS — verde. A janela adicional e a troca no ar reservada ao Ronald são compatíveis com o contrato. `x_1_aval.txt:11`; `app/docs/CORTES.md:3794`.
-
-**b) Tetos** — os três estão corretos. `x_1_aval.txt:4-6`.
-
-- Pirâmide: 60 linhas mais uma substituição, 135 de teste. [nao verificado]
-- Gaveta: acréscimo de 8 e 45 linhas.
-- Motor: 275 de produto e 258 de teste. [nao verificado]
-
-**c) Contas** — ambas fecham. `x_1_aval.txt:7`; `app/ponto/calculador/periodo.py:397-419`.
-
-- 415 − 55 = 360; 420 − 55 = 365. Diferença de 5, tolerada.
-- 330 − 30 = 300; 420 − 30 = 390. Diferença de 90 minutos.
-
-**d) Suíte já iniciada** — sim, se cumprir o contrato da imagem nova, suíte inteira e trava de teste. Resultado pelo rc do processo. A janela adicional fica disponível se necessário. `app/docs/CORTES.md:3794`; `app/docs/LEIS.md:103`.
-
-**Observações**
-
-1. Permanecem os 60 segundos máximos da guarda, na pista e na VM. `app/docs/CORTES.md:4705`.
-2. A quarta volta do motor exige escalonamento ao opus além da leitura final. Antes da fatia 9, permanece a medida prevista. `.claude/skills/cura-e-selos/SKILL.md:51-52`; `app/docs/CORTES.md:5002`.
-3. A restrição por pessoa e dia existe, e a porta examinada repassa uma única decisão a todos os blocos. `app/ponto/models.py:1414`; `app/ponto/calculador/pausa_janela.py:59,125`.
-4. Hashes guardados, ausência de outras portas na fatia guardada e resultado da suíte em execução: [nao verificado]. [nao verificado]
-
-**Os quatro itens seguem.** `x_1_aval.txt:1,13,18`.
-
-_2767 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2768 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
