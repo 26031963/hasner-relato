@@ -1,7 +1,21 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 16:40** · publicado em **01/01/2027 16:41** (UTC-3)
+> Ultima resposta processada: **01/01/2027 16:42** · publicado em **01/01/2027 16:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 16:42 · sessao 20fb4d4df40d · - · - · origem=Ronald (tmux)
+
+**1996–1997 — JA FAZ.** As duas linhas foram absorvidas por REABRIR-PERGUNTA-A-PREMISSA, pousada em `bdfad18fe`. Fechar e reabrir passam pela mesma premissa. O vigia conta exclusivamente trocas sem fato novo. Janeiro e dezembro [nao medido]. `app/docs/BACKLOG.md:1910`, `app/chamados/models.py:1442-1468`, `app/chamados/services/vigia_loop.py:19-57`.
+
+**1998 — JA FAZ.** Seis crons são vigias e o termômetro é prazo. Os eventos substituíram as varreduras, com guarda de recursão, selo da ordem dos receivers e teto do chokepoint. `app/config/crons.py:2196-2258`, `app/ponto/signals.py:102-114`, `app/ponto/tests/test_c3_ordem_dos_receivers_da_batida.py:83-112`, `app/ponto/tests/test_selo_chokepoint_escrita.py:73`.
+
+**1999 — ESPERA PALAVRA.** O degrau 2 permanece linear. Sua migração consta nominalmente no grupo congelado em 29/12. Autoriza retomar o degrau 2 perguntando ao juiz do papel do par? `app/ponto/services/lastro.py:354-369`, `app/docs/BACKLOG.md:963`, `app/docs/CORTES.md:3695-3707`.
+
+**2000 — OBRA de instrumento pela exceção da moratória.** O erro determinístico de endereço permanece, com suíte vermelha no marco B2 e escrita na árvore viva documentadas. Um comando de cópia explícito e a orientação correta no selo constituem uma volta sugerida. `bin/gerar_diagrama.py:15-16`, `app/core/tests/test_selo_diagrama_do_codigo.py:47`, `app/docs/RELATO-ARQUIVO.md:50364`, `app/docs/BACKLOG.md:3445`.
+
+**2001–2002 — JA FAZ.** O intervalo atual comporta a duração versionada da sombra e o listar converte os horários em base decimal. `app/config/crons.py:248-249`, `app/config/crons_duracao.json:91`, `bin/deploy_agendado.sh:90-92`.
+
+As consultas detalhadas e os casos de origem foram transmitidos ao agente principal. Nenhuma suíte ou consulta de produção foi executada. [nao verificado] quanto ao estado efetivo de produção. [nao verificado]
 
 ## 01/01 16:40 · sessao cbe392b73528 · - · - · origem=Ronald (tmux)
 
@@ -819,53 +833,4 @@ RESUMO: verde | divergencias 0 | observacoes 6 | proximo: dossie das duas pecas 
 - Observação 5. A regra geral do B3 também admite liberação por Opus independente em reprovação classificada ACHADO. A sessão pode reservar a liberação ao Ronald. (.claude/skills/paradas-e-avais/SKILL.md:20-31).
 - Observação 6. Estado do Livro às 16:07, ficha no ar, c75, P2A e contagem de acessos em produção [nao verificado]. Os anexos foram consultados pelo texto fornecido.
 
-## 01/01 16:15 · sessao fde5d6d71d77 · O280 · verificador · origem=Code
-
-RESUMO: bloqueia 4 | fila 7 | proximo: AVISO ao dono com as quatro testemunhas | onde: app/ponto/calculador/pontualidade.py:73
-
-**Bloqueios**
-
-1. **A conta aceita menos de um segundo.** Semana de 2.520 min, cinco jornadas de 504 min. Na sexta, desloque entrada e saída em 6,999999 s, terminando às 22:00:06.999999. Trabalho físico igual, adicional noturno legal de 6,999999/7 = 0,999999857 s. `sobra` devolve esse excedente em vez de zero. `noturno.py:77; ajustes_semanais.py:80,87; pontualidade.py:73`.
-
-2. **Um dia perde 1,2 segundo.** Grade 08:00–17:00, intervalo 12–13. Batidas 08:00:00.600000, 12:06, 13:06, 16:59:59.400000. Tolerância recusada, atraso e antecipada de 0,6 s cada. O resíduo é calculado antes de ambos virarem zero. Resultado: faltam 1,2 s na composição, descoberto zero e furo falso. `pontualidade.py:183–200; lavratura_dia.py:89–100`.
-
-3. **A semana perde a causa PR000573.** Duas jornadas terminando às 22:00:00.600000 somam 1,2 s noturnos. A condição semanal aplica `sobra` separadamente aos dias e apaga a causa. `ajustes_semanais.py:60–62`.
-
-4. **Meio segundo muda a resposta do abono.** Repita o caso S6 sem justificativa integral, entrando às 08:00:00.500000 e saindo às 15:00, com declaração parcial das 08:00 às 08:01. Trabalho indeterminado, cobertura de 0,5 s. A comparação `credito == 0` devolve abono indeterminado onde a conta única reconheceria zero. `test_v3_lavratura_dia.py:96; pontualidade.py:189–190; lavratura_dia.py:65–87`.
-
-A porta PWA aceita instantes com microssegundos e os grava integralmente. `app/ponto/services/triagem_batida.py:645,721–722; app/ponto/registro_batida.py:231`. Reprodução integral no banco [nao verificado].
-
-**Demais conferências**
-
-- A conta isolada passou nos limites 20 e 12.480, nos dois sentidos: 0,999999 s vira zero, 1 s conta e a diferença devolvida conserva a precisão original. `pontualidade.py:73`. [nao verificado]
-- A guarda individual de cinco minutos está correta. O teto e o rateio merecem a correção do bloqueio 2: um desconto dividido em duas parcelas inferiores a um segundo pode perder seu total. `pontualidade.py:183,196–200`.
-- Saldo, resto, tolerado, excedente e parada do laço absorvem 1e-14 min e meio segundo. `lavratura_dia.py:60,96; ajustes_semanais.py:87,92,99`.
-- Cadastro opera com durations cadastradas inteiras, escala certa com contagens e dia e pares com instantes. As demais comparações desses arquivos não exigem a conta única. `cadastro.py:72–90; escala_certa.py:30–45; dia_e_pares.py:82–132`.
-- Domingo às 05:30: a saída das 06:00 fica fora, o turno permanece aberto e seu pagamento conhecido fica zero. Um dia completo de hoje ainda contribui para `ja_pago_conhecido`, embora continue marcado como não encerrado. `dia_e_pares.py:82–90,129; ajustes_semanais.py:66–85`.
-- A prova diária contém 62 divisões distintas de 600 s, todas dentro do teto individual, e exige a saída da tolerância com 602 s. A semanal contém 24 divisões e confere o excedente de 2 s. Um teste separado confere também o trecho autorizado de 2 s. `test_v3_lavratura_dia.py:129–139; test_v3_ajustes_semanais.py:45–62`. [nao verificado]
-
-**Placar**
-
-Os 13 defeitos constam como pegos no anexo, com testemunhas compatíveis com seus nomes. `x_5_placar.txt:5–17` (anexo).
-
-- x1, x4, x5 e x12: fronteiras e precisão. `test_v3_lavratura_dia.py:129–139; test_v3_ajustes_semanais.py:39–57`.
-- x2, x3, x10 e x11: excedente, laço, pendência e noite. `test_v3_ajustes_semanais.py:39–62,127–128`.
-- x6, x7, x9, x13 e x14: composição, saldo, valores limpos, HE pendente e almoço. `test_v3_lavratura_dia.py:63–119`.
-
-Código literal dos mutantes, execução e motivo exato de cada falha [nao verificado]. Os quatro bloqueios acima escapam às testemunhas apresentadas.
-
-**Fila**
-
-1. Fatia 7, comparações próprias da composição noturna. `noturno.py:73,107`.
-2. Fatia 8, cortes, cotas e pendência próprios. `he_diaria.py:28,45,50,130,132,143,152`.
-3. Achado 2 confirmado: uma causa suplementar indevida ou a perda da causa do turno aberto escaparia à conferência. Substituir a linha 156 por `self.assertEqual(sem.causa, None if fechado else f'{dom}: dia não encerrado, {dom}: {conta(r,c[dom],dom)[dom].nao_decide}')`. `test_v3_ajustes_semanais.py:156`.
-4. Sumiu a exigência da causa `previsto mais 4h excedido`. `test_v3_lavratura_dia.py:146`.
-5. Gabarito do feriado mudou de `extra=None` para 540. A origem da divergência anterior permanece [nao verificado]. `test_v3_lavratura_dia.py:93`.
-6. Pendência indeterminada pode passar pelo `or 0` como zero. `lavratura_dia.py:88`.
-7. Três linhas longas apontadas pelo construtor. `test_v3_lavratura_dia.py:34,93,146`.
-
-**Teto e Proibido**
-
-Pelo x_2 raspado, produto 5+6+2 = **13/13**, testes 22+14 = **36/36**. O x_1 não apresenta alteração nos arquivos proibidos ou abertura das fatias seguintes. Conferência pelo hash, igualdade do dinheiro e repetição da bateria sobre a main atual [nao verificado]. [nao verificado]
-
-_3046 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3047 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
