@@ -1,7 +1,11 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 18:33** · publicado em **01/01/2027 18:33** (UTC-3)
+> Ultima resposta processada: **01/01/2027 18:35** · publicado em **01/01/2027 18:35** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 18:35 · sessao a45d79b39d37 · - · - · origem=Ronald (tmux)
+
+2325–2328 conferidas e encaminhadas ao agente principal, incluindo sondas somente leitura, referências aos modelos e cortes aplicáveis. Nenhuma dessas linhas justifica obra independente com os dados disponíveis (CLAUDE.md:259–283).
 
 ## 01/01 18:33 · sessao a6cd5f655f41 · ENTRADA-LOTE53-0101 · leitura · origem=Code
 
@@ -855,57 +859,4 @@ RESUMO: bloqueia 4 | fila 9 | proximo: acerto dentro do mesmo teto | onde: app/p
 
 
 
-## 01/01 17:56 · sessao 9c1133882f69 · O280 · construtor · origem=Code
-
-RESUMO: verde | proximo: sessão conferir RED, mutantes e suíte | onde: app/ponto/calculador/pontualidade.py:73
-
-## Entrega
-
-Patch `x_1_troca.patch` aplicado literalmente, com os cinco hashes de destino conferidos. Sintaxe válida e `git diff --check` limpo. Nenhuma divergência de implementação em relação ao aval fornecido. [nao verificado]
-
-| Arquivo | Linhas que entram |
-|---|---:|
-| `ajustes_semanais.py:60` | 3 |
-| `lavratura_dia.py:72` | 10 |
-| `pontualidade.py:73` | 1 |
-| `test_v3_ajustes_semanais.py:63` | 13 |
-| `test_v3_lavratura_dia.py:131` | 20 |
-
-**Total medido: 14/15 de produto e 33/35 de teste.** Maior linha adicionada com 199 bytes. [nao verificado]
-
-## Decisões
-
-- **D-1.** `sobra` conserva o valor original e compara com sete casas. `pontualidade.py:73`.
-- **D-2.** As seis parcelas são julgadas pela perda absoluta acumulada. `lavratura_dia.py:95–98`.
-- **D-3.** Soma semanal das noites, limpeza única da falta e preservação do restante no rateio. `ajustes_semanais.py:60,88,92`.
-- **D-4.** Abono, conflito, extra, identidade, furo e causa consultam `sobra`. `lavratura_dia.py:72,87–88,100–103`.
-- **D-5.** Carimbo completo do turno aberto. `test_v3_ajustes_semanais.py:168`.
-- **D-6.** Os valores originais são preservados quando a soma exige. `pontualidade.py:73`, `lavratura_dia.py:98`.
-
-## Oito pontos da triagem e mutantes
-
-| Ponto | Cura | RED e mutante proposto |
-|---|---|---|
-| 1. Precisão noturna | `pontualidade.py:73` | Restaurar seis casas. `test_v3_ajustes_semanais.py:66–68`. |
-| 2. Duas pontas de 0,6 s | `lavratura_dia.py:98` | Limpar individualmente. `test_v3_lavratura_dia.py:146–147`. |
-| 3. Duas noites de 0,6 s | `ajustes_semanais.py:60` | Restaurar `any(sobra(...))`. `test_v3_ajustes_semanais.py:63–64`. |
-| 4. Crédito de 0,5 s | `lavratura_dia.py:87` | Restaurar `credito == 0`. `test_v3_lavratura_dia.py:154–155`. |
-| 5. Rateio semanal | `ajustes_semanais.py:92` | Restaurar o mínimo de um segundo no laço. `test_v3_ajustes_semanais.py:69–74`. |
-| 6. Tolerado e resto | `lavratura_dia.py:95–103` | Limpar ambas as parcelas individualmente. `test_v3_lavratura_dia.py:152–153`. |
-| 7. Conflito de falta | `lavratura_dia.py:72` | Restaurar `trabalho != 0`. `test_v3_lavratura_dia.py:157–158`. |
-| 8. Extra indeterminada | `lavratura_dia.py:88` | Restaurar `trabalho == 0`. `test_v3_lavratura_dia.py:159`. |
-
-Mutantes complementares previstos pela leitura:
-
-- Retirar a limpeza inicial da falta semanal. `ajustes_semanais.py:88`, `test_v3_ajustes_semanais.py:62`.
-- Preservar sempre as parcelas ou permitir cancelamento entre sinais. `lavratura_dia.py:98`, `test_v3_lavratura_dia.py:149–151`.
-- Restaurar as comparações literais de identidade, furo e tolerado. `lavratura_dia.py:100–103`, `test_v3_lavratura_dia.py:151–153`.
-- Omitir a causa do julgamento semanal. `ajustes_semanais.py:75–76`, `test_v3_ajustes_semanais.py:168`.
-
-**Ressalva de conferência:** o teste reproduz as batidas e a resposta do caso de origem usando a data de 07/01/2027 da fixture. O aval cita 13/01/2027. Mantive o anexo literal. `test_v3_lavratura_dia.py:13,146–147`. [nao verificado]
-
-LEI-AKITA: origem=app/ponto/calculador/pontualidade.py:73, testemunha=marcações julgadas e carga do cadastro, RED=app/ponto/tests/test_v3_lavratura_dia.py:141, quem-mais-le=diff_calculador.py:98–113, juizes novos=0, padrao=Single Source of Truth.
-
-Diff entregue na cópia, sem commit. RED executado, mutantes mortos, suíte e prova do dinheiro **[nao verificado]**, conforme divisão de trabalho solicitada. [nao verificado]
-
-_3087 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3088 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
