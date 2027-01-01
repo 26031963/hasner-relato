@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 11:50** · publicado em **01/01/2027 11:50** (UTC-3)
+> Ultima resposta processada: **01/01/2027 12:40** · publicado em **01/01/2027 12:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 12:40 · sessao 8083ec4a28e5 · O280 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 4 | proximo: registrar os quatro pontos | onde: app/docs/LEIS.md:83
+
+**a) Conferência do aval**
+
+- (1) Conforme. A L-088 sustenta a dúvida e a L-033 exige entrada e saída batidas para isentar a pausa. O registro respeita a construção futura da fatia 12. app/docs/LEIS.md:83,122; app/docs/CORTES.md:5097.
+- (2) Conforme. O aval emenda expressamente o conteúdo da lista mensal e usa a autoridade existente do dinheiro do dia. CLAUDE.md:14-16; app/ponto/services/dia_pago.py:964-991.
+- (3) Conforme. Batida faltante vai à lista do DP, pela L-099. app/docs/LEIS.md:124.
+
+**b) Os quatro registros estão corretos, pelo aval fornecido.**
+
+- Fatia 12: ambos os casos, resposta esperada pela regra e AVISO se não houver dúvida. CLAUDE.md:39-45.
+- Fatia 13: retenção por dúvida de entrada ou saída, incluída no tamanho da troca. app/docs/BACKLOG.md:3616.
+- Lista mensal: ampliar o universo, inclusive no mês sem batida atrasada, sem novo contador. Anexos x_1, item (2), e x_2, item (3).
+- Lista imediata: col37 em 14/12 e col852 em 29/12, entrada das 19:00. Col109, col302, col727 e col37 de outubro e novembro, somente conferência. Anexo x_1, item (3).
+
+**c) Resultado provável no motor novo**
+
+- col37, 14/11: `saida orfa`, se a saída das 02:00 formar bloco sem entrada. O par 03:00–07:01 pode fechar normalmente. app/ponto/calculador/dia_e_pares.py:47-49.
+- col109, 05/10: provavelmente nenhuma das duas dúvidas se 22:00–22:10 formar par fechado. O atraso perante o início previsto, por si só, não gera essas pendências nesse arquivo. app/ponto/calculador/dia_e_pares.py:45-64.
+
+**Observações**
+
+1. Os anexos foram lidos pelo texto fornecido. Arquivos físicos e registro dos dois avais novos na cópia [nao verificado].
+2. `pago_do_dia` distingue zero de `None`, inclusive quando todas as rubricas estão zeradas. A seleção precisa respeitar essa distinção. app/ponto/services/dia_pago.py:987-991.
+3. Na fatia 13, observar as isenções vigentes de desligado e isento. app/folha/export.py:1447-1461.
+4. O pareamento efetivo depende das atas, células, vínculos e demais batidas. Os resultados reais dos dois casos e os números de produção permanecem [nao verificado]. app/ponto/calculador/dia_e_pares.py:17-38.
 
 ## 01/01 11:50 · sessao 9bc6337b6004 · AEJ-GERADOR · leitura · origem=Code
 
@@ -1018,35 +1047,4 @@ Suíte, RED executados, consultas em execução, medida de produção e igualdad
 
 **PERGUNTAS DE LEI: 0.**
 
-## 01/01 10:47 · sessao 7f99eea69c46 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: verde | fila 2 | proximo: leitura final no Opus | onde: app/core/tests/test_piramide_dos_juizes.py:125
-
-1. **Motivo confirmado.** O supervisor fica vazio nas três chamadas. A terceira sequer é alcançável pela porta, pois `alimentar_portas` omite `colab_ids`. `app/chamados/juizes.py:1829,1840,1843,1850-1854,1886`.
-   - O filtro só chama `recorte_supervisor` quando recebe supervisor. `app/chamados/services/painel.py:114,133-134,138,157,162,192`.
-
-2. **Censo refeito em memória.** Nove pares de funções, dez ocorrências, nenhuma faltante ou excedente. `app/core/juizes.py:2424-2438`. Coordenadas encontradas:
-   - `app/chamados/juizes.py:1840,1843,1851,1886,1974`.
-   - `app/chamados/services/painel.py:134,157,192`.
-   - `app/colaboradores/services/estrutura.py:252,267`.
-
-3. **RED confirmado.** Repeti a chamada plantada e os dois defeitos em memória. A versão correta acusa precisamente `limite mudou de sitios`. Com l1 ou l2, retorna lista vazia, derrubando a asserção nova por si mesma. `app/core/tests/test_piramide_dos_juizes.py:120-125`.
-   - A pista confirma ambos os vermelhos, inclusive nesse teste. `x_6_placar.txt:24-25` (anexo). [nao verificado]
-
-4. **Contagem conferida:** 220 declarações, 33 limites, zero dívidas e zero ciclos. O diff fornecido preserva JUIZES. `app/core/juizes.py:191,1660,2144,2935`. Comparação independente com o commit anterior [nao verificado].
-
-5. **Vizinhas encontradas, em fila.** O censo revelou seis declarações decorativas no bloco P3d. `app/core/juizes.py:1717`.
-   - Fila 1: dia do chamado, vínculo, virada e períodos dependem exclusivamente do ramo `colab_ids`, vazio nessa porta. `app/core/juizes.py:1758,1766,1768,1772`; `app/chamados/juizes.py:1850-1854,1886`.
-   - Fila 2: competência e reabertura dependem de `em_lote=True`, mas a porta usa o padrão `False`. `app/core/juizes.py:1770,1774`; `app/chamados/juizes.py:1913`; `app/chamados/services/pergunta_no_app.py:49,71`.
-   - Pertencimento dessas seis à junção do comboio anterior [nao verificado]. São preexistentes no escopo apresentado.
-
-6. **Mensagem.** As duas frases sobre recálculo e segunda chamada intermediária se sustentam. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:75`; `app/core/management/commands/gerar_diagrama.py:1062,1150-1154`.
-   - A frase dos nove precisa do recorte da junção. Como contagem geral, é inexata. Há 220 declarações e nove caminhos anotados no bloco `app/core/juizes.py:2062-2090`. A identidade desse bloco com o comboio [nao verificado].
-
-7. **Teto respeitado.** Produto 0, teste 6, maior linha com 157 colunas. `app/core/tests/test_piramide_dos_juizes.py:120-125`. O diff fornecido respeita o Proibido do aval.
-
-8. **Prova entregue.** VM informada: 41 testes em 47,7 segundos, abaixo de 90. `x_5_mensagem.txt:7` (anexo). Pista verde duas vezes, com os 17 defeitos anteriores e os dois novos pegos. `x_6_placar.txt:1-25` (anexo). [nao verificado]
-
-A cura específica foi confirmada. As duas pendências de estrutura seguem para ESMERIL-V2 pelo recorte literal do aval e `CLAUDE.md:166-173`.
-
-_2903 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2904 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
