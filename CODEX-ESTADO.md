@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 06:09** · publicado em **01/01/2027 06:09** (UTC-3)
+> Ultima resposta processada: **01/01/2027 06:09** · publicado em **01/01/2027 06:10** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 06:09 · sessao e1197cb62f7a · - · - · origem=Ronald (tmux)
+
+GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO segue aberto. A obra-mãe pousou em 25/12 e o saldo ficou fora das fatias posteriores. BACKLOG.md:3066,3070; CORTES.md:2095,2169. [nao verificado]
+
+| Item | Saída | Evidência |
+|---|---|---|
+| F1 | FATIA DE GESTAO-DE-CAMPO | 226 ocorrências em 120 dias, 24/12. Correção seguida de validação gera dois registros classificados como atos. `chamados/services/acoes_disputa.py:524,533`; `core/atos_de_gestao.py:357–362`. |
+| F2 | FATIA DE GESTAO-DE-CAMPO | Cerca de 80 atos de “trabalhou”, 24/12. Classificação omite veredito, encerramento, arquivo e perfil; setor já contemplado. `ponto/services/veredito_celula.py:723`; `chamados/views_disputa_admin.py:80`; `chamados/views_arquivar.py:43`; `core/credenciais.py:230`; `core/atos_de_gestao.py:416,447`. |
+| F4 | FECHAR | [nao medido]. Rótulo vem do cadastro. `core/atos_de_gestao.py:128–137`; `ponto/catalogo/ausencias.py:249–251`. |
+| F5 | FECHAR | 15 frases antigas, 24/12. Nome depende do objeto sobrevivente. Ausência de fonte não permite preencher nome. `core/atos_de_gestao.py:64–65,460–461,483–501`. |
+| F6 | FECHAR | [nao medido]. Consulta usa papel atual ou ligação registrada. `core/atos_de_gestao.py:679–684`; `api/login_helpers.py:95–104`. |
+| F8 | FECHAR | [nao medido]. Histórico usa primeiro instante do clique agrupado, última atividade usa máximo bruto. `core/atos_de_gestao.py:607–622,734–744`. |
+| N1 | JA FAZ | Uma linha em 120 dias, 24/12. Comando agora grava evento com antes/depois. Falha residual da trilha [nao verificado]. `ponto/management/commands/curar_ausencia_sem_fim.py:50–66`; `core/observ.py:94–99,152`. |
+
+F1 e F2 juntos numa eventual fatia da lista de atos, uma volta proposta, somente leitura de trilhas. CORTES.md:1942–1943 exige catálogo único. CORTES.md:4876 mantém atos sem frase contabilizados na Central. A dispensa original expirou em 26/12 às 18:58, conforme CORTES.md:1946. Cruzamento com obra guardada [nao verificado] se restrito a `core/atos_de_gestao.py` e `core/tests/test_painel_campo.py`. N1, se exigir atomicidade adicional, toca `ponto/services/ausencia.py:2033–2048`.
+
+## 01/01 06:09 · sessao 6b6738a87885 · - · - · origem=Ronald (tmux)
+
+SALDOS-C61-GAVETA-DO-GPS continua aberto após a leitura de 30/12, condicionado ao clique de Ronald ([BACKLOG.md:3028](/home/ronald/codex_ws/acee89c9431ea36106a5c653d0baec93a482f725/app/docs/BACKLOG.md:3028)). O resultado do clique é [nao verificado].
+
+| Item | Saída | Evidência e medida |
+|---|---|---|
+| 1. Frase | FECHAR | Aviso da gestão em `resolver_caso.py:459`, `_resolver_pessoa.html:135`. O texto digitado pelo gestor chega ao celular por `fio.py:1288-1308`. Envio literal automático [nao verificado]. |
+| 2. Mapa | FECHAR | Recriação confirmada em `geo-colab-map.js:124`; [nao medido], contar renderizações e latência por seleção. Cruza a gaveta guardada (`CORTES.md:4851,5066`). |
+| 3. Filtro triplicado | FECHAR | `acoes_chamado.py:322-326,346-349`, `resolver_caso.py:435-438`. [nao medido], comparar conjuntos retornados. |
+| 4. Postos homônimos | FECHAR | `_resolver_pessoa.html:78` compara nomes; [nao medido], confrontar endereço e coordenadas do contexto histórico com o cadastro atual (`geofence.py:385-401`). |
+| 5. Aceite sem batida | LISTA AO DP | `fio.py:1031-1041` guarda somente a Resolver, `acoes_chamado.py:241-303` não guarda. Três chamados sem batida registrados em 30/12 (`CORTES.md:4306`); aceitações efetivas [nao medido]. |
+
+O corte `GAVETA-GPS-SOBE-3012-2158` exige clique posterior nas duas cascas, sem prazo determinado (`CORTES.md:4417`). A última volta da obra-mãe foi autorizada em `CORTES.md:4306`. Novo teto [nao verificado]. Qualquer nova cura espera o clique, com a pergunta **Você conferiu a gaveta nas duas cascas e libera a cura dos saldos comprovados?**
 
 ## 01/01 06:09 · sessao 5789305f2aa8 · - · - · origem=Ronald (tmux)
 
@@ -1257,133 +1287,4 @@ RESUMO: bloqueia 8 | fila 1 | proximo: corrigir e plantar os oito defeitos | ond
 
 **Fila 1:** nome inexistente não apontado pelo modelo conserva a pessoa anterior, com o prefixo previsto no item (6). `app/docs/CORTES.md:4734`.
 
-## 01/01 02:59 · sessao 33931881f368 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 6 | proximo: guardar com AVISO | onde: app/core/management/commands/gerar_diagrama.py:1062
-
-**1. A linha.** Idêntica, letra por letra, à saída B do laudo. `gerar_diagrama.py:1062`, `x_4_laudo_do_laco.md:35` (anexo).
-
-**2. Bloqueio — chamada intermediária nova fica calada.** Refiz a comparação sobre três limites reais do registro:
-
-- `pode_executar_csf → dia_da_pergunta_trancado`: segunda chamada a `sem_veredito_entre`, inclusive sem `ignorar_tranca=True`. `app/core/juizes.py:2285`, `app/ponto/supra_juiz.py:759`.
-- `ChamadoColaborador.abrir → pode_agir_chamado`: segunda chamada intermediária a `reabrir`. `app/core/juizes.py:2297`, `app/chamados/models.py:1122`.
-- `turno_aberto_de → vao_da_jornada`: segunda chamada intermediária a `_turno_aberto_puro`. `app/core/juizes.py:2889`, `app/ponto/turnos.py:2389`.
-
-Nos três casos, a contagem intermediária passa de 1 para 2. A comparação antiga acusa. A nova conserva as mesmas pontas. Nenhum outro par acusa, pois ambas as funções da chamada são auxiliares. Era exatamente a perda prevista pelo laudo. `gerar_diagrama.py:945-983,1062`, `x_4_laudo_do_laco.md:40`.
-
-**3. Listas vazias.** Zero dos 32 limites. Todos conservam entrada e saída. Vazio contra vazio passaria na comparação de sítios, caso existisse. `app/core/juizes.py:2144-2917`, `gerar_diagrama.py:1062`.
-
-**4. Nomes.** Sem casamento parcial entre nomes válidos. Os separadores completos delimitam origem e destino. `gerar_diagrama.py:1062`.
-
-**5. Teste novo.** RED pelo motivo certo. A divisão altera os sítios intermediários que a comparação antiga exigia iguais. Nenhum dos três casos passa necessariamente. `test_piramide_dos_juizes.py:65-78`, `x_6_placar.txt:22` (anexo). [nao verificado]
-
-**Placar.** Os 17 defeitos anteriores e os dois adicionais têm testes que os pegam. `x_6_placar.txt:3-23` (anexo). [nao verificado]
-
-**Teto.** Uma linha substituída e 15 linhas de teste acrescentadas, conforme autorizado. `x_1_volta.patch:5-18` (anexo). [nao verificado]
-
-**6. Mensagem — fila 1.** Continua correta quanto ao par alterado. Mostra os sítios atuais, sem identificar qual ponta mudou. `gerar_diagrama.py:1072-1076`.
-
-**7. Proibidos.**
-
-- Nenhum lugar consertado no patch. `x_1_volta.patch:1-14`.
-- Nenhuma linha do registro alterada no patch. `x_1_volta.patch:1-14`.
-- P4 fechada pelo aval, sem abertura no patch. `app/docs/CORTES.md:4712`.
-- Conferência independente do diff completo contra a base [nao verificado].
-
-**Demais itens da fila.**
-
-- Fila 2. Teste aceita qualquer alarme nos dois casos positivos, sem exigir o par esperado. `test_piramide_dos_juizes.py:78`. [nao verificado]
-- Fila 3. Ordem interna de chamadas continua invisível. ESMERIL-V2. `test_piramide_dos_juizes.py:66`.
-- Fila 4. Dividir a última função e deslocar a chamada ao juiz ainda acusa nos 32/32 limites. `app/core/juizes.py:2144-2917`.
-- Fila 5. Dividir a origem e deslocar sua chamada também acusa nos 32/32. `gerar_diagrama.py:1062`.
-- Fila 6. Linha literal tem 217 colunas. Regra de 200 citada pelo construtor [nao verificado]. `x_3_construtor.md:7`.
-
-## 01/01 02:55 · sessao 1498f2fbc977 · O280 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED, mutantes e suíte | onde: app/ponto/calculador/lavratura_dia.py:57
-
-### Entrega
-
-- **U-1:** excedentes conhecidos de 40 e 60 minutos passam a constar na causa da identidade. `app/ponto/calculador/lavratura_dia.py:95`
-- **U-2:** trabalho financeiro indeterminado permanece em dúvida quando a pausa devida é positiva. `app/ponto/calculador/lavratura_dia.py:57`
-- **U-3:** folga trabalhada conserva a pontualidade julgada. `app/ponto/calculador/lavratura_dia.py:82`
-- **U-4:** quatro casos novos na tabela existente, com os gabaritos anteriores preservados por comparação estática. `app/ponto/tests/test_v3_lavratura_dia.py:67`
-
-### Contas refeitas à mão
-
-| Caso | Conta em minutos | Gabarito |
-|---|---|---|
-| HE recusada | 240 + 280 = 520; 520 − 480 = 40 | Extra e descoberto zero, causa de 40. `test_v3_lavratura_dia.py:75` |
-| Pausa indenizável | 9 × 60 = 540; 540 − 480 − 60 = 0 | Extra zero, devolução 60, causa de 60. `test_v3_lavratura_dia.py:76` |
-| Folga incerta | 240 + 300 = 540; previsto zero | Atraso, antecipada e extra em dúvida. `test_v3_lavratura_dia.py:81` |
-| Justificativa aprovada | 7 × 60 = 420; realizado 420 − 60 = 360 | Trabalho conhecido 420; trabalho financeiro, abono e descoberto em dúvida. `test_v3_lavratura_dia.py:83` |
-
-### Teto
-
-Resultado de `git diff --numstat 450bfc0e95b13c34cb177c90cb35ad75b7627a43`.
-
-| Categoria | Total | Teto |
-|---|---:|---:|
-| Produto | 200 | 200 |
-| Teste | 189 | 189 | [nao verificado]
-
-A volta troca seis linhas de produto e 24 de teste, com saldo zero em ambos. Os dois arquivos modificados são `lavratura_dia.py:1` e `test_v3_lavratura_dia.py:1`. Todos os três acertos couberam. [nao verificado]
-
-### Conferências deslocadas
-
-- Identidade, extra, crédito, realizado, falta descoberta, intrajornada e causas passaram para as colunas `detalhes` e `causas`. `test_v3_lavratura_dia.py:99`
-- B11 consolidado com 470 trabalhados, dez tolerados, extra e crédito zero. `test_v3_lavratura_dia.py:72`
-- Os gabaritos das duas igualdades de B12–B17 foram reunidos. `test_v3_lavratura_dia.py:130`
-
-### Três defeitos para plantar
-
-**1. U-1 — apagar estas duas linhas** em `lavratura_dia.py:96`.
-
-```python
-if None not in (residuo, extra, atraso, antecipada) and residuo < tolerado:
-    causas.append(f'identidade do previsto não fecha: {tolerado-residuo:g} min excedentes após HE e tolerância')
-```
-
-RED esperado nos subtestes `S1 recusada` e `S1 B15 F7`, pela ausência das causas de 40 e 60 minutos. `test_v3_lavratura_dia.py:75` [nao verificado]
-
-**2. U-2 — trocar** `lavratura_dia.py:57`.
-
-```python
-if trabalho is None and p and n and intra and intra.devido == 0 and n.nao_decide.get('trabalho_min') == ('pausa sem julgamento',):
-    trabalho = p.trabalho if p.causa in (None, 'ausência integral', 'folga sem previsto') else None
-```
-
-Por
-
-```python
-if trabalho is None and p and p.causa in (None, 'ausência integral', 'folga sem previsto'):
-    trabalho = p.trabalho
-```
-
-RED esperado no subteste `S6`, por publicar trabalho 420 e abono 60. `test_v3_lavratura_dia.py:83` [nao verificado]
-
-**3. U-3 — trocar** `lavratura_dia.py:82`.
-
-```python
-atraso, antecipada = (0, 0) if decidido and not (c.trabalha is False and p) else (p.atraso, p.antecipada) if p else (None, None)
-```
-
-Por
-
-```python
-atraso, antecipada = (0, 0) if decidido else (p.atraso, p.antecipada) if p else (None, None)
-```
-
-RED esperado no subteste `folga incerta`, por publicar zero nas duas pontas. `test_v3_lavratura_dia.py:81` [nao verificado]
-
-### Prova pendente
-
-Sintaxe Python e `git diff --check` conferidos. Os testes foram escritos antes da cura. RED executado, mutantes, lint, suíte, consultas e igualdade efetiva do dinheiro seguem [nao verificado]. [nao verificado]
-
-Houve uma consulta adicional à assinatura do cenário e ao B15 da fatia 7 para reproduzir sua entrada. `test_v3_noturno_dos_julgados.py:26`, `test_v3_noturno_dos_julgados.py:101`.
-
-Diff entregue na cópia, sem commit. [nao verificado]
-
-**PERGUNTAS DE LEI: 0.**
-
-_2775 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2777 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
