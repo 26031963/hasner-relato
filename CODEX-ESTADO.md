@@ -1,7 +1,92 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 14:24** · publicado em **01/01/2027 14:23** (UTC-3)
+> Ultima resposta processada: **01/01/2027 14:27** · publicado em **01/01/2027 14:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 14:27 · sessao 9998ecd1b7ae · ENTRADA-LOTE32-0101 · leitura · origem=Code
+
+RESUMO: achado | proximo: nenhuma | onde: app/docs/BACKLOG.md:1045
+
+O anexo transcrito contém as 14 linhas, mas nenhuma medição de produção das competências solicitadas. Os arquivos de logs e os metadados Git também não estavam disponíveis nesta cópia. [nao verificado]
+
+## Regra comum e medição
+
+- A dona dos achados D3 é **O261-E-CELULA-20-UM-DONO**, BACKLOG:1045. Dentro deste lote, 1158 concentra a cura da impressão. A 1095 já foi destinada à E2 em 01/01. `app/docs/ADR/0002-celula-e-o-dia.md:16-19`.
+- A entrada exige impacto medido pela função real. Menos de dez pessoas, sem dinheiro exportado errado, resulta em lista ou aviso. `CLAUDE.md:264-278`.
+- O horizonte é para frente, com backfill único no fim. Pauta DP para diferença exportada. Alterações de escala, vínculo, motor v2, gravado exportado ou migration exigem `!`. `app/docs/CORTES.md:869`, `app/docs/LEIS.md:127,147`, `CLAUDE.md:193-195`.
+- **Base das sondas**, não executadas. Para cada empresa `e` e `(m,a)` em `[(12,2026),(1,2027)]`, `i,f=janela_fechamento(m,a,e)`. `C=CelulaDia.objects.filter(colaborador__empresa=e,data__range=(i,f),data__lt=timezone.localdate())`. `J=C.filter(julgada_em__isnull=False).exclude(veredito_via='admin')`. `P=PerguntaDisputa.objects.filter(colaborador__empresa=e,data_evento__range=(i,f))`. Contar pares distintos `(colaborador_id,data)` ou `(colaborador_id,data_evento)` e seus colaboradores distintos. `app/ponto/janelas.py:66`, `app/escala/models.py:1978-2085,2133`, `app/chamados/models.py:3038-3079`.
+- Para provar dano e custo D3, comparar julgamento normal e forçado, ambos `apply_=False`, pela função `julgar_celula`, contando `julgadas`, `pulados` e divergência entre `cods` e `protestos`. A comparação de atas completas exige ensaio em sombra. `app/ponto/services/cartorio.py:1778-1782,2423-2542`.
+
+## Impressão digital
+
+**1158 — Trabalha e portas do DNA.** Ainda vivo parcialmente. Regeneração e reversão já acordam o juiz. `recalculo=False` continua sem julgamento imediato genérico. Caso de teste 20/10, 08h–18h, três batidas, trabalho convertido em folga: impressão igual, deveria mudar. Em 23/10 a classe de ordem da regeneração afetou 235 dias, 77 pessoas e 147 lavras antecipadas. Sonda `J.filter(regenerada_em__gt=F('julgada_em'))`, seguida da comparação real acima. Alcance atual [nao medido]. `app/ponto/portas/celula.py:402-407,560-580,1590-1621`, `app/ponto/tests/test_d3_impressao_cobre_insumos.py:172-178`, `app/ponto/tests/test_ordem_regen_julga_antes_do_dinheiro.py:4-24,108-116`.
+
+**1159 — Vínculo.** Perder cobertura já muda o veto. Trocar escala mantendo cobertura ainda deixa a impressão igual. Fixture de 20/10, troca de 08h–18h para 14h–22h. O DNA passado continua soberano pela L-020. O lote 14 já fechou a lacuna de vigência sem dano medido. Sonda, para `x in J`, comparar `(x.dna or {}).get('tipo_escala_id')` com `vinculo_do_dia_carregado(x.colaborador_id,x.data).tipo_escala_id`, considerando apenas vínculo existente e verificando a trilha da alteração. A restauração sem geradora cruza O280 em `app/colaboradores/services/vinculo.py:1147-1160`. [nao medido]. `app/ponto/tests/test_d3_impressao_cobre_insumos.py:180-196`, `app/escala/alimentacao.py:309`, `app/docs/BACKLOG.md:1729,3597`.
+
+**1160 — Feriado.** Continua fora da impressão. Inclusão e exclusão já regeneram futuras, mas o passado permanece descoberto. Fixture 20/10, inclusão de um feriado às 15h do relógio de teste de 23/10, hash igual quando deveria mudar. Sonda `J.filter(trabalha=True)` e, por dia, `x.data in feriados_do_colab(x.colaborador,x.data,x.data)` com a geradora vigente julgando `feriado_vira_folga(x.data)`. Conferir exclusões pela trilha de `Feriado`. [nao medido]. O corte FERIADOS-2027 de 31/12 autorizou apenas os nove nacionais, com os demais em lista. `app/core/signals.py:19-48`, `app/ponto/services/cadastro_futuro.py:70-91`, `app/ponto/tests/test_d3_impressao_cobre_insumos.py:206-214,344-350`, `app/docs/CORTES.md:4797`.
+
+**1161 — CCT.** A dona específica é CADASTRO-DE-CCT-SEM-CARTORIO, BACKLOG:1854. Em 19/10, quatro convenções novas, três desativadas, empresa 2 com 396 colaboradores sob uma régua e 28 sob outra. A trilha de cadastro já existe no código atual. A invalidacão continua pendente. Fixture troca tolerância de 5 para 10 minutos e mantém o hash. Sonda `DiaPago.objects.filter(ano=a,mes=m,tipo='dia',versao='motor').exclude(versao_motor='')`, comparar `versao_motor` com `apurar_por_fatia(...).regua_por_dia[data]` pela alimentação real do fechamento. O carimbo cobre quatro atributos e não mede a tolerância. Cruza O280 em `app/ponto/calculador/pontualidade.py:148`. **Ronald, a troca de CCT em competência aberta deve invalidar a lavra anterior?** O corte decisório completo em CORTES [nao verificado]. `app/core/services/aplicacao_convencao.py:88-157`, `app/core/regua_cct.py:463-485`, `app/ponto/services/fechamento.py:1007-1019`, `app/docs/CORTES.md:4640`.
+
+**1162 — Isenção.** Hash já corrigido pelo ISENTO-H10. Evento ainda vermelho. Fixture 20/10, flag alterada em 23/10 às 15h: zero chamadas imediatas, esperado pelo menos uma. Sonda `J.filter(Exists(LogAuditoria.objects.filter(modelo='Colaborador',acao='editar',objeto_id=OuterRef('colaborador_id'),valor_depois__has_key='isento_ponto',criado_em__gt=OuterRef('julgada_em'))))`. Conferir a ata atual e eventual dano. [nao medido]. `app/ponto/services/cartorio.py:581-582`, `app/chamados/signals.py:305-316`, `app/core/models.py:349-379`, `app/docs/ADR/0002-celula-e-o-dia.md:60-64`.
+
+**1163 — Justificativa.** Evento existe, porém hash igual pode pular o dia. Fixture 20/10, marco das 13h: um marco faltante deveria passar a dispensado após aprovação. A porta avulsa em entregue já força julgamento. Sonda `J.filter(trabalha=True,ata__n_missing__gt=0).filter(Exists(Justificativa.objects.filter(colaborador_id=OuterRef('colaborador_id'),data_turno=OuterRef('data'),status='aprovada',batida_gerada__isnull=True,aprovada_em__gt=OuterRef('julgada_em'))))`. Conferir as demais consequências da aprovação antes de atribuir causa. [nao medido]. `app/ponto/models.py:140-184`, `app/ponto/services/cartorio.py:883-892,1668-1689`, `app/ponto/services/justificativa.py:344-355`, `app/ponto/tests/test_d3_impressao_cobre_insumos.py:248-256`.
+
+**1164 — Batida da véspera.** RED ainda declarado. Em 19/10 às 23h, esperava-se uma chamada para 20/10. Hoje o juiz de pareamento já acrescenta dias atingidos, mas sobra a hipótese de D não estar nessa seleção. Sonda, para `x in J`, `Batida.objects.filter(colaborador_id=x.colaborador_id,timestamp__date=x.data-timedelta(days=1)).filter(Q(criado_em__gt=x.julgada_em)|Q(retratada_em__gt=x.julgada_em)).exists()`. Validar pelo juiz real. [nao medido]. `app/ponto/models.py:27-84`, `app/ponto/signals.py:129-139`, `app/ponto/turnos.py:3389-3437`, `app/ponto/tests/test_d3_impressao_cobre_insumos.py:309-316`.
+
+**1165 — Edição humana.** Já faz desde O10-B, 06/11 às 13h20. Porta grava autor, motivo e DNA, e força lavra. Teste 03/11 19h–04/11 07h exige HE100=0 e folga trabalhada=0 após correção. Sonda de uso `C.filter(origem='editada',editada_em__isnull=False,editada_por__isnull=False)`. [nao medido]. Cruza livro dos toques em `app/ponto/views.py:3744-3781`. `app/ponto/portas/celula.py:695-726,799-835`, `app/escala/tests/test_d3_guarda_da_linha_celula.py:75,197`, `app/ponto/tests/test_o10b_editar_dia_troca.py:173-207`.
+
+**Teto D3 proposto:** duas voltas para impressão e eventos, dentro da E2, condicionadas à medida. Zero voltas agora. CCT espera decisão. Nenhuma alteração de motor, cadastro, migration ou passado autorizado pela entrada. `CLAUDE.md:264-280`, `app/docs/BACKLOG.md:1045,1854`.
+
+## Sobras das leituras finais
+
+- **1074.** Os 37 sítios duvidosos eram parâmetros de origem incerta, nenhum com texto provado. Em 17/11 havia 78 datas garantidas e um caminho textual comprovado, já curado com `date.fromisoformat`. Não há consulta de banco que reconstrua esses argumentos Python. Sonda mínima é o censo estático dos 37, cujas listas estão indisponíveis. [nao medido]. Teto zero. `app/docs/RELATO-ARQUIVO.md:45070,45083`, `app/ponto/management/commands/censo_fase_12x36.py:413-420`.
+- **1075.** Já faz e o selo já explica a juíza. Teste de 17/11 às 15h, plantões 07h–19h, vínculo inativo devolvido para a virada: um `NO_OP`, zero novos vínculos. Sonda `C.filter(escala_geradora__ativa=False,escala_geradora__data_inicio=F('data'))`, com `Exists(EscalaColaborador.objects.filter(colaborador_id=OuterRef('colaborador_id'),ativa=True))` e confirmação da proposta pelo censo sem `--curar`. [nao medido]. Teto zero. O corte autoriza somente Ronald a executar a cura da 11/2026. `app/escala/tests/test_cura_de_fase_virada_data.py:259-283`, `app/escala/alimentacao.py:295-305`, `app/docs/CORTES.md:965`.
+- **1092.** Produto já correto, falta o caso sem célula. Em 19/10, marco 19h, o esperado para dia indefinido sem célula é zero retratações por essa causa. O dia indefinido entra na fila de âncora. Sonda `ChamadoColaborador.objects.filter(colaborador__empresa=e,modulo_origem__in=FURO_MODULES,status_local__in=OPEN)`, selecionar datas por `_cham_dts(ch)`, cruzar grade real `sem_ancora` com `not CelulaDia.objects.filter(colaborador_id=ch.colaborador_id,data=d).exists()`. [nao medido]. Corte ESMERIL de 29/12 soltou a leitura e reservou construção para nova palavra. **Ronald, acrescenta-se este caso ao ESMERIL em uma volta?** `app/ponto/management/commands/reconciliar_grade.py:138-148,281-282,360-388`, `app/ponto/tests/test_f1c4_3_reconciliar_grade_pergunta_ao_juiz.py:46-75`, `app/docs/CORTES.md:3751`.
+- **1108.** Absorvida pela saída existente PAUTA-09-TERCEIRO-LADO, pousada em 18/12. Ensaio 01/11: oito dias da 09 passaram de folga a trabalho sob força, gravado intacto. Em 17/12, a sonda geral da Pauta encontrou 435 colaboradores com diferença e 29 com diferença de HE, −39,40h. São universos distintos. Para 12/01, consultar `FechamentoMensal.objects.filter(mes=m,ano=a,colaborador__empresa=e)`, comparar `valores_do_gravado(c,m,a)` com `recalcular_fechamento_mes(m,a,colaborador_ids=[c.pk],somente_leitura=True,calcular_devido=True).get(c.pk)`. Contar dias da classe GRADE por `C.filter(ata__tipo_dia='folga')` cruzado com grade atual `tipo_dia='trabalho'` e folga de calendário de vínculo diferente do vigente. [nao medido]. Teto zero. `app/ponto/services/cartorio.py:231-251`, `app/ponto/precedencia.py:254-272`, `app/pautas/management/commands/pauta_pago_x_devido_exportada.py:97-145`, `app/docs/RELATO.md:15920,16525`.
+
+## O261-E-F2
+
+Pousos registrados em 01/11 e 05/11. Medida histórica de 01/11: 373 perguntas vivas carimbadas em 34.449, 461 autores sem carimbo e zero meio-estado no universo B de 444. São números da família, não dos defeitos restantes. `app/docs/RELATO-ARQUIVO.md:48112-48120,47875,55054`.
+
+- **1384(2).** Curado. Uma irmã C6 viva, zero carimbo e uma recusa registrada no teste de 15/09. Sonda `P.filter(pk__in=LogAuditoria.objects.filter(modelo='PerguntaDisputa',acao='irma_viva_na_ausencia',valor_depois__motivo='c6').values('objeto_id'))`. [nao medido]. `app/chamados/services/materializacao.py:1277-1300`, `app/chamados/tests/test_o261e_f2_fila.py:241-258`.
+- **1384(3).** Memória restaurada, PEP-REENTRADA pousada. Sobra a porta órfã sem trava explícita. MAPA-TRAVAS encerrou a entrada em 20/12, com DIFF 0/0 para f2,f3,f5,f6. Sonda de candidatos `P.filter(via_resolucao='sem_turno_aberto')`. Corrida histórica não é recuperável desse campo. [nao medido]. `app/chamados/models.py:3958-3973,5356`, `app/chamados/reconciliador.py:1979-2001,2089`, `app/docs/BACKLOG.md:2108,2242`.
+- **1384(4).** Vivo. Exemplo sintético, corte injetado 31/12 23h59, gravação em 01/01 00h01: pode carimbar o segundo instante. Sonda `P.filter(via_resolucao__in=['fantasma','sem_turno_aberto'])` e `P.filter(via_resolucao__in=PerguntaDisputa.VIAS_DE_IDENTIDADE)`. O relógio original não está persistido. [nao medido]. Uma volta proposta na RELOGIO-INJETADO, BACKLOG:1229. A referência CORTES:369 hoje aponta outra obra, corte integral [nao verificado]. `app/chamados/models.py:3879,4002,4162`, `app/chamados/reconciliador.py:1470-1480`, `app/docs/PROMPTS.md:1624`.
+- **1384(5),(8),(9).** Identidades já têm uma fonte. C6 antes e depois do carimbo avalia estados distintos, eliminá-lo perde o caso discriminante. Sonda de candidatos ao custo `P.filter(via_resolucao='sem_turno_aberto')`, sem medida de duplicação temporal. Comentário curado. Sem impacto demonstrado nem arquivo comum que exija alterar `app/core/juizes.py`. Teto zero. `app/chamados/models.py:3144,3809,3927`, `app/chamados/services/relavra_via.py:167`, `app/chamados/reconciliador.py:403-410`, `app/docs/RELATO-ARQUIVO.md:47888`.
+- **1385(1),(2),(b),(c),(d).** Em 15/10 às 07h55, fixture com `respondida_em=None`. A prosa ainda chama de resposta por validar. I20 agora cobra PK fora da cicatriz, alcance cobre a causa e, restauração e autor têm selos. Sondas `P.filter(respondida_em__isnull=True).exclude(resposta_colab='').exclude(pk__in=_I20_CICATRIZ)` e `P.filter(materializada_em__isnull=True,materializada_por__isnull=False)`. Para alcance, `censo_alcance(agora=instante,competencia=(m,a))`, pares `(r[1],r[2])` de `alcance_dias` com `r[5]=='e'`. [nao medido]. Teto zero. `app/chamados/tests/test_o261e_f2_ramo_e_i20.py:143-157,196-198,266-293`, `app/chamados/tests/test_o261e_f2_porta_carimbo.py:347-389,545-556`, `app/chamados/services/vigia_fio.py:524,629-635,707`.
+
+## Fecho
+
+| BACKLOG | Item | Saída | Motivo | Arquivo:linha |
+|---|---|---|---|---|
+| 1158 | Trabalha/DNA | FATIA DE O261-E | Impressão incompleta, medir antes | cartorio.py:504-518 |
+| 1159 | Vínculo | FATIA DE 1158 | Mesmo hash, preservar DNA congelado | test_d3_impressao_cobre_insumos.py:188 |
+| 1160 | Feriado | FATIA DE 1158 | Futuro corrigido, passado descoberto | cadastro_futuro.py:70 |
+| 1161 | CCT | ESPERA PALAVRA | Ronald decide invalidar ou avisar | app/docs/BACKLOG.md:1854 |
+| 1162 | Hash | JA FAZ | ISENTO-H10 pousado | cartorio.py:581 |
+| 1162 | Evento | FATIA DE 1158 | Falta acordar juiz | ponto/tests/test_d3_impressao_cobre_insumos.py:385 |
+| 1163 | Justificativa | FATIA DE 1158 | Evento acorda, impressão pode pular | cartorio.py:1668 |
+| 1164 | Véspera | FATIA DE 1158 | Seleção de dias pode omitir D | ponto/signals.py:129 |
+| 1165 | Edição | JA FAZ | Porta O10-B disponível | ponto/portas/celula.py:695 |
+| 1074 | F1 | FECHAR | Nenhum texto errado comprovado nos 37 | RELATO-ARQUIVO.md:45083 |
+| 1075 | F2/R5 | JA FAZ | Selo explica autoridade da juíza | test_cura_de_fase_virada_data.py:259 |
+| 1092 | F5 | ESPERA PALAVRA | Teste destinado ao ESMERIL | CORTES.md:3751 | [nao verificado]
+| 1108 | Pauta | LISTA AO DP | Saída pago versus devido já disponível | pauta_pago_x_devido_exportada.py:97 |
+| 1384 | 2 | JA FAZ | Recusa registrada | materializacao.py:1277 |
+| 1384 | 3 memória | JA FAZ | Restauração após erro | chamados/models.py:3958 |
+| 1384 | 3 trava | FECHAR | Sobra sem dano medido, mapa encerrado | BACKLOG.md:2242 |
+| 1384 | 4 | FATIA DE RELOGIO-INJETADO | Instante não repassado | reconciliador.py:1480 |
+| 1384 | 5 | JA FAZ | Lista de identidade unificada | chamados/models.py:3144 |
+| 1384 | 8 | FECHAR | Passagens julgam estados distintos | reconciliador.py:403 |
+| 1384 | 9 | JA FAZ | Comentário curado | RELATO-ARQUIVO.md:47888 |
+| 1384 | 1, 6 DOSSIES, 7 | JA FAZ | Volta 4 entregue | RELATO-ARQUIVO.md:55052 |
+| 1384 | 6 bin/ | FECHAR | Pouso específico [nao verificado] | BACKLOG.md:1384 | [nao verificado]
+| 1385 | 1 | FECHAR | Rótulo impreciso de teste | test_o261e_f2_ramo_e_i20.py:12 | [nao verificado]
+| 1385 | 2 | JA FAZ | PK fora da cicatriz testado | test_o261e_f2_ramo_e_i20.py:266 |
+| 1385 | b | JA FAZ | Alcance da causa e selado | test_o261e_f2_ramo_e_i20.py:196 |
+| 1385 | c | JA FAZ | Restauração selada | test_o261e_f2_porta_carimbo.py:545 |
+| 1385 | d | JA FAZ | Autor protegido pelo selo AST | test_o261e_f2_porta_carimbo.py:377 |
+
+**Nenhuma obra independente abre.** As fatias D3 ficam condicionadas à medição, a CCT e o teste do ESMERIL esperam palavra. Não cabe pedido de construtor agora. `CLAUDE.md:264-283`, `app/docs/BACKLOG.md:1045,1854`, `app/docs/CORTES.md:3751`.
 
 ## 01/01 14:24 · sessao 4ca3f7c675c0 · - · - · origem=Ronald (tmux)
 
@@ -655,33 +740,4 @@ Sondas detalhadas e campos conferidos foram encaminhados ao agente principal. Ne
 
 Nenhuma abertura recomendada. Ocorrências de instrumento não permitem identificar colab-dia por ORM. Impacto de dezembro e janeiro [nao verificado].
 
-## 01/01 13:54 · sessao 9607cca5a347 · - · - · origem=Ronald (tmux)
-
-RMDIR 783–785: nenhum subitem abre obra independente. A decisão combina ausência de dano demonstrado para os subitens específicos e saídas existentes. `CLAUDE.md:255–283`, `app/docs/CORTES.md:5147–5163`.
-
-| Linha | Item | Saída | Evidência |
-|---|---|---|---|
-| 783 | 1 | FECHAR | Casos e mutantes seguem intercalados. `bin/tests/test_rm_com_guarda.sh:63–100,199–230` |
-| 783 | 2 | FECHAR | Criação principal de DADOS precede `_nomes`. `bin/codex_pergunta.sh:895,915–926` |
-| 783 | 3 | FECHAR | Aspas ainda ausentes, dano [nao verificado]. `bin/molde_fatia/rodar.sh:10`, `bin/molde_autocura/rodar.sh:9`, `bin/tests/test_vigia_sem_veredito.sh:15` |
-| 783 | 4 | FECHAR | Selo pressupõe HUP capturável, dano atual [nao verificado]. `bin/tests/test_rm_com_guarda.sh:329–342` |
-| 784 | 5 | JA FAZ | Cinco montagens sem staticfiles, seis quando disponível. `bin/arvore_do_push.sh:50–55,80–81` |
-| 784 | 6 | FECHAR | Docker falso é desenho da prova. `bin/tests/test_rm_com_guarda.sh:104–125` |
-| 784 | 7 | FECHAR | Chamador normal deriva alvos da porta. `bin/suite.sh:161–175,843–851` |
-| 784 | 8 | FECHAR | Fragilidade latente, dano [nao verificado]. `bin/suite.sh:63–64,91–94` |
-| 784 | 9 | JA FAZ | Timeout devolve 75 pela lei. `bin/trava_teste.sh:173–175,312–327`, `app/docs/LEIS.md:103` |
-| 784 | 10 | JA FAZ | RC 127 preservado, com prova própria. `bin/suite.sh:176–183,937–943`, `bin/tests/test_rm_com_guarda.sh:329–334` |
-| 784 | 11 | FECHAR | Prova com trava falsa, falha real [nao verificado]. `bin/tests/test_rm_com_guarda.sh:310–344` |
-| 784 | 12 | FECHAR | Porta avulsa segue sem trava, corrida [nao verificado]. `bin/suite.sh:96–103` |
-| 784 | 13 | FECHAR | ALVOS segue texto com nomes fixos. `bin/suite.sh:843–851,884–889` |
-| 785 | mkdir | FECHAR | Precondição segue no código, falha medida [nao verificado]. `bin/simular_folha.sh:48–56`, `bin/sombra.sh:180–190`, `bin/sonda_frota.sh:37–47` |
-| 785 | INT | FECHAR | Repasse existente, chegada ao contêiner [nao verificado]. `bin/suite.sh:904–923` |
-| 785 | RED recorte | FECHAR | Ajuste de prova. `bin/tests/test_rm_com_guarda.sh:395–419` |
-| 785 | Quem mais lê | FECHAR | Afirmação sobre 0134255e3 [nao verificado]. |
-| 785 | 128+N | JA FAZ | Resíduo preservado deliberadamente até próxima vez. `bin/suite.sh:179–183` |
-
-Medidas da família: em 18/12 às 08:39, volta consumiu 2684 segundos e deu rc1 por ponto vazio. Às 10:18, duas pastas vazias davam rc1, removidas davam OK. A saída existente é `--limpa-montagens`. `app/docs/RELATO.md:16724,16809`, `bin/suite.sh:96–103`. Em 21/12 às 19:20, a mesma saída removeu resíduos e permitiu relançar. `app/docs/RELATO.md:14400–14403`.
-
-O runner reabriu apenas para receita de prova r_, com proibição de modificar `bin/suite.sh` ou `bin/codex_pergunta.sh`. Nenhuma dessas filas é fatia dessa autorização. `app/docs/CORTES.md:5147–5163`, `app/docs/LEIS.md:918`. Teto proposto zero. Incidência de cada defeito em 12/2026 e 01/2027 [nao medido]. Sonda pertinente conta recusas e minutos por causa nos recibos da ferramenta, cujos dados não foram fornecidos.
-
-_2959 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2960 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
