@@ -1,7 +1,18 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 16:24** · publicado em **01/01/2027 16:25** (UTC-3)
+> Ultima resposta processada: **01/01/2027 16:31** · publicado em **01/01/2027 16:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 16:31 · sessao d6b3d3fe2854 · - · - · origem=Ronald (tmux)
+
+- **1968 — JA FAZ / LISTA AO DP.** Intermitente segue período normal e folga sem escala certa entra nas trabalhadas. Medidos 47 dias/494,3 h e 124 dias/1.181,6 h em 26/10. `motor_calculo_v2.py:2903–2949`, `calcular/regras.py:491–525`, `BACKLOG.md:1968`.
+- **1969 — LISTA AO DP.** O juiz da célula concorda com o motor. Adicional depende da escala certa, com exceção do feriado. `escala/models.py:1339–1368`, `escala/services/escala_certa.py:19–51`, `ponto/calculador/regras.py:390–397`, `escala/urls.py:14`.
+- **1972 — FECHAR.** Outubro teve 16/16 vínculos fechados em D e nenhum dia de trabalho sem DiaPago. A lavra garante linha aos furos afirmáveis. `BACKLOG.md:1972`, `ponto/services/dia_pago.py:299–302`, `escala/services/leitor_celula.py:39–75`.
+- **1973 — JA FAZ.** Censo de literais, família batida e contador por família pousados. `bin/esmeril_turno_censo.py:228–262`, `bin/esmeril_batida_censo.py:49`, `bin/esmeril_familias.py:35–58`.
+- **1977 — JA FAZ.** Trailer validado, contador lido do Git e selo no pre-push. `bin/achado_por.py:59–85`, `bin/pre-push.sh:17–19`, `bin/placar_code.sh:280–284`.
+- **1978 — JA FAZ.** PISTA-PESO absorveu a colisão. O pedido avança o segundo sob trava enquanto o ID existir, inclusive no arquivo histórico. Instalada nas duas pistas em 24/12 e fechada em 26/12. `bin/pista.sh:149–175`, `bin/tests/test_pista_admissao.sh:807–832`, `CORTES.md:1767`, `BACKLOG.md:2966`.
+
+Consultas propostas, campos conferidos e detalhes dos casos foram enviados ao agente principal. Dados atuais de produção [nao verificado]. Nenhuma obra independente abre entre os seis itens.
 
 ## 01/01 16:24 · sessao 75d4b5e7189b · ENTRADA-LOTE45-0101 · leitura · origem=Code
 
@@ -997,17 +1008,4 @@ Canal específico para encaminhamento da consulta ao Ministério [não verificad
 
 Nenhuma obra independente demonstrada neste conjunto. Incidência em dezembro/janeiro [nao verificado]. Sondas, modelos, medidas históricas e cruzamentos enviados à consolidação.
 
-## 01/01 16:06 · sessao 63ae0bb0456a · - · - · origem=Ronald (tmux)
-
-- **1885 — FATIA O280.** Ancoramento respondido em 02/10, implementado por período. Cobertura histórica publicada: 501/608. A cobertura atual está [nao medida]. `app/docs/PROMPTS.md:344`, `app/docs/RELATO-ARQUIVO.md:52184`, `app/ponto/calculador/regras.py:955`.
-- **1887 — JA FAZ.** Porta sob transação, testes específicos de recusa e autorização. `app/ponto/portas/he.py:186`, `app/ponto/tests/test_atomicidade_porta_he.py:44`.
-- **1889 — FATIA O280.** Bateria absorvida. Fatias de pontualidade, pausa e noturno com tetos de 3, 2 e 3 voltas. `app/docs/BACKLOG.md:1786`, `app/docs/CORTES.md:4636-4650`.
-- **1890.1 — ESPERA PALAVRA.** O gate dos 180 minutos ainda zera entrada tardia sem marca de intervalo. Ronald precisa decidir o predicado quando a saída confirma o turno. `app/ponto/motor_calculo_v2.py:2547`, `app/docs/RELATO-ARQUIVO.md:51444-51456`.
-- **1890.2 — ESPERA PALAVRA.** Regra vigente determina indenização do suprimido, mas retificação espera seu aval expresso. `app/docs/LEIS.md:80`, `app/docs/PROMPTS.md:1330`.
-- **1890.3 — LISTA AO DP.** 13 dias de 10 colaboradores classificados BATIDA na medida histórica. `app/docs/BACKLOG.md:1890`.
-- **1893 — JA FAZ.** Comando consulta o juiz único da posição, sem cálculo próprio. `app/ponto/services/geofence.py:418-447`.
-- **1899 — JA FAZ.** Desde competência 11/2026, folga mantém veredito derivado pelo juiz de dia sem trabalho. `app/ponto/services/cartorio.py:310`, `:1495`, `:1537`, `app/docs/BACKLOG.md:2625`.
-
-Consultas e referências adicionais enviadas ao agente principal. Nenhum arquivo alterado, teste executado ou dado de produção consultado. [nao verificado]
-
-_3038 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3039 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
