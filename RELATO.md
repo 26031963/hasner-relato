@@ -32650,3 +32650,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 05:16 colhido HAIKU-OPERADOR-FAZ r_u1/r.rc (05:14 rc=1): cinco grupos verdes e 24 de 25 defeitos pegos; o que escapou pedia outra frase no teste, trocada na mesma linha; prova curta em r_u1b
 - 05:16 colhido HAIKU-OPERADOR-FAZ r_u1b/r.rc (05:16 rc=0): o defeito que tinha escapado agora é pego, e os grupos certos seguem verdes; 25 de 25 nas duas provas
 - 05:16 DESPACHO HAIKU-OPERADOR-FAZ: leitura verif_u1 -> Codex verificador | suíte inteira do c72 rodada g -> pista3
+- 05:23 colhido HAIKU-OPERADOR-FAZ verif_u1/r.rc (05:22 rc=0): a leitura da última volta segura 7; a peça reprova e fica guardada em refs/guardado/haiku-u1; suíte do c72 rodada g cancelada por mim, só levava esta peça
+- 05:23 superado CENTRAL-DE-ACAO-LISTA-F5 c72/rodada_g/suite/r.rc (05:23 rc=9) -- cancelada por mim: o c72 só levava a conversa, que reprovou
