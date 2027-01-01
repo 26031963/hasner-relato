@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 02:39** · publicado em **01/01/2027 02:39** (UTC-3)
+> Ultima resposta processada: **01/01/2027 02:40** · publicado em **01/01/2027 02:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 02:40 · sessao 1090bd6d1bc9 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
+
+RESUMO: achado | proximo: RED-CERTO, suíte e leitura final | onde: app/core/management/commands/gerar_diagrama.py:1062
+
+- **C-1** — Aplicada literalmente a linha da saída B. `gerar_diagrama.py:1062`. [nao verificado]
+- **C-2** — Teste com divisão da função intermediária e chamadas adicionais nos dois extremos. `test_piramide_dos_juizes.py:65-78`. [nao verificado]
+- **C-3** — Limite conhecido documentado com destino ESMERIL-V2. `test_piramide_dos_juizes.py:66`.
+
+**Contagem:** produto +1/-1, teste +15/-0. A linha literal autorizada tem **217 colunas**, em conflito com o teto de 200. Preservei C-1. `gerar_diagrama.py:1062`. [nao verificado]
+
+**Alarmes falsos remanescentes:** dividir a última função antes do juiz ou dividir a própria origem ainda altera os sítios comparados. `gerar_diagrama.py:1062`.
+
+**Defeito para plantar:** restaurar a comparação integral anterior dos sítios. Deve cair `test_limite_aceita_divisao_de_funcao_intermediaria`, na asserção da linha 78.
+
+Sintaxe conferida. Testes existentes intactos. RED, mutante e preservação dos 17 defeitos aguardam execução pela sessão [nao verificado]. [nao verificado]
 
 ## 01/01 02:39 · sessao ce6f1c154351 · O280 · verificador · origem=Code
 
@@ -1441,75 +1457,4 @@ RESUMO: bloqueia 1 | fila 9 | proximo: corrigir a ordem das respostas do quadro 
 8. Restringir a exceção do favicon ao erro de recurso correspondente. `app/chamados/tests/test_smoke_central_abre_resolver.py:71`
 9. Minuto real da subida, prova do mutante do import e aviso ao Ronald. [nao verificado]
 
-## 01/01 00:49 · sessao 6ab47ebec690 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: bloqueia 5 | fila 4 | proximo: corrigir os limites e as catracas na volta 2 | onde: app/core/juizes.py:2203
-
-**1. As sete declaradas**
-
-Os sete caminhos consultam as autoridades:
-
-- Tarefa → tolerância. A apuração ocorre antes do recorte dos abertos. `app/ponto/services/espelho.py:399,407`, `app/ponto/motor_calculo_v2.py:2642`.
-- Reconciliar → veto. O fechamento dispara o cartório, que consulta o veto. `app/chamados/models.py:710,338`, `app/chamados/signals.py:243`, `app/ponto/services/cartorio.py:1580`.
-- Reconciliar → fio vivo. Mesmo sinal, consulta direta aos fios. `app/ponto/services/cartorio.py:1648`.
-- Abrir → entrega. Reabertura, gravação, cartório e K6. `app/chamados/models.py:1122,1552`, `app/ponto/services/cartorio.py:1677`, `app/chamados/services/vigia_fio.py:860`.
-- Reconciliar → tranca da pergunta. S143 chama o resolvedor, que consulta a autoridade. `app/chamados/signals.py:129`, `app/chamados/services/disputa_emissao.py:2352`.
-- Abrir → tranca da pergunta. E2 consulta diretamente a tranca. `app/ponto/services/cartorio.py:2258`, `app/chamados/reconciliador.py:855`.
-- Abrir → período trancado. E2 abre consulta de perguntas frescas. `app/chamados/reconciliador.py:748`, `app/chamados/juizes.py:1356,1228`.
-
-**2. Os 34 limites — dois bloqueios**
-
-O único `jornada_v3=True` explícito encontrado está em `app/ponto/calculador/dia_e_pares.py:38`. O `diff_calculador` pertence ao universo Python do censo, como consumidor de diagnóstico. `app/core/management/commands/gerar_diagrama.py:436`, `app/ponto/management/commands/diff_calculador.py:68,86,100`.
-
-Cinco limites refeitos:
-
-- Órfã → `_match_marcos`: corte confirmado por `fortes=True`. `app/escala/services/regeneracao.py:138`, `app/chamados/juizes.py:133`.
-- Turnos do colaborador → vão: corte confirmado. `app/ponto/turnos.py:2009,3367,2092,1193`.
-- Turno aberto → `_match_marcos`: corte confirmado no pareador. `app/ponto/turnos.py:2485,2444,1321,1648`.
-- **B1. Abrir → `_match_marcos` tem caminho real.** Reabertura → sinal → cartório → montagem da grade → chamada direta ao juiz. `app/chamados/models.py:1552`, `app/chamados/signals.py:243`, `app/ponto/services/cartorio.py:2510,1396`, `app/escala/utils.py:2283,1875`. Está indevidamente no limite em `app/core/juizes.py:2203`.
-- **B2. Reconciliar → `_match_marcos` tem o mesmo caminho real**, pelo fechamento que acorda o cartório. `app/chamados/services/silencio_ausencia.py:105`, `app/chamados/models.py:710,338`, `app/chamados/signals.py:243`. Limite indevido em `app/core/juizes.py:2219`.
-
-Ambos alcançam o matcher inclusive pela grade legada, com V3 desligado. São composições 2 → 2. `app/escala/utils.py:2287,1112,818`, `app/core/juizes.py:1549,1586,1589`.
-
-Tarefa → oferta de abono: limite confirmado. O calendário entra com os parâmetros padrão, deixando vazios os tipos e o histórico de abono. `app/colaboradores/services/calendario.py:369,404,1052,1075`.
-
-**3. As 11 novas**
-
-As seis do Resolver, duas da Escala e três de Folha/status respeitam a matriz. Conferi em memória as camadas e o grafo declarado, que ficou sem ciclos. `app/core/juizes.py:2083-2115`. As chamadas chegam às autoridades em `app/ponto/services/fechamento.py:2079-2112`, `app/escala/services/escala_descreve.py:38,63`, `app/folha/export.py:139,168,1258` e `app/ponto/status_dia.py:328`.
-
-**4. A guarda morde?**
-
-Ensaios em memória, considerando `a` camada 1 e os destinos camada 2:
-
-- `a → aux() → b()` — vermelho, `1 le 2`.
-- `from .b import b as juiz; juiz()` — vermelho, `1 le 2`.
-- `C.julgar(obj)` — vermelho, `1 le 2`. Os três resultados seguem `app/core/management/commands/gerar_diagrama.py:944-1032`.
-- **B3.** Uma chamada direta nova de `cobranca_orfa` a `periodos_do_dia` fica coberta pelo limite anterior. O censo compara pares, perdendo a distinção entre o ramo cortado e a chamada nova. `app/core/juizes.py:2136`, `app/core/management/commands/gerar_diagrama.py:952,969,1046`.
-
-**5. Alarmes falsos**
-
-Uma tela que acrescenta leitura de `competencia_entregue()` fica verde. Uma nova chamada de K9 a K6 também fica verde, pela composição existente. `app/folha/views.py:471`, `app/core/juizes.py:1693`, `app/core/management/commands/gerar_diagrama.py:1027-1032`.
-
-**6. Dívidas e mensagem**
-
-- **B4.** A lista pode crescer. O ensaio aceitou dívida nova com dona `"sem dona"` e `" <dona> "`. O próprio teste aceita a inscrição nova. `app/core/management/commands/gerar_diagrama.py:1037-1047`, `app/core/tests/test_piramide_dos_juizes.py:288`. Contraria `app/docs/CORTES.md:4704`.
-- **B5.** Omissão e subida apontam às listas certas. Na declaração morta, a mensagem pode indicar a pergunta irmã errada. Ensaiei a composição de `app/core/juizes.py:1661` e a mensagem mandou retirar a pergunta da tela, embora a linha existente seja de feriado/prazo. Passivo morto também gera mensagem vazia. `app/core/management/commands/gerar_diagrama.py:1051-1064`, `app/core/tests/test_piramide_dos_juizes.py:71`.
-
-**7. Ciclos**
-
-Verde. Para `a→b`, `a→c`, `b→d`, `c→d`, `d→a`, ambas as buscas encontram `a-b-d-a` e `a-c-d-a`. A poda conserva todo nó que pode retornar à raiz. `app/core/management/commands/gerar_diagrama.py:1067-1090`.
-
-**8 a 10. Reuso, testes e teto** [nao verificado]
-
-Os testes guardados preservam suas asserções, com as sete reclassificações e verificações adicionais. Nenhum teste novo demonstrado como sempre verde. Os dez mutantes deram vermelho no placar. `app/core/tests/test_piramide_dos_juizes.py:73-120,278-329`, `x_5_placar.txt:3-12`.
-
-Teto informado no anexo de construção: 60/60 de código e 119/120 de testes. O diff integral apresentado respeita o Proibido. Conferência independente contra a referência guardada [nao verificado]. [nao verificado]
-
-**Fila (4)**
-
-- Completar a prova dos demais limites, incluindo os dois provisórios de permissão. `app/core/juizes.py:2168-2175`.
-- Reuso de árvore antiga com fonte alterada devolveu recálculo antigo em ensaio. O uso atual compartilha a mesma fotografia. `app/core/management/commands/gerar_diagrama.py:630,1143`, `app/core/tests/test_piramide_dos_juizes.py:50-56`.
-- VM: 20 s, ou 31 s com container. `x_7_medidas.txt:1`. Tempo identificado da pista [nao verificado].
-- RED anterior à construção e certificação final da suíte e bateria [nao verificado]. [nao verificado]
-
-_2752 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2753 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
