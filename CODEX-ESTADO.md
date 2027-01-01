@@ -1,7 +1,26 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 15:56** · publicado em **01/01/2027 15:56** (UTC-3)
+> Ultima resposta processada: **01/01/2027 15:57** · publicado em **01/01/2027 15:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 15:57 · sessao ffb52a8852e1 · - · - · origem=Ronald (tmux)
+
+| BACKLOG | Item | Saída | Motivo | Prova |
+|---|---|---|---|---|
+| 1693 | O243 | ESPERA PALAVRA | Corte de 29/12 mantém parada, placar 19/20. | CORTES.md:3750-3751 |
+| 1701 | O250 | JA FAZ | Medidor e escritor existem, pouso atual não verificado. | bin/gerar_estado.py:197 |
+| 1784 | O279 | ESPERA PALAVRA | Autoridade antiga retirada por corte posterior. | CORTES.md:1029 |
+| 1795 | O286 | FECHAR | Ensaio separado do PostgreSQL do cliente. | bin/sombra.sh:72-74 |
+| 1799 | O290 | FECHAR | Contadores e motivos derivados do retorno. | app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:309 |
+| 1800 | O291 | FECHAR | Horário derivado e números retirados da prosa. | RELATO-ARQUIVO.md:1455 |
+| 1822 | O313 | FECHAR | Medidor de interrupções integrado ao ESTADO. | bin/gerar_estado.py:218 |
+| 1861 | Exceção de import tardio | FECHAR | P14 pousou pela saída existente, sem novo instrumento. | BACKLOG.md:1153 | [nao verificado]
+
+O243 permanece parada por ordem expressa. A medição dos selos de host (BACKLOG.md:1550) tem escopo diferente do censo de testes individuais da O243. O item (d) já foi eliminado pela L-111 (app/chamados/juizes.py:2935). A lista ao DP e cadastro absorvem classes do item (b), e a lista de cadastro absorve o item (c1).
+
+O279 exige nova decisão porque a função que seria reutilizada foi retirada por corte Ronald de 12/12 (app/docs/CORTES.md:1029). **Mantém o pedido O279 após a retirada do alarme antigo?**
+
+Nenhuma obra independente abre deste grupo. As sondas e referências detalhadas foram enviadas ao agente principal.
 
 ## 01/01 15:56 · sessao da133010c6c1 · - · - · origem=Ronald (tmux)
 
@@ -621,16 +640,4 @@ Nenhuma obra independente passou pela entrada. Teto novo zero. Os saldos de cál
 
 Sondas e referências detalhadas encaminhadas ao agente principal. Nenhuma escrita ou execução de suíte. [nao verificado]
 
-## 01/01 15:37 · sessao cad0c8000269 · - · - · origem=Ronald (tmux)
-
-- O62 já curada no juiz em 23/11 (RELATO.md:18623, juiz_batida.py:408-426). O resíduo no v3, DNA sem modo, está na fila da O280 (BACKLOG.md:3597). Exemplo RED 30/08 10:01–18:19, 0→70 min (test_o62_pausa_sem_marco_no_dia.py:59-89).
-- O63(a,b) já curadas. A fonte do dinheiro hoje é a competência do dia, pelo juiz da escala certa (escala/services/escala_certa.py:20-46, calculador/regras.py:418-451, fechamento.py:1240-1266). A lavra do Esmeril já lê snapshot do banco (esmeril_espelho.py:405-423).
-- O65 original já curada, caso col736 (11/09 08:47–16:23), 2 abertos→par fechado, 420 min. Turnos consultam ata (turnos.py:2039-2040,1356-1362). Resíduo geral L087 pertence à DIA congelada/O280 (LEIS.md:184).
-- O69 original curada, testemunhas leem o vínculo da célula (alimentacao.py:248-308, fechamento.py:233-335, espelho.py:284, pdf_espelho.py:249). A1 é latente sem construtor, 0 casos nas 303 sobreposições (CORTES.md:1037).
-- O71(a,c) ferramentas existentes; 158 dias, 56 colabs, 2 entradas, 0 saídas (TICKETS.md:599). O71(b,d) parou por dinheiro −6,33h fora dos alvos (PENDENTES_RONALD.json:445-453). Competência 09 guardada impede apply, diferenças vão à Pauta DP (LEIS.md:127, celula_veredito_velho.py:63-69). Sonda parcial somente leitura usa `julgar_colab(apply_=False,forcar=True)` e captura `veredito_que_a_lavra_escreve` (cartorio.py:1808-1815,1234-1243, portas/celula.py:1808). Não alcança ramo nunca_bateu e efeitos das outras passadas, respectivamente cartorio.py:1513-1540,1140-1166.
-- O72 curada no v2 (motor_calculo_v2.py:2614-2639), 1.370 min antecipados→0; saída col704 00:10 contra 23:00, 70 min depois. Sobra geral do dia vai O280.
-- O73 curada v2 (motor_calculo_v2.py:3154-3183); v3 fatia 5 no ar 31/12 (BACKLOG.md:1785, calculador/pontualidade.py:47-50). Caso RED 01/09, 15:56/17:24/18:27/23:55, 147/396 min nas pontas internas→0, controle em 03/09 (test_o73_volta_do_intervalo.py:29-30,62-118). Complementos R1 e números estão em BACKLOG.md:1579.
-
-Sondas por competência e detalhes encaminhados ao agente principal. Ocorrência em produção 12/2026 e 01/2027 [nao verificado].
-
-_3005 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3006 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
