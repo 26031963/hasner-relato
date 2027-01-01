@@ -1,7 +1,23 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 17:51** · publicado em **01/01/2027 17:51** (UTC-3)
+> Ultima resposta processada: **01/01/2027 17:52** · publicado em **01/01/2027 17:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 17:52 · sessao f86b4998d905 · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: verde | proximo: sessão executar suíte e mutantes | onde: app/chamados/tests/test_chamado_no_modelo.py:40
+
+- Anexo aplicado integralmente. Nenhuma discordância. [nao verificado]
+- Hash do arquivo resultante idêntico ao anexo (`2b3a5b9470`).
+- Teto cumprido: produto +0, teste +9, arquivo com 138 linhas. [nao verificado]
+- Todas as conferências preservadas (`app/chamados/tests/test_chamado_no_modelo.py:65` e `:81`).
+
+Mutantes propostos para a certificação:
+
+- Usar o mês civil em `espelho_mes` (`app/chamados/services/acoes_chamado.py:575`).
+- Forçar `todas_validadas = False` (`app/chamados/services/acoes_chamado.py:554`).
+
+Diff sem commit. Suíte, RED e morte dos mutantes [nao verificado]. [nao verificado]
 
 ## 01/01 17:51 · sessao 2ecf6183ab42 · - · - · origem=Ronald (tmux)
 
@@ -622,94 +638,4 @@ RESUMO: achado | proximo: nenhuma obra independente; respeitar as esperas e as o
 
 Consultas e ressalvas específicas das seis linhas encaminhadas à sessão principal.
 
-## 01/01 16:32 · sessao 92cb3e52642e · O280 · leitura · origem=Code
-
-RESUMO: confirma 4 de 4 | faltam 4 na classe | conserto 15 linhas de produto e 35 de teste | recomenda conta sobre os totais | proximo: AVISO com o numero | onde: app/ponto/calculador/pontualidade.py:73
-
-### Os quatro bloqueios
-
-1. **Confirmado.** 6,999999 ÷ 7 = 0,999999857143 segundo adicional noturno. Com seis casas, vira 1 na comparação. A semana devolve excedente positivo onde deveria devolver zero. `noturno.py:77; ajustes_semanais.py:80,87; pontualidade.py:73`.
-2. **Confirmado.** Trabalho de 28.798,8 s, atraso e antecipada de 0,6 s cada. A variação absoluta soma 721,2 s, recusando a tolerância. O resíduo fecha antes de as duas parcelas desaparecerem. Resultado: identidade perde 1,2 s, descoberto zero e furo falso. `pontualidade.py:183–200; lavratura_dia.py:89–100`.
-3. **Confirmado.** Duas noites de 0,6 s somam 1,2 s. A condição atual apaga ambas separadamente. Deve produzir a causa PR000573 e deixar o ajuste semanal indeterminado. `ajustes_semanais.py:60–62,84–85`.
-4. **Confirmado.** No S6 modificado, crédito de 0,5 s e trabalho indeterminado. Abono sai `None` pela igualdade literal. Pela conta, deve sair zero. `test_v3_lavratura_dia.py:96; lavratura_dia.py:65–87`.
-
-Os quatro são possíveis com a porta real. O PWA usa `timezone.now()` e grava o instante no `DateTimeField`, sem truncamento. A frequência efetiva de microssegundos e dos quatro casos é [nao verificado]. `triagem_batida.py:645,721–722; registro_batida.py:231; models.py:28`.
-
-### Outros quatro pontos da classe
-
-5. **Rateio semanal.** Cinco jornadas de 504 min. Na quinta e sexta, grade 12:36–22:00, pausa 16–17. Quinta bate `12:36 16:06 17:06 22:00:01` (HE recusada, janela desativada). Sexta bate `12:36:01 16:06 17:06 22:00:01` (autorizada). Excedente de 9/7 s. O primeiro trecho consome 8/7 s e o laço perde 1/7 s restante. `ajustes_semanais.py:87–97`.
-6. **Tolerado e resto.** Grade 08:00:00.600000–17:00, pausa 12–13. Batidas `08:00:01.200000 12:00 13:00 17:00`. Previsto 480 min, tolerado 0,6 s e resto 0,6 s. Ambos desaparecem. O cadastro sem célula admite esses instantes pelo modelo. Ocorrência efetiva [nao verificado]. `lavratura_dia.py:94–96; escala/models.py:106,394–413,1392–1399`.
-7. **Conflito de falta.** Grade 08–09, batidas `06:00 08:00:00.600000`, janela ativa, HE recusada, falta integral. O corte da entrada deixa trabalho de 0,6 s. A comparação literal acende conflito. Pela regra, falta de 60 min sem conflito. `pausa_janela.py:113–129; lavratura_dia.py:72–74`.
-8. **Extra.** Mesmas batidas, sem falta, HE sem decisão. Trabalho de 0,6 s e pendência de HE. A comparação literal deixa extra indeterminada; a comparação do total do trabalho deve devolver zero, conservando a pendência no detalhe. `lavratura_dia.py:88,108; he_diaria.py:129–152`.
-
-**Conferência restante:** `pontualidade.py:104–112,183,190–205` contém sinais de instantes, limite individual, recortes e rateio aritmético. `lavratura_dia.py:21–22` usa interseções para atribuir destino; previsto, falta e devido são valores cadastrados. `ajustes_semanais.py:23,47,87,99` contém divisor, carga cadastrada e totais já tratados. `cadastro.py:72–90`, `dia_e_pares.py:43–71,109–132` e `escala_certa.py:30–45` operam com cadastro, instantes, identidades e contagens. Nenhum outro ponto confirmado nesses seis arquivos.
-
-### Conserto literal
-
-Três bloqueios têm troca isolada de uma linha cada (1, 3 e 4); o segundo requer composição conjunta, inclusive com o achado 6. Proposta consolidada abaixo, com contagem de linhas que entram a partir desta cópia.
-
-- `pontualidade.py:73` hoje `round(abs(total-limite)*60, 6) < 1`. Nova linha:
-  `def sobra(total, limite=0, *, minimo=1): return 0 if round(abs(total-limite)*60, 7) < minimo else total-limite`
-- `ajustes_semanais.py:60` hoje `any(sobra(diarios[d].noturno_relogio_min or 0) for d in dias if d in diarios)`. Nova linha:
-  `noite_sem_cadastro = any(d in pr000573 for d in dias) and sobra(sum(diarios[d].noturno_relogio_min or 0 for d in dias if d in diarios))`
-- `lavratura_dia.py:87` hoje termina em `0 if credito == 0 else None`. Nova linha:
-  `abono = (None if conflito else saldo) if integral else min(disponivel, credito) if None not in (disponivel, credito) else (0 if credito is not None and not sobra(credito) else None)`
-- `lavratura_dia.py:90` hoje limpa quatro parcelas individualmente. Retirar essa linha e substituir a linha 96, que limpa tolerado e resto, pelas cinco abaixo.
-
-```python
-        resto = None if residuo is None else residuo-tolerado
-        parcelas = (atraso, antecipada, abono, extra, tolerado, resto)
-        limpas = tuple(v and sobra(v) for v in parcelas)
-        if not sobra(sum(abs((v or 0)-(l or 0)) for v,l in zip(parcelas,limpas))):
-            atraso, antecipada, abono, extra, tolerado, resto = limpas
-```
-
-- `lavratura_dia.py:72` trocar `trabalho != 0` por `(trabalho is None or sobra(trabalho))`.
-- `lavratura_dia.py:88` trocar `trabalho == 0` por `trabalho is not None and not sobra(trabalho)`.
-- `lavratura_dia.py:98` trocar `resto < 0` por `sobra(resto) < 0`.
-- `lavratura_dia.py:100` trocar `descoberto != 0` por `descoberto is None or sobra(descoberto)`.
-- `lavratura_dia.py:101` trocar a condição `tolerado` por `sobra(tolerado)`.
-- `ajustes_semanais.py:88` trocar `falta = max(0,bruto-pago-tolerado)` por `falta = max(0,sobra(bruto-pago-tolerado))`.
-- `ajustes_semanais.py:92` trocar `if not sobra(falta):` por `if not sobra(falta,minimo=1e-7):`.
-
-**15 linhas entram.** A limpeza conjunta preserva as parcelas quando a perda acumulada alcança um segundo. As decisões de descoberto e identidade continuam pela conta.
-
-**Precisão:** em 12.480 min, um ULP vale aproximadamente 1,09 × 10⁻¹⁰ s. Sete casas dão resolução de 0,1 microssegundo, distinguindo inclusive o 1/7 de microssegundo real produzido pela hora reduzida. Oito casas também servem. Seis falham no achado 1. Limite para acumulações arbitrárias [nao verificado]. `pontualidade.py:73; noturno.py:77`.
-
-### Cortar na origem
-
-Duas linhas de produto. `dia_e_pares.py:24` acrescentaria `.replace(microsecond=0)` à conversão UTC. `dia_e_pares.py:104` passaria `ultima_batida` igualmente truncada, quando existente, para manter coerência com `turnos.py:1157–1170`.
-
-Cada ponta perderia menos de 1 s. Mantido o pareamento, cada par ganha ou perde menos de 1 s físico, ou 8/7 s legais. Jornada de dois pares, menos de 2 s físicos; semana de cinco jornadas, menos de 10 s físicos. O pareamento também pode mudar junto ao limite de duração. `dia_e_pares.py:56–66; noturno.py:77`.
-
-**A classe permanece mesmo com segundos inteiros.** O achado 5 demonstra isso: a hora de 52m30s produz frações de segundo legal. Recomendo conservar os instantes e limpar os totais, conforme o aval fornecido, item (1). `ajustes_semanais.py:92–97`.
-
-O motor atual trunca segundos para o realizado e para a chave da ata, recuperando depois o instante bruto para dinheiro. `turnos.py:602–603,725–768; motor_calculo_v2.py:654–673,2098`. O espelho apresenta HH:MM (`pdf_espelho.py:589`). A exigência literal da Portaria 671 sobre truncamento é [nao verificado].
-
-### Testes faltantes [nao verificado]
-
-Proposta de **35 linhas**, incluindo o carimbo, distribuídas nas rotinas existentes.
-
-| Caso | Resposta esperada | Linhas |
-|---|---|---:|
-| Achado 1, sexta deslocada em 6,999999 e 7 s | Excedente 0 e 1 s | 4 |
-| Achado 2, duas pontas de 0,6 s | Ambas preservadas, descoberto 0, sem furo | 4 |
-| Achado 3, duas noites de 0,6 s | Causa PR000573 integral | 4 |
-| Achado 4, S6 com declaração 08–08:01 | Trabalho `None`, abono 0 | 3 |
-| Achado 5, quinta e sexta acima | Dois trechos, autorizada 9/7 s | 6 |
-| Achado 6, grade fracionária e variante com entrada atrasada 0,6 s, pausa `12:06 13:06:00.600000` | Preservar as duas parcelas de 0,6 s em cada composição | 6 |
-| Achados 7 e 8, janela de entrada | Falta 60 sem conflito; extra 0 | 6 |
-| Fronteira em 12.480 min, ±0,999999 s e ±1 s | 0, 0, +1, −1 | 1 |
-| Carimbo | Causa completa | 1 |
-
-Encaixes em `test_v3_ajustes_semanais.py:39–62` e `test_v3_lavratura_dia.py:129–139`. Devem derrubar os oito defeitos descritos. Execução, RED, mutantes e numstat efetivo [nao verificado].
-
-**Carimbo exato**, `test_v3_ajustes_semanais.py:156`:
-
-```python
-                self.assertEqual(sem.causa, None if fechado else f'{dom}: dia não encerrado, {dom}: {conta(r,c[dom],dom)[dom].nao_decide}')
-```
-
-O número para o AVISO é 15/35 adicionais propostos. Contagem acumulada contra as refs guardadas e confirmação do hash [nao verificado]. Os anexos foram lidos do texto fornecido. As leituras auxiliares de `he_diaria.py` e `pausa_janela.py` ultrapassaram a janela de 120 linhas. Nenhum arquivo alterado.
-
-_3060 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3061 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -33236,3 +33236,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 17:28 superado PILULA-UMA-MEDIDA r_chamado2/r.rc (17:23 rc=1): vale a r_chamado3
 - 17:33 colhido PILULA-UMA-MEDIDA r_config4/r.rc (17:33 rc=0): a capa de Configurações provada, código certo verde nas duas cascas e 8 de 8 defeitos pegos
 - 17:35 colhido PILULA-UMA-MEDIDA r_chamado3/r.rc (17:34 rc=0): o chamado aberto provado, código certo verde nas duas cascas e 14 de 14 defeitos pegos
+- 17:49 colhido CENTRAL-DE-ACAO-LISTA-F5 c75/rodada_k/host/r.rc (17:47 rc=1): 149 selos verdes e um vermelho, o da mensagem: o commit da contagem do vigia dizia padrao=n/a e mexe em código de negócio; a mensagem se acerta sem mudar código
+- 17:49 colhido CENTRAL-DE-ACAO-LISTA-F5 c75/rodada_k/pouso/r.rc (17:47 rc=2): não abriu nenhum merge; nada subiu
+- 17:49 comboio: as quatro peças do c75 se juntam às cinco do c76 numa bateria só, depois das 19:15
+- 17:50 colhido LIVRO-ULTIMA-VOLTA-0101-1700 r.rc (17:49 rc=0): aval conferido no Codex; o construtor do livro abriu às 17:49
+- 17:51 colhido V3-MENOS-DE-UM-SEGUNDO-0101-1710 r.rc (17:50 rc=0): aval conferido no Codex, sem divergência; o construtor do motor abre
+- 17:51 colhido PILULA-UMA-MEDIDA construtor_colabg9/r.rc (17:51 rc=0): a gaveta da ficha saiu igual ao ensaio provado; commit d9734e5fb; a leitura do Codex abriu
+- 17:52 colhido PILULA-UMA-MEDIDA construtor_chamado2/r.rc (17:52 rc=0): o chamado aberto entregue pelo construtor; o fechamento confere contra o ensaio e chama a leitura
