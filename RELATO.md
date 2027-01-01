@@ -32514,3 +32514,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:04 DESPACHO O280: prova da fatia 10 com 14 defeitos -> pistas | leitura, atrás dela -> Codex verificador (verif_f10a)
 - 01:06 colhido PIRAMIDE-DOS-JUIZES laco_22/r.rc (01:02 rc=0): mesma classe de 24/12; DECIDIDO PELA LEI CORTES.md:4702-4704: a última volta corrige só os cinco pontos, e o que não se provou fica como "a conferir", destino ESMERIL-V2 | contestável
 - 01:06 DESPACHO PIRAMIDE-DOS-JUIZES: volta 2 de 2 da guarda -> Codex construtor (construtor_p22b)
+- 01:13 colhido CENTRAL-DE-ACAO-LISTA-F5 r_eq1/r.rc (01:12 rc=1): peça 4 com todos os vizinhos verdes; só o teste novo caía, por escrita dele
+- 01:13 superado CENTRAL-DE-ACAO-LISTA-F5 r_eq2/r.rc (01:12 rc=9): parada por mim; prova r_eq3 com o teste acertado em 7318feff8f
+- 01:13 DESPACHO O280: acerto da volta 1 da fatia 10, antes da leitura (causa em par quebra a ordenação) -> Codex construtor (construtor_f10b)
+- 01:14 colhido O280 r_f10a/r.rc (01:14 rc=1): fatia 10, treze dos catorze defeitos pegos pelo teste certo e os vizinhos verdes; o código certo caiu num teste só (causa em par quebra a ordenação), no acerto em construtor_f10b
