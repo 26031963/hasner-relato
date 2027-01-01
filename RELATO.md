@@ -32555,3 +32555,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:06 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_eq2/r.rc (02:05 rc=0): segura um, sem ter reproduzido: digitar o dia e clicar direto no PDF; pelo item (2) do TELA-SO-DEFEITO-SEGURA a sessão mede no navegador, em r_eq5
 - 02:06 colhido PIRAMIDE-DOS-JUIZES logs/avais/QUATRO-RESPOSTAS-0101-0205/r.rc (02:06 rc=0): conferência verde dos quatro itens
 - 02:07 DESPACHO PIRAMIDE-DOS-JUIZES: a linha trocada e o teste da função dividida -> Codex construtor (construtor_p22c), armado atrás da gaveta
+- 02:09 colhido CENTRAL-DE-ACAO-LISTA-F5 r_eq5/r.rc (02:08 rc=0): medida: o primeiro clique se perde, o segundo funciona, sem dia errado; a peça 4 segue para o c71, e o gesto vai à fila
