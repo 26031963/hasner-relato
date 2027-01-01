@@ -20298,6 +20298,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 19:07:57 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:121360ebfc (2524 car., na trilha privada)
+
 **01/01 18:25:02 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:ac40eb8aff (1395 car., na trilha privada)
 
 **01/01 18:11:50 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b89f262a2b (1281 car., na trilha privada)
@@ -33326,3 +33328,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:58 colhido ENTRADA-LOTE57-0101 r.rc (18:58 rc=0): dezenove linhas com destino no BACKLOG. Nenhuma obra nova; o nome com apóstrofo vira fatia da PILULA-UMA-MEDIDA, e três esperam palavra (o vão da jornada, a revisão dos testes do inventário e a E4B dos 24).
 - 18:59 DESPACHO PILULA-UMA-MEDIDA: entrada e contrato dos erros pequenos de tela que sobraram das leituras -> Codex (dossie_tres_erros)
 - 18:59 colhido O280 construtor_j8/r.rc (18:58 rc=0): a cópia é igual ao ensaio; 16 de 20 de produto e 38 de 45 de teste, somando a volta e o acerto. A leitura sai quando a prova fechar.
+- 19:04 DESPACHO ENTRADA-LOTE58-0101: dezoito linhas da fila -> Codex
