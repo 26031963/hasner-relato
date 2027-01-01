@@ -33393,3 +33393,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 20:03 colhido PILULA-UMA-MEDIDA r_tela/r.rc (20:01 rc=0): os 11 defeitos plantados foram pegos e as 7 partidas certas passaram; faltam construtor_tela5 e verif_tela, depois da bateria do c76c
 - 20:09 O280 fatia 9b: ensaio refs/ensaio/o280-k2 (5ecf391db5) sobre o acerto do um segundo; 72 linhas de produto e 66 de teste, dentro de 75/66; prova r_k2 na pista3 com 22 defeitos plantados; o construtor repete a troca quando o acerto tiver leitura verde
 - 20:09 O280 achado no ensaio da 9b: feriado trabalhado em dia previsto, com dobra, sai da resposta do dia como dia sem decisão suficiente (480 previstos, 480 trabalhados, 480 em dobro, e mesmo assim 480 descobertos); é o caso 4 do contrato da 11, entra na 11a, que já abre o arquivo lavratura_dia.py
+- 20:13 colhido O280 r_k2/r.rc (20:12 rc=0): os 22 defeitos plantados na 9b foram pegos, e o código certo passou com os vizinhos (287 testes)
+- 20:13 DESPACHO O280: fatia 9b, a mesma troca do ensaio k2, leitura armada atrás -> Codex; espera a leitura do acerto (verif_j9)
+- 20:13 O280 segundo achado para a 11a: a extra recusada no dia volta pela conta da semana, 240 à espera onde a regra dá 120; medido nas funções do motor; caso 2 do contrato
