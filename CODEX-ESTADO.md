@@ -1,7 +1,87 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 16:49** · publicado em **01/01/2027 16:49** (UTC-3)
+> Ultima resposta processada: **01/01/2027 16:50** · publicado em **01/01/2027 16:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 16:50 · sessao 2cccaeb30ad8 · - · - · origem=Ronald (tmux)
+
+- 2107, LASTRO-PARTE-3 — **JA FAZ**. Fechada em 24/11. O sinal síncrono e a reabertura acordam a célula pela mesma porta. Medida de 06/11 07:40, zero chamados fecháveis sem evento. `app/docs/BACKLOG.md:2107`, `app/chamados/signals.py:271-293`, `app/chamados/services/disputa_emissao.py:1869,1900-1903`.
+- 2113, R1-REMEDE — **FECHAR**. Medida entregue em 06/11, posteriormente atualizada em 24/11. `app/docs/BACKLOG.md:2113`, `app/core/placar_estrutural.py:126-136`.
+- 2114 e 2115 itens 4–7 — Uma obra de publicação da fonte do R1. A data pode divergir da prova, o número antigo permanece publicável e o selo confere referências textuais. O defeito de data foi confirmado em 06/12. Teto sugerido, uma volta. Item 3 já corrigido, item 6 depende do arquivo de medida ausente. `app/docs/BACKLOG.md:2427`, `bin/gerar_estado.py:32-56,146-175`, `app/core/tests/test_r1_termometro_uma_medicao.py:49-72`, `app/core/espelho_verdade.py:189`.
+- 2118 — **FATIA DE O280**. Divergência de horas da comp. 10 medida em 06/11, recorte atual [nao verificado]. `app/docs/BACKLOG.md:2118`, `app/ponto/management/commands/diff_calculador.py:384-399,490-500`.
+- 2119 — **FATIA DE O280**. Ainda há possibilidade de mapa vazio sem pares, mas os dias explicitamente bloqueados já passaram a integrar seu universo. Sombra de 19/12 registra 76 pessoas e 1.844 dias na comp. 12; dano ao pagamento [nao verificado]. `app/docs/BACKLOG.md:2119`, `app/ponto/calculador/alimentacao.py:566-588`, `app/ponto/services/dia_pago.py:331-340`, `app/ponto/services/fechamento.py:1517-1565`.
+
+## 01/01 16:50 · sessao 042218ee17ab · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: verde | proximo: RED-CERTO, mutantes e navegador pela sessão | onde: app/chamados/tests/test_chamado_no_modelo.py:45
+
+Diff entregue na cópia, nos cinco arquivos previstos, dentro do teto. Conferência estática concluída. Homologação pela sessão pendente.
+
+### D-1 a D-12
+
+| Decisão | Entrega | Onde |
+|---|---|---|
+| D-1 | Cabeçalho da casa, metadados abaixo do título. | `app/templates/chamados/detalhe_local.html:31` |
+| D-2 | Marcas de situação e urgência, com textos e títulos preservados. | `detalhe_local.html:46`, `app/static/css/hasner-ponto.css:413` |
+| D-3 | Dez quadros com `hx-card` e `hx-card-title`, na ordem original. Faixas de 3px. | `detalhe_local.html:74`, `hasner-ponto.css:414` |
+| D-4 | Linha do tempo, autoria, datas, conteúdo e PDF. | `detalhe_local.html:82`, `hasner-ponto.css:427` |
+| D-5 | Ícones SVG do sprite da casa. | `detalhe_local.html:24`, `detalhe_local.html:108` |
+| D-6 | Quatro botões vermelhos, regra local com hover e demais botões próprios azuis. | `detalhe_local.html:135`, `:176`, `:246`, `:247`, `hasner-ponto.css:406` |
+| D-7 | Avisos de restrição e formulários condicionados a `pode_agir`. | `detalhe_local.html:218`, `:275` |
+| D-8 | Competência pelo fim da janela da empresa da pessoa. | `app/chamados/services/acoes_chamado.py:565`, `detalhe_local.html:330` |
+| D-9 | Título, frase e botão da disputa corrigidos. | `detalhe_local.html:258`, `:264`, `:286` |
+| D-10 | Cabeçalho e botões com quebra de linha, campos com largura do formulário. | `hasner-ponto.css:416`, `:422` |
+| D-11 | **105 → 0 atributos `style=`**. | `detalhe_local.html:9` |
+| D-12 | Matriz por conta, competência, PDF auditável e navegador nas duas cascas por mouse e teclado. | `test_chamado_no_modelo.py:45`, `:77`, `:89` |
+
+A competência acrescenta **uma consulta à empresa quando há empresa vinculada**, pela leitura de `corte_da_empresa`. Sem empresa, a função usa o corte padrão. Contagem efetiva em execução [nao verificado]. `app/ponto/janelas.py:48`, `acoes_chamado.py:568`.
+
+A paridade do rótulo com o aplicativo continua cobrando uma única marca de situação e seu texto. `app/api/tests/test_rotulo_da_espera_no_app.py:85`.
+
+### Teto
+
+| Arquivo | Linhas adicionadas |
+|---|---:|
+| `detalhe_local.html` | 140 |
+| `acoes_chamado.py` | 8 |
+| `hasner-ponto.css` | 27 |
+| **Produto** | **175/175** |
+| `test_chamado_no_modelo.py` | 139 |
+| `test_rotulo_da_espera_no_app.py` | 1 |
+| **Testes** | **140/140** | [nao verificado]
+
+Maior linha adicionada medida com 234 colunas. Conferência por `git diff --numstat HEAD`, incluindo o arquivo de teste novo. [nao verificado]
+
+### RED esperado na base
+
+- `test_quadros_e_restricoes` — faltam os títulos dos quadros no modelo. `test_chamado_no_modelo.py:45`.
+- `test_competencia_pelo_fim_da_janela` — o mês e o ano fixos divergem da competência esperada. `test_chamado_no_modelo.py:77`.
+- `test_navegador` — a raiz e a aparência exigidas pelo teste ainda não existem. `test_chamado_no_modelo.py:89`. [nao verificado]
+
+### Doze defeitos para plantar
+
+| Nº | Trecho literal e troca proposta | Teste que deve cair | [nao verificado]
+|---|---|---|
+| 1 | `<h1>{{ chamado.assunto\|default:chamado.titulo }}</h1>` — mover para depois do parágrafo de metadados. `detalhe_local.html:31` | Navegador, metadados (`:130`). |
+| 2 | `<h2 class="hx-card-title">Descrição</h2>` — mover o quadro inteiro para depois de Atualizações. `detalhe_local.html:75` | Página, ordem (`:65`). |
+| 3 | `<use href="#icon-warning"/>` — substituir o SVG do título da exceção por `⚠️`. `detalhe_local.html:211` | Página, título da exceção (`:65`). |
+| 4 | `class="hx-btn hx-btn-danger">Nao, recuso` — trocar `danger` por `primary`. `detalhe_local.html:135` | Navegador, cor da recusa (`:125`). |
+| 5 | `value="autorizar_geofence_advertir" class="hx-btn hx-btn-danger"` — trocar `danger` por `primary`. `detalhe_local.html:246` | Navegador, cor da advertência (`:125`). |
+| 6 | `#chamado-aberto button[type="submit"].hx-btn-danger` — ampliar para `#chamado-aberto button[type="submit"]:is(.hx-btn-danger,.hx-btn-sm)`. `hasner-ponto.css:406` | Navegador, cor dos botões incluídos (`:125`). |
+| 7 | `or chamado.modulo_origem == "gps_ausente"` — trocar por `or is_gestor and chamado.modulo_origem == "gps_ausente"`. `detalhe_local.html:234` | Página, visibilidade do GPS para titular (`:53`). |
+| 8 | `{% if pode_agir %}` antes do formulário de regularização — deslocar a condição para antes do botão, deixando o formulário exposto. `detalhe_local.html:275` | Página, ausência de `resolucao` para outra área (`:75`). |
+| 9 | `{% if fu.anexo_pdf %}` — trocar por `{% if fu.anexo_pdf and is_gestor %}`. `detalhe_local.html:97` | Página, PDF visível ao titular (`:67`). |
+| 10 | `_, fim = janela_atual(timezone.localdate(), chamado.colaborador.empresa_id)` — trocar por `fim = timezone.localdate()`. `acoes_chamado.py:568` | Competência após o corte (`:82`). |
+| 11 | `chamado.colaborador.empresa_id` — trocar por `None` na chamada de `janela_atual`. `acoes_chamado.py:568` | Competência da empresa com corte 25 (`:82`). |
+| 12 | `onclick="return (hxConfirmSubmit(this, 'Recusar a nova escala? Sua escala volta a como estava antes.'));"` — trocar por `onclick="return true;"`. `detalhe_local.html:134` | Navegador, confirmação da recusa (`:137`). |
+
+### Sem prova nesta volta
+
+- Execução do RED, morte dos mutantes, suíte inteira e comportamento efetivo no Chromium [nao verificado]. [nao verificado]
+- Fotografias de antes e depois [nao verificado].
+- Contagem real de consultas e dados de produção [nao verificado].
+
+A sessão recebe o diff para executar essas provas e encaminhar ao verificador.
 
 ## 01/01 16:49 · sessao 38a05728292b · - · - · origem=Ronald (tmux)
 
@@ -864,26 +944,4 @@ Selos novos propostos e respectivos plantios [nao verificado].
 
 A autorização de aparência satisfaz L13. O teto e o rito estão expressos no aval fornecido. `app/docs/LEIS-UI.md:216-227`, `CLAUDE.md:162-179,205-234,255-282`. Se o diff tocar pasta `ponto` ou `folha`, exige também leitura final Opus com APROVA-DIFF.
 
-## 01/01 16:20 · sessao 36c72654b137 · - · - · origem=Ronald (tmux)
-
-| BACKLOG | Saída | Motivo e prova |
-|---|---|---|
-| 1930 | JA FAZ | Abono integral zera pontualidade. `app/ponto/motor_calculo_v2.py:1259`, `app/ponto/turnos.py:2946`. |
-| 1932 i–ii | JA FAZ | Folga autorizada e dia bloqueado têm testes próprios. `app/ponto/tests/test_he100_dia_sem_previsto.py:270`, `:279`. |
-| 1932 restante | ESPERA PALAVRA | Universo de 79 pessoas sem defeito quantificado. `app/docs/BACKLOG.md:1932`, `app/docs/CORTES.md:3750`. |
-| 1935 | FECHAR | Teto efetivo de 30 segundos substitui declaração de 20. `app/config/crons_duracao.json:21`, `app/config/crons.py:169`. |
-| 1937 | FECHAR | Exceção ainda suprimida, porém 0/555 pessoas sem memo em 17/12. `app/docs/BACKLOG.md:1937`, `app/ponto/services/esmeril_espelho.py:195`. |
-| 1938 E1/E2 | JA FAZ | Batida e regeneração acionam reconciliação. `app/ponto/signals.py:253`, `app/ponto/portas/celula.py:653`. |
-| 1939 | FECHAR | 2/80 em 17/12, lavra semanal, abaixo do piso. `app/docs/BACKLOG.md:1939`, `app/config/crons.py:672`, `CLAUDE.md:265`. |
-
-Consultas, ressalvas sobre as medidas e referências complementares encaminhadas ao agente principal. Nenhuma construção independente abre nestes seis registros.
-
-## 01/01 16:19 · sessao 4944945fd5e3 · - · - · origem=Ronald (tmux)
-
-1951 permanece congelada. Todos os 23 lugares J continuam inscritos no teste e no código. A troca dos 14 do motor e três do fechamento pertence à O280. Os seis restantes esperam nova palavra do Ronald, sem prazo determinado. A dívida conserva o placar 19/20. `app/ponto/tests/test_contract_no_batida_date.py:173`, `app/docs/CORTES.md:3701`, `app/docs/CORTES.md:3750`.
-
-A medida registrada de 29/12 às 02:50 resolveu 40 de 46 dias mediante cadastro ou tipo de marca. Quatro pessoas totalizaram 240 minutos de pausa paga indevidamente, sendo duas pessoas e 120 minutos na competência 12. Col1102, 20/12, 18:57–01:01 e 02:01–06:51, recebe hoje 60 minutos de pausa que efetivamente fez. O correto é zero de pausa paga e 655 minutos trabalhados. A atribuição desse dano a cada lugar J é [nao verificado]. `app/docs/CORTES.md:3747-3749`.
-
-As sondas apenas propostas, as referências específicas de cada local e as dependências foram encaminhadas ao agente principal. Nenhuma consulta de produção ou escrita foi executada.
-
-_3051 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3053 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
