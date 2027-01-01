@@ -1,7 +1,57 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 00:13** · publicado em **01/01/2027 00:13** (UTC-3)
+> Ultima resposta processada: **01/01/2027 00:13** · publicado em **01/01/2027 00:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 00:13 · sessao 53e74b43d8f5 · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 9 | proximo: guardar a fatia 8, terceira volta esgotada | onde: app/ponto/calculador/he_diaria.py:133
+
+**1. W-1 — Bloqueio 1**
+
+- Trabalho 490, base 470, ponta 20, previsto 480: pendência 10. Autorizado, HE 10. Com dez declarados e feitos na saída: trabalho 500, decidida 10, pendência 10, autorizada 20. `app/ponto/calculador/he_diaria.py:117–137`.
+- Escala 08–13: trabalho 360, previsto 240, devolução autorizada 30, HE 90. Com janela ativa, a guarda corretamente deixa a pendência indeterminada. `app/ponto/calculador/intrajornada.py:25–45`, `app/ponto/calculador/he_diaria.py:133`.
+- Partido: 540 × 8/7 − 480 = 137,142857 decididos. Mais 30 minutos noturnos produzem 34,285714 pendentes. Correto. `app/ponto/calculador/he_diaria.py:122–137`.
+- Dia comum com pausa gozada de 60 minutos e cadastro de 60 passa pela guarda sem dúvida adicional. `app/ponto/calculador/he_diaria.py:133`.
+- **Contraexemplo próprio:** escala 08–14:55, pausa 11–11:55, previsto 360, saída 15:00. Base 360, trabalho 365, devido passa de 55 para 60. A supressão de cinco minutos é tolerada, devolução continua zero. A HE autorizável é zero pela tolerância, mas a guarda produz pendência indeterminada. `app/ponto/calculador/intrajornada.py:45–93`, `app/ponto/calculador/he_diaria.py:132–139`.
+- Segundo caso próprio: escala 08–13:30, pausa de 30, saída 15:00, ajuste individual de 30 comprovado. Devido 30 nas duas hipóteses, devolução zero, pendência correta 90. A guarda usa piso bruto de 60 e produz dúvida excedente. `app/ponto/calculador/intrajornada.py:32–44`, `app/ponto/calculador/he_diaria.py:133`.
+
+**2. W-2 — Conforme.** Vão de dez minutos, vão entre jornadas diferentes e duração sem batida deixam a antecipada indeterminada com a causa do almoço. Vão de 45 minutos da mesma jornada dá 285. Identidade ausente pode retirar o número anteriormente calculado pela fatia 5, conforme exigência expressa de W-2. `app/ponto/calculador/pontualidade.py:109–119`.
+
+**3. W-3 — Conforme.** As três guardas preservam atraso, antecipada e total zero, teto e tolerância indeterminados e causa dupla. Sem abono, preservam a dúvida. `app/ponto/calculador/pontualidade.py:95–97,129–144`.
+
+**4. W-4 — Bloqueio 2.** Ambas recusadas dão zero, inclusive com indenizado zero. Recusa e silêncio dão dúvida. `app/ponto/calculador/noturno.py:78–88`.
+- Contraexemplo: feriado 5x2, jornada normal 08–17 com pausa integral e recusa, seguida de folga 18–22 autorizada, ambas classificadas corretamente, indenizado zero. A volta 2 entregaria 240 de HE100 na segunda jornada. A guarda `any` da volta 3 apaga esse número decidido. W-4 autorizou a dúvida para recusa com silêncio. `app/ponto/calculador/noturno.py:82–94`, `app/ponto/calculador/he_diaria.py:88–104`.
+
+**5. W-6 — Conforme nos casos conferidos.** Base 240/real 390 dá dúvida, 375/390 dá 60, e 300/390 com cadastro e ajuste de 30 dá 30. Sem comprovação do ajuste, dúvida fundamentada. `app/ponto/calculador/intrajornada.py:25–44`.
+- Pode haver piso potencial com trabalho publicado zero, quando toda a entrada foi excluída. A comparação com a base zero preserva a dúvida na consulta falhada. `app/ponto/calculador/pausa_janela.py:119–130`, `app/ponto/calculador/intrajornada.py:29–44`.
+- B04 conserva a cota declarada de 60, inclusive quando a devolução está indeterminada. `app/ponto/calculador/he_diaria.py:126–152`, `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:30–36`.
+
+**6. W-0 — Conforme.** Restaurada a dúvida integral, com `valoração da volta da pausa indeterminada`. `app/ponto/calculador/noturno.py:66–71`.
+
+**7. Ordem.** Somas e uniões independem da ordem anterior. `rs[0].extras` recebe cadastro comum ao dia. Ordenação cronológica favorece a verificação dos descansos. Empates entre blocos distintos com a mesma entrada [nao verificado]. `app/ponto/calculador/pausa_janela.py:75–77,130–131`, `app/ponto/calculador/pontualidade.py:93–113`.
+
+**8. Herança — Bloqueio 3.** A retirada do retorno antecipado do abono integral altera respostas da fatia 5 fora das três guardas de W-3.
+- Folga trabalhada com abono integral passa da causa `ausência integral` para `folga sem previsto`. Na escala por duração do B14, acrescentar abono integral muda o teto anterior de 89 para 29, pela dedução dos 60 minutos cadastrados. `app/ponto/calculador/pontualidade.py:135–136,156–168`, `app/ponto/tests/test_o280_bateria_da_lei.py:6914–6920`.
+- Equivalência integral das demais respostas das fatias 5–7 [nao verificado].
+
+**9. Testes.** As quatro curas passaram e os 26 defeitos plantados foram mordidos, conforme placar fornecido. `x_7_placar.txt:1–30`. As asserções principais têm gabaritos literais. A injeção de indenizado zero verifica a guarda, mas deixa descoberta a combinação recusa/autorização. `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:143–152`. RED integral na BASE [nao verificado].
+
+**10. Teto e proibidos.** Produto 152+14+41+8+39+1 = **255/255**. Testes 161+1+22+7+27 = **218/218**, contados pelo x_1 fornecido. `x_3_construtor.md:3`. Hash e numstat independentes [nao verificado]. [nao verificado]
+- Pelo patch fornecido, v2, fechamento, espelho e folha intocados. Nenhum campo, tela, migration, fatia 9+, lei numerada nova, exceção pessoal, nome ou CPF acrescentados. Porta nova restrita ao DIFF e ao noturno. `app/ponto/management/commands/diff_calculador.py:90–97`, `app/ponto/tests/test_s5b_porta_unica.py:66–98`.
+- Sem novos `noqa` ou `type: ignore` no patch. Retirada dos testes de V-4(b) expressamente autorizada por W-0. Igualdade do dinheiro pago e da competência gravada [nao verificado]. [nao verificado]
+
+**Fila preservada e ampliada**
+
+- n03, primeira chamada da janela. `app/ponto/calculador/noturno.py:32`.
+- Folga incerta, intermitente e folga-feriado. `app/ponto/calculador/he_diaria.py:79–104`.
+- Cadastro do degrau e folga-feriado 12x36. `app/docs/BACKLOG.md:1056,3468`.
+- Compensação e HE semanal. `app/ponto/calculador/he_diaria.py:127`.
+- Abono sobre parte fechada de jornada aberta. `app/docs/BACKLOG.md:1787`.
+- Composição da competência e trabalho órfão. `app/ponto/services/fechamento.py:1022`.
+- F7-O, entrada 04:55 e prorrogação. `app/ponto/calculador/noturno.py:23`.
+- Volta da pausa indeterminada, redução W-0. `app/ponto/calculador/noturno.py:67–71`.
+- Pendência realmente indeterminável por devolução ou medida legal da ponta. `app/ponto/calculador/he_diaria.py:131–139`.
 
 ## 01/01 00:13 · sessao 1bedb2486bff · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -860,16 +910,4 @@ Resultado dos oito mutantes [nao verificado].
 
 **LEI-AKITA:** origem=`_lista_tabela.html:16`; testemunha=`hasner-ponto.css:448-524`; RED=`test_lista_no_modelo.py:85`; juízes novos=0; padrão=Single Source of Truth.
 
-## 31/12 23:33 · sessao f644619ec9eb · - · - · origem=Ronald (tmux)
-
-W-6 exige 6 linhas novas estimadas em `intrajornada.py:29–30`. Calcular o piso autorizado por `sum(r.minutos_reais for r in rs)`, considerar o ajuste individual comprovado e comparar o devido efetivo, incluindo o intervalo cadastrado (`pausa_janela.py:119–130,148–150`).
-
-- Base 240, trabalho 390 → devido 0 ou 60. Com falha, devido e indenizado `None`, causa `decisão indisponível`.
-- Base 375, trabalho 390 → devido 60 nas duas hipóteses.
-- Contraexemplo da comparação dos pisos brutos: base 300, trabalho 390, mínimo e cadastro 30, ajuste comprovado → devido 30 em ambas (`intrajornada.py:28–38`).
-- B04 existente conserva seus 60 minutos declarados (`test_v3_he_diaria_dos_julgados.py:30–36`). Para preservar declaradas também quando W-6 torna a devolução incerta, são necessárias substituições nas linhas 109, 128–131 e 146 de `he_diaria.py`, já comunicadas.
-- Teste de falha em H-15 requer 3 linhas, mais 2 para provar diretamente a obrigação invariável (`test_v3_intrajornada_julgada.py:125–128`). [nao verificado]
-
-Numstat contra o pai e execução dos testes [nao verificado]. [nao verificado]
-
-_2727 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2728 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
