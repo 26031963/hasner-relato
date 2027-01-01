@@ -1,7 +1,56 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 06:48** · publicado em **01/01/2027 06:48** (UTC-3)
+> Ultima resposta processada: **01/01/2027 06:55** · publicado em **01/01/2027 06:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 06:55 · sessao 7881b11b38a2 · ACABAMENTO-LAUDO-FILA · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 0 | proximo: preservar leitura de fotos antigas e reforçar ausências nos testes | onde: app/folha/retrato_folha.py:124
+
+**1. Os cinco leitores**
+
+- Lista da Folha, apresentação. `app/folha/views_gestao.py:51`
+- Lista anterior, apresentação. `app/folha/views_retrato.py:342`
+- PDF, apresentação. `app/folha/views_retrato.py:481`
+- Gaveta do Raio-X, apresentação. `app/folha/views_retrato.py:576`
+- Gaveta individual, que já usava `br`. `app/folha/retrato_folha.py:1365`
+- O filtro compara a data gravada antes da formatação. Nenhuma gravação ocorre nessa função. `app/folha/retrato_folha.py:115`
+- A busca em `bin/tests` não encontrou leitor desse texto. Execução dos selos de host [nao verificado].
+
+**2. Entrada estranha — bloqueio 1**
+
+- `''` continua vazio. `None` antes aparecia como `None` nos quatro leitores alterados, agora aparece vazio. `app/core/filtro.py:298`
+- Número positivo ou booleano verdadeiro lança `TypeError` em `br`, enquanto antes `str` devolvia texto. `app/core/filtro.py:303`
+- A regressão ocorre sem filtro de período. Com filtro, valores incompatíveis já podiam falhar na comparação. `app/folha/retrato_folha.py:1569`
+- Fotos sem a chave continuam funcionando. A existência de fotos com datas inválidas em produção é [nao verificado].
+
+**3. Virada do ano**
+
+- Competência 01/2027 cobre 21/12/2026 a 20/01/2027. Com a competência visível, DD/MM identifica unicamente o dia. `app/ponto/janelas.py:22`, `app/templates/folha/_gestao_barra.html:4`
+
+**4. Testes** [nao verificado]
+
+- Dia a dia, HE e dois donos — preserva as conferências e acrescenta a integridade da foto. `app/folha/tests/test_gestao_folha.py:329`
+- R3 — preserva busca, pessoas e recolhimento. `app/folha/tests/test_gestao_folha.py:712`
+- R4 — preserva detalhe individual e acrescenta conferência do Raio-X. `app/folha/tests/test_gestao_folha.py:727`
+- R5 — preserva período, contagem e saldo, rejeitando também ISO. `app/folha/tests/test_gestao_folha.py:759`
+- Tela e PDF — preservam associação entre motivo e dia, contagem e foto, exigindo DD/MM. `app/folha/tests/test_retrato_por_que_por_dia.py:401,483`
+- `_rotulo_projetado` — preserva as três conferências de significado dos motivos. `app/folha/tests/test_retrato_por_que_por_dia.py:1594,1663`
+- Navegador A — mantém presença dos dois dias. `app/folha/tests/test_smoke_gestao_folha.py:466`
+- Navegador B — mantém presença de 04/09 e ausência de 02/09. `app/folha/tests/test_smoke_gestao_folha.py:471`
+- Navegador na janela — mantém presença de 02/09 e ausência de 07/09. `app/folha/tests/test_smoke_gestao_folha.py:520`
+- **Bloqueio 2:** nenhuma ausência procura somente o formato antigo, porém as ausências agora aceitam vazamento misto de datas ISO. Exemplo concreto seria B mostrar 04/09 junto com 2026-09-02. `app/folha/tests/test_gestao_folha.py:744`, `app/folha/tests/test_smoke_gestao_folha.py:471,520`
+- Os cinco defeitos plantados têm testes que falham, segundo `x_2_placar.txt:2-6`. Cura com 1.877 testes e 27 pulados, `x_2_placar.txt:1`. [nao verificado]
+- Teto pelo patch fornecido, produto 4/6 e testes 30/30. Conferência independente sobre a base [nao verificado]. [nao verificado]
+
+**5. ISO ainda visível**
+
+- Lista, gavetas e PDF examinados, nenhuma ocorrência explícita restante nos motivos diários. `app/templates/folha/_gestao_lista.html:47`, `app/templates/folha/_retrato_o_que_fazer.html:36,46`, `app/folha/views_retrato.py:483,576`
+
+**6. Mensagem e LEI-AKITA**
+
+- Coerentes com o corte, com a origem única, a testemunha e os leitores. A gaveta compreende Raio-X e ficha individual. `app/docs/CORTES.md:4338`, `app/folha/retrato_folha.py:105`, `app/folha/tests/test_gestao_folha.py:343`
+- Hash e mensagem efetivamente gravada no Git [nao verificado]. A cópia disponível não contém o repositório Git.
 
 ## 01/01 06:48 · sessao 4bacbcfe573d · GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO · verificador · origem=Code
 
@@ -855,20 +904,4 @@ A cópia não contém `x_1_linhas.md`. Usei o anexo fornecido. O hash não pôde
 
 **Nenhuma obra independente abre nesta entrada.** `CLAUDE.md:255-283`
 
-## 01/01 06:09 · sessao e1197cb62f7a · - · - · origem=Ronald (tmux)
-
-GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO segue aberto. A obra-mãe pousou em 25/12 e o saldo ficou fora das fatias posteriores. BACKLOG.md:3066,3070; CORTES.md:2095,2169. [nao verificado]
-
-| Item | Saída | Evidência |
-|---|---|---|
-| F1 | FATIA DE GESTAO-DE-CAMPO | 226 ocorrências em 120 dias, 24/12. Correção seguida de validação gera dois registros classificados como atos. `chamados/services/acoes_disputa.py:524,533`; `core/atos_de_gestao.py:357–362`. |
-| F2 | FATIA DE GESTAO-DE-CAMPO | Cerca de 80 atos de “trabalhou”, 24/12. Classificação omite veredito, encerramento, arquivo e perfil; setor já contemplado. `ponto/services/veredito_celula.py:723`; `chamados/views_disputa_admin.py:80`; `chamados/views_arquivar.py:43`; `core/credenciais.py:230`; `core/atos_de_gestao.py:416,447`. |
-| F4 | FECHAR | [nao medido]. Rótulo vem do cadastro. `core/atos_de_gestao.py:128–137`; `ponto/catalogo/ausencias.py:249–251`. |
-| F5 | FECHAR | 15 frases antigas, 24/12. Nome depende do objeto sobrevivente. Ausência de fonte não permite preencher nome. `core/atos_de_gestao.py:64–65,460–461,483–501`. |
-| F6 | FECHAR | [nao medido]. Consulta usa papel atual ou ligação registrada. `core/atos_de_gestao.py:679–684`; `api/login_helpers.py:95–104`. |
-| F8 | FECHAR | [nao medido]. Histórico usa primeiro instante do clique agrupado, última atividade usa máximo bruto. `core/atos_de_gestao.py:607–622,734–744`. |
-| N1 | JA FAZ | Uma linha em 120 dias, 24/12. Comando agora grava evento com antes/depois. Falha residual da trilha [nao verificado]. `ponto/management/commands/curar_ausencia_sem_fim.py:50–66`; `core/observ.py:94–99,152`. |
-
-F1 e F2 juntos numa eventual fatia da lista de atos, uma volta proposta, somente leitura de trilhas. CORTES.md:1942–1943 exige catálogo único. CORTES.md:4876 mantém atos sem frase contabilizados na Central. A dispensa original expirou em 26/12 às 18:58, conforme CORTES.md:1946. Cruzamento com obra guardada [nao verificado] se restrito a `core/atos_de_gestao.py` e `core/tests/test_painel_campo.py`. N1, se exigir atomicidade adicional, toca `ponto/services/ausencia.py:2033–2048`.
-
-_2796 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2797 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
