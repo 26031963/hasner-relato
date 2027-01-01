@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 20:40** · publicado em **01/01/2027 20:40** (UTC-3)
+> Ultima resposta processada: **01/01/2027 20:41** · publicado em **01/01/2027 20:42** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 20:41 · sessao 4f6707ed93a1 · - · - · origem=Ronald (tmux)
+
+- 2728, a/b — FECHAR. Comentários incorretos, regra executada corretamente. `app/escala/utils.py:1362-1382`, `app/chamados/juizes.py:517-545`.
+- 2729 — ESPERA PALAVRA. Corte vigente autoriza a ordem existente. O mapa posterior libera somente leitura. `app/docs/PROMPTS.md:2891-2892`, `app/docs/CORTES.md:1192-1196`.
+- 2734 — FECHAR. Absorvida pela RAIZ-DA-DISPUTA em 18/12. A identificação de duas pausas ainda merece conferência pela dona. `app/docs/RELATO-ARQUIVO.md:61035`, `app/chamados/services/declaracao_texto.py:54-62`.
+- 2740 — FATIA DE RAIZ-DA-DISPUTA. As 18 disputas foram encerradas em 15/11. Falta o contador geral de disputas abertas classificadas como fecháveis pelo C7. `app/docs/BACKLOG.md:2739`, `app/chamados/services/becos.py:26-35`.
+- 2741 — FECHAR pelo saldo informado de zero grupos em 12/12. O código ainda preserva linhas sem episódio, portanto a cura integral da regra D8 permanece [nao verificado]. `app/docs/BACKLOG.md:2740`, `app/chamados/services/fio.py:1948-1989`.
+
+Sondas e exemplos detalhados enviados ao agente principal. Nenhuma escrita ou execução de suíte. [nao verificado]
 
 ## 01/01 20:40 · sessao c8cac346340b · ENTRADA-LOTE62-0101 · leitura · origem=Code
 
@@ -693,28 +703,4 @@ RESUMO: verde | fila 2 | proximo: encaminhar para leitura final | onde: app/pont
 1. Na ciência por pessoa, um recorte por dono pode anunciar menos dias que o POST alcança. Exemplo hipotético com dois dias pendentes de donos diferentes. A questão pertence ao gesto individual preexistente. `app/templates/ponto/gestao_he.html:135-154`, `app/ponto/views.py:604`
 2. Complementar o RED com combinações de filtros, demais estados e POST global sem busca após a ciência do EVENTO. Execução desses casos específicos [nao verificado]. `app/ponto/tests/test_tela_gestao_he_forma_b.py:179-197`
 
-## 01/01 20:22 · sessao 2ef0314eaffa · QUARENTENA-VENCIDA · construtor · origem=Code
-
-RESUMO: verde | proximo: Code rodar RED, mutantes e suíte | onde: app/colaboradores/views.py:570
-
-Troca aplicada. Os quatro hashes resultantes coincidem com o anexo, inclusive o da fixture com CPF mascarado. Concordo com todas as linhas. [nao verificado]
-
-**Decisões implementadas**
-
-- Q-1 — Contexto da ficha recebe `pautas_do_colab(colaborador)`. `app/colaboradores/views.py:570`
-- Q-2 — Três entradas retiradas da quarentena, cabeçalho preservado. `app/core/testes_em_quarentena.txt:1`
-- Q-3 — Relógio do `EsmerilTest` congelado no instante acordado. `app/ponto/tests/test_esmeril_espelho.py:20`
-- Q-4 — Teste exige a presença da pauta própria e a ausência da alheia. `app/pautas/tests/test_pauta_do_dia.py:51-57`
-
-**Teto** — produto **2/3**, testes **5/15**, conforme `git diff --numstat HEAD`. [nao verificado]
-
-**RED e mutantes**
-
-- Retirar a entrega do contexto deve derrubar a conferência da pauta própria.
-- Retirar o filtro por colaborador em `app/pautas/services.py:495` deve derrubar o `assertNotIn` em `app/pautas/tests/test_pauta_do_dia.py:57`.
-
-**Quem passa a ler:** usuários autenticados com `ver_cadastro` passam a visualizar o texto das pautas da pessoa cuja ficha abriram. `app/colaboradores/views.py:558-570`, `app/templates/colaboradores/detalhe.html:84`.
-
-Diff conferido, sem commit. Suíte, RED e mutantes aguardam certificação pelo Code. [nao verificado] [nao verificado]
-
-_3150 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3151 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
