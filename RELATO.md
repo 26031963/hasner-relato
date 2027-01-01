@@ -20252,6 +20252,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 21:34:01 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:8dc95ad8ba (5016 car., na trilha privada)
+
 **31/12 21:20:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e16ff9b4e3 (200 car., na trilha privada)
 
 **31/12 20:22:00 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:38e3a1d43c (8095 car., na trilha privada)
@@ -32366,3 +32368,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 21:28 PILULA-UMA-MEDIDA leitura final da gaveta: REPROVADO, um bloqueio, confirmado rodando o teste; DECIDIDO PELO AVAL TELA-SO-DEFEITO-SEGURA-3112-1825, item (4): sai a parte com defeito, o resto sobe no comboio depois do c70 | contestável
 - 21:28 c70 remontado sem a gaveta, quatro elos (e5154e906d: contas intermitentes, Central peça 2, Vincular peça 2, textos da Portaria); suíte inteira volta_seis na pista3 e conferência elos_2 largas
 - 21:28 DESPACHO PILULA-UMA-MEDIDA: a gaveta sem a parte com defeito (construtor_gaveta6) -> Codex
+- 21:32 colhido PILULA-UMA-MEDIDA construtor_gaveta6/r.rc (21:28 rc=0): a parte com defeito saiu (1 linha de produto por 1, 3 de teste por 1); o teste que caía passa; commit ba799540e6 sobre o topo do c70, 57 de produto fora as 26 mudadas de lugar e 141 de teste; quatro checagens verdes; prova r_gaveta7 larga na pista, com as quatro provas do Pronto e 19 defeitos
+- 21:33 colhido O280 r_f8c/r.rc (21:30 rc=1): código certo verde nos quatro grupos (519 testes) e 16 de 17 defeitos pegos; o que sobrou, n03, era o remendo da fatia 7, que na 8 só atinge uma das duas chamadas da janela; refeito nas duas, roda sozinho em r_f8d
+- 21:33 colhido O280 verif_f8c/r.rc (21:30 rc=2): não abriu por causa do n03; a leitura segue em verif_f8d, e o construtor_f9a atrás dela
