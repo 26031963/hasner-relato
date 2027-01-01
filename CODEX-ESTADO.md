@@ -1,7 +1,71 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 00:11** · publicado em **01/01/2027 00:11** (UTC-3)
+> Ultima resposta processada: **01/01/2027 00:13** · publicado em **01/01/2027 00:13** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 00:13 · sessao 1bedb2486bff · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 6 | proximo: corrigir e voltar à prova | onde: app/templates/chamados/painel_gestao.html:332
+
+**O que segura**
+
+1. **Equipe mente ao trocar supervisor.** A troca HTMX não calcula Equipe nem atualiza seus seis números. A lista de A pode coexistir com o placar gravado de Todos até o próximo polling. `app/chamados/services/painel.py:257` `app/templates/chamados/painel_gestao.html:316,332`
+2. **Cobrar TODOS pode atingir outro recorte.** A lista ainda mostra A, mas, durante uma troca pendente ou malsucedida para B, a cobrança lê o seletor B diretamente. A prévia e o envio podem alcançar B. `app/templates/chamados/painel_gestao.html:62,67,81`
+3. **Ficha completa perde o supervisor.** Depois de escolher A por HTMX, o atalho usa o endereço antigo como origem. O Voltar da ficha pode devolver Todos. `app/templates/chamados/painel_gestao.html:369,444` `app/chamados/views.py:818`
+4. **Subida quebra Resolver.** Código Python antigo com template novo não cria `f-supervisor`. `abrirResolver` tenta acessar `campo.value` de um elemento inexistente e interrompe a navegação. `app/templates/core/_filtro_campos.html:33` `app/templates/chamados/painel_gestao.html:590`
+
+**Conferência do aval e do Pronto**
+
+- Campo, posição, ordem de Tab, nomes, opção Todos e Sem supervisor entregues no código. `app/templates/core/_filtro_campos.html:32` `app/chamados/views.py:877`
+- Origem A 6/9, B 3/4, Sem 5/7 e Todos 14/20 coberta no servidor e no navegador nas duas larguras. `app/chamados/tests/test_central_supervisor.py:33,75`
+- Combinação com empresa, praça, urgência e busca confere os chamados e a soma das pílulas. `app/chamados/tests/test_central_supervisor.py:46`
+- Cobrança de A e valor torto confere destinatários efetivos. Arquivamento de A confere os nove chamados e os seis colaboradores. `app/chamados/tests/test_e5b_cobrar_massa.py:108` `app/chamados/tests/test_central_supervisor.py:65`
+- Resolver escreve B na origem e abre o destino sem supervisor. A volta real pelo navegador está [nao verificado]. `app/chamados/tests/test_smoke_central_abre_resolver.py:71,77`
+- Aviso ao Ronald na subida ainda [nao verificado].
+
+**Uma conta só e valores difíceis**
+
+- Dono efetivo vem da autoridade existente. Posto ativo, vínculo ativo, supervisor não desligado e desempate pelo maior PK. `app/colaboradores/services/estrutura.py:242,256`
+- Sem supervisor inclui pessoa sem posto, posto solto e posto inativo. Supervisor desligado perde a titularidade, prevalecendo outro vínculo elegível se houver. Valor torto ou supervisor sem postos produz conjunto vazio. `app/colaboradores/services/estrutura.py:251,270`
+- Lista, pílulas, Mensagens, Equipe e placar consultam o mesmo recorte no servidor. Equipe conta ações realizadas e Mensagens conta pessoas. `app/chamados/services/painel.py:208,245,293,307`
+- Paginação nos dois modos, troca de modo, etiqueta, memória de Mensagens e contador do fio transportam supervisor. `app/templates/chamados/partials/_lista_resumo.html:12` `app/templates/chamados/partials/_paginacao_chamados.html:6` `app/templates/chamados/painel_gestao.html:202,205,348,364`
+- Formulários de volta mesclam o recorte efetivo. O `sessionStorage` desse mecanismo guarda posição de rolagem. `app/templates/core/_posicao_volta.html:13,66`
+- Cobrança assinada conserva filtros, chamados e destinatários. Se o posto mudar de dono entre prévia e envio, o envio refaz o recorte e intersecta os confirmados. Não incorpora recém-chegados à prévia. `app/chamados/views_cobrar.py:168,175,179,222,237`
+- Arquivar em lote respeita o supervisor recebido. Não encontrei acionador correspondente na Central [nao verificado].
+
+**Consultas, outras telas e teto**
+
+- Custo adicional previsto na página inteira de quatro consultas para as opções e mais uma para A ou `sem`. O lavrado pode alterar a diferença total. Sem crescimento de consultas por posto ou supervisor no código. `app/core/views_supervisao_campo.py:24,56` `app/colaboradores/services/estrutura.py:267,471`
+- Outras telas preservam o ramo anterior do template quando a opção está desligada. Existe prova por hash de dez consumidores. `app/templates/core/_filtro_campos.html:31` `app/chamados/tests/test_central_filtro.py:38`
+- Pelo patch fornecido, teto de 70 linhas de produto e 130 de teste mais uma da exceção S-10. Nenhuma alteração proibida identificada. `x_1_peca.patch:1` [nao verificado]
+- A página inteiramente antiga já aberta conserva seus quatro campos. O comportamento durante a subida real está [nao verificado].
+
+**Fila**
+
+1. ETag muda quando A perde ou ganha postos. Se mudar apenas o posto da ficha de uma pessoa, pode devolver 304 dentro do mesmo intervalo de 120 segundos. S-3 cobre a primeira situação. `app/chamados/views.py:998` `app/chamados/services/painel.py:65,91`
+2. A gaveta Arquivados continua sendo uma busca avulsa global, inclusive quando sua pílula está recortada. Confirmar esse alcance com o aval. `app/templates/chamados/painel_gestao.html:357` `app/chamados/views_arquivar.py:174`
+3. A prova de mouse abre o seletor por clique e escolhe a opção por teclas. Falta seleção exclusivamente por mouse. `app/chamados/tests/test_central_supervisor.py:80`
+4. Falta prova real de Voltar da Resolver e endereço colado novamente no navegador. `app/chamados/tests/test_smoke_central_abre_resolver.py:77`
+5. A prova de consultas acrescenta vínculos para o mesmo supervisor, sem aumentar a quantidade de supervisores distintos. `app/chamados/tests/test_central_supervisor.py:68,73`
+6. A prova 2 registra a cura verde e os mutantes esperados vermelhos. Restam três falhas de `cura_nav2` da prova 1 sem causa demonstrada e a identificação da execução específica do contrato universal. `x_6_placar.txt:8,33` [nao verificado] [nao verificado]
+
+S-10 mantém as cinco afirmações e detecta ambos os botões plantados. S-11 fixa o carimbo posterior à leitura inicial. `app/chamados/tests/test_contract_filtros_painel.py:29,71` `app/chamados/tests/test_central_filtro.py:100`
+
+## 01/01 00:13 · sessao 2a1f1b0676b1 · SMOKE-SUPERVISAO-CAMPO-FOCO · verificador · origem=Code
+
+RESUMO: verde | fila 3 | proximo: leitura final | onde: app/core/tests/test_smoke_supervisao_campo.py:53
+
+1. **Espera o estado certo.** O contador permanece ativo até o término de `text()` e a próxima tarefa do navegador. A conferência exige contador zerado, tela liberada e aviso esperado. (`app/core/tests/test_smoke_supervisao_campo.py:53-59,103`)
+   - Se o foco continuar errado, a comparação estrita lança erro. Se a leitura nunca terminar, a espera expira. (`app/core/tests/test_smoke_supervisao_campo.py:84-89,308`)
+   - O placar fornecido registra 31 testes verdes, quatro navegações verdes e duas falhas no mutante sem cura. (`x_3_placar.txt:1-7`, anexo fornecido) [nao verificado]
+
+2. **A demora da internet, por si só, não produz essa perda de foco.** A tela aguarda o HTML, guarda o foco atual, substitui o conteúdo e devolve o foco ao quadro caso o controle tenha desaparecido. (`app/templates/core/partials/_supervisores_script.html:254-259,278-289,321-326`)
+
+3. **Fila de verificação**
+
+   - `test_o_caso_de_origem_inteiro_nas_duas_larguras_e_cascas` — mesma espera compartilhada antes da conferência do foco. Reprodução isolada [nao verificado]. (`app/core/tests/test_smoke_supervisao_campo.py:206,742`)
+   - `test_escape_antes_da_resposta_de_dar_devolve_foco` — mesma espera compartilhada antes da conferência do foco. Reprodução isolada [nao verificado]. (`app/core/tests/test_smoke_supervisao_campo.py:1088-1093`)
+   - Conclusão das 12 rodadas previstas [nao verificado]. (`x_2_construtor.md:1`, anexo fornecido)
 
 ## 01/01 00:11 · sessao 78fe69bde776 · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
 
@@ -808,206 +872,4 @@ W-6 exige 6 linhas novas estimadas em `intrajornada.py:29–30`. Calcular o piso
 
 Numstat contra o pai e execução dos testes [nao verificado]. [nao verificado]
 
-## 31/12 23:29 · sessao 8dd27dbd1de5 · O280 · leitura · origem=Code
-
-RESUMO: 6 achados sustentados, alcance desigual | proximo: guardar | onde: app/ponto/calculador/he_diaria.py:131
-
-C = `app/ponto/calculador/`; T = `app/ponto/tests/`. Os cinco anexos não estão na cópia. Usei o texto raspado fornecido. O pai do commit e a contagem independente do diff estão [nao verificado]. [nao verificado]
-
-**1. Os seis achados**
-
-- **1 — Verdadeiro. Número errado.** Trabalho autorizado de 490 − 480 = 10. Sem autorização, base 470 e ponta 20. A pendência deveria ser 10, mas sai 20. O defeito já existia na volta 1, cujo `max(20,0)` também dava 20. C/he_diaria.py:117–131.
-- Produção confirma 672, 125, 783 e 432 dias, respectivamente, em 222, 65, 239 e 168 pessoas por competência. São 2.012 dias e 71.772 minutos excedentes de pendência. x_5_alcance.txt:11,17,25,31.
-- Ressalva sobre o exemplo raspado: 06:53:59–15:54:06 menos exatamente 59 minutos dá 481min07s. A duração precisa da pausa que explica os 444 minutos publicados está [nao verificado]. A divergência agregada permanece. [nao verificado]
-- **2 — Verdadeiro. Número onde há dúvida.** 120+110=230 trabalhados. Desconto bruto 300, limitado a 480−230=250. O vão de dez minutos não comprova almoço. A volta 2 introduziu a exceção excessiva pela `fonte`. C/pontualidade.py:109,154–158.
-- A porta produz blocos distintos da mesma identidade e considera qualquer vão positivo descanso. C/dia_e_pares.py:30–51; C/pausa_janela.py:82–107. O x_5 não apresenta ocorrência positiva do filtro 2. Alcance efetivo [nao verificado].
-- **3 — Verdadeiro. Dúvida onde há número.** Ausência integral aprovada implica desconto zero. Duas pausas batidas para uma cadastrada levam `_alinhar_por_papel` a devolver `None`, e T8 perde o abono. C/pontualidade.py:137–141,160–164; app/escala/utils.py:559–560.
-- Uma ocorrência real em novembro, exatamente com causa T8. As duas pausas desse dia não estão demonstradas. A regressão em relação à BASE é relatada em x_1, mas o pai está [nao verificado]. x_5_alcance.txt:18,21.
-- **4 — Verdadeiro. Dúvida onde há número.** 720+420=1.140 trabalhados, 300 noturnos, HE recusada=0. Com volta incerta, o retorno da linha 92 impede exercer a recusa da linha 96. Defeito residual de V-4. C/noturno.py:78–98; T/test_v3_he_diaria_dos_julgados.py:140–148.
-- A porta permite feriado, recusa integral e volta incerta. Recusa em uma jornada e silêncio em outra é atualmente caso sintético, pois a decisão carregada é por dia. C/dia_e_pares.py:85–91; C/pausa_janela.py:59–61. Nenhum positivo do ponto 4 foi apresentado em x_5.
-- **5 — Verdadeiro. Dúvida onde há número.** Sem prorrogação, 22–05=420 minutos. As duas variações, 20:50–21:00 e 06:00–06:10, ficam fora dessa janela. A faixa única atravessa toda a noite. Nasceu na volta 2. C/noturno.py:84–89.
-- O cadastro aceita duas pausas e o dia misto pode tornar a pontualidade indeterminada. app/escala/models.py:349,1436; C/pontualidade.py:121–127. O x_5 mostra cinco dias com noturno em dúvida, um com duas pausas. Quantos são efetivamente indevidos está [nao verificado]. x_5_alcance.txt:12,19,26.
-- **6 — Verdadeiro. Número onde há dúvida.** 08–14:30=390 minutos. Base limitada a 240 dá devido zero. Autorização integral dá devido 60. Consulta falha não permite escolher. C/intrajornada.py:10,25–38; app/escala/models.py:10–23.
-- O `except` da consulta é produtor real da condição. C/dia_e_pares.py:85–91; C/pausa_janela.py:61. Zero falhas nas quatro competências. A alteração perante a BASE está [nao verificado].
-
-**2. Mesma classe? SIM.** Os quatro eixos anteriores reaparecem.
-
-- x_2/1, `max` subcontava; x_1/1, a soma ignora o déficit da base. Mesma conservação incompleta. C/he_diaria.py:117–131.
-- x_2/2, almoço bloqueava saída legítima; x_1/2, qualquer fonte batida libera desconto. C/pontualidade.py:109.
-- x_2/3, classificação mista apagava abono; x_1/3, T8 apaga abono. C/pontualidade.py:123–141.
-- x_2/4, guarda mista apagava valores certos; x_1/4–6, retornos antecipados, faixa excessiva e aviso de consulta apagam certezas ou dúvidas. C/noturno.py:78–104; C/intrajornada.py:10,28.
-- O desenho menor é preservar as decisões já conhecidas por rubrica em todas as guardas, reaproveitar `_pontas` para a correspondência dos marcos e calcular a pendência pelo excedente autorizável. C/pontualidade.py:47–80; C/he_diaria.py:127–131.
-
-**3. O que segura**
-
-- 1 segura pelo dado real e V-1; 2 pela regressão da volta e F5-S; 3 pelo dado real e abono obrigatório; 4 pela entrega incompleta de V-4(a); 5 pela regressão e V-4(b); 6 pela porta de falha existente e dúvida indevidamente zerada. CLAUDE.md:166–172.
-- Nenhum dos seis tem prova de dinheiro já pago errado ou alteração exportada. O aval mantém o pagador atual. LACO-MEDE-IMPACTO preserva os bloqueios vigentes mesmo abaixo de dez pessoas. CLAUDE.md:250–253.
-- A fila anterior permanece: n03, variantes de folga, cadastro do degrau, compensação semanal, abono em jornada aberta, competência e F7-O. C/noturno.py:23,32,110; C/he_diaria.py:79–102; app/docs/BACKLOG.md:1056,1787,3468; app/ponto/services/fechamento.py:1022.
-
-**4. Cura localizada e orçamento**
-
-Rascunho das trocas, sem execução. Contagem pelo crescimento líquido das linhas atuais. A contagem contra o pai está [nao verificado].
-
-```python
-# 1. he_diaria.py:131 — substituir, +2
-pendencia = 0
-if not negada and not autorizada:
-    pendencia = fora if legais else max(0, medida(base)+fora-previsto-intra.devolucao-conhecido)
-
-# 2. pontualidade.py:15,107–109 — importar PISO_INTERVALO_SEGUNDOS de ponto.turnos
-ids = julgado.jornadas_por_bloco or {}
-pausa_real = any(r.fonte=='batida' and r.pausas for r in rs) or any(
-    a.envelope[1] and b.envelope[0] and (b.envelope[0]-a.envelope[1]).total_seconds() >= PISO_INTERVALO_SEGUNDOS
-    and ids.get((dia,a.envelope[0])) is not None and ids.get((dia,a.envelope[0]))==ids.get((dia,b.envelope[0]))
-    for a,b in zip(rs,rs[1:]))
-# linha 109: trocar "not any(...)" por "not pausa_real". Total +6.
-
-# 3. pontualidade.py:96 — mover a atribuição de base de 113 para cá; retirar 125
-base = zeros if dia in ausencias_inteiras_por_dia else pendente
-# 136 e 140 — cada guarda usa sua causa literal original:
-causa = 'marcos sem ocupação julgada (T8)'
-resposta[dia] = base._replace(teto=None, causa=('ausência integral',causa) if base is zeros else causa)
-# Aplicar também com 'marcos ou previsto indisponíveis'. Total +1.
-
-# 4. noturno.py:78 — antes da guarda
-recusa = len(grupos)>1 and c.feriados and c.cct.feriado_em_dobra and all(r.decisao=='nao' for r in rs)
-# 92 — substituir:
-if 'decisão indisponível' in pendencias_he:
-    duvidas.update(dict.fromkeys(RUBRICAS,(*causas,'decisão indisponível')))
-if recusa:
-    resposta[dia] = Noturno(None,n,legais,0,0,0,0,{k:v for k,v in duvidas.items() if k not in RUBRICAS},0,0,0,0,0)
-else:
-    resposta[dia] = Noturno(None,n,legais,*([None]*4),duvidas)
-# 96: trocar condição por "if recusa"; antes de 103 acrescentar:
-if 'decisão indisponível' in pendencias_he:
-    causa = (causa,'decisão indisponível')
-# Total +8.
-
-# 5. noturno.py:85–87 — importar _pontas de pontualidade; manter extremos
-pares = sorted({(a,z) for a,z,d in julgado.pares if d==dia and z is not None
-                and any(r.envelope[0]<=a<z<=r.envelope[1] for r in blocos)})
-pontas = _pontas(dia,pares,cadeia_do_dia(dia,c.marcos,c.pausas),c) if pares else None
-correspondencias = [(m,m+timedelta(minutes=d)) for m,d in pontas[0] if m in internos] if pontas else []
-if {b for _,b in correspondencias} != voltas or {a for a,_ in correspondencias} != internos:
-    correspondencias = [(min(extremos),max(extremos))]
-faixas = [tuple(sorted((a,z))) for a,z in correspondencias if a!=z]
-if any(a<=faixa[1] and faixa[0]<z for faixa in faixas
-       for a,z in _janela(_unir((*t,faixa)),c.cct.prorrogacao_pos5h)):
-    # conservar corpo original. Total +8.
-
-# 6. intrajornada.py:28 — acrescentar
-fora = sum(r.fora_entrada+r.fora_saida+r.fora_dia for r in rs)
-limite = piso_intervalo_art71(segundos/60+fora)
-if (any('decisão indisponível' in r.pendencias for r in rs) and limite!=piso
-        and (not piso or c.regua.intra_cadastrada_min < limite)):
-    return p._replace(gozado=gozo/60,causa=('decisão indisponível',)), None, None
-```
-
-**Produto:** 245+30=275, acima de 255. A conservação quando a autorização também muda a devolução e as variantes de ajuste individual do ponto 6 ainda exigem prova. [nao verificado]
-
-**Provas**, preservando os gabaritos existentes, estimativa de crescimento:
-
-| Ponto | Extensão do teste | Linhas | [nao verificado]
-|---|---|---:|
-| 1 | T/test_v3_he_diaria_dos_julgados.py:56–61, acrescentar atraso compensando ponta, com e sem declarada. Gabaritos `(470,10,0,10,10)` e `(480,10,10,20,20)` | +2 |
-| 2 | Mesmo arquivo:116–119, parametrizar vão de dez minutos, antecipada e teto `None`, causa F5-S | +2 |
-| 3 | :137–138, cenário 08/10/10:30/12/13/17 abonado, descontos zero, teto e tolerância `None`, causa T8 preservada | +3 |
-| 4 | :140–148, variar recusa integral e consulta falha, com volta incerta e sem ela, conferir HE e causas | +8 |
-| 5 | :149–152, duas pausas nas extremidades da noite, segundo bloco de outra jornada, gabarito noturno `(420,480)` | +4 |
-| 6 | T/test_v3_intrajornada_julgada.py:126–128, acrescentar consulta falha, trabalho 390, devido e indenização `None`, causa escrita | +3 |
-
-**Testes:** 216+22=238, acima de 218. RED e mutantes destas extensões [nao verificado]. [nao verificado]
-
-**5. DECISÃO**
-
-DECIDIDO PELA LEI CLAUDE.md, seção 7b, PRINCÍPIO e ENTRADA-DE-OBRA (5): **guardar a fatia 8**. O aval, item (5), autoriza guardar quando estourado o teto. Os reparos demonstrados excedem ambos os limites e não há redução demonstrada que preserve todas as entregas obrigatórias. CLAUDE.md:230–234,278–282.
-
-A volta 3 conservaria a dedução correta da HE diária na semanal se aprovada. Reduzir retirando as cotas diárias obrigaria a semana afetada a ficar em dúvida. Guardar impede concluir a extra semanal dependente dessa dedução, permitindo trabalhar nas partes independentes da fatia 9, inclusive descanso normal. O reflexo dependente de HE espera. x_3_aval_e_contratos.md:5,19,21.
-
-Registrar os seis casos como dívida da fatia 8 antes da troca de pagador. A regra existente responde ao desenho e ao teto. CLAUDE.md:199–207,278–282.
-
-PERGUNTAS DE LEI: 0
-
-## 31/12 23:17 · sessao a42e057c5032 · INTERVALO-PELO-ADMIN · construtor · origem=Code
-
-RESUMO: verde | proximo: Code rodar suíte e mutantes | onde: app/ponto/tests/test_intervalo_admin.py:200
-
-### Entrega
-
-- **N-1.** Corpo restaurado em `materializar_regularizacao_externa`, com a captura de `Recusa` por fora do bloco atômico e devolução das contagens zeradas. `app/chamados/services/regularizacao_ext.py:37`, `:109`, `:112`, `:223`.
-- **N-2.** Realizado esperado de 440 e 380 minutos, conforme o fim da escala. Mantidas as comparações do dia e da competência. `app/ponto/tests/test_intervalo_admin.py:64`, `:74`.
-- **N-3.** Escala diurna, janela de HE ativa, 60 minutos indenizados antes, 30 depois e um turno, conforme L-031 e L-097. `app/ponto/tests/test_intervalo_admin.py:200`.
-- **N-4.** A guarda verifica todos os turnos do dia. A prova usa as quatro marcas, exige a recusa e compara a linha inteira e as flags. O teste da entrada pendente permanece. `app/ponto/services/intervalo_admin.py:75`, `app/ponto/tests/test_intervalo_admin.py:169`, `:208`.
-- **N-5.** Os alvos dos mutantes foram preservados nesta volta. O m5 já chega à BASE concentrado em `if paga:`, em `app/ponto/registro_batida.py:371`. Nesse ponto, a troca continua sendo `if False:`. Execução dos mutantes [não verificado].
-
-### Teto contra HEAD^
-
-Primeira coluna de `git diff --numstat HEAD^`.
-
-| Arquivo | Produto | Teste | [nao verificado]
-|---|---:|---:|
-| app/chamados/management/commands/consumir_eventos_celula.py | 2 | |
-| app/chamados/services/acoes_chamado.py | 9 | |
-| app/chamados/services/fio.py | 2 | |
-| app/chamados/services/regularizacao_ext.py | 15 | |
-| app/chamados/tests/test_fila_validar_lote.py | | 1 |
-| app/chamados/tests/test_resolver_decide.py | | 4 |
-| app/colaboradores/services/calendario.py | 16 | |
-| app/colaboradores/tests/test_intervalo_admin_calendario.py | | 47 |
-| app/core/tests/test_selo_espelho_sinais.py | | 3 |
-| app/ponto/registro_batida.py | 111 | |
-| app/ponto/services/flip_batida.py | 5 | |
-| app/ponto/services/intervalo_admin.py | 205 | |
-| app/ponto/tests/test_feriado_um_juiz.py | | 2 |
-| app/ponto/tests/test_intervalo_admin.py | | 213 |
-| app/ponto/tests/test_intervalo_admin_eventos.py | | 68 |
-| app/ponto/tests/test_razao_sobra_c15n_sem_banco.py | | 1 |
-| app/ponto/tests/test_resolver_f1a.py | | 1 |
-| app/ponto/urls.py | 1 | |
-| app/ponto/views.py | 18 | |
-| app/templates/colaboradores/partials/_calendario_grade.html | 6 | |
-| **Total** | **390/390** | **340/340** |
-
-### Defeitos para plantar
-
-**N-1 — devolver o corpo à função intermediária**
-
-Trecho em `app/chamados/services/regularizacao_ext.py:37`:
-
-```python
-def materializar_regularizacao_externa(reg, request_user):
-```
-
-Troca:
-
-```python
-def materializar_regularizacao_externa(reg, request_user):
-    return _materializar_regularizacao_externa(reg, request_user)
-
-
-def _materializar_regularizacao_externa(reg, request_user):
-```
-
-RED esperado em `test_regularizacao_ext_so_fecha_sem_disputa_aberta`, pela ausência da guarda dentro da função pública. `app/chamados/tests/test_o168_fechadores_fora_do_gate.py:214`.
-
-**N-4 — voltar a olhar somente o último turno**
-
-Trecho em `app/ponto/services/intervalo_admin.py:75`:
-
-```python
-or (not any(t.aberto for t in turnos) and any(t.aberto for t in depois if t.data_turno == dia))):
-```
-
-Troca:
-
-```python
-or (not turnos[-1].aberto and [t for t in depois if t.data_turno == dia][-1].aberto)):
-```
-
-RED esperado em `test_janela_he_pausa_parcial_e_dia_fechado`, porque a confirmação indevida deixa de lançar `Recusa`. `app/ponto/tests/test_intervalo_admin.py:212`.
-
-**Verificação estática concluída.** Os três arquivos compilam, o diff está no teto e respeita as 160 colunas. Suíte, RED e mutantes [não verificado]. [nao verificado]
-
-Diff na cópia, sem commit. [nao verificado]
-
-_2725 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2727 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
