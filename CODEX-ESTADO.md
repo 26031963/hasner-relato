@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 13:19** · publicado em **01/01/2027 13:19** (UTC-3)
+> Ultima resposta processada: **01/01/2027 13:20** · publicado em **01/01/2027 13:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 13:20 · sessao 669489d13b61 · AEJ-GERADOR · verificador · origem=Code
+
+RESUMO: bloqueia 4 | fila 11 | proximo: volta ao construtor | onde: app/ponto/views.py:273
+
+**Bloqueios**
+
+- **B1 — Toque que some.** O portão de plataforma pode devolver 403 ao colaborador autenticado no navegador antes de chegar ao livro. A proteção CSRF também precede a visão. Senha provisória e cadastro inicial são as exceções autorizadas pelo aval. `app/core/middleware.py:268`, `app/config/settings/base.py:54`, `app/ponto/views.py:264`.
+- **B2 — Toque que vira duas linhas.** Confirmar o mesmo pedido em duas abas, sucessivamente, produz uma linha extra. A primeira confirmação consome a pendência. A segunda encontra a sessão sem pendência e grava novamente. O teste existente cobre confirmação solta, mas não duas confirmações do mesmo pedido. `app/ponto/views.py:273`, `app/ponto/services/triagem_batida.py:515`, `app/ponto/tests/test_livro_da_marcacao.py:171`.
+- **B3 — Linha que apaga.** O gatilho protege UPDATE e DELETE, inclusive SQL direto, mas não cobre TRUNCATE. A permissão efetiva do usuário do banco em produção está [nao verificado]. `app/ponto/migrations/0084_livro_da_marcacao.py:38`.
+- **B4 — Batida que pode mudar.** O INSERT aguarda a chave única antes de o sistema colher `agora`. Uma espera que atravesse o limite de 48 horas do aparelho muda a hora efetiva da batida. O código demonstra esse caminho. A reprodução concorrente permanece [nao verificado]. `app/ponto/livro_marcacao.py:36`, `app/api/views_core.py:506`, `app/api/views.py:528`, `app/api/hora_do_aparelho.py:141`.
+
+**Conferências favoráveis**
+
+- Férias, desligado, situação inválida, repetido e oposto colado estão cobertos pela prova executada nas duas APIs. `app/ponto/tests/test_livro_da_marcacao.py:86`, `x_5_placar.txt:1`.
+- ISO, epoch e instantes equivalentes em fusos distintos usam a mesma chave de hora interpretada. Duas chegadas sem hora permanecem distintas. A restrição é do banco, inclusive entre processos. O teste concorrente específico está [nao verificado]. `app/api/hora_do_aparelho.py:98`, `app/ponto/migrations/0084_livro_da_marcacao.py:22`.
+- UPDATE e DELETE pelo ORM e SQL direto foram reprovados pelo banco na pista. `bulk_update` também passa pelo gatilho de UPDATE. `app/ponto/tests/test_livro_da_marcacao.py:222`, `app/ponto/migrations/0084_livro_da_marcacao.py:38`.
+- INSERT quebrado nas três portas, dentro de transação externa de teste, preservou a batida e registrou o erro. O teto de três consultas passou. `app/ponto/tests/test_livro_da_marcacao.py:198`, `app/ponto/tests/test_livro_da_marcacao.py:235`.
+- Placar fornecido tem 696 testes nas cinco rodadas de cura, com um pulado. Os 23 defeitos plantados foram apanhados. `x_5_placar.txt:1`, `x_5_placar.txt:6`. [nao verificado]
+
+**Fila**
+
+- **F1 — Portas antigas e offline.** A fila PWA envia cada marcação à API com a hora original. O endereço antigo devolve 410 sem escrever no livro. Uso residual dessa porta e limites de ritmo externos [nao verificado]. `app/static/pwa.js:150`, `app/ponto/views.py:438`.
+- **F2 — Dois toques que viram um.** Relógio repetido, precisão limitada ou horas ilegíveis com os mesmos 64 caracteres podem reunir dois toques distintos. É uma limitação da chave aprovada em L-2. `app/ponto/livro_marcacao.py:33`, `app/ponto/models.py:130`.
+- **F3 — Corpo do pedido.** JSON malfeito preservou 400 e 403 na prova. A igualdade integral da resposta para corpo cortado, JSON não dicionário, arquivo multipart, foto e limite de tamanho está [nao verificado]. `app/ponto/livro_marcacao.py:40`, `app/ponto/tests/test_livro_da_marcacao.py:157`.
+- **F4 — Transação externa.** Se a transação externa voltar atrás, o toque também volta. O atomic interno isola a falha do INSERT, mas não garante persistência independente. Caminho efetivo em produção e teste com tabela ausente [nao verificado]. `app/ponto/livro_marcacao.py:36`.
+- **F5 — Exclusões e restauração.** Os IDs inteiros evitam cascata ao apagar empresa ou pessoa. A reversão da migration remove a tabela, conforme previsto. Rotina real de mesclagem e restauração com o livro existente [nao verificado]. `app/ponto/models.py:121`, `app/ponto/migrations/0084_livro_da_marcacao.py:7`, `bin/sombra.sh:348`.
+- **F6 — Contagens.** Um toque pode explicar várias batidas pela janela temporal, escondendo uma falta real. Confirmação após 14 horas pode gerar falta aparente. Os motivos de cadastro refletem a situação de hoje. `app/ponto/livro_marcacao.py:62`, `app/ponto/livro_marcacao.py:79`.
+- **F7 — Custo.** Consultas em conjunto, sem laço por pessoa. O índice do livro começa pela pessoa, enquanto o recorte diário usa chegada. Tempo com 30 mil batidas e percentil de 20 ms [nao verificado]. `app/ponto/livro_marcacao.py:73`, `app/ponto/models.py:138`.
+- **F8 — Dado pessoal.** O modelo guarda IDs internos e canal. O texto cru da hora pode conter dado arbitrário, e o registro de falha imprime a exceção integral. Ausência de dado pessoal nesses conteúdos em produção [nao verificado]. `app/ponto/livro_marcacao.py:26`, `app/core/observ.py:73`. O carimbo novo contém agregados. `app/ponto/livro_marcacao.py:89`.
+- **F9 — Subida e volta.** Migration antes do HUP permite coexistência das versões, porém os processos antigos ainda deixam toques sem registro durante a transição. Reverter somente o código preservaria a tabela. Ensaio de subida e volta [nao verificado]. `bin/deploy.sh:295`, `bin/deploy.sh:338`, `app/ponto/migrations/0084_livro_da_marcacao.py:7`.
+- **F10 — Teto e proibidos.** Reconstrução pela peça anexada dá 187 linhas de produto e 320 de teste. Dentro dos limites. O numstat contra o pai está [nao verificado], pois a cópia não possui metadados Git. O diff fornecido não toca motor, folha, competência, assinatura ou `bin/`. Há um teste vizinho adicional de classificação. `x_1_peca.patch:1`, `app/core/tests/test_medida_turno_do_par.py:421`.
+- **F11 — Carimbo e acompanhamento.** O começo é a primeira meia-noite local após a migration. O ESTADO mostra `batida_sem_toque` quando diverge de zero, e a segunda conta fica informativa. Primeiro dia inteiro em produção, aviso após sete dias e vermelhos executados na BASE estão [nao verificado]. `app/ponto/livro_marcacao.py:58`, `app/chamados/management/commands/vigiar_fio_morto.py:300`, `bin/fio_estado.py:125`.
 
 ## 01/01 13:19 · sessao 2a8276132323 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
 
@@ -1088,21 +1121,4 @@ Q8 — Adequações:
 
 Estimativa parcial de produto de 69–87 linhas, incluindo modelo, migration, mapa de escritores e sombra. Testes de banco, concorrência e vigia somariam 80–120 linhas [não verificado]. [nao verificado]
 
-## 01/01 11:47 · sessao 6695bfafd68c · - · - · origem=Ronald (tmux)
-
-Encaixe nas três portas:
-
-- API core imediatamente após `app/api/views_core.py:396`, antes da recusa em 406. API UI após `app/api/views.py:417`, antes da recusa em 427. Capturar `request.data.get('tipo')`, `timestamp_dispositivo`, `device_id`. Canal definido em `app/ponto/registro_batida.py:83–91`.
-- Navegador após `app/ponto/views.py:270`, antes da triagem em 282. Somente POST identificado com E/S. Usa `request.POST`, canal PWA conforme `app/ponto/services/triagem_batida.py:719–728`.
-- Caddy encaminha a rota do aplicativo para core, `Caddyfile:8–10`, `app/config/urls_core.py:6`, `app/api/urls_core.py:14`. A UI mantém a segunda rota em `app/config/urls.py:39`, `app/api/urls.py:67`. Acesso efetivo em produção [nao verificado].
-- Barreiras anteriores incluem JWT inválido/expirado/trocado e conta de campo, login obrigatório, CSRF, gate Android/admin do navegador, senha provisória e onboarding. `app/api/credencial.py:106–115,189–260`, `app/config/settings/base.py:33–64`, `app/core/middleware.py:11–26,268–330`, `app/ponto/views.py:263–266`. Nenhum throttle nas configurações/decoradores citados. ServiceClass deixa a batida passar, `app/core/service_class.py:16–25,69–72`.
-- Preservar a precedência da recusa de situação sobre erro de parsing. Se a leitura antecipada de `request.data` lançar erro, guardar a exceção e relançá-la somente no ponto original 424/445, caso alcançado [nao verificado]. As recusas antecedem a leitura em `app/api/views_core.py:406–424`, `app/api/views.py:427–445`.
-- Sem `ATOMIC_REQUESTS` e sem atomic externo nas views. INSERT em autocommit precede as rejeições. `app/config/settings/saas.py:83–95`, `app/ponto/tests/test_anexo_nao_sobrevive_a_linha_que_nao_nasceu.py:147`; atomic web localizado em `app/ponto/views.py:308`. `bulk_create(ignore_conflicts=True)` e engolir exceção fora de eventual atomic [nao verificado].
-- Escritor novo `app/ponto/livro_marcacao.py` pode depender de model, canal, `core.observ` e timezone, sem imports reversos das views [nao verificado]. Usar `registrar_engolido('ponto.livro_marcacao','gravar',exc,colaborador_id=...)` ou `engolir(...)`, `app/core/observ.py:73–91`.
-- PWA mantém ISO cru idêntico entre reenvios, `app/static/pwa.js:108–121,135–169`, SW não intercepta POST, `app/static/sw.js:35–37`. APK usa epoch-ms no caso documentado, mas código nativo e formato no reenvio [nao verificado], `app/api/hora_do_aparelho.py:3–4,27–32`. Parser comum aceita ISO/epoch em 72–122. Chave parcial textual atende o reenvio demonstrado. Para igualdade semântica entre formatos, guardar também instante lido e aplicar unicidade por ele quando interpretável, fallback cru quando ilegível [nao verificado].
-- Web confirma com `confirmar=sim`, `app/templates/ponto/triagem/turno_confirmar.html:10–11`, consulta em `app/ponto/views.py:295,337`, sessão pendente em 340–343, consumo em `app/ponto/services/triagem_batida.py:515–527`. Proposta de UUID primário gerado antes da primeira captura, reutilizado com hora de chegada e dados originais na confirmação vinculada à sessão. Assim uma falha inicial pode ser recuperada e confirmações simultâneas colidem na PK. Confirmação solta deve contar chegada nova [nao verificado].
-- Formulário online não envia hora, `app/templates/ponto/triagem/apto.html:86–92`, `bater_ponto.html:237–243`, `bater_ponto_v2.html:104–109`. Perda da resposta leva à fila que cria ISO novo, `bater_ponto.html:530–546`, `bater_ponto_v2.html:389–410`, `app/static/pwa.js:115,163`. É a exceção da parte 3.
-
-Casos API preservam 403 férias/desligado/situação inválida, respectivamente, e 400 tipo inválido. `app/api/views_core.py:406–431`, `app/api/views.py:427–452`. Mesmo tipo em ±5min retorna `ja_registrada`, oposto colado efetivamente julgado retorna `ignorada_intervalo`, `app/api/views_core.py:533–550,678–692`, `app/api/views.py:554–571,694–708`. A batida concorrente continua sujeita à corrida preexistente entre busca e escrita, `app/ponto/registro_batida.py:189–204,229–232`. A unicidade concorrente exigida é a do livro [nao verificado].
-
-_2920 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2921 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
