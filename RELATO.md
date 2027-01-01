@@ -20279,6 +20279,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 11:16:08 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5f483a89f5 (533 car., na trilha privada)
+
+**01/01 11:13:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:47fba63923 (434 car., na trilha privada)
+
 **01/01 10:36:12 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:a335f6f475 (4029 car., na trilha privada)
 
 **01/01 10:33:17 disjuntor (NEGOU CHAVE)** -- agente principal -- Bash -- alvo sha1:a525ed2597 (2389 car., na trilha privada)
@@ -32869,3 +32873,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 11:07 fatia 9, a prova r_f9a pegou um teste vizinho com dublê sem o campo que a 9 lê (18 defeitos caíram, 2 grupos vermelhos); dublê completo, tetos 174 de 175 e 124 de 124, commit b718b1fcd2, prova refeita em r_f9b
 - 11:08 DESPACHO PILULA-UMA-MEDIDA: releitura de Postos (verif_postos1) e da ficha completa (verif_ficha1) -> Codex verificador, cada uma atrás da prova dela
 - 11:08 DESPACHO O280: releitura da fatia 9, primeira parte (verif_f9a) -> Codex verificador, atrás da prova r_f9b
+- 11:14 COMBOIO c73 remontado (rodada f): pedido do aplicativo e guarda dos juízes na frente, gaveta e fatia 8 atrás, porque só as duas últimas esperam a trava do Ronald; a árvore final é a mesma; suíte inteira relargada na pista3, bateria atrás da prova do dinheiro, pouso largado
+- 11:14 superado CENTRAL-DE-ACAO-LISTA-F5 c73/rodada_a/suite/r.rc (11:12 rc=0): suíte verde, 23.874 testes, trocada pela ordem nova
+- 11:14 DESPACHO HAIKU-OPERADOR-FAZ: as cinco proteções entregues (commit 73a3713596, 59 de 60 e 77 de 80); os 100 pedidos em medida antes do verificador -> sessão
