@@ -32371,3 +32371,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 21:32 colhido PILULA-UMA-MEDIDA construtor_gaveta6/r.rc (21:28 rc=0): a parte com defeito saiu (1 linha de produto por 1, 3 de teste por 1); o teste que caía passa; commit ba799540e6 sobre o topo do c70, 57 de produto fora as 26 mudadas de lugar e 141 de teste; quatro checagens verdes; prova r_gaveta7 larga na pista, com as quatro provas do Pronto e 19 defeitos
 - 21:33 colhido O280 r_f8c/r.rc (21:30 rc=1): código certo verde nos quatro grupos (519 testes) e 16 de 17 defeitos pegos; o que sobrou, n03, era o remendo da fatia 7, que na 8 só atinge uma das duas chamadas da janela; refeito nas duas, roda sozinho em r_f8d
 - 21:33 colhido O280 verif_f8c/r.rc (21:30 rc=2): não abriu por causa do n03; a leitura segue em verif_f8d, e o construtor_f9a atrás dela
+- 21:36 colhido CENTRAL-DE-ACAO-LISTA-F5 c70/elos_2/r.rc (21:32 rc=0): conferência de montagem do c70, 24 de 24
+- 21:36 superado CENTRAL-DE-ACAO-LISTA-F5 c70/elos_1/r.rc (21:33 rc=9): encerrado por mim depois do terceiro elo; os elos 4 e 5 eram da montagem com a gaveta
+- 21:36 c70 armado: bateria host1 (reserva a VM quando as leituras da fatia 8 e da gaveta começarem, ou às 21:55) e pouso1, atrás da suíte volta_seis; leitura verif_gaveta6 atrás da prova r_gaveta7

@@ -1,7 +1,56 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 21:28** · publicado em **31/12/2026 21:29** (UTC-3)
+> Ultima resposta processada: **31/12/2026 21:38** · publicado em **31/12/2026 21:40** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 21:38 · sessao c185aece06f9 · INTERVALO-PELO-ADMIN · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/ponto/registro_batida.py:374
+
+Construção concluída na cópia. Validação estática por AST e `git diff --check` passou. RED, mutantes e suíte [nao verificado]. [nao verificado]
+
+### Entrega
+
+- **M-1** — Travas na ordem Posto → Empresa → Colaborador, com conferência da empresa após a releitura. `app/chamados/services/acoes_chamado.py:55`, `app/chamados/services/fio.py:1027`.
+- **M-2** — Alcance por empresa na porta HTTP e no serviço sob trava, com recusa de texto único. `app/ponto/views.py:3535`, `app/ponto/services/intervalo_admin.py:138`.
+- **M-3** — Guarda compartilhada K10 + F6 para o dia da jornada e os instantes das pontas. A passada encaminha à Pauta DP uma vez por batida interveniente. A oferta conserva a consulta K10 para respeitar o teto de consultas. `app/ponto/registro_batida.py:374`, `app/ponto/services/intervalo_admin.py:84`, `:181`.
+- **M-4** — Captura de `Recusa` fora do atomic da materialização, com resultado estruturado e reversão integral do lote. `app/chamados/services/regularizacao_ext.py:37`, `:112`.
+- **M-5** — Rótulo alterado para “vão entre as marcas”. `app/templates/colaboradores/partials/_calendario_grade.html:145`.
+- **M-6** — Prova das marcas 13:19 e 14:19, dos 440 minutos e da concordância entre dia, mensal e soma da competência. A variante com término às 20:00 cobra HE de 0 → 60 → 0 minutos, pois seu previsto é de 380 minutos. A variante noturna cobra indenização residual de 20 minutos pela L-031 e L-097. `app/ponto/tests/test_intervalo_admin.py:63`, `:194`.
+- **M-7** — Nomes e funções transferidos para o registrador, consumidos por import no topo do serviço. `app/ponto/registro_batida.py:341`, `app/ponto/services/intervalo_admin.py:18`.
+- **M-8** — Provas ampliadas nos métodos existentes, incluindo aprovação sem TXT, virada do corte, alcance, ordem das travas e lote integral. `app/chamados/tests/test_resolver_decide.py:135`, `app/colaboradores/tests/test_intervalo_admin_calendario.py:29`, `app/ponto/tests/test_intervalo_admin.py:102`, `app/ponto/tests/test_intervalo_admin_eventos.py:42`.
+- **M-9** — Pontos de plantio conferidos estaticamente. Adaptações abaixo. Morte dos doze mutantes [nao verificado].
+
+### Teto
+
+Primeira coluna de `git diff --numstat 22d94d06c74bcf0b46c1c6dd8f91742a78965472`.
+
+| Categoria | Adições | Teto |
+|---|---:|---:|
+| Produto | **390** | 390 |
+| Testes | **340** | 340 | [nao verificado]
+
+Nenhuma linha Python adicionada acima de 160 colunas.
+
+### Defeitos para plantar
+
+| Cura | Trecho literal e troca | Teste que deve cair | [nao verificado]
+|---|---|---|
+| M-1 | Mover `travar_entrega(empresa_id)` e sua condição para antes da trava do Posto. `app/chamados/services/acoes_chamado.py:65` | `test_recusar_exige_motivo_e_com_ele_tira_a_batida` |
+| M-2 | Trocar `if not get_colaboradores_visiveis(ator).filter(pk=colab.pk).exists():` por `if False:`. `app/ponto/services/intervalo_admin.py:138` | `test_sem_permissao_sem_botao`, na chamada direta ao serviço |
+| M-3 | Trocar `conferir_f6=True` por `conferir_f6=False`. `app/ponto/registro_batida.py:384` | `test_entregas_recusam_as_duas_acoes` e `test_entrega_entre_batida_e_passada` |
+| M-4 | Trocar `with _tx.atomic():` por `with nullcontext():`, importando `nullcontext` de `contextlib`. `app/chamados/services/regularizacao_ext.py:112` | `test_entregas_recusam_as_duas_acoes`, nos subcasos corrigir e remover |
+| M-6 | Trocar `relavrar(colab, dia)` por `pass` no ato administrativo. `app/ponto/services/intervalo_admin.py:158` | `test_origem_par_repetir_desfazer` |
+
+### Adaptações dos doze mutantes
+
+- **m5** — O plantio `if paga:` → `if False:` passa a ser feito em `app/ponto/registro_batida.py:371`. A passada consome essa guarda compartilhada.
+- **m7b** — Preservar a troca de lavratura do anexo, utilizando `if (colab.empresa_id, colab.pk, *tripla(colab, dia)[1:]) not in completas:`. `app/ponto/services/intervalo_admin.py:123`.
+- **m10** — O plantio original permanece aplicável. A prova usa conta sem a permissão, mas com alcance sobre a pessoa, mantendo a capacidade de detectar a retirada da autorização. `app/ponto/tests/test_intervalo_admin.py:142`.
+
+As mortes esperadas são hipóteses de RED para a sessão certificar [nao verificado]. A conta de origem já aparecia correta no anexo x_5, portanto o RED financeiro contra o HEAD anterior permanece também [nao verificado].
+
+Perguntas de lei: 0.
 
 ## 31/12 21:28 · sessao ba9b1cde754f · PILULA-UMA-MEDIDA · construtor · origem=Code
 
@@ -1737,19 +1786,4 @@ RESUMO: verde | divergencias 0 | observacoes 7 | proximo: abrir fatia 8 | onde: 
 
 
 
-## 31/12 20:04 · sessao 092b735a83d8 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | proximo: certificação pelo Code | onde: app/core/tests/test_o20_contrato_julga_codigo.py:223
-
-- `test_contract_filtros_painel.py:16,27,65` — importação e aplicação de `markup_sem_prosa`.
-- `test_central_filtro.py:9,73,75,98` — remoção do import de `timezone` e substituição das três leituras pelo instante congelado.
-
-**Contagem:** +6 / −6 linhas de teste. Saldo zero. Zero linhas de produto. [nao verificado]
-
-**Mutantes para o Code:** retirar a integração com `censo_fonte` ou restaurar as chamadas de `timezone` nos respectivos arquivos.
-
-Sintaxe conferida, chamadas de asserção idênticas e diff sem erros de whitespace. Censos e execução dos testes [nao verificado]. [nao verificado]
-
-Diff entregue na cópia, sem commit. [nao verificado]
-
-_2700 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2701 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
