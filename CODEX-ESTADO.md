@@ -1,7 +1,74 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 00:19** · publicado em **01/01/2027 00:19** (UTC-3)
+> Ultima resposta processada: **01/01/2027 00:23** · publicado em **01/01/2027 00:23** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 00:23 · sessao ec51735a06b8 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão executar RED, mutantes e suíte | onde: app/chamados/tests/test_smoke_central_historico.py:14
+
+**Construção entregue na cópia, dentro dos dois tetos.** Certificação pelo navegador e pela suíte pendente [nao verificado]. [nao verificado]
+
+## E-1 a E-8
+
+| Item | Entrega |
+|---|---|
+| E-1 | Quadro clicável por mouse, Enter e Espaço, com seta, borda e devolução de foco. `app/templates/chamados/painel_gestao.html:135,358,367` |
+| E-2 | Clique condicionado a `ver_gestao_de_campo`. `app/chamados/views.py:894` |
+| E-3 | Dica conforme o aval, nas duas condições de permissão. `app/templates/chamados/painel_gestao.html:135` |
+| E-4 | Partial compartilhado para troca do dia, preservando o ramo de supervisor. `app/templates/core/partials/_campo_trocar_dia.html:2`, `app/templates/core/partials/_supervisores_script.html:692` |
+| E-5 | Retirada do botão e do script exclusivos do Raio-X da Central. A rota permanece em `app/chamados/urls.py:28`. |
+| E-6 | Dica Cobrar preenchida na abertura e atualizada pelo placar, com tratamento dos seis zeros e do gravado incompleto. `app/chamados/services/painel.py:202,316`, `app/templates/chamados/painel_gestao.html:53,287` |
+| E-7 | Resolver com contorno azul, negrito e novo SVG de 18 px. `app/templates/chamados/partials/_acoes_filtro.html:48`, `app/templates/includes/icons.html:86` |
+| E-8 | Provas de navegador, permissão, histórico, PDF e aceite escritas. `app/chamados/tests/test_smoke_central_historico.py:14,63`, `app/chamados/tests/test_central_filtro.py:124,169` |
+
+## Teto conferido
+
+| Categoria | Entradas brutas | Movidas literalmente | Cobradas | Teto |
+|---|---:|---:|---:|---:|
+| Produto | 52 | 2 | **50** | 50 |
+| Testes | 100 | 0 | **100** | 100 | [nao verificado]
+
+Linhas movidas literalmente de `_supervisores_script.html`, na base, para `_campo_trocar_dia.html:2–3`:
+
+- `const urlDia = (secao, dia) => secao.dataset.urlDia + '?dia=' + dia + secao.dataset.parametrosVolta;`
+- `const drawerVisivel = () => document.getElementById('drawer-geral-backdrop').style.display !== 'none';`
+
+`git diff --check` e análise sintática Python concluídos. As linhas Python introduzidas respeitam 160 colunas.
+
+## Dez defeitos para plantar
+
+Os testes indicados são os que devem cair. A execução dos mutantes está [nao verificado]. [nao verificado]
+
+| Nº | Trecho literal | Troca | Teste esperado | [nao verificado]
+|---|---|---|---|
+| 1 | `?aba=historico&parcial=1` | Acrescentar `&dia=2026-12-30` | Histórico, linha 14 |
+| 2 | `event.key==='Enter'\|\|event.key===' '` | `event.key==='Enter'` | Histórico, linha 14 |
+| 3 | `document.getElementById('quadro-equipe').focus()` | `void 0` | Histórico, linha 14 |
+| 4 | `tem_acao(request.user, 'ver_gestao_de_campo')` | `True` | Sem direito, linha 63 |
+| 5 | `{% include "core/partials/_campo_trocar_dia.html" %}` na Central | Apagar o include | Histórico, linha 14 |
+| 6 | `Resolver` seguido de `</button>` | Acrescentar novamente `<button id="btn-raiox">Raio-X</button>` | Central rápida, linha 253 |
+| 7 | `return aceite if completo else placar_aceite(empresa if empresa.isdigit() else None)` | `return placar_aceite(empresa if empresa.isdigit() else None)` | Central filtro, linha 169 |
+| 8 | `aceite_do_placar(lavrado, f_empresa) if so_placar or not so_lista else None` | `aceite_do_placar(lavrado, f_empresa)` | Central filtro, linha 169 |
+| 9 | `${d.aceite.respondidos.d7}` | `${d.aceite.respondidos.hoje}` | Aceite vivo, linha 30 |
+| 10 | `<use href="#icon-resolver"/>` | `<use href="#icon-check-circle"/>` | Histórico, linha 14 |
+
+Endereços dos testes acima: [nao verificado]
+
+- `app/chamados/tests/test_smoke_central_historico.py:14,63`
+- `app/chamados/tests/test_central_rapida.py:253`
+- `app/chamados/tests/test_central_filtro.py:169`
+- `app/chamados/tests/test_aceite_placar_vivo.py:30`
+
+## Pendências de certificação
+
+- RED executado na base e morte dos dez mutantes [nao verificado].
+- Caso de origem no Chromium, medidas reais, hover, download do PDF e fotos antes/depois [nao verificado].
+- Tetos de consultas, provas da Gestão de campo e suíte do comboio [nao verificado]. [nao verificado]
+
+**LEI-AKITA** — origem=`app/templates/chamados/painel_gestao.html:135`, testemunha=`app/core/views_painel_campo.py:93` e `app/chamados/services/verbos.py:287`, RED=`app/chamados/tests/test_smoke_central_historico.py:14`, quem-mais-le=Central e Gestão de campo, juízes novos=0, padrão=Single Source of Truth.
+
+**AVISO AO RONALD, para a subida:** o quadro Equipe ganhou a porta do Histórico, o Resolver ganhou destaque e o aceite passou à dica Cobrar. `app/templates/chamados/painel_gestao.html:53,135`, `app/templates/chamados/partials/_acoes_filtro.html:48`.
 
 ## 01/01 00:19 · sessao cf2936cc447c · O280 · leitura · origem=Code
 
@@ -1004,22 +1071,4 @@ Ensaio determinístico proposto, execução [nao verificado].
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 23:34 · sessao 7112c30f5b94 · - · - · origem=Ronald (tmux)
-
-W-2: cura localizada na pontualidade, até +6 adições contra o pai, estimadas. Pausa interna batida já tem piso de 15 minutos. Vão entre blocos precisa atingir o mesmo piso e pertencer à mesma jornada. `turnos.py:496,541–543`; `pausa_janela.py:82–107`; `pontualidade.py:108–109`.
-
-- 08–11|11:45–12: trabalho 195, antecipada 285.
-- 08–10|10:10–12: trabalho 230, antecipada e teto indeterminados, causa F5-S.
-- Pausas entre jornadas distintas não liberam desconto.
-- Teste parametrizado em `test_v3_he_diaria_dos_julgados.py:111–119`, preservando a checagem da HE, cabe em oito linhas contra nove atuais. [nao verificado]
-
-W-3: mover `base` para depois da criação de `zeros`, reutilizá-la nas três guardas e preservar a causa individual. Até +4 adições contra o pai, estimadas. `pontualidade.py:95–96,113,125–141`.
-
-- Previsto zero ativa a guarda de marcos/previsto.
-- Duas pausas batidas para uma cadastrada ativam T8. `escala/utils.py:559–560`.
-- Em ambas, abono integral implica descontos zero, teto e tolerância `None`, causa `('ausência integral', causa original)`.
-- Parametrizar o teste existente em `test_v3_he_diaria_dos_julgados.py:137–138` para as três guardas custa +4 linhas com `subTest`. [nao verificado]
-
-Juntos, W-2 e W-3 têm estimativa conservadora de +10 produto e +3 testes. Numstat efetivo contra o pai [nao verificado]. [nao verificado]
-
-_2729 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2730 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
