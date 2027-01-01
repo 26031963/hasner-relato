@@ -33234,3 +33234,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 17:28 colhido PILULA-UMA-MEDIDA r_colabg10/r.rc (17:27 rc=0): os dois testes de teclado e os 45 vizinhos verdes, 2 de 2 defeitos pegos
 - 17:28 colhido PILULA-UMA-MEDIDA r_config3/r.rc (17:24 rc=1): código certo verde, 7 de 8 defeitos pegos; o teste apagava o estilo do defeito da letra; acerto na r_config4
 - 17:28 superado PILULA-UMA-MEDIDA r_chamado2/r.rc (17:23 rc=1): vale a r_chamado3
+- 17:33 colhido PILULA-UMA-MEDIDA r_config4/r.rc (17:33 rc=0): a capa de Configurações provada, código certo verde nas duas cascas e 8 de 8 defeitos pegos
+- 17:35 colhido PILULA-UMA-MEDIDA r_chamado3/r.rc (17:34 rc=0): o chamado aberto provado, código certo verde nas duas cascas e 14 de 14 defeitos pegos
