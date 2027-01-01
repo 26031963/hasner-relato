@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 14:27** · publicado em **01/01/2027 14:27** (UTC-3)
+> Ultima resposta processada: **01/01/2027 15:16** · publicado em **01/01/2027 15:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 15:16 · sessao f4afe14ef037 · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão roda o selo e confere o teto de colunas | onde: app/colaboradores/tests/test_gaveta_da_ficha.py:71
+
+Apliquei exatamente o anexo, sem divergências e sem commit. [nao verificado]
+
+- **D-1.** Marca no painel, em `app/templates/colaboradores/partials/painel_colaborador.html:2`.
+- **D-2.** Seleção pelas duas marcas, em `app/templates/core/_drawer_generico.html:39`.
+- **D-3.** Título da ausência condicionado à marca, na linha 41. Título Colaborador definido pela URL na linha 21.
+
+**Teto** (`git diff --numstat HEAD~1`)
+
+| Categoria | Entradas | Limite |
+|---|---:|---:|
+| Produto | 120 | 120 |
+| Testes | 130 | 130 | [nao verificado]
+
+A troca tem máximo de 124 colunas. A peça inteira contém 19 linhas acima de 200 colunas, já presentes na BASE. A maior tem 239, em `app/colaboradores/tests/test_gaveta_da_ficha.py:71`.
+
+**Leitores da marca**
+
+- Moldura — `app/static/css/hasner-ponto.css:413`.
+- Devolução do foco — `app/templates/core/_drawer_generico.html:107`.
+- Teste da ficha — `app/colaboradores/tests/test_gaveta_da_ficha.py:23`.
+- Teste da ausência — `app/ponto/tests/test_smoke_gaveta_ausencia.py:22`.
+
+**RED e mutante:** restaurar `corpo.firstElementChild` na linha 39 deve provocar a reprovação do selo em `app/core/tests/test_selo_js_por_posicao.py:21`.
+
+Execução dos testes pela sessão pendente [nao verificado]. Nenhum teste novo. [nao verificado]
+
+## 01/01 15:15 · sessao 5fe32ed7f9dd · DESCARTADAS-SEM-LEITOR · construtor · origem=Code
+
+RESUMO: verde | proximo: sessão rodar o contrato A16 | onde: app/chamados/services/vigia_fio.py:867
+
+**Troca aplicada, idêntica ao anexo.** Nenhuma divergência. [nao verificado]
+
+- D-1. Import movido para a primeira linha da função. `app/chamados/services/vigia_fio.py:867`.
+- D-2. Contagem preservada integralmente. `app/chamados/services/vigia_fio.py:868-871`.
+
+**Teto conferido** pelo `git diff --numstat HEAD~1`
+
+| Categoria | Entram | Teto |
+|---|---:|---:|
+| Produto | 15 | 15 |
+| Testes | 25 | 25 | [nao verificado]
+
+Maior linha adicionada com 193 colunas. Diff sem commit. [nao verificado]
+
+**Leitores**
+
+- Contrato de direção — `app/core/tests/test_contract_direcao_a16.py:112`.
+- Vigia — `app/chamados/management/commands/vigiar_fio_morto.py:208`.
+- Carimbo — `bin/fio_estado.py:125`.
+- Teste existente do atraso de 72 horas — `app/chamados/tests/test_batida_atrasada_no_vigia.py:18`.
+
+**RED:** o mutante recoloca o import no topo, violando o contrato A16. Nenhum teste novo. Resultado da suíte [nao verificado]. [nao verificado]
 
 ## 01/01 14:27 · sessao 9998ecd1b7ae · ENTRADA-LOTE32-0101 · leitura · origem=Code
 
@@ -713,31 +770,4 @@ Os demais achados dos laudos v5b citados na linha 785 não estão individualizad
 - **917 — FECHAR.** Comentário deslocado para `ponto/views.py:2616-2623` ainda anuncia lei aberta. O escritor passa legitimamente por `gravar()`, dentro do mesmo atomic. Corte confirma conformidade, vigia mede divergências nos dois sentidos. Sombra de 03/10 com zero mente, zero cala, 11 afastados. Não há dano do comentário provado nem consulta histórica de pessoas/dias afetados. Cruzamento livro dos toques e Pirâmide dos Juízes. Teto zero. `app/ponto/views.py:2592-2624`, `app/core/juizes.py:477-495`, `app/ponto/services/afastado_avisa.py:147-171`, `app/docs/PROMPTS.md:619-621`.
 - **759 (1)-(2) — ESPERA PALAVRA.** O vigia ainda retém carga e não grava RSS. Medida registrada de 13/11, pico 1237 MB, carga adicional 619 MB. Teto de 1500 MB proposto, DIFF exigido zero. Instrumento sem medida de pessoas/dias. Corte registrado às 16:53 em `app/docs/PROMPTS.md:2245` manda registrar sem construir, depois da E3. Texto em CORTES [nao verificado]. Cruza livro dos toques pelo próprio vigia. Autoriza a fatia de liberar carga e, mediante contrato, carimbar RSS? Teto proposto uma volta por item. `app/docs/BACKLOG.md:759`, `app/chamados/management/commands/vigiar_fio_morto.py:176-210`, `app/chamados/management/commands/vigiar_fio_morto.py:283-312`.
 
-## 01/01 13:55 · sessao 7780467fadad · - · - · origem=Ronald (tmux)
-
-- 747(4) **JA FAZ**. Absorvida e pousada em 19/12, proteção dos dois mensais da competência 09, sem alteração monetária. app/docs/BACKLOG.md:1555, app/docs/CORTES.md:1097, app/ponto/services/fechamento.py:2118.
-- 747(6a) **LISTA AO DP**. Sincronizador conserva regra própria para não administrativos. Alteração de vínculo exige !. app/colaboradores/management/commands/sincronizar_feriado_admin.py:44–61, app/escala/models.py:1165–1187.
-- 747(6b) **LISTA AO DP**. Copiador retroativo conserva flag diretamente, mesmo quando cargo administrativo ou posto declarado exigem consultar juiz. app/colaboradores/services/vinculo.py:1082–1089, app/colaboradores/services/feriado_do_posto.py:194–208.
-- 747(6c) **JA FAZ**. Veto do posto permanece por contrato específico de posto fechado. app/ponto/management/commands/detectar_ausencias.py:621–637.
-- 1023 **FECHAR**. Via nula zero em 02/11, apply preservou 21 TXT e zero campos alheios ao status. app/docs/BACKLOG.md:1022–1023, app/docs/RELATO-ARQUIVO.md:48100.
-- 1026 **FECHAR** nesta entrada, sem dano atual demonstrado. Três células antigas com rótulo congelado, D5 pula status existente. app/docs/RELATO-ARQUIVO.md:48099, app/ponto/services/cartorio.py:995–1011.
-- 1037 **JA FAZ**. Pousada 04/11 às 16:3x, mapa integrado à API e campo aditivo. app/docs/RELATO-ARQUIVO.md:47966, app/api/views.py:1493–1511,1558,1623.
-- 955 **FECHAR**. Contador e motivos existentes, fechada 13/12 18:22. app/docs/BACKLOG.md:955, app/chamados/services/fio.py:1837–1867,2360–2405.
-- 957 **FECHAR** como entrada de construção. Definição distinta já explícita, medir mudança de dono exige dois retratos do mesmo universo. app/chamados/services/vigia_fio.py:505–509,688–709, app/escala/services/cadastro_realidade.py:1417–1441.
-
-Sondas detalhadas e campos conferidos foram encaminhados ao agente principal. Nenhuma medição em produção foi executada.
-
-## 01/01 13:55 · sessao e7113a2ff3a9 · - · - · origem=Ronald (tmux)
-
-- **786 — JA FAZ.** Selo corrigido em 6fc0dd6a3, push registrado com rc 0 às 15:1x de 14/11. Igualdade atual entre referências [nao verificado]. `bin/tests/test_codex_estado.sh:98–115`, `app/docs/RELATO-ARQUIVO.md:46077`, `app/docs/CORTES.md:890`.
-- **991 — FECHAR.** Contagem exige triagem procedente. Contador complementar continua ausente, sem dano medido. `bin/disjuntor.py:1701–1726`, `bin/disjuntor.py:1810–1811`, `app/docs/BACKLOG.md:1218`.
-- **1000 — FECHAR.** Raiz local ainda existe, merge já consulta raiz da casa. Zero ocorrências registradas em 31/10. `bin/disjuntor.py:138`, `bin/commit_msg.sh:48`, `app/docs/BACKLOG.md:1000`.
-- **1001 — FECHAR.** Identidades ainda recebem tratamentos diferentes. Ocorrências [nao medido]. `bin/disjuntor.py:753–764`, `bin/disjuntor.py:1717–1726`.
-- **1002 — JA FAZ parcialmente.** Perda da trilha tratada pela obra B3-NAO-SEI-TRIAGEM, pousada em 04/12 às 16:07. Resíduo da chave sem ocorrência demonstrada deve fechar. `app/docs/RELATO.md:25362`, `bin/disjuntor.py:1734–1806`.
-- **1005 #9 — FECHAR.** Stop deve avisar, merge recusa erro. Exceção genérica residual sem dano medido. `app/docs/CORTES.md:992–995`, `bin/commit_msg.sh:48–52`.
-- **1005 #10 — FECHAR.** Reconhecedor continua textual. Final reconhecido sem obra já é recusado. `bin/disjuntor.py:204–206`, `bin/disjuntor.py:4378–4384`.
-- **1005 #11 — JA FAZ.** Painel B3 apresenta “nao sei” quando trilha ilegível. Resíduo distinto no MAIS-CODEX sem dano medido. `bin/disjuntor.py:4555–4575`, `bin/tests/test_disjuntor.sh:1926–1938`.
-
-Nenhuma abertura recomendada. Ocorrências de instrumento não permitem identificar colab-dia por ORM. Impacto de dezembro e janeiro [nao verificado].
-
-_2960 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2962 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
