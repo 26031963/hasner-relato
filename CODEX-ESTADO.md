@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 10:24** · publicado em **01/01/2027 10:24** (UTC-3)
+> Ultima resposta processada: **01/01/2027 10:25** · publicado em **01/01/2027 10:25** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 10:25 · sessao b4e909f97611 · ESMERIL-V2 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutantes e suite nas duas imagens | onde: app/api/corpo_recebido.py:44
+
+**Entrega:** diff na cópia autorizada, sem commit. [nao verificado]
+
+### C-1 a C-6
+
+- **C-1:** `bytes_recebidos` centraliza a medida, usada pelo juiz e pelos dois registros. `app/api/corpo_recebido.py:44`, `app/api/views.py:1779` e `:3115`.
+- **C-2:** comparação corrigida para o corpo em cache, preservando os três estados. `app/api/corpo_recebido.py:59-81`.
+- **C-3:** import no topo. `app/api/views.py:19`.
+- **C-4:** documentação atualizada. `app/api/corpo_recebido.py:6` e `:28`.
+- **C-5:** testes de formulário, JSON, tamanho ausente e recusa das duas portas com registro dos bytes recebidos. Multipart preservado. `app/api/tests/test_corpo_chegou_inteiro.py:72-90` e `:130-150`.
+- **C-6:** escopo restrito aos três arquivos autorizados. Portas web preservadas em `app/ponto/views.py:2567` e `:2698`.
+
+### Teto conferido
+
+| Arquivo | Linhas que entram |
+|---|---:|
+| `app/api/corpo_recebido.py` | 9 |
+| `app/api/views.py` | 3 |
+| `app/api/tests/test_corpo_chegou_inteiro.py` | 25 |
+
+Produto **12/12**, testes **25/25**. Maior linha nova com 133 colunas. Sintaxe Python e `git diff --check` conferidos nos três arquivos. [nao verificado]
+
+### Quatro defeitos para plantar
+
+| Sítio | Trecho literal → troca | Teste que deve cair | [nao verificado]
+|---|---|---|
+| `corpo_recebido.py:46` | `return len(base._body) if hasattr(base, '_body') else getattr(getattr(base, '_stream', None), '_pos', None)` → `return getattr(getattr(base, '_stream', None), '_pos', None)` | `test_formulario_e_json_guardados` |
+| `corpo_recebido.py:59` | `declarado = base.META.get('CONTENT_LENGTH')` → `declarado = base.META.get('CONTENT_LENGTH', bytes_recebidos(base))` | `test_formulario_e_json_guardados` |
+| `views.py:1779` | `entregue=bytes_recebidos(request)` → `entregue=getattr(getattr(_base, '_stream', None), '_pos', None)` | `test_portas_recusam_e_logam_corpo_guardado` |
+| `views.py:3115` | `entregue=bytes_recebidos(request)` → `entregue=getattr(getattr(_base, '_stream', None), '_pos', None)` | `test_portas_recusam_e_logam_corpo_guardado` |
+
+### Provas pendentes
+
+RED previsto pela leitura do código original. O teste das portas também confere que o escritor de ausência não foi chamado (`app/api/tests/test_corpo_chegou_inteiro.py:149`).
+
+RED executado, mutantes, suites nas duas imagens e gravação efetiva do pedido inteiro **[nao verificado]**. Certificação reservada ao Code e ao verificador.
+
+**Perguntas de lei:** 0.
+
+## 01/01 10:25 · sessao f6fbf2bcd4d9 · - · - · origem=Ronald (tmux)
+
+- A sonda usa as mesmas funções de pontualidade, intrajornada e HE que o comando de comparação, mas fabrica pares, identidade e cadastro, sem passar pelo juiz real. `app/ponto/tests/test_v3_noturno_dos_julgados.py:26-64`, `app/ponto/management/commands/diff_calculador.py:81-97`.
+- A terceira batida é necessária para demonstrar encerramento de um turno cuja última saída foi reconhecida como pausa. O teste Z1 fornece essa batida no dia seguinte. `app/ponto/turnos.py:1126-1129,1160-1187`, `app/ponto/tests/test_o280_bateria_da_lei.py:4577-4588`.
+- Na sonda 07–12, real 300, teto 180, devolução 60, saldo −240, declarada 60, HE50 60 e pendência zero. `app/ponto/calculador/intrajornada.py:28-60,94-97`, `app/ponto/calculador/pontualidade.py:147-170`, `app/ponto/calculador/he_diaria.py:112-152`.
+- 10:50 está a 70min do almoço, portanto dentro do raio de 90min. BASE indeterminada. 10:00 está a 120min, portanto fora do raio e BASE já dava 60. `app/escala/regua_defesa.py:390,440-454`, `x_5_medida_base.txt:9-12`.
+- O F5-S determina dúvida quanto à saída e decisão do DP para desconto. A suspensão da HE declarada não está expressa nesse corte. `app/docs/CORTES.md:4990`.
+- Mesma classe quanto ao mecanismo alegado: a pontualidade restaurada afeta outra rubrica. `x_1_leitura.md:20-23`, `x_2_leitura_anterior.md:33-36`. A violação da regra precisa ser demonstrada individualmente. `CLAUDE.md:166-171,221-225`.
 
 ## 01/01 10:24 · sessao 5e4fddfe3726 · - · - · origem=Ronald (tmux)
 
@@ -763,19 +814,4 @@ Nenhuma lacuna de lei de aparência identificada. A autorização específica co
 - Fio e Resolver não fornecem pautas ancoradas aos respectivos templates. App/chamados/views.py:1110-1145; app/chamados/views_resolver.py:505-527,609-632.
 - Abrir a ficha não marca Pauta lida. O clique no rótulo no Copiloto envia POST específico, aceito para destinatário. App/templates/core/_copiloto.html:564-578; app/pautas/services.py:245-260. Motivo humano das zero leituras [nao verificado].
 
-## 01/01 10:16 · sessao 69d6119ebfc1 · - · - · origem=Ronald (tmux)
-
-Leis, molde de navegador e casos RED enviados ao agente principal, com referências. Nenhuma pergunta de lei identificada. CLAUDE.md:197-207, app/docs/LEIS-UI.md:203-227.
-
-## 01/01 10:16 · sessao 3bc9036afb86 · - · - · origem=Ronald (tmux)
-
-**e) Editar e Vincular**
-
-- Gaveta usa `/colaboradores/<cid>/editar/` e `/colaboradores/vincular/?q=<nome>`; `irComRetorno` acrescenta `next` com caminho e query da página atual. `app/templates/colaboradores/partials/painel_colaborador.html:154-176`, `app/templates/core/_drawer_generico.html:103-107`, `app/colaboradores/urls.py:19,60`.
-- Na ficha, usar links reais com `{% next_para ... %}` e `q=colaborador.nome` no Vincular, preservando a ficha atual, incluindo `de`, `ate` e origem anterior. `app/core/templatetags/nav_extras.py:60-106`.
-- Ambos os destinos exigem login e `editar_cadastro`, redirecionando ao dashboard quando negado. `app/colaboradores/views.py:93-97,1503-1508`.
-- A ficha já exige `ver_cadastro`. Acrescentar `pode_editar_cadastro=tem_acao(request.user,'editar_cadastro')` ao contexto da própria view. A primeira chamada carrega todas as permissões e a segunda aproveita o cache do mesmo usuário. `app/colaboradores/views.py:557-568`, `app/colaboradores/mixins.py:348-366`, `app/escala/tests/test_horarios_por_dia.py:273`. Expectativa de zero consultas adicionais, contagem executada [nao verificado].
-- RED com duas contas comuns, ambas com `ver_cadastro`, somente uma com `editar_cadastro`. Conferir presença dos botões, URLs, volta com filtros e recusa nos destinos. Medir consultas antes e depois com `CaptureQueriesContext`, conforme molde `app/colaboradores/tests/test_e4cal_l1_calendario_le_o_d4.py:230-237`.
-- Preservar o único botão Voltar da ficha, cobrado com origem Inteligência, query completa e fallback para origem externa. `app/core/tests/test_setas_voltar_origem.py:262-292`.
-
-_2872 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2874 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
