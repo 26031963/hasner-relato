@@ -12,15 +12,15 @@ lista — ela e o que esta EM PE._
 | **O1** | COERENCIA-PORTAO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O2** | FILTRO-COERENTE fatia 1 (Gabriel): o filtro do cartao nao aceita data final depois de onte | PAREI |
 | **O3** | Selo de CLASSE "artefato de estado obsoleto lido como sinal bom" — 5 casos em 22/09 (`mate | **FECHADA 30/09 23:0x** -- e a trava era |
-| **O4** | ACESSO-NUNCA-EM-LOTE | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O4** | ESPERA PALAVRA 01/01 15:22 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O5** | DECK-30DIAS | **FECHADA 01/10 01:5x -- NO AR** |
 | **O6** | PORTA-RETRATAR-BATIDA | **FECHADA 01/10 02:0x -- a fatia estava  |
 | **O7** | COL857 / ORIGEM-DA-BATIDA | **FECHADA 01/10 02:3x -- as duas medicoe |
 | **O8** | PDF-ROTULO-PARCIAL-E-PENDENTE | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O9** | PDF-E-O-ESPELHO | espera corte |
 | **O10** | TROCA-DE-PLANTAO | **CENSO REFEITO em 01/10 12:1x, antes de |
-| **O11** | BAIXA-DIFERIDA-TODA-FAMILIA | espera corte |
-| **O12** | CHAVE-MORTA-TRAB-FERIADO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O11** | FECHADA 01/01 15:22 | espera corte |
+| **O12** | FECHADA 01/01 15:22 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O13** | 14:11 01/01 lote 30 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O14** | ESPELHO-APP-DERIVA-DIA | espera aval |
 | **O15** | PAUTA-DP-DIAS-EM-ABERTO | **FECHADA: esta VIVA em prod, confirmado |
@@ -28,10 +28,10 @@ lista — ela e o que esta EM PE._
 | **O17** | TRAVA-A-VAZIA-8H | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O18** | PARADAS-NAO-SAO-PARADAS | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O19** | BO-APP-ANDROID-ATESTADO | espera `!` |
-| **O20** | CONTRATO-VARRE-COMENTARIO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O20** | FECHADA 01/01 15:22 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O21** | 14:11 01/01 lote 30 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O22** | AUSENCIA-REVERTER-REJEICAO | **FECHADA, e estava CONSTRUIDA: conferi  |
-| **O23** | HAIKU-CONTADOR-UNIVERSO | espera `!` |
+| **O23** | FECHADA 01/01 15:22 | espera `!` |
 | **O24** | 01/01 07:19 | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O25** | 14:11 01/01 lote 30 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O26** | 14:11 01/01 lote 30 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
@@ -43,11 +43,11 @@ lista — ela e o que esta EM PE._
 | **O32** | ZUMBIDO | espera corte |
 | **O33** | CARTAO-TOTAL-IGUAL-SOMA | espera `!` |
 | **O34** | FATIA-ANCORA-ENVELHECE | espera corte |
-| **O35** | CONTRATOS-14 | espera `!` |
+| **O35** | FECHADA 01/01 15:22 | espera `!` |
 | **O36** | PRONTA-QUE-NAO-POUSA | **NO AR** -- curado e no ar; o 1 item fi |
 | **O37** | UMA-FOLGA-NAO-APAGA-A-FASE-DO-12X36 | espera `!` |
 | **O38** | VALIDACAO-QUE-NAO-GRAVA-DIZ-O-MOTIVO | FECHADA 21/12 03:55: fatia unica pousada |
-| **O39** | REABRIR-LINHA-UI | **FRENTE DA FILA** |
+| **O39** | ESPERA PALAVRA 01/01 15:22 | **FRENTE DA FILA** |
 | **O40** | K8-COMPETENCIA-NAO-E-MES-CIVIL | **tripwire no ar; a fronteira FM x Perio |
 | **O41** | GEOFENCE-VALIDAR-SEM-VOLTA | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O42** | ESTEIRA-SECA-25-09 + ADENDO | **8 de 10 feitos; 1 e 2 em cura** |
@@ -57,18 +57,18 @@ lista — ela e o que esta EM PE._
 | **O46** | EXECUTA-CLAUDE-6 / SINAL-QUE-MENTE | o que afirma |
 | **O47** | AUDITORIA-JSP02: ato de admin sem IP | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O48** | FECHAMENTO-ONLINE | espera aval |
-| **O49** | INTERVALO-CADASTRADO-NAO-VIRA-HE | espera `!` |
+| **O49** | FATIA DA O280 01/01 15:22 | espera `!` |
 | **O50** | VINCULO-FIM-ANTES-DO-INICIO | espera `!` |
 | **O51** | 14:11 01/01 lote 30 | nao comecado |
 | **O52** | 14:11 01/01 lote 30 | espera aval |
 | **O53** | JUIZ-UNICO-DA-BATIDA | espera aval |
 | **O54** | ESPELHO-VERDADE | espera `!` |
 | **O55** | PLACAR-COM-IDADE-RELATIVA | nao comecado |
-| **O56** | PRE-PUSH-TESTA-A-ARVORE, NAO O COMMIT | nao comecado |
-| **O57** | COMMIT-CARREGA-O-INDICE | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O58** | PUXADA pela UI-RESCISAO (DEPENDENCIA-PUXA, aval UI-RESCISAO-DOSSIE-2611): pre-requisito =  | espera aval |
+| **O56** | FECHADA 01/01 15:22 | nao comecado |
+| **O57** | ESPERA PALAVRA 01/01 15:22 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O58** | ESPERA PALAVRA 01/01 15:22 | espera aval |
 | **O59** | ABSORVIDA pela UI-RESCISAO (COMPLEMENTO-DESLIGAR-1311 13/11) | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
-| **O60** | ESPELHO-VERDADE-E3-COMPLETA | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
+| **O60** | FATIA DA O280 01/01 15:22 | espera `!` |
 | **O61** | CANCELADA 27/09 09:4x pelo corte "competencia paga fora do sistema" | espera `!` |
 | **O62** | JUIZ-DIZ-SEM-INTERVALO-COM-CADASTRO-DE-70 | espera corte |
 | **O63** | A SOMBRA MENTE SOBRE FOLGA TRABALHADA | espera corte |
@@ -107,7 +107,7 @@ lista — ela e o que esta EM PE._
 | **O95** | A PAUSA DECLARADA ABSORVE QUEM NAO VOLTOU | espera aval |
 | **O96** | PAUSA MAXIMA E CADASTRO DA ESCALA, nao constante de classe | espera `!` |
 | **O97** | SELO VAZIO DESDE 30/06 | **FECHADA 30/09 21:1x -- os DOIS selos v |
-| **O98** | GLOSSARIO DO DOMINIO -- DESCONGELADA 10/10 11:4x | espera aval |
+| **O98** | ESPERA PALAVRA 01/01 15:22 | espera aval |
 | **O99** | VERDADE-NAO-E-INCOMODA | espera `!` |
 | **O101** | A TRILHA DA ISENCAO E ENGOLIDA EM SILENCIO | espera aval |
 | **O102** | O RELOGIO RISCADO SAIU COM O DOBRO DO TEXTO | **FECHADA 30/09 22:3x** |
@@ -115,12 +115,12 @@ lista — ela e o que esta EM PE._
 | **O104** | ENTRADA SEM PAR DE 20 DIAS ATRAS NAO TEM COMO ACENDER | espera `!` |
 | **O105** | O TXT NAO E FUNCAO PURA DO GRAVADO | PAREI |
 | **O106** | 252 CELULAS FORAM JULGADAS ANTES DE SEREM REESCRITAS | **FECHADA 01/10 00:2x -- e o numero pela |
-| **O107** | O HORARIO DA SOMBRA E LITERAL E A SOMBRA CRESCE: a MESMA colisao pela TERCEIRA vez | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O107** | FECHADA 01/01 15:22 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O108** | FECHADA 01/01 08:43 | espera `!` |
 | **O109** | 14:11 01/01 lote 30 | espera `!` |
 | **O110** | 14:11 01/01 lote 30 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O111** | 14:11 01/01 lote 30 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O112** | O TOPO DO TICKETS BLOQUEIA O PUSH SEGUINTE, e isso aconteceu QUATRO vezes numa noite | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O112** | FECHADA 01/01 15:22 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O113** | PAINEL-SITUACIONAL-N+1 + PLACAR-EM-TURNO-DOIS-NUMEROS | espera `!` |
 | **O114** | CELULA-SEGUNDO-INTERVALO: a celula nao carrega o segundo intervalo, e motor e pareamento a | espera `!` |
 | **O115** | S5b-3-SPLITS: as TRES rubricas que o `DiaPago` paga e o calculador nao decide | espera `!` |
@@ -130,7 +130,7 @@ lista — ela e o que esta EM PE._
 | **O119** | 14:11 01/01 lote 30 | espera `!` |
 | **O120** | COL221-VINCULO-DESDE-2107 | espera `!` |
 | **O121** | VINCULO-CORRIGE-O-PASSADO | **ATRAS da remedicao e do O65** (ordem d |
-| **O122** | UI PLANO DE ESCALAS, ETAPA 1 | espera corte |
+| **O122** | FECHADA 01/01 15:22 | espera corte |
 | **O123** | O-PENDENCIAS-DISPUTA-N+1 | espera aval |
 | **O124** | PARAMETROS-SEM-EFEITO-16-CAMPOS | espera `!` |
 | **O125** | R2-A-LISTA-TEM-DE-ALCANCAR | NAO ABRE (ENTRADA-DE-OBRA, 13/12 18:12): |
@@ -226,11 +226,11 @@ lista — ela e o que esta EM PE._
 | **O217** | A LAVRATURA NAO E PONTO FIXO: relavrar de novo muda o numero | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O218** | BATERIA-DA-LAVRATURA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O219** | REGRA-NA-IMPRESSAO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O220** | DIETA-DE-CARGA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O220** | FECHADA 01/01 15:22 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O221** | POUSO DAS DUAS RAIAS AVALIZADAS | espera `!` |
-| **O222** | O VEREDITO DO DIA LIA O CHAMADO QUE A PROPRIA PASSADA CRIA | espera `!` |
+| **O222** | FECHADA 01/01 15:22 | espera `!` |
 | **O223** | A APLICACAO DE CONVENCAO SE EDITA PELA UI | espera aval |
-| **O224** | DIETA-DO-CLAUDE-MD | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O224** | FECHADA 01/01 15:22 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O225** | UM ROTULO DE EFEITO SEM NENHUM LEITOR DE TEMPLATE | livre -- e tela e tag, nao numero. Fila  |
 | **O226** | DUAS VERDADES SOBRE "ESTE PARAMETRO TEM EFEITO" | livre. Fila de INSTRUMENTO (ordem dele d |
 | **O227** | O GUARDA DA L-092 RECUSA LEITURA | espera corte |
@@ -238,14 +238,14 @@ lista — ela e o que esta EM PE._
 | **O229** | OS IRMAOS DA O145 -- o que o censo dos dois leitores achou e a O145 NAO cura | **na fila, nenhum comecado** -- nascem d |
 | **O230** | SONDA-LEITURA-[nome]: o dev da casa le TUDO e nao escreve em nada | **POUSO 1 FECHADO** 09/10 14:1x: `bin/so |
 | **O231** | LASTRO-MEDE-DUAS-VEZES | espera `!` |
-| **O232** | L-115 POUSO 2 -- A BORDA QUE NASCE | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O232** | FECHADA 01/01 15:22 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O233** | CONTADOR DE RAIA SEM COMMIT | ABERTO -- para o proximo pouso de INSTRU |
 | **O234** | O SELO DE PUBLICACAO NAO VE CONTAGEM VENCIDA | livre -- toca so `bin/tests/`, nao toca  |
 | **O235** | BO-WIZARD-DIZ-O-QUE-GRAVA | **FEITA 13/12 15:39, no ar em 59562219b* |
 | **O236** | A RETENCAO MOVE A POPULACAO DO TXT, E ERA ELA O MEU "O GRAVADO MUDOU" | espera `!` |
 | **O237** | TRES FORQUILHAS DE SOMBRA E O SELO DE PORTA QUE FALTA | livre -- toca so `bin/`. Fila de INSTRUM |
 | **O238** | FECHADA 01/01 08:43 | livre -- (2) e trilha, nao numero. (1) n |
-| **O239** | DUAS ESCRITAS NO GRAVADO DE UMA COMPETENCIA EXPORTADA E PAGA, SEM PORTA E SEM TRILHA | espera `!` |
+| **O239** | FECHADA 01/01 15:22 | espera `!` |
 | **O240** | O PADRAO DE VEREDITO DA SUITE AINDA CASA PROSA DE LOG, E SO O `tail -1` SALVA | livre -- toca so `bin/` e a secao 3 do C |
 | **O241** | DUAS RAIAS COM 7 COMMITS CADA A FRENTE DO MAIN E NENHUM MOTIVO NOMEADO | espera `!` |
 | **O242** | O SELO DA CORRENTE DA UM RED FALSO EM QUALQUER COPIA, E APAGA CARIMBO VIVO DE CRON | medicao e cura de INSTRUMENTO: pouso PRO |

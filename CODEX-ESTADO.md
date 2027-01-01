@@ -1,7 +1,18 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 15:23** · publicado em **01/01/2027 15:24** (UTC-3)
+> Ultima resposta processada: **01/01/2027 15:26** · publicado em **01/01/2027 15:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 15:26 · sessao 1cffe65f4d70 · - · - · origem=Ronald (tmux)
+
+- **O227 — JA FAZ.** Leitura pura disponível, inclusive para apuração devida da competência guardada. A antiga recusa caiu pela L-113. `app/ponto/services/fechamento.py:654-773`, `app/docs/LEIS.md:160`.
+- **O211 — JA FAZ.** Régua da empresa, praça declarada, empate e ausência de cadastro tratados pelo juiz único. Lacunas vão ao cadastro. `app/core/regua_cct.py:243-294`, `app/core/regua_cct.py:357-447`.
+- **O140 — FATIA DE O280.** Coluna e escritor existem, mas calendário e espelho ainda consultam o motor para saber o furo. `app/ponto/models.py:374`, `app/ponto/services/dia_pago.py:365`, `app/ponto/services/espelho.py:393-409`.
+- **O116 — JA FAZ.** Lavratura lê o dia publicado pelo motor e recusa mapa incompleto. O restante da unificação pertence à O280. `app/ponto/services/dia_pago.py:108-119`, `app/docs/CORTES.md:3749`.
+- **O115 — JA FAZ.** Três rubricas presentes e calculadas, com suas entradas declaradas. O280 também incorpora as cotas na fatia 8, ainda sem substituir quem paga. `app/ponto/calculador/regras.py:528-565`, `app/ponto/calculador/regras.py:914-972`, `app/docs/CORTES.md:4985`.
+- **O105 — ESPERA !.** O TXT ainda consulta faltas vivas, mas a geração comum passou a ler a apuração inteira. A ocorrência histórica da competência guardada exige decisão própria. `app/folha/export.py:929-936`, `app/folha/views.py:262-267`, `app/docs/BACKLOG.md:1445`.
+
+Medidas contemporâneas e consultas específicas encaminhadas ao agente principal. Produção de 12/2026 e 01/2027 [nao verificado].
 
 ## 01/01 15:23 · sessao 9a8bf0b1df34 · ESMERIL-DA-FABRICA · construtor · origem=Code
 
@@ -728,51 +739,4 @@ O anexo físico `x_1_linhas.md` não estava disponível. Usei sua transcrição,
 
 **Nenhuma obra independente abre.** As fatias aguardam medida e autorização da dona. Não há pedido de construtor habilitado pela entrada. CLAUDE.md:255-283.
 
-## 01/01 14:14 · sessao c4be7bfd12fc · DESCARTADAS-SEM-LEITOR · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão conferir RED-CERTO e tratar a catraca de dia | onde: app/core/tests/test_medida_turno_do_par.py:140
-
-**Diff entregue na cópia, sem commit.** O censo estático revelou uma incompatibilidade. A chamada exigida em D-2 elevou as ocorrências de derivação de dia de 45 para 46. A catraca cobra 45 e permanece intacta. (`app/chamados/services/vigia_fio.py:871`, `app/core/tests/test_medida_turno_do_par.py:510`)
-
-### Decisões
-
-- **D-1:** função composta pelas autoridades existentes, com memo único e contagem por `descartadas`. `app/chamados/services/vigia_fio.py:867`
-- **D-2:** atraso estritamente superior a 48 horas, competência pelo dia local gravado e recorte por empresa. `app/chamados/services/vigia_fio.py:868`
-- **D-3:** imports no topo, sem ciclo identificado. `app/chamados/services/vigia_fio.py:136`, `app/ponto/turnos.py:36`, `app/api/hora_do_aparelho.py:56`
-- **D-4:** contagem na saída e no carimbo, esperado zero, fora das listas de alarme. `app/chamados/management/commands/vigiar_fio_morto.py:88`, `:112`, `:256`, `:304`
-- **D-5:** alterações junto de `cadastro_sem_turno` no comando e nos testes. `app/chamados/tests/test_o261_vigia_fio.py:971`, `app/chamados/tests/test_e4a2_c5_memoria.py:132`, `app/core/tests/test_fio_mudo_placar.py:132`
-
-### Teto
-
-| Arquivo | Linhas adicionadas |
-|---|---:|
-| `vigia_fio.py:867` | 10 |
-| `vigiar_fio_morto.py:208` | 5 |
-| `test_o261_vigia_fio.py:971` | 2 |
-| `test_e4a2_c5_memoria.py:132` | 1 |
-| `test_fio_mudo_placar.py:132` | 1 |
-| `test_batida_atrasada_no_vigia.py:1` | 21 |
-| **Produto** | **15/15** |
-| **Testes** | **25/25** | [nao verificado]
-
-Contagem por `git diff --numstat HEAD`, acrescida das 21 linhas do arquivo novo ainda não rastreado. Maior linha adicionada com 193 colunas.
-
-### Cinco defeitos para plantar
-
-Todos em `app/chamados/services/vigia_fio.py`. Teste que deve cair em cada mutante: `test_RED_batidas_atrasadas_abertas`, em `app/chamados/tests/test_batida_atrasada_no_vigia.py:12`.
-
-| Defeito | Trecho literal único → troca | Caso que deve cair |
-|---|---|---|
-| Aceitar relógio adiantado | `timestamp_dispositivo__lt=F('timestamp') - datetime.timedelta(hours=JANELA_ATRASO_H)` → `timestamp_dispositivo__isnull=False` | −72 h |
-| Abaixar janela | `hours=JANELA_ATRASO_H` → `hours=46` | 47 h |
-| Contar retratada | `batidas_apuraveis(None)` → `batidas_apuraveis(None).model.objects.all()` | Retratada |
-| Contar competência entregue | Remover `if not competencia_do_dia_entregue(timezone.localdate(b.timestamp), b.colaborador.empresa, memo)` | Entregue |
-| Ignorar empresa | `q = q.filter(colaborador__empresa__in=list(empresas)) if empresas is not None else q` → `q = q` | Outra empresa |
-
-O RED inclui também o limite exato de 48 horas. Na base, a função importada pelo teste ainda inexiste. (`app/chamados/tests/test_batida_atrasada_no_vigia.py:13`, `:18`)
-
-Sintaxe conferida estaticamente. RED executado, mutantes, suíte e publicação no ESTADO: **[nao verificado]**. [nao verificado]
-
-LEI-AKITA: origem=app/chamados/services/vigia_fio.py:867, testemunha=app/api/hora_do_aparelho.py:156, RED=app/chamados/tests/test_batida_atrasada_no_vigia.py:12, quem-mais-le=bin/fio_estado.py:125, juizes novos=0, padrao=n/a (medida).
-
-_2974 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2975 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

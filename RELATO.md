@@ -20289,6 +20289,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 15:26:58 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:30ec0aa507 (4395 car., na trilha privada)
+
+**01/01 15:26:28 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:1b7f2564ef (854 car., na trilha privada)
+
 **01/01 15:16:39 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:82bac7df18 (500 car., na trilha privada)
 
 **01/01 15:15:16 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:540d503982 (37 car., na trilha privada)
@@ -33078,3 +33082,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 15:20 colhido AEJ-GERADOR construtor_livro4/r.rc (15:20 rc=0): troca igual ao ensaio; commit refs/rescaldo/livro3c, 195 de produto e 306 de teste.
 - 15:20 DESPACHO AEJ-GERADOR: construtor_livrov1 (o vigia conta o livro, sobe depois dele) -> Codex
 - 15:22 colhido ENTRADA-LOTE34-0101 r.rc (15:21 rc=0): 17 linhas lidas, nenhuma abre obra: 13 fechadas e 4 esperam palavra (B3-NAO-LE-SESSAO-ANTERIOR, O98, O4, O57).
+- 15:22 colhido ENTRADA-LOTE33-0101 r.rc (15:22 rc=0): 15 linhas lidas, nenhuma abre obra: 7 fechadas, 4 da O280, 2 ao DP e 2 esperam palavra (O39, O58).
+- 15:23 DESPACHO ENTRADA-LOTE35-0101: 18 linhas do BACKLOG sobre o cálculo da folha -> Codex
+- 15:23 DESPACHO ENTRADA-LOTE36-0101: 19 linhas do BACKLOG sobre tela e aplicativo -> Codex
+- 15:23 colhido AEJ-GERADOR construtor_livrov1/r.rc (15:23 rc=0): o vigia conta o livro, igual ao ensaio; commit refs/rescaldo/livrov1, sobe depois do livro.
+- 15:25 colhido AEJ-GERADOR r_livrov1/r.rc (15:25 rc=0): a parte do vigia passou inteira, com 5 de 5 defeitos pegos; sobe depois do livro, com leitura própria.
+- 15:26 colhido ESMERIL-DA-FABRICA construtor_receita3/r.rc (15:23 rc=0): a linha 78 trocada, só ela; commit refs/rescaldo/receita3, em prova dos dois selos.
