@@ -32846,3 +32846,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:41 colhido O280 leitura final da fatia 8 (logs/O280/final/laudo_f8m.md): aprovada, 0 seguram, 18 na fila; a subida espera a trava
 - 10:41 colhido PIRAMIDE-DOS-JUIZES r_lim9/r.rc (10:38 rc=0): 4 grupos verdes e 21 defeitos pegos; a leitura do Codex abriu
 - 10:41 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: suíte inteira do c73 -> pista3
+- 10:45 colhido ENTRADA-LOTE23-0101 ENTRADA-LOTE23-0101/r.rc (10:45 rc=0): 12 linhas da jornada, nenhuma abre obra; cada linha com o destino no BACKLOG
+- 10:45 colhido PILULA-UMA-MEDIDA foto_gaveta9/r.rc (10:44 rc=0): fotos de depois da gaveta da ausência em logs/PILULA-UMA-MEDIDA/gaveta/

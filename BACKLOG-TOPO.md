@@ -105,7 +105,7 @@ lista — ela e o que esta EM PE._
 | **O93** | FOLGA-TRABALHADA-HERDA-O-DIA-ANTERIOR | espera aval |
 | **O94** | TURNO ABERTO DEIXA DE SER PAGO | espera corte |
 | **O95** | A PAUSA DECLARADA ABSORVE QUEM NAO VOLTOU | espera aval |
-| **O96** | PAUSA MAXIMA E CADASTRO DA ESCALA, nao constante de classe | espera aval |
+| **O96** | PAUSA MAXIMA E CADASTRO DA ESCALA, nao constante de classe | espera `!` |
 | **O97** | SELO VAZIO DESDE 30/06 | **FECHADA 30/09 21:1x -- os DOIS selos v |
 | **O98** | GLOSSARIO DO DOMINIO -- DESCONGELADA 10/10 11:4x | espera aval |
 | **O99** | VERDADE-NAO-E-INCOMODA | espera `!` |
