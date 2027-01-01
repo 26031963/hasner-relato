@@ -32558,3 +32558,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:09 colhido CENTRAL-DE-ACAO-LISTA-F5 r_eq5/r.rc (02:08 rc=0): medida: o primeiro clique se perde, o segundo funciona, sem dia errado; a peça 4 segue para o c71, e o gesto vai à fila
 - 02:17 c71 montado: quatro elos, topo 115aacba48; suíte inteira na pista3, conferência dos elos e selo da mensagem na VM
 - 02:17 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: suíte inteira do c71 -> pista3; bateria de selos -> VM, depois da suíte das bibliotecas
+- 02:21 colhido O280 construtor_f10c/r.rc (02:17 rc=0): os sete pontos entregues em 200 e 189; commit a72d03af93, prova r_f10c com vinte e dois defeitos, leitura verif_f10c atrás dela
+- 02:21 DESPACHO O280: prova da volta 2 da fatia 10 -> pistas; leitura -> Codex verificador (verif_f10c)
+- 02:23 colhido CENTRAL-DE-ACAO-LISTA-F5 c71/rodada_a/elos/r.rc (02:22 rc=0): 24 conferências de montagem verdes nos quatro elos
