@@ -20264,6 +20264,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 04:13:40 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5d698a66e4 (270 car., na trilha privada)
+
 **01/01 04:09:28 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6455aa7dc3 (4179 car., na trilha privada)
 
 **01/01 04:03:26 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:29c48db730 (4225 car., na trilha privada)
@@ -32633,3 +32635,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:09 colhido O280 conta_64/r.rc (04:08 rc=0): das 64 regras, 35 iguais, 12 diferentes de propósito, 3 diferentes, 12 não faz e 2 sem resposta; 18 dos 26 itens valem; AVISO único do terceiro bloco no topo
 - 04:10 colhido HAIKU-OPERADOR-FAZ laco_r1/r.rc (04:10 rc=0): mesma classe sim; decide continuar na última volta, seis pontos seguram, dois vão para a fila, 70 de 70 de produto e 130 de 130 de teste
 - 04:11 DESPACHO HAIKU-OPERADOR-FAZ: ensaio das trocas do laço na pista (ensaio_u1), só para medir, sem mexer na peça; depois o construtor da última volta com o resultado -> pista e Codex
+- 04:14 colhido HAIKU-OPERADOR-FAZ ensaio_u1/r.rc (04:13 rc=1): as trocas do laço passam nos 57 e nos 183 testes e fecham seis dos sete pontos; o sétimo caiu na segunda frase do mesmo teste, a conferir
