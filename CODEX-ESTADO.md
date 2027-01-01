@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 18:27** · publicado em **01/01/2027 18:27** (UTC-3)
+> Ultima resposta processada: **01/01/2027 18:30** · publicado em **01/01/2027 18:30** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 18:30 · sessao cdd495a533b2 · AEJ-GERADOR · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão conferir os contraexemplos e REDs | onde: app/ponto/livro_marcacao.py:52
+
+Troca aplicada integralmente na cópia. Os quatro hashes resultantes coincidem com o anexo `x_1_troca.patch`. A sintaxe foi conferida, sem execução de suíte ou banco. [nao verificado]
+
+**Conferência das decisões**
+
+| Decisão | Resultado por leitura | Referência |
+|---|---|---|
+| M-1 | Idade medida por relógio monotônico. | `app/ponto/livro_marcacao.py:64` |
+| M-2 | Preserva o primeiro pedido, com ressalva abaixo. | `app/ponto/livro_marcacao.py:52` |
+| M-3 | Passe de cinco minutos, consumido mediante DELETE. | `app/ponto/livro_marcacao.py:57,67` |
+| M-4 | Falha no consumo encaminha a confirmação para gravação. | `app/ponto/livro_marcacao.py:65-70` |
+| M-5 | Mede a demora integral da porta. | `app/ponto/livro_marcacao.py:62,70` |
+| M-6 | Casos acrescentados e nomes fornecidos ao teste antigo. | `app/ponto/tests/test_livro_da_marcacao.py:197-223`, `app/ponto/tests/test_dia_batida_c1.py:107` |
+
+**Discordâncias**
+
+Existem dois caminhos residuais em que uma confirmação pode ficar sem linha indevidamente.
+
+- Pedido A às 18:50, pedido B às 18:52, confirmação de B às 18:53. O passe de A continua disponível e pode cobrir B. `app/ponto/livro_marcacao.py:52-67`, `app/templates/ponto/triagem/turno_confirmar.html:8-11`.
+- Se a primeira confirmação falhar ao apagar o passe, ela ganha linha. Uma segunda confirmação, dentro dos cinco minutos, pode consumir o passe sobrevivente. `app/ponto/livro_marcacao.py:64-70`.
+
+Reprodução executada desses caminhos [nao verificado].
+
+**RED-CERTO e mutantes**
+
+- B1: permitir substituir o primeiro pedido.
+- B2: aceitar a confirmação mesmo quando o DELETE retorna zero.
+- B3: restaurar a idade pelo relógio civil.
+- B4: devolver somente a demora do INSERT após falha no passe.
+
+Esses mutantes correspondem aos casos em `app/ponto/tests/test_livro_da_marcacao.py:200-221`. Ressalva: na BASE, os casos `relogio voltou` e `passe quebrado` referenciam símbolos ainda inexistentes. O motivo correto do RED exige conferência pela sessão. Resultados executados [nao verificado].
+
+**Teto medido por `git diff --numstat HEAD~1`**
+
+| Categoria | Adições | Teto |
+|---|---:|---:|
+| Produto, incluindo migration | 227 | 240 |
+| Testes | 370 | 370 | [nao verificado]
+
+Maior linha acrescentada na peça: **224 colunas**.
+
+LEI-AKITA: origem=app/ponto/livro_marcacao.py:27, testemunha=passe e linha do livro, RED=app/ponto/tests/test_livro_da_marcacao.py:197, quem-mais-le=três portas da batida e contagens do livro, juizes novos=0, padrao=Single Source of Truth.
 
 ## 01/01 18:27 · sessao c81d9949798d · PILULA-UMA-MEDIDA · construtor · origem=Code
 
@@ -887,23 +933,4 @@ RESUMO: verde | fila 2 | proximo: suíte do comboio | onde: app/chamados/tests/t
 
 A cópia não contém histórico Git. Comparação realizada pelo patch fornecido. Fotos de antes e depois [nao verificado].
 
-## 01/01 17:55 · sessao 391de602decf · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: verde | fila 3 | proximo: suíte do comboio | onde: app/core/tests/test_configuracoes_no_modelo.py:24
-
-1. Os 21 itens preservam ordem, endereços e condições de acesso, conforme o patch fornecido. app/templates/core/config/hub.html:13-70.
-2. Nenhum texto ou link desapareceu. Os quatro emojis ganharam ícones equivalentes. app/templates/core/config/hub.html:11-65.
-3. Capítulo 11 e índice removidos. Os demais mantêm seus números e endereços. A busca na cópia não encontrou referências restantes a `#s11`. app/templates/core/manual.html:56-59,305.
-4. O placar confirma a grade nas três resoluções, nas duas cascas, com mouse e teclado. Corte de texto e igualdade das alturas sem ajuste de espaçamento [nao verificado]. app/core/tests/test_configuracoes_no_modelo.py:22-45.
-5. As três regras novas estão restritas ao identificador exclusivo da capa. app/static/css/hasner-ponto.css:442-444.
-6. Teto respeitado. Entram 18 linhas de produto e 50 de teste, pelo patch fornecido. app/templates/core/config/hub.html:5, app/static/css/hasner-ponto.css:442, app/core/tests/test_configuracoes_no_modelo.py:1-49, app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:160.
-
-Fila, sem bloqueio
-
-- A prova de altura comprime as letras em 1px e não confere todos os possíveis encobrimentos. app/core/tests/test_configuracoes_no_modelo.py:22-26.
-- O perfil de TI é simulado por injeção de contexto. app/core/tests/test_configuracoes_no_modelo.py:38.
-- A casca do aplicativo é forçada pelo teste. Essa limitação já existia na herança do template. app/core/tests/test_configuracoes_no_modelo.py:40-43, app/templates/core/config/hub.html:1.
-
-Placar fornecido verde, com os oito defeitos plantados detectados. Conferência independente do placar, fotos e comparação via Git [nao verificado]. [nao verificado]
-
-_3085 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3086 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
