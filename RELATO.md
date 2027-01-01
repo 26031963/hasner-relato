@@ -33050,3 +33050,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 14:52 colhido AEJ-GERADOR tempo/r.rc (13:11 rc=0): superada pela segunda medida do tempo do livro, no mesmo dia
 - 14:52 colhido AEJ-GERADOR tempo2/r.rc (13:18 rc=0): 915 toques no ritmo dos segundos mais cheios; o pior levou 9 ms; limite do aval, 20 ms
 - 14:53 colhido O280 r_j0/r.rc (14:53 rc=1): junção sem conserto: 273 testes verdes num grupo; no outro, 48 vermelhos, 46 só da montagem do teste do dia e 2 da batida depois do instante, que muda de propósito; motivos em construtor_j1/x_3_vermelhos_da_juncao.md
+- 15:10 colhido CENTRAL-DE-ACAO-LISTA-F5 c75/ensaio/suite/r.rc (15:03 rc=1): ensaio da suíte das quatro peças do c75, 23.886 testes, 4 vermelhos, todos contrato de forma. Livro: `api_bater_ponto` diferente nas duas cópias (2 testes) e `chamados` importando `ponto` no topo. Contagem do vigia: o mesmo import no topo. Gaveta da ficha: achava o painel pela posição.
+- 15:10 AEJ-GERADOR: as duas contagens do vigia saem do c75 e sobem na subida seguinte. Motivo: o contrato de direção só aceita a chamada de dentro da função, e o de import tardio recusa pedir de dentro da função um módulo que ainda não está no ar. A conta já vai no módulo do livro (`contagens_do_livro`), então nada se perde: o primeiro dia inteiro é lido quando o vigia passar a chamar.
+- 15:10 DESPACHO AEJ-GERADOR: construtor_livro4 (as duas cópias iguais) -> Codex
+- 15:10 DESPACHO PILULA-UMA-MEDIDA: construtor_colabg3 (o painel pelo nome) -> Codex
+- 15:10 DESPACHO DESCARTADAS-SEM-LEITOR: construtor_3 (import dentro da função) -> Codex
+- 15:10 superado AEJ-GERADOR verif_livro3/r.rc (15:05 rc=9): parado por mim, lia o commit antigo; a leitura refaz no commit novo.
+- 15:10 superado PILULA-UMA-MEDIDA verif_colabg2/r.rc (15:05 rc=9): parado por mim, lia o commit antigo; a leitura refaz no commit novo.
+- 15:10 superado DESCARTADAS-SEM-LEITOR verif_atraso1/r.rc (15:05 rc=9): parado por mim, lia o commit antigo; a leitura refaz no commit novo.
