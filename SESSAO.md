@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 01/01/2027 02:27:55.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (31.8 MB). Acoes na janela: **797**.
+**Medido em 01/01/2027 02:33:23.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (31.8 MB). Acoes na janela: **799**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 02:32:22 | Bash |  | `cd /home/ronald/saas-hasner; W=$(cat logs/O280/construtor_f8h/wt.txt); timeout 115 bash logs/CENTRAL-DE-ACAO-LISTA-F5/ferramentas_3112/checa.sh $W \| cut -c1-240; for m in logs/O280/r_f8g/mut/*.patch; do git -C $W apply --check $PWD/$m 2>/dev/null \|\| echo "REFAZER $(basename $m)"; done; cat logs/O280/r_f8g/lista.txt \| cut -c1-300` |
+| 02:32:21 | Bash |  | `cd /home/ronald/saas-hasner; E=logs/O280/construtor_f8h; cat $E/r.md \| cut -c1-1300; W=$(cat $E/wt.txt); git -C $W status --porcelain; git -C $W diff --numstat HEAD^ \| awk '/tests/{t+=$1;next}{p+=$1}END{print "total",p,t}'; git -C $W diff \| grep "^[-+]" \| cut -c1-260` |
 | 02:27:15 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +% ...` |
 | 02:27:06 | Bash |  | `cd /home/ronald/saas-hasner; H=logs/HAIKU-OPERADOR-FAZ; R=$H/r_r1; sed -i 's/^cura_troca~.*/cura_troca~colaboradores.tests.test_troca_escala_porta escala.tests.test_semselo5_ativo_nao_responde_por_dia colaboradores.tests.test_troca_de_posto_leva_a_escala~/' $R/lista.txt; bash -n $R/lanca.sh && setsid -f nohup bash $R/lanca.sh > $R/setsid.out 2>&1 </dev/null V=$H/verif_r1; mkdir -p $V; C=$(cat $R/s ...` |
 | 02:26:40 | Bash |  | `cd /home/ronald/saas-hasner; H=logs/HAIKU-OPERADOR-FAZ; W=$(cat $H/construtor_r1/wt.txt); cat > /tmp/claude-1001/s/283555008708/scratchpad/mr.txt <<'E' HAIKU-OPERADOR-FAZ, o chat que entende o pedido, com a pessoa, o dia e o horário certos O chat procura a pessoa, a escala ou o que está em aberto, diz o que procurou e mostra a prévia; só o Confirmar daquela proposta grava. Nome escrito inteiro val ...` |
