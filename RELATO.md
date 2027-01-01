@@ -33035,3 +33035,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 14:19 DESPACHO DESCARTADAS-SEM-LEITOR: a) prova com oito defeitos plantados na pista; b) leitura da peça -> Codex
 - 14:19 colhido ENTRADA-LOTE31-0101 r.rc (14:16 rc=0): 14 linhas do que a lâmpada e a pergunta checam, nenhuma abre obra; dez fecham, duas seguem à espera por ordem do Ronald
 - 14:19 DESPACHO ENTRADA-LOTE32-0101: a) 14 linhas da impressão digital do carimbo e sobras de outubro -> Codex
+- 14:22 colhido CENTRAL-DE-ACAO-LISTA-F5 c74/rodada_a/suite/r.rc (14:21 rc=0): suíte inteira verde no topo do c74; segue a bateria de selos e, com ela verde, o pouso
+- 14:22 colhido AEJ-GERADOR r_livro3/r.rc (14:22 rc=0): livro dos toques, volta 1, código certo em 69 módulos e 28 de 28 defeitos plantados pegos; a leitura do Codex anda
+- 14:22 colhido PILULA-UMA-MEDIDA bloco2/volta/r.rc (13:58 rc=0): 6 fotos novas da ficha completa e de Postos, vistas e boas
+- 14:22 colhido PILULA-UMA-MEDIDA colaboradores/ficha_gaveta/r.rc (13:58 rc=0): 10 fotos da gaveta da ficha, antes e depois, vistas e boas
