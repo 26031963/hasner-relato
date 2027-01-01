@@ -20294,6 +20294,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 18:06:06 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:27cc71df87 (388 car., na trilha privada)
+
 **01/01 16:57:13 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:b58535c8c4 (378 car., na trilha privada)
 
 **01/01 16:22:27 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:25d68dbdd8 (207 car., na trilha privada)
@@ -33252,3 +33254,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 17:55 DESPACHO ENTRADA-LOTE50-0101: dezoito linhas antigas -> Codex
 - 17:56 colhido PILULA-UMA-MEDIDA verif_chamado2/r.rc (17:56 rc=0): leitura verde do chamado aberto, sem bloqueio, dois pontos de teste na fila
 - 17:56 colhido O280 construtor_j3/r.rc (17:56 rc=0): o motor igual ao ensaio provado; commit 148f6ae7e; a leitura do Codex abriu
+- 18:05 colhido AEJ-GERADOR verif_livro6/r.rc (17:57 rc=0): a leitura do livro segurou em quatro pontos: confirmação de página velha coberta por pedido novo, duas confirmações lidas juntas, relógio que recua, e a hora da batida quando a sessão falha; o acerto do aval LIVRO-ULTIMA-VOLTA-0101-1700 está no ensaio livro10, com 227 de 240 e 370 de 370, e a prova com 41 defeitos foi para a pista
+- 18:05 comboio: o livro sai da rodada a do c76 até o acerto passar; as outras oito peças seguem
+- 18:06 colhido O280 verif_j3/r.rc (18:01 rc=0): sete dos oito pontos fecharam; o do caso de origem deixa no descoberto um resto de computador, e cabe no acerto do aval; um caso novo da família, trecho de duração zero na semana, vai para a sonda
+- 18:06 colhido ENTRADA-LOTE50-0101 r.rc (18:03 rc=0): dezoito linhas julgadas, nenhuma vira obra
