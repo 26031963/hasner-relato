@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 31/12/2026 22:44:08.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (12.3 MB). Acoes na janela: **372**.
+**Medido em 31/12/2026 22:49:35.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (12.4 MB). Acoes na janela: **375**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 22:47:19 | Bash |  | `cd /home/ronald/saas-hasner; I=logs/INTERVALO-PELO-ADMIN; python3 - <<'Y' p='logs/sombra/intervalo_admin_ensaio.py'; s=open(p,encoding='utf-8').read() s=s.replace("from ponto.services.intervalo_admin import decidir\n","from ponto.services.flip_batida import flip_tipo\nfrom ponto.services.intervalo_admin import decidir\nfrom ponto.turnos import turnos_do_colab\n",1) a=" meio = retrato(colab, ini, f ...` |
+| 22:47:08 | Bash |  | `cd /home/ronald/saas-hasner; W=/home/ronald/wt-codex-intervalo-pelo-admin-211840; cat $W/app/ponto/services/flip_batida.py \| head -90 \| cut -c1-170` |
+| 22:47:01 | Bash |  | `cd /home/ronald/saas-hasner; I=logs/INTERVALO-PELO-ADMIN; V=$I/verif_3 python3 - <<'Y' import json I='logs/INTERVALO-PELO-ADMIN'; V=I+'/verif_3' L=['# ensaio na sombra (revertido), antes do acerto da guarda: cada dia ofertado no Calendário de 12/2026, confirmado e desfeito pela porta real','30 dias de 12 pessoas; 30 confirmaram, 30 voltaram iguais, nenhum dia vizinho mudou, zero erro. Os dias a pa ...` |
 | 22:41:42 | Bash |  | `cd /home/ronald/saas-hasner; Q=logs/CENTRAL-DE-ACAO-LISTA-F5; mkdir -p $Q/c71; V=$Q/c71/volta_um; mkdir $V; W=/home/ronald/wt-c71-3112; S=$(git rev-parse refs/rescaldo/o280-f8d); [ -e $W ] \|\| git worktree add --detach $W $S > $V/wt.out 2>&1; git -C $W log -1 --format='%H %s' \| cut -c1-120; git -C $W status --porcelain \| head -3 sed -e 's\|c70/volta_sete\|c71/volta_um\|g; s\|wt-c70-3112\|wt-c71 ...` |
 | 22:41:35 | Bash |  | `cd /home/ronald/saas-hasner; W=/home/ronald/wt-c71-3112; [ -e $W ] && { git -C $W status --short \| head; git -C $W log -1 --format=%H; }; ls -d /home/ronald/wt-c70-3112/app/{logs,media,staticfiles} 2>&1; git worktree list \| grep -c wt-; df -h / \| tail -1; cat logs/CENTRAL-DE-ACAO-LISTA-F5/construtor_equipe1/brief.modelo \| grep -n "BASE\\|peça 3" \| cut -c1-300 \| head` |
 | 22:41:30 | Bash |  | `cd /home/ronald/saas-hasner; cat logs/CENTRAL-DE-ACAO-LISTA-F5/c70/volta_sete/lanca.sh \| cut -c1-400; git -C /home/ronald/wt-c70-3112 status --porcelain --untracked-files=no \| head -3; cat logs/CENTRAL-DE-ACAO-LISTA-F5/construtor_equipe1/porta.sh 2>/dev/null \| head -12 \| cut -c1-250; ls logs/CENTRAL-DE-ACAO-LISTA-F5/construtor_equipe1` |
