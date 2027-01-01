@@ -32499,3 +32499,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:38 DESPACHO PIRAMIDE-DOS-JUIZES: leitura da guarda, volta 1, atrás da prova -> Codex verificador (verif_p22)
 - 00:40 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_supervisor3/r.rc (00:37 rc=0): os cinco defeitos de tela curados, 19 de 20 e 30 de 30, 0092e2a843; prova r_sup4 na pista
 - 00:40 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: leitura da volta única do supervisor, atrás da prova -> Codex verificador (verif_sup2)
+- 00:53 colhido PIRAMIDE-DOS-JUIZES r_p22/r.rc (00:40 rc=0): guarda certa, 406 vizinhos verdes e dez defeitos pegos; 7 a 15 s sozinha na pista, 20 s na VM
+- 00:53 colhido PIRAMIDE-DOS-JUIZES verif_p22/r.rc (00:49 rc=0): segurou 5; dois limites com caminho real (classe de 24/12), limite que esconde chamada nova, dívida que pode crescer, mensagem que aponta a irmã
+- 00:53 DESPACHO PIRAMIDE-DOS-JUIZES: LACO por classe (verif_p10 e verif_p22), mesma classe e o que fazer na última volta -> Codex leitura (laco_22)
+- 00:53 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_equipe1/r.rc (00:23 rc=0): peça 4, 50 de 50 e 100 de 100; juntada sobre a volta do supervisor em f921b6d3dd; prova r_eq1 na pista
+- 00:53 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: prova do acerto do teste (r_sup5) e da peça 4 (r_eq1) -> pistas
+- 00:53 colhido CENTRAL-DE-ACAO-LISTA-F5 r_sup4/r.rc (00:52 rc=1): tudo verde e 19 defeitos pegos, menos uma linha do teste da Resolver, que reclamava do ícone da aba; acertada em 7651d10ec4, prova r_sup5
+- 00:54 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: leitura da peça 4, atrás da prova -> Codex verificador (verif_eq1)
+- 00:54 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: fotos de antes e depois das peças 3 e 4 -> pistas (foto_sup1)
