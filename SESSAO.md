@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 01/01/2027 07:07:24.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (46.2 MB). Acoes na janela: **1206**.
+**Medido em 01/01/2027 07:16:35.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (46.2 MB). Acoes na janela: **1209**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 07:12:54 | Bash |  | `cd /home/ronald/saas-hasner; N=ENTRADA-LOTE14-0101; D=logs/$N; mkdir $D \|\| exit 1; for o in LOTE-AGRUPA-POR-DIA-E-RASGA-O-PAR-DA-MEIA-NOITE O85 CARIMBO-SEM-VIGENCIA MOTOR-PAGA-DIA-DE-TURNO-ABERTO-COMO-DIA-CHEIO LAVRA-DAS-04H-NAO-ALCANCA-TODO-COLAB-DA-COMPETENCIA-ABERTA EMIS-FALSE-ATA-TRABALHO O24 NOME-EM-COMENTARIO-DE-CODIGO PASSADO-SEM-TURNO-SEM-PAUTA-NAO-CONTADO; do grep "^\| $o \|" app/docs/B ...` |
+| 07:12:41 | Bash |  | `cd /home/ronald/saas-hasner; sed -i 's#01/01 07:12 pela ENTRADA#01/01 07:07 pela ENTRADA#; s#\*\*01/01 07:12\*\*#**01/01 07:07**#; s#01/01 07:08#01/01 07:06#g' app/docs/BACKLOG.md; sed -i 's/01\/01\/2027 07:12/01\/01\/2027 07:07/' logs/PWA-FILA-OFFLINE-400/medida_0101/r.md; grep -c "01/01 07:0[67]" app/docs/BACKLOG.md; for o in LOTE-AGRUPA-POR-DIA-E-RASGA-O-PAR-DA-MEIA-NOITE O73b O85 CARIMBO-SEM-V ...` |
+| 07:07:26 | Bash |  | `cd /home/ronald/saas-hasner; cat > logs/PWA-FILA-OFFLINE-400/medida_0101/r.md <<'E' MEDIDA 01/01/2027 07:12, registro de acesso de produção, 25/12 a 01/01 (8 dias), sem o aplicativo Android. - /ponto/bater-v2/ (tela nova): 598 aberturas, 50 contas. - /ponto/bater/ (tela antiga, a da triagem, onde a câmera que não abre esconde Confirmar): zero aberturas. - app/static/sw.js:45-50: navegação vai à re ...` |
 | 07:07:10 | Bash |  | `cd /home/ronald/saas-hasner; sed -n 1,112p app/static/sw.js` |
 | 07:07:06 | Bash |  | `cd /home/ronald/saas-hasner; sed -n 268,380p app/ponto/views.py; grep -rn "ponto:bater_ponto'\\|ponto:bater_ponto\"\\|/ponto/bater/" app/templates app/static app/core app/ponto app/api --include=*.html --include=*.js --include=*.py \| grep -v tests \| cut -c1-170` |
 | 07:07:03 | Bash |  | `cd /home/ronald/saas-hasner; sed -n 268,380p app/ponto/views.py; grep -rn "ponto:bater_ponto'\\|ponto:bater_ponto\"\\|/ponto/bater/" app/templates app/static app/core app/ponto app/api --include=*.html --include=*.js --include=*.py \| grep -v tests \| cut -c1-170; cat app/logs/access-core.log app/logs/access-ui.log app/logs/access-core.log.20* app/logs/access-ui.log.20* 2>/dev/null \| grep -E " /p ...` |

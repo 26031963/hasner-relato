@@ -1,7 +1,27 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 07:06** · publicado em **01/01/2027 07:06** (UTC-3)
+> Ultima resposta processada: **01/01/2027 07:16** · publicado em **01/01/2027 07:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 07:16 · sessao c4749b899fc8 · - · - · origem=Ronald (tmux)
+
+- **O24** — filtro universal e situação presentes na Folha atual (`app/templates/folha/gestao.html:28`, `app/folha/views_gestao.py:308`). Reabrir individual já existe, mas sem motivo obrigatório ou valores antes/depois (`app/ponto/views.py:1483-1506`). Saldo absorvido pela O39, registrado pelo corte de 27/12 (`app/docs/BACKLOG.md:1519`, `app/docs/CORTES.md:3081`). Recalcular por empresa existe na tela antiga, aposentado no caminho normal após zero cliques entre 19–26/12 (`app/docs/CORTES.md:3809`). Data da aprovação já aparece no detalhe (`app/templates/folha/_gestao_pessoa.html:27`), autor e hover [nao verificado].
+- **NOME** — sítio nominal atual [nao verificado]. Busca das variantes de 09/09 retorna apenas comentário técnico em `app/chamados/juizes.py:71-75`. O296 recebeu saída simples em 11/12, com censo histórico de 10 comentários, sendo um em motor protegido (`app/docs/BACKLOG.md:1805`). Preservar o achado público histórico de 18/10 (`app/docs/BACKLOG.md:1833`), recensear usando `bin/nome_no_texto.py:69-89,97-114,197-225`. Teto de uma volta para limpeza pontual, `!` separado para comentário do motor.
+- **PASSADO-SEM-TURNO** — emissão já encaminha pauta de Cadastro (`app/chamados/services/fabrica_da_celula.py:203-207,397-445`), mas vigia continua sem contar dias sem pauta (`:236-247`, `app/chamados/management/commands/disparar_perguntas_competencia.py:181-190`). Contador mede somente pautas vivas (`fabrica_da_celula.py:374-386`). Lei vigente em `app/docs/CORTES.md:869`. [nao medido] — sondar dias passados de ativos, excluindo sem adesão e sem trabalho, sem turno previsto e sem pauta reconhecida pelo juiz. Fechar obra independente até prova de caso, usando saída de Cadastro/DP existente.
+
+## 01/01 07:16 · sessao d56ad1c9ebf8 · - · - · origem=Ronald (tmux)
+
+- **LOTE-AGRUPA — JA FAZ, com saldo legado não verificado.** A chave atual é o dia do turno, inclusive a saída na madrugada. A guarda continua medindo o grupo inteiro. `app/chamados/services/passivo_validado.py:106-129`, `:534-542`, `:572-665`. A medida de 22/10 precisa ser refeita. O contrato existente cobre duas pontas no mesmo dia e uma ponta noturna com outra existente, mas não as duas pontas antigas datadas civilmente. `app/chamados/tests/test_o330_plantio_nao_abre_turno.py:198-236`.
+- **O85 — JA FAZ, LISTA AO DP para o cadastro.** As horas órfãs são incorporadas em trabalhadas, com trilha e sem adicional noturno, quando há vínculo em alguma parte da competência. `app/ponto/services/fechamento.py:1022-1101`, `:1265-1269`, `app/ponto/services/dia_pago.py:287-290`. A Folha retém `cadastro_zero` somente com trabalhadas zeradas, duas batidas ou mais e nenhum previsto em toda a competência. A retenção por célula pula dias sem célula e vínculo. `app/folha/export.py:1107-1175`, `:1525-1568`. A C14 cobre os dias descobertos e gera pauta DP com prazo. `app/escala/services/previsto_cego.py:127-179`, `app/config/crons.py:580-581`, `app/escala/management/commands/lavrar_previsto_cego.py:49-55`, `:75-88`, `app/escala/services/cadastro_realidade.py:771-824`. O143 pousada em 14/12. `app/docs/BACKLOG.md:1618`.
+- **CARIMBO — JA FAZ para mudança de cobertura no ramo normal.** A vigência alterada muda o veto, que muda a impressão quando se perde ou recupera vínculo sadio. `app/ponto/services/furos_vetados.py:21-47`, `app/ponto/services/cartorio.py:520-521`, `:1573-1581`, `:1657-1685`. Corte de 30/10, `app/docs/CORTES.md:861`. O contrato prevê o caso de perda de cobertura. `app/ponto/tests/test_d3_impressao_cobre_insumos.py:180-185`. Troca entre escalas sadias com DNA congelado tem RED declarado e porta de regeneração existente. `:187-194`, `CLAUDE.md:130-133`. Ramo sem adesão não passa veto ao hash. `app/ponto/services/cartorio.py:1497-1510`. Impacto residual [nao medido], sem prova de dano atual.
+
+O corte de 29/12 congela os saldos específicos da DIA e os lugares do contrato 20/20, com os três lugares de fechamento destinados à O280. Não estabelece identidade entre esses saldos e os três itens acima. `app/docs/CORTES.md:3688-3703`, `:3747-3750`.
+
+## 01/01 07:15 · sessao ceb336c22239 · - · - · origem=Ronald (tmux)
+
+- **MOTOR — BACKLOG:3423. JA FAZ.** A BO-B foi fechada (BACKLOG:1721). O motor credita os pares efetivamente fechados (`app/ponto/motor_calculo_v2.py:2951-3030`), e o teste de uma entrada solta exige zero (`app/ponto/tests/test_bob_dia_pago_se_contradiz.py:140-145`). A reprodução exata do col882, em 19/10, permanece [nao verificado]. Medido em 20/10: 1 pessoa, 1 dia, +9,85 h, 0,84 h noturnas. Caso para a bateria O280 se persistir. Teto zero para construção independente. Alterar motor v2 ou gravado exportado exige ! (`CLAUDE.md:123,193-195`).
+- **LAVRA — BACKLOG:3424. FECHAR.** O comando de recálculo é ato do DP, e a atualização ocorre por evento (`app/config/crons.py:1266-1276`, `app/ponto/services/fechamento.py:2323-2415`). O contador de projeções vencidas usa `derivado_em`, pois `atualizado_em` mede qualquer toque (`app/ponto/models.py:459-469`; `app/ponto/services/fechamento.py:2200-2228`). Medição de 20/10: 171 linhas em três datas, 37/47 regravadas após o corte, 21 por cron/outro ato. A FOLHA-ONLINE foi encerrada em 17/12, com 161/0/4 pessoas nas competências 10/11/12, e sua reabertura sob outro nome foi proibida (`app/docs/CORTES.md:1042`, `app/docs/BACKLOG.md:2667`). Sonda mínima: projeções vencidas e diferenças por causa contra a leitura real. Teto zero independente.
+- **EMIS — BACKLOG:1137. FECHAR.** O juiz considera `trabalha=False` dia sem trabalho, mesmo com ata de trabalho (`app/chamados/juizes.py:529-544`). A fábrica e o supra-juiz já o consultam (`app/chamados/services/fabrica_da_celula.py:110-113`, `app/ponto/supra_juiz.py:571-579`; corte `app/docs/CORTES.md:864`). A contradição literal ainda pode ser carregada pelo leitor (`app/escala/services/leitor_celula.py:532-564`). Medição de 31/10: 56/51/9 células, comps. 09/10/11. Pessoas, minutos e dano [nao medido]. Sonda mínima: conflitos, cobrança viva e diferença de previsto/realizado pelos leitores reais. Teto zero independente. Cruzamento potencial com a Pirâmide no contrato C18 (`app/core/juizes.py:314`).
 
 ## 01/01 07:06 · sessao 647bdeb5afc9 · ENTRADA-LOTE13-0101 · leitura · origem=Code
 
@@ -592,112 +612,4 @@ Separar não tem dano medido, embora a prova atual fixe o retorno às três linh
 
 Sondas mínimas são conferir termos reais e postos retornados, arrasto sem seleção, cliques durante troca do DOM e Enter físico após recusa contando atos gravados. Fila expressamente não vira obra (`app/docs/BACKLOG.md:3613`). Teto zero. O corte da F3 leva saldo à fila (`app/docs/CORTES.md:3998-4004`). Não há arquivo comum com `app/core/atos_de_gestao.py` demonstrado nesses itens.
 
-## 01/01 06:27 · sessao f52097cbbdf7 · - · - · origem=Ronald (tmux)
-
-- TROCA-DE-POSTO-SEM-VINCULO pousou em 31/12 às 10:15. A lista dos 71 recebeu o `!` às 14:22 e registra 37 correções, restando 34 divergências. BACKLOG.md:897, CORTES.md:4795. [nao verificado]
-- A consulta da trilha permanece sem `modelo`. A menor cura é acrescentar `modelo='EscalaColaborador'`, aproveitando o índice existente. Medida 31/12 de 14–160 ms contra 1 ms por vínculo. A quantidade de pessoas que ainda aguardam essa otimização está [nao medida]. vinculo.py:1276,1282, core/models.py:378, BACKLOG.md:3608.
-- Teto proposto de uma volta para filtro e teste da consulta, sem alteração de dado nem migration. CLAUDE.md:193-196,275-283. [nao verificado]
-- Recusa por snapshot cruza a pendência do motor O280. BACKLOG.md:3595, vinculo.py:1136-1151.
-- A frase da recusa por folga aguarda autorização para construção. CORTES.md:4561,4590.
-- Os demais itens, suas referências e sondas mínimas foram enviados ao agente principal.
-
-## 01/01 06:27 · sessao cd2c3f7d65cb · - · - · origem=Ronald (tmux)
-
-| Linha | Item | Saída | Motivo | Referência |
-|---|---|---|---|---|
-| 3592 | Palavra falta | ESPERA PALAVRA | Medir tipos vivos e confirmar a palavra de cada cobertura. | `ponto/services/espelho.py:422`, `CORTES.md:4383` |
-| 3592 | Tipo inativo | JA FAZ | Cadastro recusa inativação de tipo referenciado. | `ponto/services/ausencia.py:2073` |
-| 3592 | TXT anterior à 12/2026 | JA FAZ | Corte preserva competências antigas. | `CORTES.md:4214`, `folha/export.py:131` |
-| 3592 | Data ISO | OBRA | Apresentação ainda diverge do formato aprovado. | `CORTES.md:4338`, `folha/views_gestao.py:51` |
-| 3592 | PORTA_DO_FIO | FECHAR | Mapa histórico sem leitor de produção encontrado. | `folha/retrato_folha.py:1183` |
-| 3606 | Interrogação 24h | FECHAR | Resto conhecido, zero afetados entre 25 na sonda. | `BACKLOG.md:3606`, `espelho.py:818` |
-| 3606 | Falta saída futura | FECHAR | Mesma sonda, nenhum dano medido. | `espelho.py:904`, `BACKLOG.md:3606` |
-| 3606 | Casos de teste | FECHAR | Cobertura incompleta sem regressão medida. | `ponto/tests/test_impar_tela.py:95` |
-| 3618 | Âncora sem raiz | FECHAR | Destaque incompatível, sem caso de produção medido. | `escala/views.py:563`, `_tipos_resultado.html:95` |
-| 3618 | Recusa Excluir | FECHAR | Teste parcial, mas trava preserva o cadastro. | `escala/views.py:165`, `test_o122_etapa3_barra_e_lista.py:81` |
-| 3618 | Rolagem lateral | FECHAR | Defeito prévio, efeito após passo dois [nao verificado]. | `RELATO.md:31629`, `BACKLOG.md:3038` |
-
-Obra ISO de uma volta, apresentação apenas, com formatação já usada em `folha/retrato_folha.py:1365`. Impacto [nao medido], verificar uma linha de Folha com motivos diários. Nenhum cruzamento específico com arquivo guardado demonstrado. Para o primeiro item, perguntar ao Ronald se suspensão, desligamento e declaração sem abono devem aparecer como coberto, após contar cada tipo efetivo no cadastro. Os itens restantes têm teto zero conforme `CLAUDE.md:269-283`.
-
-O plano já pousou em dois passos em 31/12 (`BACKLOG.md:3038`). O corte `CORTES.md:4194` registra somente o aviso de escala repetida e Cadastro x realidade, distintos dos três resíduos examinados. A rolagem, se atribuída à moldura comum por medida futura, cruza a gaveta da ausência (`templates/escala/tipos_lista.html:103-118`, `templates/core/_drawer_generico.html:4`, `CORTES.md:5066`).
-
-## 01/01 06:23 · sessao 832cd80e6929 · ESMERIL-V2 · leitura · origem=Code
-
-RESUMO: achado | proximo: ajustar o juiz e confirmar os tamanhos enviados pelo app | onde: app/api/corpo_recebido.py:66
-
-A queda ocorreu na primeira afirmação do teste de JSON inteiro. O resultado do JSON cortado na versão nova ainda está [nao verificado]. (Anexo x_2; `app/api/tests/test_corpo_chegou_inteiro.py:123`)
-
-### 1. Os quatro chamadores do juiz
-
-| Porta | Formato | Efeito da versão nova |
-|---|---|---|
-| `api_ausencias` | Multipart com documento. Aceita também JSON e formulário simples. | Multipart preservado. |
-| `api_ausencia_documento` | Multipart com documento. | Preservado. |
-| `lancar_ausencia` | Multipart do administrador. | Preservado. |
-| `submeter_ausencia` | Multipart do PWA. | Preservado. |
-
-Fontes respectivamente:
-
-- `app/api/views.py:1768`, `app/api/views.py:1789`, `app/config/settings/base.py:33`. Formato efetivo do aplicativo nativo [nao verificado].
-- `app/api/views.py:3101`, `app/templates/chamados/partials/_card_atendimento.html:72`.
-- `app/ponto/views.py:2567`, `app/templates/ponto/lancar_ausencia.html:12`.
-- `app/ponto/views.py:2698`, `app/templates/ponto/submeter_ausencia.html:16`.
-
-**Existe possibilidade de regressão:** em `api_ausencias`, um formulário simples cortado ou um JSON cortado que permaneça sintaticamente válido pode passar pelo juiz quando este responder `None`. Ocorrência efetiva [nao verificado]. (`app/api/views.py:1768`, `app/api/corpo_recebido.py:70`)
-
-JSON sintaticamente inválido continua sujeito a `ParseError`. Em `api_ausencias`, a própria porta captura a exceção e devolve 400 `corpo_ilegivel`. (Anexo x_1, `rest_framework_parsers.py:80`; `app/api/views.py:1747`)
-
-### 2. Portas expostas ao limite de 2,5 MB
-
-**Nenhum envio legítimo de foto, documento, assinatura desenhada ou lista acima de 2,5 MB por JSON ou formulário simples ficou demonstrado.** (`app/api/urls.py:59`, `app/api/urls_core.py:7`; tamanhos reais [nao verificado])
-
-Campos que merecem conferência no aplicativo:
-
-| Porta | Campo e tamanho permitido pelo código |
-|---|---|
-| `/api/ausencias/` | `descricao`, texto sem teto explícito na porta. `app/api/views.py:1788` |
-| `/api/ponto/bater/` | `assinatura` criptográfica do APK, RSA ou EC P-256. `app/api/views.py:148`, `app/api/views_core.py:59` |
-| `/api/ping-geo/` | `assinatura` do APK. Redução para 64 caracteres ocorre após a leitura do corpo. `app/api/views.py:2301`, `app/api/views_core.py:870` |
-| `/api/auth/device-register/` | `public_key` do APK, sem teto explícito na entrada. `app/api/views.py:2725`, `app/api/views_core.py:1030` |
-| `/api/chamados/v2/` | `conteudo`, texto livre. `app/api/views.py:988` |
-| `/api/chamados/abrir/` | `descricao`, texto livre. `app/api/views.py:2102` |
-| `/api/justificativas/` | `descricao`, texto livre. `app/api/views.py:1969` |
-| `/api/disputa/responder/` | `resposta`, inclusive texto livre. `app/api/views.py:2622` |
-| `/api/ponto/regularizar/` | `motivo_saida` e `motivo_ausencia`, mínimo de dez caracteres. `app/api/views.py:2854`, `app/ponto/services/regularizacao.py:69` |
-
-Tamanho efetivamente enviado e eventuais reduções feitas pelo aplicativo nativo, em todos esses casos, [nao verificado].
-
-**O que o usuário receberia:**
-
-- Ausência: HTTP 413, com instrução para tirar foto com menos qualidade ou escolher arquivo da galeria. `app/api/views.py:1741`
-- Demais portas sem tratamento específico: HTTP 400 esperado do Django. O middleware só acrescenta mensagem a respostas JSON. Texto exibido pelo aplicativo [nao verificado]. `app/core/middleware.py:55`
-
-**Envios excluídos do risco novo:**
-
-- Fotos de batida do PWA são arquivos multipart, com JPEG qualidade 0,7. Teto em bytes [nao verificado]. `app/templates/ponto/bater_ponto_v2.html:318`, `app/static/pwa.js:157`
-- Documentos de ausência são lidos de `request.FILES`. `app/api/views.py:1789`, `app/api/views.py:3101`
-- Ciência de holerite registra a assinatura no servidor. `app/api/views.py:1320`
-- Listas de ausências do site chegam a views Django diretas. `app/ponto/views.py:2412`, `app/ponto/views.py:2467`, `app/ponto/views.py:2506`
-
-### 3. Portas Django diretas
-
-Sim. `request.body` e formulários simples já estão sujeitos ao teto, assim como os campos não-arquivo do multipart, incluindo a selfie `foto_b64` do onboarding. (`app/ponto/views.py:2412`, `app/core/views.py:1070`, `app/api/views.py:1720`)
-
-### 4. Outros pontos do x_1
-
-- **Charset:** clientes web encontrados usam formatos comuns. Charset especial usado pelo aplicativo [nao verificado]. `app/static/pwa.js:284`
-- **Media type longo:** cabeçalhos web encontrados são curtos. Cabeçalhos reais do aplicativo [nao verificado]. `app/templates/ponto/bater_ponto.html:374`
-- **Cookie assinado:** nenhuma chamada direta encontrada na casa. Sessões usam banco. Efeito indireto das bibliotecas [nao verificado]. `app/config/settings/base.py:144`
-- **Endereço absoluto:** chamadas encontradas passam endereço explicitamente. O trecho alterado trata endereço omitido. `app/core/views.py:925`, `app/api/views.py:2265`, `app/folha/retidos_pdf.py:99`
-
-### 5. Menor acerto
-
-- **Juiz, cerca de 5 linhas:** preservar a medição atual e, quando faltar `_pos`, comparar o comprimento do `_body` já guardado em memória com `CONTENT_LENGTH`. Preservar as demais condições de `None`. `app/api/corpo_recebido.py:53`
-- **Teste, cerca de 15 linhas:** conservar as afirmações estritas de JSON inteiro e cortado, acrescentar formulário simples inteiro e cortado. `app/api/tests/test_corpo_chegou_inteiro.py:118`
-- **Configuração:** manter inicialmente os 2.621.440 bytes. Uma elevação atingiria também as portas Django diretas e os campos multipart, exigindo atualização do teste que fixa esse valor. `app/api/tests/test_o19_ausencia_diz_por_que_falhou.py:97`
-
-O acerto do juiz alcança os quatro chamadores. Pode subir **antes da troca**, em princípio valendo nas duas versões. Compatibilidade executada e preservação dos envios reais acima do teto [nao verificado].
-
-Nenhum arquivo foi alterado. Os anexos foram considerados conforme fornecidos no enunciado.
-
-_2803 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2806 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
