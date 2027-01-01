@@ -1,7 +1,72 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 05:22** · publicado em **01/01/2027 05:22** (UTC-3)
+> Ultima resposta processada: **01/01/2027 05:33** · publicado em **01/01/2027 05:33** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 05:33 · sessao be62ae19ed5a · HAIKU-OPERADOR-FAZ · leitura · origem=Code
+
+RESUMO: 13 causas | dono A: 8 pedidos | dono B: 32 | dono C: 5 | proximo: aviso ao Ronald | onde: app/core/intake_operador.py:149
+
+São 45 pedidos distintos no anexo. Dois deles, 53 e 87, contam como certos pelo próprio aval. Excluindo esses dois, sobram 43 distintos e as notas de 61 e 63 nas duas rodadas. (x_1:1-80, x_3:13)
+
+### 1. Tabela por causa
+
+| Dono | Causa | Quantos | Pedidos `n` | Onde ocorre |
+|---|---|---:|---|---|
+| B | Nome acompanhado do posto é tratado como sobrenome. | 16 | 6, 9, 13, 15, 20, 26, 38, 39, 57, 60, 64, 67, 81, 82, 89, 96 | app/core/intake_operador.py:149 |
+| B | Nome acompanhado do horário de trabalho é recusado. | 3 | 23, 54, 84 | app/core/intake_operador.py:141, 245 |
+| A | Nome cortado, mesmo encontrando a pessoa certa. | 2 | 53, 87 | app/core/intake_operador.py:152, 259 |
+| B | Nome acompanhado da palavra «mãe» é recusado. | 1 | 94 | app/core/intake_operador.py:149 |
+| B | Palavras de ligação ou explicação junto da data impedem sua leitura. | 6 | 1, 12, 40, 73, 75, 90 | app/core/intake_operador.py:40, 297 |
+| A | Dia da semana com «passada», «outra» ou «q vem» não é interpretado integralmente. | 6 | 29, 49, 61, 65, 66, 74 | app/core/intake_operador.py:40 |
+| B | Dois dias expressos com «e» ou «nem» são recusados pela forma da frase. | 4 | 50, 58, 72, 100 | app/core/intake_operador.py:40, 104 |
+| B | Mês escrito por extenso fora do trecho apontado invalida a data já lida. | 2 | 43, 88 | app/core/intake_operador.py:302 |
+| C | Modelo informa duração não solicitada. | 1 | 17 | app/core/intake_operador.py:106 |
+| C* | Modelo informa pessoa afastada que o gabarito esperava deixar em aberto. | 1 | 22 | app/core/intake_operador.py:255 |
+| C | Modelo inventa o trecho «licenca paternidade». | 1 | 42 | app/core/intake_operador.py:119, 290 |
+| C | Modelo procura horário errado e não entrega a escala. | 1 | 71 | app/core/intake_operador.py:242, 280 |
+| C | Modelo escolhe corrigir escala quando o pedido era registrar folga. | 1 | 99 | app/core/views_ia.py:528 |
+| | **Total** | **45** | | |
+
+### 2. Causas simultâneas
+
+- 13 também perde «proxima segunda», 39 perde «ontem nem anteontem» e 96 perde a data por deixar janeiro fora do trecho. (app/core/intake_operador.py:40, 302)
+- 40 perde «ja hoje» e acaba usando o primeiro plantão como início da escala. (app/core/intake_operador.py:297)
+- 58, 61, 73 e 100 também apresentam valores de data errados em chamadas do modelo. 57 omite a pessoa na segunda rodada. 99 sofre a recusa de data na primeira rodada. (x_1:21, 23, 30, 41, 61, 79, 80)
+- 66 ainda encontra férias sem saldo. (app/core/views_ia.py:565)
+
+### 3. O que o aval realmente pede nas causas B
+
+| Causa | Pedido do aval | Pedidos recuperáveis pela leitura |
+|---|---|---:|
+| Nome e posto | Conferir as palavras do nome e usar o posto expressamente informado para desempatar. (x_3:7, x_4:4) | 13 de 16 |
+| Nome e horário | Conferir o nome e permitir reconhecer a pessoa pelo horário informado. (x_3:7, app/core/intake_operador.py:124) | 2 de 3. O 54 depende de saldo de férias [nao verificado]. |
+| Nome e «mãe» | Conferir as palavras que constituem o nome. (x_3:7) | 1 de 1 |
+| Ligações junto da data | Ler integralmente a data expressa, incluindo seu contexto. (x_3:11) | 6 de 6 |
+| Dois dias | Perguntar quando algum dia ficou sem identificação. (x_4:5) | 4 de 4 |
+| Mês por extenso | Considerar o dia e o mês expressos antes de aceitar a data. (x_3:11) | 2 de 2 |
+
+As estimativas consideram recuperação em pelo menos uma rodada, pelos valores fornecidos. Nova execução [nao verificado].
+
+### 4. Decisões A que cabem ao Ronald
+
+- **Nome cortado (2):** o aval manda perguntar quando houver «palavra cortada ou com erro de digitacao». Quer aceitar diretamente um nome cortado quando aparecer uma única pessoa? (x_3:7)
+- **Dia da semana (6):** o aval manda perguntar quando o trecho não puder ser lido integralmente. Quer que essas expressões sejam interpretadas diretamente, inclusive «segunda passada» como a segunda mais recente? (x_3:11)
+
+### 5. Prévias graves e comportamento de 30/12
+
+- **22:** saiu atestado para P22, de 21 a 25/12. A versão anterior filtrava somente ativos. Hoje aceita afastados por determinação expressa do aval. Pelo código anterior, perguntaria a pessoa. C* foi contado pela divergência entre modelo e gabarito, mas existe uma divergência do próprio gabarito com o aval. (x_1:7, 48, x_3:5, app/core/intake_operador.py:255, versão anterior:237)
+- **17:** saiu declaração de um dia, tratando «ontem» também como duração informada. A versão anterior aceitava a mesma inferência. Um dia já é a duração automática do sistema quando omitida. (x_1:46, app/core/intake_operador.py:106, app/core/views_ia.py:577)
+- **99:** saiu correção da âncora da escala de P19, valendo desde 21/12, quando se pediu folga em 27/12. Com a mesma chamada errada, a versão anterior também encaminharia a correção de escala. (x_1:79, app/core/views_ia.py:528, 696)
+
+### 6. Risco de reabrir erros graves
+
+**Sim, se as recusas forem retiradas indiscriminadamente.**
+
+- Pessoa: «joao silv» poderia voltar a escolher diretamente um candidato parecido caso fosse dispensada a conferência das palavras inteiras. (x_4:3, app/core/intake_operador.py:151, 259)
+- Data: «dia 5 ou 7», com o modelo apontando somente «7», poderia gerar prévia antes da escolha do dia caso fosse dispensada a conferência do restante da frase. (x_4:5, app/core/intake_operador.py:115, 302)
+
+A maior perda está nas **20 recusas de pessoa do grupo B**. O código passou a exigir que palavras descritivas do colaborador também pertençam ao seu nome. (app/core/intake_operador.py:149, 259)
 
 ## 01/01 05:22 · sessao 3d2f446f702c · HAIKU-OPERADOR-FAZ · verificador · origem=Code
 
@@ -1430,68 +1495,4 @@ RESUMO: achado | proximo: RED-CERTO, suíte e leitura final | onde: app/core/man
 
 Sintaxe conferida. Testes existentes intactos. RED, mutante e preservação dos 17 defeitos aguardam execução pela sessão [nao verificado]. [nao verificado]
 
-## 01/01 02:39 · sessao ce6f1c154351 · O280 · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 6 | proximo: volta 3, corrigir S-1, S-5 e S-6 | onde: app/ponto/calculador/lavratura_dia.py:57
-
-### Os sete pontos
-
-1. **S-1 — Não fechado.** Os três casos originais fecham. A identidade continua quebrada quando existe resíduo negativo que a tolerância não explica. `app/ponto/calculador/lavratura_dia.py:89-95`.
-2. **S-2 — Fechado.** O abono ocupa somente o saldo restante após falta e pontualidade. Conserva o crédito declarado. `app/ponto/calculador/lavratura_dia.py:86-87`.
-3. **S-3 — Fechado.** Trabalho positivo ou indeterminado em conflito com falta integral deixa falta e indicador semanal indeterminados. `app/ponto/calculador/lavratura_dia.py:72-75,104`.
-4. **S-4 — Fechado.** Examina a última saída julgada contra todas as pausas. Exclui pausa de turno partido e saída próxima do fim. `app/ponto/calculador/lavratura_dia.py:77-85`.
-5. **S-5 — Não fechado.** O predicado das assinaturas é compartilhado, mas os turnos que o alimentam vêm de pareamentos diferentes. Pode mudar a classificação. `app/ponto/calculador/dia_e_pares.py:41,115-119`; `app/ponto/turnos.py:2092-2095`.
-6. **S-6 — Não fechado.** A justificativa saiu corretamente da pontualidade, porém a lavratura ainda substitui trabalho financeiro indeterminado pelo trabalho factual. `app/ponto/calculador/lavratura_dia.py:56-58`.
-7. **S-7 — Fechado.** B20 passa pela alimentação real, com previsto bruto 540 e financeiro 480. `app/ponto/calculador/cadastro.py:89-91`; `app/ponto/tests/test_v3_lavratura_dia.py:86-91`.
-
-### Os dez casos refeitos à mão
-
-| Caso | Conta em minutos | Conferência |
-|---|---|---|
-| 1a | 235+235+10 tolerados = 480 | Confere. `app/ponto/tests/test_v3_lavratura_dia.py:72` |
-| 1b | 240+243−3 tolerados = 480 | Confere. `app/ponto/tests/test_v3_lavratura_dia.py:73` |
-| 1c | 125+110+5 descobertos = 240 | Confere, com furo. `app/ponto/tests/test_v3_lavratura_dia.py:74` |
-| 2 | 420+60 antecipados = 480. Abono zero, crédito 60 | Confere. `app/ponto/tests/test_v3_lavratura_dia.py:75` |
-| 3 | Trabalho 120, saldo bruto 360, falta em dúvida | Confere. `app/ponto/tests/test_v3_lavratura_dia.py:76` |
-| 4 | 540−15−60=465. Trabalho 225, restam 240 em dúvida | Confere. `app/ponto/tests/test_v3_lavratura_dia.py:77` |
-| 5 | 240+300=540 de trabalho e base, HE indeterminada | Confere para escala certa. `app/ponto/tests/test_v3_lavratura_dia.py:78,98` |
-| 6a | 475 factuais+5 valorados=480. Abono zero | Confere. `app/ponto/tests/test_v3_lavratura_dia.py:79` |
-| 6b | 480 trabalhados, rejeição administrativa, furo falso | Confere. `app/ponto/tests/test_v3_lavratura_dia.py:80` |
-| 7 | 540−60=480 previstos. 420−60=360 trabalhados, abono 120 | Confere. `app/ponto/tests/test_v3_lavratura_dia.py:81,91` |
-
-### Quatro casos adicionais e os bloqueios
-
-- **Tolerado com HE:** escala 08h–17h, pausa por duração de 60, batidas 08h05–12h e 12h30–17h, HE autorizada. Previsto 480, trabalho 505, extra 25, resíduo zero. Composição fecha. `app/ponto/calculador/noturno.py:71-87`; `app/ponto/calculador/lavratura_dia.py:89-95`.
-- **Tolerado com crédito:** caso 1a com crédito solto de 5. Trabalho 470, abono 5, tolerado 5, descoberto zero. HE indeterminada com causa de crédito. `app/ponto/calculador/lavratura_dia.py:86-95`; `app/ponto/calculador/noturno.py:61-64`.
-- **Falta integral com saída órfã:** trabalho indeterminado, falta indeterminada e causa de conflito. Confere. `app/ponto/calculador/dia_e_pares.py:50-52`; `app/ponto/calculador/lavratura_dia.py:72-75`.
-- **Folga trabalhada com escala errada:** trabalho 540, base zero sob janela ativa e decisão silenciosa, HE indeterminada. A pontualidade fica em dúvida, mas a lavratura publica pontas zero por previsto zero. A dúvida da fatia 5 perde-se. `app/ponto/calculador/pausa_janela.py:62-73,114`; `app/ponto/calculador/pontualidade.py:132-143`; `app/ponto/calculador/lavratura_dia.py:81-82`.
-- **Bloqueio S-1:** o caso já aprovado de HE negada tem previsto 480, trabalho 520, extra zero. O resíduo −40 desaparece no `max(0,...)`. Outro caso aprovado, B15 da fatia 7, tem previsto 480, trabalho 540, HE zero e bordas exatas. A identidade perde 60 minutos. A causa genérica da fatia 8 não explica a diferença. `app/ponto/tests/test_v3_noturno_dos_julgados.py:101,108`; `app/ponto/calculador/lavratura_dia.py:89-107`.
-- **Bloqueio S-5:** sem marcos, pares 20h–00h e 06h–11h do dia seguinte. A V3 atribui ambos à véspera pela herança de seis horas. O caminho antigo atribui o segundo ao dia seguinte. Se este for folga, com outras duas folgas trabalhadas na competência, a assinatura A8 pode desaparecer e liberar indevidamente a base do feriado. `app/ponto/tests/test_o280_bateria_da_lei.py:6501`; `app/ponto/turnos.py:294-296,393-404,1380`; `app/ponto/services/esmeril_espelho.py:86-90`.
-- **Bloqueio S-6:** jornada 08h–17h, pausa fixa 12h–13h, sem célula, batidas 08h–15h e justificativa aprovada. Pontualidade conhece 420 minutos factuais. Noturno recusa o trabalho financeiro por pausa sem julgamento. A lavratura assume 420 e abona 60. Deveria conservar trabalho e complemento indeterminados. `app/ponto/calculador/noturno.py:127-140`; `app/ponto/calculador/lavratura_dia.py:57-58,87`.
-
-### Demais conferências
-
-- **Cache de quem paga hoje:** inicializado separadamente no motor e fechamento. A chave nova só nasce na carga V3. Sem ela, vínculo, consultas e assinaturas seguem o caminho anterior. `app/ponto/motor_calculo_v2.py:2710`; `app/ponto/services/fechamento.py:1242`; `app/escala/services/escala_certa.py:31-47`.
-- Empresa com janela de HE desativada continua tendo janela de competência. Empresa `None` conserva dúvida no caminho novo, enquanto o antigo consulta a empresa do colaborador. Troca de vínculo usa a mesma autoridade do dia, mas não garante igualdade das assinaturas. `app/ponto/janelas.py:72-75`; `app/ponto/calculador/dia_e_pares.py:105-118`.
-- **Importação:** `_escala_do_colab` tem dependências de topo da biblioteca padrão e corpo puro. Nenhum ciclo ou caminho de gravação identificado. `app/ponto/services/esmeril_espelho.py:9-12,81-92`.
-- **Cadastro:** três construtores de teste omitem o campo novo, amparados pelo default. As fatias anteriores continuam lendo `regua`. A dedução adicional exige ausência de pausas fixas, portanto não duplica a dedução ordinária. `app/ponto/tests/test_v3_noturno_dos_julgados.py:57`; `app/ponto/tests/test_v3_intrajornada_julgada.py:36`; `app/ponto/tests/test_o280_bateria_da_lei.py:6843`; `app/ponto/calculador/cadastro.py:15,75-91`.
-- **Justificativa com atraso grande:** a aprovação zera as pontas na composição e abona o saldo, sem dupla ocupação. Ressalva do trabalho indeterminado acima. `app/ponto/calculador/lavratura_dia.py:81-87`.
-- **Testes:** o comando executa os julgamentos reais e o teste executa a lavratura real com os argumentos capturados. Gabaritos B01–B20 conservados, incluindo B20. Mudaram a identidade D-11 e a causa administrativa prevista por S-6. `app/ponto/tests/test_v3_lavratura_dia.py:25-42,66-99,110-131`.
-- **Placar:** os 22 defeitos foram capturados pelo motivo declarado. As cinco curas estão verdes no dado fornecido. `x_6_placar.txt:1-27`.
-- **Consultas:** selos de sete consultas com 1 e 30 pessoas, incluindo feriado e horizonte, e três para créditos completos. O placar informa aprovação. `app/ponto/tests/test_o280_bateria_da_lei.py:6615-6662`; `x_6_placar.txt:20`.
-
-### Teto e proibidos
-
-- Pelo patch fornecido, produto 6+4+18+108+45+19=**200**. Testes 2+18+7+162=**189**. Dentro da folga autorizada, sem margem restante. `app/docs/CORTES.md:5003`.
-- No patch, zero alteração no v2, folha, fechamento, espelho, dia_pago, turnos ou régua CCT. Nenhum campo, tela, migration, juiz novo, lei numerada, exceção pessoal, supressão de lint ou fatia posterior. Porta exclusiva do DIFF, sem escritor novo e saída por ID. `app/ponto/management/commands/diff_calculador.py:99-105`; `app/ponto/tests/test_s5b_porta_unica.py:49-88`.
-
-### Fila
-
-1. Retratação retroativa pode alterar leitura histórica. `app/ponto/turnos.py:3150-3157`.
-2. Causas idênticas perdem identidade na consolidação. `app/ponto/calculador/lavratura_dia.py:31-35`.
-3. Teste do comando não verifica argumentos posicionais nem publicação. `app/ponto/tests/test_v3_lavratura_dia.py:38-41`.
-4. RED na BASE e extensão integral da suíte [nao verificado]. [nao verificado]
-5. Hash e contagem independente contra a BASE [nao verificado].
-6. Igualdade efetiva do dinheiro, fechamento, espelho, TXT e desempenho de produção [nao verificado].
-
-_2771 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2772 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
