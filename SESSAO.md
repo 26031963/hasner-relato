@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 01/01/2027 03:45:55.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (36.9 MB). Acoes na janela: **936**.
+**Medido em 01/01/2027 03:51:09.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (36.9 MB). Acoes na janela: **937**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 03:48:27 | Bash |  | `cd /home/ronald/saas-hasner; for k in c d; do ls logs/CENTRAL-DE-ACAO-LISTA-F5/c72/rodada_$k/suite \| tr '\n' ' '; done; ssh -o BatchMode=yes pista3 estado </dev/null \| head -3; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc ...` |
 | 03:33:13 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +% ...` |
 | 03:33:11 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +% ...` |
 | 03:33:09 | Bash |  | `cd /home/ronald/saas-hasner; C=logs/CENTRAL-DE-ACAO-LISTA-F5; grep -aoE "ROTA PISTA: host=[a-z0-9]+ job=[0-9a-z_]+" $C/c72/rodada_{c,d}/suite/volta.log; ls /home/ronald/wt-c65h-3112/ \| head -3; ps -eo etimes,args \| grep -a "bin/tests/test_" \| grep -v grep \| sort -n \| head -5 \| cut -c1-130; python3 - <<'E' import os,glob,time d=sorted(glob.glob('/tmp/**/selos*',recursive=False),key=os.path.ge ...` |
