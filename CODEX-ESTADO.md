@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 19:20** · publicado em **01/01/2027 19:21** (UTC-3)
+> Ultima resposta processada: **01/01/2027 19:23** · publicado em **01/01/2027 19:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 19:23 · sessao d4d81bb8669f · - · - · origem=Ronald (tmux)
+
+| BACKLOG anexo | Item | Saída | Motivo | Evidência |
+|---|---|---|---|---|
+| 2543 | Escritores | FECHAR | Zero divergências passam pelas guardas. | BACKLOG.md:2542 |
+| 2545 | 1 | FECHAR | Defeito de apresentação vigente, alcance desconhecido. | chamados/views.py:247-264 |
+| 2545 | 2 | JA FAZ | Ticket externo prevalece sobre PK local. | chamados/views.py:275-288 |
+| 2545 | 3 | JA FAZ | RF2 unificou instâncias e consulta em 21/12. | RELATO.md:4587 |
+| 2547 | Lote/F1 | JA FAZ | Trava, releitura e decisão preservada nas duas portas. | ponto/services/justificativa.py:128-166,539-572 |
+| 2548 | Regularização | FECHAR | MAPA-TRAVAS mediu zero pessoas e dias. | RELATO.md:1791 |
+| 2558 | Login | FECHAR | Oito recusas possíveis, causa desconhecida. | RELATO.md:6986 |
+| 2559 | App | JA FAZ | Servidor entrega próxima batida e grava tipo correto. | api/views.py:326-329,591-603 |
+| 2559 | PingGeo | FECHAR | Zero sem accuracy de 17 pings em 17/12. | BACKLOG.md:2558 |
+
+Detalhamento e sondas enviados ao agente principal. Nenhum construtor independente indicado.
+
+## 01/01 19:22 · sessao 895574f919c0 · - · - · origem=Ronald (tmux)
+
+Nenhum dos sete itens abre obra independente.
+
+- 2512 — **JA FAZ**. Veto sob trava da absorção vigente, com correção administrativa preservada. Falta reproduzir sequência integral pela tela. `app/chamados/services/disputa_emissao.py:1688-1700`, `app/chamados/tests/test_e4c_f5_h4_resposta_apos_absorcao.py:564-591`.
+- 2514 — **FECHAR**. Pousada em 21/11, prazo superado por outros avais, teste congelado em 21/10 às 12h. `app/docs/BACKLOG.md:2513,2483-2484`, `app/escala/tests/test_folga_segue_a_pessoa.py:27-29`.
+- 2519 — **FECHAR**. Comentários antigos persistem, corrigíveis no próximo toque do arquivo. `app/chamados/juizes.py:1606,1780`.
+- 2520 — **FECHAR**. Cobertura incompleta de mutantes, porta existente guarda competência entregue e ausência de dia. `app/chamados/tests/test_bug_par_103.py:64-76`, `app/chamados/services/validacao.py:375-379`.
+- 2521 — **FECHAR**. Uma consulta de aquecimento historicamente medida. Reincidência atual [nao verificado]. `app/chamados/tests/test_e2_tarefa_do_dia.py:925-952`.
+- 2523 — **FECHAR**. Mensagem incorreta ainda possível, zero casos em 1.922 validações medidas em 19/12. `app/chamados/services/validacao.py:1395-1417`, `app/docs/BACKLOG.md:2522`.
+- 2525 — **JA FAZ**. Absorvida pela PREVISTO-ZERADO-SEM-GUARDA, proteção das competências guardadas, trancadas e com holerite conforme regra. `app/ponto/services/fechamento.py:2118-2135`, `app/docs/BACKLOG.md:1555`, `app/docs/CORTES.md:1097`.
+
+Consultas e demais evidências encaminhadas ao agente principal. Todos os itens permanecem com teto zero para obra independente, conforme `CLAUDE.md:255-283`.
 
 ## 01/01 19:20 · sessao cf42f5503e4a · AEJ-GERADOR · construtor · origem=Code
 
@@ -694,91 +724,4 @@ RESUMO: verde | fila 2 | proximo: suíte do comboio com confirmação nominal da
 
 Fila anterior de dois itens mantida. `x_6_leitura_anterior.md:1`
 
-## 01/01 18:43 · sessao 1a0293f5fd2f · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: verde | fila 10 | proximo: suíte do comboio e leitura final APROVA-DIFF | onde: app/docs/CORTES.md:5041
-
-**1. O ponto que segurava fechou**
-
-- Clicar no nome focaliza `button.pos-nome`. O clique chega à linha e abre o posto, preservando o botão como origem do foco. `app/templates/colaboradores/partials/_postos_tabela.html:14-17`, `app/templates/core/_drawer_generico.html:18`.
-- Na gaveta do posto, o foco permanece no botão de origem até clicar em Abrir. Nesse momento, o botão da pessoa recebe foco, mas a guarda preserva a origem externa. `app/templates/colaboradores/partials/painel_posto.html:61`, `app/templates/core/_drawer_generico.html:18`.
-- A ficha recebe foco em `[data-colab-painel]`. Esc fecha a gaveta e devolve o foco ao botão do posto. A prova cobra exatamente isso. `app/templates/core/_drawer_generico.html:40-45,100-120`, `app/colaboradores/tests/test_gaveta_da_ficha.py:39,83-87`.
-- Pelo teclado, Enter no botão percorre o mesmo caminho. Pela célula comum, falta uma origem focalizável e a volta pode cair no `body`. Fila, pois essa limitação já existia. Percurso completo pelo teclado [nao verificado]. `app/colaboradores/tests/test_postos_no_modelo.py:23-28,53`.
-
-**2. Convivência das peças**
-
-- Os hashes dos cinco arquivos de produto coincidem com os índices de `x_1_peca.patch`. A volta altera somente testes. `x_2_so_a_volta.patch:1-27`. [nao verificado]
-- Classes `pos-*` e `colab-*` distintas. O posto usa abas `posto-*`. A moldura depende do painel vigente e o título é decidido centralmente. Nenhum atropelo encontrado. `app/templates/colaboradores/postos.html:5-20`, `app/templates/colaboradores/partials/_gaveta_posto_script.html:5,31-36`, `app/static/css/hasner-ponto.css:413-452`, `app/templates/core/_drawer_generico.html:15-22`.
-- Após uma gravação no posto, a atualização das células pode substituir o botão guardado. Cai na pendência já registrada de origem desaparecida. `app/templates/colaboradores/partials/_gaveta_posto_script.html:261-265,273-280`.
-
-**3. Testes** [nao verificado]
-
-- Nenhuma conferência removida. Saiu o `tabIndex` artificial e entrou a conferência do botão verdadeiro. `app/colaboradores/tests/test_gaveta_da_ficha.py:83-87`.
-- O `contains` simulado apenas permite executar a cena antiga. A conferência dos três caminhos de retorno permanece. `app/colaboradores/tests/test_volta_calendario_drawer.py:31,74-76`.
-
-**4. Placar**
-
-- Cinco curas verdes, 64 testes contabilizados nas corridas, possivelmente repetidos. Os 23 defeitos caíram com `certo=sim`, inclusive v2 e v5. `x_5_placar.txt:1-28`. [nao verificado]
-- Correspondência de cada cura com seu módulo e mensagem exata de cada falha [nao verificado]. O placar fornece contagens e nomes de testes, sem os erros completos. `x_5_placar.txt:1-28`. [nao verificado]
-
-**5. Demais portas**
-
-- Colaboradores, Folha, Benefícios e GPS preservam as conferências anteriores, inclusive os 30 dias da Folha e as respostas atrasadas. `app/colaboradores/tests/test_gaveta_da_ficha.py:30-81,85-86,119`.
-
-**Fila:** nove pendências anteriores (`x_6_leitura_anterior.md`) mais a volta pela célula comum de Postos e sua prova completa pelo teclado. `app/templates/colaboradores/partials/_postos_tabela.html:14-17`. Fotografias e execução independente [nao verificado].
-
-## 01/01 18:42 · sessao af0a00fc9101 · AEJ-GERADOR · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão conferir contraexemplos e REDs | onde: app/ponto/livro_marcacao.py:52
-
-Troca literal aplicada aos quatro arquivos autorizados, sem commit. Sintaxe conferida. [nao verificado]
-
-**Decisões**
-
-| Decisão | Conferência por leitura |
-|---|---|
-| M-1 | Relógio monotônico adotado. `app/ponto/livro_marcacao.py:29,63` |
-| M-2 | Segundo pedido sequencial zera a marca. Concorrência ainda descoberta. `app/ponto/livro_marcacao.py:52` |
-| M-3 | Passe criado e consumido por DELETE. `app/ponto/livro_marcacao.py:56,67` |
-| M-4 | Marca zerada antes da tentativa de consumo. Ressalva concorrente. `app/ponto/livro_marcacao.py:64-69` |
-| M-5 | Demora integral medida na porta. `app/ponto/livro_marcacao.py:61,70` |
-| M-6 | Casos acrescentados e nomes do teste antigo fornecidos. `app/ponto/tests/test_livro_da_marcacao.py:197-223`, `app/ponto/tests/test_dia_batida_c1.py:107` |
-
-**Discordâncias**
-
-Ainda existem caminhos capazes de deixar confirmação sem linha.
-
-- Dois pedidos simultâneos podem ler a sessão sem marca e criar passes distintos. A confirmação do segundo pode consumir seu passe. `app/ponto/livro_marcacao.py:52-56`.
-- Se duas confirmações carregarem a mesma sessão e a primeira falhar no DELETE, a segunda poderá consumir o passe sobrevivente. `app/ponto/livro_marcacao.py:61-69`.
-- O teste antigo de saída com pendência exige `['E', 'S', 'E']`. A saída conserva a marca e a confirmação seguinte pode consumir o passe, produzindo `['E', 'S']`. `app/ponto/tests/test_livro_da_marcacao.py:182-195`, `app/ponto/livro_marcacao.py:61-69`.
-
-Reprodução executada [nao verificado]. Mantive a troca literal conforme determinado.
-
-**RED-CERTO**
-
-Mutantes para a sessão conferir:
-
-- B1: permitir substituir o primeiro pedido. `app/ponto/livro_marcacao.py:52`.
-- B2: aceitar DELETE com zero linhas removidas. `app/ponto/livro_marcacao.py:67`.
-- B3: restaurar a idade pelo relógio civil. `app/ponto/livro_marcacao.py:29,63`.
-- B4: devolver apenas a duração do INSERT. `app/ponto/livro_marcacao.py:69-70`.
-- Passe quebrado: retirar o zeramento antes da tentativa. `app/ponto/livro_marcacao.py:64`.
-
-Na BASE, os casos `relogio voltou` e `passe quebrado` referenciam símbolos ausentes. O motivo semântico do RED requer conferência. `app/ponto/tests/test_livro_da_marcacao.py:216-218`.
-
-**Teto medido por `git diff --numstat HEAD~1`**
-
-| Categoria | Adições | Teto |
-|---|---:|---:|
-| Produto, incluindo migration | 227 | 240 |
-| Testes | 370 | 370 | [nao verificado]
-
-Maior linha acrescentada: 224 colunas.
-
-Três hashes conferem com o anexo. O teste do livro resultou em `3ec3497ea1`, enquanto o anexo informa `91df005d00`. A troca textual contém uma substituição por linha idêntica em `app/ponto/tests/test_livro_da_marcacao.py:195`. Origem da divergência [nao verificado].
-
-Suíte, mutantes e banco [nao verificado]. [nao verificado]
-
-LEI-AKITA: origem=app/ponto/livro_marcacao.py:27, testemunha=passe e linha do livro, RED=app/ponto/tests/test_livro_da_marcacao.py:197, quem-mais-le=três portas e contagem do livro, juizes novos=0, padrao=Single Source of Truth.
-
-_3115 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3117 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
