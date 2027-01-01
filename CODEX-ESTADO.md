@@ -1,7 +1,79 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 09:23** · publicado em **01/01/2027 09:23** (UTC-3)
+> Ultima resposta processada: **01/01/2027 09:26** · publicado em **01/01/2027 09:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 09:26 · sessao c81dcf96f306 · O280 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/ponto/calculador/lavratura_dia.py:95
+
+Construção entregue na cópia da BASE `0e7282e7a5dc07c5609c7ec36750e9a6ed967f2a`, pendente de certificação pela sessão.
+
+## R-1 a R-5
+
+- **R-1.** O resto é calculado uma única vez, após a tolerância. O descoberto, a causa de excedente e o furo passam pela mesma medida. `app/ponto/calculador/lavratura_dia.py:95-103`.
+- **R-2.** O corte compara o módulo do resto em segundos, com precisão de nove casas decimais exclusivamente na comparação. Um segundo inteiro é preservado. `app/ponto/calculador/lavratura_dia.py:97-101`.
+- **R-3.** B11 voltou à tabela original, incluindo o segundo cadastro e a conferência do crédito do dia seguinte. `app/ponto/tests/test_v3_lavratura_dia.py:126-145`.
+- **R-4.** Seis casos com segundos foram acrescentados aos gabaritos. `app/ponto/tests/test_v3_lavratura_dia.py:74-81`.
+- **R-5.** Os valores esperados dos gabaritos anteriores foram preservados no diff. Igualdade em execução [nao verificado].
+
+## Contas e RED esperado
+
+Valores em minutos, calculados pela aritmética da BASE em `app/ponto/calculador/lavratura_dia.py:89-94`.
+
+| Caso | Trabalho | Tolerado | Resto na BASE | Esperado |
+|---|---:|---:|---:|---:|
+| Saída 16:59:57, HE recusada | 479,95 | 0,05 | +1,136590821460004e-14 | 0 |
+| Saída 17:00:03, HE recusada | 480,05 | −0,05 | −1,136590821460004e-14 | 0 |
+| Saída 16:59:57, sem decisão | 479,95 | 0,05 | +1,136590821460004e-14 | 0 |
+| Saída 17:00:03, sem decisão | 480,05 | −0,05 | −1,136590821460004e-14 | 0 |
+| Entrada 08:00:03 | 479,95 | 0,05 | +1,136590821460004e-14 | 0 |
+| Volta 13:00:01 e saída 16:54 | 473,98333333333335 | 0 | 0,01666666666665151 | Mesmo valor |
+
+Referência dos casos `app/ponto/tests/test_v3_lavratura_dia.py:74-81`.
+
+- **Saída antecipada e entrada atrasada.** `480 − 479,95 − 0,05`. Na BASE, descoberto positivo e furo verdadeiro.
+- **Saída posterior.** `480 − 480,05 + 0,05`. Na BASE, descoberto zero, furo falso e causa indevida de `1.13659e-14 min excedentes`.
+- **Saída posterior sem decisão.** A janela ativa no cenário permite medir os três segundos fora da janela e reconhecê-los pela tolerância, com HE zero. `app/ponto/calculador/noturno.py:75-82`.
+- **Limite.** `480 − (240 + 14039/60) − 6 = 0,01666666666665151`. A antecipação de seis minutos excede a tolerância por marcação. O resto equivale a um segundo, preservado pelo corte. `app/ponto/tests/test_v3_lavratura_dia.py:80-81`.
+- **HE recusada de 40 minutos.** `480 − 520 = −40`. A causa de excedente permanece exigida. `app/ponto/tests/test_v3_lavratura_dia.py:82`.
+
+A execução desses casos na BASE e na cura permanece [nao verificado].
+
+## B11
+
+A conta é `235 + 235 = 470`. Com tolerado de 10, a identidade fecha em 480.
+
+Conferências anteriores preservadas e restauradas em `app/ponto/tests/test_v3_lavratura_dia.py:126-145`:
+
+- Previsto 480, realizado e trabalho 470.
+- Abono, falta, atraso, antecipada, descoberto, extra e crédito zero.
+- Tolerado 10, furo falso e identidade 480.
+- Segundo cadastro exercitado e crédito zero no dia seguinte.
+
+## Quatro mutantes para a sessão
+
+| Defeito | Trecho literal → troca | Caso que deve cair |
+|---|---|---|
+| Furo indevido | `descoberto != 0` → `residuo is None or residuo > tolerado` | `segundos -3`, teste de complementos | [nao verificado]
+| Excedente indevido | `and resto < 0:` → `and residuo < tolerado:` e `{-resto:g}` → `{tolerado-residuo:g}` | `segundos +3`, teste de complementos | [nao verificado]
+| Corte de um minuto | `round(abs(resto)*60, 9) < 1` → `round(abs(resto)*60, 9) < 60` | `segundos limite`, teste de complementos | [nao verificado]
+| Crédito no dia seguinte | `credito = soltos.get(dia, 0)` → `credito = soltos.get(dia, 0) or sum(abs(v) for d, anterior in pontualidade.items() if d < dia and anterior.tolerada for _, v in anterior.variacoes)` | `B11`, crédito esperado zero, mutante entrega 10 |
+
+Sítios dos mutantes `app/ponto/calculador/lavratura_dia.py:63,97,100-102`. Conferências em `app/ponto/tests/test_v3_lavratura_dia.py:105-109,145`. Captura efetiva dos quatro mutantes [nao verificado].
+
+## Teto conferido
+
+| Diff | Adições | Teto |
+|---|---:|---:|
+| `lavratura_dia.py` | 7 | 8 |
+| `test_v3_lavratura_dia.py` | 15 | 15 |
+
+`git diff --numstat HEAD` confirmou os números. Sintaxe AST válida, `git diff --check` limpo e maior linha adicionada com 156 colunas.
+
+LEI-AKITA: origem=app/ponto/calculador/lavratura_dia.py:95, testemunha=dia e pontas julgadas, RED=test_v3_lavratura_dia, quem-mais-le=app/ponto/management/commands/diff_calculador.py:99, juizes novos=0, padrao=Single Source of Truth.
+
+**Pendente de prova:** RED executado, mutantes, lint, suíte, igualdade financeira e leitura final do opus [nao verificado]. [nao verificado]
 
 ## 01/01 09:23 · sessao b8b73717ed42 · DESCARTADAS-SEM-LEITOR · leitura · origem=Code
 
@@ -653,89 +725,4 @@ Sondas, modelos, exemplos e dependências encaminhados ao agente principal. Nenh
 
 Sondas, exemplos e ressalvas encaminhados ao agente principal.
 
-## 01/01 08:50 · sessao c0c4f7e3878b · ENTRADA-LOTE20-0101 · leitura · origem=Code
-
-RESUMO: achado | proximo: nenhuma | onde: app/docs/BACKLOG.md:1361
-
-Nenhuma obra independente reúne hoje medida suficiente, ausência de cruzamento e autorização. Há curas já pousadas e casos que pertencem a obras existentes. Os anexos foram lidos do texto fornecido, pois os arquivos correspondentes não estavam na cópia. Incidência atual em produção [nao verificado].
-
-## Entrada das 12 linhas
-
-**1. BO-TRI-R3-8 — FD6.** Vivo. 12x36 com dobra, pausa de 420 min, batidas 07:00–13:40 e 17:00–19:00. Regra 520−420=100 min HE100; motor paga 120; vigia encontra teto 100. Teste FD6 continua `expectedFailure`. Motor novo ainda depende da classificação da fatia 8, guardada. [nao medido] em produção. Fatia da FERIADO-12X36-PASSADA-POR-DIA, cruzando O280 pela bateria. Teto proposto de uma volta, após `!` próprio. A dona previa pergunta até 05/12. `app/ponto/motor_calculo_v2.py:3300–3304`, `app/folha/porta_export.py:321–378`, `app/ponto/tests/test_o280_bateria_da_lei.py:6408–6434`, `app/docs/BACKLOG.md:3001`, `app/docs/CORTES.md:4983–5005`.
-
-**2. BO-TRI-R2-1 — L097.** Vivo apesar do pouso da dona em 29/11. Folga de feriado elegível, 6x1, janela ativa, 07:00–11:00, limite 240. Regra 240 HE100; recusa automática vigente produz zero. Recusa administrativa e automática revogada continuam bloqueando. Motor novo também perde a distinção de origem. Bateria caso 22 cobre feriado recusado, sem distinguir as duas origens. [nao medido] para este defeito. A cura anterior mediu +62,40 h em nove pessoas na comp 10. Uma volta proposta, `!` motor, fatia da dona e cruzamento O280. `app/docs/LEIS.md:117`, `app/docs/RELATO.md:17779,17785`, `app/ponto/motor_calculo_v2.py:1655–1676,1735–1750`, `app/ponto/calculador/pausa_janela.py:72–74`, `app/ponto/tests/test_o280_bateria_da_lei.py:6689`, `app/docs/BACKLOG.md:2381`.
-
-**3. BO-TRI-R2-2 — O214.** Vivo. Mesmo cadastro e batidas do item 2. A porta grava recusa automática sem recalcular; 240→0 min na apuração seguinte, conforme ensaio de 02/12. A origem é a mesma do item 2. A bateria O273 exercita recusa/envelhecimento, sem esse feriado. [nao medido] em produção. Fatia da O214 com a cura da L097 na origem; uma volta compartilhada, `!` motor. `app/ponto/portas/he.py:418–421`, `app/ponto/motor_calculo_v2.py:1735–1750`, `app/ponto/tests/test_o280_bateria_da_lei.py:2816–2837`, `app/docs/BACKLOG.md:1345,1363`.
-
-**4. BO-TRI-R4-3 — O24.** Vivo na resposta da tela, embora a dona tenha marca de baixa em 07/12. Um colaborador vetado, zero processados, HTTP 204 com sucesso. O serviço já oferece `retornar_barrados=True` e registra o veto; a view descarta os motivos. Rubricas não mudam neste caso. O contrato L-007 exige resposta de recusa com trilha. Bateria O280 específica [nao verificado]. [nao medido] em produção. Fatia da O24, uma volta proposta, usando o retorno existente; cruza O280 pelo serviço de fechamento se este for alterado. A ordem original exige CARTÃO=ESPELHO 6/6. `app/ponto/views.py:1255–1282`, `app/ponto/services/fechamento.py:1597–1634`, `app/core/respostas.py:147–162`, `app/docs/CORTES.md:703`, `app/docs/BACKLOG.md:1504`.
-
-**5. V3-MOTOR-FERIADO-HE100-NOTURNA.** Pousado em 07/11, `8ba232561`. Caso F11, 6x1 partido, feriado, 21:00–00:00: HE100 180 min, parte noturna 120 min. Antes zero; hoje o ramo da dobra escreve 120. Novo motor calcula a parte noturna quando recebe a cota HE100; sem cota declara indefinição. Medida original 01/11: dez pessoas; em 19/12 restavam divergências motor/oráculo em 6/9/1 dias nas comps 10/11/12, com cobertura parcial. Isso não prova retorno do defeito. Zero voltas novas. `app/docs/BACKLOG.md:2337,2585`, `app/ponto/motor_calculo_v2.py:2102–2124,3562–3578`, `app/ponto/services/fechamento.py:1235–1258`, `app/ponto/calculador/noturno.py:57–67`, `app/ponto/tests/test_o280_bateria_da_lei.py:1802–1821`.
-
-**6. V3-NOTURNO-RECORTE-LONGO.** Vivo. Plantão 24h, 00:00–00:00, prorrogação ligada, sem pausa: regra 1.440 min relógio; função atual 1.560. Acima de 26h retorna zero, limite também observado pelo pareador. Motor novo une as janelas; B14 específico, com pausa de 60 min, espera 1.380. Bateria O280 A7/A7b cobre fronteira de 26h. Medida 19/12: zero pares acima de 26h, cobertura parcial; duplicação de 24h [nao medido]. Aval de 06/11 liberava o item após medida, mas saiu da grade em 11/12. Uma volta proposta, confirmar `!` para retomar. `app/ponto/motor_calculo_v2.py:82–118`, `app/ponto/calculador/noturno.py:24–55`, `app/ponto/tests/test_v3_noturno_dos_julgados.py:100`, `app/ponto/tests/test_o280_bateria_da_lei.py:2432–2446`, `app/docs/BACKLOG.md:1142,2337,2585`, `app/docs/PROMPTS.md:1921`.
-
-**7. V3-P5-PRORROGACAO-POR-INTERVALO.** Pousado em 01/11, `16c27de8`, impacto medido zero. Turno 22:00–07:00, pausa 05:30–06:30, prorrogação: antes 540 min noturnos de relógio, regra e resultado atual 480. Novo motor também desconta a pausa dentro da janela. Bateria F7f/F7g cobre pausa atravessando 05:00; teste P5 específico exercita a parte menor que o todo. Zero voltas. `app/docs/RELATO-ARQUIVO.md:54915–54922`, `app/ponto/motor_calculo_v2.py:141–195`, `app/ponto/calculador/noturno.py:143–160`, `app/ponto/tests/test_o280_bateria_da_lei.py:1970–2015`, `app/ponto/tests/test_v3_parei_p5_parte_menor_que_todo.py:67–83`.
-
-**8. V3-LAVRAR-ATRASO-CREDITO.** Vivo na testemunha lateral. 12x36 07:00–19:00, batidas 07:30–19:00, abono parcial sem período de 30 min. Regra zero atraso; mensal e DiaPago motor zero; DiaPago oráculo 30. Novo motor abate crédito, bateria B09. [nao medido] em produção. Fecha a entrada independente, mantendo o caso da troca O280. Corte de 29/12 proíbe alterar a lavra lateral neste bloco. Zero voltas independentes. `app/ponto/services/dia_pago.py:278–285,339–345`, `app/ponto/tests/test_abono_parcial_abate_a_ponta.py:235–248`, `app/ponto/calculador/pontualidade.py:150–151`, `app/ponto/tests/test_o280_bateria_da_lei.py:6881–6886`, `app/docs/CORTES.md:3931`.
-
-**9. DEGRAU-HE-100-CADASTRO.** Aberto. Hoje, 150 min de HE ordinária dão 120 a 50% e 30 a 100%, nos dois motores. A convenção aplicável ainda precisa determinar o degrau cadastrado. Bateria 119/120/121 verifica a soma. Dano [nao medido]. L-006 exige cadastro com leitor e UI. Corte de 31/12 mantém 120 na O280 e reserva cadastro, tela e migration à linha própria. Duas voltas propostas, `!` motor e migration; cruzamento `calculador/periodo.py` e `regras.py`. `app/docs/LEIS.md:64`, `app/docs/BACKLOG.md:1056`, `app/docs/CORTES.md:4992`, `app/ponto/motor_calculo_v2.py:3905–3906`, `app/ponto/calculador/periodo.py:164–170,376–387`, `app/ponto/tests/test_o280_bateria_da_lei.py:4058–4081`.
-
-**10. [nome]-NOTURNO-DIA-CIVIL.**
-- (1) Emissor absorvido pela E1. A medida de 29/10 encontrou 1.342 perguntas D+1 até 26/10 e constatou cessação naquele levantamento. Hoje a abertura exige dia do turno julgado. Incidência posterior [nao verificado]. Bateria O280 específica [nao verificado]. Corte DIA-FECHA-PELO-CADASTRO de 29/12 congela a cobrança na virada até nova palavra. Zero voltas. `app/docs/RELATO-ARQUIVO.md:49104`, `app/docs/BACKLOG.md:2327`, `app/chamados/models.py:3449–3464,3532–3581`, `app/docs/CORTES.md:3688–3701`.
-- (2) Batidas plantadas: 19, sendo 11 caudas legítimas e oito candidatas à conferência. Col960, 12x36 18:30–06:30, pergunta 38542, batida 116594 em folga. Dano em minutos [nao medido]; nenhum dos motores corrige a procedência da marca. Lista ao DP/admin pela porta de retratação existente. Zero voltas. `app/docs/BACKLOG.md:1236`, `app/docs/RELATO-ARQUIVO.md:49104`, `app/ponto/management/commands/vigia_plantio_overnight.py:19–99`, `app/ponto/urls.py:67`.
-
-**11. O277.**
-- (1) Intermitente já corrigido, pouso 18/11. Feriado nacional, 07:00–19:00: 720 min trabalhados, zero dobra. Novo motor também injeta calendário vazio. Bateria específica O280 para dobra intermitente [nao verificado]; teste próprio existente. Zero voltas. `app/docs/BACKLOG.md:2565`, `app/ponto/motor_calculo_v2.py:1087–1098,4071–4076`, `app/ponto/calculador/cadastro.py:82–85`, `app/ponto/tests/test_s6_intermitente_feriado.py:1–35`.
-- (2) SDF continua aberto. Em SDF semanal, 07:00–11:00 de feriado, trabalho elegível sem suprimido: corte manda 240 trabalhados e zero dobra; pelo ramo atual de dobra, 240 HE100 (caso deduzido do código). O cadastro SDF pousado em 31/12 resolve a pausa, ainda sem leitor da dobra no motor velho ou novo. Bateria específica [nao verificado]. A medida antiga de 35,64 h/3 pessoas na comp 10 precisa ser refeita. O275 retida; corte de 20/11 manda registrar e construir somente com aval próprio, censo e após F5/CADEIA/FERIADO. Uma volta proposta, `!` motor/cadastro. **Autoriza liberar a fatia SDF da O277 depois de resolver a O275 e medir o universo, sim ou não?** `app/docs/CORTES.md:978`, `app/docs/BACKLOG.md:1780,1782,2980`, `app/ponto/motor_calculo_v2.py:3830–3853,4188–4189`, `app/ponto/calculador/cadastro.py:82–89`, `app/ponto/calculador/intrajornada.py:40–42`.
-- (3) Leitores e cartão: F3 ainda registra dois leitores com literal 12x36. O cartão já lê os eventos da Folha, mas a promessa de dobra acompanha a autoridade incorreta para SDF. Mesma fatia, sem juiz novo nem ampliação do frozenset. `app/core/juizes.py:511–514`, `app/folha/export.py:500`, `app/core/regua_cct.py:506`, `app/relatorios/cartao_pela_celula.py:77–95`, `app/docs/BACKLOG.md:1782`.
-
-**12. TETO-PAUSA-POR-DURACAO.** Pousado `d45c06645`, fechado 23/12. Comp 12: nove pessoas, 56 dias, 2.267→813 min; dois dias ao DP. Comp 11: lista revista de 14 pessoas. Caso 08:00–17:00, pausa por duração 60, marcas 08:20/12:00/12:30/16:40: 470 trabalhados, previsto líquido 480, teto 10, atraso/antecipada 5+5. Hoje os dois motores aplicam o teto. Bateria B14/B20. Corte inicial de 22/12 e emenda posterior regravaram a 11. Zero voltas novas. `app/docs/BACKLOG.md:2976`, `app/docs/CORTES.md:1247–1258,1524`, `app/ponto/motor_calculo_v2.py:1395–1429`, `app/ponto/calculador/pontualidade.py:140–148`, `app/ponto/tests/test_o280_bateria_da_lei.py:6912–6917`.
-
-## Sondas de produção propostas, somente leitura
-
-Repetir para `(mes,ano) in [(11,2026),(12,2026),(1,2027)]`. Contar pessoas distintas, pares `(colaborador_id,data)` distintos e soma dos minutos afetados. Janeiro será parcial. Ausências de resposta ficam em cobertura própria. Conferir o filtro causal em toda a competência e na anterior, conforme `CLAUDE.md:264–271`.
-
-**Base comum:** `D(v)=DiaPago.objects.filter(mes=m,ano=a,tipo='dia',versao=v)`. Chave `(colaborador_id,data)`. Para conta viva, iterar `universo_da_competencia(m,a)`; `i,f=janela_fechamento(m,a,c.empresa)`; `A=autoridade_do_periodo(c,i,f,competencia=(a,m))`; `R=A.resultado`; agrupar períodos por `R.dia_da_jornada[id(p)]`, dentro de `i,f`. `app/ponto/models.py:320–345`, `app/ponto/services/fechamento.py:511–572`, `app/ponto/janelas.py:66–69`, `app/ponto/services/espelho.py:997–1026,1057–1080`.
-
-| Item | Consulta ou comparação pela função real |
-|---|---|
-| 1 | `he_acima_do_teto_por_dia(R.periodos,i,f,dia_da_jornada=R.dia_da_jornada,previsto_do_dia=...,declarado_do_dia=...)`, usando `minutos_previstos_do_dia` e `intervalo_declarado_do_dia` com `A.celulas`. Filtrar 12x36 em dobra pelo vínculo do dia; somar `he_min-teto_he`. Conferir diferenças menores pelo `dobra_sem_o_suprimido` sem arredondamento. `app/folha/porta_export.py:321–378,591–598` |
-| 2–3 | `DecisaoHE.objects.vigentes().filter(colaborador=c,data__range=(i,f),origem='sistema',estado='nao')`. Comparar `A` normal e nova leitura retirando apenas essas datas do mapa `_he_decisoes` em memória, preservando revogadas e admin. Somar diferença pela função `dobra_da_folga_feriado(particionar_ft(...)[1],R.dia_da_jornada)` por dia. Falha transitória histórica da O214 [nao verificado]. `app/ponto/models.py:1354–1404`, `app/ponto/motor_calculo_v2.py:1655–1676`, `app/ponto/calculador/regras.py:418–482`, `app/ponto/services/dia_pago.py:126–144` |
-| 4 | `LogAuditoria.objects.filter(acao='recalculo_barrado_guarda',descricao__startswith=f'{m:02d}/{a} ').values_list('valor_depois',flat=True)`. Contar chamadas e união de `colaboradores`; lista de cada registro limitada a 200. Origem específica na tela, dias e minutos [nao verificado]; a guarda atual contém somente 09/2026. `app/core/models.py:349–370`, `app/ponto/services/fechamento.py:39–54,70–74,1597–1609` |
-| 5 | `D('motor').filter(horas_extras_100_feriado__gt=0,horas_noturnas__gt=0,horas_extras_100_noturna=0)`. Conferir dobra integral sem suprimido; minutos devidos `60*horas_noturnas/fator` conforme régua do dia. Demais casos pela dobra real. `app/ponto/models.py:331–345,379`, `app/core/regua_cct.py:470–495` |
-| 6 | Nos pares fechados, comparar `minutos_noturnos(e,s,True)` com `minutos_noturnos_dos_intervalos(e,s,((e,s),),True)` quando a régua do dia tem prorrogação. Somar diferenças positivas; pares acima de 26h e turnos sem fechamento em separado. `app/ponto/motor_calculo_v2.py:82–118,141–195` |
-| 7 | Nos mesmos pares, comparar `minutos_noturnos_dos_intervalos(e,s,p.intervalos_do_motor,True)` com a soma de `minutos_noturnos` dos intervalos recortados. Delta positivo mede a antiga perda de desconto. `app/ponto/motor_calculo_v2.py:121–195,255–257` |
-| 8 | Cruzar `D('motor')` e `D('oraculo')` pela chave; filtrar `motor.detalhe.get('credito_parcial_min',0)>0` e atraso oráculo maior. Somar `60*(oraculo.horas_atraso-motor.horas_atraso)`, confrontando com o crédito. `app/ponto/models.py:320–340,383`, `app/ponto/services/dia_pago.py:278–285` |
-| 9 | Por dia da base comum, somar `p.minutos_extra_50+p.minutos_extra_100-p.minutos_extra_100_feriado`, excluindo `p.folga_trabalhada`. Estratificar até/acima de 120, por régua e decisão `DecisaoHE`. Conta minutos expostos; diferença devida depende do cadastro futuro. `app/ponto/motor_calculo_v2.py:3620–3621,3905–3906`, `app/ponto/models.py:1357–1404` |
-| 10 | `PerguntaDisputa.objects.filter(conversa=False,celula__trabalha=False,tipo_resposta='hora',data_evento__isnull=False)`; conferir turno anterior e dia julgado. `Batida.objects.filter(pergunta_origem__in=qs,pergunta_origem__validada_em__isnull=False,aprovada=True,retratada_em__isnull=True)`. Conferir com os dois leitores de `vigia_plantio_overnight`, agrupar por `competencia_do_fato`. Minutos de dano exigem julgamento das jornadas completas. `app/chamados/models.py:3037–3077`, `app/escala/models.py:1978–1997`, `app/ponto/models.py:27–46,68–72`, `app/ponto/services/fechamento.py:2015–2022` |
-| 11 | `D('motor').filter(horas_extras_100_feriado__gt=0)`; cruzar `vinculo_do_dia` e `feriados_do_colab`, ciclo intermitente ou `ec.intervalo_pago_na_parcela_sdf_do_dia(d,celulas=A.celulas)`. Somar `60*horas_extras_100_feriado`. Conferir mês entregue por `ExportacaoDominio.objects.filter(mes=m,ano=a,invalidada_em__isnull=True)` e `agregar_export_dominio(conteudo.splitlines())`. TXT não contém dia; marca SDF histórica [nao verificado]. `app/escala/models.py:1511–1522`, `app/folha/models.py:106–127`, `app/folha/export.py:371–381` |
-| 12 | Duas passadas da base comum, atual e com `_pausa_duracao_para_teto` retornando zero apenas em memória. Filtrar `p.pausa_duracao_teto_min>0`; comparar atraso após crédito parcial e saída antecipada por dia. Confrontar saldo com `D('motor')`. `app/ponto/motor_calculo_v2.py:1164–1218,1395–1429`, `app/ponto/services/fechamento.py:1280–1287` |
-
-## Cruzamentos e parada
-
-O280 tem as fatias 8 e 10 guardadas; a 9 não abriu. Os cruzamentos relevantes são `app/ponto/calculador/`, `app/ponto/services/fechamento.py`, `app/ponto/services/dia_pago.py` e a bateria O280. A lavra lateral e o motor pagador estão protegidos pelo corte de 29/12. `app/docs/CORTES.md:3931,4982–5006`, `app/docs/BACKLOG.md:1785`.
-
-Nos demais grupos guardados citados pelo pedido, cruzamento direto adicional [nao verificado]. A troca de posto consta como pousada em 31/12. `app/docs/BACKLOG.md:897,2434,3126,3135`.
-
-## Fecho
-
-| Linha do BACKLOG | Item | Saída | Motivo | Onde |
-|---|---|---|---|---|
-| BO-TRI-R3-8 | FD6 | FATIA DE FERIADO-12X36-PASSADA-POR-DIA | Dobra excede teto; exige ! próprio | app/docs/BACKLOG.md:3001 |
-| BO-TRI-R2-1 | Recusa vigente | FATIA DE FERIADO-L097-MOTOR | Sistema recusa feriado elegível indevidamente | app/ponto/motor_calculo_v2.py:1735 |
-| BO-TRI-R2-2 | O214 | FATIA DE O214 | Mesma origem da perda de HE100 | app/ponto/portas/he.py:418 |
-| BO-TRI-R4-3 | Resposta | FATIA DE O24 | Veto aparece como sucesso | app/ponto/views.py:1282 |
-| V3-MOTOR-FERIADO | HE100 noturna | JA FAZ | Cura pousada | app/docs/BACKLOG.md:2337 |
-| V3-NOTURNO | Recorte longo | ESPERA ! | Reabrir após medir duplicação | app/docs/BACKLOG.md:1142,2585 |
-| V3-P5 | Intervalo | JA FAZ | Cura pousada, janela comum | app/docs/RELATO-ARQUIVO.md:54915 |
-| V3-LAVRAR | Crédito | FECHAR | Pagador correto; caso reservado à O280 | app/docs/CORTES.md:3931 |
-| DEGRAU-HE-100 | Cadastro | ESPERA ! | Cadastro e migration próprios | app/docs/CORTES.md:4992 |
-| NOTURNO-DIA-CIVIL | 1. Emissão | JA FAZ | Emissor usa dia julgado | app/chamados/models.py:3449 |
-| NOTURNO-DIA-CIVIL | 2. Batidas | LISTA AO DP | Conferência e retratação pela tela | app/docs/BACKLOG.md:1236 |
-| O277 | 1. Intermitente | JA FAZ | Calendário vazio respeitado | app/docs/BACKLOG.md:2565 |
-| O277 | 2. SDF | ESPERA PALAVRA | Depende do aval próprio da O275 | app/docs/CORTES.md:978 |
-| O277 | 3. Leitores | FATIA DE O277 | Mesma autoridade de dobra e cartão | app/core/juizes.py:513 |
-| TETO-PAUSA | Pontualidade | JA FAZ | Cura já pousada | app/docs/BACKLOG.md:2976 |
-
-**Nenhum pedido de construtor abre nesta entrada.** As fatias de feriado devem seguir com suas donas, sem duplicar a cura da L097. As medidas pendentes e os tetos ainda não autorizados impedem uma abertura independente. `CLAUDE.md:255–283`.
-
-_2850 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2851 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
