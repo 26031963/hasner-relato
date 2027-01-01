@@ -1,7 +1,73 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 03:01** · publicado em **01/01/2027 03:02** (UTC-3)
+> Ultima resposta processada: **01/01/2027 04:00** · publicado em **01/01/2027 04:00** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 04:00 · sessao 9fce0ffd7dd7 · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 7 | proximo: guardar a fatia 10 com motivo no AVISO | onde: app/ponto/calculador/lavratura_dia.py:96
+
+**1. U-1 — BLOQUEIA.**
+
+- HE recusada: 240+280=520. Previsto 480, extra zero, descoberto zero. Causa de 40 minutos correta. `app/ponto/calculador/lavratura_dia.py:89-97`.
+- Pausa indenizada: 540−480−60 de devolução=0 de HE. Causa de 60 minutos correta. `app/ponto/calculador/noturno.py:75`.
+- **Contraexemplo:** saída às 17:00:03, HE recusada, demais marcas exatas. Trabalho 480,05, tolerado −0,05. A conta fecha em 480, mas o código publica excedente de `1.13659e-14` minuto. Conferi a aritmética Python. `app/ponto/calculador/lavratura_dia.py:89-97`.
+- Saída às 16:59:57: trabalho 479,95, tolerado 0,05. A conta fecha, mas descoberto recebe `1.13659e-14` e pode acender furo indevido. Mesmo defeito aritmético. `app/ponto/calculador/lavratura_dia.py:94-98`.
+- HE silenciosa conserva a causa própria, sem inventar excedente conhecido. `app/ponto/calculador/noturno.py:75-81`.
+
+**2. U-2 — fechado.**
+
+- Pausa sem julgamento, devida zero: conserva 120 e 240 minutos dos dias curtos. Com pausa devida positiva ou indeterminada, conserva a dúvida. `app/ponto/calculador/lavratura_dia.py:57-59`.
+- Além do S6, qualquer jornada superior a quatro horas com pausa fixa sem julgamento pode perder o número financeiro. Conserva `trabalho_conhecido` e publica a causa. `app/ponto/calculador/intrajornada.py:27-45`; `app/ponto/calculador/lavratura_dia.py:102`.
+- Cadastro incompleto, pendência de batida, turno aberto e par relâmpago: trabalho indeterminado com respectivas causas. `app/ponto/calculador/noturno.py:120-128`.
+- Pausa por duração sem atribuição e identidade da jornada indisponível: trabalho indeterminado com causa. `app/ponto/calculador/noturno.py:129-135`.
+- Valoração da volta indeterminada: por exemplo, atestado integral com retorno às 13:05. Os 475 minutos factuais permanecem conhecidos, trabalho financeiro e complemento ficam em dúvida. `app/ponto/calculador/noturno.py:136-141`; `app/ponto/calculador/lavratura_dia.py:87,102`.
+- S6 conserva realizado 360, conhecido 420, trabalho e abono indeterminados. A comparação usa a tupla correta da causa. `app/ponto/tests/test_v3_lavratura_dia.py:83`.
+
+**3. U-3 — fechado.**
+
+- Folga comum certa, pares válidos: trabalho 540, pontas zero, HE indeterminada com causa de folga. `app/ponto/calculador/pontualidade.py:148-150`; `app/ponto/calculador/noturno.py:61-64`.
+- Escala incerta: pontas indeterminadas, causa conservada. Consulta ou classificação indisponível também preserva a dúvida correspondente. `app/ponto/calculador/pausa_janela.py:61-63`; `app/ponto/calculador/lavratura_dia.py:82,100`.
+- Folga com atestado: previsto zero, abono zero; sem marcas, pontas zero. `app/ponto/calculador/lavratura_dia.py:81-87`; `app/ponto/tests/test_v3_lavratura_dia.py:102-107`.
+- Feriado certo: trabalho 540, pontas zero, HE em dúvida. `app/ponto/tests/test_v3_lavratura_dia.py:80`.
+
+**4. Conferências deslocadas — BLOQUEIA.**
+
+- Realizado, identidade, extra, crédito, falta descoberta, intrajornada e causas foram preservados nas colunas. A igualdade reunida de B12–B17 conserva os campos anteriores. `app/ponto/tests/test_v3_lavratura_dia.py:68-100,130`.
+- **B11 perdeu a conferência do dia seguinte.** Os campos do próprio dia estão completos, mas a entrada saiu da tabela que também exercitava o segundo cadastro e verificava crédito zero nele. `x_1_volta.patch` (anexo); `app/ponto/tests/test_v3_lavratura_dia.py:72,126-132`.
+- Caso 5: correta a ausência da causa de excedente de 540, pois a HE está indeterminada. `app/ponto/tests/test_v3_lavratura_dia.py:80`; `app/ponto/calculador/lavratura_dia.py:96`.
+
+**5. Pontos fechados, teto e proibidos.**
+
+- S-2, S-3 e S-4 continuam fechados pelo limite do abono, tratamento do conflito e exame de todas as pausas. `app/ponto/calculador/lavratura_dia.py:72-87,104`.
+- S-7 continua fechado: previsto 540−60=480, trabalho 360, abono 120. `app/ponto/calculador/cadastro.py:89-91`; `app/ponto/tests/test_v3_lavratura_dia.py:85-96`.
+- Placar fornecido: cinco curas verdes, 25 defeitos capturados pelo motivo declarado. `x_6_placar.txt:1-30`.
+- Teto pelos anexos: produto 200/200, testes 189/189. `app/docs/CORTES.md:5003`. Comparação independente contra a BASE [nao verificado].
+- Nenhum proibido identificado nos patches. Porta exclusiva do DIFF, saída por ID e cache antigo preservado. `app/ponto/management/commands/diff_calculador.py:89-105`; `app/escala/services/escala_certa.py:31-47`.
+
+**Fila (7)**
+
+1. S-5, convergência dos leitores na fatia 13. `app/docs/CORTES.md:3928`.
+2. Retratação retroativa na leitura histórica. `app/ponto/turnos.py:3150-3157`.
+3. Identidade das causas repetidas perdida na consolidação. `app/ponto/calculador/lavratura_dia.py:31-35`.
+4. Teste do comando sem conferir argumentos posicionais e publicação. `app/ponto/tests/test_v3_lavratura_dia.py:38-41`.
+5. RED na BASE, lint e suíte integral [nao verificado]. [nao verificado]
+6. Hash e contagem independente, pois a cópia não possui metadados Git [nao verificado].
+7. Igualdade efetiva do dinheiro, fechamento, espelho, TXT e desempenho [nao verificado].
+
+## 01/01 04:00 · sessao 42b228490bca · - · - · origem=Ronald (tmux)
+
+**Botões:** preservar URLs e métodos em `app/templates/colaboradores/partials/painel_colaborador.html:147-177`, retorno em `app/templates/core/_drawer_generico.html:119-123` e confirmação em `app/templates/core/_dialogo.html:237-255`. Perfil exige `ver_cadastro`, Editar, Vincular e Reativar exigem `editar_cadastro` (`app/colaboradores/views.py:93-97,557-568,1503-1508,1706-1726`). Reativar preserva POST, CSRF, teste `esta_desligado`, proteção da conta e destino Editar.
+
+**Marcas:** quatro verdes podem reutilizar `badge-ok`, a senha coincide com `badge-warn`. As demais mantêm cores específicas. A cor de `badge-danger` diverge do vermelho atual, e a de `badge-warn` diverge das marcas A definir, Afastado e Pendente (`app/static/css/hasner-ponto.css:518-530`, `app/templates/colaboradores/partials/painel_colaborador.html:61-137`). Preservar `rotulo_escala` (`app/core/templatetags/hasner_filters.py:77-195`), cabeçalho comum e Mensagens.
+
+**Ícones:** aviso na linha 95 e vistos nas linhas 107, 117 e 127 usam `#icon-warning` e `#icon-check` (`app/templates/includes/icons.html:3-7,210-212`). Os símbolos existem nas duas cascas (`app/templates/base.html:93`, `app/templates/base_app.html:85`).
+
+**Achados anteriores à peça:** a view da ficha não fornece `colab_user` nem `push_sub` (`app/colaboradores/views.py:1232-1253`), embora o template os consuma. Editar, Vincular e Reativar aparecem mesmo para quem tem apenas `ver_cadastro`, com autorização aplicada pelo servidor. Registrar ambos separadamente e preservar o comportamento neste corte de aparência (`app/docs/CORTES.md:5034-5044`). Produção [nao verificado].
+
+**Leis:** aval integral registrado em `app/docs/CORTES.md:5016-5047`; modelo e alterações autorizadas em `app/docs/LEIS-UI.md:203-227`; duas cascas em `.claude/skills/front-ui/SKILL.md:14-17`; RED e rito proporcional em `CLAUDE.md:162-178`. A resposta anterior sobre Ausências em `app/docs/CORTES.md:4894` trata da volta pelo trabalho da gaveta. Aprovação ou nova devolução depois dessa entrega [nao verificado]. Aplicar a condição do aval em `app/docs/CORTES.md:5029`.
+
+Perguntas de lei: 0
 
 ## 01/01 03:01 · sessao 9049be0b6ab9 · HAIKU-OPERADOR-FAZ · verificador · origem=Code
 
@@ -1317,104 +1383,4 @@ A redução precisa de nova verificação. O aval específico manda devolver ao 
 
 **6. Perguntas de lei: zero.** A devolução decorre de ordem expressa do Ronald. `app/docs/CORTES.md:4711`.
 
-## 01/01 01:36 · sessao 88028041416c · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 12 | proximo: devolver ao Ronald os dois bloqueios da última volta | onde: app/core/management/commands/gerar_diagrama.py:1062
-
-**1. B1 e B2 — fechados.**
-
-- B1: Abrir → renascer → reabrir → gravar estado. Composição inscrita. `app/chamados/models.py:1023,1122,1552`, `app/core/juizes.py:2085`.
-- B2: Reconciliar → callback → reconciliar → gravar estado. Composição inscrita. `app/chamados/services/silencio_ausencia.py:105`, `app/chamados/services/fecho_runtime.py:158-173`, `app/chamados/models.py:710`, `app/core/juizes.py:2089`.
-- Ambos seguem pelo save → sinal → cartório → grade → matcher, nas duas versões da grade. `app/chamados/models.py:338`, `app/chamados/signals.py:205,243`, `app/ponto/services/cartorio.py:2510,1396`, `app/escala/utils.py:2283,2287,1875,1112,818`.
-
-**2. B3 — BLOQUEIO 1.**
-
-- Rodei o censo integral em memória. Base verde, 32 limites, oito a conferir. Chamada direta nova da órfã a `periodos_do_dia`: vermelho. Segunda chamada no mesmo auxiliar: vermelho. Troca de auxiliar com igual contagem total: vermelho. `app/core/management/commands/gerar_diagrama.py:952,979,1062`.
-- Porém, deslocar a consulta `_dia_da_batida` para antes do retorno de `fortes=True` ficou verde no censo integral mutado. A consulta passa a alcançar o juiz anteriormente cortado. `app/chamados/juizes.py:133-138`, `app/ponto/turnos.py:3203,3367,2039,1739`.
-- A fila da órfã admite chegar à chamada sem data forte. Portanto existe entrada pelo código para esse caso hipotético. `app/escala/services/regeneracao.py:175-186`.
-- A comparação conserva apenas origem, destino e multiplicidade. Uma chamada substituída no mesmo corpo pode atravessar o corte sem alterar essa impressão. `app/core/management/commands/gerar_diagrama.py:1062`. Ocorrência efetiva em produção [nao verificado].
-
-**3. B4 e B5 — fechados.**
-
-- Dívidas com motivo válido também foram recusadas no ensaio. A mensagem manda consertar. `app/core/management/commands/gerar_diagrama.py:1050-1051`, `app/core/juizes.py:2919-2920`.
-- Ensaiei declaração morta com duas perguntas em cada autoridade. A mensagem devolveu as duas perguntas efetivamente inscritas. Limite morto e duplo também devolveram a entrada correta. `app/core/management/commands/gerar_diagrama.py:1069,1077,1084-1085`.
-- `Rever sitios` mostra todos os sítios atuais com suas coordenadas. Falta identificar expressamente qual entrou ou saiu. `app/core/management/commands/gerar_diagrama.py:1073-1075`.
-
-**4. Seis limites refeitos — corte confirmado no código.**
-
-As duas consultas ao vão estão sob `jornada_v3`, cujo padrão é falso. A busca encontrou V3 explícito no calculador de diagnóstico. As duas grades usam o pareador legado. `app/ponto/turnos.py:1193,1321,1568,2092`, `app/ponto/calculador/dia_e_pares.py:38`, `app/ponto/management/commands/diff_calculador.py:86`, `app/escala/utils.py:1141,1609-1612`.
-
-- Competência → vão: consulta ao dia do fato e às perguntas vivas. `app/core/juizes.py:2351`, `app/chamados/juizes.py:2665,2685`.
-- Pergunta viva → vão: materialização e plantio pelo dia forte. `app/core/juizes.py:2397`, `app/chamados/juizes.py:301,842,1712`.
-- Porta alcançável → vão: alimentação da fila com data forte. `app/core/juizes.py:2445`, `app/chamados/juizes.py:1854,1886,1974`.
-- Motivo fora da fábrica → vão: histórico pelo pareador legado. `app/core/juizes.py:2574`, `app/chamados/services/disputa_emissao.py:809,888`.
-- Classificação da folha → vão: férias com batidas pelo histórico legado. `app/core/juizes.py:2827`, `app/folha/export.py:590,987`.
-- Status lavrado → vão: carga de turnos pelo histórico legado. `app/core/juizes.py:2856`, `app/ponto/status_dia.py:221,285-286`, `app/ponto/turnos.py:3499,3507`.
-
-**5. Alarme falso — BLOQUEIO 2.**
-
-- Acrescentar uma linha vazia ao arquivo da órfã ficou verde no ensaio integral. `app/core/management/commands/gerar_diagrama.py:1062`.
-- Dividir `data_turno_do_chamado` em duas funções, preservando exatamente a consulta forte, deixou **cinco limites vermelhos**. A mensagem apresentou os caminhos completos, exigindo que o leitor descubra as diferenças. `app/escala/services/regeneracao.py:130-138`, `app/core/management/commands/gerar_diagrama.py:1062,1073-1075`.
-- O resultado demonstra um alarme em refatoração correta. O histórico de oito árvores teve zero desses alarmes. `x_7_medidas.txt:7`.
-
-**6. Reuso, testes, teto e Proibido.** [nao verificado]
-
-- Nenhum chamador encontrado passando o argumento retirado. `app/core/management/commands/gerar_diagrama.py:631,649,833,836,903,1150`, `app/core/tests/test_piramide_dos_juizes.py:47,146`.
-- Tempos abaixo de 60 s. Placar de cura: 9,916 e 9,148 s. VM: 20 s, ou 23 s com contêiner. `x_5_placar.txt:1-2`, `x_7_medidas.txt:5`.
-- Duas reclassificações na lista de expectativas, rejeição de dívidas fortalecida e retirada do teste específico do reuso. Os 17 mutantes tiveram vermelho. Nenhum teste novo demonstrado como sempre verde. `app/core/tests/test_piramide_dos_juizes.py:98-99,282-345`, `x_5_placar.txt:3-21`.
-- Teto informado: **60/60 de código e 120/120 de teste**. As 823 entradas no registro são declaratórias. Nenhuma função ou conta nova no trecho alterado. `x_7_medidas.txt:1-3`, `app/core/juizes.py:2083,2144,2920`.
-- Proibido: o diff apresentado respeita lugar de produção, juiz novo, lei de negócio nova, motor, gravado de competência entregue, escala, vínculo e P4. A mudança está circunscrita ao registro, à guarda e aos testes. `x_7_medidas.txt:1-3`, `app/docs/CORTES.md:4712`.
-
-**Fila (12)**
-
-1. Abrir → autorização. `app/core/juizes.py:2294`.
-2. Reconciliar → autorização. `app/core/juizes.py:2304`.
-3. Competência → matcher. `app/core/juizes.py:2334`.
-4. Pergunta viva → matcher. `app/core/juizes.py:2371`.
-5. Porta alcançável → matcher. `app/core/juizes.py:2426`.
-6. Motivo fora da fábrica → matcher. `app/core/juizes.py:2557`.
-7. Classificação da folha → matcher. `app/core/juizes.py:2815`.
-8. Status lavrado → matcher. `app/core/juizes.py:2842`. Os oito seguem para ESMERIL-V2.
-9. Explicitar os sítios acrescentados e retirados na mensagem. `app/core/management/commands/gerar_diagrama.py:1075`.
-10. Comparação independente do teto e dos testes contra a referência guardada, ausente da cópia disponível [nao verificado]. [nao verificado]
-11. Identificação explícita do ambiente da pista no placar [nao verificado].
-12. RED cronologicamente anterior à construção, execução exclusivamente de leitura do passo 1 e ausência de identificação pessoal no papel original desse passo [nao verificado].
-
-## 01/01 01:26 · sessao 12c1c9e6b7da · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 7 | proximo: corrigir o foco e o controle da origem da gaveta | onde: app/templates/chamados/painel_gestao.html:368
-
-**Bloqueios**
-
-1. **Foco durante a navegação.** Toda troca destrói o campo ativo e, quando termina, foca o botão de fechar. Na data do detalhe, uma mudança durante a digitação pode interromper a edição. Se uma troca interna falhar, o foco fica sem recuperação. `app/templates/core/_drawer_generico.html:24-52`, `app/templates/core/partials/_painel_campo_dia.html:9`, `app/templates/chamados/painel_gestao.html:371-375`.
-2. **Origem da gaveta.** Abrir Arquivados e depois Histórico deixa `aria-pressed` ativo. Ao fechar, Arquivados rouba o foco devolvido ao quadro. Se outra gaveta falhar ao carregar, `historicoEquipe` também permanece indevidamente ativo. `app/templates/chamados/painel_gestao.html:365-381`.
-
-**Conferência**
-
-- Quadro correto. Mesma rota, título e largura solicitada de 760px, resultando em 1100px nas duas resoluções. O servidor determina o dia no clique. `app/templates/chamados/painel_gestao.html:371`, `app/core/views_painel_campo.py:27-63`, `app/templates/core/_drawer_generico.html:21`.
-- Dois cliques seguidos são protegidos pelo número de abertura da gaveta, que descarta respostas anteriores. `app/templates/core/_drawer_generico.html:14-52`.
-- Espaço impede a rolagem. `#drawer-geral button` encontra primeiro o botão de fechar. `app/templates/chamados/painel_gestao.html:140`, `app/templates/core/_drawer_generico.html:5-9`.
-- A busca só troca o conteúdo ao submeter. A data da lista possui proteção durante a digitação. O detalhe carece dessa proteção. `app/templates/core/partials/_painel_campo_historico.html:3-12`, `app/templates/core/_data_digitada.html:1-7`, `app/templates/core/partials/_painel_campo_dia.html:9`.
-- Direito correto, inclusive nas rotas do detalhe e PDF. Sem direito, os seis números permanecem, sem clique, Tab ou seta. `app/chamados/views.py:895`, `app/core/views_painel_campo.py:94,183,198`, `app/templates/chamados/painel_gestao.html:139-150`.
-- Aceite correto. Gravado completo é reaproveitado, incluindo seis zeros. Gravado incompleto chama `placar_aceite` uma vez. `app/chamados/services/painel.py:202-206,260-263,316`.
-- Supervisor escolhido invalida o gravado. A dica mostra o aceite geral da empresa escolhida, conforme o aval. Sem empresa, mostra o geral. `app/chamados/services/painel.py:261,316`, `app/chamados/services/verbos.py:287-307`.
-- Troca HTMX da lista não calcula aceite. Mudança efetiva de recorte dispara uma atualização separada do placar. `app/chamados/services/painel.py:316`, `app/templates/chamados/painel_gestao.html:310-316`.
-- O ETag permanece independente do aceite e da data do gravado. Pode devolver 304 dentro do mesmo intervalo de 120 segundos. O próximo intervalo renova o ETag, conforme a regra existente. `app/chamados/views.py:998-1029`, `app/chamados/services/painel.py:51-95`.
-- Nenhuma colisão atual das duas constantes foi localizada. Uma segunda inclusão na mesma página causaria redeclaração. As páginas completas incluem o partial uma vez, na ordem correta. A resposta parcial não inclui os controladores. `app/templates/core/partials/_campo_trocar_dia.html:2-3`, `app/templates/core/painel_campo.html:21-22`, `app/templates/chamados/painel_gestao.html:648`, `app/core/views_painel_campo.py:103-107`.
-- Raio-X retirado da Central. A lente antiga permanece para a limpeza prevista. O da Folha conserva sua abertura. `app/templates/chamados/partials/_acoes_filtro.html:47-53`, `app/chamados/urls.py:28`, `app/templates/folha/_retrato_barra.html:73-76`.
-- Resolver conforme o aval em cores, contorno, desenho, tamanho do ícone, rótulo e função. O teste também compara a altura com Resumo. `app/templates/chamados/partials/_acoes_filtro.html:48-52`, `app/templates/includes/icons.html:86-89`, `app/templates/chamados/painel_gestao.html:27,593-611`, `app/chamados/tests/test_smoke_central_historico.py:30-32`.
-- Os **11 defeitos plantados** caíram nos testes certos. M1–M6 e M10 após o acerto, M7–M9 e M11 nas provas anteriores independentes. `x_6_placar.txt:4-10`, `x_7_placar_antes_do_acerto.txt:30-34` (anexos). [nao verificado]
-- Gestão de campo verde nas provas fornecidas. `x_7_placar_antes_do_acerto.txt:17-20` (anexo). [nao verificado]
-- Teto no limite: **50/50 produto e 100/100 teste**, descontadas as duas linhas movidas, pelo patch fornecido. `x_2_construtor.md:20-28` (anexo). HEAD Git [nao verificado]. [nao verificado]
-
-**Fila — 7**
-
-1. Acertar o registro da retirada e as letras (c) e (d), ainda descrevendo trabalho futuro. `app/docs/BACKLOG.md:3096`.
-2. Testar aceite com supervisor isolado e combinado com empresa. `app/chamados/tests/test_central_filtro.py:169-187`.
-3. Empresa com lixo alfabético é tolerada. O caso `²` revela uma fragilidade preexistente de `isdigit()` seguido de `int()`. `app/chamados/services/painel.py:128-129,206`.
-4. Testar mudança do gravado dentro do mesmo intervalo do ETag. `app/chamados/views.py:998-1029`.
-5. Provar foto de antes e depois, hover e altura comparada com a peça anterior. [nao verificado]
-6. O teste confirma endereço e tipo PDF. Download efetivo pelo navegador [nao verificado]. `app/chamados/tests/test_smoke_central_historico.py:51-52`.
-7. Execução do RED antes da construção [nao verificado].
-
-_2758 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2760 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
