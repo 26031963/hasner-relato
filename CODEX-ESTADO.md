@@ -1,7 +1,29 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 14:06** · publicado em **01/01/2027 14:06** (UTC-3)
+> Ultima resposta processada: **01/01/2027 14:07** · publicado em **01/01/2027 14:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 14:07 · sessao 9d2df910f3cb · - · - · origem=Ronald (tmux)
+
+- **O109 — FECHAR como independente, absorvido por O280.** A hipótese foi descartada em 02/10, mas o próprio registro exige refazer o DIFF após O111. A porta antiga mantém hi/hf para cada período; o motor novo já alinha as pontas internas do turno partido. `app/docs/RELATO-ARQUIVO.md:31251`, `app/ponto/calculador/alimentacao.py:325`, `app/ponto/calculador/pontualidade.py:47`. Caso sintético 02/12, 07–11/15–19, saída 10:40, demais batidas exatas: calculador antigo zera 20 min de antecipada que o motor deve julgar. Caso atual em produção [nao verificado].
+- **O110 — JA FAZ a distância, FECHAR os limiares duplicados sem dano demonstrado.** Seis lugares agora usam a mesma função; 300 e 660 ainda se repetem. Marco 23:50, resposta 00:10, distância correta 20 min. `app/escala/regua_defesa.py:393`, `app/chamados/juizes.py:2089`, `app/chamados/juizes.py:2148`, `app/chamados/juizes.py:2196`, `app/escala/tests/test_distancia_do_marco_tem_um_dono.py:49`. Contagem histórica de 2.000 pares e 3.033 testes em `app/docs/BACKLOG.md:1440`.
+- **O111 — JA FAZ os três mecanismos.** col196 01/10, 18:58–00:00 e entrada aberta 01:06: de 357,88 min falsos para zero; col932 23/09, par de oito segundos: de 518 min para zero pela guarda compartilhada de 360 s; col516 22/09, 19:06–07:04 contra 19:06–22:14: os pares agora vêm do motor. `app/ponto/management/commands/diff_calculador.py:221`, `app/ponto/motor_calculo_v2.py:1310`, `app/ponto/calculador/alimentacao.py:8`. Medida histórica +29,96h→−1,85h, dez colaboradores, `app/docs/BACKLOG.md:1439`.
+- **O119 — JA FAZ.** Teste de 22/09/2026 com pausas 09:15–10:40 e 14:16–15:40 exige 169 min, antes retornava 85. Juiz entrega duas janelas e motor recupera os segundos. `app/ponto/tests/test_o119_intra_de_todas_as_pausas.py:46`, `app/ponto/tests/test_o119_intra_de_todas_as_pausas.py:100`, `app/ponto/juiz_batida.py:383`, `app/ponto/motor_calculo_v2.py:775`. Impacto histórico um colaborador; 12,59h HE em nove dias, `app/ponto/juiz_batida.py:376`.
+
+Sondas exatas comunicadas ao agente principal. Medidas dez/jan [nao medido]. Teto zero para cada obra independente. O109/O111 cruzam O280; motor v2 requer `!` (`app/docs/CORTES.md:3934`).
+
+## 01/01 14:06 · sessao 60423b9122b7 · - · - · origem=Ronald (tmux)
+
+- 1111 **JA FAZ**. Isolamento do ato em `app/ponto/services/cartorio.py:1055–1060,1177–1188,1274–1279`; prova de frota em `app/docs/RELATO-ARQUIVO.md:48020`.
+- 1110 **JA FAZ**. D5 alcança entregue desde 02/11, com 35.435 status nulos completados e 21 TXT intactos. `app/docs/RELATO-ARQUIVO.md:48100`, `app/ponto/management/commands/lavrar_status_competencia.py:10–16`. DiaPago [nao verificado].
+- 1145(4) **JA FAZ**. Liberação expressa da lavra de status em entregue. `app/ponto/management/commands/lavrar_status_competencia.py:10–16`.
+- 1145(5) **JA FAZ**. Trilha de status e veredito, incluindo admin. `app/ponto/portas/celula.py:1945–1965`.
+- 1145(6) **FATIA DA E2**. Lacuna de A2 na impressão e salto de status preenchido. `app/docs/BACKLOG.md:1095`, `app/ponto/services/cartorio.py:504–596,1002`.
+- 1145(7) **JA FAZ**. Calendário lê D4 desde o pouso E4. `app/docs/BACKLOG.md:1021`, `app/colaboradores/services/calendario.py:862–866`.
+- 1124 **LISTA AO DP**, absorvida no desenho MODO-COMUM-PASSE-LIVRE-PELO-DIA, medida de 19/12 em 12/2026 de uma pessoa e dez dias. `app/docs/BACKLOG.md:2131`, `app/docs/RELATO.md:6345`.
+- 1097 **FECHAR** entrada independente sem dano comprovado. Dedup sequencial existente, concorrência [nao medido]. `app/chamados/services/fabrica_da_celula.py:253–286`, `app/chamados/tests/test_f1c4_3_emissores.py:220–245`.
+
+Sondas e referências dos modelos enviadas ao agente principal. Nenhum comando de produção ou escrita executado.
 
 ## 01/01 14:06 · sessao 390ffbe14f9d · - · - · origem=Ronald (tmux)
 
@@ -646,25 +668,4 @@ Nenhum arquivo foi escrito e nenhuma sonda foi executada.
 
 825 tem itens já curados (1, 2, 4), resíduos comprovados no código (3, 8, 9) e dívida da atribuição do dia repartida entre O280 e espera da palavra de Ronald (BACKLOG.md:1951, CORTES.md:3749). Sondas, exemplos e evidências enviados ao consolidante. Nenhuma foi executada.
 
-## 01/01 13:37 · sessao b4cf47e64172 · - · - · origem=Ronald (tmux)
-
-- **966** JA FAZ. Admin bloqueia escrita, teste exige HTTP 403 e estado intacto. F1 continua possível pelo `SET_NULL`, sem dano medido. F2 ganhou isolamento da recarga. F3 é comentário desatualizado. `ponto/admin.py:19`, `core/admin.py:66`, `ponto/models.py:165`, `ponto/tests/test_retratada_um_jeito.py:236`.
-- **867 (1–2)** JA FAZ. A recusa 422 sem marcador de erro e 200 com marcador têm testes Chromium. `templates/ponto/ausencias.html:242`, `core/tests/test_smoke_clique_ausencia_efeito.py:231`.
-- **916** FECHAR. A releitura está correta, mas a ressalva sobre força do teste permanece. Sem dano demonstrado. `colaboradores/views.py:435–463`, `colaboradores/tests/test_lote3_c6_recusa_nada_gravado.py:230`.
-- **929** FECHAR. O salvamento continua regenerando e rejulgando pela porta. O caso medido tem uma pessoa. Reter emissão exige nova decisão do Ronald. `colaboradores/services/vinculo.py:362–391`, `ponto/portas/celula.py:494`, `docs/CORTES.md:817`, `docs/BACKLOG.md:929`.
-
-Sondas, modelos e limites de atribuição foram enviados ao agente principal. Nenhuma execução de testes ou alteração de arquivos. [nao verificado]
-
-## 01/01 13:37 · sessao e57dd4ff2d88 · - · - · origem=Ronald (tmux)
-
-- **962 — JA FAZ.** Fechado em 17/12 às 11:45. A retratação toma a ordem global antes do ato, e o repasse trava Colaborador → Disputa → Chamado → Pergunta. Sem reprodução ou medida de deadlocks em produção. `app/docs/BACKLOG.md:962`, `app/chamados/reconciliador.py:557-580`, `app/chamados/models.py:3264-3365`, `app/chamados/services/disputa_emissao.py:1107-1135`.
-
-- **947 — JA FAZ.** C8 preserva o chamado mais novo, o próprio sobrevivente fica protegido do dedup e a trilha está no mesmo atomic do fechamento. O teste cobre as duas ordens e a trilha. Teste negativo específico de fechamento por premissa com zero dedup [nao verificado]. `app/docs/CORTES.md:848`, `app/chamados/models.py:706-710,736-751,836-864`, `app/chamados/juizes.py:2494-2511`, `app/chamados/tests/test_fechar3_retorno_do_gate.py:96-142`.
-
-- **914 — FECHAR.** A rota dos dois testes Z1 continua morta. A porta real filtra o titular e a vitalidade, e a remoção U9b tem selo próprio. Sem caso de produção medido; trocar a URL cegamente manteria o problema do teste sem lastro. `app/chamados/tests/test_chamados_views_s109.py:74-109`, `app/chamados/urls.py:20`, `app/chamados/views.py:1450-1491`, `app/chamados/tests/test_f6_u9b_ramo_inalcancavel.py:79-104`, `app/docs/CORTES.md:933`, `app/docs/LEIS.md:139`.
-
-- **795 — FECHAR.** Continua a diferença no comando manual e a inclusão de recusas no plano de reabrir. Medida de 17/12: 2 pessoas, 2 dias em 164, sem dinheiro. Conferência da lista DRY é a saída existente. A opção real de escrita é `--aplicar`. `app/docs/BACKLOG.md:795`, `app/chamados/management/commands/backfill_fio_morto_e4b.py:85-117,214-229,355-379`, `app/chamados/services/disputa_emissao.py:2113-2171`, `app/chamados/services/tarefa_do_dia.py:695-714,848-877`, `app/docs/LEIS.md:151`, `app/docs/CORTES.md:898`.
-
-As consultas e demais detalhes foram encaminhados ao agente principal. Nenhuma dessas quatro linhas justifica obra independente.
-
-_2949 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2951 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
