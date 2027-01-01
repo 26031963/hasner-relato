@@ -1,7 +1,41 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 10:27** · publicado em **01/01/2027 10:27** (UTC-3)
+> Ultima resposta processada: **01/01/2027 10:28** · publicado em **01/01/2027 10:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 10:28 · sessao 40730ab0db89 · O280 · leitura · origem=Code
+
+TRIAGEM: segue | fila 13 | onde: app/ponto/calculador/he_diaria.py:104
+
+**1. Fato.** A leitura acertou a mudança de `None` para 60 minutos (`x_5_medida_base.txt:1-2`, `x_6_medida_volta.txt:1-2`).
+
+Conta à mão: real 300, teto 480−300=180, devolução 60, saldo −240, extra declarada 60. HE50=60, desconto e pendência zero. `app/ponto/calculador/intrajornada.py:28-60,94-98`, `app/ponto/calculador/he_diaria.py:112-152`.
+
+A sonda usa as funções reais do motor novo, mas fabrica o par fechado e o cadastro. O teste Z1 usa a porta de carga real e uma terceira batida para provar o encerramento. `app/ponto/tests/test_v3_noturno_dos_julgados.py:26-64`, `app/ponto/management/commands/diff_calculador.py:81-97`, `app/ponto/tests/test_o280_bateria_da_lei.py:4577-4588`.
+
+**2. Regra.** Os 60 minutos são devidos. O corte O146 autoriza expressamente a extra declarada nas duas pontas. O abono cobre o previsto descoberto. `app/docs/DOSSIES.md:168-187`, `app/docs/CORTES.md:782`, `app/docs/LEIS.md:123`.
+
+O molde usa CLT, cujo art. 59 §1º estabelece adicional mínimo de 50%. O v2 computaria 300 minutos trabalhados, HE zero e desconto zero. `app/ponto/tests/test_v3_noturno_dos_julgados.py:31-32`, `app/ponto/calculador/periodo.py:164`, `app/ponto/motor_calculo_v2.py:1264-1279,3880-3900`. Pagamento efetivo [nao verificado].
+
+**3. Vizinhos.** Às 10:50, ainda havia dúvida, pois são 70 minutos do almoço, dentro do raio de 90. Às 10:00, a BASE já respondia 60. `app/escala/regua_defesa.py:390,440-454`, `x_5_medida_base.txt:9-12`.
+
+**4. Alcance.** A publicação dos 60 é consequência correta da volta. O F5-S trata da dúvida para desconto. O aval posterior exige recuperar a causa e o teto de 240 no dia integralmente abonado. `app/docs/CORTES.md:4990`, `x_8_aval.txt:8`, `app/ponto/calculador/pontualidade.py:114-120,166-170`.
+
+**5. Procura de contraexemplo.**
+
+- Folga e feriado têm tratamento próprio. HE negada preserva a declarada, e minutos depois da saída exigem trabalho efetivo nesse trecho. `app/ponto/calculador/he_diaria.py:79-139`.
+- Pausa não confirmada, turno aberto e dia misto sem classificação conservam suas guardas. `app/ponto/calculador/pausa_janela.py:135-139`, `app/ponto/calculador/noturno.py:46-99`.
+- Examinei também 06:40–12:00, com 60 declarados. Os 20 minutos de ponta continuam registrados, mesmo com zero HE adicional autorizável. `app/ponto/calculador/pausa_janela.py:112-130`, `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:54-62`.
+
+Nenhum desses ramos demonstrou HE errada criada pela volta. Execução independente desses vizinhos [nao verificado].
+
+**6. Mesma classe? Sim**, quanto ao bloqueio 2 anterior. Antes, a tolerância restaurada publicava noturno. Agora, a retirada da dúvida de almoço publica HE. Ambos apontam repercussão em outra rubrica. `x_2_leitura_anterior.md:33-36`, `x_1_leitura.md:20-23`.
+
+**7. Decisão.** Segue. O número novo está correto pela regra, e a L-110 estabelece a regra como referência. Não identifiquei regressão que satisfaça o PRINCÍPIO de bloqueio. `app/docs/LEIS.md:138`, `CLAUDE.md:166-175`.
+
+Fila 13: os dez itens anteriores, mais DOIS, TRÊS e brutos do dia misto abonado, expressamente dispensados pelo aval. `x_2_leitura_anterior.md:48-58`, `x_8_aval.txt:8`.
+
+Hash conferido por Git, RED independente, suíte e ocorrência em produção [nao verificado]. [nao verificado]
 
 ## 01/01 10:27 · sessao 77fcd5375a3b · - · - · origem=Ronald (tmux)
 
@@ -800,14 +834,4 @@ A tabela ONDE MORA CADA BLOCO só precisa mudar quando um bloco muda de arquivo.
 6. Registrar o primeiro efeito real com arquivo e hora. As três primeiras provas previstas atendem a essa obrigação. .claude/skills/raias-e-pouso/SKILL.md:68-72; x_1:17.
 7. Anexos considerados pelo texto fornecido. Hash, medidas de produção, literal dos cortes ausentes e situação atual das vagas [nao verificado].
 
-## 01/01 10:17 · sessao f5edb7642c35 · - · - · origem=Ronald (tmux)
-
-A ficha pode seguir o modelo existente sem alterar CSS compartilhado. Cabeçalho com `h1` e `p` como em `app/templates/core/_gestao_campo_pessoa.html:3-4`, quadros `hx-card` com título `h2.hx-card-title`, tabela `hx-table-modelo`, campos `hx-campo-filtro` e botões `hx-btn hx-btn-primary` / `hx-btn`. As classes antigas de título e quadro não têm regra nas duas cascas atuais (`app/templates/base.html:17`, `app/templates/base_app.html:17`, `app/static/css/hasner-ponto.css:298-301,342-390,413-475`).
-
-A barra admite itens sem endereço, ação ou atributos. A ficha deve neutralizar localmente `cursor`, `transition`, `transform` e `box-shadow` dos estados de interação (`app/templates/core/_barra_gestao.html:64-73`, `app/static/css/hasner-ponto.css:565-578`).
-
-Contagem de estilos confirmada por ocorrências: 110, dos quais 16 nos blocos completos de mapa e calendário e oito nos respectivos miolos. A quantidade efetivamente retirada depende do diff [nao verificado]. (`app/templates/colaboradores/detalhe.html:93-106,202-230`).
-
-Nenhuma lacuna de lei de aparência identificada. A autorização específica consta no anexo fornecido e as medidas estão definidas em `app/docs/CORTES.md:4567-4577`, `app/docs/LEIS-UI.md:203-227`. A prova nas duas cascas é exigida por `.claude/skills/front-ui/SKILL.md:14-17`.
-
-_2875 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2876 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
