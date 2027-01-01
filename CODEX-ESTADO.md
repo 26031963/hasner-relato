@@ -1,7 +1,61 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 10:34** · publicado em **01/01/2027 10:34** (UTC-3)
+> Ultima resposta processada: **01/01/2027 10:39** · publicado em **01/01/2027 10:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 10:39 · sessao 2a1ac52480c1 · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED, mutantes e suíte | onde: app/colaboradores/tests/test_postos_no_modelo.py:59
+
+Construção entregue na cópia, sem commit. [nao verificado]
+
+### Decisões
+
+| Item | Entrega | Onde |
+|---|---|---|
+| P-1 | H1 com total | `postos.html:22` |
+| P-2 | Campos do modelo, Filtrar, Limpar e seleção imediata de empresa e situação | `postos.html:28-41` |
+| P-3 | Busca persistida pelo mecanismo da casa. **Enter equivale a Filtrar.** | `postos.html:39-40` |
+| P-4 | Sete colunas, medidas da casa, redimensionamento e paginação de 50 | `_postos_tabela.html:1-34`, `hasner-table.js:135-187,286-329` |
+| P-5 | `rev` amarelo, SVG de GPS, raio e travessão. Ordem lexicográfica preservada pelo `data-value` | `_postos_tabela.html:18,24-29` |
+| P-6 | Nome com botão, foco, reticências e abertura pelo clique da linha | `postos.html:12-15`, `_postos_tabela.html:14-19` |
+| P-7 | Painel lateral e rodapé morto retirados | `postos.html:45-53`, `_postos_tabela.html:36-42` |
+| P-8 | Prova com 60 postos, oito combinações de navegador, consultas e recusa de acesso | `test_postos_no_modelo.py:59-90` |
+
+### Teto
+
+| Arquivo | Linhas que entram |
+|---|---:|
+| `postos.html` | 11 |
+| `_postos_tabela.html` | 14 |
+| **Produto** | **25/50** |
+| `test_postos_no_modelo.py` | **90/90** |
+
+Maior linha dos três arquivos: 237 colunas. Sintaxe Python e JavaScript conferida.
+
+### Oito mutantes para plantar
+
+Todos atingem `PostosNoModeloTest.test_postos_no_modelo`.
+
+| Nº | Trecho literal → troca | Asserção que deve cair |
+|---|---|---|
+| 1 | `<h1>` → `<span>`, com fechamento correspondente | `Título`, linha 34 |
+| 2 | `class="hx-campo-filtro"` → remover da empresa | `Campos`, linha 35 |
+| 3 | `type="submit"` → `type="button"` em Filtrar | `Botões`, linha 36 |
+| 4 | `data-volta-campo="q"` → remover | `Busca e praça no GET`, linha 50 |
+| 5 | `<td data-col="empresa">` → `<td data-col="empresa" style="font-size:12px;">` | `Linhas de 28 e letra 11`, linha 38 |
+| 6 | `class="badge badge-warn"` → `class="badge badge-danger"` | `Rev e nome longo`, linha 40 |
+| 7 | `<use href="#icon-pin"/>` → remover | `GPS`, linha 41 |
+| 8 | `class="pos-nome"` → `class="pos-nome" onclick="abrirPainelPosto({{ p.pk }}, this.closest('tr'))"` | `Abertura única`, linha 28 |
+
+### Provas pendentes
+
+- RED previsto no título da BASE, `test_postos_no_modelo.py:34` — [nao verificado].
+- Execução dos oito mutantes, navegador, fotos e suíte dos leitores — [nao verificado]. [nao verificado]
+- Contagem de 63 consultas próprias da tela completa e 61 da parcial, excluindo os processadores de contexto da casca, codificada em `test_postos_no_modelo.py:72-76`. Total HTTP e execução das contagens — [nao verificado].
+- Na modalidade mouse, empresa e situação são exercitadas por evento `change`, conforme `test_postos_no_modelo.py:32`.
+
+**Registro para outra obra:** a busca continua sensível a acentos em `app/static/js/hasner-table.js:236-239`.
 
 ## 01/01 10:34 · sessao 08a70fc3368b · ESMERIL-V2 · verificador · origem=Code
 
@@ -860,23 +914,4 @@ Pílula Mensagens exige chamado em cobrança com `abertura_lida_dp=False` ou men
 - Provas funcionais existentes a conservar: `test_smoke_gaveta_do_posto.py:256-269`, `test_troca_de_posto_leva_a_escala.py:262-286`, `test_painel_campo_postos.py:237-240`, `test_gate_postos.py:19-29`, `test_j3_chave_acao.py:38-48`. Nenhum teste específico encontrado fixa aparência antiga. [nao verificado]
 - Endereço e direito: `/colaboradores/postos/`, login + `ver_postos`, ordem inicial `nome`; `app/config/urls.py:28`, `app/colaboradores/urls.py:47`, `views.py:881-897`.
 
-## 01/01 10:17 · sessao f7c7ece18e02 · - · - · origem=Ronald (tmux)
-
-**Central não tem aviso interno neutro com leitura assegurada pelo DP.**
-
-- Auditorias `batida_fora_escala_leve` e `gps_ausente` nascem registradas, sem ação devida, fora da fila padrão. Aparecem no atendimento do colaborador, inclusive Pendências. `app/api/views.py:723-749,1015-1018,1141-1155`; `app/ponto/services/geofence.py:329-405`; `app/chamados/catalogo/natureza.py:18-38`; `app/chamados/services/painel.py:333-347`; `app/chamados/services/janela_colab.py:30-53`; `app/chamados/views.py:729-737`.
-- `gps_fora_geofence` aparece em Validar. O gestor pode autorizar, advertir ou retratar a batida, gerando furo e cobrança. `app/chamados/catalogo/natureza.py:26-31,42-66`; `app/chamados/services/acoes_chamado.py:241-300,380-430`.
-- `Ponto`, `Outros` e `Escala` são classificações de solicitações abertas pelo colaborador. O app grava `app_colaborador`, envia push ao DP/supervisão e o chamado vai para Decidir sem perguntas, na gaveta de suporte. `app/chamados/classificador.py:250-275`; `app/api/views.py:2085-2165`; `app/chamados/services/fila_por_causa.py:93-105,214-220`.
-- `comunicado` é aberto pelo DP para a pessoa, aparece em Pendências e lhe envia notificação. `app/chamados/services/abertura.py:125-137,182-211`.
-- `abertura_lida_dp` nasce falso no formulário do colaborador. O modal marca leitura. A pílula Mensagens considera somente chamados em cobrança, fora dos registrados. `app/chamados/services/abertura.py:53`; `app/chamados/models.py:57,1205-1206`; `app/chamados/views.py:1050-1071`; `app/chamados/services/painel.py:250-259`.
-- O contador superior soma Validar e Decidir. Registros exigem consulta explícita. `app/chamados/services/verbos.py:20-28`; `app/templates/base.html:162-169`; `app/chamados/services/painel.py:333-347`.
-- O fechamento humano passa pelas guardas de justificativa, pergunta e furo. `app/chamados/models.py:144-232,506-512`. O registrado pode ser fechado pelo gestor ou reconciliado pelo sistema. `app/chamados/catalogo/motor.py:100-118`.
-- `AvisoResolver` é uma ocorrência técnica que dispara atualização da lista materializada. Confirmação é automática durante reconstrução. `app/chamados/models.py:5722-5728,5772-5794`; `app/chamados/services/lista_resolver_lavrada.py:367-410,448-481`.
-
-Contraexemplos:
-
-1. Auditoria leve aparece em Pendências do colaborador. `app/chamados/services/janela_colab.py:30-53`; `app/chamados/views.py:729-737`.
-2. Recusa de geofence retrata batida e pode produzir furo, retendo a folha pelo veredito acusador. `app/chamados/services/acoes_chamado.py:380-430`; `app/folha/export.py:1553-1571`.
-3. Chamado com dia forte dispara rejulgamento da célula. Quando acusa e tem motivo, a fábrica abre perguntas. `app/chamados/signals.py:205-240`; `app/chamados/services/fabrica_da_celula.py:180-219`.
-
-_2878 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2879 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
