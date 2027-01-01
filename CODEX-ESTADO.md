@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 20:26** · publicado em **01/01/2027 20:26** (UTC-3)
+> Ultima resposta processada: **01/01/2027 20:28** · publicado em **01/01/2027 20:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 20:28 · sessao 24896e332c8d · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 3 | proximo: corrigir cor e retorno do foco | onde: app/templates/core/_drawer_generico.html:108
+
+**Bloqueios**
+
+1. O Espelho de Ponto ainda mostra o crachá da falta em laranja fixo, embora o juiz entregue `cor_dia`. A regra continua descumprida nessa tela. `app/templates/ponto/espelho.html:206`, `app/ponto/services/espelho.py:336`.
+2. A grade também muda a cor de atrasos e saídas antecipadas quando classificados como desconto integral. A regra exigia preservar as demais ausências. `app/colaboradores/services/calendario.py:939`, `app/ponto/catalogo/ausencias.py:90`, `app/folha/export.py:144`.
+3. Fechar diretamente a gaveta do posto pelo X, após usar um controle interno, perde o foco. O fechamento só devolve foco quando encontra painel de colaborador ou ausência. `app/templates/core/_drawer_generico.html:108`, `:218`.
+   - Na Gestão de campo, gravar e abrir a ficha também pode perder a origem: a atualização substitui os elementos da lista enquanto a ficha está aberta. `app/templates/core/partials/_supervisores_script.html:279`, `:730`.
+
+**Conferências**
+
+- O chip da grade aparece no calendário, na ficha, no diagnóstico e no relatório de furos. Todos recebem `cor_dia`. `app/colaboradores/services/calendario.py:997`, `app/colaboradores/services/drawer.py:142`, `app/relatorios/furos.py:184`, `app/templates/colaboradores/partials/painel_colaborador.html:177`.
+- A borda hexadecimal com `66` é válida para toda cor da tabela do juiz. Para cor vazia, há fallback laranja. O teste cria falta aguardando, mas só confere a descontada e o atestado. `app/ponto/services/dia_decidido.py:46`, `app/colaboradores/tests/test_chip_ausencia_duas_linhas.py:224`.
+- Abrir pelo nome ou cidade, abrir a ficha e fechar por Esc, inclusive após gravação, está provado. `app/colaboradores/tests/test_gaveta_da_ficha.py:91`, `:94`, `:98`, `x_5_placar.txt:1`.
+- Trocar de posto passando a linha atualiza a origem com `preventScroll`. Rolagem efetiva e fechamento pelo fundo no navegador [nao verificado]. `app/templates/colaboradores/partials/_gaveta_posto_script.html:31`.
+- `refazerTabela` preserva o botão, atualiza o nome e substitui o selo. Células sem botão seguem pela atualização comum. `app/templates/colaboradores/partials/_gaveta_posto_script.html:269`, `:275`.
+- As dez correções de apóstrofo conferem. A mensagem chega como texto legível ao diálogo. Nenhum outro nome, razão social ou título cru foi encontrado na varredura. Cobertura universal [nao verificado]. `app/templates/core/_dialogo.html:190`, `app/colaboradores/tests/test_gaveta_da_ficha.py:114`.
+- As conferências antigas foram preservadas no patch. Nenhuma alteração de consulta ou gravação encontrada no produto. Medição em produção [nao verificado]. `x_1_peca.patch:1`, `app/templates/colaboradores/partials/_gaveta_posto_script.html:165`.
+- **Prova:** 1.420 testes verdes e os 11 defeitos plantados detectados. `x_5_placar.txt:1-18`. [nao verificado]
+- **Teto:** produto 23/25, teste 35/100, conforme numstat informado pelo construtor. Reexecução independente do numstat [nao verificado]. `x_7_construtor.md:29-32`. [nao verificado]
+
+**Fila**
+
+1. Contraste sobre branco: vermelho 4,83:1, laranja aberto 3,56:1, cinza 2,56:1. Conferir legibilidade das cores mais claras. `app/ponto/services/dia_decidido.py:46`.
+2. Nome visível atualizado, mas atributos usados na busca e ordenação podem conservar o nome antigo. Limitação anterior à cura. `app/static/js/hasner-table.js:194`, `:238`.
+3. Linha de 247 caracteres, ressalva do construtor fora do teto de linhas solicitado. `app/templates/colaboradores/editar.html:263`.
 
 ## 01/01 20:26 · sessao 25635dd98c26 · O280 · verificador · origem=Code
 
@@ -615,20 +644,4 @@ O anexo contém 22 registros. A conferência do código, dos modelos e dos corte
 
 Consultas, exemplos com datas e cortes enviados ao agente principal.
 
-## 01/01 19:23 · sessao d4d81bb8669f · - · - · origem=Ronald (tmux)
-
-| BACKLOG anexo | Item | Saída | Motivo | Evidência |
-|---|---|---|---|---|
-| 2543 | Escritores | FECHAR | Zero divergências passam pelas guardas. | BACKLOG.md:2542 |
-| 2545 | 1 | FECHAR | Defeito de apresentação vigente, alcance desconhecido. | chamados/views.py:247-264 |
-| 2545 | 2 | JA FAZ | Ticket externo prevalece sobre PK local. | chamados/views.py:275-288 |
-| 2545 | 3 | JA FAZ | RF2 unificou instâncias e consulta em 21/12. | RELATO.md:4587 |
-| 2547 | Lote/F1 | JA FAZ | Trava, releitura e decisão preservada nas duas portas. | ponto/services/justificativa.py:128-166,539-572 |
-| 2548 | Regularização | FECHAR | MAPA-TRAVAS mediu zero pessoas e dias. | RELATO.md:1791 |
-| 2558 | Login | FECHAR | Oito recusas possíveis, causa desconhecida. | RELATO.md:6986 |
-| 2559 | App | JA FAZ | Servidor entrega próxima batida e grava tipo correto. | api/views.py:326-329,591-603 |
-| 2559 | PingGeo | FECHAR | Zero sem accuracy de 17 pings em 17/12. | BACKLOG.md:2558 |
-
-Detalhamento e sondas enviados ao agente principal. Nenhum construtor independente indicado.
-
-_3136 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3137 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
