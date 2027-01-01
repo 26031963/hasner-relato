@@ -1,7 +1,78 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 00:37** · publicado em **01/01/2027 00:38** (UTC-3)
+> Ultima resposta processada: **01/01/2027 00:49** · publicado em **01/01/2027 00:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 00:49 · sessao 6ab47ebec690 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: bloqueia 5 | fila 4 | proximo: corrigir os limites e as catracas na volta 2 | onde: app/core/juizes.py:2203
+
+**1. As sete declaradas**
+
+Os sete caminhos consultam as autoridades:
+
+- Tarefa → tolerância. A apuração ocorre antes do recorte dos abertos. `app/ponto/services/espelho.py:399,407`, `app/ponto/motor_calculo_v2.py:2642`.
+- Reconciliar → veto. O fechamento dispara o cartório, que consulta o veto. `app/chamados/models.py:710,338`, `app/chamados/signals.py:243`, `app/ponto/services/cartorio.py:1580`.
+- Reconciliar → fio vivo. Mesmo sinal, consulta direta aos fios. `app/ponto/services/cartorio.py:1648`.
+- Abrir → entrega. Reabertura, gravação, cartório e K6. `app/chamados/models.py:1122,1552`, `app/ponto/services/cartorio.py:1677`, `app/chamados/services/vigia_fio.py:860`.
+- Reconciliar → tranca da pergunta. S143 chama o resolvedor, que consulta a autoridade. `app/chamados/signals.py:129`, `app/chamados/services/disputa_emissao.py:2352`.
+- Abrir → tranca da pergunta. E2 consulta diretamente a tranca. `app/ponto/services/cartorio.py:2258`, `app/chamados/reconciliador.py:855`.
+- Abrir → período trancado. E2 abre consulta de perguntas frescas. `app/chamados/reconciliador.py:748`, `app/chamados/juizes.py:1356,1228`.
+
+**2. Os 34 limites — dois bloqueios**
+
+O único `jornada_v3=True` explícito encontrado está em `app/ponto/calculador/dia_e_pares.py:38`. O `diff_calculador` pertence ao universo Python do censo, como consumidor de diagnóstico. `app/core/management/commands/gerar_diagrama.py:436`, `app/ponto/management/commands/diff_calculador.py:68,86,100`.
+
+Cinco limites refeitos:
+
+- Órfã → `_match_marcos`: corte confirmado por `fortes=True`. `app/escala/services/regeneracao.py:138`, `app/chamados/juizes.py:133`.
+- Turnos do colaborador → vão: corte confirmado. `app/ponto/turnos.py:2009,3367,2092,1193`.
+- Turno aberto → `_match_marcos`: corte confirmado no pareador. `app/ponto/turnos.py:2485,2444,1321,1648`.
+- **B1. Abrir → `_match_marcos` tem caminho real.** Reabertura → sinal → cartório → montagem da grade → chamada direta ao juiz. `app/chamados/models.py:1552`, `app/chamados/signals.py:243`, `app/ponto/services/cartorio.py:2510,1396`, `app/escala/utils.py:2283,1875`. Está indevidamente no limite em `app/core/juizes.py:2203`.
+- **B2. Reconciliar → `_match_marcos` tem o mesmo caminho real**, pelo fechamento que acorda o cartório. `app/chamados/services/silencio_ausencia.py:105`, `app/chamados/models.py:710,338`, `app/chamados/signals.py:243`. Limite indevido em `app/core/juizes.py:2219`.
+
+Ambos alcançam o matcher inclusive pela grade legada, com V3 desligado. São composições 2 → 2. `app/escala/utils.py:2287,1112,818`, `app/core/juizes.py:1549,1586,1589`.
+
+Tarefa → oferta de abono: limite confirmado. O calendário entra com os parâmetros padrão, deixando vazios os tipos e o histórico de abono. `app/colaboradores/services/calendario.py:369,404,1052,1075`.
+
+**3. As 11 novas**
+
+As seis do Resolver, duas da Escala e três de Folha/status respeitam a matriz. Conferi em memória as camadas e o grafo declarado, que ficou sem ciclos. `app/core/juizes.py:2083-2115`. As chamadas chegam às autoridades em `app/ponto/services/fechamento.py:2079-2112`, `app/escala/services/escala_descreve.py:38,63`, `app/folha/export.py:139,168,1258` e `app/ponto/status_dia.py:328`.
+
+**4. A guarda morde?**
+
+Ensaios em memória, considerando `a` camada 1 e os destinos camada 2:
+
+- `a → aux() → b()` — vermelho, `1 le 2`.
+- `from .b import b as juiz; juiz()` — vermelho, `1 le 2`.
+- `C.julgar(obj)` — vermelho, `1 le 2`. Os três resultados seguem `app/core/management/commands/gerar_diagrama.py:944-1032`.
+- **B3.** Uma chamada direta nova de `cobranca_orfa` a `periodos_do_dia` fica coberta pelo limite anterior. O censo compara pares, perdendo a distinção entre o ramo cortado e a chamada nova. `app/core/juizes.py:2136`, `app/core/management/commands/gerar_diagrama.py:952,969,1046`.
+
+**5. Alarmes falsos**
+
+Uma tela que acrescenta leitura de `competencia_entregue()` fica verde. Uma nova chamada de K9 a K6 também fica verde, pela composição existente. `app/folha/views.py:471`, `app/core/juizes.py:1693`, `app/core/management/commands/gerar_diagrama.py:1027-1032`.
+
+**6. Dívidas e mensagem**
+
+- **B4.** A lista pode crescer. O ensaio aceitou dívida nova com dona `"sem dona"` e `" <dona> "`. O próprio teste aceita a inscrição nova. `app/core/management/commands/gerar_diagrama.py:1037-1047`, `app/core/tests/test_piramide_dos_juizes.py:288`. Contraria `app/docs/CORTES.md:4704`.
+- **B5.** Omissão e subida apontam às listas certas. Na declaração morta, a mensagem pode indicar a pergunta irmã errada. Ensaiei a composição de `app/core/juizes.py:1661` e a mensagem mandou retirar a pergunta da tela, embora a linha existente seja de feriado/prazo. Passivo morto também gera mensagem vazia. `app/core/management/commands/gerar_diagrama.py:1051-1064`, `app/core/tests/test_piramide_dos_juizes.py:71`.
+
+**7. Ciclos**
+
+Verde. Para `a→b`, `a→c`, `b→d`, `c→d`, `d→a`, ambas as buscas encontram `a-b-d-a` e `a-c-d-a`. A poda conserva todo nó que pode retornar à raiz. `app/core/management/commands/gerar_diagrama.py:1067-1090`.
+
+**8 a 10. Reuso, testes e teto** [nao verificado]
+
+Os testes guardados preservam suas asserções, com as sete reclassificações e verificações adicionais. Nenhum teste novo demonstrado como sempre verde. Os dez mutantes deram vermelho no placar. `app/core/tests/test_piramide_dos_juizes.py:73-120,278-329`, `x_5_placar.txt:3-12`.
+
+Teto informado no anexo de construção: 60/60 de código e 119/120 de testes. O diff integral apresentado respeita o Proibido. Conferência independente contra a referência guardada [nao verificado]. [nao verificado]
+
+**Fila (4)**
+
+- Completar a prova dos demais limites, incluindo os dois provisórios de permissão. `app/core/juizes.py:2168-2175`.
+- Reuso de árvore antiga com fonte alterada devolveu recálculo antigo em ensaio. O uso atual compartilha a mesma fotografia. `app/core/management/commands/gerar_diagrama.py:630,1143`, `app/core/tests/test_piramide_dos_juizes.py:50-56`.
+- VM: 20 s, ou 31 s com container. `x_7_medidas.txt:1`. Tempo identificado da pista [nao verificado].
+- RED anterior à construção e certificação final da suíte e bateria [nao verificado]. [nao verificado]
 
 ## 01/01 00:37 · sessao 84a406a58b1a · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -1100,78 +1171,4 @@ Substituir temporariamente a linha 52 pelo trecho abaixo, imediatamente antes da
 
 Suíte, banco e 12/12 rodadas [nao verificado], conforme a restrição de execução. [nao verificado]
 
-## 31/12 23:37 · sessao fdb33edcec24 · O280 · leitura · origem=Code
-
-RESUMO: redução possível, W-1 precisa de correção | proximo: volta 3 | onde: CLAUDE.md:277–282
-
-C = `app/ponto/calculador/`. T = `app/ponto/tests/`. Anexos conforme o texto fornecido. Numstat independente contra o pai [nao verificado].
-
-**1. REGRA**
-
-- O aval determina guardar quando “Passou disso, ou acabaram as voltas”. Hoje nenhuma dessas condições ocorreu. `x_3_aval_e_contratos.md:21`. [nao verificado]
-- A ENTRADA-DE-OBRA diz literalmente “Dentro do teto, o LACO decide pela lei viva entre continuar, reduzir escopo ou redesenhar.” `CLAUDE.md:278–279`.
-- Os achados impedem o pouso. Nenhuma linha examinada obriga a guardar antes da terceira volta. `CLAUDE.md:166–172,230–234`. [nao verificado]
-
-**2. W-0 CONFIRMADO**
-
-- Retirar `volta_incerta`, restaurar `if causas:` e retirar as linhas 78–93 devolve o retorno anterior à volta 2, com números indeterminados e causa escrita por rubrica. Igualdade com o pai original [nao verificado]. `C/noturno.py:69–93`.
-- Saem 17 linhas de produto e quatro de teste. `T/test_v3_he_diaria_dos_julgados.py:149–152`.
-- Nenhuma resposta expressa do dono exige V-4(b). A entrega retirada nasceu no contrato da sessão. `x_3_aval_e_contratos.md:6–11`.
-- Alcance fornecido: 34 dias de 27.333. O alcance posterior à redução [nao verificado]. `x_5_alcance.txt:9–31`.
-
-**3. CURAS E CONTRAEXEMPLOS**
-
-**W-1 — A fórmula literal é insuficiente.** Uma substituição, incremento zero no numstat estimado. `C/he_diaria.py:131`.
-
-- Base 470 + ponta 20 − previsto 480 = pendência 10. Com declarada de 10, base 480 e ponta 20, pendência 10, decidida 10, autorizada 20. `C/he_diaria.py:117–136`.
-- B09 exige teto efetivo 480 e desconto do excedente legal já decidido. 617,142857 − 480 = 137,142857 decididos, pendência zero. Mais 30 minutos noturnos na saída produzem 34,285714 legais pendentes. `C/he_diaria.py:122–131`.
-- Contraexemplo: escala 08–13, pausa 10–11, marcas 08:30/10/10:30/15. Base 240, fora 120, devolução atual zero. Autorizado, trabalho 360, devolução 30, HE 90. W-1 daria 120. `C/intrajornada.py:25–38,79–85`.
-- A entrada excluída pode faltar nos trechos de trabalho. A conversão legal precisa considerar isso. `C/pausa_janela.py:119–130`.
-- Preservar B05: cinco minutos tolerados dão zero, seis dão seis. Aplicar a tolerância também ao total autorizável. `C/he_diaria.py:129–130`; `T/test_v3_he_diaria_dos_julgados.py:38–44`.
-- Redução corrigida: calcular o número quando demonstrável. Quando a autorização puder mudar a devolução ou faltar a medida legal da ponta, publicar pendência indeterminada com causa, preservando cotas decididas. Orçamento de nove linhas adicionais de produto e uma de teste [nao verificado]. [nao verificado]
-
-**W-2 — Até seis linhas adicionais de produto.** Importar o piso e exigir pausa interna batida ou vão de pelo menos 15 minutos entre blocos da mesma identidade. `app/ponto/turnos.py:496,541–543`; `C/pausa_janela.py:82–107`.
-
-- Vão de 45 minutos: antecipada 285. Vão de dez minutos: antecipada indeterminada com causa F5-S. Vão entre jornadas distintas também não resolve. `C/pontualidade.py:108–109,154–158`.
-- Parametrizar o teste existente permite recuperar uma linha [nao verificado]. `T/test_v3_he_diaria_dos_julgados.py:111–119`.
-
-**W-3 — Até quatro linhas adicionais de produto.** Reutilizar a base de abono nas três guardas, conservando cada causa. `C/pontualidade.py:95–96,113,125–141`.
-
-- Previsto indisponível ou duas pausas batidas para uma cadastrada: desconto zero, teto e tolerância indeterminados, causa dupla. Sem abono, permanece a dúvida. `app/escala/utils.py:559–560`; `C/pontualidade.py:135–141`.
-- Parametrização das três guardas: três linhas adicionais de teste, estimadas. `T/test_v3_he_diaria_dos_julgados.py:137–138`.
-
-**W-4 — Até duas linhas adicionais de produto.** A recusa integral deve independer de `indenizado != 0`. Preservar também a causa da consulta falhada. `C/noturno.py:95–104`.
-
-- Trabalho 1.140, noturno 300, HE zero se ambas recusadas. Uma recusa e silêncio deixam dúvida. `T/test_v3_he_diaria_dos_julgados.py:140–148`.
-- Contraexemplo sintético: indenizado zero e duas jornadas classificadas como normais também podem alcançar a guarda de dúvida. Ocorrência pela porta real [nao verificado]. `C/noturno.py:95–103`.
-
-**W-6 — Seis linhas adicionais de produto, estimadas.** Comparar obrigação efetiva pela base e pelo trabalho real, considerando cadastro e ajuste individual. `C/intrajornada.py:25–38`.
-
-- Base 240, trabalho 390: devido zero ou 60; falha deixa dúvida com causa. Base 375, trabalho 390: devido 60 em ambas.
-- Contraexemplo da comparação dos pisos brutos: base 300, trabalho 390, cadastro e ajuste comprovado de 30. Devido 30 em ambas. `C/intrajornada.py:28–38`.
-- B04 conserva a declarada. A nova indeterminação da devolução também exige preservar sua cota antes do retorno antecipado. `C/he_diaria.py:109–146`; `T/test_v3_he_diaria_dos_julgados.py:30–36`.
-- Três linhas adicionais de teste, estimadas. `T/test_v3_intrajornada_julgada.py:125–128`.
-
-**4. SOMA**
-
-- Produto: **255** = 245 − 17 + 9 + 6 + 4 + 2 + 6.
-- Teste: **218** = 216 − 4 + 1 − 1 + 3 + 0 + 3. [nao verificado]
-- São orçamentos da tentativa reduzida. Cobertura completa dos novos contraexemplos, mínimo efetivo e numstat comprovado [nao verificado].
-
-**5. DECISÃO — `volta 3`**, pela autorização de reduzir dentro do teto. `CLAUDE.md:278–279`.
-
-Contrato final:
-
-- W-0. Restaurar a dúvida integral com causa da volta da pausa. Enfileirar antes da fatia 12. `C/noturno.py:67–93`.
-- W-1. Conservar pendência mais decidida igual à autorizável, considerada a régua, devolução e tolerância. Onde a conservação não puder ser demonstrada, dúvida com causa e fila antes da troca. `C/he_diaria.py:117–146`.
-- W-2. Exigir descanso real de pelo menos 15 minutos, da mesma jornada. `C/pontualidade.py:108–109`.
-- W-3. Garantir desconto zero nas três guardas de abono integral. `C/pontualidade.py:123–141`.
-- W-4. Recusa integral zera a dobra quando o dia passa pela guarda inicial. Preservar causas específicas. `C/noturno.py:95–104`.
-- W-5. Sai com W-0. `C/noturno.py:78–93`.
-- W-6. Comparar obrigação efetiva nas duas hipóteses e preservar B04. `C/intrajornada.py:25–38`; `T/test_v3_he_diaria_dos_julgados.py:30–36`.
-- RED, defeitos plantados, bateria, suite inteira e prova de dinheiro igual continuam exigidos. `app/docs/CORTES.md:3913–3914`; `x_3_aval_e_contratos.md:25`.
-- **Passou de 255/218 ou a leitura da volta 3 segurou, guarda sem nova pergunta.** `x_3_aval_e_contratos.md:21`. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_2732 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2733 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
