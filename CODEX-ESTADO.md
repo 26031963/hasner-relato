@@ -1,7 +1,59 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 18:44** · publicado em **01/01/2027 18:44** (UTC-3)
+> Ultima resposta processada: **01/01/2027 18:45** · publicado em **01/01/2027 18:45** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 18:45 · sessao 37704fc1b2a0 · AEJ-GERADOR · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão conferir concorrência e REDs | onde: app/ponto/livro_marcacao.py:52
+
+Troca literal aplicada aos quatro arquivos autorizados, sem commit. Os quatro hashes conferem com `x_1_troca.patch`. Sintaxe e `git diff --check` conferidos. [nao verificado]
+
+**Decisões**
+
+| Decisão | Conferência |
+|---|---|
+| M-1 | Idade pelo relógio monotônico. `app/ponto/livro_marcacao.py:63` |
+| M-2 | Segundo pedido sequencial zera a marca. `app/ponto/livro_marcacao.py:52` |
+| M-3 | Passe de cinco minutos, consumido por DELETE. `app/ponto/livro_marcacao.py:56,67` |
+| M-4 | Marca zerada antes da tentativa. `app/ponto/livro_marcacao.py:64` |
+| M-5 | Demora integral descontada. `app/ponto/livro_marcacao.py:61,70` |
+| M-6 | Casos acrescentados e nomes do teste antigo fornecidos. `app/ponto/tests/test_livro_da_marcacao.py:197-223`, `app/ponto/tests/test_dia_batida_c1.py:107` |
+
+Conferi pelo `git diff` a expectativa corrigida para `['E', 'S']`. `app/ponto/tests/test_livro_da_marcacao.py:195`.
+
+**Discordâncias**
+
+Ainda identifico dois caminhos concorrentes capazes de deixar uma confirmação sem linha:
+
+- Dois pedidos simultâneos podem encontrar a sessão sem marca e criar passes distintos. `app/ponto/livro_marcacao.py:52-56`.
+- Duas confirmações podem carregar a mesma marca antes de uma delas falhar ao apagar o passe. A segunda ainda pode consumir o passe sobrevivente. `app/ponto/livro_marcacao.py:61-69`.
+
+Os testes `pedidos juntos` e `passe quebrado` exercitam esses casos sequencialmente. `app/ponto/tests/test_livro_da_marcacao.py:201-221`. Reprodução concorrente [nao verificado].
+
+**RED-CERTO — mutantes para a sessão conferir**
+
+- B1 — permitir substituir a marca do primeiro pedido. `app/ponto/livro_marcacao.py:52`.
+- B2 — aceitar DELETE com zero linhas removidas. `app/ponto/livro_marcacao.py:67`.
+- B3 — restaurar a idade pelo relógio civil. `app/ponto/livro_marcacao.py:29,63`.
+- B4 — devolver somente a demora do INSERT. `app/ponto/livro_marcacao.py:70`.
+- Passe quebrado — retirar o zeramento anterior ao consumo. `app/ponto/livro_marcacao.py:64`.
+- Teste C1 — retirar `context` ou `datetime` do quadro de nomes. `app/ponto/tests/test_dia_batida_c1.py:107`.
+
+Na BASE, `relogio voltou` e `passe quebrado` referenciam símbolos introduzidos pela cura. O motivo semântico desses REDs precisa de conferência. `app/ponto/tests/test_livro_da_marcacao.py:216-218`.
+
+**Teto medido por `git diff --numstat HEAD~1`**
+
+| Categoria | Adições | Teto |
+|---|---:|---:|
+| Produto, incluindo migration | 227 | 240 |
+| Testes | 370 | 370 | [nao verificado]
+
+Maior linha acrescentada: 224 colunas.
+
+Suíte, mutantes, banco e latência [nao verificado]. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/livro_marcacao.py:27, testemunha=passe e linha do livro, RED=app/ponto/tests/test_livro_da_marcacao.py:197, quem-mais-le=três portas e contagem do vigia, juizes novos=0, padrao=Single Source of Truth.
 
 ## 01/01 18:44 · sessao 5d5af94f2b70 · PILULA-UMA-MEDIDA · verificador · origem=Code
 
@@ -963,17 +1015,4 @@ sonda()
 - `col0` identifica erro de lote sem pessoa identificada.
 - Ocorrências reais, cobertura efetiva e execução na sombra [nao verificado].
 
-## 01/01 18:23 · sessao 56090e534603 · - · - · origem=Ronald (tmux)
-
-- **2244/2** Parcial. Cobrança individual e massa já consultam K10, porém cron diário, cobrança por colaborador e recobrança não. A cobrança manual de dia permanece autorizada pelo corte. Pílula entra como fatia da Central, após medida. [app/chamados/services/cobranca_folha.py:39], [app/chamados/views_cobrar.py:84], [app/docs/CORTES.md:3069], [app/docs/CORTES.md:3582].
-- **2244/10** LISTA AO DP, sem escrita. O corte de 17/11 manda listar a ressuscitada de competência paga. O cadastro de pagamento externo não armazena valores pagos. [app/docs/CORTES.md:955], [app/folha/models.py:78].
-- **2245** LISTA AO DP. A exclusão da massa e permissão individual permanecem. Em 28/09 havia 113 chamados sem data, a maior parte de disputa; o corte anterior proibia alterar a cobrança individual. [app/docs/BACKLOG.md:1306], [app/chamados/views_cobrar.py:84].
-- **2261** FECHAR subitens A3/A4/A5/A6/A8/R3/R4/API pelo pouso registrado e código atual. Mutantes específicos [nao verificado]. [app/docs/BACKLOG.md:2261], [app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:146], [app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:361], [app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:529], [app/chamados/tests/test_e4c_f5_82c3c_cartao_misto.py:661], [app/api/views.py:1029]. [nao verificado]
-- **2262** FECHAR. 117 cartões de 68 pessoas corrigidos em 23/12. [app/docs/BACKLOG.md:2262], [app/chamados/services/fio.py:688], [app/templates/chamados/partials/modal_fio.html:431].
-- **2263** JA FAZ. Carga inclui disputas externas, perguntas, decisões e batidas em lote. [app/chamados/services/fio.py:443], [app/chamados/services/explicador.py:160].
-- **2264** FATIA da obra dona da tarefa do dia. O corte de 17/11 libera construção na fatia leitora, com estoque publicado previamente. A carga atual ignora o ato compensador da ressuscitação e silêncio ainda dá zero ações. [app/docs/CORTES.md:955], [app/chamados/services/tarefa_do_dia.py:196], [app/chamados/services/tarefa_do_dia.py:416]. O corte literal 20/11 e as quatro perguntas [nao verificado]. [nao verificado]
-- **2265** FECHAR. HLC centralizado em `DecisaoPergunta.registrar`, com I23 preservado. [app/chamados/models.py:5272], [app/chamados/models.py:5368], [app/chamados/management/commands/auditar_invariantes_chamados.py:1125].
-
-As sondas somente leitura com campos, filtros, dimensões e funções reais foram encaminhadas ao agente principal. Nenhuma consulta de produção foi executada.
-
-_3098 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3099 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
