@@ -32782,3 +32782,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 09:29 DESPACHO O280: o teste do dia abonado caía por faltar a batida do dia seguinte (o juiz deixa o turno aberto de propósito); troca de uma linha ensaiada na pista -> Codex construtor (construtor_f8j), prova r_f8k, leitura verif_f8j
 - 09:31 superado O280 r_f8i/r.rc (09:31 rc=1): o teste novo caiu por faltar a batida do dia seguinte; vale o r_f8k
 - 09:31 superado O280 verif_f8i/r.rc (09:31 rc=2): leitura que esperava a prova acima; vale a verif_f8j
+- 09:40 DESPACHO PILULA-UMA-MEDIDA: conferência do FICHA-E-POSTOS-NO-MODELO-0101-0940, dossiê de Postos e dossiê da ficha completa -> Codex leitura, os três depois da bateria do c72; construção atrás de (2), (1) e (3) do SEIS-RESPOSTAS -> Codex construtor; o construtor do HAIKU-OPERADOR-FAZ, ainda não aberto, passou para trás
+- 09:43 superado O280 construtor_f8j/r.rc (09:43 rc=9): parado por mim antes de abrir; a cura ficou menor, uma linha (construtor_f8m)
+- 09:43 superado O280 verif_f8j/r.rc (09:43 rc=9): idem; vale a verif_f8m
+- 09:43 superado PILULA-UMA-MEDIDA r_gaveta9b/r.rc (09:42 rc=9): ensaio parado por mim; vale o r_gaveta9c
+- 09:43 DESPACHO O280: fatia 8, a condição única do dia abonado, ensaiada na pista -> Codex construtor (construtor_f8m), prova r_f8m, leitura verif_f8m
+- 09:43 DESPACHO PILULA-UMA-MEDIDA: o dublê que falta num teste antigo da gaveta -> Codex construtor (construtor_gaveta9b), prova r_gaveta9c, leitura verif_gaveta9c
