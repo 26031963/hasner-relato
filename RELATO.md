@@ -33411,3 +33411,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 20:33 colhido PILULA-UMA-MEDIDA construtor_tela5/r.rc (20:23 rc=0): cópia igual ao ensaio, commit 6c559e8477
 - 20:33 colhido PILULA-UMA-MEDIDA verif_tela/r.rc (20:28 rc=0): segurou 3, cor da falta no Espelho, cor do atraso descontado e foco da gaveta do posto; triagem em curso
 - 20:33 DESPACHO ENTRADA-LOTE61C-0101: o lote 61 refeito -> Codex
+- 20:34 DESPACHO ENTRADA-LOTE62-0101: 13 linhas do BACKLOG -> Codex
+- 20:34 DESPACHO ENTRADA-LOTE63-0101: 12 linhas do BACKLOG -> Codex
+- 20:34 colhido GESTAO-HE-FORMA final/laudo_c.md: APROVADO, fila 3; entra no c77
