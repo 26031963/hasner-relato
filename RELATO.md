@@ -20284,6 +20284,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 13:17:12 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:82867150e1 (451 car., na trilha privada)
+
 **01/01 13:04:24 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4389917cad (372 car., na trilha privada)
 
 **01/01 12:48:40 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:16773e3ea3 (655 car., na trilha privada)
@@ -32961,3 +32963,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 13:13 DESPACHO PILULA-UMA-MEDIDA: a) leitura da volta de Postos, verif_postos2, atrás da prova -> Codex
 - 13:13 DESPACHO ESMERIL-DA-FABRICA: a) leitura final da receita da prova -> opus
 - 13:13 tempo do livro na cópia de ensaio, primeira medida: um toque por vez, 4.000 toques, mediana 0,57 ms, 99 em 100 até 1,74 ms, pior 4,72 ms, nenhum acima de 20 ms; oito processos batendo sem parar, 4.000 toques, 6,2 em 100 acima de 20 ms, carga muito maior que a da casa; refaço no ritmo real dos 400 segundos mais cheios de 60 dias antes de decidir
+- 13:17 colhido O280 construtor_f9d/r.rc (13:15 rc=0): terceira e última volta da hora extra da semana; um microssegundo de verdade conta e o domingo à noite só fecha depois da saída; 4 linhas de produto, teste em 142 de 124; cinco checagens verdes
+- 13:17 DESPACHO O280: a) leitura da volta da fatia 9a, verif_f9e, atrás da prova r_f9e -> Codex
+- 13:17 colhido AEJ-GERADOR r_livro2/r.rc (13:16 rc=0): o livro dos toques, 5 grupos verdes e 23 de 23 defeitos pegos; a leitura verif_livro1 entra agora
+- 13:17 DESPACHO O280: a) dinheiro da folha igual antes e depois da fatia 9a, quatro competências na cópia de ensaio, em shell de fundo, atrás da segunda medida do livro
