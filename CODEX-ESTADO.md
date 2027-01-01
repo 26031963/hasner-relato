@@ -1,7 +1,32 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 07:27** · publicado em **01/01/2027 07:27** (UTC-3)
+> Ultima resposta processada: **01/01/2027 07:28** · publicado em **01/01/2027 07:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 07:28 · sessao 4d5098c7e483 · - · - · origem=Ronald (tmux)
+
+- **RAIZ fila 1 — ESPERA PALAVRA.** Cinco perguntas da disputa 7205 em 24/11. Quantas perderam fundamento, pessoas, dias e minutos [nao medido]. O emissor usa `detectar_batida_fora_escala` (`app/api/views.py:717-722`, `app/chamados/detector_anomalias.py:126-159,185-238`). O C6 conserva perguntas quando qualquer acusação permanece (`app/chamados/juizes.py:1677-1680`). O reconciliador exclui células acusadoras e a classe grave da automação (`app/chamados/reconciliador.py:805-821,1943-1952`). Existe porta individual de retratação com trilha (`app/chamados/models.py:2498-2525,2578-2581`). A cadeia pousou (`app/docs/BACKLOG.md:2153`), mas o registro exige liberação própria (`app/docs/BACKLOG.md:2171`, `app/docs/PROMPTS.md:2942`, cortes gerais `app/docs/CORTES.md:975-976`). Teto proposto duas voltas, comum com motor novo em `app/ponto/services/cartorio.py`. Libera construir a reavaliação individual após censo pelo detector original?
+
+- **RAIZ fila 2 — LISTA AO DP.** 54 perguntas indevidas, nove colaboradores, zero em exportada em 20/12. Em 03/12 eram 66 abertas. Reabre acima de dez colaboradores, conforme registro (`app/docs/BACKLOG.md:2951`). A emissão consome marcos antigos (`app/chamados/services/disputa_emissao.py:1298-1319`), contrariando a classe indenizável da L-031 (`app/docs/LEIS.md:79`). Corte de registro, depois ACORDA F2 (`app/docs/PROMPTS.md:3411`); teto zero.
+
+- **MATERIALIZAÇÃO — defeito vivo, absorção parcial.** O38 curou somente a mensagem da escolha sem batida (`app/chamados/services/validacao.py:964-968`, `app/docs/CORTES.md:1206`). A hora carimbada ainda retorna `aplicada` (`app/chamados/services/materializacao.py:1008-1010`). Resolver faltou cria ausência aprovada e fecha perguntas sem plantar batida (`app/ponto/services/veredito_celula.py:646-657,691-697`, `app/chamados/models.py:3749-3767`). O DP pode ler “Tudo validado e gravado” se o chamado continuar vivo e a disputa puder fechar (`app/chamados/services/explicador.py:122-133`, `app/chamados/services/desenlace.py:44-49,62-82`). O modal mostra resposta/validação sem aviso (`app/templates/chamados/partials/modal_fio.html:222-261`). O cálculo da falta usa dias trabalhados, previstos e justificados (`app/ponto/motor_calculo_v2.py:3042-3084`), independentemente do rótulo. A classe ampla teve 361 perguntas de 88 pessoas em 13/12 e consta fechada em O38 (`app/docs/BACKLOG.md:2554`); recorte faltou [nao medido]. Sonda mínima: hora respondida e carimbada, veredito faltou, via admin decidiu, sem batida de prova, contar pessoas/dias/competências. Caso pequeno, lista ao DP; caso passe a entrada, aviso na testemunha existente, uma volta, sem escrita de batida, motor, escala, vínculo, exportada ou migration. Aval separou a obra (`app/docs/PROMPTS.md:2868`); autorização específica para construir [nao verificado].
+
+## 01/01 07:27 · sessao 90c1427b6615 · - · - · origem=Ronald (tmux)
+
+- **PONTA (2) — FECHAR.** O evento já baixado suprime nova emissão, mesmo se o limite aumentar depois. Caso possível, [nao medido]. Sonda por competência dos dias que passaram a ser elegíveis após alteração do cadastro. Arquivos `app/ponto/services/vigia_de_hora.py:109-124`, `app/ponto/services/ponta_pequena.py:89-105`.
+- **PONTA (4) — FECHAR.** O vigia pula retratos ausentes ou antigos, e retorna 2 se encontrar dia elegível sem decisão. Uma pendência transitória pode atrasar o vigia seguinte. [nao medido]. Sonda dos rc 2 que desaparecem após processamento do evento. `app/ponto/management/commands/recusar_ponta_pequena.py:66-77`, `:123-125`, `app/config/crons.py:1736-1763`.
+- **PONTA (5) — FECHAR.** O vigia exclui folgas, mas o consumidor recebe eventos da lavra e do turno. [nao medido] quantas folgas com batida e minutos elegíveis ficaram sem evento. `app/ponto/services/vigia_de_hora.py:23-31`, `app/chamados/reconciliador.py:1654-1665`, `:1714-1718`.
+- **PONTA (6) — FECHAR.** Persistem travas sem `lock_timeout` local. O consumidor mantém eventos pendentes em falhas e a porta serializa decisões. [nao medido] bloqueios e duração das esperas. `app/ponto/portas/he.py:160-176`, `:380-404`, `app/chamados/reconciliador.py:1714-1740`.
+- **PONTA (7) — FECHAR.** Os dois textos continuam imprecisos, mas o comportamento está certo. `app/ponto/services/ponta_pequena.py:12`, `app/ponto/tests/test_ponta_pequena_prazo_evento.py:258-260`, `app/ponto/services/vigia_de_hora.py:109-124`.
+
+O aval LIBERA-B3-PONTA registrou 2 e 4–6 na fila (`app/docs/PROMPTS.md:2935`). A medida de 3.037 para zero reemissões em 43 ciclos, 24–25/11, refere-se ao item 1 já pousado (`app/docs/RELATO.md:18351-18352`). Literal em CORTES [nao verificado]. Teto zero para as entradas fechadas. Caso a medida justifique reabertura de 2 ou 5, há cruzamento com motor novo nos arquivos de `app/ponto/services/`.
+
+- **E1 (3) — FECHAR.** Leitores nus persistem, a catraca cobre apenas derivações alternativas e a chave de identidade já recusa colaborador divergente. Cerca de 30 sítios em 08/11, `app/docs/BACKLOG.md:2611`, pessoas/dias [nao medido]. Sonda de divergência entre FKs e efeito no juiz. `app/chamados/juizes.py:817`, `app/chamados/models.py:4412-4422`, `app/chamados/tests/test_e1_fila.py:78-101`. Eventual catraca cruza PIRAMIDE-DOS-JUIZES.
+- **E1 (4) — JA FAZ.** O backfill lê um instante e dele deriva o dia local. A chamada subsequente ao juiz ainda omite o instante, caso distinto sem dano medido. `app/chamados/management/commands/backfill_veredito_lavrado.py:97-107`, `app/chamados/veredito_lavrado.py:95-103`.
+- **E1 (5) — JA FAZ.** O juiz trocou `date.today()` pelo dia local e aceita instante injetado. As chamadas sem instante permanecem como resíduo E4A2. `app/chamados/juizes.py:676-688`, `:988-994`, `app/chamados/tests/test_f5_v4_guarda_sob_trava.py:29-36`.
+- **E1 (6) — JA FAZ.** O comando foi retirado em 17/11 pela L-111. A medida naquele dia deu zero reaberturas e zero Pautas DP. `app/chamados/models.py:4165`, `app/docs/LEIS.md:139`, `app/docs/RELATO-ARQUIVO.md:45082`.
+
+Teto zero para todas essas entradas. As saídas seguem CLAUDE.md:260-279 e CORTES.md:1145-1146,1205. Nenhuma construção proposta exige `!`.
 
 ## 01/01 07:27 · sessao 7494f23ebfad · - · - · origem=Ronald (tmux)
 
@@ -490,96 +515,4 @@ Ambos devem derrubar `test_troca_repetida_herda_chave_da_trilha_do_proprio_model
 
 Diff entregue na cópia, sem commit. [nao verificado]
 
-## 01/01 06:36 · sessao 9c540d92cd51 · ACABAMENTO-LAUDO-FILA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO e suíte, seguido do opus verificador | onde: app/folha/retrato_folha.py:105
-
-### Cura entregue
-
-- **T-1.** `motivos_diarios` formata em DD/MM usando `br`. A opção `formatar_data` saiu. Os cinco leitores recebem o mesmo formato. `app/folha/retrato_folha.py:105,124,1365`, `app/folha/views_gestao.py:51`, `app/folha/views_retrato.py:342,481,576`.
-- **T-2.** O recorte continua comparando datas ISO antes da formatação. A testemunha confere `datas` e `motivos_por_dia` da foto. `app/folha/retrato_folha.py:115-124`, `app/folha/tests/test_gestao_folha.py:339-344`.
-- **T-3.** Expectativas atualizadas antes da cura. A sonda isolada reproduziu o vermelho original e passou após a alteração. `app/folha/tests/test_gestao_folha.py:333-335`.
-
-### Testes alterados [nao verificado]
-
-| Teste | Motivo | Onde | [nao verificado]
-|---|---|---|
-| `test_o_dia_a_dia_o_detalhe_da_he_e_os_dois_donos_saem_como_foram_gravados` | DD/MM e integridade da foto | `test_gestao_folha.py:329` |
-| `test_R3_tipo_exato_e_busca` | Detalhe recolhido | `test_gestao_folha.py:713` |
-| `test_R4_linha_e_detalhe_individual` | Datas na linha aberta e na lente | `test_gestao_folha.py:729` |
-| `test_R5_periodo_e_saldo` | Datas apresentadas dentro do período | `test_gestao_folha.py:763` |
-| `test_RED_linha_nova_cada_data_sob_seu_motivo` | Formato exato na tela anterior | `test_retrato_por_que_por_dia.py:401` |
-| `test_RED_linha_nova_cada_data_sob_seu_motivo_no_PAPEL` | Formato exato no PDF | `test_retrato_por_que_por_dia.py:483` |
-
-Três testes tiveram sua expectativa atualizada pelo auxiliar compartilhado `_rotulo_projetado`, em `app/folha/tests/test_retrato_por_que_por_dia.py:1594`:
-
-- `test_fato_em_ausencia_SEM_par_realizado_ZERO_o_rotulo_nao_afirma_trabalho` — linha 1663.
-- `test_fato_em_ausencia_COM_realizado_o_rotulo_nao_exige_par` — linha 1677.
-- `test_nunca_bateu_com_batida_RETRATADA_o_rotulo_nao_nega_o_registro` — linha 1691.
-
-### Quatro defeitos para plantar
-
-| Trecho literal | Troca | Teste que deve cair | [nao verificado]
-|---|---|---|
-| `map(br, datas)` | `map(str, datas)` | `test_R4_linha_e_detalhe_individual` |
-| `_data_no_periodo(data, de_data, ate_data)` | `_data_no_periodo(br(data), de_data, ate_data)` | `test_R5_periodo_e_saldo` |
-| `datas.append(data)` | Acrescentar `par['data'] = br(data)` na linha seguinte | `test_o_dia_a_dia_o_detalhe_da_he_e_os_dois_donos_saem_como_foram_gravados` |
-| `map(br, datas)` | `map(br, datas[:1])` | `test_RED_linha_nova_cada_data_sob_seu_motivo` |
-
-Os quatro mutantes falharam na sonda isolada de `app/folha/retrato_folha.py:117-124`. A execução dos respectivos testes pelo Code está [nao verificado].
-
-### Teto
-
-| Categoria | Entraram | Limite |
-|---|---:|---:|
-| Produto | 4 | 6 |
-| Testes | 28 | 30 | [nao verificado]
-| Maior linha acrescentada | 114 colunas | 160 |
-
-`git diff --numstat HEAD` e `git diff --check HEAD` conferidos nos três arquivos alterados.
-
-**Sem prova pendente de certificação:** suíte, renderização integrada, testes com banco e parecer do opus [nao verificado]. [nao verificado]
-
-Diff entregue na cópia, sem commit. [nao verificado]
-
-## 01/01 06:31 · sessao ac7071623bc2 · GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED-CERTO e suite | onde: app/core/tests/test_painel_campo.py:351
-
-**Cura entregue na cópia.**
-
-| Decisão | Implementação |
-|---|---|
-| T-1 | Validações da mesma pergunta e conta, em até 10 segundos, viram efeito. `app/core/atos_de_gestao.py:336,582` |
-| T-2 | Confirmação de trabalho sem erros. `app/core/atos_de_gestao.py:365` |
-| T-3 | Encerramento manual das perguntas. `app/core/atos_de_gestao.py:374` |
-| T-4 | Arquivamento individual. `app/core/atos_de_gestao.py:389` |
-| T-5 | Cadastro de feriado. `app/core/atos_de_gestao.py:349` |
-| T-6 | Frases próprias e precedência do ator sistema. `app/core/atos_de_gestao.py:331,349,365,374,389` |
-| T-7 | Caso de origem, limites temporais, efeitos, última atividade e vizinhos das frases. `app/core/tests/test_painel_campo.py:351,883` |
-
-**Teto conferido pelo diff**
-
-- Produto: **16/30** linhas acrescentadas.
-- Testes: **60/60** linhas acrescentadas. [nao verificado]
-- Maior linha acrescentada: 120 colunas.
-- Sintaxe Python e `git diff --check` aprovados nos dois arquivos.
-
-O teto de nove consultas permanece exigido em `app/core/tests/test_painel_campo.py:841`.
-
-**Seis defeitos para plantar**
-
-| Trecho literal | Troca | Teste que deve cair | [nao verificado]
-|---|---|---|
-| `da_correcao=True` na regra de efeito | Apagar a regra inteira | Correção duplicada, `test_painel_campo.py:369` |
-| `criado_em__gte=OuterRef('criado_em') - MESMO_CLIQUE` | Retirar o filtro | Validação aos 11 segundos, `test_painel_campo.py:384` |
-| `valor_depois__has_key='acoes', valor_depois__erros=[]` | Retirar ambas as condições | Lavra e trabalho com erro, `test_painel_campo.py:886` |
-| `valor_depois__motivo_fechamento='admin_encerra'` | Retirar a condição | Fechamento automático, `test_painel_campo.py:894` |
-| `& ~Q(valor_depois__has_key='lote')` | Retirar a condição | Arquivos em lote, `test_painel_campo.py:896` |
-| `_t('Feriado', 'criar', valor_depois__has_key='nome')` | Apagar a regra do feriado | Cadastro do Natal, `test_painel_campo.py:898` |
-
-**Pendente de prova:** RED executado, mutantes, suite e custo efetivo das consultas [nao verificado]. A correção usa a porta real, enquanto a confirmação do trabalho é exercitada pela trilha em `app/core/tests/test_painel_campo.py:356,373`.
-
-Sem commit. [nao verificado]
-
-_2808 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2810 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

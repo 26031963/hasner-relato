@@ -20270,6 +20270,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 07:25:58 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:b77b4a1fe8 (595 car., na trilha privada)
+
 **01/01 07:07:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:03eaefca80 (526 car., na trilha privada)
 
 **01/01 06:57:33 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:62cd8812ef (1519 car., na trilha privada)
@@ -32723,3 +32725,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 07:12 DESPACHO ENTRADA-LOTE14-0101: leitura de nove linhas antigas de turno, vínculo e fechamento -> Codex
 - 07:19 colhido ENTRADA-LOTE14-0101 r.rc (07:18 rc=0): nove linhas, nenhuma obra; sete fechadas, uma espera palavra (Reabrir com motivo, da O39), e o nome em comentário vai à contagem
 - 07:20 medida NOME-EM-COMENTARIO-DE-CODIGO: repositório do código é privado; até 40 menções em produto e 95 em teste; fecha como obra própria
+- 07:24 colhido CENTRAL-DE-ACAO-LISTA-F5 c72/rodada_h/elos/r.rc (07:24 rc=0): montagem do c72 verde, 18 de 18 conferências
+- 07:24 DESPACHO ENTRADA-LOTE15-0101: leitura de dez linhas antigas de disputa, materialização e ponta -> Codex
+- 07:25 colhido CENTRAL-DE-ACAO-LISTA-F5 c72/rodada_h/suite/r.rc (07:25 rc=0): suíte inteira do c72 verde, 23.797 testes na pista3; bateria armada para depois das 09:20
