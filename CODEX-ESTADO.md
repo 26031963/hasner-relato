@@ -1,7 +1,52 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 19:20** · publicado em **01/01/2027 19:20** (UTC-3)
+> Ultima resposta processada: **01/01/2027 19:20** · publicado em **01/01/2027 19:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 19:20 · sessao cf42f5503e4a · AEJ-GERADOR · construtor · origem=Code
+
+RESUMO: verde | proximo: sessão executar RED, mutantes e suíte | onde: app/ponto/livro_marcacao.py:43
+
+Troca aplicada integralmente. Os três hashes dos arquivos resultantes coincidem com os do anexo `x_1_troca.patch`. Concordo com a troca. [nao verificado]
+
+### Decisões
+
+- **L-1.** Cada confirmação grava uma linha `nav_conf`. O pedido grava `navegador`. `app/ponto/livro_marcacao.py:43-48`.
+- **L-2.** A confirmação grava a hora do aparelho vazia. `app/ponto/livro_marcacao.py:33-47`.
+- **L-3.** Passe, relógio monotônico e reconhecimento do pedido removidos. As três chaves necessárias à batida foram preservadas. `app/ponto/views.py:343-352`.
+- **L-4.** Duração medida após sair da transação e descontada nas três portas. `app/ponto/livro_marcacao.py:38-40`, `app/ponto/services/triagem_batida.py:645`, `app/api/views.py:530`, `app/api/views_core.py:508`.
+- **L-5.** Janela de 14 horas removida. Confirmação sem batida ganha motivo próprio. `app/ponto/livro_marcacao.py:71-86`.
+- **L-6.** Prova das três portas inclui um segundo durante a gravação e outro ao terminar. `app/ponto/tests/test_livro_da_marcacao.py:225-250`.
+
+### Teto
+
+Medido por `git diff --numstat HEAD~1`, incluindo a migration.
+
+| Categoria | Total | Teto |
+|---|---:|---:|
+| Produto | 199 | 240 |
+| Teste | 370 | 370 | [nao verificado]
+
+### RED e mutantes
+
+Em `app/ponto/tests/test_livro_da_marcacao.py`:
+
+| Teste | RED esperado na BASE e mutante | [nao verificado]
+|---|---|
+| `test_RED_toda_confirmacao_ganha_linha`:206 | A BASE deixa a chave do passe e suprime a primeira linha de confirmação. Mutante que retorna antes de registrar uma confirmação. |
+| `test_RED_navegador_confirmacao_e_saida_com_pendencia`:194 | A BASE deixa de registrar uma das confirmações. Mutante que suprime a gravação de confirmação de entrada. |
+| `test_RED_contagem_hora_anterior_e_confirmacao_tardia`:328 | A BASE absorve o pedido pela janela de 14 horas e não classifica `confirmacao`. Mutantes que restauram essa janela ou retiram o motivo próprio. |
+| `test_RED_com_e_sem_o_livro`:242 | Mutante que mede a duração antes de sair da transação. A hora da batida deve divergir. |
+
+Execução e certificação dos RED e mutantes [nao verificado].
+
+### Passe e caminhos sem linha
+
+- Nenhum resto do passe encontrado no código. A verificação das sessões está prevista em `app/ponto/tests/test_livro_da_marcacao.py:222`. Sessões persistidas [nao verificado].
+- Nenhum desvio adicional encontrado no fluxo normal do formulário após o primeiro acesso. O livro é chamado antes da triagem. `app/ponto/views.py:265-284`.
+- **Ressalva herdada:** um POST comum com hora do aparelho idêntica a outra já gravada pode ter a inserção ignorada pela unicidade. `app/ponto/livro_marcacao.py:39`, `app/ponto/models.py:132-136`. Os formulários conferidos não produzem esse campo. `app/templates/ponto/triagem/apto.html:86-91`, `app/templates/ponto/triagem/turno_confirmar.html:8-13`. Ocorrência real [nao verificado].
+
+Diff restrito aos três arquivos autorizados, sintaxe Python conferida e `git diff --check` limpo. Entregue na cópia, sem commit. Suíte, banco e certificação aguardam a sessão. [nao verificado]
 
 ## 01/01 19:20 · sessao 40e98b006dd3 · GESTAO-HE-FORMA · construtor · origem=Code
 
@@ -736,95 +781,4 @@ Suíte, mutantes e banco [nao verificado]. [nao verificado]
 
 LEI-AKITA: origem=app/ponto/livro_marcacao.py:27, testemunha=passe e linha do livro, RED=app/ponto/tests/test_livro_da_marcacao.py:197, quem-mais-le=três portas e contagem do livro, juizes novos=0, padrao=Single Source of Truth.
 
-## 01/01 18:40 · sessao 1f52f6856ea7 · ENTRADA-LOTE55-0101 · leitura · origem=Code
-
-RESUMO: achado | proximo: nenhuma | onde: app/api/views.py:1585
-
-O arquivo x_1_linhas.md não estava na cópia. As 18 linhas fornecidas correspondem ao BACKLOG atual. Hash sem confirmação independente [nao verificado].
-
-**Regra de entrada.** Menos de 10 pessoas afetadas, sem dinheiro errado já exportado, encerra a obra independente. Motor, escala e vínculo exigem aval próprio. Teto das entradas encerradas ou estacionadas: zero voltas de construção. CLAUDE.md:123,194,263,270-283.
-
-### Leitura e consultas propostas
-
-**Base das consultas B.** Para `(m,a)` em `[(12,2026),(1,2027)]`, percorrer `Empresa.objects.all()`, obter `i,f=janela_fechamento(m,a,e)` e `C=Colaborador.objects.filter(empresa=e)`. Para cada conjunto S de pares distintos, contar `N(S)=(len({c for c,d in S}),len(S))`, pessoas e dias-pessoa. Nenhuma consulta foi executada. app/ponto/janelas.py:66, app/colaboradores/models.py:323.
-**Abreviações.** `P=PerguntaDisputa.objects.filter(colaborador__empresa=e,data_evento__range=(i,f))`; `DP=DiaPago.objects.filter(mes=m,ano=a,tipo='dia',versao='motor',colaborador__empresa=e)`; `D(c)` são os dias da janela retornados por `espelho_do_colab(c,hoje,i,f,agora=agora)`; fixar `agora=timezone.now()`. app/chamados/models.py:3038-3061, app/ponto/models.py:320-356, app/ponto/services/espelho.py:1293.
-As medidas históricas abaixo constam dos registros da cópia. Impacto efetivo nas competências 12/2026 e 01/2027 [nao medido]. Para instrumentos e corridas sem registro persistido, a consulta mede exposição quando possível.
-
-- **2292 — CASO-LITERAL-14.** Fechada e homologada. Em 27/11, 14 pessoas, 43 dias, 99 batidas, classes a/b/c/d com 3/1/25/14 dias. Col1036, 19/11, 18:04:22, batida 159844 retratada, quatro marcações, 440 minutos, TXT idêntico. Porta já existe. B: `N({(x.colaborador_id,x.data) for x in CelulaDia.objects.filter(colaborador__empresa=e,data__range=(i,f)) if sobras_da_ata(x.ata)})`. Classificação literal depende da prova humana. Cruza livro em app/ponto/views.py:3545. RELATO-ARQUIVO.md:56518-56523, ponto/services/retratar_humano.py:159, escala/services/leitor_celula.py:254.
-- **2295 — TIPO-ITEM1-DIMENSAO.** Fechada 18/12. Cota inferior, laço, reatribuição, RETURNS e mutantes tratados. A/B de pessoas e dias não aplicáveis ao instrumento. bin/leitores_de_chave.py:24-41, bin/tests/test_leitores_de_chave.sh:150,303,346.
-- **2296 — FIO-DUP.** C14 pousou 03/12 23:57. Guarda do pai na origem, recusa com trilha, cartório consulta juiz. Sombra de 17/11 registrou 15 chamados e 113 perguntas a menos. B: contar pares de `DisputaSupervisao.sem_veredito_entre(P,ignorar_tranca=True)` com destino ou chamado pai. RELATO.md:14159, chamados/models.py:754-787,2119-2150, ponto/services/cartorio.py:1876-1905.
-- **2297 — BUG31-PAI.** Pousado 04/12. Col331, chamado 16262, 30/08 19:06–19:07, três respostas invisíveis no caso antigo. Hoje pai vai ao O168; demais passam pelo BUG31. B: contar pares das perguntas devolvidas por `perguntas_que_seguram_csf(ch)` e `irmas_respondidas_sem_consumo(ch)`, nos respectivos universos. chamados/reconciliador.py:442-459, chamados/juizes.py:2315-2358, ponto/supra_juiz.py:785.
-- **2301 — LASTRO-FAIXA-SEM-DEFAULT.** Pousada 19/12. Tipo desconhecido recebe recusa nomeada. Cadastro pela porta existente. B: `TipoAusencia.objects.filter(ativo=True).exclude(codigo__in=_FAIXA_DE_TIPO).count()` e `N(set(recusas_de_faixa(CelulaDia.objects.filter(colaborador__empresa=e,data__range=(i,f)).values_list('colaborador_id','data'))))`. ponto/precedencia.py:50-109,309-333, ponto/models.py:583,613.
-- **2303.1 — RED v6 sem log.** Evidência da execução [nao verificado]. B inaplicável ao instrumento. BACKLOG.md:2303.
-- **2303.2 — Juiz selfie.** Foto ausente já tem juiz registrado, prazo PWA zero e APK 90 minutos. Cruza Pirâmide em core/juizes.py:1231-1234. B: contar pares das `Batida` com `canal='pwa',foto_batida__isnull=True` e `Q(foto='')|Q(foto__isnull=True)`, por `timestamp__date__range=(i,f)` e empresa. ponto/registro_batida.py:95-120, ponto/models.py:27-83,1077.
-- **2303.3 — Câmera após 3 segundos.** Stream tardio já é encerrado. B de duração da câmera impossível pelos campos persistidos. templates/ponto/bater_ponto_v2.html:268,335-339.
-- **2303.4 — Teto 1500 ms.** Literal permanece. Medição de duração [nao medido]. B impossível pelo modelo Batida. templates/ponto/bater_ponto_v2.html:319,339, ponto/models.py:27-83.
-- **2303.5 — abrirDB.** `onerror` rejeita. Existência do mutante específico [nao verificado]. B inaplicável. Arquivo comum ao escopo de aparência app/static/pwa.js:48-59.
-- **2303.6 — Rótulo do instante.** Pode divergir do registro guardado. Exemplo sintético, 01/01, hora corrigida 07:59, aviso 08:00; certo 07:59. B de exposição: batidas PWA com `timestamp_dispositivo__isnull=False`, excluindo `timestamp_gap_ms=0`; aplicar N sobre pessoa/data. Rótulo exibido não é persistido. templates/ponto/bater_ponto_v2.html:404-419, app/static/pwa.js:107-119.
-- **2303.7 — Apto.** Defeito permanece. Exemplo sintético, 01/01 às 08:00, câmera negada, um toque produz zero registros na fila; certo um. Em 01/01, BACKLOG registra zero aberturas da tela antiga em oito dias, 50 contas na nova. B igual à exposição PWA sem foto de 2303.2; toque perdido não chega ao banco. templates/ponto/triagem/apto.html:244-280, LEIS.md:173, BACKLOG.md:2743.
-- **2303.8 — Regex.** Guarda estreita permanece; existe selo de forma das duas telas. Dano [nao medido]. B inaplicável. app/scripts/check_a_lei_batida.py:14-25, ponto/tests/test_l030_forma_js.py:138-150.
-- **2303.9 — Pendências v5.** Conteúdo integral e dano [nao verificado]. BACKLOG.md:2303. O corte ESMERIL-NA-RUA, 29/12, soltou medida e contrato. A cura reduzida pousou 30/12; saldos ficaram aguardando palavra, sem prazo final. Pergunta: autoriza corrigir a hora exibida para a do registro guardado? CORTES.md:3796, BACKLOG.md:2838-2839. [nao verificado]
-- **2304 — C20-JUIZ-3.** Já faz atomicamente. Caso antigo col712, 03/09, 10:01–23:56, turno fechado com cobrança ainda viva. B: `N(set(EventoCelula.objects.filter(data__range=(i,f),processado_em__isnull=True,colaborador_id__in=C.values('pk')).values_list('colaborador_id','data')))`. Mede fila atual; perda histórica de evento não é recuperável. chamados/models.py:1157-1204, ponto/nucleo.py:40-97, chamados/reconciliador.py:246-289,1772-1792, escala/models.py:2157.
-- **2306.1 — Reapontamento.** Segundo ponto de atribuição existe, mas ambos persistem pela costura comum. B: `N({(p.colaborador_id,p.data_evento) for p in P if p.chamado_destino_id and pergunta_viva(p,agora=agora) and not resolvedora_valida(p.chamado_destino,p)[0]})`. Dano atual [nao medido]. chamados/models.py:3682, chamados/services/fio.py:1443-1492, chamados/juizes.py:963,2556.
-- **2306.2 — Reabrir.** Hoje atômico e relê sob trava. B de corrida passada impossível; a sonda de 2306.1 detecta costura inválida remanescente. chamados/models.py:1471-1473,1565-1572.
-- **2307.1 — Corrida.** Guarda e trava presentes. B residual: `N({(p.colaborador_id,p.data_evento) for p in P if pergunta_viva(p,agora=agora) and sum(pergunta_viva(q,agora=agora) for q in universo_da_linha(p))>1})`. chamados/models.py:697-729,789-809, chamados/services/fio.py:2796.
-- **2307.2 — Laço de migração.** Laço único, universo revisto sob trava. B residual igual a 2307.1; ordem histórica [nao verificado]. chamados/services/fio.py:2932-3055.
-- **2307.3 — Adoção S160.** Emissão e reatamento compartilham derivador. B: pares de `P` vivos, sem `chamado_destino_id`, com `_derivar_chamado_destino(p.disputa,p.motivo,p.data_evento)[0] is not None`. Mede candidatos retidos. chamados/services/disputa_emissao.py:171-259, chamados/reconciliador.py:2003-2028.
-- **2307.4 — Trava.** Ordem global presente. B residual igual a 2307.1; interleaving antigo [nao verificado]. chamados/models.py:3264-3367.
-- **2307.5 — Relógio.** Vigia captura instante único; falta opção `--agora`. B: `N({(c.pk,d) for c,d,_ in contador_fio_mudo(hoje=hoje,agora=agora,ini=i,fim=f,empresas=[e.pk])['alvos']})`. Cruza livro em chamados/management/commands/vigiar_fio_morto.py:160-206, disparar_perguntas_competencia.py:77-129.
-- **2308 — LEI-FIO-MUDO-B.** Absorvida por E4A-2, fechada 17/12. Corte vigente: 284 perguntas vivas em disputas fechadas podem ser validadas, sem reabrir ou enviar push. Em 06/11, alcance registrado do evento 0/494. B: pares de `P.filter(PerguntaDisputa.q_vivas(),disputa__fechada_em__isnull=False)` confirmados por `pergunta_viva`. BACKLOG.md:2644, CORTES.md:834, RELATO-ARQUIVO.md:47752, chamados/tests/test_fio_le_o_juiz.py:276-306.
-- **2310(i) — Porta HE.** No ar 23/11. Espelho oferece decisão pela porta da HE; Central já tem gestão por competência. B: `itens_sem_decisao(e,m,a,limite=e.limite_decisao_he_min,so_acima=True)` retorna `colab:data:minutos`; contar pares e somar minutos. Cruza livro em ponto/views.py:173-187, ponto/portas/he.py:187-247, ponto/services/gestao_he.py:410-465, BACKLOG.md:3089.
-- **2310(ii) — Três dias sem pendência.** Medidos 18/11: col741 15/11, 718 min; col944 02/11, 275 min; col899 01/11, 122 min. Horários [nao verificado]. B: pares de `D(c)` com célula existente julgada por `dia_sem_trabalho(cel)`, `minutos_realizados>0` e `not he_fora_da_janela`. L-097 ressalva feriados. RELATO-ARQUIVO.md:44906, chamados/juizes.py:529, LEIS.md:117.
-- **2311 — Saída de madrugada.** 13 dias registrados; sete com realizado zero por turno aberto, inclusive col130 30/10. B: pares de turnos de `turnos_do_colab(c,i,f,ate=agora)` com `cross_meianoite`, saída presente e `DP.filter(colaborador=c,data=t.data_turno,minutos_realizados=0).exists()`. Motor terminou sem pouso, casos foram à lista DP. Retomar motor antes do v3 exige palavra e !. BACKLOG.md:2589, RELATO-ARQUIVO.md:60181-60185, ponto/turnos.py:1993, CORTES.md:3695-3701,3750.
-- **2312 — DiaPago folga/feriado.** Medido 18/11, 54/54 somas coincidentes e zero dias com o campo como causa. B: pares de `D(c)` com folga ou feriado, realizado positivo e `DP.filter(colaborador=c,data=d['data'],minutos_realizados=0).exists()`. Conferir contra `soma_da_competencia`. RELATO-ARQUIVO.md:60192, ponto/services/dia_pago.py:401-421,621-640.
-- **2313 — Col741.** 15/11, vínculo terminado 30/10, espelho sem julgamento, folha 718 min. Hoje folha conserva trabalhado cru quando existe vínculo parcial na competência, e espelho lê pago lavrado. B: `N({(p.colaborador_id,p.data) for p in DP.filter(detalhe__o85_dia_sem_vinculo_min__gt=0) if vinculo_do_dia_carregado(p.colaborador_id,p.data) is None})`. Lista C14 existente. Dinheiro exportado errado [nao verificado]. escala/services/cadastro_realidade.py:771-800, ponto/services/fechamento.py:1027-1098, espelho.py:826-880.
-- **2313 — Corte.** VESPERA-1800 reteve pousos de folha até 19/11; prazo vencido. Novo corte de 29/12 congelou as peças restantes até outra palavra, levando fechamento ao pacote O280/v3. Pergunta: autoriza retomar a divergência estrutural do dia sem vínculo antes do v3? CORTES.md:964,3695,3701,3750.
-- **2317 — Declarada x lançada.** Tela mostra tipo e decisão. Falta autoridade para origem e número da disputa. B: `N({(c.pk,d['data']) for c in C for d in D(c) if d['ausencia'] is not None})`. Separar por `registrado_por_id` e `chamado_origem_id` mede candidatos, sem provar origem literal. Pergunta pendente: autoriza declarar a origem no produtor e apresentar o ID da disputa? Corte integral [nao verificado]. ponto/models.py:796-830, templates/ponto/espelho.html:206-210, RELATO-ARQUIVO.md:44996.
-- **2319 — Card feriado.** A opção (a), manter como estava, foi deliberada. B: executar `montar_semanas(D(c),hoje,colaborador=c,agora=agora)` e contar pares com `feriado` e `not tem_card` nos mesmos dias. Incidência [nao medido]. ponto/services/espelho.py:158-190, templates/ponto/espelho.html:181, RELATO-ARQUIVO.md:44981.
-- **2321 — Retratada um jeito.** Duas fatias pousadas em 14 e 17/12. Calendário, espelho, PDF e API mostram marcação retratada. Em 17/12, universo de 16 marcas, nove pessoas, sem dano monetário registrado. B: `N({(c.pk,d) for c in C for d,bs in retratadas_por_dia(c,i,f).items() if bs})`. Cruza aparência no calendário de colaboradores e livro/ESMERIL em API. BACKLOG.md:2321,3455, ponto/services/marcacao_exibida.py:4-27, app/api/views.py:1632-1644, relatorios/pdf_espelho.py:599-600.
-- **2322(1) — Duas consultas.** Risco permanece. Exemplo sintético, GET de 01/01 às 07:00, marca 1 retratada entre consultas pode aparecer duas vezes; certo uma. B de exposição igual a 2321. Interleaving real não é recuperável pelos modelos. app/api/views.py:1460-1485,1585,1633-1642.
-- **2322(2) — Futuro.** Risco permanece. Exemplo sintético, GET de 01/01 às 08:00, marca retratada de 02/01 às 07:00 aparece; certo zero até o dia. B: pares de `retratradas_por_dia` **pela função real `retratadas_por_dia(c,i,f)`**, com `d>hoje`, restringindo batidas aos `batida_alvo_id` de `RegularizacaoItemBatida.objects.filter(acao='corrigir',aplicada_em__isnull=False)`. Confirmar mudança de data na trilha `LogAuditoria` da ação `corrigir_batida`. chamados/models.py:5556-5588, core/models.py:349-371, app/api/views.py:1585-1645.
-
-**Cruzamentos e limites.** 2322 divide app/api/views.py com livro dos toques e ESMERIL-V2. AEJ aguarda nova palavra após dossiê; ESMERIL soltou somente sua leitura. Teto eventual de apresentação, uma volta, sujeito à autorização. Nenhum novo escritor, migration ou alteração monetária autorizado. Outros cruzamentos diretos com obras guardadas [nao verificado]. CORTES.md:3751,4966-4969.
-
-### Fecho
-
-| BACKLOG | Item | Saída | Motivo | Onde |
-|---|---|---|---|---|
-| 2292 | Caso literal | FECHAR | Homologado, retratação comprovada | BACKLOG.md:2292 |
-| 2295 | Dimensão | FECHAR | Instrumento encerrado | bin/leitores_de_chave.py:24 |
-| 2296 | Fio DUP | FECHAR | C14 pousou | RELATO.md:14159 | [nao verificado]
-| 2297 | BUG31 pai | JA FAZ | Pai delegado ao O168 | chamados/reconciliador.py:442 |
-| 2301 | Faixa | JA FAZ | Recusa nomeada vigente | ponto/precedencia.py:104 |
-| 2303 | RED v6 | FECHAR | Sem prova adicional | BACKLOG.md:2303 |
-| 2303 | Juiz selfie | JA FAZ | Juiz registrado | core/juizes.py:1234 |
-| 2303 | Stream tardio | JA FAZ | Câmera encerrada | bater_ponto_v2.html:336 |
-| 2303 | Teto 1500 | FECHAR | Dano sem medida | bater_ponto_v2.html:319 |
-| 2303 | abrirDB | FECHAR | Erro tratado | app/static/pwa.js:48 |
-| 2303 | Instante | ESPERA PALAVRA | Saldo guardado do PWA | BACKLOG.md:2839 |
-| 2303 | Apto | FECHAR | Zero uso da tela antiga | BACKLOG.md:2743 |
-| 2303 | Regex | FECHAR | Sem dano demonstrado | test_l030_forma_js.py:138 |
-| 2303 | V5 | FECHAR | Pendências sem prova disponível | BACKLOG.md:2303 |
-| 2304 | Outbox | JA FAZ | Evento transacional presente | ponto/nucleo.py:40 |
-| 2306 | 1 | FECHAR | Costura comum, dano sem medida | chamados/services/fio.py:1443 |
-| 2306 | 2 | JA FAZ | Reabertura atômica | chamados/models.py:1471 |
-| 2307 | 1 | JA FAZ | Releitura sob trava | chamados/models.py:789 |
-| 2307 | 2 | JA FAZ | Migração única | chamados/services/fio.py:2932 |
-| 2307 | 3 | FECHAR | S160 compartilhado | disputa_emissao.py:171 |
-| 2307 | 4 | JA FAZ | Ordem global de travas | chamados/models.py:3264 |
-| 2307 | 5 | FECHAR | Instante capturado uma vez | vigiar_fio_morto.py:160 |
-| 2308 | Lei B | FECHAR | Absorvida pela E4A-2 | BACKLOG.md:2644 |
-| 2310 | i | JA FAZ | Porta HE disponível | ponto/portas/he.py:187 |
-| 2310 | ii | FECHAR | Medição concluída | RELATO-ARQUIVO.md:44906 |
-| 2311 | Madrugada | LISTA AO DP | Destino determinado pelo corte | CORTES.md:3698 |
-| 2312 | DiaPago | FECHAR | Zero divergências atribuídas ao campo | RELATO-ARQUIVO.md:60192 |
-| 2313 | Col741 | LISTA AO DP | Cadastro sem vínculo, dano exportado sem prova | cadastro_realidade.py:771 |
-| 2317 | Ausência | ESPERA PALAVRA | Pergunta de desenho pendente | RELATO-ARQUIVO.md:44996 |
-| 2319 | Feriado | JA FAZ | Opção vigente respeitada | RELATO-ARQUIVO.md:44981 |
-| 2321 | Retratada | JA FAZ | Quatro leitores atendidos | marcacao_exibida.py:4 |
-| 2322 | 1 | FECHAR | Corrida possível sem caso comprovado | app/api/views.py:1585 |
-| 2322 | 2 | FECHAR | Exposição futura sem caso comprovado | app/api/views.py:1632 |
-
-**Nenhuma obra independente abre.** Não há pedido de construtor habilitado nesta entrada. CLAUDE.md:263-283.
-
-_3114 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3115 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
