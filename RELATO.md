@@ -32540,3 +32540,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:45 DESPACHO O280: LACO e contrato da volta 2 da fatia 10 -> Codex leitura (laco_f10)
 - 01:45 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: leitura da volta da peça 4 -> Codex verificador (verif_eq2)
 - 01:52 DESPACHO HAIKU-OPERADOR-FAZ: as regras da pessoa, do dia e do horário, volta 1 -> Codex construtor (construtor_r1), com o acerto da junção que o censo das exceções pegou
+- 01:54 colhido HAIKU-OPERADOR-FAZ r_j1/r.rc (01:54 rc=1): junção com os seis defeitos pegos e os vizinhos verdes; cai um teste só, o censo das exceções, no acerto em construtor_r1

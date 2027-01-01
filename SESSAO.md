@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 01/01/2027 01:52:27.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (29.5 MB). Acoes na janela: **740**.
+**Medido em 01/01/2027 01:57:14.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (29.5 MB). Acoes na janela: **742**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 01:54:53 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +% ...` |
+| 01:54:51 | Bash |  | `cd /home/ronald/saas-hasner; O=logs/CENTRAL-DE-ACAO-LISTA-F5; cut -c1-150 logs/HAIKU-OPERADOR-FAZ/r_j1/*.v \| grep -v "certo=sim"; printf '%s\n' "colhido HAIKU-OPERADOR-FAZ r_j1/r.rc ($(date -r logs/HAIKU-OPERADOR-FAZ/r_j1/r.rc +%H:%M) rc=1): junção com os seis defeitos pegos e os vizinhos verdes; cai um teste só, o censo das exceções, no acerto em construtor_r1" \| python3 $O/ferramentas_3112/dl. ...` |
 | 01:52:17 | Bash |  | `cd /home/ronald/saas-hasner; H=logs/HAIKU-OPERADOR-FAZ; D=$H/construtor_r1; python3 - $D/brief.modelo <<'Y' import sys,pathlib p=pathlib.Path(sys.argv[1]); s=p.read_text(encoding='utf-8'); a="decisoes:\n"; assert s.count(a)==1 s=s.replace(a,a+"- R-0. ACERTO DA JUNÇÃO, primeiro, e fora do teto (conte à parte): os dois `return _com_buscas(JsonResponse(...), buscas)` de dentro do `except` de `ia_perg ...` |
 | 01:52:06 | Bash |  | `cd /home/ronald/saas-hasner; sed -n 59,72p logs/HAIKU-OPERADOR-FAZ/r_j1/cura_ia.log \| cut -c1-400; W=$(cat logs/HAIKU-OPERADOR-FAZ/construtor_j1/wt.txt); sed -n 20,135p $W/app/core/tests/test_contract_excecoes_engolidas.py \| cut -c1-200; cut -c1-200 logs/HAIKU-OPERADOR-FAZ/r_j1/cura_novo.v 2>/dev/null; git log --oneline -3 450bfc0e95 -- app/core/tests/test_contract_excecoes_engolidas.py` |
 | 01:52:00 | Bash |  | `cd /home/ronald/saas-hasner; grep -an "test_o_passivo_nao_esta_podre" -A 25 logs/HAIKU-OPERADOR-FAZ/r_j1/cura_ia.log \| cut -c1-300 \| head -40; W=$(cat logs/HAIKU-OPERADOR-FAZ/construtor_j1/wt.txt); grep -rn "def test_o_passivo_nao_esta_podre" $W/app \| head; cut -c1-120 logs/CENTRAL-DE-ACAO-LISTA-F5/r_eq4/*.v \| grep "p2rc=0" \| awk '{print $1}' \| tr '\n' ' '; ls logs/CENTRAL-DE-ACAO-LISTA-F5/r ...` |
