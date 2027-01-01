@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 01/01/2027 00:21:15.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (22.1 MB). Acoes na janela: **587**.
+**Medido em 01/01/2027 00:25:30.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (22.1 MB). Acoes na janela: **589**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 00:22:11 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +% ...` |
+| 00:21:28 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/O280/construtor_f10a; mkdir -p $D; git rev-parse 450bfc0e95 > $D/base.txt; cp logs/O280/bloco_3/estudo_10/r.md $D/x_1_estudo.md; cp logs/O280/bloco_3/confere_8_10/r.md $D/x_2_conferencia.md; cp logs/O280/bloco_3/sem_a_8/r.md $D/x_3_contrato.md; cp logs/avais/V3-TERCEIRO-BLOCO-3112-1950/x_1_aval.txt $D/x_4_aval.txt cat > $D/brief.modelo <<'E' PAPEL: construir # M ...` |
 | 00:20:49 | Bash |  | `cd /home/ronald/saas-hasner; grep -n "10" logs/O280/bloco_3/confere_8_10/r.md \| cut -c1-420 \| head -60; echo ======; sed -n 1,400p logs/O280/bloco_3/estudo_10/r.md \| grep -nE "^#\|B0?[0-9]+ \|^\\| B" \| cut -c1-330 \| head -70` |
 | 00:20:25 | Bash |  | `cd /home/ronald/saas-hasner; cat logs/O280/bloco_3/sem_a_8/r.md; grep -c . logs/CENTRAL-DE-ACAO-LISTA-F5/construtor_supervisor3/codex.out; cat logs/CENTRAL-DE-ACAO-LISTA-F5/construtor_supervisor3/codex.out \| tail -4 \| cut -c1-200; pgrep -af "codex_pergunta.sh" \| grep -v pgrep \| awk '{print $1}' \| wc -l; pgrep -af "bash bin/codex_pergunta.sh" \| grep -oE "logs/[A-Z0-9-]+/[^ ]*r\.md" \| sort -u` |
 | 00:18:09 | Bash |  | `cd /home/ronald/saas-hasner; Q=logs/CENTRAL-DE-ACAO-LISTA-F5/c71; setsid -f nohup bash $Q/rodada_ensaio/elos/lanca.sh > $Q/rodada_ensaio/elos/setsid.out 2>&1 </dev/null M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colhe ...` |
