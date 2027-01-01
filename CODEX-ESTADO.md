@@ -1,7 +1,391 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 04:04** · publicado em **01/01/2027 04:04** (UTC-3)
+> Ultima resposta processada: **01/01/2027 04:05** · publicado em **01/01/2027 04:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 04:05 · sessao aa9518b00c64 · - · - · origem=Ronald (tmux)
+
+Regras 23–25, 36–49 e 60–64 conferidas e enviadas ao agente principal, incluindo o corte vigente da regra 62, a incompatibilidade entre os patches guardados e a medida da fatia 9 registrada em `app/docs/RELATO.md:32363`. Nenhum arquivo alterado.
+
+## 01/01 04:05 · sessao 9df4a1079880 · - · - · origem=Ronald (tmux)
+
+- **Item (4):** 54 pessoas, 117 semanas, 10.756 minutos legais fora da 12x36. Destes, 130 autorizados, 3.552 negados e 7.075 sem decisão. Ficaram 1.011 semanas sem medida. A soma dos subtotais excede o total publicado em um minuto, cuja causa está [nao verificado]. `app/docs/RELATO.md:32363`.
+- **Fatia 8:** 269/275 linhas de produto e 258/258 de teste, dois bloqueios (`x_4_leitura_da_8.md`, seção 6). Teto inicial 222/190 (`app/docs/BACKLOG.md:1785`).
+- **Fatia 10:** 200/200 e 189/189, dois bloqueios (`x_5_leitura_da_10.md`, seção 5). Teto inicial 174/165 (`app/docs/CORTES.md:5003`).
+- **Fatia 9:** nenhuma construção, conforme dado fornecido. Tetos 175/124 e 75/66. Banco de horas excluído (`app/docs/CORTES.md:5003`).
+- **Fatias 11 e 12:** dependências do mapa §6.1 impedem concluir a 11 com 8, 9 e 10 guardadas ou ausentes. A 12 depende da 11. O aval ainda proíbe abri-las (`app/docs/CORTES.md:5005-5010`).
+
+Regras 50–57 e 59 são **NÃO FAZ** nos três momentos. Regra 58 permanece **FAZ** pela lavratura compartilhada, cuja transferência independente depende da fatia 11 (`app/ponto/services/fechamento.py:1046-1098,1474,1540`). Fontes específicas das outras regras foram remetidas ao agente principal.
+
+I17 está fechado pela substituição expressa do teto de 20 pela régua sindical ou 5/10 legais (`app/docs/CORTES.md:4637-4638`). O304 e O300 estão fechados na rota nova pelas fatias 5 e 4. Os dois defeitos específicos de recorte noturno foram tratados pela fatia 7 (`app/ponto/calculador/noturno.py:25-35,88-105`). Os demais detalhes e ressalvas dos abertos foram enviados ao agente principal.
+
+Os dois patches compartilham bases e possuem interfaces incompatíveis na chamada de `noturno_dos_julgados`. Sua composição efetiva permanece [nao verificado].
+
+## 01/01 04:04 · sessao d371921c1001 · PILULA-UMA-MEDIDA · leitura · origem=Code
+
+RESUMO: cabe em 110 linhas, com um cuidado obrigatório na troca ficha–GPS | proximo: brief da peca 2 | onde: app/templates/core/_drawer_generico.html:13-58
+
+## 1. O que muda, de a) a e)
+
+Executei os nove comandos solicitados. `x_1_aval.txt` não existe na cópia e os dois `git grep` falharam pela ausência de `.git`. Usei o aval registrado em `app/docs/CORTES.md:5016-5047` e completei as buscas com `rg -n` e `sed -n`.
+
+O censo de `style=` confirmou **72 ocorrências** em `app/templates/colaboradores/partials/painel_colaborador.html:2-224`.
+
+### a) Moldura
+
+Hoje, a gaveta genérica tem 16 px de preenchimento no corpo. A presença do painel de ausência ativa três regras de exceção. [Template:4-9](app/templates/core/_drawer_generico.html#L4) e `app/static/css/hasner-ponto.css:413-419`.
+
+Proposta para os três seletores da moldura:
+
+```css
+:has(> #drawer-geral-corpo > [data-aus-painel])
+```
+
+Passa a:
+
+```css
+:has(> #drawer-geral-corpo > :is([data-aus-painel],[data-colab-painel]))
+```
+
+O `abrirDrawer` decide pelo endereço, escreve o título e atribui a marca ao conteúdo vigente. A mesma regra entrega os cantos de 12 px e retira o preenchimento externo. Detalhamento na seção 2.
+
+O orçamento inclui uma regra restrita à ficha para preservar a leitura do nome longo, aproveitando a regra da ausência, e cinco linhas de proteção da rolagem em janela pequena. `app/static/css/hasner-ponto.css:423-425,557`; `app/templates/colaboradores/partials/_cabecalho_drawer.html:25-27`.
+
+**Entram 16 linhas propostas.**
+
+| Arquivo | Linhas |
+|---|---:|
+| `app/templates/core/_drawer_generico.html` | 5 |
+| `app/static/css/hasner-ponto.css` | 10 |
+| `app/static/js/geo-colab-map.js` | 1 |
+
+Se Ronald tiver devolvido a nova forma da ausência, esta letra inteira aguarda. A decisão posterior ao pouso está [nao verificado]. `app/docs/CORTES.md:5029`.
+
+### b) Botões no alto
+
+Hoje:
+
+- O bloco de ações está dentro de `#aba-dados`, depois dos dados.
+- São três colunas, com ícone acima da palavra, letra 10 e efeitos escritos individualmente.
+- Reativar tem letra 11.
+
+`app/templates/colaboradores/partials/painel_colaborador.html:145-179`.
+
+Novo lugar:
+
+```django
+{% include 'colaboradores/partials/_cabecalho_drawer.html' ... %}
+<div ...>
+  <div class="colab-acoes">
+    {# Perfil, Editar, Vincular, Reativar condicional #}
+  </div>
+  {% if retrato_linha %}{% include 'folha/_retrato_o_que_fazer.html' %}{% endif %}
+  <!-- Abas -->
+```
+
+A chamada atual de cada ação permanece. Por exemplo, Perfil:
+
+```django
+<a href="javascript:void(0)"
+   onclick="irComRetorno('{% url 'colaboradores:detalhe' colab.pk %}')"
+   class="hx-btn">
+```
+
+Para a conta, as três propriedades do link acima podem ocupar a mesma linha, como o início do link atual. O desenho reaproveita `.hx-btn`, que já entrega alinhamento horizontal, espaçamento, borda, sombra e hover. A regra local ajusta a letra de 12,5 para os 12 px pedidos, usando `--hx-fs-sm`. `app/static/css/hasner-ponto.css:14,352-377`.
+
+**Entram 13 linhas propostas**, sendo 10 no painel e 3 no CSS. A movimentação das linhas idênticas dos botões tem custo zero. Saem os seis atributos `style=` do bloco e os nove manipuladores de mouse usados exclusivamente no desenho dos três links. `app/templates/colaboradores/partials/painel_colaborador.html:146-175`.
+
+### c) Um quadro branco
+
+Hoje:
+
+| Campo | Trecho |
+|---|---|
+| Empresa | Fundo cinza, rótulo acima do valor, linhas 53-56 |
+| Posto | Fundo amarelo, faixa esquerda, linhas 57-65 |
+| Praça | Fundo azul, faixa esquerda, linhas 66-69 |
+| Escala | Fundo verde, faixa esquerda, linhas 70-78 | [nao verificado]
+| Admissão e Situação | Duas caixas cinza lado a lado, linhas 79-93 |
+| Status APP | Fundo azul e faixa esquerda, linhas 98-142 |
+
+Fonte de todas as linhas da tabela: `app/templates/colaboradores/partials/painel_colaborador.html`.
+
+Novo padrão de marcação, aplicado aos sete campos: [nao verificado]
+
+```django
+<div class="colab-dados">
+  <div class="colab-linha">
+    <span>Empresa</span>
+    <span>{{ colab.empresa }}</span>
+  </div>
+  <div class="colab-linha">
+    <span>Posto</span>
+    <div>
+      {# Condições e valores atuais de posto e revisar #}
+    </div>
+  </div>
+  ...
+</div>
+```
+
+O Status APP conserva as suas quatro informações internas. A senha inicial permanece depois de Situação e antes de Status APP. As condições Django e a ordem atual são preservadas. `app/templates/colaboradores/partials/painel_colaborador.html:59-137`.
+
+O CSS precisa de um quadro, uma regra de linha rótulo–valor, tratamento de valor longo, rolagem, cinco cores específicas e ajustes para Status APP. Há espaço para 17 linhas de regras. As classes existentes `.hx-pilula-pequena`, `.badge-ok` e `.badge-warn` poupam a repetição de medidas e de algumas cores. `app/static/css/hasner-ponto.css:514-530`.
+
+**Entram 66 linhas propostas**, 49 no painel e 17 no CSS.
+
+### d) Símbolos
+
+| Hoje | Novo | Onde |
+|---|---|---|
+| `⚠` | `#icon-warning` | Painel:95 |
+| `✓` do Login | `#icon-check` | Painel:107 |
+| `✓` de Onboarding | `#icon-check` | Painel:117 |
+| `✓` de PWA/App | `#icon-check` | Painel:127 |
+
+`app/templates/colaboradores/partials/painel_colaborador.html:95-127`; símbolos em `app/templates/includes/icons.html:3-7,210-212`.
+
+Exemplo:
+
+```html
+<svg width="12" height="12" aria-hidden="true"><title>Concluído</title><use href="#icon-check"/></svg>
+```
+
+**Entram 4 linhas propostas**, incluindo as linhas que já recebem a classe da marca. A cor é herdada por `currentColor`. `app/docs/LEIS-UI.md:121-139`.
+
+### e) Partes preservadas
+
+Zero linhas de produto para o cabeçalho comum, o bloco O que fazer e o conteúdo das três outras abas.
+
+`app/templates/colaboradores/partials/_cabecalho_drawer.html:17-50`; `app/templates/colaboradores/partials/painel_colaborador.html:26,181-225`.
+
+### Conta do produto
+
+| Letra | Painel | Drawer | CSS | GPS | Total |
+|---|---:|---:|---:|---:|---:|
+| a | 0 | 5 | 10 | 1 | 16 |
+| b | 10 | 0 | 3 | 0 | 13 |
+| c | 49 | 0 | 17 | 0 | 66 |
+| d | 4 | 0 | 0 | 0 | 4 |
+| e | 0 | 0 | 0 | 0 | 0 |
+| **Total** | **63** | **5** | **30** | **1** | **99** |
+
+Margem de 11 linhas sobre o teto. É uma conta de proposta, com linhas alteradas debitadas como novas e linhas movidas idênticas excluídas. Diff construído e medido [nao verificado]. Base do orçamento em `app/templates/colaboradores/partials/painel_colaborador.html:2-179` e `app/static/css/hasner-ponto.css:352-430,514-530`.
+
+**Saem 52 dos 72 estilos escritos à mão.** São 46 no conteúdo de Dados e seis nas ações. Restam 20 ocorrências no painel. `app/templates/colaboradores/partials/painel_colaborador.html:51-179`.
+
+## 2. A moldura num lugar só
+
+A rota da ficha é `/colaboradores/<int:cid>/painel/`. `app/config/urls.py:28`; `app/colaboradores/urls.py:58`.
+
+### Classificação proposta
+
+Dentro de `abrirDrawer`, substituir a atribuição da linha 15 por:
+
+```javascript
+var ficha = /^\/colaboradores\/\d+\/painel\/(?:[?#]|$)/.test(url || '');
+window.aberturaDrawerComMoldura = ficha || /\/ponto\/ausencias\/\d+\/painel\/(?:[?#]|$)/.test(url || '');
+```
+
+Na linha 20:
+
+```javascript
+document.getElementById('drawer-geral-titulo').textContent =
+  ficha ? 'Colaborador' : titulo || 'Detalhe';
+```
+
+Na construção efetiva, manter essa atribuição em uma linha, como hoje. Após obter `corpo`, retirar a marca de ficha anterior. Após a guarda de abertura aposentada e a inserção do HTML, adicionar:
+
+```javascript
+if (ficha && corpo.firstElementChild) corpo.firstElementChild.setAttribute('data-colab-painel', '');
+```
+
+Isso dá cinco linhas de alteração no JavaScript genérico, contando a retirada da marca anterior. O marcador pertence ao filho do corpo, como no modelo da ausência. Desaparece na substituição do conteúdo. `app/templates/core/_drawer_generico.html:13-42`.
+
+A expressão reconhece os endereços relativos usados por todas as portas identificadas, incluindo query de competência ou retorno. Também exclui `/colaboradores/vincular/<cid>/painel/` e `/colaboradores/postos/<pid>/painel/`. `app/colaboradores/urls.py:22,50,58`.
+
+### Todas as portas identificadas
+
+| Origem | Endereço | Título que passa hoje | Passa por `abrirDrawer` |
+|---|---|---|---|
+| Lista | `/colaboradores/<cid>/painel/` + eventual envelope de retorno | Nome | Sim, via `abrirPainelColab` |
+| Postos | Mesmo | Nome do botão `data-nome` | Sim, via helper |
+| Gestão de campo, pelo Posto | Mesmo | Nome | Sim, via helper |
+| Folha, Retrato | Mesmo + `?mes=&ano=` | Nome | Sim, direto |
+| Folha, Raio-X do Retrato | Mesmo + `?mes=&ano=` | Nome | Sim, direto |
+| Folha, Gestão, lista | Mesmo + `?mes=&ano=` e eventual `&app=1` | Nome | Sim, direto |
+| Folha, Gestão, colunas | Mesmo + competência e eventual `&app=1` | Nome | Sim, direto |
+| Benefícios, duas lentes | `/colaboradores/<cid>/painel/` | `Colaborador — nome` | Sim, direto |
+
+Referências:
+
+- `app/templates/colaboradores/partials/_lista_tabela.html:16-21`.
+- `app/templates/colaboradores/partials/painel_posto.html:61`; `app/templates/core/painel_campo.html:23`.
+- `app/templates/folha/_retrato_lista.html:60-62`.
+- `app/templates/folha/_retrato_raiox.html:68-71`.
+- `app/templates/folha/_gestao_lista.html:36`; `app/templates/folha/_gestao_colunas.html:18`.
+- `app/templates/colaboradores/beneficios_lista.html:84-86`; `app/templates/colaboradores/_tabela_beneficios.html:24,37`.
+- `app/templates/core/_drawer_generico.html:4,125-144`.
+
+Há também um ramo legado do helper, condicionado à existência de `#col-painel`, que faz `fetch` diretamente. Não encontrei hospedeiro ativo correspondente. `app/templates/core/_drawer_generico.html:135-143`; `app/docs/BACKLOG.md:3115`.
+
+### O que acontece com a peça 1
+
+O `data-nome` continua disponível na linha. Seu uso para definir o título perde efeito nesta ficha, porque a decisão final passa a ser de `abrirDrawer`. Preservar a chamada e o atributo evita desfazer parte da peça 1 desnecessariamente. `app/templates/colaboradores/partials/_lista_tabela.html:16-21`; `app/templates/core/_drawer_generico.html:134,144`.
+
+O teste que cobra o nome no título é `app/colaboradores/tests/test_lista_no_modelo.py:26`. A expectativa vira `Colaborador`. As linhas 24-25 continuam cobrando nome escapado, nome no corpo e identidade da pessoa.
+
+## 3. A gaveta seguinte na mesma página
+
+**GPS é o caso especial.** A troca comum já possui proteção contra respostas atrasadas. O GPS escreve diretamente no DOM. `app/templates/core/_drawer_generico.html:14-18,28-36,49-58`; `app/static/js/geo-colab-map.js:33-51`.
+
+| Sequência | Resultado exigido |
+|---|---|
+| Ficha → GPS | Título GPS, 600 px, 16 px de preenchimento, cantos anteriores |
+| Ficha → Ausência | Título Ausência e moldura própria da ausência |
+| Ficha → Conversa | Título recebido da conversa e moldura anterior |
+| Ficha → Raio-X | Título Raio-X e moldura anterior |
+| Qualquer dessas → Ficha | Título Colaborador e moldura nova |
+
+Esses destinos usam `app/static/js/geo-colab-map.js:33-51`, `app/templates/ponto/ausencias.html:206`, `app/templates/folha/_retrato_o_que_fazer.html:78` e `app/templates/folha/_retrato_barra.html:75`.
+
+A marca no primeiro filho permite recuperar a moldura automaticamente quando o corpo recebe outro HTML. Fechar também desativa a condição CSS pelo backdrop. `app/static/css/hasner-ponto.css:413-419`; `app/templates/core/_drawer_generico.html:96-102`.
+
+**Defeito já identificável hoje:** uma resposta tardia da ficha pode cobrir o GPS, porque este só invalida a abertura pendente de uma ausência.
+
+A linha atual:
+
+```javascript
+if (window.aberturaDrawerDeAusencia) numeroAberturaDrawer++;
+```
+
+Passa a:
+
+```javascript
+if (window.aberturaDrawerComMoldura) numeroAberturaDrawer++;
+```
+
+`app/static/js/geo-colab-map.js:35`.
+
+O mecanismo de contagem continua o mesmo. A proteção passa a acompanhar as duas gavetas com moldura especial. Na ordem contrária, a ficha chega pelo `abrirDrawer` e substitui o conteúdo GPS. `app/templates/core/_drawer_generico.html:14-36`.
+
+Há outros escritores diretos do corpo em páginas de Chamados. A busca não identificou uma porta real desta ficha nessas páginas. Registrar para a fila. `app/templates/chamados/fio_colaborador.html:307-318`; `app/templates/chamados/painel_gestao.html:463-469,548-559`; `app/templates/chamados/partials/_meus_arquivados.html:57-63`.
+
+## 4. Os botões
+
+| Botão | Endereço e método hoje | Confirmação | Volta | Direito no servidor |
+|---|---|---|---|---|
+| Perfil | GET `/colaboradores/<cid>/detalhe/` | Nenhuma | `irComRetorno` | `ver_cadastro` |
+| Editar | GET `/colaboradores/<cid>/editar/`, formulário de destino aceita POST | Nenhuma para abrir | `irComRetorno` | `editar_cadastro` |
+| Vincular | GET `/colaboradores/vincular/?q=<nome urlencode>` | Nenhuma para abrir | `irComRetorno` | `editar_cadastro` |
+| Reativar | POST `/colaboradores/<cid>/reativar/` com CSRF | Confirmação existente | Redirecionamento para Editar | `editar_cadastro` |
+
+Fontes: `app/templates/colaboradores/partials/painel_colaborador.html:147-177`; `app/colaboradores/urls.py:19,33,60,63`; `app/colaboradores/views.py:93-97,557-568,1503-1508,1706-1726`.
+
+Os três primeiros continuam acrescentando `next` com o caminho e a query da página de origem. `app/templates/core/_drawer_generico.html:119-123`.
+
+Reativar conserva literalmente:
+
+> Reativar {{ colab.nome }}? Volta ao posto/empresa anteriores; a escala precisa ser revinculada.
+
+O `hxConfirmSubmit` só envia o formulário depois da confirmação. Reativar conserva a proteção da conta e a condição `colab|esta_desligado`. `app/templates/core/_dialogo.html:237-255`; `app/templates/colaboradores/partials/painel_colaborador.html:163-169`; `app/colaboradores/views.py:1706-1726`.
+
+A nova ordem visual é Perfil, Editar, Vincular, Reativar quando aplicável. Os símbolos podem ser reutilizados do sprite da casa:
+
+- Perfil, `icon-user`.
+- Editar, `icon-edit`.
+- Vincular, `icon-pin`.
+- Reativar, `icon-refresh`.
+
+`app/templates/includes/icons.html:24,42,166,176`.
+
+Os quatro botões ficam fora de `#aba-dados` e dos outros três corpos. O trocador de abas atua exclusivamente nos IDs dos corpos e dos botões de aba. O que fazer fica imediatamente abaixo das ações e acima das abas. `app/templates/core/_drawer_generico.html:154-178`; `app/templates/colaboradores/partials/painel_colaborador.html:9-45`.
+
+**Achado preexistente:** Editar, Vincular e Reativar são renderizados sem a guarda visual de `editar_cadastro`, embora o servidor aplique o direito. Isso merece registro à luz da L4. A intervenção autorizada preserva as condições e os direitos atuais. `app/docs/LEIS-UI.md:39-54`; `app/templates/colaboradores/partials/painel_colaborador.html:155-177`; `app/docs/CORTES.md:5034-5042`.
+
+## 5. As marcas
+
+Cores de fundo e texto a preservar:
+
+| Marca | Fundo | Texto | Fonte da condição |
+|---|---|---|---|
+| revisar | `#fce7f3` | `#9d174d` | `colab.posto.revisar` |
+| A definir, posto | `#fef3c7` | `#92400e` | Sem posto |
+| A definir, escala | `#fef3c7` | `#92400e` | Sem escala ativa |
+| Ativo | `#dcfce7` | `#166534` | `situacao_exibida` |
+| Afastado | `#fef3c7` | `#92400e` | `situacao_exibida` |
+| Férias | `#dbeafe` | `#1d4ed8` | `situacao_exibida` |
+| Desligado | `#fee2e2` | `#991b1b` | `situacao_exibida` |
+| Senha inicial | `#fef9c3` | `#854d0e` | `deve_trocar_senha` |
+| Login existente | `#dcfce7` | `#166534` | `colab_user` |
+| Sem login | `#fee2e2` | `#991b1b` | Ausência de `colab_user` |
+| Onboarding concluído | `#dcfce7` | `#166534` | `onboarding_completo` |
+| Onboarding pendente | `#fef3c7` | `#92400e` | Mesmo campo |
+| PWA instalado | `#dcfce7` | `#166534` | `push_sub` | [nao verificado]
+| PWA não instalado | `#fee2e2` | `#991b1b` | Ausência de `push_sub` | [nao verificado]
+| Último acesso | Branco | `#0078d4` | `colab_user.last_login` |
+
+Fonte: `app/templates/colaboradores/partials/painel_colaborador.html:61-137`. O último acesso perde o fundo azul de sua caixa externa, conforme item c.
+
+Quatro verdes aceitam `.badge-ok` e a senha aceita `.badge-warn`. Os vermelhos atuais precisam preservar `#991b1b`, pois `.badge-danger` usa `#b91c1c`. A marca amarela A definir também tem outra combinação de cores diferente da `.badge-warn`. `app/static/css/hasner-ponto.css:518-530`.
+
+O rosa de revisar fica. A ordem para torná-lo amarelo valeu para a marca da lista, na peça 1. `app/docs/CORTES.md:5025,5031`.
+
+**Marcas que ficam intocadas:**
+
+- Situação no cabeçalho comum, com as próprias cores verde, amarela ou cinza. `app/templates/colaboradores/partials/_cabecalho_drawer.html:43`.
+- As marcas de `rotulo_escala`, incluindo ciclo azul, pausa amarela, intervalo roxo e os demais rótulos do filtro. `app/templates/colaboradores/partials/painel_colaborador.html:73`; `app/core/templatetags/hasner_filters.py:123-195`.
+- Contador da aba Mensagens e a marca de pendência do bloco No app dele agora. `app/templates/colaboradores/partials/painel_colaborador.html:40,195-196`.
+- As marcas do bloco O que fazer. `app/docs/CORTES.md:5033`.
+
+**Achado preexistente:** a view da ficha não entrega explicitamente `colab_user` e `push_sub` em seu contexto. O template tem os dois ramos. Preservá-los e renderizá-los em teste com contexto explícito, sem adicionar consultas nesta peça. O resultado servido em produção está [nao verificado]. `app/colaboradores/views.py:1232-1253`.
+
+## 6. As provas
+
+### Cobranças existentes que mudam
+
+| Teste | Linha | Alteração | [nao verificado]
+|---|---:|---|
+| `app/colaboradores/tests/test_lista_no_modelo.py` | 26 | Título Colaborador, preservando abertura única |
+| `app/ponto/tests/test_smoke_gaveta_ausencia.py` | 107 | Título novo da ficha |
+| Mesmo teste | 108 | A ficha agora recebe a moldura nova | [nao verificado]
+| `app/core/tests/test_smoke_drawer_resposta_atrasada.py` | 167 | `tituloB` passa a Colaborador |
+| `app/folha/tests/test_smoke_gestao_folha.py` | 481 | Título novo |
+| Mesmo teste | 888 | Título esperado no resultado | [nao verificado]
+
+Preservar as cobranças de identidade do colaborador em `app/colaboradores/tests/test_lista_no_modelo.py:24-25` e `app/core/tests/test_smoke_drawer_resposta_atrasada.py:168`.
+
+A cobrança da aparência anterior do GPS permanece em `app/ponto/tests/test_smoke_gaveta_ausencia.py:98-99`.
+
+### Outros leitores a manter verdes
+
+| Leitor | Conferência |
+|---|---|
+| `app/colaboradores/tests/test_retrato_no_drawer.py:169-201,273-318` | Presença condicional do bloco Folha, duas cascas e bloco fora das abas |
+| `app/colaboradores/tests/test_ui_painel_mostra_o_app.py:60-72,124-139` | Conteúdo de Mensagens, rota e chamada do helper |
+| `app/colaboradores/tests/test_ui_painel_mostra_o_app_orm.py:194-209` | Drawer e URL nas duas cascas |
+| `app/colaboradores/tests/test_selo_situacao_e_lampada.py:124-130` | Situação proveniente do juiz |
+| `app/colaboradores/tests/test_volta_calendario_drawer.py:22-76` | Reabertura do Espelho e três argumentos do helper |
+| `app/core/tests/test_selo_volta_ao_contexto.py:632-636` | Envelope do calendário |
+| `app/chamados/tests/test_e3_r3_c14_sem_banco.py:75-86` | IDs e hospedeiro do calendário |
+| `app/ponto/tests/test_drawer_ausencia_no_molde.py:79-113,194-204` | Cabeçalho comum, abas e guarda de classes da ausência |
+| `app/holerite/tests/test_selo_previa_lote.py:43-51,109-117` | Processamento HTMX após inserir o conteúdo |
+| `app/core/tests/test_smoke_gaveta_do_posto.py:318-330` | Troca de Posto para a ficha durante consulta pendente |
+| `app/core/tests/test_pilula_uma_medida.py:61-66` | Regra comum das medidas das pílulas |
+
+A preservação desses leitores é uma obrigação de construção. Execução verde [nao verificado]. [nao verificado]
+
+### Prova nova proposta
+
+Arquivo `app/colaboradores/tests/test_ficha_no_modelo.py` [nao verificado].
+
+Reaproveitar **`chamados.tests.test_resolver.Cena`**, o relógio e a preparação dos 60 colaboradores da peça 1. Usar `NavegadorComPortas`, `sonda_resolver` e os gestos reais de mouse e teclado por CDP. `app/chamados/tests/test_resolver.py:35-64`; `app/colaboradores/tests/test_lista_no_modelo.py:7-26,60-87`.
+
+| Bloco da prova | Orçamento |
+|---|---:|
+| Cena, imports e dados de teste | 24 l
+
+[truncado em 20000 de 29927 caracteres]
 
 ## 01/01 04:04 · sessao 1865348e8e87 · - · - · origem=Ronald (tmux)
 
@@ -908,366 +1292,4 @@ RESUMO: verde | divergencias 0 | observacoes 4 | proximo: seguir os quatro itens
 
 **Os quatro itens seguem.** `x_1_aval.txt:1,13,18`.
 
-## 01/01 02:05 · sessao f59a0421fdfb · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 5 | proximo: acertar a saída do campo Dia por clique | onde: app/templates/core/_data_digitada.html:6-7
-
-**1. Data**
-
-- **Bloqueio:** abrir Equipe, clicar num nome, digitar outra data e clicar diretamente em PDF ou Voltar ao Histórico. O `blur` substitui imediatamente o conteúdo da gaveta, removendo o botão antes do clique terminar. O gesto pode se perder. `app/templates/core/_drawer_generico.html:24`, `app/templates/core/partials/_campo_trocar_dia.html:8`. Reprodução no navegador [nao verificado].
-- Na gaveta do supervisor, a atualização é assíncrona. O mesmo gesto pode baixar o PDF do dia anterior enquanto a resposta demora. `app/templates/core/partials/_supervisores_script.html:661-679`, `app/templates/core/partials/_painel_campo_dia.html:12`.
-- Central e Gestão de campo usam a mesma proteção. Digitar e Enter confirma uma vez. Sair do campo confirma a data válida. Escolher pelo calendário confirma imediatamente. `app/templates/core/_data_digitada.html:1-7`.
-- Apagar, repetir a mesma data ou informar data futura não dispara pedido. O conteúdo anterior permanece. `app/templates/core/_data_digitada.html:7`, `app/templates/core/partials/_painel_campo_dia.html:8-9`.
-
-**2. Quadro**
-
-- Relógio de 120 segundos e mudança efetiva de filtro continuam atualizando os seis números. `app/templates/chamados/painel_gestao.html:282-285,310-327`.
-- Resolver um caso atualiza a lista. Equipe acompanha na próxima atualização do placar, sujeita ao frescor do gravado. `app/templates/chamados/painel_gestao.html:319,336-338`, `app/chamados/views.py:1005-1029`.
-- Se o último pedido falhar, o anterior é descartado. Recupera no próximo pedido bem-sucedido, normalmente no próximo intervalo de 120 segundos com a página visível. `app/templates/chamados/painel_gestao.html:266-301,324-327`.
-
-**3. Gavetas**
-
-- Arquivados e Histórico desmarcam reciprocamente a origem. Fechar devolve o foco ao respectivo botão. `app/templates/chamados/painel_gestao.html:364-383`.
-- Abrir o dia a dia de uma pessoa preserva a origem Equipe. Outra ficha carregada com sucesso, sem os marcadores do Histórico, apaga essa origem. `app/templates/core/partials/_painel_campo_abrir.html:1`, `app/templates/chamados/painel_gestao.html:375-377`.
-
-**4. Placar e teto**
-
-- V1–V4 caíram no teste previsto. V5 seria pego pela asserção do favicon, mas sua execução não consta no placar. `x_6_placar.txt:35-38`, `app/chamados/tests/test_smoke_central_abre_resolver.py:49-52`.
-- Nenhum teste guardado afrouxou na volta. As provas fornecidas da Gestão de campo estão verdes. `x_1_volta.patch:1`, `x_6_placar.txt:17-20`. [nao verificado]
-- Teto conferido pelo patch da volta, contando somente adições. **Produto 4/20 e teste 30/30.** `x_5_construtor.md:15-16`. [nao verificado]
-
-**Fila — 5**
-
-1. Provar calendário real, saída do campo e clique efetivo no PDF. `app/chamados/tests/test_smoke_central_historico.py:45-64`.
-2. Provar recuperação quando o último pedido do placar falha. `app/templates/chamados/painel_gestao.html:301`.
-3. Outra ficha com falha de carregamento pode deixar a origem anterior ativa. `app/templates/core/_drawer_generico.html:48-51`.
-4. Na gaveta do supervisor, falha restaura a data, mas conserva `ultimaData`, podendo impedir nova tentativa com a mesma data. `app/templates/core/partials/_supervisores_script.html:681-685`, `app/templates/core/_data_digitada.html:7`.
-5. Execução do mutante V5 [nao verificado].
-
-## 01/01 01:57 · sessao a84f05ef18bb · O280 · leitura · origem=Code
-
-RESUMO: mesma classe sim | seguram 7 | continuar | produto 199 de 174 | teste 189 de 165 | proximo: RED e cura na volta 2, usando a folga do aval | onde: app/ponto/calculador/lavratura_dia.py:85
-
-Os tamanhos são projeções. A contagem independente contra 450bfc0e95 fica [nao verificado].
-
-## 1. O LAÇO
-
-**Mesma classe, sim.** As duas fatias introduzem guardas que alteram respostas anteriormente julgadas.
-
-- Fatia 8, bloqueio 2: “A guarda `any` da volta 3 apaga esse número decidido”. `app/ponto/calculador/noturno.py:82-94`, conforme x_2.
-- Fatia 10, bloqueio 5: “A intrajornada anteriormente decidida vira dúvida”. `app/ponto/calculador/dia_e_pares.py:107-109`, conforme x_1.
-
-A classe também se repete entre o bloqueio 3 da fatia 8, sobre abono integral, e o bloqueio 6 da fatia 10, sobre justificativa. `app/ponto/calculador/pontualidade.py:135-150`.
-
-O LAÇO deve decidir antes de abrir outro construtor. `CLAUDE.md:222-233`.
-
-## 2. Os sete pontos
-
-**1. SEGURA — tolerância e identidade.** O contrato D-7 responde ao desconto do dia tolerado. D-11 não contém o termo necessário para reconciliar esse dia. B11 dá `470+0+0+0+0−0=470`, embora o previsto seja 480. Com trabalho de 483 tolerados, a diferença muda de sinal. A resposta financeira está decidida pela tolerância. A identidade precisa de correção técnica no contrato. `app/docs/CORTES.md:4638`, `app/ponto/tests/test_v3_noturno_dos_julgados.py:122`; D-11 no anexo x_4 [nao verificado].
-
-No caso 07h55–10h e 10h15–12h05, trabalho `125+110=235`. As duas variações externas acrescentaram dez minutos. Nenhuma delas explica os cinco descobertos. O furo permanece. `app/ponto/calculador/pontualidade.py:79-80,166`, `app/docs/LEIS.md:122`.
-
-**2. SEGURA — dupla ocupação.** Trabalho 420, antecipada líquida 60, crédito solto 60. Os 480 minutos já estão distribuídos. Abono adicional utilizável zero, crédito declarado conservado em 60. A antecipada permanece 60 pela autoridade da fatia 5. `app/ponto/services/credito_parcial.py:86-96`, `app/ponto/calculador/lavratura_dia.py:72-85`.
-
-**3. SEGURA — falta contraditória.** Trabalho 120 e falta integral aprovada seriam 600 sobre 480. A falta integral está em dúvida, com causa de conflito para o DP. O saldo bruto conhecido é 360. A perda de descanso também permanece indeterminada. `app/docs/LEIS.md:122`, `app/ponto/calculador/lavratura_dia.py:74-76,97`.
-
-**4. SEGURA — almoço.** Previsto `540−15−60=465`. Trabalho `120+105=225`. Restam 240 em dúvida. F5-S exige decisão do DP antes do desconto, independentemente da quantidade de pares anteriores. `app/docs/CORTES.md:4990`, `app/ponto/calculador/lavratura_dia.py:78-84`.
-
-**5. SEGURA — horizonte.** Feriado em dobra, escala certa, decisão de HE silenciosa, janela ativa, batidas 08h–12h e 13h–18h.
-
-| Fatia | Resposta anteriormente julgada | Regressão na volta 1 |
-|---|---|---|
-| 3 | Trabalho 540, base 540, fora do dia zero | Trabalho 540, base zero, fora do dia 540 |
-| 5 | Atraso e antecipada zero, causa `folga sem previsto` | Pontas indeterminadas |
-| 6 | Devido 60, gozado 60, indenizado e devolução zero | Devido e indenizado indeterminados |
-
-Contas pelos corpos de `app/ponto/calculador/pausa_janela.py:62-73,114-125`, `app/ponto/calculador/pontualidade.py:129-139`, `app/ponto/calculador/intrajornada.py:23-45`. A volta 2 deve recuperar a coluna central usando a classificação do juiz existente. `app/docs/LEIS.md:117`.
-
-**6. SEGURA — justificativa.** Retorno 13h05, demais batidas nos marcos. Trabalho factual 475, trabalho valorado pela fatia 7 igual a 480, complemento zero. Aprovar justificativa não pode apagar a tolerância da volta. Uma ausência rejeitada sobre 480 trabalhados também não gera furo. `app/ponto/calculador/noturno.py:137-145`, `app/docs/CORTES.md:898`, `app/ponto/calculador/lavratura_dia.py:82-90`.
-
-**7. SEGURA — B20.** A grade fornece 540 brutos na escala por duração sem célula. Deduzida a pausa válida, previsto financeiro 480. Realizado 420, trabalho `420−60=360`, complemento `480−360=120`. O teste atual fornece 480 pronto e não alcança o defeito da alimentação. `app/escala/utils.py:2428-2518`, `app/ponto/calculador/cadastro.py:86-89`, `app/ponto/tests/test_v3_lavratura_dia.py:75`.
-
-## 3. Trocas literais para o construtor
-
-As trocas abaixo são propostas de contrato, sem aplicação ou execução [nao verificado].
-
-**Ponto 1.** Em `app/ponto/calculador/lavratura_dia.py:85-87`, saem as três linhas que começam por `descoberto = max(0, saldo-abono...` e usam `sum(abs(v)...)`. Entra o trecho abaixo, movendo também para antes dele a linha 93, que já calcula `extra`.
-
-```python
-residuo = previsto-trabalho-abono-falta-(atraso or 0)-(antecipada or 0) if None not in (previsto, trabalho, abono, falta) else None
-tolerado = 0
-if residuo is not None and p and p.tolerada and atraso == antecipada == 0 and (residuo >= 0 or extra is not None):
-    sinais = {m: 1 if tp == 'E' else -1 for tp, m in cadeia_do_dia(dia, c.marcos, c.pausas)}
-    variacao = sum(sinais[m]*v for m, v in p.variacoes)
-    ajuste = residuo if residuo >= 0 else residuo+extra
-    tolerado = max(0, min(ajuste, variacao)) if ajuste >= 0 else min(0, max(ajuste, variacao))
-descoberto = max(0, residuo-tolerado) if residuo is not None else None
-```
-
-3 saem, 8 entram, acréscimo 5. O termo `tolerado` passa a representar a diferença líquida explicada pelas variações julgadas. A identidade de D-11 recebe esse termo explícito. `app/ponto/calculador/pontualidade.py:166-170` [nao verificado quanto à troca].
-
-**Pontos 2 e 3.** Em `app/ponto/calculador/lavratura_dia.py:72-76`, sai o bloco de abono e conflito. Entra:
-
-```python
-conflito = dia in fatos.faltas and previsto != 0 and (integral or trabalho != 0)
-if conflito:
-    falta = None
-    causas.append('falta descontável em conflito com cobertura integral ou trabalho')
-```
-
-Na linha 80, entra `decidido = (integral or dia in fatos.faltas or previsto == 0) and not conflito`. Na linha 82 inclui-se `or conflito` na guarda. Depois dessa guarda entram:
-
-```python
-disponivel = max(0, saldo-(falta or 0)-(atraso or 0)-(antecipada or 0)) if saldo is not None else None
-abono = (None if conflito else saldo) if integral else min(disponivel, credito) if None not in (disponivel, credito) else (0 if credito == 0 else None)
-```
-
-5 saem, 6 entram, acréscimo 1. A falta indeterminada já chega como tal ao indicador semanal da linha 97. `app/ponto/calculador/lavratura_dia.py:97` [nao verificado quanto à troca].
-
-**Ponto 4.** Em `app/ponto/calculador/lavratura_dia.py:78-79`, sai a condição `len(pares) == 1`. Entra, com import de `eh_turno_partido` da autoridade existente:
-
-```python
-ultima = max((b.timestamp for t in blocos[dia] for b in t.batidas), default=None)
-almoco = bool(ultima and any(z == ultima and d == dia for _, z, d in julgado.pares)
-              and not perto_do_marco(c.marcos[1], timezone.localtime(ultima))
-              and any(not eh_turno_partido(*pausa) and perto_do_marco(pausa[0], timezone.localtime(ultima)) for pausa in c.pausas))
-```
-
-2 saem, 5 entram, acréscimo 3. `app/escala/regua_defesa.py:440`, `app/escala/servico_jornada.py:130-157`.
-
-**Ponto 5.** A cura está na alimentação do juiz existente. A autoridade de escala certa consulta as assinaturas da competência e atualmente volta a parear. O predicado puro das assinaturas já existe. `app/escala/services/escala_certa.py:19-49`, `app/ponto/services/esmeril_espelho.py:81-133`.
-
-Em `app/escala/services/escala_certa.py:31`, substituir `ec = vinculo_do_dia(colab_id, dia)` por:
-
-```python
-chave = ('vinculo', colab_id, dia)
-ec = cache[chave] if cache is not None and chave in cache else vinculo_do_dia(colab_id, dia)
-```
-
-Em `app/ponto/calculador/dia_e_pares.py:74,98`, acrescentar `pessoas=None` e alimentar `cache_certa` com `{('colab', cid): c for cid, c in (pessoas or {}).items()}`. Nas linhas 107-108, sai a guarda que exige `agora is None`. Entra:
-
-```python
-if trabalha is False and certa is None:
-    if agora is not None:
-        a, z = janela_atual(d, empresa)
-        if ('colab', cid) not in cache_certa or not ini <= a <= z <= fim:
-            continue
-        if (cid, a) not in cache_certa:
-            ts = [t for t in r.blocos if a <= t.data_turno <= z]
-            cache_certa[cid, a] = _escala_do_colab({d: c for d, c in cs[cid].items() if a <= d <= z},
-                Counter(t.data_turno for t in ts), Counter(t.data_turno for t in ts for _ in t.batidas))
-        cache_certa['vinculo', cid, d] = vinculos[d]
-    classes[d] = (trabalha, feriado, escala_certa_no_dia(cid, d, cache_certa))
-```
-
-Imports de `Counter`, `janela_atual` e `_escala_do_colab`. No DIFF, linha 89, passar `pessoas=por_id`. Acréscimo conservador de 15 linhas. A classificação da competência incompleta da margem permanece em dúvida. `app/ponto/management/commands/diff_calculador.py:82-89`, `app/ponto/janelas.py:72-75` [nao verificado quanto à execução].
-
-**Ponto 6.** Trocar `set(inteiras) | fatos.justificadas` por `inteiras` em `app/ponto/management/commands/diff_calculador.py:94` e no ajudante de teste, linha 38. A justificativa continua consumida na lavratura, linha 62. Na linha 57, acrescentar `trabalho is None and` à guarda que toma `p.trabalho`. Na linha 82, substituir `fatos.pendencias.get(dia)` por `(saldo != 0 and fatos.pendencias.get(dia))`. Sem acréscimo líquido previsto [nao verificado].
-
-**Ponto 7.** Em `app/ponto/calculador/cadastro.py:15,86-89`, acrescentar ao objeto em memória `previsto_lavratura`, com default `None`. Antes de construir `CadastroDia`, entram:
-
-```python
-aplica_duracao = pausa_duracao or (cel is None and livre and trabalha is True and not pausas)
-previsto_lavratura = previsto-cad if aplica_duracao and 0 < cad < previsto else previsto
-```
-
-Passar esse valor ao objeto. Em `app/ponto/calculador/lavratura_dia.py:49-51`, a primeira linha passa a ler o valor normalizado, com fallback para `c.regua.previsto_min`, e a segunda conserva a guarda de cadastro indeterminado. Sai a dedução local. Acréscimo líquido 1. A régua original permanece disponível às fatias anteriores. `app/ponto/tests/test_v3_cadastro_por_dia.py:123-128` [nao verificado quanto à execução].
-
-## 4. Espaço
-
-As retiradas úteis já estão contabilizadas nas trocas de 49-51, 72-76, 78-79 e 85-87 de `app/ponto/calculador/lavratura_dia.py`. Nenhuma regra B01–B20 precisa sair.
-
-Produto projetado `174+5+1+3+15+0+1=199`. Testes projetados `165+24=189`, distribuídos nos casos abaixo e nas provas de alimentação. Faltam 25 e 24 linhas para os tetos nominais [nao verificado]. [nao verificado]
-
-O aval autoriza até 15% adicionais. Limites inteiros de 200 e 189. Sobram uma linha de produto e zero de teste nessa autorização. `app/docs/CORTES.md:5003`.
-
-Continuam fora, com dúvida expressa, as cotas definitivas de HE, a extra semanal, o reflexo e o banco de horas. A classificação sem competência completa também permanece reservada. `app/docs/CORTES.md:4998-5003`, `app/ponto/calculador/noturno.py:148-159`.
-
-## 5. RED da volta 2
-
-Ordem do gabarito: **previsto, trabalho, abono, falta, atraso, antecipada, descoberto, tolerado, furo**. `?` representa `None`. Todos os casos são sintéticos, encerrados e sem isenção [nao verificado quanto à execução].
-
-| Ponto | Entrada | Gabarito |
-|---|---|---|
-| 1a | B11, 08h05–12h e 13h–16h55 | 480,470,0,0,0,0,0,10,não |
-| 1b | 08h–12h e 13h–17h03 | 480,483,0,0,0,0,0,−3,não |
-| 1c | Jornada 08h–12h, pares 07h55–10h e 10h15–12h05 | 240,235,0,0,0,0,5,0,sim |
-| 2 | Jornada padrão, saída 16h, crédito solto 60 | 480,420,0,0,0,60,0,0,não |
-| 3 | Jornada padrão, 08h–10h, falta integral aprovada | 480,120,0,?,?,?, ?,0,sim |
-| 4 | Duas pausas, saída final às 12h, conforme item 2 | 465,225,0,0,?,?,240,0,sim |
-| 5 | Feriado do item 2, com classificação certa | 0,540,0,0,0,0,0,0,não |
-| 6a | Jornada padrão, volta 13h05, justificativa aprovada | 480,480,0,0,0,0,0,0,não |
-| 6b | Jornada integral e ausência rejeitada | 480,480,0,0,0,0,0,0,não |
-| 7 | B20 pelo cadastro real, sem célula | 480,360,120,0,0,0,0,0,não |
-
-Fundamentos dos gabaritos: `app/docs/LEIS.md:82,113,117,122-123`, `app/docs/CORTES.md:898,4638,4990`.
-
-Além dos números, exigir:
-
-- P1: HE zero nos casos tolerados e identidade com o termo assinado explícito. Corrigir o teste de D-11 da linha 113. `app/ponto/tests/test_v3_lavratura_dia.py:112-113`.
-- P2: crédito declarado 60. P3: `falta_descoberta=None` e causa de conflito. P4: causa F5-S. `app/ponto/calculador/lavratura_dia.py:70-97`.
-- P5: recuperar base 540 e indenizado zero. Manter sete consultas com uma e 30 pessoas, inclusive feriado fechado sob horizonte. `app/ponto/tests/test_o280_bateria_da_lei.py:6615-6632`.
-- P6: noturno e valoração da volta iguais antes e depois da aprovação. A causa fictícia `ausência integral` sai do gabarito da justificativa. `app/ponto/tests/test_v3_lavratura_dia.py:88-94`.
-- P7: obter 540 brutos pela chamada efetiva de cadastro e verificar 480 lavrados, com ou sem realização. `app/ponto/tests/test_v3_cadastro_por_dia.py:113-128`.
-
-Plantar a reversão de cada uma das sete curas e exigir que seu RED a morda. Execução, contagem e provas [nao verificado].
-
-## 6. Decisão
-
-**Continuar**, com a folga expressamente autorizada. A volta 2 ainda existe e as sete correções têm fundamento escrito. Se a medição efetiva exceder 200/189, reduzir ou guardar pelo rito do aval. `CLAUDE.md:231-233`, `app/docs/CORTES.md:5003,5007-5010`.
-
-Nada foi alterado. Impacto financeiro destas fatias previsto pelo aval: zero. Igualdade efetiva do dinheiro pago, suíte, mutantes e hash [nao verificado]. [nao verificado]
-
-**PERGUNTAS DE LEI: 0.** A lacuna de D-11 é de expressão da identidade. O desconto tolerado já tem resposta escrita. `app/docs/CORTES.md:4638`.
-
-## 01/01 01:44 · sessao 373f7443135b · HAIKU-OPERADOR-FAZ · leitura · origem=Code
-
-RESUMO: nao cabe | produto 80 | teste 120 estimadas | proximo: reduzir o desenho e fechar a leitura integral da data | onde: app/core/intake_operador.py:31
-
-### 1. A pessoa
-
-**2a.** `_quem` hoje aceita prefixos, semelhança de 0,75 e descarta palavras sem correspondência. Deve separar correspondência inteira de sugestão. A escolha em `_preparar` exige correspondência inteira. Substituições pontuais propostas em `app/core/intake_operador.py:125-140,240` (12 linhas).
-```python
-    exatos, tamanho = None, 0  # antes de if refs or cpfs
-        def opcoes(w):
-            return {n for n in nomes if n.startswith(w) or SequenceMatcher(None, w, n).ratio() >= .75}
-        while i and opcoes(ps[i - 1]):
-        while fim < len(ps) and opcoes(ps[fim]):
-        palavras, tamanho = ps[i:fim], fim - i
-        exatos = {pk for pk, nome in gente.items() if set(palavras) <= nome}
-        ditas = [opcoes(w) for w in palavras]
-        pks = exatos or {pk for pk, nome in gente.items() if ditas and all(d & nome for d in ditas)}
-    return [dict(p, exato=exatos is None or p['ref'] in exatos, tamanho=tamanho)
-            for p in _fichas(list(visiveis.filter(pk__in=pks).select_related('posto').order_by('nome', 'pk')), hoje)]
-    certa = ativos[0] if len(ativos) == 1 and ativos[0].get('exato', True) and campos.get('colaborador') in (None, ativos[0]['ref']) else None
-```
-**2b.** Sai o bloco 225–234. Primeiro CPF, depois nome inteiro resolvido com duas palavras ou mais, depois resposta à pergunta de pessoa. Fora dessas exceções, retirar somente trechos efetivamente lidos e conferir os primeiros nomes. Trechos propostos para `app/core/intake_operador.py:220-240,323` (24 linhas, em pontos distintos).
-```python
-    sobra = _plano(frase)
-    datas = {'data', 'data_inicio', 'data_ancora'} | ({'dias'} if a.startswith('declarar') else set())
-    for k in datas & trechos.keys():
-        t = trechos[k]
-        if t and _lido(k, campos.get(k), t, hoje, a) is not None:
-            sobra = re.sub(r'(?<!\w)' + re.escape(t) + r'(?!\w)', ' ', sobra)
-    escala, dito = memoria['escalas'].get(str(campos.get('template_id'))), trechos.get('template_id')
-    if escala and dito and [e for e in memoria['escalas'].values() if _serve(e, dito, escala)] == [escala]:
-        for t in (escala['codigo'], escala['nome'], escala['ciclo']):
-            if t and _plano(t) in dito:
-                sobra = re.sub(r'\b' + re.escape(_plano(t)) + r'\b', ' ', sobra)
-    sobra = re.sub(r'\b\d{1,2}(?:[:h]\d{2}|h)\b', ' ', sobra)
-    dita = ' '.join(w for w in busca.palavras_do_nome(sobra) if escolhida and w in busca.palavras_do_nome(escolhida['nome']))
-    dela = trechos.get('colaborador') or dita and (re.search(re.escape(dita) + r' d[aeo] \w+', sobra) or [dita])[0]
-    candidatos = _quem(dela, sobra, visiveis, hoje)
-    respondeu = anterior and anterior['intencao'] == a and 'pessoa' in anterior.get('faltas', ()) and busca.palavras_do_nome(frase) == busca.palavras_do_nome(dela)
-    if de_quem and not (re.search(CPF, frase) or certa and certa['tamanho'] >= 2 or respondeu):
-        from colaboradores.models import Colaborador
-        nomes = {w for n in Colaborador.objects.values_list('nome', flat=True) for w in busca.palavras_do_nome(n)[:1]}
-        if (set(busca.palavras_do_nome(sobra)) - set(busca.palavras_do_nome(anterior.get('nome')))) & nomes:
-            candidatos, certa = [], None
-    if candidatos is None and not de_quem and escolhida and len(memoria['pessoas']) == 1 and set(busca.palavras_do_nome(frase)) & PRONOMES:
-    if anterior and 'pessoa' in anterior.get('faltas', ()) and via._e_um_sim(pergunta):
-        return via._avancar_intake(request, anterior)
-```
-Uma consulta adicional quando a conferência é necessária, zero nas exceções. Normalização pela leitura existente em `app/core/busca.py:59-65`. Os nomes do cadastro inteiro ficam locais. A pergunta usa o rótulo genérico de `app/core/intake_conversa.py:22-44`.
-Rosa, Domingos, Vitória, Augusto e Abril disparam a conferência se cadastrados e ainda presentes na sobra. Abril em data integralmente lida sai da sobra. `domingos` e `domingo` são palavras distintas. Existência desses primeiros nomes em produção [nao verificado]. `app/docs/CORTES.md:4729`.
-
-**2c.** Substituir o retorno de `_preparar` em `app/core/intake_operador.py:274` (5 linhas).
-```python
-    resp = via._avancar_intake(request, estado, datas_invalidas)
-    corpo = json.loads(resp.content)
-    if corpo.get('motivo') == 'intake_preview' and de_quem == estado.get('colab') and not certa:
-        corpo['resposta'] = f"Continuando com {estado['nome']}. " + corpo['resposta']
-    return JsonResponse(corpo)
-```
-### 2. As quatro continuações
-
-| Frase | Data consumida | Palavras restantes |
-|---|---|---|
-| pode ser amanha | amanha | pode, ser |
-| nela, amanha | amanha | nela |
-| comeca na segunda | segunda | comeca, na |
-| comeca amanha | amanha | comeca |
-
-Passam no elenco da fixture. Em produção dependem de essas palavras restantes não serem primeiros nomes cadastrados. `app/core/tests/test_ia_operador.py:29-31,250-263`, `app/core/intake_operador.py:18,58`.
-
-### 3. Resposta à pergunta
-
-A sessão `intake_ia` guarda `intencao`, `colab`, `lidos` e `faltas`. Com `pessoa` faltando, nome ou CPF resolve novamente pelo recorte visível. Sim repete a pergunta. Conversa alheia conserva a ação e o lembrete, outra ação substitui. `app/core/views_ia.py:275,521-527,980-1003`, `app/core/intake_operador.py:241-247`.
-
-### 4. O dia
-
-Hoje lê datas com barra ou hífen, mês escrito, relativo, dia isolado, dia da semana, ordinais, semana passada/seguinte, festas, sucessão, listas e intervalos. Lê pela metade `dia 30 do mes que vem`, qualificadores como `segunda passada` e trechos desconhecidos. `app/core/intake_operador.py:31-85`.
-Proposta de substituições em `_inteiro`, `_dias`, `_ditos`, `_lido` e na passagem das faltas à prévia (27 linhas). `app/core/intake_operador.py:31-104,253-274`, `app/core/views_ia.py:485-523`.
-```python
-    sufixo = re.search(r'\b'+re.escape(t)+r'((?: do mes| da semana)(?: que \w+| \w+)?| (?:de|do) (?:'+MES+r')(?: de \d{4})?)\b', _plano(frase)) if t else None
-    return (m[1] if m else '') + t + (sufixo[1] if sufixo else '')
-def _dias(t, vs, hoje, acao, base=None, integral=False):
-    def mes_rel(m):
-        y, mm = divmod(hoje.year * 12 + hoje.month - 1 + (1 if m[2] == 'que vem' else -1), 12)
-        return dt.date(y, mm + 1, int(m[1])).strftime('%d/%m/%Y')
-    try:
-        t = re.sub(r'\b(?:dia )?(\d{1,2}) do mes (que vem|passado)\b', mes_rel, t)
-    except ValueError:
-        return []
-def _ditos(t, hoje, integral=False):
-    original = t
-    if integral and not re.fullmatch(r'(?:(?:dia|dias|de|desde|na|no|em|plantao|inicio|a partir de|entre) )?@(?:-feira)?(?:[ ,]+(?:(?:a|ao|ate|e|dia|dias) )?@(?:-feira)?)*', re.sub(padrao, '@', original).strip()):
-        return []
-    if outra and integral and not re.fullmatch(r'(?:(?:'+SEM+r')(?:-feira)?(?: (?:e )?(?:'+SEM+r'))* (?:da|na) )?semana (?:passada|que vem)', t):
-        return []
-        if integral and t[:depois.start()].strip() not in ('', 'na', 'no', 'a', 'o'):
-            return []
-        return _dias(f'{depois[2]} {depois[1]} seguinte', vs, hoje, acao, integral=integral)[-1:]
-    ditos, ds = _ditos(t, hoje, integral), []
-    ds = _dias(t, v if isinstance(v, list) else [v], hoje, acao, inicio and dt.date.fromisoformat(inicio), integral=True)
-    dias = {t: next((dt.date.fromisoformat(d) for f, d in reversed(estado['textos']) if (re.search(r'(?<!\w)'+re.escape(t)+r'(?!\w)', _plano(f)) if k in datas else _na_frase(t, f, k in SOLTOS))), None) for k, t in trechos.items() if t}
-    datas_invalidas = []
-            elif k in datas and t:
-                datas_invalidas.append(k)
-def _avancar_intake(request, estado, faltas_explicitas=()):
-    faltas = list(faltas_explicitas)
-```
-Em 29/12, dia 30 do mês seguinte dá 30/01/2027, do passado dá 30/11/2026. Dia 31 de novembro levanta `ValueError` e pergunta. A prova ainda falta para `amanha e sexta` quando o modelo entrega somente `amanha`. A sobra `e sexta` precisa ser detectada independentemente do trecho entregue. O mesmo vale pelo dia isolado cujo mês implícito não admite aquele dia. [nao verificado].
-O caminho antigo usa `app/core/intake.py:280-347,388-468`. Não precisa receber a leitura nova.
-
-### 5. O horário
-
-Em `_serve`, depois de extrair horas e entrada/saída, conferir posição. Na prévia, aproveitar o leitor de horário do cadastro, inclusive overrides por dia. Proposta de 12 linhas em `app/core/intake_operador.py:143-150`, `app/colaboradores/services/troca_pelo_chat.py:63`, `app/core/views_ia.py:1070-1074`.
-```python
-    if len(horas) >= 2 and horas != [e['entra'], e['sai']]:
-        return False
-    par = re.search(r'\b(\d{1,2})(?:[:h](\d{2})|h)? (?:as|a|ate|ate as) (\d{1,2})(?:[:h](\d{2})|h)?\b', dito)
-    if par and any((int(h), int(m)) != (hh, mm) if m else int(h) not in (hh, hh % 12) for (h, m), (hh, mm) in zip((par.groups()[:2], par.groups()[2:]), (entra, sai))):
-        return False
-    te = v['template']
-    hor = te.nome_canonico_partes()['horario'] if te.tipo_ciclo != te.CICLO_INTERMITENTE else ''
-    if te.horarios_por_dia and any(te.marcos_do_dia(data_inicio + datetime.timedelta(days=i))[:2] != (te.hora_inicio, te.hora_fim) for i in range(7)):
-        hor = ''
-    return {'erros': [], 'acao': v['acao'], 'impacto': v.get('impacto'), 'aviso_carga': v.get('aviso_carga'), 'de': de, 'para': rotulo(te), 'horario': hor}
-    if v.get('horario'):
-        v['para'] += ' (' + v['horario'].replace('-', ' às ') + ')'
-```
-19:00→07:00 aceita na ordem, mesmo atravessando meia-noite. Escala flexível ou com horários variáveis conserva o rótulo. Leitores existentes em `app/escala/models.py:395-413,554-597`, usados em `app/colaboradores/services/ficha.py:82`. Horários escritos por extenso ainda precisam de cobertura [nao verificado].
-
-### 6. Testes e defeitos plantados [nao verificado]
-
-| Casos e resposta certa | Defeito plantado |
-|---|---|
-| João exato, homônimo desligado, ativo escolhido. Jaoo e Joã cortado perguntam mostrando candidato. Dois ativos perguntam. | Autorizar semelhança. |
-| Joana invisível com e sem indicação do modelo pergunta genericamente. Maria isolada pergunta. Maria Souza exata e CPF resolvem. | Restringir primeiros nomes aos visíveis ou retirar exceções. |
-| Quatro continuações, Abril em data, Domingos distinto de domingo; nome desconhecido mantido com prefixo. | Retirar exclusão dos trechos lidos ou prefixo. |
-| Responder nome/CPF, responder sim, mudar assunto e retornar. | Confundir confirmação com identificação ou perder estado. |
-| Janeiro seguinte, novembro passado, trecho abreviado, sufixo desconhecido, dia 31 inválido, primeiro plantão inválido e data composta incompleta. | Aceitar fragmento, mês errado ou ignorar data opcional inválida. |
-| Horários direta/invertida, noturna, variável e prévia com os dois horários reais. | Comparar conjunto sem ordem ou mostrar somente rótulo. |
-
-Reaproveitar as tabelas e auxiliares de `app/core/tests/test_ia_operador.py:39-74,212-328`. Muda explicitamente o resultado de `jaoo` na linha 217. Estimativa de teste em 120 linhas [nao verificado].
-
-### 7–10. Fechamento
-
-- **Teto.** 12 + 24 + 5 + 27 + 12 = 80 linhas propostas, antes de completar as lacunas apontadas. Saem o remendo 225–234 e `COMUNS`. `PRONOMES`, datas, meses e números têm outros consumidores. `app/core/intake_operador.py:17-27,31-100,128`.
-- **Modelo.** Zero mudança obrigatória em `mensageria/`. As ferramentas já recebem nome, CPF, horários e trechos. `mensageria/nucleo/operador.py:25-30,49-67,77-88`.
-- **100 pedidos.** Podem mudar os nomes cortados, erros de digitação e primeiras palavras homônimas numa continuação. Os pedidos individuais estão registrados como `exame/prova_100.jsonl`, cuja presença nesta cópia [nao verificado]. O gerador `eval/gerador.py:53-59` trata de outra prova. A pergunta mostrando a pessoa certa conta, com a segunda nota separada. `app/docs/RELATO.md:30380`, `app/docs/CORTES.md:4733`.
-- **Junção.** Conferir também `visiveis` usado sem definição local na prévia comum da cópia. `app/core/views_ia.py:506,547`.
-- **PERGUNTAS DE LEI: 0.** O aval manda devolver o laudo se estourar o teto. `app/docs/CORTES.md:4740`.
-
-_2764 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2767 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
