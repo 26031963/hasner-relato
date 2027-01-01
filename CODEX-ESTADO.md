@@ -1,7 +1,102 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 13:20** · publicado em **01/01/2027 13:20** (UTC-3)
+> Ultima resposta processada: **01/01/2027 13:21** · publicado em **01/01/2027 13:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 13:21 · sessao a38db2187a6e · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: achado | proximo: executar RED-CERTO, comparar consultas da BASE e validar no navegador | onde: app/colaboradores/tests/test_gaveta_da_ficha.py:89
+
+A construção está entregue na cópia, dentro dos dois tetos e sem commit. A certificação fica com a sessão. [nao verificado]
+
+### G-1 a G-11
+
+| Item | Entrega |
+|---|---|
+| G-1 | Título Colaborador e classificação pelo endereço da ficha em `app/templates/core/_drawer_generico.html:15-21`. |
+| G-2 | Moldura compartilhada com a ausência e rolagem da aba em `app/static/css/hasner-ponto.css:413-434`. Proteção para janela baixa em `:452-458`. |
+| G-3 | Proteção contra resposta atrasada estendida à ficha, inclusive na troca para GPS, em `app/templates/core/_drawer_generico.html:16` e `app/static/js/geo-colab-map.js:35`. |
+| G-4 | Caminho de foco compartilhado, com uma linha dedicada à devolução do foco em `app/templates/core/_drawer_generico.html:108`. |
+| G-5 | Quatro ações no alto, com ícones, letra 12 e Reativar condicional em `app/templates/colaboradores/partials/painel_colaborador.html:10-30`. |
+| G-6 | Quadro branco com os sete campos na ordem solicitada em `app/templates/colaboradores/partials/painel_colaborador.html:73-166`. |
+| G-7 | Cores preservadas em `app/static/css/hasner-ponto.css:443-450`, `:556` e `:558`. |
+| G-8 | Quatro símbolos substituídos pelos ícones da casa em `app/templates/colaboradores/partials/painel_colaborador.html:120`, `:132`, `:142` e `:152`. |
+| G-9 | Regra compartilhada de quebra do nome comprido em `app/static/css/hasner-ponto.css:423-426`. |
+| G-10 | Rolagem da tabela em `app/templates/colaboradores/lista.html:10-12`, reservando espaço para a paginação. |
+| G-11 | Prova nova com 60 colaboradores, duas cascas, duas alturas, quatro portas, mouse e teclado em `app/colaboradores/tests/test_gaveta_da_ficha.py:89-124`. |
+
+As expressões e condições Django da ficha foram comparadas antes e depois. O conjunto de expressões é idêntico. O cabeçalho comum, `rotulo_escala`, o bloco O que fazer e o conteúdo das três outras abas foram preservados. `app/templates/colaboradores/partials/painel_colaborador.html:8`, `:47`, `:97`, `:172-218`.
+
+### Teto
+
+| Arquivo | Linhas que entram |
+|---|---:|
+| `app/static/css/hasner-ponto.css` | 34 |
+| `app/static/js/geo-colab-map.js` | 1 |
+| `app/templates/colaboradores/lista.html` | 3 |
+| `app/templates/colaboradores/partials/painel_colaborador.html` | 73 |
+| `app/templates/core/_drawer_generico.html` | 11 |
+| **Produto bruto** | **122** |
+| Linhas exclusivamente movidas | −12 |
+| **Produto líquido** | **110/110** |
+| Teste novo | 124 | [nao verificado]
+| Testes existentes | 6 | [nao verificado]
+| **Teste total** | **130/130** | [nao verificado]
+
+As 12 linhas movidas são do `painel_colaborador.html`, nas seguintes posições BASE → cópia.
+
+- 153–154 → 13–14: Perfil e fechamento.
+- 161–162 → 17–18: Editar e fechamento.
+- 176–177 → 21–22: Vincular e fechamento.
+- 163 → 23: condição de Reativar.
+- 165–166 → 25–26: confirmação e CSRF.
+- 168–169 → 28–29: fechamento do formulário e da condição.
+- 178 → 30: fechamento do quadro de ações.
+
+A identidade dessas 12 linhas foi conferida por comparação textual. A maior linha nova tem 239 colunas.
+
+### Leitores existentes
+
+Foram alteradas exclusivamente as seis expectativas autorizadas.
+
+- `app/colaboradores/tests/test_lista_no_modelo.py:26`.
+- `app/ponto/tests/test_smoke_gaveta_ausencia.py:118-119`.
+- `app/core/tests/test_smoke_drawer_resposta_atrasada.py:167`.
+- `app/folha/tests/test_smoke_gestao_folha.py:481` e `:888`.
+
+Os leitores de título em `app/core/tests/test_smoke_painel_campo.py:67-109` e `app/core/tests/test_smoke_supervisao_campo.py:831-834`, `:1032-1047` tratam das gavetas de histórico, dia a dia e supervisor. Nenhum deles exige mudança de expectativa da ficha.
+
+Um detalhe da BASE é que Postos ainda usa `overflow-y:auto`. Colaboradores recebeu também a reserva de espaço para o paginador, que é irmão da tabela. `app/templates/colaboradores/postos.html:14`, `app/templates/colaboradores/lista.html:10-12`.
+
+### Doze defeitos para plantar
+
+Todas as cobranças abaixo pertencem a `GavetaDaFichaTest.test_gaveta_nas_portas_e_cascas`, em `app/colaboradores/tests/test_gaveta_da_ficha.py:89`.
+
+| Nº | Trecho literal e troca | Cobrança que deve cair |
+|---:|---|---|
+| 1 | `^\/colaboradores\/\d+\/painel\/` → `\/painel\/`, em `_drawer_generico.html:15` | Molde de Posto ou Vincular, teste `:74`. | [nao verificado]
+| 2 | `ficha ? 'Colaborador' : titulo \|\| 'Detalhe'` → `titulo \|\| 'Detalhe'`, em `_drawer_generico.html:21` | Título, teste `:34`. | [nao verificado]
+| 3 | `:is([data-aus-painel],[data-colab-painel])` → `[data-aus-painel]` nas regras de moldura em `hasner-ponto.css:413-419` | Moldura, teste `:34-36`. | [nao verificado]
+| 4 | Retirar `ficha \|\|` de `_drawer_generico.html:16` | Resposta atrasada sobre GPS, teste `:73`. | [nao verificado]
+| 5 | Retirar `[data-colab-painel]` do seletor de fechamento em `_drawer_generico.html:108` | Foco devolvido, teste `:68`. | [nao verificado]
+| 6 | Mover o bloco `<div class="colab-acoes">` de `painel_colaborador.html:10-30` para dentro de `#aba-dados` | Posição e ações fixas, teste `:53-58`. | [nao verificado]
+| 7 | `font-size: var(--hx-fs-sm)` → `font-size: 11px`, em `hasner-ponto.css:436` | Medida dos botões, teste `:51`. | [nao verificado]
+| 8 | `display: grid` → `display: block`, na regra `.colab-linha` em `hasner-ponto.css:439` | Quadro de dados, teste `:40`. | [nao verificado]
+| 9 | `background: #fce7f3; color: #9d174d` → `background: #fef9c3; color: #854d0e`, em `hasner-ponto.css:443` | Cor revisar, teste `:43`. | [nao verificado]
+| 10 | `<use href="#icon-warning"/>` → `<use href="#icon-check"/>`, em `painel_colaborador.html:120` | Ícone da senha, teste `:44`. | [nao verificado]
+| 11 | Retirar o seletor exclusivo da ficha em `hasner-ponto.css:423` | Nome inteiro, teste `:37`. | [nao verificado]
+| 12 | `.col-table-wrap{flex:1;overflow:hidden;display:flex;flex-direction:column;}` → `.col-table-wrap{flex:1;overflow-y:auto;}`, em `lista.html:10` | Rolagem única, teste `:65`. | [nao verificado]
+
+### Provas pendentes
+
+A sintaxe Python dos cinco arquivos de teste e o `git diff --check` foram conferidos. O RED foi escrito antes das alterações de produto. [nao verificado]
+
+- RED executado, mutantes plantados e suíte verde: [nao verificado]. [nao verificado]
+- Navegador, geometria nas duas alturas e comportamento móvel: [nao verificado].
+- Igualdade da quantidade de consultas com a BASE: [nao verificado]. A prova registra as seis contagens para comparação pela sessão em `app/colaboradores/tests/test_gaveta_da_ficha.py:105-108`.
+- Fotografias e leitura final Opus com APROVA-DIFF: [nao verificado].
+
+A sessão recebe o diff para executar as provas e certificar o resultado.
 
 ## 01/01 13:20 · sessao 669489d13b61 · AEJ-GERADOR · verificador · origem=Code
 
@@ -1098,27 +1193,4 @@ Testes estimados [nao verificado]. [nao verificado]
 
 Se ultrapassar, cortar primeiro detalhamento de motivos inferidos do vigia, conservando o total e os motivos inequívocos. Se ainda exceder, aplicar o teto do aval e emitir AVISO. Nenhuma medição de consultas, latência ou execução de teste foi realizada [nao verificado]. [nao verificado]
 
-## 01/01 11:48 · sessao 9a2174be0484 · - · - · origem=Ronald (tmux)
-
-Q5 — O gatilho existente de `BEFORE UPDATE OR DELETE` está em `app/colaboradores/migrations/0061_contas_e_setores.py:100-119,286`. Para o livro, a recusa deve ser incondicional. O comportamento do TRUNCATE da suíte permanece [não verificado].
-
-Guardar `colaborador_id` e `empresa_id` escalares preserva a identidade histórica sem acrescentar bloqueios de exclusão. Já existem proteções em `app/ponto/models.py:27` e `app/colaboradores/models.py:573,679`. A troca de empresa ocorre em `app/colaboradores/views.py:1586,1611-1622`. A tabela pertence ao app `ponto`, migrado por tenant (`app/config/settings/saas.py:34-53,83-95`).
-
-A sombra completa restaura todas as tabelas (`bin/sombra.sh:349-362`). O incremental substitui quatro tabelas, usando DELETE (`bin/sombra_incremental.sh:32-68`). O livro deve acompanhar somente a sombra completa nesta fatia. Esvaziá-lo prejudicaria a prova de completude (`bin/sombra.sh:434-451`).
-
-O timestamp cru pode conter texto pessoal arbitrário. A máscara atual realiza UPDATE (`bin/sombra_mascara_pessoal.py:17-58`), incompatível com o gatilho. Proponho reconstrução sanitizada exclusivamente na sombra, preservando a quantidade de linhas [não verificado]. A política publicada prevê cinco anos de guarda para registros de jornada (`app/templates/core/exclusao_dados.html:51-62`).
-
-Q8 — Adequações:
-
-- Inventário de dados pessoais e classificação dos campos em `bin/sombra_regras_pessoais.py:193-198`. O selo consulta esse inventário em `bin/sombra_selo_pessoal.py:24-36`.
-- Novo contador nas fixtures e dublês de `app/core/tests/test_fio_mudo_placar.py:81-150`. Asserir esperado apenas para a primeira contagem.
-- Comparações integrais de censo e esperado em `app/chamados/tests/test_o261_vigia_fio.py:950-995`.
-- Declarar modelo e escritor único em `app/core/portas.py:40-42,108-115`, reforçando `app/ponto/tests/test_chokepoint_batida_gate.py:27-45,72-74`.
-- Regenerar mapas pelo gerador (`app/core/tests/test_selo_diagrama_do_codigo.py:44-60`). Atualizar CLASSIFICAR somente se o resultado mudar (`app/core/tests/test_medida_turno_do_par.py:646-648`).
-- O teste de migração com alvo fixo está em `app/colaboradores/tests/test_uniformes_pessoa.py:273-285`. A influência da migration nova depende das dependências declaradas [não verificado].
-- A atomicidade existente fiscaliza `select_for_update` (`bin/atomicidade_da_porta.py:58-76`). O custo do livro exige medição própria nos POSTs. O teto de `registrar_batida` é medido diretamente (`app/ponto/tests/test_selo_chokepoint_escrita.py:110-111,344-355`).
-- Contrato geral de índices de banco não localizado [não verificado]. O índice parcial novo deverá ter teste de unicidade concorrente. [nao verificado]
-
-Estimativa parcial de produto de 69–87 linhas, incluindo modelo, migration, mapa de escritores e sombra. Testes de banco, concorrência e vigia somariam 80–120 linhas [não verificado]. [nao verificado]
-
-_2921 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2922 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
