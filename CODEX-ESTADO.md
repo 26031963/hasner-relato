@@ -1,7 +1,70 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 05:33** · publicado em **01/01/2027 05:33** (UTC-3)
+> Ultima resposta processada: **01/01/2027 05:48** · publicado em **01/01/2027 05:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 05:48 · sessao 3ac0b871cb12 · HAIKU-OPERADOR-FAZ · leitura · origem=Code
+
+RESUMO: nao cabe | produto 120 | teste 140 | proximo: corrigir o aviso | onde: app/core/intake_operador.py:149
+
+A estimativa é de **100 linhas de produto e 118 de teste**, antes da folga. Contagem pela primeira coluna do numstat, incluindo linhas substituídas. Sem construção, a medida definitiva é [nao verificado]. [nao verificado]
+
+### 1. Conta por cura
+
+P/T = linhas de produto/teste. Nas curas compartilhadas, cada linha adicional entra uma vez. Todas as quantidades são estimativas [nao verificado]. [nao verificado]
+
+| Item | Lugar da cura | P/T |
+|---|---|---:|
+| A — Nome com posto (16 pedidos) | Separar nome e posto expresso, conferido contra o cadastro. `app/core/intake_operador.py:133-153` | 14/12 |
+| A — Nome com horário (3) | Delimitar o horário da pessoa e conferir seu vínculo. `app/core/intake_operador.py:124-131,241-248` | 9/9 |
+| A — Nome com «mãe» (1) | Reconhecer a informação complementar na licença. `app/core/intake_operador.py:141-149` | 2/3 |
+| A — Ligações junto da data (6) | Ler prefixos e explicações, preservando a distinção entre início e primeiro plantão. `app/core/intake_operador.py:40-41,297` | 8/10 |
+| A — Dois dias (4) | Reconhecer enumeração completa, inclusive «nem». `app/core/intake_operador.py:40-41,104` | 6/8 |
+| A — Mês por extenso (2) | Completar o trecho com o mês expresso. `app/core/intake_operador.py:113-115,302` | 8/9 |
+| B — Segunda passada | Calcular a ocorrência anterior. `app/core/intake_operador.py:72-85` | 4/4 |
+| B — Outra segunda | Calcular a segunda seguinte à próxima e conferir o número do dia, se expresso. `app/core/intake_operador.py:72-85` | 5/4 |
+| B — Segunda que vem | Reconhecer também «q vem» e «próxima». `app/core/intake_operador.py:72-85` | 2/3 |
+| C1 — B1 Nome | Limites do nome, evitar falsa semelhança com verbo e preservar algarismos. `app/core/intake_operador.py:149-153` | 7/9 |
+| C2 — B2 Posto | Pontuar somente o posto expresso como identificação da pessoa. `app/core/intake_operador.py:125,257` | 5/8 |
+| C3 — B4 Dois dias | Conferir ambos os lados do trecho, inclusive vírgula e «ou». `app/core/intake_operador.py:115,302` | 6/9 |
+| C4 — B5 Nome que é mês | Retirar apenas a ocorrência identificada como nome. `app/core/intake_operador.py:33-34,302` | 4/6 |
+| C5 — B6 Queda da IA | Impedir que uma resposta preencha duas datas recusadas. `app/core/views_ia.py:414-428` | 6/10 |
+| C6 — B7 Horário | Reconhecer a faixa ordenada, inclusive vírgula, entrada/saída e manhã/noite. `app/core/intake_operador.py:156-168` | 10/9 |
+| C7 — B8 Escala | Incluir a descrição cadastral na conferência. `app/core/intake_operador.py:158,203-205` | 4/5 |
+| **Total** | | **100/118** |
+
+### 2. Economias e compatibilidade das curas
+
+- Nome, posto, horário, mãe, C1 e C2 compartilham o recorte da identificação. A conta inclui uma única substituição da linha longa de `_marcas`, desdobrada em quatro. Os testes aproveitam a tabela existente. `app/core/intake_operador.py:125,133-153` `app/core/tests/test_ia_operador.py:276`
+- Ligações, enumerações, mês, dias da semana, C3 e C4 compartilham a leitura integral da data e a conferência da sobra. Os testes aproveitam as tabelas de datas. `app/core/intake_operador.py:35-115,299-304` `app/core/tests/test_ia_operador.py:435,634`
+- As três exigências são compatíveis. Débora do hospital exige posto comprovado, enquanto Júnior precisa continuar dentro do nome conferido. Remover indiscriminadamente palavras desconhecidas quebraria o aval. `app/docs/CORTES.md:4727-4732`
+- «18 e 19» exige os dois dias identificados. «5 ou 7» permanece ambíguo. «Começando hj» admite a ligação reconhecida e conserva a conferência de qualquer data restante. `app/core/intake_operador.py:40-41,104,115,302`
+
+### 3. Os sete bloqueios e a ordem de valor
+
+- **Com modelo certo:** B1 (`bota`, algarismo), B2 (desempate pela palavra escala), B6 (duplicação na queda) e B8 (descrição cadastral). `x_3_sete_pontos.md`, itens 1, 2, 5 e 7.
+- **Dependem de erro ou omissão do modelo:** B1 (`junior` omitido), B4 (dia cortado), B5 (data omitida) e B7 (escala invertida). B7 também apresenta recusa excessiva com três horários. `x_3_sete_pontos.md`, itens 1, 3, 4 e 6.
+- Minha ordem de valor é **B1+B2, B6, B4+B5, B7, B8**. Os primeiros protegem pessoa e data, além de alcançar a maior concentração de recusas. `app/core/intake_operador.py:149,257,299-304` `app/core/views_ia.py:414-428`
+
+### 4. Caminho pela versão de 30/12
+
+É mais curto, desde que se preserve o recorte antigo da identificação e se aplique a conferência de nome inteiro. Copiar literalmente a guarda atual reproduziria as recusas de posto. `app/core/intake_operador.py:149-153,259`
+
+Contra 30/12, conservaria ou adaptaria estas trocas do x_5:
+
+- Nome exato e candidato parecido pergunta, 8 linhas. Primeiro nome alheio ao cadastro em curso, 12. `app/core/intake_operador.py:149-153,237-263`
+- `Continuando com`, 2. Mês relativo, 4. Horário cadastral na prévia, 4. `app/core/intake_operador.py:73-75,115,305` `app/core/views_ia.py:542` `app/colaboradores/services/troca_pelo_chat.py:63-66`
+- **Subtotal 30/41.** Somando a junção de lote e ausência (7/12) e as pequenas guardas de confirmação, pronome e recuo (12/12), seriam aproximadamente **49/65 contra 30/12** [nao verificado]. O x_5 contém apenas o diff de `app/core/intake_operador.py`.
+- Ainda escapariam nome truncado pelo modelo, escolha de dia parcial, mês omitido na continuação e inversões de horário. A versão curta também deixaria pendentes exigências expressas do aval sobre data integral e ordem do horário. `app/docs/CORTES.md:4728-4732` `app/core/intake_operador.py:115,159-168`
+
+### 5. Nota provável e teto
+
+- Pelas mesmas chamadas raspadas, o cenário favorável recupera até **96/100 na rodada 1 e 94/100 na rodada 2** [nao verificado].
+- Restariam na rodada 1 os `n` **22, 42, 66, 71**. Na rodada 2, **17, 22, 42, 57, 66, 99**. O saldo de férias dos pedidos recuperados ainda precisa ser conferido. `x_1_pedidos_errados.txt:7,14,26,28,46,48,55,61,67,79`
+- O 22 diverge do aval, que admite afastados. Revendo esse gabarito, o cenário favorável seria 97 e 95 [nao verificado]. `app/docs/CORTES.md:4725` `app/core/intake_operador.py:255-257`
+- Os 96 e 97 de 30/12 foram registrados, mas uma nova nota daquela versão com as curas seletivas é [nao verificado]. `app/docs/CORTES.md:4722`
+
+**Teto honesto para o escopo completo: 120 de produto e 140 de teste**, incluindo folga de 20 e 22 linhas [nao verificado]. A chance de atingir 95 nas duas rodadas permanece [nao verificado]. [nao verificado]
 
 ## 01/01 05:33 · sessao be62ae19ed5a · HAIKU-OPERADOR-FAZ · leitura · origem=Code
 
@@ -1479,20 +1542,4 @@ Exigir ainda:
 
 Nada foi alterado. Igualdade efetiva do dinheiro, RED, mutantes e suíte integral [nao verificado]. [nao verificado]
 
-## 01/01 02:40 · sessao 1090bd6d1bc9 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
-
-RESUMO: achado | proximo: RED-CERTO, suíte e leitura final | onde: app/core/management/commands/gerar_diagrama.py:1062
-
-- **C-1** — Aplicada literalmente a linha da saída B. `gerar_diagrama.py:1062`. [nao verificado]
-- **C-2** — Teste com divisão da função intermediária e chamadas adicionais nos dois extremos. `test_piramide_dos_juizes.py:65-78`. [nao verificado]
-- **C-3** — Limite conhecido documentado com destino ESMERIL-V2. `test_piramide_dos_juizes.py:66`.
-
-**Contagem:** produto +1/-1, teste +15/-0. A linha literal autorizada tem **217 colunas**, em conflito com o teto de 200. Preservei C-1. `gerar_diagrama.py:1062`. [nao verificado]
-
-**Alarmes falsos remanescentes:** dividir a última função antes do juiz ou dividir a própria origem ainda altera os sítios comparados. `gerar_diagrama.py:1062`.
-
-**Defeito para plantar:** restaurar a comparação integral anterior dos sítios. Deve cair `test_limite_aceita_divisao_de_funcao_intermediaria`, na asserção da linha 78.
-
-Sintaxe conferida. Testes existentes intactos. RED, mutante e preservação dos 17 defeitos aguardam execução pela sessão [nao verificado]. [nao verificado]
-
-_2772 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2773 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
