@@ -20287,6 +20287,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 13:46:52 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f0a8592538 (4002 car., na trilha privada)
+
 **01/01 13:17:12 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:82867150e1 (451 car., na trilha privada)
 
 **01/01 13:04:24 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4389917cad (372 car., na trilha privada)
@@ -33000,3 +33002,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 13:42 colhido AEJ-GERADOR construtor_livro2/r.rc (13:40 rc=0): as três curas entraram, 199 de 200 e 320 de 320; a marca das duas abas não vencia e perderia o toque da manhã seguinte, defeito do meu pedido
 - 13:42 DESPACHO AEJ-GERADOR: a) acerto da volta 1, a marca vale cinco minutos, construtor_livro3 -> Codex
 - 13:42 colhido ENTRADA-LOTE26-0101 r.rc (13:41 rc=0): 13 linhas do que se lê, nenhuma abre obra; três perguntas esperam palavra
+- 13:45 PIRAMIDE-DOS-JUIZES, leitura final do botão de ciência: APROVADO, nada segura, três na fila; uma delas é pergunta de lei, a carta anexada depois do visto não pede nova abertura (final/laudo_ciencia.md)
+- 13:49 colhido AEJ-GERADOR construtor_livro3/r.rc (13:46 rc=0): a marca das duas abas vale cinco minutos; 199 de 200 e 320 de 320; commit em refs/rescaldo/livro3
+- 13:49 colhido PIRAMIDE-DOS-JUIZES r_apaga1/r.rc (13:45 rc=0): quatro grupos verdes, 180 módulos, cinco de cinco defeitos pegos
+- 13:49 DESPACHO AEJ-GERADOR: a) prova da volta 1, r_livro3, 28 defeitos -> pista | b) leitura atrás dela, verif_livro3 -> Codex
+- 13:49 colhido PIRAMIDE-DOS-JUIZES verif_apaga1/r.rc (13:48 rc=0): verde, uma na fila, a mesma já escrita no BACKLOG
+- 13:49 DESPACHO PIRAMIDE-DOS-JUIZES: a) leitura final do comando e do CSV que saem, final/q_apaga.md -> opus
