@@ -33243,3 +33243,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 17:51 colhido V3-MENOS-DE-UM-SEGUNDO-0101-1710 r.rc (17:50 rc=0): aval conferido no Codex, sem divergência; o construtor do motor abre
 - 17:51 colhido PILULA-UMA-MEDIDA construtor_colabg9/r.rc (17:51 rc=0): a gaveta da ficha saiu igual ao ensaio provado; commit d9734e5fb; a leitura do Codex abriu
 - 17:52 colhido PILULA-UMA-MEDIDA construtor_chamado2/r.rc (17:52 rc=0): o chamado aberto entregue pelo construtor; o fechamento confere contra o ensaio e chama a leitura
+- 17:53 colhido AEJ-GERADOR construtor_livro6/r.rc (17:52 rc=0): o livro entregue pelo construtor; o fechamento confere contra o ensaio e chama a leitura
+- 17:54 colhido PILULA-UMA-MEDIDA construtor_config2/r.rc (17:53 rc=0): a capa de Configurações igual ao ensaio; commit 78d79215e; a leitura do Codex abriu
+- 17:54 colhido PILULA-UMA-MEDIDA verif_colabg9/r.rc (17:53 rc=0): um bloqueio, sobre a linha do posto que não recebe foco na tela de hoje; no comboio a peça de Postos entra antes e o nome é botão; a prova com o botão de verdade corre na pista, sem mexer na peça
+- 17:54 colhido AEJ-GERADOR tempo3/r.rc (17:54 rc=0): medida do tempo do livro na árvore final, números no arquivo saida.txt
+- 17:55 colhido ENTRADA-LOTE49-0101 r.rc (17:54 rc=0): dezoito linhas julgadas; onze fecham, cinco são fatia do motor novo ou já absorvidas, duas esperam o Ronald (FERIADO-POR-POSTO parte P4 e FIO-E0-V4-CARTAO-DIZ-O-FATO); nenhuma vira obra
+- 17:55 colhido PILULA-UMA-MEDIDA verif_config2/r.rc (17:55 rc=0): leitura verde da capa de Configurações, sem bloqueio, três pontos de teste na fila
+- 17:55 DESPACHO ENTRADA-LOTE50-0101: dezoito linhas antigas -> Codex
+- 17:56 colhido PILULA-UMA-MEDIDA verif_chamado2/r.rc (17:56 rc=0): leitura verde do chamado aberto, sem bloqueio, dois pontos de teste na fila
+- 17:56 colhido O280 construtor_j3/r.rc (17:56 rc=0): o motor igual ao ensaio provado; commit 148f6ae7e; a leitura do Codex abriu
