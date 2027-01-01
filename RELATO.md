@@ -1,5 +1,6 @@
 
 
+PAREI: ! CLEAR | RESPONDIDA por clear_auto (19:26 01/01, retoma a fila pelo HANDOFF) | espera Ronald
 AVISO: CLEAR devido desde 05:16
 PAREI: ! AEJ-GERADOR, o livro dos toques não fechou na última volta | RESPONDIDA por LIVRO-TODA-CONFIRMACAO-0101-1915 (19:10 01/01, opção (a), toda confirmação ganha linha) | espera Ronald, só o livro e a parte que depende dele; o comboio desta noite sobe sem ele e as outras obras seguem
 O LIVRO ESTÁ GUARDADO, como você mandou, e nada dele está no ar. O que já está certo: todo toque das três portas ganha linha antes de o sistema decidir, a linha não se altera nem se apaga, a resposta é a de hoje, e os 43 defeitos plantados foram pegos. O que não fechou é só uma coisa: reconhecer, na hora do toque, qual é a primeira confirmação de um pedido, para não dar linha a ela. A leitura achou quatro cantos em que isso erra: duas abas pedindo no mesmo segundo; o banco falhando bem na hora de uma confirmação dupla; o servidor reiniciado entre o pedido e a confirmação; e um milésimo de segundo que sobra na hora da batida. Os três primeiros deixam uma confirmação sem linha; nenhum foi visto de verdade, saíram da leitura do código.
@@ -20299,6 +20300,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 19:28:02 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:8f5206c945 (262 car., na trilha privada)
+
 **01/01 19:20:58 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:4409d33309 (538 car., na trilha privada)
 
 **01/01 19:18:02 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:d6ff93fa11 (41 car., na trilha privada)
@@ -33358,3 +33361,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 19:23 DESPACHO GESTAO-HE-FORMA: verif_c -> Codex verificador, quando a prova fechar
 - 19:23 DESPACHO AEJ-GERADOR: verif_livro16 -> Codex verificador, quando o construtor e a prova fecharem
 - 19:24 DESPACHO ENTRADA-LOTE60-0101: 20 linhas -> Codex leitura
+- 19:25 DESPACHO ENTRADA-LOTE61-0101: 22 linhas -> Codex leitura
+- 19:25 O280, para quem retomar: o ensaio refs/ensaio/o280-j9 (dois casos de teste a mais, 16/20 e 43/45) está na pista3 nos pedidos 0101192019_96087ed9 (código certo), 0101192019_8fbc4af6 (x3) e 0101192020_1489360e (y8); certo verde e os dois defeitos caindo, largar logs/O280/r_j9/fecha.sh e logs/O280/construtor_j9/lanca.sh (base.txt = refs/rescaldo/o280-j8), e fechar com fecha_c76/quando.sh o280-j9 O280 construtor_j9 refs/ensaio/o280-j9 1e6a0ba63b r_j9 verif_j9 5617772a98
+- 19:25 PILULA-UMA-MEDIDA, para quem retomar: o ensaio refs/ensaio/tela-cinco2 está na pista3 no pedido 0101192204_96def6bd; verde, pôr @PROD@ e @TESTE@ no brief.modelo, o patch em x_1_troca.patch e base.txt = refs/rescaldo/c76c-elo7 em logs/PILULA-UMA-MEDIDA/construtor_tela5, largar lanca.sh e montar a prova com defeitos
+- 19:25 armados sozinhos: r_livro16 com verif_livro16, r_c com verif_c (fecha_c76/quando.sh), a medida de tempo do livro depois do pouso (logs/AEJ-GERADOR/tempo5/arma.sh), a bateria e o pouso do c76c
+- 19:26 colhido AEJ-GERADOR construtor_livro15/r.rc (19:20 rc=0): igual ao ensaio, 199 de 240 e 370 de 370; a prova com 37 defeitos corre em r_livro16 e a leitura está armada
+- 19:26 colhido ENTRADA-LOTE59-0101 r.rc (19:25 rc=0): 20 linhas, nenhuma obra nova; destinos no BACKLOG
+- 19:26 superado ENTRADA-LOTE61-0101 r.rc (19:25 rc=0): voltou em segundos sem abrir o código; refeito
+- 19:26 DESPACHO ENTRADA-LOTE61B-0101: 22 linhas -> Codex leitura

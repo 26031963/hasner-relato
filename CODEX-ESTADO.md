@@ -1,7 +1,11 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 19:27** · publicado em **01/01/2027 19:27** (UTC-3)
+> Ultima resposta processada: **01/01/2027 19:28** · publicado em **01/01/2027 19:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 19:28 · sessao 581815d7902a · - · - · origem=Ronald (tmux)
+
+Leitura concluída e referências enviadas ao agente principal. Nenhuma obra independente demonstrada nos itens examinados. Os saldos de divergência de cálculo pertencem à O280 ou exigem autorização sobre o motor (`app/docs/CORTES.md:3934-3943`). Nenhuma consulta executada em produção.
 
 ## 01/01 19:27 · sessao ce3a08560faf · - · - · origem=Ronald (tmux)
 
@@ -739,15 +743,4 @@ Para todas as sondas, repetir `(m,y)` em `[(12,2026),(1,2027)]`, com `i,f=janela
 
 **Nenhuma obra independente abre.** As fatias têm donas, os cadastros têm saída e as demais dependem de medida ou palavra. Não há pedido de construtor elegível. `CLAUDE.md:261-283`.
 
-## 01/01 18:46 · sessao 873baec3551a · - · - · origem=Ronald (tmux)
-
-- **2397 — ESPERA PALAVRA.** Registro sem vez de 27/11 permanece, apesar de encerrada a obra mãe em 24/12. Guardas de fechamento e juiz C7 existem. Não está provado saldo atual dos 145 casos históricos. Pergunta de sim/não enviada ao agente principal. `app/docs/BACKLOG.md:2397`, `:856`; `app/docs/PROMPTS.md:3178`; `app/chamados/models.py:176`, `:2154`; `app/chamados/signals.py:23`.
-- **2400 — JA FAZ (fatia 1); FECHAR (fatia 2).** A porta comum já recusa nascimentos, exige motivo na reabertura e liquida perguntas na cascata. Passivo exclusivamente dry-run, reversão arquivada sem prova. `app/docs/BACKLOG.md:749`, `:2084`; `app/chamados/services/trilha_reabertura.py:18`; `app/colaboradores/services/desligamento.py:229`; `app/docs/PROMPTS.md:3994`.
-- **2409 — LISTA AO DP para cadastro; FECHAR as fatias pousadas; JA FAZ para discordância com porta.** Destinos específicos por motivo existem. `app/folha/portas_retencao.py:17`, `:46`; `app/docs/BACKLOG.md:2409`, `:2410`, `:2530`, `:2560`; `app/docs/RELATO.md:7370`.
-- **2411 — FECHAR.** Absorvida pela E4C-F5-82-FALTA, já no ar. `app/docs/BACKLOG.md:2411`, `:2261`; `app/chamados/services/acoes_chamado.py:482`; `app/chamados/services/validacao.py:1583`.
-- **2413 — ESPERA PALAVRA.** Dona exige censo e nova autorização, teto proposto de duas voltas. Corte Caderno preserva evento e discussão original, sem construtor pelo próprio aval. `app/docs/BACKLOG.md:2173`; `app/docs/PROMPTS.md:2942`; `app/docs/CORTES.md:978`, `:979`, `:983`.
-- **2414 — FECHAR.** Absorvida pela porta de desligamento. `app/docs/BACKLOG.md:2414`, `:749`.
-
-Sondas por competência, referências aos campos e juízes reais, medidas históricas e interseções com obras guardadas foram encaminhadas ao agente principal. Nenhuma execução de produção, teste ou escrita foi realizada. [nao verificado]
-
-_3121 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3122 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
