@@ -1,7 +1,48 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 19:12** · publicado em **01/01/2027 19:12** (UTC-3)
+> Ultima resposta processada: **01/01/2027 19:14** · publicado em **01/01/2027 19:14** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 19:14 · sessao 96b5fd1b864b · AEJ-GERADOR · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 4 | proximo: fechar brief e abrir RED | onde: CLAUDE.md:213 [nao verificado]
+
+**a) Conferência por item**
+
+- (1) Verde. Gravar antes do julgamento respeita o propósito original do livro. `app/docs/CORTES.md:4961`.
+- (2) Verde. Retirar o passe e seus testes atende à L-111. `app/docs/LEIS.md:139`.
+- (3) Verde. A decisão da numeração fica para a parte 2 e o vigia permanece informativo. `app/docs/CORTES.md:4954`, `.claude/skills/crons-e-tabuleiro/SKILL.md:14`.
+- (4) Verde. A hora vazia na confirmação é compatível com o formulário existente. `app/templates/ponto/triagem/turno_confirmar.html:8`.
+- (5) Verde. Preserva a hora gravada pela porta única da batida. `app/ponto/registro_batida.py:230`.
+- (6) Verde. O desvio anterior à porta está expressamente reservado à parte 3. Anexo `x_4_tres_destravas.txt:9`. [nao verificado]
+- (7) Verde. A nova volta e seu teto foram expressamente autorizados. Anexo `x_1_aval.txt:12`, `CLAUDE.md:214`. [nao verificado]
+
+**b) Caso de origem**
+
+- 18:50 — apresenta a confirmação e nenhuma batida nasce. `app/ponto/views.py:337-351`.
+- 18:51 — grava uma entrada e devolve a tela de sucesso. `app/ponto/services/triagem_batida.py:721-732`, `app/ponto/services/triagem_batida.py:776-785`.
+- 18:53 — devolve `ja_registrada` com o ID da entrada das 18:51. Nenhuma nova batida, pela janela de cinco minutos. `app/ponto/services/triagem_batida.py:685-689`.
+- Observação 1. O caso precisa de turno aberto inferior a 14 horas, sem colisão ou outra entrada recente. `app/ponto/views.py:297-337`, `app/ponto/registro_batida.py:190-227`.
+
+**c) Outros caminhos sem linha**
+
+- Não identifiquei outro caminho normal de E/S, desde que o livro grave logo após identificar a pessoa e o tipo, antes da triagem. `app/ponto/views.py:267-294`.
+- Tipo ausente ou estranho fica fora do ramo E/S. Desligado com sessão válida passa pela triagem. `app/ponto/views.py:367`, `app/ponto/services/triagem_batida.py:35-126`.
+- Comunicado desvia apenas GET. A pergunta de confirmação e as respostas antecipadas ficam depois da gravação proposta. `app/ponto/views.py:274-278`, `app/ponto/views.py:350`, `app/ponto/services/triagem_batida.py:689`.
+- Observação 2. Existe também `confirmacao_foto_nome`, usada na recuperação original da foto. Preservar esse comportamento na prova. `app/ponto/views.py:349`, `app/ponto/services/triagem_batida.py:524`.
+- Observação 3. Pedido comum reenviado com hora preenchida idêntica merece conferência da unicidade herdada. Produtor desse caso no formulário [nao verificado]. `app/templates/ponto/triagem/apto.html:86-91`.
+
+**d) Hora da batida**
+
+- A prova abrange as três portas. Navegador lê `agora` em `app/ponto/services/triagem_batida.py:645`. APIs leem em `app/api/views_core.py:501` e `app/api/views.py:523`.
+- A duração completa da gravação precisa chegar à compensação em cada porta. A brecha do DELETE apontada no anexo era específica do navegador. Anexo `x_2_ultima_volta.txt:7`, `app/ponto/livro_marcacao.py:65-68` [nao verificado na cópia].
+
+**e) Vez, teto e rito**
+
+- Corretos. Vaga fora do motor, comboio posterior ao c76, vigia na subida seguinte. 240/370 no total com migration, uma volta e um acerto. Anexo `x_1_aval.txt:14-16`.
+- Seguram somente as classes expressamente enumeradas no TETO, além dos portões obrigatórios do rito. Anexo `x_1_aval.txt:16`, `CLAUDE.md:175-178`.
+- Rito compatível com mão única, suite certificada, APROVA-DIFF e merge/deploy no mesmo ato. `CLAUDE.md:163-178`, `app/docs/LEIS.md:135`.
+- Observação 4. A cópia não contém o livro guardado nem os arquivos físicos dos anexos. A ref, o tamanho 227/370, as medidas de produção e as provas executadas permanecem [nao verificado].
 
 ## 01/01 19:12 · sessao f1fa63621734 · ENTRADA-LOTE58-0101 · leitura · origem=Code
 
@@ -853,15 +894,4 @@ Nas sondas abaixo, repetir para `(mes,ano)=(12,2026),(1,2027)`. Contar pares dis
 
 **Nenhuma OBRA independente abre.** As duas fatias de O261 aguardam a dona, sem novo teto concedido, e eventual escrita em exportada exige `!`. CLAUDE.md:193,271–283; app/docs/BACKLOG.md:2346,2645.
 
-## 01/01 18:38 · sessao c036fbf962bf · - · - · origem=Ronald (tmux)
-
-- **2312 — FECHAR.** Medida encerrada 18/11, 54/54 somas coincidentes e zero dias com o campo realizado como causa. Código conserva a limitação ao previsto. `app/docs/RELATO-ARQUIVO.md:60192`, `app/ponto/services/dia_pago.py:401-421`.
-- **2313 — LISTA AO DP.** col741, 15/11, 718 min, vínculo terminado 30/10. A folha preserva horas trabalhadas fora da vigência parcial e o espelho lê o pago lavrado. O cadastro sem vínculo tem lista C14 existente. Incidência atual [nao verificado]. `app/ponto/services/fechamento.py:1027-1098`, `app/ponto/services/espelho.py:826-880`, `app/escala/services/cadastro_realidade.py:771-800`. Eventual cura estrutural do fechamento espera a palavra, vinculada à O280/v3. `app/docs/CORTES.md:3695,3701,3750`.
-- **2317 — ESPERA PALAVRA.** A tela mostra tipo e decisão, sem autoridade para origem ou disputa. A pergunta registrada segue sem resposta localizada. `app/docs/RELATO-ARQUIVO.md:44996`, `app/templates/ponto/espelho.html:206-210`. Ronald autoriza explicitar a origem no produtor e apresentar o ID da disputa?
-- **2319 — JA FAZ.** Feriado sem outro fato permanece sem card, opção deliberada. `app/docs/RELATO-ARQUIVO.md:44981`, `app/templates/ponto/espelho.html:181`.
-- **2321 — JA FAZ.** Calendário, espelho, PDF e API usam a origem comum das retratadas. 16 marcas/9 pessoas em 17/12 representam exposição, sem dano demonstrado. `app/ponto/services/marcacao_exibida.py:1-27`, `app/templates/colaboradores/partials/_calendario_grade.html:144-148`, `app/templates/ponto/espelho.html:269-271`, `app/relatorios/pdf_espelho.py:599-600`, `app/api/views.py:1632-1642`, `app/docs/BACKLOG.md:3455`.
-- **2322 (1–2) — FECHAR como entradas independentes.** Risco de leitura concorrente e exposição futura existem pelo código. Casos reais [nao verificado], impacto [nao medido]. Integração eventual com ESMERIL-V2 depende de nova palavra. `app/api/views.py:1380-1381,1460-1485,1585-1645`, `app/chamados/services/regularizacao_ext.py:127-168`, `app/docs/CORTES.md:3751`.
-
-Consultas, referências dos modelos e distinção entre correção externa e origem da batida encaminhadas ao consolidador. Nenhum arquivo gravado.
-
-_3112 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3113 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
