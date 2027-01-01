@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 20:23** · publicado em **01/01/2027 20:23** (UTC-3)
+> Ultima resposta processada: **01/01/2027 20:24** · publicado em **01/01/2027 20:24** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 20:24 · sessao c7c67e402e41 · QUARENTENA-VENCIDA · verificador · origem=Code
+
+RESUMO: verde | fila 4 | proximo: integrar a cura | onde: app/colaboradores/views.py:570
+
+1. **Lista correta.** A âncora de pessoa usa igualdade e a de dia usa prefixo com dois-pontos. `1:` não casa com `11:`. Só entram pautas sem pai. `app/pautas/services.py:492-496`
+
+2. **Permissão preservada.** Abrem a ficha usuários ativos autenticados com `ver_cadastro` e superusuários ativos. `app/colaboradores/views.py:558-570`, `app/colaboradores/mixins.py:348-362`
+
+   Esses usuários passam a ler texto, departamentos, data e estado da pauta. A restrição ao destinatário governa a marcação de lida e feita. Sigilo obrigatório do texto [nao verificado]. `app/templates/colaboradores/detalhe.html:81-84`, `app/pautas/services.py:245-284`
+
+3. **Tela.** Escape padrão do Django, texto limitado a 180 caracteres, até 20 pautas e rolagem vertical com altura máxima de 160px. `app/templates/colaboradores/detalhe.html:79-86`, `app/pautas/services.py:492-496`
+
+4. **Import.** Sem retorno circular nos imports examinados. `app/colaboradores/views.py:32`, `app/pautas/services.py:23-32`, `app/pautas/models.py:22-25`, `app/colaboradores/mixins.py:7-13`
+
+5. **Relógio e testes.** O congelamento da classe alcança `setUpTestData`, que monta as datas relativas. As verificações de A4, A8, donos, contador e lavra permanecem. `app/ponto/tests/test_esmeril_espelho.py:20-69`
+
+   A quarentena ficou vazia e o runner conserva a suíte quando não há entradas. `app/core/testes_em_quarentena.txt:1-5`, `app/core/runner_quarentena.py:115-123`
+
+   As três curas passaram e os três defeitos plantados foram derrubados. `x_5_placar.txt:1-6`
+
+6. **Teto respeitado pelo patch.** Produto 2/3, testes 5/15. `x_7_construtor.md:12` [nao verificado]
+
+**Fila**
+
+- Cobrir pauta própria de pessoa e dia alheio com IDs `1` e `11`. `app/pautas/tests/test_pauta_do_dia.py:47-57`
+- Conferir visualmente vinte pautas longas. [nao verificado]
+- Confirmar o numstat diretamente no Git, indisponível na cópia. [nao verificado]
+- Certificar a suíte completa além dos lotes apresentados. [nao verificado] [nao verificado]
 
 ## 01/01 20:23 · sessao 5d67d69f68e6 · PILULA-UMA-MEDIDA · construtor · origem=Code
 
@@ -567,49 +596,4 @@ Nenhum dos sete itens abre obra independente.
 
 Consultas e demais evidências encaminhadas ao agente principal. Todos os itens permanecem com teto zero para obra independente, conforme `CLAUDE.md:255-283`.
 
-## 01/01 19:20 · sessao cf42f5503e4a · AEJ-GERADOR · construtor · origem=Code
-
-RESUMO: verde | proximo: sessão executar RED, mutantes e suíte | onde: app/ponto/livro_marcacao.py:43
-
-Troca aplicada integralmente. Os três hashes dos arquivos resultantes coincidem com os do anexo `x_1_troca.patch`. Concordo com a troca. [nao verificado]
-
-### Decisões
-
-- **L-1.** Cada confirmação grava uma linha `nav_conf`. O pedido grava `navegador`. `app/ponto/livro_marcacao.py:43-48`.
-- **L-2.** A confirmação grava a hora do aparelho vazia. `app/ponto/livro_marcacao.py:33-47`.
-- **L-3.** Passe, relógio monotônico e reconhecimento do pedido removidos. As três chaves necessárias à batida foram preservadas. `app/ponto/views.py:343-352`.
-- **L-4.** Duração medida após sair da transação e descontada nas três portas. `app/ponto/livro_marcacao.py:38-40`, `app/ponto/services/triagem_batida.py:645`, `app/api/views.py:530`, `app/api/views_core.py:508`.
-- **L-5.** Janela de 14 horas removida. Confirmação sem batida ganha motivo próprio. `app/ponto/livro_marcacao.py:71-86`.
-- **L-6.** Prova das três portas inclui um segundo durante a gravação e outro ao terminar. `app/ponto/tests/test_livro_da_marcacao.py:225-250`.
-
-### Teto
-
-Medido por `git diff --numstat HEAD~1`, incluindo a migration.
-
-| Categoria | Total | Teto |
-|---|---:|---:|
-| Produto | 199 | 240 |
-| Teste | 370 | 370 | [nao verificado]
-
-### RED e mutantes
-
-Em `app/ponto/tests/test_livro_da_marcacao.py`:
-
-| Teste | RED esperado na BASE e mutante | [nao verificado]
-|---|---|
-| `test_RED_toda_confirmacao_ganha_linha`:206 | A BASE deixa a chave do passe e suprime a primeira linha de confirmação. Mutante que retorna antes de registrar uma confirmação. |
-| `test_RED_navegador_confirmacao_e_saida_com_pendencia`:194 | A BASE deixa de registrar uma das confirmações. Mutante que suprime a gravação de confirmação de entrada. |
-| `test_RED_contagem_hora_anterior_e_confirmacao_tardia`:328 | A BASE absorve o pedido pela janela de 14 horas e não classifica `confirmacao`. Mutantes que restauram essa janela ou retiram o motivo próprio. |
-| `test_RED_com_e_sem_o_livro`:242 | Mutante que mede a duração antes de sair da transação. A hora da batida deve divergir. |
-
-Execução e certificação dos RED e mutantes [nao verificado].
-
-### Passe e caminhos sem linha
-
-- Nenhum resto do passe encontrado no código. A verificação das sessões está prevista em `app/ponto/tests/test_livro_da_marcacao.py:222`. Sessões persistidas [nao verificado].
-- Nenhum desvio adicional encontrado no fluxo normal do formulário após o primeiro acesso. O livro é chamado antes da triagem. `app/ponto/views.py:265-284`.
-- **Ressalva herdada:** um POST comum com hora do aparelho idêntica a outra já gravada pode ter a inserção ignorada pela unicidade. `app/ponto/livro_marcacao.py:39`, `app/ponto/models.py:132-136`. Os formulários conferidos não produzem esse campo. `app/templates/ponto/triagem/apto.html:86-91`, `app/templates/ponto/triagem/turno_confirmar.html:8-13`. Ocorrência real [nao verificado].
-
-Diff restrito aos três arquivos autorizados, sintaxe Python conferida e `git diff --check` limpo. Entregue na cópia, sem commit. Suíte, banco e certificação aguardam a sessão. [nao verificado]
-
-_3134 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3135 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
