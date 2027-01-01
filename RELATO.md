@@ -32348,3 +32348,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 20:41 colhido O280 r_f8/r.rc (20:40 rc=1): 17 de 17 defeitos pegos, e duas quedas no código certo: um import sem uso e um caso cujo número esperado estava errado pela regra (noturno da extra em turno partido, 30 no lugar de zero); a conta do produto está certa; acerto curto no Codex (construtor_f8b)
 - 20:41 colhido O280 verif_f8/r.rc (20:40 rc=2): não abriu, porque a prova não fechou verde; refaz depois do acerto
 - 20:51 colhido PILULA-UMA-MEDIDA r_gaveta6/r.rc (20:23 rc=0): a gaveta da ausência refeita em cima da Central e do Vincular (448f815464), código certo verde nas duas cascas e todos os defeitos pegos; a leitura verif_gaveta4 larga sozinha quando a bateria do c69 soltar o Codex
+- 21:18 colhido CENTRAL-DE-ACAO-LISTA-F5 c69/host3/r.rc (21:16 rc=0): 149 selos verdes na árvore do c69; o pouso conferiu as provas e abriu o primeiro elo às 21:17
+- 21:18 colhido AEJ-GERADOR verif_2/r.rc (21:17 rc=0): verde, fila 4; os textos entram no c70, elo 5
+- 21:18 colhido PILULA-UMA-MEDIDA verif_gaveta4/r.rc (21:18 rc=0): verde, fila 4; leitura final da gaveta aberta no opus (final/q_gaveta.md, árvore f970ef0bef)
+- 21:18 DESPACHO PILULA-UMA-MEDIDA: leitura final da gaveta -> opus (verificador)
+- 21:18 colhido RESPOSTA-INTERVALO-TETO-3112-2028 r.rc (21:18 rc=0): aval conferido, divergências 0, recibo gravado; INTERVALO-PELO-ADMIN construtor_3 (última volta, 390 e 340) solto e em andamento no Codex

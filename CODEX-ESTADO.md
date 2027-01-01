@@ -1,7 +1,134 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 20:30** · publicado em **31/12/2026 20:35** (UTC-3)
+> Ultima resposta processada: **31/12/2026 21:18** · publicado em **31/12/2026 21:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 21:18 · sessao 5a05882f0570 · O280 · construtor · origem=Code
+
+RESUMO: verde | proximo: prova na pista pela sessão | onde: app/ponto/tests/test_v3_noturno_dos_julgados.py:110
+
+- **A-1.** Import sem uso removido e `_he` importado diretamente de sua origem. `app/ponto/calculador/noturno.py:8`, `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:4`.
+- **A-2.** Noturno da extra corrigido de 30 para 0. `app/ponto/tests/test_v3_noturno_dos_julgados.py:110`.
+
+**Conta manual de A-2** (`app/ponto/tests/test_v3_noturno_dos_julgados.py:110`)
+
+- Trabalho de relógio = 360 min.
+- Trabalho noturno = 240 min.
+- Trabalho legal = 120 + 240 × 60/52,5 = 394,2857 min.
+- Extra = 394,2857 − 300 = 94,2857 min.
+- Início da extra = 07:00 − 94,2857 min ≈ 05:25:43.
+- Extra noturna = **0 min**.
+
+**Mutante proposto:** trocar `reverse=True` por `reverse=False` na ordenação dos trechos elegíveis, fazendo a extra consumir primeiro o trecho noturno. `app/ponto/calculador/he_diaria.py:44`. [nao verificado]
+
+**Diff conferido:** 1 linha de produto e 3 de teste, dentro do teto. `git diff --check HEAD` passou. Sem commit. [nao verificado]
+
+Suíte e mutante aguardam certificação pela sessão. Os anexos foram consultados pelo texto fornecido, pois os arquivos locais estavam ausentes. [nao verificado] [nao verificado]
+
+## 31/12 21:18 · sessao 459c2db37729 · INTERVALO-PELO-ADMIN · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 4 | proximo: registrar aval e recibo, despachar ultima volta na vaga prevista | onde: CLAUDE.md:277 [nao verificado]
+
+- **(1) Confere.** As quatro curas, a prova financeira e os acertos técnicos respeitam o escopo autorizado. CLAUDE.md:29-34,183-188.
+- **(2) Confere.** O novo teto de 390/340 substitui expressamente o de 370/290, mantendo duas voltas. CLAUDE.md:277-281.
+- **(3) Confere.** Esgotado o teto ou reprovada a última volta, cabe guardar a peça e entregar a lista ao DP. Os bloqueios do PRINCÍPIO continuam valendo. CLAUDE.md:167-174,277-283.
+- **VEZ — Confere.** O corte Ronald determina a prioridade, preservando os comboios montados. CLAUDE.md:211-215, app/docs/CORTES.md:3753.
+- **Proibido — Confere.** Preserva o escopo, o limite de voltas e a competência entregue. CLAUDE.md:193-195, app/docs/CORTES.md:3755.
+- **Pronto — Confere.** RED, provas financeiras, mutantes, verificação independente, suíte certificada e opus final atendem ao rito de mão única. CLAUDE.md:22-23,175-179, app/docs/LEIS.md:138,159, app/docs/CORTES.md:4103.
+
+**Observações**
+
+1. O impacto informado de 12 colaboradores, 17 dias e 1.040 minutos supera o limite de entrada. app/docs/CORTES.md:3744, app/docs/RELATO.md:348, CLAUDE.md:270. Estratificação integral [nao verificado].
+2. A estimativa do laço de 388/338 cabe no novo teto. Contagem efetiva e comprovação das curas [nao verificado].
+3. Os avais posteriores e o PROXIMO foram considerados pelo texto fornecido. Registro na cópia [nao verificado].
+4. Disponibilidade da vaga, dependência atual da Central e composição do c69 [nao verificado].
+
+**Contradições internas:** nenhuma identificada. A prova do mês fechado pode ocorrer em teste e sombra, preservando o gravado entregue. app/docs/LEIS.md:127,159.
+
+## 31/12 21:18 · sessao abecae08ba38 · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: verde | fila 4 | proximo: Opus final | onde: app/ponto/tests/test_smoke_gaveta_ausencia.py:119
+
+**1. Nenhuma conferência enfraquecida.** O acerto preserva as asserções, os cinco POSTs, os estados finais e o período gravado. `x_1_so_a_volta.patch:5-29`, `app/ponto/tests/test_smoke_gaveta_ausencia.py:130-140`.
+
+O instante permanece equivalente. A classe ancestral congela o relógio usando `cls.RELOGIO`, definido neste teste como 31/12/2026 às 12h UTC. `app/chamados/tests/test_resolver.py:43`, `app/ponto/tests/test_smoke_gaveta_ausencia.py:103,119`.
+
+**2. Nenhum censo afrouxado.**
+
+- A chamada ao relógio foi eliminada. Restaurá-la seria detectado pelo selo. `app/core/tests/test_selo_teste_sem_relogio.py:33-45,67-70`.
+- A herança do congelamento e o navegador pelas portas reais foram preservados. `app/ponto/tests/test_smoke_gaveta_ausencia.py:102-103,123-132`.
+- Os cinco censos verdes às 20:09 constam do relato fornecido. Execução independente e RED específico do relógio [nao verificado].
+
+**3. Aval respeitado.** Duas adições, três remoções, um único arquivo de teste e zero linhas de produto no diff apresentado. `x_1_so_a_volta.patch:1-29`, `x_3_aval.txt:4-6`. Comparação independente com o commit-base [nao verificado]. [nao verificado]
+
+**4. Placar integralmente verde.** [nao verificado]
+
+| Defeitos plantados | Capturados | Conferência |
+|---|---:|---|
+| g1–g9 | 9/9 | `test_base_grande` |
+| n1–n7 | 7/7 | `test_base_menor` |
+| v1, v3 | 2/2 | `test_base_menor` |
+| v2, v4 | 2/2 | `test_app_menor` |
+
+Fonte `x_5_placar.txt:8-27`. Todos os 20 defeitos têm `certo=sim`. A asserção exata que disparou cada falha [nao verificado].
+
+As sete rodadas `cura_*` somam **41 testes aprovados, zero falhas**. `x_5_placar.txt:1-7`. [nao verificado]
+
+**Fila:** quatro pendências anteriores, sem novo bloqueio criado pelo acerto. `x_4_leitura_anterior.md:27-32`, `x_1_so_a_volta.patch:5-29`.
+
+## 31/12 21:17 · sessao 8a5ad0d0a359 · AEJ-GERADOR · verificador · origem=Code
+
+RESUMO: verde | fila 4 | proximo: seguir para a leitura final | onde: app/templates/core/glossario.html:150
+
+## 1. B1 — Curado
+
+A expressão “deve gerar o AEJ” apresenta uma obrigação legal. As cinco pendências permanecem explícitas. Nenhuma frase nova induz a entender que essas funções já existem. `app/templates/core/glossario.html:145–156`.
+
+A página de entrada mantém somente a conformidade com a CLT. `app/templates/core/landing.html:20`.
+
+## 2. Precisão — Aprovada
+
+As quatro correções correspondem ao solicitado na leitura anterior.
+
+- REP-A limitado à vigência do instrumento coletivo. `app/templates/core/glossario.html:145`.
+- REP-P em servidor dedicado ou nuvem. `app/templates/core/glossario.html:145`.
+- Imutabilidade da marcação original. `app/templates/core/glossario.html:150`.
+- Acesso do empregado ao comprovante. `app/templates/core/glossario.html:150`.
+
+A redação apresenta requisitos, sem afirmar seu cumprimento pelo Hasner WK. A conferência jurídica independente do texto compilado permanece [nao verificado].
+
+## 3. Teste — Brecha fechada [nao verificado]
+
+O placar fornecido registra sete testes aprovados no código correto e quatro defeitos detectados nas conferências esperadas. `x_5_placar.txt:1–5`. [nao verificado]
+
+| Defeito | Resultado | Asserção correspondente |
+|---|---|---|
+| a1 — gera o AEJ | Detectado | `app/core/tests/test_glossario_rep_p.py:10` |
+| a2 — título antigo | Detectado | `app/core/tests/test_glossario_rep_p.py:13` |
+| a3 — pendência antiga | Detectado | `app/core/tests/test_glossario_rep_p.py:11` |
+| a4 — entrada com Portaria | Detectado | `app/core/tests/test_glossario_rep_p.py:19–20` |
+
+A restauração isolada do antigo parágrafo de obrigações também falharia por ausência de “deve gerar o AEJ”. `app/core/tests/test_glossario_rep_p.py:10`.
+
+## 4. Teto — Cumprido
+
+| Entrega | Contagem pelo x_1 | Teto |
+|---|---:|---:|
+| Glossário | 5 linhas trocadas | |
+| Landing | 1 linha trocada | |
+| **Total produto** | **6** | **15** |
+| **Teste** | **20** | **20** | [nao verificado]
+
+Conferido pelo anexo `x_1_peca.patch` fornecido e pelo arquivo de teste da cópia. [nao verificado]
+
+## 5. Fila — Quatro pontos preexistentes
+
+1. Tolerância diária. `app/templates/core/manual.html:378`, `app/templates/core/glossario.html:101`.
+2. Retenção de dados. `app/templates/core/privacidade.html:131–133`.
+3. Referência à Portaria no espelho. `app/templates/relatorios/espelho_pdf_avulso.html:9`.
+4. Evidência alternativa ao AFD. `app/templates/core/glossario.html:155`.
+
+**Nenhum bloqueio novo.** Os textos e o teste da cópia correspondem à peça fornecida. Os anexos foram consultados pelo dado raspado. Identidade do commit e reexecução da prova [nao verificado]. [nao verificado]
 
 ## 31/12 20:30 · sessao fd6d0441918b · O280 · construtor · origem=Code
 
@@ -1385,116 +1512,4 @@ RESUMO: verde | proximo: Code validar RED e mutante | onde: app/ponto/tests/test
 
 Sintaxe válida. Diff entregue na cópia. Suíte e RED pendentes de certificação pelo Code. [nao verificado]
 
-## 31/12 19:06 · sessao ad3ab70fc2d5 · CENTRAL-DE-ACAO-LISTA-F5 · leitura · origem=Code
-
-RESUMO: não cabe | proximo: aval curto para A, B e C, seguido de nova certificação | onde: CLAUDE.md:31
-
-**1. A LEI**
-
-- L-004 exige escopo literal. Esgotado o teto, cabe reduzir ou encerrar (app/docs/LEIS.md:62, CLAUDE.md:231-236).
-- Central: “a peca segue como esta” e “Proibido [...] mudar outro teste”. O adiamento ao próximo comboio não autoriza novas edições (anexo x_2_aval_central.txt:6-10). [nao verificado]
-- Gaveta: “sobe como esta” e “sem mexer na arvore”. A volta excepcional já foi consumida (anexo x_3_aval_gaveta.txt:4-7).
-- A inteira verde continua obrigatória. Comboio vermelho se separa (CLAUDE.md:175-176, .claude/skills/raias-e-pouso/SKILL.md:41-46).
-- Precedente direto: dois testes derrubados pela junção receberam aval específico para quatro linhas de teste e nova leitura final (app/docs/CORTES.md:3235, app/docs/LEIS.md:824).
-- **LACUNA específica:** inexiste regra expressa dispensando a contagem de volta para reparos na inteira após esgotamento do teto. A dispensa existente refere-se à volta intermediária (CLAUDE.md:150-154).
-
-**2. O CONTEÚDO**
-
-- **A resolve:** `markup_sem_prosa` remove comentários Django e HTML. Preserva scripts e comentários JS (app/core/censo_fonte.py:125-133). O import satisfaz o censo dos migrados (app/core/tests/test_o20_contrato_julga_codigo.py:225-231).
-- Testes 01 e 02 conservam os oito filtros, quatro disparadores e unicidade dos IDs. O botão ativo plantado com filtro faltante continua vermelho (app/chamados/tests/test_contract_filtros_painel.py:28-47).
-- Teste 03 continua encontrando `function atualizarPlacar`. Persiste a fragilidade de aceitar `filtros-efetivos` também em comentário JS (app/templates/chamados/painel_gestao.html:252-264, app/chamados/tests/test_contract_filtros_painel.py:49-58).
-- Testes 04 e 05 conservam as exigências de atributos do recorte e autocomplete (app/chamados/tests/test_contract_filtros_painel.py:60-78).
-- Confirmação experimental dos cinco testes e dos demais defeitos plantados [nao verificado]. [nao verificado]
-- **B e C resolvem:** ambas as cenas já congelam 31/12 às 12h por herança. Usar instante fixo UTC elimina as chamadas acusadas, preservando a fixture (app/chamados/tests/test_resolver.py:42-44, app/chamados/tests/test_central_filtro.py:63-101, app/ponto/tests/test_smoke_gaveta_ausencia.py:104-120).
-
-**3. OUTROS CENSOS**
-
-A leitura executada em memória confirmou ausência de acusações adicionais por empréstimo de setup, lançamento Chromium e cobertura de portas (app/core/tests/test_selo_freeze_setup_nao_emprestado.py:115, app/core/tests/test_selo_smoke_processo.py:2555, app/core/tests/test_contract_smoke_porta.py:38).
-
-Comando sem banco para conferir esses cinco censos conjuntamente, em ambiente com Django instalado [nao verificado]:
-
-```bash
-cd app && python -B -c 'from django.conf import settings; settings.configure(); import django, unittest; django.setup(); unittest.main(module=None)' \
-  core.tests.test_o20_contrato_julga_codigo.CensoDosContratosTest \
-  core.tests.test_selo_teste_sem_relogio.TesteSemRelogioTest \
-  core.tests.test_selo_freeze_setup_nao_emprestado.SeloFreezeSetupNaoEmprestadoTest \
-  core.tests.test_selo_smoke_processo.SmokeProcessoTest.test_todo_lancamento_de_chromium_passa_pelo_helper \
-  core.tests.test_contract_smoke_porta.ContratoSmokePortaTest
-```
-
-## 31/12 19:04 · sessao cd4c7135042c · - · - · origem=Ronald (tmux)
-
-A cabe tecnicamente: a limpeza remove apenas comentários Django e HTML, substituindo-os por espaço (`app/core/censo_fonte.py:125–133`). Preserva `<script>` e comentários JavaScript.
-
-- 01 mantém os oito filtros e os quatro disparadores, inclusive rejeitando botão ativo com filtro faltante (`app/chamados/tests/test_contract_filtros_painel.py:28–41`).
-- 02 mantém a unicidade dos IDs (`:43–47`).
-- 03 continua encontrando `function atualizarPlacar`, a leitura de `filtros-efetivos` e o `.catch(` (`:49–58`, `app/templates/chamados/painel_gestao.html:252–264,297`). O comentário JS também continua presente (`:253–256`).
-- 04 conserva os cinco atributos dos dois fragmentos ativos (`app/chamados/tests/test_contract_filtros_painel.py:60–67`, `app/templates/chamados/partials/_lista_chamados.html:2–5`, `_lista_resumo.html:2–5`).
-- 05 mantém a exigência de `autocomplete="off"` (`app/chamados/tests/test_contract_filtros_painel.py:69–78`, `app/chamados/views.py:881–884`).
-
-Nenhuma dessas verificações perde conteúdo ativo. A confirmação experimental de todos os defeitos plantados, incluindo os dois mencionados no aval, permanece [nao verificado].
-
-## 31/12 19:04 · sessao b649b4100005 · - · - · origem=Ronald (tmux)
-
-**Não cabe automaticamente.** O teto de linhas comporta A, mas o escopo do aval é literal (CLAUDE.md:31-32, app/docs/LEIS.md:62). Esgotadas as voltas, cabe reduzir ou encerrar (CLAUDE.md:231-236,277-281).
-
-- A regra de retorno ao construtor sem gastar verificador refere-se à volta do meio (CLAUDE.md:150-154). A dispensa para a íntegra após a última volta é **LACUNA**.
-- A inteira verde continua obrigatória (CLAUDE.md:175-176, .claude/skills/cura-e-selos/SKILL.md:44-51). Comboio vermelho exige separação (.claude/skills/raias-e-pouso/SKILL.md:41-46).
-- Os avais fornecidos limitam expressamente a última volta. Central: “segue como esta”, “Proibido [...] mudar outro teste”. Gaveta: “sobe como esta” e “sem mexer na arvore” (anexos fornecidos; respectivos arquivos físicos [nao verificado]). [nao verificado]
-- Precedente direto: dois testes derrubados pela junção receberam aval específico de quatro linhas de teste, releitura e leitura final nova (app/docs/CORTES.md:3235, app/docs/LEIS.md:824).
-- A saída é pedir aval curto para os três reparos e recertificar a árvore. O próximo comboio continua condicionado à inteira verde (CLAUDE.md:175-176). [nao verificado]
-
-## 31/12 19:00 · sessao 1171975f38bb · INTERVALO-PELO-ADMIN · construtor · origem=Code
-
-RESUMO: achado | proximo: Code rodar as suítes e os mutantes | onde: app/ponto/services/intervalo_admin.py:157
-
-Diff entregue na cópia, sem commit. [nao verificado]
-
-### K-1 a K-9
-
-- **K-1** — Montagem de col990 com as marcas 07:00, 13:20, 14:20 e 15:20. O teste exige 440 minutos trabalhados, pausa indenizada de 60 para zero, dois turnos para um, vizinho preservado e reversão da conta. `app/ponto/tests/test_intervalo_admin.py:33`, `:68`.
-- **K-2** — Montagens `aberto`, `duas_longas` e noturna do item 4 incorporadas. A noturna usa escala 6x1, das 22:40 às 07:00, e exige 440 minutos trabalhados. Seu resultado na pista permanece [nao verificado]. `app/ponto/tests/test_intervalo_admin.py:149`, `:157`, `:167`.
-- **K-3** — Trava e derrubada condicionadas à marca de intervalo. Flip humano recuperou a trava anterior. A releitura conserva a recusa quando surge uma confirmação sem a trava da empresa. `app/ponto/registro_batida.py:388`, `:413`, `:436`, `:506`, `:512`; `app/ponto/services/flip_batida.py:24`.
-- **K-4** — As três antecipações de trava foram examinadas individualmente.
-  - `acoes_chamado.py:389` permanece necessária nas chamadas diretas. Dispensa a aquisição repetida quando a empresa já está travada. A batida é lida depois da trava do colaborador, em `:404`.
-  - `fio.py:1025` permanece somente para `estado_primeiro`, porque `reler_chamado_vivo` trava o colaborador em `acoes_chamado.py:65`. A leitura das batidas ocorre posteriormente, em `fio.py:1037`.
-  - `regularizacao_ext.py:106` permanece porque os alvos são lidos depois das travas, em `:130` e `:135`. Condicionar essas antecipações à marca exigiria leitura adicional ou alteração da ordem existente.
-- **K-5** — Dublês completados exclusivamente com `is_intervalo`. `app/ponto/tests/test_feriado_um_juiz.py:171`, `:234`; `app/ponto/tests/test_razao_sobra_c15n_sem_banco.py:48`; `app/ponto/tests/test_resolver_f1a.py:217`; `app/chamados/tests/test_fila_validar_lote.py:52`.
-- **K-6** — Selo exige três botões na linha e os três dentro do painel. `app/core/tests/test_selo_espelho_sinais.py:114`.
-- **K-7** — Leitura das ofertas tolera batidas sem o atributo e exige oferta exclusivamente na saída correta. `app/colaboradores/tests/test_intervalo_admin_calendario.py:23`; `app/ponto/services/intervalo_admin.py:142`.
-- **K-8** — O defeito demonstrado pela montagem aberta estava na exigência de lavratura do oráculo. Corrigido pela conclusão efetiva do motor. `app/ponto/services/intervalo_admin.py:157`.
-- **K-9** — `relavrar` utiliza `apos_lavra`. Ausência da conclusão ou falha técnica recusa o ato com a frase prevista. Retirada integralmente a passagem acrescentada de `lavras_completas`. `app/ponto/services/intervalo_admin.py:157`; `app/ponto/services/fechamento.py:2323`, `:2367`, `:2382`.
-
-### Teto
-
-Medido por `git diff --numstat 6a41a8ed76`.
-
-| Peça | Adições | Teto |
-|---|---:|---:|
-| Produto | 368 | 370 |
-| Testes | 290 | 290 | [nao verificado]
-
-Análise sintática e `git diff --check` concluídos sem erros. Nenhuma linha Python acrescentada acima de 160 colunas. Suítes, RED e mutantes [nao verificado], conforme o rito solicitado.
-
-### Doze defeitos para plantar
-
-Os mutantes abaixo estão especificados para o Code executar. Todos permanecem [nao verificado] quanto ao resultado da execução.
-
-| Nº | Trecho literal e troca | Teste que deve cair | [nao verificado]
-|---:|---|---|
-| 1 | `turnos = [t for t in antes if t.data_turno == dia]` → acrescentar logo depois `if len(turnos) != 1: return [], 'Exige turno único.'` em `app/ponto/services/intervalo_admin.py:83`. | `test_origem_par_repetir_desfazer`, `test_oferta_e_desfazer_mesma_saida_e_custo_do_mes`. |
-| 2 | `Batida.objects.filter(pk__in=dados['pks']).update(is_intervalo=valor)` → usar `dados['pks'] if valor else dados['pks'][:1]` no filtro. `app/ponto/registro_batida.py:353`. | `test_origem_par_repetir_desfazer`. |
-| 3 | `if vao < motor._intra_minima(dia, bruto) - TOLERANCIA_INTRA_MIN:` → retirar `- TOLERANCIA_INTRA_MIN`. `app/ponto/services/intervalo_admin.py:65`. | `test_limites_da_pausa_devida`. |
-| 4 | `if vao > 120:` → `if vao > 121:`. `app/ponto/services/intervalo_admin.py:63`. | `test_limites_da_pausa_devida`. |
-| 5 | `if paga:` e `if competencia_ja_paga(*chave):` → `if False:` nos respectivos pontos. `app/ponto/services/intervalo_admin.py:58`, `:214`. | `test_entregas_recusam_as_duas_acoes`, `test_entrega_entre_batida_e_passada`. |
-| 6 | `if gravada.is_intervalo and _derrubar_intervalo(gravada, acao, ator or getattr(request, 'user', None)):` → `if False:`. `app/ponto/registro_batida.py:436`. | `test_alteracao_de_qualquer_ponta_e_foto`, inclusive a confirmação concorrente sem trava. |
-| 7 | `if not lavradas:` → `if not lavradas or not linhas_do_periodo(colab, dia, dia, versao='oraculo').get(dia):`. `app/ponto/services/intervalo_admin.py:163`. | `test_termina_em_entrada_e_conserva_pendencia`. |
-| 8 | `if len(pares) != 1 or [b.pk for b in pares[0]] != [b.pk for b in bs]:` → trocar `len(pares) != 1` por `not pares`. `app/ponto/services/intervalo_admin.py:187`. | `test_duas_duplas_e_marca_de_trabalhou`. |
-| 9 | `if not lavradas:` → `if False:`. `app/ponto/services/intervalo_admin.py:163`. | `test_trilha_e_lavra_falham_atomicamente`, `test_falha_da_passada_tem_retry`. |
-| 10 | Retirar `not tem_acao(ator, 'regularizar_batida') or` de `app/ponto/services/intervalo_admin.py:169` e `or not tem_acao(request.user, 'regularizar_batida')` de `app/ponto/views.py:3532`. | `test_competencia_11_e_permissao`, `test_sem_permissao_sem_botao`. |
-| 11 | Inserir `return` imediatamente após `relavrar(colab, dia)` e antes de `ch, _ = ChamadoColaborador.abrir(...)`. `app/ponto/services/intervalo_admin.py:223`. | `test_passada_celular_e_manual_entram_na_resolver`. |
-| 12 | `if any(nova.colaborador_id == log.objeto_id and ini < nova.timestamp < fim for nova in novas):` → `if True:`. `app/ponto/services/intervalo_admin.py:239`. | `test_passada_sem_conflito_ate_duas_consultas`. |
-
-**Pendente da sessão** — confirmar a montagem noturna, o verde dos testes antigos e novos e a morte dos doze mutantes [nao verificado]. [nao verificado]
-
-_2691 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2695 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
