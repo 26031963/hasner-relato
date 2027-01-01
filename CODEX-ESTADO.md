@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 17:55** · publicado em **01/01/2027 17:54** (UTC-3)
+> Ultima resposta processada: **01/01/2027 17:56** · publicado em **01/01/2027 17:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 17:56 · sessao f0338bc78d6b · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: verde | fila 2 | proximo: suíte do comboio | onde: app/chamados/tests/test_chamado_no_modelo.py:88
+
+1. **Quadro a quadro**, comparando com o anexo x_1:
+- Cabeçalho, identificação, situação, urgência, datas, Voltar, troca de plantão e Meu Atendimento preservados. `app/templates/chamados/detalhe_local.html:11-68`
+- Descrição, atualizações, autores, horários e PDF preservados. `app/templates/chamados/detalhe_local.html:73-114`
+- Escala, agenda, horários e folgas continuam disponíveis ao titular nas condições anteriores. `app/templates/chamados/detalhe_local.html:117-182`
+- Ausência, comprovante, endereço de validação, exceção, GPS e advertências preservados. `app/templates/chamados/detalhe_local.html:185-253`
+- Disputa, perguntas, reabertura, espelho e resposta preservados, com os ajustes autorizados. `app/templates/chamados/detalhe_local.html:256-394`
+
+2. **Formulários.** Mesmos destinos, ações, campos e confirmações. Para gestor de outra área, os dois controles impedidos viraram avisos, sem formulário. `app/templates/chamados/detalhe_local.html:218-229,274-291`
+
+3. **Competência correta.** Usa a data local, empresa do colaborador e mês/ano do fim da janela. A única consulta adicional identificada busca o corte da empresa. `app/chamados/services/acoes_chamado.py:565-576`, `app/ponto/janelas.py:36-75`
+- A escolha manual continua chegando ao gerador do PDF. `app/relatorios/views.py:1048-1064`
+
+4. **Disputa.** A frase nova é verdadeira. O cálculo inclui a pessoa e o fechamento pode ser gravado. Furos do espelho ainda podem reter a exportação. `app/ponto/services/fechamento.py:820-823`, `app/ponto/models.py:497-508`
+
+5. **Cores.** Recusas de escala, agenda, GPS e autorização com advertência ficam vermelhas, inclusive no hover. Demais envios azuis. `app/templates/chamados/detalhe_local.html:135,176,245-247`, `app/static/css/hasner-ponto.css:378-410`
+
+6. **Fila 1.** O navegador conferiu larguras, campos, rolagem e ações nas três resoluções. Texto excepcionalmente comprido, cor efetivamente renderizada no hover e toque nativo [nao verificado]. `app/chamados/tests/test_chamado_no_modelo.py:91-137`
+
+7. **Aplicativo.** Meu Atendimento pode encaminhar ao detalhe pelos arquivados. A API entrega situação e rótulo em JSON. Leitura da classe HTML pelo aplicativo nativo [nao verificado]. `app/templates/chamados/partials/_meus_arquivados.html:11-12`, `app/api/views.py:1142-1155`
+- **Fila 2.** A prova força a casca do aplicativo no teste. O detalhe continua herdando `base.html`, como antes. `app/chamados/tests/test_chamado_no_modelo.py:88-107`, `app/templates/chamados/detalhe_local.html:1`
+
+8. **CSS.** Todas as regras acrescentadas estão restritas a `#chamado-aberto`. `app/static/css/hasner-ponto.css:406-432`
+
+9. **Teto.** Pelo anexo x_1, 176 linhas brutas de produto, até 174 descontando os dois condicionais deslocados. Teste 139/140. `app/templates/chamados/detalhe_local.html:218,275`, `app/chamados/tests/test_chamado_no_modelo.py:138`, `app/api/tests/test_rotulo_da_espera_no_app.py:85`
+
+**Prova fornecida:** cura verde e 14 defeitos plantados detectados. `x_5_placar.txt:1-15` [nao verificado]
+
+A cópia não contém histórico Git. Comparação realizada pelo patch fornecido. Fotos de antes e depois [nao verificado].
 
 ## 01/01 17:55 · sessao 391de602decf · PILULA-UMA-MEDIDA · verificador · origem=Code
 
@@ -661,18 +694,4 @@ Sonda 1996/1997: `LogAuditoria.objects.filter(acao='estado_chamado',modelo='Cham
 **PROIBIDO** — Tocar produção durante a prova, motor, juízes, crons, dados e migrations. `CLAUDE.md:158,193–196`.
 **TETO** — Uma volta proposta, prova isolada e pouso próprio de instrumento. `app/docs/LEIS.md:133`, `CLAUDE.md:277–281`.
 
-## 01/01 16:42 · sessao 20fb4d4df40d · - · - · origem=Ronald (tmux)
-
-**1996–1997 — JA FAZ.** As duas linhas foram absorvidas por REABRIR-PERGUNTA-A-PREMISSA, pousada em `bdfad18fe`. Fechar e reabrir passam pela mesma premissa. O vigia conta exclusivamente trocas sem fato novo. Janeiro e dezembro [nao medido]. `app/docs/BACKLOG.md:1910`, `app/chamados/models.py:1442-1468`, `app/chamados/services/vigia_loop.py:19-57`.
-
-**1998 — JA FAZ.** Seis crons são vigias e o termômetro é prazo. Os eventos substituíram as varreduras, com guarda de recursão, selo da ordem dos receivers e teto do chokepoint. `app/config/crons.py:2196-2258`, `app/ponto/signals.py:102-114`, `app/ponto/tests/test_c3_ordem_dos_receivers_da_batida.py:83-112`, `app/ponto/tests/test_selo_chokepoint_escrita.py:73`.
-
-**1999 — ESPERA PALAVRA.** O degrau 2 permanece linear. Sua migração consta nominalmente no grupo congelado em 29/12. Autoriza retomar o degrau 2 perguntando ao juiz do papel do par? `app/ponto/services/lastro.py:354-369`, `app/docs/BACKLOG.md:963`, `app/docs/CORTES.md:3695-3707`.
-
-**2000 — OBRA de instrumento pela exceção da moratória.** O erro determinístico de endereço permanece, com suíte vermelha no marco B2 e escrita na árvore viva documentadas. Um comando de cópia explícito e a orientação correta no selo constituem uma volta sugerida. `bin/gerar_diagrama.py:15-16`, `app/core/tests/test_selo_diagrama_do_codigo.py:47`, `app/docs/RELATO-ARQUIVO.md:50364`, `app/docs/BACKLOG.md:3445`.
-
-**2001–2002 — JA FAZ.** O intervalo atual comporta a duração versionada da sombra e o listar converte os horários em base decimal. `app/config/crons.py:248-249`, `app/config/crons_duracao.json:91`, `bin/deploy_agendado.sh:90-92`.
-
-As consultas detalhadas e os casos de origem foram transmitidos ao agente principal. Nenhuma suíte ou consulta de produção foi executada. [nao verificado] quanto ao estado efetivo de produção. [nao verificado]
-
-_3066 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3067 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
