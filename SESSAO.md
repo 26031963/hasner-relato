@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 01/01/2027 07:44:10.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (46.9 MB). Acoes na janela: **1243**.
+**Medido em 01/01/2027 07:49:44.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (47.0 MB). Acoes na janela: **1245**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 07:46:10 | Bash |  | `cd /home/ronald/saas-hasner; p(){ local t=$(mktemp); { echo "- $(date +%H:%M): $2"; cat $1 2>/dev/null; } > $t && cat $t > $1; rm -f $t; }; U=logs/CENTRAL-DE-ACAO-LISTA-F5/c72/rodada_h p logs/CENTRAL-DE-ACAO-LISTA-F5/PROXIMO.md "c72 rodada h: suíte, montagem e selo da mensagem verdes; a bateria larga sozinha depois das 09:20 e do fim da suíte das bibliotecas -- travada por: $U/host/r.rc" M=$(mktem ...` |
+| 07:46:03 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +% ...` |
 | 07:40:56 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +% ...` |
 | 07:40:49 | Bash |  | `cd /home/ronald/saas-hasner; head -c 200 app/docs/RELATO.md \| od -c \| head -3; H=$(date +%H:%M); H=$H python3 - <<'E' import os H=os.environ['H']; p='/home/ronald/saas-hasner/app/docs/RELATO.md'; L=open(p,encoding='utf-8').read().split('\n'); k=next(i for i,l in enumerate(L) if l.startswith('AVISO: CLEAR devido')); assert k<=1,k L.insert(k+1,f'AVISO AO RONALD ({H} 01/01): BATIDA SEM INTERNET QUE ...` |
 | 07:40:35 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/DESCARTADAS-SEM-LEITOR; H=$(date +%H:%M); cat > $D/lista_dp.md <<E LISTA AO DP, 01/01/2027 $H. Batidas feitas sem internet que chegaram mais de 48 horas depois e ficaram gravadas na hora da chegada. Medida em produção, de outubro até hoje: 12 batidas, 11 pessoas, entre 65.198 que trazem a hora do aparelho (medida_0101/abre.out e dias.out). FALTA A SAÍDA DO DIA,  ...` |
