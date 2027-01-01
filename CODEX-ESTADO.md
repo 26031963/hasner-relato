@@ -1,7 +1,70 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 01:26** · publicado em **01/01/2027 01:26** (UTC-3)
+> Ultima resposta processada: **01/01/2027 01:36** · publicado em **01/01/2027 01:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 01:36 · sessao 88028041416c · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 12 | proximo: devolver ao Ronald os dois bloqueios da última volta | onde: app/core/management/commands/gerar_diagrama.py:1062
+
+**1. B1 e B2 — fechados.**
+
+- B1: Abrir → renascer → reabrir → gravar estado. Composição inscrita. `app/chamados/models.py:1023,1122,1552`, `app/core/juizes.py:2085`.
+- B2: Reconciliar → callback → reconciliar → gravar estado. Composição inscrita. `app/chamados/services/silencio_ausencia.py:105`, `app/chamados/services/fecho_runtime.py:158-173`, `app/chamados/models.py:710`, `app/core/juizes.py:2089`.
+- Ambos seguem pelo save → sinal → cartório → grade → matcher, nas duas versões da grade. `app/chamados/models.py:338`, `app/chamados/signals.py:205,243`, `app/ponto/services/cartorio.py:2510,1396`, `app/escala/utils.py:2283,2287,1875,1112,818`.
+
+**2. B3 — BLOQUEIO 1.**
+
+- Rodei o censo integral em memória. Base verde, 32 limites, oito a conferir. Chamada direta nova da órfã a `periodos_do_dia`: vermelho. Segunda chamada no mesmo auxiliar: vermelho. Troca de auxiliar com igual contagem total: vermelho. `app/core/management/commands/gerar_diagrama.py:952,979,1062`.
+- Porém, deslocar a consulta `_dia_da_batida` para antes do retorno de `fortes=True` ficou verde no censo integral mutado. A consulta passa a alcançar o juiz anteriormente cortado. `app/chamados/juizes.py:133-138`, `app/ponto/turnos.py:3203,3367,2039,1739`.
+- A fila da órfã admite chegar à chamada sem data forte. Portanto existe entrada pelo código para esse caso hipotético. `app/escala/services/regeneracao.py:175-186`.
+- A comparação conserva apenas origem, destino e multiplicidade. Uma chamada substituída no mesmo corpo pode atravessar o corte sem alterar essa impressão. `app/core/management/commands/gerar_diagrama.py:1062`. Ocorrência efetiva em produção [nao verificado].
+
+**3. B4 e B5 — fechados.**
+
+- Dívidas com motivo válido também foram recusadas no ensaio. A mensagem manda consertar. `app/core/management/commands/gerar_diagrama.py:1050-1051`, `app/core/juizes.py:2919-2920`.
+- Ensaiei declaração morta com duas perguntas em cada autoridade. A mensagem devolveu as duas perguntas efetivamente inscritas. Limite morto e duplo também devolveram a entrada correta. `app/core/management/commands/gerar_diagrama.py:1069,1077,1084-1085`.
+- `Rever sitios` mostra todos os sítios atuais com suas coordenadas. Falta identificar expressamente qual entrou ou saiu. `app/core/management/commands/gerar_diagrama.py:1073-1075`.
+
+**4. Seis limites refeitos — corte confirmado no código.**
+
+As duas consultas ao vão estão sob `jornada_v3`, cujo padrão é falso. A busca encontrou V3 explícito no calculador de diagnóstico. As duas grades usam o pareador legado. `app/ponto/turnos.py:1193,1321,1568,2092`, `app/ponto/calculador/dia_e_pares.py:38`, `app/ponto/management/commands/diff_calculador.py:86`, `app/escala/utils.py:1141,1609-1612`.
+
+- Competência → vão: consulta ao dia do fato e às perguntas vivas. `app/core/juizes.py:2351`, `app/chamados/juizes.py:2665,2685`.
+- Pergunta viva → vão: materialização e plantio pelo dia forte. `app/core/juizes.py:2397`, `app/chamados/juizes.py:301,842,1712`.
+- Porta alcançável → vão: alimentação da fila com data forte. `app/core/juizes.py:2445`, `app/chamados/juizes.py:1854,1886,1974`.
+- Motivo fora da fábrica → vão: histórico pelo pareador legado. `app/core/juizes.py:2574`, `app/chamados/services/disputa_emissao.py:809,888`.
+- Classificação da folha → vão: férias com batidas pelo histórico legado. `app/core/juizes.py:2827`, `app/folha/export.py:590,987`.
+- Status lavrado → vão: carga de turnos pelo histórico legado. `app/core/juizes.py:2856`, `app/ponto/status_dia.py:221,285-286`, `app/ponto/turnos.py:3499,3507`.
+
+**5. Alarme falso — BLOQUEIO 2.**
+
+- Acrescentar uma linha vazia ao arquivo da órfã ficou verde no ensaio integral. `app/core/management/commands/gerar_diagrama.py:1062`.
+- Dividir `data_turno_do_chamado` em duas funções, preservando exatamente a consulta forte, deixou **cinco limites vermelhos**. A mensagem apresentou os caminhos completos, exigindo que o leitor descubra as diferenças. `app/escala/services/regeneracao.py:130-138`, `app/core/management/commands/gerar_diagrama.py:1062,1073-1075`.
+- O resultado demonstra um alarme em refatoração correta. O histórico de oito árvores teve zero desses alarmes. `x_7_medidas.txt:7`.
+
+**6. Reuso, testes, teto e Proibido.** [nao verificado]
+
+- Nenhum chamador encontrado passando o argumento retirado. `app/core/management/commands/gerar_diagrama.py:631,649,833,836,903,1150`, `app/core/tests/test_piramide_dos_juizes.py:47,146`.
+- Tempos abaixo de 60 s. Placar de cura: 9,916 e 9,148 s. VM: 20 s, ou 23 s com contêiner. `x_5_placar.txt:1-2`, `x_7_medidas.txt:5`.
+- Duas reclassificações na lista de expectativas, rejeição de dívidas fortalecida e retirada do teste específico do reuso. Os 17 mutantes tiveram vermelho. Nenhum teste novo demonstrado como sempre verde. `app/core/tests/test_piramide_dos_juizes.py:98-99,282-345`, `x_5_placar.txt:3-21`.
+- Teto informado: **60/60 de código e 120/120 de teste**. As 823 entradas no registro são declaratórias. Nenhuma função ou conta nova no trecho alterado. `x_7_medidas.txt:1-3`, `app/core/juizes.py:2083,2144,2920`.
+- Proibido: o diff apresentado respeita lugar de produção, juiz novo, lei de negócio nova, motor, gravado de competência entregue, escala, vínculo e P4. A mudança está circunscrita ao registro, à guarda e aos testes. `x_7_medidas.txt:1-3`, `app/docs/CORTES.md:4712`.
+
+**Fila (12)**
+
+1. Abrir → autorização. `app/core/juizes.py:2294`.
+2. Reconciliar → autorização. `app/core/juizes.py:2304`.
+3. Competência → matcher. `app/core/juizes.py:2334`.
+4. Pergunta viva → matcher. `app/core/juizes.py:2371`.
+5. Porta alcançável → matcher. `app/core/juizes.py:2426`.
+6. Motivo fora da fábrica → matcher. `app/core/juizes.py:2557`.
+7. Classificação da folha → matcher. `app/core/juizes.py:2815`.
+8. Status lavrado → matcher. `app/core/juizes.py:2842`. Os oito seguem para ESMERIL-V2.
+9. Explicitar os sítios acrescentados e retirados na mensagem. `app/core/management/commands/gerar_diagrama.py:1075`.
+10. Comparação independente do teto e dos testes contra a referência guardada, ausente da cópia disponível [nao verificado]. [nao verificado]
+11. Identificação explícita do ambiente da pista no placar [nao verificado].
+12. RED cronologicamente anterior à construção, execução exclusivamente de leitura do passo 1 e ausência de identificação pessoal no papel original desse passo [nao verificado].
 
 ## 01/01 01:26 · sessao 12c1c9e6b7da · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
 
@@ -1284,18 +1347,4 @@ Ocorrência dos caminhos em produção [nao verificado].
 
 Ocorrência efetiva em produção e data exata de introdução das proteções atuais [nao verificado].
 
-## 31/12 23:59 · sessao 3f1b0b39a785 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED e mutantes | onde: app/chamados/tests/test_central_supervisor.py:70
-
-- **T-1 — linha 70.** Cada combinação de rota e supervisor aquece o cache antes da medição. As exigências originais permanecem na linha 72.
-- **T-2 — linhas 81–83.** Espaço abre o seletor após Tab. O adaptador DevTools fornece o texto da tecla em `app/core/tests/test_smoke_supervisao_campo.py:145`. Home, setas e Enter completam a escolha.
-- **T-3 — linhas 81–92.** Ramo do mouse e conferências preservados, inclusive console sem erros.
-
-**Mutantes para o Code:** remover o aquecimento da linha 70 reproduz a queda da contagem. Remover a abertura por Espaço da linha 81 reproduz a navegação que cancela pedidos.
-
-**Teto:** 93 → 93 linhas. Somente o arquivo autorizado foi alterado. Sintaxe Python e `git diff --check` conferidos.
-
-Resultado no Chromium e na suíte: [nao verificado]. [nao verificado]
-
-_2739 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2740 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
