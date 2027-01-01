@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 01/01/2027 12:29:27.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (74.9 MB). Acoes na janela: **1195**.
+**Medido em 01/01/2027 12:31:33.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (75.0 MB). Acoes na janela: **1197**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 12:31:30 | Bash |  | `cd /home/ronald/saas-hasner; grep -n "O280-FILA" app/docs/BACKLOG.md \| cut -c1-1500; grep -n "fatia 12\\|fatia 13" app/docs/BACKLOG.md \| cut -c1-500 \| head; ls logs/O280 \| head -80 \| tr '\n' ' '; ls logs/O280/contrato* logs/O280/bloco_3 logs/O280/*12* 2>/dev/null \| head -40; cat logs/DESCARTADAS-SEM-LEITOR/lista_dp.md; ls logs/DESCARTADAS-SEM-LEITOR; grep -n "def pago_do_dia" -A12 app/ponto/ ...` |
+| 12:31:28 | Bash |  | `cd /home/ronald/saas-hasner; date +%H:%M:%S; A=logs/avais/LIVRO-DA-MARCACAO-PARTE-1-0101-1150; ls $A; cat $A/*.sh \| head -40; cat $A/q.md; tail -1 app/docs/PROMPTS.md \| head -c 100; grep -n "LIVRO-DA-MARCACAO-PARTE-1" app/docs/PROMPTS.md app/docs/LEIS.md app/docs/CORTES.json app/docs/BACKLOG.md app/docs/RELATO.md \| cut -c1-900` |
 | 12:26:17 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +% ...` |
 | 12:26:16 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'E' import datetime; h=datetime.datetime.now().strftime('%H:%M') p='logs/O280/PROXIMO.md'; s=open(p,encoding='utf-8').read(); open(p,'w',encoding='utf-8').write(f"- {h}: fatia 10 provada (r_f10j, código certo verde e todos os defeitos pegos); leituras verif_f9c e verif_f10j entram quando a bateria do c73 soltar a VM; verdes: junção das duas pelo Codex const ...` |
 | 12:21:26 | Bash |  | `cd /home/ronald/saas-hasner; tail -3 app/docs/PROMPTS.md \| cut -c1-200; grep -n "10:25\\|10:50" app/docs/PROMPTS.md \| tail -3 \| cut -c1-160 echo "- 11:40 (01/01) aval Ronald: RETOMA-VAGA e COLHE-AUTO, títulos repetidos -- já recebidos às 10:50; estado: tudo colhido; construtor do livro da marcação armado atrás da bateria do c73, fatias 9a e 10 do motor, Postos, ficha completa e conversa do Haik ...` |
