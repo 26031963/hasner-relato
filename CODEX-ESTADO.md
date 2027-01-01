@@ -1,7 +1,50 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 04:00** · publicado em **01/01/2027 04:00** (UTC-3)
+> Ultima resposta processada: **01/01/2027 04:00** · publicado em **01/01/2027 04:01** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 04:00 · sessao 39219918d3cd · - · - · origem=Ronald (tmux)
+
+- Testes com cobranças a alterar: `app/colaboradores/tests/test_lista_no_modelo.py:26`, `app/ponto/tests/test_smoke_gaveta_ausencia.py:107-108`, `app/core/tests/test_smoke_drawer_resposta_atrasada.py:167`, `app/folha/tests/test_smoke_gestao_folha.py:481,888`. Preservar as verificações de identidade, endereços, abertura única e isolamento da próxima gaveta.
+- Cena reutilizável: `app/chamados/tests/test_resolver.py:35-64`, com relógio e matriz de `app/colaboradores/tests/test_lista_no_modelo.py:60-87`. Usar `NavegadorComPortas`, CDP real e fixture Folha de `app/ponto/tests/test_smoke_gaveta_ausencia.py:147-167`.
+- Benefícios e a linha inicial de Postos já são controles exclusivos de clique (`app/templates/colaboradores/_tabela_beneficios.html:24,37`, `app/templates/colaboradores/partials/_postos_tabela.html:14`). O botão Abrir da equipe é nativo (`painel_posto.html:61`). O caso de origem pela lista permite prova integral por teclado. As quatro portas permitem prova por mouse e teclado dentro da ficha.
+- Consultas devem ser medidas antes da mudança, por cenário, mediante `CaptureQueriesContext`, conforme precedente em `app/chamados/tests/test_resolver.py:606-617`. A Folha consulta dados adicionais legitimamente (`app/colaboradores/views.py:1217-1232`). Quantidade concreta [nao verificado].
+- A transição de foco e fechamento dependem de `app/templates/core/_drawer_generico.html:211-217`. Preservar `inert` e testar Tab/Esc após cada fechamento.
+- O aval está registrado em `app/docs/CORTES.md:5016-5044`. A volta adicional da gaveta da ausência em `:4933` tem escopo de dois casos, e a decisão posterior do Ronald sobre a aparência [nao verificado].
+
+## 01/01 04:00 · sessao bcdca4acac20 · - · - · origem=Ronald (tmux)
+
+Portas conferidas:
+
+| Origem | Endereço | Título atual | Passagem |
+|---|---|---|---|
+| Lista | `/colaboradores/{cid}/painel/`, com envelope de retorno | Nome | `abrirPainelColab` → `abrirDrawer` (`_lista_tabela.html:16-21`, `_drawer_generico.html:4,128-144`) |
+| Postos e Gestão de campo | Mesmo endereço | Nome | Mesmo helper (`painel_posto.html:61`, `core/painel_campo.html:23`) |
+| Retrato da Folha | Mesmo endereço + `mes` e `ano` | Nome | Direta (`folha/_retrato_lista.html:61`) |
+| Raio-X do Retrato | Mesmo endereço + `mes` e `ano` | Nome | Direta (`folha/_retrato_raiox.html:68-71`) |
+| Gestão da Folha, lista e colunas | Mesmo endereço + `mes`, `ano` e `app` quando presente | Nome | Direta (`folha/_gestao_lista.html:36`, `_gestao_colunas.html:18`) |
+| Benefícios, ambas as lentes | Mesmo endereço literal | `Colaborador — nome` | Direta (`colaboradores/beneficios_lista.html:84-86`, `_tabela_beneficios.html:24,37`) |
+
+A rota efetiva está em `app/config/urls.py:28` e `app/colaboradores/urls.py:58`. Existe caminho legado sem `abrirDrawer`, condicionado à presença de `#col-painel`, cujo hospedeiro não foi encontrado entre os templates (`_drawer_generico.html:135-143`, `app/docs/BACKLOG.md:3115`).
+
+**Moldura.** Classificar a rota na entrada de `abrirDrawer`, trocar o título centralmente e marcar o primeiro filho somente após a resposta vigente ser inserida (`_drawer_generico.html:15-36`). Usar `:is([data-aus-painel],[data-colab-painel])` nos três seletores de moldura (`hasner-ponto.css:413,416,417`). A marca desaparece quando o corpo é substituído. O foco e o título específicos da ausência continuam vinculados a `data-aus-painel` (`_drawer_generico.html:37-43,104-109`).
+
+A resposta atrasada da ficha atualmente pode sobrepor GPS, pois este invalida a abertura pendente somente quando `window.aberturaDrawerDeAusencia` é verdadeiro (`geo-colab-map.js:35`). Generalizar essa flag para os dois tipos de moldura, renomeando-a nos dois arquivos, preserva o mecanismo já existente. Ausência, conversa e Raio-X usam `abrirDrawer` e ficam protegidos pela geração vigente (`_drawer_generico.html:14-18,28-36,49-60`; `ponto/ausencias.html:206`; `folha/_retrato_o_que_fazer.html:78`; `folha/_retrato_barra.html:75`).
+
+Os mapas locais de Chamados e a atualização de Arquivados também escrevem diretamente no corpo, mas não encontrei neles uma porta real para esta ficha (`chamados/fio_colaborador.html:307-318`, `chamados/painel_gestao.html:463-469,548-559`, `chamados/partials/_meus_arquivados.html:57-63`). Alterá-los ampliaria a fatia.
+
+**Cobranças de aparência e título a adaptar:**
+
+- `app/colaboradores/tests/test_lista_no_modelo.py:26` exige o nome no título. Manter o teste de abertura única e as verificações de nome escapado e presença do nome no corpo, linhas 24-25.
+- `app/ponto/tests/test_smoke_gaveta_ausencia.py:107-108` exige nome no título e moldura anterior da ficha.
+- `app/core/tests/test_smoke_drawer_resposta_atrasada.py:167` fornece `self.bia.nome` à cobrança de título das linhas 71-72. Preservar confirmação do nome no corpo da linha 168 e o título da Resolver na linha 151.
+- `app/folha/tests/test_smoke_gestao_folha.py:481,888` exige o nome como título da ficha.
+
+**Pendências de interpretação e riscos.** Benefícios possui apenas `tr onclick`, sem controle nativo de teclado (`_tabela_beneficios.html:24-32,37-44`). O caso de origem da lista pode ser provado por teclado e as quatro origens conferidas por mouse, conforme a separação das cláusulas do Pronto. Exigir as quatro por teclado implica tornar o nome de Benefícios um botão nativo, preservando a chamada existente, como já ocorre na lista (`_lista_tabela.html:16-21`).
+
+O cabeçalho comum usa elipse no nome (`_cabecalho_drawer.html:25-31`). A retirada do nome do título requer conferir nome longo e aplicar quebra de linha restrita à ficha, aproveitando a regra da ausência (`hasner-ponto.css:423-425`). Testar especialmente a altura de 650 px e celular devido ao cabeçalho, botões e bloco da Folha fixos acima das abas (`painel_colaborador.html:8-45`, `folha/_retrato_o_que_fazer.html:70-93`). A gaveta fechada fica `inert` e perde o foco interno (`_drawer_generico.html:211-217`).
+
+Comandos executados: `rg -n` para portas, rota, escrituras diretas, títulos e testes, e `sed -n` para as janelas indicadas dos templates, scripts, CSS e testes. Nenhum arquivo gravado. [nao verificado]
 
 ## 01/01 04:00 · sessao 9fce0ffd7dd7 · O280 · verificador · origem=Code
 
@@ -1272,115 +1315,4 @@ Os quatro primeiros devem derrubar `CentralHistoricoTest.test_historico_mouse_en
 
 LEI-AKITA: origem=app/templates/core/partials/_painel_campo_dia.html:9, testemunha=app/templates/core/_data_digitada.html:1-7, RED=app/chamados/tests/test_smoke_central_historico.py:57, quem-mais-le=Central e Gestão de campo, juizes novos=0, padrao=Single Source of Truth.
 
-## 01/01 01:40 · sessao f6e82c393ebd · O280 · verificador · origem=Code
-
-RESUMO: bloqueia 7 | fila 4 | proximo: curar os sete pontos e plantar os respectivos defeitos na volta 2 | onde: app/ponto/calculador/lavratura_dia.py:49
-
-### Bloqueios
-
-1. **D-11 quebrada.** B11 soma 470 minutos pela identidade do contrato. Os 10 tolerados são corretos como registro da variação, mas o teste muda a identidade para fazê-la fechar. Se a pessoa trabalhar 483 minutos tolerados, a soma também falha. `app/ponto/calculador/lavratura_dia.py:85-87`; `app/ponto/tests/test_v3_lavratura_dia.py:112-113`; `app/ponto/tests/test_v3_noturno_dos_julgados.py:122`.
-   Pior: jornada 08h–12h, pares julgados 07h55–10h e 10h15–12h05. Trabalho 235, variações externas de 5+5. O código esconde os cinco minutos efetivamente descobertos dentro de `tolerado`, encerrando sem furo. `app/ponto/calculador/pontualidade.py:79-80,166`; `app/ponto/calculador/lavratura_dia.py:86-90`.
-2. **Crédito e desconto ocupam os mesmos minutos.** Jornada de 480, trabalho de 420, antecipada de 60 e crédito solto de 60. A pontualidade conserva antecipada 60, enquanto a lavratura abona 60. Soma 540 e o `max` esconde a diferença. `app/ponto/services/credito_parcial.py:86-96`; `app/ponto/calculador/lavratura_dia.py:63-85`.
-3. **Falta contraditória vira número.** Falta aprovada de 480 com trabalho comprovado de 120 produz falta 480 e `falta_descoberta=True`. A causa admite o conflito, mas a resposta financeira permanece afirmativa. Contraria a L-088. `app/ponto/calculador/lavratura_dia.py:61,74-76,97`; `app/docs/LEIS.md:122`.
-4. **Almoço com duas pausas escapa.** Jornada 08h–17h, pausas 10h–10h15 e 12h–13h. Batidas 08h, 10h, 10h15, 12h. Trabalho 225, previsto 465. Pela regra, os 240 restantes ficam em dúvida. Com dois pares, `almoco=False` e a antecipada pode sair como 240. `app/ponto/calculador/lavratura_dia.py:78-84`; `app/ponto/calculador/pontualidade.py:105-106,179-183`; `app/docs/CORTES.md:4990`.
-5. **Horizonte regride as fatias 3, 5 e 6.** Feriado trabalhado com escala certa e janela ativa perde a liberação anterior, pois `certa` fica invariavelmente `None` no comando. A base pode ser zerada e a intrajornada anteriormente decidida vira dúvida. `app/ponto/calculador/dia_e_pares.py:107-109`; `app/ponto/calculador/pausa_janela.py:62-73,114`; `app/ponto/calculador/intrajornada.py:23-24`.
-6. **Justificativa altera julgamentos anteriores.** Com retorno às 13h05 tolerado, aprovação da justificativa elimina as variações da pontualidade. O noturno pode passar a indeterminado por valoração da volta. Também uma ausência rejeitada sobre dia integralmente cumprido transforma pontas conhecidas em dúvida e cria furo. `app/ponto/management/commands/diff_calculador.py:94-98`; `app/ponto/calculador/pontualidade.py:148-150`; `app/ponto/calculador/noturno.py:137-142`; `app/ponto/calculador/lavratura_dia.py:82-90`.
-7. **B20 passa com previsto fornecido pronto.** Sem célula, escala 08h–17h com pausa válida por duração de 60 e trabalho 08h–15h. O cadastro entrega 540, a pausa financeira deixa trabalho 360, mas a lavratura não reduz o previsto e abona 180. Pela regra, seriam 480 e 120. `app/escala/utils.py:2428-2431,2501-2518`; `app/ponto/calculador/cadastro.py:86-89`; `app/ponto/calculador/pausa_janela.py:89`; `app/ponto/calculador/lavratura_dia.py:50-51`; `app/ponto/tests/test_v3_lavratura_dia.py:75`.
-
-### 1. Contas refeitas à mão
-
-- B18: previsto 480+240, falta 480/240. Com abono no segundo, falta 480/0. Confere. `app/ponto/calculador/lavratura_dia.py:61`; `app/ponto/tests/test_v3_lavratura_dia.py:129-131`.
-- B04: 240+120=360 trabalhados, abono 120, falta zero. Confere. `app/ponto/tests/test_v3_lavratura_dia.py:71`.
-- B09: 120 trabalhados, complemento 360. Confere. `app/ponto/tests/test_v3_lavratura_dia.py:72`.
-- B11: 235+235=470, desconto zero pela tolerância 5/10. Confere isoladamente, ressalvado o bloqueio 1. `app/ponto/tests/test_v3_lavratura_dia.py:97,112`.
-- B14: 210+180=390, abono 60, atraso 30, antecipada zero. Confere. `app/ponto/tests/test_v3_lavratura_dia.py:100`.
-- B17: 120+180=300, previsto 660, crédito 120, antecipada 240 na competência da jornada anterior. Confere. `app/ponto/tests/test_v3_lavratura_dia.py:103,114`.
-
-**Quatro casos adicionais, calculados estaticamente:**
-
-- Feriado em dobra, 08h–12h e 13h–18h: trabalho 540, pontualidade zero, cota da HE indeterminada. A base sofre o bloqueio 5. `app/ponto/calculador/noturno.py:62-64`; `app/ponto/calculador/pausa_janela.py:72-73`.
-- Folga trabalhada 08h–12h: previsto zero, trabalho 240, falta zero, HE em dúvida. `app/ponto/calculador/lavratura_dia.py:60-81`; `app/ponto/calculador/noturno.py:62-64`.
-- Admissão dia 15: dia 14 excluído, dia 15 previsto 480 sem batida nem decisão gera furo e falta zero após encerramento. Confere. `app/ponto/calculador/lavratura_dia.py:44-46,90`.
-- Duas parciais aprovadas, 08h–10h e 09h–11h, sem batidas: cobertura conjunta 180, abono 180, descoberto 300. Confere pela união dos períodos. `app/ponto/calculador/pausa_janela.py:22-27`; `app/ponto/calculador/lavratura_dia.py:65-72`.
-
-### 2 a 13. Conferência restante
-
-- **Furo:** vazio sem decisão gera falta zero. Em curso, sem decisão, as pontas ficam indeterminadas. Falta expressamente aprovada pode aparecer antes do encerramento pelo ramo `decidido`. Isenção usa a flag individual, não o cargo. Folga e feriado reconhecidos sem trabalho têm previsto zero. `app/ponto/calculador/lavratura_dia.py:61-90`; `app/core/constants.py:13-19`; `app/escala/utils.py:2463-2471`.
-- **Almoço:** saída dentro dos 90 minutos do fim fica excluída. Turno partido pode receber indevidamente a causa de almoço. Um par fechado seguido de retorno aberto também satisfaz a condição. `app/ponto/calculador/lavratura_dia.py:78-79`; `app/escala/regua_defesa.py:390,440`.
-- **Carga:** o filtro antigo `_pelo_efeito(...,'folha')` era exatamente aprovação. Nenhum tipo aprovado foi acrescentado ao universo anterior por essa troca. A tripla sem `empresa` permanece igual. `app/ponto/turnos.py:2733-2742`; `app/ponto/calculador/pontualidade.py:35-47`.
-- **Horizonte:** batidas futuras são excluídas tanto da carga quanto de `ultimas`. Sem `agora`, os dois comportamentos anteriores permanecem. `app/ponto/calculador/dia_e_pares.py:80-88,107-108`; `app/ponto/turnos.py:3150-3167`.
-- **Janela:** dias adicionais ficam na alimentação. A publicação respeita competência e vigência. Ausência integral externa só alcança dia interno se seu período o cobrir. `app/ponto/management/commands/diff_calculador.py:82-101`; `app/ponto/calculador/lavratura_dia.py:44-46`; `app/ponto/turnos.py:3035-3053`.
-- **Madrugada:** duas jornadas concorrentes conservam destino indeterminado e identificação do crédito. Sem janela identificável, há dúvida. Crédito solto fica na data civil e abono é limitado ao saldo, ressalvado o bloqueio 2. `app/ponto/calculador/lavratura_dia.py:18-28,63-72`.
-- **Dependência:** `_parcelas_de_falta` é a autoridade das parcelas descontáveis. Recebe registros e cobertura carregados, sem consultar novamente a falta. Nenhum ciclo ou caminho de escrita identificado nessa chamada. `app/folha/export.py:149-172`; `app/ponto/calculador/pontualidade.py:60`.
-- **Consultas:** os selos exigem 7 para pares, 2/3 para créditos, igualmente com 1 e 30 pessoas, e zero na composição. O placar fornecido registra aprovação dos recortes. `app/ponto/tests/test_o280_bateria_da_lei.py:6615-6654`; `app/ponto/tests/test_v3_lavratura_dia.py:36`; `x_8_placar.txt:1-4`.
-- **Testes:** B01–B20 presentes, com gabaritos explícitos. Nenhum teste inteiramente vazio identificado. Todos os defeitos do placar foram capturados, incluindo o da causa em par. `app/ponto/tests/test_v3_lavratura_dia.py:47-146`; `x_8_placar.txt:5-19`.
-- **Causas:** o gabarito de `test_causas_pausa_sem_confirmacao` é coerente. A conversão textual nasce tanto na pontualidade quanto no noturno, logo corrigir somente o noturno seria insuficiente. `app/ponto/tests/test_v3_lavratura_dia.py:88-94`; `app/ponto/calculador/pontualidade.py:132`; `app/ponto/calculador/noturno.py:121`.
-
-### Teto e proibidos
-
-- Pelo patch fornecido, 174/174 de produto e 165/165 de testes. Os arquivos novos conferem com 101 e 146 linhas. Contagem independente contra a BASE [nao verificado]. [nao verificado]
-- O patch não toca motor_v2, fechamento, espelho, dia_pago, folha, turnos, régua CCT ou documentação. Também não introduz campo de modelo, tela, migration, fatia 11, lei numerada, exceção pessoal ou supressão nova de lint. `x_1_fatia.patch` fornecido, confronto integral com a BASE [nao verificado].
-- A porta permanece exclusiva do DIFF. Os selos foram reforçados. Nenhum novo pareador ou cálculo definitivo de HE diária identificado. `app/ponto/management/commands/diff_calculador.py:99-105`; `app/ponto/tests/test_s5b_porta_unica.py:66-84`; `app/core/tests/test_medida_turno_do_par.py:646-647`.
-- Sem evidência de escrita em competência entregue, troca de quem paga ou exposição de nome/CPF na saída nova. `app/ponto/management/commands/diff_calculador.py:101`; `app/ponto/calculador/lavratura_dia.py:94-100`. Igualdade efetiva do dinheiro [nao verificado].
-
-### Fila
-
-1. Correção retroativa inserida depois de `agora` pode mudar a leitura histórica, pois o filtro considera timestamp e estado atual da retratação. `app/ponto/turnos.py:3150-3157`.
-2. Causas iguais perdem identidade ao virar conjunto. Pendências administrativas simultâneas também podem perder uma causa pela cobertura vencedora. `app/ponto/calculador/lavratura_dia.py:30-34`; `app/ponto/calculador/pontualidade.py:53-54`.
-3. RED na BASE pelo motivo certo e suíte integral ainda carecem de comprovação [nao verificado]. [nao verificado]
-4. Hash e contagem contra a BASE indisponíveis independentemente, pois a cópia não contém metadados Git [nao verificado].
-
-## 01/01 01:39 · sessao 7e70ce6cf3af · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
-
-RESUMO: mesma classe sim | opcao C | proximo: guardar a peça e devolver o placar ao Ronald | onde: app/docs/CORTES.md:4711
-DECIDIDO PELA LEI PRINCIPIO e PIRAMIDE-VOLTA-3112-0750: C | contestavel
-
-**1. Mesma classe? Sim.**
-
-- Volta 1, B3: “Uma chamada direta nova de `cobranca_orfa` a `periodos_do_dia` fica coberta pelo limite anterior.” (`x_2_leitura_da_volta_1.md:42`, anexo).
-- Volta 2, bloqueio 1: “Deslocar a consulta `_dia_da_batida` para antes do retorno de `fortes=True` ficou verde.” (`x_1_leitura_da_volta_2.md:12`, anexo). [nao verificado]
-- Ambos demonstram uma ligação indevida que a representação do limite deixa passar. O bloqueio 2 pertence a outra classe, a dos alarmes falsos. `CLAUDE.md:222-227`, `app/core/management/commands/gerar_diagrama.py:1062`.
-
-**2. Bloqueio 1 — saldo para ESMERIL-V2.**
-
-O corte atual por `fortes=True` está demonstrado. A consulta antecipada existe somente no mutante descrito pelo laudo. `app/escala/services/regeneracao.py:138`, `app/chamados/juizes.py:133-138`.
-
-O item (2) de 24/12 retira expressamente a análise desse corte da entrega. O item (2.3) de 31/12 confirma seu destino. `app/docs/CORTES.md:1854,4703`.
-
-Pelo PRINCIPIO, cabe em saldo. Ocorrência efetiva em produção [nao verificado]. `CLAUDE.md:169-170`.
-
-**3. Bloqueio 2 — entrega obrigatória descumprida.**
-
-Sim, contraria o item (2.4). A guarda recusa uma refatoração correta e a mensagem exige que o leitor descubra a diferença entre os sítios. `app/docs/CORTES.md:4704`, `app/core/management/commands/gerar_diagrama.py:1062-1075`.
-
-A comparação dos sítios nasceu na volta 2, por determinação do laço anterior, G-3. O alarme decorre dessa mudança. `app/core/juizes.py:2143`, `app/core/tests/test_piramide_dos_juizes.py:302-319`.
-
-Nenhuma disposição concede ao G-3 autorização para esse alarme. É regressão da guarda e descumprimento do contrato. `CLAUDE.md:167-168`, `app/docs/CORTES.md:4704`.
-
-Impacto observado nas oito árvores reais: zero alarmes. Impacto direto previsto: zero colaboradores, zero minutos. `x_5_medidas.txt:7` (anexo), `app/docs/CORTES.md:4693`.
-
-**4. Saídas**
-
-**A — descartada.** O PRINCIPIO manda bloquear regressão criada pela volta e entrega obrigatória descumprida. `CLAUDE.md:167-168`.
-
-**B — redução candidata.** Substituir literalmente a linha 1062 por:
-
-```python
-        if (erro, o, d) in violacoes and Counter(f'{a} -> {b}' for a, _, b in (sitios or {}).get((o, d), ()) if a == o or b == d) != {p: n for p, n in entrada[4] if p.startswith(o + ' -> ') or p.endswith(' -> ' + d)}:
-```
-
-Entra uma linha, sai uma. Compara somente os sítios de entrada e saída do caminho, com multiplicidade. `app/core/management/commands/gerar_diagrama.py:1062`.
-
-Preserva, por inspeção, os cinco achados originais, inclusive a chamada direta adicional de B3. Perde a detecção de alterações exclusivamente intermediárias. `app/core/tests/test_piramide_dos_juizes.py:98-99,282-340`.
-
-O fechamento dos cinco alarmes com essa troca permanece [nao verificado]. Melhorar somente a mensagem deixa o alarme ativo. `app/core/management/commands/gerar_diagrama.py:1063,1075`.
-
-**C — determinada pela lei.** Duas voltas consumidas, 60/60 de código e 120/120 de testes, conforme `x_5_medidas.txt:1-3` (anexo). [nao verificado]
-
-A redução precisa de nova verificação. O aval específico manda devolver ao Ronald quando o teto se esgota e proíbe o encerramento autônomo. `app/docs/CORTES.md:4710-4711`, `.claude/skills/cura-e-selos/SKILL.md:44`.
-
-**5. Rito de eventual redução.** Defeito plantado e opus final, sozinhos, são insuficientes. A cura de bloqueio confirmado exige nova verificação. `app/docs/CORTES.md:4710`, `.claude/skills/cura-e-selos/SKILL.md:38-51`.
-
-**6. Perguntas de lei: zero.** A devolução decorre de ordem expressa do Ronald. `app/docs/CORTES.md:4711`.
-
-_2760 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2762 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -32611,3 +32611,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:27 superado CENTRAL-DE-ACAO-LISTA-F5 c72/rodada_b/suite/r.rc (03:26 rc=9) -- suíte cancelada por mim: a guarda dos juízes saiu do c72
 - 03:27 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: c72 refeito sem a guarda, rodada d (gaveta da ausência e fatia 10) e rodada c (só a gaveta), com as suítes inteiras -> pista3
 - 03:27 DESPACHO PILULA-UMA-MEDIDA: dossiê da peça 2 de Colaboradores (a gaveta da ficha), só leitura, larga quando a bateria soltar a VM; a construção espera a lista e a gaveta da ausência no ar -> Codex
+- 04:00 colhido CENTRAL-DE-ACAO-LISTA-F5 c71/rodada_a/host/r.rc (03:56 rc=1): 148 de 149 selos verdes; o que caiu procura arquivo de teste sem caso e não lê o apelido que o teste novo de Colaboradores usava; uma linha de teste mudou de forma e o c71 foi remontado na rodada b
+- 04:00 colhido CENTRAL-DE-ACAO-LISTA-F5 c72/rodada_d/suite/r.rc (03:57 rc=0): suíte inteira verde com a gaveta da ausência e a fatia 10 sobre o c71 da rodada a; repete sobre a rodada b
+- 04:00 superado CENTRAL-DE-ACAO-LISTA-F5 c72/rodada_c/suite/r.rc (03:59 rc=9) -- cancelada por mim: a base do c71 mudou
+- 04:00 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: c71 rodada b com suíte na pista3, prova de Colaboradores na pista e bateria na VM antes das 04:30; o selo que caiu entrou na checagem de cada cópia -> sessao e pistas
+- 04:01 colhido O280 verif_f10d/r.rc (04:00 rc=0): segura em dois pontos, conferidos por mim; o resto de arredondamento com segundos na batida acende furo em 140 de 295 casos dentro da tolerância. Foi a terceira volta: a fatia 10 fica guardada (refs/guardado/o280-f10)
+- 04:01 DESPACHO O280: fim do terceiro bloco (8 e 10 guardadas, 9 não abre); a contagem das 64 regras e dos 26 itens para o aviso único vai em conta_64 -> Codex
+- 04:01 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: c72 fica só com a gaveta da ausência (rodada f), suíte na pista3 atrás da suíte do c71 -> pista3
