@@ -32521,3 +32521,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:24 colhido PIRAMIDE-DOS-JUIZES construtor_p22b/r.rc (01:21 rc=0): volta 2 entregue em 60/60 e 120/120, nove ligações declaradas, 32 limites com os lugares de onde saem e oito "a conferir"; commit d105556fd9, prova na pista em r_p23
 - 01:24 colhido CENTRAL-DE-ACAO-LISTA-F5 r_eq3/r.rc (01:22 rc=0): peça 4 (Equipe, Raio-X e Resolver) verde na pista com os defeitos pegos; a leitura do Codex começou (verif_eq1)
 - 01:26 DESPACHO PIRAMIDE-DOS-JUIZES: leitura da volta 2, a última -> Codex verificador (verif_p23), atrás da prova r_p23; alarme falso da guarda medido em oito árvores de 30 e 31/12: zero
+- 01:29 colhido O280 construtor_f10b/r.rc (01:22 rc=0): causa em par curada na composição, com teste; commit 569dc346f6, 174/174 e 165/165; prova r_f10b com quinze defeitos (o da falta pela média estava inócuo e foi refeito)
+- 01:29 DESPACHO O280: leitura da fatia 10, volta 1 de 3 -> Codex verificador (verif_f10b), atrás da prova r_f10b
+- 01:29 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_eq1/r.rc (01:26 rc=0): bloqueia 2; segura a data digitada no dia a dia, que recarrega no primeiro número (triagem em verif_eq1/triagem.md); volta extra de 20 e 30 pelo item (4) do TELA-SO-DEFEITO-SEGURA
+- 01:29 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: volta da peça 4 -> Codex construtor (construtor_equipe2)
+- 01:30 colhido PIRAMIDE-DOS-JUIZES r_p23/r.rc (01:30 rc=0): volta 2 verde, guarda sozinha em 10 a 20 s na pista, os defeitos plantados pegos; leitura no Codex (verif_p23)
+- 01:30 RETOMA-VAGA e COLHE-AUTO repetidos: tudo colhido; a vaga livre de construtor vai para a HAIKU-OPERADOR-FAZ
+- 01:32 DESPACHO HAIKU-OPERADOR-FAZ: junção com a main -> Codex construtor (construtor_j1); dossiê curto das regras -> Codex leitura (dossie_v4); regras depois dos dois -> Codex construtor; leitura final -> opus
