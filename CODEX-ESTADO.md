@@ -1,7 +1,43 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 20:20** · publicado em **01/01/2027 20:20** (UTC-3)
+> Ultima resposta processada: **01/01/2027 20:21** · publicado em **01/01/2027 20:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 20:21 · sessao 6df40004e2de · O280 · construtor · origem=Code
+
+RESUMO: verde | proximo: sessão rodar suíte e mutantes | onde: app/ponto/tests/test_v3_ajustes_semanais.py:75
+
+Troca aplicada literalmente. Os dois hashes dos arquivos resultantes coincidem com o anexo `x_1_troca.patch`. Concordo com as cinco linhas. [nao verificado]
+
+**E-1 — Semana** (`app/ponto/tests/test_v3_ajustes_semanais.py:75-77`)
+
+- Quatro dias × 504 = 2.016 minutos.
+- Sexta-feira = 204 + 301 = 505 minutos.
+- Com a redução noturna, o total semanal é 2.521 + 1/7 minutos.
+- Excedente sobre 2.520 = 8/7 minuto, em um único trecho.
+
+**Mutante `x3_laco_sem_a_conta`** — substituir a guarda de `sobra(falta,minimo=1e-7)` pela comparação literal com zero produziria um segundo trecho residual. A conferência receberia `[8,0]` em vez de `[8]`. (`app/ponto/calculador/ajustes_semanais.py:87-96`)
+
+**E-2 — Dia** (`app/ponto/tests/test_v3_lavratura_dia.py:154-155`)
+
+- Carga = 479,99 minutos.
+- Trabalho = 480,01 minutos.
+- Excesso = 0,02 minuto = 1,2 segundo.
+- Tolerado = −0,6 segundo. Resto = −0,6 segundo.
+- As parcelas juntas atingem 1,2 segundo e são preservadas. O resto isolado fica abaixo de um segundo.
+
+**Mutante `y8_identidade_literal`** — substituir `sobra(resto) < 0` por `resto < 0` produziria indevidamente a causa de identidade, derrubando a última conferência. (`app/ponto/calculador/lavratura_dia.py:90-104`)
+
+**Contagem medida pelo Git**
+
+| Recorte | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| Esta volta | 0/0 | 5/5 |
+| Acumulado contra `5617772a98` | 16/20 | 43/45 |
+
+Maior linha acrescentada: 134 colunas. `git diff --check` limpo. Sintaxe conferida em memória nos dois arquivos alterados.
+
+Suíte e morte efetiva dos dois mutantes: [nao verificado]. Certificação a cargo da sessão. Diff entregue na cópia, sem commit. [nao verificado]
 
 ## 01/01 20:20 · sessao 6fb9ff866aa3 · QUARENTENA-VENCIDA · construtor · origem=Code
 
@@ -611,26 +647,4 @@ Totais atuais de todas as consultas [nao medido]. Usar `C=[(12,2026),(1,2027)]`.
 
 Consultas e exemplos específicos foram encaminhados ao agente principal. Nenhum arquivo foi gravado ou teste executado. [nao verificado]
 
-## 01/01 19:09 · sessao a91c008c9166 · - · - · origem=Ronald (tmux)
-
-- **2463 — FECHAR, absorvida** em E4D-PROJECAO-UM-ESCRITOR/E4D-CONTRATO-ROTA-B (app/docs/BACKLOG.md:2462,850). O código ainda não possui ato de conclusão (app/chamados/models.py:4867-4879); o carimbo do materializador pode ficar sem ato (app/chamados/services/materializacao.py:2310-2322; app/chamados/models.py:5330-5346). A incidência de dano é [nao medido]. Sonda de exposição, não de erro: perguntas materializadas sem ato de conclusão, cujo tipo nem existe hoje. Migration e exportada exigem `!`.
-
-- **2464 — FATIA E4D / ESPERA PALAVRA para RAIZ F1.** `resposta_display` já usa ato; texto da composta permanece da coluna; raio-X usa projeção (app/chamados/models.py:4511-4516,5184-5197; app/chamados/services/raiox.py:162-176). Sintético 12/12 09:00, ato texto 08:30, coluna 09:00: display 08:30, composta 09:00; a fonte deve ser única. Medida 20/11, 16 literais, 0 comparáveis; 2 elegíveis e 109 entregues (app/docs/BACKLOG.md:2463). L-130, L-007 (app/docs/LEIS.md:153,65). RAIZ F1 depende de aval próprio e censo após F5/CADEIA/FERIADO (app/docs/CORTES.md:978-979,983). Autoriza retomar a F1 com censo fechado?
-
-- **2465 — FECHAR, absorvida** (app/docs/BACKLOG.md:2464). Ensaio 22/11, 52.881 perguntas com digest igual, 31.948→0, 47 absorvidas puladas, 6.393 eventos moveram 2 perguntas e reversão não desfez consumidor (app/docs/RELATO.md:18629). `_resolver` chama carimbo que já grava validação quando cria o instante (app/chamados/services/disputa_emissao.py:2369, app/chamados/models.py:3900-3926); mesma porta para absorção, com ABSORCAO adicional (materializacao.py:1240-1268). L130 devolve por REABERTURA, não SANEAMENTO (validacao.py:476-499). Reaberturas admin/colab ainda têm contador e teto 2 (models.py:2661-2698,2756-2810). FK autor SET_NULL permanece (models.py:4889,4894). Dano atual e decisão final desses subcasos [nao verificado]. Corte do ensaio só sombra, sem abrir E4D (app/docs/PROMPTS.md:2805-2806); registro encerrado pelo corte geral CORTES.md:1094.
-
-- **2466 — FECHAR por zero.** Peneira 19/12, out–dez zero; sombra 22/11 zero (app/docs/BACKLOG.md:2465). Exemplo sintético 12/12 10:00, resposta com ato 10:10, compensação toma 10:10; leitura da tarefa às 10:00 não vê o futuro, modal integral vê. O max é deliberado; lei de ato de fato futuro [nao verificado]. (models.py:5264-5296,4989-4992,4513; tarefa_do_dia.py:419-422; teste test_e4c_f5_4c1_instante_unico.py:327-338). Sonda `n(P.filter(decisoes__ato_em__gt=timezone.now()))`. I23 específico de compensações/SILENCIO > agora+1min em `auditar_invariantes_chamados.py:1125-1139`.
-
-- **2467 — FECHAR como independente, registro técnico E4D.** Módulo já declara constante (models.py:3017), classe reexporta (3148), juiz permanece lendo classe (juizes.py:1617), isenção test_e4c_f5_selo_chamada.py:16,298-300. Zero query; 9 harnesses; dano [nao medido]. Aval registrado opção A na F5 e B na fila E4D (app/docs/RELATO.md:19700); literal específico em CORTES [nao verificado]. Sem consulta de dano a pessoas para refatoração de constante.
-
-- **2507 — FECHAR absorvida; corrida já guardada, grupo segue na dona.** Absorção relê irmãs e escape sob trava (materializacao.py:1210-1268); automático relê texto e disputa sob trava (disputa_emissao.py:1908-1953); validar (validacao.py:769-792), recusar (1062-1085), corrigir (acoes_disputa.py:473-504). Exemplo sintético 12/12 09:00, colaborador gravou texto antes do automático no mesmo instante: automático devolve False e conserva a resposta. Grupo ainda pela coluna (materializacao.py:1337-1347). Dano [nao medido]. Sonda `n([p for p in ps if D.divergencia_ato_x_coluna(p,D.marco_do_estoque())])` com classe A/B e `novo is True` separados. Vigia lê essa função (vigia_ato_x_coluna.py:19-34), arquivo em comum com livro, `vigiar_fio_morto.py:202-216`.
-
-- **2508 — FECHAR absorvida.** Controle de âncora fora: FALTA_DIA às 09:00 de 12/12, âncora responde 19:02 às 09:00:01, duas recusadas da passagem, dependente pendente, zero cobranças, uma trilha `sem_grupo_recuperavel`. Esse é o resultado esperado do controle (test_e4c_f5_a1c_passagem_da_ausencia.py:241-273). Caminho real materializacao.py:1255-1285,1297, chamador descarta lista disputa_emissao.py:1782. Sonda `n([p for p in ps if LogAuditoria.objects.filter(modelo='PerguntaDisputa',objeto_id=p.pk,acao='irma_viva_na_ausencia',valor_depois__motivo='sem_grupo_recuperavel').exists()])`; mede tentativas, não danos (app/core/models.py:359-371). Medida [nao medido].
-
-- **2509 — FECHAR absorvida com fechamento recente confirmado.** Fantasma atualmente sob trava e relido (reconciliador.py:1454-1480); carimbo por espelho ainda fora da trava (models.py:4143-4153; comando manual encerrar_perguntas_com_fato.py:67-70). Dívida exatamente desse comando fechada 01/01 às 08:27 por falta de dano (app/docs/BACKLOG.md:3466). Descarimbo ainda sem ato (models.py:4021-4031), H4 coteja carimbo e último ato por inserção, API veta sob trava (models.py:5227-5250; disputa_emissao.py:1691-1694). Exemplo sintético absorção 12/12 09:00, novo carimbo 09:01, resposta 09:02 aceita pelo H4, conforme teste test_e4c_f5_h4_resposta_apos_absorcao.py:425-440. Estado-alvo zero, registro de 20/11 (BACKLOG:2508). Sonda `n([p for p in ps if (ds:=[d for d in p.decisoes.all() if d.ato in (D.ABSORCAO,D.REABERTURA,D.RECUSA)]) and max(ds,key=lambda d:d.pk).ato==D.ABSORCAO and not D.absorcao_vigente(p)])`; estado de exposição, corrida [nao verificado].
-
-Consultas usam `D=DecisaoPergunta`, `P=PerguntaDisputa.objects...`, `ps` da competência real por `janela_competencia(p.colaborador.empresa,mes,ano)`, incluindo a data do evento entre os limites. `n(ps)=(len({p.colaborador_id for p in ps}),len({(p.colaborador_id,p.data_evento) for p in ps}))`. Campos confirmados em models.py:3048-3060, colaboradores/models.py:323, folha/export.py:51-55. Para 2464, `n([p for p in ps if D.leitura(p).resposta_colab != p.resposta_colab])`, vigia real em vigia_texto_resposta.py:18-24. Executar para `(12,2026)` e `(1,2027)` somente em ambiente autorizado. Valores atuais [nao verificado].
-
-Nenhum destes itens abre obra independente. Corte geral app/docs/CORTES.md:1094 e CLAUDE.md:255-283.
-
-_3129 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3130 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
