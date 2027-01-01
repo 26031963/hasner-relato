@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 01/01/2027 01:05:19.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (26.9 MB). Acoes na janela: **656**.
+**Medido em 01/01/2027 01:07:38.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (27.0 MB). Acoes na janela: **659**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 01:06:21 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +% ...` |
+| 01:06:02 | Bash |  | `cd /home/ronald/saas-hasner; P=logs/O280; V=$P/verif_f10a; mkdir -p $V; C=$(cat $P/r_f10a/sha.txt); echo $C > $V/sha.txt; git diff $C^ $C > $V/x_1_fatia.patch; cp $P/construtor_f10a/r.md $V/x_2_construtor.md; cp $P/construtor_f10a/x_1_estudo.md $V/x_3_estudo.md; cp $P/construtor_f10a/x_2_conferencia.md $V/x_4_conferencia.md; cp $P/construtor_f10a/x_3_contrato.md $V/x_5_contrato_de_origem.md; cp $P ...` |
+| 01:05:40 | Bash |  | `cd /home/ronald/saas-hasner; P=logs/PIRAMIDE-DOS-JUIZES; D=$P/construtor_p22b; mkdir -p $D; sed "s\|construtor_p22\|construtor_p22b\|g; s\|a guarda da piramide, volta 1 de 2\|a guarda da piramide, volta 2 de 2, a ultima\|" $P/construtor_p22/lanca.sh > $D/lanca.sh; cp $P/verif_p22/r.md $D/x_1_laudo_da_volta_1.md; cp $P/laco_22/r.md $D/x_2_laco.md; cp $P/construtor_p22/x_2_avais.txt $D/x_3_avais.txt ...` |
 | 01:05:10 | Bash |  | `cd /home/ronald/saas-hasner; P=logs/PIRAMIDE-DOS-JUIZES; cat $P/construtor_p22/lanca.sh; cat $P/construtor_p22/brief.modelo \| cut -c1-1500; W=$(cat $P/construtor_p22/wt.txt); sed -n 2130,2150p $W/app/core/juizes.py; sed -n 2170,2275p $W/app/core/juizes.py \| cut -c1-230` |
 | 01:05:00 | Bash |  | `cd /home/ronald/saas-hasner; cat logs/PIRAMIDE-DOS-JUIZES/laco_22/r.md; cat logs/O280/dinheiro_sombra/* 2>/dev/null \| head -40 \| cut -c1-200; ls logs/O280/roteiro_dinheiro \| head` |
 | 01:04:50 | Bash |  | `cd /home/ronald/saas-hasner; P=logs/O280; sed -i 's/fatia 8: o codigo certo em quatro grupos e os defeitos/fatia 10: o codigo certo em quatro grupos e quatorze defeitos/; s/da fatia 8 do motor novo/da fatia 10 do motor novo/' $P/r_f10a/lanca.sh; bash -n $P/r_f10a/lanca.sh && setsid -f nohup bash $P/r_f10a/lanca.sh > $P/r_f10a/setsid.out 2>&1 </dev/null p(){ local t=$(mktemp); { echo "- $(date +%H: ...` |

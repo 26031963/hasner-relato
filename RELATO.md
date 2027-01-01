@@ -32512,3 +32512,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:02 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_sup2/r.rc (01:00 rc=0): os cinco defeitos curados; um ponto novo, resposta atrasada no quadro Equipe, sem passo a passo de uma pessoa: fila, pelos itens (2) e (3) do TELA-SO-DEFEITO-SEGURA (verif_sup2/triagem.md)
 - 01:04 colhido O280 construtor_f10a/r.rc (01:01 rc=0): a resposta do dia do motor novo, 174 de 174 e 165 de 165, de383f5054; prova r_f10a na pista
 - 01:04 DESPACHO O280: prova da fatia 10 com 14 defeitos -> pistas | leitura, atrás dela -> Codex verificador (verif_f10a)
+- 01:06 colhido PIRAMIDE-DOS-JUIZES laco_22/r.rc (01:02 rc=0): mesma classe de 24/12; DECIDIDO PELA LEI CORTES.md:4702-4704: a última volta corrige só os cinco pontos, e o que não se provou fica como "a conferir", destino ESMERIL-V2 | contestável
+- 01:06 DESPACHO PIRAMIDE-DOS-JUIZES: volta 2 de 2 da guarda -> Codex construtor (construtor_p22b)
