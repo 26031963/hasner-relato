@@ -33045,3 +33045,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 14:27 DESPACHO ENTRADA-LOTE33-0101: a) 15 linhas de dinheiro e competência entregue -> Codex, quando a bateria do c74 soltar a VM | DESPACHO ENTRADA-LOTE34-0101: a) 17 linhas de fábrica, teste e tela velha -> Codex, na mesma hora
 - 14:31 colhido PILULA-UMA-MEDIDA r_colabg2/r.rc (14:31 rc=0): gaveta da ficha, código certo em 11 corridas e 15 de 15 defeitos plantados pegos; a leitura do Codex espera a bateria
 - 14:32 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: a) ensaio da suíte inteira na pista3 com as quatro peças do c75 juntas (livro, gaveta da ficha, Postos e contagem do vigia), para achar vermelho antes de montar
+- 14:51 DESPACHO TRES-DESTRAVAS-0101-1445: conferência do aval -> Codex | O280 construtor_j1 (9 e 10 numa árvore) -> Codex | ESMERIL-DA-FABRICA construtor_receita3 (uma linha) -> Codex | leitura final do livro, da gaveta da ficha e da receita -> opus
+- 14:51 O280: a 9 e a 10 juntas em refs/rescaldo/o280-junta, com quatro linhas de produto e duas de teste que só colam um lado no outro; a medida da junção como está roda na pista 2 (logs/O280/r_j0)
