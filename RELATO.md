@@ -33212,3 +33212,17 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 16:59 recebido aval LIVRO-ULTIMA-VOLTA-0101-1700 (16:57): registrado em PROMPTS, CORTES, LEIS e BACKLOG; AVISO das 16:32 marcado como respondido
 - 16:59 colhido O280 dinheiro_sombra/j1/r.rc (16:59 rc=3): medida parada pela sessão, porque a árvore vai mudar com o conserto inteiro e a bateria do c75 precisava da máquina; o lado de antes está inteiro
 - 16:59 DESPACHO AEJ-GERADOR: conferência do LIVRO-ULTIMA-VOLTA-0101-1700 -> Codex, logo depois da bateria do c75; a sessão ensaia a volta na pista enquanto isso
+- 17:12 recebido aval V3-MENOS-DE-UM-SEGUNDO-0101-1710 (17:05): registrado em PROMPTS, CORTES, LEIS e BACKLOG; responde o conserto das fatias 9 e 10 antes do AVISO com o número
+- 17:12 DESPACHO O280: conferência do V3-MENOS-DE-UM-SEGUNDO-0101-1710 e construtor_j3 -> Codex, logo depois da bateria do c75
+- 17:12 colhido O280 r_j2/r.rc (17:00 rc=1): os defeitos que escapavam ganharam caso no ensaio seguinte
+- 17:12 colhido O280 r_j3/r.rc (17:08 rc=0): o conserto dos oito pontos, 273 testes verdes e 22 de 22 defeitos pegos; 14 linhas de produto e 33 de teste, dentro das 15 e 35
+- 17:12 DESPACHO AEJ-GERADOR: construtor_livro6, a última volta do livro -> Codex, com a conferência verde e a bateria do c75 acabada
+- 17:12 colhido AEJ-GERADOR r_livro8a/so/r.rc (17:05 rc=0): o ensaio da última volta, 20 testes verdes, com o caso de origem e a prova nas três portas
+- 17:12 superado AEJ-GERADOR r_livro8a/r.rc (17:07 rc=9): parei a prova por um acerto de estilo no teste; segue na r_livro9
+- 17:12 AEJ-GERADOR: as duas linhas do item (4) do livro estão no contrato da parte 2 (logs/AEJ-GERADOR/contrato_23/adendo_parte_2.md)
+- 17:12 superado PILULA-UMA-MEDIDA r_colabg7/r.rc (16:53 rc=1): vale a r_colabg10, que já tem os dois testes de teclado verdes
+- 17:12 colhido PILULA-UMA-MEDIDA r_config1/r.rc (17:09 rc=1): oito defeitos pegos; o teste caía com o código certo, porque a letra da pista quebra um item em duas linhas; acerto só no teste, na r_config3
+- 17:12 colhido PILULA-UMA-MEDIDA r_chamado1/r.rc (17:07 rc=1): catorze defeitos pegos e 1.057 testes vizinhos verdes; a cena do teste novo encerrava a disputa sozinha; acerto só no teste, na r_chamado2
+- 17:12 colhido PILULA-UMA-MEDIDA verif_config1/r.rc (17:09 rc=2): não largou, a prova não estava verde; a leitura sai sobre a árvore acertada
+- 17:12 colhido PILULA-UMA-MEDIDA verif_chamado1/r.rc (17:07 rc=2): não largou, a prova não estava verde; a leitura sai sobre a árvore acertada
+- 17:12 colhido PILULA-UMA-MEDIDA bloco3/r.rc (17:02 rc=0): 22 fotos, antes e depois, do chamado aberto e de Configurações
