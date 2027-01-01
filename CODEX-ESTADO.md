@@ -1,7 +1,112 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 11:48** · publicado em **01/01/2027 11:48** (UTC-3)
+> Ultima resposta processada: **01/01/2027 11:50** · publicado em **01/01/2027 11:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 11:50 · sessao 9bc6337b6004 · AEJ-GERADOR · leitura · origem=Code
+
+RESUMO: cabe | perguntas de lei 0 | proximo: construtor | onde: app/api/views_core.py:397
+
+O aval colado autoriza expressamente esta fatia, emenda o corte anterior e preserva a L-025 e a L-030. Não encontrei divergência de lei. `app/docs/CORTES.md:4950-4972`, `app/docs/LEIS.md:76-78`, `CLAUDE.md:124-125`.
+
+**1. As três portas**
+
+- Core: inserir após a linha 396, antes da primeira recusa em 406. Pessoa `colab`, tipo `request.data.get('tipo')`, hora `timestamp_dispositivo`, canal derivado de `device_id`. `app/api/views_core.py:394-424,511-513`.
+- UI: inserir após 417, antes de 427. Mesmos campos. `app/api/views.py:415-445,532-534`.
+- Navegador: inserir após 270, antes da triagem em 282, condicionado a POST, colaborador identificado e tipo E/S. Usar `request.POST`. `app/ponto/views.py:265-295`.
+- Reutilizar `canal_da_batida`: device_id presente = apk, ausente = pwa. Guardar também a identificação da porta. `app/ponto/registro_batida.py:83-91`.
+- Caddy direciona `/api/ponto/bater/` para core. A UI também registra a rota. `Caddyfile:8-10`, `app/config/urls_core.py:6`, `app/api/urls_core.py:14`, `app/config/urls.py:39`, `app/api/urls.py:67`. Operação efetiva em produção [nao verificado].
+- Antes das portas há autenticação JWT/session, login obrigatório, CSRF, senha provisória, onboarding e gate de plataforma no navegador. Token inválido, expirado ou revogado também pode impedir a chegada. `app/config/settings/base.py:33-64`, `app/api/credencial.py:189-260`, `app/core/middleware.py:11-26,268-330`, `app/ponto/views.py:263-266`.
+- Nenhum throttle configurado nas portas examinadas. `app/config/settings/base.py:33-45`, `app/core/service_class.py:16-25,69-72`.
+- Cuidado com payload malformado. Antecipar `request.data` pode antecipar erro de parsing sobre o 403 vigente. Preservar a exceção para o ponto original de leitura. `app/api/views_core.py:406-424`, `app/api/views.py:427-445`. Implementação [nao verificado].
+
+**2. Transação**
+
+- As três portas estão sem `ATOMIC_REQUESTS` e sem atomic externo. O atomic do navegador em 308 protege o chamado posterior. `app/config/settings/saas.py:83-95`, `app/ponto/views.py:308`, `app/ponto/tests/test_anexo_nao_sobrevive_a_linha_que_nao_nasceu.py:147`.
+- Gravar imediatamente em autocommit, antes dos juízes. O 403 ou erro posterior preservará a linha. Usar atomic local ao INSERT, com o `except` fora do bloco, para isolar falha SQL. Nunca envolver toda a visão.
+- Custo estimado de um INSERT, até três comandos incluindo abertura e fechamento da transação. Medição [nao verificado]. Precedente de isolamento em `app/ponto/signals.py:101-106`.
+
+**3. Mesmo toque**
+
+- PWA guarda ISO no IndexedDB e retransmite exatamente o campo armazenado. O service worker deixa o POST passar. `app/static/pwa.js:108-121,152-169`, `app/static/sw.js:35-37`.
+- APK usa epoch em ms no caso documentado. O formato de retransmissão nativo [nao verificado]. `app/api/hora_do_aparelho.py:3-4,27-32`.
+- Proposta: preservar texto cru e guardar auxiliar `hora_lida`, pela função pura existente. Usar instante UTC como chave quando interpretável, texto cru como fallback quando ilegível. `app/api/hora_do_aparelho.py:72-122`.
+- UNIQUE parcial em `(colaborador_id, tipo, chave_hora)` quando chave não nula. Chave de tamanho fixo derivada desses valores evita limite do índice sobre texto arbitrário. Sem hora, NULL. `bulk_create(ignore_conflicts=True)` faz INSERT concorrente sem consulta prévia nem erro esperado de duplicata. Proposta [nao verificado].
+
+**4. Navegador**
+
+- `confirmar=sim` distingue a confirmação. Já existe `confirmacao_pendente` na sessão, consumida pelo ramo quente. `app/templates/ponto/triagem/turno_confirmar.html:10-11`, `app/ponto/views.py:295,337-351`, `app/ponto/services/triagem_batida.py:515-527`.
+- Proposta: gerar UUID do toque antes da primeira captura e conservar UUID e dados originais nessa pendência. A confirmação vinculada reutiliza o UUID, inclusive se a primeira gravação falhou. Confirmação solta conta como chegada nova [nao verificado].
+- Formulário online não envia hora do aparelho. Se perder a resposta, a fila cria ISO novo e retransmite pela API. É a duplicação expressamente adiada para parte 3. `app/templates/ponto/bater_ponto_v2.html:104-109,389-410`, `app/static/pwa.js:115,163`.
+
+**5. Nunca muda**
+
+- Molde pronto: função PL/pgSQL com `BEFORE UPDATE OR DELETE FOR EACH ROW`, `RAISE EXCEPTION` e reversão da migration. `app/colaboradores/migrations/0061_contas_e_setores.py:100-119,150-155,286`.
+- Usar gatilho incondicional. TRUNCATE da TransactionTestCase não dispara esse gatilho de linha [nao verificado por execução].
+- Modelo em `ponto/models.py`, migration 0084 após 0083. `ponto` pertence a TENANT_APPS, portanto nasce nos schemas de clientes. `app/config/settings/saas.py:34-53,83-95`.
+- IDs escalares de colaborador e empresa. PROTECT acrescentaria bloqueio de exclusão e DO_NOTHING com FK conservaria a restrição do banco. Hoje Batida já protege o colaborador. `app/ponto/models.py:27`.
+- Troca de empresa é permitida. Guardar empresa_id contemporâneo à chegada. `app/colaboradores/views.py:1586,1611-1622`. Exclusão efetiva de colaborador em produção [nao verificado].
+- Sombra completa restaura a tabela. Incremental substitui quatro tabelas por DELETE/COPY e deve deixar o livro fora nesta fatia. `bin/sombra.sh:349-362`, `bin/sombra_incremental.sh:32-68`.
+- Hora crua inválida pode conter texto pessoal arbitrário. Inventariar e mascarar na sombra por reconstrução sanitizada da tabela, preservando quantidade de linhas e gatilho. A máscara atual usa UPDATE e a completude rejeita tabela vazia. `bin/sombra_mascara_pessoal.py:13-58`, `bin/sombra.sh:434-451`.
+- Política publicada prevê cinco anos de guarda dos registros de jornada. Expurgo posterior do livro [nao verificado]. `app/templates/core/exclusao_dados.html:51-62`.
+
+**6. Erro engolido**
+
+Novo `app/ponto/livro_marcacao.py`, escritor único, com dependências de model, timezone, leitura da hora e canal. Importação nas três visões sem importação reversa [nao verificado]. Chamar `registrar_engolido('ponto.livro_marcacao', 'gravar', exc, colaborador_id=...)`. `app/core/observ.py:73-91`.
+
+**7. Contagens do vigia**
+
+- Chamar contador após a medição existente, antes do carimbo. `app/chamados/management/commands/vigiar_fio_morto.py:183-207,289-307`.
+- `censo['batida_sem_toque'] = inteiro`, `esperado['batida_sem_toque'] = 0`. O ESTADO compara automaticamente valores e publica divergências na próxima geração matinal. `bin/fio_estado.py:121-126,191-194`, `bin/gerar_estado.py:237-243`.
+- Marco técnico pela data `applied` da migration, inclusive livro vazio. A primeira linha esconderia falhas iniciais. Precedente `app/chamados/models.py:5114-5120`. Intervalo real migration/ativação [nao verificado].
+- Ontem civil por `Batida.criado_em`, canal preenchido. Procurar mesma pessoa por `hora_lida = timestamp_dispositivo` ou chegada anterior próxima, inclusive livro de dia anterior. Ignorar tipo e hora efetiva corrigidos. `app/ponto/models.py:50-84`, `app/api/views_core.py:674`.
+- Proposta de proximidade de cinco minutos, usando índices e matching em lote. Confirmação web muito tardia pode ultrapassar essa janela. `app/ponto/services/triagem_batida.py:686,721-733`. Precisão dessa associação [nao verificado].
+- Admin somente leitura e importador desativado. Criador com canal fora das portas encontrado é ensaio exclusivo da sombra, com rollback. `app/ponto/admin.py:11-15`, `app/ponto/views.py:62-75`, `app/ponto/management/commands/medir_p95_juiz_unico.py:26-32,88-98`.
+- Segunda contagem em `censo`, sem `esperado`. Associar cada Batida a um toque candidato, e contar sobras. Em lote, indicar duplicata provável, oposta próxima, férias, desligado ou situação inválida atual. Motivo histórico incerto fica indeterminado. `app/colaboradores/services/desligamento.py:29-42`, `app/api/views_core.py:406-418,533-550`, `app/ponto/registro_batida.py:124-157`.
+- Após sete dias civis completos, publicar acumulado no carimbo para o AVISO da sessão no RELATO. Manter grupos de alarme atuais. `app/docs/RELATO.md:4-10`, `app/chamados/management/commands/vigiar_fio_morto.py:85-113`.
+
+**8. Selos e testes** [nao verificado]
+
+- `bin/sombra_regras_pessoais.py:193-198` e `bin/sombra_selo_pessoal.py:24-36`. Inventariar o texto cru e provar sanitização.
+- `app/core/tests/test_fio_mudo_placar.py:81-150,251-295`. Dublar contador, testar zero silencioso e informativo sem esperado.
+- `app/chamados/tests/test_o261_vigia_fio.py:950-995`. Acrescentar chaves às igualdades integrais.
+- `app/chamados/tests/test_e4a2_c5_memoria.py:125-136`. Incluir dublê do leitor novo.
+- `app/core/portas.py:40-42,108-115`. Inscrever modelo e escritor único. Cobrir no `app/ponto/tests/test_chokepoint_batida_gate.py:27-45,72-74`.
+- `app/core/tests/test_selo_diagrama_do_codigo.py:44-60`. Regenerar MAPA/diagrama. CLASSIFICAR só se mudar o inventário de leitores, `app/core/tests/test_medida_turno_do_par.py:646-648`.
+- Contrato geral de índices DB [nao verificado]. Molde de teste de índices parciais em `app/chamados/tests/test_e1_v5_familia.py:98`.
+- `app/core/tests/test_selo_performance.py:104,365-371`, `app/api/tests/test_f2_teto_consultas_app.py:48-61` e `app/ponto/tests/test_selo_chokepoint_escrita.py:110-111,344-355` medem outros caminhos. Acrescentar teto próprio dos POSTs de +3 consultas.
+- `bin/atomicidade_da_porta.py:58-76` fiscaliza select_for_update. A inserção proposta dispensa essa trava.
+- `app/colaboradores/tests/test_uniformes_pessoa.py:273-285` restaura migration fixa. Conferir dependências e restaurar folhas atuais se necessário [nao verificado].
+
+**9. Casos de aceite**
+
+- Férias → livro 1, batida 0, 403. `app/api/views_core.py:411-413`.
+- Desligado → livro 1, batida 0, 403. `app/api/views_core.py:406-410`.
+- Situação inválida → livro 1, batida 0, 403. `app/api/views_core.py:414-416`.
+- Repetido de mesmo tipo, hora distinta em cinco minutos → livro 2, batida 1, `ja_registrada`. `app/api/views_core.py:533-550`.
+- Oposto colado efetivamente julgado → livro 2, batida 1, `ignorada_intervalo`. `app/ponto/registro_batida.py:221-228`.
+- Reenvio idêntico → livro 1, batida e resposta pelo comportamento vigente. `app/ponto/registro_batida.py:189-204`.
+- Duas chegadas sem hora → livro 2, batida conforme dedup vigente. `app/api/views_core.py:511-550`.
+- Tipo inválido, colaborador ativo → livro 0, batida 0, 400. `app/api/views_core.py:430-431`.
+- Turno aberto com confirmação → livro 1 na primeira chegada, batida julgada na confirmação. `app/ponto/views.py:337-375`.
+- Livro quebrado → batida e resposta vigentes, erro registrado. `app/core/observ.py:73-91`.
+- UPDATE e DELETE → banco recusa e linha permanece. Molde `app/colaboradores/migrations/0061_contas_e_setores.py:100-119`.
+- Dois pedidos simultâneos com mesma chave → livro 1. A corrida preexistente da Batida permanece fora desta fatia. `app/ponto/registro_batida.py:189-232`.
+
+**10. Cabe no teto?**
+
+Produto estimado [nao verificado].
+
+- Models 22, migration 35, escritor 29, API core 8, API UI 8, navegador 14.
+- Leitor do vigia 50, command 10, regras da sombra 4, máscara 12, portas 2, mapa/diagrama 4.
+- **Total 198/200.**
+
+Testes estimados [nao verificado]. [nao verificado]
+
+- API 72, navegador 35, banco/concorrência 78, vigia 65, adequações dos selos e sombra 50, teto de consultas 15.
+- **Total 315/320.**
+
+Se ultrapassar, cortar primeiro detalhamento de motivos inferidos do vigia, conservando o total e os motivos inequívocos. Se ainda exceder, aplicar o teto do aval e emitir AVISO. Nenhuma medição de consultas, latência ou execução de teste foi realizada [nao verificado]. [nao verificado]
 
 ## 01/01 11:48 · sessao 9a2174be0484 · - · - · origem=Ronald (tmux)
 
@@ -944,97 +1049,4 @@ RESUMO: verde | fila 2 | proximo: leitura final no Opus | onde: app/core/tests/t
 
 A cura específica foi confirmada. As duas pendências de estrutura seguem para ESMERIL-V2 pelo recorte literal do aval e `CLAUDE.md:166-173`.
 
-## 01/01 10:45 · sessao 258db93d80e2 · ENTRADA-LOTE23-0101 · leitura · origem=Code
-
-RESUMO: achado | proximo: nenhuma, medir as classes restantes | onde: CLAUDE.md:255
-
-**Base da leitura.** O arquivo `x_1_linhas.md` não estava na cópia. Usei o anexo do pedido. Houve uma releitura parcial de `app/ponto/services/espelho.py:1345`. As sondas abaixo não foram executadas. [nao verificado]
-
-**Regra comum:** menos de 10 colaboradores sem dinheiro errado exportado vai ao DP; juiz em obra vira fatia da dona. Teto proposto: zero voltas para saídas simples, uma volta de medição para pendências. Motor atual, escala, vínculo, migration e gravado exportado exigem `!`. CLAUDE.md:194,264,272; app/docs/LEIS.md:67.
-
-**Sondas comuns**, separadamente para `(mes,ano)=(12,2026),(1,2027)`: percorrer `Colaborador.objects.select_related('empresa')`; obter `i,f=janela_fechamento(mes,ano,c.empresa)`; contar dias distintos `P={(c.pk,d)}` e pessoas `len({p[0] for p in P})`. Janeiro parcial até hoje. app/colaboradores/models.py:323; app/ponto/janelas.py:66.
-- `C=CelulaDia.objects.filter(colaborador=c,data__range=(i,f))`; `D=DiaPago.objects.filter(colaborador=c,mes=mes,ano=ano,tipo='dia',versao='motor')`; `F=FechamentoMensal.objects.filter(colaborador=c,mes=mes,ano=ano)`. app/escala/models.py:1978; app/ponto/models.py:320,410.
-- `E=espelho_do_colab(c,hoje,i,f,agora=agora,periodo_exato=True)`; `R=E['resultado']`; `V={d['data']:d for d in E['dias']}`. Medidas atuais [nao medido], salvo a peneira de dezembro fornecida. app/ponto/services/espelho.py:1293,1425.
-
-## Exame dos itens
-
-**O67.1** — Vivo parcialmente. Em 11/09, 21:01 S deveria cumprir E das 21:00; resultado atual [nao verificado]. O juiz já corrige papel pela ata, porém recusa luz sem batida, duplicada ou desalinhada. Sonda: `periodos_do_dia(cel,None,com_intervalo=False)['papeis']`, selecionar `tipo_divergente` cujo `instante_luz` não recebe o papel esperado de `papel_por_minuto_da_ata(c,i,f)`. Cruza O280 em `app/ponto/calculador/dia_e_pares.py:35`. app/ponto/juiz_batida.py:115; app/ponto/turnos.py:1738.
-**O67.2** — Absorvido pela O71. Contador existe; rejulgamento integral pendente [nao verificado]. RED 12/09, 20:55/00:58/02:06/06:57. Sonda mínima `C.filter(veredito_em__isnull=False)`; comparação exata exige o cartório, cujo medidor escreve e reverte, portanto falta sonda estritamente de leitura. Mudando dinheiro, `!`. app/docs/BACKLOG.md:1577; app/ponto/management/commands/celula_veredito_velho.py:150,208.
-**O67.3** — O197 fechada. Dia 26/09 às 18h, marco 21h: previsto, zero falta. Sonda `C.filter(status_dia__in=('falta','irregular'),veredito_em__isnull=False)`, confrontar `marcos_vencidos(c,cel,cel.data,cel.veredito_em)`; chamados históricos [nao verificado]. app/docs/BACKLOG.md:1671; app/ponto/status_dia.py:285; app/ponto/services/cartorio.py:937.
-**O67.4** — Já abona conforme previsto. Folgas 06–07/09 sob atestado: zero minutos abonados. Sonda `D.filter(data__in=C.filter(trabalha=False).values('data'),minutos_abonados__gt=0)` intersectada com atestados de `cobertura_ausencia_periodo(c,i,f,para='folha')`. app/ponto/services/dia_pago.py:386,420; app/ponto/turnos.py:3001.
-**O67.5** — Chip já tem tipo e período em duas linhas. Ausências cobertas pela função anterior dão o universo; contar corte exige medir o navegador. Corte atual [nao medido]. Eventual ajuste cruza PILULA-UMA-MEDIDA no template de colaboradores. app/templates/colaboradores/partials/_calendario_grade.html:17,110; app/docs/CORTES.md:5018.
-**O67b.6** — Absorvido O156, fechada 18/12. RED antigo 82h44×90h32 e 63h05×64h03. Corte de 03/10 preservou badge e coluna, explicitou folga e somou linhas no rodapé. Sonda `_coletar_dados_espelho_mes(c,mes,ano,agora=agora)`, comparar rodapé com `sum(_minutos_inteiros(d['pago_h'] or 0) for d in dados['dias'])`; noturno com a soma de `rubricas['noturnas']`. app/docs/BACKLOG.md:1628; app/relatorios/pdf_espelho.py:448,615,698; app/docs/CORTES.md:717.
-**O67b.7** — Atribuição já usa `dia_da_jornada`. RED 12/09 HE 3h02×1h44, 19/09 1h55; valores atuais [nao verificado]. Sonda períodos de `R` agrupados por `R.dia_da_jornada[id(p)]`, confrontar HE de `D` por data, incluindo partição de folga/feriado. Cruza O280 em `diff_calculador.py:282`. app/ponto/services/fechamento.py:1484; app/ponto/services/dia_pago.py:188.
-**O67b.8** — Já projeta marca pelo dia do turno, inclusive saída órfã. RED 22/08 às 07h lançado em 23/08; 26/08 02h e 27/08 01h partidos. Sonda `dia_das_batidas(c,i,f)` versus PK de cada batida em `V[d]['batidas']`; contar data divergente, ausente ou duplicada. app/ponto/turnos.py:241,3170,3248.
-**O67b.9** — Rótulo ainda pode dizer abonado em folga. Peneira 19/12: 17/34 em 10, 19/40 em 11, 20/50 em 12, pessoas/dias, zero abono. Sonda itens de O67.4 com `minutos_abonados=0` e `V[d]['palavra_dia']` contendo abonado. Aviso ao DP; aparência cruzaria PILULA. app/docs/BACKLOG.md:1572; app/ponto/services/dia_decidido.py:271,397.
-**O70 (a–e)** — Fecha pela peneira 19/12: zero em 08,09,11,12, ante 6.848 dias em 09. (a) sonda `C.filter(escala_geradora__isnull=True).values('data','origem','gerada_em','regenerada_em','dna')`; (b) preenchimento já feito pela O69; (c) diff atual [nao medido]; (d) nascimento e regeneração já gravam geradora; (e) fallback permanece para ausência de geradora legítima, inclusive futuro sem vínculo. Separar casos com vínculo retornado por `vinculo_do_dia_carregado(c.pk,d)`. Retirada indiscriminada cruzaria O280, `app/ponto/calculador/cadastro.py:40`, e exigiria `!`. app/docs/BACKLOG.md:1576; app/escala/alimentacao.py:248,309; app/ponto/portas/celula.py:323,365.
-**O75** — Vivo. Medidor ainda aceita lista de 10 campos. Em 27/09: 20 revertidos, +105,45h HE100 noturna, −15/+15 DSR, +11,84h reflexo invisíveis. Sonda por `F`: comparar `fechamento_lido(c,mes,ano)` com gravado em todos os campos numéricos de `FechamentoMensal._meta.fields`, destacar os omitidos pelo medidor. Dias: comparar versões motor/oráculo de `D` nos campos comuns; semanas DSR não têm atribuição diária provada. FATIA O280, arquivo comum `app/ponto/management/commands/diff_calculador.py:630`. app/docs/BACKLOG.md:1581; app/ponto/services/diff_frota.py:45; app/ponto/services/fechamento.py:2282; app/docs/LEIS.md:111.
-**O96** — Vivo. Tetos 3h/0/8h continuam no motor e no calculador. A ata completa já dispensa teto. Sonda `papel_por_minuto_da_ata(c,i,f,intra_max_s=x)` para `x=0,10800,28800`, comparar mapas e agrupar diferenças pelo dia do turno. Mede sensibilidade; teto correto por escala [nao verificado]. Corte R2b previa depois do export 09; literal específico no CORTES [nao verificado]. `!` para campo/migration e motor. Cruza O280 em `app/ponto/calculador/dia_e_pares.py:34`. app/ponto/motor_calculo_v2.py:840,3350,3999; app/docs/BACKLOG.md:1591; app/docs/LEIS.md:64.
-**O92** — Calendário já alimentado, 69→48 consultas em 03/10; os antigos números de linha mudaram. Sonda comum: `CaptureQueriesContext(connection)` sobre `minutos_previstos_do_dia(c,d,celulas=...)` e `intervalo_declarado_do_dia(c,d,celulas=...)`, repetindo com `escalas=escalas_do_periodo(c.pk,i,f)`. Contar pares com consulta de vínculo evitada e minutos diferentes. app/docs/BACKLOG.md:1594; app/escala/tests/test_escalas_alimentadas_do_dia.py:138.
-- Calculador ainda chama sem `escalas=`; FATIA O280. Exportação também, nos dias de HE/intra; custo atual [nao medido]. app/ponto/calculador/alimentacao.py:642; app/folha/porta_export.py:594.
-- PDF já lê espelho. `Ausencia.save` ainda pergunta por dia; sonda de exposição `Ausencia.objects.filter(colaborador=c,tipo='falta',status='aprovada',data__lte=f)` com interseção de `data_fim` na janela. Cópia inline aposentada; antes 932 consultas/27 colaboradores. app/relatorios/pdf_espelho.py:241; app/ponto/models.py:891,905; app/escala/utils.py:2324.
-**O229 — sonda comum:** `R.dias_cadastro_x_realidade`, filtrar causas chegada/saída fora da janela de HE; `G=V[r['dia']]['realizado_grade']`, `H=V[r['dia']]['he_fora_da_janela']`; ponta primeira E ou última S de G, mudo quando sentido ausente em H. Medidas seguintes são de 08/10, app/docs/BACKLOG.md:1685; app/ponto/janela_he.py:350.
-1. Vivo: atribuída a marcos diferentes, testemunha cala. 9 pessoas/16 dias/2.042min, 48/50/56 contra 64/172/178; sonda mudo + ponta existente sem `missing`. app/ponto/janela_he.py:374.
-2. Vivo: grade vazia. 9 pessoas/17 dias/7.212min, 959–1.369min sem testemunha; sonda mudo + `not G`. app/ponto/janela_he.py:350,374.
-3. Vivo: um dia sem célula do tipo; sonda mudo + G presente + ponta ausente; horário [nao verificado]. app/ponto/janela_he.py:350.
-4. Vivo no resumo estreito, mas portão já lê ambas as pontas. Col51 24/09, 116min; col204 29/09, 130min. Sonda saída em R ausente de `E['resumo']['dias_acima_do_teto_da_janela']`. app/ponto/services/espelho.py:1353.
-5. Vivo na origem, deduplicado no leitor. Col253, duas linhas iguais por data; sonda `Counter(tuple(sorted(r.items())) for r in R.dias_cadastro_x_realidade)`, frequência >1. Dano monetário [nao verificado]; motor exigiria `!`. app/ponto/motor_calculo_v2.py:1940; app/ponto/janela_he.py:395.
-6. Col221 21/09, distância 88 dentro de 90, missing. Sonda mudo + ponta missing + distância circular entre `real` e `cadastrado` ≤90; razão atual [nao verificado]. app/escala/utils.py:617; app/ponto/janela_he.py:374.
-7. Já faz. 60min exatos não são acima de 60min. Sonda pendência com minutos iguais a `empresa.janela_he_teto_min` ou `janela_he_saida_teto_min` indevidamente acusada acima do teto. app/ponto/janela_he.py:136,200; app/docs/LEIS.md:117.
-8. Três representações subsistem. Sonda comparar marco normalizado (`hora_marco`, `hora_prevista`, `hora` somente se missing) com `grade_da_celula(c,i,f)` no mesmo dia/ponta. Dano isolado [nao medido]; novo juiz cruzaria PIRAMIDE, `app/core/juizes.py`. app/ponto/janela_he.py:390; app/escala/services/leitor_celula.py:494.
-9. O197 pousou, mas calendário ainda pode calar. Col253 18:56×21:00, 124min. Sonda comparar H com `contexto_calendario(c,{'modo':'competencia','mes':mes,'ano':ano},agora=agora)['dias']`, campos `fora_da_janela`, `minutos_fora`, `sentido_fora` das marcas. app/colaboradores/services/calendario.py:651,886; app/ponto/services/espelho.py:775. Itens 1–9 têm medida atual [nao medido]; cura da atribuição cruza O280 em `app/ponto/calculador/dia_e_pares.py:35`.
-**O281.1** — Já faz por corte O316, 18/10, régua legais exclusiva de turno partido. Sonda dias com vínculo `v=vinculo_do_dia_carregado(c.pk,d)`, base comercial/12x36 e `regua_para(c,f,v.tipo_escala.tipo_ciclo)['regua_excedente']=='legais'`; exposição permitida. app/docs/BACKLOG.md:1825; app/core/regua_cct.py:98,445.
-**O281.2** — Erro reproduzível no código. Exemplo hipotético 15/12, 08h–17h, escala indenizável, mínimo 60min, par único sem pausa: responde zero, regra 60min. Sonda períodos de R por `dia_da_jornada`, turno partido, `intervalo_indenizavel=True`, um período fechado, sem `intervalos_do_motor`, `piso_intervalo_art71(p.minutos_trabalhados)>0` e indenizada zero. FATIA O280, `app/ponto/calculador/intrajornada.py:28`; motor antigo exige `!`. app/ponto/motor_calculo_v2.py:3445,3464; app/docs/CORTES.md:4595.
-**O281.3** — Anotar/retratar chama fechamento por evento; ausência invalida projeção. Sonda `LogAuditoria.objects.filter(modelo='Batida',objeto_id=b.pk)` comparar último ato com `D.filter(data__in=dias_do_salvamento(b),lavrado_em__lt=ato.criado_em)` e `F.derivado_em`; ausências aprovadas cruzar dias cobertos com `projecoes_vencidas_qs(mes,ano)`. Competência guardada vai ao DP. Exemplos atuais [nao medido]. app/ponto/registro_batida.py:274,399; app/ponto/services/ausencia.py:276; app/core/models.py:361; app/ponto/models.py:379,469.
-**O281.4** — Já faz, intermitente recebe feriados injetados vazios. Sonda `D.filter(horas_extras_100_feriado__gt=0)` em dias de vínculo intermitente pertencentes a `feriados_do_colab(c,i,f)`. Dobra atual [nao medido]. app/ponto/motor_calculo_v2.py:4061,4076; app/core/juizes.py:507.
-**FERIADO-DIA-CHAVE** — Já faz desde competência 11. `particionar_ft` usa `resultado.dia_da_jornada`; ambas as contas recebem a mesma partição. RED de teste: 02/11, 21h, 240min => 4h HE100 feriado mesmo com calendário avulso vazio. Sonda cruzar versões `motor` e `oraculo` de `DiaPago` por colaborador/data, comparar `horas_extras_100_feriado`, selecionar períodos cujo dia publicado difere da entrada civil. Arquivo comum O280 `app/ponto/calculador/regras.py:418`. app/ponto/tests/test_feriado_um_juiz.py:1271; app/ponto/services/fechamento.py:1243,1533; app/folha/export.py:446.
-**VIGENCIA-SOBREPOSTA-COL515** — 11 dias sobrepostos, 19h–07h contra 10h–22h, ambos inativos, dano zero medido. Sonda por dia `EscalaColaborador.objects.filter(colaborador=c,ativa=False,data_inicio__lte=d,data_fim__gte=d)`, selecionar horários distintos em `tipo_escala`; ativos pelo juiz `vigencias_sobrepostas()`. Decisão absorvida 18/12, preserva histórico. Item 7 do corte 20/11 registrado no BACKLOG; literal correspondente em CORTES [nao verificado]. **Ronald autoriza construir a recusa motivada de reativação conflitante, sim ou não?** app/docs/BACKLOG.md:1275,2278; app/colaboradores/services/vinculo.py:613; app/escala/models.py:1130.
-**O179** — Lista ao DP desde 17/12. 09: zero; 10: três dias, duas pessoas com horas e mensal zero, sem TXT vigente. Sonda `F.filter(minutos_previstos__gt=0,horas_trabalhadas=0)` e dias de V com `minutos_realizados>0`; medir minutos, separar cadastro/batida/estrutura. Caso antigo 9.900min previstos×0h trabalhadas; horários [nao verificado]. app/docs/BACKLOG.md:1653; app/ponto/services/espelho.py:854; app/docs/LEIS.md:124.
-**E4-CARGA-PARIDADE** — Pousada 15/11. Selo misto com mutante de geradora removida; turno 17/09 19h→18/09 00h ainda aberto às 08h, encerrado às 12h. Sonda comparar `CargaDaJanela([c],i,f).dias_encerrados(c,agora,motivos=True)` com `dias_encerrados(c,i,f,agora=agora,motivos=True)` por dia. app/docs/TICKETS.md:1328; app/ponto/tests/test_e4_carga_paridade.py:130,153.
-
-## Fecho
-
-| BACKLOG | Item | Saída | Motivo | Prova |
-|---|---|---|---|---|
-| O67 | 1 | FATIA DE O280 | Mesmo juiz de papéis; medir recusas | app/ponto/calculador/dia_e_pares.py:35 |
-| O67 | 2 | FATIA DE O71 | Contador existe, aplicação pendente | app/docs/BACKLOG.md:1577 |
-| O67 | 3 | JA FAZ | Futuro protegido | app/ponto/status_dia.py:285 |
-| O67 | 4 | JA FAZ | Abono limitado ao trabalho | app/ponto/services/dia_pago.py:386 |
-| O67 | 5 | JA FAZ | Chip em duas linhas | app/templates/colaboradores/partials/_calendario_grade.html:17 |
-| O67b | 6 | JA FAZ | O156 fechada pelo corte posterior | app/docs/BACKLOG.md:1628 |
-| O67b | 7 | JA FAZ | Lavra usa dia da jornada | app/ponto/services/fechamento.py:1487 |
-| O67b | 8 | JA FAZ | Projeção da saída órfã corrigida | app/ponto/turnos.py:241 |
-| O67b | 9 | LISTA AO DP | Rótulo errado, abono zero | app/docs/BACKLOG.md:1572 |
-| O70 | a | FECHAR | Peneira zero | app/docs/BACKLOG.md:1576 |
-| O70 | b | JA FAZ | Geradoras preenchidas | app/docs/RELATO-ARQUIVO.md:7847 |
-| O70 | c | FECHAR | Sem diferença atual medida | app/docs/BACKLOG.md:1576 |
-| O70 | d | JA FAZ | Nascimento normal grava geradora | app/ponto/portas/celula.py:365 |
-| O70 | e | FECHAR | Pode existir futuro sem vínculo | app/ponto/portas/celula.py:323 |
-| O75 | 1 | FATIA DE O280 | Medidor parcial ainda existe | app/ponto/services/diff_frota.py:45 |
-| O96 | 1 | ESPERA ! | Cadastro, migration e motor | app/ponto/motor_calculo_v2.py:840 |
-| O92 | Calculador | FATIA DE O280 | Alimentação incompleta | app/ponto/calculador/alimentacao.py:642 |
-| O92 | Exportação | FECHAR | Custo atual sem medida | app/folha/porta_export.py:594 |
-| O92 | PDF | JA FAZ | Lê espelho | app/relatorios/pdf_espelho.py:241 |
-| O92 | Ausência | FECHAR | Dano atual sem medida | app/ponto/models.py:905 |
-| O92 | Cópia inline | JA FAZ | Aposentada | app/escala/utils.py:2324 |
-| O229 | 1 | LISTA AO DP | Nove pessoas medidas | app/docs/BACKLOG.md:1685 |
-| O229 | 2 | LISTA AO DP | Nove pessoas medidas | app/docs/BACKLOG.md:1685 |
-| O229 | 3 | LISTA AO DP | Um caso | app/docs/BACKLOG.md:1685 |
-| O229 | 4 | LISTA AO DP | Portão já enxerga ambas as pontas | app/ponto/services/espelho.py:1353 |
-| O229 | 5 | FECHAR | Leitor deduplica | app/ponto/janela_he.py:395 |
-| O229 | 6 | LISTA AO DP | Caso isolado | app/docs/BACKLOG.md:1685 |
-| O229 | 7 | JA FAZ | Teto estritamente superior | app/ponto/janela_he.py:136 |
-| O229 | 8 | FECHAR | Dano isolado sem prova | app/ponto/janela_he.py:390 |
-| O229 | 9 | LISTA AO DP | Remanescente sem dez pessoas medidas | app/docs/BACKLOG.md:1685 |
-| O281 | 1 | JA FAZ | Corte restringe régua | app/core/regua_cct.py:113 |
-| O281 | 2 | FATIA DE O280 | Pausa de par único | app/ponto/motor_calculo_v2.py:3445 |
-| O281 | 3 | JA FAZ | Evento e invalidação já existem | app/ponto/registro_batida.py:283 |
-| O281 | 4 | JA FAZ | Intermitente sem dobra | app/ponto/motor_calculo_v2.py:4076 |
-| FERIADO-DIA-CHAVE | 1 | JA FAZ | Partição compartilhada | app/ponto/services/fechamento.py:1533 |
-| VIGENCIA-SOBREPOSTA | 1 | ESPERA PALAVRA | Registro proíbe construir | app/docs/BACKLOG.md:2278 |
-| O179 | 1 | LISTA AO DP | Triagem 17/12 já decidiu | app/docs/BACKLOG.md:1653 |
-| E4-CARGA-PARIDADE | 1 | JA FAZ | Pousada 15/11 | app/docs/TICKETS.md:1328 |
-
-**Nenhuma obra independente abre.** O280 recebe as pendências compatíveis com suas fatias mediante medida e autorização vigente. As fatias 11 e 12 ainda esperam a palavra do Ronald. app/docs/BACKLOG.md:1785; CLAUDE.md:272.
-
-_2902 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2903 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
