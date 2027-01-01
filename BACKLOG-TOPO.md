@@ -252,37 +252,37 @@ lista — ela e o que esta EM PE._
 | **O243** | ESMERIL-3-VALIDACAO | **registrada 10/10 11:4x, nada construid |
 | **O244** | CONTRATOS-DAS-FAMILIAS | **registrada 10/10 11:4x, nada construid |
 | **O245** | DIAGRAMA-VIVO-EXPLICA | **registrada 10/10 11:4x, nada construid |
-| **O246** | BACKFILL-ACEITE-FOLGA | espera corte |
-| **O247** | UNIVERSO-CRU-PAREAR-TURNOS + TRIPWIRE B5-j | espera corte |
+| **O246** | LISTA AO DP 01/01 15:51 | espera corte |
+| **O247** | FECHADA 01/01 15:51 | espera corte |
 | **O248** | JUIZ-DIA-ENCERRADO | espera corte |
 | **O249** | JUIZ-PAR-COMPLETO | espera aval |
 | **O250** | RAIA-COM-AGENTE-DECLARADO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O251** | BO-PREVIA-E-CAMPO-SEM-TELA | **RED antes em cada um; nenhuma lei nova |
-| **O252** | FOLHA-EXPORT-BOTAO-UNIFICA-E-377-CONFORME | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
-| **O253** | UI-RETRATO-CORRECOES | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
-| **O254** | CONTRATO-BATIDA-GANHA-LEITOR | espera aval |
+| **O252** | FILA DA AEJ-GERADOR 01/01 15:51 | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
+| **O253** | FECHADA 01/01 15:50 | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
+| **O254** | FECHADA 01/01 15:51 | espera aval |
 | **O255** | HOOK-LE-O-MARCADOR | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O256** | UI-RETRATO-TRIAGEM | espera aval |
-| **O257** | JUIZ-COMPETENCIA-LAVRADA | espera `!` |
-| **O258** | CHAMADO-X-JUIZ-EM-PARALELO | espera `!` |
-| **O259** | JUIZ-DO-PAR-DECLARADO | espera `!` |
-| **O260** | COM-DIAS-HONRA-O-CONTRATO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O261** | BUG-FIO-MORTO-CHAMADO | espera `!` |
-| **O262** | ESCALA X UM JUIZ POR PERGUNTA | espera `!` |
+| **O257** | FECHADA 01/01 15:51 | espera `!` |
+| **O258** | FECHADA 01/01 15:51 | espera `!` |
+| **O259** | FECHADA 01/01 15:51 | espera `!` |
+| **O260** | FECHADA 01/01 15:51 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O261** | FECHADA 01/01 15:51 | espera `!` |
+| **O262** | FECHADA 01/01 15:50 | espera `!` |
 | **O263** | NOTURNO-NO-SITIO-UNICO | espera `!` |
 | **O264** | INTERMITENTE-EM-FERIADO | espera `!` |
 | **O265** | FOTO-PELO-DIA-ENCERRADO | espera corte |
-| **O266** | JUIZ-VINCULO-DO-DIA | espera corte |
-| **O267** | COLUNA-DIAS-QUE-SEGURAM | espera corte |
-| **O268** | TRES-JUIZES-DE-INSTANTE | espera corte |
+| **O266** | FECHADA 01/01 15:50 | espera corte |
+| **O267** | FECHADA 01/01 15:50 | espera corte |
+| **O268** | FECHADA 01/01 15:50 | espera corte |
 | **O269** | RELAVRA-09-MOTOR-DE-HOJE | **PORTAO DE DATA: apply so apos 14/10 18 |
 | **O270** | INTRA-4H-A-6H-INDENIZA | aberta, atras da O263-FT (mesma familia  |
 | **O271** | BUG-COMERCIAL-SEM-PONTUALIDADE | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O272** | BUG-INTRA-FORA-DA-JANELA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O272** | FECHADA 01/01 15:50 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O273** | BUG-RECUSA-SISTEMA-ENVELHECE | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O274** | BUG-FIO-SEM-ALVO-NO-DRAWER | espera corte |
 | **O275** | SDF-FERIADO-E-DIA | espera corte |
-| **O276** | BUG-PAR-ATRAVESSA-O-DIA | PAREI |
+| **O276** | ESPERA PALAVRA 01/01 15:50 | PAREI |
 | **O277** | 01/01 08:58 | espera corte |
 | **O278** | HOOK-ESTADO-E-A-COLUNA | espera aval |
 | **O279** | VIGIA-CONEXAO | PAREI |
@@ -293,8 +293,8 @@ lista — ela e o que esta EM PE._
 | **O285** | SIMULAR-FOLHA-SH-SEM-LIDO | aberta, NAO comecada. Instrumento (`bin/ |
 | **O286** | BUG-SOMBRA-NO-POSTGRES-DE-PROD | espera corte |
 | **O287** | ESMERIL-V3 | espera `!` |
-| **O288** | PORTAO-COMPARA-METADE-DA-8069 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O289** | PORTA-EXPORT-NAO-MEDI-E-MEDI-ZERO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O288** | FECHADA 01/01 15:50 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O289** | FECHADA 01/01 15:50 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O290** | SELO-LEITORES-NAO-IMPRIME-NAO-MEDIDO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O291** | CLAUDE-MD-GUARDA-O-NUMERO-DO-BLOCO | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O292** | FALHAS-SOMA-NUMERO-DA-COMPETENCIA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |

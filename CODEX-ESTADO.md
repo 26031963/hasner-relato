@@ -1,7 +1,46 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 15:50** · publicado em **01/01/2027 15:50** (UTC-3)
+> Ultima resposta processada: **01/01/2027 15:52** · publicado em **01/01/2027 15:52** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 15:52 · sessao ee528fef6148 · AEJ-GERADOR · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão rodar RED e mutantes | onde: app/ponto/services/triagem_batida.py:647
+
+Apliquei exatamente `x_1_troca.patch`. Os seis hashes resultantes coincidem com o anexo. [nao verificado]
+
+### Teto
+
+Medido por `git diff --numstat HEAD~1`.
+
+| Categoria | Entraram | Teto |
+|---|---:|---:|
+| Produto | 200 | 200 |
+| Testes | 318 | 320 | [nao verificado]
+
+Maior linha da peça com 190 colunas. Sintaxe e paridade das APIs conferidas estaticamente.
+
+### Decisões
+
+- D-1. Retorno da duração do livro e do par erro/duração. `app/ponto/livro_marcacao.py:25`
+- D-2. Desconto nas quatro leituras do relógio. `app/api/views.py:530`, `app/api/views_core.py:508`, `app/ponto/services/triagem_batida.py:128,645`
+- D-3. Prazo da confirmação calculado no ramo de entrada. `app/ponto/services/triagem_batida.py:646`
+- D-4. Normalização do zero para texto. `app/ponto/livro_marcacao.py:32`
+- D-5. Ordem das recusas preservada. `app/api/views_core.py:403-438`
+
+**Ressalva:** a linha 647 estabelece o prazo antes da consulta de duplicidade da linha 689. Se a confirmação reutilizar uma batida anterior, o prazo será calculado pela hora da tentativa. A ocorrência desse caso está [nao verificado]. Mantive a troca literal solicitada.
+
+### RED-CERTO
+
+| Conferência | Mutante a executar |
+|---|---|
+| Zero numérico e textual — `test_livro_da_marcacao.py:126` | Restaurar a leitura do valor cru sem normalização. |
+| Hora nas APIs e navegador — `test_livro_da_marcacao.py:139` | Restaurar a captura antecipada ou retirar o desconto do livro. |
+| Confirmação aos 299 segundos — `test_livro_da_marcacao.py:196` | Restaurar a escrita do prazo na visão. |
+
+O vigia da manhã também lê a chegada e a hora interpretada em `app/ponto/livro_marcacao.py:69-77`.
+
+Diff entregue na cópia, sem commit. Suíte, RED e morte dos mutantes [nao verificado], reservados à sessão certificadora. [nao verificado]
 
 ## 01/01 15:50 · sessao a0388770dc34 · ENTRADA-LOTE39-0101 · leitura · origem=Code
 
@@ -635,14 +674,4 @@ RESUMO: verde | fila 4 | proximo: conferir publicação no ESTADO | onde: bin/fi
 
 Número real das competências ainda abertas e publicação efetiva em produção [nao verificado].
 
-## 01/01 15:34 · sessao 8bafffb319b1 · - · - · origem=Ronald (tmux)
-
-- **O38 (a) JA FAZ.** Pouso de 21/12 às 03:55. A recusa apresenta o motivo e escolhas sem batida informam que nenhuma marcação foi criada. `app/docs/BACKLOG.md:1518`, `app/chamados/services/validacao.py:933–968`, `app/chamados/services/acoes_disputa.py:59–77`. Teste comprova ausência de Batida e mensagem correta em `app/chamados/tests/test_validar_diz_o_seu.py:107–123`.
-- **O38 (b) JA FAZ o aviso de validação pendente.** O marco aparece, o PK consta no identificador HTML e o motivo do bloqueio é mostrado. Exibição literal do PK ao usuário [nao verificado]. `app/templates/chamados/partials/_pergunta_card.html:24–54`.
-- **O38 (c) FECHAR.** O corte MOTOR-14-VOLTA, registrado 21/12 às 01:50, autorizou uma única volta para frase e teste e proibiu abrir fatia 2. `app/docs/CORTES.md:1209`.
-- **O47 JA FAZ para requisição autenticada.** O middleware entrega IP e usuário ao escritor único mesmo quando serviços não recebem `request`. A sonda histórica de 272/693 precisa ser repetida, classificando o ator do sistema separadamente. Resíduo confirmado vai à O43. `app/core/middleware.py:85–110`, `app/core/observ.py:94–152`, `app/core/tests/test_trilha_com_contexto.py:57–60`, `app/docs/BACKLOG.md:1527`.
-- **O181 JA FAZ.** Fechada 13/12 às 18:03, 2.857 linhas nominais registradas. INFO de `ponto` aponta para `ponto.log`, com ambos os eventos ainda emitidos. A contagem de dias históricos únicos é [nao verificado], pois o logger guarda quantidades de dias/períodos, sem suas datas. `app/docs/BACKLOG.md:1655`, `app/config/settings/saas.py:160–181`, `app/ponto/services/fechamento.py:1100`, `app/ponto/services/fechamento.py:1273`.
-
-Nenhum desses três itens abre obra independente. Contagens de dezembro e janeiro [nao medido].
-
-_2999 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3000 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
