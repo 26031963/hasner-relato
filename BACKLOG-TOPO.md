@@ -237,7 +237,7 @@ lista — ela e o que esta EM PE._
 | **O228** | ESMERIL-CELULA-TURNO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O229** | OS IRMAOS DA O145 -- o que o censo dos dois leitores achou e a O145 NAO cura | **na fila, nenhum comecado** -- nascem d |
 | **O230** | SONDA-LEITURA-[nome]: o dev da casa le TUDO e nao escreve em nada | **POUSO 1 FECHADO** 09/10 14:1x: `bin/so |
-| **O231** | LASTRO-MEDE-DUAS-VEZES | espera `!` |
+| **O231** | 15:59 01/01 ENTRADA-DE-OBRA | espera `!` |
 | **O232** | FECHADA 01/01 15:22 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O233** | CONTADOR DE RAIA SEM COMMIT | ABERTO -- para o proximo pouso de INSTRU |
 | **O234** | O SELO DE PUBLICACAO NAO VE CONTAGEM VENCIDA | livre -- toca so `bin/tests/`, nao toca  |
@@ -249,14 +249,14 @@ lista — ela e o que esta EM PE._
 | **O240** | O PADRAO DE VEREDITO DA SUITE AINDA CASA PROSA DE LOG, E SO O `tail -1` SALVA | livre -- toca so `bin/` e a secao 3 do C |
 | **O241** | DUAS RAIAS COM 7 COMMITS CADA A FRENTE DO MAIN E NENHUM MOTIVO NOMEADO | espera `!` |
 | **O242** | O SELO DA CORRENTE DA UM RED FALSO EM QUALQUER COPIA, E APAGA CARIMBO VIVO DE CRON | medicao e cura de INSTRUMENTO: pouso PRO |
-| **O243** | ESMERIL-3-VALIDACAO | **registrada 10/10 11:4x, nada construid |
+| **O243** | 16:00 01/01 ENTRADA-DE-OBRA | espera corte |
 | **O244** | CONTRATOS-DAS-FAMILIAS | **registrada 10/10 11:4x, nada construid |
 | **O245** | DIAGRAMA-VIVO-EXPLICA | **registrada 10/10 11:4x, nada construid |
 | **O246** | LISTA AO DP 01/01 15:51 | espera corte |
 | **O247** | FECHADA 01/01 15:51 | espera corte |
 | **O248** | JUIZ-DIA-ENCERRADO | espera corte |
 | **O249** | JUIZ-PAR-COMPLETO | espera aval |
-| **O250** | RAIA-COM-AGENTE-DECLARADO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O250** | 16:00 01/01 ENTRADA-DE-OBRA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O251** | BO-PREVIA-E-CAMPO-SEM-TELA | **RED antes em cada um; nenhuma lei nova |
 | **O252** | FILA DA AEJ-GERADOR 01/01 15:51 | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O253** | FECHADA 01/01 15:50 | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
@@ -275,58 +275,58 @@ lista — ela e o que esta EM PE._
 | **O266** | FECHADA 01/01 15:50 | espera corte |
 | **O267** | FECHADA 01/01 15:50 | espera corte |
 | **O268** | FECHADA 01/01 15:50 | espera corte |
-| **O269** | RELAVRA-09-MOTOR-DE-HOJE | **PORTAO DE DATA: apply so apos 14/10 18 |
-| **O270** | INTRA-4H-A-6H-INDENIZA | aberta, atras da O263-FT (mesma familia  |
+| **O269** | 15:59 01/01 ENTRADA-DE-OBRA | espera `!` |
+| **O270** | 15:59 01/01 ENTRADA-DE-OBRA | espera `!` |
 | **O271** | BUG-COMERCIAL-SEM-PONTUALIDADE | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O272** | FECHADA 01/01 15:50 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O273** | BUG-RECUSA-SISTEMA-ENVELHECE | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O274** | BUG-FIO-SEM-ALVO-NO-DRAWER | espera corte |
-| **O275** | SDF-FERIADO-E-DIA | espera corte |
+| **O275** | 15:59 01/01 ENTRADA-DE-OBRA | espera `!` |
 | **O276** | ESPERA PALAVRA 01/01 15:50 | PAREI |
 | **O277** | 01/01 08:58 | espera corte |
 | **O278** | HOOK-ESTADO-E-A-COLUNA | espera aval |
-| **O279** | VIGIA-CONEXAO | PAREI |
+| **O279** | 16:00 01/01 ENTRADA-DE-OBRA | PAREI |
 | **O281** | CENSO-14-15/10 bloco A | espera corte |
-| **O282** | ESTADO-DERIVADO-SEM-EVENTO | **aberta, NAO comecada** -- registrada n |
+| **O282** | 15:59 01/01 ENTRADA-DE-OBRA | **aberta, NAO comecada** -- registrada n |
 | **O283** | SELO-HX-TARGET-EXISTE-NO-HOST | **aberta, NAO comecada, FILA 2.** Nasce  |
 | **O284** | BUG-LOTE-ESPELHO-14MIN | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O285** | SIMULAR-FOLHA-SH-SEM-LIDO | aberta, NAO comecada. Instrumento (`bin/ |
-| **O286** | BUG-SOMBRA-NO-POSTGRES-DE-PROD | espera corte |
-| **O287** | ESMERIL-V3 | espera `!` |
+| **O285** | 15:59 01/01 ENTRADA-DE-OBRA | aberta, NAO comecada. Instrumento (`bin/ |
+| **O286** | 16:00 01/01 ENTRADA-DE-OBRA | espera corte |
+| **O287** | 15:59 01/01 ENTRADA-DE-OBRA | espera `!` |
 | **O288** | FECHADA 01/01 15:50 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O289** | FECHADA 01/01 15:50 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O290** | SELO-LEITORES-NAO-IMPRIME-NAO-MEDIDO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O291** | CLAUDE-MD-GUARDA-O-NUMERO-DO-BLOCO | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
-| **O292** | FALHAS-SOMA-NUMERO-DA-COMPETENCIA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O293** | SNAPSHOT-DO-PORTAO-GUARDA-A-SOMA-MISTURADA | ABERTA, e o portao e livre -- toca so o  |
-| **O294** | VIGIA-TXT-09-EMP4 | ABERTA. **NAO e do pouso da v3**, e isso |
-| **O295** | PORTAO-DE-PRIVACIDADE-CEGO-A-TITLE-CASE | espera `!` |
-| **O296** | NOME DE COLABORADOR EM COMENTARIO DE `.py` | espera `!` |
+| **O290** | 16:00 01/01 ENTRADA-DE-OBRA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O291** | 16:00 01/01 ENTRADA-DE-OBRA | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
+| **O292** | 15:59 01/01 ENTRADA-DE-OBRA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O293** | 15:59 01/01 ENTRADA-DE-OBRA | ABERTA, e o portao e livre -- toca so o  |
+| **O294** | 15:59 01/01 ENTRADA-DE-OBRA | ABERTA. **NAO e do pouso da v3**, e isso |
+| **O295** | 16:00 01/01 ENTRADA-DE-OBRA | espera `!` |
+| **O296** | 16:00 01/01 ENTRADA-DE-OBRA | espera `!` |
 | **O297** | RETENCAO DO RELATO PUBLICO NAO TEM VIGIA | registrada |
 | **O298** | MEDICAO DECLARADA CUJO INSTRUMENTO NOMEADO NAO A FAZ | registrada |
 | **O299** | O TOPO DO BACKLOG LE MARCA EM PROSA | registrada |
-| **O300** | REGUA E FERIADO NAO CHEGAM ALIMENTADOS AO CALCULADOR | registrada |
+| **O300** | 15:59 01/01 ENTRADA-DE-OBRA | registrada |
 | **O301** | ID REPETIDO EM `CASOS` SUBSTITUI O CASO ANTIGO EM SILENCIO | registrada |
 | **O302** | SUITE ORFA NAO TEM NOME NEM DONO | registrada |
 | **O303** | NENHUM SELO DIZ O INVARIANTE QUE FAZ O PORTAO `sem_carimbo` SER SEGURO | registrada |
-| **O304** | A COPIA DO PAR DUPLICADO CHEGA DUAS VEZES A PONTUALIDADE, E O TETO LIMITA MAS NAO COLAPSA | espera `!` |
-| **O305** | CITACAO DE OFFSET MINHA APONTANDO PARA OUTRA FUNCAO | registrada |
-| **O306** | BUG-RESPOSTA-NAO-PERSISTE | espera corte |
-| **O307** | O284A-PEDIDO-DEPOIS-DE-CONCLUIDO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O308** | O207-TELA-LE-O-VINCULO | **FEITA 13/12**: merge 6762eb096 no ar 1 |
-| **O309** | O223-AVISO-DO-EMPATE | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O310** | O256-E4-FALTA-O-RAIO-X | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O311** | O206-PUSH-NATIVO-E-COBRANCA-DE-DISPUTA | espera corte |
+| **O304** | 15:59 01/01 ENTRADA-DE-OBRA | espera `!` |
+| **O305** | 16:00 01/01 ENTRADA-DE-OBRA | registrada |
+| **O306** | 16:00 01/01 ENTRADA-DE-OBRA | espera corte |
+| **O307** | 16:00 01/01 ENTRADA-DE-OBRA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O308** | 16:00 01/01 ENTRADA-DE-OBRA | **FEITA 13/12**: merge 6762eb096 no ar 1 |
+| **O309** | 16:00 01/01 ENTRADA-DE-OBRA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O310** | 16:00 01/01 ENTRADA-DE-OBRA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O311** | 16:00 01/01 ENTRADA-DE-OBRA | espera corte |
 | **O312** | O214-COLAB-SINTETICO-COM-HE | espera corte |
-| **O313** | OBRA-INTERROMPIDA-VOLTA-SOZINHA -- o medidor | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O313** | 16:00 01/01 ENTRADA-DE-OBRA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O314** | COL427-O-DIA-CUSTA-UMA-VEZ-SO | ABERTO |
-| **O315** | ABSURDO-E-REGRA-SO-DA-CLASSE-P | espera corte |
-| **O316** | AS-CINCO-MENORES-DO-ESMERIL | espera `!` |
+| **O315** | 15:59 01/01 ENTRADA-DE-OBRA | espera corte |
+| **O316** | 15:59 01/01 ENTRADA-DE-OBRA | espera `!` |
 | **O317** | O306-PASSIVO-ENTRA-PELA-PORTA | espera corte |
 | **O318** | CARD DE PERGUNTA VALIDADA SEM PLANTIO NAO OFERECE FORMULARIO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O319** | SMOKE DAS RESPOSTAS NOVAS E SEPARADO | espera corte |
-| **O320** | A FORMA MUDOU PELO CORTE DE 19/10 00:0x, O ASSUNTO E O MESMO: os 36 dias `discordante` vir | espera corte |
-| **O322** | AFASTADO NAO SE COBRA | espera corte |
+| **O320** | 15:59 01/01 ENTRADA-DE-OBRA | espera corte |
+| **O322** | 15:59 01/01 ENTRADA-DE-OBRA | espera corte |
 | **O323** | O PARAMETRO QUE MUDA DINHEIRO E NAO TINHA TELA | espera `!` |
 | **O324** | O PLACAR DO EVAL CONTA FALHA DO PROPRIO JUIZ COMO DEFEITO DO MEDIDO. | FILA 2 -- INSTRUMENTO, pousa separado (L |
 | **O325** | A COMPETENCIA 09 TEM 601 DE 607 FECHAMENTOS VENCIDOS E NINGUEM OS RE-DERIVA. | espera corte |
