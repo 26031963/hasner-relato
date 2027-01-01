@@ -6,10 +6,13 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 01/01/2027 04:38:32.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (39.4 MB). Acoes na janela: **1009**.
+**Medido em 01/01/2027 04:43:28.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (39.4 MB). Acoes na janela: **1012**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 04:42:50 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +% ...` |
+| 04:42:48 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +% ...` |
+| 04:42:46 | Bash |  | `cd /home/ronald/saas-hasner; head -2 logs/deploy.stamp; git rev-parse HEAD; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 12 ...` |
 | 04:37:39 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'E' import pathlib p=pathlib.Path('/home/ronald/saas-hasner/app/docs/BACKLOG.md'); L=p.read_text(encoding='utf-8').split('\n') T={'ESMERIL-DA-FABRICA':"**04:38 01/01 a dispensa dos 53 selos NÃO LIGA (RESPOSTAS-DO-MEIO-DIA-3112-1235, item (7), opção (b)): os 149 seguem rodando; a troca está guardada em refs/rescaldo/esmeril-liga2.** ", 'SELOS-LENTOS-CENSO-30 ...` |
 | 04:37:32 | Bash |  | `cd /home/ronald/saas-hasner; grep -n "69 e 109\\|esmeril-liga2\\|LIGA.*DISPENSA\\|dispensa dos 53" app/docs/RELATO.md app/docs/PROMPTS.md app/docs/CORTES.md \| cut -c1-900; date +%H:%M:%S` |
 | 04:37:26 | Bash |  | `cd /home/ronald/saas-hasner; ls -d logs/ESMERIL-DA-FABRICA/*alivio* 2>/dev/null; cat logs/ESMERIL-DA-FABRICA/PROXIMO.md \| head -12 \| cut -c1-500; grep -n "CINCO-RESPOSTAS-3012-1850" -r logs/avais/CINCO-RESPOSTAS-3012-1850/x_1_aval.txt \| head -2; grep -n "ESMERIL-DA-FABRICA" logs/avais/CINCO-RESPOSTAS-3012-1850/x_1_aval.txt \| cut -c1-900; python3 bin/rc_sem_colher.py; date +%H:%M:%S` |
