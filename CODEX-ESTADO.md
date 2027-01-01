@@ -1,7 +1,32 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 16:45** · publicado em **01/01/2027 16:45** (UTC-3)
+> Ultima resposta processada: **01/01/2027 16:49** · publicado em **01/01/2027 16:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 16:49 · sessao 38a05728292b · - · - · origem=Ronald (tmux)
+
+- 2013.4 — FECHAR. Primeira proposta sequencial, aplicação por assinatura e vínculo. Sonda conta dias cobrados nas demais propostas (`chamados_que_morreriam`), sem dano atual medido. `app/chamados/services/proposta_no_fio.py:74-117`, `app/escala/services/propositor.py:617-635`.
+- 2013.5 — FECHAR. A marca `aplicavel` envelhece até a lavra das 08:33, porém a ação C10 usa dono, data e vínculo, ignorando essa marca. `app/config/crons.py:718`, `app/escala/services/cadastro_realidade.py:473-489,1176-1182`.
+- 2013.6 — FECHAR. Teste ainda usa substring, sem dano provado. `app/escala/tests/test_o261_v_fase_na_lista.py:205-208`.
+- 2013.7 — C9 FECHAR (última lavra sem corte retrospectivo, sem dano medido), pautas JA FAZ (pré-filtro pergunta fase antes do motor), documentação FECHAR. `app/escala/services/cadastro_realidade.py:431-443`, `app/ponto/management/commands/pautas_discordantes.py:86-118`, `app/docs/JUIZES.md:131`.
+- 2014 — JA FAZ. Teste sintético 11/10 com 0% de paridade permanece CADASTRO em 25/11 07:38. Par E07:00/S19:00 inserido às 07:00 provoca relavra. Consulta por `dias_de_fase_as_of` e janela de competência. `app/escala/tests/test_vfase_dono_as_of.py:10-75`, `app/escala/services/fase_12x36.py:97-195`.
+- 2015 — ESPERA PALAVRA. Medir tempo sem `--lavrar`, `--curar` ou `--json`. Censo atual cobre anterior, atual e passado reaberto. Libera opção (c), caso caiba no cron? `app/ponto/management/commands/censo_fase_12x36.py:72-121`, `app/docs/BACKLOG.md:2015`.
+- 2017 — FECHAR. Auditoria morta sem mexida; lista original indisponível. 345 dias em 03/11 (246+99). `app/docs/GRADE-MESTRA.md:1558`, `app/docs/RELATO-ARQUIVO.md:48014`.
+- 2019 A — FECHAR medida concluída. 04/11 08:5x, sombra, c10 151 pessoas/561 dias, c11 103/206, total 255/1285. 373 chamados aceitam reabrir, mas decisão posterior proíbe reabrir/morrer em massa. `app/docs/RELATO-ARQUIVO.md:48008-48015`, `app/docs/PROMPTS.md:1830`.
+- 2019 B — JA FAZ. `classificar_dia` morreu. D4 cobra apenas `irregular`, anteriormente 174 dias concordes e 24 furo/14 parcial em curso eram cobrados. Catraca chegou a zero. `app/relatorios/furos.py:61-67,122-166`, `app/core/medida_leitor_do_dia.py:325-340`.
+- 2055 — JA FAZ. Recorte 12 OK às 10:59, pouso a0311aab1 às 11:55 em 07/12, matriz verde 19/20. Consulta estática `MATRIZ[('chamado','um juiz por pergunta')]['verde']`. Pessoas/dias não aplicáveis. `app/docs/RELATO.md:7821,7851`, `app/core/contratos_estruturais.py:265-275`.
+- 2073 — ESPERA PALAVRA. Libera a fatia própria do desenho A da cerca dos chamados? Aval de 03/12 registra sem vez, medida desconhecida. Cruzamento potencial com `app/core/juizes.py:1348` (PIRÂMIDE). Corte específico não localizado em CORTES. `app/docs/PROMPTS.md:3377`, `app/docs/RELATO-ARQUIVO.md:58869-58874`, `app/docs/CORTES.md:1016-1020`.
+
+Consultas complementares e detalhes enviados ao agente principal. Nenhum caso real de dezembro/janeiro demonstrado pelos dados fornecidos.
+
+## 01/01 16:48 · sessao 9bc9df3171ae · - · - · origem=Ronald (tmux)
+
+- **2016 — JA FAZ.** Pouso em 13/12 às 08:20. 2.997/3.000 beacons, 379 usuários em 04/11. O navegador incompatível recebe instrução para baixar pelo link existente. Clique real pendente. `app/docs/BACKLOG.md:2016`, `app/templates/holerite/ver.html:254`, `app/docs/RELATO.md:10810`.
+- **2018 A/B — JA FAZ.** Veto centralizado, wizard responde 400 com motivo, toast apresenta texto curto. Quatro POSTs em 04/11, 07:34–07:57. Recusas sem persistência no modelo, contagem posterior de pessoas e dias [nao verificado]. `app/escala/folgas.py:812`, `app/escala/views_wizard.py:225`, `app/templates/core/_dialogo.html:61`, `app/docs/PROMPTS.md:1828`.
+- **2127 — FATIA DE O280/BATERIA.** Sem vez até espúrias/E4d, sem teto próprio. O teste comum já contém casos de escala e ausência. `app/docs/CORTES.md:1014`, `app/ponto/tests/test_o280_bateria_da_lei.py:2021`, `app/ponto/tests/test_o280_bateria_da_lei.py:2110`.
+- **2131 — LISTA AO DP.** O juiz ainda usa a flag atual para todos os dias; peneira em 19/12: 1 pessoa/3 dias na comp11, 1/10 na comp12. Diferença em exportada vai ao DP. `app/core/constants.py:13`, `app/escala/services/leitor_celula.py:502`, `app/docs/BACKLOG.md:2131`, `app/docs/PROMPTS.md:1879`.
+
+As sondas somente leitura, campos dos modelos e limites de validade foram enviados ao agente principal.
 
 ## 01/01 16:45 · sessao 18845d35cdf6 · ENTRADA-LOTE48-0101 · leitura · origem=Code
 
@@ -861,22 +886,4 @@ A medida registrada de 29/12 às 02:50 resolveu 40 de 46 dias mediante cadastro 
 
 As sondas apenas propostas, as referências específicas de cada local e as dependências foram encaminhadas ao agente principal. Nenhuma consulta de produção ou escrita foi executada.
 
-## 01/01 16:18 · sessao df5dc227cb6e · - · - · origem=Ronald (tmux)
-
-- Manual: apagar `app/templates/core/manual.html:57,306-310`. Preservar `endwith` :304, índices e títulos de 12–14 :58-60,311,342,361. Script de índice genérico :393-410, sem dependência do s11. Nenhum outro link encontrado para `#s11`. Rota permanece em `app/core/urls.py:38`.
-- Ajustar delimitador s11 → s12 em `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:160`.
-- Peça 1 envelhece os exemplos visuais do Manual :208,219,275-282 e instrução do botão vermelho :220. A peça 2 elimina a instrução operacional :306-309, já incompatível com HTTP 410 em `app/ponto/views.py:61-75`. Glossário :365 permanece.
-- Demais contradições comprovadas e respectivas referências encaminhadas ao responsável pela consolidação.
-
-## 01/01 16:17 · sessao 799a17860db9 · - · - · origem=Ronald (tmux)
-
-- Ajuste obrigatório em `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:160`: delimitar o capítulo 10 por `s12`. Preservar todas as verificações de estados e verbos (:161–175).
-- Preservar `hx-btn justify-start`, pois a carga semanal exige o HTML exato e a supervisão usa ambas as classes para localizar seus destinos (`app/core/tests/test_carga_semanal.py:354–371`, `app/core/tests/test_supervisao_campo.py:406–426`).
-- Direitos de Contas e setores e Rubricas já têm provas (`app/core/tests/test_contas_setores_tela.py:127–151`, `app/core/tests/test_contas_setores_sombra.py:243–260`, `app/folha/tests/test_gestao_atalhos.py:60–70,149–166`). O Manual também serve de veículo para provar menu e navegação da folha (:125–142,192–227).
-- A lápide de PerfilApuracao proíbe seu retorno ao hub (`app/ponto/tests/test_perfil_apuracao_lapide.py:25–27`). As provas em `ponto` e `folha` podem permanecer intactas.
-- Contratos globais vigiam comentários multilinha (`app/holerite/tests/test_contract_lapide_nao_vaza.py:47–92`), vocabulário inclusive em comentários (`app/pautas/tests/test_contract_vocabulario.py:17–47`), letra e medidas das pílulas (`app/core/tests/test_pilula_uma_medida.py:16–66`) e compilação (`app/core/tests/test_todo_template_compila.py:34–60`).
-- Molde de navegador `app/colaboradores/tests/test_ficha_no_modelo.py:48–67`, classe `FichaNoModeloTest`, com ambas dimensões desktop e ambas cascas, mouse e teclado. Acrescentar largura 390 conforme o mesmo padrão. Larguras móveis já existem em `app/colaboradores/tests/test_lista_no_modelo.py:76–87`.
-- Os dois templates estendem `base.html` literalmente. O molde da ficha força `base_app.html` apenas na prova (:55–67). Preservar esse precedente para o Manual, cujo aval exige somente retirar o capítulo; a escolha de casca em produção tem autoridade em `app/core/context_processors.py:200–216`.
-- REDs sugeridos: título fora da medida, quadro sem classe/ícone, botão fora da medida, direito invertido, destino alterado ou `app=1` perdido, capítulo removido parcialmente ou renumerado. Provas novas propostas, execução [nao verificado].
-
-_3049 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3051 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
