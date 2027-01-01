@@ -32728,3 +32728,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 07:24 colhido CENTRAL-DE-ACAO-LISTA-F5 c72/rodada_h/elos/r.rc (07:24 rc=0): montagem do c72 verde, 18 de 18 conferências
 - 07:24 DESPACHO ENTRADA-LOTE15-0101: leitura de dez linhas antigas de disputa, materialização e ponta -> Codex
 - 07:25 colhido CENTRAL-DE-ACAO-LISTA-F5 c72/rodada_h/suite/r.rc (07:25 rc=0): suíte inteira do c72 verde, 23.797 testes na pista3; bateria armada para depois das 09:20
+- 07:30 colhido ENTRADA-LOTE15-0101 r.rc (07:29 rc=0): onze linhas, nenhuma obra; dois itens medidos em produção antes de fechar (hora num dia de falta, vínculo da ficha)
+- 07:30 colhido CENTRAL-DE-ACAO-LISTA-F5 c72/rodada_h/akita/r.rc (07:29 rc=0): selo da mensagem verde na árvore de cima
+- 07:30 medida do lote 15: hora aplicada em dia de falta, 7 perguntas e até 4 pessoas em 150 dias; vínculo da ficha, 0 diferença em 578 pessoas; as onze linhas têm destino no BACKLOG, uma espera palavra
+- 07:31 DESPACHO ENTRADA-LOTE16-0101: leitura de 10 linhas antigas de intervalo, dia da batida e situação -> Codex
