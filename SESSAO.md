@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 01/01/2027 03:18:38.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (36.1 MB). Acoes na janela: **920**.
+**Medido em 01/01/2027 03:23:56.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (36.2 MB). Acoes na janela: **922**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 03:22:47 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +% ...` |
+| 03:22:44 | Bash |  | `cd /home/ronald/saas-hasner; ls logs/O280/final \| tail -4; cat > logs/O280/final/q_f10d.md <<'E' obra O280 PAPEL: verificar LEITURA FINAL da fatia 10 do motor novo: a resposta do dia, com falta, abono, justificativa e o que ficou descoberto. Você é o opus final: não construiu, não é nenhum dos verificadores Codex e não é quem escreveu os laudos anteriores. Só leitura, com UMA escrita, com a ferra ...` |
 | 03:17:23 | Bash |  | `cd /home/ronald/saas-hasner; S=$(git rev-parse refs/rescaldo/o280-f10d); B=$(git rev-parse $S^); T=$(git rev-parse $S^{tree}); D=$(git diff $B $S -- . ':!app/docs' \| sha256sum \| cut -c1-64); git -C /home/ronald/wt-c70g-3112 checkout -q --detach $B; (cd /home/ronald/wt-c70g-3112 && python3 -I bin/disjuntor.py --digest-guardado $T); echo "$T $D"; sed -n 1,70p logs/O280/final/q_f7b.md \| cut -c1-12 ...` |
 | 03:17:21 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +% ...` |
 | 03:17:17 | Bash |  | `cd /home/ronald/saas-hasner; G=logs/PILULA-UMA-MEDIDA; ls -la --time-style=+%H:%M $G/r_gaveta8c \| head; cat $G/r_gaveta8c/r.rc $G/r_gaveta8c/lista.txt 2>/dev/null \| cut -c1-200; cat > $G/final/q_gaveta8.md <<'E' obra PILULA-UMA-MEDIDA PAPEL: verificar LEITURA FINAL da gaveta da ausência num quadro só, com a gaveta fechada fora do teclado e a foto do Histórico por cima. Você é o opus final: não c ...` |
