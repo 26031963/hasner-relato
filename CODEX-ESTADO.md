@@ -1,7 +1,79 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 11:05** · publicado em **01/01/2027 11:05** (UTC-3)
+> Ultima resposta processada: **01/01/2027 11:10** · publicado em **01/01/2027 11:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 11:10 · sessao bd74f3f840eb · HAIKU-OPERADOR-FAZ · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão executar RED-CERTO e medir as duas rodadas | onde: app/core/tests/test_ia_operador.py:276
+
+Diff entregue na cópia, dentro do teto e sem commit. [nao verificado]
+
+## H-1 a H-8
+
+| Regra | Entrega | Onde |
+|---|---|---|
+| H-1 | Nome parecido pede confirmação. Posto, horário e complementos da frase são considerados. | `app/core/intake_operador.py:128` |
+| H-2 | Conferência dos primeiros nomes do cadastro inteiro, com pergunta genérica e as exceções previstas. | `app/core/intake_operador.py:265` |
+| H-3 | Prévia começa com “Continuando com NOME” quando a pessoa vem da ação em curso. | `app/core/views_ia.py:541` |
+| H-4 | Prévia apresenta entrada e saída quando existe horário único no cadastro. | `app/colaboradores/services/troca_pelo_chat.py:64` |
+| H-5 | Leitura do mês relativo, inclusive na virada do ano. Dia inexistente pede esclarecimento. | `app/core/intake_operador.py:67` |
+| H-6 | Preservados o leitor de escalas e o escritor da confirmação. | `app/core/intake_operador.py:169`, `app/core/views_ia.py:167` |
+| H-7 | Conferência manual dos 100 pedidos fornecidos, resultado abaixo. | `app/core/intake_operador.py:135` |
+| H-8 | REDs escritos antes da cura, incluindo os três casos de origem. | `app/core/tests/test_ia_operador.py:276`, `:312`, `:344`, `:393` |
+
+## Conferência dos 100 pedidos
+
+Mudanças previstas pela leitura individual das frases e do elenco fornecido.
+
+| Pedido | Regra | Resultado previsto |
+|---|---|---|
+| 53 | H-1 | “Neide orn” pede escolha, mostrando P15. |
+| 87 | H-1 | “Neide orn” pede escolha, mostrando P15. |
+
+Ambos contam como certos pelo critério do aval. A previsão estática é de zero novas perguntas sem a pessoa correta. `app/core/intake_operador.py:153`, `:262`
+
+Há nomes mascarados no elenco e faltam as chamadas individuais do modelo. A nota efetiva de pelo menos 95/100 nas duas rodadas permanece **[nao verificado]**.
+
+## Teto
+
+Contagem obtida por `git diff --numstat HEAD`.
+
+| Arquivo | Linhas |
+|---|---:|
+| `app/core/intake_operador.py` | 52 |
+| `app/core/views_ia.py` | 2 |
+| `app/colaboradores/services/troca_pelo_chat.py` | 5 |
+| **Produto** | **59/60** |
+| `app/core/tests/test_ia_operador.py` | **77/80** |
+
+Sintaxe Python e `git diff --check` conferidos. Linhas acrescentadas dentro de 160 colunas.
+
+## Oito defeitos para plantar
+
+Todos aguardam execução pela sessão.
+
+| Nº | Trecho literal e troca | Teste que deve cair | [nao verificado]
+|---|---|---|
+| 1 | Remover `and ativos[0].get('palavras_exatas', 1)` — `intake_operador.py:262` | `test_nomes_e_situacoes` |
+| 2 | Trocar a atribuição de `do_nome` por `do_nome = ditas` — `intake_operador.py:161` | `test_nome_com_posto_e_horario` |
+| 3 | Remover o bloco `if fim < len(ps) and any(...)` que amplia o trecho do nome — `intake_operador.py:153` | `test_nome_cortado_com_trecho_menor_e_visibilidade` |
+| 4 | Trocar `Colaborador.objects.values_list('nome', flat=True)` por `visiveis.values_list('nome', flat=True)` — `intake_operador.py:275` | `test_completa_ou_substitui_acao_aberta`, Joana invisível |
+| 5 | Remover a atribuição que acrescenta `Continuando com` — `views_ia.py:542` | `test_completa_ou_substitui_acao_aberta` |
+| 6 | Trocar a atribuição de `para` por `para = rotulo(te)` — `troca_pelo_chat.py:66` | `test_escala_horarios_e_linha` |
+| 7 | Remover a conversão iniciada por `for m in reversed(list(re.finditer(...)))` — `intake_operador.py:68` | `test_regras_de_data_e_escala` |
+| 8 | Remover `+ (' ' + mes[1] if mes else '')` — `intake_operador.py:110` | `test_mes_relativo_na_frase_e_previa` |
+
+Duas expectativas existentes foram endurecidas conforme o aval. `jaoo da silva` e `da maria amanha`, quando Maria não foi identificada pelo modelo, passam a exigir a pergunta. `app/core/tests/test_ia_operador.py:281`, `:356`
+
+## Provas pendentes
+
+- Vermelho na BASE, motivo do RED, verde da cura e os oito mutantes **[nao verificado]**. [nao verificado]
+- Suíte, duas notas e leitura final do opus **[nao verificado]**. [nao verificado]
+
+LEI-AKITA: origem=app/core/intake_operador.py:234, testemunha=cadastro e frase escrita, RED=app/core/tests/test_ia_operador.py:276, quem-mais-le=app/core/views_ia.py:483, juizes novos=0, padrao=Single Source of Truth.
+
+PERGUNTAS DE LEI: 0
 
 ## 01/01 11:05 · sessao 6ef9db52627a · O280 · leitura · origem=Code
 
@@ -800,13 +872,4 @@ RED executado, mutantes, suites nas duas imagens e gravação efetiva do pedido 
 
 **Perguntas de lei:** 0.
 
-## 01/01 10:25 · sessao f6fbf2bcd4d9 · - · - · origem=Ronald (tmux)
-
-- A sonda usa as mesmas funções de pontualidade, intrajornada e HE que o comando de comparação, mas fabrica pares, identidade e cadastro, sem passar pelo juiz real. `app/ponto/tests/test_v3_noturno_dos_julgados.py:26-64`, `app/ponto/management/commands/diff_calculador.py:81-97`.
-- A terceira batida é necessária para demonstrar encerramento de um turno cuja última saída foi reconhecida como pausa. O teste Z1 fornece essa batida no dia seguinte. `app/ponto/turnos.py:1126-1129,1160-1187`, `app/ponto/tests/test_o280_bateria_da_lei.py:4577-4588`.
-- Na sonda 07–12, real 300, teto 180, devolução 60, saldo −240, declarada 60, HE50 60 e pendência zero. `app/ponto/calculador/intrajornada.py:28-60,94-97`, `app/ponto/calculador/pontualidade.py:147-170`, `app/ponto/calculador/he_diaria.py:112-152`.
-- 10:50 está a 70min do almoço, portanto dentro do raio de 90min. BASE indeterminada. 10:00 está a 120min, portanto fora do raio e BASE já dava 60. `app/escala/regua_defesa.py:390,440-454`, `x_5_medida_base.txt:9-12`.
-- O F5-S determina dúvida quanto à saída e decisão do DP para desconto. A suspensão da HE declarada não está expressa nesse corte. `app/docs/CORTES.md:4990`.
-- Mesma classe quanto ao mecanismo alegado: a pontualidade restaurada afeta outra rubrica. `x_1_leitura.md:20-23`, `x_2_leitura_anterior.md:33-36`. A violação da regra precisa ser demonstrada individualmente. `CLAUDE.md:166-171,221-225`.
-
-_2892 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2893 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

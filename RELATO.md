@@ -32866,3 +32866,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 11:03 colhido CENTRAL-DE-ACAO-LISTA-F5 c73/rodada_a/akita/r.rc (11:01 rc=0): o selo da mensagem verde na árvore de cima
 - 11:05 leitura final da guarda dos juízes APROVADA, nada segura, 8 na fila; as seis ligações que ela achou foram para a fila da ESMERIL-V2 e a mensagem do merge foi acertada
 - 11:05 conferi as travas do comboio c73 elo a elo: a leitura do pedido e a guarda passam; a gaveta da ausência e a fatia 8 esperam o Ronald
+- 11:07 fatia 9, a prova r_f9a pegou um teste vizinho com dublê sem o campo que a 9 lê (18 defeitos caíram, 2 grupos vermelhos); dublê completo, tetos 174 de 175 e 124 de 124, commit b718b1fcd2, prova refeita em r_f9b
+- 11:08 DESPACHO PILULA-UMA-MEDIDA: releitura de Postos (verif_postos1) e da ficha completa (verif_ficha1) -> Codex verificador, cada uma atrás da prova dela
+- 11:08 DESPACHO O280: releitura da fatia 9, primeira parte (verif_f9a) -> Codex verificador, atrás da prova r_f9b
