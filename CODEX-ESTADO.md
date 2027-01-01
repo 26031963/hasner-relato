@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 11:46** · publicado em **01/01/2027 11:46** (UTC-3)
+> Ultima resposta processada: **01/01/2027 11:47** · publicado em **01/01/2027 11:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 11:47 · sessao 6695bfafd68c · - · - · origem=Ronald (tmux)
+
+Encaixe nas três portas:
+
+- API core imediatamente após `app/api/views_core.py:396`, antes da recusa em 406. API UI após `app/api/views.py:417`, antes da recusa em 427. Capturar `request.data.get('tipo')`, `timestamp_dispositivo`, `device_id`. Canal definido em `app/ponto/registro_batida.py:83–91`.
+- Navegador após `app/ponto/views.py:270`, antes da triagem em 282. Somente POST identificado com E/S. Usa `request.POST`, canal PWA conforme `app/ponto/services/triagem_batida.py:719–728`.
+- Caddy encaminha a rota do aplicativo para core, `Caddyfile:8–10`, `app/config/urls_core.py:6`, `app/api/urls_core.py:14`. A UI mantém a segunda rota em `app/config/urls.py:39`, `app/api/urls.py:67`. Acesso efetivo em produção [nao verificado].
+- Barreiras anteriores incluem JWT inválido/expirado/trocado e conta de campo, login obrigatório, CSRF, gate Android/admin do navegador, senha provisória e onboarding. `app/api/credencial.py:106–115,189–260`, `app/config/settings/base.py:33–64`, `app/core/middleware.py:11–26,268–330`, `app/ponto/views.py:263–266`. Nenhum throttle nas configurações/decoradores citados. ServiceClass deixa a batida passar, `app/core/service_class.py:16–25,69–72`.
+- Preservar a precedência da recusa de situação sobre erro de parsing. Se a leitura antecipada de `request.data` lançar erro, guardar a exceção e relançá-la somente no ponto original 424/445, caso alcançado [nao verificado]. As recusas antecedem a leitura em `app/api/views_core.py:406–424`, `app/api/views.py:427–445`.
+- Sem `ATOMIC_REQUESTS` e sem atomic externo nas views. INSERT em autocommit precede as rejeições. `app/config/settings/saas.py:83–95`, `app/ponto/tests/test_anexo_nao_sobrevive_a_linha_que_nao_nasceu.py:147`; atomic web localizado em `app/ponto/views.py:308`. `bulk_create(ignore_conflicts=True)` e engolir exceção fora de eventual atomic [nao verificado].
+- Escritor novo `app/ponto/livro_marcacao.py` pode depender de model, canal, `core.observ` e timezone, sem imports reversos das views [nao verificado]. Usar `registrar_engolido('ponto.livro_marcacao','gravar',exc,colaborador_id=...)` ou `engolir(...)`, `app/core/observ.py:73–91`.
+- PWA mantém ISO cru idêntico entre reenvios, `app/static/pwa.js:108–121,135–169`, SW não intercepta POST, `app/static/sw.js:35–37`. APK usa epoch-ms no caso documentado, mas código nativo e formato no reenvio [nao verificado], `app/api/hora_do_aparelho.py:3–4,27–32`. Parser comum aceita ISO/epoch em 72–122. Chave parcial textual atende o reenvio demonstrado. Para igualdade semântica entre formatos, guardar também instante lido e aplicar unicidade por ele quando interpretável, fallback cru quando ilegível [nao verificado].
+- Web confirma com `confirmar=sim`, `app/templates/ponto/triagem/turno_confirmar.html:10–11`, consulta em `app/ponto/views.py:295,337`, sessão pendente em 340–343, consumo em `app/ponto/services/triagem_batida.py:515–527`. Proposta de UUID primário gerado antes da primeira captura, reutilizado com hora de chegada e dados originais na confirmação vinculada à sessão. Assim uma falha inicial pode ser recuperada e confirmações simultâneas colidem na PK. Confirmação solta deve contar chegada nova [nao verificado].
+- Formulário online não envia hora, `app/templates/ponto/triagem/apto.html:86–92`, `bater_ponto.html:237–243`, `bater_ponto_v2.html:104–109`. Perda da resposta leva à fila que cria ISO novo, `bater_ponto.html:530–546`, `bater_ponto_v2.html:389–410`, `app/static/pwa.js:115,163`. É a exceção da parte 3.
+
+Casos API preservam 403 férias/desligado/situação inválida, respectivamente, e 400 tipo inválido. `app/api/views_core.py:406–431`, `app/api/views.py:427–452`. Mesmo tipo em ±5min retorna `ja_registrada`, oposto colado efetivamente julgado retorna `ignorada_intervalo`, `app/api/views_core.py:533–550,678–692`, `app/api/views.py:554–571,694–708`. A batida concorrente continua sujeita à corrida preexistente entre busca e escrita, `app/ponto/registro_batida.py:189–204,229–232`. A unicidade concorrente exigida é a do livro [nao verificado].
+
+## 01/01 11:47 · sessao ec070b956d1e · - · - · origem=Ronald (tmux)
+
+- O contador entra após a medição única de `agora/hoje`, com chamada depois de `cnb`, em `app/chamados/management/commands/vigiar_fio_morto.py:183-207`. Publicar `batida_sem_toque` em `esperado` e `censo`, `toque_sem_batida` em `censo` e os motivos agregados no carimbo. Manter os grupos de alarme existentes (`:87-88,107-113,277-319`).
+- O ESTADO enumera automaticamente divergências do carimbo e mostra somente valores diferentes do esperado, na próxima geração após a medição matinal. `bin/fio_estado.py:121-126,191-194`, `bin/gerar_estado.py:237-243`, `app/config/crons.py:1888-1890`.
+- Marco pela data `applied` da migration, inclusive livro vazio, conforme `app/chamados/models.py:5114-5120`. Primeira linha mascara falhas anteriores. A diferença entre migration e ativação efetiva é [nao verificado].
+- Recortar ontem civil por criação e chegada. Comparar mesma pessoa e hora interpretada do aparelho, independentemente de tipo/hora efetivos. Buscar também livros anteriores, pois retransmissão deduplicada pode chegar dias depois. Alternativa por proximidade de chegada anterior à criação. `app/api/hora_do_aparelho.py:98-122`, `app/api/views_core.py:674`, `app/api/views.py:690`, `app/ponto/models.py:80-84`.
+- Hora normalizada adicional permite `Exists` e índices, conservando texto original. Proposta [nao verificado]. Confirmação web tardia pode escapar da proximidade, pois usa `agora` e não grava `timestamp_dispositivo`. `app/ponto/views.py:337-351`, `app/ponto/services/triagem_batida.py:721-733`.
+- Motivos informativos por lote: possível duplicata de mesmo tipo, colisão com oposta e situação cadastral atual. A exceção do marco próprio impede inferir colisão definitiva. `app/api/views_core.py:533-550`, `app/ponto/services/triagem_batida.py:689-695`, `app/ponto/registro_batida.py:67-77,124-157`, `app/colaboradores/models.py:325`. Histórico exato da recusa [nao verificado].
+- Web sempre grava canal PWA na ausência de `device_id`. Admin somente leitura, importador desativado. Command com canal fora das portas é exclusivo da sombra e reverte amostra. `app/ponto/registro_batida.py:83-91`, `app/ponto/admin.py:11-15`, `app/ponto/views.py:62-75`, `app/ponto/management/commands/medir_p95_juiz_unico.py:26-32,88-98`. Sincronização externa Nexti [nao verificado].
+- Após sete dias completos, recalcular total acumulado e publicar no carimbo. A sessão registra AVISO no topo do RELATO, conforme exemplos `app/docs/RELATO.md:4-10` e `app/docs/CORTES.md:4326`. Entrega automatizada [nao verificado].
+- Atualizar igualdade integral de censo e esperado em `app/chamados/tests/test_o261_vigia_fio.py:951-995`; grupos de alarme ficam conforme `:845-872`. Dublar novo contador em `app/core/tests/test_fio_mudo_placar.py:118-150` e `app/chamados/tests/test_e4a2_c5_memoria.py:125-136`, que executa `handle` isolado. Provar informativo sem esperado, anonimato, marco vazio e retrospectiva.
+- Estimativa de 40–50 linhas do contador, 8–12 de integração, 10–15 de ajuste dos selos, além dos testes específicos [nao verificado]. [nao verificado]
 
 ## 01/01 11:46 · sessao de139aabcb23 · AEJ-GERADOR · verificador · origem=Code
 
@@ -992,34 +1022,4 @@ O281: itens 1, 3 e 4 já atendidos pelo código. Item 2 deve integrar a bateria 
 
 Sondas, referências e campos dos modelos encaminhados ao agente principal.
 
-## 01/01 10:41 · sessao b10a6b01763c · - · - · origem=Ronald (tmux)
-
-O67 e O70 — parecer enviado à raiz.
-
-- **O67(1)** FATIA O280. Juiz posicional corrige o papel, e guardas ainda podem impedir a emissão. Impacto atual [nao verificado]. `app/ponto/turnos.py:1652,1738,1932`.
-- **O67(2)** JA FAZ contador, absorvido pela O71. A consulta existente escreve dentro de transação revertida, portanto não atende leitura estrita. Aplicação atual [nao verificado]. `app/docs/BACKLOG.md:1577`, `app/ponto/management/commands/celula_veredito_velho.py:150`.
-- **O67(3)** JA FAZ. O197 fechada 20/10, zero futuro e hoje em 557 ativos na sombra. `app/docs/BACKLOG.md:1671`, `app/ponto/status_dia.py:285`.
-- **O67(4)** JA FAZ. Abono da folga tem previsto zero. `app/ponto/services/dia_pago.py:386`.
-- **O67(5)** JA FAZ em 1366/1920. Chip em duas linhas, corte medido historicamente em 1024. Eventual correção de aparência é fatia PILULA-UMA-MEDIDA. `app/templates/colaboradores/partials/_calendario_grade.html:17`.
-- **O67b(6)** JA FAZ, O156 fechada em 18/12. Total da tabela soma valores exibidos e explicita folga já incluída. `app/docs/BACKLOG.md:1628`, `app/relatorios/tests/test_pdf_linha_do_dia_e_o_pago.py:193`.
-- **O67b(7)** JA FAZ atribuição diária pela O116. Montante do caso original [nao verificado]. `app/ponto/services/fechamento.py:1487`.
-- **O67b(8)** JA FAZ projeção pelo dia do turno e identidade da marcação. `app/ponto/turnos.py:241,3170,3248`.
-- **O67b(9)** LISTA AO DP/aviso. Peneira 19/12, 20 colaboradores e 50 dias na 12, abono zero. `app/docs/BACKLOG.md:1572`, `app/ponto/services/dia_decidido.py:397`.
-- **O70(a–e)** FECHAR. Peneira zero, O69 preencheu geradoras. Fallback continua válido para ausência de vínculo, e futura sem cobertura pode legitimamente nascer sem geradora. `app/docs/BACKLOG.md:1576`, `app/docs/RELATO-ARQUIVO.md:7847`, `app/escala/alimentacao.py:248`, `app/ponto/portas/celula.py:323`.
-
-## 01/01 10:40 · sessao 260336a07ed5 · - · - · origem=Ronald (tmux)
-
-| Linha | Saída | Motivo | Referência |
-|---|---|---|---|
-| O75 | FATIA DE O280 | Medidor ainda permite campos parciais; cruza medição do motor novo. | app/ponto/services/diff_frota.py:45; app/ponto/management/commands/diff_calculador.py:121 |
-| O96 | FATIA DE O280, exige ! | Tetos continuam constantes; cadastro e motor exigem aval. | app/ponto/calculador/dia_e_pares.py:34; app/docs/LEIS.md:64,67 |
-| O92 | FATIA DE O280 | Calculador ainda consulta previsto sem alimentação de vínculos. | app/ponto/calculador/alimentacao.py:642 |
-| O92 | JA FAZ | PDF alimentado pelo espelho; cópia inline aposentada. | app/relatorios/pdf_espelho.py:241; app/escala/utils.py:2324 |
-| O92 | FECHAR | Porta de exportação e ausência ainda consultam por dia; dano atual não medido. | app/folha/porta_export.py:594; app/ponto/models.py:905 |
-| E4-CARGA-PARIDADE | JA FAZ | Pousada em 15/11; teste misto com mutante atualizado. | app/docs/TICKETS.md:1328; app/ponto/tests/test_e4_carga_paridade.py:148,153 |
-
-Teto proposto de uma volta de medição para cada pendência. Construção em O280 depende da autorização vigente da obra. [app/docs/BACKLOG.md:1785; CLAUDE.md:275]
-
-Sondas detalhadas e evidências encaminhadas ao agente principal. Nenhuma consulta em produção executada.
-
-_2899 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2901 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
