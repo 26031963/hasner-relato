@@ -1,7 +1,41 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 23:59** · publicado em **01/01/2027 00:03** (UTC-3)
+> Ultima resposta processada: **01/01/2027 00:08** · publicado em **01/01/2027 00:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 00:08 · sessao 43e126aeaa41 · - · - · origem=Ronald (tmux)
+
+| Ligação | Caminho | Lista | Prova |
+|---|---|---|---|
+| Órfã → períodos | Não | Limite | `app/escala/services/regeneracao.py:138,151`; `app/chamados/juizes.py:133` |
+| Órfã → vínculo | Não | Limite | Mesmo corte `fortes=True`, `app/chamados/juizes.py:133` |
+| Órfã → virada | Não | Limite | Mesmo corte `fortes=True`, `app/chamados/juizes.py:133` |
+| Tarefa → decidir tipo | Não | Limite | `app/colaboradores/services/calendario.py:369,404,1085`; `app/ponto/services/veredito_celula.py:434` |
+| Tarefa → F6 | Não | Limite | `app/chamados/services/tarefa_do_dia.py:635`; `app/colaboradores/services/calendario.py:993,1052,1075`; `app/ponto/services/fechamento.py:2049,2097` |
+| Tarefa → eventos | Não | Limite | `app/ponto/services/espelho.py:407`; `app/relatorios/cartao_pela_celula.py:363–367` |
+| Tarefa → dia encerrado | Não | Limite | Mesmo corte da leitura mensal. `app/relatorios/cartao_pela_celula.py:363–367`; `app/ponto/services/fechamento.py:494–506` |
+| Reconciliar → tranca da pergunta | **Sim** | Declarada | Signal S143 em `app/chamados/signals.py:99–127`; `app/chamados/services/disputa_emissao.py:2323,2352` |
+| CSF → tranca da pergunta | Não | Limite | `app/ponto/supra_juiz.py:714,759`; `app/chamados/models.py:2150` |
+| Abrir → tranca da pergunta | **Sim** | Declarada | `app/chamados/models.py:1552,338`; `app/chamados/signals.py:233`; `app/ponto/services/cartorio.py:2254–2258`; `app/chamados/reconciliador.py:748,855` |
+| Abrir → período trancado | **Sim** | Declarada | Mesmo sinal e E2; `app/chamados/reconciliador.py:748`; `app/chamados/juizes.py:1355–1356,1228` |
+| Abrir → permissão | Não deu para dizer lendo | Limite provisório | `app/chamados/models.py:1122,1483`; `app/chamados/services/trilha_reabertura.py:35–38` |
+| Reconciliar → permissão | Não deu para dizer lendo | Limite provisório | `app/chamados/services/silencio_ausencia.py:105`; `app/chamados/services/fecho_runtime.py:158–173`; `app/chamados/services/disputa_emissao.py:2175,2385` |
+
+Ocorrência dos caminhos em produção [nao verificado].
+
+## 01/01 00:08 · sessao 97cd6cde7541 · - · - · origem=Ronald (tmux)
+
+**As quatro ligações continuam alcançáveis.**
+
+- `tarefa_do_dia → aplicar_tolerancia`: calendário do colaborador (`app/colaboradores/urls.py:34`, `app/colaboradores/views.py:2264`) → `_ligar_resolver_f1a` (`app/colaboradores/services/calendario.py:1085`, `:275`) → tarefa sem rota (`app/chamados/services/tarefa_do_dia.py:1328`, `:787`) → calendário de competência anterior (`app/colaboradores/services/calendario.py:369`, `:833`) → apuração antes de `somente_abertos` (`app/ponto/services/espelho.py:399`, `:407`, `:1257`) → motor antigo (`app/core/regua_cct.py:517`, `app/ponto/services/fechamento.py:419`) → motor comercial (`app/ponto/motor_calculo_v2.py:3793`, `:2914`, `:3784`, `:2642`). Também alcançável pelo corpo do juiz no cron da Folha que lavra a competência anterior (`app/config/crons.py:1801`, `app/folha/management/commands/lavrar_retrato_folha.py:172`, `app/folha/retrato_folha.py:1473`, `:1645`, `app/folha/fora_da_folha.py:263`, `:76`). A otimização da competência corrente permanece (`app/colaboradores/services/calendario.py:349-359`).
+- `reconciliar_por_ausencia → motivo_do_veto` e `→ fio_vivo`: sinal de ausência, depois do commit (`app/ponto/signals.py:305-318`) → reconciliação de chamado vivo, ausência aprovada, premissa morta e sem conversa pendente (`app/chamados/services/silencio_ausencia.py:95-106`, `:125-131`) → callback (`app/chamados/services/fecho_runtime.py:158-173`) → reconciliar e salvar (`app/chamados/models.py:704-710`, `:338`) → sinal síncrono do chamado (`app/chamados/signals.py:205-238`) → cartório (`app/ponto/services/cartorio.py:2510`, `:1130`) → `fio_vivo` quando resta chamado vivo (`:1648`), e veto da impressão (`:1657`, `:1580`). A proteção O66 do cartório só corta a lavra fora do vínculo em competência fechada (`:1313-1329`).
+- `ChamadoColaborador.abrir → competencia_entregue`: sinal da batida, depois do próprio cartório (`app/ponto/signals.py:245-254`) → reconciliador (`app/chamados/reconciliador.py:1877`, `:1996`, `:2091`) → reemissão C2 (`:1209`) → renascimento do chamado encerrado (`app/chamados/models.py:1022`, `:1122`, `:1552`, `:338`) → mesmo sinal de chamado → cartório (`app/ponto/services/cartorio.py:2510`, `:1130`, `:1674-1679`) → consulta da entrega (`:1426-1434`, `app/chamados/services/vigia_fio.py:853-861`, `app/folha/export.py:731`). A ata anterior sem marca de ponta e uma ponta agora descoberta permitem `exigir_trava=False`, inclusive em ordem inversa (`app/ponto/services/cartorio.py:1066-1073`, `:2473`). Outra porta, pelo nascimento, é a justificativa do colaborador (`app/ponto/urls.py:38`, `app/ponto/views.py:1665`, `app/ponto/services/justificativa.py:77-107`). Uma entrada selecionável ainda sem saída pode já estar expirada pelo relógio (`app/ponto/turnos.py:2100-2133`).
+
+**Limite adicional que tem caminho:** `reconciliar_por_ausencia → dia_da_pergunta_trancado`. O sinal S143 do fecho chama S128 (`app/chamados/signals.py:99-127`, `app/chamados/services/disputa_emissao.py:2189-2210`). Pergunta validada ainda sem materialização pertence à carga (`:2224-2229`), não prende CSF (`app/chamados/models.py:2149`), nem a guarda de viva (`app/chamados/juizes.py:1627-1629`, `app/chamados/models.py:470-474`). No S128, C6 responde falso pela validação e a linha seguinte consulta diretamente a tranca (`app/chamados/services/disputa_emissao.py:2348-2352`). Declarada.
+
+`reconciliar_por_ausencia → pode_agir_chamado` e `abrir → pode_agir_chamado` permanecem limite pelos percursos examinados. O callback encerra sem transição humana (`app/chamados/services/fecho_runtime.py:158-173`). As reaberturas do renascimento e do S143 não fornecem autor nem motivo (`app/chamados/models.py:1122`, `app/chamados/services/disputa_emissao.py:2174`, `:2385`). O retorno antecede a permissão (`app/chamados/services/trilha_reabertura.py:34-38`).
+
+Ocorrência efetiva em produção e data exata de introdução das proteções atuais [nao verificado].
 
 ## 31/12 23:59 · sessao 3f1b0b39a785 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
 
@@ -967,87 +1001,4 @@ RESUMO: bloqueia 4 | fila 7 | proximo: corrigir pendência, pontualidade e alcan
 
 
 
-## 31/12 21:47 · sessao 3be793e2d283 · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: verde | fila 1 | proximo: seguir com a subida pelo aval (4) | onde: app/templates/core/_drawer_generico.html:16
-
-**1. Saiu somente o caso B?**
-
-Sim. O recorte retirou a conservação da origem externa do foco e sua conferência na Folha. Permanecem o rótulo, a abertura, a geometria, o modo somente decisão e o fechamento por Esc. `app/ponto/tests/test_smoke_gaveta_ausencia.py:40-47`
-
-As conferências de foco e dos três modos de fechamento em Ausências continuam presentes. `app/ponto/tests/test_smoke_gaveta_ausencia.py:71-75`
-
-**2. Sobrou código sem uso ou quebrou outra gaveta?**
-
-Nenhum achado. A origem do foco continua sendo guardada, consumida e restaurada quando conectada ao documento. A restauração da atribuição direta elimina o erro do calendário, cujo documento simulado não possui `activeElement`. `app/templates/core/_drawer_generico.html:16,41,104-107` e `app/colaboradores/tests/test_volta_calendario_drawer.py:32-39`
-
-A proteção do GPS permanece, inclusive sua conferência contra a resposta atrasada. `app/static/js/geo-colab-map.js:35` e `app/ponto/tests/test_smoke_gaveta_ausencia.py:68-69`
-
-**3. Uso pela pessoa**
-
-- **Ausências:** abertura por clique e Enter, fechamento por X, Esc e fundo, com retorno do foco à linha. `app/templates/ponto/ausencias.html:117-120,205-206` e `app/ponto/tests/test_smoke_gaveta_ausencia.py:71-75`
-- **Folha:** os links permitem ativação por teclado e o fechamento permanece disponível. O retorno do foco à origem externa continua na fila, conforme aceito. `app/templates/folha/_retrato_lista.html:60-62`, `app/templates/folha/_retrato_o_que_fazer.html:77-85` e `app/templates/core/_drawer_generico.html:104-116`
-- **Gravação:** os formulários e seus destinos permanecem. A prova confere cinco POSTs, os estados finais e as horas gravadas em Ausências. `app/templates/ponto/partials/painel_ausencia.html:26-59,328-353` e `app/ponto/tests/test_smoke_gaveta_ausencia.py:130-133`
-
-Gravação pela Folha e percurso completo com teclado físico [nao verificado].
-
-**4. Placar**
-
-Os 19 defeitos apresentados foram pegos pela conferência indicada, todos com `certo=sim`. Destaque para n3, v2 e v5, referentes ao foco em Ausências, à proteção do GPS e ao calendário. `x_5_placar.txt:10-28`
-
-A `cura_3` caiu inicialmente com uma falha e um erro no mesmo teste de permissões. O resultado repetiu-se na árvore anterior. Com as tabelas, os 68 testes passaram. Os outros sete grupos estavam verdes. `x_5_placar.txt:2-9,30-34` [nao verificado]
-
-A execução integral da suíte [nao verificado]. [nao verificado]
-
-**Fila deste recorte:** somente B, já aceito pelo dono. `app/templates/core/_drawer_generico.html:16,41,104-107`
-
-## 31/12 21:38 · sessao c185aece06f9 · INTERVALO-PELO-ADMIN · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO, mutantes e suíte | onde: app/ponto/registro_batida.py:374
-
-Construção concluída na cópia. Validação estática por AST e `git diff --check` passou. RED, mutantes e suíte [nao verificado]. [nao verificado]
-
-### Entrega
-
-- **M-1** — Travas na ordem Posto → Empresa → Colaborador, com conferência da empresa após a releitura. `app/chamados/services/acoes_chamado.py:55`, `app/chamados/services/fio.py:1027`.
-- **M-2** — Alcance por empresa na porta HTTP e no serviço sob trava, com recusa de texto único. `app/ponto/views.py:3535`, `app/ponto/services/intervalo_admin.py:138`.
-- **M-3** — Guarda compartilhada K10 + F6 para o dia da jornada e os instantes das pontas. A passada encaminha à Pauta DP uma vez por batida interveniente. A oferta conserva a consulta K10 para respeitar o teto de consultas. `app/ponto/registro_batida.py:374`, `app/ponto/services/intervalo_admin.py:84`, `:181`.
-- **M-4** — Captura de `Recusa` fora do atomic da materialização, com resultado estruturado e reversão integral do lote. `app/chamados/services/regularizacao_ext.py:37`, `:112`.
-- **M-5** — Rótulo alterado para “vão entre as marcas”. `app/templates/colaboradores/partials/_calendario_grade.html:145`.
-- **M-6** — Prova das marcas 13:19 e 14:19, dos 440 minutos e da concordância entre dia, mensal e soma da competência. A variante com término às 20:00 cobra HE de 0 → 60 → 0 minutos, pois seu previsto é de 380 minutos. A variante noturna cobra indenização residual de 20 minutos pela L-031 e L-097. `app/ponto/tests/test_intervalo_admin.py:63`, `:194`.
-- **M-7** — Nomes e funções transferidos para o registrador, consumidos por import no topo do serviço. `app/ponto/registro_batida.py:341`, `app/ponto/services/intervalo_admin.py:18`.
-- **M-8** — Provas ampliadas nos métodos existentes, incluindo aprovação sem TXT, virada do corte, alcance, ordem das travas e lote integral. `app/chamados/tests/test_resolver_decide.py:135`, `app/colaboradores/tests/test_intervalo_admin_calendario.py:29`, `app/ponto/tests/test_intervalo_admin.py:102`, `app/ponto/tests/test_intervalo_admin_eventos.py:42`.
-- **M-9** — Pontos de plantio conferidos estaticamente. Adaptações abaixo. Morte dos doze mutantes [nao verificado].
-
-### Teto
-
-Primeira coluna de `git diff --numstat 22d94d06c74bcf0b46c1c6dd8f91742a78965472`.
-
-| Categoria | Adições | Teto |
-|---|---:|---:|
-| Produto | **390** | 390 |
-| Testes | **340** | 340 | [nao verificado]
-
-Nenhuma linha Python adicionada acima de 160 colunas.
-
-### Defeitos para plantar
-
-| Cura | Trecho literal e troca | Teste que deve cair | [nao verificado]
-|---|---|---|
-| M-1 | Mover `travar_entrega(empresa_id)` e sua condição para antes da trava do Posto. `app/chamados/services/acoes_chamado.py:65` | `test_recusar_exige_motivo_e_com_ele_tira_a_batida` |
-| M-2 | Trocar `if not get_colaboradores_visiveis(ator).filter(pk=colab.pk).exists():` por `if False:`. `app/ponto/services/intervalo_admin.py:138` | `test_sem_permissao_sem_botao`, na chamada direta ao serviço |
-| M-3 | Trocar `conferir_f6=True` por `conferir_f6=False`. `app/ponto/registro_batida.py:384` | `test_entregas_recusam_as_duas_acoes` e `test_entrega_entre_batida_e_passada` |
-| M-4 | Trocar `with _tx.atomic():` por `with nullcontext():`, importando `nullcontext` de `contextlib`. `app/chamados/services/regularizacao_ext.py:112` | `test_entregas_recusam_as_duas_acoes`, nos subcasos corrigir e remover |
-| M-6 | Trocar `relavrar(colab, dia)` por `pass` no ato administrativo. `app/ponto/services/intervalo_admin.py:158` | `test_origem_par_repetir_desfazer` |
-
-### Adaptações dos doze mutantes
-
-- **m5** — O plantio `if paga:` → `if False:` passa a ser feito em `app/ponto/registro_batida.py:371`. A passada consome essa guarda compartilhada.
-- **m7b** — Preservar a troca de lavratura do anexo, utilizando `if (colab.empresa_id, colab.pk, *tripla(colab, dia)[1:]) not in completas:`. `app/ponto/services/intervalo_admin.py:123`.
-- **m10** — O plantio original permanece aplicável. A prova usa conta sem a permissão, mas com alcance sobre a pessoa, mantendo a capacidade de detectar a retirada da autorização. `app/ponto/tests/test_intervalo_admin.py:142`.
-
-As mortes esperadas são hipóteses de RED para a sessão certificar [nao verificado]. A conta de origem já aparecia correta no anexo x_5, portanto o RED financeiro contra o HEAD anterior permanece também [nao verificado].
-
-Perguntas de lei: 0.
-
-_2720 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2722 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
