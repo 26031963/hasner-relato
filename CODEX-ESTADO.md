@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 16:02** · publicado em **01/01/2027 16:02** (UTC-3)
+> Ultima resposta processada: **01/01/2027 16:04** · publicado em **01/01/2027 16:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 16:04 · sessao 0585da2b23a9 · - · - · origem=Ronald (tmux)
+
+- 1862 — **ESPERA !**. 64 arquivos, 28 fora dos diretórios auxiliares, em 19/10. Sem caso financeiro. Apagar exige ! (app/docs/BACKLOG.md:1862; app/docs/LEIS.md:67).
+- 1863 — **FECHAR**. Arquivada 18/12, sem prova de dano. O leitor distingue ausência de carimbo explicitamente. Consulta `DiaPago.objects.filter(ano=a,mes=m,tipo='dia',versao='motor',versao_motor='')` (app/docs/BACKLOG.md:1863; app/folha/porta_export.py:289–318; app/ponto/models.py:379; app/docs/CORTES.md:1094).
+- 1864 — **JA FAZ**. REV1-REVERSAO-11-12 absorveu o defeito, pousada 21 e 24/12. Script novo inclui campos concretos tipados e restaura pela porta, com prova de ida e volta. O script antigo ainda tem deficiência (app/docs/BACKLOG.md:1788; bin/snapshot_o263_comp10.py:79–106; bin/restore_o263_comp10.py:18–37,122–156; app/ponto/tests/test_reversao_mensal.py:39–45,212–231; bin/snapshot_relavratura_10_2026.py:23–40).
+- 1865 — **ESPERA PALAVRA**. Aplicação continua sem vigência própria. Pergunta pendente: a mudança válida no meio da competência passa a valer por trechos desde a data declarada? Exige ! de migration. Teto em voltas [nao verificado] (app/core/models.py:146–166; app/core/regua_cct.py:240–278; app/docs/RELATO.md:17810).
+- 1868 — **LISTA AO DP**. 272/446 em conflito territorial, 3 bombeiros, 26 RS em 19/10. Em 11/12, 271/560 com hora de 60 min, 188/402 Londrina/região. PR000687 cl.8 exige 420 min reais equivalentes a 8h e cadastro pode dar 7h. Faltam três PDFs (app/docs/LEIS.md:965,1012,1068; app/docs/RELATO.md:12687; app/docs/BACKLOG.md:1868).
+- 1869 — **FECHAR**, podendo reabrir pela medida de dano. Percentual cadastrado sem consumidor, TXT entrega horas, efetivo em dinheiro [nao verificado]. Consulta de exposição usa `regua_para(d.colaborador,d.data,incluir_carga=False)['adicional_noturno_pct']!=20` para `DiaPago` com `horas_noturnas__gt=0` (app/core/regua_cct.py:78–95,442; app/folha/export.py:507–522).
+- 1870 — **ESPERA !**. Você autoriza que o administrador cadastre o horário noturno de cada convenção? A faixa fixa 22h–05h permanece, inclusive no motor novo que chama o atual. CCT alternativa com faixa distinta [nao verificado] (app/docs/RELATO.md:19440–19445; app/ponto/motor_calculo_v2.py:44–45,79–116; app/ponto/calculador/regras.py:35, app/ponto/calculador/periodo.py:487–509).
+
+Consultas adicionais e ressalvas sobre as medidas encaminhadas ao agente principal. Nenhuma consulta de produção executada.
 
 ## 01/01 16:02 · sessao 3a72ea8cc8ae · O280 · verificador · origem=Code
 
@@ -720,13 +732,4 @@ Sondas, campos dos modelos e evidências complementares encaminhados ao agente p
 
 Sondas e referências complementares encaminhadas ao agente principal. Incidência em dezembro/janeiro [nao verificado]. Nenhuma execução de sonda ou alteração de arquivo.
 
-## 01/01 15:45 · sessao aca8087170b4 · - · - · origem=Ronald (tmux)
-
-- **O258, itens 1–3 — JA FAZ.** Juízes registrados e consumidores migrados. As duas listas de pendências estão vazias e a célula verde. `app/core/juizes.py:247,256,497`, `app/config/crons.py:2201-2266`, `app/core/contratos_estruturais.py:265-276`.
-- **O261 — JA FAZ.** Fechada em 24/10 com contador zero e 3.006 lâmpadas. O vigia atual verifica também a existência de porta alcançável. `app/docs/BACKLOG.md:1713`, `app/chamados/services/vigia_fio.py:296-475,524-714`. Residual atual independentemente comprovado [nao verificado].
-- **VARREDURA, grupos A–D — JA FAZ.** A lista foi esvaziada. Eventos, vigias e autoridades de prazo têm destinos declarados. D+7 permanece prazo gravado por ausência e encaminha vencimento ao DP. `app/config/crons.py:2201-2331`, `app/ponto/services/ausencia.py:1452-1473`. Dano por falta de prazo configurável [nao verificado].
-- **VIVA-DELEGA — JA FAZ.** A propriedade delega ao juiz. A consulta SQL é pré-filtro abrangente. `app/chamados/models.py:4266-4328`, `app/chamados/juizes.py:963-998`.
-
-Sondas exatas e exemplos históricos encaminhados ao agente principal. Nenhuma execução em produção, suíte ou edição de arquivo. [nao verificado]
-
-_3012 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3013 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
