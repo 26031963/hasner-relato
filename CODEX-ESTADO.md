@@ -1,7 +1,174 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 12:40** · publicado em **01/01/2027 12:41** (UTC-3)
+> Ultima resposta processada: **01/01/2027 12:43** · publicado em **01/01/2027 12:43** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 12:43 · sessao f7ac26a8032b · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: verde | fila 5 | proximo: conferir fotos e provas dos leitores antes da subida | onde: app/colaboradores/tests/test_ficha_no_modelo.py:57
+
+**1. Pronto do aval — peça 2**
+
+- a) Entregue. Título h1, identificação completa e Voltar preservados. `app/templates/colaboradores/detalhe.html:9-15`.
+- b) Entregue. Três quadros, valores, condições, cores e números estáticos conforme o aval. `app/colaboradores/services/detalhe.py:120-144`.
+- c) Entregue. Seis quadros na ordem original e duas tabelas `hx-table-modelo`. `app/templates/colaboradores/detalhe.html:35-175`.
+- d) Entregue. Campos, Ver, Limpar, quebra de linha e substituição dos cinco emojis. `app/templates/colaboradores/detalhe.html:69,123-129,156`.
+- e) Entregue. Ambos os botões condicionados ao direito correto, com endereço e retorno. `app/templates/colaboradores/detalhe.html:17-22`.
+- f) Entregue. Miolo do calendário e script do mapa preservados pelo diff fornecido. `app/templates/colaboradores/detalhe.html:177-223`.
+- Navegador entregue nas oito combinações previstas. `app/colaboradores/tests/test_ficha_no_modelo.py:57-66`.
+- Fotos antes/depois, execução individual de todos os leitores e aviso na subida. Parcial quanto à comprovação [nao verificado].
+
+**2. Informação — inventário do pai contra a peça**
+
+- Nome, matrícula, empresa, posto se existente, escala ativa com código alternativo e Voltar. `app/templates/colaboradores/detalhe.html:9-15`.
+- Total de batidas e com GPS, inclusive zero. Fora do posto e sem GPS somente quando positivos. `app/colaboradores/services/detalhe.py:120-127`.
+- Score total, Assiduidade, Pontualidade, Escala e Incidentes somente com nota. `app/colaboradores/services/detalhe.py:129-136`.
+- HE, Inconsistências e DSR perdido somente com nota e fechamento. Zeros permanecem. `app/colaboradores/services/detalhe.py:137-144`.
+- Escrita preservada, por exemplo, `3`, `11,00`, `1,5h` e `0,0h`. Os decimais continuam com duas casas e HE usa o mesmo `floatformat:1`. `app/inteligencia/models.py:13-19`, `app/colaboradores/services/detalhe.py:139`, `app/templates/core/_barra_gestao.html:69`.
+- Ausências recentes com data `d/m/Y` e tipo, somente com nota e ausências. `app/templates/colaboradores/detalhe.html:33-53`.
+- Mapa com quantidade, indicação de período e mensagem vazia. `app/templates/colaboradores/detalhe.html:62-73`.
+- Pautas com departamentos, data/hora, estado, texto até 180 caracteres e mensagem vazia. `app/templates/colaboradores/detalhe.html:76-90`.
+- Alertas com ícone, tipo, data/hora, link Ver condicionado à latitude e mensagem vazia. `app/templates/colaboradores/detalhe.html:94-117`.
+- GPS com datas, tipo, origem, selfie clicável ou travessão, link de localização e mensagem vazia. Miniatura passa de 28 para 22 px. `app/templates/colaboradores/detalhe.html:130-165`.
+- Calendário, carregamento, marcadores do mapa, Entrada/Saída, horário e origem preservados. `app/templates/colaboradores/detalhe.html:174-223`.
+
+**3. Botões e direitos**
+
+- A ficha exige `ver_cadastro`. Os botões exigem `editar_cadastro`, exatamente como os destinos. `app/colaboradores/views.py:96,560,568,1507`.
+- Editar recebe o ID; Vincular recebe a busca pelo nome, como na gaveta. `app/templates/colaboradores/detalhe.html:19-20`, `app/templates/colaboradores/partials/painel_colaborador.html:155-172`.
+- O retorno leva o endereço completo da ficha, inclusive `de`, `ate` e eventual `next`. `app/core/templatetags/nav_extras.py:56-65,91-104`.
+- As duas telas oferecem Voltar. A conta sem direito continua abrindo a ficha e recebe recusa nos destinos. `app/templates/colaboradores/editar.html:14`, `app/templates/colaboradores/vincular.html:26-27`, `app/colaboradores/tests/test_detalhe_caracterizacao.py:157-162`.
+
+**4. Barra comum**
+
+- Contexto isolado pelo `only`, regra CSS limitada ao ID da ficha e partial comum preservado. `app/templates/colaboradores/detalhe.html:25-30`.
+- Pílulas são spans sem link, papel de botão, foco ou ação. A regra local neutraliza cursor, movimento e sombra. `app/templates/core/_barra_gestao.html:69`, `app/templates/colaboradores/detalhe.html:26`.
+
+**5. Calendário e mapa**
+
+- 1366 e 1920 cobertos pela prova de sete colunas, mapa de 130 px, modal e rolagem final. `app/colaboradores/tests/test_ficha_no_modelo.py:36-40,57`.
+- 1024 conserva a divisão de 420 px mais calendário e possui prova anterior específica. `app/templates/colaboradores/detalhe.html:56`, `app/colaboradores/tests/test_calendario_sete_colunas.py:53,170`.
+- 480 conserva a limitação anterior da grade fixa, com pouco espaço para o calendário. A barra e o filtro agora quebram linha. Comparação visual efetiva [nao verificado]. `app/templates/colaboradores/detalhe.html:29,56,123`.
+
+**6. Consultas**
+
+- Pílulas montadas exclusivamente com valores já carregados. A consulta de permissão reutiliza as permissões pedidas por `ver_cadastro`. `app/colaboradores/services/detalhe.py:120-144`, `app/colaboradores/mixins.py:348-363`.
+- Provas cobram nove consultas imediatas do serviço e igualdade do custo com a checagem de edição substituída. `app/colaboradores/tests/test_detalhe_caracterizacao.py:137,154-156`.
+
+**7. Provas e fila**
+
+O placar fornecido registra quatro execuções verdes, RED da tela anterior e 12 defeitos plantados detectados. `x_5_placar.txt:1-17` (anexo).
+
+- **Fila 1:** comparação de consultas contra a BASE real permanece [nao verificado]. O teste compara a peça com uma checagem substituída. `app/colaboradores/tests/test_detalhe_caracterizacao.py:154-156`.
+- **Fila 2:** navegador não exercita selfie, pautas preenchidas, todos os alertas ou todos os ícones. `app/colaboradores/tests/test_ficha_no_modelo.py:51-53`.
+- **Fila 3:** Vincular tem o endereço conferido, mas falta percorrer a volta pelo navegador. `app/colaboradores/tests/test_detalhe_caracterizacao.py:160`, `app/colaboradores/tests/test_ficha_no_modelo.py:44-46`.
+- **Fila 4:** comparação visual a 480 [nao verificado]. `app/colaboradores/tests/test_ficha_no_modelo.py:57`.
+- **Fila 5:** fotos, execução nominal dos leitores e aviso [nao verificado].
+
+**8. Teto e proibidos**
+
+- Pelo diff fornecido, produto **115/130**, testes **130/130**. Conferência direta pelo numstat contra o pai [nao verificado], pois a cópia não contém `.git`. `x_2_construtor.md:26-34` (anexo). [nao verificado]
+- Maior linha conferida: 239 colunas. `app/colaboradores/tests/test_ficha_no_modelo.py:31`.
+- Restaram 21 estilos inline dos 110 informados. `app/templates/colaboradores/detalhe.html:18-200`.
+- O diff fornecido respeita os cinco arquivos autorizados, sem alteração de gravação, barra comum, calendário interno, migration, CSS comum ou remoção de testes. Comparação integral da árvore contra o pai [nao verificado]. [nao verificado]
+
+## 01/01 12:42 · sessao 1a5e80374dd5 · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 5 | proximo: corrigir os dois casos de borda | onde: app/ponto/calculador/ajustes_semanais.py:88
+
+### Os quatro pontos anteriores
+
+1. **Poeira — fechou no caso original.** 216 − 297 + 202 + 25 − 146 = 0 segundos. Trabalho exato de 2.520 minutos. Excedente zero, sem trechos. `app/ponto/calculador/ajustes_semanais.py:87–95`
+   - Com −145 segundos, sobra 1 segundo, ou 1/60 minuto. As pontas positivas toleradas somam 443 segundos. Excedente de um segundo, sem extra semanal. `app/ponto/tests/test_v3_ajustes_semanais.py:41–46`
+2. **PR000573 — fechou.** A semana com trabalho noturno publica `ja_pago_conhecido=None`, junto dos demais valores indeterminados. `app/ponto/calculador/ajustes_semanais.py:48,60–62,84–86`
+3. **S-12 — fechou pelo corte técnico já decidido.** Uma carga adicional de convenções por empresa, com sindicato e praça previamente carregados. `app/ponto/management/commands/diff_calculador.py:86,108–110`, `app/ponto/calculador/cadastro.py:21–22`, `app/core/regua_cct.py:240–249,272–280`
+4. **Regressão do pareamento — fechou no caso anterior.** A saída das 09:00 volta a fechar o par, mesmo com `agora=08:30`. O dia continua não encerrado. `app/ponto/tests/test_v3_ajustes_semanais.py:129–135`
+
+### Bloqueios encontrados
+
+- **S-4/S-6 — o corte elimina extra verdadeira.** `1e-7` minuto vale seis microssegundos. A marca aceita microssegundos, e a medição os conserva. `app/ponto/models.py:28`, `app/api/views.py:522–534`, `app/ponto/calculador/he_diaria.py:16–17`
+  - Contraexemplo de papel: quatro dias de 498 minutos e um de 528, acrescentando um microssegundo ao realizado do primeiro. Limite 2.520, sem extra diária nem ponta positiva tolerada. Há excedente semanal verdadeiro, mas o corte devolve zero. `app/ponto/calculador/ajustes_semanais.py:79–95`
+- **S-11 — saída futura em jornada da véspera.** Domingo, escala 21:00–05:00, saída registrada segunda às 06:00 e `agora` segunda às 05:30. O par fecha, domingo é anterior a hoje e o fim previsto passou. O juiz aceita o dia como encerrado, permitindo número semanal antes do fim efetivo. `app/ponto/calculador/dia_e_pares.py:79–80,109–116`, `app/ponto/turnos.py:328–331,2100–2114,2208–2225`
+
+### Demais conferências
+
+- Os cortes podem discordar. O bruto usa `<`, o laço usa `<=` e ainda considera as deduções. Um saldo positivo abaixo do corte desaparece dos trechos. `app/ponto/calculador/ajustes_semanais.py:87–98`
+- Autorizada, pendente e recusada repartem todos os trechos publicados, dentro da precisão flutuante. `app/ponto/calculador/ajustes_semanais.py:96–100`
+- A poeira permanece em `trabalho`. O leitor de produto encontrado apenas imprime a resposta semanal. `app/ponto/calculador/ajustes_semanais.py:79,105`, `app/ponto/management/commands/diff_calculador.py:112–114`
+- PR000573 sem noturno continua com número quando os demais requisitos conferem. `app/ponto/calculador/ajustes_semanais.py:60–62,84–107`, `app/ponto/tests/test_v3_ajustes_semanais.py:91`
+- Sem `agora`, `encerrados` continua `None`. A última batida de toda a história continua alimentando o pareamento. `app/ponto/calculador/dia_e_pares.py:86,97,106–107`, `app/ponto/turnos.py:3161–3167`
+- A volta retirou o import de `Max` e acrescentou três verificações, sem afrouxar as anteriores. `x_2_so_a_volta.patch:1` (anexo).
+
+### Defeitos plantados
+
+| Defeito | Teste e motivo da queda | [nao verificado]
+|---|---|
+| n1 | Poeira positiva. `app/ponto/tests/test_v3_ajustes_semanais.py:41–46` |
+| n1b | Segundo verdadeiro eliminado. `app/ponto/tests/test_v3_ajustes_semanais.py:41–46` |
+| n2 | Subtotal noturno indevido. `app/ponto/tests/test_v3_ajustes_semanais.py:111` |
+| n3 | Par desaparece. `app/ponto/tests/test_v3_ajustes_semanais.py:135` |
+| n3b | Última batida incorreta. `app/ponto/tests/test_v3_ajustes_semanais.py:135` |
+
+Cinco curas verdes e 23 defeitos mortos no placar fornecido. Os dois erros por TypeError contam conforme a informação dada. `x_5_placar.txt:1–28` (anexo).
+
+**Teto:** pelo patch integral fornecido, 167/175 de produto e 142/124 de teste (+14,52%). Dentro do limite autorizado. Nenhum arquivo expressamente proibido aparece no patch. `x_1_peca.patch:1`, `x_4_aval.txt:20` (anexos). [nao verificado]
+
+### Fila
+
+1. Hash e contagem diretamente contra o pai, pois a cópia não tem `.git`. [nao verificado]
+2. Consultas medidas na cadeia completa com uma e 30 pessoas. [nao verificado]
+3. RED na BASE e rastros individuais dos mutantes. [nao verificado]
+4. Medida das 174 pessoas e igualdade da folha paga. [nao verificado]
+5. Registro do excesso de linhas de teste no AVISO ao Ronald. [nao verificado] [nao verificado]
+
+## 01/01 12:42 · sessao 7d8c072d827c · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 4 | proximo: corrigir a exibição do nome com rev a 480 | onde: app/templates/colaboradores/postos.html:13
+
+**1. Pronto do aval**
+
+- a) Entregue. H1 com a mesma contagem de postos. `postos.html:23`.
+- b) Entregue. Campos, Filtrar, Limpar, aplicação da praça e persistência da busca. `postos.html:29-42`.
+- c) Entregue. Sete colunas, letra 11, linha 28 e paginação de 50. `_postos_tabela.html:1-35`, `hasner-ponto.css:432-456`, `hasner-table.js:286-329`.
+- d) Entregue. Rev amarelo, ícone, raio e travessão preservados. `_postos_tabela.html:18-29`.
+- e) Parcial. Botão, foco e abertura única entregues. Problema de espaço para o nome com rev a 480. `postos.html:13-16`.
+- f) Entregue. Painel morto retirado. A view não fornece `page_obj`. `postos.html:46-54`, `views.py:900-911`.
+
+**2. Informação**
+
+- Cidade, praça, empresa, quantidade de colaboradores, situação e raio mantêm suas fontes. `_postos_tabela.html:21-35`.
+- A ordenação textual do GPS é equivalente à anterior. `_postos_tabela.html:24`, `hasner-table.js:193-213`.
+- **B1 — A 480**, a célula tem aproximadamente 49px úteis. O rev reserva 16px de preenchimento, suas letras e mais 4px de espaço. Sobram menos de 29px para o nome, mesmo antes de descontar as letras do rev. Nomes antes legíveis podem ficar reduzidos a reticências. A perda de espaço está demonstrada pelo CSS. A quantidade exata de letras visíveis está [nao verificado]. `postos.html:13-16`, `hasner-ponto.css:277-288,442-456,498-506,537-539`.
+
+**3. Gesto e filtros**
+
+- O botão propaga um único clique à linha, inclusive quando ativado por Enter. `_postos_tabela.html:14-17`, `_gaveta_posto_script.html:26-33`.
+- Praça aguarda Filtrar. Empresa e situação enviam imediatamente. Enter na busca equivale a Filtrar. `core/_filtro_praca.html:27-31`, `postos.html:29-42`.
+- A palavra volta pelo endereço e é filtrada no navegador. A view mantém as consultas anteriores. `core/_posicao_volta.html:134-140`, `hasner-table.js:233-245`, `views.py:885-911`.
+
+**4. Preferências e leitores**
+
+- A chave `postos` e os sete identificadores de coluna permanecem. Largura, visibilidade e ordenação guardadas continuam aplicáveis. `_postos_tabela.html:2-10`, `hasner-table.js:63-115`.
+- A gaveta atualiza células pelos mesmos identificadores, preservando os atributos das linhas. Gestão de campo utiliza seu próprio molde. `_gaveta_posto_script.html:251-270`, `_supervisores_moldes_postos.html:2-4`.
+
+**5. CSS**
+
+- Regras novas locais à tela. A tabela interna concentra a rolagem e contém o paginador. Com poucas linhas, sua altura continua natural. `postos.html:4-17`, `hasner-ponto.css:423-429`, `hasner-table.js:308-329`.
+- Alcance efetivo com aviso e a 480 [nao verificado].
+
+**6. Provas e fila**
+
+- P-8 entregue pelo placar fornecido. Vermelho anterior, treze defeitos detectados, oito combinações de navegador, 64/61 consultas e recusa de acesso. `test_postos_no_modelo.py:23-89`, anexo `x_5_placar.txt:1-19`.
+- F1. Faltam conferência dos valores de todas as células e visibilidade a 480. `test_postos_no_modelo.py:33-44,82`.
+- F2. Preferências testadas após alteração nova, sem preferência antiga de coluna oculta. `test_postos_no_modelo.py:45-56`.
+- F3. Empresa e situação no modo mouse usam evento sintético. `test_postos_no_modelo.py:32`.
+- F4. A casca app é forçada pelo teste, conforme o molde de Colaboradores. `test_postos_no_modelo.py:79-89`, `postos.html:1`. [nao verificado]
+
+**7. Teto**
+
+- Pelo patch fornecido, produto **27/50**, teste **90/90**. Nenhuma linha acima de 240 colunas nos três arquivos. [nao verificado]
+- O patch fornecido respeita os caminhos autorizados. `numstat` contra o pai e comparação integral [nao verificado], pois a cópia não contém `.git`.
+- Fotos de antes e depois e identificação individual das suítes verdes [nao verificado].
 
 ## 01/01 12:40 · sessao 8083ec4a28e5 · O280 · verificador · origem=Code
 
@@ -914,137 +1081,4 @@ RESUMO: achado | proximo: HX-AUTOR-MUDO-REGEX, RED pela AST | onde: app/chamados
 
 As consultas candidatas e as limitações de medição foram enviadas à coordenação. Nenhum arquivo alterado.
 
-## 01/01 10:51 · sessao 679e3f7cf324 · - · - · origem=Ronald (tmux)
-
-O125 permanece abaixo do gatilho de reabertura, O117 tem colisão de regras sem casos medidos, F2 aguarda o portão estrutural agora definido em 20/20, O31 foi parcialmente absorvida e perdeu o executor pelo corte de dezembro, O43 continua sem o rastro completo solicitado. Evidências, consultas e classificações encaminhadas ao agente principal.
-
-## 01/01 10:51 · sessao e492e5ffafca · - · - · origem=Ronald (tmux)
-
-| BACKLOG | Item | Saída | Motivo |
-|---|---|---|---|
-| 793 | BO-DISPUTA | ESPERA PALAVRA | Estacionada após 25 voltas, absorvida pela RAIZ F1. CORTES:921–923,978–983 |
-| 1050 | E1 C17 | LISTA AO DP | HE zero e intra indenizada pelo cadastro. LEIS:79,82 |
-| 1050 | E1 C16 | LISTA AO DP | Suprimido depende do intervalo devido cadastrado. LEIS:80–81 |
-| 1050 | E1 C06 | LISTA AO DP | CCT decide prorrogação pelo cadastro. LEIS:85 |
-| 1150 | HX-AUTOR-MUDO | OBRA | Selo aceita atribuição de autor explicitamente nula. chamados/tests/test_contract_autor_muda.py:25,53 |
-| 1215 | O121 A1 | JA FAZ | Ato humano individual passa, observadas guardas vigentes. ponto/portas/celula.py:255,287,493 |
-| 1416 | BUG-8792 | FECHAR | Falta decidida e furo distintos, rateio compartilhado pelo escritor. ponto/models.py:358–366, folha/export.py:196–213 |
-
-HX é a primeira obra independente candidata, com teto proposto de uma volta de instrumento. RED sintético `p.materializada_em=agora; p.materializada_por_id=None; p.save(...)` precisa acusar ausência de autor. Atualmente a regex exige apenas atribuição textual. Lei L-007, app/docs/LEIS.md:65. Sem alteração de produto, dinheiro ou migrations. Medida histórica de 03/09, 94 carimbos sem autor, 87 recusas, chamados/tests/test_contract_autor_muda.py:1–12. Medida atual [nao medido]. As sondas e evidências detalhadas foram enviadas ao agente principal.
-
-## 01/01 10:49 · sessao f76e9458eba1 · O280 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED, mutantes e suíte | onde: app/ponto/calculador/ajustes_semanais.py:32
-
-## Entrega O280 — fatia 9, primeira parte
-
-Diff entregue na cópia solicitada. A conta semanal consome o cadastro e os trechos julgados pelo motor novo.
-
-O caso de origem está escrito com **2.700 minutos trabalhados, 60 já pagos no dia e 120 de HE semanal autorizada, classe 50%**. Execução [nao verificado]. `app/ponto/tests/test_v3_ajustes_semanais.py:49`
-
-Para as referências abaixo:
-
-- **A** = `app/ponto/calculador/ajustes_semanais.py`
-- **N** = `app/ponto/calculador/noturno.py`
-- **D** = `app/ponto/calculador/dia_e_pares.py`
-- **C** = `app/ponto/management/commands/diff_calculador.py`
-- **T** = `app/ponto/tests/test_v3_ajustes_semanais.py`
-
-## Teto
-
-| Arquivo | Linhas acrescentadas |
-|---|---:|
-| A | 104 |
-| N | 22 |
-| D | 26 |
-| C | 22 |
-| **Produto** | **174/175** |
-| T | 118 |
-| `test_s5b_porta_unica.py` | 5 |
-| `test_medida_turno_do_par.py` | 1 |
-| **Testes** | **124/124** | [nao verificado]
-
-Contagem por `git diff --numstat HEAD`, complementada por `git diff --no-index --numstat` para os dois arquivos novos.
-
-## S-1 a S-13
-
-| Regra | Entrega |
-|---|---|
-| S-1 | Função em memória com resposta semanal, rubricas, trechos e causas. `A:11,32` |
-| S-2 | Semana inteira, atribuída à competência do domingo pelo corte da empresa. `A:38–43`, `C:83–84` |
-| S-3 | Média das sete cargas cadastrais, arredondada uma vez. Carga ausente gera dúvida. `A:45–46,57–58` |
-| S-4 | Trabalho e cotas medidos na unidade legal pelos trechos físicos e pelo fator noturno do dia. `A:16–28,77`, `N:77` |
-| S-5 | Distribuição cronológica inversa sobre os trechos elegíveis, com parcela noturna identificada. `A:89–94` |
-| S-6 | Dedução das cotas remuneradas, da pausa indenizada e da tolerância, preservando a união dos trechos. `A:24–28,86`, `N:95–115` |
-| S-7 | Autorizados, recusados e pendentes seguem a decisão do dia. Classe CLT de 50% e causa explícita para classe convencional indisponível. `A:87–103` |
-| S-8 | Exclusão de ciclos e SDF. Semana mista de ciclo e escala comum fica em dúvida. `A:48–54` |
-| S-9 | Identificação da PR000573 pelo cadastro do sindicato. Dúvida quando houver trabalho noturno na semana. `C:106–111`, `A:59–60` |
-| S-10 | Uma soma por pessoa, independentemente das mudanças de vínculo. Dia sem vínculo e sem marca admite trabalho zero. `A:40–46,62–79` |
-| S-11 | Horizonte explícito de apuração, encerramento pelo juiz existente e preservação dos pagamentos conhecidos. `D:82,94,120–126`, `A:63–83` |
-| S-12 | Cadeia diária completa e publicação semanal pelo ramo exclusivo. `C:92–114` |
-| S-13 | Porta semanal incluída no selo com apelidos transitivos. Novo sítio temporal registrado no censo. `app/ponto/tests/test_s5b_porta_unica.py:68,88,97`, `app/core/tests/test_medida_turno_do_par.py:419` |
-
-**Decisão de implementação:** foi necessário estender `dia_e_pares.py` para alimentar o encerramento com as mesmas marcas e o mesmo instante da apuração. A extensão é opcional para os chamadores anteriores. `D:74–95,115–126`
-
-A leitura suplementar da convenção ocorre em lote por empresa. O número efetivo de consultas após ampliar a janela, inclusive as consultas preexistentes de escala certa, permanece [nao verificado]. `C:86`, `D:114`
-
-## Dúvidas declaradas pelo motor
-
-- Ciclos medidos pelo mês, mistura de ciclos e SDF. `A:48–54`
-- Carga semanal indisponível e hora noturna da PR000573 sem representação cadastral. `A:57–60`
-- Dia aberto, ainda não encerrado, marca sem vínculo ou parcelas diárias indeterminadas. `A:63–83`
-- Decisão de HE pendente e classe convencional indisponível. `A:95–103`
-
-## RED pela regra
-
-Na BASE, a porta semanal está ausente. O teste explicita essa condição em `T:32`. Os motivos específicos abaixo correspondem às respostas escritas para cada caso. Execução dos RED [nao verificado]. [nao verificado]
-
-| Caso | Regra cuja ausência deve produzir o vermelho | Testemunha |
-|---|---|---|
-| B01 | Ausência da resposta semanal de 2.640 minutos, sem extra. | T:44 |
-| B02 | Cobrança indevida dos cinco minutos tolerados. | T:44 |
-| B03 | Repetição dos seis minutos já pagos. | T:44 |
-| B04 | Cobrança indevida dos dez minutos tolerados. | T:44 |
-| B05 | Repetição dos onze minutos já pagos. | T:44 |
-| B06 | Pagamento de 180 minutos adicionais em vez de 120. | T:49 |
-| B07 | Reutilização dos minutos da folga paga. | T:52–53 |
-| B08 | Perda da identificação dos 450 minutos remunerados, incluindo o feriado. | T:57 |
-| B09 | Atribuição incorreta dos 180 minutos à competência. Inclui corte alternativo. | T:62–65 |
-| B10 | Perda do limite misto de 2.554 e da extra de 146. | T:67 |
-| B11 | Reinício do limite na troca de vínculo, perdendo 90 minutos. | T:70 |
-| B12 | Proporcionalização indevida do limite na admissão. | T:73 |
-| B15 | Transformação da semana indeterminada em zero, ou perda dos 60 minutos conhecidos. | T:87 |
-| B16 | HE adicional sobre a pausa já indenizada. | T:79 |
-| B17 | Conta pelo relógio, conversão incorreta das cotas ou atribuição da extra à noite. | T:92–102 |
-| B18 | Aplicação do limite semanal ao ciclo 12x36. | T:104 |
-
-As propriedades de repetibilidade, ordem de dias e cotas, limite do excedente e zero consultas em uma e trinta chamadas estão escritas em `T:102,111–116`.
-
-## Dez defeitos a plantar
-
-| Defeito | Trecho literal e substituição | Teste que deve cair | [nao verificado]
-|---|---|---|
-| G1 | `A:46` — `round(sum(cargas)/7)` → `2640` | B06, T:49 |
-| G2 | `A:77` — antes de `trabalho += n.trabalho_min + n.noturno_legais_min - n.noturno_relogio_min`, inserir `if dia != seg and getattr(cadastros[dia-timedelta(days=1)].vinculo,'pk',None) != c.vinculo.pk: trabalho = 0` | B11, T:70 |
-| G3 | `A:43` — `dias = [seg+timedelta(days=i) for i in range(7)]` → `dias = [seg+timedelta(days=i) for i in range(7) if inicio <= seg+timedelta(days=i) <= fim]` | B09, T:64 |
-| G4 | `A:86` — `falta = max(0,bruto-pago-tolerado)` → `falta = max(0,bruto-tolerado)` | B06, T:49 |
-| G5 | `A:26` — `livres = _fora(trabalho, _unir((*pagos, *tolerados)))` → `livres = _fora(trabalho,tolerados)` | B07, T:53 |
-| G10 | `A:49` — `if any(ciclos) or any(c and c.sdf for c in cs):` → `if any(c and c.sdf for c in cs):` | B18, T:104 |
-| S-4 | `A:77` — `trabalho += n.trabalho_min + n.noturno_legais_min - n.noturno_relogio_min` → `trabalho += n.trabalho_min` | B17, T:92 |
-| S-5 | `A:89` — `reverse=True` → `reverse=False` | B17, T:93 |
-| S-7 | `A:95` — `sum(t.minutos for t in trechos if t.decisao == 'autorizado')` → `sum(t.minutos for t in trechos)` | T:114 |
-| S-8 | `A:49` — `if any(ciclos) or any(c and c.sdf for c in cs):` → `if any(ciclos):` | SDF, T:95 |
-
-Mortalidade dos mutantes [nao verificado].
-
-## Estado da verificação
-
-Sintaxe dos sete arquivos e `git diff --check` conferidos. O teto foi respeitado.
-
-Suíte, RED executados, consultas em execução, medida de produção e igualdade campo a campo da folha paga [nao verificado]. [nao verificado]
-
-**LEI-AKITA:** origem=A:32, testemunha=N:95–116 e `cadastro.py:53–54`, RED=T:37, quem-mais-le=C:112, juízes novos=0, padrão=Single Source of Truth.
-
-**PERGUNTAS DE LEI: 0.**
-
-_2904 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2907 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
