@@ -1,6 +1,6 @@
 
 
-PAREI: ! CLEAR | RESPONDIDA por clear_auto (19:26 01/01, retoma a fila pelo HANDOFF) | espera Ronald
+PAREI: ! CLEAR | RESPONDIDA por clear_auto (20:01 01/01, retoma a fila pelo HANDOFF) | espera Ronald
 AVISO: CLEAR devido desde 05:16
 PAREI: ! AEJ-GERADOR, o livro dos toques não fechou na última volta | RESPONDIDA por LIVRO-TODA-CONFIRMACAO-0101-1915 (19:10 01/01, opção (a), toda confirmação ganha linha) | espera Ronald, só o livro e a parte que depende dele; o comboio desta noite sobe sem ele e as outras obras seguem
 O LIVRO ESTÁ GUARDADO, como você mandou, e nada dele está no ar. O que já está certo: todo toque das três portas ganha linha antes de o sistema decidir, a linha não se altera nem se apaga, a resposta é a de hoje, e os 43 defeitos plantados foram pegos. O que não fechou é só uma coisa: reconhecer, na hora do toque, qual é a primeira confirmação de um pedido, para não dar linha a ela. A leitura achou quatro cantos em que isso erra: duas abas pedindo no mesmo segundo; o banco falhando bem na hora de uma confirmação dupla; o servidor reiniciado entre o pedido e a confirmação; e um milésimo de segundo que sobra na hora da batida. Os três primeiros deixam uma confirmação sem linha; nenhum foi visto de verdade, saíram da leitura do código.
@@ -20300,6 +20300,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 20:01:16 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:d3c18d1415 (335 car., na trilha privada)
+
 **01/01 19:51:00 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f07f2066a0 (316 car., na trilha privada)
 
 **01/01 19:33:43 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:0cd2235e44 (3152 car., na trilha privada)
@@ -33386,3 +33388,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 19:46 o teste da gaveta gastava o prazo de dois minutos porque o clique simulado caía embaixo do cabeçalho fixo; o erro era do roteiro do teste, não da tela
 - 19:55 DESPACHO QUARENTENA-VENCIDA: r_q (prova com 3 defeitos sobre refs/ensaio/quar2), construtor_q1 e verif_q -> pista3 e Codex; a ficha passa a listar as pautas da pessoa, e os três testes voltam à suíte
 - 19:55 ENTRADA QUARENTENA-VENCIDA: (1) o sistema erra, a tela diz que não há pauta quando há; (3) não cabe em aviso nem em cadastro, a linha falta na tela; (4) não depende de juiz em obra; (5) teto 3 e 15, uma volta
+- 19:56 colhido QUARENTENA-VENCIDA r_q/r.rc (19:56 rc=0): os 3 defeitos plantados foram pegos e o código certo passou com os vizinhos; faltam construtor_q1 e verif_q, depois da bateria do c76c
+- 20:01 RETOMA-VAGA repetido: Codex parado porque a bateria de selos do c76c reserva a VM; largados e à espera dela: construtor_j9 (O280), construtor_tela5 (PILULA-UMA-MEDIDA), construtor_q1 (QUARENTENA-VENCIDA), verif_livro16 (AEJ-GERADOR), verif_c (GESTAO-HE-FORMA); enquanto isso, ensaio da fatia 9b do motor
