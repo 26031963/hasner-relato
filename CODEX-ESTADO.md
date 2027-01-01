@@ -1,7 +1,221 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 00:49** · publicado em **01/01/2027 00:50** (UTC-3)
+> Ultima resposta processada: **01/01/2027 01:02** · publicado em **01/01/2027 01:05** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 01:02 · sessao 7d2f0d40595c · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
+
+RESUMO: verde | B — reduzir a guarda aos achados demonstráveis | proximo: volta 2 limitada | onde: app/core/juizes.py:2203
+
+**1. MESMA CLASSE? Sim.**
+
+- 24/12: “Quatro pares inscritos no limite têm caminho de produção.” (`x_2_laudo_de_24_12.md:3`, anexo).
+- Hoje: “Abrir → `_match_marcos` tem caminho real” e “Reconciliar → `_match_marcos` tem o mesmo caminho real”. (`x_1_laudo_de_hoje.md:24-27`, anexo).
+- São seis ocorrências da mesma classe. O registro omite uma composição alcançável pelo código. O gatilho do LAÇO está preenchido. `CLAUDE.md:222-227`.
+
+**2. A raiz**
+
+- O leitor encontra caminhos estáticos, independentemente dos argumentos que cortam sua execução. A lista transforma esse corte local numa afirmação sobre todos os caminhos possíveis. `gerar_diagrama.py:952-973`.
+- Declarar uma ligação permitida que nunca acontece produz um mapa inexato. Deixar uma ligação real no limite omite uma dependência e permite que a guarda silencie sobre ela. Ambos têm custo de manutenção, sem alterar diretamente o cálculo de produção. `gerar_diagrama.py:1027-1047`.
+
+**3. A lei permite promover todas? Não.**
+
+- O item (2.2) manda mudar de lista quando existe caminho de produção. O (2.3) conserva o ponto cego como limite conhecido. `app/docs/CORTES.md:4702-4703`.
+- O corte de 24/12 manda corrigir 11 declarações sem leitura real. Eram precisamente caminhos cortados por argumento fixo. `app/docs/CORTES.md:1854`, `app/docs/RELATO.md:2770`.
+- O ADR autoriza composições entre determinadas camadas, com perguntas distintas e sem ciclo. Essa autorização não resolve a existência do caminho. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:19-38`.
+- Conferi os 34 pares contra as camadas: **32 permitidos** (16 de 2→2, 13 de 2→1, 3 de 1→1) e **2 proibidos** (1→2). `app/core/juizes.py:2135-2270`.
+- Proibida: `cobranca_orfa → periodos_do_dia`. `app/core/juizes.py:2136-2139`.
+- Proibida: `cobranca_orfa → _match_marcos`. `app/core/juizes.py:2176-2178`.
+- A promoção das 32 seria possível pela matriz e não criaria ciclo no grafo conferido. Falta autorização para declarar também os caminhos sabidamente cortados. `app/core/management/commands/gerar_diagrama.py:1027-1031`, `app/docs/CORTES.md:1854`.
+
+**4. B3**
+
+- Após corrigir B1 e B2, restam 30 limites permitidos e dois proibidos. A prova completa dos caminhos restantes está [nao verificado].
+- Registrar nos limites os sítios de chamada por arquivo, função, destino e multiplicidade. Preservar todas as ocorrências alcançáveis pelos auxiliares, usando a catraca existente. Hoje `setdefault` e `vistos` descartam essa distinção. `app/core/management/commands/gerar_diagrama.py:952-970`.
+- Uma chamada direta adicional da órfã a `periodos_do_dia` deve modificar essa contagem e ficar vermelha. A análise dos argumentos continua destinada ao ESMERIL-V2. `app/docs/CORTES.md:4703`.
+
+**5. B4 e B5**
+
+- B4: duas linhas para rejeitar qualquer dívida acrescentada, pois a lista inicial está vazia. `app/core/juizes.py:2273`, `app/core/management/commands/gerar_diagrama.py:1035`.
+- B5: obter a pergunta da composição efetivamente inscrita e incluir `mortas` e `duplas` na mensagem. Retirar o convite a acrescentar dívida histórica. `app/core/management/commands/gerar_diagrama.py:1050-1064`, `app/core/tests/test_piramide_dos_juizes.py:71`.
+
+**6. Cabe no teto?**
+
+Estimativa de adições mais remoções contra a peça guardada, ainda sem diff construído [nao verificado].
+
+| Conta | Código | Teste | [nao verificado]
+|---|---:|---:|
+| Volta 1, conforme anexo do construtor | 60 | 119 |
+| Retirar otimizações de compartilhamento de árvores e fontes | −21 | −40 |
+| B3, B4, B5 e expectativas de B1/B2 | +20 | +29 |
+| **Total estimado da peça** | **59/60** | **108/120** |
+
+- Código recuperável em `app/core/management/commands/gerar_diagrama.py:630-659,683-694,852,903,1128,1143`.
+- Teste recuperável em `app/core/tests/test_piramide_dos_juizes.py:40-56,152,180,254,275-276,320-330,365,381-385,410`. Preservar os selos guardados e a poda de ciclos.
+- O tempo depois dessa retirada permanece [nao verificado]. O limite continua sendo 60 segundos tanto na pista quanto na VM. `app/docs/CORTES.md:4705`.
+
+**7. Impacto e encaixe**
+
+Zero colaboradores, zero dias de apuração, zero minutos alterados diretamente. O aval caracteriza a P3 como prova de código. Cabe na própria guarda existente, com aviso para os limites ainda sem prova. `app/docs/CORTES.md:4693,4708`, `CLAUDE.md:270-274`. Ocorrências efetivas em produção [nao verificado].
+
+**8. DECIDIDO PELA LEI — opção B, contestável.**
+
+Na última volta, declarar B1/B2 com os caminhos demonstrados, corrigir B3/B4/B5 e conservar como limites conhecidos aqueles cuja execução permanece sem prova. Encaminhar essa incerteza ao ESMERIL-V2, conforme o corte vigente. `app/core/juizes.py:2203,2219`, `app/docs/CORTES.md:4702-4704`.
+
+O sentido das composições permanece o determinado pelo corte de 24/12. O teto estimado comporta a redução. RED, mutantes, suíte, bateria e tempo final [nao verificado]. [nao verificado]
+
+## 01/01 01:01 · sessao ce343dcb0089 · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code certificar RED-CERTO, mutantes e saldo da D-11 | onde: app/ponto/calculador/lavratura_dia.py:84
+
+O diff está na cópia sobre a BASE `450bfc0e95b13c34cb177c90cb35ad75b7627a43`.
+
+## 1. Entrega
+
+| Arquivo | Linhas acrescentadas |
+|---|---:|
+| `ponto/calculador/lavratura_dia.py` | 101 |
+| `ponto/calculador/pontualidade.py` | 45 |
+| `ponto/calculador/cadastro.py` | 2 |
+| `ponto/calculador/dia_e_pares.py` | 7 |
+| `ponto/management/commands/diff_calculador.py` | 19 |
+| **Produto** | **174/174** |
+| `ponto/tests/test_v3_lavratura_dia.py` | 146 |
+| `ponto/tests/test_o280_bateria_da_lei.py` | 10 |
+| `ponto/tests/test_s5b_porta_unica.py` | 7 |
+| `core/tests/test_medida_turno_do_par.py` | 2 |
+| **Testes** | **165/165** | [nao verificado]
+
+Todos os nove arquivos passaram pela leitura sintática AST. O `git diff --check` ficou limpo. As contagens do censo estático de pareadores e derivações do dia coincidiram com os registros existentes em `app/core/tests/test_medida_turno_do_par.py:140,258,313`.
+
+Suíte, execução dos RED, mutantes, impacto financeiro e produção [nao verificado]. [nao verificado]
+
+## 2. D-1 a D-12
+
+| Decisão | Entrega | Onde |
+|---|---|---|
+| D-1 | Universo diário pela vigência, incluindo dias sem turno. | `app/ponto/calculador/lavratura_dia.py:41,50` |
+| D-2 | Furo separado da falta, encerramento pelo juiz existente e saída de almoço sem retorno em dúvida. | `app/ponto/calculador/lavratura_dia.py:75,88` |
+| D-3 | Falta pelo previsto de cada dia. Suspensão incompatível com o catálogo recebe causa. | `app/ponto/calculador/lavratura_dia.py:59`; `app/ponto/calculador/pontualidade.py:60,64` |
+| D-4 | Cobertura vencedora e parcelas descontáveis pela autoridade da folha. | `app/ponto/calculador/pontualidade.py:36,60` |
+| D-5 | Abono integral limitado ao saldo. Ausências sem aprovação permanecem como pendências. | `app/ponto/calculador/lavratura_dia.py:58,71`; `app/ponto/calculador/pontualidade.py:35,53` |
+| D-6 | Complemento da justificativa pelo trabalho financeiro. Realizado factual separado. Trabalho indeterminado conserva complemento indeterminado. | `app/ponto/calculador/lavratura_dia.py:50,58,71` |
+| D-7 | Transporte das pontas líquidas da fatia 5. | `app/ponto/calculador/lavratura_dia.py:79` |
+| D-8 | Parcial limitada à ponta coberta ou à jornada exigível sem batidas. | `app/ponto/calculador/lavratura_dia.py:63,65` |
+| D-9 | Atribuição à jornada, inclusive na borda da competência. Crédito disputado conserva identificação e minutos com destino indeterminado. | `app/ponto/calculador/lavratura_dia.py:16,30`; `app/ponto/management/commands/diff_calculador.py:82` |
+| D-10 | Extra zero sem trabalho. Rubricas julgadas e causas preservadas na resposta diária. | `app/ponto/calculador/lavratura_dia.py:93,100` |
+| D-11 | Resposta diária composta, falta descoberta e causas. Ressalva da identidade aritmética abaixo. | `app/ponto/calculador/lavratura_dia.py:94,100` |
+| D-12 | Carga administrativa em lote, horizonte compartilhado e uma linha por dia no ramo exclusivo. | `app/ponto/calculador/pontualidade.py:22,47`; `app/ponto/management/commands/diff_calculador.py:74,101` |
+
+### Pontos em dúvida
+
+- **D-11, ressalva aritmética.** B11 estabelece trabalho de 470 minutos, previsto de 480 e descontos zero. A resposta conserva 10 minutos em `tolerado`, com causa explícita. A identidade literal da D-11, sem essa parcela, fica com diferença de 10 minutos. `app/ponto/calculador/lavratura_dia.py:84,89`; `app/ponto/tests/test_v3_lavratura_dia.py:97,112`.
+- **D-10.** Folga trabalhada cuja certeza dependeria de novo pareamento conserva a classificação indeterminada na apuração com horizonte. `app/ponto/calculador/dia_e_pares.py:107`.
+- Extra semanal e reflexo recebem a causa `hora extra do dia ainda não definitiva`. `app/ponto/calculador/lavratura_dia.py:100`.
+- Crédito disputado entre duas jornadas permanece com destino indeterminado e encaminhamento ao DP. `app/ponto/calculador/lavratura_dia.py:30,69`.
+
+## 3. RED-CERTO
+
+Na BASE, o ramo DIFF termina nas rubricas da fatia 7, sem a composição diária. Cada cenário novo exige expressamente a existência da lavratura em `app/ponto/tests/test_v3_lavratura_dia.py:31`.
+
+A execução do vermelho pelo motivo certo permanece [nao verificado].
+
+Referências abaixo relativas a `app/ponto/tests/test_v3_lavratura_dia.py`.
+
+| RED | Gabarito escrito e regra ausente na BASE | Linha |
+|---|---|---:|
+| B01 | Falta 480, realizado zero, falta descoberta. | 55 |
+| B02 | Falta zero, descoberto 480, furo. | 56 |
+| B03 | Abono vencedor 480, falta zero. | 57 |
+| B04 | Trabalho 360, abono 120. | 77 |
+| B05 | Atestado aguardando documento, abono zero. | 58 |
+| B06 | Férias, abono 480. | 59 |
+| B07 | Suspensão, falta 480. | 60 |
+| B08 | Folga cedida zero e jornada assumida 480. | 88 |
+| B09 | Justificativa completa 120 com 360; pendente e trabalho desconhecido também cobertos. | 78 |
+| B10 | Pendência ou rejeição, falta e abono zero, saldo em dúvida. | 61 |
+| B11 | Realizado 470, descontos zero, tolerados 10. | 97 |
+| B12 | Crédito 3, atraso líquido 3. | 98 |
+| B13 | Atraso 5, antecipada 2. | 99 |
+| B14 | Abono 60, atraso 30, antecipada zero. | 100 |
+| B15 | Abono 60, descoberto 420, pontas indeterminadas. | 101 |
+| B16 | Crédito 180 na jornada que cruza meia-noite. | 102 |
+| B17 | Crédito 120 na competência da jornada, antecipada 240, inclusive disputa de destinos. | 103,121 |
+| B18 | Falta 480/240 e, com cobertura posterior, 480/0. | 129 |
+| B19 | Faltas 480/0/480, abono 480 no segundo dia. | 133 |
+| B20 | Realizado 420, trabalho 360, complemento 120. | 81 |
+
+A semana de origem está escrita em `app/ponto/tests/test_v3_lavratura_dia.py:137,143`.
+
+As propriedades de repetição, ordem e composição sem consultas estão escritas em `app/ponto/tests/test_v3_lavratura_dia.py:40,49,113,136`. Os selos de carga para uma e 30 pessoas estão em `app/ponto/tests/test_o280_bateria_da_lei.py:6615,6634`.
+
+## 4. Dez defeitos para plantar
+
+Mutantes descritos para execução pelo Code. Mordida efetiva [nao verificado].
+
+| Nº | Arquivo e trecho literal | Troca proposta | RED que deve cair |
+|---:|---|---|---|
+| 1 | `lavratura_dia.py:41` — `for dia, c in sorted(cadastros_por_dia.items()):` | Acrescentar `if dia not in pontualidade: continue`. | B01, B03, B08, B15 |
+| 2 | `lavratura_dia.py:59` — `falta = previsto if dia in fatos.faltas else 0` | `falta = previsto if not tem_marcas else 0` | B02 |
+| 3 | `pontualidade.py:35,55` — filtros `a.status == 'aprovada'` e `j.status == 'aprovada'` | Retirar ambos os filtros de aprovação. | B05, B10 |
+| 4 | `lavratura_dia.py:71` — `abono = saldo if integral else abono` | `abono = previsto if integral else abono` | B04, B09, B20 |
+| 5 | `lavratura_dia.py:79` — consumo de `(p.atraso, p.antecipada)` | Após o consumo, aplicar `atraso = max(0, atraso - (credito or 0)) if atraso is not None else None`. | B12, B14 |
+| 6 | `pontualidade.py:59,60,62` — `faltas = set()`, parcela `_` e `faltas.add(d)` | Usar `faltas = {}`, receber a parcela como `m` e guardar `faltas[d] = m`. Em `lavratura_dia.py:59`, usar `fatos.faltas.get(dia, 0)`. | B18, 360/360 indevidos |
+| 7 | `lavratura_dia.py:75` — chamada de `_dia_encerrado_motivo_puro(...)` | Substituir por `encerramento = None`. | B02, verificação às 16:59 |
+| 8 | `pontualidade.py:166` — `tolerada = max(magnitudes, default=0) <= tm and sum(magnitudes) <= td` | Retirar `and sum(magnitudes) <= td`. | B13 |
+| 9 | `lavratura_dia.py:27` — `por_dia[destinos[0]].append(a)` | `por_dia[a.data].append(a)` | B17 |
+| 10 | `dia_e_pares.py:80` — `batidas_apuraveis(None, fim=agora)` | `batidas_apuraveis(None)` | `test_carga_lote_um_e_trinta`, recorte às 12h |
+
+## 5. Porta e autoridade
+
+- Origem da composição em `app/ponto/calculador/lavratura_dia.py:34`.
+- Juízes consumidos em `app/ponto/turnos.py:704,2208,3035` e `app/folha/export.py:149`.
+- Porta de produto em `app/ponto/management/commands/diff_calculador.py:99`.
+- Selos em `app/ponto/tests/test_s5b_porta_unica.py:66,82` e `app/core/tests/test_medida_turno_do_par.py:647`.
+- Juízes novos: zero, na comparação estática de composição registrada em `app/core/tests/test_medida_turno_do_par.py:142`.
+
+**Entrega dentro dos dois tetos.** Certificação dos testes, aprovação do verificador e igualdade do dinheiro pago [nao verificado]. [nao verificado]
+
+PERGUNTAS DE LEI: 0
+
+## 01/01 01:00 · sessao 9e7c5b094d95 · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 9 | proximo: corrigir a ordem das respostas do quadro Equipe | onde: app/templates/chamados/painel_gestao.html:284
+
+**O que segura**
+
+1. Uma resposta antiga de A pode ficar pendente, a página mudar e uma segunda resposta de A trazer números mais novos. Quando a primeira chegar, encontrará o novo `fe` e sobrescreverá Equipe. A comparação dos carimbos protege somente as pílulas. Antes da volta, o nó desconectado barrava essa resposta. `app/templates/chamados/painel_gestao.html:272-298`
+   A correção precisa preservar o comportamento de aceitar um placar antigo quando somente a lista foi atualizada e Equipe ainda não recebeu números. `app/chamados/tests/test_smoke_central_limpa.py:435`
+
+**Conferência dos oito pontos**
+
+- EQUIPE: os seis filtros disparam atualização quando muda o recorte efetivo. A identidade do objeto protege inclusive A→B→A. Paginação e pílulas não geram pedido adicional. `app/templates/chamados/painel_gestao.html:209,272,318`
+- Empresa, praça e supervisor recortam também as validações. Busca e urgência recortam as resoluções, conforme a conta anterior. `app/chamados/services/painel.py:269,288-308`
+- COBRAR TODOS: os seis nomes coincidem com os esperados pelo servidor. Prévia e envio conservam o recorte efetivo nos dois modos. `app/templates/chamados/painel_gestao.html:62-84` `app/chamados/views_cobrar.py:163-179` `app/templates/chamados/partials/_lista_chamados.html:2-5`
+- Verbo e status continuam sem restringir a cobrança, que seleciona a fila Cobrar inteira dentro dos seis filtros. Isso já ocorria antes da volta. `x_1_volta.patch` `app/chamados/views_cobrar.py:175-179`
+- FICHA: conserva recorte, página, modo e parâmetros extras. Valores vazios substituem os antigos por `campo=`. O servidor aceita a origem relativa e a entrega ao botão Voltar. `app/templates/chamados/painel_gestao.html:455-457` `app/core/respostas.py:53-94` `app/chamados/views.py:819,835`
+- RESOLVER: campo ausente é pulado, preservando o valor anterior no endereço. O destino continua sem supervisor. `app/templates/chamados/painel_gestao.html:601-619`
+- CELULAR: a 375, quatro linhas antigas de campos passam a três. Campos têm largura limitada e os botões podem quebrar linha. Acima de 600, a volta não altera a grade. `app/templates/chamados/painel_gestao.html:27` `app/templates/core/_filtro_campos.html:31-44` `app/templates/chamados/partials/_acoes_filtro.html:1`
+- IMPORT: o módulo já era importado durante a carga de `views.py` pelo serviço do painel. O deslocamento elimina o import tardio. As provas verdes corroboram a ausência de ciclo. `app/chamados/views.py:14,39` `app/chamados/services/painel.py:17` `x_9_placar_antes_do_acerto.txt:1-5`
+- Na volta fornecida, não há alteração de gravação ou permissão identificada. `x_1_volta.patch`
+
+**Placar**
+
+- Os 19 mutantes caíram nos testes correspondentes aos defeitos plantados. Os dois grupos de nove testes de navegador ficaram verdes. `x_9_placar_antes_do_acerto.txt:7,17-38` [nao verificado]
+- Após o acerto, Resolver ficou verde, m11 caiu em seis casos e n4 somente no caso sem campo, como esperado. `x_6_placar.txt:1-5` [nao verificado]
+- O teste continua conferindo destino, origem e histórico. O descarte por substring `favicon.ico` é mais amplo que o necessário. Erro real ocultado [nao verificado]. `app/chamados/tests/test_smoke_central_abre_resolver.py:71-80`
+
+**Fila**
+
+1. ETag após mudança do posto de uma pessoa, sem alterar os donos dos postos. `app/chamados/views.py:998`
+2. Gaveta Arquivados continua global. `app/chamados/views_arquivar.py:174-190`
+3. Seleção exclusivamente por mouse. `app/chamados/tests/test_central_supervisor.py:98-101`
+4. Voltar real da Resolver e da ficha, além do endereço colado. [nao verificado]
+5. Crescimento das consultas com supervisores distintos. `app/chamados/tests/test_central_supervisor.py:86-91`
+6. Execução identificada do contrato do filtro universal. [nao verificado]
+7. Altura comparativa em pixels e nomes compridos até 600. Onde antes cabiam duas colunas, o quinto campo acrescenta uma linha. `app/templates/core/_filtro_campos.html:31-44`
+8. Restringir a exceção do favicon ao erro de recurso correspondente. `app/chamados/tests/test_smoke_central_abre_resolver.py:71`
+9. Minuto real da subida, prova do mutante do import e aviso ao Ronald. [nao verificado]
 
 ## 01/01 00:49 · sessao 6ab47ebec690 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
 
@@ -974,201 +1188,4 @@ Motivos do vermelho identificados por leitura. Execução na BASE e morte dos mu
 
 **PERGUNTAS DE LEI: 0**
 
-## 31/12 23:47 · sessao 39d3be9599d4 · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: bloqueia 1 | fila 6 | proximo: proteger as marcas a 480 e repetir a prova | onde: app/templates/colaboradores/lista.html:18-22
-
-### 1. Pronto, item por item
-
-- **L-1 — Entregue.** Título `h1` com total. `app/templates/colaboradores/lista.html:29`.
-- **L-2 — Entregue.** Quatro campos do modelo, sem lupas. `app/templates/colaboradores/lista.html:41-57`, `app/templates/core/_filtro_praca.html:3-7`.
-- **L-3 — Entregue.** Sete colunas, letra 11, altura 28, chaves e valores preservados. `app/templates/colaboradores/partials/_lista_tabela.html:2-46`.
-- **L-4 — Parcial.** Marcas corretas, porém falta proteção contra corte no celular. `app/templates/colaboradores/lista.html:18-22`.
-- **L-5 — Entregue.** Três botões com medidas da casa. `app/templates/colaboradores/lista.html:30,58-59`.
-- **L-6 — Entregue.** `data-nome` na linha. `app/templates/colaboradores/partials/_lista_tabela.html:16`.
-- **L-7 — Entregue.** Nome e paginadores são botões nativos. `app/templates/colaboradores/partials/_lista_tabela.html:21,59,63`.
-- **L-8 — Entregue.** Pelo patch fornecido, nenhuma mudança de view, permissão ou JavaScript de produto. `app/colaboradores/views.py:1256-1325`.
-- **L-9 — Parcial.** Quebra dos filtros e rolagem preservadas. Proteção das marcas incompleta. `app/templates/colaboradores/lista.html:10,18-22,40`.
-- **L-10 — Parcial.** Prova de navegador construída e verde no placar fornecido, com lacunas abaixo. `app/colaboradores/tests/test_lista_no_modelo.py:12-87`.
-- **L-11 — Entregue.** Entrada na guarda e cobrança explícita do título. `app/core/tests/test_modelo_da_casa.py:22,37`, `app/core/tests/test_smoke_drawer_resposta_atrasada.py:167`.
-- Fotografias, RED anterior à cura e AVISO AO RONALD [nao verificado].
-
-### 2. Informação e celular
-
-**Bloqueio 1.** A proteção das marcas por flex só funciona a partir de 769px. A 480px, `senha` e `rev` disputam espaço com o texto, dentro de células com `overflow:hidden`. As marcas cresceram de 9 para 11px e ganharam padding. Há larguras de coluna em que a marca antiga cabia e a nova fica cortada. `app/templates/colaboradores/lista.html:15-22`, `app/static/css/hasner-ponto.css:442-456,512-519`.
-- A prova de 480 termina após conferir quebra e rolagem. A ocorrência visual exata do corte nessa execução [nao verificado]. `app/colaboradores/tests/test_lista_no_modelo.py:32-33`.
-- Nome, cargo, empresa, posto, situação e admissão continuam presentes. O posto conserva o truncamento anterior de 30 caracteres. `app/templates/colaboradores/partials/_lista_tabela.html:18-46`.
-
-### 3. Gesto e nome na gaveta
-
-- Clique no nome, clique na linha e Enter no nome chegam ao mesmo `onclick` da linha. O botão não possui segundo manipulador e seu `type="button"` impede submissão nativa. `app/templates/colaboradores/partials/_lista_tabela.html:16-21`.
-- Paginadores preservam `page`, `q`, `situacao`, `empresa`, `praca`, `order` e `hx-push-url`. `app/templates/colaboradores/partials/_lista_tabela.html:59-63`.
-- Aspas, apóstrofo e sinal de menor passam pelo escape normal do Django. O leitor usa `getAttribute` e o título usa `textContent`. `app/templates/colaboradores/partials/_lista_tabela.html:16,19`, `app/templates/core/_drawer_generico.html:18,118-128`.
-- A prova cobra título exato e uma abertura por gesto. `app/colaboradores/tests/test_lista_no_modelo.py:24-27`.
-
-### 4. Filtro comum e CSS
-
-Nas nove inclusões, a mudança de praça é a mesma: borda nova e retirada da lupa. Permanecem largura de 150px, fonte, padding, canto, escolha, lista suspensa e sombra de foco. `app/templates/core/_filtro_praca.html:3-35`, `app/static/css/hasner-ponto.css:308-348`.
-
-- Colaboradores e Postos. `app/templates/colaboradores/lista.html:57`, `app/templates/colaboradores/postos.html:36`.
-- Afastados, Atestados e Absenteísmo. `app/templates/relatorios/afastados.html:18`, `app/templates/relatorios/atestados.html:22`, `app/templates/relatorios/absenteismo.html:20`.
-- Benefícios, Horas do mês, Inconsistências e Férias vencendo. `app/templates/relatorios/beneficios_consolidado.html:30`, `app/templates/relatorios/horas_mes.html:26`, `app/templates/relatorios/inconsistencias.html:20`, `app/templates/relatorios/ferias_vencendo.html:24`.
-
-O CSS novo mora no template da lista. Seus seletores correspondem aos elementos da tabela e não encontrei correspondência na gaveta. `app/templates/colaboradores/lista.html:15-22`, `app/templates/colaboradores/partials/_lista_tabela.html:20-31,59-63`.
-
-### 5. Provas e fila
-
-O placar fornecido registra cinco execuções da cura verdes e oito mutantes derrubados. Os totais esperados são escritos à mão, mas há seis pontos de fila. `app/colaboradores/tests/test_lista_no_modelo.py:34-85`.
-
-1. Registrar Férias sem cor, conforme o aval. `app/templates/colaboradores/partials/_lista_tabela.html:42`.
-2. IDs esperados saem da própria view testada. Uma ordenação errada comum aos dois caminhos pode passar. `app/colaboradores/tests/test_lista_no_modelo.py:69-71`.
-3. Cobrar todos os filtros no endereço e nos campos após paginar. Hoje a prova confere página e IDs. `app/colaboradores/tests/test_lista_no_modelo.py:28-30`.
-4. Cobrar cor computada e visibilidade integral das marcas, inclusive a 480. `app/colaboradores/tests/test_lista_no_modelo.py:32-33,43-44`.
-5. Cobrar também clique direto na linha e nome com sinal de menor. `app/colaboradores/tests/test_lista_no_modelo.py:24-27,63`.
-6. Medir igualdade das consultas antes e depois. O teto existente de 14 não prova igualdade. `app/core/tests/test_selo_performance.py:157,422-424`.
-
-### 6. Teto e proibidos
-
-Pelo patch fornecido, **36/50 linhas de produto e 90/90 de teste**. Nenhum caminho proibido alterado. `app/templates/colaboradores/lista.html:15`, `app/templates/colaboradores/partials/_lista_tabela.html:16`, `app/templates/core/_filtro_praca.html:3`, `app/colaboradores/tests/test_lista_no_modelo.py:87`.
-
-Numstat contra o pai [nao verificado]. A cópia não contém o repositório Git.
-
-## 31/12 23:44 · sessao 607949d310d1 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão executar RED-CERTO, mutantes e suíte | onde: app/chamados/tests/test_central_supervisor.py:33
-
-Cura e testes entregues na cópia. HEAD confirmado em `8019f049256b34c875ebc0bcc15e4a710c12f1c3`, sem commit.
-
-### Decisões
-
-| Decisão | Implementação |
-|---|---|
-| S-1 | Conta única por `donos_dos_postos`, com postos efetivos ordenados e subconsulta de colaboradores. `app/colaboradores/services/estrutura.py:260` |
-| S-2 | Consulta comum e validações de Equipe usam o mesmo recorte. `app/chamados/services/painel.py:135`, `:293` |
-| S-3 | ETag incorpora o supervisor e seus postos efetivos. `app/chamados/views.py:994`, `:998` |
-| S-4 | Campo opcional entre Praça e Urgência, com `autocomplete="off"`. `app/templates/core/_filtro_campos.html:33` |
-| S-5 | Opções vindas da Gestão de campo, carregadas depois do retorno HTMX. `app/chamados/views.py:874`, `:878` |
-| S-6 | Valor fora da lista preservado, com recorte vazio. `app/chamados/views.py:879`, `app/colaboradores/services/estrutura.py:265` |
-| S-7 | Resolver guarda o supervisor atual na volta. O destino recebe lado, empresa, busca e praça. `app/templates/chamados/painel_gestao.html:590`, `:598` |
-| S-8 | Memória e contador de Mensagens incorporam o supervisor. `app/templates/chamados/painel_gestao.html:202`, `:205` |
-| S-9 | Provas escritas para origem, contraexemplos, navegador, Equipe, cobrança, lote e consultas. `app/chamados/tests/test_central_supervisor.py:33`, `:50`, `:63`, `:75`, `app/chamados/tests/test_e5b_cobrar_massa.py:96` |
-
-### Censo A
-
-| Leitor | Situação e referência |
-|---|---|
-| Entrada da Central | Feito. `app/chamados/views.py:864` |
-| Consulta comum | Feito. `app/chamados/services/painel.py:135` |
-| Universo vivo | Feito. `app/chamados/services/painel.py:157` |
-| Fila | Feito. `app/chamados/services/painel.py:192` |
-| Lista por pessoa | Feito. `app/chamados/services/painel.py:369`, `:551` |
-| Detalhada | Feito. `app/chamados/services/painel.py:371`, `:467` |
-| Contadores de estados | Herdam a consulta recortada. `app/chamados/services/painel.py:224` |
-| Pílulas | Herdam a partição recortada. `app/chamados/services/painel.py:244` |
-| Mensagens | Herdam a partição recortada. `app/chamados/services/painel.py:245` |
-| Equipe, resoluções humanas e automáticas | Herdam a consulta comum. `app/chamados/services/painel.py:269`, `:279`, `:303` |
-| Equipe, validações | Feito expressamente. `app/chamados/services/painel.py:293` |
-| Placar vivo, navegador | Feito. `app/templates/chamados/painel_gestao.html:260` |
-| Placar vivo, servidor | Feito. `app/chamados/views.py:994`, `:1036` |
-| ETag | Feito. `app/chamados/views.py:998` |
-| Gravado, página | Leitura condicionada à ausência de supervisor. `app/chamados/services/painel.py:254` |
-| Gravado, placar | Feito pela tupla cumulativa. `app/chamados/views.py:1017` |
-| Paginação por pessoa | Feito nos dois sentidos. `app/templates/chamados/partials/_lista_resumo.html:12`, `:17` |
-| Paginação Detalhada | Feito nos dois sentidos. `app/templates/chamados/partials/_paginacao_chamados.html:6`, `:11` |
-| Recorte efetivo | Feito nos dois modos. `app/templates/chamados/partials/_lista_resumo.html:2`, `app/templates/chamados/partials/_lista_chamados.html:2` |
-| Volta de contexto | Herda o recorte publicado. `app/templates/core/_posicao_volta.html:66` |
-| Memória de Mensagens | Feito. `app/templates/chamados/painel_gestao.html:202` |
-| Pessoas retidas | A interseção existente usa os grupos recortados. `app/chamados/services/painel.py:361`, `:519` |
-| Contador ao abrir fio | Feito. `app/templates/chamados/painel_gestao.html:476`, `app/chamados/views.py:1074` |
-| Cobrar TODOS, navegador | Feito. `app/templates/chamados/painel_gestao.html:62` |
-| Cobrar TODOS, servidor | Feito na consulta e no recorte assinado. `app/chamados/views_cobrar.py:164`, `:174`, `:236` |
-| Arquivar em lote | Feito. `app/chamados/views_arquivar.py:141` |
-| Busca e pedidos da lista | Incluem o nono campo pelo `hx_include` canônico. `app/chamados/views.py:889`, `app/templates/core/_filtro_busca.html:9` |
-| Troca de modo, etiqueta e Limpar | Herdam `filtrosDaTela` e `pedirLista`. `app/templates/chamados/painel_gestao.html:348`, `:364`, `:624`, `:630` |
-
-### S-10 e S-11
-
-- **S-10:** conferência ampliada para qualquer marca com `hx-include`, independentemente de maiúsculas e minúsculas. Conferi isoladamente a expressão com as duas plantas fornecidas. As cinco afirmações permanecem no contrato. A execução do teste está [nao verificado]. `app/chamados/tests/test_contract_filtros_painel.py:29–80`
-- **S-11:** `lavrado_em` passou a ser a hora fixa da cena mais uma hora, posterior à leitura inicial. `app/chamados/tests/test_central_filtro.py:100`
-
-### Teto
-
-Contagem obtida por `git diff --numstat HEAD`, somada ao arquivo novo.
-
-| Categoria | Linhas que entram | Teto |
-|---|---:|---:|
-| Produto | 70 | 70 |
-| Testes existentes | 38 | | [nao verificado]
-| Novo `test_central_supervisor.py` | 93 | |
-| Exceção S-10 | −1 | |
-| **Total de testes** | **130** | **130** | [nao verificado]
-
-A linha adicional de formatação da expressão de S-10 foi computada dentro do teto. Incluí a atualização da prova preexistente dos cinco campos no Modelo da Casa, conforme o item F do dossiê. `app/core/tests/test_modelo_da_casa.py:90`
-
-A análise sintática dos Python, o limite de 160 colunas nas linhas acrescentadas e `git diff --check` passaram.
-
-### Doze defeitos para plantar
-
-Os testes indicados são candidatos à conferência da sessão. A queda efetiva de cada mutante está [nao verificado]. [nao verificado]
-
-| Nº | Trecho literal → troca | Teste esperado vermelho | [nao verificado]
-|---:|---|---|
-| 1 | Remover `posto__ativo=True,` do filtro de vínculos. `app/colaboradores/services/estrutura.py:251` | `test_origem_e_combinacoes`, `app/chamados/tests/test_central_supervisor.py:33` |
-| 2 | `donos.setdefault(vinculo.posto_id, vinculo.supervisor)` → `donos[vinculo.posto_id] = vinculo.supervisor`. `app/colaboradores/services/estrutura.py:256` | `test_origem_e_combinacoes`, `:33` |
-| 3 | `aplicar = Colaborador.objects.exclude if valor == 'sem' else Colaborador.objects.filter` → `aplicar = Colaborador.objects.filter`. `app/colaboradores/services/estrutura.py:269` | `test_origem_e_combinacoes`, `:33` |
-| 4 | `if f_supervisor not in ('', None):` → `if f_supervisor == 'sem' or str(f_supervisor).isdigit():`. `app/chamados/services/painel.py:133` | `test_origem_e_combinacoes`, `:33` |
-| 5 | `_valid_base = _valid_base.filter(disputa__colaborador_id__in=recorte[1])` → `_valid_base = _valid_base.all()`. `app/chamados/services/painel.py:293` | `test_equipe_e_etag_por_dono`, `:50` |
-| 6 | Remover `f_supervisor` da tupla em `not any(...)`. `app/chamados/services/painel.py:254` | `test_equipe_e_etag_por_dono`, `:50` |
-| 7 | `recorte[0] if recorte else ()` → `()`. `app/chamados/views.py:998` | `test_equipe_e_etag_por_dono`, `:50` |
-| 8 | `filtros.append(request.POST.get('supervisor_id', ''))` → `filtros.append('')`. `app/chamados/views_cobrar.py:164` | `test_filtro_colab_respeitado`, `app/chamados/tests/test_e5b_cobrar_massa.py:96` |
-| 9 | `request.POST.get('supervisor_id', ''),` → `'',`. `app/chamados/views_arquivar.py:141` | `test_consultas_e_lote`, `app/chamados/tests/test_central_supervisor.py:63` |
-| 10 | `'praca_id','supervisor_id','colab_id'` → `'praca_id','colab_id'` em `chaveLista`. `app/templates/chamados/painel_gestao.html:202` | `test_origem_no_navegador`, `app/chamados/tests/test_central_supervisor.py:75` |
-| 11 | Remover `'f-supervisor',` da lista de campos de `abrirResolver`. `app/templates/chamados/painel_gestao.html:590` | `test_abre_com_filtros_da_tela_mesmo_sem_resposta`, `app/chamados/tests/test_smoke_central_abre_resolver.py:46` |
-| 12 | Inserir `<button type="button" hx-get="?modo=lista" hx-include="#busca">Prova</button>` após o include dos campos. Repetir com tag e atributos em maiúsculas. `app/templates/chamados/painel_gestao.html:160` | `test_01_todo_hx_include_carrega_o_conjunto_completo`, `app/chamados/tests/test_contract_filtros_painel.py:29` |
-
-### Provas pendentes
-
-- RED nos testes sobre a base, queda dos doze mutantes e suíte [nao verificado]. [nao verificado]
-- Geometria a 1920 e 1366, números 6/9, 3/4 e 5/7, e consultas constantes em execução [nao verificado]. `app/chamados/tests/test_central_supervisor.py:33`, `:63`, `:75`
-- O ramo de mouse abre o seletor por clique real e usa teclas nativas para escolher a opção. A seleção diretamente no menu nativo apenas pelo mouse está [nao verificado]. `app/chamados/tests/test_central_supervisor.py:80`
-- Identidade byte a byte dos demais consumidores [nao verificado]. `app/chamados/tests/test_central_filtro.py:38`
-
-**LEI-AKITA:** origem `app/colaboradores/services/estrutura.py:260`, testemunha `app/chamados/services/painel.py:114`, RED `app/chamados/tests/test_central_supervisor.py:33`, demais leitores no Censo A, juízes novos = 0, padrão Single Source of Truth.
-
-PERGUNTAS DE LEI: 0
-
-## 31/12 23:37 · sessao 74eaff7bdfbd · SMOKE-SUPERVISAO-CAMPO-FOCO · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED e 12 rodadas | onde: app/core/tests/test_smoke_supervisao_campo.py:53
-
-Cura aplicada na cópia, sem commit. [nao verificado]
-
-- **F-1.** A contagem permanece ativa até a resolução de `text()` e a próxima tarefa do navegador, após a troca do quadro. (`test_smoke_supervisao_campo.py:53-59`, `_supervisores_script.html:254-259`)
-- **F-2.** Respostas 2xx e 409 chegam a `text()` nas linhas 254, 599 e 667 do script. Redirecionamento e HTTP 500 são rejeitados nas linhas 165-166. Expiração e cancelamento rejeitam a promessa antes de criar a resposta. (`test_smoke_supervisao_campo.py:44-59`)
-- **F-3.** O `text()` da resposta presa é preservado pelo `bind`. (`test_smoke_supervisao_campo.py:52-56`)
-- **F-4.** Prazo e conferência estrita do foco preservados. (`test_smoke_supervisao_campo.py:84,103,308`)
-
-**Teto:** 5 inserções, 0 remoções, 1 arquivo, zero alterações de produto, conforme `git diff --numstat HEAD`. Sintaxe Python e `git diff --check` aprovados.
-
-**RED para plantar**
-
-Substituir temporariamente a linha 52 pelo trecho abaixo, imediatamente antes da cura. O atraso incide sobre o quinto pedido, correspondente à releitura após a recusa.
-
-```javascript
-    if (resposta.presa) retorno.text = async () => resposta.corpo;
-    if (leituraPagina && resposta === respostas[4]) {
-      const ler = retorno.text.bind(retorno);
-      retorno.text = async () => {
-        await new Promise(resolve => setTimeout(resolve, 200));
-        return ler();
-      };
-    }
-```
-
-- **Mutante:** retirar as cinco linhas da cura, mantendo o atraso plantado.
-- **RED esperado:** `Foco perdido quando o posto saiu da lista`. (`test_smoke_supervisao_campo.py:308`) [nao verificado]
-- **Verde esperado:** a conferência acontece após a devolução do foco. (`_supervisores_script.html:289,325`) [nao verificado] [nao verificado]
-
-Suíte, banco e 12/12 rodadas [nao verificado], conforme a restrição de execução. [nao verificado]
-
-_2733 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2736 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

@@ -32507,3 +32507,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 00:53 colhido CENTRAL-DE-ACAO-LISTA-F5 r_sup4/r.rc (00:52 rc=1): tudo verde e 19 defeitos pegos, menos uma linha do teste da Resolver, que reclamava do ícone da aba; acertada em 7651d10ec4, prova r_sup5
 - 00:54 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: leitura da peça 4, atrás da prova -> Codex verificador (verif_eq1)
 - 00:54 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: fotos de antes e depois das peças 3 e 4 -> pistas (foto_sup1)
+- 00:57 colhido CENTRAL-DE-ACAO-LISTA-F5 r_sup5/r.rc (00:57 rc=0): o teste acertado verde duas vezes e os dois defeitos dele pegos; leitura verif_sup2 segue
+- 00:59 colhido CENTRAL-DE-ACAO-LISTA-F5 foto_sup1/r.rc (00:59 rc=0): fotos de antes e depois das peças 3 e 4 em foto_sup1/antes e foto_sup1/depois
+- 01:02 colhido CENTRAL-DE-ACAO-LISTA-F5 verif_sup2/r.rc (01:00 rc=0): os cinco defeitos curados; um ponto novo, resposta atrasada no quadro Equipe, sem passo a passo de uma pessoa: fila, pelos itens (2) e (3) do TELA-SO-DEFEITO-SEGURA (verif_sup2/triagem.md)
+- 01:04 colhido O280 construtor_f10a/r.rc (01:01 rc=0): a resposta do dia do motor novo, 174 de 174 e 165 de 165, de383f5054; prova r_f10a na pista
+- 01:04 DESPACHO O280: prova da fatia 10 com 14 defeitos -> pistas | leitura, atrás dela -> Codex verificador (verif_f10a)
