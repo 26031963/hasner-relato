@@ -1,7 +1,32 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 09:04** · publicado em **01/01/2027 09:04** (UTC-3)
+> Ultima resposta processada: **01/01/2027 09:15** · publicado em **01/01/2027 09:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 09:15 · sessao 342c05116ef4 · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: registrar conferencia e seguir a VEZ | onde: CLAUDE.md:213 [nao verificado]
+
+**Conferência por item**
+
+- (1) **Verde.** 12/25 linhas, uma volta, prova nas duas imagens e troca no ar pelo Ronald. A suíte especial não certifica o pouso. `app/docs/CORTES.md:3793,5072`
+- (2) **Verde.** 6/20 linhas, uma volta. A alternativa de subir com a foto como hoje está expressamente autorizada e é compatível com a retirada da parte defeituosa. `app/docs/CORTES.md:4935,5066`
+- (3) **Verde.** Limite de 90 segundos na VM, pista apenas informativa, ligação na lista de limites e regra da guarda preservada. `app/docs/CORTES.md:4701-4704,4710`
+- (4) **Verde.** Fatia 8 com 6/15, fatia 10 com 8/15, uma volta cada. Fatia 9 condicionada à aprovação da 8. Fatias 11 e 12 somente em leitura. `app/docs/CORTES.md:5001-5008`
+- (5) **Verde.** 60/80, uma volta, cinco proteções, duas rodadas de 100 pedidos antes do verificador. Segunda reserva após o opus, com pelo menos 45 certos e zero erro grave. `app/docs/CORTES.md:4724-4738`
+- (6) **Verde condicionado à leitura da saída.** 30/50, uma volta. Aviso simples ao DP é compatível com a lei. A construção depende de encontrar canal que sirva. `CLAUDE.md:179-183,277` [nao verificado]
+
+**Observações**
+
+1. Bibliotecas: permanece o início da suíte especial até as 16h e a interrupção por necessidade de corrigir defeito em produção. A bateria dos comboios seguintes espera enquanto ela roda. `app/docs/CORTES.md:5072`
+2. Gaveta: a saída sem mexer na foto exige repetir as provas na árvore resultante, inclusive as anteriores de teclado nas duas cascas. O clique do Ronald segue após o pouso. `app/docs/CORTES.md:4935,5076,5078`
+3. **`push_dp` não serve hoje.** Exige ficha de colaborador e assinatura ativa. Há registro anterior de que nenhuma conta de gestão recebe esse push, cuja cura ainda espera autorização. `app/chamados/push_utils.py:20-26`, `app/docs/BACKLOG.md:3141`
+4. A Pauta DP é uma saída existente, com destinatário e contador próprios. Sua adequação ao aviso agrupado ainda requer conferência. O PWA envia batidas separadamente, portanto a deduplicação deve considerar a pessoa, a hora do aparelho e o tipo original, inclusive quando a gravação retorna batida existente. `app/pautas/services.py:176-212`, `app/static/pwa.js:150-176`, `app/ponto/registro_batida.py:195-203`
+5. O aval novo, os anexos como arquivos e as árvores guardadas não foram confirmados localmente. Usei o conteúdo fornecido na mensagem. [nao verificado]
+
+**Lei do aviso:** não encontrei proibição específica por ruído ou horário. A L-099 orienta encaminhar problemas de batida ao admin. O destinatário efetivo precisa ser conferido antes da construção. `app/docs/LEIS.md:124`, `app/chamados/push_utils.py:64-86`
+
+**Conclusão:** os seis itens estão de acordo com os tetos e exceções do aval fornecido. Os itens (1) a (5) seguem. O (6) segue primeiro em leitura e, sem saída adequada, volta ao Ronald conforme o próprio aval. O c72 segue independente. `CLAUDE.md:193-208`
 
 ## 01/01 09:04 · sessao d927c34d019e · ENTRADA-LOTE21-0101 · leitura · origem=Code
 
@@ -602,12 +627,4 @@ GUARDA-09-TODO-ESCRITOR permanece aberta com alcance alterado após novembro. O 
 - **COBPARC-FILA-RELOGIO — FATIA DE COBERTURA-PARCIAL-UM-JUIZ.** Defeito subsiste fora do julgamento em `app/ponto/services/cartorio.py:103-108,387-405,459`, `app/ponto/services/cluster_espurio.py:156-171` e `app/chamados/services/disputa_emissao.py:1030-1056`. Na raia guardada, censo 28→0 sítios na volta 4, 02/11, mas impacto [nao medido]. A próxima ação registrada é concluir provas quando abrir vaga, dono Code. `app/docs/GRADE-MESTRA.md:1819`, `app/docs/RELATO-ARQUIVO.md:48579`. O aval de estacionamento consta em `app/docs/PROMPTS.md:1811`; literal correspondente no CORTES [nao verificado]. O padrão já existe, L-128 em `app/docs/LEIS.md:152`. Cruza `app/ponto/services/cartorio.py` com motor novo. Teto proposto de uma volta para provas da cópia guardada, sem novo código.
 - **D5-VIA-NULA — FECHAR.** Defeito potencial continua em `app/ponto/services/cartorio.py:995-1010,1499-1504,1668-1671` e `app/ponto/portas/celula.py:1936-1958`. Zero células afetadas na sombra 06–09, medida de 02/11. `app/docs/BACKLOG.md:1022`. Competência entregue exige `!` para qualquer alteração do gravado. `CLAUDE.md:193-196`. Teto zero, sem caso produtivo comprovado.
 
-## 01/01 08:21 · sessao 0f5e449ade3d · - · - · origem=Ronald (tmux)
-
-- **FERIADO V2(a) — FECHAR.** `app/colaboradores/services/vinculo.py:1303-1318` restaura o vínculo antigo. A regra da marca rege o nascimento de vínculo, conforme `app/colaboradores/tests/test_feriado_por_posto.py:677-683`. Caso prejudicado [nao medido]. Sonda: desfazimentos com retorno ao início e chave divergente da marca. Cruza a troca de posto em `app/docs/CORTES.md:4453-4454`.
-- **FERIADO V2(b) — FECHAR.** `app/escala/services/vigencia_sem_trilha.py:43-57` aceita trilha genérica. A compatibilidade histórica é deliberada, com 626 IDs ambíguos, conforme `app/escala/services/vigencia_sem_trilha.py:12-24`. Contador existente em `app/config/crons.py:568-569`. Falsas absolvições [nao medido]. Sonda: comparar conteúdo do último ato com a vigência atual. L-007 em `app/docs/LEIS.md:65`.
-- **FERIADO V2(c) — FECHAR.** O relógio é lido na borda em `app/colaboradores/services/vinculo.py:241`, mas o save de `:330` aciona leituras próprias em `app/escala/signals.py:67,119`. L-128 em `app/docs/LEIS.md:152`. Sonda: atos que atravessaram meia-noite e diferenças de células. Impacto [nao medido]. Teto dos três: zero voltas agora.
-- **ENCERRAR-PERGUNTAS — FECHAR.** Defeito estrutural ainda existe. O comando usa atomic sem trava em `app/chamados/management/commands/encerrar_perguntas_com_fato.py:67-77`, salva por `app/chamados/models.py:4143-4152`. Trava canônica em `app/chamados/models.py:3255-3282`. Comando manual, fora da rotina, conforme `app/config/crons.py:1477-1482`. Uso e dano [nao medido]. Sonda: eventos `pergunta_encerrada_por_fato` e divergência do fato final. Teto zero.
-- **O30 D — ESPERA PALAVRA.** A proteção da porta principal está em `app/ponto/services/ausencia.py:492-518`, mas rollback posterior do chamador ainda pode deixar arquivo. RED histórico, zero dinheiro e decisão registrada em `app/docs/RELATO.md:17936`. A ordem de 28/11 diz “sem varredor novo agora” (`app/docs/RELATO.md:17841`). O produtor candidato exclui mídia hoje (`bin/retencao_disco.py:35-36,78`). Corte específico no CORTES.md [nao verificado]. Sonda: anexos sem referência há mais de 24h, contagem e bytes. Casos atuais [nao medido]. Teto zero até resposta. Autoriza acrescentar ao produtor existente somente uma lista de anexos órfãos, sem exclusão? Apagar depende de `!`, conforme `app/docs/BACKLOG.md:3432`.
-
-_2839 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2840 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
