@@ -1,7 +1,99 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 02:06** · publicado em **01/01/2027 02:06** (UTC-3)
+> Ultima resposta processada: **01/01/2027 02:17** · publicado em **01/01/2027 02:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 02:17 · sessao b0ef74abd354 · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO, sete mutantes e suíte | onde: app/ponto/calculador/lavratura_dia.py:89
+
+**Os sete pontos foram implementados dentro do teto.** O diff está na cópia, com HEAD em `569dc346f6f9ba3200c4c8431556e0f96bd1f6f1`. Sintaxe dos sete arquivos alterados e `git diff --check` conferidos. Aprovação dos testes [nao verificado].
+
+## S-1 a S-8
+
+| Decisão | Cura |
+|---|---|
+| S-1 | Tolerância líquida com sinal, considerando a volta já valorada pelo noturno. O descoberto conserva seu saldo. `app/ponto/calculador/lavratura_dia.py:89` |
+| S-2 | Abono limitado ao disponível depois da falta e da pontualidade líquida. Crédito declarado preservado. `app/ponto/calculador/lavratura_dia.py:86` |
+| S-3 | Falta contraditória, pontas e indicador semanal em dúvida, com causa explícita. `app/ponto/calculador/lavratura_dia.py:72` |
+| S-4 | Última saída julgada comparada com todas as pausas elegíveis, respeitando o juiz do turno partido e a proximidade do fim. `app/ponto/calculador/lavratura_dia.py:78` |
+| S-5 | Vínculo, janela e assinaturas alimentam o cache da autoridade existente. Competência incompleta conserva a dúvida. `app/ponto/calculador/dia_e_pares.py:109`, `app/escala/services/escala_certa.py:32` |
+| S-6 | Justificativa consumida na lavratura, preservando os julgamentos anteriores. Pendência administrativa sobre saldo zero conserva as pontas conhecidas. `app/ponto/management/commands/diff_calculador.py:94`, `app/ponto/calculador/lavratura_dia.py:57`, `:83` |
+| S-7 | Previsto financeiro normalizado no cadastro, conservando a régua consumida pelas fatias anteriores. `app/ponto/calculador/cadastro.py:89` |
+| S-8 | Dez casos tabelados, B20 pelo cadastro efetivo, comparação do noturno antes e depois da aprovação e selo de sete consultas com uma e 30 pessoas. `app/ponto/tests/test_v3_lavratura_dia.py:66`, `app/ponto/tests/test_o280_bateria_da_lei.py:6633` |
+
+Na S-5, mantive a assinatura da carga compatível com a BASE. A chave nova do cache transporta vínculo e janela. O RED pode assim alcançar a classificação financeira pela chamada existente. `app/escala/services/escala_certa.py:32`, `app/ponto/calculador/dia_e_pares.py:118`.
+
+## Dez casos refeitos à mão
+
+Ordem do gabarito: previsto, trabalho, abono, falta, atraso, antecipada, descoberto, tolerado, furo. `?` representa dúvida.
+
+| Caso | Conta manual | Gabarito |
+|---|---|---|
+| 1a | 235 + 235 = 470. Tolerado = 10 | 480, 470, 0, 0, 0, 0, 0, 10, não |
+| 1b | 240 + 243 = 483. Tolerado = −3 | 480, 483, 0, 0, 0, 0, 0, −3, não |
+| 1c | 125 + 110 = 235. Saldo descoberto = 5 | 240, 235, 0, 0, 0, 0, 5, 0, sim |
+| 2 | 480 − 420 − 60 = 0 disponível para abono | 480, 420, 0, 0, 0, 60, 0, 0, não |
+| 3 | 480 − 120 = 360. Falta integral contraditória | 480, 120, 0, ?, ?, ?, ?, 0, sim |
+| 4 | 540 − 15 − 60 = 465. 465 − 225 = 240 | 465, 225, 0, 0, ?, ?, 240, 0, sim |
+| 5 | 240 + 300 = 540. Base 540, fora do dia zero | 0, 540, 0, 0, 0, 0, 0, 0, não |
+| 6a | 475 factuais + 5 valorados = 480 | 480, 480, 0, 0, 0, 0, 0, 0, não |
+| 6b | 240 + 240 = 480. Saldo zero | 480, 480, 0, 0, 0, 0, 0, 0, não |
+| 7 | 540 − 60 = 480. Trabalho 420 − 60 = 360. Abono 120 | 480, 360, 120, 0, 0, 0, 0, 0, não |
+
+Gabaritos escritos em `app/ponto/tests/test_v3_lavratura_dia.py:72`. Execução [nao verificado].
+
+## Teto da fatia inteira
+
+Medição pelo comando solicitado:
+
+`git diff --numstat 450bfc0e95b13c34cb177c90cb35ad75b7627a43`
+
+| Classificação | Volta 1 | Total atual | Limite |
+|---|---:|---:|---:|
+| Produto | 174 | **200** | 200 |
+| Testes | 165 | **189** | 189 | [nao verificado]
+
+Produto: `6 + 4 + 18 + 108 + 45 + 19 = 200`.
+
+Testes: `2 + 18 + 7 + 162 = 189`. [nao verificado]
+
+Nenhum dos sete pontos ficou de fora por teto.
+
+## B01 a B20
+
+- **B11:** identidade D-11 corrigida para incluir descoberto, tolerado assinado e subtrair a extra conhecida. Trabalho 470 e tolerado 10 conservados. `app/ponto/tests/test_v3_lavratura_dia.py:115`, `:131`.
+- **B20:** entrada passa pelo cadastro real, com 540 brutos e 480 financeiros. Gabarito de trabalho 360 e abono 120 conservado. `app/ponto/tests/test_v3_lavratura_dia.py:81`, `:86`.
+- **B01–B10 e B12–B19:** gabaritos numéricos conservados. `app/ponto/tests/test_v3_lavratura_dia.py:43`, `:66`, `:113`, `:141`.
+- A causa fictícia `ausência integral` foi retirada do gabarito da justificativa. `app/ponto/tests/test_v3_lavratura_dia.py:106`.
+
+O caso de origem permanece selado com falta 480, extra zero e indicador semanal verdadeiro, ou abono 480 e falta zero mediante atestado aprovado. `app/ponto/tests/test_v3_lavratura_dia.py:141`. Execução [nao verificado].
+
+## Sete defeitos para plantar
+
+Cada troca abaixo é um mutante a executar pela sessão.
+
+| Ponto | Trecho literal → troca | RED esperado |
+|---|---|---|
+| 1 | `sum(sinais[m]*v for m, v in p.variacoes)` → `sum(abs(v) for _, v in p.variacoes)` | Casos 1b e 1c. `lavratura_dia.py:93`, `test_v3_lavratura_dia.py:73` |
+| 2 | `disponivel = max(0, saldo-(falta or 0)-(atraso or 0)-(antecipada or 0)) if saldo is not None else None` → `disponivel = saldo` | Caso 2, abono indevido de 60. `lavratura_dia.py:86`, `test_v3_lavratura_dia.py:75` |
+| 3 | `conflito = dia in fatos.faltas and previsto != 0 and (integral or trabalho != 0)` → `conflito = False` | Caso 3 e S3 cobertura. `lavratura_dia.py:72`, `test_v3_lavratura_dia.py:54`, `:76` |
+| 4 | `almoco = bool(ultima and any(` → `almoco = bool(ultima and sum(1 for _, z, d in julgado.pares if d == dia and z is not None) == 1 and any(` | Caso 4, duas pausas. `lavratura_dia.py:78`, `test_v3_lavratura_dia.py:77` |
+| 5 | `if trabalha is False and certa is None:` → `if trabalha is False and certa is None and agora is None:` | Feriado com horizonte, base esperada 540. `dia_e_pares.py:109`, `test_o280_bateria_da_lei.py:6639` |
+| 6 | `ausencias_inteiras_por_dia=inteiras` → `ausencias_inteiras_por_dia=set(inteiras) \\| creditos[cid][3].justificadas` | Caso 6a, trabalho valorado e igualdade do noturno. `diff_calculador.py:94`, `test_v3_lavratura_dia.py:79` |
+| 7 | `previsto_lavratura = previsto-cad if aplica_duracao and 0 < cad < previsto else previsto` → `previsto_lavratura = previsto` | B20 pelo cadastro real, inclusive dia vazio. `cadastro.py:90`, `test_v3_lavratura_dia.py:91` |
+
+Na troca 6, `|` é o operador Python de união de conjuntos.
+
+## Provas pendentes
+
+- RED efetivamente executado na BASE pelo motivo indicado e morte dos sete mutantes [nao verificado].
+- Sete consultas medidas com uma e 30 pessoas, suíte inteira, lint e bateria [nao verificado]. [nao verificado]
+- Identidade D-11 em combinações além dos gabaritos escritos [nao verificado].
+- Igualdade efetiva do dinheiro pago [nao verificado].
+- Leitura final do verificador e aprovação do opus [nao verificado].
+
+**PERGUNTAS DE LEI: 0.** Segue para certificação pela sessão.
 
 ## 01/01 02:06 · sessao 7d5cf6aafe37 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
 
@@ -1446,181 +1538,4 @@ Endereços dos testes acima: [nao verificado]
 
 **AVISO AO RONALD, para a subida:** o quadro Equipe ganhou a porta do Histórico, o Resolver ganhou destaque e o aceite passou à dica Cobrar. `app/templates/chamados/painel_gestao.html:53,135`, `app/templates/chamados/partials/_acoes_filtro.html:48`.
 
-## 01/01 00:19 · sessao cf2936cc447c · O280 · leitura · origem=Code
-
-RESUMO: 10 | proximo: abrir a lavratura diária independente, com causas nas rubricas ainda pendentes | onde: app/docs/CORTES.md:5003
-
-Os sete anexos foram lidos pelo conteúdo fornecido. Os arquivos locais dos anexos e a confirmação independente do hash ficaram [nao verificado].
-
-## 1. Fatia 9, primeira parte — extra semanal
-
-**Bloqueada pela 8.** A carga semanal já existe, mas faltam as parcelas definitivas que devem ser retiradas do excedente. `app/ponto/calculador/cadastro.py:53–54`, `app/docs/CORTES.md:5001`.
-
-| Entrada necessária | O que existe na cópia |
-|---|---|
-| Cotas definitivas de HE50 e HE100 | Cotas condicionais, com vários casos ainda em dúvida. `app/ponto/calculador/noturno.py:57–87` |
-| Trechos já remunerados | `_he` recorta os trechos, mas devolve somente quatro totais. `app/ponto/calculador/noturno.py:89–109` |
-| Folga trabalhada e dobra de feriado | A cota fica indeterminada. `app/ponto/calculador/noturno.py:63–64` |
-| Extra em minutos legais | O noturno legal está disponível, mas as cotas opcionais chegam em minutos de relógio. `app/ponto/calculador/noturno.py:111,144–159` |
-
-No caso de origem da 9a, 2.700 minutos trabalhados menos 2.520 de limite e 60 já pagos resultam em 120 adicionais. Sem os 60 definitivos, existe risco de pagar novamente esses minutos. `app/docs/CORTES.md:5001`.
-
-A causa da extra semanal deve permanecer **HE diária definitiva e trechos já remunerados indisponíveis**. `app/ponto/calculador/noturno.py:148–159`.
-
-## 2. Fatia 9, segunda parte
-
-### (a) Perda do descanso por falta — independente
-
-**Pode andar sem a 8 e sem a 9a**, quanto à decisão de perder um descanso por semana. A conversão financeira integral do descanso do horista pode exigir a identificação das horas normais. `app/docs/CORTES.md:4987,4997`.
-
-Entradas existentes:
-
-- Dias obrigatórios, previsto, ciclo e repousos cadastrados. `app/ponto/calculador/cadastro.py:53–89`.
-- Falta aprovada e condições para retirar a parcela coberta. `app/folha/export.py:149–170`.
-- Cobertura integral vencedora. `app/ponto/turnos.py:2946–2958,3035–3053`.
-- Encerramento do dia e turno ainda em curso. `app/ponto/turnos.py:2208–2225`.
-- Vigência do emprego. `app/colaboradores/models.py:326–327`.
-- Semana de segunda a domingo e competência da empresa. `app/escala/services/semana_do_posto.py:51`, `app/ponto/janelas.py:66–75`.
-
-A falta decidida perde um descanso. O abono vencedor preserva o descanso por aquele evento. O furo permanece em dúvida. `app/docs/CORTES.md:4987,4997,3381`, `app/docs/LEIS.md:89,122`.
-
-### (b) Reflexo das extras no descanso — dependente
-
-**Bloqueado pela 8 e pela 9a.** O reflexo é um sexto das extras decididas da semana, excluída a dobra do feriado, nas semanas alcançadas pela norma. `app/docs/CORTES.md:4987,4997`, `app/docs/LEIS.md:869`.
-
-A exceção já decidida é a semana com perda confirmada por falta, cujo reflexo é zero pelo caso de origem do aval. `app/docs/CORTES.md:4986`.
-
-## 3. Fatia 10, ponto por ponto
-
-| Regra do estudo | Dependência |
-|---|---|
-| 36 — Falta decidida | Grade e decisão administrativa. Independente. `app/docs/LEIS.md:89,122` |
-| 37 — Falta coberta | Cobertura vencedora, competência e guarda. Independente. `app/folha/export.py:135–170` |
-| 38 — Abono limitado | Previsto e trabalho conhecido. A classificação remuneratória da HE é dispensável para essa conta. `app/ponto/services/dia_pago.py:386–421` |
-| 39 — Justificativa aprovada | Aprovação, previsto e trabalho financeiro. Independente quando o trabalho está decidido. `app/docs/CORTES.md:920` |
-| 40 — Justificativa pendente ou rejeitada | Estado administrativo. Independente. `app/ponto/services/dia_decidido.py:464–479` |
-| 41 — Crédito parcial | Pontualidade líquida, período e dia da jornada. Independente quando essas entradas estão decididas. `app/ponto/calculador/pontualidade.py:86–152` |
-| 42 — Furo | Cadastro, pares, decisão e encerramento. Independente. `app/ponto/turnos.py:2208–2225`, `app/docs/LEIS.md:122` |
-
-O dia sem par precisa de **zero informação da fatia 8** para decidir falta, abono integral, crédito aprovado ou furo. O realizado recebe zero declarado pela L-103. `app/docs/LEIS.md:131`.
-
-Num dia comprovadamente sem trabalho, HE, noturno e intrajornada são zero. Num turno aberto ou com marca órfã, o realizado declarado zero não resolve a duração desconhecida do trabalho. `app/ponto/calculador/dia_e_pares.py:51–70`, `app/ponto/calculador/noturno.py:114–140`.
-
-**A entrega é parcial quanto à lavratura financeira completa.** As sete regras administrativas podem avançar, preservando as dúvidas dos dias trabalhados e dos ajustes semanais. `app/ponto/calculador/noturno.py:148–159`, `app/ponto/calculador/regras.py:550–575`.
-
-## 4. Ordem — abrir a fatia 10
-
-A lavratura administrativa da 10 fornece à futura regra 50 justamente a falta decidida, a cobertura e os dias ainda em dúvida. Assim, evita construir duas vezes essa alimentação. `app/ponto/calculador/pontualidade.py:20–40`, `app/folha/export.py:149–213`.
-
-A abertura independente está autorizada pelo item (5) do aval. `app/docs/CORTES.md:5003`.
-
-# CONTRATO PARA O CONSTRUTOR — FATIA 10
-
-**Objeto:** lavratura diária em memória, incluindo pessoas sem batidas na competência, exclusivamente pela porta `--dia-e-pares-v3`. `app/ponto/management/commands/diff_calculador.py:69–101`.
-
-Casos sintéticos abaixo. Cadastro padrão: 08:00–17:00, pausa 12:00–13:00, previsto 480 minutos, competência aberta alcançada pelo corte. Resultados futuros [nao verificado].
-
-### Decisões
-
-1. **Universo completo — L-024 e L-103.** Percorrer todos os dias da vigência pela grade. Segunda-feira sem batidas, falta aprovada: previsto 480, realizado zero declarado, falta 480, HE zero. Folga reconhecida sem batidas: previsto e rubricas zero. `app/ponto/calculador/cadastro.py:27–35,69–89`, `app/docs/LEIS.md:75,131`.
-
-2. **Furo e encerramento — L-039, L-088 e F5-S do aval.** Sem batidas e sem decisão, dia encerrado: falta decidida zero, descoberto 480, furo e dúvida. Antes do encerramento, em curso. Batidas 08:00–12:00 sem retorno: conservar o trabalho conhecido e reservar o desconto. Aplicar a isenção pelo juiz existente. `app/ponto/turnos.py:2208–2225`, `app/ponto/services/dia_decidido.py:277–358`, `app/docs/CORTES.md:4990`.
-
-3. **Falta pelo previsto daquele dia — L-088 e H06.** Dois dias sem batidas, falta aprovada de 720, troca de vínculo de 480 para 240 minutos: falta 480 e 240 respectivamente. Suspensão integral em dia de 480: falta 480. Cadastro de suspensão incompatível com o corte gera causa de cadastro. `app/docs/LEIS.md:122`, `app/docs/PROMPTS.md:1861`, `app/docs/CORTES.md:714`, `app/ponto/catalogo/ausencias.py:89`.
-
-4. **Cobertura vencedora — FALTA-COM-ABONO.** Três dias sem batidas, faltas de 480 cada, abono integral vencedor no segundo: faltas 480/0/480, abono 480 no segundo. Respeitar horizonte, guarda e precedência existentes. `app/docs/CORTES.md:3381–3385`, `app/folha/export.py:135–170`.
-
-5. **Abono integral — L-089.** Atestado aprovado, batidas 08:00–12:00 e 13:00–15:00: realizado 360, abono 120, falta zero. Férias aprovadas sem batidas: abono 480 na composição diária. Atestado sobre folga comprovada: zero. `app/docs/LEIS.md:123`, `app/ponto/services/dia_pago.py:386–421`.
-
-6. **Justificativa — corte JUSTIFICATIVA-COMPLETA-ATE-O-PREVISTO.** Batidas 08:00–10:00, aprovação válida: trabalho 120, complemento 360. Sem aprovação: abono zero e conservar dúvida. Atestado aguardando documento também não abona. `app/docs/CORTES.md:920`, `app/ponto/turnos.py:2733–2742`.
-
-7. **Realizado e trabalho financeiro — L-032.** Batidas 08:00–15:00, pausa livre válida de 60 sem batida, justificativa aprovada: realizado 420, trabalho financeiro 360, abono 120. Se faltar julgamento do trabalho, o complemento fica indeterminado. `app/docs/LEIS.md:82`, `app/ponto/turnos.py:704–718`, `app/ponto/calculador/pausa_janela.py:127–149`.
-
-8. **Pontualidade líquida — CLT art. 58, §1, L-093 e PARCIAL-NAO-E-DIA.** Batidas 08:05, 12:00, 13:00, 16:55: desconto zero. Jornada 08:00–12:00, entrada 08:06 e crédito solto de três minutos: atraso líquido três, falta zero. Transportar a resposta da fatia 5 uma única vez. `app/docs/PROMPTS.md:3636`, `app/ponto/calculador/pontualidade.py:132–152`, `app/docs/CORTES.md:4212`.
-
-9. **Parcial com período — ABONO-MOTOR-TETO.** Batidas 08:30–12:00 e 13:00–16:00, parcial 15:30–17:00: abono 60, atraso 30, antecipada zero. Sem batidas, parcial 11:00–13:00: abono 60, descoberto 420, pontas em dúvida. `app/docs/PROMPTS.md:3031,3086`, `app/docs/LEIS.md:82`.
-
-10. **Crédito e madrugada — L-085 e L-132.** Plantão de 20/12, batidas 19:00, 21:00, 22:00 e saída 01:00; parcial 01:00–03:00 de 21/12: crédito 120 na jornada de 20/12, antecipada 240. Duas jornadas concorrentes sem batidas: conservar os 120 aprovados com destino indeterminado e causa para o DP. Crédito solto pertence ao dia correspondente. `app/docs/PROMPTS.md:3074`, `app/docs/LEIS.md:119,155`, `app/ponto/services/credito_parcial.py:86–96`.
-
-11. **Rubricas conhecidas e dúvida — item (5) do aval.** Jornada com batidas 08:00–12:00 e 13:00–18:00 em feriado: conservar trabalho e demais resultados julgados, com a causa da cota de HE de feriado. Dia vazio integralmente abonado, sem trabalho: abono 480, HE zero. `app/ponto/calculador/noturno.py:63–64,148–159`, `app/docs/CORTES.md:5003`.
-
-12. **Resposta diária e alimentação semanal — Lei 605/49, L-039 e aval F9-8.** Quatro dias normais e quinta-feira sem batidas, falta aprovada: entregar quinta-feira com falta 480 e evento de falta descoberta para a futura conta semanal. Publicar previsto, realizado, trabalho, abono, falta, crédito, pontualidade, descoberto, furo e causas. `app/docs/LEIS.md:89,122`, `app/docs/CORTES.md:4987,4997`.
-
-### Arquivos, escritores e leitores
-
-| Arquivo | Contrato |
-|---|---|
-| `app/ponto/calculador/lavratura_dia.py` | Novo. Escritor dos resultados em memória e carga administrativa. [nao verificado] |
-| `app/ponto/calculador/pontualidade.py:20–40` | Aproveitar a carga existente de ausências, preservando o retorno dos leitores atuais. |
-| `app/ponto/calculador/cadastro.py:27–89` | Aproveitar cadastro, células e previsto por dia. |
-| `app/ponto/calculador/dia_e_pares.py:73–107` | Alimentar o encerramento com os mesmos blocos julgados e horizonte explícito. |
-| `app/ponto/management/commands/diff_calculador.py:69–101` | Único chamador de produto proposto e publicador da resposta. |
-| `app/ponto/tests/test_v3_lavratura_dia.py` | Novo, RED dos casos. [nao verificado] |
-
-**Autoridades consumidas por leitura:** aprovação e cobertura em `app/ponto/turnos.py:2733–2742,2946–2958,3035–3053`; falta em `app/folha/export.py:149–213`; justificativa em `app/escala/utils.py:1320–1327`; realizado em `app/ponto/turnos.py:704–769`.
-
-**Cuidado especial:** o rateio existente devolve 360/360 no caso da troca de vínculo. Consumir dele as parcelas descontáveis e a cobertura, usando o previsto diário para o custo da falta pela L-088. `app/folha/export.py:99–128,149–170`, `app/docs/LEIS.md:122`.
-
-A carga atual admite batidas posteriores ao instante da apuração e consulta a última batida sem corte. O construtor deve uniformizar esse horizonte na porta nova, sem segundo pareamento. `app/ponto/calculador/dia_e_pares.py:73–86`, `app/ponto/turnos.py:3161–3167`.
-
-Selos e leitores estruturais: `app/ponto/tests/test_s5b_porta_unica.py:49–87,627–660`, `app/core/tests/test_medida_turno_do_par.py:313–323`, `app/ponto/tests/test_o280_bateria_da_lei.py:6615–6645,6832–6835`.
-
-### RED obrigatório
-
-- B01–B03, B05–B07, B10 e B19: falta, vazio, cobertura, suspensão e pendência com resultados distintos.
-- B04, B09 e B20: complementos de 120, 360 e 120.
-- B08: folga trocada com previsto zero no cedido e 480 no assumido.
-- B11–B14: tolerância, líquido e abono parcial de 60.
-- B15–B17: crédito sem batida, pausa dentro do período e madrugada cruzando competência.
-- B18: falta de 480/240 e, após abono do segundo dia, 480 restantes.
-
-Gabaritos fundamentados nas decisões 1–12. Na BASE falta a resposta diária composta, conforme `app/ponto/management/commands/diff_calculador.py:86–97`. Execução dos RED [nao verificado].
-
-Provar também repetição, ordem dos dados, zero consultas na composição e consultas em lote para uma e 30 pessoas. `app/ponto/tests/test_o280_bateria_da_lei.py:6615–6645,6832–6835`.
-
-### Seis defeitos para plantar
-
-| Defeito proposto | RED que deve morder |
-|---|---|
-| Percorrer somente dias pareados | B01 e B03 |
-| Transformar dia vazio em falta automática | B02 |
-| Abonar ausência pendente ou rejeitada | B05 e B10 |
-| Abonar o previsto inteiro sobre trabalho conhecido | B04 e B20 |
-| Reaplicar o crédito sobre a pontualidade líquida | B12 e B14 |
-| Ratear uniformemente a falta após troca de vínculo | B18 |
-
-Execução dos defeitos [nao verificado]. Fundamentos nas decisões 1–10.
-
-### Tamanho estimado
-
-| Produto | Linhas |
-|---|---:|
-| Lavratura e carga administrativa | 125 |
-| Carga de créditos | 10 |
-| Cadastro | 4 |
-| Carga de pares e horizonte | 17 |
-| Porta DIFF | 18 |
-| **Total** | **174/174** |
-
-Testes: 130 de casos, 20 de alimentação e integração, 15 de selos. **165/165**. Estimativas [nao verificado]. [nao verificado]
-
-O teto da 9 segunda parte permanece 75/66. Ambos os tetos, três voltas e a folga de 15% estão no item (5) do aval. `app/docs/CORTES.md:5003`.
-
-### O que sai desta entrega
-
-- HE diária definitiva, folga trabalhada, dobra e suas parcelas noturnas. Causa existente de cota indisponível, inclusive a classificação de dia misto. `app/ponto/calculador/noturno.py:64,148–159`, `app/ponto/calculador/pontualidade.py:124–126`.
-- Extra semanal e reflexo. Causa de parcelas definitivas indisponíveis. `app/docs/CORTES.md:4987,5001`.
-- Banco de horas. Indeterminado por falta das condições necessárias, conforme o aval. `app/docs/CORTES.md:4998,5003`.
-- Correções das fatias anteriores que estavam destinadas à 8. Permanecem na fila. `app/docs/CORTES.md:4989–4993`.
-
-A medida de 174 pessoas e 254 semanas é a referência histórica do aval. A recontagem exigida para a 9 está [nao verificado]. `app/docs/CORTES.md:5002`.
-
-## 5. Lei
-
-As cinco questões do estudo da 10 têm resposta escrita ou tratamento administrativo definido. A dúvida sobre o destino de uma parcial sem jornada identificada pode ser encaminhada ao DP, conservando o crédito. `app/docs/PROMPTS.md:3031,3074,3086,1861`, `app/docs/CORTES.md:920,4216`, `app/docs/LEIS.md:89,122`.
-
-A construção deve seguir RED, defeitos plantados, verificador, suíte, bateria e leitura final, com prova de igualdade do dinheiro pago. `app/docs/CORTES.md:5007–5010`.
-
-PERGUNTAS DE LEI: 0
-
-_2748 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2749 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
