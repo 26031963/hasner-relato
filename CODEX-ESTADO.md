@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 10:25** · publicado em **01/01/2027 10:25** (UTC-3)
+> Ultima resposta processada: **01/01/2027 10:27** · publicado em **01/01/2027 10:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 10:27 · sessao 77fcd5375a3b · - · - · origem=Ronald (tmux)
+
+Não encontrei HE monetária errada pela condição da volta nos vizinhos examinados. Folga e feriado têm ramo próprio, a declaração permanece válida quando a decisão geral é negada e as dúvidas de pausa, turno aberto e dia misto sem classificação continuam protegidas. `he_diaria.py:79-120`, `noturno.py:46-99`.
+
+O caso 06:40–12:00, com 60 declarados, deixa 20 minutos de ponta e zero HE adicional pendente. A ponta continua registrada e `pendente_min` representa o excedente hipotético se autorizado. `pausa_janela.py:112-130`, `test_v3_he_diaria_dos_julgados.py:54-62`.
+
+O caso 07:57–12:00 com três minutos declarados responde três minutos. Seria zero numa jornada completa tolerada, mas isso exigiria outras batidas. O juiz já encerrou o par registrado, e F5-S especifica a dúvida para desconto. Não considero isso prova de regressão. `turnos.py:1126-1128,1168-1187`, `CORTES.md:4990`, `test_v3_noturno_dos_julgados.py:102,120`.
 
 ## 01/01 10:25 · sessao b4e909f97611 · ESMERIL-V2 · construtor · origem=Code
 
@@ -802,16 +810,4 @@ Contagem de estilos confirmada por ocorrências: 110, dos quais 16 nos blocos co
 
 Nenhuma lacuna de lei de aparência identificada. A autorização específica consta no anexo fornecido e as medidas estão definidas em `app/docs/CORTES.md:4567-4577`, `app/docs/LEIS-UI.md:203-227`. A prova nas duas cascas é exigida por `.claude/skills/front-ui/SKILL.md:14-17`.
 
-## 01/01 10:17 · sessao 5ec8265d5e01 · - · - · origem=Ronald (tmux)
-
-**Nenhuma saída alternativa demonstrada.**
-
-- Calendário e gaveta exigem escolher o colaborador. App/colaboradores/views.py:2249-2264,3294-3302.
-- Ausências consulta registros com efeito sobre o dia. App/ponto/views.py:2216-2248; app/ponto/services/dia_decidido.py:514-533.
-- Avisos da exportação aparecem somente após gerar TXT. App/folha/views.py:362-393.
-- Push DP exige ficha e inscrição ativa. As 17 contas DP não tinham ficha na sonda de 29/12. App/chamados/push_utils.py:12-26,64-86; app/docs/BACKLOG.md:3140.
-- A ficha possui bloco Pautas, mas o contexto não fornece `pautas_do_colab`. O helper está sem chamada. App/templates/colaboradores/detalhe.html:108-125; app/colaboradores/services/detalhe.py:119-140; app/pautas/services.py:492-497.
-- Fio e Resolver não fornecem pautas ancoradas aos respectivos templates. App/chamados/views.py:1110-1145; app/chamados/views_resolver.py:505-527,609-632.
-- Abrir a ficha não marca Pauta lida. O clique no rótulo no Copiloto envia POST específico, aceito para destinatário. App/templates/core/_copiloto.html:564-578; app/pautas/services.py:245-260. Motivo humano das zero leituras [nao verificado].
-
-_2874 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2875 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
