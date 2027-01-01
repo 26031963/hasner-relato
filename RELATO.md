@@ -20277,6 +20277,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 10:29:06 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:7b91f4f8ab (3648 car., na trilha privada)
+
 **01/01 10:23:48 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:88f7a1217c (304 car., na trilha privada)
 
 **01/01 09:35:28 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:5c61a8e94c (1909 car., na trilha privada)
@@ -32819,3 +32821,9 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 10:24 colhido O280 construtor_f8m/r.rc (10:22 rc=0): árvore igual à do ensaio, 1 linha de produto e 15 de teste
 - 10:24 colhido PILULA-UMA-MEDIDA construtor_gaveta9b/r.rc (10:20 rc=0): árvore igual à do ensaio; leitura final no opus em curso
 - 10:25 colhido O280 verif_f10e/r.rc (10:24 rc=0): bloqueia 1, resto de conta ainda acende furo quando a justificativa está pendente; meço o caso (r_f10g) e ensaio a troca de uma linha (r_f10h), sem abrir volta
+- 10:28 colhido ESMERIL-V2 construtor_corpo1/r.rc (10:25 rc=0): leitura do pedido pronta, 12 e 25 linhas, commit f42cfc8a17; os 11 testes sem banco verdes na biblioteca de hoje e na nova; prova em r_corpo1
+- 10:28 colhido O280 r_f10g/r.rc (10:26 rc=0): 171 dias de horário comum com segundos, nenhum furo falso; o caso da leitura, com duas pausas no horário, acende furo falso
+- 10:28 colhido O280 r_f10h/r.rc (10:26 rc=0): a troca de uma linha, só ensaiada, apaga o furo falso
+- 10:28 PUXADA PILULA-UMA-MEDIDA (Postos no modelo da casa) -> Codex construtor, atrás da guarda dos juízes
+- 10:28 DESPACHO PILULA-UMA-MEDIDA: Postos no modelo da casa (construtor_postos1) -> Codex construtor
+- 10:28 DESPACHO ESMERIL-V2: prova da leitura do pedido com sete defeitos (r_corpo1) -> pista; verificador em seguida -> Codex
