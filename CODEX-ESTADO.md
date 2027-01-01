@@ -1,7 +1,42 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 04:00** · publicado em **01/01/2027 04:01** (UTC-3)
+> Ultima resposta processada: **01/01/2027 04:01** · publicado em **01/01/2027 04:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 04:01 · sessao 571ba970e775 · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 8 | proximo: guardar com AVISO | onde: app/templates/core/_drawer_generico.html:77
+
+**Bloqueios**
+
+1. **Supervisores perde o foco na abertura.** A chamada imediata a `titulo.focus()` acontece antes de o observador liberar a gaveta. O retorno do GET corrige o foco, mas, se houver erro, essa correção não acontece. `app/templates/core/partials/_supervisores_script.html:584-586`, `app/templates/core/_drawer_generico.html:49-58,211-217`.
+2. **A foto pode esconder uma gravação pelo teclado.** Agora ela cobre Aprovar e Rejeitar, mas não retira esses botões do teclado. A pessoa pode chegar a eles com Shift+Tab e confirmar com Enter enquanto vê a foto. Reprodução no navegador [nao verificado]. `app/templates/core/_drawer_generico.html:77-90,213`, `app/templates/ponto/partials/painel_ausencia.html:29-46,262`.
+
+**Conferência**
+
+- **Censo:** quatro escritores abrem pelo `style.display = 'block'`. Todos acompanhados pelo observador. `app/templates/core/_drawer_generico.html:21`, `app/static/js/geo-colab-map.js:37`, `app/templates/chamados/fio_colaborador.html:314`, `app/templates/chamados/painel_gestao.html:533`.
+- Fechamento comum pelo X, fundo e Esc. Ambas as cascas incluem a moldura com o fundo. Não encontrei outra porta que altere sua visibilidade. `app/templates/core/_drawer_generico.html:3-7,96-117`, `app/templates/base.html:406`, `app/templates/base_app.html:154`.
+- **Ordem:** Ausência, Quem usa, Contas e Arquivados focam depois da promessa de abertura. Supervisores é a exceção imediata do bloqueio 1. `app/templates/core/_drawer_generico.html:27-49`, `app/templates/escala/tipos_lista.html:105-113`, `app/templates/core/config/contas_setores.html:151,220`, `app/templates/chamados/painel_gestao.html:357`.
+- Devolução externa de foco preservada em Ausência, Supervisores, Quem usa, Contas, Vincular, Central e Gestão da Folha. `app/templates/core/_drawer_generico.html:106`, `app/templates/core/partials/_supervisores_script.html:722-728`, `app/templates/escala/tipos_lista.html:122`, `app/templates/core/config/contas_setores.html:256`, `app/templates/colaboradores/vincular.html:148`, `app/templates/chamados/painel_gestao.html:361`, `app/templates/folha/gestao.html:58-61`.
+- **Moldura:** inicialização explícita; conteúdo vazio ou substituído continua sujeito ao `inert` do pai. HTML pronto passa pela promessa, depois da liberação. `app/templates/core/_drawer_generico.html:9,27-42,211-217`.
+- **Fundo:** a regra incide somente na gaveta. O teclado externo continua permitido, inclusive com o fundo escuro. Supervisores e Vincular mantêm suas guardas próprias. `app/templates/core/_drawer_generico.html:213`, `app/templates/core/partials/_supervisores_script.html:632-645`, `app/templates/colaboradores/vincular.html:111,141`.
+- **Foto:** fundo 10998, gaveta e foto 10999, foto inserida depois. Avisos 99999 e confirmação 100000 permanecem acima. `app/templates/core/_drawer_generico.html:3-4,77-85`, `app/templates/core/_dialogo.html:23,113`.
+- O mesmo componente serve a ausência aberta por outras telas. Esc fecha a foto primeiro, depois a gaveta, numa página recém-carregada. `app/templates/folha/_retrato_o_que_fazer.html:78`, `app/templates/core/_drawer_generico.html:110-117`.
+- **Testes:** teclas e mouse reais pelo DevTools, nas duas cascas. Conferem foco, zero POST e registros iguais no banco de teste. `app/core/tests/test_smoke_supervisao_campo.py:143-147`, `app/ponto/tests/test_smoke_gaveta_ausencia.py:43-69,165-178`.
+- Nenhum dos 24 defeitos plantados escapou, incluindo os cinco desta volta. Todas as `cura_*` ficaram verdes após a repetição indicada. `x_6_placar.txt:18-44`.
+- **Teto:** 8 adições de produto e 45 de teste, conforme o patch e o construtor. No limite. `x_4_construtor.md:40-41`. Conferência por Git [nao verificado]. [nao verificado]
+- **Proibido:** a volta não altera formulários, perguntas, migrations, código de produto de Ponto/Folha, motor ou configuração de imagem. Não apaga testes, acrescenta `noqa`, `type: ignore` ou importação dentro de função. `x_1_volta.patch`, `app/ponto/tests/test_smoke_gaveta_ausencia.py:2-18,132-178`. Quantidade histórica de voltas e atos em produção [nao verificado].
+
+**Fila (8)**
+
+1. Retorno de foco à linha externa quando a ausência abre de dentro da ficha, já aceito. `app/templates/core/_drawer_generico.html:16,106`.
+2. Navegadores da portaria e leitor de tela [nao verificado]. Sem suporte a `inert`, Tab ainda pode entrar. Sem `MutationObserver`, a moldura pode ficar presa após abrir. `app/templates/core/_drawer_generico.html:213-217`.
+3. Volta pelo histórico HTMX pode reinstalar ouvintes de Esc, permitindo fechar foto e gaveta no mesmo evento. Defeito anterior. Reprodução [nao verificado]. `app/static/js/htmx-1.9.10.min.js:1`, `app/templates/core/_drawer_generico.html:110-117`.
+4. Com confirmação e foto abertas, os dois ouvintes podem fechar ambas no mesmo Esc. Comportamento anterior. `app/templates/core/_dialogo.html:160-162`, `app/templates/core/_drawer_generico.html:110-117`.
+5. Prova real das duas portas diretas de mapa e do Google Maps sem simulador [nao verificado]. `app/ponto/tests/test_smoke_gaveta_ausencia.py:54-64`.
+6. O teste acrescenta botões vazios externos e verifica que Enter fica fora, sem identificar o alvo nem medir o intervalo após fechar. Os mutantes confirmam que a prova morde. `app/ponto/tests/test_smoke_gaveta_ausencia.py:44-52`, `x_6_placar.txt:37-41`.
+7. Execução do RED anterior à cura, em ordem cronológica [nao verificado].
+8. Intermitência de `cura_w3`: vermelho uma vez, verde isoladamente. Causa atribuída ao prazo do navegador no dado fornecido. `x_6_placar.txt:14,43-44`. [nao verificado]
 
 ## 01/01 04:00 · sessao 39219918d3cd · - · - · origem=Ronald (tmux)
 
@@ -1278,41 +1313,4 @@ A análise sintática dos seis arquivos Python modificados e `git diff --check` 
 
 Os itens (2), (3) e (4) do aval ficam para a próxima etapa (`app/docs/CORTES.md:4726`).
 
-## 01/01 01:40 · sessao 5a6fcbb619e0 · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: sessão executar RED-CERTO | onde: app/templates/core/partials/_painel_campo_dia.html:9
-
-**Entrega na cópia, sem commit.** [nao verificado]
-
-- **V-1.** Campo Dia usa a autoridade `_data_digitada.html` com `campoTrocarDia`. `app/templates/core/partials/_painel_campo_dia.html:9`.
-- **V-2.** O último pedido do placar passa a ser dono do recorte. `app/templates/chamados/painel_gestao.html:266`.
-- **V-3.** Histórico e Arquivados desmarcam reciprocamente sua origem. `app/templates/chamados/painel_gestao.html:365,371`.
-- **V-4.** A exceção do favicon exige erro 404 do recurso. `app/chamados/tests/test_smoke_central_abre_resolver.py:49-52`.
-- **V-5.** Smoke existente ampliado com calendário, teclado real, contagem de pedidos, foco e respostas invertidas. `app/chamados/tests/test_smoke_central_historico.py:45-84`.
-
-**Teto — `git diff --numstat HEAD`**
-
-| Categoria | Adições | Teto |
-|---|---:|---:|
-| Produto | 4 | 20 |
-| Teste | 30 | 30 | [nao verificado]
-
-Sintaxe Python e JavaScript do roteiro conferidas. Linhas acrescentadas aos testes dentro de 160 colunas. [nao verificado]
-
-**Cinco defeitos para plantar**
-
-Os quatro primeiros devem derrubar `CentralHistoricoTest.test_historico_mouse_enter_espaco`.
-
-| Mutante | Trecho literal | Troca | Falha esperada |
-|---|---|---|---|
-| M1 | `{% include "core/_data_digitada.html" with acao="window.campoTrocarDia(this)" %}` | `onchange="if(this.value)window.campoTrocarDia(this)"` | Pedido durante a digitação, linha 57 |
-| M2 | `var recortePedido = recortePlacar = {chave: recortePlacar.chave};` | `var recortePedido = recortePlacar;` | Resposta velha vence, linha 76 |
-| M3 | `document.getElementById('pilula-arquivado').setAttribute('aria-pressed', 'false');` | Apagar na linha 371 | Duas origens ativas, linha 69 |
-| M4 | `historicoEquipe = false;` | Apagar na linha 365 | Foco indevido no quadro, linha 71 |
-| M5 | `return [e for e in erros if not re.fullmatch(` e sua expressão | `return [e for e in erros if 'favicon.ico' not in e]` | `test_abre_com_filtros_da_tela_mesmo_sem_resposta`, linha 52 |
-
-**Sem prova:** execução do RED, dos cinco mutantes, da suíte, dos testes guardados da Gestão de campo e do placar. Saída do campo com uma data alterada no detalhe também permanece sem prova específica. [nao verificado] [nao verificado]
-
-LEI-AKITA: origem=app/templates/core/partials/_painel_campo_dia.html:9, testemunha=app/templates/core/_data_digitada.html:1-7, RED=app/chamados/tests/test_smoke_central_historico.py:57, quem-mais-le=Central e Gestão de campo, juizes novos=0, padrao=Single Source of Truth.
-
-_2762 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2763 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
