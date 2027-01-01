@@ -33192,3 +33192,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 16:34 colhido O280 triagem_j1/r.rc (16:32 rc=0): os quatro pontos são reais e há mais quatro da mesma família; conserto proposto de 15 linhas e 35 de teste; ensaio em prova antes do AVISO, para o número sair certo
 - 16:35 colhido ENTRADA-LOTE46-0101 r.rc (16:34 rc=0): dezoito linhas com destino no BACKLOG, nenhuma obra nova
 - 16:38 colhido PILULA-UMA-MEDIDA construtor_config1/r.rc (16:34 rc=0): a capa de Configurações está construída, 18 linhas de produto de 40 e 50 de teste de 50; commit em refs/rescaldo/config1 e prova com oito defeitos em r_config1
+- 16:42 RETOMA-VAGA e COLHE-AUTO recebidos: construtor do chamado aberto vivo no Codex desde 16:26, lote 47 no Codex, capa de Configurações em prova; comboio c75 na suíte
+- 16:42 colhido CENTRAL-DE-ACAO-LISTA-F5 c75/rodada_k/elos/r.rc (16:38 rc=0): os quatro elos montam limpos; suíte inteira corre na pista3 desde 16:21, bateria e pouso largados atrás dela
+- 16:43 colhido O280 r_j2a/r.rc (16:42 rc=0): o ensaio dos oito pontos passa em 114 testes, com 14 linhas de produto e 28 de teste; dezoito defeitos plantados em r_j2 e r_j2b
+- 16:45 colhido ENTRADA-LOTE47-0101 r.rc (16:44 rc=0): dezoito linhas com destino no BACKLOG; uma só é construção, ferramenta de diagrama, segura pela moratória de 13/12
+- 16:45 DESPACHO ENTRADA-LOTE48-0101: dezoito linhas do BACKLOG -> Codex
