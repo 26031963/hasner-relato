@@ -32889,3 +32889,15 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 11:43 DESPACHO AEJ-GERADOR: conferência do aval e o contrato de construção do livro -> Codex leitura; construção -> Codex construtor; leitura final -> opus
 - 11:43 colhido HAIKU-OPERADOR-FAZ construtor_p9/r.rc (11:10 rc=0): as cinco proteções, 59 de 60 e 77 de 80
 - 11:43 colhido ESMERIL-DA-FABRICA verif_receita/r.rc (11:39 rc=0): dois pontos, pasta com espaço e duas chamadas na mesma pasta; a única volta está escrita em construtor_receita2 e espera a vez, atrás do livro
+- 11:46 colhido O280 construtor_f9c/r.rc (11:41 rc=0): a segunda volta da hora extra da semana, 9 de 12 e 18 de 18; a peça inteira ficou em 167 de produto e 142 de teste, dentro dos 15% que o aval deixa
+- 11:46 colhido O280 r_f9b/r.rc (11:24 rc=0): prova anterior, superada pela r_f9d
+- 11:46 colhido ESMERIL-DA-FABRICA r_receita/r.rc (11:31 rc=0): 12 de 12 defeitos pegos
+- 11:46 colhido PILULA-UMA-MEDIDA r_ficha1b/r.rc (11:23 rc=1): um defeito escapava, a coluna do calendário espremida; o teste passou a cobrar a largura, e a prova nova é r_ficha2
+- 11:46 superado PILULA-UMA-MEDIDA verif_ficha1/r.rc (11:23 rc=2): a leitura espera a r_ficha2
+- 11:46 superado PILULA-UMA-MEDIDA r_postos2/r.rc (11:28 rc=0): a tela ganhou uma rolagem só, prova nova r_postos3
+- 11:46 colhido PILULA-UMA-MEDIDA bloco2/r.rc (11:17 rc=0): doze fotos de Postos e da ficha; a da ficha mostrou os botões colados nos números no celular, e ganhou 8 pixels
+- 11:46 DESPACHO O280: releitura da fatia 9 (verif_f9c) e o defeito m6 da fatia 10 (r_f10i_m6) -> Codex; AEJ-GERADOR: dossiê de construção do livro (dossie_3) -> Codex leitura
+- 11:47 colhido LIVRO-DA-MARCACAO-PARTE-1-0101-1150 r.rc (11:46 rc=0): conferência verde, divergências 0; os sete itens seguem
+- 11:47 colhido O280 dinheiro_sombra/f8m/r.rc (11:45 rc=0): 4 de 4 competências iguais, antes e depois; a fatia 8 fica no comboio c73
+- 11:47 DESPACHO AEJ-GERADOR: contrato das partes 2 e 3, só em papel (contrato_23) -> Codex leitura
+- 11:47 colhido CENTRAL-DE-ACAO-LISTA-F5 c73/rodada_f/suite/r.rc (11:46 rc=0): suíte inteira verde na árvore de cima do comboio, com os quatro elos; segue a bateria de selos

@@ -1,7 +1,30 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 11:47** · publicado em **01/01/2027 11:47** (UTC-3)
+> Ultima resposta processada: **01/01/2027 11:48** · publicado em **01/01/2027 11:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 11:48 · sessao 9a2174be0484 · - · - · origem=Ronald (tmux)
+
+Q5 — O gatilho existente de `BEFORE UPDATE OR DELETE` está em `app/colaboradores/migrations/0061_contas_e_setores.py:100-119,286`. Para o livro, a recusa deve ser incondicional. O comportamento do TRUNCATE da suíte permanece [não verificado].
+
+Guardar `colaborador_id` e `empresa_id` escalares preserva a identidade histórica sem acrescentar bloqueios de exclusão. Já existem proteções em `app/ponto/models.py:27` e `app/colaboradores/models.py:573,679`. A troca de empresa ocorre em `app/colaboradores/views.py:1586,1611-1622`. A tabela pertence ao app `ponto`, migrado por tenant (`app/config/settings/saas.py:34-53,83-95`).
+
+A sombra completa restaura todas as tabelas (`bin/sombra.sh:349-362`). O incremental substitui quatro tabelas, usando DELETE (`bin/sombra_incremental.sh:32-68`). O livro deve acompanhar somente a sombra completa nesta fatia. Esvaziá-lo prejudicaria a prova de completude (`bin/sombra.sh:434-451`).
+
+O timestamp cru pode conter texto pessoal arbitrário. A máscara atual realiza UPDATE (`bin/sombra_mascara_pessoal.py:17-58`), incompatível com o gatilho. Proponho reconstrução sanitizada exclusivamente na sombra, preservando a quantidade de linhas [não verificado]. A política publicada prevê cinco anos de guarda para registros de jornada (`app/templates/core/exclusao_dados.html:51-62`).
+
+Q8 — Adequações:
+
+- Inventário de dados pessoais e classificação dos campos em `bin/sombra_regras_pessoais.py:193-198`. O selo consulta esse inventário em `bin/sombra_selo_pessoal.py:24-36`.
+- Novo contador nas fixtures e dublês de `app/core/tests/test_fio_mudo_placar.py:81-150`. Asserir esperado apenas para a primeira contagem.
+- Comparações integrais de censo e esperado em `app/chamados/tests/test_o261_vigia_fio.py:950-995`.
+- Declarar modelo e escritor único em `app/core/portas.py:40-42,108-115`, reforçando `app/ponto/tests/test_chokepoint_batida_gate.py:27-45,72-74`.
+- Regenerar mapas pelo gerador (`app/core/tests/test_selo_diagrama_do_codigo.py:44-60`). Atualizar CLASSIFICAR somente se o resultado mudar (`app/core/tests/test_medida_turno_do_par.py:646-648`).
+- O teste de migração com alvo fixo está em `app/colaboradores/tests/test_uniformes_pessoa.py:273-285`. A influência da migration nova depende das dependências declaradas [não verificado].
+- A atomicidade existente fiscaliza `select_for_update` (`bin/atomicidade_da_porta.py:58-76`). O custo do livro exige medição própria nos POSTs. O teto de `registrar_batida` é medido diretamente (`app/ponto/tests/test_selo_chokepoint_escrita.py:110-111,344-355`).
+- Contrato geral de índices de banco não localizado [não verificado]. O índice parcial novo deverá ter teste de unicidade concorrente. [nao verificado]
+
+Estimativa parcial de produto de 69–87 linhas, incluindo modelo, migration, mapa de escritores e sombra. Testes de banco, concorrência e vigia somariam 80–120 linhas [não verificado]. [nao verificado]
 
 ## 01/01 11:47 · sessao 6695bfafd68c · - · - · origem=Ronald (tmux)
 
@@ -1014,12 +1037,4 @@ RESUMO: achado | proximo: nenhuma, medir as classes restantes | onde: CLAUDE.md:
 
 **Nenhuma obra independente abre.** O280 recebe as pendências compatíveis com suas fatias mediante medida e autorização vigente. As fatias 11 e 12 ainda esperam a palavra do Ronald. app/docs/BACKLOG.md:1785; CLAUDE.md:272.
 
-## 01/01 10:42 · sessao 0602e89049af · - · - · origem=Ronald (tmux)
-
-O229: itens 1–4, 6 e 9 para lista ao DP. Itens 5 e 8 fecham por dano não comprovado. Item 7 já atende à L-097 (`app/docs/LEIS.md:117`). As medidas de dezembro e janeiro permanecem [nao verificado].
-
-O281: itens 1, 3 e 4 já atendidos pelo código. Item 2 deve integrar a bateria da O280, condicionado à medição, conforme `app/docs/CORTES.md:4594-4595`.
-
-Sondas, referências e campos dos modelos encaminhados ao agente principal.
-
-_2901 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2902 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
