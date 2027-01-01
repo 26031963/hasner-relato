@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 31/12/2026 23:22:00.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (14.5 MB). Acoes na janela: **437**.
+**Medido em 31/12/2026 23:27:29.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (14.5 MB). Acoes na janela: **439**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 23:27:18 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +% ...` |
+| 23:22:09 | Bash |  | `cd /home/ronald/saas-hasner; git rev-parse -q --verify MERGE_HEAD && exit 8; python3 - <<'Y' R='app/docs/RELATO.md'; s=open(R,encoding='utf-8').read(); l,resto=s.split('\n',1); assert l.startswith('PAREI: ! CLEAR \| espera Ronald -- (23:2') open(R,'w',encoding='utf-8').write('AVISO: CLEAR devido desde 23:13\n'+resto) Y head -2 app/docs/RELATO.md \| cut -c1-120 M=$(mktemp); touch -d @$(( $(date +%s ...` |
 | 23:21:48 | Bash |  | `cd /home/ronald/saas-hasner; git rev-parse -q --verify MERGE_HEAD && exit 8; python3 - <<'Y' import time R='app/docs/RELATO.md'; s=open(R,encoding='utf-8').read(); h=time.strftime('%H:%M') t=f'''PAREI: ! CLEAR \| espera Ronald -- ({h} 31/12) PRONTO PARA CLEAR: nenhum agente nesta sessão; tudo o que roda está destacado, com rc em arquivo, e o próximo passo está no PROXIMO.md de cada obra. Comboio c ...` |
 | 23:21:40 | Bash |  | `cd /home/ronald/saas-hasner; grep -hE "^ [0-9]+ [1-5]" logs/O280/alcance_f8e/saida{10,11,12,1}.txt \| cut -c1-110; printf 'colhido O280 alcance_f8e/r.rc (%s rc=0): alcance dos seis pontos da fatia 8 medido em produção, só leitura, nas quatro competências; já anexado ao pedido do laço (laco_f8), que decide volta 3, reduzir ou guardar\n' "$(date -r logs/O280/alcance_f8e/r.rc +%H:%M)" \| python3 logs ...` |
 | 23:21:33 | Bash |  | `cd /home/ronald/saas-hasner; grep -hE "^ [0-9]+ [1-5]" logs/O280/alcance_f8e/saida{10,11,12,1}.txt \| cut -c1-110; printf 'colhido O280 alcance_f8e/r.rc (%s rc=0): alcance dos seis pontos da fatia 8 medido em produção, só leitura, nas quatro competências; já anexado ao pedido do laço (laco_f8), que decide volta 3, reduzir ou guardar\n' "$(date -r logs/O280/alcance_f8e/r.rc +%H:%M)" \| python3 logs ...` |
