@@ -1,7 +1,18 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 14:07** · publicado em **01/01/2027 14:07** (UTC-3)
+> Ultima resposta processada: **01/01/2027 14:08** · publicado em **01/01/2027 14:08** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 14:08 · sessao bd9dc49d2446 · - · - · origem=Ronald (tmux)
+
+- **1324 — JA FAZ.** Avisos e Chamados têm contagens separadas, vindas da projeção única. Corte posterior em `app/docs/CORTES.md:2049-2055,2426`, código `app/core/views.py:257-260`, `app/templates/core/dashboard_colaborador_v2.html:76-82`.
+- **1325 — JA FAZ na web.** Cabeçalho apresenta o plantão, texto apresenta a saída civil, lida do marco. `app/chamados/models.py:3702-3710`, `app/chamados/juizes.py:1102-1115`, `app/templates/chamados/partials/_formulario_pergunta.html:13-23`. API antiga envia somente o texto da saída (`app/api/views.py:2521-2538`), desenho nativo [nao verificado].
+- **1330 — achado.** Contador da confirmação de ciência usa todos os colaboradores exibidos, inclusive os totalmente decididos. Dois colaboradores, somente um pendente, resulta em “1 dia, 2 colaboradores”, embora o ato alcance somente um. `app/ponto/services/gestao_he.py:388-405,461-463`, `app/templates/ponto/gestao_he.html:83,347`. Impacto atual [nao medido]. Autorizar período de uma pessoa já foi permitido pela O214 (`app/docs/BACKLOG.md:1345`). A pergunta sobre autorizar apenas uma ponta permanece [nao verificado].
+- **O21 — JA FAZ no dado.** A grade ainda usa cor própria no chip de ausência, em vez da cor do veredito publicado. `app/templates/colaboradores/partials/_calendario_grade.html:110-111`. Saldo de aparência, com cruzamento da PILULA-UMA-MEDIDA. `app/docs/CORTES.md:5018-5039,5113-5130`.
+- **O25 — JA FAZ.** Primeira batida deixou de determinar o piso. `app/ponto/services/espelho.py:20-49,1329-1335`. Drawer atual começa pelo vínculo. `app/colaboradores/services/drawer.py:134-143`.
+- **O26 — JA FAZ.** Wizard de 12x36 aceita horário por dia, autoridade congela os marcos na célula. `app/templates/escala/wizard_tipo_escala.html:268-310`, `app/escala/models.py:394-410`, `app/ponto/management/commands/gerar_celulas.py:73-111`. Teste de domingo 08–14 e segunda 07–19 em `app/escala/tests/test_w12x36_hpd.py:24-58`.
+
+Sondas e detalhes enviados ao agente principal. Nenhuma consulta de produção executada.
 
 ## 01/01 14:07 · sessao 9d2df910f3cb · - · - · origem=Ronald (tmux)
 
@@ -662,10 +673,4 @@ Leitura concluída e consolidada com o agente principal. Os itens 827, 830, 842 
 
 Nenhum arquivo foi escrito e nenhuma sonda foi executada.
 
-## 01/01 13:38 · sessao 8197af8b5702 · - · - · origem=Ronald (tmux)
-
-791 fechada por substituição. 792 permanece como lista ao DP e casos na bateria V3, com cura do motor v2 dependente de `!` e DIFF (BACKLOG.md:2585, CORTES.md:922).
-
-825 tem itens já curados (1, 2, 4), resíduos comprovados no código (3, 8, 9) e dívida da atribuição do dia repartida entre O280 e espera da palavra de Ronald (BACKLOG.md:1951, CORTES.md:3749). Sondas, exemplos e evidências enviados ao consolidante. Nenhuma foi executada.
-
-_2951 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2952 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
