@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 19:25** · publicado em **01/01/2027 19:25** (UTC-3)
+> Ultima resposta processada: **01/01/2027 19:27** · publicado em **01/01/2027 19:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 19:27 · sessao ce3a08560faf · - · - · origem=Ronald (tmux)
+
+As seis linhas da PORTA não justificam obra independente agora.
+
+- **2564 — ESPERA PALAVRA.** Foto continua válida após alteração no mesmo dia. O dado de 19/12 demonstra 8 colaboradores e 185 dias tocados, sem medir dinheiro. Autoriza invalidar a foto após alteração posterior? `app/folha/porta_export.py:1377-1417`, `app/docs/CORTES.md:954`.
+- **2566 — JA FAZ** para competência anterior, retorno da tela e retenção individual por HE. **ESPERA PALAVRA** para restringir a conferência à empresa emitente e reter divergência real por pessoa. `app/docs/CORTES.md:1305-1308,1526-1529,3768`.
+- **2575 — FECHAR** duplicação textual, tratamento residual de exceções e rótulos sem dano medido. **JA FAZ** prazo compartilhado e botão correspondente. Corrida existente permanece **FATIA DE DIA**. `app/folha/porta_export.py:879-880,931,940-943,1391-1417`.
+- **2576 — FECHAR.** Falta isolamento por registro, mas o anexo registra caso inalcançável. `app/folha/porta_export.py:1351-1363`.
+- **2577 — FECHAR.** Dois criadores ainda existem, protegidos por unicidade e releitura da linha concorrente. `app/folha/porta_export.py:1117-1125,1167-1204`, `app/inteligencia/models.py:103-106`.
+- **2578 — FECHAR.** Relógio ainda repetido em partes do pedido. A identidade da tentativa preserva o dia nas transições principais. Dano em produção não demonstrado. `app/folha/porta_export.py:1077-1078,1113-1125,1285`. 
+
+Sondas, exemplos e referências detalhadas enviados ao agente principal. Nenhum arquivo gravado.
 
 ## 01/01 19:25 · sessao 59972ceb248f · ENTRADA-LOTE59-0101 · leitura · origem=Code
 
@@ -737,14 +750,4 @@ Para todas as sondas, repetir `(m,y)` em `[(12,2026),(1,2027)]`, com `i,f=janela
 
 Sondas por competência, referências aos campos e juízes reais, medidas históricas e interseções com obras guardadas foram encaminhadas ao agente principal. Nenhuma execução de produção, teste ou escrita foi realizada. [nao verificado]
 
-## 01/01 18:46 · sessao d0713a2f11d9 · - · - · origem=Ronald (tmux)
-
-- **2381 — JA FAZ.** A dobra de feriado com escala incerta já é paga conforme o ciclo. Testes LIMBO/A2/A8 com 4h em 02/11, 07h–11h. A medida antiga foi 75 dias, 42 pessoas e 533,95h. `app/ponto/calculador/regras.py:390-396`, `app/ponto/tests/test_feriado_um_juiz_porta.py:99-124`, `app/docs/BACKLOG.md:2381-2382`.
-- **2383 — JA FAZ.** Pousada. Feriado elegível sem recusa sai do bloqueio, folga comum continua pendente. 9 pessoas, +62,40h em 10/2026, frota posterior [nao verificado]. `app/ponto/motor_calculo_v2.py:1680-1758`, `app/docs/LEIS.md:117`.
-- **2384 — JA FAZ.** O teste atual exige 0 HE100-feriado para 01/11 18h–22h e 02/11 03h–07h, com duas pendências de 240min. Execução atual [nao verificado]. `app/ponto/tests/test_feriado_um_juiz_porta.py:1215-1264`, `app/docs/PROMPTS.md:3579`.
-- **2404 K1 — ESPERA PALAVRA.** Continua com expectedFailure, 470min de HE100 contra 440min mais 30min de intra. A apuração do turno partido ignora `periodos_ft`. Teto novo [nao verificado]. Ronald autoriza uma volta no v2 exclusivamente para a intrajornada da folga-feriado no partido? `app/ponto/tests/test_feriado_um_juiz_porta.py:386-400`, `app/ponto/motor_calculo_v2.py:3432-3476`, `app/docs/CORTES.md:3701`. Item G já faz pelo pouso da 2383.
-- **2407 — LISTA AO DP.** Domingo 01/11/2026, 08h–12h, RED antigo retornou 0 contra 240min. Fallback ainda existe, com cura posterior condicionada à próxima batida. Comp11 3 pessoas/dias, comp12 1/1. `app/docs/FILA.md:19`, `app/ponto/turnos.py:1232-1241`, `:1417-1435`, `:1105-1188`, `app/docs/BACKLOG.md:2407`.
-
-Consultas e detalhes encaminhados ao agente principal.
-
-_3120 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3121 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
