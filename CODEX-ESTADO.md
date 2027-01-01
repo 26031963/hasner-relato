@@ -1,7 +1,44 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 01:22** · publicado em **01/01/2027 01:23** (UTC-3)
+> Ultima resposta processada: **01/01/2027 01:26** · publicado em **01/01/2027 01:26** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 01:26 · sessao 12c1c9e6b7da · CENTRAL-DE-ACAO-LISTA-F5 · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 7 | proximo: corrigir o foco e o controle da origem da gaveta | onde: app/templates/chamados/painel_gestao.html:368
+
+**Bloqueios**
+
+1. **Foco durante a navegação.** Toda troca destrói o campo ativo e, quando termina, foca o botão de fechar. Na data do detalhe, uma mudança durante a digitação pode interromper a edição. Se uma troca interna falhar, o foco fica sem recuperação. `app/templates/core/_drawer_generico.html:24-52`, `app/templates/core/partials/_painel_campo_dia.html:9`, `app/templates/chamados/painel_gestao.html:371-375`.
+2. **Origem da gaveta.** Abrir Arquivados e depois Histórico deixa `aria-pressed` ativo. Ao fechar, Arquivados rouba o foco devolvido ao quadro. Se outra gaveta falhar ao carregar, `historicoEquipe` também permanece indevidamente ativo. `app/templates/chamados/painel_gestao.html:365-381`.
+
+**Conferência**
+
+- Quadro correto. Mesma rota, título e largura solicitada de 760px, resultando em 1100px nas duas resoluções. O servidor determina o dia no clique. `app/templates/chamados/painel_gestao.html:371`, `app/core/views_painel_campo.py:27-63`, `app/templates/core/_drawer_generico.html:21`.
+- Dois cliques seguidos são protegidos pelo número de abertura da gaveta, que descarta respostas anteriores. `app/templates/core/_drawer_generico.html:14-52`.
+- Espaço impede a rolagem. `#drawer-geral button` encontra primeiro o botão de fechar. `app/templates/chamados/painel_gestao.html:140`, `app/templates/core/_drawer_generico.html:5-9`.
+- A busca só troca o conteúdo ao submeter. A data da lista possui proteção durante a digitação. O detalhe carece dessa proteção. `app/templates/core/partials/_painel_campo_historico.html:3-12`, `app/templates/core/_data_digitada.html:1-7`, `app/templates/core/partials/_painel_campo_dia.html:9`.
+- Direito correto, inclusive nas rotas do detalhe e PDF. Sem direito, os seis números permanecem, sem clique, Tab ou seta. `app/chamados/views.py:895`, `app/core/views_painel_campo.py:94,183,198`, `app/templates/chamados/painel_gestao.html:139-150`.
+- Aceite correto. Gravado completo é reaproveitado, incluindo seis zeros. Gravado incompleto chama `placar_aceite` uma vez. `app/chamados/services/painel.py:202-206,260-263,316`.
+- Supervisor escolhido invalida o gravado. A dica mostra o aceite geral da empresa escolhida, conforme o aval. Sem empresa, mostra o geral. `app/chamados/services/painel.py:261,316`, `app/chamados/services/verbos.py:287-307`.
+- Troca HTMX da lista não calcula aceite. Mudança efetiva de recorte dispara uma atualização separada do placar. `app/chamados/services/painel.py:316`, `app/templates/chamados/painel_gestao.html:310-316`.
+- O ETag permanece independente do aceite e da data do gravado. Pode devolver 304 dentro do mesmo intervalo de 120 segundos. O próximo intervalo renova o ETag, conforme a regra existente. `app/chamados/views.py:998-1029`, `app/chamados/services/painel.py:51-95`.
+- Nenhuma colisão atual das duas constantes foi localizada. Uma segunda inclusão na mesma página causaria redeclaração. As páginas completas incluem o partial uma vez, na ordem correta. A resposta parcial não inclui os controladores. `app/templates/core/partials/_campo_trocar_dia.html:2-3`, `app/templates/core/painel_campo.html:21-22`, `app/templates/chamados/painel_gestao.html:648`, `app/core/views_painel_campo.py:103-107`.
+- Raio-X retirado da Central. A lente antiga permanece para a limpeza prevista. O da Folha conserva sua abertura. `app/templates/chamados/partials/_acoes_filtro.html:47-53`, `app/chamados/urls.py:28`, `app/templates/folha/_retrato_barra.html:73-76`.
+- Resolver conforme o aval em cores, contorno, desenho, tamanho do ícone, rótulo e função. O teste também compara a altura com Resumo. `app/templates/chamados/partials/_acoes_filtro.html:48-52`, `app/templates/includes/icons.html:86-89`, `app/templates/chamados/painel_gestao.html:27,593-611`, `app/chamados/tests/test_smoke_central_historico.py:30-32`.
+- Os **11 defeitos plantados** caíram nos testes certos. M1–M6 e M10 após o acerto, M7–M9 e M11 nas provas anteriores independentes. `x_6_placar.txt:4-10`, `x_7_placar_antes_do_acerto.txt:30-34` (anexos). [nao verificado]
+- Gestão de campo verde nas provas fornecidas. `x_7_placar_antes_do_acerto.txt:17-20` (anexo). [nao verificado]
+- Teto no limite: **50/50 produto e 100/100 teste**, descontadas as duas linhas movidas, pelo patch fornecido. `x_2_construtor.md:20-28` (anexo). HEAD Git [nao verificado]. [nao verificado]
+
+**Fila — 7**
+
+1. Acertar o registro da retirada e as letras (c) e (d), ainda descrevendo trabalho futuro. `app/docs/BACKLOG.md:3096`.
+2. Testar aceite com supervisor isolado e combinado com empresa. `app/chamados/tests/test_central_filtro.py:169-187`.
+3. Empresa com lixo alfabético é tolerada. O caso `²` revela uma fragilidade preexistente de `isdigit()` seguido de `int()`. `app/chamados/services/painel.py:128-129,206`.
+4. Testar mudança do gravado dentro do mesmo intervalo do ETag. `app/chamados/views.py:998-1029`.
+5. Provar foto de antes e depois, hover e altura comparada com a peça anterior. [nao verificado]
+6. O teste confirma endereço e tipo PDF. Download efetivo pelo navegador [nao verificado]. `app/chamados/tests/test_smoke_central_historico.py:51-52`.
+7. Execução do RED antes da construção [nao verificado].
 
 ## 01/01 01:22 · sessao 0d7b227ab89d · O280 · construtor · origem=Code
 
@@ -1261,48 +1298,4 @@ RESUMO: verde | proximo: Code conferir RED e mutantes | onde: app/chamados/tests
 
 Resultado no Chromium e na suíte: [nao verificado]. [nao verificado]
 
-## 31/12 23:54 · sessao 2284e415c806 · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code certificar RED e mutantes | onde: app/colaboradores/tests/test_lista_no_modelo.py:31
-
-**Cura entregue na cópia.**
-
-- **C-1:** restauradas as medidas anteriores abaixo de 769px. `app/templates/colaboradores/lista.html:18-23`
-- **C-2:** proteção e letra de 11px preservadas no desktop. `app/templates/colaboradores/lista.html:24-28`
-- **C-3:** borda zerada e margens restauradas. `app/templates/colaboradores/lista.html:19-21`
-- **C-4:** prova das três marcas e do nome curto a 480, 600 e 768px. `app/colaboradores/tests/test_lista_no_modelo.py:31-35,67,76`
-- **C-5:** diff restrito aos dois arquivos autorizados. `app/templates/colaboradores/lista.html:18` e `app/colaboradores/tests/test_lista_no_modelo.py:31`
-
-### Teto
-
-| Arquivo | Adições | Remoções |
-|---|---:|---:|
-| Produto | 6 | 0 |
-| Teste | 7 | 7 | [nao verificado]
-
-Produto **6/8**. Teste **87/87 linhas**. `git diff --numstat` conferido. [nao verificado]
-
-### Conta da largura a 480px
-
-T representa a largura do texto na fonte e no peso indicados. Valores incluem padding e margem esquerda.
-
-| Marca | Antes da volta 1 | BASE atual | Após a cura |
-|---|---|---|---|
-| senha | T₉ + 12px | T₁₁ seminegrito + 16px | T₉ + 12px |
-| rev | T₉ + 10px | T₁₁ seminegrito + 16px | T₉ + 10px |
-| A definir | T₁₁ + 12px | T₁₁ seminegrito + 16px | T₁₁ + 12px |
-
-`app/templates/colaboradores/lista.html:19-22`, `app/static/css/hasner-ponto.css:498-506` e anexo `x_2_volta1.patch`. Larguras efetivas no navegador [nao verificado].
-
-### Dois defeitos para plantar
-
-| Trecho literal | Troca |
-|---|---|
-| `font-size:9px` | `font-size:11px` |
-| `border:0` | `border:1px solid transparent` |
-
-Ambos em `app/templates/colaboradores/lista.html:19`. A falha esperada é `senha medida`, pela prova em `app/colaboradores/tests/test_lista_no_modelo.py:34`.
-
-Sintaxe Python e `git diff --check` conferidos. RED, mutantes e execução no navegador [nao verificado].
-
-_2738 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2739 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
