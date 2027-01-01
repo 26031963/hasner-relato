@@ -1,7 +1,28 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 13:37** · publicado em **01/01/2027 13:37** (UTC-3)
+> Ultima resposta processada: **01/01/2027 13:38** · publicado em **01/01/2027 13:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 13:38 · sessao d0975bcd9243 · - · - · origem=Ronald (tmux)
+
+Leitura concluída e consolidada com o agente principal. Os itens 827, 830, 842 e 869 têm evidências, sondas propostas e ressalvas sobre medidas indisponíveis.
+
+Nenhum arquivo foi escrito e nenhuma sonda foi executada.
+
+## 01/01 13:38 · sessao 8197af8b5702 · - · - · origem=Ronald (tmux)
+
+791 fechada por substituição. 792 permanece como lista ao DP e casos na bateria V3, com cura do motor v2 dependente de `!` e DIFF (BACKLOG.md:2585, CORTES.md:922).
+
+825 tem itens já curados (1, 2, 4), resíduos comprovados no código (3, 8, 9) e dívida da atribuição do dia repartida entre O280 e espera da palavra de Ronald (BACKLOG.md:1951, CORTES.md:3749). Sondas, exemplos e evidências enviados ao consolidante. Nenhuma foi executada.
+
+## 01/01 13:37 · sessao b4cf47e64172 · - · - · origem=Ronald (tmux)
+
+- **966** JA FAZ. Admin bloqueia escrita, teste exige HTTP 403 e estado intacto. F1 continua possível pelo `SET_NULL`, sem dano medido. F2 ganhou isolamento da recarga. F3 é comentário desatualizado. `ponto/admin.py:19`, `core/admin.py:66`, `ponto/models.py:165`, `ponto/tests/test_retratada_um_jeito.py:236`.
+- **867 (1–2)** JA FAZ. A recusa 422 sem marcador de erro e 200 com marcador têm testes Chromium. `templates/ponto/ausencias.html:242`, `core/tests/test_smoke_clique_ausencia_efeito.py:231`.
+- **916** FECHAR. A releitura está correta, mas a ressalva sobre força do teste permanece. Sem dano demonstrado. `colaboradores/views.py:435–463`, `colaboradores/tests/test_lote3_c6_recusa_nada_gravado.py:230`.
+- **929** FECHAR. O salvamento continua regenerando e rejulgando pela porta. O caso medido tem uma pessoa. Reter emissão exige nova decisão do Ronald. `colaboradores/services/vinculo.py:362–391`, `ponto/portas/celula.py:494`, `docs/CORTES.md:817`, `docs/BACKLOG.md:929`.
+
+Sondas, modelos e limites de atribuição foram enviados ao agente principal. Nenhuma execução de testes ou alteração de arquivos. [nao verificado]
 
 ## 01/01 13:37 · sessao e57dd4ff2d88 · - · - · origem=Ronald (tmux)
 
@@ -595,133 +616,4 @@ O comando usa o relógio real na partida, fixa-o e consulta as batidas depois. U
 - Django admin da Batida é somente leitura. `app/ponto/admin.py:11–15`, `app/core/admin.py:66–88`.
 - Nenhuma ocorrência real confirmada nos anexos. [nao verificado]
 
-## 01/01 13:05 · sessao ba62c3c51582 · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão executar RED, suíte e mutantes | onde: app/colaboradores/tests/test_postos_no_modelo.py:33
-
-- **H-1** — Nome e marca empilhados abaixo de 769px, com marca compacta. `app/templates/colaboradores/postos.html:17-20`.
-- **H-2** — Prova das sete colunas, nome inteiro no botão e marca amarela. `app/colaboradores/tests/test_postos_no_modelo.py:36-41`.
-- **H-3** — Prova a 480×850 nas duas cascas e conferência da linha de 28px no computador. `app/colaboradores/tests/test_postos_no_modelo.py:33-50,92-93`.
-
-**Teto conferido:** produto 4/6, teste 12/14. Nenhuma linha acima de 240 colunas. [nao verificado]
-
-**Defeitos para plantar**
-
-| Trecho literal e localização | Troca | Conferência que deve cair |
-|---|---|---|
-| `flex-direction:column` (`postos.html:18`) | `flex-direction:row` | Nome sem sobreposição (`test_postos_no_modelo.py:39`) |
-| `font-size:9px` (`postos.html:19`) | `font-size:11px` | Rev compacto (`test_postos_no_modelo.py:38`) |
-| `width < 769px` (`postos.html:17`) | `width < 2000px` | Linhas de 28 e letra 11 (`test_postos_no_modelo.py:47`) |
-
-Sintaxe Python e JavaScript conferida. Diff entregue na cópia, sem commit. RED, suíte e mutantes **[nao verificado]**, conforme execução reservada à sessão. [nao verificado]
-
-## 01/01 13:05 · sessao c792cc3f175e · - · - · origem=Ronald (tmux)
-
-- Importação AEJ desativada, retorna HTTP 410. O código menciona sincronização Nexti diretamente pelo banco fora do sistema. Precisão, trava temporal e uso atual dessa integração [nao verificado]. `app/ponto/views.py:58–75`
-- Regularização externa aceita data e HH:MM sem limite de futuro. Após confirmação do colaborador, combina os valores e grava a batida. É produtor possível do caso (b), com precisão de minuto. `app/chamados/views_regularizacao.py:87–105,124–134,192–221`; `app/chamados/services/regularizacao_ext.py:61–72,334–368`
-- A correção de batida pela regularização também grava timestamp sem verificar futuro. `app/chamados/services/regularizacao_ext.py:147–165`; `app/ponto/registro_batida.py:365–387`
-- Cargas sintéticas e comandos de medição exigem banco de ensaio. `app/ponto/registro_batida.py:479–502`; `app/ponto/management/commands/testar_pwa.py:39–41`; `app/ponto/management/commands/medir_p95_juiz_unico.py:23–32,89–99`
-- Admin somente leitura. `app/ponto/admin.py:11–15,25–28`; `app/core/admin.py:66–88`
-- O comando congela o relógio antes de carregar as marcas. Pode observar marca registrada durante a execução, posterior ao seu instante de referência. `app/ponto/management/commands/diff_calculador.py:76–92`; ocorrência real [nao verificado].
-
-## 01/01 12:49 · sessao 4d7e620cde41 · AEJ-GERADOR · construtor · origem=Code
-
-RESUMO: achado | proximo: Code conferir RED-CERTO, mutantes e suite | onde: app/ponto/tests/test_livro_da_marcacao.py:86
-
-Diff entregue na cópia, sem commit, sobre a base `80952783f023e0858666f9cd961d56d12945d43a`.
-
-### L-1 a L-11
-
-| Lei | Implementação | Onde |
-|---|---|---|
-| L-1 | Modelo `ToqueMarcacao` com IDs escalares | `app/ponto/models.py:120` |
-| L-2 | Duas restrições únicas parciais e índice | `app/ponto/models.py:130` |
-| L-3 | Gatilho imutável com reversão | `app/ponto/migrations/0084_livro_da_marcacao.py:32` |
-| L-4 | Escritor único, atomic próprio e `engolir` | `app/ponto/livro_marcacao.py:16` |
-| L-5 | Captura anterior às recusas e preservação do erro de parsing | `app/api/views_core.py:399`, `app/api/views.py:421` |
-| L-6 | Captura POST com tratamento da confirmação | `app/ponto/views.py:272` |
-| L-7 | Contagens em conjunto, incluindo os seis motivos | `app/ponto/livro_marcacao.py:50` |
-| L-8 | Primeira meia-noite após a migration | `app/ponto/livro_marcacao.py:44` |
-| L-9 | Contadores e carimbo do vigia | `app/chamados/management/commands/vigiar_fio_morto.py:216` |
-| L-10 | Registro da porta de escrita | `app/core/portas.py:115` |
-| L-11 | Adequação dos três testes vizinhos | `app/chamados/tests/test_o261_vigia_fio.py:953`, `app/chamados/tests/test_e4a2_c5_memoria.py:136`, `app/core/tests/test_fio_mudo_placar.py:134` |
-
-### Teto
-
-| Categoria | Linhas acrescentadas | Limite |
-|---|---:|---:|
-| Produto, incluindo migration | 178 | 200 |
-| Testes | 320 | 320 | [nao verificado]
-
-Contagem por `git diff --numstat HEAD`, complementada pelos três arquivos novos. Os seis motivos foram preservados.
-
-### RED-CERTO
-
-Os 16 testes novos estão em `app/ponto/tests/test_livro_da_marcacao.py`. A ausência do livro na BASE produz a falha explícita da linha 49. Os motivos específicos a conferir são:
-
-| Linha | Caso |
-|---:|---|
-| 86 | Férias, nas duas APIs, sem testemunha do toque |
-| 100 | Desligado e situação inválida, sem testemunha |
-| 111 | Repetição e oposto colado descartados |
-| 127 | Ausência de deduplicação por instante, texto ilegível e tipo |
-| 141 | Duas chegadas sem hora sem registro individual |
-| 148 | Ausência do contrato de exclusão de tipo inválido |
-| 157 | Ausência da prova de preservação do parsing |
-| 171 | Navegador e confirmação solta sem registro |
-| 182 | Ausência da prova da confirmação vinculada e saída |
-| 198 | Ausência de isolamento da falha de INSERT |
-| 222 | Ausência da proteção do banco contra UPDATE e DELETE |
-| 236 | Ausência do escritor e da prova de custo |
-| 253 | Ausência do contador de batidas sem toque |
-| 265 | Ausência da associação por hora e confirmação tardia |
-| 284 | Ausência da contagem por motivo |
-| 297 | Ausência do corte temporal pela migration |
-
-Vermelhos efetivamente executados e verdes após a cura **[nao verificado]**.
-
-### Doze defeitos para plantar
-
-Todos os testes indicados abaixo pertencem a `app/ponto/tests/test_livro_da_marcacao.py`.
-
-| Nº | Arquivo e trecho literal | Mutação | Teste que deve cair | [nao verificado]
-|---:|---|---|---|
-| 1 | `app/api/views_core.py:399` — `erro_toque = toque_da_api(...)` | Mover após as recusas | Linha 86 |
-| 2 | `app/api/views.py:421` — `erro_toque = toque_da_api(...)` | Mover após as recusas | Linha 86 |
-| 3 | `app/api/views_core.py:399` — chamada antecipada | Executar somente após nascer a batida | Linha 111 |
-| 4 | `app/ponto/migrations/0084_livro_da_marcacao.py:22` — `fields=['colaborador_id', 'tipo', 'hora_lida']` | Remover `tipo` das chaves | Linha 127 |
-| 5 | `app/ponto/views.py:275` — `if not confirmou:` | Trocar por `if True:` | Linha 182 |
-| 6 | `app/ponto/views.py:273` — `request.POST.get('tipo') == 'E' and` | Remover a condição de tipo | Linha 182 |
-| 7 | `app/ponto/migrations/0084_livro_da_marcacao.py:38` — `BEFORE UPDATE OR DELETE` | Trocar por `BEFORE DELETE` | Linha 222 |
-| 8 | `app/ponto/livro_marcacao.py:27` — `with transaction.atomic():` | Remover o bloco atomic | Linha 198 |
-| 9 | `app/ponto/livro_marcacao.py:36` — `return exc` | Trocar por `return None` | Linha 157 |
-| 10 | `app/ponto/livro_marcacao.py:54` — `then=Value(catorze)` | Trocar por `then=Value(cinco)` | Linha 265 |
-| 11 | `app/ponto/livro_marcacao.py:50` — exclusões de canal | Remover ambas as exclusões | Linha 253 |
-| 12 | `app/ponto/livro_marcacao.py:64` — `max(ini, comeco) if comeco else ini` | Trocar por `ini` | Linha 297 |
-
-Mutantes complementares para as demais regras:
-
-- Tornar incondicional a unicidade da hora crua → teste 141. [nao verificado]
-- Remover o filtro de tipo → teste 148. [nao verificado]
-- Suprimir toda confirmação preenchida → teste 171. [nao verificado]
-- Acrescentar uma consulta antes do INSERT → teste 236. [nao verificado]
-- Substituir os motivos por `sem_motivo` → teste 284. [nao verificado]
-
-A execução dos mutantes permanece **[nao verificado]**.
-
-### Consultas e exceções
-
-- **3 consultas previstas por toque**, abertura da transação, INSERT e fechamento. Há teste do teto em `app/ponto/tests/test_livro_da_marcacao.py:236`. Medição real e latência **[nao verificado]**.
-- **1 `except` novo**, o previsto por L-5, em `app/ponto/livro_marcacao.py:34`.
-- **0 fallbacks novos**.
-- Hora crua limitada a 64 caracteres, com interpretação feita sobre o valor integral. `app/ponto/livro_marcacao.py:24`.
-
-### Entrega e pendências
-
-Sintaxe dos 12 arquivos conferida por AST. `git diff --check` passou. Maior função de teste nova com 23 linhas. [nao verificado]
-
-Suíte, banco, medição de desempenho, REDs executados e certificação pelo opus ficam pendentes para a sessão **[nao verificado]**. [nao verificado]
-
-PERGUNTAS DE LEI: 0
-
-_2930 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2933 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
