@@ -1,7 +1,54 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 21:47** · publicado em **31/12/2026 21:55** (UTC-3)
+> Ultima resposta processada: **31/12/2026 21:58** · publicado em **31/12/2026 22:02** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 21:58 · sessao a997176fa51d · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão executar RED-CERTO, mutantes e suíte | onde: app/ponto/calculador/he_diaria.py:131
+
+O280, fatia 8, volta 2. Os quatro pontos foram corrigidos na cópia.
+
+### Cura e RED previsto
+
+| Ponto | Cura | Motivo do vermelho na BASE |
+|---|---|---|
+| V-1 | Soma das pendências de dentro e de fora. `he_diaria.py:131` | Caso de origem devolve 20 em vez de 30. Quatro casos conferem a propriedade de conservação. `test_v3_he_diaria_dos_julgados.py:56` |
+| V-2 | Reconhecimento da pausa já julgada. `pontualidade.py:109` | Saída final às 12h fica indeterminada apesar da pausa cumprida. Esperado 285 minutos. Teste na linha 116. | [nao verificado]
+| V-3 | Abono integral aplicado também no dia misto. `pontualidade.py:124` | Desconto indeterminado em vez de zero. Teste na linha 137. | [nao verificado]
+| V-4a | Recusa integral antes da guarda da dobra mista. `noturno.py:96` | HE indeterminada em vez de zero, com indenização conhecida ou indeterminada. Teste na linha 143. | [nao verificado]
+| V-4b | Preservação do noturno quando a volta incerta estiver fora da janela noturna. `noturno.py:78` | Noturno indeterminado em vez de 294 minutos de relógio e 336 legais. Teste na linha 149. | [nao verificado]
+
+Os recortes de V-1 são distintos. A base já exclui `fora_entrada`, `fora_saida` e `fora_dia`. O recorte complementar opera sobre essa base. `pausa_janela.py:119`, `he_diaria.py:117`.
+
+### Defeitos plantáveis
+
+Todos os testes abaixo estão em `app/ponto/tests/test_v3_he_diaria_dos_julgados.py`.
+
+| Ponto | Arquivo e troca literal | Teste que deve cair | [nao verificado]
+|---|---|---|
+| V-1 | `he_diaria.py:131` — `fora + (extra-conhecido if not legais else 0)` → `max(fora, extra-conhecido if not legais else 0)` | `test_B05_B08_tolerancia_ponta_e_classe` |
+| V-2 | `pontualidade.py:109` — retirar `not any(r.fonte=='batida' for r in rs) and` | `test_H13_saida_no_almoco` |
+| V-3 | `pontualidade.py:125` — `base = zeros if dia in ausencias_inteiras_por_dia else pendente` → `base = pendente` | `test_B14_dia_misto_com_classificacao` |
+| V-4a | `noturno.py:96` — retirar o bloco `if dobra_mista and all(r.decisao=='nao' for r in rs):`, incluindo seu retorno e `continue` | `test_V4_alcance_das_duvidas` |
+| V-4b | `noturno.py:70` — `if causas and not volta_incerta:` → `if causas:` | `test_V4_alcance_das_duvidas` |
+
+### Numstat
+
+| Arquivo | Entram | Saem |
+|---|---:|---:|
+| `he_diaria.py:131` | 1 | 1 |
+| `noturno.py:69` | 21 | 1 |
+| `pontualidade.py:109` | 4 | 2 |
+| `test_v3_he_diaria_dos_julgados.py:56` | 26 | 0 |
+
+**Produto 26/30. Testes 26/26.** [nao verificado]
+
+Sintaxe dos quatro arquivos e `git diff --check` conferidos. Diff entregue sem commit. [nao verificado]
+
+RED executado, mutantes, suíte inteira e preservação dos 17 defeitos anteriores: [nao verificado], conforme o rito da sessão. [nao verificado]
+
+**Perguntas de lei: 0.**
 
 ## 31/12 21:47 · sessao cfc2b92f3f4e · O280 · verificador · origem=Code
 
@@ -1684,147 +1731,4 @@ RESUMO: bloqueia 5 | fila 6 | proximo: devolver ao construtor | onde: app/ponto/
 - F5 — Custo adicional de até duas consultas sobre a montagem que já contém a nova carga de trilhas. Comparação com o calendário anterior [nao verificado]. `app/colaboradores/tests/test_intervalo_admin_calendario.py:16`.
 - F6 — O impedimento conserva o último motivo encontrado entre as duplas rejeitadas, podendo ocultar o encaminhamento DP de uma dupla acima de 120 minutos. `app/ponto/services/intervalo_admin.py:95`.
 
-## 31/12 20:07 · sessao 449ab2b22bf9 · AEJ-GERADOR · leitura · origem=Code
-
-RESUMO: a ideia do livro fica de pé porque a Portaria exige armazenamento fiscal imutável, anterior ao tratamento | proximo: definir o NSR, a captura durável e a contingência | onde: app/ponto/registro_batida.py:171–238
-**Ressalva:** as duas cópias fornecidas são não oficiais, de 2021 e 2022. Texto compilado de 2026 e alterações posteriores a 2022 [não verificado].
-
-Os anexos foram consultados pelo texto colado no pedido. Banco, produção, execução dos testes e identidade do hash da cópia [não verificado]. [nao verificado]
-
-## 1. O que a Portaria resolve nos dois dossiês
-
-- **NSR:** Anexo IX, itens 6 e 8, e art. 79, II. A sequência é unitária, por estabelecimento, desde a primeira operação. A leitura conjugada favorece atribuição na gravação fiscal, antes da disponibilização do comprovante. Numeração posterior em lote carece de autorização expressa. `app/ponto/models.py:30`, `app/api/views_core.py:551–559`.
-- **Falha de armazenamento:** Anexo IX, itens 6, 7 e 13, exige redundância, confiabilidade e alta disponibilidade. O texto não estabelece procedimento especial para indisponibilidade total. A contingência durável é necessária ao desenho. A proteção existente cobre falha do fechamento depois da gravação. `app/ponto/registro_batida.py:230–259`.
-- **Offline:** Anexo IX, itens 4 e 5, admite excepcionalmente a marcação desconectada e exige transmissão na primeira reconexão. A FAQ 52 esclarece que oferecer offline é facultativo. O limite atual de 48 horas para aceitar a data do aparelho carece de fundamento nesses itens. `app/api/hora_do_aparelho.py:63,124–153`.
-- **Tipo 4 do AFD:** Anexo IX, item 6.2, exige registrar o ajuste do relógio, data e hora anteriores e posteriores e identificação do responsável. Abrangência dos ajustes automáticos de sincronização e leiaute aplicável do tipo 4 [não verificado]. `app/core/views.py:21–32`.
-- **Comprovante e espelho:** os requisitos faltantes estão integralmente enumerados nos arts. 79, 80 e 84, confrontados abaixo.
-- **Conformidade integral:** depende também dos arts. 86, 88, 89 e 91 e dos treze itens do novo Anexo IX. A arquitetura proposta é compatível. A implementação permanece incompleta. `app/docs/BACKLOG.md:2938`.
-
-## 2. Anexo IX de 2022, item por item
-
-| Item | Situação na cópia e requisito restante |
-|---|---|
-| 1 — Identificação | **Cumpre funcionalmente.** Empresa identificada por CNPJ e trabalhador por CPF/cadastro associado ao usuário. `app/colaboradores/models.py:40–43,321–327`, `app/api/views_core.py:390–397`. |
-| 2 — HLB ±30 segundos | **Parcial.** Existe relógio do servidor e compensação de defasagem no navegador. Sincronismo efetivo com a HLB e limite de 30 segundos [não verificado]. `app/core/views.py:21–32`, `app/static/pwa.js:83–105`. |
-| 3 — Relógio com segundos | **Cumpre na PWA.** Ambas as telas exibem HH:MM:SS e atualizam a cada segundo. Consultam `/hora/` com fallback local. Coletor Android nativo [não verificado]. `app/templates/ponto/bater_ponto.html:207,312–337`, `app/templates/ponto/bater_ponto_v2.html:80,188–200`. |
-| 4 — Marcação online | **Cumpre funcionalmente.** Envio à API quando conectado, captura local excepcional. `app/templates/ponto/bater_ponto_v2.html:387–423`. |
-| 5 — Sincronização offline | **Parcial.** IndexedDB, envio por ordem temporal, tentativa ao reconectar e abrir a página. Recusas definitivas deixam de ser reenviadas. Segurança e durabilidade completas [não verificado]. `app/static/pwa.js:108–184,356–364,470–478`. |
-| 6 — ARP | **Falta demonstrar.** PostgreSQL configurado e armazenamento de `Batida` existente. Redundância, disponibilidade e recuperação do armazenamento fiscal [não verificado]. `app/config/settings/saas.py:83–95`, `app/ponto/models.py:27–84`. |
-| 6.1 — Empregador | **Parcial.** Razão social, CNPJ e endereço do posto existem. A porta cadastral grava trilhas de configurações específicas. Falta histórico fiscal completo, responsável e identificação vigente em cada operação. `app/colaboradores/models.py:40–43,221–237`, `app/colaboradores/services/estrutura.py:64–106`. |
-| 6.2 — Ajuste de relógio | **Falta provar o registro fiscal.** A compensação de defasagem e a substituição de horários existem, porém não demonstram registro de antes, depois e responsável conforme o item. `app/static/pwa.js:83–105`, `app/api/hora_do_aparelho.py:124–153`. |
-| 6.3 — Empregado | **Parcial.** Existem criação, alteração de CPF/nome e desligamento. As portas não demonstram histórico ARP completo de inclusão, alteração e exclusão com responsável. `app/colaboradores/services/colaborador.py:126–224`, `app/colaboradores/views.py:1571–1616`. |
-| 6.4 — Eventos sensíveis | **Falta demonstrar.** O healthcheck conta registros. Não comprova armazenamento dos eventos fiscais codificados. `app/tenants/management/commands/cron_healthcheck.py:6–28`. |
-| 6.5 — Marcação | **Parcial.** CPF por relacionamento, hora da marcação, hora bruta quando disponível, criação e canal. Faltam NSR fiscal, SHA-256 da marcação, identidade histórica e comprovação dos fusos e coletor fiscal. `app/ponto/models.py:27–32,50–84`. |
-| 6, observação — NSR | **Falta.** `sequencia` representa posição na jornada. O NSR fiscal deve abranger todas as operações previstas no item 6. `app/api/views_core.py:551–559`. |
-| 7 — Imutabilidade | **Não cumpre usando `Batida` como ARP.** `anotar` modifica registros e `apagar` executa DELETE físico. `app/ponto/registro_batida.py:337–409,431–455`. |
-| 8.1 — Identificar trabalhador | **Parcial.** API autenticada e associação inequívoca ao cadastro. Disponibilidade permanente [não verificado]. `app/api/views_core.py:390–397`. |
-| 8.2 — Obter hora confiável | **Parcial.** Usa servidor ou hora interpretada do aparelho. A confiabilidade exigida pelo item 2 permanece [não verificado]. `app/api/hora_do_aparelho.py:124–153`. |
-| 8.3 — Gravar na ARP | **Não cumpre integralmente.** Descartes antecedem a criação e a tabela é mutável. `app/api/views_core.py:533–550`, `app/ponto/registro_batida.py:189–231`. |
-| 8.4 — Comprovante | **Falta.** A confirmação visual não contém os elementos fiscais dos arts. 79–80. `app/templates/ponto/bater_ponto_v2.html:174–185`. |
-| 9 — Impressão | Condicional à adoção do comprovante impresso. O desenho aprovado prevê PDF. Características da impressão regulamentar [não verificado]. |
-| 10.1–10.8 — Campos | **Parcial.** Falta NSR (10.1). CPF cadastral (10.2), instante (10.3–4) e criação (10.5–6) disponíveis, com ressalva dos fusos originais. Canal/terminal são candidatos a 10.7. SHA-256 fiscal (10.8) falta demonstrar. `app/ponto/models.py:27–32,50–84`. |
-| 11 — AFD | **Falta.** Gerador registrado como ausente. `app/docs/BACKLOG.md:2938`. |
-| 12 — AFD por intervalo | **Falta.** Depende do gerador e do livro. `app/docs/BACKLOG.md:2938`. |
-| 13 — Alta disponibilidade integral | **[Não verificado].** A configuração do banco e a fila local não demonstram disponibilidade de todas as etapas. `app/config/settings/saas.py:83–95`, `app/static/pwa.js:108–184`. |
-
-**Correção do dossiê do livro:** a PWA remove da fila os registros confirmados ou deduplicados. O toque ignorado por proximidade de tipo oposto permanece como recusa local e deixa de ser reenviado. `app/static/pwa.js:152–183`.
-
-## 3. Art. 74 contra o código
-
-- **Caput e inciso I — Mesmo tipo em ±5 minutos:** uma retransmissão comprovadamente idêntica pode reaproveitar o registro. Suprimir dois toques reais pela proximidade temporal contraria a fidelidade exigida. `app/api/views_core.py:533–550`, `app/api/views.py:554–571`.
-- **Inciso I — Tipo oposto em 60/300 segundos:** existe restrição temporal explícita, com perda da nova marcação. A exceção por marco próprio não elimina a incompatibilidade. `app/ponto/registro_batida.py:54–77,220–228`.
-- **Caput — Férias:** risco direto de impedir o registro de trabalho efetivamente prestado. A Portaria fornecida não cria exceção para férias. Decisão jurídica indispensável. `app/api/views_core.py:411–413`.
-- **Caput — Desligamento e situação inválida:** o texto não disciplina essas recusas cadastrais. É defensável exigir vínculo e identificação válidos. O tratamento de cadastro incorreto ou trabalho efetivamente prestado exige decisão jurídica. `app/api/views_core.py:406–416`.
-- **Inciso II — Marcação automática:** não identifiquei fabricação de marcação contratual original nas duas APIs. Há inclusões manuais por justificativa e tratamento de pausa pré-assinalada, admissíveis dentro dos limites do art. 82. `app/ponto/services/justificativa.py:424–442`, `app/ponto/motor_calculo_v2.py:2194–2256`.
-- **Inciso III — Autorização prévia:** exigir aprovação de HE para pagamento é compatível com registrar primeiro. A porta web ainda dispõe de fluxo de anuência e materialização posterior pelo DP. Se esse fluxo condicionar o registro original, colide com o artigo. `app/docs/LEIS.md:117`, `app/ponto/views.py:360–375`, `app/chamados/services/acoes_chamado.py:98–110`.
-- **Inciso IV — Alteração:** substituir tipo ou horário e perder o original, ou modificá-lo posteriormente, esbarra na vedação. Tipo inferido pelo juiz pode existir como tratamento separado. `app/api/views_core.py:511–513,574–604`, `app/ponto/registro_batida.py:337–455`.
-- **Geofence e desvio de escala:** registrar e sinalizar para revisão é compatível com o art. 74. `app/api/views_core.py:775–780`, `app/ponto/services/triagem_batida.py:488–507,721–733`.
-
-## 4. Arts. 79 e 80 — comprovante campo a campo
-
-| Exigência | Fonte atual ou lacuna |
-|---|---|
-| 79, I — Título regulamentar | Falta documento específico. `app/templates/ponto/bater_ponto_v2.html:174–185`. |
-| II — NSR | Falta NSR fiscal. `app/ponto/models.py:30`. |
-| III — Empregador | `Empresa.razao_social` e `cnpj`. Cadastro CEI/CAEPF/CNO, quando existente [não verificado]. `app/colaboradores/models.py:40–43`. |
-| IV — Local | `Posto.endereco`, número, complemento, bairro, cidade e CEP. Preservar o local histórico aplicável. `app/colaboradores/models.py:221–237`, `app/ponto/models.py:93–106`. |
-| V — Trabalhador | Nome e CPF cadastrais. Preservar a identificação no instante do registro. `app/colaboradores/models.py:321–322`. |
-| VI — Data e horário | `Batida.timestamp`, sujeito à interpretação atual da hora do aparelho. `app/ponto/models.py:28,80–84`, `app/api/hora_do_aparelho.py:124–153`. |
-| VII — INPI | Número do registro pendente segundo o aval x_6, item 5. Certificado efetivo [não verificado]. |
-| VIII — SHA-256 da marcação | Falta hash fiscal da marcação. `app/ponto/models.py:27–84`. |
-| IX — Assinatura do impresso | Obrigatória se adotado esse formato. Implementação [não verificado]. |
-| 80, I — PDF assinado | Falta comprovante PAdES conforme art. 88, §1º, de 2022. Existe infraestrutura de PDF auditável reutilizável. `app/relatorios/pdf_base.py:106–136`. |
-| II — Acesso após cada marcação | Falta acesso individual ao comprovante, sem solicitação ou autorização prévia. `app/templates/ponto/bater_ponto_v2.html:174–185`. |
-| III — Extração das últimas 48h | Falta consulta/download dos comprovantes pelo trabalhador. `app/ponto/urls.py:11–15`. |
-
-A FAQ 40 dispensa emissão física ou geração imediata se houver acesso eletrônico após cada marcação. A entrega durante desconexão e antes da chegada à ARP permanece questão operacional e jurídica [não verificado].
-
-## 5. Art. 84 — espelho
-
-| Inciso | Tela e PDF hoje / lacuna |
-|---|---|
-| I — Empregador | Tela sem identificação fiscal. PDF apresenta nome fantasia ou razão social, sem CNPJ nem cadastros complementares. `app/templates/ponto/espelho.html:24–33`, `app/relatorios/pdf_espelho.py:410–422`, `app/colaboradores/models.py:165–166`. |
-| II — Trabalhador | Tela mostra nome e matrícula. PDF contempla nome, CPF, admissão e cargo, quando preenchidos. `app/templates/ponto/espelho.html:27`, `app/relatorios/pdf_espelho.py:421–422`. |
-| III — Emissão e período | Tela mostra intervalo de apuração sem data de emissão. PDF apresenta emissão e período. `app/templates/ponto/espelho.html:24–33`, `app/relatorios/pdf_espelho.py:404,785–792`. |
-| IV — Horário e jornada contratual | Tela mostra escala e previsto diário. PDF ainda usa início/fim do tipo global de escala. Faltam jornada contratual diária completa e pausas correspondentes ao vínculo histórico no PDF. `app/templates/ponto/espelho.html:143–144,224–245`, `app/relatorios/pdf_espelho.py:413–416,621–627`. |
-| V — Originais e tratadas | Tela e PDF mostram marcas, sobras e retratadas. PDF também indica procedências em observações. Falta lastro de todas as originais, inclusões identificadas sistematicamente e pré-assinalação diária. `app/templates/ponto/espelho.html:248–271`, `app/relatorios/pdf_espelho.py:581–609,666–681`. FAQ 54. |
-| VI — Duração realizada | Tela e PDF apresentam horas pagas e rubricas noturnas legais. Falta demonstrar duração integral realizada de cada jornada, com redução noturna aplicável, distinguível do pagamento. `app/templates/ponto/espelho.html:39–60,290–314`, `app/relatorios/pdf_espelho.py:547,563–565,615–632,693`. |
-
-**Parágrafo único:** existe acesso autenticado ao próprio espelho por mês/ano na web e na API. Disponibilização efetiva mensal a todos os trabalhadores [não verificado]. `app/ponto/views.py:100–168`, `app/api/views.py:1350–1380`, `app/templates/core/dashboard_colaborador.html:52–58`.
-
-## 6. Responsabilidades legais
-
-| Dispositivo | Obrigação |
-|---|---|
-| Art. 81, §2º | Empresa cliente entrega prontamente o AFD quando solicitado pelo Auditor-Fiscal. Hasner deve prover sua geração. |
-| Art. 85 | Empresa cliente disponibiliza arquivos e relatórios do tratamento no prazo mínimo de dois dias, a critério do Auditor-Fiscal. |
-| Arts. 86 e 88 | Hasner, como desenvolvedora, assina AFD e AEJ em CAdES destacado `.p7s` e comprovante eletrônico em PAdES, com certificado válido ICP-Brasil. FAQs 28–34 e 44. A1 decidido no aval x_6, item 1c. |
-| Art. 89, §§1–4 | Hasner fornece Atestado Técnico e Termo de Responsabilidade em PDF/PAdES, conforme modelo do portal gov.br, assinado pelos responsáveis técnico e legal com certificados de pessoa física. Cliente guarda e possui o atestado como condição de utilização. FAQs 43, 45 e 46. |
-| Art. 91 | Hasner deve obter certificado de registro do REP-P no INPI e atender ao Anexo IX. Registro concedido [não verificado]. |
-
-A Portaria de 2022 remete os leiautes AFD e AEJ ao portal gov.br e revoga os Anexos V, VI e VII antigos. Especificações físicas atuais dos três documentos [não verificado]. Geradores ainda pendentes em `app/docs/BACKLOG.md:2938`.
-
-## 7. O que muda no desenho
-
-- **Livro:** entra a ARP imutável, com eventos cadastrais, ajustes de relógio, eventos sensíveis e marcações, identidade histórica, NSR e hash. Captura nas duas APIs e POST web antes dos filtros de apuração, depois da identificação do trabalhador. Anexo IX, 6–8. `app/api/views_core.py:392–416`, `app/ponto/views.py:368–375`.
-- **NSR:** cursor transacional por estabelecimento, gravação e atualização atômicas, trava curta encerrada antes dos juízes. No offline, atribuição ao ingressar duravelmente na ARP, preservando hora original. Custo de concorrência [não verificado]. Precedente `app/core/services/carga_semanal.py:35–40`. Tetos atuais de 26/62 consultas em `app/ponto/tests/test_selo_chokepoint_escrita.py:110–111`.
-- **Contingência:** identidade estável do toque transmitida pelo coletor, fila durável, recuperação idempotente e alerta. Eliminar descarte definitivo de marcação fiscal. `app/static/pwa.js:108–184`. Procedimento para falha de todos os armazenamentos depende do jurídico [não verificado].
-- **Tratamento:** preservar a L-025 na apuração. Espelho e AEJ passam a reconciliar originais do livro com tratamentos motivados, inclusive exclusões, inversões e inclusões. `app/docs/LEIS.md:76`, `app/relatorios/pdf_espelho.py:260–273`.
-- **AFD/comprovante:** ambos leem a ARP. AEJ lê os fatos originais correspondentes ao AFD e os juízes do tratamento, conforme art. 82. Cadeia SHA-256 e demais detalhes do leiaute indicados no dossiê x_1, §4, dependem da conferência do leiaute oficial [não verificado].
-- **Marco zero:** cadastro por empresa e eventos iniciais de identificação. O corte comercial aprovado no aval x_6, item 1b, precisa ser validado juridicamente quanto ao início das obrigações. `app/colaboradores/services/estrutura.py:64–106`.
-- **Assinatura:** `cryptography` e ReportLab disponíveis. PAdES/CAdES válidos precisam de prova específica. Certificado externo ao repositório e execução protegida conforme aval x_6, item 1c. `app/requirements.txt:28–32`. Implantação da chave [não verificado].
-
-## 8. Tamanho das fatias
-
-Estimativas de desenho em linhas novas ou alteradas de produto/teste [não verificado]. Contagens dos precedentes obtidas com `wc -l`. [nao verificado]
-
-| Fatia | Produto | Teste | Entrega e dependência | [nao verificado]
-|---|---:|---:|---|
-| Livro | 620–870 | 800–1.250 | ARP, captura, NSR, eventos e contingência. |
-| AFD | 240–380 | 320–500 | Leiaute, exportação, CRC, assinatura CAdES. Depende do livro, leiaute e INPI. |
-| Comprovante | 190–320 | 240–400 | PDF/PAdES, titularidade, acesso e 48h. Depende do livro, INPI e assinatura. |
-| AEJ | 320–450 | 450–650 | Gerador, fontes e motivos. Depende do livro e juízes concluídos. |
-| Complemento do espelho | 100–160 | 150–230 | Adequações do art. 84 junto à fatia AEJ. |
-| Arquivos fiscais | 130–220 | 180–300 | Geração e download por estabelecimento/período, com autorização. `app/relatorios/views.py:1215–1321`. |
-
-**Partição do livro:** L1 cadastro, vigência, estrutura ARP e eventos (190–260/200–330). L2 captura, NSR, hash e concorrência (210–280/280–420). L3 offline, relógio e recuperação de falha (220–330/320–500). Precedentes `app/ponto/registro_batida.py` (513 linhas), `app/core/services/carga_semanal.py` (133), `app/ponto/tests/test_f4e_ordem_batida.py` (546) e `app/ponto/tests/test_selo_chokepoint_escrita.py` (576).
-**AFD:** comparação com `app/folha/export.py` (1.580 linhas, especialmente 38–50, 327–369 e 614–642), `app/folha/tests/test_haiku_export.py` (175).
-**Comprovante:** comparação com `app/relatorios/pdf_base.py` (188 linhas), `app/holerite/comprovante.py` (128) e `app/holerite/tests/test_selo_comprovante.py` (183). Trabalho do cliente Android nativo excluído da estimativa [não verificado].
-**Ordem:** livro → AFD → comprovante → AEJ/espelho → Arquivos fiscais. Fundamento no Anexo IX, 8 e 11, e arts. 82–84.
-
-## 9. Juízes de que o AEJ depende
-
-- **DIA-DA-BATIDA-JUIZ-UNICO:** dia da jornada, pares E/S e sobras, inclusive virada de data. Contrato ainda 19/20. `app/docs/BACKLOG.md:1951`.
-- **Célula/vínculo diário:** horário contratual, pausas e DNA histórico. Restam dívidas de lastro e trilha. `app/escala/alimentacao.py:248–308`, `app/docs/BACKLOG.md:2998`.
-- **O280:** duração contratual/noturna, ausências, DSR e banco de horas datado. Migração ainda em curso segundo BACKLOG. `app/docs/BACKLOG.md:1785`, `app/core/regua_cct.py:511–517`.
-- **INTERVALO-PELO-ADMIN:** classificação da saída e retorno efetivamente marcados. Contrato aguardando autorização. `app/docs/BACKLOG.md:2954`.
-
-## 10. Conferência dos textos do glossário
-
-- **Primeiro texto:** revogação da Portaria 1.510/2009 [não verificado] nos artigos fornecidos. Os três tipos estão corretos (arts. 75–78). Precisar REP-C como modelo com certificado de conformidade segundo requisitos do INMETRO (art. 90), REP-A durante a vigência do instrumento coletivo (art. 77) e REP-P em servidor **dedicado** ou nuvem (art. 78).
-- O enquadramento pretendido do Hasner como REP-P corresponde ao aval x_6, item 1a. Recomenda-se escrever «O módulo registrador do Hasner WK foi concebido como REP-P e está em adequação aos requisitos legais». INPI pendente conforme aval x_6, item 5. `app/templates/core/glossario.html:144–156`.
-- **Segundo texto:** identificação, fidelidade, retenção pelo prazo legal, comprovante e AFD estão corretos em essência. A frase sobre alteração pelo empregado é insuficiente: a proibição alcança qualquer alteração dos originais pelo sistema (art. 74, IV e Anexo IX, 7). O comprovante pode ser d
-
-[truncado em 20000 de 20428 caracteres]
-
-_2703 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2704 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

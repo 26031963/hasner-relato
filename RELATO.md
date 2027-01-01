@@ -20253,6 +20253,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 22:00:05 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:87110efcaa (1585 car., na trilha privada)
+
 **31/12 21:34:01 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:8dc95ad8ba (5016 car., na trilha privada)
 
 **31/12 21:20:54 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:e16ff9b4e3 (200 car., na trilha privada)
@@ -32390,3 +32392,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 21:53 DESPACHO PILULA-UMA-MEDIDA: medida do F1 nas duas árvores -> pista
 - 21:55 colhido PILULA-UMA-MEDIDA r_f1_gaveta/r.rc (21:54 rc=0): com a gaveta nova, aberta pela Folha e fechada, Tab cai no Aprovar escondido e Enter grava a aprovação; um POST, ausência aprovada
 - 21:55 colhido PILULA-UMA-MEDIDA r_f1_base/r.rc (21:54 rc=0): no que está no ar o mesmo gesto cai na guia Esta ausência e não grava nada; a peça fica guardada inteira, com AVISO, e sai do c71
+- 21:59 colhido CENTRAL-DE-ACAO-LISTA-F5 c70/volta_seis/r.rc (21:56 rc=1): 23.787 testes, 6 vermelhos, todos do teste das contas (elo 1): montei o elo com o segundo commit do acerto e faltou o primeiro, que define a função da espera; erro meu de montagem, nenhum código de produto errado
+- 21:59 superado CENTRAL-DE-ACAO-LISTA-F5 c70/host1/r.rc (21:57 rc=9): bateria parada por mim antes de rodar, a árvore mudou
+- 21:59 superado INTERVALO-PELO-ADMIN ensaio_1/r.rc (21:57 rc=9): parado por mim para rodar já, sem esperar a bateria
+- 21:59 c70 remontado com os dois commits num só (topo 8019f04925; a diferença para o de antes é só o arquivo do teste): suíte inteira volta_sete, conferência dos elos elos_3, bateria host2 e pouso2, todos largados; os outros três elos têm o mesmo conteúdo provado
+- 21:59 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: suíte, elos, bateria e pouso do c70 -> pista3 e VM
