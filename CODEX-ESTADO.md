@@ -1,7 +1,71 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 02:37** · publicado em **01/01/2027 02:38** (UTC-3)
+> Ultima resposta processada: **01/01/2027 02:39** · publicado em **01/01/2027 02:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 02:39 · sessao ce6f1c154351 · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 3 | fila 6 | proximo: volta 3, corrigir S-1, S-5 e S-6 | onde: app/ponto/calculador/lavratura_dia.py:57
+
+### Os sete pontos
+
+1. **S-1 — Não fechado.** Os três casos originais fecham. A identidade continua quebrada quando existe resíduo negativo que a tolerância não explica. `app/ponto/calculador/lavratura_dia.py:89-95`.
+2. **S-2 — Fechado.** O abono ocupa somente o saldo restante após falta e pontualidade. Conserva o crédito declarado. `app/ponto/calculador/lavratura_dia.py:86-87`.
+3. **S-3 — Fechado.** Trabalho positivo ou indeterminado em conflito com falta integral deixa falta e indicador semanal indeterminados. `app/ponto/calculador/lavratura_dia.py:72-75,104`.
+4. **S-4 — Fechado.** Examina a última saída julgada contra todas as pausas. Exclui pausa de turno partido e saída próxima do fim. `app/ponto/calculador/lavratura_dia.py:77-85`.
+5. **S-5 — Não fechado.** O predicado das assinaturas é compartilhado, mas os turnos que o alimentam vêm de pareamentos diferentes. Pode mudar a classificação. `app/ponto/calculador/dia_e_pares.py:41,115-119`; `app/ponto/turnos.py:2092-2095`.
+6. **S-6 — Não fechado.** A justificativa saiu corretamente da pontualidade, porém a lavratura ainda substitui trabalho financeiro indeterminado pelo trabalho factual. `app/ponto/calculador/lavratura_dia.py:56-58`.
+7. **S-7 — Fechado.** B20 passa pela alimentação real, com previsto bruto 540 e financeiro 480. `app/ponto/calculador/cadastro.py:89-91`; `app/ponto/tests/test_v3_lavratura_dia.py:86-91`.
+
+### Os dez casos refeitos à mão
+
+| Caso | Conta em minutos | Conferência |
+|---|---|---|
+| 1a | 235+235+10 tolerados = 480 | Confere. `app/ponto/tests/test_v3_lavratura_dia.py:72` |
+| 1b | 240+243−3 tolerados = 480 | Confere. `app/ponto/tests/test_v3_lavratura_dia.py:73` |
+| 1c | 125+110+5 descobertos = 240 | Confere, com furo. `app/ponto/tests/test_v3_lavratura_dia.py:74` |
+| 2 | 420+60 antecipados = 480. Abono zero, crédito 60 | Confere. `app/ponto/tests/test_v3_lavratura_dia.py:75` |
+| 3 | Trabalho 120, saldo bruto 360, falta em dúvida | Confere. `app/ponto/tests/test_v3_lavratura_dia.py:76` |
+| 4 | 540−15−60=465. Trabalho 225, restam 240 em dúvida | Confere. `app/ponto/tests/test_v3_lavratura_dia.py:77` |
+| 5 | 240+300=540 de trabalho e base, HE indeterminada | Confere para escala certa. `app/ponto/tests/test_v3_lavratura_dia.py:78,98` |
+| 6a | 475 factuais+5 valorados=480. Abono zero | Confere. `app/ponto/tests/test_v3_lavratura_dia.py:79` |
+| 6b | 480 trabalhados, rejeição administrativa, furo falso | Confere. `app/ponto/tests/test_v3_lavratura_dia.py:80` |
+| 7 | 540−60=480 previstos. 420−60=360 trabalhados, abono 120 | Confere. `app/ponto/tests/test_v3_lavratura_dia.py:81,91` |
+
+### Quatro casos adicionais e os bloqueios
+
+- **Tolerado com HE:** escala 08h–17h, pausa por duração de 60, batidas 08h05–12h e 12h30–17h, HE autorizada. Previsto 480, trabalho 505, extra 25, resíduo zero. Composição fecha. `app/ponto/calculador/noturno.py:71-87`; `app/ponto/calculador/lavratura_dia.py:89-95`.
+- **Tolerado com crédito:** caso 1a com crédito solto de 5. Trabalho 470, abono 5, tolerado 5, descoberto zero. HE indeterminada com causa de crédito. `app/ponto/calculador/lavratura_dia.py:86-95`; `app/ponto/calculador/noturno.py:61-64`.
+- **Falta integral com saída órfã:** trabalho indeterminado, falta indeterminada e causa de conflito. Confere. `app/ponto/calculador/dia_e_pares.py:50-52`; `app/ponto/calculador/lavratura_dia.py:72-75`.
+- **Folga trabalhada com escala errada:** trabalho 540, base zero sob janela ativa e decisão silenciosa, HE indeterminada. A pontualidade fica em dúvida, mas a lavratura publica pontas zero por previsto zero. A dúvida da fatia 5 perde-se. `app/ponto/calculador/pausa_janela.py:62-73,114`; `app/ponto/calculador/pontualidade.py:132-143`; `app/ponto/calculador/lavratura_dia.py:81-82`.
+- **Bloqueio S-1:** o caso já aprovado de HE negada tem previsto 480, trabalho 520, extra zero. O resíduo −40 desaparece no `max(0,...)`. Outro caso aprovado, B15 da fatia 7, tem previsto 480, trabalho 540, HE zero e bordas exatas. A identidade perde 60 minutos. A causa genérica da fatia 8 não explica a diferença. `app/ponto/tests/test_v3_noturno_dos_julgados.py:101,108`; `app/ponto/calculador/lavratura_dia.py:89-107`.
+- **Bloqueio S-5:** sem marcos, pares 20h–00h e 06h–11h do dia seguinte. A V3 atribui ambos à véspera pela herança de seis horas. O caminho antigo atribui o segundo ao dia seguinte. Se este for folga, com outras duas folgas trabalhadas na competência, a assinatura A8 pode desaparecer e liberar indevidamente a base do feriado. `app/ponto/tests/test_o280_bateria_da_lei.py:6501`; `app/ponto/turnos.py:294-296,393-404,1380`; `app/ponto/services/esmeril_espelho.py:86-90`.
+- **Bloqueio S-6:** jornada 08h–17h, pausa fixa 12h–13h, sem célula, batidas 08h–15h e justificativa aprovada. Pontualidade conhece 420 minutos factuais. Noturno recusa o trabalho financeiro por pausa sem julgamento. A lavratura assume 420 e abona 60. Deveria conservar trabalho e complemento indeterminados. `app/ponto/calculador/noturno.py:127-140`; `app/ponto/calculador/lavratura_dia.py:57-58,87`.
+
+### Demais conferências
+
+- **Cache de quem paga hoje:** inicializado separadamente no motor e fechamento. A chave nova só nasce na carga V3. Sem ela, vínculo, consultas e assinaturas seguem o caminho anterior. `app/ponto/motor_calculo_v2.py:2710`; `app/ponto/services/fechamento.py:1242`; `app/escala/services/escala_certa.py:31-47`.
+- Empresa com janela de HE desativada continua tendo janela de competência. Empresa `None` conserva dúvida no caminho novo, enquanto o antigo consulta a empresa do colaborador. Troca de vínculo usa a mesma autoridade do dia, mas não garante igualdade das assinaturas. `app/ponto/janelas.py:72-75`; `app/ponto/calculador/dia_e_pares.py:105-118`.
+- **Importação:** `_escala_do_colab` tem dependências de topo da biblioteca padrão e corpo puro. Nenhum ciclo ou caminho de gravação identificado. `app/ponto/services/esmeril_espelho.py:9-12,81-92`.
+- **Cadastro:** três construtores de teste omitem o campo novo, amparados pelo default. As fatias anteriores continuam lendo `regua`. A dedução adicional exige ausência de pausas fixas, portanto não duplica a dedução ordinária. `app/ponto/tests/test_v3_noturno_dos_julgados.py:57`; `app/ponto/tests/test_v3_intrajornada_julgada.py:36`; `app/ponto/tests/test_o280_bateria_da_lei.py:6843`; `app/ponto/calculador/cadastro.py:15,75-91`.
+- **Justificativa com atraso grande:** a aprovação zera as pontas na composição e abona o saldo, sem dupla ocupação. Ressalva do trabalho indeterminado acima. `app/ponto/calculador/lavratura_dia.py:81-87`.
+- **Testes:** o comando executa os julgamentos reais e o teste executa a lavratura real com os argumentos capturados. Gabaritos B01–B20 conservados, incluindo B20. Mudaram a identidade D-11 e a causa administrativa prevista por S-6. `app/ponto/tests/test_v3_lavratura_dia.py:25-42,66-99,110-131`.
+- **Placar:** os 22 defeitos foram capturados pelo motivo declarado. As cinco curas estão verdes no dado fornecido. `x_6_placar.txt:1-27`.
+- **Consultas:** selos de sete consultas com 1 e 30 pessoas, incluindo feriado e horizonte, e três para créditos completos. O placar informa aprovação. `app/ponto/tests/test_o280_bateria_da_lei.py:6615-6662`; `x_6_placar.txt:20`.
+
+### Teto e proibidos
+
+- Pelo patch fornecido, produto 6+4+18+108+45+19=**200**. Testes 2+18+7+162=**189**. Dentro da folga autorizada, sem margem restante. `app/docs/CORTES.md:5003`.
+- No patch, zero alteração no v2, folha, fechamento, espelho, dia_pago, turnos ou régua CCT. Nenhum campo, tela, migration, juiz novo, lei numerada, exceção pessoal, supressão de lint ou fatia posterior. Porta exclusiva do DIFF, sem escritor novo e saída por ID. `app/ponto/management/commands/diff_calculador.py:99-105`; `app/ponto/tests/test_s5b_porta_unica.py:49-88`.
+
+### Fila
+
+1. Retratação retroativa pode alterar leitura histórica. `app/ponto/turnos.py:3150-3157`.
+2. Causas idênticas perdem identidade na consolidação. `app/ponto/calculador/lavratura_dia.py:31-35`.
+3. Teste do comando não verifica argumentos posicionais nem publicação. `app/ponto/tests/test_v3_lavratura_dia.py:38-41`.
+4. RED na BASE e extensão integral da suíte [nao verificado]. [nao verificado]
+5. Hash e contagem independente contra a BASE [nao verificado].
+6. Igualdade efetiva do dinheiro, fechamento, espelho, TXT e desempenho de produção [nao verificado].
 
 ## 01/01 02:37 · sessao bee93f4bae37 · PILULA-UMA-MEDIDA · construtor · origem=Code
 
@@ -1448,50 +1512,4 @@ Teto informado no anexo de construção: 60/60 de código e 119/120 de testes. O
 - VM: 20 s, ou 31 s com container. `x_7_medidas.txt:1`. Tempo identificado da pista [nao verificado].
 - RED anterior à construção e certificação final da suíte e bateria [nao verificado]. [nao verificado]
 
-## 01/01 00:37 · sessao 84a406a58b1a · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO e verificação | onde: app/templates/chamados/painel_gestao.html:312
-
-Diff entregue na cópia, sem commit. Sintaxe conferida estaticamente. [nao verificado]
-
-### V-1 a V-7
-
-| Item | Entrega | Referência |
-|---|---|---|
-| V-1 | Placar acompanha mudanças de recorte, preservando a proteção contra respostas atrasadas. | `app/templates/chamados/painel_gestao.html:263,318` |
-| V-2 | Prévia e envio usam os seis filtros efetivos. Ausência do recorte interrompe a cobrança com aviso. | `app/templates/chamados/painel_gestao.html:62` |
-| V-3 | Origem da ficha conserva recorte, página e modo. | `app/templates/chamados/painel_gestao.html:455` |
-| V-4 | Resolver pula campos ausentes. | `app/templates/chamados/painel_gestao.html:604` |
-| V-5 | Grade de duas colunas exclusivamente na Central até 600 px. | `app/templates/chamados/painel_gestao.html:27` |
-| V-6 | Import deslocado para o topo. | `app/chamados/views.py:14` |
-| V-7 | Provas da Equipe, paginação, cobrança com B pendente, origem da ficha e Resolver sem supervisor. | `app/chamados/tests/test_central_supervisor.py:50`, `app/chamados/tests/test_smoke_central_abre_resolver.py:47` |
-
-### Teto conferido
-
-| Categoria | Adições | Teto |
-|---|---:|---:|
-| Produto | 19 + 1 import deslocado, isento | 20 |
-| Testes | 30 | 30 | [nao verificado]
-
-Nenhuma linha Python acrescentada acima de 160 colunas.
-
-### Seis defeitos para plantar
-
-| Mutante | Trecho literal e troca | Prova que deve cair |
-|---|---|---|
-| 1 | Retirar `atualizarPlacar();` de `painel_gestao.html:318`. | `test_central_supervisor.py:60`, Equipe permanece desatualizada. |
-| 2 | Trocar `supervisor_id: filtros.supervisor_id \|\| ''` por `supervisor_id: document.getElementById('f-supervisor').value` em `painel_gestao.html:66`. | `test_central_supervisor.py:73`, prévia e envio passam a B. |
-| 3 | Retirar `if (fe) new URLSearchParams(fe.dataset.voltaFiltrosPagina).forEach((v,k) => origem.searchParams.set(k,v));` de `painel_gestao.html:456`. | `test_central_supervisor.py:67`, origem incorreta. |
-| 4 | Retirar `if (!campo) return;` de `painel_gestao.html:604`. | `test_smoke_central_abre_resolver.py:47`, navegação interrompida. |
-| 5 | Retirar `@media(max-width:600px){ #toolbar-chamados .hx-filtro-uma-linha{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}` de `painel_gestao.html:27`. | As três provas a 375 px de `test_smoke_central_limpa.py:145,192,349`. |
-| 6 | Voltar `from colaboradores.services.estrutura import recorte_supervisor` para dentro de `placar_json`, retirando-o de `views.py:14`. | `bin/import_tardio_contra_o_ar.py:196`, mediante o hash em produção anterior ao símbolo. |
-
-### Sem prova executada
-
-- RED, mutantes, suíte e os três smokes a 375 px [nao verificado]. [nao verificado]
-- Voltar real da ficha, resposta atrasada durante paginação e subida real [nao verificado].
-- Cobrança na ausência do recorte possui a guarda em `app/templates/chamados/painel_gestao.html:63`, mas ficou sem prova específica.
-
-Nenhuma decisão ficou de fora do teto. Certificação pendente pela sessão.
-
-_2751 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2752 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
