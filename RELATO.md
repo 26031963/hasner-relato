@@ -33014,3 +33014,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 13:57 colhido ENTRADA-LOTE28-0101 r.rc (13:56 rc=0): 17 linhas de ferramentas, nenhuma abre obra; 16 fecham e uma espera palavra
 - 13:59 superado PILULA-UMA-MEDIDA r_colabg1/r.rc (13:58 rc=1): a primeira prova da gaveta da ficha; vale a r_colabg2, no conteúdo consertado
 - 13:59 superado PILULA-UMA-MEDIDA verif_colabg1/r.rc (13:58 rc=2): a leitura é a verif_colabg2, atrás da prova nova
+- 14:01 colhido ENTRADA-LOTE27-0101 r.rc (13:59 rc=0): 14 linhas do carimbo do dia e de laudos antigos, nenhuma abre obra; duas esperam palavra
+- 14:01 DESPACHO ENTRADA-LOTE29-0101: a) 14 linhas de competência entregue, desligamento e plantio -> Codex | DESPACHO ENTRADA-LOTE30-0101: a) 15 linhas do que a tela e o relatório dizem -> Codex
+- 14:05 colhido CENTRAL-DE-ACAO-LISTA-F5 c74/rodada_a/elos/r.rc (14:04 rc=0): conferência de montagem 18 de 18
