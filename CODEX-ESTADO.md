@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 04:01** · publicado em **01/01/2027 04:02** (UTC-3)
+> Ultima resposta processada: **01/01/2027 04:04** · publicado em **01/01/2027 04:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 04:04 · sessao 1865348e8e87 · - · - · origem=Ronald (tmux)
+
+Regras 1–22 e 26–35 conferidas na cópia e comunicadas ao agente principal, com as referências de código e testes. [nao verificado]
+
+Destaques:
+
+- A medida do item (4) consta em `app/docs/RELATO.md:32363`: 54 pessoas, 117 semanas, 10.756 minutos legais. A classificação soma 10.757 minutos, diferença de um minuto [nao verificado].
+- A fatia 2B permanece guardada, com defeitos conhecidos de atribuição do dia. `app/docs/BACKLOG.md:1785`.
+- O teto de tolerância de 20 minutos foi substituído pela régua legal ou convencional, implementada na fatia 5. `app/docs/CORTES.md:4638`, `app/ponto/calculador/pontualidade.py:133-137`.
+- As fatias 8 e 10 guardadas apresentam incompatibilidade entre chamadas de `noturno_dos_julgados`. A combinação efetiva permanece [nao verificado]. Anexos x_2 e x_3, alterações de `diff_calculador.py`.
+
+Testes conferidos por leitura. Execução nesta cópia [nao verificado]. [nao verificado]
 
 ## 01/01 04:01 · sessao 571ba970e775 · PILULA-UMA-MEDIDA · verificador · origem=Code
 
@@ -1257,60 +1270,4 @@ Reaproveitar as tabelas e auxiliares de `app/core/tests/test_ia_operador.py:39-7
 - **Junção.** Conferir também `visiveis` usado sem definição local na prévia comum da cópia. `app/core/views_ia.py:506,547`.
 - **PERGUNTAS DE LEI: 0.** O aval manda devolver o laudo se estourar o teto. `app/docs/CORTES.md:4740`.
 
-## 01/01 01:41 · sessao ebcf387d04a2 · HAIKU-OPERADOR-FAZ · construtor · origem=Code
-
-RESUMO: verde | proximo: Code conferir RED, mutantes, suíte e opus final | onde: app/core/views_ia.py:999
-
-Junção entregue na cópia, sem commit. [nao verificado]
-
-## Decisões
-
-| Decisão | Entrega |
-|---|---|
-| J-1 | Operador ligado à porta do chat, com recuo para o caminho anterior. `app/core/views_ia.py:999` |
-| J-2 | Prévia e lote usam `_armar_proposta` do ar. `app/core/views_ia.py:164`, `:543` |
-| J-3 | Cancelamento limpa a memória. Sim sem proposta recebe recusa local. `app/core/views_ia.py:993`, `app/core/intake_operador.py:314` |
-| J-4 | Buscas aparecem acima da resposta, usando `textContent`, inclusive no recuo. `app/templates/core/_copiloto.html:159`, `app/core/views_ia.py:1001` |
-| J-5 | Ausência consulta a elegibilidade existente e passa pelo juiz do ar. `app/core/intake_operador.py:239`, `app/core/views_ia.py:1045`, `app/ponto/services/checar_ausencia.py:24` |
-| J-6 | Smoke anterior preservado, acrescentados o caso dos dois homônimos ativos e a busca como texto. `app/core/tests/test_smoke_operador_botoes.py:43`, `:120`, `:152` |
-
-Os selos do caminho anterior usam o dublê `sem_operador`, preservando suas respostas esperadas. Isso exigiu alcançar também `app/core/tests/test_ia_botoes_da_proposta.py:45`, além de `app/core/tests/test_ia_escreve_com_sim.py:51`.
-
-A geração dos botões, a identidade da proposta, a trava e o gasto permanecem centralizados nas funções do ar. `app/core/views_ia.py:248`, `:254`, `:970`.
-
-## Tamanho da junção
-
-Resultado de `git diff --numstat HEAD`:
-
-```text
-16   6   app/core/intake_operador.py
-3    1   app/core/tests/test_ia_botoes_da_proposta.py
-3    1   app/core/tests/test_ia_escreve_com_sim.py
-73   9   app/core/tests/test_ia_operador.py
-99   0   app/core/tests/test_smoke_operador_botoes.py
-26  16   app/core/views_ia.py
-8    1   app/templates/core/_copiloto.html
-```
-
-**Total de 228 adições e 34 remoções.** Maior linha nova medida em 135 colunas.
-
-## Seis defeitos para plantar
-
-| Trecho literal | Troca | Teste que deve cair | [nao verificado]
-|---|---|---|
-| `if not cancelar and (resposta_operador := intake_operador.atender(request, pergunta)) is not None:` | `if False:` | `test_origem_no_chromium` |
-| `request.session.pop(intake_operador.MEMORIA, None)` | `pass` | `test_memoria_expira_ou_cancela` |
-| `if via._e_um_sim(pergunta):` | `if False:` | `test_sim_sem_proposta_nao_vai_ao_modelo` |
-| `buscas = getattr(request, '_buscas_ao_conversar', None) or getattr(request, '_buscas_ao_recuar', None)` | `buscas = None` | `test_busca_continua_visivel_no_recuo` e `test_busca_ao_conversar_nao_arma_proposta` |
-| `linha.textContent=busca;` | `linha.innerHTML=busca;` | `test_linha_de_busca_e_texto` |
-| `ativos = [p for p in candidatos if p['ref'] in elegiveis]` | `pass` | `test_ausencia_respeita_a_situacao_da_pessoa_na_previa` |
-
-Testemunhas em `app/core/tests/test_ia_operador.py:136`, `:164`, `:214`, `:219`, `:392` e `app/core/tests/test_smoke_operador_botoes.py:120`, `:152`. Morte dos mutantes **[nao verificado]**.
-
-## Prova pendente
-
-A análise sintática dos seis arquivos Python modificados e `git diff --check` passaram. RED efetivo, suíte, Chromium, mutantes e comportamento em execução **[nao verificado]**, conforme o rito reservado à sessão. [nao verificado]
-
-Os itens (2), (3) e (4) do aval ficam para a próxima etapa (`app/docs/CORTES.md:4726`).
-
-_2763 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2764 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
