@@ -1,3 +1,4 @@
+
 AVISO: CLEAR devido desde 05:16
 AVISO AO RONALD (05:40 01/01): COLABORADORES, A LISTA NO MODELO DA CASA. Responde aprovada ou volta. A lista ganhou o título, os campos de filtro, os botões e as marcas das outras telas; letra 11, linha de 28 pixels, 25 por página, na mesma ordem e com as mesmas sete colunas. As marcas senha, rev e A definir viraram a mesma pílula amarela. A ficha continua como era por dentro, só que abre com o nome da pessoa no título. O nome e os botões de página andam também pelo teclado. Nada do que se pergunta ao banco mudou. Veja em Colaboradores. Fotos de antes e depois em logs/PILULA-UMA-MEDIDA/colaboradores/. A peça 2, a ficha por dentro, abre quando a gaveta da ausência também estiver no ar.
 AVISO: DISCO-VIGIA / em 76%, volume do Postgres de prod em 76% (mesmo dispositivo do /) (limiares 75% AVISO, 85% PAREI); ultima passada da retencao: / 76% antes, 76% depois; detalhe na secao Disco do ESTADO
@@ -360,6 +361,7 @@ RESPONDIDA por clear_auto (09:51 29/12; o /clear veio colado no texto do aval e 
 
 RESPONDIDA por clear_auto (08:21 29/12; o /clear chegou no meio do turno e não limpou, a sessão segue com o mesmo contexto): PAREI: ! CLEAR | espera Ronald
 
+RESPONDIDA por construtor_1 (06:23 01/01, censo fechado): PAREI: censo-GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO | espera Codex
 RESPONDIDA por construtor_2 (03:41 29/12, censo fechado): PAREI: censo-GESTAO-DE-CAMPO-CELULAR | espera Codex
 
 RESPONDIDA por REARMA B3 FOLHA-GESTAO-ETAPA-3 (29/12 09:47:33 por ronald, trilha logs/sessao/disjuntor.log): antes: PAREI: ! FOLHA-GESTAO-ETAPA-3 B3 | espera Ronald, só esta obra -- (09:33 29/12) a tela Folha é a 2ª peça do primeiro comboio e segura as três de cima (CRON, falta com abono e botão da escala). A leitura final reprovou às 03:43, foi curada, e outra leitura aprovou às 03:52 a árvore que sobe (c897609a); a troca do menu também foi aprovada, às 08:42 (5645de34). O disjuntor não solta sozinho porque a reprovação chegou a ele sem a classe escrita, e nesse caso só o Ronald rearma. O código não tem ponto aberto.
@@ -20268,6 +20270,14 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 06:24:18 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:68dfbdbacf (356 car., na trilha privada)
+
+**01/01 06:23:12 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:77ab49b89c (59 car., na trilha privada)
+
+**01/01 06:23:06 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:77ab49b89c (59 car., na trilha privada)
+
+**01/01 06:23:00 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:77ab49b89c (59 car., na trilha privada)
+
 **01/01 05:16:07 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:7af1cfdc45 (488 car., na trilha privada)
 
 **01/01 04:13:40 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5d698a66e4 (270 car., na trilha privada)
@@ -32672,3 +32682,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:14 DESPACHO GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO: dossiê e medida em produção -> Codex sonda | construtor -> Codex, na vaga livre
 - 06:20 bibliotecas, parte 1 de 4: 4.946 testes, uma queda. O juiz que diz se o pedido chegou inteiro responde 'não sei' para JSON na versão nova; as outras partes seguem a partir de 07:15
 - 06:20 DESPACHO ESMERIL-V2: quem manda JSON grande às portas da casa, para o aviso das bibliotecas -> Codex leitura
+- 06:22 colhido GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO dossie_0101/r.rc (06:21 rc=0): 200 correções saem em duas linhas em 120 dias; quatro cliques ganham frase (confirmar trabalho, encerrar perguntas, arquivar um atendimento, cadastrar feriado)
+- 06:22 DECIDIDO (técnico, PARADA 5): o prazo de 10 segundos do mesmo clique, que já existe no arquivo, vale também para corrigir e validar; arquivo em lote segue contado como sistema, porque daria centenas de linhas
+- 06:22 PUXADA GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO -> vaga 1: construtor Codex
+- 06:24 colhido ESMERIL-V2 libs6_json/r.rc (06:23 rc=0): fotos e documentos não mudam com a biblioteca nova; o acerto do juiz pede cerca de 5 linhas, serve às duas versões e espera a palavra do Ronald no aviso final
+- 06:24 DESPACHO ENTRADA-LOTE11-0101: nove linhas de sobras de produto pelas perguntas da entrada -> Codex leitura
