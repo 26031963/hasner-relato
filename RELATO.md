@@ -33325,3 +33325,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:58 colhido AEJ-GERADOR laco_livro14/r.rc (18:57 rc=0): mesma classe, sim. A opção (a) aguenta: gravar toda confirmação com a marca e juntar na contagem; 205 a 210 de 240 e 365 a 370 de 370. Entra junto o pedido de quem ainda não terminou o primeiro acesso. Espera a palavra do Ronald.
 - 18:58 colhido ENTRADA-LOTE57-0101 r.rc (18:58 rc=0): dezenove linhas com destino no BACKLOG. Nenhuma obra nova; o nome com apóstrofo vira fatia da PILULA-UMA-MEDIDA, e três esperam palavra (o vão da jornada, a revisão dos testes do inventário e a E4B dos 24).
 - 18:59 DESPACHO PILULA-UMA-MEDIDA: entrada e contrato dos erros pequenos de tela que sobraram das leituras -> Codex (dossie_tres_erros)
+- 18:59 colhido O280 construtor_j8/r.rc (18:58 rc=0): a cópia é igual ao ensaio; 16 de 20 de produto e 38 de 45 de teste, somando a volta e o acerto. A leitura sai quando a prova fechar.
