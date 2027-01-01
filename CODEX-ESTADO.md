@@ -1,7 +1,20 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 06:55** · publicado em **01/01/2027 06:55** (UTC-3)
+> Ultima resposta processada: **01/01/2027 06:56** · publicado em **01/01/2027 06:56** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 06:56 · sessao deacbe345ea9 · ENTRADA-LOTE12-0101 · leitura · origem=Code
+
+RESUMO: achado | proximo: nenhuma confirmada | onde: [nao verificado]
+
+Triagem incompleta. Os dez registros fornecidos permitem identificar os casos de origem, mas a leitura do código deste commit e dos cortes vigentes não foi realizada. [nao verificado]
+
+- Reabrir: 29.292 chamados com oferta recusada, medidos em 17/12. Cliques não medidos. [nao verificado]
+- Férias: `ValidationError` registrado como causa de erro 500. [nao verificado]
+- Empresas visíveis: falta confirmar o alcance e as portas irmãs. [nao verificado]
+- O47: 272 de 693 registros sem IP em 25/09, com absorção registrada pelo O43 em 07/12. [nao verificado]
+
+Nenhuma obra está autorizada a abrir com base nesta verificação incompleta.
 
 ## 01/01 06:55 · sessao 7881b11b38a2 · ACABAMENTO-LAUDO-FILA · verificador · origem=Code
 
@@ -823,85 +836,4 @@ Medida individual de todos os quinze [nao medido]. As sondas mínimas propostas 
 **PROIBIDO** — Fundir por proximidade de segundos apenas, alterar auditoria histórica, permissões, motor, escala, vínculo, competência exportada, migrations ou contratos dos juízes. CLAUDE.md:196-199; app/docs/CORTES.md:1948.
 **TETO** — Uma volta proposta, F1 e F2 somente. Conferir na abertura os arquivos das guardadas. Se houver colisão, aplicar CLAUDE.md:270-277.
 
-## 01/01 06:12 · sessao 6195f3350bc5 · ENTRADA-LOTE9-0101 · leitura · origem=Code
-
-RESUMO: achado | proximo: nenhuma | onde: app/docs/BACKLOG.md:883
-
-A cópia não contém `x_1_linhas.md`. Usei o anexo fornecido. O hash não pôde ser confirmado pela ausência dos metadados Git. [nao verificado]
-
-## 1. TIPOESCALA-ATO-POR-GET
-
-- **(0)** Vivo no código. A linha continua aberta, condicionada à medida. `app/docs/BACKLOG.md:883`
-- **(1)** Faz errado. As duas portas gravam sem exigir POST. A exclusão protege escalas com vínculos, histórico e filhas. `app/escala/views.py:165-179,567-594`
-- **(2)** [nao medido]. Sonda mínima: contar cópias e exclusões sem abertura anterior da tela, cruzando trilha e registros HTTP desde 27/12. Disponibilidade desses registros [nao verificado].
-- **(3)** Fechar a entrada independente até haver caso concreto. A própria linha indica a ESCOPO-POR-BASE como dona da eventual cura. `app/docs/BACKLOG.md:883`
-- **(4)** PILULA-UMA-MEDIDA alcança a tela Tipos de escala. Arquivo comum com a cópia guardada [nao verificado]. `app/docs/CORTES.md:4389`
-- **(5)** Teto proposto de uma volta se reaberta, somente nas portas e formulários. Alteração de dados de escala exige !. `app/docs/LEIS.md:67`
-- **(6)** O corte CONTAS-E-SETORES-2712-1925 preservou este saldo. A condição de abertura continua sendo a medida. `app/docs/CORTES.md:3017`
-
-## 2. FOLHA-EMPRESA-ESCONDIDA
-
-- **(0)** Vivo e duplicado no item 2 da FOLHA-GESTAO-SALDO. A etapa 2 encerrou em 27/12. `app/docs/BACKLOG.md:3102-3104`
-- **(1)** Faz errado. O seletor usa `empresas_visiveis`, mas a preferência e a escolha da empresa aceitam outra empresa existente. O Fechamento também recebe o identificador sem esse filtro. `app/folha/views_retrato.py:155-174; app/colaboradores/queries.py:78-86; app/ponto/views.py:1128-1141`
-- **(2)** [nao medido]. Sonda mínima: contar preferências e acessos referentes a empresas excluídas do seletor, com pessoas e competências atingidas.
-- **(3)** Fechar a entrada independente. O saldo existente exige caso concreto para abrir. `app/docs/BACKLOG.md:3103`
-- **(4)** Há dependência do juiz em `app/ponto/services/fechamento.py:511`, pelo Fechamento. Cruzamento com o diff guardado do motor novo [nao verificado].
-- **(5)** Uma volta proposta para eventual validação da seleção. Mão única pela área Folha. `CLAUDE.md:163-165`
-- **(6)** O prazo de espera pela etapa 2 já terminou. Continua valendo a condição de caso concreto. `app/docs/BACKLOG.md:3102-3104`
-
-## 3. CALENDARIO-NOME-REVELA
-
-- **(0)** Absorvido pela proteção da fatia 1 da ESCOPO-POR-BASE. `app/docs/CORTES.md:2973`
-- **(1)** Já faz certo para o supervisor de posto. `tem_acao` retira `editar_escalas` desse perfil. O cadastro curto exige esse direito antes de consultar nomes. `app/colaboradores/mixins.py:197-199,348-386; app/escala/views_wizard.py:168-181`
-- **(2)** Zero supervisores com a permissão, em 27/12, conforme anexo. `app/docs/BACKLOG.md:884`
-- **(3)** JA FAZ. Existe validação de nome único na própria porta de cadastro. `app/escala/folgas.py:813-819,926-943`
-- **(4)** Arquivo comum com obra guardada [nao verificado].
-- **(5)** Zero voltas. Mudar a unicidade do cadastro exigiria outro desenho e migration. `app/escala/models.py:1834`
-- **(6)** O corte ESCOPO-SO-VE-2712-1740 determina expressamente a recusa de toda edição desse supervisor. `app/docs/CORTES.md:2973`
-
-## 4. ESCOPO-POR-BASE-ISOLAMENTO-REGISTROS-LEGADOS
-
-- **(0)** Saldo registrado da fatia 3 dos arquivos. `app/docs/RELATO.md:29998-30000`
-- **(1)** A cópia examinada ainda apresenta a porta anterior, que autoriza a equipe por `is_staff`. O tratamento dos registros legados descrito no anexo pertence à fatia ainda aguardando a virada. `app/core/media_protegida.py:15-44; app/docs/CORTES.md:3793,3979`
-- **(2)** Em 29/12, um cliente, 422 caminhos antigos e zero caminhos citados por dois clientes. `app/docs/BACKLOG.md:3143`
-- **(3)** Fechar a entrada independente. Rever na entrada do segundo cliente, conforme o registro original. `app/docs/BACKLOG.md:3143`
-- **(4)** Arquivo comum com a ESCOPO-POR-BASE: `app/core/media_protegida.py:8`. Cruzamento com as seis obras guardadas solicitadas [nao verificado].
-- **(5)** Zero voltas agora. O teto da obra dona é de três fatias e três voltas. `app/docs/CORTES.md:3793`
-- **(6)** ESMERIL-NA-RUA-2912-0745 condiciona o pouso dos arquivos à virada das contas, autorizada pelo Ronald. O saldo específico espera o segundo cliente. `app/docs/CORTES.md:3793; app/docs/BACKLOG.md:3143`
-
-## 5. PUSH-DP-E-SUPERVISAO-SEM-DESTINO [nao verificado]
-
-- **(0)** Vivo e expressamente registrado sem construir. `app/docs/BACKLOG.md:3141`
-- **(1)** Faz errado. Os dois leitores de destinatários chamam `_enviar_push_usuario`, que retorna cedo quando falta ficha de colaborador. `app/chamados/push_utils.py:20-26,64-111`
-- **(2)** Em 29/12, 21 contas da Supervisão e 17 do DP sem ficha. Quantidade de avisos perdidos [nao medido]. `app/docs/CORTES.md:3866`
-- **(3)** Uniformes já possui aviso visual pela pílula do painel. Alcance equivalente para os demais avisos [nao verificado]. `app/colaboradores/services/uniformes.py:257-263`
-- **(4)** Cruzamento possível com o motor novo se a cura alterar `app/ponto/models.py:547` ou serviços de envio. Arquivo efetivamente comum ao diff guardado [nao verificado].
-- **(5)** Zero voltas agora. Uma entrega própria para contas de gestão pode exigir migration, sujeita a !. `app/ponto/models.py:547-556`
-- **(6)** UNIFORMES-PARTE-1-2912-2000 manda somente registrar. A emenda posterior libera push ao colaborador na fatia 2, exclusivamente. **ESPERA PALAVRA.** `app/docs/CORTES.md:3868,3873,4371`
-
-**Ronald, autoriza abrir a cura do push para as contas de gestão?** `app/docs/CORTES.md:3868`
-
-## 6. RESPOSTA-0700-TOQUE-NA-HORA
-
-- **(0)** Registrada para a próxima versão do aplicativo. `app/docs/BACKLOG.md:3046`
-- **(1)** O site exige interação com o relógio. A API atual recebe a resposta e encaminha ao escritor existente sem essa exigência. `app/chamados/views.py:1475-1492; app/api/views.py:2584-2633`
-- **(2)** Em 30/12, desde 01/09, 85 respostas recusadas de 34 pessoas, 29 respostas com sinal de aplicativo. Minutos por competência [nao medido]. `app/docs/BACKLOG.md:3046`
-- **(3)** A validação na origem cabe na próxima versão do aplicativo, conforme a decisão já tomada. `app/docs/CORTES.md:4177`
-- **(4)** Arquivo comum com obra guardada [nao verificado]. A porta atual usa o escritor de respostas existente. `app/api/views.py:2624-2626`
-- **(5)** Uma volta proposta na próxima versão. Código do aplicativo e necessidade de alteração da API [nao verificado].
-- **(6)** QUADRO-DAS-TELAS-3012-1506 libera o toque obrigatório na próxima versão, preservando a aceitação das respostas da versão atual. `app/docs/CORTES.md:4177`
-
-## Fecho
-
-| Linha do BACKLOG | Item | Saída | Motivo | Onde |
-|---|---|---|---|---|
-| TIPOESCALA-ATO-POR-GET | 1 | FECHAR | Falta medida de gravação indevida | BACKLOG.md:883 |
-| FOLHA-EMPRESA-ESCONDIDA | 1 | FECHAR | Saldo duplicado, sem caso concreto | BACKLOG.md:3103 |
-| CALENDARIO-NOME-REVELA | 1 | JA FAZ | Supervisor recortado tem edição recusada | mixins.py:360-361 |
-| ESCOPO-POR-BASE-ISOLAMENTO-REGISTROS-LEGADOS | 1 | FECHAR | Rever quando entrar segundo cliente | BACKLOG.md:3143 |
-| PUSH-DP-E-SUPERVISAO-SEM-DESTINO | 1 | ESPERA PALAVRA | Corte determina somente registro | CORTES.md:3868 | [nao verificado]
-| RESPOSTA-0700-TOQUE-NA-HORA | 1 | FATIA DE PRÓXIMA VERSÃO DO APP | Versão futura já determinada pelo Ronald | CORTES.md:4177 |
-
-**Nenhuma obra independente abre nesta entrada.** `CLAUDE.md:255-283`
-
-_2797 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2798 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
