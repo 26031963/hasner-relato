@@ -20289,6 +20289,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 15:29:30 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:9b62966509 (504 car., na trilha privada)
+
 **01/01 15:26:58 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:30ec0aa507 (4395 car., na trilha privada)
 
 **01/01 15:26:28 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:1b7f2564ef (854 car., na trilha privada)
@@ -33088,3 +33090,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 15:23 colhido AEJ-GERADOR construtor_livrov1/r.rc (15:23 rc=0): o vigia conta o livro, igual ao ensaio; commit refs/rescaldo/livrov1, sobe depois do livro.
 - 15:25 colhido AEJ-GERADOR r_livrov1/r.rc (15:25 rc=0): a parte do vigia passou inteira, com 5 de 5 defeitos pegos; sobe depois do livro, com leitura própria.
 - 15:26 colhido ESMERIL-DA-FABRICA construtor_receita3/r.rc (15:23 rc=0): a linha 78 trocada, só ela; commit refs/rescaldo/receita3, em prova dos dois selos.
+- 15:29 superado O280 r_jx/r.rc (15:29 rc=1): ensaio com o meu teste errado, o dia entrava como não encerrado; corrigido e refeito em r_jy.
+- 15:30 colhido ENTRADA-LOTE35-0101 r.rc (15:29 rc=0): 18 linhas lidas, nenhuma abre obra: 14 fechadas, 1 da O280, 1 ao DP, 1 da DIA-DA-BATIDA-JUIZ-UNICO e 1 espera o ! (O105).
+- 15:31 colhido ENTRADA-LOTE36-0101 r.rc (15:31 rc=0): 19 linhas lidas, nenhuma abre obra: 14 fechadas, 1 da O280, 3 ao DP e 1 espera palavra (GESTAO-HE-FATIA-2-LOTE-E-LIMITE).
+- 15:32 DESPACHO ENTRADA-LOTE37-0101: 21 linhas do BACKLOG sobre dia do turno, intervalo e folga -> Codex
+- 15:32 DESPACHO ENTRADA-LOTE38-0101: 21 linhas do BACKLOG sobre cartão, cadastro e trilha -> Codex
+- 15:32 colhido DESCARTADAS-SEM-LEITOR r_atraso1c/r.rc (15:32 rc=0): a contagem do vigia passou inteira, com 9 de 9 defeitos pegos; a leitura do Codex (verif_atraso2) abriu.
+- 15:34 colhido O280 r_js/r.rc (15:33 rc=1): sonda da junção: a fatia 8 mudou dois valores que a 10 lê; conserto e casos ajustados, prova completa em r_jz.
+- 15:35 superado ESMERIL-DA-FABRICA r_receita3/r.rc (15:35 rc=1): larguei com nohup, que faz o caso do sinal HUP do selo falhar; o varredor deu zero; refeita em r_receita3b sem nohup.
+- 15:35 colhido AEJ-GERADOR r_livro3c/r.rc (15:31 rc=0): o livro passou inteiro, com 28 de 28 defeitos pegos; a leitura do Codex (verif_livro4) abriu.

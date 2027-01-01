@@ -9,28 +9,28 @@ lista — ela e o que esta EM PE._
 
 | ID | obra | estado |
 |---|---|---|
-| **O1** | COERENCIA-PORTAO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O2** | FILTRO-COERENTE fatia 1 (Gabriel): o filtro do cartao nao aceita data final depois de onte | PAREI |
+| **O1** | FATIA DA O280 01/01 15:31 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O2** | FECHADA 01/01 15:31 | PAREI |
 | **O3** | Selo de CLASSE "artefato de estado obsoleto lido como sinal bom" — 5 casos em 22/09 (`mate | **FECHADA 30/09 23:0x** -- e a trava era |
 | **O4** | ESPERA PALAVRA 01/01 15:22 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O5** | DECK-30DIAS | **FECHADA 01/10 01:5x -- NO AR** |
-| **O6** | PORTA-RETRATAR-BATIDA | **FECHADA 01/10 02:0x -- a fatia estava  |
-| **O7** | COL857 / ORIGEM-DA-BATIDA | **FECHADA 01/10 02:3x -- as duas medicoe |
+| **O6** | FECHADA 01/01 15:31 | **FECHADA 01/10 02:0x -- a fatia estava  |
+| **O7** | LISTA AO DP 01/01 15:31 | **FECHADA 01/10 02:3x -- as duas medicoe |
 | **O8** | PDF-ROTULO-PARCIAL-E-PENDENTE | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
-| **O9** | PDF-E-O-ESPELHO | espera corte |
+| **O9** | FECHADA 01/01 15:31 | espera corte |
 | **O10** | TROCA-DE-PLANTAO | **CENSO REFEITO em 01/10 12:1x, antes de |
 | **O11** | FECHADA 01/01 15:22 | espera corte |
 | **O12** | FECHADA 01/01 15:22 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O13** | 14:11 01/01 lote 30 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O14** | ESPELHO-APP-DERIVA-DIA | espera aval |
-| **O15** | PAUTA-DP-DIAS-EM-ABERTO | **FECHADA: esta VIVA em prod, confirmado |
+| **O14** | FECHADA 01/01 15:31 | espera aval |
+| **O15** | LISTA AO DP 01/01 15:31 | **FECHADA: esta VIVA em prod, confirmado |
 | **O16** | PORTAS-SEM-CAUSA-CONHECIDA | **FECHADA: conferido hoje, a classe DESA |
 | **O17** | TRAVA-A-VAZIA-8H | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O18** | PARADAS-NAO-SAO-PARADAS | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O19** | BO-APP-ANDROID-ATESTADO | espera `!` |
+| **O19** | FECHADA 01/01 15:31 | espera `!` |
 | **O20** | FECHADA 01/01 15:22 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O21** | 14:11 01/01 lote 30 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O22** | AUSENCIA-REVERTER-REJEICAO | **FECHADA, e estava CONSTRUIDA: conferi  |
+| **O22** | FECHADA 01/01 15:31 | **FECHADA, e estava CONSTRUIDA: conferi  |
 | **O23** | FECHADA 01/01 15:22 | espera `!` |
 | **O24** | 01/01 07:19 | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O25** | 14:11 01/01 lote 30 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
@@ -110,21 +110,21 @@ lista — ela e o que esta EM PE._
 | **O98** | ESPERA PALAVRA 01/01 15:22 | espera aval |
 | **O99** | VERDADE-NAO-E-INCOMODA | espera `!` |
 | **O101** | A TRILHA DA ISENCAO E ENGOLIDA EM SILENCIO | espera aval |
-| **O102** | O RELOGIO RISCADO SAIU COM O DOBRO DO TEXTO | **FECHADA 30/09 22:3x** |
-| **O103** | COL900 -- A PORTA GANHA O MODO DIA | PAREI |
-| **O104** | ENTRADA SEM PAR DE 20 DIAS ATRAS NAO TEM COMO ACENDER | espera `!` |
-| **O105** | O TXT NAO E FUNCAO PURA DO GRAVADO | PAREI |
-| **O106** | 252 CELULAS FORAM JULGADAS ANTES DE SEREM REESCRITAS | **FECHADA 01/10 00:2x -- e o numero pela |
+| **O102** | FECHADA 01/01 15:31 | **FECHADA 30/09 22:3x** |
+| **O103** | FECHADA 01/01 15:30 | espera `!` |
+| **O104** | FECHADA 01/01 15:30 | espera corte |
+| **O105** | ESPERA ! 01/01 15:30 | PAREI |
+| **O106** | FECHADA 01/01 15:30 | **FECHADA 01/10 00:2x -- e o numero pela |
 | **O107** | FECHADA 01/01 15:22 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O108** | FECHADA 01/01 08:43 | espera `!` |
 | **O109** | 14:11 01/01 lote 30 | espera `!` |
 | **O110** | 14:11 01/01 lote 30 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O111** | 14:11 01/01 lote 30 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O112** | FECHADA 01/01 15:22 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
-| **O113** | PAINEL-SITUACIONAL-N+1 + PLACAR-EM-TURNO-DOIS-NUMEROS | espera `!` |
-| **O114** | CELULA-SEGUNDO-INTERVALO: a celula nao carrega o segundo intervalo, e motor e pareamento a | espera `!` |
-| **O115** | S5b-3-SPLITS: as TRES rubricas que o `DiaPago` paga e o calculador nao decide | espera `!` |
-| **O116** | A LAVRATURA DO `DiaPago` TEM UM SEGUNDO JUIZ DE DIA, e o O111 nunca a alcancou | **NO AR** desde o deploy de 18:27:52 (`a |
+| **O113** | FECHADA 01/01 15:31 | espera `!` |
+| **O114** | FATIA DA O280 01/01 15:30 | espera `!` |
+| **O115** | FECHADA 01/01 15:30 | espera `!` |
+| **O116** | FECHADA 01/01 15:30 | **NO AR** desde o deploy de 18:27:52 (`a |
 | **O117** | DOIS CORTES DELE COLIDEM sobre celula que EXISTE com `dna.marcos` NULO | espera `!` |
 | **O118** | A GRADE CASAVA A PRIMEIRA PAUSA, NAO TODAS | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O119** | 14:11 01/01 lote 30 | espera `!` |
@@ -134,11 +134,11 @@ lista — ela e o que esta EM PE._
 | **O123** | O-PENDENCIAS-DISPUTA-N+1 | espera aval |
 | **O124** | PARAMETROS-SEM-EFEITO-16-CAMPOS | espera `!` |
 | **O125** | R2-A-LISTA-TEM-DE-ALCANCAR | NAO ABRE (ENTRADA-DE-OBRA, 13/12 18:12): |
-| **O126** | FLIP-ARIDADE | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O126** | FECHADA 01/01 15:31 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O127** | FLIP-LE-AS-DUAS-PAUSAS | **fila 1, atras da O124.** Nao entrou na |
-| **O128** | O122-ETAPA-1-INCOMPLETA | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
+| **O128** | FECHADA 01/01 15:31 | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O129** | DECLARAR O WIZARD DE ESCALA. | fila 1, atras da O127. **Nao e fatia de  |
-| **O130** | EM ABERTO DIZ O QUE FALTA | espera `!` |
+| **O130** | FECHADA 01/01 15:31 | espera `!` |
 | **O131** | UM CARREGADOR DE CANDIDATOS | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O132** | A MEDIDA QUE AGENDA O CRON NAO SE DEFENDE DE SI | espera `!` |
 | **O133** | CLEAR-NO-MARCO | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
@@ -148,7 +148,7 @@ lista — ela e o que esta EM PE._
 | **O137** | ESMERIL-NO-RASTRO | espera aval |
 | **O138** | DADO DERIVADO DO GIT NAO SE GRAVA EM ARQUIVO QUE VAI NO PUSH | fila 2, raia `wt-ui` nao serve (e `bin/` |
 | **O139** | PAPEL-PRAZO | espera corte |
-| **O140** | O FURO DO DIA NAO E LAVRADO, E POR ISSO TODO LEITOR DA PALAVRA PAGA UMA VOLTA DE MOTOR | espera `!` |
+| **O140** | 01/01 15:30 | espera `!` |
 | **O141** | K4 BAIXA CONFORME, K1 GANHA O CRIVO, K6 GANHA DEFINICAO | espera corte |
 | **O142** | `turnos_do_colab` RESPONDE DIFERENTE CONFORME A JANELA, e os 33 dia-colab sao isso | espera corte |
 | **O143** | DIA COM BATIDA REAL E SEM VINCULO QUE O CUBRA E DONO CADASTRO, nao ESTRUTURA | **NO AR** 14/12 02:23 em dfbbb4289: list |
@@ -217,7 +217,7 @@ lista — ela e o que esta EM PE._
 | **O207** | VINCULO-INICIO-DECLARADO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O209** | A ATA DA FROTA ESTA STALE CONTRA O JUIZ DE HOJE | espera `!` |
 | **O210** | A DERIVA DA COMPETENCIA 10: 174 de 572 fechamentos | espera corte |
-| **O211** | REGUA-PELA-EMPRESA | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
+| **O211** | FECHADA 01/01 15:30 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O212** | O INCREMENTAL DA SOMBRA NAO FECHA A FK DO CADASTRO | **fila 2, pouso de INSTRUMENTO proprio** |
 | **O213** | O TIPO DERIVADO DO MOTIVO DISCORDA DO TIPO DA ATA NO MESMO MARCO | BAIXA INVENTARIO-PODA 07/12: B (prova lo |
 | **O214** | HE-DECISAO-EM-ESCALA | espera `!` |
@@ -233,7 +233,7 @@ lista — ela e o que esta EM PE._
 | **O224** | FECHADA 01/01 15:22 | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O225** | UM ROTULO DE EFEITO SEM NENHUM LEITOR DE TEMPLATE | livre -- e tela e tag, nao numero. Fila  |
 | **O226** | DUAS VERDADES SOBRE "ESTE PARAMETRO TEM EFEITO" | livre. Fila de INSTRUMENTO (ordem dele d |
-| **O227** | O GUARDA DA L-092 RECUSA LEITURA | espera corte |
+| **O227** | FECHADA 01/01 15:30 | espera corte |
 | **O228** | ESMERIL-CELULA-TURNO | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O229** | OS IRMAOS DA O145 -- o que o censo dos dois leitores achou e a O145 NAO cura | **na fila, nenhum comecado** -- nascem d |
 | **O230** | SONDA-LEITURA-[nome]: o dev da casa le TUDO e nao escreve em nada | **POUSO 1 FECHADO** 09/10 14:1x: `bin/so |
