@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 01/01/2027 05:13:07.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (39.7 MB). Acoes na janela: **1030**.
+**Medido em 01/01/2027 05:15:02.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (39.8 MB). Acoes na janela: **1032**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 05:14:46 | Bash |  | `cd /home/ronald/saas-hasner; H=logs/HAIKU-OPERADOR-FAZ; W=$(cat $H/construtor_u1/wt.txt); F=app/core/tests/test_ia_operador.py; grep -c "('joao da silva', 'joao', True)))" $W/$F; sed -i "s/('joao da silva', 'joao', True)))/('ferias joao da silva', 'joao', True)))/" $W/$F; git -C $W diff --numstat; grep -n "'ferias joao da silva'" $W/$F \| awk '{print length($0)}'; git -C $W add $F && git -C $W com ...` |
+| 05:13:31 | Bash |  | `cd /home/ronald/saas-hasner; . logs/CENTRAL-DE-ACAO-LISTA-F5/rotina_viva.sh; rotina_viva \| grep noturno && printf '%s\n' "colhido HAIKU-OPERADOR-FAZ construtor_u1/r.rc (05:05 rc=0): última volta entregue, 70 de 70 e 130 de 130; cinco checagens verdes sobre o c71 (feaeae817d); prova com 25 defeitos na pista e leitura armada atrás dela" "DESPACHO HAIKU-OPERADOR-FAZ: prova r_u1 -> pistas \| leitura  ...` |
 | 05:08:21 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 60 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 -o $r = 3 ] && { timeout 300 bash -c "until [ -s logs/HAIKU-OPERADOR-FAZ/r_u1/r.rc ] \|\| { find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -v construtor_u1 \| grep -q . && python3 bin/rc_sem_colher.py \| grep -qv construtor_u1; }; do /usr/bin/sleep 5; done ...` |
 | 05:08:17 | Bash |  | `cd /home/ronald/saas-hasner; H=logs/HAIKU-OPERADOR-FAZ; V=$H/verif_u1; mkdir $V; S=$(cat $H/r_u1/sha.txt); echo $S > $V/sha.txt; git diff refs/rescaldo/haiku-r1 refs/rescaldo/haiku-u1 -- app > $V/x_1_ultima_volta.patch; git diff $S^ $S -- app mensageria bin > $V/x_2_peca.patch; cp logs/avais/HAIKU-MORDE-ULTIMA-VOLTA-3112-0825/x_1_aval.txt $V/x_3_aval.txt; cp $H/verif_r1/r.md $V/x_4_leitura_da_volt ...` |
 | 05:07:54 | Bash |  | `cd /home/ronald/saas-hasner; H=logs/HAIKU-OPERADOR-FAZ; ls $H/verif_r1; cat $H/verif_r1/q.md \| cut -c1-1400; cat $H/verif_r1/lanca.sh` |
