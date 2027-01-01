@@ -1,7 +1,63 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 13:54** · publicado em **01/01/2027 13:54** (UTC-3)
+> Ultima resposta processada: **01/01/2027 13:55** · publicado em **01/01/2027 13:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 13:55 · sessao 7780467fadad · - · - · origem=Ronald (tmux)
+
+- 747(4) **JA FAZ**. Absorvida e pousada em 19/12, proteção dos dois mensais da competência 09, sem alteração monetária. app/docs/BACKLOG.md:1555, app/docs/CORTES.md:1097, app/ponto/services/fechamento.py:2118.
+- 747(6a) **LISTA AO DP**. Sincronizador conserva regra própria para não administrativos. Alteração de vínculo exige !. app/colaboradores/management/commands/sincronizar_feriado_admin.py:44–61, app/escala/models.py:1165–1187.
+- 747(6b) **LISTA AO DP**. Copiador retroativo conserva flag diretamente, mesmo quando cargo administrativo ou posto declarado exigem consultar juiz. app/colaboradores/services/vinculo.py:1082–1089, app/colaboradores/services/feriado_do_posto.py:194–208.
+- 747(6c) **JA FAZ**. Veto do posto permanece por contrato específico de posto fechado. app/ponto/management/commands/detectar_ausencias.py:621–637.
+- 1023 **FECHAR**. Via nula zero em 02/11, apply preservou 21 TXT e zero campos alheios ao status. app/docs/BACKLOG.md:1022–1023, app/docs/RELATO-ARQUIVO.md:48100.
+- 1026 **FECHAR** nesta entrada, sem dano atual demonstrado. Três células antigas com rótulo congelado, D5 pula status existente. app/docs/RELATO-ARQUIVO.md:48099, app/ponto/services/cartorio.py:995–1011.
+- 1037 **JA FAZ**. Pousada 04/11 às 16:3x, mapa integrado à API e campo aditivo. app/docs/RELATO-ARQUIVO.md:47966, app/api/views.py:1493–1511,1558,1623.
+- 955 **FECHAR**. Contador e motivos existentes, fechada 13/12 18:22. app/docs/BACKLOG.md:955, app/chamados/services/fio.py:1837–1867,2360–2405.
+- 957 **FECHAR** como entrada de construção. Definição distinta já explícita, medir mudança de dono exige dois retratos do mesmo universo. app/chamados/services/vigia_fio.py:505–509,688–709, app/escala/services/cadastro_realidade.py:1417–1441.
+
+Sondas detalhadas e campos conferidos foram encaminhados ao agente principal. Nenhuma medição em produção foi executada.
+
+## 01/01 13:55 · sessao e7113a2ff3a9 · - · - · origem=Ronald (tmux)
+
+- **786 — JA FAZ.** Selo corrigido em 6fc0dd6a3, push registrado com rc 0 às 15:1x de 14/11. Igualdade atual entre referências [nao verificado]. `bin/tests/test_codex_estado.sh:98–115`, `app/docs/RELATO-ARQUIVO.md:46077`, `app/docs/CORTES.md:890`.
+- **991 — FECHAR.** Contagem exige triagem procedente. Contador complementar continua ausente, sem dano medido. `bin/disjuntor.py:1701–1726`, `bin/disjuntor.py:1810–1811`, `app/docs/BACKLOG.md:1218`.
+- **1000 — FECHAR.** Raiz local ainda existe, merge já consulta raiz da casa. Zero ocorrências registradas em 31/10. `bin/disjuntor.py:138`, `bin/commit_msg.sh:48`, `app/docs/BACKLOG.md:1000`.
+- **1001 — FECHAR.** Identidades ainda recebem tratamentos diferentes. Ocorrências [nao medido]. `bin/disjuntor.py:753–764`, `bin/disjuntor.py:1717–1726`.
+- **1002 — JA FAZ parcialmente.** Perda da trilha tratada pela obra B3-NAO-SEI-TRIAGEM, pousada em 04/12 às 16:07. Resíduo da chave sem ocorrência demonstrada deve fechar. `app/docs/RELATO.md:25362`, `bin/disjuntor.py:1734–1806`.
+- **1005 #9 — FECHAR.** Stop deve avisar, merge recusa erro. Exceção genérica residual sem dano medido. `app/docs/CORTES.md:992–995`, `bin/commit_msg.sh:48–52`.
+- **1005 #10 — FECHAR.** Reconhecedor continua textual. Final reconhecido sem obra já é recusado. `bin/disjuntor.py:204–206`, `bin/disjuntor.py:4378–4384`.
+- **1005 #11 — JA FAZ.** Painel B3 apresenta “nao sei” quando trilha ilegível. Resíduo distinto no MAIS-CODEX sem dano medido. `bin/disjuntor.py:4555–4575`, `bin/tests/test_disjuntor.sh:1926–1938`.
+
+Nenhuma abertura recomendada. Ocorrências de instrumento não permitem identificar colab-dia por ORM. Impacto de dezembro e janeiro [nao verificado].
+
+## 01/01 13:54 · sessao 9607cca5a347 · - · - · origem=Ronald (tmux)
+
+RMDIR 783–785: nenhum subitem abre obra independente. A decisão combina ausência de dano demonstrado para os subitens específicos e saídas existentes. `CLAUDE.md:255–283`, `app/docs/CORTES.md:5147–5163`.
+
+| Linha | Item | Saída | Evidência |
+|---|---|---|---|
+| 783 | 1 | FECHAR | Casos e mutantes seguem intercalados. `bin/tests/test_rm_com_guarda.sh:63–100,199–230` |
+| 783 | 2 | FECHAR | Criação principal de DADOS precede `_nomes`. `bin/codex_pergunta.sh:895,915–926` |
+| 783 | 3 | FECHAR | Aspas ainda ausentes, dano [nao verificado]. `bin/molde_fatia/rodar.sh:10`, `bin/molde_autocura/rodar.sh:9`, `bin/tests/test_vigia_sem_veredito.sh:15` |
+| 783 | 4 | FECHAR | Selo pressupõe HUP capturável, dano atual [nao verificado]. `bin/tests/test_rm_com_guarda.sh:329–342` |
+| 784 | 5 | JA FAZ | Cinco montagens sem staticfiles, seis quando disponível. `bin/arvore_do_push.sh:50–55,80–81` |
+| 784 | 6 | FECHAR | Docker falso é desenho da prova. `bin/tests/test_rm_com_guarda.sh:104–125` |
+| 784 | 7 | FECHAR | Chamador normal deriva alvos da porta. `bin/suite.sh:161–175,843–851` |
+| 784 | 8 | FECHAR | Fragilidade latente, dano [nao verificado]. `bin/suite.sh:63–64,91–94` |
+| 784 | 9 | JA FAZ | Timeout devolve 75 pela lei. `bin/trava_teste.sh:173–175,312–327`, `app/docs/LEIS.md:103` |
+| 784 | 10 | JA FAZ | RC 127 preservado, com prova própria. `bin/suite.sh:176–183,937–943`, `bin/tests/test_rm_com_guarda.sh:329–334` |
+| 784 | 11 | FECHAR | Prova com trava falsa, falha real [nao verificado]. `bin/tests/test_rm_com_guarda.sh:310–344` |
+| 784 | 12 | FECHAR | Porta avulsa segue sem trava, corrida [nao verificado]. `bin/suite.sh:96–103` |
+| 784 | 13 | FECHAR | ALVOS segue texto com nomes fixos. `bin/suite.sh:843–851,884–889` |
+| 785 | mkdir | FECHAR | Precondição segue no código, falha medida [nao verificado]. `bin/simular_folha.sh:48–56`, `bin/sombra.sh:180–190`, `bin/sonda_frota.sh:37–47` |
+| 785 | INT | FECHAR | Repasse existente, chegada ao contêiner [nao verificado]. `bin/suite.sh:904–923` |
+| 785 | RED recorte | FECHAR | Ajuste de prova. `bin/tests/test_rm_com_guarda.sh:395–419` |
+| 785 | Quem mais lê | FECHAR | Afirmação sobre 0134255e3 [nao verificado]. |
+| 785 | 128+N | JA FAZ | Resíduo preservado deliberadamente até próxima vez. `bin/suite.sh:179–183` |
+
+Medidas da família: em 18/12 às 08:39, volta consumiu 2684 segundos e deu rc1 por ponto vazio. Às 10:18, duas pastas vazias davam rc1, removidas davam OK. A saída existente é `--limpa-montagens`. `app/docs/RELATO.md:16724,16809`, `bin/suite.sh:96–103`. Em 21/12 às 19:20, a mesma saída removeu resíduos e permitiu relançar. `app/docs/RELATO.md:14400–14403`.
+
+O runner reabriu apenas para receita de prova r_, com proibição de modificar `bin/suite.sh` ou `bin/codex_pergunta.sh`. Nenhuma dessas filas é fatia dessa autorização. `app/docs/CORTES.md:5147–5163`, `app/docs/LEIS.md:918`. Teto proposto zero. Incidência de cada defeito em 12/2026 e 01/2027 [nao medido]. Sonda pertinente conta recusas e minutos por causa nos recibos da ferramenta, cujos dados não foram fornecidos.
 
 ## 01/01 13:54 · sessao daaf5b96e85f · - · - · origem=Ronald (tmux)
 
@@ -589,174 +645,4 @@ Diff entregue na cópia. Sintaxe conferida por AST. Suíte, RED executado e cert
 
 **PERGUNTAS DE LEI: 0**
 
-## 01/01 13:21 · sessao a38db2187a6e · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: achado | proximo: executar RED-CERTO, comparar consultas da BASE e validar no navegador | onde: app/colaboradores/tests/test_gaveta_da_ficha.py:89
-
-A construção está entregue na cópia, dentro dos dois tetos e sem commit. A certificação fica com a sessão. [nao verificado]
-
-### G-1 a G-11
-
-| Item | Entrega |
-|---|---|
-| G-1 | Título Colaborador e classificação pelo endereço da ficha em `app/templates/core/_drawer_generico.html:15-21`. |
-| G-2 | Moldura compartilhada com a ausência e rolagem da aba em `app/static/css/hasner-ponto.css:413-434`. Proteção para janela baixa em `:452-458`. |
-| G-3 | Proteção contra resposta atrasada estendida à ficha, inclusive na troca para GPS, em `app/templates/core/_drawer_generico.html:16` e `app/static/js/geo-colab-map.js:35`. |
-| G-4 | Caminho de foco compartilhado, com uma linha dedicada à devolução do foco em `app/templates/core/_drawer_generico.html:108`. |
-| G-5 | Quatro ações no alto, com ícones, letra 12 e Reativar condicional em `app/templates/colaboradores/partials/painel_colaborador.html:10-30`. |
-| G-6 | Quadro branco com os sete campos na ordem solicitada em `app/templates/colaboradores/partials/painel_colaborador.html:73-166`. |
-| G-7 | Cores preservadas em `app/static/css/hasner-ponto.css:443-450`, `:556` e `:558`. |
-| G-8 | Quatro símbolos substituídos pelos ícones da casa em `app/templates/colaboradores/partials/painel_colaborador.html:120`, `:132`, `:142` e `:152`. |
-| G-9 | Regra compartilhada de quebra do nome comprido em `app/static/css/hasner-ponto.css:423-426`. |
-| G-10 | Rolagem da tabela em `app/templates/colaboradores/lista.html:10-12`, reservando espaço para a paginação. |
-| G-11 | Prova nova com 60 colaboradores, duas cascas, duas alturas, quatro portas, mouse e teclado em `app/colaboradores/tests/test_gaveta_da_ficha.py:89-124`. |
-
-As expressões e condições Django da ficha foram comparadas antes e depois. O conjunto de expressões é idêntico. O cabeçalho comum, `rotulo_escala`, o bloco O que fazer e o conteúdo das três outras abas foram preservados. `app/templates/colaboradores/partials/painel_colaborador.html:8`, `:47`, `:97`, `:172-218`.
-
-### Teto
-
-| Arquivo | Linhas que entram |
-|---|---:|
-| `app/static/css/hasner-ponto.css` | 34 |
-| `app/static/js/geo-colab-map.js` | 1 |
-| `app/templates/colaboradores/lista.html` | 3 |
-| `app/templates/colaboradores/partials/painel_colaborador.html` | 73 |
-| `app/templates/core/_drawer_generico.html` | 11 |
-| **Produto bruto** | **122** |
-| Linhas exclusivamente movidas | −12 |
-| **Produto líquido** | **110/110** |
-| Teste novo | 124 | [nao verificado]
-| Testes existentes | 6 | [nao verificado]
-| **Teste total** | **130/130** | [nao verificado]
-
-As 12 linhas movidas são do `painel_colaborador.html`, nas seguintes posições BASE → cópia.
-
-- 153–154 → 13–14: Perfil e fechamento.
-- 161–162 → 17–18: Editar e fechamento.
-- 176–177 → 21–22: Vincular e fechamento.
-- 163 → 23: condição de Reativar.
-- 165–166 → 25–26: confirmação e CSRF.
-- 168–169 → 28–29: fechamento do formulário e da condição.
-- 178 → 30: fechamento do quadro de ações.
-
-A identidade dessas 12 linhas foi conferida por comparação textual. A maior linha nova tem 239 colunas.
-
-### Leitores existentes
-
-Foram alteradas exclusivamente as seis expectativas autorizadas.
-
-- `app/colaboradores/tests/test_lista_no_modelo.py:26`.
-- `app/ponto/tests/test_smoke_gaveta_ausencia.py:118-119`.
-- `app/core/tests/test_smoke_drawer_resposta_atrasada.py:167`.
-- `app/folha/tests/test_smoke_gestao_folha.py:481` e `:888`.
-
-Os leitores de título em `app/core/tests/test_smoke_painel_campo.py:67-109` e `app/core/tests/test_smoke_supervisao_campo.py:831-834`, `:1032-1047` tratam das gavetas de histórico, dia a dia e supervisor. Nenhum deles exige mudança de expectativa da ficha.
-
-Um detalhe da BASE é que Postos ainda usa `overflow-y:auto`. Colaboradores recebeu também a reserva de espaço para o paginador, que é irmão da tabela. `app/templates/colaboradores/postos.html:14`, `app/templates/colaboradores/lista.html:10-12`.
-
-### Doze defeitos para plantar
-
-Todas as cobranças abaixo pertencem a `GavetaDaFichaTest.test_gaveta_nas_portas_e_cascas`, em `app/colaboradores/tests/test_gaveta_da_ficha.py:89`.
-
-| Nº | Trecho literal e troca | Cobrança que deve cair |
-|---:|---|---|
-| 1 | `^\/colaboradores\/\d+\/painel\/` → `\/painel\/`, em `_drawer_generico.html:15` | Molde de Posto ou Vincular, teste `:74`. | [nao verificado]
-| 2 | `ficha ? 'Colaborador' : titulo \|\| 'Detalhe'` → `titulo \|\| 'Detalhe'`, em `_drawer_generico.html:21` | Título, teste `:34`. | [nao verificado]
-| 3 | `:is([data-aus-painel],[data-colab-painel])` → `[data-aus-painel]` nas regras de moldura em `hasner-ponto.css:413-419` | Moldura, teste `:34-36`. | [nao verificado]
-| 4 | Retirar `ficha \|\|` de `_drawer_generico.html:16` | Resposta atrasada sobre GPS, teste `:73`. | [nao verificado]
-| 5 | Retirar `[data-colab-painel]` do seletor de fechamento em `_drawer_generico.html:108` | Foco devolvido, teste `:68`. | [nao verificado]
-| 6 | Mover o bloco `<div class="colab-acoes">` de `painel_colaborador.html:10-30` para dentro de `#aba-dados` | Posição e ações fixas, teste `:53-58`. | [nao verificado]
-| 7 | `font-size: var(--hx-fs-sm)` → `font-size: 11px`, em `hasner-ponto.css:436` | Medida dos botões, teste `:51`. | [nao verificado]
-| 8 | `display: grid` → `display: block`, na regra `.colab-linha` em `hasner-ponto.css:439` | Quadro de dados, teste `:40`. | [nao verificado]
-| 9 | `background: #fce7f3; color: #9d174d` → `background: #fef9c3; color: #854d0e`, em `hasner-ponto.css:443` | Cor revisar, teste `:43`. | [nao verificado]
-| 10 | `<use href="#icon-warning"/>` → `<use href="#icon-check"/>`, em `painel_colaborador.html:120` | Ícone da senha, teste `:44`. | [nao verificado]
-| 11 | Retirar o seletor exclusivo da ficha em `hasner-ponto.css:423` | Nome inteiro, teste `:37`. | [nao verificado]
-| 12 | `.col-table-wrap{flex:1;overflow:hidden;display:flex;flex-direction:column;}` → `.col-table-wrap{flex:1;overflow-y:auto;}`, em `lista.html:10` | Rolagem única, teste `:65`. | [nao verificado]
-
-### Provas pendentes
-
-A sintaxe Python dos cinco arquivos de teste e o `git diff --check` foram conferidos. O RED foi escrito antes das alterações de produto. [nao verificado]
-
-- RED executado, mutantes plantados e suíte verde: [nao verificado]. [nao verificado]
-- Navegador, geometria nas duas alturas e comportamento móvel: [nao verificado].
-- Igualdade da quantidade de consultas com a BASE: [nao verificado]. A prova registra as seis contagens para comparação pela sessão em `app/colaboradores/tests/test_gaveta_da_ficha.py:105-108`.
-- Fotografias e leitura final Opus com APROVA-DIFF: [nao verificado].
-
-A sessão recebe o diff para executar as provas e certificar o resultado.
-
-## 01/01 13:20 · sessao 669489d13b61 · AEJ-GERADOR · verificador · origem=Code
-
-RESUMO: bloqueia 4 | fila 11 | proximo: volta ao construtor | onde: app/ponto/views.py:273
-
-**Bloqueios**
-
-- **B1 — Toque que some.** O portão de plataforma pode devolver 403 ao colaborador autenticado no navegador antes de chegar ao livro. A proteção CSRF também precede a visão. Senha provisória e cadastro inicial são as exceções autorizadas pelo aval. `app/core/middleware.py:268`, `app/config/settings/base.py:54`, `app/ponto/views.py:264`.
-- **B2 — Toque que vira duas linhas.** Confirmar o mesmo pedido em duas abas, sucessivamente, produz uma linha extra. A primeira confirmação consome a pendência. A segunda encontra a sessão sem pendência e grava novamente. O teste existente cobre confirmação solta, mas não duas confirmações do mesmo pedido. `app/ponto/views.py:273`, `app/ponto/services/triagem_batida.py:515`, `app/ponto/tests/test_livro_da_marcacao.py:171`.
-- **B3 — Linha que apaga.** O gatilho protege UPDATE e DELETE, inclusive SQL direto, mas não cobre TRUNCATE. A permissão efetiva do usuário do banco em produção está [nao verificado]. `app/ponto/migrations/0084_livro_da_marcacao.py:38`.
-- **B4 — Batida que pode mudar.** O INSERT aguarda a chave única antes de o sistema colher `agora`. Uma espera que atravesse o limite de 48 horas do aparelho muda a hora efetiva da batida. O código demonstra esse caminho. A reprodução concorrente permanece [nao verificado]. `app/ponto/livro_marcacao.py:36`, `app/api/views_core.py:506`, `app/api/views.py:528`, `app/api/hora_do_aparelho.py:141`.
-
-**Conferências favoráveis**
-
-- Férias, desligado, situação inválida, repetido e oposto colado estão cobertos pela prova executada nas duas APIs. `app/ponto/tests/test_livro_da_marcacao.py:86`, `x_5_placar.txt:1`.
-- ISO, epoch e instantes equivalentes em fusos distintos usam a mesma chave de hora interpretada. Duas chegadas sem hora permanecem distintas. A restrição é do banco, inclusive entre processos. O teste concorrente específico está [nao verificado]. `app/api/hora_do_aparelho.py:98`, `app/ponto/migrations/0084_livro_da_marcacao.py:22`.
-- UPDATE e DELETE pelo ORM e SQL direto foram reprovados pelo banco na pista. `bulk_update` também passa pelo gatilho de UPDATE. `app/ponto/tests/test_livro_da_marcacao.py:222`, `app/ponto/migrations/0084_livro_da_marcacao.py:38`.
-- INSERT quebrado nas três portas, dentro de transação externa de teste, preservou a batida e registrou o erro. O teto de três consultas passou. `app/ponto/tests/test_livro_da_marcacao.py:198`, `app/ponto/tests/test_livro_da_marcacao.py:235`.
-- Placar fornecido tem 696 testes nas cinco rodadas de cura, com um pulado. Os 23 defeitos plantados foram apanhados. `x_5_placar.txt:1`, `x_5_placar.txt:6`. [nao verificado]
-
-**Fila**
-
-- **F1 — Portas antigas e offline.** A fila PWA envia cada marcação à API com a hora original. O endereço antigo devolve 410 sem escrever no livro. Uso residual dessa porta e limites de ritmo externos [nao verificado]. `app/static/pwa.js:150`, `app/ponto/views.py:438`.
-- **F2 — Dois toques que viram um.** Relógio repetido, precisão limitada ou horas ilegíveis com os mesmos 64 caracteres podem reunir dois toques distintos. É uma limitação da chave aprovada em L-2. `app/ponto/livro_marcacao.py:33`, `app/ponto/models.py:130`.
-- **F3 — Corpo do pedido.** JSON malfeito preservou 400 e 403 na prova. A igualdade integral da resposta para corpo cortado, JSON não dicionário, arquivo multipart, foto e limite de tamanho está [nao verificado]. `app/ponto/livro_marcacao.py:40`, `app/ponto/tests/test_livro_da_marcacao.py:157`.
-- **F4 — Transação externa.** Se a transação externa voltar atrás, o toque também volta. O atomic interno isola a falha do INSERT, mas não garante persistência independente. Caminho efetivo em produção e teste com tabela ausente [nao verificado]. `app/ponto/livro_marcacao.py:36`.
-- **F5 — Exclusões e restauração.** Os IDs inteiros evitam cascata ao apagar empresa ou pessoa. A reversão da migration remove a tabela, conforme previsto. Rotina real de mesclagem e restauração com o livro existente [nao verificado]. `app/ponto/models.py:121`, `app/ponto/migrations/0084_livro_da_marcacao.py:7`, `bin/sombra.sh:348`.
-- **F6 — Contagens.** Um toque pode explicar várias batidas pela janela temporal, escondendo uma falta real. Confirmação após 14 horas pode gerar falta aparente. Os motivos de cadastro refletem a situação de hoje. `app/ponto/livro_marcacao.py:62`, `app/ponto/livro_marcacao.py:79`.
-- **F7 — Custo.** Consultas em conjunto, sem laço por pessoa. O índice do livro começa pela pessoa, enquanto o recorte diário usa chegada. Tempo com 30 mil batidas e percentil de 20 ms [nao verificado]. `app/ponto/livro_marcacao.py:73`, `app/ponto/models.py:138`.
-- **F8 — Dado pessoal.** O modelo guarda IDs internos e canal. O texto cru da hora pode conter dado arbitrário, e o registro de falha imprime a exceção integral. Ausência de dado pessoal nesses conteúdos em produção [nao verificado]. `app/ponto/livro_marcacao.py:26`, `app/core/observ.py:73`. O carimbo novo contém agregados. `app/ponto/livro_marcacao.py:89`.
-- **F9 — Subida e volta.** Migration antes do HUP permite coexistência das versões, porém os processos antigos ainda deixam toques sem registro durante a transição. Reverter somente o código preservaria a tabela. Ensaio de subida e volta [nao verificado]. `bin/deploy.sh:295`, `bin/deploy.sh:338`, `app/ponto/migrations/0084_livro_da_marcacao.py:7`.
-- **F10 — Teto e proibidos.** Reconstrução pela peça anexada dá 187 linhas de produto e 320 de teste. Dentro dos limites. O numstat contra o pai está [nao verificado], pois a cópia não possui metadados Git. O diff fornecido não toca motor, folha, competência, assinatura ou `bin/`. Há um teste vizinho adicional de classificação. `x_1_peca.patch:1`, `app/core/tests/test_medida_turno_do_par.py:421`.
-- **F11 — Carimbo e acompanhamento.** O começo é a primeira meia-noite local após a migration. O ESTADO mostra `batida_sem_toque` quando diverge de zero, e a segunda conta fica informativa. Primeiro dia inteiro em produção, aviso após sete dias e vermelhos executados na BASE estão [nao verificado]. `app/ponto/livro_marcacao.py:58`, `app/chamados/management/commands/vigiar_fio_morto.py:300`, `bin/fio_estado.py:125`.
-
-## 01/01 13:19 · sessao 2a8276132323 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
-
-RESUMO: verde | proximo: Code executar RED-CERTO e mutantes | onde: app/holerite/views.py:1229
-
-**Cura entregue na cópia, sem commit.** [nao verificado]
-
-- **C-1.** A view consulta `entrega_comprovada` para cada holerite já carregado. `app/holerite/views.py:1229-1230`
-- **C-2.** O botão recebe `disabled` e a dica somente quando o juiz retorna falso. `liberarCiencia` preservado. `app/templates/holerite/meus.html:30-50`
-- **C-3.** Dois comentários corrigidos. `app/templates/holerite/meus.html:27,47`
-- **C-4.** Textos, estilos, rotas, ordem e guardas preservados. `app/templates/holerite/meus.html:8-50`, `app/holerite/views.py:1533`, `app/api/views.py:1314`
-
-**Teto**
-
-| Categoria | Utilizado | Limite |
-|---|---:|---:|
-| Produto | 6 | 6 |
-| Teste | 16 | 16 | [nao verificado]
-
-Contagem conferida pelo `git diff --numstat HEAD`. Sintaxe Python e `git diff --check` aprovados.
-
-**RED-CERTO**
-
-Ampliei `test_POST_de_ciencia_cria_UMA_com_ip`, preservando suas verificações originais. A prova cobre os três holerites misturados, a igualdade de consultas, o POST do caso de origem e a ausência do botão após assinatura. `app/holerite/tests/test_selo_hb_ciencia_e_ato.py:73-96`
-
-RED esperado na base: o botão de outubro contém `disabled` e `title`, contrariando o HTML esperado na linha 87. Execução do RED, suíte e mutantes [nao verificado]. [nao verificado]
-
-**Cinco defeitos para plantar**
-
-| Trecho literal | Troca | Asserção que deve cair |
-|---|---|---|
-| `h.entrega_comprovada = entrega_comprovada(request, h)` | `pass` | Visto ontem, teste:87 | [nao verificado]
-| Mesmo trecho | `h.entrega_comprovada = h.visto_em is not None` | Entrega pela sessão, teste:87 | [nao verificado]
-| Mesmo trecho | `h.entrega_comprovada = True` | Nunca aberto, teste:87 | [nao verificado]
-| `.prefetch_related('assinatura')` | Remover | Igualdade de consultas, teste:84 | [nao verificado]
-| `{% if not h.assinatura %}` | `{% if h %}` | Confirmado sem botão, teste:90 | [nao verificado]
-
-Referências dos mutantes: `app/holerite/views.py:1228-1230`, `app/templates/holerite/meus.html:26`, `app/holerite/tests/test_selo_hb_ciencia_e_ato.py:84-90`.
-
-LEI-AKITA: origem=app/holerite/views.py, testemunha=entrega_comprovada, RED=app/holerite/tests/test_selo_hb_ciencia_e_ato.py, quem-mais-le=confirmar_ciencia e api_holerite_ciencia, juizes novos=0, padrao=juiz unico.
-
-PERGUNTAS DE LEI: 0
-
-_2939 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2942 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
