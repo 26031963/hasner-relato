@@ -1,7 +1,89 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 23:11** · publicado em **31/12/2026 23:16** (UTC-3)
+> Ultima resposta processada: **31/12/2026 23:17** · publicado em **31/12/2026 23:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 23:17 · sessao a42e057c5032 · INTERVALO-PELO-ADMIN · construtor · origem=Code
+
+RESUMO: verde | proximo: Code rodar suíte e mutantes | onde: app/ponto/tests/test_intervalo_admin.py:200
+
+### Entrega
+
+- **N-1.** Corpo restaurado em `materializar_regularizacao_externa`, com a captura de `Recusa` por fora do bloco atômico e devolução das contagens zeradas. `app/chamados/services/regularizacao_ext.py:37`, `:109`, `:112`, `:223`.
+- **N-2.** Realizado esperado de 440 e 380 minutos, conforme o fim da escala. Mantidas as comparações do dia e da competência. `app/ponto/tests/test_intervalo_admin.py:64`, `:74`.
+- **N-3.** Escala diurna, janela de HE ativa, 60 minutos indenizados antes, 30 depois e um turno, conforme L-031 e L-097. `app/ponto/tests/test_intervalo_admin.py:200`.
+- **N-4.** A guarda verifica todos os turnos do dia. A prova usa as quatro marcas, exige a recusa e compara a linha inteira e as flags. O teste da entrada pendente permanece. `app/ponto/services/intervalo_admin.py:75`, `app/ponto/tests/test_intervalo_admin.py:169`, `:208`.
+- **N-5.** Os alvos dos mutantes foram preservados nesta volta. O m5 já chega à BASE concentrado em `if paga:`, em `app/ponto/registro_batida.py:371`. Nesse ponto, a troca continua sendo `if False:`. Execução dos mutantes [não verificado].
+
+### Teto contra HEAD^
+
+Primeira coluna de `git diff --numstat HEAD^`.
+
+| Arquivo | Produto | Teste | [nao verificado]
+|---|---:|---:|
+| app/chamados/management/commands/consumir_eventos_celula.py | 2 | |
+| app/chamados/services/acoes_chamado.py | 9 | |
+| app/chamados/services/fio.py | 2 | |
+| app/chamados/services/regularizacao_ext.py | 15 | |
+| app/chamados/tests/test_fila_validar_lote.py | | 1 |
+| app/chamados/tests/test_resolver_decide.py | | 4 |
+| app/colaboradores/services/calendario.py | 16 | |
+| app/colaboradores/tests/test_intervalo_admin_calendario.py | | 47 |
+| app/core/tests/test_selo_espelho_sinais.py | | 3 |
+| app/ponto/registro_batida.py | 111 | |
+| app/ponto/services/flip_batida.py | 5 | |
+| app/ponto/services/intervalo_admin.py | 205 | |
+| app/ponto/tests/test_feriado_um_juiz.py | | 2 |
+| app/ponto/tests/test_intervalo_admin.py | | 213 |
+| app/ponto/tests/test_intervalo_admin_eventos.py | | 68 |
+| app/ponto/tests/test_razao_sobra_c15n_sem_banco.py | | 1 |
+| app/ponto/tests/test_resolver_f1a.py | | 1 |
+| app/ponto/urls.py | 1 | |
+| app/ponto/views.py | 18 | |
+| app/templates/colaboradores/partials/_calendario_grade.html | 6 | |
+| **Total** | **390/390** | **340/340** |
+
+### Defeitos para plantar
+
+**N-1 — devolver o corpo à função intermediária**
+
+Trecho em `app/chamados/services/regularizacao_ext.py:37`:
+
+```python
+def materializar_regularizacao_externa(reg, request_user):
+```
+
+Troca:
+
+```python
+def materializar_regularizacao_externa(reg, request_user):
+    return _materializar_regularizacao_externa(reg, request_user)
+
+
+def _materializar_regularizacao_externa(reg, request_user):
+```
+
+RED esperado em `test_regularizacao_ext_so_fecha_sem_disputa_aberta`, pela ausência da guarda dentro da função pública. `app/chamados/tests/test_o168_fechadores_fora_do_gate.py:214`.
+
+**N-4 — voltar a olhar somente o último turno**
+
+Trecho em `app/ponto/services/intervalo_admin.py:75`:
+
+```python
+or (not any(t.aberto for t in turnos) and any(t.aberto for t in depois if t.data_turno == dia))):
+```
+
+Troca:
+
+```python
+or (not turnos[-1].aberto and [t for t in depois if t.data_turno == dia][-1].aberto)):
+```
+
+RED esperado em `test_janela_he_pausa_parcial_e_dia_fechado`, porque a confirmação indevida deixa de lançar `Recusa`. `app/ponto/tests/test_intervalo_admin.py:212`.
+
+**Verificação estática concluída.** Os três arquivos compilam, o diff está no teto e respeita as 160 colunas. Suíte, RED e mutantes [não verificado]. [nao verificado]
+
+Diff na cópia, sem commit. [nao verificado]
 
 ## 31/12 23:11 · sessao a29a12356522 · O280 · verificador · origem=Code
 
@@ -1077,668 +1159,4 @@ Os anexos identificam os cinco bloqueios, mas a conferência dos arquivos da có
 
 Perguntas de lei: 0
 
-## 31/12 20:11 · sessao 589357060ec4 · O280 · leitura · origem=Code
-
-RESUMO: a sonda anterior recusava semanas por falta de cotas diárias de HE que não são necessárias para medir o trabalho, e por mudança da carga semanal | proximo: rodar a sonda | onde: app/ponto/calculador/noturno.py:145
-
-- `cadastro_dos_dias` fornece vínculo, ciclo, CCT e carga por posto e data (`app/ponto/calculador/cadastro.py:27-53`).
-- `cargas_nas_datas` permite calcular a média dos sete dias, inclusive na transição de dezembro (`app/core/regua_cct.py:316`).
-- `noturno_dos_julgados` fornece trabalho e noturno independentemente da disponibilidade das cotas diárias de HE (`app/ponto/calculador/noturno.py:145-161`).
-- `carga_dia_e_pares` fornece a decisão vigente utilizada pela L-097, inclusive a recusa do sistema prevista nesse carregador (`app/ponto/calculador/dia_e_pares.py:88-106`).
-- `DiaPago`, versão `motor`, fornece as rubricas lavradas. A dobra de feriado já integra HE100 (`app/ponto/services/dia_pago.py:190-197,253-255`).
-- `FechamentoMensal` permite conferir os totais gravados das competências envolvidas (`app/ponto/models.py:403-432`).
-- A conversão das rubricas pagas pode ser indeterminada quando há redução noturna e rubricas sem separação horária. A sonda identifica esses casos (`app/ponto/services/dia_pago.py:225-241`, `app/ponto/motor_calculo_v2.py:3599-3607`).
-- `janela_fechamento` fornece o corte de cada empresa. A competência da semana será a do domingo (`app/ponto/janelas.py:66`).
-- O carregamento de escala certa utiliza a autoridade A2/A8 alimentada em lote (`app/ponto/services/esmeril_espelho.py:81`, `app/ponto/turnos.py:3283`).
-- O cadastro SDF ainda está pendente nesta árvore. A contagem nominal ficará em lista própria (`app/docs/BACKLOG.md:2980`).
-- A PR000573 fora da 12x36 ficará indeterminada quando identificada pela aplicação vigente e registro MTE (`app/core/models.py:46`, `app/core/regua_cct.py:251`, `app/docs/BACKLOG.md:3608`).
-- A sonda informa a sobra potencial nas duas unidades. As três colunas de decisão usam minutos legais. Somente `autorizados` representa HE autorizada. [nao verificado]
-- `pessoas` e `semanas` contam os casos com sobra após o abatimento. `ja_pago_no_dia` soma as rubricas gravadas nas semanas medidas com sobra bruta. [nao verificado]
-- Os 2.850 casos anteriores serão recontados por motivo, no universo comparável da sonda original. Seu desdobramento histórico permanece [nao verificado].
-- Os arquivos `x_1` a `x_4` não estavam presentes na cópia. Foram utilizados os anexos fornecidos na mensagem. Execução da nova sonda e números resultantes [nao verificado].
-
-```python
-import datetime as dt
-import logging
-from collections import Counter, defaultdict
-from math import isfinite
-from unittest.mock import patch
-
-from django.db.models import Q
-from django.utils import timezone
-
-from colaboradores.models import Colaborador, Empresa
-from core.regua_cct import carregar_aplicacoes, _aplicacao_vigente
-from escala import servico_jornada as SJ
-from escala.alimentacao import celulas_do_periodo
-from escala.services.escala_certa import escala_certa_no_dia
-from ponto.calculador.cadastro import cadastro_dos_dias
-from ponto.calculador.dia_e_pares import carga_dia_e_pares
-from ponto.calculador.intrajornada import intrajornada_dos_julgados
-from ponto.calculador import noturno as N
-from ponto.calculador import pontualidade as P
-from ponto.janelas import janela_fechamento
-from ponto.models import DiaPago, FechamentoMensal
-from ponto.motor_calculo_v2 import get_motor, MotorTurnoPartido
-from ponto.services.esmeril_espelho import _escala_do_colab
-from ponto.turnos import _carregar_dias_das_batidas
-
-
-AGORA = timezone.localtime(timezone.now())
-UM = dt.timedelta(days=1)
-EPS = 1e-6
-
-ALVO = ((2026, 11), (2026, 12), (2027, 1))
-COMPETENCIAS = ((2026, 10),) + ALVO
-GRUPOS = ("12x36", "SDF", "OUTRAS", "MISTA")
-
-ESTADOS = ("autorizados", "negados", "sem_decisao", "indisponivel")
-DECISAO = {
-    "autorizado": "autorizados",
-    "nao": "negados",
-    None: "sem_decisao",
-}
-
-CAMPOS = (
-    "horas_extras_50",
-    "horas_extras_100",
-    "horas_extras_100_feriado",
-    "horas_extras_50_noturna",
-    "horas_extras_100_noturna",
-    "horas_folga_trabalhada",
-    "horas_intra_indenizada",
-    "horas_noturnas",
-)
-
-RETRATO_DIA = (
-    "retrato da competencia exportada: dia da grade sem linha de lavratura"
-)
-
-R = defaultdict(lambda: {
-    "pessoas": set(),
-    "semanas": 0,
-    "avaliadas": 0,
-    "indeterminadas": 0,
-    "minutos": Counter(),
-    "motivos": Counter(),
-    "exemplos": [],
-})
-
-SDF_NOMINAL = defaultdict(set)
-SEM_GRUPO = Counter()
-X1_MOTIVOS = Counter()
-X1_TOTAL = 0
-ERROS_EMPRESA = 0
-PARCIAIS_EMPREGATICIAS = 0
-
-
-def datas(ini, fim):
-    return [ini + i * UM for i in range((fim - ini).days + 1)]
-
-
-def rotulo_comp(k):
-    if k == "TOTAL":
-        return k
-    return "%02d/%04d" % (k[1], k[0])
-
-
-def valido(x):
-    return x is not None and isfinite(float(x))
-
-
-def motivo_seguro(valor):
-    # Categorias fixas. Nunca imprime conteúdo bruto de cadastro.
-    s = str(valor).lower()
-    categorias = (
-        ("sem vinculo", "sem_vinculo"),
-        ("sem vínculo", "sem_vinculo"),
-        ("sem ciclo", "sem_ciclo"),
-        ("posto sem municipio", "posto_sem_municipio"),
-        ("folga do 6x1", "folga_6x1_indefinida"),
-        ("empresa sem regime", "empresa_sem_regime"),
-        ("empresa cct, empate", "cct_empate"),
-        ("empresa cct,", "cct_sem_aplicacao"),
-        ("escala do dia indeterminada", "escala_indeterminada"),
-        ("cadastro do dia indeterminado", "cadastro_indeterminado"),
-        ("aberto", "turno_aberto"),
-        ("orfa", "marca_orfa"),
-        ("marca sem par", "marca_sem_par"),
-        ("ata recusada", "ata_recusada"),
-        ("par relâmpago", "par_relampago"),
-        ("previsto mais 4h", "teto_do_turno"),
-        ("pausa sem julgamento", "pausa_sem_julgamento"),
-        ("pausa não confirmada", "pausa_nao_confirmada"),
-        ("pausa por duração", "pausa_sem_atribuicao"),
-        ("identidade da jornada", "identidade_indisponivel"),
-        ("valoração da volta", "volta_da_pausa_indeterminada"),
-        ("decisão indisponível", "decisao_indisponivel"),
-        ("falta decisão", "falta_decisao_HE"),
-        ("autorização da HE", "autorizacao_HE_indisponivel"),
-        ("acima de 120", "cota_HE_acima_120"),
-        ("cota", "cota_HE_indisponivel"),
-        ("tolerância", "tolerancia_indeterminada"),
-        ("devolução", "devolucao_indeterminada"),
-        ("l-084", "L084"),
-        ("escala incerta", "escala_incerta"),
-    )
-    for trecho, nome in categorias:
-        if trecho in s:
-            return nome
-    return "outra_pendencia_do_juizo"
-
-
-def causas_noturno(n, campo):
-    causas = (n.nao_decide or {}).get(campo)
-    if not causas:
-        return {"resposta_noturno_incompleta"}
-    if isinstance(causas, str):
-        causas = (causas,)
-    return {motivo_seguro(c) for c in causas}
-
-
-def diagnostico_x1(cs, ns, ds):
-    causas = set()
-
-    for d in ds:
-        c = cs[d]
-        if not c.vinculo:
-            causas.add("sem_vinculo")
-        if not c.ciclo:
-            causas.add("sem_ciclo")
-        if c.trabalha is None:
-            causas.add("escala_indeterminada")
-        causas.update(motivo_seguro(x) for x in c.causas)
-
-    if causas:
-        return causas
-
-    cargas = {cs[d].parametros.get("carga_semanal_min") for d in ds}
-
-    if None in cargas:
-        causas.add("carga_ausente")
-    if len(cargas) != 1:
-        causas.add("carga_variavel_na_semana")
-    if any(x is not None and x <= 0 for x in cargas):
-        causas.add("carga_invalida")
-
-    for d in ds:
-        n = ns.get(d)
-        if n is None:
-            continue
-
-        faltantes = [
-            campo for campo in N.Noturno._fields[:7]
-            if getattr(n, campo) is None
-        ]
-
-        for campo in faltantes:
-            causas.update(causas_noturno(n, campo))
-
-        if not faltantes:
-            rel = n.trabalho_min - n.he50_min - n.he100_min
-            not_rel = (
-                n.noturno_relogio_min
-                - n.he50_noturna_min
-                - n.he100_noturna_min
-            )
-            if min(rel, not_rel) < -EPS or not_rel > rel + EPS:
-                causas.add("HE_incompativel_com_trabalho")
-
-    return causas
-
-
-def tem_sdf_nominal(te):
-    campos = (te.codigo, te.descricao, te.apelido, te.template_nome)
-    return any("SDF" in (v or "").upper() for v in campos)
-
-
-def grupo_semana(cs, ds):
-    tipos = [
-        getattr(cs[d].vinculo, "tipo_escala", None)
-        for d in ds
-    ]
-
-    conhecidos = {te.pk for te in tipos if te is not None}
-
-    if len(conhecidos) > 1:
-        return "MISTA"
-    if any(te is None for te in tipos):
-        return None
-    if all(te.tipo_ciclo == "12x36" for te in tipos):
-        return "12x36"
-    return "OUTRAS"
-
-
-def bruto_do_dia(c, n):
-    if n is None:
-        return (0.0, 0.0), set()
-
-    if not all(valido(x) for x in (
-        n.trabalho_min,
-        n.noturno_relogio_min,
-        n.noturno_legais_min,
-    )):
-        return None, causas_noturno(n, "trabalho_min")
-
-    tr = float(n.trabalho_min)
-    nr = float(n.noturno_relogio_min)
-    nl = float(n.noturno_legais_min)
-
-    if min(tr, nr, nl) < -EPS or nr > tr + EPS:
-        return None, {"noturno_incompativel_com_trabalho"}
-
-    return (tr, tr - nr + nl), set()
-
-
-def rubricas(x):
-    return {campo: 60 * float(getattr(x, campo)) for campo in CAMPOS}
-
-
-def retrato_sem_lavratura(x):
-    return (x.detalhe or {}).get("o_que") == RETRATO_DIA
-
-
-def carrega_gravado(ids, comps):
-    filtro = Q()
-    for ano, mes in comps:
-        filtro |= Q(ano=ano, mes=mes)
-
-    fechados = {}
-    for x in FechamentoMensal.objects.filter(
-        filtro, colaborador_id__in=ids
-    ):
-        fechados[x.colaborador_id, (x.ano, x.mes)] = rubricas(x)
-
-    dias = {}
-    ajustes = set()
-    somas = defaultdict(Counter)
-    invalidas = set()
-
-    for x in DiaPago.objects.filter(
-        filtro, colaborador_id__in=ids, versao="motor"
-    ):
-        k = (x.colaborador_id, (x.ano, x.mes))
-
-        if x.tipo == DiaPago.TIPO_AJUSTE:
-            origem = (x.detalhe or {}).get("o_que", "")
-            if not origem.startswith("retrato da competencia exportada"):
-                ajustes.add(k)
-            continue
-
-        if x.tipo != DiaPago.TIPO_DIA:
-            continue
-
-        v = rubricas(x)
-        if any(not isfinite(m) or m < -EPS for m in v.values()):
-            invalidas.add(k)
-            continue
-
-        dias[k[0], k[1], x.data] = x
-        somas[k].update(v)
-
-    problema = {}
-
-    for cid in ids:
-        for comp in comps:
-            k = (cid, comp)
-
-            if k not in fechados:
-                problema[k] = "sem_fechamento_gravado"
-            elif k not in ajustes:
-                problema[k] = "sem_ajuste_de_lavratura"
-            elif k in invalidas:
-                problema[k] = "rubrica_gravada_invalida"
-            elif any(
-                abs(somas[k][campo] - fechados[k][campo]) > 0.30001
-                for campo in CAMPOS
-            ):
-                problema[k] = "DiaPago_diverge_do_fechamento"
-
-    return dias, problema
-
-
-def pago_do_dia(x, c, n, bruto, motores):
-    """
-    Retorna minutos gravados e intervalos possíveis de abatimento
-    em relógio e legais. Os intervalos evitam inventar um split.
-    """
-    if x is None:
-        if bruto[0] <= EPS:
-            return (0.0, (0.0, 0.0), (0.0, 0.0)), set()
-        return None, {"dia_trabalhado_sem_lavratura"}
-
-    if retrato_sem_lavratura(x) and bruto[0] > EPS:
-        return None, {"retrato_sem_lavratura"}
-
-    v = rubricas(x)
-    h50 = v["horas_extras_50"]
-    h100 = v["horas_extras_100"]
-    fer = v["horas_extras_100_feriado"]
-    split50 = v["horas_extras_50_noturna"]
-    split100 = v["horas_extras_100_noturna"]
-    split = split50 + split100
-    folga = v["horas_folga_trabalhada"]
-    pausa = v["horas_intra_indenizada"]
-    noite_gravada = v["horas_noturnas"]
-
-    if min(v.values()) < -EPS or fer > h100 + EPS:
-        return None, {"rubricas_gravadas_incompativeis"}
-
-    he = h50 + h100
-    normal = he - fer
-
-    # A dobra de feriado integra HE100.
-    pago = he + folga + pausa
-
-    if pago <= EPS:
-        if split > EPS:
-            return None, {"split_noturno_sem_HE_gravada"}
-        return (0.0, (0.0, 0.0), (0.0, 0.0)), set()
-
-    if n is None or bruto[0] <= EPS or c.cct is None:
-        return None, {"rubrica_paga_sem_trabalho_julgado"}
-
-    fator = 1.0 if c.cct.hora_reduzida_afastada else 8 / 7
-    ganho = fator - 1.0
-
-    carimbo = (x.versao_motor or "").split("|")
-    regua = carimbo[0]
-    hr = next((p for p in carimbo if p.startswith("hr=")), "")
-
-    te = c.vinculo.tipo_escala
-    partido = motores.get(te.pk)
-
-    # O motor partido pode gravar HE normal em minutos legais.
-    he_unidade_incerta = (
-        normal > EPS
-        and partido is not False
-        and regua not in ("relogio", "semanal_44")
-        and hr != "hr=1"
-        and noite_gravada > EPS
-    )
-
-    causas = set()
-
-    if he_unidade_incerta:
-        rel_min = pago - normal / 8
-        rel_max = pago
-
-        mesma_reducao = (
-            regua == "legais"
-            and partido is True
-            and hr == "hr=0"
-            and fator > 1
-        )
-
-        if mesma_reducao:
-            leg_min = pago
-            leg_max = pago + ganho * (fer + folga + pausa)
-        else:
-            leg_min = rel_min
-            leg_max = pago * fator
-
-        causas.add("HE_gravada_em_unidade_legal_sem_inversao_exata")
-
-    else:
-        if split50 > h50 + EPS or split100 > h100 + EPS:
-            return None, {"split_HE_noturna_incompativel"}
-
-        rel_min = rel_max = pago
-
-        leg_min = pago + ganho * split
-        leg_max = leg_min
-
-        if ganho > EPS and folga + pausa > EPS:
-            if noite_gravada > EPS or n.noturno_relogio_min > EPS:
-                leg_max += ganho * (folga + pausa)
-                causas.add("folga_ou_pausa_sem_split_noturno")
-
-    return (
-        pago,
-        (rel_min, rel_max),
-        (leg_min, leg_max),
-    ), causas
-
-
-def estado_do_dia(rs):
-    if not rs:
-        return "indisponivel"
-
-    if any("decisão indisponível" in r.pendencias for r in rs):
-        return "indisponivel"
-
-    estados = {r.decisao for r in rs}
-    if len(estados) != 1:
-        return "indisponivel"
-
-    return DECISAO.get(next(iter(estados)), "indisponivel")
-
-
-def atribuir(ds, valores, estados, carga):
-    acumulado = 0.0
-    resposta = Counter()
-
-    for d in ds:
-        antes = max(0.0, acumulado - carga)
-        acumulado += valores[d]
-        depois = max(0.0, acumulado - carga)
-
-        resposta[estados[d]] += max(0.0, depois - antes)
-
-    return resposta
-
-
-def apurar(ds, cs, ns, estados, carga, cid, competencia,
-           gravadas, problemas, motores):
-    causas = set()
-    brutos = {}
-
-    for d in ds:
-        bruto, motivos = bruto_do_dia(cs[d], ns.get(d))
-        if bruto is None:
-            causas.update(motivos)
-        else:
-            brutos[d] = bruto
-
-    if causas:
-        return None, causas
-
-    ex_bruto = [
-        max(0.0, sum(brutos[d][u] for d in ds) - carga)
-        for u in range(2)
-    ]
-
-    # Sem sobra bruta, nenhuma rubrica positiva pode gerar sobra.
-    if max(ex_bruto) <= EPS:
-        return Counter(), set()
-
-    for comp in {competencia[d] for d in ds}:
-        erro = problemas.get((cid, comp))
-        if erro:
-            causas.add(erro)
-
-    if causas:
-        return None, causas
-
-    limites = {}
-    pago_total = 0.0
-    ambiguidades = set()
-
-    for d in ds:
-        x = gravadas.get((cid, competencia[d], d))
-
-        pago, motivos = pago_do_dia(
-            x, cs[d], ns.get(d), brutos[d], motores
-        )
-
-        if pago is None:
-            causas.update(motivos)
-            continue
-
-        bruto_pago, pago_rel, pago_leg = pago
-        pago_total += bruto_pago
-        ambiguidades.update(motivos)
-
-        limites[d] = tuple(
-            (
-                max(0.0, brutos[d][u] - intervalo[1]),
-                max(0.0, brutos[d][u] - intervalo[0]),
-            )
-            for u, intervalo in enumerate((pago_rel, pago_leg))
-        )
-
-    if causas:
-        return None, causas
-
-    resultados = []
-
-    for u in range(2):
-        menor = atribuir(
-            ds, {d: limites[d][u][0] for d in ds}, estados, carga
-        )
-        maior = atribuir(
-            ds, {d: limites[d][u][1] for d in ds}, estados, carga
-        )
-
-        if any(abs(maior[k] - menor[k]) > EPS for k in ESTADOS):
-            causas.update(ambiguidades)
-            causas.add("sobra_sem_conversao_exata")
-
-        if maior["indisponivel"] > EPS:
-            causas.add("decisao_HE_indisponivel_na_sobra")
-
-        resultados.append(menor)
-
-    if causas:
-        return None, causas
-
-    rel, leg = resultados
-    total_rel = sum(rel.values())
-    total_leg = sum(leg.values())
-
-    return Counter(
-        relogio=total_rel,
-        legais=total_leg,
-        ja_pago_no_dia=pago_total,
-        autorizados=leg["autorizados"],
-        negados=leg["negados"],
-        sem_decisao=leg["sem_decisao"],
-        autorizados_rel=rel["autorizados"],
-        negados_rel=rel["negados"],
-        sem_decisao_rel=rel["sem_decisao"],
-        abatido_rel=ex_bruto[0] - total_rel,
-        abatido_leg=ex_bruto[1] - total_leg,
-    ), set()
-
-
-def registrar(grupo, comp, cid, seg, numeros, causas):
-    for k in (comp, "TOTAL"):
-        r = R[grupo, k]
-
-        if numeros is None:
-            r["indeterminadas"] += 1
-            r["motivos"].update(causas)
-            continue
-
-        r["avaliadas"] += 1
-        r["minutos"].update(numeros)
-
-        if max(numeros["relogio"], numeros["legais"]) > EPS:
-            r["pessoas"].add(cid)
-            r["semanas"] += 1
-
-            if k == "TOTAL" and len(r["exemplos"]) < 5:
-                r["exemplos"].append((cid, seg))
-
-
-def medir_empresa(empresa):
-    global X1_TOTAL, PARCIAIS_EMPREGATICIAS
-
-    janelas = {
-        k: janela_fechamento(k[1], k[0], empresa)
-        for k in COMPETENCIAS
-    }
-
-    competencia = {
-        d: k
-        for k, (a, z) in janelas.items()
-        for d in datas(a, z)
-    }
-
-    primeiro = janelas[ALVO[0]][0]
-    ultimo = janelas[ALVO[-1]][1]
-    seg = primeiro - dt.timedelta(days=primeiro.weekday())
-
-    semanas = []
-    while seg + 6 * UM <= ultimo:
-        dom = seg + 6 * UM
-
-        if (
-            dom < AGORA.date()
-            and competencia.get(dom) in ALVO
-        ):
-            semanas.append(datas(seg, dom))
-
-        seg += 7 * UM
-
-    if not semanas:
-        return
-
-    ini = semanas[0][0]
-    fim = semanas[-1][-1]
-
-    comps = {competencia[d] for d in datas(ini, fim)}
-
-    pessoas = list(
-        Colaborador.objects.filter(empresa=empresa)
-        .select_related("empresa")
-        .order_by("pk")
-    )
-
-    ids = [p.pk for p in pessoas]
-    ids_set = set(ids)
-
-    if not ids:
-        return
-
-    cad = cadastro_dos_dias(pessoas, ini, fim)
-    creditos = P.carga_creditos_v3(ids, ini, fim)
-    aplicacoes = carregar_aplicacoes([empresa.pk]).get(empresa.pk, ())
-
-    # Janelas completas para a autoridade de escala certa.
-    alim_ini = min(janelas[k][0] for k in comps)
-    alim_fim = max(janelas[k][1] for k in comps)
-
-    celulas = celulas_do_periodo(ids, alim_ini, alim_fim)
-    turnos = _carregar_dias_das_batidas(ids, alim_ini, alim_fim)
-
-    cels_por_comp = defaultdict(dict)
-    turnos_por_comp = defaultdict(Counter)
-    batidas_por_comp = defaultdict(Counter)
-
-    for (cid, d), cel in celulas.items():
-        k = competencia.get(d)
-        if k in comps:
-            cels_por_comp[cid, k][d] = cel
-
-    for cid, (ts, _) in turnos.items():
-        for t in ts:
-            d = t.data_turno
-            k = competencia.get(d)
-
-            if k in comps:
-                turnos_por_comp[cid, k][d] += 1
-                batidas_por_comp[cid, k][d] += len(t.batidas)
-
-    cache_certa = {
-        ("colab", p.pk): p for p in pessoas
-    }
-
-    for cid in ids:
-        for k in comps:
-            cache_certa[cid, janelas[k][0]] = _escala_do_colab(
-                cels_por_comp[cid,
-
-[truncado em 20000 de 29313 caracteres]
-
-_2705 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2706 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
