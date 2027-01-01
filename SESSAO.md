@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 01/01/2027 05:56:23.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (41.9 MB). Acoes na janela: **1086**.
+**Medido em 01/01/2027 06:01:28.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (41.9 MB). Acoes na janela: **1087**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 06:00:13 | Bash |  | `cd /home/ronald/saas-hasner; bash bin/handoff_sessao.sh 2>&1 \| tail -1; cat > /tmp/claude-1001/s/283555008708/scratchpad/marco_h.txt <<'E' Marco: a conversa que entende o pedido volta ao Ronald com a causa de cada erro e dois caminhos; a lista dos cortes em dia Registros: 61 e 63 dos 100 pedidos conhecidos, contra 95 pedidos no aval; 32 dos 43 erros são o código perguntando além do que o aval man ...` |
 | 05:55:00 | Bash |  | `cd /home/ronald/saas-hasner; p(){ local t=$(mktemp); { echo "- $(date +%H:%M): $2"; cat $1 2>/dev/null; } > $t && cat $t > $1; rm -f $t; }; p logs/RETRATO-POR-EVENTO/PROXIMO.md "medida pronta: python3 logs/RETRATO-POR-EVENTO/medida_0301/conta.py. Parcial de 31/12: 227 rodadas, mediana 1,6 s; a maior espera, de 21 h, é só das três primeiras rodadas (05:05 a 05:15), que pegaram os fatos da véspera;  ...` |
 | 05:54:52 | Bash |  | `cd /home/ronald/saas-hasner; python3 - <<'E' import re dia=None; out=[] for l in open('logs/consumir_eventos_celula.log',encoding='utf-8',errors='replace'): if (d:=re.search(r'20\d\d-\d\d-\d\d[T ]\d\d:\d\d',l)) and not l.lstrip().startswith(('{','[')): dia=d[0] if (m:=re.search(r'Retrato por fato: (\d+) pessoas.*maior espera (\d+)s, levou ([\d.]+)s',l)): out.append((dia,int(m[1]),int(m[2]),float(m ...` |
 | 05:54:46 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/RETRATO-POR-EVENTO/medida_0301; mkdir $D; cat > $D/conta.py <<'E' # so leitura do log da rotina: rodadas por dia da foto por fato, quanto levou e a maior espera. Uso: python3 conta.py import re, sys, collections, statistics as st L='/home/ronald/saas-hasner/logs/consumir_eventos_celula.log' P=re.compile(r'Retrato por fato: (\d+) pessoas refeitas, (\d+) fotos gra ...` |
