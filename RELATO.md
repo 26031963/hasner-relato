@@ -33380,3 +33380,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 19:35 colhido AEJ-GERADOR r_livro16/r.rc (19:34 rc=0): os 37 defeitos plantados foram pegos e o código certo passou com os vizinhos; commit refs/rescaldo/livro16, a leitura verif_livro16 entra quando a bateria do c76c acabar
 - 19:35 colhido GESTAO-HE-FORMA r_c/r.rc (19:35 rc=0): os 12 defeitos plantados foram pegos e o código certo passou com os vizinhos; commit refs/rescaldo/ciencia-lote, a leitura verif_c entra quando a bateria do c76c acabar
 - 19:37 colhido O280 r_j9/r.rc (19:35 rc=0): os 25 defeitos plantados foram pegos e o código certo passou com os vizinhos; faltam o construtor_j9 repetir a troca e a leitura verif_j9, que entram quando a bateria do c76c acabar
+- 19:46 DESPACHO PILULA-UMA-MEDIDA: r_tela (prova com 11 defeitos sobre refs/ensaio/tela-cinco6), construtor_tela5 e verif_tela -> pista3 e Codex; três erros de tela, 23 de 25 e 35 de 100
+- 19:46 o teste da gaveta gastava o prazo de dois minutos porque o clique simulado caía embaixo do cabeçalho fixo; o erro era do roteiro do teste, não da tela
