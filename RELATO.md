@@ -33227,3 +33227,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 17:12 colhido PILULA-UMA-MEDIDA verif_chamado1/r.rc (17:07 rc=2): não largou, a prova não estava verde; a leitura sai sobre a árvore acertada
 - 17:12 colhido PILULA-UMA-MEDIDA bloco3/r.rc (17:02 rc=0): 22 fotos, antes e depois, do chamado aberto e de Configurações
 - 17:18 superado PILULA-UMA-MEDIDA r_config2/r.rc (17:18 rc=1): a animação do botão ainda enganava a medida do teste; vale a r_config3
+- 17:27 colhido AEJ-GERADOR r_livro9/r.rc (17:25 rc=0): a última volta do livro provada nas pistas, código certo verde com os vizinhos e 37 de 37 defeitos pegos; 209 linhas de produto e 370 de teste no total, dentro de 240 e 370
+- 17:27 colhido PILULA-UMA-MEDIDA r_chamado_x/r.rc (17:26 rc=1): sonda do teste do chamado: um chamado novo da mesma pessoa encerra a disputa já validada, e a cena do teste perdia a disputa aberta
+- 17:27 colhido PILULA-UMA-MEDIDA r_chamado_y/r.rc (17:27 rc=0): os dois testes do chamado verdes com a cena na ordem certa; a prova com os defeitos segue na r_chamado3
+- 17:28 colhido PILULA-UMA-MEDIDA r_colabg8/r.rc (17:18 rc=1): a gaveta da ficha verde com o código certo nas portas e nas duas cascas, 4 de 4 defeitos pegos; o teste de teclado do aplicativo foi acertado na r_colabg10
+- 17:28 colhido PILULA-UMA-MEDIDA r_colabg10/r.rc (17:27 rc=0): os dois testes de teclado e os 45 vizinhos verdes, 2 de 2 defeitos pegos
+- 17:28 colhido PILULA-UMA-MEDIDA r_config3/r.rc (17:24 rc=1): código certo verde, 7 de 8 defeitos pegos; o teste apagava o estilo do defeito da letra; acerto na r_config4
+- 17:28 superado PILULA-UMA-MEDIDA r_chamado2/r.rc (17:23 rc=1): vale a r_chamado3
