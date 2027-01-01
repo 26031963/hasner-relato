@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 07:38** · publicado em **01/01/2027 07:38** (UTC-3)
+> Ultima resposta processada: **01/01/2027 08:11** · publicado em **01/01/2027 08:11** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 08:11 · sessao 2e995513f8d2 · - · - · origem=Ronald (tmux)
+
+FRAC5-FILA segue registrada com cinco achados. Em 13/12, decidiu-se usar aviso e lista ao DP, com 40 colaboradores medidos e zero fracionamentos irregulares. A construção permanece condicionada à medida de dez colaboradores e ao pouso da FRAC5. `app/docs/BACKLOG.md:806`
+
+| Item | Situação atual | Saída | Referência |
+|---|---|---|---|
+| 1 | Remarcação continua sem consultar o juiz de fracionamento. | LISTA AO DP | `app/ferias/services.py:718-762` |
+| 2 | Cancelamento pode eliminar a única fração de 14 dias. | LISTA AO DP | `app/ferias/services.py:661-708` |
+| 3 | Histórico dispensa fracionamento deliberadamente, preservando o fato consumado. | LISTA AO DP | `app/ferias/services.py:511-562` |
+| 4 | Consultas duplicadas selecionam os mesmos estados e compartilham o juiz. Dano [nao verificado]. | FECHAR | `app/ferias/models.py:363-376`, `app/ferias/situacao.py:115-122` |
+| 5 | `clean` confere dias e datas, mas `save` não o chama. | LISTA AO DP | `app/ferias/models.py:380-388,446-451` |
+
+A sonda mínima é conferir os ciclos pelo juiz vigente, distinguindo origem e estado dos agendamentos, e contar divergências entre duração inclusiva e dias gravados. Alcance individual [nao medido]. `app/ferias/models.py:266-275,384`, `app/ferias/situacao.py:223-246`
+
+A cura permanece guardada por corte de 14/11, sem prazo de liberação e com exigência de novo corte confirmada em 24/12. Teto proposto para esta entrada é zero voltas. A eventual construção cruza o juiz consumido pelo Haiku e a materialização da ausência pelo motor. `app/docs/CORTES.md:889`, `app/docs/BACKLOG.md:807`, `app/core/intake.py:32-36`, `app/ponto/services/ausencia.py:1614-1651`
+
+Pergunta para futuro pouso: autoriza retomar a FRAC5-MINIMO-5 guardada, incluindo os cinco achados da revisão? `app/docs/RELATO.md:19481-19486`
 
 ## 01/01 07:38 · sessao e9e452367abe · ENTRADA-LOTE16-0101 · leitura · origem=Code
 
@@ -577,36 +595,4 @@ RESUMO: bloqueia 2 | fila 0 | proximo: preservar leitura de fotos antigas e refo
 - Coerentes com o corte, com a origem única, a testemunha e os leitores. A gaveta compreende Raio-X e ficha individual. `app/docs/CORTES.md:4338`, `app/folha/retrato_folha.py:105`, `app/folha/tests/test_gestao_folha.py:343`
 - Hash e mensagem efetivamente gravada no Git [nao verificado]. A cópia disponível não contém o repositório Git.
 
-## 01/01 06:48 · sessao 4bacbcfe573d · GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO · verificador · origem=Code
-
-RESUMO: verde | fila 3 | proximo: registrar fila e seguir para pouso | onde: CLAUDE.md:175 [nao verificado]
-
-**1. Encerramento**
-
-- Uma pergunta encerrada: **1 linha**, mesmo que a disputa continue aberta. app/chamados/models.py:2385–2403.
-- Todas as perguntas encerradas: **N linhas**, uma por pergunta efetivamente encerrada. app/core/atos_de_gestao.py:374,626.
-- Duas escolhidas, uma recusada pela porta: **1 linha nova**. Reenvio sem novo encerramento: zero. app/chamados/tests/test_c7_tela_admin_encerra.py:513–533.
-- Cada frase mostra o dia da pergunta (`data_evento`). O Histórico registra o ato no dia do clique. app/core/atos_de_gestao.py:188,472,593.
-- O fechamento da disputa não acrescenta outro ato. O registro do sistema continua sendo efeito. app/core/atos_de_gestao.py:331,457.
-
-**2. Resolver**
-
-Sim. Passa `perguntas=[p.pk]` à mesma porta, com a conta de quem clicou. app/ponto/services/veredito_celula.py:324; app/chamados/models.py:2385–2390.
-
-**3. Mensagem e placar**
-
-- A mensagem fornecida corresponde ao código. A origem permanece única e a gravação permanece igual. x_5_mensagem.txt:3–5; app/core/atos_de_gestao.py:374,577–590.
-- Os 200 casos históricos citados na mensagem e sua gravação efetiva no commit estão [nao verificado]. [nao verificado]
-- Placar fornecido: 107 testes passaram e os nove defeitos plantados foram detectados. x_2_placar.txt:1–10. [nao verificado]
-- Teto respeitado: produto **16/30**, testes **60/60**, pelo patch x_3. app/core/atos_de_gestao.py:336–588; app/core/tests/test_painel_campo.py:19–894.
-
-**4. Destino da primeira leitura**
-
-- Encerramento parcial corrigido. O dado mostra um caso em produção alcançado pela nova regra. x_6_medida.txt:3; app/core/atos_de_gestao.py:374.
-- Mensagem fornecida conferida. Permanecem três itens na fila:
-
-  1. Confirmação sem célula. Zero casos em 691 confirmações medidas. x_6_medida.txt:2; CLAUDE.md:169–171.
-  2. Cobertura explícita de ator sistema e ordem invertida no mesmo instante. app/core/tests/test_painel_campo.py:351–385.
-  3. Registro da importação de feriados em obra própria. app/core/views_config.py:147.
-
-_2815 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2816 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
