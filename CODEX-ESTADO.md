@@ -1,7 +1,38 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 10:45** · publicado em **01/01/2027 10:45** (UTC-3)
+> Ultima resposta processada: **01/01/2027 10:47** · publicado em **01/01/2027 10:47** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 10:47 · sessao 7f99eea69c46 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: verde | fila 2 | proximo: leitura final no Opus | onde: app/core/tests/test_piramide_dos_juizes.py:125
+
+1. **Motivo confirmado.** O supervisor fica vazio nas três chamadas. A terceira sequer é alcançável pela porta, pois `alimentar_portas` omite `colab_ids`. `app/chamados/juizes.py:1829,1840,1843,1850-1854,1886`.
+   - O filtro só chama `recorte_supervisor` quando recebe supervisor. `app/chamados/services/painel.py:114,133-134,138,157,162,192`.
+
+2. **Censo refeito em memória.** Nove pares de funções, dez ocorrências, nenhuma faltante ou excedente. `app/core/juizes.py:2424-2438`. Coordenadas encontradas:
+   - `app/chamados/juizes.py:1840,1843,1851,1886,1974`.
+   - `app/chamados/services/painel.py:134,157,192`.
+   - `app/colaboradores/services/estrutura.py:252,267`.
+
+3. **RED confirmado.** Repeti a chamada plantada e os dois defeitos em memória. A versão correta acusa precisamente `limite mudou de sitios`. Com l1 ou l2, retorna lista vazia, derrubando a asserção nova por si mesma. `app/core/tests/test_piramide_dos_juizes.py:120-125`.
+   - A pista confirma ambos os vermelhos, inclusive nesse teste. `x_6_placar.txt:24-25` (anexo). [nao verificado]
+
+4. **Contagem conferida:** 220 declarações, 33 limites, zero dívidas e zero ciclos. O diff fornecido preserva JUIZES. `app/core/juizes.py:191,1660,2144,2935`. Comparação independente com o commit anterior [nao verificado].
+
+5. **Vizinhas encontradas, em fila.** O censo revelou seis declarações decorativas no bloco P3d. `app/core/juizes.py:1717`.
+   - Fila 1: dia do chamado, vínculo, virada e períodos dependem exclusivamente do ramo `colab_ids`, vazio nessa porta. `app/core/juizes.py:1758,1766,1768,1772`; `app/chamados/juizes.py:1850-1854,1886`.
+   - Fila 2: competência e reabertura dependem de `em_lote=True`, mas a porta usa o padrão `False`. `app/core/juizes.py:1770,1774`; `app/chamados/juizes.py:1913`; `app/chamados/services/pergunta_no_app.py:49,71`.
+   - Pertencimento dessas seis à junção do comboio anterior [nao verificado]. São preexistentes no escopo apresentado.
+
+6. **Mensagem.** As duas frases sobre recálculo e segunda chamada intermediária se sustentam. `app/docs/ADR/0004-piramide-dos-juizes-camada-aberta.md:75`; `app/core/management/commands/gerar_diagrama.py:1062,1150-1154`.
+   - A frase dos nove precisa do recorte da junção. Como contagem geral, é inexata. Há 220 declarações e nove caminhos anotados no bloco `app/core/juizes.py:2062-2090`. A identidade desse bloco com o comboio [nao verificado].
+
+7. **Teto respeitado.** Produto 0, teste 6, maior linha com 157 colunas. `app/core/tests/test_piramide_dos_juizes.py:120-125`. O diff fornecido respeita o Proibido do aval.
+
+8. **Prova entregue.** VM informada: 41 testes em 47,7 segundos, abaixo de 90. `x_5_mensagem.txt:7` (anexo). Pista verde duas vezes, com os 17 defeitos anteriores e os dois novos pegos. `x_6_placar.txt:1-25` (anexo). [nao verificado]
+
+A cura específica foi confirmada. As duas pendências de estrutura seguem para ESMERIL-V2 pelo recorte literal do aval e `CLAUDE.md:166-173`.
 
 ## 01/01 10:45 · sessao 258db93d80e2 · ENTRADA-LOTE23-0101 · leitura · origem=Code
 
@@ -826,96 +857,4 @@ Casos derivados de `x_4_lancador_r_f8k.sh:4-14`, `x_5_pistas.sh:7-18`, `x_1_aval
 
 Zero perguntas de lei. O aval excepciona expressamente a moratória, o fechamento do runner e o pouso separado, preservando o registro e o orquestrador encerrado. `x_1_aval.txt:10-16`, `app/docs/CORTES.md:3116-3128`, `app/docs/BACKLOG.md:3442`, `app/docs/LEIS.md:133`.
 
-## 01/01 10:19 · sessao a866034e9a8b · PILULA-UMA-MEDIDA · leitura · origem=Code
-
-RESUMO: pronto | perguntas 0 | proximo: RED da peça 1 | onde: app/templates/colaboradores/postos.html:25
-
-Aval conferido pelo anexo fornecido. O hash da cópia não pôde ser confirmado por Git [nao verificado]. Nenhuma escrita realizada.
-
-### a) As cinco mudanças do modelo
-
-- **(a)** Colaboradores usa `<h1>` com total em `span` de 12px. Postos deve repetir com `{{ postos|length }}`. `app/templates/colaboradores/lista.html:35`, `app/templates/colaboradores/postos.html:25`.
-- **(b)** Empresa, situação e busca ganham `hx-campo-filtro`. Novo posto conserva `hx-btn hx-btn-primary`, com a medida da casa. `app/templates/colaboradores/lista.html:36,47-65`.
-- **(c)** Conservar `hx-table`, `data-key="postos"` e as sete colunas. Retirar os tamanhos escritos nas células e marcas. `app/templates/colaboradores/partials/_postos_tabela.html:2-32`.
-- Retirar a importação particular de `ui-table.css`, seguindo o molde. As duas cascas já fornecem o redimensionador. `app/templates/colaboradores/postos.html:4-6`, `app/templates/base.html:72-81`, `app/templates/base_app.html:66-75`.
-- **(d)** `rev` vira `<span class="badge badge-warn">rev</span>`. GPS conserva `badge badge-ok`, raio em metros e travessão quando ausente. `app/templates/colaboradores/partials/_lista_tabela.html:31`, `app/templates/colaboradores/partials/_postos_tabela.html:17-27`.
-- **(e)** Copiar `.col-nome` e seu `:focus-visible` como `.pos-nome`. Usar `<button type="button" class="pos-nome"><strong>{{ p.nome }}</strong></button>`. `app/templates/colaboradores/lista.html:15-16`, `app/templates/colaboradores/partials/_lista_tabela.html:21`.
-- O botão recebe o clique do mouse ou teclado e deixa o evento subir até o `onclick` da linha. Assim há uma abertura única. A linha inteira continua clicável e marcada como ativa. `app/templates/colaboradores/partials/_lista_tabela.html:16-21`, `app/templates/colaboradores/partials/_gaveta_posto_script.html:26-32`.
-
-### b) Filtros
-
-- `fpFiltra` mostra as opções. `fpPick` preenche `#fp-pk`, escreve o nome em `#fp-inp` e fecha a lista. Nenhum envio ocorre. `app/templates/core/_filtro_praca.html:18-35`.
-- O GET atual envia `empresa`, `status` e `praca`. Praça usa campo oculto; o texto visível e a busca não têm `name`. `app/templates/core/_filtro_praca.html:3-7`, `app/templates/colaboradores/postos.html:31-46`.
-- Empresa e situação usam `this.form.submit()`. Se houver praça escolhida e pendente, ela também segue nesse envio. Preservar esse comportamento. `app/templates/colaboradores/postos.html:32,37`.
-- Filtrar deve ser `<button type="submit" class="hx-btn">Filtrar</button>`, enviando os três filtros e a palavra `q`. `app/templates/colaboradores/lista.html:47,64`.
-- A busca atual permanece no valor do input e no estado das linhas em memória. O motor aplica minúsculas, `includes` e `data-row-text`, após 120ms. `app/static/js/hasner-table.js:19-21,233-246`.
-- O recarregamento perde a palavra porque ela não segue no GET. Colaboradores resolve sua persistência com `name="q"` e `value="{{ busca }}"`. `app/templates/colaboradores/postos.html:42-44`, `app/templates/colaboradores/lista.html:47`.
-- Em Postos, acrescentar `name="q" data-volta-campo="q"` ao `#hx-search`. A casa já restaura o valor da URL e dispara `input` ao carregar. `app/templates/core/_posicao_volta.html:134-142`.
-- Esse mecanismo mantém a busca no navegador. A view desconhece `q`, portanto o banco continua recebendo as consultas atuais. `app/colaboradores/views.py:885-911`.
-- Limpar deve ser link para `{% url 'colaboradores:lista_postos' %}`, sem parâmetros. Isso elimina `q`, empresa, praça e situação, retornando aos ativos. `app/colaboradores/views.py:887-897`.
-- Antes de seguir o link, excluir `order` de `localStorage['hx.table.v2:postos']`, preservando larguras e demais preferências. `app/static/js/hasner-table.js:46-85,105-111`.
-- A página é variável em memória e reinicia em zero na recarga. `hxTable.reset()` apagaria todas as preferências e recarregaria o endereço corrente. `app/static/js/hasner-table.js:276,285-301`.
-- Registrar a busca sensível a acentos para outra obra. `app/static/js/hasner-table.js:236-239`.
-
-### c) Prova da retirada dos dois blocos
-
-- `#pos-painel` é escrito somente em `app/templates/colaboradores/postos.html:54-58`. O CSS próprio está nas linhas 11-15. A busca global não encontrou consumidor funcional nem teste específico.
-- Há uma divergência factual com o aval: `.pos-right{display:flex}` vem depois de `.hidden{display:none}` e pode tornar o quadro visível. `app/templates/colaboradores/postos.html:11,55`, `app/static/css/hasner-ponto.css:544`. Visibilidade efetiva no navegador [nao verificado].
-- O quadro contém apenas a instrução para selecionar um posto. A gaveta real usa `abrirDrawer`. A condição de retirada por ausência de consumidor está atendida. `app/templates/colaboradores/partials/_gaveta_posto_script.html:26-32`.
-- O único leitor local de `page_obj` é o rodapé de `app/templates/colaboradores/partials/_postos_tabela.html:42-52`. Seu único fornecedor possível entrega o queryset inteiro, sem `page_obj`. `app/colaboradores/views.py:900-911`.
-- Remover ambos os blocos e o CSS morto. A paginação real continua sendo criada pelo navegador. `app/static/js/hasner-table.js:285-329,359-365`.
-
-### d) Quem mais lê
-
-- O partial da tabela é incluído por Postos e servido diretamente no GET HTMX. `app/templates/colaboradores/postos.html:49-50`, `app/colaboradores/views.py:909-911`.
-- A outra tela é Gestão de campo, que compartilha o **script** da gaveta. `app/templates/core/painel_campo.html:23`, `app/core/tests/test_painel_campo_postos.py:237-240`.
-- Conservar `tr[data-posto]`, `.pos-row`, `tbody[data-tabela-postos]`, `data-row-text`, `td[data-col]` e `data-value` do nome. A gaveta depende deles para atualizar as células após alterações. `app/templates/colaboradores/partials/_postos_tabela.html:12-32`, `app/templates/colaboradores/partials/_gaveta_posto_script.html:251-279`.
-- `#pos-tabela` tem como leitores os dois links do rodapé morto. Pode conservar o identificador. `app/templates/colaboradores/partials/_postos_tabela.html:45,49`.
-- `SmokeGavetaDoPostoTest` seleciona `data-posto` e clica na célula do nome. `app/core/tests/test_smoke_gaveta_do_posto.py:60-78,256-269`.
-- `TrocaDePostoLevaAEscala` também clica na linha. `app/colaboradores/tests/test_troca_de_posto_leva_a_escala.py:29-45,262-286`.
-- Selos gerais a manter verdes incluem `app/core/tests/test_contract_template_bem_formado.py:162-205`, `app/core/tests/test_hx_nao_se_captura_no_load.py:67-89`, `app/core/tests/test_todo_template_compila.py:34-60`.
-- A busca pelos seletores e caminhos não encontrou teste que exija o visual antigo de Postos. As provas funcionais acima devem permanecer intactas. [nao verificado]
-
-### e) O que permanece
-
-- Consultas próprias da tela completa: `3 + N`, sendo postos, empresas, praças e uma contagem de colaboradores ativos por posto. Para 60 postos, 63 consultas, por leitura estática. `app/colaboradores/views.py:885-903`, `app/colaboradores/models.py:281-282`, `app/colaboradores/queries.py:83-92`.
-- Total HTTP, incluindo autenticação e barra superior [nao verificado]. O selo existente mede a gaveta, com teto 18. Nenhum contador específico da lista foi encontrado. `app/core/tests/test_selo_performance.py:159,432-435`.
-- Ordem inicial por nome; páginas de 50; ordenação e larguras pelo motor atual. `app/colaboradores/views.py:885`, `app/static/js/hasner-table.js:67-111,192-219,287`.
-- Cuidado com a ordem de GPS: trocar o emoji altera o texto usado na comparação. Preservar a ordem relativa com `data-value="— {{ p.raio_metros }}m"` nos que têm GPS e `—` nos demais. `app/static/js/hasner-table.js:193-212`.
-- Endereço `/colaboradores/postos/`, login e `ver_postos`. A gaveta também exige `ver_cadastro`. Novo posto conserva `editar_postos` na porta. `app/config/urls.py:28`, `app/colaboradores/urls.py:47-50`, `app/colaboradores/views.py:714-716,881-884,915-917`.
-
-### f) Leis de tela
-
-- H1 18/600, campos 12px, borda `#cbd5e1`, canto 6px, botões 12,5px, tabela 11px e linhas de 28px. `app/static/css/hasner-ponto.css:298,342-392,432-455`.
-- GPS usa SVG `<use href="#icon-pin"/>`, 12px, com título de geolocalização e raio ao lado. `app/templates/includes/icons.html:42-45`, `app/templates/colaboradores/partials/vinculo_row.html:15-17`.
-- Contraste dos pares da casa: aviso amarelo 6,38:1, GPS verde 6,49:1, inativo vermelho 5,30:1. `app/static/css/hasner-ponto.css:507-509`.
-- Botão para abrir gaveta e enviar Filtrar. Links reais para Novo posto e Limpar. `app/docs/CORTES.md:4570-4574`, `app/templates/colaboradores/lista.html:64-65`.
-- Aplicam-se L10, L12 e L13, com autorização expressa, SVG e fotos antes/depois. Provar ambas as cascas. `app/docs/LEIS-UI.md:121-141,203-227`, `.claude/skills/front-ui/SKILL.md:15-17`.
-
-### g) Casos RED para o construtor
-
-Novo arquivo `app/colaboradores/tests/test_postos_no_modelo.py`. Molde `ListaNoModeloTest`, em `app/colaboradores/tests/test_lista_no_modelo.py:60-87`.
-
-| Caso | Prova |
-|---|---|
-| HTML e consultas | 60 postos, dois recortes de praça, um sem GPS, um `rev` e um inativo. Conferir GET normal, parcial, valores e custo atual. |
-| Aparência | H1, quatro campos, três controles, sete colunas, 11px/28px, marcas e SVG, ausência dos blocos mortos. |
-| Paginação | Todos: 50 + 10. Ativos: 50 + 9. Conferir identidades e ordem, não apenas contagens. |
-| Filtros | Escolher praça sem aplicar; Filtrar aplica. Empresa e situação enviam imediatamente, inclusive praça pendente. |
-| Busca e Limpar | Palavra continua filtrando após GET. Limpar recupera ativos, página inicial e ordem inicial. |
-| Gaveta | Mouse, Tab/Enter, foco visível, abertura única, clique na célula e atualização após fechar. |
-
-- Executar aparência e gestos nas oito combinações das duas cascas, 1920×950 e 1366×650, mouse e teclado; usar `ExtendsNode` como no molde. `app/colaboradores/tests/test_lista_no_modelo.py:19-58,72-83`.
-- A praça hoje tem opções `div` acionadas por mouse. Para cumprir o teclado integralmente, dar foco e ativação Enter/Espaço às opções nesta tela, chamando o mesmo `fpPick`. `app/templates/core/_filtro_praca.html:9-13,27-31`.
-
-### h) Teto e defeitos plantados
-
-- Estimativa de entradas [nao verificado]: `postos.html` 28 linhas; `_postos_tabela.html` 14; produto 42/50. View, gaveta, CSS e JS comuns ficam com zero.
-- Testes [nao verificado]: `test_postos_no_modelo.py` 86 linhas; `test_modelo_da_casa.py` 2 para cadastrar a prova futura. Total 88/90. Molde do cadastro em `app/core/tests/test_modelo_da_casa.py:22,37`.
-- Oito mutantes e asserções que devem cair, todos no RED proposto: título sem H1 → título; campo sem classe → medidas; letra 12 → tabela; `rev` rosa → marca; emoji GPS → SVG; abertura dupla → contador da gaveta; praça omitida no GET → filtro; busca perdida ou Limpar sem zerar ordem → retorno. Execução dos mutantes [nao verificado].
-
-### i) Perguntas de lei
-
-**0.** A retirada do quadro está condicionada à ausência de consumidor, confirmada pela leitura. A divergência de visibilidade fica registrada para a foto anterior. As demais decisões têm cobertura no aval e no modelo vigente. `app/docs/LEIS-UI.md:216-227`, `app/docs/CORTES.md:4570-4577`, `CLAUDE.md:203-207`.
-
-_2883 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2884 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
