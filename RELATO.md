@@ -32643,3 +32643,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:58 parada do pouso do c71 às 04:56, por forma: a conferência dos elos deu 24 de 24 mas gravou o veredito sem o código do topo, porque a leitura da lista zera a variável no fim; corrigido no lançador, a conferência roda de novo inteira e o pouso espera por ela
 - 04:58 ESMERIL-V2 suite_img6 largou às 04:56 com a base errada por causa dessa parada; parei a largada (um minuto de suíte) e rearmei para o pouso verde
 - 05:04 colhido CENTRAL-DE-ACAO-LISTA-F5 c71/rodada_b/elos/r.rc (05:03 rc=0): 24 de 24 outra vez, agora com o topo no veredito; o pouso segue
+- 05:13 colhido HAIKU-OPERADOR-FAZ construtor_u1/r.rc (05:05 rc=0): última volta entregue, 70 de 70 e 130 de 130; cinco checagens verdes sobre o c71 (feaeae817d); prova com 25 defeitos na pista e leitura armada atrás dela
+- 05:13 DESPACHO HAIKU-OPERADOR-FAZ: prova r_u1 -> pistas | leitura verif_u1 -> Codex verificador, só com a prova verde
