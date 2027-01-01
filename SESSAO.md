@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 01/01/2027 04:59:13.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (39.5 MB). Acoes na janela: **1018**.
+**Medido em 01/01/2027 05:04:27.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (39.5 MB). Acoes na janela: **1020**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 05:04:00 | Bash |  | `cd /home/ronald/saas-hasner; B=logs/CENTRAL-DE-ACAO-LISTA-F5/c71/rodada_b; cat $B/elos/r.rc $B/montagem.ok; echo "colhido CENTRAL-DE-ACAO-LISTA-F5 c71/rodada_b/elos/r.rc (05:03 rc=0): 24 de 24 outra vez, agora com o topo no veredito; o pouso segue" \| python3 logs/CENTRAL-DE-ACAO-LISTA-F5/ferramentas_3112/dl.py; /usr/bin/sleep 100; tail -12 $B/pouso/pouso.log \| cut -c1-200; cat $B/pouso/r.rc $B/p ...` |
+| 05:03:17 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +% ...` |
 | 04:58:03 | Bash |  | `cd /home/ronald/saas-hasner; Q=logs/CENTRAL-DE-ACAO-LISTA-F5; O=logs/ESMERIL-V2/suite_img6; mv $O/r.rc $O/largada_0456/; setsid -f nohup bash $O/lanca.sh > $O/setsid.out 2>&1 </dev/null; ls /home/ronald \| grep -c "^wt-"; ls -d /tmp/arvore* 2>/dev/null \| head; printf '%s\n' "parada do pouso do c71 às 04:56, por forma: a conferência dos elos deu 24 de 24 mas gravou o veredito sem o código do topo, ...` |
 | 04:57:57 | Bash |  | `cd /home/ronald/saas-hasner; Q=logs/CENTRAL-DE-ACAO-LISTA-F5; B=$Q/c71/rodada_b; O=logs/ESMERIL-V2/suite_img6; for i in $(seq 12); do [ -d /proc/2701451 ] \|\| break; /usr/bin/sleep 3; done; [ -d /proc/2701451 ] && echo ainda vivo; ls $O; docker ps --format '{{.Names}}' \| grep libs6; mkdir $B/elos/primeira_0405 && mv $B/elos/{novo.txt,lista.txt,r.rc} $B/elos/*.log $B/elos/primeira_0405/; mv $B/mo ...` |
 | 04:57:44 | Bash |  | `cd /home/ronald/saas-hasner; Q=logs/CENTRAL-DE-ACAO-LISTA-F5; B=$Q/c71/rodada_b; O=logs/ESMERIL-V2/suite_img6 docker inspect -f '{{.Name}} {{.Config.Image}} {{.State.StartedAt}}' libs6_p1; kill 2701451; /usr/bin/sleep 1; docker kill libs6_p1; /usr/bin/sleep 3; pgrep -af "suite_img6\|libs6_" \| cut -c1-120; cat $O/r.rc; mkdir $O/largada_0456 && mv $O/cabecalho.txt $O/p1.log $O/partes.txt $O/r.rc $O ...` |
