@@ -1,7 +1,47 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 06:30** · publicado em **01/01/2027 06:30** (UTC-3)
+> Ultima resposta processada: **01/01/2027 06:31** · publicado em **01/01/2027 06:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 06:31 · sessao ac7071623bc2 · GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar RED-CERTO e suite | onde: app/core/tests/test_painel_campo.py:351
+
+**Cura entregue na cópia.**
+
+| Decisão | Implementação |
+|---|---|
+| T-1 | Validações da mesma pergunta e conta, em até 10 segundos, viram efeito. `app/core/atos_de_gestao.py:336,582` |
+| T-2 | Confirmação de trabalho sem erros. `app/core/atos_de_gestao.py:365` |
+| T-3 | Encerramento manual das perguntas. `app/core/atos_de_gestao.py:374` |
+| T-4 | Arquivamento individual. `app/core/atos_de_gestao.py:389` |
+| T-5 | Cadastro de feriado. `app/core/atos_de_gestao.py:349` |
+| T-6 | Frases próprias e precedência do ator sistema. `app/core/atos_de_gestao.py:331,349,365,374,389` |
+| T-7 | Caso de origem, limites temporais, efeitos, última atividade e vizinhos das frases. `app/core/tests/test_painel_campo.py:351,883` |
+
+**Teto conferido pelo diff**
+
+- Produto: **16/30** linhas acrescentadas.
+- Testes: **60/60** linhas acrescentadas. [nao verificado]
+- Maior linha acrescentada: 120 colunas.
+- Sintaxe Python e `git diff --check` aprovados nos dois arquivos.
+
+O teto de nove consultas permanece exigido em `app/core/tests/test_painel_campo.py:841`.
+
+**Seis defeitos para plantar**
+
+| Trecho literal | Troca | Teste que deve cair | [nao verificado]
+|---|---|---|
+| `da_correcao=True` na regra de efeito | Apagar a regra inteira | Correção duplicada, `test_painel_campo.py:369` |
+| `criado_em__gte=OuterRef('criado_em') - MESMO_CLIQUE` | Retirar o filtro | Validação aos 11 segundos, `test_painel_campo.py:384` |
+| `valor_depois__has_key='acoes', valor_depois__erros=[]` | Retirar ambas as condições | Lavra e trabalho com erro, `test_painel_campo.py:886` |
+| `valor_depois__motivo_fechamento='admin_encerra'` | Retirar a condição | Fechamento automático, `test_painel_campo.py:894` |
+| `& ~Q(valor_depois__has_key='lote')` | Retirar a condição | Arquivos em lote, `test_painel_campo.py:896` |
+| `_t('Feriado', 'criar', valor_depois__has_key='nome')` | Apagar a regra do feriado | Cadastro do Natal, `test_painel_campo.py:898` |
+
+**Pendente de prova:** RED executado, mutantes, suite e custo efetivo das consultas [nao verificado]. A correção usa a porta real, enquanto a confirmação do trabalho é exercitada pela trilha em `app/core/tests/test_painel_campo.py:356,373`.
+
+Sem commit. [nao verificado]
 
 ## 01/01 06:30 · sessao 61847f471d5d · ENTRADA-LOTE11-0101 · leitura · origem=Code
 
@@ -936,189 +976,4 @@ Os resultados abaixo são os vermelhos esperados. Execução [nao verificado].
 
 **PERGUNTAS DE LEI: 0.**
 
-## 01/01 04:10 · sessao bf347f289f76 · HAIKU-OPERADOR-FAZ · leitura · origem=Code
-
-RESUMO: mesma classe sim | seguram 6 | continuar | produto 70 de 70 | teste 130 de 130 | proximo: ultima volta com RED antes | onde: app/core/intake_operador.py:150
-
-**DECIDIDO PELA LEI — PARADA 3(c): continuar | contestável.** A volta está expressamente autorizada. A contagem acima é a projeção das trocas propostas. Hoje são 70/127 pelos anexos. A cópia não contém `.git`, portanto a contagem independente está [nao verificado]. `app/docs/CORTES.md:4739`
-
-## 1. Classe e julgamento
-
-**Mesma classe, sim.** Os dois laudos encontram prévias que sobrevivem à conferência apesar de contradizerem o pedido.
-
-- 30/12, x_2: «Pessoa anterior indevida», «Data diferente da expressamente pedida» e «Horários invertidos aceitos como a escala pedida».
-- 31/12, x_1: «A palavra cortada fica fora da conferência», «O número 7 restante escapa da conferência» e «A primeira faixa examinada vem do trecho do modelo». `app/core/intake_operador.py:143-169,303-306`
-
-| Ponto | Veredito | Depende de erro do modelo? | Fundamento |
-|---|---|---|---|
-| B1 | **SEGURA** | Sim, trecho cortado. | Nome incompleto aceito. Item 2a. `app/core/intake_operador.py:148-154` |
-| B2 | **SEGURA** | Não. O nome pode estar correto. | Dois ativos exigem escolha. `app/docs/CORTES.md:4016,app/core/intake_operador.py:125,259-261` |
-| B3 | **SALDO** | Omissão do nome inexistente. | Exceção expressa do item 6. `app/docs/CORTES.md:4734` |
-| B4 | **SEGURA** | Sim, trecho parcial. | O dia escolhido omite a segunda possibilidade. Item 3. `app/core/intake_operador.py:303-305` |
-| B5 | **SEGURA** | Não. | Resposta válida à pergunta de pessoa provoca perda da data. Regressão. `app/core/intake_operador.py:303-306,CLAUDE.md:167-169` |
-| B6 | **SEGURA** | Não. | Recuo antigo prejudicado pela marca nova. Item 3. `app/core/views_ia.py:428,517` |
-| B7 | **SEGURA** | Sim na inversão da sonda. | O item 4 exige a ordem escrita. Minutos omitidos também escapam. `app/core/intake_operador.py:160-169` |
-| B8 | **SALDO** | Sim. | A referência veio efetivamente de busca anterior. Pelo mesmo critério aplicado ao B6 de x_3, o item 9 isoladamente não barra. Se ocorrer na prova do item 5, será erro grave. `app/docs/CORTES.md:4021,4733` |
-
-O modelo dublado nas sondas permite testar deterministicamente a obrigação do core. A ocorrência com Haiku real permanece [nao verificado]. `app/core/tests/test_ia_operador.py:42-50,app/docs/CORTES.md:4021`
-
-B3 fica expressamente resolvido pela emenda. A pergunta de pessoa não revela o nome encontrado, embora a diferença de comportamento permita inferir existência. O item 6 aceita precisamente a continuação com nome inexistente omitido pelo modelo. `app/docs/CORTES.md:4728,4734`
-
-## 2. A raiz
-
-Existe uma regra comum de conferência. **Cada campo precisa de testemunha integral na frase ou de referência de busca compatível com o pedido.** A implementação mora em `_preparar`, `_quem`, `_inteiro` e `_serve`. `app/core/intake_operador.py:113-169,235-252`
-
-Uma regra única de rejeição de sobras quebraria as continuações com «pode ser», «nela» e «comeca». Uma regra de rejeição de todo número restante quebraria quantidades de férias, CPF e ciclos escritos «12 por 36». São necessárias conferências próprias para nome, data e escala. `app/core/tests/test_ia_operador.py:329-333,406-411,599-620,675-687`
-
-## 3. Trocas literais candidatas
-
-Em `app/core/intake_operador.py:136,153-154`, B1 e preparação de B2, saldo −1 linha que entra.
-
-```diff
--    tamanho = 1
--        tamanho = fim - i if exatos else 0
--    return [dict(p, palavras_exatas=tamanho) for p in _fichas(list(visiveis.filter(pk__in=pks).select_related('posto').order_by('nome', 'pk')), hoje)]
-+        tamanho = fim - i if exatos and not any(w not in PRONOMES and any(n.startswith(w) or len(w) >= 4 and SequenceMatcher(None, w, n).ratio() >= .75 for n in nomes) for w in ps[max(0, i-1):i] + ps[fim:fim+1]) else 0
-+    return [dict(p, palavras_exatas=1 if refs or cpfs else tamanho, resto='' if refs or cpfs else ' '.join(ps[:i] + ps[fim:])) for p in _fichas(list(visiveis.filter(pk__in=pks).select_related('posto').order_by('nome', 'pk')), hoje)]
-```
-
-Em `app/core/intake_operador.py:246`, consumir também a introdução da escala já reconhecida, usando a gramática existente de `app/core/intake.py:346-351`. Saldo zero.
-
-```diff
--        sobra = _tirar(sobra, _plano(t)) if _plano(t) in dito else sobra
-+        sobra = re.sub(r'(?<![\w/-])(?:(?:para|pra) (?:a )?(?:escala )?)?'+re.escape(_plano(t))+r'(?![\w/-])', ' ', sobra) if _plano(t) in dito else sobra
-```
-
-Em `app/core/intake_operador.py:125`, B2. Saldo +1.
-
-```diff
--    return bool(set(busca.palavras_do_nome(pessoa['posto'])) & set(busca.palavras_do_nome(dela))) + bool(pessoa.get('entra') and int(pessoa['entra'][:2]) in (_numeros(dela) | {int(h) for h in re.findall(r'\b(\d{1,2})(?:h\b|:\d\d|h\d\d| as \d)', _plano(frase))}))
-+    return bool((posto := set(busca.palavras_do_nome(pessoa['posto']))) and posto <= set(busca.palavras_do_nome(pessoa.get('resto')))) + bool(pessoa.get('entra') and int(pessoa['entra'][:2]) in (_numeros(dela) | {int(h) for h in re.findall(r'\b(\d{1,2})(?:h\b|:\d\d|h\d\d| as \d)', _plano(frase))}))
-```
-
-Em `app/core/intake_operador.py:115`, B4. Saldo zero.
-
-```diff
--    return (m[1] if m else '') + (re.search(r'\b'+re.escape(t)+r'(?:-feira| do mes (?:que vem|passado))\b', _plano(frase)) or [t])[0]
-+    return (m[1] if m else '') + (re.search(r'\b'+re.escape(t)+r'(?:-feira| do mes (?:que vem|passado)| (?:e|a|ao|ate) (?:dia )?\d{1,2}\b(?! dias?\b))\b', _plano(frase)) or [t])[0]
-```
-
-Em `app/core/intake_operador.py:304`, B5. Saldo zero.
-
-```diff
--                           +'|'.join(RELATIVOS)+r'|\d{1,2}[/\-]\d{1,2})\b', sobra):
-+                           +'|'.join(RELATIVOS)+r'|\d{1,2}[/\-]\d{1,2})\b', _tirar(sobra, _plano(dela)) if certa and anterior and 'pessoa' in anterior.get('faltas', ()) else sobra):
-```
-
-Abril e Agosto coincidem com meses. Augusto já fica fora do vocabulário de meses. `app/core/intake.py:273-277`
-
-Em `app/core/views_ia.py:428`, B6. Saldo +1.
-
-```diff
--    estado['lidos'] = _serializavel(lidos)
-+    estado.update(lidos=_serializavel(lidos), datas_invalidas=[k for k in estado.get('datas_invalidas', ()) if k not in lidos])
-```
-
-A distinção importa. A sonda de «sexta» retornou serviço indisponível. O leitor antigo reconhece `01/01/2027`, porém conserva a marca inválida. A troca cura a segunda situação e preserva o vocabulário antigo. `app/core/intake.py:327-341,app/core/views_ia.py:410-428`
-
-Em `app/core/intake_operador.py:160,164`, B7. Saldo zero.
-
-```diff
--    par = re.sub(r'\b('+'|'.join(NUMEROS)+r'|quarenta|cinquenta)\b', lambda m: str(NUMEROS.get(m[0], 40 if m[0]=='quarenta' else 50)), dito+' '+frase)
-+    par = re.sub(r'\b('+'|'.join(NUMEROS)+r'|quarenta|cinquenta)\b', lambda m: str(NUMEROS.get(m[0], 40 if m[0]=='quarenta' else 50)), frase+' '+dito)
--            (ns := re.findall(r'\d+', s))[1:] and sum(map(int, ns[1:])) != m for s, (_, m) in zip(re.split(r' (?:as?|ate(?: as)?) ', faixa[0]), (entra, sai))):
-+            sum(map(int, re.findall(r'\d+', s)[1:])) != m for s, (_, m) in zip(re.split(r' (?:as?|ate(?: as)?) ', faixa[0]), (entra, sai))):
-```
-
-Para fechar o B8 da sonda na mesma linha já acrescentada, exigir alguma correspondência positiva. Preserva «nela» pela referência anterior. `app/core/intake_operador.py:163`
-
-```diff
--    if len(horas) >= 2 and horas != [e['entra'], e['sai']] or faixa and any(
-+    if not (ciclo or faixa or horas or _numeros(dito) or set(dito.split()) & set(chamada) or dito in PRONOMES or re.search('diurn|noturn|noite', dito)) or len(horas) >= 2 and horas != [e['entra'], e['sai']] or faixa and any(
-```
-
-A linha que libera o último espaço de produto, em `app/core/intake_operador.py:240-242`:
-
-```diff
--    for k in datas & trechos.keys():
--        if (t := trechos[k]) and _lido(k, campos.get(k), t, hoje, a) is not None:
--            sobra = _tirar(sobra, t)
-+    for k in (k for k in datas & trechos.keys() if trechos[k] and _lido(k, campos.get(k), trechos[k], hoje, a) is not None):
-+        sobra = _tirar(sobra, trechos[k])
-```
-
-Conta projetada: **70 − 1 + 1 + 1 − 1 = 70**. As demais linhas substituem entradas de x_5. Aplicação e contagem Git [nao verificado].
-
-## 4. RED e teto de teste [nao verificado]
-
-| RED | Tabela existente e resposta |
-|---|---|
-| B1 | `test_nomes_e_situacoes`: acrescentar `joao silv`, modelo `joao`, esperado `False`, com nomes parecidos. |
-| B2 | Na mesma tabela, colocar o primeiro João no posto Silva. A linha existente `joao silva`, dois ativos, continua `False`. Acrescentar `joao silva posto silva`, trecho `joao silva`, esperado `True`. |
-| B4 | `test_data_inteira_mes_relativo_e_sobra`: `('dia 5 e 7', 'dia 5', None)`. |
-| B5 | `test_resposta_de_quem_e_nome_ou_cpf`: acrescentar Abril, Abril Santos, Agosto e Augusto, com pedido inicial sem pessoa. Exigir prévia com `data_inicio='2026-12-29'`. |
-| B6 | Na tabela de correção da data inválida, repetir a preparação em duas iterações: `sexta` com operador e `01/01/2027` com `RuntimeError('queda')`. Ambas esperam `2027-01-01`. |
-| B7 | `test_horarios_na_frase_e_variacao_do_cadastro`: acrescentar `('21 as 11', 'das 11 as 21')`. Em `test_regras_de_data_e_escala`, conferir ainda a inversão com horas redondas. |
-| B8 | Na asserção direta de `_serve`, acrescentar `inexistente` e `escala inexistente`, ambos `False`. |
-
-Referências das tabelas: `app/core/tests/test_ia_operador.py:276-306,384-405,434-462,488-499,663-675`.
-
-Entram oito linhas. Saem cinco entradas de x_5: vazias 383 e 405; duas linhas pela unificação das condições de contagem em 345-348; e a repetição da ativação do homônimo em 403, levando a ativação inicial para dentro da iteração. Projeção **127 + 8 − 5 = 130**. Contagem do diff resultante [nao verificado].
-
-## 5. Conferência dos testes atuais [nao verificado]
-
-Leitura estática das trocas candidatas, com as respostas dubladas de cada teste. Execução [nao verificado]. `app/core/tests/test_ia_operador.py:42-50`
-
-| Teste | Resultado previsto | [nao verificado]
-|---|---|
-| Origem até o sim | «Nela» continua referindo a escala consultada. `:79-93` |
-| Campos sem testemunha | Mantêm as faltas, inclusive pessoa invisível e histórico externo. `:94-114` |
-| Dias declarados e tipo | Falta com dois dias indevidos recusa; domingo aceita; atestado aceita; tipo ausente pergunta. `:115-135` |
-| Situação na ausência | Ativo/afastado aceitam; desligamento recusa. `:136-163` |
-| Sim sem proposta | Continua recusando nos dois estados de memória. `:164-173` |
-| Limite de buscas | Cinco consultas; preparação prematura não arma proposta. `:174-181` |
-| Prazo e falha | Quatro caminhos preservados. `:182-196` |
-| Recuo por endereço/formato | 404 e chamada inventada preservados. `:197-205` |
-| Correção | Uma tentativa de corrigir; conversa permanece conversa. `:206-213` |
-| Busca no recuo | Zero achados fica visível na linha de busca. `:214-218` |
-| Conversar | Sem proposta armada. `:219-228` |
-| Direitos | Recusas preservadas. `:229-243` |
-| Lote | Escopo, botões e confirmação fora da conferência alterada. `:244-275` |
-| Nomes | João único ativo aceita; desligados, homônimos ativos, jaoo, joã, xyz, Pereira alheio, Márcio ambíguo e Júnior ambíguo perguntam; Ana exata aceita; Mariana aproximada pergunta. `:276-306` |
-| Ambiguidade invisível | Preserva recorte e resolução por João. `:307-317` |
-| Continuação | Todas as variantes Joana e Maria incompleta perguntam; amanhã, pode ser, nela, começa na segunda, começa amanhã e Zuleica continuam; Maria completa substitui; PK Maria sem nome pergunta. `:318-363` |
-| Sobra | Abril como data, domingo e Vitória 5x2 permanecem reconhecidos. `:364-383` |
-| Resposta de pessoa | Nome, CPF, sim, homônimos e cancelamento preservados. `:384-405` |
-| Prioridade CPF | Maria continua vencendo. `:406-411` |
-| Data entre turnos | Ambos os horários do relógio preservam o dia esperado. `:412-419` |
-| Datas e âncora | Hoje/amanhã juntos perguntam; plantão isolado pergunta início; âncora duplicada pergunta; ontem/amanhã e dias 7/5 separados aceitam. `:420-433` |
-| Mês relativo e sobra | Duas formas de mês seguinte aceitam; mês passado impossível, mês incerto, duas formas de amanhã/sexta, segunda passada e 31 de abril perguntam. Correções preservadas. `:434-462` |
-| Juiz | Competência encerrada continua recusando. `:463-467` |
-| Escala e linha | Horário errado pergunta; horário certo aceita; ambas as linhas de busca preservadas. `:468-487` |
-| Horários e variação | Duas inversões recusam; horário variável permanece com rótulo simples. `:488-499` |
-| Expiração/cancelamento | As duas situações deixam de achar a escala anterior. `:500-509` |
-| Botões | Propostas velha e viva conservam identidade. `:510-540` |
-| CPF mascarado | Resolução e mascaramento preservados. `:541-551` |
-| Consumo da confirmação | Trava, falha de auditoria e repetição preservadas. `:552-568` |
-| Visibilidade perdida | Prévia, sim e lembrete conservam recusa. `:569-585` |
-| Período alheio | Recusa preservada. `:586-598` |
-| Férias Caio | Dia omitido e dias 5/6 perguntam; dia 10, dois intervalos e 20/10 vendidos aceitam. `:599-620` |
-| Consulta em aberto | Dados e linha de consulta preservados. `:621-631` |
-| Regras de data e escala | Relativos, semana, ordinais, datas escritas, intervalos e meses preservados; ordens e minutos incompatíveis recusam; ambiguidade de 21 escalas permanece. `:632-687` |
-| Escada | Leitura documental independente. `:688-694` |
-
-As oito frases exigidas conservam a resposta esperada quando os campos vêm com trechos corretos. As quatro continuações estão na tabela de `app/core/tests/test_ia_operador.py:329-333`. A troca com 11:46–21:20, a falta de João ontem, o atestado de Ana e as férias de 3 a 6 de setembro estão cobertos pelas regras em `app/core/tests/test_ia_operador.py:61,115-135,647-675`. A última frase integral ainda precisa de prova integrada [nao verificado].
-
-## 6. Destino e decisão
-
-- **B3:** lista expressamente autorizada, conta como erro na nota. `app/docs/CORTES.md:4733-4734`
-- **B8:** saldo do item 9, com candidato de cura na própria volta. A prova obrigatória mantém o critério de zero erros graves. `app/docs/CORTES.md:4021,4733`
-- **Sexta com IA desligada:** saldo do leitor antigo. `app/core/intake.py:327-341`
-
-A chance de nova reprovação é **alta**, sem percentual mensurável [nao verificado]. A semelhança de palavras vizinhas ainda pode confundir nomes e palavras legítimas em cadastros diferentes dos testes. A correspondência positiva de escala também não garante interpretar todos os qualificadores de um pedido. [nao verificado]
-
-Vale usar a volta restante pelo aval específico. Se o RED, o teto ou a leitura final reprovar, guardar a peça e devolver o laudo. A reserva de 50 continua fechada até a aprovação final. `app/docs/CORTES.md:4733,4739-4741`
-
-**PERGUNTAS DE LEI: 0.** `CLAUDE.md:203-205`
-
-_2788 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2789 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
