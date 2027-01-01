@@ -1,7 +1,50 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 16:54** · publicado em **01/01/2027 16:54** (UTC-3)
+> Ultima resposta processada: **01/01/2027 17:49** · publicado em **01/01/2027 17:49** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 17:49 · sessao 36aab74b20d7 · AEJ-GERADOR · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 3 | proximo: fechar brief e abrir construtor apos c75 | onde: CLAUDE.md:211 [nao verificado]
+
+**a) Conferência dos cinco itens**
+
+- (1) Verde. A exceção da confirmação no navegador está expressamente emendada. A prioridade é preservar cada toque. x_1_aval.txt:5,10. [nao verificado]
+- (2) Verde. O corte aceita expressamente a demora nas demais leituras do relógio. x_1_aval.txt:6,10. [nao verificado]
+- (3) Verde. As duas provas substituem o critério anterior de igualdade, preservando o RED e os defeitos plantados. x_1_aval.txt:7,10,13. [nao verificado]
+- (4) Verde. A decisão sobre numeração fica no contrato da parte 2. app/docs/CORTES.md:4954; x_1_aval.txt:8.
+- (5) Verde. Mantém o limite de 20 ms em 95% dos toques e condiciona nova medição ao acréscimo de consulta. x_1_aval.txt:9. [nao verificado]
+- Os cinco itens podem seguir. O corte literal do Ronald tem autoridade nos limites escritos. CLAUDE.md:211-214.
+
+**b) Caso de origem**
+
+- 18:50 — apresenta confirmação de turno aberto, guarda a pendência e retorna sem criar batida. app/ponto/views.py:337-351.
+- 18:51 — consome a pendência, registra entrada com a hora corrente e retorna a tela com sucesso. app/ponto/services/triagem_batida.py:515-516,645,721-732,776-785; app/ponto/registro_batida.py:229-232.
+- 18:53 — retorna JSON `ja_registrada` com o ID da entrada das 18:51, pela janela de cinco minutos. Nenhuma batida adicional. app/ponto/services/triagem_batida.py:686-689.
+- Observação 1 — o resultado pressupõe turno inferior a 14 horas e ausência de batida conflitante. Execução do cenário [nao verificado].
+
+**c) Identificação da confirmação**
+
+- A sessão guarda latitude, longitude e, separadamente, foto opcional. `_recuperar_confirmacao_sessao` consome esses dados antes do dedup. app/ponto/views.py:340-349; app/ponto/services/triagem_batida.py:515-524,681-689.
+- A pendência pode carregar hora do pedido e indicação de escrita bem-sucedida, permitindo reconhecer o fluxo normal e aplicar o vencimento de cinco minutos. x_1_aval.txt:5.
+- Observação 2 — identidade inequívoca da página é impossível com os dados atuais. Duas abas compartilham a pendência e enviam a mesma confirmação. app/templates/ponto/triagem/turno_confirmar.html:8-17; app/ponto/views.py:340-343.
+- Duas abas — fecha pelo aceite de linha excedente, desde que toda associação duvidosa grave. x_1_aval.txt:5.
+- Oposto colado — fecha. A pendência é consumida antes da resposta `ignorada_intervalo`. app/ponto/services/triagem_batida.py:681-682,736-743.
+- Retratada — fecha. A retratação deixa de interferir na identidade do toque. app/ponto/turnos.py:3150-3156; x_1_aval.txt:5.
+- Batida reaproveitada — fecha. O ID devolvido pela batida fica independente da identificação do toque. app/ponto/registro_batida.py:187-202; x_1_aval.txt:5.
+- Pedido vencido ou cuja linha falhou exige nova linha na confirmação. x_1_aval.txt:5.
+
+**d) Clique duplo**
+
+- Sim. Duas linhas decorrentes das confirmações no mesmo segundo também não seguram. A exceção está escrita literalmente. x_1_aval.txt:5,14.
+
+**e) Vez, teto e rito**
+
+- Vez correta. Bateria do comboio montado primeiro, livro no próximo comboio disponível, vigia na subida seguinte. app/docs/CORTES.md:1640,2678; x_1_aval.txt:12.
+- Teto correto. 240/370 no total, migration incluída, uma volta e eventual acerto dentro do mesmo teto. Esgotado, guarda com AVISO. x_1_aval.txt:10,14.
+- Os bloqueios são exatamente os cinco do novo teto. x_1_aval.txt:14.
+- Rito correto, inclusive suite certificada, Opus final, APROVA-DIFF e merge/deploy juntos. CLAUDE.md:150-154,163-179; .claude/skills/codex-e-agentes/SKILL.md:29-35; .claude/skills/raias-e-pouso/SKILL.md:18-19; .claude/skills/suite-e-pistas/SKILL.md:47.
+- Observação 3 — estado efetivo do c75/c76, entrega das 16:52, ref guardada, contagem pronta e medições de produção [nao verificado]. Avais de 01/01 conferidos pelos anexos fornecidos.
 
 ## 01/01 16:54 · sessao 80c702a7c84e · ENTRADA-LOTE48-0101 · leitura · origem=Code
 
@@ -900,17 +943,4 @@ Todas usam a frase `Colaborador em disputa #<id>. Aguarde regularizacao da super
 
 **0.** O aval autoriza a aparência e as duas correções, com limites expressos. Aplicam-se L4, L10, L12 e L13, app/docs/LEIS-UI.md:39,121,203,216. O dossiê deixa decisões técnicas contestáveis para o construtor, conforme CLAUDE.md:197-219. Leitura final Opus se o diff alcançar pasta ponto ou folha, inclusive teste, anexo x_1_aval.txt:21.
 
-## 01/01 16:22 · sessao e61e489d0636 · - · - · origem=Ronald (tmux)
-
-- **1940 — FECHAR.** Arquivada como morta em 18/12, `BACKLOG.md:1940`. A cobrança parcial agora ancora marcos na cadeia do turno e descarta marcos alheios, `app/ponto/services/cartorio.py:2287–2351`. Caso histórico col868 19–07, #29292, 173 trocas em sete dias. Incidência atual [nao medido].
-- **1941 — JA FAZ.** Dois PKs no mesmo turno encerrado, `app/ponto/turnos.py:2297–2327`. Detector consulta essa autoridade, `app/ponto/management/commands/detectar_par_relampago.py:240–246`. Teste de 20/07 com duas jornadas distintas, `app/ponto/tests/test_revisar_par_relampago.py:850–862`. Incidência atual [nao medido].
-- **1942 — JA FAZ.** Etapa 2 fechada em 18/12, cinco pessoas e cinco tipos mudaram de contagem, `BACKLOG.md:1942`. Etapas 3 e 4 autorizadas pelo novo corte `CORTES.md:4182–4208`, ambas no ar em 31/12, `BACKLOG.md:3040`. Pendência de clique final. Filtro, contagem, gaveta e PDF leem a mesma população, `app/escala/views.py:243–280,441–548`.
-- **1943 — FECHAR entrada independente, dívida L-111 no marco familiar.** Sete definições continuam intactas, sem chamadores estáticos de produção localizados. Ausência `app/ponto/services/vigia_ausencia.py:284`, `app/ponto/services/ausencia.py:1379`, `app/ponto/catalogo/ausencias.py:208`. Folha `app/folha/export.py:262`, `app/folha/porta_export.py:883`, `app/ponto/services/fechamento.py:1951`, `app/folha/retrato_folha.py:1747`. Esta última família cruza O280 e ESMERIL-V2 pelo fechamento, `CORTES.md:3750,4266`. Dívida de limpeza pela L-111, `LEIS.md:139`, e `BACKLOG.md:1943`. Ferramentas humanas preservadas, `app/folha/haiku_export.py:88,144`, `app/folha/fora_da_folha.py:327`.
-- **1944 — LISTA AO DP.** Seis pessoas e seis chamados vivos em 17/12, `BACKLOG.md:1944`. A união da C8 com os chamados vivos ainda existe, `app/ponto/services/geofence.py:70–83`. A retratação por evento usa a régua GPS, `app/chamados/reconciliador.py:296–300`. O cron continua vigia, `app/ponto/management/commands/reconciliar_vinculo.py:31–58`.
-- **1946 — JA FAZ universo A.** Rejulgamento em 27/10, 13 pessoas, 18 células, zero dinheiro, chamado #28365 resolvido, `BACKLOG.md:1946`. O censo de incidência restante existe e somente lê, `app/ponto/services/vigia_pareador_celula.py:42–119`.
-- **1947 — JA FAZ.** Retro transmite `ultima_batida.id`, `app/ponto/management/commands/marcar_foto_ausente_retro.py:91–100`. Upload busca pelo episódio gravado, `app/api/foto_recebida.py:38–50,102–114`. Legado sem episódio cabe ao admin. Ambas as portas API são compartilhadas com o livro/ESMERIL, `app/api/views.py:869`, `app/api/views_core.py:842`.
-- **1949 — FECHAR.** Arquivada sem prova, `BACKLOG.md:1949`, reabre com caso real pela entrada, `CORTES.md:1094`. Em 24/10, 27 dias de 18 pessoas. Falta prevista e decidida seguem fontes diferentes, `app/ponto/motor_calculo_v2.py:3080–3086`, `app/folha/export.py:99–125,196–213`, `app/ponto/services/fechamento.py:1183–1187`. Compare `DiaPago.horas_falta*60` com `CelulaDia.ata['minutos_previstos']`, modelos `app/ponto/models.py:320–354`, `app/escala/models.py:2074–2077`. Classifique pela L-099. Incidência atual [nao medido].
-
-As sondas detalhadas foram encaminhadas ao agente principal. Nenhuma obra independente abre entre estes oito itens.
-
-_3054 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3055 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
