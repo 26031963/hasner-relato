@@ -1,7 +1,22 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 10:39** · publicado em **01/01/2027 10:39** (UTC-3)
+> Ultima resposta processada: **01/01/2027 10:40** · publicado em **01/01/2027 10:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 10:40 · sessao 260336a07ed5 · - · - · origem=Ronald (tmux)
+
+| Linha | Saída | Motivo | Referência |
+|---|---|---|---|
+| O75 | FATIA DE O280 | Medidor ainda permite campos parciais; cruza medição do motor novo. | app/ponto/services/diff_frota.py:45; app/ponto/management/commands/diff_calculador.py:121 |
+| O96 | FATIA DE O280, exige ! | Tetos continuam constantes; cadastro e motor exigem aval. | app/ponto/calculador/dia_e_pares.py:34; app/docs/LEIS.md:64,67 |
+| O92 | FATIA DE O280 | Calculador ainda consulta previsto sem alimentação de vínculos. | app/ponto/calculador/alimentacao.py:642 |
+| O92 | JA FAZ | PDF alimentado pelo espelho; cópia inline aposentada. | app/relatorios/pdf_espelho.py:241; app/escala/utils.py:2324 |
+| O92 | FECHAR | Porta de exportação e ausência ainda consultam por dia; dano atual não medido. | app/folha/porta_export.py:594; app/ponto/models.py:905 |
+| E4-CARGA-PARIDADE | JA FAZ | Pousada em 15/11; teste misto com mutante atualizado. | app/docs/TICKETS.md:1328; app/ponto/tests/test_e4_carga_paridade.py:148,153 |
+
+Teto proposto de uma volta de medição para cada pendência. Construção em O280 depende da autorização vigente da obra. [app/docs/BACKLOG.md:1785; CLAUDE.md:275]
+
+Sondas detalhadas e evidências encaminhadas ao agente principal. Nenhuma consulta em produção executada.
 
 ## 01/01 10:39 · sessao 2a1ac52480c1 · PILULA-UMA-MEDIDA · construtor · origem=Code
 
@@ -905,13 +920,4 @@ Nenhum dos módulos examinados satisfaz simultaneamente o destino DP, a invisibi
 
 Pílula Mensagens exige chamado em cobrança com `abertura_lida_dp=False` ou mensagem não lida do colaborador. Abertura genérica não marca esse campo automaticamente. `app/chamados/models.py:57,1034-1081`, `app/chamados/services/painel.py:246-259`. A criação de módulo específico exige novo desenho, fora da seleção de categoria existente.
 
-## 01/01 10:17 · sessao 6c4dcb2bcda6 · - · - · origem=Ronald (tmux)
-
-- `#pos-painel` pode sair, pois não há leitor funcional ou teste específico. Atenção à cascata que pode mantê-lo visível: `.pos-right{display:flex}` vem depois de `.hidden{display:none}`. `postos.html:8-11,55-58`; `hasner-ponto.css:544`. Visibilidade no Chromium [nao verificado]. [nao verificado]
-- `page_obj` não é entregue pela view. Retirar `_postos_tabela.html:42-52`; conservar paginação de 50 por navegador, `hasner-table.js:287-304,359-365`.
-- Preservar `data-posto`, `.pos-row`, `data-tabela-postos`, `data-col` e `data-row-text`. `_postos_tabela.html:12-32`; `_gaveta_posto_script.html:26-32,251-279`.
-- A lista consulta 3 + N para N postos renderizados, 63 quando N=60, fora autenticação/contexto. `views.py:885-903`; `models.py:281-282`; `queries.py:83-92`. Total HTTP [nao verificado]. `test_selo_performance.py:432-435` mede a gaveta, não a lista.
-- Provas funcionais existentes a conservar: `test_smoke_gaveta_do_posto.py:256-269`, `test_troca_de_posto_leva_a_escala.py:262-286`, `test_painel_campo_postos.py:237-240`, `test_gate_postos.py:19-29`, `test_j3_chave_acao.py:38-48`. Nenhum teste específico encontrado fixa aparência antiga. [nao verificado]
-- Endereço e direito: `/colaboradores/postos/`, login + `ver_postos`, ordem inicial `nome`; `app/config/urls.py:28`, `app/colaboradores/urls.py:47`, `views.py:881-897`.
-
-_2879 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2880 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
