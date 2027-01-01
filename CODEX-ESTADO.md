@@ -1,7 +1,36 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 13:59** · publicado em **01/01/2027 14:00** (UTC-3)
+> Ultima resposta processada: **01/01/2027 14:06** · publicado em **01/01/2027 14:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 14:06 · sessao 390ffbe14f9d · - · - · origem=Ronald (tmux)
+
+- **O29 — FATIA DE O30-F3-CONSTRUIR.** Relatório mínimo tem prévia, CSV e ZIP, sem PDF nem seleção de colaborador. `app/relatorios/views.py:382-399`, `app/templates/relatorios/atestados_lote.html:10-53`. A fatia maior permanece aberta. `app/docs/BACKLOG.md:2479,2722`.
+- **O13 — JA FAZ.** A saída de 02/09 às 07:01 aparece no plantão iniciado em 01/09 às 19:00, conforme teste existente. `app/ponto/services/espelho.py:497-505`, `app/ponto/tests/test_espelho_tela_le_o_juiz_do_dia.py:95-108`.
+- **O51 — JA FAZ.** Coluna `S.ANT` existe e imprime a rubrica lavrada. `app/relatorios/pdf_espelho.py:548,558-568,630-634`, `app/ponto/services/dia_pago.py:994-1011`.
+- **O52 — ESPERA PALAVRA.** A cobertura aprovada ainda antecede a decisão de folga na palavra do dia. `app/ponto/turnos.py:3035-3052`, `app/ponto/services/dia_decidido.py:400-410`. Absorvido pelo O54, atualmente congelado. `app/docs/BACKLOG.md:1538`, `app/docs/CORTES.md:3701`.
+- **GESTAO-DE-CAMPO-F2(1) — JA FAZ.** Direito migrou para conta de campo ativa, com módulo Minha equipe. `app/core/views_quadro.py:20`, `app/core/views_contas_setores.py:56`, `app/colaboradores/mixins.py:348-364`.
+- **F2(2–3,5–6) — ESPERA PALAVRA.** Há provas parciais das rotas, ausência do quadro e superusuário, mas faltam os casos específicos registrados, sem impacto medido. `app/core/tests/test_gestao_campo.py:139-160`, `app/core/views_gestao_campo.py:111-124`, `app/chamados/views.py:706-711,774`.
+- **F2(4) — ESPERA PALAVRA, e ! se tocar a migration.** O teste de reversão não concede a permissão antes de revertê-la. `app/core/tests/test_gestao_campo.py:695-719`. O corte exige aval novo para cada fatia. `app/docs/CORTES.md:1536`.
+
+Consultas de leitura e respectivas limitações foram enviadas ao agente principal. Nenhuma execução de produção, teste ou escrita foi realizada. [nao verificado]
+
+## 01/01 14:06 · sessao 6f3f4a7a961f · - · - · origem=Ronald (tmux)
+
+- **1139 — LISTA AO DP.** Gerador ainda erra ao ignorar folga manual do vínculo anterior: `app/escala/models.py:1570-1601`. O juiz correto está em `app/ponto/precedencia.py:226-271`, conforme `app/docs/CORTES.md:868`. Entrada de 19/12 às 17:56 mediu 2 pessoas, 3 dias na competência 11, zero na 12 e futuro. Dinheiro [nao verificado]. `app/docs/RELATO.md:7000`. Teto zero agora.
+- **1193 — JA FAZ.** Plantio consulta os marcos congelados pela sequência `app/chamados/juizes.py:355-361` → `app/escala/servico_jornada.py:69-96` → `app/escala/models.py:1368-1403`. Caso de 21/07/2026, DNA 07:00, template 09:00, resultado correto 07:00. `app/escala/tests/test_celula_dia.py:294-305`. Teto zero.
+- **1235 — FATIA DO LIVRO DOS TOQUES.** Vigia e porta de reparo existem, mas precisam de medição residual por via de identidade. `app/chamados/services/vigia_fio.py:296-466`, `app/chamados/models.py:1574-1658`, `app/chamados/juizes.py:1660-1670`. Histórico de 22/11 às 21:36 registra fio morto 224/45 após ensaio E4D, sem estratificação da classe. `app/docs/RELATO.md:18629`. Cruzamento `app/chamados/management/commands/vigiar_fio_morto.py`. Teto zero até a medida.
+
+Sondas exatas com campos verificados foram enviadas ao coordenador. Nenhuma consulta de produção foi executada.
+
+## 01/01 14:06 · sessao bc1a7feb97af · - · - · origem=Ronald (tmux)
+
+- **1221 — JA FAZ.** UI-RESCISAO absorveu o recorte. `folha_manda` lê `DiaPago` até a saída ou ontem. O teste prevê 11 horas até 05/01, somando 5h e 6h (`app/relatorios/cartao_pela_celula.py:333-351`, `app/folha/tests/test_rescisao.py:451-482`).
+- **1222 — JA FAZ.** A posição publica faltas decididas e ausências tipadas. O teste de 09/12 demonstra falta de 8h coberta por folga, resultando em zero faltas (`app/folha/services/rescisao.py:142-165`, `app/folha/tests/test_falta_coberta_por_abono.py:167-200`).
+- **1224 — JA FAZ.** As ações alcançáveis recebem URL e identidade da pergunta. A falta de porta é publicada explicitamente conforme o corte (`app/folha/fora_da_folha.py:327-378`, `app/chamados/services/tarefa_do_dia.py:924-927`, `app/docs/CORTES.md:898`).
+- **1227 — ESPERA PALAVRA.** Escala futura já pode ser registrada, mas o painel ainda seleciona pelo vínculo ativo. A troca de posto vale amanhã, sem agendamento arbitrário. Exige autorização para vínculo, teto proposto de uma volta após medir. Corte original literal em CORTES [nao verificado]. Registro vigente em `app/docs/BACKLOG.md:1227`, `app/colaboradores/views.py:329`, `app/escala/models.py:1226`, `app/docs/CORTES.md:4452-4469`.
+
+Sondas e evidências adicionais encaminhadas ao agente principal. Produção de dezembro e janeiro [nao medido]. Nenhum arquivo alterado.
 
 ## 01/01 13:59 · sessao 20476e260df5 · ENTRADA-LOTE27-0101 · leitura · origem=Code
 
@@ -638,50 +667,4 @@ Sondas, modelos e limites de atribuição foram enviados ao agente principal. Ne
 
 As consultas e demais detalhes foram encaminhados ao agente principal. Nenhuma dessas quatro linhas justifica obra independente.
 
-## 01/01 13:37 · sessao d4e6b653910e · - · - · origem=Ronald (tmux)
-
-- **818 API-RETIDOS-ROTULO — JA FAZ.** Em teste de 19/10/2026 às 12h, três pessoas: uma no TXT, uma retida e uma ressalva de rescisão. Antes seriam duas retidas. Os três retornos acertam a separação. `app/api/tests/test_prontidao_folha_rotulos.py:46-76,108-117`; `app/api/views_mensageria.py:229,280,313`. Medida anterior, 140/704 em 13/12. `app/docs/BACKLOG.md:818`.
-- **818 backfill — FECHAR.** Continua manual, parte 2 sem pouso, impacto [nao medido]. O plano pode indicar reabertura sem conferir especificamente a oferta da pergunta no app. `app/chamados/management/commands/backfill_fio_morto_e4b.py:85-121`; `app/chamados/services/pergunta_no_app.py:83-126`. Sonda enviada ao coordenador.
-- **880 VINCULO-DE-UM-DIA — LISTA AO DP.** Início igual ao fim é permitido. `app/colaboradores/services/vinculo.py:656-685`; L-021 `app/docs/LEIS.md:72`. Em 13/12, 30 vínculos, 26 pessoas, 15 com lacuna ou sobreposição. Origem col824, EC1663 em 21/10, horário [nao verificado]. `app/docs/BACKLOG.md:880`. A nota somente registro consta em `app/docs/PROMPTS.md:3165`; corte específico em CORTES.md [nao verificado].
-- **978 GRADE-FOLGA-DO-VINCULO — JA FAZ.** GRADE e precedência consultam a mesma regra. Em teste, 15/10/2026, escala 07h–17h, calendário do vínculo encerrado, ambas respondem trabalho, como devido. `app/escala/tests/test_grade_folga_de_calendario_e_do_vinculo.py:35-94`; `app/escala/utils.py:1229-1254`; `app/ponto/precedencia.py:226-273`. Corte vigente desde 31/10, `app/docs/CORTES.md:868`. Onze chamados vivos na sombra de 31/10. `app/docs/BACKLOG.md:978`. Saldo do gerador referente à folga manual é outro item e exige `!`, `app/docs/BACKLOG.md:1139`.
-
-Nenhuma obra independente abre nesses quatro itens. Sondas com modelos e funções conferidos foram enviadas ao coordenador. Nenhuma execução em produção.
-
-## 01/01 13:36 · sessao 6f00e8608c5e · - · - · origem=Ronald (tmux)
-
-- **915 ANEXO-ORFAO e 920 LOTE7** — FECHAR. Risco condicional permanece. O receiver não fornece savepoint (`app/ponto/signals.py:97-114,179-189`), a exceção é engolida (`app/core/observ.py:73-91`) e pode comprometer o ato e a limpeza do anexo (`app/ponto/services/ausencia.py:372-389,1573-1604`). Medida registrada em 17/12: zero falhas do cartório vindas de ausência desde 04/11 (`app/docs/BACKLOG.md:915,920`). Sonda exata depende de logs de erro, pois o rollback não deixa os atos em `LogAuditoria` (`app/core/models.py:349-373`). Dezembro completo e janeiro [nao medido]. Aviso existente, teto zero.
-
-- **918 ORDEM-GLOBAL-CONTADORPAUTA** — FECHAR, absorvida. A ordem C→D→Ch→P está em `app/chamados/models.py:3264-3364`. O agrupador trava contador antes das âncoras, depois da transição (`app/chamados/services/fecho_runtime.py:95-185`). O corte MAPA-TRAVAS-ABRE-V2 abrange expressamente o item e autoriza somente leitura (`app/docs/CORTES.md:1192-1195`). Entrada fechada em 20/12 18:31, f6 com DIFF 0/0 e saída aviso (`app/docs/BACKLOG.md:2242`). `ContadorPauta` não identifica pessoa ou dia (`app/pautas/models.py:143-170`). Consulta exata de deadlocks depende de logs. Teto zero.
-
-- **919 REVERTER-AFASTADO** — FECHAR. A escrita já trava o colaborador, mas só repergunta a guarda de desligamento (`app/colaboradores/services/colaborador.py:55-105,126-136`). A lista do cron precede a trava (`app/ponto/management/commands/reverter_situacao_afastado.py:61-74`). Exemplo hipotético em 01/01 às 06:16: um alvo listado, INSS lançado pelo DP antes da escrita, cron grava ativo quando o juiz exige afastado. Horário do cron e vigia em `app/config/crons.py:515,526`. Caso real [nao verificado], universo medido em 17/12 zero (`app/docs/BACKLOG.md:919`). Sonda de universo atual: conjunto `(c.pk,d)` devolvido por `quem_ja_voltou(d)` para cada dia da competência calculada por `janela_fechamento(mes,ano,c.empresa)` (`app/ponto/services/afastado_avisa.py:111-130`, `app/ponto/janelas.py:66-76`). Sonda retrospectiva por `LogAuditoria.objects.filter(modelo='Colaborador',acao='reverter_situacao_afastado',criado_em__date__range=(ini,fim))`, examinando ambos os efeitos do juiz no dia (`app/ponto/turnos.py:2733-2742,2973-2996`). Estado atual não prova corrida histórica. Teto zero, vigia já existe (`app/core/juizes.py:481-494`).
-
-## 01/01 13:26 · sessao c5ec61d20497 · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: verde | fila 4 | proximo: leitura final | onde: app/templates/colaboradores/postos.html:17
-
-**1. Ponto anterior:** fechado para Hospital Norte nas duas cascas testadas. Nome e rev ficam empilhados, com espaço próprio e cor preservada. `postos.html:17-20`, `test_postos_no_modelo.py:33-41,92-100`.
-
-Nome comprido recebe a mesma solução, limitado à largura disponível e com reticências. Sua aparência efetiva a 480 está [nao verificado]. `postos.html:13-20`.
-
-**2. De 769 para cima:** medidas preservadas. A regra existe somente abaixo de 769 e os testes mantêm linhas de 28px. `postos.html:17-20`, `test_postos_no_modelo.py:47-50`. [nao verificado]
-
-A volta altera somente a aparência de Postos e seu teste. Nenhuma mudança de gravação ou consulta pelo patch fornecido. `x_1_so_a_volta.patch:5-53`. [nao verificado]
-
-**3. A 480:** nome e rev passam pelas conferências de contenção, sobreposição e alcance pelo centro. As sete colunas permanecem. `test_postos_no_modelo.py:36-41`.
-
-Visibilidade integral das demais células e abertura efetiva por toque [nao verificado]. `test_postos_no_modelo.py:33-41`.
-
-**4. Provas:** os quatro grupos cura passaram. A tela anterior, os treze defeitos e os três defeitos da volta caíram. `x_5_placar.txt:1-20`, `x_6_placar_de_mais_dois.txt:1-2`.
-
-**Fila — quatro pontos:**
-
-- F1. Cobrir nome comprido, legibilidade, demais células e toque efetivo a 480. `test_postos_no_modelo.py:33-41,93`.
-- F2. Cobrir preferências antigas de coluna oculta. `test_postos_no_modelo.py:55-67`.
-- F3. Empresa e situação ainda usam evento sintético no modo mouse. `test_postos_no_modelo.py:32`.
-- F4. A casca app continua forçada pelo teste. `test_postos_no_modelo.py:89-100`. [nao verificado]
-
-**5. Teto:** produto 31/70, teste 101/120. A volta acrescentou 4/20 e 12/30, respectivamente, pelos patches fornecidos. Nenhuma linha acima de 240 caracteres. `postos.html:17-20`, `test_postos_no_modelo.py:33-41,50,92-93`, `x_2_peca.patch:5`. [nao verificado]
-
-Comparação integral contra o commit pai [nao verificado]. [nao verificado]
-
-_2946 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2949 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
