@@ -20264,6 +20264,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 05:16:07 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:7af1cfdc45 (488 car., na trilha privada)
+
 **01/01 04:13:40 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:5d698a66e4 (270 car., na trilha privada)
 
 **01/01 04:09:28 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:6455aa7dc3 (4179 car., na trilha privada)
@@ -32645,3 +32647,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 05:04 colhido CENTRAL-DE-ACAO-LISTA-F5 c71/rodada_b/elos/r.rc (05:03 rc=0): 24 de 24 outra vez, agora com o topo no veredito; o pouso segue
 - 05:13 colhido HAIKU-OPERADOR-FAZ construtor_u1/r.rc (05:05 rc=0): última volta entregue, 70 de 70 e 130 de 130; cinco checagens verdes sobre o c71 (feaeae817d); prova com 25 defeitos na pista e leitura armada atrás dela
 - 05:13 DESPACHO HAIKU-OPERADOR-FAZ: prova r_u1 -> pistas | leitura verif_u1 -> Codex verificador, só com a prova verde
+- 05:16 colhido HAIKU-OPERADOR-FAZ r_u1/r.rc (05:14 rc=1): cinco grupos verdes e 24 de 25 defeitos pegos; o que escapou pedia outra frase no teste, trocada na mesma linha; prova curta em r_u1b
+- 05:16 colhido HAIKU-OPERADOR-FAZ r_u1b/r.rc (05:16 rc=0): o defeito que tinha escapado agora é pego, e os grupos certos seguem verdes; 25 de 25 nas duas provas
+- 05:16 DESPACHO HAIKU-OPERADOR-FAZ: leitura verif_u1 -> Codex verificador | suíte inteira do c72 rodada g -> pista3
