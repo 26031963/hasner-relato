@@ -6,7 +6,7 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 01/01/2027 14:33:52.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (88.1 MB). Acoes na janela: **1264**.
+**Medido em 01/01/2027 14:35:15.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (88.1 MB). Acoes na janela: **1262**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
@@ -1272,5 +1272,3 @@ porque comando do Code ja carregou nome real numa sonda._
 | 02:39:20 | Bash |  | `cd /home/ronald/saas-hasner; P=logs/PILULA-UMA-MEDIDA; W=$(cat $P/construtor_gaveta8/wt.txt); cut -d'~' -f1,2,3 $P/r_gaveta7/lista.txt \| cut -c1-400; for m in $P/r_gaveta7/mut/*.patch; do git -C $W apply --check $PWD/$m 2>/dev/null && echo "ok $(basename $m)" \|\| echo "REFAZER $(basename $m)"; done; (cd $W/app; grep -rlE "drawer-geral\|abrirDrawer\|fecharDrawer\|abrirGeoColab" --include=test_*.p ...` |
 | 02:38:00 | Bash |  | `cd /home/ronald/saas-hasner; W=$(cat logs/PILULA-UMA-MEDIDA/construtor_gaveta8/wt.txt); cd $W/app && grep -n "drawer-geral-backdrop\\|inert\\|visibility" templates/core/_drawer_generico.html static/js/geo-colab-map.js static/css/hasner-ponto.css \| cut -c1-240; ls core/tests/test_smoke_gaveta_fechada.py 2>/dev/null; cd /home/ronald/saas-hasner; timeout 110 bash logs/CENTRAL-DE-ACAO-LISTA-F5/ferram ...` |
 | 02:37:57 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/PILULA-UMA-MEDIDA/construtor_gaveta8; cat $D/r.md \| cut -c1-1200; W=$(cat $D/wt.txt); git -C $W status --porcelain; git -C $W diff --numstat; git -C $W diff \| grep "^[-+]" \| cut -c1-330; tail -3 logs/O280/r_f10c/r.rc` |
-| 02:34:34 | Bash |  | `cd /home/ronald/saas-hasner; P=logs/O280; V=$P/verif_f8h; mkdir -p $V; C=$(cat $P/r_f8h/sha.txt); echo $C > $V/sha.txt; sed 's/verif_f10c/verif_f8h/g; s/r_f10c/r_f8h/g; s/^# leitura da fatia 10.*/# leitura da fatia 8, a volta do Ronald; so com a prova r_f8h verde/' $P/verif_f10c/lanca.sh > $V/lanca.sh; git diff refs/guardado/o280-f8 $C > $V/x_1_volta.patch; git diff $C^ $C > $V/x_2_fatia.patch; cp ...` |
-| 02:34:04 | Bash |  | `cd /home/ronald/saas-hasner; P=logs/O280; W=$(cat $P/construtor_f8h/wt.txt); T=$(mktemp); git log -1 --format=%B refs/guardado/o280-f8 > $T python3 - $T <<'Y' import sys,pathlib p=pathlib.Path(sys.argv[1]); s=p.read_text(encoding='utf-8'); a="Dia abonado inteiro nunca tem desconto"; assert s.count(a)==1 p.write_text(s.replace(a,"Variação dentro da tolerância não deixa nada à espera, e o ajuste com ...` |
