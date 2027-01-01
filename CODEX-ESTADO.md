@@ -1,7 +1,25 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 18:25** · publicado em **01/01/2027 18:25** (UTC-3)
+> Ultima resposta processada: **01/01/2027 18:27** · publicado em **01/01/2027 18:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 18:27 · sessao c81d9949798d · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: verde | proximo: sessão executar suíte e mutantes | onde: app/colaboradores/tests/test_gaveta_da_ficha.py:83
+
+Troca aplicada exatamente como no anexo. Nenhuma discordância. [nao verificado]
+
+- O clique e a devolução do foco usam o botão real do posto. `app/colaboradores/tests/test_gaveta_da_ficha.py:83,87`.
+- O quadro simulado implementa `contains` conforme a cena. `app/colaboradores/tests/test_volta_calendario_drawer.py:31`.
+
+**Teto conferido pelo diff:** produto 0/0, testes 3/5. Nenhuma conferência removida. [nao verificado]
+
+**Mutantes propostos:**
+
+- Remover a guarda que preserva a origem do foco. Deve falhar em `foco volta ao posto`. `app/templates/core/_drawer_generico.html:18`.
+- Remover `contains` do quadro simulado. Deve reproduzir o erro original. `app/colaboradores/tests/test_volta_calendario_drawer.py:31`.
+
+RED, suíte e morte dos mutantes [nao verificado]. Diff entregue na cópia, sem commit. [nao verificado]
 
 ## 01/01 18:25 · sessao 3aefdc55fc8e · PILULA-UMA-MEDIDA · construtor · origem=Code
 
@@ -888,98 +906,4 @@ Fila, sem bloqueio
 
 Placar fornecido verde, com os oito defeitos plantados detectados. Conferência independente do placar, fotos e comparação via Git [nao verificado]. [nao verificado]
 
-## 01/01 17:54 · sessao 488e8f317659 · ENTRADA-LOTE49-0101 · leitura · origem=Code
-
-RESUMO: achado | proximo: VIGIA-RETESTE-SEGURO, contrato de uma volta | onde: app/core/esteira_vigia.py:750
-
-O anexo foi conferido contra `app/docs/BACKLOG.md:2133-2181`. O arquivo avulso `x_1_linhas.md` e a confirmação do hash pelo Git estão [nao verificado].
-**Regra de decisão.** Menos de dez pessoas e sem dinheiro exportado errado significa lista ou aviso. Juiz em obra significa fatia. Teto zero para entradas encerradas. CLAUDE.md:260-283. Motor, escala, vínculo e gravado exportado exigem !, CLAUDE.md:193-195.
-**Sondas comuns.** Para cada `(m,a)` em `[(12,2026),(1,2027)]` e empresa `emp`, usar `i,f=janela_fechamento(m,a,emp)`. Contar `N(S)=(len({c for c,d in S}),len(set(S)))` sobre pares pessoa/dia. `ponto/janelas.py:66-69`. Resultados em produção [nao medido].
-`C=CelulaDia.objects.filter(colaborador__empresa=emp,data__range=(i,f))`. `G=DiaPago.objects.filter(colaborador__empresa=emp,mes=m,ano=a,tipo='dia',versao='motor')`. Campos conferidos em `escala/models.py:1978-2077`, `ponto/models.py:319-355`.
-Para sondas do motor, iterar `c` em `universo_da_competencia(m,a,emp.pk)`, obter `A=autoridade_do_periodo(c,i,f,competencia=(m,a))`, `R=A.resultado`, `ps=R.periodos+R.periodos_ft`. Usar `d(p)=R.dia_da_jornada.get(id(p))`. Executar futuramente com conexão somente leitura. `ponto/services/fechamento.py:511`, `ponto/services/espelho.py:1057-1288`.
-
-- **2133.** Vivo em três leitores. Tipo desconhecido em dia previsto de 480 min pode suprimir falta, ficar sem efeito ou aparecer ABONADO. A precedência já recusa tipo sem faixa. Correto, encaminhar ao DP para classificação. 05/11, seis registros, três aprovados, zero em aberta. Sonda `Ausencia.objects.filter(data__lte=f).filter(Q(data__gte=i)|Q(data_fim__gte=i)).exclude(tipo__in=codigos_validos())`, expandir cobertura por dia/status e contar. `ponto/services/fechamento.py:929-954`, `efeito_ausencia.py:52-63`, `dia_decidido.py:521-534`, `ponto/precedencia.py:96-109`, `ponto/models.py:759-819`, `BACKLOG.md:2133`.
-- **2142.** Duplicação permanece. Exemplo sintético 01/12, 10:00:01 e 10:15:59, distância 15min58s: grade fora da rajada, cluster aceita 15 min pelo HH:MM. 20/12, zero divergência em 72 pares comparáveis. Sonda em `C`, com lâmpada apagada e órfãs com instante, comparar `bool(_em_rajada(xs,lambda x:x))` com `bool(_leitura_da_celula(cel))`, `xs` são instantes ordenados em minutos. Excluir retorno `None`. `escala/orfa_classe.py:16-24,84-93`, `ponto/services/cluster_espurio.py:16-38`, LEIS.md:148.
-- **2146.** Absorvida por 858b5d7a. Atestado de 720 min já sai inteiro pela porta `cobre_parte_do_dia`, que exige `0<minutos<480`. 30 linhas da comp11, dry de 28 mudanças e duas puladas. Apply e segunda rodada [nao verificado]. Sonda `cobertura_ausencia_periodo(c,i,f,para='folha').items()`, contar divergência `bool(a.minutos)!=cobre_parte_do_dia(a)` nos tipos pagos e falta de um dia com `a.minutos!=minutos_previstos_do_dia(c,d)`. `ponto/turnos.py:2807-2824,3001-3039`, `escala/utils.py:2428`, `BACKLOG.md:2146-2148`.
-- **2151(1).** Quadro por classe já existe, 477 dias na comp11, medido 17/12. Sonda `N((cel.colaborador_id,cel.data) for cel in C for r in sobras_da_ata(cel.ata or {}))`, estratificar `r['razao']`. Horários individuais [nao verificado]. `escala/services/leitor_celula.py:254-274`, `ponto/services/cartorio.py:818-839`, LEIS.md:124.
-- **2151(2).** 175 dias sem trabalho na comp11. A porta Decidir HE já existe. Sonda `N((cel.colaborador_id,cel.data) for cel in C if dia_sem_trabalho(cel) and sobras_da_ata(cel.ata or {}))`. `chamados/juizes.py:529-546`, `templates/ponto/espelho.html:204`, `ponto/portas/he.py:187`.
-- **2151(3).** Uma marca com tipo oposto pode ocupar posição legítima. A grade preserva papel e tipo real. A sonda de candidatos é `C` com lâmpada E, `tipo_real=='S'` e `estado_da_lampada(l) is True`. Erro de número [nao medido]. Eventual cura do pareamento pertence ao O280. `escala/utils.py:315-329,648-699`, LEIS.md:158.
-- **2151(4).** Tela já pousada. Mostra ação para decidir HE e tratar sobra. Sonda do item 1 por razão. Sem defeito adicional demonstrado. Se alterar a view, cruza o livro em `ponto/views.py`. `templates/ponto/espelho.html:204-210`, BACKLOG.md:2533.
-- **2152.** Rótulo ainda usa somente data de demissão. Exemplo sintético, 20/12, demissão futura: uma pessoa ativa aparece desligada. Sonda `u=dias_que_seguram(emp,m,a,hoje=timezone.localdate())`, contar `(cid,d['data'])` para `cid,(_,dias)` em `u['dias'].items()` quando `bool(u['colabs'][cid].data_demissao)!=esta_desligado(u['colabs'][cid])`. O teste citado ainda compara resposta com a função. Sem número errado medido, triagem 17/12. `folha/views.py:706-779`, `colaboradores/services/desligamento.py:29-49`, `api/tests/test_falta_na_resposta.py:48-52`.
-- **2157, marca e borda.** A marca única pousou em 22/11, duas cascas verdes. Ramo2 passou a respeitar o dia do turno, com guarda de cobertura e vínculo. Caso do corte 20/11: 240+300=540 min pertencem ao feriado, inclusive 06–11 de 21/11. Sonda nos pares de `turnos_do_colab(c,i,f)`, folga entre pares inferior a seis horas e feriado no vínculo do dia, comparar `G` nos dois dias. A1-A5/R1-R8 individualmente [nao verificado]. `colaboradores/services/feriado_do_posto.py:182-225,307-373`, `ponto/motor_calculo_v2.py:2833-2860`, CORTES.md:1015.
-- **2157, P4.** Ainda espera mapa de travas e contrato. Sonda por dia, `vinculos_divergentes_da_marca_do_posto(hoje=d)['pks']`, cruzar com `vinculos_que_seguem_a_marca(hoje=d)` e `eh_feriado_do_posto(ec.posto,d)`, contar `(ec.colaborador_id,d)`. Cadastro atual, história [nao verificado]. Exige ! de vínculo. Corte 20/12, sem prazo fixo, só libera depois de leitura e contrato. Ronald autoriza construir P4 após o mapa e o contrato? `colaboradores/services/feriado_do_posto.py:211-240`, CORTES.md:1192.
-- **2158.** Arquivada sem prova em 18/12. Quatro dias, três pessoas, 28/11. Sonda `C.filter(origem='gerada',trabalha=False)`, consultar vínculo histórico, feriado do posto e turno fechado desse dia pela função `turnos_do_colab`. Horas e erro residual [nao verificado]. Cadastro vai ao admin, rubrica ao DP. Proibido editar célula/escala por código. Reabre somente com caso real. BACKLOG.md:2158, CORTES.md:1094.
-- **2165, porta e C20.** Feita em 18/12. A porta confere todos os donos antes da gravação, entrega colaborador relido ao juiz, estampa apenas para cache. Censo 23/11, 43 portas e 654 funções. Sonda de alcance `DecisaoPergunta.objects.filter(pergunta__colaborador__empresa=emp,pergunta__data_evento__range=(i,f)).values_list('pergunta__colaborador_id','pergunta__data_evento')`. Trava histórica não persistida, violação [nao medido]. `chamados/models.py:2341-2343,5330-5369`, `chamados/juizes.py:1183-1197,1260-1269`, CORTES.md:1004.
-- **2166.** Ainda pode errar. Exemplo sintético 20/12, 10h, reaparece uma resposta sem veredito sob trava. X aborta o lote, Y recusa aquela disputa e continua a pauta. Sonda de alcance `r=medir(emp.pk,m,a)` e `PerguntaDisputa.objects.filter(disputa_id__in=r['disputas'],data_evento__range=(i,f)).values_list('colaborador_id','data_evento')`. Corrida ocorrida [nao medido]. `chamados/models.py:2290-2304,2350-2356`, `chamados/services/competencia_trancada.py:66-108,221-237`, LEIS.md:124.
-- **2168(2).** Rotina normal relê sob trava. Chamadores especiais permanecem. `N(C.exclude(protestos=[]).filter(julgada_em__isnull=False).values_list('colaborador_id','data'))` mede alcance, corrida [nao medido]. `ponto/services/cartorio.py:1063-1102,1233-1241`.
-- **2168(3).** O `write` no finally ainda pode mascarar exceção original. Exemplo sintético, um ValueError seguido de OSError, sai OSError. Correto preservar a falha original. Ocorrência e pessoa/dia [nao medido], sonda mínima de exceção simulada em sombra. `ponto/services/cartorio.py:2538-2540`.
-- **2168(4).** Dry conta protestos gravados conforme decisão B. Dia 22, E08:00, teste distingue dry zero de apply com protesto. Sonda de alcance do item 2. `ponto/tests/test_a_tela_v18_protestos_gravado.py:205-227`.
-- **2168(5).** O222 tem contador próprio, duas releituras do dia 22 contam um protesto. Histórico 17/10, 31/9.008 dias, 14 pessoas. Sonda histórica de releitura [nao verificado], contador `relidas_pos_emissao` em sombra. `ponto/services/cartorio.py:1192-1232`, `ponto/tests/test_a_tela_v18_protestos_gravado.py:285-296`.
-- **2168(6).** Dedupe e ordem K6 já têm casos de teste. Sonda do item 2, duplicidade ou dinheiro errado [nao medido]. `ponto/tests/test_a_tela_v18_protestos_gravado.py:331-369`.
-- **2168(7).** Identidade dos dois mutantes HAND­BACK e respectivos casos [nao verificado]. Sem consulta de afetados definível sem essa descrição. BACKLOG.md:2168.
-- **2170.** Pousada. Caso de teste col113, turno 30/10, marcas 31/10 03:00–07:02, antigo zero, atual 242 min. 25 pares, 18 pessoas, 4.370 min em 24/11. Sonda do motor, contar pares cuja entrada civil difere de `d(p)`, conferir janela e rubrica. `ponto/motor_calculo_v2.py:1050-1065,1801-1821`, `ponto/tests/test_noturno_v4_janela_dia_do_turno.py:59-76`, LEIS.md:119.
-- **2172.** A véspera ainda tem guarda própria. Contraprova col1010, 05/11, 01:04–05:59 e 17:58–06:26, erro atual de minutos [nao verificado]. 23 pares comp11 e dez comp10. Sonda `J=turnos_do_colab(c,i,f)`, mapa dos pares fechados `(entrada.timestamp,saida.timestamp)→data_turno`, comparar com `d(p)`, separar marcas retratadas. Fatia 2 O280, duas voltas. Motor v2 suspenso até troca. `ponto/turnos.py:1256-1304`, `ponto/motor_calculo_v2.py:2835-2863`, CORTES.md:3746-3755,3929-3943.
-- **2174.** Segue texto genérico. Exemplo sintético 24/11, E09:00, previsto 10:00, diferença 60 min. Correto mostrar a fotografia desses fatos no nascimento. Sonda `PerguntaDisputa.objects.filter(colaborador__empresa=emp,data_evento__range=(i,f),motivo='batida_fora_escala_grave',celula__regenerada_em__isnull=False).values_list('colaborador_id','data_evento')`, candidatos apenas. Corte 25/11, só registrar, depois da A-TELA e cadeia do 20, prazo [nao verificado]. Ronald autoriza agora a foto do nascimento pelo juiz único? `chamados/catalogo/perguntas.py:81-86`, `chamados/models.py:3066-3070`, PROMPTS.md:2942. Literal no CORTES [nao verificado].
-- **2177(3).** Riscado já lê o recorte efetivo do motor. Sonda `recortes_da_janela_por_dia(R)` contra pontas da grade, divergência atual [nao medido]. Arquivo comum O280 `ponto/calculador/nucleo.py`, leitor `ponto/janela_he.py:203-310`.
-- **2177(4), janela e dobra.** Entrada assimétrica curada no 12x36/comercial, Partido conserva saldo. Dobra usa dia da jornada, mas existe fallback sem juiz. 19/12, comp12, 42 dias/35 pessoas sem juiz, nove dias discordantes, zero dobras divergentes. Sonda `M={timezone.localtime(b.timestamp):t.data_turno for t in J if t.entrada for b in t.batidas if b.tipo=='E'}`, contar `p.entrada not in M` e `M.get(p.entrada,p.entrada.date())!=d(p)`. O280 fatias 2/3, duas voltas. `ponto/motor_calculo_v2.py:998-1009,2039-2066,3376,3743`, CORTES.md:3929-3943.
-- **2177, F4.** Declaração ainda fala em data local da entrada. Sonda de saldo pela divergência do item 4, efeito próprio [nao medido]. Arquivo comum `app/core/juizes.py:373-379`, PIRAMIDE-DOS-JUIZES.
-- **2177, lavra.** Fechamento registra exceção e pode propagá-la. DiaPago e exportação recusam mapa ausente. Sonda `N((c.pk,p.entrada.date()) for p in ps if id(p) not in R.dia_da_jornada)`, ocorrência de exceção [nao medido]. `ponto/services/fechamento.py:1250,1284,1587-1597`, `ponto/services/dia_pago.py:113-119`, `folha/porta_export.py:106-112`.
-- **2177, L-084.** Zero recortes em 46 dias na comp12, 19/12. Sonda `d(p)` em `R.dias_cadastro_x_realidade` de causa `l084_do_dia` e ponta efetiva diferente da bruta. `ponto/motor_calculo_v2.py:1824-1899`, LEIS.md:118.
-- **2177, 23:59/00:01.** Caso atualizado e número [nao verificado]. Sonda do item 4 restrita às entradas nesses minutos. Destino O280/2, mesmo juiz do dia. CORTES.md:3746-3755.
-- **2177, REGEN.** Já guarda campos, hashes antes/depois e campos movidos. Ocorrência de gravado indevidamente movido [nao medido]. Consulta exata histórica sem trilha fornecida [nao verificado]. `ponto/portas/regen_exportada.py:300-330`.
-- **2178.** Violação estrutural confirmada. Na execução da porta de reteste, um segredo entra no argv, a L-076 exige zero. Exposição efetivamente acessada por terceiro [nao verificado]. O gerador protegido já existe. Instrumento sem modelo pessoa/dia, sonda mínima por dublê do subprocesso. Nenhum dos arquivos guardados indicados coincide com a cura restrita. `core/esteira_vigia.py:750-761`, `bin/recursos.sh:105-136`, LEIS.md:105.
-- **2179.** Partido ainda usa saída bruta para posição da HE. Exemplo matemático, 20/12, 03:00–05:30, marco 04:50, 25,7 min de HE antes do marco: zero contra 25,7. Sonda nos `ps` com vínculo `tipo_escala.tipo_base=='turno_partido'`, `saida_da_base_da_he is None`, `saida>efetivo_saida`, HE positiva, comparar `he_noturna` para saída bruta e efetiva, mesma régua. Em 19/12 universo ausente nas três comps, dano [nao medido]. O280/7, três voltas. `ponto/motor_calculo_v2.py:442-484,1138-1162,3367-3387`, CORTES.md:4635-4650.
-- **2180.** A referência mudou. O reteste ainda entrega IDs à interpretação do shell. Correto receber argumentos literais. Dano concreto [nao medido]. Sem modelo pessoa/dia. Sonda defensiva por dublê, junto de 2178, sem executar comandos derivados dos IDs. `core/esteira_vigia.py:729-761`.
-- **2181.** Ainda erra no caso F10h, 19:00–04:30 e 05:30–07:00, 660 min trabalhados. X indeniza 60 e paga 600 HE feriado, Y zero e 660. Em 19/12, comp12, seis pessoas/11 dias. Sonda `G.filter(horas_intra_indenizada__gt=0)` cruzada com `ps` do mesmo dia em escala 12x36, pares adjacentes com pausa julgada suficiente (`intervalos_do_turno`, tolerância de 10 min). O280/6, duas voltas. Lista ao DP abaixo de dez. `ponto/tests/test_o280_bateria_da_lei.py:1708-1760`, `ponto/motor_calculo_v2.py:3216-3268`, CORTES.md:3746-3755.
-
-| BACKLOG.md | Item | Saída | Motivo | Prova |
-|---|---|---|---|---|
-| 2133 | Efeito None | LISTA AO DP | Estoque aberto zero, respostas ainda dissonantes | BACKLOG.md:2133 |
-| 2142 | Limiar | FECHAR | Zero divergência medida | BACKLOG.md:2142 |
-| 2146 | Backfill e leitores | JA FAZ | Absorvida, leitor central | BACKLOG.md:2146-2148 |
-| 2151 | 1 | JA FAZ | Classe disponível | ponto/services/cartorio.py:818 |
-| 2151 | 2 | JA FAZ | Porta de decisão existente | ponto/portas/he.py:187 |
-| 2151 | 3 | FECHAR | Sem dano de classificação provado | escala/utils.py:315 |
-| 2151 | 4 | JA FAZ | Tela pousada | BACKLOG.md:2533 |
-| 2152 | Rótulo | FECHAR | Sem dano numérico | folha/views.py:779 |
-| 2152 | Teste | FECHAR | Sem defeito de negócio medido | api/tests/test_falta_na_resposta.py:50 |
-| 2157 | Marca A/R | JA FAZ | Porta única pousada | BACKLOG.md:2157 |
-| 2157 | P4 | ESPERA PALAVRA | Mapa e contrato primeiro | CORTES.md:1192 |
-| 2157 | Borda | JA FAZ | Absorvida no Ramo2 | CORTES.md:1015 |
-| 2158 | Quatro casos | FECHAR | Arquivada sem prova residual | BACKLOG.md:2158 |
-| 2165 | Trava | JA FAZ | Porta exige donos travados | chamados/models.py:5330 |
-| 2165 | C20 puro | JA FAZ | Instância entregue ao juiz | chamados/juizes.py:1183 |
-| 2166 | C3 | FECHAR | Corrida sem ocorrência medida | chamados/models.py:2350 |
-| 2168 | 2 | JA FAZ | Releitura sob trava | ponto/services/cartorio.py:1063 |
-| 2168 | 3 | FECHAR | Mascaramento sem ocorrência medida | ponto/services/cartorio.py:2538 |
-| 2168 | 4 | JA FAZ | Dry pela coluna vigente | ponto/tests/test_a_tela_v18_protestos_gravado.py:205 |
-| 2168 | 5 | JA FAZ | Contador próprio O222 | ponto/services/cartorio.py:1217 |
-| 2168 | 6 | JA FAZ | Testes de dedupe e ordem | ponto/tests/test_a_tela_v18_protestos_gravado.py:331 |
-| 2168 | 7 | FECHAR | Mutantes sem descrição e dano | BACKLOG.md:2168 |
-| 2170 | Janela | JA FAZ | Âncora do turno pousada | BACKLOG.md:2170 |
-| 2172 | Dia do par | FATIA DE O280 | Juiz do dia na troca do motor | CORTES.md:3750 |
-| 2174 | Foto do cartão | ESPERA PALAVRA | Só registrar | PROMPTS.md:2942 |
-| 2177 | 3 | JA FAZ | Grade lê recorte | ponto/janela_he.py:203 |
-| 2177 | 4 | FATIA DE O280 | Saldo de janela e Partido | ponto/motor_calculo_v2.py:3376 |
-| 2177 | F4 | FATIA DE PIRAMIDE-DOS-JUIZES | Mesmo arquivo do catálogo | core/juizes.py:373 |
-| 2177 | Lavra | FECHAR | Exceção registrada, dano sem prova | ponto/services/fechamento.py:1587 |
-| 2177 | L-084 | FECHAR | Zero na medida | BACKLOG.md:2177 |
-| 2177 | Virada | FATIA DE O280 | Mesmo juiz do dia | CORTES.md:3750 |
-| 2177 | REGEN | JA FAZ | Trilha guarda antes e depois | ponto/portas/regen_exportada.py:300 |
-| 2178 | Segredo | OBRA | Violação direta da L-076 | core/esteira_vigia.py:756 |
-| 2179 | HE Partido | FATIA DE O280 | Caso na bateria do motor novo | CORTES.md:4635 |
-| 2180 | IDs | OBRA | Mesma porta de reteste | core/esteira_vigia.py:759 |
-| 2181 | Pausa | FATIA DE O280 | Mesmo calculador, lista ao DP | CORTES.md:3752 |
-
-**Pedido do construtor — VIGIA-RETESTE-SEGURO**
-**CASO-DE-ORIGEM** — BACKLOG.md:2178,2180, achados de 27/11 ainda presentes em `core/esteira_vigia.py:750-761`.
-**ARQUIVOS** — `app/core/esteira_vigia.py`, testes em `app/core/tests/test_esteira_sem_humano.py`. Reusar `bin/recursos.sh:105`.
-**decisoes** — Um único reteste com segredo por arquivo protegido e identificadores recebidos como argumentos literais. LEIS.md:105.
-**RED** — Dublê de execução captura argumentos. Segredo fictício deve aparecer zero vezes no argv, identificadores permanecem dados. Hoje a primeira propriedade cai na linha 756.
-**leitores** — Isolamento, reteste após reversão, relógio congelado e autocura. `core/esteira_vigia.py:744,1337,1387,1474`.
-**escritores** — Gerador protegido existente e porta única do reteste. `bin/recursos.sh:105-136`, `core/esteira_vigia.py:750`.
-**perguntas de lei** — (1) Violação L-076. (2) Impacto de instrumento, pessoas/dias inaplicáveis. (3) Cura na porta. (4) Sem arquivo comum identificado. (5) Uma volta. (6) Moratória de bin/ respeitada. CORTES.md:5157, CLAUDE.md:255-283.
-**PROIBIDO** — Segredo real nos testes, execução de entradas hostis, mudança de orquestração, produto ou produção. [nao verificado]
-**TETO** — Uma volta proposta, mão dupla, pouso próprio de instrumento. LEIS.md:133. [nao verificado]
-
-_3084 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3085 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
