@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 17:57** · publicado em **01/01/2027 17:57** (UTC-3)
+> Ultima resposta processada: **01/01/2027 17:59** · publicado em **01/01/2027 17:59** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 17:59 · sessao d87be08f490b · - · - · origem=Ronald (tmux)
+
+- **2203 — LISTA AO DP.** Aviso decidido em 19/12, 5 pessoas/5 dias em dezembro. Validar já diferencia recusa e reaproveitamento. Corrigir ainda tem mensagem fixa após sucesso. `app/docs/BACKLOG.md:2203`, `app/chamados/services/validacao.py:929-968`, `app/chamados/services/acoes_disputa.py:541-546`.
+- **2207 — FECHAR.** Corte superado, só setembro permanece protegido. `app/docs/LEIS.md:161`, `app/ponto/services/fechamento.py:39-55`.
+- **2209 — JA FAZ.** Pousada em 03/12, com motivo obrigatório, encerramento pela porta, trilha e histórico no app. `app/docs/BACKLOG.md:2209`, `app/ponto/services/veredito_celula.py:215-244`, `:534-565`, `app/chamados/services/pergunta_no_app.py:95-116`.
+- **2210 — ESPERA PALAVRA.** Oferta e porta continuam separadas, mas dano efetivo [nao medido]. Registro sem vez. `app/docs/BACKLOG.md:2210`, `app/docs/PROMPTS.md:2896`, `app/ponto/views.py:3615-3685`.
+- **2212 — ESPERA PALAVRA.** Divergência medida em 17/12 continua sustentada por duas fontes. Alteração toca caminho registrado na PIRAMIDE, agora guardada. `app/docs/BACKLOG.md:2212`, `app/colaboradores/services/calendario.py:824-867`, `app/core/juizes.py:2247-2255`, `app/docs/CORTES.md:1007`, `:4693-4715`, `:5092`.
+
+Consultas, exemplos, referências e análise dos cortes foram enviados ao agente principal. Nenhuma consulta a produção foi executada.
+
+## 01/01 17:59 · sessao 8addaf5a8e9a · - · - · origem=Ronald (tmux)
+
+- 2188 — JA FAZ. A regra direcional está implementada e registrada em `app/ponto/turnos.py:2868-2896`, `app/core/juizes.py:281` e `app/escala/utils.py:1359-1379`.
+- 2191 — LISTA AO DP. A validação do cadastro cobre o padrão, mas não toda a geometria dos horários por dia (`app/escala/models.py:684-762`). O veredito específico não consta em `app/escala/models.py:2050-2057`. A medida fornecida tem uma pessoa por competência.
+- 2195 — FECHAR. Zero casos medidos em outubro a dezembro (`app/docs/BACKLOG.md:2195`).
+- 2206 — ESPERA !. A classe intermitente desativa expressamente a inclusão da cauda no trabalhado (`app/ponto/motor_calculo_v2.py:4061-4076`).
+- 2208 — LISTA AO DP. O alerta geral continua com teste pulado (`app/ponto/tests/test_inventario_escala.py:349-379`). A sonda de turnos sucessivos permite apurar a incidência sem escrita.
+
+Consultas, exemplos, referências e cruzamentos enviados ao agente principal.
+
+## 01/01 17:58 · sessao 5cc010a8f144 · - · - · origem=Ronald (tmux)
+
+2204 — JA FAZ. O lápis da raiz editável existe e copiar retorna à lista corretamente. Fechada em 23/11, com smoke em 24/11. `app/docs/BACKLOG.md:2204`, `app/templates/escala/_tipos_resultado.html:25`, `app/escala/views.py:562-579`.
+
+2220 — FATIA DE RETRATO-PDF-CORTA-POR-QUE. A correção continua ausente na cópia. Teto autorizado de dois ciclos e um pouso, impacto declarado de zero minutos. Cruza o livro dos toques em `app/ponto/views.py:859-866`. `app/docs/CORTES.md:2788-2802`.
+
+2221 — ESPERA PALAVRA para os sete itens. O corte manda registrá-los e aguardar a obra anterior. Pergunta: autoriza nova fatia desses PDFs depois de RETRATO-PDF-CORTA-POR-QUE no ar? `app/docs/BACKLOG.md:2221`, `app/docs/CORTES.md:2796`.
+
+As provas detalhadas, consultas de leitura e referências de cada subitem foram encaminhadas ao agente principal.
 
 ## 01/01 17:57 · sessao 57585d9a7ba5 · AEJ-GERADOR · verificador · origem=Code
 
@@ -598,101 +628,4 @@ TETO — Uma volta, RED antes, pouso próprio de instrumento. app/docs/LEIS.md:1
 - 2118 — **FATIA DE O280**. Divergência de horas da comp. 10 medida em 06/11, recorte atual [nao verificado]. `app/docs/BACKLOG.md:2118`, `app/ponto/management/commands/diff_calculador.py:384-399,490-500`.
 - 2119 — **FATIA DE O280**. Ainda há possibilidade de mapa vazio sem pares, mas os dias explicitamente bloqueados já passaram a integrar seu universo. Sombra de 19/12 registra 76 pessoas e 1.844 dias na comp. 12; dano ao pagamento [nao verificado]. `app/docs/BACKLOG.md:2119`, `app/ponto/calculador/alimentacao.py:566-588`, `app/ponto/services/dia_pago.py:331-340`, `app/ponto/services/fechamento.py:1517-1565`.
 
-## 01/01 16:50 · sessao 042218ee17ab · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: verde | proximo: RED-CERTO, mutantes e navegador pela sessão | onde: app/chamados/tests/test_chamado_no_modelo.py:45
-
-Diff entregue na cópia, nos cinco arquivos previstos, dentro do teto. Conferência estática concluída. Homologação pela sessão pendente.
-
-### D-1 a D-12
-
-| Decisão | Entrega | Onde |
-|---|---|---|
-| D-1 | Cabeçalho da casa, metadados abaixo do título. | `app/templates/chamados/detalhe_local.html:31` |
-| D-2 | Marcas de situação e urgência, com textos e títulos preservados. | `detalhe_local.html:46`, `app/static/css/hasner-ponto.css:413` |
-| D-3 | Dez quadros com `hx-card` e `hx-card-title`, na ordem original. Faixas de 3px. | `detalhe_local.html:74`, `hasner-ponto.css:414` |
-| D-4 | Linha do tempo, autoria, datas, conteúdo e PDF. | `detalhe_local.html:82`, `hasner-ponto.css:427` |
-| D-5 | Ícones SVG do sprite da casa. | `detalhe_local.html:24`, `detalhe_local.html:108` |
-| D-6 | Quatro botões vermelhos, regra local com hover e demais botões próprios azuis. | `detalhe_local.html:135`, `:176`, `:246`, `:247`, `hasner-ponto.css:406` |
-| D-7 | Avisos de restrição e formulários condicionados a `pode_agir`. | `detalhe_local.html:218`, `:275` |
-| D-8 | Competência pelo fim da janela da empresa da pessoa. | `app/chamados/services/acoes_chamado.py:565`, `detalhe_local.html:330` |
-| D-9 | Título, frase e botão da disputa corrigidos. | `detalhe_local.html:258`, `:264`, `:286` |
-| D-10 | Cabeçalho e botões com quebra de linha, campos com largura do formulário. | `hasner-ponto.css:416`, `:422` |
-| D-11 | **105 → 0 atributos `style=`**. | `detalhe_local.html:9` |
-| D-12 | Matriz por conta, competência, PDF auditável e navegador nas duas cascas por mouse e teclado. | `test_chamado_no_modelo.py:45`, `:77`, `:89` |
-
-A competência acrescenta **uma consulta à empresa quando há empresa vinculada**, pela leitura de `corte_da_empresa`. Sem empresa, a função usa o corte padrão. Contagem efetiva em execução [nao verificado]. `app/ponto/janelas.py:48`, `acoes_chamado.py:568`.
-
-A paridade do rótulo com o aplicativo continua cobrando uma única marca de situação e seu texto. `app/api/tests/test_rotulo_da_espera_no_app.py:85`.
-
-### Teto
-
-| Arquivo | Linhas adicionadas |
-|---|---:|
-| `detalhe_local.html` | 140 |
-| `acoes_chamado.py` | 8 |
-| `hasner-ponto.css` | 27 |
-| **Produto** | **175/175** |
-| `test_chamado_no_modelo.py` | 139 |
-| `test_rotulo_da_espera_no_app.py` | 1 |
-| **Testes** | **140/140** | [nao verificado]
-
-Maior linha adicionada medida com 234 colunas. Conferência por `git diff --numstat HEAD`, incluindo o arquivo de teste novo. [nao verificado]
-
-### RED esperado na base
-
-- `test_quadros_e_restricoes` — faltam os títulos dos quadros no modelo. `test_chamado_no_modelo.py:45`.
-- `test_competencia_pelo_fim_da_janela` — o mês e o ano fixos divergem da competência esperada. `test_chamado_no_modelo.py:77`.
-- `test_navegador` — a raiz e a aparência exigidas pelo teste ainda não existem. `test_chamado_no_modelo.py:89`. [nao verificado]
-
-### Doze defeitos para plantar
-
-| Nº | Trecho literal e troca proposta | Teste que deve cair | [nao verificado]
-|---|---|---|
-| 1 | `<h1>{{ chamado.assunto\|default:chamado.titulo }}</h1>` — mover para depois do parágrafo de metadados. `detalhe_local.html:31` | Navegador, metadados (`:130`). |
-| 2 | `<h2 class="hx-card-title">Descrição</h2>` — mover o quadro inteiro para depois de Atualizações. `detalhe_local.html:75` | Página, ordem (`:65`). |
-| 3 | `<use href="#icon-warning"/>` — substituir o SVG do título da exceção por `⚠️`. `detalhe_local.html:211` | Página, título da exceção (`:65`). |
-| 4 | `class="hx-btn hx-btn-danger">Nao, recuso` — trocar `danger` por `primary`. `detalhe_local.html:135` | Navegador, cor da recusa (`:125`). |
-| 5 | `value="autorizar_geofence_advertir" class="hx-btn hx-btn-danger"` — trocar `danger` por `primary`. `detalhe_local.html:246` | Navegador, cor da advertência (`:125`). |
-| 6 | `#chamado-aberto button[type="submit"].hx-btn-danger` — ampliar para `#chamado-aberto button[type="submit"]:is(.hx-btn-danger,.hx-btn-sm)`. `hasner-ponto.css:406` | Navegador, cor dos botões incluídos (`:125`). |
-| 7 | `or chamado.modulo_origem == "gps_ausente"` — trocar por `or is_gestor and chamado.modulo_origem == "gps_ausente"`. `detalhe_local.html:234` | Página, visibilidade do GPS para titular (`:53`). |
-| 8 | `{% if pode_agir %}` antes do formulário de regularização — deslocar a condição para antes do botão, deixando o formulário exposto. `detalhe_local.html:275` | Página, ausência de `resolucao` para outra área (`:75`). |
-| 9 | `{% if fu.anexo_pdf %}` — trocar por `{% if fu.anexo_pdf and is_gestor %}`. `detalhe_local.html:97` | Página, PDF visível ao titular (`:67`). |
-| 10 | `_, fim = janela_atual(timezone.localdate(), chamado.colaborador.empresa_id)` — trocar por `fim = timezone.localdate()`. `acoes_chamado.py:568` | Competência após o corte (`:82`). |
-| 11 | `chamado.colaborador.empresa_id` — trocar por `None` na chamada de `janela_atual`. `acoes_chamado.py:568` | Competência da empresa com corte 25 (`:82`). |
-| 12 | `onclick="return (hxConfirmSubmit(this, 'Recusar a nova escala? Sua escala volta a como estava antes.'));"` — trocar por `onclick="return true;"`. `detalhe_local.html:134` | Navegador, confirmação da recusa (`:137`). |
-
-### Sem prova nesta volta
-
-- Execução do RED, morte dos mutantes, suíte inteira e comportamento efetivo no Chromium [nao verificado]. [nao verificado]
-- Fotografias de antes e depois [nao verificado].
-- Contagem real de consultas e dados de produção [nao verificado].
-
-A sessão recebe o diff para executar essas provas e encaminhar ao verificador.
-
-## 01/01 16:49 · sessao 38a05728292b · - · - · origem=Ronald (tmux)
-
-- 2013.4 — FECHAR. Primeira proposta sequencial, aplicação por assinatura e vínculo. Sonda conta dias cobrados nas demais propostas (`chamados_que_morreriam`), sem dano atual medido. `app/chamados/services/proposta_no_fio.py:74-117`, `app/escala/services/propositor.py:617-635`.
-- 2013.5 — FECHAR. A marca `aplicavel` envelhece até a lavra das 08:33, porém a ação C10 usa dono, data e vínculo, ignorando essa marca. `app/config/crons.py:718`, `app/escala/services/cadastro_realidade.py:473-489,1176-1182`.
-- 2013.6 — FECHAR. Teste ainda usa substring, sem dano provado. `app/escala/tests/test_o261_v_fase_na_lista.py:205-208`.
-- 2013.7 — C9 FECHAR (última lavra sem corte retrospectivo, sem dano medido), pautas JA FAZ (pré-filtro pergunta fase antes do motor), documentação FECHAR. `app/escala/services/cadastro_realidade.py:431-443`, `app/ponto/management/commands/pautas_discordantes.py:86-118`, `app/docs/JUIZES.md:131`.
-- 2014 — JA FAZ. Teste sintético 11/10 com 0% de paridade permanece CADASTRO em 25/11 07:38. Par E07:00/S19:00 inserido às 07:00 provoca relavra. Consulta por `dias_de_fase_as_of` e janela de competência. `app/escala/tests/test_vfase_dono_as_of.py:10-75`, `app/escala/services/fase_12x36.py:97-195`.
-- 2015 — ESPERA PALAVRA. Medir tempo sem `--lavrar`, `--curar` ou `--json`. Censo atual cobre anterior, atual e passado reaberto. Libera opção (c), caso caiba no cron? `app/ponto/management/commands/censo_fase_12x36.py:72-121`, `app/docs/BACKLOG.md:2015`.
-- 2017 — FECHAR. Auditoria morta sem mexida; lista original indisponível. 345 dias em 03/11 (246+99). `app/docs/GRADE-MESTRA.md:1558`, `app/docs/RELATO-ARQUIVO.md:48014`.
-- 2019 A — FECHAR medida concluída. 04/11 08:5x, sombra, c10 151 pessoas/561 dias, c11 103/206, total 255/1285. 373 chamados aceitam reabrir, mas decisão posterior proíbe reabrir/morrer em massa. `app/docs/RELATO-ARQUIVO.md:48008-48015`, `app/docs/PROMPTS.md:1830`.
-- 2019 B — JA FAZ. `classificar_dia` morreu. D4 cobra apenas `irregular`, anteriormente 174 dias concordes e 24 furo/14 parcial em curso eram cobrados. Catraca chegou a zero. `app/relatorios/furos.py:61-67,122-166`, `app/core/medida_leitor_do_dia.py:325-340`.
-- 2055 — JA FAZ. Recorte 12 OK às 10:59, pouso a0311aab1 às 11:55 em 07/12, matriz verde 19/20. Consulta estática `MATRIZ[('chamado','um juiz por pergunta')]['verde']`. Pessoas/dias não aplicáveis. `app/docs/RELATO.md:7821,7851`, `app/core/contratos_estruturais.py:265-275`.
-- 2073 — ESPERA PALAVRA. Libera a fatia própria do desenho A da cerca dos chamados? Aval de 03/12 registra sem vez, medida desconhecida. Cruzamento potencial com `app/core/juizes.py:1348` (PIRÂMIDE). Corte específico não localizado em CORTES. `app/docs/PROMPTS.md:3377`, `app/docs/RELATO-ARQUIVO.md:58869-58874`, `app/docs/CORTES.md:1016-1020`.
-
-Consultas complementares e detalhes enviados ao agente principal. Nenhum caso real de dezembro/janeiro demonstrado pelos dados fornecidos.
-
-## 01/01 16:48 · sessao 9bc9df3171ae · - · - · origem=Ronald (tmux)
-
-- **2016 — JA FAZ.** Pouso em 13/12 às 08:20. 2.997/3.000 beacons, 379 usuários em 04/11. O navegador incompatível recebe instrução para baixar pelo link existente. Clique real pendente. `app/docs/BACKLOG.md:2016`, `app/templates/holerite/ver.html:254`, `app/docs/RELATO.md:10810`.
-- **2018 A/B — JA FAZ.** Veto centralizado, wizard responde 400 com motivo, toast apresenta texto curto. Quatro POSTs em 04/11, 07:34–07:57. Recusas sem persistência no modelo, contagem posterior de pessoas e dias [nao verificado]. `app/escala/folgas.py:812`, `app/escala/views_wizard.py:225`, `app/templates/core/_dialogo.html:61`, `app/docs/PROMPTS.md:1828`.
-- **2127 — FATIA DE O280/BATERIA.** Sem vez até espúrias/E4d, sem teto próprio. O teste comum já contém casos de escala e ausência. `app/docs/CORTES.md:1014`, `app/ponto/tests/test_o280_bateria_da_lei.py:2021`, `app/ponto/tests/test_o280_bateria_da_lei.py:2110`.
-- **2131 — LISTA AO DP.** O juiz ainda usa a flag atual para todos os dias; peneira em 19/12: 1 pessoa/3 dias na comp11, 1/10 na comp12. Diferença em exportada vai ao DP. `app/core/constants.py:13`, `app/escala/services/leitor_celula.py:502`, `app/docs/BACKLOG.md:2131`, `app/docs/PROMPTS.md:1879`.
-
-As sondas somente leitura, campos dos modelos e limites de validade foram enviados ao agente principal.
-
-_3069 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3072 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
