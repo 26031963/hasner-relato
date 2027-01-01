@@ -32901,3 +32901,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 11:47 colhido O280 dinheiro_sombra/f8m/r.rc (11:45 rc=0): 4 de 4 competências iguais, antes e depois; a fatia 8 fica no comboio c73
 - 11:47 DESPACHO AEJ-GERADOR: contrato das partes 2 e 3, só em papel (contrato_23) -> Codex leitura
 - 11:47 colhido CENTRAL-DE-ACAO-LISTA-F5 c73/rodada_f/suite/r.rc (11:46 rc=0): suíte inteira verde na árvore de cima do comboio, com os quatro elos; segue a bateria de selos
+- 12:01 colhido AEJ-GERADOR dossie_3/r.rc (11:50 rc=0): o livro cabe, 198 de 200 e 315 de 320, sem pergunta de lei; contrato do construtor em escrita
+- 12:01 colhido O280 r_f10i/r.rc (11:55 rc=1): código certo verde; três linhas de arredondamento sem teste que as sentisse; uma era redundante e saiu, as outras ganharam caso; prova nova r_f10j
+- 12:01 colhido O280 r_f10i_m6/r.rc (11:59 rc=0): o defeito refeito é pego
+- 12:01 colhido PILULA-UMA-MEDIDA r_ficha2/r.rc (11:56 rc=0): ficha completa com todos os defeitos pegos; leitura armada
+- 12:01 colhido PILULA-UMA-MEDIDA r_postos3/r.rc (11:52 rc=1): os defeitos foram pegos, mas o código certo caiu em uma das oito combinações; o teste passa a dizer o que viu e a prova r_postos4 repete três vezes
+- 12:01 superado PILULA-UMA-MEDIDA verif_postos1/r.rc (11:52 rc=2): espera a r_postos4
+- 12:01 colhido HAIKU-OPERADOR-FAZ r_p9/r.rc (11:53 rc=1): dois testes vizinhos com o texto antigo e dois defeitos em condição que nunca decidia; condições tiradas, testes acertados, prova nova r_p9b
+- 12:01 superado HAIKU-OPERADOR-FAZ verif_p9/r.rc (11:53 rc=2): espera a r_p9b
+- 12:02 DESPACHO AEJ-GERADOR: o livro da marcação, parte 1 (construtor_livro1), sobre o topo do c73 -> Codex construtor, larga quando a bateria soltar a VM
