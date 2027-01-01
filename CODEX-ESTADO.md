@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 19:04** · publicado em **01/01/2027 19:05** (UTC-3)
+> Ultima resposta processada: **01/01/2027 19:07** · publicado em **01/01/2027 19:07** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 19:07 · sessao 2520cc3f4576 · - · - · origem=Ronald (tmux)
+
+- **2482 CRON-15-SOMBRA-CABE — FECHAR.** Pousada pela dona CRON-NAO-CABE-SOMBRA-87-MIN em 12/12, 17:53. A cópia agenda 00:13, com vizinho 04:25 e duração versionada de 11.986 s. Recorrência pertence à CRON-NAO-CABE-SOMBRA-155-MIN, com duas voltas autorizadas em 30/12. `app/docs/BACKLOG.md:890,894,2481`, `app/config/crons.py:230-249,292-312`, `app/config/crons_duracao.json:91,127`, `app/docs/CORTES.md:4069-4070`. Produção atual [nao verificado].
+- **2483 RETRATO-CAI-NO-LINK — JA FAZ.** O código grava o endereço simbólico e resolve a URL na apresentação. O teste existente cobre a lavra no core. O registro de 12/12 confirma oito retratos gravados e nove carimbos da corrente. `app/chamados/services/tarefa_do_dia.py:928,942-962,1198-1226`, `app/folha/tests/test_retrato_destinos_no_core.py:66-92`, `app/docs/RELATO.md:11623`. Produção atual [nao verificado].
+- **2485 CRON-15-PRAZO-1412 — FECHAR.** Prazo pousado em 12/12, 14:07, com vencimento em 14/12, 23:59. A marca foi removida da cópia, e o render voltou a recusar agendas incompatíveis. `app/docs/BACKLOG.md:2484,891`, `app/config/crons.py:257-263,302-312`.
+
+A sonda dos crons usa `nome`, `ini`, `dur`, `exit` do placar, campos definidos em `bin/cron_run.sh:3-15`. O modelo de pauta guarda alertas por cron, sem atribuição a colaborador (`app/core/services/crons_quebrados.py:49-81`, `app/pautas/models.py:75-107`). A sonda do retrato pode contar pessoas e dias expostos à condição antiga por `RetratoFolha.linhas`, usando `tarefas_retencao[].enderecos[].rota` iniciado por `chamados:`. A foto é única por empresa e competência, portanto não recupera o incidente histórico (`app/folha/models.py:448-472`, `app/folha/tests/test_retrato_destinos_no_core.py:91-94`).
 
 ## 01/01 19:04 · sessao ee94f1ca1074 · PILULA-UMA-MEDIDA · leitura · origem=Code
 
@@ -782,16 +790,4 @@ Nenhuma obra independente abre nas linhas 2345–2359. Os casos sem prova ficam 
 
 Sondas e referências complementares foram encaminhadas ao agente principal. Nenhuma foi executada. Impacto dezembro/janeiro [nao medido].
 
-## 01/01 18:36 · sessao 055fd46c4a58 · - · - · origem=Ronald (tmux)
-
-- **2330 — FECHAR.** Ainda é possível emitir push sem pergunta quando o catálogo ou a grade não fornece pergunta e não registra identidade recusada. Caso hipotético 01/01 08h, 0 perguntas, 1 push em vez de 0. Medida 13/12, 0 de 3 aberturas sem pergunta. `app/chamados/services/disputa_emissao.py:334–388,768–783`; `app/docs/BACKLOG.md:2330`.
-- **2331 — FECHAR.** Reaplicação continua fora da janela do vigia quando a batida antiga recebe nova pergunta. Caso hipotético criado 01/11 07h, reaplicado 01/01 08h, 0 candidatos em vez de 1. Medida 13/12, 5 batidas/5 pessoas sem dinheiro. `app/ponto/management/commands/vigia_plantio_overnight.py:74–76`; `app/chamados/services/materializacao.py:1815–1819`; `app/docs/BACKLOG.md:2331`.
-- **2332 — ESPERA PALAVRA.** Congelamento de um método oculta relógio solto de outro. 72/800 arquivos em 28/12, mais dois indicados. Autoriza uma volta no selo por método? `app/core/tests/test_selo_teste_sem_relogio.py:32–45`; `app/docs/BACKLOG.md:2332`; `app/docs/CORTES.md:3751`.
-- **2333 — ESPERA PALAVRA.** Quadro registrado, 5 classes/~33 campos. Autoriza construção dos tipos e propriedades após a conferência? `app/docs/BACKLOG.md:2333`; `app/docs/CORTES.md:840,3751`.
-- **2335 — FECHAR.** Absorvida pela DIA/MOTOR, dívida do motor destinada ao v3. `app/docs/BACKLOG.md:2335`; `app/docs/RELATO-ARQUIVO.md:60195`; `app/docs/CORTES.md:3749`.
-- **2336 — FECHAR.** Bordas ainda divergem. Dia 31/12, 23:59:59.500 excluído de `dia_do_colab`; 01/01 00:00 incluído por `abriu_nao_bateu` no dia anterior. Ausência e férias já inclusivas. Sem casos/dano medidos [não medido]. `app/ponto/services/dia_do_colab.py:57–62`; `app/ponto/services/abriu_nao_bateu.py:165–174`; `app/ponto/turnos.py:3031–3072,3151–3155`; `app/ferias/services.py:49–70`.
-- **2337 — ESPERA PALAVRA.** Ausência abonadora de 0 minutos em folga pode incrementar `dias_previstos` em 1. `None` e 0 também são equiparados na comparação. 507/1712 mensais divergiam em 17/12. O155 permanece estacionada até limpar células pós-demissão, O50 encerrou com 214 células de quatro pessoas encaminhadas ao DP. A lista foi limpa e Ronald autoriza retomar o O155? `app/escala/utils.py:1330–1350`; `app/ponto/services/dia_pago.py:400–419`; `app/ponto/services/fechamento.py:1363`; `app/ponto/portas/regen_exportada.py:368–372`; `app/docs/BACKLOG.md:1627`; `app/docs/CORTES.md:1615`; corte O155-B em `app/docs/PROMPTS.md:3959`, literal em CORTES [nao verificado].
-
-Sondas e referências de modelos entregues ao agente principal. Nenhuma consulta de produção executada.
-
-_3108 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3109 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
