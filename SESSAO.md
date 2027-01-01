@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 01/01/2027 05:35:35.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (41.2 MB). Acoes na janela: **1058**.
+**Medido em 01/01/2027 05:40:34.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (41.2 MB). Acoes na janela: **1059**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 05:39:31 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +% ...` |
 | 05:34:24 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +% ...` |
 | 05:34:14 | Bash |  | `cd /home/ronald/saas-hasner; H=logs/HAIKU-OPERADOR-FAZ; python3 bin/disjuntor.py --triagem $H/porque_u1/r.md procedente 2>&1 \| tail -1 \| cut -c1-120; git worktree remove --force /home/ronald/wt-haiku-prova-0101; python3 - <<'E' import time H=time.strftime('%H:%M') p='/home/ronald/saas-hasner/app/docs/RELATO.md'; L=open(p,encoding='utf-8').read().split('\n'); assert L[0].startswith('AVISO: CLEAR' ...` |
 | 05:33:46 | Bash |  | `cd /home/ronald/saas-hasner; cat logs/HAIKU-OPERADOR-FAZ/porque_u1/r.md \| cut -c1-1100; tail -4 logs/CENTRAL-DE-ACAO-LISTA-F5/c71/rodada_b/pouso/pouso.log \| cut -c1-300; date +%H:%M:%S` |
