@@ -20270,6 +20270,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**01/01 06:57:33 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:62cd8812ef (1519 car., na trilha privada)
+
 **01/01 06:24:18 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:68dfbdbacf (356 car., na trilha privada)
 
 **01/01 06:23:12 disjuntor (NEGOU CENSO)** -- agente principal -- Bash -- alvo sha1:77ab49b89c (59 car., na trilha privada)
@@ -32706,3 +32708,8 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:47 colhido ACABAMENTO-LAUDO-FILA construtor_data2/r.rc (06:45 rc=0): três linhas do teste de navegador no formato novo; 4 e 30 linhas; prova com a pasta inteira da Folha
 - 06:49 colhido GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO r_2/r.rc (06:46 rc=0): dez de dez defeitos pegos, 107 testes verdes
 - 06:49 colhido GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO verif_2/r.rc (06:48 rc=0): verde, fila 3; pronta para o comboio c72
+- 06:54 colhido ACABAMENTO-LAUDO-FILA r_data2/r.rc (06:51 rc=0): a pasta inteira da Folha verde, 1.877 testes, e cinco de cinco defeitos pegos
+- 06:54 comboio c72 rodada h montado com três peças, topo 366072e09; suíte inteira pedida na pista3
+- 06:56 colhido ACABAMENTO-LAUDO-FILA verif_data2/r.rc (06:55 rc=0): bloqueia 2, os dois caem: 0 de 4.207 datas fora do formato em produção, e a data crua já é pega nos testes (triagem.md)
+- 06:56 DESPACHO ACABAMENTO-LAUDO-FILA: leitura final -> opus
+- 06:56 DESPACHO ENTRADA-LOTE12-0101: leitura das linhas antigas de produto -> Codex

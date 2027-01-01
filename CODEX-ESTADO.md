@@ -1,7 +1,13 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 06:56** · publicado em **01/01/2027 06:56** (UTC-3)
+> Ultima resposta processada: **01/01/2027 06:57** · publicado em **01/01/2027 06:57** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 06:57 · sessao 1f2270a714b9 · ENTRADA-LOTE12-0101 · leitura · origem=Code
+
+RESUMO: achado | proximo: nenhuma confirmada | onde: [nao verificado]
+
+Não consegui acessar as ferramentas de leitura nesta execução. A conferência do commit permanece pendente. Os dados raspados, sozinhos, não permitem decidir a abertura das obras. [nao verificado]
 
 ## 01/01 06:56 · sessao deacbe345ea9 · ENTRADA-LOTE12-0101 · leitura · origem=Code
 
@@ -733,107 +739,4 @@ Suprimir validação tardia ou de outra conta; suprimir duas validações por um
 
 PERGUNTAS DE LEI: Aceita usar os 10 segundos de MESMO_CLIQUE também para F1 e para distinguir edição isolada do período, sabendo que a trilha não permite separar com certeza dois cliques independentes dentro desse intervalo?
 
-## 01/01 06:13 · sessao dfdce019bae5 · ENTRADA-LOTE10-0101 · leitura · origem=Code
-
-RESUMO: achado | proximo: GESTAO-DE-CAMPO-ATOS, RED dos itens F1 e F2 | onde: app/core/atos_de_gestao.py:357
-
-**ENTRADA-DE-OBRA — 01/01/2027.** Hash da cópia [nao verificado], pois não contém metadados Git. Aplicadas as perguntas de CLAUDE.md:255-279 e as reservas de `!` de CLAUDE.md:196-199. [nao verificado]
-
-**Calendário e arquivo**
-
-- E4CAL: continua emitindo ERROR. Calendário lê a previsão, que deriva o tipo e incrementa contador e log, sem escrita no banco nesse trecho. Já existe aviso e contador. Em 17/11, 729 ERROR, 125 perguntas, zero respostas 500. Em 17/12, 761 diagnósticos, zero exceção na leitura da ata. Mesma classe já fechada na triagem. Teto zero. app/colaboradores/services/calendario.py:165; app/core/observ.py:73; app/docs/BACKLOG.md:1157,3435.
-- Prévia do arquivo mensal: peça guardada em 30/12. A cópia atual só oferece busca de arquivados individuais. [nao medido], sonda mínima confronta texto e universo da prévia quando retomada. app/chamados/views_arquivar.py:174-209; app/docs/CORTES.md:4305.
-- Devolver um: porta individual existente, mas o calendário cala o dia trancado inteiro. Foram 35 resgates em 30/12 às 11:02, número de pessoas [nao medido]. Teto autorizado 25 de produto e 20 de teste, voltas [nao verificado]. app/chamados/views_arquivar.py:60-109; app/chamados/services/tarefa_do_dia.py:241; app/docs/BACKLOG.md:3034.
-- As duas peças esperam `ARQUIVO-DEVOLVER-UM-3012-1242` e `QUATRO-RESPOSTAS-3012-1720`. Registro sem prazo, libera depois da retomada e pouso do arquivo mensal. Cruzamento exato com guardadas [nao verificado]. **Autoriza retomar o arquivo mensal guardado para liberar esses dois saldos?** app/docs/CORTES.md:4122,4305; L-050 e L-052, app/docs/LEIS.md:93-95.
-
-**GPS — cinco saldos após o c61**
-
-Obra-mãe liberada em 30/12 às 21:58. Clique posterior nas duas cascas [nao verificado]. Última volta da mãe esgotada, teto novo zero para as saídas abaixo. app/docs/BACKLOG.md:3028; app/docs/CORTES.md:4306,4417.
-1. Frase de motivo aparece para a gestão. O conteúdo digitado segue ao colaborador. Envio literal automático [nao verificado]. [nao medido], conferir conteúdo do aviso e da mensagem nas duas cascas. app/chamados/services/resolver_caso.py:459; app/chamados/services/fio.py:1288-1308.
-2. Mapa recriado a cada escolha. [nao medido], contar recriações e latência. Cruza a gaveta guardada em `app/static/js/geo-colab-map.js:124`. app/docs/CORTES.md:4851,5066.
-3. Três filtros repetidos. [nao medido], comparar conjuntos devolvidos. Divergência efetiva [nao verificado]. app/chamados/services/acoes_chamado.py:322,346; app/chamados/services/resolver_caso.py:436.
-4. Comparação por nome do posto. [nao medido], procurar homônimos com endereço ou coordenadas diferentes. app/templates/chamados/partials/_resolver_pessoa.html:78; app/ponto/services/geofence.py:385-401.
-5. Resolver guarda batida de pé, fio legado aceita sem essa guarda. Três chamados sem batida registrados em 30/12, aceites efetivos [nao medido]. Sonda dos aceites sem batida vigente no instante do ato. Cabe lista ao DP. app/chamados/services/fio.py:964,1031; app/docs/CORTES.md:4306.
-
-**Gestão de campo — lista de atos**
-
-Mãe fechada em 25/12 às 03:38. Saldo permanece aberto. Lei exige catálogo único de atos e distinção entre clique humano e efeito do sistema. app/docs/BACKLOG.md:3066,3070; app/docs/CORTES.md:1942-1943.
-- F1. Correção chama validação e ambas ganham frase. 226 ocorrências em 120 dias, medida de 24/12. Sonda por pergunta, autor e identidade do ato. app/chamados/services/acoes_disputa.py:524-533; app/core/atos_de_gestao.py:357-362.
-- F2. Veredito, encerramento, arquivo e perfil caem na classificação residual. Setor já tem regra. Cerca de 80 atos de «trabalhou» em 120 dias, em 24/12. Demais [nao medido], sonda por ação e autor humano. app/ponto/services/veredito_celula.py:723; app/core/atos_de_gestao.py:422,447-450.
-- F4. Rótulo vem do cadastro. [nao medido], conferir rótulos efetivamente apresentados. app/core/atos_de_gestao.py:128-137.
-- F5. Quinze frases antigas em 24/12. Nome depende do agendamento sobrevivente. Sonda dos objetos ausentes, sem presumir nomes. app/core/atos_de_gestao.py:460-461,483-501.
-- F6. Histórico filtra papel atual ou ligação registrada. [nao medido], contar contas com ato histórico excluídas desse filtro. app/core/atos_de_gestao.py:679-684.
-- F8. Histórico usa primeiro instante agrupado, última atividade usa máximo bruto. [nao medido], procurar atos atravessando minuto. app/core/atos_de_gestao.py:607-622,734-744.
-- N1. Uma linha em 120 dias, em 24/12. Comando agora grava antes/depois. Falha atual da trilha [nao verificado]. app/ponto/management/commands/curar_ausencia_sem_fim.py:50-66.
-- F1 e F2 cabem numa obra de uma volta, restrita ao catálogo de leitura. Cruzamento com as seis guardadas [nao verificado]. N1, se reaberto, cruza `app/ponto/services/ausencia.py:2033`. app/docs/CORTES.md:1948.
-
-**Ciclo C–Cel**
-
-Ainda há leitura sem trava das células na regeneração, embora dias com cobrança já tenham trava do colaborador. A obra ORDEM-CADASTRO-CELULA encerrou suas fatias 1 e 2 com zero de 17 travamentos, em 23/12. Este caso específico [nao medido]. Sonda mínima com duas transações concorrentes, conferindo DNA e origem final. Cruza `app/ponto/services/cartorio.py` e `app/ponto/services/cadastro_futuro.py`. Teto zero. CONGELA-O-20 mantém POS-20 até o estrutural terminar, salvo defeito provado em produção ou quebra de contrato/fio morto medida. Alterar dado de escala exige `!`. app/ponto/portas/celula.py:295-304,367,787; app/docs/BACKLOG.md:2241,2884; app/docs/CORTES.md:874.
-
-**PWA — quinze saldos**
-
-Mãe pousada no c58, em 30/12 às 17:03. Os quinze estão registrados sem construir e sem prazo. ESMERIL-NA-RUA-2912-0745 exige medida, contrato e palavra do Ronald. Teto novo [nao verificado]. Cruzamento de arquivos com guardadas [nao verificado]. **Autoriza reabrir o saldo com contrato medido, começando pela triagem sem câmera?** app/docs/BACKLOG.md:2836-2837; app/docs/CORTES.md:3793.
-Medida individual de todos os quinze [nao medido]. As sondas mínimas propostas seguem abaixo. L-030, L-071 e L-072, app/docs/LEIS.md:78,100-101.
-- 1: deduplicação por tipo e janela de cinco minutos. Sonda dois toques legítimos. app/api/views_core.py:533-549.
-- 2 e 13: hora fora da janela vira chegada. Sondas de repetição após 48h e relógio adiantado. app/api/hora_do_aparelho.py:141-153.
-- 3: atualização existe. Sonda abas com versões diferentes. app/static/pwa.js:11-44.
-- 4: fila sem identidade e sessão atual determina colaborador. Sonda duas contas. app/static/pwa.js:107-169; app/api/views_core.py:392-395.
-- 5 e 15: recusas preservadas com aviso para procurar DP. Sondas por motivo de cadastro e retorno de férias. app/static/pwa.js:178-184,220-235. Férias aguardam jurídico, app/docs/CORTES.md:4961.
-- 6: câmera indisponível esconde confirmação. Sonda sem rede e câmera negada. app/templates/ponto/triagem/apto.html:242-257.
-- 7: teste insuficiente da segunda casca. Sonda foto persistida nas duas. app/ponto/tests/test_fila_offline_recusa.py:113-120.
-- 8 e 9: reenvio por gatilho, aviso local. Sondas de rede estável após falha e retirada em outra aba. app/static/pwa.js:184-238,356-364.
-- 10: detalhe sem garantia de cache. Sonda abertura offline. app/static/sw.js:45-75.
-- 11: HTTP 500 no v2 mostra erro sem enfileirar. Sonda resposta 500. app/templates/ponto/bater_ponto_v2.html:393-404.
-- 12: recarga independe do envio. Sonda recarga durante POST. app/templates/ponto/bater_ponto_v2.html:369-375; app/static/pwa.js:40-44.
-- 14: aviso usa hora corrigida, envio usa crua. Sonda com diferença conhecida. app/static/pwa.js:109-116,163,216-221.
-
-**Fecho**
-
-| BACKLOG (app/docs/BACKLOG.md) | Item | Saída | Motivo | Arquivo:linha |
-|---|---|---|---|---|
-| 1029 E4CAL | Único | FECHAR | Diagnóstico já contado, sem falha de leitura medida | app/docs/BACKLOG.md:3435 |
-| 3047 ARQUIVO | Prévia | ESPERA PALAVRA | Peça mensal guardada | app/docs/CORTES.md:4305 |
-| 3034 ARQUIVO | Devolver | ESPERA PALAVRA | Depende do pouso mensal | app/docs/CORTES.md:4122 |
-| 3028 GPS | 1 | FECHAR | Envio literal não comprovado | app/chamados/services/fio.py:1308 |
-| 3028 GPS | 2 | FECHAR | Dano não medido, cruza gaveta guardada | app/docs/CORTES.md:5066 |
-| 3028 GPS | 3 | FECHAR | Duplicação sem divergência demonstrada | app/chamados/services/acoes_chamado.py:322 |
-| 3028 GPS | 4 | FECHAR | Caso homônimo não medido | app/templates/chamados/partials/_resolver_pessoa.html:78 |
-| 3028 GPS | 5 | LISTA AO DP | Três chamados sem batida | app/docs/CORTES.md:4306 |
-| 3070 ATOS | F1 | OBRA | Duplicação medida na lista | app/core/atos_de_gestao.py:357 |
-| 3070 ATOS | F2 | OBRA | Cliques humanos classificados incorretamente | app/core/atos_de_gestao.py:447 |
-| 3070 ATOS | F4 | FECHAR | Rótulo de cadastro corrigível na fonte | app/core/atos_de_gestao.py:128 |
-| 3070 ATOS | F5 | FECHAR | Nome histórico sem fonte demonstrada | app/core/atos_de_gestao.py:483 |
-| 3070 ATOS | F6 | FECHAR | Ocorrência não medida | app/core/atos_de_gestao.py:679 |
-| 3070 ATOS | F8 | FECHAR | Dano da diferença não medido | app/core/atos_de_gestao.py:607 |
-| 3070 ATOS | N1 | JA FAZ | Comando registra antes e depois | app/ponto/management/commands/curar_ausencia_sem_fim.py:60 |
-| 2884 CICLO | Único | FECHAR | Mantém POS-20, sem ocorrência comprovada | app/docs/CORTES.md:874 |
-| 2837 PWA | 1 | ESPERA PALAVRA | Deduplicação | app/api/views_core.py:533 |
-| 2837 PWA | 2 | ESPERA PALAVRA | Repetição tardia | app/api/hora_do_aparelho.py:141 |
-| 2837 PWA | 3 | ESPERA PALAVRA | Programa antigo | app/static/pwa.js:40 |
-| 2837 PWA | 4 | ESPERA PALAVRA | Identidade guardada | app/docs/BACKLOG.md:2836 |
-| 2837 PWA | 5 | ESPERA PALAVRA | Recusa já tem aviso | app/static/pwa.js:220 |
-| 2837 PWA | 6 | ESPERA PALAVRA | Prioridade, câmera bloqueia batida | app/templates/ponto/triagem/apto.html:254 |
-| 2837 PWA | 7 | ESPERA PALAVRA | Prova incompleta | app/ponto/tests/test_fila_offline_recusa.py:113 |
-| 2837 PWA | 8 | ESPERA PALAVRA | Reenvio depende de gatilho | app/static/pwa.js:356 |
-| 2837 PWA | 9 | ESPERA PALAVRA | Aviso entre abas | app/static/pwa.js:234 |
-| 2837 PWA | 10 | ESPERA PALAVRA | Detalhe offline | app/static/sw.js:45 |
-| 2837 PWA | 11 | ESPERA PALAVRA | Erro HTTP perde fila | app/templates/ponto/bater_ponto_v2.html:393 |
-| 2837 PWA | 12 | ESPERA PALAVRA | Recarga durante envio | app/templates/ponto/bater_ponto_v2.html:369 |
-| 2837 PWA | 13 | ESPERA PALAVRA | Hora futura vira chegada | app/api/hora_do_aparelho.py:141 |
-| 2837 PWA | 14 | ESPERA PALAVRA | Hora exibida diverge da enviada | app/static/pwa.js:216 |
-| 2837 PWA | 15 | ESPERA PALAVRA | DP e consulta jurídica | app/docs/CORTES.md:4961 |
-
-**Pedido do construtor — GESTAO-DE-CAMPO-ATOS**
-
-**CASO-DE-ORIGEM** — Um clique de correção aparece como dois atos. Um clique «trabalhou» aparece como efeito do sistema. app/docs/BACKLOG.md:3070.
-**ARQUIVOS** — `app/core/atos_de_gestao.py` e `app/core/tests/test_painel_campo.py:127`.
-**decisoes** — Classificar atos humanos pela trilha existente. Agrupar F1 somente com vínculo inequívoco entre correção e validação. Se esse vínculo faltar, entregar F2 e devolver F1 à fila. app/core/models.py:349-370.
-**RED (o teste e por que cai hoje)** — Correção seguida da própria validação mostra um ato; validação independente continua visível. «Trabalhou», encerramento, arquivo e perfil humanos ganham frase própria; efeitos reais continuam contados. Hoje as regras incluem ambas as frases de F1 e omitem os demais atos. app/core/atos_de_gestao.py:357-362,447.
-**leitores** — Histórico, gaveta, PDF e última atividade. app/core/views_painel_campo.py:81,174,182,197.
-**escritores** — Reutilizar trilha existente, sem escrita adicional. app/core/observ.py:94.
-**perguntas de lei (número)** — L-002, L-003, L-007. Catálogo único, medição na fonte e preservação da trilha. app/docs/LEIS.md:60-65.
-**PROIBIDO** — Fundir por proximidade de segundos apenas, alterar auditoria histórica, permissões, motor, escala, vínculo, competência exportada, migrations ou contratos dos juízes. CLAUDE.md:196-199; app/docs/CORTES.md:1948.
-**TETO** — Uma volta proposta, F1 e F2 somente. Conferir na abertura os arquivos das guardadas. Se houver colisão, aplicar CLAUDE.md:270-277.
-
-_2798 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2799 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
