@@ -1,7 +1,42 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 06:27** · publicado em **01/01/2027 06:27** (UTC-3)
+> Ultima resposta processada: **01/01/2027 06:27** · publicado em **01/01/2027 06:28** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 06:27 · sessao 2a1866404b07 · - · - · origem=Ronald (tmux)
+
+**UNIFORMES-P2-FILA (3594)**. P2 no ar às 04:59 de 31/12 e acerto às 20:19, `app/docs/BACKLOG.md:3140`. Saldos excluídos do acerto pelo corte `app/docs/CORTES.md:4791`.
+
+| Item | Saída | Motivo e prova |
+|---|---|---|
+| Ícone para afastado | FECHAR | Ícone incondicional, porta exige ativo. `app/api/painel_do_app.py:55`, `app/colaboradores/services/uniformes.py:47`. |
+| Foto com localização | FECHAR | Redução falha e original sobe. `[nao medido]`, contar fotos com GPS. `app/templates/colaboradores/uniformes/meus.html:92`, `app/colaboradores/services/uniformes.py:118`. |
+| Desfazer mídia | JA FAZ | Bloqueio geral vigente, preservar no eventual desfazer. `app/core/media_protegida.py:11`. |
+| Confirmação no recusado | FECHAR | Texto genérico, contar pedidos recusados sem confirmação. `app/templates/colaboradores/uniformes/_gaveta.html:6`. |
+| Teste migration 0067 | FECHAR | Prova específica da migration existente. `app/colaboradores/tests/test_uniformes_pessoa.py:274`. |
+| Nome CPF | LISTA AO DP | Preencher nome de contas autoras com usuário CPF. `[nao medido]`. `app/colaboradores/services/uniformes.py:225`, `app/colaboradores/services/estrutura.py:428`. |
+| Sombra no desfazer | JA FAZ | Foto mascarada e motivo isento. `bin/sombra_regras_pessoais.py:81`, `bin/sombra_regras_pessoais.py:245`. |
+| Zebra e destaque | FECHAR | Abertos usam outra classe. `app/templates/colaboradores/uniformes/lista.html:18`, `app/static/css/hasner-ponto.css:479`. |
+| Filtros após Separar | FECHAR | Redirecionamento leva casca, perde filtro. `app/colaboradores/views_uniformes.py:127`. |
+| Envelope repetido | FECHAR | URL e formulário carregam contexto. `app/templates/core/_filtro_ativos.html:17`, `app/templates/colaboradores/uniformes/lista.html:11`. |
+| Painel reabre | FECHAR | Estado persistente explícito. `app/templates/colaboradores/partials/botao_painel_situacional.html:40`. |
+| Limite dos testes | FECHAR | Limite explícito do corte. `app/docs/CORTES.md:4787`. |
+| Prova dos 60 pedidos | FECHAR | Verde em 31/12 pelo anexo, abertos sem paginação. `app/colaboradores/views_uniformes.py:101`. |
+| Prova next=/ | FECHAR | Verde pelo anexo. Adaptador legado existe. `app/core/respostas.py:38`. |
+
+Separar não tem dano medido, embora a prova atual fixe o retorno às três linhas (`app/colaboradores/tests/test_smoke_uniformes_pessoa.py:40`). Os demais visuais, envelope, painel, ícone e confirmação têm `[nao medido]`, sondar os respectivos fluxos e contar ocorrências. Nenhuma obra individual abre, teto zero. Eventual zebra cruza PILULA em `app/static/css/hasner-ponto.css`. Eventual alteração do juiz de conteúdo cruzaria `app/ponto/services/ausencia.py:893`, podendo evitar-se com cura local. Migration exige !. Regra temporária de testes vale até 03/01 às 21h, fila sem mudar árvore, `app/docs/CORTES.md:4929-4942`.
+
+**GESTAO-DE-CAMPO-FILA (3613)**. F4 fechada às 12:05 de 31/12, zero 5xx, `app/docs/BACKLOG.md:3111`. Anexo de 31/12 12:43 mede uma pessoa em 30 dias, 57 cliques seguidos em até três segundos, 35 dos 36 postos ainda com o dono. Nenhum achado individual medido.
+
+| Item | Saída | Motivo e prova |
+|---|---|---|
+| Férias início=fim | JA FAZ | Regra inclusiva única. `app/ferias/services.py:49`, leitores `app/core/views_supervisao_campo.py:77`, `:221`, `app/colaboradores/services/contas_setores.py:445`. |
+| Destaque sem supervisor escolhido | JA FAZ | Soltar diretamente sobre linha elegível é permitido. `app/templates/core/partials/_supervisores_script.html:509`, `app/docs/CORTES.md:3987`. |
+| Busca posto extra | FECHAR | Busca combina posto, dono e praça. `app/core/views_supervisao_campo.py:38`, `app/templates/core/partials/_supervisores_script.html:27`. |
+| Clique contado novo | FECHAR | Guarda detail>1 e deduplicação da fila. `app/templates/core/partials/_supervisores_script.html:458`, `:342`. |
+| Enter segurado | FECHAR | Guarda repeat vigente. Teclado físico após recusa `[nao verificado]`. `app/templates/core/partials/_supervisores_script.html:757`. |
+
+Sondas mínimas são conferir termos reais e postos retornados, arrasto sem seleção, cliques durante troca do DOM e Enter físico após recusa contando atos gravados. Fila expressamente não vira obra (`app/docs/BACKLOG.md:3613`). Teto zero. O corte da F3 leva saldo à fila (`app/docs/CORTES.md:3998-4004`). Não há arquivo comum com `app/core/atos_de_gestao.py` demonstrado nesses itens.
 
 ## 01/01 06:27 · sessao f52097cbbdf7 · - · - · origem=Ronald (tmux)
 
@@ -1132,8 +1167,4 @@ Execução dos testes, integração dos patches e impacto efetivo em produção 
 
 Perguntas de lei: 2
 
-## 01/01 04:05 · sessao aa9518b00c64 · - · - · origem=Ronald (tmux)
-
-Regras 23–25, 36–49 e 60–64 conferidas e enviadas ao agente principal, incluindo o corte vigente da regra 62, a incompatibilidade entre os patches guardados e a medida da fatia 9 registrada em `app/docs/RELATO.md:32363`. Nenhum arquivo alterado.
-
-_2786 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2787 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
