@@ -1,7 +1,52 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 11:39** · publicado em **01/01/2027 11:39** (UTC-3)
+> Ultima resposta processada: **01/01/2027 11:41** · publicado em **01/01/2027 11:41** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 11:41 · sessao 582ac6fb52c3 · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code executar REDs, mutantes e suíte | onde: app/ponto/calculador/ajustes_semanais.py:87
+
+### Entrega
+
+- **N-1.** Corte único em `CORTE_MINUTOS`, aplicado ao excedente bruto e aos trechos. `app/ponto/calculador/ajustes_semanais.py:14,88,94`
+- **N-2.** PR000573 com trabalho noturno publica `ja_pago_conhecido=None`. `app/ponto/calculador/ajustes_semanais.py:60,85`
+- **N-3.** Restaurada a carga integral das marcas e da última batida. `agora` determina o encerramento. `app/ponto/calculador/dia_e_pares.py:79,86,107`
+- **N-4.** Preservadas a consulta de escala certa e sua memória. A convenção continua carregada por empresa. `app/ponto/calculador/dia_e_pares.py:95,102–105`, `app/ponto/management/commands/diff_calculador.py:86`
+
+### Teto medido
+
+| Arquivo | Linhas inseridas |
+|---|---:|
+| ajustes_semanais.py | 7 |
+| dia_e_pares.py | 2 |
+| **Produto** | **9/12** |
+| test_v3_ajustes_semanais.py | **18/18** |
+
+### REDs escritos
+
+| Caso | Motivo esperado na BASE |
+|---|---|
+| Origem | Excedente positivo por poeira numérica. `test_v3_ajustes_semanais.py:41–46` |
+| Um segundo adicional | Controle de fronteira contra corte excessivo. Deve passar também na BASE. `test_v3_ajustes_semanais.py:42–46` |
+| PR000573 com cotas noturnas | Subtotal conhecido publicado em unidade indeterminada. `test_v3_ajustes_semanais.py:111` | [nao verificado]
+| Saída posterior a `agora` | Par aberto e última marca truncada. Teste pela carga real. `test_v3_ajustes_semanais.py:129–135` | [nao verificado]
+
+### Cinco defeitos para plantar
+
+| Arquivo e linha | Trecho literal → troca | Teste que deve cair | [nao verificado]
+|---|---|---|
+| `ajustes_semanais.py:88–89` | Apagar `if bruto < CORTE_MINUTOS:` e seu `bruto = 0` | `test_resto_de_conta_e_segundo_real`, zero |
+| `ajustes_semanais.py:14` | `CORTE_MINUTOS = 1e-7` → `CORTE_MINUTOS = 1` | Mesmo teste, um segundo | [nao verificado]
+| `ajustes_semanais.py:85` | `ja_pago_conhecido=None if noite_sem_cadastro else pago` → `ja_pago_conhecido=pago` | `test_B15_a_B18_duvida_pausa_noturno_ciclo` |
+| `dia_e_pares.py:79` | Acrescentar `.filter(timestamp__lte=agora)` à consulta das marcas | `test_carga_preserva_marcas_e_ultima_apos_agora` |
+| `dia_e_pares.py:86` | Trocar `ultimas = ultimas_batidas_apuraveis(ids)` pela agregação da BASE com `timestamp__lte=agora` e `Max('timestamp')`, restaurando o import de `Max` | Mesmo teste, última marca | [nao verificado]
+
+Diferença conferida com `git diff --numstat HEAD` e `git diff --check HEAD`. Sintaxe dos três arquivos analisada via AST. REDs, mutantes e suíte **[nao verificado]**, conforme o rito da sessão. [nao verificado]
+
+LEI-AKITA: origem=app/ponto/calculador/ajustes_semanais.py:87, testemunha=cotas e carga do cadastro, RED=test_v3_ajustes_semanais.py:41, quem-mais-le=diff_calculador.py:112, juizes novos=0, padrao=Single Source of Truth.
+
+PERGUNTAS DE LEI: 0
 
 ## 01/01 11:39 · sessao f1efa0ab15ad · ESMERIL-DA-FABRICA · verificador · origem=Code
 
@@ -997,54 +1042,4 @@ Todos atingem `PostosNoModeloTest.test_postos_no_modelo`.
 
 **Registro para outra obra:** a busca continua sensível a acentos em `app/static/js/hasner-table.js:236-239`.
 
-## 01/01 10:34 · sessao 08a70fc3368b · ESMERIL-V2 · verificador · origem=Code
-
-RESUMO: verde | fila 2 | proximo: conferir a suite prevista no aval e acertar a mensagem | onde: app/api/corpo_recebido.py:72
-
-Nenhuma regressão demonstrada que bloqueie pelo PRINCÍPIO (`CLAUDE.md:167`).
-
-**1. Recusa indevida de pedido inteiro**
-
-- Com tamanho declarado correto, o corpo guardado inteiro responde `True`. Relê-lo não altera a medida (`app/api/corpo_recebido.py:44-81`).
-- Cabeçalho ausente, inválido, zero ou negativo responde `None`. Espaços são aceitos pelo `int`. Corpo vazio com tamanho positivo responde `False` após leitura (`app/api/corpo_recebido.py:59-81`).
-- Compressão, alteração de tamanho pelo proxy e transmissão em pedaços na produção [nao verificado]. O Caddy da cópia não apresenta transformação explícita do corpo (`Caddyfile:10`).
-- Campo repetido não altera a contagem de bytes. Arquivo multipart em disco continua medido pelo fluxo quando não há `_body`. Arquivos grandes efetivamente testados [nao verificado].
-
-**2. O cortado que passa**
-
-- Formulário simples e JSON válido cortado, com tamanho positivo e corpo guardado menor, recebem `False` (`app/api/corpo_recebido.py:70-81`).
-- JSON inválido no POST recebe `corpo_ilegivel` antes do juiz. Na porta de anexo, a exceção do parser sobe ao DRF (`app/api/views.py:1735-1752`, `app/api/views.py:3101`).
-- Multipart comum conserva a comparação anterior. Multipart previamente lido por `request.body` passa de `None` para `True` ou `False`, conforme os bytes guardados (`app/api/corpo_recebido.py:70-81`).
-- Sem tamanho declarado, as quatro guardas continuam deixando passar ao restante da validação (`app/api/corpo_recebido.py:59-65`).
-
-**3. Antes da leitura**
-
-- Continua `None` enquanto `_read_started=False`. `_body` pode conter corpo cortado, como demonstra o próprio teste (`app/api/corpo_recebido.py:67`, `app/api/tests/test_corpo_chegou_inteiro.py:130-137`).
-- A biblioteca nova também atribui `_body` antes da última conferência de tamanho (`x_4_biblioteca_nova.txt:26-42`).
-
-**4. Registros**
-
-- Ambos registram o tamanho declarado e usam a mesma medida do juiz para os bytes entregues (`app/api/views.py:1778-1779`, `app/api/views.py:3114-3115`).
-- Os eventos específicos não acontecem quando o parser falha antes da guarda. O POST possui registro próprio dessa falha (`app/api/views.py:1740-1752`).
-
-**5. Portas web**
-
-- Ambas leem POST e FILES, consultam o juiz e retornam antes de criar a ausência se receberem `False` (`app/ponto/views.py:2555-2570`, `app/ponto/views.py:2688-2703`).
-- Formulário simples cortado que antes passava pela guarda agora recebe a mensagem de interrupção. Multipart guardado também muda. Os formulários reais usam multipart (`app/templates/ponto/lancar_ausencia.html:12`, `app/templates/ponto/submeter_ausencia.html:16`).
-
-**6. Import**
-
-- Sem ciclo identificado. O módulo importado não possui dependências de outros módulos. Nenhum teste encontrado usando o alvo antigo de `patch` (`app/api/corpo_recebido.py:44`, `app/api/views.py:19`).
-
-**7. Testes e fila** [nao verificado]
-
-- RED e os sete mutantes falharam nos testes esperados (`x_6_placar.txt:3-10`). Os 11 verdes nas duas versões foram informados pelo solicitante. Execução independente [nao verificado]. [nao verificado]
-- **Fila 1.** O teste das portas verifica zero chamadas a `criar_ausencia`, mas não verifica o escritor de anexo, o banco, o tamanho declarado no registro ou a aceitação do pedido inteiro pela porta (`app/api/tests/test_corpo_chegou_inteiro.py:139-150`).
-
-**8. Mensagem, teto e escopo**
-
-- A correção, a medida única, os dois registros e o terceiro estado correspondem ao código (`app/api/corpo_recebido.py:44-81`).
-- **Fila 2.** Ajustar “Foto e documento não mudam” para contemplar multipart guardado e as portas web. A aceitação efetiva do formulário inteiro mencionada no CASO-DE-ORIGEM [nao verificado].
-- Teto conferido pelo diff fornecido, 12 linhas de produto e 25 de teste, em três arquivos autorizados (`x_1_diff.patch:1`, `x_2_construtor.md:19`). Hash, demais alterações e atos fora da cópia [nao verificado]. [nao verificado]
-
-_2897 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2898 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
