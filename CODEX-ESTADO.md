@@ -1,7 +1,16 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 09:01** · publicado em **01/01/2027 09:02** (UTC-3)
+> Ultima resposta processada: **01/01/2027 09:02** · publicado em **01/01/2027 09:03** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 09:02 · sessao 542b6921685d · - · - · origem=Ronald (tmux)
+
+- **STATUS-ESCALA-SUSPEITA-VOCAB — ESPERA PALAVRA.** Defeito de texto vivo em `app/ponto/status_dia.py:40-41,145-148`. O teste com batida confirma `escala_suspeita` em `app/ponto/tests/test_e3_status_lavrado.py:45-50`. O calendário exibe o rótulo gravado. A alteração exige aval segundo `app/docs/BACKLOG.md:1034`, com guarda de competências exportadas em `CLAUDE.md:193-195`. Corte nominal [nao verificado].
+- **E4-NAO-LAVRADO-PASSADO — JA FAZ.** Pouso da E4-L1 em 03/11, `app/docs/RELATO-ARQUIVO.md:48021`. O painel só mostra D4 após encerramento, e o golden já espera `sem_certidao` no passado e no dia encerrado sem lavra. `app/core/services/painel_op.py:304-329`, `app/core/tests/test_e4_7iii_lote_d4.py:118-121`.
+- **COBPARC-B-CAUSA-NO-MOTOR — ESPERA !.** Continua ausente a causa C12 específica, mas já existe caminho de conferência da ausência no retrato, inclusive teste do col327 em 10/11. `app/folha/portas_retencao.py:17-55`, `app/folha/tests/test_retrato_porta_pelo_motivo.py:229-239`. O cadastro pode ser resolvido pela lista ao DP. Motor protegido por `CLAUDE.md:123`.
+- **BO-[nome]-DESTRAVA — JA FAZ.** Pousada em 18/12, `app/docs/RELATO.md:16506`. Aviso cadastral por data na gaveta e A11 na lista, `app/folha/portas_retencao.py:372-389`, `app/folha/retrato_folha.py:1277-1284`, `app/escala/services/cadastro_realidade.py:644-695`.
+
+Sondas detalhadas enviadas ao agente principal. Nenhuma medição atual executada.
 
 ## 01/01 09:01 · sessao 57c91ed52e4b · - · - · origem=Ronald (tmux)
 
@@ -527,12 +536,4 @@ A identificação Git da cópia e a conferência independente das sondas anexada
 
 O arquivo comum no caminho dos dois primeiros BOs e da O280 é `app/ponto/services/fechamento.py`, registrado em `app/docs/BACKLOG.md:1785`. A cura na origem, caso a medição justifique reabrir, cabe respectivamente no comandador do lote e em `flip_auto.py`, uma volta cada, sem modificar o motor. Atos sobre competência exportada exigem `!`, conforme `CLAUDE.md:193-195`.
 
-## 01/01 08:12 · sessao 9a55a85f29c5 · - · - · origem=Ronald (tmux)
-
-- **BO-ABONO-PARCIAL-MADRUGADA-D1:** Continua vivo no v2 e S5, com 360 em vez de 240 minutos. A parcial é indexada na data civil D+1 e buscada somente em D (`credito_parcial.py:28-31,61-70`, `motor_calculo_v2.py:1357-1368,1442-1459`); alcança FM/TXT (`fechamento.py:1284-1289`, `export.py:462-478,524-527`). A cura de 03/12 ficou na cópia `6366cf8e0` (`RELATO.md:14802`), ausente neste código. O novo motor já mede o abono pela interseção dos instantes (`pontualidade.py:20-39,86-90,135-151`; teste O280:6930-6935). Em 02/12, zero casos no recorte fornecido, demais competências [nao medido]. Sonda mínima: parciais aprovadas em D+1 sobre jornada noturna, minutos descontados por competência. **FATIA DE ABONO-X-SAIDA-ANTECIPADA** (`BACKLOG.md:2360`), 1 volta proposta, autorização do motor condicionada (`PROMPTS.md:3031,3442`; `CLAUDE.md:123`). Cruza O280 em `credito_parcial.py`. L-085 e L-093 (`LEIS.md:119,113`).
-
-- **BO-V3-PONTUALIDADE-SEM-PARCIAIS:** **JA FAZ**. Agora `pontualidade_no_dia` exige e repassa `parciais`, inclusive por `reler` (`periodo.py:433-475,542,586-589,835-840`). Prova de passagem em `test_ramo2b_c2h_saida.py:285-303`; motor novo usa interseção (`pontualidade.py:135-151`). Controle de 02/12: 120 históricos, zero pela regra; produção [nao medido]. Cruza O280 em `periodo.py` e sua bateria (`CORTES.md:4650`). Zero voltas.
-
-- **BO-LAVRA-ORACULO-PARCIAL-SEM-PERIODO:** S5 permanece errado: 30 minutos de atraso sobrescrevem o zero líquido (`dia_pago.py:280-285,341-350`; `fechamento.py:1526-1554`; teste `test_abono_parcial_abate_a_ponta.py:235-249`). FM e lavra motor dão zero (`fechamento.py:1284-1289,1470-1499`). Leitores padrão usam motor (`dia_pago.py:917-940`); o motor novo aplica crédito no dia (`pontualidade.py:150-151`). Controle de 02/12, produção [nao medido]. **FECHAR** a entrada independente, absorvida pelo caminho correto da O280; o corte do segundo bloco exclui a versão lateral (`CORTES.md:4632-4648`), que não paga. Zero voltas. [nao verificado]
-
-_2836 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2837 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
