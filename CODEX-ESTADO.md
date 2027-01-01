@@ -1,7 +1,60 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 01:36** · publicado em **01/01/2027 01:36** (UTC-3)
+> Ultima resposta processada: **01/01/2027 01:39** · publicado em **01/01/2027 01:39** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 01:39 · sessao 7e70ce6cf3af · PIRAMIDE-DOS-JUIZES · leitura · origem=Code
+
+RESUMO: mesma classe sim | opcao C | proximo: guardar a peça e devolver o placar ao Ronald | onde: app/docs/CORTES.md:4711
+DECIDIDO PELA LEI PRINCIPIO e PIRAMIDE-VOLTA-3112-0750: C | contestavel
+
+**1. Mesma classe? Sim.**
+
+- Volta 1, B3: “Uma chamada direta nova de `cobranca_orfa` a `periodos_do_dia` fica coberta pelo limite anterior.” (`x_2_leitura_da_volta_1.md:42`, anexo).
+- Volta 2, bloqueio 1: “Deslocar a consulta `_dia_da_batida` para antes do retorno de `fortes=True` ficou verde.” (`x_1_leitura_da_volta_2.md:12`, anexo). [nao verificado]
+- Ambos demonstram uma ligação indevida que a representação do limite deixa passar. O bloqueio 2 pertence a outra classe, a dos alarmes falsos. `CLAUDE.md:222-227`, `app/core/management/commands/gerar_diagrama.py:1062`.
+
+**2. Bloqueio 1 — saldo para ESMERIL-V2.**
+
+O corte atual por `fortes=True` está demonstrado. A consulta antecipada existe somente no mutante descrito pelo laudo. `app/escala/services/regeneracao.py:138`, `app/chamados/juizes.py:133-138`.
+
+O item (2) de 24/12 retira expressamente a análise desse corte da entrega. O item (2.3) de 31/12 confirma seu destino. `app/docs/CORTES.md:1854,4703`.
+
+Pelo PRINCIPIO, cabe em saldo. Ocorrência efetiva em produção [nao verificado]. `CLAUDE.md:169-170`.
+
+**3. Bloqueio 2 — entrega obrigatória descumprida.**
+
+Sim, contraria o item (2.4). A guarda recusa uma refatoração correta e a mensagem exige que o leitor descubra a diferença entre os sítios. `app/docs/CORTES.md:4704`, `app/core/management/commands/gerar_diagrama.py:1062-1075`.
+
+A comparação dos sítios nasceu na volta 2, por determinação do laço anterior, G-3. O alarme decorre dessa mudança. `app/core/juizes.py:2143`, `app/core/tests/test_piramide_dos_juizes.py:302-319`.
+
+Nenhuma disposição concede ao G-3 autorização para esse alarme. É regressão da guarda e descumprimento do contrato. `CLAUDE.md:167-168`, `app/docs/CORTES.md:4704`.
+
+Impacto observado nas oito árvores reais: zero alarmes. Impacto direto previsto: zero colaboradores, zero minutos. `x_5_medidas.txt:7` (anexo), `app/docs/CORTES.md:4693`.
+
+**4. Saídas**
+
+**A — descartada.** O PRINCIPIO manda bloquear regressão criada pela volta e entrega obrigatória descumprida. `CLAUDE.md:167-168`.
+
+**B — redução candidata.** Substituir literalmente a linha 1062 por:
+
+```python
+        if (erro, o, d) in violacoes and Counter(f'{a} -> {b}' for a, _, b in (sitios or {}).get((o, d), ()) if a == o or b == d) != {p: n for p, n in entrada[4] if p.startswith(o + ' -> ') or p.endswith(' -> ' + d)}:
+```
+
+Entra uma linha, sai uma. Compara somente os sítios de entrada e saída do caminho, com multiplicidade. `app/core/management/commands/gerar_diagrama.py:1062`.
+
+Preserva, por inspeção, os cinco achados originais, inclusive a chamada direta adicional de B3. Perde a detecção de alterações exclusivamente intermediárias. `app/core/tests/test_piramide_dos_juizes.py:98-99,282-340`.
+
+O fechamento dos cinco alarmes com essa troca permanece [nao verificado]. Melhorar somente a mensagem deixa o alarme ativo. `app/core/management/commands/gerar_diagrama.py:1063,1075`.
+
+**C — determinada pela lei.** Duas voltas consumidas, 60/60 de código e 120/120 de testes, conforme `x_5_medidas.txt:1-3` (anexo). [nao verificado]
+
+A redução precisa de nova verificação. O aval específico manda devolver ao Ronald quando o teto se esgota e proíbe o encerramento autônomo. `app/docs/CORTES.md:4710-4711`, `.claude/skills/cura-e-selos/SKILL.md:44`.
+
+**5. Rito de eventual redução.** Defeito plantado e opus final, sozinhos, são insuficientes. A cura de bloqueio confirmado exige nova verificação. `app/docs/CORTES.md:4710`, `.claude/skills/cura-e-selos/SKILL.md:38-51`.
+
+**6. Perguntas de lei: zero.** A devolução decorre de ordem expressa do Ronald. `app/docs/CORTES.md:4711`.
 
 ## 01/01 01:36 · sessao 88028041416c · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
 
@@ -1333,18 +1386,4 @@ A guarda de composições opera entre autoridades, portanto consumidores novos i
 
 Ocorrência dos caminhos em produção [nao verificado].
 
-## 01/01 00:08 · sessao 97cd6cde7541 · - · - · origem=Ronald (tmux)
-
-**As quatro ligações continuam alcançáveis.**
-
-- `tarefa_do_dia → aplicar_tolerancia`: calendário do colaborador (`app/colaboradores/urls.py:34`, `app/colaboradores/views.py:2264`) → `_ligar_resolver_f1a` (`app/colaboradores/services/calendario.py:1085`, `:275`) → tarefa sem rota (`app/chamados/services/tarefa_do_dia.py:1328`, `:787`) → calendário de competência anterior (`app/colaboradores/services/calendario.py:369`, `:833`) → apuração antes de `somente_abertos` (`app/ponto/services/espelho.py:399`, `:407`, `:1257`) → motor antigo (`app/core/regua_cct.py:517`, `app/ponto/services/fechamento.py:419`) → motor comercial (`app/ponto/motor_calculo_v2.py:3793`, `:2914`, `:3784`, `:2642`). Também alcançável pelo corpo do juiz no cron da Folha que lavra a competência anterior (`app/config/crons.py:1801`, `app/folha/management/commands/lavrar_retrato_folha.py:172`, `app/folha/retrato_folha.py:1473`, `:1645`, `app/folha/fora_da_folha.py:263`, `:76`). A otimização da competência corrente permanece (`app/colaboradores/services/calendario.py:349-359`).
-- `reconciliar_por_ausencia → motivo_do_veto` e `→ fio_vivo`: sinal de ausência, depois do commit (`app/ponto/signals.py:305-318`) → reconciliação de chamado vivo, ausência aprovada, premissa morta e sem conversa pendente (`app/chamados/services/silencio_ausencia.py:95-106`, `:125-131`) → callback (`app/chamados/services/fecho_runtime.py:158-173`) → reconciliar e salvar (`app/chamados/models.py:704-710`, `:338`) → sinal síncrono do chamado (`app/chamados/signals.py:205-238`) → cartório (`app/ponto/services/cartorio.py:2510`, `:1130`) → `fio_vivo` quando resta chamado vivo (`:1648`), e veto da impressão (`:1657`, `:1580`). A proteção O66 do cartório só corta a lavra fora do vínculo em competência fechada (`:1313-1329`).
-- `ChamadoColaborador.abrir → competencia_entregue`: sinal da batida, depois do próprio cartório (`app/ponto/signals.py:245-254`) → reconciliador (`app/chamados/reconciliador.py:1877`, `:1996`, `:2091`) → reemissão C2 (`:1209`) → renascimento do chamado encerrado (`app/chamados/models.py:1022`, `:1122`, `:1552`, `:338`) → mesmo sinal de chamado → cartório (`app/ponto/services/cartorio.py:2510`, `:1130`, `:1674-1679`) → consulta da entrega (`:1426-1434`, `app/chamados/services/vigia_fio.py:853-861`, `app/folha/export.py:731`). A ata anterior sem marca de ponta e uma ponta agora descoberta permitem `exigir_trava=False`, inclusive em ordem inversa (`app/ponto/services/cartorio.py:1066-1073`, `:2473`). Outra porta, pelo nascimento, é a justificativa do colaborador (`app/ponto/urls.py:38`, `app/ponto/views.py:1665`, `app/ponto/services/justificativa.py:77-107`). Uma entrada selecionável ainda sem saída pode já estar expirada pelo relógio (`app/ponto/turnos.py:2100-2133`).
-
-**Limite adicional que tem caminho:** `reconciliar_por_ausencia → dia_da_pergunta_trancado`. O sinal S143 do fecho chama S128 (`app/chamados/signals.py:99-127`, `app/chamados/services/disputa_emissao.py:2189-2210`). Pergunta validada ainda sem materialização pertence à carga (`:2224-2229`), não prende CSF (`app/chamados/models.py:2149`), nem a guarda de viva (`app/chamados/juizes.py:1627-1629`, `app/chamados/models.py:470-474`). No S128, C6 responde falso pela validação e a linha seguinte consulta diretamente a tranca (`app/chamados/services/disputa_emissao.py:2348-2352`). Declarada.
-
-`reconciliar_por_ausencia → pode_agir_chamado` e `abrir → pode_agir_chamado` permanecem limite pelos percursos examinados. O callback encerra sem transição humana (`app/chamados/services/fecho_runtime.py:158-173`). As reaberturas do renascimento e do S143 não fornecem autor nem motivo (`app/chamados/models.py:1122`, `app/chamados/services/disputa_emissao.py:2174`, `:2385`). O retorno antecede a permissão (`app/chamados/services/trilha_reabertura.py:34-38`).
-
-Ocorrência efetiva em produção e data exata de introdução das proteções atuais [nao verificado].
-
-_2740 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2741 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
