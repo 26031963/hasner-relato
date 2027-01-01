@@ -32518,3 +32518,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 01:13 superado CENTRAL-DE-ACAO-LISTA-F5 r_eq2/r.rc (01:12 rc=9): parada por mim; prova r_eq3 com o teste acertado em 7318feff8f
 - 01:13 DESPACHO O280: acerto da volta 1 da fatia 10, antes da leitura (causa em par quebra a ordenação) -> Codex construtor (construtor_f10b)
 - 01:14 colhido O280 r_f10a/r.rc (01:14 rc=1): fatia 10, treze dos catorze defeitos pegos pelo teste certo e os vizinhos verdes; o código certo caiu num teste só (causa em par quebra a ordenação), no acerto em construtor_f10b
+- 01:24 colhido PIRAMIDE-DOS-JUIZES construtor_p22b/r.rc (01:21 rc=0): volta 2 entregue em 60/60 e 120/120, nove ligações declaradas, 32 limites com os lugares de onde saem e oito "a conferir"; commit d105556fd9, prova na pista em r_p23
+- 01:24 colhido CENTRAL-DE-ACAO-LISTA-F5 r_eq3/r.rc (01:22 rc=0): peça 4 (Equipe, Raio-X e Resolver) verde na pista com os defeitos pegos; a leitura do Codex começou (verif_eq1)
+- 01:26 DESPACHO PIRAMIDE-DOS-JUIZES: leitura da volta 2, a última -> Codex verificador (verif_p23), atrás da prova r_p23; alarme falso da guarda medido em oito árvores de 30 e 31/12: zero
