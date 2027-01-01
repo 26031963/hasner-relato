@@ -1,7 +1,191 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 06:09** · publicado em **01/01/2027 06:10** (UTC-3)
+> Ultima resposta processada: **01/01/2027 06:13** · publicado em **01/01/2027 06:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 06:13 · sessao dfdce019bae5 · ENTRADA-LOTE10-0101 · leitura · origem=Code
+
+RESUMO: achado | proximo: GESTAO-DE-CAMPO-ATOS, RED dos itens F1 e F2 | onde: app/core/atos_de_gestao.py:357
+
+**ENTRADA-DE-OBRA — 01/01/2027.** Hash da cópia [nao verificado], pois não contém metadados Git. Aplicadas as perguntas de CLAUDE.md:255-279 e as reservas de `!` de CLAUDE.md:196-199. [nao verificado]
+
+**Calendário e arquivo**
+
+- E4CAL: continua emitindo ERROR. Calendário lê a previsão, que deriva o tipo e incrementa contador e log, sem escrita no banco nesse trecho. Já existe aviso e contador. Em 17/11, 729 ERROR, 125 perguntas, zero respostas 500. Em 17/12, 761 diagnósticos, zero exceção na leitura da ata. Mesma classe já fechada na triagem. Teto zero. app/colaboradores/services/calendario.py:165; app/core/observ.py:73; app/docs/BACKLOG.md:1157,3435.
+- Prévia do arquivo mensal: peça guardada em 30/12. A cópia atual só oferece busca de arquivados individuais. [nao medido], sonda mínima confronta texto e universo da prévia quando retomada. app/chamados/views_arquivar.py:174-209; app/docs/CORTES.md:4305.
+- Devolver um: porta individual existente, mas o calendário cala o dia trancado inteiro. Foram 35 resgates em 30/12 às 11:02, número de pessoas [nao medido]. Teto autorizado 25 de produto e 20 de teste, voltas [nao verificado]. app/chamados/views_arquivar.py:60-109; app/chamados/services/tarefa_do_dia.py:241; app/docs/BACKLOG.md:3034.
+- As duas peças esperam `ARQUIVO-DEVOLVER-UM-3012-1242` e `QUATRO-RESPOSTAS-3012-1720`. Registro sem prazo, libera depois da retomada e pouso do arquivo mensal. Cruzamento exato com guardadas [nao verificado]. **Autoriza retomar o arquivo mensal guardado para liberar esses dois saldos?** app/docs/CORTES.md:4122,4305; L-050 e L-052, app/docs/LEIS.md:93-95.
+
+**GPS — cinco saldos após o c61**
+
+Obra-mãe liberada em 30/12 às 21:58. Clique posterior nas duas cascas [nao verificado]. Última volta da mãe esgotada, teto novo zero para as saídas abaixo. app/docs/BACKLOG.md:3028; app/docs/CORTES.md:4306,4417.
+1. Frase de motivo aparece para a gestão. O conteúdo digitado segue ao colaborador. Envio literal automático [nao verificado]. [nao medido], conferir conteúdo do aviso e da mensagem nas duas cascas. app/chamados/services/resolver_caso.py:459; app/chamados/services/fio.py:1288-1308.
+2. Mapa recriado a cada escolha. [nao medido], contar recriações e latência. Cruza a gaveta guardada em `app/static/js/geo-colab-map.js:124`. app/docs/CORTES.md:4851,5066.
+3. Três filtros repetidos. [nao medido], comparar conjuntos devolvidos. Divergência efetiva [nao verificado]. app/chamados/services/acoes_chamado.py:322,346; app/chamados/services/resolver_caso.py:436.
+4. Comparação por nome do posto. [nao medido], procurar homônimos com endereço ou coordenadas diferentes. app/templates/chamados/partials/_resolver_pessoa.html:78; app/ponto/services/geofence.py:385-401.
+5. Resolver guarda batida de pé, fio legado aceita sem essa guarda. Três chamados sem batida registrados em 30/12, aceites efetivos [nao medido]. Sonda dos aceites sem batida vigente no instante do ato. Cabe lista ao DP. app/chamados/services/fio.py:964,1031; app/docs/CORTES.md:4306.
+
+**Gestão de campo — lista de atos**
+
+Mãe fechada em 25/12 às 03:38. Saldo permanece aberto. Lei exige catálogo único de atos e distinção entre clique humano e efeito do sistema. app/docs/BACKLOG.md:3066,3070; app/docs/CORTES.md:1942-1943.
+- F1. Correção chama validação e ambas ganham frase. 226 ocorrências em 120 dias, medida de 24/12. Sonda por pergunta, autor e identidade do ato. app/chamados/services/acoes_disputa.py:524-533; app/core/atos_de_gestao.py:357-362.
+- F2. Veredito, encerramento, arquivo e perfil caem na classificação residual. Setor já tem regra. Cerca de 80 atos de «trabalhou» em 120 dias, em 24/12. Demais [nao medido], sonda por ação e autor humano. app/ponto/services/veredito_celula.py:723; app/core/atos_de_gestao.py:422,447-450.
+- F4. Rótulo vem do cadastro. [nao medido], conferir rótulos efetivamente apresentados. app/core/atos_de_gestao.py:128-137.
+- F5. Quinze frases antigas em 24/12. Nome depende do agendamento sobrevivente. Sonda dos objetos ausentes, sem presumir nomes. app/core/atos_de_gestao.py:460-461,483-501.
+- F6. Histórico filtra papel atual ou ligação registrada. [nao medido], contar contas com ato histórico excluídas desse filtro. app/core/atos_de_gestao.py:679-684.
+- F8. Histórico usa primeiro instante agrupado, última atividade usa máximo bruto. [nao medido], procurar atos atravessando minuto. app/core/atos_de_gestao.py:607-622,734-744.
+- N1. Uma linha em 120 dias, em 24/12. Comando agora grava antes/depois. Falha atual da trilha [nao verificado]. app/ponto/management/commands/curar_ausencia_sem_fim.py:50-66.
+- F1 e F2 cabem numa obra de uma volta, restrita ao catálogo de leitura. Cruzamento com as seis guardadas [nao verificado]. N1, se reaberto, cruza `app/ponto/services/ausencia.py:2033`. app/docs/CORTES.md:1948.
+
+**Ciclo C–Cel**
+
+Ainda há leitura sem trava das células na regeneração, embora dias com cobrança já tenham trava do colaborador. A obra ORDEM-CADASTRO-CELULA encerrou suas fatias 1 e 2 com zero de 17 travamentos, em 23/12. Este caso específico [nao medido]. Sonda mínima com duas transações concorrentes, conferindo DNA e origem final. Cruza `app/ponto/services/cartorio.py` e `app/ponto/services/cadastro_futuro.py`. Teto zero. CONGELA-O-20 mantém POS-20 até o estrutural terminar, salvo defeito provado em produção ou quebra de contrato/fio morto medida. Alterar dado de escala exige `!`. app/ponto/portas/celula.py:295-304,367,787; app/docs/BACKLOG.md:2241,2884; app/docs/CORTES.md:874.
+
+**PWA — quinze saldos**
+
+Mãe pousada no c58, em 30/12 às 17:03. Os quinze estão registrados sem construir e sem prazo. ESMERIL-NA-RUA-2912-0745 exige medida, contrato e palavra do Ronald. Teto novo [nao verificado]. Cruzamento de arquivos com guardadas [nao verificado]. **Autoriza reabrir o saldo com contrato medido, começando pela triagem sem câmera?** app/docs/BACKLOG.md:2836-2837; app/docs/CORTES.md:3793.
+Medida individual de todos os quinze [nao medido]. As sondas mínimas propostas seguem abaixo. L-030, L-071 e L-072, app/docs/LEIS.md:78,100-101.
+- 1: deduplicação por tipo e janela de cinco minutos. Sonda dois toques legítimos. app/api/views_core.py:533-549.
+- 2 e 13: hora fora da janela vira chegada. Sondas de repetição após 48h e relógio adiantado. app/api/hora_do_aparelho.py:141-153.
+- 3: atualização existe. Sonda abas com versões diferentes. app/static/pwa.js:11-44.
+- 4: fila sem identidade e sessão atual determina colaborador. Sonda duas contas. app/static/pwa.js:107-169; app/api/views_core.py:392-395.
+- 5 e 15: recusas preservadas com aviso para procurar DP. Sondas por motivo de cadastro e retorno de férias. app/static/pwa.js:178-184,220-235. Férias aguardam jurídico, app/docs/CORTES.md:4961.
+- 6: câmera indisponível esconde confirmação. Sonda sem rede e câmera negada. app/templates/ponto/triagem/apto.html:242-257.
+- 7: teste insuficiente da segunda casca. Sonda foto persistida nas duas. app/ponto/tests/test_fila_offline_recusa.py:113-120.
+- 8 e 9: reenvio por gatilho, aviso local. Sondas de rede estável após falha e retirada em outra aba. app/static/pwa.js:184-238,356-364.
+- 10: detalhe sem garantia de cache. Sonda abertura offline. app/static/sw.js:45-75.
+- 11: HTTP 500 no v2 mostra erro sem enfileirar. Sonda resposta 500. app/templates/ponto/bater_ponto_v2.html:393-404.
+- 12: recarga independe do envio. Sonda recarga durante POST. app/templates/ponto/bater_ponto_v2.html:369-375; app/static/pwa.js:40-44.
+- 14: aviso usa hora corrigida, envio usa crua. Sonda com diferença conhecida. app/static/pwa.js:109-116,163,216-221.
+
+**Fecho**
+
+| BACKLOG (app/docs/BACKLOG.md) | Item | Saída | Motivo | Arquivo:linha |
+|---|---|---|---|---|
+| 1029 E4CAL | Único | FECHAR | Diagnóstico já contado, sem falha de leitura medida | app/docs/BACKLOG.md:3435 |
+| 3047 ARQUIVO | Prévia | ESPERA PALAVRA | Peça mensal guardada | app/docs/CORTES.md:4305 |
+| 3034 ARQUIVO | Devolver | ESPERA PALAVRA | Depende do pouso mensal | app/docs/CORTES.md:4122 |
+| 3028 GPS | 1 | FECHAR | Envio literal não comprovado | app/chamados/services/fio.py:1308 |
+| 3028 GPS | 2 | FECHAR | Dano não medido, cruza gaveta guardada | app/docs/CORTES.md:5066 |
+| 3028 GPS | 3 | FECHAR | Duplicação sem divergência demonstrada | app/chamados/services/acoes_chamado.py:322 |
+| 3028 GPS | 4 | FECHAR | Caso homônimo não medido | app/templates/chamados/partials/_resolver_pessoa.html:78 |
+| 3028 GPS | 5 | LISTA AO DP | Três chamados sem batida | app/docs/CORTES.md:4306 |
+| 3070 ATOS | F1 | OBRA | Duplicação medida na lista | app/core/atos_de_gestao.py:357 |
+| 3070 ATOS | F2 | OBRA | Cliques humanos classificados incorretamente | app/core/atos_de_gestao.py:447 |
+| 3070 ATOS | F4 | FECHAR | Rótulo de cadastro corrigível na fonte | app/core/atos_de_gestao.py:128 |
+| 3070 ATOS | F5 | FECHAR | Nome histórico sem fonte demonstrada | app/core/atos_de_gestao.py:483 |
+| 3070 ATOS | F6 | FECHAR | Ocorrência não medida | app/core/atos_de_gestao.py:679 |
+| 3070 ATOS | F8 | FECHAR | Dano da diferença não medido | app/core/atos_de_gestao.py:607 |
+| 3070 ATOS | N1 | JA FAZ | Comando registra antes e depois | app/ponto/management/commands/curar_ausencia_sem_fim.py:60 |
+| 2884 CICLO | Único | FECHAR | Mantém POS-20, sem ocorrência comprovada | app/docs/CORTES.md:874 |
+| 2837 PWA | 1 | ESPERA PALAVRA | Deduplicação | app/api/views_core.py:533 |
+| 2837 PWA | 2 | ESPERA PALAVRA | Repetição tardia | app/api/hora_do_aparelho.py:141 |
+| 2837 PWA | 3 | ESPERA PALAVRA | Programa antigo | app/static/pwa.js:40 |
+| 2837 PWA | 4 | ESPERA PALAVRA | Identidade guardada | app/docs/BACKLOG.md:2836 |
+| 2837 PWA | 5 | ESPERA PALAVRA | Recusa já tem aviso | app/static/pwa.js:220 |
+| 2837 PWA | 6 | ESPERA PALAVRA | Prioridade, câmera bloqueia batida | app/templates/ponto/triagem/apto.html:254 |
+| 2837 PWA | 7 | ESPERA PALAVRA | Prova incompleta | app/ponto/tests/test_fila_offline_recusa.py:113 |
+| 2837 PWA | 8 | ESPERA PALAVRA | Reenvio depende de gatilho | app/static/pwa.js:356 |
+| 2837 PWA | 9 | ESPERA PALAVRA | Aviso entre abas | app/static/pwa.js:234 |
+| 2837 PWA | 10 | ESPERA PALAVRA | Detalhe offline | app/static/sw.js:45 |
+| 2837 PWA | 11 | ESPERA PALAVRA | Erro HTTP perde fila | app/templates/ponto/bater_ponto_v2.html:393 |
+| 2837 PWA | 12 | ESPERA PALAVRA | Recarga durante envio | app/templates/ponto/bater_ponto_v2.html:369 |
+| 2837 PWA | 13 | ESPERA PALAVRA | Hora futura vira chegada | app/api/hora_do_aparelho.py:141 |
+| 2837 PWA | 14 | ESPERA PALAVRA | Hora exibida diverge da enviada | app/static/pwa.js:216 |
+| 2837 PWA | 15 | ESPERA PALAVRA | DP e consulta jurídica | app/docs/CORTES.md:4961 |
+
+**Pedido do construtor — GESTAO-DE-CAMPO-ATOS**
+
+**CASO-DE-ORIGEM** — Um clique de correção aparece como dois atos. Um clique «trabalhou» aparece como efeito do sistema. app/docs/BACKLOG.md:3070.
+**ARQUIVOS** — `app/core/atos_de_gestao.py` e `app/core/tests/test_painel_campo.py:127`.
+**decisoes** — Classificar atos humanos pela trilha existente. Agrupar F1 somente com vínculo inequívoco entre correção e validação. Se esse vínculo faltar, entregar F2 e devolver F1 à fila. app/core/models.py:349-370.
+**RED (o teste e por que cai hoje)** — Correção seguida da própria validação mostra um ato; validação independente continua visível. «Trabalhou», encerramento, arquivo e perfil humanos ganham frase própria; efeitos reais continuam contados. Hoje as regras incluem ambas as frases de F1 e omitem os demais atos. app/core/atos_de_gestao.py:357-362,447.
+**leitores** — Histórico, gaveta, PDF e última atividade. app/core/views_painel_campo.py:81,174,182,197.
+**escritores** — Reutilizar trilha existente, sem escrita adicional. app/core/observ.py:94.
+**perguntas de lei (número)** — L-002, L-003, L-007. Catálogo único, medição na fonte e preservação da trilha. app/docs/LEIS.md:60-65.
+**PROIBIDO** — Fundir por proximidade de segundos apenas, alterar auditoria histórica, permissões, motor, escala, vínculo, competência exportada, migrations ou contratos dos juízes. CLAUDE.md:196-199; app/docs/CORTES.md:1948.
+**TETO** — Uma volta proposta, F1 e F2 somente. Conferir na abertura os arquivos das guardadas. Se houver colisão, aplicar CLAUDE.md:270-277.
+
+## 01/01 06:12 · sessao 6195f3350bc5 · ENTRADA-LOTE9-0101 · leitura · origem=Code
+
+RESUMO: achado | proximo: nenhuma | onde: app/docs/BACKLOG.md:883
+
+A cópia não contém `x_1_linhas.md`. Usei o anexo fornecido. O hash não pôde ser confirmado pela ausência dos metadados Git. [nao verificado]
+
+## 1. TIPOESCALA-ATO-POR-GET
+
+- **(0)** Vivo no código. A linha continua aberta, condicionada à medida. `app/docs/BACKLOG.md:883`
+- **(1)** Faz errado. As duas portas gravam sem exigir POST. A exclusão protege escalas com vínculos, histórico e filhas. `app/escala/views.py:165-179,567-594`
+- **(2)** [nao medido]. Sonda mínima: contar cópias e exclusões sem abertura anterior da tela, cruzando trilha e registros HTTP desde 27/12. Disponibilidade desses registros [nao verificado].
+- **(3)** Fechar a entrada independente até haver caso concreto. A própria linha indica a ESCOPO-POR-BASE como dona da eventual cura. `app/docs/BACKLOG.md:883`
+- **(4)** PILULA-UMA-MEDIDA alcança a tela Tipos de escala. Arquivo comum com a cópia guardada [nao verificado]. `app/docs/CORTES.md:4389`
+- **(5)** Teto proposto de uma volta se reaberta, somente nas portas e formulários. Alteração de dados de escala exige !. `app/docs/LEIS.md:67`
+- **(6)** O corte CONTAS-E-SETORES-2712-1925 preservou este saldo. A condição de abertura continua sendo a medida. `app/docs/CORTES.md:3017`
+
+## 2. FOLHA-EMPRESA-ESCONDIDA
+
+- **(0)** Vivo e duplicado no item 2 da FOLHA-GESTAO-SALDO. A etapa 2 encerrou em 27/12. `app/docs/BACKLOG.md:3102-3104`
+- **(1)** Faz errado. O seletor usa `empresas_visiveis`, mas a preferência e a escolha da empresa aceitam outra empresa existente. O Fechamento também recebe o identificador sem esse filtro. `app/folha/views_retrato.py:155-174; app/colaboradores/queries.py:78-86; app/ponto/views.py:1128-1141`
+- **(2)** [nao medido]. Sonda mínima: contar preferências e acessos referentes a empresas excluídas do seletor, com pessoas e competências atingidas.
+- **(3)** Fechar a entrada independente. O saldo existente exige caso concreto para abrir. `app/docs/BACKLOG.md:3103`
+- **(4)** Há dependência do juiz em `app/ponto/services/fechamento.py:511`, pelo Fechamento. Cruzamento com o diff guardado do motor novo [nao verificado].
+- **(5)** Uma volta proposta para eventual validação da seleção. Mão única pela área Folha. `CLAUDE.md:163-165`
+- **(6)** O prazo de espera pela etapa 2 já terminou. Continua valendo a condição de caso concreto. `app/docs/BACKLOG.md:3102-3104`
+
+## 3. CALENDARIO-NOME-REVELA
+
+- **(0)** Absorvido pela proteção da fatia 1 da ESCOPO-POR-BASE. `app/docs/CORTES.md:2973`
+- **(1)** Já faz certo para o supervisor de posto. `tem_acao` retira `editar_escalas` desse perfil. O cadastro curto exige esse direito antes de consultar nomes. `app/colaboradores/mixins.py:197-199,348-386; app/escala/views_wizard.py:168-181`
+- **(2)** Zero supervisores com a permissão, em 27/12, conforme anexo. `app/docs/BACKLOG.md:884`
+- **(3)** JA FAZ. Existe validação de nome único na própria porta de cadastro. `app/escala/folgas.py:813-819,926-943`
+- **(4)** Arquivo comum com obra guardada [nao verificado].
+- **(5)** Zero voltas. Mudar a unicidade do cadastro exigiria outro desenho e migration. `app/escala/models.py:1834`
+- **(6)** O corte ESCOPO-SO-VE-2712-1740 determina expressamente a recusa de toda edição desse supervisor. `app/docs/CORTES.md:2973`
+
+## 4. ESCOPO-POR-BASE-ISOLAMENTO-REGISTROS-LEGADOS
+
+- **(0)** Saldo registrado da fatia 3 dos arquivos. `app/docs/RELATO.md:29998-30000`
+- **(1)** A cópia examinada ainda apresenta a porta anterior, que autoriza a equipe por `is_staff`. O tratamento dos registros legados descrito no anexo pertence à fatia ainda aguardando a virada. `app/core/media_protegida.py:15-44; app/docs/CORTES.md:3793,3979`
+- **(2)** Em 29/12, um cliente, 422 caminhos antigos e zero caminhos citados por dois clientes. `app/docs/BACKLOG.md:3143`
+- **(3)** Fechar a entrada independente. Rever na entrada do segundo cliente, conforme o registro original. `app/docs/BACKLOG.md:3143`
+- **(4)** Arquivo comum com a ESCOPO-POR-BASE: `app/core/media_protegida.py:8`. Cruzamento com as seis obras guardadas solicitadas [nao verificado].
+- **(5)** Zero voltas agora. O teto da obra dona é de três fatias e três voltas. `app/docs/CORTES.md:3793`
+- **(6)** ESMERIL-NA-RUA-2912-0745 condiciona o pouso dos arquivos à virada das contas, autorizada pelo Ronald. O saldo específico espera o segundo cliente. `app/docs/CORTES.md:3793; app/docs/BACKLOG.md:3143`
+
+## 5. PUSH-DP-E-SUPERVISAO-SEM-DESTINO [nao verificado]
+
+- **(0)** Vivo e expressamente registrado sem construir. `app/docs/BACKLOG.md:3141`
+- **(1)** Faz errado. Os dois leitores de destinatários chamam `_enviar_push_usuario`, que retorna cedo quando falta ficha de colaborador. `app/chamados/push_utils.py:20-26,64-111`
+- **(2)** Em 29/12, 21 contas da Supervisão e 17 do DP sem ficha. Quantidade de avisos perdidos [nao medido]. `app/docs/CORTES.md:3866`
+- **(3)** Uniformes já possui aviso visual pela pílula do painel. Alcance equivalente para os demais avisos [nao verificado]. `app/colaboradores/services/uniformes.py:257-263`
+- **(4)** Cruzamento possível com o motor novo se a cura alterar `app/ponto/models.py:547` ou serviços de envio. Arquivo efetivamente comum ao diff guardado [nao verificado].
+- **(5)** Zero voltas agora. Uma entrega própria para contas de gestão pode exigir migration, sujeita a !. `app/ponto/models.py:547-556`
+- **(6)** UNIFORMES-PARTE-1-2912-2000 manda somente registrar. A emenda posterior libera push ao colaborador na fatia 2, exclusivamente. **ESPERA PALAVRA.** `app/docs/CORTES.md:3868,3873,4371`
+
+**Ronald, autoriza abrir a cura do push para as contas de gestão?** `app/docs/CORTES.md:3868`
+
+## 6. RESPOSTA-0700-TOQUE-NA-HORA
+
+- **(0)** Registrada para a próxima versão do aplicativo. `app/docs/BACKLOG.md:3046`
+- **(1)** O site exige interação com o relógio. A API atual recebe a resposta e encaminha ao escritor existente sem essa exigência. `app/chamados/views.py:1475-1492; app/api/views.py:2584-2633`
+- **(2)** Em 30/12, desde 01/09, 85 respostas recusadas de 34 pessoas, 29 respostas com sinal de aplicativo. Minutos por competência [nao medido]. `app/docs/BACKLOG.md:3046`
+- **(3)** A validação na origem cabe na próxima versão do aplicativo, conforme a decisão já tomada. `app/docs/CORTES.md:4177`
+- **(4)** Arquivo comum com obra guardada [nao verificado]. A porta atual usa o escritor de respostas existente. `app/api/views.py:2624-2626`
+- **(5)** Uma volta proposta na próxima versão. Código do aplicativo e necessidade de alteração da API [nao verificado].
+- **(6)** QUADRO-DAS-TELAS-3012-1506 libera o toque obrigatório na próxima versão, preservando a aceitação das respostas da versão atual. `app/docs/CORTES.md:4177`
+
+## Fecho
+
+| Linha do BACKLOG | Item | Saída | Motivo | Onde |
+|---|---|---|---|---|
+| TIPOESCALA-ATO-POR-GET | 1 | FECHAR | Falta medida de gravação indevida | BACKLOG.md:883 |
+| FOLHA-EMPRESA-ESCONDIDA | 1 | FECHAR | Saldo duplicado, sem caso concreto | BACKLOG.md:3103 |
+| CALENDARIO-NOME-REVELA | 1 | JA FAZ | Supervisor recortado tem edição recusada | mixins.py:360-361 |
+| ESCOPO-POR-BASE-ISOLAMENTO-REGISTROS-LEGADOS | 1 | FECHAR | Rever quando entrar segundo cliente | BACKLOG.md:3143 |
+| PUSH-DP-E-SUPERVISAO-SEM-DESTINO | 1 | ESPERA PALAVRA | Corte determina somente registro | CORTES.md:3868 | [nao verificado]
+| RESPOSTA-0700-TOQUE-NA-HORA | 1 | FATIA DE PRÓXIMA VERSÃO DO APP | Versão futura já determinada pelo Ronald | CORTES.md:4177 |
+
+**Nenhuma obra independente abre nesta entrada.** `CLAUDE.md:255-283`
 
 ## 01/01 06:09 · sessao e1197cb62f7a · - · - · origem=Ronald (tmux)
 
@@ -1204,87 +1388,4 @@ RESUMO: bloqueia 2 | fila 7 | proximo: guardar a fatia 10 com motivo no AVISO | 
 6. Hash e contagem independente, pois a cópia não possui metadados Git [nao verificado].
 7. Igualdade efetiva do dinheiro, fechamento, espelho, TXT e desempenho [nao verificado].
 
-## 01/01 04:00 · sessao 42b228490bca · - · - · origem=Ronald (tmux)
-
-**Botões:** preservar URLs e métodos em `app/templates/colaboradores/partials/painel_colaborador.html:147-177`, retorno em `app/templates/core/_drawer_generico.html:119-123` e confirmação em `app/templates/core/_dialogo.html:237-255`. Perfil exige `ver_cadastro`, Editar, Vincular e Reativar exigem `editar_cadastro` (`app/colaboradores/views.py:93-97,557-568,1503-1508,1706-1726`). Reativar preserva POST, CSRF, teste `esta_desligado`, proteção da conta e destino Editar.
-
-**Marcas:** quatro verdes podem reutilizar `badge-ok`, a senha coincide com `badge-warn`. As demais mantêm cores específicas. A cor de `badge-danger` diverge do vermelho atual, e a de `badge-warn` diverge das marcas A definir, Afastado e Pendente (`app/static/css/hasner-ponto.css:518-530`, `app/templates/colaboradores/partials/painel_colaborador.html:61-137`). Preservar `rotulo_escala` (`app/core/templatetags/hasner_filters.py:77-195`), cabeçalho comum e Mensagens.
-
-**Ícones:** aviso na linha 95 e vistos nas linhas 107, 117 e 127 usam `#icon-warning` e `#icon-check` (`app/templates/includes/icons.html:3-7,210-212`). Os símbolos existem nas duas cascas (`app/templates/base.html:93`, `app/templates/base_app.html:85`).
-
-**Achados anteriores à peça:** a view da ficha não fornece `colab_user` nem `push_sub` (`app/colaboradores/views.py:1232-1253`), embora o template os consuma. Editar, Vincular e Reativar aparecem mesmo para quem tem apenas `ver_cadastro`, com autorização aplicada pelo servidor. Registrar ambos separadamente e preservar o comportamento neste corte de aparência (`app/docs/CORTES.md:5034-5044`). Produção [nao verificado].
-
-**Leis:** aval integral registrado em `app/docs/CORTES.md:5016-5047`; modelo e alterações autorizadas em `app/docs/LEIS-UI.md:203-227`; duas cascas em `.claude/skills/front-ui/SKILL.md:14-17`; RED e rito proporcional em `CLAUDE.md:162-178`. A resposta anterior sobre Ausências em `app/docs/CORTES.md:4894` trata da volta pelo trabalho da gaveta. Aprovação ou nova devolução depois dessa entrega [nao verificado]. Aplicar a condição do aval em `app/docs/CORTES.md:5029`.
-
-Perguntas de lei: 0
-
-## 01/01 03:01 · sessao 9049be0b6ab9 · HAIKU-OPERADOR-FAZ · verificador · origem=Code
-
-RESUMO: bloqueia 8 | fila 1 | proximo: corrigir e plantar os oito defeitos | onde: app/core/intake_operador.py:147
-
-**1. Nome direto**
-
-- Inteiro, sem acento, resolve. Cortado ou parecido, quando o trecho está completo, pergunta. Com José e Josefa ativos, `troca a escala do jose` favorece José pela correspondência inteira. `app/core/intake_operador.py:150-154,261`.
-- **B1:** `troca joao silv pra 5x2 hoje`, com o modelo entregando apenas `joao`, pode gerar prévia de João. A palavra cortada fica fora da conferência. `app/core/intake_operador.py:143-154`.
-- **B2:** dois José Silva ativos, um no posto Silva e outro no posto Central. `troca jose silva pra 5x2 hoje` pode escolher o primeiro pelo posto, embora ninguém tenha dito o posto. `app/core/intake_operador.py:124,259-261`.
-- Rosa, Domingos, Vitória e Augusto passam pela correspondência inteira. Abril tem o defeito B5 abaixo. Existência desses nomes em produção [nao verificado]. `app/core/busca.py:63,app/core/intake_operador.py:150,303`.
-
-**2. Outro nome na frase**
-
-- **B3:** `joana amanha` pergunta de quem. `zuleica amanha`, quando o nome inexiste e o modelo não o aponta, conserva Ana. A diferença permite inferir a existência de Joana. O item (6) aceita conservar Ana no segundo caso, mas o item (2b) veda revelar existência. Falta resolver essa contradição. `app/core/intake_operador.py:262-276,app/docs/CORTES.md:4729,4734`.
-
-**3. Continuando com**
-
-- O prefixo depende de conservar a pessoa anterior sem resolver outra pela frase. As quatro continuações têm expectativa correta nos testes. Dependem também das palavras restantes no cadastro inteiro. `app/core/intake_operador.py:263-264,307,app/core/views_ia.py:542,app/core/tests/test_ia_operador.py:328-354`.
-
-**4. Resposta à pergunta**
-
-- Nome inteiro ou CPF pode fechar a prévia. `sim` repete a pergunta de pessoa, sem gravar. Outro assunto conserva a ação e `cancela` permite sair. `app/core/intake_operador.py:133-154,345-348,app/core/views_ia.py:993-1010,app/core/tests/test_ia_operador.py:384-411`.
-
-**5. Dia**
-
-- Em 29/12, `dia 30 do mes que vem` dá 30/01/2027. Em 31/01, pede a data novamente, pois fevereiro não tem dia 30. Dia 31 em mês incompatível também pergunta. `app/core/intake_operador.py:58-75,91-101`.
-- `amanha e sexta` e `segunda passada` perguntam na troca. `sexta` numa sexta dá o próprio dia. Dia 5 em 29/12 dá 05/01 para troca. `De hoje ate sexta`, em 29/12, dá quatro dias para férias e ausência. `app/core/intake_operador.py:40-42,66-111,237`.
-- A guarda dos meses recusa o salto sobre mês incompatível. Não encontrei recusa indevida nos exemplos pedidos. `app/core/intake_operador.py:91-94`.
-- **B4:** `troca joao da silva pra 5x2 dia 5 e 7`, com trecho `dia 5`, pode produzir prévia em 05/01. O número 7 restante escapa da conferência. `app/core/intake_operador.py:240-242,303-306`.
-
-**6. Data inválida guardada**
-
-- **B5:** após `troca pra 5x2 hoje`, responder `Abril` à pergunta de pessoa apaga a data boa, porque Abril é confundido com mês. `app/core/intake_operador.py:303-306`.
-- **B6:** após `amanha e sexta` ser recusado, responder `sexta` fecha pelo operador. Se a IA cair, o caminho antigo preenche a data, mas conserva `datas_invalidas` e volta a perguntar indefinidamente. `app/core/intake_operador.py:278-306,app/core/views_ia.py:392-430,517-526`.
-
-**7. Horário**
-
-- `7h as 19h` e `19h as 07h` conferem a ordem, inclusive atravessando meia-noite. `Das sete as sete` admite as duas orientações e pergunta se ambas estiverem entre as candidatas. Um horário isolado pode bater com qualquer extremidade. `app/core/intake_operador.py:156-169`.
-- **B7:** `das 19 as 7`, com o modelo entregando o trecho invertido `das 7 as 19`, pode aceitar 07:00–19:00. A primeira faixa examinada vem do trecho do modelo. Ademais, `das 7 as 19` aceita minutos diferentes de zero. `app/core/intake_operador.py:160-169,323-326`.
-- **B8:** depois de consultar uma única 5x2, `troca joao da silva pra escala inexistente hoje` pode reutilizá-la se o modelo devolver sua referência com trecho `inexistente`. A conferência aceita um termo sem correspondência com a escala. `app/core/intake_operador.py:166-169,208-209,244,282-283`.
-- A prévia mostra o horário do cadastro. Com variação por dia, conserva o rótulo anterior. `app/colaboradores/services/troca_pelo_chat.py:64-67,app/escala/models.py:395-413`.
-
-**8. Prévia e gravação**
-
-- O texto `para` é consumido pela prévia da troca. Nenhum consumidor de comparação de prévias ou tela externa foi encontrado. O sim usa os campos guardados e chama novamente o juiz e o escritor. `app/core/views_ia.py:1071-1086,1135-1136,app/colaboradores/services/troca_pelo_chat.py:69-83`.
-
-**9. Consultas**
-
-- Uma consulta adicional ao cadastro inteiro quando há pessoa em curso, sobra e nenhuma exceção. Zero na resposta simples `amanha`, CPF ou nome resolvido com duas palavras. A prévia de escala personalizada pode acrescentar uma consulta aos blocos do ciclo. `app/core/intake_operador.py:262-264,app/escala/models.py:574`.
-
-**10. Junção**
-
-- Proposta única, botões identificados, consumo sob trava e recorte de visibilidade estão presentes. A ausência exige ativo ou afastado na prévia e na escrita. `app/core/views_ia.py:167-185,248-270,974-988,app/ponto/services/checar_ausencia.py:14-25,47-55`.
-- O recuo para a lista antiga existe, com o bloqueio B6. Igualdade com os commits efetivamente em produção [nao verificado]. [nao verificado]
-
-**11. Testes** [nao verificado]
-
-- `jaoo da silva` agora pergunta pelo item (2a). `da maria amanha` agora pergunta pelo item (2b). As duas mudanças decorrem do aval. `app/core/tests/test_ia_operador.py:281,325,app/docs/CORTES.md:4728-4729`.
-- As verificações de prévia e falta examinam a proposta guardada. Nenhuma delas é incondicionalmente verdadeira. `app/core/tests/test_ia_operador.py:70-75`.
-- Os 17 defeitos plantados tiveram teste que os pegou, segundo o placar entregue. Execução independente [nao verificado]. `x_6_placar.txt:6-25`. [nao verificado]
-
-**12. Teto e proibido**
-
-- Contagem do x_1 fornecido: **70 linhas de produto, 127 de teste**, mais as duas linhas da junção em separado. Dentro do teto. `x_1_regras.patch:1,app/core/views_ia.py:1024-1026`. [nao verificado]
-- Sem novo ato, lista nova para decidir pessoa, mudança do modelo, escritor ou portão. O juiz da troca continua sendo `julgar_vinculo`. `app/core/intake_operador.py:16,226-233,app/colaboradores/services/troca_pelo_chat.py:60-83`.
-- Nenhuma alteração adicional em `mensageria/`, `ponto/`, `folha/` ou migration no x_1. O import novo fica no topo. `x_1_regras.patch:1,app/core/intake_operador.py:10`. Abertura de material reservado [nao verificado].
-
-**Fila 1:** nome inexistente não apontado pelo modelo conserva a pessoa anterior, com o prefixo previsto no item (6). `app/docs/CORTES.md:4734`.
-
-_2777 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2779 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

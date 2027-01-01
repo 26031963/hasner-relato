@@ -32667,3 +32667,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:05 c71 no ar e registrado; quatro obras esperam a palavra do Ronald (gaveta da ausência, guarda dos juízes, motor novo, conversa); a suíte das bibliotecas segue sozinha na VM, e nenhum comboio está na fila
 - 06:06 PUXADA ENTRADA-LOTE9-0101 -> vaga 1: portas que gravam por link, empresa escondida, nome do calendário, arquivo antigo, push sem destino, resposta das 07:00
 - 06:06 PUXADA ENTRADA-LOTE10-0101 -> vaga 2: leitura do calendário que escreve, arquivo do mês, sobras da gaveta do GPS, atos do painel, célula do modelo, fila de batida recusada
+- 06:12 colhido ENTRADA-LOTE9-0101 r.rc (06:12 rc=0): 4 fecham, 1 é da próxima versão do aplicativo, 1 espera a palavra do Ronald (push do DP e da Supervisão); nenhuma obra abre
+- 06:14 colhido ENTRADA-LOTE10-0101 r.rc (06:13 rc=0): abre só a lista de atos da Gestão de campo (F1 e F2); três linhas esperam a palavra do Ronald; o resto fecha sem caso
+- 06:14 DESPACHO GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO: dossiê e medida em produção -> Codex sonda | construtor -> Codex, na vaga livre
