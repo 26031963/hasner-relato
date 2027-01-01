@@ -327,8 +327,8 @@ lista — ela e o que esta EM PE._
 | **O319** | SMOKE DAS RESPOSTAS NOVAS E SEPARADO | espera corte |
 | **O320** | 15:59 01/01 ENTRADA-DE-OBRA | espera corte |
 | **O322** | 15:59 01/01 ENTRADA-DE-OBRA | espera corte |
-| **O323** | O PARAMETRO QUE MUDA DINHEIRO E NAO TINHA TELA | espera `!` |
+| **O323** | 16:16 01/01 triagem (logs/ENTRADA-LOTE43-0101/r.md) | espera `!` |
 | **O324** | O PLACAR DO EVAL CONTA FALHA DO PROPRIO JUIZ COMO DEFEITO DO MEDIDO. | FILA 2 -- INSTRUMENTO, pousa separado (L |
-| **O325** | A COMPETENCIA 09 TEM 601 DE 607 FECHAMENTOS VENCIDOS E NINGUEM OS RE-DERIVA. | espera corte |
+| **O325** | 16:16 01/01 triagem (logs/ENTRADA-LOTE43-0101/r.md) | espera corte |
 | **O326** | `PerguntaDisputa` NASCE SEM CARIMBO, ENTAO TODO CENSO DELA E PISO. | FILA 2 -- INSTRUMENTO, pousa separado (L |
-| **O327** | O ORACULO DA 10 NAO JULGA 107 DE 608 E ESSA FALHA NAO TEM DONO. | espera aval |
+| **O327** | 16:16 01/01 triagem (logs/ENTRADA-LOTE43-0101/r.md) | espera aval |

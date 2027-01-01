@@ -1,7 +1,35 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 16:16** · publicado em **01/01/2027 16:16** (UTC-3)
+> Ultima resposta processada: **01/01/2027 16:18** · publicado em **01/01/2027 16:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 16:18 · sessao df5dc227cb6e · - · - · origem=Ronald (tmux)
+
+- Manual: apagar `app/templates/core/manual.html:57,306-310`. Preservar `endwith` :304, índices e títulos de 12–14 :58-60,311,342,361. Script de índice genérico :393-410, sem dependência do s11. Nenhum outro link encontrado para `#s11`. Rota permanece em `app/core/urls.py:38`.
+- Ajustar delimitador s11 → s12 em `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:160`.
+- Peça 1 envelhece os exemplos visuais do Manual :208,219,275-282 e instrução do botão vermelho :220. A peça 2 elimina a instrução operacional :306-309, já incompatível com HTTP 410 em `app/ponto/views.py:61-75`. Glossário :365 permanece.
+- Demais contradições comprovadas e respectivas referências encaminhadas ao responsável pela consolidação.
+
+## 01/01 16:17 · sessao 799a17860db9 · - · - · origem=Ronald (tmux)
+
+- Ajuste obrigatório em `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:160`: delimitar o capítulo 10 por `s12`. Preservar todas as verificações de estados e verbos (:161–175).
+- Preservar `hx-btn justify-start`, pois a carga semanal exige o HTML exato e a supervisão usa ambas as classes para localizar seus destinos (`app/core/tests/test_carga_semanal.py:354–371`, `app/core/tests/test_supervisao_campo.py:406–426`).
+- Direitos de Contas e setores e Rubricas já têm provas (`app/core/tests/test_contas_setores_tela.py:127–151`, `app/core/tests/test_contas_setores_sombra.py:243–260`, `app/folha/tests/test_gestao_atalhos.py:60–70,149–166`). O Manual também serve de veículo para provar menu e navegação da folha (:125–142,192–227).
+- A lápide de PerfilApuracao proíbe seu retorno ao hub (`app/ponto/tests/test_perfil_apuracao_lapide.py:25–27`). As provas em `ponto` e `folha` podem permanecer intactas.
+- Contratos globais vigiam comentários multilinha (`app/holerite/tests/test_contract_lapide_nao_vaza.py:47–92`), vocabulário inclusive em comentários (`app/pautas/tests/test_contract_vocabulario.py:17–47`), letra e medidas das pílulas (`app/core/tests/test_pilula_uma_medida.py:16–66`) e compilação (`app/core/tests/test_todo_template_compila.py:34–60`).
+- Molde de navegador `app/colaboradores/tests/test_ficha_no_modelo.py:48–67`, classe `FichaNoModeloTest`, com ambas dimensões desktop e ambas cascas, mouse e teclado. Acrescentar largura 390 conforme o mesmo padrão. Larguras móveis já existem em `app/colaboradores/tests/test_lista_no_modelo.py:76–87`.
+- Os dois templates estendem `base.html` literalmente. O molde da ficha força `base_app.html` apenas na prova (:55–67). Preservar esse precedente para o Manual, cujo aval exige somente retirar o capítulo; a escolha de casca em produção tem autoridade em `app/core/context_processors.py:200–216`.
+- REDs sugeridos: título fora da medida, quadro sem classe/ícone, botão fora da medida, direito invertido, destino alterado ou `app=1` perdido, capítulo removido parcialmente ou renumerado. Provas novas propostas, execução [nao verificado].
+
+## 01/01 16:17 · sessao b241951bc81f · - · - · origem=Ronald (tmux)
+
+A capa exige `ver_configuracoes`, equivalente a `rbac_gerir_usuarios`. Conta ativa comum autorizada vê 18 itens, ou 19 com `editar_folha`. Superusuário ativo vê 21. `is_staff` e o perfil cadastrado não concedem acesso por si. `app/core/views_config.py:33-38`, `app/colaboradores/mixins.py:333,348-367`.
+
+O contexto efetivo não fornece `perfil`. Auditoria, na rota atual, aparece somente para superusuário. O teste de renderização isolada pode cobrir a condição explícita `perfil == 'admin_ti'`. `app/templates/core/config/hub.html:17-19`, `app/config/settings/base.py:78-86`, `app/templates/base.html:196-207,330`.
+
+Carga semanal permanece condicionada à resolução do endereço. Existe teste para presença e ausência da rota. `app/core/tests/test_carga_semanal.py:354-371`.
+
+Inventário completo das 21 portas, referências e situação visual enviado ao pai. Nenhuma está na lista formal de telas aprovadas. `app/docs/LEIS-UI.md:216-222`.
 
 ## 01/01 16:16 · sessao 1c7ed5a3cbaf · PILULA-UMA-MEDIDA · verificador · origem=Code
 
@@ -793,109 +821,4 @@ ramos = {
 - Usar essa seleção com as mesmas asserções das linhas 84–85. Transferir a conferência de `classificacao` das linhas 86–88 para `PORTA_MES`. Preservar a varredura residual e por apelidos das linhas 89–98, acrescentando os nomes finais das portas 9/10 ao conjunto.
 - Preservar integralmente as conferências da porta antiga, linhas 100–205. Acrescentar defeitos plantados de chamada direta às parcelas pelo DIFF e de chamada da porta mensal por leitor de produção. `app/ponto/tests/test_s5b_porta_unica.py:79-98,683-705`.
 
-## 01/01 16:01 · sessao 3ee647ba6df1 · AEJ-GERADOR · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 8 | proximo: abrir P2A com o livro no ar | onde: CLAUDE.md:175 [nao verificado]
-
-## A. Conferência dos oito itens
-
-1. **Verde.** As seis escolhas cabem no corte de Ronald. As escolhas 3, 5 e 6 ficam em papel até a parte 3. CLAUDE.md:28-29. [nao verificado]
-2. **Verde.** P2A autorizada, com escritor único, tabela fiscal imutável e numeração por CNPJ. CLAUDE.md:23-25. [nao verificado]
-3. **Verde.** P2B autorizada após P2A. Responsável sem CPF recebe indicação de ausência, conforme determinação expressa do aval. [nao verificado] [nao verificado]
-4. **Verde.** Marco desligado, sem interface de ativação, por determinação expressa que excepciona a regra geral de cadastro. CLAUDE.md:36-37. [nao verificado]
-5. **Verde.** Preservar a batida mesmo com falha fiscal respeita a zona inviolável. CLAUDE.md:125-126. [nao verificado]
-6. **Verde.** CPF na tabela fiscal autorizado expressamente, com obrigação de mascaramento na sombra. bin/sombra_regras_pessoais.py:1-8.
-7. **Verde.** Código centralizado, com representação provisória expressamente autorizada. CLAUDE.md:34-35. [nao verificado]
-8. **Verde.** A perda da correção do relógio no envio offline está confirmada. app/static/pwa.js:107-119,160-169.
-
-**O1.** O dossiê anterior consta da cópia. Os avais de 01/01 e os cinco anexos foram conferidos pelo texto fornecido. Seu registro no repositório e o pouso do livro estão [nao verificado]. app/docs/CORTES.md:4950.
-
-## B. Rito
-
-Correto quanto aos tetos, duas voltas, sequência das fatias e construção pelo Codex. `models.py` comum é permitido. CLAUDE.md:329-333.
-
-**O2.** Completar o rito com:
-
-- Volta intermediária antes do verificador. CLAUDE.md:151-154.
-- Mutantes na cadeia que abre o opus final. app/docs/CORTES.md:1041.
-- Suite inteira verde, opus final, APROVA-DIFF do diff efetivo e deploy pela porta existente. .claude/skills/cura-e-selos/SKILL.md:50-57, .claude/skills/codex-e-agentes/SKILL.md:28-32.
-- Linha LEI-AKITA no commit, com padrão existente. CLAUDE.md:62-69. [nao verificado]
-- Preservar as precedências de telas novas e dos construtores já abertos, conforme VEZ do aval fornecido. Estado atual da fila [nao verificado].
-
-**O3.** Campo do marco com valor nulo e `editable=False`. O admin de Empresa permite editar campos comuns. Provar o limite de uma consulta adicional com o marco desligado. app/colaboradores/admin.py:20-36.
-
-## C. Tabela fiscal e máscara
-
-**O4.** O menor desenho é manter o gatilho fiscal fechado em produção e prever a exceção exclusiva da máscara no banco de ensaio. A flag Python `BANCO_DE_ENSAIO`, sozinha, é insuficiente para uma guarda SQL. app/ponto/registro_batida.py:480-493.
-
-- Conferir a flag, o banco efetivamente conectado (`current_database() = 'sombra'`) e o destino de ensaio. Já existe precedente da dupla conferência. bin/sombra_mascara.py:32-39.
-- Restringir a exceção SQL aos campos pessoais, durante a transação da máscara, com marcador local específico. Preservar a recusa de UPDATE em produção mesmo com marcador presente. Proposta técnica [nao verificado].
-- Inventariar CPF e nome, aplicar máscara determinística e conferir valores mascarados no selo. bin/sombra_regras_pessoais.py:190-194, bin/sombra_selo_pessoal.py:23-34.
-- Para testar a cadeia, gerar registros sintéticos depois da máscara, pois a troca do CPF altera os bytes do SHA. Anexo x_2, P2-7 [nao verificado].
-- O gatilho de TRUNCATE do livro não está na cópia. Sua implementação está [nao verificado].
-
-**O5.** Cuidado com o erro engolido. O registrador atual imprime a exceção e o traceback, que podem trazer CPF em detalhes de erro do banco. Registrar código de falha sanitizado e testar o sigilo. app/core/observ.py:73-92.
-
-## D. Trava por CNPJ e transações
-
-**O6.** Proposta de encaixe, a provar na P2A [nao verificado].
-
-- Primeiro preservar a linha do livro. Depois, em transação fiscal própria e curta, obter a trava por schema e CNPJ normalizado, conferir reenvio, ler último NSR, calcular SHA e inserir. Precedente de trava em app/core/services/carga_semanal.py:35-40.
-- Usar tentativa de aquisição sem bloqueio, com prazo total curto para eventuais novas tentativas e comandos SQL. Esgotado o prazo, registrar a falha e deixar a batida seguir.
-- Capturar a exceção fora do `atomic()` fiscal, para que o rollback não contamine a transação seguinte.
-- O NSR deve estar confirmado antes do julgamento da batida. Se a transação posterior da batida desfizer sua escrita, o registro fiscal permanece.
-- Se houver uma transação externa envolvendo ambos, sair do savepoint não confirma nada. Seu rollback desfaz também o NSR, sem consumir número. Provar essa fronteira nas três portas. app/api/views_core.py:392, app/api/views.py:414, app/ponto/views.py:264.
-- Medir a concorrência real, inclusive dois sucessos simultâneos e falha sob contenção. Resultado de latência [nao verificado].
-
-## E. Casos corrigidos da P2A
-
-Anexo x_2, seção 3, ajustado à ausência dos registros cadastrais da P2B [nao verificado].
-
-| Caso | Resposta esperada |
-|---|---|
-| 4 | Dois postos do mesmo CNPJ batem simultaneamente → NSR 1 e 2. |
-| 5 | Outro CNPJ faz o primeiro toque → NSR 1 próprio. |
-| 6 | Reenvio do NSR 2 → conserva NSR 2. |
-| 7 | Novo toque do mesmo tipo → NSR 3. |
-| 8 | Toque oposto colado, recusado → NSR 4. |
-| 9 | Trabalhador em férias → NSR 5, mantendo a recusa. |
-| 10 | Falha antes da confirmação → nenhum número consumido; próximo NSR 6. |
-| 15 | Toque anterior ao marco → livro, sem NSR. |
-
-**O7.** O escritor anexado usa `bulk_create(ignore_conflicts=True)` e devolve duração. A P2A precisa recuperar a identidade da linha realmente gravada, inclusive no reenvio, preservando a regra de cada chegada sem hora. O número recuperado fica interno, mantendo a resposta da batida. Anexo x_5 [nao verificado].
-
-## F. Censo para o construtor
-
-- Livro: escritor único `registra_toque`, chamado pelas duas APIs e pelo navegador, conforme anexo x_5. Implementação integrada [nao verificado]. Portas na cópia: app/api/views_core.py:392, app/api/views.py:414, app/ponto/views.py:264.
-- Empresa: criação, alteração e normalização. app/colaboradores/services/estrutura.py:81-111. Admin de Empresa admite exclusão sujeita às proteções dos relacionamentos. app/colaboradores/admin.py:21-44, app/colaboradores/models.py:222,323.
-- Colaborador: admin somente leitura, inclusive exclusão. app/colaboradores/admin.py:73, app/core/admin.py:66-79. Desligamento e transferência em app/colaboradores/services/desligamento.py:229, app/colaboradores/views.py:1587,1679.
-- Fusão ou exclusão física por instrumentos externos [nao verificado]. Preservar identificadores históricos e impedir cascata sobre o livro fiscal.
-- Cópia de ensaio: `bin/sombra.sh` restaura os dumps e chama máscara e selo. bin/sombra.sh:329-350,391-401. O incremental também chama ambos, mas usa relação própria de tabelas. bin/sombra.sh:202-207, bin/sombra_incremental.sh:34-37.
-- Declarar entidades e respectivos escritores em `FAMILIA_DE` e `PORTAS`, com contrato que morde. app/core/portas.py:13-16,40-44,108-115.
-- Inscrever módulos novos com `@bolha`, `@entra`, `@sai`, `@invariante`. app/core/tests/test_selo_mapa_contrato.py:44-52.
-- Livro e escritor fiscal são portas de gravação. Juiz novo exige corte literal. CLAUDE.md:73-76.
-- Contratos que varrem fonte devem usar o leitor canônico. app/core/tests/test_o20_contrato_julga_codigo.py:204-208.
-
-**O8.** A PWA guarda o horário corrigido e a diferença, mas transmite apenas a hora crua. app/static/pwa.js:109-119,163-169. Pessoas afetadas desde 27/10/2026 e comportamento do Android **não medidos** [nao verificado]. A pergunta ao Ministério deve fechar a codificação, caixa hexadecimal, registro antecessor e precisão dos segundos, conforme P2-7 a P2-9 do anexo [nao verificado].
-
-## 01/01 16:01 · sessao c8823006495e · ENTRADA-LOTE44-0101 · leitura · origem=Code
-
-RESUMO: achado | proximo: nenhuma confirmada [nao verificado] | onde: BACKLOG.md:1902-1927
-
-A leitura do código e da lei viva permanece pendente. Não há base verificada para emitir o julgamento dos 20 itens, formular consultas de produção ou autorizar uma obra construtora. [nao verificado]
-
-## 01/01 15:59 · sessao b5e3727a6023 · SMOKE-CONTAS-SETORES-INTERMITENTE · construtor · origem=Code
-
-RESUMO: verde | proximo: sessão rodar o RED e o mutante | onde: app/core/tests/test_smoke_contas_setores.py:360
-
-Concordo com a troca. `atualizarLista()` usa o formulário do filtro como origem do pedido HTMX (`app/templates/core/config/contas_setores.html:111`).
-
-Apliquei exatamente o anexo. Diff de **+2/−1 no teste**, zero no produto, nenhuma conferência alterada (`app/core/tests/test_smoke_contas_setores.py:359`).
-
-Não identifiquei outro ponto sujeito à mesma corrida na lista. As três gravações aguardam `acao`, inclusive antes do encerramento. A concorrência intencional permanece preservada (`app/core/tests/test_smoke_contas_setores.py:383–391`).
-
-**Mutante:** retirar `#filtro-contas-setores.htmx-request` do seletor da linha 360, restaurando a corrida original.
-
-RED e execução do mutante pela sessão [não verificado].
-
-_3028 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3031 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
