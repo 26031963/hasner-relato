@@ -1,7 +1,13 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 19:33** · publicado em **01/01/2027 19:33** (UTC-3)
+> Ultima resposta processada: **01/01/2027 20:20** · publicado em **01/01/2027 20:20** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 20:20 · sessao 6fb9ff866aa3 · QUARENTENA-VENCIDA · construtor · origem=Code
+
+RESUMO: achado | proximo: conferir os arquivos e aplicar a troca | onde: app/colaboradores/views.py:566
+
+A alteração ainda não foi aplicada. A conferência na cópia está [nao verificado]. [nao verificado]
 
 ## 01/01 19:33 · sessao 2da5c63c7c6a · - · - · origem=Ronald (tmux)
 
@@ -627,12 +633,4 @@ Consultas usam `D=DecisaoPergunta`, `P=PerguntaDisputa.objects...`, `ps` da comp
 
 Nenhum destes itens abre obra independente. Corte geral app/docs/CORTES.md:1094 e CLAUDE.md:255-283.
 
-## 01/01 19:07 · sessao 2520cc3f4576 · - · - · origem=Ronald (tmux)
-
-- **2482 CRON-15-SOMBRA-CABE — FECHAR.** Pousada pela dona CRON-NAO-CABE-SOMBRA-87-MIN em 12/12, 17:53. A cópia agenda 00:13, com vizinho 04:25 e duração versionada de 11.986 s. Recorrência pertence à CRON-NAO-CABE-SOMBRA-155-MIN, com duas voltas autorizadas em 30/12. `app/docs/BACKLOG.md:890,894,2481`, `app/config/crons.py:230-249,292-312`, `app/config/crons_duracao.json:91,127`, `app/docs/CORTES.md:4069-4070`. Produção atual [nao verificado].
-- **2483 RETRATO-CAI-NO-LINK — JA FAZ.** O código grava o endereço simbólico e resolve a URL na apresentação. O teste existente cobre a lavra no core. O registro de 12/12 confirma oito retratos gravados e nove carimbos da corrente. `app/chamados/services/tarefa_do_dia.py:928,942-962,1198-1226`, `app/folha/tests/test_retrato_destinos_no_core.py:66-92`, `app/docs/RELATO.md:11623`. Produção atual [nao verificado].
-- **2485 CRON-15-PRAZO-1412 — FECHAR.** Prazo pousado em 12/12, 14:07, com vencimento em 14/12, 23:59. A marca foi removida da cópia, e o render voltou a recusar agendas incompatíveis. `app/docs/BACKLOG.md:2484,891`, `app/config/crons.py:257-263,302-312`.
-
-A sonda dos crons usa `nome`, `ini`, `dur`, `exit` do placar, campos definidos em `bin/cron_run.sh:3-15`. O modelo de pauta guarda alertas por cron, sem atribuição a colaborador (`app/core/services/crons_quebrados.py:49-81`, `app/pautas/models.py:75-107`). A sonda do retrato pode contar pessoas e dias expostos à condição antiga por `RetratoFolha.linhas`, usando `tarefas_retencao[].enderecos[].rota` iniciado por `chamados:`. A foto é única por empresa e competência, portanto não recupera o incidente histórico (`app/folha/models.py:448-472`, `app/folha/tests/test_retrato_destinos_no_core.py:91-94`).
-
-_3128 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3129 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
