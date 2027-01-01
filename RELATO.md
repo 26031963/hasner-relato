@@ -32566,3 +32566,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:27 DESPACHO HAIKU-OPERADOR-FAZ: prova da peça com as regras -> pistas; leitura -> Codex verificador (verif_r1)
 - 02:34 colhido O280 construtor_f8h/r.rc (02:32 rc=0): os dois acertos da fatia 8 em 269 e 258; commit 1462d97ca6, prova r_f8h com trinta e um defeitos
 - 02:34 DESPACHO O280: prova da fatia 8 -> pistas; leitura -> Codex verificador (verif_f8h); depois leitura de outro opus, porque passou de três voltas
+- 02:39 colhido PILULA-UMA-MEDIDA construtor_gaveta8/r.rc (02:37 rc=0): a gaveta fechada sai do teclado por uma regra só, em 8 e 45; commit 8a9cd044ab, prova r_gaveta8 com vinte e quatro defeitos e todo teste que usa a moldura
+- 02:39 colhido O280 r_f10c/r.rc (02:33 rc=0): cinco grupos do código certo verdes e os vinte e dois defeitos pegos
+- 02:40 colhido O280 verif_f10c/r.rc (02:39 rc=0): quatro dos sete pontos da fatia 10 fechados, três seguram
+- 02:40 DESPACHO O280: laço da fatia 10 antes da terceira e última volta -> Codex leitura (laco_f10b)
