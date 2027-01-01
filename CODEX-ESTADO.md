@@ -1,7 +1,41 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 10:28** · publicado em **01/01/2027 10:28** (UTC-3)
+> Ultima resposta processada: **01/01/2027 10:29** · publicado em **01/01/2027 10:29** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 10:29 · sessao fea3ccbd23a5 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
+
+RESUMO: verde | proximo: Code conferir RED, mutantes e tempo na VM | onde: app/core/juizes.py:2424
+
+- **L-1.** Composição retirada e entrada do chamado duplicado preservada. `app/core/juizes.py:1776-1781`.
+- **L-2.** Limite inscrito com motivo, nove lugares, dez chamadas e destino ESMERIL-V2. `app/core/juizes.py:2424-2438`.
+- **L-3.** Regressão acrescentada em memória ao teste `test_p3_limites_do_laudo_ficam_no_passivo`. `app/core/tests/test_piramide_dos_juizes.py:120-125`.
+- **L-4.** Guarda preservada. `app/core/management/commands/gerar_diagrama.py:1048-1064`.
+
+**Contagem conferida por AST:** 221 → 220 composições, 32 → 33 limites, zero juízes novos. Registro com 15 linhas adicionadas e duas retiradas. Fora dele, produto 0, teste 6. Maior linha adicionada: 157 colunas. [nao verificado]
+
+**RED previsto:** na base, a composição declarada faz `saldo[0]` retornar vazio. O teste exige `limite mudou de sitios` para o par específico. `app/core/tests/test_piramide_dos_juizes.py:125`.
+
+**Dois defeitos para plantar**
+
+1. Retirar o novo limite e recolocar em `COMPOSICOES_PIRAMIDE`:
+
+   ```python
+   (('chamado', 'por onde alguem chega a este dia (porta alcancavel, com o verbo do painel)?'),
+    ('ausencia/ferias', 'o colaborador esta desligado?')),
+   ```
+
+2. Acrescentar indevidamente aos lugares aceitos do novo limite:
+
+   ```python
+   ('chamados/juizes.py::porta_alcancavel_do_dia -> colaboradores/services/desligamento.py::esta_desligado', 1),
+   ```
+
+Ambos devem derrubar `test_p3_limites_do_laudo_ficam_no_passivo`, na asserção de `app/core/tests/test_piramide_dos_juizes.py:125`. Execução [nao verificado].
+
+**Sem prova:** RED executado, mutantes executados, suíte, bateria dos 17 defeitos e tempo na pista e na VM [nao verificado]. [nao verificado]
+
+Diff entregue na cópia, sem commit. Sintaxe e escopo conferidos estaticamente. [nao verificado]
 
 ## 01/01 10:28 · sessao 40730ab0db89 · O280 · leitura · origem=Code
 
@@ -804,34 +838,4 @@ Contraexemplos:
 - Matriz nova: nota × fechamento, zeros × alertas positivos, permissão concedida × negada. Testes de números, filtros e mapa existentes em `app/colaboradores/tests/test_detalhe_caracterizacao.py:37-100`, `test_detalhe_total_apuravel.py:48-58`, `test_detalhe_360_competencia.py:51-62`, `test_detalhe_meia_coordenada.py:35-40`, `test_detalhe_mapa_localtime.py:42-51`.
 - Estimativa de teste novo 110–125 linhas, mais duas âncoras caso mudem os atributos do calendário. [nao verificado] [nao verificado]
 
-## 01/01 10:17 · sessao ead240f44c48 · ESMERIL-DA-FABRICA · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 7 | proximo: dossie curto | onde: .claude/skills/fila-e-dossie/SKILL.md:34
-
-**a) Conferência do aval**
-
-- (1) Conforme. Receita com contrato fechado, RED antes e defeitos plantados. CLAUDE.md:175-178; x_1:5.
-- (2) Conforme. O teto escolhido está explícito no aval e respeita a admissão por peso. app/docs/CORTES.md:1092; x_1:6.
-- (3) Conforme. A receita executa a prova sem reabrir o orquestrador. A exceção para scripts novos é expressa. app/docs/CORTES.md:3115-3124; x_1:11.
-- (4) Conforme. O Codex pode editar a skill, com opus final e APROVA-DIFF. CLAUDE.md:348-356.
-- (5) Conforme. Contrato e medida atendem à regra. .claude/skills/fila-e-dossie/SKILL.md:36.
-- VEZ: conforme. Preserva a prioridade do produto e emenda expressamente a separação dos pousos. .claude/skills/paradas-e-avais/SKILL.md:55; app/docs/LEIS.md:133; x_1:11-13.
-
-**b)** Os cinco campos estão presentes em x_3:1-5. O desligamento por `git revert` atende ao literal do aval.
-
-**c) Observação 1.** Nenhum cadastro geral obrigatório identificado. Selos novos `test_*.sh` são descobertos automaticamente e, sem entrada no mapa, rodam sempre. O teste do mapa inclusive cobra os 61 registros atuais. bin/suite_impacto_host.sh:21; bin/selos_pouso.py:41-77; bin/tests/test_selos_pouso.sh:102.
-
-**d) Observação 2.** Cumpre ambos se abrir a trava sem truncar, mantendo o mesmo arquivo. O `exec 8>` de x_5:9 trunca. A abertura com `>>` preserva o conteúdo. Estado atual da trava [nao verificado].
-
-**e) Observação 3.** Regravar `bin/tests/claude_md_linhas.ref` no mesmo commit, incluindo o hash da linha nova. Custa uma linha adicional. bin/tests/test_claude_md_regras_preservadas.sh:120-140.
-
-A tabela ONDE MORA CADA BLOCO só precisa mudar quando um bloco muda de arquivo. CLAUDE.md:364-366.
-
-**Demais observações**
-
-4. Na montagem, rodar os selos de import tardio e censos existentes em cada elo antes da inteira. app/docs/CORTES.md:4120.
-5. A sessão deve colher o recibo da conferência pelo escritor existente antes do construtor. bin/disjuntor.py:3395-3396.
-6. Registrar o primeiro efeito real com arquivo e hora. As três primeiras provas previstas atendem a essa obrigação. .claude/skills/raias-e-pouso/SKILL.md:68-72; x_1:17.
-7. Anexos considerados pelo texto fornecido. Hash, medidas de produção, literal dos cortes ausentes e situação atual das vagas [nao verificado].
-
-_2876 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2877 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
