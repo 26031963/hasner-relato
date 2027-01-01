@@ -1,7 +1,13 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 07:04** · publicado em **01/01/2027 07:03** (UTC-3)
+> Ultima resposta processada: **01/01/2027 07:04** · publicado em **01/01/2027 07:04** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 07:04 · sessao 3f8bfb1ccde9 · - · - · origem=Ronald (tmux)
+
+- **TRIAGEM-OFFLINE-SEM-CAMERA — ESPERA PALAVRA.** A falha permanece. A triagem offline desabilita o botão principal, tenta abrir a câmera e, se falhar, mostra «Camera indisponivel — contate o supervisor» e esconde a confirmação. A batida não chega à fila. Online, libera sem selfie. A v2 e o armazenamento offline já aceitam foto ausente. `app/templates/ponto/triagem/apto.html:156-164,211-256,282`; `app/templates/ponto/bater_ponto_v2.html:391-423`; `app/static/pwa.js:107-123`; L-030 `app/docs/LEIS.md:78`. O saldo da obra-mãe ficou registrado em 30/12, esperando Ronald (`app/docs/BACKLOG.md:2836-2837`). Corte literal de 29/12 ordenou somente medida e contrato (`app/docs/CORTES.md:3793`). [nao medido] Colabs/dias/minutos. Sonda semanal desde 01/12, usuários do site, iPhone e uso do app. Teto proposto 2 voltas. Eventual registro de juiz cruza Pirâmide (`app/core/juizes.py:1231-1234`; `app/docs/CORTES.md:4702-4713`). **Autoriza retomar somente o item 6 após medir e provar RED offline?**
+
+- **CALENDARIO-DE-FOLGAS-ARQUIVA-NAO-APAGA — ESPERA PALAVRA.** A lista permite criar e editar, sem excluir ou arquivar (`app/escala/urls.py:36-39`; `app/templates/escala/folga_calendarios_lista.html:8-48`). Exclusão pelo ORM ainda apaga origem das fotos, referência do vínculo e calendário padrão e elimina tamanhos (`app/escala/models.py:145-149,1149-1153,1863-1889`). O modelo não tem campo de arquivo (`:1831-1859`). [nao medido] Exclusões em produção. Sonda por calendário, vínculos, padrões e fotos materializadas, com datas e pessoas. Cruzamento com `app/colaboradores/services/vinculo.py:197-208,495-535`, escritor que troca e herda calendário; a lista de atos lê o histórico (`app/core/atos_de_gestao.py:303-307,443`). Teto proposto 2 voltas, migration e eventual alteração de escala/vínculo exigem ! (`CLAUDE.md:193-196`). O corte de 27/10 foi só registro (`app/docs/CORTES.md:795`). O de 20/11 exige aval próprio com censo fechado, atrás da F5, CADEIA e FERIADO (`:979`). O121 fechou posteriormente (`app/docs/BACKLOG.md:1419`). **Autoriza abrir a fatia de arquivamento após fechar o censo?**
 
 ## 01/01 07:04 · sessao b0c883137436 · - · - · origem=Ronald (tmux)
 
@@ -613,14 +619,4 @@ Nenhum arquivo foi alterado. Os anexos foram considerados conforme fornecidos no
 - JSON do site enviado ao DRF encontrado para diagnóstico de câmera contém apenas erro, modo e user-agent. `app/templates/ponto/bater_ponto.html:372-376`.
 - Código-fonte nativo do aplicativo, compressão e mensagens exibidas pelo aplicativo [nao verificado]. A foto do APK tem POST separado conforme `app/api/views.py:463-465`.
 
-## 01/01 06:22 · sessao 6df3f0670608 · - · - · origem=Ronald (tmux)
-
-`app/api/views.py` não contém porta que receba foto, documento ou lista grande por JSON/formulário simples. As fotos e documentos são lidos de `request.FILES` (449, 849, 1789, 3101). O Android usa multipart para ausência conforme o relato histórico `app/docs/APP-ATESTADO.md:105-119`. Implementação Android atual [nao verificado].
-
-- Assinatura do APK em bater ponto e ping é criptográfica RSA/EC P-256 (148-196, 490-499, 2297-2314). Ping corta apenas a cópia persistida a 64 caracteres. Tamanho enviado [nao verificado].
-- Pareamento recebe `public_key`, sem limite explícito de entrada (2713-2726, `app/colaboradores/services/aparelho.py:16-36`). Tamanho real [nao verificado].
-- Textos potencialmente grandes do app: conteúdo do chamado (987-994), descrição de chamado (2101-2150), justificativa (1967-1987), resposta livre (2622-2632), motivos de regularização (2827-2855). Tamanhos enviados e mensagem exibida [nao verificado].
-- Se ausência chegar via JSON/form acima do teto, retorna 413 `documento_grande` com instrução para enviar foto menor (1741-1746). Nas demais portas, mensagem da recusa [nao verificado]. `api_diag_cam` captura exceção de parse e responde `logged` mesmo assim (2655-2667).
-- O middleware que acrescenta texto às recusas só atua sobre respostas JSON (`app/core/middleware.py:47-74`).
-
-_2801 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2802 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
