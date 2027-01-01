@@ -1,7 +1,37 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 06:07** · publicado em **01/01/2027 06:07** (UTC-3)
+> Ultima resposta processada: **01/01/2027 06:09** · publicado em **01/01/2027 06:09** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 06:09 · sessao 5789305f2aa8 · - · - · origem=Ronald (tmux)
+
+PWA-FILA-OFFLINE-400-SALDO: os 15 itens estão registrados sem construção em 30/12. A obra-mãe pousou às 17:03, c58, somente com as curas autorizadas. BACKLOG:2836-2837. [nao verificado]
+
+Corte ESMERIL-NA-RUA-2912-0745, CORTES:3793, itens 5–6: medir, escrever contrato e voltar ao Ronald. O aval BATIDA-SEM-REDE-A-3012-0822 autorizou exclusivamente preservar recusas, teto 74/120, uma volta, já pousada. PROMPTS:4668. A identidade ficou guardada, 54/100, sem autorização. BACKLOG:2836.
+
+Todos os itens têm saída **ESPERA PALAVRA**. A pergunta é “Autoriza construir o saldo medido, começando pela triagem sem câmera?”
+
+| Item | Situação atual e sonda mínima |
+|---|---|
+| 1 | Dedup de mesmo tipo em ±5 minutos; fila apaga `ja_registrada`. API/views_core.py:533-549; static/pwa.js:176-177. Sonda: dois toques genuínos próximos. |
+| 2 | Acima de 48h grava chegada; replay pode escapar ao dedup. api/hora_do_aparelho.py:141-153. Sonda: repetição após 48h. |
+| 3 | Atualização de SW existe, mas programa antigo em execução [nao verificado]. static/pwa.js:11-26; static/sw.js:9-24. Sonda: abas de duas versões. |
+| 4 | Fila sem identidade; API recebe colaborador da sessão atual. static/pwa.js:107-118,146-169; api/views_core.py:392-395. Sonda: duas contas no aparelho. |
+| 5 | Recusas por cadastro preservadas com aviso ao DP. static/pwa.js:178-184,220-235; api/views_core.py:403-416. Sonda: contagem pelos códigos reais. |
+| 6 | Triagem oculta confirmação quando câmera falha. templates/ponto/triagem/apto.html:242-257; LEIS:78. Sonda: offline com câmera negada. |
+| 7 | Teste renderiza base.html e apenas procura marcador de base_app. ponto/tests/test_fila_offline_recusa.py:113-120; LEIS:100. Sonda: provar foto nas duas cascas. |
+| 8 | Reenvio depende de gatilhos. static/pwa.js:16,184-189,356-364. Sonda: erro temporário com rede estável. |
+| 9 | Aviso atualiza localmente, sem propagação entre abas demonstrada. static/pwa.js:191-238,356-364. Sonda: retirar em A e observar B. |
+| 10 | Link ao detalhe existe, navegação não garante cache. static/pwa.js:210; static/sw.js:45-51,63-75. Sonda: detalhe offline sem cache. |
+| 11 | V2 mostra erro HTTP sem enfileirar; legado guarda. templates/ponto/bater_ponto_v2.html:393-404; bater_ponto.html:533-543. Sonda: HTTP 500. |
+| 12 | Recarga por visibilidade e SW independe do envio. templates/ponto/bater_ponto_v2.html:369-375; static/pwa.js:40-44. Sonda: recarga entre POST e resposta. |
+| 13 | Hora futura grava chegada. api/hora_do_aparelho.py:141-153. Sonda: relógio adiantado. |
+| 14 | Aviso mostra hora corrigida, envio usa crua. static/pwa.js:109-116,163,216-221. Sonda: gap conhecido. |
+| 15 | Recusa férias permanece local; DP confere. static/pwa.js:154,178-184,220-235; LEIS:78; CORTES:4961 aguarda jurídico. Sonda: férias encerradas. |
+
+Medidas individuais [nao medido]. CORTES:2065 registra 57 usuários PWA em 30 dias, em 25/12, apenas universo de exposição. BACKLOG:2741 registra caso de campo em 10/11, cura da câmera revertida em 12/11 pelo iPhone.
+
+Os caminhos localizados em PWA, SW e templates de ponto não demonstram arquivo comum com as seis guardadas. Se o futuro contrato mudar escritores ou juízes da batida, exige censo adicional. Teto novo [nao verificado]. O teto original de três voltas foi esgotado, com encerramento da fila nova, RELATO:30594. Motor, gravado exportado, escala/vínculo e migration devem ficar fora do pedido. CLAUDE.md:192-199.
 
 ## 01/01 06:07 · sessao fc4c384c0a4e · ENTRADA-LOTE9-0101 · leitura · origem=Code
 
@@ -1356,64 +1386,4 @@ Diff entregue na cópia, sem commit. [nao verificado]
 
 **PERGUNTAS DE LEI: 0.**
 
-## 01/01 02:54 · sessao 22d2ce520275 · O280 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 10 | proximo: guardar a fatia 8 com AVISO | onde: app/ponto/calculador/he_diaria.py:132
-
-**1. Casos refeitos à mão**
-
-- **a1 — Conforme.** Previsto 360, real 365, devido 55, devolução zero. Cinco minutos tolerados, pendência zero. Autorizando com ajuste expressamente negado, a supressão de 5 também fica tolerada. `he_diaria.py:126-135`, `intrajornada.py:96`.
-- **a2 — Conforme.** Previsto 300, real 390, devido 30 nas duas hipóteses, devolução zero, pendência 90. `he_diaria.py:126-137`, `intrajornada.py:36-38`.
-- **b — Conforme nos números pedidos.** Folga abonada com real 390, desconto zero, teto zero e causa `ausência integral`. B14 abonado recupera os tetos 60, 89 e 70. `pontualidade.py:137-138,168`, `test_o280_bateria_da_lei.py:6956`.
-- Caso próprio com ajuste comprovado, escala 08–14, pausa 30, saída 15h. Janela ativa, base 330, real 390, devido 30, pendência 60. Conforme. `he_diaria.py:126-137`.
-- Mesmo caso sem ajuste. Autorizando, devido 60, devolução 30, HE30. Antes da decisão, pendência indeterminada. Conforme. `intrajornada.py:48-59,96-97`, `he_diaria.py:134`.
-
-**2. Bloqueio 1 — A tolerância ainda diverge entre as hipóteses**
-
-- Escala 08–14:30, pausa 30, saída 14:35, CCT de 30 minutos e ajuste individual desconhecido. Base 360, real 365. Sem decisão, devolução zero e HE zero pela tolerância. `he_diaria.py:126-133`.
-- Autorizando, o piso sobe para 60 e o ajuste desconhecido deixa a devolução indeterminada. A HE também passa a `None`. Entretanto, com ajuste a HE seria zero pela tolerância e sem ajuste seria zero pela devolução de 30. As duas hipóteses legais dão zero. `intrajornada.py:39-44`, `he_diaria.py:132-139`.
-- A devolução adicional reduz ou mantém a HE com as demais medidas fixas. A frase do comentário não garante a equivalência quando a própria devolução passa a indeterminada. A indenização também pode mudar, de zero para 30 nesse exemplo. `he_diaria.py:126-139`, `intrajornada.py:96-97`.
-
-**3. `devido_com_he`**
-
-- A fórmula do devido e a leitura do ajuste são compartilhadas. Os dois pisos correspondem às duas bases de trabalho. `intrajornada.py:28-38`.
-- Com ajuste desconhecido, `devido_com_he` pode trazer 60 quando a intrajornada autorizada responderia `None`. É um limite conservador, cuja condição precisa ser distinguida de um devido decidido. `intrajornada.py:36-44`.
-- Somar devidos e gozados pode esconder a supressão de uma jornada com a sobra de outra. Exemplo, parcelas com devido/gozado/potencial de 30/30/60 e 60/90/60. A comparação agregada perde a primeira dúvida. A chamada efetiva usa cada parcela separadamente. `intrajornada.py:101`, `noturno.py:91-94`.
-- Parcela com `devido_com_he=None` deixa a soma indeterminada. Parcela com ajuste desconhecido pode escapar dessa condição. `intrajornada.py:38-44,101`.
-
-**4. As três guardas do W-3**
-
-- Turno aberto abonado. Descontos e total zero, teto e tolerância `None`, causa dupla. `pontualidade.py:117-120`.
-- Dia misto abonado sem classificação por jornada. Mesma resposta, com a causa da classificação indisponível. `pontualidade.py:129-132`.
-- Dia abonado sem ocupação julgada dos marcos (T8). Mesma resposta, com a causa dos marcos. `pontualidade.py:143-146`.
-- As três condições e seus retornos permanecem iguais aos da volta guardada. `x_1_volta.patch`, `pontualidade.py:117-146`.
-
-**5. Bloqueio 2 — Equivalência do abono fora das guardas**
-
-- Causa, teto, atraso, antecipada, total e crédito restaurados. Real e trabalho preservados para os mesmos insumos. Folga abonada conforme. `x_7_fatia_5_no_ar.txt:16-38`, `pontualidade.py:94-97,137-138,166-170`.
-- Dia misto classificado B14 abonado. Real 1.050, previsto 660, teto zero e desconto zero nas duas versões. Porém, os brutos passam de `(0,0)` para `(30,0)`. Variações e tolerância também mudam. `test_v3_he_diaria_dos_julgados.py:124-132`, `pontualidade.py:147-170`.
-- Contraexemplo com repercussão na fatia 7. Escala 22–06, pausa 02–03, retorno batido 03:05, abono inteiro. A fatia 5 entregava tolerância `None`, deixando trabalho e noturno em dúvida. Agora entrega tolerância verdadeira, valora o retorno às 03h e publica trabalho e noturno de 420 minutos, com prorrogação. Mudança fora das três guardas. `x_7_fatia_5_no_ar.txt:19,36-38`, `noturno.py:67-74`.
-- Equivalência integral das demais respostas das fatias 5, 6 e 7 [nao verificado].
-
-**6. Testes, teto e porta** [nao verificado]
-
-- Y2 e Y3 falhavam na BASE pela guarda prematura e pelo piso bruto. Y5 falhava pela causa da folga e pela dedução da duração no teto. Gabaritos literais, cadastro, células, batidas e abono pela carga real. Ajuste individual fornecido manualmente ao `CadastroJornada`. Falta o caso autorizando com ajuste desconhecido. `test_o280_bateria_da_lei.py:4542-4575,6956`.
-- Quatro curas verdes, 26 defeitos anteriores e cinco novos mordidos pelos testes indicados. RED anterior à implementação e reexecução independente [nao verificado]. `x_6_placar.txt:1-35`. [nao verificado]
-- Teto pelo patch inteiro. Produto **269/275** (152+24+41+9+42+1), testes **258/258** (1+40+22+161+7+27). Conferência independente por Git [nao verificado]. [nao verificado]
-- O patch respeita os proibidos quanto ao v2, fechamento, espelho, folha, migrations e fatias posteriores. A porta continua no comando de comparação. `x_2_fatia.patch`, `diff_calculador.py:90-97`. Dinheiro e competência gravada [nao verificado].
-- Feriado com decisões opostas. Nenhuma porta de produto encontrada. Restrição por pessoa/data, leitura única por dia e distribuição da mesma decisão aos blocos. `app/ponto/models.py:1414`, `dia_e_pares.py:90-92`, `pausa_janela.py:59,130`.
-
-**Fila preservada**
-
-1. Primeira chamada da janela noturna, n03. `noturno.py:32`.
-2. Folga incerta, intermitente e folga-feriado. `he_diaria.py:79-102`.
-3. Cadastro do degrau e dobra no 12x36. `app/docs/BACKLOG.md:1056,3468`.
-4. Compensação e HE semanal. `he_diaria.py:127`.
-5. Abono sobre parte fechada de jornada aberta. `app/docs/BACKLOG.md:1787`.
-6. Competência e trabalho órfão. `app/ponto/services/fechamento.py:1022`.
-7. Entrada 04:55 e prorrogação. `noturno.py:23`.
-8. Valoração da volta da pausa, W-0. `noturno.py:67-71`.
-9. Pendência por medida legal da ponta ou devolução indeterminável. `he_diaria.py:130-139`.
-10. Feriado com jornadas de decisões opostas. `noturno.py:78-88`.
-
-_2774 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2775 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
