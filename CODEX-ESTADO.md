@@ -1,7 +1,134 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 15:17** · publicado em **01/01/2027 15:18** (UTC-3)
+> Ultima resposta processada: **01/01/2027 15:19** · publicado em **01/01/2027 15:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 15:19 · sessao 6424a3ec79a2 · O280 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 5 | proximo: construtor da junção e da receita | onde: CLAUDE.md:29 [nao verificado]
+
+**a) Conferência do aval**
+
+- (1) Verde. O corte autoriza a cura pela classe, a volta conjunta e o novo teto, preservando o motor que paga. As emendas são expressas. `x_1_aval.txt:5-7,11; app/docs/CORTES.md:5005,5095`.
+- (2) Verde. Pode abrir descanso e reflexo sobre a árvore aprovada, com teto de 75 linhas de produto, 66 de teste e três voltas. Construção da 11 e da 12 continua fechada. `app/docs/CORTES.md:5005,5097; x_1_aval.txt:8`.
+- (3) Verde pelo corte apresentado. Aval anterior do livro e contagem de recusas em produção [nao verificado]. `x_1_aval.txt:9,11`. [nao verificado]
+- (4) Verde. A guarda proposta atende literalmente ao selo existente. A exceção para outra volta foi concedida. `bin/tests/test_rm_com_guarda.sh:64-72; app/docs/CORTES.md:5161; x_1_aval.txt:10-11`.
+
+**b) Observação 1 — rito**
+
+- Correto, incluindo os destinos independentes e a liberação dos comboios. Acrescentar a volta intermediária antes do verificador, LEI-AKITA no commit e a suíte verde da árvore que efetivamente pousará. `CLAUDE.md:63-69,150-155,175-178`. [nao verificado]
+- A prova do dinheiro abrange 10/2026 a 01/2027, com mesmo banco, mesma hora e comparação campo a campo. Permanece a medida de desempenho. `app/docs/CORTES.md:3933`.
+- Se B3 estiver armado, permanece sua porta própria de liberação. `.claude/skills/paradas-e-avais/SKILL.md:19-31`.
+
+**c) Observação 2 — teto**
+
+- **Sim.** As quatro linhas de produto e duas de teste da junção têm texto diferente dos dois pais. Consomem 4/14 e 2/30, deixando 10 e 28. O aval determina contagem desde as guardadas. `x_1_aval.txt:6; x_6_juncao.md:5-17; CLAUDE.md:29-30`. [nao verificado]
+- A casa concede expressamente exceções para junção ou deslocamento de linhas quando deseja dispensá-los. `app/docs/CORTES.md:4741,4888,5054`. A regra geral da primeira coluna do `numstat` nesta cópia [nao verificado].
+
+**d) Observação 3 — inventário**
+
+Nas linhas abaixo, P = `app/ponto/calculador/pontualidade.py`, L = `lavratura_dia.py`, S = `ajustes_semanais.py`, N = `noturno.py`, H = `he_diaria.py`, no mesmo diretório. P, L, S e N seguem a numeração do anexo x_7.
+
+Fatia 5:
+
+- P:182, soma das magnitudes. Poeira e excesso de 0,5 s podem derrubar a tolerância. Passar pela conta.
+- P:182, máximo por marca. Ambos podem ultrapassar o limite individual. Preservar a comparação individual, pois o aval mantém a distinção entre marca e total diário.
+- P:169,195,202, teto. Ambas as sobras positivas aparecem como teto residual. Passar pela conta.
+- P:189,196-199, pontas, total e rateio. Ambas podem deixar desconto residual. Limpar o total e preservar a proporção e o teto estrito da L-093. `app/docs/LEIS.md:113`.
+- P:203-204, crédito. Ambas podem sobreviver na diferença final depois do abatimento. Conferir a sobra conjunta após o crédito.
+- P:173,193, previsto e duração cadastrados. Valores de cadastro em minutos, sem soma flutuante das batidas. Dispensar.
+- P:88,103-105,137,143, medidas de uma marca, par ou intervalo. Preservar as fronteiras temporais próprias.
+
+Fatias 7 e 8, lugares próprios para a fila:
+
+- N:85, indenizado diferente de zero. Ambas as sobras podem tornar a dobra mista indeterminada.
+- N:35 e H:28, restante da pausa. Ambas podem prolongar o consumo de trechos.
+- H:38,45,50,55, cotas. Poeira pode criar cota ou prolongar consumo. 0,5 s também pode provocar incompatibilidade e cota residual.
+- H:107,110, previsto cadastral e envelope da grade. Dispensar a limpeza do previsto cadastral.
+- H:130, diferença da ponta legal. Poeira abaixo de `1e-7` já some. 0,5 s acende dúvida.
+- H:132, total contra tolerância. Ambas podem impedir o retorno sem HE.
+- H:134-135, fora, devido e devolução. Ambas podem acender dúvida na intrajornada.
+- H:127,129,137,143,145,152, excedente, pendência e degrau. Ambas podem produzir cota, divisão residual ou causa de decisão pendente.
+- N:73,107 e H:104,132 acompanham diretamente a tolerância limpa da fatia 5, conforme o aval.
+- N:24,111 e H:20,30,47, interseções e instantes. Preservar os limites físicos dos trechos.
+
+Fatia 9:
+
+- S:24, divisor do fator noturno. Dispensar. Precisa conservar a proporção matemática de qualquer trecho mensurado.
+- S:61, presença de noturno na semana. Ambas podem acender dúvida PR000573. Passar pela conta do total pertinente.
+- S:88-90, excedente. Poeira já some. 0,5 s ainda produz excedente. Passar pela conta.
+- S:91,95-99, desconto do já pago e tolerado, consumo dos trechos. Poeira pequena já interrompe o consumo. 0,5 s pode gerar trecho residual. Passar pela conta, testando também a distribuição entre trechos.
+- S:102,104, pendente e existência de trechos. Ambas podem acender causas se sobreviverem à alocação. Limpar o total pendente e impedir trechos residuais na origem.
+
+Fatia 10:
+
+- L:21-22, cobertura para atribuição. Ambas representam interseção positiva. Preservar a atribuição física do período.
+- L:57,82, previsto e devido igual a zero. Dispensar, por serem valores da régua cadastral.
+- L:60-61,84,103, saldo. Poeira já some. 0,5 s pode manter pendência administrativa ou descoberto indeterminado. Passar pela conta na origem.
+- L:73, trabalho diferente de zero. Ambas podem gerar conflito e apagar falta decidida. Passar pela conta preservando `None`.
+- L:87-89, disponível e abono. Poeira com crédito ainda escapa. 0,5 s pode publicar abono residual. Passar pela conta, inclusive na guarda de crédito zero.
+- L:90-91, trabalho e extra. Poeira da extra já some. 0,5 s ainda pode aparecer como extra. Passar pela conta.
+- L:94,97, sinal do resíduo e limite do tolerado. Ambas podem trocar o ramo. Passar pela conta na comparação do resíduo.
+- L:94, pontas iguais a zero. Com `p.tolerada` verdadeira, já chegam zeradas pela P:183-189. Dispensar nova limpeza.
+- L:98,107, tolerado. Poeira já some. 0,5 s pode publicar tolerado e sua causa. Passar pela conta.
+- L:99-106, resto, descoberto e furo. Ambas já são protegidas pelo corte de um segundo. Substituir pela conta única.
+- L:106,112, previsto e falta. Valores cadastrais e administrativos. Dispensar.
+- `app/ponto/calculador/dia_e_pares.py:107-131` compara datas, instantes e classificações. `app/escala/services/escala_certa.py:32-51` e `app/ponto/services/esmeril_espelho.py:81-90` comparam cadastro e contagens inteiras.
+- `app/ponto/calculador/cadastro.py:74-81` usa previsto cadastral em minutos. As versões alteradas pela 10 de `cadastro.py` e `escala_certa.py` [nao verificado].
+
+**e) Observação 4 — menor encaminhamento**
+
+Conta em P, com três linhas de produto. O arredondamento abaixo atua exclusivamente na comparação, preservando a diferença devolvida, como no critério de L:101.
+
+```python
+def sobra(total, limite=0):
+    diferenca = total - limite
+    return 0 if round(abs(diferenca)*60, 9) < 1 else diferenca
+```
+
+- P:182, aplicar à soma diária. P:169,195,202, aplicar ao teto. P:196-199, limpar o total preservando o rateio. P:203-204, limpar o saldo após crédito.
+- S:7, importar. S:61, aplicar ao noturno pertinente. S:88, limpar excedente. S:95, limpar a sobra da alocação. S:102, limpar a condição de pendência. Retirar o corte antigo de S:14-15,89-90.
+- L:8, importar. L:60-61, limpar saldo. L:73, limpar comparação do trabalho. L:88, limpar disponível. L:89, limpar condição do crédito. L:90-91, limpar trabalho e extra.
+- L:94,97, comparar resíduo limpo. L:98, limpar tolerado na publicação. L:99-102, limpar resto calculado com a diferença original, evitando apagar duas frações antes da soma final.
+- **Não cabe em 14.** Mesmo o subconjunto formado pela função (3), importações (2), tolerância (1), excedente e consumo semanal (2), saldo, disponível, extra, tolerado e resto (5) exige 13 linhas além das quatro da junção, totalizando pelo menos 17 nessa proposta. O mínimo de uma implementação alternativa [nao verificado]. Se não couber, guardar com AVISO conforme `x_1_aval.txt:7`.
+
+**f) Observação 5 — turno aberto**
+
+**Sim, pelo caminho da carga.** Às 05:30 a saída das 06:00 fica excluída, inclusive da última batida conhecida. `app/ponto/turnos.py:3154-3156; app/ponto/calculador/dia_e_pares.py:82-91`.
+
+O turno aberto produz rubricas noturnas indeterminadas, que a semana exclui do subtotal conhecido. `noturno.py:51-72; ajustes_semanais.py:66-83`. A execução do teste específico [nao verificado]. [nao verificado]
+
+Vale o corte temporal da 10, preservado na junção e coerente com o último aval. O teste que exigia marcas posteriores a `agora` precisa acompanhar essa decisão. `x_6_juncao.md:19; x_1_aval.txt:5`. [nao verificado]
+
+## 01/01 15:18 · sessao 8cc4cf531d5b · - · - · origem=Ronald (tmux)
+
+- **COL309-09 — LISTA AO DP/admin.** Espera quatro decisões lavradas. Em 30/10 às 14h, o cálculo mudaria 181,93→178,06 horas trabalhadas, DSR perdido 0→5 e saldo 0→−29,57, com zero linhas no TXT. Há guarda específica da competência 09. Estado das decisões hoje [nao verificado]. `app/docs/RELATO-ARQUIVO.md:48814`, `app/docs/PROMPTS.md:1679`, `app/ponto/services/fechamento.py:40`.
+- **O210 — FECHAR entrada independente.** Absorvida pelo FOLHA-ESTRATIFICA em 18/12. Os registros de col417/931 divergiam em ambas as árvores em 27/10 às 17h. A competência 10 ficou expressamente fora da regravação de dezembro, paga manualmente. A saída é estratificação e lista ao DP conforme causa, sem construção própria. `app/docs/BACKLOG.md:1683`, `app/docs/RELATO-ARQUIVO.md:49391`, `app/docs/CORTES.md:1045`, `app/docs/CORTES.md:1528`.
+- **O239 — FECHAR diagnóstico; LISTA AO DP se houver diferença.** Duas escritas históricas comprovadas, origem desconhecida. A guarda atual protege a 09. L-113 prevalece fora da guarda. Qualquer intervenção na 09 exige `!`. `app/docs/BACKLOG.md:1397`, `app/docs/LEIS.md:161`, `app/ponto/services/fechamento.py:1956`.
+- **O39 (1) — ESPERA PALAVRA.** Botão e trilha básica existem, sem motivo obrigatório ou fotografias antes/depois. O corte de 27/12 os deixou expressamente registrados. Autoriza completar a porta de reabertura com motivo e trilha antes/depois? `app/templates/folha/_gestao_pessoa.html:59`, `app/ponto/views.py:1483`, `app/docs/CORTES.md:3084`, `app/docs/BACKLOG.md:1504`.
+- **O39 (2) — JA FAZ aviso; LISTA AO DP.** K6 recusa antes do carimbo, apresenta motivo no cartão e preserva pergunta para DP. Reabrir uma linha não derruba guarda de competência, holerite ou tranca. `app/chamados/services/validacao.py:821`, `app/chamados/services/materializacao.py:915`, `app/templates/chamados/partials/_pergunta_card.html:49`, `app/ponto/services/fechamento.py:2080`.
+- **O58 registro — JA FAZ. Hash — ESPERA PALAVRA após parecer jurídico.** Avulso, lote e rescisão gravam registro com período, autor e PDF recuperável; hash deliberadamente nulo. Histórico de 26/09: 1.709/1.720 PDFs sem hash. `app/relatorios/services.py:101`, `app/relatorios/views.py:1160`, `app/folha/views_rescisao.py:366`, `app/docs/PROMPTS.md:152`.
+
+Sondas e referências completas encaminhadas ao agente principal.
+
+## 01/01 15:18 · sessao 0795ac2177b9 · - · - · origem=Ronald (tmux)
+
+- **1245 (i)** — LISTA AO DP. Em 17/12, a classe residual de folgas contabilizava 8 faltas em 4 pessoas. O emissor ainda consulta somente a faixa feriado. `app/docs/BACKLOG.md:1237`, `app/ponto/management/commands/detectar_ausencias.py:623-625`.
+- **1245 (ii)** — JA FAZ quanto aos eventos e ao rebaixamento. Cron vigia desde 04/11, inclusive regeneração de frota, município, vínculo e reversão. O resíduo de 17/12 permanece sem classificação causal individual [nao verificado]. `app/ponto/portas/celula.py:628-660`, `app/config/crons.py:2234-2236`, `app/docs/BACKLOG.md:1245`.
+- **1404 A/B** — JA FAZ. A releitura após emissão e o descarte contado da sobra continuam presentes. O teste de 23/09, julgado em 07/10 às 18:45, exige `cobrado` e descarte, respectivamente. `app/ponto/services/cartorio.py:1167-1171,1190-1232,1265-1270`, `app/ponto/tests/test_bateria_lavratura.py:1181-1211,1251-1278`.
+- **1544** — FECHAR entrada sem prova de dano. Há 61 sítios históricos e nenhum censo de pessoas/dias [nao verificado]. O gatilho RAZAO-DA-SOBRA já pousou em 03/12. Juiz K6 cruza `app/core/juizes.py:346-354`. `app/docs/RELATO.md:18197,18966`, `app/docs/CORTES.md:1020`.
+- **1157** — FECHAR como aviso já contado. O código ainda registra uma divergência prevista como ERROR, mas prevalece o marco cobrado. Em 17/11, 729 mensagens, 125 perguntas e zero HTTP 500. Classe duplicada fechada em 01/01. `app/chamados/services/materializacao.py:597-605`, `app/core/observ.py:73-83`, `app/docs/BACKLOG.md:1157,1029,1684,3437`.
+
+Sondas, referências detalhadas e limitações encaminhadas ao agente principal. Uma leitura do cartório excedeu a janela pedida (169 linhas). Nenhum arquivo foi alterado.
+
+## 01/01 15:18 · sessao c94f06cab251 · - · - · origem=Ronald (tmux)
+
+- **O122:** JA FAZ. Barra, wizard, filtros, gaveta e PDF implementados. Etapas 3 e 4 no ar em 31/12, com 426 escalas, 204 utilizadas e 577 pessoas. Falta clique final. `app/escala/views.py:475-520`, `app/docs/BACKLOG.md:3040`.
+- **O112:** JA FAZ. Atualiza os derivados após push. A vulnerabilidade do índice permanece, pertencente à O57. `bin/push.sh:8`, `bin/pos_push.sh:19-31`.
+- **O107:** JA FAZ. Deriva horário e recusa saturação ou medida ausente. Saturação recente pertence à CRON-NAO-CABE-SOMBRA-155-MIN. `app/config/crons.py:276-313`, `app/docs/BACKLOG.md:894`.
+- **O4:** itens 1, 5 e 6 implementados. Item 2 observa legado, mas publicação do contador no placar não localizada. Item 3 diverge do limite original de 30%, usando 40% e piso de 15 aparelhos. Item 4 tem replay, com janela de horário retirada em 06/12 e smoke específico registrado. `app/core/tests/test_acesso_nunca_em_lote.py:116-124`, `app/api/credencial.py:157-168`, `bin/vigia_logins.sh:28-60`, `bin/deploy.sh:127-130`, `app/api/tests/test_regressao_p0_relogio.py:51-95`, `app/ponto/services/deslogados.py:118-197`.
+
+Consultas de população, medidas históricas e ressalvas enviadas ao agente principal. Impacto atual em produção [nao verificado].
 
 ## 01/01 15:17 · sessao 7254e16f9213 · - · - · origem=Ronald (tmux)
 
@@ -592,109 +719,4 @@ Sondas e referências dos modelos enviadas ao agente principal. Nenhum comando d
 
 Consultas de leitura e respectivas limitações foram enviadas ao agente principal. Nenhuma execução de produção, teste ou escrita foi realizada. [nao verificado]
 
-## 01/01 14:06 · sessao 6f3f4a7a961f · - · - · origem=Ronald (tmux)
-
-- **1139 — LISTA AO DP.** Gerador ainda erra ao ignorar folga manual do vínculo anterior: `app/escala/models.py:1570-1601`. O juiz correto está em `app/ponto/precedencia.py:226-271`, conforme `app/docs/CORTES.md:868`. Entrada de 19/12 às 17:56 mediu 2 pessoas, 3 dias na competência 11, zero na 12 e futuro. Dinheiro [nao verificado]. `app/docs/RELATO.md:7000`. Teto zero agora.
-- **1193 — JA FAZ.** Plantio consulta os marcos congelados pela sequência `app/chamados/juizes.py:355-361` → `app/escala/servico_jornada.py:69-96` → `app/escala/models.py:1368-1403`. Caso de 21/07/2026, DNA 07:00, template 09:00, resultado correto 07:00. `app/escala/tests/test_celula_dia.py:294-305`. Teto zero.
-- **1235 — FATIA DO LIVRO DOS TOQUES.** Vigia e porta de reparo existem, mas precisam de medição residual por via de identidade. `app/chamados/services/vigia_fio.py:296-466`, `app/chamados/models.py:1574-1658`, `app/chamados/juizes.py:1660-1670`. Histórico de 22/11 às 21:36 registra fio morto 224/45 após ensaio E4D, sem estratificação da classe. `app/docs/RELATO.md:18629`. Cruzamento `app/chamados/management/commands/vigiar_fio_morto.py`. Teto zero até a medida.
-
-Sondas exatas com campos verificados foram enviadas ao coordenador. Nenhuma consulta de produção foi executada.
-
-## 01/01 14:06 · sessao bc1a7feb97af · - · - · origem=Ronald (tmux)
-
-- **1221 — JA FAZ.** UI-RESCISAO absorveu o recorte. `folha_manda` lê `DiaPago` até a saída ou ontem. O teste prevê 11 horas até 05/01, somando 5h e 6h (`app/relatorios/cartao_pela_celula.py:333-351`, `app/folha/tests/test_rescisao.py:451-482`).
-- **1222 — JA FAZ.** A posição publica faltas decididas e ausências tipadas. O teste de 09/12 demonstra falta de 8h coberta por folga, resultando em zero faltas (`app/folha/services/rescisao.py:142-165`, `app/folha/tests/test_falta_coberta_por_abono.py:167-200`).
-- **1224 — JA FAZ.** As ações alcançáveis recebem URL e identidade da pergunta. A falta de porta é publicada explicitamente conforme o corte (`app/folha/fora_da_folha.py:327-378`, `app/chamados/services/tarefa_do_dia.py:924-927`, `app/docs/CORTES.md:898`).
-- **1227 — ESPERA PALAVRA.** Escala futura já pode ser registrada, mas o painel ainda seleciona pelo vínculo ativo. A troca de posto vale amanhã, sem agendamento arbitrário. Exige autorização para vínculo, teto proposto de uma volta após medir. Corte original literal em CORTES [nao verificado]. Registro vigente em `app/docs/BACKLOG.md:1227`, `app/colaboradores/views.py:329`, `app/escala/models.py:1226`, `app/docs/CORTES.md:4452-4469`.
-
-Sondas e evidências adicionais encaminhadas ao agente principal. Produção de dezembro e janeiro [nao medido]. Nenhum arquivo alterado.
-
-## 01/01 13:59 · sessao 20476e260df5 · ENTRADA-LOTE27-0101 · leitura · origem=Code
-
-RESUMO: achado | proximo: nenhuma obra independente | onde: app/escala/folgas.py:769
-
-As 14 linhas conferem com o BACKLOG da cópia. O anexo separado, os logs e os resultados das sondas de dezembro e janeiro estão [nao verificado].
-
-**Regra de entrada.** Menos de dez colaboradores, sem dinheiro errado exportado, leva à lista ao DP ou aviso. Dependência de juiz leva à fatia da dona. Motor, dado de escala, vínculo e gravado exportado exigem `!`. (CLAUDE.md:194-196,255-283; LEIS.md:124.)
-
-### Consultas somente de leitura
-
-Usar `e` para empresa, `(m,y)` para `(12,2026)` e `(1,2027)`, `a,b=janela_fechamento(m,y,e)` e `t=timezone.now()`. Contar pessoas distintas e pares distintos `(colaborador_id,data)`. Janeiro ainda contém dias futuros. (app/ponto/janelas.py:66-70.) Resultados [nao medido].
-
-| Sonda | Consulta e alcance |
-|---|---|
-| Q1 — 747(4) | `FechamentoMensal.objects.filter(colaborador__empresa=e,mes=m,ano=y,previsto_em__isnull=True)`. Reter mensais exportados ou guardados por `empresas_com_competencia_guardada`. Conta pessoas. Dias do dano histórico [nao verificado]. (ponto/models.py:403-457; ponto/services/fechamento.py:1956,2118.) |
-| Q2 — feriados | `CD=CelulaDia.objects.filter(colaborador__empresa=e,data__range=(a,b))`. Para cada célula, `ec=escala_vigente(c.colaborador,c.data)`. Reter feriados por `eh_feriado_do_posto(ec.posto,c.data)`. (escala/models.py:1978; escala/servico_jornada.py:15; colaboradores/services/feriado_do_posto.py:47.) |
-| Q3 — 747(6a) | Q2, vínculo ativo fora da marca declarada do posto, comparar `trabalha_em_feriado` com `padrao_trabalha_em_feriado(ec.tipo_escala,ec.posto,cargo=ec.colaborador.cargo)` e com o desejado pelo sincronizador. Conta divergência candidata de cadastro. (escala/models.py:1165; colaboradores/management/commands/sincronizar_feriado_admin.py:44-61.) |
-| Q4 — 747(6b) | Q2, restringir `escala_geradora_id__in=LogAuditoria.objects.filter(modelo='EscalaColaborador',acao='criar',descricao__startswith='TRECHO RETROATIVO').values_list('objeto_id',flat=True)`. Comparar flag com `chave_ao_nascer`. Cargo e marca históricos [nao verificado]. (core/models.py:349; colaboradores/services/feriado_do_posto.py:194.) |
-| Q5 — 747(6c) | Q2, selecionar `fatos_do_dia(c.colaborador,c.data)['faixa']=='trabalho'` e `not cobra_no_dia(ec.posto,c.data)`. Conta aplicações legítimas do veto. (ponto/precedencia.py:437; colaboradores/services/feriado_do_posto.py:60.) |
-| Q6 — 1023 | `CD.filter(julgada_em__isnull=False,veredito__isnull=False,veredito_via__isnull=True,status_dia__isnull=True).exclude(veredito='')`. Candidatas ao D5, cuja impressão também precisa conferir. (ponto/services/cartorio.py:995-1011,1501; escala/models.py:1978.) |
-| Q7 — 1026 | `CD.filter(status_dia='sem_certidao').exclude(status_rotulo=ROTULO_STATUS['sem_certidao'])`. Conferir também status diferente com o mesmo rótulo. Atribuição do dono pela L-099 ainda pendente. (ponto/status_dia.py:48-51,300-302; LEIS.md:124.) |
-| Q8 — 1037 | Para cada par de CD, calcular `status_do_app(status_do_dia_lavrado(c.colaborador,c.data,agora=t)['status'])` e confrontar com as onze traduções do aval. O recorte efetivo da API é mês civil. (ponto/status_dia.py:75-93,203; api/views.py:1373,1493-1511.) |
-| Q9 — 955 | `PerguntaDisputa.objects.filter(pk__in=sem_dia_na_saida()['pks'],disputa__colaborador__empresa=e,data_evento__range=(a,b))`. Separar pelo `.motivo` de `_episodio_sem_dia(p,{})`, quando houver recusa. Contar separadamente pessoas com `data_evento__isnull=True`, pois o dia é indeterminado. (chamados/services/fio.py:1837-1867,2360-2405.) |
-| Q10 — 957/1047 | `censo_alcance(empresas=[e],agora=t,competencia=(m,y),limite=10**9)['alcance_dias']`. Par nos índices 1,2. Classe d no índice 5, e com detalhe `dia_na_lista_dono_*` no 6, sem porta no 4. Guardadas são excluídas. (chamados/services/vigia_fio.py:524-584,629,688-709.) |
-| Q11 — 1049(1,7) | `C=ChamadoColaborador.objects.filter(colaborador__empresa=e,celula__data__range=(a,b))`, `V=particionar_verbos(qs_vivos(),agora=t)['mapa']`. Para (1), `silenciado_ate<=t` e `V[ch.pk]==HISTORICO`. Para (7), `silenciado_ate>t`, `V[ch.pk] is None` e ausente de `qs_na_fila(agora=t)`. (chamados/models.py:52-105; chamados/services/verbos.py:30-51; painel.py:162-253.) |
-| Q12 — 1049(2) | Q10, selecionar rota `escala_nao_descreve_o_dia` e papel `fora da lista do admin`. Conferir aceites validados na origem. (chamados/services/vigia_fio.py:252-272,524-545.) |
-| Q13 — 1049(3) | `CD.filter(trabalha=True)` e `EscalaColaborador.objects.filter(ativa=True,colaborador__empresa=e,colaborador__situacao='ativo')`. Aplicar `periodos_do_dia` e o acumulador C2 de jornada completa, mínimo oito dias e diferença acima de `TOLERANCIA_JORNADA_MIN`. Repetir com janela oficial e janela fixa 21. (escala/services/cadastro_realidade.py:270-321; ponto/juiz_batida.py:225; escala/models.py:1130-1137,1978.) |
-| Q14 — 1049(5)/848/858 | `P=PerguntaDisputa.objects.filter(disputa__colaborador__empresa=e,data_evento__range=(a,b),conversa=False)`. Para validação, contar divergências do campo `validada` por `DecisaoPergunta.divergencia_ato_x_coluna(p,DecisaoPergunta.marco_do_estoque())`. Para B2b, selecionar `pergunta_viva(p)` e competência entregue do dia real. (chamados/models.py:3040-3077,5123-5158; chamados/services/vigia_fio.py:839.) |
-| Q15 — 1049(6) | CD, calcular `tarefa_do_dia(c.colaborador,c.data,t)` e `porta_da_tarefa(tarefa)`. Contar tarefas de chamado com porta de fila e número ausente. (chamados/services/tarefa_do_dia.py:1238,1317; folha/portas_retencao.py:411.) |
-| Q16 — 858(F1,F2) | `Pauta.objects.filter(ancora_tipo='competencia',ancora_id=f'{e.pk}:{y}-{m:02d}',texto__startswith='[FIO-E0-V4-E4B-S143]')`. Conta registros candidatos. O rollback impede reconstruir exatamente pessoas e dias do ato desfeito. (pautas/models.py:84-99; chamados/services/fecho_runtime.py:49-69.) |
-| Q17 — 858(F4,F5,F8) | Q14 com `q_carimbo_desfazivel(so_disputa_aberta=True)`, comparar a guarda de `p.data_evento` com `_dia_de_turno_da_pergunta(p)`. Separadamente, `conversa=True` para dias civis e comparar `pergunta_respondida(DecisaoPergunta.composta(p))` com `bool(p.respondida_em)` para F8. (chamados/services/vigia_fio.py:818-839; relavra_via.py:171; folha/previa.py:150-154.) |
-| Q18 — 898 | Para cada início candidato D em `a..b`, obter vínculo anterior e próximo vínculo pela consulta de `vinculo.py:1262-1268`. `FolgaDia.objects.filter(escala_colaborador=atual,calendario_origem__isnull=True,data__gt=D+timedelta(days=31))`. Reter folgas fora da cobertura do novo intervalo. Tentativas efetivas de troca [nao verificado]. (escala/models.py:1130-1136,1879-1889.) |
-| Q19 — 1061 | `emitir_furo_retroativo --empresa E --ini A --fim B`, em dry, contando pares únicos nas linhas `[EMITE]`. A população do emissor é mensurável. O efeito diferencial do parâmetro é zero por leitura do código. (ponto/management/commands/emitir_furo_retroativo.py:107-162; ponto/supra_juiz.py:395-452.) |
-
-### Fecho por item
-
-Caminhos abreviados abaixo partem de `app/`. Teto zero significa nenhuma volta nova. Nos casos antigos cujo dia, horário ou número individual não consta do dado, esse exemplo é [nao verificado].
-
-| BACKLOG | Item | Saída | Motivo | Leitura, impacto, cruzamento e teto |
-|---|---|---|---|---|
-| 747 | 4. Carimbo | JA FAZ | Proteção já pousada | Em 04/12, dois mensais da competência 09 perderam carimbo. Guarda no ar desde 19/12 02:32. Hoje protege o exportado. Q1. Teto 0. (BACKLOG.md:1555; CORTES.md:1097; ponto/services/fechamento.py:2118-2135.) |
-| 747 | 6. Sincronizador | LISTA AO DP | Regra histórica ainda diverge do nascimento | Exemplo sintético 25/12, 08h, um vínculo comercial sem marca: sincronizador propõe True, nascimento responde False. Preferência histórica exige conferência. Q3, [nao medido]. Alterar vínculo ou apagar comando exige `!`. Teto 0. (colaboradores/management/commands/sincronizar_feriado_admin.py:44-61; escala/models.py:1165-1187.) |
-| 747 | 6. Trecho retroativo | LISTA AO DP | Copiador ainda pode herdar flag indevida | Exemplo sintético 25/12, 08h, posto declarado fechado e flag anterior True: copia True, juiz responde False. Q4, [nao medido]. Dado de vínculo exige `!`. Teto 0. (colaboradores/services/vinculo.py:1082-1089; feriado_do_posto.py:194-208.) |
-| 747 | 6. Veto do posto | JA FAZ | Veto corresponde à regra do posto | Em 25/12 às 08h, um posto declarado fechado veta cobrança mesmo com flag True. Q5. Teto 0. (ponto/management/commands/detectar_ausencias.py:621-637; colaboradores/services/feriado_do_posto.py:48-70.) |
-| 1023 | Reverter | FECHAR | Guarda evitou o cenário perigoso | Via nula zero em 02/11, D5 fechada 01/01 08:27. Q6. Reversão do r8 [nao verificado]. Teto 0. (BACKLOG.md:1022-1023.) |
-| 1026 | Rótulo | FECHAR | Três células antigas, dano atual sem prova | Medida de 02/11. D5 pula status já gravado. Q7, dono a apurar pela L-099. Teto 0. (BACKLOG.md:1026; ponto/services/cartorio.py:995-1011.) |
-| 1037 | Mapa do app | JA FAZ | Adaptador único já entregue | Às 08h de 01/01, um status `irregular` vira `alerta`, conforme o mapa. Q8. Pouso registrado em 04/11. Cruza livro dos toques e ESMERIL-V2 em `api/views.py`. Teto 0. (ponto/status_dia.py:75-93; api/views.py:1493-1511; RELATO-ARQUIVO.md:47966.) |
-| 955 | Origem inexistente | FECHAR | Recusa já contada | Q9. Fechada em 13/12 18:22. (BACKLOG.md:955; chamados/services/fio.py:1837-1867,2378-2387.) |
-| 955 | Origem de outro colaborador | FECHAR | Recusa já contada | Q9. Mesmo contador, motivo próprio. Teto 0. (chamados/services/fio.py:2387-2405; BACKLOG.md:955.) |
-| 955 | Origem sem dia | FECHAR | Recusa já contada | Q9. Mesmo contador, motivo próprio. Teto 0. (chamados/services/fio.py:2387-2405; BACKLOG.md:955.) |
-| 957 | Definição d | FECHAR | Definição já distinguida, ganho sem retrato | Em 08/11, d 630→661, zero em `e/dia_na_lista_dono_*`. Exemplo sintético 20/12 08h, um colab na lista com dia ausente dá d. Dia presente com dono ESTRUTURA dá e. Q10. Teto 0. (vigia_fio.py:688-709; BACKLOG.md:957.) |
-| 1049 | 1. Silêncio vencido | FECHAR | Dona fechada após nova medida | Ainda existe classificação HISTORICO. Registro de 24/12: dez casos, nove legítimos e um já na lista, zero na competência atual/anterior. Q11. Teto 0. (BACKLOG.md:933; CORTES.md:842; chamados/services/verbos.py:48-51.) |
-| 1049 | 2. Aceite sem porta | LISTA AO DP | Cadastro cabe na mesa existente | Dois dias registrados em 31/10. Aceite e dono CADASTRO já têm leitura. Q12. Teto 0. (RELATO-ARQUIVO.md:48334; chamados/services/vigia_fio.py:252-272; LEIS.md:124.) |
-| 1049 | 3. Relógio | FECHAR | Dano do relógio sem medida | `date.today()` permanece. Em 31/12 21h30 local, servidor em UTC poderia ler 01/01; fuso real e efeito [nao verificado]. Q13. Teto 0. (escala/services/cadastro_realidade.py:287-321; CLAUDE.md:126.) |
-| 1049 | 5. Validação | JA FAZ | Escritores agora declarados | JUIZES registra os caminhos adicionais. Limpeza da decisão anterior é explícita. Q14. Teto 0. (docs/JUIZES.md:43-44; chamados/services/disputa_emissao.py:1725,1846.) |
-| 1049 | 5. Tabela de donos | FECHAR | Tradução por chamado, divergência sem prova | Comparar Q11 com a tradução de `ficha.py:159-160`. [nao medido]. Teto 0. (colaboradores/services/ficha.py:159-160; chamados/juizes.py:1921-1937.) |
-| 1049 | 5. Selo | FECHAR | Limitação de teste sem caso atual | Cópia de conjunto de donos merece conferência na obra dona quando houver divergência. Q12. Teto 0. (chamados/tests/test_o261e_f5_alcance.py:329; BACKLOG.md:1049.) |
-| 1049 | 6. Número na gaveta | JA FAZ | Número já publicado no retrato | Campo `fila` publicado. Exibição literal do número [nao verificado]. Q15. Teto 0. (folha/portas_retencao.py:411; templates/folha/_retrato_o_que_fazer.html:70-86.) |
-| 1049 | 7. Universo da fila | FECHAR | Registro silencioso sem prejuízo demonstrado | Chamado sem verbo pode aparecer como registro sem porta de ação. Q11, [nao medido]. Teto 0. (chamados/services/painel.py:194,248-253; tarefa_do_dia.py:862.) |
-| 848 | i. F0 | JA FAZ | Instrumentos desligados já pousaram | No ar em 24/11 05:4x, efeito zero registrado. Teto 0. (BACKLOG.md:2528; chamados/services/fio.py:2121-2144.) |
-| 848 | ii. Escritas | FATIA DE E4C-F1-B2b | Trabalho pertence à cerca existente | Em 18/11, 39 sítios restantes, três escritas fora da guarda. Q14. Sete fatias restantes, teto de voltas [nao verificado]. (RELATO-ARQUIVO.md:45020,45037; BACKLOG.md:848.) |
-| 848 | iii. Portas humanas | FATIA DE E4C-F1-B2b | Corte posterior liberou as portas | Aval de 24/11 08:41, K6 e tardias para Pauta DP. Remedir a guarda após O121. Q14. Migration ou gravado exportado exigem `!`. (PROMPTS.md:2870; BACKLOG.md:849.) |
-| 858 | F1. Recusas | FATIA DE E4C-F1-B2b | Lote pode sobreviver ao rollback | Caso sintético 01/01 10h, um ato desfeito e duas perguntas: publica recusa, deveria descartar o lote. Q16. Teto da dona. (chamados/services/fecho_runtime.py:24-39; disputa_emissao.py:2211-2215.) |
-| 858 | F2. Exceção | FATIA DE E4C-F1-B2b | Perde a segunda causa da falha | Caso sintético 01/01 10h, um veto seguido de RuntimeError: retorna `(None,vetadas)`, deveria tornar a exceção observável. Q16. Teto da dona. (chamados/services/fio.py:2107-2119.) |
-| 858 | F3. Comentário | FECHAR | Comentário obsoleto sem efeito | SAVEPOINT existe. Pessoas/dias não se aplicam ao comentário. Teto 0. (chamados/services/disputa_emissao.py:2200-2202; fio.py:2094.) |
-| 858 | F4. Data crua | FATIA DE E4C-F1-B2b | Leitor ainda contorna dia do juiz | Vigia pergunta pela data gravada. Q17, [nao medido]. Teto da dona. Arquivo `vigia_fio.py`. (chamados/services/vigia_fio.py:818-835; chamados/juizes.py:373-377.) |
-| 858 | F5. Dois significados | FECHAR | Dia civil da conversa tem significado próprio | Q17. Nenhum dano adicional comprovado. Mudança de migration exigiria `!`. Teto 0. (chamados/models.py:3457,3475; chamados/juizes.py:373.) |
-| 858 | F6. RED | JA FAZ | Matriz já distingue quatro abridores | Testes com mutantes distintos no código. Resultado de execução [nao verificado]. Teto 0. (chamados/tests/test_e4c_b2_cerca_retratar.py:599-624.) |
-| 858 | F7. Comentário | FECHAR | Escopo textual impreciso sem efeito | A cerca delimita o ato. Sem consulta de dano do comentário. Teto 0. (chamados/reconciliador.py:574-575; chamados/services/fio.py:2097-2099.) |
-| 858 | F8. Prévia | JA FAZ | Prévia lê o juiz composto | Q17, impacto contrafactual [nao medido]. Teto 0. (folha/previa.py:150-154; chamados/models.py:5184-5198.) |
-| 898 | Frase da folga | ESPERA PALAVRA | Conselho errado, recusa correta | Teste de 28/12 21h30, troca 29/12 e folga 15/02, 48 dias: manda esperar 31 dias, o correto é informar vínculo incompatível. Q18. Uma volta proposta, somente frase. (escala/folgas.py:762-769; colaboradores/tests/test_troca_de_posto_leva_a_escala.py:231-249; CORTES.md:4593.) |
-| 1047 | Juiz da porta | JA FAZ | Juiz registrado, leitores migraram | Juiz existe. Folha e vigia usam a tarefa do dia. Q10, nova medida [nao medido]. Cruza Pirâmide em `core/juizes.py`. Teto 0. (chamados/juizes.py:1940; core/juizes.py:155,313; folha/fora_da_folha.py:72-96.) |
-| 1061 | Parâmetro inerte | FECHAR | Parâmetro não altera a classe consumida | Emissor continua consumindo FURO_SEM_COBRANCA. Q19. Sem dano provado. Teto 0. (ponto/supra_juiz.py:395-452,549-552; ponto/management/commands/emitir_furo_retroativo.py:107-116.) |
-| 917 | Comentário | FECHAR | Escritor legítimo, comentário velho | Lei já atendida pela porta de gravação. Cruza livro dos toques em `ponto/views.py` e Pirâmide em `core/juizes.py`. Teto 0. (ponto/views.py:2592-2624; core/juizes.py:477-495.) |
-| 759 | 1. Soltar carga | ESPERA PALAVRA | Instrumento registrado sem construção | 13/11, pico 1237 MB, carga adicional 619 MB. DIFF exigido zero. Cruza livro dos toques em `vigiar_fio_morto.py`. Medir RSS do processo, pessoas/dias não se aplicam. Uma volta proposta. (BACKLOG.md:759; chamados/management/commands/vigiar_fio_morto.py:176-210.) |
-| 759 | 2. Teto de pico | ESPERA PALAVRA | Instrumento exige contrato próprio | `_carimbar` ainda não grava RSS. Limite proposto 1500 MB. Cruzamento no mesmo arquivo. Sem modelo histórico de RSS identificado [nao verificado]. Uma volta proposta. (vigiar_fio_morto.py:134-154,283-312; BACKLOG.md:759.) |
-
-**Palavras que faltam**
-
-- 898. Corte RESPOSTA-TROCA-DE-POSTO-2-3112-0201, 31/12 às 02:01, registro sem prazo até decisão. Ronald autoriza corrigir exclusivamente a frase quando a folga estiver fora do vínculo de destino? (CORTES.md:4593.)
-- 759. COMPLEMENTO-OTIMIZA-1, 13/11 às 16:53, registrado sem construção, após E3, com contrato próprio do instrumento. Literal em CORTES.md [nao verificado]. Ronald autoriza essa fatia do livro dos toques, incluindo a medição de RSS após o contrato? (PROMPTS.md:2245; BACKLOG.md:759.)
-
-**Pedido ao construtor:** nenhuma obra independente passou pela entrada. As fatias identificadas seguem suas donas e os dois cortes aguardam palavra. (CLAUDE.md:255-283.) [nao verificado]
-
-## 01/01 13:57 · sessao 7bdfb96d1118 · - · - · origem=Ronald (tmux)
-
-Leitura concluída e entregue ao agente principal, incluindo consultas, cortes e situações dos itens 848, 858, 1047 e 1049. Os dados históricos sem trilha suficiente foram marcados como [nao verificado].
-
-_2964 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2968 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
