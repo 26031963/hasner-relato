@@ -1,7 +1,17 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 08:25** · publicado em **01/01/2027 08:25** (UTC-3)
+> Ultima resposta processada: **01/01/2027 08:36** · publicado em **01/01/2027 08:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 08:36 · sessao b4ad13f54a8a · - · - · origem=Ronald (tmux)
+
+- **O108 (1, 2 e 3) — JA FAZ.** Admin, aplicativo e PDF chamam `espelho_do_colab` (`app/ponto/views.py:165`, `app/api/views.py:1347`, `app/relatorios/pdf_espelho.py:240-243`). Previsto, vínculos do período, faltias e efeitos de ausências entram pela autoridade comum (`app/ponto/services/espelho.py:1140-1157,1201-1202,1257`). DIFF histórico em 01/10: 340 colaboradores com furo alterado, 160 com abono, 862 comparados. Zero alteração de dinheiro (`app/docs/BACKLOG.md:1442`). Teto zero.
+
+- **PREVISTO-EM-DUAS-[nome] — FATIA DE O280.** Teto consulta o juiz em `app/ponto/motor_calculo_v2.py:1236-1243,1497-1511`; grade prefere a ata em `app/escala/services/leitor_celula.py:535-558`; `DiaPago` lê essa grade em `app/ponto/services/dia_pago.py:386-420`. O motor novo também consome o juiz (`app/ponto/calculador/alimentacao.py:642`). A grade calcula pelos marcos antes de observar batidas (`app/escala/utils.py:1794-1813`), salvo intermitente (`:2257-2259`). O histórico de 660 contra 139 em 01/10 é de uma pessoa (`app/docs/BACKLOG.md:1475`), a causa atual permanece [nao verificado]. Sonda enviada ao coordenador. Teto proposto de uma leitura e uma volta de bateria, condicionada à medida. Alterações no v2 aguardam `!` (`CLAUDE.md:123`, `app/docs/CORTES.md:5009`). Leis L-024, L-093, L-095.
+
+- **PREVISTO, guarda somente leitura — JA FAZ.** `app/ponto/services/fechamento.py:755-773,801-815` consulta exportadas e registra trilha exclusivamente quando grava. A medida devida usa `recalcular_fechamento_mes(mes,ano,somente_leitura=True,lavrar_dias_pagos=False,calcular_devido=True,retornar_objeto=True)` (`:678-679`). Teto zero.
+
+- **JANELA-DA-AUTORIDADE — JA FAZ.** Espelho e folha usam `limites_das_batidas_da_apuracao`, ±1 dia somente na busca (`app/ponto/services/espelho.py:1107`, `app/ponto/services/fechamento.py:884`, `app/ponto/janelas.py:9-18`). Histórico de 02/10, último dia aberto 92→13 colaboradores, total 420→330, dinheiro delta zero (`app/docs/BACKLOG.md:1490`). Residual da testemunha `app/folha/porta_export.py:77` ainda passa `fim+1`, mas restringe a comparação em `:115-117`. Dano residual [nao medido]. Sonda enviada ao coordenador. Nenhuma obra independente até dano provado.
 
 ## 01/01 08:25 · sessao 9a3f5832043d · ENTRADA-LOTE18-0101 · leitura · origem=Code
 
@@ -634,10 +644,4 @@ O39 supera expressamente O24. A Folha nova absorveu as portas de uso corrente. O
 
 O corte de 29/12 congela os saldos específicos da DIA e os lugares do contrato 20/20, com os três lugares de fechamento destinados à O280. Não estabelece identidade entre esses saldos e os três itens acima. `app/docs/CORTES.md:3688-3703`, `:3747-3750`.
 
-## 01/01 07:15 · sessao ceb336c22239 · - · - · origem=Ronald (tmux)
-
-- **MOTOR — BACKLOG:3423. JA FAZ.** A BO-B foi fechada (BACKLOG:1721). O motor credita os pares efetivamente fechados (`app/ponto/motor_calculo_v2.py:2951-3030`), e o teste de uma entrada solta exige zero (`app/ponto/tests/test_bob_dia_pago_se_contradiz.py:140-145`). A reprodução exata do col882, em 19/10, permanece [nao verificado]. Medido em 20/10: 1 pessoa, 1 dia, +9,85 h, 0,84 h noturnas. Caso para a bateria O280 se persistir. Teto zero para construção independente. Alterar motor v2 ou gravado exportado exige ! (`CLAUDE.md:123,193-195`).
-- **LAVRA — BACKLOG:3424. FECHAR.** O comando de recálculo é ato do DP, e a atualização ocorre por evento (`app/config/crons.py:1266-1276`, `app/ponto/services/fechamento.py:2323-2415`). O contador de projeções vencidas usa `derivado_em`, pois `atualizado_em` mede qualquer toque (`app/ponto/models.py:459-469`; `app/ponto/services/fechamento.py:2200-2228`). Medição de 20/10: 171 linhas em três datas, 37/47 regravadas após o corte, 21 por cron/outro ato. A FOLHA-ONLINE foi encerrada em 17/12, com 161/0/4 pessoas nas competências 10/11/12, e sua reabertura sob outro nome foi proibida (`app/docs/CORTES.md:1042`, `app/docs/BACKLOG.md:2667`). Sonda mínima: projeções vencidas e diferenças por causa contra a leitura real. Teto zero independente.
-- **EMIS — BACKLOG:1137. FECHAR.** O juiz considera `trabalha=False` dia sem trabalho, mesmo com ata de trabalho (`app/chamados/juizes.py:529-544`). A fábrica e o supra-juiz já o consultam (`app/chamados/services/fabrica_da_celula.py:110-113`, `app/ponto/supra_juiz.py:571-579`; corte `app/docs/CORTES.md:864`). A contradição literal ainda pode ser carregada pelo leitor (`app/escala/services/leitor_celula.py:532-564`). Medição de 31/10: 56/51/9 células, comps. 09/10/11. Pessoas, minutos e dano [nao medido]. Sonda mínima: conflitos, cobrança viva e diferença de previsto/realizado pelos leitores reais. Teto zero independente. Cruzamento potencial com a Pirâmide no contrato C18 (`app/core/juizes.py:314`).
-
-_2823 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2824 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
