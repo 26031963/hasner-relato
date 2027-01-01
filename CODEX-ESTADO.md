@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 16:08** · publicado em **01/01/2027 16:08** (UTC-3)
+> Ultima resposta processada: **01/01/2027 16:15** · publicado em **01/01/2027 16:15** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 16:15 · sessao 35dd37deee84 · PILULA-UMA-MEDIDA · verificador · origem=Code
+
+RESUMO: bloqueia 2 | fila 6 | proximo: corrigir rolagem da Folha e devolução do foco | onde: app/static/css/hasner-ponto.css:413
+
+**Bloqueios**
+
+1. **Folha cheia:** O bloco O que fazer pode trazer um parágrafo por dia da competência. Com 31 dias, pode ultrapassar a altura disponível. O cabeçalho não encolhe e a gaveta esconde o excesso. Antes, a gaveta inteira rolava. Abas e informações podem ficar inacessíveis. `app/templates/folha/_retrato_o_que_fazer.html:91-95`, `app/templates/colaboradores/partials/painel_colaborador.html:9`, `app/static/css/hasner-ponto.css:413-419`. Reprodução no navegador [nao verificado].
+2. **Foco dentro de Postos:** o botão Abrir é destruído quando seu conteúdo é substituído pela ficha. Ao fechar, a condição `isConnected` impede devolver-lhe o foco e G-4 fica incompleto. `app/templates/colaboradores/partials/painel_posto.html:61`, `app/templates/core/_drawer_generico.html:17,28,109`.
+
+**Portas e preservação**
+
+- Colaboradores e Postos usam endereço iniciado por `/colaboradores/`, produzido pelo mesmo chamador. `app/templates/core/_drawer_generico.html:128-147`.
+- Benefícios usa endereço literal compatível. `app/templates/colaboradores/beneficios_lista.html:86`.
+- As quatro portas da Folha usam a rota correta, inclusive Raio-X com a competência. `app/templates/folha/_gestao_lista.html:36`, `_gestao_colunas.html:18`, `_retrato_lista.html:61`, `_retrato_raiox.html:68-70`.
+- Central abre a ficha completa dos chamados. `app/templates/chamados/painel_gestao.html:463-468`.
+- Gestão de campo e Supervisores usam suas próprias rotas. `app/core/urls.py:58-60`, `app/templates/core/partials/_supervisores_script.html:578-585`.
+- GPS monta o mapa diretamente. Escala abre o detalhe cadastral. `app/static/js/geo-colab-map.js:28-51`, `app/templates/escala/_quem_usa.html:12`.
+- Posto, Vincular e as outras gavetas conservam seus títulos e molduras. `app/templates/core/_drawer_generico.html:15-21,39-45`.
+- Existe o caminho antigo de hospedagem fora da gaveta, mas nenhum hospedeiro ativo foi localizado. `app/templates/core/_drawer_generico.html:138-146`. Uso em produção [nao verificado].
+- Nome inteiro no cabeçalho, matrícula, CPF, cargo, foto e contador preservados. `app/templates/colaboradores/partials/_cabecalho_drawer.html:17-43`.
+- A volta continua identificando a mesma pessoa e reabrindo Espelho. `app/templates/core/_posicao_volta.html:147-151`, `app/templates/core/_drawer_generico.html:148-154`.
+- Os leitores de título da Gestão de campo, Supervisores e Escala tratam de outras gavetas. `app/core/tests/test_smoke_painel_campo.py:109`, `app/core/tests/test_smoke_supervisao_campo.py:1038`, `app/templates/escala/tipos_lista.html:105-110`.
+- Reativar mantém condição, confirmação, POST, CSRF e proteção de cadastro. `app/templates/colaboradores/partials/painel_colaborador.html:23-29`, `app/colaboradores/views.py:1707-1722`.
+- Empresa, posto, revisão, praça, escala, vigência, admissão, situação e senha permanecem. `app/templates/colaboradores/partials/painel_colaborador.html:74-120`.
+- Login, onboarding, instalação, data de instalação e último acesso conservam expressões e cores. `app/templates/colaboradores/partials/painel_colaborador.html:124-164`, `app/static/css/hasner-ponto.css:443-450,556-558`.
+- Perfil, Editar e Vincular mantêm os destinos. `app/templates/colaboradores/partials/painel_colaborador.html:11-22`.
+- As quatro abas passaram nas duas alturas desktop fornecidas. X, Esc e fundo devolvem o foco na lista. `app/colaboradores/tests/test_gaveta_da_ficha.py:54-68,115`.
+- Nenhuma colisão das novas classes localizada. `app/static/css/hasner-ponto.css:435-453`.
+
+**Fila**
+
+1. Lista vazia, sem paginação e paginação inteira no celular ainda sem prova geométrica. `app/colaboradores/tests/test_lista_no_modelo.py:31-35`.
+2. A caixa de mensagens integra o conteúdo rolável, antes da lista de mensagens. Visibilidade com mensagens extensas [nao verificado]. `app/templates/colaboradores/partials/painel_colaborador.html:185-211`.
+3. Rolagem das quatro abas no celular [nao verificado]. Há tratamento responsivo em `app/static/css/hasner-ponto.css:455-458`.
+4. GPS testado sem coordenadas, deixando o mapa real sem prova nessa troca. `app/colaboradores/tests/test_gaveta_da_ficha.py:69-73`.
+5. Escala vigente e Status APP positivo merecem prova com resposta real da view. O teste injeta dados positivos no HTML. `app/colaboradores/tests/test_gaveta_da_ficha.py:45,109-110`.
+6. As seis contagens de consultas são impressas, sem comparação automática com a BASE. `app/colaboradores/tests/test_gaveta_da_ficha.py:105-108`. Igualdade numérica [nao verificado].
+
+**Placar, teto e Proibido**
+
+- Os 18 defeitos plantados foram registrados como pegos pelo teste certo. `x_6_placar_inteiro.txt:12-29`. As mensagens individuais das falhas [nao verificado]. [nao verificado]
+- Foram registrados 1.032 testes, com o vermelho de `cura_nav0` e as repetições verdes fornecidas. `x_6_placar_inteiro.txt:1-11`, `x_5_placar.txt:1-3`. [nao verificado]
+- Pelo patch fornecido, produto 120 − 12 linhas movidas = **108/110**; testes **130/130**. Conferência independente contra Git [nao verificado]. [nao verificado]
+- Nenhuma alteração de view, rota, gravação, migration ou cabeçalho comum consta no patch fornecido. `app/colaboradores/views.py:1158,1711`.
+- RED anterior, fotografias e leitura final APROVA-DIFF [nao verificado].
 
 ## 01/01 16:08 · sessao 5b56d28a8cf6 · ENTRADA-LOTE44-0101 · leitura · origem=Code
 
@@ -955,23 +1001,4 @@ O arquivo `x_1_linhas.md` não existe na cópia. Usei o anexo da mensagem e as l
 - PROIBIDO — Segundo encanamento, juiz novo, motor, migration, produção ou deploy. app/docs/BACKLOG.md:1794.
 - TETO — Proposta de uma volta, pouso próprio de instrumento. Provar mesmo DIFF_FOLHA entre os pares e carimbo gravado intacto após `--lido`. app/docs/LEIS.md:133; app/docs/BACKLOG.md:1794.
 
-## 01/01 15:57 · sessao ffb52a8852e1 · - · - · origem=Ronald (tmux)
-
-| BACKLOG | Item | Saída | Motivo | Prova |
-|---|---|---|---|---|
-| 1693 | O243 | ESPERA PALAVRA | Corte de 29/12 mantém parada, placar 19/20. | CORTES.md:3750-3751 |
-| 1701 | O250 | JA FAZ | Medidor e escritor existem, pouso atual não verificado. | bin/gerar_estado.py:197 |
-| 1784 | O279 | ESPERA PALAVRA | Autoridade antiga retirada por corte posterior. | CORTES.md:1029 |
-| 1795 | O286 | FECHAR | Ensaio separado do PostgreSQL do cliente. | bin/sombra.sh:72-74 |
-| 1799 | O290 | FECHAR | Contadores e motivos derivados do retorno. | app/relatorios/management/commands/selo_leitores_no_mesmo_numero.py:309 |
-| 1800 | O291 | FECHAR | Horário derivado e números retirados da prosa. | RELATO-ARQUIVO.md:1455 |
-| 1822 | O313 | FECHAR | Medidor de interrupções integrado ao ESTADO. | bin/gerar_estado.py:218 |
-| 1861 | Exceção de import tardio | FECHAR | P14 pousou pela saída existente, sem novo instrumento. | BACKLOG.md:1153 | [nao verificado]
-
-O243 permanece parada por ordem expressa. A medição dos selos de host (BACKLOG.md:1550) tem escopo diferente do censo de testes individuais da O243. O item (d) já foi eliminado pela L-111 (app/chamados/juizes.py:2935). A lista ao DP e cadastro absorvem classes do item (b), e a lista de cadastro absorve o item (c1).
-
-O279 exige nova decisão porque a função que seria reutilizada foi retirada por corte Ronald de 12/12 (app/docs/CORTES.md:1029). **Mantém o pedido O279 após a retirada do alarme antigo?**
-
-Nenhuma obra independente abre deste grupo. As sondas e referências detalhadas foram enviadas ao agente principal.
-
-_3025 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3026 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
