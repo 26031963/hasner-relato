@@ -1,7 +1,108 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 15:29** · publicado em **01/01/2027 15:30** (UTC-3)
+> Ultima resposta processada: **01/01/2027 15:31** · publicado em **01/01/2027 15:31** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 15:31 · sessao d56e9313a45f · ENTRADA-LOTE36-0101 · leitura · origem=Code
+
+RESUMO: achado | proximo: nenhuma | onde: app/docs/BACKLOG.md:1468
+
+O128 já tem consumidor. O lote seletivo de HE continua faltando. A procedência das marcações perdeu apresentação no espelho. Restam 23 derivações de dia declaradas. Nenhuma justifica abrir obra independente agora. `app/templates/escala/_tipos_resultado.html:3`, `app/templates/ponto/gestao_he.html:213`, `app/templates/ponto/espelho.html:248`, `app/ponto/tests/test_contract_no_batida_date.py:173-339`.
+
+O anexo físico `x_1_linhas.md` estava ausente. Conferi as 19 linhas fornecidas contra `app/docs/BACKLOG.md`. A confirmação Git do hash ficou [nao verificado]. Produção atual [nao medido].
+
+### Conferência das 19 linhas
+
+- **1410 O128.** Já faz. A view entrega `quadros_barra` e o template inclui `_tipos_resultado`, que instala a barra. A volta está registrada em `app/docs/RELATO-ARQUIVO.md:50640`. Smoke atual [nao verificado]. `app/escala/views.py:490`, `app/templates/escala/tipos_lista.html:10`, `app/templates/escala/_tipos_resultado.html:3`.
+- **1412 O126.** Fechada. Os três leitores recebem três valores. Em 03/10, cron das 07:12 cairia com erro de desempacotamento; tela teve zero requisições afetadas. O problema de aridade acabou. `app/ponto/services/flip_auto.py:211,225,300`, `app/docs/BACKLOG.md:1412`.
+- **1414 O130.** No ar desde 04/10 10:02. Exemplo do compositor: em vez de “Em aberto”, “Em aberto (falta saída 19:00)”. Quando o marco é desconhecido, mantém a frase curta. Medidos 621 dias inicialmente e 2.405/16.161 após o ato. `app/ponto/services/dia_decidido.py:89,242`, `app/ponto/services/espelho.py:335`, `app/docs/BACKLOG.md:1414`.
+- **1437 O113 A/B/C.** Fechada. Em 02/10 08:45, 130/390/2.150 consultas passaram a 13/13/12; turno 139 contra 37 passou a 144 contra 144; justificativas 31 repetidas passaram a 31 na soma. O lote lê o juiz, recorta adesão e justificativas, pagina IDs. `app/colaboradores/services/situacional.py:170,180,210,258`, `app/colaboradores/views.py:3148`, `app/core/management/commands/lavrar_placar_situacional.py:71-78`.
+- **1448 O102.** Fechada em 30/09 22:3x. Ícone de 16px sobre texto de 9px passou a 10px. Espelho e calendário leem o partial; PDF imprime texto. Arquivo comum à aparência: CSS. `app/static/css/hasner-ponto.css:661-663`, `app/templates/core/_relogio_riscado.html:15`.
+- **1453 O1.** (1) PDF lê o dia do espelho; caso histórico col788, 21/09 14:53, pertencia a 20/09. (2) Cartão/TXT mediu zero nas duas competências antigas. (3) Hoje existem **23 sítios J**, 14 no motor v2 destinados à O280 e nove restantes. (4) A porta exige carimbo zero e recusa medida divergente. A tentativa de emendar essa regra em 22/12 foi revogada no mesmo dia. `app/relatorios/pdf_espelho.py:245-259`, `app/docs/CORTES.md:692,1522`, `app/ponto/tests/test_contract_no_batida_date.py:173-339`, `app/folha/porta_export.py:1377-1414`.
+- **1454 O2.** Fechada. Exemplo pela regra e código em 01/01/2027: final 31/12 aceito, final 01/01 recusado. Avulso e lote consultam a mesma função. `_F6` encerrado conforme registro. `app/relatorios/services.py:15-45`, `app/relatorios/views.py:1153,1254`, `app/docs/BACKLOG.md:1454`.
+- **1458 O6.** Já faz. Col712, 07/09 06:56, batida 93752, retratada 23/09 10:58. Porta exige motivo cadastrado e permissão nos dois atos; desfazer em sete dias. Três retratações humanas e um desfazer registrados historicamente. Hoje é ato do admin. Cruza o livro dos toques em `app/ponto/views.py:3545`. `app/ponto/services/retratar_humano.py:140-218`, `app/docs/BACKLOG.md:1458`.
+- **1459 O7.** (1) Medição fechada: col857 tinha 22 E/24 S, contra 57 E/9 S do col923. Remedição encontrou três pessoas. (2) Sete marcas antigas tinham pergunta de origem. **Saldo de apresentação:** o serviço fornece procedência, porém o espelho `ponto/espelho.html` imprime horário sem ela; o PDF ainda corta observações em 120 caracteres. Horários individuais das sete [nao verificado]. Caso de dado vai ao DP; apresentação cruza AEJ e calendário. `app/docs/RELATO-ARQUIVO.md:31295-31299`, `app/ponto/services/espelho.py:789-792`, `app/templates/ponto/espelho.html:248-272`, `app/relatorios/pdf_espelho.py:673-681`.
+- **1461 O9.** Absorvida em grande parte. PDF usa `espelho_do_colab`, inclusive rubricas e palavra do dia. Lote agora é job; antes, 14 minutos na requisição. Ainda consulta `turnos_do_colab` separadamente e o comparador existente testa minutos e abertura, sem cobrir toda a igualdade pedida. Histórico: zero em seis combinações, 341 pessoas. A dívida de espelho cruza AEJ e O280. `app/relatorios/pdf_espelho.py:245-259,628-641`, `app/relatorios/views.py:1284-1312`, `app/relatorios/management/commands/pdf_x_espelho_divergentes.py:73-109`, `app/docs/BACKLOG.md:1461`.
+- **1492 O14.** No ar desde 01/10 15:03. API usa o dia do juiz para cada PK e lê status lavrado. Saíram 1.349 avisos falsos em 126/368 pessoas, entraram 21 corretos. Smoke do celular [nao verificado]. Cruza ESMERIL-V2 e livro em `app/api/views.py:1460-1509`. `app/docs/BACKLOG.md:1492`.
+- **1493 O15.** Já faz, lista ao DP. Em 24/09, 292 dias de 23 pessoas; pautas 678/679/680. Classificação, pessoas, dias e orientação saem do passivo real. `app/ponto/services/dias_em_aberto.py:77-134`, `app/pautas/management/commands/pauta_dia_em_aberto.py:46-98`.
+- **1497 O19.** Servidor corrigido; log antes do parse, recusa explicada e corpo incompleto identificado. App superado pelo smoke de 16/11 14:59:45, HTTP 200, 2,3 MB, um aparelho. Falha anterior do col878 em 24/09 10:2x. Outros aparelhos [nao verificado]. Cruza ESMERIL-V2 em `app/api/views.py:1701-1780` e `app/api/corpo_recebido.py`. `app/docs/BACKLOG.md:1497`.
+- **1500 O22.** Já faz. Reverter rejeição exige motivo e usa escritor único. Com documento retorna a `aguardando_decisao`; sem documento, `aguardando_documento`. Medidos 55 rejeitadas tocando competência 10 e zero cobrindo dia. Cruza gaveta da ausência e livro em `app/templates/ponto/partials/painel_ausencia.html:328` e `app/ponto/views.py:2781`. `app/ponto/services/ausencia.py:1543-1608`, `app/docs/RELATO-ARQUIVO.md:31316`.
+- **1482 UI-RESPOSTA.** Fechada com smoke 09/10. Col267, chamado 8954, cinco respostas apagadas 50 minutos depois em 28/09. Col290, 30/09, resposta 19:07 contra marco 19:00: sete minutos, dentro da tolerância de dez. Hoje ambas as cascas leem a frase e o Reabrir anuncia quantidade. Cruza regra de pontualidade da O280 através de `app/chamados/juizes.py:2218`. `app/chamados/rotulos.py:114-155`, `app/templates/chamados/partials/modal_fio.html:288,412`, `app/templates/chamados/partials/_pergunta_card.html:106`, `app/docs/BACKLOG.md:1482`.
+- **1467 GESTÃO-HE-FATIA-1.** Já faz calendário e autorização individual. Col616 comp 09 tinha 13 decisões. Seleção múltipla continua faltando; autorização por período existe com prévia. `app/templates/ponto/gestao_he.html:200-216,261-295`, `app/ponto/services/autorizacao_he_periodo.py:256-277`.
+- **1468 GESTÃO-HE-FATIA-2.** (1) Barra seletiva ausente. (2) Selos continuam pulados. (3) Limite já existe, default 15, recusa automática com trilha. (a) `?dono=` funciona, controle visual ausente. (b) Cadastro tem gesto no Django Admin, via `EmpresaAdminForm` e `atualizar_empresa`. (c) Quatro leituras do limite em `ponto/views.py`, juiz da comparação único. Exemplo pela regra: duas pontas de oito minutos somam 16, acima de 15, pertencem ao admin. Quantas pessoas ainda precisam marcar dias [nao medido]. `app/ponto/views.py:603,673,819,958-968`, `app/templates/ponto/gestao_he.html:213`, `app/ponto/tests/test_tela_gestao_he_fatia2_lote_limite.py:102,174`, `app/colaboradores/admin.py:9-44`, `app/ponto/portas/he.py:306-326`.
+- **1489 COL369.** Medição fechada, cura de dado pendente. 26/09 e 27/09, pausas de 73 e 64 minutos, geraram 60 minutos de intra indevida cada. A inversão explicou 2,29h trabalhadas das 5,07h. Horários desses dois dias [nao verificado]. A lei posterior destina tipo trocado à lista do DP; O280 recebe casos de cálculo. `app/docs/BACKLOG.md:1489`, `app/docs/CORTES.md:3691-3702`, `app/ponto/motor_calculo_v2.py:595-634`.
+- **1386 REABERTURA-RECUSADA-DEDUP.** Cancelada em 01/11 19:35 e arquivada 18/12. Veto do dia já deduplica. Outros ramos ainda gravam a cada recusa. Dano a pessoa ou dinheiro [nao verificado]. `app/chamados/models.py:1273-1294,1504-1534`, `app/docs/RELATO-ARQUIVO.md:48103`, `app/docs/CORTES.md:1094`.
+
+### Sondas de produção, somente leitura, propostas e não executadas
+
+Usar `(mes,ano)=(12,2026),(1,2027)`, por empresa, `ini,fim=janela_fechamento(mes,ano,empresa)`. Para cartão, `fim_apurado=min(fim,hoje-1 dia)`. Contagem `N(pares)=(len({p for p,d in pares}),len(set(pares)))`, pessoas e pessoa-dias. `app/ponto/janelas.py:66`, `app/relatorios/services.py:35-45`.
+
+Em cada empresa, `Colaborador.objects.filter(empresa=empresa)`; para universo TXT, `classificar_export(empresa,mes,ano)` com `status=='entra'`, incluindo retenção HE quando o contador correspondente a inclui. `esp=espelho_do_colab(c,hoje,ini,fim,agora=agora,periodo_exato=True)`; `pdf=_coletar_dados_espelho(c,ini,fim,agora=agora,hoje=hoje)`. Todos os resultados 12/01 abaixo [nao medido]. `app/colaboradores/models.py:285-313`, `app/relatorios/management/commands/cartao_x_txt_divergentes.py:44-68`.
+
+| Item | Consulta ou sonda mínima |
+|---|---|
+| O128 | `N(CelulaDia.objects.filter(colaborador__empresa=empresa,data__range=(ini,fim_apurado),escala_geradora__isnull=False).values_list('colaborador_id','data'))` mede universo. Defeito visual exige render da rota. `app/escala/models.py:1980-1997` |
+| O126 | `avaliar_fila(dias=(agora.date()-ini).days+1,agora=agora)`; `N((i['cid'],i['dia']) for i in itens if ini<=i['dia']<=fim_apurado)`. Conta fila atual; simulação em memória. `app/ponto/services/flip_auto.py:258-331`, `app/ponto/services/simular_dia.py:27` |
+| O130 | `N((c.pk,d['data']) for d in esp['dias'] if d['veredito_dia']=='em_aberto' and frase_do_que_falta(d['falta_marcos']) and d['palavra_dia']=='Em aberto')`. `app/ponto/services/espelho.py:304-336,892` |
+| O113 A/B | Para cada dia já ocorrido, 08:45 local, comparar `turnos_abertos_de(colabs,t)` e `turno_aberto_de(c,t)`; `N` da diferença simétrica. Medir consultas com `montar_situacional` em páginas 30/100. Placar guardado tem uma linha por empresa; histórico de consultas [nao verificado]. `app/ponto/turnos.py:2461-2503`, `app/core/models.py:450-486` |
+| O113 C | `N(Justificativa.objects.filter(colaborador__empresa=empresa,status='pendente',data_turno__range=(ini,fim_apurado)).values_list('colaborador_id','data_turno'))`; comparar somas de `justif_pend` por recorte. `app/ponto/models.py:141-168`, `app/colaboradores/services/situacional.py:180,258` |
+| O102 | `N((c.pk,d['data']) for d in esp['dias'] if d['he_fora_da_janela'])` mede exposição; comprimento do ícone exige render. `app/ponto/services/espelho.py:845`, `app/static/css/hasner-ponto.css:662` |
+| O1(1), O9, O14 | `mapa=dia_das_batidas(c,ini,fim_apurado)`. Comparar conjuntos `(b.pk,b.tipo,d['data'])` de PDF/espelho e mapa de PK/dia usado no aplicativo. Contar diferenças por `N`; comparar também `palavra_dia`, `rubricas`, `realizado_aberto` dos dois dicts, incluindo datas ausentes. `app/ponto/turnos.py:3170`, `app/api/views.py:1470-1485`, `app/ponto/services/espelho.py:880,958` |
+| O1(2),(4) | `cartao_x_txt_divergentes --mes M --ano A --ids`; `pdf_x_espelho_divergentes --mes M --ano A --ids`; consultar `estado_da_porta(empresa,M,A)`. O TXT mensal não identifica sozinho o dia divergente. `N` diário pela comparação acima. `app/relatorios/management/commands/cartao_x_txt_divergentes.py:63-76`, `app/folha/porta_export.py:1377` |
+| O1(3) | Censo estático `J` de `REGISTRO`, contando os ordinais: 23. Para impacto, comparação por pessoa-dia das autoridades acima; os 23 sítios não equivalem a 23 pessoas. `app/ponto/tests/test_contract_no_batida_date.py:392-409` |
+| O2 | `RegistroPDFAuditavel.objects.filter(tipo='espelho_livre',filtros_json__origem='avulso',data_fim__range=(ini,fim))`; contar pares `(r.colaborador_id,r.data_fim)` quando `recusa_por_data_final(r.data_fim,localtime(r.gerado_em).date())` não for vazia. Lote: `LoteEspelho.objects.filter(mes=M,ano=A)` e mesma guarda para `data_fim` declarada, usando `criado_em`. Tentativas recusadas [nao verificado]. `app/relatorios/models.py:48-57,116-140`, `app/relatorios/services.py:101-115` |
+| O6 | `Batida.objects.filter(pk__in=dia_das_batidas(c,ini,fim_apurado),retratada_em__isnull=False)`; cruzar `LogAuditoria.objects.filter(modelo='Batida',acao__in=['retratar_batida_admin','desfazer_retratacao_batida'])` por `objeto_id`, contar dias das marcas pelo juiz. Necessidade de retratar demanda decisão humana. `app/ponto/models.py:27-59`, `app/core/models.py:349-370`, `app/ponto/services/retratar_humano.py:26-28` |
+| O7 | `bs=Batida.objects.filter(pk__in=dia_das_batidas(c,ini,fim_apurado)).exclude(origem='app')`; `procedencia(bs)`; `N((c.pk,mapa[b.pk]) for b in bs)` e estratos por `pergunta_origem_id`, carimbo e autor devolvidos. Censo E/S com a mesma janela, mínimo dez marcas, razão ≥3. `app/ponto/services/procedencia_batida.py:34-90` |
+| O15 | `passivo_da_competencia(empresa,M,A,limite=10)` devolve `colabs`, `dias`, `por_classe`, `top`. `app/ponto/services/dias_em_aberto.py:77-134` |
+| O19 | `LogAuditoria.objects.filter(acao='ausencia_recusa_avisada',modelo='Colaborador')`, pares de `objeto_id` e `valor_depois['data']` na competência. Cobre recusas avisadas de sobreposição. Para falha de câmera sem POST, contagem impossível pelo banco [nao verificado]. `app/api/views.py:1858,1914-1955` |
+| O22 | `Ausencia.objects.filter(colaborador=c,status='rejeitada',data__lte=fim_apurado)`; expandir com `dias_da_ausencia(a.tipo,a.data,a.data_fim,ini,fim_apurado)`, contar `N` das rejeitadas e das indevidamente devolvidas por `cobertura_ausencia_periodo(c,ini,fim_apurado,para='folha'/'cobranca')`. `app/ponto/models.py:753-819`, `app/ponto/turnos.py:3001,3056` |
+| UI-RESPOSTA | `PerguntaDisputa.objects.filter(colaborador__empresa=empresa,data_evento__range=(ini,fim_apurado),tipo_resposta__in=['hora','data_hora'])`; classificar respostas vigentes com `leitura_da_resposta(p)` e contar `N((p.colaborador_id,p.data_evento))` por direção/consequência. Quantidade corrigível: `perguntas_corrigiveis(p.disputa).count()`. `app/chamados/models.py:3051-3081`, `app/chamados/juizes.py:1989`, `app/chamados/templatetags/chamados_tags.py:171` |
+| HE 1467/1468 | `retrato,_=he_pendente_lavrado.ler(empresa,M,A)`; `vis=enriquecer(retrato,limite=empresa.limite_decisao_he_min,dono='admin',estado='sem_decisao')`; `N((c['colab'],d['data']) for c in vis['colabs'] for d in c['dias'] if ini.isoformat()<=d['data']<=fim_apurado.isoformat())`. Repetir `dono='sistema'`; conferir `DecisaoHE.objects.filter(colaborador__empresa=empresa,data__range=(ini,fim_apurado),revogada_em__isnull=True)` por origem. Cadastro: `Empresa.objects.values('pk','limite_decisao_he_min','janela_he_piso_min','janela_he_teto_min','janela_he_saida_teto_min')`. `app/ponto/services/he_pendente_lavrado.py:313`, `app/ponto/services/gestao_he.py:234,250-328`, `app/ponto/models.py:1357-1398`, `app/colaboradores/models.py:70-108` |
+| COL369 | Para cada dia do `mapa` do juiz, ordenar marcas apuráveis por `timestamp`, selecionar sequência `ESSE` e intervalo entre a segunda e terceira maior que o declarado no DNA de `CelulaDia`. Usar `_marcos_do_dia(c,d)[2]` para a pausa. Contar `N` dos candidatos e confrontar `DiaPago.objects.filter(colaborador=c,data=d,versao='motor')` com a regra e ata (`periodos_do_dia`). Valor errado confirmado exige leitura do caso. `app/ponto/models.py:27-59,320-344`, `app/ponto/services/veredito_celula.py:29-55`, `app/ponto/juiz_batida.py:225-263` |
+| DEDUP | `LogAuditoria.objects.filter(acao='reabertura_recusada',modelo='ChamadoColaborador').values('objeto_id','descricao','criado_em__date').annotate(n=Count('pk')).filter(n__gt=1)`; associar `ChamadoColaborador.pk`, `colaborador_id`, `celula.data`. Datas sem célula [nao verificado]. `app/core/models.py:349-370`, `app/chamados/models.py:52-66` |
+
+### Cortes, cruzamentos e tetos
+
+- **HE:** ordem de 01/10 20:5x segura barra e limite até a troca S5b; texto original separado no CORTES [nao verificado]. O motor novo ainda depende da fatia 12 para pagar. Barra e filtro cruzam `app/ponto/views.py` com o livro. **Ronald, libera agora a seleção de dias e filtro de dono, usando a prévia por rubrica da O214?** `app/docs/BACKLOG.md:1468,1785`, `app/docs/CORTES.md:3927-3938`.
+- **Dia da batida:** corte DIA-FECHA-PELO-CADASTRO de 29/12 01:45 congela sobra estrutural, manda escala e tipo à lista e guarda casos para O280. **Ronald, libera os nove sítios restantes do juiz do dia?** `app/docs/CORTES.md:3691-3708`.
+- **AEJ:** corte 31/12 18:49 autoriza dossiê e dois textos, construção só com outra palavra. **Ronald, inclui a procedência completa e a coerência do espelho na próxima fatia AEJ?** `app/docs/CORTES.md:4950-4970`.
+- Teto novo **zero voltas** para fechados, cadastro, listas e esperas. Fatias da dona só dentro do aval dela. Tocar v2, competência exportada, dado de escala/vínculo, migration ou retipagem em lote exige `!`. `CLAUDE.md:123-139,279-283`, `app/docs/LEIS.md:67,127`, `app/docs/CORTES.md:3705`.
+
+### Fecho
+
+| Linha | Item | Saída | Motivo | Prova |
+|---:|---|---|---|---|
+| 1410 | O128 | JA FAZ | Barra tem consumidor | `app/templates/escala/_tipos_resultado.html:3` |
+| 1412 | O126 | JA FAZ | Aridade corrigida | `app/ponto/services/flip_auto.py:300` |
+| 1414 | O130 | JA FAZ | Palavra composta na fonte | `app/ponto/services/dia_decidido.py:242` |
+| 1437 | A | JA FAZ | Lote e paginação corrigidos | `app/colaboradores/services/situacional.py:210` |
+| 1437 | B | JA FAZ | Soma pelo juiz | `app/core/management/commands/lavrar_placar_situacional.py:71` |
+| 1437 | C | JA FAZ | Justificativas por recorte | `app/colaboradores/services/situacional.py:259` |
+| 1448 | O102 | JA FAZ | Ícone próprio de 10px | `app/static/css/hasner-ponto.css:662` |
+| 1453 | 1, 2 | JA FAZ | Espelho comum e contador existente | `app/relatorios/pdf_espelho.py:245` |
+| 1453 | 3, motor | FATIA DE O280 | Quatorze sítios destinados à troca | `app/docs/BACKLOG.md:1951` |
+| 1453 | 3, saldo | ESPERA PALAVRA | Nove sítios congelados | `app/docs/CORTES.md:3700` |
+| 1453 | 4 | JA FAZ | Porta recusa carimbo divergente | `app/folha/porta_export.py:1410` |
+| 1454 | O2 | JA FAZ | Guarda compartilhada | `app/relatorios/services.py:15` |
+| 1458 | O6 | JA FAZ | Porta humana existente | `app/ponto/services/retratar_humano.py:159` |
+| 1459 | 1, 2 dados | LISTA AO DP | Conferir marcas e lastro | `app/docs/CORTES.md:3697` |
+| 1459 | Procedência | ESPERA PALAVRA | Saldo do espelho cruza AEJ | `app/templates/ponto/espelho.html:248` |
+| 1461 | Fonte e lote | JA FAZ | Espelho comum e job | `app/relatorios/views.py:1292` |
+| 1461 | Selos e resíduo | ESPERA PALAVRA | Coerência integral ainda sem prova | `app/docs/CORTES.md:4965-4968` |
+| 1492 | O14 | JA FAZ | API lê dia julgado | `app/api/views.py:1461` |
+| 1493 | O15 | LISTA AO DP | Pauta existente | `app/ponto/services/dias_em_aberto.py:77` |
+| 1497 | Servidor | JA FAZ | Recusas explicadas | `app/api/views.py:1914` |
+| 1497 | App | FECHAR | Smoke superou erro relatado | `app/docs/BACKLOG.md:1497` |
+| 1500 | O22 | JA FAZ | Rejeição reversível com trilha | `app/ponto/services/ausencia.py:1543` |
+| 1482 | UI-RESPOSTA | JA FAZ | Frase e confirmação comuns | `app/templates/chamados/partials/modal_fio.html:412` |
+| 1467 | Fatia 1 | JA FAZ | Calendário decide dia individual | `app/templates/ponto/gestao_he.html:261` |
+| 1468 | 1, 2, a | ESPERA PALAVRA | Seleção e filtro aguardam troca | `app/docs/BACKLOG.md:1468` |
+| 1468 | 3, b | JA FAZ | Limite e cadastro disponíveis | `app/colaboradores/admin.py:9-44` |
+| 1468 | c | FECHAR | Comparação centralizada, dano não demonstrado | `app/ponto/portas/he.py:306` |
+| 1489 | Medição | FECHAR | Escopo de medição cumprido | `app/docs/BACKLOG.md:1489` |
+| 1489 | Correção | LISTA AO DP | Marca invertida recebe tratamento cadastral | `
+
+[truncado em 20000 de 20384 caracteres]
 
 ## 01/01 15:29 · sessao ded8a271772c · ENTRADA-LOTE35-0101 · leitura · origem=Code
 
@@ -706,15 +807,4 @@ Pousos registrados em 01/11 e 05/11. Medida histórica de 01/11: 373 perguntas v
 
 **Nenhuma obra independente abre.** As fatias D3 ficam condicionadas à medição, a CCT e o teste do ESMERIL esperam palavra. Não cabe pedido de construtor agora. `CLAUDE.md:264-283`, `app/docs/BACKLOG.md:1045,1854`, `app/docs/CORTES.md:3751`.
 
-## 01/01 14:24 · sessao 4ca3f7c675c0 · - · - · origem=Ronald (tmux)
-
-1158–1161 continuam registradas em `app/docs/BACKLOG.md:1158-1161`, com RED declarado em `app/ponto/tests/test_d3_impressao_cobre_insumos.py:172-228`. A dona comum é 1158, pela impressão incompleta. O programa original encerrou em 11/12, mas os quatro RED permanecem (`app/docs/BACKLOG.md:972`).
-
-- **1158:** corrigidos os caminhos de regeneração ordinária e reversão. `recalculo=False` continua sem julgamento imediato genérico, com exceção de folga cobrada. Medida histórica de 23/10: 235 dias, 77 pessoas, 147 lavras anteriores ao julgamento. `app/ponto/tests/test_ordem_regen_julga_antes_do_dinheiro.py:4-24,90-116`; `app/ponto/portas/celula.py:402-407,560-580,1590-1621`.
-- **1159:** troca de escala ainda não integra diretamente o hash. As portas já regeneram futuras. O caso de restauração sem geradora tem dona O280 (`app/colaboradores/services/vinculo.py:1147-1160`; `app/docs/BACKLOG.md:3597`). Passado congelado segue L-020.
-- **1160:** `post_save` e `post_delete` já existem, trabalhando nas futuras. Passado permanece com a lacuna (`app/core/signals.py:19-48`; `app/ponto/services/cadastro_futuro.py:70-91`).
-- **1161:** CCT segue fora do hash do cartório. O dinheiro tem carimbo separado, limitado a quatro atributos, e a tolerância é matéria da O280 (`app/core/regua_cct.py:463-485`; `app/ponto/calculador/pontualidade.py:148`; `app/docs/CORTES.md:4640`).
-
-Sondas exatas, referências e limites foram enviados ao agente principal. Impacto em 12/2026 e 01/2027 [nao medido]. Sem caso produtivo fornecido, nenhuma construção independente demonstrou satisfazer `CLAUDE.md:255-283`.
-
-_2978 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2979 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
