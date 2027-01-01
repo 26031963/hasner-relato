@@ -32704,3 +32704,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:44 superado ACABAMENTO-LAUDO-FILA verif_data/r.rc (06:43 rc=2) -- esperava a prova verde; a leitura sai sobre o commit da volta
 - 06:45 colhido GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO construtor_2/r.rc (06:43 rc=0): a frase de encerrar sai da pergunta; 16 e 60 linhas; prova e leitura da volta largadas
 - 06:47 colhido ACABAMENTO-LAUDO-FILA construtor_data2/r.rc (06:45 rc=0): três linhas do teste de navegador no formato novo; 4 e 30 linhas; prova com a pasta inteira da Folha
+- 06:49 colhido GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO r_2/r.rc (06:46 rc=0): dez de dez defeitos pegos, 107 testes verdes
+- 06:49 colhido GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO verif_2/r.rc (06:48 rc=0): verde, fila 3; pronta para o comboio c72

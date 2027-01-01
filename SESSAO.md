@@ -6,10 +6,12 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 01/01/2027 06:46:42.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (44.6 MB). Acoes na janela: **1165**.
+**Medido em 01/01/2027 06:52:01.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (44.6 MB). Acoes na janela: **1167**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 06:48:59 | Bash |  | `cd /home/ronald/saas-hasner; O=GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO; p(){ local t=$(mktemp); { echo "- $(date +%H:%M): $2"; cat $1 2>/dev/null; } > $t && cat $t > $1; rm -f $t; } p logs/$O/PROXIMO.md "provada e lida verde (r_2 e verif_2); mão dupla, entra no comboio c72 com a Folha e a troca de posto -- travada por: logs/CENTRAL-DE-ACAO-LISTA-F5/c72/rodada_h/suite/r.rc" printf '%s\n' "colhido $O r_2/ ...` |
+| 06:48:48 | Bash |  | `cd /home/ronald/saas-hasner; O=GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO; cat logs/$O/r_2/r.rc; cut -c1-210 logs/$O/r_2/placar.txt; cut -c1-700 logs/$O/verif_2/r.md` |
 | 06:46:02 | Bash |  | `cd /home/ronald/saas-hasner; O=ACABAMENTO-LAUDO-FILA; W=$(cat logs/$O/construtor_data2/wt.txt); git -C $W add app/folha/tests/test_gestao_folha.py app/folha/tests/test_smoke_gestao_folha.py; git -C $W commit -q --amend --no-edit; S=$(git -C $W rev-parse HEAD); git update-ref refs/rescaldo/folha-data-2 $S; D=logs/$O/r_data2; mkdir -p $D/mut; echo $S > $D/sha.txt; cp logs/$O/r_data/mut/*.patch $D/mu ...` |
 | 06:45:49 | Bash |  | `cd /home/ronald/saas-hasner; O=ACABAMENTO-LAUDO-FILA; D=logs/$O/construtor_data2; W=$(cat $D/wt.txt); cut -c1-500 $D/r.md; git -C $W diff --numstat HEAD~1; git -C $W diff; git -C $W status --porcelain` |
 | 06:44:39 | Bash |  | `cd /home/ronald/saas-hasner; O=GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO; W=$(cat logs/$O/construtor_2/wt.txt); S0=$(git -C $W rev-parse HEAD); git -C $W add app/core/atos_de_gestao.py app/core/tests/test_painel_campo.py; git -C $W log -1 --format=%B \| sed 's/encerrar as perguntas de alguém/encerrar uma pergunta/' > /tmp/claude-1001/s/283555008708/scratchpad/msg_atos.txt; grep -c "encerrar uma pergunta"  ...` |
