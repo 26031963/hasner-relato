@@ -180,7 +180,7 @@ lista — ela e o que esta EM PE._
 | **O169** | O CHAMADO DE CLUSTER MORRE POR IDADE, NAO POR LASTRO -- E ISSO E LEI NA MESA DELE | BAIXA INVENTARIO-PODA 07/12: A (prova lo |
 | **O170** | JUIZ-DE-CHAMADO: OS 12 GANCHOS, COM OS 4 PRE-REQUISITOS NA FRENTE | espera corte |
 | **O171** | FECHADA 01/01 08:43 | espera corte |
-| **O172** | A `impressao_insumos` NAO IDENTIFICA O DIA QUE A GEROU | achado de carona do O142, **nao tocado** |
+| **O172** | FECHADA (lote 22, 09:14 01/01). | achado de carona do O142, **nao tocado** |
 | **O173** | O SELO DO IMPORT TARDIO TEM A DIRECAO INVERTIDA | **O RED DELE MORREU NO DEPLOY DAS 10:02* |
 | **O174** | CRON E WORKER SAO DOIS SISTEMAS ENTRE UM DEPLOY E OUTRO, e isso nao esta escrito | achado 04/10 01:5x |
 | **O175** | O BACKFILL DO NUCLEO NAO TEM GUARDA DE COMPETENCIA EXPORTADA | espera `!` |
