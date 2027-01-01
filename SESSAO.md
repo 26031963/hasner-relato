@@ -6,10 +6,11 @@ _Gerado por `bin/relato.sh` (timer de 5 min). Hora em BRT. **Sem a saida dos com
 raspagem do RELATO, e o selo de publicacao sem nome mede este arquivo tambem -- necessario,
 porque comando do Code ja carregou nome real numa sonda._
 
-**Medido em 01/01/2027 07:33:39.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (46.7 MB). Acoes na janela: **1232**.
+**Medido em 01/01/2027 07:38:45.** Transcript: `e7e4c0bc-59aa-4565-921a-14d54bbd8555.jsonl` (46.7 MB). Acoes na janela: **1233**.
 
 | hora | ferramenta | o que | comando |
 |---|---|---|---|
+| 07:36:09 | Bash |  | `cd /home/ronald/saas-hasner; M=$(mktemp); touch -d @$(( $(date +%s) - 180 )) $M; python3 bin/rc_sem_colher.py; r=$?; [ $r = 0 ] && { timeout 300 bash -c "until find logs -mindepth 2 -name '*.rc' -cnewer $M 2>/dev/null \| grep -q . && { python3 bin/rc_sem_colher.py; s=\$?; [ \$s != 0 ]; }; do /usr/bin/sleep 5; done; exit \$s"; t=$?; [ $t = 3 -o $t = 124 ] \|\| r=$t; }; [ $r = 0 -o $r = 3 ]; date +% ...` |
 | 07:31:03 | Bash |  | `cd /home/ronald/saas-hasner; N=ENTRADA-LOTE16-0101; D=logs/$N; mkdir $D \|\| exit 1; for o in INTERVALO-SALDO-1212-1833 REG-EXTERNA-FATO-DE-CHAO DESCARTADAS-SEM-LEITOR DIA-FILA-CONTEXTO-SEM-DIA DIA-FILA-CUSTO-DAS-CARGAS DIA-FILA-CARTORIO-PISO-CIVIL DIA-FILA-COMPLETUDE-HISTORICA ABONO-SALDO-DE-TELA-E-CACHE PAUTA-08-FILA-OPUS SITUACAO-E-LAMPADA; do grep "^\| $o \|" app/docs/BACKLOG.md; done > $D/x_1 ...` |
 | 07:30:48 | Bash |  | `cd /home/ronald/saas-hasner; H=$(date +%H:%M); H=$H python3 - <<'E' import os H=os.environ['H']; p='/home/ronald/saas-hasner/app/docs/BACKLOG.md'; B=open(p,encoding='utf-8').read().split('\n'); R='(logs/ENTRADA-LOTE15-0101/r.md)'; F=f'**FECHADA 01/01 {H}** {R}: ' def poe(k,o,t): l=B[k]; n=l.replace(f'\| {o} \| ',f'\| {o} \| {t} ',1); assert n!=l and n.count('\|')==l.count('\|'),o; B[k]=n r=[k for  ...` |
 | 07:30:31 | Bash |  | `cd /home/ronald/saas-hasner; D=logs/ENTRADA-LOTE15-0101/medida; python3 - <<'E' p='/home/ronald/saas-hasner/logs/ENTRADA-LOTE15-0101/medida/sonda.py'; s=open(p).read(); s=s.replace("filter(ativo=True)","filter(data_demissao__isnull=True)"); a=s.index(' falt = {'); z=s.index(' ativos = '); open(p.replace('sonda.py','sonda_ficha.py'),'w').write(s[:a]+s[z:]) E bash bin/sonda_leitura.sh $D/sonda_ficha ...` |
