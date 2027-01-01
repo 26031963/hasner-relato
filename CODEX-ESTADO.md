@@ -1,7 +1,107 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 12:48** · publicado em **01/01/2027 12:48** (UTC-3)
+> Ultima resposta processada: **01/01/2027 12:49** · publicado em **01/01/2027 12:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 12:49 · sessao 4d7e620cde41 · AEJ-GERADOR · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir RED-CERTO, mutantes e suite | onde: app/ponto/tests/test_livro_da_marcacao.py:86
+
+Diff entregue na cópia, sem commit, sobre a base `80952783f023e0858666f9cd961d56d12945d43a`.
+
+### L-1 a L-11
+
+| Lei | Implementação | Onde |
+|---|---|---|
+| L-1 | Modelo `ToqueMarcacao` com IDs escalares | `app/ponto/models.py:120` |
+| L-2 | Duas restrições únicas parciais e índice | `app/ponto/models.py:130` |
+| L-3 | Gatilho imutável com reversão | `app/ponto/migrations/0084_livro_da_marcacao.py:32` |
+| L-4 | Escritor único, atomic próprio e `engolir` | `app/ponto/livro_marcacao.py:16` |
+| L-5 | Captura anterior às recusas e preservação do erro de parsing | `app/api/views_core.py:399`, `app/api/views.py:421` |
+| L-6 | Captura POST com tratamento da confirmação | `app/ponto/views.py:272` |
+| L-7 | Contagens em conjunto, incluindo os seis motivos | `app/ponto/livro_marcacao.py:50` |
+| L-8 | Primeira meia-noite após a migration | `app/ponto/livro_marcacao.py:44` |
+| L-9 | Contadores e carimbo do vigia | `app/chamados/management/commands/vigiar_fio_morto.py:216` |
+| L-10 | Registro da porta de escrita | `app/core/portas.py:115` |
+| L-11 | Adequação dos três testes vizinhos | `app/chamados/tests/test_o261_vigia_fio.py:953`, `app/chamados/tests/test_e4a2_c5_memoria.py:136`, `app/core/tests/test_fio_mudo_placar.py:134` |
+
+### Teto
+
+| Categoria | Linhas acrescentadas | Limite |
+|---|---:|---:|
+| Produto, incluindo migration | 178 | 200 |
+| Testes | 320 | 320 | [nao verificado]
+
+Contagem por `git diff --numstat HEAD`, complementada pelos três arquivos novos. Os seis motivos foram preservados.
+
+### RED-CERTO
+
+Os 16 testes novos estão em `app/ponto/tests/test_livro_da_marcacao.py`. A ausência do livro na BASE produz a falha explícita da linha 49. Os motivos específicos a conferir são:
+
+| Linha | Caso |
+|---:|---|
+| 86 | Férias, nas duas APIs, sem testemunha do toque |
+| 100 | Desligado e situação inválida, sem testemunha |
+| 111 | Repetição e oposto colado descartados |
+| 127 | Ausência de deduplicação por instante, texto ilegível e tipo |
+| 141 | Duas chegadas sem hora sem registro individual |
+| 148 | Ausência do contrato de exclusão de tipo inválido |
+| 157 | Ausência da prova de preservação do parsing |
+| 171 | Navegador e confirmação solta sem registro |
+| 182 | Ausência da prova da confirmação vinculada e saída |
+| 198 | Ausência de isolamento da falha de INSERT |
+| 222 | Ausência da proteção do banco contra UPDATE e DELETE |
+| 236 | Ausência do escritor e da prova de custo |
+| 253 | Ausência do contador de batidas sem toque |
+| 265 | Ausência da associação por hora e confirmação tardia |
+| 284 | Ausência da contagem por motivo |
+| 297 | Ausência do corte temporal pela migration |
+
+Vermelhos efetivamente executados e verdes após a cura **[nao verificado]**.
+
+### Doze defeitos para plantar
+
+Todos os testes indicados abaixo pertencem a `app/ponto/tests/test_livro_da_marcacao.py`.
+
+| Nº | Arquivo e trecho literal | Mutação | Teste que deve cair | [nao verificado]
+|---:|---|---|---|
+| 1 | `app/api/views_core.py:399` — `erro_toque = toque_da_api(...)` | Mover após as recusas | Linha 86 |
+| 2 | `app/api/views.py:421` — `erro_toque = toque_da_api(...)` | Mover após as recusas | Linha 86 |
+| 3 | `app/api/views_core.py:399` — chamada antecipada | Executar somente após nascer a batida | Linha 111 |
+| 4 | `app/ponto/migrations/0084_livro_da_marcacao.py:22` — `fields=['colaborador_id', 'tipo', 'hora_lida']` | Remover `tipo` das chaves | Linha 127 |
+| 5 | `app/ponto/views.py:275` — `if not confirmou:` | Trocar por `if True:` | Linha 182 |
+| 6 | `app/ponto/views.py:273` — `request.POST.get('tipo') == 'E' and` | Remover a condição de tipo | Linha 182 |
+| 7 | `app/ponto/migrations/0084_livro_da_marcacao.py:38` — `BEFORE UPDATE OR DELETE` | Trocar por `BEFORE DELETE` | Linha 222 |
+| 8 | `app/ponto/livro_marcacao.py:27` — `with transaction.atomic():` | Remover o bloco atomic | Linha 198 |
+| 9 | `app/ponto/livro_marcacao.py:36` — `return exc` | Trocar por `return None` | Linha 157 |
+| 10 | `app/ponto/livro_marcacao.py:54` — `then=Value(catorze)` | Trocar por `then=Value(cinco)` | Linha 265 |
+| 11 | `app/ponto/livro_marcacao.py:50` — exclusões de canal | Remover ambas as exclusões | Linha 253 |
+| 12 | `app/ponto/livro_marcacao.py:64` — `max(ini, comeco) if comeco else ini` | Trocar por `ini` | Linha 297 |
+
+Mutantes complementares para as demais regras:
+
+- Tornar incondicional a unicidade da hora crua → teste 141. [nao verificado]
+- Remover o filtro de tipo → teste 148. [nao verificado]
+- Suprimir toda confirmação preenchida → teste 171. [nao verificado]
+- Acrescentar uma consulta antes do INSERT → teste 236. [nao verificado]
+- Substituir os motivos por `sem_motivo` → teste 284. [nao verificado]
+
+A execução dos mutantes permanece **[nao verificado]**.
+
+### Consultas e exceções
+
+- **3 consultas previstas por toque**, abertura da transação, INSERT e fechamento. Há teste do teto em `app/ponto/tests/test_livro_da_marcacao.py:236`. Medição real e latência **[nao verificado]**.
+- **1 `except` novo**, o previsto por L-5, em `app/ponto/livro_marcacao.py:34`.
+- **0 fallbacks novos**.
+- Hora crua limitada a 64 caracteres, com interpretação feita sobre o valor integral. `app/ponto/livro_marcacao.py:24`.
+
+### Entrega e pendências
+
+Sintaxe dos 12 arquivos conferida por AST. `git diff --check` passou. Maior função de teste nova com 23 linhas. [nao verificado]
+
+Suíte, banco, medição de desempenho, REDs executados e certificação pelo opus ficam pendentes para a sessão **[nao verificado]**. [nao verificado]
+
+PERGUNTAS DE LEI: 0
 
 ## 01/01 12:48 · sessao f8d3b821d160 · HAIKU-OPERADOR-FAZ · verificador · origem=Code
 
@@ -1242,37 +1342,4 @@ O gabarito `segundos limite` exige exatamente trabalho `473.98333333333335` e de
 
 **6. Defeitos plantados.** Conferidos em memória: retirar limpeza do saldo → a fica vermelha; forçar furo False → b fica vermelha; retirar corte do resto → a volta a ter descoberto `5.684341886080802e-14` e furo True (lavratura_dia.py:60,97,102). Nenhum arquivo alterado. Suíte integral e aprovação final [nao verificado].
 
-## 01/01 10:57 · sessao 5e49803f42f2 · O280 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 5 | proximo: fechar o brief e o censo da fatia 10 | onde: CLAUDE.md:222 [nao verificado]
-
-**a) Conferência individual**
-
-- (1) Verde. B3 exige liberação do Ronald. A fatia 8 pode sair do c73 sem segurar as outras três. `.claude/skills/paradas-e-avais/SKILL.md:20`, anexo `x_1_aval.txt:4`.
-- (2) Verde. O corte autoriza expressamente a última volta pela classe do defeito e emenda o teto anterior. `CLAUDE.md:222`, `app/docs/CORTES.md:5095`, anexo `x_1_aval.txt:5`.
-- (3) Verde. A contagem informativa e o aviso mensal respeitam a saída simples autorizada pelo Ronald. `CLAUDE.md:270`, anexo `x_1_aval.txt:6`. [nao verificado]
-
-**b) Tetos e condições**
-
-- Fatia 10: uma volta, 5 linhas de produto e 12 de teste. Seguram os três pontos enumerados no aval. Se falhar, guarda com AVISO, sem PAREI. Anexo `x_1_aval.txt:5`. [nao verificado]
-- Descartadas: uma volta, 15 linhas de produto e 25 de teste. Sem alarme ou cron novo. Aviso mensal e cura do push na fila. Anexo `x_1_aval.txt:6`. [nao verificado]
-- O rito proposto confere com `CLAUDE.md:150`, `CLAUDE.md:175` e `.claude/skills/cura-e-selos/SKILL.md:51`.
-
-**c) Competência, carimbo e ESTADO**
-
-- `competencia_do_dia_entregue(dia, empresa, memo=None)` compõe a janela da empresa com o juiz K6. `app/chamados/services/vigia_fio.py:839`.
-- Cabe no recorte por empresa e janela de competência, com exclusão em consulta das janelas entregues. Há precedente de leitura em lote do K6 em `app/chamados/services/tarefa_do_dia.py:640`. A função `descartadas(qs)` aceita o recorte. `app/api/hora_do_aparelho.py:156`.
-
-**d) Horas**
-
-- Reusar `JANELA_ATRASO_H = 48`. O recorte é estritamente `timestamp - timestamp_dispositivo > 48h`, excluindo relógio adiantado. `descartadas` conserva sua tolerância original de 0,05h. `app/api/hora_do_aparelho.py:63`, `app/api/hora_do_aparelho.py:174`.
-
-**Observações para os briefs**
-
-1. Aval novo lido pelo anexo. Ref guardada, código da fatia 10 e estado efetivo da produção [nao verificado].
-2. Preservar B11 e a prova anterior do dinheiro, nas quatro competências, com mesmo banco e relógio, incluindo a medida de desempenho. `app/docs/CORTES.md:3934`, `app/docs/CORTES.md:5095`.
-3. Fixar no brief qual dia governa o recorte quando aparelho e gravado atravessam a competência. `app/ponto/janelas.py:72`, `app/docs/LEIS.md:125`.
-4. Há precedente de contador sem esperado. Nenhum selo geral exigindo esperado ou dono foi identificado [nao verificado]. O selo compara o dicionário inteiro do censo e precisa acompanhar a chave nova. `app/core/tests/test_fio_mudo_placar.py:292`, `app/chamados/tests/test_o261_vigia_fio.py:950`.
-5. O ESTADO percorre automaticamente apenas os esperados divergentes. O contador informativo precisa de leitura explícita para aparecer inclusive quando zero, dentro do teto. `bin/fio_estado.py:125`, `bin/fio_estado.py:191`.
-
-_2910 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2911 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
