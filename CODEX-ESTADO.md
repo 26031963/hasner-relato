@@ -1,7 +1,41 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 11:41** · publicado em **01/01/2027 11:41** (UTC-3)
+> Ultima resposta processada: **01/01/2027 11:46** · publicado em **01/01/2027 11:46** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 11:46 · sessao de139aabcb23 · AEJ-GERADOR · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 4 | proximo: dossiê curto de construção | onde: .claude/skills/fila-e-dossie/SKILL.md:34
+
+**a) Conferência item por item**
+
+1. Verde. Capturar antes das recusas preserva a L-030 e suas exceções vigentes. `app/docs/LEIS.md:78`
+2. Verde. Deduplicação e confirmação única respeitam o corte literal e o fluxo do navegador. `app/ponto/views.py:337`
+3. Verde. Escritor único, proteção no banco e apuração preservada atendem às L-007 e L-025. `app/docs/LEIS.md:65,76`
+4. Verde. Isolar a falha do livro é coerente com a proteção da batida. `app/core/observ.py:129`
+5. Verde. O vigia pode publicar ambas as contagens sem novo juiz ou cron. `.claude/skills/crons-e-tabuleiro/SKILL.md:16`
+6. Verde. Contrato das partes seguintes somente em leitura, conforme o aval fornecido (`x_1_aval.txt:10`, anexo). [nao verificado]
+7. Verde. Registro da tela e retirada futura do importador, cuja página já está desativada. `app/ponto/views.py:61`
+
+**b) Teto e vez.** Leitura correta. 200 linhas de produto, 320 de teste, incluindo migration, duas voltas e exatamente os cinco bloqueadores enumerados. Guardar com AVISO se não fechar. A precedência das telas e o adiamento das outras peças estão expressos no aval (`x_1_aval.txt:12-15`, anexo). [nao verificado]
+
+**c) Proteção no banco.** Há molde parcial em `app/colaboradores/migrations/0061_contas_e_setores.py:61-87`. O gatilho `concessao_fixa` recusa todo DELETE e alterações dos campos protegidos. A instalação usa `RunSQL` na linha 286. Tabela integralmente imutável [nao verificado].
+
+**d) Erro engolido e custo**
+
+- `registrar_engolido` registra ERROR e incrementa o contador em `app/core/observ.py:73-83`. As duas APIs já o utilizam em `app/api/views_core.py:771` e `app/api/views.py:787`.
+- Sim, SAVEPOINT e RELEASE contam como duas consultas pelo critério vigente. Uma inserção isolada consumiria a terceira. Há exceção nominal para outra obra, inaplicável automaticamente aqui. `app/ponto/tests/test_selo_chokepoint_escrita.py:110,124`
+
+**e) Vigia.** Cabe. A primeira contagem entra em `censo` e `esperado`, fora das listas de alarme. A informativa entra somente no carimbo. O ESTADO já percorre genericamente as diferenças. `app/chamados/management/commands/vigiar_fio_morto.py:288-308`, `bin/fio_estado.py:125-126,191-195`
+
+**Observações que não seguram**
+
+1. O dossiê curto deve incluir contrato de entrada, matriz RED, padrão nomeado e cruzamento de arquivos em voo. `.claude/skills/fila-e-dossie/SKILL.md:34`
+2. O espelho precisará considerar o livro cru na fatia futura, conforme a L-025. `app/docs/LEIS.md:76`
+3. Incluir no acompanhamento após o pouso o primeiro dia inteiro com contagem zero, além do AVISO de sete dias (`x_1_aval.txt:17`, anexo). [nao verificado]
+4. Anexos físicos, hash Git, situação atual das vagas e disponibilidade do c74 [nao verificado].
+
+Todos os sete itens seguem.
 
 ## 01/01 11:41 · sessao 582ac6fb52c3 · O280 · construtor · origem=Code
 
@@ -988,58 +1022,4 @@ Teto proposto de uma volta de medição para cada pendência. Construção em O2
 
 Sondas detalhadas e evidências encaminhadas ao agente principal. Nenhuma consulta em produção executada.
 
-## 01/01 10:39 · sessao 2a1ac52480c1 · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: achado | proximo: Code executar RED, mutantes e suíte | onde: app/colaboradores/tests/test_postos_no_modelo.py:59
-
-Construção entregue na cópia, sem commit. [nao verificado]
-
-### Decisões
-
-| Item | Entrega | Onde |
-|---|---|---|
-| P-1 | H1 com total | `postos.html:22` |
-| P-2 | Campos do modelo, Filtrar, Limpar e seleção imediata de empresa e situação | `postos.html:28-41` |
-| P-3 | Busca persistida pelo mecanismo da casa. **Enter equivale a Filtrar.** | `postos.html:39-40` |
-| P-4 | Sete colunas, medidas da casa, redimensionamento e paginação de 50 | `_postos_tabela.html:1-34`, `hasner-table.js:135-187,286-329` |
-| P-5 | `rev` amarelo, SVG de GPS, raio e travessão. Ordem lexicográfica preservada pelo `data-value` | `_postos_tabela.html:18,24-29` |
-| P-6 | Nome com botão, foco, reticências e abertura pelo clique da linha | `postos.html:12-15`, `_postos_tabela.html:14-19` |
-| P-7 | Painel lateral e rodapé morto retirados | `postos.html:45-53`, `_postos_tabela.html:36-42` |
-| P-8 | Prova com 60 postos, oito combinações de navegador, consultas e recusa de acesso | `test_postos_no_modelo.py:59-90` |
-
-### Teto
-
-| Arquivo | Linhas que entram |
-|---|---:|
-| `postos.html` | 11 |
-| `_postos_tabela.html` | 14 |
-| **Produto** | **25/50** |
-| `test_postos_no_modelo.py` | **90/90** |
-
-Maior linha dos três arquivos: 237 colunas. Sintaxe Python e JavaScript conferida.
-
-### Oito mutantes para plantar
-
-Todos atingem `PostosNoModeloTest.test_postos_no_modelo`.
-
-| Nº | Trecho literal → troca | Asserção que deve cair |
-|---|---|---|
-| 1 | `<h1>` → `<span>`, com fechamento correspondente | `Título`, linha 34 |
-| 2 | `class="hx-campo-filtro"` → remover da empresa | `Campos`, linha 35 |
-| 3 | `type="submit"` → `type="button"` em Filtrar | `Botões`, linha 36 |
-| 4 | `data-volta-campo="q"` → remover | `Busca e praça no GET`, linha 50 |
-| 5 | `<td data-col="empresa">` → `<td data-col="empresa" style="font-size:12px;">` | `Linhas de 28 e letra 11`, linha 38 |
-| 6 | `class="badge badge-warn"` → `class="badge badge-danger"` | `Rev e nome longo`, linha 40 |
-| 7 | `<use href="#icon-pin"/>` → remover | `GPS`, linha 41 |
-| 8 | `class="pos-nome"` → `class="pos-nome" onclick="abrirPainelPosto({{ p.pk }}, this.closest('tr'))"` | `Abertura única`, linha 28 |
-
-### Provas pendentes
-
-- RED previsto no título da BASE, `test_postos_no_modelo.py:34` — [nao verificado].
-- Execução dos oito mutantes, navegador, fotos e suíte dos leitores — [nao verificado]. [nao verificado]
-- Contagem de 63 consultas próprias da tela completa e 61 da parcial, excluindo os processadores de contexto da casca, codificada em `test_postos_no_modelo.py:72-76`. Total HTTP e execução das contagens — [nao verificado].
-- Na modalidade mouse, empresa e situação são exercitadas por evento `change`, conforme `test_postos_no_modelo.py:32`.
-
-**Registro para outra obra:** a busca continua sensível a acentos em `app/static/js/hasner-table.js:236-239`.
-
-_2898 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2899 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
