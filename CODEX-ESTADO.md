@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 20:32** · publicado em **01/01/2027 20:32** (UTC-3)
+> Ultima resposta processada: **01/01/2027 20:34** · publicado em **01/01/2027 20:34** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 20:34 · sessao ea61116e4bb2 · ENTRADA-LOTE63-0101 · leitura · origem=Code
+
+RESUMO: achado | proximo: nenhuma confirmada | onde: BACKLOG.md:2741
+
+A análise de entrada permanece pendente. O anexo registra PERGUNTA-DUPLICATA-1110 como fechada em 12/12 e F4-PAR-PELA-CELULA como absorvida em 18/12. [BACKLOG.md:2741, BACKLOG.md:2734]
+
+A vigência desses registros no código, as consultas de produção e os cruzamentos com obras vivas estão [nao verificado].
 
 ## 01/01 20:32 · sessao 04611691756d · O280 · construtor · origem=Code
 
@@ -706,10 +714,4 @@ RESUMO: achado | proximo: nenhuma | onde: app/docs/BACKLOG.md:2522,2534,2547,255
 
 **Nenhum pedido de construtor abre.** As sobras não demonstraram impacto suficiente para obra independente pela ENTRADA-DE-OBRA. CLAUDE.md:255-283.
 
-## 01/01 19:25 · sessao 6d46eebc04fa · ENTRADA-LOTE61-0101 · leitura · origem=Code
-
-RESUMO: achado | proximo: [nao verificado] | onde: BACKLOG.md:2628
-
-O anexo contém 22 registros. A conferência do código, dos modelos e dos cortes permanece [nao verificado]. Não há conclusão segura sobre qual obra pode abrir.
-
-_3138 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3139 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
