@@ -1,7 +1,46 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 20:48** · publicado em **01/01/2027 20:48** (UTC-3)
+> Ultima resposta processada: **01/01/2027 20:50** · publicado em **01/01/2027 20:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 20:50 · sessao afc4fb479299 · PILULA-UMA-MEDIDA · construtor · origem=Code
+
+RESUMO: achado | proximo: sessão certificar RED, mutantes e suíte | onde: app/templates/colaboradores/editar.html:263
+
+Troca aplicada integralmente. Os dez hashes dos arquivos modificados coincidem com `x_1_troca.patch`. HEAD continua na BASE, sem commit. [nao verificado]
+
+**Decisões implementadas**
+
+- T-1. Cor da falta lida do juiz no calendário e no Espelho, com fallback laranja. `app/templates/colaboradores/partials/_calendario_grade.html:110`, `app/templates/ponto/espelho.html:206`.
+- T-2. Foco no nome do posto antes da abertura. `app/templates/colaboradores/partials/_gaveta_posto_script.html:31`.
+- T-3. Preservação do botão durante a atualização da tabela. Mesmo arquivo, linha 269.
+- T-5. Retorno do foco no fechamento da gaveta do posto. Mesmo arquivo, linha 289.
+- T-4. Dez ocorrências corrigidas com `escapejs`. A varredura encontrou zero confirmações com nome cru. `app/colaboradores/tests/test_gaveta_da_ficha.py:115`.
+
+**Teto**, medido por `git diff --numstat HEAD`
+
+| Categoria | Entraram | Limite |
+|---|---:|---:|
+| Produto | 25 | 25 |
+| Testes | 39 | 100 | [nao verificado]
+
+**Ressalva:** `app/templates/colaboradores/editar.html:263` passou de 238 para 247 colunas. Preservei a linha exata do anexo, conforme a ordem de reproduzir somente a troca. Não encontrei divergência funcional na leitura.
+
+**RED e mutantes a certificar**
+
+- Restaurar separadamente o laranja fixo do calendário e do Espelho. `app/colaboradores/tests/test_chip_ausencia_duas_linhas.py:222`.
+- Remover individualmente cada `escapejs` acrescentado. `app/colaboradores/tests/test_gaveta_da_ficha.py:105`.
+- Retirar o foco inicial, restaurar a substituição integral da célula e retirar o foco no fechamento, em três mutantes independentes. `app/colaboradores/tests/test_gaveta_da_ficha.py:94`, `:96`, `:100`.
+
+`git diff --check HEAD` limpo. Execução dos RED, mutantes e suíte [nao verificado], reservada à sessão. [nao verificado]
+
+PERGUNTAS DE LEI: 0
+
+## 01/01 20:49 · sessao 350c3a128803 · - · - · origem=Ronald (tmux)
+
+- 2776 — **JA FAZ** para modal, relatório, feeds e contador. Os leitores de nulidade ainda divergem do juiz para coordenadas zero. O código de vínculo exige zero como evidência em teste. A reavaliação de GPS cruza obra guardada e depende da palavra do Ronald. `app/docs/CORTES.md:873,4156`, `app/docs/BACKLOG.md:3038`, `app/ponto/tests/test_bo0611_05_vinculo_geo_parcial.py:135`.
+- 2777 — **LISTA AO DP** e aviso simples. A precisão e o instante da captura ficam fora da sincronização. Medida de 19/12 registra 57 pessoas, oito sem GPS e cinco sem precisão. Dias e dano efetivo [nao verificado]. `app/docs/BACKLOG.md:2776`, `app/docs/CORTES.md:2079`, `app/static/pwa.js:117,161`.
+- Consultas de leitura e referências detalhadas encaminhadas à consolidação. Não houve acesso à produção nem execução de testes. [nao verificado]
 
 ## 01/01 20:48 · sessao a2d52837b251 · QUARENTENA-VENCIDA · verificador · origem=Code
 
@@ -583,113 +622,4 @@ A análise de entrada permanece pendente. O anexo registra PERGUNTA-DUPLICATA-11
 
 A vigência desses registros no código, as consultas de produção e os cruzamentos com obras vivas estão [nao verificado].
 
-## 01/01 20:32 · sessao 04611691756d · O280 · construtor · origem=Code
-
-RESUMO: achado | proximo: Code conferir os RED e os mutantes adicionais | onde: app/ponto/calculador/ajustes_semanais.py:119
-
-**O280 — troca x_4 aplicada integralmente.** Os quatro hashes resultantes coincidem com os destinos do anexo. BASE confirmada em `31d15ffa114f84235bd050e89ce1f7c9eb7b171d`.
-
-### Teto
-
-| Arquivo | Linhas acrescentadas |
-|---|---:|
-| `app/ponto/calculador/ajustes_semanais.py` | 64 |
-| `app/ponto/management/commands/diff_calculador.py` | 8 |
-| `app/ponto/tests/test_v3_ajustes_semanais.py` | 64 |
-| `app/ponto/tests/test_s5b_porta_unica.py` | 2 |
-
-**Produto 72/75. Teste 66/66.** Contagem por `git diff --numstat HEAD`. Os quatro arquivos passaram pela análise sintática e pelo `git diff --check HEAD`. [nao verificado]
-
-### Conferência das decisões
-
-| Decisão | Resultado da leitura | Fonte |
-|---|---|---|
-| D-1 | Resposta por semana, na ordem recebida, com os nove campos e competência herdada. | `ajustes_semanais.py:16,124,129,162` |
-| D-2 | Regime extraído do cadastro do domingo, sem data fixa. | `ajustes_semanais.py:137,140` |
-| D-3 | Um sexto. Caso de origem 120/6 = 20. | `ajustes_semanais.py:149,156` |
-| D-4 | Divisor por dias trabalhados, multiplicador por repousos. Há ressalva sobre feriado e grade. | `ajustes_semanais.py:151-156` |
-| D-5 | HE50 e HE100 das cotas, exclusão da dobra e folga, composição semanal e pendência separada. Há ressalva sobre a dedução por totais. | `ajustes_semanais.py:116-144` |
-| D-6 | Uma perda semanal, inclusive diante de outra falta ou dúvida. Reflexo zero. | `ajustes_semanais.py:135-148` |
-| D-7 | Dúvida preservada com causa e base conhecida. A falta decidida tem precedência. | `ajustes_semanais.py:135-147` |
-| D-8 | SDF e ciclos excluídos. Ciclo misto identificado, com ressalva sobre SDF misto. | `ajustes_semanais.py:19-24,132-134` |
-| D-9 | Horista identificado pela autoridade existente. Conta de um sexto e causa para regime antigo ou vínculo misto. | `ajustes_semanais.py:157-161` |
-| D-10 | Semana vazia conservada, reflexo zero, nos casos cobertos pelo ensaio. | `test_v3_ajustes_semanais.py:213` |
-| D-11 | Lavratura ampliada, publicação diária restrita à competência e publicação semanal acrescentada. Selo atualizado. | `diff_calculador.py:102-117`, `test_s5b_porta_unica.py:68,98` |
-| D-12 | Cumprimento parcial. Há comparações de minutos com zero sem `sobra`. | `ajustes_semanais.py:119,141,144,151,156` |
-
-### Ressalvas à troca ensaiada
-
-- **D-12.** `if espera` e os dois `max(0, ...)` passam ao largo de `sobra`. A regra expressa exige sua aplicação nessas comparações. `app/ponto/calculador/ajustes_semanais.py:119,141,144`.
-- **D-4.** A identificação do feriado em dia obrigatório consulta o desenho do template. Uma folga mensal de 6x1 coincidente com feriado pode ser excluída indevidamente dos repousos, pois o template sem folga semanal cadastrada responde `True`. `app/ponto/calculador/ajustes_semanais.py:153`, `app/escala/models.py:1096-1108`.
-- **D-5.** A dedução da pendência e da rubrica própria ocorre por totais. Falta provar a combinação de HE diária pendente e HE semanal autorizada em trechos distintos. `app/ponto/calculador/ajustes_semanais.py:141-144`.
-- **D-8.** Semana parcialmente SDF recebe a causa `SDF: parcela fixa`. A mistura deveria ser identificada expressamente. `app/ponto/calculador/ajustes_semanais.py:24`.
-
-Mantive essas linhas conforme o anexo, por determinação de reproduzir exatamente x_4.
-
-### RED-CERTO
-
-Os três testes novos têm, respectivamente, 16, 10 e 9 linhas. Na BASE, o comando não chama a porta nova. O motivo esperado do vermelho é a asserção `o comando não responde o descanso da semana`, em `app/ponto/tests/test_v3_ajustes_semanais.py:59`. Execução local [nao verificado].
-
-| RED | Mutante proposto |
-|---|---|
-| `test_RED_descanso_falta_e_abono`, linha 201 | Substituir a atribuição de `descanso` na linha 146 do motor por `descanso = None if duvida else 'conservado'`. A falta e a suspensão deixam de produzir perda. |
-| `test_RED_reflexo_base_e_pendencia`, linha 217 | Trocar `q.origem not in ('folga','feriado')` por `q.origem != 'folga'`, na linha 118 do motor. F12 passa de base 150 para 450 e de reflexo 60 para 180. |
-| `test_RED_fora_da_semana_e_horista`, linha 227 | Trocar `/6` por `/5` na linha 159 do motor. O horista de 2.400 minutos recebe 480 em lugar de 400. |
-
-O selo da porta também cobra a chamada nova dentro de `_dia_e_pares_v3`. `app/ponto/tests/test_s5b_porta_unica.py:68-85`.
-
-O ensaio fornecido em x_5 registra 14, 49 e 224 testes verdes e 22 mutantes derrubados. A correspondência individual dos mutantes k1–k22 com suas alterações está [nao verificado]. [nao verificado]
-
-### Lacunas de cobertura e defeitos a plantar
-
-| Lacuna | Trecho literal → troca |
-|---|---|
-| Cadastro variável dentro da semana | `cs[-1].parametros` → `cs[0].parametros`. Todos os dias do teste recebem o mesmo número de repousos. `ajustes_semanais.py:137`, `test_v3_ajustes_semanais.py:47`. | [nao verificado]
-| Transmissão da lavratura real | `descanso_e_reflexo(semanas,cadastro,noturno,lavrados)` → `descanso_e_reflexo(semanas,cadastro,noturno,{})`. O teste recompõe o terceiro mapa dentro do captador. `diff_calculador.py:116`, `test_v3_ajustes_semanais.py:52-54`. | [nao verificado]
-| Competência devolvida | `Descanso(*s[:3],descanso` → `Descanso(*s[:2],(12,1999),descanso`. A asserção verifica somente os campos posteriores à competência. `ajustes_semanais.py:162`, `test_v3_ajustes_semanais.py:199`. |
-| Ordem de várias semanas | `return tuple(resposta)` → `return tuple(reversed(resposta))`, na função nova. O captador exige exatamente uma semana. `ajustes_semanais.py:163`, `test_v3_ajustes_semanais.py:59`. |
-| Restos inferiores a um segundo | `if sobra(v) else 0` → `if v else 0`. Falta caso fracionário específico do reflexo. `ajustes_semanais.py:156`. |
-
-Sobrevivência desses mutantes [nao verificado].
-
-### Fechamento
-
-- `except` novos = **0**.
-- Fallback de fonte cadastral ou consulta novo = **0**. Existe a ressalva aritmética `len(trabalhados) or 1` e normalizações `or 0`. `app/ponto/calculador/ajustes_semanais.py:118,141,144,155`.
-- Repetição, inversão da ordem dos mapas e ausência de consultas são cobradas em `app/ponto/tests/test_v3_ajustes_semanais.py:54-58` e `app/ponto/tests/test_v3_lavratura_dia.py:30`.
-- As duas pendências reservadas à fatia 11 permanecem na base. `app/ponto/calculador/ajustes_semanais.py:89-108`, `app/ponto/calculador/lavratura_dia.py:88`.
-
-Diff entregue na cópia, sem commit. Suíte, banco e aprovação final [nao verificado]. [nao verificado]
-
-**PERGUNTAS DE LEI: 0.**
-
-## 01/01 20:28 · sessao 24896e332c8d · PILULA-UMA-MEDIDA · verificador · origem=Code
-
-RESUMO: bloqueia 3 | fila 3 | proximo: corrigir cor e retorno do foco | onde: app/templates/core/_drawer_generico.html:108
-
-**Bloqueios**
-
-1. O Espelho de Ponto ainda mostra o crachá da falta em laranja fixo, embora o juiz entregue `cor_dia`. A regra continua descumprida nessa tela. `app/templates/ponto/espelho.html:206`, `app/ponto/services/espelho.py:336`.
-2. A grade também muda a cor de atrasos e saídas antecipadas quando classificados como desconto integral. A regra exigia preservar as demais ausências. `app/colaboradores/services/calendario.py:939`, `app/ponto/catalogo/ausencias.py:90`, `app/folha/export.py:144`.
-3. Fechar diretamente a gaveta do posto pelo X, após usar um controle interno, perde o foco. O fechamento só devolve foco quando encontra painel de colaborador ou ausência. `app/templates/core/_drawer_generico.html:108`, `:218`.
-   - Na Gestão de campo, gravar e abrir a ficha também pode perder a origem: a atualização substitui os elementos da lista enquanto a ficha está aberta. `app/templates/core/partials/_supervisores_script.html:279`, `:730`.
-
-**Conferências**
-
-- O chip da grade aparece no calendário, na ficha, no diagnóstico e no relatório de furos. Todos recebem `cor_dia`. `app/colaboradores/services/calendario.py:997`, `app/colaboradores/services/drawer.py:142`, `app/relatorios/furos.py:184`, `app/templates/colaboradores/partials/painel_colaborador.html:177`.
-- A borda hexadecimal com `66` é válida para toda cor da tabela do juiz. Para cor vazia, há fallback laranja. O teste cria falta aguardando, mas só confere a descontada e o atestado. `app/ponto/services/dia_decidido.py:46`, `app/colaboradores/tests/test_chip_ausencia_duas_linhas.py:224`.
-- Abrir pelo nome ou cidade, abrir a ficha e fechar por Esc, inclusive após gravação, está provado. `app/colaboradores/tests/test_gaveta_da_ficha.py:91`, `:94`, `:98`, `x_5_placar.txt:1`.
-- Trocar de posto passando a linha atualiza a origem com `preventScroll`. Rolagem efetiva e fechamento pelo fundo no navegador [nao verificado]. `app/templates/colaboradores/partials/_gaveta_posto_script.html:31`.
-- `refazerTabela` preserva o botão, atualiza o nome e substitui o selo. Células sem botão seguem pela atualização comum. `app/templates/colaboradores/partials/_gaveta_posto_script.html:269`, `:275`.
-- As dez correções de apóstrofo conferem. A mensagem chega como texto legível ao diálogo. Nenhum outro nome, razão social ou título cru foi encontrado na varredura. Cobertura universal [nao verificado]. `app/templates/core/_dialogo.html:190`, `app/colaboradores/tests/test_gaveta_da_ficha.py:114`.
-- As conferências antigas foram preservadas no patch. Nenhuma alteração de consulta ou gravação encontrada no produto. Medição em produção [nao verificado]. `x_1_peca.patch:1`, `app/templates/colaboradores/partials/_gaveta_posto_script.html:165`.
-- **Prova:** 1.420 testes verdes e os 11 defeitos plantados detectados. `x_5_placar.txt:1-18`. [nao verificado]
-- **Teto:** produto 23/25, teste 35/100, conforme numstat informado pelo construtor. Reexecução independente do numstat [nao verificado]. `x_7_construtor.md:29-32`. [nao verificado]
-
-**Fila**
-
-1. Contraste sobre branco: vermelho 4,83:1, laranja aberto 3,56:1, cinza 2,56:1. Conferir legibilidade das cores mais claras. `app/ponto/services/dia_decidido.py:46`.
-2. Nome visível atualizado, mas atributos usados na busca e ordenação podem conservar o nome antigo. Limitação anterior à cura. `app/static/js/hasner-table.js:194`, `:238`.
-3. Linha de 247 caracteres, ressalva do construtor fora do teto de linhas solicitado. `app/templates/colaboradores/editar.html:263`.
-
-_3156 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3158 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
