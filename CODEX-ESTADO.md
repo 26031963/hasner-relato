@@ -1,7 +1,19 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 07:18** · publicado em **01/01/2027 07:18** (UTC-3)
+> Ultima resposta processada: **01/01/2027 07:27** · publicado em **01/01/2027 07:27** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 07:27 · sessao 7494f23ebfad · - · - · origem=Ronald (tmux)
+
+- **B5-F4 — FATIA DE B5 F4.** O problema permanece: impressão sem identidade da ausência, e backfill capaz de trocar a FK sem relavrar. `app/ponto/services/cartorio.py:504-519,592-594,1657-1685`; `app/ponto/portas/celula.py:2082-2100`. O usuário já tem saída pelo dia na lista de ausências, conforme o aval `app/docs/PROMPTS.md:3279`. A linha manda aguardar B5 F4 e não tocar cartório/backfill agora (`app/docs/BACKLOG.md:2750`). Literal correspondente no CORTES [nao verificado]. Teto zero agora. Sonda [nao medido]: comparar identidade da cobertura, ata, protesto e FK por dia, colaborador e competência. Cruza `app/ponto/services/cartorio.py` e o contrato `app/escala/tests/test_contract_sombra_celula_ausencia.py:29`.
+
+- **FDS — protestos da carga — JA FAZ.** Absorvido pela tarefa C19 e pelo código de retenção (`app/chamados/services/tarefa_do_dia.py:808-813`, `app/folha/portas_retencao.py:17-34,115-129`). Os testes explicitam que o leitor segue a relavra vigente e a porta publicada, inclusive quando a ausência atual difere (`app/folha/tests/test_retrato_porta_pelo_motivo.py:524-558`). [nao medido] Divergências entre portas do retrato e C19 por dia.
+
+- **FDS — ID de dois significados — JA FAZ.** O endereço estruturado identifica rota, argumentos, consulta e data; a leitura do ID antigo de ausência usa o colaborador da linha (`app/chamados/services/tarefa_do_dia.py:1228-1235`, `app/folha/portas_retencao.py:398-412,468-473`, `app/folha/tests/test_retrato_porta_pelo_motivo.py:579-589`). [nao medido] Divergências de URL entre fotos antigas e atuais.
+
+- **FDS — permissão de ausência — JA FAZ.** Guarda presente em `app/colaboradores/views.py:1130-1138`, coincide com `app/ponto/views.py:2096-2101`. Testes de recusa em `app/folha/tests/test_os6_botao_do_dia_c4.py:64-67` e `test_os6_botao_do_dia_c5.py:52-56`. [nao medido] Divergências entre ofertas e permissões reais.
+
+Os três FDS têm teto zero e nenhuma intervenção necessária. O pouso original consta em `app/docs/BACKLOG.md:2408`, e o OS6 posterior em `:2226,2445`.
 
 ## 01/01 07:18 · sessao 32509e512c86 · ENTRADA-LOTE14-0101 · leitura · origem=Code
 
@@ -570,102 +582,4 @@ O teto de nove consultas permanece exigido em `app/core/tests/test_painel_campo.
 
 Sem commit. [nao verificado]
 
-## 01/01 06:30 · sessao 61847f471d5d · ENTRADA-LOTE11-0101 · leitura · origem=Code
-
-RESUMO: achado | proximo: CENTRAL-FILTRO-500, corrigir a entrada dos filtros | onde: app/chamados/services/painel.py:114
-
-**Entrada de obra — 01/01/2027**
-
-- Usei o anexo fornecido, pois `x_1_linhas.md` e `.git` não estavam disponíveis. O HASH ficou [nao verificado].
-- Aplicam-se ENTRADA-DE-OBRA, L-099 e PARADA 2. FECHAR e JA FAZ têm teto zero. OBRA tem teto proposto de uma volta. Escrita em escala, vínculo ou competência exportada exige !. `CLAUDE.md:193-196,255-283`, `app/docs/LEIS.md:124`.
-- **Conversa:** staff e membros de `dp_rh`, `gestor` ou `admin_ti` passam pelo juiz atual. A gaveta e o fio completo consultam todos os chamados da pessoa selecionada. A gaveta também marca mensagens como lidas. A autorização por departamento governa os atos. `chamados/views.py:44,55,788,1050-1070`, `chamados/services/fio.py:635-650`, `chamados/utils.py:76`.
-- **Ronald já decidiu o alcance:** a conta de Campo não entra pelo computador, o perfil Supervisor de Posto fica sem ninguém até outra palavra e a limitação por base espera autorização para construir. O filtro Supervisor da Central é filtro de lista, expressamente sem mudança de permissão. `CORTES.md:3655-3661,3292-3300,4796-4813`. Quantidade atual de contas que excedem seu alcance [nao medido].
-- **Trilha da troca:** acrescentar `modelo='EscalaColaborador'` à consulta existente aproveita o índice composto. A lista dos 71 já recebeu !: 37 correções realizadas, 34 divergências restantes. Quantos ainda usarão essa consulta [nao medido]. `vinculo.py:1276-1282`, `core/models.py:378`, `BACKLOG.md:897`, `CORTES.md:4795`.
-- **Pousos:** Central em 31/12 às 20:05 e peças seguintes até 01/01 às 05:40, Troca às 10:15, Uniformes às 04:59 e 20:19, Gestão F4 às 12:05, Plano de Escalas com dois passos entregues. `BACKLOG.md:3123,897,3140,3111,3038`.
-- O corte temporário manda registrar testes mais fracos e documentos até 03/01 às 21h, sem segurar as peças. Defeito visível admite a volta prevista. Direitos e dados gravados continuam sujeitos à autorização. `CORTES.md:4929-4942`. [nao verificado]
-- Cruzamentos específicos aparecem abaixo. Os diffs guardados de O280, PILULA, gaveta, HAIKU e PIRÂMIDE estão [nao verificado]. A coluna Linha refere-se a `app/docs/BACKLOG.md`.
-
-| Linha | Item | Saída | Motivo | Medida ou sonda mínima | Arquivo:linha |
-|---|---|---|---|---|---|
-| 3619 | Filtros dão 500 | OBRA | Conversão inválida reproduzida, cura estrutural conhecida. | Prova 31/12 13:11, uso real [nao medido] | `chamados/services/painel.py:116-130,295-298,439`, `BACKLOG.md:1987` |
-| 3603 | 1. Alcance da conversa | ESPERA PALAVRA | Mudança de direito já reservada pelo Ronald. | Autoriza aplicar o recorte às conversas agora? | `CORTES.md:3661,3300`, `chamados/views.py:1053` |
-| 3603 | 2. Consultas avulsas | FECHAR | Caminho avulso preserva o julgamento. | [nao medido] consultas por pergunta | `chamados/juizes.py:963-1000` |
-| 3603 | 3. Reabrir | FECHAR | Contagem já reutilizada por disputa, custo residual desconhecido. | [nao medido] consultas por disputa | `chamados_tags.py:253-270`, `chamados/juizes.py:1989` |
-| 3603 | 4. Resposta atrasada e ordem | FECHAR | Prova existente, embora com garantia menor de ordem. | [nao medido] repetir chegada invertida | `chamados/tests/test_smoke_central_limpa.py:381-404` |
-| 3603 | 5. Frescor e três usos | FECHAR | Memo por instância, regressão na escrita ainda não demonstrada. | [nao medido] mudar data entre leituras nos três usos | `fio.py:73-93`, `materializacao.py:191,656,2219` |
-| 3603 | 6. Perda do lote | FECHAR | Retorno avulso protege contra informação temporal divergente. | [nao medido] conversas por causa da perda | `chamados/services/fio.py:465-486` |
-| 3603 | 7. Virada da hora | JA FAZ | Prova existente atravessa a mudança do relógio. | [nao medido] viradas em uso | `chamados/tests/test_conversa_em_lote.py:218-230` |
-| 3603 | 8. Falha persistente das batidas | FECHAR | Carga pode ser repetida, custo desconhecido. | [nao medido] consultas após falha | `chamados/services/fio.py:737-751` |
-| 3603 | 9. `marcos` e docstring | FECHAR | Parâmetro inutilizado, sem dano demonstrado. | [nao medido] leitores vivos | `chamados/services/raiox.py:191-228` |
-| 3603 | 10. ERROR | FECHAR | Aumento registrado, causa ainda desconhecida. | 31/12, 525→755 linhas. Separar por operação | `BACKLOG.md:3603` |
-| 3604 | 1. Holerite simultâneo | FECHAR | Corrida possível, publicação errada não demonstrada. | [nao medido] publicações durante troca | `holerite/motor.py:371,409` |
-| 3604 | 2. Gerador simultâneo | FECHAR | Travas existentes, divergência concreta não demonstrada. | [nao medido] células após corrida | `escala/management/commands/gerar_celulas.py:347`, `vinculo.py:1242,1253` |
-| 3604 | 3. Operacional, supervisão, API e gaveta | FECHAR | Ficha muda imediatamente, escala conserva o dia corrente. | [nao medido] divergências visíveis no dia da troca | `core/services/painel_op.py:254`, `core/views_supervisao_campo.py:44`, `api/views.py:365`, `gaveta_posto.py:27-50`, `CORTES.md:4453` |
-| 3604 | 4. Semana do posto | FECHAR | Seleção semanal pode repetir pessoa entre postos. | [nao medido] duplicações pessoa-dia | `escala/services/semana_do_posto.py:76,136-144` |
-| 3604 | 5. Erro da ficha no lote | FECHAR | Resposta técnica possível, transação preserva os dados. | [nao medido] falhas da ficha | `colaboradores/views.py:832-846` |
-| 3604 | F2. Futuro no posto antigo | LISTA AO DP | Porta já trata futuros, localizar divergências residuais. | [nao medido] vínculos futuros divergentes | `vinculo.py:1247-1269` |
-| 3604 | F3. Frase da recusa | ESPERA PALAVRA | Corte mandou registrar sem construir, sem prazo automático. | Autoriza corrigir apenas o conselho da recusa por folga? | `CORTES.md:4561,4590` |
-| 3604 | F4. Ponto dobrado | FECHAR | Pontuação duplicada possível, sentido do laudo [nao verificado]. | [nao medido] mensagens de recusa | `colaboradores/views.py:785-789` |
-| 3604 | F5. Dia editado sem vínculo | LISTA AO DP | Identificar célula sem vínculo ou geradora. | [nao medido] células nessa condição | `vinculo.py:1286-1290`, `ponto/portas/celula.py:371-373` |
-| 3604 | F6. Ordem de trava | FECHAR | Mapa de travas já encerrou fatias pertinentes. | [nao medido] deadlocks nesta porta | `vinculo.py:240-263`, `BACKLOG.md:2241`, `CORTES.md:1189-1193` |
-| 3604 | F7. Autor do fechamento | FECHAR | Evento da troca existe, autoria residual desconhecida. | [nao medido] fechamentos sem autor | `vinculo.py:752-759,1273,1281` |
-| 3604 | F8. Recálculo por dia | FECHAR | Custo no clique ainda desconhecido. | [nao medido] callbacks e tempo por clique | `vinculo.py:1286-1290`, `ponto/portas/celula.py:642-659` |
-| 3604 | F9. Teste vínculo sem posto | FECHAR | Falta de caso específico, dano não demonstrado. | [nao medido] vínculos sem posto | `test_troca_de_posto_leva_a_escala.py:100-147` | [nao verificado]
-| 3608 | 1. Recusa restaura posto antigo | FATIA DE O280 | Snapshot pode desfazer vínculo posterior, cruza entrada do motor. | [nao medido] aceites anteriores a trocas posteriores | `vinculo.py:1136-1151`, `BACKLOG.md:3595` |
-| 3608 | 2. Nome na recusa do lote | FECHAR | Texto sem nome, impacto operacional desconhecido. | [nao medido] recusas ambíguas | `colaboradores/views.py:785-789,835-846` |
-| 3608 | 3. Retirar posto | JA FAZ | Ronald preservou o aviso atual e o vínculo. | [nao medido] retiradas no dia da troca | `CORTES.md:4454`, `colaboradores/views.py:863` |
-| 3608 | 4. Consulta da trilha | OBRA | Falta predicado do modelo coberto pelo índice existente. | 31/12, 14–160 ms contra 1 ms por vínculo | `vinculo.py:1276-1282`, `core/models.py:378` |
-| 3608 | 5. Diagrama `relavrar` | FECHAR | Parâmetro booleano, desenho incorreto sem dano funcional. | [nao medido] impacto documental | `ARQUITETURA.mmd:181`, `escala/folgas.py:703,752-776` |
-| 3594 | 1. Ícone para afastado | FECHAR | Porta recusa corretamente, ícone permanece. | [nao medido] afastados que clicaram | `api/painel_do_app.py:55`, `uniformes.py:47` |
-| 3594 | 2. Foto com localização | FECHAR | Original pode subir, presença efetiva de GPS desconhecida. | [nao medido] fotos com EXIF GPS | `uniformes/meus.html:92-112`, `uniformes.py:109-120` |
-| 3594 | 3. Desfazer mídia | JA FAZ | Proteção geral já impede leitura pela porta antiga. | [nao medido] preservar teste da proteção | `core/media_protegida.py:11` |
-| 3594 | 4. Pedido recusado | FECHAR | Frase genérica, sem dano contado. | [nao medido] recusados sem confirmação | `uniformes/_gaveta.html:6` |
-| 3594 | 5. Teste migration | FECHAR | Prova presa à migration existente. | [nao medido] sem caso funcional | `test_uniformes_pessoa.py:274-276` | [nao verificado]
-| 3594 | 6. Autor com CPF | LISTA AO DP | Cadastro do nome resolve exposição pelo fallback. | [nao medido] contas autoras sem nome | `uniformes.py:225-228`, `estrutura.py:428-429` |
-| 3594 | 7. Sombra no desfazer | JA FAZ | Foto mascarada, motivo isento no estado atual. | Eventual reversão de migration exige ! | `bin/sombra_regras_pessoais.py:81,245` |
-| 3594 | 8. Zebra e destaque | FECHAR | Aparência residual cruza CSS da PILULA. | [nao medido] linhas afetadas | `uniformes/lista.html:18`, `static/css/hasner-ponto.css:479` |
-| 3594 | 9. Filtro após Separar | FECHAR | Retorna à casca, perda de contexto desconhecida. | [nao medido] separar com filtro ativo | `views_uniformes.py:127-135` |
-| 3594 | 10. Envelope repetido | FECHAR | Contexto repetido, sem efeito funcional medido. | [nao medido] pedidos e retorno | `_filtro_ativos.html:17`, `uniformes/lista.html:11` |
-| 3594 | 11. Painel reabre | FECHAR | Estado persistente deliberado. | [nao medido] voltar sem limpar estado | `botao_painel_situacional.html:40-51` |
-| 3594 | 12. Limite dos testes | JA FAZ | Corte limitou a alteração a dois testes. | 31/12, dois testes autorizados | `CORTES.md:4787` | [nao verificado]
-| 3594 | 13. Bloco atravessa 50 | FECHAR | Prova verde, abertos não paginados. | 31/12, 60 pedidos | `BACKLOG.md:3594`, `views_uniformes.py:101` | [nao verificado]
-| 3594 | 14. Endereço antigo | FECHAR | Prova verde registrada no anexo. | 31/12, `next=/` | `BACKLOG.md:3594`, `core/respostas.py:38-48` |
-| 3592 | 1. Palavra falta | ESPERA PALAVRA | Apresentação generaliza tipos distintos de ausência. | [nao medido] contar tipos e perguntar: suspensão, desligamento e declaração mostram coberto? | `ponto/services/espelho.py:415-422`, `CORTES.md:4383` |
-| 3592 | 2. Tipo inativo | JA FAZ | Cadastro recusa inativar tipo referenciado. | [nao medido] conferir legado | `ponto/services/ausencia.py:2051-2077` |
-| 3592 | 3. TXT anterior à 12 | JA FAZ | Corte preserva competências antigas, mudança exige !. | [nao medido] nenhum recálculo autorizado | `folha/export.py:131-146`, `CORTES.md:4214` |
-| 3592 | 4. Datas ISO | OBRA | Formato visível diverge do corte aprovado. | [nao medido] renderizar uma linha | `folha/views_gestao.py:50-51`, `CORTES.md:4338` |
-| 3592 | 5. PORTA_DO_FIO | FECHAR | Vocabulário histórico sem leitor vivo encontrado. | [nao medido] confirmar leitores | `folha/retrato_folha.py:1182-1190,1217` |
-| 3606 | 1. Interrogação 24h | FECHAR | Nenhum afetado naquele instante. | 31/12 12:43, 0/25 | `ponto/services/espelho.py:818-821`, `BACKLOG.md:3606` |
-| 3606 | 2. Falta saída futura | FECHAR | Mesmo censo, nenhum dano demonstrado. | 31/12 12:43, 0/25 | `ponto/services/espelho.py:904` |
-| 3606 | 3. Casos de teste | FECHAR | Cobertura incompleta sem regressão medida. | [nao medido] testar antes e depois do marco | `ponto/tests/test_impar_tela.py:95` |
-| 3618 | 1. Âncora sem raiz | FECHAR | Identificador diferente, destaque residual. | [nao medido] escalas fora da árvore editadas | `escala/views.py:562-564`, `_tipos_resultado.html:95` |
-| 3618 | 2. Recusa do Excluir | FECHAR | Teste parcial, cadastro preservado. | [nao medido] verificar frase inteira | `escala/views.py:165-176`, `test_o122_etapa3_barra_e_lista.py:81` |
-| 3618 | 3. Rolagem lateral | FECHAR | Persistência após passo dois [nao verificado]. | [nao medido] largura com cada gaveta aberta | `tipos_lista.html:103-118`, `_drawer_generico.html:4` |
-| 3613 | 1. Férias de um dia | JA FAZ | Juiz inclusivo compartilhado pelas três portas. | 31/12 12:43, uso geral: uma pessoa/30 dias | `ferias/services.py:49-65`, `views_supervisao_campo.py:77,221`, `contas_setores.py:445` |
-| 3613 | 2. Destaque no arrasto | JA FAZ | Soltar diretamente sobre destino elegível foi autorizado. | [nao medido] arrasto sem seleção | `_supervisores_script.html:509-544`, `CORTES.md:3987` |
-| 3613 | 3. Busca com posto extra | FECHAR | Busca inclui nome do supervisor e praça. | [nao medido] termos reais e resultados | `views_supervisao_campo.py:38-41` |
-| 3613 | 4. Clique contado novo | FECHAR | Deduplicação existente, gravação indevida desconhecida. | 31/12, 57 cliques até 3 s, 35/36 donos preservados | `_supervisores_script.html:342,458`, `BACKLOG.md:3613` |
-| 3613 | 5. Enter segurado | FECHAR | Guarda de repetição existe, prova física pendente. | [nao medido] Enter após recusa contando atos | `_supervisores_script.html:756-760` |
-
-**Cruzamentos e teto:** snapshot entra em O280 com teto a definir pela dona e ! antes de mudar vínculo. Espelho, recálculo e validação de ausência cruzariam `app/ponto/services/`. Zebra cruza `hasner-ponto.css` e eventual rolagem da moldura cruza `_drawer_generico.html`. Alterar a autoria da trilha alcançaria seu leitor `core/atos_de_gestao.py:337`. Nas três OBRA propostas, nenhuma alteração desses arquivos ou dos juízes guardados foi demonstrada necessária. `BACKLOG.md:3595,3126`, `CLAUDE.md:273-283`.
-
-**CASO-DE-ORIGEM**
-Central com filtro inválido gera 500, conforme prova de 31/12 às 13:11. `BACKLOG.md:3619`.
-**ARQUIVOS**
-`chamados/services/painel.py:114-135,202,295-298,439`, `core/sanitiza.py:11`, `chamados/tests/test_painel_colab_lixo.py:13`.
-**decisoes**
-Normalizar a entrada na origem, reutilizando a conversão segura da casa. Recusar filtro inválido sem ampliar o recorte.
-**RED**
-Testar os três identificadores inválidos, número excessivo e texto com nulo. Hoje a conversão e os filtros ORM recebem entrada inadequada. `painel.py:116-130`.
-**leitores**
-Lista, placar, gaveta, prévia de cobrança e arquivamento. `chamados/views.py:857,1033,1073`, `views_cobrar.py:175`, `views_arquivar.py:135`.
-**escritores**
-Nenhum novo. Preservar seleção e confirmação dos atos existentes. `views_cobrar.py:166-180`.
-**perguntas de lei (número)**
-0 pendentes. Cura técnica pela lei existente. `CLAUDE.md:197-206`.
-**PROIBIDO**
-Alterar permissões, motor, escala, vínculo, migration, competência exportada ou regra da fila. `CLAUDE.md:193-196`.
-**TETO**
-Uma volta, exclusivamente sanitização e sua prova. `CLAUDE.md:275-276`.
-
-_2807 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2808 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
