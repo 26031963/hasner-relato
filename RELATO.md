@@ -32455,3 +32455,6 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 23:40 colhido PILULA-UMA-MEDIDA colaboradores/r.rc (23:39 rc=0): dez fotos, antes e depois, da lista a 1920, 1366 e 480, da gaveta e de Postos; as marcas senha e rev, que sumiam atrás do nome comprido, agora aparecem; nada se perdeu no celular
 - 23:43 colhido PILULA-UMA-MEDIDA consultas1/r.rc (23:43 rc=0): consultas ao banco iguais antes e depois, 14 na lista, 14 na página 2 e 13 em Postos
 - 23:43 colhido INTERVALO-PELO-ADMIN r_4/r.rc (23:43 rc=0): 30 de 30, os vinte defeitos pegos e o código certo verde em ec2fbb2ccf; leitura verif_3 no Codex
+- 23:45 colhido SMOKE-SUPERVISAO-CAMPO-FOCO r_sem/r.rc (23:44 rc=0): sem a fatia 8 o teste passou quatro em quatro; a queda é rara nos dois lados e não vem da fatia 8, como o diagnóstico diz
+- 23:48 colhido CENTRAL-DE-ACAO-LISTA-F5 construtor_supervisor1/r.rc (23:44 rc=0): o filtro por supervisor entregue, 70 de 70 e 131 de 130 mais 1 da exceção; commit 09031342ec (refs/rescaldo/central-sup-a); estrutura.py sobe antes, em dois tempos; prova r_sup1 com treze defeitos na pista
+- 23:48 DESPACHO CENTRAL-DE-ACAO-LISTA-F5: leitura da peça 3 -> Codex verificador, atrás da prova
