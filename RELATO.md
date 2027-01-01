@@ -33226,3 +33226,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 17:12 colhido PILULA-UMA-MEDIDA verif_config1/r.rc (17:09 rc=2): não largou, a prova não estava verde; a leitura sai sobre a árvore acertada
 - 17:12 colhido PILULA-UMA-MEDIDA verif_chamado1/r.rc (17:07 rc=2): não largou, a prova não estava verde; a leitura sai sobre a árvore acertada
 - 17:12 colhido PILULA-UMA-MEDIDA bloco3/r.rc (17:02 rc=0): 22 fotos, antes e depois, do chamado aberto e de Configurações
+- 17:18 superado PILULA-UMA-MEDIDA r_config2/r.rc (17:18 rc=1): a animação do botão ainda enganava a medida do teste; vale a r_config3
