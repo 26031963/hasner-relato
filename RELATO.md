@@ -32604,3 +32604,4 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 03:12 colhido PILULA-UMA-MEDIDA r_gaveta8b/r.rc (03:11 rc=0): o grupo que caiu por demora do navegador passou sozinho, 14 de 14, no mesmo commit
 - 03:13 colhido PIRAMIDE-DOS-JUIZES r_c72/r.rc (03:12 rc=0): vinte e três de vinte e três sobre o c71, com a ligação nova declarada
 - 03:13 DESPACHO PIRAMIDE-DOS-JUIZES: a guarda já na árvore do c72 vai à leitura final -> opus; as suítes do c72 (a: guarda e gaveta; b: as duas e a fatia 10) -> pista3
+- 03:16 colhido PILULA-UMA-MEDIDA r_gaveta8/r.rc (03:16 rc=1): quarenta e uma de quarenta e duas, com os vinte e quatro defeitos pegos; a que faltou passou sozinha em r_gaveta8b
