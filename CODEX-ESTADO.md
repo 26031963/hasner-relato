@@ -1,7 +1,40 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 13:46** · publicado em **01/01/2027 13:46** (UTC-3)
+> Ultima resposta processada: **01/01/2027 13:48** · publicado em **01/01/2027 13:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 13:48 · sessao b1976baf4d64 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
+
+RESUMO: verde | fila 1 | proximo: leitura final | onde: app/core/tests/test_piramide_dos_juizes.py:424
+
+**1. Chamadas sobrando**
+- Nenhuma chamada residual encontrada na cópia. A agenda perdeu a entrada, e a listagem de comandos é dinâmica. `app/config/crons.py:1483`, `app/core/management/commands/describe.py:76`.
+- O homônimo do copiloto continua chamando o serviço correto. `app/core/views_ia.py:140-200`, `mensageria/nucleo/views.py:156`, `bin/gerar_haiku_dentes.py:203`.
+- Chamadores externos, agenda instalada e acessos em produção [nao verificado].
+
+**2. Testes retirados, um por um** [nao verificado]
+- Confirmação explícita classe A. O juiz geral segue testado. `app/chamados/tests/test_a27_recusa_com_dono.py:141`.
+- Conversa fora do lote. Cobertura preservada. `app/chamados/tests/test_validar_lote.py:108`.
+- Dry-run sem escrita. A prévia web conserva essa propriedade. `app/chamados/views_cobrar.py:456`.
+- Apply sem autor. A porta web exige permissão e POST. `app/chamados/views_cobrar.py:360-365`.
+- Apply assinado. Cobertura preservada. `app/chamados/tests/test_validar_lote.py:100-106`.
+- M7 texto divergente excluído da listagem. Prova retirada. `app/chamados/tests/test_e4c_f9_comandos_leem_o_ato.py:179` (base).
+- M7 escolha divergente recusada. Prova retirada. Mesmo arquivo:195 (base).
+- Divergência entre ato e projeção sob trava. Prova retirada. `app/chamados/tests/test_f5_v7_guarda_sob_trava.py:385` (base).
+- Resposta sai da classe A sob trava. Reclassificação continua testada, com classificador simulado. `app/chamados/tests/test_f5_v5_guarda_sob_trava.py:752`.
+- Validação sem troca. Cobertura preservada. `app/chamados/tests/test_fila_validar_lote.py:407`.
+- Dia trancado fora do lote. A fila exige pergunta viva, e a recusa está testada. `app/chamados/juizes.py:1998-2003`, `app/chamados/tests/test_viva_delega_ao_juiz.py:152`.
+- CSV com cabeçalho, nome e IP. Prova exclusiva da saída retirada. `app/holerite/tests/test_selo_barra_drawer.py:254` (base).
+- Os três testes mistos conservam as demais conferências pelo diff fornecido. `app/chamados/tests/test_e4c_f9_comandos_leem_o_ato.py:230`, `test_f5_v7_guarda_sob_trava.py:347`, `test_validacao_respeita_tranca.py:53-106`.
+
+**3–6. Restante**
+- Nenhum auxiliar órfão identificado. `_interposto`, `particionar` e `_disputa_do_chamado` seguem usados. `app/chamados/tests/test_f5_v6_guarda_sob_trava.py:177`, `app/chamados/services/fila_por_causa.py:281`, `app/chamados/services/fio.py:1107`.
+- Guarda equivalente. O exemplo preserva o predicado e o contraexemplo `sem_ciencia/lido`. HL31 sai do passivo e permanece detectável. `app/core/tests/test_piramide_dos_juizes.py:424-466`, `app/core/juizes.py:2127`, `app/core/management/commands/gerar_diagrama.py:1143-1172`.
+- Quatro curas verdes e cinco mutantes derrubados, inclusive M3 e entrada órfã do cron. `x_5_placar.txt:1-9` (anexo).
+- PDF e lista de entrega conservam seleção, colunas, assinatura e QR. `app/holerite/views.py:952-1053`.
+- Teto cumprido pelo patch fornecido, 2 linhas de produto e 14 de teste. Proibido respeitado. Conferência independente do diff completo e da suíte inteira [nao verificado]. [nao verificado]
+
+**Fila 1.** Repor a prova da recusa de dois textos divergentes entre ato e projeção, inclusive sob trava. `app/chamados/tests/test_f5_v7_guarda_sob_trava.py:385` (base).
 
 ## 01/01 13:46 · sessao 9e0eeadb7c71 · AEJ-GERADOR · construtor · origem=Code
 
@@ -769,65 +802,4 @@ Mortes dos mutantes [nao verificado].
 
 **PERGUNTAS DE LEI: 0**
 
-## 01/01 13:08 · sessao c58950a08b26 · PIRAMIDE-DOS-JUIZES · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 5 | proximo: abrir o construtor da peça A | onde: app/holerite/views.py:1219
-
-### a) Conferência do aval
-
-- **(1) Verde.** A tela passa a ler o juiz existente, conforme a LEI-AKITA 2. `CLAUDE.md:14`, `app/holerite/views.py:1491`.
-- **(2) Verde.** A retirada do comando atende à L-111. O corte autoriza expressamente sua exclusão. `app/docs/LEIS.md:139`, `app/config/crons.py:1483`.
-- **(3) Verde.** A retirada do CSV atende à mesma lei. A guarda conserva a detecção do predicado defeituoso. `app/core/management/commands/gerar_diagrama.py:1150`.
-- **(4) Verde.** Registrar a fatia na obra dona atende à ENTRADA-DE-OBRA (4). `CLAUDE.md:274`, `app/docs/BACKLOG.md:3137`.
-- **(5) Verde.** Os demais 29 lugares permanecem registrados. A P4 continua fechada nos termos do corte. `app/docs/CORTES.md:1199,4702`.
-
-### b) Rito
-
-- Correto. A primeiro, B depois, em cópias próprias. Ambas seguem mão única por tocar holerite. `CLAUDE.md:162-164`, `.claude/skills/raias-e-pouso/SKILL.md:36`.
-- A entrada de `crons.py` cabe ao opus, na mesma cópia. `CLAUDE.md:330-331`.
-- RED, defeitos plantados, verificador, inteira, opus final, selos e deploy. `CLAUDE.md:175-178`, `.claude/skills/cura-e-selos/SKILL.md:38-57`.
-- **O1.** Incluir a volta intermediária antes do verificador, as lápides da L-111 e o selo LEI-AKITA, com `padrao=juiz unico`. `CLAUDE.md:63-68,150-154`, `app/docs/GLOSSARIO.md:12`, `app/docs/LEIS.md:139`.
-- **O2.** Os anexos foram fornecidos no texto. Os cortes CINCO-LUGARES, LIVRO-DA-MARCACAO e DUAS-RESPOSTAS ainda não aparecem no CORTES da cópia. A vez efetiva dos construtores está [nao verificado]. O rito descrito é compatível com o aval fornecido.
-
-### c) Dossiê dos construtores
-
-**Peça A — Meus holerites**
-
-- `entrega_comprovada` lê o PK na sessão e, alternativamente, `visto_em`. Ambos bastam para verdadeiro. `app/holerite/views.py:1506-1508`.
-- Hoje são duas consultas para a lista com holerites, uma dos documentos e outra das assinaturas. A resolução do colaborador pode acrescentar uma. Total HTTP [nao verificado]. `app/holerite/views.py:1221-1228`.
-- `visto_em` já vem carregado. A assinatura já tem `prefetch_related`. Basta percorrer o queryset avaliado e atribuir a cada objeto o resultado de `entrega_comprovada(request, h)`. Zero consulta adicional por linha. `app/holerite/views.py:1226-1228,1506-1508`.
-- O template usa esse resultado para `disabled` e `title`. Corrigir os dois comentários e preservar `liberarCiencia`. `app/templates/holerite/meus.html:27-35,49-55`.
-- Caso de origem dá verdadeiro quando o aplicativo gravou `visto_em`, mesmo em outra sessão. `app/api/views.py:1273`, `app/holerite/views.py:1508`. Os 334 vêm do mapa fornecido. O cadastro individual está [nao verificado].
-- RED pela página real, cobrindo visto anterior, sessão com entrega e ausência de ambas as provas. Aproveitar a fixture de `app/holerite/tests/test_selo_hb_ciencia_e_ato.py:34-56`. Conferir as duas cascas conforme `.claude/skills/front-ui/SKILL.md:16`.
-- **O3.** A API grava o visto antes de abrir o arquivo. Eventual falha de entrega física está [nao verificado]. O critério literal do aval continua sendo a resposta do juiz. `app/api/views.py:1273-1278`.
-
-**Peça B — Comando**
-
-- Apagar `app/chamados/management/commands/validar_classe_a.py` inteiro. O comando usa o classificador geral na linha 41. O juiz do lote classifica a confirmação sem marco como C. `app/chamados/services/validacao.py:1516-1520`.
-- Apagar `app/chamados/tests/test_validar_classe_a.py` inteiro, cinco testes nas linhas 75-105.
-- Retirar a classe `V7ClasseAReleSobATravaTest`, incluindo três testes e seu decorador. `app/chamados/tests/test_f5_v7_guarda_sob_trava.py:346-410`.
-- Retirar somente o último teste, a referência documental ao comando e os imports `StringIO` e `call_command`. `app/chamados/tests/test_validacao_respeita_tranca.py:16-18,21,25,112-127`.
-- Retirar os dois testes M7 e a exceção AST exclusiva do comando. `app/chamados/tests/test_e4c_f9_comandos_leem_o_ato.py:179-215,262-265`.
-- No mesmo selo, `PERMITIDAS` passa de três para duas entradas e a varredura de três para dois comandos. `app/chamados/tests/test_e4c_f9_comandos_leem_o_ato.py:273-282`.
-- Remover somente `test_validar_classe_a.py` da lista sem relógio, 425 → 424 entradas. `app/core/tests/testes_sem_relogio.txt:188`. O teste misto ainda lê o relógio nas linhas 51 e 72.
-- Opus retira a entrada completa de `FORA_DE_PIPELINE`. `app/config/crons.py:1483-1487`. O selo acusa entrada órfã em `app/chamados/tests/test_contract_crons.py:248-254`.
-- A tela chama o serviço correto em `app/chamados/views_cobrar.py:358-372`. A ação homônima do copiloto permanece em `app/core/views_ia.py:140-162,188-200`, `mensageria/nucleo/views.py:156` e `bin/gerar_haiku_dentes.py:203`.
-- **O4.** Registrar na fila a prova da recusa de dois textos não vazios divergentes, inclusive sob trava. Os testes diretos encontrados saem. Existe prova de projeção vazia e de reabertura, mas são casos diferentes. `app/chamados/tests/test_e4c_f5_voltaB_sitios.py:99-115`, `app/chamados/tests/test_f5_v7_guarda_sob_trava.py:385-394`.
-
-**Peça B — CSV**
-
-- Apagar função, decorador e imports locais `csv` e `HttpResponse`. `app/holerite/views.py:1070-1100`. O import global de `HttpResponse` segue usado pelo PDF na linha 1049.
-- Apagar rota em `app/holerite/urls.py:26-27` e somente o teste `test_exportar_traz_as_datas_e_o_ip_da_ciencia` em `app/holerite/tests/test_selo_barra_drawer.py:254-266`.
-- Manter esse arquivo na lista sem relógio, pois ainda lê a data nas linhas 510 e 613. `app/core/tests/testes_sem_relogio.txt:286`.
-- Retirar a entrada HL31 de `PASSIVO_RECALCULO_PIRAMIDE`, duas → uma. `app/core/juizes.py:2131-2133`.
-- O primeiro teste usa fonte sintética contendo o predicado `chip in ('todos', x['estado'])` e confere o nome da função sintética. `app/core/tests/test_piramide_dos_juizes.py:424-447`.
-- O segundo usa uma função sintética inicial e acrescenta o `def segundo(chip, linhas)` já escrito no próprio teste. Conserva as provas de duplicação e exceção morta. `app/core/tests/test_piramide_dos_juizes.py:449-463`.
-- **O5.** A busca na cópia encontrou apenas a rota, os testes e a declaração da guarda para o CSV. Para o comando, encontrou testes, cadastro fora do pipeline e a ação homônima. Chamadas manuais, externas e agenda instalada em produção [nao verificado]. `app/config/crons.py:1483`, `app/holerite/urls.py:26`.
-
-### d) Teto
-
-**Cabe por estimativa estática.** A precisa de aproximadamente seis linhas novas de produto. B acrescenta apenas as lápides e ajusta os testes. Estimativa conjunta de 20–28 linhas novas de teste. `app/holerite/views.py:1226`, `app/templates/holerite/meus.html:27-55`, `app/core/tests/test_piramide_dos_juizes.py:424-463`. Contagem do diff efetivo e suite verde [nao verificado].
-
-Os tetos são compartilhados pelas duas peças, inclusive as duas voltas, conforme o aval fornecido. Nenhum arquivo foi alterado.
-
-_2937 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2938 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
