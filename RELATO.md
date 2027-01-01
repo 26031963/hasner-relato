@@ -33292,3 +33292,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 18:32 DESPACHO ENTRADA-LOTE54-0101: dezoito linhas da fila -> Codex
 - 18:33 colhido ENTRADA-LOTE53-0101 r.rc (18:33 rc=0): o Codex respondeu sem abrir o código; não vale. As mesmas dezoito linhas saem como lote 55.
 - 18:33 DESPACHO ENTRADA-LOTE55-0101: as dezoito linhas do lote 53 -> Codex
+- 18:38 DESPACHO AEJ-GERADOR: o acerto inteiro do livro, com os dois cantos que o construtor achou fechados -> Codex (construtor_livro13) | a prova com 43 defeitos plantados -> pista3
+- 18:39 colhido ENTRADA-LOTE54-0101 r.rc (18:38 rc=0): dezoito linhas com destino no BACKLOG, nenhuma obra nova. Três esperam palavra do Ronald: o relógio solto julgado por método, os tipos da ESMERIL-SEMANTICA e o contador de dias previstos da O155.
+- 18:40 colhido PILULA-UMA-MEDIDA r_colabg11/r.rc (18:40 rc=1): os 23 defeitos pegos e quatro dos cinco grupos do código certo verdes; no quinto, a página de Postos se recarregou enquanto o navegador de teste a abria ("target navigated or closed"), sem cair conferência de tela. O grupo corre mais duas vezes antes de valer.
+- 18:41 colhido ENTRADA-LOTE55-0101 r.rc (18:40 rc=0): dezoito linhas com destino no BACKLOG, nenhuma obra nova. Duas esperam palavra do Ronald: a hora do aviso do navegador e a origem da ausência na tela.
+- 18:41 colhido PILULA-UMA-MEDIDA r_colabg11/r.rc (18:42 rc=0): o grupo repetido deu 12 de 12 no mesmo conteúdo; as duas corridas ficam guardadas na pasta.
+- 18:41 DESPACHO PILULA-UMA-MEDIDA: a leitura da gaveta em cima de Postos -> Codex (verif_colabg11)
+- 18:41 DESPACHO ENTRADA-LOTE56-0101: dezoito linhas da fila -> Codex
