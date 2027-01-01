@@ -1,7 +1,39 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 06:45** · publicado em **01/01/2027 06:45** (UTC-3)
+> Ultima resposta processada: **01/01/2027 06:48** · publicado em **01/01/2027 06:48** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 06:48 · sessao 4bacbcfe573d · GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO · verificador · origem=Code
+
+RESUMO: verde | fila 3 | proximo: registrar fila e seguir para pouso | onde: CLAUDE.md:175 [nao verificado]
+
+**1. Encerramento**
+
+- Uma pergunta encerrada: **1 linha**, mesmo que a disputa continue aberta. app/chamados/models.py:2385–2403.
+- Todas as perguntas encerradas: **N linhas**, uma por pergunta efetivamente encerrada. app/core/atos_de_gestao.py:374,626.
+- Duas escolhidas, uma recusada pela porta: **1 linha nova**. Reenvio sem novo encerramento: zero. app/chamados/tests/test_c7_tela_admin_encerra.py:513–533.
+- Cada frase mostra o dia da pergunta (`data_evento`). O Histórico registra o ato no dia do clique. app/core/atos_de_gestao.py:188,472,593.
+- O fechamento da disputa não acrescenta outro ato. O registro do sistema continua sendo efeito. app/core/atos_de_gestao.py:331,457.
+
+**2. Resolver**
+
+Sim. Passa `perguntas=[p.pk]` à mesma porta, com a conta de quem clicou. app/ponto/services/veredito_celula.py:324; app/chamados/models.py:2385–2390.
+
+**3. Mensagem e placar**
+
+- A mensagem fornecida corresponde ao código. A origem permanece única e a gravação permanece igual. x_5_mensagem.txt:3–5; app/core/atos_de_gestao.py:374,577–590.
+- Os 200 casos históricos citados na mensagem e sua gravação efetiva no commit estão [nao verificado]. [nao verificado]
+- Placar fornecido: 107 testes passaram e os nove defeitos plantados foram detectados. x_2_placar.txt:1–10. [nao verificado]
+- Teto respeitado: produto **16/30**, testes **60/60**, pelo patch x_3. app/core/atos_de_gestao.py:336–588; app/core/tests/test_painel_campo.py:19–894.
+
+**4. Destino da primeira leitura**
+
+- Encerramento parcial corrigido. O dado mostra um caso em produção alcançado pela nova regra. x_6_medida.txt:3; app/core/atos_de_gestao.py:374.
+- Mensagem fornecida conferida. Permanecem três itens na fila:
+
+  1. Confirmação sem célula. Zero casos em 691 confirmações medidas. x_6_medida.txt:2; CLAUDE.md:169–171.
+  2. Cobertura explícita de ator sistema e ordem invertida no mesmo instante. app/core/tests/test_painel_campo.py:351–385.
+  3. Registro da importação de feriados em obra própria. app/core/views_config.py:147.
 
 ## 01/01 06:45 · sessao 920fc97f41bf · ACABAMENTO-LAUDO-FILA · construtor · origem=Code
 
@@ -839,18 +871,4 @@ GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO segue aberto. A obra-mãe pousou em 25/12 e o 
 
 F1 e F2 juntos numa eventual fatia da lista de atos, uma volta proposta, somente leitura de trilhas. CORTES.md:1942–1943 exige catálogo único. CORTES.md:4876 mantém atos sem frase contabilizados na Central. A dispensa original expirou em 26/12 às 18:58, conforme CORTES.md:1946. Cruzamento com obra guardada [nao verificado] se restrito a `core/atos_de_gestao.py` e `core/tests/test_painel_campo.py`. N1, se exigir atomicidade adicional, toca `ponto/services/ausencia.py:2033–2048`.
 
-## 01/01 06:09 · sessao 6b6738a87885 · - · - · origem=Ronald (tmux)
-
-SALDOS-C61-GAVETA-DO-GPS continua aberto após a leitura de 30/12, condicionado ao clique de Ronald ([BACKLOG.md:3028](/home/ronald/codex_ws/acee89c9431ea36106a5c653d0baec93a482f725/app/docs/BACKLOG.md:3028)). O resultado do clique é [nao verificado].
-
-| Item | Saída | Evidência e medida |
-|---|---|---|
-| 1. Frase | FECHAR | Aviso da gestão em `resolver_caso.py:459`, `_resolver_pessoa.html:135`. O texto digitado pelo gestor chega ao celular por `fio.py:1288-1308`. Envio literal automático [nao verificado]. |
-| 2. Mapa | FECHAR | Recriação confirmada em `geo-colab-map.js:124`; [nao medido], contar renderizações e latência por seleção. Cruza a gaveta guardada (`CORTES.md:4851,5066`). |
-| 3. Filtro triplicado | FECHAR | `acoes_chamado.py:322-326,346-349`, `resolver_caso.py:435-438`. [nao medido], comparar conjuntos retornados. |
-| 4. Postos homônimos | FECHAR | `_resolver_pessoa.html:78` compara nomes; [nao medido], confrontar endereço e coordenadas do contexto histórico com o cadastro atual (`geofence.py:385-401`). |
-| 5. Aceite sem batida | LISTA AO DP | `fio.py:1031-1041` guarda somente a Resolver, `acoes_chamado.py:241-303` não guarda. Três chamados sem batida registrados em 30/12 (`CORTES.md:4306`); aceitações efetivas [nao medido]. |
-
-O corte `GAVETA-GPS-SOBE-3012-2158` exige clique posterior nas duas cascas, sem prazo determinado (`CORTES.md:4417`). A última volta da obra-mãe foi autorizada em `CORTES.md:4306`. Novo teto [nao verificado]. Qualquer nova cura espera o clique, com a pergunta **Você conferiu a gaveta nas duas cascas e libera a cura dos saldos comprovados?**
-
-_2795 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2796 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
