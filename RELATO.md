@@ -32768,3 +32768,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 09:18 DESPACHO HAIKU-OPERADOR-FAZ: as cinco proteções sobre a versão de 30/12 -> Codex construtor, atrás da guarda dos juízes (construtor_p9); os 100 pedidos medidos antes do verificador
 - 09:20 colhido O280 construtor_f8i/r.rc (09:19 rc=0): fatia 8, o dia abonado com saída para o almoço, 5 linhas de produto e 15 de teste; segue para prova e leitura
 - 09:22 colhido PILULA-UMA-MEDIDA construtor_gaveta9/r.rc (09:20 rc=0): a foto aberta tira a gaveta do teclado, leva o foco e devolve; 6 linhas de tela e 20 de teste; segue para prova e leitura
+- 09:26 colhido DESCARTADAS-SEM-LEITOR saida_dp/r.rc (09:23 rc=0): a leitura indicou a Pauta DP, e a medida em produção (só leitura) a derruba: 794 pautas ao DP desde setembro, nenhuma lida ou fechada por gente, 411 vivas sem ler; alertas da Inteligência, nenhum lido pelo DP em 30 dias; a Central, 343 atos em 27 dias, 8 pessoas
+- 09:26 DESPACHO DESCARTADAS-SEM-LEITOR: a Central serve para o aviso, sem cobrar o colaborador -> Codex leitura (saida_dp_2), depois da bateria do c72
+- 09:26 colhido O280 contrato_11_12/r.rc (09:22 rc=0): contrato das fatias 11 e 12 em papel: 11 pede 350 e 280 em quatro voltas, 12 pede 150 e 200 em duas; duas perguntas de lei; vira um aviso só ao Ronald
+- 09:26 colhido O280 construtor_f10e/r.rc (09:26 rc=0): fatia 10, o resto de conta menor que um segundo e o B11 de volta ao dia seguinte; 7 linhas de produto e 15 de teste; segue para prova e leitura
