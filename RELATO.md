@@ -32636,3 +32636,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 04:10 colhido HAIKU-OPERADOR-FAZ laco_r1/r.rc (04:10 rc=0): mesma classe sim; decide continuar na última volta, seis pontos seguram, dois vão para a fila, 70 de 70 de produto e 130 de 130 de teste
 - 04:11 DESPACHO HAIKU-OPERADOR-FAZ: ensaio das trocas do laço na pista (ensaio_u1), só para medir, sem mexer na peça; depois o construtor da última volta com o resultado -> pista e Codex
 - 04:14 colhido HAIKU-OPERADOR-FAZ ensaio_u1/r.rc (04:13 rc=1): as trocas do laço passam nos 57 e nos 183 testes e fecham seis dos sete pontos; o sétimo caiu na segunda frase do mesmo teste, a conferir
+- 04:19 colhido HAIKU-OPERADOR-FAZ ensaio_u2/r.rc (04:18 rc=1): com duas trocas acertadas por mim, os 57, os 183 e os 11 casos novos passam; rc 1 só porque o lançador esperava queda
+- 04:19 DESPACHO HAIKU-OPERADOR-FAZ: última volta, as trocas já ensaiadas e os casos nas tabelas do teste (construtor_u1), larga quando a bateria soltar a VM -> Codex construtor
