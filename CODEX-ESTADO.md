@@ -1,7 +1,87 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 20:28** · publicado em **01/01/2027 20:28** (UTC-3)
+> Ultima resposta processada: **01/01/2027 20:32** · publicado em **01/01/2027 20:32** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 20:32 · sessao 04611691756d · O280 · construtor · origem=Code
+
+RESUMO: achado | proximo: Code conferir os RED e os mutantes adicionais | onde: app/ponto/calculador/ajustes_semanais.py:119
+
+**O280 — troca x_4 aplicada integralmente.** Os quatro hashes resultantes coincidem com os destinos do anexo. BASE confirmada em `31d15ffa114f84235bd050e89ce1f7c9eb7b171d`.
+
+### Teto
+
+| Arquivo | Linhas acrescentadas |
+|---|---:|
+| `app/ponto/calculador/ajustes_semanais.py` | 64 |
+| `app/ponto/management/commands/diff_calculador.py` | 8 |
+| `app/ponto/tests/test_v3_ajustes_semanais.py` | 64 |
+| `app/ponto/tests/test_s5b_porta_unica.py` | 2 |
+
+**Produto 72/75. Teste 66/66.** Contagem por `git diff --numstat HEAD`. Os quatro arquivos passaram pela análise sintática e pelo `git diff --check HEAD`. [nao verificado]
+
+### Conferência das decisões
+
+| Decisão | Resultado da leitura | Fonte |
+|---|---|---|
+| D-1 | Resposta por semana, na ordem recebida, com os nove campos e competência herdada. | `ajustes_semanais.py:16,124,129,162` |
+| D-2 | Regime extraído do cadastro do domingo, sem data fixa. | `ajustes_semanais.py:137,140` |
+| D-3 | Um sexto. Caso de origem 120/6 = 20. | `ajustes_semanais.py:149,156` |
+| D-4 | Divisor por dias trabalhados, multiplicador por repousos. Há ressalva sobre feriado e grade. | `ajustes_semanais.py:151-156` |
+| D-5 | HE50 e HE100 das cotas, exclusão da dobra e folga, composição semanal e pendência separada. Há ressalva sobre a dedução por totais. | `ajustes_semanais.py:116-144` |
+| D-6 | Uma perda semanal, inclusive diante de outra falta ou dúvida. Reflexo zero. | `ajustes_semanais.py:135-148` |
+| D-7 | Dúvida preservada com causa e base conhecida. A falta decidida tem precedência. | `ajustes_semanais.py:135-147` |
+| D-8 | SDF e ciclos excluídos. Ciclo misto identificado, com ressalva sobre SDF misto. | `ajustes_semanais.py:19-24,132-134` |
+| D-9 | Horista identificado pela autoridade existente. Conta de um sexto e causa para regime antigo ou vínculo misto. | `ajustes_semanais.py:157-161` |
+| D-10 | Semana vazia conservada, reflexo zero, nos casos cobertos pelo ensaio. | `test_v3_ajustes_semanais.py:213` |
+| D-11 | Lavratura ampliada, publicação diária restrita à competência e publicação semanal acrescentada. Selo atualizado. | `diff_calculador.py:102-117`, `test_s5b_porta_unica.py:68,98` |
+| D-12 | Cumprimento parcial. Há comparações de minutos com zero sem `sobra`. | `ajustes_semanais.py:119,141,144,151,156` |
+
+### Ressalvas à troca ensaiada
+
+- **D-12.** `if espera` e os dois `max(0, ...)` passam ao largo de `sobra`. A regra expressa exige sua aplicação nessas comparações. `app/ponto/calculador/ajustes_semanais.py:119,141,144`.
+- **D-4.** A identificação do feriado em dia obrigatório consulta o desenho do template. Uma folga mensal de 6x1 coincidente com feriado pode ser excluída indevidamente dos repousos, pois o template sem folga semanal cadastrada responde `True`. `app/ponto/calculador/ajustes_semanais.py:153`, `app/escala/models.py:1096-1108`.
+- **D-5.** A dedução da pendência e da rubrica própria ocorre por totais. Falta provar a combinação de HE diária pendente e HE semanal autorizada em trechos distintos. `app/ponto/calculador/ajustes_semanais.py:141-144`.
+- **D-8.** Semana parcialmente SDF recebe a causa `SDF: parcela fixa`. A mistura deveria ser identificada expressamente. `app/ponto/calculador/ajustes_semanais.py:24`.
+
+Mantive essas linhas conforme o anexo, por determinação de reproduzir exatamente x_4.
+
+### RED-CERTO
+
+Os três testes novos têm, respectivamente, 16, 10 e 9 linhas. Na BASE, o comando não chama a porta nova. O motivo esperado do vermelho é a asserção `o comando não responde o descanso da semana`, em `app/ponto/tests/test_v3_ajustes_semanais.py:59`. Execução local [nao verificado].
+
+| RED | Mutante proposto |
+|---|---|
+| `test_RED_descanso_falta_e_abono`, linha 201 | Substituir a atribuição de `descanso` na linha 146 do motor por `descanso = None if duvida else 'conservado'`. A falta e a suspensão deixam de produzir perda. |
+| `test_RED_reflexo_base_e_pendencia`, linha 217 | Trocar `q.origem not in ('folga','feriado')` por `q.origem != 'folga'`, na linha 118 do motor. F12 passa de base 150 para 450 e de reflexo 60 para 180. |
+| `test_RED_fora_da_semana_e_horista`, linha 227 | Trocar `/6` por `/5` na linha 159 do motor. O horista de 2.400 minutos recebe 480 em lugar de 400. |
+
+O selo da porta também cobra a chamada nova dentro de `_dia_e_pares_v3`. `app/ponto/tests/test_s5b_porta_unica.py:68-85`.
+
+O ensaio fornecido em x_5 registra 14, 49 e 224 testes verdes e 22 mutantes derrubados. A correspondência individual dos mutantes k1–k22 com suas alterações está [nao verificado]. [nao verificado]
+
+### Lacunas de cobertura e defeitos a plantar
+
+| Lacuna | Trecho literal → troca |
+|---|---|
+| Cadastro variável dentro da semana | `cs[-1].parametros` → `cs[0].parametros`. Todos os dias do teste recebem o mesmo número de repousos. `ajustes_semanais.py:137`, `test_v3_ajustes_semanais.py:47`. | [nao verificado]
+| Transmissão da lavratura real | `descanso_e_reflexo(semanas,cadastro,noturno,lavrados)` → `descanso_e_reflexo(semanas,cadastro,noturno,{})`. O teste recompõe o terceiro mapa dentro do captador. `diff_calculador.py:116`, `test_v3_ajustes_semanais.py:52-54`. | [nao verificado]
+| Competência devolvida | `Descanso(*s[:3],descanso` → `Descanso(*s[:2],(12,1999),descanso`. A asserção verifica somente os campos posteriores à competência. `ajustes_semanais.py:162`, `test_v3_ajustes_semanais.py:199`. |
+| Ordem de várias semanas | `return tuple(resposta)` → `return tuple(reversed(resposta))`, na função nova. O captador exige exatamente uma semana. `ajustes_semanais.py:163`, `test_v3_ajustes_semanais.py:59`. |
+| Restos inferiores a um segundo | `if sobra(v) else 0` → `if v else 0`. Falta caso fracionário específico do reflexo. `ajustes_semanais.py:156`. |
+
+Sobrevivência desses mutantes [nao verificado].
+
+### Fechamento
+
+- `except` novos = **0**.
+- Fallback de fonte cadastral ou consulta novo = **0**. Existe a ressalva aritmética `len(trabalhados) or 1` e normalizações `or 0`. `app/ponto/calculador/ajustes_semanais.py:118,141,144,155`.
+- Repetição, inversão da ordem dos mapas e ausência de consultas são cobradas em `app/ponto/tests/test_v3_ajustes_semanais.py:54-58` e `app/ponto/tests/test_v3_lavratura_dia.py:30`.
+- As duas pendências reservadas à fatia 11 permanecem na base. `app/ponto/calculador/ajustes_semanais.py:89-108`, `app/ponto/calculador/lavratura_dia.py:88`.
+
+Diff entregue na cópia, sem commit. Suíte, banco e aprovação final [nao verificado]. [nao verificado]
+
+**PERGUNTAS DE LEI: 0.**
 
 ## 01/01 20:28 · sessao 24896e332c8d · PILULA-UMA-MEDIDA · verificador · origem=Code
 
@@ -632,16 +712,4 @@ RESUMO: achado | proximo: [nao verificado] | onde: BACKLOG.md:2628
 
 O anexo contém 22 registros. A conferência do código, dos modelos e dos cortes permanece [nao verificado]. Não há conclusão segura sobre qual obra pode abrir.
 
-## 01/01 19:23 · sessao ec8ff9755b7a · - · - · origem=Ronald (tmux)
-
-- 2529 F0 — JA FAZ. Coletor já ligado no consumidor do outbox. `app/chamados/reconciliador.py:1772-1786`. Retenções históricas consultáveis pela trilha em `:516-533`.
-- 2530 F8 — JA FAZ, pousada 30/11. `app/docs/BACKLOG.md:2529`, `app/chamados/models.py:4199-4237`.
-- 2531(1,2,6) — JA FAZ. Teste ORM prova corte temporal, duas respostas e validação posterior. `app/chamados/tests/test_e4c_f8_fila_pos_pouso.py:14-141`.
-- 2531(4,5) — FECHAR pela ausência de dano demonstrado ou ESPERA PALAVRA caso sejam mantidos como fatia do ESMERIL. Relógio duplicado na ficha e data UTC na procedência persistem. `app/colaboradores/services/ficha.py:117,282`, `app/ponto/services/procedencia_batida.py:78`, `app/ponto/services/flip_auto.py:136`, `app/docs/CORTES.md:3751`.
-- 2532, 2533 — JA FAZ. A mesma autoridade D3 lê ponteiro e origem, sob trava na retratação. `app/ponto/services/justificativa.py:501-531`, `app/chamados/reconciliador.py:442-468,562-595`.
-- 2535 — FECHAR. Card ainda usa grade independente do chip, porém dano específico [nao medido]. `app/ponto/services/espelho.py:158,190,347,715`, `app/templates/ponto/espelho.html:181-187`. Identificação dos 13 leitores originais [nao verificado].
-- 2537 — FECHAR. Teste permanece inatingível pela A2 real para atestado pendente sobre folga. Falta legislação visual exigindo ambas as classes e medida de dano. `app/ponto/tests/test_espelho_decidiu_icone.py:185-194,232-251`, `app/ponto/precedencia.py:289-304,448-501`, `app/ponto/services/dia_decidido.py:406-412,475-481`.
-
-Consultas, exemplos com datas e cortes enviados ao agente principal.
-
-_3137 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3138 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._

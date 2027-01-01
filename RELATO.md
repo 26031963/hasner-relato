@@ -1,6 +1,6 @@
 
 
-PAREI: ! CLEAR | RESPONDIDA por clear_auto (20:01 01/01, retoma a fila pelo HANDOFF) | espera Ronald
+PAREI: ! CLEAR | RESPONDIDA por clear_auto (20:33 01/01, retoma a fila pelo HANDOFF) | espera Ronald
 AVISO: CLEAR devido desde 05:16
 PAREI: ! AEJ-GERADOR, o livro dos toques não fechou na última volta | RESPONDIDA por LIVRO-TODA-CONFIRMACAO-0101-1915 (19:10 01/01, opção (a), toda confirmação ganha linha) | espera Ronald, só o livro e a parte que depende dele; o comboio desta noite sobe sem ele e as outras obras seguem
 O LIVRO ESTÁ GUARDADO, como você mandou, e nada dele está no ar. O que já está certo: todo toque das três portas ganha linha antes de o sistema decidir, a linha não se altera nem se apaga, a resposta é a de hoje, e os 43 defeitos plantados foram pegos. O que não fechou é só uma coisa: reconhecer, na hora do toque, qual é a primeira confirmação de um pedido, para não dar linha a ela. A leitura achou quatro cantos em que isso erra: duas abas pedindo no mesmo segundo; o banco falhando bem na hora de uma confirmação dupla; o servidor reiniciado entre o pedido e a confirmação; e um milésimo de segundo que sobra na hora da batida. Os três primeiros deixam uma confirmação sem linha; nenhum foi visto de verdade, saíram da leitura do código.
@@ -33398,3 +33398,16 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 20:13 colhido O280 r_k2/r.rc (20:12 rc=0): os 22 defeitos plantados na 9b foram pegos, e o código certo passou com os vizinhos (287 testes)
 - 20:13 DESPACHO O280: fatia 9b, a mesma troca do ensaio k2, leitura armada atrás -> Codex; espera a leitura do acerto (verif_j9)
 - 20:13 O280 segundo achado para a 11a: a extra recusada no dia volta pela conta da semana, 240 à espera onde a regra dá 120; medido nas funções do motor; caso 2 do contrato
+- 20:33 aval Ronald: RETOMA-VAGA e clear automático -> colhido o que chegou, lotes 61C, 62 e 63 no Codex, leituras finais no opus, comboio c77 em montagem
+- 20:33 colhido CENTRAL-DE-ACAO-LISTA-F5 c76/rodada_c/host/r.rc (20:19 rc=0): 150 selos verdes
+- 20:33 colhido CENTRAL-DE-ACAO-LISTA-F5 c76/rodada_c/pouso/r.rc (20:30 rc=0): os sete elos no ar, fd1b01ccfc
+- 20:33 colhido GESTAO-HE-FORMA verif_c/r.rc (20:22 rc=0): leitura verde, fila 2; leitura final no opus
+- 20:33 colhido AEJ-GERADOR verif_livro16/r.rc (20:23 rc=0): segurou a virada do dia; DECIDIDO PELA LEI LIVRO-ULTIMA-VOLTA-0101-1700 item (2): as outras leituras do relógio podem ver os milésimos do livro, até na virada do dia, e não seguram | contestavel
+- 20:33 colhido QUARENTENA-VENCIDA construtor_q1/r.rc (20:22 rc=0): cópia igual ao ensaio, commit 4473eb293f
+- 20:33 colhido QUARENTENA-VENCIDA verif_q/r.rc (20:24 rc=0): leitura verde, fila 4; leitura final no opus
+- 20:33 colhido O280 construtor_j9/r.rc (20:21 rc=0): cópia igual ao ensaio, commit 31d15ffa11
+- 20:33 colhido O280 verif_j9/r.rc (20:26 rc=0): verde, os oito pontos fechados; família 2 com zero caso em batida gravada, vai para a fila; leitura final no opus
+- 20:33 colhido O280 construtor_f9b/r.rc (20:32 rc=0): cópia igual ao ensaio k2; leitura verif_f9b rodando no Codex
+- 20:33 colhido PILULA-UMA-MEDIDA construtor_tela5/r.rc (20:23 rc=0): cópia igual ao ensaio, commit 6c559e8477
+- 20:33 colhido PILULA-UMA-MEDIDA verif_tela/r.rc (20:28 rc=0): segurou 3, cor da falta no Espelho, cor do atraso descontado e foco da gaveta do posto; triagem em curso
+- 20:33 DESPACHO ENTRADA-LOTE61C-0101: o lote 61 refeito -> Codex
