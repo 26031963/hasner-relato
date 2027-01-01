@@ -1,7 +1,59 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 17:49** · publicado em **01/01/2027 17:49** (UTC-3)
+> Ultima resposta processada: **01/01/2027 17:50** · publicado em **01/01/2027 17:50** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 17:50 · sessao ba7f35ccb6b6 · - · - · origem=Ronald (tmux)
+
+- **2165 — JA FAZ**, ambos os itens. A porta confere todos os donos antes da escrita e o C20 recebe a instância relida. A estampa serve exclusivamente ao cache. `app/chamados/models.py:5330-5369,2341-2343`, `app/chamados/juizes.py:1183-1197,1260-1269`, `app/docs/CORTES.md:1004`. Fechada em 18/12, 43 portas e 654 funções censadas. Pessoas e dias [nao medido].
+- **2166 — FECHAR por falta de dano medido.** Concorrência ainda pode levantar `RecusaDaPorta` após a trava, interrompendo os demais fechamentos e a pauta. O correto é recusar aquela disputa e continuar. `app/chamados/models.py:2290-2304,2350-2356`, `app/chamados/services/competencia_trancada.py:221-237`. Sonda de alcance pela função `medir` e perguntas das disputas elegíveis, agregadas por colaborador/data_evento. Corrida histórica [nao verificado].
+- **2168.2 — JA FAZ** na rotina normal, com releitura sob trava do dono. `app/ponto/services/cartorio.py:1063-1102,1233-1241`.
+- **2168.3 — FECHAR.** O `write` no `finally` ainda pode mascarar a exceção original. Dano [nao medido]. `app/ponto/services/cartorio.py:2538-2540`.
+- **2168.4 — JA FAZ.** Dry conta a coluna vigente, conforme decisão B. `app/ponto/tests/test_a_tela_v18_protestos_gravado.py:205-227`.
+- **2168.5 — JA FAZ.** Releitura O222 tem contador próprio, sem inflar os dias julgados. `app/ponto/services/cartorio.py:1217-1232`.
+- **2168.6 — JA FAZ.** Dedupe por conjunto e precedência antes do `write`, com casos de teste. `app/ponto/tests/test_a_tela_v18_protestos_gravado.py:331-369`.
+- **2168.7 — FECHAR.** Identidade dos dois mutantes e dano [nao verificado]. `app/docs/BACKLOG.md:2168`.
+- **2174 — ESPERA PALAVRA.** O aval de 25/11 08:3x manda registrar sem construtor, depois da A-TELA e cadeia do 20. `app/docs/PROMPTS.md:2942`, `app/docs/BACKLOG.md:2174`. Literal correspondente em CORTES [nao verificado]. A pergunta de batida fora da escala ainda exibe texto genérico. `app/chamados/catalogo/perguntas.py:81-86`, `app/templates/chamados/partials/modal_fio.html:164-188`. Ronald autoriza agora construir a foto do fato no nascimento da pergunta, pelo juiz único?
+
+Consultas e ressalvas detalhadas foram encaminhadas ao agente principal.
+
+## 01/01 17:50 · sessao 839c841637f0 · O280 · verificador · origem=Code
+
+RESUMO: verde | divergencias 0 | observacoes 3 | proximo: abrir construtor Codex | onde: CLAUDE.md:212-215 [nao verificado]
+
+**a) Conferência por item**
+
+- (1) Verde. O corte autoriza expressamente a volta, o acerto e os novos tetos. Mantém os oito casos obrigatórios. `CLAUDE.md:277-281`, `x_1_aval.txt:5,10`. [nao verificado]
+- (2) Verde. A exceção ao bloqueio imediato está expressamente autorizada para essa família. `CLAUDE.md:166-171,24`, `x_1_aval.txt:6,10`. [nao verificado]
+- (3) Verde. A fila deve ser resolvida depois da 12b e antes da medida final. A 13 continua fechada. A medida não certifica o motor. `app/docs/LEIS.md:138,159`, `x_1_aval.txt:7`.
+- (4) Verde. Medida em memória, com autorização expressa e sem alteração da regra de cálculo. `CLAUDE.md:29-30`, `x_1_aval.txt:8`. [nao verificado]
+- (5) Verde. A corrente e a prova do dinheiro seguem com as alterações expressamente autorizadas. O encaixe técnico respeita as dependências entre fatias. `app/docs/CORTES.md:3934-3936`, `x_1_aval.txt:9`.
+
+**Os cinco itens seguem.** `CLAUDE.md:212-215`.
+
+**b) Caso de origem**
+
+- Previsto 28.800 s, trabalhado 28.798,8 s. Variação absoluta de 721,2 s, acima da tolerância diária de 600 s. As duas pontas valem 0,6 s cada. `pontualidade.py:183-200` (referência do anexo x_4).
+- O resíduo fecha em zero antes da limpeza individual das pontas. Ao apagar ambas, a identidade perde 1,2 s, produzindo furo falso mesmo com descoberto zero. `lavratura_dia.py:89-100` (x_4).
+- Preservar as duas parcelas fecha a identidade. O caso já está entre os oito autorizados para conserto. A porta real admite instantes fracionários. `x_1_aval.txt:4-5`, `app/ponto/services/triagem_batida.py:645,721-722`, `app/ponto/registro_batida.py:231`.
+
+**c) Família**
+
+- Leitura correta. Cada parcela ou diferença é menor que um segundo, independentemente da soma ou do efeito final. Exemplos: as duas perdas de 0,6 s do caso de origem e duas noites de 0,6 s cuja soma deve conservar PR000573. `x_4` (`lavratura_dia.py:89-100`, `ajustes_semanais.py:60-62`).
+- Fora da família: turno aberto pagando horas ainda não trabalhadas e pendência de minutos inteiros convertida indevidamente em zero. O ponto 6 da fila tem destino expresso na 11a. Número alterado sem autorização da regra e mutante que escapa continuam segurando. `x_2_tres_destravas.txt:5-7`, `x_1_aval.txt:9,14`.
+
+**d)** Sim. Sonda Codex somente leitura, pela função real do motor novo, com cadastro, decisões e batidas verdadeiras das três competências. Deve reproduzir o erro pela regra, por colNN e dia. Ausência só vale após busca completa. `CLAUDE.md:29-30`, `.claude/skills/codex-e-agentes/SKILL.md:19`, `x_1_aval.txt:6`.
+
+**e)** Sim. Zerar segundos e microssegundos na cópia em memória, recalcular pelo motor novo e registrar a diferença por colNN, competência e rubrica. Teto-base da 12a passa a 85/55. Terceira pergunta jurídica antes da 13. `x_1_aval.txt:8`, `x_3_v3_fecha_o_mes.txt:10`.
+
+**f)** Correta. Vaga do motor sem segurar c75. Ensaio informado de 14/33 cabe em 15/35 adicionais. Com acerto, limite conjunto de 20/45. Esgotado, guardar com AVISO e escrever os testes da 11. `app/docs/CORTES.md:3936`, `x_1_aval.txt:5,12-14`.
+O rito mantém RED, censo, volta intermediária, verificação independente, suite certificada, bateria, leitura final e pouso num ato. `CLAUDE.md:150-154,175-178`, `app/docs/CORTES.md:3940`, `.claude/skills/raias-e-pouso/SKILL.md:19,41-46`.
+
+**Observações**
+
+1. Anexos disponíveis no texto fornecido. Os módulos das fatias 9 e 10 citados na triagem e os três avais recentes não foram encontrados na cópia. Conferência literal desse código e do hash [nao verificado].
+2. Execução do ensaio, contagem efetiva das linhas, 22 mutantes, ocorrência em produção e igualdade do dinheiro [nao verificado].
+3. Espelho em HH:MM confirmado em `app/relatorios/pdf_espelho.py:589`. Leiaute do AFD [nao verificado].
 
 ## 01/01 17:49 · sessao 36aab74b20d7 · AEJ-GERADOR · verificador · origem=Code
 
@@ -705,242 +757,4 @@ Convenções ORM: `P=DiaPago.objects.filter(ano=a,mes=m,tipo='dia',versao='motor
 
 [truncado em 20000 de 22027 caracteres]
 
-## 01/01 16:23 · sessao 97aa70e446a0 · AEJ-GERADOR · leitura · origem=Code
-
-RESUMO: mesma classe sim | B1 fecha nao | B2 bloqueio | recomenda opção 1 | proximo: guardar com AVISO | onde: CLAUDE.md:169-171
-
-### 1. Mesma classe
-
-- **B1 — Sim.** Antes, “a confirmação ainda pode virar duas linhas”. Agora, “a confirmação ainda pode fazer um toque sumir”. Ambos erram a identificação do mesmo toque. `x_2_leitura_anterior.md:5`, `x_1_leitura_agora.md:5`.
-- **B2 — Sim.** Antes, “a hora da batida mudou”. Agora, “a resposta e a batida ainda podem mudar”. Permanece a interferência do livro nas decisões temporais. `x_2_leitura_anterior.md:9`, `x_1_leitura_agora.md:10`.
-
-### 2. Conserto ensaiado
-
-- **10:00, 10:04, 10:06 — fecha.** Reutiliza a batida às 10:04 e abre outra linha às 10:06. O teste acrescentado cobre também 10:05 e 10:08. Execução [nao verificado]. `x_4_conserto_ensaiado.patch:63-75`. [nao verificado]
-- **As duas frestas de milésimos — fecham.** A decisão de escrever passa a usar a própria consulta da repetida, inclusive no limite dos cinco minutos. `x_4_conserto_ensaiado.patch:24-34`, `app/ponto/turnos.py:3150-3156`.
-- **Duas abas.** Compartilham uma única pendência e nenhum identificador de confirmação. Podem consumir a pendência uma da outra. Reprodução concorrente [nao verificado]. `app/ponto/views.py:345-348`, `app/templates/ponto/triagem/turno_confirmar.html:8-17`.
-- **Oposto colado.** A pendência é consumida, a função devolve `ignorada_intervalo` e escapa antes de guardar o identificador. O próximo reenvio pode ganhar segunda linha. `app/ponto/services/triagem_batida.py:515-516,736-743`, `x_4_conserto_ensaiado.patch:41-42`.
-- **Retratação pelo admin.** A batida confirmada desaparece da consulta apurável e o reenvio ganha linha. Existe porta de retratação. Ocorrência real [nao verificado]. `app/ponto/views.py:3550-3559`, `app/ponto/turnos.py:3150-3156`.
-- **Reaproveitamento.** `registrar_batida` pode devolver batida futura próxima, retratada ou de outro tipo que a primeira consulta não encontrou. O identificador salvo pode nunca coincidir com a repetida. `app/ponto/registro_batida.py:187-202`.
-- **Saída.** Continua ganhando linha própria. Se vier com `confirmar`, consome a pendência da entrada. O teste cobre esse caso, mas seu produtor real [nao verificado]. `app/ponto/views.py:274-276`, `app/ponto/services/triagem_batida.py:515-516`, `app/ponto/tests/test_livro_da_marcacao.py:181-194`.
-- **Hora.** O INSERT tardio preserva o `agora` já colhido, mas registra uma chegada posterior à verdadeira e acrescenta demora ao `criado_em`. `app/ponto/services/triagem_batida.py:645,723-724`, `app/ponto/livro_marcacao.py:27-36`, `app/ponto/models.py:84`.
-- **Vigia.** Para batida nova, o INSERT ainda precede sua criação. Para batida reaproveitada, a chegada tardia pode ficar depois da criação e impedir o casamento por chegada. `app/ponto/livro_marcacao.py:69-81`.
-- **Virada do dia.** A janela de cinco minutos atravessa corretamente a meia-noite. A sessão dura 18 horas, o identificador ensaiado não vence e uma confirmação tardia pode ultrapassar as 14 horas do vigia. `app/config/settings/prod.py:49`, `x_4_conserto_ensaiado.patch:20,32-33`, `app/ponto/livro_marcacao.py:64-75`.
-
-### 3. B2 — prova e consultas
-
-A sonda mediu **mediana de 1,44 ms**, pior caso de 8,76 ms e zero acima de 20 ms em 915 toques. `x_5_tempo.txt:1-3`.
-
-Contagem estática mínima de consultas anteriores aos relógios, excluindo o livro:
-
-| Leitura | API core | API views | Navegador |
-|---|---:|---:|---:|
-| Dia do afastamento | 0 | 0 | 0 |
-| Relógio do turno órfão | 1 | 1 | — |
-| Relógio da substituição expirada | 3 | 3 | — |
-| Dia das férias | 4–5 | 4–5 | — |
-| Primeiro `agora` compensado | ≥5 | ≥5 | 2–3 |
-| `agora` do ramo quente | — | — | ≥9 |
-| Dia do aviso, após nova batida ao vivo | ≥17 + INSERT da batida | ≥17 + INSERT da batida | Dia já fornecido |
-
-- Nas APIs, contam afastamento, batidas do órfão, escalas, ordens, posto e férias. Pendente, colisão de escalas e assinatura acrescentam consultas. `app/ponto/turnos.py:2991-2998`, `app/ponto/utils_turno_orfao.py:22-58`, `app/chamados/detector_anomalias.py:29-118`, `app/api/views_core.py:83,445,508`, `app/api/views.py:173,467,530`.
-- No navegador, somam-se vínculo do dia, batidas, turno aberto e tipo sugerido. `app/ponto/services/triagem_batida.py:56-128,148-210,645`, `app/escala/alimentacao.py:309-315`, `app/ponto/turnos.py:2387-2389,2685-2698`.
-- Antes do aviso, as APIs ainda consultam repetida, sequência, substituição, autoridade de tipo e registro. `app/api/views_core.py:542-709,811`, `app/api/views.py:564-727,828`, `app/ponto/registro_batida.py:187-227`.
-- A contagem parte da pessoa identificada. Carregamento da pessoa, autenticação, consultas condicionais e total efetivo em produção [nao verificado]. `app/api/views_core.py:395-401`, `app/api/views.py:417-423`, `app/ponto/views.py:265-272`.
-
-**A resposta na borda já dependia da demora anterior ao livro.** Entretanto, produtores reais alcançam esses relógios e o livro acrescenta demora antes deles. A reprodução real da divergência [nao verificado]. Também não foi demonstrada a ausência de produtor. Pela letra do PRINCÍPIO, a dúvida ainda bloqueia. `app/templates/ponto/bater_ponto_v2.html:386-399`, `app/static/pwa.js:153-175`, `CLAUDE.md:169-171`.
-
-### 4. Gravar depois da resposta
-
-Colher a chegada na entrada e escrever em `finally` retiraria o INSERT do caminho das decisões temporais, desde que a leitura do corpo conservasse sua ordem original. Porém, viola o nascimento anterior à recusa. Se o processo morrer, perde-se o toque, inclusive aqueles que jamais produziriam batida. O vigia pode acusar a falta quando houver batida correspondente. Considerando as demais correções de B1, estimo **245 linhas de produto e 385 de teste** [nao verificado]. É pior diante do aval vigente. `x_3_aval.txt:5,8-9`, `app/ponto/livro_marcacao.py:69-96`.
-
-### 5. AVISO ao Ronald
-
-1. **Recomendada.** Guardar a peça e pedir novo aval para concluir B1 mantendo a escrita antecipada e resolver a prova de B2. O ensaio x_4 sozinho chega a aproximadamente **207/332**. Com as correções restantes, orçamento estimado de **240/370** [nao verificado]. `x_1_leitura_agora.md:35`, `x_4_conserto_ensaiado.patch:1-92`.
-2. Autorizar expressamente a escrita posterior à resposta, aceitando a perda possível por morte do processo. Estimativa **245/385** [nao verificado]. Exige alteração do aval. `x_3_aval.txt:5,15`.
-
-As duas voltas acabaram. Cabe guardar com AVISO. `x_3_aval.txt:15`.
-
-**6. Perguntas de lei: zero.** O aval e o PRINCÍPIO respondem. `CLAUDE.md:169-171,203-207`.
-
-## 01/01 16:22 · sessao 523fba884793 · PILULA-UMA-MEDIDA · leitura · origem=Code
-
-RESUMO: pronto | perguntas 0 | proximo: RED da peça 1 | onde: app/templates/chamados/detalhe_local.html:9
-
-**Leitura da cópia.** O aval foi fornecido no anexo textual. O arquivo `x_1_aval.txt` e os metadados Git não estão disponíveis na cópia [nao verificado]. Nenhuma alteração realizada.
-
-## a) Modelo da casa
-
-Nesta leitura, `T` significa `app/templates/chamados/detalhe_local.html` e `CSS` significa `app/static/css/hasner-ponto.css`.
-
-| Elemento | Aplicação |
-|---|---|
-| Título | `<h1>` sem estilo próprio, 18px, peso 600. CSS:298. |
-| Linha inferior | `<p>` como na ficha do colaborador, app/templates/colaboradores/detalhe.html:10-15, CSS:301. |
-| Moldura | `.hx-card`, CSS:433-440. |
-| Título de quadro | `<h2 class="hx-card-title">`, app/templates/colaboradores/detalhe.html:36. A medida efetiva vem de `h2`, CSS:299. |
-| Situação | `.badge.badge-ok`, `.badge.badge-warn`, `.badge.badge-muted`. Para resolvido, marca azul local usando `--hx-primary-bg` e `--hx-primary-text`. CSS:9,518-530. |
-| Urgência | `.badge.badge-danger` e `.badge.badge-warn`. CSS:528-529. |
-| Atenção | Faixa `border-left:3px solid` com token de perigo ou atenção. Exemplo em T:344. |
-| Botão azul | `.hx-btn.hx-btn-primary`, CSS:352-398. |
-| Botão vermelho | Acrescentar `.hx-btn-danger` com escopo exclusivo desta tela. CSS:378-398. |
-| Campo e lista | `.hx-campo-filtro` nos inputs e selects compactos. Textarea segue a regra da casa e ocupa a largura disponível. CSS:308-348. |
-| Linha do tempo | Preservar traço, pontos e ordem. Extrair somente a geometria repetida para CSS local. T:90-123. |
-| Visualização | `.hx-alert.hx-alert-info`, CSS:533-536. |
-
-A ficha já segue o modelo. Postos ainda apresenta título com estilo próprio nesta cópia, app/templates/colaboradores/postos.html:25. Suas marcas de situação são o exemplo em app/templates/colaboradores/partials/_postos_tabela.html:31-32. `.hx-card-title` e `.hx-input` possuem definição em hasner-ui.css:500,1391, arquivo que as duas bases não carregam. CSS:7, app/templates/base.html:17, app/templates/base_app.html:17.
-
-**Ícones.** Usar `<svg width="14" height="14" role="img" aria-label="…"><title>…</title><use href="#icon-…"/></svg>`. O sprite está em app/templates/includes/icons.html, incluído por base.html:93 e base_app.html:85. Lei L10, app/docs/LEIS-UI.md:121-154.
-
-- 👁 `icon-lock` (118), 👤 `icon-user` (24), 🚨 `icon-emergency` (14), ⚡ `icon-bolt` (20).
-- 🏢 `icon-building` (77), 🤖 `icon-robot` (106), 📋 `icon-clipboard` (35), 📅 `icon-calendar` (65).
-- ✅ `icon-check-circle` (9), ❌ `icon-x-circle` (95), ⚠️ `icon-warning` (3), 🔥 `icon-warning` (3).
-- 🔧 `icon-settings` (90), ↻ `icon-refresh` (176), 📎 `icon-file` (171), ✏️ `icon-edit` (166), 💬 `icon-message` (47). Referências ao mesmo sprite. Preservar conteúdo gravado das atualizações, T:116.
-
-## b) Quadros, na ordem atual
-
-Gestor é staff ou membro de `dp_rh`, `gestor`, `admin_ti`. `pode_agir` depende do departamento dono, com exceção para gestor geral e legado sem departamento. app/chamados/views.py:44-73, app/chamados/utils.py:40-80.
-
-| Quadro e condição literal | Quem vê e o que NÃO pode sumir |
-|---|---|
-| Cabeçalho, sempre. T:11-72 | Todos. Voltar, mensagens, título, número, área, categoria, origem, situação com `title`, urgência, datas, autor da resposta. Nome sob `is_gestor`. Troca sob `chamado.celula_id`. Link do titular sob `chamado.aguarda_resposta_do_titular`. Reordenar título e metadados. |
-| `chamado.descricao`. T:75-80 | Todos. Descrição inteira e quebras de linha. |
-| Atualizações, sempre, com ramo `followups`. T:83-131 | Todos. Contagem, linha do tempo, autoria dos três tipos, usuário, data, conteúdo, PDF e mensagem vazia. |
-| `chamado.categoria == "escala_aceite" and not is_gestor and chamado.status_local == "aberto"`. T:134-156 | Titular comum. Descrição, instrução, confirmar e recusar. |
-| `chamado.categoria == "agenda_aceite" and not is_gestor and chamado.status_local == "aberto"`. T:157-199 | Titular comum. Datas, blocos de horário, folgas, descrição e duas decisões. |
-| `chamado.modulo_origem == "ausencia_colab"`. T:202-222 | Todos. Subcategoria, presença/ausência de comprovante, link e explicação de onde valida. |
-| `is_gestor and chamado.modulo_origem == "batida_fora_horario" and chamado.status_local == "aberto"` seguido de `chamado.contexto_json.motivo_anuencia`. T:225-253 | Gestores. Tipo, horário, motivo, aprovação se `pode_agir`, texto de restrição caso contrário. |
-| `is_gestor and chamado.subcategoria == "gps_fora_geofence" or chamado.modulo_origem == "gps_fora_geofence" or chamado.modulo_origem == "gps_ausente"`. T:255-274 | Gestores pelo primeiro ramo, todos pelos outros dois. Relatório incluído intacto. Atos sob `pode_agir and chamado.status_local != "resolvido" and chamado.status_local != "fechado"`. Recusar somente se origem `gps_fora_geofence`. |
-| `is_gestor and disputa_aberta`. T:277-340 | Gestores. Número, abertura, motivos, perguntas e evidências. Sob `todas_validadas`, regularização conforme `pode_agir`. `elif disputa_aberta.chamado_id == chamado.pk`, aviso de validações pendentes. Reabrir sob `pode_agir and chamado.disputa_obj and perguntas_disputa`. |
-| `is_gestor and pode_agir and chamado.colaborador and chamado.status_local != "fechado"`. T:343-372 | Gestor autorizado. Seleção de mês/ano, anexar e explicação do PDF auditável. |
-| `chamado.status_local != "fechado" or is_gestor and pode_agir`. T:375-417 | Titular e gestores. Gestor sem ação recebe aviso. Outros recebem formulário, gestor recebe seletor de situação e motivo de reabertura quando resolvido ou fechado. Ramo externo conserva aviso de chamado fechado. |
-
-## c) Atos e contratos
-
-POST sem `action` usa a própria URL `/chamados/local/<id>/`. Todos conservam CSRF e o `contexto_volta` onde existente. app/chamados/urls.py:16, T:142-410.
-
-| Campo e valor | Confirmação, endereço e aparência |
-|---|---|
-| `acao=aceitar_escala` | `onclick="return (hxConfirmSubmit(this, 'Confirmar a nova escala?'));"` Azul. T:144-146. |
-| `acao=recusar_escala` | `hxConfirmSubmit(this, 'Recusar a nova escala? Sua escala volta a como estava antes.')` Vermelho. T:150-152. |
-| `acao=aceitar_agenda` | `hxConfirmSubmit(this, 'Aceitar a agenda proposta?\n\nEla passa a valer a partir das datas indicadas.')` Azul. T:181-186. |
-| `acao=recusar_agenda` | `hxConfirmSubmit(this, 'Recusar a agenda proposta?\n\nA supervisao sera notificada e podera propor outra.')` Vermelho. T:190-195. |
-| Abrir ausência | GET `chamados:ir_para_ausencia`, azul, sem confirmação. Registra ciência e redireciona conforme direito. T:214, app/chamados/views.py:1749-1774. |
-| `acao=aprovar_excecao` | Azul, sem confirmação ou `onclick`. T:237-242. O POST exige também `_pode_aprovar`, app/chamados/views.py:479. |
-| `resolucao` + `acao=autorizar_geofence` | Azul, sem confirmação. T:263-266. |
-| `resolucao` + `acao=autorizar_geofence_advertir` | **Vermelho**, sem confirmação. T:267. |
-| `resolucao` + `acao=recusar_geofence` | **Vermelho**, sem confirmação. Motivo obrigatório no servidor, T:268, app/chamados/services/acoes_chamado.py:393-395. |
-| `acao=regularizar_disputa`, `resolucao` obrigatório | Azul, sem confirmação. T:298-308. |
-| `disputa_anunciada`, `corrigiveis_anunciadas` | POST `chamados:reabrir_disputa_supervisao`. Azul. Se `n`, `onclick="return hxConfirmSubmit(this, this.form.dataset.confirmar, this.form.dataset.confirmarVerbo);"` T:325-335. |
-| `mes`, `ano` | POST `relatorios:anexar_espelho_chamado`, azul, sem confirmação. T:348-366, app/relatorios/urls.py:25-26. |
-| `conteudo`, `novo_status`, `motivo_reabertura` | POST explícito `chamados:detalhe_local`, azul, sem confirmação. T:385-409. Preservar opções `em_analise`, `resolvido`, `fechado`, `aberto` e manter atual. |
-
-`hxConfirmSubmit` lê o formulário ancestral, argumentos de confirmação e atributos próprios. Nenhum dos cinco `onclick` depende do texto, cor ou classe do botão. app/templates/core/_dialogo.html:237-256. Reabrir usa a confirmação de `_confirmacao_reabrir_disputa.html:1`, inclusive o verbo e a quantidade guardada.
-
-**Recusar:** três botões próprios ficam vermelhos. A recusa da pergunta (`acao=recusar_pergunta`, `pergunta_id`, `recusa_motivo`, botão Rejeitar) pertence ao cartão incluído e conserva sua aparência e POST HTMX. Também conservar `validar_pergunta`, `confirmar_implausivel`, `motivo_implausivel` e a confirmação especial. app/templates/chamados/partials/_pergunta_card.html:81-137.
-
-Trocar permanece com `onclick="abrirDrawer(...)"`, direitos de editar escalas e ausências. app/templates/ponto/partials/_troca_de_plantao_botao.html:3. PDF continua pelo partial, T:117-120.
-
-**Regra proposta:** `#chamado-aberto button[type="submit"].hx-btn-danger` com `background:var(--hx-danger)!important` e `border-color:var(--hx-danger-text)!important`. Repetir o seletor com `:hover` para a cor de hover. O ID na raiz T:9 e a classe exclusiva nos quatro botões vencem CSS:378-398 sem selecionar botão dos três includes.
-
-## d) Botões apagados
-
-- Exceção: texto **Aprovar exceção (restrito a {{ area_label }})**. Colocar formulário inteiro dentro de `pode_agir`. T:235-250.
-- Disputa: texto **Regularizar (restrito a {{ area_label }})**. Colocar dentro de `pode_agir` o formulário inteiro, incluindo rótulo, campo `resolucao` obrigatório e ocultos. T:295-314.
-
-Assim a restrição permanece visível sem controle inútil, conforme app/docs/LEIS-UI.md:39-54.
-
-## e) Competência do espelho
-
-Entrar em `montar_contexto_detalhe`, após calcular `pode_agir` uma vez. Apenas quando o quadro do espelho aparece, chamar `janela_atual(timezone.localdate(), chamado.colaborador.empresa_id)[1]`. O fim da janela fornece `.month` e `.year`. app/chamados/services/acoes_chamado.py:564-578, app/ponto/janelas.py:22-75.
-
-O fuso é `America/Sao_Paulo`, app/config/settings/base.py:95. Custo previsto de uma consulta adicional à empresa, pela função `corte_da_empresa`, que aceita PK ou objeto. O colaborador já é lido no contexto atual. app/ponto/janelas.py:48-63, app/chamados/services/acoes_chamado.py:578. Contagem real [nao verificado].
-
-Sem pessoa, o quadro já fica oculto. Sem empresa, manter o quadro e usar corte padrão 21 da própria função. Ambas as FKs são obrigatórias no modelo normal, app/chamados/models.py:52, app/colaboradores/models.py:323. Render de instância excepcional sem vínculo [nao verificado].
-
-Selecionar cada opção com `{% if espelho_mes == 1 %}selected{% endif %}` e assim por diante, substituir `value="2026"` por `{{ espelho_ano }}`. Remover o laço vazio de T:353. Manter `min="2024" max="2030"`. T:352-363. O POST continua lendo os dois números e gerando o mesmo PDF, app/relatorios/views.py:1029-1074.
-
-## f) Disputa
-
-- T:279 → `Disputa #{{ disputa_aberta.pk }}`.
-- T:285 → `A disputa nao para o calculo nem o fechamento do mes.`
-- T:307 → `Regularizar disputa`.
-
-S117 confirma cálculo e fechamento independentemente da disputa, app/ponto/models.py:497-508. Nenhum assert direto exigindo a frase antiga foi localizado [nao verificado quanto à exaustividade]. A fixture histórica contém os três textos, app/chamados/tests/fixtures/rota_b_legacy/detalhe_local.html:298,304,326, e deve permanecer histórica.
-
-## g) Colaborador e celular
-
-Titular comum vê os próprios chamados, inclusive antigos, excluídos módulos internos. Pode comentar, responder aceites e abrir Meu Atendimento. Vê ausência e os dois ramos de georreferenciamento cuja condição independe de `is_gestor`. Preservar essa precedência, mesmo que os atos administrativos sejam julgados separadamente no POST. app/chamados/views.py:417-419,525-530,602-611, app/chamados/services/janela_colab.py:49-53, T:134-274,375-417.
-
-A 390px, cabeçalho deve quebrar, formulários lado a lado precisam de `flex-wrap` e `min-width:0`. Textareas com `width:100%;box-sizing:border-box`, seleção mês/ano quebrando naturalmente, textos longos sem extrapolar a moldura. T:29,44,141,178,265,349,389, CSS:557-561.
-
-## h) Testes e contratos existentes [nao verificado]
-
-**Único acoplamento de classe que precisa mudar identificado:** app/api/tests/test_rotulo_da_espera_no_app.py:82-97, `_rotulo_do_detalhe`, usado por R1–R9. A regex exige exatamente `class="hx-badge"`. Ajustar para identificar o marcador de situação com classe adicional, mantendo cardinalidade, texto e paridade API.
-
-**Provas de HTML que devem continuar verdes sem mudar expectativa:**
-
-- app/chamados/tests/test_rotulo_do_estado_um_nome.py:99-101,402-447 — `test_detalhes_mostram_a_pendencia_e_a_porta_so_para_o_titular`, span, título, rótulo e link.
-- app/chamados/tests/test_bo_rotulo_encerrado.py:108-143,404-464 — ordem das opções, textos, compilação e mutantes de JS.
-- app/chamados/tests/test_slice1b_ui.py:55-70 — `test_GET_detalhe_mostra_box_implausivel` e `test_GET_detalhe_plausivel_sem_box`.
-- app/chamados/tests/test_ui_resposta_diz_o_que_e.py:205-282,343-373 — frases, rótulos, cartão atual e confirmação de reabrir. Preservar.
-- app/chamados/tests/test_e4d_contrato_rota_b_reabrir.py:88-155,282-307 — formulário no corpo, contagem anunciada, perguntas, condição de regularizar. `test_e4d_contrato_rota_b_deploy.py:167-191` prova HTML legado.
-- app/chamados/tests/test_reabrir_recusado_nao_mostra_o_fio.py:155-159,198-214 — template, recusa e envelopes. `test_e4c_f5_82c3c_cartao_misto.py:735-739` exige ordem das perguntas.
-- app/chamados/tests/test_implausivel_exige_motivo.py:419-435 — cartão e motivo obrigatório. `test_pergunta_chegou_e_viu.py:129-143,228-254` — linha de chegada e custo diferencial da consulta.
-- app/chamados/tests/test_chamado_interno_colab.py:310-360,405-500,558-581 — título, notas, titularidade e leitura. `test_chamado_interno_fatia2.py:372-402` — igualdade das notas.
-- app/colaboradores/tests/test_volta_calendario_chamado.py:85-117,169-181 — origem, competência, Voltar e `app=1`.
-- app/chamados/tests/test_geofence_volta_no_fio.py:278-286 — mesmo relatório nos dois lugares. app/core/tests/test_smoke_chromium_fio_geofence.py:206-282 — grafo de includes e raiz `base.html`.
-- **Pasta ponto:** app/ponto/tests/test_bo0611_05_templates_geo.py:111,152-204, relatório e GPS nas cascas. app/ponto/tests/test_o10d_troca_na_tela.py:585-602, botão e endereço da troca. Ambos intactos.
-
-**Selos de texto:** `test_ui_fatia0.py:6-8` proíbe ação órfã de âncora. `test_selo_painel_oferece_cobrar.py:211-232` cobra include da confirmação. `test_ui_resposta_diz_o_que_e.py:243-250` proíbe aritmética no template. Manter comentário `ETAPA6_TEMPLATE_DONE`, T:6. Leitor específico desse marcador [nao verificado]. Censo da porta em app/core/juizes.py:1084.
-
-**Gravação e dados, intactos:** app/chamados/tests/test_selo_acoes_orfas.py:51-93, test_guard_s116_detalhe_local.py:57-159, test_validar_materializa_wiring.py:51, test_validar_pergunta_listada.py:145-163, test_validacao_implausivel.py:85-114, test_views.py:333-356, test_paridade_fio_modal_f8.py:115-136, test_agenda_aceite_recusa.py:74-143, test_origem_mensagem_dp.py:126-140,175-193, test_geofence_volta_no_fio.py:306-318. **Pasta folha:** app/folha/tests/test_consumidores_competencia_paga.py:516-548, aceite e célula da competência. PDF, app/relatorios/tests/test_relatorios.py:82-108.
-
-## i) Duas cascas
-
-`saas_ui` serve `/chamados/` por `config.urls`. `saas_core` tem apenas saúde e API em `config.urls_core`. app/config/settings/saas.py:76-77, app/config/urls.py:30, app/config/urls_core.py:4-7.
-
-A tela estende literalmente `base.html`, T:1. A base web possui navbar, a base app possui espaçador e ambas carregam mesmo CSS, sprite, diálogo e gaveta. app/templates/base.html:17,93,113,395-406, base_app.html:17,85-95,145-154. `?app=1` ou POST `app=1` entra em `modo_app`, app/core/utils.py:84-92. O Voltar some quando `request.GET.app` existe, app/templates/core/_voltar.html:6.
-
-## j) RED para o construtor
-
-Novo `test_chamado_no_modelo.py`, duas classes sobre `Cena`, app/chamados/tests/test_resolver.py:35-75.
-
-- `ChamadoNoModeloPaginaTest`: matriz de titular, gestor autorizado, gestor de outra área e gestor geral, incluindo legado sem departamento. Cobrir todos os predicados de **b**, status encerrados, ambos os ramos do relatório, disputa própria/alheia, perguntas validadas/pendentes e ambos os avisos restritos.
-- Competência em duas empresas de corte 21, dias 20 e 21 de janeiro de 2027. Repetir com segunda empresa de corte 25, que ainda deve mostrar 01/2027 no dia 21. Testar seleção manual, PDF e hash num chamado sem disputa. app/ponto/janelas.py:36-75, app/relatorios/views.py:1060-1074.
-- `ChamadoNoModeloNavegadorTest`: molde exato em app/colaboradores/tests/test_ficha_no_modelo.py:48-67, `FichaNoModeloTest`, com `NavegadorComPortas` e `com_entrada_chromium`. Reusar a substituição de raiz para ensaiar `base.html` e `base_app.html`, preservando a raiz real da tela.
-- 1920×950 e 1366×650, supervisão valida pergunta e responde. 390×844 (altura proposta), titular comenta e aceita/recusa escala e agenda em casos separados. Mouse e teclado, foco visível, scroll até o último botão, sem transbordamento.
-- Conferir cada quadro e conta da matriz no navegador, cores efetivas, ícones resolvidos e contratos dos formulários. Comparar gravação dos atos pelos mesmos serviços, app/chamados/services/acoes_chamado.py:75-238,241-304,380-479, app/chamados/services/acoes_disputa.py:171-210.
-
-## k) Teto e doze defeitos
-
-Estimativa de linhas que entram, ainda sem diff [nao verificado]. T: 137, CSS: 23, `acoes_chamado.py`: 12, total **172/175**. Teste de página: 58, navegador: 76, ajuste do teste API: 4, total **138/140**. [nao verificado]
-
-Se apertar, cortar CSS redundante, reaproveitar classes e aproveitar as fixtures existentes. Remover duplicação de asserts já protegidos pelos selos. Preservar todos os itens do Pronto. Teto e volta adicional, anexo x_1_aval.txt:22-25.
-
-| Defeitos a plantar | RED que deve cair |
-|---|---|
-| 1. Metadados acima do h1, 2. quadro fora da ordem, 3. emoji fixo | Navegador, modelo e ordem. |
-| 4. Recusar escala azul, 5. Autorizar com advertência azul, 6. vermelho vazando no cartão | Navegador, cores computadas e escopo. |
-| 7. Alterar precedência do GPS, 8. deixar textarea obrigatório sem botão, 9. esconder pergunta ou PDF | Página, matriz de visibilidade e estrutura. |
-| 10. Mês civil em 21/01, 11. ignorar corte da empresa | Página, competência por empresa. |
-| 12. Trocar `acao` do aceite ou perder confirmação | Navegador, POST capturado e fotografia da gravação. |
-
-## l) Somente registro
-
-Irmã GLPI em `/chamados/<ticket_id>/`, `app/chamados/urls.py:13`. Gestor ou titular autorizado abre a página, conforme app/chamados/views.py:275-325. Links em app/templates/chamados/partials/tabela_chamados.html:46, fio_colaborador.html:291 e partials/modal_fio.html:724. Aberturas nos últimos sete dias [nao verificado].
-
-Portas que recusam POST diante de disputa aberta:
-
-- Transferir posto, app/colaboradores/views.py:1656-1657.
-- Conta bancária, app/colaboradores/views.py:1915-1916.
-- Lançar e cancelar benefício, app/colaboradores/views.py:2081-2082,2189-2190.
-- Holerite avulso, app/holerite/views.py:1114-1115.
-
-Todas usam a frase `Colaborador em disputa #<id>. Aguarde regularizacao da supervisao.` app/colaboradores/mixins.py:288-309.
-
-## m) Perguntas de lei
-
-**0.** O aval autoriza a aparência e as duas correções, com limites expressos. Aplicam-se L4, L10, L12 e L13, app/docs/LEIS-UI.md:39,121,203,216. O dossiê deixa decisões técnicas contestáveis para o construtor, conforme CLAUDE.md:197-219. Leitura final Opus se o diff alcançar pasta ponto ou folha, inclusive teste, anexo x_1_aval.txt:21.
-
-_3055 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3057 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
