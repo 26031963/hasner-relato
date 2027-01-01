@@ -1,7 +1,52 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 18:35** · publicado em **01/01/2027 18:35** (UTC-3)
+> Ultima resposta processada: **01/01/2027 18:36** · publicado em **01/01/2027 18:36** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 18:36 · sessao e81f8e1b70b6 · - · - · origem=Ronald (tmux)
+
+- **2292 CASO-LITERAL-14 — FECHAR.** Arquivada e homologada 28/11 às 13:55. Em 27/11 foram 14 pessoas, 43 dias, 99 batidas. Col1036, 19/11, E #159843 às 18:04:21 e S #159844 às 18:04:22. Retratada a S, ficaram quatro marcações, 440 minutos, TXT idêntico. Porta humana exige motivo e grava retratação pela autoridade; toca `ponto/views.py`, arquivo guardado, e competência exportada exigiria !. `app/docs/BACKLOG.md:2292`, `app/docs/RELATO-ARQUIVO.md:56518`, `:56521`, `:57347`, `app/ponto/views.py:3545`, `app/ponto/services/retratar_humano.py:159`, `app/docs/LEIS.md:188`.
+- **2295 TIPO-ITEM1-DIMENSAO — FECHAR.** Arquivada 18/12. Dimensão é cota inferior, laço limitado ao corpo, reatribuição vira lacuna, RETURNS inválido deixa de semear; mutantes existem. Instrumento de código sem universo pessoa/dia. `app/docs/BACKLOG.md:2295`, `bin/leitores_de_chave.py:24`, `bin/tests/test_leitores_de_chave.sh:150`, `:303`, `:346`.
+- **2296 FIO-DUP — FECHAR.** C14 no ar 03/12 23:57, be537f593. Gate do pai limitado a disputa_supervisao, recusa originária com trilha; cartório lê o juiz antes do fecho. `app/docs/RELATO.md:14159`, `app/chamados/models.py:754`, `:765`, `:775`, `app/ponto/services/cartorio.py:1876`, `:1905`, `app/docs/CORTES.md:880`. Medida histórica 17/11 de 15 chamados e 113 perguntas a menos em sombra, não confirma impacto atual (`app/chamados/juizes.py:2342`).
+- **2297 BUG31-PAI — JA FAZ.** Pousou 04/12 04:34. Reconciliador delega o pai ao O168, demais casos consultam BUG31. Caso histórico col331 #16262, três respostas perdidas em 30/08 19:06–19:07. 23 casos históricos, 93 voltas em 37 pais em 30 dias conforme 23/10. `app/docs/BACKLOG.md:2297`, `app/chamados/reconciliador.py:442`, `:455`, `app/chamados/juizes.py:2326`, `:2339`.
+- **2301 LASTRO-FAIXA-SEM-DEFAULT — JA FAZ.** No ar 19/12, 69f261a02. Faixa desconhecida levanta recusa nomeada. Vigia conta tipos ativos sem faixa. Cadastro corrigível pelo admin. `app/docs/BACKLOG.md:2301`, `app/ponto/precedencia.py:50`, `:96`, `:104`, `:304`, `app/ponto/services/vigia_ausencia.py:135`, `:217`.
+- **2303 TRIAGEM:** RED v6 e pendências v5 [nao verificado], FECHAR por ausência de prova. Juiz selfie ausente já registrado, `app/core/juizes.py:1234`, `app/ponto/registro_batida.py:103` (PWA 0 min/APK 90 min); em comum com PIRAMIDE. Stream tardio corrigido em `app/templates/ponto/bater_ponto_v2.html:268`, `:336`. Teto 1500ms sem medida em `:319`, `:339`; abrirDB rejeita onerror, mutante específico não confirmado, `app/static/pwa.js:48`; instrumentos FECHAR sem dano provado. Regex estreita continua `app/scripts/check_a_lei_batida.py:14`, `:25`; há selo de forma `app/ponto/tests/test_l030_forma_js.py:138`, `:150`. Apto continua escondendo botão sem câmera offline (`app/templates/ponto/triagem/apto.html:244`, `:255`), violação L-030 (`app/docs/LEIS.md:173`), mas FECHAR pela medida de 01/01: zero abertura da tela antiga em oito dias, 50 contas na nova (`app/docs/BACKLOG.md:2743`). Instante local v2 usa `new Date` depois do await, fila usa relógio corrigido (`app/templates/ponto/bater_ponto_v2.html:404`, `:418`, `app/static/pwa.js:107`); ESPERA PALAVRA dos saldos PWA, sem construir, pergunta: Autoriza corrigir o rótulo para mostrar a hora do registro guardado? `app/docs/BACKLOG.md:2838`, `:2839`, `app/docs/CORTES.md:3796`. A autorização original de 29/12 era somente medir e contratar, retornando a Ronald com teto, e 30/12 soltou contrato reduzido.
+
+Consultas B enviadas ao coordenador, com os campos conferidos nos modelos. Contagem exata de toques jamais recebidos, duração da câmera e rótulos do aparelho não é recuperável pelo banco [nao verificado]. Nenhuma abertura independente indicada nas seis linhas.
+
+## 01/01 18:36 · sessao 195ab4ca52fd · - · - · origem=Ronald (tmux)
+
+Nenhuma obra independente abre nas linhas 2345–2359. Os casos sem prova ficam fechados pelo corte REGISTRO-LIMPO (app/docs/CORTES.md:1094).
+
+| Linha | Item | Saída | Motivo e prova |
+|---|---|---|---|
+| 2345 | BO original | FECHAR | Absorvida em 18/12 pela V2. BACKLOG:2345 |
+| 2346 | 02 | FECHAR | Queixa sem identificação suficiente. RELATO-ARQUIVO:47532 |
+| 2346 | 03 | FECHAR | Obra morta em 11/12. BACKLOG:2343. POST permanece síncrono, views_cobrar.py:372 |
+| 2346 | 05 | JA FAZ | GPS ausente grava; permanecem recusas legais. views_core.py:406–426,662–669; LEIS:78 |
+| 2346 | 07 | FATIA DE O261 | Conferência E4B, passivo exportado exige !. BACKLOG:2645,2784 |
+| 2346 | 08 | FECHAR | Atestado aprovado, divergência atual sem prova. RELATO-ARQUIVO:47532 |
+| 2346 | 09 | FATIA DE O261 | Mesma régua de alcance. BACKLOG:2346 |
+| 2346 | 10 | JA FAZ | Permuta recíproca tem porta na tela desde 24/12. CORTES:1920–1933; caso antigo [nao verificado] |
+| 2346 | 11/12 | LISTA AO DP | Cadastro tem destino existente. cadastro_realidade.py:1417–1440 |
+| 2348 | Censo | FECHAR | 44 grupos, duas obras resultantes. BACKLOG:2348,2349,2602 |
+| 2349 | Cancelamento 2x | JA FAZ | Segunda chamada recusada sob trava. ferias/services.py:636–675 |
+| 2357 | Vigia x ato | FECHAR | Caso arquivado sem prova nova. BACKLOG:2357; censo e ato compartilham juiz, backfill_fio_morto_e4b.py:80–119 |
+| 2359 | Furo com abono | FECHAR | Geometria e abono podem coexistir; dano não provado. ponto/models.py:363–376; LEIS:89 |
+
+Sondas e referências complementares foram encaminhadas ao agente principal. Nenhuma foi executada. Impacto dezembro/janeiro [nao medido].
+
+## 01/01 18:36 · sessao 055fd46c4a58 · - · - · origem=Ronald (tmux)
+
+- **2330 — FECHAR.** Ainda é possível emitir push sem pergunta quando o catálogo ou a grade não fornece pergunta e não registra identidade recusada. Caso hipotético 01/01 08h, 0 perguntas, 1 push em vez de 0. Medida 13/12, 0 de 3 aberturas sem pergunta. `app/chamados/services/disputa_emissao.py:334–388,768–783`; `app/docs/BACKLOG.md:2330`.
+- **2331 — FECHAR.** Reaplicação continua fora da janela do vigia quando a batida antiga recebe nova pergunta. Caso hipotético criado 01/11 07h, reaplicado 01/01 08h, 0 candidatos em vez de 1. Medida 13/12, 5 batidas/5 pessoas sem dinheiro. `app/ponto/management/commands/vigia_plantio_overnight.py:74–76`; `app/chamados/services/materializacao.py:1815–1819`; `app/docs/BACKLOG.md:2331`.
+- **2332 — ESPERA PALAVRA.** Congelamento de um método oculta relógio solto de outro. 72/800 arquivos em 28/12, mais dois indicados. Autoriza uma volta no selo por método? `app/core/tests/test_selo_teste_sem_relogio.py:32–45`; `app/docs/BACKLOG.md:2332`; `app/docs/CORTES.md:3751`.
+- **2333 — ESPERA PALAVRA.** Quadro registrado, 5 classes/~33 campos. Autoriza construção dos tipos e propriedades após a conferência? `app/docs/BACKLOG.md:2333`; `app/docs/CORTES.md:840,3751`.
+- **2335 — FECHAR.** Absorvida pela DIA/MOTOR, dívida do motor destinada ao v3. `app/docs/BACKLOG.md:2335`; `app/docs/RELATO-ARQUIVO.md:60195`; `app/docs/CORTES.md:3749`.
+- **2336 — FECHAR.** Bordas ainda divergem. Dia 31/12, 23:59:59.500 excluído de `dia_do_colab`; 01/01 00:00 incluído por `abriu_nao_bateu` no dia anterior. Ausência e férias já inclusivas. Sem casos/dano medidos [não medido]. `app/ponto/services/dia_do_colab.py:57–62`; `app/ponto/services/abriu_nao_bateu.py:165–174`; `app/ponto/turnos.py:3031–3072,3151–3155`; `app/ferias/services.py:49–70`.
+- **2337 — ESPERA PALAVRA.** Ausência abonadora de 0 minutos em folga pode incrementar `dias_previstos` em 1. `None` e 0 também são equiparados na comparação. 507/1712 mensais divergiam em 17/12. O155 permanece estacionada até limpar células pós-demissão, O50 encerrou com 214 células de quatro pessoas encaminhadas ao DP. A lista foi limpa e Ronald autoriza retomar o O155? `app/escala/utils.py:1330–1350`; `app/ponto/services/dia_pago.py:400–419`; `app/ponto/services/fechamento.py:1363`; `app/ponto/portas/regen_exportada.py:368–372`; `app/docs/BACKLOG.md:1627`; `app/docs/CORTES.md:1615`; corte O155-B em `app/docs/PROMPTS.md:3959`, literal em CORTES [nao verificado].
+
+Sondas e referências de modelos entregues ao agente principal. Nenhuma consulta de produção executada.
 
 ## 01/01 18:35 · sessao a45d79b39d37 · - · - · origem=Ronald (tmux)
 
@@ -799,64 +844,4 @@ RESUMO: bloqueia 1 | familia 1 | fila 4 | proximo: acerto do descoberto na orige
 
 Consultas, exemplos, referências e análise dos cortes foram enviados ao agente principal. Nenhuma consulta a produção foi executada.
 
-## 01/01 17:59 · sessao 8addaf5a8e9a · - · - · origem=Ronald (tmux)
-
-- 2188 — JA FAZ. A regra direcional está implementada e registrada em `app/ponto/turnos.py:2868-2896`, `app/core/juizes.py:281` e `app/escala/utils.py:1359-1379`.
-- 2191 — LISTA AO DP. A validação do cadastro cobre o padrão, mas não toda a geometria dos horários por dia (`app/escala/models.py:684-762`). O veredito específico não consta em `app/escala/models.py:2050-2057`. A medida fornecida tem uma pessoa por competência.
-- 2195 — FECHAR. Zero casos medidos em outubro a dezembro (`app/docs/BACKLOG.md:2195`).
-- 2206 — ESPERA !. A classe intermitente desativa expressamente a inclusão da cauda no trabalhado (`app/ponto/motor_calculo_v2.py:4061-4076`).
-- 2208 — LISTA AO DP. O alerta geral continua com teste pulado (`app/ponto/tests/test_inventario_escala.py:349-379`). A sonda de turnos sucessivos permite apurar a incidência sem escrita.
-
-Consultas, exemplos, referências e cruzamentos enviados ao agente principal.
-
-## 01/01 17:58 · sessao 5cc010a8f144 · - · - · origem=Ronald (tmux)
-
-2204 — JA FAZ. O lápis da raiz editável existe e copiar retorna à lista corretamente. Fechada em 23/11, com smoke em 24/11. `app/docs/BACKLOG.md:2204`, `app/templates/escala/_tipos_resultado.html:25`, `app/escala/views.py:562-579`.
-
-2220 — FATIA DE RETRATO-PDF-CORTA-POR-QUE. A correção continua ausente na cópia. Teto autorizado de dois ciclos e um pouso, impacto declarado de zero minutos. Cruza o livro dos toques em `app/ponto/views.py:859-866`. `app/docs/CORTES.md:2788-2802`.
-
-2221 — ESPERA PALAVRA para os sete itens. O corte manda registrá-los e aguardar a obra anterior. Pergunta: autoriza nova fatia desses PDFs depois de RETRATO-PDF-CORTA-POR-QUE no ar? `app/docs/BACKLOG.md:2221`, `app/docs/CORTES.md:2796`.
-
-As provas detalhadas, consultas de leitura e referências de cada subitem foram encaminhadas ao agente principal.
-
-## 01/01 17:57 · sessao 57585d9a7ba5 · AEJ-GERADOR · verificador · origem=Code
-
-RESUMO: bloqueia 4 | fila 9 | proximo: acerto dentro do mesmo teto | onde: app/ponto/livro_marcacao.py:46
-
-**Bloqueios por leitura do código**
-
-- **B1 — Confirmação do pedido errado.** Pedido A às 18:50, pedido B às 18:56, confirmação de A às 18:57. A marca de B cobre indevidamente o pedido vencido de A. Se B nunca for confirmado, falta uma linha. `app/ponto/views.py:340-355`, `app/ponto/livro_marcacao.py:46-51`.
-- Produtor: formulário de entrada mantido aberto em outra aba e botão “Sim, registrar entrada”, que não envia identificador do pedido. `app/templates/ponto/triagem/apto.html:86-103`, `app/templates/ponto/triagem/turno_confirmar.html:8-17`.
-- **B2 — Consumo concorrente.** Duas confirmações em segundos diferentes podem ler a mesma sessão antes de a primeira gravação terminar. Ambas gastam a marca e retornam sem INSERT. O `atomic` começa depois da leitura. `app/ponto/livro_marcacao.py:46-51`.
-- Produtor: duas abas do formulário de confirmação. Sessão em banco e servidor com atendimento concorrente. O teste dispara a segunda confirmação somente depois da gravação antecipada. `app/config/settings/base.py:144`, `app/gunicorn.conf.py:18-20`, `app/ponto/tests/test_livro_da_marcacao.py:213-217`.
-- **B3 — Relógio recuando parcialmente.** Se passarem seis minutos reais e o relógio recuar dois, a diferença calculada será quatro minutos. A confirmação vencida fica sem linha. Produtor: o mesmo formulário de confirmação. Ocorrência do recuo [nao verificado]. `app/ponto/livro_marcacao.py:46-48`, `app/templates/ponto/triagem/turno_confirmar.html:8-17`.
-- **B4 — Hora gravada após falha da sessão.** Se a gravação antecipada gastar um segundo e falhar, o INSERT seguinte mede somente sua própria demora. A batida nova incorpora aquele segundo, contrariando o item 3b. Produtor: botão de confirmação do navegador. `app/ponto/livro_marcacao.py:49-52,25-41`, `app/ponto/services/triagem_batida.py:645,721-729`.
-- Reprodução executada dos quatro contraexemplos [nao verificado].
-
-**O que fechou**
-
-- Pedido sem pergunta não deixa marca. Saída ganha linha. Pedido vencido, falha do INSERT e confirmação após consumo normal também ganham linha. Recuo que produz idade negativa ganha linha. `app/ponto/views.py:340-355`, `app/ponto/livro_marcacao.py:25-52`, `app/ponto/tests/test_livro_da_marcacao.py:176-224`.
-- Falha isolada da gravação antecipada da sessão preserva batida e linha no teste. O `atomic` isola a falha antes de `engolir` capturá-la. `app/ponto/tests/test_livro_da_marcacao.py:219-222`, `app/core/observ.py:85-91`.
-- Foto e localização permanecem disponíveis para a recuperação normal. A gravação antecipada salva a sessão inteira, inclusive a pendência ainda existente. `app/ponto/livro_marcacao.py:46-51`, `app/ponto/services/triagem_batida.py:509-529`.
-- A prova parada compara status, corpo e todos os campos de `Batida` nas três portas. A prova andando compara tipo e timestamp. O relógio avança dentro de `hora_lida` e de `SessionStore.save`. `app/ponto/tests/test_livro_da_marcacao.py:226-254`.
-- O caso de origem derruba a implementação anterior pela segunda confirmação suprimida. RED específico contra o commit anterior [nao verificado]. `app/ponto/tests/test_livro_da_marcacao.py:199-224`, `x_2_so_a_volta.patch` (anexo).
-- Nenhuma referência restante a `confirmacao_ate` encontrada. Os chamadores das APIs recebem a duração pelo índice zero. O navegador desempacota a tupla e os dublês acompanham o contrato. `app/ponto/livro_marcacao.py:55-61`, `app/ponto/views.py:274`, `app/ponto/tests/test_livro_da_marcacao.py:75,228,311`.
-- Placar fornecido: 718 testes, um pulado, 37 defeitos plantados apanhados, todos com `certo=sim`. Motivos individuais além dos testes nominados [nao verificado]. `x_5_placar.txt:1-43`. [nao verificado]
-- UPDATE, DELETE e TRUNCATE cobertos. Os defeitos de sessão, vencimento, resposta e hora atingiram os testes pertinentes. `app/ponto/tests/test_livro_da_marcacao.py:199-254,277-305`, `x_5_placar.txt:10-11,20,25-36`.
-- Teto pelas adições da peça inteira: **209/240 produto, 370/370 teste**, incluindo migration. Numstat Git contra o pai [nao verificado]. Nenhum arquivo de tela, motor, folha ou dependências aparece na peça. `x_7_construtor.md:25-33`, `x_1_peca.patch` (anexo). [nao verificado]
-
-**Fila**
-
-1. Origem usa 10:00 como base. As horas 18:50/18:51/18:53 aparecem somente no comentário. Perdeu-se a antiga conferência explícita das chegadas e do identificador no limite. `app/ponto/tests/test_livro_da_marcacao.py:26,199-224`.
-2. A prova remove qualquer sequência alfanumérica de 64 caracteres do HTML. Cabeçalhos não são comparados. O placar permaneceu verde. `app/ponto/tests/test_livro_da_marcacao.py:241-254`.
-3. Custo da gravação antecipada precisa de medida nova. O teste das três consultas não passa pela confirmação do navegador. `app/ponto/tests/test_livro_da_marcacao.py:307-319`, `x_4_aval.txt:9`.
-4. Sessão expirada ou substituída perde a cobertura quando a confirmação alcança a visão. Recusa anterior por login ou CSRF e sessão compartilhada entre aparelhos em produção [nao verificado]. `app/core/views.py:63,90,1214-1241`, `app/ponto/views.py:264-274`.
-5. `ignore_conflicts` pode devolver marca sem INSERT novo. Os formulários atuais não enviam hora do aparelho. Outro produtor dessa combinação [nao verificado]. `app/ponto/livro_marcacao.py:32-40`, `app/templates/ponto/triagem/apto.html:86-91`.
-6. Transação externa e falha persistente da sessão podem comprometer a persistência ou a resposta; ocorrência nas portas reais [nao verificado]. `app/ponto/livro_marcacao.py:38-51`.
-7. Reversão da migration e transição entre processos antigos e novos exigem conferência de subida. `app/ponto/migrations/0084_livro_da_marcacao.py:14-55`, `bin/deploy.sh:295-338`.
-8. As contagens podem associar várias batidas ao mesmo toque. `app/ponto/livro_marcacao.py:77-88`.
-9. Texto arbitrário no campo da hora pode conter dado pessoal. Presença em produção [nao verificado]. `app/ponto/livro_marcacao.py:32-36`.
-
-
-
-_3088 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3091 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
