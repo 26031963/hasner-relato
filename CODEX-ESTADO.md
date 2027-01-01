@@ -1,7 +1,80 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 05:05** · publicado em **01/01/2027 05:06** (UTC-3)
+> Ultima resposta processada: **01/01/2027 05:22** · publicado em **01/01/2027 05:22** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 05:22 · sessao 3d2f446f702c · HAIKU-OPERADOR-FAZ · verificador · origem=Code
+
+RESUMO: bloqueia 7 | fila 4 | proximo: guardar a peça e devolver o laudo ao Ronald | onde: app/core/intake_operador.py:152
+
+Leitura estática. Os casos novos abaixo descrevem o resultado previsto quando o juiz admite o ato. Execução independente e ocorrência em produção [nao verificado].
+
+**1. B1 — Nome: segura.**
+
+- `joao silv`, `joao slva`, `joa silva`, `joao siva` e `joao sil`: perguntam quando o modelo entrega somente a palavra inteira. A cura funciona nesses casos. `app/core/intake_operador.py:149-153`
+- `ferias do joao da silva` com Farias alheio, `bota o joao` com Mota alheio e `troca joao pra 5x2` com João Prado como único candidato passam na conferência da pessoa. `app/core/intake_operador.py:152,244`
+- **Segura:** `bota o joao pra 5x2 hoje`, sendo João Mota o único João. Modelo correto, trecho `joao`. A semelhança entre `bota` e `mota` é 0,75. Pergunta de quem, embora antes aceitasse. `app/core/intake_operador.py:152`
+- **Segura:** `troca joao da silva junior pra 5x2 hoje`, tendo somente João da Silva. Modelo corta `junior` do trecho. Prévia de João da Silva. A exceção do item (6) exige pessoa em curso. `app/core/intake_operador.py:152,259; app/docs/CORTES.md:4734`
+- Nome composto e `joao, silva` passam. Apelido sem correspondência inteira pergunta. Número de dois algarismos integra o nome, mas em `joao 2 silva` o algarismo desaparece, podendo confundir João 1 Silva e João 2 Silva. `app/core/busca.py:63-65`
+
+**2. B2 — Posto: segura.**
+
+- Postos Central Norte e Central Sul, pedido contendo somente `central`: pergunta. Posto vazio não pontua. `app/core/intake_operador.py:125,257`
+- **Segura:** dois José Silva ativos, um no posto Escala. `troca a escala do jose silva pra 5x2 hoje`. Modelo entrega o nome e deixa a referência em aberto. A palavra `escala` desempata e sai prévia daquele posto. Dispensa referência errada do modelo. `app/core/intake_operador.py:125,244,257-259`
+- `troca jose silva pra central 5x2 hoje`, escala chamada Central 5x2, trecho do modelo apenas `5x2`: Central sobra e pode selecionar o homônimo desse posto. O modelo omitiu o nome da escala. `app/core/intake_operador.py:243-244,257`
+- `troca jose silva pra 5x2 noite hoje`, escala chamada Noturno 5x2, trecho `5x2 noite`: Noite também sobra e pode desempatar indevidamente. `app/core/intake_operador.py:162-168,244,257`
+
+**3. B4 — Dois dias: segura.**
+
+- `dia 5 e 7`, `5 e 7` e `dias 5 e 7`, com trecho do primeiro dia, perguntam tanto para falta quanto para férias. Com os dois dias corretamente entregues, a falta aceita ambos. `app/core/intake_operador.py:103-104,115`
+- **Segura:** `falta do joao dia 5, 7`, modelo entrega somente 05/12/2026, trecho `dia 5`. Prévia apenas do dia 5. O mesmo corte em férias produz início 05/01/2027 com duração padrão. `app/core/intake_operador.py:115,301-304; app/core/views_ia.py:572-575,817-825`
+- `5 e 7` ou `de 5 a 7`, modelo aponta somente `7`: o primeiro número fica sem conferência. Pode sair prévia apenas do dia 7. Depende de trecho parcial do modelo. `app/core/intake_operador.py:115,239-240,301`
+- `dia 5 e 12x36` e `dia 5 as 11` preservam o dia 5. Intervalo completo `de 5 a 7` continua dando três dias para férias e ausência. `app/core/intake_operador.py:85-109,115,236`
+
+**4. B5 — Nome que é mês: segura.**
+
+- `maio santos`, `junho santos` e `marco santos`, como resposta de quem é, preservam a data anterior quando resolvem a pessoa. `app/core/intake_operador.py:302-304`
+- `abril santos, dia 2 de abril`: se o modelo omitir a data, `dia 2` ainda provoca pergunta. Se entregar os dois campos corretamente, a nova data entra. `app/core/intake_operador.py:239-240,290-304`
+- **Segura:** pedido anterior para hoje, resposta `abril, 2 de abril`. Modelo entrega pessoa, trecho `abril`, omite data. `_tirar` apaga as duas ocorrências de abril e sobra somente o número. Prévia mantém hoje. O mesmo ocorre com `maio, 8 de maio`. `app/core/intake_operador.py:33-34,302-304`
+
+**5. B6 — Queda da IA: segura.**
+
+- Com somente início recusado, `02/01/2027`, `hoje` ou `amanha` pelo leitor antigo preenchem o campo e retiram sua marca. A cura funciona. `app/core/views_ia.py:419-428`
+- **Segura:** `troca joao da silva pra 12x36 hoje ou amanha, plantao dia 3 ou dia 4`. Modelo entrega os dois trechos ambíguos, ambos recusados. Com a IA caída, responder `comeca hoje` preenche início **e primeiro plantão** com hoje, retirando ambas as marcas. Prévia contém âncora que o usuário ainda não resolveu. Dispensa erro do modelo na resposta. `app/core/views_ia.py:414-428,1080-1086`
+- A mesma duplicação ocorre com `comeca amanha` e `comeca 03/01/2027`. `app/core/intake.py:327-341; app/core/views_ia.py:414-428`
+
+**6. B7 — Horário: segura.**
+
+- A faixa normal da frase prevalece. Minutos omitidos recusam horário cadastrado com minutos diferentes de zero. `das sete as sete` admite ambas as orientações se ambas estiverem na memória. `app/core/intake_operador.py:159-168`
+- **Segura:** `troca joao da silva pra 5x2 das 19, as 7 hoje`. Modelo entrega esse trecho e referência da escala 07:00–19:00. A vírgula impede reconhecer a faixa. Os números isolados cabem nessa escala e a prévia sai invertida. Exige escolha errada do modelo. `app/core/intake_operador.py:156-168`
+- Também escapam `entrada 19 saida 7` e `das sete da noite as sete da manha`, com a mesma escolha errada. `app/core/intake_operador.py:159-168`
+- `das 7 as 19, a partir das 8 de amanha` aceita 07:00–19:00 para amanhã. Com os três horários escritos como HH:MM, pergunta a escala. `app/core/intake_operador.py:156-164`
+
+**7. B8 — Escala: segura por regressão nova.**
+
+- `nela`, `essa`, código, nome cadastrado e ciclo continuam servindo quando há correspondência única. Só `noite` serve para a escala noturna correspondente. `app/core/intake_operador.py:162-168`
+- **Segura:** escala com nome Comercial, descrição Administrativo e código OP-5X2. `troca joao da silva pra administrativo hoje`. Busca correta acha a escala pela descrição. Modelo entrega sua referência e trecho `administrativo`. A nova guarda recusa a escala; repetir o nome continua recusando. Antes aceitava. Dispensa erro do modelo. `app/colaboradores/services/troca_pelo_chat.py:32-36; app/core/intake_operador.py:162,203-205`
+
+**8. Continuações e testes** [nao verificado]
+
+- As quatro continuações pedidas conservam a pessoa e conferem data e prefixo `Continuando com` na tabela. `app/core/tests/test_ia_operador.py:334-337,354-357`
+- As cinco linhas liberadas preservam as duas contagens em `:352`, a reativação em `:389` e retiram duas linhas vazias. `app/core/tests/test_ia_operador.py:351-352,389-406`
+- Nenhuma nova asserção examinada passa incondicionalmente. A inversão com minutos redondos é efetivamente conferida em `app/core/tests/test_ia_operador.py:673`.
+- Placar entregue: cinco baterias verdes, 24 mutantes pegos e mais um mutante final pego. Último commit verde em 57 e 183 testes. RED anterior e execução independente [nao verificado]. `x_6_placar.txt:1-34` [nao verificado]
+
+**9. Teto e proibido**
+
+- Produto 72 − 2 = **70/70**. Testes **130/130**, segundo `x_7_construtor.md:11-16`. Contagem independente contra a junção [nao verificado]. [nao verificado]
+- Sim obrigatório e recorte de visibilidade presentes. `app/core/views_ia.py:171,972-978`
+- A última volta não acrescenta ação, lista de nomes, juiz, escritor, direito, import interno nem mudança de modelo. Nenhuma alteração em mensageria, ponto, folha ou migration no patch da volta. `x_1_ultima_volta.patch:1; app/core/intake_operador.py:17,25,227`
+- Material sob embargo [nao verificado]. As asserções existentes da última volta preservam suas conferências. `app/core/tests/test_ia_operador.py:299-310,351-352,394-406`
+
+**Fila (4)**
+
+- B3: nome inexistente omitido na continuação, conforme exceção do aval. `app/docs/CORTES.md:4734`
+- B8 anterior: `inexistente 5x2` ainda aceita a última 5x2 se o modelo reutilizar a referência. `app/core/intake_operador.py:162-168`
+- Dia da semana com IA desligada permanece no leitor antigo. `app/core/intake.py:327-341`
+- Linha de 299 caracteres confirmada, 39 acima do limite relatado pelo construtor. Autoridade desse limite [nao verificado]. `app/core/intake_operador.py:125; x_7_construtor.md:5`
 
 ## 01/01 05:05 · sessao 1e89522d5b80 · HAIKU-OPERADOR-FAZ · construtor · origem=Code
 
@@ -1421,77 +1494,4 @@ RESUMO: bloqueia 3 | fila 6 | proximo: volta 3, corrigir S-1, S-5 e S-6 | onde: 
 5. Hash e contagem independente contra a BASE [nao verificado].
 6. Igualdade efetiva do dinheiro, fechamento, espelho, TXT e desempenho de produção [nao verificado].
 
-## 01/01 02:37 · sessao bee93f4bae37 · PILULA-UMA-MEDIDA · construtor · origem=Code
-
-RESUMO: achado | proximo: sessão executar RED-CERTO, verde e cinco mutantes | onde: app/templates/core/_drawer_generico.html:12
-
-A cura e os testes estão na cópia, pendentes de certificação. [nao verificado]
-
-### T-1 a T-5
-
-| Item | Entrega | Onde |
-|---|---|---|
-| T-1 | `inert` acompanha o estado do fundo da moldura, desde o carregamento. | `_drawer_generico.html:12–18` |
-| T-2 | Sincronização por microtarefa, preservando o deslizar de 0,25 s e a abertura com HTML pronto. | `_drawer_generico.html:4,18,34,49` |
-| T-3 | Retira o foco interno e preserva a devolução de foco existente. | `_drawer_generico.html:15,110–114` |
-| T-4 | Foto acima da gaveta, com Esc fechando primeiro a foto. | `_drawer_generico.html:83,92,122` |
-| T-5 | Provas nas duas cascas, com Esc, X, Tab, Enter, reabertura, ficha, GPS e História. | `test_smoke_gaveta_ausencia.py:43–69,177–178` |
-
-As camadas ficam em 10998 para o fundo e 10999 para a gaveta e a foto. A foto é inserida depois da gaveta. Os avisos e diálogos permanecem acima, em 99999 e 100000. (`_drawer_generico.html:3–4,83,92`, `_dialogo.html:23,113`)
-
-### Censo da moldura
-
-**Quatro portas de abertura**, todas observadas pela mesma regra.
-
-| Escritor | Estado observado |
-|---|---|
-| `abrirDrawer`, `_drawer_generico.html:28` | `block`, libera interação |
-| `abrirGeoColab`, `geo-colab-map.js:37` | `block`, libera interação pelo pino |
-| `abrirMapaGeo`, `chamados/fio_colaborador.html:314` | `block`, libera interação |
-| `abrirMapaGeo`, `chamados/painel_gestao.html:533` | `block`, libera interação |
-
-As duas últimas portas diretas foram identificadas no censo. Ambas passam pela sincronização comum.
-
-**Fechamento único:** `fecharDrawer` escreve `none`, recolhe a moldura e emite `drawer:fechou`. É chamado pelo fundo, X e Esc. (`_drawer_generico.html:3,7,103–123`)
-
-**Leitores:**
-
-- Supervisores, Resolver, agenda e Folha continuam consultando a visibilidade pelo fundo. (`_supervisores_script.html:551`, `_js_resolver_gaveta.html:16`, `agenda_edit_dia.html:221`, `folha/gestao.html:208`)
-- Contas e setores, popover, tipos de escala, postos, Vincular e Central continuam recebendo `drawer:fechou`. (`contas_setores.html:245`, `popover-acao.js:174`, `tipos_lista.html:122`, `_gaveta_posto_script.html:277`, `vincular.html:136`, `painel_gestao.html:359`)
-- A aparência específica da ausência continua condicionada ao fundo aberto. (`hasner-ponto.css:413–417`)
-
-### Teto
-
-| Categoria | Adições | Remoções | Limite |
-|---|---:|---:|---:|
-| Produto | 8 | 1 | 8 |
-| Teste | 45 | 5 | 45 | [nao verificado]
-
-`git diff --numstat HEAD` conferido. Zero linhas adicionadas acima de 160 colunas. Arquivos alterados:
-
-- [Moldura genérica](app/templates/core/_drawer_generico.html)
-- [Smoke da gaveta](app/ponto/tests/test_smoke_gaveta_ausencia.py)
-
-### Cinco defeitos para plantar
-
-Todos têm como testes previstos `test_teclado_base` e `test_teclado_app` (`test_smoke_gaveta_ausencia.py:177–178`). [nao verificado]
-
-| Defeito | Trecho literal → troca | Conferência que deve cair |
-|---|---|---|
-| Inicialização ausente | `sincronizarTecladoDrawer();` → remover a chamada | Moldura inicial fora do foco, linha 67 |
-| Gaveta fechada interativa | `drawer.inert = document.getElementById('drawer-geral-backdrop').style.display === 'none';` → `drawer.inert = false;` | Foco fora após fechar, linha 52 |
-| Fechamento atrasado | `new MutationObserver(sincronizarTecladoDrawer)` → `new MutationObserver(() => setTimeout(sincronizarTecladoDrawer,250))` | Tab imediato após fechar, linhas 50–52 |
-| GPS abre preso | Acrescentar ao predicado de `drawer.inert` a condição `\|\| document.getElementById('drawer-geral-titulo').textContent.startsWith('GPS')` | Tab no GPS, linha 63 |
-| Foto atrás | `z-index:10999` da foto → `z-index:2000` | `elementFromPoint`, linha 68 |
-
-### O que ficou sem prova
-
-- RED, verde, mutantes, tempo real de fechamento e leitura por tecnologia assistiva. [nao verificado] [nao verificado]
-- Navegação real pelas outras duas portas diretas de mapas. O GPS pelo pino usa a peça real e um simulador do Google Maps. (`test_smoke_gaveta_ausencia.py:54–64,156`)
-- Sintaxe JavaScript, pois o Node está indisponível na cópia. [nao verificado]
-
-AST Python e `git diff --check` conferidos. Os testes incluem igualdade dos registros antes e depois e zero POST nas provas de teclado (`test_smoke_gaveta_ausencia.py:158,165–166`). [nao verificado]
-
-**Perguntas de lei: 0.**
-
-_2770 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2771 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
