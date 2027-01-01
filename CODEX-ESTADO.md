@@ -1,7 +1,15 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 16:18** · publicado em **01/01/2027 16:18** (UTC-3)
+> Ultima resposta processada: **01/01/2027 16:19** · publicado em **01/01/2027 16:19** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 16:19 · sessao 4944945fd5e3 · - · - · origem=Ronald (tmux)
+
+1951 permanece congelada. Todos os 23 lugares J continuam inscritos no teste e no código. A troca dos 14 do motor e três do fechamento pertence à O280. Os seis restantes esperam nova palavra do Ronald, sem prazo determinado. A dívida conserva o placar 19/20. `app/ponto/tests/test_contract_no_batida_date.py:173`, `app/docs/CORTES.md:3701`, `app/docs/CORTES.md:3750`.
+
+A medida registrada de 29/12 às 02:50 resolveu 40 de 46 dias mediante cadastro ou tipo de marca. Quatro pessoas totalizaram 240 minutos de pausa paga indevidamente, sendo duas pessoas e 120 minutos na competência 12. Col1102, 20/12, 18:57–01:01 e 02:01–06:51, recebe hoje 60 minutos de pausa que efetivamente fez. O correto é zero de pausa paga e 655 minutos trabalhados. A atribuição desse dano a cada lugar J é [nao verificado]. `app/docs/CORTES.md:3747-3749`.
+
+As sondas apenas propostas, as referências específicas de cada local e as dependências foram encaminhadas ao agente principal. Nenhuma consulta de produção ou escrita foi executada.
 
 ## 01/01 16:18 · sessao df5dc227cb6e · - · - · origem=Ronald (tmux)
 
@@ -743,82 +751,4 @@ Consultas e ressalvas detalhadas enviadas ao agente principal. Produção atual 
 
 Consultas adicionais e ressalvas sobre as medidas encaminhadas ao agente principal. Nenhuma consulta de produção executada.
 
-## 01/01 16:02 · sessao 3a72ea8cc8ae · O280 · verificador · origem=Code
-
-RESUMO: verde | divergencias 0 | observacoes 5 | proximo: construtor da juncao 9/10 | onde: app/docs/CORTES.md:5005
-
-**a) Conferência do aval**
-
-- **(0) Verde.** A volta conjunta de 17/38 linhas está expressamente autorizada. Permanecem a prova pela regra e o B3. `app/docs/CORTES.md:5005-5009`; anexo x_1.
-- **(1) Verde.** A composição mensal em memória respeita a autoridade única. Tetos 205/200 e 145/80, duas voltas cada. `CLAUDE.md:14-16,39-45`; anexo x_1. [nao verificado]
-- **(2) Verde.** Banco de horas fora, dúvidas explícitas e campos administrativos excluídos. `app/docs/CORTES.md:4998`; `app/ponto/models.py:374-375`.
-- **(3) Verde.** Média mensal da 12x36 e descanso antigo do horista continuam pendentes. `app/docs/CORTES.md:4989,4997-4999`.
-- **(4) Verde.** Reutilizar a comparação única autorizada no anexo x_5. Implementação guardada [nao verificado]. [nao verificado]
-- **(5) Verde.** Papéis recebem a resposta candidata em teste. Tetos 75/50 e 75/150, uma volta cada, mais 20 linhas de teste autorizadas. `app/docs/LEIS.md:115`; anexo x_1.
-- **(6) Verde.** Medida de impacto por rubrica e dono, com repetição final expressamente autorizada se houver erro do candidato. `app/docs/LEIS.md:124,138`.
-- **(7) Verde.** AVISO final e preparação da 13, cuja abertura continua dependendo de autorização. `CLAUDE.md:39-59,189-193`; anexo x_1. [nao verificado]
-
-**b) Rito**
-
-A sequência proposta confere, inclusive o encadeamento antes do pouso e a guarda dos onze testes caso 9/10 parem. `app/docs/CORTES.md:3935,5005-5009`; anexo x_1, VEZ.
-
-Observações:
-
-1. Os anexos não estão como arquivos na cópia. Usei os textos fornecidos. A árvore guardada, as 17/38 linhas, os 385 testes e os 14 mutantes [nao verificado]. [nao verificado]
-2. Antes de cada verificador, cabe a volta intermediária. Mutantes na cadeia que abre o opus final. Conferência registrada pelo escritor do recibo, quando exigível. `CLAUDE.md:150-155`; `app/docs/CORTES.md:1041`; `bin/disjuntor.py:3395-3414`.
-3. Continua obrigatória a medida de desempenho da batida e do recálculo individual. A suite e a bateria certificam a árvore do comboio. `app/docs/CORTES.md:3934,3244`; `.claude/skills/raias-e-pouso/SKILL.md:41-49`.
-4. O AVISO anterior das 64 regras, 26 itens e medida semanal permanece devido. O recibo externo do holerite e as contagens destinadas ao jurídico [nao verificado]. `app/docs/CORTES.md:5007`.
-5. **A competência do caso de origem exige cuidado.** O juiz atual limita o corte a 2–28. Corte 1 em 02/2027 devolve 02/01–01/02. O caso civil expressamente autorizado pode usar a janela fornecida em memória. A integração deve provar também a janela oficial, sem alterar seu juiz. `app/ponto/janelas.py:22-34,48-70`; `app/ponto/tests/test_periodo_apuracao.py:43-44`.
-
-**c) As onze contas da A4**
-
-1. Comum: 20 × (240 + 264) = **10.080 min**, quatro semanas com descanso devido. `app/docs/CORTES.md:4989,5001`.
-2. **Origem correta.** 17 × 504 + 3 × 624 = **10.440 trabalhados**. As três saídas acrescentam 120 cada. Autorizada 120 pagos, recusada zero de HE, indecisa 120 pendentes. Na semana, 2.880 − 2.520 = 360 excedentes brutos. Nenhuma duplicação dos 120 já pagos. Reflexo = 120 ÷ 6 = **20 min**. `app/docs/LEIS.md:117`; `app/docs/CORTES.md:4989,5001`.
-3. Falta e abono: 17 × 504 + 384 = 8.952. Falta 504, abono 504 + 60 = 564, atraso 60. Soma 10.080. Perde um descanso. `app/docs/LEIS.md:113,122-123`; `app/docs/CORTES.md:4997`.
-4. 12x36: 14 × (300 + 360) = 9.240. CLT dobra zero. Com cláusula expressa, dobra 660 e reflexo dessa dobra zero. `app/docs/LEIS.md:120`; `app/core/regua_cct.py:505-508`; `app/docs/CORTES.md:3883`.
-5. Noturno: 20 × (240 + 180) = 8.400 de relógio. 8.400 × 8/7 = 9.600 legais, com a jornada declarada do exemplo. `app/docs/LEIS.md:85`; `app/docs/CORTES.md:4991`.
-6. Fronteira: março 23 × 504 + 120 = 11.712. Abril 22 × 504 = 11.088. Reflexo 20 atribuído ao domingo 04/04, nos intervalos civis fornecidos. `app/docs/CORTES.md:4989`.
-7. Admissão/desligamento: dez dias × 504 = 5.040. `app/folha/export.py:1506-1510`.
-8. Troca: 5.040 + 4.620 = 9.660 previstos. Plantão incompleto perde 60 + 120 = 180. Trabalho 9.480. `app/docs/LEIS.md:113`; `app/ponto/calculador/cadastro.py:27-90`.
-9. Isento: zero eventos de ponto, prontidão não aplicável. `app/folha/export.py:495-497,1287-1292`.
-10. Dúvida: 19 × 504 + 240 = 9.816 conhecidos. Restam 264 em dúvida. `app/docs/CORTES.md:4992`; `app/docs/LEIS.md:122`.
-11. Órfão entre vínculos: acréscimo de 120 trabalhados, sem adicional presumido. `app/ponto/services/fechamento.py:1022-1042`.
-
-As onze contas fecham nos intervalos e cadastros descritos. A ressalva de integração é a observação 5.
-
-**d) Entradas e composição que faltam na cópia**
-
-- Porta mensal em memória e composição diária nova. Hoje o DIFF imprime respostas parciais. `app/ponto/management/commands/diff_calculador.py:69-99`.
-- Uso do universo oficial e semanas completas nas bordas. Hoje a rota V3 seleciona colaboradores diretamente e usa somente a janela mensal. `app/ponto/services/fechamento.py:511-572`; `app/ponto/management/commands/diff_calculador.py:73-86`.
-- Carregador de fatos por jornada, inclusive classificação normal/folga e ajuste individual. Os parâmetros existem, mas o DIFF ainda não os fornece. `app/ponto/calculador/intrajornada.py:7,62-85`; `app/ponto/management/commands/diff_calculador.py:89-96`.
-- Trabalho conhecido dos órfãos, separado das rubricas indeterminadas. A composição atual do noturno perde a resposta na presença de causas. `app/ponto/calculador/noturno.py:55-70`; `app/ponto/services/fechamento.py:1022-1042`.
-- Para 11b, composição das anomalias, dias incertos, causas e procedência. O juiz de retenção existente precisa receber os fatos carregados, pois hoje ignora a grade recebida e consulta novamente. `app/ponto/services/fechamento.py:1291-1388`; `app/folha/export.py:1524-1533,1574-1580`; `app/core/regua_cct.py:463`.
-
-São entregas da própria 11. As portas anteriores de cadastro, pares e créditos já existem. `app/ponto/calculador/cadastro.py:27`; `app/ponto/calculador/dia_e_pares.py:17,73`; `app/ponto/calculador/pontualidade.py:20`.
-
-**e) Selo da porta única**
-
-Proposta usando o nome técnico `fechar_mes_v3`, ainda a definir pela sessão. Alterações em `app/ponto/tests/test_s5b_porta_unica.py`:
-
-- Após linha 30, declarar `PORTA_MES = os.path.join(RAIZ, 'ponto/calculador/fechamento.py')`.
-- Na linha 58, localizar `fechar_mes_v3` em `PORTA_MES`, mantendo a exigência das duas cargas. Acrescentar a exigência de que `_dia_e_pares_v3` chame `fechar_mes_v3`.
-- Na linha 68, acrescentar ao conjunto `portas`:
-
-```python
-portas |= {'fechar_mes_v3', 'carga_dia_e_pares', 'cadastro_dos_dias'}
-```
-
-- Substituir a seleção das linhas 80–83 por:
-
-```python
-ramos = {
-    DIFF: ('_dia_e_pares_v3', {'fechar_mes_v3'}),
-    PORTA_MES: ('fechar_mes_v3', portas - {'he_diaria', 'fechar_mes_v3'}),
-    noturno: ('noturno_dos_julgados', {'he_diaria'}),
-}
-```
-
-- Usar essa seleção com as mesmas asserções das linhas 84–85. Transferir a conferência de `classificacao` das linhas 86–88 para `PORTA_MES`. Preservar a varredura residual e por apelidos das linhas 89–98, acrescentando os nomes finais das portas 9/10 ao conjunto.
-- Preservar integralmente as conferências da porta antiga, linhas 100–205. Acrescentar defeitos plantados de chamada direta às parcelas pelo DIFF e de chamada da porta mensal por leitor de produção. `app/ponto/tests/test_s5b_porta_unica.py:79-98,683-705`.
-
-_3031 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3032 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
