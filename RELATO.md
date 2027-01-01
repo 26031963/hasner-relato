@@ -20253,6 +20253,8 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 22:16:14 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:71b7e715b4 (1484 car., na trilha privada)
+
 **31/12 22:09:04 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:03bd15833f (488 car., na trilha privada)
 
 **31/12 22:00:05 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:87110efcaa (1585 car., na trilha privada)
@@ -32405,3 +32407,10 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 22:06 colhido INTERVALO-PELO-ADMIN medida_4/r.rc (22:05 rc=1): rc 1 é o da própria medida; a conta do dia, do mês e da soma concordam nos três momentos; os dois testes é que esperavam errado (440 onde a casa limita o realizado ao previsto de 380, e uma noite que não paga pausa)
 - 22:06 superado INTERVALO-PELO-ADMIN medida_3/r.rc (22:00 rc=0): erro meu de import na medida; refeita em medida_4
 - 22:10 colhido INTERVALO-PELO-ADMIN medida_5/r.rc (22:07 rc=1): rc 1 é o da própria medida; achado: com a pessoa entrando muito antes do horário, confirmar a pausa baixou o dia de 780 para 320 minutos; o ensaio na sombra mostra o mesmo em gente real
+- 22:14 DESPACHO INTERVALO-PELO-ADMIN: o acerto dentro da última volta, antes da leitura -> Codex construtor (construtor_3b); prova e leitura depois
+- 22:14 INTERVALO: o ensaio na sombra confirmou e desfez 30 dias de 12 pessoas, competências 12 e 01; 30 de 30 voltaram iguais, nenhum vizinho mudou. Achado: dia fechado com 14 horas entre a entrada e a saída ficava aberto e perdia hora; a guarda é trocada sem linha a mais
+- 22:14 colhido CENTRAL-DE-ACAO-LISTA-F5 c70/elos_3/r.rc (22:13 rc=0): os quatro elos do comboio c70 conferidos um a um, 24 de 24; a bateria dos 149 selos pegou a vez da VM e a suíte inteira segue na pista 3
+- 22:16 colhido INTERVALO-PELO-ADMIN r_3/r.rc (22:15 rc=1): os defeitos foram pegos; o código certo cai em três coisas, todas no pedido do construtor_3b (o nome da função do lote, que dois contratos leem; e dois números do teste); quatro testes de navegador caíram por máquina lenta na pista e rodam de novo
+- 22:16 superado INTERVALO-PELO-ADMIN verif_2/r.rc (22:15 rc=2): não leu, porque a prova não fechou; a leitura vai com a prova nova
+- 22:16 PUXADA PILULA-UMA-MEDIDA fatia 4, a lista de Colaboradores -> pedido pronto e armado atrás da peça 3 da Central. DECIDIDO PELA LEI VAGA-NUNCA-OCIOSA: a peça 4 da Central e a 2 do Vincular esperam a peça 3, e obra travada passa a vez | contestável
+- 22:17 superado ESMERIL-V2 suite_img4/r.rc (22:17 rc=137) -- parada por mim: a suíte com a imagem nova das bibliotecas estava na VM com 28% feito e nenhum vermelho, e a carga dela não deixava a bateria do c70 começar; o comboio vem primeiro. Rearmada para depois do pouso do c70 (suite_img5), se ele sair até 23:30
