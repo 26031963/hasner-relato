@@ -32670,3 +32670,5 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:12 colhido ENTRADA-LOTE9-0101 r.rc (06:12 rc=0): 4 fecham, 1 é da próxima versão do aplicativo, 1 espera a palavra do Ronald (push do DP e da Supervisão); nenhuma obra abre
 - 06:14 colhido ENTRADA-LOTE10-0101 r.rc (06:13 rc=0): abre só a lista de atos da Gestão de campo (F1 e F2); três linhas esperam a palavra do Ronald; o resto fecha sem caso
 - 06:14 DESPACHO GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO: dossiê e medida em produção -> Codex sonda | construtor -> Codex, na vaga livre
+- 06:20 bibliotecas, parte 1 de 4: 4.946 testes, uma queda. O juiz que diz se o pedido chegou inteiro responde 'não sei' para JSON na versão nova; as outras partes seguem a partir de 07:15
+- 06:20 DESPACHO ESMERIL-V2: quem manda JSON grande às portas da casa, para o aviso das bibliotecas -> Codex leitura

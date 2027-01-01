@@ -1,7 +1,149 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 06:13** · publicado em **01/01/2027 06:15** (UTC-3)
+> Ultima resposta processada: **01/01/2027 06:21** · publicado em **01/01/2027 06:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 06:21 · sessao b6aa768d3d97 · - · - · origem=Ronald (tmux)
+
+- CORE sem porta com corpo JSON/formulário acima de 2,5 MB demonstrado pelo código disponível. (app/api/urls_core.py:7-20)
+- Fotos de batida chegam por arquivos multipart, pelo PWA ou em POST separado do APK. (app/api/views_core.py:424-428,442-450,821-825; app/static/pwa.js:157-172)
+- Assinatura criptográfica e chave pública chegam como texto. Sem teto de bytes na entrada ou prova de tamanho superior a 2,5 MB [nao verificado]. (app/api/views_core.py:68,97-108,870,1018-1031)
+- Regularização recebe motivos em JSON, com mínimo de dez caracteres e tamanho real [nao verificado]. (app/api/views_core.py:1132-1160; app/ponto/services/regularizacao.py:69-75)
+- Middleware de erros apenas acrescenta mensagem em respostas JSON. Exibição da recusa no aplicativo nativo [nao verificado]. (app/core/middleware.py:51-72)
+- Comunicados tem somente GET no DRF. (app/comunicados/views.py:80-85)
+
+## 01/01 06:21 · sessao bb0a519dc355 · GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO · sonda · origem=Code
+
+RESUMO: achado | proximo: construtor | onde: app/core/atos_de_gestao.py:325
+
+### 1. Censo pela medida
+
+Os números abaixo são 120 dias/30 dias, da sonda fornecida. A distribuição por conta e por valor individual das chaves não foi conferida [nao verificado].
+
+| Modelo/ação | Medida | Escritor, natureza e decisão |
+|---|---:|---|
+| ChamadoColaborador/estado_chamado | 20630/2422 | Transição de estado. Efeito. app/chamados/models.py:331 |
+| CelulaDia/veredito_celula | 18250/2608 | Dois escritores. Lavra é efeito. Resolver o dia, quando declara trabalho, merece frase. app/ponto/portas/celula.py:1945; app/ponto/services/veredito_celula.py:723 |
+| EscalaColaborador/regenerar_celulas_vinculo | 9519/4829 | Regeneração decorrente de outros atos. Efeito, exceto Plano de Folgas já listado. app/ponto/portas/celula.py:470; app/core/atos_de_gestao.py:339 |
+| PerguntaDisputa/pergunta_encerrada_com_a_disputa | 4128/1087 | Consequência do encerramento ou desligamento. Efeito. app/chamados/models.py:2385; app/colaboradores/services/desligamento.py:265 |
+| Batida/materializar_batida | 3426/643 | Materialização da resposta. Efeito. app/chamados/services/materializacao.py:1821 |
+| Batida/vincular_pergunta_origem | 3238/643 | Consequência da materialização. Efeito. app/chamados/services/materializacao.py:1817 |
+| Pauta/pauta_escrita | 1731/307 | Escrita humana e automática pela mesma porta. A autoria humana não se prova pelas chaves medidas. Manter efeito. app/pautas/views.py:76; app/pautas/services.py:209; app/chamados/services/resposta_tardia.py:63 |
+| PerguntaDisputa/pergunta_emitida | 1698/393 | Emissão decorrente do sistema. Efeito. app/chamados/models.py:3718 |
+| (vazio)/pos_vinculo | 1367/302 | Reconciliação posterior. Efeito. app/colaboradores/services/pos_vinculo.py:113 |
+| ChamadoColaborador/destino_retido_irma_orfa | 1234/257 | Consequência da materialização. Efeito. app/chamados/services/materializacao.py:1505 |
+| ChamadoColaborador/fechamento_recusado | 1001/315 | Diagnóstico da guarda. Efeito. app/chamados/models.py:461 |
+| PerguntaDisputa/val_perg_nao_gravou | 803/40 | Resultado da tentativa de validação, inclusive recusas. Efeito. app/chamados/services/validacao.py:937 |
+| Pauta/pauta_feita_pelo_sistema | 774/223 | Efeito. app/pautas/services.py:316 |
+| EscalaColaborador/criar | 678/135 | A mudança humana já consta no Histórico de Vínculo. Efeito. app/colaboradores/services/vinculo.py:397; app/colaboradores/services/vinculo.py:424 |
+| EscalaColaborador/editar | 650/146 | Fotografias e ajustes do vínculo. Preservar as exceções existentes. app/colaboradores/services/vinculo.py:419; app/colaboradores/services/vinculo.py:575; app/core/atos_de_gestao.py:337 |
+| ChamadoColaborador/nascimento_chamado | 619/166 | Nascimento pelo sistema. Efeito. app/chamados/models.py:1324 |
+| ChamadoColaborador/arquivar_chamado | 588/0 | Tela e comandos compartilham a ação. Frase somente para o arquivo humano identificável. app/chamados/views_arquivar.py:43; app/chamados/views_arquivar.py:163; app/chamados/management/commands/arquivar_competencia_encerrada.py:291 |
+| ChamadoColaborador/reabertura_recusada | 570/25 | Diagnóstico da recusa. Efeito. app/chamados/models.py:1506 |
+| ChamadoColaborador/perguntas_ressuscitadas | 518/12 | Consequência da reabertura. Efeito. app/chamados/models.py:1819 |
+| Ausencia/editar | 462/52 | Cancelamento, mudança de estado e período parcial. Frase para reversão da recusa e edição isolada do período. app/ponto/services/ausencia.py:1207; app/ponto/services/ausencia.py:1359 |
+| LoteEspelho/cartao_lote_job | 414/114 | Desdobramento do clique já listado. Efeito. app/relatorios/lote_espelho.py:141; app/core/atos_de_gestao.py:391 |
+| LoteEspelho/cartao_lote_resultado | 414/114 | Resultado do processamento. Efeito. app/relatorios/lote_espelho.py:257 |
+| PerguntaDisputa/val_perg_irmas_travadas | 342/9 | Diagnóstico da validação. Efeito. app/chamados/services/validacao.py:950 |
+| PerguntaDisputa/pergunta_encerrada_por_fato | 325/0 | Comando de saneamento. Efeito. app/chamados/management/commands/encerrar_perguntas_com_fato.py:71 |
+| PerguntaDisputa/carimbo_desfeito_por_lastro | 298/119 | Decisão decorrente da relavra. Efeito. app/chamados/services/relavra_via.py:261 |
+| FechamentoMensal/recalculo_barrado_guarda | 290/97 | Recusa do recálculo. Efeito. app/ponto/services/fechamento.py:1611 |
+| PerguntaDisputa/resp_pergunta_gravada | 228/7 | Escrita interna da resposta. Efeito. app/chamados/services/disputa_emissao.py:1770 |
+| Colaborador/editar | 211/41 | Desligamento acompanhado do Histórico de Vínculo. Efeito. app/colaboradores/services/desligamento.py:284 |
+| DisputaSupervisao/disputa_fechada | 210/42 | Fechamento automático ou manual. Frase somente para `motivo_fechamento=admin_encerra`. app/chamados/models.py:2420 |
+| User/toggle_ativo_adm | 203/38 | A família com motivo contém consequências do desligamento e reativação. Preservar o corte existente. app/core/credenciais.py:200; app/colaboradores/services/desligamento.py:354; app/core/atos_de_gestao.py:335 |
+| PerguntaDisputa/recusar_pergunta | 159/8 | Segunda linha da mesma recusa. Efeito. app/chamados/services/validacao.py:1104 |
+| PerguntaDisputa/validacao_devolvida | 151/18 | Consequência da validação recusada. Efeito. app/chamados/services/validacao.py:335 |
+| ChamadoColaborador/retratacao_retida_irma_orfa | 144/0 | Guarda do reconciliador. Efeito. app/chamados/reconciliador.py:493 |
+| PerguntaDisputa/validou_lote_tela | 116/3 | Resumo das validações individuais. Efeito. app/chamados/views_cobrar.py:478 |
+| Batida/veredito_flip | 88/19 | Ajuste interno do Resolver o dia. Efeito. app/ponto/services/veredito_celula.py:605 |
+| ChamadoColaborador/pergunta_reatada | 71/35 | Reapontamento pelo sistema. Efeito. app/chamados/models.py:493 |
+| Posto/marcar_feriado_do_posto | 65/0 | A medida contém somente ator sistema. Já existe regra para o ato humano. app/colaboradores/services/feriado_do_posto.py:340; app/core/atos_de_gestao.py:346 |
+| PerguntaDisputa/pergunta_reate_na_emissao | 53/53 | Consequência da emissão. Efeito. app/chamados/services/disputa_emissao.py:508 |
+| Ausencia/rejeitar | 51/20 | Rejeição dos dias pelo cancelamento de férias. Efeito. app/ponto/services/ausencia.py:1788 |
+| EscalaColaborador/marcar_trabalha_em_feriado | 41/0 | Escritor da ação exata não encontrado. [nao verificado] |
+| EscalaColaborador/rejulgar_mes_que_saiu_do_defeito | 39/20 | Rejulgamento decorrente do ajuste. Efeito. app/ponto/portas/celula.py:427 |
+| PerguntaDisputa/veto_competencia_do_fato | 34/34 | Guarda da materialização. Efeito. app/chamados/services/materializacao.py:933 |
+| EscalaColaborador/troca_posto_escala | 34/34 | Consequência da troca de posto. Efeito. app/colaboradores/views.py:442; app/colaboradores/services/vinculo.py:1282 |
+| Batida/flip_manual | 33/0 | Escritor da ação exata não encontrado. [nao verificado] |
+| ChamadoColaborador/fechamento_por_dedup | 32/11 | Deduplicação. Efeito. app/chamados/models.py:751 |
+| CelulaDia/lavra_csf | 31/31 | Lavra da cobrança. Efeito. app/ponto/portas/celula.py:1916 |
+| LoteHolerite/lote_holerite_job | 23/0 | Clique de processamento. A prévia tem autoria comprovada. Na publicação, a trilha usa o autor do lote original. app/holerite/views.py:1669; app/holerite/views.py:1714; app/holerite/views.py:1730 |
+| Colaborador/folga_contesta_passivo | 20/0 | Escritor não encontrado. [nao verificado] |
+| Feriado/criar | 16/9 | Cadastro pela tela. Frase. app/core/views_config.py:90 |
+| MetricaSnapshot/porta_export_job | 10/7 | Medição disparada pelo clique de exportação. Frase. app/folha/porta_export.py:1469; app/folha/porta_export.py:1511 |
+
+### 2. Frases propostas
+
+| Grupo | Frase | Origem das palavras e condição |
+|---|---|---|
+| ponto | Confirmou que Fulano trabalhou no dia DD/MM/AAAA | `veredito=trabalhou`, chaves `acoes` e `erros`; nome e dia da célula pelo `objeto_id`. app/ponto/services/veredito_celula.py:723; app/core/atos_de_gestao.py:458 |
+| ponto | Encerrou a disputa de Fulano | `motivo_fechamento=admin_encerra`; nome da disputa. app/chamados/models.py:2423; app/core/atos_de_gestao.py:464 |
+| ponto | Arquivou o atendimento de Fulano | Nome do chamado; arquivo individual ou `lote=arquivar_lote`. Excluir lotes de comandos. app/chamados/views_arquivar.py:43; app/chamados/views_arquivar.py:167 |
+| ausencia | Desfez a recusa de atestado de Fulano, no dia DD/MM/AAAA | Estado anterior rejeitado e marcador da reversão explícita; tipo geral, nome e período por `_sobre_ausencia`. app/ponto/services/ausencia.py:1587; app/core/atos_de_gestao.py:177 |
+| ausencia | Corrigiu o horário da ausência de Fulano, de 08:00 a 10:00 para 09:00 a 11:00 | `hora_ini` e `hora_fim` de antes/depois; nome, tipo geral e período da ausência. Somente edição isolada. app/ponto/services/ausencia.py:1359; app/core/atos_de_gestao.py:459 |
+| escala | Cadastrou o feriado Natal, no dia DD/MM/AAAA | `valor_depois.nome` e `data`. app/core/views_config.py:95 |
+| ponto | Iniciou a análise de holerites em lote | Ação e marcador da prévia; verbo fixo. app/holerite/views.py:1669 |
+| ponto | Solicitou a conferência para exportação da folha | Ação do disparo; verbo fixo, sem reproduzir `cmd` ou `pid`. app/folha/porta_export.py:1511 |
+
+O corte x_2, itens 4 e 5, obriga fonte única, separação pelo conteúdo gravado, português comum, nome e de-para disponíveis, tipo geral e período sem motivo de saúde, e contagem dos efeitos restantes. Aplicação corrente em app/core/atos_de_gestao.py:123,325,430,709.
+
+Perfil e setor têm escritores identificados, mas não aparecem na medida entregue acima do corte. Ficam sem inclusão nesta volta. app/core/credenciais.py:230; app/core/views_usuarios.py:275,389,394,404; frequência [nao verificado].
+
+### 3. F1 — Correção seguida de validação
+
+- A correção grava `PerguntaDisputa`, `perg.pk`, com `request.user`, e logo chama `validar_pergunta` com a mesma pergunta, conta e request. A validação grava `val_perg_disp`. app/chamados/services/acoes_disputa.py:524,533; app/chamados/services/validacao.py:926.
+- A medida fornecida contém 200 pares até 10 segundos, cinco acima de 10 segundos, 20 correções sem validação posterior e uma validação de outra conta. Identidade individual do clique [nao verificado].
+- **(a) Menor saída.** Na leitura, classificar como efeito a validação cujo antecedente relevante é a correção da mesma pergunta, mesma conta, dentro de `MESMO_CLIQUE` (10 segundos). Preserva a frase da correção. app/core/atos_de_gestao.py:44,357,447.
+- (b) `_juntar` opera depois da classificação, por conta, frase, colaborador e tipo. Não dispõe da identidade da pergunta e a última atividade não passa por ele. app/core/atos_de_gestao.py:607,736.
+- (c) “Corrigiu e validou” exige provar sucesso das duas etapas. Há correções que persistem mesmo quando a validação recusa. app/chamados/services/acoes_disputa.py:535-544.
+- Uma validação posterior ao prazo, de outra conta ou de outra pergunta continua sendo ato. Dentro do prazo, uma validação separada após correção sem validação é indistinguível na trilha existente. Não há identificador persistido da requisição. app/core/models.py:359-371; app/core/observ.py:138.
+
+### 4. Leitores e números
+
+- `_regra` escolhe a primeira condição; `_ler_atos` lê `regra>=0`; `dia_a_dia` conta `regra=-1` como efeito. F1 reduz um ato e acrescenta um efeito por par reconhecido. F2 faz o inverso por linha promovida. app/core/atos_de_gestao.py:447,578,706.
+- Gaveta e PDF usam `_dia_de`; Histórico usa `dia_a_dia`, quantidade e instante do último ato. Uma conta antes invisível por ter somente efeitos pode aparecer. app/core/views_painel_campo.py:81,136,197; app/core/atos_de_gestao.py:714.
+- A aba Atividades da Central também muda suas frases e contadores. app/core/atos_de_gestao.py:649; app/core/views_contas_setores.py:393.
+- `ultima_atividade` pode recuar até a correção em F1 e avançar em F2, dentro do período ligado. app/core/atos_de_gestao.py:734.
+- Testes vivos fixam quatro efeitos, a ausência de última atividade e o comportamento da recusa duplicada. Há tabela de frases, mas não encontrei teste que fixe o tamanho de `TRILHA`. app/core/tests/test_painel_campo.py:331,344,835.
+- A paridade entre Atividades e Histórico também tem selo próprio. app/core/tests/test_contas_setores_atividades.py:89.
+
+### 5. Custo
+
+- A anotação correlacionada pode usar `Subquery`/`Exists`, dentro do SQL existente. Zero consultas adicionais por linha. `_alvos` conserva uma consulta por modelo. app/core/atos_de_gestao.py:483,549,567.
+- A proposta acrescenta nove `When` à `TRILHA` (71 → 80), um para F1 e oito para F2. `VINCULO` permanece com dez. app/core/atos_de_gestao.py:325,430,447.
+- Há teto exato de nove consultas para o Histórico parcial e testes de crescimento constante da gaveta, PDF e planilhas. Teto de tempo não encontrado. app/core/tests/test_painel_campo.py:779,803,807.
+
+### 6. Pedido do construtor
+
+CASO-DE-ORIGEM:
+Corrigir uma resposta produz uma atividade; validar separadamente depois produz outra. Declarar trabalho no Resolver o dia produz uma frase e deixa a lavra como efeito. app/chamados/services/acoes_disputa.py:524; app/ponto/services/veredito_celula.py:723.
+
+ARQUIVOS:
+`app/core/atos_de_gestao.py`, `app/core/tests/test_painel_campo.py`.
+
+decisoes:
+F1 pela alternativa (a), condicionada ao corte temporal abaixo. O antecedente relevante deve ser a correção, consumida pela primeira validação subsequente. F2 pelas oito frases propostas, distinguindo período isolado de período lançado junto com aprovação. Preservar precedência de ator sistema. app/core/atos_de_gestao.py:331,447,567.
+
+RED:
+Provar par de correção e validação, correção sozinha, validação tardia, outra pergunta e outra conta. Provar cada frase de F2 e os respectivos efeitos automáticos. Conferir atos, efeitos, última atividade, gaveta e PDF. app/core/tests/test_painel_campo.py:331,344,835.
+
+leitores:
+`_regra`, `_ler_atos`, `dia_a_dia`, `atividades`, `ultima_atividade`, Histórico, gaveta e PDF. app/core/atos_de_gestao.py:447,578,649,687,734; app/core/views_painel_campo.py:136.
+
+escritores:
+Os identificados no censo. A correção será exclusivamente na leitura.
+
+PROIBIDO:
+Alterar escritores, trilha, permissões, migrations, ponto/, folha/ ou reabrir F4, F5, F6, F8 e N1.
+
+TETO:
+30 linhas de produto e 60 de teste, pela primeira coluna do numstat. Uma volta depois da primeira leitura. [nao verificado]
+
+defeitos para plantar
+Suprimir validação tardia ou de outra conta; suprimir duas validações por uma correção; promover lavra automática, fechamento automático, arquivo de comando ou período gravado junto com aprovação; divulgar descrição ou motivo de saúde; acrescentar consulta por linha. app/core/atos_de_gestao.py:123,331,483,578.
+
+PERGUNTAS DE LEI: Aceita usar os 10 segundos de MESMO_CLIQUE também para F1 e para distinguir edição isolada do período, sabendo que a trilha não permite separar com certeza dois cliques independentes dentro desse intervalo?
 
 ## 01/01 06:13 · sessao dfdce019bae5 · ENTRADA-LOTE10-0101 · leitura · origem=Code
 
@@ -1302,90 +1444,4 @@ RESUMO: bloqueia 2 | fila 8 | proximo: guardar com AVISO | onde: app/templates/c
 - A transição de foco e fechamento dependem de `app/templates/core/_drawer_generico.html:211-217`. Preservar `inert` e testar Tab/Esc após cada fechamento.
 - O aval está registrado em `app/docs/CORTES.md:5016-5044`. A volta adicional da gaveta da ausência em `:4933` tem escopo de dois casos, e a decisão posterior do Ronald sobre a aparência [nao verificado].
 
-## 01/01 04:00 · sessao bcdca4acac20 · - · - · origem=Ronald (tmux)
-
-Portas conferidas:
-
-| Origem | Endereço | Título atual | Passagem |
-|---|---|---|---|
-| Lista | `/colaboradores/{cid}/painel/`, com envelope de retorno | Nome | `abrirPainelColab` → `abrirDrawer` (`_lista_tabela.html:16-21`, `_drawer_generico.html:4,128-144`) |
-| Postos e Gestão de campo | Mesmo endereço | Nome | Mesmo helper (`painel_posto.html:61`, `core/painel_campo.html:23`) |
-| Retrato da Folha | Mesmo endereço + `mes` e `ano` | Nome | Direta (`folha/_retrato_lista.html:61`) |
-| Raio-X do Retrato | Mesmo endereço + `mes` e `ano` | Nome | Direta (`folha/_retrato_raiox.html:68-71`) |
-| Gestão da Folha, lista e colunas | Mesmo endereço + `mes`, `ano` e `app` quando presente | Nome | Direta (`folha/_gestao_lista.html:36`, `_gestao_colunas.html:18`) |
-| Benefícios, ambas as lentes | Mesmo endereço literal | `Colaborador — nome` | Direta (`colaboradores/beneficios_lista.html:84-86`, `_tabela_beneficios.html:24,37`) |
-
-A rota efetiva está em `app/config/urls.py:28` e `app/colaboradores/urls.py:58`. Existe caminho legado sem `abrirDrawer`, condicionado à presença de `#col-painel`, cujo hospedeiro não foi encontrado entre os templates (`_drawer_generico.html:135-143`, `app/docs/BACKLOG.md:3115`).
-
-**Moldura.** Classificar a rota na entrada de `abrirDrawer`, trocar o título centralmente e marcar o primeiro filho somente após a resposta vigente ser inserida (`_drawer_generico.html:15-36`). Usar `:is([data-aus-painel],[data-colab-painel])` nos três seletores de moldura (`hasner-ponto.css:413,416,417`). A marca desaparece quando o corpo é substituído. O foco e o título específicos da ausência continuam vinculados a `data-aus-painel` (`_drawer_generico.html:37-43,104-109`).
-
-A resposta atrasada da ficha atualmente pode sobrepor GPS, pois este invalida a abertura pendente somente quando `window.aberturaDrawerDeAusencia` é verdadeiro (`geo-colab-map.js:35`). Generalizar essa flag para os dois tipos de moldura, renomeando-a nos dois arquivos, preserva o mecanismo já existente. Ausência, conversa e Raio-X usam `abrirDrawer` e ficam protegidos pela geração vigente (`_drawer_generico.html:14-18,28-36,49-60`; `ponto/ausencias.html:206`; `folha/_retrato_o_que_fazer.html:78`; `folha/_retrato_barra.html:75`).
-
-Os mapas locais de Chamados e a atualização de Arquivados também escrevem diretamente no corpo, mas não encontrei neles uma porta real para esta ficha (`chamados/fio_colaborador.html:307-318`, `chamados/painel_gestao.html:463-469,548-559`, `chamados/partials/_meus_arquivados.html:57-63`). Alterá-los ampliaria a fatia.
-
-**Cobranças de aparência e título a adaptar:**
-
-- `app/colaboradores/tests/test_lista_no_modelo.py:26` exige o nome no título. Manter o teste de abertura única e as verificações de nome escapado e presença do nome no corpo, linhas 24-25.
-- `app/ponto/tests/test_smoke_gaveta_ausencia.py:107-108` exige nome no título e moldura anterior da ficha.
-- `app/core/tests/test_smoke_drawer_resposta_atrasada.py:167` fornece `self.bia.nome` à cobrança de título das linhas 71-72. Preservar confirmação do nome no corpo da linha 168 e o título da Resolver na linha 151.
-- `app/folha/tests/test_smoke_gestao_folha.py:481,888` exige o nome como título da ficha.
-
-**Pendências de interpretação e riscos.** Benefícios possui apenas `tr onclick`, sem controle nativo de teclado (`_tabela_beneficios.html:24-32,37-44`). O caso de origem da lista pode ser provado por teclado e as quatro origens conferidas por mouse, conforme a separação das cláusulas do Pronto. Exigir as quatro por teclado implica tornar o nome de Benefícios um botão nativo, preservando a chamada existente, como já ocorre na lista (`_lista_tabela.html:16-21`).
-
-O cabeçalho comum usa elipse no nome (`_cabecalho_drawer.html:25-31`). A retirada do nome do título requer conferir nome longo e aplicar quebra de linha restrita à ficha, aproveitando a regra da ausência (`hasner-ponto.css:423-425`). Testar especialmente a altura de 650 px e celular devido ao cabeçalho, botões e bloco da Folha fixos acima das abas (`painel_colaborador.html:8-45`, `folha/_retrato_o_que_fazer.html:70-93`). A gaveta fechada fica `inert` e perde o foco interno (`_drawer_generico.html:211-217`).
-
-Comandos executados: `rg -n` para portas, rota, escrituras diretas, títulos e testes, e `sed -n` para as janelas indicadas dos templates, scripts, CSS e testes. Nenhum arquivo gravado. [nao verificado]
-
-## 01/01 04:00 · sessao 9fce0ffd7dd7 · O280 · verificador · origem=Code
-
-RESUMO: bloqueia 2 | fila 7 | proximo: guardar a fatia 10 com motivo no AVISO | onde: app/ponto/calculador/lavratura_dia.py:96
-
-**1. U-1 — BLOQUEIA.**
-
-- HE recusada: 240+280=520. Previsto 480, extra zero, descoberto zero. Causa de 40 minutos correta. `app/ponto/calculador/lavratura_dia.py:89-97`.
-- Pausa indenizada: 540−480−60 de devolução=0 de HE. Causa de 60 minutos correta. `app/ponto/calculador/noturno.py:75`.
-- **Contraexemplo:** saída às 17:00:03, HE recusada, demais marcas exatas. Trabalho 480,05, tolerado −0,05. A conta fecha em 480, mas o código publica excedente de `1.13659e-14` minuto. Conferi a aritmética Python. `app/ponto/calculador/lavratura_dia.py:89-97`.
-- Saída às 16:59:57: trabalho 479,95, tolerado 0,05. A conta fecha, mas descoberto recebe `1.13659e-14` e pode acender furo indevido. Mesmo defeito aritmético. `app/ponto/calculador/lavratura_dia.py:94-98`.
-- HE silenciosa conserva a causa própria, sem inventar excedente conhecido. `app/ponto/calculador/noturno.py:75-81`.
-
-**2. U-2 — fechado.**
-
-- Pausa sem julgamento, devida zero: conserva 120 e 240 minutos dos dias curtos. Com pausa devida positiva ou indeterminada, conserva a dúvida. `app/ponto/calculador/lavratura_dia.py:57-59`.
-- Além do S6, qualquer jornada superior a quatro horas com pausa fixa sem julgamento pode perder o número financeiro. Conserva `trabalho_conhecido` e publica a causa. `app/ponto/calculador/intrajornada.py:27-45`; `app/ponto/calculador/lavratura_dia.py:102`.
-- Cadastro incompleto, pendência de batida, turno aberto e par relâmpago: trabalho indeterminado com respectivas causas. `app/ponto/calculador/noturno.py:120-128`.
-- Pausa por duração sem atribuição e identidade da jornada indisponível: trabalho indeterminado com causa. `app/ponto/calculador/noturno.py:129-135`.
-- Valoração da volta indeterminada: por exemplo, atestado integral com retorno às 13:05. Os 475 minutos factuais permanecem conhecidos, trabalho financeiro e complemento ficam em dúvida. `app/ponto/calculador/noturno.py:136-141`; `app/ponto/calculador/lavratura_dia.py:87,102`.
-- S6 conserva realizado 360, conhecido 420, trabalho e abono indeterminados. A comparação usa a tupla correta da causa. `app/ponto/tests/test_v3_lavratura_dia.py:83`.
-
-**3. U-3 — fechado.**
-
-- Folga comum certa, pares válidos: trabalho 540, pontas zero, HE indeterminada com causa de folga. `app/ponto/calculador/pontualidade.py:148-150`; `app/ponto/calculador/noturno.py:61-64`.
-- Escala incerta: pontas indeterminadas, causa conservada. Consulta ou classificação indisponível também preserva a dúvida correspondente. `app/ponto/calculador/pausa_janela.py:61-63`; `app/ponto/calculador/lavratura_dia.py:82,100`.
-- Folga com atestado: previsto zero, abono zero; sem marcas, pontas zero. `app/ponto/calculador/lavratura_dia.py:81-87`; `app/ponto/tests/test_v3_lavratura_dia.py:102-107`.
-- Feriado certo: trabalho 540, pontas zero, HE em dúvida. `app/ponto/tests/test_v3_lavratura_dia.py:80`.
-
-**4. Conferências deslocadas — BLOQUEIA.**
-
-- Realizado, identidade, extra, crédito, falta descoberta, intrajornada e causas foram preservados nas colunas. A igualdade reunida de B12–B17 conserva os campos anteriores. `app/ponto/tests/test_v3_lavratura_dia.py:68-100,130`.
-- **B11 perdeu a conferência do dia seguinte.** Os campos do próprio dia estão completos, mas a entrada saiu da tabela que também exercitava o segundo cadastro e verificava crédito zero nele. `x_1_volta.patch` (anexo); `app/ponto/tests/test_v3_lavratura_dia.py:72,126-132`.
-- Caso 5: correta a ausência da causa de excedente de 540, pois a HE está indeterminada. `app/ponto/tests/test_v3_lavratura_dia.py:80`; `app/ponto/calculador/lavratura_dia.py:96`.
-
-**5. Pontos fechados, teto e proibidos.**
-
-- S-2, S-3 e S-4 continuam fechados pelo limite do abono, tratamento do conflito e exame de todas as pausas. `app/ponto/calculador/lavratura_dia.py:72-87,104`.
-- S-7 continua fechado: previsto 540−60=480, trabalho 360, abono 120. `app/ponto/calculador/cadastro.py:89-91`; `app/ponto/tests/test_v3_lavratura_dia.py:85-96`.
-- Placar fornecido: cinco curas verdes, 25 defeitos capturados pelo motivo declarado. `x_6_placar.txt:1-30`.
-- Teto pelos anexos: produto 200/200, testes 189/189. `app/docs/CORTES.md:5003`. Comparação independente contra a BASE [nao verificado].
-- Nenhum proibido identificado nos patches. Porta exclusiva do DIFF, saída por ID e cache antigo preservado. `app/ponto/management/commands/diff_calculador.py:89-105`; `app/escala/services/escala_certa.py:31-47`.
-
-**Fila (7)**
-
-1. S-5, convergência dos leitores na fatia 13. `app/docs/CORTES.md:3928`.
-2. Retratação retroativa na leitura histórica. `app/ponto/turnos.py:3150-3157`.
-3. Identidade das causas repetidas perdida na consolidação. `app/ponto/calculador/lavratura_dia.py:31-35`.
-4. Teste do comando sem conferir argumentos posicionais e publicação. `app/ponto/tests/test_v3_lavratura_dia.py:38-41`.
-5. RED na BASE, lint e suíte integral [nao verificado]. [nao verificado]
-6. Hash e contagem independente, pois a cópia não possui metadados Git [nao verificado].
-7. Igualdade efetiva do dinheiro, fechamento, espelho, TXT e desempenho [nao verificado].
-
-_2779 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2781 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
