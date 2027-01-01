@@ -1,7 +1,54 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 13:05** · publicado em **01/01/2027 13:05** (UTC-3)
+> Ultima resposta processada: **01/01/2027 13:06** · publicado em **01/01/2027 13:06** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 13:06 · sessao a64bb27eabce · O280 · leitura · origem=Code
+
+TRIAGEM: bloqueia 2 | onde: app/ponto/calculador/ajustes_semanais.py:88
+
+**1. Os fatos**
+
+- **(a) Confirmado.** Semana de 04 a 10/01/2027, quatro dias de 498 minutos e um de 528. Acrescente 1 microssegundo à saída de segunda. Excedente verdadeiro = 0,[cpf] minuto. O corte de 0,0000001 minuto devolve zero. `app/ponto/calculador/ajustes_semanais.py:79–95`
+- Com previsto diário de 528, as quatro saídas antecipadas não geram extra diária nem ponta positiva tolerada. Se sexta estiver sem decisão, desaparecem também a pendência e sua causa. `app/ponto/calculador/he_diaria.py:125–152`, `app/ponto/calculador/noturno.py:106–116`, `app/ponto/calculador/ajustes_semanais.py:99–104`
+- **(b) Confirmado.** Domingo 10/01, entrada às 21h, pausa de 00h a 01h, saída registrada segunda às 06h. Às 05h30, o dia é anterior a hoje, o par está fechado e o previsto das 05h passou. São 480 minutos físicos contabilizados, incluindo 30 ainda futuros. `app/ponto/calculador/dia_e_pares.py:79–80,109–116`, `app/ponto/turnos.py:328–331,2208–2225`
+
+**2. Os produtores**
+
+| Porta | Fração de segundo e futuro |
+|---|---|
+| Aplicativo/PWA | Aceita ISO com fração. Hora futura do aparelho é substituída pela do servidor. `app/api/hora_do_aparelho.py:85–153`, `app/api/views.py:522–534,678–690` |
+| Navegador | Grava `timezone.now()` com sua precisão original. `app/ponto/services/triagem_batida.py:645–646,719–733` |
+| Batida manual do DP | Recebe ISO, conserva microssegundos e permite saída posterior ao relógio. A guarda exige saída posterior à entrada. `app/ponto/views.py:3382–3414`, `app/ponto/services/justificativa.py:737–773` |
+| Justificativa e ajuste | Justificativa comum aceita ISO. Regularização externa também permite data futura. A regularização de retorno tem guarda contra futuro. `app/ponto/views.py:1643–1668`, `app/chamados/services/regularizacao_ext.py:61–72,147–162`, `app/ponto/services/regularizacao.py:78–104` |
+| Importação | AEJ desativada. Nexti escreve diretamente pelo banco, segundo o código. Suas validações [nao verificado]. `app/ponto/views.py:58–75` |
+| Carga | Semeadura restrita a ensaio/sombra. Admin somente leitura. `app/ponto/registro_batida.py:479–502`, `app/ponto/admin.py:11–15` |
+
+O escritor conserva o timestamp. O pareamento e a medida conservam sua precisão. `app/ponto/registro_batida.py:230–232`, `app/ponto/calculador/dia_e_pares.py:19–24,44–59`, `app/ponto/calculador/he_diaria.py:16–17`
+
+O comando usa o relógio real na partida, fixa-o e consulta as batidas depois. Uma batida concorrente também pode ficar à frente desse instante. `app/ponto/management/commands/diff_calculador.py:76–92`
+
+**3. Efeito**
+
+- O leitor atual é o comando, que imprime inclusive a fração, os trechos e as causas. Em (a), o erro persiste em toda leitura com os mesmos dados. Em (b), a antecipação deixa de existir quando o relógio alcança a saída registrada. `app/ponto/management/commands/diff_calculador.py:112–114`, `app/ponto/calculador/ajustes_semanais.py:87–108`, `app/ponto/calculador/dia_e_pares.py:115–116`
+- Ocorrências reais e impacto na folha paga [nao verificado].
+
+**4. Origem e classe**
+
+- **(a)** Mesma classe da poeira numérica de x_2, agora eliminando valor verdadeiro. A volta estendeu o corte ao excedente publicado, segundo o anexo x_2. Viola S-4/S-6. `app/ponto/calculador/ajustes_semanais.py:87–95`, `x_4_contrato.md:39–41` (anexo).
+- **(b)** Mesma classe temporal do quarto bloqueio de x_2. A antecipação do encerramento é nova na fatia 9a. A autoridade anterior alimentava seu juiz com `ate=agora`. Viola S-11. `app/ponto/turnos.py:2195–2225,3301–3305`.
+- S-9 tratava unidade indeterminada e S-12 tratava consultas. São causas distintas. `app/ponto/calculador/ajustes_semanais.py:60–62,84–86`, `app/ponto/management/commands/diff_calculador.py:86–110`.
+- Comparação direta contra a BASE e o commit anterior [nao verificado]. [nao verificado]
+
+**5. Menor correção e teto**
+
+- **(a)** Uma linha reduzindo o corte para `1e-9` resolve os dois exemplos numéricos. Para fechar a precisão geral, representar internamente a medida em sétimos inteiros de microssegundo, considerando o fator 8/7. Estimativa de 15 linhas atingidas, contagem [nao verificado]. `app/ponto/calculador/ajustes_semanais.py:14–30,79–107`, `app/ponto/calculador/noturno.py:76–77`
+- **(b)** Acrescentar uma linha à condição de encerramento exigindo `all(b.timestamp <= agora for t in por_dia[d] for b in t.batidas)`. Preserva o pareamento anterior. `app/ponto/calculador/dia_e_pares.py:115–116`
+- Teto informado de 167/175 produto e 142/124 teste. Com AVISO, sobram 34 linhas de produto e nenhuma de teste. Reaproveitar os testes existentes, mantendo suas verificações. `x_5_aval.txt:20–22` (anexo, item 5), `app/ponto/tests/test_v3_ajustes_semanais.py:41–46,129–135`. Contagem independente [nao verificado].
+
+**6. Decisão**
+
+**Bloqueia os dois.** Os contraexemplos de 04/01 e 10/01 têm produtores identificados nas portas de produção. A reprodução executada e os dados reais estão [nao verificado]. O PRINCIPIO determina bloqueio também diante de dúvida. `CLAUDE.md:166–174`
 
 ## 01/01 13:05 · sessao 72042816e700 · - · - · origem=Ronald (tmux)
 
@@ -1000,64 +1047,4 @@ RESUMO: bloqueia 2 | fila 10 | proximo: aplicar o limite do aval e guardar com A
 9. Nome com ponto permanece usado como expressão regular. `bin/prova.sh:32`.
 10. Literal original do item 9 do dossiê não fornecido para comparação. [nao verificado]
 
-## 01/01 11:30 · sessao da8598af11d8 · O280 · verificador · origem=Code
-
-RESUMO: bloqueia 4 | fila 4 | proximo: corrigir e plantar os quatro defeitos | onde: app/ponto/calculador/ajustes_semanais.py:85
-
-**Bloqueios**
-
-1. **Poeira numérica.** Cinco dias de 504 minutos, com variações nas saídas de +216, −297, +202, +25 e −146 segundos, somam exatamente 2.520 pela regra. A conta flutuante produz 2.520,0000000000005. O excedente publicado fica positivo. O corte de `1e-7` protege os trechos, mas deixa o excedente errado. `app/ponto/calculador/ajustes_semanais.py:77–101`
-2. **S-9. Número em unidade indeterminada.** Uma cota noturna de 60 minutos físicos da PR000573 pode entrar como 68,571 em `ja_pago_conhecido`, mesmo quando a semana declara indisponível o fator correto. `app/ponto/calculador/ajustes_semanais.py:22–29,59–83`
-3. **S-12. Consultas adicionais por pessoa.** Na competência 02/2027, uma folga trabalhada entre 18 e 20/01 passa a chamar `escala_certa_no_dia`. Há consultas por colaborador e competência anterior, além da consulta adicional da convenção. O teto de uma por empresa pode ser ultrapassado. `app/ponto/calculador/dia_e_pares.py:111–114`, `app/escala/services/escala_certa.py:31–42`
-4. **Regressão das fatias anteriores.** Uma saída registrada para depois de `agora`, dentro da competência, antes alimentava o pareamento. Agora desaparece. A resposta diária do comando pode passar de par completo a aberto. `app/ponto/calculador/dia_e_pares.py:80–95`, `app/ponto/management/commands/diff_calculador.py:92–104`
-
-**B01 a B18, refeitos pela regra**
-
-- B01: 5 × 480 + 240 = 2.640. Extra semanal zero.
-- B02: 2.645 − 2.640 − 5 tolerados = zero.
-- B03: 2.646 − 2.640 − 6 pagos = zero.
-- B04: 2.650 − 2.640 − 10 tolerados = zero.
-- B05: 2.651 − 2.640 − 11 pagos = zero. Os cinco conferem com `app/ponto/tests/test_v3_ajustes_semanais.py:37–44`
-- B06: 5 × 528 + 60 = 2.700. Excedente 180, pago 60, semanal 120. `app/ponto/tests/test_v3_ajustes_semanais.py:46–49`
-- B07: 2.640 + 120 = 2.760. Excedente 240, folga paga 120, semanal 120, sexta das 15:48 às 17:48. `app/ponto/tests/test_v3_ajustes_semanais.py:50–53`
-- B08: 540 + 570 + 480 + 480 + 300 = 2.370. Pagos 450. Excedente e semanal zero. `app/ponto/tests/test_v3_ajustes_semanais.py:54–57`
-- B09: 2.700 − 2.520 = 180. Domingo 24/01 pertence a fevereiro no corte 21 e a janeiro no corte 25. `app/ponto/janelas.py:22–33`, `app/ponto/tests/test_v3_ajustes_semanais.py:60–65`
-- B10: (2 × 2.640 + 5 × 2.520)/7 = 2.554,2857. Limite 2.554, extra 146. `app/ponto/tests/test_v3_ajustes_semanais.py:66–67`
-- B11: 2 × 540 + 3 × 510 = 2.610. Extra 90. `app/ponto/tests/test_v3_ajustes_semanais.py:68–70`
-- B12: 3 × 528 = 1.584. Limite inteiro 2.520, extra zero. `app/ponto/tests/test_v3_ajustes_semanais.py:71–73`
-- B15: quarta aberta, semana indeterminada, 60 conhecidos na segunda. `app/ponto/tests/test_v3_ajustes_semanais.py:84–87`
-- B16: 5 × 504 + 60 = 2.580. Indenizados 60, semanal zero. `app/ponto/tests/test_v3_ajustes_semanais.py:76–79`
-- B17: 2 × (60 + 360 × 8/7) + 1.800 = 2.742,857. Extra 222,857 diurna no sábado. Duas cotas noturnas de 60 físicos consomem 137,143 legais, restando 85,714. `app/ponto/tests/test_v3_ajustes_semanais.py:88–101`
-- B18: 4 × 660 = 2.640. Ciclo excluído, resposta indeterminada com causa. `app/ponto/tests/test_v3_ajustes_semanais.py:102–103`
-
-**Seis casos adicionais, por inspeção**
-
-- Extra recusada na sexta: 2.700 trabalhados, nenhum pago, excedente 180, autorizado zero pela decisão da sexta. Confere. `app/ponto/calculador/ajustes_semanais.py:85–96`
-- Folga de 120 sem decisão sobre semana normal de 2.640: excedente 240, pendentes 120, autorizados 120. Confere. `app/ponto/calculador/he_diaria.py:93–94`, `app/ponto/calculador/ajustes_semanais.py:89–98`
-- Jornada 21:30–05:00 com 60 indenizados: 30 diurnos + 30 noturnos = 64,286 legais deduzidos. Confere. `app/ponto/calculador/he_diaria.py:25–33`, `app/ponto/calculador/ajustes_semanais.py:16–29`
-- Dois dias entregues fora de ordem, restando 90: prevalece o trecho de fim mais recente. Se terminar às 01:00 inteiramente na noite, o corte começa às 23:41:15. Confere. `app/ponto/calculador/ajustes_semanais.py:89–94`
-- Uma falta encerrada em semana de 5 × 528: trabalho 2.112, extra zero. Confere. `app/ponto/calculador/ajustes_semanais.py:63–68,85`
-- Trabalho 2.580, dos quais 180 pagos pela folga: excedente 60, semanal zero. Confere. `app/ponto/calculador/ajustes_semanais.py:85–90`
-
-**Demais conferências**
-
-- A média recebe cargas inteiras e arredonda uma vez. A poeira está na soma do realizado. `app/core/models.py:195`, `app/ponto/calculador/ajustes_semanais.py:45–46,77`
-- Cotas, pausa e tolerância usam o mesmo fator diário. A união dos trechos físicos evita reconverter o valor legal da cota e descontar sobreposições duas vezes. `app/ponto/calculador/ajustes_semanais.py:20–29`
-- Os trechos representam autorizados, pendentes e recusados. O corte é pelo fim absoluto, separado na fronteira noturna. A soma respeita o saldo, dentro da precisão do corte. `app/ponto/calculador/ajustes_semanais.py:89–96`
-- Existe uma decisão por colaborador e dia, garantida por restrição. Todos os blocos recebem a mesma decisão. Sem decisão, há pendência. Sem célula, a classificação carregada continua disponível. `app/ponto/models.py:1411–1415`, `app/ponto/calculador/pausa_janela.py:58–62,129–130`
-- Sem `agora`, o caminho anterior é preservado. Com `agora`, usa o juiz da casa acrescido de guarda civil e exceções. Folga passada sem marca e dia passado sem vínculo encerram. Hoje e futuro ficam abertos, inclusive quando o turno de hoje já terminou. `app/ponto/calculador/dia_e_pares.py:80–95,115–126`, `app/ponto/turnos.py:2208–2225`
-- Dias anteriores à competência aparecem nas saídas diárias. A resposta semanal pertence à competência do domingo. `app/ponto/management/commands/diff_calculador.py:83–104`, `app/ponto/calculador/ajustes_semanais.py:38–42`
-- O sindicato é resolvido pela praça do vínculo do dia e pela vigência. `app/ponto/management/commands/diff_calculador.py:107–111`, `app/core/regua_cct.py:276–294`
-- A função pura tem teste de zero consultas em uma chamada e trinta repetições. `app/ponto/tests/test_v3_ajustes_semanais.py:110–112`
-- O placar fornecido registra seis curas verdes e 18 defeitos mortos, todos com teste identificado. `x_5_placar.txt:1–24` (anexo) [nao verificado]
-- S-13 presente, inclusive apelidos transitivos e censo temporal. `app/ponto/tests/test_s5b_porta_unica.py:68,97`, `app/core/tests/test_medida_turno_do_par.py:419`
-- Teto pelo patch fornecido: **174/175 de produto e 124/124 de testes**, incluindo o dublê. Nenhum arquivo expressamente proibido aparece no patch. `x_1_peca.patch` (anexo) [nao verificado]
-
-**Fila**
-
-1. Contagem contra o pai [nao verificado]. A cópia disponível não possui metadados Git.
-2. Consultas medidas na cadeia completa com uma e 30 pessoas [nao verificado].
-3. RED na BASE e motivo interno dos dois mutantes mortos por erro [nao verificado].
-4. Medida de produção das 174 pessoas e igualdade da folha paga [nao verificado].
-
-_2915 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2916 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
