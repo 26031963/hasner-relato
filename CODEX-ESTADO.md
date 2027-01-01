@@ -1,7 +1,98 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 07:16** · publicado em **01/01/2027 07:16** (UTC-3)
+> Ultima resposta processada: **01/01/2027 07:18** · publicado em **01/01/2027 07:18** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 07:18 · sessao 32509e512c86 · ENTRADA-LOTE14-0101 · leitura · origem=Code
+
+RESUMO: achado | proximo: nenhuma | onde: app/ponto/services/fechamento.py:1022
+
+**ENTRADA-LOTE14-0101 — 01/01/2027**
+
+Usei o anexo fornecido. A cópia não contém `x_1_linhas.md` nem metadados Git. O hash e o estado atual da produção ficam [nao verificado].
+
+### 1. LOTE-AGRUPA-POR-DIA-E-RASGA-O-PAR-DA-MEIA-NOITE
+
+- (0–1) Absorvida em parte. `acoes_lote.py` desapareceu. Hoje `passivo_validado.py` agrupa pelo dia do turno registrado em `data_evento`. Sem data, consulta o juiz do turno. As duas pontas corretamente datadas entram na mesma guarda de geometria. `app/chamados/services/passivo_validado.py:105,572,644`.
+- (2) Em 22/10, 51 recusas em 32 dias-colab, quatro singleton e quatro pares perdidos. Remedir pelas funções atuais, distinguindo datas legadas das atribuídas pelo escritor atual. Minutos e quantidade atual [nao medido]. `app/docs/BACKLOG.md:1258`.
+- (3–6) JA FAZ para perguntas corretamente datadas. Saldo legado sem prova atual. Alterar a identidade do turno cruzaria O280 pelo juiz `app/ponto/turnos.py`, chamado em `passivo_validado.py:113`. Teto zero. PAR-PELO-TURNO-V2 mantém sua regra de jornada, e os saldos congelados da DIA aguardam palavra própria. `app/docs/CORTES.md:999,3698,3747`.
+
+### 2. O85 — BURACO DE VÍNCULO
+
+- (0–1) Cura das trabalhadas já instalada. O fechamento identifica dias descobertos, apura os pares em passagem própria e acrescenta os minutos às trabalhadas, com trilha. Exige algum vínculo na competência. `app/ponto/services/fechamento.py:1022,1046,1091,1265`.
+- **Saldo:** o código deixa o adicional noturno órfão sem pagamento deliberadamente. As noturnas prometidas na linha original não recebem a mesma soma das trabalhadas. `app/ponto/services/fechamento.py:1036,1234,1265`.
+- (2) Em 27/09, cinco colaboradores, 159,25 h faltantes, um deles no TXT. Minutos exclusivamente noturnos e resultado atual [nao medido]. Sonda mínima pela apuração real dos dias descobertos. `app/docs/BACKLOG.md:1598`.
+- **Lista da Folha e retenção:** `cadastro_zero` exige trabalhadas zeradas, pelo menos duas batidas e nenhum previsto na competência inteira. O buraco parcial recuperado não acende necessariamente essa retenção. Dias sem célula e vínculo são pulados pela retenção por célula. `app/folha/export.py:1107,1165,1525`.
+- **Cadastro x Realidade e DP:** existe a C14. O cron das 08h30 chama `lavrar_previsto_cego`, que mede batidas sem vínculo, lavra o resultado e encaminha pauta de Cadastro ao DP. A tela oferece **Conferir vínculo**. `app/config/crons.py:580`, `app/escala/services/previsto_cego.py:127`, `app/escala/management/commands/lavrar_previsto_cego.py:75`, `app/escala/services/cadastro_realidade.py:798,824`.
+- (3–6) JA FAZ para trabalhadas e LISTA AO DP para cadastro e rubrica pendente. Cruzaria O280 em `app/ponto/services/fechamento.py`, a data da lista em `app/folha/retrato_folha.py:258` se alterasse essa lista. Corrigir vínculo ou gravado exportado exige `!`. Teto zero. `app/docs/LEIS.md:67`, `CLAUDE.md:193`.
+
+### 3. CARIMBO-SEM-VIGENCIA
+
+- (0–1) Parcialmente absorvida. Perder ou recuperar cobertura altera o veto, que entra na impressão do cartório e provoca rejulgamento. `app/ponto/services/furos_vetados.py:21`, `app/ponto/services/cartorio.py:520,1573,1657`.
+- (2–3) Edições de vigência após carimbo [nao medido]. Restam casos possíveis de troca entre vínculos sadios com DNA congelado e do ramo sem adesão. Sondar mudança de resposta do juiz versus impressão. Existe porta de regeneração de células. `app/ponto/tests/test_d3_impressao_cobre_insumos.py:187`, `app/ponto/services/cartorio.py:1497`, `CLAUDE.md:130`.
+- (4–6) JA FAZ para perda ou recuperação de cobertura. Fechar o saldo independente sem dano provado. Alteração do cartório cruzaria a área do motor novo e os contratos da Pirâmide. Teto zero. Corte de 30/10 autoriza o veto por falta de vínculo. `app/docs/CORTES.md:861`.
+
+### 4. MOTOR-PAGA-DIA-DE-TURNO-ABERTO-COMO-DIA-CHEIO
+
+- (0–1) A BO-B já tratou essa classe. O motor soma pares fechados. O teste exige zero para entrada solta e 357 minutos para turno aberto com um par fechado. `app/docs/BACKLOG.md:1721`, `app/ponto/motor_calculo_v2.py:2951`, `app/ponto/tests/test_bob_dia_pago_se_contradiz.py:131,146`.
+- (2) Em 20/10, um colaborador, um dia, +9,85 h trabalhadas e 0,84 h noturnas. Resultado atual daquele caso [nao verificado]. Sonda mínima reproduz o dia pela função real. `app/docs/BACKLOG.md:3423`.
+- (3–6) JA FAZ pela regra atual. Caso residual cabe na bateria O280. Teto zero independente. Alteração do v2 ou gravado exportado exige `!`. O corte do motor novo determina que desconto do turno duvidoso depende de decisão do DP. `CLAUDE.md:193`, `app/docs/CORTES.md:4989`.
+
+### 5. LAVRA-DAS-04H-NAO-ALCANCA-TODO-COLAB-DA-COMPETENCIA-ABERTA
+
+- (0–1) Premissa antiga superada. O comando de recálculo não tem cron próprio. Mudanças de batida ou célula agendam recálculo por evento. O indicador atual de frescor é `derivado_em`. `app/config/crons.py:1266`, `app/ponto/services/fechamento.py:2323`, `app/ponto/models.py:462`.
+- (2) Em 20/10, 171 linhas divididas em 25/54/92 por data. No outro lote, 37/47 regravadas após o corte, 21 por cron/outro ato. Sonda atual pela projeção vencida e conta real, estratificada por causa. `app/docs/BACKLOG.md:3424`, `app/ponto/services/fechamento.py:2200`.
+- (3–6) FECHAR. O corte FOLHA-ESTRATIFICA-1712-1845 encerrou a FOLHA-ONLINE em 17/12 e proibiu reabri-la com outro nome. As causas seguem às donas. Os saldos congelados aguardam corte próprio. Arquivo comum com O280: `app/ponto/services/fechamento.py`. Teto zero. `app/docs/CORTES.md:1042,3698`.
+
+### 6. EMIS-FALSE-ATA-TRABALHO
+
+- (0–1) A contradição literal ainda pode existir. A cobrança já usa o juiz que considera `trabalha=False` suficiente para reconhecer dia sem trabalho. `app/escala/services/leitor_celula.py:532`, `app/chamados/juizes.py:529`, `app/ponto/supra_juiz.py:571`.
+- (2–3) Em 31/10, 56/51/9 células nas competências 09/10/11. Pessoas, minutos e dano [nao medido]. Sondar conflitos com cobrança viva e divergência nos leitores reais. `app/docs/BACKLOG.md:1137`.
+- (4–6) FECHAR independente. Alteração do juiz cruza a Pirâmide pelo contrato C18, registrado em `app/core/juizes.py:314`. O corte de 31/10 já determina a precedência usada pela cobrança. Teto zero. `app/docs/CORTES.md:864`.
+
+### 7. O24 — FECHAMENTO-UI-PORTAS
+
+O39 supera expressamente O24. A Folha nova absorveu as portas de uso corrente. O corte de 29/12 mantém a tela antiga pelo endereço e aposenta o acesso normal ao recálculo. O portão CARTÃO=ESPELHO foi cumprido. `app/docs/BACKLOG.md:1519`, `app/docs/CORTES.md:702,3809`.
+
+1. **Filtro:** JA FAZ na Folha nova, pelo filtro universal e situação em colunas. `app/templates/folha/gestao.html:28`, `app/folha/views_retrato.py:266`, `app/folha/views_gestao.py:305`.
+2. **Reabrir:** botão individual existe. A view registra `reabrir_fech_colab`, porém carece de motivo obrigatório e antes/depois. O saldo pertence à O39 e foi mantido apenas registrado em 27/12. `app/templates/folha/_gestao_pessoa.html:57`, `app/ponto/views.py:1483,1502`, `app/docs/CORTES.md:3081`.
+3. **Recalcular:** existe por empresa na tela antiga, com chamada única ao serviço. O comando também existe. Zero cliques entre 19 e 26/12. Botão novo aposentado pelo corte posterior. `app/templates/ponto/fechamento.html:100`, `app/ponto/views.py:1255`, `app/ponto/management/commands/recalcular_fechamento.py:216`, `app/docs/CORTES.md:3809`.
+4. **Aprovação:** data visível no detalhe atual. Autor e hover pedidos originalmente não demonstrados. Dano [nao medido]. `app/templates/folha/_gestao_pessoa.html:27`, `app/docs/CORTES.md:3086`.
+
+(2–5) Censo de uso dos demais itens [nao medido]. O col905 é caso de RED, não medida de produção. O saldo de reabertura cruza `app/ponto/services/fechamento.py` com O280. A parte Haiku cruzaria `app/core/intake.py` e `app/core/views_ia.py`. Teto proposto para o saldo da O39, se autorizado, uma volta. `app/docs/BACKLOG.md:1504`, `app/ponto/services/fechamento.py:1695`, `app/core/intake.py:31`, `app/core/views_ia.py:706`.
+
+(6) **ESPERA PALAVRA**, sem data de liberação, para o saldo de reabertura. Ronald autoriza retomar a O39 somente para exigir motivo e trilha antes/depois? `app/docs/CORTES.md:3081,3092`.
+
+### 8. NOME-EM-COMENTARIO-DE-CODIGO
+
+- (0–3) Um sítio medido em 18/10. Localização atual [nao verificado]. A referência antiga permanece no BACKLOG. O296 já recebeu saída simples em 11/12. Cabe recensear comentários e docstrings pelo juiz existente, sem publicar os achados. `app/docs/BACKLOG.md:1833,1805`, `bin/nome_no_texto.py:69,197`.
+- (4–6) FECHAR como obra independente, encaminhando eventual sítio confirmado à saída simples da O296. Uma volta de limpeza pontual, se confirmado. Nenhuma alteração de juiz necessária. O sítio protegido do v2 exige `!`. História preservada. `app/docs/BACKLOG.md:1805,1833`, `CLAUDE.md:193`.
+
+### 9. PASSADO-SEM-TURNO-SEM-PAUTA-NAO-CONTADO
+
+- (0–1) Lacuna ainda existe no vigia. A emissão já encaminha pauta de Cadastro, mas o caminho de conferência pode calar sem pauta. O contador soma pautas vivas. `app/chamados/services/fabrica_da_celula.py:203,236,374,397`, `app/chamados/management/commands/disparar_perguntas_competencia.py:181`.
+- (2–3) [nao medido]. Sondar dias passados ativos, excluindo sem adesão e sem trabalho, com turno previsto ausente e sem pauta reconhecida pelo juiz. Se houver casos, lista ao DP. `app/chamados/services/fabrica_da_celula.py:185,351`.
+- (4–6) FECHAR independente por falta de caso medido. Cruzamento eventual com Pirâmide em `app/chamados/tests/test_juiz_pauta_cadastro_sem_turno.py`. O juiz já está autorizado pelo corte de 09/11. Teto zero. `app/docs/CORTES.md:869`.
+
+### Fecho
+
+| BACKLOG | Item | Saída | Motivo | Arquivo:linha |
+|---|---|---|---|---|
+| 1258 | Par da meia-noite | JA FAZ | Agrupa perguntas corretamente datadas pelo turno | `app/chamados/services/passivo_validado.py:572` |
+| 1598 | Trabalhadas órfãs | JA FAZ | Soma recuperada na origem | `app/ponto/services/fechamento.py:1265` |
+| 1598 | Cadastro e noturnas | LISTA AO DP | C14 já denuncia vínculo ausente | `app/escala/services/cadastro_realidade.py:798` |
+| 1729 | Carimbo e vigência | JA FAZ | Mudança de cobertura altera a impressão | `app/ponto/services/cartorio.py:520` |
+| 3423 | Turno aberto | JA FAZ | Motor soma pares fechados | `app/ponto/tests/test_bob_dia_pago_se_contradiz.py:131` |
+| 3424 | Lavra defasada | FECHAR | Cobertura mudou e FOLHA-ONLINE encerrou | `app/docs/CORTES.md:1042` |
+| 1137 | EMIS | FECHAR | Juiz protege cobrança, dano residual não medido | `app/chamados/juizes.py:529` |
+| 1504 | O24.1 filtro | JA FAZ | Filtro universal disponível | `app/templates/folha/gestao.html:28` |
+| 1504 | O24.2 reabrir | ESPERA PALAVRA | Auditoria obrigatória registrada na O39 | `app/docs/CORTES.md:3081` |
+| 1504 | O24.3 recalcular | FECHAR | Porta antiga existente e aposentada | `app/docs/CORTES.md:3809` |
+| 1504 | O24.4 aprovação | FECHAR | Data disponível, saldo sem dano medido | `app/templates/folha/_gestao_pessoa.html:27` |
+| 1833 | Comentário | FECHAR | Recensear pela saída simples da O296 | `app/docs/BACKLOG.md:1805` |
+| 2817 | Dia sem pauta | FECHAR | Lacuna sem população afetada medida | `app/chamados/services/fabrica_da_celula.py:236` |
+
+**Nenhuma obra independente abre neste lote.** Os saldos cabem em portas existentes, saída simples, obras donas ou espera de palavra. `CLAUDE.md:259-283`.
 
 ## 01/01 07:16 · sessao c4749b899fc8 · - · - · origem=Ronald (tmux)
 
@@ -577,39 +668,4 @@ Alterar permissões, motor, escala, vínculo, migration, competência exportada 
 **TETO**
 Uma volta, exclusivamente sanitização e sua prova. `CLAUDE.md:275-276`.
 
-## 01/01 06:27 · sessao 2a1866404b07 · - · - · origem=Ronald (tmux)
-
-**UNIFORMES-P2-FILA (3594)**. P2 no ar às 04:59 de 31/12 e acerto às 20:19, `app/docs/BACKLOG.md:3140`. Saldos excluídos do acerto pelo corte `app/docs/CORTES.md:4791`.
-
-| Item | Saída | Motivo e prova |
-|---|---|---|
-| Ícone para afastado | FECHAR | Ícone incondicional, porta exige ativo. `app/api/painel_do_app.py:55`, `app/colaboradores/services/uniformes.py:47`. |
-| Foto com localização | FECHAR | Redução falha e original sobe. `[nao medido]`, contar fotos com GPS. `app/templates/colaboradores/uniformes/meus.html:92`, `app/colaboradores/services/uniformes.py:118`. |
-| Desfazer mídia | JA FAZ | Bloqueio geral vigente, preservar no eventual desfazer. `app/core/media_protegida.py:11`. |
-| Confirmação no recusado | FECHAR | Texto genérico, contar pedidos recusados sem confirmação. `app/templates/colaboradores/uniformes/_gaveta.html:6`. |
-| Teste migration 0067 | FECHAR | Prova específica da migration existente. `app/colaboradores/tests/test_uniformes_pessoa.py:274`. |
-| Nome CPF | LISTA AO DP | Preencher nome de contas autoras com usuário CPF. `[nao medido]`. `app/colaboradores/services/uniformes.py:225`, `app/colaboradores/services/estrutura.py:428`. |
-| Sombra no desfazer | JA FAZ | Foto mascarada e motivo isento. `bin/sombra_regras_pessoais.py:81`, `bin/sombra_regras_pessoais.py:245`. |
-| Zebra e destaque | FECHAR | Abertos usam outra classe. `app/templates/colaboradores/uniformes/lista.html:18`, `app/static/css/hasner-ponto.css:479`. |
-| Filtros após Separar | FECHAR | Redirecionamento leva casca, perde filtro. `app/colaboradores/views_uniformes.py:127`. |
-| Envelope repetido | FECHAR | URL e formulário carregam contexto. `app/templates/core/_filtro_ativos.html:17`, `app/templates/colaboradores/uniformes/lista.html:11`. |
-| Painel reabre | FECHAR | Estado persistente explícito. `app/templates/colaboradores/partials/botao_painel_situacional.html:40`. |
-| Limite dos testes | FECHAR | Limite explícito do corte. `app/docs/CORTES.md:4787`. |
-| Prova dos 60 pedidos | FECHAR | Verde em 31/12 pelo anexo, abertos sem paginação. `app/colaboradores/views_uniformes.py:101`. |
-| Prova next=/ | FECHAR | Verde pelo anexo. Adaptador legado existe. `app/core/respostas.py:38`. |
-
-Separar não tem dano medido, embora a prova atual fixe o retorno às três linhas (`app/colaboradores/tests/test_smoke_uniformes_pessoa.py:40`). Os demais visuais, envelope, painel, ícone e confirmação têm `[nao medido]`, sondar os respectivos fluxos e contar ocorrências. Nenhuma obra individual abre, teto zero. Eventual zebra cruza PILULA em `app/static/css/hasner-ponto.css`. Eventual alteração do juiz de conteúdo cruzaria `app/ponto/services/ausencia.py:893`, podendo evitar-se com cura local. Migration exige !. Regra temporária de testes vale até 03/01 às 21h, fila sem mudar árvore, `app/docs/CORTES.md:4929-4942`.
-
-**GESTAO-DE-CAMPO-FILA (3613)**. F4 fechada às 12:05 de 31/12, zero 5xx, `app/docs/BACKLOG.md:3111`. Anexo de 31/12 12:43 mede uma pessoa em 30 dias, 57 cliques seguidos em até três segundos, 35 dos 36 postos ainda com o dono. Nenhum achado individual medido.
-
-| Item | Saída | Motivo e prova |
-|---|---|---|
-| Férias início=fim | JA FAZ | Regra inclusiva única. `app/ferias/services.py:49`, leitores `app/core/views_supervisao_campo.py:77`, `:221`, `app/colaboradores/services/contas_setores.py:445`. |
-| Destaque sem supervisor escolhido | JA FAZ | Soltar diretamente sobre linha elegível é permitido. `app/templates/core/partials/_supervisores_script.html:509`, `app/docs/CORTES.md:3987`. |
-| Busca posto extra | FECHAR | Busca combina posto, dono e praça. `app/core/views_supervisao_campo.py:38`, `app/templates/core/partials/_supervisores_script.html:27`. |
-| Clique contado novo | FECHAR | Guarda detail>1 e deduplicação da fila. `app/templates/core/partials/_supervisores_script.html:458`, `:342`. |
-| Enter segurado | FECHAR | Guarda repeat vigente. Teclado físico após recusa `[nao verificado]`. `app/templates/core/partials/_supervisores_script.html:757`. |
-
-Sondas mínimas são conferir termos reais e postos retornados, arrasto sem seleção, cliques durante troca do DOM e Enter físico após recusa contando atos gravados. Fila expressamente não vira obra (`app/docs/BACKLOG.md:3613`). Teto zero. O corte da F3 leva saldo à fila (`app/docs/CORTES.md:3998-4004`). Não há arquivo comum com `app/core/atos_de_gestao.py` demonstrado nesses itens.
-
-_2806 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2807 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
