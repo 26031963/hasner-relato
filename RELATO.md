@@ -20253,6 +20253,10 @@ RESPONDIDA por E4C-F5-DESENHO-A-E-MATRIZ-1911-1620 (16:20): candidata A, constru
 ESPERANDO: Codex construtor c7 FIO-DUP (aval FIODUP-B3-0312-1340: filtro de models.py:740 volta, BUG 31 le os juizes declarados, rotulos e RED na base c4b20682b) | pid=3605566 | arquivo=logs/FIO-DUP/c7/r.rc
 ## ALARMES DA ESTEIRA
 
+**31/12 23:16:29 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:6fa9a77ebf (1777 car., na trilha privada)
+
+**31/12 23:12:10 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:f8f2bcebed (273 car., na trilha privada)
+
 **31/12 23:09:15 disjuntor (NEGOU ESPERA)** -- agente principal -- Bash -- alvo sha1:bd1e2bf4ac (964 car., na trilha privada)
 
 **31/12 23:09:03 disjuntor (NEGOU POLLING)** -- agente principal -- Bash -- alvo sha1:c02591cbf6 (529 car., na trilha privada)
@@ -32421,3 +32425,7 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 22:32 colhido CENTRAL-DE-ACAO-LISTA-F5 c70/volta_sete/r.rc (22:32 rc=0): suíte inteira verde na árvore de cima do comboio c70 (8019f04925), Ran 23787 tests; falta a bateria dos 149 selos, na VM desde 22:18, e ele pousa sozinho
 - 22:36 colhido O280 r_f8e/r.rc (22:35 rc=0): fatia 8, volta 2: os quatro grupos do código certo verdes e os 24 defeitos pegos, cada um pelo teste esperado (17 de antes e sete da volta); a leitura do Codex está armada e entra quando a bateria do c70 soltar a VM
 - 22:41 DESPACHO O280: suíte inteira da fatia 8 sobre o topo do c70 (c71/volta_um) -> pista 3, adiantada enquanto a leitura espera a VM
+- 23:12 colhido CENTRAL-DE-ACAO-LISTA-F5 c71/volta_um/r.rc (23:11 rc=1): suíte inteira adiantada da fatia 8 do motor novo, 23.800 testes, uma falha só: test_quando_a_releitura_ou_a_gravacao_falha_a_tela_diz_qual (Gestão de campo, 1366), por foco na tela. A mesma suíte sem a fatia deu verde às 22:32. O teste roda agora quatro vezes com a fatia e quatro sem ela, na pista (SMOKE-SUPERVISAO-CAMPO-FOCO/r_com e r_sem)
+- 23:14 colhido O280 verif_f8e/r.rc (23:11 rc=0): a leitura do Codex segurou a fatia 8 de novo, seis pontos contra quatro, no mesmo arquivo (he_diaria.py:131). LACO pela regra: nenhum construtor novo até o Codex decidir pela lei; alcance dos seis medido em produção, só leitura (alcance_f8e), e decisão em laco_f8. Resta uma volta das três; 245 de 255 e 216 de 218
+- 23:14 superado O280 dinheiro_sombra/f8/r.rc (23:12 rc=2): a prova do dinheiro não rodou porque a leitura da 8 não veio verde; roda de novo no commit da volta 3
+- 23:14 DESPACHO O280: alcance dos seis pontos -> sonda de leitura (eu, script; a função é a do motor) | decisão do laço da fatia 8 -> Codex

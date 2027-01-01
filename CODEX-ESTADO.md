@@ -1,7 +1,58 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **31/12/2026 21:58** · publicado em **31/12/2026 22:02** (UTC-3)
+> Ultima resposta processada: **31/12/2026 23:11** · publicado em **31/12/2026 23:16** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 31/12 23:11 · sessao a29a12356522 · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 6 | fila 7 | proximo: corrigir e provar na volta 3 | onde: app/ponto/calculador/he_diaria.py:131
+
+**1. Pendência — bloqueio 1.**
+
+- Os quatro casos fecham. Pendência + decidida = autorizada: 20+10=30, 30+5=35, 28+20=48 e 25+6=31. As pontas e a base são fisicamente distintas. `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:56`, `app/ponto/calculador/pausa_janela.py:119–126`.
+- Saída 17:20, pausa de 30: trabalho 530, indenização/devolução 30, pendência 20. Correto. `app/ponto/calculador/he_diaria.py:128–131`, `app/ponto/calculador/intrajornada.py:84–85`.
+- **Bloqueio:** 07:40/12:00/13:10/17:00, previsto 480. Base 470, fora 20, pendência 20. Autorizado, trabalha 490 e recebe 10. Viola a conservação exigida por V-1. `app/ponto/calculador/he_diaria.py:117–131`.
+- Declarada de 20 na saída, trabalhada só 10: não duplica fisicamente. O mesmo defeito de conservação persiste com atraso compensando parte da ponta. `app/ponto/calculador/he_diaria.py:121–136`.
+- B09 correto: 540×8/7−480=137,142857 legais, classes 120/17,142857 e extensões noturnas físicas 105/15. `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:63–69`.
+
+**2. Saída do almoço — bloqueio 2.**
+
+- Os casos de 45 minutos de pausa fecham com antecipada 285. Só 08:00/12:00 permanece em dúvida. `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:110–119`.
+- Café de 10 minutos dentro do bloco fica abaixo do piso de 15, corretamente sem resolver a saída do almoço. Entre dois blocos da mesma jornada, porém, qualquer vão positivo recebe `fonte='batida'`. Assim, 08:00–10:00|10:10–12:00 pode produzir desconto de 250 sem decisão. F5-S exige dúvida. `app/ponto/turnos.py:541–563`, `app/ponto/calculador/pausa_janela.py:82–107`, `app/ponto/calculador/pontualidade.py:109,156`.
+- O caminho de blocos separados existe na rotina do partido. Ocorrência efetiva na frota [nao verificado]. `app/ponto/calculador/dia_e_pares.py:34`, `app/ponto/turnos.py:1387`.
+
+**3. Abono — bloqueio 3.**
+
+- A guarda do dia misto agora zera o desconto integral e conserva teto e tolerância indeterminados. Crédito parcial sozinho segue sem resolver a classificação. `app/ponto/calculador/pontualidade.py:123–126`.
+- **Regressão restante:** dia integralmente abonado, com duas pausas julgadas e somente uma cadastrada, pode receber desconto indeterminado quando `_pontas` devolve `None`. A BASE aplicava o abono antes dessa guarda. `app/escala/utils.py:559–560`, `app/ponto/calculador/pontualidade.py:137–141,160–164`.
+
+**4. Feriado — bloqueio 4.**
+
+- Nos quatro casos escritos, a recusa nas duas jornadas zera corretamente a HE. Uma recusa e silêncio deixam dúvida. Trabalho 1140 e noturno 300 permanecem calculáveis. `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:140–148`, `app/ponto/calculador/noturno.py:95–104`.
+- Se também houver volta da pausa indeterminada, a saída antecipada da função precede a guarda da recusa integral. HE recusada volta a `None`. Consulta falha mantém a dúvida, mas a guarda mista omite a causa específica da falha. `app/ponto/calculador/noturno.py:78–104`.
+
+**5. Noturno — bloqueio 5.**
+
+- 294 = 240+54, e 294×8/7=336. Na segunda variante, a volta incerta altera dez minutos noturnos. Gabaritos corretos. `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:149–153`.
+- A prorrogação também depende da volta. Pausa 00:00–05:00 dá 120 noturnos num turno 22–07. Volta valorada às 04:55 dá 245. A ampliação da janela contempla esse efeito. `app/ponto/calculador/noturno.py:23,87`.
+- **Duas pausas:** retornos cadastrados 20:50 e 06:10, batidos 21:00 e 06:00, sem prorrogação. Os 420 minutos de 22–05 são certos. A faixa única de 20:50 a 06:10 os apaga indevidamente. `app/ponto/calculador/noturno.py:84–89`.
+
+**6. Herança — bloqueio 6.** Turno aberto, relâmpago e cadastro indeterminado conservam as guardas. Entretanto, falha da consulta de HE tornou-se aviso na intrajornada. Em jornada 08:00–14:30 com base limitada a 240, devolve devido zero, embora a autorização desconhecida possa elevar o devido a 60. Na BASE havia causa de indeterminação. `app/ponto/calculador/intrajornada.py:10,25–38,69`. Igualdade das demais respostas [nao verificado].
+
+**7. Provas.** Placar fornecido verde nas quatro curas, 17+7 defeitos mordidos. Os testes apontados têm asserções efetivas e gabaritos literais. Nenhum vermelho prévio identificado entre os mordedores. RED na BASE e identificação dos 14 `expected failures` [nao verificado]. `x_7_placar.txt:1–28`, `app/ponto/tests/test_v3_he_diaria_dos_julgados.py:56–61`.
+
+**8. Teto e proibidos.** Contagem das adições do x_1 consolidado: produto 245/255, testes 216/218. Dentro do teto. Hash independente [nao verificado]. [nao verificado]
+- Pelo patch, v2 intocado, nenhuma troca de pagador, gravação de competência, abertura da fatia 11+, lei numerada nova, exceção pessoal, nome ou CPF. Porta nova restrita ao noturno e ao DIFF. Igualdade paga em produção [nao verificado]. `app/ponto/calculador/noturno.py:109`, `app/ponto/management/commands/diff_calculador.py:90–101`, `app/ponto/tests/test_s5b_porta_unica.py:66–98`.
+
+**Fila preservada da leitura anterior**
+
+- n03 original, primeira chamada da janela. `app/ponto/calculador/noturno.py:32`.
+- Variantes de folga incerta, intermitente e folga-feriado. `app/ponto/calculador/he_diaria.py:79–102`.
+- Cadastro do degrau e folga-feriado 12x36. `app/docs/BACKLOG.md:1056,3468`.
+- Compensação e HE semanal. `app/ponto/calculador/noturno.py:110–115`.
+- Abono sobre parte fechada de jornada aberta. `app/docs/BACKLOG.md:1787`.
+- Composição da competência e trabalho órfão. `app/ponto/services/fechamento.py:1022`.
+- F7-O, entrada 04:55 e alcance da prorrogação. `app/ponto/calculador/noturno.py:23`.
 
 ## 31/12 21:58 · sessao a997176fa51d · O280 · construtor · origem=Code
 
@@ -1690,45 +1741,4 @@ def medir_empresa(empresa):
 
 [truncado em 20000 de 29313 caracteres]
 
-## 31/12 20:07 · sessao ca828010734e · INTERVALO-PELO-ADMIN · verificador · origem=Code
-
-RESUMO: bloqueia 5 | fila 6 | proximo: devolver ao construtor | onde: app/ponto/services/intervalo_admin.py:168
-
-**Bloqueios**
-
-- **B1 — Trava cruzada.** Recusar geofence na Resolver prende Empresa e espera Posto. Alterar feriado do mesmo posto prende Posto e, havendo cobrança viva, a regeneração espera Empresa. Ciclo demonstrável mesmo sem intervalo confirmado. `app/chamados/services/fio.py:1025`, `app/chamados/services/acoes_chamado.py:64`, `app/colaboradores/services/feriado_do_posto.py:366`, `app/ponto/portas/celula.py:299`.
-- **B2 — Porta entre empresas.** A supervisão recebe `regularizar_batida` por padrão, mas sua visibilidade é recortada por empresa. O POST do intervalo consulta a batida diretamente pela PK, sem conferir esse alcance. Uma dupla válida de outra empresa da mesma base passa. `app/colaboradores/mixins.py:197`, `:348`, `:397`, `app/ponto/views.py:3532`.
-- **B3 — Competência aprovada.** A confirmação ignora a F6, que exige reabertura da competência aprovada. O cartório consulta a guarda sem `conferir_f6`, e o fechamento permite reescrever os valores conservando a aprovação. `app/ponto/janelas.py:87`, `app/ponto/services/cartorio.py:1110`, `app/ponto/services/fechamento.py:728`.
-- **B4 — Regressão na regularização externa.** Alterar uma ponta confirmada em competência paga lança `Recusa`. O lote captura somente `IntegrityError`, após ter gravado seu estado confirmado. A porta de resposta exige estado aguardando. A recusa escapa do tratamento normal do lote. `app/ponto/registro_batida.py:388`, `app/chamados/services/regularizacao_ext.py:166`, `:362`, `app/chamados/views_regularizacao.py:202`.
-- **B5 — Aceite financeiro incompleto.** O ensaio verifica geometria e duração bruta. O motor indeniza pela pausa dentro da base efetiva, que pode ser menor que o vão bruto. A confirmação aceita a conclusão da lavratura sem conferir o valor resultante. O teste de origem também não confronta as rubricas do mensal. `app/ponto/services/intervalo_admin.py:98`, `:108`, `:157`, `app/ponto/motor_calculo_v2.py:3248`, `app/ponto/tests/test_intervalo_admin.py:68`. Um contraexemplo financeiro executado permanece [nao verificado].
-
-**Demais verificações**
-
-- **Conta.** Outra rubrica pode mudar pela regra existente. Com 380 minutos previstos, 440 trabalhados e 60 indenizados, retirar a indenização reduz o limite de HE de 440 para 380. A diferença passa a HE. `app/ponto/motor_calculo_v2.py:2126`, `:3894`.
-- **Dois serviços.** A união é admitida quando existe uma única dupla elegível. A confirmação humana decide o fato. Não há comparação dos postos ou vínculos das duas jornadas no ensaio. `app/ponto/services/intervalo_admin.py:83`, `:108`.
-- **Porta.** Exige usuário ativo com permissão e motivo de dez letras. Dupla de colaboradores diferentes é recusada. Dia diferente precisa satisfazer o julgamento ou corresponder à confirmação vigente. `app/colaboradores/mixins.py:348`, `app/ponto/services/intervalo_admin.py:168`, `app/ponto/services/par_relampago_na_lista.py:189`.
-- **Entrega.** TXT vigente e pagamento externo bloqueiam confirmação e desfazer. Na passada, preservam ambas as marcas e geram Pauta DP com trilha, conforme o encaminhamento autorizado. `app/folha/services/competencia_paga.py:30`, `app/ponto/services/intervalo_admin.py:173`, `:214`.
-- **Travas.** Confirmação e passada seguem Empresa → Colaborador → Batidas por PK. Anotar, apagar e flip automático condicionam a trava da empresa à marca lida inicialmente. Se a confirmação vencer a corrida, a releitura recusa a alteração sem trava, evitando sobrescrita silenciosa. `app/ponto/services/par_relampago_na_lista.py:176`, `app/ponto/registro_batida.py:388`, `:413`, `:506`, `app/ponto/services/flip_batida.py:29`.
-- **Antecipações.** `acoes_chamado`, `fio` e `regularizacao_ext` passam a adquirir Empresa mesmo para batidas comuns. A primeira evita aquisição repetida. A segunda introduz B1. A terceira serializa todo lote. `app/chamados/services/acoes_chamado.py:389`, `app/chamados/services/fio.py:1025`, `app/chamados/services/regularizacao_ext.py:106`.
-- **Batida nova.** O registrador não consulta a confirmação. A passada está ligada ao cron de um minuto. Queda, trilha e nascimento do chamado compartilham transação. Falha individual é capturada e a confirmação permanece vigente para nova tentativa. `app/ponto/registro_batida.py:175`, `app/config/crons.py:454`, `app/ponto/services/intervalo_admin.py:199`, `:239`.
-- **Alterações posteriores.** Tipo, hora, retratação, restauração e exclusão passam pelas portas examinadas. A derrubada atualiza ambas as marcas. O escritor de Trabalhou conserva suas marcas próprias, conforme teste explícito. `app/ponto/registro_batida.py:353`, `:436`, `:464`, `:476`, `:513`, `app/ponto/services/veredito_celula.py:619`, `app/ponto/tests/test_intervalo_admin.py:163`.
-- **Tela.** Oferta na saída, com retorno e duração. Após confirmar, aparece Desfazer na mesma marcação. `app/ponto/services/intervalo_admin.py:142`, `app/templates/colaboradores/partials/_calendario_grade.html:142`.
-
-**Provas e teto**
-
-- Placar fornecido registra suítes verdes e os doze mutantes mortos após substituição do m7 pelo m7b. Execuções independentes e RED anterior à construção [nao verificado].
-- Dublês acrescentam `is_intervalo=False`. O selo dos botões fortalece a verificação de localização dentro do painel. `app/ponto/tests/test_feriado_um_juiz.py:171`, `app/ponto/tests/test_resolver_f1a.py:217`, `app/core/tests/test_selo_espelho_sinais.py:118`.
-- **Produto** — 2+3+3+3+16+69+5+243+1+17+6 = **368/370**, recontado pelas adições do anexo x_1.
-- **Testes** — 1+35+3+2+178+69+1+1 = **290/290**, recontado pelas adições do anexo x_1. Comparação independente com a base Git [nao verificado]. [nao verificado]
-- **Proibido do corte** — construção autorizada pelo aval posterior. Cópia de dados pessoais para fora da máquina [nao verificado]. Motor e juiz do turno consumidos pela peça existente. Proteção das competências entregues exige completar B3 e a verificação das competências atingidas. `app/ponto/services/intervalo_admin.py:71`, `:93`, `:173`.
-
-**Fila**
-
-- F1 — Origem reproduz 440 minutos, pausa 1→0 e turnos 2→1, inclusive reversão. A montagem usa 13:20/14:20, enquanto o dado original informa 13:19/14:19. `app/ponto/tests/test_intervalo_admin.py:38`, `:68`.
-- F2 — Testar feriado, escala sem pausa cadastrada, todas as rubricas do vizinho e cruzamento do corte da competência. `app/ponto/tests/test_intervalo_admin.py:149`, `:167`.
-- F3 — Testar conflito pela porta real do celular. A montagem denominada `app` usa `autoridade_humana=True`. `app/ponto/tests/test_intervalo_admin_eventos.py:20`, `app/ponto/tests/test_intervalo_admin.py:40`.
-- F4 — Testar falha numa pessoa seguida de sucesso em outra e cardinalidade dos chamados após repetição. `app/ponto/tests/test_intervalo_admin_eventos.py:29`, `:54`.
-- F5 — Custo adicional de até duas consultas sobre a montagem que já contém a nova carga de trilhas. Comparação com o calendário anterior [nao verificado]. `app/colaboradores/tests/test_intervalo_admin_calendario.py:16`.
-- F6 — O impedimento conserva o último motivo encontrado entre as duplas rejeitadas, podendo ocultar o encaminhamento DP de uma dupla acima de 120 minutos. `app/ponto/services/intervalo_admin.py:95`.
-
-_2704 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2705 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
