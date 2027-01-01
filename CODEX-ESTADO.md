@@ -1,7 +1,147 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 16:19** · publicado em **01/01/2027 16:19** (UTC-3)
+> Ultima resposta processada: **01/01/2027 16:20** · publicado em **01/01/2027 16:21** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 16:20 · sessao dec494a1371d · PILULA-UMA-MEDIDA · leitura · origem=Code
+
+RESUMO: pronto | perguntas 0 | proximo: RED da peça 2 | onde: app/templates/core/config/hub.html:5
+
+O aval foi conferido pelo anexo fornecido. O arquivo `x_1_aval.txt` não está materializado na cópia. Testes executados e estado de produção [nao verificado]. [nao verificado]
+
+### a) O modelo da capa
+
+- Título: `<h1>Configurações</h1>`, sem estilo próprio. Letra 18px, peso 600, cor `--hp-text`. `app/static/css/hasner-ponto.css:298`.
+- Moldura: `.hx-card`. Título de quadro: `<h2 class="hx-card-title">`, seguindo a ficha do colaborador. `app/static/css/hasner-ponto.css:433-440`, `app/templates/colaboradores/detalhe.html:35-36`.
+- Ícones: `icon-building`, `icon-calendar`, `icon-clipboard`, `icon-settings`, respectivamente. SVG com `use`, `title` e `currentColor`. `app/templates/includes/icons.html:35,65,77,90`; `app/docs/LEIS-UI.md:121-135`.
+- Itens: manter `hx-btn justify-start`, letra 12,5px, peso 600, família herdada, padding 6px 14px. A altura resulta da mesma regra CSS. `app/static/css/hasner-ponto.css:352-369`.
+- Atenção: as duas cascas carregam `hasner-ponto.css`. O seletor `.hx-card-title` está em `hasner-ui.css:500`, enquanto o `h2` recebe a regra efetiva de 15px da casa. `app/templates/base.html:17`, `app/templates/base_app.html:17`, `app/static/css/hasner-ponto.css:299`.
+- Saem os estilos manuais do título, padding dos quatro cartões, caixa alta, espaçamento de letras, cores e emojis. Preservar a grade responsiva e a disposição vertical dos itens com CSS restrito à capa. `app/templates/core/config/hub.html:5-12,24-26,32-34,64-66`.
+
+### b) Direitos e itens — inclui o inventário pedido em g)
+
+Entrada `/configuracoes/` exige autenticação e `ver_configuracoes`, equivalente a `rbac_gerir_usuarios`. `app/core/urls.py:51`, `app/core/views_config.py:32-38`, `app/colaboradores/mixins.py:333`.
+
+Os três controles da capa são:
+
+- **Contas e setores:** `tem_acao(user)` sem argumentos, verdadeiro para superusuário ativo. `app/core/views_config.py:37`, `app/colaboradores/mixins.py:348-367`.
+- **Auditoria:** `perfil == 'admin_ti' or request.user.is_superuser`. A view e os processadores de contexto não fornecem `perfil`. Na porta atual, somente o superusuário vê o item. `app/templates/core/config/hub.html:17-19`, `app/core/views_config.py:37-38`, `app/config/settings/base.py:78-86`, `app/templates/base.html:196-207`.
+- **Rubricas:** `tem_acao(user, 'editar_folha')`, direito nativo `rbac_editar_folha`. `app/core/views_config.py:38`, `app/colaboradores/mixins.py:348-367`.
+
+Colaborador, supervisor, DP/RH, gestor regional e TI sem superusuário seguem a mesma regra por permissão. Sem `gerir_usuarios`, voltam ao dashboard. Com ela, veem 18 itens, ou 19 com `editar_folha`. Superusuário ativo vê 21. A semeadura de DP e TI concede ambos os direitos, a de supervisão não. Permissões reais de produção [nao verificado]. `app/colaboradores/mixins.py:348-367,394-439`; `app/templates/core/config/hub.html:13-70`.
+
+**Inventário na ordem atual.** Nenhum destino consta na lista formal de telas aprovadas (`app/docs/LEIS-UI.md:216-222`). A situação visual abaixo é pela leitura do respectivo template.
+
+**Organização** (`app/templates/core/config/hub.html:13-19`)
+
+1. Usuários & Grupos — `/configuracoes/usuarios-ad/` — parcial, botões com letra manual. `app/core/urls.py:103`, `app/templates/core/config/usuarios_ad.html:7-8`.
+2. Contas e setores — `/configuracoes/contas-setores/` — condicional; parcial, título `hx-title`. Manter `?app=1` se recebido. `app/core/urls.py:52`, `app/templates/core/config/contas_setores.html:44`, `app/templates/core/config/hub.html:14`.
+3. Passe livre (isenção de jornada) — `/colaboradores/passe-livre/` — fora, título h4. `app/colaboradores/urls.py:20`, `app/templates/colaboradores/passe_livre.html:6,17-27`.
+4. Supervisão de campo — `/gestao-de-campo/?aba=supervisores` — parcial, título próprio. `app/core/urls.py:58`, `app/templates/core/painel_campo.html:9-11`.
+5. Auditoria do sistema — `/auditoria/` — condicional; título manual. `app/core/urls.py:43`, `app/templates/core/log_auditoria.html:9`.
+
+**Calendário** (`app/templates/core/config/hub.html:27`)
+
+6. Feriados — `/configuracoes/feriados/` — parcial, h1 e tabela da casa, medidas manuais. `app/core/urls.py:73`, `app/templates/core/config/feriados.html:7,27,32`.
+
+**Pessoal & Folha** (`app/templates/core/config/hub.html:35-59`)
+
+7. Sindicatos — `/configuracoes/sindicatos/` — parcial. `app/core/urls.py:78`, `app/templates/core/config/sindicatos.html:7-11`.
+8. Aplicação de convenção — `/configuracoes/aplicacoes-convencao/` — parcial. `app/core/urls.py:82`, `app/templates/core/config/aplicacoes.html:7-8,75`.
+9. Carga semanal — `/configuracoes/carga-semanal/` — somente se a rota resolver; parcial. `app/core/urls.py:85`, `app/templates/core/config/hub.html:47-50`, `app/templates/core/config/carga_semanal.html:7-12`.
+10. Tipos de Escala — `/escala/tipos/` — título próprio. `app/escala/urls.py:12`, `app/templates/escala/tipos_lista.html:10,15`.
+11. Tipos de Ausência — `/ponto/tipos-ausencia/` — título manual. `app/ponto/urls.py:87`, `app/templates/ponto/tipos_ausencia.html:23-29`.
+12. Motivos de Retratação — `/ponto/motivos-retratacao/` — título manual. `app/ponto/urls.py:93`, `app/templates/ponto/motivos_retratacao.html:11,17,32`.
+13. Plano de Folgas — `/escala/plano-folgas/` — título h4 manual. `app/escala/urls.py:8`, `app/templates/escala/plano_folgas.html:7,43,56`.
+14. Calendários de Folga — `/escala/folgas/` — título e botão manuais. `app/escala/urls.py:36`, `app/templates/escala/folga_calendarios_lista.html:7-9`.
+15. Benefícios — `/colaboradores/beneficios/` — título manual. `app/colaboradores/urls.py:78`, `app/templates/colaboradores/beneficios_lista.html:6-10`.
+16. Rubricas — `/folha/rubricas/` — condicional; quadro e botões próprios. `app/folha/urls.py:25`, `app/templates/folha/rubricas_quadro.html:8,31,35,64`.
+17. Configurar VA — `/colaboradores/configuracao-va/` — parcial, título manual. `app/colaboradores/urls.py:90`, `app/templates/colaboradores/configuracao_va.html:6,12`.
+
+**Sistema** (`app/templates/core/config/hub.html:67-70`)
+
+18. Parâmetros — `/configuracoes/parametros/` — parcial. `app/core/urls.py:91`, `app/templates/core/config/parametros.html:6,10,26`.
+19. Saúde do sistema — `/configuracoes/saude/` — cartões manuais. `app/core/urls.py:92`, `app/templates/core/config/saude.html:6,9-10,25`.
+20. QR Code App — `/qrcode-app/` — título com emoji. `app/core/urls.py:113`, `app/templates/core/qrcode_empresa.html:6`.
+21. Admin Django — `/admin/` — administração nativa. Modelo visual [nao verificado]. `app/config/urls.py:26`.
+
+### c) Manual
+
+- Apagar exclusivamente `app/templates/core/manual.html:57,306-310`. Preservar o `{% endwith %}` da linha 304.
+- Os capítulos 12, 13 e 14 conservam números e âncoras literais. `app/templates/core/manual.html:58-60,311,342,361`.
+- O script percorre os links existentes do índice e procura o ID correspondente. A retirada do par não exige mudar JavaScript. Não existe busca própria no Manual. `app/templates/core/manual.html:393-410`.
+- Nenhum link externo para `#s11` encontrado na cópia. O único consumidor adicional encontrado é o teste de rótulos. `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:160`.
+- A rota antiga de importação ainda responde HTTP 410. Sua retirada pertence à outra obra. O glossário AEJ permanece. `app/ponto/urls.py:10`, `app/ponto/views.py:61-75`, `app/templates/core/manual.html:365`.
+
+### d) Provas existentes
+
+- `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py:155-175` — trocar somente o delimitador final `s11` por `s12` na linha 160. Preservar estados, verbos e espera.
+- `app/core/tests/test_carga_semanal.py:354-371` — presença, endereço, classes do botão e ausência quando a rota não existe. Verde sem alteração se as classes forem mantidas.
+- `app/core/tests/test_supervisao_campo.py:406-426` — sequência dos links e destino da Supervisão; manter.
+- `app/core/tests/test_contas_setores_tela.py:127-151`, `app/core/tests/test_contas_setores_sombra.py:243-260` — direitos e localização da porta; manter.
+- Em **ponto**, `app/ponto/tests/test_perfil_apuracao_lapide.py:25-27` proíbe reintroduzir Perfis de Apuração. Em **folha**, `app/folha/tests/test_gestao_atalhos.py:60-70,125-166,192-227` confere Rubricas, menu e destinos de volta. Executar ambos sem editar.
+- Contratos globais: lápide multilinha (`app/holerite/tests/test_contract_lapide_nao_vaza.py:47-92`), palavras proibidas inclusive em comentários (`app/pautas/tests/test_contract_vocabulario.py:17-47`), compilação (`app/core/tests/test_todo_template_compila.py:34-60`).
+- A guarda de medida varre ambos os templates, mas cobre as classes de pílulas, não os botões destes itens. `app/core/tests/test_pilula_uma_medida.py:16-66`.
+
+### e) REDs para o construtor
+
+- Matriz real: anônimo, inativo, conta comum sem/com `gerir_usuarios`, sem/com `editar_folha`, staff, TI sem superusuário e superusuário. Cobrar a lista ordenada completa e os endereços, pelas regras de `app/core/views_config.py:32-38`.
+- Renderização isolada: combinar os três controles visuais, inclusive `perfil=admin_ti`, e conferir presença e ausência de cada item. Carga semanal com e sem resolução da rota. `app/templates/core/config/hub.html:14-19,47-50,58`.
+- Navegador: duas cascas × 1920×950, 1366×650 e 390px de largura × mouse/teclado. Conferir quatro quadros, h1, molduras, SVGs, igualdade de letra e altura dos itens, foco visível, ordem de Tab, destinos e rolagem até o último item.
+- Molde exato: classe `FichaNoModeloTest`, `app/colaboradores/tests/test_ficha_no_modelo.py:48-67`. A capa e o Manual têm pai literal `base.html`; usar a substituição de pai somente na prova, como faz a ficha na linha 56.
+- Para 390px, reutilizar a abordagem móvel de `ListaNoModeloTest`, `app/colaboradores/tests/test_lista_no_modelo.py:73-87`.
+- Manual: comprovar os pares índice/âncora 1–10 e 12–14, ausência do capítulo 11, destino dos cliques e marcação ativa do índice. `app/templates/core/manual.html:47-60,393-410`.
+
+### f) Teto e seis defeitos plantados
+
+Previsão de linhas novas ou substituídas, sujeita à conferência do diff [nao verificado].
+
+- `app/templates/core/config/hub.html`: 15; `app/static/css/hasner-ponto.css`: 4; `app/templates/core/manual.html`: 0, seis exclusões. **Produto: 19/40.**
+- Novo `app/core/tests/test_configuracoes_no_modelo.py`: 48, sendo 20 de direitos, 8 de Manual e 20 de navegador. `app/chamados/tests/test_rotulo_do_estado_nos_leitores.py`: 1. **Teste: 49/50.**
+
+Selos novos propostos e respectivos plantios [nao verificado].
+
+1. Restaurar h1 de 16px → `test_hub_modelo`.
+2. Restaurar emoji em um quadro → `test_hub_modelo`.
+3. Introduzir altura ou letra diferente em um item → `test_hub_modelo`.
+4. Exibir Contas e setores a uma conta comum → `test_hub_direitos`.
+5. Retirar `?app=1` do endereço → `test_hub_direitos`.
+6. Apagar somente o índice do capítulo 11, deixando seu corpo → `test_manual_sem_11`.
+
+### g) Frases do Manual para a fila
+
+- `manual.html:81` — Django 4.2. A dependência atual é 5.2.14. `app/requirements.txt:13`.
+- `manual.html:85-91` — RBAC de cinco níveis. Hoje competências acumulam-se por setor e permissões. `app/colaboradores/mixins.py:128-177,348-367`.
+- `manual.html:121,328` — posto sem GPS acusa todas as batidas e desabilitar geofence por posto móvel. O cálculo exige coordenadas e raio inválido recebe o padrão. `app/ponto/services/geofence.py:258-295`.
+- `manual.html:131-132` — Perfis de Apuração. As portas foram retiradas. `app/ponto/views.py:3176-3180`.
+- `manual.html:142` — selfie obrigatória. A batida PWA sem foto nasce e abre disputa. `app/api/tests/test_api_bater_pwa.py:64`, `app/api/views_core.py:805-815`.
+- `manual.html:152` — aba Espelho de Ponto na ficha. Hoje aparece Calendário de Ponto. `app/templates/colaboradores/detalhe.html:172-185`.
+- `manual.html:156-159` — aprovação sempre gera batida, tipos antigos e aprovação individual. Há aprovação sem gerar batida, outros tipos e ações em lote. `app/ponto/services/justificativa.py:423-450`, `app/templates/ponto/justificativa_form.html:41-56`, `app/ponto/urls.py:42-43`.
+- `manual.html:189-195` — códigos fixos das rubricas. O mapa admite configuração por empresa. `app/folha/export.py:1231-1238`.
+- `manual.html:202,268,279` — emergência sempre no topo. O resumo ordena por ação e antiguidade antes da urgência. `app/chamados/services/painel.py:515-518`.
+- `manual.html:210` — responder sempre retira da fila. É possível manter o status. `app/templates/chamados/detalhe_local.html:393-398`.
+- `manual.html:219,224` — batida retida por horário ou acesso bloqueado. Hoje nasce com sinalização para revisão. `app/ponto/services/triagem_batida.py:122-125,497-506`.
+- **Peça 1:** `manual.html:208,219,275-282` ensina emojis e promete marcas visualmente idênticas. O aval troca ícones e marcas do chamado. `app/templates/chamados/detalhe_local.html:47-66,225-248,378`.
+- **Peça 1:** `manual.html:220` ensina botão vermelho de regularização. Hoje o CSS resulta em azul; o aval muda o nome para Regularizar disputa. `app/templates/chamados/detalhe_local.html:306-307`, `app/static/css/hasner-ponto.css:379-394`.
+- **Peça 2:** `manual.html:57,306-309` ensina a importação descontinuada. `app/ponto/views.py:61-75`. A definição do glossário na linha 365 fica.
+
+### h) Perguntas de lei: 0
+
+A autorização de aparência satisfaz L13. O teto e o rito estão expressos no aval fornecido. `app/docs/LEIS-UI.md:216-227`, `CLAUDE.md:162-179,205-234,255-282`. Se o diff tocar pasta `ponto` ou `folha`, exige também leitura final Opus com APROVA-DIFF.
+
+## 01/01 16:20 · sessao 36c72654b137 · - · - · origem=Ronald (tmux)
+
+| BACKLOG | Saída | Motivo e prova |
+|---|---|---|
+| 1930 | JA FAZ | Abono integral zera pontualidade. `app/ponto/motor_calculo_v2.py:1259`, `app/ponto/turnos.py:2946`. |
+| 1932 i–ii | JA FAZ | Folga autorizada e dia bloqueado têm testes próprios. `app/ponto/tests/test_he100_dia_sem_previsto.py:270`, `:279`. |
+| 1932 restante | ESPERA PALAVRA | Universo de 79 pessoas sem defeito quantificado. `app/docs/BACKLOG.md:1932`, `app/docs/CORTES.md:3750`. |
+| 1935 | FECHAR | Teto efetivo de 30 segundos substitui declaração de 20. `app/config/crons_duracao.json:21`, `app/config/crons.py:169`. |
+| 1937 | FECHAR | Exceção ainda suprimida, porém 0/555 pessoas sem memo em 17/12. `app/docs/BACKLOG.md:1937`, `app/ponto/services/esmeril_espelho.py:195`. |
+| 1938 E1/E2 | JA FAZ | Batida e regeneração acionam reconciliação. `app/ponto/signals.py:253`, `app/ponto/portas/celula.py:653`. |
+| 1939 | FECHAR | 2/80 em 17/12, lavra semanal, abaixo do piso. `app/docs/BACKLOG.md:1939`, `app/config/crons.py:672`, `CLAUDE.md:265`. |
+
+Consultas, ressalvas sobre as medidas e referências complementares encaminhadas ao agente principal. Nenhuma construção independente abre nestes seis registros.
 
 ## 01/01 16:19 · sessao 4944945fd5e3 · - · - · origem=Ronald (tmux)
 
@@ -728,27 +868,4 @@ Todas as linhas investigadas têm correção registrada e caminho correspondente
 
 Consultas, campos confirmados, referências complementares e ressalvas encaminhados ao agente principal. Nenhuma construção indicada nestes itens, teto zero. `CLAUDE.md:259-283`.
 
-## 01/01 16:05 · sessao fe070d02471d · - · - · origem=Ronald (tmux)
-
-- **1875 — LISTA AO DP.** Regra não cadastrada, PDF e impacto ausentes. Consulta candidata por cargo, posto de lotação mínima 1 e células de trabalho. Não demonstra prontidão devida. `app/docs/LEIS.md:965`, `app/folha/models.py:17-67`, `app/escala/models.py:1978-1993`.
-- **1878 — JA FAZ.** Em 15/06/2026, entrada às 19h, às 06h do dia 16 o turno continua aberto. Teto antigo respondia encerrado=1, atual=0. A exceção por data civil sem vínculo está autorizada. `app/ponto/tests/test_c1_dias_encerrados.py:48-51`, `app/ponto/tests/test_juiz_dia_encerrado.py:33`, `app/config/crons.py:2163-2167`.
-- **1879 — FECHAR.** Lápide corrigida, juiz registrado. `app/core/placar_estrutural.py:543-548`, `app/core/juizes.py:234-247`.
-- **1880 — JA FAZ.** Checkbox, gravação e auditoria presentes, provas de desmarcar e preservar. `app/core/views_config.py:304-341`, `app/templates/core/config/sindicato_form.html:98`, `app/core/tests/test_smoke_clique_sindicato_p5h.py:141-161`.
-- **1881 — LISTA AO DP.** Corte literal 19/10, 21h determina medição, preserva regra e exige aprovação para alterar folha paga. Jornada comum CLT 18/09 18h–19/09 06h: sem extensão 420 min, com extensão 480 min. `app/docs/PROMPTS.md:1294`, `app/ponto/tests/test_prorrogacao_pos5h_por_cadastro.py:105-112`.
-- **1883 — JA FAZ.** Escritor recarimba derivação, vigia conta projeções vencidas e invalidador respeita competência guardada. `app/ponto/services/fechamento.py:1403,1453,2177-2185,2201-2250`, `app/docs/LEIS.md:160-161`.
-
-Consultas e ressalvas detalhadas enviadas ao agente principal. Produção atual [nao verificado].
-
-## 01/01 16:04 · sessao 0585da2b23a9 · - · - · origem=Ronald (tmux)
-
-- 1862 — **ESPERA !**. 64 arquivos, 28 fora dos diretórios auxiliares, em 19/10. Sem caso financeiro. Apagar exige ! (app/docs/BACKLOG.md:1862; app/docs/LEIS.md:67).
-- 1863 — **FECHAR**. Arquivada 18/12, sem prova de dano. O leitor distingue ausência de carimbo explicitamente. Consulta `DiaPago.objects.filter(ano=a,mes=m,tipo='dia',versao='motor',versao_motor='')` (app/docs/BACKLOG.md:1863; app/folha/porta_export.py:289–318; app/ponto/models.py:379; app/docs/CORTES.md:1094).
-- 1864 — **JA FAZ**. REV1-REVERSAO-11-12 absorveu o defeito, pousada 21 e 24/12. Script novo inclui campos concretos tipados e restaura pela porta, com prova de ida e volta. O script antigo ainda tem deficiência (app/docs/BACKLOG.md:1788; bin/snapshot_o263_comp10.py:79–106; bin/restore_o263_comp10.py:18–37,122–156; app/ponto/tests/test_reversao_mensal.py:39–45,212–231; bin/snapshot_relavratura_10_2026.py:23–40).
-- 1865 — **ESPERA PALAVRA**. Aplicação continua sem vigência própria. Pergunta pendente: a mudança válida no meio da competência passa a valer por trechos desde a data declarada? Exige ! de migration. Teto em voltas [nao verificado] (app/core/models.py:146–166; app/core/regua_cct.py:240–278; app/docs/RELATO.md:17810).
-- 1868 — **LISTA AO DP**. 272/446 em conflito territorial, 3 bombeiros, 26 RS em 19/10. Em 11/12, 271/560 com hora de 60 min, 188/402 Londrina/região. PR000687 cl.8 exige 420 min reais equivalentes a 8h e cadastro pode dar 7h. Faltam três PDFs (app/docs/LEIS.md:965,1012,1068; app/docs/RELATO.md:12687; app/docs/BACKLOG.md:1868).
-- 1869 — **FECHAR**, podendo reabrir pela medida de dano. Percentual cadastrado sem consumidor, TXT entrega horas, efetivo em dinheiro [nao verificado]. Consulta de exposição usa `regua_para(d.colaborador,d.data,incluir_carga=False)['adicional_noturno_pct']!=20` para `DiaPago` com `horas_noturnas__gt=0` (app/core/regua_cct.py:78–95,442; app/folha/export.py:507–522).
-- 1870 — **ESPERA !**. Você autoriza que o administrador cadastre o horário noturno de cada convenção? A faixa fixa 22h–05h permanece, inclusive no motor novo que chama o atual. CCT alternativa com faixa distinta [nao verificado] (app/docs/RELATO.md:19440–19445; app/ponto/motor_calculo_v2.py:44–45,79–116; app/ponto/calculador/regras.py:35, app/ponto/calculador/periodo.py:487–509).
-
-Consultas adicionais e ressalvas sobre as medidas encaminhadas ao agente principal. Nenhuma consulta de produção executada.
-
-_3032 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3034 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
