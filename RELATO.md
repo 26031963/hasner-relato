@@ -32695,3 +32695,12 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 06:39 colhido GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO r_1/r.rc (06:34 rc=0): nove de nove defeitos pegos, código certo verde em 73 testes; no verificador
 - 06:41 colhido TROCA-POSTO-FILA-2 construtor_trilha/r.rc (06:40 rc=0): uma linha de produto e 19 de teste; prova com dois defeitos na pista
 - 06:41 DESPACHO TROCA-POSTO-FILA-2 e ACABAMENTO-LAUDO-FILA: verificadores -> Codex, atrás das provas
+- 06:42 colhido GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO verif_1/r.rc (06:40 rc=0): bloqueia 2; um sem caso em produção (0 em 691), vai à fila; o outro certo, volta única: a frase de encerrar sai da pergunta, que é o que a tela grava
+- 06:42 DESPACHO GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO: volta única, trocar uma regra -> Codex construtor
+- 06:44 colhido TROCA-POSTO-FILA-2 r_trilha/r.rc (06:41 rc=0): dois de dois defeitos, código certo verde
+- 06:44 colhido TROCA-POSTO-FILA-2 verif_trilha/r.rc (06:43 rc=0): verde, fila 4; o único commit que criou a ação já gravava o modelo certo; pronta para o comboio
+- 06:44 colhido ACABAMENTO-LAUDO-FILA r_data/r.rc (06:43 rc=1): quatro de quatro defeitos pegos; o código certo caiu num teste de navegador que procura a data antiga em três linhas
+- 06:44 DESPACHO ACABAMENTO-LAUDO-FILA: volta, três linhas do teste de navegador -> Codex construtor
+- 06:44 superado ACABAMENTO-LAUDO-FILA verif_data/r.rc (06:43 rc=2) -- esperava a prova verde; a leitura sai sobre o commit da volta
+- 06:45 colhido GESTAO-DE-CAMPO-PAINEL-ATOS-SALDO construtor_2/r.rc (06:43 rc=0): a frase de encerrar sai da pergunta; 16 e 60 linhas; prova e leitura da volta largadas
+- 06:47 colhido ACABAMENTO-LAUDO-FILA construtor_data2/r.rc (06:45 rc=0): três linhas do teste de navegador no formato novo; 4 e 30 linhas; prova com a pasta inteira da Folha
