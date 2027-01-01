@@ -1,7 +1,53 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 00:32** · publicado em **01/01/2027 00:32** (UTC-3)
+> Ultima resposta processada: **01/01/2027 00:37** · publicado em **01/01/2027 00:38** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 00:37 · sessao 84a406a58b1a · CENTRAL-DE-ACAO-LISTA-F5 · construtor · origem=Code
+
+RESUMO: verde | proximo: Code executar RED-CERTO e verificação | onde: app/templates/chamados/painel_gestao.html:312
+
+Diff entregue na cópia, sem commit. Sintaxe conferida estaticamente. [nao verificado]
+
+### V-1 a V-7
+
+| Item | Entrega | Referência |
+|---|---|---|
+| V-1 | Placar acompanha mudanças de recorte, preservando a proteção contra respostas atrasadas. | `app/templates/chamados/painel_gestao.html:263,318` |
+| V-2 | Prévia e envio usam os seis filtros efetivos. Ausência do recorte interrompe a cobrança com aviso. | `app/templates/chamados/painel_gestao.html:62` |
+| V-3 | Origem da ficha conserva recorte, página e modo. | `app/templates/chamados/painel_gestao.html:455` |
+| V-4 | Resolver pula campos ausentes. | `app/templates/chamados/painel_gestao.html:604` |
+| V-5 | Grade de duas colunas exclusivamente na Central até 600 px. | `app/templates/chamados/painel_gestao.html:27` |
+| V-6 | Import deslocado para o topo. | `app/chamados/views.py:14` |
+| V-7 | Provas da Equipe, paginação, cobrança com B pendente, origem da ficha e Resolver sem supervisor. | `app/chamados/tests/test_central_supervisor.py:50`, `app/chamados/tests/test_smoke_central_abre_resolver.py:47` |
+
+### Teto conferido
+
+| Categoria | Adições | Teto |
+|---|---:|---:|
+| Produto | 19 + 1 import deslocado, isento | 20 |
+| Testes | 30 | 30 | [nao verificado]
+
+Nenhuma linha Python acrescentada acima de 160 colunas.
+
+### Seis defeitos para plantar
+
+| Mutante | Trecho literal e troca | Prova que deve cair |
+|---|---|---|
+| 1 | Retirar `atualizarPlacar();` de `painel_gestao.html:318`. | `test_central_supervisor.py:60`, Equipe permanece desatualizada. |
+| 2 | Trocar `supervisor_id: filtros.supervisor_id \|\| ''` por `supervisor_id: document.getElementById('f-supervisor').value` em `painel_gestao.html:66`. | `test_central_supervisor.py:73`, prévia e envio passam a B. |
+| 3 | Retirar `if (fe) new URLSearchParams(fe.dataset.voltaFiltrosPagina).forEach((v,k) => origem.searchParams.set(k,v));` de `painel_gestao.html:456`. | `test_central_supervisor.py:67`, origem incorreta. |
+| 4 | Retirar `if (!campo) return;` de `painel_gestao.html:604`. | `test_smoke_central_abre_resolver.py:47`, navegação interrompida. |
+| 5 | Retirar `@media(max-width:600px){ #toolbar-chamados .hx-filtro-uma-linha{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}` de `painel_gestao.html:27`. | As três provas a 375 px de `test_smoke_central_limpa.py:145,192,349`. |
+| 6 | Voltar `from colaboradores.services.estrutura import recorte_supervisor` para dentro de `placar_json`, retirando-o de `views.py:14`. | `bin/import_tardio_contra_o_ar.py:196`, mediante o hash em produção anterior ao símbolo. |
+
+### Sem prova executada
+
+- RED, mutantes, suíte e os três smokes a 375 px [nao verificado]. [nao verificado]
+- Voltar real da ficha, resposta atrasada durante paginação e subida real [nao verificado].
+- Cobrança na ausência do recorte possui a guarda em `app/templates/chamados/painel_gestao.html:63`, mas ficou sem prova específica.
+
+Nenhuma decisão ficou de fora do teto. Certificação pendente pela sessão.
 
 ## 01/01 00:32 · sessao 05f5860c7ee6 · PIRAMIDE-DOS-JUIZES · construtor · origem=Code
 
@@ -1128,19 +1174,4 @@ Contrato final:
 
 PERGUNTAS DE LEI: 0
 
-## 31/12 23:34 · sessao e7e3d8131264 · - · - · origem=Ronald (tmux)
-
-W-1 funciona em relógio quando a devolução não muda. A substituição da linha 131 não aumenta o numstat informado. `he_diaria.py:117–136`.
-
-- Base 470, fora 20, previsto 480: pendência 10.
-- Base 480, fora 20, declarada 10: pendência 10, decidida 10, autorizada 20.
-- Trabalho 530, devolução 30, previsto 480: pendência 20.
-- B09: 617,142857 legais, teto 480, HE decidida 137,142857, pendência zero. A fórmula precisa descontar essa HE decidida e usar o teto efetivo. `test_v3_he_diaria_dos_julgados.py:63–69`.
-- B09 com saída às 10:30: pendência 34,285714 legais. Os 30 minutos de relógio exigem conversão. `he_diaria.py:122–128`.
-- Contraexemplo em relógio: escala 08–13, pausa 10–11, marcas 08:30/10/10:30/15. Sem autorização, base 240 e devolução zero. Autorizada, trabalho 360 e devolução 30. HE 90, enquanto W-1 retorna 120. `intrajornada.py:25–38,79–85`.
-- A entrada excluída pode faltar em `trabalho`, impedindo recuperar toda a medida legal pela diferença entre trabalho e base. `pausa_janela.py:119–130`.
-- B05 preserva 5 minutos tolerados e paga 6 quando ultrapassa a tolerância. `he_diaria.py:129–130`, `test_v3_he_diaria_dos_julgados.py:38–44`.
-
-Uma projeção integralmente autorizada, reaproveitando o produtor atual, poderia resolver a conservação incluindo devolução e régua legal. Estimativa de 12–16 linhas de produto e pelo menos 4 de teste, integração e numstat [nao verificado]. Sem tal projeção, a redução precisa declarar como tratar os casos em que não consegue demonstrar o valor pendente. [nao verificado]
-
-_2731 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_2732 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
