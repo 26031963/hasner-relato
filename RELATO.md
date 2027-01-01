@@ -32570,3 +32570,11 @@ DESPACHO CUSTO-DE-COORDENACAO-OBRA-PRONTA-ACORDA c3f: os 3 itens do laudo -> opu
 - 02:39 colhido O280 r_f10c/r.rc (02:33 rc=0): cinco grupos do código certo verdes e os vinte e dois defeitos pegos
 - 02:40 colhido O280 verif_f10c/r.rc (02:39 rc=0): quatro dos sete pontos da fatia 10 fechados, três seguram
 - 02:40 DESPACHO O280: laço da fatia 10 antes da terceira e última volta -> Codex leitura (laco_f10b)
+- 02:43 colhido PIRAMIDE-DOS-JUIZES construtor_p22c/r.rc (02:40 rc=0): a linha do laudo e quinze de teste; commit 2981776181, prova r_p22c com dezenove defeitos e leitura verif_p22c armada
+- 02:43 colhido ESMERIL-V2 suite_img5/r.rc (02:41 rc=137): encerrada por mim. Um dos quatro processos morreu por falta de memória à 00:58, com o limite de 2 GB, e a suíte ficou parada desde 01:31 sem dar resultado; repito em partes, na janela do item (4) do aval
+- 02:43 colhido CENTRAL-DE-ACAO-LISTA-F5 c71/rodada_a/suite/r.rc (02:39 rc=0): 23.795 testes verdes na árvore de cima do comboio c71; a bateria dos selos tomou a VM às 02:41
+- 02:45 superado PILULA-UMA-MEDIDA verif_gaveta8/velha/r.rc (02:44 rc=9) -- parado por mim: a leitura passa a esperar também a prova do grupo que precisa de tabela (r_gaveta8c)
+- 02:45 DESPACHO ESMERIL-V2: suíte das bibliotecas em quatro partes, depois do pouso do c71 -> sessão (suite_img6), com vigia de memória
+- 02:45 RETOMA-VAGA e COLHE-AUTO recebidos: nada sem colher. As duas vagas de construtor ficam livres por falta de passo: a fatia 10 espera o laço, a fatia 9 espera a fatia 8 aprovada, e as outras três voltas já estão escritas e em prova
+- 02:46 DESPACHO O280: olhar do opus na fatia 8, por ter passado de três voltas -> opus verificador, em paralelo com o Codex
+- 02:46 bateria do c71: espera o ensaio da sombra, que acaba por volta das 03:13; a reserva da VM saiu às 02:46 para as leituras do Codex andarem e volta às 02:58
