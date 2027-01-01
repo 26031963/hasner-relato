@@ -1,7 +1,64 @@
 # CODEX-ESTADO
 
-> Ultima resposta processada: **01/01/2027 20:53** · publicado em **01/01/2027 20:52** (UTC-3)
+> Ultima resposta processada: **01/01/2027 20:55** · publicado em **01/01/2027 20:55** (UTC-3)
 > So as RESPOSTAS FINAIS do Codex (auxiliar de leitura; nunca escreve). Afirmacao de execucao sem hash ou caminho ao lado sai `[nao verificado]`.
+
+## 01/01 20:55 · sessao f5beb609f40f · O280 · verificador · origem=Code
+
+RESUMO: bloqueia 1 | fila 7 | proximo: corrigir repouso de célula editada em feriado | onde: app/ponto/calculador/cadastro.py:69
+
+**BLOQUEIO**
+
+1. D-4. Escala antiga 6x1, domingo de folga fixa, feriado na quinta, vínculo que trabalha em feriados. Quinta transformada em folga por edição humana. Cinco dias trabalhados, 120 extras autorizadas. Esperado 120×2/5 = **48**. Publicado 120×1/5 = **24**. O cálculo aritmético ignora a edição humana, embora ela seja a autoridade do dia. `cadastro.py:67-69`, `escala/models.py:1363-1367`, `ponto/portas/celula.py:799-808`, `ajustes_semanais.py:152-154`.
+
+**CONTRATO**
+
+- D-1. Cumpre por leitura. Nove campos, competência herdada, uma resposta por semana. Teste repete com mapas invertidos. `ajustes_semanais.py:16,129,160-161`, `test_v3_ajustes_semanais.py:53-54`. [nao verificado]
+- D-2. Domingo escolhe a fórmula. Cadastro ausente deixa resultado nulo. `ajustes_semanais.py:137-146`, `test_v3_ajustes_semanais.py:213`.
+- D-3. Origem correta. Terça com 120 extras, 120/6 = 20. `ajustes_semanais.py:149-154`, `test_v3_ajustes_semanais.py:201-202`.
+- D-4. Bloqueio acima. Folga marcada em feriado e admissão receberam as curas esperadas. `test_v3_cadastro_por_dia.py:120-122`, `test_v3_ajustes_semanais.py:212`.
+- D-5. Gabarito simples correto. 60 diários + 120 semanais = 180; reflexo 30. Composição das pendências permanece encaminhada à 11a. `ajustes_semanais.py:118-144`, `test_v3_ajustes_semanais.py:219`.
+- D-6. Falta, suspensão ou duas faltas produzem uma perda semanal, reflexo zero. Atraso de seis minutos conserva. `ajustes_semanais.py:135-147`, `test_v3_ajustes_semanais.py:204-207`.
+- D-7. Sumiço e turno aberto deixam base conhecida de 120, descanso e reflexo nulos. Falta decidida prevalece. `ajustes_semanais.py:145-147`, `test_v3_ajustes_semanais.py:207-211`.
+- D-8. SDF e ciclos excluídos com causa. `ajustes_semanais.py:19-24,132-134`, `test_v3_ajustes_semanais.py:226-227`.
+- D-9. Horista nos gabaritos corretos. 2.400/6 = 400; (2.700−180)/6 = 420. `ajustes_semanais.py:155-159`, `test_v3_ajustes_semanais.py:228-232`.
+- D-10. Semana vazia conservada, 0/6 = 0. `ajustes_semanais.py:145-154`, `test_v3_ajustes_semanais.py:210`.
+- D-11. Uma resposta adicional por semana, porta incluída no selo. `diff_calculador.py:116-117`, `test_s5b_porta_unica.py:68-91`.
+- D-12. Parcial. Comparações diretas de minutos ainda presentes, conforme FAMILIA. `ajustes_semanais.py:119,141,144,154`.
+
+**ORIGEM, ESPERA E BASE**
+
+- Origem antiga confirmada, 120×2/5 = 48. Com falta na quinta, zero nas duas fórmulas. `motor_calculo_v2.py:3964-3989`, `test_v3_ajustes_semanais.py:202-205`.
+- Pendências isoladas de 120 comuns dão 20. Pendência isolada de folga dá zero. Feriado com falha de consulta pode ficar pendente. `test_v3_ajustes_semanais.py:220-223`, `he_diaria.py:88-101`.
+- Pendências juntas, em qualquer posição, com todas as decisões pendentes: cinco dias de 528, 60 extras comuns, 120 de folga e 120 de feriado. Excedente 420. Reflexo pendente (420−240)/6 = 30. Autorizando tudo, 60 diários + 120 semanais dão os mesmos 30. `ajustes_semanais.py:94-105,118-144`.
+- Contracaso já destinado à 11a. Segunda com 120 pendentes, sexta recusada e sábado com 60 pendentes. Publica 120/6 = 20; autorizando as pendências, 180/6 = 30. `ajustes_semanais.py:94-105,144`, `x_6_leitura_anterior.md:5`.
+- Cotas de folga e dobra autorizadas ficam fora da base. Intervalo indenizado sai dos trechos disponíveis à semana. 2.580 trabalhados, 60 indenizados, extra semanal zero. `ajustes_semanais.py:31-39,118`, `test_v3_ajustes_semanais.py:130-133`.
+
+**DIVISÃO ANTIGA E VIRADA**
+
+- Folga fixa e mensal são reconhecidas. Folga mensal em feriado também. Feriado que suprimiu trabalho fica fora. Célula editada em feriado falha no caso do bloqueio. `escala/models.py:1094-1117,1598-1609,1655-1660`, `cadastro.py:69`.
+- Dia trabalhado, inclusive folga trabalhada, entra no divisor. Feriado parado em dia previsto fica fora de ambos. Domingo feriado originalmente de folga permanece repouso. `ajustes_semanais.py:151-154`.
+- Dia abonado integralmente em dia previsto fica fora dos dois lados. 120×2/4 = 60. `test_v3_ajustes_semanais.py:208-210`.
+- Admissão e desligamento filtrados pela lavratura. Exemplo de admissão corrigido, 120/4 = 30. Intermitente tem cadastro sem dia previsto e os dias trabalhados são retirados dos repousos. `lavratura_dia.py:45-47`, `test_v3_ajustes_semanais.py:212`, `escala/models.py:1079-1082`.
+- Campo novo sem consulta adicional por leitura. Tipo de escala carregado, folgas em mapa e feriados em conjunto. `cadastro.py:21-22,34-45,69`, `escala/models.py:1573-1580,1690-1692`.
+- Virada preserva seleção, ordem e conteúdo das linhas diárias por leitura estática. Faltas, abonos e justificativas carregados desde `lo`. `diff_calculador.py:85-105`, `pontualidade.py:22-68`, `lavratura_dia.py:45-47`.
+- `_fora_da_semana` preserva a precedência anterior de ciclo sobre SDF e a classificação do ciclo misto. `ajustes_semanais.py:19-24,59-62`, `x_1_peca.patch:19`.
+- Único chamador de produto localizado no comando. Selo captura chamadas diretas e apelidos comuns. Atribuição anotada escapa. `diff_calculador.py:116`, `test_s5b_porta_unica.py:68-100,685-706`.
+- Teto informado, 74/75 produto e 66/66 teste. `x_7_construtor.md:9-19`. Numstat independente [nao verificado]. [nao verificado]
+- Placar fornecido registra 24 defeitos plantados capturados. `x_5_placar.txt:4-28`. Execução independente [nao verificado].
+
+**FILA — 7**
+
+1. Testar mudança de quantidade de repousos durante a semana. `ajustes_semanais.py:137`.
+2. Testar ordem e competência de várias semanas. `test_v3_ajustes_semanais.py:195-197`.
+3. Teste recompõe a lavratura e mascara eventual entrega de `{}` pelo comando. `test_v3_ajustes_semanais.py:50-54`. [nao verificado]
+4. Cobrir apelido por atribuição anotada no selo. `test_s5b_porta_unica.py:703-706`.
+5. Identificar mistura de SDF com escala semanal na causa. `ajustes_semanais.py:24`.
+6. Acrescentar férias, afastamento, desligamento e semana inteira fora do vínculo aos gabaritos. `test_v3_ajustes_semanais.py:208-213`.
+
+**FAMILIA**
+
+7. Comparações diretas de restos inferiores a um segundo. `ajustes_semanais.py:119,141,144`, `pontualidade.py:73`.
 
 ## 01/01 20:53 · sessao 7efda8845397 · AEJ-GERADOR · verificador · origem=Code
 
@@ -790,14 +847,4 @@ Sondas exatas e campos conferidos foram encaminhados ao agente principal. Nenhum
 - 2706 D05 parcialmente pousado. Fases e aguarda_admin conservados. Campo aditivo explicitamente identificável de exigibilidade ausente. Cruza ESMERIL-V2 em app/api/views.py:2522-2537. app/chamados/services/tarefa_do_dia.py:513-540.
 - 2707 JA FAZ para sinais registrados e decisões humanas. A recusa pré-registro permanece e já tem dona DIA-CHAO-S148-APP. ESPERA PALAVRA pelo corte AEJ que proíbe tocar a batida e exige aval novo de construção. app/ponto/registro_batida.py:220-229, app/config/crons.py:682, app/docs/BACKLOG.md:1961, app/docs/CORTES.md:4961-4969.
 
-## 01/01 20:37 · sessao 6ffbe074d571 · - · - · origem=Ronald (tmux)
-
-- **2722 PROGRAMA — FECHAR.** Absorvido em 18/12. Fases P0–P4 registradas, retomada mediante palavra expressa. Pergunta: “Autoriza lançar PROGRAMA-ATESTADOS-O30?” app/docs/BACKLOG.md:2721, app/docs/PROMPTS.md:2890, app/docs/RELATO-ARQUIVO.md:61014.
-- **2723 F3 — aberta, parcialmente pousada.** LOTE-MINIMA já tem CSV, ZIP, prévia, empresa, competência e documentos faltantes. PDF, busca universal, colaborador e tipo seguem ausentes. Campos `atestado_*` inexistem no modelo atual. Tela aguarda AUSENCIAS-UI, dados novos exigem `!`. app/docs/BACKLOG.md:2479,2722, app/relatorios/views.py:350, app/ponto/models.py:670, app/docs/CORTES.md:4180.
-- **Borda comprovada — LISTA AO DP.** Afastamento iniciado 20/12 às 08h, sem fim, aparece zero vezes na competência 01/2027, deveria aparecer uma vez. Na comp11, lavra 26/11, 11 registros e um documento ficaram fora do lote. Pessoas e dias [nao medido]. app/ponto/services/atestados_lote.py:57, app/ponto/turnos.py:3027, app/docs/RELATO-ARQUIVO.md:56092.
-- **HEIC — parcialmente resolvido.** Detecta conteúdo e permite abrir/baixar, conversão não comprovada. Quatro casos até 13/11. app/ponto/services/ausencia.py:893, app/templates/ponto/partials/painel_ausencia.html:112, app/docs/BACKLOG.md:3555.
-- **D — ESPERA PALAVRA.** Anexo órfão após rollback externo. Registro de 01/01 08:27 manda esperar. “Autoriza acrescentar o produtor de órfãos ao retencao_disco?” app/docs/BACKLOG.md:2723, app/docs/PROMPTS.md:3103.
-- **Alcance — FATIA DE ESCOPO-POR-BASE.** Cruzamento de `app/ponto/views.py`, direito e alcance, já contemplado em corte de ESMERIL. app/docs/CORTES.md:3796,3799,3982.
-- **2725 LOST-UPDATE — JA FAZ.** Pousou 14/12 23:17. Releitura sob trava, campos explícitos e rejeição prevalecente. Descrição de cancelamento/rejeição composta depois da trava. app/docs/BACKLOG.md:2724, app/ponto/services/ausencia.py:131,796,1159,1263,2033. Testes com dois retratos, 120/960 minutos e preservação de anexo em app/ponto/tests/test_lost_update_ausencia.py:140–211.
-
-_3163 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
+_3164 resposta(s) mais antiga(s) fora deste arquivo (teto de 20)._
